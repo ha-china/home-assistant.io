@@ -1,68 +1,68 @@
 ---
-description: Instructions on how to integrate the air conditioners behind a ZhongHong HVAC gateway into Home Assistant.
+description: 关于如何将 ZhongHong HVAC 网关背后的空调集成到 Home Assistant 的说明。
 ha_release: 0.72
 ha_domain: zhong_hong
 ---
 
-The **ZhongHong** {% term integration %} lets you control the air conditioners behind a ZhongHong HVAC gateway from Home Assistant.
+**ZhongHong** {% term integration %} 集成让您可以从 Home Assistant 控制 ZhongHong HVAC 网关背后的空调。
 
-The gateway sits on the bus of a central or <abbr title="variable refrigerant flow">VRF</abbr> air conditioning system and puts the indoor units on your local network. Home Assistant talks to it directly over TCP, so no cloud account or internet connection is involved, and the gateway reports changes as they happen, including those made from a wall panel or a remote control.
+该网关连接在中央空调或 <abbr title="variable refrigerant flow">VRF</abbr>（变冷媒流量）空调系统的总线上，并将室内机接入您的本地网络。Home Assistant 通过 TCP 直接与其通信，因此无需云账户或互联网连接，而且网关会实时上报变化，包括通过墙面面板或遥控器进行的操作。
 
-## Prerequisites
+## 前提条件
 
-- A ZhongHong HVAC gateway reachable on your network. Note down the IP address it is set to.
-- The gateway address. Each gateway answers to an address of its own, which is `1` from the factory and only differs if it was changed when the system was installed.
+- 一台在您的网络中可访问的 ZhongHong HVAC 网关。请记下它所设置的 IP 地址。
+- 网关地址。每个网关都有自己的地址，出厂默认为 `1`，只有在系统安装时被修改过才会不同。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: The hostname or IP address of the gateway on your network.
+  description: 网关在您网络中的主机名或 IP 地址。
 Port:
-  description: The port the gateway accepts connections on. This is `9999` unless it was changed on the gateway.
+  description: 网关接受连接的端口。除非在网关上修改过，否则为 `9999`。
 Gateway address:
-  description: The address the gateway itself answers to, which is `1` from the factory. Change this only if the gateway was set to another address.
+  description: 网关自身应答的地址，出厂默认为 `1`。仅当网关被设置为其他地址时才需要修改。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-Setting the gateway up finds every indoor unit behind it and creates a climate entity for each one, named after the address it answers on. Rename them to something you recognize, such as the room each unit is in.
+设置网关后，会发现其背后的每台室内机，并为每台创建一个 climate 实体（entity），以其应答的地址命名。请将它们重命名为您容易识别的名称，例如每台室内机所在的房间。
 
-Each entity reports the temperature its indoor unit measures, and lets you:
+每个实体会上报其室内机测得的温度，并允许您：
 
-- Switch the unit on and off.
-- Set a target temperature between 16 and 30 °C, in steps of 1 °C.
-- Choose between the **Cool**, **Heat**, **Dry**, and **Fan only** modes.
-- Set the fan speed to **low**, **medium low**, **middle**, **medium high**, or **high**.
+- 打开和关闭室内机。
+- 在 16 到 30 °C 之间以 1 °C 为步长设置目标温度。
+- 在**制冷**、**制热**、**除湿**和**仅送风**模式之间选择。
+- 将风速设置为**低**、**中低**、**中**、**中高**或**高**。
 
-## Data updates
+## 数据更新
 
-The gateway pushes state changes to Home Assistant as they happen, so switching an air conditioner on at its wall panel is reflected within seconds without Home Assistant asking.
+网关会在状态变化发生时将其推送到 Home Assistant，因此通过墙面面板打开空调的操作会在几秒内反映出来，无需 Home Assistant 主动询问。
 
-Home Assistant asks the gateway for the state of every unit once, when the integration is set up. After that it only listens.
+在集成设置完成时，Home Assistant 会向网关查询一次每台室内机的状态。之后它只进行监听。
 
-## Known limitations
+## 已知限制
 
-- Only one program can talk to the gateway at a time. While Home Assistant is connected, the gateway refuses everything else, so both Home Assistant and a phone app cannot be connected to it.
-- The indoor units are found once, when the integration is set up. An indoor unit added to the system afterwards does not appear on its own; reload the integration from {% my integrations title="**Settings** > **Devices & services**" %} to pick it up.
-- All five fan speeds are offered on every entity. Many air conditioners only have three, and there is no way to know which ones it has, so a unit ignores a speed it does not have and stays on the one it was running at.
+- 同一时间只能有一个程序与网关通信。当 Home Assistant 已连接时，网关会拒绝其他所有连接，因此 Home Assistant 和手机应用无法同时连接到它。
+- 室内机只在集成设置完成时被发现一次。之后添加到系统中的室内机不会自动出现；请从 {% my integrations title="**设置** > **设备与服务**" %} 重新加载集成以发现它。
+- 每个实体都会提供全部五档风速。许多空调只有三档，且无法得知它具有哪几档，因此室内机会忽略它不支持的风速并保持原来的风速。
 
-## Troubleshooting
+## 故障排除
 
-### The gateway cannot be reached during setup
+### 设置期间无法连接到网关
 
-Check that the address and port are right and that Home Assistant can reach the gateway, then make sure nothing else is talking to it. Because only one program can be connected at a time, a phone app or another Home Assistant left connected to the gateway stops the setup from succeeding.
+请检查地址和端口是否正确，以及 Home Assistant 能否访问网关，然后确保没有其他程序正在与它通信。由于同一时间只能有一个程序连接，连接到网关的手机应用或另一个 Home Assistant 实例会导致设置无法成功。
 
-### No air conditioners were found
+### 未发现任何空调
 
-The gateway answered but reported no indoor units. Either the gateway address does not match the one the gateway is set to, or the gateway is not ready yet, which is what it reports before it has finished finding the indoor units on the system.
+网关有响应但未上报任何室内机。可能是网关地址与网关实际设置的地址不匹配，或者网关尚未就绪——这是它在完成系统中室内机发现之前会报告的状态。
 
-### An entity stopped following its air conditioner
+### 某个实体不再跟随其空调
 
-The connection to the gateway has most likely dropped, leaving the entity showing the last state it was told about. Reload the integration from {% my integrations title="**Settings** > **Devices & services**" %} to reconnect. If that does not help, turn the gateway off and on again, and check that nothing else has taken the connection.
+与网关的连接很可能已断开，导致实体显示的是最后获知的状态。请从 {% my integrations title="**设置** > **设备与服务**" %} 重新加载集成以重新连接。如果仍然无效，请将网关关闭后重新开启，并检查是否有其他程序占用了连接。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

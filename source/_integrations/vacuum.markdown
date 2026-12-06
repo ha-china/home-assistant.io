@@ -1,80 +1,80 @@
 ---
-description: Instructions on how to set up and use vacuums in Home Assistant.
+description: 关于如何在 Home Assistant 中设置和使用吸尘器的说明。
 ha_release: 0.51
 ha_domain: vacuum
 ---
 
-The **Vacuum** {% term integration %} enables the ability to control home cleaning robots within Home Assistant.
+**吸尘器**（Vacuum）{% term integration %} 让您能够在 Home Assistant 中控制家用清洁机器人。
 
 {% include integrations/building_block_integration.md %}
 
-## Vacuum states
+## 吸尘器状态
 
-A vacuum {% term entity %} can have the following states. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+吸尘器 {% term entity %} 可以处于以下状态。每一项都显示了您在 Home Assistant 界面中看到的标签，以及 Home Assistant 存储该状态时使用的状态值。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- **Cleaning** (`cleaning`): The vacuum is currently cleaning.
-- **Docked** (`docked`): The vacuum is currently docked. It is assumed that docked can also mean charging.
-- **Error** (`error`): The vacuum is in an error state.
-- **Idle** (`idle`): The vacuum is not paused, not docked, and does not have any errors.
-- **Paused** (`paused`): The vacuum was cleaning but was paused without returning to the dock.
-- **Returning to dock** (`returning`): The vacuum is returning to the dock, but is not docked yet.
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **清扫中**（`cleaning`）：吸尘器正在清扫。
+- **已停靠**（`docked`）：吸尘器当前已停靠在充电座上。假定“已停靠”也可能意味着正在充电。
+- **错误**（`error`）：吸尘器处于错误状态。
+- **空闲**（`idle`）：吸尘器未暂停、未停靠，也没有任何错误。
+- **已暂停**（`paused`）：吸尘器之前在清扫，但被暂停且未返回充电座。
+- **正在返回充电座**（`returning`）：吸尘器正在返回充电座，但尚未停靠。
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-## Creating an automation to send the vacuum to clean specific areas
+## 创建自动化以让吸尘器清扫特定区域
 
-When your vacuum supports area cleaning, you can create an automation in Home Assistant to send your vacuum to clean specific areas. For example, you can set up an automation to have the vacuum clean the living room every day at 2 PM.
+当您的吸尘器支持区域清扫时，您可以在 Home Assistant 中创建一个自动化，让吸尘器前往清扫特定区域。例如，您可以设置一个自动化，让吸尘器每天下午 2 点清扫客厅。
 
-Creating such an automation involves two steps:
+创建这样的自动化包括两个步骤：
 
-1. [Mapping your vacuum areas to Home Assistant areas](#mapping-your-vacuum-areas-to-home-assistant-areas). This is a one-time setup step to link the areas defined in your vacuum's app to the areas defined in Home Assistant.
-2. [Sending your vacuum to clean specific areas](#sending-your-vacuum-to-clean-specific-areas). This is where you create the automation that tells your vacuum to clean specific areas based on certain triggers.
+1. [将吸尘器区域映射到 Home Assistant 区域](#mapping-your-vacuum-areas-to-home-assistant-areas)。这是一次性的设置步骤，用于将吸尘器应用中定义的区域与 Home Assistant 中定义的区域关联起来。
+2. [让吸尘器前往清扫特定区域](#sending-your-vacuum-to-clean-specific-areas)。在这一步中，您将创建自动化，根据特定触发器让吸尘器清扫特定区域。
 
-### Mapping your vacuum areas to Home Assistant areas
+### 将吸尘器区域映射到 Home Assistant 区域
 
-Before you can send your vacuum to clean specific areas, you need to map the areas of your vacuum to the areas in Home Assistant.
+在让吸尘器前往清扫特定区域之前，您需要将吸尘器的区域映射到 Home Assistant 中的区域。
 
-1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
-2. Select your vacuum entity.
-3. In the entity settings, select the cogwheel {% icon "mdi:cog-outline" %}.
-4. Select **Map vacuum segments to areas**.
-   - Result: In the dialog, you should see the vacuum areas listed on the left and the Home Assistant areas on the right.
-   - If you do not see the **Map vacuum segments to areas** option, your vacuum does not support area cleaning. You cannot use the `vacuum.clean_area` action with this vacuum.
-   - Troubleshooting: If there are no areas listed on the left, make sure the areas are properly set up in the vacuum's app. You might need to save or confirm them again in the app.
-5. In the **Map vacuum segments to areas** dialog, for each area reported by your vacuum, select the corresponding Home Assistant area.
-6. Select **Save**.
+1. 前往 {% my entities title="**设置** > **设备与服务** > **实体**" %}。
+2. 选择您的吸尘器实体。
+3. 在实体设置中，选择齿轮图标 {% icon "mdi:cog-outline" %}。
+4. 选择 **将吸尘器分区映射到区域**。
+   - 结果：在对话框中，您应该会看到左侧列出了吸尘器区域，右侧列出了 Home Assistant 区域。
+   - 如果您没有看到 **将吸尘器分区映射到区域** 选项，说明您的吸尘器不支持区域清扫。您无法在此吸尘器上使用 `vacuum.clean_area` 动作。
+   - 故障排除：如果左侧没有列出任何区域，请确保已在吸尘器的应用中正确设置区域。您可能需要在应用中重新保存或确认这些区域。
+5. 在 **将吸尘器分区映射到区域** 对话框中，为吸尘器报告的每个区域选择对应的 Home Assistant 区域。
+6. 选择 **保存**。
 
-### Sending your vacuum to clean specific areas
+### 让吸尘器前往清扫特定区域
 
-Once you have the areas mapped, you can send your vacuum to clean specific areas using the `vacuum.clean_area` action.
+完成区域映射后，您可以使用 `vacuum.clean_area` 动作让吸尘器前往清扫特定区域。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Select **Create automation**.
-3. Set up your trigger. For example, you can use a time trigger to have the vacuum clean every day at 2 PM.
-4. In the **Then do** section, select **Add action**, and from the list, select the **Clean area with vacuum cleaner** action.
-5. Under **Targets**, select your vacuum entity.
-6. Under **Areas**, select the area to clean. You can select multiple areas.
-7. Give your automation a name and select **Save**.
-8. Test your automation by selecting **Run actions**. Your vacuum should start cleaning the specified areas.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 选择 **创建自动化**。
+3. 设置您的触发器。例如，您可以使用时间触发器，让吸尘器每天下午 2 点进行清扫。
+4. 在 **然后执行** 部分，选择 **添加动作**，然后从列表中选择 **使用吸尘器清扫区域** 动作。
+5. 在 **目标** 下，选择您的吸尘器实体。
+6. 在 **区域** 下，选择要清扫的区域。您可以选择多个区域。
+7. 为您的自动化命名，然后选择 **保存**。
+8. 通过选择 **运行动作** 来测试您的自动化。您的吸尘器应该会开始清扫指定的区域。
 
 {% include integrations/triggers_conditions_actions.md %}
 
-## Vacuum example automations
+## 吸尘器自动化示例
 
-Use the vacuum triggers, conditions, and actions together to turn automation ideas into reliable routines that fit your household.
-Start from one small pain point, then decide which vacuum signal kicks things off, which condition keeps it safe, and which action finishes the job.
+将吸尘器的触发器、条件和动作结合使用，把自动化创意变成适合您家庭的可靠日常流程。
+从一个小的痛点入手，然后决定由哪个吸尘器信号启动流程、哪个条件保证安全，以及哪个动作完成工作。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Pause cleaning during meetings
+### 自动化：会议期间暂停清扫
 
-When the vacuum starts a run during a scheduled meeting, pause it automatically so the call stays quiet, then send yourself a reminder to resume the job later.
+当吸尘器在预定的会议期间开始清扫时，自动将其暂停，以保持通话安静，然后给自己发送提醒，稍后恢复清扫任务。
 
-- **Trigger**: `vacuum.started_cleaning` for the office vacuum.
-- **Conditions**: A calendar or busy [sensor](/integrations/binary_sensor/) reports that a meeting is in progress, and `vacuum.is_cleaning` confirms the robot is still running.
-- **Actions**: `vacuum.pause` to stop the run, followed by a mobile notification that explains why the vacuum paused.
+- **触发器**：办公室吸尘器的 `vacuum.started_cleaning`。
+- **条件**：日历或忙碌[传感器](/integrations/binary_sensor/)报告会议正在进行中，并且 `vacuum.is_cleaning` 确认机器人仍在运行。
+- **动作**：使用 `vacuum.pause` 停止清扫，随后发送一条移动通知，说明吸尘器暂停的原因。
 
-{% details "YAML example for pausing during meetings" %}
+{% details "会议期间暂停清扫的 YAML 示例" %}
 
 ```yaml
 automation:

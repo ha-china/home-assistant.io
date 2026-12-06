@@ -2,638 +2,637 @@
 title: Full Changelog for Home Assistant Core 2023.1
 description: Detailed changelog for the Home Assistant Core 2023.1 release
 ---
+以下是 Home Assistant Core 2023.1 版本中包含的所有变更。
 
-These are all the changes included in the Home Assistant Core 2023.1 release.
+如需更易读的摘要格式，请参阅：
+[本版本的发布说明博客](/blog/2023/01/04/release-20231/)。
 
-For a summary in a more readable format:
-[Release notes blog for this release](/blog/2023/01/04/release-20231/).
+## 完整变更日志
 
-## Full Changelog
-
-- Add nibe heat pump climate entities ([@elupus] - [#78952])
-- Bump version to 2023.1.0dev0 ([@frenck] - [#83025])
-- Add `translation_key` property to entites ([@emontnemery] - [#82701])
-- Bump python-fullykiosk to 0.0.12 ([@r01k] - [#83029])
-- Add dialect support to google_translate ([@toddejohnson] - [#81768])
-- Update debugpy to 1.6.4 ([@frenck] - [#83042])
-- Remove home id from Tibber diagnostics ([@Danielhiversen] - [#83066])
-- Add create and delete for Google Calendar events ([@allenporter] - [#83034])
-- Add enum device_class and state options property to sensor entities ([@frenck] - [#82489])
-- Fix glob patterns for partial CI runs ([@cdce8p] - [#83086])
-- Add type annotations to some hassio API ([@emontnemery] - [#83103])
-- Migrate Tuya translations ([@frenck] - [#83105])
-- Enable strict typing of diagnostics ([@emontnemery] - [#83053])
-- Review AsusWRT sensors tests ([@ollo69] - [#71307])
-- Fix small coding style in recent overkiz code ([@nyroDev] - [#82966])
-- Add support for item removal to shopping list ([@spacegaier] - [#82992])
-- Enable strict typing of analytics ([@emontnemery] - [#83119])
-- Use enum sensor device class in HomeKit Controller ([@frenck] - [#83109])
-- Update aiobafi6 to 0.7.3 ([@bdraco] - [#83073])
-- Simplify diagnostics.DownloadDiagnosticsView ([@emontnemery] - [#83116])
-- Enable strict typing of raspberry_pi ([@emontnemery] - [#83123])
-- Enable strict typing of hardkernel ([@emontnemery] - [#83122])
-- Enable strict typing of homeassistant hardware integrations ([@emontnemery] - [#83121])
-- Address review comments for shopping list websockets ([@spacegaier] - [#83143])
-- Use UnitOfTemperature in climate entities [m-s] ([@epenet] - [#83131])
-- Remove matter services available in websocket api ([@MartinHjelmare] - [#83151])
-- Update pycomfoconnect to 0.5.1 ([@michaelarnauts] - [#83124])
-- Use enum sensor device class in PrusaLink ([@frenck] - [#83107])
-- Use enum sensor device class in Moon ([@frenck] - [#83108])
-- Bump elkm1 lib to 2.2.1 ([@gwww] - [#83026])
-- Fix OpenUV coverage ([@bachya] - [#83203])
-- Bump yalexs-ble to 1.10.3 ([@bdraco] - [#83216])
-- Bump nibe to 1.5.0 ([@elupus] - [#83185])
-- Use unit enums in demo ([@epenet] - [#83130])
-- Use UnitOfTemperature in climate entities [a-f] ([@epenet] - [#83125])
-- Add the QoS in the MQTT debug log ([@jbouwh] - [#83195])
-- Remove deprecated GCM API from html5 ([@milanmeu] - [#83229])
-- Address late KNX flow tests review ([@farmio] - [#83208])
-- Tweak black config ([@scop] - [#83230])
-- Populate suggested_area using the LIFX group name for each device ([@Djelibeybi] - [#83259])
-- Bump aiolookin to 1.0.0 ([@ANMalko] - [#83198])
-- Enable strict typing of hardware ([@emontnemery] - [#83120])
-- Code style improvements [alexa] ([@cdce8p] - [#83258])
-- Bump dessant/lock-threads from 3 to 4 (@dependabot - [#83273])
-- Use UnitOfTemperature in climate entities [t-z] ([@epenet] - [#83129])
-- Use enum sensor device class in UptimeRobot ([@frenck] - [#83111])
-- Use UnitOfTemperature in climate entities [g-l] ([@epenet] - [#83127])
-- Add @kamiyo to nws codeowners ([@kamiyo] - [#83171])
-- Failback to v4 resolver for AAAA records in DNSIP integration ([@gjohansson-ST] - [#82740])
-- Use UnitOfTemperature in water_heater entities ([@epenet] - [#83132])
-- Migrate Plugwise translations ([@frenck] - [#83286])
-- Bump package for Garage Amsterdam ([@klaasnicolaas] - [#83167])
-- Use enum sensor device class in Tomorrow.io ([@frenck] - [#83293])
-- Migrate HomeKit Controller translations ([@frenck] - [#83304])
-- Migrate WLED translations ([@frenck] - [#83296])
-- Use new device class in homematic ([@epenet] - [#83303])
-- Migrate LaMetric translations ([@frenck] - [#83298])
-- Migrate Xiaomi Miio translations ([@frenck] - [#83300])
-- Use enum sensor device class in Season ([@frenck] - [#83301])
-- Migrate MusicCast translations ([@frenck] - [#83305])
-- Migrate TOLO Sauna translations ([@frenck] - [#83306])
-- Migrate Logitech Harmony Hub translations ([@frenck] - [#83308])
-- Migrate Demo translations ([@frenck] - [#83294])
-- Update pylint to 2.15.8 ([@cdce8p] - [#83311])
-- Use enum sensor device class in Nettigo Air Monitor ([@frenck] - [#83314])
-- Refactor support for integrations to drop custom unit conversion ([@emontnemery] - [#83228])
-- Migrate Tractive translations ([@frenck] - [#83321])
-- Use UnitOfVolume in unit conversion ([@epenet] - [#83292])
-- Use new device class in meteoclimatic ([@epenet] - [#83327])
-- Use new device class in openweathermap ([@epenet] - [#83331])
-- Use new device class in aemet ([@epenet] - [#83315])
-- Use new device class in environment canada ([@epenet] - [#83297])
-- Use attributes in homematicip_cloud ([@epenet] - [#83295])
-- Update litterrobot integration to support long-term statistics ([@AliceGrey] - [#83269])
-- Use enum sensor device class in AirVisual ([@frenck] - [#83316])
-- Migrate Overkiz select translations ([@frenck] - [#83324])
-- Use new device class in meteo_france ([@epenet] - [#83325])
-- Introduce UnitOfTime enum ([@epenet] - [#83288])
-- Introduce UnitOfFrequency enum ([@epenet] - [#83289])
-- Clean up Zodiac ([@frenck] - [#83334])
-- Migrate UniFi Protect translations ([@frenck] - [#83338])
-- Use new device class in ambient_station ([@epenet] - [#83322])
-- Introduce unit enums for electric current and potential ([@epenet] - [#83287])
-- Introduce unit enums for information and data rate ([@epenet] - [#83291])
-- Validate state class and unit of measurement for non-numeric sensors ([@frenck] - [#83344])
-- Remove unused device class from Kostal Plenticore select ([@frenck] - [#83329])
-- Adjust error message and add callback in nibe heatpump climate ([@elupus] - [#83027])
-- Migrate Wolf SmartSet Service translations ([@frenck] - [#83323])
-- Use enum sensor device class in Overkiz ([@frenck] - [#83342])
-- Migrate Sensibo translations ([@frenck] - [#83310])
-- Use new device class in buienradar ([@epenet] - [#83363])
-- Use new enums in rflink ([@epenet] - [#83371])
-- Add QoS parameter to MQTT websocket_subscribe ([@jbouwh] - [#83241])
-- Use tuple in test parametrization ([@epenet] - [#83379])
-- Use new device class in rfxtrx ([@epenet] - [#83368])
-- Use new device class in ecowitt ([@epenet] - [#83364])
-- Use new device class in metoffice ([@epenet] - [#83366])
-- Use new device class in trafikverket weatherstation ([@epenet] - [#83370])
-- Use new device class in lacrosse view ([@epenet] - [#83365])
-- Allow cm in precipitation units ([@epenet] - [#83360])
-- Use new device class in darksky ([@epenet] - [#83362])
-- Use new device class in zamg ([@epenet] - [#83361])
-- Add vallox fan speed control ([@yozik04] - [#82548])
-- Use enum sensor device class in Litter-Robot ([@frenck] - [#83290])
-- Remove unused device class from Renault select ([@frenck] - [#83330])
-- Remove invalid device class from Hue connectivity sensor ([@frenck] - [#83388])
-- Use new device class in accuweather ([@epenet] - [#83318])
-- Fix icon in meteoclimatic wind bearing ([@frenck] - [#83390])
-- Use new device class in nws ([@kamiyo] - [#83172])
-- Use CoverDeviceClass in ESPHome ([@frenck] - [#83395])
-- Use CoverDeviceClass in Dynalite ([@frenck] - [#83394])
-- Blebox add thermoBox to climate ([@riokuu] - [#81090])
-- Remove str from update device class ([@frenck] - [#83399])
-- Remove str from switch device class ([@frenck] - [#83400])
-- Remove str from humidifier device class ([@frenck] - [#83397])
-- Remove str from binary sensor device class ([@frenck] - [#83393])
-- Remove str from media player device class ([@frenck] - [#83398])
-- Enforce NumberDeviceClass in number entities ([@frenck] - [#83402])
-- Remove str from cover device class ([@frenck] - [#83396])
-- Modernize Image Processing typing ([@frenck] - [#83405])
-- Use new unit enums in alexa ([@epenet] - [#83409])
-- Add Shelly support for Plus WallDimmer US ([@thecode] - [#83385])
-- Use new device class in arwn ([@epenet] - [#83406])
-- Improve zwave_js test coverage ([@raman325] - [#83372])
-- Add update of model and version for nibe ([@elupus] - [#83347])
-- Upgrade grpcio(-status) to 1.51.1 ([@frenck] - [#83420])
-- Use new unit enums in helpers ([@epenet] - [#83387])
-- Upgrade google-cloud-pubsub to 2.13.11 ([@frenck] - [#83419])
-- Shelly code quality - use properties for status ([@thecode] - [#83421])
-- Refactor Fully Kiosk and add logging details ([@r01k] - [#83028])
-- Add @nyroDev to overkiz codeowner ([@nyroDev] - [#83456])
-- Add leak detectors support for Ambient Station ([@jpettitt] - [#83357])
-- Set matter team as matter codeowners ([@MartinHjelmare] - [#83506])
-- Bump pylitterbot to 2022.12.0 ([@natekspencer] - [#83490])
-- Add new data size device class ([@epenet] - [#83376])
-- Add language to conversation and intent response ([@synesthesiam] - [#83486])
-- Add abc.ABC to classes with abstract methods ([@emontnemery] - [#83546])
-- Add new data rate device class ([@epenet] - [#83377])
-- Introduce unit enums for apparent power ([@epenet] - [#83451])
-- Introduce unit enums for irradiance ([@epenet] - [#83414])
-- Add new irradiance device class ([@epenet] - [#83452])
-- Use new device class in tellduslive ([@epenet] - [#83369])
-- Remove str from sensor device class ([@frenck] - [#83391])
-- Update opentherm_gw sensor definitions ([@epenet] - [#83533])
-- Add sensor tests for devolo_home_control ([@Shutgun] - [#74292])
-- Add new sound pressure device class ([@epenet] - [#83453])
-- Introduce unit enums for sound pressure ([@epenet] - [#83450])
-- Use new unit enums in isy994 ([@epenet] - [#83583])
-- Use ApparentPower unit and device class in integrations ([@epenet] - [#83577])
-- Use SoundPressure unit and device class in awair ([@epenet] - [#83582])
-- Use SoundPressure unit and device class in airq ([@epenet] - [#83581])
-- Use SoundPressure unit and device class in point ([@epenet] - [#83580])
-- Use new device class in netatmo ([@epenet] - [#83367])
-- Fix sensor tests in devolo Home Control ([@Shutgun] - [#83586])
-- Use UnitOfSoundPressure in demo ([@epenet] - [#83584])
-- Add entity translations to Renault ([@epenet] - [#83392])
-- Use Irradiance unit and device class in integrations ([@epenet] - [#83576])
-- Use Irradiance device class in tomorrowio ([@epenet] - [#83574])
-- Add power field to switchbot plug ([@konikoni428] - [#83495])
-- Bump dbus-fast to 1.79.0 ([@bdraco] - [#83598])
-- Update intent response ([@synesthesiam] - [#83560])
-- Bump dbus-fast to 1.80.0 ([@bdraco] - [#83601])
-- Use SoundPressure unit and device class in integrations ([@epenet] - [#83585])
-- Add new atmospheric pressure device class ([@epenet] - [#83455])
-- Add support for translating state attributes ([@emontnemery] - [#77028])
-- Make it optional to provide a title when finishing a FlowHandler ([@emontnemery] - [#83534])
-- Use UnitOfElectricCurrent in integrations ([@epenet] - [#83622])
-- Use Frequency and Current device classes in nut ([@epenet] - [#83623])
-- Use DataRate unit and device class in pyload ([@epenet] - [#83611])
-- Use DataRate unit and device class in freebox ([@epenet] - [#83612])
-- Use new unit enums in zha ([@epenet] - [#83633])
-- Update device classes in ebusd ([@epenet] - [#83530])
-- Use native `_attr_` properties for MqttEntity ([@jbouwh] - [#83639])
-- Bump actions/setup-python from 4.3.0 to 4.3.1 (@dependabot - [#83607])
-- Add types package for paho-mqtt ([@cdce8p] - [#83599])
-- Use WATER device class in suez water ([@epenet] - [#83650])
-- Use UnitOfPower.BTU_PER_HOUR in zha ([@epenet] - [#83657])
-- Google Assistant SDK integration ([@tronikos] - [#82328])
-- Use WATER device class in rainmachine ([@epenet] - [#83651])
-- Use device classes in mysensors ([@epenet] - [#83653])
-- Use WATER device class in streamlabswater ([@epenet] - [#83654])
-- Improve MQTT type hints for dict get assignments ([@jbouwh] - [#83634])
-- Use UnitOfVolume in energy integration ([@epenet] - [#83641])
-- Add bluetooth diagnostics to shelly ([@bdraco] - [#83438])
-- Use unit enums in overkiz ([@epenet] - [#83660])
-- Hide Aranet update interval by default ([@aschmitz] - [#83694])
-- Bump dbus-fast to 1.82.0 ([@bdraco] - [#83682])
-- Handle special transit errors for here_travel_time ([@eifinger] - [#83649])
-- Google Sheets: small cleanup ([@tronikos] - [#83685])
-- Add hue wall switch to deconz integration ([@Sommerzeit] - [#83700])
-- Use unit enums in vicare ([@epenet] - [#83648])
-- Adjust device class in xiaomi_miio ([@epenet] - [#83647])
-- Use DataRate unit and device class in integrations ([@epenet] - [#83610])
-- Drop title from repairs flows ([@emontnemery] - [#83627])
-- Reduce log level for linger task/timer ([@elupus] - [#83703])
-- Use GAS device class in smartthings ([@epenet] - [#83658])
-- Fix invalid unit in econet ([@epenet] - [#83656])
-- Use UnitOfVolume in integrations ([@epenet] - [#83646])
-- Try to reconnect right away when disconnected from Shelly Gen2 devices ([@bdraco] - [#83701])
-- Make google calendar fail louder on invalid google_calendars.yaml ([@allenporter] - [#83668])
-- Add homeassistant.helpers.location to loggers for travel_time integrations ([@eifinger] - [#83705])
-- Add support for battery to Yale Access Bluetooth ([@bdraco] - [#83691])
-- Add MVP humidifier support to switchbot ([@bdraco] - [#83696])
-- Connect esphome ble scanner as soon as possible ([@bdraco] - [#83728])
-- Correct deprecated volt units on yalexs_ble sensor ([@bdraco] - [#83738])
-- Bump HAP-python to 4.6.0 ([@bdraco] - [#83729])
-- ESPHome: Use MAC as unique ID ([@balloob] - [#83741])
-- Adjust esphome bluetooth client logging for unique id change ([@bdraco] - [#83742])
-- Bump pynina to 0.2.0 ([@DeerMaximum] - [#83726])
-- Align implementation of the UniFi update platform with the UniFi switch platform ([@Kane610] - [#81821])
-- Rename "Power production this week" vicare sensor ([@oischinger] - [#83771])
-- Match config entries for dlna_dmr based on device MAC, in addition to UDN ([@chishm] - [#74619])
-- Restore remote discovered devices between remote scanner restarts ([@bdraco] - [#83699])
-- Revert "Move esphome gatt services cache to be per device" #81265 ([@bdraco] - [#83793])
-- Add text platform for UniFi Protect ([@AngellusMortis] - [#83674])
-- Improve remote bluetooth scanner diagnostics and add missing test cover ([@bdraco] - [#83796])
-- Do not try to reconnect shelly on disconnected if Home Assistant is stopping ([@bdraco] - [#83805])
-- Remove device class on V_FLOW in mysensors ([@epenet] - [#83806])
-- Use device classes in volkszaehler ([@epenet] - [#83823])
-- Use POWER device class in solarlog ([@epenet] - [#83822])
-- Use device classes in solaredge_local ([@epenet] - [#83821])
-- Drop title from auth flows ([@emontnemery] - [#83628])
-- Fix incorrect usage of 'setup' vs 'set up' ([@bdr99] - [#83774])
-- Use UnitOfPower in integrations [h-r] ([@epenet] - [#83815])
-- Use device classes in sense ([@epenet] - [#83817])
-- Use unit enums in saj ([@epenet] - [#83818])
-- Use device classes in apcupsd ([@epenet] - [#83807])
-- Use POWER device class in aqualogic ([@epenet] - [#83808])
-- Use POWER device class in dte energy bridge ([@epenet] - [#83809])
-- Use POWER device class in eliqonline ([@epenet] - [#83810])
-- Use UnitOfPower in integrations [a-g] ([@epenet] - [#83812])
-- Use POWER device class in enphase_envoy ([@epenet] - [#83811])
-- Add new docs to Diagnostics information ([@AngellusMortis] - [#83767])
-- Bump PyVicare to 2.21.0 ([@oischinger] - [#83770])
-- Update aioqsw to v0.3.1 ([@Noltari] - [#83784])
-- Use UnitOfPower in integrations [s-z] ([@epenet] - [#83826])
-- Enable automatic conversion for pressures ([@epenet] - [#83525])
-- Refactor ted5000 to use entity descriptions ([@epenet] - [#83820])
-- Bump pyswitchbee to 1.7.3 ([@jafar-atili] - [#83748])
-- Refactor waterfurnace to use entity descriptions ([@epenet] - [#83824])
-- Add integration for AirVisual Pro ([@bachya] - [#79770])
-- Remove get_device call in led-ble ([@bdraco] - [#83880])
-- Remove get_device call in switchbot ([@bdraco] - [#83881])
-- bump aiolifx_themes to 0.3.0 ([@Djelibeybi] - [#83877])
-- Add PurpleAir integration ([@bachya] - [#82110])
-- Bump actions/checkout from 3.1.0 to 3.2.0 (@dependabot - [#83894])
-- Remove deprecated apcupsd YAML config ([@yuxincs] - [#83801])
-- Use DATA_SIZE device class in integrations ([@epenet] - [#83895])
-- Use DATA_SIZE device class in netgear lte ([@epenet] - [#83908])
-- Use DATA_SIZE device class in lidarr ([@epenet] - [#83907])
-- Add explanatory comment to metoffice ([@emontnemery] - [#83914])
-- Use UnitOfFrequency in integrations ([@epenet] - [#83915])
-- Fix incorrect device class in goodwe ([@epenet] - [#83917])
-- Use FREQUENCY device class in integrations ([@epenet] - [#83916])
-- Refactor huisbaasje to use entity descriptions ([@epenet] - [#83825])
-- Improve ignore_variance typing ([@cdce8p] - [#83927])
-- Add diagnostics support to PurpleAir ([@bachya] - [#82446])
-- Add stones to mass units ([@epenet] - [#83933])
-- Refactor Huawei LTE to use Entity Description ([@epenet] - [#83904])
-- Refactor fitbit descriptions to use device classes ([@epenet] - [#83936])
-- Move bluetooth watchdog into the scanner base class ([@bdraco] - [#83888])
-- Update intent response ([@synesthesiam] - [#83858])
-- Adjust additional esphome bluetooth debug messages for unique id change ([@bdraco] - [#83955])
-- Try to reconnect disconnected shelly devices as soon as they discovered by zeroconf ([@bdraco] - [#83872])
-- Bump aioshelly to 5.2.0 ([@bdraco] - [#83961])
-- Update intent response ([@synesthesiam] - [#83962])
-- Fix nobo_hub HVAC mode ([@oyvindwe] - [#83947])
-- Ensure AirVisual Pro uses long-running Samba connection ([@bachya] - [#83869])
-- Add integration_type property to AsusWrt manifest ([@ollo69] - [#83960])
-- Use UnitOfTemperature enumerator in AsusWrt ([@ollo69] - [#83958])
-- Move transmission to an updated library ([@engrbm87] - [#83932])
-- Use UnitOfMass in integrations ([@epenet] - [#83930])
-- Add re-auth flow to PurpleAir ([@bachya] - [#83445])
-- Unifi use entity description with sensors ([@Kane610] - [#81930])
-- Add strings to alert integration ([@spacegaier] - [#83926])
-- Bump yalexs_ble to 0.12.0 ([@bdraco] - [#84004])
-- Add integration-type property to androidTV manifest ([@ollo69] - [#84018])
-- Huawei LTE SSDP improvements ([@scop] - [#81643])
-- Bump `pyairvisual` to 2022.12.1 ([@bachya] - [#84013])
-- Improve data entry flow typing ([@emontnemery] - [#83901])
-- Improve data entry flow typing ([@emontnemery] - [#84030])
-- Use UnitOfLength in integrations ([@epenet] - [#84034])
-- Use UnitOfElectricPotential in integrations ([@epenet] - [#84044])
-- Fix incorrect device class in nibe heatpump ([@epenet] - [#84047])
-- Use Unit enums in MELCloud sensors ([@ollo69] - [#84036])
-- Add device classes to bloomsky ([@epenet] - [#84054])
-- Update ESPHome bluetooth repair issue for unique id change and 2022.12.0 ([@bdraco] - [#84026])
-- Fix grammatical error in HomeKit strings ([@DataBitz] - [#84043])
-- Add device classes in tesla wall connector ([@epenet] - [#84048])
-- Move unused function in withings ([@epenet] - [#84089])
-- Refactor withings constant ([@epenet] - [#84095])
-- Rename image integration to image_upload ([@frenck] - [#84063])
-- Split platform attributes in withings ([@epenet] - [#84099])
-- Improve HomeWizard request issue reporting ([@DCSBL] - [#82366])
-- Add device class to withings ([@epenet] - [#84103])
-- Fix prettier [homewizard] ([@cdce8p] - [#84122])
-- Rename Bluetooth active_update_coordinator to active_update_processor ([@bdraco] - [#84115])
-- Add device classes in starline ([@epenet] - [#84049])
-- Add device classes to pool integrations ([@epenet] - [#84050])
-- Bump `brother` and `pysnmplib` ([@bieniu] - [#84107])
-- Fix current_operation when there is no operation_mode in Overkiz DHWP ([@nyroDev] - [#84077])
-- Make manual and manual_mqtt fully asynchronous ([@bonzini] - [#83436])
-- Update pyupgrade to 3.3.1 ([@cdce8p] - [#84148])
-- Update isort to 5.11.3 ([@cdce8p] - [#84147])
-- Google Assistant SDK: Support non en-US language code ([@tronikos] - [#84028])
-- Clean up matter adapter ([@MartinHjelmare] - [#84144])
-- Add dhcp discovery for newer august/yale bridges ([@bdraco] - [#84125])
-- Bump yalexs-ble to 1.12.2 ([@bdraco] - [#84118])
-- Enable strict typing for here_travel_time ([@eifinger] - [#83814])
-- Move speedtestdotnet coordinator to separate file ([@engrbm87] - [#83979])
-- Add state_class to Tradfri battery and air quality sensors ([@J3173] - [#84185])
-- Elmax/alarm_control_panel ([@albertogeniola] - [#75365])
-- Sensor pro fix for negative temperatures ([@Ernst79] - [#84181])
-- Add re-auth flow to AirVisual Pro ([@bachya] - [#84012])
-- Save entry earlier in PurpleAir re-auth flow ([@bachya] - [#84203])
-- Add ability to add/remove PurpleAir sensors in an existing config entry ([@bachya] - [#83440])
-- Add device HmIP-DRDI3 ([@hahn-th] - [#83337])
-- Use DATA_SIZE device class in folder integration ([@epenet] - [#83897])
-- Bump PySwitchbot to 0.29.1 ([@bdraco] - [#84119])
-- Bump aiolifx-themes to 0.4.0 ([@Djelibeybi] - [#84216])
-- Use new unit enumerators in tibber ([@epenet] - [#84222])
-- Use UnitOfEnergy in integrations (o-z) ([@epenet] - [#84221])
-- Use UnitOfEnergy in integrations (a-n) ([@epenet] - [#84220])
-- Bump `nettigo air monitor` library to version 1.6.0 ([@bieniu] - [#84129])
-- Fix manual.alarm_control_panel RestoreEntity bugs ([@bonzini] - [#82990])
-- Use ENERGY device class in landisgyr heat meter ([@epenet] - [#84223])
-- Use ENERGY device class in oru ([@epenet] - [#84225])
-- Bump zeroconf to 0.44.0 ([@bdraco] - [#84166])
-- Use new unit enums in fronius ([@epenet] - [#84224])
-- Use UnitOfVolume in bmw_connected_drive ([@epenet] - [#84228])
-- Use a global const for CONF_UUID ([@michaelarnauts] - [#84093])
-- Bump gassist-text to 0.0.5 ([@tronikos] - [#84161])
-- Upgrade attrs to 22.1.0 ([@boralyl] - [#84205])
-- Clean mysensors test type errors ([@MartinHjelmare] - [#84178])
-- Use new unit enumerators in tuya ([@epenet] - [#84229])
-- Use UnitOfVolume in dsmr_reader ([@epenet] - [#84226])
-- Add POWER device class to goodwe number ([@epenet] - [#84232])
-- Adjust units in lcn ([@epenet] - [#84051])
-- Remove name key from transimssion services ([@engrbm87] - [#83974])
-- Update sentry-sdk to 1.12.1 ([@frenck] - [#84234])
-- Add integration-type property to Nut manifest ([@ollo69] - [#84020])
-- Add support for CCF volume unit ([@epenet] - [#84029])
-- Update coverage to 7.0.0 ([@frenck] - [#84237])
-- Update black to 22.12.0 ([@frenck] - [#84242])
-- Update spotipy to 2.22.0 ([@frenck] - [#84244])
-- Use UnitOfElectricCurrent in integrations ([@epenet] - [#84231])
-- Update watchdog to 2.2.0 ([@frenck] - [#84245])
-- Use a single source of data for switchbot ([@bdraco] - [#84215])
-- Migrate AirVisual Pro devices to the `airvisual_pro` domain ([@bachya] - [#83882])
-- Bump lupupy to 0.2.4 ([@majuss] - [#84252])
-- Remove `airvisual_pro` code from `airvisual` ([@bachya] - [#84254])
-- Use UnitOfPressure in integrations ([@epenet] - [#84230])
-- Remove Deutsche Bahn integration ([@frenck] - [#84236])
-- Fix Styrbar device trigger mapping in deCONZ ([@Kane610] - [#84257])
-- Shuffle some device registry WS code ([@emontnemery] - [#84243])
-- Clean up Notion config flow (and tests) ([@bachya] - [#84007])
-- Implement an active update coordinator for polling ble devices that get data from both advertisements and active connections ([@bdraco] - [#84207])
-- Add foundation for passive scanning support to switchbot ([@bdraco] - [#84260])
-- fix provider name: linky is for electricity. ([@laurent-martin] - [#84273])
-- Add more types to the todoist integration ([@boralyl] - [#84210])
-- Add tests.common.ANY ([@emontnemery] - [#84240])
-- Fix error when describing deCONZ events of removed devices ([@J3173] - [#84194])
-- Fixes some grammar mistakes ([@michaelarnauts] - [#84283])
-- Use dict.setdefault in registry migration code ([@emontnemery] - [#84277])
-- Add minor version to area registry store ([@emontnemery] - [#84280])
-- Correct zamg config flow comments ([@killer0071234] - [#81369])
-- Add aliases to entity registry items ([@emontnemery] - [#84239])
-- Use UnitOfTime in integrations (t-z) ([@epenet] - [#84291])
-- Fix matter websocket reconnect ([@MartinHjelmare] - [#84192])
-- Use UnitOfTime in integrations (h-s) ([@epenet] - [#84289])
-- Use UnitOfTime in integrations (a-g) ([@epenet] - [#84288])
-- Improve the dsmr_reader sensor names ([@Glodenox] - [#84269])
-- Revert the state class removal in dsmr_reader after bugfix ([@Glodenox] - [#84267])
-- Update `gios` library to version 2.3.0 ([@bieniu] - [#84292])
-- Remove scan_interval and manual options from speedtestdotnet ([@engrbm87] - [#84295])
-- Extract Forecast.Solar DataUpdateCoordinator into module ([@frenck] - [#83859])
-- Allow MQTT device trackers to be able to the reset the location name for auto zone inference ([@ShadowJonathan] - [#83952])
-- Bump bthome-ble to 2.4.0 ([@Ernst79] - [#84189])
-- Use UnitOfTemperature in integrations (a-d) ([@epenet] - [#84304])
-- Use UnitOfTemperature in integrations (e-h) ([@epenet] - [#84305])
-- Use UnitOfTemperature in integrations (i-m) ([@epenet] - [#84307])
-- Use UnitOfTemperature in integrations (n-o) ([@epenet] - [#84306])
-- Use UnitOfTemperature in integrations (p-s) ([@epenet] - [#84308])
-- Use UnitOfTemperature in integrations (t-z) ([@epenet] - [#84309])
-- Add aliases to device registry items ([@emontnemery] - [#84246])
-- Bump devolo-plc-api to 0.9.0 ([@Shutgun] - [#84324])
-- Handle not existing arrival/departure keys for here_travel_time ([@eifinger] - [#83754])
-- Code quality improvements for Mastodon ([@frenck] - [#84320])
-- Bump actions/stale from 6.0.1 to 7.0.0 (@dependabot - [#84333])
-- Add aliases to area registry items ([@emontnemery] - [#84294])
-- Add quarter-hour peak consumption sensors ([@Glodenox] - [#84271])
-- Introduce unit enums for volume flow rate ([@epenet] - [#84310])
-- Fix reload race in shelly when device is recently offline ([@bdraco] - [#84328])
-- Bump pyrainbird to 0.7.1 ([@allenporter] - [#84325])
-- Use unit enums in plaato ([@epenet] - [#84341])
-- Use unit enums in tasmota ([@epenet] - [#84342])
-- Use unit enums in airvisual_pro ([@epenet] - [#84346])
-- Use unit enums in honeywell ([@epenet] - [#84344])
-- Add support for translating custom attribute state ([@emontnemery] - [#83386])
-- Use unit enums in energy and sensor ([@epenet] - [#84343])
-- Use UnitOfVolumeFlowRate in integrations ([@epenet] - [#84348])
-- Bump PySwitchbot to 0.30.0 ([@bdraco] - [#84347])
-- Use unit enums in nexia ([@epenet] - [#84349])
-- Use unit enums in mold indicator ([@epenet] - [#84350])
-- Use unit enums in elkm1 ([@epenet] - [#84351])
-- Use unit enums in ruuvitag_ble ([@epenet] - [#84352])
-- Use unit enums in sensirion_ble ([@epenet] - [#84353])
-- Adjust units in lcn ([@epenet] - [#84356])
-- Update pyotp to 2.8.0 ([@frenck] - [#84339])
-- Add missing preset for overkiz Atlantic APC heating zone ([@nyroDev] - [#84008])
-- Update Blink 2FA flow description ([@timrogers] - [#84362])
-- Adjust units in lcn ([@epenet] - [#84365])
-- Prevent use of deprecated units ([@epenet] - [#83384])
-- Add ZHA Zeroconf discovery for SLZB-06 ([@Tarik2142] - [#84111])
-- Add filter for duplicate NINA warnings ([@DeerMaximum] - [#84069])
-- Zamg api timestamp issue fix ([@killer0071234] - [#84143])
-- Bump here_transit/here_routing and Implement backoff mechanism for here_travel_time ([@eifinger] - [#83976])
-- Add external handling in Overkiz AtlanticElectricalHeaterWithAdjustableTemperatureSetPoint ([@nyroDev] - [#84010])
-- Add sensor unit of measurement validation for device classes ([@frenck] - [#84366])
-- Add matter node added subscription ([@MartinHjelmare] - [#84377])
-- Fix google calendar recurrence rule create and view ([@allenporter] - [#84330])
-- Don't allow google calendar create/delete for yaml/search calendars ([@allenporter] - [#83604])
-- Update types packages ([@cdce8p] - [#84381])
-- Less tasks when receiving SSDP messages ([@StevenLooman] - [#84186])
-- Fix incorrect power factor device class usage in Fronius ([@frenck] - [#84374])
-- Fix incorrect voc device class usage in Deconz sensors ([@frenck] - [#84371])
-- Fix incorrect illuminance device class usage in Broadlink ([@frenck] - [#84373])
-- Fix incorrect co device class usage in GIOS ([@frenck] - [#84379])
-- Fix uom/device class mismatches in tests ([@frenck] - [#84372])
-- Use selector in AndroidTV option flow form ([@ollo69] - [#83761])
-- Update isort to 5.11.4 ([@cdce8p] - [#84406])
-- Improve error message when an automation fails to validate ([@emontnemery] - [#83977])
-- Add enum device class and translations to DSMR Active tariff sensor ([@J3173] - [#84253])
-- Fix issues with Color temperature conversions in Hue ([@marcelveldt] - [#83982])
-- Update actions/cache to 3.2.0 + new restore action ([@cdce8p] - [#84408])
-- Add support for entity aliases to Google Assistant ([@frenck] - [#84405])
-- Bump zeroconf to 0.47.0 ([@bdraco] - [#84420])
-- Add myself as a codeowner for rainbird ([@allenporter] - [#84421])
-- Replace async_schedule_update_ha_state for manual and manual_mqtt ([@jbouwh] - [#84395])
-- Fix incorrect signal strength device class usage in Rituals Genie ([@frenck] - [#84376])
-- Restore speed when turning a Tasmota fan back on ([@emontnemery] - [#84337])
-- String formatting and max line length - Part 1 ([@frenck] - [#84390])
-- Additional tests to improve coverage of manual and manual_mqtt ([@jbouwh] - [#84424])
-- Fix flaky automation test ([@emontnemery] - [#84428])
-- Fix incorrect voltage device class usage in RuuviTag BLE ([@frenck] - [#84380])
-- String formatting and max line length - Part 2 ([@frenck] - [#84393])
-- Improve script config tests ([@emontnemery] - [#84433])
-- Bump plexapi to 4.13.2 ([@jjlawren] - [#84416])
-- Bump yalexs-ble to 1.12.3 ([@bdraco] - [#84414])
-- Split out part of update sensor to a common UniFi entity class ([@Kane610] - [#84262])
-- String formatting and max line length - Part 3 ([@frenck] - [#84394])
-- Remove front matter parsing in homeassistant_alerts ([@ludeeus] - [#83980])
-- Fix DHWP overkiz_to_operation_mode creation list ([@nyroDev] - [#83885])
-- Add Ecobee Smart Enhanced ([@FuzzyMistborn] - [#83666])
-- Improve error message when a script fails to validate ([@emontnemery] - [#84438])
-- Fix title of Matter integration ([@marcelveldt] - [#84385])
-- Add firmware update entity for Litter-Robot 4 ([@natekspencer] - [#83590])
-- Fix Matter param order for subscribing ([@balloob] - [#84460])
-- Use first refresh method from data update coordinator in PI-Hole integration ([@mib1185] - [#84453])
-- Strip whitespace from application credentials ([@allenporter] - [#84461])
-- Upgrade ciso8601 to 2.3.0 ([@frenck] - [#84465])
-- ESPHome: do not set expected_name on APIClient ([@jesserockz] - [#84471])
-- Move Rainbird to async client library ([@allenporter] - [#84417])
-- Install all test requirements in bootstrap ([@jesserockz] - [#84469])
-- Test conversation WS API ([@balloob] - [#84466])
-- Replace attrs with dataclasses in Core exceptions ([@frenck] - [#84473])
-- Make all ARMED states available for manual_mqtt ([@bonzini] - [#84264])
-- Bump actions/setup-python from 4.3.1 to 4.4.0 (@dependabot - [#84488])
-- Round illuminance value in ZHA integration ([@bieniu] - [#84500])
-- String formatting and max line length - Part 4 ([@frenck] - [#84445])
-- Replace attrs with dataclasses in hassfest ([@frenck] - [#84475])
-- String formatting and max line length - Part 5 ([@frenck] - [#84501])
-- Switch to a different local Bluetooth adapter when one runs out of connection slots ([@bdraco] - [#84331])
-- Add blebox discovery/zeroconf ([@riokuu] - [#83837])
-- Bump yalexs_ble to 1.12.5 ([@bdraco] - [#84517])
-- Try the next best adapter after a BLE connection fails ([@bdraco] - [#84512])
-- Fix flaky Nina CI test ([@balloob] - [#84522])
-- Cleanup rainbird controller setup as feedback from previous PR ([@allenporter] - [#84504])
-- Bump pySwitchbot to 0.30.1 to fix a deadlock when services are missing ([@bdraco] - [#84521])
-- Bump zeroconf to 0.47.1 ([@bdraco] - [#84523])
-- Update nibe to 1.6.0 ([@elupus] - [#84449])
-- String formatting and max line length - Part 6 ([@frenck] - [#84525])
-- Bump zamg from 0.2.1 to 0.2.2 ([@killer0071234] - [#84526])
-- Bump actions/cache from 3.2.0 to 3.2.1 (@dependabot - [#84565])
-- Add mysensors binary sensor tests ([@MartinHjelmare] - [#84580])
-- Deprecate `set_doorbell_message` UniFi Protect service ([@AngellusMortis] - [#83675])
-- Deprecate the UniFi Protect Detected Object sensor ([@AngellusMortis] - [#83480])
-- Add mysensors switch tests ([@MartinHjelmare] - [#84585])
-- Bump pySwitchbot to 0.31.0 ([@bdraco] - [#84586])
-- Add mysensors device tracker tests ([@MartinHjelmare] - [#84589])
-- Add strict typing to simplepush ([@engrbm87] - [#84598])
-- Add strict typing to speedtestdotnet ([@engrbm87] - [#84597])
-- Fix F602 key repeated ([@yuvalabou] - [#84531])
-- String formatting and max line length - Part 7 ([@frenck] - [#84532])
-- Add recommended actions to NINA ([@DeerMaximum] - [#83775])
-- Add support for covers in Prometheus metrics ([@spyder007] - [#83763])
-- Remove lumen from Illuminance units ([@epenet] - [#84386])
-- Use Object selector for AndroidTV detection rules option ([@ollo69] - [#84412])
-- Update xknx to 2.2.0 ([@farmio] - [#84609])
-- Add mysensors light tests ([@MartinHjelmare] - [#84606])
-- Add Plugwise climate preset translations ([@frenck] - [#84617])
-- Clean mysensors test fixture loading ([@MartinHjelmare] - [#84618])
-- Add mysensors climate tests ([@MartinHjelmare] - [#84619])
-- Add mysensors cover tests ([@MartinHjelmare] - [#84626])
-- Clean mysensors update callbacks ([@MartinHjelmare] - [#84629])
-- Add `cooldown` and `respond_to_read` options for KNX expose ([@farmio] - [#84613])
-- Improve `lookin` generic typing ([@cdce8p] - [#84636])
-- Improve `gogogate2` generic typing ([@cdce8p] - [#84632])
-- KNX ConfigFlow: Validate contents of knxkeys file ([@farmio] - [#84411])
-- Return unavailable if Govee BLE sensor is in error ([@PierreAronnax] - [#84547])
-- Add climate platform to Mazda integration ([@bdr99] - [#75037])
-- Add reolink IP NVR/Camera integration ([@starkillerOG] - [#84081])
-- Improve `rainbird` generic typing ([@cdce8p] - [#84642])
-- Improve `ovo_energy` generic typing ([@cdce8p] - [#84641])
-- Improve `rdw` generic typing ([@cdce8p] - [#84643])
-- Improve `google` calendar generic typing ([@cdce8p] - [#84633])
-- Improve `kostal_plenticore` generic typing ([@cdce8p] - [#84634])
-- Improve `laundrify` generic typing ([@cdce8p] - [#84635])
-- Improve `lyric` generic typing ([@cdce8p] - [#84637])
-- Add Local calendar edit support ([@allenporter] - [#84141])
-- Use debouncer in mysensors ([@MartinHjelmare] - [#84638])
-- Improve `totalconnect` generic typing ([@cdce8p] - [#84650])
-- Improve `synology_dsm` generic typing ([@cdce8p] - [#84649])
-- Improve `surepetcare` generic typing ([@cdce8p] - [#84647])
-- Improve `steam_online` generic typing ([@cdce8p] - [#84646])
-- Update wled to 0.15.0 ([@frenck] - [#84639])
-- Improve DataUpdateCoordinator typing in integrations (1) ([@cdce8p] - [#84655])
-- Improve DataUpdateCoordinator typing in integrations (2) ([@cdce8p] - [#84656])
-- Improve DataUpdateCoordinator typing in integrations (3) ([@cdce8p] - [#84657])
-- Improve DataUpdateCoordinator typing in integrations (4) ([@cdce8p] - [#84658])
-- ISY994: Bump pyisy to 3.0.9 ([@shbatm] - [#84654])
-- Add IPv6 support to snmp sensor ([@stgraber] - [#84607])
-- Fix thundering heard in setup_again when there are many integrations ([@bdraco] - [#84670])
-- Avoid creating a task in the bluetooth watchdog when everything is OK ([@bdraco] - [#84669])
-- Switch to orjson for tests ([@elupus] - [#84674])
-- Add support for SwitchBot Lock ([@dsypniewski] - [#84673])
-- Fix SwitchBot Lock test ([@dsypniewski] - [#84682])
-- Bump actions/cache from 3.2.1 to 3.2.2 (@dependabot - [#84683])
-- Improve `omnilogic` generic typing ([@cdce8p] - [#84686])
-- Improve `meteo_france` generic typing ([@cdce8p] - [#84685])
-- KNX ConfigFlow: add selection of secure tunnel endpoint ([@farmio] - [#84651])
-- Fix zha RMS voltage ([@MattWestb] - [#84689])
-- Add nibe heat pump alarm reset button ([@elupus] - [#79427])
-- Switch to pytest-freezer ([@elupus] - [#84680])
-- Update frontend to 20221228.0 ([@bramkragten] - [#84696])
-- airzone: update aioairzone to v0.5.2 ([@Noltari] - [#84690])
-- Fix handling of CoAP 404 in homekit_controller ([@Jc2k] - [#84700])
-- Improve `risco` generic typing ([@cdce8p] - [#84644])
-- Bump python matter server to 1.0.8 ([@marcelveldt] - [#84692])
-- Update apprise to 1.2.1 ([@hmmbob] - [#84705])
-- Remove deprecated tankerkoenig YAML config ([@mib1185] - [#84711])
-- Gracefully handle caldav event with missing summary ([@allenporter] - [#84719])
-- water_heater: Add unsupported states ([@oischinger] - [#84720])
-- Remove incorrect unit for AirVisual AQI sensor ([@bachya] - [#84723])
-- Fix incorrect values for AirVisual Pro sensors ([@bachya] - [#84725])
-- Fix and upgrade minio integration ([@tkislan] - [#84545])
-- Bump pynetgear to 0.10.9 ([@starkillerOG] - [#84733])
-- Fix UUID normalisation for vendor extensions in homekit_controller thread transport ([@Jc2k] - [#84746])
-- Check google calendar API scope to determine if write access is enabled ([@allenporter] - [#84749])
-- Catch vicare errors when deactivating preset fails ([@oischinger] - [#84778])
-- Only subscribe to specific UniFi object ID ([@Kane610] - [#84787])
-- Remove `ozone` device class from OpenUV sensor ([@bachya] - [#84791])
-- Don't attempt setup on migrated AirVisual Pro in the `airvisual` domain ([@bachya] - [#84796])
-- Deprecate YAML config in PI-Hole ([@mib1185] - [#84797])
-- Fix AirVisual Pro sensors with incorrect units for their device classes ([@bachya] - [#84800])
-- Correct missing alarm reset button on nibe ([@elupus] - [#84809])
-- Fix thermobeacon WS08 models that identify with manufacturer_id 27 ([@bdraco] - [#84812])
-- ISY994: Bump PyISY to 3.0.10 ([@shbatm] - [#84821])
-- Actually try port when finding next available port for ssdp server ([@StevenLooman] - [#84206])
-- Fix growatt identification issue ([@muppet3000] - [#84628])
-- Enable unit conversion for DATA_RATE ([@epenet] - [#84698])
-- Enable unit conversion for DATA_SIZE ([@epenet] - [#84699])
-- Use pycarwings2 2.14 ([@filcole] - [#84792])
-- Add mV as a unit for voltage and enable conversions ([@jbouwh] - [#84805])
-- Add mA to SensorDeviceClass.CURRENT units ([@SukramJ] - [#84492])
-- Add option to retrieve SwitchBot Lock encryption key through config flow ([@dsypniewski] - [#84830])
-- Redesign and refactor Bravia TV config_flow ([@Drafteed] - [#84832])
-- Update frontend to 20221230.0 ([@bramkragten] - [#84842])
-- Add availability property to DSMR sensors ([@frenck] - [#84848])
-- Ensure AirVisual Pro migration includes device and entity customizations ([@bachya] - [#84798])
-- Bump pybravia to 0.2.5 ([@Drafteed] - [#84835])
-- Do not validate device classes when entity state is unknown ([@frenck] - [#84860])
-- Only reflect unavailable state in DSMR when disconnected ([@frenck] - [#84862])
-- Bump aiounifi to v43 ([@Kane610] - [#84864])
-- Bump pyroon library to 0.1.2. ([@pavoni] - [#84865])
-- Bump pyeconet to 0.1.17 ([@w1ll1am23] - [#84868])
-- Bump motionblinds to 0.6.14 ([@starkillerOG] - [#84873])
-- Process late feedback for Reolink ([@starkillerOG] - [#84884])
-- Small fixes for SwitchBot Locks ([@bdraco] - [#84888])
-- Don't include distance in PurpleAir sensor selector ([@bachya] - [#84893])
-- Fix issues with PurpleAir sensor device class and unit ([@bachya] - [#84896])
-- Use serial number for AirVisal Pro config entry unique ID ([@bachya] - [#84902])
-- Google Assistant SDK: Log command and response ([@tronikos] - [#84904])
-- Fix free/busy google calendars ([@allenporter] - [#84907])
-- Bump pydeconz to v106 ([@Kane610] - [#84914])
-- Fix haveibeenpwned user-agent string ([@ChopperRob] - [#84919])
-- Fix Climate device HVAC mode trigger UI ([@allenporter] - [#84930])
-- Fix failing HomeKit Controller diagnostics tests ([@bdraco] - [#84936])
-- Bump pySwitchbot to 0.36.1 ([@bdraco] - [#84937])
-- Fix caldav calendars with custom timezones ([@allenporter] - [#84955])
-- Handle not available add-on in hassio add-on manager ([@MartinHjelmare] - [#84943])
-- Consider 95% as closed for Motion blinds venetian blinds ([@starkillerOG] - [#84872])
-- Handle not available add-on in hassio add-on manager ([@MartinHjelmare] - [#84943])
-- Revert "Add aliases to device registry items" ([@emontnemery] - [#84976])
-- Bump motionblinds to 0.6.15 ([@starkillerOG] - [#84994])
-- Bump ZHA quirks ([@dmulcahey] - [#85004])
-- Bump home-assistant-bluetooth to 1.9.1 ([@bdraco] - [#85005])
-- Update Tibber lib to 0.26.7. Improve error handling of realtime data ([@Danielhiversen] - [#85008])
-- Update frontend to 20230102.0 ([@bramkragten] - [#85010])
-- Switch to reolink-aio ([@starkillerOG] - [#85014])
-- Bump pyatmo to v7.5.0 ([@cgtobi] - [#85016])
-- Bump httpx to 0.23.2 ([@bdraco] - [#85023])
-- Bump slixmpp to 1.8.3 ([@balloob] - [#85031])
-- Fix bluetooth not being loaded with esphome proxies when removed from default_config ([@bdraco] - [#85032])
-- Fix failing HomeKit Controller diagnostics tests ([@bdraco] - [#84936])
-- 2022.12.9 ([@balloob] - [#85030])
-- Fix integer only LCN variable values ([@alengwenus] - [#85035])
-- Update adguard to 0.6.1 ([@frenck] - [#85052])
-- Remove workaround for reloading PurpleAir upon device removal ([@bachya] - [#85086])
-- Do not reset current selection on reconfig or MQTT select ([@jbouwh] - [#85099])
-- Allow MQTT device_class or state_class to be set as `None` ([@jbouwh] - [#85106])
-- Update frontend to 20230104.0 ([@bramkragten] - [#85107])
-- Remove illuminance device class for sensors in devolo Home Control ([@Shutgun] - [#85108])
-- Handle zone exception when setting up Cloudflare ([@ludeeus] - [#85110])
+- 为 nibe 热泵添加气候实体（[@elupus] - [#78952]）
+- 将版本提升至 2023.1.0dev0（[@frenck] - [#83025]）
+- 为实体添加 `translation_key` 属性（[@emontnemery] - [#82701]）
+- 将 python-fullykiosk 升级到 0.0.12（[@r01k] - [#83029]）
+- 为 google_translate 添加方言支持（[@toddejohnson] - [#81768]）
+- 将 debugpy 更新到 1.6.4（[@frenck] - [#83042]）
+- 从 Tibber 诊断信息中移除 home id（[@Danielhiversen] - [#83066]）
+- 为 Google 日历事件添加创建和删除功能（[@allenporter] - [#83034]）
+- 为传感器实体添加枚举 device_class 和状态选项属性（[@frenck] - [#82489]）
+- 修复部分 CI 运行的 glob 模式（[@cdce8p] - [#83086]）
+- 为部分 hassio API 添加类型注解（[@emontnemery] - [#83103]）
+- 迁移 Tuya 翻译（[@frenck] - [#83105]）
+- 为 diagnostics 启用严格类型检查（[@emontnemery] - [#83053]）
+- 审查 AsusWRT 传感器测试（[@ollo69] - [#71307]）
+- 修复近期 overkiz 代码中的小编码风格问题（[@nyroDev] - [#82966]）
+- 为购物清单添加删除条目的支持（[@spacegaier] - [#82992]）
+- 为 analytics 启用严格类型检查（[@emontnemery] - [#83119]）
+- 在 HomeKit Controller 中使用枚举传感器设备类别（[@frenck] - [#83109]）
+- 将 aiobafi6 更新到 0.7.3（[@bdraco] - [#83073]）
+- 简化 diagnostics.DownloadDiagnosticsView（[@emontnemery] - [#83116]）
+- 为 raspberry_pi 启用严格类型检查（[@emontnemery] - [#83123]）
+- 为 hardkernel 启用严格类型检查（[@emontnemery] - [#83122]）
+- 为 homeassistant 硬件集成启用严格类型检查（[@emontnemery] - [#83121]）
+- 处理购物清单 websockets 的审查意见（[@spacegaier] - [#83143]）
+- 在气候实体中使用 UnitOfTemperature [m-s]（[@epenet] - [#83131]）
+- 移除 websocket API 中可用的 matter 服务（[@MartinHjelmare] - [#83151]）
+- 将 pycomfoconnect 更新到 0.5.1（[@michaelarnauts] - [#83124]）
+- 在 PrusaLink 中使用枚举传感器设备类别（[@frenck] - [#83107]）
+- 在 Moon 中使用枚举传感器设备类别（[@frenck] - [#83108]）
+- 将 elkm1 库升级到 2.2.1（[@gwww] - [#83026]）
+- 修复 OpenUV 覆盖范围（[@bachya] - [#83203]）
+- 将 yalexs-ble 升级到 1.10.3（[@bdraco] - [#83216]）
+- 将 nibe 升级到 1.5.0（[@elupus] - [#83185]）
+- 在 demo 中使用单位枚举（[@epenet] - [#83130]）
+- 在气候实体中使用 UnitOfTemperature [a-f]（[@epenet] - [#83125]）
+- 在 MQTT 调试日志中添加 QoS（[@jbouwh] - [#83195]）
+- 从 html5 中移除已弃用的 GCM API（[@milanmeu] - [#83229]）
+- 处理 KNX 流程测试的后期审查意见（[@farmio] - [#83208]）
+- 微调 black 配置（[@scop] - [#83230]）
+- 使用 LIFX 分组名称为每个设备填充 suggested_area（[@Djelibeybi] - [#83259]）
+- 将 aiolookin 升级到 1.0.0（[@ANMalko] - [#83198]）
+- 为 hardware 启用严格类型检查（[@emontnemery] - [#83120]）
+- 代码风格改进 [alexa]（[@cdce8p] - [#83258]）
+- 将 dessant/lock-threads 从 3 升级到 4（@dependabot - [#83273]）
+- 在气候实体中使用 UnitOfTemperature [t-z]（[@epenet] - [#83129]）
+- 在 UptimeRobot 中使用枚举传感器设备类别（[@frenck] - [#83111]）
+- 在气候实体中使用 UnitOfTemperature [g-l]（[@epenet] - [#83127]）
+- 将 @kamiyo 添加为 nws 的代码所有者（[@kamiyo] - [#83171]）
+- 在 DNSIP 集成中为 AAAA 记录回退到 v4 解析器（[@gjohansson-ST] - [#82740]）
+- 在 water_heater 实体中使用 UnitOfTemperature（[@epenet] - [#83132]）
+- 迁移 Plugwise 翻译（[@frenck] - [#83286]）
+- 升级 Garage Amsterdam 的软件包（[@klaasnicolaas] - [#83167]）
+- 在 Tomorrow.io 中使用枚举传感器设备类别（[@frenck] - [#83293]）
+- 迁移 HomeKit Controller 翻译（[@frenck] - [#83304]）
+- 迁移 WLED 翻译（[@frenck] - [#83296]）
+- 在 homematic 中使用新设备类别（[@epenet] - [#83303]）
+- 迁移 LaMetric 翻译（[@frenck] - [#83298]）
+- 迁移 Xiaomi Miio 翻译（[@frenck] - [#83300]）
+- 在 Season 中使用枚举传感器设备类别（[@frenck] - [#83301]）
+- 迁移 MusicCast 翻译（[@frenck] - [#83305]）
+- 迁移 TOLO Sauna 翻译（[@frenck] - [#83306]）
+- 迁移 Logitech Harmony Hub 翻译（[@frenck] - [#83308]）
+- 迁移 Demo 翻译（[@frenck] - [#83294]）
+- 将 pylint 更新到 2.15.8（[@cdce8p] - [#83311]）
+- 在 Nettigo Air Monitor 中使用枚举传感器设备类别（[@frenck] - [#83314]）
+- 重构集成支持以移除自定义单位转换（[@emontnemery] - [#83228]）
+- 迁移 Tractive 翻译（[@frenck] - [#83321]）
+- 在单位转换中使用 UnitOfVolume（[@epenet] - [#83292]）
+- 在 meteoclimatic 中使用新设备类别（[@epenet] - [#83327]）
+- 在 openweathermap 中使用新设备类别（[@epenet] - [#83331]）
+- 在 aemet 中使用新设备类别（[@epenet] - [#83315]）
+- 在 environment canada 中使用新设备类别（[@epenet] - [#83297]）
+- 在 homematicip_cloud 中使用属性（[@epenet] - [#83295]）
+- 更新 litterrobot 集成以支持长期统计（[@AliceGrey] - [#83269]）
+- 在 AirVisual 中使用枚举传感器设备类别（[@frenck] - [#83316]）
+- 迁移 Overkiz select 翻译（[@frenck] - [#83324]）
+- 在 meteo_france 中使用新设备类别（[@epenet] - [#83325]）
+- 引入 UnitOfTime 枚举（[@epenet] - [#83288]）
+- 引入 UnitOfFrequency 枚举（[@epenet] - [#83289]）
+- 清理 Zodiac（[@frenck] - [#83334]）
+- 迁移 UniFi Protect 翻译（[@frenck] - [#83338]）
+- 在 ambient_station 中使用新设备类别（[@epenet] - [#83322]）
+- 引入电流和电压的单位枚举（[@epenet] - [#83287]）
+- 引入信息量和数据速率的单位枚举（[@epenet] - [#83291]）
+- 为非数值传感器验证状态类别和测量单位（[@frenck] - [#83344]）
+- 从 Kostal Plenticore select 中移除未使用的设备类别（[@frenck] - [#83329]）
+- 调整 nibe 热泵气候的错误消息并添加回调（[@elupus] - [#83027]）
+- 迁移 Wolf SmartSet Service 翻译（[@frenck] - [#83323]）
+- 在 Overkiz 中使用枚举传感器设备类别（[@frenck] - [#83342]）
+- 迁移 Sensibo 翻译（[@frenck] - [#83310]）
+- 在 buienradar 中使用新设备类别（[@epenet] - [#83363]）
+- 在 rflink 中使用新枚举（[@epenet] - [#83371]）
+- 为 MQTT websocket_subscribe 添加 QoS 参数（[@jbouwh] - [#83241]）
+- 在测试参数化中使用元组（[@epenet] - [#83379]）
+- 在 rfxtrx 中使用新设备类别（[@epenet] - [#83368]）
+- 在 ecowitt 中使用新设备类别（[@epenet] - [#83364]）
+- 在 metoffice 中使用新设备类别（[@epenet] - [#83366]）
+- 在 trafikverket weatherstation 中使用新设备类别（[@epenet] - [#83370]）
+- 在 lacrosse view 中使用新设备类别（[@epenet] - [#83365]）
+- 允许在降水量单位中使用厘米（[@epenet] - [#83360]）
+- 在 darksky 中使用新设备类别（[@epenet] - [#83362]）
+- 在 zamg 中使用新设备类别（[@epenet] - [#83361]）
+- 为 vallox 添加风扇速度控制（[@yozik04] - [#82548]）
+- 在 Litter-Robot 中使用枚举传感器设备类别（[@frenck] - [#83290]）
+- 从 Renault select 中移除未使用的设备类别（[@frenck] - [#83330]）
+- 从 Hue 连接性传感器中移除无效的设备类别（[@frenck] - [#83388]）
+- 在 accuweather 中使用新设备类别（[@epenet] - [#83318]）
+- 修复 meteoclimatic 风向的图标（[@frenck] - [#83390]）
+- 在 nws 中使用新设备类别（[@kamiyo] - [#83172]）
+- 在 ESPHome 中使用 CoverDeviceClass（[@frenck] - [#83395]）
+- 在 Dynalite 中使用 CoverDeviceClass（[@frenck] - [#83394]）
+- Blebox 为气候添加 thermoBox（[@riokuu] - [#81090]）
+- 从 update 设备类别中移除 str（[@frenck] - [#83399]）
+- 从 switch 设备类别中移除 str（[@frenck] - [#83400]）
+- 从 humidifier 设备类别中移除 str（[@frenck] - [#83397]）
+- 从 binary sensor 设备类别中移除 str（[@frenck] - [#83393]）
+- 从 media player 设备类别中移除 str（[@frenck] - [#83398]）
+- 在 number 实体中强制使用 NumberDeviceClass（[@frenck] - [#83402]）
+- 从 cover 设备类别中移除 str（[@frenck] - [#83396]）
+- 现代化 Image Processing 类型（[@frenck] - [#83405]）
+- 在 alexa 中使用新单位枚举（[@epenet] - [#83409]）
+- 为 Shelly 添加 Plus WallDimmer US 支持（[@thecode] - [#83385]）
+- 在 arwn 中使用新设备类别（[@epenet] - [#83406]）
+- 提升 zwave_js 测试覆盖率（[@raman325] - [#83372]）
+- 为 nibe 添加型号和版本的更新（[@elupus] - [#83347]）
+- 将 grpcio(-status) 升级到 1.51.1（[@frenck] - [#83420]）
+- 在 helpers 中使用新单位枚举（[@epenet] - [#83387]）
+- 将 google-cloud-pubsub 升级到 2.13.11（[@frenck] - [#83419]）
+- Shelly 代码质量 - 使用属性获取状态（[@thecode] - [#83421]）
+- 重构 Fully Kiosk 并添加日志详情（[@r01k] - [#83028]）
+- 将 @nyroDev 添加为 overkiz 的代码所有者（[@nyroDev] - [#83456]）
+- 为 Ambient Station 添加漏水检测器支持（[@jpettitt] - [#83357]）
+- 将 matter 团队设为 matter 的代码所有者（[@MartinHjelmare] - [#83506]）
+- 将 pylitterbot 升级到 2022.12.0（[@natekspencer] - [#83490]）
+- 添加新的数据大小设备类别（[@epenet] - [#83376]）
+- 为对话和意图响应添加语言（[@synesthesiam] - [#83486]）
+- 为包含抽象方法的类添加 abc.ABC（[@emontnemery] - [#83546]）
+- 添加新的数据速率设备类别（[@epenet] - [#83377]）
+- 引入视在功率的单位枚举（[@epenet] - [#83451]）
+- 引入辐照度的单位枚举（[@epenet] - [#83414]）
+- 添加新的辐照度设备类别（[@epenet] - [#83452]）
+- 在 tellduslive 中使用新设备类别（[@epenet] - [#83369]）
+- 从 sensor 设备类别中移除 str（[@frenck] - [#83391]）
+- 更新 opentherm_gw 传感器定义（[@epenet] - [#83533]）
+- 为 devolo_home_control 添加传感器测试（[@Shutgun] - [#74292]）
+- 添加新的声压设备类别（[@epenet] - [#83453]）
+- 引入声压的单位枚举（[@epenet] - [#83450]）
+- 在 isy994 中使用新单位枚举（[@epenet] - [#83583]）
+- 在集成中使用视在功率单位和设备类别（[@epenet] - [#83577]）
+- 在 awair 中使用声压单位和设备类别（[@epenet] - [#83582]）
+- 在 airq 中使用声压单位和设备类别（[@epenet] - [#83581]）
+- 在 point 中使用声压单位和设备类别（[@epenet] - [#83580]）
+- 在 netatmo 中使用新设备类别（[@epenet] - [#83367]）
+- 修复 devolo Home Control 中的传感器测试（[@Shutgun] - [#83586]）
+- 在 demo 中使用 UnitOfSoundPressure（[@epenet] - [#83584]）
+- 为 Renault 添加实体翻译（[@epenet] - [#83392]）
+- 在集成中使用辐照度单位和设备类别（[@epenet] - [#83576]）
+- 在 tomorrowio 中使用辐照度设备类别（[@epenet] - [#83574]）
+- 为 switchbot 插座添加功率字段（[@konikoni428] - [#83495]）
+- 将 dbus-fast 升级到 1.79.0（[@bdraco] - [#83598]）
+- 更新意图响应（[@synesthesiam] - [#83560]）
+- 将 dbus-fast 升级到 1.80.0（[@bdraco] - [#83601]）
+- 在集成中使用声压单位和设备类别（[@epenet] - [#83585]）
+- 添加新的气压设备类别（[@epenet] - [#83455]）
+- 添加对状态属性翻译的支持（[@emontnemery] - [#77028]）
+- 在完成 FlowHandler 时将标题设为可选（[@emontnemery] - [#83534]）
+- 在集成中使用 UnitOfElectricCurrent（[@epenet] - [#83622]）
+- 在 nut 中使用频率和电流设备类别（[@epenet] - [#83623]）
+- 在 pyload 中使用数据速率单位和设备类别（[@epenet] - [#83611]）
+- 在 freebox 中使用数据速率单位和设备类别（[@epenet] - [#83612]）
+- 在 zha 中使用新单位枚举（[@epenet] - [#83633]）
+- 更新 ebusd 中的设备类别（[@epenet] - [#83530]）
+- 为 MqttEntity 使用原生 `_attr_` 属性（[@jbouwh] - [#83639]）
+- 将 actions/setup-python 从 4.3.0 升级到 4.3.1（@dependabot - [#83607]）
+- 为 paho-mqtt 添加类型包（[@cdce8p] - [#83599]）
+- 在 suez water 中使用 WATER 设备类别（[@epenet] - [#83650]）
+- 在 zha 中使用 UnitOfPower.BTU_PER_HOUR（[@epenet] - [#83657]）
+- Google Assistant SDK 集成（[@tronikos] - [#82328]）
+- 在 rainmachine 中使用 WATER 设备类别（[@epenet] - [#83651]）
+- 在 mysensors 中使用设备类别（[@epenet] - [#83653]）
+- 在 streamlabswater 中使用 WATER 设备类别（[@epenet] - [#83654]）
+- 改进 MQTT 字典 get 赋值的类型提示（[@jbouwh] - [#83634]）
+- 在 energy 集成中使用 UnitOfVolume（[@epenet] - [#83641]）
+- 为 shelly 添加蓝牙诊断（[@bdraco] - [#83438]）
+- 在 overkiz 中使用单位枚举（[@epenet] - [#83660]）
+- 默认隐藏 Aranet 更新间隔（[@aschmitz] - [#83694]）
+- 将 dbus-fast 升级到 1.82.0（[@bdraco] - [#83682]）
+- 处理 here_travel_time 的特殊交通错误（[@eifinger] - [#83649]）
+- Google Sheets：小幅清理（[@tronikos] - [#83685]）
+- 为 deconz 集成添加 Hue 墙壁开关（[@Sommerzeit] - [#83700]）
+- 在 vicare 中使用单位枚举（[@epenet] - [#83648]）
+- 调整 xiaomi_miio 中的设备类别（[@epenet] - [#83647]）
+- 在集成中使用数据速率单位和设备类别（[@epenet] - [#83610]）
+- 从修复流程中移除标题（[@emontnemery] - [#83627]）
+- 降低 linger 任务/计时器的日志级别（[@elupus] - [#83703]）
+- 在 smartthings 中使用 GAS 设备类别（[@epenet] - [#83658]）
+- 修复 econet 中的无效单位（[@epenet] - [#83656]）
+- 在集成中使用 UnitOfVolume（[@epenet] - [#83646]）
+- 当与 Shelly Gen2 设备断开连接时立即尝试重新连接（[@bdraco] - [#83701]）
+- 让 Google 日历在 google_calendars.yaml 无效时更明显地报错（[@allenporter] - [#83668]）
+- 将 homeassistant.helpers.location 添加到 travel_time 集成的日志记录器中（[@eifinger] - [#83705]）
+- 为 Yale Access Bluetooth 添加电池支持（[@bdraco] - [#83691]）
+- 为 switchbot 添加 MVP 加湿器支持（[@bdraco] - [#83696]）
+- 尽快连接 esphome 蓝牙扫描器（[@bdraco] - [#83728]）
+- 修正 yalexs_ble 传感器上已弃用的伏特单位（[@bdraco] - [#83738]）
+- 将 HAP-python 升级到 4.6.0（[@bdraco] - [#83729]）
+- ESPHome：使用 MAC 作为唯一 ID（[@balloob] - [#83741]）
+- 针对 unique id 变更调整 esphome 蓝牙客户端日志（[@bdraco] - [#83742]）
+- 将 pynina 升级到 0.2.0（[@DeerMaximum] - [#83726]）
+- 使 UniFi 更新平台的实现与 UniFi 开关平台保持一致（[@Kane610] - [#81821]）
+- 重命名 vicare 的"本周发电量"传感器（[@oischinger] - [#83771]）
+- 除 UDN 之外，还基于设备 MAC 匹配 dlna_dmr 的配置条目（[@chishm] - [#74619]）
+- 在远程扫描器重启之间恢复远程发现的设备（[@bdraco] - [#83699]）
+- 回退"将 esphome gatt 服务缓存改为按设备存储" #81265（[@bdraco] - [#83793]）
+- 为 UniFi Protect 添加 text 平台（[@AngellusMortis] - [#83674]）
+- 改进远程蓝牙扫描器诊断并补充缺失的测试覆盖（[@bdraco] - [#83796]）
+- 当 Home Assistant 正在停止时，不要在断开连接时尝试重新连接 shelly（[@bdraco] - [#83805]）
+- 从 mysensors 的 V_FLOW 中移除设备类别（[@epenet] - [#83806]）
+- 在 volkszaehler 中使用设备类别（[@epenet] - [#83823]）
+- 在 solarlog 中使用 POWER 设备类别（[@epenet] - [#83822]）
+- 在 solaredge_local 中使用设备类别（[@epenet] - [#83821]）
+- 从认证流程中移除标题（[@emontnemery] - [#83628]）
+- 修复 'setup' 与 'set up' 的错误用法（[@bdr99] - [#83774]）
+- 在集成中使用 UnitOfPower [h-r]（[@epenet] - [#83815]）
+- 在 sense 中使用设备类别（[@epenet] - [#83817]）
+- 在 saj 中使用单位枚举（[@epenet] - [#83818]）
+- 在 apcupsd 中使用设备类别（[@epenet] - [#83807]）
+- 在 aqualogic 中使用 POWER 设备类别（[@epenet] - [#83808]）
+- 在 dte energy bridge 中使用 POWER 设备类别（[@epenet] - [#83809]）
+- 在 eliqonline 中使用 POWER 设备类别（[@epenet] - [#83810]）
+- 在集成中使用 UnitOfPower [a-g]（[@epenet] - [#83812]）
+- 在 enphase_envoy 中使用 POWER 设备类别（[@epenet] - [#83811]）
+- 为诊断信息添加新文档（[@AngellusMortis] - [#83767]）
+- 将 PyVicare 升级到 2.21.0（[@oischinger] - [#83770]）
+- 将 aioqsw 更新到 v0.3.1（[@Noltari] - [#83784]）
+- 在集成中使用 UnitOfPower [s-z]（[@epenet] - [#83826]）
+- 为压强启用自动转换（[@epenet] - [#83525]）
+- 重构 ted5000 以使用实体描述（[@epenet] - [#83820]）
+- 将 pyswitchbee 升级到 1.7.3（[@jafar-atili] - [#83748]）
+- 重构 waterfurnace 以使用实体描述（[@epenet] - [#83824]）
+- 添加 AirVisual Pro 集成（[@bachya] - [#79770]）
+- 移除 led-ble 中的 get_device 调用（[@bdraco] - [#83880]）
+- 移除 switchbot 中的 get_device 调用（[@bdraco] - [#83881]）
+- 将 aiolifx_themes 升级到 0.3.0（[@Djelibeybi] - [#83877]）
+- 添加 PurpleAir 集成（[@bachya] - [#82110]）
+- 将 actions/checkout 从 3.1.0 升级到 3.2.0（@dependabot - [#83894]）
+- 移除已弃用的 apcupsd YAML 配置（[@yuxincs] - [#83801]）
+- 在集成中使用 DATA_SIZE 设备类别（[@epenet] - [#83895]）
+- 在 netgear lte 中使用 DATA_SIZE 设备类别（[@epenet] - [#83908]）
+- 在 lidarr 中使用 DATA_SIZE 设备类别（[@epenet] - [#83907]）
+- 为 metoffice 添加说明性注释（[@emontnemery] - [#83914]）
+- 在集成中使用 UnitOfFrequency（[@epenet] - [#83915]）
+- 修复 goodwe 中错误的设备类别（[@epenet] - [#83917]）
+- 在集成中使用 FREQUENCY 设备类别（[@epenet] - [#83916]）
+- 重构 huisbaasje 以使用实体描述（[@epenet] - [#83825]）
+- 改进 ignore_variance 的类型（[@cdce8p] - [#83927]）
+- 为 PurpleAir 添加诊断支持（[@bachya] - [#82446]）
+- 为质量单位添加英石（[@epenet] - [#83933]）
+- 重构 Huawei LTE 以使用实体描述（[@epenet] - [#83904]）
+- 重构 fitbit 描述以使用设备类别（[@epenet] - [#83936]）
+- 将蓝牙看门狗移入扫描器基类（[@bdraco] - [#83888]）
+- 更新意图响应（[@synesthesiam] - [#83858]）
+- 针对 unique id 变更调整其他 esphome 蓝牙调试消息（[@bdraco] - [#83955]）
+- 当 shelly 设备被 zeroconf 发现后立即尝试重新连接（[@bdraco] - [#83872]）
+- 将 aioshelly 升级到 5.2.0（[@bdraco] - [#83961]）
+- 更新意图响应（[@synesthesiam] - [#83962]）
+- 修复 nobo_hub 的 HVAC 模式（[@oyvindwe] - [#83947]）
+- 确保 AirVisual Pro 使用长时间运行的 Samba 连接（[@bachya] - [#83869]）
+- 为 AsusWRT 清单添加 integration_type 属性（[@ollo69] - [#83960]）
+- 在 AsusWRT 中使用 UnitOfTemperature 枚举器（[@ollo69] - [#83958]）
+- 将 transmission 迁移到更新的库（[@engrbm87] - [#83932]）
+- 在集成中使用 UnitOfMass（[@epenet] - [#83930]）
+- 为 PurpleAir 添加重新认证流程（[@bachya] - [#83445]）
+- UniFi 在传感器中使用实体描述（[@Kane610] - [#81930]）
+- 为 alert 集成添加字符串（[@spacegaier] - [#83926]）
+- 将 yalexs_ble 升级到 0.12.0（[@bdraco] - [#84004]）
+- 为 androidTV 清单添加 integration-type 属性（[@ollo69] - [#84018]）
+- Huawei LTE SSDP 改进（[@scop] - [#81643]）
+- 将 `pyairvisual` 升级到 2022.12.1（[@bachya] - [#84013]）
+- 改进数据录入流程的类型（[@emontnemery] - [#83901]）
+- 改进数据录入流程的类型（[@emontnemery] - [#84030]）
+- 在集成中使用 UnitOfLength（[@epenet] - [#84034]）
+- 在集成中使用 UnitOfElectricPotential（[@epenet] - [#84044]）
+- 修复 nibe 热泵中错误的设备类别（[@epenet] - [#84047]）
+- 在 MELCloud 传感器中使用单位枚举（[@ollo69] - [#84036]）
+- 为 bloomsky 添加设备类别（[@epenet] - [#84054]）
+- 针对 unique id 变更和 2022.12.0 更新 ESPHome 蓝牙修复问题（[@bdraco] - [#84026]）
+- 修复 HomeKit 字符串中的语法错误（[@DataBitz] - [#84043]）
+- 为 tesla wall connector 添加设备类别（[@epenet] - [#84048]）
+- 移动 withings 中未使用的函数（[@epenet] - [#84089]）
+- 重构 withings 常量（[@epenet] - [#84095]）
+- 将 image 集成重命名为 image_upload（[@frenck] - [#84063]）
+- 拆分 withings 中的平台属性（[@epenet] - [#84099]）
+- 改进 HomeWizard 请求问题的报告（[@DCSBL] - [#82366]）
+- 为 withings 添加设备类别（[@epenet] - [#84103]）
+- 修复 prettier [homewizard]（[@cdce8p] - [#84122]）
+- 将 Bluetooth active_update_coordinator 重命名为 active_update_processor（[@bdraco] - [#84115]）
+- 为 starline 添加设备类别（[@epenet] - [#84049]）
+- 为泳池集成添加设备类别（[@epenet] - [#84050]）
+- 升级 `brother` 和 `pysnmplib`（[@bieniu] - [#84107]）
+- 修复 Overkiz DHWP 中没有 operation_mode 时的 current_operation（[@nyroDev] - [#84077]）
+- 使 manual 和 manual_mqtt 完全异步（[@bonzini] - [#83436]）
+- 将 pyupgrade 更新到 3.3.1（[@cdce8p] - [#84148]）
+- 将 isort 更新到 5.11.3（[@cdce8p] - [#84147]）
+- Google Assistant SDK：支持非 en-US 语言代码（[@tronikos] - [#84028]）
+- 清理 matter 适配器（[@MartinHjelmare] - [#84144]）
+- 为较新的 august/yale 网桥添加 DHCP 发现（[@bdraco] - [#84125]）
+- 将 yalexs-ble 升级到 1.12.2（[@bdraco] - [#84118]）
+- 为 here_travel_time 启用严格类型检查（[@eifinger] - [#83814]）
+- 将 speedtestdotnet 协调器移至单独文件（[@engrbm87] - [#83979]）
+- 为 Tradfri 电池和空气质量传感器添加 state_class（[@J3173] - [#84185]）
+- Elmax/alarm_control_panel（[@albertogeniola] - [#75365]）
+- Sensor pro 修复负温度问题（[@Ernst79] - [#84181]）
+- 为 AirVisual Pro 添加重新认证流程（[@bachya] - [#84012]）
+- 在 PurpleAir 重新认证流程中更早保存配置条目（[@bachya] - [#84203]）
+- 添加在现有配置条目中添加/移除 PurpleAir 传感器的功能（[@bachya] - [#83440]）
+- 添加设备 HmIP-DRDI3（[@hahn-th] - [#83337]）
+- 在 folder 集成中使用 DATA_SIZE 设备类别（[@epenet] - [#83897]）
+- 将 PySwitchbot 升级到 0.29.1（[@bdraco] - [#84119]）
+- 将 aiolifx-themes 升级到 0.4.0（[@Djelibeybi] - [#84216]）
+- 在 tibber 中使用新单位枚举器（[@epenet] - [#84222]）
+- 在集成中使用 UnitOfEnergy（o-z）（[@epenet] - [#84221]）
+- 在集成中使用 UnitOfEnergy（a-n）（[@epenet] - [#84220]）
+- 将 `nettigo air monitor` 库升级到 1.6.0（[@bieniu] - [#84129]）
+- 修复 manual.alarm_control_panel RestoreEntity 的缺陷（[@bonzini] - [#82990]）
+- 在 landisgyr heat meter 中使用 ENERGY 设备类别（[@epenet] - [#84223]）
+- 在 oru 中使用 ENERGY 设备类别（[@epenet] - [#84225]）
+- 将 zeroconf 升级到 0.44.0（[@bdraco] - [#84166]）
+- 在 fronius 中使用新单位枚举（[@epenet] - [#84224]）
+- 在 bmw_connected_drive 中使用 UnitOfVolume（[@epenet] - [#84228]）
+- 为 CONF_UUID 使用全局常量（[@michaelarnauts] - [#84093]）
+- 将 gassist-text 升级到 0.0.5（[@tronikos] - [#84161]）
+- 将 attrs 升级到 22.1.0（[@boralyl] - [#84205]）
+- 清理 mysensors 测试的类型错误（[@MartinHjelmare] - [#84178]）
+- 在 tuya 中使用新单位枚举器（[@epenet] - [#84229]）
+- 在 dsmr_reader 中使用 UnitOfVolume（[@epenet] - [#84226]）
+- 为 goodwe number 添加 POWER 设备类别（[@epenet] - [#84232]）
+- 调整 lcn 中的单位（[@epenet] - [#84051]）
+- 从 transimssion 服务中移除 name 键（[@engrbm87] - [#83974]）
+- 将 sentry-sdk 更新到 1.12.1（[@frenck] - [#84234]）
+- 为 Nut 清单添加 integration-type 属性（[@ollo69] - [#84020]）
+- 添加对 CCF 体积单位的支持（[@epenet] - [#84029]）
+- 将 coverage 更新到 7.0.0（[@frenck] - [#84237]）
+- 将 black 更新到 22.12.0（[@frenck] - [#84242]）
+- 将 spotipy 更新到 2.22.0（[@frenck] - [#84244]）
+- 在集成中使用 UnitOfElectricCurrent（[@epenet] - [#84231]）
+- 将 watchdog 更新到 2.2.0（[@frenck] - [#84245]）
+- 为 switchbot 使用单一数据源（[@bdraco] - [#84215]）
+- 将 AirVisual Pro 设备迁移到 `airvisual_pro` 域（[@bachya] - [#83882]）
+- 将 lupupy 升级到 0.2.4（[@majuss] - [#84252]）
+- 从 `airvisual` 中移除 `airvisual_pro` 代码（[@bachya] - [#84254]）
+- 在集成中使用 UnitOfPressure（[@epenet] - [#84230]）
+- 移除 Deutsche Bahn 集成（[@frenck] - [#84236]）
+- 修复 deCONZ 中 Styrbar 设备触发器映射（[@Kane610] - [#84257]）
+- 调整部分设备注册表 WS 代码（[@emontnemery] - [#84243]）
+- 清理 Notion 配置流程（及测试）（[@bachya] - [#84007]）
+- 为同时从广播和活动连接获取数据的轮询蓝牙设备实现活动更新协调器（[@bdraco] - [#84207]）
+- 为 switchbot 添加被动扫描支持的基础（[@bdraco] - [#84260]）
+- 修复供应商名称：linky 用于电力。（[@laurent-martin] - [#84273]）
+- 为 todoist 集成添加更多类型（[@boralyl] - [#84210]）
+- 添加 tests.common.ANY（[@emontnemery] - [#84240]）
+- 修复描述已移除设备的 deCONZ 事件时的错误（[@J3173] - [#84194]）
+- 修复一些语法错误（[@michaelarnauts] - [#84283]）
+- 在注册表迁移代码中使用 dict.setdefault（[@emontnemery] - [#84277]）
+- 为区域注册表存储添加次版本号（[@emontnemery] - [#84280]）
+- 修正 zamg 配置流程注释（[@killer0071234] - [#81369]）
+- 为实体注册表项添加别名（[@emontnemery] - [#84239]）
+- 在集成（t-z）中使用 UnitOfTime（[@epenet] - [#84291]）
+- 修复 matter websocket 重连（[@MartinHjelmare] - [#84192]）
+- 在集成（h-s）中使用 UnitOfTime（[@epenet] - [#84289]）
+- 在集成（a-g）中使用 UnitOfTime（[@epenet] - [#84288]）
+- 改进 dsmr_reader 传感器名称（[@Glodenox] - [#84269]）
+- 在修复错误后恢复 dsmr_reader 中被移除的状态类（[@Glodenox] - [#84267]）
+- 将 `gios` 库更新至 2.3.0 版本（[@bieniu] - [#84292]）
+- 从 speedtestdotnet 中移除 scan_interval 和手动选项（[@engrbm87] - [#84295]）
+- 将 Forecast.Solar 的 DataUpdateCoordinator 提取为模块（[@frenck] - [#83859]）
+- 允许 MQTT 设备跟踪器重置位置名称以进行自动地理位置区域推断（[@ShadowJonathan] - [#83952]）
+- 将 bthome-ble 升级至 2.4.0（[@Ernst79] - [#84189]）
+- 在集成（a-d）中使用 UnitOfTemperature（[@epenet] - [#84304]）
+- 在集成（e-h）中使用 UnitOfTemperature（[@epenet] - [#84305]）
+- 在集成（i-m）中使用 UnitOfTemperature（[@epenet] - [#84307]）
+- 在集成（n-o）中使用 UnitOfTemperature（[@epenet] - [#84306]）
+- 在集成（p-s）中使用 UnitOfTemperature（[@epenet] - [#84308]）
+- 在集成（t-z）中使用 UnitOfTemperature（[@epenet] - [#84309]）
+- 为设备注册表项添加别名（[@emontnemery] - [#84246]）
+- 将 devolo-plc-api 升级至 0.9.0（[@Shutgun] - [#84324]）
+- 处理 here_travel_time 中不存在的到达/出发键（[@eifinger] - [#83754]）
+- 改进 Mastodon 的代码质量（[@frenck] - [#84320]）
+- 将 actions/stale 从 6.0.1 升级至 7.0.0（@dependabot - [#84333]）
+- 为区域注册表项添加别名（[@emontnemery] - [#84294]）
+- 添加一刻钟峰值消耗传感器（[@Glodenox] - [#84271]）
+- 引入体积流率的单位枚举（[@epenet] - [#84310]）
+- 修复 shelly 在设备最近离线时的重载竞态问题（[@bdraco] - [#84328]）
+- 将 pyrainbird 升级至 0.7.1（[@allenporter] - [#84325]）
+- 在 plaato 中使用单位枚举（[@epenet] - [#84341]）
+- 在 tasmota 中使用单位枚举（[@epenet] - [#84342]）
+- 在 airvisual_pro 中使用单位枚举（[@epenet] - [#84346]）
+- 在 honeywell 中使用单位枚举（[@epenet] - [#84344]）
+- 添加对自定义属性状态翻译的支持（[@emontnemery] - [#83386]）
+- 在 energy 和 sensor 中使用单位枚举（[@epenet] - [#84343]）
+- 在集成中使用 UnitOfVolumeFlowRate（[@epenet] - [#84348]）
+- 将 PySwitchbot 升级至 0.30.0（[@bdraco] - [#84347]）
+- 在 nexia 中使用单位枚举（[@epenet] - [#84349]）
+- 在 mold indicator 中使用单位枚举（[@epenet] - [#84350]）
+- 在 elkm1 中使用单位枚举（[@epenet] - [#84351]）
+- 在 ruuvitag_ble 中使用单位枚举（[@epenet] - [#84352]）
+- 在 sensirion_ble 中使用单位枚举（[@epenet] - [#84353]）
+- 调整 lcn 中的单位（[@epenet] - [#84356]）
+- 将 pyotp 更新至 2.8.0（[@frenck] - [#84339]）
+- 为 overkiz Atlantic APC 加热区域添加缺失的预设（[@nyroDev] - [#84008]）
+- 更新 Blink 2FA 流程描述（[@timrogers] - [#84362]）
+- 调整 lcn 中的单位（[@epenet] - [#84365]）
+- 防止使用已弃用的单位（[@epenet] - [#83384]）
+- 为 SLZB-06 添加 ZHA Zeroconf 发现（[@Tarik2142] - [#84111]）
+- 为重复的 NINA 警告添加过滤器（[@DeerMaximum] - [#84069]）
+- 修复 Zamg API 时间戳问题（[@killer0071234] - [#84143]）
+- 升级 here_transit/here_routing 并为 here_travel_time 实现退避机制（[@eifinger] - [#83976]）
+- 在 Overkiz AtlanticElectricalHeaterWithAdjustableTemperatureSetPoint 中添加外部处理（[@nyroDev] - [#84010]）
+- 为设备类添加传感器计量单位验证（[@frenck] - [#84366]）
+- 添加 matter 节点添加订阅（[@MartinHjelmare] - [#84377]）
+- 修复 Google 日历重复规则的创建和查看（[@allenporter] - [#84330]）
+- 不允许对 yaml/搜索到的日历进行 Google 日历创建/删除操作（[@allenporter] - [#83604]）
+- 更新类型包（[@cdce8p] - [#84381]）
+- 接收 SSDP 消息时减少任务（[@StevenLooman] - [#84186]）
+- 修复 Fronius 中功率因数设备类的错误使用（[@frenck] - [#84374]）
+- 修复 Deconz 传感器中 VOC 设备类的错误使用（[@frenck] - [#84371]）
+- 修复 Broadlink 中照度设备类的错误使用（[@frenck] - [#84373]）
+- 修复 GIOS 中 CO 设备类的错误使用（[@frenck] - [#84379]）
+- 修复测试中的计量单位/设备类不匹配问题（[@frenck] - [#84372]）
+- 在 AndroidTV 选项流程表单中使用选择器（[@ollo69] - [#83761]）
+- 将 isort 更新至 5.11.4（[@cdce8p] - [#84406]）
+- 改进自动化验证失败时的错误消息（[@emontnemery] - [#83977]）
+- 为 DSMR Active tariff 传感器添加枚举设备类和翻译（[@J3173] - [#84253]）
+- 修复 Hue 中色温转换的问题（[@marcelveldt] - [#83982]）
+- 将 actions/cache 更新至 3.2.0 + 新的恢复动作（[@cdce8p] - [#84408]）
+- 为 Google Assistant 添加实体别名支持（[@frenck] - [#84405]）
+- 将 zeroconf 升级至 0.47.0（[@bdraco] - [#84420]）
+- 将自己添加为 rainbird 的代码所有者（[@allenporter] - [#84421]）
+- 为 manual 和 manual_mqtt 替换 async_schedule_update_ha_state（[@jbouwh] - [#84395]）
+- 修复 Rituals Genie 中信号强度设备类的错误使用（[@frenck] - [#84376]）
+- 重新打开 Tasmota 风扇时恢复风速（[@emontnemery] - [#84337]）
+- 字符串格式化和最大行长度 - 第 1 部分（[@frenck] - [#84390]）
+- 添加更多测试以提高 manual 和 manual_mqtt 的覆盖率（[@jbouwh] - [#84424]）
+- 修复不稳定的自动化测试（[@emontnemery] - [#84428]）
+- 修复 RuuviTag BLE 中电压设备类的错误使用（[@frenck] - [#84380]）
+- 字符串格式化和最大行长度 - 第 2 部分（[@frenck] - [#84393]）
+- 改进脚本配置测试（[@emontnemery] - [#84433]）
+- 将 plexapi 升级至 4.13.2（[@jjlawren] - [#84416]）
+- 将 yalexs-ble 升级至 1.12.3（[@bdraco] - [#84414]）
+- 将更新传感器的一部分拆分为通用的 UniFi 实体类（[@Kane610] - [#84262]）
+- 字符串格式化和最大行长度 - 第 3 部分（[@frenck] - [#84394]）
+- 移除 homeassistant_alerts 中的 front matter 解析（[@ludeeus] - [#83980]）
+- 修复 DHWP overkiz_to_operation_mode 创建列表（[@nyroDev] - [#83885]）
+- 添加 Ecobee Smart Enhanced（[@FuzzyMistborn] - [#83666]）
+- 改进脚本验证失败时的错误消息（[@emontnemery] - [#84438]）
+- 修复 Matter 集成的标题（[@marcelveldt] - [#84385]）
+- 为 Litter-Robot 4 添加固件更新实体（[@natekspencer] - [#83590]）
+- 修复 Matter 订阅时的参数顺序（[@balloob] - [#84460]）
+- 在 PI-Hole 集成中使用数据更新协调器的首次刷新方法（[@mib1185] - [#84453]）
+- 从应用凭证中去除空白字符（[@allenporter] - [#84461]）
+- 将 ciso8601 升级至 2.3.0（[@frenck] - [#84465]）
+- ESPHome：不在 APIClient 上设置 expected_name（[@jesserockz] - [#84471]）
+- 将 Rainbird 迁移至异步客户端库（[@allenporter] - [#84417]）
+- 在引导过程中安装所有测试依赖（[@jesserockz] - [#84469]）
+- 测试对话 WS API（[@balloob] - [#84466]）
+- 在核心异常中用 dataclasses 替换 attrs（[@frenck] - [#84473]）
+- 为 manual_mqtt 提供所有 ARMED 状态（[@bonzini] - [#84264]）
+- 将 actions/setup-python 从 4.3.1 升级至 4.4.0（@dependabot - [#84488]）
+- 在 ZHA 集成中对照度值进行四舍五入（[@bieniu] - [#84500]）
+- 字符串格式化和最大行长度 - 第 4 部分（[@frenck] - [#84445]）
+- 在 hassfest 中用 dataclasses 替换 attrs（[@frenck] - [#84475]）
+- 字符串格式化和最大行长度 - 第 5 部分（[@frenck] - [#84501]）
+- 当一个本地蓝牙适配器连接槽位用尽时切换到另一个适配器（[@bdraco] - [#84331]）
+- 添加 blebox 发现/zeroconf（[@riokuu] - [#83837]）
+- 将 yalexs_ble 升级至 1.12.5（[@bdraco] - [#84517]）
+- 在 BLE 连接失败后尝试下一个最佳适配器（[@bdraco] - [#84512]）
+- 修复不稳定的 Nina CI 测试（[@balloob] - [#84522]）
+- 根据上一个 PR 的反馈清理 rainbird 控制器设置（[@allenporter] - [#84504]）
+- 将 pySwitchbot 升级至 0.30.1 以修复服务缺失时的死锁问题（[@bdraco] - [#84521]）
+- 将 zeroconf 升级至 0.47.1（[@bdraco] - [#84523]）
+- 将 nibe 更新至 1.6.0（[@elupus] - [#84449]）
+- 字符串格式化和最大行长度 - 第 6 部分（[@frenck] - [#84525]）
+- 将 zamg 从 0.2.1 升级至 0.2.2（[@killer0071234] - [#84526]）
+- 将 actions/cache 从 3.2.0 升级至 3.2.1（@dependabot - [#84565]）
+- 添加 mysensors 二进制传感器测试（[@MartinHjelmare] - [#84580]）
+- 弃用 `set_doorbell_message` UniFi Protect 服务（[@AngellusMortis] - [#83675]）
+- 弃用 UniFi Protect Detected Object 传感器（[@AngellusMortis] - [#83480]）
+- 添加 mysensors 开关测试（[@MartinHjelmare] - [#84585]）
+- 将 pySwitchbot 升级至 0.31.0（[@bdraco] - [#84586]）
+- 添加 mysensors 设备跟踪器测试（[@MartinHjelmare] - [#84589]）
+- 为 simplepush 添加严格类型（[@engrbm87] - [#84598]）
+- 为 speedtestdotnet 添加严格类型（[@engrbm87] - [#84597]）
+- 修复 F602 键重复问题（[@yuvalabou] - [#84531]）
+- 字符串格式化和最大行长度 - 第 7 部分（[@frenck] - [#84532]）
+- 为 NINA 添加建议操作（[@DeerMaximum] - [#83775]）
+- 为 Prometheus 指标添加对卷帘（covers）的支持（[@spyder007] - [#83763]）
+- 从照度单位中移除流明（[@epenet] - [#84386]）
+- 为 AndroidTV 检测规则选项使用对象选择器（[@ollo69] - [#84412]）
+- 将 xknx 更新至 2.2.0（[@farmio] - [#84609]）
+- 添加 mysensors 灯光测试（[@MartinHjelmare] - [#84606]）
+- 添加 Plugwise 气候预设翻译（[@frenck] - [#84617]）
+- 清理 mysensors 测试夹具加载（[@MartinHjelmare] - [#84618]）
+- 添加 mysensors 气候测试（[@MartinHjelmare] - [#84619]）
+- 添加 mysensors 卷帘测试（[@MartinHjelmare] - [#84626]）
+- 清理 mysensors 更新回调（[@MartinHjelmare] - [#84629]）
+- 为 KNX expose 添加 `cooldown` 和 `respond_to_read` 选项（[@farmio] - [#84613]）
+- 改进 `lookin` 的泛型类型（[@cdce8p] - [#84636]）
+- 改进 `gogogate2` 的泛型类型（[@cdce8p] - [#84632]）
+- KNX ConfigFlow：验证 knxkeys 文件的内容（[@farmio] - [#84411]）
+- 当 Govee BLE 传感器出错时返回不可用状态（[@PierreAronnax] - [#84547]）
+- 为 Mazda 集成添加气候平台（[@bdr99] - [#75037]）
+- 添加 reolink IP NVR/摄像头集成（[@starkillerOG] - [#84081]）
+- 改进 `rainbird` 的泛型类型（[@cdce8p] - [#84642]）
+- 改进 `ovo_energy` 的泛型类型（[@cdce8p] - [#84641]）
+- 改进 `rdw` 的泛型类型（[@cdce8p] - [#84643]）
+- 改进 `google` 日历的泛型类型（[@cdce8p] - [#84633]）
+- 改进 `kostal_plenticore` 的泛型类型（[@cdce8p] - [#84634]）
+- 改进 `laundrify` 的泛型类型（[@cdce8p] - [#84635]）
+- 改进 `lyric` 的泛型类型（[@cdce8p] - [#84637]）
+- 添加本地日历编辑支持（[@allenporter] - [#84141]）
+- 在 mysensors 中使用 debouncer（[@MartinHjelmare] - [#84638]）
+- 改进 `totalconnect` 的泛型类型（[@cdce8p] - [#84650]）
+- 改进 `synology_dsm` 的泛型类型（[@cdce8p] - [#84649]）
+- 改进 `surepetcare` 的泛型类型（[@cdce8p] - [#84647]）
+- 改进 `steam_online` 的泛型类型（[@cdce8p] - [#84646]）
+- 将 wled 更新至 0.15.0（[@frenck] - [#84639]）
+- 改进集成中的 DataUpdateCoordinator 类型（1）（[@cdce8p] - [#84655]）
+- 改进集成中的 DataUpdateCoordinator 类型（2）（[@cdce8p] - [#84656]）
+- 改进集成中的 DataUpdateCoordinator 类型（3）（[@cdce8p] - [#84657]）
+- 改进集成中的 DataUpdateCoordinator 类型（4）（[@cdce8p] - [#84658]）
+- ISY994：将 pyisy 升级至 3.0.9（[@shbatm] - [#84654]）
+- 为 snmp 传感器添加 IPv6 支持（[@stgraber] - [#84607]）
+- 修复存在大量集成时 setup_again 中的惊群问题（[@bdraco] - [#84670]）
+- 在一切正常时避免在蓝牙看门狗中创建任务（[@bdraco] - [#84669]）
+- 测试中改用 orjson（[@elupus] - [#84674]）
+- 添加对 SwitchBot 锁的支持（[@dsypniewski] - [#84673]）
+- 修复 SwitchBot 锁测试（[@dsypniewski] - [#84682]）
+- 将 actions/cache 从 3.2.1 升级至 3.2.2（@dependabot - [#84683]）
+- 改进 `omnilogic` 的泛型类型（[@cdce8p] - [#84686]）
+- 改进 `meteo_france` 的泛型类型（[@cdce8p] - [#84685]）
+- KNX ConfigFlow：添加安全隧道端点的选择（[@farmio] - [#84651]）
+- 修复 zha RMS 电压（[@MattWestb] - [#84689]）
+- 添加 nibe 热泵报警重置按钮（[@elupus] - [#79427]）
+- 切换到 pytest-freezer（[@elupus] - [#84680]）
+- 将前端更新至 20221228.0（[@bramkragten] - [#84696]）
+- airzone：将 aioairzone 更新至 v0.5.2（[@Noltari] - [#84690]）
+- 修复 homekit_controller 中 CoAP 404 的处理（[@Jc2k] - [#84700]）
+- 改进 `risco` 的泛型类型（[@cdce8p] - [#84644]）
+- 将 python matter server 升级至 1.0.8（[@marcelveldt] - [#84692]）
+- 将 apprise 更新至 1.2.1（[@hmmbob] - [#84705]）
+- 移除已弃用的 tankerkoenig YAML 配置（[@mib1185] - [#84711]）
+- 优雅地处理缺少摘要的 caldav 事件（[@allenporter] - [#84719]）
+- water_heater：添加不支持的状态（[@oischinger] - [#84720]）
+- 移除 AirVisual AQI 传感器中错误的单位（[@bachya] - [#84723]）
+- 修复 AirVisual Pro 传感器的错误数值（[@bachya] - [#84725]）
+- 修复并升级 minio 集成（[@tkislan] - [#84545]）
+- 将 pynetgear 升级至 0.10.9（[@starkillerOG] - [#84733]）
+- 修复 homekit_controller 线程传输中厂商扩展的 UUID 规范化问题（[@Jc2k] - [#84746]）
+- 检查 Google 日历 API 作用域以确定是否启用了写入权限（[@allenporter] - [#84749]）
+- 在停用预设失败时捕获 vicare 错误（[@oischinger] - [#84778]）
+- 仅订阅特定的 UniFi 对象 ID（[@Kane610] - [#84787]）
+- 从 OpenUV 传感器中移除 `ozone` 设备类（[@bachya] - [#84791]）
+- 在 `airvisual` 域中不尝试设置已迁移的 AirVisual Pro（[@bachya] - [#84796]）
+- 弃用 PI-Hole 中的 YAML 配置（[@mib1185] - [#84797]）
+- 修复 AirVisual Pro 传感器中与其设备类不匹配的单位（[@bachya] - [#84800]）
+- 修正 nibe 上缺失的报警重置按钮（[@elupus] - [#84809]）
+- 修复以 manufacturer_id 27 识别的 thermobeacon WS08 型号（[@bdraco] - [#84812]）
+- ISY994：将 PyISY 升级至 3.0.10（[@shbatm] - [#84821]）
+- 在为 SSDP 服务器查找下一个可用端口时真正尝试该端口（[@StevenLooman] - [#84206]）
+- 修复 growatt 识别问题（[@muppet3000] - [#84628]）
+- 为 DATA_RATE 启用单位转换（[@epenet] - [#84698]）
+- 为 DATA_SIZE 启用单位转换（[@epenet] - [#84699]）
+- 使用 pycarwings2 2.14（[@filcole] - [#84792]）
+- 添加 mV 作为电压单位并启用转换（[@jbouwh] - [#84805]）
+- 将 mA 添加到 SensorDeviceClass.CURRENT 单位中（[@SukramJ] - [#84492]）
+- 添加通过配置流程获取 SwitchBot 锁加密密钥的选项（[@dsypniewski] - [#84830]）
+- 重新设计并重构 Bravia TV config_flow（[@Drafteed] - [#84832]）
+- 将前端更新至 20221230.0（[@bramkragten] - [#84842]）
+- 为 DSMR 传感器添加可用性属性（[@frenck] - [#84848]）
+- 确保 AirVisual Pro 迁移包含设备和实体自定义（[@bachya] - [#84798]）
+- 将 pybravia 升级至 0.2.5（[@Drafteed] - [#84835]）
+- 当实体状态未知时不验证设备类（[@frenck] - [#84860]）
+- 仅在断开连接时才在 DSMR 中反映不可用状态（[@frenck] - [#84862]）
+- 将 aiounifi 升级至 v43（[@Kane610] - [#84864]）
+- 将 pyroon 库升级至 0.1.2（[@pavoni] - [#84865]）
+- 将 pyeconet 升级至 0.1.17（[@w1ll1am23] - [#84868]）
+- 将 motionblinds 升级至 0.6.14（[@starkillerOG] - [#84873]）
+- 处理 Reolink 的后续反馈（[@starkillerOG] - [#84884]）
+- 修复 SwitchBot 锁的一些小问题（[@bdraco] - [#84888]）
+- 不在 PurpleAir 传感器选择器中包含距离（[@bachya] - [#84893]）
+- 修复 PurpleAir 传感器设备类和单位的问题（[@bachya] - [#84896]）
+- 使用序列号作为 AirVisual Pro 配置条目的唯一 ID（[@bachya] - [#84902]）
+- Google Assistant SDK：记录命令和响应（[@tronikos] - [#84904]）
+- 修复 Google 日历的忙/闲状态（[@allenporter] - [#84907]）
+- 将 pydeconz 升级至 v106（[@Kane610] - [#84914]）
+- 修复 haveibeenpwned 的 user-agent 字符串（[@ChopperRob] - [#84919]）
+- 修复气候设备 HVAC 模式触发器 UI（[@allenporter] - [#84930]）
+- 修复失败的 HomeKit Controller 诊断测试（[@bdraco] - [#84936]）
+- 将 pySwitchbot 升级至 0.36.1（[@bdraco] - [#84937]）
+- 修复使用自定义时区的 caldav 日历（[@allenporter] - [#84955]）
+- 在 hassio 附加组件管理器中处理不可用的附加组件（[@MartinHjelmare] - [#84943]）
+- 对于 Motion blinds 百叶窗，将 95% 视为已关闭（[@starkillerOG] - [#84872]）
+- 在 hassio 附加组件管理器中处理不可用的附加组件（[@MartinHjelmare] - [#84943]）
+- 回退"为设备注册表项添加别名"（[@emontnemery] - [#84976]）
+- 将 motionblinds 升级至 0.6.15（[@starkillerOG] - [#84994]）
+- 升级 ZHA quirks（[@dmulcahey] - [#85004]）
+- 将 home-assistant-bluetooth 升级至 1.9.1（[@bdraco] - [#85005]）
+- 将 Tibber 库更新至 0.26.7。改进实时数据的错误处理（[@Danielhiversen] - [#85008]）
+- 将前端更新至 20230102.0（[@bramkragten] - [#85010]）
+- 切换到 reolink-aio（[@starkillerOG] - [#85014]）
+- 将 pyatmo 升级至 v7.5.0（[@cgtobi] - [#85016]）
+- 将 httpx 升级至 0.23.2（[@bdraco] - [#85023]）
+- 将 slixmpp 升级至 1.8.3（[@balloob] - [#85031]）
+- 修复从 default_config 中移除后蓝牙未随 esphome 代理加载的问题（[@bdraco] - [#85032]）
+- 修复失败的 HomeKit Controller 诊断测试（[@bdraco] - [#84936]）
+- 2022.12.9（[@balloob] - [#85030]）
+- 修复仅整数的 LCN 变量值（[@alengwenus] - [#85035]）
+- 将 adguard 更新至 0.6.1（[@frenck] - [#85052]）
+- 移除设备移除时重载 PurpleAir 的临时解决方案（[@bachya] - [#85086]）
+- 在重新配置或 MQTT select 时不重置当前选择（[@jbouwh] - [#85099]）
+- 允许将 MQTT device_class 或 state_class 设置为 `None`（[@jbouwh] - [#85106]）
+- 将前端更新至 20230104.0（[@bramkragten] - [#85107]）
+- 移除 devolo Home Control 中传感器的照度设备类（[@Shutgun] - [#85108]）
+- 在设置 Cloudflare 时处理区域异常（[@ludeeus] - [#85110]）
 
 [#71307]: https://github.com/home-assistant/core/pull/71307
 [#74292]: https://github.com/home-assistant/core/pull/74292

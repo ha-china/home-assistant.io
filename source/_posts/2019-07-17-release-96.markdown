@@ -10,48 +10,47 @@ categories:
 - Core
 og_image: /images/blog/2019-07-release-96/demo-sidebar.png
 ---
-
 <a href='/integrations/#version/0.96'><img src='/images/blog/2019-07-release-96/components.png' style='border: 0;box-shadow: none;'></a>
 
-It's time for Home Assistant 0.96. It's a great release, but we also made some changes, so please pay attention.
+是时候发布 Home Assistant 0.96 了。这是一个很棒的版本，但我们也做出了一些更改，所以请注意。
 
-## Last release that supports Python 3.5
+## 最后一个支持 Python 3.5 的版本
 
-This will be the last release that supports Python 3.5. Home Assistant 0.97 will require at least Python 3.6. If you are using Hass.io or Docker, you will not have to do anything. If you are running Hassbian, [upgrade instructions are here](https://github.com/home-assistant/hassbian-scripts/blob/dev/docs/suites/python.md). If you run Home Assistant inside a virtual environment, please follow the instructions for your OS to update.
+这将是最后一个支持 Python 3.5 的版本。Home Assistant 0.97 将至少需要 Python 3.6。如果你使用 Hass.io 或 Docker，则无需做任何事。如果你运行的是 Hassbian，[升级说明在这里](https://github.com/home-assistant/hassbian-scripts/blob/dev/docs/suites/python.md)。如果你在虚拟环境中运行 Home Assistant，请按照你的操作系统的说明进行更新。
 
-Home Assistant has adopted a new [Python support strategy](https://github.com/home-assistant/architecture/blob/master/adr/0002-minimum-supported-python-version.md). Starting August 1, we will now support the last two minor stable releases of Python. This is currently Python 3.6 and Python 3.7. Python 3.8 is expected to be released near the end of the year. Once that is released, Python 3.6 support is deprecated and removed 2 months later.
+Home Assistant 采用了新的 [Python 支持策略](https://github.com/home-assistant/architecture/blob/master/adr/0002-minimum-supported-python-version.md)。从 8 月 1 日起，我们现在将支持 Python 的最后两个次要稳定版本。目前是 Python 3.6 和 Python 3.7。预计 Python 3.8 将在今年年底左右发布。一旦发布，Python 3.6 支持将被弃用，并在 2 个月后移除。
 
-## Pimp my Sidebar
+## 改造我的侧边栏
 
-The sidebar has gotten an improved look! Idea started with [a mockup by @JuanMTech on Twitter](https://twitter.com/JuanMTech/status/1143757213971943424) and grew into a full blown implementation. When visiting Home Assistant on devices with big screens (tablets, laptops, desktops), the sidebar will now always be visible in a minimized mode with the ability to fully hide it via the profile page. The developer tool buttons have been collapsed into a single menu item. The dev tools will now store its exact state when you navigate away, included the dev tool that is open. We've also taken the opportunity to make notifications accessible from the sidebar, instead of only via the Lovelace UI.
+侧边栏的外观得到了改进！这个想法始于 [@JuanMTech 在 Twitter 上的一个设计稿](https://twitter.com/JuanMTech/status/1143757213971943424)，并发展成完整实现。在屏幕较大的设备（平板电脑、笔记本电脑、台式机）上访问 Home Assistant 时，侧边栏现在将始终以最小化模式可见，并且可以通过个人资料页面将其完全隐藏。开发者工具按钮已折叠为单个菜单项。现在，当你离开时，开发者工具将保留其确切状态，包括当前打开的开发者工具。我们还借此机会让通知可以从侧边栏访问，而不再仅通过 Lovelace UI 访问。
 
-On mobile devices the sidebar will behave like it previously did. Check [the demo](https://demo.home-assistant.io) for a preview.
+在移动设备上，侧边栏的行为将与之前相同。查看 [演示](https://demo.home-assistant.io) 以预览。
 
 <p class='img'>
 <a href='https://demo.home-assistant.io'>
 <img src='/images/blog/2019-07-release-96/demo-sidebar.png' alt='Screenshot of the demo with the new sidebar.'>
-Screenshot of the demo with the new sidebar. Click to open.
+带有新侧边栏的演示截图。点击打开。
 </a>
 </p>
 
 ## Climate
 
-This release includes a major clean up of our climate integration, correcting some architectural flaws from the past. The goal of this clean up was to a better job at providing an abstraction layer that fits many devices. This will improve compatibility with services that interact with Home Assistant (like Alexa/Google) and will allow us to make sure the UI works for everyone. We've done a lot of testing during the beta, but there might still be things that don't work as expected. If you notice anything, please report by [**opening a bug report**](https://github.com/home-assistant/home-assistant/issues).
+此版本对我们的 climate 集成进行了大规模清理，纠正了过去的一些架构缺陷。此次清理的目标是更好地提供适合许多设备的抽象层。这将提高与 Home Assistant 交互的服务（如 Alexa/Google）的兼容性，并让我们能够确保 UI 对每个人都有效。我们在 beta 期间进行了大量测试，但仍可能存在无法按预期工作的情况。如果你发现任何问题，请通过 [**提交错误报告**](https://github.com/home-assistant/home-assistant/issues) 进行报告。
 
-For a breakdown of what was driving the change, [check our blog post on the dev blog](https://developers.home-assistant.io/blog/2019/07/03/climate-cleanup.html).
+有关推动此更改的详细分析，请 [查看我们开发博客上的博文](https://developers.home-assistant.io/blog/2019/07/03/climate-cleanup.html)。
 
-The following things have been changed:
+以下内容已更改：
 
- - `operation_mode` has been renamed to `hvac_mode` to emphasize what the mode is for.
- - We split HVAC mode `auto` into `auto` and `heat_cool`. If it's `heat_cool`, the user has set a temperature range the device has to use heating and cooling to stay within. Auto mode is now limited to devices that are running on a schedule or AI.
- - The state of a climate entity is now always equal to the HVAC mode.
- - `hvac_action` is introduced for integrations that know the current action: heating, cooling, idle.
- - `set_away_mode` and `set_hold_mode` have been merged into `set_preset_mode`. So instead of `turn_away_mode_on()`, we will now call `set_preset_mode("away")`.
- - The `is_on` property has been removed. If a device is able to turn off, it should include the HVAC mode `HVAC_MODE_OFF`.
- - Property names have been aligned, anything ending with "_list" is now named "_modes".
- - Integrations are only allowed to represent functionality that is present in the API. It is not allowed to add your own fake away mode.
+ - `operation_mode` 已重命名为 `hvac_mode`，以强调该模式的用途。
+ - 我们将 HVAC 模式 `auto` 拆分为 `auto` 和 `heat_cool`。如果是 `heat_cool`，则用户设置了温度范围，设备必须使用制热和制冷来保持在该范围内。自动模式现在仅限于按计划或 AI 运行的设备。
+ - climate 实体的状态现在始终等于 HVAC 模式。
+ - 为知道当前动作：制热、制冷、空闲的集成引入了 `hvac_action`。
+ - `set_away_mode` 和 `set_hold_mode` 已合并到 `set_preset_mode`。因此，我们现在将调用 `set_preset_mode("away")`，而不是 `turn_away_mode_on()`。
+ - 已移除 `is_on` 属性。如果设备能够关闭，则应包含 HVAC 模式 `HVAC_MODE_OFF`。
+ - 属性名称已统一，任何以 "_list" 结尾的名称现在都命名为 "_modes"。
+ - 集成只允许表示 API 中存在的功能。不允许添加自己的虚假外出模式。
 
-Huge thanks to [@pvizeli] who drove the core implementation and to the following people for helping getting it past the finish line:
+非常感谢推动核心实现的 [@pvizeli]，以及帮助其冲过终点线的以下人员：
 
 - [@andrewsayre]
 - [@balloob]
@@ -71,58 +70,58 @@ Huge thanks to [@pvizeli] who drove the core implementation and to the following
 [@SukramJ]: https://github.com/SukramJ
 [@isabellaalstrom]: https://github.com/isabellaalstrom
 
-## Advanced mode
+## 高级模式
 
-As part of Home Assistant 1.0 effort, we're simplifying the default user interface. We're doing this by hiding certain configuration options like the customize panel behind a new "advanced mode" toggle. You can find this toggle on your profile page.
+作为 Home Assistant 1.0 工作的一部分，我们正在简化默认用户界面。我们通过将某些配置选项（例如自定义面板）隐藏在新的"高级模式"开关后面来实现这一点。你可以在个人资料页面上找到此开关。
 
-Advanced mode is only available to admin users and is a per-user setting. Enabling it for yourself won't enable it for other admins.
+高级模式仅对管理员用户可用，并且是按用户设置。为自己启用它不会为其他管理员启用。
 
-## In other news…
+## 其他新闻……
 
-Raspberry Pi 4 support has arrived in beta. [@pvizeli] has been hard at work and the first beta release [is available](https://github.com/home-assistant/hassos/releases/tag/3.3). If you flash this image, you will be able to update to a stable release later from within the UI.
+Raspberry Pi 4 支持已进入 beta。[@pvizeli] 一直在努力工作，首个 beta 版本[已可用](https://github.com/home-assistant/hassos/releases/tag/3.3)。如果你刷写此镜像，之后将能够从 UI 中更新到稳定版本。
 
-Big shout out to [@frenck] who has been doing a lot of clean up on the website. Like, a lot lot. He has removed over 20.000 unused lines of code, and has simplified how we render code blocks, pages and headers. It takes Jekyll now a mere 14 seconds to generate the whole website! It used to be 6 minutes! 😲
+大声感谢 [@frenck]，他一直在对网站进行大量清理。真的，非常大量。他移除了超过 20,000 行未使用的代码，并简化了我们渲染代码块、页面和标题的方式。现在 Jekyll 生成整个网站只需 14 秒！以前需要 6 分钟！😲
 
-Last week [@balloob] showed a preview of the upcoming [Home Assistant Cast](/blog/2019/07/09/home-assistant-cast-preview/), a new interface for Home Assistant that runs on Chromecasts and Google Assistant devices with screens.
+上周，[@balloob] 预览了即将推出的 [Home Assistant Cast](/blog/2019/07/09/home-assistant-cast-preview/)，这是一个新的 Home Assistant 界面，可在 Chromecasts 和带屏幕的 Google Assistant 设备上运行。
 
-The [Home Assistant code repository on GitHub](https://github.com/home-assistant/home-assistant) has hit 25.000 stars! 🤩
+[GitHub 上的 Home Assistant 代码仓库](https://github.com/home-assistant/home-assistant) 已达到 25,000 颗星！🤩
 
-The Home Assistant Podcast has published [episode 53](https://hasspodcast.io/ha053/) to discuss all the ins and outs of this new release.
+Home Assistant Podcast 已发布 [第 53 集](https://hasspodcast.io/ha053/)，讨论这个新版本的方方面面。
 
-[@isabellaalstrom] has redone her Lovelace UI and it is looking fabulous!
+[@isabellaalstrom] 重新设计了她的 Lovelace UI，看起来棒极了！
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Redid my whole layout for the <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> dashboard yesterday on a whim. &quot;Nest hub inspired&quot;, I call it. 😄 I like it a lot! Feels put together and less messy. <a href="https://t.co/8pmA5CWKev">pic.twitter.com/8pmA5CWKev</a></p>&mdash; Isa (@teachingbirds) <a href="https://twitter.com/teachingbirds/status/1151113630391427072?ref_src=twsrc%5Etfw">July 16, 2019</a>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">昨天一时兴起，我重新设计了 <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> 仪表盘的整个布局。我称之为"受 Nest Hub 启发"。😄 我非常喜欢！感觉更整齐，也没那么凌乱。 <a href="https://t.co/8pmA5CWKev">pic.twitter.com/8pmA5CWKev</a></p>&mdash; Isa (@teachingbirds) <a href="https://twitter.com/teachingbirds/status/1151113630391427072?ref_src=twsrc%5Etfw">2019年7月16日</a>
 </blockquote>
 
-## New Integrations
+## 新集成
 
-- Add Trafikverket train component ([@endor-force] - [#23470]) ([trafikverket_train docs]) (new-integration)
-- Add integration for Vallox Ventilation Units ([@andre-richter] - [#24660]) ([vallox docs]) (new-integration)
-- Add support for aurora ABB Powerone solar photovoltaic inverter ([@davet2001] - [#24809]) ([aurora_abb_powerone docs]) (new-integration)
-- Add support for arcam fmj receivers ([@elupus] - [#24621]) ([arcam_fmj docs]) (new-integration)
-- Add support for Notion Home Monitoring ([@bachya] - [#24634]) ([notion docs]) (new-integration)
-- Add support for World Wide Lightning Location Network ([@bachya] - [#25001]) (new-integration)
+- 添加 Trafikverket 列车组件（[@endor-force] - [#23470]）（[trafikverket_train docs]）（新集成）
+- 添加 Vallox 通风设备集成（[@andre-richter] - [#24660]）（[vallox docs]）（新集成）
+- 添加对 aurora ABB Powerone 太阳能光伏逆变器的支持（[@davet2001] - [#24809]）（[aurora_abb_powerone docs]）（新集成）
+- 添加对 arcam fmj 接收器的支持（[@elupus] - [#24621]）（[arcam_fmj docs]）（新集成）
+- 添加对 Notion 家庭监控的支持（[@bachya] - [#24634]）（[notion docs]）（新集成）
+- 添加对 World Wide Lightning Location Network 的支持（[@bachya] - [#25001]）（新集成）
 
-## New Platforms
+## 新平台
 
-- Add template vacuum support ([@luukd] - [#22904]) ([template docs]) (new-platform)
-- Fronius (solar energy and inverter) component ([@nielstron] - [#22316]) ([sensor docs]) (new-platform)
-- New scanner device tracker and ZHA device tracker support ([@dmulcahey] - [#24584]) ([device_tracker docs]) ([zha docs]) (new-platform)
-- [climate] Bugfix honeywell misleading error message ([@zxdavb] - [#25048]) ([evohome docs]) ([honeywell docs]) (new-platform)
-- [climate] Add water_heater to evohome ([@zxdavb] - [#25035]) ([evohome docs]) (beta fix) (new-platform)
-- [Climate] Hive Add water heater Component post the refresh of the climate component. ([@KJonline] - [#25148]) ([hive docs]) (beta fix) (new-platform)
+- 添加模板真空吸尘器支持（[@luukd] - [#22904]）（[template docs]）（新平台）
+- Fronius（太阳能和逆变器）组件（[@nielstron] - [#22316]）（[sensor docs]）（新平台）
+- 新的 scanner 设备跟踪器和 ZHA 设备跟踪器支持（[@dmulcahey] - [#24584]）（[device_tracker docs]）（[zha docs]）（新平台）
+- [climate] 修复 Honeywell 误导性错误消息（[@zxdavb] - [#25048]）（[evohome docs]）（[honeywell docs]）（新平台）
+- [climate] 向 evohome 添加 water_heater（[@zxdavb] - [#25035]）（[evohome docs]）（beta 修复）（新平台）
+- [Climate] 在 climate 组件刷新后，为 Hive 添加热水器组件。（[@KJonline] - [#25148]）（[hive docs]）（beta 修复）（新平台）
 
-## Release 0.96.1 - July 18
+## 版本 0.96.1 - 7月18日
 
-- Show off value ([@pvizeli] - [#25236])
-- Fix eq3btsmart ([@pvizeli] - [#25238]) ([eq3btsmart docs])
-- Make presets prettier ([@cgtobi] - [#25245]) ([netatmo docs])
-- Fix the unit of measurement for ecobee climate ([@cgtobi] - [#25246]) ([ecobee docs])
-- ecobee Preset Fix ([@geekofweek] - [#25256]) ([ecobee docs])
-- Update CT80 Humidity call ([@zombielinux] - [#25258]) ([radiotherm docs])
-- Restore SmartThings A/C on/off services ([@andrewsayre] - [#25259]) ([smartthings docs])
-- Add hvac modes back to opentherm ([@balloob] - [#25268]) ([opentherm_gw docs])
-- Added states and modes for zwave climate ([@stboch] - [#25274]) ([zwave docs])
+- 展示值（[@pvizeli] - [#25236]）
+- 修复 eq3btsmart（[@pvizeli] - [#25238]）（[eq3btsmart docs]）
+- 让预设更美观（[@cgtobi] - [#25245]）（[netatmo docs]）
+- 修复 ecobee climate 的测量单位（[@cgtobi] - [#25246]）（[ecobee docs]）
+- ecobee 预设修复（[@geekofweek] - [#25256]）（[ecobee docs]）
+- 更新 CT80 湿度调用（[@zombielinux] - [#25258]）（[radiotherm docs]）
+- 恢复 SmartThings 空调开/关服务（[@andrewsayre] - [#25259]）（[smartthings docs]）
+- 将 HVAC 模式重新添加到 opentherm（[@balloob] - [#25268]）（[opentherm_gw docs]）
+- 为 zwave climate 添加状态和模式（[@stboch] - [#25274]）（[zwave docs]）
 
 [#25236]: https://github.com/home-assistant/home-assistant/pull/25236
 [#25238]: https://github.com/home-assistant/home-assistant/pull/25238
@@ -148,13 +147,13 @@ The Home Assistant Podcast has published [episode 53](https://hasspodcast.io/ha0
 [smartthings docs]: /integrations/smartthings/
 [zwave docs]: /integrations/zwave/
 
-## Release 0.96.2 - July 19
+## 版本 0.96.2 - 7月19日
 
-- Fix fritzbox climate HVAC mode / temperature ([@cgtobi] - [#25275]) ([fritzbox docs])
-- Fixed python-wink method names ([@w1ll1am23] - [#25285]) ([wink docs])
-- [climate] Correct honeywell supported_features ([@zxdavb] - [#25292]) ([honeywell docs])
-- Fix HM with use wrong datapoint for off ([@pvizeli] - [#25298]) ([homematic docs])
-- Fix plant error when adding new value ([@cgtobi] - [#25302]) ([plant docs])
+- 修复 fritzbox climate 的 HVAC 模式 / 温度（[@cgtobi] - [#25275]）（[fritzbox docs]）
+- 修复 python-wink 方法名称（[@w1ll1am23] - [#25285]）（[wink docs]）
+- [climate] 修正 honeywell supported_features（[@zxdavb] - [#25292]）（[honeywell docs]）
+- 修复 HM 使用错误数据点进行关闭的问题（[@pvizeli] - [#25298]）（[homematic docs]）
+- 修复添加新值时 plant 出错（[@cgtobi] - [#25302]）（[plant docs]）
 
 [#25275]: https://github.com/home-assistant/home-assistant/pull/25275
 [#25285]: https://github.com/home-assistant/home-assistant/pull/25285
@@ -171,22 +170,22 @@ The Home Assistant Podcast has published [episode 53](https://hasspodcast.io/ha0
 [plant docs]: /integrations/plant/
 [wink docs]: /integrations/wink/
 
-## Release 0.96.3 - July 21
+## 版本 0.96.3 - 7月21日
 
-- temporary patch to fix KNX climate devices ([@farmio] - [#25356]) ([knx docs])
-- Restore sensiobo turn on/off methods ([@balloob] - [#25321]) ([sensibo docs])
-- Update zwave climate mappings ([@eyager1] - [#25327]) ([zwave docs])
-- Restore Daikin A/C on/off services ([@fredrike] - [#25332]) ([daikin docs])
-- Fix for hvac_modes list being null ([@schmic] - [#25347]) ([zwave docs])
-- add available to device info ([@dmulcahey] - [#25349]) ([zha docs])
-- Fix preset service call ([@cgtobi] - [#25358]) ([netatmo docs])
-- Improve geniushub logging and bump client ([@zxdavb] - [#25359]) ([geniushub docs])
-- Introduce PRESET_NONE for climate ([@balloob] - [#25360])
-- bump quirks version ([@dmulcahey] - [#25362]) ([zha docs])
-- Fix ESPHome climate migration ([@OttoWinter] - [#25366]) ([esphome docs])
-- fix remove and re-add scenario ([@dmulcahey] - [#25370]) ([zha docs])
-- change and condition to or condition ([@dmulcahey] - [#25374])
-- Add Netatmo climate battery level ([@cgtobi] - [#25143]) ([netatmo docs])
+- 临时补丁以修复 KNX climate 设备（[@farmio] - [#25356]）（[knx docs]）
+- 恢复 sensiobo 开启/关闭方法（[@balloob] - [#25321]）（[sensibo docs]）
+- 更新 zwave climate 映射（[@eyager1] - [#25327]）（[zwave docs]）
+- 恢复 Daikin 空调开/关服务（[@fredrike] - [#25332]）（[daikin docs]）
+- 修复 hvac_modes 列表为 null 的问题（[@schmic] - [#25347]）（[zwave docs]）
+- 向设备信息添加 available（[@dmulcahey] - [#25349]）（[zha docs]）
+- 修复预设服务调用（[@cgtobi] - [#25358]）（[netatmo docs]）
+- 改进 geniushub 日志记录并升级客户端（[@zxdavb] - [#25359]）（[geniushub docs]）
+- 为 climate 引入 PRESET_NONE（[@balloob] - [#25360]）
+- 升级 quirks 版本（[@dmulcahey] - [#25362]）（[zha docs]）
+- 修复 ESPHome climate 迁移（[@OttoWinter] - [#25366]）（[esphome docs]）
+- 修复移除并重新添加的场景（[@dmulcahey] - [#25370]）（[zha docs]）
+- 将 and 条件改为 or 条件（[@dmulcahey] - [#25374]）
+- 添加 Netatmo climate 电池电量（[@cgtobi] - [#25143]）（[netatmo docs]）
 
 [#25321]: https://github.com/home-assistant/home-assistant/pull/25321
 [#25143]: https://github.com/home-assistant/home-assistant/pull/25143
@@ -220,15 +219,15 @@ The Home Assistant Podcast has published [episode 53](https://hasspodcast.io/ha0
 [zha docs]: /integrations/zha/
 [zwave docs]: /integrations/zwave/
 
-## Release 0.96.4 - July 23
+## 版本 0.96.4 - 7月23日
 
-- Fix Netatmo climate battery level ([@cgtobi] - [#25165]) ([netatmo docs])
-- Tweak evohome migration ([@zxdavb] - [#25281]) ([evohome docs])
-- Bump pyatmo version to 2.1.2 ([@cgtobi] - [#25296]) ([netatmo docs])
-- [climate] Bugfix/Tweak honeywell migration ([@zxdavb] - [#25369]) ([honeywell docs])
-- Update Daikin preset modes ([@fredrike] - [#25395]) ([daikin docs])
-- Update pysonos to 0.0.22 ([@amelchio] - [#25399]) ([sonos docs])
-- [climate] Correct evohome hvac_action ([@zxdavb] - [#25407]) ([evohome docs])
+- 修复 Netatmo climate 电池电量（[@cgtobi] - [#25165]）（[netatmo docs]）
+- 调整 evohome 迁移（[@zxdavb] - [#25281]）（[evohome docs]）
+- 将 pyatmo 版本升级到 2.1.2（[@cgtobi] - [#25296]）（[netatmo docs]）
+- [climate] 修复/调整 honeywell 迁移（[@zxdavb] - [#25369]）（[honeywell docs]）
+- 更新 Daikin 预设模式（[@fredrike] - [#25395]）（[daikin docs]）
+- 将 pysonos 更新到 0.0.22（[@amelchio] - [#25399]）（[sonos docs]）
+- [climate] 修正 evohome hvac_action（[@zxdavb] - [#25407]）（[evohome docs]）
 
 [#25165]: https://github.com/home-assistant/home-assistant/pull/25165
 [#25281]: https://github.com/home-assistant/home-assistant/pull/25281
@@ -247,11 +246,11 @@ The Home Assistant Podcast has published [episode 53](https://hasspodcast.io/ha0
 [netatmo docs]: /integrations/netatmo/
 [sonos docs]: /integrations/sonos/
 
-## Release 0.96.5 - July 25
+## 版本 0.96.5 - 7月25日
 
-- Bump geniushub client ([@zxdavb] - [#25458]) ([geniushub docs])
-- Allow cors for static files ([@balloob] - [#25468]) ([http docs])
-- Fix Nest turning off eco ([@balloob] - [#25472]) ([nest docs])
+- 升级 geniushub 客户端（[@zxdavb] - [#25458]）（[geniushub docs]）
+- 允许静态文件使用 CORS（[@balloob] - [#25468]）（[http docs]）
+- 修复 Nest 关闭 eco 的问题（[@balloob] - [#25472]）（[nest docs]）
 
 [#25458]: https://github.com/home-assistant/home-assistant/pull/25458
 [#25468]: https://github.com/home-assistant/home-assistant/pull/25468
@@ -262,21 +261,21 @@ The Home Assistant Podcast has published [episode 53](https://hasspodcast.io/ha0
 [http docs]: /integrations/http/
 [nest docs]: /integrations/nest/
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+……请随时使用我们非常活跃的 [论坛](https://community.home-assistant.io/)，或加入我们进行简短 [聊天](https://discord.gg/home-assistant)。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到此版本引入的问题？请在我们的 [问题跟踪器](https://github.com/home-assistant/home-assistant/issues) 中报告。请务必填写问题模板的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的更改
 
-- __OpenTherm__ - Adds support for more than one OpenTherm Gateway device which changes the configuration structure. ([@mvn23] - [#22932]) ([opentherm_gw docs])
+- __OpenTherm__ - 添加对多个 OpenTherm Gateway 设备的支持，这会更改配置结构。（[@mvn23] - [#22932]）（[opentherm_gw docs]）
 
-   Example configuration:
+   示例配置：
 
    ```yaml
    opentherm_gw:
@@ -284,12 +283,12 @@ Experiencing issues introduced by this release? Please report them in our [issue
        device: /dev/ttyUSB0
    ```
 
-- __Ambient Weather Station__ - By default, the Ambient solar radiation (i.e., brightness) sensor is measured in W/m². Since this unit of measurement is not used anywhere else, this change updates the sensor to use the more prevalent lx unit. Any automations that use this sensor should be updated accordingly. ([@bachya] - [#24690]) ([ambient_station docs])
+- __Ambient Weather Station__ - 默认情况下，Ambient 太阳辐射（即亮度）传感器以 W/m² 为单位测量。由于此测量单位未在其他任何地方使用，此更改将传感器更新为使用更普遍的 lx 单位。任何使用此传感器的自动化都应相应更新。（[@bachya] - [#24690]）（[ambient_station docs]）
 
 
-- __Google Cloud__ - Changed the default encoding to mp3 from opus ogg, allowing it to support many more media players. ([@GrandNewbien] - [#24808]) ([google_cloud docs])
+- __Google Cloud__ - 将默认编码从 opus ogg 更改为 mp3，使其能够支持更多媒体播放器。（[@GrandNewbien] - [#24808]）（[google_cloud docs]）
 
-   Example configuration:
+   示例配置：
 
    ```yaml
    tts:
@@ -299,239 +298,238 @@ Experiencing issues introduced by this release? Please report them in our [issue
    ```
 
 
-- __SimpliSafe__ - The SimpliSafe alarm control panel no longer shows a temperature attribute. ([@bachya] - [#24833]) ([simplisafe docs])
-- __Luftdaten__ - The under-laying Python module is now limited to the P1 (particles 10 microns and below) and P2 (particles 2.5 microns and below), which means you have to recreate your sensors. ([@fabaff] - [#24842]) ([luftdaten docs])
+- __SimpliSafe__ - SimpliSafe 警报控制面板不再显示温度属性。（[@bachya] - [#24833]）（[simplisafe docs]）
+- __Luftdaten__ - 底层 Python 模块现在限制为 P1（10 微米及以下的颗粒物）和 P2（2.5 微米及以下的颗粒物），这意味着你必须重新创建传感器。（[@fabaff] - [#24842]）（[luftdaten docs]）
 
-- __Velbus__ - Added autodicovery for covers in velbus and bumped the python velbus version ([@Cereal2nd] - [#24877]) ([velbus docs])
-- __ZHA__ - ZHA entities are being removed and battery sensors are being added. We have been asked several times to remove the ZHA domain entities because they do not follow the HA standards. They were originally used to show device online / offline status, rssi, lqi and last seen. They were eventually expanded to hold battery information as well because many Zigbee devices have several power configuration clusters. Online and offline handling, rssi, lqi last seen and the handling of device availability have all been moved to the device object and battery information has been split back out into its own sensor. Any users that created template sensors that leveraged the data in the ZHA entities will be affected by this change. ([@dmulcahey] - [#24909]) ([zha docs])
-- __Netatmo__ - If the module type can not be determined the climate device will default to the type "valve" as it implements a subset of "thermostat". Consequently those devices wont be able to be turned off. This should not be a major issue and should only happen when there are issues with the data retrieved form the Netatmo API. ([@cgtobi] - [#25029]) ([netatmo docs])
-- __Netatmo__ - The configuration of individual monitored conditions has been removed so that now all conditions are available per module by default. ([@cgtobi] - [#24944]) (netatmo docs)
-- __GeoJSON Events__ - Update geojson_client library to version 0.4.This changes the access to the external feed from HTTP to HTTPS for the nsw_rural_fire_service_feed platform. This should normally not make any difference to anyone consuming this feed. Only if for example you have set up a template sensor or automation that reads the external_id attribute of a geo_location entity and compare it against a pattern, would you need to change this. ([@exxamalte] - [#25039]) ([geo_json_events docs]) ([nsw_rural_fire_service_feed docs]) ([usgs_earthquakes_feed docs])
+- __Velbus__ - 为 velbus 中的 cover 添加了自动发现，并升级了 python velbus 版本（[@Cereal2nd] - [#24877]）（[velbus docs]）
+- __ZHA__ - ZHA 实体正在被移除，并正在添加电池传感器。我们已多次被要求移除 ZHA 域实体，因为它们不符合 HA 标准。它们最初用于显示设备在线/离线状态、rssi、lqi 和最后出现时间。最终它们还被扩展为保存电池信息，因为许多 Zigbee 设备有多个电源配置集群。在线和离线处理、rssi、lqi 最后出现时间以及设备可用性处理都已移到设备对象，电池信息已重新拆分到自己的传感器中。任何创建了利用 ZHA 实体中数据的模板传感器的用户都将受到此更改影响。（[@dmulcahey] - [#24909]）（[zha docs]）
+- __Netatmo__ - 如果无法确定模块类型，climate 设备将默认为 "valve" 类型，因为它实现了 "thermostat" 的子集。因此，这些设备将无法被关闭。这不应是重大问题，并且只应在从 Netatmo API 检索的数据出现问题时发生。（[@cgtobi] - [#25029]）（[netatmo docs]）
+- __Netatmo__ - 已移除对各个受监控条件的配置，因此现在默认情况下每个模块都可使用所有条件。（[@cgtobi] - [#24944]）（netatmo docs）
+- __GeoJSON Events__ - 将 geojson_client 库更新到版本 0.4。对于 nsw_rural_fire_service_feed 平台，这会将外部源的访问从 HTTP 改为 HTTPS。这通常不会对任何使用此源的人产生影响。只有例如你设置了一个模板传感器或自动化，读取 geo_location 实体的 external_id 属性并将其与某个模式进行比较时，才需要进行更改。（[@exxamalte] - [#25039]）（[geo_json_events docs]）（[nsw_rural_fire_service_feed docs]）（[usgs_earthquakes_feed docs]）
 
-## Beta Fixes
+## Beta 修复
+- 为 Z-Wave 网络状态添加 websocket API 命令（[@cgarwood] - [#25066]）（[zwave docs]）（beta 修复）
+- 不再反转 open/close 调用（[@balloob] - [#24879]）（[tahoma docs]）（破坏性变更）（beta 修复）
+- 添加对 on/off 空调的支持（[@pvizeli] - [#25026]）（[climate docs]）（beta 修复）
+- 更改 Notion 实体的 unique_id 计算公式（[@bachya] - [#25076]）（[notion docs]）（beta 修复）
+- 修复 Alexa 媒体播放器的电源控制（[@pvizeli] - [#25080]）（[alexa docs]）（beta 修复）
+- 支持将播客单集作为 Sonos 收藏（[@amelchio] - [#25087]）（[sonos docs]）（beta 修复）
+- 防止模块为 None（[@balloob] - [#25077]）（beta 修复）
+- [climate] 为 evohome 添加 water_heater（[@zxdavb] - [#25035]）（[evohome docs]）（beta 修复）（新平台）
+- 修复设备超出范围时 Netatmo 空调的问题（[@cgtobi] - [#25096]）（[netatmo docs]）（beta 修复）
+- 为 coolmaster 添加打开/关闭功能（[@OnFreund] - [#25097]）（[coolmaster docs]）（beta 修复）
+- 修复 WWLLN 中的窗口异常（[@bachya] - [#25100]）（beta 修复）
+- 修复 RainMachine 中缺失的传感器单位（[@bachya] - [#25101]）（[rainmachine docs]）（beta 修复）
+- 为 Homematic IP Cloud 添加空调相关服务（[@SukramJ] - [#25079]）（[homematicip_cloud docs]）（beta 修复）
+- 针对新的空调 turn_on/off 简化 Alexa/Google（[@balloob] - [#25115]）（[alexa docs]）（[google_assistant docs]）（beta 修复）
+- 启动时验证云端用户是否存在（[@balloob] - [#25119]）（[cloud docs]）（beta 修复）
+- 允许在服务调用模式中使用区域 ID（[@balloob] - [#25121]）（[light docs]）（[switch docs]）（beta 修复）
+- 为平台加载依赖要求（[@elupus] - [#25133]）（beta 修复）
+- 在设置过程中处理 Sonos 连接错误（[@amelchio] - [#25135]）（[sonos docs]）（beta 修复）
+- [climate-1.0] 修复 evohome 严重错误（[@zxdavb] - [#25139]）（[evohome docs]）（beta 修复）
+- 移除舒适模式（[@SukramJ] - [#25140]）（[homematicip_cloud docs]）（beta 修复）
+- [climate-1.0] 为 evohome 添加 RoundThermostat（[@zxdavb] - [#25141]）（[evohome docs]）（beta 修复）
+- [Climate] Hive 在空调组件刷新后添加 water heater 组件。（[@KJonline] - [#25148]）（[hive docs]）（beta 修复）（新平台）
+- 移除检查并恢复温度/模式更改（[@andersonshatch] - [#25149]）（[tado docs]）（beta 修复）
+- 将 pyhomematic 更新至 0.1.60（[@danielperna84] - [#25152]）（[homematic docs]）（beta 修复）
+- 版本传感器更新（[@ludeeus] - [#25162]）（[version docs]）（beta 修复）
+- 使开发者工具标题可翻译（[@balloob] - [#25166]）（[frontend docs]）（beta 修复）
+- 修复部分 HomeMatic IP 传感器的设备类型（[@danielperna84] - [#25167]）（[homematic docs]）（beta 修复）
+- 将 pysonos 更新至 0.0.21（[@amelchio] - [#25168]）（beta 修复）
+- 修复空调 is_aux_heat 的类型提示。（[@Adminiuga] - [#25170]）（[climate docs]）（beta 修复）
+- 将 luftdaten 升级至 0.6.2（[@fabaff] - [#25177]）（[luftdaten docs]）（beta 修复）
+- 正确在预设模式上设置 property 装饰器（[@balloob] - [#25151]）（[fritzbox docs]）（beta 修复）
+- 修复 ZHA 添加设备页面上设备名称自定义的问题（[@dmulcahey] - [#25180]）（[zha docs]）（beta 修复）
+- [climate] 微调 evohome 迁移（[@zxdavb] - [#25187]）（[evohome docs]）（beta 修复）
+- 仅在具有正确支持标志时包含目标温度（[@balloob] - [#25193]）（[climate docs]）（beta 修复）
 
-- Add websocket API command for Z-Wave network status ([@cgarwood] - [#25066]) ([zwave docs]) (beta fix)
-- Do not reverse open/close calls ([@balloob] - [#24879]) ([tahoma docs]) (breaking change) (beta fix)
-- Add support for on/off climate ([@pvizeli] - [#25026]) ([climate docs]) (beta fix)
-- Change unique_id formula for Notion entities ([@bachya] - [#25076]) ([notion docs]) (beta fix)
-- Fix powercontrol media player alexa ([@pvizeli] - [#25080]) ([alexa docs]) (beta fix)
-- Support podcast episodes as Sonos favorites ([@amelchio] - [#25087]) ([sonos docs]) (beta fix)
-- Guard module being None ([@balloob] - [#25077]) (beta fix)
-- [climate] Add water_heater to evohome ([@zxdavb] - [#25035]) ([evohome docs]) (beta fix) (new-platform)
-- Fix Netatmo climate issue when device out of reach ([@cgtobi] - [#25096]) ([netatmo docs]) (beta fix)
-- Add turn on/off to coolmaster ([@OnFreund] - [#25097]) ([coolmaster docs]) (beta fix)
-- Fix window exception in WWLLN ([@bachya] - [#25100]) (beta fix)
-- Fix missing sensor unit in RainMachine ([@bachya] - [#25101]) ([rainmachine docs]) (beta fix)
-- Add climate related services to Homematic IP Cloud ([@SukramJ] - [#25079]) ([homematicip_cloud docs]) (beta fix)
-- Simplify Alexa/Google for new climate turn_on/off ([@balloob] - [#25115]) ([alexa docs]) ([google_assistant docs]) (beta fix)
-- Verify cloud user exists during boot ([@balloob] - [#25119]) ([cloud docs]) (beta fix)
-- Allow area ID in service call schemas ([@balloob] - [#25121]) ([light docs]) ([switch docs]) (beta fix)
-- Load requirements for platforms ([@elupus] - [#25133]) (beta fix)
-- Handle Sonos connection errors during setup ([@amelchio] - [#25135]) ([sonos docs]) (beta fix)
-- [climate-1.0] Bugfix evohome showstopper ([@zxdavb] - [#25139]) ([evohome docs]) (beta fix)
-- remove comfort mode ([@SukramJ] - [#25140]) ([homematicip_cloud docs]) (beta fix)
-- [climate-1.0] Add RoundThermostat to evohome ([@zxdavb] - [#25141]) ([evohome docs]) (beta fix)
-- [Climate] Hive Add water heater Component post the refresh of the climate component. ([@KJonline] - [#25148]) ([hive docs]) (beta fix) (new-platform)
-- Remove check and restore temp/mode changes ([@andersonshatch] - [#25149]) ([tado docs]) (beta fix)
-- Update pyhomematic to 0.1.60 ([@danielperna84] - [#25152]) ([homematic docs]) (beta fix)
-- Version sensor update ([@ludeeus] - [#25162]) ([version docs]) (beta fix)
-- Make dev tools titlte translatable ([@balloob] - [#25166]) ([frontend docs]) (beta fix)
-- Fix device types for some HomeMatic IP sensors ([@danielperna84] - [#25167]) ([homematic docs]) (beta fix)
-- Update pysonos to 0.0.21 ([@amelchio] - [#25168]) (beta fix)
-- Fix climate is_aux_heat type hint. ([@Adminiuga] - [#25170]) ([climate docs]) (beta fix)
-- Upgrade luftdaten to 0.6.2 ([@fabaff] - [#25177]) ([luftdaten docs]) (beta fix)
-- Correctly set property decorator on preset modes ([@balloob] - [#25151]) ([fritzbox docs]) (beta fix)
-- Fix device name customization on ZHA add devices page ([@dmulcahey] - [#25180]) ([zha docs]) (beta fix)
-- [climate] Tweak evohome migration ([@zxdavb] - [#25187]) ([evohome docs]) (beta fix)
-- Only include target temp if has right support flag ([@balloob] - [#25193]) ([climate docs]) (beta fix)
+## 所有变更
 
-## All changes
-
-- Fix AttributeError: 'NoneType' object has no attribute 'group' with sytadin component ([@foreign-sub] - [#24652])
-- braviatv, nmap_tracker: use getmac for getting MAC addresses ([@scop] - [#24628]) ([braviatv docs]) ([braviatv docs]) ([braviatv docs]) ([nmap_tracker docs])
-- Fix downloader_download_failed event not firing for HTTP response errors ([@sfjes] - [#24640]) ([downloader docs])
-- Multiple devices support for opentherm_gw ([@mvn23] - [#22932]) ([opentherm_gw docs]) (breaking change)
-- Add device class support for Ambient PWS sensors ([@bachya] - [#24677]) ([ambient_station docs])
-- Add RainMachine device classes where appropriate ([@bachya] - [#24682]) ([rainmachine docs])
-- Change Ambient solar radiation units to lx ([@bachya] - [#24690]) ([ambient_station docs]) (breaking change)
-- Upgrade to async_upnp_client==0.14.10 and increase search timeout ([@StevenLooman] - [#24685]) ([dlna_dmr docs]) ([upnp docs])
-- Upgrade mypy to 0.710 ([@scop] - [#24666])
-- Template: Expand method to expand groups, and closest as filter ([@Swamp-Ig] - [#23691])
-- Add aml_thermal label ([@jmw6773] - [#24665]) ([glances docs])
-- Corrected number of default LCN segment coupler scan tryouts ([@alengwenus] - [#24678]) ([lcn docs])
-- Upgrade discord.py to 1.2.2 ([@fabaff] - [#24695]) ([discord docs])
-- Upgrade youtube_dl to 2019.06.08 ([@fabaff] - [#24692]) ([media_extractor docs])
-- Upgrade Sphinx to 2.1.2 ([@fabaff] - [#24693])
-- Solax update 0.1.0 ([@squishykid] - [#24708]) ([solax docs])
-- Fix PS4 entities with shared host not updating and latency with multiple connections ([@ktnrg45] - [#24642]) ([ps4 docs])
-- Add initial support for remote dev container ([@pvizeli] - [#24681])
-- Expose ports 8123, 8300 and 51827 in Dockerfile ([@johnluetke] - [#24389])
-- Add Trafikverket train component ([@endor-force] - [#23470]) ([trafikverket_train docs]) (new-integration)
-- Add 'unique_id' Property to Inverter Sensors ([@squishykid] - [#24707]) ([solax docs])
-- Remove device and entity registry entries when removing a ZHA device ([@dmulcahey] - [#24369]) ([zha docs])
-- Add support for sensor state STATE_UNAVAILABLE ([@cnrd] - [#24641]) ([plant docs])
-- Add integration for Vallox Ventilation Units ([@andre-richter] - [#24660]) ([vallox docs]) (new-integration)
-- Vallox: Fix missing hass member ([@andre-richter] - [#24753]) ([vallox docs])
-- Remove obsolete comments in Dockerfile ([@Emilv2] - [#24748])
-- fix an error in the description ([@alain57] - [#24735])
-- Add support for IPP Printers to the CUPS integration ([@Matte23] - [#24756]) ([cups docs])
-- Enhancement/zha model manuf ([@Adminiuga] - [#24771]) ([zha docs])
-- Entity to handle updates via events ([@balloob] - [#24733])
-- Upgrade vallox to async client API ([@andre-richter] - [#24774]) ([vallox docs])
-- Upgrade pytest to 4.6.3 ([@scop] - [#24782])
-- Add time delta option when searching for deutsche_bahn connections ([@h3ndrik] - [#24600]) ([deutsche_bahn docs])
-- Zestimate fix for issue #23837 ([@dreed47] - [#23838]) ([zestimate docs])
-- Use climate device's target temp step value ([@andersonshatch] - [#24804]) ([homekit docs])
-- Use step from tado rather than assuming 0.1 ([@andersonshatch] - [#24807]) ([tado docs])
-- Changed default encoding to mp3 ([@GrandNewbien] - [#24808]) ([google_cloud docs]) (breaking change)
-- Add developer tools panel ([@balloob] - [#24812]) ([frontend docs])
-- Add template vacuum support ([@luukd] - [#22904]) ([template docs]) (new-platform)
-- Make sure alert is set up after notify ([@balloob] - [#24829]) ([alert docs])
-- Remove temperature attribute from SimpliSafe alarm control panel ([@bachya] - [#24833]) ([simplisafe docs]) (breaking change)
-- Fronius (solar energy and inverter) component ([@nielstron] - [#22316]) ([sensor docs]) (new-platform)
-- Add template support to template trigger's for option ([@pnbruckner] - [#24810]) ([automation docs])
-- Upgrade sisyphus-control to 2.2 ([@jkeljo] - [#24837]) ([sisyphus docs])
-- Fix yeelight color temp getter ([@zewelor] - [#24830]) ([yeelight docs])
-- Upgrade luftdaten to 0.6.1 ([@fabaff] - [#24842]) ([luftdaten docs]) (breaking change)
-- Upgrade sqlalchemy to 1.3.5 ([@fabaff] - [#24844]) ([recorder docs]) ([sql docs])
-- Upgrade numpy to 1.16.4 ([@fabaff] - [#24845]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
-- Upgrade certifi to >= 2019.6.16 ([@fabaff] - [#24846])
-- Upgrade pyyaml to 5.1.1 ([@fabaff] - [#24847])
-- Upgrade jinja2 to >=2.10.1 ([@fabaff] - [#24851])
-- Upgrade psutil to 5.6.3 ([@fabaff] - [#24854]) ([systemmonitor docs])
-- Upgrade cryptography to 2.7 ([@fabaff] - [#24852])
-- Fix mysensors icon name ([@zewelor] - [#24871]) ([mysensors docs])
-- Update praw to 6.3.1 ([@fabaff] - [#23737]) ([reddit docs])
-- Hungarian is also supported in Google Cloud TTS ([@realthk] - [#24861]) ([google_cloud docs])
-- Upgrade youtube_dl to 2019.06.27 ([@fabaff] - [#24875]) ([media_extractor docs])
-- Velbus: autodiscover covers ([@Cereal2nd] - [#24877]) ([velbus docs]) (breaking change)
-- Upgrade importlib-metadata to 0.18 ([@fabaff] - [#24848])
-- Upgrade bcrypt to 3.1.7 ([@fabaff] - [#24850])
-- Fix traceback during ZHA device removal ([@dmulcahey] - [#24882]) ([zha docs])
-- Move SmartThings imports to top ([@andrewsayre] - [#24878]) ([smartthings docs])
-- Bump androidtv to 0.0.17 ([@JeffLIrion] - [#24886])
-- Upgrade pytest to 5.0.0 ([@Danielhiversen] - [#24885])
-- Tweak geniushub battery icons according to device state ([@zxdavb] - [#24798]) ([geniushub docs])
-- Support mqtt discovery topic prefix with slashes ([@cybe] - [#24840]) ([mqtt docs])
-- Update tts.py ([@kevank] - [#24892]) ([watson_tts docs])
-- go back to signals and no hard entity references ([@dmulcahey] - [#24894]) ([zha docs])
-- Update IDs for rename node/value ([@Swamp-Ig] - [#24646]) ([zwave docs])
-- Bump life360 package to 4.0.1 ([@pnbruckner] - [#24905]) ([life360 docs])
-- Stability improvements for Sonos availability ([@amelchio] - [#24880]) ([sonos docs])
-- Fix 'same state' monitoring in numeric_state trigger ([@pnbruckner] - [#24910]) ([automation docs])
-- Fix 'same state' monitoring in state trigger ([@pnbruckner] - [#24904]) ([automation docs])
-- Add missing trigger.for variable to template trigger ([@pnbruckner] - [#24893]) ([automation docs])
-- Add ability to send attachments in pushover notifications ([@kreegahbundolo] - [#24806]) ([pushover docs])
-- Fix home coach discovery ([@cgtobi] - [#24902]) ([netatmo docs])
-- New languages that looks like supported by Google but not documented: ([@lufton] - [#24881]) ([google_cloud docs])
-- Remove ZHA device entity ([@dmulcahey] - [#24909]) ([zha docs]) (breaking change)
-- Bump androidtv to 0.0.18 ([@JeffLIrion] - [#24927]) ([androidtv docs])
-- Update pysonos to 0.0.19 ([@amelchio] - [#24930]) ([sonos docs])
-- Add support for Yale YRL256 lock ([@ctso] - [#24932]) ([zwave docs])
-- Fix exclusion of routes with excl_filter ([@gadgetchnnel] - [#24928]) ([waze_travel_time docs])
-- New scanner device tracker and ZHA device tracker support ([@dmulcahey] - [#24584]) ([device_tracker docs]) ([zha docs]) (new-platform)
-- Allow updating of via_device in device registry ([@bachya] - [#24921])
-- Update pyHik library to 0.2.3 ([@mezz64] - [#24957]) ([hikvision docs])
-- Implement ADR0003 for Netatmo sensor ([@cgtobi] - [#24944]) ([netatmo docs]) (breaking change)
-- Fix monitoring of trays in syncthru component ([@nielstron] - [#24961]) ([syncthru docs])
-- Batch of Component(s) -> Integration(s) ([@frenck] - [#24972])
-- Add sonos.play_queue service ([@apeeters] - [#24974]) ([sonos docs])
-- Fix errors if rest source becomes unavailable ([@slackr31337] - [#24986]) ([scrape docs])
-- Switched from tuyapy to tuyaha as 1st one is not maintained ([@PaulAnnekov] - [#24821]) ([tuya docs])
-- Adds Lock Threads Probot ([@frenck] - [#24984])
-- Adds Stale Probot for issues ([@frenck] - [#24985])
-- Upgrade mypy to 0.711, drop no longer needed workarounds ([@scop] - [#24998])
-- Changes as per code review of #24646 ([@Swamp-Ig] - [#24917]) ([zwave docs])
-- Sleepiq single sleeper crash ([@qypea] - [#24941]) ([sleepiq docs])
-- Add support for aurora ABB Powerone solar photovoltaic inverter ([@davet2001] - [#24809]) ([aurora_abb_powerone docs]) (new-integration)
-- Test dependency updates ([@scop] - [#25004])
-- upgrade switchmate to latest lib ([@Danielhiversen] - [#25006]) ([switchmate docs])
-- Upgrade hdate==0.8.8 ([@tsvi] - [#25008]) ([jewish_calendar docs])
-- Upgrade insteonplm to 0.16.0 and add INSTEON scene triggering ([@teharris1] - [#24765]) ([insteon docs])
-- Install requirements for integrations in packages before importing them. ([@ludeeus] - [#25005])
-- Added missing yeelight models mapping ([@cadavre] - [#24963]) ([yeelight docs])
-- Correct socket use in cert_expiry platform ([@elupus] - [#25011]) ([cert_expiry docs])
-- Climate 1.0 ([@pvizeli] - [#23899]) ([climate docs])
-- Implement Twilio SMS notify MediaUrl support ([@Chris-Johnston] - [#24971]) ([twilio_sms docs])
-- Enphase envoy individual inverter production ([@jesserizzo] - [#24445]) ([enphase_envoy docs])
-- Add support for arcam fmj receivers ([@elupus] - [#24621]) ([arcam_fmj docs]) (new-integration)
-- Sensibo, add HVAC_MODE_OFF ([@Danielhiversen] - [#25016]) ([sensibo docs])
-- Fix ecobee flaky test ([@balloob] - [#25019]) ([ecobee docs])
-- Fix mimetypes on borked Windows machines ([@balloob] - [#25018]) ([frontend docs])
-- Add datetime option to input_datetime.set_datetime service ([@pnbruckner] - [#24975]) ([input_datetime docs])
-- Add template support to numeric_state trigger's for option ([@pnbruckner] - [#24955]) ([automation docs])
-- Add template support to state trigger's for option ([@pnbruckner] - [#24912]) ([automation docs])
-- Fix Nest sensor ([@balloob] - [#25023]) ([climate docs]) ([nest docs])
-- ambiclimate hvac_modes ([@Danielhiversen] - [#25015]) ([ambiclimate docs])
-- homematic add off support for climate ([@pvizeli] - [#25017]) ([homematic docs])
-- Support config flow on custom components ([@elupus] - [#24946]) ([config docs])
-- Improve SmartThings test mocking ([@andrewsayre] - [#25028])
-- Toon fixes for Climate 1.0 ([@frenck] - [#25027]) ([toon docs])
-- Add hvac fan state ([@andrewsayre] - [#25030]) ([climate docs]) ([smartthings docs])
-- Add support for Notion Home Monitoring ([@bachya] - [#24634]) ([notion docs]) (new-integration)
-- Fix Netatmo climate presets ([@cgtobi] - [#25029]) ([netatmo docs]) (breaking change)
-- Add missing support for jewish_calendar.omer_count sensor ([@arigilder] - [#24958]) ([jewish_calendar docs])
-- Centralizes Toon data, reducing API calls ([@frenck] - [#23988]) ([toon docs])
-- Upgrade youtube_dl to 2019.07.02 ([@fabaff] - [#24990]) ([media_extractor docs])
-- updated geojson_client library to version 0.4 ([@exxamalte] - [#25039]) ([geo_json_events docs]) ([nsw_rural_fire_service_feed docs]) ([usgs_earthquakes_feed docs]) (breaking change)
-- Improve toon climate ([@frenck] - [#25040]) ([toon docs])
-- Fix Netatmo rain gauge precision ([@cgtobi] - [#25036]) ([netatmo docs])
-- Bump pyvera to 0.3.2, null/missing value protection ([@jlrgraham] - [#25041]) ([vera docs])
-- Add radiotherm CT80 current humidity support ([@zombielinux] - [#25024]) ([radiotherm docs])
-- Add config flow support to Geolocation ([@bachya] - [#25046]) ([geo_location docs])
-- Update tuyaha to 0.0.2 to catch API exceptions ([@PaulAnnekov] - [#25050]) ([tuya docs])
-- Added marker sensor to CUPS integration ([@Matte23] - [#25037]) ([cups docs])
-- Remove myself as codeowner ([@cdce8p] - [#25043]) ([homekit docs])
-- [climate] Bugfix honeywell misleading error message ([@zxdavb] - [#25048]) ([evohome docs]) ([honeywell docs]) (new-platform)
-- Add Sonos debug logging ([@amelchio] - [#25063]) ([sonos docs])
-- Avoid flooding steam API ([@Swamp-Ig] - [#23941]) ([steam_online docs])
-- Add check_config helper ([@kellerza] - [#24557])
-- bump zha-quirks version ([@dmulcahey] - [#25059]) ([zha docs])
-- Fix broken test in Python 3.7 ([@balloob] - [#25067])
-- Fix for Sonos debug logging ([@amelchio] - [#25064]) ([sonos docs])
-- Bump up ZHA dependencies. ([@Adminiuga] - [#25062]) ([zha docs])
-- Add support for World Wide Lightning Location Network ([@bachya] - [#25001]) (new-integration)
-- SMA catch error ([@kellerza] - [#25045]) ([sma docs])
-- Change phrases in the logbook component for persons and binary_sensors ([@Martijn02] - [#25053]) ([logbook docs])
-- Make sure volume level is valid when incrementing/decrementing ([@JeffLIrion] - [#25061]) ([vizio docs])
-- Complete OPERATION_MODES ([@monte-monte] - [#25069]) ([knx docs])
-- Add websocket API command for Z-Wave network status ([@cgarwood] - [#25066]) ([zwave docs]) (beta fix)
-- Correctly store removed entities for restore state ([@balloob] - [#25073])
-- Restore automation last_triggered as datetime & fix test ([@pnbruckner] - [#24951]) ([automation docs])
-- Support hass-release inside devcontainer ([@pvizeli] - [#25090])
-- Do not reverse open/close calls ([@balloob] - [#24879]) ([tahoma docs]) (breaking change) (beta fix)
-- Add support for on/off climate ([@pvizeli] - [#25026]) ([climate docs]) (beta fix)
-- Change unique_id formula for Notion entities ([@bachya] - [#25076]) ([notion docs]) (beta fix)
-- Fix powercontrol media player alexa ([@pvizeli] - [#25080]) ([alexa docs]) (beta fix)
-- Support podcast episodes as Sonos favorites ([@amelchio] - [#25087]) ([sonos docs]) (beta fix)
-- Guard module being None ([@balloob] - [#25077]) (beta fix)
-- [climate] Add water_heater to evohome ([@zxdavb] - [#25035]) ([evohome docs]) (beta fix) (new-platform)
-- Fix Netatmo climate issue when device out of reach ([@cgtobi] - [#25096]) ([netatmo docs]) (beta fix)
-- Add turn on/off to coolmaster ([@OnFreund] - [#25097]) ([coolmaster docs]) (beta fix)
-- Fix window exception in WWLLN ([@bachya] - [#25100]) (beta fix)
-- Fix missing sensor unit in RainMachine ([@bachya] - [#25101]) ([rainmachine docs]) (beta fix)
-- Add climate related services to Homematic IP Cloud ([@SukramJ] - [#25079]) ([homematicip_cloud docs]) (beta fix)
-- Simplify Alexa/Google for new climate turn_on/off ([@balloob] - [#25115]) ([alexa docs]) ([google_assistant docs]) (beta fix)
-- Verify cloud user exists during boot ([@balloob] - [#25119]) ([cloud docs]) (beta fix)
-- Allow area ID in service call schemas ([@balloob] - [#25121]) ([light docs]) ([switch docs]) (beta fix)
-- Load requirements for platforms ([@elupus] - [#25133]) (beta fix)
-- Handle Sonos connection errors during setup ([@amelchio] - [#25135]) ([sonos docs]) (beta fix)
-- [climate-1.0] Bugfix evohome showstopper ([@zxdavb] - [#25139]) ([evohome docs]) (beta fix)
-- remove comfort mode ([@SukramJ] - [#25140]) ([homematicip_cloud docs]) (beta fix)
-- [climate-1.0] Add RoundThermostat to evohome ([@zxdavb] - [#25141]) ([evohome docs]) (beta fix)
-- [Climate] Hive Add water heater Component post the refresh of the climate component. ([@KJonline] - [#25148]) ([hive docs]) (beta fix) (new-platform)
-- Remove check and restore temp/mode changes ([@andersonshatch] - [#25149]) ([tado docs]) (beta fix)
-- Update pyhomematic to 0.1.60 ([@danielperna84] - [#25152]) ([homematic docs]) (beta fix)
-- Version sensor update ([@ludeeus] - [#25162]) ([version docs]) (beta fix)
-- Make dev tools titlte translatable ([@balloob] - [#25166]) ([frontend docs]) (beta fix)
-- Fix device types for some HomeMatic IP sensors ([@danielperna84] - [#25167]) ([homematic docs]) (beta fix)
-- Update pysonos to 0.0.21 ([@amelchio] - [#25168]) (beta fix)
-- Fix climate is_aux_heat type hint. ([@Adminiuga] - [#25170]) ([climate docs]) (beta fix)
-- Upgrade luftdaten to 0.6.2 ([@fabaff] - [#25177]) ([luftdaten docs]) (beta fix)
-- Correctly set property decorator on preset modes ([@balloob] - [#25151]) ([fritzbox docs]) (beta fix)
-- Fix device name customization on ZHA add devices page ([@dmulcahey] - [#25180]) ([zha docs]) (beta fix)
-- [climate] Tweak evohome migration ([@zxdavb] - [#25187]) ([evohome docs]) (beta fix)
-- Only include target temp if has right support flag ([@balloob] - [#25193]) ([climate docs]) (beta fix)
+- 修复 sytadin 组件中的 AttributeError: 'NoneType' object has no attribute 'group'（[@foreign-sub] - [#24652]）
+- braviatv、nmap_tracker：使用 getmac 获取 MAC 地址（[@scop] - [#24628]）（[braviatv docs]）（[braviatv docs]）（[braviatv docs]）（[nmap_tracker docs]）
+- 修复 HTTP 响应错误时 downloader_download_failed 事件不触发的问题（[@sfjes] - [#24640]）（[downloader docs]）
+- opentherm_gw 支持多设备（[@mvn23] - [#22932]）（[opentherm_gw docs]）（破坏性变更）
+- 为 Ambient PWS 传感器添加设备类别支持（[@bachya] - [#24677]）（[ambient_station docs]）
+- 在适当位置为 RainMachine 添加设备类别（[@bachya] - [#24682]）（[rainmachine docs]）
+- 将 Ambient 太阳辐射单位更改为 lx（[@bachya] - [#24690]）（[ambient_station docs]）（破坏性变更）
+- 升级至 async_upnp_client==0.14.10 并增加搜索超时（[@StevenLooman] - [#24685]）（[dlna_dmr docs]）（[upnp docs]）
+- 将 mypy 升级至 0.710（[@scop] - [#24666]）
+- Template：扩展方法以展开组，并将 closest 作为过滤器（[@Swamp-Ig] - [#23691]）
+- 添加 aml_thermal 标签（[@jmw6773] - [#24665]）（[glances docs]）
+- 修正 LCN 默认段耦合器扫描尝试次数（[@alengwenus] - [#24678]）（[lcn docs]）
+- 将 discord.py 升级至 1.2.2（[@fabaff] - [#24695]）（[discord docs]）
+- 将 youtube_dl 升级至 2019.06.08（[@fabaff] - [#24692]）（[media_extractor docs]）
+- 将 Sphinx 升级至 2.1.2（[@fabaff] - [#24693]）
+- Solax 更新 0.1.0（[@squishykid] - [#24708]）（[solax docs]）
+- 修复共享主机的 PS4 实体不更新以及多连接时的延迟问题（[@ktnrg45] - [#24642]）（[ps4 docs]）
+- 添加对远程开发容器的初步支持（[@pvizeli] - [#24681]）
+- 在 Dockerfile 中暴露端口 8123、8300 和 51827（[@johnluetke] - [#24389]）
+- 添加 Trafikverket 火车组件（[@endor-force] - [#23470]）（[trafikverket_train docs]）（新集成）
+- 为逆变器传感器添加 'unique_id' 属性（[@squishykid] - [#24707]）（[solax docs]）
+- 移除 ZHA 设备时删除设备和实体注册表条目（[@dmulcahey] - [#24369]）（[zha docs]）
+- 添加对传感器状态 STATE_UNAVAILABLE 的支持（[@cnrd] - [#24641]）（[plant docs]）
+- 添加 Vallox 通风设备集成（[@andre-richter] - [#24660]）（[vallox docs]）（新集成）
+- Vallox：修复缺失的 hass 成员（[@andre-richter] - [#24753]）（[vallox docs]）
+- 移除 Dockerfile 中过时的注释（[@Emilv2] - [#24748]）
+- 修复描述中的错误（[@alain57] - [#24735]）
+- 为 CUPS 集成添加对 IPP 打印机的支持（[@Matte23] - [#24756]）（[cups docs]）
+- 增强/zha 型号与制造商（[@Adminiuga] - [#24771]）（[zha docs]）
+- 通过事件处理更新的实体（[@balloob] - [#24733]）
+- 将 vallox 升级为异步客户端 API（[@andre-richter] - [#24774]）（[vallox docs]）
+- 将 pytest 升级至 4.6.3（[@scop] - [#24782]）
+- 搜索 deutsche_bahn 连接时添加时间增量选项（[@h3ndrik] - [#24600]）（[deutsche_bahn docs]）
+- 修复问题 #23837 的 Zestimate（[@dreed47] - [#23838]）（[zestimate docs]）
+- 使用空调设备的目标温度步长值（[@andersonshatch] - [#24804]）（[homekit docs]）
+- 使用 tado 的步长而不是假定 0.1（[@andersonshatch] - [#24807]）（[tado docs]）
+- 将默认编码更改为 mp3（[@GrandNewbien] - [#24808]）（[google_cloud docs]）（破坏性变更）
+- 添加开发者工具面板（[@balloob] - [#24812]）（[frontend docs]）
+- 添加模板吸尘器支持（[@luukd] - [#22904]）（[template docs]）（新平台）
+- 确保警报在通知之后设置（[@balloob] - [#24829]）（[alert docs]）
+- 从 SimpliSafe 报警控制面板中移除温度属性（[@bachya] - [#24833]）（[simplisafe docs]）（破坏性变更）
+- Fronius（太阳能和逆变器）组件（[@nielstron] - [#22316]）（[sensor docs]）（新平台）
+- 为模板触发器的 for 选项添加模板支持（[@pnbruckner] - [#24810]）（[automation docs]）
+- 将 sisyphus-control 升级至 2.2（[@jkeljo] - [#24837]）（[sisyphus docs]）
+- 修复 yeelight 色温获取器（[@zewelor] - [#24830]）（[yeelight docs]）
+- 将 luftdaten 升级至 0.6.1（[@fabaff] - [#24842]）（[luftdaten docs]）（破坏性变更）
+- 将 sqlalchemy 升级至 1.3.5（[@fabaff] - [#24844]）（[recorder docs]）（[sql docs]）
+- 将 numpy 升级至 1.16.4（[@fabaff] - [#24845]）（[iqvia docs]）（[opencv docs]）（[tensorflow docs]）（[trend docs]）
+- 将 certifi 升级至 >= 2019.6.16（[@fabaff] - [#24846]）
+- 将 pyyaml 升级至 5.1.1（[@fabaff] - [#24847]）
+- 将 jinja2 升级至 >=2.10.1（[@fabaff] - [#24851]）
+- 将 psutil 升级至 5.6.3（[@fabaff] - [#24854]）（[systemmonitor docs]）
+- 将 cryptography 升级至 2.7（[@fabaff] - [#24852]）
+- 修复 mysensors 图标名称（[@zewelor] - [#24871]）（[mysensors docs]）
+- 将 praw 更新至 6.3.1（[@fabaff] - [#23737]）（[reddit docs]）
+- Google Cloud TTS 也支持匈牙利语（[@realthk] - [#24861]）（[google_cloud docs]）
+- 将 youtube_dl 升级至 2019.06.27（[@fabaff] - [#24875]）（[media_extractor docs]）
+- Velbus：自动发现窗帘（[@Cereal2nd] - [#24877]）（[velbus docs]）（破坏性变更）
+- 将 importlib-metadata 升级至 0.18（[@fabaff] - [#24848]）
+- 将 bcrypt 升级至 3.1.7（[@fabaff] - [#24850]）
+- 修复移除 ZHA 设备期间的回溯（[@dmulcahey] - [#24882]）（[zha docs]）
+- 将 SmartThings 导入移至顶部（[@andrewsayre] - [#24878]）（[smartthings docs]）
+- 将 androidtv 升级至 0.0.17（[@JeffLIrion] - [#24886]）
+- 将 pytest 升级至 5.0.0（[@Danielhiversen] - [#24885]）
+- 根据设备状态调整 geniushub 电池图标（[@zxdavb] - [#24798]）（[geniushub docs]）
+- 支持带斜杠的 MQTT 发现主题前缀（[@cybe] - [#24840]）（[mqtt docs]）
+- 更新 tts.py（[@kevank] - [#24892]）（[watson_tts docs]）
+- 回退到信号，不硬引用实体（[@dmulcahey] - [#24894]）（[zha docs]）
+- 更新重命名节点/值的 ID（[@Swamp-Ig] - [#24646]）（[zwave docs]）
+- 将 life360 包升级至 4.0.1（[@pnbruckner] - [#24905]）（[life360 docs]）
+- 提升 Sonos 可用性的稳定性（[@amelchio] - [#24880]）（[sonos docs]）
+- 修复数值状态触发器中"相同状态"的监控（[@pnbruckner] - [#24910]）（[automation docs]）
+- 修复状态触发器中"相同状态"的监控（[@pnbruckner] - [#24904]）（[automation docs]）
+- 为模板触发器添加缺失的 trigger.for 变量（[@pnbruckner] - [#24893]）（[automation docs]）
+- 添加在 pushover 通知中发送附件的功能（[@kreegahbundolo] - [#24806]）（[pushover docs]）
+- 修复 home coach 发现（[@cgtobi] - [#24902]）（[netatmo docs]）
+- 看似受 Google 支持但未记录的新语言：（[@lufton] - [#24881]）（[google_cloud docs]）
+- 移除 ZHA 设备实体（[@dmulcahey] - [#24909]）（[zha docs]）（破坏性变更）
+- 将 androidtv 升级至 0.0.18（[@JeffLIrion] - [#24927]）（[androidtv docs]）
+- 将 pysonos 更新至 0.0.19（[@amelchio] - [#24930]）（[sonos docs]）
+- 添加对 Yale YRL256 锁的支持（[@ctso] - [#24932]）（[zwave docs]）
+- 修复使用 excl_filter 排除路线的问题（[@gadgetchnnel] - [#24928]）（[waze_travel_time docs]）
+- 新的扫描器设备追踪器和 ZHA 设备追踪器支持（[@dmulcahey] - [#24584]）（[device_tracker docs]）（[zha docs]）（新平台）
+- 允许在设备注册表中更新 via_device（[@bachya] - [#24921]）
+- 将 pyHik 库更新至 0.2.3（[@mezz64] - [#24957]）（[hikvision docs]）
+- 为 Netatmo 传感器实现 ADR0003（[@cgtobi] - [#24944]）（[netatmo docs]）（破坏性变更）
+- 修复 syncthru 组件中纸盒监控的错误（[@nielstron] - [#24961]）（[syncthru docs]）
+- 批量将 Component(s) 改为 Integration(s)（[@frenck] - [#24972]）
+- 添加 sonos.play_queue 服务（[@apeeters] - [#24974]）（[sonos docs]）
+- 修复 rest 源不可用时的错误（[@slackr31337] - [#24986]）（[scrape docs]）
+- 从 tuyapy 切换到 tuyaha，因为前者不再维护（[@PaulAnnekov] - [#24821]）（[tuya docs]）
+- 添加 Lock Threads Probot（[@frenck] - [#24984]）
+- 为 issue 添加 Stale Probot（[@frenck] - [#24985]）
+- 将 mypy 升级至 0.711，移除不再需要的变通方法（[@scop] - [#24998]）
+- 根据 #24646 的代码审查进行更改（[@Swamp-Ig] - [#24917]）（[zwave docs]）
+- Sleepiq 单人睡眠者崩溃（[@qypea] - [#24941]）（[sleepiq docs]）
+- 添加对 aurora ABB Powerone 太阳能光伏逆变器的支持（[@davet2001] - [#24809]）（[aurora_abb_powerone docs]）（新集成）
+- 测试依赖更新（[@scop] - [#25004]）
+- 将 switchmate 升级至最新库（[@Danielhiversen] - [#25006]）（[switchmate docs]）
+- 升级 hdate==0.8.8（[@tsvi] - [#25008]）（[jewish_calendar docs]）
+- 将 insteonplm 升级至 0.16.0 并添加 INSTEON 场景触发（[@teharris1] - [#24765]）（[insteon docs]）
+- 在导入集成之前为其安装包中的依赖要求。（[@ludeeus] - [#25005]）
+- 添加缺失的 yeelight 型号映射（[@cadavre] - [#24963]）（[yeelight docs]）
+- 修正 cert_expiry 平台中的套接字使用（[@elupus] - [#25011]）（[cert_expiry docs]）
+- Climate 1.0（[@pvizeli] - [#23899]）（[climate docs]）
+- 实现 Twilio SMS 通知的 MediaUrl 支持（[@Chris-Johnston] - [#24971]）（[twilio_sms docs]）
+- Enphase envoy 单个逆变器产量（[@jesserizzo] - [#24445]）（[enphase_envoy docs]）
+- 添加对 arcam fmj 接收器的支持（[@elupus] - [#24621]）（[arcam_fmj docs]）（新集成）
+- Sensibo，添加 HVAC_MODE_OFF（[@Danielhiversen] - [#25016]）（[sensibo docs]）
+- 修复 ecobee 不稳定的测试（[@balloob] - [#25019]）（[ecobee docs]）
+- 修复损坏的 Windows 机器上的 mimetypes（[@balloob] - [#25018]）（[frontend docs]）
+- 为 input_datetime.set_datetime 服务添加日期时间选项（[@pnbruckner] - [#24975]）（[input_datetime docs]）
+- 为数值状态触发器的 for 选项添加模板支持（[@pnbruckner] - [#24955]）（[automation docs]）
+- 为状态触发器的 for 选项添加模板支持（[@pnbruckner] - [#24912]）（[automation docs]）
+- 修复 Nest 传感器（[@balloob] - [#25023]）（[climate docs]）（[nest docs]）
+- ambiclimate hvac_modes（[@Danielhiversen] - [#25015]）（[ambiclimate docs]）
+- homematic 为空调添加关闭支持（[@pvizeli] - [#25017]）（[homematic docs]）
+- 支持自定义组件上的配置流程（[@elupus] - [#24946]）（[config docs]）
+- 改进 SmartThings 测试模拟（[@andrewsayre] - [#25028]）
+- 针对 Climate 1.0 的 Toon 修复（[@frenck] - [#25027]）（[toon docs]）
+- 添加 HVAC 风扇状态（[@andrewsayre] - [#25030]）（[climate docs]）（[smartthings docs]）
+- 添加对 Notion 家庭监控的支持（[@bachya] - [#24634]）（[notion docs]）（新集成）
+- 修复 Netatmo 空调预设（[@cgtobi] - [#25029]）（[netatmo docs]）（破坏性变更）
+- 添加缺失的 jewish_calendar.omer_count 传感器支持（[@arigilder] - [#24958]）（[jewish_calendar docs]）
+- 集中化 Toon 数据，减少 API 调用（[@frenck] - [#23988]）（[toon docs]）
+- 将 youtube_dl 升级至 2019.07.02（[@fabaff] - [#24990]）（[media_extractor docs]）
+- 将 geojson_client 库更新至 0.4 版（[@exxamalte] - [#25039]）（[geo_json_events docs]）（[nsw_rural_fire_service_feed docs]）（[usgs_earthquakes_feed docs]）（破坏性变更）
+- 改进 toon 空调（[@frenck] - [#25040]）（[toon docs]）
+- 修复 Netatmo 雨量计精度（[@cgtobi] - [#25036]）（[netatmo docs]）
+- 将 pyvera 升级至 0.3.2，空值/缺失值保护（[@jlrgraham] - [#25041]）（[vera docs]）
+- 添加 radiotherm CT80 当前湿度支持（[@zombielinux] - [#25024]）（[radiotherm docs]）
+- 为地理定位添加配置流程支持（[@bachya] - [#25046]）（[geo_location docs]）
+- 将 tuyaha 更新至 0.0.2 以捕获 API 异常（[@PaulAnnekov] - [#25050]）（[tuya docs]）
+- 为 CUPS 集成添加墨盒传感器（[@Matte23] - [#25037]）（[cups docs]）
+- 将我自己从代码所有者中移除（[@cdce8p] - [#25043]）（[homekit docs]）
+- [climate] 修复 honeywell 误导性错误消息（[@zxdavb] - [#25048]）（[evohome docs]）（[honeywell docs]）（新平台）
+- 添加 Sonos 调试日志（[@amelchio] - [#25063]）（[sonos docs]）
+- 避免对 steam API 造成洪泛（[@Swamp-Ig] - [#23941]）（[steam_online docs]）
+- 添加 check_config 辅助元素（[@kellerza] - [#24557]）
+- 升级 zha-quirks 版本（[@dmulcahey] - [#25059]）（[zha docs]）
+- 修复 Python 3.7 中损坏的测试（[@balloob] - [#25067]）
+- 修复 Sonos 调试日志（[@amelchio] - [#25064]）（[sonos docs]）
+- 升级 ZHA 依赖。（[@Adminiuga] - [#25062]）（[zha docs]）
+- 添加对 World Wide Lightning Location Network 的支持（[@bachya] - [#25001]）（新集成）
+- SMA 捕获错误（[@kellerza] - [#25045]）（[sma docs]）
+- 更改日志簿组件中关于人员和 binary_sensors 的措辞（[@Martijn02] - [#25053]）（[logbook docs]）
+- 确保音量级别在增减时有效（[@JeffLIrion] - [#25061]）（[vizio docs]）
+- 补全 OPERATION_MODES（[@monte-monte] - [#25069]）（[knx docs]）
+- 为 Z-Wave 网络状态添加 websocket API 命令（[@cgarwood] - [#25066]）（[zwave docs]）（beta 修复）
+- 正确存储已移除的实体以恢复状态（[@balloob] - [#25073]）
+- 将自动化的 last_triggered 恢复为 datetime 并修复测试（[@pnbruckner] - [#24951]）（[automation docs]）
+- 在 devcontainer 中支持 hass-release（[@pvizeli] - [#25090]）
+- 不再反转 open/close 调用（[@balloob] - [#24879]）（[tahoma docs]）（破坏性变更）（beta 修复）
+- 添加对 on/off 空调的支持（[@pvizeli] - [#25026]）（[climate docs]）（beta 修复）
+- 更改 Notion 实体的 unique_id 计算公式（[@bachya] - [#25076]）（[notion docs]）（beta 修复）
+- 修复 Alexa 媒体播放器的电源控制（[@pvizeli] - [#25080]）（[alexa docs]）（beta 修复）
+- 支持将播客单集作为 Sonos 收藏（[@amelchio] - [#25087]）（[sonos docs]）（beta 修复）
+- 防止模块为 None（[@balloob] - [#25077]）（beta 修复）
+- [climate] 为 evohome 添加 water_heater（[@zxdavb] - [#25035]）（[evohome docs]）（beta 修复）（新平台）
+- 修复设备超出范围时 Netatmo 空调的问题（[@cgtobi] - [#25096]）（[netatmo docs]）（beta 修复）
+- 为 coolmaster 添加打开/关闭功能（[@OnFreund] - [#25097]）（[coolmaster docs]）（beta 修复）
+- 修复 WWLLN 中的窗口异常（[@bachya] - [#25100]）（beta 修复）
+- 修复 RainMachine 中缺失的传感器单位（[@bachya] - [#25101]）（[rainmachine docs]）（beta 修复）
+- 为 Homematic IP Cloud 添加空调相关服务（[@SukramJ] - [#25079]）（[homematicip_cloud docs]）（beta 修复）
+- 针对新的空调 turn_on/off 简化 Alexa/Google（[@balloob] - [#25115]）（[alexa docs]）（[google_assistant docs]）（beta 修复）
+- 启动时验证云端用户是否存在（[@balloob] - [#25119]）（[cloud docs]）（beta 修复）
+- 允许在服务调用模式中使用区域 ID（[@balloob] - [#25121]）（[light docs]）（[switch docs]）（beta 修复）
+- 为平台加载依赖要求（[@elupus] - [#25133]）（beta 修复）
+- 在设置过程中处理 Sonos 连接错误（[@amelchio] - [#25135]）（[sonos docs]）（beta 修复）
+- [climate-1.0] 修复 evohome 严重错误（[@zxdavb] - [#25139]）（[evohome docs]）（beta 修复）
+- 移除舒适模式（[@SukramJ] - [#25140]）（[homematicip_cloud docs]）（beta 修复）
+- [climate-1.0] 为 evohome 添加 RoundThermostat（[@zxdavb] - [#25141]）（[evohome docs]）（beta 修复）
+- [Climate] Hive 在空调组件刷新后添加 water heater 组件。（[@KJonline] - [#25148]）（[hive docs]）（beta 修复）（新平台）
+- 移除检查并恢复温度/模式更改（[@andersonshatch] - [#25149]）（[tado docs]）（beta 修复）
+- 将 pyhomematic 更新至 0.1.60（[@danielperna84] - [#25152]）（[homematic docs]）（beta 修复）
+- 版本传感器更新（[@ludeeus] - [#25162]）（[version docs]）（beta 修复）
+- 使开发者工具标题可翻译（[@balloob] - [#25166]）（[frontend docs]）（beta 修复）
+- 修复部分 HomeMatic IP 传感器的设备类型（[@danielperna84] - [#25167]）（[homematic docs]）（beta 修复）
+- 将 pysonos 更新至 0.0.21（[@amelchio] - [#25168]）（beta 修复）
+- 修复空调 is_aux_heat 的类型提示。（[@Adminiuga] - [#25170]）（[climate docs]）（beta 修复）
+- 将 luftdaten 升级至 0.6.2（[@fabaff] - [#25177]）（[luftdaten docs]）（beta 修复）
+- 正确在预设模式上设置 property 装饰器（[@balloob] - [#25151]）（[fritzbox docs]）（beta 修复）
+- 修复 ZHA 添加设备页面上设备名称自定义的问题（[@dmulcahey] - [#25180]）（[zha docs]）（beta 修复）
+- [climate] 微调 evohome 迁移（[@zxdavb] - [#25187]）（[evohome docs]）（beta 修复）
+- 仅在具有正确支持标志时包含目标温度（[@balloob] - [#25193]）（[climate docs]）（beta 修复）
 
 [#22316]: https://github.com/home-assistant/home-assistant/pull/22316
 [#22904]: https://github.com/home-assistant/home-assistant/pull/22904

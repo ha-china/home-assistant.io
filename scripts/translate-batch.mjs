@@ -41,6 +41,10 @@ const PROXY = process.env.TRANSLATION_PROXY || "";
 const CONCURRENCY = Number(process.env.CONCURRENCY || 2);
 const REQUEST_TIMEOUT_MS = Number(process.env.TRANSLATION_TIMEOUT_MS || 900000);
 const MAX_CHUNK = Number(process.env.MAX_CHUNK || 24000);
+// Thinking models spend reasoning tokens out of the same budget; long
+// chunks then truncate (finish_reason=length). MAX_TOKENS=32000 covers a
+// 12 KB chunk plus reasoning headroom.
+const MAX_TOKENS = Number(process.env.MAX_TOKENS || 16000);
 const HTML_MODE = process.env.HTML_MODE === "1";
 const YAML_MODE = process.env.YAML_MODE === "1";
 
@@ -80,23 +84,23 @@ const FAILED_LOG = `scripts/failed-${LISTNAME}.txt`;
 
 console.log(`${pending.length}/${files.length} file(s) still to translate (rest already Chinese or missing)`);
 
-const MD_PROMPT = `You translate Home Assistant documentation from English into Simplified Chinese (zh-Hans). You return ONLY the translated text, never explanations and never a code fence around the output.
+const MD_PROMPT = `You translate Home Assistant documentation from English into Simplified Chinese (zh-Hans). Return ONLY the translated text — never explanations, never a code fence around the whole output.
 
-Strict rules:
-1. Translate visible prose only: paragraphs, list items, table cells, heading text, blockquotes, and the "title" and "description" values in the YAML frontmatter (between the opening --- and the closing ---).
-2. Do NOT translate or alter anything else:
-   - Fenced code blocks (a line holding only a token like ZZCODEBLOCK3ZZ stands for a whole code block: keep it exactly as is, on its own line, same position).
-   - Inline code in single backticks.
-   - URLs, link targets, anchor fragments [#...].
-   - YAML frontmatter keys and values other than title/description (layout, permalink, date, tags, ids, file paths).
-   - Liquid tags: keep every {{ ... }} and {% ... %} block EXACTLY as-is, including attributes inside them, e.g. keep {% my automations title="**Settings**" %} untouched.
-   - HTML tags and their attributes (translate only text between tags).
-3. Keep the Markdown structure identical: same number and order of headings, lists, tables, images, blank lines. Tables keep their column count.
-4. Use the established Home Assistant translations: entity 实体, service 服务, state 状态, automation 自动化, device 设备, integration 集成, helper 辅助元素, blueprint 蓝图, dashboard 仪表盘, area 区域, zone 地理位置区域, scene 场景, script 脚本, trigger 触发器, condition 条件, action 动作, add-on 加载项, supervisor 仰制器... use 附加组件 for add-on and Supervisor 保持英文. On first ambiguous use, add English in parentheses, e.g. 实体（entity）.
-5. Keep brands, product names, file names in English: Home Assistant, ESPHome, Zigbee, Matter, YAML, Python, Raspberry Pi, Home Assistant Operating System, etc.
-6. Keep backtick counts identical to the source. Never invent, drop, merge, or split content.`;
+The text contains protected placeholder tokens shaped like ZQ0QZ, ZQ1QZ, ZQ42QZ. Each token stands for a fragment (a URL, a link target, a Liquid tag, an HTML tag, or an inline code span) that MUST stay byte-identical:
+- Copy every ZQ...QZ token exactly as it is: never translate it, never remove it, never merge two tokens, never move it out of its sentence.
+- Translate the prose around the tokens naturally: "See ZQ7QZ for details" becomes "详见 ZQ7QZ"。
+
+Rules:
+1. Translate visible prose only: paragraphs, list items, table cells, heading text, blockquotes.
+2. Keep the Markdown structure identical: same headings in the same order, same list/table/paragraph structure, same blank-line rhythm. Never merge, split, add or drop lines or elements.
+3. A line holding only a token like ZZCODEBLOCK3ZZ represents a whole fenced code block: keep it alone on its own line, in the same position.
+4. Terminology (use consistently): entity 实体, device 设备, service 服务, state 状态, automation 自动化, script 脚本, scene 场景, area 区域, helper 辅助元素, blueprint 蓝图, dashboard 仪表盘, integration 集成, trigger 触发器, condition 条件, action 动作, add-on 附加组件, zone 地理位置区域. Keep "Supervisor" in English.
+5. Keep brand, product and file names in English: Home Assistant, ESPHome, Zigbee, Z-Wave, Matter, Raspberry Pi, Docker, Python, YAML, ...
+6. Use full-width Chinese punctuation（，。：；）. Never invent, drop, merge or split content.`;
 
 const HTML_PROMPT = `You translate an HTML fragment of the Home Assistant website from English into Simplified Chinese (zh-Hans). You return ONLY the translated fragment.
+
+The text may contain protected placeholder tokens shaped like ZQ0QZ, ZQ1QZ: each stands for a Liquid tag or inline code that MUST stay byte-identical. Copy every ZQ...QZ token exactly as it is — never translate, remove, merge or move it.
 
 Strict rules:
 1. Translate ONLY visible text: text between HTML tags, the value of title="", alt="", placeholder="" and aria-label="" attributes.
@@ -106,6 +110,8 @@ Strict rules:
 5. Never add or remove tags, attributes, or whitespace around tags.`;
 
 const YAML_PROMPT = `You translate a YAML data file of the Home Assistant website from English into Simplified Chinese (zh-Hans). You return ONLY the translated YAML.
+
+The text may contain protected placeholder tokens shaped like ZQ0QZ, ZQ1QZ: each stands for a URL, path, Liquid tag or code fragment that MUST stay byte-identical. Copy every ZQ...QZ token exactly as it is — never translate, remove, merge or move it.
 
 Strict rules:
 1. Translate ONLY human-readable string values that contain English prose: descriptions, titles, names, questions, answers, labels, bios. Keep every key, URL, path, id, slug, date, number, version, code sample, and non-prose value (e.g. "hue", true, 2023, icons) EXACTLY as-is.
@@ -133,6 +139,72 @@ function extractCodeBlocks(text) {
 
 function restoreCodeBlocks(text, blocks) {
   return text.replace(/^ZZCODEBLOCK(\d+)ZZ$/gm, (_, n) => blocks[Number(n)] ?? "");
+}
+
+// ---- placeholder masking: the model never sees structural tokens ----
+// Liquid tags, HTML tags, inline code, URLs and link targets leave the file
+// as ASCII tokens ([[0]], [[1]], ...) that every model tested so far copies
+// verbatim, and are restored byte-exactly afterwards. Nothing the model
+// cannot see can be broken, which makes the pipeline model-agnostic.
+function maskStructural(text, { liquidOnly = false } = {}) {
+  // ZQ...QZ survived 35/35 on a dense 4 KB chunk with Hunyuan-MT-7B, where
+  // [[n]]-style tokens got dropped; alphanumeric tokens read as untranslatable
+  // codes to MT engines. The X-variant is the fallback if a file already
+  // contains a ZQnQZ-shaped string.
+  const collision = /ZQ\d+QZ/.test(text);
+  const open = collision ? "ZQX" : "ZQ";
+  const close = collision ? "XQZ" : "QZ";
+  const saved = [];
+  const stash = (m) => {
+    saved.push(m);
+    return `${open}${saved.length - 1}${close}`;
+  };
+  let out = text;
+  // Script/style bodies must never reach a model: translated JS string
+  // literals break code, and the HTML fingerprint cannot see it. Masked
+  // first so their inner Liquid/tags vanish too.
+  out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, stash);
+  out = out.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, stash);
+  if (!liquidOnly) {
+    // Markdown link/image targets: keep the text visible, hide the target.
+    out = out.replace(/(\]\()([^)\s]+)(\))/g, (_, a, u, c) => a + stash(u) + c);
+    // Bare URLs and site-absolute paths in prose.
+    out = out.replace(/https?:\/\/[^\s)\]}>"']+/g, stash);
+    out = out.replace(/(?<=[\s(（"'])\/[A-Za-z0-9_][A-Za-z0-9_\-./#]*/g, stash);
+  }
+  // Liquid tags and mustaches (both modes).
+  out = out.replace(/\{%[^%]*?%\}/g, stash).replace(/\{\{[^}]*?\}\}/g, stash);
+  if (!liquidOnly) {
+    // Inline code spans and HTML tags.
+    out = out.replace(/`[^`\n]+`/g, stash);
+    out = out.replace(/<\/?[A-Za-z][^>\n]*>/g, stash);
+  }
+  return { masked: out, saved, open, close };
+}
+
+// Restores stashed fragments. Returns null when the model lost or mangled a
+// placeholder — the caller then retries or keeps the English source.
+function unmaskStructural(text, saved, open, close) {
+  // MT engines "normalize" formatting around opaque tokens: they add
+  // backticks or bold markers, use full-width brackets, or insert spaces.
+  // The stashed fragments already carry their own formatting (inline code
+  // spans are stashed WITH their backticks), so strip one decoration layer
+  // before restoring — otherwise `` `X` `` would restore to double backticks.
+  const core = "ZQ\\s*X?(\\d+)X?\\s*QZ";
+  text = text.replace(new RegExp("`\\s*" + core + "\\s*`", "g"), (m, n) => `ZQ${n}QZ`);
+  text = text.replace(new RegExp("\\*\\*\\s*" + core + "\\s*\\*\\*", "g"), (m, n) => `ZQ${n}QZ`);
+  text = text.replace(new RegExp("【\\s*" + core + "\\s*】", "g"), (m, n) => `ZQ${n}QZ`);
+  text = text.replace(new RegExp("［\\s*" + core + "\\s*］", "g"), (m, n) => `ZQ${n}QZ`);
+  // Full-width parens around a token become ASCII parens (link targets).
+  text = text.replace(/（\s*(ZQX?\d+X?QZ)\s*）/g, "($1)");
+  // Canonicalize spacing / X-variant into the exact token form.
+  text = text.replace(new RegExp(core, "g"), (m, n) => `${open}${n}${close}`);
+  for (let i = saved.length - 1; i >= 0; i--) {
+    const tok = `${open}${i}${close}`;
+    if (!text.includes(tok)) return null;
+    text = text.split(tok).join(saved[i]);
+  }
+  return text;
 }
 
 // ---- chunking for oversized files (changelogs reach ~1 MB) ----
@@ -259,6 +331,9 @@ async function chatCompletion(bodyObject) {
   } finally {
     await cleanup(requestFile);
   }
+  if (process.env.DEBUG_DUMP) {
+    await writeFile("scripts/debug-last-response.txt", bodyObject.messages.map((m) => `=== ${m.role} ===\n${m.content.slice(0, 3000)}`).join("\n") + "\n\n=== RAW RESPONSE ===\n" + (await readFile(responseFile, "utf8").catch(() => "(gone)")).slice(0, 6000), "utf8").catch(() => {});
+  }
   const body = await readFile(responseFile, "utf8").catch(() => "");
   await cleanup(responseFile);
   if (stdout !== "200") throw new Error(`HTTP ${stdout || "?"}: ${body.slice(0, 200)}`);
@@ -274,75 +349,174 @@ async function chatCompletion(bodyObject) {
   }
   if (!text.trim()) {
     try {
-      text = JSON.parse(body)?.choices?.[0]?.message?.content ?? "";
-    } catch {}
+      const json = JSON.parse(body);
+      text = json?.choices?.[0]?.message?.content ?? "";
+      // A "length" stop means the output was cut off mid-file: saving a
+      // truncated translation would fail the fingerprint anyway, so fail
+      // fast with a clear error.
+      if (json?.choices?.[0]?.finish_reason === "length") {
+        throw new Error("output truncated (finish_reason=length), lower MAX_CHUNK");
+      }
+    } catch (error) {
+      if (/truncated/.test(error?.message || "")) throw error;
+    }
   }
   return text.trim();
 }
 
-async function translateOnce(userPrompt) {
+async function translateOnce(userPrompt, sysSuffix = "") {
   const reasoning = process.env.LLM_REASONING;
   const params = {
     model: MODEL,
     temperature: 0,
-    stream: true,
-    // Long pages exceed provider default budgets (thinking models share the
-    // same budget); set it explicitly to avoid truncated fragments.
-    max_tokens: 16000,
+    // Non-streaming: the SSE parser below is only a fallback, and one JSON
+    // body lets us check finish_reason (a "length" stop means the model was
+    // cut off mid-file, which must be treated as a failure, not saved).
+    stream: false,
+    // Long pages exceed provider default budgets; thinking models spend
+    // reasoning tokens out of the same budget.
+    max_tokens: MAX_TOKENS,
     messages: [
-      { role: "system", content: SYSTEM_PROMPT },
+      { role: "system", content: SYSTEM_PROMPT + sysSuffix },
       { role: "user", content: userPrompt },
     ],
   };
-  if (!reasoning || reasoning === "none") params.enable_thinking = false;
-  else params.reasoning_effort = reasoning;
+  // LLM_REASONING=omit sends no thinking parameter at all — some endpoint
+  // models (e.g. "nvidia") reject enable_thinking/reasoning_effort outright.
+  if (reasoning === "omit") {
+    // no thinking parameter
+  } else if (!reasoning || reasoning === "none") {
+    params.enable_thinking = false;
+  } else {
+    params.reasoning_effort = reasoning;
+  }
   const data = await chatCompletion(params);
   let text = data.trim();
   if (/^```[^\n]*\n/.test(text)) text = text.replace(/^```[^\n]*\n/, "");
   if (/\n```$/.test(text)) text = text.replace(/\n```$/, "");
-  // Strip preambles some models add ("--- 翻译后的中文文本 ---", 以下是翻译：)
-  if (/^---\s*翻译后的中文文本\s*---/.test(text)) {
-    text = text.replace(/^---\s*翻译后的中文文本\s*---\s*/, "").trim();
-  }
+  // Strip preambles some models add: an echoed/translated "--- SOURCE ---"
+  // marker ("--- 源文件 ---"), "以下是翻译：" lead-ins, or a wrapped code
+  // fence around the whole answer.
+  text = text.replace(/^---\s*[^\n-][^\n]*?---\s*/, "").trim();
+  text = text.replace(/^(?:以下是翻译[：:]?|翻译如下[：:]?|翻译后的中文文本[：:]?)\s*/, "").trim();
   if (!text) throw new Error("empty content from model");
   // Curly quotes break YAML frontmatter parsing; normalize them.
   text = text.replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
   return text;
 }
 
+// Frontmatter is never sent to the model as YAML: keys and non-prose values
+// (layout, permalink, date, tags...) must survive byte-exactly. Only the
+// title/description/sidebar_label values are translated, via a separate
+// marker-based plain-text call, and spliced back into the original block.
+async function translateFrontmatter(fm, path) {
+  const lines = fm.split("\n");
+  const idx = [];
+  lines.forEach((line, i) => {
+    const m = line.match(/^(title|description|sidebar_label):[ \t]*(.+)$/);
+    if (m && !/[\u4e00-\u9fff]/.test(m[2])) idx.push([i, m[2]]);
+  });
+  if (!idx.length) return fm;
+  const stripped = idx.map(([, v]) => v.replace(/^["'](.*)["']$/, "$1"));
+  const payload = stripped.map((v, i) => `[[${i}]] ${v}`).join("\n");
+  let out;
+  try {
+    out = await translateOnce(
+      `Translate each numbered line into Simplified Chinese. Lines start with a [[number]] marker: repeat the marker at the start of its translated line, keep the same order and the same number of lines. Output only the marked lines.\n${payload}`,
+    );
+  } catch {
+    return fm; // keep the English values rather than risk the file
+  }
+  const parts = out.split(/\[\[(\d+)\]\]/);
+  const map = new Map();
+  for (let i = 1; i < parts.length; i += 2) {
+    map.set(Number(parts[i]), parts[i + 1].replace(/^\s+|\s+$/g, "").replace(/\s*\n\s*/g, " "));
+  }
+  if (!idx.every((_, k) => map.has(k))) return fm;
+  idx.forEach(([lineIdx], k) => {
+    const key = lines[lineIdx].match(/^(title|description|sidebar_label):/)[1];
+    lines[lineIdx] = `${key}: "${String(map.get(k)).replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+  });
+  return lines.join("\n");
+}
+
 async function translateFile(path) {
   const original = await readFile(path, "utf8");
   const fingerprint = structuralFingerprint(original);
-  const { source: protectedSource, blocks } =
-    HTML_MODE ? { source: original, blocks: [] } : extractCodeBlocks(original);
 
-  const chunks = splitChunks(protectedSource);
+  // Split off the frontmatter so no model ever sees it (markdown and HTML
+  // pages both carry Jekyll frontmatter; YAML data files have none).
+  let fm = "";
+  let body = original;
+  if (!YAML_MODE) {
+    const fmMatch = original.match(/^---\r?\n[\s\S]*?\r?\n---(\r?\n|$)/);
+    if (fmMatch) {
+      fm = fmMatch[0];
+      body = original.slice(fmMatch[0].length);
+    }
+  }
+  const { source: protectedSource, blocks } =
+    HTML_MODE ? { source: body, blocks: [] } : extractCodeBlocks(body);
+  const { masked, saved, open, close } = maskStructural(protectedSource, {
+    liquidOnly: HTML_MODE || YAML_MODE,
+  });
+
+  const chunks = splitChunks(masked);
   const RETRY_NOTE =
-    "Your previous translation did not preserve the structure exactly: keep every heading, list, table, paragraph, tag and inline code one-to-one with the source, translate only the prose, and never merge, split, add or drop elements.";
+    "Your previous translation did not preserve the structure exactly: copy every [[number]] placeholder token unchanged, keep every heading, list, table, paragraph and line one-to-one with the source, translate only the prose, and never merge, split, add or drop elements.";
 
   const attemptTranslate = async (extra) => {
     const out = [];
     for (let i = 0; i < chunks.length; i++) {
-      const header =
-        chunks.length > 1
-          ? `Part ${i + 1} of ${chunks.length} of the file "${path}". Translate this part the same way you would translate the whole file; return only the translation of this part.`
-          : `Translate this file (${path}).`;
-      out.push(await translateOnce(`${header}${extra ? `\n--- ${extra}` : ""}\n--- SOURCE ---\n${chunks[i]}`));
+      // Instructions go in the system message: models tend to echo-translate
+      // instructions found in the user message ("Part 2 of 2" → 中文).
+      const sysSuffix = chunks.length > 1
+        ? `\n\nYou receive part ${i + 1} of ${chunks.length} of one file ("${path}"). Translate this part fully, from beginning to end, exactly as you would if it were the whole file. Output only the translation of this part, no preamble.${extra ? `\n${extra}` : ""}`
+        : `\n\nTranslate the whole text from beginning to end; output only the translation, no preamble.${extra ? `\n${extra}` : ""}`;
+      const part = await translateOnce(chunks[i], sysSuffix);
+      // Fail fast when this part lost placeholder tokens instead of wasting
+      // the rest of a doomed attempt.
+      const want = new Set(chunks[i].match(/ZQX?\d+X?QZ/g) || []);
+      if (want.size) {
+        const have = new Set(part.match(/ZQX?\d+X?QZ/g) || []);
+        const lost = [...want].filter((t) => !have.has(t));
+        if (lost.length) {
+          console.error(`    part ${i + 1}/${chunks.length} lost ${lost.length} placeholder(s): ${lost.slice(0, 5).join(" ")}`);
+          return null;
+        }
+      }
+      out.push(part);
     }
     const joined = chunks.length > 1 ? out.join("\n") : out[0];
-    return HTML_MODE ? joined : restoreCodeBlocks(joined, blocks);
+    const restored = HTML_MODE ? joined : restoreCodeBlocks(joined, blocks);
+    const un = unmaskStructural(restored, saved, open, close);
+    if (un === null) {
+      const missing = saved
+        .map((_, i) => i)
+        .filter((i) => !restored.includes(`${open}${i}${close}`));
+      console.error(
+        `    raw head: ${JSON.stringify(restored.slice(0, 160))}\n    missing tokens [${missing.length}/${saved.length}]: ${missing.slice(0, 10).join(",")}`,
+      );
+    }
+    return un;
   };
 
   let translated = await attemptTranslate();
-  if (!fingerprintsMatch(structuralFingerprint(translated), fingerprint)) {
-    console.error(`  fingerprint ${path}\n    source:      ${JSON.stringify(fingerprint)}\n    1st attempt: ${JSON.stringify(structuralFingerprint(translated))}`);
+  let mismatch = translated === null || !fingerprintsMatch(structuralFingerprint(fm + translated), fingerprint);
+  if (mismatch) {
+    console.error(`  fingerprint ${path}\n    source:      ${JSON.stringify(fingerprint)}\n    1st attempt: ${translated === null ? "placeholder lost" : JSON.stringify(structuralFingerprint(fm + translated))}\n    1st head:    ${translated === null ? "" : JSON.stringify(translated.slice(0, 120))}`);
     translated = await attemptTranslate(RETRY_NOTE);
-    if (!fingerprintsMatch(structuralFingerprint(translated), fingerprint)) {
-      console.error(`    2nd attempt: ${JSON.stringify(structuralFingerprint(translated))}`);
+    mismatch = translated === null || !fingerprintsMatch(structuralFingerprint(fm + translated), fingerprint);
+    if (mismatch) {
+      console.error(`    2nd attempt: ${translated === null ? "placeholder lost" : JSON.stringify(structuralFingerprint(fm + translated))}`);
+      // Keep the English source: a partially wrong translation is worse than none.
       return { path, status: "skipped, structure mismatch" };
     }
   }
-  await writeFile(path, `${translated.replace(/\s+$/, "")}\n`, "utf8");
+  // Frontmatter values are translated only after the body passed, in a
+  // separate call that cannot touch the keys.
+  const fmOut = fm ? await translateFrontmatter(fm, path) : fm;
+  await writeFile(path, `${(fmOut + translated).replace(/\s+$/, "")}\n`, "utf8");
   return { path, status: "translated" };
 }
 
@@ -369,7 +543,8 @@ async function runner() {
         if (!ok) break;
       } catch (error) {
         console.error(`${error.message} (${path}, attempt ${attempt}/5)`);
-        await new Promise((r) => setTimeout(r, attempt * 15000));
+        // 502/503 storms need longer backoff than the per-file retries.
+        await new Promise((r) => setTimeout(r, attempt * 30000));
       }
     }
     if (!ok) {

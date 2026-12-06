@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate camera video feeds from a Xeoma server in Home Assistant
+description: 在 Home Assistant 中集成来自 Xeoma 服务器的摄像头视频画面的说明
 ha_release: 0.62
 ha_domain: xeoma
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Xeoma** {% term integration %} allows you to view the video feeds from a [Xeoma](https://felenasoft.com/xeoma) video surveillance server.
+**Xeoma** {% term integration %} 允许您查看来自 [Xeoma](https://felenasoft.com/xeoma) 视频监控服务器的视频画面。
 
-## Configuration
+## 配置
 
-To enable Xeoma camera feeds, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用 Xeoma 摄像头画面，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -23,44 +23,44 @@ camera:
 
 {% configuration %}
 host:
-  description: The URL of the Xeoma server's web interface.
+  description: Xeoma 服务器 Web 界面的 URL。
   required: true
   type: string
 username:
-  description: The username used to access the Xeoma server's web interface.
+  description: 用于访问 Xeoma 服务器 Web 界面的用户名。
   required: false
   type: string
 password:
-  description: The password used to access the Xeoma server's web interface.
+  description: 用于访问 Xeoma 服务器 Web 界面的密码。
   required: false
   type: string
 new_version:
-  description: Set to false if the Xeoma server version is 17.5 or earlier.
+  description: 如果 Xeoma 服务器版本为 17.5 或更早，则设置为 false。
   required: false
   type: boolean
   default: true
 cameras:
-  description: List of customizations for individual Xeoma cameras.
+  description: 针对单个 Xeoma 摄像头的自定义配置列表。
   required: false
   type: list
   keys:
     image_name:
-      description: The name of the JPEG image for this camera as configured in Xeoma (without .jpg extension).
+      description: 在 Xeoma 中为此摄像头配置的 JPEG 图像名称（不含 .jpg 扩展名）。
       required: true
       type: string
     name:
-      description: The name to display in the frontend for this camera.
+      description: 此摄像头在前端中显示的名称。
       required: false
       type: string
-      default: The `image_name` for this camera.
+      default: 此摄像头的 `image_name`。
     hide:
-      description: Don't show this camera in Home Assistant.
+      description: 不在 Home Assistant 中显示此摄像头。
       required: false
       type: boolean
       default: false
 {% endconfiguration %}
 
-## Full example
+## 完整示例
 
 ```yaml
 # Example configuration.yaml entry
@@ -77,8 +77,8 @@ camera:
         hide: true
 ```
 
-To use this platform, you must have the Xeoma Web Server module enabled in at least one of your camera chains.
+要使用此平台，您必须在至少一个摄像头链中启用 Xeoma Web Server 模块。
 
-This platform will parse the Xeoma web interface to find all enabled cameras and add them all to Home Assistant. You can hide individual cameras using the platform configuration.
+此平台将解析 Xeoma Web 界面以查找所有已启用的摄像头，并将它们全部添加到 Home Assistant。您可以使用平台配置隐藏单个摄像头。
 
-The `image_name` configuration value for each camera should match the name supplied to the Xeoma Web Server configuration (under _Path to access images_) with the _.jpg_ extension removed.
+每个摄像头的 `image_name` 配置值应与 Xeoma Web Server 配置中提供的名称（位于 _Path to access images_ 下）一致，但需去掉 _.jpg_ 扩展名。

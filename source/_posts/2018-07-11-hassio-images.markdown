@@ -8,51 +8,50 @@ author_twitter: pvizeli
 categories: Announcements
 og_image: /images/blog/2018-07-hassio-images/blogpost.png
 ---
+经过 4 个月的努力，我们很高兴地宣布基于 HassOS 的全新 Hass.io 镜像。HassOS 是我们专门为运行 Hass.io 而打造的全新操作系统。没错，它支持 Raspberry Pi 3 B+！
 
-After 4 months of hard work, we are happy to announce our new images for Hass.io, based on HassOS. HassOS is a brand new operating system that we have created specifically for the purpose of running Hass.io. And yes, this supports the Raspberry Pi 3 B+!
+## 有什么新变化
 
-## What is new
+我们基于 [Buildroot] 框架构建了 HassOS。该系统的设计重点是一个极其小巧、高效的操作系统，像 hypervisor 一样运行 Docker。它只安装了刚好够运行 Supervisor 的软件。我们还注重安全性，例如，系统中没有默认密码，并且我们使用 [AppArmor] 来保护 HassOS 上的应用程序和容器。
 
-We have built HassOS on top of the [Buildroot] framework. The focus of the system is to be a very small and highly efficient operating system to run Docker like a hypervisor. It has just enough software installed, to run a supervisor. We have also focused on security, there are, for example, no default passwords and we use [AppArmor] to protect the applications and containers on HassOS.
+主要特性：
 
-Key features:
+- 通过 [Rauc] 经由 USB 或互联网（OTA）进行安全可靠的更新
+- 使用 LZ4 压缩的根文件系统和部分内存
+- 只读根文件系统，专为在嵌入式系统上运行而设计
+- 通过 Dbus 连接的主机服务
+- 最新的 LT Linux 内核
+- 最新的 Docker-ce 版本
+- 完全支持 NetworkManager
+- 使用 Bluez 提供蓝牙支持
+- 支持多种不同的硬件
 
-- Safe and secure updating with [Rauc] over USB or internet (OTA)
-- Uses an LZ4 compressed root filesystem and parts of the memory
-- Read-only root filesystem, designed to run on embedded systems
-- Dbus connected hosts services
-- Latest LT Linux kernel
-- Latest Docker-ce version
-- Fully supported NetworkManager
-- Bluetooth support using Bluez
-- Supports lot different hardware
+## 迁移
 
-## Migration
+HassOS 的设计与 ResinOS 不同。因此，我们无法提供从旧的 ResinOS 系统到新的基于 HassOS 系统的 OTA 更新。
 
-The design of HassOS is different from ResinOS. Because of this, we can't provide an OTA update from the old ResinOS system to the new HassOS based system.
+你需要执行以下步骤来完成升级：
 
-You need to perform the following steps to upgrade:
+1. 如果你安装了蓝牙附加组件，请将其移除，因为它已不再需要。
+2. 为当前系统制作一个 Hass.io 快照，并将其下载到你的电脑上。
+3. 下载最新的 [Hass.io 稳定版][installation]。
+4. 使用 [balenaEtcher] 将下载好的 Hass.io 镜像烧录到你的 SD 卡上。
+5. Raspberry Pi：如果你修改过 `config.txt`（位于启动分区中），那么你还需要将这些更改应用到 HassOS。**不要**只是将旧系统中的文件复制到 HassOS 中！请手动应用这些更改！
+6. 如果你使用自定义网络配置，或者已配置 SSH 开发访问，你需要创建一个配置 [U 盘][USB stick]。将 resin-sample 复制到 U 盘上的 `network` 文件夹中，然后将其插入你的设备。
+7. 将刚烧录好 HassOS 的 SD 卡放入你的设备，然后开机启动。
+8. 使用 SSH 或 Samba 附加组件将快照复制到主机上。
+9. 通过 Hass.io 面板恢复你的快照。
+10. 完成！
 
-1. If you have installed the Bluetooth add-on, please remove it, since it is no longer required.
-2. Make a Hass.io snapshot of your current system and download it to your computer.
-3. Download the latest [Hass.io stable][installation] version.
-4. Flash the downloaded Hass.io image with [balenaEtcher] to your SD card.
-5. Raspberry Pi: In case you have modified the `config.txt` (in the boot partition), you will also need to apply these changes to HassOS. Do **NOT** simply copy the file from your old setup into HassOS! Apply those changes manually!
-6. If you use a custom network configuration or have configured SSH development access, you need to create a configuration [USB stick]. Copy the resin-sample into the `network` folder on a USB stick and insert it into your device.
-7. Take the freshly flashed SD card with HassOS and place it into your device, and boot it by turning it on.
-8. Copy the snapshot into the host with the SSH or Samba add-on.
-9. Restore your snapshot via the Hass.io panel.
-10. Done!
+## 未来
 
-## Future
+HassOS 是一个出色的基础系统，让我们可以着手将各种精彩的功能集成到 Hass.io 中（并将它们带到 UI 上）。例如，我们计划在 UI 中加入网络和蓝牙配置功能。我们的目标是打造一个功能齐全的中枢系统，让任何人都能使用 Home Assistant。
 
-HassOS is a wonderful base system and allows us to start working on integrating all kinds of amazing features into Hass.io (and bring them to the UI as well). For example, we are planning on bringing network and Bluetooth configuration possibilities into the UI. The goal is a full featured hub system that allows anybody to use Home Assistant.
+Hass.io API 十分丰富，我们也会将它的更多功能引入 Home Assistant。例如，可以让你监控附加组件甚至 Home Assistant 本身系统使用情况的传感器。
 
-The Hass.io API is extensive, and we are going to adopt more of its features into Home Assistant as well. For example, sensors that allows you to monitor the system usage of an add-on or even Home Assistant itself.
+向所有为我们捐款购买硬件的人致以衷心的感谢！谢谢你们！我们已经开始让 HassOS 兼容各种硬件，目前的目标是每 7-14 天发布对新设备的支持，并一直坚持下去，直到支持所有主流 IoT 开发板。
 
-A big shout out to all people who donated money for us to buy hardware! Thank you! We have already started on making HassOS compatible with all kinds of hardware and are currently aiming to release support for new devices every 7-14 days and keeping this up until we support all major IoT boards.
-
-Feel free to jump into the project and help us to improve the documentation or other tasks that are going to help us moving forward.
+欢迎随时加入这个项目，帮助我们改进文档，或参与其他能帮助我们前进的工作。
 
 [Rauc]: Safe and Secure Updating
 [Buildroot]: https://buildroot.org/

@@ -10,16 +10,15 @@ categories:
 - Core
 og_image: /images/blog/2018-08-0.76/components.png
 ---
-
 {% note %}
-This release has a migration, initial startup can take ~20 minutes (depends on size DB)
+此版本包含一次数据库迁移，首次启动可能需要约 20 分钟（取决于数据库大小）
 {% endnote %}
 
-This release includes a database migration to allow us to store context in the database. This will make it possible in the future to introduce attribution. For example, we'll be able to say which user opened the garage door or which automation triggered the party mode at 3am.
+此版本包含一次数据库迁移，以便我们能够在数据库中存储上下文（context）。这将使我们在未来能够引入归因（attribution）功能。例如，我们将能够说出是哪个用户打开了车库门，或者是哪个自动化在凌晨 3 点触发了派对模式。
 
 <a href='/integrations/#version/0.76'><img src='/images/blog/2018-08-0.76/components.png' style='border: 0;box-shadow: none;'></a>
 
-The auth system is entering release candidate status 🎉. If nothing major is found, it will be enabled by default starting the next release (0.77) with backwards compatibility modus turned on. If you want to get ahead of the pack, you can already easily enable it now:
+认证系统正在进入候选发布（release candidate）阶段 🎉。如果没有发现重大问题，它将从下一个版本（0.77）开始默认启用，并开启向后兼容模式。如果你想抢先体验，现在就可以轻松启用它：
 
 ```yaml
 homeassistant:
@@ -30,36 +29,36 @@ homeassistant:
    # - type: legacy_api_password
 ```
 
-For iOS users, your frontend should be a lot faster. We had an issue that forced us to serve the frontend in compatibility mode, which is slower. We haven't been able to solve [the issue](https://bugs.webkit.org/show_bug.cgi?id=174629), but found a workaround. Race on 🏎.
+对于 iOS 用户，你的前端应该会快很多。之前有一个问题迫使我们以兼容模式提供前端，而兼容模式较慢。我们未能解决[该问题](https://bugs.webkit.org/show_bug.cgi?id=174629)，但找到了一个变通方法。比赛开始 🏎。
 
-Warning. If you are using the internal MQTT broker, we've had to make a change how the password is set. In the past it would automatically start the broker with the user `homeassistant` and a password equal to the API password. This is no longer the case and you need to configure it yourself now:
+警告。如果你正在使用内置 MQTT 代理，我们不得不更改密码的设置方式。过去，它会自动启动代理，用户名为 `homeassistant`，密码与 API 密码相同。现在不再如此，你需要自行配置：
 
 ```yaml
 mqtt:
   password: mypass
 ```
 
-## New Platforms
+## 新平台
 
-- deCONZ - support for power plugs ([@Kane610] - [#15752]) ([deconz docs]) ([light.deconz docs]) ([switch.deconz docs]) (breaking change) (new-platform)
-- RitAssist / FleetGO support ([@depl0y] - [#15780]) ([device_tracker docs]) (new-platform)
-- Add support for OpenUV binary sensors and sensors ([@bachya] - [#15769]) ([openuv docs]) ([binary_sensor.openuv docs]) ([sensor.openuv docs]) (new-platform)
-- Add Enphase Envoy component ([@jesserizzo] - [#15081]) ([sensor.enphase_envoy docs]) (new-platform)
-- Add media_player.dlna_dmr component ([@StevenLooman] - [#14749]) ([media_player.dlna_dmr docs]) (new-platform)
-- Add PJLink media player platform ([@benoitlouy] - [#15083]) ([media_player.pjlink docs]) (new-platform)
-- Add RMV public transport sensor ([@cgtobi] - [#15814]) ([sensor.rmvtransport docs]) (new-platform)
+- deCONZ - 支持电源插头（[@Kane610] - [#15752]）（[deconz docs]）（[light.deconz docs]）（[switch.deconz docs]）（破坏性变更）（新平台）
+- RitAssist / FleetGO 支持（[@depl0y] - [#15780]）（[device_tracker docs]）（新平台）
+- 添加对 OpenUV 二进制传感器和传感器的支持（[@bachya] - [#15769]）（[openuv docs]）（[binary_sensor.openuv docs]）（[sensor.openuv docs]）（新平台）
+- 添加 Enphase Envoy 组件（[@jesserizzo] - [#15081]）（[sensor.enphase_envoy docs]）（新平台）
+- 添加 media_player.dlna_dmr 组件（[@StevenLooman] - [#14749]）（[media_player.dlna_dmr docs]）（新平台）
+- 添加 PJLink 媒体播放器平台（[@benoitlouy] - [#15083]）（[media_player.pjlink docs]）（新平台）
+- 添加 RMV 公共交通传感器（[@cgtobi] - [#15814]）（[sensor.rmvtransport docs]）（新平台）
 
-## New Features
+## 新功能
 
-- Add and restore context in recorder ([@balloob] - [#15859]) (new-feature)
+- 在记录器中添加和恢复上下文（[@balloob] - [#15859]）（新功能）
 
-## Release 0.76.1 - August 19
+## Release 0.76.1 - 8 月 19 日
 
-- No longer show "Store login" on each login when using API password ([@balloob])
-- Add forgiving add column ([@balloob] - [#16057])
-- Tuya fix login problem and add login platform param ([@huangyupeng] - [#16058]) ([tuya docs])
-- Add notify platforms to loaded components ([@balloob] - [#16063]) ([notify docs])
-- Column syntax fix + Add a file if migration in progress ([@balloob] - [#16061])
+- 使用 API 密码时，不再在每次登录时显示"记住登录"（[@balloob]）
+- 添加宽容的 add 列（[@balloob] - [#16057]）
+- 修复 Tuya 登录问题并添加登录平台参数（[@huangyupeng] - [#16058]）（[tuya docs]）
+- 将 notify 平台添加到已加载的组件中（[@balloob] - [#16063]）（[notify docs]）
+- 列语法修复 + 在迁移进行中时添加一个文件（[@balloob] - [#16061]）
 
 [#16057]: https://github.com/home-assistant/home-assistant/pull/16057
 [#16058]: https://github.com/home-assistant/home-assistant/pull/16058
@@ -70,142 +69,142 @@ mqtt:
 [notify docs]: /integrations/notify/
 [tuya docs]: /integrations/tuya/
 
-## Release 0.76.2 - August 21
+## Release 0.76.2 - 8 月 21 日
 
-- Forgiving add index in migration ([@balloob] - [#16092])
-- Fix push notifications toggle ([@balloob])
+- 迁移中宽容的 add 索引（[@balloob] - [#16092]）
+- 修复推送通知开关（[@balloob]）
 
 [#16092]: https://github.com/home-assistant/home-assistant/pull/16092
 [@balloob]: https://github.com/balloob
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了此版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- Keenetic NDMS: user needs to have access to the TelNet interface ([@foxel] - [#15511]) ([device_tracker docs]) (breaking change)
-- openweathermap: wind speed is now correctly in km/h (fixes #15710) ([@fabaff] - [#15740]) ([weather.openweathermap docs]) (breaking change)
-- Remove Telstra notifiy component: This API has been decommissioned on the 31st of May 2018 by Telstra ([@dgomes] - [#15757]) ([notify docs]) (breaking change)
-- deCONZ - support for power plugs. Power plugs that are of type "On/Off plug-in unit" and "Smart plug" (Osram and Innr among others) will now be switches instead of lights. Entities will be found as switch.entity_id instead of light.entity_id. ([@Kane610] - [#15752]) ([deconz docs]) ([light.deconz docs]) ([switch.deconz docs]) (breaking change) (new-platform)
-- HTTP: Make sure use_x_forward_for and trusted_proxies must be configured together ([@awarecan] - [#15804]) ([http docs]) (breaking change)
-- Velbus: Backward-incompatible changes include auto-discovery support so that you don't need to specify modules manually anymore in the configuration file, but just load the velbus component which will automatically load the switch and binary_sensor platforms. In addition, the fan and light platforms are removed since these should be modeled with template platform based on velbus switches. ([@thomasdelaet] - [#13742]) ([velbus docs]) ([binary_sensor.velbus docs]) ([switch.velbus docs]) (breaking change)
-- Facebox: Events are no longer fired when a face is taught, as these are unnecessary and the info they convey is already in the logs. ([@robmarkcole] - [#15439]) ([image_processing.facebox docs]) (breaking change)
-- AMCrest switch: Fix for multiple camera switches naming of entity. May change switch entity_id. Please check your automation and update the identity-id if you have previously assigned a name to your camera as it appends the name of the camera to the switch id. ([@rafale77] - [#14028]) ([switch.amcrest docs]) (breaking change)
-- MQTT embedded broker will no longer rely on HTTP API password to automatically configure itself. You need to set own password. ([@awarecan] - [#15929]) ([mqtt docs]) (breaking change) (beta fix)
-- Remove remote.API from core.Config. Might break custom components if they rely on hass.config.api ([@awarecan] - [#15951]) ([http docs]) (breaking change) (beta fix)
+- Keenetic NDMS：用户需要拥有 TelNet 接口的访问权限（[@foxel] - [#15511]）（[device_tracker docs]）（破坏性变更）
+- openweathermap：风速现在正确地以 km/h 为单位（修复 #15710）（[@fabaff] - [#15740]）（[weather.openweathermap docs]）（破坏性变更）
+- 移除 Telstra 通知组件：该 API 已由 Telstra 于 2018 年 5 月 31 日停用（[@dgomes] - [#15757]）（[notify docs]）（破坏性变更）
+- deCONZ - 支持电源插头。类型为"On/Off plug-in unit"和"Smart plug"的电源插头（包括 Osram 和 Innr 等）现在将作为开关而不是灯。实体将以 switch.entity_id 而不是 light.entity_id 的形式被发现。（[@Kane610] - [#15752]）（[deconz docs]）（[light.deconz docs]）（[switch.deconz docs]）（破坏性变更）（新平台）
+- HTTP：确保 use_x_forward_for 和 trusted_proxies 必须一起配置（[@awarecan] - [#15804]）（[http docs]）（破坏性变更）
+- Velbus：向后不兼容的变更包括自动发现支持，这样你不再需要在配置文件中手动指定模块，只需加载 velbus 组件，它会自动加载 switch 和 binary_sensor 平台。此外，fan 和 light 平台已被移除，因为它们应该基于 velbus 开关使用 template 平台来建模。（[@thomasdelaet] - [#13742]）（[velbus docs]）（[binary_sensor.velbus docs]）（[switch.velbus docs]）（破坏性变更）
+- Facebox：当教授人脸时不再触发事件，因为这些事件是不必要的，而且它们传达的信息已经存在于日志中。（[@robmarkcole] - [#15439]）（[image_processing.facebox docs]）（破坏性变更）
+- AMCrest 开关：修复多个摄像头开关的实体命名问题。可能会改变 switch entity_id。如果你之前为摄像头指定过名称，请检查你的自动化并更新 identity-id，因为它会将摄像头名称附加到开关 id 上。（[@rafale77] - [#14028]）（[switch.amcrest docs]）（破坏性变更）
+- MQTT 内置代理将不再依赖 HTTP API 密码来自动配置。你需要自行设置密码。（[@awarecan] - [#15929]）（[mqtt docs]）（破坏性变更）（beta 修复）
+- 从 core.Config 中移除 remote.API。如果自定义组件依赖 hass.config.api，可能会受影响（[@awarecan] - [#15951]）（[http docs]）（破坏性变更）（beta 修复）
 
-## Beta Fixes
+## Beta 修复
 
-- Upgrade pymysensors to 0.17.0 ([@MartinHjelmare] - [#15942]) ([mysensors docs]) (beta fix)
-- Deprecate remote.api ([@balloob] - [#15955]) (beta fix)
-- Added error handling for sense API timeouts ([@kbickar] - [#15789]) ([sensor.sense docs]) (beta fix)
-- Add context to login flow ([@awarecan] - [#15914]) ([auth docs]) (beta fix)
-- MQTT embedded broker has to set its own password. ([@awarecan] - [#15929]) ([mqtt docs]) (breaking change) (beta fix)
-- Fix issue when reading worxlandroid pin code ([@GotoCode] - [#15930]) ([sensor.worxlandroid docs]) (beta fix)
-- remove-phantomjs-from-docker ([@vrih] - [#15936]) (beta fix)
-- Remove remote.API from core.Config ([@awarecan] - [#15951]) ([http docs]) (breaking change) (beta fix)
-- Allow picking intermediate Mozilla cert profile ([@balloob] - [#15957]) ([http docs]) (beta fix)
-- Use JWT for access tokens ([@balloob] - [#15972]) ([auth docs]) ([http docs]) ([websocket_api docs]) (beta fix)
-- Pin crypto ([@balloob] - [#15978]) (beta fix)
-- Teak mqtt error message for 0.76 release ([@awarecan] - [#15983]) ([mqtt docs]) (beta fix)
-- Fix 0.76 beta2 hassio token issue ([@awarecan] - [#15987]) ([hassio docs]) (beta fix)
-- Fix mysensors connection task blocking setup ([@MartinHjelmare] - [#15938]) ([mysensors docs]) (beta fix)
-- Fix Nest async from sync ([@balloob] - [#15997]) ([nest docs]) (beta fix)
+- 将 pymysensors 升级到 0.17.0（[@MartinHjelmare] - [#15942]）（[mysensors docs]）（beta 修复）
+- 弃用 remote.api（[@balloob] - [#15955]）（beta 修复）
+- 为 sense API 超时添加错误处理（[@kbickar] - [#15789]）（[sensor.sense docs]）（beta 修复）
+- 为登录流程添加上下文（[@awarecan] - [#15914]）（[auth docs]）（beta 修复）
+- MQTT 内置代理必须自行设置密码。（[@awarecan] - [#15929]）（[mqtt docs]）（破坏性变更）（beta 修复）
+- 修复读取 worxlandroid PIN 码时的问题（[@GotoCode] - [#15930]）（[sensor.worxlandroid docs]）（beta 修复）
+- remove-phantomjs-from-docker（[@vrih] - [#15936]）（beta 修复）
+- 从 core.Config 中移除 remote.API（[@awarecan] - [#15951]）（[http docs]）（破坏性变更）（beta 修复）
+- 允许选择中间 Mozilla 证书配置（[@balloob] - [#15957]）（[http docs]）（beta 修复）
+- 使用 JWT 作为访问令牌（[@balloob] - [#15972]）（[auth docs]）（[http docs]）（[websocket_api docs]）（beta 修复）
+- 固定 crypto 版本（[@balloob] - [#15978]）（beta 修复）
+- 为 0.76 版本调整 mqtt 错误消息（[@awarecan] - [#15983]）（[mqtt docs]）（beta 修复）
+- 修复 0.76 beta2 的 hassio 令牌问题（[@awarecan] - [#15987]）（[hassio docs]）（beta 修复）
+- 修复 mysensors 连接任务阻塞启动的问题（[@MartinHjelmare] - [#15938]）（[mysensors docs]）（beta 修复）
+- 修复 Nest 从同步到异步的问题（[@balloob] - [#15997]）（[nest docs]）（beta 修复）
 
-## All changes
+## 所有变更
 
-- Add kodi unique id based on discovery ([@rytilahti] - [#15093]) ([media_player.kodi docs])
-- Better handling of Yi camera being disconnected ([@bachya] - [#15754]) ([camera.yi docs])
-- Decouple login flow view and data entry flow view ([@awarecan] - [#15715]) ([auth docs])
-- Fixed NDMS for latest firmware ([@foxel] - [#15511]) ([device_tracker docs]) (breaking change)
-- Add disallow_untyped_calls to mypy check. ([@andrey-git] - [#15661]) ([persistent_notification docs])
-- Update pyozw to 0.4.9 ([@turbokongen] - [#15758]) ([zwave docs])
-- Convert wind speed to km/h (fixes #15710) ([@fabaff] - [#15740]) ([weather.openweathermap docs]) (breaking change)
-- Round precipitation forecast to 1 decimal place ([@priiduonu] - [#15759]) ([weather.openweathermap docs])
-- Add a "Reviewed by Hound" badge ([@salbertson] - [#15767])
-- Upgrade Mastodon.py to 1.3.1 ([@fabaff] - [#15766]) ([notify docs])
-- This component API has been decommissioned on the 31st of May 2018 by Telstra ([@dgomes] - [#15757]) ([notify docs]) (breaking change)
-- Fix docstrings ([@fabaff] - [#15770])
-- Update pynetgear to 0.4.1 (bugfixes) ([@MatMaul] - [#15768]) ([device_tracker docs])
-- Opensky altitude ([@ioangogo] - [#15273]) ([sensor.opensky docs])
-- Expose internal states and fixed on/off state of Dyson Fans ([@soraxas] - [#15716]) ([fan.dyson docs])
-- deCONZ - support for power plugs ([@Kane610] - [#15752]) ([deconz docs]) ([light.deconz docs]) ([switch.deconz docs]) (breaking change) (new-platform)
-- Add support for STATES of vacuums ([@cnrd] - [#15573]) ([vacuum docs]) ([vacuum.xiaomi_miio docs])
-- Add support for STATE_AUTO of generic_thermostat ([@niklaswa] - [#15678]) ([climate.generic_thermostat docs])
-- Revert "Add support for STATE_AUTO of generic_thermostat (#15678)" ([@awarecan] - [#15783]) ([climate.generic_thermostat docs])
-- RitAssist / FleetGO support ([@depl0y] - [#15780]) ([device_tracker docs]) (new-platform)
-- Add support for OpenUV binary sensors and sensors ([@bachya] - [#15769]) ([openuv docs]) ([binary_sensor.openuv docs]) ([sensor.openuv docs]) (new-platform)
-- Update pymediaroom to 0.6.4 ([@dgomes] - [#15786]) ([media_player.mediaroom docs])
-- Add Enphase Envoy component ([@jesserizzo] - [#15081]) ([sensor.enphase_envoy docs]) (new-platform)
-- Vacuum component: start_pause to individual start and pause commands. ([@cnrd] - [#15751]) ([vacuum docs])
-- Make sure use_x_forward_for and trusted_proxies must config together ([@awarecan] - [#15804]) ([http docs]) (breaking change)
-- Upgrade voluptuous-serialize to 2.0.0 ([@awarecan] - [#15763]) ([config docs])
-- Upgrade pylint to 2.1.0 ([@scop] - [#15811]) ([binary_sensor.bayesian docs]) ([binary_sensor.threshold docs]) ([calendar.todoist docs]) ([light.group docs]) ([sensor.min_max docs]) ([sensor.statistics docs])
-- Upgrade pytest to 3.7.1 and pytest-timeout to 1.3.1 ([@scop] - [#15809])
-- Add support for 2 Tahoma IO awning covers ([@fucm] - [#15660]) ([tahoma docs]) ([cover.tahoma docs])
-- Velbus auto-discovery ([@thomasdelaet] - [#13742]) ([velbus docs]) ([binary_sensor.velbus docs]) ([switch.velbus docs]) (breaking change)
-- Upgrade youtube_dl to 2018.08.04 ([@fabaff] - [#15837]) ([media_extractor docs])
-- Add media_player.dlna_dmr component ([@StevenLooman] - [#14749]) ([media_player.dlna_dmr docs]) (new-platform)
-- Remove 'volume' from return dict ([@mattwing] - [#15842]) ([sensor.alpha_vantage docs])
-- Upgrade shodan to 1.9.0 ([@fabaff] - [#15839]) ([sensor.shodan docs])
-- Add max_gps_accuracy option to Google Maps ([@PrimusNZ] - [#15833]) ([device_tracker docs])
-- Fix bt_home_hub_5 device tracker ([@ahobsonsayers] - [#15096]) ([device_tracker docs])
-- Change to call_service async_stop non-blocking to allow service call finish ([@awarecan] - [#15803])
-- Try to fix coveralls unstable result ([@awarecan] - [#15800])
-- Add different pop 012501 ID ([@turbokongen] - [#15838]) ([zwave docs])
-- Fix error when Series missing 'episodeFileCount' or 'episodeCount' ([@psike] - [#15824]) ([sensor.sonarr docs])
-- Add facebox auth ([@robmarkcole] - [#15439]) ([image_processing.facebox docs]) (breaking change)
-- Upgrade holidays to 0.9.6 ([@fabaff] - [#15831]) ([binary_sensor.workday docs])
-- Upgrade pysnmp to 4.4.5 ([@fabaff] - [#15854]) ([device_tracker docs]) ([sensor.snmp docs]) ([switch.snmp docs])
-- Fix HomeKit test ([@cdce8p] - [#15860])
-- Do not make internet connection during tests ([@balloob] - [#15858])
-- Upgrade pylint to 2.1.1 ([@scop] - [#15872])
-- Upgrade asynctest to 0.12.2 ([@fabaff] - [#15869])
-- Upgrade Sphinx to 1.7.6 ([@fabaff] - [#15868])
-- Upgrade requests_mock to 1.5.2 ([@fabaff] - [#15867])
-- Update based upon forum post ([@DubhAd] - [#15876]) ([device_tracker docs])
-- Upgrade netdisco to 2.0.0 ([@fabaff] - [#15885])
-- Follow changes to netdisco, separating DLNA into DLNA_DMS and DLNA_DMR ([@StevenLooman] - [#15877]) ([media_player.dlna_dmr docs])
-- Upgrade pylast to 2.4.0 ([@fabaff] - [#15886]) ([sensor.lastfm docs])
-- Add auth/authorize endpoint ([@balloob] - [#15887])
-- Upgrade locationsharinglib to 2.0.11 ([@fabaff] - [#15902]) ([device_tracker docs])
-- Refactor data entry flow ([@awarecan] - [#15883])
-- Add HomematicIP Cloud smoke detector device ([@mxworm] - [#15621]) ([binary_sensor.homematicip_cloud docs])
-- Fix for multiple camera switches naming of entity ([@rafale77] - [#14028]) ([switch.amcrest docs]) (breaking change)
-- Add realtime true/false switch for Waze ([@mountainsandcode] - [#15228]) ([sensor.waze_travel_time docs])
-- Add PJLink media player platform ([@benoitlouy] - [#15083]) ([media_player.pjlink docs]) (new-platform)
-- Some typing related fixes ([@scop] - [#15899])
-- Update August component to use py-august:0.6.0 ([@snjoetw] - [#15916]) ([august docs])
-- Misc cleanups ([@scop] - [#15907]) ([device_tracker docs]) ([sensor.irish_rail_transport docs])
-- Update radiotherm to 1.4.1 ([@craftyguy] - [#15910]) ([climate.radiotherm docs])
-- Fix bug in translations upload script ([@armills] - [#15922])
-- Add and restore context in recorder ([@balloob] - [#15859]) (new-feature)
-- Add IndieAuth 4.2.2 redirect uri at client id ([@balloob] - [#15911]) ([auth docs])
-- deCONZ - Add support for sirens ([@Kane610] - [#15896]) ([deconz docs]) ([switch.deconz docs])
-- Add RMV public transport sensor ([@cgtobi] - [#15814]) ([sensor.rmvtransport docs]) (new-platform)
-- :pencil2: Corrects typo in code comments ([@frenck] - [#15923]) ([binary_sensor.homematicip_cloud docs])
-- Upgrade pymysensors to 0.17.0 ([@MartinHjelmare] - [#15942]) ([mysensors docs]) (beta fix)
-- Deprecate remote.api ([@balloob] - [#15955]) (beta fix)
-- Added error handling for sense API timeouts ([@kbickar] - [#15789]) ([sensor.sense docs]) (beta fix)
-- Add context to login flow ([@awarecan] - [#15914]) ([auth docs]) (beta fix)
-- MQTT embedded broker has to set its own password. ([@awarecan] - [#15929]) ([mqtt docs]) (breaking change) (beta fix)
-- Fix issue when reading worxlandroid pin code ([@GotoCode] - [#15930]) ([sensor.worxlandroid docs]) (beta fix)
-- remove-phantomjs-from-docker ([@vrih] - [#15936]) (beta fix)
-- Remove remote.API from core.Config ([@awarecan] - [#15951]) ([http docs]) (breaking change) (beta fix)
-- Allow picking intermediate Mozilla cert profile ([@balloob] - [#15957]) ([http docs]) (beta fix)
-- Use JWT for access tokens ([@balloob] - [#15972]) ([auth docs]) ([http docs]) ([websocket_api docs]) (beta fix)
-- Pin crypto ([@balloob] - [#15978]) (beta fix)
-- Teak mqtt error message for 0.76 release ([@awarecan] - [#15983]) ([mqtt docs]) (beta fix)
-- Fix 0.76 beta2 hassio token issue ([@awarecan] - [#15987]) ([hassio docs]) (beta fix)
-- Fix mysensors connection task blocking setup ([@MartinHjelmare] - [#15938]) ([mysensors docs]) (beta fix)
-- Fix Nest async from sync ([@balloob] - [#15997]) ([nest docs]) (beta fix)
+- 添加基于发现的 kodi 唯一 id（[@rytilahti] - [#15093]）（[media_player.kodi docs]）
+- 更好地处理 Yi 摄像头断开连接的情况（[@bachya] - [#15754]）（[camera.yi docs]）
+- 解耦登录流程视图和数据输入流程视图（[@awarecan] - [#15715]）（[auth docs]）
+- 修复最新固件的 NDMS（[@foxel] - [#15511]）（[device_tracker docs]）（破坏性变更）
+- 在 mypy 检查中添加 disallow_untyped_calls。（[@andrey-git] - [#15661]）（[persistent_notification docs]）
+- 将 pyozw 更新到 0.4.9（[@turbokongen] - [#15758]）（[zwave docs]）
+- 将风速转换为 km/h（修复 #15710）（[@fabaff] - [#15740]）（[weather.openweathermap docs]）（破坏性变更）
+- 将降水预报四舍五入到小数点后 1 位（[@priiduonu] - [#15759]）（[weather.openweathermap docs]）
+- 添加"Reviewed by Hound"徽章（[@salbertson] - [#15767]）
+- 将 Mastodon.py 升级到 1.3.1（[@fabaff] - [#15766]）（[notify docs]）
+- 此组件 API 已由 Telstra 于 2018 年 5 月 31 日停用（[@dgomes] - [#15757]）（[notify docs]）（破坏性变更）
+- 修复文档字符串（[@fabaff] - [#15770]）
+- 将 pynetgear 更新到 0.4.1（错误修复）（[@MatMaul] - [#15768]）（[device_tracker docs]）
+- Opensky 高度（[@ioangogo] - [#15273]）（[sensor.opensky docs]）
+- 公开 Dyson 风扇的内部状态并修复开/关状态（[@soraxas] - [#15716]）（[fan.dyson docs]）
+- deCONZ - 支持电源插头（[@Kane610] - [#15752]）（[deconz docs]）（[light.deconz docs]）（[switch.deconz docs]）（破坏性变更）（新平台）
+- 添加对吸尘器 STATES 的支持（[@cnrd] - [#15573]）（[vacuum docs]）（[vacuum.xiaomi_miio docs]）
+- 为 generic_thermostat 添加对 STATE_AUTO 的支持（[@niklaswa] - [#15678]）（[climate.generic_thermostat docs]）
+- 回退"为 generic_thermostat 添加对 STATE_AUTO 的支持（#15678）"（[@awarecan] - [#15783]）（[climate.generic_thermostat docs]）
+- RitAssist / FleetGO 支持（[@depl0y] - [#15780]）（[device_tracker docs]）（新平台）
+- 添加对 OpenUV 二进制传感器和传感器的支持（[@bachya] - [#15769]）（[openuv docs]）（[binary_sensor.openuv docs]）（[sensor.openuv docs]）（新平台）
+- 将 pymediaroom 更新到 0.6.4（[@dgomes] - [#15786]）（[media_player.mediaroom docs]）
+- 添加 Enphase Envoy 组件（[@jesserizzo] - [#15081]）（[sensor.enphase_envoy docs]）（新平台）
+- 吸尘器组件：将 start_pause 拆分为单独的 start 和 pause 命令。（[@cnrd] - [#15751]）（[vacuum docs]）
+- 确保 use_x_forward_for 和 trusted_proxies 必须一起配置（[@awarecan] - [#15804]）（[http docs]）（破坏性变更）
+- 将 voluptuous-serialize 升级到 2.0.0（[@awarecan] - [#15763]）（[config docs]）
+- 将 pylint 升级到 2.1.0（[@scop] - [#15811]）（[binary_sensor.bayesian docs]）（[binary_sensor.threshold docs]）（[calendar.todoist docs]）（[light.group docs]）（[sensor.min_max docs]）（[sensor.statistics docs]）
+- 将 pytest 升级到 3.7.1，pytest-timeout 升级到 1.3.1（[@scop] - [#15809]）
+- 添加对 2 个 Tahoma IO 遮阳篷盖板的支持（[@fucm] - [#15660]）（[tahoma docs]）（[cover.tahoma docs]）
+- Velbus 自动发现（[@thomasdelaet] - [#13742]）（[velbus docs]）（[binary_sensor.velbus docs]）（[switch.velbus docs]）（破坏性变更）
+- 将 youtube_dl 升级到 2018.08.04（[@fabaff] - [#15837]）（[media_extractor docs]）
+- 添加 media_player.dlna_dmr 组件（[@StevenLooman] - [#14749]）（[media_player.dlna_dmr docs]）（新平台）
+- 从返回字典中移除"volume"（[@mattwing] - [#15842]）（[sensor.alpha_vantage docs]）
+- 将 shodan 升级到 1.9.0（[@fabaff] - [#15839]）（[sensor.shodan docs]）
+- 为 Google Maps 添加 max_gps_accuracy 选项（[@PrimusNZ] - [#15833]）（[device_tracker docs]）
+- 修复 bt_home_hub_5 设备跟踪器（[@ahobsonsayers] - [#15096]）（[device_tracker docs]）
+- 改为调用 service 的 async_stop 非阻塞方式，以允许服务调用完成（[@awarecan] - [#15803]）
+- 尝试修复 coveralls 不稳定的结果（[@awarecan] - [#15800]）
+- 添加不同的 pop 012501 ID（[@turbokongen] - [#15838]）（[zwave docs]）
+- 修复 Series 缺少"episodeFileCount"或"episodeCount"时的错误（[@psike] - [#15824]）（[sensor.sonarr docs]）
+- 添加 facebox 认证（[@robmarkcole] - [#15439]）（[image_processing.facebox docs]）（破坏性变更）
+- 将 holidays 升级到 0.9.6（[@fabaff] - [#15831]）（[binary_sensor.workday docs]）
+- 将 pysnmp 升级到 4.4.5（[@fabaff] - [#15854]）（[device_tracker docs]）（[sensor.snmp docs]）（[switch.snmp docs]）
+- 修复 HomeKit 测试（[@cdce8p] - [#15860]）
+- 测试期间不建立互联网连接（[@balloob] - [#15858]）
+- 将 pylint 升级到 2.1.1（[@scop] - [#15872]）
+- 将 asynctest 升级到 0.12.2（[@fabaff] - [#15869]）
+- 将 Sphinx 升级到 1.7.6（[@fabaff] - [#15868]）
+- 将 requests_mock 升级到 1.5.2（[@fabaff] - [#15867]）
+- 根据论坛帖子更新（[@DubhAd] - [#15876]）（[device_tracker docs]）
+- 将 netdisco 升级到 2.0.0（[@fabaff] - [#15885]）
+- 跟随 netdisco 的变更，将 DLNA 拆分为 DLNA_DMS 和 DLNA_DMR（[@StevenLooman] - [#15877]）（[media_player.dlna_dmr docs]）
+- 将 pylast 升级到 2.4.0（[@fabaff] - [#15886]）（[sensor.lastfm docs]）
+- 添加 auth/authorize 端点（[@balloob] - [#15887]）
+- 将 locationsharinglib 升级到 2.0.11（[@fabaff] - [#15902]）（[device_tracker docs]）
+- 重构数据输入流程（[@awarecan] - [#15883]）
+- 添加 HomematicIP Cloud 烟雾探测器设备（[@mxworm] - [#15621]）（[binary_sensor.homematicip_cloud docs]）
+- 修复多个摄像头开关的实体命名问题（[@rafale77] - [#14028]）（[switch.amcrest docs]）（破坏性变更）
+- 为 Waze 添加实时 true/false 开关（[@mountainsandcode] - [#15228]）（[sensor.waze_travel_time docs]）
+- 添加 PJLink 媒体播放器平台（[@benoitlouy] - [#15083]）（[media_player.pjlink docs]）（新平台）
+- 一些与类型相关的修复（[@scop] - [#15899]）
+- 更新 August 组件以使用 py-august:0.6.0（[@snjoetw] - [#15916]）（[august docs]）
+- 杂项清理（[@scop] - [#15907]）（[device_tracker docs]）（[sensor.irish_rail_transport docs]）
+- 将 radiotherm 更新到 1.4.1（[@craftyguy] - [#15910]）（[climate.radiotherm docs]）
+- 修复翻译上传脚本中的错误（[@armills] - [#15922]）
+- 在记录器中添加和恢复上下文（[@balloob] - [#15859]）（新功能）
+- 在 client id 中添加 IndieAuth 4.2.2 重定向 uri（[@balloob] - [#15911]）（[auth docs]）
+- deCONZ - 添加对警报器的支持（[@Kane610] - [#15896]）（[deconz docs]）（[switch.deconz docs]）
+- 添加 RMV 公共交通传感器（[@cgtobi] - [#15814]）（[sensor.rmvtransport docs]）（新平台）
+- :pencil2: 修正代码注释中的拼写错误（[@frenck] - [#15923]）（[binary_sensor.homematicip_cloud docs]）
+- 将 pymysensors 升级到 0.17.0（[@MartinHjelmare] - [#15942]）（[mysensors docs]）（beta 修复）
+- 弃用 remote.api（[@balloob] - [#15955]）（beta 修复）
+- 为 sense API 超时添加错误处理（[@kbickar] - [#15789]）（[sensor.sense docs]）（beta 修复）
+- 为登录流程添加上下文（[@awarecan] - [#15914]）（[auth docs]）（beta 修复）
+- MQTT 内置代理必须自行设置密码。（[@awarecan] - [#15929]）（[mqtt docs]）（破坏性变更）（beta 修复）
+- 修复读取 worxlandroid PIN 码时的问题（[@GotoCode] - [#15930]）（[sensor.worxlandroid docs]）（beta 修复）
+- remove-phantomjs-from-docker（[@vrih] - [#15936]）（beta 修复）
+- 从 core.Config 中移除 remote.API（[@awarecan] - [#15951]）（[http docs]）（破坏性变更）（beta 修复）
+- 允许选择中间 Mozilla 证书配置（[@balloob] - [#15957]）（[http docs]）（beta 修复）
+- 使用 JWT 作为访问令牌（[@balloob] - [#15972]）（[auth docs]）（[http docs]）（[websocket_api docs]）（beta 修复）
+- 固定 crypto 版本（[@balloob] - [#15978]）（beta 修复）
+- 为 0.76 版本调整 mqtt 错误消息（[@awarecan] - [#15983]）（[mqtt docs]）（beta 修复）
+- 修复 0.76 beta2 的 hassio 令牌问题（[@awarecan] - [#15987]）（[hassio docs]）（beta 修复）
+- 修复 mysensors 连接任务阻塞启动的问题（[@MartinHjelmare] - [#15938]）（[mysensors docs]）（beta 修复）
+- 修复 Nest 从同步到异步的问题（[@balloob] - [#15997]）（[nest docs]）（beta 修复）
 
 [#13742]: https://github.com/home-assistant/home-assistant/pull/13742
 [#14028]: https://github.com/home-assistant/home-assistant/pull/14028

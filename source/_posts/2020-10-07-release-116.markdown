@@ -12,188 +12,149 @@ categories:
 - Core
 og_image: /images/blog/2020-10-0.116/social.png
 ---
-
 <a href='/integrations/#version/0.116'><img src='/images/blog/2020-10-0.116/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 0.116!
+Home Assistant Core 0.116！
 
-So, how have you been? Fully processed the massive 0.115 birthday release yet?
+那么，你最近怎么样？完全消化了 0.115 这个盛大的生日版本了吗？
 
-Honestly, I haven't. There was soo much in 0.115, and to me, it feels like that
-release was yesterday. 😅
+说实话，我没有。0.115 的内容实在太多了，对我来说，那个版本就像是昨天才发布的。😅
 
-So, today, a nice size, manageable release that brings some smaller things to
-the table. Lots of fixes, UI tweaks and improvements; hopefully a smooth sail!
+所以，今天是一个大小适中、易于管理的版本，带来了一些较小的改进。包含大量修复、UI 调整和改进；希望能一帆风顺！
 
-The biggest changes can be found in the Supervisor. [@ludeeus] has been smashing
-on his keyboard to add the option to upload and restore snapshots during
-onboarding. A much-upvoted WTH. As a bonus, he also added performance
-metrics to the Supervisor UI. Nice work!
+最大的变化可以在 Supervisor 中找到。[@ludeeus] 一直在努力敲击键盘，添加了在引导设置过程中上传和恢复快照的选项。这是一个获得大量投票的 WTH。作为额外奖励，他还在 Supervisor UI 中添加了性能指标。干得漂亮！
 
-As always, enjoy the release!
+一如既往，祝您使用愉快！
 
 ../Frenck
 
-- [Entities card editor](#entities-card-editor)
-- [User and person management combined](#user-and-person-management-combined)
-- [Restore snapshots](#restore-snapshots)
-- [Performance metrics in the Supervisor UI](#performance-metrics-in-the-supervisor-ui)
-- [H.265 stream support for Android](#h265-stream-support-for-android)
-- [Automation editor has now weekday support](#automation-editor-has-now-weekday-support)
-- [Python 3.7 deprecated](#python-37-deprecated)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New Integrations](#new-integrations)
-- [New Platforms](#new-platforms)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 0.116.1 - October 8](#release-01161---october-8)
-- [Release 0.116.2 - October 9](#release-01162---october-9)
-- [Release 0.116.3 - October 15](#release-01163---october-15)
-- [Release 0.116.4 - October 15](#release-01164---october-15)
-- [If you need help...](#if-you-need-help)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [实体卡片编辑器](#entities-card-editor)
+- [用户与人员管理合并](#user-and-person-management-combined)
+- [恢复快照](#restore-snapshots)
+- [Supervisor UI 中的性能指标](#performance-metrics-in-the-supervisor-ui)
+- [Android 的 H.265 流支持](#h265-stream-support-for-android)
+- [自动化编辑器现已支持星期几](#automation-editor-has-now-weekday-support)
+- [Python 3.7 已弃用](#python-37-deprecated)
+- [其他值得注意的变化](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [新平台](#new-platforms)
+- [现在可以从 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [Release 0.116.1 - 10 月 8 日](#release-01161---october-8)
+- [Release 0.116.2 - 10 月 9 日](#release-01162---october-9)
+- [Release 0.116.3 - 10 月 15 日](#release-01163---october-15)
+- [Release 0.116.4 - 10 月 15 日](#release-01164---october-15)
+- [如果您需要帮助……](#if-you-need-help)
+- [向后不兼容的变化](#backward-incompatible-changes)
+- [所有变化](#all-changes)
 
-## Entities card editor
+## 实体卡片编辑器
 
-You can now edit the entity rows of your entity card. That means you can
-not only set an entity id, but also set the name, icon and secondary info.
+您现在可以编辑实体卡片的实体行。这意味着您不仅可以设置实体 ID，还可以设置名称、图标和次要信息。
 
 <p class='img'>
 <img src='/images/blog/2020-10-0.116/entity-card-edit.png' alt='Screenshot of the new editor for the entity card.'>
-You can now edit the entity row; adjust the name, icon and secondary info.
+您现在可以编辑实体行；调整名称、图标和次要信息。
 </p>
 
-Also, using special rows will no longer force you use the YAML editor, however,
-you you can still use the UI editor and edit the special rows. UI editors for
-the special rows will come in the future.
+此外，使用特殊行将不再强制您使用 YAML 编辑器，您仍然可以使用 UI 编辑器并编辑特殊行。特殊行的 UI 编辑器将在未来推出。
 
-## User and person management combined
+## 用户与人员管理合并
 
-We combined the user and person UI, this means that the user configuration
-panel will only be visible for users that have advanced mode enabled.
+我们合并了用户和人员的 UI，这意味着用户配置面板将仅对启用了高级模式的用户可见。
 
-The person detail dialog now has a toggle that allows you to give the person
-access to Home Assistant. If you toggle it on, you can set a username and a
-password for the person. If you toggle it off, the user will be removed.
+人员详情对话框现在有一个开关，允许您授予该人员访问 Home Assistant 的权限。如果打开该开关，您可以为该人员设置用户名和密码。如果关闭该开关，该用户将被移除。
 
-This makes it easier to manage the people in Home Assistant,
-everything in one place.
+这使得管理 Home Assistant 中的人员更加容易，一切尽在一处。
 
 <p class='img'>
 <img src='/images/blog/2020-10-0.116/user-person.png' alt='Screenshot of the person "allow to login" option.'>
-The person edit dialog now has a toggle to allow a person to log in.
+人员编辑对话框现在有一个开关，允许人员登录。
 </p>
 
-## Restore snapshots
+## 恢复快照
 
-You can now upload snapshots from the UI and restores them. You can do this in
-the supervisor UI in the snapshots panel. But you can also do this during
-onboarding!
+您现在可以从 UI 上传快照并恢复它们。您可以在 Supervisor UI 的快照面板中执行此操作。但您也可以在引导设置过程中进行此操作！
 
 <p class='img'>
 <img src='/images/blog/2020-10-0.116/snapshot-restore.gif' alt='Screen recording of restoring a snapshot during onboarding.'>
-Screen recording of restoring a snapshot during onboarding.
+在引导设置过程中恢复快照的屏幕录制。
 </p>
 
-This means you no longer have to set up Home Assistant, add and set up the Samba
-add-on to then restore your snapshot. Instead, you can just select your snapshot
-in the first step of the onboarding and it will be restored.
+这意味着您不再需要先设置 Home Assistant，然后添加并设置 Samba 附加组件来恢复快照。相反，您只需在引导设置的第一步中选择您的快照，它就会被恢复。
 
-This makes moving to another system a breeze!
+这让迁移到另一个系统变得轻而易举！
 
-## Performance metrics in the Supervisor UI
+## Supervisor UI 中的性能指标
 
-The Supervisor now shows performance metrics in its UI, so you'll have a better
-idea of how much resources are used. Thanks [@ludeeus]!
+Supervisor 现在在其 UI 中显示性能指标，这样您就能更好地了解资源的使用情况。感谢 [@ludeeus]！
 
 <p class='img'>
 <img src='/images/blog/2020-10-0.116/metrics.png' alt='Screenshot of the new Supervisor performance metrics.'>
-Supervisor UI now shows performance metrics.
+Supervisor UI 现在显示性能指标。
 </p>
 
-## H.265 stream support for Android
+## Android 的 H.265 流支持
 
-[@uvjustin] added support for H.265 streaming in the Android app, it will use a
-native video player that is shown on top of the Home Assistant UI. This player
-will only work in the more info dialog, and can not be used In Lovelace cards.
+[@uvjustin] 在 Android 应用中添加了对 H.265 流的支持，它将使用一个显示在 Home Assistant UI 之上的原生视频播放器。此播放器仅在更多信息对话框中可用，不能在 Lovelace 卡片中使用。
 
-## Automation editor has now weekday support
+## 自动化编辑器现已支持星期几
 
-[@misiu] added a nice feature to the automation editor. Using a time
-condition in the UI, now has the ability to select the weekdays the condition
-should test against.
+[@misiu] 为自动化编辑器添加了一个不错的功能。在 UI 中使用时间条件时，现在可以选择条件应针对的星期几。
 
 <p class='img'>
 <img src='/images/blog/2020-10-0.116/weekday-conditions.png' alt='Screenshot of the new weekday conditions.'>
-You can now select the days to match in time conditions.
+您现在可以在时间条件中选择要匹配的日期。
 </p>
 
-## Python 3.7 deprecated
+## Python 3.7 已弃用
 
-Python 3.9 has been released on 5 October. This means that Python 3.7 support
-is now deprecated and will be removed after two months (which will be
-effective in 0.118).
+Python 3.9 已于 10 月 5 日发布。这意味着 Python 3.7 支持现已弃用，并将在两个月后移除（将在 0.118 中生效）。
 
-This is only a concern if you are running Home Assistant Core directly on
-Python. You can check the Python version Home Assistant uses by going to the
-information screen under {% my repairs title="**Settings** > **System** > **Repairs**" %} > **System information** in the three dots menu (top right).
+只有当您直接在 Python 上运行 Home Assistant Core 时，这才是一个需要关注的问题。您可以通过三点菜单（右上角）中的 {% my repairs title="**Settings** > **System** > **Repairs**" %} > **系统信息** 信息屏幕查看 Home Assistant 使用的 Python 版本。
 
-If you run Home Assistant OS, Supervised or Container, you don't have to worry
-about this, as the Home Assistant project takes care of this for you. As a
-matter of fact, if you use one of those methods, you are already running
-Python 3.8.
+如果您运行的是 Home Assistant OS、Supervised 或 Container，则无需担心此问题，因为 Home Assistant 项目会为您处理好这些。事实上，如果您使用其中一种方式，您已经在运行 Python 3.8 了。
 
-We are currently working on ensuring Python 3.9 is fully supported and tested.
+我们目前正在努力确保 Python 3.9 得到完全支持和测试。
 
-## Other noteworthy changes
+## 其他值得注意的变化
 
-- [MQTT now supports tag scanning](/integrations/tag.mqtt), thanks to [@emontnemery].
-- The Hyperion integration had a large overhaul by [@dermotduffy], ensuring
-  this integration now actually works!
-- [@Misiu] ensured the OpenWeatherMap integration supports all languages
-  it can provide.
-- The utility meter now supports a bi-weekly cycle, thanks to [@hareeshmu].
-- [@timkoers] added uptime sensors for network clients to the UniFi integration.
-- The Shelly integration now shows power and energy sensors for roller mode
-  devices, thanks to [@firstof9].
-- You can now filter history by using glob matching filters. For example, you
-  can now exclude `sensor.*_temperature` from being recorded. Thanks [@bdraco]!
-- deCONZ has a new option; You can now disable the automatic addition of new
-  devices. Furthermore, [@Kane610] also added a service to clean up up
-  orphaned devices. Thanks!
+- [MQTT 现在支持标签扫描](/integrations/tag.mqtt)，感谢 [@emontnemery]。
+- Hyperion 集成由 [@dermotduffy] 进行了大规模 overhaul，确保该集成现在真正可以工作了！
+- [@Misiu] 确保 OpenWeatherMap 集成支持其可提供的所有语言。
+- 得益于 [@hareeshmu]，utility meter 现在支持双周周期。
+- [@timkoers] 为 UniFi 集成添加了网络客户端的运行时间传感器。
+- 得益于 [@firstof9]，Shelly 集成现在为卷帘模式设备显示功率和能量传感器。
+- 您现在可以使用 glob 匹配过滤器来过滤历史记录。例如，您现在可以排除 `sensor.*_temperature` 不被记录。感谢 [@bdraco]！
+- deCONZ 有一个新选项；您现在可以禁用新设备的自动添加。此外，[@Kane610] 还添加了一个用于清理孤立设备的服务。谢谢！
 
-## New Integrations
+## 新集成
 
-We welcome the following new integration this release:
+我们欢迎此版本中以下新的集成：
 
-- [Raspberry Pi Power Supply Checker][rpi_power docs], added by [@shenxn]
-- [Zodiac][zodiac docs], added by [@JulienTant]
-- [Hayward OmniLogic][omnilogic docs], added by [@Oliver84]
-- [GoalZero][goalzero docs], added by [@tkdrob]
+- [Raspberry Pi Power Supply Checker][rpi_power docs]，由 [@shenxn] 添加
+- [Zodiac][zodiac docs]，由 [@JulienTant] 添加
+- [Hayward OmniLogic][omnilogic docs]，由 [@Oliver84] 添加
+- [GoalZero][goalzero docs]，由 [@tkdrob] 添加
 
-## New Platforms
+## 新平台
 
-The following integration got support for a new platform:
+以下集成获得了对新平台的支持：
 
-- [Synology DSM][synology_dsm docs] now supports cameras, added by [@shenxn]
-- [Synology DSM][synology_dsm docs] now has a switch to control home mode in 
-  Surveillance Station [@Quentame]
-- [HVV Departures][hvv_departures docs] added binary sensors to show elevator
-  statuses. Added by [@vigonotion]
-- Support for covers was added to [Modbus][modbus docs], by [@vzahradnik]
-- [Firmata][firmata docs] to support analog input and PWM/analog output
-  Added by [@DaAwesomeP]
-- [NZBGet][nzbget docs] now has a switch to control downloads,
-  added by [@ctalkington]
+- [Synology DSM][synology_dsm docs] 现在支持摄像头，由 [@shenxn] 添加
+- [Synology DSM][synology_dsm docs] 现在有一个用于控制 Surveillance Station 家庭模式的开关 [@Quentame]
+- [HVV Departures][hvv_departures docs] 添加了用于显示电梯状态的二进制传感器。由 [@vigonotion] 添加
+- [Modbus][modbus docs] 添加了对窗帘的支持，由 [@vzahradnik] 添加
+- [Firmata][firmata docs] 支持模拟输入和 PWM/模拟输出，由 [@DaAwesomeP] 添加
+- [NZBGet][nzbget docs] 现在有一个用于控制下载的开关，由 [@ctalkington] 添加
 
-## Integrations now available to set up from the UI
+## 现在可以从 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- [AlarmDecoder][alarmdecoder docs], done by [@ajschmidt8]
-- [Canary][canary docs], done by [@ctalkington]
+- [AlarmDecoder][alarmdecoder docs]，由 [@ajschmidt8] 完成
+- [Canary][canary docs]，由 [@ctalkington] 完成
 
-## Release 0.116.1 - October 8
+## Release 0.116.1 - 10 月 8 日
 
 - Update Pyhiveapi Library Version ([@KJonline] - [#40804]) ([hive docs])
 - Ensure recorder commit can retry after encountering invalid data ([@bdraco] - [#41426]) ([recorder docs])
@@ -223,7 +184,7 @@ The following integrations are now available via the Home Assistant UI:
 [netatmo docs]: /integrations/netatmo/
 [recorder docs]: /integrations/recorder/
 
-## Release 0.116.2 - October 9
+## Release 0.116.2 - 10 月 9 日
 
 - Fix Netatmo non specified sensor types ([@cgtobi] - [#41517]) ([netatmo docs])
 - Update Arris TG2492LG dependency version ([@vanbalken] - [#41465]) ([arris_tg2492lg docs])
@@ -254,7 +215,7 @@ The following integrations are now available via the Home Assistant UI:
 [poolsense docs]: /integrations/poolsense/
 [yeelight docs]: /integrations/yeelight/
 
-## Release 0.116.3 - October 15
+## Release 0.116.3 - 10 月 15 日
 
 - Add delete to hassio API ([@ludeeus] - [#41500]) ([hassio docs]) (new-integration)
 - Fix disabled Synology DSM camera ([@Quentame] - [#41686]) ([synology_dsm docs])
@@ -295,7 +256,7 @@ The following integrations are now available via the Home Assistant UI:
 [synology_dsm docs]: /integrations/synology_dsm/
 [websocket_api docs]: /integrations/websocket_api/
 
-## Release 0.116.4 - October 15
+## Release 0.116.4 - 10 月 15 日
 
 - Bump ONVIF and pin Zeep ([@hunterjm] - [#41907]) ([onvif docs])
 - Cap AVC profile level at 4.1 in stream master playlist ([@uvjustin] - [#41592]) ([stream docs])
@@ -309,30 +270,25 @@ The following integrations are now available via the Home Assistant UI:
 [onvif docs]: /integrations/onvif/
 [stream docs]: /integrations/stream/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)或加入我们的[聊天](https://discord.gg/home-assistant)。
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/core/issues). Make sure to fill in all fields of the issue template.
+遇到了此版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告。请确保填写问题模板的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的变化
 
-Below is a listing of the breaking change for this release, per subject or
-integration. Click on one of those to read more about the breaking change
-for that specific item.
+以下是此版本中按主题或集成列出的破坏性变化。点击其中一项可阅读有关该特定项目破坏性变化的更多信息。
 
 <details>
   <summary><b>Custom Lovelace Cards</b></summary>
   <p>
 
-This release contains backward-incompatible changes for custom card developers, check the
-[developers blog](https://developers.home-assistant.io/blog/2020/10/02/lazyMoreInfo)
-for more information.
+此版本包含针对自定义卡片开发者的向后不兼容变化，请查看[开发者博客](https://developers.home-assistant.io/blog/2020/10/02/lazyMoreInfo)了解更多信息。
 
-If you have a custom card that stopped working this release, please report
-this with the custom card author.
+如果您有一个自定义卡片在此版本中停止工作，请向该自定义卡片的作者报告。
 
   </p>
 </details>
@@ -341,11 +297,7 @@ this with the custom card author.
   <summary><b>AlarmDecoder</b></summary>
   <p>
 
-YAML support for AlarmDecoder has been removed in favor of UI configuration.
-Additionally, the `panel_display` option has been removed and the alarm display
-sensor will always be created with AlarmDecoder now. Please see the updated
-[AlarmDecoder documentation][alarmdecoder docs] for instructions on how to
-set up AlarmDecoder via the UI.
+AlarmDecoder 的 YAML 支持已被移除，取而代之的是 UI 配置。此外，`panel_display` 选项已被移除，报警显示屏传感器现在将始终随 AlarmDecoder 一起创建。请参阅更新后的 [AlarmDecoder 文档][alarmdecoder docs]，了解如何通过 UI 设置 AlarmDecoder 的说明。
 
 ([@ajschmidt8] - [#37998]) ([alarmdecoder docs])
 
@@ -356,9 +308,7 @@ set up AlarmDecoder via the UI.
   <summary><b>Automation</b></summary>
   <p>
 
-State conditions with attribute specified: When testing against a non-string
-attribute value, you now need to specify the value in your configuration in the
-same type as it is in the attribute (instead of as a string).
+指定了属性的状态条件：在针对非字符串属性值进行测试时，您现在需要在配置中以与属性中相同的类型（而不是字符串）指定该值。
 
 ([@balloob] - [#41261])
 
@@ -369,11 +319,7 @@ same type as it is in the attribute (instead of as a string).
   <summary><b>Canary</b></summary>
   <p>
 
-Canary is now available for configuration via the UI. This also means it's no
-longer configured in YAML. Existing configurations should be automatically
-transitioned to configuration via UI. You can safely remove you Canary YAML
-configuration after ugprading. YAML support will be fully removed in
-Home Assistant 0.118.0.
+Canary 现在可以通过 UI 进行配置。这也意味着它不再通过 YAML 配置。现有配置将自动转换为通过 UI 配置。升级后，您可以安全地移除您的 Canary YAML 配置。YAML 支持将在 Home Assistant 0.118.0 中被完全移除。
 
 ([@ctalkington] - [#40055]) ([canary docs])
 
@@ -384,13 +330,9 @@ Home Assistant 0.118.0.
   <summary><b>HomeKit Controller, Plant, SmartThings, Xiaomi</b></summary>
   <p>
 
-Some integrations (`homekit_controller`, `plant`, `smartthings`
-and `xiaomi_miio`) previously used `lux` as their unit of measurement for
-entities that covered illuminance. Now, these entities use `lx` as their unit
-of measurement to be consistent with other integrations.
+一些集成（`homekit_controller`、`plant`、`smartthings` 和 `xiaomi_miio`）之前使用 `lux` 作为其照度实体的测量单位。现在，这些实体使用 `lx` 作为其测量单位，以与其他集成保持一致。
 
-This could be a breaking change for using such entities in,
-for example, `influxdb`.
+对于在例如 `influxdb` 中使用此类实体的情况，这可能是一个破坏性变化。
 
 ([@springstan] - [#40171])
 
@@ -401,18 +343,13 @@ for example, `influxdb`.
   <summary><b>Hyperion</b></summary>
   <p>
 
-Fixes the Hyperion Integration to work with the current Hyperion-NG release.
-Refactors to rely on the
-[hyperion-py](https://github.com/dermotduffy/hyperion-py) client.
+修复了 Hyperion 集成，使其能够与当前的 Hyperion-NG 版本一起工作。重构为依赖 [hyperion-py](https://github.com/dermotduffy/hyperion-py) 客户端。
 
-The `default_color`, `hdmi_priority` and `effect_list` parameters no longer have
-any effect. Instead, users should use [light profiles](/integrations/light/)
-as default color.
+`default_color`、`hdmi_priority` 和 `effect_list` 参数不再有任何效果。相反，用户应使用[灯光配置文件](/integrations/light/)作为默认颜色。
 
-The `effect_list` is now automatically populated.
+`effect_list` 现在会自动填充。
 
-The `hdmi_priority` parameter no longer make sense with Hyperion-NG and will
-be removed in a future release.
+`hdmi_priority` 参数在 Hyperion-NG 中不再有意义，并将在未来的版本中被移除。
 
 ([@dermotduffy] - [#39738]) ([hyperion docs])
 
@@ -423,12 +360,9 @@ be removed in a future release.
   <summary><b>KNX</b></summary>
   <p>
 
-We changed the way how we handle binary sensors in the underlying library. It
-is no longer possible to support automations based on the `binary_sensor`
-schema. Instead, you can use the new `counter` state attribute for any given
-KNX binary sensor.
+我们更改了底层库中处理二进制传感器的方式。不再支持基于 `binary_sensor` 模式的自动化。相反，您可以为任何给定的 KNX 二进制传感器使用新的 `counter` 状态属性。
 
-Before this change:
+在此更改之前：
 
 ```yaml
 -  name: cover_abstell
@@ -446,7 +380,7 @@ Before this change:
            service: cover.close_cover
 ```
 
-After this change:
+在此更改之后：
 
 ```yaml
 # binary_sensor.yaml
@@ -490,11 +424,7 @@ automation:
           entity_id: cover.sonne_abstellkammer
 ```
 
-If you intend to use the counter feature (counter > 1) make sure you also
-enable `ignore_internal_state` (default: `true`) for your `binary_sensor` and
-set the new `context_timeout` attribute to the time in between you want it to
-react to your sensor clicks (defaults to `1` - which should be fine).
-Otherwise, the counter will not work correctly.
+如果您打算使用计数器功能（counter > 1），请确保同时为您的 `binary_sensor` 启用 `ignore_internal_state`（默认值：`true`），并将新的 `context_timeout` 属性设置为您希望它对传感器点击做出反应之间的时间（默认为 `1` - 这应该没问题）。否则，计数器将无法正常工作。
 
 ([@marvin-w] - [#40304]) ([knx docs])
 
@@ -505,10 +435,9 @@ Otherwise, the counter will not work correctly.
   <summary><b>Logbook</b></summary>
   <p>
 
-Message and domain are now removed from the logbook `state_changed` events.
+message 和 domain 现在已从 logbook 的 `state_changed` 事件中移除。
 
-These are now handled by the frontend as we move closer to making the logbook
-localized.
+随着我们逐步实现 logbook 的本地化，这些现在由前端处理。
 
 ([@bdraco] - [#40070]) ([logbook docs])
 
@@ -519,8 +448,7 @@ localized.
   <summary><b>Material Design Icons</b></summary>
   <p>
 
-The Material Design Icons are updated to v5.6.55, the `mdi:scooter` icon is
-replaced by a new icon, the old icon is available as `mdi:human-scooter`
+Material Design Icons 已更新至 v5.6.55，`mdi:scooter` 图标已被一个新图标取代，旧图标可作为 `mdi:human-scooter` 使用。
 
   </p>
 </details>
@@ -529,20 +457,16 @@ replaced by a new icon, the old icon is available as `mdi:human-scooter`
   <summary><b>Pilight</b></summary>
   <p>
 
-Lights using the Pilight integration will now turn on to the last used
-brightness instead of its maximum brightness.
+使用 Pilight 集成的灯现在将打开到上次使用的亮度，而不是最大亮度。
 
-If you want to retain you lights turning on to its maximum brightness you can
-set the default intensity in the `light_profiles.csv` file.
+如果您希望保留灯打开到最大亮度的行为，可以在 `light_profiles.csv` 文件中设置默认强度。
 
-The steps to set this up:
+设置步骤：
 
-1. In the your main `config` folder (where you'll find `configuration.yaml`)
-   create a new file called `light_profiles.csv`.
-2. For each of lights add an line with its entity id and the brightness
-   you want, as a value from `0` to `255`.
+1. 在您的主 `config` 文件夹（您可以在其中找到 `configuration.yaml`）中，创建一个名为 `light_profiles.csv` 的新文件。
+2. 为每盏灯添加一行，包含其实体 ID 和您想要的亮度，取值范围为 `0` 到 `255`。
 
-Example:
+示例：
 
 ```txt
 light.<deviceentityid>.default,0,0,255
@@ -557,9 +481,7 @@ light.<deviceentityid>.default,0,0,255
   <summary><b>Synology</b></summary>
   <p>
 
-The Synology integration is now deprecated. You should now use the Synology DSM
-instead. Support for cameras has been added to the Synology DSM integration
-making it a full replacement.
+Synology 集成现已被弃用。您现在应该改用 Synology DSM。摄像头支持已添加到 Synology DSM 集成中，使其成为完全的替代品。
 
 ([@shenxn] - [#39958]) ([synology docs])
 
@@ -570,18 +492,11 @@ making it a full replacement.
   <summary><b>System Monitor</b></summary>
   <p>
 
-Not really a breaking change, since the overall logic did not change. Arguments
-that were previously mandatory for sensors of this integration are still
-mandatory and optional arguments remain optional.
+这并不算真正的破坏性变化，因为整体逻辑没有改变。之前对此集成传感器为必需的参数仍然是必需的，可选参数仍然是可选的。
 
-However, we now enforce those mandatory arguments to be present,
-since otherwise this integration creates entities that cannot do anything,
-e.g., the sensor for IPv4 addresses cannot do anything if no network interface
-is specified from which to take the IP.
+但是，我们现在强制要求这些必需的参数必须存在，否则此集成会创建无法执行任何操作的实体，例如，如果未指定要从中获取 IP 的网络接口，IPv4 地址传感器将无法执行任何操作。
 
-If the integration fails to load, check the log to see which arguments are
-missing in your configuration. The documentation also has been updated to
-clearly show which arguments are mandatory.
+如果集成加载失败，请检查日志以查看您的配置中缺少哪些参数。文档也已更新，以清楚地显示哪些参数是必需的。
 
 ([@spacegaier] - [#39687]) ([systemmonitor docs])
 
@@ -592,8 +507,7 @@ clearly show which arguments are mandatory.
   <summary><b>TekSavvy</b></summary>
   <p>
 
-The TekSavvy integration has been removed. The API that was used by this
-integration is no longer available.
+TekSavvy 集成已被移除。该集成所使用的 API 已不再可用。
 
 ([@mikeodr] - [#40762])
 
@@ -604,10 +518,7 @@ integration is no longer available.
   <summary><b>Universal Devices ISY994 / LCN</b></summary>
   <p>
 
-The Kelvin unit no longer includes the degree sign in accordance with
-scientific standards. If you use the `isy994` and `lcn` integrations you may
-need to update automations or data collectors that depend on the unit of
-measurement.
+根据科学标准，开尔文单位不再包含度数符号。如果您使用 `isy994` 和 `lcn` 集成，您可能需要更新依赖于测量单位的自动化或数据收集器。
 
 ([@RichieFrame] - [#40574]) ([isy994 docs])
 
@@ -618,12 +529,9 @@ measurement.
   <summary><b>VeSync</b></summary>
   <p>
 
-The auto fan mode for the fan platform has been removed. The auto mode isn't
-supported by the entity model in Home Assistant and was initially added
-overlooking our entity model.
+风扇平台的自动风扇模式已被移除。自动模式不受 Home Assistant 实体模型的支持，最初添加时忽略了我们的实体模型。
 
-If you have automations or scripts targeting the VeSync fan entity should
-review these and update as needed.
+如果您有针对 VeSync 风扇实体的自动化或脚本，请检查这些内容并根据需要进行更新。
 
 ([@TheGardenMonkey] - [#40559]) ([vesync docs])
 
@@ -634,338 +542,336 @@ review these and update as needed.
   <summary><b>ZHA</b></summary>
   <p>
 
-The `ieee_address` parameter was renamed to `ieee` for `zha.permit`
-and `zha.remove` services.
+`ieee_address` 参数已针对 `zha.permit` 和 `zha.remove` 服务重命名为 `ieee`。
 
-This makes all services to use consistently named parameters.
+这使得所有服务都使用命名一致的参数。
 
 ([@Adminiuga] - [#40652]) ([zha docs])
 
   </p>
 </details>
 
-## All changes
-
+## 所有变化
 <details>
-  <summary>Click to see all changes!</summary>
+  <summary>点击查看所有变更！</summary>
 
-- Add missing EDL21 OBIS codes ([@DAMEK86] - [#39714]) ([edl21 docs])
-- Bump version to 0.116.0dev0 ([@frenck] - [#39768])
-- Bump Synology DSM to 0.9.0 ([@Quentame] - [#39819]) ([synology_dsm docs])
-- Add systemmonitor check for mandatory "arg" of sensors ([@spacegaier] - [#39687]) ([systemmonitor docs]) (breaking-change)
-- Allow setting of hvac_mode when setting temperature in ozw ([@firstof9] - [#39853]) ([ozw docs])
-- Prompt user to reauthenticate AirVisual when API key expires ([@bachya] - [#38341]) ([airvisual docs])
-- Upgrade sentry-sdk to 0.17.4 ([@frenck] - [#39868]) ([sentry docs])
-- Bump pyTibber to 0.15.2 ([@soldag] - [#39870]) ([tibber docs])
-- Upgrade isort to 5.5.2 ([@frenck] - [#39879])
-- Use entity_class 'safety' in synology_dsm storage sensors ([@Mariusthvdb] - [#39757]) ([synology_dsm docs])
-- Optimize requirements check with stdlib ([@balloob] - [#39871])
-- Remove stale debug from WLED tests ([@frenck] - [#39882]) ([wled docs])
-- Add Carbon Monoxide binary sensor to Homekit Controller ([@RogerSelwyn] - [#39889]) ([homekit_controller docs])
-- Increase template test coverage. ([@bdraco] - [#39908])
-- Add zeroconf discovery to homekit ([@bdraco] - [#39907]) ([homekit docs])
-- Upgrade numpy to 1.19.2 ([@frenck] - [#39912]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
-- Add camera support to synology_dsm ([@shenxn] - [#39838]) ([synology_dsm docs]) (new-platform)
-- Add async_track_state_removed_domain to allow tracking when a state is removed from a domain ([@bdraco] - [#39859])
-- Device automation triggers for stateless HomeKit accessories ([@Jc2k] - [#39090]) ([homekit_controller docs])
-- Activate hassfest requirements CI check ([@MartinHjelmare] - [#39940])
-- Use STATE_UNKNOWN constant in dlink and ecobee ([@springstan] - [#39948]) ([dlink docs]) ([ecobee docs])
-- Add template filter timedelta_seconds to create a timedelta from seconds ([@jschlyter] - [#39608])
-- Remove unchecked return value in synology_dsm ([@shenxn] - [#39929]) ([synology_dsm docs])
-- Use sound, vibration and safety device class constants in various integrations ([@springstan] - [#39952]) ([concord232 docs]) ([ffmpeg_noise docs]) ([meteoalarm docs]) ([mysensors docs]) ([nest docs]) ([smartthings docs]) ([wink docs])
-- Improve tests for Broadlink devices ([@felipediel] - [#39898]) ([broadlink docs])
-- Use DEVICE_CLASS_WINDOW constant in various integrations ([@springstan] - [#39949]) ([brunt docs]) ([deconz docs]) ([fibaro docs]) ([fritzbox docs]) ([maxcube docs]) ([notion docs]) ([somfy_mylink docs])
-- Upgrade codecov to 2.1.9 ([@frenck] - [#39960])
-- Upgrade pytest-cov to 2.10.1 ([@frenck] - [#39964])
-- Upgrade pytest-sugar to 0.9.4 ([@frenck] - [#39966])
-- Upgrade mypy to 0.782 ([@frenck] - [#39967])
-- Use DEVICE_CLASS_DOOR and DEVICE_CLASS_SMOKE in various integrations ([@springstan] - [#39950]) ([concord232 docs]) ([fibaro docs]) ([notion docs]) ([satel_integra docs]) ([spc docs]) ([tahoma docs]) ([wink docs])
-- Upgrade youtube_dl to version 2020.09.06 ([@BKPepe] - [#39969]) ([media_extractor docs])
-- Use opening and occupancy device class in various integrations ([@springstan] - [#39965])
-- Upgrade pytest-timeout to 1.4.2 ([@frenck] - [#39983])
-- Upgrade responses to 0.12.0 ([@frenck] - [#39986])
-- Use connectivity device class constant in various integrations ([@springstan] - [#39972])
-- Use problem, presence and plug device class constants in various integrations ([@springstan] - [#39973]) ([bmw_connected_drive docs]) ([opentherm_gw docs]) ([smappee docs]) ([smartthings docs]) ([smarty docs])
-- Shelly: Power and Energy sensors in roller mode ([@chemelli74] - [#39709]) ([shelly docs])
-- Use DEVICE_CLASS_MOTION in various integrations ([@springstan] - [#39962])
-- Add timeout config option to Synology DSM ([@Quentame] - [#40000]) ([synology_dsm docs])
-- Fix xiaomi_aqara duplicated battery sensors ([@shenxn] - [#39961]) ([xiaomi_aqara docs])
-- Cleanup and reduce duplicate code from recent template changes ([@bdraco] - [#40012])
-- Use moisture and moving device class in various integrations ([@springstan] - [#39963])
-- Revert 'Use STATE_UNKNOWN constant in dlink and ecobee' ([@springstan] - [#40022]) ([dlink docs]) ([ecobee docs])
-- Improve canary tests ([@ctalkington] - [#39956]) ([canary docs])
-- Add Config Flow to AlarmDecoder ([@ajschmidt8] - [#37998]) ([alarmdecoder docs]) (breaking-change)
-- Update phrasing and pin validation for homekit_controller ([@bdraco] - [#40006]) ([homekit_controller docs])
-- Add canary alarm_control_panel tests ([@ctalkington] - [#40029]) ([canary docs])
-- Refactor zeroconf setup to be async ([@bdraco] - [#39955]) ([zeroconf docs])
-- Mark Azure DevOps device as a service ([@timmo001] - [#40044]) ([azure_devops docs])
-- Add unique_id to canary alarm_control_panel ([@ctalkington] - [#40041]) ([canary docs])
-- Add device class to canary sensors ([@ctalkington] - [#40050]) ([canary docs])
-- Fix intermittently failing dyson test ([@bdraco] - [#40051]) ([dyson docs])
-- Upgrade coverage to 5.3.0 ([@frenck] - [#40056])
-- Fix vizio async mock fixtures on Python 3.8.0 and .1 ([@scop] - [#39926]) ([vizio docs])
-- Don't try to create /test dir in camera tests ([@scop] - [#39914]) ([camera docs])
-- Make recorder block_till_done reliable ([@bdraco] - [#40043]) ([recorder docs])
-- Make system_log test reliable ([@bdraco] - [#40049]) ([system_log docs])
-- Add more SSDP discovery data and constants ([@scop] - [#39984]) ([ssdp docs])
-- Add temperature and uptime to Synology DSM ([@thomasgermain] - [#39419]) ([synology_dsm docs])
-- Improve reproduce_state for media players ([@rajlaud] - [#38266]) ([media_player docs])
-- Deprecate the synology integration ([@shenxn] - [#39958]) ([synology docs]) (breaking-change)
-- Add rpi_power integration ([@shenxn] - [#35527]) ([rpi_power docs]) (new-integration)
-- Extract the icon and state for logbook state changed events ([@bdraco] - [#40039]) ([logbook docs])
-- Add unique_id to canary camera ([@ctalkington] - [#40054]) ([canary docs])
-- Reduce listener cancelation code in template tracker ([@bdraco] - [#40040])
-- Fix homekit error when the bridge has been ignored. ([@bdraco] - [#40082]) ([homekit docs])
-- Add support for multiple vera controller hubs ([@vangorra] - [#33613]) ([vera docs])
-- Upgrade pytest to 6.0.2 ([@frenck] - [#39959])
-- Upgrade sentry-sdk to 0.17.5 ([@frenck] - [#40092]) ([sentry docs])
-- Fix hvv_departures config flow patches ([@MartinHjelmare] - [#40095]) ([hvv_departures docs])
-- Upgrade pytest-xdist to 2.1.0 ([@frenck] - [#40057])
-- Add bimonthly period feature for utility_meter component ([@hareeshmu] - [#39931]) ([utility_meter docs])
-- Upgrade youtube_dl to version 2020.09.14 ([@BKPepe] - [#40104]) ([media_extractor docs])
-- Use http status constants more, add HTTP_ACCEPTED and HTTP_BAD_GATEWAY ([@springstan] - [#39993])
-- Add and use volume cubic constants ([@springstan] - [#40106]) ([airvisual docs]) ([comfoconnect docs]) ([isy994 docs]) ([mysensors docs]) ([zha docs])
-- Expose angle and xy attributes in deCONZ event if present ([@klada] - [#39822]) ([deconz docs])
-- Extract Netatmo test data ([@cgtobi] - [#40094]) ([netatmo docs])
-- Clean dyson climate tests ([@MartinHjelmare] - [#40110]) ([dyson docs])
-- Use AREA_SQUARE_METERS constant in all integrations ([@springstan] - [#40107]) ([ambient_station docs]) ([bloomsky docs]) ([isy994 docs]) ([smartthings docs]) ([zamg docs])
-- Add and use currency constants ([@springstan] - [#40113]) ([dsmr_reader docs]) ([growatt_server docs]) ([isy994 docs]) ([pvpc_hourly_pricing docs]) ([tankerkoenig docs])
-- AlarmDecoder config flow fixes ([@ajschmidt8] - [#40037]) ([alarmdecoder docs])
-- Upgrade sentry-sdk to 0.17.6 ([@frenck] - [#40133]) ([sentry docs])
-- Remove unsupported states from security systems in HomeKit ([@nzapponi] - [#40060]) ([homekit docs])
-- Prompt to reauth when the august password is changed or token expires ([@bdraco] - [#40103]) ([august docs])
-- Clean up vera typings ([@vangorra] - [#40143]) ([vera docs])
-- Fix static/class async mocks on Python 3.8.0 and .1 ([@scop] - [#40147]) ([forked_daapd docs]) ([shelly docs]) ([simplisafe docs])
-- Add config support to zoneminder integration ([@vangorra] - [#37060]) ([zoneminder docs]) (breaking-change)
-- Fix typo in strings for wolflink ([@SNoof85] - [#40164]) ([wolflink docs])
-- Do not default Pilight lights to max brightness ([@daniel-jong] - [#39549]) ([pilight docs]) (breaking-change)
-- Use async_on_remove for vizio listeners ([@raman325] - [#40185]) ([vizio docs])
-- Add cgtobi to sonos code owners ([@cgtobi] - [#40204]) ([sonos docs])
-- Add cgtobi to kodi code owners ([@cgtobi] - [#40202]) ([kodi docs])
-- Fix shelly sensor names ([@Misiu] - [#39854]) ([shelly docs])
-- Catch TypeError in strptime() template helper ([@spacegaier] - [#40226])
-- Use default values in advanced options in devolo home control ([@2Fake] - [#40216]) ([devolo_home_control docs])
-- Add UniFi Uptime sensor ([@timkoers] - [#40058]) ([unifi docs])
-- Update velbus to 2.0.45 ([@Cereal2nd] - [#40256]) ([velbus docs])
-- Add Influxdb precision option ([@twdkeule] - [#38454]) ([influxdb docs])
-- Make tplink SmartStrip communication more robust ([@gjbadros] - [#40281]) ([tplink docs])
-- Add config flow to canary ([@ctalkington] - [#40055]) ([canary docs]) (breaking-change)
-- Use pressure constants in code base ([@springstan] - [#40262])
-- Add missing integration quality scale to image integration ([@frenck] - [#40289]) ([image docs])
-- Add missing integration quality scale to tags integration ([@frenck] - [#40291]) ([tag docs])
-- Add port to plugwise ([@CoMPaTech] - [#40017]) ([plugwise docs])
-- Add device info to canary camera and sensors ([@ctalkington] - [#40053]) ([canary docs])
-- Add kodi browse media for channels ([@imduffy15] - [#40277]) ([kodi docs])
-- Use percentage constant in more integrations ([@springstan] - [#40165]) ([growatt_server docs]) ([numato docs]) ([nut docs])
-- Add and use currency cent constant ([@springstan] - [#40261]) ([griddy docs]) ([isy994 docs]) ([nsw_fuel_station docs])
-- Add binary_sensor for cloud connectivity to HomematicIP Cloud ([@SukramJ] - [#39675]) ([homematicip_cloud docs])
-- Update roku media browser classes ([@ctalkington] - [#40285]) ([roku docs])
-- Complete helpers.service type hints ([@scop] - [#40193])
-- Rebuilt Splunk using custom library ([@Bre77] - [#40123]) ([splunk docs])
-- Use content type text plain constant ([@springstan] - [#40313]) ([prometheus docs]) ([rest docs]) ([rest_command docs])
-- Update xknx to 0.14.2 ([@marvin-w] - [#40304]) ([knx docs]) (breaking-change)
-- Apply code review for canary config flow ([@ctalkington] - [#40355]) ([canary docs])
-- Add reauth source constant for config entries ([@ctalkington] - [#40352])
-- Add supervisor install add-on helper ([@MartinHjelmare] - [#40138])
-- Upgrade youtube_dl to version 2020.09.20 ([@BKPepe] - [#40395]) ([media_extractor docs])
-- Remove myself as Luci code owner ([@fbradyirl] - [#40398]) ([luci docs])
-- Fix supervisor get addon info ([@MartinHjelmare] - [#40412])
-- Add zodiac integration ([@JulienTant] - [#38935]) ([zodiac docs]) (new-integration)
-- Update voluptuous to 0.12.0 ([@spacegaier] - [#40401])
-- Update Solax Library to 0.2.4 ([@squishykid] - [#40330]) ([solax docs])
-- Use centralized KnxEntity for all KNX platforms ([@marvin-w] - [#40381]) ([knx docs])
-- bump pynws to 1.3.0 ([@MatthewFlamm] - [#40386]) ([nws docs])
-- Add supervisor add-on uninstall helper ([@MartinHjelmare] - [#40413])
-- Use more state attribute name constants ([@scop] - [#40428])
-- Improve timeout error handling for Splunk ([@Bre77] - [#40384]) ([splunk docs])
-- Add debug logging to Bond fireplace entity ([@prystupa] - [#40318]) ([bond docs])
-- Add PLAY and PAUSE to webos button service description ([@basnijholt] - [#40353]) ([webostv docs])
-- Firmata analog input, PWM/analog output, deprecate arduino ([@DaAwesomeP] - [#40369]) ([arduino docs]) ([firmata docs]) (new-platform)
-- Bump pywemo to 0.5.0 ([@sqldiablo] - [#40439]) ([wemo docs])
-- Update xknx to 0.14.3 ([@marvin-w] - [#40430]) ([knx docs])
-- Serialize websocket event message once ([@bdraco] - [#40453]) ([websocket_api docs])
-- Add support for selecting multiple entity ids from logbook ([@bdraco] - [#40075]) ([logbook docs])
-- Defer template tracking setup until template entity start ([@bdraco] - [#40388]) ([template docs])
-- Add binary_sensor for elevator states to hvv_departures ([@vigonotion] - [#36822]) ([hvv_departures docs]) (new-platform)
-- deCONZ - move event handling ([@Kane610] - [#40424]) ([deconz docs])
-- Add and use length millimeters constant ([@springstan] - [#40116])
-- Update xknx to version 0.14.4 ([@marvin-w] - [#40472]) ([knx docs])
-- Improve DOODS folder handling and add process time attribute ([@lamiskin] - [#40344]) ([doods docs])
-- Support learning different command types with remote ([@felipediel] - [#39670]) ([remote docs])
-- Refactor Plex tests using fixtures ([@jjlawren] - [#40260]) ([plex docs])
-- Use content type multipart constant ([@springstan] - [#40314]) ([camera docs]) ([ffmpeg docs])
-- Revert "Support learning different command types with remote" ([@frenck] - [#40486]) ([remote docs])
-- Upgrade sentry-sdk to 0.17.7 ([@frenck] - [#40492]) ([sentry docs])
-- Upgrade isort to 5.5.3 ([@frenck] - [#40493])
-- Add supervisor helper to start add-on ([@MartinHjelmare] - [#40495])
-- Add supervisor add-on stop helper ([@MartinHjelmare] - [#40501])
-- Support all available languages in voicerss integration ([@nagyrobi] - [#40502]) ([voicerss docs])
-- Add all supported languages to OpenWeatherMap ([@Misiu] - [#40448]) ([openweathermap docs])
-- Adjust safe_theme for better readability ([@spacegaier] - [#40223]) ([frontend docs])
-- Use content type json constant ([@springstan] - [#40312])
-- Add and use light lux constant in entire code base ([@springstan] - [#40171]) (breaking-change)
-- Correct label in mqtt config flow ([@springstan] - [#40507]) ([mqtt docs])
-- Bump plexapi to 4.1.1 ([@jjlawren] - [#40512]) ([plex docs])
-- Update sonarr to 0.3.0 ([@ctalkington] - [#40515]) ([sonarr docs])
-- Fix Bond error logging format ([@prystupa] - [#40519]) ([bond docs])
-- Upgrade sentry-sdk to 0.17.8 ([@frenck] - [#40531]) ([sentry docs])
-- Add more Huawei LTE sensor metadata ([@scop] - [#39988]) ([huawei_lte docs])
-- Update constant name for onewire ([@epenet] - [#40530]) ([onewire docs])
-- Ensure consitstency of file docstring for 1-wire ([@epenet] - [#40528]) ([onewire docs])
-- Ensure the title is consistent ([@epenet] - [#40528]) ([onewire docs])
-- Improve devolo Home Control code quality ([@Shutgun] - [#40480]) ([devolo_home_control docs])
-- Add Huawei LTE SMS storage full and unread sensors ([@scop] - [#40021]) ([huawei_lte docs])
-- Fix/Refactor Hyperion Integration ([@dermotduffy] - [#39738]) ([hyperion docs]) (breaking-change)
-- Bump pyairvisual to 5.0.2 ([@bachya] - [#40554]) ([airvisual docs])
-- Bump simplisafe-python to 9.3.3 ([@bachya] - [#40560]) ([simplisafe docs])
-- Improve handling of sources without a name in Denon ([@asimonen] - [#40514]) ([denon docs])
-- Add @darkfox as Rejseplanen code owner ([@DarkFox] - [#40329])
-- Add modifications for snapshot uploads ([@ludeeus] - [#40503])
-- Upgrade Tibber library to 0.15.3 ([@Danielhiversen] - [#40570]) ([tibber docs])
-- Use HA constants for Rfxtrx units ([@elupus] - [#40562]) ([rfxtrx docs])
-- Upgrade tqdm to 4.49.0 ([@frenck] - [#40573])
-- Remove auto from the fan speed modes for VeSync ([@TheGardenMonkey] - [#40559]) ([vesync docs]) (breaking-change)
-- Add Omnilogic integration ([@Oliver84] - [#40474]) ([omnilogic docs]) (new-integration)
-- Rewrite light component tests to async pytest tests ([@frenck] - [#40589]) ([light docs])
-- Improve tracking of existing entities in deconz ([@Kane610] - [#40265]) ([deconz docs])
-- Update schema for zha.set_zigbee_cluster_attribute service ([@Adminiuga] - [#40600]) ([zha docs])
-- Add device info to gogogate2 ([@bdraco] - [#40538]) ([gogogate2 docs])
-- Upgrade spotipy to 2.16.0 ([@frenck] - [#40606]) ([spotify docs])
-- Throttle ebusd sensors instead of the whole component ([@danielkucera] - [#40610]) ([ebusd docs])
-- Bump pychromecast to 7.4.1 ([@emontnemery] - [#40587]) ([cast docs])
-- Add installation type to discovery endpoint ([@ludeeus] - [#40585]) ([api docs])
-- Allow non-authenticated calls to snapshots during onboarding ([@ludeeus] - [#40582])
-- Log the remote ip address for incoming websocket connections when debug is on ([@bdraco] - [#40581]) ([websocket_api docs])
-- Add bare hostname as valid known hostname in get_url helper ([@frenck] - [#40510])
-- Use direct service calls in light platform tests ([@frenck] - [#40604]) ([light docs])
-- Use common strings for somfy config flow ([@RobBie1221] - [#40594]) ([somfy docs])
-- Use common strings for monoprice config flow ([@RobBie1221] - [#40592]) ([monoprice docs])
-- Use common strings for Freebox config flow ([@SNoof85] - [#40590]) ([freebox docs])
-- Bump python-broadlink to 0.15.0 ([@felipediel] - [#39228]) ([broadlink docs])
-- Add Modbus cover ([@vzahradnik] - [#33642]) ([modbus docs]) (new-platform)
-- Improve performance of counting and iterating states in templates ([@bdraco] - [#40250])
-- Use direct service calls in tests instead of automation common ([@frenck] - [#40623])
-- Reduce the number of template re-renders when we are only counting states ([@bdraco] - [#40272])
-- Ensure all jinja2 errors are trapped and displayed in the developer tools ([@bdraco] - [#40624]) ([websocket_api docs])
-- Add support for homekit windows ([@Julius2342] - [#40635]) ([homekit docs])
-- Handle Shelly channel names (if available) ([@chemelli74] - [#40119]) ([shelly docs])
-- deCONZ fix comments from #40265 ([@Kane610] - [#40640]) ([deconz docs])
-- Fix solaredge service data KeyError ([@Cereal2nd] - [#40653]) ([solaredge docs])
-- Resolve Frontend Services.yaml Minor Oversight ([@Brahmah] - [#40659]) ([frontend docs])
-- Rewrite core event tests to pytest tests ([@frenck] - [#40664])
-- Bump python-velbus to 2.0.46 ([@Cereal2nd] - [#40663]) ([velbus docs])
-- Add authentication support to Nightscout ([@marciogranzotto] - [#40602]) ([nightscout docs])
-- Use common strings for oauth config flows ([@MBlokhuijzen] - [#40608]) ([almond docs]) ([home_connect docs]) ([smappee docs]) ([somfy docs]) ([spotify docs]) ([withings docs])
-- Remove pre-0.102 Huawei LTE setup noop warnings ([@scop] - [#40654]) ([huawei_lte docs])
-- Add Integration for Goal Zero Yeti Power Stations ([@tkdrob] - [#39231]) ([goalzero docs]) (new-integration)
-- Bump dwdwfsapi to v1.0.3 ([@stephan192] - [#40644]) ([dwd_weather_warnings docs])
-- Update wolf_smartset to 0.1.6 ([@adamkrol93] - [#40668]) ([wolflink docs])
-- Increase the timeout during config entry setup in Shelly integration ([@bieniu] - [#40684]) ([shelly docs])
-- Upgrade zigpy-znp from 0.1.1 to 0.2.0 ([@puddly] - [#40674]) ([zha docs])
-- Fix issue with HobbyBoard moisture meter ([@epenet] - [#40680]) ([onewire docs])
-- Move onewire constants to separate file ([@epenet] - [#40550]) ([onewire docs])
-- Add onewire humidity sensors connected via DS2438 ([@epenet] - [#39780]) ([onewire docs])
-- Add tests for modbus binary sensor ([@janiversen] - [#40367]) ([modbus docs])
-- Bump up zha dependency ([@Adminiuga] - [#40689]) ([zha docs])
-- Re-enable hdmi_cec component ([@newAM] - [#40671]) ([hdmi_cec docs])
-- Allow non-authenticated calls to supervisor logs during onboarding ([@ludeeus] - [#40617])
-- Improve config flow descriptions in Shelly integration ([@bieniu] - [#40396]) ([shelly docs])
-- Bump snapcast dependency to 2.1.1 ([@mafrosis] - [#40561]) ([snapcast docs])
-- Abort execution of template renders that overwhelm the system ([@bdraco] - [#40647]) ([websocket_api docs])
-- Add entity glob matching support to history ([@bdraco] - [#40387]) ([history docs])
-- Remove degree from Kelvin unit ([@RichieFrame] - [#40574]) ([isy994 docs]) ([lcn docs]) (breaking-change)
-- Fix Android TV 'async_get_media_image' ([@JeffLIrion] - [#40672]) ([androidtv docs])
-- Add rpi_power during onboarding on RPi ([@MartinHjelmare] - [#40076]) ([onboarding docs]) ([rpi_power docs])
-- Add support to reauthorize expired Plex tokens ([@jjlawren] - [#40469]) ([plex docs])
-- Improve performance of accessing template state ([@bdraco] - [#40323])
-- Improve devolo Home Control code quality ([@Shutgun] - [#40708]) ([devolo_home_control docs])
-- Bump pypck to v0.7.2 ([@alengwenus] - [#40716]) ([lcn docs])
-- Use NamedTuple for Huawei LTE sensor metadata ([@scop] - [#40655]) ([huawei_lte docs])
-- Fix support for Aqara WXKG06LM ([@fabricepipart] - [#40694]) ([deconz docs]) ([xiaomi_aqara docs])
-- Fix name of the Vallox integration in the manifest ([@frenck] - [#40727]) ([vallox docs])
-- Add MQTT tag scanner ([@emontnemery] - [#40709]) ([mqtt docs])
-- Update islamic_prayer_times with common strings ([@Brahmah] - [#40712]) ([islamic_prayer_times docs])
-- Bump up ZHA dependency ([@Adminiuga] - [#40734]) ([zha docs])
-- Refactor permit services to allow joining using install codes ([@Adminiuga] - [#40652]) ([zha docs]) (breaking-change)
-- Add switch to control downloads for nzbget ([@ctalkington] - [#40673]) ([nzbget docs]) (new-platform)
-- Add ability to reauth sonarr ([@ctalkington] - [#40306]) ([sonarr docs])
-- Add deconz option to disable automatic addition of new devices ([@Kane610] - [#40545]) ([deconz docs])
-- Update pyatag to 0.3.4.4 ([@MatsNl] - [#40720]) ([atag docs])
-- Add template cover opening and closing states ([@TheNr1Guest] - [#40677]) ([template docs])
-- Upgrade paho-mqtt to 1.5.1 ([@frenck] - [#40703]) ([mqtt docs]) ([shiftr docs])
-- Add Neighbors & Endpoint Names to zha/devices reply ([@Samantha-uk] - [#40748]) ([zha docs])
-- Bump ZHA quirks lib to 0.0.45 ([@dmulcahey] - [#40769]) ([zha docs])
-- Normalise headers in onewire integration ([@epenet] - [#40774]) ([onewire docs])
-- Update xknx to 0.15.0 ([@marvin-w] - [#40649]) ([knx docs])
-- Use direct service calls in flux tests instead of switch common ([@frenck] - [#40704]) ([flux docs])
-- Update devolo-home-control-api to 0.15.0 ([@Shutgun] - [#40764]) ([devolo_home_control docs])
-- Code cleanups for async_track_template_result ([@bdraco] - [#40737])
-- Add unique_id to the light switch ([@tetienne] - [#40603]) ([switch docs])
-- Fix logbook with empty filter and remove unused code ([@bdraco] - [#40565]) ([logbook docs]) ([recorder docs])
-- Setup recorder model relationships to avoid calling flush ([@bdraco] - [#40467]) ([recorder docs])
-- Remove TekSavvy Component, no longer available ([@mikeodr] - [#40762]) (breaking-change)
-- Improve command_line switch tests ([@frenck] - [#40749]) ([command_line docs])
-- Use common strings for velbus config flow ([@Cereal2nd] - [#40660]) ([velbus docs])
-- Upgrade sentry-sdk to 0.18.0 ([@frenck] - [#40784]) ([sentry docs])
-- Refactor group to extend domains that can be grouped ([@bdraco] - [#40607]) ([group docs])
-- Disable hourly sensor by default in NWS ([@MatthewFlamm] - [#40566]) ([nws docs])
-- Fix and clean tox.ini ([@MartinHjelmare] - [#40789])
-- Fix DWD namings ([@creichel] - [#40791]) ([dwd_weather_warnings docs])
-- Tibber, combine two fetches into one fetch ([@Danielhiversen] - [#40787]) ([tibber docs])
-- Create MQTTMatcher once per subscription instead of each message ([@bdraco] - [#40345]) ([mqtt docs])
-- Use the Home Assistant Cast app to play media on Chromecast ([@bramkragten] - [#40782]) ([cast docs])
-- Improve deCONZ state updates ([@Kane610] - [#40601]) ([deconz docs])
-- Switch group to use None for the state unknown case ([@bdraco] - [#40792]) ([group docs])
-- Log timestamp overflow in stream ([@uvjustin] - [#39844]) ([stream docs])
-- Return target duration of 1 when no segments ([@uvjustin] - [#40518]) ([stream docs])
-- Add Surveillance Station home mode switch for Synology DSM ([@Quentame] - [#40490]) ([synology_dsm docs]) (new-platform)
-- Remove message and domain from logbook state_changed events ([@bdraco] - [#40070]) ([logbook docs]) (breaking-change)
-- Update frontend to 20200930.0 ([@bramkragten] - [#40794]) ([frontend docs])
-- Include config flow modules in coverage ([@Danielhiversen] - [#40798])
-- Add deCONZ service to clean up orphaned device and entity entries ([@Kane610] - [#40629]) ([deconz docs])
-- Discover additional ozw thermostats lacking mode support ([@firstof9] - [#40799]) ([ozw docs])
-- Seperate state change tracking from async_track_template_result into async_track_state_change_filtered ([@bdraco] - [#40803]) (beta fix)
-- Implement template rate_limit directive ([@bdraco] - [#40667]) (breaking-change) (beta fix)
-- Accept new Plex websocket callback payloads ([@jjlawren] - [#40773]) ([plex docs]) (beta fix)
-- Fix Netatmo climate error when no boiler status is set ([@cgtobi] - [#40815]) ([netatmo docs]) (beta fix)
-- Bump simplisafe-python to 9.4.1 ([@bachya] - [#40819]) ([simplisafe docs]) (beta fix)
-- Bump up zha dependencies ([@Adminiuga] - [#40914]) ([zha docs]) (beta fix)
-- Revert using own cast app for media ([@bramkragten] - [#40937]) ([cast docs]) (beta fix)
-- Update frontend to 20201001.0 ([@bramkragten] - [#40974]) ([frontend docs]) (beta fix)
-- Prevent sqlalchemy from refetching the old_state_id as it will never change ([@bdraco] - [#40982]) ([recorder docs]) (beta fix)
-- Plex websocket callback async cleanup ([@jjlawren] - [#40992]) ([plex docs]) (beta fix)
-- Prevent template loop detection from triggering when all templates are self referencing ([@bdraco] - [#41013]) ([template docs]) (beta fix)
-- Better parsing of the ZHA device profile id ([@Adminiuga] - [#41024]) ([zha docs]) (beta fix)
-- Change Swap free mandatory arg ([@Mariusthvdb] - [#41025]) ([systemmonitor docs]) (beta fix)
-- Ensure lights added after group is created have the correct state ([@bdraco] - [#41034]) ([group docs]) (beta fix)
-- Bump aioshelly to 0.3.4 ([@balloob] - [#41065]) ([shelly docs]) (beta fix)
-- Add full command details to exception Debug log ([@Samantha-uk] - [#41070]) ([zha docs]) (beta fix)
-- Fix SmartHab import flow ([@outadoc] - [#41093]) ([smarthab docs]) (beta fix)
-- Fix referenced entity extraction when service call entity contains a template ([@frenck] - [#41107]) (beta fix)
-- Bump up ZHA dependency ([@Adminiuga] - [#41109]) ([zha docs]) (beta fix)
-- Treat optional input as optional in ZoneMinder config flow ([@rohankapoorcom] - [#41156]) ([zoneminder docs]) (beta fix)
-- Handle Shelly channel names (if available) for emeters devices ([@chemelli74] - [#40820]) ([shelly docs]) (beta fix)
-- Simplify template tracking and make it easier to follow ([@bdraco] - [#41030]) (beta fix)
-- Fix TTS handling of non-ID3 metadata tags ([@blueshiftlabs] - [#41191]) ([tts docs]) (beta fix)
-- Remove deprecation invalidation version from cast integration ([@frenck] - [#41197]) ([cast docs]) (beta fix)
-- Remove manual rate_limit control directive from templates ([@bdraco] - [#41225]) (beta fix)
-- Bump apprise version to avoid sync in async issues ([@raman325] - [#41253]) ([apprise docs]) (beta fix)
-- Allow any value when triggering on state attribute ([@balloob] - [#41261]) ([homeassistant docs]) (breaking-change) (beta fix)
-- Add extended validation for script repeat/choose ([@balloob] - [#41265]) (beta fix)
-- Updated frontend to 20201001.1 ([@bramkragten] - [#41273]) ([frontend docs]) (beta fix)
-- Update pysmartthings ([@andrewsayre] - [#41294]) ([smartthings docs]) (beta fix)
-- Exclude media_dirs from YAML config check ([@bramkragten] - [#41299]) (beta fix)
-- Prevent collecting states already referenced by domain or all ([@bdraco] - [#41308]) (beta fix)
-- Don't set upnp config_entry.unique_id from setup entry ([@StevenLooman] - [#40988]) ([upnp docs]) (beta fix)
-- Fix TTS ID3 Tag capability check ([@frenck] - [#41343]) ([tts docs]) (beta fix)
-- Resolve memory leak in recorder ([@bdraco] - [#41349]) ([recorder docs]) (beta fix)
-- Set longer timeout during synology_dsm config flow ([@Quentame] - [#41364]) ([synology_dsm docs]) (beta fix)
-- Add additionalAttributes to Alexa discovery payload ([@balloob] - [#41370]) ([alexa docs]) (beta fix)
-- Bump up zha dependency to 0.26.0 ([@Adminiuga] - [#41371]) ([zha docs]) (beta fix)
-- Fix elkm1 changed by ([@gwww] - [#41378]) ([elkm1 docs]) (beta fix)
-- Reduce Somfy polling ([@balloob] - [#41389]) ([somfy docs]) (beta fix)
-- Revert zoneminder config flow ([@MartinHjelmare] - [#41395]) ([zoneminder docs]) (beta fix)
-- Warn when using Python 3.7 ([@balloob] - [#41400]) (beta fix)
+- 添加缺失的 EDL21 OBIS 代码（[@DAMEK86] - [#39714]）（[edl21 docs]）
+- 将版本号提升至 0.116.0dev0（[@frenck] - [#39768]）
+- 将 Synology DSM 提升至 0.9.0（[@Quentame] - [#39819]）（[synology_dsm docs]）
+- 为 systemmonitor 添加对传感器必填 "arg" 的检查（[@spacegaier] - [#39687]）（[systemmonitor docs]）（破坏性变更）
+- 允许在 ozw 中设置温度时同时设置 hvac_mode（[@firstof9] - [#39853]）（[ozw docs]）
+- 当 API 密钥过期时提示用户重新认证 AirVisual（[@bachya] - [#38341]）（[airvisual docs]）
+- 将 sentry-sdk 升级至 0.17.4（[@frenck] - [#39868]）（[sentry docs]）
+- 将 pyTibber 提升至 0.15.2（[@soldag] - [#39870]）（[tibber docs]）
+- 将 isort 升级至 5.5.2（[@frenck] - [#39879]）
+- 在 synology_dsm 存储传感器中使用实体类 'safety'（[@Mariusthvdb] - [#39757]）（[synology_dsm docs]）
+- 使用标准库优化依赖项检查（[@balloob] - [#39871]）
+- 移除 WLED 测试中过时的调试代码（[@frenck] - [#39882]）（[wled docs]）
+- 为 Homekit Controller 添加一氧化碳二进制传感器（[@RogerSelwyn] - [#39889]）（[homekit_controller docs]）
+- 提高模板测试覆盖率。（[@bdraco] - [#39908]）
+- 为 homekit 添加 zeroconf 发现（[@bdraco] - [#39907]）（[homekit docs]）
+- 将 numpy 升级至 1.19.2（[@frenck] - [#39912]）（[iqvia docs]）（[opencv docs]）（[tensorflow docs]）（[trend docs]）
+- 为 synology_dsm 添加摄像头支持（[@shenxn] - [#39838]）（[synology_dsm docs]）（新平台）
+- 添加 async_track_state_removed_domain，用于跟踪状态从某个域中移除的情况（[@bdraco] - [#39859]）
+- 为无状态 HomeKit 配件添加设备自动化触发器（[@Jc2k] - [#39090]）（[homekit_controller docs]）
+- 启用 hassfest 依赖项 CI 检查（[@MartinHjelmare] - [#39940]）
+- 在 dlink 和 ecobee 中使用 STATE_UNKNOWN 常量（[@springstan] - [#39948]）（[dlink docs]）（[ecobee docs]）
+- 添加模板过滤器 timedelta_seconds，用于从秒数创建 timedelta（[@jschlyter] - [#39608]）
+- 移除 synology_dsm 中未检查的返回值（[@shenxn] - [#39929]）（[synology_dsm docs]）
+- 在多个集成中使用声音、振动和安全设备类常量（[@springstan] - [#39952]）（[concord232 docs]）（[ffmpeg_noise docs]）（[meteoalarm docs]）（[mysensors docs]）（[nest docs]）（[smartthings docs]）（[wink docs]）
+- 改进 Broadlink 设备的测试（[@felipediel] - [#39898]）（[broadlink docs]）
+- 在多个集成中使用 DEVICE_CLASS_WINDOW 常量（[@springstan] - [#39949]）（[brunt docs]）（[deconz docs]）（[fibaro docs]）（[fritzbox docs]）（[maxcube docs]）（[notion docs]）（[somfy_mylink docs]）
+- 将 codecov 升级至 2.1.9（[@frenck] - [#39960]）
+- 将 pytest-cov 升级至 2.10.1（[@frenck] - [#39964]）
+- 将 pytest-sugar 升级至 0.9.4（[@frenck] - [#39966]）
+- 将 mypy 升级至 0.782（[@frenck] - [#39967]）
+- 在多个集成中使用 DEVICE_CLASS_DOOR 和 DEVICE_CLASS_SMOKE（[@springstan] - [#39950]）（[concord232 docs]）（[fibaro docs]）（[notion docs]）（[satel_integra docs]）（[spc docs]）（[tahoma docs]）（[wink docs]）
+- 将 youtube_dl 升级至 2020.09.06 版本（[@BKPepe] - [#39969]）（[media_extractor docs]）
+- 在多个集成中使用开合和占用设备类（[@springstan] - [#39965]）
+- 将 pytest-timeout 升级至 1.4.2（[@frenck] - [#39983]）
+- 将 responses 升级至 0.12.0（[@frenck] - [#39986]）
+- 在多个集成中使用连接性设备类常量（[@springstan] - [#39972]）
+- 在多个集成中使用问题、存在和插头设备类常量（[@springstan] - [#39973]）（[bmw_connected_drive docs]）（[opentherm_gw docs]）（[smappee docs]）（[smartthings docs]）（[smarty docs]）
+- Shelly：卷帘模式下的功率和电能传感器（[@chemelli74] - [#39709]）（[shelly docs]）
+- 在多个集成中使用 DEVICE_CLASS_MOTION（[@springstan] - [#39962]）
+- 为 Synology DSM 添加超时配置选项（[@Quentame] - [#40000]）（[synology_dsm docs]）
+- 修复 xiaomi_aqara 重复的电池传感器（[@shenxn] - [#39961]）（[xiaomi_aqara docs]）
+- 清理并减少近期模板变更中的重复代码（[@bdraco] - [#40012]）
+- 在多个集成中使用湿度和移动设备类（[@springstan] - [#39963]）
+- 回滚"在 dlink 和 ecobee 中使用 STATE_UNKNOWN 常量"（[@springstan] - [#40022]）（[dlink docs]）（[ecobee docs]）
+- 改进 canary 测试（[@ctalkington] - [#39956]）（[canary docs]）
+- 为 AlarmDecoder 添加配置流程（[@ajschmidt8] - [#37998]）（[alarmdecoder docs]）（破坏性变更）
+- 更新 homekit_controller 的措辞和 PIN 验证（[@bdraco] - [#40006]）（[homekit_controller docs]）
+- 添加 canary alarm_control_panel 测试（[@ctalkington] - [#40029]）（[canary docs]）
+- 将 zeroconf 设置重构为异步（[@bdraco] - [#39955]）（[zeroconf docs]）
+- 将 Azure DevOps 设备标记为服务（[@timmo001] - [#40044]）（[azure_devops docs]）
+- 为 canary alarm_control_panel 添加 unique_id（[@ctalkington] - [#40041]）（[canary docs]）
+- 为 canary 传感器添加设备类（[@ctalkington] - [#40050]）（[canary docs]）
+- 修复间歇性失败的 dyson 测试（[@bdraco] - [#40051]）（[dyson docs]）
+- 将 coverage 升级至 5.3.0（[@frenck] - [#40056]）
+- 修复 Python 3.8.0 和 .1 上 vizio 异步 mock 固件（[@scop] - [#39926]）（[vizio docs]）
+- 不要在摄像头测试中尝试创建 /test 目录（[@scop] - [#39914]）（[camera docs]）
+- 使 recorder 的 block_till_done 更可靠（[@bdraco] - [#40043]）（[recorder docs]）
+- 使 system_log 测试更可靠（[@bdraco] - [#40049]）（[system_log docs]）
+- 添加更多 SSDP 发现数据和常量（[@scop] - [#39984]）（[ssdp docs]）
+- 为 Synology DSM 添加温度和运行时间（[@thomasgermain] - [#39419]）（[synology_dsm docs]）
+- 改进媒体播放器的 reproduce_state（[@rajlaud] - [#38266]）（[media_player docs]）
+- 弃用 synology 集成（[@shenxn] - [#39958]）（[synology docs]）（破坏性变更）
+- 添加 rpi_power 集成（[@shenxn] - [#35527]）（[rpi_power docs]）（新集成）
+- 为日志簿状态变更事件提取图标和状态（[@bdraco] - [#40039]）（[logbook docs]）
+- 为 canary 摄像头添加 unique_id（[@ctalkington] - [#40054]）（[canary docs]）
+- 减少模板跟踪器中的监听器取消代码（[@bdraco] - [#40040]）
+- 修复桥接被忽略时的 homekit 错误。（[@bdraco] - [#40082]）（[homekit docs]）
+- 添加对多个 vera 控制器集线器的支持（[@vangorra] - [#33613]）（[vera docs]）
+- 将 pytest 升级至 6.0.2（[@frenck] - [#39959]）
+- 将 sentry-sdk 升级至 0.17.5（[@frenck] - [#40092]）（[sentry docs]）
+- 修复 hvv_departures 配置流程补丁（[@MartinHjelmare] - [#40095]）（[hvv_departures docs]）
+- 将 pytest-xdist 升级至 2.1.0（[@frenck] - [#40057]）
+- 为 utility_meter 组件添加双月周期功能（[@hareeshmu] - [#39931]）（[utility_meter docs]）
+- 将 youtube_dl 升级至 2020.09.14 版本（[@BKPepe] - [#40104]）（[media_extractor docs]）
+- 更多地使用 HTTP 状态常量，添加 HTTP_ACCEPTED 和 HTTP_BAD_GATEWAY（[@springstan] - [#39993]）
+- 添加并使用体积立方常量（[@springstan] - [#40106]）（[airvisual docs]）（[comfoconnect docs]）（[isy994 docs]）（[mysensors docs]）（[zha docs]）
+- 在 deCONZ 事件中暴露角度和 xy 属性（如果存在）（[@klada] - [#39822]）（[deconz docs]）
+- 提取 Netatmo 测试数据（[@cgtobi] - [#40094]）（[netatmo docs]）
+- 清理 dyson 气候测试（[@MartinHjelmare] - [#40110]）（[dyson docs]）
+- 在所有集成中使用 AREA_SQUARE_METERS 常量（[@springstan] - [#40107]）（[ambient_station docs]）（[bloomsky docs]）（[isy994 docs]）（[smartthings docs]）（[zamg docs]）
+- 添加并使用货币常量（[@springstan] - [#40113]）（[dsmr_reader docs]）（[growatt_server docs]）（[isy994 docs]）（[pvpc_hourly_pricing docs]）（[tankerkoenig docs]）
+- AlarmDecoder 配置流程修复（[@ajschmidt8] - [#40037]）（[alarmdecoder docs]）
+- 将 sentry-sdk 升级至 0.17.6（[@frenck] - [#40133]）（[sentry docs]）
+- 从 HomeKit 的安防系统中移除不支持的状态（[@nzapponi] - [#40060]）（[homekit docs]）
+- 当 august 密码更改或令牌过期时提示重新认证（[@bdraco] - [#40103]）（[august docs]）
+- 清理 vera 类型注解（[@vangorra] - [#40143]）（[vera docs]）
+- 修复 Python 3.8.0 和 .1 上的静态/类异步 mock（[@scop] - [#40147]）（[forked_daapd docs]）（[shelly docs]）（[simplisafe docs]）
+- 为 zoneminder 集成添加配置支持（[@vangorra] - [#37060]）（[zoneminder docs]）（破坏性变更）
+- 修复 wolflink 字符串中的拼写错误（[@SNoof85] - [#40164]）（[wolflink docs]）
+- 不要将 Pilight 灯默认设为最大亮度（[@daniel-jong] - [#39549]）（[pilight docs]）（破坏性变更）
+- 为 vizio 监听器使用 async_on_remove（[@raman325] - [#40185]）（[vizio docs]）
+- 将 cgtobi 添加为 sonos 代码所有者（[@cgtobi] - [#40204]）（[sonos docs]）
+- 将 cgtobi 添加为 kodi 代码所有者（[@cgtobi] - [#40202]）（[kodi docs]）
+- 修复 shelly 传感器名称（[@Misiu] - [#39854]）（[shelly docs]）
+- 在 strptime() 模板辅助方法中捕获 TypeError（[@spacegaier] - [#40226]）
+- 在 devolo home control 的高级选项中使用默认值（[@2Fake] - [#40216]）（[devolo_home_control docs]）
+- 添加 UniFi 运行时间传感器（[@timkoers] - [#40058]）（[unifi docs]）
+- 将 velbus 更新至 2.0.45（[@Cereal2nd] - [#40256]）（[velbus docs]）
+- 添加 Influxdb 精度选项（[@twdkeule] - [#38454]）（[influxdb docs]）
+- 使 tplink SmartStrip 通信更稳健（[@gjbadros] - [#40281]）（[tplink docs]）
+- 为 canary 添加配置流程（[@ctalkington] - [#40055]）（[canary docs]）（破坏性变更）
+- 在代码库中使用气压常量（[@springstan] - [#40262]）
+- 为 image 集成添加缺失的集成质量等级（[@frenck] - [#40289]）（[image docs]）
+- 为 tags 集成添加缺失的集成质量等级（[@frenck] - [#40291]）（[tag docs]）
+- 为 plugwise 添加端口（[@CoMPaTech] - [#40017]）（[plugwise docs]）
+- 为 canary 摄像头和传感器添加设备信息（[@ctalkington] - [#40053]）（[canary docs]）
+- 为 kodi 添加频道浏览媒体功能（[@imduffy15] - [#40277]）（[kodi docs]）
+- 在更多集成中使用百分比常量（[@springstan] - [#40165]）（[growatt_server docs]）（[numato docs]）（[nut docs]）
+- 添加并使用货币分常量（[@springstan] - [#40261]）（[griddy docs]）（[isy994 docs]）（[nsw_fuel_station docs]）
+- 为 HomematicIP Cloud 添加云连接二进制传感器（[@SukramJ] - [#39675]）（[homematicip_cloud docs]）
+- 更新 roku 媒体浏览器类（[@ctalkington] - [#40285]）（[roku docs]）
+- 完成 helpers.service 类型注解（[@scop] - [#40193]）
+- 使用自定义库重建 Splunk（[@Bre77] - [#40123]）（[splunk docs]）
+- 使用纯文本内容类型常量（[@springstan] - [#40313]）（[prometheus docs]）（[rest docs]）（[rest_command docs]）
+- 将 xknx 更新至 0.14.2（[@marvin-w] - [#40304]）（[knx docs]）（破坏性变更）
+- 应用对 canary 配置流程的代码评审意见（[@ctalkington] - [#40355]）（[canary docs]）
+- 为配置条目添加重新认证来源常量（[@ctalkington] - [#40352]）
+- 添加 Supervisor 安装附加组件辅助方法（[@MartinHjelmare] - [#40138]）
+- 将 youtube_dl 升级至 2020.09.20 版本（[@BKPepe] - [#40395]）（[media_extractor docs]）
+- 将我从 Luci 代码所有者中移除（[@fbradyirl] - [#40398]）（[luci docs]）
+- 修复 Supervisor 获取附加组件信息（[@MartinHjelmare] - [#40412]）
+- 添加 zodiac 集成（[@JulienTant] - [#38935]）（[zodiac docs]）（新集成）
+- 将 voluptuous 更新至 0.12.0（[@spacegaier] - [#40401]）
+- 将 Solax 库更新至 0.2.4（[@squishykid] - [#40330]）（[solax docs]）
+- 为所有 KNX 平台使用集中式的 KnxEntity（[@marvin-w] - [#40381]）（[knx docs]）
+- 将 pynws 提升至 1.3.0（[@MatthewFlamm] - [#40386]）（[nws docs]）
+- 添加 Supervisor 卸载附加组件辅助方法（[@MartinHjelmare] - [#40413]）
+- 使用更多状态属性名称常量（[@scop] - [#40428]）
+- 改进 Splunk 的超时错误处理（[@Bre77] - [#40384]）（[splunk docs]）
+- 为 Bond 壁炉实体添加调试日志（[@prystupa] - [#40318]）（[bond docs]）
+- 在 webos 按钮服务描述中添加 PLAY 和 PAUSE（[@basnijholt] - [#40353]）（[webostv docs]）
+- Firmata 模拟输入、PWM/模拟输出，弃用 arduino（[@DaAwesomeP] - [#40369]）（[arduino docs]）（[firmata docs]）（新平台）
+- 将 pywemo 提升至 0.5.0（[@sqldiablo] - [#40439]）（[wemo docs]）
+- 将 xknx 更新至 0.14.3（[@marvin-w] - [#40430]）（[knx docs]）
+- 将 WebSocket 事件消息序列化一次（[@bdraco] - [#40453]）（[websocket_api docs]）
+- 添加从日志簿中选择多个实体 ID 的支持（[@bdraco] - [#40075]）（[logbook docs]）
+- 将模板跟踪设置延迟到模板实体启动时（[@bdraco] - [#40388]）（[template docs]）
+- 为 hvv_departures 添加电梯状态二进制传感器（[@vigonotion] - [#36822]）（[hvv_departures docs]）（新平台）
+- deCONZ - 移动事件处理（[@Kane610] - [#40424]）（[deconz docs]）
+- 添加并使用长度毫米常量（[@springstan] - [#40116]）
+- 将 xknx 更新至 0.14.4 版本（[@marvin-w] - [#40472]）（[knx docs]）
+- 改进 DOODS 文件夹处理并添加处理时间属性（[@lamiskin] - [#40344]）（[doods docs]）
+- 支持通过遥控器学习不同类型的命令（[@felipediel] - [#39670]）（[remote docs]）
+- 使用固件重构 Plex 测试（[@jjlawren] - [#40260]）（[plex docs]）
+- 使用多部分内容类型常量（[@springstan] - [#40314]）（[camera docs]）（[ffmpeg docs]）
+- 回滚"支持通过遥控器学习不同类型的命令"（[@frenck] - [#40486]）（[remote docs]）
+- 将 sentry-sdk 升级至 0.17.7（[@frenck] - [#40492]）（[sentry docs]）
+- 将 isort 升级至 5.5.3（[@frenck] - [#40493]）
+- 添加用于启动附加组件的 Supervisor 辅助方法（[@MartinHjelmare] - [#40495]）
+- 添加 Supervisor 停止附加组件辅助方法（[@MartinHjelmare] - [#40501]）
+- 在 voicerss 集成中支持所有可用语言（[@nagyrobi] - [#40502]）（[voicerss docs]）
+- 为 OpenWeatherMap 添加所有支持的语言（[@Misiu] - [#40448]）（[openweathermap docs]）
+- 调整 safe_theme 以提高可读性（[@spacegaier] - [#40223]）（[frontend docs]）
+- 使用 JSON 内容类型常量（[@springstan] - [#40312]）
+- 在整个代码库中添加并使用光照勒克斯常量（[@springstan] - [#40171]）（破坏性变更）
+- 修正 MQTT 配置流程中的标签（[@springstan] - [#40507]）（[mqtt docs]）
+- 将 plexapi 提升至 4.1.1（[@jjlawren] - [#40512]）（[plex docs]）
+- 将 sonarr 更新至 0.3.0（[@ctalkington] - [#40515]）（[sonarr docs]）
+- 修复 Bond 错误日志格式（[@prystupa] - [#40519]）（[bond docs]）
+- 将 sentry-sdk 升级至 0.17.8（[@frenck] - [#40531]）（[sentry docs]）
+- 添加更多 Huawei LTE 传感器元数据（[@scop] - [#39988]）（[huawei_lte docs]）
+- 更新 onewire 的常量名称（[@epenet] - [#40530]）（[onewire docs]）
+- 确保 1-wire 文件文档字符串的一致性（[@epenet] - [#40528]）（[onewire docs]）
+- 确保标题的一致性（[@epenet] - [#40528]）（[onewire docs]）
+- 提高 devolo Home Control 代码质量（[@Shutgun] - [#40480]）（[devolo_home_control docs]）
+- 添加 Huawei LTE SMS 存储已满和未读传感器（[@scop] - [#40021]）（[huawei_lte docs]）
+- 修复/重构 Hyperion 集成（[@dermotduffy] - [#39738]）（[hyperion docs]）（破坏性变更）
+- 将 pyairvisual 提升至 5.0.2（[@bachya] - [#40554]）（[airvisual docs]）
+- 将 simplisafe-python 提升至 9.3.3（[@bachya] - [#40560]）（[simplisafe docs]）
+- 改进 Denon 中无名称信号源的处理（[@asimonen] - [#40514]）（[denon docs]）
+- 添加 @darkfox 为 Rejseplanen 代码所有者（[@DarkFox] - [#40329]）
+- 为快照上传添加修改（[@ludeeus] - [#40503]）
+- 将 Tibber 库升级至 0.15.3（[@Danielhiversen] - [#40570]）（[tibber docs]）
+- 为 Rfxtrx 单位使用 HA 常量（[@elupus] - [#40562]）（[rfxtrx docs]）
+- 将 tqdm 升级至 4.49.0（[@frenck] - [#40573]）
+- 从 VeSync 的风速模式中移除 auto（[@TheGardenMonkey] - [#40559]）（[vesync docs]）（破坏性变更）
+- 添加 Omnilogic 集成（[@Oliver84] - [#40474]）（[omnilogic docs]）（新集成）
+- 将灯组件测试重写为异步 pytest 测试（[@frenck] - [#40589]）（[light docs]）
+- 改进 deconz 中现有实体的跟踪（[@Kane610] - [#40265]）（[deconz docs]）
+- 更新 zha.set_zigbee_cluster_attribute 服务的模式（[@Adminiuga] - [#40600]）（[zha docs]）
+- 为 gogogate2 添加设备信息（[@bdraco] - [#40538]）（[gogogate2 docs]）
+- 将 spotipy 升级至 2.16.0（[@frenck] - [#40606]）（[spotify docs]）
+- 对 ebusd 传感器进行节流，而不是对整个组件节流（[@danielkucera] - [#40610]）（[ebusd docs]）
+- 将 pychromecast 提升至 7.4.1（[@emontnemery] - [#40587]）（[cast docs]）
+- 在发现端点中添加安装类型（[@ludeeus] - [#40585]）（[api docs]）
+- 在引导过程中允许对快照进行未认证调用（[@ludeeus] - [#40582]）
+- 当调试开启时，为传入的 WebSocket 连接记录远程 IP 地址（[@bdraco] - [#40581]）（[websocket_api docs]）
+- 在 get_url 辅助方法中将裸主机名添加为有效的已知主机名（[@frenck] - [#40510]）
+- 在灯平台测试中使用直接服务调用（[@frenck] - [#40604]）（[light docs]）
+- 为 somfy 配置流程使用通用字符串（[@RobBie1221] - [#40594]）（[somfy docs]）
+- 为 monoprice 配置流程使用通用字符串（[@RobBie1221] - [#40592]）（[monoprice docs]）
+- 为 Freebox 配置流程使用通用字符串（[@SNoof85] - [#40590]）（[freebox docs]）
+- 将 python-broadlink 提升至 0.15.0（[@felipediel] - [#39228]）（[broadlink docs]）
+- 添加 Modbus 卷帘（[@vzahradnik] - [#33642]）（[modbus docs]）（新平台）
+- 提高模板中状态计数和遍历的性能（[@bdraco] - [#40250]）
+- 在测试中使用直接服务调用代替自动化通用方法（[@frenck] - [#40623]）
+- 当仅统计状态时减少模板重新渲染的次数（[@bdraco] - [#40272]）
+- 确保所有 jinja2 错误都被捕获并显示在开发者工具中（[@bdraco] - [#40624]）（[websocket_api docs]）
+- 添加对 homekit 窗户的支持（[@Julius2342] - [#40635]）（[homekit docs]）
+- 处理 Shelly 通道名称（如果可用）（[@chemelli74] - [#40119]）（[shelly docs]）
+- deCONZ 修复 #40265 中的注释（[@Kane610] - [#40640]）（[deconz docs]）
+- 修复 solaredge 服务数据 KeyError（[@Cereal2nd] - [#40653]）（[solaredge docs]）
+- 解决前端 Services.yaml 的小疏漏（[@Brahmah] - [#40659]）（[frontend docs]）
+- 将核心事件测试重写为 pytest 测试（[@frenck] - [#40664]）
+- 将 python-velbus 提升至 2.0.46（[@Cereal2nd] - [#40663]）（[velbus docs]）
+- 为 Nightscout 添加认证支持（[@marciogranzotto] - [#40602]）（[nightscout docs]）
+- 为 OAuth 配置流程使用通用字符串（[@MBlokhuijzen] - [#40608]）（[almond docs]）（[home_connect docs]）（[smappee docs]）（[somfy docs]）（[spotify docs]）（[withings docs]）
+- 移除 0.102 之前 Huawei LTE 设置的无操作警告（[@scop] - [#40654]）（[huawei_lte docs]）
+- 添加 Goal Zero Yeti 电源站集成（[@tkdrob] - [#39231]）（[goalzero docs]）（新集成）
+- 将 dwdwfsapi 提升至 v1.0.3（[@stephan192] - [#40644]）（[dwd_weather_warnings docs]）
+- 将 wolf_smartset 更新至 0.1.6（[@adamkrol93] - [#40668]）（[wolflink docs]）
+- 增加 Shelly 集成中配置条目设置期间的超时时间（[@bieniu] - [#40684]）（[shelly docs]）
+- 将 zigpy-znp 从 0.1.1 升级至 0.2.0（[@puddly] - [#40674]）（[zha docs]）
+- 修复 HobbyBoard 湿度计的问题（[@epenet] - [#40680]）（[onewire docs]）
+- 将 onewire 常量移至单独文件（[@epenet] - [#40550]）（[onewire docs]）
+- 添加通过 DS2438 连接的 onewire 湿度传感器（[@epenet] - [#39780]）（[onewire docs]）
+- 为 modbus 二进制传感器添加测试（[@janiversen] - [#40367]）（[modbus docs]）
+- 提升 ZHA 依赖（[@Adminiuga] - [#40689]）（[zha docs]）
+- 重新启用 hdmi_cec 组件（[@newAM] - [#40671]）（[hdmi_cec docs]）
+- 在引导过程中允许对 Supervisor 日志进行未认证调用（[@ludeeus] - [#40617]）
+- 改进 Shelly 集成中的配置流程描述（[@bieniu] - [#40396]）（[shelly docs]）
+- 将 snapcast 依赖提升至 2.1.1（[@mafrosis] - [#40561]）（[snapcast docs]）
+- 中止使系统不堪重负的模板渲染执行（[@bdraco] - [#40647]）（[websocket_api docs]）
+- 为 history 添加实体通配符匹配支持（[@bdraco] - [#40387]）（[history docs]）
+- 从开尔文单位中移除度（[@RichieFrame] - [#40574]）（[isy994 docs]）（[lcn docs]）（破坏性变更）
+- 修复 Android TV 的 'async_get_media_image'（[@JeffLIrion] - [#40672]）（[androidtv docs]）
+- 在 RPi 引导过程中添加 rpi_power（[@MartinHjelmare] - [#40076]）（[onboarding docs]）（[rpi_power docs]）
+- 添加对重新授权过期 Plex 令牌的支持（[@jjlawren] - [#40469]）（[plex docs]）
+- 提高访问模板状态的性能（[@bdraco] - [#40323]）
+- 提高 devolo Home Control 代码质量（[@Shutgun] - [#40708]）（[devolo_home_control docs]）
+- 将 pypck 提升至 v0.7.2（[@alengwenus] - [#40716]）（[lcn docs]）
+- 为 Huawei LTE 传感器元数据使用 NamedTuple（[@scop] - [#40655]）（[huawei_lte docs]）
+- 修复对 Aqara WXKG06LM 的支持（[@fabricepipart] - [#40694]）（[deconz docs]）（[xiaomi_aqara docs]）
+- 修复清单中 Vallox 集成的名称（[@frenck] - [#40727]）（[vallox docs]）
+- 添加 MQTT 标签扫描器（[@emontnemery] - [#40709]）（[mqtt docs]）
+- 使用通用字符串更新 islamic_prayer_times（[@Brahmah] - [#40712]）（[islamic_prayer_times docs]）
+- 提升 ZHA 依赖（[@Adminiuga] - [#40734]）（[zha docs]）
+- 重构许可服务，以支持使用安装码加入（[@Adminiuga] - [#40652]）（[zha docs]）（破坏性变更）
+- 添加用于控制 nzbget 下载的开关（[@ctalkington] - [#40673]）（[nzbget docs]）（新平台）
+- 添加重新认证 sonarr 的功能（[@ctalkington] - [#40306]）（[sonarr docs]）
+- 为 deconz 添加禁用自动添加新设备的选项（[@Kane610] - [#40545]）（[deconz docs]）
+- 将 pyatag 更新至 0.3.4.4（[@MatsNl] - [#40720]）（[atag docs]）
+- 为模板卷帘添加打开和关闭状态（[@TheNr1Guest] - [#40677]）（[template docs]）
+- 将 paho-mqtt 升级至 1.5.1（[@frenck] - [#40703]）（[mqtt docs]）（[shiftr docs]）
+- 在 zha/devices 回复中添加邻居和端点名称（[@Samantha-uk] - [#40748]）（[zha docs]）
+- 将 ZHA quirks 库提升至 0.0.45（[@dmulcahey] - [#40769]）（[zha docs]）
+- 规范化 onewire 集成中的标头（[@epenet] - [#40774]）（[onewire docs]）
+- 将 xknx 更新至 0.15.0（[@marvin-w] - [#40649]）（[knx docs]）
+- 在 flux 测试中使用直接服务调用代替开关通用方法（[@frenck] - [#40704]）（[flux docs]）
+- 将 devolo-home-control-api 更新至 0.15.0（[@Shutgun] - [#40764]）（[devolo_home_control docs]）
+- 清理 async_track_template_result 代码（[@bdraco] - [#40737]）
+- 为灯开关添加 unique_id（[@tetienne] - [#40603]）（[switch docs]）
+- 修复空过滤器的日志簿并移除未使用的代码（[@bdraco] - [#40565]）（[logbook docs]）（[recorder docs]）
+- 设置 recorder 模型关系以避免调用 flush（[@bdraco] - [#40467]）（[recorder docs]）
+- 移除 TekSavvy 组件，该服务已不再可用（[@mikeodr] - [#40762]）（破坏性变更）
+- 改进 command_line 开关测试（[@frenck] - [#40749]）（[command_line docs]）
+- 为 velbus 配置流程使用通用字符串（[@Cereal2nd] - [#40660]）（[velbus docs]）
+- 将 sentry-sdk 升级至 0.18.0（[@frenck] - [#40784]）（[sentry docs]）
+- 重构分组功能，扩展可分组的域（[@bdraco] - [#40607]）（[group docs]）
+- 在 NWS 中默认禁用逐小时传感器（[@MatthewFlamm] - [#40566]）（[nws docs]）
+- 修复并清理 tox.ini（[@MartinHjelmare] - [#40789]）
+- 修复 DWD 命名（[@creichel] - [#40791]）（[dwd_weather_warnings docs]）
+- Tibber，将两次获取合并为一次获取（[@Danielhiversen] - [#40787]）（[tibber docs]）
+- 每个订阅只创建一次 MQTTMatcher，而不是每条消息创建一次（[@bdraco] - [#40345]）（[mqtt docs]）
+- 使用 Home Assistant Cast 应用在 Chromecast 上播放媒体（[@bramkragten] - [#40782]）（[cast docs]）
+- 改进 deCONZ 状态更新（[@Kane610] - [#40601]）（[deconz docs]）
+- 将分组切换为在状态未知的情况下使用 None（[@bdraco] - [#40792]）（[group docs]）
+- 在 stream 中记录时间戳溢出（[@uvjustin] - [#39844]）（[stream docs]）
+- 在没有分段时返回目标时长 1（[@uvjustin] - [#40518]）（[stream docs]）
+- 为 Synology DSM 添加 Surveillance Station 家庭模式开关（[@Quentame] - [#40490]）（[synology_dsm docs]）（新平台）
+- 从 logbook 的 state_changed 事件中移除 message 和 domain（[@bdraco] - [#40070]）（[logbook docs]）（重大变更）
+- 将前端更新至 20200930.0（[@bramkragten] - [#40794]）（[frontend docs]）
+- 将配置流程模块纳入覆盖率统计（[@Danielhiversen] - [#40798]）
+- 添加 deCONZ 服务以清理孤立的设备和实体条目（[@Kane610] - [#40629]）（[deconz docs]）
+- 发现更多不支持模式功能的 ozw 恒温器（[@firstof9] - [#40799]）（[ozw docs]）
+- 将状态变更跟踪从 async_track_template_result 中分离出来，成为 async_track_state_change_filtered（[@bdraco] - [#40803]）（测试版修复）
+- 实现模板 rate_limit 指令（[@bdraco] - [#40667]）（重大变更）（测试版修复）
+- 接受新的 Plex websocket 回调载荷（[@jjlawren] - [#40773]）（[plex docs]）（测试版修复）
+- 修复未设置锅炉状态时 Netatmo 恒温器的错误（[@cgtobi] - [#40815]）（[netatmo docs]）（测试版修复）
+- 将 simplisafe-python 升级至 9.4.1（[@bachya] - [#40819]）（[simplisafe docs]）（测试版修复）
+- 升级 zha 依赖（[@Adminiuga] - [#40914]）（[zha docs]）（测试版修复）
+- 撤销使用自有 cast 应用播放媒体（[@bramkragten] - [#40937]）（[cast docs]）（测试版修复）
+- 将前端更新至 20201001.0（[@bramkragten] - [#40974]）（[frontend docs]）（测试版修复）
+- 防止 sqlalchemy 重新获取 old_state_id，因为它永远不会改变（[@bdraco] - [#40982]）（[recorder docs]）（测试版修复）
+- Plex websocket 回调异步清理（[@jjlawren] - [#40992]）（[plex docs]）（测试版修复）
+- 当所有模板均为自引用时，防止模板循环检测被触发（[@bdraco] - [#41013]）（[template docs]）（测试版修复）
+- 更好地解析 ZHA 设备配置文件 ID（[@Adminiuga] - [#41024]）（[zha docs]）（测试版修复）
+- 更改 Swap free 必填参数（[@Mariusthvdb] - [#41025]）（[systemmonitor docs]）（测试版修复）
+- 确保在群组创建后添加的灯具具有正确的状态（[@bdraco] - [#41034]）（[group docs]）（测试版修复）
+- 将 aioshelly 升级至 0.3.4（[@balloob] - [#41065]）（[shelly docs]）（测试版修复）
+- 在异常调试日志中添加完整的命令详情（[@Samantha-uk] - [#41070]）（[zha docs]）（测试版修复）
+- 修复 SmartHab 导入流程（[@outadoc] - [#41093]）（[smarthab docs]）（测试版修复）
+- 修复服务调用实体包含模板时的引用实体提取（[@frenck] - [#41107]）（测试版修复）
+- 升级 ZHA 依赖（[@Adminiuga] - [#41109]）（[zha docs]）（测试版修复）
+- 在 ZoneMinder 配置流程中将可选输入视为可选（[@rohankapoorcom] - [#41156]）（[zoneminder docs]）（测试版修复）
+- 为 emeters 设备处理 Shelly 通道名称（如可用）（[@chemelli74] - [#40820]）（[shelly docs]）（测试版修复）
+- 简化模板跟踪，使其更易于理解（[@bdraco] - [#41030]）（测试版修复）
+- 修复 TTS 对非 ID3 元数据标签的处理（[@blueshiftlabs] - [#41191]）（[tts docs]）（测试版修复）
+- 从 cast 集成中移除弃用失效版本（[@frenck] - [#41197]）（[cast docs]）（测试版修复）
+- 从模板中移除手动 rate_limit 控制指令（[@bdraco] - [#41225]）（测试版修复）
+- 升级 apprise 版本以避免异步中的同步问题（[@raman325] - [#41253]）（[apprise docs]）（测试版修复）
+- 在状态属性上触发时允许任意值（[@balloob] - [#41261]）（[homeassistant docs]）（重大变更）（测试版修复）
+- 为脚本 repeat/choose 添加扩展验证（[@balloob] - [#41265]）（测试版修复）
+- 将前端更新至 20201001.1（[@bramkragten] - [#41273]）（[frontend docs]）（测试版修复）
+- 更新 pysmartthings（[@andrewsayre] - [#41294]）（[smartthings docs]）（测试版修复）
+- 将 media_dirs 从 YAML 配置检查中排除（[@bramkragten] - [#41299]）（测试版修复）
+- 防止收集已被 domain 或 all 引用的状态（[@bdraco] - [#41308]）（测试版修复）
+- 不再从 setup entry 设置 upnp config_entry.unique_id（[@StevenLooman] - [#40988]）（[upnp docs]）（测试版修复）
+- 修复 TTS ID3 标签能力检查（[@frenck] - [#41343]）（[tts docs]）（测试版修复）
+- 解决 recorder 中的内存泄漏（[@bdraco] - [#41349]）（[recorder docs]）（测试版修复）
+- 在 synology_dsm 配置流程中设置更长的超时时间（[@Quentame] - [#41364]）（[synology_dsm docs]）（测试版修复）
+- 在 Alexa 发现载荷中添加 additionalAttributes（[@balloob] - [#41370]）（[alexa docs]）（测试版修复）
+- 将 zha 依赖升级至 0.26.0（[@Adminiuga] - [#41371]）（[zha docs]）（测试版修复）
+- 修复 elkm1 的 changed by（[@gwww] - [#41378]）（[elkm1 docs]）（测试版修复）
+- 减少 Somfy 轮询（[@balloob] - [#41389]）（[somfy docs]）（测试版修复）
+- 撤销 zoneminder 配置流程（[@MartinHjelmare] - [#41395]）（[zoneminder docs]）（测试版修复）
+- 在使用 Python 3.7 时发出警告（[@balloob] - [#41400]）（测试版修复）
 
 </details>
 

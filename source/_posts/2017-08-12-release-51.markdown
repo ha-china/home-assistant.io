@@ -1,6 +1,6 @@
 ---
-title: "0.51: Massive history speed up, finished automation editor and official vacuum cleaner support"
-description: "Lots of frontend bugs have been squashed, the automation editor now supports all triggers and actions and vacuum cleaners are now an official component."
+title: "0.51：历史记录大幅提速、自动化编辑器完成以及官方吸尘器支持"
+description: "大量前端 bug 已被修复，自动化编辑器现已支持所有触发器和动作，吸尘器也成为了官方组件。"
 date: 2017-08-12 00:11:05
 date_formatted: "August 12, 2017"
 author: Paulus Schoutsen
@@ -14,76 +14,76 @@ og_image: /images/blog/2017-08-0.51/components.png
 <a href='/integrations/#version/0.51'><img src='/images/blog/2017-08-0.51/components.png' style='border: 0;box-shadow: none;'></a>
 
 {% important %}
-This release has to do a one time database migration which can take a long time on big databases (20 minutes). During this time the frontend will not work. Do not stop Home  Assistant while it is in progress.
+本次发布需要进行一次性的数据库迁移，在大型数据库上可能耗时较长（20 分钟）。在此期间前端将无法使用。迁移进行中时请不要停止 Home Assistant。
 {% endimportant %}
 
-Release 0.51 is around the corner and it contains some really great updates.
+0.51 版即将发布，其中包含一些非常棒的更新。
 
-## Database speed up
+## 数据库提速
 
-The first one is more amazing database updates [#8748] by [@OverloadUT]. Every query that has been tested executes in well under 1 second, even on a RPi using MySQL with 6 million rows and around 300 entities. This is true even when you're getting an unrealistically huge date range!
+第一项是更令人惊叹的数据库更新 [#8748]，由 [@OverloadUT] 贡献。经过测试，每一条查询都能在远低于 1 秒的时间内执行完成，即使是在使用 MySQL、拥有 600 万行数据和约 300 个实体（entity）的树莓派（RPi）上也是如此。即使你查询一个不切实际的超大日期范围，也是如此！
 
-Updating the database will take some time when you start Home Assistant. During that time, the Home Assistant frontend is not accessible. Please let it complete and do not turn Home Assistant off.
+启动 Home Assistant 时，更新数据库需要一些时间。在此期间，Home Assistant 前端无法访问。请等待其完成，不要关闭 Home Assistant。
 
-## Frontend update
+## 前端更新
 
-We have finished the migration of our frontend to be powered by Polymer 2. This has given us a big speed boost on Safari/iOS devices and has fixed a wide range of bugs.
+我们已完成前端向 Polymer 2 的迁移。这为 Safari/iOS 设备带来了巨大的速度提升，并修复了大量 bug。
 
-We have also finished the automation editor. All triggers and actions are now implemented and so are most conditions (missing are `and`, `or`). The automation editor is also no longer Chrome only, it can now also be used in Safari.
+我们还完成了自动化编辑器。所有触发器和动作均已实现，大多数条件（condition）也已实现（尚缺 `and`、`or`）。自动化编辑器也不再仅支持 Chrome，现在也可以在 Safari 中使用。
 
-Another change to the frontend is that we have reorganized the panels. The Z-Wave and automation configuration panels have been merged into the configuration panel.
+前端的另一项变化是我们重新组织了面板。Z-Wave 和自动化配置面板已合并到配置面板中。
 
 <div class='videoWrapper'>
 <iframe src="https://www.youtube.com/embed/f3isVVpmiq4" frameborder="0" allowfullscreen></iframe>
 </div>
 
-## Vacuum cleaners
+## 吸尘器
 
-As we have seen more vacuum cleaners land in Home Assistant, it was time to create an official component for them. That's why [@azogue] introduced the new vacuum cleaner component in  [#8623]. This allows first class integration of vacuum cleaners in Home Assistant. Out of the box we will have Dyson, Xiamo and Roomba as supported platforms.
+随着越来越多的吸尘器集成进入 Home Assistant，是时候为它们创建一个官方组件了。这就是 [@azogue] 在 [#8623] 中引入全新吸尘器组件的原因。这使得吸尘器能够在 Home Assistant 中获得一流的集成。开箱即用将支持 Dyson、Xiaomi 和 Roomba 平台。
 
-## New Platforms
+## 新平台
 
-- Added Lutron Caseta Scene Support ([@kfcook] - [#8690]) ([lutron_caseta docs]) ([scene.lutron_caseta docs]) (new-platform)
-- New media_player platform for Russound devices using the RIO protocol ([@wickerwaka] - [#8448]) ([media_player.russound_rio docs]) (new-platform)
-- New component: bluesound ([@thrawnarn] - [#7192]) ([media_player.bluesound docs]) (new-platform)
-- Add mochad light component ([@mtreinish] - [#8476]) ([light.mochad docs]) (new-platform)
-- geizhals sensor component ([@JulianKahnert] - [#8458]) ([sensor.geizhals docs]) (new-platform)
-- Xiaomi vacuum as platform of new `vacuum` component derived from ToggleEntity, and services ([@azogue] - [#8623]) (breaking change) (new-platform)
-- Wi-Fi enabled Roomba support ([@pschmitt] - [#8825]) ([vacuum.roomba docs]) (new-platform)
-- Add support to Dyson 360 Eye robot vacuum using new vacuum platform ([@CharlesBlonde] - [#8852]) ([dyson docs]) ([vacuum docs]) ([fan.dyson docs]) ([sensor.dyson docs]) ([vacuum.dyson docs]) (new-platform)
-- Add Initial Mailbox panel and sensor ([@PhracturedBlue] - [#8233]) ([asterisk_mbox docs]) (new-platform)
-- Add Leviton Decora Smart WiFi Device Platform ([@tlyakhov] - [#8529]) ([light.decora_wifi docs]) (new-platform)
-- Add RainMachine switch platform ([@bachya] - [#8827]) ([switch.rainmachine docs]) (new-platform)
-- Add new device tracker for Huawei Routers. ([@abmantis] - [#8488]) ([device_tracker.huawei_router docs]) (new-platform)
-- Add Shodan sensor ([@fabaff] - [#8902]) ([sensor.shodan docs]) (new-platform)
+- 新增 Lutron Caseta 场景（scene）支持（[@kfcook] - [#8690]）（[lutron_caseta docs]）（[scene.lutron_caseta docs]）（新平台）
+- 新增使用 RIO 协议的 Russound 设备的 media_player 平台（[@wickerwaka] - [#8448]）（[media_player.russound_rio docs]）（新平台）
+- 新组件：bluesound（[@thrawnarn] - [#7192]）（[media_player.bluesound docs]）（新平台）
+- 新增 mochad 灯光组件（[@mtreinish] - [#8476]）（[light.mochad docs]）（新平台）
+- geizhals 传感器组件（[@JulianKahnert] - [#8458]）（[sensor.geizhals docs]）（新平台）
+- Xiaomi 吸尘器作为从 ToggleEntity 派生的新 `vacuum` 组件的平台，并提供服务（[@azogue] - [#8623]）（破坏性变更）（新平台）
+- 支持 Wi-Fi 版 Roomba（[@pschmitt] - [#8825]）（[vacuum.roomba docs]）（新平台）
+- 使用新的吸尘器平台添加对 Dyson 360 Eye 扫地机器人的支持（[@CharlesBlonde] - [#8852]）（[dyson docs]）（[vacuum docs]）（[fan.dyson docs]）（[sensor.dyson docs]）（[vacuum.dyson docs]）（新平台）
+- 新增初始 Mailbox 面板和传感器（[@PhracturedBlue] - [#8233]）（[asterisk_mbox docs]）（新平台）
+- 新增 Leviton Decora Smart WiFi 设备平台（[@tlyakhov] - [#8529]）（[light.decora_wifi docs]）（新平台）
+- 新增 RainMachine 开关平台（[@bachya] - [#8827]）（[switch.rainmachine docs]）（新平台）
+- 为华为路由器新增设备跟踪器（[@abmantis] - [#8488]）（[device_tracker.huawei_router docs]）（新平台）
+- 新增 Shodan 传感器（[@fabaff] - [#8902]）（[sensor.shodan docs]）（新平台）
 
-## Release 0.51.1 - August 12
+## 0.51.1 版 - 8 月 12 日
 
- - Fixed a bug in the automation editor that would break if no conditions available in the config file. ([@balloob])
+ - 修复了自动化编辑器中的一个 bug，该 bug 会在配置文件中没有可用条件时导致编辑器崩溃。（[@balloob]）
 
-## Release 0.51.2 - August 14
+## 0.51.2 版 - 8 月 14 日
 
-- Fix zwave power_consumption attribute ([@andrey-git] - [#8968]) ([zwave docs])
-- Turn foscam verbose mode off ([@andrey-git] - [#8967]) ([camera.foscam docs])
-- fix stack trace in pushbullet ([@Danielhiversen] - [#8965]) ([notify.pushbullet docs])
-- Harmoney remote: Fix call to ha_send_commands ([@MartinHjelmare] - [#8956]) ([remote.harmony docs])
-- fix DeviceException handling when updating xiaomi vacuum ([@azogue] - [#8954]) ([vacuum.xiaomi docs])
-- Sabnzbd: do not assume discovery info is a dict ([@balloob] - [#8951]) ([sensor.sabnzbd docs])
-- Fix login button ([@balloob])
-- Add workaround for broken toggles in Safari  ([@balloob])
-- Fix weblink opening twice ([@azogue])
+- 修复 zwave 的 power_consumption 属性（[@andrey-git] - [#8968]）（[zwave docs]）
+- 关闭 foscam 的详细模式（[@andrey-git] - [#8967]）（[camera.foscam docs]）
+- 修复 pushbullet 中的堆栈跟踪（[@Danielhiversen] - [#8965]）（[notify.pushbullet docs]）
+- Harmony 遥控器：修复对 ha_send_commands 的调用（[@MartinHjelmare] - [#8956]）（[remote.harmony docs]）
+- 修复更新 Xiaomi 吸尘器时的 DeviceException 处理（[@azogue] - [#8954]）（[vacuum.xiaomi docs]）
+- Sabnzbd：不要假定发现信息是字典（[@balloob] - [#8951]）（[sensor.sabnzbd docs]）
+- 修复登录按钮（[@balloob]）
+- 为 Safari 中损坏的开关添加变通方案（[@balloob]）
+- 修复 weblink 打开两次的问题（[@azogue]）
 
-## If you need help...
-...don't hesitate to use our very active [forums][forum] or join us for a little [chat][discord]. The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+## 如果你需要帮助...
+...请随时使用我们非常活跃的[论坛][forum]，或加入我们的[聊天][discord]。发布说明已启用评论，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
-Experiencing issues introduced by this release? Please report them in our [issue tracker][issue]. Make sure to fill in all fields of the issue template.
+## 报告问题
+遇到了本次发布引入的问题？请在我们的[问题跟踪器][issue]中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- Efergy sensors: change units from KW to W ([@emlt] - [#8761]) ([sensor.efergy docs]) (breaking change)
-- Xiaomi vacuum is now a platform of new `vacuum` component derived from ToggleEntity, and services ([@azogue] - [#8623]) (breaking change) (new-platform)
+- Efergy 传感器：单位从 KW 更改为 W（[@emlt] - [#8761]）（[sensor.efergy docs]）（破坏性变更）
+- Xiaomi 吸尘器现在是从 ToggleEntity 派生的新 `vacuum` 组件的平台，并提供服务（[@azogue] - [#8623]）（破坏性变更）（新平台）
 
 ```yaml
 vacuum:
@@ -93,111 +93,111 @@ vacuum:
   token: !secret xiaomi_vacuum_robot_token
 ```
 
-## All changes
+## 全部变更
 
-- Upgrade pushbullet.py to 0.11.0 ([@fabaff] - [#8691]) ([notify.pushbullet docs])
-- Upgrade mypy to 0.521 ([@fabaff] - [#8692])
-- Added Lutron Caseta Scene Support ([@kfcook] - [#8690]) ([lutron_caseta docs]) ([scene.lutron_caseta docs]) (new-platform)
-- Remove deprecated host and ssl logic from Kodi ([@armills] - [#8700]) ([media_player.kodi docs])
-- Remove deprecated substitute interfaces ([@armills] - [#8701]) ([binary_sensor docs]) ([media_player docs])
-- Remove deprecated sensor_class config options ([@armills] - [#8702])
-- directv: add configuration glue for Genie slaves ([@sielicki] - [#8713]) ([media_player.directv docs])
-- bump python-telegram-bot to 7.0.1 for fully support Bot API 3.2 ([@azogue] - [#8715]) ([telegram_bot docs])
-- Add proxy support for telegram_bot ([@azogue] - [#8717]) ([telegram_bot docs])
-- python-insteonplm module version bump ([@nugget] - [#8736]) ([insteon_plm docs])
-- New media_player platform for Russound devices using the RIO protocol ([@wickerwaka] - [#8448]) ([media_player.russound_rio docs]) (new-platform)
-- Add toggle to remotes ([@alanfischer] - [#8483]) ([remote docs]) ([remote.apple_tv docs]) ([remote.harmony docs]) ([remote.itach docs])
-- added invert_state optional parameter ([@gwhiteCL] - [#8695]) ([cover.rpi_gpio docs])
-- buienradar dates tz-aware ([@mjj4791] - [#8767]) ([sensor.buienradar docs]) ([weather.buienradar docs])
-- Change units from KW to W ([@emlt] - [#8761]) ([sensor.efergy docs]) (breaking change)
-- Clean up remote component ([@MartinHjelmare] - [#8728]) ([remote docs]) ([remote.apple_tv docs]) ([remote.harmony docs]) ([remote.itach docs]) ([remote.kira docs])
-- Wink discovery ([@w1ll1am23] - [#8739]) ([wink docs])
-- Enable/Disable Motion detection for Foscam Cameras ([@viswa-swami] - [#8582]) ([camera.foscam docs])
-- Allow sonos to select playlists as a source ([@mcolyer] - [#8258]) ([media_player.sonos docs])
-- mpd improvements ([@StevenLooman] - [#8655]) ([media_player.mpd docs])
-- Add support for file attachments in pushbullet ([@tsvi] - [#8763]) ([notify.pushbullet docs])
-- Honeywell fixes and improvements ([@dansarginson] - [#8756]) ([climate.honeywell docs])
-- Catch exception (fixes #8724) ([@fabaff] - [#8731]) ([sensor.google_wifi docs])
-- use updated osram lightify 1.0.6 component, including bugfix allowing more than 27 devices ([@tfriedel] - [#8774]) ([light.osramlightify docs])
-- flux_led: support for property "available" ([@pezinek] - [#8764]) ([light.flux_led docs])
-- New component: bluesound ([@thrawnarn] - [#7192]) ([media_player.bluesound docs]) (new-platform)
-- Add 'forecast' ability to yr weather sensor ([@tinloaf] - [#8650])
-- Feature alexa launch request ([@steverhoades] - [#8730]) ([alexa docs])
-- Fixes UnboundLocalError: local variable 'setting' referenced before assignment ([@syssi] - [#8782]) ([climate.tado docs])
-- Upgrade pyasn1 to 0.3.1 and pyasn1-modules to 0.0.10 ([@fabaff] - [#8787]) ([notify.xmpp docs])
-- Upgrade sphinx-autodoc-typehints to 1.2.1 ([@fabaff] - [#8783])
-- Improvements (configuration and validation) ([@fabaff] - [#8785])
-- Fix referencing unset variable in tado climate component (causes update to fail when tado zone is in manual mode) ([@luukd] - [#8723]) ([climate.tado docs])
-- mqtt switch: add voluptuous for availability topic ([@abmantis] - [#8797]) ([switch.mqtt docs])
-- Add mochad light component ([@mtreinish] - [#8476]) ([light.mochad docs]) (new-platform)
-- Update numpy 1.13.1 ([@pvizeli] - [#8806]) ([image_processing.opencv docs])
-- Upgrade aiohttp to 2.2.4 ([@fabaff] - [#8805])
-- Catch divide by zero errors when a sleep type is 0 ([@mezz64] - [#8809]) ([sensor.eight_sleep docs])
-- InfluxDB component improvements ([@haimgel] - [#8633]) ([influxdb docs])
-- When Sonos gets a tts source - dont't show an image ([@andrey-git] - [#8777]) ([media_player.sonos docs])
-- Polymer 2 ([@balloob] - [#8815]) ([group docs])
-- geizhals sensor component ([@JulianKahnert] - [#8458]) ([sensor.geizhals docs]) (new-platform)
-- Xiaomi vacuum as platform of new `vacuum` component derived from ToggleEntity, and services ([@azogue] - [#8623]) (breaking change) (new-platform)
-- Update yweather.py ([@fanthos] - [#8820])
-- Make HA discover sabnzbd and add it to the Configurator ([@Hellowlol] - [#8634]) ([sensor.sabnzbd docs])
-- Fix Dyson sensors if devices are configured without standby monitoring. Fixes #8569 ([@CharlesBlonde] - [#8826]) ([dyson docs]) ([fan.dyson docs]) ([sensor.dyson docs])
-- Block dependencies that depend on enum34 ([@balloob] - [#8698])
-- Upgrade aiohttp to 2.2.5 ([@fabaff] - [#8828])
-- History query and schema optimizations for huge performance boost ([@OverloadUT] - [#8748]) ([history docs]) (breaking change)
-- Update xiaomi vacuum tests and include in coverage ([@azogue] - [#8845]) ([vacuum docs]) ([vacuum.xiaomi docs])
-- Egardia ([@jeroenterheerdt] - [#8389])
-- Do not call update() in constructor. ([@fabaff] - [#8837]) ([sensor.systemmonitor docs])
-- Upgrade sendgrid to 4.2.1 ([@fabaff] - [#8839])
-- Do not call update() in constructor ([@fabaff] - [#8840]) ([sensor.vasttrafik docs])
-- Make 'monitored_conditions' optional ([@fabaff] - [#8843]) ([sensor.radarr docs])
-- Do not call update() in constructor ([@fabaff] - [#8849]) ([sensor.synologydsm docs])
-- Make 'monitored_conditions' optional ([@fabaff] - [#8848]) ([sensor.sonarr docs])
-- Do not call update() in constructor ([@fabaff] - [#8847]) ([sensor.pocketcasts docs])
-- Catch ConnectionRefusedError ([@fabaff] - [#8844]) ([sensor.supervisord docs])
-- Upgrade sqlalchemy to 1.1.13 ([@fabaff] - [#8850]) ([recorder docs])
-- Upgrade pylast to 1.9.0 ([@fabaff] - [#8854]) ([sensor.lastfm docs])
-- Wi-Fi enabled Roomba support ([@pschmitt] - [#8825]) ([vacuum.roomba docs]) (new-platform)
-- Add support to Dyson 360 Eye robot vacuum using new vacuum platform ([@CharlesBlonde] - [#8852]) ([dyson docs]) ([vacuum docs]) ([fan.dyson docs]) ([sensor.dyson docs]) ([vacuum.dyson docs]) (new-platform)
-- Upgrade pyasn1 to 0.3.2 and pyasn1-modules to 0.0.11 ([@fabaff] - [#8856]) ([notify.xmpp docs])
-- Allow to set coordinates ([@fabaff] - [#8858]) ([sensor.zamg docs]) ([weather.zamg docs])
-- Added rounding to Google Wifi ([@fronzbot] - [#8866]) ([sensor.google_wifi docs])
-- Fix off_delay for zwave trigger sensors ([@turbokongen] - [#8864]) ([zwave docs]) ([binary_sensor.zwave docs])
-- Do not use pychromecast.Chromecast for Cast Groups ([@foxel] - [#8786]) ([media_player.cast docs])
-- Allow get local ip to work without internet ([@balloob] - [#8855])
-- Do not call update() in constructor ([@fabaff] - [#8859])
-- Add new service `clean_spot` to vacuums ([@azogue] - [#8862]) ([vacuum docs]) ([vacuum.xiaomi docs])
-- Warn instead of raise on duplicate YAML key ([@balloob] - [#8834])
-- Add Initial Mailbox panel and sensor ([@PhracturedBlue] - [#8233]) ([asterisk_mbox docs]) (new-platform)
-- Add Leviton Decora Smart WiFi Device Platform ([@tlyakhov] - [#8529]) ([light.decora_wifi docs]) (new-platform)
-- Consolidate config panels ([@balloob] - [#8857]) ([automation docs]) ([zwave docs])
-- Fix spelling error and update link ([@Klikini] - [#8869])
-- Implement Roomba fan speed ([@pschmitt] - [#8863]) ([vacuum.roomba docs])
-- Add nuki lock'n'go and unlatch services and add attributes ([@pschmitt] - [#8687]) ([lock.nuki docs])
-- RFLink: Add send_command service ([@leppa] - [#8876]) ([rflink docs])
-- Do not call update() in constructor ([@fabaff] - [#8881]) ([binary_sensor.rest docs]) ([sensor.rest docs])
-- Add RainMachine switch platform ([@bachya] - [#8827]) ([switch.rainmachine docs]) (new-platform)
-- Allow usage of colorlog 3.0.1 ([@fabaff] - [#8885])
-- Change level ([@fabaff] - [#8883]) ([sensor.statistics docs])
-- Upgrade youtube_dl to 2017.8.6 ([@fabaff] - [#8880]) ([media_extractor docs])
-- Fix media_extractor for some sites ([@AlexxIT] - [#8887]) ([media_extractor docs])
-- Do not call update() in constructor ([@fabaff] - [#8878])
-- Do not call update() in constructor ([@fabaff] - [#8892]) ([binary_sensor.command_line docs]) ([sensor.command_line docs]) ([switch.command_line docs])
-- Changed Pi-hole graphs from stacked bar to line ([@bachya] - [#8896]) ([sensor.pi_hole docs])
-- Add longer text strings to mailbox demo to test string truncation ([@PhracturedBlue] - [#8893]) ([mailbox.demo docs]) ([mailbox.demo.txt docs])
-- added support for setting/getting position of lutron caseta covers ([@kfcook] - [#8898]) ([cover.lutron_caseta docs])
-- Fix for Neato D3 Connected state obtaining ([@karlkar] - [#8817]) ([sensor.neato docs]) ([switch.neato docs])
-- Update simplisafe-python version ([@w1ll1am23] - [#8908]) ([alarm_control_panel.simplisafe docs])
-- LIFX: improve performance of multi-light transitions ([@amelchio] - [#8873]) ([light.lifx docs])
-- Support media position and media duration (will display progressbar in ui) ([@molobrakos] - [#8904]) ([media_player.squeezebox docs])
-- Add new device tracker for Huawei Routers. ([@abmantis] - [#8488]) ([device_tracker.huawei_router docs]) (new-platform)
-- Add Shodan sensor ([@fabaff] - [#8902]) ([sensor.shodan docs]) (new-platform)
-- Added possibilities to use template in the command_line sensor ([@mar-schmidt] - [#8505]) ([sensor.command_line docs])
-- Honor PEP8 naming convention ([@fabaff] - [#8909]) ([updater docs])
-- Remove not needed call to update ([@MartinHjelmare] - [#8930]) ([switch.rachio docs])
-- fixing emulated hue issue and testing it ([@cribbstechnologies] - [#8928]) ([emulated_hue docs])
-- Update roombapy to 1.3.1 to avoid installing all the mapping dependencies ([@pschmitt] - [#8925]) ([vacuum.roomba docs])
-- Update python-wink version to fix Dome water valve bug. ([@w1ll1am23] - [#8923]) ([wink docs]) ([switch.wink docs])
-- Fix SET_TEMPERATURE_SCHEMA in climate component ([@MartinHjelmare] - [#8879]) ([climate docs])
+- 将 pushbullet.py 升级到 0.11.0（[@fabaff] - [#8691]）（[notify.pushbullet docs]）
+- 将 mypy 升级到 0.521（[@fabaff] - [#8692]）
+- 新增 Lutron Caseta 场景支持（[@kfcook] - [#8690]）（[lutron_caseta docs]）（[scene.lutron_caseta docs]）（新平台）
+- 从 Kodi 中移除已弃用的 host 和 ssl 逻辑（[@armills] - [#8700]）（[media_player.kodi docs]）
+- 移除已弃用的替代接口（[@armills] - [#8701]）（[binary_sensor docs]）（[media_player docs]）
+- 移除已弃用的 sensor_class 配置选项（[@armills] - [#8702]）
+- directv：为 Genie 从设备添加配置粘合代码（[@sielicki] - [#8713]）（[media_player.directv docs]）
+- 将 python-telegram-bot 升级到 7.0.1 以完全支持 Bot API 3.2（[@azogue] - [#8715]）（[telegram_bot docs]）
+- 为 telegram_bot 添加代理支持（[@azogue] - [#8717]）（[telegram_bot docs]）
+- python-insteonplm 模块版本升级（[@nugget] - [#8736]）（[insteon_plm docs]）
+- 新增使用 RIO 协议的 Russound 设备的 media_player 平台（[@wickerwaka] - [#8448]）（[media_player.russound_rio docs]）（新平台）
+- 为遥控器添加开关切换功能（[@alanfischer] - [#8483]）（[remote docs]）（[remote.apple_tv docs]）（[remote.harmony docs]）（[remote.itach docs]）
+- 新增 invert_state 可选参数（[@gwhiteCL] - [#8695]）（[cover.rpi_gpio docs]）
+- buienradar 日期支持时区（[@mjj4791] - [#8767]）（[sensor.buienradar docs]）（[weather.buienradar docs]）
+- 单位从 KW 更改为 W（[@emlt] - [#8761]）（[sensor.efergy docs]）（破坏性变更）
+- 清理 remote 组件（[@MartinHjelmare] - [#8728]）（[remote docs]）（[remote.apple_tv docs]）（[remote.harmony docs]）（[remote.itach docs]）（[remote.kira docs]）
+- Wink 发现功能（[@w1ll1am23] - [#8739]）（[wink docs]）
+- 为 Foscam 摄像头启用/禁用移动侦测（[@viswa-swami] - [#8582]）（[camera.foscam docs]）
+- 允许 Sonos 选择播放列表作为音源（[@mcolyer] - [#8258]）（[media_player.sonos docs]）
+- mpd 改进（[@StevenLooman] - [#8655]）（[media_player.mpd docs]）
+- 为 pushbullet 添加文件附件支持（[@tsvi] - [#8763]）（[notify.pushbullet docs]）
+- Honeywell 修复与改进（[@dansarginson] - [#8756]）（[climate.honeywell docs]）
+- 捕获异常（修复 #8724）（[@fabaff] - [#8731]）（[sensor.google_wifi docs]）
+- 使用更新后的 osram lightify 1.0.6 组件，包含允许超过 27 个设备的 bug 修复（[@tfriedel] - [#8774]）（[light.osramlightify docs]）
+- flux_led：支持 "available" 属性（[@pezinek] - [#8764]）（[light.flux_led docs]）
+- 新组件：bluesound（[@thrawnarn] - [#7192]）（[media_player.bluesound docs]）（新平台）
+- 为 yr 天气传感器添加 "forecast"（预报）功能（[@tinloaf] - [#8650]）
+- Alexa launch 请求功能（[@steverhoades] - [#8730]）（[alexa docs]）
+- 修复 UnboundLocalError：局部变量 "setting" 在赋值前被引用（[@syssi] - [#8782]）（[climate.tado docs]）
+- 将 pyasn1 升级到 0.3.1，pyasn1-modules 升级到 0.0.10（[@fabaff] - [#8787]）（[notify.xmpp docs]）
+- 将 sphinx-autodoc-typehints 升级到 1.2.1（[@fabaff] - [#8783]）
+- 改进（配置与校验）（[@fabaff] - [#8785]）
+- 修复 tado 气候组件中引用未设置变量的问题（当 tado 区域处于手动模式时会导致更新失败）（[@luukd] - [#8723]）（[climate.tado docs]）
+- mqtt 开关：为可用性主题添加 voluptuous 校验（[@abmantis] - [#8797]）（[switch.mqtt docs]）
+- 新增 mochad 灯光组件（[@mtreinish] - [#8476]）（[light.mochad docs]）（新平台）
+- 将 numpy 更新到 1.13.1（[@pvizeli] - [#8806]）（[image_processing.opencv docs]）
+- 将 aiohttp 升级到 2.2.4（[@fabaff] - [#8805]）
+- 当睡眠类型为 0 时捕获除零错误（[@mezz64] - [#8809]）（[sensor.eight_sleep docs]）
+- InfluxDB 组件改进（[@haimgel] - [#8633]）（[influxdb docs]）
+- 当 Sonos 获得 tts 音源时不显示图片（[@andrey-git] - [#8777]）（[media_player.sonos docs]）
+- Polymer 2（[@balloob] - [#8815]）（[group docs]）
+- geizhals 传感器组件（[@JulianKahnert] - [#8458]）（[sensor.geizhals docs]）（新平台）
+- Xiaomi 吸尘器作为从 ToggleEntity 派生的新 `vacuum` 组件的平台，并提供服务（[@azogue] - [#8623]）（破坏性变更）（新平台）
+- 更新 yweather.py（[@fanthos] - [#8820]）
+- 让 HA 能发现 sabnzbd 并将其添加到配置器（Configurator）中（[@Hellowlol] - [#8634]）（[sensor.sabnzbd docs]）
+- 当设备配置为不监控待机时修复 Dyson 传感器。修复 #8569（[@CharlesBlonde] - [#8826]）（[dyson docs]）（[fan.dyson docs]）（[sensor.dyson docs]）
+- 屏蔽依赖 enum34 的依赖项（[@balloob] - [#8698]）
+- 将 aiohttp 升级到 2.2.5（[@fabaff] - [#8828]）
+- 历史记录查询与模式优化，带来巨大的性能提升（[@OverloadUT] - [#8748]）（[history docs]）（破坏性变更）
+- 更新 Xiaomi 吸尘器测试并纳入覆盖率统计（[@azogue] - [#8845]）（[vacuum docs]）（[vacuum.xiaomi docs]）
+- Egardia（[@jeroenterheerdt] - [#8389]）
+- 不在构造函数中调用 update()。（[@fabaff] - [#8837]）（[sensor.systemmonitor docs]）
+- 将 sendgrid 升级到 4.2.1（[@fabaff] - [#8839]）
+- 不在构造函数中调用 update()（[@fabaff] - [#8840]）（[sensor.vasttrafik docs]）
+- 将 "monitored_conditions" 设为可选（[@fabaff] - [#8843]）（[sensor.radarr docs]）
+- 不在构造函数中调用 update()（[@fabaff] - [#8849]）（[sensor.synologydsm docs]）
+- 将 "monitored_conditions" 设为可选（[@fabaff] - [#8848]）（[sensor.sonarr docs]）
+- 不在构造函数中调用 update()（[@fabaff] - [#8847]）（[sensor.pocketcasts docs]）
+- 捕获 ConnectionRefusedError（[@fabaff] - [#8844]）（[sensor.supervisord docs]）
+- 将 sqlalchemy 升级到 1.1.13（[@fabaff] - [#8850]）（[recorder docs]）
+- 将 pylast 升级到 1.9.0（[@fabaff] - [#8854]）（[sensor.lastfm docs]）
+- 支持 Wi-Fi 版 Roomba（[@pschmitt] - [#8825]）（[vacuum.roomba docs]）（新平台）
+- 使用新的吸尘器平台添加对 Dyson 360 Eye 扫地机器人的支持（[@CharlesBlonde] - [#8852]）（[dyson docs]）（[vacuum docs]）（[fan.dyson docs]）（[sensor.dyson docs]）（[vacuum.dyson docs]）（新平台）
+- 将 pyasn1 升级到 0.3.2，pyasn1-modules 升级到 0.0.11（[@fabaff] - [#8856]）（[notify.xmpp docs]）
+- 允许设置坐标（[@fabaff] - [#8858]）（[sensor.zamg docs]）（[weather.zamg docs]）
+- 为 Google Wifi 添加四舍五入（[@fronzbot] - [#8866]）（[sensor.google_wifi docs]）
+- 修复 zwave 触发器传感器的 off_delay（[@turbokongen] - [#8864]）（[zwave docs]）（[binary_sensor.zwave docs]）
+- Cast 组不再使用 pychromecast.Chromecast（[@foxel] - [#8786]）（[media_player.cast docs]）
+- 让获取本地 IP 在无互联网时也能工作（[@balloob] - [#8855]）
+- 不在构造函数中调用 update()（[@fabaff] - [#8859]）
+- 为吸尘器添加新服务 `clean_spot`（[@azogue] - [#8862]）（[vacuum docs]）（[vacuum.xiaomi docs]）
+- 遇到重复的 YAML 键时警告而不是抛出异常（[@balloob] - [#8834]）
+- 新增初始 Mailbox 面板和传感器（[@PhracturedBlue] - [#8233]）（[asterisk_mbox docs]）（新平台）
+- 新增 Leviton Decora Smart WiFi 设备平台（[@tlyakhov] - [#8529]）（[light.decora_wifi docs]）（新平台）
+- 整合配置面板（[@balloob] - [#8857]）（[automation docs]）（[zwave docs]）
+- 修复拼写错误并更新链接（[@Klikini] - [#8869]）
+- 实现 Roomba 风扇速度（[@pschmitt] - [#8863]）（[vacuum.roomba docs]）
+- 为 nuki 添加 lock'n'go 和 unlatch 服务并添加属性（[@pschmitt] - [#8687]）（[lock.nuki docs]）
+- RFLink：添加 send_command 服务（[@leppa] - [#8876]）（[rflink docs]）
+- 不在构造函数中调用 update()（[@fabaff] - [#8881]）（[binary_sensor.rest docs]）（[sensor.rest docs]）
+- 新增 RainMachine 开关平台（[@bachya] - [#8827]）（[switch.rainmachine docs]）（新平台）
+- 允许使用 colorlog 3.0.1（[@fabaff] - [#8885]）
+- 更改级别（[@fabaff] - [#8883]）（[sensor.statistics docs]）
+- 将 youtube_dl 升级到 2017.8.6（[@fabaff] - [#8880]）（[media_extractor docs]）
+- 修复部分网站的 media_extractor（[@AlexxIT] - [#8887]）（[media_extractor docs]）
+- 不在构造函数中调用 update()（[@fabaff] - [#8878]）
+- 不在构造函数中调用 update()（[@fabaff] - [#8892]）（[binary_sensor.command_line docs]）（[sensor.command_line docs]）（[switch.command_line docs]）
+- 将 Pi-hole 图表从堆叠柱状图改为折线图（[@bachya] - [#8896]）（[sensor.pi_hole docs]）
+- 为邮箱演示添加更长的文本字符串以测试字符串截断（[@PhracturedBlue] - [#8893]）（[mailbox.demo docs]）（[mailbox.demo.txt docs]）
+- 新增设置/获取 lutron caseta 窗帘位置的支持（[@kfcook] - [#8898]）（[cover.lutron_caseta docs]）
+- 修复 Neato D3 Connected 状态获取问题（[@karlkar] - [#8817]）（[sensor.neato docs]）（[switch.neato docs]）
+- 更新 simplisafe-python 版本（[@w1ll1am23] - [#8908]）（[alarm_control_panel.simplisafe docs]）
+- LIFX：提升多灯过渡的性能（[@amelchio] - [#8873]）（[light.lifx docs]）
+- 支持媒体位置和媒体时长（将在界面中显示进度条）（[@molobrakos] - [#8904]）（[media_player.squeezebox docs]）
+- 为华为路由器新增设备跟踪器（[@abmantis] - [#8488]）（[device_tracker.huawei_router docs]）（新平台）
+- 新增 Shodan 传感器（[@fabaff] - [#8902]）（[sensor.shodan docs]）（新平台）
+- 新增在 command_line 传感器中使用模板的可能性（[@mar-schmidt] - [#8505]）（[sensor.command_line docs]）
+- 遵循 PEP8 命名规范（[@fabaff] - [#8909]）（[updater docs]）
+- 移除不必要的 update 调用（[@MartinHjelmare] - [#8930]）（[switch.rachio docs]）
+- 修复 emulated hue 问题并对其进行测试（[@cribbstechnologies] - [#8928]）（[emulated_hue docs]）
+- 将 roombapy 更新到 1.3.1 以避免安装所有地图相关依赖（[@pschmitt] - [#8925]）（[vacuum.roomba docs]）
+- 更新 python-wink 版本以修复 Dome 水阀 bug。（[@w1ll1am23] - [#8923]）（[wink docs]）（[switch.wink docs]）
+- 修复气候组件中的 SET_TEMPERATURE_SCHEMA（[@MartinHjelmare] - [#8879]）（[climate docs]）
 
 [#7192]: https://github.com/home-assistant/home-assistant/pull/7192
 [#8233]: https://github.com/home-assistant/home-assistant/pull/8233

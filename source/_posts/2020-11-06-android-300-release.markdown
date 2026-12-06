@@ -8,123 +8,122 @@ author: Daniel Shokouhi
 categories: Release-Notes
 og_image: /images/blog/2020-11-06-android-300-release/Companion.png
 ---
+大家好，距离上次交流已经有一段时间了。我们带来了全新的 Home Assistant Companion for Android 版本，非常期待它能尽快到达大家手中，并将在接下来一两天内陆续在 Google Play 商店推出。
 
-Hey everyone it's been a little while since we last spoke. We have a brand new Home Assistant Companion for Android release that we are excited to get into your hands and will roll out over the next day or so in the Google Play store.
+在进入发布详情之前，我想提一下，本月是 Home Companion 应用在 Google Play 商店上架的[一周年纪念](https://youtu.be/tc17q1Zn0Xs?t=3487)！想想整个应用从最初的 alpha 状态发展到今天发布版本所提供的功能，已经走了多远。你能相信已经过去一年了吗？
 
-Before we get into the release details I'd like to mention that this month marks the [1 year anniversary](https://youtu.be/tc17q1Zn0Xs?t=3487) of the Home Assistant Companion app being offered in the Google Play Store! Just to think how far along the entire app has come from its initial alpha state to what is currently being offered in today's release. Can you believe it's already been a year?
+在 Hacktoberfest 期间，Android 方面一直相当忙碌！我们共收到了来自众多贡献者的 84 个 pull request，对此我们深表感谢，谢谢大家的努力！如果你错过了，我们其实在 2.4.0 版本之后不久又发布了一个版本，但由于当时没有配套的博客文章，我们将在本文中介绍自上次交流以来的新内容。下面列出的所有功能都已在 [Companion](https://companion.home-assistant.io/) 网站上有文档记录，请务必前往查看更多细节。在继续介绍新内容之前，先来看看本次发布的不向后兼容的变更。
 
-It has been pretty busy over on the Android side of things during Hacktoberfest! We have seen a total of 84 pull requests from a wide range of contributors that we are thankful for, so thank you for all of your efforts! In case you missed it we actually had a release shortly after version 2.4.0 but as we did not have an accompanying blog post, we'll cover whats new since we last spoke in this post. All of the features listed below are already documented on the [Companion](https://companion.home-assistant.io/) site, please be sure to check in there for greater details. Before we continue with what's new lets go over the backward-incompatible changes for this release.
+## 不向后兼容的变更
 
-## Backward-incompatible changes
+在[上一篇博客文章](https://www.home-assistant.io/blog/2020/09/12/android-240-release/)中我们提到，将会拆分一些传感器及其属性。从 3.0.0 开始，我们已完成这项任务，任何传感器都不再包含非静态属性。如果你缺少某些数据，请检查"应用配置"下的"管理传感器"界面，并启用你之前作为属性使用的传感器。
 
-In our [last blog post](https://www.home-assistant.io/blog/2020/09/12/android-240-release/) we mentioned that we were going to be breaking up some sensors and their attributes. As of 3.0.0 we have completed this task and no longer have non-static attributes as part of any sensor. If you are missing any data please check the Manage Sensors screen under App Configuration and enable the sensor you were previously using as an attribute.
+本次发布的另一个重大破坏性变更是，小组件经过了重构以与应用架构保持一致。遗憾的是，这意味着一些现有小组件可能会从你的主屏幕上消失，需要重新创建。对此我们深表歉意，并且无法找回丢失的现有小组件。如果你忘记了那里原本有什么数据，我们确实保存了这些信息，更多内容见[下文](#other-enhancements)。
 
-Another major breaking change in this release is that the widgets were refactored to align with the application architecture. Unfortunately this means that some existing widgets may disappear from your home screen and will need to be recreated. We apologize for this and are unable to bring back the existing widgets that were lost. If you forgot what data was there we do have that saved, more on that down [below](#other-enhancements).
+## 引导流程改进
 
-## Onboarding Improvements
-
-The first big change is that our onboarding screen has changed, we now ask the user to enter their preferred device name that gets attached to all entities that are created by the app. This was a source of frustration for some users as this meant that anytime they logged into the app they would then need to rename their entities to the name that they actually want. By default the device name is the device model but that is not meaningful to some users, especially if they have more than one device of the same model.
+第一个重大变化是我们的引导界面发生了变化，现在我们会要求用户输入其偏好的设备名称，该名称会附加到应用创建的所有实体上。这对一些用户来说曾是一个令人沮丧的问题，因为这意味着他们每次登录应用后，都需要将实体重命名为他们真正想要的名称。默认情况下，设备名称是设备型号，但这对于某些用户来说并不直观，尤其是当他们拥有多台相同型号的设备时。
 
 
 <p class='img'>
 <img src='/images/blog/2020-11-06-android-300-release/onboarding.png' alt='Screenshot of the new onboarding flow'></a>
-Screenshot of the new onboarding flow.
+新引导流程的截图。
 </p>
 
 
-## New Sensors
+## 新传感器
 
-We have several new sensors to welcome to the app, all of which are disabled by default. The first set of sensors were actually introduced in 2.5.0:
+我们迎来了几个新传感器，它们默认都是禁用的。第一批传感器实际上是在 2.5.0 中引入的：
 
-- [Traffic Stat sensors](https://companion.home-assistant.io/docs/core/sensors#traffic-stats-sensor) - Sensors whose state represent the amount of data sent and received by the device. Mobile data may not be accurate, it depends on the data that we get from the API.
+- [流量统计传感器](https://companion.home-assistant.io/docs/core/sensors#traffic-stats-sensor) - 其状态表示设备发送和接收的数据量的传感器。移动数据可能不准确，这取决于我们从 API 获取的数据。
 
-The following sensors are new in 3.0.0:
+以下传感器是 3.0.0 中的新功能：
 
-- [Keyguard sensors](https://companion.home-assistant.io/docs/core/sensors#keyguard-sensors) - Sensors that represent various states from the Keyguard API, such as if a device is currently locked or has a password setup. These sensors will update during the periodic 15 minute interval.
-- [Last Notification sensor](https://companion.home-assistant.io/docs/core/sensors#last-notification-sensor) - A very powerful sensor that requires a special permission you must grant to read all notifications posted on the device. All attributes of the notification are provided as attributes for the sensor. You can think of this sensor as a great way to integrate any app that posts a notification to your device allowing you to automate around it. Personally I have been using it to integrate a food delivery app, to detect when my order will be delivered and automate around it. This sensor will update as soon as a notification is posted.
-- [Last Update Trigger](https://companion.home-assistant.io/docs/core/sensors#last-update-trigger-sensor) - A sensor whose state will represent the reason for the last update that was sent to your Home Assistant instance. This sensor will update anytime an update is sent to your Home Assistant instance.
+- [Keyguard 传感器](https://companion.home-assistant.io/docs/core/sensors#keyguard-sensors) - 表示 Keyguard API 各种状态的传感器，例如设备当前是否已锁定或是否设置了密码。这些传感器会在每 15 分钟的周期性间隔内更新。
+- [最后通知传感器](https://companion.home-assistant.io/docs/core/sensors#last-notification-sensor) - 一个非常强大的传感器，需要你授予一项特殊权限才能读取设备上发布的所有通知。通知的所有属性都会作为该传感器的属性提供。你可以把这个传感器看作是集成任何向你的设备发送通知的应用的好方法，让你可以围绕它进行自动化。就我个人而言，我一直在用它集成一个外卖应用，以检测我的订单何时送达并围绕它进行自动化。该传感器会在通知发布后立即更新。
+- [最后更新触发器](https://companion.home-assistant.io/docs/core/sensors#last-update-trigger-sensor) - 其状态表示发送到你的 Home Assistant 实例的最后一次更新的原因的传感器。每当有更新发送到你的 Home Assistant 实例时，该传感器都会更新。
 
-## Sensor Settings
+## 传感器设置
 
-We didn't stop at just adding new sensors, we also made enhancements to the overall sensor experience. Starting from version 2.5.0 certain sensors have custom settings that can help with what updates actually get sent to your Home Assistant instance.
+我们不仅仅停留在添加新传感器上，还对整体传感器体验进行了增强。从 2.5.0 版本开始，某些传感器具有自定义设置，可以帮助控制哪些更新实际发送到你的 Home Assistant 实例。
 
 
 <p class='img'>
 <img src='/images/blog/2020-11-06-android-300-release/location_sensor_settings.png' alt='Screenshot of location settings'></a>
-Screenshot of location settings.
+位置设置的截图。
 </p>
 
-- Next Alarm - This sensor has a setting for an allow list. This means that if you have an app that reports really odd timestamps as an actual alarm, you can now ignore them by telling the app which packages to send reports from. By default the list is blank. Tasker users are recommended to make use of this setting.
-- Last Notification - This sensor also has an allow list to let the user create a list of apps from which they want notification data from. By default all notifications are sent to your Home Assistant instance. We highly recommend that you set up an allow list as soon as you can think of one to prevent a high amount of updates. You will be surprised by the amount of data that will show up in a short time period.
-- Last Reboot - A bug was discovered where sometimes the timing in the calculation of the device's last reboot could be off causing an unnecessary update. There is now a deadband setting to allow you to adjust the timing to ignore updates. By default this is set to 1 minute, you most likely won't need to change this.
-- Location Sensors - All 3 location sensors now have settings to allow you to adjust the minimum accuracy required to send a update to your Home Assistant instance. There is also a setting to adjust the minimum amount of time between updates. This should help a lot of users out who don't get the location results they expect. We recommend changing this setting after you evaluate all of the location fixes in 3.0.0 as location tracking may already be improved without needing to adjust these.
-- WiFi BSSID - This sensor has a setting that will allow the user to provide an alias for the currently connected BSSID. Not everyone can remember a MAC address let alone dozens of them. This setting is designed to help out those who use this sensor to make better sense of things without the need for secrets or templates. If you live in a household with multiple access points you may find it useful to set up an alias to help with things like room presence. By default this sensor reports the connected MAC address.
+- 下一闹钟 - 该传感器有一个允许列表设置。这意味着，如果你有一个应用会把非常奇怪的时间戳报告为实际闹钟，你现在可以通过告诉应用从哪些包发送报告来忽略它们。默认情况下该列表为空。建议 Tasker 用户使用此设置。
+- 最后通知 - 该传感器也有一个允许列表，让用户可以创建一个想要从中获取通知数据的应用列表。默认情况下，所有通知都会发送到你的 Home Assistant 实例。我们强烈建议你一旦想到要允许哪些应用就尽快设置允许列表，以防止大量更新。你会惊讶于短时间内会出现的数据量。
+- 最后重启 - 我们发现了一个 bug，有时设备最后重启时间的计算可能出现偏差，导致不必要的更新。现在有一个死区设置，允许你调整忽略更新的时间。默认设置为 1 分钟，你很可能不需要更改它。
+- 位置传感器 - 所有 3 个位置传感器现在都有设置，允许你调整向 Home Assistant 实例发送更新所需的最低精度。还有一个设置用于调整更新之间的最短时间间隔。这应该能帮助很多没有获得预期位置结果的用户。我们建议在你评估完 3.0.0 中所有位置修复之后再更改此设置，因为位置跟踪可能已经得到改进，无需调整这些设置。
+- WiFi BSSID - 该传感器有一个设置，允许用户为当前连接的 BSSID 提供别名。不是每个人都能记住 MAC 地址，更不用说几十个了。此设置旨在帮助使用该传感器的用户更好地理解这些内容，而无需使用密钥或模板。如果你家中有多台接入点，你可能会发现设置别名有助于实现房间存在检测等功能。默认情况下，该传感器报告已连接的 MAC 地址。
 
 
-## Android 11 Power Menu
+## Android 11 电源菜单
 
-We now integrate with Android 11's power menu device control feature. The following domains are [currently supported](https://companion.home-assistant.io/docs/integrations/android-power-menu):
+我们现在集成了 Android 11 的电源菜单设备控制功能。以下域[目前受支持](https://companion.home-assistant.io/docs/integrations/android-power-menu)：
 
--  `automation` On/Off
--  `climate` Temperature slider
--  `cover` Open/Close
--  `fan` On/Off, speed slider
--  `input_boolean` On/Off
--  `input_number` Number control slider
--  `light` On/Off, Brightness control slider
--  `lock` Lock/Unlock
--  `scene` Turn on scene
--  `script` Turn on script
--  `switch` On/Off
+-  `automation` 开/关
+-  `climate` 温度滑块
+-  `cover` 打开/关闭
+-  `fan` 开/关、速度滑块
+-  `input_boolean` 开/关
+-  `input_number` 数字控制滑块
+-  `light` 开/关、亮度控制滑块
+-  `lock` 锁定/解锁
+-  `scene` 开启场景
+-  `script` 开启脚本
+-  `switch` 开/关
 
 
 <p class='img'>
 <img src='/images/blog/2020-11-06-android-300-release/power_menu.png' alt='Screenshot of power menu'></a>
-Screenshot of power menu.
+电源菜单的截图。
 </p>
 
 
-## Notification Improvements
+## 通知改进
 
-There have been several improvements to notifications as well.
+通知方面也有多项改进。
 
-- An event gets sent upon a notification being [cleared](https://companion.home-assistant.io/docs/notifications/notification-cleared) along with all notification data.
-- Notifications can make use of the alarm stream to bypass a device's ringer mode setting. This can be useful if there is an important event such as an alarm being triggered. Make sure to check the updated Android examples on the [companion site](https://companion.home-assistant.io/docs/notifications/critical-notifications).
-- [Text-to-speech notifications](https://companion.home-assistant.io/docs/notifications/notifications-basic#text-to-speech-notifications), with the ability to use the alarm stream if desired. By default it will use the device's music stream. There is also an additional option to temporarily change the volume level to the maximum level while speaking, the level would then restored to what it was previously.
-- New device [commands](https://companion.home-assistant.io/docs/notifications/notification-commands) to control your phone: broadcasting an intent to another app, controlling Do Not Disturb and ringer mode.
-- Opening another app with an [actionable notification](https://companion.home-assistant.io/docs/notifications/actionable-notifications#building-automations-for-notification-actions), make sure to follow the Android examples.
+- 通知被[清除](https://companion.home-assistant.io/docs/notifications/notification-cleared)时会发送一个事件，并附带所有通知数据。
+- 通知可以使用闹钟音频流来绕过设备的铃声模式设置。如果发生重要事件（例如触发警报），这会很有用。请务必查看[伴侣网站](https://companion.home-assistant.io/docs/notifications/critical-notifications)上更新后的 Android 示例。
+- [文本转语音通知](https://companion.home-assistant.io/docs/notifications/notifications-basic#text-to-speech-notifications)，并可根据需要使用闹钟音频流。默认情况下，它将使用设备的音乐音频流。还有一个额外选项，可以在朗读时临时将音量调到最大，之后恢复到之前的音量。
+- 新的设备[命令](https://companion.home-assistant.io/docs/notifications/notification-commands)用于控制你的手机：向另一个应用广播 intent、控制免打扰和铃声模式。
+- 通过[可操作通知](https://companion.home-assistant.io/docs/notifications/actionable-notifications#building-automations-for-notification-actions)打开另一个应用，请务必遵循 Android 示例。
 
 
-## Other Enhancements
+## 其他增强
 
-We have also spent time making improvements to all other areas most notably inside App Configuration:
+我们还花时间改进了其他所有方面，最显著的是"应用配置"内部：
 
 <p class='img'>
 <img src='/images/blog/2020-11-06-android-300-release/settings.png' alt='Screenshot of settings'></a>
-Screenshot of settings.
+设置的截图。
 </p>
 
-- App language can now be overridden to match a user's profile, this will impact the name of entities that get added as well as the App Configuration appearance. By default your device will use your phones language however, we noticed some users actually prefer Home Assistant to always be in a different language on their device. With this feature you can now set the language to be one of any that are supported by the app. You can also help us translate the app on [Lokalise](https://lokalise.com/public/145814835dd655bc5ab0d0.36753359/).
-- History of recently received notifications, along with all data that was sent
-- Notification rate limit information to help you understand if you are about to go over the daily limit.
-- Editable widgets, with the ability to delete missing widgets as mentioned in the [backward-incompatible changes](#backward-incompatible-changes). This is really helpful if you ever created a widget and realized you needed to make one more adjustment.
-- Widgets now update when the screen turns on to provide faster updates
-- A new widget to control any [media player](https://companion.home-assistant.io/docs/integrations/android-widgets#media-player)
+- 应用语言现在可以被覆盖以匹配用户的偏好，这将影响添加的实体名称以及"应用配置"的外观。默认情况下，你的设备将使用手机的语言，但我们注意到一些用户实际上更希望 Home Assistant 在其设备上始终使用另一种语言。借助此功能，你现在可以将语言设置为应用支持的任何语言。你也可以在 [Lokalise](https://lokalise.com/public/145814835dd655bc5ab0d0.36753359/) 上帮助我们翻译应用。
+- 最近收到的通知的历史记录，以及发送的所有数据
+- 通知速率限制信息，帮助你了解是否即将超过每日限额。
+- 可编辑的小组件，并可以删除缺失的小组件，如[不向后兼容的变更](#backward-incompatible-changes)中所述。如果你曾创建了一个小组件，后来发现还需要再调整一下，这会非常有用。
+- 小组件现在会在屏幕点亮时更新，以提供更快的更新
+- 一个新的小组件，用于控制任何[媒体播放器](https://companion.home-assistant.io/docs/integrations/android-widgets#media-player)
 
 <p class='img'>
 <img src='/images/blog/2020-11-06-android-300-release/media_player_widget.png' alt='Screenshot of media player widget'></a>
-Screenshot of media player widget.
+媒体播放器小组件的截图。
 </p>
 
-- Enable/Disable all sensors
-- [Events](https://companion.home-assistant.io/docs/integrations/app-events) for entering or exiting a zone along with all location data
-- Link to the current release changelog on GitHub
-- File upload support for add-ons or person image upload
-- The ability to opt out of sending crash reports to help the team investigate crashes. If you decide to opt out please make sure to report issues on GitHub otherwise we may not know the issue exists.
-- Lots of location fixes for more accurate reporting
-- Lots of bug fixes and other miscellaneous enhancements
+- 启用/禁用所有传感器
+- 进入或退出地理位置区域的[事件](https://companion.home-assistant.io/docs/integrations/app-events)，并附带所有位置数据
+- 链接到 GitHub 上当前版本的更新日志
+- 支持为附加组件或个人头像上传文件
+- 可以选择不发送崩溃报告，以帮助团队调查崩溃问题。如果你决定选择不发送，请务必在 GitHub 上报告问题，否则我们可能不知道该问题的存在。
+- 大量位置修复，以实现更准确的报告
+- 大量 bug 修复和其他各种增强
 
 
-Big thank you to everyone involved. Hope you take the time to digest all the new features. Looking forward to all the new use cases and feature requests everyone has been having.
+非常感谢所有参与其中的人。希望大家能花时间消化所有新功能。期待大家提出的所有新用例和功能请求。
 
-The full changelog can be found on [GitHub](https://github.com/home-assistant/android/releases/tag/3.0.0).
+完整的更新日志可以在 [GitHub](https://github.com/home-assistant/android/releases/tag/3.0.0) 上找到。

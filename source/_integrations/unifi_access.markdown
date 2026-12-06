@@ -1,221 +1,221 @@
 ---
-description: Instructions on how to integrate UniFi Access with Home Assistant.
+description: 将 UniFi Access 与 Home Assistant 集成的说明。
 ha_release: 2026.4
 ha_domain: unifi_access
 ---
 
-The **UniFi Access** {% term integration %} allows you to control and monitor [Ubiquiti UniFi Access](https://ui.com/door-access) devices from Home Assistant.
+**UniFi Access** {% term integration %} 集成允许您从 Home Assistant 控制和监控 [Ubiquiti UniFi Access](https://ui.com/door-access) 设备。
 
-UniFi Access is a modern, IP-based door access control system by [Ubiquiti](https://ui.com). It supports a range of access readers, door locks, and hubs that can be managed through a local UniFi Access controller (such as a UniFi Dream Machine Pro or a dedicated UniFi Access application host).
+UniFi Access 是 [Ubiquiti](https://ui.com) 推出的一套现代化的基于 IP 的门禁控制系统。它支持多种门禁读卡器、门锁和集线器，可通过本地 UniFi Access 控制器（例如 UniFi Dream Machine Pro 或专用的 UniFi Access 应用主机）进行管理。
 
-With this integration, you can unlock doors, see whether doors are open or closed, receive doorbell notifications, and track access events directly from your Home Assistant dashboards and automations.
+通过此集成，您可以解锁门、查看门是开还是关、接收门铃通知，并直接在 Home Assistant 仪表盘和自动化中跟踪门禁事件。
 
-This integration communicates with the UniFi Access controller over the local network using its REST API and WebSocket interface, providing real-time door status updates without polling.
+此集成通过本地网络使用 REST API 和 WebSocket 接口与 UniFi Access 控制器通信，无需轮询即可提供实时的门状态更新。
 
-## Supported devices
+## 支持的设备
 
-This integration supports any door managed by a UniFi Access controller, including doors equipped with:
+此集成支持由 UniFi Access 控制器管理的任何门，包括配备以下设备的门：
 
-- UniFi Access Reader (UA Reader, UA Reader Pro, UA Reader Lite)
-- UniFi Access Lock (UA Lock)
-- UniFi Access Hub (UA Hub, UA Hub Ultra)
+- UniFi Access Reader（UA Reader、UA Reader Pro、UA Reader Lite）
+- UniFi Access Lock（UA Lock）
+- UniFi Access Hub（UA Hub、UA Hub Ultra）
 
-## Prerequisites
+## 前提条件
 
-Before setting up this integration, make sure you have the following:
+在设置此集成之前，请确保您具备以下条件：
 
-- A running UniFi Access controller (for example, on a UniFi Dream Machine Pro or Cloud Key Gen2 Plus with the Access application installed).
-- An API token generated in the UniFi Access controller's web interface:
-  1. Open your console's IP address in a browser and select **Access** at the top.
-  2. In the left menu, go to **Settings** > **General**, then under **API Token**, select **Create New**.
-  3. Give the token a descriptive name, for example _Home Assistant_, and copy it — you will need it during setup.
+- 一台正在运行的 UniFi Access 控制器（例如，安装在 UniFi Dream Machine Pro 或 Cloud Key Gen2 Plus 上并已安装 Access 应用）。
+- 在 UniFi Access 控制器的网页界面中生成的 API 令牌：
+  1. 在浏览器中打开您主机的 IP 地址，并在顶部选择 **Access**。
+  2. 在左侧菜单中，前往 **Settings** > **General**，然后在 **API Token** 下选择 **Create New**。
+  3. 为令牌取一个描述性名称，例如 _Home Assistant_，并复制它——您在设置过程中将需要它。
 
-  For full details, see Ubiquiti's [Getting Started with the Official UniFi API](https://help.ui.com/hc/en-us/articles/30076656117655-Getting-Started-with-the-Official-UniFi-API) and the [UniFi Access API reference (PDF)](https://assets.identity.ui.com/unifi-access/api_reference.pdf), section "1.1 Create API Token & Download API Documentation".
-- Your Home Assistant instance must be able to reach the UniFi Access controller on your local network.
+  有关完整详情，请参阅 Ubiquiti 的 [Getting Started with the Official UniFi API](https://help.ui.com/hc/en-us/articles/30076656117655-Getting-Started-with-the-Official-UniFi-API) 以及 [UniFi Access API 参考（PDF）](https://assets.identity.ui.com/unifi-access/api_reference.pdf)中的“1.1 Create API Token & Download API Documentation”章节。
+- 您的 Home Assistant 实例必须能够在本地网络中访问 UniFi Access 控制器。
 
 {% important %}
-Create the token in the **UniFi Access** controller's web interface, as shown above. Do not use the console's **Integrations** page (the UniFi OS Control Plane), where UniFi Protect API keys are created. A key made there belongs to the console, and UniFi Access rejects it with a message that the key is associated with UniFi Protect. On newer consoles, the two pages look similar, so it is easy to pick the wrong one.
+请按照上面的说明，在 **UniFi Access** 控制器的网页界面中创建令牌。不要使用主机的 **Integrations** 页面（UniFi OS Control Plane），那里创建的是 UniFi Protect API 密钥。在那里创建的密钥属于主机本身，UniFi Access 会拒绝该密钥，并提示该密钥与 UniFi Protect 关联。在较新的主机上，这两个页面看起来很相似，因此很容易选错。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of the UniFi Access controller."
+  description: "UniFi Access 控制器的主机名或 IP 地址。"
 API Token:
-  description: "The API token generated in the UniFi Access controller settings. See [Prerequisites](#prerequisites) for how to create one."
+  description: "在 UniFi Access 控制器设置中生成的 API 令牌。有关如何创建令牌，请参阅[前提条件](#prerequisites)。"
 Verify SSL:
-  description: "Whether to verify the SSL certificate of the controller. Disable this if you are using a self-signed certificate. Disabled by default."
+  description: "是否验证控制器的 SSL 证书。如果您使用的是自签名证书，请禁用此选项。默认禁用。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **UniFi Access** integration provides the following entities.
+**UniFi Access** 集成提供以下实体。
 
-#### Buttons
+#### 按钮
 
-Each door registered in your UniFi Access controller is represented as an **unlock button** entity in Home Assistant.
+在您的 UniFi Access 控制器中注册的每扇门都会在 Home Assistant 中表示为一个**解锁按钮**实体。
 
-- **Unlock**: Triggers the configured door lock relay to open the door for its configured duration.
+- **Unlock**：触发已配置的门锁继电器，在配置的时长内打开门。
 
-#### Events
+#### 事件
 
-Each door provides two **event** entities:
+每扇门提供两个**事件**实体：
 
-- **Doorbell**: Fires a `ring` event when someone presses the doorbell at the door.
+- **Doorbell**：当有人按下门上的门铃时，触发 `ring` 事件。
 
   {% note %}
-  Doorbell entities are created for all doors because the UniFi Access API does not expose per-door doorbell capability information. Not every hardware combination supports doorbell ring events, and there is currently no official list of supported combinations. If you do not receive ring events, your device may not support this feature.
+  门铃实体是为所有门创建的，因为 UniFi Access API 不提供每扇门的门铃功能信息。并非所有硬件组合都支持门铃响铃事件，目前也没有官方的支持组合列表。如果您没有收到响铃事件，则您的设备可能不支持此功能。
   {% endnote %}
 
-- **Access**: Fires an event when someone attempts to unlock a door:
-  - `access_granted`: The door was successfully unlocked (API result: `ACCESS`).
-  - `access_denied`: The access attempt was denied (API result: `BLOCKED` or any other non-`ACCESS` value).
+- **Access**：当有人尝试解锁门时触发事件：
+  - `access_granted`：门已成功解锁（API 结果：`ACCESS`）。
+  - `access_denied`：访问尝试被拒绝（API 结果：`BLOCKED` 或任何其他非 `ACCESS` 值）。
 
-  The event includes the following additional attributes when available:
-  - `actor`: The name of the person who attempted access.
-  - `authentication`: The authentication method used (for example, NFC, PIN code, Face).
-  - `result`: The raw result from the UniFi Access controller (for example, `ACCESS`, `BLOCKED`).
+  该事件在可用时包含以下附加属性：
+  - `actor`：尝试访问的人员姓名。
+  - `authentication`：使用的身份验证方式（例如 NFC、PIN 码、人脸）。
+  - `result`：来自 UniFi Access 控制器的原始结果（例如 `ACCESS`、`BLOCKED`）。
 
-#### Images
+#### 图像
 
 - **Door thumbnail**
-  - **Description**: Shows the most recent snapshot captured by the door's camera. The image is updated automatically whenever the UniFi Access controller sends a new thumbnail via WebSocket, for example after an access event.
+  - **描述**：显示门的摄像头捕获的最新快照。每当 UniFi Access 控制器通过 WebSocket 发送新缩略图时（例如在门禁事件之后），图像都会自动更新。
 
-#### Binary sensors
+#### 二进制传感器
 
-Each door registered in your UniFi Access controller is represented by a **binary sensor** entity that reports the door position.
+在您的 UniFi Access 控制器中注册的每扇门都由一个报告门位置的**二进制传感器**实体表示。
 
-- **Door**: Turns on when the door is open and off when the door is closed.
+- **Door**：门打开时开启，门关闭时关闭。
 
-#### Switches
+#### 开关
 
-The integration provides two switch entities for controlling the emergency modes of your UniFi Access controller.
+该集成提供两个开关实体，用于控制 UniFi Access 控制器的紧急模式。
 
 {% important %}
-These switches affect _all_ doors managed by the controller at once and have direct physical security and safety implications. Make sure to restrict access to these switches in your dashboards and avoid triggering them accidentally in automations.
+这些开关会同时影响控制器管理的_所有_门，并直接关系到物理安全与人身安全。请务必在您的仪表盘中限制对这些开关的访问，并避免在自动化中意外触发它们。
 {% endimportant %}
 
 - **Evacuation**
-  - **Description**: Activates or deactivates the evacuation mode on your UniFi Access controller. When turned on, all doors managed by the controller are unlocked to allow evacuation.
+  - **描述**：激活或停用 UniFi Access 控制器上的疏散模式。开启后，控制器管理的所有门都将解锁，以便疏散。
 - **Lockdown**
-  - **Description**: Activates or deactivates the lockdown mode on your UniFi Access controller. When turned on, the controller triggers a facility-wide lockdown, locking all doors to restrict access.
+  - **描述**：激活或停用 UniFi Access 控制器上的封锁模式。开启后，控制器会触发全设施封锁，锁定所有门以限制访问。
 
-#### Selects
+#### 选择器
 
-For controllers that support temporary lock rules, each door exposes the following select entity:
+对于支持临时锁定规则（temporary lock rules）的控制器，每扇门都提供以下选择器实体：
 
-- **Door Lock Rule**: Sets the active temporary lock rule for the door. Available options are `custom`, `keep_lock`, `keep_unlock`, `lock_early`, `lock_now`, `reset`, and `schedule`. Returns `unknown` when no temporary rule is active.
+- **Door Lock Rule**：设置该门当前生效的临时锁定规则。可用选项为 `custom`、`keep_lock`、`keep_unlock`、`lock_early`、`lock_now`、`reset` 和 `schedule`。当没有临时规则生效时返回 `unknown`。
 
-#### Sensors
+#### 传感器
 
-For controllers that support temporary lock rules, each door also exposes the following diagnostic sensor entity:
+对于支持临时锁定规则的控制器，每扇门还提供以下诊断传感器实体：
 
-- **Rule End Time**: Reports the date and time when the active temporary lock rule expires. Returns `unknown` when no temporary rule is active or when the rule has no expiry.
+- **Rule End Time**：报告当前生效的临时锁定规则的到期日期和时间。当没有临时规则生效或规则没有到期时间时返回 `unknown`。
 
 {% include integrations/actions.md %}
 
-## Data updates
+## 数据更新
 
-The integration uses a local push architecture via WebSocket. When a door's lock or position status changes, or when the emergency mode (evacuation or lockdown) is updated, the UniFi Access controller pushes updates to Home Assistant in real time. No {% term polling %} is performed.
+该集成使用基于 WebSocket 的本地推送架构。当门的锁定或位置状态发生变化，或紧急模式（疏散或封锁）被更新时，UniFi Access 控制器会实时向 Home Assistant 推送更新。不执行任何 {% term polling %} 轮询。
 
-## Examples
+## 示例
 
-### Send a notification when the doorbell rings
+### 门铃响铃时发送通知
 
-Get notified on your phone or trigger any action when someone rings a UniFi Access doorbell.
+当有人按响 UniFi Access 门铃时，在手机上收到通知或触发任何动作。
 
 {% blueprint_example blueprint="unifi_access/doorbell_notification.yaml" %}
 
-### React to door access events
+### 响应门禁事件
 
-Send a notification or trigger an action when someone unlocks a door or when an access attempt is denied.
+当有人解锁门或访问尝试被拒绝时，发送通知或触发动作。
 
 {% blueprint_example blueprint="unifi_access/door_access_notification.yaml" %}
 
-### Use a UniFi Access unlock button as a HomeKit lock
+### 将 UniFi Access 解锁按钮用作 HomeKit 门锁
 
-HomeKit natively supports door locks, which lets you unlock doors with Siri or from the Home app. Because a door strike only supports a momentary unlock pulse — there is no physical lock state to read back — the UniFi Access integration correctly models door openers as **button** entities. This is by design and cannot be changed within the integration itself. As a result, HomeKit Bridge cannot expose them as locks directly.
+HomeKit 原生支持门锁，让您可以通过 Siri 或家庭（Home）应用解锁门。由于电锁口（door strike）仅支持瞬时解锁脉冲——没有可读取的物理锁定状态——UniFi Access 集成将开门器正确地建模为**按钮**实体。这是有意为之的设计，无法在集成本身内更改。因此，HomeKit Bridge 无法直接将它们作为门锁公开。
 
-You can work around this by creating a **Template Lock** helper that wraps the unlock button. The lock always reports as _locked_ (because the door re-locks itself after the momentary pulse), and the unlock action calls the button. HomeKit handles this pattern gracefully.
+您可以通过创建一个包装解锁按钮的**模板锁（Template Lock）**辅助元素来解决此问题。该锁始终报告为_已锁定_（因为门在瞬时脉冲后会重新上锁），而解锁动作则调用该按钮。HomeKit 可以很好地处理这种模式。
 
-#### Step 1: Create a Template Lock helper
+#### 步骤 1：创建模板锁辅助元素
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
-2. Select **+ Create helper**.
-3. Select **Template**, then select **Template Lock**.
-4. Fill in the form:
-   - **Name**: for example, `Front door`.
-   - **Value template**: enter `true` (this makes the lock always report as _locked_, which is correct for a door that re-locks itself after each pulse).
-   - **Lock action**: leave empty (no-op).
-   - **Unlock action**: use the action picker to select `button.press`, then choose your UniFi Access unlock button entity, for example `button.front_door_unlock`.
-   - **Open action**: leave empty.
-5. Select **Submit**.
+1. 前往 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}。
+2. 选择 **+ Create helper**。
+3. 选择 **Template**，然后选择 **Template Lock**。
+4. 填写表单：
+   - **Name**：例如 `Front door`。
+   - **Value template**：输入 `true`（这使锁始终报告为_已锁定_，对于每次脉冲后都会重新上锁的门来说是正确的）。
+   - **Lock action**：留空（无操作）。
+   - **Unlock action**：使用动作选择器选择 `button.press`，然后选择您的 UniFi Access 解锁按钮实体，例如 `button.front_door_unlock`。
+   - **Open action**：留空。
+5. 选择 **Submit**。
 
-#### Step 2: Expose the lock to HomeKit Bridge
+#### 步骤 2：将锁公开给 HomeKit Bridge
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and open your **HomeKit Bridge** integration.
-2. Select **Configure** on your bridge instance.
-3. Verify that the newly created `lock.front_door` entity is not filtered out. If needed, add it explicitly under the entity filter.
-4. Restart Home Assistant so the new lock entity is picked up by HomeKit Bridge.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并打开您的 **HomeKit Bridge** 集成。
+2. 在您的桥接实例上选择 **Configure**。
+3. 确认新创建的 `lock.front_door` 实体没有被过滤掉。如有需要，请在实体过滤器下显式添加它。
+4. 重启 Home Assistant，以便 HomeKit Bridge 识别新的锁实体。
 
-After restarting, HomeKit Bridge automatically exposes the entity as a **Door Lock** accessory in the Home app.
+重启后，HomeKit Bridge 会自动将该实体作为**门锁（Door Lock）**配件在家庭应用中公开。
 
-#### How it works
+#### 工作原理
 
-- Saying _"Hey Siri, unlock the front door"_ sends an unlock command to Home Assistant, which calls `button.press` on the UniFi Access unlock button.
-- The door opens momentarily and then re-locks itself.
-- Because the value template always returns `true` (locked), HomeKit correctly shows the door as locked again after the pulse — no extra automation is needed.
+- 说_“Hey Siri, unlock the front door”_会向 Home Assistant 发送解锁命令，Home Assistant 会对 UniFi Access 解锁按钮调用 `button.press`。
+- 门会短暂打开，然后自动重新上锁。
+- 由于值模板始终返回 `true`（已锁定），HomeKit 会在脉冲后正确地再次将门显示为已锁定——无需额外的自动化。
 
-## Known limitations
+## 已知限制
 
-- **No per-door lock command**: The UniFi Access API only supports unlocking individual door entities. The controller-wide lockdown emergency mode is a separate feature and can lock all doors simultaneously.
-- **Single controller**: Each configuration entry connects to one UniFi Access controller. If you have multiple controllers, add a separate integration entry for each.
+- **无针对单扇门的锁定命令**：UniFi Access API 仅支持解锁单个门实体。控制器范围的封锁紧急模式是一项独立功能，可以同时锁定所有门。
+- **单一控制器**：每个配置条目连接一台 UniFi Access 控制器。如果您有多台控制器，请为每台控制器添加单独的集成条目。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot connect to the controller
+### 无法连接到控制器
 
-#### Symptom: "Could not connect" error during setup
+#### 症状：设置过程中出现“Could not connect”错误
 
-When trying to set up the integration, the form shows a connection error.
+在尝试设置集成时，表单显示连接错误。
 
-##### Description
+##### 描述
 
-This means your Home Assistant instance cannot reach the UniFi Access controller on the network.
+这意味着您的 Home Assistant 实例无法在网络中访问 UniFi Access 控制器。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Verify that the UniFi Access controller is reachable from your Home Assistant instance (check the host or IP address).
-2. Make sure no firewall is blocking the connection.
-3. Ensure the UniFi Access application is running on the controller.
+1. 确认您的 Home Assistant 实例可以访问 UniFi Access 控制器（检查主机名或 IP 地址）。
+2. 确保没有防火墙阻止该连接。
+3. 确保控制器上的 UniFi Access 应用正在运行。
 
-### Invalid authentication
+### 身份验证无效
 
-#### Symptom: "Invalid authentication" error during setup
+#### 症状：设置过程中出现“Invalid authentication”错误
 
-The integration reports invalid authentication when trying to connect.
+集成在尝试连接时报告身份验证无效。
 
-##### Description
+##### 描述
 
-The API token may have been revoked, expired, or entered incorrectly.
+API 令牌可能已被撤销、已过期或输入有误。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Verify that the API token has not been revoked or expired in the UniFi Access controller settings.
-2. Re-enter the token or generate a new one.
-3. If the integration was already set up, use the **Reconfigure** option in the integration settings.
+1. 确认 API 令牌在 UniFi Access 控制器设置中未被撤销或过期。
+2. 重新输入令牌或生成一个新令牌。
+3. 如果集成已经设置完成，请使用集成设置中的 **Reconfigure** 选项。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After removal, you may also want to revoke the API token in your UniFi Access controller settings.
+移除后，您可能还需要在 UniFi Access 控制器设置中撤销该 API 令牌。

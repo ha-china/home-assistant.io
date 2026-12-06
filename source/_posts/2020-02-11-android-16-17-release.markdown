@@ -10,14 +10,13 @@ comments: true
 categories: Release-Notes
 og_image: /images/blog/2020-02-android-16-17-release/garage.png
 ---
+在过去的一周里，我们为 Home Assistant Companion for Android 发布了一些非常棒的新功能和改进。我想借此机会介绍一下我们在 1.6 和 1.7 版本中引入的一些新内容。
 
-Over the last week, we've released some awesome new features and improvements to Home Assistant Companion for Android. I wanted to take a moment to highlight some of the recent things that we introduced in 1.6 and 1.7.
+## 可操作的通知
 
-## Actionable notifications
+现在您可以动态定义要附加到通知的操作按钮。当您点击其中一个按钮时，会向 Home Assistant 触发一个事件，以便您根据所选择的按钮采取相应的操作。
 
-Now you can define action buttons to attach to a notification dynamically. When you click one of those buttons, an event is fired back to Home Assistant so you can take action based on the button chosen.
-
-Here's an example to check with a user if they want to close the garage door after it has been left open for 30 minutes:
+下面是一个示例，在车库门打开 30 分钟后询问用户是否要关闭车库门：
 
 ```yaml
 automation:
@@ -50,40 +49,40 @@ automation:
         entity_id: cover.garage_door
 ```
 
-After adding these automations, whenever your garage door remains open for 30 minutes, your device will get a notification that looks like this:
+添加这些自动化之后，只要您的车库门保持打开 30 分钟，您的设备就会收到如下所示的通知：
 
-![A notification showing an open garage](/images/blog/2020-02-android-16-17-release/garage.png)
+![显示打开的车库门的通知](/images/blog/2020-02-android-16-17-release/garage.png)
 
-When you press that close garage button… your garage will close!
+当您按下"关闭车库"按钮时……您的车库门就会关闭！
 
-We are planning to expand notifications over the next few versions to continue to match the existing functionality available in the iOS app. That includes things like sending text back to Home Assistant and critical alerts.
+我们计划在接下来的几个版本中继续扩展通知功能，以逐步对齐 iOS 应用中已有的功能。这包括向 Home Assistant 回传文本以及紧急警报等功能。
 
-## Requesting location updates via notification
+## 通过通知请求位置更新
 
-You can now send a notification with just the message `request_location_update` and once it reaches your device, it will update its current location in Home Assistant. Be careful using this too much though, as it can drain your battery.
+您现在可以发送一条仅包含消息 `request_location_update` 的通知，一旦它到达您的设备，设备就会在 Home Assistant 中更新其当前位置。不过请谨慎使用此功能，因为它可能会消耗大量电量。
 
-## Sensors
+## 传感器
 
-New in version 1.7, we have added the first sensors to the app. For now, you will find the following new sensors:
+1.7 版本的新功能中，我们为应用添加了首批传感器。目前，您可以看到以下新传感器：
 
-- Battery percentage
-- Battery state
-- Current Wi-Fi network information
+- 电池电量百分比
+- 电池状态
+- 当前 Wi-Fi 网络信息
 
-We plan to keep expanding sensors in the near future to add things like cellular status and more.
+我们计划在不久的将来继续扩展传感器，添加诸如蜂窝网络状态等更多内容。
 
-## Docs
+## 文档
 
-Thanks to a few dedicated volunteers and a mad dash, [we have a newly refreshed docs website](https://companion.home-assistant.io/). It’s using the latest version of [Docusaurus](https://docusaurus.io/), which means it’s got a new coat of paint and even dark mode support. So much easier on the eyes!
+感谢几位热心的志愿者和一次冲刺，[我们的文档网站焕然一新](https://companion.home-assistant.io/)。它使用了最新版本的 [Docusaurus](https://docusaurus.io/)，这意味着它不仅换了新外观，还支持深色模式。看起来舒服多了！
 
-In addition to the tooling updates, we’ve also begun documenting Android and iOS differences. Keep an eye out for the Android and Apple logos to denote what works where.
+除了工具更新之外，我们还开始记录 Android 和 iOS 之间的差异。请留意 Android 和 Apple 的标志，以标明哪些功能在哪个平台上可用。
 
-Over time we plan to bring Android and iOS as close together, in terms of features and the ways they interact with Home Assistant, as much as possible. To allow using both platforms in the same way, so that users who are using both platforms, or switching platforms, can use them without any modifications.
+随着时间的推移，我们计划在功能以及与 Home Assistant 交互的方式方面，尽可能让 Android 和 iOS 保持一致。让两个平台能够以相同的方式使用，这样同时使用两个平台或在不同平台之间切换的用户无需任何修改即可使用。
 
-## Finale
+## 结语
 
-In addition to the highlights above, we’ve also killed an impressive amount of bugs. Thanks goes to [JBassett](https://github.com/JBassett), [KBerstene](https://github.com/KBerstene), [quthla](https://github.com/quthla) and [neopilou](https://github.com/neopilou) for their work on all of the above.
+除了上述亮点之外，我们还修复了数量可观的错误。感谢 [JBassett](https://github.com/JBassett)、[KBerstene](https://github.com/KBerstene)、[quthla](https://github.com/quthla) 和 [neopilou](https://github.com/neopilou) 为以上所有工作付出的努力。
 
-Enjoy the new release! Don't forget to leave a rating if you like the app, it will help other users find the app.
+享受新版本吧！如果您喜欢这个应用，别忘了给它评分，这将帮助其他用户发现这个应用。
 
 <a href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_gb/badges/static/images/badges/en_badge_web_generic.png" width="155" style='border: 0;box-shadow: none;'></a>

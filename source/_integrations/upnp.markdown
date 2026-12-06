@@ -1,42 +1,42 @@
 ---
-description: Internet Gateway Device (IGD) Protocol for Home Assistant.
+description: 适用于 Home Assistant 的 Internet Gateway Device (IGD) 协议。
 ha_release: 0.18
 ha_domain: upnp
 ---
 
-The **UPnP/IGD** {% term integration %} enables you to collect network statistics from your router such as bytes in/out and packets in/out, uptime, WAN IP address, and WAN connectivity status. This information is provided by the [UPnP](https://en.wikipedia.org/wiki/Universal_Plug_and_Play)/[Internet Gateway Device (IGD) Protocol](https://en.wikipedia.org/wiki/Internet_Gateway_Device_Protocol) if enabled on your router.
+**UPnP/IGD** {% term integration %} 集成让您可以从路由器收集网络统计数据，例如流入/流出的字节数和数据包数、运行时间、WAN IP 地址以及 WAN 连接状态。这些信息由 [UPnP](https://en.wikipedia.org/wiki/Universal_Plug_and_Play)/[Internet Gateway Device (IGD) Protocol](https://en.wikipedia.org/wiki/Internet_Gateway_Device_Protocol) 提供（前提是您的路由器已启用该功能）。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- **Binary Sensor** - If router is connected to the WAN.
-- **Sensor** - Allows you to get the network statistics from your router such as bytes in/out and packets in/out, uptime, status, and IP. Sensor for uptime will only be there if supported by the router.
+- **二进制传感器（Binary Sensor）** - 检测路由器是否连接到 WAN。
+- **传感器（Sensor）** - 允许您从路由器获取网络统计数据，例如流入/流出的字节数和数据包数、运行时间、状态和 IP。运行时间传感器只有在路由器支持时才会显示。
 
-UPnP or NAT-PMP needs to be enabled on your router for this {% term integration %} to work.
+要使此 {% term integration %} 正常工作，需要在路由器上启用 UPnP 或 NAT-PMP。
 
 {% include integrations/config_flow.md %}
 
-## Enforcing polling of data
+## 强制轮询数据
 
-Some UPnP/IGD devices have a broken UPnP implementation and will provide invalid data or no data at all. A configuration option is provided to fall back to polling of all data for the sensors. Please try this when you feel not all sensors which should be working are working.
+某些 UPnP/IGD 设备的 UPnP 实现有缺陷，会提供无效数据或根本不提供数据。我们提供了一个配置选项，可以回退为对所有传感器数据进行轮询。当您发现某些本应正常工作的传感器未正常工作时，请尝试此选项。
 
-## Troubleshooting
+## 故障排除
 
-### Traffic counters not handling rollover properly
+### 流量计数器未正确处理翻转
 
-Routers keep a running total of the data passing through them. This total is stored in a counter that has a maximum value. Once the total reaches that maximum, the counter resets to zero and starts counting again. This reset is called a _rollover_. The **Download speed**, **Upload speed**, **Packet download speed**, and **Packet upload speed** sensors correct for it so the speed stays accurate when a counter wraps.
+路由器会持续记录通过它们的数据总量。该总量存储在一个具有最大值的计数器中。一旦总量达到该最大值，计数器就会归零并重新开始计数。这种重置称为_翻转（rollover）_。**下载速度**、**上传速度**、**数据包下载速度**和**数据包上传速度**传感器会对此进行校正，以便在计数器翻转时速度仍保持准确。
 
-Some routers don't report these counters correctly, and the correction can misfire, causing a sudden, large spike. If you see these spikes, switch to the matching sensors that skip the correction and instead report `unavailable` when a rollover is detected:
+有些路由器不能正确报告这些计数器，校正可能会出错，导致突然出现较大的峰值。如果您看到这些峰值，请切换到跳过校正的对应传感器，它们在检测到翻转时会报告 `unavailable`：
 
-- **Download speed (no rollover handling)**
-- **Upload speed (no rollover handling)**
-- **Packet download speed (no rollover handling)**
-- **Packet upload speed (no rollover handling)**
+- **下载速度（无翻转处理）**
+- **上传速度（无翻转处理）**
+- **数据包下载速度（无翻转处理）**
+- **数据包上传速度（无翻转处理）**
 
-These sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Enable them from the integration's device page, and optionally disable the original speed sensors.
+这些传感器[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您可以在集成的设备页面中启用它们，并可选择禁用原始的速度传感器。
 
-### Debugging the integration
+### 调试集成
 
-If you have problems with this {% term integration %} you can add debug prints to the log.
+如果您在使用此 {% term integration %} 时遇到问题，可以在日志中添加调试输出。
 
 ```yaml
 logger:
@@ -47,4 +47,4 @@ logger:
     async_upnp_client.traffic: error
 ```
 
-When creating an issue, please include the (relevant) logging with the issue. Any sensitive information such as IPs can be obfuscated.
+在创建 issue 时，请附上（相关的）日志。任何敏感信息（如 IP 地址）都可以进行模糊处理。

@@ -1,15 +1,13 @@
 {% comment %}
-  The "What the Heck?!" wordmark. source/javascripts/wth/logo.js reads the
-  words below and draws them in 3D with three.js, so edit the text here. This
-  CSS version shows until the 3D one is ready, and stays when WebGL is not
-  available.
+  "What the Heck?!"字标。source/javascripts/wth/logo.js 会读取
+  下方的文字，并使用 three.js 将其绘制成 3D 效果，因此请在此处编辑文字。此
+  CSS 版本会一直显示到 3D 版本就绪为止，并在 WebGL 不可用时保留。
 
-  It is three units -- WHAT, THE and HECK?! -- each rotated in 3D on its own,
-  with the date in small type underneath. The 3D version moves the date on
-  its own. logo-font.json only has capitals, digits and a little
-  punctuation, so keep the words in capitals.
-  Layers per unit, inside out: white core, blue stroke, black 3D extrude,
-  mint sticker outline.
+  它由三个单元组成——WHAT、THE 和 HECK?!——每个单元各自独立进行 3D 旋转，
+  日期以小号字体显示在下方。3D 版本会单独移动日期。logo-font.json 只包含
+  大写字母、数字和少量标点符号，因此请将这些单词保持为大写。
+  每个单元的图层由内至外依次为：白色核心、蓝色描边、黑色 3D 挤出、
+  薄荷绿贴纸轮廓。
 {% endcomment %}
 <span class="wth-mark" data-wth-logo aria-hidden="true">
   <span class="wth-mark__line">

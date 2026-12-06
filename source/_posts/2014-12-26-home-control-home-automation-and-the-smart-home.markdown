@@ -1,6 +1,6 @@
 ---
-title: "Home Control, Automation &amp; the Smart Home"
-description: "Overview of how the internet of things relates to home control, home automation and the smart home."
+title: "家居控制、自动化与智能家居"
+description: "概述物联网与家居控制、家居自动化和智能家居之间的关系。"
 date: 2014-12-26 10:23:13 -0800
 date_formatted: December 26, 2014
 author: Paulus Schoutsen
@@ -8,61 +8,61 @@ author_twitter: balloob
 categories: Internet-of-Things
 ---
 
-The internet has been buzzing over the last year about home automation. A lot of different terms fly around like the internet of things, home automation and the smart home.
-This article will try to explain how they all relate.
+过去一年里，互联网上关于家居自动化的讨论非常热烈。各种术语层出不穷，比如物联网、家居自动化和智能家居。
+本文将尝试解释它们之间的关系。
 
-The first thing to introduce is the **Internet of Things** (IoT). This refers to a new generation of devices that cannot only be controlled by humans via buttons or remotes but also provide an interface to communicate with other devices and applications. For example, an IoT-capable coffee machine could receive commands to create different types of coffee and be able to broadcast the amount of water left in its reservoir.
+首先要介绍的是**物联网**（Internet of Things，IoT）。它指的是新一代设备，这些设备不仅可以由人类通过按钮或遥控器控制，还能提供与其他设备和应用程序通信的接口。例如，一台支持物联网的咖啡机可以接收制作不同种类咖啡的指令，并能够播报其水箱中剩余的水量。
 
-There is no widely adopted open standard for smart device communication. This prevents a lot of devices to communicate with one another. And even if they could, most devices are not designed to manage other devices. To solve this we need a device to be able to communicate with and manage all these connected devices. This device is called a **hub**. 
+目前还没有一个被广泛采用的智能设备通信开放标准。这导致许多设备无法相互通信。即使它们可以通信，大多数设备也并非为管理其他设备而设计。为了解决这个问题，我们需要一个能够与所有这些联网设备通信并对其进行管理的设备。这个设备被称为**集线器**（hub）。
 
-As a bare minimum a hub has to keep track of the state of each device and should be able to control them if possible. For example, it has to know which lights are on or off and offer a way to control the lights. For a sensor it only has to know the value. A hub with these capabilities offers **home control**.
+作为最低要求，集线器必须跟踪每个设备的状态，并应尽可能控制它们。例如，它必须知道哪些灯是开着的或关着的，并提供控制这些灯的方式。对于传感器，它只需知道其数值即可。具备这些功能的集线器可以提供**家居控制**。
 
 <p class='img'>
   <a href='/images/screenshots/nexus_7_dashboard.png'>
     <img alt='Hub dashboard example'
          src='/images/screenshots/nexus_7_dashboard.png' />
   </a>
-  Example of a hub's dashboard. Showing the state of 2 persons, 4 lights and the sun.
+  集线器仪表盘示例。显示 2 个人、4 盏灯以及太阳的状态。
 </p>
 <!--more-->
-A step up from home control is to have the user setup triggers to send commands based on information in the home control layer. For example, to turn on the lights when a person arrives home. A hub with these capabilities is capable of **home automation**.
+比家居控制更进一步的是，让用户设置触发器，根据家居控制层中的信息发送命令。例如，当有人到家时打开灯。具备这些功能的集线器就能实现**家居自动化**。
 
-Most hubs on the market today offer this in various degrees of functionality and usability. Some IoT-capable devices offer this too, but only control themselves and are usually limited to location and time-based events.
+目前市场上的大多数集线器都在不同程度上提供了这类功能，但可用性各异。一些支持物联网的设备也提供此功能，但只能控制自身，且通常仅限于基于位置和时间的事件。
 
-The last category, and this is still very much in the future, is the **smart home**. A self-learning and adopting system that will decide which events should impact other devices.
+最后一个类别，目前仍相当遥远，那就是**智能家居**。它是一个自学习、自适应的系统，能够决定哪些事件应该影响其他设备。
 
-An example of a smart home in action is that it observes that when person A comes home, the lights in the living room and the kitchen switch on. While if person B comes home, the lights in the living room and the study room are switched on. The next time person A or B comes home, the smart home will turn on its preferred lights without any configuration being set by the user.
+智能家居实际运行的一个例子是：它观察到当 A 回家时，客厅和厨房的灯会打开；而当 B 回家时，客厅和书房的灯会打开。下次 A 或 B 回家时，智能家居无需用户进行任何配置，就会自动打开其偏好的灯。
 
-A glimpse today at how the future can look is the [Nest thermostat](https://nest.com/). A thermostat smart enough to learn your schedule and adjust its own temperature accordingly.
+如今对未来景象的一个预览是 [Nest 恒温器](https://nest.com/)。这款恒温器足够智能，能够学习你的作息安排，并相应地自行调节温度。
 
-All this results in the following overview of Home Automation.
+以上所有内容构成了以下家居自动化概览。
 
 <p class='img'>
   <a href='/images/architecture/home_automation_landscape.png'>
     <img alt='Home Automation landscape'
          src='/images/architecture/home_automation_landscape.png' />
   </a>
-  Overview of the home automation landscape.
+  家居自动化领域概览。
 </p>
 
-### Challenges
+### 挑战
 
-You are probably wondering, this all seems relatively simple, why don't I have my very own smart home yet? There are a couple of challenges today that keep us from stepping into the future.
+你可能会想，这一切看起来相当简单，为什么我还没有拥有自己的智能家居呢？如今有几个挑战阻碍我们迈向未来。
 
-#### More Internet of Things-capable devices
+#### 更多支持物联网的设备
 
-The majority of the IoT products out there are either lights, switches or presence detection. That's not enough for your home to be very smart about. We need televisions, fridges, ovens and more to join the party to increase the number of devices that we can control.
+目前市面上的物联网产品大多是灯、开关或人体存在检测。这还不足以让你的家变得非常智能。我们需要电视、冰箱、烤箱等更多设备加入进来，以增加我们可以控制的设备数量。
 
-#### More data
+#### 更多数据
 
-Most first generation IoT devices are only exposing information that is needed for controlling it. We need to be able to track all interactions with each device for our smart home to learn how interaction with devices influence other things. For example, we need to be able to track how many cups of coffee were made or how often the fridge was open. This will increase the information flow and open up a whole bunch of new possibilities. For example, the smart home can order new coffee when you're running low.
+大多数第一代物联网设备只暴露控制它所需的信息。我们需要能够跟踪与每个设备的所有交互，让智能家居学习设备交互如何影响其他事物。例如，我们需要能够跟踪制作了多少杯咖啡，或者冰箱被打开的频率。这将增加信息流，并开启一大堆全新的可能性。例如，当咖啡快用完时，智能家居可以自动订购新咖啡。
 
-#### Easy to use, open software that we can trust
+#### 易于使用、值得信赖的开放软件
 
-To increase adoption we will need people to trust their smart home system. It will be very tough to convince people to upgrade all their devices and upload all interactions with each of them to the cloud. This data could reveal their whole life including all bad habits. That's why such a system should be simple and open-source so people can validate that their data generated at home stays home.
+为了提高普及率，我们需要人们信任他们的智能家居系统。要说服人们升级所有设备，并将与每个设备的所有交互数据上传到云端，将非常困难。这些数据可能暴露他们的整个生活，包括所有坏习惯。因此，这样的系统应该简单且开源，让人们能够验证在家中产生的数据留在家里。
 
-Another important booster for adoption is that the software should be easy to set up and use by the average user. A lot of people are not burning their hands yet on Home Automation because they are scared of configuring it.
+另一个推动普及的重要因素是，软件应该易于普通用户设置和使用。许多人还没有涉足家居自动化，就是因为他们害怕配置它。
 
-Home Assistant is trying to be this software. It is not there yet but trying hard. Device discovery and a user interface for configuring home automation are problems we hope to tackle in 2015 while not sacrificing any modularity or usability.
+Home Assistant 正在努力成为这样的软件。它还没有完全达到目标，但正在努力。设备发现和用于配置家居自动化的用户界面是我们希望在 2015 年解决的问题，同时不牺牲任何模块化或易用性。
 
-Happy new year!
+新年快乐！

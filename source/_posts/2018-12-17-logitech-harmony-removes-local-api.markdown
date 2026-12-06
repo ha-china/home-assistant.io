@@ -7,97 +7,96 @@ author: Paulus Schoutsen
 author_twitter: balloob
 categories: Public-Service-Announcement
 ---
+**更新 6（12 月 21 日）：** 好消息！Logitech 已[在论坛帖子中宣布](https://community.logitech.com/s/question/0D55A00008D4bZ4SAJ/harmony-hub-firmware-update-fixes-vulnerabilities)，推出了 XMPP Beta Program，可以安装一个开发者固件版本，将 XMPP API 恢复为原来的样子，包括其中的安全漏洞。请注意，安装此版本将使您的保修失效。
 
-**Update 6 (21 dec):** Great news! Logitech has [announced in a forum post](https://community.logitech.com/s/question/0D55A00008D4bZ4SAJ/harmony-hub-firmware-update-fixes-vulnerabilities) that it has introduced an XMPP Beta Program that makes it possible to install a developer firmware version which reinstates the XMPP API as it was, including the security vulnerabilties. Note that installing this version voids your warranty.
-
-Logitech is also working on a new version of the hub firmware that fixes the vulnerabilities. This is great and this restores our trust in Logitech. Thanks Logitech for turning around and working with your users.
+Logitech 还在开发修复这些漏洞的新版集线器固件。这很棒，也恢复了我们对 Logitech 的信任。感谢 Logitech 转变态度并与用户合作。
 
 <p class='img'>
   <img src='/images/blog/2018-12-logitech-harmony-removes-local-api/firmware.png' alt='Screenshot of the developer-only firmware reinstating the local XMPP API. Also includes a disclaimer that it voids your warranty.'>
-  The developer-only firmware that reinstates the local XMPP API. Voids warranty if installed.
+  恢复本地 XMPP API 的仅限开发者使用的固件。安装后将使保修失效。
 </p>
 
-Tenable, the cyber security firm that discovered the security vulnerabilities, has released [a Research Advisory](https://www.tenable.com/security/research/tra-2018-47) detailing the issues and the disclosure timeline.
+发现这些安全漏洞的网络安全公司 Tenable 已发布[一份研究公告](https://www.tenable.com/security/research/tra-2018-47)，详细说明了这些问题以及披露时间线。
 
-**Update 7 (21 dec):** Even better news! Someone from Harmony posted [in our forums](https://community.home-assistant.io/t/logitechs-stance-on-local-apis/85842/18?u=balloob) and stated that they are now committed to maintaining their local XMPP API.
+**更新 7（12 月 21 日）：** 更好的消息！Harmony 的一位成员[在我们的论坛上发帖](https://community.home-assistant.io/t/logitechs-stance-on-local-apis/85842/18?u=balloob)表示，他们现在致力于继续维护其本地 XMPP API。
 
-We will verify with Logitech if this post is official, and if so, we will revert the Home Assistant implementation back to using the XMPP API. Until then, we don't expect the websocket API that we are using since 0.84.3 to go away or change until we migrate back, so if your Harmony setup works today, don't change anything. (Verified, it's from an account connected to a logitech.com email address)
+我们将与 Logitech 核实此帖子是否为官方声明，如果是，我们将把 Home Assistant 的实现恢复为使用 XMPP API。在此之前，我们不期望自 0.84.3 以来我们一直在使用的 websocket API 在我们迁移回去之前消失或发生变化，因此如果您的 Harmony 设置目前正常工作，请不要做任何更改。（已核实，该账号关联 logitech.com 电子邮件地址）
 
 <p class='img'>
   <a href='https://community.home-assistant.io/t/logitechs-stance-on-local-apis/85842/18?u=balloob'><img src='/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post-5.png' alt='Screenshot of someone from Harmony stating that they are going to keep the local XMPP API around.'></a>
-  Forum post by Harmony employee on the Home Assistant forums.
+  Harmony 员工在 Home Assistant 论坛上的帖子。
 </p>
 
-_Original Post:_
+_原帖：_
 
 <!--more-->
 
-Logitech has disabled the local API of the Harmony Hub with their latest software update (v4.15.206). For privacy and speed it is important that home automation devices communicate locally, without data leaving the network. With the latest update to the Logitech Harmony Hub, this is no longer possible.
+Logitech 在其最新软件更新（v4.15.206）中禁用了 Harmony Hub 的本地 API。出于隐私和速度的考虑，家庭自动化设备在本地进行通信、数据不离开网络非常重要。随着 Logitech Harmony Hub 的最新更新，这已不再可能。
 
-We hope that this was an oversight on their end and that it will be reverted shortly. We have reached out to Logitech for a clarification and will update this post when available. Until this is resolved, we no longer recommend buying or using Logitech products.
+我们希望这是他们方面的疏忽，并会很快恢复。我们已联系 Logitech 寻求澄清，并将在获得信息后更新此帖子。在问题解决之前，我们不再推荐购买或使用 Logitech 产品。
 
-**Update 1 (17 dec):** still no response on our inquiries but Twitter user [@FlorianNoack](https://twitter.com/FlorianNoack/status/1074744105002037248?s=09) found an answer from Logitech on [a thread on their forums](https://community.logitech.com/s/question/0D55A00008D1oIoSAJ/firmware-update-blocked-api-access) (visible after clicking a few times on "More answers"):
+**更新 1（12 月 17 日）：** 我们的询问仍未得到回应，但 Twitter 用户 [@FlorianNoack](https://twitter.com/FlorianNoack/status/1074744105002037248?s=09) 在[他们论坛的一个帖子](https://community.logitech.com/s/question/0D55A00008D1oIoSAJ/firmware-update-blocked-api-access)中（点击几次"More answers"后可见）发现了 Logitech 的回复：
 
 <p class='img'>
   <a href='https://community.logitech.com/s/question/0D55A00008D1oIoSAJ/firmware-update-blocked-api-access'><img src='/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post.png' alt='Screenshot of a forum post by a Logitech employee saying that the Harmony team is aware of the feedback and it will provide an update shortly.'></a>
-  Forum post by member of the Harmony Team.
+  Harmony 团队成员的论坛帖子。
 </p>
 
-**Update 2 (18 dec):** the same employee now [created a new post on their forums](https://community.logitech.com/s/question/0D55A00008D2zYDSAZ/harmony-hub-fw-415206) (we assume for more visibility). Message is still that more details will follow soon.
+**更新 2（12 月 18 日）：** 同一位员工现在[在他们的论坛上创建了一个新帖子](https://community.logitech.com/s/question/0D55A00008D2zYDSAZ/harmony-hub-fw-415206)（我们推测是为了获得更多关注）。消息仍然是更多细节将很快公布。
 
 <p class='img'>
   <a href='https://community.logitech.com/s/question/0D55A00008D2zYDSAZ/harmony-hub-fw-415206'><img src='/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post-2.png' alt='Screenshot of a forum post by a Logitech employee saying that a few customers are experiencing issues with certain configurations and that they follow up soon with more details.'></a>
-  Thread by member of the Harmony Team.
+  Harmony 团队成员的帖子。
 </p>
 
-**Update 3 (18 dec):** Twitter user [@ChadBeattie](https://twitter.com/ChadBeattie/status/1074770135121125376) has discovered that there seems to be a second undocumented local API that is being used by the Logitech Harmony iOS app. Home Assistant developer [@ehendrix23] is looking into updating the PyHarmony library to use this. Join #devs_backend on [our chat](/join-chat/) if you want to help with development. We can't guarantee that it will work, but if we can get it to work, we will do a hot fix release.
+**更新 3（12 月 18 日）：** Twitter 用户 [@ChadBeattie](https://twitter.com/ChadBeattie/status/1074770135121125376) 发现似乎存在第二个未公开的本地 API，Logitech Harmony iOS 应用正在使用它。Home Assistant 开发者 [@ehendrix23] 正在研究更新 PyHarmony 库以使用它。如果您想参与开发，请加入[我们的聊天](/join-chat/)中的 #devs_backend。我们无法保证它一定能工作，但如果我们能让它工作，我们将发布热修复版本。
 
 [@ehendrix23]: https://github.com/ehendrix23
 
-**Update 4 (18 dec):** No word from Logitech yet on the future of the XMPP-based local API. Home Assistant developer [@ehendrix23], with the help of [@chadcb] and other amazing people in the comments to this post, did manage to figure out how the local websocket API works for the Logitech Harmony, which is also used by the Logitech Harmony iOS app. There is now an open [pull request for Home Assistant](https://github.com/home-assistant/home-assistant/pull/19440) to update the Harmony integration to use it. This PR is currently being tested, and if all works well, will be released as a hot fix on the 19th.
+**更新 4（12 月 18 日）：** Logitech 尚未就基于 XMPP 的本地 API 的未来发表任何消息。Home Assistant 开发者 [@ehendrix23] 在 [@chadcb] 以及此帖子评论中其他出色人士的帮助下，成功弄清了 Logitech Harmony 的本地 websocket API 的工作原理，Logitech Harmony iOS 应用也使用该 API。目前已有一个开放的 [Home Assistant 拉取请求](https://github.com/home-assistant/home-assistant/pull/19440)，用于更新 Harmony 集成以使用它。此 PR 目前正在测试中，如果一切顺利，将于 19 日作为热修复发布。
 
 <p class='img'>
   <a href='https://github.com/home-assistant/home-assistant/pull/19440'><img src='/images/blog/2018-12-logitech-harmony-removes-local-api/pull-request.png' alt='Screenshot of GitHub.com showing a pull request to Home Assistant to update their Logitech Harmony integration to use the local websocket API.'></a>
-  Pull Request by [@ehendrix23] to use the local websockets-based API.
+  [@ehendrix23] 提出的使用基于本地 websockets 的 API 的拉取请求。
 </p>
 
 [@chadcb]: https://github.com/chadcb
 
-**Update 5 (19 dec):** Logitech has posted an official response on [their forums](https://community.logitech.com/s/question/0D55A00008D4bZ4SAJ/harmony-hub-firmware-update-fixes-vulnerabilities). They claim that they removed the local XMPP API after a report from a third-party cyber security firm. We have been unable to verify if this is true. The XMPP API has been around since [at least 2013](https://github.com/jterrace/pyharmony) and has been widely adopted within smart homes worldwide. In their forum post they write that they are aware it was being used, yet they did not consider giving any form of heads up, proofing to be an unreliable part of our smart homes.
+**更新 5（12 月 19 日）：** Logitech 已在[他们的论坛](https://community.logitech.com/s/question/0D55A00008D4bZ4SAJ/harmony-hub-firmware-update-fixes-vulnerabilities)上发布了官方回应。他们声称，在收到一家第三方网络安全公司的报告后，他们移除了本地 XMPP API。我们无法核实这是否属实。XMPP API 自[至少 2013 年](https://github.com/jterrace/pyharmony)起就已存在，并已在全世界的智能家居中得到广泛采用。他们在论坛帖子中写道，他们知道该 API 正在被使用，却没有考虑提供任何形式的事先通知，这证明他们是智能家居中不可靠的一环。
 
 <blockquote class="twitter-tweet" data-conversation="none" data-lang="en"><p lang="en" dir="ltr">We have no plans to reenable access to private APIs</p>&mdash; Todd Walker (@ToddW_Logitech) <a href="https://twitter.com/ToddW_Logitech/status/1075225822850560000?ref_src=twsrc%5Etfw">December 19, 2018</a>
 </blockquote>
 
-We will be releasing a hot fix today to migrate our integration to another local API that is being used by their iOS app. Expect it to suffer the same faith at a future point.
+我们今天将发布一个热修复，将我们的集成迁移到他们的 iOS 应用所使用的另一个本地 API。预计它在未来的某个时候也会遭遇同样的命运。
 
 <p class='img'>
   <a href='https://community.logitech.com/s/question/0D55A00008D4bZ4SAJ/harmony-hub-firmware-update-fixes-vulnerabilities'><img src='/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post-3.png' alt='Screenshot of a forum post by a Logitech employee saying that the local API was removed after a report from a third-party cyber security firm.'></a>
-  Thread by member of the Harmony Team.
+  Harmony 团队成员的帖子。
 </p>
 
-**Update 6 (19 dec):** Home Assistant 0.84.4 has been released with a fix. The Logitech Harmony integration works again (for now?). We switched to their local websocket API.
+**更新 6（12 月 19 日）：** Home Assistant 0.84.4 已发布，包含修复。Logitech Harmony 集成重新可以工作（暂时？）。我们已切换到他们的本地 websocket API。
 
-### Reverting the software update
+### 恢复软件更新
 
 {% note %}
-If you're using Home Assistant, consider upgrading to 0.84.4 instead of downgrading your hub.
+如果您正在使用 Home Assistant，请考虑升级到 0.84.4，而不是降级您的集线器。
 {% endnote %}
 
-If you have already updated your Harmony Hub to v4.15.206, you have probably noticed that Home Assistant and other products communicating with the local API have stopped working. Don’t worry, it’s (still?) possible to downgrade to a previous version using the following steps (source: [Reddit 1](https://www.reddit.com/r/homeassistant/comments/a6u6ep/psa_harmony_hub_firmware_v415206_breaksremoves/), [Reddit 2](https://www.reddit.com/r/homeassistant/comments/a6u6ep/psa_harmony_hub_firmware_v415206_breaksremoves/eby89t8/)):
+如果您已将 Harmony Hub 更新到 v4.15.206，您可能已经注意到 Home Assistant 以及其他与本地 API 通信的产品已停止工作。别担心，（仍然？）可以使用以下步骤降级到之前的版本（来源：[Reddit 1](https://www.reddit.com/r/homeassistant/comments/a6u6ep/psa_harmony_hub_firmware_v415206_breaksremoves/)、[Reddit 2](https://www.reddit.com/r/homeassistant/comments/a6u6ep/psa_harmony_hub_firmware_v415206_breaksremoves/eby89t8/)）：
 
-1. Download the [MyHarmony Computer Application](https://support.myharmony.com/en-us/download).
-2. Launch the MyHarmony app.
-3. Before clicking anywhere inside the window:
-   - Windows users: Press Alt+F9.
-   - Mac users: Press Fn+Option+F9 or Option+F9 (depending on Mac model, either one will work).
-4. Scroll the window to find your Harmony model.
-5. Select "Factory Reset" for the appropriate model. This does not do anything immediately.
-6. Steps 1-4 will be displayed for completing a Factory Reset. We are only doing Step 1. "Restore" here means "Rollback".
-7. Connect your Harmony hub to the PC via micro-USB.
-Within a few minutes, it will be detected by MyHarmony and display Remote Model, Firmware Version, and Hardware revision. The Restore 1. button will be enabled.
-1. Click "Restore" and wait. (Now is the first time that it actually describes that it's a rollback!)
-2. When it completes, you should be on Firmware Version 4.15.193. Disconnect the hub from the PC and return it to its original location.
-And the final, important step: eliminate the ability for the Harmony hub to access these domains, or the internet altogether. I used 1. DD-WRT's Access Restrictions feature to disable all internet access, because my specific implementation is entirely intranet-based. YMMV.
+1. 下载 [MyHarmony Computer Application](https://support.myharmony.com/en-us/download)。
+2. 启动 MyHarmony 应用。
+3. 在窗口内点击任何位置之前：
+   - Windows 用户：按 Alt+F9。
+   - Mac 用户：按 Fn+Option+F9 或 Option+F9（取决于 Mac 型号，两者均可）。
+4. 滚动窗口以找到您的 Harmony 型号。
+5. 为相应的型号选择"Factory Reset"。这不会立即执行任何操作。
+6. 将显示完成恢复出厂设置的步骤 1-4。我们只执行步骤 1。这里的"Restore"意为"Rollback"（回滚）。
+7. 通过 micro-USB 将您的 Harmony hub 连接到 PC。
+几分钟后，MyHarmony 将检测到它，并显示遥控器型号、固件版本和硬件版本。Restore 1. 按钮将被启用。
+1. 点击"Restore"并等待。（这是第一次它实际说明这是回滚操作！）
+2. 完成后，您的固件版本应为 4.15.193。将 hub 从 PC 断开连接，并将其放回原处。
+最后也是最重要的一步：阻止 Harmony hub 访问这些域名，或完全阻止其访问互联网。我使用了 1. DD-WRT 的 Access Restrictions 功能来禁用所有互联网访问，因为我的具体实现完全基于内网。效果因人而异。
     - svcs.myharmony.com
     - content.dhg.myharmony.com
     - logging.dhg.myharmony.com

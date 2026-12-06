@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant and The Things Network (TTN)"
-description: "How to use transfer MQTT messages from The Things Network (TTN) to a local broker."
+title: "Home Assistant 与 The Things Network（TTN）"
+description: "如何将 The Things Network（TTN）的 MQTT 消息传输到本地 broker。"
 date: 2017-11-10 14:00:00 +0200
 date_formatted: "November 10, 2017"
 author: Fabian Affolter
@@ -9,15 +9,15 @@ categories: How-To
 og_image: /images/blog/2017-11-mqtt-ttn/social-ha-ttn.png
 ---
 
-The Home Assistant integration for [The Things Network (TTN)](https://www.thethingsnetwork.org/) uses their [Storage](https://www.thethingsnetwork.org/docs/applications/storage/) feature to get the sensor data. The easiest way to observe TTN sensors would be [MQTT](https://www.thethingsnetwork.org/docs/applications/mqtt/) as it doesn't requires any additional configuration.
+Home Assistant 针对 [The Things Network（TTN）](https://www.thethingsnetwork.org/)的集成使用其[存储（Storage）](https://www.thethingsnetwork.org/docs/applications/storage/)功能来获取传感器数据。观察 TTN 传感器最简单的方式是使用 [MQTT](https://www.thethingsnetwork.org/docs/applications/mqtt/)，因为它不需要任何额外的配置。
 
-At the moment Home Assistant only supports one [MQTT broker](/docs/mqtt/). This means that you can't subscribe to topics which are located on different brokers.
+目前 Home Assistant 只支持一个 [MQTT broker](/docs/mqtt/)。这意味着你无法订阅位于不同 broker 上的主题。
 
 <!--more-->
 
-## Subscribe to the TTN Broker
+## 订阅 TTN Broker
 
-To check what your devices are sending, subscribe to the topic `+/devices/+/up` with a command-line tool like `mosquitto_sub`. The `<Region>` is the postfix of the **Handler** entry in your **Application overview**. `<AppID>` is the **Application ID** and `<AppKey>` is your access key. 
+要查看你的设备发送了什么，请使用像 `mosquitto_sub` 这样的命令行工具订阅主题 `+/devices/+/up`。`<Region>` 是你**应用概览（Application overview）**中 **Handler** 条目的后缀。`<AppID>` 是**应用 ID（Application ID）**，`<AppKey>` 是你的访问密钥。
 
 ```bash
 $ mosquitto_sub -v -h <Region>.thethings.network -t '+/devices/+/up' -u '<AppID>' -P '<AppKey>'
@@ -29,11 +29,11 @@ $ mosquitto_sub -v -h <Region>.thethings.network -t '+/devices/+/up' -u '<AppID>
     [...]
 ```
 
-The payload contains details about the device itself and the sensor data. The sensor data is stored in `payload_fields`. Depending on the device configuration it may contain a single value or multiple values.
+负载（payload）中包含设备本身的详细信息以及传感器数据。传感器数据存储在 `payload_fields` 中。根据设备的配置，它可能包含单个值或多个值。
 
-## The relay
+## 中继
 
-To be able to work locally with the MQTT data that is received from the devices connected to TTN, we need to transfer it to the local broker. With this simple script below all messages from a given device are re-published on your local MQTT broker after they are received. Modify the script with your details as outlined in the previous section.
+为了能够在本地处理从连接到 TTN 的设备接收到的 MQTT 数据，我们需要将其传输到本地 broker。使用下面这个简单的脚本，来自指定设备的所有消息在接收后都会重新发布到你的本地 MQTT broker 上。按照上一节所述，用你自己的信息修改该脚本。
 
 ```python
 """Relay MQTT messages from The Things Network to a local MQTT broker."""
@@ -74,15 +74,15 @@ client.connect(TTN_BROKER, 1883, 60)
 client.loop_forever()
 ```
 
-Save it and run it. As soon as a MQTT message is received from your device you should see it on your local broker (here 192.168.0.2) if you subscribe to `#` or the topic given in the script above `home/ttn/garden_temp`.
+保存并运行它。只要你订阅了 `#` 或上面脚本中给出的主题 `home/ttn/garden_temp`，一旦从你的设备接收到 MQTT 消息，你就应该能在本地 broker（此处为 192.168.0.2）上看到它。
 
 ```bash
 mosquitto_sub -h 192.168.0.2 -t "#" -d
 ```
 
-## The sensor
+## 传感器
 
-All we would need now, is a [`mqtt` sensor](/integrations/sensor.mqtt/) with a `value_template`. With a sophisticated custom sensor it would be possible to displaying a little more than just the state. The device is only sending the temperature `{"temperature": 7.5}` but there are other details available which the sensor should show.
+现在我们只需要一个带有 `value_template` 的 [`mqtt` 传感器](/integrations/sensor.mqtt/)。通过一个精心编写的自定义传感器，可以显示比状态更多的一点信息。该设备只发送温度 `{"temperature": 7.5}`，但还有其他可用的细节，传感器应该将其显示出来。
 
 ```python
 """Support for The Things Network MQTT sensors."""
@@ -180,11 +180,11 @@ class MqttTtnSensor(Entity):
         return self._state
 ```
 
-Store it in `<config_dir>/custom_components/sensor/mqtt_ttn.py` and it will handle the messages.
+将其保存到 `<config_dir>/custom_components/sensor/mqtt_ttn.py`，它就会处理这些消息。
 
-## The configuration
+## 配置
 
-Now create the [`mqtt_ttn` sensor](/integrations/sensor.mqtt/) entry for your device.
+现在为你的设备创建 [`mqtt_ttn` 传感器](/integrations/sensor.mqtt/)条目。
 
 ```yaml
 sensor:
@@ -193,4 +193,4 @@ sensor:
     state_topic: "home/ttn/garden_temp"
 ```
 
-This solution is not production-ready, scalable or stable but it could fill the gape till Home Assistant is able to connect to multiple MQTT brokers. If you have multiple devices relay all messages to your local broker and add a configuration variable to `mqtt_ttn` sensor which allows you to select the device.
+这个方案并非生产级、可扩展或稳定的，但在 Home Assistant 能够连接多个 MQTT broker 之前，它可以填补这一空缺。如果你有多个设备，可以将所有消息中继到你的本地 broker，并为 `mqtt_ttn` 传感器添加一个配置变量，以便选择设备。

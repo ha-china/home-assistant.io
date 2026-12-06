@@ -1,74 +1,74 @@
 ---
-description: Integrate Resideo Total Connect 2.0-enabled alarm systems into Home Assistant.
+description: 将支持 Resideo Total Connect 2.0 的报警系统集成到 Home Assistant 中。
 ha_release: 0.42
 ha_domain: totalconnect
 ---
 
-The **Total Connect** {% term integration %} provides connectivity with Resideo Total Connect 2.0-enabled alarm systems.
+**Total Connect** {% term integration %} 集成提供与支持 Resideo Total Connect 2.0 的报警系统的连接。
 
-The integration allows automations based on the state of the alarm system. For example: when the alarm is armed, turn on the outside light.
+该集成允许基于报警系统状态创建自动化。例如：当报警系统布防时，打开室外灯。
 
-The integration can also arm or disarm the alarm panel. For example: when I arrive home, disarm the alarm panel
+该集成还可以对报警面板进行布防或撤防。例如：当我到家时，撤防报警面板。
 
-## Supported devices
+## 支持的设备
 
-This integration supports alarm panels with "communicator modules" that are compatible with the Total Connect 2.0 service. An active account is required via a third party alarm monitoring company. Panels may be branded as Resideo, Honeywell, Ademco or other third party alarm companies.
+此集成支持带有与 Total Connect 2.0 服务兼容的“通信模块”的报警面板。需要通过第三方报警监控公司拥有有效账户。面板可能以 Resideo、Honeywell、Ademco 或其他第三方报警公司的品牌销售。
 
-Device models known to work include:
+已知可正常工作的设备型号包括：
 
-- ProSeries (ProA7, ProA7Plus)
-- Lyric (AIO, Gateway)
-- Lynx Touch (L5100, L5200, L5210, L7000)
-- Lynx Plus (L3000)
-- VISTA (15P, 20P, 21iP)
+- ProSeries（ProA7、ProA7Plus）
+- Lyric（AIO、Gateway）
+- Lynx Touch（L5100、L5200、L5210、L7000）
+- Lynx Plus（L3000）
+- VISTA（15P、20P、21iP）
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported:
+以下设备不受支持：
 
-- Older Lynx models (not Touch or Plus)
-- Other panels without a Total Connect compatible communicator module
+- 较旧的 Lynx 型号（非 Touch 或 Plus）
+- 其他没有 Total Connect 兼容通信模块的面板
 
-## Prerequisites
+## 前提条件
 
-Log in to the [Total Connect website](https://totalconnect2.com) and create a "standard" Total Connect user account specifically for use with Home Assistant. It should not have full administrative privileges.
+登录 [Total Connect 网站](https://totalconnect2.com)并创建一个专门用于 Home Assistant 的“标准”Total Connect 用户账户。该账户不应拥有完整的管理员权限。
 
-Give the user access to your Location, along with a user code, usually a 4 digit number.
+为该用户授予对您的位置的访问权限，并分配一个用户代码，通常是一个 4 位数字。
 
 {% include integrations/config_flow.md %}
 
-## Configuration Options
+## 配置选项
 
-**Auto Bypass Low Battery:** if enabled, TotalConnect zones will immediately be bypassed when they report low battery. This option helps because zones tend to report low battery in the middle of the night. The downside of this option is that when the alarm system is armed, the bypassed zone will not be monitored.
+**Auto Bypass Low Battery（自动旁路低电量）：** 如果启用，当 TotalConnect 区域报告低电量时会立即被旁路。此选项很有用，因为区域往往在深夜报告低电量。此选项的缺点是，当报警系统布防时，被旁路的区域将不会被监控。
 
-**Require Code:** if enabled, you must enter the user code to arm or disarm the alarm.
+**Require Code（需要代码）：** 如果启用，您必须输入用户代码才能对报警系统进行布防或撤防。
 
-## Alarm control panel
+## 报警控制面板
 
-The integration provides an alarm control panel for each Total Connect location. It uses the name of your location from Total Connect. For example, if your location name in Total Connect is "Home", Home Assistant will use `alarm_control_panel.home`.
+该集成为每个 Total Connect 位置提供一个报警控制面板。它使用您在 Total Connect 中的位置名称。例如，如果您在 Total Connect 中的位置名称为“Home”，Home Assistant 将使用 `alarm_control_panel.home`。
 
-## Binary sensor
+## 二进制传感器
 
-The integration provides a binary sensor for each Total Connect zone. To see faulted zones in Home Assistant, your Total Connect account must have "Sensor Activities" enabled. Your alarm monitoring company may charge an extra fee to enable this. If available, these can be found in the Total Connect 2 web portal at **Notifications** > **Sensor Activities**. Alternately, they can be found in the Total Connect mobile app at **More** > **Settings** > **Notifications** > **Sensor Activities**. Enable each zone you want to monitor. Unmonitored zones will display as `Closed` in Home Assistant.
+该集成为每个 Total Connect 区域提供一个二进制传感器。要在 Home Assistant 中查看故障区域，您的 Total Connect 账户必须启用“Sensor Activities（传感器活动）”。您的报警监控公司可能会收取额外费用来启用此功能。如果可用，可以在 Total Connect 2 网页门户的 **Notifications** > **Sensor Activities** 中找到，或者在 Total Connect 移动应用的 **More** > **Settings** > **Notifications** > **Sensor Activities** 中找到。为您想要监控的每个区域启用此功能。未监控的区域在 Home Assistant 中将显示为 `Closed`。
 
-Home Assistant device class `door` is assigned to Total Connect entry/exit, perimeter, and motion zones; along with most alarm panel buttons. The sensor will appear as `True` if the zone is opened (either fault or triggered in Total Connect) and `False` if closed. Device class `smoke` is assigned to Total Connect smoke detectors and alarm panel buttons set to a "Fire No Verification" response type. The sensor will appear as `True` if smoke is detected or the respective button is pressed. Device class `gas` is assigned to Total Connect carbon monoxide detectors. The sensor will appear as `True` if carbon monoxide is detected.
+Home Assistant 设备类别 `door` 被分配给 Total Connect 的进出区域、周界区域和移动区域，以及大多数报警面板按钮。如果区域被打开（在 Total Connect 中为故障或触发状态），传感器将显示为 `True`；如果关闭，则显示为 `False`。设备类别 `smoke` 被分配给 Total Connect 的烟雾探测器以及响应类型设置为“Fire No Verification”的报警面板按钮。如果检测到烟雾或按下相应按钮，传感器将显示为 `True`。设备类别 `gas` 被分配给 Total Connect 的一氧化碳探测器。如果检测到一氧化碳，传感器将显示为 `True`。
 
-## Buttons
+## 按钮
 
-The integration provides a bypass button for each zone that can be bypassed. The **Bypass All** button for the alarm panel will bypass all faulted or troubled zones. The **Clear Bypass** button for the alarm panel will clear all bypassed zones.
+该集成为每个可旁路的区域提供一个旁路按钮。报警面板的 **Bypass All** 按钮将旁路所有故障或异常区域。报警面板的 **Clear Bypass** 按钮将清除所有被旁路的区域。
 
 
 {% include integrations/actions.md %}
 
-## Diagnostic Sensors
+## 诊断传感器
 
-The following diagnostic sensors are available:
+以下诊断传感器可用：
 
-- Low Battery for Zones and Alarm Panels will be `On` if the battery is low.
-- Tamper for Zones and Alarm Panels will be `On` if in a tampered state.
-- Power for Alarm Panels will be `On` if main power is connected or `Off` if running on the backup battery.
+- 区域和报警面板的低电量（Low Battery）传感器在电量低时将为 `On`。
+- 区域和报警面板的防拆（Tamper）传感器在被拆动状态下将为 `On`。
+- 报警面板的电源（Power）传感器在主电源连接时将为 `On`，在使用备用电池运行时将为 `Off`。
 
-## Automation example
+## 自动化示例
 
 ```yaml
 automation:
@@ -103,34 +103,34 @@ automation:
           entity_id: alarm_control_panel.home
 ```
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-After deleting the integration, go to Total Connect and remove the user account you created for Home Assistant.
+删除集成后，请前往 Total Connect 并删除您为 Home Assistant 创建的用户账户。
 
-## Data Updates
+## 数据更新
 
-Your alarm panel contacts the Total Connect 2.0 server to provide status updates. This is a "polling integration" that contacts the Total Connect 2.0 server every 30 seconds to retrieve the status of your alarm panel and sensors. Home Assistant cannot communicate locally with the alarm panel.
+您的报警面板会联系 Total Connect 2.0 服务器以提供状态更新。这是一个“轮询集成”，每 30 秒联系一次 Total Connect 2.0 服务器以获取报警面板和传感器的状态。Home Assistant 无法与报警面板进行本地通信。
 
-## Limitations
+## 限制
 
-The polling window is 30 seconds. If your door opens and then closes again within 30 seconds, it may not be visible in Home Assistant. Automations based on the short term status of doors and windows are not recommended.
+轮询窗口为 30 秒。如果您的门在 30 秒内打开后又关闭，可能在 Home Assistant 中不可见。不建议基于门窗短期状态的自动化。
 
-The Total Connect API has limited zone type information. Many zones are simply described as "perimeter" and thus appear as a `door` in Home Assistant. You may have to manually adjust some entities.
+Total Connect API 提供的区域类型信息有限。许多区域仅被描述为“周界”，因此在 Home Assistant 中显示为 `door`。您可能需要手动调整一些实体。
 
-Some alarm panels integrate Z-Wave, cameras, smart locks or garage door openers, and those add-on devices can be controlled by the Total Connect app. This integration does not yet support awareness of or control of these add-on devices.
+一些报警面板集成了 Z-Wave、摄像头、智能锁或车库门开启器，这些附加设备可以通过 Total Connect 应用进行控制。此集成尚不支持感知或控制这些附加设备。
 
-This integration cannot "trigger" the alarm panel or cause the alarm to sound.
+此集成无法“触发”报警面板或使警报响起。
 
-## Troubleshooting
+## 故障排除
 
-### Error Connecting or Service Unavailable
+### 连接错误或服务不可用
 
-The integration depends on the Total Connect 2.0 servers and your internet connection. Verify your internet is working and check https://status.resideo.com/ for server outages.
+该集成依赖于 Total Connect 2.0 服务器和您的互联网连接。请验证您的互联网是否正常工作，并检查 https://status.resideo.com/ 以了解服务器中断情况。
 
-### Unknown ResultCode, ArmingState, ZoneType or ZoneStatus
+### 未知 ResultCode、ArmingState、ZoneType 或 ZoneStatus
 
-The Total Connect API does not fully document all modes of every alarm panel so the integration was developed based on testing with the developers' own hardware. New or different hardware may result in unknown ResultCode, ArmingState, ZoneType, ZoneStatus or similar messages in the Home Assistant logs. If encountered, please [submit an issue](https://github.com/craigjmidwinter/total-connect-client/issues) for `total-connect-client` which enables this integration.
+Total Connect API 并未完整记录每个报警面板的所有模式，因此该集成是基于开发人员自己的硬件测试开发的。新的或不同的硬件可能会在 Home Assistant 日志中产生未知的 ResultCode、ArmingState、ZoneType、ZoneStatus 或类似消息。如果遇到这种情况，请为启用此集成的 `total-connect-client` [提交 issue](https://github.com/craigjmidwinter/total-connect-client/issues)。

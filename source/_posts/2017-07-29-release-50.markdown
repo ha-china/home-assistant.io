@@ -1,6 +1,6 @@
 ---
-title: "0.50: Voice control, History improvements, and Xiaomi"
-description: "Use your voice to control your Home."
+title: "0.50：语音控制、历史记录改进以及小米"
+description: "用你的声音来控制你的家。"
 date: 2017-07-29 00:11:05
 date_formatted: "July 29, 2017"
 author: Paulus Schoutsen
@@ -13,87 +13,87 @@ og_image: /images/blog/2017-07-0.50/components.png
 
 <a href='/integrations/#version/0.50'><img src='/images/blog/2017-07-0.50/components.png' style='border: 0;box-shadow: none;'></a>
 
-Last Wednesday we released [Hass.io](/hassio/), an operating system to take care of all the updating hassles that come with running home automation at home and so much more. This is a major milestone for Home Assistant as it is our first step to offering a fully integrated solution using a bring your own hardware approach.
+上周三我们发布了 [Hass.io](/hassio/)，这是一个操作系统，用于解决在家中运行家庭自动化时遇到的各种更新麻烦，而且功能远不止于此。这对 Home Assistant 来说是一个重要的里程碑，因为这是我们采用"自带硬件"方式提供完全集成解决方案的第一步。
 
-The launch has been crazy successful. The [20 minute introduction video][hassio-intro] by BRUHAutomation already has 12.5k views in just 4 days with no less than 150 comments.
+这次发布取得了巨大的成功。BRUHAutomation 的 [20 分钟介绍视频][hassio-intro] 在短短 4 天内就获得了 1.25 万次观看和不少于 150 条评论。
 
-Hass.io will be a great foundation for bigger and better integrated features. Stay tuned.
+Hass.io 将成为更强大、更完善的集成功能的坚实基础。敬请期待。
 
-### Adding the power of voice to integrations
+### 为集成添加语音的力量
 
-But enough about Hass.io, let's not forget about Home Assistant. This release has completely revamped the way how we deal with voice integrations. We turned Home Assistant into a platform to write voice apps, no matter where the processing of the voice happens. This can be done by Alexa, Google Assistant or in the Home Assistant user interface.
+关于 Hass.io 就说这么多，我们不要忘了 Home Assistant。本次发布彻底改进了我们处理语音集成的方式。我们将 Home Assistant 变成了一个编写语音应用的平台，无论语音处理在哪里进行。这可以由 Alexa、Google Assistant 或在 Home Assistant 用户界面中完成。
 
-We are super excited about the new functionality and hope that it will trigger a new type of applications and systems to be built on top of Home Assistant. This release includes a shopping list to show the new functionality. As a user you can add any item to the shopping list with your voice and also ask what is on your shopping list.
+我们对新功能感到非常兴奋，并希望它能激发在 Home Assistant 之上构建的新型应用和系统。本次发布包含一个购物清单来展示新功能。作为用户，你可以用语音将任何物品添加到购物清单中，也可以询问购物清单上有什么。
 
 ```yaml
 # Example configuration.yaml entry
 shopping_list:
 ```
 
-To make testing these applications easier, we've updated the conversation component. The component will now allow sentences to be configured that hook directly into the new voice functionality. Combined with the new interface it will allow for some great interactions! Check out the [developer docs][intent docs] for more information.
+为了让测试这些应用更容易，我们更新了 conversation 组件。该组件现在允许配置直接接入新语音功能的句子。结合新界面，它将带来一些很棒的交互！更多信息请查看[开发者文档][intent docs]。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/Ij0zDF3qwmE" frameborder="0" allowfullscreen></iframe>
 </div>
 
-### History improvements
+### 历史记录改进
 
-[@OverloadUT] has been recently spending a lot of time on optimizing the history database queries. This release includes PR [#8632], the first in a list of improvements that he is working on. This PR greatly improves requests for single entities by using an optimized query for this use case.
+[@OverloadUT] 最近花了大量时间优化历史数据库查询。本次发布包含 PR [#8632]，这是他正在进行的改进列表中的第一个。该 PR 通过针对此用例使用优化的查询，极大地改善了对单个实体（entity）的请求。
 
-The performance change in some of his tests shows this change to be about 300x faster (30 seconds to 0.1 seconds!) (There is no theoretical upper limit due to the issue with multi-entity queries getting worse the longer the current recorder run has been going.)
+在一些测试中，性能变化显示此改动快了约 300 倍（从 30 秒到 0.1 秒！）（由于多实体查询的问题会随着当前记录器运行时间越长而越严重，因此没有理论上限。）
 
 [hassio-intro]: https://www.youtube.com/watch?v=XWPluWcYRMI&feature=youtu.be
 
-### Xiaomi integration
+### 小米集成
 
-Yes, it has happened! After being in beta for a while, the Xiaomi support is now available to all. [@danielhiversen] did an amazing job and we now support sensors, switches, lights and covers.
+是的，它来了！在测试版中运行了一段时间之后，小米支持现在已向所有人开放。[@danielhiversen] 做了非常出色的工作，我们现在支持传感器、开关、灯和窗帘。
 
-### Velbus integration
+### Velbus 集成
 
-Another awesome integration is that of the Velbus home automation system which has been contributed by [@thomasdelaet]. It integrates their sensors, covers, fans, lights and switches.
+另一个很棒的集成是由 [@thomasdelaet] 贡献的 Velbus 家庭自动化系统。它集成了他们的传感器、窗帘、风扇、灯和开关。
 
-### Manual alarm with MQTT control
+### 支持 MQTT 控制的手动报警
 
-A new version of the manual alarm component is now available with full MQTT control thanks to [@colinodell]. Using this you can build your own control panel to remotely arm/disarm the alarm. For example, using a [Raspberry Pi to create an alarm](https://www.hackster.io/colinodell/diy-alarm-control-panel-for-home-assistant-ac1813).
+得益于 [@colinodell]，手动报警组件的新版本现已可用，并支持完整的 MQTT 控制。使用它，你可以构建自己的控制面板来远程布防/撤防报警。例如，[使用 Raspberry Pi 创建报警系统](https://www.hackster.io/colinodell/diy-alarm-control-panel-for-home-assistant-ac1813)。
 
-## New Platforms
+## 新平台
 
-- Initial support for Google Wifi/OnHub ([@fronzbot] - [#8485]) ([sensor.google_wifi docs]) (new-platform)
-- Xiaomi gw support ([@danielhiversen] - [#8555]) ([xiaomi docs]) ([binary_sensor.xiaomi docs]) ([cover.xiaomi docs]) ([light.xiaomi docs]) ([sensor.xiaomi docs]) ([switch.xiaomi docs]) (new-platform)
-- Add Intent component ([@balloob] - [#8434]) ([alexa docs]) ([intent_script docs]) ([shopping_list docs]) ([snips docs]) (breaking change) (new-platform)
-- Manual alarm with MQTT control ([@colinodell] - [#8257]) ([alarm_control_panel.manual_mqtt docs]) (new-platform)
-- Add component Light TPLink ([@gollo] - [#8643]) ([light.tplink docs]) (new-platform)
+- 对 Google Wifi/OnHub 的初步支持 ([@fronzbot] - [#8485]) ([sensor.google_wifi docs]) (new-platform)
+- 小米网关支持 ([@danielhiversen] - [#8555]) ([xiaomi docs]) ([binary_sensor.xiaomi docs]) ([cover.xiaomi docs]) ([light.xiaomi docs]) ([sensor.xiaomi docs]) ([switch.xiaomi docs]) (new-platform)
+- 添加 Intent 组件 ([@balloob] - [#8434]) ([alexa docs]) ([intent_script docs]) ([shopping_list docs]) ([snips docs]) (breaking change) (new-platform)
+- 支持 MQTT 控制的手动报警 ([@colinodell] - [#8257]) ([alarm_control_panel.manual_mqtt docs]) (new-platform)
+- 添加 Light TPLink 组件 ([@gollo] - [#8643]) ([light.tplink docs]) (new-platform)
 - Velbus ([@thomasdelaet] - [#8076]) ([velbus docs]) ([binary_sensor.velbus docs]) ([light.velbus docs]) (new-platform)
-- Add uk_transport component. ([@robmarkcole] - [#8600]) ([sensor.uk_transport docs]) (new-platform)
+- 添加 uk_transport 组件。([@robmarkcole] - [#8600]) ([sensor.uk_transport docs]) (new-platform)
 
-## Release 0.50.2 - July 31
+## 0.50.2 版本 - 7 月 31 日
 
-Straight to 0.50.2. We released 0.50 as 0.50.1 due to an upload error to PyPi.
+直接跳到 0.50.2。由于上传到 PyPi 时出错，我们以 0.50.1 的形式发布了 0.50。
 
-- Fix TP-Link light brightness issue #8744. ([@gollo] - [#8755])
-- Fix typo in script error ([@n8henrie] - [#8754])
-- Fix tradfri error spam ([@MartinHjelmare] - [#8738]) ([light.tradfri docs])
-- Media Player - Pioneer: Suppress exception if host is not available (fixes #8684) ([@fabaff] - [#8732]) ([media_player.pioneer docs])
-- Telegram Bot: Retry set_webhook up to three times, reduce timeout to 5s again ([@azogue] - [#8716]) ([telegram_bot.webhooks docs])
-- Fixed sensor issue with Google Wifi routers in bridge mode ([@fronzbot] - [#8710]) ([sensor.google_wifi docs])
-- Fix alexa cards ([@balloob] - [#8708]) ([alexa docs])
-- Fix Kodi reconnection after websocket disconnect ([@armills] - [#8704]) ([media_player.kodi docs])
-- Move I/O outside of properties for light/tplink platform ([@gollo] - [#8699]) ([light.tplink docs]) (new-platform)
-- Correctly discover GE Fan Controllers ([@armills] - [#8682]) ([zwave docs])
-- Fix Z-Wave barrier discovery for new API ([@armills] - [#8706]) ([zwave docs]) ([cover.zwave docs])
+- 修复 TP-Link 灯亮度问题 #8744。([@gollo] - [#8755])
+- 修复脚本错误中的拼写错误 ([@n8henrie] - [#8754])
+- 修复 tradfri 错误刷屏 ([@MartinHjelmare] - [#8738]) ([light.tradfri docs])
+- 媒体播放器 - Pioneer：主机不可用时抑制异常（修复 #8684）([@fabaff] - [#8732]) ([media_player.pioneer docs])
+- Telegram Bot：set_webhook 最多重试三次，超时时间重新降为 5 秒 ([@azogue] - [#8716]) ([telegram_bot.webhooks docs])
+- 修复桥接模式下 Google Wifi 路由器的传感器问题 ([@fronzbot] - [#8710]) ([sensor.google_wifi docs])
+- 修复 alexa 卡片 ([@balloob] - [#8708]) ([alexa docs])
+- 修复 websocket 断开后 Kodi 的重连 ([@armills] - [#8704]) ([media_player.kodi docs])
+- 将 I/O 移出 light/tplink 平台的属性 ([@gollo] - [#8699]) ([light.tplink docs]) (new-platform)
+- 正确发现 GE 风扇控制器 ([@armills] - [#8682]) ([zwave docs])
+- 为新 API 修复 Z-Wave barrier 发现 ([@armills] - [#8706]) ([zwave docs]) ([cover.zwave docs])
 
-## If you need help...
-...don't hesitate to use our very active [forums][forum] or join us for a little [chat][discord]. The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+## 如果你需要帮助...
+...请随时使用我们非常活跃的[论坛][forum]，或者加入我们的[聊天][discord]。发布说明已启用评论，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
-Experiencing issues introduced by this release? Please report them in our [issue tracker][issue]. Make sure to fill in all fields of the issue template.
+## 报告问题
+遇到了本次发布引入的问题？请在我们的[问题跟踪器][issue]中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- Automations: The state trigger keyword `state` and the time trigger keyword `after` were deprecated in 0.46. They have now been removed. Use `to` and `at` instead. ([@amelchio] - [#8510]) ([automation.state docs]) ([automation.time docs]) (breaking change)
-- Wink: the component is no longer supporting the `access_token` in the config. Use the new OAuth authentication or add your username and password to the config. ([@w1ll1am23] - [#8208]) ([wink docs]) (breaking change)
-- Alexa/API.AI/Snips.ai/Conversation: configuring responses to intents/sentences has been moved to a new component called `intent_script`. Conversation now allows configuring sentences to map to intents. ([@balloob] - [#8434]) ([alexa docs]) ([intent docs]) ([intent_script docs])
+- 自动化：状态触发器的关键字 `state` 和时间触发器的关键字 `after` 在 0.46 中已被弃用。现在它们已被移除。请改用 `to` 和 `at`。([@amelchio] - [#8510]) ([automation.state docs]) ([automation.time docs]) (breaking change)
+- Wink：该组件不再支持配置中的 `access_token`。请使用新的 OAuth 认证，或将你的用户名和密码添加到配置中。([@w1ll1am23] - [#8208]) ([wink docs]) (breaking change)
+- Alexa/API.AI/Snips.ai/Conversation：对意图/句子的响应配置已移至名为 `intent_script` 的新组件。Conversation 现在允许配置映射到意图的句子。([@balloob] - [#8434]) ([alexa docs]) ([intent docs]) ([intent_script docs])
  ([shopping_list docs]) ([snips docs]) (breaking change) (new-platform)
 
 ```yaml
@@ -121,92 +121,92 @@ conversation:
       - The kitchen is magic
 ```
 
-- Switch fritzdect: attributes have been renamed to use underscores and no capital letters ([@thomasklingbeil] - [#8436]) (breaking change)
-- Yahoo Weather: no longer allow configuring forecasts but include all instead. ([@fanthos] - [#8626]) (breaking change)
-- The Home Assistant Z-Wave Cover implementation has been updated to support the latest development version of OpenZWave. If you are currently applying a workaround to your OpenZWave installation to support the barrier command class, you'll need to make sure you update your workaround to the latest development version of OpenZWave. ([@firstof9] - [#8574]) ([cover docs]) ([cover.zwave docs]) (breaking change)
+- Switch fritzdect：属性已重命名为使用下划线且不含大写字母 ([@thomasklingbeil] - [#8436]) (breaking change)
+- Yahoo Weather：不再允许配置预报，而是包含全部预报。([@fanthos] - [#8626]) (breaking change)
+- Home Assistant 的 Z-Wave 窗帘实现已更新，以支持 OpenZWave 的最新开发版本。如果你目前正在对 OpenZWave 安装应用变通方案以支持 barrier 命令类，则需要确保将你的变通方案更新到 OpenZWave 的最新开发版本。([@firstof9] - [#8574]) ([cover docs]) ([cover.zwave docs]) (breaking change)
 
-## All changes
+## 全部变更
 
-- Make deps directory persistent over upgrades ([@MartinHjelmare] - [#7801])
-- Fix check for running inside venv ([@MartinHjelmare] - [#8481])
-- Bump to KNXIP 0.5 ([@open-homeautomation] - [#8492]) ([knx docs])
-- Expose all components on hass [Concept] ([@balloob] - [#8490]) ([light docs])
-- Add bind_hass to components ([@balloob] - [#8502])
-- Persistent notification import ([@balloob] - [#8507])
-- Added additional attributes to OwnTracks device_tracker ([@binarybucks] - [#8503]) ([device_tracker.owntracks docs])
-- Added sensor state rounding ([@fronzbot] - [#8499]) ([sensor.pi_hole docs])
-- fix for a bug introduced with media support in #8282 ([@MikeChristianson] - [#8513]) ([notify.twitter docs])
-- handle timeout errors without logging.exception when updating hue lights; double quotes in log msgs ([@azogue] - [#8524]) ([light.hue docs])
-- Remove deprecated automation keywords ([@amelchio] - [#8510]) ([automation.state docs]) ([automation.time docs]) (breaking change)
-- Citybikes: Allow None as result for empty slots ([@janLo] - [#8528]) ([sensor.citybikes docs])
-- Return a 0 temperature value when none is found ([@phil-lavin] - [#8518]) ([climate.maxcube docs])
-- Fix #6469 and #6828 ([@titilambert] - [#8537])
-- Update docstrings ([@fabaff] - [#8536])
-- Upgrade TwitterAPI to 2.4.6 ([@fabaff] - [#8535]) ([notify.twitter docs])
-- Decora: Fix set brightness and improve reconnection ([@titilambert] - [#8522]) ([light.decora docs])
-- Initial support for Google Wifi/OnHub ([@fronzbot] - [#8485]) ([sensor.google_wifi docs]) (new-platform)
-- Fix exception dlib_face_identify when image is not recognized by face_recognition module ([@tchellomello] - [#8552]) ([image_processing.dlib_face_identify docs])
-- [media_extractor] Add support for custom stream queries for media_extractor ([@minchik] - [#8538]) ([media_extractor docs])
-- Report Harmony remote off if state is unknown ([@jawilson] - [#8547]) ([remote.harmony docs])
-- Upgrade the alarmdecoder dependency library from 0.12.1 to 0.12.3. ([@viswa-swami] - [#8542]) ([alarmdecoder docs])
-- turn_on_action and turn_off_action with script syntax ([@azogue] - [#8558]) ([media_player.kodi docs])
-- Extends Pi-hole sensor to support the new sensors: ([@tchellomello] - [#8549]) ([sensor.pi_hole docs])
-- Support for Wink Switch and Light groups also fix fan speed selection ([@w1ll1am23] - [#8501]) ([wink docs]) ([fan.wink docs]) ([light.wink docs]) ([switch.wink docs])
-- Added a service to write to KNX group addressed including documentation ([@open-homeautomation] - [#8491]) ([knx docs])
-- Handle manual edits to emulated_hue_ids.json ([@jawilson] - [#8560]) ([emulated_hue docs])
-- Enhance python_script to support "_getitem_" ([@sdague] - [#8541]) ([python_script docs])
-- Update persistent deps dir version in config.py ([@balloob] - [#8479])
-- Xiaomi gw support ([@danielhiversen] - [#8555]) ([xiaomi docs]) ([binary_sensor.xiaomi docs]) ([cover.xiaomi docs]) ([light.xiaomi docs]) ([sensor.xiaomi docs]) ([switch.xiaomi docs]) (new-platform)
-- fix #8263 corrected Adafruit DHT library version from 1.3.0 to 1.3.2 ([@namadori] - [#8562]) ([sensor.dht docs])
-- xiaomi bug fix ([@danielhiversen] - [#8576]) ([binary_sensor.xiaomi docs])
-- Bumped python-simplisafe version ([@bachya] - [#8578]) ([alarm_control_panel.simplisafe docs])
-- Added Time Remaining and Time Elapsed sensors for octoprint ([@w1ll1am23] - [#8581]) ([sensor.octoprint docs])
-- upgade xiaomi lib to 0.2 ([@danielhiversen] - [#8584]) ([xiaomi docs])
-- Device support for different new sensors of the xiaomi aqara gateway ([@syssi] - [#8577]) ([xiaomi docs]) ([binary_sensor.xiaomi docs]) ([sensor.xiaomi docs]) ([switch.xiaomi docs])
-- Extends Fitbit sensors to track the device battery level ([@tchellomello] - [#8583]) ([sensor.fitbit docs])
-- xiaomi binary sensor bug fix ([@danielhiversen] - [#8586]) ([binary_sensor.xiaomi docs])
-- upgrade pywebpush and PyJWT ([@perosb] - [#8588]) ([notify.html5 docs])
-- Support for Wink oauth application authorization ([@w1ll1am23] - [#8208]) ([wink docs]) (breaking change)
-- Add Intent component ([@balloob] - [#8434]) ([alexa docs]) ([intent docs]) ([intent_script docs]) ([shopping_list docs]) ([snips docs]) (breaking change) (new-platform)
-- Remove code in wink.py overwriting hass.data configurator ([@w1ll1am23] - [#8595]) ([wink docs])
-- bump python-mirobo version for more robust protocol handling, make the platform to update on startup ([@rytilahti] - [#8602]) ([switch.xiaomi_vacuum docs])
-- Binary sensor ping fixed for hassio ([@gollo] - [#8573]) ([binary_sensor.ping docs])
-- Simplified percent conversion, better logging ([@open-homeautomation] - [#8568]) ([sensor.knx docs])
-- make attributes in the fritzdect module easier to process ([@thomasklingbeil] - [#8436]) (breaking change)
-- Allow set_cover_position in scenes ([@peckham] - [#8613])
-- better but still not great ([@cribbstechnologies] - [#8618])
-- Upgrade youtube_dl to 2017.7.23 ([@fabaff] - [#8617]) ([media_extractor docs])
-- Upgrade mypy to 0.520 ([@fabaff] - [#8616])
-- REST binary sensor value_template optional ([@philhawthorne] - [#8596]) ([binary_sensor.rest docs])
-- added onvif camera fix for non-virtual env installations ([@matt2005] - [#8592]) ([camera.onvif docs])
-- Cleanup old device_tracker stuff ([@pvizeli] - [#8627])
-- Add support for using credstash as a secret store ([@justin8] - [#8494])
-- Added support for default value when environment variable is missing ([@devspacenine] - [#8484])
-- Manual alarm with MQTT control ([@colinodell] - [#8257]) ([alarm_control_panel.manual_mqtt docs]) (new-platform)
-- Catch and log Lyft API errors ([@armills] - [#8635]) ([sensor.lyft docs])
-- Tweak conversation/intent/shopping list ([@balloob] - [#8636]) ([conversation docs]) ([shopping_list docs])
-- Update dependencies cast + discovery ([@balloob] - [#8646]) ([media_player.cast docs])
-- Add component Light TPLink ([@gollo] - [#8643]) ([light.tplink docs]) (new-platform)
-- Fixes Fitbit sensor to report battery level with the expected device ([@tchellomello] - [#8647]) ([sensor.fitbit docs])
-- Upgrade aiolifx ([@amelchio] - [#8648]) ([light.lifx docs])
+- 使 deps 目录在升级后保持持久 ([@MartinHjelmare] - [#7801])
+- 修复在 venv 中运行的检查 ([@MartinHjelmare] - [#8481])
+- 升级到 KNXIP 0.5 ([@open-homeautomation] - [#8492]) ([knx docs])
+- 在 hass 上暴露所有组件 [概念] ([@balloob] - [#8490]) ([light docs])
+- 为组件添加 bind_hass ([@balloob] - [#8502])
+- 持久通知导入 ([@balloob] - [#8507])
+- 为 OwnTracks device_tracker 添加额外属性 ([@binarybucks] - [#8503]) ([device_tracker.owntracks docs])
+- 添加传感器状态四舍五入 ([@fronzbot] - [#8499]) ([sensor.pi_hole docs])
+- 修复 #8282 中媒体支持引入的 bug ([@MikeChristianson] - [#8513]) ([notify.twitter docs])
+- 更新 hue 灯时处理超时错误而不使用 logging.exception；日志消息中使用双引号 ([@azogue] - [#8524]) ([light.hue docs])
+- 移除已弃用的自动化关键字 ([@amelchio] - [#8510]) ([automation.state docs]) ([automation.time docs]) (breaking change)
+- Citybikes：允许 None 作为空车位的返回结果 ([@janLo] - [#8528]) ([sensor.citybikes docs])
+- 未找到时返回 0 温度值 ([@phil-lavin] - [#8518]) ([climate.maxcube docs])
+- 修复 #6469 和 #6828 ([@titilambert] - [#8537])
+- 更新 docstrings ([@fabaff] - [#8536])
+- 将 TwitterAPI 升级到 2.4.6 ([@fabaff] - [#8535]) ([notify.twitter docs])
+- Decora：修复亮度设置并改进重连 ([@titilambert] - [#8522]) ([light.decora docs])
+- 对 Google Wifi/OnHub 的初步支持 ([@fronzbot] - [#8485]) ([sensor.google_wifi docs]) (new-platform)
+- 修复当图像无法被 face_recognition 模块识别时的 dlib_face_identify 异常 ([@tchellomello] - [#8552]) ([image_processing.dlib_face_identify docs])
+- [media_extractor] 为 media_extractor 添加自定义流查询支持 ([@minchik] - [#8538]) ([media_extractor docs])
+- 状态未知时报告 Harmony 遥控器为关闭 ([@jawilson] - [#8547]) ([remote.harmony docs])
+- 将 alarmdecoder 依赖库从 0.12.1 升级到 0.12.3。([@viswa-swami] - [#8542]) ([alarmdecoder docs])
+- 使用脚本语法的 turn_on_action 和 turn_off_action ([@azogue] - [#8558]) ([media_player.kodi docs])
+- 扩展 Pi-hole 传感器以支持新传感器：([@tchellomello] - [#8549]) ([sensor.pi_hole docs])
+- 支持 Wink 开关和灯分组，同时修复风扇速度选择 ([@w1ll1am23] - [#8501]) ([wink docs]) ([fan.wink docs]) ([light.wink docs]) ([switch.wink docs])
+- 添加写入 KNX 组地址的服务，包括文档 ([@open-homeautomation] - [#8491]) ([knx docs])
+- 处理对 emulated_hue_ids.json 的手动编辑 ([@jawilson] - [#8560]) ([emulated_hue docs])
+- 增强 python_script 以支持 "_getitem_" ([@sdague] - [#8541]) ([python_script docs])
+- 在 config.py 中更新持久 deps 目录版本 ([@balloob] - [#8479])
+- 小米网关支持 ([@danielhiversen] - [#8555]) ([xiaomi docs]) ([binary_sensor.xiaomi docs]) ([cover.xiaomi docs]) ([light.xiaomi docs]) ([sensor.xiaomi docs]) ([switch.xiaomi docs]) (new-platform)
+- 修复 #8263，将 Adafruit DHT 库版本从 1.3.0 更正为 1.3.2 ([@namadori] - [#8562]) ([sensor.dht docs])
+- 小米 bug 修复 ([@danielhiversen] - [#8576]) ([binary_sensor.xiaomi docs])
+- 升级 python-simplisafe 版本 ([@bachya] - [#8578]) ([alarm_control_panel.simplisafe docs])
+- 为 octoprint 添加剩余时间和已用时间传感器 ([@w1ll1am23] - [#8581]) ([sensor.octoprint docs])
+- 将小米库升级到 0.2 ([@danielhiversen] - [#8584]) ([xiaomi docs])
+- 支持小米 aqara 网关的多种新传感器 ([@syssi] - [#8577]) ([xiaomi docs]) ([binary_sensor.xiaomi docs]) ([sensor.xiaomi docs]) ([switch.xiaomi docs])
+- 扩展 Fitbit 传感器以跟踪设备电池电量 ([@tchellomello] - [#8583]) ([sensor.fitbit docs])
+- 小米二进制传感器 bug 修复 ([@danielhiversen] - [#8586]) ([binary_sensor.xiaomi docs])
+- 升级 pywebpush 和 PyJWT ([@perosb] - [#8588]) ([notify.html5 docs])
+- 支持 Wink oauth 应用授权 ([@w1ll1am23] - [#8208]) ([wink docs]) (breaking change)
+- 添加 Intent 组件 ([@balloob] - [#8434]) ([alexa docs]) ([intent docs]) ([intent_script docs]) ([shopping_list docs]) ([snips docs]) (breaking change) (new-platform)
+- 移除 wink.py 中覆盖 hass.data configurator 的代码 ([@w1ll1am23] - [#8595]) ([wink docs])
+- 升级 python-mirobo 版本以获得更稳健的协议处理，使平台在启动时更新 ([@rytilahti] - [#8602]) ([switch.xiaomi_vacuum docs])
+- 修复 hassio 的二进制传感器 ping ([@gollo] - [#8573]) ([binary_sensor.ping docs])
+- 简化百分比转换，改进日志记录 ([@open-homeautomation] - [#8568]) ([sensor.knx docs])
+- 使 fritzdect 模块中的属性更易于处理 ([@thomasklingbeil] - [#8436]) (breaking change)
+- 允许在场景中使用 set_cover_position ([@peckham] - [#8613])
+- 更好但仍然不够好 ([@cribbstechnologies] - [#8618])
+- 将 youtube_dl 升级到 2017.7.23 ([@fabaff] - [#8617]) ([media_extractor docs])
+- 将 mypy 升级到 0.520 ([@fabaff] - [#8616])
+- REST 二进制传感器 value_template 变为可选 ([@philhawthorne] - [#8596]) ([binary_sensor.rest docs])
+- 为非虚拟环境安装添加 onvif 摄像头修复 ([@matt2005] - [#8592]) ([camera.onvif docs])
+- 清理旧的 device_tracker 内容 ([@pvizeli] - [#8627])
+- 添加使用 credstash 作为密钥存储的支持 ([@justin8] - [#8494])
+- 添加对环境变量缺失时使用默认值的支持 ([@devspacenine] - [#8484])
+- 支持 MQTT 控制的手动报警 ([@colinodell] - [#8257]) ([alarm_control_panel.manual_mqtt docs]) (new-platform)
+- 捕获并记录 Lyft API 错误 ([@armills] - [#8635]) ([sensor.lyft docs])
+- 调整 conversation/intent/购物清单 ([@balloob] - [#8636]) ([conversation docs]) ([shopping_list docs])
+- 更新 cast + discovery 依赖 ([@balloob] - [#8646]) ([media_player.cast docs])
+- 添加 Light TPLink 组件 ([@gollo] - [#8643]) ([light.tplink docs]) (new-platform)
+- 修复 Fitbit 传感器以使用预期设备报告电池电量 ([@tchellomello] - [#8647]) ([sensor.fitbit docs])
+- 升级 aiolifx ([@amelchio] - [#8648]) ([light.lifx docs])
 - Velbus ([@thomasdelaet] - [#8076]) ([velbus docs]) ([binary_sensor.velbus docs]) ([light.velbus docs]) (new-platform)
-- Yahoo Weather update, supports forecast for more days ([@fanthos] - [#8626]) (breaking change)
-- History performance improvements for single-entity requests ([@OverloadUT] - [#8632]) ([history docs])
-- Add transition support to light.zha ([@jawilson] - [#8548]) ([light.zha docs])
-- Add uk_transport component. ([@robmarkcole] - [#8600]) ([sensor.uk_transport docs]) (new-platform)
-- Added support for SerenaHoneycombShades to Lutron Caseta ([@kfcook] - [#8662]) ([cover.lutron_caseta docs])
-- MQTT Switch: add availability_topic for online/offline status ([@abmantis] - [#8593]) ([mqtt docs]) ([switch.mqtt docs])
-- Adding support for mapping keys to value in statsd ([@Khabi] - [#8665]) ([statsd docs])
-- Upgrade fuzzywuzzy to 0.15.1 ([@fabaff] - [#8671]) ([conversation docs])
-- Upgrade libnacl to 1.5.2 ([@fabaff] - [#8670]) ([device_tracker.owntracks docs])
-- Upgrade sqlalchemy to 1.1.12 ([@fabaff] - [#8669]) ([recorder docs])
-- Upgrade pyhomematic to 0.1.30 ([@danielperna84] - [#8673]) ([homematic docs])
-- Hass.io: logo support / timeout handling ([@pvizeli] - [#8668]) ([hassio docs])
-- Updated pysnmp to 4.3.9 ([@bgehrich] - [#8675]) ([device_tracker.snmp docs]) ([sensor.snmp docs])
-- Fix COMMAND_CLASS_BARRIER_OPERATOR for dev branch of OpenZwave ([@firstof9] - [#8574]) ([cover docs]) ([cover.zwave docs]) (breaking change)
-- Shopping List: edit name / complete status ([@balloob] - [#8666]) ([shopping_list docs])
-- Support for Wink local control ([@w1ll1am23] - [#8607]) ([wink docs])
-- Persist shopping list + clear completed ([@balloob] - [#8697]) ([shopping_list docs])
+- Yahoo Weather 更新，支持更多天数的预报 ([@fanthos] - [#8626]) (breaking change)
+- 单实体请求的历史记录性能改进 ([@OverloadUT] - [#8632]) ([history docs])
+- 为 light.zha 添加过渡支持 ([@jawilson] - [#8548]) ([light.zha docs])
+- 添加 uk_transport 组件。([@robmarkcole] - [#8600]) ([sensor.uk_transport docs]) (new-platform)
+- 为 Lutron Caseta 添加对 SerenaHoneycombShades 的支持 ([@kfcook] - [#8662]) ([cover.lutron_caseta docs])
+- MQTT 开关：为在线/离线状态添加 availability_topic ([@abmantis] - [#8593]) ([mqtt docs]) ([switch.mqtt docs])
+- 添加在 statsd 中将键映射到值的支持 ([@Khabi] - [#8665]) ([statsd docs])
+- 将 fuzzywuzzy 升级到 0.15.1 ([@fabaff] - [#8671]) ([conversation docs])
+- 将 libnacl 升级到 1.5.2 ([@fabaff] - [#8670]) ([device_tracker.owntracks docs])
+- 将 sqlalchemy 升级到 1.1.12 ([@fabaff] - [#8669]) ([recorder docs])
+- 将 pyhomematic 升级到 0.1.30 ([@danielperna84] - [#8673]) ([homematic docs])
+- Hass.io：logo 支持 / 超时处理 ([@pvizeli] - [#8668]) ([hassio docs])
+- 将 pysnmp 更新到 4.3.9 ([@bgehrich] - [#8675]) ([device_tracker.snmp docs]) ([sensor.snmp docs])
+- 为 OpenZwave dev 分支修复 COMMAND_CLASS_BARRIER_OPERATOR ([@firstof9] - [#8574]) ([cover docs]) ([cover.zwave docs]) (breaking change)
+- 购物清单：编辑名称 / 完成状态 ([@balloob] - [#8666]) ([shopping_list docs])
+- 支持 Wink 本地控制 ([@w1ll1am23] - [#8607]) ([wink docs])
+- 持久化购物清单 + 清除已完成项 ([@balloob] - [#8697]) ([shopping_list docs])
 
 [#7801]: https://github.com/home-assistant/home-assistant/pull/7801
 [#8076]: https://github.com/home-assistant/home-assistant/pull/8076

@@ -1,6 +1,6 @@
 ---
-title: "0.9: Rollershutters, locks, binary sensors and InfluxDB"
-description: Version 0.9 of Home Assistant has been released.
+title: "0.9：卷帘、门锁、二元传感器与 InfluxDB"
+description: Home Assistant 0.9 版本已发布。
 date: 2015-12-06 12:29:00 -0700
 date_formatted: "December 6, 2015"
 author: Paulus Schoutsen
@@ -11,20 +11,20 @@ categories:
 og_image: /images/blog/2015-12-release-09/facebook-09.png
 ---
 
-It's been a few weeks but we managed to polish a nice new release of Home Assistant for y'all!
+已经过去几周了，但我们为大家打磨出了一个不错的新版 Home Assistant！
 
 <img src='/images/supported_brands/homematic.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='238' /><img src='/images/supported_brands/ecobee.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='238' /><img src='/images/supported_brands/influxdb.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='238' />
 
- - New [lock component] including [Wink][lock.wink] support ([@miniconfig])
- - New [binary sensor component] including [aRest][binary_sensor.arest] and [MQTT][binary_sensor.mqtt] support ([@fabaff])
- - New rollershutter component including MQTT support ([@sfam])
- - New [InfluxDB component] to store data in InfluxDB ([@fabaff])
- - Thermostat: [Ecobee] now supported ([@nkgilley])
- - Thermostat: [Homematic] now supported ([@goir])
- - Support for [parsing JSON values] received over MQTT ([@mcdeck])
- - Bunch of bug fixes and optimizations
+ - 新增[门锁组件]，包含 [Wink][lock.wink] 支持（[@miniconfig]）
+ - 新增[二元传感器组件]，包含 [aRest][binary_sensor.arest] 和 [MQTT][binary_sensor.mqtt] 支持（[@fabaff]）
+ - 新增卷帘组件，包含 MQTT 支持（[@sfam]）
+ - 新增 [InfluxDB 组件]，可将数据存入 InfluxDB（[@fabaff]）
+ - 恒温器：现已支持 [Ecobee]（[@nkgilley]）
+ - 恒温器：现已支持 [Homematic]（[@goir]）
+ - 支持[解析通过 MQTT 接收的 JSON 值]（[@mcdeck]）
+ - 一批缺陷修复与优化
 
-To update, run `pip3 install --upgrade homeassistant`.
+如需更新，请运行 `pip3 install --upgrade homeassistant`。
 
 [lock component]: /integrations/lock/
 [lock.wink]: /integrations/wink#lock
@@ -47,4 +47,3 @@ To update, run `pip3 install --upgrade homeassistant`.
 <p class='img'>
 <img src='/images/screenshots/lock-and-rollershutter-card.png'>
 </p>
-

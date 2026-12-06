@@ -1,35 +1,35 @@
 ---
-description: Instructions on how to integrate your YouLess device into Home Assistant.
+description: 将您的 YouLess 设备集成到 Home Assistant 的说明。
 ha_release: 2021.8
 ha_domain: youless
 ---
 
-The **YouLess** {% term integration %} for Home Assistant allows you to read the meter values from sensors created by [YouLess](https://www.youless.nl/home.html).
+Home Assistant 的 **YouLess** {% term integration %} 允许您读取由 [YouLess](https://www.youless.nl/home.html) 创建的传感器的电表数值。
 
-The {% term integration %} is tested and verified for the following devices from YouLess:
+该 {% term integration %} 已针对以下 YouLess 设备进行测试和验证：
 
 - LS110
-- LS120 running PVOutput firmware
-- LS120 running Enologic firmware
+- 运行 PVOutput 固件的 LS120
+- 运行 Enologic 固件的 LS120
 
 {% include integrations/config_flow.md %}
 
-The {% term integration %} will create sensors for you to display:
+该 {% term integration %} 将创建以下传感器供您显示：
 
-- The current power usage
-- The gas meter
-- The water meter
-- The current meter value (including high and low)
-- The delivery meter value, for Solar power
+- 当前用电功率
+- 燃气表
+- 水表
+- 当前电表数值（包括高峰和低谷）
+- 输出电表数值，用于太阳能发电
 
-## Changing the IP address of the device
+## 更改设备的 IP 地址
 
-The {% term integration %} stores the hostname or IP address you entered during setup and does not update it when the device gets a different IP address: it has no reconfigure option and does not discover the device on the network. To use the new address, remove the integration entry as described below and add the integration again with the new address. The sensors keep their entity IDs, because their unique IDs are based on the device's MAC address rather than its network address.
+该 {% term integration %} 会存储您在设置时输入的主机名或 IP 地址，并且当设备获得不同的 IP 地址时不会自动更新：它没有重新配置选项，也不会在网络中发现设备。要使用新地址，请按照下述方法移除该集成条目，然后使用新地址重新添加该集成。传感器会保留其实体 ID，因为它们的唯一 ID 基于设备的 MAC 地址而非其网络地址。
 
-To avoid this, give the YouLess device a fixed IP address with a DHCP reservation in your router, or enter its hostname instead of its IP address when you set up the integration.
+为避免此问题，请在路由器中通过 DHCP 保留为 YouLess 设备分配固定的 IP 地址，或者在设置集成时输入其主机名而不是 IP 地址。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

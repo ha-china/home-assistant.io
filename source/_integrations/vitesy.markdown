@@ -1,138 +1,138 @@
 ---
-description: Instructions on how to integrate Vitesy devices into Home Assistant.
+description: 将 Vitesy 设备集成到 Home Assistant 的说明。
 ha_release: '2026.10'
 ha_domain: vitesy
 ---
 
-The **Vitesy** {% term integration %} connects Home Assistant to your [Vitesy](https://vitesy.com/) air quality devices through the Vitesy Hub cloud service.
+**Vitesy** {% term integration %} 通过 Vitesy Hub 云服务将 Home Assistant 连接到您的 [Vitesy](https://vitesy.com/) 空气质量设备。
 
-Vitesy makes smart air purifiers and air quality monitors. This integration reads the air quality score, environmental measurements, battery level and charging state, and maintenance schedule that each device in your Vitesy Hub account reports to the cloud.
+Vitesy 生产智能空气净化器和空气质量监测仪。此集成会读取您 Vitesy Hub 账户中每台设备上报到云端的空气质量评分、环境测量数据、电池电量和充电状态，以及维护计划。
 
-## Use cases
+## 使用场景
 
-- Keep an eye on the air quality inside your refrigerator and get notified when it drops.
-- Track temperature, humidity, and carbon dioxide in a room, for example to know when to open a window.
-- Track how often and how long the refrigerator door is opened.
-- Switch the purifier mode from Home Assistant, for example to boost after a grocery run.
-- Get a reminder when the purification filter is due to be cleaned or replaced.
-- Reset the maintenance reminders from Home Assistant after cleaning the filter or the refrigerator.
+- 关注冰箱内的空气质量，并在空气质量下降时收到通知。
+- 跟踪房间内的温度、湿度和二氧化碳，例如了解何时该开窗。
+- 跟踪冰箱门打开的频率和时长。
+- 从 Home Assistant 切换净化器模式，例如在采购食品回家后进行强力净化。
+- 在净化滤网需要清洁或更换时收到提醒。
+- 清洁滤网或冰箱后，从 Home Assistant 重置维护提醒。
 
-## Supported devices
+## 支持的设备
 
-The following devices are supported:
+支持以下设备：
 
-- Vitesy Shelfy (the refrigerator air purifier)
+- Vitesy Shelfy（冰箱空气净化器）
 - Vitesy Natede
 - Vitesy Eteria
 
-## Prerequisites
+## 前提条件
 
-- A Vitesy Hub account. Create one in the **Vitesy Hub** mobile app.
-- Add your device to the Vitesy Hub app and make sure it is online.
+- 一个 Vitesy Hub 账户。请在 **Vitesy Hub** 移动应用中创建。
+- 将您的设备添加到 Vitesy Hub 应用，并确保其处于在线状态。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-  description: "The email address of your Vitesy Hub account."
+  description: "您的 Vitesy Hub 账户的电子邮箱地址。"
 Password:
-  description: "The password of your Vitesy Hub account."
+  description: "您的 Vitesy Hub 账户的密码。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-Each device in your Vitesy Hub account is added as a separate device in Home Assistant, with the following entities.
+您 Vitesy Hub 账户中的每台设备都会作为单独的设备添加到 Home Assistant，并带有以下实体（entity）。
 
-### Sensors
+### 传感器
 
-- **Air quality score**
-  - **Description**: Overall air quality score reported by the device (in percent %), from 0 (poor) to 100 (excellent).
-- **Fridge temperature**
-  - **Description**: Temperature measured inside the refrigerator.
-  - **Available for**: Shelfy
-- **Door openings**
-  - **Description**: Number of refrigerator door openings counted during the latest measurement period.
-  - **Available for**: Shelfy
-- **Door open duration**
-  - **Description**: Total time the refrigerator door was open during the latest measurement period.
-  - **Available for**: Shelfy
-- **Temperature**
-  - **Description**: Temperature measured in the room.
-  - **Available for**: Natede, Eteria
-- **Humidity**
-  - **Description**: Relative humidity measured in the room.
-  - **Available for**: Natede, Eteria
-- **Volatile organic compounds parts**
-  - **Description**: Concentration of volatile organic compounds (VOC) in the air, in parts per million (ppm).
-  - **Available for**: Natede, Eteria
-- **Carbon dioxide**
-  - **Description**: Carbon dioxide (CO₂) concentration in the air, in parts per million (ppm).
-  - **Available for**: Natede, Eteria
-- **Carbon monoxide**
-  - **Description**: Carbon monoxide (CO) concentration in the air, in parts per million (ppm).
-  - **Available for**: Natede models with a carbon monoxide sensor
+- **空气质量评分**
+  - **描述**：设备上报的总体空气质量评分（以百分比 % 表示），从 0（差）到 100（优）。
+- **冰箱温度**
+  - **描述**：冰箱内部测得的温度。
+  - **适用于**：Shelfy
+- **开门次数**
+  - **描述**：最近一个测量周期内统计的冰箱门打开次数。
+  - **适用于**：Shelfy
+- **开门时长**
+  - **描述**：最近一个测量周期内冰箱门打开的总时长。
+  - **适用于**：Shelfy
+- **温度**
+  - **描述**：房间内测得的温度。
+  - **适用于**：Natede、Eteria
+- **湿度**
+  - **描述**：房间内测得的相对湿度。
+  - **适用于**：Natede、Eteria
+- **挥发性有机化合物含量**
+  - **描述**：空气中挥发性有机化合物（VOC）的浓度，单位为百万分率（ppm）。
+  - **适用于**：Natede、Eteria
+- **二氧化碳**
+  - **描述**：空气中二氧化碳（CO₂）的浓度，单位为百万分率（ppm）。
+  - **适用于**：Natede、Eteria
+- **一氧化碳**
+  - **描述**：空气中一氧化碳（CO）的浓度，单位为百万分率（ppm）。
+  - **适用于**：配备一氧化碳传感器的 Natede 型号
 - **PM2.5**
-  - **Description**: Concentration of fine particulate matter (PM2.5) in the air, in micrograms per cubic meter (µg/m³).
-  - **Available for**: Natede
-- **Battery**
-  - **Description**: Battery charge level. Shown as diagnostic information on the device page.
-  - **Available for**: Shelfy
-- **Fan speed**
-  - **Description**: Fan speed of the program the device is running: **Low**, **Medium**, or **High**. Shown as diagnostic information on the device page.
-  - **Available for**: Devices whose active program reports a fan speed
-- **Power level**
-  - **Description**: Power level of the program the device is running: **Low**, **Medium**, or **High**. Shown as diagnostic information on the device page.
-  - **Available for**: Devices whose active program reports a power level
-- **Last update**
-  - **Description**: When the device last sent a measurement to Vitesy Hub. Shown as diagnostic information on the device page. This sensor is disabled by default.
-- **Filter change due**
-  - **Description**: Date the purification filter is next due to be cleaned or replaced. Shown as diagnostic information on the device page.
-- **Fridge cleaning due**
-  - **Description**: Date the refrigerator is next due to be cleaned. Shown as diagnostic information on the device page.
-  - **Available for**: Shelfy
+  - **描述**：空气中细颗粒物（PM2.5）的浓度，单位为微克每立方米（µg/m³）。
+  - **适用于**：Natede
+- **电池**
+  - **描述**：电池电量。在设备页面上显示为诊断信息。
+  - **适用于**：Shelfy
+- **风扇转速**
+  - **描述**：设备正在运行的程序的风扇转速：**低**、**中**或**高**。在设备页面上显示为诊断信息。
+  - **适用于**：当前运行的程序会上报风扇转速的设备
+- **功率级别**
+  - **描述**：设备正在运行的程序的功率级别：**低**、**中**或**高**。在设备页面上显示为诊断信息。
+  - **适用于**：当前运行的程序会上报功率级别的设备
+- **最后更新**
+  - **描述**：设备上次向 Vitesy Hub 发送测量数据的时间。在设备页面上显示为诊断信息。此传感器默认处于禁用状态。
+- **滤网更换到期**
+  - **描述**：净化滤网下次需要清洁或更换的日期。在设备页面上显示为诊断信息。
+- **冰箱清洁到期**
+  - **描述**：冰箱下次需要清洁的日期。在设备页面上显示为诊断信息。
+  - **适用于**：Shelfy
 
-### Binary sensors
+### 二元传感器
 
-- **Charging**
-  - **Description**: Shows whether the battery is currently charging. Shown as diagnostic information on the device page.
-  - **Available for**: Shelfy
+- **充电中**
+  - **描述**：显示电池当前是否正在充电。在设备页面上显示为诊断信息。
+  - **适用于**：Shelfy
 
-### Buttons
+### 按钮
 
-- **Mark filter as changed**
-  - **Description**: Tells Vitesy Hub that you cleaned or replaced the purification filter. This starts a new maintenance period and updates the **Filter change due** date. Shown in the configuration section of the device page.
-- **Mark fridge as cleaned**
-  - **Description**: Tells Vitesy Hub that you cleaned the refrigerator. This starts a new maintenance period and updates the **Fridge cleaning due** date. Shown in the configuration section of the device page.
-  - **Available for**: Shelfy
+- **标记滤网已更换**
+  - **描述**：告知 Vitesy Hub 您已清洁或更换了净化滤网。这将开始一个新的维护周期，并更新**滤网更换到期**日期。显示在设备页面的配置部分。
+- **标记冰箱已清洁**
+  - **描述**：告知 Vitesy Hub 您已清洁了冰箱。这将开始一个新的维护周期，并更新**冰箱清洁到期**日期。显示在设备页面的配置部分。
+  - **适用于**：Shelfy
 
-### Selects
+### 选择器
 
-- **Mode**
-  - **Description**: Operating mode of the purifier: **Eco**, **Shelf**, or **Boost**. The device applies a new mode the next time it wakes up, which can take a few minutes. Until then, the select already shows the mode you chose.
-  - **Available for**: Shelfy
+- **模式**
+  - **描述**：净化器的工作模式：**Eco**、**Shelf** 或 **Boost**。设备会在下次唤醒时应用新模式，这可能需要几分钟时间。在此之前，选择器已经显示您选择的模式。
+  - **适用于**：Shelfy
 
-## Data updates
+## 数据更新
 
-The **Vitesy** integration {% term polling polls %} the Vitesy Hub cloud service every 5 minutes.
+**Vitesy** 集成每 5 分钟对 Vitesy Hub 云服务进行一次 {% term polling 轮询 %}。
 
-## Vitesy automation examples
+## Vitesy 自动化示例
 
-The sensors this integration exposes are a good basis for air quality and maintenance automations.
-Here are a few ideas to get you started.
+此集成提供的传感器是构建空气质量和维护自动化的良好基础。
+以下是一些帮助您入门的思路。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Notify when the air quality drops
+### 自动化：空气质量下降时通知
 
-Send a notification to your phone when the air quality score falls below a threshold.
+当空气质量评分低于某个阈值时，向您的手机发送通知。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Target**: Air quality score (`sensor.shelfy_air_quality_score`)
-  - **Below**: `40`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：数值状态越过阈值
+  - **目标**：空气质量评分（`sensor.shelfy_air_quality_score`）
+  - **低于**：`40`
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for notifying when the air quality drops" %}
+{% details "空气质量下降时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -153,17 +153,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Remind me to clean the filter
+### 自动化：提醒我清洁滤网
 
-Send a notification on the day the purification filter is due for maintenance.
+在净化滤网需要维护的当天发送通知。
 
-- **Trigger**: Time
-  - **Target**: Filter change due (`sensor.shelfy_filter_change_due`)
-  - **At time**: Shelfy filter change due sensor
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间
+  - **目标**：滤网更换到期（`sensor.shelfy_filter_change_due`）
+  - **在时间**：Shelfy 滤网更换到期传感器
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a filter maintenance reminder" %}
+{% details "滤网维护提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -181,45 +181,45 @@ automation: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-- Home Assistant only creates the environmental sensors that a device reports to Vitesy Hub. The exact set depends on the model and its sensor hardware.
-- The integration relies on the Vitesy Hub cloud service and needs an active internet connection.
+- Home Assistant 只会创建设备上报给 Vitesy Hub 的环境传感器。具体集合取决于设备型号及其传感器硬件。
+- 此集成依赖 Vitesy Hub 云服务，需要有效的互联网连接。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot authenticate
+### 无法进行身份验证
 
-#### Symptom: "Invalid authentication" during setup, or a reauthentication notification appears later
+#### 症状：设置过程中出现“身份验证无效”，或稍后出现重新进行身份验证的通知
 
-Setup fails with an invalid authentication message, or Home Assistant asks you to reauthenticate an entry that was working before.
+设置失败并显示身份验证无效的消息，或者 Home Assistant 要求您对之前正常工作的条目重新进行身份验证。
 
-#### Description
+#### 描述
 
-The Vitesy Hub credentials stored in Home Assistant are no longer accepted by the cloud service. This usually happens after the account password is changed in the Vitesy Hub app.
+Home Assistant 中存储的 Vitesy Hub 凭据不再被云服务接受。这通常发生在您在 Vitesy Hub 应用中更改了账户密码之后。
 
-#### Resolution
+#### 解决方法
 
-1. Confirm you can sign in to the **Vitesy Hub** mobile app with the same email and password.
-2. In Home Assistant, go to **{% my integrations title="Settings > Devices & services" %}**.
-3. Select the **Vitesy** integration.
-4. If a **Reconfigure** or **Reauthenticate** prompt is shown, follow it and enter the current password.
+1. 确认您可以使用相同的电子邮箱和密码登录 **Vitesy Hub** 移动应用。
+2. 在 Home Assistant 中，前往 **{% my integrations title="Settings > Devices & services" %}**。
+3. 选择 **Vitesy** 集成。
+4. 如果显示**重新配置**或**重新进行身份验证**提示，请按照提示操作并输入当前密码。
 
-### No devices or sensors are created
+### 未创建任何设备或传感器
 
-#### Symptom: The integration sets up, but no devices or entities appear
+#### 症状：集成已设置成功，但没有出现任何设备或实体
 
-#### Description
+#### 描述
 
-Home Assistant only creates devices for hardware that the Vitesy Hub account has reported at least once.
+Home Assistant 只会为 Vitesy Hub 账户至少上报过一次的硬件创建设备。
 
-#### Resolution
+#### 解决方法
 
-1. Open the **Vitesy Hub** mobile app and confirm the device is shown and online.
-2. Wait for the device to publish a fresh measurement, then reload the **Vitesy** integration from **Settings** > **Devices & services**.
+1. 打开 **Vitesy Hub** 移动应用，确认设备已显示且处于在线状态。
+2. 等待设备发布新的测量数据，然后从**设置** > **设备与服务**中重新加载 **Vitesy** 集成。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

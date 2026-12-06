@@ -1,80 +1,80 @@
 ---
-description: Instructions how to integrate Trafikverket WeatherStation within Home Assistant.
+description: 在 Home Assistant 中集成 Trafikverket WeatherStation 的说明。
 ha_release: 0.66
 ha_domain: trafikverket_weatherstation
 ---
 
-Showing weather information provided by [Trafikverket](https://www.trafikverket.se/) weather stations in Sweden.
+显示瑞典 [Trafikverket](https://www.trafikverket.se/) 气象站提供的天气信息。
 
-## Potential use cases
+## 潜在用例
 
-- Get weather data in general.
-- You live near a weather station and want to know the current weather conditions at home.
-- Setup automations for your car heating system. If the road is frozen along the way to work, you might want the car heating system to start earlier.
+- 获取常规天气数据。
+- 您住在气象站附近，想了解家中的当前天气状况。
+- 为您的汽车加热系统设置自动化。如果上班途中道路结冰，您可能希望汽车加热系统提前启动。
 
-## Prerequisites
+## 前提条件
 
-Please click [here](https://data.trafikverket.se/home) and register to obtain the API key.
+请点击[这里](https://data.trafikverket.se/home)注册以获取 API 密钥。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "The API key you created on the [Trafikverket open data portal](https://data.trafikverket.se/)."
+  description: "您在 [Trafikverket 开放数据门户](https://data.trafikverket.se/)上创建的 API 密钥。"
 Station:
-  description: "The name of the weather station, exactly as shown on the Trafikverket traffic information map. For example, `Arlanda`. See [Weather stations](#weather-stations) for how to find it."
+  description: "气象站的名称，与 Trafikverket 交通信息地图上显示的名称完全一致。例如，`Arlanda`。有关如何查找，请参阅[气象站](#weather-stations)。"
 {% endconfiguration_basic %}
 
-If no station has the name you entered, or more than one station matches it, the form tells you so. Check the name on the map and try again.
+如果没有气象站与您输入的名称匹配，或者有多个气象站与之匹配，表单会告知您。请在地图上核对名称后重试。
 
-To follow more than one weather station, add the integration again for each station.
+要关注多个气象站，请为每个气象站再次添加该集成。
 
-## Reconfiguration
+## 重新配置
 
-You can change the API key or switch to another weather station without removing the integration.
+您可以在不移除集成的情况下更改 API 密钥或切换到其他气象站。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Trafikverket Weather Station** integration.
-2. Next to the station entry, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
-3. Enter the new **API key** or **Station**, and select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **Trafikverket Weather Station** 集成。
+2. 在气象站条目旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reconfigure**。
+3. 输入新的 **API key** 或 **Station**，然后选择 **Submit**。
 
-## Entities provided by the integration
-- Air temperature.
-- Road temperature.
-- Dew point
-- Precipitation type.
-- Precipitation amount
-- Wind direction in degrees.
-- Wind speed
+## 该集成提供的实体
+- 气温。
+- 路面温度。
+- 露点
+- 降水类型。
+- 降水量
+- 以度为单位的风向。
+- 风速
 
-### Entities provided but not enabled by default
+### 提供但默认未启用的实体
 
-- Relative humidity
-- Maximum wind speed measured during the last 30 minutes
-- Measurement time
-- Visible distance
-- Road ice depth
-- Road snow depth
-- Road water depth
-- Road water equivalent depth
-- Wind measurement height
-- Data modified time 
+- 相对湿度
+- 过去 30 分钟内测得的最大风速
+- 测量时间
+- 可视距离
+- 路面结冰深度
+- 路面积雪深度
+- 路面积水深度
+- 路面水当量深度
+- 风测量高度
+- 数据修改时间 
 
-## Weather stations
+## 气象站
 
-To get a map of valid weather stations, open the [trafikverket website](https://www.trafikverket.se/trafikinformation/vag/?map_x=473143.67679&map_y=6622458.53332&map_z=2&map_l=100000001000000). Once you have found a station, copy its name as shown in the picture below and paste it in the **Station** field.
+要查看有效气象站的地图，请打开 [trafikverket 网站](https://www.trafikverket.se/trafikinformation/vag/?map_x=473143.67679&map_y=6622458.53332&map_z=2&map_l=100000001000000)。找到气象站后，按照下图所示复制其名称，并粘贴到 **Station** 字段中。
 
 <p class='img'>
   <img src='/images/screenshots/get_trafikverket_weather_station_example.png' />
 </p>
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Trafikverket API every 10 minutes.
+该集成每 10 分钟{% term polling polls %}一次 Trafikverket API。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-If you no longer use the API key for anything else, you can also remove it from the [Trafikverket open data portal](https://data.trafikverket.se/).
+如果您不再将此 API 密钥用于其他用途，也可以从 [Trafikverket 开放数据门户](https://data.trafikverket.se/)中将其删除。

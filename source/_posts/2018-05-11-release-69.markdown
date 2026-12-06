@@ -10,44 +10,43 @@ categories:
 - Core
 og_image: /images/blog/2018-05-0.69/components.png
 ---
-
 <a href='/integrations/#version/0.69'><img src='/images/blog/2018-05-0.69/components.png' style='border: 0;box-shadow: none;'></a>
 
-Not much time to write a great intro this time as we're hanging out at PyCon! Some fixes for the Hue and Wink colors thanks to [@amelchio]. Initial foundation for users has landed, it's not anywhere near usable. We'll keep hacking on it. Google Assistant for Home Assistant Link (formerly known as Home Assistant Cloud) now supports room hints. This will cause Google Assistant put the devices in the right groups when you link your account.
+这次没多少时间写精彩的引言，因为我们正在 PyCon 上欢聚！感谢 [@amelchio] 修复了 Hue 和 Wink 的颜色问题。用户系统的初步基础已经落地，目前还远未达到可用的程度，我们会继续完善。Home Assistant Link（前身为 Home Assistant Cloud）的 Google Assistant 现在支持房间提示（room hints）。这会让 Google Assistant 在你关联账户时把设备归入正确的分组。
 
-## New Platforms
+## 新平台
 
-- Support Xiaomi Mijia Bluetooth Wireless Temperature and Humidity Sensor ([@ratcashdev] - [#13955]) ([sensor.mitemp_bt docs]) (new-platform)
-- Move RainMachine to component/hub model ([@bachya] - [#14085]) ([rainmachine docs]) ([switch.rainmachine docs]) (breaking change) (new-platform)
-- Add Social Blade Sensor ([@meauxt] - [#14060]) ([sensor.socialblade docs]) ([sensor.uscis docs]) (new-platform)
-- Add PostNL sensor (Dutch Postal Services) ([@iMicknl] - [#12366]) (new-platform)
-- Issue/add template fans ([@giangvo] - [#12027]) ([fan.template docs]) (new-platform)
-- Matrix Chatbot ([@tinloaf] - [#13355]) ([matrix docs]) ([notify docs]) (breaking change) (new-platform)
+- 支持小米米家蓝牙温湿度传感器（[@ratcashdev] - [#13955]）（[sensor.mitemp_bt docs]）（new-platform）
+- 将 RainMachine 迁移到 component/hub 模型（[@bachya] - [#14085]）（[rainmachine docs]）（[switch.rainmachine docs]）（breaking change）（new-platform）
+- 添加 Social Blade 传感器（[@meauxt] - [#14060]）（[sensor.socialblade docs]）（[sensor.uscis docs]）（new-platform）
+- 添加 PostNL 传感器（荷兰邮政服务）（[@iMicknl] - [#12366]）（new-platform）
+- 发布/添加模板风扇（[@giangvo] - [#12027]）（[fan.template docs]）（new-platform）
+- Matrix 聊天机器人（[@tinloaf] - [#13355]）（[matrix docs]）（[notify docs]）（breaking change）（new-platform）
 
-## Release 0.69.1 - May 12
+## 0.69.1 版本 - 5 月 12 日
 
-- Fix loading of Matrix chatbot ([@tinloaf] - [#14346]) ([matrix docs])
+- 修复 Matrix 聊天机器人的加载问题（[@tinloaf] - [#14346]）（[matrix docs]）
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请务必填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 向后不兼容的更改
 
-- Pollen.com: Added attributes on top 3 allergens. This caused attribute names `primary_allergen_genus`, `primary_allergen_name` and `primary_allergen_type` to be suffixed with `_1` ([@bachya] - [#14018]) ([sensor.pollen docs]) (breaking change)
-- Add Sonos device attribute with grouping information. The `media_player.sonos` attribute `is_coordinator` has been removed; the new attribute `sonos_group` (listing all group members, coordinator first) can be used instead. ([@amelchio] - [#13553]) ([media_player.sonos docs]) (breaking change)
-- Re-implement HomematicIP cloud to async. Change of configuration schema: `name` is optional and cannot be empty. Remove of state attributes for sensors. Remove of additional sensor to show state of all found components ([@mxworm] - [#13468]) ([homematicip_cloud docs]) ([sensor.homematicip_cloud docs]) (breaking change)
-- System log: make firing event optional ([@balloob] - [#14102]) ([system_log docs]) (breaking change)
-- Converts RainMachine to hub model (part 2) ([@bachya] - [#14225]) ([rainmachine docs]) ([switch.rainmachine docs]) (breaking change)
-- Homekit: Changed device_class requirement Humidity Sensor ([@cdce8p] - [#14277]) ([homekit docs]) (breaking change)
-- The sensor unit `lux` has been replaced with `lx` for consistency. That covers the following sensor platforms: homematic, isy994, miflora, mysensors, tahoma, vera and template sensors. To add light sensors for the HomeKit component the device_class changed to illuminance. ([@cdce8p] - [#14282]) ([sensor docs]) (breaking change)
-- The Matrix notification platform now depends on the the new Matrix component. Please see the documentation for how to configure the Matrix component. ([@tinloaf] - [#13355]) ([matrix docs]) ([notify docs]) (breaking change) (new-platform)
-- Move RainMachine to component/hub model and remove Remote API. ([@bachya] - [#14085] - [#14225]) ([rainmachine docs]) ([switch.rainmachine docs]) (breaking change) (new-platform)
+- Pollen.com：为排名前三的过敏原添加了属性。这导致属性名 `primary_allergen_genus`、`primary_allergen_name` 和 `primary_allergen_type` 被加上了 `_1` 后缀（[@bachya] - [#14018]）（[sensor.pollen docs]）（breaking change）
+- 为 Sonos 设备添加包含分组信息的属性。`media_player.sonos` 属性 `is_coordinator` 已被移除；可改用新属性 `sonos_group`（列出所有组成员，协调者排在首位）。（[@amelchio] - [#13553]）（[media_player.sonos docs]）（breaking change）
+- 将 HomematicIP 云重新实现为异步。配置架构发生变更：`name` 为可选且不能为空。移除传感器的状态属性。移除用于显示所有已发现组件状态的附加传感器（[@mxworm] - [#13468]）（[homematicip_cloud docs]）（[sensor.homematicip_cloud docs]）（breaking change）
+- 系统日志：将触发事件设为可选（[@balloob] - [#14102]）（[system_log docs]）（breaking change）
+- 将 RainMachine 转换为 hub 模型（第 2 部分）（[@bachya] - [#14225]）（[rainmachine docs]）（[switch.rainmachine docs]）（breaking change）
+- Homekit：更改了湿度传感器的 device_class 要求（[@cdce8p] - [#14277]）（[homekit docs]）（breaking change）
+- 为保持一致性，传感器单位 `lux` 已被替换为 `lx`。这涉及以下传感器平台：homematic、isy994、miflora、mysensors、tahoma、vera 和 template 传感器。要为 HomeKit 组件添加光照传感器，device_class 已更改为 illuminance。（[@cdce8p] - [#14282]）（[sensor docs]）（breaking change）
+- Matrix 通知平台现在依赖于新的 Matrix 组件。请参阅文档了解如何配置 Matrix 组件。（[@tinloaf] - [#13355]）（[matrix docs]）（[notify docs]）（breaking change）（new-platform）
+- 将 RainMachine 迁移到 component/hub 模型并移除 Remote API。（[@bachya] - [#14085] - [#14225]）（[rainmachine docs]）（[switch.rainmachine docs]）（breaking change）（new-platform）
 
 ```yaml
 # New rainmachine config
@@ -58,135 +57,135 @@ rainmachine:
     zone_run_time: 240
 ```
 
-## Beta Fixes
+## Beta 修复
 
-- Add missing 'sensor' to ABODE_PLATFORMS ([@jloutsenhizer] - [#14313]) ([abode docs]) (beta fix)
-- Add debounce to move_cover ([@cdce8p] - [#14314]) ([homekit docs]) (beta fix)
-- Fix module names for custom components ([@balloob] - [#14317]) (beta fix)
-- Revert custom component loading logic ([@balloob] - [#14327]) (beta fix)
-- fix(hbmqtt): partial packets breaking hbmqtt ([@graffic] - [#14329]) ([mqtt docs]) (beta fix)
-- Ignore more loading errors ([@balloob] - [#14331]) (beta fix)
-- Ignore NaN values for influxdb ([@amelchio] - [#14347]) ([influxdb docs]) (beta fix)
+- 为 ABODE_PLATFORMS 添加缺失的 'sensor'（[@jloutsenhizer] - [#14313]）（[abode docs]）（beta fix）
+- 为 move_cover 添加防抖（[@cdce8p] - [#14314]）（[homekit docs]）（beta fix）
+- 修复自定义组件的模块名称（[@balloob] - [#14317]）（beta fix）
+- 回退自定义组件加载逻辑（[@balloob] - [#14327]）（beta fix）
+- fix(hbmqtt)：修复部分数据包导致 hbmqtt 崩溃的问题（[@graffic] - [#14329]）（[mqtt docs]）（beta fix）
+- 忽略更多加载错误（[@balloob] - [#14331]）（beta fix）
+- 忽略 influxdb 的 NaN 值（[@amelchio] - [#14347]）（[influxdb docs]）（beta fix）
 
-## All changes
+## 所有更改
 
-- Pollen.com: Added attributes on top 3 allergens ([@bachya] - [#14018]) ([sensor.pollen docs]) (breaking change)
-- Expose the condition code on condition sensors ([@maddox] - [#14011])
-- upgrade rfxtrx lib, dimming support for Lighting3 ([@Danielhiversen] - [#14026]) ([rfxtrx docs])
-- Add Accuracy to Google Location Sharing ([@rdbahm] - [#14039]) ([device_tracker docs])
-- bump gogogate2 version ([@dlbroadfoot] - [#14044]) ([cover.gogogate2 docs])
-- device_tracker.ubus: catch ConnectionError ([@stintel] - [#14045]) ([device_tracker docs])
-- Show a notification when a config entry is discovered ([@balloob] - [#14022])
-- deCONZ use forward entry setup ([@Kane610] - [#13990]) ([binary_sensor docs]) ([deconz docs]) ([scene docs]) ([sensor docs]) ([binary_sensor.deconz docs]) ([light.deconz docs]) ([scene.deconz docs]) ([sensor.deconz docs])
-- Bump pyEight version to update API & reduce connection issues ([@mezz64] - [#14058]) ([eight_sleep docs])
-- Bump locationsharinglib to 1.2.2 ([@thelittlefireman] - [#14070]) ([device_tracker docs])
-- Remove excessive debugging in webostv module ([@stephanerosi] - [#14056]) ([media_player.webostv docs])
-- Support new Xiaomi Aqara device model names and LAN protocol 2.0 ([@ileler] - [#13540]) ([xiaomi_aqara docs]) ([binary_sensor.xiaomi_aqara docs]) ([light.xiaomi_aqara docs]) ([sensor.xiaomi_aqara docs]) ([switch.xiaomi_aqara docs])
-- Add devices to Tahoma ([@thijsdejong] - [#14075]) ([tahoma docs]) ([cover.tahoma docs]) ([sensor.tahoma docs])
-- Modify weather components for "new" frontend card ([@c727] - [#14076]) ([weather.buienradar docs]) ([weather.darksky docs]) ([weather.openweathermap docs])
-- Add Sonos device attribute with grouping information ([@amelchio] - [#13553]) ([media_player.sonos docs]) (breaking change)
-- Re-implement HomematicIP cloud to async ([@mxworm] - [#13468]) ([homematicip_cloud docs]) ([sensor.homematicip_cloud docs]) (breaking change)
-- Update pyhomematic to 0.1.42 ([@danielperna84] - [#14095]) ([homematic docs])
-- Adds update file_path service to local_file camera ([@robmarkcole] - [#13976]) ([camera.local_file docs])
-- Zone component config entry support ([@Kane610] - [#14059]) ([zone docs])
-- Improve MQTT topic validation ([@OttoWinter] - [#14099]) ([mqtt docs])
-- Fix the optional friendly name of the Yeelight (Closes: #14088) ([@syssi] - [#14110]) ([light.yeelight docs])
-- Update QNAP lib to 0.2.6; handle null temps gracefully ([@colinodell] - [#14117]) ([sensor.qnap docs])
-- Support Xiaomi Mijia Bluetooth Wireless Temperature and Humidity Sensor ([@ratcashdev] - [#13955]) ([sensor.mitemp_bt docs]) (new-platform)
-- Upgrade colorlog to 3.1.4 ([@fabaff] - [#14132])
-- Move RainMachine to component/hub model ([@bachya] - [#14085]) ([rainmachine docs]) ([switch.rainmachine docs]) (breaking change) (new-platform)
-- Add support for light sensors with 'lx' unit to HomeKit ([@bieniu] - [#14131]) ([homekit docs])
-- Upgrade restrictedpython to 4.0b3 ([@fabaff] - [#14140]) ([python_script docs])
-- Logitech Pop support for emulated_hue component ([@dgraye] - [#12833]) ([emulated_hue docs])
-- Bump pyvizio to 0.0.3 ([@cgarwood] - [#14147]) ([media_player.vizio docs])
-- System log: make firing event optional ([@balloob] - [#14102]) ([system_log docs]) (breaking change)
-- Upgrade pylast to 2.2.0 ([@fabaff] - [#14139]) ([sensor.lastfm docs])
-- Upgrade sqlalchemy to 1.2.7 ([@fabaff] - [#14138])
-- Upgrade tapsaff to 0.2.0 ([@fabaff] - [#14137]) ([binary_sensor.tapsaff docs])
-- Upgrade python-telegram-bot to 10.0.2 ([@fabaff] - [#14144])
-- Upgrade youtube_dl to 2018.04.25 ([@fabaff] - [#14136]) ([media_extractor docs])
-- Clean up HomeKit accessory information characteristics ([@schmittx] - [#14114]) ([homekit docs])
-- Upgrade psutil to 5.4.5 ([@fabaff] - [#14135])
-- Fixed datetime values ([@gives1976] - [#14153]) ([sensor.sql docs])
-- deluge-components-update ([@engrbm87] - [#14016]) ([sensor.deluge docs]) ([switch.deluge docs])
-- Light mqtt_json: Add HS color support ([@OttoWinter] - [#14029]) ([light.mqtt_json docs])
-- Convert more files to async/await syntax ([@OttoWinter] - [#14142])
-- Disable eliqonline requirement ([@balloob] - [#14156]) ([sensor.eliqonline docs]) (breaking change)
-- deCONZ allow unloading of config entry ([@Kane610] - [#14115]) ([binary_sensor docs]) ([deconz docs]) ([scene docs]) ([sensor docs])
-- Upgrade netdisco to 1.4.0 ([@fabaff] - [#14152])
-- Add precipitation to OpenWeatherMap forecast ([@escoand] - [#13971]) ([weather.openweathermap docs])
-- Allow transitioning to colour temp for tradfri ([@Hate-Usernames] - [#14157])
-- Added update_interval to maxcube ([@dingusdk] - [#14143]) ([maxcube docs])
-- zha: Support remotes/buttons ([@rcloran] - [#12528]) ([zha docs]) ([binary_sensor.zha docs])
-- Upgrade numpy to 1.14.3 ([@fabaff] - [#14187]) ([binary_sensor.trend docs]) ([image_processing.opencv docs])
-- Updating darksky default update interval to 5 mins ([@msubra] - [#14195]) ([sensor.darksky docs])
-- Fix TypeError on round(self.humidity) (fixes #13116) ([@mvn23] - [#14174]) ([weather docs])
-- Add room hint support to Google Assistant cloud ([@balloob] - [#14180])
-- Update CODEOWNERS ([@pschmitt] - [#14214])
-- Fixes #14169 (Upgrade pyupnp-async to 0.1.0.2) ([@dgomes] - [#14210]) ([upnp docs])
-- zha: Clean up binary_sensor listener registration/state updates ([@rcloran] - [#14197])
-- HomematicIP cloud: Add logic to check accesspoint connection state ([@sander76] - [#14203]) ([homematicip_cloud docs])
-- Foundation for users ([@balloob] - [#13968]) ([http docs]) (new-platform)
-- Allow easy extension of websocket API ([@balloob] - [#14186]) ([frontend docs]) ([websocket_api docs])
-- Change the divisor for total consumption output ([@CM000n] - [#14215]) ([switch.fritzbox docs])
-- Upgrade mypy to 0.590 ([@fabaff] - [#14207])
-- Template Sensor add device_class support ([@OttoWinter] - [#14034]) ([sensor.template docs])
-- Add more parameters for DSMR sensor ([@rubenvandeven] - [#13967]) ([sensor.dsmr docs])
-- Support setting explicit mute value for Panasonic Viera TV ([@blackwind] - [#13954]) ([media_player.panasonic_viera docs])
-- Allow to set a desired update interval for camera_proxy_stream view ([@NovapaX] - [#13350]) ([camera docs])
-- panasonic_viera: Provide unique_id from SSDP UDN, if available ([@scop] - [#13541]) ([media_player.panasonic_viera docs])
-- Custom component loading cleanup ([@balloob] - [#14211]) (breaking change)
-- Buienradar improvements: continuous sensors and unique ID's ([@corneyl] - [#13249]) ([sensor.buienradar docs])
-- add volumio discovery ([@escoand] - [#14220]) ([media_player.volumio docs])
-- Converts RainMachine to hub model (part 2) ([@bachya] - [#14225]) ([rainmachine docs]) ([switch.rainmachine docs]) (breaking change)
-- Add MQTT Sensor device_class ([@OttoWinter] - [#14033]) ([sensor.mqtt docs])
-- Allow independent control of white level on flux_led component ([@oblogic7] - [#13985]) ([light.flux_led docs])
-- Add Social Blade Sensor ([@meauxt] - [#14060]) ([sensor.socialblade docs]) ([sensor.uscis docs]) (new-platform)
-- UPnP code cleanup ([@dgomes] - [#14235]) ([upnp docs]) ([sensor.upnp docs])
-- Improve config schema of the blackbird component ([@syssi] - [#14007]) ([media_player.blackbird docs])
-- Fix Hue color state for missing xy ([@amelchio] - [#14230]) ([light.hue docs])
-- Add support for tracking devices on Netgear access points ([@MatMaul] - [#13331]) ([device_tracker docs])
-- WUnderground unique ids ([@OttoWinter] - [#13311]) ([sensor.wunderground docs])
-- Add PostNL sensor (Dutch Postal Services) ([@iMicknl] - [#12366]) (new-platform)
-- python_openzwave update config service ([@perosb] - [#12060]) ([zwave docs])
-- Add unique_id to zwave node entity ([@andrey-git] - [#14201]) ([zwave docs])
-- Add prereqs for HomeKit Controller ([@marthoc] - [#14172])
-- Restores switch state, case the switch is optimistic ([@dgomes] - [#14151]) ([switch.mqtt docs])
-- Issue/add template fans ([@giangvo] - [#12027]) ([fan.template docs]) (new-platform)
-- HomeKit - Climate: power state on/off support ([@roiff] - [#14082]) ([homekit docs])
-- Demo Sensor - Added device_class support ([@cdce8p] - [#14269])
-- Re-enable eliqonline requirement ([@molobrakos] - [#14265]) ([sensor.eliqonline docs])
-- Add fetching camera thumbnails over websocket ([@balloob] - [#14231]) ([camera docs]) ([frontend docs]) ([image_processing docs]) ([microsoft_face docs]) ([websocket_api docs])
-- Allow fetching media player covers via websocket connection ([@balloob] - [#14233]) ([media_player docs])
-- Fix ZWave light brightness ([@cdce8p] - [#14261]) ([light.zwave docs])
-- Color fixes for Wink lights ([@amelchio] - [#14263]) ([light.wink docs])
-- fix check config not working after #14211 ([@fanthos] - [#14259])
-- Issue Template Fix CRLF ([@OttoWinter] - [#14283])
-- Upgrade attrs to 18.1.0 ([@fabaff] - [#14281])
-- Update HAP-python to 2.0.0 ([@cdce8p] - [#14278]) ([homekit docs])
-- Upgrade holidays to 0.9.5 ([@fabaff] - [#14274]) ([binary_sensor.workday docs])
-- Homekit: Changed device_class requirement Humidity Sensor ([@cdce8p] - [#14277]) ([homekit docs]) (breaking change)
-- HomeKit: Support triggered state for alarm_control_panel ([@schmittx] - [#14285]) ([homekit docs])
-- Fix filter sensor missing window_size argument ([@dgomes] - [#14252]) ([sensor.filter docs])
-- Upgrade astral to 1.6.1 ([@fabaff] - [#14297])
-- BOM Weather throttle fix ([@nickw444] - [#14234])
-- Publish attributes unconditionally ([@blackwind] - [#14179]) ([mqtt_statestream docs])
-- Sensor device classes ([@cdce8p] - [#14282]) ([sensor docs]) (breaking change)
-- Matrix Chatbot ([@tinloaf] - [#13355]) ([matrix docs]) ([notify docs]) (breaking change) (new-platform)
-- deCONZ add new device without restart ([@Kane610] - [#14221]) ([deconz docs]) ([binary_sensor.deconz docs]) ([light.deconz docs]) ([sensor.deconz docs])
-- Add alarmdotcom sensor status ([@jnewland] - [#14254])
-- Add domain to labels and count state changes to Prometheus ([@jnewland] - [#14253]) ([prometheus docs])
-- Add support for max_volume ([@relvacode] - [#13822]) ([media_player.onkyo docs])
-- Refactor ImageProcessingFaceEntity ([@robmarkcole] - [#14296]) ([image_processing docs]) ([image_processing.dlib_face_detect docs]) ([image_processing.dlib_face_identify docs]) ([image_processing.microsoft_face_detect docs]) ([image_processing.microsoft_face_identify docs])
-- Onkyo: SUPPORT_VOLUME_STEP ([@rsmeral] - [#14299]) ([media_player.onkyo docs])
-- Add All-Linking capabilities ([@teharris1] - [#14065]) ([insteon_plm docs]) ([binary_sensor.insteon_plm docs]) ([fan.insteon_plm docs]) ([light.insteon_plm docs]) ([sensor.insteon_plm docs]) ([switch.insteon_plm docs])
-- Add missing 'sensor' to ABODE_PLATFORMS ([@jloutsenhizer] - [#14313]) ([abode docs]) (beta fix)
-- Add debounce to move_cover ([@cdce8p] - [#14314]) ([homekit docs]) (beta fix)
-- Fix module names for custom components ([@balloob] - [#14317]) (beta fix)
-- Revert custom component loading logic ([@balloob] - [#14327]) (beta fix)
-- fix(hbmqtt): partial packets breaking hbmqtt ([@graffic] - [#14329]) ([mqtt docs]) (beta fix)
-- Ignore more loading errors ([@balloob] - [#14331]) (beta fix)
-- Ignore NaN values for influxdb ([@amelchio] - [#14347]) ([influxdb docs]) (beta fix)
+- Pollen.com：为排名前三的过敏原添加属性（[@bachya] - [#14018]）（[sensor.pollen docs]）（breaking change）
+- 在条件传感器上公开条件代码（[@maddox] - [#14011]）
+- 升级 rfxtrx 库，为 Lighting3 提供调光支持（[@Danielhiversen] - [#14026]）（[rfxtrx docs]）
+- 为 Google 位置共享添加精度信息（[@rdbahm] - [#14039]）（[device_tracker docs]）
+- 升级 gogogate2 版本（[@dlbroadfoot] - [#14044]）（[cover.gogogate2 docs]）
+- device_tracker.ubus：捕获 ConnectionError（[@stintel] - [#14045]）（[device_tracker docs]）
+- 发现配置条目时显示通知（[@balloob] - [#14022]）
+- deCONZ 使用 forward entry setup（[@Kane610] - [#13990]）（[binary_sensor docs]）（[deconz docs]）（[scene docs]）（[sensor docs]）（[binary_sensor.deconz docs]）（[light.deconz docs]）（[scene.deconz docs]）（[sensor.deconz docs]）
+- 升级 pyEight 版本以更新 API 并减少连接问题（[@mezz64] - [#14058]）（[eight_sleep docs]）
+- 将 locationsharinglib 升级到 1.2.2（[@thelittlefireman] - [#14070]）（[device_tracker docs]）
+- 移除 webostv 模块中过多的调试信息（[@stephanerosi] - [#14056]）（[media_player.webostv docs]）
+- 支持新的小米 Aqara 设备型号名称和 LAN 协议 2.0（[@ileler] - [#13540]）（[xiaomi_aqara docs]）（[binary_sensor.xiaomi_aqara docs]）（[light.xiaomi_aqara docs]）（[sensor.xiaomi_aqara docs]）（[switch.xiaomi_aqara docs]）
+- 为 Tahoma 添加设备（[@thijsdejong] - [#14075]）（[tahoma docs]）（[cover.tahoma docs]）（[sensor.tahoma docs]）
+- 为"新"前端卡片修改天气组件（[@c727] - [#14076]）（[weather.buienradar docs]）（[weather.darksky docs]）（[weather.openweathermap docs]）
+- 为 Sonos 设备添加包含分组信息的属性（[@amelchio] - [#13553]）（[media_player.sonos docs]）（breaking change）
+- 将 HomematicIP 云重新实现为异步（[@mxworm] - [#13468]）（[homematicip_cloud docs]）（[sensor.homematicip_cloud docs]）（breaking change）
+- 将 pyhomematic 更新到 0.1.42（[@danielperna84] - [#14095]）（[homematic docs]）
+- 为 local_file 摄像头添加 update file_path 服务（[@robmarkcole] - [#13976]）（[camera.local_file docs]）
+- 地理位置区域组件支持配置条目（[@Kane610] - [#14059]）（[zone docs]）
+- 改进 MQTT 主题验证（[@OttoWinter] - [#14099]）（[mqtt docs]）
+- 修复 Yeelight 的可选友好名称（关闭：#14088）（[@syssi] - [#14110]）（[light.yeelight docs]）
+- 将 QNAP 库更新到 0.2.6；优雅地处理空温度值（[@colinodell] - [#14117]）（[sensor.qnap docs]）
+- 支持小米米家蓝牙温湿度传感器（[@ratcashdev] - [#13955]）（[sensor.mitemp_bt docs]）（new-platform）
+- 将 colorlog 升级到 3.1.4（[@fabaff] - [#14132]）
+- 将 RainMachine 迁移到 component/hub 模型（[@bachya] - [#14085]）（[rainmachine docs]）（[switch.rainmachine docs]）（breaking change）（new-platform）
+- 为 HomeKit 添加对 'lx' 单位光照传感器的支持（[@bieniu] - [#14131]）（[homekit docs]）
+- 将 restrictedpython 升级到 4.0b3（[@fabaff] - [#14140]）（[python_script docs]）
+- 为 emulated_hue 组件提供 Logitech Pop 支持（[@dgraye] - [#12833]）（[emulated_hue docs]）
+- 将 pyvizio 升级到 0.0.3（[@cgarwood] - [#14147]）（[media_player.vizio docs]）
+- 系统日志：将触发事件设为可选（[@balloob] - [#14102]）（[system_log docs]）（breaking change）
+- 将 pylast 升级到 2.2.0（[@fabaff] - [#14139]）（[sensor.lastfm docs]）
+- 将 sqlalchemy 升级到 1.2.7（[@fabaff] - [#14138]）
+- 将 tapsaff 升级到 0.2.0（[@fabaff] - [#14137]）（[binary_sensor.tapsaff docs]）
+- 将 python-telegram-bot 升级到 10.0.2（[@fabaff] - [#14144]）
+- 将 youtube_dl 升级到 2018.04.25（[@fabaff] - [#14136]）（[media_extractor docs]）
+- 清理 HomeKit 配件信息特征（[@schmittx] - [#14114]）（[homekit docs]）
+- 将 psutil 升级到 5.4.5（[@fabaff] - [#14135]）
+- 修复日期时间值（[@gives1976] - [#14153]）（[sensor.sql docs]）
+- deluge 组件更新（[@engrbm87] - [#14016]）（[sensor.deluge docs]）（[switch.deluge docs]）
+- Light mqtt_json：添加 HS 颜色支持（[@OttoWinter] - [#14029]）（[light.mqtt_json docs]）
+- 将更多文件转换为 async/await 语法（[@OttoWinter] - [#14142]）
+- 禁用 eliqonline 依赖（[@balloob] - [#14156]）（[sensor.eliqonline docs]）（breaking change）
+- deCONZ 允许卸载配置条目（[@Kane610] - [#14115]）（[binary_sensor docs]）（[deconz docs]）（[scene docs]）（[sensor docs]）
+- 将 netdisco 升级到 1.4.0（[@fabaff] - [#14152]）
+- 为 OpenWeatherMap 预报添加降水量（[@escoand] - [#13971]）（[weather.openweathermap docs]）
+- 允许 tradfri 过渡到色温（[@Hate-Usernames] - [#14157]）
+- 为 maxcube 添加 update_interval（[@dingusdk] - [#14143]）（[maxcube docs]）
+- zha：支持遥控器/按钮（[@rcloran] - [#12528]）（[zha docs]）（[binary_sensor.zha docs]）
+- 将 numpy 升级到 1.14.3（[@fabaff] - [#14187]）（[binary_sensor.trend docs]）（[image_processing.opencv docs]）
+- 将 darksky 默认更新间隔更改为 5 分钟（[@msubra] - [#14195]）（[sensor.darksky docs]）
+- 修复 round(self.humidity) 上的 TypeError（修复 #13116）（[@mvn23] - [#14174]）（[weather docs]）
+- 为 Google Assistant 云添加房间提示支持（[@balloob] - [#14180]）
+- 更新 CODEOWNERS（[@pschmitt] - [#14214]）
+- 修复 #14169（将 pyupnp-async 升级到 0.1.0.2）（[@dgomes] - [#14210]）（[upnp docs]）
+- zha：清理 binary_sensor 监听器注册/状态更新（[@rcloran] - [#14197]）
+- HomematicIP 云：添加检查接入点连接状态的逻辑（[@sander76] - [#14203]）（[homematicip_cloud docs]）
+- 用户系统基础（[@balloob] - [#13968]）（[http docs]）（new-platform）
+- 允许轻松扩展 websocket API（[@balloob] - [#14186]）（[frontend docs]）（[websocket_api docs]）
+- 更改总能耗输出的除数（[@CM000n] - [#14215]）（[switch.fritzbox docs]）
+- 将 mypy 升级到 0.590（[@fabaff] - [#14207]）
+- 模板传感器添加 device_class 支持（[@OttoWinter] - [#14034]）（[sensor.template docs]）
+- 为 DSMR 传感器添加更多参数（[@rubenvandeven] - [#13967]）（[sensor.dsmr docs]）
+- 支持为松下 Viera 电视设置显式静音值（[@blackwind] - [#13954]）（[media_player.panasonic_viera docs]）
+- 允许为 camera_proxy_stream 视图设置所需的更新间隔（[@NovapaX] - [#13350]）（[camera docs]）
+- panasonic_viera：如果可用，从 SSDP UDN 提供 unique_id（[@scop] - [#13541]）（[media_player.panasonic_viera docs]）
+- 自定义组件加载清理（[@balloob] - [#14211]）（breaking change）
+- Buienradar 改进：连续传感器和唯一 ID（[@corneyl] - [#13249]）（[sensor.buienradar docs]）
+- 添加 volumio 发现（[@escoand] - [#14220]）（[media_player.volumio docs]）
+- 将 RainMachine 转换为 hub 模型（第 2 部分）（[@bachya] - [#14225]）（[rainmachine docs]）（[switch.rainmachine docs]）（breaking change）
+- 添加 MQTT 传感器 device_class（[@OttoWinter] - [#14033]）（[sensor.mqtt docs]）
+- 允许在 flux_led 组件上独立控制白色亮度（[@oblogic7] - [#13985]）（[light.flux_led docs]）
+- 添加 Social Blade 传感器（[@meauxt] - [#14060]）（[sensor.socialblade docs]）（[sensor.uscis docs]）（new-platform）
+- UPnP 代码清理（[@dgomes] - [#14235]）（[upnp docs]）（[sensor.upnp docs]）
+- 改进 blackbird 组件的配置架构（[@syssi] - [#14007]）（[media_player.blackbird docs]）
+- 修复缺少 xy 时 Hue 的颜色状态（[@amelchio] - [#14230]）（[light.hue docs]）
+- 添加对 Netgear 接入点上设备跟踪的支持（[@MatMaul] - [#13331]）（[device_tracker docs]）
+- WUnderground 唯一 ID（[@OttoWinter] - [#13311]）（[sensor.wunderground docs]）
+- 添加 PostNL 传感器（荷兰邮政服务）（[@iMicknl] - [#12366]）（new-platform）
+- python_openzwave 更新配置服务（[@perosb] - [#12060]）（[zwave docs]）
+- 为 zwave 节点实体添加 unique_id（[@andrey-git] - [#14201]）（[zwave docs]）
+- 为 HomeKit Controller 添加前置条件（[@marthoc] - [#14172]）
+- 在开关为乐观模式时恢复开关状态（[@dgomes] - [#14151]）（[switch.mqtt docs]）
+- 发布/添加模板风扇（[@giangvo] - [#12027]）（[fan.template docs]）（new-platform）
+- HomeKit - 空调：支持电源开/关状态（[@roiff] - [#14082]）（[homekit docs]）
+- 演示传感器 - 添加 device_class 支持（[@cdce8p] - [#14269]）
+- 重新启用 eliqonline 依赖（[@molobrakos] - [#14265]）（[sensor.eliqonline docs]）
+- 添加通过 websocket 获取摄像头缩略图的功能（[@balloob] - [#14231]）（[camera docs]）（[frontend docs]）（[image_processing docs]）（[microsoft_face docs]）（[websocket_api docs]）
+- 允许通过 websocket 连接获取媒体播放器封面（[@balloob] - [#14233]）（[media_player docs]）
+- 修复 ZWave 灯亮度（[@cdce8p] - [#14261]）（[light.zwave docs]）
+- 修复 Wink 灯的颜色问题（[@amelchio] - [#14263]）（[light.wink docs]）
+- 修复 #14211 之后 check config 不工作的问题（[@fanthos] - [#14259]）
+- 问题模板修复 CRLF（[@OttoWinter] - [#14283]）
+- 将 attrs 升级到 18.1.0（[@fabaff] - [#14281]）
+- 将 HAP-python 更新到 2.0.0（[@cdce8p] - [#14278]）（[homekit docs]）
+- 将 holidays 升级到 0.9.5（[@fabaff] - [#14274]）（[binary_sensor.workday docs]）
+- Homekit：更改了湿度传感器的 device_class 要求（[@cdce8p] - [#14277]）（[homekit docs]）（breaking change）
+- HomeKit：为 alarm_control_panel 支持触发状态（[@schmittx] - [#14285]）（[homekit docs]）
+- 修复 filter 传感器缺少 window_size 参数的问题（[@dgomes] - [#14252]）（[sensor.filter docs]）
+- 将 astral 升级到 1.6.1（[@fabaff] - [#14297]）
+- BOM 天气节流修复（[@nickw444] - [#14234]）
+- 无条件发布属性（[@blackwind] - [#14179]）（[mqtt_statestream docs]）
+- 传感器 device_class（[@cdce8p] - [#14282]）（[sensor docs]）（breaking change）
+- Matrix 聊天机器人（[@tinloaf] - [#13355]）（[matrix docs]）（[notify docs]）（breaking change）（new-platform）
+- deCONZ 无需重启即可添加新设备（[@Kane610] - [#14221]）（[deconz docs]）（[binary_sensor.deconz docs]）（[light.deconz docs]）（[sensor.deconz docs]）
+- 添加 alarmdotcom 传感器状态（[@jnewland] - [#14254]）
+- 为 Prometheus 添加标签的 domain 并统计状态变更次数（[@jnewland] - [#14253]）（[prometheus docs]）
+- 添加对 max_volume 的支持（[@relvacode] - [#13822]）（[media_player.onkyo docs]）
+- 重构 ImageProcessingFaceEntity（[@robmarkcole] - [#14296]）（[image_processing docs]）（[image_processing.dlib_face_detect docs]）（[image_processing.dlib_face_identify docs]）（[image_processing.microsoft_face_detect docs]）（[image_processing.microsoft_face_identify docs]）
+- Onkyo：SUPPORT_VOLUME_STEP（[@rsmeral] - [#14299]）（[media_player.onkyo docs]）
+- 添加 All-Linking 功能（[@teharris1] - [#14065]）（[insteon_plm docs]）（[binary_sensor.insteon_plm docs]）（[fan.insteon_plm docs]）（[light.insteon_plm docs]）（[sensor.insteon_plm docs]）（[switch.insteon_plm docs]）
+- 为 ABODE_PLATFORMS 添加缺失的 'sensor'（[@jloutsenhizer] - [#14313]）（[abode docs]）（beta fix）
+- 为 move_cover 添加防抖（[@cdce8p] - [#14314]）（[homekit docs]）（beta fix）
+- 修复自定义组件的模块名称（[@balloob] - [#14317]）（beta fix）
+- 回退自定义组件加载逻辑（[@balloob] - [#14327]）（beta fix）
+- fix(hbmqtt)：修复部分数据包导致 hbmqtt 崩溃的问题（[@graffic] - [#14329]）（[mqtt docs]）（beta fix）
+- 忽略更多加载错误（[@balloob] - [#14331]）（beta fix）
+- 忽略 influxdb 的 NaN 值（[@amelchio] - [#14347]）（[influxdb docs]）（beta fix）
 
 [#12027]: https://github.com/home-assistant/home-assistant/pull/12027
 [#12060]: https://github.com/home-assistant/home-assistant/pull/12060

@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to integrate Italian Railroads data (from ViaggiaTreno API) into Home Assistant.
+description: 将意大利铁路数据（来自 ViaggiaTreno API）集成到 Home Assistant 的方法。
 ha_release: 0.58
 ha_domain: viaggiatreno
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Trenitalia ViaggiaTreno** {% term integration %} will give you information about configured train ids and stations using the public [ViaggiaTreno](http://viaggiatreno.it) API.
+**Trenitalia ViaggiaTreno** {% term integration %} 将通过公开的 [ViaggiaTreno](http://viaggiatreno.it) API 为您提供已配置车次编号和车站的相关信息。
 
-To activate the {% term integration %}, you need at least two parameters: the `train_id` and the `station_id`.
+要启用该 {% term integration %}，您至少需要两个参数：`train_id` 和 `station_id`。
 
-The first is available just looking at the [ViaggiaTreno](http://viaggiatreno.it/) timetable, the latter can be obtained using the dedicated API endpoint:
+前者只需查看 [ViaggiaTreno](http://viaggiatreno.it/) 时刻表即可获得，后者可以通过专用的 API 端点获取：
 `http://www.viaggiatreno.it/infomobilita/resteasy/viaggiatreno/autocompletaStazione/<Station name>`
-(e.g., `http://www.viaggiatreno.it/infomobilita/resteasy/viaggiatreno/autocompletaStazione/ROMA` will list all station names (with ids) that starts with *ROMA*).
+（例如，`http://www.viaggiatreno.it/infomobilita/resteasy/viaggiatreno/autocompletaStazione/ROMA` 将列出所有以 *ROMA* 开头的车站名称（及其编号））。
 
 {% note %}
-The `station_id` is referred to the train's **departing station**. If a train number does not match with the station id, no data will be returned to the sensor.
+`station_id` 指的是列车的**出发车站**。如果车次编号与车站编号不匹配，传感器将不会返回任何数据。
 {% endnote %}
 
-Then add the data to your {% term "`configuration.yaml`" %} file.
+然后将数据添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -32,26 +32,26 @@ sensor:
 
 {% configuration %}
 train_id:
-  description: The ID of the train.
+  description: 车次的 ID。
   required: true
   type: integer
 station_id:
-  description: The ID of the starting station.
+  description: 出发车站的 ID。
   required: true
   type: integer
 train_name:
-  description: The name of the sensor. Defaults to 'Train <train id> from <station id>'.
+  description: 传感器的名称。默认为 'Train <train id> from <station id>'。
   required: false
   type: string
 {% endconfiguration %}
 
 {% note %}
-In a future implementation, the station name could be used to automatically search best-matching station id, without the need to specify it.
+在未来的实现中，可以使用车站名称自动搜索最匹配的车站编号，而无需手动指定。
 {% endnote %}
 
-The public timetables are coming from [ViaggiaTreno](http://viaggiatreno.it).
+公开的时刻表数据来自 [ViaggiaTreno](http://viaggiatreno.it)。
 
 {% note %}
-Instructions (in Italian) for the API are available at:
+API 的使用说明（意大利语）可在以下地址获取：
 https://github.com/bluviolin/TrainMonitor/wiki/API-del-sistema-Viaggiatreno
 {% endnote %}

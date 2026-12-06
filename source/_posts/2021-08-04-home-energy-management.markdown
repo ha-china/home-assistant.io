@@ -11,121 +11,120 @@ categories:
 - Announcements
 og_image: /images/blog/2021-08-energy/social.png
 ---
-
-_TL; DR: We're adding energy management and [it's awesome](https://demo.home-assistant.io/#/energy). Created two products to read out electricity meters: [SlimmeLezer](https://www.slimmelezer.nl) for P1 ports & [Home Assistant Glow](https://github.com/klaasnicolaas/home-assistant-glow) for activity LEDs. Upgraded most of the [existing energy integrations](/integrations/#energy) to be compatible._
+_TL; DR：我们正在添加能源管理功能，[它非常棒](https://demo.home-assistant.io/#/energy)。我们创建了两款用于读取电表的产品：适用于 P1 端口的 [SlimmeLezer](https://www.slimmelezer.nl) 和适用于活动指示灯的 [Home Assistant Glow](https://github.com/klaasnicolaas/home-assistant-glow)。大多数[现有的能源集成](/integrations/#energy)都已升级以兼容此功能。_
 
 <img src='/images/blog/2021-08-energy/social.png' style='border: 0;box-shadow: none;'>
 
-The world is in a climate crisis. Global warming is a reality and the weather is getting unpredictable. Our way of living needs to change, at all levels. I am worried that the climate crisis is something that the world is going to try to solve too late and after irreversible damages have already been done.
+世界正处于气候危机之中。全球变暖已成为现实，天气也变得越来越难以预测。我们的生活方式需要改变，在各个层面上都需要改变。我担心的是，世界会在不可逆转的损害已经造成之后，才迟迟着手解决气候危机。
 
-So with Home Assistant we want to do our part to help take on the climate crisis, and help you do the same. One part of fighting the climate crisis is making sure our homes are energy efficient and use low-carbon energy sources.
+因此，我们希望借助 Home Assistant 尽自己的一份力量来应对气候危机，并帮助你也这样做。应对气候危机的一部分，就是确保我们的住宅具有能源效率，并使用低碳能源。
 
-Starting today, Home Assistant is adding official support for home energy management. Our energy management will help users monitor the energy usage, transition to sustainable energy and save money.
+从今天开始，Home Assistant 将正式支持家庭能源管理。我们的能源管理功能将帮助用户监控能源使用情况、向可持续能源过渡并节省开支。
 
 <p class='img'>
 <img src='/images/blog/2021-08-energy/architecture.png' alt='Diagram how both home automation and energy management use the same data.'>
-Home automation and energy management are built on top of knowing what devices are doing
+家庭自动化和能源管理都建立在了解设备运行状况的基础之上
 </p>
 
-## Energy management and Home Assistant in context
+## 能源管理与 Home Assistant 的背景
 
-Bill Gates was recently interviewed by Marques Brownlee (MKBHD) and talked about how intelligent homes are needed to make smart cities. And how all of this starts with energy management in the home. The interview is 3 minutes and worth watching:
+Bill Gates 最近接受了 Marques Brownlee（MKBHD）的采访，谈到了为什么需要智能住宅来打造智慧城市，以及这一切如何始于家庭中的能源管理。这段采访只有 3 分钟，值得一看：
 
 <div class="videoWrapper">
   <iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/ccnlAVDXd7k?start=978" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 </div>
 
-Home Assistant won’t have all the answers when it comes to energy management, at least not right away. But we have two key things going for us that makes us the perfect platform to choose for your energy management:
+在能源管理方面，Home Assistant 不会拥有所有答案，至少不会马上拥有。但我们有两个关键优势，使我们成为你进行能源管理的完美平台选择：
 
-The first is that we’re completely open. This means that with Home Assistant, anyone can use [the source](https://github.com/home-assistant/core) or [its collected data](https://data.home-assistant.io/) and build anything with it. We already see this happening: the [European federation of citizen energy cooperatives](https://www.rescoop.eu/) is using Home Assistant to build [energy management software tailored for communities](https://www.rescoopvpp.eu/blog/presenting-the-cofy-box). We are part of a rich ecosystem with many different approaches, all connected with Home Assistant.
+第一，我们完全开放。这意味着任何人都可以使用 Home Assistant 的[源代码](https://github.com/home-assistant/core)或[其收集的数据](https://data.home-assistant.io/)，并以此构建任何东西。我们已经看到这种情况正在发生：[欧洲公民能源合作社联合会](https://www.rescoop.eu/)正在使用 Home Assistant 构建[为社区量身定制的能源管理软件](https://www.rescoopvpp.eu/blog/presenting-the-cofy-box)。我们是一个丰富生态系统的一部分，其中有许多不同的方式，全都与 Home Assistant 相连。
 
-The second thing is that we have a passionate and global community that wants to make their homes the best it can be. A community that revolves around building and sharing their own hardware and software to be able to achieve their goals. Through experimentation and iteration we will be able to improve energy management over time to fit our needs – there are no investors to satisfy.
+第二，我们拥有一个充满热情的全球社区，社区成员希望把自己的家打造成最好的样子。这个社区围绕构建和分享自己的软硬件而运转，以实现他们的目标。通过实验和迭代，我们将能够随着时间推移不断改进能源管理，使其符合我们的需求——没有需要讨好的投资者。
 
-When it comes to your home, Home Assistant is the best platform to manage it and figure out what works and what doesn’t.
+说到你的家，Home Assistant 是管理它、弄清楚什么有效什么无效的最佳平台。
 
 <!--more-->
 
-## Energy Dashboard
+## 能源仪表盘
 
-Today's release of [Home Assistant Core 2021.8](/blog/2021/08/04/release-20218/) contains a new energy dashboard ([demo](https://demo.home-assistant.io/#/energy)). The goal is to make it super easy for users to get insight into their energy usage. The dashboard has been designed to see at a quick glance how you're doing today, with the option to also break down per hour to see what happened when. It also includes indicators to help you identify your reliance on the grid and if adding energy storage would help your situation.
+今天发布的 [Home Assistant Core 2021.8](/blog/2021/08/04/release-20218/) 包含了一个新的能源仪表盘（[演示](https://demo.home-assistant.io/#/energy)）。其目标是让用户能够非常轻松地了解自己的能源使用情况。该仪表盘的设计让你可以一目了然地查看今天的用电情况，还可以按小时细分，查看什么时间发生了什么。它还包含一些指标，帮助你了解自己对电网的依赖程度，以及添加储能设备是否能改善你的情况。
 
 <p class='img'>
 <img src='/images/blog/2021-08-energy/sidebar-widgets.png'>
-(above) Different ways of looking at your consumption will help you better understand your energy usage<br>
-(below) The energy usage graph shows per hour how much energy you used from the grid, how much energy you produced and how much of that energy went back to the grid.
+（上图）从不同角度查看你的用电情况，有助于你更好地了解自己的能源使用<br>
+（下图）能源使用图表按小时显示你从电网使用了多少能源、你生产了多少能源，以及其中多少能源回馈到了电网。
 <img src='/images/blog/2021-08-energy/energy-usage.png'>
 </p>
 
 
-Users will be able to see at a glance what sources of energy have been used in their home. This insight includes the carbon intensity of the electricity being consumed from the grid, which is available thanks to [electricityMap](https://www.electricitymap.org/).
+用户将能够一目了然地看到家中使用了哪些能源。这些信息包括从电网获取的电力的碳强度，这要感谢 [electricityMap](https://www.electricitymap.org/)。
 
-If users have solar panels they can set up the [Forecast.Solar](https://www.forecast.solar) integration which allows users to see at a glance how today’s production is going to be. This enables users to schedule when to charge their electric car or heat extra water.
+如果用户拥有太阳能电池板，他们可以设置 [Forecast.Solar](https://www.forecast.solar) 集成，从而一目了然地看到今天的发电量情况。这使用户能够安排何时为电动汽车充电或额外加热水。
 
 <img src='/images/blog/2021-08-energy/solar-production.png' style='border: 0;box-shadow: none;'><br>
 
-Energy management is complicated, so we made sure that our energy settings are as easy as it can be. They are accompanied with [documentation](/docs/energy/) to further explain the different concepts.
+能源管理很复杂，因此我们确保能源设置尽可能简单易用。我们还提供了[文档](/docs/energy/)，进一步解释各种不同的概念。
 
-Users can configure their consumption and production and Home Assistant will do the rest. Home Assistant can pull in energy data from any supported hardware such as smart energy meters, inverters, CT clamps, pulse monitors and smart plugs.
+用户只需配置自己的用电和发电情况，剩下的就交给 Home Assistant。Home Assistant 可以从任何受支持的硬件（如智能电表、逆变器、CT 钳形表、脉冲监测器和智能插座）获取能源数据。
 
 <p class='img'>
 <img src='/images/blog/2021-08-energy/config-dialogs.png'>
-The configuration is separated into different sections.
+配置分为不同的部分。
 </p>
 
-## Hardware
+## 硬件
 
-Home Assistant is vendor agnostic and there is no vendor lock-in. You can use any hardware that you want. We’ve already upgraded many of the [existing integrations for energy monitoring](/integrations/#energy) to work out of the box with energy management.
+Home Assistant 不依赖任何厂商，也不存在厂商锁定。你可以使用任何你想要的硬件。我们已经升级了许多[现有的能源监控集成](/integrations/#energy)，使其可以与能源管理开箱即用。
 
-Besides supporting existing integrations, we’ve also created two open-source hardware projects to help you get your energy data into Home Assistant.
+除了支持现有集成之外，我们还创建了两个开源硬件项目，帮助你将能源数据接入 Home Assistant。
 
 ### Slimme Lezer
 
-Most energy meters in the Netherlands, Belgium and Luxembourg have a P1 port on their energy meter. This port provides real-time usage statistics.
+荷兰、比利时和卢森堡的大多数电表上都有一个 P1 端口。该端口提供实时的用电统计数据。
 
-Together with [Marcel Zuidwijk](https://www.zuidwijk.com) we have designed and developed [SlimmeLezer](https://www.slimmelezer.nl). This product, based on [ESPHome](https://esphome.io), will make all P1 data instantly available in Home Assistant. P1 ports using the DSMR v5 protocol will also be able to power this device directly, so you don’t need an external charger. The SlimmeLezer firmware is fully open source.
+我们与 [Marcel Zuidwijk](https://www.zuidwijk.com) 合作设计并开发了 [SlimmeLezer](https://www.slimmelezer.nl)。这款基于 [ESPHome](https://esphome.io) 的产品可以让所有 P1 数据即时在 Home Assistant 中可用。使用 DSMR v5 协议的 P1 端口还可以直接为该设备供电，因此你不需要外部电源。SlimmeLezer 的固件完全开源。
 
-[Buy a SlimmeLezer](https://www.slimmelezer.nl)
+[购买 SlimmeLezer](https://www.slimmelezer.nl)
 
-[SlimmeLezer on GitHub](https://www.github.com/zuidwijk/dsmr/)
+[GitHub 上的 SlimmeLezer](https://www.github.com/zuidwijk/dsmr/)
 
-![Photo of SlimmeLezer attached to a smart electricity meter](/images/docs/energy/slimmelezer.jpg)
+![SlimmeLezer 连接到智能电表的照片](/images/docs/energy/slimmelezer.jpg)
 
 ### Home Assistant Glow
 
-Most energy meters will flash a small light when a fixed amount of energy has been consumed. Home Assistant Glow monitors this light and brings it as a consumption sensor into Home Assistant.
+大多数电表在消耗固定数量的电能时会闪烁一盏小灯。Home Assistant Glow 会监测这盏灯，并将其作为用电传感器接入 Home Assistant。
 
-Home Assistant Glow is powered by [ESPHome](https://esphome.io). Both firmware and case are fully open source and it is relatively straightforward to make your own with the included guide.
+Home Assistant Glow 由 [ESPHome](https://esphome.io) 驱动。固件和外壳都完全开源，按照随附的指南自己动手制作也相对简单。
 
-The Home Assistant Glow was designed and developed by [Klaas Schoute](https://github.com/klaasnicolaas) as part of his internship at [Nabu Casa](https://www.nabucasa.com).
+Home Assistant Glow 由 [Klaas Schoute](https://github.com/klaasnicolaas) 设计和开发，是他在 [Nabu Casa](https://www.nabucasa.com) 实习期间的工作成果之一。
 
-[Home Assistant Glow on GitHub](https://github.com/klaasnicolaas/home-assistant-glow)
+[GitHub 上的 Home Assistant Glow](https://github.com/klaasnicolaas/home-assistant-glow)
 
-![Photo of Home Assistant Glow attached to an electricity meter](/images/docs/energy/home-assistant-glow.jpg)
+![Home Assistant Glow 连接到电表的照片](/images/docs/energy/home-assistant-glow.jpg)
 
-### This is only the beginning
+### 这仅仅是个开始
 
-Today we released the very first version of energy management in Home Assistant 2021.8. We have many ideas that we're going to add in the next couple of releases.
+今天，我们随 Home Assistant 2021.8 发布了能源管理的第一个版本。我们有许多想法，将在接下来的几个版本中陆续添加。
 
-If you're interested in helping out, don't hesitate to stop by the new #devs_energy channel on [our Discord server](/join-chat).
+如果你有兴趣提供帮助，欢迎随时到[我们的 Discord 服务器](/join-chat)上的新频道 #devs_energy 看看。
 
-### New possibilities for advanced users
+### 为高级用户带来的新可能
 
-Every home is different and so are the needs of individual users. The energy management feature in Home Assistant is created with existing Home Assistant building blocks: Lovelace & Data storage. This means that our advanced users can choose to build up their own dashboards and use [the pieces from the energy dashboard](/dashboards/energy/) that they like.
+每个家庭都不同，每个用户的需求也各不相同。Home Assistant 的能源管理功能是使用现有的 Home Assistant 构建模块创建的：Lovelace 和数据存储。这意味着我们的高级用户可以选择构建自己的仪表盘，并使用能源仪表盘中[他们喜欢的组件](/dashboards/energy/)。
 
-On top of that, advanced users will have access to the new [long-term statistics](/dashboards/statistics-graph/) that have been added to Home Assistant. This data allows you to easily monitor most sensor data over long periods of time, not just energy data.
+除此之外，高级用户还可以使用 Home Assistant 新增的[长期统计数据](/dashboards/statistics-graph/)。这些数据让你可以轻松地长期监控大多数传感器数据，而不仅仅是能源数据。
 
-### Thank you community
+### 感谢社区
 
-Our home energy management has been in the making for over six months and many people and companies around the world have contributed to making this a success.
+我们的家庭能源管理功能已经开发了六个多月，世界各地许多人和公司都为它的成功做出了贡献。
 
-We’ve upgraded how Home Assistant stores data, renders charts and enhanced many other parts. We also extended the sensor model in ESPHome and added new features to make it possible to create devices that work out of the box with energy management. It’s been a lot of work by a lot of people and I am very proud of what we have been able to accomplish.
+我们升级了 Home Assistant 存储数据和渲染图表的方式，并改进了许多其他部分。我们还扩展了 ESPHome 中的传感器模型，并添加了新功能，使创建能够与能源管理开箱即用的设备成为可能。这是许多人付出大量努力的成果，我为我们所取得的成就感到非常自豪。
 
-It shows that open source works: when you bring a group of people together that are passionate about something, great things can be made.
+这证明了开源是有效的：当你把一群对某件事充满热情的人聚集在一起时，就能创造出伟大的东西。
 
-I want to give a special thanks to [Klaas Schoute](https://github.com/klaasnicolaas) who started the initial research as part of his internship at [Nabu Casa](https://www.nabucasa.com). He researched available solutions, created his own solutions ([Home Assistant Glow](https://github.com/klaasnicolaas/home-assistant-glow)), held in-depth interviews with 20 Home Assistant users, created the first iterations of the dashboard and integrated new data sources into Home Assistant ([forecast.solar](/integrations/forecast_solar/)). Thanks Klaas!
+我要特别感谢 [Klaas Schoute](https://github.com/klaasnicolaas)，他在 [Nabu Casa](https://www.nabucasa.com) 实习期间启动了最初的研究。他调研了现有的解决方案，创建了自己的解决方案（[Home Assistant Glow](https://github.com/klaasnicolaas/home-assistant-glow)），对 20 位 Home Assistant 用户进行了深入访谈，创建了仪表盘的最初迭代版本，并将新的数据源集成到 Home Assistant 中（[forecast.solar](/integrations/forecast_solar/)）。谢谢你，Klaas！
 
-![One of Klaas his sketches](/images/blog/2021-08-energy/klaas-prototype.png)
+![Klaas 的草图之一](/images/blog/2021-08-energy/klaas-prototype.png)
 
-### Support our work
+### 支持我们的工作
 
-If you like what we’re doing and want to help fund our work, subscribe to [Home Assistant Link](https://www.nabucasa.com) (formerly known as Home Assistant Cloud).
+如果你喜欢我们正在做的事情，并希望为我们的工作提供资金支持，请订阅 [Home Assistant Link](https://www.nabucasa.com)（前身为 Home Assistant Cloud）。

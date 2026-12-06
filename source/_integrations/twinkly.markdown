@@ -1,66 +1,66 @@
 ---
-description: Instructions on how to integrate Twinkly LED string to Home Assistant.
+description: 将 Twinkly LED 灯串集成到 Home Assistant 的说明。
 ha_release: 2020.12
 ha_domain: twinkly
 ---
 
-The **Twinkly** {% term integration %} allows you to control [Twinkly](https://twinkly.com/) LED string from Home Assistant.
+**Twinkly** {% term integration %} 允许您从 Home Assistant 控制 [Twinkly](https://twinkly.com/) LED 灯串。
 
-This integration can be used to:
-- Turn your Twinklys on and off
-- Adjust brightness
-- Control static colors and effects
-- Switch between operation modes (see explanation below)
+此集成可用于：
+- 打开和关闭您的 Twinkly 灯串
+- 调节亮度
+- 控制静态颜色和效果
+- 在工作模式之间切换（请参阅下面的说明）
 
-Music mode is currently not supported.
+目前不支持音乐模式。
 
-## Effects
+## 效果
 
-For devices with software version > 2.7.1, you can also control the effects on your Twinklys.
+对于软件版本 > 2.7.1 的设备，您还可以控制 Twinkly 灯串上的效果。
 
-The Twinkly devices do not initially have any effects stored locally. Effects must be added from the Twinkly application before they become visible in Home Assistant.
+Twinkly 设备最初没有在本地存储任何效果。必须先从 Twinkly 应用程序中添加效果，它们才会在 Home Assistant 中显示。
 
-Make sure the latest firmware is installed on your Twinkly devices and add effects by _apply_-ing them from the Twinkly app.
+请确保您的 Twinkly 设备上安装了最新固件，并通过在 Twinkly 应用中_应用_（apply）效果来添加效果。
 
-## Operation Modes
+## 工作模式
 
-Modes can be switched using the select entity. 
+可以使用选择实体（select entity）来切换模式。
 
-For most use cases, "Color", "Movie" and "Playlist" modes are the most relevant.
+对于大多数使用场景，“Color”、“Movie”和“Playlist”模式最为常用。
 
-**Color Mode**
-- Displays a static color
-- Controlled through the light entity
-- Color can be set via RGB/RGBW
+**Color 模式**
+- 显示静态颜色
+- 通过灯实体（light entity）控制
+- 颜色可以通过 RGB/RGBW 设置
 
-**Movie Mode**
-- Plays effects previously uploaded through the Twinkly app
-- Effects must be created and transferred to the device first using the app
-- Effect selection is done through the light entity
+**Movie 模式**
+- 播放之前通过 Twinkly 应用上传的效果
+- 必须先使用应用创建效果并将其传输到设备
+- 效果选择通过灯实体完成
 
-**Playlist Mode**
-- Sequential playback of multiple effects
-- Playlist must be uploaded through the Twinkly app first
+**Playlist 模式**
+- 顺序播放多个效果
+- 播放列表必须先通过 Twinkly 应用上传
 
-**Off Mode**
-- Turns off the lighting
+**Off 模式**
+- 关闭灯光
 
-**Demo Mode**
-- Shows predefined demo effects
-- Primarily intended for presentation purposes
-- Limited practical use
+**Demo 模式**
+- 显示预定义的演示效果
+- 主要用于展示目的
+- 实际用途有限
 
-**Unsupported Modes:**
-- Effect Mode: predefined effects built into the device. Alternatively, you can use Movie Mode
-- RT (Real-Time): Live control of individual LEDs
-- Music: Music-controlled light show
+**不支持的模式：**
+- Effect 模式：设备内置的预定义效果。或者，您可以使用 Movie 模式
+- RT（实时）：对单个 LED 的实时控制
+- Music：音乐控制的灯光秀
 
 {% include integrations/config_flow.md %}
 
-_If configured using an IP address, on your router / DHCP, you should assign a static IP to your Twinkly device._
+_如果使用 IP 地址进行配置，您应该在路由器 / DHCP 上为您的 Twinkly 设备分配一个静态 IP。_
 
-## Removing the integration
+## 移除集成
 
-Twinkly follows the standard removal steps in Home Assistant.
+Twinkly 遵循 Home Assistant 中的标准移除步骤。
 
 {% include integrations/remove_device_service.md %}

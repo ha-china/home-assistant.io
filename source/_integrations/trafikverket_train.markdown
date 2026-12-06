@@ -1,48 +1,48 @@
 ---
-description: Instructions on how to integrate Trafikverket Train within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Trafikverket Train 的说明。
 ha_release: 0.96
 ha_domain: trafikverket_train
 ---
 
-Retrieve train departure information from [Trafikverket](https://www.trafikverket.se/).
+从 [Trafikverket](https://www.trafikverket.se/) 获取火车出发信息。
 
-## Use cases
+## 使用场景
 
-- Retrieve the next departure between two stations.
-- Retrieve information for a specific departure time between two stations.
-- Set up an alert or perform actions if your train is delayed or canceled.
+- 获取两个车站之间的下一班出发信息。
+- 获取两个车站之间特定出发时间的信息。
+- 在您的火车延误或取消时设置提醒或执行动作。
 
-## Retrieved data
+## 获取的数据
 
-- Next departure for the specific train line.
-- Canceled status.
-- Delayed time.
-- Planned time if no delays occur.
-- Estimated time of arrival if delays occur.
-- Actual time - when it did arrive.
-- Other information / additional texts.
-- Deviations.
+- 特定火车线路的下一班出发。
+- 取消状态。
+- 延误时间。
+- 无延误时的计划时间。
+- 有延误时的预计到达时间。
+- 实际时间——实际到达的时间。
+- 其他信息/附加文本。
+- 偏差信息。
 
-The next departure is calculated from actual, estimated, and planned to provide the most accurate information about departure.
+下一班出发是根据实际、预计和计划时间计算的，以提供最准确的出发信息。
 
-If a specific departure time has not been set, the integration will return the 3 next departures.
+如果未设置特定的出发时间，集成将返回接下来的 3 班出发。
 
-You can filter based on product descriptions such as `SJ Regionaltåg` to only see specific trains between the two stations.
+您可以根据产品描述进行筛选，例如 `SJ Regionaltåg`，以仅查看两个车站之间的特定列车。
 
-## Prerequisites
+## 前提条件
 
-Please click [here](https://data.trafikverket.se/) and register to obtain the API key.
+请点击[这里](https://data.trafikverket.se/)并注册以获取 API 密钥。
 
 {% include integrations/config_flow.md %}
 
-## Train station names
+## 火车站名称
 
-Click [here](https://www.trafikverket.se/trafikinformation/tag/?ArrDep=departure&) to see examples of train station names.
+点击[这里](https://www.trafikverket.se/trafikinformation/tag/?ArrDep=departure&)查看火车站名称的示例。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-If you no longer use the API key for anything else, you can also remove it from the [Trafikverket open data portal](https://data.trafikverket.se/).
+如果您不再将此 API 密钥用于其他用途，也可以从 [Trafikverket 开放数据门户](https://data.trafikverket.se/)中将其移除。

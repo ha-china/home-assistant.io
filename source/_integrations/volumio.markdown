@@ -1,13 +1,13 @@
 ---
-description: How to set up the Volumio media player integration
+description: 如何设置 Volumio 媒体播放器集成
 ha_release: 0.41
 ha_domain: volumio
 ---
 
-The **Volumio** {% term integration %} allows you to control a [Volumio](https://volumio.org/) media player from Home Assistant.
+**Volumio** {% term integration %} 集成允许您从 Home Assistant 控制 [Volumio](https://volumio.org/) 媒体播放器。
 
 {% include integrations/config_flow.md %}
 
 {% note %}
-Volumio versions 2.799 and below do not have a unique id when manually configured, so you will not be able to rename your {% term entity %} or add your device to an area. If discovery does not work for you, it is advised to upgrade Volumio before configuring.
+Volumio 2.799 及更早版本在手动配置时没有唯一 ID，因此您将无法重命名您的 {% term entity %} 实体或将设备添加到区域。如果自动发现对您不起作用，建议在配置之前先升级 Volumio。
 {% endnote %}

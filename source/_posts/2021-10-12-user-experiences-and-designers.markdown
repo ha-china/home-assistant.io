@@ -11,24 +11,23 @@ categories:
 - Organization
 og_image: /images/blog/2021-10-ux/social.png
 ---
-
 <img src='/images/blog/2021-10-ux/social.png' style='border: 0;box-shadow: none;'>
 
-About two months ago my phone kept buzzing with notifications. I got the kindest tweets after it was announced that I was joining Home Assistant as the first full-time UX designer. That enthusiasm is also reflected in the more than 500 registrations for our [user research group](https://forms.gle/5NSabxHJ3qkp7Vke9) and the many comments we received on design ideas [I've shared on Twitter](https://twitter.com/matthiasdebaat).
+大约两个月前，我的手机不断收到通知提醒。在我宣布以首位全职 UX 设计师的身份加入 Home Assistant 后，我收到了最暖心的推文。这份热情也体现在我们[用户研究小组](https://forms.gle/5NSabxHJ3qkp7Vke9)收到的 500 多份注册，以及大家对我[在 Twitter 上分享](https://twitter.com/matthiasdebaat)的设计想法的众多评论中。
 
-## User Experiences
-Home Assistant has a large group of users with a common goal: home automation that puts local control and privacy first. From our [analytics](https://analytics.home-assistant.io) we have over 85,000 users who opted in to share their data anonymously, but we know that there are a lot more. None of these houses and users are alike and may have different, perhaps conflicting interests. Here lies the power of UX. As [Scott Jenson](https://youtu.be/Mjup7Mrj7uU) shared in his fantastic keynote, UX offers perspective. Who are the users? What are their tasks? And what is their pain? What do they want to achieve?
+## 用户体验
+Home Assistant 拥有一个庞大的用户群体，他们有着共同的目标：以本地控制和隐私为先的家居自动化。从我们的[分析数据](https://analytics.home-assistant.io)来看，有超过 85,000 名用户选择匿名分享他们的数据，但我们知道实际用户远不止这些。这些家庭和用户各不相同，可能有着不同甚至相互冲突的利益诉求。这正是 UX 的力量所在。正如 [Scott Jenson](https://youtu.be/Mjup7Mrj7uU) 在他精彩的主题演讲中所分享的，UX 提供了视角。用户是谁？他们的任务是什么？他们的痛点是什么？他们想要实现什么？
 
-In the coming period, I will investigate what type of smart home users there are, what their needs are and what stands in the way of achieving this.
+在接下来的一段时间里，我将研究智能家居用户的类型、他们的需求，以及实现这些需求的障碍。
 
-## Designers
-Last year alone, there were over 8,000 GitHub contributors to Home Assistant. That's really fantastic! With a Designer-to-Developer ratio of 1 per 8,000, it’s easy to get lost in the backend of design and forget the users. This can result in inconsistent user interfaces or designs that could be more user-friendly. For now we’re working on three areas.
+## 设计师
+仅去年一年，Home Assistant 就有超过 8,000 名 GitHub 贡献者。这真是太棒了！在设计师与开发者比例为 1 比 8,000 的情况下，很容易迷失在设计后端中而忽略用户。这可能导致用户界面不一致，或者设计本可以更加用户友好。目前我们正在三个方面开展工作。
 
-### UX contributors
-We want to make it as easy for designers to contribute as it is for developers. There’s a lot a designer can contribute to. For example, making it easier to work with light groups or getting started with automating your house. If you have a design you really think we should look at? Would you like to help build our own Design System? Do you have experience with user testing? Do you have strategic design ideas? Want to organize an online design workshop? Or just want to meet fellow designers? Meet us at [devs_ux Discord channel](/join-chat) or join us on [GitHub discussions](https://github.com/home-assistant/frontend/discussions/10147).
+### UX 贡献者
+我们希望设计师能像开发者一样轻松地做出贡献。设计师可以贡献的内容有很多。例如，让灯组的使用更简单，或者帮助用户入门家居自动化。如果你有一个非常希望我们关注的设计？你想帮忙构建我们自己的设计系统吗？你有用户测试的经验吗？你有战略性设计想法吗？想组织一场线上设计工作坊吗？或者只是想认识其他设计师？欢迎在 [devs_ux Discord 频道](/join-chat)与我们见面，或在 [GitHub discussions](https://github.com/home-assistant/frontend/discussions/10147) 上加入我们。
 
-### Tooling
-We want it to be easy to start creating and iterating on design mockups for Home Assistant. We want anyone that is interested to be able to jump in. To achieve this we’ve been hard at work at re-creating the components that make up the Home Assistant interface as a [DesignKit for Figma](https://www.figma.com/community/file/967153512097289521/Home-Assistant-DesignKit). This allows anyone to experiment with the Home Assistant interface and quickly try out different concepts. Try it yourself and feel free to share your designs.
+### 工具
+我们希望让为 Home Assistant 创建和迭代设计稿变得简单。我们希望任何感兴趣的人都能参与进来。为此，我们一直在努力将构成 Home Assistant 界面的组件重新制作成 [DesignKit for Figma](https://www.figma.com/community/file/967153512097289521/Home-Assistant-DesignKit)。这让任何人都可以体验 Home Assistant 界面，并快速尝试不同的概念。亲自试试吧，欢迎分享你的设计。
 
-### Documentation
-With clear guidelines, you can ensure speed and quality. That’s why we’re working on design documentation that will be available soon. Its goal is to help designers and developers make better choices. Got suggestions or want to help with our guidelines? Meet us at [devs_ux Discord channel](/join-chat).
+### 文档
+有了清晰的准则，就能确保速度和质量。因此，我们正在编写设计文档，很快就会发布。它的目标是帮助设计师和开发者做出更好的选择。有建议或想帮忙完善我们的准则？欢迎在 [devs_ux Discord 频道](/join-chat)与我们见面。

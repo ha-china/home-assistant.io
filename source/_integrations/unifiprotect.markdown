@@ -1,388 +1,384 @@
 ---
-description: Instructions on how to configure the Ubiquiti UniFi Protect integration.
+description: 配置 Ubiquiti UniFi Protect 集成的说明。
 ha_release: 2022.2
 ha_domain: unifiprotect
 ---
 
-The **UniFi Protect** {% term integration %} adds support for retrieving camera feeds and sensor data from a [UniFi Protect application](https://ui.com/camera-security) by [Ubiquiti Networks, inc.](https://www.ui.com/) that is running on a UniFi OS Console.
+**UniFi Protect** {% term integration %} 集成支持从运行在 UniFi OS 主机上的 [UniFi Protect 应用程序](https://ui.com/camera-security)（由 [Ubiquiti Networks, inc.](https://www.ui.com/) 提供）获取摄像头画面和传感器数据。
 
-## Prerequisites
+## 前提条件
 
-### Hardware support
+### 硬件支持
 
-This {% term integration %} supports all UniFi OS Consoles that can run UniFi Protect.
+本{% term integration %}支持所有能够运行 UniFi Protect 的 UniFi OS 主机。
 
 {% important %}
-Only UniFi Protect running on a UniFi OS Console is supported.
+仅支持运行在 UniFi OS 主机上的 UniFi Protect。
 
-Ubiquiti does not offer UniFi Protect for self-hosting. Unofficial ports that run the UniFi Protect application in a container or on third-party hardware are outside the scope of this {% term integration %} and are not supported.
+Ubiquiti 不提供 UniFi Protect 的自托管版本。在容器中或第三方硬件上运行 UniFi Protect 应用程序的非官方移植不在本{% term integration %}的范围内，也不受支持。
 
-These setups can report information that Home Assistant cannot use. For example, UniFi Protect reports the address it is bound to, so an instance running in a container hands out a container-internal address in its camera stream URLs, which Home Assistant cannot reach.
+这些设置可能会报告 Home Assistant 无法使用的信息。例如，UniFi Protect 会报告其绑定的地址，因此在容器中运行的实例会在其摄像头流 URL 中给出容器内部地址，Home Assistant 无法访问该地址。
 
-We recommend against running UniFi Protect this way. Unless Ubiquiti starts offering UniFi Protect for self-hosting, do not open issues for these setups.
+我们不建议以这种方式运行 UniFi Protect。除非 Ubiquiti 开始提供 UniFi Protect 的自托管版本，否则请不要为这些设置提交 issue。
 {% endimportant %}
 
-### Software support
+### 软件支持
 
-Home Assistant requires UniFi Protect `7.2.105` or later. If you're running an earlier version, update UniFi Protect before you set up the integration.
+Home Assistant 要求 UniFi Protect 为 `7.2.105` 或更高版本。如果您运行的是较早版本，请在设置集成之前先更新 UniFi Protect。
 
-### Public API features
+### 公共 API 功能
 
-Some entities depend on features that were added to the UniFi Protect public API in a specific version. If your UniFi Protect version is older than the version that introduced a given feature, the corresponding entity will not be available. You can look up which features were introduced in which version on the [UniFi Protect developer portal](https://developer.ui.com/protect/).
+某些实体依赖于在特定版本中添加到 UniFi Protect 公共 API 的功能。如果您的 UniFi Protect 版本早于引入某项功能的版本，则对应的实体将不可用。您可以在 [UniFi Protect 开发者门户](https://developer.ui.com/protect/)上查询各功能是在哪个版本中引入的。
 
-### No EA support
+### 不支持 EA 版本
 {% important %}
-**Early Access and Release Candidate versions are not supported by Home Assistant.**
+**Home Assistant 不支持 Early Access（抢先体验）和 Release Candidate（候选发布）版本。**
 
-Using Early Access Release Candidate versions of UniFi Protect or UniFi OS will likely cause your UniFi Protect {% term integration %} to break unexpectedly. If you choose to opt into either the Early Access or the Release Candidate release channel and anything breaks in Home Assistant, you will need to wait until that version goes to the official Stable Release channel before it is expected to work.
+使用 UniFi Protect 或 UniFi OS 的 Early Access 或 Release Candidate 版本很可能会导致您的 UniFi Protect{% term integration %}意外损坏。如果您选择加入 Early Access 或 Release Candidate 发布渠道，而 Home Assistant 中出现了任何问题，您需要等到该版本进入官方 Stable（稳定版）发布渠道后才能正常使用。
 
-It is OK to open Early Access (EA) issues—it's actually encouraged as an early warning that something might soon break. However, it is very important to understand:
-This does not mean that everything reported from EA channels will be fixed immediately. Please, before opening a new issue, check thoroughly if there is already an open or closed issue or pull request regarding your problem.
-Also, make sure your report is reproducible and provides all necessary context: always include the Protect version, and if your issue concerns specific cameras, please mention the model(s) as well. Whenever possible, also provide relevant excerpts from the error log.
+提交 Early Access（EA）的 issue 是可以的——实际上我们鼓励这样做，作为可能出现问题的早期预警。但是，请务必理解：
+这并不意味着从 EA 渠道报告的所有问题都会立即修复。请在提交新 issue 之前，仔细检查是否已有关于您问题的开放或已关闭的 issue 或 pull request。
+另外，请确保您的报告可复现并提供所有必要的上下文：务必包含 Protect 版本，如果您的问题涉及特定摄像头，请同时注明型号。在可能的情况下，还请提供错误日志中的相关摘录。
 {% endimportant %}
 
-### Connection modes
+### 连接模式
 
-The {% term integration %} always uses an API key, which connects to the public UniFi Protect Integration API. You can add a local user, which adds the private API for the features the public API does not offer yet.
+本{% term integration %}始终使用 API 密钥，该密钥连接到公共 UniFi Protect Integration API。您可以添加一个本地用户，这将启用私有 API，以提供公共 API 尚未提供的功能。
 
-When you set up the {% term integration %}, you choose one of two options:
+在设置{% term integration %}时，您可以选择以下两个选项之一：
 
-- **API key only**: uses only the public Integration API. The table below and the [device type table](#device-support) show what is available in this mode. Actions (except [trigger alarm webhook](/actions/unifiprotect.trigger_alarm_webhook/)), the media source, and the proxy views need a local user.
-- **API key and local user**: adds the private API and gives you access to all the entities described on this page. This is currently the recommended option for most people.
+- **仅 API 密钥**：仅使用公共 Integration API。下表和[设备类型表](#device-support)显示了此模式下可用的功能。动作（[触发警报 webhook](/actions/unifiprotect.trigger_alarm_webhook/) 除外）、媒体源和代理视图需要本地用户。
+- **API 密钥和本地用户**：启用私有 API，并让您可以访问本页描述的所有实体。这是目前推荐大多数人使用的选项。
 
-You can switch between the two modes at any time. See [Reconfiguration](#reconfiguration).
+您可以随时在两种模式之间切换。请参阅[重新配置](#reconfiguration)。
 
-The table below shows which {% term entity %} domains are available in each mode:
+下表显示了每种模式下可用的{% term entity %}域：
 
-| Domain              |          API key only           | With a local user |
+| 域                  |          仅 API 密钥            | 有本地用户 |
 | ------------------- | :-----------------------------: | :---------------: |
-| Alarm control panel |               ✅                |        ✅         |
-| Binary sensor       |   ✅ (public API values only)   |        ✅         |
-| Button              |                —                |        ✅         |
-| Camera              | ✅ (streams and snapshots only) |        ✅         |
-| Event               | ✅ (public API detections only) |        ✅         |
-| Light               |               ✅                |        ✅         |
-| Media player        |  ✅ (playback only, no volume)  |        ✅         |
-| Number              |  ✅ (public API settings only)  |        ✅         |
-| Select              |  ✅ (public API settings only)  |        ✅         |
-| Sensor              |   ✅ (public API values only)   |        ✅         |
-| Siren               |               ✅                |        ✅         |
-| Switch              |  ✅ (public API settings only)  |        ✅         |
-| Text                |                —                |        ✅         |
+| 警报控制面板        |               ✅                |        ✅         |
+| 二进制传感器        |   ✅（仅公共 API 数值）         |        ✅         |
+| 按钮                |                —                |        ✅         |
+| 摄像头              | ✅（仅视频流和快照）            |        ✅         |
+| 事件                | ✅（仅公共 API 检测）           |        ✅         |
+| 灯                  |               ✅                |        ✅         |
+| 媒体播放器          |  ✅（仅播放，无音量）           |        ✅         |
+| 数字                |  ✅（仅公共 API 设置）          |        ✅         |
+| 选择                |  ✅（仅公共 API 设置）          |        ✅         |
+| 传感器              |   ✅（仅公共 API 数值）         |        ✅         |
+| 警笛                |               ✅                |        ✅         |
+| 开关                |  ✅（仅公共 API 设置）          |        ✅         |
+| 文本                |                —                |        ✅         |
 
-With an API key only, switches are limited to the settings the public API can change: the camera status light, high FPS mode, overlay and smart detection toggles, the floodlight status light, the smart sensor detection toggles, and the relay outputs.
+仅使用 API 密钥时，开关仅限于公共 API 可以更改的设置：摄像头状态灯、高 FPS 模式、遮罩和智能检测开关、泛光灯状态灯、智能传感器检测开关以及继电器输出。
 
-Numbers are limited in the same way: the camera microphone level, the floodlight motion sensitivity and auto-shutoff duration, the smart sensor motion sensitivity, and the smart chime ring volume per paired doorbell.
+数字也受到同样的限制：摄像头麦克风音量、泛光灯运动灵敏度和自动关闭时长、智能传感器运动灵敏度，以及每个配对门铃的智能门铃响铃音量。
 
-Selects are limited in the same way: the camera HDR mode, the floodlight light mode, and the alarm profile.
+选择也受到同样的限制：摄像头 HDR 模式、泛光灯灯光模式以及警报配置文件。
 
-Sensors are limited in the same way: the smart sensor battery, signal strength, signal quality, light, humidity and temperature readings with their trip timestamps, the floodlight last motion, and the key fob sensors.
+传感器也受到同样的限制：智能传感器的电池、信号强度、信号质量、光照、湿度和温度读数及其触发时间戳、泛光灯的最后运动，以及钥匙扣传感器。
 
-With an API key only, binary sensors are limited to the states the public API reports: camera motion, sound detections, and smart detections other than package, which is an event {% term entity %}; floodlight "Is Dark" and motion; smart sensor contact, motion, leak, tamper, and low battery; key fob low battery; and the relay inputs. The read-only mirrors of settings are not created, as the switch or light {% term entity %} already exposes the setting.
+仅使用 API 密钥时，二进制传感器仅限于公共 API 报告的状态：摄像头运动、声音检测以及包裹以外的智能检测（包裹是事件{% term entity %}）；泛光灯的“是否黑暗”和运动；智能传感器的门磁、运动、漏水、防拆和低电量；钥匙扣低电量；以及继电器输入。设置的只读镜像不会被创建，因为开关或灯{% term entity %}已经公开了该设置。
 
-Events are limited in the same way: the camera motion, smart detection, sound detection and package events, the smoke detector alarm and maintenance events, the key fob buttons, and the Alarm Hub events. The doorbell ring, NFC, fingerprint and vehicle events need a local user.
+事件也受到同样的限制：摄像头运动、智能检测、声音检测和包裹事件，烟雾探测器的警报和维护事件，钥匙扣按钮，以及警报中心事件。门铃响铃、NFC、指纹和车辆事件需要本地用户。
 
 {% note %}
-The public Integration API is actively growing, so more features become available with an API key only over time.
+公共 Integration API 正在积极扩展，因此随着时间推移，仅使用 API 密钥即可使用的功能会越来越多。
 {% endnote %}
 
 <a id="api-key-only"></a>
 
-### Create an API key
+### 创建 API 密钥
 
-Every setup needs an API key.
+每次设置都需要一个 API 密钥。
 
-1. Log in to your _Local Portal_ on your UniFi OS device with an administrator account.
-2. Open **UniFi Protect** and go to **Integrations**, or go directly to `https://[IP address]/protect/integrations/` (for example `https://192.168.1.1/protect/integrations/`).
-3. Enter a new name for the API key, like "Home Assistant".
-4. Select **Create API Key** and copy the generated key.
-5. When you add the {% term integration %}, select **API key only** and enter the key. To add the private API, also [create a local user](#add-a-local-user) and select **API key and local user** instead.
+1. 使用管理员账户登录 UniFi OS 设备上的_本地门户_。
+2. 打开 **UniFi Protect** 并前往 **Integrations**，或直接访问 `https://[IP address]/protect/integrations/`（例如 `https://192.168.1.1/protect/integrations/`）。
+3. 为 API 密钥输入一个新名称，例如“Home Assistant”。
+4. 选择 **Create API Key** 并复制生成的密钥。
+5. 在添加{% term integration %}时，选择 **仅 API 密钥** 并输入密钥。要启用私有 API，请同时[创建本地用户](#add-a-local-user)并改为选择 **API 密钥和本地用户**。
 
 {% tip %}
-Currently, creating an API key requires you to be logged in as an administrator.
+目前，创建 API 密钥需要您以管理员身份登录。
 {% endtip %}
 
 <a id="full-access"></a>
 <a id="local-user"></a>
 
-### Add a local user
+### 添加本地用户
 
-A local user adds the private API. You will need a local user created in your UniFi OS Console to log in with. Ubiquiti SSO Cloud Users will **not** work.
-It is recommended you use the Administrator or a user with full read/write access to get the most out of the integration,
-but it is not required. The entities that are created will automatically adjust based on the permissions of the user you
-use has.
+本地用户可启用私有 API。您需要在 UniFi OS 主机中创建一个本地用户用于登录。Ubiquiti SSO 云用户将**无法**使用。
+建议您使用管理员或具有完全读/写权限的用户，以充分发挥集成的功能，
+但这并非必需。所创建的实体会根据您使用的用户权限自动调整。
 
-1. Log in to your _Local Portal_ on your UniFi OS device, and click on _Users_.  
-**Note**: This **must** be done from the UniFi OS by accessing it directly by IP address (for example `192.168.1.1`), not via `unifi.ui.com` or within the UniFi Protect app.
-2. Go to **Admins & Users** from the left hand side menu and select the **Admins** tab or go to `https://[IP address]/admins/` (for example `https://192.168.1.1/admins/`).
-3. Click on **+** in the top right corner and select **Add Admin**.
-4. Select **Restrict to local access only** and enter a new _username_ and _password_.
-5. Select **Full Management** for the _Protect_ role.
-6. Click **Add** in the bottom right.
+1. 登录 UniFi OS 设备上的_本地门户_，然后点击_用户_。  
+**注意**：此操作**必须**通过 IP 地址（例如 `192.168.1.1`）直接访问 UniFi OS 来完成，而不能通过 `unifi.ui.com` 或 UniFi Protect 应用程序。
+2. 从左侧菜单前往 **Admins & Users**，选择 **Admins** 选项卡，或访问 `https://[IP address]/admins/`（例如 `https://192.168.1.1/admins/`）。
+3. 点击右上角的 **+** 并选择 **Add Admin**。
+4. 选择 **Restrict to local access only**，并输入新的_用户名_和_密码_。
+5. 为 _Protect_ 角色选择 **Full Management**。
+6. 点击右下角的 **Add**。
 
-![UniFi OS User Creation](/images/integrations/unifiprotect/user.png)
+![UniFi OS 用户创建](/images/integrations/unifiprotect/user.png)
 
-When you add the {% term integration %}, select **API key and local user** and enter the username, password, and [API key](#create-an-api-key).
+在添加{% term integration %}时，选择 **API 密钥和本地用户**，并输入用户名、密码和 [API 密钥](#create-an-api-key)。
 
-### Camera streams
+### 摄像头视频流
 
-Live camera feeds use the <abbr title="real-time streaming protocol secure">RTSPS</abbr> streams provided by the UniFi Protect public API. Home Assistant reads the streams that are active on each camera and uses the highest-quality one as the default live feed.
+实时摄像头画面使用 UniFi Protect 公共 API 提供的 <abbr title="real-time streaming protocol secure">RTSPS</abbr> 视频流。Home Assistant 会读取每个摄像头上的活动视频流，并使用质量最高的一个作为默认实时画面。
 
-If a camera does not have a stream available yet, Home Assistant creates a repair that can enable one for you in a single step. Until a stream is available, the live feed falls back to repeatedly refreshing camera snapshots, which can put extra load on your UniFi Protect console.
+如果摄像头尚无可用的视频流，Home Assistant 会创建一个修复项，让您可以一步启用视频流。在视频流可用之前，实时画面会退回到反复刷新摄像头快照的方式，这可能会给您的 UniFi Protect 主机带来额外负载。
 
 {% include integrations/config_flow.md %}
 
-## Reconfiguration
+## 重新配置
 
-You can switch between **API key only** and **API key and local user** at any time without removing and re-adding the {% term integration %}:
+您可以随时在 **仅 API 密钥** 和 **API 密钥和本地用户** 之间切换，而无需删除并重新添加{% term integration %}：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. On the **UniFi Protect** {% term integration %}, select the three dots {% icon "mdi:dots-vertical" %} menu and choose **Reconfigure**.
-3. Choose the connection mode you want to switch to and follow the steps on screen.
-
-{% note %}
-If you switch to **API key only**, the entities that need a local user become unavailable. The local user credentials are kept, and the entities become available again if you switch back to **API key and local user**. See [Connection modes](#connection-modes) to check which entity domains are supported in each mode.
-{% endnote %}
-
-## Device support
-
-This {% term integration %} supports the device types documented below. Other UniFi Protect devices, such as the AI Port and standalone speakers, are not supported. Each supported device gets a variety of entities added for
-each of the different {% term entity %} platforms.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 在 **UniFi Protect**{% term integration %}上，选择三个点 {% icon "mdi:dots-vertical" %} 菜单并选择 **重新配置**。
+3. 选择您想切换到的连接模式，并按照屏幕上的步骤操作。
 
 {% note %}
-**Permissions**: The below sections on the features available to your Home Assistant instance assume your local user has full
-write access to each device. If the local user has limited access to some devices, you will get fewer entities
-and in many cases, get a read-only sensor instead of an editable switch/select/number {% term entity %}.
-Some controls are the exception: they use the API key, so they are available regardless of the local user's permissions.
-
-- Floodlights: the light, status light, motion sensitivity, auto-shutoff duration, and light mode
-- Cameras: the status light, high FPS, overlay, smart detection, HDR mode, and microphone level controls, and the doorbell text select and text entities
-- Smart sensors: the detection toggles and the motion sensitivity
-- Smart chimes: the ring volume for each paired doorbell
+如果您切换到 **仅 API 密钥**，需要本地用户的实体将变为不可用。本地用户的凭据会被保留，如果您切换回 **API 密钥和本地用户**，这些实体会重新变为可用。请参阅[连接模式](#connection-modes)以查看每种模式下支持哪些实体域。
 {% endnote %}
 
-The table below shows what each device type provides in each connection mode. See [Connection modes](#connection-modes) for details.
+## 设备支持
 
-| Device type  |                                       API key only                                        | With a local user |
+本{% term integration %}支持下文所述的设备类型。其他 UniFi Protect 设备（如 AI Port 和独立扬声器）不受支持。每种受支持的设备都会为各个不同的{% term entity %}平台添加多种实体。
+
+{% note %}
+**权限**：以下关于您的 Home Assistant 实例可用功能的章节假设您的本地用户对每台设备具有完全的
+写权限。如果本地用户对某些设备的访问权限受限，您将获得较少的实体，
+并且在很多情况下，会得到只读传感器而不是可编辑的开关/选择/数字{% term entity %}。
+有些控制是例外：它们使用 API 密钥，因此无论本地用户的权限如何都可用。
+
+- 泛光灯：灯光、状态灯、运动灵敏度、自动关闭时长和灯光模式
+- 摄像头：状态灯、高 FPS、遮罩、智能检测、HDR 模式和麦克风音量控制，以及门铃文本选择和文本实体
+- 智能传感器：检测开关和运动灵敏度
+- 智能门铃：每个配对门铃的响铃音量
+{% endnote %}
+
+下表显示了每种设备类型在各连接模式下提供的功能。详情请参阅[连接模式](#connection-modes)。
+
+| 设备类型     |                                       仅 API 密钥                                        | 有本地用户 |
 | ------------ | :---------------------------------------------------------------------------------------: | :---------------: |
-| Camera       | ✅ (streams, snapshots, switches, numbers, selects, binary sensors, events, media player) |        ✅         |
-| Floodlight   |              ✅ (light, switches, numbers, selects, sensors, binary sensors)              |        ✅         |
-| Smart sensor |                  ✅ (switches, numbers, sensors, binary sensors, events)                  |        ✅         |
-| Viewer       |                                             —                                             |        ✅         |
-| Smart chime  |                                ✅ (ring volume per camera)                                |        ✅         |
-| Relay        |                                            ✅                                             |        ✅         |
-| Siren        |                                            ✅                                             |        ✅         |
-| Key fob      |                                            ✅                                             |        ✅         |
-| Alarm Hub    |                                            ✅                                             |        ✅         |
-| NVR          |                                  ✅ (Alarm Manager only)                                  |        ✅         |
+| 摄像头       | ✅（视频流、快照、开关、数字、选择、二进制传感器、事件、媒体播放器）                      |        ✅         |
+| 泛光灯       |              ✅（灯、开关、数字、选择、传感器、二进制传感器）                             |        ✅         |
+| 智能传感器   |                  ✅（开关、数字、传感器、二进制传感器、事件）                             |        ✅         |
+| 查看器       |                                             —                                             |        ✅         |
+| 智能门铃     |                                ✅（每个摄像头的响铃音量）                                 |        ✅         |
+| 继电器       |                                            ✅                                             |        ✅         |
+| 警笛         |                                            ✅                                             |        ✅         |
+| 钥匙扣       |                                            ✅                                             |        ✅         |
+| 警报中心     |                                            ✅                                             |        ✅         |
+| NVR          |                                  ✅（仅警报管理器）                                       |        ✅         |
 
-### UniFi Protect cameras
+### UniFi Protect 摄像头
 
 {% note %}
-**Smart Detections**: Smart detections depend on the camera. Home Assistant creates the detection entities for the detection types your camera reports as supported in UniFi Protect.
+**智能检测**：智能检测取决于摄像头。Home Assistant 会为您的摄像头在 UniFi Protect 中报告为受支持的检测类型创建检测实体。
 {% endnote %}
 
-Each UniFi Protect camera will get a device in Home Assistant with the following:
+每台 UniFi Protect 摄像头都会在 Home Assistant 中创建一个设备，包含以下内容：
 
-- **Camera** - A camera {% term entity %} for each active RTSPS quality (up to four: high, medium, low, and package). Only the highest-quality stream is enabled by default.
-  - If your camera is a G4 Doorbell Pro, an additional camera {% term entity %} is added for the package camera. The package camera has a very low frame rate, so its live feed can be choppy, but it works the same way as the other streams.
-- **Media Player** - If your camera has a speaker, you will get a media player {% term entity %} that allows you to play audio to your camera's speaker. Any audio file URI that is playable by FFmpeg will be able to be played to your speaker, including via the [TTS Say action](/integrations/tts/#action-say). With **API key only**, you can play audio, but you cannot change the speaker volume.
-- **Privacy Mode** - If your camera allows for Privacy Masks, there will be a configuration switch to toggle a "Privacy Mode" that disables recording, microphone, and a black privacy zone over the whole camera.
-- **Sensors** - Sensors include "Is Dark", "Motion Detected", and detected object sensors (if the camera supports smart detections). Wireless cameras also get a Wi-Fi signal strength sensor.
-  - There is one detected object sensor per Smart Detection supported by the camera and a combined sensor for if _any_ object is detected. Package detection is the exception: it is exposed as an event {% term entity %} (see **Events**) rather than a binary sensor.
-- **Events** - Cameras expose event entities for momentary motion and supported smart detections. Smart detection event entities include the raw Protect `event_source`, which distinguishes zone, line-crossing, and loitering detections. Package detection is provided as an event entity (`event.*_package`) rather than a binary sensor, because UniFi Protect reports it as a single, already-ended detection that a sustained binary sensor cannot represent.
-- **Device Configuration** - Cameras will get various configuration controls based on the features available to the camera. Currently provided configuration controls:
-  - configuration numbers for wide dynamic range, microphone level, system sounds volume, doorbell ring volume, zoom level, chime duration, and infrared custom lux trigger
-  - configuration switches for overlay information, smart detection types, status light, high FPS mode, system sounds, color night vision, and motion detection
-  - configuration selects for recording mode, infrared mode, chime type, and HDR mode (Auto, Always on, Always off)
-  - configuration text and select for LCD Screen for doorbells to either set custom messages or use predefined messages
-- **Button** - A [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) button is added for each camera device. The button will let you reboot your camera device.
+- **摄像头** - 每个活动的 RTSPS 画质对应一个摄像头{% term entity %}（最多四个：高、中、低和包裹）。默认仅启用最高画质的视频流。
+  - 如果您的摄像头是 G4 Doorbell Pro，则会为包裹摄像头添加一个额外的摄像头{% term entity %}。包裹摄像头的帧率非常低，因此其实时画面可能会不流畅，但其工作方式与其他视频流相同。
+- **媒体播放器** - 如果您的摄像头带有扬声器，您将获得一个媒体播放器{% term entity %}，允许您向摄像头的扬声器播放音频。任何 FFmpeg 可播放的音频文件 URI 都可以播放到您的扬声器，包括通过 [TTS Say 动作](/integrations/tts/#action-say)。使用 **仅 API 密钥** 时，您可以播放音频，但无法更改扬声器音量。
+- **隐私模式** - 如果您的摄像头支持隐私遮罩，将有一个配置开关用于切换“隐私模式”，该模式会禁用录制、麦克风，并在整个摄像头上覆盖黑色隐私区域。
+- **传感器** - 传感器包括“是否黑暗”、“检测到运动”以及检测到的物体传感器（如果摄像头支持智能检测）。无线摄像头还会获得一个 Wi-Fi 信号强度传感器。
+  - 摄像头支持的每种智能检测对应一个检测到的物体传感器，另有一个组合传感器用于检测_任意_物体是否被检测到。包裹检测是例外：它作为事件{% term entity %}公开（参见**事件**），而不是二进制传感器。
+- **事件** - 摄像头会公开瞬时运动和受支持的智能检测的事件实体。智能检测事件实体包含原始的 Protect `event_source`，用于区分区域、越线和徘徊检测。包裹检测作为事件实体（`event.*_package`）提供，而不是二进制传感器，因为 UniFi Protect 将其报告为单个已结束的检测，持续型二进制传感器无法表示。
+- **设备配置** - 摄像头会根据其可用功能获得各种配置控件。目前提供的配置控件包括：
+  - 用于宽动态范围、麦克风音量、系统提示音音量、门铃响铃音量、变焦级别、门铃时长和红外自定义照度触发的配置数字
+  - 用于遮罩信息、智能检测类型、状态灯、高 FPS 模式、系统提示音、彩色夜视和运动检测的配置开关
+  - 用于录制模式、红外模式、门铃类型和 HDR 模式（自动、始终开启、始终关闭）的配置选择
+  - 用于门铃 LCD 屏幕的配置文本和选择，可设置自定义消息或使用预定义消息
+- **按钮** - 每个摄像头设备都会添加一个[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)的按钮。该按钮可让您重启摄像头设备。
 
-#### PTZ cameras
+#### PTZ 摄像头
 
-If your camera supports <abbr title="pan, tilt, and zoom">PTZ</abbr>, the following additional entities and functionality are available:
+如果您的摄像头支持 <abbr title="pan, tilt, and zoom">PTZ</abbr>（平移、倾斜和变焦），则可以使用以下额外的实体和功能：
 
-- **PTZ patrol** - A select entity that lets you start or stop patrols that are configured in UniFi Protect. The state reflects the currently active patrol. Select **Stopped** to stop the current patrol.
-- **PTZ presets** - Use the [PTZ go to preset action](#action-ptz-go-to-preset) (`unifiprotect.ptz_goto_preset`) to move your PTZ camera to a saved preset position, including the home position. Presets must be configured in the UniFi Protect app first.
-- **Person tracking** - A switch that turns automatic person tracking on or off.
+- **PTZ 巡逻** - 一个选择实体，可让您启动或停止在 UniFi Protect 中配置的巡逻。状态反映当前活动的巡逻。选择 **Stopped** 可停止当前巡逻。
+- **PTZ 预设位** - 使用 [PTZ 转到预设位动作](#action-ptz-go-to-preset)（`unifiprotect.ptz_goto_preset`）将您的 PTZ 摄像头移动到已保存的预设位置，包括初始位置。必须先在 UniFi Protect 应用程序中配置预设位。
+- **人员追踪** - 一个用于开启或关闭自动人员追踪的开关。
 
-### UniFi Protect floodlights
+### UniFi Protect 泛光灯
+每个 UniFi Protect 泛光灯都会在 Home Assistant 中创建一个设备，包含以下内容：
 
-Each UniFi Protect floodlight will get a device in Home Assistant with the following:
+- **灯** - 每个泛光灯设备都会添加一个灯{% term entity %}。该灯{% term entity %}可让您控制灯的开关，以及调节泛光灯的亮度。
+- **传感器** - 为泛光灯设备提供的数据提供传感器。传感器包括“Is Dark”（是否黑暗）和“Motion Detected”（检测到移动）。
+- **设备配置** - 泛光灯将获得以下配置控件：PIR 移动灵敏度、检测到移动后的自动关闭时长、状态灯开关，以及用于设置灯何时点亮的灯光模式选择器。
+- **按钮** - 每个泛光灯设备都会添加一个默认禁用的按钮。该按钮可让您重启泛光灯设备。
 
-- **Light** - A light {% term entity %} will be added for each floodlight device. The light {% term entity %} will let you control turning on or off your light as well as adjust the brightness of your floodlight.
-- **Sensors** - Sensors are provided for data provided from floodlight devices. Sensors include "Is Dark" and "Motion Detected".
-- **Device Configuration** - Floodlights will get configuration controls for the PIR Motion Sensitivity, the Auto-shutoff Duration after detected motion, the Status Light switch, and a light mode select that sets when the light turns on
-- **Button** - A disabled by default button is added for each floodlight device. The button will let you reboot your floodlight device.
+### UniFi Protect 智能传感器
 
-### UniFi Protect smart sensors
+UniFi Protect 智能传感器与普通传感器有些不同。它是一种多传感器，可以充当门磁传感器（门/窗）、移动探测器、光照度探测器、湿度传感器、温度传感器、警报声传感器和/或漏水探测器。每个传感器功能都可以动态启用或禁用。已禁用的传感器将被标记为“不可用”。
 
-UniFi Protect smart sensors are a bit different than normal sensors. They are a multi-sensor that can act as a contact sensor (door/window), a motion detector, a light level detector, a humidity sensor, a temperature level sensor, an alarm sound sensor, and/or a leak detector. Each sensor function can be enabled or disabled dynamically. Disabled sensors will be marked as "unavailable".
+UniFi Protect 会报告每个传感器的能力，并且仅为设备实际支持的功能创建实体。这样可以正确支持较新的传感器型号：例如，门磁传感器（USL Entry）会获得门磁和防拆实体，环境传感器（USL Environmental）会获得温度、湿度、光照度和漏水实体，玻璃破碎传感器（USL GlassBreak）会获得移动和防拆实体。
 
-UniFi Protect reports each sensor's capabilities, and entities are only created for the functions the device actually supports. This enables proper support for newer sensor models: for example, an entry sensor (USL Entry) gets contact and tamper entities, an environmental sensor (USL Environmental) gets temperature, humidity, light level, and leak entities, and a glass break sensor (USL GlassBreak) gets motion and tamper entities.
+UP Air Quality 会作为一个设备列出，但 UniFi Protect 不会报告它的任何传感器能力，因此它只有电池和常规设备实体。
 
-The UP Air Quality is listed as a device, but UniFi Protect does not report any sensor capabilities for it, so it only gets its battery and general device entities.
+USL GlassBreak 可以通过声学方式检测移动和玻璃破碎，但目前仅支持其移动检测功能。公开 API 中包含玻璃破碎的设置，但没有可读取的能力或状态，因此无法据此构建实体。要对玻璃破碎做出响应，请在 UniFi Protect 报警管理器中进行配置。采用传感器会将报警管理器切换到 _Global_ 模式。有关每种模式下会获得哪些报警实体，请参阅 [NVR](#nvr)。
 
-The USL GlassBreak detects motion as well as glass break acoustically, but only its motion detection is supported. The public API carries a setting for glass break, without a capability or a state to read, so there is nothing to build an entity from. To act on glass break, configure it in the UniFi Protect Alarm Manager. Adopting a sensor switches the Alarm Manager to _Global_ mode. See [NVR](#nvr) for which alarm entities you get in each mode.
+- **传感器** - 智能传感器设备的每个主要功能都会提供一个传感器。有些传感器取决于您在 UniFi Protect 应用中设置的安装类型：
+  - **门磁** - 如果安装类型设置为“Door”（门）、“Window”（窗）或“Garage”（车库），则会提供门磁传感器。
+  - **移动检测** - 如果安装类型未设置为“Leak”（漏水）且移动检测已启用，则会提供移动检测传感器。
+  - **光照度** - 如果安装类型未设置为“Leak”（漏水）且光照传感器已启用，则会提供光照度传感器。
+  - **湿度** - 如果安装类型未设置为“Leak”（漏水）且湿度传感器已启用，则会提供湿度传感器。
+  - **温度** - 如果安装类型未设置为“Leak”（漏水）且温度传感器已启用，则会提供温度传感器。
+  - **警报声** - 如果安装类型未设置为“Leak”（漏水）且警报声传感器已启用，则会提供警报传感器。警报声传感器可以具有“none”、“smoke”和“co”等值。随着 UniFi Protect 增加对更多警报类型的检测支持，可能会自动添加更多值。
+  - **漏水** - 如果安装类型设置为“Leak”（漏水），或者传感器支持漏水检测且漏水检测已启用，则会提供水浸传感器。
+  - **防拆** - 用于检测篡改的二进制传感器。
+- **事件** - 烟雾探测器（如 USL Smoke）会获得一个**警报**和一个**维护**事件{% term entity %}。请参阅 [烟雾探测器警报事件](#smoke-detector-alarm-event) 和 [烟雾探测器维护事件](#smoke-detector-maintenance-event)。
+- **设备配置** - 智能传感器将获得状态灯的配置控件，以及用于启用/禁用所有主要传感器的控件。
+- **按钮** - 一个用于清除防拆状态的按钮，以及一个默认禁用的用于重启设备的按钮。
 
-- **Sensors** - A sensor is provided for each major function of the smart sensor device. Some depend on the mount type, which you set in the UniFi Protect app:
-  - **Contact** - A contact sensor will be available if the mount type is set as "Door", "Window" or "Garage".
-  - **Motion Detection** - A motion detection sensor will be available if the mount type is not set to "Leak" and motion detection is enabled.
-  - **Light Level** - A light level sensor will be available if the mount type is not set to "Leak" and the light sensor is enabled.
-  - **Humidity** - A humidity sensor will be available if the mount type is not set to "Leak" and the humidity sensor is enabled.
-  - **Temperature** - A temperature sensor will be available if the mount type is not set to "Leak" and the temperature sensor is enabled.
-  - **Alarm Sound** - An alarm sensor will be available if the mount type is not set to "Leak" and the alarm sound sensor is enabled. The Alarm Sound sensor can have the values "none", "smoke" and "co". More values may be added over time automatically as UniFi Protect adds support for detecting more alarms.
-  - **Leak** - A moisture sensor will be available if the mount type is set to "Leak", or if the sensor supports water leak detection and leak detection is enabled.
-  - **Tamper** - A binary sensor to detect tampering.
-- **Events** - Smoke detectors, such as the USL Smoke, get an **Alarm** and a **Maintenance** event {% term entity %}. See [Smoke Detector Alarm Event](#smoke-detector-alarm-event) and [Smoke Detector Maintenance Event](#smoke-detector-maintenance-event).
-- **Device Configuration** - Smart sensors will get configuration controls for the Status Light and for enabling/disabling all of the main sensors.
-- **Button** - A button to clear the tampered state as well as a disabled by default button to restart the device.
+#### 防拆传感器
 
-#### Tamper sensor
+防拆传感器一旦被触发，将保持活动状态，直到手动清除。可以使用一个按钮{% term entity %}来清除防拆状态。
 
-Once the tamper sensor is triggered, it stays active until manually cleared. A button {% term entity %} is available to clear the tampered state.
+### UniFi Protect 查看器
 
-### UniFi Protect viewers
+每个 UniFi Protect 查看器都会在 Home Assistant 中创建一个设备，包含以下内容：
 
-Each UniFi Protect viewer will get a device in Home Assistant with the following:
+- **Liveview 选择器** - 每个查看器设备都会添加一个选择控件，允许您选择查看器上显示的实时视图。
+- **按钮** - 每个查看器设备都会添加一个默认禁用的按钮。该按钮可让您重启查看器设备。
 
-- **Liveview Select** - A select control will be added for each viewer device that will allow you to select which liveview is being displayed on the viewer.
-- **Button** - A disabled by default button is added for each viewer device. The button will let you reboot your viewer device.
+### UniFi Protect 智能门铃扬声器
 
-### UniFi Protect Smart Chime
+每个 UniFi Protect 智能门铃扬声器都会在 Home Assistant 中创建一个设备，包含以下内容：
 
-Each UniFi Protect smart chime will get a device in Home Assistant with the following:
+- **按钮** - 每个智能门铃扬声器设备都有一个用于手动触发铃声的按钮。此外，还会添加一个默认禁用的按钮，用于重启智能门铃扬声器设备。
+- **设备配置** - 智能门铃扬声器将获得一个用于调节铃声响度的音量滑块，以及一个显示上次铃声响起时间的传感器。
+- **门铃音量** - 每个与门铃扬声器配对的门铃都有一个门铃音量滑块。它在**仅 API 密钥**连接模式下也可使用。门铃扬声器自身的音量滑块和按钮需要本地用户。
 
-- **Button** - A button to trigger the chime manually for each smart chime device. Also, a disabled by default button is added to let you reboot your smart chime device.
-- **Device Configuration** - Smart chimes will get a volume slider to adjust the chime's loudness and a sensor for the last time the chime rang.
-- **Ring volume** - A ring volume slider for each doorbell paired with the chime. It also works in the **API key only** connection mode. The chime's own volume slider and the buttons need a local user.
+### UniFi Protect 继电器
 
-### UniFi Protect relays
+每个 UniFi Protect 继电器都会作为单独的设备添加到 Home Assistant 中，并链接到 <abbr title="Network Video Recorder">NVR</abbr>。请参阅[公开 API 功能](#public-api-features)。
 
-Each UniFi Protect relay is added as a separate device in Home Assistant, linked to the <abbr title="Network Video Recorder">NVR</abbr>. See [Public API features](#public-api-features).
+- **开关**：每个继电器输出通道都会添加一个开关实体，用于打开或关闭输出。
+- **二进制传感器**：每个继电器输入通道都会添加一个通用二进制传感器实体。其名称使用在 UniFi Protect 中配置的输入名称，其状态反映 UniFi Protect 报告的逻辑输入状态。
 
-- **Switch**: A switch entity is added for each relay output channel to turn the output on or off.
-- **Binary sensor**: A generic binary sensor entity is added for every relay input channel. Its name uses the input name configured in UniFi Protect, and its state reflects the logical input state reported by UniFi Protect.
+### UniFi Protect 警笛
 
-### UniFi Protect sirens
+每个 UniFi Protect 警笛都会作为单独的设备添加到 Home Assistant 中，并链接到 <abbr title="Network Video Recorder">NVR</abbr>。
 
-Each UniFi Protect siren is added as a separate device in Home Assistant, linked to the <abbr title="Network Video Recorder">NVR</abbr>.
+- **警笛**：用于触发和停止警笛的警笛实体。您还可以在触发前设置音量级别和持续时间。默认持续时间为 5 秒。不支持无限期运行警笛。
 
-- **Siren**: A siren entity to trigger and stop the siren. You can also set the volume level and the duration before triggering. The default duration is 5 seconds. Running the siren indefinitely is not supported.
+### UniFi Protect 钥匙扣
 
-### UniFi Protect key fobs
+每个 UniFi Protect 钥匙扣（USL-FOB）都会作为单独的设备添加到 Home Assistant 中，并链接到 NVR。请参阅[公开 API 功能](#public-api-features)。
 
-Each UniFi Protect key fob (USL-FOB) is added as a separate device in Home Assistant, linked to the NVR. See [Public API features](#public-api-features).
+- **按钮**：一个事件实体，当按下钥匙扣上的按钮时触发。按下的按钮会作为事件类型报告。请参阅[钥匙扣按钮事件](#key-fob-button-event)。
+- **电池**：显示剩余电池百分比的诊断传感器。
+- **电池电量低**：当钥匙扣报告电池电量低时打开的诊断二进制传感器。
+- **信号强度**：显示钥匙扣信号强度（dBm）的诊断传感器。默认禁用。
+- **信号质量**：显示钥匙扣信号质量（百分比）的诊断传感器。默认禁用。
+- **状态**：报告钥匙扣在线状态（_Online_、_Recently seen_、_No recent heartbeat_ 或 _Device lost_）的诊断传感器。
 
-- **Button**: An event entity that fires when a button on the fob is pressed. The pressed button is reported as the event type. See [Key Fob Button Event](#key-fob-button-event).
-- **Battery**: A diagnostic sensor with the remaining battery percentage.
-- **Battery low**: A diagnostic binary sensor that turns on when the fob reports a low battery.
-- **Signal strength**: A diagnostic sensor with the fob's signal strength in dBm. Disabled by default.
-- **Signal quality**: A diagnostic sensor with the fob's signal quality in percent. Disabled by default.
-- **Status**: A diagnostic sensor reporting the fob's presence as _Online_, _Recently seen_, _No recent heartbeat_, or _Device lost_.
+### UniFi Protect 报警集线器
 
-### UniFi Protect Alarm Hub
+每个 UniFi Protect 报警集线器都会作为单独的设备添加到 Home Assistant 中，并链接到 NVR。请参阅[公开 API 功能](#public-api-features)。
 
-Each UniFi Protect Alarm Hub is added as a separate device in Home Assistant, linked to the NVR. See [Public API features](#public-api-features).
+UniFi Protect 将报警集线器上发生的事情报告为事件。因此，报警集线器拥有的是报告某事发生的事件实体，而不是具有状态的实体。
 
-UniFi Protect reports what happens at an Alarm Hub as events. The Alarm Hub therefore has event entities, which report that something happened, instead of entities with a state.
+- **输入**：每个已启用的输入都有一个事件实体。其名称使用在 UniFi Protect 中配置的输入名称，或 _Input_ 加上其端子编号。紧急输入没有自己的实体，其事件会到达报警集线器实体上。请参阅[报警集线器输入事件](#alarm-hub-input-event)。
+- **报警集线器**：以报警集线器命名的事件实体，用于集线器本身的事件，例如盖子被打开、备用电池电量低或继电器被切换。请参阅[报警集线器事件](#alarm-hub-event)。
 
-- **Inputs**: An event entity for each enabled input. Its name uses the input name configured in UniFi Protect, or _Input_ followed by the number of its terminal. The emergency input has no entity of its own. Its events arrive on the Alarm Hub entity. See [Alarm Hub Input Event](#alarm-hub-input-event).
-- **Alarm Hub**: An event entity named after the Alarm Hub, for events of the hub itself, such as an opened cover, a low backup battery, or a switched relay. See [Alarm Hub Event](#alarm-hub-event).
-
-Inputs enabled, disabled, or renamed in UniFi Protect are picked up when the integration is reloaded. Until then, the events of a newly enabled input arrive on the Alarm Hub entity.
+在 UniFi Protect 中启用、禁用或重命名的输入会在重新加载集成时被获取。在此之前，新启用的输入的事件会到达报警集线器实体上。
 
 ### NVR
 
-Your main UniFi Protect <abbr title="Network Video Recorder">NVR</abbr> device also gets several entities that can be used for tracking and controlling your UniFi Protect system:
+您的主 UniFi Protect <abbr title="Network Video Recorder">NVR</abbr> 设备还会获得多个实体，可用于跟踪和控制您的 UniFi Protect 系统：
 
-- **Alarm Manager**: An alarm control panel entity to arm and disarm the NVR Alarm Manager. It arms using the currently selected alarm profile and always reports the generic _armed away_ state. The name of the active profile is shown by the **Alarm profile** entity instead.
-- **Alarm profile**: A select entity that lets you switch between the alarm profiles configured in UniFi Protect. The state reflects the currently active alarm profile. You can only change the profile while the alarm is disarmed. To switch profiles while armed, disarm first, select the new profile, and arm again.
-- **Arm profiles**: An alarm control panel entity for each arm profile of the global Alarm Manager, named after the profile. You can arm and disarm each profile on its own. The entity shows _arming_ during the exit delay, _pending_ during the entry delay, and _triggered_ when the alarm is breached. Arm profiles you add in UniFi OS are added in Home Assistant automatically. The entities are unavailable while Home Assistant has no up-to-date list of arm profiles from UniFi Protect. A deleted profile is removed once the list is up to date again.
-- **Disk Health**: Each disk installed in your <abbr title="Network Video Recorder">NVR</abbr> will have a disk health sensor. These are simple good/bad sensors, and the order is not promised to match the order in UniFi OS. The disk model number is provided as a state attribute to help map the sensor to the disk.
-- **Storage Sensors**: Sensors for storage utilization, recording capacity, and the distribution of the video on disk.
+- **报警管理器**：一个报警控制面板实体，用于布防和撤防 NVR 报警管理器。它使用当前选定的报警配置文件进行布防，并始终报告通用的 _armed away_（离家布防）状态。当前活动配置文件的名称由**报警配置文件**实体显示。
+- **报警配置文件**：一个选择实体，可让您在 UniFi Protect 中配置的报警配置文件之间切换。其状态反映当前活动的报警配置文件。只有在报警撤防状态下才能更改配置文件。要在布防状态下切换配置文件，请先撤防，选择新配置文件，然后重新布防。
+- **布防配置文件**：全局报警管理器的每个布防配置文件都有一个报警控制面板实体，以配置文件命名。您可以单独布防和撤防每个配置文件。该实体在退出延迟期间显示 _arming_（布防中），在进入延迟期间显示 _pending_（待定），在报警被触发时显示 _triggered_（已触发）。在 UniFi OS 中添加的布防配置文件会自动添加到 Home Assistant 中。当 Home Assistant 没有来自 UniFi Protect 的最新布防配置文件列表时，这些实体将不可用。已删除的配置文件会在列表更新后移除。
+- **磁盘健康**：安装在您的 <abbr title="Network Video Recorder">NVR</abbr> 中的每个磁盘都会有一个磁盘健康传感器。这些是简单的正常/故障传感器，且不保证其顺序与 UniFi OS 中的顺序一致。磁盘型号作为状态属性提供，以帮助将传感器映射到磁盘。
+- **存储传感器**：用于存储利用率、录制容量以及磁盘上视频分布情况的传感器。
 
 {% important %}
-Which alarm entities you get depends on the mode of the UniFi Protect Alarm Manager:
+您获得的报警实体取决于 UniFi Protect 报警管理器的模式：
 
-- In _Local_ mode, you get the **Alarm Manager** and **Alarm profile** entities.
-- In _Global_ mode, you get an alarm control panel entity for each arm profile. This requires UniFi Protect 7.4 or later. On earlier versions, the alarm cannot be controlled from Home Assistant in _Global_ mode.
+- 在 _Local_ 模式下，您会获得**报警管理器**和**报警配置文件**实体。
+- 在 _Global_ 模式下，每个布防配置文件都会有一个报警控制面板实体。这需要 UniFi Protect 7.4 或更高版本。在较早版本上，_Global_ 模式下无法从 Home Assistant 控制报警。
 
-UniFi Protect automatically switches the Alarm Manager to _Global_ mode when you adopt sensors, relays, fobs, or an Alarm Hub.
-When the mode changes, Home Assistant replaces the alarm entities.
-Update the automations and dashboards that use them.
+当您采用传感器、继电器、钥匙扣或报警集线器时，UniFi Protect 会自动将报警管理器切换到 _Global_ 模式。
+模式更改时，Home Assistant 会替换报警实体。
+请更新使用它们的自动化和仪表盘。
 {% endimportant %}
 
-## Media source
+## 媒体源
 
-A media source is provided for your UniFi Protect cameras so you can fetch video clips and event thumbnails.
+为您的 UniFi Protect 摄像头提供了媒体源，以便您可以获取视频片段和事件缩略图。
 
 {% note %}
-The media source needs a local user. Entries set up with **API key only** do not provide a media source. See [Connection modes](#connection-modes).
+媒体源需要本地用户。使用**仅 API 密钥**设置的条目不提供媒体源。请参阅[连接模式](#connection-modes)。
 {% endnote %}
 
-### Media browser
+### 媒体浏览器
 
-The media source is split into 5 folders/levels:
+媒体源分为 5 个文件夹/层级：
 
-1. NVR Console Selector - only appears if you have more then one Protect NVR Console. Allows you to select your NVR Console you want to view events for.
-2. Camera Selector - either lets you select all cameras or a specific camera to view events for.
-3. Event Selector - either lets you select all events or a specific event type to view events for.
-4. Time Selector - filters events for a given time range:
-   - Last 24 Hours
-   - Last 7 Days
-   - Last 30 Days
-   - By Month since start of recording - selecting a month lets you either view the whole month or a specific date
-5. Event Selector - lets you select the specific event for playback
+1. NVR 控制台选择器 - 仅在您拥有多个 Protect NVR 控制台时出现。允许您选择要查看其事件的 NVR 控制台。
+2. 摄像头选择器 - 让您选择所有摄像头或特定摄像头来查看其事件。
+3. 事件选择器 - 让您选择所有事件或特定事件类型来查看。
+4. 时间选择器 - 按给定时间范围筛选事件：
+   - 最近 24 小时
+   - 最近 7 天
+   - 最近 30 天
+   - 按自开始录制以来的月份 - 选择一个月份后，您可以查看整月或特定日期
+5. 事件选择器 - 让您选择要播放的特定事件
 
-Since the media browser does not have any pagination or filtering, all of the events must be loaded into memory. As a result, the number of events loaded at once is truncated to 10,000 by default. The number of events will be listed at "10000 (TRUNCATED)" if the event count was truncated. You can raise or lower the limit of the number of events that can be loaded using the Config Entry Options.
+由于媒体浏览器没有任何分页或筛选功能，所有事件都必须加载到内存中。因此，一次加载的事件数量默认截断为 10,000 个。如果事件数量被截断，将显示为“10000 (TRUNCATED)”。您可以使用配置条目选项来提高或降低可加载事件数量的限制。
 
-### Media identifiers
+### 媒体标识符
 
-Below are the accepted identifiers to resolve media. Since events do not necessarily map to any Home Assistant {% term entity %}, all IDs are in reference to the UniFi Protect IDs, not Home Assistant ones.
+以下是解析媒体所接受的标识符。由于事件不一定映射到任何 Home Assistant {% term entity %}，所有 ID 均指 UniFi Protect 的 ID，而非 Home Assistant 的 ID。
 
-| Identifier Format                | Description                        |
+| 标识符格式                       | 描述                               |
 | -------------------------------- | ---------------------------------- |
-| `{nvr_id}:event:{event_id}`      | MP4 video clip for specific event. |
-| `{nvr_id}:eventthumb:{event_id}` | JPEG thumbnail for specific event. |
+| `{nvr_id}:event:{event_id}`      | 特定事件的 MP4 视频片段。          |
+| `{nvr_id}:eventthumb:{event_id}` | 特定事件的 JPEG 缩略图。           |
 
 {% include integrations/actions.md %}
 
-## Views
+## 视图
 
-The {% term integrations %} provides four proxy views to proxy media content from your Home Assistant instance so you can access thumbnails and video clips from within the context of Home Assistant without having to expose your UniFi Protect NVR Console. As with the media identifiers, all IDs are UniFi Protect IDs as they may not map to specific Home Assistant entities depending on how you have configured your {% term integrations %}.
+该{% term integrations %}提供了四个代理视图，用于代理来自 Home Assistant 实例的媒体内容，使您可以在 Home Assistant 的上下文中访问缩略图和视频片段，而无需暴露您的 UniFi Protect NVR 控制台。与媒体标识符一样，所有 ID 都是 UniFi Protect 的 ID，因为根据您对{% term integrations %}的配置方式，它们可能不会映射到特定的 Home Assistant 实体。
 
-These URLs require authentication. They work in notifications to the [Home Assistant Companion app](https://companion.home-assistant.io/docs/notifications/notification-attachments), which loads them with its own login, and with integrations that sign Home Assistant URLs, like [media players](/integrations/media_player/) playing them with `media_player.play_media`. Services that download the file without authentication can't load them.
+这些 URL 需要身份验证。它们可用于发送到 [Home Assistant Companion 应用](https://companion.home-assistant.io/docs/notifications/notification-attachments)的通知中，该应用会使用自己的登录信息加载它们；也可用于对 Home Assistant URL 进行签名的集成，例如使用 `media_player.play_media` 播放它们的[媒体播放器](/integrations/media_player/)。未经身份验证下载文件的服务无法加载它们。
 
 {% note %}
-These proxy views need a local user. They are not available for entries set up with **API key only**. See [Connection modes](#connection-modes).
+这些代理视图需要本地用户。使用**仅 API 密钥**设置的条目无法使用。请参阅[连接模式](#connection-modes)。
 {% endnote %}
 
-Four URLs for proxy API endpoints:
+四个代理 API 端点的 URL：
 
 `/api/unifiprotect/thumbnail/{nvr_id}/{event_id}`
 
-- Proxies a JPEG event thumbnail from UniFi Protect.
+- 代理来自 UniFi Protect 的 JPEG 事件缩略图。
 
 `/api/unifiprotect/video/{nvr_id}/{event_id}`
 
-- Proxies a MP4 video clip from UniFi Protect for a specific event. To get the video, the event needs to be finished. If it's still ongoing, use the camera endpoint defined below.
+- 代理来自 UniFi Protect 的特定事件的 MP4 视频片段。要获取视频，事件必须已结束。如果事件仍在进行中，请使用下面定义的摄像头端点。
 
 `/api/unifiprotect/snapshot/{nvr_id}/{camera_id}/{timestamp}`
 
-- Proxies a JPEG from UniFi Protect for a specific camera at the specified timestamp. timestamp must be in [ISO 8601 format](https://www.iso.org/iso-8601-date-and-time-format.html).
+- 代理来自 UniFi Protect 的特定摄像头在指定时间戳的 JPEG 图像。timestamp 必须采用 [ISO 8601 格式](https://www.iso.org/iso-8601-date-and-time-format.html)。
 
 `/api/unifiprotect/video/{nvr_id}/{camera_id}/{start}/{end}`
 
-- Proxies a MP4 video clip from UniFi Protect for a specific camera. Start and end must be in [ISO 8601 format](https://www.iso.org/iso-8601-date-and-time-format.html).
+- 代理来自 UniFi Protect 的特定摄像头的 MP4 视频片段。start 和 end 必须采用 [ISO 8601 格式](https://www.iso.org/iso-8601-date-and-time-format.html)。
 
-`nvr_id` can either be the UniFi Protect ID of your NVR or the config entry ID for your UniFi Protect {% term integrations %}. `camera_id` can either be the UniFi Protect ID of your camera or an entity ID of any {% term entity %} provided by the UniFi Protect {% term integrations %} that can be reversed to a UniFi Protect camera (for example, an entity ID of a detected object sensor).
+`nvr_id` 可以是您的 NVR 的 UniFi Protect ID，也可以是您的 UniFi Protect{% term integrations %}的配置条目 ID。`camera_id` 可以是您的摄像头的 UniFi Protect ID，也可以是由 UniFi Protect{% term integrations %}提供的、可反向映射到 UniFi Protect 摄像头的任意{% term entity %}的实体 ID（例如，检测到物体传感器的实体 ID）。
 
-The easiest way to find the `nvr_id`, `camera_id`, `start`, and `end` times is by viewing one of the videos from UniFi Protect in the Media browser. If you open the video in a new browser tab, you will see all these values in the URL. The `start` time is close to the last_changed timestamp of the event when the sensor started detecting motion. The `end` time is close to the last_changed timestamp of the event when the sensor stopped detecting motion. Similarly, to see the `event_id` of the image, go to {% my tools_states title="**Settings** > **Tools** > **States**" %} and find the event when the sensor started detecting motion.
+查找 `nvr_id`、`camera_id`、`start` 和 `end` 时间最简单的方法是在媒体浏览器中查看 UniFi Protect 的某个视频。如果您在新浏览器标签页中打开该视频，您将在 URL 中看到所有这些值。`start` 时间接近传感器开始检测移动时事件的 last_changed 时间戳。`end` 时间接近传感器停止检测移动时事件的 last_changed 时间戳。同样，要查看图像的 `event_id`，请前往 {% my tools_states title="**Settings** > **Tools** > **States**" %} 并找到传感器开始检测移动时的事件。
 
-### Example notification automation with thumbnail
-
-This example sends a notification with a camera thumbnail when motion is detected. The short delay ensures that the thumbnail is available before the notification is sent.
+### 带缩略图的通知自动化示例
+此示例在检测到移动时发送带有摄像头缩略图的通知。短暂的延迟可确保在发送通知之前缩略图已经可用。
 
 ```yaml
 alias: "Motion detection with image"
@@ -403,7 +399,7 @@ actions:
     action: notify.mobile_app_your_device # Replace with your notification target
 ```
 
-### Example notification automation with video
+### 带视频的通知自动化示例
 
 ```yaml
 alias: "Security: Camera Motion Notification"
@@ -427,25 +423,25 @@ mode: single
 max_exceeded: silent
 ```
 
-Waiting for the motion sensor to change from `on` to `off` before sending the notification is essential. Waiting ensures that the event has ended and the video is accessible; otherwise, you may get an error instead of the video link.
+在发送通知之前，等待移动传感器从 `on` 变为 `off` 是至关重要的。等待可以确保事件已经结束且视频可以访问；否则，您可能会收到错误而不是视频链接。
 
 {% note %}
-The iOS Companion App does not support video attachments via local URLs. Images work with relative paths, but for video attachments you need to use an externally accessible URL or a different delivery method.
+iOS 伴侣应用（Companion App）不支持通过本地 URL 附加视频。图片可以使用相对路径，但对于视频附件，您需要使用外部可访问的 URL 或其他传送方式。
 {% endnote %}
 
-## Event Entities Support
+## 事件实体支持
 
-The UniFi Protect integration provides support for various event types triggered by connected devices. Below are the descriptions for each supported event type:
+UniFi Protect 集成支持由已连接设备触发的各种事件类型。以下是每种受支持事件类型的描述：
 
-### Doorbell Ring Event
+### 门铃响铃事件
 
-- **Event Name**: Doorbell
-- **Event Attributes**:
-  - **event_type**: `ring`
-  - **event_id**: A unique ID that identifies the doorbell event.
-- **Description**: This event is triggered when someone rings the doorbell. To start an automation on a ring, use the [Event received](/triggers/event.received/) trigger with the `ring` event type. It only reacts to actual rings, not to the entity becoming available again after a restart. The `event_id` attribute can be used to fetch related media, such as a thumbnail of the event. For instance, you can use `event.g4_doorbell_pro_poe_doorbell` to get the thumbnail image when a ring occurs.
+- **事件名称**：门铃
+- **事件属性**：
+  - **event_type**：`ring`
+  - **event_id**：用于标识门铃事件的唯一 ID。
+- **描述**：当有人按门铃时会触发此事件。要在响铃时启动自动化，请使用 [Event received](/triggers/event.received/) 触发器并指定 `ring` 事件类型。它只对实际响铃做出反应，而不是实体在重启后重新变为可用。`event_id` 属性可用于获取相关媒体，例如事件的缩略图。例如，您可以使用 `event.g4_doorbell_pro_poe_doorbell` 在响铃发生时获取缩略图。
 
-#### Example G4 Doorbell Ring Triggered Automation
+#### G4 门铃响铃触发自动化示例
 
 ```yaml
 alias: G4 Doorbell Ring Triggered Automation
@@ -464,18 +460,18 @@ actions:
     action: notify.mobile_app_your_device # Replace with your notification target
 ```
 
-The Event received trigger only reacts to actual `ring` events. It does not fire during startup or power-cycle state restoration, when the entity may temporarily transition through the `unavailable` state (such as during a UniFi Protect restart).
+Event received 触发器只对实际的 `ring` 事件做出反应。在启动或断电重启的状态恢复期间，实体可能会暂时经过 `unavailable` 状态（例如在 UniFi Protect 重启期间），此时它不会触发。
 
-### NFC Card Scanned Event
+### NFC 卡扫描事件
 
-- **Event Name**: NFC
-- **Event Attributes**:
-  - **event_type**: `scanned`
-  - **event_id**: A unique ID that identifies the NFC card scan event.
-  - **nfc_id**: The ID of the scanned NFC card.
-- **Description**: This event is triggered when an NFC card is scanned at a compatible device (for example, a smart doorbell). It contains information such as the `nfc_id` of the scanned card.
+- **事件名称**：NFC
+- **事件属性**：
+  - **event_type**：`scanned`
+  - **event_id**：用于标识 NFC 卡扫描事件的唯一 ID。
+  - **nfc_id**：被扫描 NFC 卡的 ID。
+- **描述**：当在兼容设备（例如智能门铃）上扫描 NFC 卡时会触发此事件。它包含诸如被扫描卡的 `nfc_id` 之类的信息。
 
-#### Example G4 Doorbell NFC Scanned Automation
+#### G4 门铃 NFC 扫描自动化示例
 
 ```yaml
 alias: G4 Doorbell NFC Scanned Automation
@@ -505,24 +501,24 @@ actions:
     action: notify.mobile_app_your_device # Replace with your notification target
 ```
 
-You can obtain the `nfc_id` using the [Action unifiprotect.get_user_keyring_info](#action-get-user-keyring-info).
+您可以通过 [Action unifiprotect.get_user_keyring_info](#action-get-user-keyring-info) 获取 `nfc_id`。
 
 {% warning %}
-When processing NFC scans, always validate the scanned ID. Unknown NFC cards also trigger the scan event. Additionally, this event was developed using third-party cards, as the developer did not have access to official UniFi cards at the time. With third-party cards, the scan relies on the card's serial number. While this approach is not uncommon, it is essential to note that the card's serial number is generally not considered a secure identifier and can be duplicated relatively easily. When the device becomes unavailable and becomes available again in Home Assistant, repeated event processing can occur. The state change is not an issue with the integration but should be considered, mainly if the device is used for actions such as unlocking doors.
+在处理 NFC 扫描时，请务必验证扫描到的 ID。未知的 NFC 卡也会触发扫描事件。此外，此事件是使用第三方卡开发的，因为开发者在当时无法获得官方的 UniFi 卡。对于第三方卡，扫描依赖于卡的序列号。虽然这种方法并不罕见，但必须注意，卡的序列号通常不被视为安全标识符，并且可以相对容易地被复制。当设备在 Home Assistant 中变为不可用然后又重新变为可用时，可能会发生重复的事件处理。这种状态变化不是集成的问题，但应当加以考虑，尤其是在设备用于解锁门等动作时。
 {% endwarning %}
 
-### Fingerprint Identified Event
+### 指纹识别事件
 
-- **Event Name**: Fingerprint
-- **Event Attributes**:
-  - **event_type**: Either `identified` or `not_identified`
-  - **event_id**: A unique ID that identifies the fingerprint event.
-  - **ulp_id**: The ID used to identify the person. If no fingerprint match is found, the `ulp_id` will be empty and the `event_type` will be `not_identified`.
-- **Description**: This event is triggered when a fingerprint is scanned by a compatible device. If the fingerprint is recognized, it provides a `ulp_id`, which represents the internal user ID. If the fingerprint is not recognized, the `event_type` will be set to `not_identified`, and no `ulp_id` will be provided.
+- **事件名称**：指纹
+- **事件属性**：
+  - **event_type**：`identified` 或 `not_identified`
+  - **event_id**：用于标识指纹事件的唯一 ID。
+  - **ulp_id**：用于标识人员的 ID。如果没有找到匹配的指纹，`ulp_id` 将为空，且 `event_type` 将为 `not_identified`。
+- **描述**：当兼容设备扫描指纹时会触发此事件。如果指纹被识别，它会提供一个 `ulp_id`，代表内部用户 ID。如果指纹未被识别，`event_type` 将被设置为 `not_identified`，并且不会提供 `ulp_id`。
 
-You can obtain the `ulp_id` using the [Action unifiprotect.get_user_keyring_info](#action-get-user-keyring-info).
+您可以通过 [Action unifiprotect.get_user_keyring_info](#action-get-user-keyring-info) 获取 `ulp_id`。
 
-#### Example G4 Doorbell Fingerprint Identified Automation
+#### G4 门铃指纹识别自动化示例
 
 ```yaml
 alias: G4 Doorbell Fingerprint Identified Automation
@@ -553,47 +549,47 @@ actions:
 ```
 
 {% warning %}
-Similar to NFC, an event is triggered when a fingerprint is recognized and not recognized. However, unlike NFC, at the time of implementation, no fingerprint ID is included in the event if the fingerprint is unknown. When the device becomes unavailable and becomes available again in Home Assistant, repeated event processing can occur. The state change is not an issue with the integration but should be considered, mainly if the device is used for actions such as unlocking doors.
+与 NFC 类似，指纹被识别和未被识别时都会触发事件。然而，与 NFC 不同的是，在实现时，如果指纹未知，事件中不会包含指纹 ID。当设备在 Home Assistant 中变为不可用然后又重新变为可用时，可能会发生重复的事件处理。这种状态变化不是集成的问题，但应当加以考虑，尤其是在设备用于解锁门等动作时。
 {% endwarning %}
 
-### Vehicle Detection Event
+### 车辆检测事件
 
-- **Event Name**: Vehicle
-- **Event Attributes**:
-  - **event_type**: `detected`
-  - **event_id**: A unique ID that identifies the vehicle detection event.
-  - **thumbnail_count**: The number of thumbnails received for this event.
-  - **confidence**: Detection confidence score (0-100, optional).
-  - **clock_best_wall**: Timestamp of the best detection frame in ISO 8601 format (optional).
-  - **license_plate**: Detected license plate (optional, requires License Plate Recognition).
-  - **attributes**: Additional detection metadata from UniFi Protect (optional), including:
-    - **trackerId**: Internal tracking ID for the detected vehicle.
-    - **vehicleType**: Detected vehicle type (for example, car, truck or bus) with confidence score.
-    - **color**: Detected vehicle color with confidence score.
-    - **zone**: List of zone IDs where the vehicle was detected.
-- **Description**: This event is triggered when a camera with Smart Detection capabilities detects a vehicle. Unlike other event types that fire immediately, vehicle detection uses a 3-second delay to allow optimal thumbnail and License Plate Recognition (LPR) data to arrive. The delay ensures Home Assistant receives the thumbnail with the highest confidence LPR data before firing the event.
+- **事件名称**：车辆
+- **事件属性**：
+  - **event_type**：`detected`
+  - **event_id**：用于标识车辆检测事件的唯一 ID。
+  - **thumbnail_count**：为此事件接收到的缩略图数量。
+  - **confidence**：检测置信度分数（0-100，可选）。
+  - **clock_best_wall**：最佳检测帧的时间戳，采用 ISO 8601 格式（可选）。
+  - **license_plate**：检测到的车牌（可选，需要车牌识别功能）。
+  - **attributes**：来自 UniFi Protect 的额外检测元数据（可选），包括：
+    - **trackerId**：被检测车辆的内部跟踪 ID。
+    - **vehicleType**：检测到的车辆类型（例如轿车、卡车或公交车）及其置信度分数。
+    - **color**：检测到的车辆颜色及其置信度分数。
+    - **zone**：检测到车辆的区域（zone）ID 列表。
+- **描述**：当具备智能检测功能的摄像头检测到车辆时会触发此事件。与其他立即触发的事件类型不同，车辆检测使用 3 秒的延迟，以便让最佳的缩略图和车牌识别（LPR）数据到达。该延迟确保 Home Assistant 在触发事件之前接收到具有最高置信度 LPR 数据的缩略图。
 
-#### How Vehicle Detection Works
+#### 车辆检测的工作原理
 
-The vehicle detection event uses a delayed firing mechanism to optimize data quality:
+车辆检测事件使用延迟触发机制来优化数据质量：
 
-1. When a vehicle is detected, the camera starts sending thumbnail data via WebSocket.
-2. A 3-second timer starts waiting for additional thumbnails.
-3. If new thumbnails arrive for the same event, the timer resets to 3 seconds.
-4. After the timer expires, the event fires with the best available thumbnail based on:
-   - License plate detection (highest priority)
-   - Confidence score (higher is better)
-   - Timestamp (most recent)
-5. If a new vehicle event starts while a timer is pending, the old event fires immediately, then a new timer starts for the new event.
-6. In rare cases, if UniFi Protect sends updated data after the event has already fired, an additional event will be triggered with the new information.
+1. 当检测到车辆时，摄像头开始通过 WebSocket 发送缩略图数据。
+2. 启动一个 3 秒的计时器，等待更多缩略图。
+3. 如果同一事件有新的缩略图到达，计时器将重置为 3 秒。
+4. 计时器到期后，事件将根据以下标准以最佳可用缩略图触发：
+   - 车牌检测（最高优先级）
+   - 置信度分数（越高越好）
+   - 时间戳（最新）
+5. 如果在计时器待处理期间开始了新的车辆事件，旧事件将立即触发，然后为新事件启动新的计时器。
+6. 在极少数情况下，如果 UniFi Protect 在事件已经触发之后发送了更新的数据，将会触发一个包含新信息的额外事件。
 
-#### Requirements
+#### 要求
 
-- Camera with Smart Detection support (`feature_flags.has_smart_detect = true`)
-- Vehicle detection must be enabled on the camera
-- License Plate Recognition is optional
+- 具备智能检测支持的摄像头（`feature_flags.has_smart_detect = true`）
+- 必须在摄像头上启用车辆检测
+- 车牌识别为可选功能
 
-#### Example Vehicle Detection Automation
+#### 车辆检测自动化示例
 
 ```yaml
 alias: Vehicle Detected at Driveway
@@ -624,7 +620,7 @@ actions:
     action: notify.mobile_app_your_device # Replace with your notification target
 ```
 
-#### Example Specific License Plate Automation
+#### 特定车牌自动化示例
 
 ```yaml
 alias: Garage Door Open for Known Vehicle
@@ -657,42 +653,42 @@ actions:
 ```
 
 {% note %}
-Vehicle detection events are fired even if no license plate is detected. The `license_plate` attribute will only be present when License Plate Recognition successfully identifies a plate. The 3-second delay ensures that if LPR data is available, it will be included in the event.
+即使未检测到车牌，车辆检测事件也会触发。只有当车牌识别成功识别出车牌时，才会出现 `license_plate` 属性。3 秒的延迟确保如果 LPR 数据可用，它将被包含在事件中。
 {% endnote %}
 
 {% warning %}
-License Plate Recognition can be triggered by various sources, including images or printed materials showing license plates. Always use caution when creating automations based on license plate detection, especially for security-sensitive actions like opening garage doors or unlocking gates. Consider implementing additional verification methods or time-based restrictions to prevent unwanted triggering. Use at your own risk.
+车牌识别可能由多种来源触发，包括显示车牌的图像或印刷材料。在基于车牌检测创建自动化时，请务必谨慎，尤其是对于打开车库门或解锁大门等安全敏感操作。请考虑实施额外的验证方法或基于时间的限制，以防止意外触发。使用风险自负。
 {% endwarning %}
 
-### Motion Detection Event
+### 移动检测事件
 
-- **Event Name**: Motion detection
-- **Event Attributes**:
-  - **event_type**: `motion`
-  - **event_id**: A unique ID that identifies the motion event.
-- **Description**: This event fires each time a camera starts detecting motion. It complements the camera's **Motion** sensor by giving you a point-in-time event to trigger automations on, and provides an `event_id` you can use to fetch related media.
+- **事件名称**：移动检测
+- **事件属性**：
+  - **event_type**：`motion`
+  - **event_id**：用于标识移动事件的唯一 ID。
+- **描述**：每当摄像头开始检测到移动时都会触发此事件。它是对摄像头**移动**传感器的补充，为您提供一个可用于触发自动化的即时事件，并提供一个可用于获取相关媒体的 `event_id`。
 
-### Smart Detection Event
+### 智能检测事件
 
-- **Event Name**: Smart detection
-- **Event Attributes**:
-  - **event_type**: The detected object type, such as `person`, `vehicle`, `animal`, `package`, `license_plate`, `face`, `car`, or `pet`. New types are surfaced automatically as UniFi Protect adds support for them.
-  - **event_source**: The raw Protect event type: `smartDetectZone`, `smartDetectLine`, or `smartDetectLoiterZone`.
-  - **event_id**: A unique ID that identifies the detection event.
-  - **smart_detect_types**: The full set of object types detected during the event.
-- **Description**: This event fires for each object type and event source a Smart Detection camera detects, including types that do not have their own sensor. Each object and source pair fires once across the lifecycle of an event (start, update, and end), so a type that UniFi Protect only reports partway through an event still surfaces reliably.
+- **事件名称**：智能检测
+- **事件属性**：
+  - **event_type**：检测到的对象类型，例如 `person`、`vehicle`、`animal`、`package`、`license_plate`、`face`、`car` 或 `pet`。随着 UniFi Protect 增加对新类型的支持，新类型会自动呈现。
+  - **event_source**：原始的 Protect 事件类型：`smartDetectZone`、`smartDetectLine` 或 `smartDetectLoiterZone`。
+  - **event_id**：用于标识检测事件的唯一 ID。
+  - **smart_detect_types**：事件期间检测到的全部对象类型集合。
+- **描述**：智能检测摄像头检测到的每种对象类型和事件来源都会触发此事件，包括没有自己传感器的类型。每个对象和来源的组合在事件的生命周期（开始、更新和结束）内只触发一次，因此即使 UniFi Protect 只在事件进行到一半时才报告某个类型，它也能可靠地呈现。
 
 {% note %}
-This is a behavior change. An existing automation that does not filter `event_source` can run multiple times for the same `event_id` and object type when Protect emits overlapping sources. Automations that should react only to line crossings must filter for `smartDetectLine`.
+这是一项行为变更。当 Protect 发出重叠的来源时，未过滤 `event_source` 的现有自动化可能会针对同一个 `event_id` 和对象类型运行多次。只应对越线检测做出反应的自动化必须过滤 `smartDetectLine`。
 
-The Package event entity exposes the same `event_source` attribute and can likewise fire once for each distinct source.
+Package 事件实体暴露相同的 `event_source` 属性，同样可能针对每个不同的来源各触发一次。
 
-Line-crossing event data does not identify which configured line was crossed or the crossing direction. Home Assistant can therefore distinguish a line crossing from zone and loitering detections, but it cannot provide a line name, line ID, or direction.
+越线事件数据不会标识越过的是哪条已配置的线以及越线方向。因此，Home Assistant 可以区分越线检测与区域（zone）检测和徘徊检测，但无法提供线的名称、线 ID 或方向。
 
-The Smart detection event reports _which_ type was detected, not the richer recognized metadata behind it. The UniFi Protect public API does not currently expose details such as the recognized license plate text, vehicle color and type, or detection confidence on this event. For the recognized license plate and vehicle attributes, use the dedicated [Vehicle Detection Event](#vehicle-detection-event), which still sources that data from the private API.
+智能检测事件报告的是检测到了_哪种_类型，而不是其背后更丰富的识别元数据。UniFi Protect 公共 API 目前不在此事件上公开诸如识别出的车牌文本、车辆颜色和类型或检测置信度等详细信息。对于识别出的车牌和车辆属性，请使用专门的 [车辆检测事件](#vehicle-detection-event)，它仍然从私有 API 获取这些数据。
 {% endnote %}
 
-#### Example Smart Detection Automation
+#### 智能检测自动化示例
 
 {% example %}
 automation: |
@@ -720,28 +716,28 @@ automation: |
         title: "Smart detection"
 {% endexample %}
 
-### Sound Detection Event
+### 声音检测事件
 
-- **Event Name**: Sound detection
-- **Event Attributes**:
-  - **event_type**: The detected sound type, such as `smoke`, `co`, `siren`, `baby_cry`, `speaking`, `bark`, `car_alarm`, `car_horn`, or `glass_break`. New types are surfaced automatically as UniFi Protect adds support for them.
-  - **event_id**: A unique ID that identifies the detection event.
-  - **smart_detect_types**: The full set of sound types detected during the event.
-- **Description**: This event fires for each sound a camera with audio detection detects. As with smart detection, each type fires once across the lifecycle of an event, so an audio alarm that UniFi Protect reports partway through an event surfaces reliably.
+- **事件名称**：声音检测
+- **事件属性**：
+  - **event_type**：检测到的声音类型，例如 `smoke`、`co`、`siren`、`baby_cry`、`speaking`、`bark`、`car_alarm`、`car_horn` 或 `glass_break`。随着 UniFi Protect 增加对新类型的支持，新类型会自动呈现。
+  - **event_id**：用于标识检测事件的唯一 ID。
+  - **smart_detect_types**：事件期间检测到的全部声音类型集合。
+- **描述**：具备音频检测功能的摄像头检测到的每种声音都会触发此事件。与智能检测一样，每种类型在事件的生命周期内只触发一次，因此即使 UniFi Protect 只在事件进行到一半时才报告音频警报，它也能可靠地呈现。
 
-### Key Fob Button Event
+### 钥匙扣按钮事件
 
-- **Event Name**: Button
-- **Event Attributes**:
-  - **event_type**: The pressed button, one of `arm`, `disarm`, `night`, `panic`, `function`, `left`, `right`, `input1`, `input2`, or `alarm_hub_button`.
-  - **event_id**: A unique ID that identifies the button press event.
-- **Description**: This event is triggered when a button on a UniFi Protect key fob (USL-FOB) is pressed. Each fob has a single **Button** entity, and the button that was pressed is reported as the event type.
+- **事件名称**：按钮
+- **事件属性**：
+  - **event_type**：被按下的按钮，为 `arm`、`disarm`、`night`、`panic`、`function`、`left`、`right`、`input1`、`input2` 或 `alarm_hub_button` 之一。
+  - **event_id**：用于标识按钮按下事件的唯一 ID。
+- **描述**：当按下 UniFi Protect 钥匙扣（USL-FOB）上的按钮时会触发此事件。每个钥匙扣都有一个**按钮**实体，被按下的按钮会作为事件类型报告。
 
 {% note %}
-A key fob does not report which buttons it physically has, so every fob exposes the full list of button types above. Only the buttons your fob actually has can fire.
+钥匙扣不会报告它实际拥有哪些按钮，因此每个钥匙扣都会暴露上面完整的按钮类型列表。只有您的钥匙扣实际拥有的按钮才能触发。
 {% endnote %}
 
-#### Example Key Fob Panic Button Automation
+#### 钥匙扣紧急按钮自动化示例
 
 ```yaml
 alias: Key Fob Panic Button Automation
@@ -765,26 +761,26 @@ actions:
 mode: single
 ```
 
-The `not_from` option keeps the automation from running during startup or power-cycle state restoration, when the entity temporarily transitions out of the `unavailable` state.
+`not_from` 选项可防止自动化在启动或断电重启的状态恢复期间运行，此时实体会暂时脱离 `unavailable` 状态。
 
-### Alarm Hub Input Event
+### 报警主机输入事件
 
-- **Event Name**: The input name configured in UniFi Protect, or _Input_ followed by the number of its terminal.
-- **Event Attributes**:
-  - **event_type**: One of `motion`, `entry_opened`, `entry_closed`, `smoke`, `glass_break`, `button_press`, or `tamper`.
-  - **event_id**: A unique ID that identifies the event.
-  - **status**: The status UniFi Protect reports with the event, such as `alarm`, `normal` for a closed entry input, or `short` and `cut` for a tampered wire.
-- **Description**: This event is triggered when an input of a UniFi Protect Alarm Hub reports something. The event type follows the input type set in UniFi Protect. An input without a type reports `motion`.
+- **事件名称**：在 UniFi Protect 中配置的输入名称，或 _Input_ 加上其端子的编号。
+- **事件属性**：
+  - **event_type**：`motion`、`entry_opened`、`entry_closed`、`smoke`、`glass_break`、`button_press` 或 `tamper` 之一。
+  - **event_id**：用于标识事件的唯一 ID。
+  - **status**：UniFi Protect 随事件报告的状态，例如 `alarm`、表示入口输入关闭的 `normal`，或表示线路被篡改的 `short` 和 `cut`。
+- **描述**：当 UniFi Protect 报警主机（Alarm Hub）的某个输入报告某些内容时会触发此事件。事件类型遵循在 UniFi Protect 中设置的输入类型。没有设置类型的输入会报告 `motion`。
 
-Each event is a one-time notification, not a state. An entry input reports both opening and closing. For the other input types, the event fires when the input triggers. There is no event when it returns to normal.
+每个事件都是一次性通知，而不是状态。入口输入会同时报告打开和关闭。对于其他输入类型，事件在输入触发时触发。当它恢复正常时不会有事件。
 
 {% note %}
-The type of an input can change in UniFi Protect, so every input exposes the full list of event types above. Reload the integration after you enable, disable, or rename an input in UniFi Protect.
+输入的类型可以在 UniFi Protect 中更改，因此每个输入都会暴露上面完整的事件类型列表。在 UniFi Protect 中启用、禁用或重命名输入后，请重新加载集成。
 {% endnote %}
 
-To react to an Alarm Hub event in an automation, use the [**Event received**](/triggers/event.received/) trigger and select the event types you want.
+要在自动化中对报警主机事件做出反应，请使用 [**Event received**](/triggers/event.received/) 触发器并选择您想要的事件类型。
 
-#### Example Alarm Hub Entry Automation
+#### 报警主机入口自动化示例
 
 ```yaml
 alias: "Alarm Hub front door opened"
@@ -803,9 +799,9 @@ actions:
       message: "The front door was opened."
 ```
 
-#### Example Alarm Hub Motion Light Automation
+#### 报警主机移动灯光自动化示例
 
-A motion input reports motion, but not when the motion ends. With `mode: restart`, each motion event starts the delay again, so the light turns off 2 minutes after the last motion event.
+移动输入会报告移动，但不会报告移动何时结束。使用 `mode: restart`，每个移动事件都会重新开始延迟计时，因此灯光会在最后一个移动事件 2 分钟后关闭。
 
 ```yaml
 alias: "Alarm Hub hallway light"
@@ -829,9 +825,9 @@ actions:
 mode: restart
 ```
 
-#### Example Alarm Hub Door State
+#### 报警主机门状态示例
 
-To see whether a door is open or closed, you can create a binary sensor from the entry events. Add this to your {% term "`configuration.yaml`" %} file. The binary sensor keeps its state when Home Assistant restarts and updates with the next entry event.
+要查看门是打开还是关闭，您可以从入口事件创建一个二进制传感器。将此添加到您的 {% term "`configuration.yaml`" %} 文件中。该二进制传感器在 Home Assistant 重启后会保持其状态，并随下一个入口事件更新。
 
 {% raw %}
 
@@ -855,33 +851,32 @@ template:
 
 {% endraw %}
 
-### Alarm Hub Event
+### 报警主机事件
+- **事件名称**：报警主机的名称。
+- **事件属性**：
+  - **event_type**：以下之一：`device_tamper`（外壳被打开）、`battery_low`、`battery_connected`（备用电池被接入或断开）或 `relay_switched`。没有自己实体的输入（例如紧急输入）的事件使用上面列出的输入事件类型。
+  - **event_id**：标识该事件的唯一 ID。
+  - **status**：UniFi Protect 随事件报告的状态（如果有）。
+  - **input**：事件所属输入的端子编号（如果有）。
+- **描述**：当报警主机自身报告某些内容，或没有自己实体的输入触发时，会触发此事件。
 
-- **Event Name**: The name of the Alarm Hub.
-- **Event Attributes**:
-  - **event_type**: One of `device_tamper` (the cover was opened), `battery_low`, `battery_connected` (the backup battery was connected or disconnected), or `relay_switched`. Events of an input without an entity of its own, such as the emergency input, use the input event types listed above.
-  - **event_id**: A unique ID that identifies the event.
-  - **status**: The status UniFi Protect reports with the event, if any.
-  - **input**: The terminal number of the input the event belongs to, if any.
-- **Description**: This event is triggered when the Alarm Hub itself reports something, or when an input without an entity of its own triggers.
+外壳重新合上时不会有事件。UniFi Protect 会保留防拆警报，直到在 UniFi Protect 中清除为止。
 
-There is no event when the cover is closed again. UniFi Protect keeps the tamper alert until it is cleared in UniFi Protect.
+### 烟雾报警器报警事件
 
-### Smoke Detector Alarm Event
+- **事件名称**：Alarm
+- **事件属性**：
+  - **event_type**：`smoke` 或 `co`（一氧化碳）。
+  - **event_id**：标识该报警的唯一 ID。
+- **描述**：当 UniFi Protect 烟雾报警器报告烟雾或一氧化碳报警时，会触发此事件。它在报警开始时触发。报警停止时不会有单独的事件。
 
-- **Event Name**: Alarm
-- **Event Attributes**:
-  - **event_type**: `smoke` or `co` (carbon monoxide).
-  - **event_id**: A unique ID that identifies the alarm.
-- **Description**: This event is triggered when a UniFi Protect smoke detector reports a smoke or carbon monoxide alarm. It fires when the alarm starts. There is no separate event when the alarm stops.
-
-The UP Sense also gets these entities, because UniFi Protect reports smoke support for it.
+UP Sense 也会获得这些实体，因为 UniFi Protect 为它报告了烟雾支持。
 
 {% important %}
-The detector sounds its own alarm, whether or not Home Assistant is running. Use this event for additional actions, such as turning on lights or sending notifications. Home Assistant only receives alarms while it is connected to UniFi Protect. An alarm that starts during an outage can be reported late, when the alarm ends, or not at all. If Home Assistant restarts while an alarm is sounding, the event can fire again when the alarm ends.
+无论 Home Assistant 是否在运行，探测器都会发出自己的警报声。请将此事件用于额外的动作，例如开灯或发送通知。Home Assistant 仅在连接到 UniFi Protect 时才会接收报警。在断连期间开始的报警可能会延迟报告、在报警结束时报告，或者完全不报告。如果 Home Assistant 在报警响起期间重启，该事件可能会在报警结束时再次触发。
 {% endimportant %}
 
-#### Example Smoke Alarm Automation
+#### 烟雾报警自动化示例
 
 ```yaml
 alias: Smoke Alarm Lights
@@ -903,37 +898,37 @@ actions:
       brightness_pct: 100
 ```
 
-### Smoke Detector Maintenance Event
+### 烟雾报警器维护事件
 
-- **Event Name**: Maintenance
-- **Event Attributes**:
-  - **event_type**: One of `self_test` (a self-test ran), `battery_low`, `needs_cleaning`, `smoke_fault`, `co_fault`, or `end_of_life`.
-  - **event_id**: A unique ID that identifies the event.
-- **Description**: This event is triggered when a UniFi Protect smoke detector reports a self-test, a low battery, that it needs cleaning, a smoke or carbon monoxide sensor fault, or that it has reached the end of its service life.
+- **事件名称**：Maintenance
+- **事件属性**：
+  - **event_type**：以下之一：`self_test`（运行了自检）、`battery_low`、`needs_cleaning`、`smoke_fault`、`co_fault` 或 `end_of_life`。
+  - **event_id**：标识该事件的唯一 ID。
+- **描述**：当 UniFi Protect 烟雾报警器报告自检、电池电量低、需要清洁、烟雾或一氧化碳传感器故障，或已达到使用寿命时，会触发此事件。
 
-Each is a one-time notification, not a state. Check the UniFi Protect app for the current state of a detector.
+每个都是一次性通知，而不是状态。请在 UniFi Protect 应用中查看探测器的当前状态。
 
-## Troubleshooting
+## 故障排除
 
-### Delay in video feed
+### 视频流延迟
 
-The default settings on the stream integration will give you a 5-15+ second delay. You can reduce this delay to 1-3 seconds, by enabling [LL-HLS in the stream integration](/integrations/stream/#ll-hls). You will also want to put an HTTP/2 reverse proxy in front of Home Assistant so you can have connection pooling. If you do not add a reverse proxy, you may start to get "Waiting for WebSocket..." messages while trying to view too many camera streams at once. One way to do this is using the official NGINX Proxy Add-on:
+流集成的默认设置会带来 5-15 秒以上的延迟。你可以通过在[流集成中启用 LL-HLS](/integrations/stream/#ll-hls) 将此延迟降低到 1-3 秒。你还需要在 Home Assistant 前面放置一个 HTTP/2 反向代理，以便实现连接池。如果不添加反向代理，在同时查看过多摄像头流时，你可能会开始看到 "Waiting for WebSocket..." 消息。一种方法是使用官方的 NGINX Proxy 加载项：
 
 {% my supervisor_addon addon="core_nginx_proxy" badge %}
 
-### Cannot play audio to speakers
+### 无法向扬声器播放音频
 
-Playing audio to your speakers requires Home Assistant to be able to reach your camera directly on `udp/7004`. You can [enable debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging) and it will output the full FFmpeg command that will be run and the output from FFmpeg to help you troubleshoot why audio is not playing to the device.
+向扬声器播放音频需要 Home Assistant 能够通过 `udp/7004` 直接访问你的摄像头。你可以[启用调试日志](/docs/configuration/troubleshooting/#enabling-debug-logging)，它将输出将要运行的完整 FFmpeg 命令以及 FFmpeg 的输出，帮助你排查音频无法播放到设备的原因。
 
-### Liveview options for viewer missing options or out of date
+### Liveview 选项对查看器缺失或过时
 
-Main control selects currently cannot have dynamic options since the options are exported out to voice assistants. After you add/remove/change a Liveview in UniFi Protect, you must restart Home Assistant to get the new options for your Viewer.
+主控制选择器目前无法拥有动态选项，因为这些选项会被导出到语音助手。在 UniFi Protect 中添加/移除/更改 Liveview 后，你必须重启 Home Assistant 才能为你的查看器获取新选项。
 
-### NvrErrors with "404 - Reason: Not Found" or "502 - Reason: Bad Gateway"
+### NvrErrors 显示 "404 - Reason: Not Found" 或 "502 - Reason: Bad Gateway"
 
-If you get errors while authenticating or fetching data for `NvrError... 404 - Reason: Not Found`, there is a good chance that your UniFi Protect application has crashed. UniFi Protect runs in a supervised way on UniFi OS (similar to Home Assistant OS + Home Assistant Core). Getting a 404 for a URL that should not produce a 404 means UniFi Protect is probably not running. You may want to check the health of your disks or look into debugging UniFi Protect to see why it is crashing.
+如果你在身份验证或获取数据时遇到 `NvrError... 404 - Reason: Not Found` 错误，很可能你的 UniFi Protect 应用程序已崩溃。UniFi Protect 以受管方式运行在 UniFi OS 上（类似于 Home Assistant OS + Home Assistant Core）。对于本不应产生 404 的 URL 得到 404，意味着 UniFi Protect 可能没有在运行。你可能需要检查磁盘健康状况，或对 UniFi Protect 进行调试，以查看它崩溃的原因。
 
-Similarly, a `502 Bad Gateway` also means that your UniFi Protect application may not be running.
+类似地，`502 Bad Gateway` 也意味着你的 UniFi Protect 应用程序可能没有在运行。
 
 ```log
 uiprotect.NvrError: Fetching Camera List failed: 404 - Reason: Not Found

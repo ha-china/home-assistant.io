@@ -1,82 +1,82 @@
 ---
-description: Instructions on how to create template entities in Home Assistant.
+description: 关于如何在 Home Assistant 中创建模板实体的说明。
 ha_release: 0.12
 ha_domain: template
 related:
   - docs: /docs/templating/
-    title: About templating
+    title: 关于模板
   - docs: /docs/templating/patterns/
-    title: Common template patterns
+    title: 常见模板模式
   - docs: /docs/templating/debugging/
-    title: Debugging templates
+    title: 调试模板
   - docs: /template-functions/
-    title: Template functions reference
+    title: 模板函数参考
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
   - docs: /docs/blueprint/
-    title: About blueprints
+    title: 关于蓝图
 ---
 
-The **Template** {% term integration %} allows creating entities which derive their values from other data. This is done by specifying [templates](/docs/templating/) for properties of an entity, like the name or the state.
+**Template**（模板）{% term integration %} 允许创建从其他数据派生其值的实体。这是通过为实体的属性（如名称或状态）指定[模板](/docs/templating/)来实现的。
 
-There is currently support for the following entity types within Home Assistant:
+目前 Home Assistant 支持以下实体类型：
 
-- [Alarm control panel](#alarm-control-panel)
-- [Binary sensor](#binary-sensor)
-- [Button](#button)
-- [Climate](#climate)
-- [Cover](#cover)
-- [Device Tracker](#device-tracker)
-- [Event](#event)
-- [Fan](#fan)
-- [Image](#image)
-- [Light](#light)
-- [Lock](#lock)
-- [Media player](#media-player)
-- [Number](#number)
-- [Select](#select)
-- [Sensor](#sensor)
-- [Switch](#switch)
-- [Update](#update)
-- [Vacuum](#vacuum)
-- [Water heater](#water-heater)
-- [Weather](#weather)
+- [警报控制面板](#alarm-control-panel)
+- [二进制传感器](#binary-sensor)
+- [按钮](#button)
+- [空调（Climate）](#climate)
+- [卷帘（Cover）](#cover)
+- [设备追踪器](#device-tracker)
+- [事件](#event)
+- [风扇](#fan)
+- [图像](#image)
+- [灯](#light)
+- [锁](#lock)
+- [媒体播放器](#media-player)
+- [数字（Number）](#number)
+- [选择（Select）](#select)
+- [传感器](#sensor)
+- [开关](#switch)
+- [更新](#update)
+- [吸尘器](#vacuum)
+- [热水器](#water-heater)
+- [天气](#weather)
 
 {% include integrations/config_flow.md %}
 
 {% important %}
-To be able to add **{% my helpers title="Helpers" %}** via the user interface, you should have `default_config:` in your {% term "`configuration.yaml`" %}. It should already be there by default unless you removed it.
+要通过用户界面添加 **{% my helpers title="辅助元素" %}**，您的 {% term "`configuration.yaml`" %} 中应包含 `default_config:`。除非您删除了它，否则默认情况下它应该已经存在。
 {% endimportant %}
 
 {% note %}
-Configuration using our user interface provides a more limited subset of options, making this integration more accessible while covering most use cases.
+使用用户界面进行配置提供的选项子集较为有限，使此集成更易于使用，同时覆盖了大多数使用场景。
 
-If you need more specific features for your use case, the manual [YAML-configuration section](#yaml-configuration) of this integration might provide them.
+如果您的使用场景需要更具体的功能，此集成的手动 [YAML 配置部分](#yaml-configuration)可能会提供这些功能。
 {% endnote %}
 
-### Creating a template helper from the user interface
+### 从用户界面创建模板辅助元素
 
-You can create state-based template entities from the user interface. To create a helper of a state-based template entity:
+您可以从用户界面创建基于状态的模板实体。要创建基于状态的模板实体辅助元素：
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper**.
-2. Search for and select **Template** from the list.
-3. In the **Template helper** dialog, select the entity platform of the template helper you want to create.
-4. Enter the **Name** and any other options. For details, see the **Options in the UI** section for that platform further down this page.
-5. Select **Submit** to save the helper.
+1. 前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}，然后选择 **创建辅助元素**。
+2. 在列表中搜索并选择 **Template**。
+3. 在 **模板辅助元素** 对话框中，选择您要创建的模板辅助元素的实体平台。
+4. 输入 **名称** 和其他选项。有关详细信息，请参阅本页下方该平台的 **用户界面中的选项** 部分。
+5. 选择 **提交** 以保存该辅助元素。
 
-After you create a template helper, you can change its options at any time in **{% my helpers title="Settings > Devices & services > Helpers" %}**. Select the helper, and then select **Settings** {% icon "mdi:cog-outline" %}.
+创建模板辅助元素后，您可以随时在 **{% my helpers title="设置 > 设备与服务 > 辅助元素" %}** 中更改其选项。选择该辅助元素，然后选择 **设置** {% icon "mdi:cog-outline" %}。
 
-## YAML configuration
+## YAML 配置
 
-Entities are defined in your YAML configuration files under the `template:` key. You can define multiple configuration blocks as a list. Each block can define entities of any of the supported types, and can contain optional update triggers.
+实体在您的 YAML 配置文件中的 `template:` 键下定义。您可以将多个配置块定义为列表。每个块可以定义任何受支持类型的实体，并且可以包含可选的更新触发器。
 
-The older format, with `platform: template` under a platform key such as `sensor:`, isn't supported anymore. If your configuration still uses it, Home Assistant shows a repair.
+旧格式（在 `sensor:` 等平台键下使用 `platform: template`）已不再受支持。如果您的配置仍在使用它，Home Assistant 会显示一个修复提示。
 
-### State-based template entities
+### 基于状态的模板实体
 
-Template entities by default update as soon as any of the referenced data in the template updates.
+默认情况下，模板实体会在模板中引用的任何数据更新时立即更新。
 
-For example, you can have a template that takes the averages of two sensors. Home Assistant updates your template sensor as soon as either source sensor updates.
+例如，您可以创建一个取两个传感器平均值的模板。只要任一源传感器更新，Home Assistant 就会更新您的模板传感器。
 
 ```yaml
 template:
@@ -90,24 +90,24 @@ template:
           {{ ((bedroom + kitchen) / 2) | round(1, default=0) }}
 ```
 
-### Trigger-based template entities
+### 基于触发器的模板实体
 
-If you want more control over when an entity updates, you can define triggers. Triggers follow the same format and work exactly the same as [triggers in automations][trigger-doc]. This feature is a great way to create entities based on webhook data ([example](#trigger-based-sensor-and-binary-sensor-storing-webhook-information)), or update entities based on a schedule.
+如果您想更好地控制实体何时更新，可以定义触发器。触发器遵循与[自动化中的触发器][trigger-doc]相同的格式，工作方式也完全相同。此功能是基于 webhook 数据创建实体（[示例](#trigger-based-sensor-and-binary-sensor-storing-webhook-information)）或按计划更新实体的绝佳方式。
 
-Whenever a trigger reacts, all related entities re-render and have access to [the trigger data](/docs/automation/trigger-data/) in the templates.
+每当触发器响应时，所有相关实体都会重新渲染，并且可以在模板中访问[触发器数据](/docs/automation/trigger-data/)。
 
-Trigger-based entities do not automatically update when states referenced in the templates change. This functionality can be added back by defining a [State changed trigger](/docs/automation/trigger/#state-trigger) for each entity that you want to trigger updates.
+当模板中引用的状态发生变化时，基于触发器的实体不会自动更新。可以通过为您希望触发更新的每个实体定义一个[状态改变触发器](/docs/automation/trigger/#state-trigger)来重新添加此功能。
 
-A **State changed** trigger without `from`, `to`, `not_from`, or `not_to` also fires when only an attribute of the entity changes. To fire only when the state itself changes, add `to: null`. For details, see the [State changed trigger](/triggers/state/#good-to-know).
+没有 `from`、`to`、`not_from` 或 `not_to` 的**状态改变**触发器也会在仅实体的属性发生变化时触发。要仅在状态本身发生变化时触发，请添加 `to: null`。有关详细信息，请参阅[状态改变触发器](/triggers/state/#good-to-know)。
 
 {% important %}
-Be careful with a trigger for this template entity itself, or for an entity whose state or attributes are calculated from it. Unless the template stops changing after an update, each update fires the trigger again and the loop can make Home Assistant unresponsive.
+请小心针对此模板实体本身，或针对其状态或属性由它计算得出的实体的触发器。除非模板在更新后不再变化，否则每次更新都会再次触发该触发器，这种循环可能导致 Home Assistant 无响应。
 {% endimportant %}
 
-The state, including attributes, of trigger-based template entities is restored when Home Assistant is restarted. This doesn't apply to buttons, images, and update entities.
+当 Home Assistant 重启时，基于触发器的模板实体的状态（包括属性）会被恢复。这不适用于按钮、图像和更新实体。
 
 {% note %}
-Buttons don't support the `triggers`, `trigger_variables`, or `actions` options.
+按钮不支持 `triggers`、`trigger_variables` 或 `actions` 选项。
 {% endnote %}
 
 ```yaml
@@ -125,20 +125,20 @@ template:
         unit_of_measurement: "Days"
 ```
 
-#### Trigger variables
+#### 触发器变量
 
-Some trigger options accept templates, such as the event type of an event trigger. To use your own values in these options, define them under `trigger_variables`. This works the same way as [trigger variables in automations](/docs/automation/trigger/#trigger-variables).
+某些触发器选项接受模板，例如事件触发器的事件类型。要在这些选项中使用您自己的值，请在 `trigger_variables` 下定义它们。其工作方式与[自动化中的触发器变量](/docs/automation/trigger/#trigger-variables)相同。
 
-Trigger variables use [limited templates](/docs/templating/limited-templates/), so they can't use functions such as `states()`. Home Assistant renders them once, when the configuration is loaded or reloaded. If a trigger variable can't be rendered, Home Assistant logs an error and doesn't set up the triggers for that entry.
+触发器变量使用[受限模板](/docs/templating/limited-templates/)，因此它们无法使用诸如 `states()` 之类的函数。Home Assistant 在配置加载或重新加载时渲染它们一次。如果触发器变量无法渲染，Home Assistant 会记录错误，并且不会为该条目设置触发器。
 
-After they are rendered, trigger variables are also available in `variables`, `conditions`, `actions`, and all entity templates. Entity actions, such as the `turn_on` action of a switch, can use them even before a trigger has reacted.
+渲染后，触发器变量也可用于 `variables`、`conditions`、`actions` 以及所有实体模板。实体动作（例如开关的 `turn_on` 动作）甚至可以在触发器响应之前使用它们。
 
-If the same name is defined in more than one place, Home Assistant uses this order of priority:
+如果在多个位置定义了相同的名称，Home Assistant 将使用以下优先级顺序：
 
-1. Variables that an entity action receives, such as `brightness` in the `turn_on` action of a light
-2. The trigger data, such as `trigger`
-3. Variables defined under `variables`
-4. Variables defined under `trigger_variables`
+1. 实体动作接收到的变量，例如灯的 `turn_on` 动作中的 `brightness`
+2. 触发器数据，例如 `trigger`
+3. 在 `variables` 下定义的变量
+4. 在 `trigger_variables` 下定义的变量
 
 ```yaml
 # Example configuration entry
@@ -155,49 +155,49 @@ template:
         state: "{{ label }}"
 ```
 
-### Configuration reference
+### 配置参考
 
 {% configuration trigger-based %}
 actions:
-  description: Define actions to run when a trigger reacts (for trigger-based entities only). Optional. Variables set by the action script are available when evaluating entity templates. This can be used to interact with anything using actions, in particular actions with [response data](/docs/automation/action/#action-response-data). [See action documentation](/docs/automation/action).
+  description: 定义当触发器响应时要运行的动作（仅适用于基于触发器的实体）。可选。动作脚本设置的变量在评估实体模板时可用。这可用于通过动作与任何内容交互，特别是带有[响应数据](/docs/automation/action/#action-response-data)的动作。[参见动作文档](/docs/automation/action)。
   required: false
   type: list
 conditions:
-  description: Define conditions that have to be met after a trigger reacts and before any actions are executed or sensor updates are performed (for trigger-based entities only). Optional. [See condition documentation](/docs/automation/condition).
+  description: 定义在触发器响应之后、执行任何动作或执行传感器更新之前必须满足的条件（仅适用于基于触发器的实体）。可选。[参见条件文档](/docs/automation/condition)。
   required: false
   type: list
 triggers:
-  description: Define one or multiple automation triggers to update the entities. Optional. If omitted updates based on referenced entities. [See trigger documentation](/docs/automation/trigger).
+  description: 定义一个或多个自动化触发器以更新实体。可选。如果省略，则基于引用的实体进行更新。[参见触发器文档](/docs/automation/trigger)。
   required: false
   type: list
 trigger_variables:
-  description: Key-value pairs of variable definitions that can be used in trigger options that accept templates (for trigger-based entities only). Requires `triggers`. Values can only use [limited templates](/docs/templating/limited-templates/) and are rendered when the configuration is loaded or reloaded. The rendered values are also available in `variables`, `conditions`, `actions`, and entity templates. [See trigger variables](#trigger-variables).
+  description: 变量定义的键值对，可用于接受模板的触发器选项中（仅适用于基于触发器的实体）。需要 `triggers`。值只能使用[受限模板](/docs/templating/limited-templates/)，并在配置加载或重新加载时渲染。渲染后的值也可用于 `variables`、`conditions`、`actions` 和实体模板。[参见触发器变量](#trigger-variables)。
   required: false
   type: map
   keys:
     "variable_name: value":
-      description: The variable name and corresponding value.
+      description: 变量名称及对应的值。
       required: true
       type: string
 unique_id:
-  description: The unique ID for this config block. This is prefixed to all unique IDs of all entities in this block.
+  description: 此配置块的唯一 ID。它会作为此块中所有实体的所有唯一 ID 的前缀。
   required: false
   type: string
 variables:
-  description: Key-value pairs of variable definitions which can be referenced and used in the templates below. Mostly used by blueprints. With state-based template entities, variables are only resolved when the configuration is loaded or reloaded. Trigger-based template entities resolve variables between triggers and actions.
+  description: 变量定义的键值对，可在下方的模板中引用和使用。主要由蓝图使用。对于基于状态的模板实体，变量仅在配置加载或重新加载时解析。基于触发器的模板实体则在触发器和动作之间解析变量。
   required: false
   type: map
   keys:
     "variable_name: value":
-      description: The variable name and corresponding value.
+      description: 变量名称及对应的值。
       required: true
       type: string
 
 {% endconfiguration %}
 
-## Common entity options
+## 通用实体选项
 
-Each entity platform has its own set of configuration options, but there are some common options that can be used across all entity platforms.
+每个实体平台都有自己的一组配置选项，但有一些通用选项可用于所有实体平台。
 
 ```yaml
 # Example configuration.yaml entry
@@ -218,152 +218,151 @@ template:
 
 {% configuration device %}
   availability:
-    description: Defines a template to get the `available` state of the entity. If the template either fails to render or returns `True`, `"1"`, `"true"`, `"yes"`, `"on"`, `"enable"`, or a non-zero number, the entity is `available`. If the template returns any other value, the entity is `unavailable`. If not configured, the entity is always `available`. Note that the string comparison is not case sensitive; `"TrUe"` and `"yEs"` are allowed.
+    description: 定义一个模板以获取实体的 `available` 状态。如果模板渲染失败或返回 `True`、`"1"`、`"true"`、`"yes"`、`"on"`、`"enable"` 或非零数字，则实体为 `available`。如果模板返回任何其他值，则实体为 `unavailable`。如果未配置，则实体始终为 `available`。请注意，字符串比较不区分大小写；允许使用 `"TrUe"` 和 `"yEs"`。
     required: false
     type: template
     default: true
   conditions:
-    description: Define conditions that have to be met before template entity updates are performed (for trigger-based entities only). Optional. [See condition documentation](/docs/automation/condition).
+    description: 定义在执行模板实体更新之前必须满足的条件（仅适用于基于触发器的实体）。可选。[参见条件文档](/docs/automation/condition)。
     required: false
     type: list
   default_entity_id:
-    description: Use `default_entity_id` instead of name for automatic generation of the entity id. For example, `sensor.my_awesome_sensor`. When used without a `unique_id`, the entity id updates during restart or reload if the entity id is available. If the entity id already exists, the entity id is created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. The domain must match the platform, for example, `sensor.` for a sensor.
+    description: 使用 `default_entity_id` 而不是名称来自动生成实体 ID。例如，`sensor.my_awesome_sensor`。在不使用 `unique_id` 的情况下，如果该实体 ID 可用，则实体 ID 会在重启或重新加载期间更新。如果该实体 ID 已存在，则会在末尾创建一个带数字的实体 ID。在与 `unique_id` 一起使用时，`default_entity_id` 仅在实体首次添加时使用。域名必须与平台匹配，例如，传感器使用 `sensor.`。
     required: false
     type: string
   icon:
-    description: Defines a template for the icon of the entity.
+    description: 为实体的图标定义一个模板。
     required: false
     type: template
   picture:
-    description: Defines a template for the entity picture of the entity.
+    description: 为实体的实体图片定义一个模板。
     required: false
     type: template
   name:
-    description: Defines a template to get the name of the entity.
+    description: 定义一个模板以获取实体的名称。
     required: false
     type: template
   unique_id:
-    description: An ID that uniquely identifies this entity. It is combined with the unique ID of the configuration block if available. This allows changing the `name`, `icon` and `entity_id` from the web interface. Changing the `entity_id` from the web interface overwrites the value in `default_entity_id`.
+    description: 唯一标识此实体的 ID。如果可用，它会与配置块的唯一 ID 组合。这允许从 Web 界面更改 `name`、`icon` 和 `entity_id`。从 Web 界面更改 `entity_id` 会覆盖 `default_entity_id` 中的值。
     required: false
     type: string
   variables:
-    description: Key-value pairs of variable definitions which can be referenced and used in the templates below. Mostly used by blueprints. With state-based template entities, variables are only resolved when the configuration is loaded or reloaded. Trigger-based template entities resolve variables between triggers and actions.
+    description: 变量定义的键值对，可在下方的模板中引用和使用。主要由蓝图使用。对于基于状态的模板实体，变量仅在配置加载或重新加载时解析。基于触发器的模板实体则在触发器和动作之间解析变量。
     required: false
     type: map
     keys:
       "variable_name: value":
-        description: The variable name and corresponding value.
+        description: 变量名称及对应的值。
         required: true
         type: string
 
 {% endconfiguration %}
 
-## Alarm Control Panel
+## 警报控制面板
 
-The template alarm control panel platform allows you to create alarm control panels with templates to define the state and scripts to define each action.
+模板警报控制面板平台允许您创建警报控制面板，使用模板定义状态，并使用脚本定义每个动作。
 
-Alarm control panel entities can be created from the frontend in the Helpers section or via YAML.
+警报控制面板实体可以在前端的辅助元素部分或通过 YAML 创建。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the alarm control panel.
+  description: 警报控制面板的名称。
 State:
-  description: A template for the panel's state. Only `armed_away`, `armed_custom_bypass`, `armed_home`, `armed_night`, `armed_vacation`, `arming`, `disarmed`, `disarming`, `pending`, and `triggered` are recognized.
+  description: 面板状态的模板。仅识别 `armed_away`、`armed_custom_bypass`、`armed_home`、`armed_night`、`armed_vacation`、`arming`、`disarmed`、`disarming`、`pending` 和 `triggered`。
 Actions on disarm:
-  description: The action or actions run when the panel is disarmed.
+  description: 面板撤防时运行的动作。
 Actions on arm away:
-  description: The action or actions run when the panel is armed to away mode.
+  description: 面板布防为离家模式时运行的动作。
 Actions on arm custom bypass:
-  description: The action or actions run when the panel is armed to custom bypass mode.
+  description: 面板布防为自定义绕过模式时运行的动作。
 Actions on arm home:
-  description: The action or actions run when the panel is armed to home mode.
+  description: 面板布防为在家模式时运行的动作。
 Actions on arm night:
-  description: The action or actions run when the panel is armed to night mode.
+  description: 面板布防为夜间模式时运行的动作。
 Actions on arm vacation:
-  description: The action or actions run when the panel is armed to vacation mode.
+  description: 面板布防为度假模式时运行的动作。
 Actions on trigger:
-  description: The action or actions run when the panel is triggered.
+  description: 面板触发时运行的动作。
 Code arm required:
-  description: Whether a code must be entered to arm the panel.
+  description: 布防面板时是否必须输入代码。
 Code format:
-  description: Whether a code is expected, and what kind. Accepts **Number**, **Text**, or **No code format**.
+  description: 是否需要代码以及代码类型。接受 **Number**、**Text** 或 **No code format**。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在 **Additional options** 下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration alarm_control_panel %}
 alarm_control_panel:
-  description: List of alarm control panels
+  description: 警报控制面板列表
   required: true
   type: list
   keys:
     arm_away:
-      description: Defines an action to run when the alarm is armed to away mode. Receives the variable `code`.
+      description: 定义当警报布防为离家模式时运行的动作。接收变量 `code`。
       required: false
       type: action
     arm_custom_bypass:
-      description: Defines an action to run when the alarm is armed to custom bypass mode. Receives the variable `code`.
+      description: 定义当警报布防为自定义绕过模式时运行的动作。接收变量 `code`。
       required: false
       type: action
     arm_home:
-      description: Defines an action to run when the alarm is armed to home mode. Receives the variable `code`.
+      description: 定义当警报布防为在家模式时运行的动作。接收变量 `code`。
       required: false
       type: action
     arm_night:
-      description: Defines an action to run when the alarm is armed to night mode. Receives the variable `code`.
+      description: 定义当警报布防为夜间模式时运行的动作。接收变量 `code`。
       required: false
       type: action
     arm_vacation:
-      description: Defines an action to run when the alarm is armed to vacation mode. Receives the variable `code`.
+      description: 定义当警报布防为度假模式时运行的动作。接收变量 `code`。
       required: false
       type: action
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `code_format`, `changed_by`, and `code_arm_required`.
+        为实体的属性定义模板。以下属性不允许在 attributes 映射中使用：`code_format`、`changed_by` 和 `code_arm_required`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及对应的模板。
           required: true
           type: template
     code_arm_required:
-      description: If true, the code is required to arm the alarm.
+      description: 如果为 true，则布防警报需要代码。
       required: false
       type: boolean
       default: true
     code_format:
-      description: One of `number`, `text`, or `no_code`. Format for the code used to arm/disarm the alarm.
+      description: `number`、`text` 或 `no_code` 之一。用于布防/撤防警报的代码格式。
       required: false
       type: string
       default: number
     disarm:
-      description: Defines an action to run when the alarm is disarmed. Receives the variable `code`.
+      description: 定义当警报撤防时运行的动作。接收变量 `code`。
       required: false
       type: action
     optimistic:
-      description: Flag that defines if the alarm control panel works in optimistic mode. When enabled, the alarm control panel's state updates immediately when it's armed, disarmed, or triggered through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the alarm control panel updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the alarm control panel works in optimistic mode.
+      description: 定义警报控制面板是否以乐观模式工作的标志。启用后，当通过 UI 或动作布防、撤防或触发警报控制面板时，其状态会立即更新，而无需等待 `state` 中定义的模板更新。禁用时，警报控制面板仅在 `state` 模板返回新值时更新。如果您未设置 `optimistic` 且未定义 `state` 模板，则警报控制面板以乐观模式工作。
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     state:
-      description: "Defines a template to set the state of the alarm panel. Only the states `armed_away`, `armed_custom_bypass`, `armed_home`, `armed_night`, `armed_vacation`, `arming`, `disarmed`, `disarming`, `pending`, and `triggered` are used."
+      description: "定义一个模板以设置警报面板的状态。仅使用状态 `armed_away`、`armed_custom_bypass`、`armed_home`、`armed_night`、`armed_vacation`、`arming`、`disarmed`、`disarming`、`pending` 和 `triggered`。"
       required: false
       type: template
     trigger:
-      description: Defines an action to run when the alarm is triggered. Receives the variable `code`.
+      description: 定义当警报触发时运行的动作。接收变量 `code`。
       required: false
       type: action
 {% endconfiguration %}
 
-### YAML examples
-
+### YAML 示例
 ```yaml
 # Example state-based configuration.yaml entry
 template:
@@ -395,73 +394,73 @@ template:
           action: script.disarm_panel
 ```
 
-## Binary Sensor
+## 二进制传感器（Binary Sensor）
 
-The template binary sensor platform allows you to create binary sensors with templates to define the state and attributes.
+模板二进制传感器平台允许您使用模板创建二进制传感器，以定义其状态和属性。
 
-Binary sensor entities can be created from the frontend in the Helpers section or via YAML.
+二进制传感器实体可以在前端的辅助元素（Helpers）部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the binary sensor.
+  description: 二进制传感器的名称。
 State:
-  description: A template that evaluates if values are true or false to determine the sensor's on/off state.
+  description: 一个模板，通过判断值为 true 还是 false 来确定传感器的开/关状态。
 Device class:
-  description: The [device class](/integrations/binary_sensor/#device-class) used to pick the sensor's on/off wording and icon.
+  description: 用于选择传感器开/关措辞和图标的[设备类别](/integrations/binary_sensor/#device-class)。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在**附加选项**下找到此选项。
 Delay on:
-  description: The amount of time the template state must be met before this sensor switches to `on`. You find this option under **Additional options**.
+  description: 在此传感器切换为 `on` 之前，模板状态必须持续满足的时间。您可以在**附加选项**下找到此选项。
 Delay off:
-  description: The amount of time the template state must not be met before this sensor switches to `off`. You find this option under **Additional options**.
+  description: 在此传感器切换为 `off` 之前，模板状态必须持续不满足的时间。您可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration binary-sensor %}
 binary_sensor:
-  description: List of binary sensors
+  description: 二进制传感器列表
   required: true
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `device_class` attribute is not allowed inside the attributes map. Use the `device_class` option instead.
+      description: 定义实体属性的模板。属性映射中不允许使用 `device_class` 属性。请改用 `device_class` 选项。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     auto_off:
-      description: "**Requires a trigger.** After how much time the entity should turn off after it rendered 'on'. This can also be a template."
+      description: "**需要触发器。** 实体渲染为 'on' 后经过多长时间应关闭。这也可以是一个模板。"
       required: false
       type: time
     delay_off:
-      description: The amount of time the template state must be ***not met*** before this sensor switches to `off`. This can also be a template.
+      description: 在此传感器切换为 `off` 之前，模板状态必须持续***不满足***的时间。这也可以是一个模板。
       required: false
       type: time
     delay_on:
-      description: The amount of time (for example, `0:00:05`) the template state must be ***met*** before this sensor switches to `on`. This can also be a template.
+      description: 在此传感器切换为 `on` 之前，模板状态必须持续***满足***的时间（例如 `0:00:05`）。这也可以是一个模板。
       required: false
       type: time
     device_class:
-      description: Sets the [device class](/integrations/binary_sensor/#device-class), changing the device state and icon that is displayed in the UI.
+      description: 设置[设备类别](/integrations/binary_sensor/#device-class)，改变 UI 中显示的设备状态和图标。
       required: false
       type: device_class
       default: None
     state:
-      description: The sensor is `on` if the template evaluates as `True`, `yes`, `on`, `enable`, or a positive number. The sensor is `unknown` if the template evaluates as `None`. Any other value renders it as `off`. The actual appearance in the frontend (such as `Open`/`Closed` or `Detected`/`Clear`) depends on the sensor's device_class value.
+      description: 如果模板计算结果为 `True`、`yes`、`on`、`enable` 或正数，则传感器为 `on`。如果模板计算结果为 `None`，则传感器为 `unknown`。任何其他值都会将其渲染为 `off`。在前端的实际显示（例如 `Open`/`Closed` 或 `Detected`/`Clear`）取决于传感器的 device_class 值。
       required: true
       type: template
 
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -484,10 +483,9 @@ template:
           {{ is_state("sun.sun", "above_horizon") }}
 ```
 
-### State based binary sensor - Washing Machine Running
+### 基于状态的二进制传感器 - 洗衣机运行中
 
-This example creates a washing machine "load running" sensor by monitoring an
-energy meter connected to the washer. During the washer's operation, the energy meter fluctuates wildly, hitting zero frequently even before the load is finished. By utilizing `delay_off`, we can have this sensor only turn off if there has been no washer activity for 5 minutes.
+此示例通过监测连接到洗衣机的电能表来创建洗衣机“负载运行中”传感器。在洗衣机运行期间，电能表的读数波动剧烈，即使在洗涤完成之前也经常降到零。通过使用 `delay_off`，我们可以让此传感器仅在洗衣机 5 分钟内没有活动时才关闭。
 
 ```yaml
 # Example configuration.yaml entry
@@ -501,9 +499,9 @@ template:
           {{ states('sensor.washing_machine_power') | float > 0 }}
 ```
 
-### State based binary sensor - Is Anyone Home
+### 基于状态的二进制传感器 - 是否有人在家
 
-This example is determining if anyone is home based on the combination of device tracking and motion sensors. It's extremely useful if you have kids/baby sitter/grand parents who might still be in your house that aren't represented by a trackable device in Home Assistant. This is providing a composite of Wi-Fi based device tracking and Z-Wave multisensor presence sensors.
+此示例根据设备追踪和移动传感器的组合来判断是否有人在家。如果您家里有孩子/保姆/祖父母等可能仍在屋内、但在 Home Assistant 中没有可追踪设备的人，这会非常有用。它提供了基于 Wi-Fi 的设备追踪和 Z-Wave 多传感器存在传感器的组合。
 
 ```yaml
 # Example configuration.yaml entry
@@ -520,9 +518,9 @@ template:
              or is_state('binary_sensor.family_room_144', 'on') }}
 ```
 
-### State based binary sensor - device tracker sensor with latitude and longitude attributes
+### 基于状态的二进制传感器 - 带有经纬度属性的设备追踪器传感器
 
-This example shows how to combine a non-GPS (for example, NMAP) and GPS device tracker while still including latitude and longitude attributes
+此示例展示了如何将非 GPS（例如 NMAP）设备追踪器与 GPS 设备追踪器组合，同时仍包含经度和纬度属性。
 
 ```yaml
 # Example configuration.yaml entry
@@ -547,9 +545,9 @@ template:
             {% endif %}
 ```
 
-### State based binary sensor - Change the icon when a state changes
+### 基于状态的二进制传感器 - 状态变化时更改图标
 
-This example demonstrates how to use template to change the icon as its state changes. This icon is referencing its own state.
+此示例演示了如何使用模板在状态变化时更改图标。此图标引用了其自身的状态。
 
 ```yaml
 # Example configuration.yaml entry
@@ -566,11 +564,11 @@ template:
           {% endif %}
 ```
 
-### Trigger based binary sensor - Change state and icon when a custom event is received
+### 基于触发器的二进制传感器 - 收到自定义事件时更改状态和图标
 
-A more advanced use case could be to set the icon based on the sensor's own state like above, but when triggered by an event. This example demonstrates a binary sensor that turns on momentarily, such as when a doorbell button is pressed.
+一个更高级的用例是像上面那样根据传感器自身的状态设置图标，但由事件触发。此示例演示了一个会短暂开启的二进制传感器，例如按下门铃按钮时。
 
-The binary sensor turns on and sets the matching icon when the appropriate event is received. After 5 seconds, the binary sensor turns off automatically. To ensure the icon gets updated, there must be a trigger for when the state changes to off.
+当收到相应事件时，二进制传感器会开启并设置匹配的图标。5 秒后，二进制传感器会自动关闭。为确保图标得到更新，必须有一个在状态变为 off 时触发的触发器。
 
 ```yaml
 # Example configuration.yaml entry
@@ -589,55 +587,55 @@ template:
         seconds: 5
 ```
 
-## Button
+## 按钮（Button）
 
-The template button platform allows you to create button entities with scripts to define each action.
+模板按钮平台允许您使用脚本创建按钮实体，以定义每个动作。
 
-Button entities can be created from the frontend in the Helpers section or via YAML.
+按钮实体可以在前端的辅助元素（Helpers）部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the button.
+  description: 按钮的名称。
 Actions on press:
-  description: The action or actions run when the button is pressed.
+  description: 按下按钮时运行的一个或多个动作。
 Device class:
-  description: The [device class](/integrations/button/#device-class) used to pick the button's wording and icon.
+  description: 用于选择按钮措辞和图标的[设备类别](/integrations/button/#device-class)。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration button %}
 button:
-  description: List of buttons
+  description: 按钮列表
   required: true
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `device_class` attribute is not allowed inside attributes map.
+      description: 定义实体属性的模板。属性映射中不允许使用 `device_class` 属性。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     device_class:
-      description: Sets the [device class](/integrations/button/#device-class), changing the icon that is displayed in the UI.
+      description: 设置[设备类别](/integrations/button/#device-class)，改变 UI 中显示的图标。
       required: false
       type: device_class
     press:
-      description: Defines actions to run to press the button.
+      description: 定义按下按钮时要运行的动作。
       required: true
       type: action
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example configuration.yaml entry
@@ -652,216 +650,215 @@ template:
             command: fast_forward
 ```
 
-## Climate
+## 空调（Climate）
 
-The template climate platform allows you to create a climate entity with templates to define the state and scripts to define each action.
+模板空调平台允许您创建空调实体，使用模板定义状态，并使用脚本定义每个动作。
 
-Climate entities can be created from the frontend in the Helpers section or via YAML.
+空调实体可以在前端的辅助元素（Helpers）部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the climate.
+  description: 空调的名称。
   required: true
 Current temperature:
-  description: A template for the climate's current temperature.
+  description: 空调当前温度的模板。
   required: false
 Current action:
-  description: A template for the climate's current HVAC action. Only `cooling`, `defrosting`, `drying`, `fan`, `heating`, `idle`, `off`, and `preheating` are recognized.
+  description: 空调当前 HVAC 动作的模板。仅识别 `cooling`、`defrosting`、`drying`、`fan`、`heating`、`idle`、`off` 和 `preheating`。
   required: false
 HVAC mode:
-  description: A template for the climate's state. Only `auto`, `cool`, `dry`, `fan_only`, `heat`, `heat_cool`, and `off` are recognized.
+  description: 空调状态的模板。仅识别 `auto`、`cool`、`dry`、`fan_only`、`heat`、`heat_cool` 和 `off`。
   required: false
 HVAC modes:
-  description: A template for the climate's available HVAC modes. The template expects a list of HVAC modes. Only `auto`, `cool`, `dry`, `fan_only`, `heat`, `heat_cool`, and `off` are recognized in the list.
+  description: 空调可用 HVAC 模式的模板。该模板需要一个 HVAC 模式列表。列表中仅识别 `auto`、`cool`、`dry`、`fan_only`、`heat`、`heat_cool` 和 `off`。
   required: true
 Actions on set HVAC mode:
-  description: The action or actions run when a climate's HVAC mode change is requested.
+  description: 请求更改空调 HVAC 模式时运行的一个或多个动作。
   required: true
 Actions on set temperature:
-  description: The action or actions run when a climate's target temperature change is requested.
+  description: 请求更改空调目标温度时运行的一个或多个动作。
   required: false
 Target temperature:
-  description: A template for the climate's target temperature.
+  description: 空调目标温度的模板。
   required: false
 Temperature unit:
-  description: The unit the target temperature template's output is in. One of **°C**, **°F**, or **K**.
+  description: 目标温度模板输出所使用的单位。可选 **°C**、**°F** 或 **K**。
   required: false
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
   required: false
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在**附加选项**下找到此选项。
   required: false
 Min target temperature:
-  description: The lowest target temperature you can set. You find this option under **Additional options**.
+  description: 可设置的最高目标温度。您可以在**附加选项**下找到此选项。
   required: false
 Max target temperature:
-  description: The highest target temperature you can set. You find this option under **Additional options**.
+  description: 可设置的最低目标温度。您可以在**附加选项**下找到此选项。
   required: false
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration climate %}
 climate:
-  description: List of climate entities
+  description: 空调实体列表
   required: true
   type: list
   keys:
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `current_humidity`, `current_temperature`, `fan_mode`, `fan_modes`, `humidity`, `hvac_action`, `hvac_modes`, `max_humidity`, `max_temp`, `min_humidity`, `min_temp`, `preset_mode`, `preset_modes`, `swing_horizontal_mode`, `swing_horizontal_modes`, `swing_mode`, `swing_modes`, `target_humidity_step`, `target_temp_high`, `target_temp_low`, `target_temp_step`, and `temperature`.
+        定义实体属性的模板。属性映射中不允许使用以下属性：`current_humidity`、`current_temperature`、`fan_mode`、`fan_modes`、`humidity`、`hvac_action`、`hvac_modes`、`max_humidity`、`max_temp`、`min_humidity`、`min_temp`、`preset_mode`、`preset_modes`、`swing_horizontal_mode`、`swing_horizontal_modes`、`swing_mode`、`swing_modes`、`target_humidity_step`、`target_temp_high`、`target_temp_low`、`target_temp_step` 和 `temperature`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     current_humidity:
-      description: Defines a template to get the current humidity of the climate.
+      description: 定义获取空调当前湿度的模板。
       required: false
       type: template
     current_temperature:
-      description: Defines a template to get the current temperature of the climate.
+      description: 定义获取空调当前温度的模板。
       required: false
       type: template
     fan_mode:
-      description: Defines a template to get the fan mode of the climate. Must render a value in `fan_modes`. If `fan_mode` is specified, `fan_modes` and `set_fan_mode` must also be specified.
+      description: 定义获取空调风扇模式的模板。必须渲染为 `fan_modes` 中的值。如果指定了 `fan_mode`，则还必须指定 `fan_modes` 和 `set_fan_mode`。
       required: false
       type: template
       default: optimistic
     fan_modes:
-      description: Defines a template to get the list of supported fan modes. Must render a list. If `fan_modes` is specified, `set_fan_mode` must also be specified.
+      description: 定义获取支持的风扇模式列表的模板。必须渲染为一个列表。如果指定了 `fan_modes`，则还必须指定 `set_fan_mode`。
       required: inclusive
       type: template
     hvac_action:
-      description: Defines a template to get the HVAC action of the climate. Only `cooling`, `defrosting`, `drying`, `fan`, `heating`, `idle`, `off`, and `preheating` are recognized.
+      description: 定义获取空调 HVAC 动作的模板。仅识别 `cooling`、`defrosting`、`drying`、`fan`、`heating`、`idle`、`off` 和 `preheating`。
       required: false
       type: template
     hvac_mode:
-      description: Defines a template to get the HVAC mode of the climate. Only `auto`, `cool`, `dry`, `fan_only`, `heat`, `heat_cool`, and `off` are recognized in the list. Result must be an option in `hvac_modes`.
+      description: 定义获取空调 HVAC 模式的模板。列表中仅识别 `auto`、`cool`、`dry`、`fan_only`、`heat`、`heat_cool` 和 `off`。结果必须是 `hvac_modes` 中的一个选项。
       required: false
       type: template
       default: optimistic
     hvac_modes:
-      description: Defines a template to get the list of supported HVAC modes. The template expects a list of HVAC modes. Only `auto`, `cool`, `dry`, `fan_only`, `heat`, `heat_cool`, and `off` are recognized in the list.
+      description: 定义获取支持的 HVAC 模式列表的模板。该模板需要一个 HVAC 模式列表。列表中仅识别 `auto`、`cool`、`dry`、`fan_only`、`heat`、`heat_cool` 和 `off`。
       required: true
       type: template
     max_humidity:
-      description: The climate's maximum humidity.
+      description: 空调的最大湿度。
       required: false
       type: integer
     max_temperature:
-      description: The climate's maximum temperature. Unit is defined with `temperature_unit`.
+      description: 空调的最高温度。单位由 `temperature_unit` 定义。
       required: false
       type: float
     min_humidity:
-      description: The climate's minimum humidity.
+      description: 空调的最小湿度。
       required: false
       type: integer
     min_temperature:
-      description: The climate's minimum temperature. Unit is defined with `temperature_unit`.
+      description: 空调的最低温度。单位由 `temperature_unit` 定义。
       required: false
       type: float
     precision:
-      description: The climate's temperature precision. Only `0.5`, `0.1`, and `1` are recognized.
+      description: 空调的温度精度。仅识别 `0.5`、`0.1` 和 `1`。
       required: false
       type: float
     optimistic:
-      description: Flag that defines if the climate entity works in optimistic mode. When enabled, the entity's state updates immediately when it's changed through the UI or actions, without waiting for its templates to update. When disabled, the entity updates only when its templates return a new value. If you don't set `optimistic` and don't define an `hvac_mode` template, the climate entity works in optimistic mode.
+      description: 定义空调实体是否以乐观模式工作的标志。启用后，当通过 UI 或动作更改实体状态时，实体会立即更新，而无需等待其模板更新。禁用时，实体仅在其模板返回新值时更新。如果您未设置 `optimistic` 且未定义 `hvac_mode` 模板，则空调实体将以乐观模式工作。
       required: false
       type: boolean
       default: "`true` without an `hvac_mode` template, otherwise `false`"
     preset_mode:
-      description: Defines a template to get the preset mode of the climate. Must render a value in `preset_modes`. If `preset_mode` is specified, `preset_modes` and `set_preset_mode` must also be specified.
+      description: 定义获取空调预设模式的模板。必须渲染为 `preset_modes` 中的值。如果指定了 `preset_mode`，则还必须指定 `preset_modes` 和 `set_preset_mode`。
       required: false
       type: template
       default: optimistic
     preset_modes:
-      description: Defines a template to get the list of supported preset modes. Must render a list. If `preset_modes` is specified, `set_preset_mode` must also be specified.
+      description: 定义获取支持的预设模式列表的模板。必须渲染为一个列表。如果指定了 `preset_modes`，则还必须指定 `set_preset_mode`。
       required: inclusive
       type: template
     set_fan_mode:
-      description: Defines an action or actions to set the fan mode. Receives variable `fan_mode`. If `set_fan_mode` is specified, `fan_modes` must also be specified.
+      description: 定义设置风扇模式的一个或多个动作。接收变量 `fan_mode`。如果指定了 `set_fan_mode`，则还必须指定 `fan_modes`。
       required: inclusive
       type: action
     set_humidity:
-      description: Defines an action or actions to set the target humidity. Receives variable `humidity`. If `target_humidity_step` is specified, `humidity` is rounded to the nearest `target_humidity_step`.
+      description: 定义设置目标湿度的一个或多个动作。接收变量 `humidity`。如果指定了 `target_humidity_step`，则 `humidity` 将四舍五入到最接近的 `target_humidity_step`。
       required: false
       type: action
     set_hvac_mode:
-      description: Defines an action or actions to set the HVAC mode. Receives variable `hvac_mode`.
+      description: 定义设置 HVAC 模式的一个或多个动作。接收变量 `hvac_mode`。
       required: true
       type: action
     set_preset_mode:
-      description: Defines an action or actions to set the preset mode. Receives variable `preset_mode`. If `set_preset_mode` is specified, `preset_modes` must also be specified.
+      description: 定义设置预设模式的一个或多个动作。接收变量 `preset_mode`。如果指定了 `set_preset_mode`，则还必须指定 `preset_modes`。
       required: inclusive
       type: action
     set_swing_horizontal_mode:
-      description: Defines an action or actions to set the horizontal swing mode. Receives variable `swing_horizontal_mode`. If `set_swing_horizontal_mode` is specified, `swing_horizontal_modes` must also be specified.
+      description: 定义设置水平摆动模式的一个或多个动作。接收变量 `swing_horizontal_mode`。如果指定了 `set_swing_horizontal_mode`，则还必须指定 `swing_horizontal_modes`。
       required: inclusive
       type: action
     set_swing_mode:
-      description: Defines an action or actions to set the swing mode. Receives variable `swing_mode`. If `set_swing_mode` is specified, `swing_modes` must also be specified.
+      description: 定义设置摆动模式的一个或多个动作。接收变量 `swing_mode`。如果指定了 `set_swing_mode`，则还必须指定 `swing_modes`。
       required: inclusive
       type: action
     set_temperature:
-      description: Defines an action or actions to set the target temperatures. Receives variables `hvac_mode`, `temperature`, `target_temp_high`, and `target_temp_low` when enabled. If `hvac_mode` is received, the `set_hvac_mode` actions run first. If `target_temperature_step` is specified, `temperature`, `target_temp_high`, and `target_temp_low` are rounded to the nearest `target_temperature_step`.
+      description: 定义设置目标温度的一个或多个动作。启用时接收变量 `hvac_mode`、`temperature`、`target_temp_high` 和 `target_temp_low`。如果接收到 `hvac_mode`，则先运行 `set_hvac_mode` 动作。如果指定了 `target_temperature_step`，则 `temperature`、`target_temp_high` 和 `target_temp_low` 将四舍五入到最接近的 `target_temperature_step`。
       required: false
       type: action
     swing_horizontal_mode:
-      description: Defines a template to get the horizontal swing mode of the climate. Must render a value in `swing_horizontal_modes`. If `swing_horizontal_mode` is specified, `swing_horizontal_modes` and `set_swing_horizontal_mode` must also be specified.
+      description: 定义获取空调水平摆动模式的模板。必须渲染为 `swing_horizontal_modes` 中的值。如果指定了 `swing_horizontal_mode`，则还必须指定 `swing_horizontal_modes` 和 `set_swing_horizontal_mode`。
       required: false
       type: template
       default: optimistic
     swing_horizontal_modes:
-      description: Defines a template to get the list of supported horizontal swing modes. Must render a list. If `swing_horizontal_modes` is specified, `set_swing_horizontal_mode` must also be specified.
+      description: 定义获取支持的水平摆动模式列表的模板。必须渲染为一个列表。如果指定了 `swing_horizontal_modes`，则还必须指定 `set_swing_horizontal_mode`。
       required: inclusive
       type: template
     swing_mode:
-      description: Defines a template to get the swing mode of the climate. Must render a value in `swing_modes`. If `swing_mode` is specified, `swing_modes` and `set_swing_mode` must also be specified.
+      description: 定义获取空调摆动模式的模板。必须渲染为 `swing_modes` 中的值。如果指定了 `swing_mode`，则还必须指定 `swing_modes` 和 `set_swing_mode`。
       required: false
       type: template
       default: optimistic
     swing_modes:
-      description: Defines a template to get the list of supported swing modes. Must render a list. If `swing_modes` is specified, `set_swing_mode` must also be specified.
+      description: 定义获取支持的摆动模式列表的模板。必须渲染为一个列表。如果指定了 `swing_modes`，则还必须指定 `set_swing_mode`。
       required: inclusive
       type: template
     target_humidity:
-      description: Defines a template to get the target humidity of the climate. If `target_humidity` is specified, `set_humidity` must also be specified.
+      description: 定义获取空调目标湿度的模板。如果指定了 `target_humidity`，则还必须指定 `set_humidity`。
       required: false
       type: template
     target_humidity_step:
-      description: Round the `target_humidity` to the nearest `target_humidity_step`. Must be a whole number of `1` or more.
+      description: 将 `target_humidity` 四舍五入到最接近的 `target_humidity_step`。必须是 `1` 或更大的整数。
       required: false
       type: integer
     target_temperature:
-      description: Defines a template to get the target temperature of the climate. If `target_temperature` is specified, `set_temperature` must also be specified.
+      description: 定义获取空调目标温度的模板。如果指定了 `target_temperature`，则还必须指定 `set_temperature`。
       required: false
       type: template
     target_temperature_high:
-      description: Defines a template to get the high target temperature of the climate. If `target_temperature_high` is specified, `target_temperature_low` and `set_temperature` must also be specified.
+      description: 定义获取空调高目标温度的模板。如果指定了 `target_temperature_high`，则还必须指定 `target_temperature_low` 和 `set_temperature`。
       required: inclusive
       type: template
     target_temperature_low:
-      description: Defines a template to get the low target temperature of the climate. If `target_temperature_low` is specified, `target_temperature_high` and `set_temperature` must also be specified.
+      description: 定义获取空调低目标温度的模板。如果指定了 `target_temperature_low`，则还必须指定 `target_temperature_high` 和 `set_temperature`。
       required: inclusive
       type: template
     target_temperature_step:
-      description: Round the `target_temperature`, `target_temperature_high` and `target_temperature_low` to the nearest `target_temperature_step`. Must be a number above `0.1`.
+      description: 将 `target_temperature`、`target_temperature_high` 和 `target_temperature_low` 四舍五入到最接近的 `target_temperature_step`。必须是大于 `0.1` 的数字。
       required: false
       type: float
     temperature_unit:
-      description: Unit for `current_temperature`, `target_temperature`, `target_temperature_high` and `target_temperature_low` output. Valid options are `°C`, `°F`, and `K`.
+      description: `current_temperature`、`target_temperature`、`target_temperature_high` 和 `target_temperature_low` 输出的单位。有效选项为 `°C`、`°F` 和 `K`。
       required: false
       type: string
 {% endconfiguration %}
 
-### YAML examples
-
+### YAML 示例
 ```yaml
 # Example state-based configuration.yaml entry
 template:
@@ -933,125 +930,125 @@ template:
               entity_id: switch.living_room_heat
 ```
 
-## Cover
+## 卷帘（Cover）
 
-The template cover platform allows you to create covers with templates to define the state and scripts to define each action.
+模板卷帘平台允许您创建卷帘，使用模板定义状态，并使用脚本定义每个动作。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the cover.
+  description: 卷帘的名称。
 State:
-  description: A template that gets the cover's state. Only `open`, `opening`, `closing`, and `closed` are recognized.
+  description: 获取卷帘状态的模板。仅识别 `open`、`opening`、`closing` 和 `closed`。
 Actions on open:
-  description: The action or actions run when the cover is opened.
+  description: 打开卷帘时运行的动作。
 Actions on close:
-  description: The action or actions run when the cover is closed.
+  description: 关闭卷帘时运行的动作。
 Actions on stop:
-  description: The action or actions run when the cover stops.
+  description: 卷帘停止时运行的动作。
 Position:
-  description: A template that gets the position of the cover.
+  description: 获取卷帘位置的模板。
 Actions on set position:
-  description: The action or actions run when a position is set.
+  description: 设置位置时运行的动作。
 Device class:
-  description: The [device class](/integrations/cover/#device-class) used to pick the cover's state wording and icon.
+  description: 用于选择卷帘状态措辞和图标的[设备类别（device class）](/integrations/cover/#device-class)。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素（helper）附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration cover %}
 cover:
-  description: List of covers
+  description: 卷帘列表
   required: true
   type: list
   keys:
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `is_closed`, `current_position`, `current_tilt_position`, `supported_speeds`, and `device_class`.
+        定义实体属性的模板。以下属性不允许出现在 attributes 映射中：`is_closed`、`current_position`、`current_tilt_position`、`supported_speeds` 和 `device_class`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及对应的模板。
           required: true
           type: template
     close_cover:
-      description: Defines an action to close the cover.
+      description: 定义关闭卷帘的动作。
       required: inclusive
       type: action
     closed_tilt_positions:
-      description: Defines a template for the tilt positions where the slats are closed. The template must return a list with `0`, `100`, or both, for example `"{{ [0, 100] }}"`. If `closed_tilt_positions` is specified, `set_cover_tilt_position` must also be specified. For details, refer to [Cover tilt positions](#cover-tilt-positions).
+      description: 定义叶片处于关闭状态的倾斜位置的模板。该模板必须返回包含 `0`、`100` 或两者的列表，例如 `"{{ [0, 100] }}"`。如果指定了 `closed_tilt_positions`，则还必须指定 `set_cover_tilt_position`。详情请参阅[卷帘倾斜位置](#cover-tilt-positions)。
       required: false
       type: template
       default: "[0]"
     device_class:
-      description: Sets the [class of the device](/integrations/cover/#device-class), changing the device state and icon that is displayed in the UI.
+      description: 设置[设备类别（device class）](/integrations/cover/#device-class)，更改 UI 中显示的设备状态和图标。
       required: false
       type: string
     open_cover:
-      description: Defines an action to open the cover. If `open_cover` is specified, `close_cover` must also be specified. At least one of `open_cover` and `set_cover_position` must be specified.
+      description: 定义打开卷帘的动作。如果指定了 `open_cover`，则还必须指定 `close_cover`。`open_cover` 和 `set_cover_position` 中至少必须指定一个。
       required: inclusive
       type: action
     open_tilt_position:
-      description: Defines a template for the tilt position where the slats are open. Legal values are numbers between `0` and `100`. If `open_tilt_position` is specified, `set_cover_tilt_position` must also be specified. For details, refer to [Cover tilt positions](#cover-tilt-positions).
+      description: 定义叶片处于打开状态的倾斜位置的模板。合法值为 `0` 到 `100` 之间的数字。如果指定了 `open_tilt_position`，则还必须指定 `set_cover_tilt_position`。详情请参阅[卷帘倾斜位置](#cover-tilt-positions)。
       required: false
       type: template
       default: 100
     optimistic:
-      description: Force cover position to use [optimistic mode](#cover-optimistic-mode).
+      description: 强制卷帘位置使用[乐观模式（optimistic mode）](#cover-optimistic-mode)。
       required: false
       type: boolean
       default: false
     position:
-      description: Defines a template to get the position of the cover. Legal values are numbers between `0` (closed) and `100` (open). If the template produces a `None` value, the current position is set to `unknown`.
+      description: 定义获取卷帘位置的模板。合法值为 `0`（关闭）到 `100`（打开）之间的数字。如果模板产生 `None` 值，则当前位置将被设置为 `unknown`。
       required: false
       type: template
     set_cover_position:
-      description: Defines an action to set to a cover position (between `0` and `100`). The variable `position` contains the entity's set position. If `supported_speeds` is specified, the variable `speed` contains the requested speed if it is in `supported_speeds`.
+      description: 定义设置卷帘位置（`0` 到 `100` 之间）的动作。变量 `position` 包含实体设置的位置。如果指定了 `supported_speeds`，且请求的速度在 `supported_speeds` 中，则变量 `speed` 包含请求的速度。
       required: false
       type: action
     set_cover_tilt_position:
-      description: Defines an action to set the tilt of a cover (between `0` and `100`). The variable `tilt` contains the entity's set tilt position.
+      description: 定义设置卷帘倾斜度（`0` 到 `100` 之间）的动作。变量 `tilt` 包含实体设置的倾斜位置。
       required: false
       type: action
     state:
-      description: Defines a template to get the state of the cover. Valid output values from the template are `open`, `opening`, `closing` and `closed` which are directly mapped to the corresponding states. In addition, `1`, `true`, `yes`, `on`, and `enable` are valid as a synonym to `open` and `0`, `false`, `no`, `off`, and `disable` are a synonym to `closed`. If [both a `state` and a `position` template](#combining-state-and-position-templates) are specified, only `opening` and `closing` derive from the `state` template. If the template produces a `None` value the state is set to `unknown`.
+      description: 定义获取卷帘状态的模板。模板的有效输出值为 `open`、`opening`、`closing` 和 `closed`，它们直接映射到相应的状态。此外，`1`、`true`、`yes`、`on` 和 `enable` 可作为 `open` 的同义词，`0`、`false`、`no`、`off` 和 `disable` 可作为 `closed` 的同义词。如果同时指定了 [`state` 和 `position` 模板](#combining-state-and-position-templates)，则只有 `opening` 和 `closing` 来自 `state` 模板。如果模板产生 `None` 值，则状态将被设置为 `unknown`。
       required: false
       type: template
     stop_cover:
-      description: Defines an action to stop the cover.
+      description: 定义停止卷帘的动作。
       required: false
       type: action
     supported_speeds:
-      description: List of speeds the cover supports, for example `normal` and `fast`. If specified, the `open_cover`, `close_cover`, and `set_cover_position` actions receive the requested speed in the variable `speed`. The variable is `none` if no speed or a speed not in `supported_speeds` was requested.
+      description: 卷帘支持的速度列表，例如 `normal` 和 `fast`。如果指定了此项，`open_cover`、`close_cover` 和 `set_cover_position` 动作将在变量 `speed` 中接收请求的速度。如果未请求速度或请求的速度不在 `supported_speeds` 中，则该变量为 `none`。
       required: false
       type: [string, list]
     tilt:
-      description: Defines a template to get the tilt state of the cover. Legal values are numbers between `0` and `100`. By default, `0` is closed and `100` is open. To change this, use `open_tilt_position` and `closed_tilt_positions`. If the template produces a `None` value, the current tilt state is set to `unknown`. If `tilt` is specified, `set_cover_tilt_position` must also be specified.
+      description: 定义获取卷帘倾斜状态的模板。合法值为 `0` 到 `100` 之间的数字。默认情况下，`0` 为关闭，`100` 为打开。要更改此设置，请使用 `open_tilt_position` 和 `closed_tilt_positions`。如果模板产生 `None` 值，则当前倾斜状态将被设置为 `unknown`。如果指定了 `tilt`，则还必须指定 `set_cover_tilt_position`。
       required: false
       type: template
     tilt_end_angle:
-      description: Defines a template for the angle of the slats at tilt position `100`. Legal values are numbers between `-90` and `90` degrees. If `tilt_end_angle` is specified, `tilt_start_angle` and `set_cover_tilt_position` must also be specified.
+      description: 定义倾斜位置为 `100` 时叶片角度的模板。合法值为 `-90` 到 `90` 度之间的数字。如果指定了 `tilt_end_angle`，则还必须指定 `tilt_start_angle` 和 `set_cover_tilt_position`。
       required: false
       type: template
     tilt_optimistic:
-      description: Force cover tilt position to use [optimistic mode](#cover-optimistic-mode).
+      description: 强制卷帘倾斜位置使用[乐观模式（optimistic mode）](#cover-optimistic-mode)。
       required: false
       type: boolean
       default: false
     tilt_start_angle:
-      description: Defines a template for the angle of the slats at tilt position `0`. Legal values are numbers between `-90` and `90` degrees. At `0` degrees, the slats let the most light through. At `-90` and `90` degrees, they lie flat. If `tilt_start_angle` is specified, `tilt_end_angle` and `set_cover_tilt_position` must also be specified.
+      description: 定义倾斜位置为 `0` 时叶片角度的模板。合法值为 `-90` 到 `90` 度之间的数字。在 `0` 度时，叶片透过的光线最多。在 `-90` 和 `90` 度时，叶片平放。如果指定了 `tilt_start_angle`，则还必须指定 `tilt_end_angle` 和 `set_cover_tilt_position`。
       required: false
       type: template
 
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -1110,23 +1107,23 @@ template:
               entity_id: cover.living_room_shutter_motor
 ```
 
-### Cover Optimistic Mode
+### 卷帘乐观模式
 
-In optimistic mode, the cover position state is maintained internally. This mode is automatically enabled if neither `state` or `position` are specified. Note that this is unlikely to be very reliable without some feedback mechanism, since there is otherwise no way to know if the cover is moving properly. The cover can be forced into optimistic mode by using the `optimistic` attribute. There is an equivalent mode for `tilt_position` that is enabled when `tilt` is not specified or when the `tilt_optimistic` attribute is used.
+在乐观模式下，卷帘位置状态在内部维护。如果既未指定 `state` 也未指定 `position`，则会自动启用此模式。请注意，如果没有某种反馈机制，此模式不太可能非常可靠，因为否则无法知道卷帘是否正常移动。可以使用 `optimistic` 属性强制卷帘进入乐观模式。`tilt_position` 也有一个等效模式，当未指定 `tilt` 或使用 `tilt_optimistic` 属性时启用。
 
-### Cover tilt positions
+### 卷帘倾斜位置
 
-By default, the slats of a template cover are closed at tilt position `0` and open at `100`. Some covers work differently. For example, the slats of many venetian blinds are open in the middle and closed at both ends. To describe this, use the `open_tilt_position` and `closed_tilt_positions` options. If you know the angles of the slats, use `tilt_start_angle` and `tilt_end_angle` instead. For more background, refer to [Tilt positions](/integrations/cover/#tilt-positions).
+默认情况下，模板卷帘的叶片在倾斜位置 `0` 时关闭，在 `100` 时打开。有些卷帘的工作方式不同。例如，许多百叶窗的叶片在中间打开，在两端关闭。要描述这种情况，请使用 `open_tilt_position` 和 `closed_tilt_positions` 选项。如果您知道叶片的角度，请改用 `tilt_start_angle` 和 `tilt_end_angle`。更多背景信息，请参阅[倾斜位置](/integrations/cover/#tilt-positions)。
 
-These options change how the cover handles tilt actions:
+这些选项会改变卷帘处理倾斜动作的方式：
 
-- [Open cover tilt](/actions/cover.open_cover_tilt/) moves the slats to the open tilt position.
-- [Close cover tilt](/actions/cover.close_cover_tilt/) moves the slats to the closed tilt position. If the slats are closed at both ends, the cover closes them at the end on the same side of the open position as the current tilt. This way, the slats don't turn through the open position. If the current tilt is unknown, the slats close at `0`.
-- [Toggle cover tilt](/actions/cover.toggle_cover_tilt/) and scenes also use these positions.
+- [打开卷帘倾斜](/actions/cover.open_cover_tilt/)将叶片移动到打开的倾斜位置。
+- [关闭卷帘倾斜](/actions/cover.close_cover_tilt/)将叶片移动到关闭的倾斜位置。如果叶片在两端都关闭，卷帘会在与打开位置同一侧的末端关闭它们，与当前倾斜位置同侧。这样，叶片就不会经过打开位置转动。如果当前倾斜位置未知，叶片将在 `0` 处关闭。
+- [切换卷帘倾斜](/actions/cover.toggle_cover_tilt/)和场景也使用这些位置。
 
-If the values don't fit together, for example when the open position is also listed as a closed position, Home Assistant logs an error and uses the default tilt positions.
+如果这些值不能相互匹配，例如打开位置同时被列为关闭位置，Home Assistant 会记录错误并使用默认的倾斜位置。
 
-Because the options are templates, a template cover that wraps another cover can pass on the tilt positions of that cover:
+由于这些选项是模板，包装另一个卷帘的模板卷帘可以传递该卷帘的倾斜位置：
 
 ```yaml
 template:
@@ -1155,23 +1152,23 @@ template:
               tilt_position: "{{ tilt }}"
 ```
 
-### Combining `state` and `position` templates
+### 组合 `state` 和 `position` 模板
 
-If both a `state` and a `position` are specified, only `opening` and `closing` states are set directly from the `state`. The `open` and `closed` states are instead derived from the cover position.
+如果同时指定了 `state` 和 `position`，则只有 `opening` 和 `closing` 状态直接来自 `state`。而 `open` 和 `closed` 状态则从卷帘位置派生。
 
-| `state` output     | result                      |
+| `state` 输出       | 结果                        |
 | ------------------ | --------------------------- |
-| open               | state defined by `position` |
-| closed             | state defined by `position` |
-| true               | state defined by `position` |
-| false              | state defined by `position` |
-| opening            | state set to `opening`      |
-| closing            | state set to `closing`      |
-| <any other output> | No change of state or position |
+| open               | 由 `position` 定义的状态    |
+| closed             | 由 `position` 定义的状态    |
+| true               | 由 `position` 定义的状态    |
+| false              | 由 `position` 定义的状态    |
+| opening            | 状态设置为 `opening`        |
+| closing            | 状态设置为 `closing`        |
+| <任何其他输出>     | 状态或位置不变              |
 
-### State based cover - Garage Door
+### 基于状态的卷帘 - 车库门
 
-This example converts a garage door with a controllable switch and position sensor into a cover. The condition check is optional, but suggested if you use the same switch to open and close the garage.
+此示例将带有可控开关和位置传感器的车库门转换为卷帘。条件检查是可选的，但如果您使用同一个开关来打开和关闭车库，则建议使用。
 
 ```yaml
 template:
@@ -1205,9 +1202,9 @@ template:
           {% endif %}
 ```
 
-### State based cover - Optimistic Garage Door with Momentary Switch
+### 基于状态的卷帘 - 带瞬时开关的乐观车库门
 
-This example converts a garage door with a momentary switch.
+此示例将带有瞬时开关的车库门转换为卷帘。
 
 ```yaml
 template:
@@ -1228,67 +1225,67 @@ template:
               entity_id: switch.garage_door
 ```
 
-## Device tracker
+## 设备追踪器（Device tracker）
 
-The template device_tracker platform allows you to create device_tracker entities with templates for `latitude` and `longitude`, or for a list of zones in `in_zones`, to define the state. The state of the device_tracker is determined by the location (`latitude` and `longitude`), or by the zones. When the location is inside the Home zone, the state will be `home`. When the location is inside any other zone, the state will be the zone's name. When the location is not inside any zone, the state will be `not_home`.
+模板设备追踪器平台允许您创建设备追踪器实体，使用 `latitude` 和 `longitude` 的模板，或 `in_zones` 中地理列表的模板来定义状态。设备追踪器的状态由位置（`latitude` 和 `longitude`）或地理列表决定。当位置在家庭（Home）地理列表内时，状态将为 `home`。当位置在任何其他地理列表内时，状态将为该地理列表的名称。当位置不在任何地理列表内时，状态将为 `not_home`。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the device tracker.
+  description: 设备追踪器的名称。
 Zones:
-  description: A template that returns a list of zones the device tracker is currently in.
+  description: 返回设备追踪器当前所在地理列表的模板。
 Latitude:
-  description: A template that gets the latitude of the device tracker.
+  description: 获取设备追踪器纬度的模板。
 Longitude:
-  description: A template that gets the longitude of the device tracker.
+  description: 获取设备追踪器经度的模板。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素（helper）附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在**附加选项**下找到此选项。
 Location accuracy:
-  description: A template that gets the accuracy of the device tracker's location, with the margin on error expressed in meters. You find this option under **Additional options**.
+  description: 获取设备追踪器位置精度的模板，误差范围以米表示。您可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration device_tracker %}
 device_tracker:
-  description: List of device trackers
+  description: 设备追踪器列表
   required: true
   type: list
   keys:
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `tracking_type`, `source_type`, `in_zones`, `latitude`, `longitude`, and `gps_accuracy`.
+        定义实体属性的模板。以下属性不允许出现在 attributes 映射中：`tracking_type`、`source_type`、`in_zones`、`latitude`、`longitude` 和 `gps_accuracy`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及对应的模板。
           required: true
           type: template
     in_zones:
-      description: Defines a template for a list of zones for the device_tracker. The list must contain `zone` entity IDs. The list of zones has a lower priority than `latitude` and `longitude`. If the `in_zones` template is omitted, `latitude` and `longitude` are required.
+      description: 定义设备追踪器地理列表的模板。该列表必须包含 `zone` 实体 ID。地理列表的优先级低于 `latitude` 和 `longitude`。如果省略 `in_zones` 模板，则必须提供 `latitude` 和 `longitude`。
       required: false
       type: template
     latitude:
-      description: Defines a template for the device_trackers latitude. Legal values are numbers between `-90` and `90`. If the template produces a `None` value, the state is set to `unknown`. If `latitude` and `longitude` are omitted, `in_zones` is required.
+      description: 定义设备追踪器纬度的模板。合法值为 `-90` 到 `90` 之间的数字。如果模板产生 `None` 值，则状态将被设置为 `unknown`。如果省略 `latitude` 和 `longitude`，则必须提供 `in_zones`。
       required: false
       type: template
     location_accuracy:
-      description: Defines a template for the device_trackers location accuracy in meters.
+      description: 定义设备追踪器位置精度（以米为单位）的模板。
       required: false
       type: template
     longitude:
-      description: Defines a template for the device_trackers longitude. Legal values are numbers between `-180` and `180`. If the template produces a `None` value, the state is set to `unknown`. If `latitude` and `longitude` are omitted, `in_zones` is required.
+      description: 定义设备追踪器经度的模板。合法值为 `-180` 到 `180` 之间的数字。如果模板产生 `None` 值，则状态将被设置为 `unknown`。如果省略 `latitude` 和 `longitude`，则必须提供 `in_zones`。
       required: false
       type: template
 
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -1312,9 +1309,9 @@ template:
         location_accuracy: "{{ trigger.json.resolution }}"
 ```
 
-### State based device tracker - Presence from a router binary sensor
+### 基于状态的设备追踪器 - 来自路由器二进制传感器的在场状态
 
-This example sets presence from another entity, such as a router binary sensor, using `in_zones`.
+此示例使用 `in_zones` 从另一个实体（例如路由器二进制传感器）设置在场状态。
 
 ```yaml
 # Example configuration.yaml entry
@@ -1327,62 +1324,61 @@ template:
              else [] }}
 ```
 
-The `in_zones` template must return a list of zone entity IDs, not `home` or `not_home`. An empty list makes the state `not_home`. This is also a way to move away from the `device_tracker.see` action for presence that is not GPS based.
+`in_zones` 模板必须返回地理列表实体 ID 的列表，而不是 `home` 或 `not_home`。空列表会使状态为 `not_home`。这也是摆脱基于非 GPS 的在场检测的 `device_tracker.see` 动作的一种方法。
 
-## Event
+## 事件（Event）
 
-The template event platform allows you to create events with templates to define the state.
+模板事件平台允许您创建事件，使用模板定义状态。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the event.
+  description: 事件的名称。
 Last fired event type:
-  description: A template that gets the type of the last fired event.
+  description: 获取最近触发的事件类型的模板。
 Event types:
-  description: A template that gets the list of available event types.
+  description: 获取可用事件类型列表的模板。
 Device class:
-  description: The [device class](/integrations/event/#device-class) used to pick the event's wording and icon. One of **Button**, **Doorbell**, or **Motion**. You can only set it when you create the helper.
+  description: 用于选择事件措辞和图标的[设备类别（device class）](/integrations/event/#device-class)。可选 **Button**、**Doorbell** 或 **Motion**。只能在创建辅助元素时设置。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素（helper）附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
-
+### YAML 中的选项
 {% configuration event %}
 event:
-  description: List of events
+  description: 事件列表
   required: true
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `device_class`, `event_type`, and `event_types` attributes are not allowed inside the attributes map. Use the options with the same names instead.
+      description: 定义实体属性（attribute）的模板。属性映射中不允许使用 `device_class`、`event_type` 和 `event_types` 属性。请改用同名的选项。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     device_class:
-      description: Sets the [class of the device](/integrations/event/#device-class), changing the device state and icon that is displayed in the UI.
+      description: 设置[设备类别](/integrations/event/#device-class)，改变在用户界面中显示的设备状态和图标。
       required: false
       type: string
     event_type:
-      description: Template for the event's last fired event type.
+      description: 事件最近一次触发的事件类型模板。
       required: true
       type: template
     event_types:
-      description: Template for the event's available event types.
+      description: 事件可用事件类型的模板。
       required: true
       type: template
 
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -1408,115 +1404,115 @@ template:
         event_types: "{{ ['Keypad lock operation', 'Keypad unlock operation'] }}"
 ```
 
-## Fan
+## 风扇
 
-The template fan platform allows you to create fans with templates to define the state and scripts to define each action.
+模板风扇平台允许您使用模板创建风扇以定义状态，并使用脚本定义每个动作。
 
-Fan entities can be created from the frontend in the Helpers section or via YAML.
+风扇实体可以在前端“辅助元素”部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the fan.
+  description: 风扇的名称。
 State:
-  description: A template that evaluates if values are true or false to determine the fan's on or off state.
+  description: 一个模板，通过判断值为 true 或 false 来确定风扇的开或关状态。
 Actions on turn on:
-  description: The action or actions run when the fan is turned on.
+  description: 风扇打开时运行的动作。
 Actions on turn off:
-  description: The action or actions run when the fan is turned off.
+  description: 风扇关闭时运行的动作。
 Percentage:
-  description: A template that gets the current speed percentage of the fan.
+  description: 获取风扇当前速度百分比的模板。
 Actions on set percentage:
-  description: The action or actions run when a speed percentage is requested.
+  description: 请求设置速度百分比时运行的动作。
 Speed count:
-  description: The number of discrete speeds the fan supports, used to size percentage steps for increase/decrease speed.
+  description: 风扇支持的离散速度数量，用于确定提高/降低速度时百分比的步长。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration fan %}
 fan:
-  description: List of fans
+  description: 风扇列表
   required: true
   type: list
   keys:
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `preset_mode`, `preset_modes`, `direction`, `oscillating`, `percentage`, and `percentage_step`.
+        定义实体属性（attribute）的模板。属性映射中不允许使用以下属性：`preset_mode`、`preset_modes`、`direction`、`oscillating`、`percentage` 和 `percentage_step`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     direction:
-      description: "Defines a template to get the direction of the fan. Valid values: `forward`, `reverse`."
+      description: "定义获取风扇方向的模板。有效值：`forward`、`reverse`。"
       required: false
       type: template
     optimistic:
-      description: Flag that defines if the fan works in optimistic mode. When enabled, the fan's state updates immediately when it's changed through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the fan updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the fan works in optimistic mode.
+      description: 定义风扇是否以乐观模式工作的标志。启用后，当通过用户界面或动作更改风扇状态时，风扇状态会立即更新，而无需等待 `state` 中定义的模板更新。禁用时，风扇仅在 `state` 模板返回新值时才更新。如果您未设置 `optimistic` 且未定义 `state` 模板，风扇将以乐观模式工作。
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     oscillating:
-      description: "Defines a template to get the oscillation state of the fan. The fan is oscillating if the template evaluates to `1`, `true`, `yes`, `on`, or `enable`.  The fan is not oscillating if the template evaluates to `0`, `false`, `no`, `off`, or `disable`."
+      description: "定义获取风扇摆动状态的模板。如果模板计算结果为 `1`、`true`、`yes`、`on` 或 `enable`，则风扇正在摆动。如果模板计算结果为 `0`、`false`、`no`、`off` 或 `disable`，则风扇未摆动。"
       required: false
       type: template
     percentage:
-      description: Defines a template to get the speed percentage of the fan.
+      description: 定义获取风扇速度百分比的模板。
       required: false
       type: template
     preset_mode:
-      description: Defines a template to get the preset mode of the fan. Must render a value in `preset_modes`. If `preset_mode` is specified, `preset_modes` and `set_preset_mode` must also be specified.
+      description: 定义获取风扇预设模式的模板。必须渲染为 `preset_modes` 中的值。如果指定了 `preset_mode`，则还必须指定 `preset_modes` 和 `set_preset_mode`。
       required: false
       type: template
     preset_modes:
-      description: List of preset modes the fan is capable of. This is an arbitrary list of strings. If `preset_modes` is specified, `set_preset_mode` must also be specified.
+      description: 风扇支持的预设模式列表。这是一个任意的字符串列表。如果指定了 `preset_modes`，则还必须指定 `set_preset_mode`。
       required: false
       type: [string, list]
     set_percentage:
-      description: Defines an action to run when the fan is given a speed percentage command.
+      description: 定义当风扇收到速度百分比命令时运行的动作。
       required: false
       type: action
     set_preset_mode:
-      description: Defines an action to run when the fan is given a preset command. Receives the variable `preset_mode`. If `set_preset_mode` is specified, `preset_modes` must also be specified.
+      description: 定义当风扇收到预设命令时运行的动作。接收变量 `preset_mode`。如果指定了 `set_preset_mode`，则还必须指定 `preset_modes`。
       required: false
       type: action
     set_oscillating:
-      description: Defines an action to run when the fan is given an oscillation state command.
+      description: 定义当风扇收到摆动状态命令时运行的动作。
       required: false
       type: action
     set_direction:
-      description: Defines an action to run when the fan is given a direction command.
+      description: 定义当风扇收到方向命令时运行的动作。
       required: false
       type: action
     speed_count:
-      description: The number of speeds the fan supports. Used to calculate the percentage step for the `fan.increase_speed` and `fan.decrease_speed` actions.
+      description: 风扇支持的速度数量。用于计算 `fan.increase_speed` 和 `fan.decrease_speed` 动作的百分比步长。
       required: false
       type: integer
       default: 100
     state:
-      description: "Defines a template to get the state of the fan. The fan is `on` if the template evaluates to `1`, `true`, `yes`, `on`, or `enable`.  The fan is `off` if the template evaluates to `0`, `false`, `no`, `off`, or `disable`. The fan is `unknown` if the template evaluates as `None`. If not defined, and `optimistic` isn't set, the fan works in optimistic mode."
+      description: "定义获取风扇状态的模板。如果模板计算结果为 `1`、`true`、`yes`、`on` 或 `enable`，则风扇为 `on`。如果模板计算结果为 `0`、`false`、`no`、`off` 或 `disable`，则风扇为 `off`。如果模板计算结果为 `None`，则风扇为 `unknown`。如果未定义，且未设置 `optimistic`，风扇将以乐观模式工作。"
       required: false
       type: template
     turn_on:
-      description: Defines an action to run when the fan is turned on.
+      description: 定义风扇打开时运行的动作。
       required: true
       type: action
     turn_off:
-      description: Defines an action to run when the fan is turned off.
+      description: 定义风扇关闭时运行的动作。
       required: true
       type: action
 
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -1600,18 +1596,18 @@ template:
           - 'whoosh'
 ```
 
-### Converting from speeds to percentage
+### 将速度转换为百分比
 
-When converting a fan with 3 speeds from the old fan entity model, the following percentages can be used:
+将具有 3 个速度的旧风扇实体模型的风扇进行转换时，可以使用以下百分比：
 
 0 - `off`
 33 - `low`
 66 - `medium`
 100 - `high`
 
-### State based fan - Helper fan
+### 基于状态的风扇 - 辅助元素风扇
 
-This example uses an input_boolean and an input_number to mimic a fan, and the example shows multiple actions for `set_percentage`.
+此示例使用 input_boolean 和 input_number 来模拟风扇，示例展示了 `set_percentage` 的多个动作。
 
 ```yaml
 template:
@@ -1640,9 +1636,9 @@ template:
               value: "{{ percentage }}"
 ```
 
-### State based fan - Fan with preset modes
+### 基于状态的风扇 - 带预设模式的风扇
 
-This example uses an existing fan with only a percentage. It extends the percentage value into usable preset modes without a helper entity.
+此示例使用一个仅有百分比的现有风扇。它将百分比值扩展为可用的预设模式，而无需辅助元素实体。
 
 ```yaml
 template:
@@ -1700,56 +1696,56 @@ template:
                 {% endif %}
 ```
 
-## Image
+## 图像
 
-The template image platform allows you to create image entities with templates to define the image URL.
+模板图像平台允许您使用模板创建图像实体以定义图像 URL。
 
-Image entities can be created from the frontend in the Helpers section or via YAML.
+图像实体可以在前端“辅助元素”部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the image entity.
+  description: 图像实体的名称。
 URL:
-  description: A template that gets the URL the image is served from.
+  description: 获取图像提供来源 URL 的模板。
 Verify SSL certificate:
-  description: Whether to verify the SSL certificate of the URL.
+  description: 是否验证该 URL 的 SSL 证书。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration image %}
 image:
-  description: List of images
+  description: 图像列表
   required: true
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `access_token` attribute is not allowed inside the attributes map.
+      description: 定义实体属性（attribute）的模板。属性映射中不允许使用 `access_token` 属性。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     url:
-      description: The URL on which the image is served.
+      description: 提供图像的 URL。
       required: true
       type: template
     verify_ssl:
-      description: Enable or disable SSL certificate verification. Set to false to use an http-only URL, or you have a self-signed SSL certificate and haven't installed the CA certificate to enable verification.
+      description: 启用或禁用 SSL 证书验证。设置为 false 以使用仅支持 http 的 URL，或者您拥有自签名的 SSL 证书且尚未安装 CA 证书以启用验证。
       required: false
       type: boolean
       default: true
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -1776,178 +1772,177 @@ template:
           {% endif %}
 ```
 
-### Using locally hosted images
+### 使用本地托管的图像
 
-You can also use images hosted locally in the `www` folder (see [Hosting files](/integrations/http/#hosting-files)). The `url` value must be a full URL (it needs to start with `http://` or `https://`), so `/local/...` on its own is not supported. For example, if your image is stored at `/config/www/test.png`, set `url` to `http://homeassistant.local:8123/local/test.png` or `http://192.168.1.10:8123/local/test.png`, depending on how Home Assistant is configured and the local IP address.
+您还可以使用托管在 `www` 文件夹中的本地图像（参见[托管文件](/integrations/http/#hosting-files)）。`url` 值必须是完整的 URL（需要以 `http://` 或 `https://` 开头），因此不支持单独使用 `/local/...`。例如，如果您的图像存储在 `/config/www/test.png`，请将 `url` 设置为 `http://homeassistant.local:8123/local/test.png` 或 `http://192.168.1.10:8123/local/test.png`，具体取决于 Home Assistant 的配置方式和本地 IP 地址。
 
-## Light
+## 灯
 
-The template light platform allows you to create lights with templates to define the state and scripts to define each action.
+模板灯平台允许您使用模板创建灯以定义状态，并使用脚本定义每个动作。
 
-Light entities can be created from the frontend in the Helpers section or via YAML.
+灯实体可以在前端“辅助元素”部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the light.
+  description: 灯的名称。
 State:
-  description: A template that defines how to determine whether the light is currently on or off.
+  description: 定义如何确定灯当前是开还是关的模板。
 Actions on turn on:
-  description: The action or actions run when the light is turned on.
+  description: 灯打开时运行的动作。
 Actions on turn off:
-  description: The action or actions run when the light is turned off.
+  description: 灯关闭时运行的动作。
 Brightness level:
-  description: A template for the light's brightness. Requires **Actions on set level**.
+  description: 灯亮度的模板。需要**设置亮度的动作**。
 Actions on set level:
-  description: The action or actions run when a brightness change is requested.
+  description: 请求更改亮度时运行的动作。
 HS color:
-  description: A template that gets the light's color (hue and saturation). Requires **Actions on set HS color**.
+  description: 获取灯颜色（色调和饱和度）的模板。需要**设置 HS 颜色的动作**。
 Actions on set HS color:
-  description: The action or actions run when a light's color change is requested.
+  description: 请求更改灯颜色时运行的动作。
 Color temperature:
-  description: A template that gets the light's color temperature in kelvin. Requires **Actions on set color temperature**.
+  description: 获取灯色温（开尔文）的模板。需要**设置色温的动作**。
 Actions on set color temperature:
-  description: The action or actions run when a color temperature change is requested.
+  description: 请求更改色温时运行的动作。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration light %}
 light:
-  description: List of your lights.
+  description: 您的灯列表。
   required: true
   type: list
   keys:
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `min_color_temp_kelvin`, `max_color_temp_kelvin`, `effect_list`, `effect`, `supported_color_modes`, `color_mode`, `brightness`, `color_temp_kelvin`, `hs_color`, `rgb_color`, `xy_color`, `rgbw_color`, and `rgbww_color`.
+        定义实体属性（attribute）的模板。属性映射中不允许使用以下属性：`min_color_temp_kelvin`、`max_color_temp_kelvin`、`effect_list`、`effect`、`supported_color_modes`、`color_mode`、`brightness`、`color_temp_kelvin`、`hs_color`、`rgb_color`、`xy_color`、`rgbw_color` 和 `rgbww_color`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     effect:
-      description: Defines a template to get the effect of the light.
+      description: 定义获取灯效果的模板。
       required: inclusive
       type: template
       default: optimistic
     effect_list:
-      description: Defines a template to get the list of supported effects. Must render a list.
+      description: 定义获取支持效果列表的模板。必须渲染为列表。
       required: inclusive
       type: template
       default: optimistic
     hs:
-      description: Defines a template to get the HS color of the light. Must render a tuple (hue, saturation). If `hs` is specified, `set_hs` must also be specified.
+      description: 定义获取灯 HS 颜色的模板。必须渲染为元组（色调、饱和度）。如果指定了 `hs`，则还必须指定 `set_hs`。
       required: false
       type: template
       default: optimistic
     level:
-      description: Defines a template to get the brightness of the light. If `level` is specified, `set_level` must also be specified.
+      description: 定义获取灯亮度的模板。如果指定了 `level`，则还必须指定 `set_level`。
       required: false
       type: template
       default: optimistic
     min_kelvin:
-      description: Defines a template to get the lowest (warmest) color temperature the light supports, in kelvin. Must render a number of at least `1`. If the template doesn't render a valid number, the light uses the default range of 2000 K to 6535 K. If `min_kelvin` is higher than `max_kelvin`, the light also uses the default range.
+      description: 定义获取灯支持的最低（最暖）色温（开尔文）的模板。必须渲染为至少为 `1` 的数字。如果模板未渲染出有效数字，灯将使用 2000 K 到 6535 K 的默认范围。如果 `min_kelvin` 高于 `max_kelvin`，灯也将使用默认范围。
       required: false
       type: template
       default: 2000
     max_kelvin:
-      description: Defines a template to get the highest (coolest) color temperature the light supports, in kelvin. Must render a number of at least `1`. If the template doesn't render a valid number, the light uses the default range of 2000 K to 6535 K.
+      description: 定义获取灯支持的最高（最冷）色温（开尔文）的模板。必须渲染为至少为 `1` 的数字。如果模板未渲染出有效数字，灯将使用 2000 K 到 6535 K 的默认范围。
       required: false
       type: template
       default: 6535
     optimistic:
-      description: Flag that defines if the light works in optimistic mode. When enabled, the light's state updates immediately when it's changed through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the light updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the light works in optimistic mode.
+      description: 定义灯是否以乐观模式工作的标志。启用后，当通过用户界面或动作更改灯状态时，灯状态会立即更新，而无需等待 `state` 中定义的模板更新。禁用时，灯仅在 `state` 模板返回新值时才更新。如果您未设置 `optimistic` 且未定义 `state` 模板，灯将以乐观模式工作。
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     rgb:
-      description: Defines a template to get the RGB color of the light. Must render a tuple or a list (red, green, blue). If `rgb` is specified, `set_rgb` must also be specified.
+      description: 定义获取灯 RGB 颜色的模板。必须渲染为元组或列表（红、绿、蓝）。如果指定了 `rgb`，则还必须指定 `set_rgb`。
       required: false
       type: template
       default: optimistic
     rgbw:
-      description: Defines a template to get the RGBW color of the light. Must render a tuple or a list (red, green, blue, white). If `rgbw` is specified, `set_rgbw` must also be specified.
+      description: 定义获取灯 RGBW 颜色的模板。必须渲染为元组或列表（红、绿、蓝、白）。如果指定了 `rgbw`，则还必须指定 `set_rgbw`。
       required: false
       type: template
       default: optimistic
     rgbww:
-      description: Defines a template to get the RGBWW color of the light. Must render a tuple or a list (red, green, blue, cold white, warm white). If `rgbww` is specified, `set_rgbww` must also be specified.
+      description: 定义获取灯 RGBWW 颜色的模板。必须渲染为元组或列表（红、绿、蓝、冷白、暖白）。如果指定了 `rgbww`，则还必须指定 `set_rgbww`。
       required: false
       type: template
       default: optimistic
     set_effect:
-      description: Defines a set of actions (script) to run when the light is given an effect command. The script executes only if the light is turned on with an `effect`. The `set_effect` script receives the variable `effect`. It may also receive variables `brightness`, `brightness_pct`, and/or `transition`.
+      description: 定义当灯收到效果命令时运行的一组动作（脚本）。仅当灯以某个 `effect` 打开时才会执行该脚本。`set_effect` 脚本接收变量 `effect`。它还可能接收变量 `brightness`、`brightness_pct` 和/或 `transition`。
       required: inclusive
       type: action
     set_level:
-      description: "Defines a set of actions (script) to run when the light is asked to change its brightness. This script runs only when `light.turn_on` is called with a brightness value (`brightness` or `brightness_pct`) and no color, color temperature, or effect parameter. When it runs, it receives the variable `brightness` (a value between 0 and 255), `brightness_pct` (a value between 0 and 100), and also `transition` if that was part of the call and `supports_transition` is `true`. If brightness is combined with a color, color temperature, or effect, the matching color, temperature, or effect script runs instead and receives the brightness value as a variable."
+      description: "定义当灯被要求更改亮度时运行的一组动作（脚本）。此脚本仅在调用 `light.turn_on` 时带有亮度值（`brightness` 或 `brightness_pct`）且不带颜色、色温或效果参数时运行。运行时，它接收变量 `brightness`（0 到 255 之间的值）、`brightness_pct`（0 到 100 之间的值），如果调用中包含 `transition` 且 `supports_transition` 为 `true`，还会接收 `transition`。如果亮度与颜色、色温或效果组合使用，则会运行相应的颜色、色温或效果脚本，并将亮度值作为变量传递给它。"
       required: false
       type: action
     set_temperature:
-      description: Defines a set of actions (script) to run when the light is given a color temperature command. The script executes only if the light is turned on with a `color_temp` or `color_temp_kelvin`. The script receives the variables `color_temp` and `color_temp_kelvin`, and may also receive variables `brightness`, `brightness_pct`, and/or `transition`.
+      description: 定义当灯收到色温命令时运行的一组动作（脚本）。仅当灯以 `color_temp` 或 `color_temp_kelvin` 打开时才会执行该脚本。脚本接收变量 `color_temp` 和 `color_temp_kelvin`，还可能接收变量 `brightness`、`brightness_pct` 和/或 `transition`。
       required: false
       type: action
     set_hs:
-      description: Defines a set of actions (script) to run when the light is given a hs color command. The script executes only if the light is turned on with an `hs_color`.  The script receives the variables `hs` as a tuple, `h`, and `s`, and may also receive variables `brightness`, `brightness_pct`, and/or `transition`.
+      description: 定义当灯收到 HS 颜色命令时运行的一组动作（脚本）。仅当灯以 `hs_color` 打开时才会执行该脚本。脚本接收元组形式的变量 `hs`、`h` 和 `s`，还可能接收变量 `brightness`、`brightness_pct` 和/或 `transition`。
       required: false
       type: action
     set_rgb:
-      description: Defines a set of actions (script) to run when the light is given an RGB color command. The script executes only if the light is turned on with an `rgb_color`.  The script receives the variables `rgb` as a tuple, `r`, `g`, and `b`, and may also receive `brightness`, `brightness_pct`, and/or `transition`.
+      description: 定义当灯收到 RGB 颜色命令时运行的一组动作（脚本）。仅当灯以 `rgb_color` 打开时才会执行该脚本。脚本接收元组形式的变量 `rgb`、`r`、`g` 和 `b`，还可能接收 `brightness`、`brightness_pct` 和/或 `transition`。
       required: false
       type: action
     set_rgbw:
-      description: Defines a set of actions (script) to run when the light is given an RGBW color command. The script executes only if the light is turned on with `rgbw_color`.  The script receives the variables `rgbw` and `rgb` as tuples, `r`, `g`, `b`, and `w`, and may also receive `brightness`, `brightness_pct`, and/or `transition`.
+      description: 定义当灯收到 RGBW 颜色命令时运行的一组动作（脚本）。仅当灯以 `rgbw_color` 打开时才会执行该脚本。脚本接收元组形式的变量 `rgbw` 和 `rgb`、`r`、`g`、`b` 和 `w`，还可能接收 `brightness`、`brightness_pct` 和/或 `transition`。
       required: false
       type: action
     set_rgbww:
-      description: Defines a set of actions (script) to run when the light is given an RGBWW color command. The script executes only if the light is turned on with a `rgbww_color`.  The script receives the variables `rgbww` and `rgb` as tuples, `r`, `g`, `b`, `cw`, and `ww`, and may also receive `brightness`, `brightness_pct`, and/or `transition`.
+      description: 定义当灯收到 RGBWW 颜色命令时运行的一组动作（脚本）。仅当灯以 `rgbww_color` 打开时才会执行该脚本。脚本接收元组形式的变量 `rgbww` 和 `rgb`、`r`、`g`、`b`、`cw` 和 `ww`，还可能接收 `brightness`、`brightness_pct` 和/或 `transition`。
       required: false
       type: action
     set_xy:
-      description: Defines a set of actions (script) to run when the light is given an XY color command. The script executes only if the light is turned on with an `xy_color`.  The script receives the variables `xy` as a tuple, `x` and `y`, and may also receive `brightness`, `brightness_pct`, and/or `transition`.
+      description: 定义当灯收到 XY 颜色命令时运行的一组动作（脚本）。仅当灯以 `xy_color` 打开时才会执行该脚本。脚本接收元组形式的变量 `xy`、`x` 和 `y`，还可能接收 `brightness`、`brightness_pct` 和/或 `transition`。
       required: false
       type: action
     state:
-      description: Defines a template to set the state of the light. If not defined, the light optimistically assumes all commands are successful. The light is `on` if the template evaluates to `1`, `true`, `yes`, `on`, or `enable`.  The light is `off` if the template evaluates to `0`, `false`, `no`, `off`, or `disable`. The light is `unknown` if the template evaluates as `None`.
+      description: 定义设置灯状态的模板。如果未定义，灯将乐观地假定所有命令都成功。如果模板计算结果为 `1`、`true`、`yes`、`on` 或 `enable`，则灯为 `on`。如果模板计算结果为 `0`、`false`、`no`、`off` 或 `disable`，则灯为 `off`。如果模板计算结果为 `None`，则灯为 `unknown`。
       required: false
       type: template
       default: optimistic
     supports_transition:
-      description: Defines a template to get if the light supports transition. Should return a boolean value (True/False). If this value is `True`, the transition parameter in a `turn on` or `turn off` call is passed as a named parameter `transition` in either of the scripts.
+      description: 定义获取灯是否支持过渡的模板。应返回布尔值（True/False）。如果此值为 `True`，则在 `turn on` 或 `turn off` 调用中的过渡参数将作为命名参数 `transition` 传递给其中一个脚本。
       required: false
       type: template
       default: false
     temperature_kelvin:
-      description: Defines a template to get the color temperature of the light, in kelvin. Must render a number between `min_kelvin` and `max_kelvin`. The value is rounded to a whole number. If `temperature_kelvin` is specified, `set_temperature` must also be specified.
+      description: 定义获取灯色温（开尔文）的模板。必须渲染为介于 `min_kelvin` 和 `max_kelvin` 之间的数字。该值会四舍五入为整数。如果指定了 `temperature_kelvin`，则还必须指定 `set_temperature`。
       required: false
       type: template
       default: optimistic
     turn_on:
-      description: Defines an action to run when the light is turned on. May receive the variables `brightness`, `brightness_pct`, and `transition`.
+      description: 定义灯打开时运行的动作。可能接收变量 `brightness`、`brightness_pct` 和 `transition`。
       required: true
       type: action
     turn_off:
-      description: Defines an action to run when the light is turned off. May receive the variable `transition`.
+      description: 定义灯关闭时运行的动作。可能接收变量 `transition`。
       required: true
       type: action
     xy:
-      description: Defines a template to get the XY color of the light. Must render a tuple or a list (X, Y). If `xy` is specified, `set_xy` must also be specified.
+      description: 定义获取灯 XY 颜色的模板。必须渲染为元组或列表（X、Y）。如果指定了 `xy`，则还必须指定 `set_xy`。
       required: false
       type: template
       default: optimistic
 
 {% endconfiguration %}
 
-### YAML examples
-
+### YAML 示例
 ```yaml
 # Example state-based configuration.yaml entry
 template:
@@ -2058,11 +2053,11 @@ template:
         supports_transition: "{{ true }}"
 ```
 
-### Wrapping WLED presets as light effects
+### 将 WLED 预设封装为灯光效果
 
-This example creates a template light that wraps an RGBW WLED device and exposes its saved presets (predefined combinations of effects, colors, and brightness stored on the device) as selectable effects directly in the light entity. This is useful if you prefer to pick presets from the effects list in a light card on your dashboard, without having to use a separate select entity.
+此示例创建一个模板灯（template light），用于封装一个 RGBW WLED 设备，并将其保存的预设（存储在设备上的效果、颜色和亮度的预定义组合）作为可选效果直接在灯光实体中公开。如果您更希望在仪表盘上灯光卡片的效果列表中选择预设，而不必使用单独的选择实体，这将非常有用。
 
-The template light mirrors the state, brightness, and RGBW color of the underlying WLED light entity. Selecting an effect sends the matching preset name to the WLED preset select entity.
+模板灯会镜像底层 WLED 灯光实体的状态、亮度和 RGBW 颜色。选择一个效果会将对应的预设名称发送到 WLED 预设选择实体。
 
 ```yaml
 template:
@@ -2104,31 +2099,27 @@ template:
             option: "{{ effect }}"
 ```
 
-### Light considerations
+### 灯光注意事项
 
-When `light.turn_on` is called, Home Assistant selects exactly one script to run based on the parameters included in the call. The first match in the following order wins:
+当调用 `light.turn_on` 时，Home Assistant 会根据调用中包含的参数，准确选择一个要运行的脚本。按以下顺序匹配，第一个匹配项生效：
 
-1. `color_temp_kelvin` (or `color_temp`) is provided and `set_temperature` is defined.
-2. `effect` is provided and `set_effect` is defined.
-3. `hs_color` is provided and `set_hs` is defined.
-4. `rgbww_color` is provided and `set_rgbww` is defined.
-5. `rgbw_color` is provided and `set_rgbw` is defined.
-6. `rgb_color` is provided and `set_rgb` is defined.
-7. `xy_color` is provided and `set_xy` is defined.
-8. `brightness` (or `brightness_pct`) is provided and `set_level` is defined.
-9. None of the above match, and `turn_on` is called.
+1. 提供了 `color_temp_kelvin`（或 `color_temp`），且定义了 `set_temperature`。
+2. 提供了 `effect`，且定义了 `set_effect`。
+3. 提供了 `hs_color`，且定义了 `set_hs`。
+4. 提供了 `rgbww_color`，且定义了 `set_rgbww`。
+5. 提供了 `rgbw_color`，且定义了 `set_rgbw`。
+6. 提供了 `rgb_color`，且定义了 `set_rgb`。
+7. 提供了 `xy_color`，且定义了 `set_xy`。
+8. 提供了 `brightness`（或 `brightness_pct`），且定义了 `set_level`。
+9. 以上均不匹配，则调用 `turn_on`。
 
-Whichever script is selected, it also receives `brightness` and `brightness_pct` as variables when the call included brightness, and `transition` as a variable when the call included transition and `supports_transition` is `true`. For example, when you turn a light on with a color and a brightness at the same time, the relevant color script runs (not `set_level`), and it can still use the `brightness` variable.
+无论选中哪个脚本，当调用中包含亮度时，它还会接收 `brightness` 和 `brightness_pct` 作为变量；当调用中包含过渡且 `supports_transition` 为 `true` 时，它还会接收 `transition` 作为变量。例如，当您同时以颜色和亮度打开一盏灯时，会运行相应的颜色脚本（而不是 `set_level`），并且它仍然可以使用 `brightness` 变量。
 
-There is no separate script for transitions. The `transition` value is passed as a variable to whichever script is selected, including `turn_off`.
+没有单独用于过渡的脚本。`transition` 值会作为变量传递给选中的任何脚本，包括 `turn_off`。
 
-### State based light - Theater Volume Control
+### 基于状态的灯光 - 影院音量控制
 
-This example shows a light that is actually a home theater's volume. This
-integration gives you the flexibility to provide whatever you'd like to send as
-the payload to the consumer including any scale conversions you may need to
-make; the [media player integration](/integrations/media_player/) needs a floating
-point percentage value from `0.0` to `1.0`.
+此示例展示了一个实际上代表家庭影院音量的灯光。此集成让您可以灵活地提供任何您想要发送给接收方的数据，包括您可能需要进行的任何刻度转换；[媒体播放器集成](/integrations/media_player/)需要一个从 `0.0` 到 `1.0` 的浮点百分比值。
 
 ```yaml
 # Example configuration.yaml entry
@@ -2171,9 +2162,9 @@ template:
           {% endif %}
 ```
 
-### State based light - Make a global light entity for a multi-segment WLED light
+### 基于状态的灯光 - 为多段 WLED 灯创建一个全局灯光实体
 
-This example shows how to group together 2 RGBW segments from the same WLED controller into a single usable light.
+此示例展示了如何将同一个 WLED 控制器上的 2 个 RGBW 分段组合成一个可用的灯光。
 
 ```yaml
 template:
@@ -2232,81 +2223,81 @@ template:
             effect: "{{ effect }}"
 ```
 
-## Lock
+## 锁
 
-The template lock platform allows you to create locks with templates to define the state and scripts to define each action.
+模板锁平台允许您使用模板创建锁来定义状态，并使用脚本来定义每个动作。
 
-Lock entities can be created from the frontend in the Helpers section or via YAML.
+锁实体可以在前端的辅助元素部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the lock.
+  description: 锁的名称。
 State:
-  description: A template that defines how to determine whether the lock is locked or unlocked.
+  description: 用于定义如何判断锁是已上锁还是已解锁的模板。
 Actions on lock:
-  description: The action or actions run when the lock is locked.
+  description: 锁被上锁时运行的动作。
 Actions on unlock:
-  description: The action or actions run when the lock is unlocked.
+  description: 锁被解锁时运行的动作。
 Code format:
-  description: A template that gets the code format of the lock. It must match as a regular expression against any code entered before the **Actions on lock**, **Actions on unlock**, or **Actions on open** run.
+  description: 获取锁的代码格式的模板。在 **Actions on lock**、**Actions on unlock** 或 **Actions on open** 运行之前，它必须以正则表达式的形式匹配任何输入的代码。
 Actions on open:
-  description: The action or actions run when the lock is opened.
+  description: 锁被打开时运行的动作。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在 **Additional options** 下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration lock %}
 lock:
-  description: List of locks
+  description: 锁列表
   required: true
   type: list
   keys:
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `changed_by` and `code_format`.
+        定义实体属性的模板。以下属性不允许出现在 attributes 映射中：`changed_by` 和 `code_format`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     code_format:
-      description: Defines a template to get the `code_format` attribute of the entity. This template must evaluate to a valid [Python regular expression](https://docs.python.org/3/library/re.html#regular-expression-syntax) or `None`. If it evaluates to a not-`None` value, you are prompted to enter a code when interacting with the lock. The code is matched against the regular expression, and the lock, unlock, and open actions run only if they match. The actual _validity_ of the entered code must be verified within these actions. If the template fails to render, or the regular expression is invalid, no code is accepted. The lock, unlock, and open actions then fail with an error, and never run.
+      description: 定义一个模板，用于获取实体的 `code_format` 属性。此模板必须求值为一个有效的 [Python 正则表达式](https://docs.python.org/3/library/re.html#regular-expression-syntax) 或 `None`。如果求值结果不是 `None`，则在操作锁时会提示您输入代码。该代码会与正则表达式进行匹配，只有匹配时才会运行上锁、解锁和打开动作。输入代码的实际_有效性_必须在这些动作中进行验证。如果模板渲染失败，或正则表达式无效，则不会接受任何代码。此时上锁、解锁和打开动作会因错误而失败，并且永远不会运行。
       required: false
       type: template
       default: None
     lock:
-      description: Defines an action to run when the lock is locked.
+      description: 定义锁被上锁时运行的动作。
       required: true
       type: action
     open:
-      description: Defines an action to run when the lock is opened.
+      description: 定义锁被打开时运行的动作。
       required: false
       type: action
     optimistic:
-      description: Flag that defines if the lock works in optimistic mode. When enabled, the lock's state updates immediately when it's locked, unlocked, or opened through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the lock updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the lock works in optimistic mode.
+      description: 定义锁是否以乐观模式工作的标志。启用后，当通过 UI 或动作上锁、解锁或打开锁时，锁的状态会立即更新，而无需等待 `state` 中定义的模板更新。禁用时，锁仅在 `state` 模板返回新值时才更新。如果您未设置 `optimistic` 且未定义 `state` 模板，则锁以乐观模式工作。
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     state:
-      description: Defines a template to set the state of the lock. Valid output values from the template are `locked`, `unlocked`, `open`, `locking`, `unlocking`, `opening`, and `jammed`, which are directly mapped to the corresponding states. In addition,  `1`, `true`, `yes`, `on`, and `enable` are valid as synonyms to `locked` while `0`, `false`, `no`, `off`, and `disable` are valid as synonyms to `unlocked`. If the template produces a `None` value, the state is set to `unknown`.
+      description: 定义一个模板，用于设置锁的状态。模板的有效输出值为 `locked`、`unlocked`、`open`、`locking`、`unlocking`、`opening` 和 `jammed`，它们会直接映射到相应的状态。此外，`1`、`true`、`yes`、`on` 和 `enable` 可作为 `locked` 的同义词，而 `0`、`false`、`no`、`off` 和 `disable` 可作为 `unlocked` 的同义词。如果模板产生 `None` 值，则状态被设置为 `unknown`。
       required: false
       default: optimistic
       type: template
     unlock:
-      description: Defines an action to run when the lock is unlocked.
+      description: 定义锁被解锁时运行的动作。
       required: true
       type: action
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -2343,9 +2334,9 @@ template:
             entity_id: switch.door
 ```
 
-### State based lock - Lock from a switch
+### 基于状态的锁 - 从开关创建锁
 
-This example shows a lock that copies data from a switch.
+此示例展示了一个从开关复制数据的锁。
 
 ```yaml
 template:
@@ -2362,9 +2353,9 @@ template:
             entity_id: switch.source
 ```
 
-### State based lock - Optimistic mode
+### 基于状态的锁 - 乐观模式
 
-This example shows a lock in optimistic mode. This lock immediately changes state after command and does not wait for state updates from the sensor.
+此示例展示了一个处于乐观模式的锁。此锁在收到命令后立即改变状态，而不会等待来自传感器的状态更新。
 
 ```yaml
 template:
@@ -2382,9 +2373,9 @@ template:
             entity_id: switch.source
 ```
 
-### State based lock - Sensor and Two Switches
+### 基于状态的锁 - 传感器和两个开关
 
-This example shows a lock that takes its state from a sensor, and uses two momentary switches to control a device.
+此示例展示了一个从传感器获取状态，并使用两个瞬时开关来控制设备的锁。
 
 ```yaml
 template:
@@ -2401,9 +2392,9 @@ template:
             entity_id: switch.skylight_close
 ```
 
-### State based lock - Secret code
+### 基于状态的锁 - 密码
 
-This example shows a lock that copies data from a switch. It needs a PIN code defined as a [secret](/docs/configuration/secrets) to unlock and no code to lock. Note that the actual validity check of the code is part of the `unlock` action and should always happen there or in scripts called from these actions. In this way, you can not only perform code checks against static values, but also dynamic ones (for instance, TOTPs).
+此示例展示了一个从开关复制数据的锁。它需要一个定义为[密钥](/docs/configuration/secrets)的 PIN 码才能解锁，上锁则无需代码。请注意，代码的实际有效性检查是 `unlock` 动作的一部分，应始终在该动作中或在这些动作调用的脚本中进行。这样，您不仅可以针对静态值进行代码校验，还可以针对动态值进行校验（例如 TOTP）。
 
 ```yaml
 template:
@@ -2424,276 +2415,275 @@ template:
               entity_id: switch.source
 ```
 
-In `secrets.yaml`:
+在 `secrets.yaml` 中：
 
 ```yaml
 garage_door_pin: "1234"
 ```
 
-## Media player
+## 媒体播放器
 
-The template media player platform allows you to create media players with templates to define the state and media information, and scripts to define each action. Use it to combine several devices into one media player, such as a TV and a sound bar, or to control a device that doesn't have its own media player entity.
+模板媒体播放器平台允许您使用模板创建媒体播放器来定义状态和媒体信息，并使用脚本来定义每个动作。您可以用它将多个设备组合成一个媒体播放器，例如一台电视和一个回音壁，或者控制一个没有自己媒体播放器实体的设备。
 
-The media player shows only the controls for the actions you define. For example, if you define actions for play and pause, but not for next track, the media player shows **Play** and **Pause** controls, but no **Next track** control.
+媒体播放器只显示您定义的动作对应的控件。例如，如果您定义了播放和暂停的动作，但没有定义下一曲的动作，则媒体播放器会显示 **Play** 和 **Pause** 控件，但不会显示 **Next track** 控件。
 
-Media player entities can be created from the frontend in the Helpers section or via YAML.
+媒体播放器实体可以在前端的辅助元素部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the media player.
+  description: 媒体播放器的名称。
 State:
-  description: A template that gets the media player's state. Valid values are `off`, `on`, `idle`, `playing`, `paused`, and `buffering`. If you leave this empty, the state follows the actions you run. For details, see [Media player optimistic mode](#media-player-optimistic-mode).
+  description: 获取媒体播放器状态的模板。有效值为 `off`、`on`、`idle`、`playing`、`paused` 和 `buffering`。如果留空，状态将跟随您运行的动作。详情请参阅[媒体播放器乐观模式](#media-player-optimistic-mode)。
 Actions on turn on:
-  description: The action or actions run when the media player is turned on.
+  description: 媒体播放器被打开时运行的动作。
 Actions on turn off:
-  description: The action or actions run when the media player is turned off.
+  description: 媒体播放器被关闭时运行的动作。
 Volume level:
-  description: A template that gets the media player's volume level. Valid values are numbers between `0` and `1`.
+  description: 获取媒体播放器音量级别的模板。有效值为 `0` 到 `1` 之间的数字。
 Muted:
-  description: A template that gets whether the media player is muted.
+  description: 获取媒体播放器是否静音的模板。
 Actions on set volume:
-  description: The action or actions run when the volume is set. The new volume level is available in the `volume_level` variable.
+  description: 设置音量时运行的动作。新的音量级别可在 `volume_level` 变量中获取。
 Actions on volume up:
-  description: The action or actions run when the volume is turned up. If you set this, you must also set **Actions on volume down**.
+  description: 增大音量时运行的动作。如果设置了此项，则还必须设置 **Actions on volume down**。
 Actions on volume down:
-  description: The action or actions run when the volume is turned down. If you set this, you must also set **Actions on volume up**.
+  description: 减小音量时运行的动作。如果设置了此项，则还必须设置 **Actions on volume up**。
 Actions on mute:
-  description: The action or actions run when the media player is muted or unmuted. Whether to mute or unmute is available in the `is_volume_muted` variable.
+  description: 媒体播放器被静音或取消静音时运行的动作。是静音还是取消静音可在 `is_volume_muted` 变量中获取。
 Actions on play:
-  description: The action or actions run when the media player is given a play command.
+  description: 媒体播放器收到播放命令时运行的动作。
 Actions on pause:
-  description: The action or actions run when the media player is paused.
+  description: 媒体播放器被暂停时运行的动作。
 Actions on stop:
-  description: The action or actions run when the media player is stopped.
+  description: 媒体播放器被停止时运行的动作。
 Actions on next track:
-  description: The action or actions run when the media player is given a next track command.
+  description: 媒体播放器收到下一曲命令时运行的动作。
 Actions on previous track:
-  description: The action or actions run when the media player is given a previous track command.
+  description: 媒体播放器收到上一曲命令时运行的动作。
 Source:
-  description: A template that gets the media player's current source, for example, the input of a TV or receiver. The source must be one of the sources in **Source list**. If you set this, you must also set **Source list**.
+  description: 获取媒体播放器当前音源的模板，例如电视或功放的输入。音源必须是 **Source list** 中的音源之一。如果设置了此项，则还必须设置 **Source list**。
 Source list:
-  description: A template that gets the list of sources the media player supports.
+  description: 获取媒体播放器支持的音源列表的模板。
 Actions on select source:
-  description: The action or actions run when a source is selected. The selected source is available in the `source` variable. If you set this, you must also set **Source list**.
+  description: 选择音源时运行的动作。所选音源可在 `source` 变量中获取。如果设置了此项，则还必须设置 **Source list**。
 Device class:
-  description: The [type of media player](/integrations/media_player/#device-class), such as a TV, speaker, receiver, or projector. You can only set this when you create the helper.
+  description: [媒体播放器的类型](/integrations/media_player/#device-class)，例如电视、扬声器、功放或投影仪。只能在创建辅助元素时设置此项。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在 **Additional options** 下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
-In YAML, you can also define media information, such as the title and artist of what's playing, and actions for features like seeking, shuffle, repeat, and sound modes.
+在 YAML 中，您还可以定义媒体信息，例如正在播放内容的标题和艺术家，以及诸如快进、随机播放、重复和声音模式等功能的动作。
 
 {% configuration media_player %}
 media_player:
-  description: List of media players
+  description: 媒体播放器列表
   required: true
   type: list
   keys:
     app_id:
-      description: Defines a template to get the ID of the app that is currently playing.
+      description: 定义一个模板，用于获取当前正在播放的应用程序的 ID。
       required: false
       type: template
     app_name:
-      description: Defines a template to get the name of the app that is currently playing.
+      description: 定义一个模板，用于获取当前正在播放的应用程序的名称。
       required: false
       type: template
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `app_id`, `app_name`, `device_class`, `entity_picture_local`, `group_members`, `is_volume_muted`, `media_album_artist`, `media_album_name`, `media_artist`, `media_channel`, `media_content_id`, `media_content_type`, `media_duration`, `media_episode`, `media_playlist`, `media_position`, `media_position_updated_at`, `media_season`, `media_series_title`, `media_title`, `media_track`, `repeat`, `shuffle`, `sound_mode`, `sound_mode_list`, `source`, `source_list`, and `volume_level`.
+        定义实体属性的模板。以下属性不允许出现在 attributes 映射中：`app_id`、`app_name`、`device_class`、`entity_picture_local`、`group_members`、`is_volume_muted`、`media_album_artist`、`media_album_name`、`media_artist`、`media_channel`、`media_content_id`、`media_content_type`、`media_duration`、`media_episode`、`media_playlist`、`media_position`、`media_position_updated_at`、`media_season`、`media_series_title`、`media_title`、`media_track`、`repeat`、`shuffle`、`sound_mode`、`sound_mode_list`、`source`、`source_list` 和 `volume_level`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     clear_playlist:
-      description: Defines an action to run when the media player is given a clear playlist command.
+      description: 定义媒体播放器收到清空播放列表命令时运行的动作。
       required: false
       type: action
     device_class:
-      description: Sets the [class of the device](/integrations/media_player/#device-class), changing the device state and icon that is displayed on the UI. Valid values are `tv`, `speaker`, `receiver`, and `projector`.
+      description: 设置[设备的类型](/integrations/media_player/#device-class)，从而改变 UI 上显示的设备状态和图标。有效值为 `tv`、`speaker`、`receiver` 和 `projector`。
       required: false
       type: string
     is_volume_muted:
-      description: Defines a template to get whether the media player is muted. The template must return a boolean value.
+      description: 定义一个模板，用于获取媒体播放器是否静音。模板必须返回布尔值。
       required: false
       type: template
     media_album_artist:
-      description: Defines a template to get the album artist of the current media.
+      description: 定义一个模板，用于获取当前媒体的专辑艺术家。
       required: false
       type: template
     media_album_name:
-      description: Defines a template to get the album name of the current media.
+      description: 定义一个模板，用于获取当前媒体的专辑名称。
       required: false
       type: template
     media_artist:
-      description: Defines a template to get the artist of the current media.
+      description: 定义一个模板，用于获取当前媒体的艺术家。
       required: false
       type: template
     media_channel:
-      description: Defines a template to get the channel that is currently playing.
+      description: 定义一个模板，用于获取当前正在播放的频道。
       required: false
       type: template
     media_content_id:
-      description: Defines a template to get the content ID of the current media.
+      description: 定义一个模板，用于获取当前媒体的内容 ID。
       required: false
       type: template
     media_content_type:
-      description: Defines a template to get the content type of the current media, for example, `music`, `tvshow`, or `movie`.
+      description: 定义一个模板，用于获取当前媒体的内容类型，例如 `music`、`tvshow` 或 `movie`。
       required: false
       type: template
     media_duration:
-      description: Defines a template to get the duration of the current media, in seconds. The template must return a whole number of `0` or higher.
+      description: 定义一个模板，用于获取当前媒体的时长（以秒为单位）。模板必须返回 `0` 或更大的整数。
       required: false
       type: template
     media_episode:
-      description: Defines a template to get the episode of the current TV show.
+      description: 定义一个模板，用于获取当前电视节目的集数。
       required: false
       type: template
     media_image_url:
-      description: Defines a template to get the URL of an image for the current media, such as album art. While the media player is not `off`, this image is used as the entity picture. Otherwise, the image defined in `picture` is used.
+      description: 定义一个模板，用于获取当前媒体图像的 URL，例如专辑封面。当媒体播放器不处于 `off` 状态时，此图像将用作实体图片。否则，将使用 `picture` 中定义的图像。
       required: false
       type: template
     media_next_track:
-      description: Defines an action to run when the media player is given a next track command.
+      description: 定义媒体播放器收到下一曲命令时运行的动作。
       required: false
       type: action
     media_pause:
-      description: Defines an action to run when the media player is paused.
+      description: 定义媒体播放器被暂停时运行的动作。
       required: false
       type: action
     media_play:
-      description: Defines an action to run when the media player is given a play command.
+      description: 定义媒体播放器收到播放命令时运行的动作。
       required: false
       type: action
     media_playlist:
-      description: Defines a template to get the title of the playlist that is currently playing.
+      description: 定义一个模板，用于获取当前正在播放的播放列表的标题。
       required: false
       type: template
     media_position:
-      description: Defines a template to get the playback position of the current media, in seconds. The template must return a whole number of `0` or higher. While the media player is `playing`, Home Assistant estimates the position between template updates.
+      description: 定义一个模板，用于获取当前媒体的播放位置（以秒为单位）。模板必须返回 `0` 或更大的整数。当媒体播放器处于 `playing` 状态时，Home Assistant 会在模板更新之间估算播放位置。
       required: false
       type: template
     media_previous_track:
-      description: Defines an action to run when the media player is given a previous track command.
+      description: 定义媒体播放器收到上一曲命令时运行的动作。
       required: false
       type: action
     media_season:
-      description: Defines a template to get the season of the current TV show.
+      description: 定义一个模板，用于获取当前电视节目的季数。
       required: false
       type: template
     media_seek:
-      description: Defines an action to run when the media player is given a seek command. The position to seek to, in seconds, is available in the `seek_position` variable.
+      description: 定义媒体播放器收到跳转命令时运行的动作。要跳转到的位置（以秒为单位）可在 `seek_position` 变量中获取。
       required: false
       type: action
     media_series_title:
-      description: Defines a template to get the title of the current TV show.
+      description: 定义一个模板，用于获取当前电视节目的标题。
       required: false
       type: template
     media_stop:
-      description: Defines an action to run when the media player is stopped.
+      description: 定义媒体播放器被停止时运行的动作。
       required: false
       type: action
     media_title:
-      description: Defines a template to get the title of the current media.
+      description: 定义一个模板，用于获取当前媒体的标题。
       required: false
       type: template
     media_track:
-      description: Defines a template to get the track number of the current media. The template must return a whole number of `0` or higher.
+      description: 定义一个模板，用于获取当前媒体的曲目编号。模板必须返回 `0` 或更大的整数。
       required: false
       type: template
     optimistic:
-      description: Flag that defines if the media player works in optimistic mode. When enabled, the media player's state updates immediately when a command is sent through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the media player updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the media player works in optimistic mode.
+      description: 定义媒体播放器是否以乐观模式工作的标志。启用后，当通过 UI 或动作发送命令时，媒体播放器的状态会立即更新，而无需等待 `state` 中定义的模板更新。禁用时，媒体播放器仅在 `state` 模板返回新值时才更新。如果您未设置 `optimistic` 且未定义 `state` 模板，则媒体播放器以乐观模式工作。
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     play_media:
-      description: Defines an action to run when the media player is asked to play specific media. The media is available in the `media_content_type` and `media_content_id` variables. Any other options sent with the command, such as `enqueue` and `announce`, are available as variables with the same name.
+      description: 定义媒体播放器被要求播放特定媒体时运行的动作。媒体信息可在 `media_content_type` 和 `media_content_id` 变量中获取。随命令一起发送的任何其他选项（例如 `enqueue` 和 `announce`）将以同名变量的形式提供。
       required: false
       type: action
     repeat:
-      description: Defines a template to get the repeat mode of the media player. Valid values are `off`, `all`, and `one`.
+      description: 定义一个模板，用于获取媒体播放器的重复模式。有效值为 `off`、`all` 和 `one`。
       required: false
       type: template
     repeat_set:
-      description: Defines an action to run when the repeat mode is changed. The new repeat mode is available in the `repeat` variable.
+      description: 定义重复模式改变时运行的动作。新的重复模式可在 `repeat` 变量中获取。
       required: false
       type: action
     select_sound_mode:
-      description: Defines an action to run when a sound mode is selected. The selected sound mode is available in the `sound_mode` variable. Requires `sound_mode_list`.
+      description: 定义选择声音模式时运行的动作。所选声音模式可在 `sound_mode` 变量中获取。需要 `sound_mode_list`。
       required: false
       type: action
     select_source:
-      description: Defines an action to run when a source is selected. The selected source is available in the `source` variable. Requires `source_list`.
+      description: 定义选择音源时运行的动作。所选音源可在 `source` 变量中获取。需要 `source_list`。
       required: false
       type: action
     shuffle:
-      description: Defines a template to get whether shuffle is enabled. The template must return a boolean value.
+      description: 定义一个模板，用于获取是否启用了随机播放。模板必须返回布尔值。
       required: false
       type: template
     shuffle_set:
-      description: Defines an action to run when shuffle is turned on or off. The new value is available in the `shuffle` variable.
+      description: 定义随机播放被开启或关闭时运行的动作。新值可在 `shuffle` 变量中获取。
       required: false
       type: action
     sound_mode:
-      description: Defines a template to get the current sound mode of the media player. The sound mode must be one of the values returned by `sound_mode_list`. Requires `sound_mode_list`.
+      description: 定义一个模板，用于获取媒体播放器当前的声音模式。声音模式必须是 `sound_mode_list` 返回的值之一。需要 `sound_mode_list`。
       required: false
       type: template
     sound_mode_list:
-      description: Defines a template to get the list of sound modes the media player supports. The template must return a list of strings.
+      description: 定义一个模板，用于获取媒体播放器支持的声音模式列表。模板必须返回字符串列表。
       required: false
       type: template
     source:
-      description: Defines a template to get the current source of the media player. The source must be one of the values returned by `source_list`. Requires `source_list`.
+      description: 定义一个模板，用于获取媒体播放器当前的音源。音源必须是 `source_list` 返回的值之一。需要 `source_list`。
       required: false
       type: template
     source_list:
-      description: Defines a template to get the list of sources the media player supports. The template must return a list of strings.
+      description: 定义一个模板，用于获取媒体播放器支持的音源列表。模板必须返回字符串列表。
       required: false
       type: template
     state:
-      description: Defines a template to set the state of the media player. Valid output values from the template are `off`, `on`, `idle`, `playing`, `paused`, and `buffering`, which are directly mapped to the corresponding states. In addition, `1`, `true`, `yes`, `on`, and `enable` are valid as synonyms to `on` while `0`, `false`, `no`, `off`, and `disable` are valid as synonyms to `off`. If the template produces a `None` value, the state is set to `unknown`.
+      description: 定义一个模板，用于设置媒体播放器的状态。模板的有效输出值为 `off`、`on`、`idle`、`playing`、`paused` 和 `buffering`，它们会直接映射到相应的状态。此外，`1`、`true`、`yes`、`on` 和 `enable` 可作为 `on` 的同义词，而 `0`、`false`、`no`、`off` 和 `disable` 可作为 `off` 的同义词。如果模板产生 `None` 值，则状态被设置为 `unknown`。
       required: false
       default: optimistic
       type: template
     turn_off:
-      description: Defines an action to run when the media player is turned off.
+      description: 定义媒体播放器被关闭时运行的动作。
       required: false
       type: action
     turn_on:
-      description: Defines an action to run when the media player is turned on.
+      description: 定义媒体播放器被打开时运行的动作。
       required: false
       type: action
     volume_down:
-      description: Defines an action to run when the volume is turned down. Requires `volume_up`.
+      description: 定义减小音量时运行的动作。需要 `volume_up`。
       required: inclusive
       type: action
     volume_level:
-      description: Defines a template to get the volume level of the media player. The template must return a number between `0` and `1`.
+      description: 定义一个模板，用于获取媒体播放器的音量级别。模板必须返回 `0` 到 `1` 之间的数字。
       required: false
       type: template
     volume_mute:
-      description: Defines an action to run when the media player is muted or unmuted. Whether to mute or unmute is available in the `is_volume_muted` variable.
+      description: 定义媒体播放器被静音或取消静音时运行的动作。是静音还是取消静音可在 `is_volume_muted` 变量中获取。
       required: false
       type: action
     volume_set:
-      description: Defines an action to run when the volume is set. The new volume level, between `0` and `1`, is available in the `volume_level` variable.
+      description: 定义设置音量时运行的动作。新的音量级别（介于 `0` 和 `1` 之间）可在 `volume_level` 变量中获取。
       required: false
       type: action
     volume_up:
-      description: Defines an action to run when the volume is turned up. Requires `volume_down`.
+      description: 定义增大音量时运行的动作。需要 `volume_down`。
       required: inclusive
       type: action
 {% endconfiguration %}
-
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -2732,113 +2722,113 @@ template:
             entity_id: remote.living_room_tv
 ```
 
-### Media player optimistic mode
+### 媒体播放器乐观模式（optimistic mode）
 
-In optimistic mode, the media player assumes each command succeeds and updates its state right away:
+在乐观模式下，媒体播放器假定每条命令都成功，并立即更新其状态：
 
-- **Turn on** sets the state to `on`.
-- **Turn off** sets the state to `off`.
-- **Play** and **Play media** set the state to `playing`.
-- **Pause** sets the state to `paused`.
-- **Stop** sets the state to `idle`.
+- **打开**将状态设置为 `on`。
+- **关闭**将状态设置为 `off`。
+- **播放**和**播放媒体**将状态设置为 `playing`。
+- **暂停**将状态设置为 `paused`。
+- **停止**将状态设置为 `idle`。
 
-The volume level, muted, source, sound mode, shuffle, and repeat values work the same way. If you define the action for one of these, but not its template, the value updates right away when the action runs. For example, if you define `volume_set` but not `volume_level`, the volume level changes to the new value as soon as you set the volume.
+音量级别、静音、来源、声音模式、随机播放和重复等值的工作方式相同。如果你为其中某项定义了动作（action）但没有定义其模板，则该值会在动作运行时立即更新。例如，如果你定义了 `volume_set` 但没有定义 `volume_level`，那么一旦你设置音量，音量级别就会立即变为新值。
 
-### Media player volume steps
+### 媒体播放器音量步进
 
-If you define `volume_set` and `volume_level`, but not `volume_up` and `volume_down`, the volume up and volume down commands still work. They change the volume level by 10% and run the `volume_set` action.
+如果你定义了 `volume_set` 和 `volume_level`，但没有定义 `volume_up` 和 `volume_down`，音量增大和音量减小命令仍然有效。它们会将音量级别改变 10%，并运行 `volume_set` 动作。
 
 ## Number
 
-The template number platform allows you to create number entities with templates to define the state and scripts to define each action.
+模板 number 平台允许你创建数字实体（number entity），使用模板定义状态，并使用脚本定义每个动作。
 
-Number entities can be created from the frontend in the Helpers section or via YAML.
+数字实体可以在前端的辅助元素（helper）部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the number entity.
+  description: 数字实体的名称。
 Device class:
-  description: The [device class](/integrations/number/#device-class) used to pick the number's wording and icon.
+  description: 用于选择数字实体的措辞和图标的[设备类别（device class）](/integrations/number/#device-class)。
 State:
-  description: A template that gets the number's current value.
+  description: 获取数字实体当前值的模板。
 Minimum value:
-  description: The number's minimum allowed value.
+  description: 数字实体允许的最小值。
 Maximum value:
-  description: The number's maximum allowed value.
+  description: 数字实体允许的最大值。
 Step value:
-  description: The increment or decrement step size.
+  description: 增量或减量的步长。
 Unit of measurement:
-  description: The unit shown alongside the value.
+  description: 与数值一起显示的单位。
 Actions on set value:
-  description: The action run when the number is changed.
+  description: 数字实体被更改时运行的动作。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。你可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration number %}
 number:
-  description: List of numbers
+  description: 数字实体列表
   required: true
   type: list
   keys:
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `min`, `max`, `step`, `mode`, and `device_class`.
+        定义实体属性的模板。以下属性不允许出现在 attributes 映射中：`min`、`max`、`step`、`mode` 和 `device_class`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     device_class:
-      description: Sets the [device class](/integrations/number/#device-class), changing the device state and icon that is displayed in the UI.
+      description: 设置[设备类别](/integrations/number/#device-class)，从而更改 UI 中显示的设备状态和图标。
       required: false
       type: device_class
     max:
-      description: Template for the number's maximum value.
+      description: 数字实体最大值的模板。
       required: false
       type: template
       default: 100.0
     min:
-      description: Template for the number's minimum value.
+      description: 数字实体最小值的模板。
       required: false
       type: template
       default: 0.0
     optimistic:
-      description: Flag that defines if the number works in optimistic mode. When enabled, the number's state updates immediately when changed through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the number updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the number works in optimistic mode.
+      description: 定义数字实体是否以乐观模式工作的标志。启用后，当通过 UI 或动作更改数字实体时，其状态会立即更新，而无需等待 `state` 中定义的模板更新。禁用后，数字实体仅在 `state` 模板返回新值时才更新。如果你未设置 `optimistic` 且未定义 `state` 模板，则数字实体以乐观模式工作。
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     set_value:
-      description: Defines actions to run when the number value changes. The variable `value` contains the number entered.
+      description: 定义数字实体值更改时要运行的动作。变量 `value` 包含输入的数字。
       required: true
       type: action
     state:
-      description: Template for the number's current value. When omitted, the state is set to the `value` provided by the `set_value` action.
+      description: 数字实体当前值的模板。省略时，状态将被设置为 `set_value` 动作提供的 `value`。
       required: false
       type: template
       default: optimistic
     unit_of_measurement:
-      description: Defines the units of measurement of the number, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/number/#list-of-available-device-classes).
+      description: 定义数字实体的测量单位（如有）。设置 `device_class` 后，单位必须是[该设备类别所列单位](/integrations/number/#list-of-available-device-classes)之一。
       required: false
       type: string
       default: None
     step:
-      description: Template for the number's increment/decrement step.
+      description: 数字实体增量/减量步长的模板。
       required: false
       type: template
       default: 1.0
 
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -2877,9 +2867,9 @@ template:
         icon: mdi:ruler
 ```
 
-### State based number - Changing the unit of measurement of another number
+### 基于状态的数字实体 - 更改另一个数字实体的测量单位
 
-This example demonstrates the usage of a template number with a unit of measurement set to change a unit-less value of another number entity.
+此示例演示了如何使用设置了测量单位的模板数字实体来更改另一个无单位数字实体的值。
 
 ```yaml
 template:
@@ -2902,65 +2892,65 @@ template:
 
 ## Select
 
-The template select platform allows you to create select entities with templates to define the state and scripts to define each action.
+模板 select 平台允许你创建选择实体（select entity），使用模板定义状态，并使用脚本定义每个动作。
 
-Select entities can be created from the frontend in the Helpers section or via YAML.
+选择实体可以在前端的辅助元素部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the select entity.
+  description: 选择实体的名称。
 State:
-  description: A template that gets the currently selected option.
+  description: 获取当前所选选项的模板。
 Available options:
-  description: A template that produces the list of options the select offers.
+  description: 生成选择实体所提供选项列表的模板。
 Actions on select:
-  description: The action or actions run when an option is selected. It receives the chosen option as `option`.
+  description: 选择某个选项时运行的一个或多个动作。它会以 `option` 接收所选选项。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。你可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration select %}
 select:
-  description: List of selects
+  description: 选择实体列表
   required: true
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `options` attribute is not allowed inside the attributes map.
+      description: 定义实体属性的模板。`options` 属性不允许出现在 attributes 映射中。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     optimistic:
-      description: Flag that defines if the select works in optimistic mode. When enabled, the select's state updates immediately when a new option is chosen through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the select updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the select works in optimistic mode.
+      description: 定义选择实体是否以乐观模式工作的标志。启用后，当通过 UI 或动作选择新选项时，选择实体的状态会立即更新，而无需等待 `state` 中定义的模板更新。禁用后，选择实体仅在 `state` 模板返回新值时才更新。如果你未设置 `optimistic` 且未定义 `state` 模板，则选择实体以乐观模式工作。
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     options:
-      description: Template for the select's available options.
+      description: 选择实体可用选项的模板。
       required: true
       type: template
     select_option:
-      description: Defines actions to run to select an option from the `options` list. The variable `option` contains the option selected.
+      description: 定义从 `options` 列表中选择某个选项时要运行的动作。变量 `option` 包含所选选项。
       required: false
       type: action
     state:
-      description: Template for the select's current value. When omitted, the state is set to the `option` provided by the `select_option` action.
+      description: 选择实体当前值的模板。省略时，状态将被设置为 `select_option` 动作提供的 `option`。
       required: false
       type: template
       default: optimistic
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -2992,9 +2982,9 @@ template:
               day_night_mode: "{{ option }}"
 ```
 
-### State based select - Control Day/Night mode of a camera
+### 基于状态的选择实体 - 控制摄像头的白天/夜间模式
 
-This shows how a state based template select can be used to perform an action.
+此示例展示了如何使用基于状态的模板选择实体来执行动作。
 
 ```yaml
 template:
@@ -3013,74 +3003,74 @@ template:
 
 ## Sensor
 
-The template sensor platform allows you to create sensors with templates to define the state and attributes.
+模板 sensor 平台允许你创建传感器（sensor），使用模板定义状态和属性。
 
-Sensor entities can be created from the frontend in the Helpers section or via YAML.
+传感器实体可以在前端的辅助元素部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the sensor.
+  description: 传感器的名称。
 State:
-  description: A template that gets the sensor's value.
+  description: 获取传感器值的模板。
 Unit of measurement:
-  description: The unit of measurement for the sensor, if any.
+  description: 传感器的测量单位（如有）。
 Device class:
-  description: The [device class](/integrations/sensor/#device-class) used to pick display formatting and the icon.
+  description: 用于选择显示格式和图标的[设备类别](/integrations/sensor/#device-class)。
 State class:
-  description: The [state class](/integrations/sensor/#state-class), which controls whether the sensor's history is kept as long-term statistics.
+  description: [状态类别（state class）](/integrations/sensor/#state-class)，用于控制传感器的历史记录是否保存为长期统计数据。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。你可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration sensor %}
 sensor:
-  description: List of sensors
+  description: 传感器列表
   required: true
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `device_class`, `state_class`, and `last_reset` attributes are not allowed inside the attributes map. Use the options with the same names instead.
+      description: 定义实体属性的模板。`device_class`、`state_class` 和 `last_reset` 属性不允许出现在 attributes 映射中。请改用同名选项。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     device_class:
-      description: Sets the [device class](/integrations/sensor/#device-class), which is used to pick display formatting and the icon in the UI. It does not set the `unit_of_measurement`.
+      description: 设置[设备类别](/integrations/sensor/#device-class)，用于选择 UI 中的显示格式和图标。它不会设置 `unit_of_measurement`。
       required: false
       type: string
       default: None
     last_reset:
-      description: "Defines a template that describes when the state of the sensor was last reset. Must render to a valid `datetime`. Only available when `state_class` is set to `total`"
+      description: "定义一个模板，描述传感器状态上次重置的时间。必须渲染为有效的 `datetime`。仅在 `state_class` 设置为 `total` 时可用"
       required: false
       type: template
       default: None
     state:
-      description: "Defines a template to get the state of the sensor. If the sensor is numeric, that is, it has a `state_class` or a `unit_of_measurement`, the state template must render to a number or to `none`. The state template must not render to a string, including `unknown` or `unavailable`. An `availability` template may be defined to suppress rendering of the state template."
+      description: "定义获取传感器状态的模板。如果传感器是数值型的，即它具有 `state_class` 或 `unit_of_measurement`，则状态模板必须渲染为数字或 `none`。状态模板不得渲染为字符串，包括 `unknown` 或 `unavailable`。可以定义 `availability` 模板来抑制状态模板的渲染。"
       required: true
       type: template
     state_class:
-      description: "The [state_class](/integrations/sensor/#state-class) of the sensor. This also displays the value based on the user profile number format setting and influences the graphical presentation in the history visualization as a continuous value. If you desire to include the sensor in {% term "Long-term statistics" %}, include this key and assign the appropriate value."
+      description: "传感器的[状态类别](/integrations/sensor/#state-class)。这还会根据用户配置文件的数字格式设置来显示值，并影响历史可视化中作为连续值的图形呈现。如果你希望将传感器包含在 {% term "Long-term statistics" %} 中，请包含此键并分配适当的值。"
       required: false
       type: string
       default: None
     unit_of_measurement:
-      description: "Defines the units of measurement of the sensor, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes). This also displays the value based on the user profile number format setting and influences the graphical presentation in the history visualization as a continuous value."
+      description: "定义传感器的测量单位（如有）。设置 `device_class` 后，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。这还会根据用户配置文件的数字格式设置来显示值，并影响历史可视化中作为连续值的图形呈现。"
       required: false
       type: string
       default: None
 
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -3115,9 +3105,9 @@ template:
         state: "{{ (states('sensor.outside_temperature') | float - 32) * 5/9 }}"
 ```
 
-### State based sensor - Exposing sun angle
+### 基于状态的传感器 - 显示太阳角度
 
-This example shows the sun angle in the frontend.
+此示例在前端显示太阳角度。
 
 ```yaml
 template:
@@ -3127,9 +3117,9 @@ template:
         state: "{{ '%+.1f' | format(state_attr('sun.sun', 'elevation')) }}"
 ```
 
-### State based sensor - Modifying another sensor's output
+### 基于状态的传感器 - 修改另一个传感器的输出
 
-If you don't like the wording of a sensor output, then the Template Sensor can help too. Let's rename the output of the [Sun integration](/integrations/sun/) as a simple example:
+如果你不喜欢某个传感器输出的措辞，模板传感器（Template Sensor）也能帮上忙。作为一个简单的例子，让我们重命名 [Sun 集成](/integrations/sun/)的输出：
 
 ```yaml
 template:
@@ -3143,11 +3133,11 @@ template:
           {% endif %}
 ```
 
-### State based sensor - Changing the unit of measurement of another sensor
+### 基于状态的传感器 - 更改另一个传感器的测量单位
 
-With a Template Sensor, it's easy to convert given values into others if the unit of measurement doesn't fit your needs.
-Because the sensors do math on the source sensor's state and need to render to a numeric value, an availability template is used
-to suppress rendering of the state template if the source sensor does not have a valid numeric state.
+使用模板传感器，当测量单位不符合你的需求时，可以轻松地将给定值转换为其他值。
+由于传感器会对源传感器的状态进行数学运算并需要渲染为数值，因此使用可用性模板
+在源传感器没有有效的数值状态时抑制状态模板的渲染。
 
 ```yaml
 template:
@@ -3163,11 +3153,11 @@ template:
         availability: "{{ is_number(states('sensor.transmission_up_speed')) }}"
 ```
 
-### State based sensor - Reduce attribute template repetition
+### 基于状态的传感器 - 减少属性模板的重复
 
-To avoid repeating the same template in multiple attributes, you can template the entire `attributes` field.
+为避免在多个属性中重复相同的模板，你可以对整个 `attributes` 字段使用模板。
 
-#### Before
+#### 之前
 
 ```yaml
 template:
@@ -3183,7 +3173,7 @@ template:
             {{ states.light | map(attribute='entity_id') | match('search', '*outside') | select('is_state', 'off') | list }}
 ```
 
-#### After
+#### 之后
 
 ```yaml
 template:
@@ -3201,9 +3191,9 @@ template:
           }}
 ```
 
-### Trigger based sensor - Using conditions to control updates
+### 基于触发器的传感器 - 使用条件控制更新
 
-This example shows how to store the last valid value of a temperature sensor. It updates as long as the source sensor has a valid (numeric) state. Otherwise, the template sensor's state remains unchanged.
+此示例展示如何存储温度传感器的最后一个有效值。只要源传感器具有有效（数值）状态，它就会更新。否则，模板传感器的状态保持不变。
 
 ```yaml
 template:
@@ -3218,7 +3208,7 @@ template:
         state: "{{ states('sensor.outside_temperature') }}"
 ```
 
-This example shows how to filter negative and positive values from an existing sensor. The same trigger will conditionally update a sensor that contains the positive values and a sensor that contains the negative values.
+此示例展示如何从现有传感器中过滤负值和正值。同一个触发器将有条件地更新一个包含正值的传感器和一个包含负值的传感器。
 
 ```yaml
 template:
@@ -3243,67 +3233,66 @@ template:
 
 ## Switch
 
-The template switch platform allows you to create switches with templates to define the state and scripts to define each action.
+模板 switch 平台允许你创建开关（switch），使用模板定义状态，并使用脚本定义每个动作。
 
-Switch entities can be created from the frontend in the Helpers section or via YAML.
+开关实体可以在前端的辅助元素部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the switch.
+  description: 开关的名称。
 State:
-  description: A template that sets if the switch is on or off. If left blank, the switch assumes commands succeed (optimistic mode).
+  description: 设置开关是开还是关的模板。如果留空，开关将假定命令成功（乐观模式）。
 Actions on turn on:
-  description: The action or actions run when the switch is turned on.
+  description: 开关被打开时运行的一个或多个动作。
 Actions on turn off:
-  description: The action or actions run when the switch is turned off.
+  description: 开关被关闭时运行的一个或多个动作。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。你可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration switch %}
 switch:
-  description: List of switches
+  description: 开关列表
   required: true
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `device_class` attribute is not allowed inside the attributes map.
+      description: 定义实体属性的模板。`device_class` 属性不允许出现在 attributes 映射中。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     optimistic:
-      description: Flag that defines if the switch works in optimistic mode. When enabled, the switch's state updates immediately when it's turned on or off through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the switch updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the switch works in optimistic mode.
+      description: 定义开关是否以乐观模式工作的标志。启用后，当通过 UI 或动作打开或关闭开关时，其状态会立即更新，而无需等待 `state` 中定义的模板更新。禁用后，开关仅在 `state` 模板返回新值时才更新。如果你未设置 `optimistic` 且未定义 `state` 模板，则开关以乐观模式工作。
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     state:
-      description: Defines a template to set the state of the switch. If not defined, the switch optimistically assumes all commands are successful. The switch is `on` if the template evaluates to `1`, `true`, `yes`, `on`, or `enable`.  The switch is `off` if the template evaluates to `0`, `false`, `no`, `off`, or `disable`. The switch is `unknown` if the template evaluates as `None`.
+      description: 定义设置开关状态的模板。如果未定义，开关将乐观地假定所有命令都成功。如果模板计算结果为 `1`、`true`、`yes`、`on` 或 `enable`，则开关为 `on`。如果模板计算结果为 `0`、`false`、`no`、`off` 或 `disable`，则开关为 `off`。如果模板计算结果为 `None`，则开关为 `unknown`。
       required: false
       type: template
       default: optimistic
     turn_off:
-      description: Defines an action or list of actions to run when the switch is turned off.
+      description: 定义开关被关闭时要运行的一个动作或动作列表。
       required: false
       type: action
     turn_on:
-      description: Defines an action or list of actions to run when the switch is turned on.
+      description: 定义开关被打开时要运行的一个动作或动作列表。
       required: false
       type: action
 
 {% endconfiguration %}
 
-### YAML examples
-
+### YAML 示例
 ```yaml
 # Example state-based configuration.yaml entry
 template:
@@ -3339,9 +3328,9 @@ template:
             entity_id: switch.skylight_close
 ```
 
-### State based switch - Invert a Switch
+### 基于状态的开关 - 反转开关
 
-This example shows a switch that is the inverse of another switch.
+此示例展示了一个作为另一个开关反向状态的开关。
 
 ```yaml
 template:
@@ -3358,9 +3347,9 @@ template:
             entity_id: switch.target
 ```
 
-### State based switch - Toggle Switch
+### 基于状态的开关 - 切换开关
 
-This example shows a switch that takes its state from a sensor and toggles a switch.
+此示例展示了一个从传感器获取状态并切换开关的开关。
 
 ```yaml
 template:
@@ -3377,10 +3366,9 @@ template:
             entity_id: switch.blind_toggle
 ```
 
-### State based switch - Sensor and Two Switches
+### 基于状态的开关 - 传感器和两个开关
 
-This example shows a switch that takes its state from a sensor, and uses two
-momentary switches to control a device.
+此示例展示了一个从传感器获取状态，并使用两个瞬时开关来控制设备的开关。
 
 ```yaml
 template:
@@ -3397,9 +3385,9 @@ template:
             entity_id: switch.skylight_close
 ```
 
-### State based switch - Optimistic Switch
+### 基于状态的开关 - 乐观模式开关
 
-This example switch with an assumed state based on the actions performed. This switch immediately changes state after a `turn_on`/`turn_off` command.
+此示例展示了一个基于所执行操作来假定状态的开关。此开关在收到 `turn_on`/`turn_off` 命令后立即改变状态。
 
 ```yaml
 template:
@@ -3415,113 +3403,113 @@ template:
             entity_id: switch.blind_toggle
 ```
 
-## Update
+## 更新（Update）
 
-The template update platform allows you to create update entities with templates to define the state and a script to define the install action.
+模板更新平台允许您创建更新实体，使用模板定义状态，并使用脚本定义安装动作。
 
-Update entities can be created from the frontend in the Helpers section or via YAML.
+更新实体可以在前端“辅助元素”部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the update entity.
+  description: 更新实体的名称。
 Installed version:
-  description: A template that gets the currently installed version.
+  description: 获取当前已安装版本的模板。
 Latest version:
-  description: A template that gets the latest available version. When it is newer than the installed version, the entity's state turns on.
+  description: 获取最新可用版本的模板。当它比已安装版本更新时，实体的状态会变为开启。
 Actions on install:
-  description: The action or actions run when the update is installed. Receives `specific_version` and `backup` when those are enabled.
+  description: 安装更新时运行的一个或多个动作。当启用相应选项时会接收 `specific_version` 和 `backup`。
 In progress:
-  description: A template that gets the in-progress state.
+  description: 获取进行中状态的模板。
 Release summary:
-  description: A template that gets the release summary.
+  description: 获取发布摘要的模板。
 Release URL:
-  description: A template that gets the release URL.
+  description: 获取发布 URL 的模板。
 Title:
-  description: A template that gets the update title.
+  description: 获取更新标题的模板。
 Update percentage:
-  description: A template that gets the update completion percentage.
+  description: 获取更新完成百分比的模板。
 Backup:
-  description: Enables or disables the automatic backup before an update. Defaults to disabled.
+  description: 启用或禁用更新前的自动备份。默认为禁用。
 Specific version:
-  description: Enables or disables using a specific version (`specific_version`) in the installation actions **Actions on install**. Defaults to disabled.
+  description: 启用或禁用在安装动作 **Actions on install** 中使用特定版本（`specific_version`）。默认为禁用。
 Device class:
-  description: The [device class](/integrations/update/#device-class) of the update.
+  description: 更新的[设备类别](/integrations/update/#device-class)。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在 **Additional options** 下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration update %}
 update:
-  description: List of update entities
+  description: 更新实体列表
   required: true
   type: list
   keys:
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `auto_update`, `display_precision`, `installed_version`, `in_progress`, `latest_version`, `release_summary`, `release_url`, `skipped_version`, `title`, `update_percentage`, and `device_class`.
+        定义实体属性的模板。以下属性不允许出现在 attributes 映射中：`auto_update`、`display_precision`、`installed_version`、`in_progress`、`latest_version`、`release_summary`、`release_url`、`skipped_version`、`title`、`update_percentage` 和 `device_class`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     backup:
       default: false
-      description: Enable or disable the `automatic backup before update` option in the update repair. When disabled, the `backup` variable always provides `False` during the `install` action, and it does not accept the `backup` option.
+      description: 启用或禁用更新修复中的 `automatic backup before update` 选项。禁用时，`backup` 变量在 `install` 动作期间始终提供 `False`，并且不接受 `backup` 选项。
       required: false
       type: boolean
     device_class:
-      description: Sets the [device class](/integrations/update/#device-class) of the update.
+      description: 设置更新的[设备类别](/integrations/update/#device-class)。
       required: false
       type: device_class
       default: None
     in_progress:
-      description: Defines a template to get the in-progress state.
+      description: 定义获取进行中状态的模板。
       required: false
       type: template
     install:
-      description: Defines actions to run when the update is installed. Receives variables `specific_version` and `backup` when enabled.
+      description: 定义安装更新时要运行的动作。启用时会接收变量 `specific_version` 和 `backup`。
       required: false
       type: action
     installed_version:
-      description: Defines a template to get the installed version. When `latest_version` is newer than `installed_version`, the update entity state is `on`.
+      description: 定义获取已安装版本的模板。当 `latest_version` 比 `installed_version` 更新时，更新实体状态为 `on`。
       required: true
       type: template
     latest_version:
-      description: Defines a template to get the latest version. When `latest_version` is newer than `installed_version`, the update entity state is `on`.
+      description: 定义获取最新版本的模板。当 `latest_version` 比 `installed_version` 更新时，更新实体状态为 `on`。
       required: true
       type: template
     release_summary:
-      description: Defines a template to get the release summary.
+      description: 定义获取发布摘要的模板。
       required: false
       type: template
     release_url:
-      description: Defines a template to get the release URL.
+      description: 定义获取发布 URL 的模板。
       required: false
       type: template
     specific_version:
       default: false
-      description: Enable or disable using the `version` variable with the `install` action. When disabled, the `specific_version` variable always provides `None` in the `install` actions.
+      description: 启用或禁用在 `install` 动作中使用 `version` 变量。禁用时，`specific_version` 变量在 `install` 动作中始终提供 `None`。
       required: false
       type: boolean
     title:
-      description: Defines a template to get the update title.
+      description: 定义获取更新标题的模板。
       required: false
       type: template
     update_percentage:
-      description: Defines a template to get the update completion percentage.
+      description: 定义获取更新完成百分比的模板。
       required: false
       type: template
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -3548,118 +3536,118 @@ template:
           action: script.update_frigate
 ```
 
-## Vacuum
+## 吸尘器（Vacuum）
 
-The template vacuum platform allows you to create vacuum entities with templates to define the state and scripts to define each action.
+模板吸尘器平台允许您创建吸尘器实体，使用模板定义状态，并使用脚本定义每个动作。
 
-Vacuum entities can be created from the frontend in the Helpers section or via YAML.
+吸尘器实体可以在前端“辅助元素”部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the vacuum.
+  description: 吸尘器的名称。
 State:
-  description: A template that gets the vacuum's state.
+  description: 获取吸尘器状态的模板。
 Actions on start:
-  description: The action or actions run when the vacuum is started.
+  description: 吸尘器启动时运行的一个或多个动作。
 Fan speed:
-  description: A template that gets the vacuum's current fan speed. Requires **Fan speeds** and **Actions on set fan speed**.
+  description: 获取吸尘器当前风速的模板。需要 **Fan speeds** 和 **Actions on set fan speed**。
 Fan speeds:
-  description: The list of fan speeds the vacuum supports. Requires **Actions on set fan speed**.
+  description: 吸尘器支持的风速列表。需要 **Actions on set fan speed**。
 Actions on set fan speed:
-  description: The action or actions run when the fan speed is changed. Requires **Fan speeds**.
+  description: 风速改变时运行的一个或多个动作。需要 **Fan speeds**。
 Actions on stop:
-  description: The action or actions run when the vacuum is stopped.
+  description: 吸尘器停止时运行的一个或多个动作。
 Actions on pause:
-  description: The action or actions run when the vacuum is paused.
+  description: 吸尘器暂停时运行的一个或多个动作。
 Actions on return to dock:
-  description: The action or actions run when the vacuum is sent to dock.
+  description: 吸尘器被送回充电座时运行的一个或多个动作。
 Actions on clean spot:
-  description: The action or actions run for a spot-clean command.
+  description: 执行定点清扫命令时运行的一个或多个动作。
 Actions on locate:
-  description: The action or actions run for a locate command.
+  description: 执行定位命令时运行的一个或多个动作。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在 **Additional options** 下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration vacuum %}
 vacuum:
-  description: List of vacuum entities
+  description: 吸尘器实体列表
   required: true
   type: list
   keys:
     attributes:
-      description: Defines templates for attributes of the entity. The `fan_speed` and `fan_speed_list` attributes are not allowed inside the attributes map. Use the `fan_speed` and `fan_speeds` options instead.
+      description: 定义实体属性的模板。attributes 映射中不允许使用 `fan_speed` 和 `fan_speed_list` 属性。请改用 `fan_speed` 和 `fan_speeds` 选项。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     clean_segments:
-      description: Defines an action to run when the vacuum is given a clean area command. The action receives the `segment_ids` variable, which contains the list of selected area segment IDs. Requires `unique_id` and `segments`.
+      description: 定义吸尘器收到清扫区域命令时运行的动作。该动作会接收 `segment_ids` 变量，其中包含所选区域段 ID 的列表。需要 `unique_id` 和 `segments`。
       required: inclusive
       type: action
     clean_spot:
-      description: Defines an action to run when the vacuum is given a clean spot command.
+      description: 定义吸尘器收到定点清扫命令时运行的动作。
       required: false
       type: action
     fan_speed:
-      description: Defines a template to get the fan speed of the vacuum. Must render a value in `fan_speeds`. If `fan_speed` is specified, `fan_speeds` and `set_fan_speed` must also be specified.
+      description: 定义获取吸尘器风速的模板。必须渲染为 `fan_speeds` 中的一个值。如果指定了 `fan_speed`，则还必须指定 `fan_speeds` 和 `set_fan_speed`。
       required: false
       type: template
       default: optimistic
     fan_speeds:
-      description: List of fan speeds supported by the vacuum. If `fan_speeds` is specified, `set_fan_speed` must also be specified.
+      description: 吸尘器支持的风速列表。如果指定了 `fan_speeds`，则还必须指定 `set_fan_speed`。
       required: false
       type: [string, list]
     locate:
-      description: Defines an action to run when the vacuum is given a locate command.
+      description: 定义吸尘器收到定位命令时运行的动作。
       required: false
       type: action
     optimistic:
-      description: Flag that defines if the vacuum works in optimistic mode. When enabled, the vacuum's state updates immediately when a command is sent through the UI or actions, without waiting for the template defined in `state` to update. When disabled, the vacuum updates only when the `state` template returns a new value. If you don't set `optimistic` and don't define a `state` template, the vacuum works in optimistic mode.
+      description: 定义吸尘器是否以乐观模式工作的标志。启用时，当通过 UI 或动作发送命令后，吸尘器状态会立即更新，而无需等待 `state` 中定义的模板更新。禁用时，吸尘器仅在 `state` 模板返回新值时才更新。如果您未设置 `optimistic` 且未定义 `state` 模板，则吸尘器以乐观模式工作。
       required: false
       type: boolean
       default: "`true` without a `state` template, otherwise `false`"
     pause:
-      description: Defines an action to run when the vacuum is paused.
+      description: 定义吸尘器暂停时运行的动作。
       required: false
       type: action
     return_to_base:
-      description: Defines an action to run when the vacuum is given a return to base command.
+      description: 定义吸尘器收到返回充电座命令时运行的动作。
       required: false
       type: action
     segments:
-      description: Defines a template to get the segments of the vacuum. Expects a list of dictionaries with keys `id`, `name`, and optional `group`. Requires `unique_id` and `clean_segments`.
+      description: 定义获取吸尘器区域段的模板。期望一个由字典组成的列表，字典包含键 `id`、`name` 和可选的 `group`。需要 `unique_id` 和 `clean_segments`。
       required: inclusive
       type: template
     set_fan_speed:
-      description: Defines an action to run when the vacuum is given a command to set the fan speed. Receives the variable `fan_speed`. If `set_fan_speed` is specified, `fan_speeds` must also be specified.
+      description: 定义吸尘器收到设置风速命令时运行的动作。会接收变量 `fan_speed`。如果指定了 `set_fan_speed`，则还必须指定 `fan_speeds`。
       required: false
       type: action
     start:
-      description: Defines an action to run when the vacuum is started.
+      description: 定义吸尘器启动时运行的动作。
       required: true
       type: action
     state:
-      description: "Defines a template to get the state of the vacuum. Valid values are `cleaning`, `docked`, `idle`, `paused`, `returning`, and `error`."
+      description: "定义获取吸尘器状态的模板。有效值为 `cleaning`、`docked`、`idle`、`paused`、`returning` 和 `error`。"
       required: false
       default: optimistic
       type: template
     stop:
-      description: Defines an action to run when the vacuum is stopped.
+      description: 定义吸尘器停止时运行的动作。
       required: false
       type: action
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -3703,9 +3691,9 @@ template:
 
 ```
 
-### State based vacuum - Control vacuum with Harmony Hub
+### 基于状态的吸尘器 - 使用 Harmony Hub 控制吸尘器
 
-This example shows how you can use a Template Vacuum to control an IR vacuum cleaner using the [Harmony Hub Remote integration](/integrations/harmony).
+此示例展示了如何使用模板吸尘器，通过 [Harmony Hub Remote 集成](/integrations/harmony)来控制红外吸尘器。
 
 ```yaml
 template:
@@ -3734,9 +3722,9 @@ template:
               device: 52840686
 ```
 
-### State based vacuum - Custom attributes
+### 基于状态的吸尘器 - 自定义属性
 
-This example shows how to add custom attributes.
+此示例展示了如何添加自定义属性。
 
 ```yaml
 template:
@@ -3756,158 +3744,157 @@ template:
             {% endif %}
 ```
 
-## Water heater
+## 热水器（Water heater）
 
-The template water heater platform allows you to create water heater entities with templates to define the state and scripts to define each action.
+模板热水器平台允许您创建热水器实体，使用模板定义状态，并使用脚本定义每个动作。
 
-Water heater entities can be created from the frontend in the Helpers section or via YAML.
+热水器实体可以在前端“辅助元素”部分创建，也可以通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the water heater.
+  description: 热水器的名称。
   required: true
 Operation modes:
-  description: A template for the list of operation modes the water heater supports, for example `eco`, `electric`, or `heat_pump`.
+  description: 热水器支持的运行模式列表的模板，例如 `eco`、`electric` 或 `heat_pump`。
   required: true
 Operation mode:
-  description: A template for the water heater's current operation mode. The result must be one of the **Operation modes**. If you leave this empty, the water heater assumes the last mode you selected.
+  description: 热水器当前运行模式的模板。结果必须是 **Operation modes** 之一。如果留空，热水器将假定为您上次选择的模式。
   required: false
 Actions on set operation mode:
-  description: The action or actions run when an operation mode change is requested. The `operation_mode` variable holds the requested mode.
+  description: 请求更改运行模式时运行的一个或多个动作。`operation_mode` 变量保存所请求的模式。
   required: true
 Current temperature:
-  description: A template for the water heater's current water temperature.
+  description: 热水器当前水温的模板。
   required: false
 Target temperature:
-  description: A template for the water heater's target temperature. Requires **Actions on set temperature**.
+  description: 热水器目标温度的模板。需要 **Actions on set temperature**。
   required: false
 Actions on set temperature:
-  description: The action or actions run when a target temperature change is requested. The `temperature` variable holds the requested temperature, and the `operation_mode` variable holds the requested operation mode, if one was given.
+  description: 请求更改目标温度时运行的一个或多个动作。`temperature` 变量保存所请求的温度，`operation_mode` 变量保存所请求的运行模式（如果提供了的话）。
   required: false
 Away mode:
-  description: A template that gets the away mode state. Requires **Actions on turn away mode on** and **Actions on turn away mode off**. You find this option under **Additional options**.
+  description: 获取外出模式状态的模板。需要 **Actions on turn away mode on** 和 **Actions on turn away mode off**。您可以在 **Additional options** 下找到此选项。
   required: false
 Actions on turn away mode on:
-  description: The action or actions run when away mode is turned on. You find this option under **Additional options**.
+  description: 开启外出模式时运行的一个或多个动作。您可以在 **Additional options** 下找到此选项。
   required: false
 Actions on turn away mode off:
-  description: The action or actions run when away mode is turned off. You find this option under **Additional options**.
+  description: 关闭外出模式时运行的一个或多个动作。您可以在 **Additional options** 下找到此选项。
   required: false
 Actions on turn on:
-  description: The action or actions run when the water heater is turned on.
+  description: 热水器开启时运行的一个或多个动作。
   required: false
 Actions on turn off:
-  description: The action or actions run when the water heater is turned off.
+  description: 热水器关闭时运行的一个或多个动作。
   required: false
 Temperature unit:
-  description: The unit the temperature templates' output is in. One of **°C**, **°F**, or **K**.
+  description: 温度模板输出所使用的单位。可选 **°C**、**°F** 或 **K** 之一。
   required: false
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
   required: false
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在 **Additional options** 下找到此选项。
   required: false
 Minimum temperature:
-  description: The lowest target temperature you can set. You find this option under **Additional options**.
+  description: 可设置的最高目标温度中的最低值。您可以在 **Additional options** 下找到此选项。
   required: false
 Maximum temperature:
-  description: The highest target temperature you can set. You find this option under **Additional options**.
+  description: 可设置的最低目标温度中的最高值。您可以在 **Additional options** 下找到此选项。
   required: false
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration water_heater %}
 water_heater:
-  description: List of water heater entities
+  description: 热水器实体列表
   required: true
   type: list
   keys:
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `away_mode`, `current_temperature`, `max_temp`, `min_temp`, `operation_list`, `operation_mode`, `target_temp_high`, `target_temp_low`, `target_temp_step`, `temperature`, and `temperature_unit`.
+        定义实体属性的模板。以下属性不允许出现在 attributes 映射中：`away_mode`、`current_temperature`、`max_temp`、`min_temp`、`operation_list`、`operation_mode`、`target_temp_high`、`target_temp_low`、`target_temp_step`、`temperature` 和 `temperature_unit`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     away_mode:
-      description: Defines a template to get the away mode state of the water heater. If `away_mode` is specified, `turn_away_mode_on` and `turn_away_mode_off` must also be specified.
+      description: 定义获取热水器外出模式状态的模板。如果指定了 `away_mode`，则还必须指定 `turn_away_mode_on` 和 `turn_away_mode_off`。
       required: false
       type: template
       default: optimistic
     current_temperature:
-      description: Defines a template to get the current water temperature.
+      description: 定义获取当前水温的模板。
       required: false
       type: template
     max_temperature:
-      description: The water heater's maximum target temperature. Unit is defined with `temperature_unit`.
+      description: 热水器的最高目标温度。单位由 `temperature_unit` 定义。
       required: false
       type: float
     min_temperature:
-      description: The water heater's minimum target temperature. Unit is defined with `temperature_unit`.
+      description: 热水器的最低目标温度。单位由 `temperature_unit` 定义。
       required: false
       type: float
     operation_list:
-      description: Defines a template to get the list of supported operation modes. Must render a list.
+      description: 定义获取支持的运行模式列表的模板。必须渲染为一个列表。
       required: true
       type: template
     operation_mode:
-      description: Defines a template to get the current operation mode of the water heater. Must render a value in `operation_list`.
+      description: 定义获取热水器当前运行模式的模板。必须渲染为 `operation_list` 中的一个值。
       required: false
       type: template
       default: optimistic
     optimistic:
-      description: Flag that defines if the water heater's operation mode works in optimistic mode. When enabled, the operation mode updates immediately when a change is requested through the UI or actions, without waiting for the `operation_mode` template to update. When disabled, the operation mode updates only when that template returns a new value.
+      description: 定义热水器运行模式是否以乐观模式工作的标志。启用时，当通过 UI 或动作请求更改后，运行模式会立即更新，而无需等待 `operation_mode` 模板更新。禁用时，运行模式仅在该模板返回新值时才更新。
       required: false
       type: boolean
       default: "`true` if `operation_mode` is omitted, otherwise `false`."
     set_operation_mode:
-      description: Defines an action or actions to set the operation mode. Receives variable `operation_mode`.
+      description: 定义设置运行模式的一个或多个动作。会接收变量 `operation_mode`。
       required: true
       type: action
     set_temperature:
-      description: Defines an action or actions to set the target temperature. Receives variables `temperature` and `operation_mode`. If `target_temperature_step` is specified, `temperature` is rounded to the nearest `target_temperature_step`.
+      description: 定义设置目标温度的一个或多个动作。会接收变量 `temperature` 和 `operation_mode`。如果指定了 `target_temperature_step`，则 `temperature` 会四舍五入到最接近的 `target_temperature_step`。
       required: false
       type: action
     target_temperature:
-      description: Defines a template to get the target temperature of the water heater. If `target_temperature` is specified, `set_temperature` must also be specified.
+      description: 定义获取热水器目标温度的模板。如果指定了 `target_temperature`，则还必须指定 `set_temperature`。
       required: false
       type: template
       default: optimistic
     target_temperature_step:
-      description: Round the `target_temperature` to the nearest `target_temperature_step`. Must be a number of at least `0.1`.
+      description: 将 `target_temperature` 四舍五入到最接近的 `target_temperature_step`。必须是至少为 `0.1` 的数字。
       required: false
       type: float
     temperature_unit:
-      description: Unit for `current_temperature` and `target_temperature` output. Valid options are `°C`, `°F`, and `K`. Defaults to the unit system of your Home Assistant installation.
+      description: `current_temperature` 和 `target_temperature` 输出的单位。有效选项为 `°C`、`°F` 和 `K`。默认为您的 Home Assistant 安装所使用的单位制。
       required: false
       type: string
     turn_away_mode_off:
-      description: Defines an action or actions to run when away mode is turned off. Must be used together with `turn_away_mode_on`.
+      description: 定义关闭外出模式时运行的一个或多个动作。必须与 `turn_away_mode_on` 一起使用。
       required: inclusive
       type: action
     turn_away_mode_on:
-      description: Defines an action or actions to run when away mode is turned on. Must be used together with `turn_away_mode_off`.
+      description: 定义开启外出模式时运行的一个或多个动作。必须与 `turn_away_mode_off` 一起使用。
       required: inclusive
       type: action
     turn_off:
-      description: Defines an action or actions to run when the water heater is turned off. Must be used together with `turn_on`.
+      description: 定义热水器关闭时运行的一个或多个动作。必须与 `turn_on` 一起使用。
       required: inclusive
       type: action
     turn_on:
-      description: Defines an action or actions to run when the water heater is turned on. Must be used together with `turn_off`.
+      description: 定义热水器开启时运行的一个或多个动作。必须与 `turn_off` 一起使用。
       required: inclusive
       type: action
 {% endconfiguration %}
 
-### YAML examples
-
+### YAML 示例
 ```yaml
 # Example state-based configuration.yaml entry
 template:
@@ -3924,145 +3911,145 @@ template:
         current_temperature: "{{ states('sensor.boiler_temperature') }}"
 ```
 
-## Weather
+## 天气
 
-The template weather platform allows you to create weather entities with templates to define the state and attributes.
+模板天气平台允许您使用模板创建天气实体，以定义其状态和属性。
 
-State-based templates of weather entities can be created from the frontend in the helpers section or using YAML. Trigger-based weather templates can only be created via YAML.
+基于状态的天气实体模板可以在前端的辅助元素部分创建，也可以使用 YAML 创建。基于触发器的天气模板只能通过 YAML 创建。
 
-### Options in the UI
+### UI 中的选项
 
 {% configuration_basic %}
 Name:
-  description: The name of the weather entity.
+  description: 天气实体的名称。
 Condition:
-  description: A template that gets the current weather condition. It must resolve to one of Home Assistant's [recognized weather conditions](/integrations/weather/#condition-mapping), otherwise the state becomes `unknown` and won't display on a dashboard.
+  description: 获取当前天气状况的模板。它必须解析为 Home Assistant [可识别的天气状况](/integrations/weather/#condition-mapping)之一，否则状态将变为 `unknown`，并且不会显示在仪表盘上。
 Humidity:
-  description: A template that gets the current humidity.
+  description: 获取当前湿度的模板。
 Temperature:
-  description: A template that gets the current temperature.
+  description: 获取当前温度的模板。
 Temperature unit:
-  description: The unit the temperature template's output is in. One of **°C**, **°F**, or **K**.
+  description: 温度模板输出所使用的单位。可选 **°C**、**°F** 或 **K**。
 Forecast daily:
-  description: A template that gets the [daily forecast data](/integrations/template/#daily-weather-forecast).
+  description: 获取[每日预报数据](/integrations/template/#daily-weather-forecast)的模板。
 Forecast hourly:
-  description: A template that gets the [hourly forecast data](/integrations/template/#hourly-weather-forecast).
+  description: 获取[每小时预报数据](/integrations/template/#hourly-weather-forecast)的模板。
 Device:
-  description: An existing device to attach this helper to.
+  description: 要将此辅助元素附加到的现有设备。
 Availability:
-  description: A template that gets the available state of the entity. You find this option under **Additional options**.
+  description: 获取实体可用状态的模板。您可以在**附加选项**下找到此选项。
 {% endconfiguration_basic %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% configuration weather %}
 weather:
-  description: List of weather entities
+  description: 天气实体列表
   required: true
   type: list
   keys:
     apparent_temperature:
-      description: The current apparent (feels-like) temperature.
+      description: 当前体感温度。
       required: false
       type: template
     attributes:
       description: >
-        Defines templates for attributes of the entity. The following attributes are not allowed inside the attributes map: `temperature`, `apparent_temperature`, `dew_point`, `temperature_unit`, `humidity`, `ozone`, `cloud_coverage`, `uv_index`, `pressure`, `pressure_unit`, `wind_bearing`, `wind_gust_speed`, `wind_speed`, `wind_speed_unit`, `visibility`, `visibility_unit`, and `precipitation_unit`.
+        定义实体属性（attributes）的模板。以下属性不允许出现在 attributes 映射中：`temperature`、`apparent_temperature`、`dew_point`、`temperature_unit`、`humidity`、`ozone`、`cloud_coverage`、`uv_index`、`pressure`、`pressure_unit`、`wind_bearing`、`wind_gust_speed`、`wind_speed`、`wind_speed_unit`、`visibility`、`visibility_unit` 和 `precipitation_unit`。
       required: false
       type: [map, template]
       keys:
         "attribute: template":
-          description: The attribute and corresponding template.
+          description: 属性及其对应的模板。
           required: true
           type: template
     attribution:
-      description: Defines a template for the attribution text of the weather data, such as the name of the data provider.
+      description: 为天气数据的来源说明文本定义模板，例如数据提供方的名称。
       required: false
       type: template
     cloud_coverage:
-      description: The current cloud coverage.
+      description: 当前云量。
       required: false
       type: template
     condition:
-      description: The current weather condition. It must resolve to one of Home Assistant's [recognized weather conditions](/integrations/weather/#condition-mapping).
+      description: 当前天气状况。它必须解析为 Home Assistant [可识别的天气状况](/integrations/weather/#condition-mapping)之一。
       required: true
       type: template
     dew_point:
-      description: The current dew point.
+      description: 当前露点。
       required: false
       type: template
     forecast_daily:
-      description: Daily forecast data.
+      description: 每日预报数据。
       required: false
       type: template
     forecast_hourly:
-      description: Hourly forecast data.
+      description: 每小时预报数据。
       required: false
       type: template
     forecast_twice_daily:
-      description: Twice daily forecast data.
+      description: 每日两次预报数据。
       required: false
       type: template
     humidity:
-      description: The current humidity.
+      description: 当前湿度。
       required: true
       type: template
     ozone:
-      description: The current ozone level.
+      description: 当前臭氧水平。
       required: false
       type: template
     precipitation_unit:
-      description: Unit for the precipitation values. Valid options are km, mi, nmi, ft, m, cm, mm, in, and yd.
+      description: 降水值的单位。有效选项为 km、mi、nmi、ft、m、cm、mm、in 和 yd。
       required: false
       type: string
     pressure:
-      description: The current air pressure.
+      description: 当前气压。
       required: false
       type: template
     pressure_unit:
-      description: Unit for the `pressure` value. Valid options are mPa, Pa, hPa, kPa, bar, cbar, mbar, mmHg, inHg, inH₂O, psi, and atm.
+      description: `pressure` 值的单位。有效选项为 mPa、Pa、hPa、kPa、bar、cbar、mbar、mmHg、inHg、inH₂O、psi 和 atm。
       required: false
       type: string
     temperature:
-      description: The current temperature.
+      description: 当前温度。
       required: true
       type: template
     temperature_unit:
-      description: Unit for the `temperature` value. Valid options are °C, °F, and K.
+      description: `temperature` 值的单位。有效选项为 °C、°F 和 K。
       required: false
       type: string
     uv_index:
-      description: The current UV index.
+      description: 当前紫外线指数。
       required: false
       type: template
     visibility:
-      description: The current visibility.
+      description: 当前能见度。
       required: false
       type: template
     visibility_unit:
-      description: Unit for the `visibility` value. Valid options are km, mi, nmi, ft, m, cm, mm, in, and yd.
+      description: `visibility` 值的单位。有效选项为 km、mi、nmi、ft、m、cm、mm、in 和 yd。
       required: false
       type: string
     wind_gust_speed:
-      description: The current wind gust speed.
+      description: 当前阵风速度。
       required: false
       type: template
     wind_speed:
-      description: The current wind speed.
+      description: 当前风速。
       required: false
       type: template
     wind_speed_unit:
-      description: Unit for the `wind_speed` value. Valid options are m/s, km/h, mph, kn, m/min, ft/s, in/s, mm/s, mm/d, mm/h, in/d, in/h, and Beaufort.
+      description: `wind_speed` 值的单位。有效选项为 m/s、km/h、mph、kn、m/min、ft/s、in/s、mm/s、mm/d、mm/h、in/d、in/h 和蒲福风级（Beaufort）。
       required: false
       type: string
     wind_bearing:
-      description: The current wind bearing.
+      description: 当前风向。
       required: false
       type: template
 
 {% endconfiguration %}
 
-### YAML examples
+### YAML 示例
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -4096,28 +4083,27 @@ template:
 
 ### Condition
 
-The `condition` *must* match one of the Home Assistant defined conditions. See the [weather condition mapping](/integrations/weather/#condition-mapping). If it does not, the state will be 'unknown' so will not be usable in a dashboard.
+`condition` *必须*匹配 Home Assistant 定义的状况之一。请参阅[天气状况映射](/integrations/weather/#condition-mapping)。如果不匹配，状态将为 'unknown'，因此无法在仪表盘中使用。
 
-### Weather Forecast data
+### 天气预报数据
 
-The weather forecast options should return a list of dictionaries, where each dictionary contains [forecast information](/integrations/weather/#action-weatherget_forecasts) for the current timeframe. The data is slightly different for each forecast type: `hourly`, `daily`, and `twice_daily`.
+天气预报选项应返回一个字典列表，其中每个字典包含当前时间范围的[预报信息](/integrations/weather/#action-weatherget_forecasts)。每种预报类型的数据略有不同：`hourly`、`daily` 和 `twice_daily`。
 
-#### Hourly Weather Forecast
+#### 每小时天气预报
 
-The `hourly` forecast should contain 24 dictionaries, where each dictionary represents a specific hour within the next 24 hour period. The `hourly` data should start at the current hour and end 24 hours from that point. The `datetime` in each dictionary should represent the start of the hour in your local timezone.
+`hourly` 预报应包含 24 个字典，其中每个字典代表未来 24 小时内的特定一小时。`hourly` 数据应从当前小时开始，到该时刻 24 小时后结束。每个字典中的 `datetime` 应代表您本地时区中该小时的开始时间。
 
-#### Daily Weather Forecast
+#### 每日天气预报
 
-The `daily` forecast should contain dictionaries, where each dictionary represents a specific day within any desired timeframe. The `daily` data should start at midnight tonight and end on the last day of your desired timeframe, incrementing 1 day at a time. The `datetime` in each dictionary should represent midnight for each night in your local timezone.
+`daily` 预报应包含字典，其中每个字典代表所需时间范围内的特定一天。`daily` 数据应从今晚午夜开始，到所需时间范围的最后一天结束，每次递增 1 天。每个字典中的 `datetime` 应代表您本地时区中每晚的午夜时间。
 
-#### Twice Daily Weather Forecast
+#### 每日两次天气预报
 
-The `twice_daily` forecast should contain dictionaries, where each dictionary represents a specific 12 hour period within any desired timeframe. The `twice_daily` should start at the closest 12 hour period and end on the last 12 hour period of your desired timeframe. The `datetime` in each dictionary should represent midnight or noon for each day in your local timezone. Keep in mind, `is_daytime` is mandatory in every dictionary output to `twice_daily` forecasts.
+`twice_daily` 预报应包含字典，其中每个字典代表所需时间范围内的特定 12 小时时段。`twice_daily` 应从最近的 12 小时时段开始，到所需时间范围的最后一个 12 小时时段结束。每个字典中的 `datetime` 应代表您本地时区中每天的午夜或正午。请注意，输出到 `twice_daily` 预报的每个字典中 `is_daytime` 是必需的。
 
-### Trigger based weather - Weather Forecast from response data
+### 基于触发器的天气 - 来自响应数据的天气预报
 
-This example demonstrates how to use an `action` to call a [action with response data](/docs/automation/action/#action-response-data)
-and use the response in a template.
+此示例演示了如何使用 `action` 调用[带响应数据的动作](/docs/automation/action/#action-response-data)，并在模板中使用该响应。
 
 ```yaml
 template:
@@ -4139,15 +4125,15 @@ template:
           forecast: "{{ hourly['weather.home'].forecast }}"
 ```
 
-#### Video tutorial
+#### 视频教程
 
-This video tutorial explains how to set up a trigger based template that uses an action to retrieve the weather forecast (precipitation).
+此视频教程讲解了如何设置一个基于触发器的模板，该模板使用动作来获取天气预报（降水量）。
 
 <lite-youtube videoid="zrWqDjaRBf0" videotitle="How to create Action Template Sensors in Home Assistant" posterquality="maxresdefault"></lite-youtube>
 
-## Combining multiple template entities
+## 合并多个模板实体
 
-The template integration allows defining multiple sections.
+模板集成允许定义多个部分。
 
 ```yaml
 # Example configuration.yaml entry with two sections
@@ -4169,9 +4155,9 @@ template:
 
 [trigger-doc]: /docs/automation/trigger
 
-### Trigger based sensor and binary sensor storing webhook information
+### 存储 webhook 信息的基于触发器的传感器和二进制传感器
 
-Template entities can be triggered using any automation trigger, including webhook triggers. Use a trigger-based template entity to store this information in template entities.
+模板实体可以使用任何自动化触发器来触发，包括 webhook 触发器。使用基于触发器的模板实体将此信息存储在模板实体中。
 
 ```yaml
 template:
@@ -4193,7 +4179,7 @@ template:
         device_class: motion
 ```
 
-You can test this trigger entity with the following CURL command:
+您可以使用以下 CURL 命令测试此触发器实体：
 
 ```bash
 curl --header "Content-Type: application/json" \
@@ -4202,17 +4188,17 @@ curl --header "Content-Type: application/json" \
   http://homeassistant.local:8123/api/webhook/my-super-secret-webhook-id
 ```
 
-## Template and action variables
+## 模板和动作变量
 
-State-based and trigger-based template entities have the special template variable `this` available in their templates and actions. The `this` variable is the current [state object](/docs/configuration/state_object) of the entity and aids [self-referencing](#self-referencing) of an entity's state and attributes in templates and actions. Trigger-based entities also provide [the trigger data](/docs/automation/trigger-data/).
+基于状态和基于触发器的模板实体在其模板和动作中可以使用特殊的模板变量 `this`。`this` 变量是实体的当前[状态对象](/docs/configuration/state_object)，有助于在模板和动作中对实体的状态和属性进行[自引用](#self-referencing)。基于触发器的实体还提供[触发器数据](/docs/automation/trigger-data/)。
 
 {% note %}
-Self-referencing using `this` provides the state and attributes for the entity before rendering the templates to calculate a new state. In other words, it contains the previous state.
+使用 `this` 进行自引用时，提供的是在渲染模板以计算新状态之前实体的状态和属性。换句话说，它包含的是先前的状态。
 {% endnote %}
 
-### Self referencing
+### 自引用
 
-This example demonstrates how the `this` variable can be used in templates for self-referencing.
+此示例演示了如何在模板中使用 `this` 变量进行自引用。
 
 ```yaml
 template:
@@ -4224,36 +4210,33 @@ template:
           test: "{{ now() }}"
 ```
 
-## Optimistic mode
+## 乐观模式
 
-For template entities that support interactivity, such as `number`, `select`, `switch`, or `light`, you can enable optimistic mode by setting the `optimistic` parameter to `true`. If you don't set `optimistic`, optimistic mode is on automatically when the entity has no template for its state. For most entities, that's the `state` template. For a climate entity, it's `hvac_mode`. A cover is only optimistic automatically when it has neither `state` nor `position`. This affects how the entity's state updates when you interact with it:
+对于支持交互的模板实体，例如 `number`、`select`、`switch` 或 `light`，您可以通过将 `optimistic` 参数设置为 `true` 来启用乐观模式。如果您未设置 `optimistic`，当实体没有用于其状态的模板时，乐观模式会自动开启。对于大多数实体，这是 `state` 模板。对于气候（climate）实体，则是 `hvac_mode`。只有当窗帘（cover）既没有 `state` 也没有 `position` 时，才会自动进入乐观模式。这会影响您与实体交互时实体状态的更新方式：
 
-- **With optimistic mode disabled**: When you interact with the entity (for example, selecting a new option in a dropdown or setting a new number value), the entity's state in Home Assistant updates only after the underlying template defined in the `state` parameter returns the new value.
+- **禁用乐观模式时**：当您与实体交互（例如，在下拉菜单中选择新选项或设置新的数值）时，只有在 `state` 参数中定义的底层模板返回新值后，实体在 Home Assistant 中的状态才会更新。
 
-- **With optimistic mode enabled**: When you interact with the entity, the entity's state in Home Assistant immediately updates to reflect your change, without waiting for the `state` template to update. This provides a more responsive UI experience but may not reflect the actual state if the underlying action fails or takes time to complete.
+- **启用乐观模式时**：当您与实体交互时，实体在 Home Assistant 中的状态会立即更新以反映您的更改，而无需等待 `state` 模板更新。这提供了更灵敏的 UI 体验，但如果底层动作失败或需要时间完成，则可能无法反映实际状态。
 
-Optimistic mode is particularly useful when:
+乐观模式在以下情况下特别有用：
 
-- The underlying system doesn't provide immediate feedback
-- You want a more responsive UI experience
-- You're confident the action succeeds
+- 底层系统不提供即时反馈
+- 您想要更灵敏的 UI 体验
+- 您确信动作会成功
 
-When optimistic mode is disabled, you get more accuracy but potentially a less responsive UI, as the entity only updates after confirmation from the underlying system.
+禁用乐观模式时，您会获得更高的准确性，但 UI 可能不够灵敏，因为实体只有在底层系统确认后才会更新。
 
-## Rate limiting updates
+## 更新速率限制
 
-When there are entities present in the template and no triggers are defined, the template re-renders when one of the entities changes states. To avoid this taking up too many resources in Home Assistant, rate limiting is automatically applied if too many states are observed.
+当模板中存在实体且未定义触发器时，只要其中一个实体改变状态，模板就会重新渲染。为避免在 Home Assistant 中占用过多资源，如果观察到过多状态，则会自动应用速率限制。
 
 {% tip %}
-[Define a trigger](#trigger-based-template-entities) to avoid a rate limit and get more control over entity updates.
+[定义一个触发器](#trigger-based-template-entities)可以避免速率限制，并更好地控制实体更新。
 {% endtip %}
 
-When [`states`](/template-functions/states/) is used in a template by itself to iterate all states on the system, the template is re-rendered each
-time any state changed event happens if any part of the state is accessed. When merely counting states, the template
-is only re-rendered when a state is added or removed from the system. On busy systems with many entities or hundreds of
-thousands state changed events per day, templates may re-render more than desirable.
+当 [`states`](/template-functions/states/) 在模板中单独使用以遍历系统上的所有状态时，只要访问了状态的任何部分，每次发生任何状态改变事件时模板都会重新渲染。当仅统计状态数量时，只有在系统中添加或移除状态时模板才会重新渲染。在拥有大量实体或每天有数十万次状态改变事件的繁忙系统上，模板的重新渲染次数可能会超出预期。
 
-In the below example, re-renders are limited to once per minute because we iterate over all available entities:
+在下面的示例中，由于我们遍历所有可用实体，重新渲染被限制为每分钟一次：
 
 ```yaml
 template:
@@ -4262,7 +4245,7 @@ template:
         state: "{{ states | selectattr('state', 'in', ['unavailable', 'unknown', 'none']) | list | count }}"
 ```
 
-In the below example, re-renders are limited to once per second because we iterate over all entities in a single domain (sensor):
+在下面的示例中，由于我们遍历单个域（sensor）中的所有实体，重新渲染被限制为每秒一次：
 
 ```yaml
 template:
@@ -4271,13 +4254,13 @@ template:
         state: "{{ states.sensor | selectattr('state', 'in', ['unavailable', 'unknown', 'none']) | list | count }}"
 ```
 
-If the template accesses every state on the system, a rate limit of one update per minute is applied. If the template accesses all states under a specific domain, a rate limit of one update per second is applied. If the template only accesses specific states, receives update events for specifically referenced entities, or the `homeassistant.update_entity` action is used, no rate limit is applied.
+如果模板访问系统上的每个状态，则会应用每分钟一次更新的速率限制。如果模板访问特定域下的所有状态，则会应用每秒一次更新的速率限制。如果模板仅访问特定状态、接收特定引用实体的更新事件，或使用了 `homeassistant.update_entity` 动作，则不会应用速率限制。
 
-## Automation template trigger
+## 自动化模板触发器
 
-The automation template trigger runs an automation when a template changes from false to true. It is useful when the condition you need cannot be expressed with a state, numeric state, or device trigger.
+自动化模板触发器在模板从 false 变为 true 时运行自动化。当您所需的条件无法用状态、数值状态或设备触发器表达时，它会很有用。
 
-A template is considered true when it renders `true`, `yes`, `on`, `enable`, or a non-zero number. It is considered false when it renders any other value.
+当模板渲染为 `true`、`yes`、`on`、`enable` 或非零数字时，它被视为 true。当它渲染为任何其他值时，则被视为 false。
 
 {% example %}
 trigger: |
@@ -4287,33 +4270,32 @@ trigger: |
     minutes: 5
 {% endexample %}
 
-Home Assistant tracks the entities that are referenced in the template and evaluates the template again when one of those entities changes state. If the template uses the time, for example with `now()`, it's also evaluated at the start of every minute. A template that references neither an entity nor the time isn't evaluated again.
+Home Assistant 会跟踪模板中引用的实体，并在其中任一实体改变状态时重新评估模板。如果模板使用了时间，例如 `now()`，它也会在每分钟开始时进行评估。既不引用实体也不引用时间的模板不会被再次评估。
 
-You can use `for` to require the template to stay true for a set time. Templates in `for` are evaluated when `value_template` becomes true.
+您可以使用 `for` 来要求模板在设定的时间内保持为 true。`for` 中的模板会在 `value_template` 变为 true 时进行评估。
 
 {% note %}
-The `for` option does not survive a Home Assistant restart or the reload of automations. To keep a time target across restarts, store the target time in an `input_datetime` helper and use that helper in your automation.
+`for` 选项在 Home Assistant 重启或自动化重新加载后不会保留。要在重启后保持时间目标，请将目标时间存储在 `input_datetime` 辅助元素中，并在您的自动化中使用该辅助元素。
 {% endnote %}
 
-## Considerations
+## 注意事项
 
-### Startup
+### 启动
 
-If you are using the state of a platform that might not be available during startup, the Template Sensor may get an `unknown` state. To avoid this, use the [`states()`](/template-functions/states/) function in your template. For example, you should replace {% raw %}`{{ states.sensor.moon.state }}`{% endraw %} with this equivalent, which doesn't cause an error while the entity isn't available yet: {% raw %}`{{ states('sensor.moon') }}` {% endraw %}. Until the entity exists, it returns `unknown`.
+如果您使用的平台状态在启动期间可能不可用，模板传感器（Template Sensor）可能会获得 `unknown` 状态。为避免这种情况，请在模板中使用 [`states()`](/template-functions/states/) 函数。例如，您应该将 {% raw %}`{{ states.sensor.moon.state }}`{% endraw %} 替换为以下等效写法，它在实体尚不可用时不会导致错误：{% raw %}`{{ states('sensor.moon') }}` {% endraw %}。在实体存在之前，它会返回 `unknown`。
 
-The same would apply to the [`is_state()`](/template-functions/is_state/) function. You should replace {% raw %}`{{ states.switch.source.state == 'on' }}`{% endraw %} with this equivalent, which returns `true` or `false` instead of an error:
+[`is_state()`](/template-functions/is_state/) 函数也是如此。您应该将 {% raw %}`{{ states.switch.source.state == 'on' }}`{% endraw %} 替换为以下等效写法，它返回 `true` 或 `false` 而不是错误：
 
 ```yaml
 {{ is_state('switch.source', 'on') }}
 ```
 
-## Using blueprints
+## 使用蓝图
+如果您刚刚入门，对模板还不太熟悉，我们建议您从 {% term blueprint %} 模板实体开始。这些是由社区预先制作好的模板实体，您只需进行配置即可。
 
-If you're just starting out and are not really familiar with templates, we recommend that you start with {% term blueprint %} template entities. These are template entities which are ready-made by the community and that you only need to configure.
+每个蓝图都包含创建单个模板实体的“配方”，但您可以基于同一个蓝图创建多个模板实体。
 
-Each blueprint contains the "recipe" for creating a single template entity, but you can create multiple template entities based on the same blueprint.
-
-To create your first template entity based on a blueprint, open up your `configuration.yaml` file and add:
+要基于蓝图创建您的第一个模板实体，请打开 `configuration.yaml` 文件并添加：
 
 ```yaml
 # Example configuration.yaml template entity based on a blueprint located in config/blueprints/template/homeassistant/inverted_binary_sensor.yaml
@@ -4326,31 +4308,31 @@ template:
     unique_id: inverted_foo
 ```
 
-If you look at the blueprint definition, you notice it has one input defined (`reference_entity`), which expects a `binary_sensor` entity ID. When you create a template entity based on that blueprint, you have to tell it which of your `binary_sensor` entities it should use to fill that spot.
+如果您查看蓝图定义，会注意到它定义了一个输入（`reference_entity`），该输入需要一个 `binary_sensor` 实体 ID。当您基于该蓝图创建模板实体时，必须告诉它应使用您的哪个 `binary_sensor` 实体来填充该位置。
 
-### Importing blueprints
+### 导入蓝图
 
-Home Assistant can import blueprints from the Home Assistant forums, GitHub, and GitHub gists.
+Home Assistant 可以从 Home Assistant 论坛、GitHub 和 GitHub gist 导入蓝图。
 
-1. To import a blueprint, first [find a blueprint you want to import][blueprint-forums].
-   - If you just want to practice importing, you can use this URL:
+1. 要导入蓝图，首先[找到一个您想导入的蓝图][blueprint-forums]。
+   - 如果您只是想练习导入，可以使用这个 URL：
 
       ```text
       https://github.com/home-assistant/core/blob/dev/homeassistant/components/template/blueprints/inverted_binary_sensor.yaml
       ```
 
-2. Download the file and place it under `config/blueprints/template/<source or author>/<blueprint name>.yaml`
-3. Use a config similar to the one above to create a new template entity based on the blueprint you just imported.
-4. Make sure to fill in all required inputs.
+2. 下载该文件并将其放置在 `config/blueprints/template/<source or author>/<blueprint name>.yaml` 下
+3. 使用与上面类似的配置，基于您刚导入的蓝图创建一个新的模板实体。
+4. 确保填写所有必填的输入项。
 
-The blueprint can now be used for creating template entities.
+现在该蓝图就可以用于创建模板实体了。
 
 [blueprint-forums]: /get-blueprints
 
 {% include integrations/actions.md %}
 
-## Event `event_template_reloaded`
+## 事件 `event_template_reloaded`
 
-Event `event_template_reloaded` is fired when Template entities have been reloaded and entities thus might have changed.
+当模板实体被重新加载、实体因此可能发生变化时，会触发事件 `event_template_reloaded`。
 
-This event has no additional data.
+此事件没有额外的数据。

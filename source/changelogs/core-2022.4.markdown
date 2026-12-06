@@ -2,886 +2,885 @@
 title: Full Changelog for Home Assistant Core 2022.4
 description: Detailed changelog for the Home Assistant Core 2022.4 release
 ---
+以下是 Home Assistant Core 2022.4 版本中包含的所有变更。
 
-These are all the changes included in the Home Assistant Core 2202.4 release.
+如需更易读的摘要，请参阅：
+[本版本的发布说明博客](/blog/2022/04/06/release-20224/)。
 
-For a summary in a more readable format:
-[Release notes blog for this release](/blog/2022/04/06/release-20224/).
+## 完整变更日志
 
-## Full Changelog
-
-- Bump version to 2022.4.0dev0 ([@frenck] - [#67132])
-- Remove deprecated YAML configuration from PVOutput ([@frenck] - [#67162]) ([pvoutput docs]) (breaking-change)
-- Remove deprecated YAML configuration from Whois ([@frenck] - [#67163]) ([whois docs]) (breaking-change)
-- Remove deprecated APNS integration ([@frenck] - [#67158]) ([notify docs]) ([apns docs]) (breaking-change)
-- Remove deprecated YAML configuration from CPU Speed ([@frenck] - [#67166]) ([cpuspeed docs]) (breaking-change)
-- Remove deprecated yaml config from bmw_connected_drive ([@rikroe] - [#66965]) ([bmw_connected_drive docs]) (breaking-change)
-- Allow "slave" parameter in modbus service calls ([@janiversen] - [#66874]) ([modbus docs])
-- Remove deprecated Time of Flight integration ([@frenck] - [#67167]) ([tof docs]) (breaking-change)
-- Presets for single ZONNSMART TRV ([@rforro] - [#67157]) ([zha docs])
-- Use SSDP dataclass in webostv tests ([@thecode] - [#67181]) ([webostv docs])
-- Make Google sync_seralize a callback ([@balloob] - [#67155]) ([google_assistant docs])
-- Remove deprecated BeagleBone Black GPIO integration ([@frenck] - [#67160]) ([bbb_gpio docs]) (breaking-change)
-- Remove deprecated BH1750 integration ([@frenck] - [#67161]) ([bh1750 docs]) (breaking-change)
-- Fix return type for entity update methods ([@cdce8p] - [#67184]) ([dunehd docs]) ([fireservicerota docs])
-- Remove deprecated Blinkt! integration ([@frenck] - [#67165]) ([blinkt docs]) (breaking-change)
-- Remove deprecated Orange Pi GPIO integration ([@frenck] - [#67177]) ([orangepi_gpio docs]) (breaking-change)
-- Remove deprecated MH-Z19 CO2 Sensor integration ([@frenck] - [#67186]) ([mhz19 docs]) (breaking-change)
-- Remove deprecated Bosch BME280 Environmental Sensor integration ([@frenck] - [#67185]) ([bme280 docs]) (breaking-change)
-- Set zwave_js siren to unknown state if value is None ([@MartinHjelmare] - [#67172]) ([zwave_js docs]) (breaking-change)
-- Add support for rfxtrx sirens and chimes ([@elupus] - [#66416]) ([rfxtrx docs]) (noteworthy)
-- Add tests for LCN cover platform ([@alengwenus] - [#64832]) ([lcn docs])
-- Clean up mysensors hass.data gateway access ([@MartinHjelmare] - [#67233]) ([mysensors docs])
-- Remove deprecated Sensirion SHT31 integration ([@frenck] - [#67176]) ([sht31 docs]) (breaking-change)
-- Remove deprecated reverse_order and data_count from Modbus ([@janiversen] - [#67236]) ([modbus docs]) (breaking-change)
-- Remove deprecated Media Player Classic Home Cinema (MPC-HC) integration ([@frenck] - [#67189]) ([mpchc docs]) (breaking-change)
-- Remove deprecated Piglow integration ([@frenck] - [#67227]) ([piglow docs]) (breaking-change)
-- Secure ATTR_ and CONF_ use identical texts in Modbus ([@janiversen] - [#66901]) ([modbus docs])
-- Fix modbus test_delay ([@janiversen] - [#66993]) ([modbus docs])
-- Remove deprecated pigpio Daemon PWM LED integration ([@frenck] - [#67187]) ([rpi_gpio_pwm docs]) (breaking-change)
-- Remove deprecated pi4ioe5v9xxxx IO Expander integration ([@frenck] - [#67188]) ([pi4ioe5v9xxxx docs]) (breaking-change)
-- Adjust SamsungTV abstraction layer ([@epenet] - [#67216]) ([samsungtv docs])
-- Correct tests to use data_type in Modbus ([@janiversen] - [#67246]) ([modbus docs])
-- Add mode setting to RFXtrx device configuration ([@Jamstah] - [#67173]) ([rfxtrx docs])
-- Bump aiogithubapi from 22.2.3 to 22.2.4 ([@ludeeus] - [#67269]) ([github docs]) (dependency)
-- Change GitHub coordinator name ([@ludeeus] - [#67285]) ([github docs])
-- Repository event subscription ([@ludeeus] - [#67284]) ([github docs]) (noteworthy)
-- Validate SleepIQ connection/credentials for the import step ([@mfugate1] - [#67292]) ([sleepiq docs])
-- Add myself as code owner for google calendar integration ([@allenporter] - [#67299]) ([google docs])
-- Bump googel-api-python-client to 2.3.8 (last updated 2017) ([@allenporter] - [#67298]) ([google docs]) (dependency)
-- Cleanup google calendar use of hass.data ([@allenporter] - [#67305]) ([google docs])
-- Reduce google calendar test flake ([@allenporter] - [#67310]) ([google docs])
-- Remove deprecated Raspberry Pi RF integration ([@frenck] - [#67283]) ([rpi_rf docs]) (breaking-change)
-- Remove generic data types INT, UINT, FLOAT in modbus ([@janiversen] - [#67268]) ([modbus docs]) (breaking-change)
-- Remove deprecated Sense HAT integration ([@frenck] - [#67272]) ([sensehat docs]) (breaking-change)
-- Remove deprecated DHT Sensor integration ([@frenck] - [#67276]) ([dht docs]) (breaking-change)
-- Remove deprecated Enviro pHAT integration ([@frenck] - [#67277]) ([envirophat docs]) (breaking-change)
-- Add type code that is being ignored ([@balloob] - [#67311]) ([websocket_api docs])
-- Fix netgear typing ([@MartinHjelmare] - [#67287]) ([netgear docs])
-- Eliminate extra include ([@elupus] - [#67316])
-- Simplify google calendar authentication setup ([@allenporter] - [#67314]) ([google docs])
-- Simplify google calendar event filters ([@allenporter] - [#67312]) ([google docs])
-- Simplify google calendar API interactions ([@allenporter] - [#67319]) ([google docs])
-- Clean up RFXtrx tests ([@Jamstah] - [#67278]) ([rfxtrx docs])
-- Remove deprecated HTU21D(F) Sensor integration ([@frenck] - [#67279]) ([htu21d docs]) (breaking-change)
-- Remove deprecated MCP23017 I/O Expander integration ([@frenck] - [#67281]) ([mcp23017 docs]) (breaking-change)
-- Bump async-upnp-client to 0.25.0 ([@StevenLooman] - [#66414]) ([upnp docs]) ([yeelight docs]) ([dlna_dmr docs]) ([ssdp docs]) ([network docs]) (dependency)
-- Cleanup google calendar shared test fixtures ([@allenporter] - [#67343]) ([google docs])
-- Remove deprecated Bosch BMP280 Environmental Sensor integration ([@frenck] - [#67280]) ([bmp280 docs]) (breaking-change)
-- Migrate entry unique id for Sensibo ([@gjohansson-ST] - [#67119]) ([sensibo docs])
-- Cleanup google calendar by removing some device abstractions ([@allenporter] - [#67356]) ([google docs])
-- Bump samsungtvws to 2.0.0 ([@epenet] - [#67351]) ([samsungtv docs]) (dependency)
-- Add reauth to SleepIQ ([@kbickar] - [#67321]) ([sleepiq docs])
-- Fix recurring events in google calendar ([@allenporter] - [#67355]) ([google docs])
-- Add codeowner to internal integrations that are without ([@janiversen] - [#67286])
-- Bump pychromecast to 10.3.0 ([@emontnemery] - [#67370]) ([cast docs])
-- Remove deprecated Bosch BME680 Environmental Sensor integration ([@frenck] - [#67273]) ([bme680 docs]) (breaking-change)
-- Remove custom WS command for removing MQTT devices ([@emontnemery] - [#67381]) ([mqtt docs])
-- Remove custom WS command for removing Tasmota devices ([@emontnemery] - [#67382]) ([tasmota docs])
-- Update modbus climate ([@k3mpaxl] - [#62483]) ([modbus docs])
-- Fix google calendar comment typo ([@allenporter] - [#67389]) ([google docs])
-- Code quality improvements for Worldclock ([@frenck] - [#67392]) ([worldclock docs])
-- Add tests for Modbus slave binary sensors, up coverage to 100% ([@janiversen] - [#67373]) ([modbus docs])
-- Allow multi read of Modbus sensor ([@janiversen] - [#67378]) ([modbus docs])
-- Improve cast test for removing device ([@emontnemery] - [#67385]) ([cast docs])
-- Add diagnostics for screenlogic ([@dieselrabbit] - [#67368]) ([screenlogic docs])
-- Add sensor to expose Powerwall backup reserve percentage ([@mdz] - [#66393]) ([powerwall docs])
-- Use async rest api in SamsungTV ([@epenet] - [#67369]) ([samsungtv docs])
-- Update shodan to 1.27.0 ([@frenck] - [#67393]) ([shodan docs]) (dependency)
-- Update sentry-sdk to 1.5.6 ([@frenck] - [#67394]) ([sentry docs]) (dependency)
-- Remove deprecated Raspihats integration ([@frenck] - [#67380]) ([raspihats docs]) (breaking-change)
-- Add Backup integration ([@ludeeus] - [#66395]) ([backup docs]) (new-integration) (noteworthy)
-- Strict typing for dhcp ([@bdraco] - [#67361]) ([dhcp docs])
-- Add diagnostics support to bond ([@bdraco] - [#67412]) ([bond docs])
-- Add Signal Strength sensor to WiZ ([@bdraco] - [#67411]) ([wiz docs]) (new-platform)
-- Set precision to tenths in Sensibo ([@gjohansson-ST] - [#67297]) ([sensibo docs])
-- Bump actions/setup-python from 2.3.2 to 3 (@dependabot - [#67415]) (dependency)
-- Update ephem to 4.1.2 ([@frenck] - [#67404]) ([season docs]) (dependency)
-- Update coverage to 6.3.2 ([@frenck] - [#67395]) (dependency)
-- Update google-cloud-texttospeech to 2.10.0 ([@frenck] - [#66746]) ([google_cloud docs]) (dependency)
-- Enable strict typing for backup integration ([@ludeeus] - [#67427]) ([backup docs])
-- Bump hatasmota to 0.4.0 ([@emontnemery] - [#67421]) ([tasmota docs]) (dependency)
-- Add additional switch for dmaker.airfresh.a1/t2017 to xiaomi_miio ([@Kirmas] - [#67033]) ([xiaomi_miio docs])
-- Add "Auxiliary Heat Status" binary_sensor for dmaker.airfresh.a1/t2017 to xiaomi_miio ([@Kirmas] - [#67040]) ([xiaomi_miio docs])
-- Remove class attributes for backup manager ([@ludeeus] - [#67431]) ([backup docs])
-- Cleanup search for mac in samsungtv ([@epenet] - [#67374]) ([samsungtv docs])
-- Cleanup samsungtv bridge ([@epenet] - [#67424]) ([samsungtv docs])
-- Bump httpx and httpcore ([@uvjustin] - [#67438]) (dependency)
-- Fix returned value from backup/info WS command ([@ludeeus] - [#67439]) ([backup docs])
-- Pip setup-python to 3.0.0 ([@cdce8p] - [#67448])
-- Prefer internal docker URL for VLC telnet when possible ([@mdegat01] - [#67090]) ([media_player docs]) ([vlc_telnet docs])
-- Rework mysensors test fixtures ([@MartinHjelmare] - [#67331]) ([mysensors docs])
-- Bump actions/checkout from 2.4.0 to 3.0.0 ([@cdce8p] - [#67456]) (dependency)
-- Update Pyoctoprint to 1.8 ([@rfleming71] - [#67459]) ([octoprint docs]) (dependency)
-- Add buttons for dmaker.airfresh.a1/t2017 to xiaomi_miio ([@Kirmas] - [#67065]) ([xiaomi_miio docs])
-- Mqtt fix issue with displaying non UTF-8 payload ([@jbouwh] - [#67471]) ([mqtt docs])
-- Handle exception in modbus slave sensor ([@janiversen] - [#67472]) ([modbus docs])
-- Bump samsungtvws to v2.1.0 ([@epenet] - [#67483]) ([samsungtv docs]) (dependency)
-- Implement async websocket in samsungtv ([@epenet] - [#67127]) ([samsungtv docs])
-- Adjust error handling scope in samsungtv ([@epenet] - [#66692]) ([samsungtv docs])
-- Bump pysensibo to v1.0.8 ([@gjohansson-ST] - [#67506]) ([sensibo docs]) (dependency)
-- Implement reauth for Sensibo ([@gjohansson-ST] - [#67446]) ([sensibo docs])
-- Fix nightly manifest ([@frenck] - [#67489])
-- Enable strict typing for usb ([@bdraco] - [#67466]) ([usb docs])
-- Allow reload of modbus ([@janiversen] - [#67390]) ([modbus docs])
-- Bump home-assistant/builder from 2022.01.0 to 2022.03.1 (@dependabot - [#67525]) (dependency)
-- Allow area, device, and entity selectors to optionally support multiple selections like target selector ([@r-t-s] - [#63138])
-- Update nest media source to make device play most recent event ([@allenporter] - [#67557]) ([nest docs])
-- Add update integration ([@ludeeus] - [#66552]) ([update docs]) (new-integration)
-- Fix Samsung TV state when the device is turned off ([@epenet] - [#67541]) ([samsungtv docs])
-- Cleanup mac fixtures in samsungtv tests ([@epenet] - [#67529]) ([samsungtv docs])
-- Add config flow for selecting precision of DS18B20 devices ([@droberg] - [#64315]) ([onewire docs])
-- Add light entity to SleepIQ ([@kbickar] - [#67363]) ([sleepiq docs]) (new-platform)
-- Add pressure sensor for SleepIQ ([@kbickar] - [#67574]) ([sleepiq docs])
-- Use cached_property instead of stacked property + cache ([@cdce8p] - [#67515]) ([dlna_dms docs])
-- Add config flow to Moon ([@frenck] - [#67444]) ([moon docs]) (noteworthy) (config-flow)
-- Bump httplib2 to 0.20.4 ([@allenporter] - [#67552]) ([google docs]) ([remember_the_milk docs])
-- Restore state of template binary sensor with on or off delay ([@emontnemery] - [#67546]) ([template docs]) (breaking-change) (noteworthy)
-- Fix flaky google calendar test ([@allenporter] - [#67600]) ([google docs])
-- Improve google calendar test quality and share setup ([@allenporter] - [#67441]) ([google docs])
-- Log stack trace if exception without message ([@balloob] - [#67587]) ([websocket_api docs])
-- Rename async_resolve_entity_ids to async_validate_entity_ids ([@emontnemery] - [#67603]) ([zone docs]) ([homeassistant docs])
-- MQTT Improve warning override deprecated settings ([@jbouwh] - [#67609]) ([mqtt docs])
-- Bump actions/upload-artifact from 2.3.1 to 3.0.0 (@dependabot - [#67598]) (dependency)
-- Add media source support to panasonic_viera ([@balloob] - [#67568]) ([panasonic_viera docs]) (noteworthy)
-- Add mysensors notify tests ([@MartinHjelmare] - [#67634]) ([mysensors docs])
-- Add media source support to bluesound ([@balloob] - [#67563]) ([bluesound docs]) (noteworthy)
-- Allow squeezebox to play media sources ([@balloob] - [#67561]) ([squeezebox docs]) (noteworthy)
-- Add media source support to mpd ([@balloob] - [#67565]) ([mpd docs]) (noteworthy)
-- Add media browser support to forked_daapd ([@balloob] - [#67564]) ([forked_daapd docs]) (noteworthy)
-- End JSON files updated by scaffold script with a newline ([@emontnemery] - [#67639])
-- Add media source support to HeOS ([@balloob] - [#67562]) ([heos docs]) (noteworthy)
-- Adjust data entry flow to have an option data_schema ([@frenck] - [#67637])
-- Add config flow for switch.light ([@emontnemery] - [#67447]) ([switch docs])
-- Add missing Ambient PWS sensors ([@bachya] - [#67322]) ([ambient_station docs])
-- Add message for unsupported models in samsungtv ([@epenet] - [#67549]) ([samsungtv docs])
-- Bump sleepiq library version ([@kbickar] - [#67659]) ([sleepiq docs]) (dependency)
-- Refactor run app in SamsungTV ([@epenet] - [#67616]) ([samsungtv docs])
-- Refactor android_ip_webcam ([@MartinHjelmare] - [#67664]) ([android_ip_webcam docs]) (new-platform)
-- Improve zwave_js custom triggers and services ([@raman325] - [#67461]) ([zwave_js docs])
-- Add Hyperion device configuration URL ([@jeeftor] - [#67495]) ([hyperion docs])
-- Upgrade bandit to 1.7.4 ([@scop] - [#67669]) (dependency)
-- Add base entity for Sensibo ([@gjohansson-ST] - [#67696]) ([sensibo docs])
-- Return None for fields not reported in Sensibo ([@gjohansson-ST] - [#67693]) ([sensibo docs])
-- Add firmness number entity to SleepIQ ([@mfugate1] - [#65841]) ([sleepiq docs]) (breaking-change)
-- Implement measurement sensor for Sensibo ([@gjohansson-ST] - [#66949]) ([sensibo docs]) (breaking-change)
-- Quicker update on hvac mode change in Sensibo ([@gjohansson-ST] - [#67692]) ([sensibo docs])
-- Code cleanup yale_smart_alarm ([@gjohansson-ST] - [#67701]) ([yale_smart_alarm docs])
-- Remove rfxtrx signal repetition ([@elupus] - [#67675]) ([rfxtrx docs]) (breaking-change)
-- Bump google-cloud-pubsub to 2.10.0 ([@allenporter] - [#67724]) ([google_pubsub docs]) (dependency)
-- Bump google-nest-sdm to 1.8.0 ([@allenporter] - [#67723]) ([nest docs]) (dependency)
-- Add problem sensor to yale_smart_alarm ([@gjohansson-ST] - [#67699]) ([yale_smart_alarm docs])
-- Bump greeclimate to 1.1.0 ([@cmroche] - [#67763]) ([gree docs]) (dependency)
-- Fix scaffold ([@balloob] - [#67769])
-- Simplify google calendar new calendar tracking ([@allenporter] - [#67772]) ([google docs])
-- Bump async-upnp-client to 0.26.0 ([@epenet] - [#67760]) ([upnp docs]) ([yeelight docs]) ([dlna_dmr docs]) ([ssdp docs]) ([dlna_dms docs]) (dependency)
-- Update whoami URL ([@ludeeus] - [#67793])
-- Bump samsungtvws to 2.2.0 ([@epenet] - [#67771]) ([samsungtv docs]) (dependency)
-- Add strict typing to adguard ([@tkdrob] - [#67775]) ([adguard docs])
-- Add config flow for cover, fan, light and media_player groups ([@emontnemery] - [#67660]) ([group docs]) (noteworthy) (config-flow)
-- Fix Jellyfin erroring on media items without a source ([@j-stienstra] - [#67697]) ([jellyfin docs])
-- Add config flow to Season ([@frenck] - [#67413]) ([season docs]) (noteworthy) (config-flow)
-- Update PyTurboJPEG to 1.6.6 ([@frenck] - [#67800]) ([camera docs]) ([stream docs]) (dependency)
-- Modify diagnostics for Sensibo ([@gjohansson-ST] - [#67764]) ([sensibo docs])
-- Bump samsungtvws to 2.3.0 ([@epenet] - [#67821]) ([samsungtv docs]) (dependency)
-- Adjust websocket bridge logging in SamsungTV ([@epenet] - [#67809]) ([samsungtv docs])
-- Add Kaleidescape integration ([@SteveEasley] - [#67711]) ([kaleidescape docs]) (new-integration)
-- Revert "Add update integration (#66552)" ([@ludeeus] - [#67641]) ([default_config docs]) ([update docs])
-- Remove unused import code from powerview ([@bdraco] - [#67834]) ([hunterdouglas_powerview docs])
-- Add media source support to Yamaha MusicCast ([@balloob] - [#67572]) ([yamaha_musiccast docs]) (noteworthy)
-- Modify diagnostics for yale_smart_alarm ([@gjohansson-ST] - [#67761]) ([yale_smart_alarm docs])
-- Fix todoist parsing due dates for calendar events ([@boralyl] - [#65403])
-- Move key sequences to bridge in SamsungTV ([@epenet] - [#67762]) ([samsungtv docs])
-- Enable basic type checking in upnp ([@epenet] - [#66253]) ([upnp docs])
-- Fix SSDP unique id in SamsungTV config flow ([@epenet] - [#67811]) ([samsungtv docs])
-- Adjust get_mac routine in SamsungTV ([@epenet] - [#67804]) ([samsungtv docs])
-- Adjust power_off for TheFrame in SamsungTV ([@epenet] - [#67841]) ([samsungtv docs])
-- Adjust config entry matching in SamsungTV ([@epenet] - [#67842]) ([samsungtv docs])
-- Add homekit pm type sensor ([@lesterlo] - [#46060]) ([homekit docs]) (noteworthy)
-- Simplify SSDP discovery in SamsungTV ([@epenet] - [#67843]) ([samsungtv docs])
-- Batch send commands in SamsungTV ([@epenet] - [#67847]) ([samsungtv docs])
-- Fix profiler dumping object when repr fails ([@bdraco] - [#67674]) ([profiler docs])
-- Add switch platform to bosch_shc integration ([@tschamm] - [#62315]) ([bosch_shc docs]) (new-platform)
-- Add Shelly gen2 cover support ([@thecode] - [#67705]) ([shelly docs]) (noteworthy)
-- Fix reauth trigger in SamsungTV ([@epenet] - [#67850]) ([samsungtv docs])
-- Remove bosch_shc switch surplus toggle method ([@tschamm] - [#67851]) ([bosch_shc docs])
-- Add MQTT notify platform ([@jbouwh] - [#64728]) ([mqtt docs]) (new-platform)
-- Bump PyAV to v9.0.0 ([@uvjustin] - [#67848]) ([stream docs]) (dependency)
-- Make google calendar loading API centric, not loading from yaml ([@allenporter] - [#67722]) ([google docs])
-- Allow discovery to update invalid unique_id in SamsungTV ([@epenet] - [#67859]) ([samsungtv docs])
-- Add Airzone HVAC Zoning Systems ([@Noltari] - [#67666]) ([airzone docs]) (new-integration)
-- Add button entities to Mazda integration ([@bdr99] - [#67597]) ([mazda docs]) (breaking-change)
-- Add Siren to Z-Wave.Me integration ([@PoltoS] - [#67200]) ([zwave_me docs])
-- Complete fan speed transition from #59781 ([@bdraco] - [#67743]) ([fan docs]) (breaking-change)
-- Timer code cleanup ([@raman325] - [#67604]) ([timer docs])
-- Refactor helper_config_entry_flow ([@emontnemery] - [#67895]) ([switch docs]) ([group docs])
-- Removing myself from Samsung TV codeowners ([@escoand] - [#67903]) ([samsungtv docs])
-- Mock Radio Browser entry setup in onboarding tests ([@frenck] - [#67905]) ([onboarding docs])
-- Remove unused constant from group ([@emontnemery] - [#67910]) ([group docs])
-- Use import instead of hass in Shelly tests ([@thecode] - [#67909]) ([shelly docs])
-- Bump volvooncall to 0.10.0 ([@cdce8p] - [#67918]) ([volvooncall docs]) (dependency)
-- Address late Airzone PR comments and fix Fahrenheit temperatures ([@Noltari] - [#67904]) ([airzone docs])
-- Compatibility for "device_state_attributes" which was deprecated in 2021.4 has been removed ([@bdraco] - [#67837]) (breaking-change)
-- Correct type for convert_time_to_isodate ([@eifinger] - [#67846]) ([here_travel_time docs])
-- Add config flow for binary_sensor group ([@emontnemery] - [#67802]) ([group docs]) (noteworthy)
-- Add switch_as_x integration ([@emontnemery] - [#67878]) ([switch docs]) ([switch_as_x docs]) (new-integration) (noteworthy)
-- Use generic SamsungTVBridge for SamsungTV type hints ([@epenet] - [#67942]) ([samsungtv docs])
-- Removed unused const ([@SteveEasley] - [#67932]) ([kaleidescape docs])
-- Add sensor platform to Kaleidescape ([@SteveEasley] - [#67884]) ([kaleidescape docs]) (new-platform)
-- Align selectors with frontend updates ([@emontnemery] - [#67906])
-- Add helper to set name of helper config entries ([@emontnemery] - [#67950]) ([switch_as_x docs])
-- Address review comments on switch_as_x tests ([@emontnemery] - [#67951]) ([switch_as_x docs])
-- Prevent recursive script calls from deadlocking ([@emontnemery] - [#67861]) ([script docs])
-- Bumped to boschshcpy==0.2.30 ([@tschamm] - [#67965]) ([bosch_shc docs])
-- Listen to entity registry events for wrapped switch in switch_as_x ([@emontnemery] - [#67962])
-- Add switch_as_x entity to wrapped switch's device ([@emontnemery] - [#67961]) ([switch_as_x docs])
-- Log device IP sending local msg ([@balloob] - [#67987]) ([google_assistant docs])
-- Add DeviceClass TV to LG Netcast ([@Drafteed] - [#67999]) ([lg_netcast docs])
-- Coverage 100% of Modbus climate ([@janiversen] - [#67396]) ([modbus docs])
-- Remove pragma from discover check. ([@janiversen] - [#68002]) ([modbus docs])
-- Bump mypy to 0.940 ([@cdce8p] - [#68007]) ([flux_led docs]) ([co2signal docs]) ([energy docs]) ([unifiprotect docs]) (dependency)
-- Rework available Sonos sources ([@jjlawren] - [#67931]) ([sonos docs]) (breaking-change)
-- Add select entity to Sensibo ([@gjohansson-ST] - [#67741]) ([sensibo docs])
-- Add binary sensors to Mazda integration ([@bdr99] - [#64604]) ([mazda docs]) (new-platform) (dependency)
-- Motion blinds support direct wifi blinds ([@starkillerOG] - [#67372]) ([motion_blinds docs]) (dependency)
-- Add basic rfxtrx diagnostics ([@elupus] - [#67671]) ([rfxtrx docs])
-- Clean up Efergy ([@tkdrob] - [#67755]) ([efergy docs])
-- Fix typing on Context.user_id ([@bdraco] - [#68019]) ([google_assistant docs])
-- Split out sync functions in backup manager ([@ludeeus] - [#67428]) ([backup docs])
-- Print client error in rest_command ([@hmmbob] - [#67900]) ([rest_command docs])
-- Add typing to deconz_device ([@Kane610] - [#67501]) ([deconz docs])
-- Websocket api to subscribe to entities (payloads reduced by ~80%+ vs state_changed events) ([@bdraco] - [#67891]) ([websocket_api docs])
-- Adjust ms.remote.control error logging in SamsungTV ([@epenet] - [#67988]) ([samsungtv docs])
-- Add config flow to Uptime ([@frenck] - [#67408]) ([uptime docs]) (noteworthy) (config-flow)
-- Add Home Connect pre-rinse capability for a dishwasher ([@slovenec88] - [#63536]) ([home_connect docs])
-- Remove deprecated PiFace Digital I/O (PFIO) integration ([@frenck] - [#67282]) ([rpi_pfio docs]) (breaking-change)
-- Remove deprecated PCAL9535A I/O Expander integration ([@frenck] - [#67274]) ([pcal9535a docs]) (breaking-change)
-- Small code quality improvements for subscribe_entities ([@bdraco] - [#68026]) ([websocket_api docs])
-- Fix modbus reload service ([@janiversen] - [#68040]) ([modbus docs])
-- Cleanup - move Shelly logger to const ([@thecode] - [#68046]) ([shelly docs])
-- Bump python-juicenet to 1.1.0 ([@jesserockz] - [#67992]) ([juicenet docs]) (dependency)
-- Remove legacy compatiblity for camera platforms that do not support width/height ([@bdraco] - [#68039]) ([camera docs]) (breaking-change)
-- Add number entities to control SleepIQ actuator positions ([@mfugate1] - [#67770]) ([sleepiq docs])
-- Add sensors to Sensibo for motion sensor ([@gjohansson-ST] - [#67748]) ([sensibo docs]) (new-platform)
-- Remove unneeded permissions check from subscribe entities ([@bdraco] - [#68044]) ([websocket_api docs])
-- Fix switch light adding itself to devices ([@balloob] - [#68060]) ([switch_as_x docs])
-- Migrate SleepIQ unique IDs that are using sleeper name instead of sleeper ID ([@mfugate1] - [#68062]) ([sleepiq docs])
-- Bump frontend to 20220312.0 ([@balloob] - [#68061]) ([frontend docs]) (dependency)
-- Add remote platform to Kaleidescape integration ([@SteveEasley] - [#67959]) ([kaleidescape docs]) (new-platform)
-- Add switch platform to the Mazda integration ([@bdr99] - [#68025]) ([mazda docs]) (breaking-change) (new-platform)
-- Update google-cloud-pubsub to 2.11.0 ([@allenporter] - [#68074]) ([google_pubsub docs]) (dependency)
-- Add base entity to Switch as X ([@frenck] - [#68057]) ([switch_as_x docs])
-- Update sqlalchemy to 1.4.32 ([@frenck] - [#68075]) ([recorder docs]) ([webostv docs]) ([sql docs]) (dependency)
-- Update sentry-sdk to 1.5.7 ([@frenck] - [#68077]) ([sentry docs]) (dependency)
-- Update google-cloud-texttospeech to 2.11.0 ([@frenck] - [#68076]) ([google_cloud docs]) (dependency)
-- Update wled to 0.13.1 ([@frenck] - [#68084]) ([wled docs]) (dependency)
-- Clean up SleepIQ migration ([@mfugate1] - [#68092]) ([sleepiq docs])
-- Small improvements for Switch as X ([@frenck] - [#68079]) ([switch_as_x docs])
-- Update freezegun to 1.2.0 ([@frenck] - [#68090]) (dependency)
-- Update plugwise module to 0.16.8 ([@CoMPaTech] - [#68082]) ([plugwise docs]) (dependency)
-- Update slixmpp to 1.8.0.1 ([@Junker] - [#68080]) ([xmpp docs]) (dependency)
-- Remove unused types for emoji ([@frenck] - [#68091])
-- Add Pure devices to Sensibo ([@gjohansson-ST] - [#67695]) ([sensibo docs])
-- Remove unused columns from states/events tables ([@bdraco] - [#68078]) ([recorder docs])
-- Add binary_sensor platform for Sensibo ([@gjohansson-ST] - [#68088]) ([sensibo docs]) (new-platform)
-- Add intellifire UDP discovery at configuration start ([@jeeftor] - [#67002]) ([intellifire docs])
-- Add fixture for enabling disabled entities in WLED tests ([@frenck] - [#68087]) ([wled docs])
-- Update pytest to 7.1.0 ([@frenck] - [#68108]) (dependency)
-- Update pyupgrade to v2.31.1 ([@frenck] - [#68110]) (dependency)
-- Clean up Whois tests use entity_registry_enabled_by_default fixture ([@frenck] - [#68113]) ([whois docs])
-- Only create WLED current sensors when available ([@frenck] - [#68116]) ([wled docs])
-- Add cover platform to Switch as X ([@frenck] - [#68107]) ([switch_as_x docs]) (new-platform)
-- Add siren platform to Switch as X ([@frenck] - [#68118]) ([switch_as_x docs]) (new-platform)
-- Add Fan platform to Switch as X ([@frenck] - [#68122]) ([switch_as_x docs]) (new-platform)
-- Remove deprecated OpenZWave integration ([@frenck] - [#68054]) ([ozw docs]) (breaking-change)
-- Add typing of deCONZ device_trigger ([@Kane610] - [#67496]) ([deconz docs])
-- Set isolated_build = True for tox ([@mfugate1] - [#67238])
-- Add typing of deconz_event ([@Kane610] - [#67497]) ([deconz docs])
-- Add Lock platform to Switch as X ([@frenck] - [#68123]) ([switch_as_x docs]) (new-platform)
-- Downgrade SSDP failed to setup listener warning to debug ([@thecode] - [#68129]) ([ssdp docs])
-- Complete typing of some platforms of deCONZ integration ([@Kane610] - [#67494]) ([deconz docs])
-- Bump Rova to 0.3.0 ([@GidoHakvoort] - [#67688]) ([rova docs]) (dependency)
-- Fix Magic Home devices with multiple network interfaces ([@bdraco] - [#68029]) ([flux_led docs])
-- Hide switch_as_x tracked entity ([@emontnemery] - [#67949]) ([switch_as_x docs]) (noteworthy)
-- Add media source support to openhome ([@balloob] - [#67566]) ([openhome docs]) (noteworthy)
-- Update pytest-xdist to 2.5.0 ([@frenck] - [#68135]) (dependency)
-- Restore state of trigger based template binary sensor ([@emontnemery] - [#67538]) ([template docs]) (breaking-change) (noteworthy)
-- Add media source support to unifiprotect ([@balloob] - [#67570]) ([unifiprotect docs]) (noteworthy)
-- Ensure WiZ is reloaded on title change ([@bdraco] - [#68147]) ([wiz docs])
-- Ensure flux_led is reloaded when the title changes ([@bdraco] - [#68146]) ([flux_led docs])
-- Minor tweak of config entity_registry test ([@emontnemery] - [#68141]) ([config docs])
-- Bump volkszahler to 0.3.2 ([@bbr111] - [#67958]) ([volkszaehler docs]) (dependency)
-- Update google calendar integration with a config flow ([@allenporter] - [#68010]) ([google docs]) (config-flow)
-- Handle ConnectionClosed in SamsungTV try_connect ([@epenet] - [#68125]) ([samsungtv docs])
-- Remove unused TypeVars ([@cdce8p] - [#68155]) ([dlna_dmr docs]) ([vlc_telnet docs])
-- Clean up code for onewire config flow ([@droberg] - [#67970]) ([onewire docs])
-- Prevent adding plugwise products used as secondary controllers ([@CoMPaTech] - [#68098]) ([plugwise docs])
-- Improve sonos error decorator typing ([@cdce8p] - [#67199]) ([sonos docs])
-- Don't import TypeVars from core modules ([@cdce8p] - [#68154]) ([zha docs])
-- Fix deconz typing ([@Kane610] - [#68143]) ([deconz docs])
-- Update flake8-comprehensions to 3.8.0 ([@frenck] - [#68164]) (dependency)
-- Update twentemilieu to 0.6.0 ([@frenck] - [#68171]) ([twentemilieu docs]) (dependency)
-- Prevent spawning script runs when shutting down ([@emontnemery] - [#68170])
-- Fix met TypeVar usage ([@cdce8p] - [#68152]) ([met docs])
-- Fix deadlock when stopping queued script ([@emontnemery] - [#68175])
-- Exclude hidden entities from targets ([@emontnemery] - [#68149]) (noteworthy)
-- Disable recorder nightly jobs in tests ([@emontnemery] - [#68188]) ([recorder docs])
-- Bump gTTS to 2.2.4 ([@leranp] - [#68180]) ([google_translate docs])
-- Clean up twitch ([@tkdrob] - [#67595]) ([twitch docs])
-- Small tweaks of switch_as_x tests ([@emontnemery] - [#68195]) ([switch_as_x docs])
-- Small tweaks of group tests ([@emontnemery] - [#68196]) ([group docs])
-- Don't prevent automations from triggering themselves ([@emontnemery] - [#68178]) ([automation docs]) ([script docs])
-- Replace hass helper calls in deCONZ device trigger tests ([@Kane610] - [#68197]) ([deconz docs])
-- Update SMA config entry when unique ID already configured ([@frenck] - [#68179]) ([sma docs])
-- Add diagnostics to august ([@bdraco] - [#68157]) ([august docs])
-- Add backup platform support ([@ludeeus] - [#68182]) ([backup docs])
-- IntelliFire Diagnostic Error Sensor ([@jeeftor] - [#67403]) ([intellifire docs]) (dependency)
-- Add diagnostics support to nexia ([@bdraco] - [#68215]) ([nexia docs])
-- Add Z-Wave thermostat fan entity ([@EiNSTeiN-] - [#65865]) ([zwave_js docs])
-- Validate TTS base url ([@balloob] - [#68212]) ([tts docs])
-- Update aioairzone to v0.1.0 ([@Noltari] - [#68194]) ([airzone docs]) (dependency)
-- Use Platform StrEnum in Hassfest manifest plugin ([@frenck] - [#68234])
-- Add scaffold for helper integration config flow ([@emontnemery] - [#67803])
-- Fix precision of vicare target & current temperature ([@oischinger] - [#66456]) ([vicare docs])
-- Fix Spotify podcasts & Plex `allow_multiple` on Sonos ([@jjlawren] - [#68131]) ([sonos docs]) (dependency)
-- Improve logging for Discord integration ([@d6e] - [#68160]) ([discord docs])
-- Add support for menu step ([@balloob] - [#68203])
-- Bump PyNaCl to 1.5.0 ([@raman325] - [#68226]) ([owntracks docs]) ([mobile_app docs]) (dependency)
-- 20220316.0 ([@zsarnett] - [#68276]) ([frontend docs])
-- Bump samsungtvws to 2.4.0 ([@epenet] - [#68225]) ([samsungtv docs]) (dependency)
-- Add if subscription is active to cloud status ([@balloob] - [#68266]) ([cloud docs])
-- Change default timeout for operations in SNMP component ([@wchan-ranelagh] - [#68230]) ([snmp docs])
-- Add amberelectric price descriptors ([@madpilot] - [#67981]) ([amberelectric docs])
-- Rename root node to integration name ([@elupus] - [#68214]) ([arcam_fmj docs])
-- Rename root media folder to integration name ([@elupus] - [#68213]) ([philips_js docs])
-- Remove duplicate (partial) pytest job ([@cdce8p] - [#68221])
-- Improve strings for helper flow scaffold ([@emontnemery] - [#68257])
-- Correct naming for electrical energy meter ([@gigatexel] - [#68290]) ([dsmr docs])
-- Make TypeVars private (1) ([@cdce8p] - [#68205]) ([diagnostics docs])
-- Make TypeVars private (2) ([@cdce8p] - [#68206])
-- Make TypeVars private (3) ([@cdce8p] - [#68207])
-- Skip unsupported LIFX Switches during discovery ([@Djelibeybi] - [#67726]) ([lifx docs])
-- Make new_token_callback more generic in SamsungTV ([@epenet] - [#67990]) ([samsungtv docs])
-- Migrate geo_json_events to async library ([@exxamalte] - [#68236]) ([geo_json_events docs])
-- Normalize enqueuing Plex media on Sonos ([@jjlawren] - [#68132]) ([sonos docs])
-- Improve Plex media search failure feedback ([@jjlawren] - [#67493]) ([plex docs])
-- Bump async-upnp-client to 0.27.0 ([@StevenLooman] - [#68310]) ([upnp docs]) ([yeelight docs]) ([dlna_dmr docs]) ([ssdp docs]) ([dlna_dms docs]) (dependency)
-- Bump frontend to 20220317.0 ([@zsarnett] - [#68314]) ([frontend docs])
-- Don't access hass.data directly in generic camera test. ([@davet2001] - [#68316]) ([generic docs])
-- Commit any pending changes before running non-EventTasks in the recorder ([@bdraco] - [#68287]) ([recorder docs])
-- Bump plexapi to 4.10.1 ([@jjlawren] - [#68313]) ([plex docs]) (dependency)
-- Add zha typing [api] (1) ([@cdce8p] - [#68220]) ([zha docs])
-- Add support for variables on trigger ([@balloob] - [#68275]) (noteworthy)
-- Add config flow for integration sensor ([@emontnemery] - [#68288]) ([integration docs]) (noteworthy) (config-flow)
-- Use a dedicated executor pool for database operations ([@bdraco] - [#68105]) ([recorder docs]) ([history docs]) ([logbook docs]) ([plant docs])
-- Add config flow for sun ([@emontnemery] - [#68295]) ([sun docs]) (noteworthy) (config-flow)
-- Tweak selectors ([@emontnemery] - [#68267])
-- Separate attrs into another table (reduces database size) ([@bdraco] - [#68224]) ([recorder docs]) (breaking-change)
-- Fix statistics doing I/O in the event loop ([@bdraco] - [#68315]) ([statistics docs])
-- Add config flow for derivative sensor ([@emontnemery] - [#68268]) ([derivative docs]) (noteworthy) (config-flow)
-- Add switch platform to UptimeRobot ([@chemelli74] - [#65394]) ([uptimerobot docs]) (breaking-change) (new-platform)
-- Remove deprecated (old) Z-Wave integration ([@frenck] - [#67221]) ([zwave docs]) ([config docs]) (breaking-change)
-- Add diagnostics to stream's Stream objects ([@allenporter] - [#68020]) ([stream docs])
-- Cache parsing attr in LazyState ([@bdraco] - [#68232]) ([recorder docs])
-- Update mypy to 0.941 ([@frenck] - [#68305]) (dependency)
-- Add support for Sonos subwoofer gain controls ([@jjlawren] - [#68334]) ([sonos docs])
-- Add zha typing [api] (2) ([@cdce8p] - [#68335]) ([zha docs])
-- Remove deprecated yaml config from trafikverket_weatherstation ([@tkdrob] - [#68336]) ([trafikverket_weatherstation docs]) (breaking-change)
-- Make powerwall attribute sensors their own sensors ([@bdraco] - [#68345]) ([powerwall docs]) (breaking-change)
-- Rename Lovelace to Dashboards ([@frenck] - [#68346]) ([lovelace docs]) (noteworthy)
-- Add zha typing [core.group] ([@cdce8p] - [#68350]) ([zha docs])
-- Add zwave_js fan preset modes and enable them for Inovelli LZW36 ([@mkowalchuk] - [#60947]) ([zwave_js docs]) (breaking-change)
-- Redact data from zwave_js diagnostics ([@raman325] - [#68348]) ([zwave_js docs])
-- Add new tomorrow.io integration to replace Climacell ([@raman325] - [#68156]) ([climacell docs]) ([tomorrowio docs]) (breaking-change) (new-integration)
-- Bump python-smarttub dependency to 0.0.30 ([@swbradshaw] - [#68356]) ([smarttub docs]) (dependency)
-- Update pytest to 7.1.1 ([@frenck] - [#68366]) (dependency)
-- Add zha typing [core.discovery] (1) ([@cdce8p] - [#68359]) ([zha docs])
-- Update sentry-sdk to 1.5.8 ([@frenck] - [#68367]) ([sentry docs]) (dependency)
-- Switch zwave_js redact keys from tuple to set ([@raman325] - [#68375]) ([zwave_js docs])
-- Mark stream available on idle timeout ([@allenporter] - [#68380]) ([stream docs])
-- Bump broadlink to 0.18.1 ([@felipediel] - [#68391]) ([broadlink docs]) (dependency)
-- Fix FOREIGN KEY constraint failed when removing state_attributes ([@bdraco] - [#68364]) ([recorder docs])
-- Add Airzone coordinator tests ([@Noltari] - [#68384]) ([airzone docs])
-- Don't use hass.helpers ([@balloob] - [#68393])
-- Avoid hashing attributes when they are already in the cache ([@bdraco] - [#68395]) ([recorder docs])
-- Update pyaussiebb to 0.0.14 ([@yaleman] - [#68293]) ([aussie_broadband docs]) (dependency)
-- Simplify time zone setting in tests ([@emontnemery] - [#68330])
-- Fix CI file changed filter ([@cdce8p] - [#68351])
-- Add door locks to Subaru integration ([@G-Two] - [#52852]) ([subaru docs]) (new-platform)
-- Avoid selecting attributes in the history api when `no_attributes` is passed ([@bdraco] - [#68352]) ([recorder docs]) ([history docs])
-- Convert unindexed domain queries to entity_id queries ([@bdraco] - [#68404]) ([recorder docs]) ([history docs]) ([logbook docs]) (breaking-change)
-- Add shutdown guard to Recorder pool in case there is no connection ([@bdraco] - [#68407]) ([recorder docs])
-- Add device_id into ESPHome event data ([@jesserockz] - [#68408]) ([esphome docs])
-- Add Cover to Z-Wave.Me integration ([@PoltoS] - [#68233]) ([zwave_me docs]) (new-platform)
-- Fix pip_check ([@cdce8p] - [#68421]) (dependency)
-- Bump simplisafe-python to 2022.03.0 ([@bachya] - [#68424]) ([simplisafe docs]) (dependency)
-- Add yale_smart_alarm to strict typing ([@gjohansson-ST] - [#68422]) ([yale_smart_alarm docs])
-- Remove SmartHab integration ([@outadoc] - [#67874]) ([smarthab docs]) (breaking-change)
-- Bump aioridwell to 2022.03.0 ([@bachya] - [#68423]) ([ridwell docs]) (dependency)
-- Add calendar platform to Twente Milieu ([@frenck] - [#68190]) ([twentemilieu docs]) (new-platform)
-- Fix migration to schema v25 with Postgresql ([@bdraco] - [#68426]) ([recorder docs])
-- Tweak hassfest codeowners script ([@tkdrob] - [#68382])
-- Add unique_id through YAML to the integration component ([@dgomes] - [#68435]) ([integration docs])
-- Raise if referenced entity does not support service ([@balloob] - [#68394]) (breaking-change)
-- Intellifire DHCP Auto Discovery ([@jeeftor] - [#67053]) ([intellifire docs])
-- Improve error handling process_play_media_url ([@balloob] - [#68322]) ([media_player docs])
-- Fix logbook tests ([@bdraco] - [#68443]) ([logbook docs])
-- Add integration type ([@balloob] - [#68349]) ([config docs]) ([derivative docs])
-- Adopt SelectEntity in Utility Meter ([@dgomes] - [#55690]) ([utility_meter docs]) (breaking-change)
-- Improve `CoordinatorEntity` typing ([@cdce8p] - [#68441])
-- Add update entity platform ([@frenck] - [#68248]) ([update docs]) (new-integration)
-- Update coordinator typing (2) [e-f] ([@cdce8p] - [#68462])
-- Update coordinator typing (3) [g-n] ([@cdce8p] - [#68463])
-- Update coordinator typing (6) [t-v] ([@cdce8p] - [#68466])
-- Change update default entity category based on features ([@frenck] - [#68455]) ([update docs])
-- Update coordinator typing (4) [o-p] ([@cdce8p] - [#68464]) ([octoprint docs]) ([philips_js docs]) ([pvoutput docs]) ([pvpc_hourly_pricing docs]) ([omnilogic docs]) ([overkiz docs]) ([p1_monitor docs]) ([open_meteo docs])
-- Update coordinator typing (5) [r-s] ([@cdce8p] - [#68465])
-- Update coordinator typing (7) [w-z] ([@cdce8p] - [#68467]) ([wemo docs]) ([xiaomi_miio docs]) ([yamaha_musiccast docs]) ([yale_smart_alarm docs]) ([wled docs]) ([xbox docs]) ([wallbox docs])
-- Add update platform to WLED ([@frenck] - [#68454]) ([wled docs]) (breaking-change)
-- Update coordinator typing (1) [a-c] ([@cdce8p] - [#68442])
-- Move WLED update title to class attribute ([@frenck] - [#68470]) ([wled docs])
-- Trigger full ci run on label ([@cdce8p] - [#68469])
-- Track number of persons in a Zone ([@frenck] - [#68473]) ([zone docs]) (noteworthy)
-- Bump asyncsleepiq to 1.2.0 ([@mfugate1] - [#68438]) ([sleepiq docs]) (dependency)
-- Remove extra attributes from pvoutput sensors ([@bdraco] - [#68481]) ([pvoutput docs]) (breaking-change)
-- Add select platform to Plugwise ([@CoMPaTech] - [#68303]) ([plugwise docs]) (breaking-change)
-- Support multiple Plex servers in media browser ([@jjlawren] - [#68321]) ([sonos docs]) ([plex docs]) (breaking-change)
-- Improve recorder setup in tests ([@emontnemery] - [#68333]) ([demo docs])
-- Add PECO power outage counter integration ([@IceBotYT] - [#65194]) ([peco docs]) (new-integration)
-- Add API endpoint get_statistics_metadata ([@pszafer] - [#68471]) ([recorder docs]) ([history docs]) ([sensor docs])
-- Seperate emonitor extra_state_attributes into their own sensors ([@bdraco] - [#68479]) ([emonitor docs]) (breaking-change)
-- Add support for effects to tplink light strips ([@bdraco] - [#65166]) ([tplink docs]) (noteworthy)
-- Deprecate mysensors config YAML ([@MartinHjelmare] - [#68504]) ([mysensors docs]) (breaking-change)
-- Add basic support for SamsungTV encrypted models ([@epenet] - [#68500]) ([samsungtv docs]) (noteworthy)
-- Add config flow for threshold binary sensor ([@emontnemery] - [#68238]) ([threshold docs]) (config-flow)
-- Allow hiding and unhiding group members ([@emontnemery] - [#68192]) ([group docs]) (noteworthy)
-- Add update platform to the Supervisor integration ([@ludeeus] - [#68475]) ([hassio docs]) (breaking-change)
-- Revert "Add MQTT notify platform (#64728)" ([@jbouwh] - [#68505]) ([mqtt docs])
-- Clarify what the Tailscale integration does not ([@frenck] - [#68499]) ([tailscale docs])
-- Deprecate Dune HD YAML configuration ([@tkdrob] - [#68381]) ([dunehd docs]) (breaking-change)
-- Remove deprecated config option for eight_sleep ([@raman325] - [#68495]) ([eight_sleep docs]) (breaking-change)
-- Bump actions/cache from 2.1.7 to 3 (@dependabot - [#68496]) (dependency)
-- Add typing to Alert integration ([@frenck] - [#68365]) ([alert docs])
-- Add boolean for certificate usage to analytics ([@ludeeus] - [#68254]) ([analytics docs]) (new-integration) (noteworthy)
-- Use new internal_state property in tplink diagnostics ([@bdraco] - [#68497]) ([tplink docs])
-- Add zha typing [core.gateway] (1) ([@cdce8p] - [#68397]) ([zha docs])
-- Add zha typing [core.channels] ([@cdce8p] - [#68377]) ([zha docs])
-- Add zha typing [api] (3) ([@cdce8p] - [#68353]) ([zha docs])
-- Add all option to light group ([@JeffResc] - [#68447]) ([group docs])
-- Fix tuya light 2 channel dimmer module ([@Waz-Cpt] - [#68109]) ([tuya docs])
-- Add World Message/MOTD support for MinecraftServer Integration ([@itjedi42] - [#66297]) ([minecraft_server docs])
-- Convert plant to use history api for database access ([@bdraco] - [#68410]) ([plant docs])
-- Remove unneeded attributes selection from history_states api calls ([@bdraco] - [#68409]) ([history_stats docs])
-- Fix scaffold script ([@emontnemery] - [#68516])
-- Updating to allow for Button Press event logs for Inovelli devices ([@InovelliUSA] - [#68277]) ([zha docs]) (new-integration)
-- Disable extra emonitor sensors by default ([@bdraco] - [#68519]) ([emonitor docs])
-- Add WS API to adjust incorrect energy statistics ([@emontnemery] - [#65147]) ([recorder docs]) ([sensor docs])
-- Bump Frontend to 20220322.0 ([@zsarnett] - [#68535]) ([frontend docs])
-- Remove deprecated yaml config from androidtv ([@tkdrob] - [#68339]) ([androidtv docs]) (breaking-change)
-- Dump entities in zwave_js device diagnostics ([@raman325] - [#68536]) ([zwave_js docs])
-- Add config flow to deluge ([@tkdrob] - [#58789]) ([deluge docs]) (breaking-change) (config-flow)
-- Remove color temperature workaround in Hue integration ([@marcelveldt] - [#68531]) ([hue docs])
-- Switch sqlalchemy execute to use .all() instead of list() on the iterator ([@bdraco] - [#68540]) ([recorder docs])
-- Update freezegun to 1.2.1 ([@frenck] - [#68512]) (dependency)
-- Cache newly written state attribute ids ([@bdraco] - [#68355]) ([recorder docs])
-- Bump samsungtvws to 2.5.0 ([@epenet] - [#68542]) ([samsungtv docs]) (dependency)
-- Add inverter size to Forecast.Solar ([@klaasnicolaas] - [#68263]) ([forecast_solar docs]) (dependency) (noteworthy)
-- Fix flaky datetime test ([@cdce8p] - [#68524])
-- Fix tplink effect not being restored when turning back on ([@bdraco] - [#68533]) ([tplink docs])
-- Exclude hidden entities from homekit ([@emontnemery] - [#68552]) ([homekit docs]) (noteworthy)
-- Adjust backup type of Update entity ([@frenck] - [#68553]) ([hassio docs]) ([demo docs]) ([wled docs]) ([update docs]) (breaking-change)
-- Improve reload helper typing ([@MartinHjelmare] - [#68558])
-- Exclude hidden entities from alexa ([@emontnemery] - [#68555]) ([alexa docs]) (noteworthy)
-- Exclude hidden entities from cloud ([@emontnemery] - [#68557]) ([cloud docs]) (noteworthy)
-- Exclude hidden entities from google_assistant ([@emontnemery] - [#68554]) ([google_assistant docs]) (noteworthy)
-- Remove useless async_setup from AndroidTV ([@ollo69] - [#68561]) ([androidtv docs])
-- Update isort to 5.10.1 ([@frenck] - [#68564]) (dependency)
-- Update group strings ([@emontnemery] - [#68571]) ([group docs])
-- Make initial group config flow step a menu ([@emontnemery] - [#68565]) ([group docs])
-- Bump motionblinds to 0.6.2 ([@starkillerOG] - [#68570]) ([motion_blinds docs]) (dependency)
-- Cleanup SamsungTV following dependency bump ([@epenet] - [#68562]) ([samsungtv docs])
-- Remove deprecated yaml config from Awair ([@tkdrob] - [#68572]) ([awair docs]) (breaking-change)
-- Fronius - change the unit of capacity from Ah to Wh ([@JonasClever] - [#68543]) ([fronius docs])
-- Add Lock platform to wallbox ([@hesselonline] - [#68414]) ([wallbox docs]) (new-platform)
-- Motion request update till stop ([@starkillerOG] - [#68580]) ([motion_blinds docs])
-- Hue aggregated control for grouped lights ([@marcelveldt] - [#68566]) ([hue docs]) (noteworthy)
-- Redact user codes from zwave_js diagnostics ([@raman325] - [#68515]) ([zwave_js docs])
-- Use callback to get app_list in SamsungTV ([@epenet] - [#68506]) ([samsungtv docs])
-- Rename HelperFlowStep to HelperFlowFormStep ([@emontnemery] - [#68583]) ([group docs]) ([integration docs]) ([threshold docs]) ([derivative docs]) ([switch_as_x docs])
-- Small cleanups for recorder ([@bdraco] - [#68551]) ([recorder docs])
-- Add effects feature to Hue lights ([@marcelveldt] - [#68567]) ([hue docs]) (noteworthy)
-- Switch filter to use the database executor ([@bdraco] - [#68594]) ([filter docs])
-- Add SleepIQ select entity for foundation preset positions ([@mfugate1] - [#68489]) ([sleepiq docs])
-- Use DataUpdateCoordinator in here_travel_time ([@eifinger] - [#61398]) ([here_travel_time docs])
-- Update Times of the Day tests to use freezegun ([@emontnemery] - [#68327]) ([tod docs])
-- Bump pyaussiebb to 0.0.15 ([@yaleman] - [#68600]) ([aussie_broadband docs]) (dependency)
-- Include has_mean + has_sum in statistics metadata WS response ([@emontnemery] - [#68546]) ([recorder docs]) ([sensor docs])
-- Move remove all light option from group config flow ([@frenck] - [#68609]) ([group docs])
-- Add diagnostics support to Forecast.Solar ([@klaasnicolaas] - [#65063]) ([forecast_solar docs])
-- Clean up async_dispatcher_connect helper usage ([@frenck] - [#68613])
-- Sort selectors alphabetically ([@emontnemery] - [#68612])
-- Use recorder threadpool in WS recorder/get_statistics_metadata ([@emontnemery] - [#68615]) ([recorder docs])
-- Clean up async_reproduce_state helper usage ([@frenck] - [#68617])
-- Only show light group all option in advanced mode ([@emontnemery] - [#68610]) ([group docs])
-- Fix Lyric temperature setting when off ([@nprez83] - [#68573]) ([lyric docs])
-- Add command support to SamsungTV H/J models ([@epenet] - [#68301]) ([samsungtv docs]) (noteworthy)
-- Update grpcio to 1.45.0 ([@frenck] - [#68632]) (dependency)
-- Add config flow for times of the day binary sensor ([@emontnemery] - [#68246]) ([tod docs]) (config-flow)
-- Ensure recorder statistics process registry updates in the db executor ([@bdraco] - [#68633]) ([recorder docs])
-- Remove direct usage of concurrent.futures from recorder ([@bdraco] - [#68593]) ([recorder docs])
-- Fix history queries while the database migration is in progress ([@bdraco] - [#68598]) ([recorder docs])
-- Wallbox remove unnecessary try..except ([@hesselonline] - [#68636]) ([wallbox docs])
-- Improve data handling for Sensibo ([@gjohansson-ST] - [#68419]) ([sensibo docs]) (dependency)
-- Update jinja2 to 3.1.0 ([@frenck] - [#68625]) (dependency)
-- remove unused constant ([@farmio] - [#68646]) ([fronius docs])
-- Migrate Unifi Protect last tripped time attributes to their own entities ([@bdraco] - [#68347]) ([unifiprotect docs]) (breaking-change)
-- Add support for field descriptions in config flows ([@balloob] - [#68604]) ([derivative docs])
-- Typing and code quality for recorder history ([@bdraco] - [#68647]) ([recorder docs])
-- Honeywell away temps ([@rdfurman] - [#54704]) ([honeywell docs])
-- Update mypy to 0.942 ([@cdce8p] - [#68652]) (dependency)
-- Bump Blinkpy to 0.19.0 ([@fronzbot] - [#68653]) ([blink docs]) (dependency)
-- Simplify zha IEEE validation schema ([@cdce8p] - [#68645]) ([zha docs])
-- Add zha typing [core.gateway] (2) ([@cdce8p] - [#68644]) ([zha docs])
-- Improve zha websocket api logic ([@cdce8p] - [#68648]) ([zha docs])
-- Improve zha typing [api] (4) ([@cdce8p] - [#68649]) ([zha docs])
-- Add typing to test files for Wallbox ([@hesselonline] - [#68635]) ([wallbox docs])
-- Improve zha typing [core.decorators] ([@cdce8p] - [#68650]) ([zha docs])
-- Implement config flow for filesize ([@gjohansson-ST] - [#67668]) ([filesize docs]) (breaking-change) (config-flow)
-- Motion allow changing ip ([@starkillerOG] - [#68589]) ([motion_blinds docs])
-- Bump asyncsleepiq to 1.2.1 ([@mfugate1] - [#68680]) ([sleepiq docs]) (dependency)
-- Add strict typing for recorder util ([@bdraco] - [#68681]) ([recorder docs])
-- Update pylint to 2.13.0 ([@cdce8p] - [#68656]) (dependency)
-- Clean up async_update_entity helper usage ([@frenck] - [#68641])
-- Cleanup after pylint update ([@cdce8p] - [#68657])
-- Add CONF_LOCATION constant ([@raman325] - [#68474])
-- Add backup platform to recorder ([@ludeeus] - [#68229]) ([recorder docs])
-- Bump objgraph to 3.5.0 to fix stall in profiler tests ([@bdraco] - [#68690]) ([profiler docs])
-- Update labels for derivative config flow time units ([@emontnemery] - [#68665]) ([derivative docs])
-- Fix review comments for filesize ([@gjohansson-ST] - [#68703]) ([filesize docs])
-- Support DSMR data read via RFXtrx with integrated P1 reader ([@rhpijnacker] - [#63529]) ([dsmr docs])
-- Break out sensors for filesize ([@gjohansson-ST] - [#68702]) ([filesize docs]) (breaking-change)
-- Add config flow to fibaro ([@rappenze] - [#65203]) ([fibaro docs]) (breaking-change) (config-flow)
-- Bump androidtv to 0.0.66 (Android 11 support) ([@JeffLIrion] - [#68720]) (dependency) (noteworthy)
-- Fix typo in NMAP Tracker Config Flow ([@ntilley905] - [#68712]) ([nmap_tracker docs])
-- Add enable_day to duration selector ([@frenck] - [#68705])
-- Update selectors with frontend changes ([@emontnemery] - [#68623])
-- Patch out Met in onboarding tests ([@frenck] - [#68732]) ([onboarding docs])
-- Pause deprecation of legacy works with Nest API ([@allenporter] - [#68715]) ([nest docs]) (breaking-change)
-- Update pylint to 2.13.2 ([@cdce8p] - [#68704]) (dependency)
-- Add additional type hints for calendar integration ([@allenporter] - [#68660]) ([calendar docs])
-- Update Huawei LTE config entry data on successful reconfig ([@scop] - [#68727]) ([huawei_lte docs])
-- Remove some offset complexity from calendar event ([@allenporter] - [#68724]) ([google docs]) ([calendar docs]) ([caldav docs]) (breaking-change)
-- Bump adb-shell to 0.4.2 ([@JeffLIrion] - [#68742]) (dependency)
-- Add Airzone climate platform ([@Noltari] - [#67924]) ([airzone docs]) (new-platform)
-- Add support for setting up encrypted samsung tvs from config flow ([@bdraco] - [#68717]) ([samsungtv docs])
-- Add Airzone binary sensor platform ([@Noltari] - [#68140]) ([airzone docs]) (new-platform)
-- Use new samsungtv exception to detect when reauth is needed ([@bdraco] - [#68762]) ([samsungtv docs])
-- Add Upnp volume control/status to SamsungTV ([@epenet] - [#68663]) ([samsungtv docs])
-- Restore AndroidTV entity name from migration ([@ollo69] - [#68756]) ([androidtv docs])
-- Fix notify discovery setup ([@jbouwh] - [#68451]) ([notify docs])
-- Clarify duration selector ([@emontnemery] - [#68731])
-- Add config flow for min_max sensor ([@emontnemery] - [#67807]) ([min_max docs]) (config-flow)
-- Add state class to Tankerkoenig fuel price sensors ([@mib1185] - [#68737]) ([tankerkoenig docs])
-- Add support for finding the samsungtv MainTvAgent service location ([@bdraco] - [#68763]) ([samsungtv docs])
-- Mock out all default onboarding integrations in test ([@frenck] - [#68776]) ([onboarding docs])
-- Mark switch_as_x as a helper integration ([@emontnemery] - [#68779]) ([switch_as_x docs])
-- Mark integration as a helper integration ([@emontnemery] - [#68778]) ([integration docs])
-- Locally patch AirzoneLocalApi in tests ([@Noltari] - [#68770]) ([airzone docs])
-- Don't create two zwave_js.lock entities for a single device ([@raman325] - [#68651]) ([zwave_js docs])
-- Bump aiowebostv to 0.2.0 ([@thecode] - [#68773]) ([webostv docs]) (dependency)
-- Mark threshold as a helper integration ([@emontnemery] - [#68780]) ([threshold docs])
-- Add switch groups ([@frenck] - [#68528]) ([group docs]) (new-platform)
-- Revert light.switch to 2022.3 ([@emontnemery] - [#68772]) ([switch docs])
-- Mark group as a helper integration ([@emontnemery] - [#68775]) ([group docs])
-- Add OUI to SamsungTV ([@epenet] - [#68771]) ([samsungtv docs])
-- Update climate.py ([@rforro] - [#68786]) ([zha docs])
-- Bump dependency (pyoverkiz to 1.3.12) in Overkiz integration ([@iMicknl] - [#68788]) ([overkiz docs]) (dependency)
-- Fix reauth message in Overkiz integration ([@iMicknl] - [#68787]) ([overkiz docs])
-- Change fibaro disconnect log level to debug ([@rappenze] - [#68783]) ([fibaro docs])
-- Remove leftovers of Huawei LTE YAML config support ([@scop] - [#68728]) ([huawei_lte docs]) (breaking-change)
-- Add diagnostics platform for AccuWeather integration ([@bieniu] - [#68752]) ([accuweather docs])
-- Adjust "default_config" comment in default config ([@wmarler] - [#68679])
-- Add test coverage for google calendar event response format ([@allenporter] - [#68767]) ([google docs])
-- Address late motion blinds review comments ([@starkillerOG] - [#68793]) ([motion_blinds docs])
-- Force helpers to have a mandatory description ([@balloob] - [#68796]) ([derivative docs]) ([switch_as_x docs])
-- Ban brand name translations as step titles ([@balloob] - [#68801])
-- Update REST api mocking in SamsungTV ([@epenet] - [#68172]) ([samsungtv docs])
-- Generic IP Camera configflow 2 ([@davet2001] - [#52360]) ([generic docs]) (breaking-change) (config-flow)
-- Change newly appeared DISABLED_USERs in tests to RegistryEntryDisablers ([@scop] - [#68799]) ([tomorrowio docs]) ([homewizard docs])
-- Improve caldav tests to use APIs rather than entity methods ([@allenporter] - [#68745]) ([caldav docs])
-- Run KNX protocol logic in a separate thread ([@farmio] - [#68807]) ([knx docs])
-- Add zha typing [core.gateway] (3) ([@cdce8p] - [#68685]) ([zha docs])
-- Add zha typing [core.device] (1) ([@cdce8p] - [#68686]) ([zha docs])
-- Add alarm control panel to Overkiz integration ([@iMicknl] - [#67164]) ([overkiz docs]) (new-platform)
-- Use DmrDevice to communicate with SamsungTV ([@epenet] - [#68777]) ([samsungtv docs])
-- Motion Blinds dhcp discovery ([@starkillerOG] - [#68809]) ([motion_blinds docs])
-- Update aioairzone to v0.2.1 ([@Noltari] - [#68798]) ([airzone docs]) (dependency)
-- Implement coordinator for trafikverket_weather ([@gjohansson-ST] - [#65233]) ([trafikverket_weatherstation docs]) (breaking-change)
-- Update core services files with new selectors ([@frenck] - [#68810])
-- Disable Unifi Protect Oldest Recording sensor by default ([@bdraco] - [#68804]) ([unifiprotect docs])
-- Use device properties for WeMo Insight sensors ([@esev] - [#63525]) ([wemo docs])
-- Remove energy usage from the switch base class ([@balloob] - [#68821]) ([switch docs]) ([mqtt docs]) ([wemo docs]) ([vera docs]) ([hive docs]) ([homematicip_cloud docs]) ([fibaro docs]) ([mfi docs]) ([mystrom docs]) ([dlink docs]) ([netio docs]) ([edimax docs]) ([elv docs]) ([aten_pe docs]) ([emulated_kasa docs]) (breaking-change)
-- Simplify is_on state for switch groups ([@frenck] - [#68805]) ([group docs])
-- Remove unneeded __repr__ in samsungtv logging ([@bdraco] - [#68817]) ([samsungtv docs])
-- Update iot_class for samsungtv ([@bdraco] - [#68812]) ([samsungtv docs])
-- Add support for static typing for the PECO library ([@IceBotYT] - [#68707]) ([peco docs]) (dependency)
-- Update xknx to version 0.20.0 ([@marvin-w] - [#68818]) ([knx docs]) (dependency)
-- Handle MPD songs with multiple artists ([@patagonaa] - [#68759]) ([mpd docs])
-- Fix _abort_if_unique_id_configured updates type hint ([@scop] - [#68730])
-- Additional strict typing for additional recorder internals ([@bdraco] - [#68689]) ([recorder docs])
-- Fix light state on boot up ([@syssi] - [#68606]) ([xiaomi_aqara docs])
-- Add CONF_MODEL to core constants ([@epenet] - [#68806]) ([samsungtv docs])
-- Added more attributes ([@DeerMaximum] - [#67135]) ([nina docs])
-- Add duration support for streaming in mpd ([@yoedf] - [#66110]) ([mpd docs])
-- Remove ipaddress check in AndroidTV config flow ([@ollo69] - [#68630]) ([androidtv docs])
-- Add presets for 2 new tuya TRVs. ([@MattWestb] - [#68576]) ([zha docs])
-- Optimise Upnp event handling in SamsungTV ([@epenet] - [#68828]) ([samsungtv docs])
-- Autoresume in-progress items from Plex media browser ([@jjlawren] - [#68494]) ([plex docs])
-- Improve log when connection to kodi media player cannot be created ([@cvwillegen] - [#68458]) ([kodi docs])
-- Use new CONF_MODEL core constant (1/3) ([@epenet] - [#68829])
-- Use new CONF_MODEL core constant (2/3) ([@epenet] - [#68831]) ([xiaomi docs]) ([xiaomi_miio docs])
-- Use new CONF_MODEL in mqtt ([@epenet] - [#68832]) ([mqtt docs])
-- Wait for Home Assistant start in here_travel_time ([@eifinger] - [#68757]) ([here_travel_time docs])
-- Add diagnostics support for AndroidTV ([@ollo69] - [#68748]) ([androidtv docs])
-- Improved Add Sreen of the Z-WAve.Me intergration ([@PoltoS] - [#68568]) ([zwave_me docs])
-- Fix codeowners script for nested files ([@cdce8p] - [#68590])
-- Mark before/after times as required for times of the day config flow ([@emontnemery] - [#68789]) ([tod docs])
-- Add config flow for utility_meter ([@emontnemery] - [#68457]) ([utility_meter docs]) (config-flow)
-- dlna_dms fixes from code review ([@chishm] - [#67796]) ([dlna_dms docs])
-- Cleanup KNX integration ([@marvin-w] - [#68820]) ([knx docs])
-- Motion Blinds API lock ([@starkillerOG] - [#68587]) ([motion_blinds docs]) (dependency)
-- Implement config flow for trafikverket_train ([@gjohansson-ST] - [#65182]) ([trafikverket_train docs]) (breaking-change) (config-flow)
-- Fix pre-commit by upgrading black ([@hunterjm] - [#68855])
-- Add power sensor to fibaro integration ([@rappenze] - [#68848]) ([fibaro docs])
+- 将版本提升至 2022.4.0dev0（[@frenck] - [#67132]）
+- 移除 PVOutput 中已弃用的 YAML 配置（[@frenck] - [#67162]）（[pvoutput docs]）（破坏性变更）
+- 移除 Whois 中已弃用的 YAML 配置（[@frenck] - [#67163]）（[whois docs]）（破坏性变更）
+- 移除已弃用的 APNS 集成（[@frenck] - [#67158]）（[notify docs]）（[apns docs]）（破坏性变更）
+- 移除 CPU Speed 中已弃用的 YAML 配置（[@frenck] - [#67166]）（[cpuspeed docs]）（破坏性变更）
+- 移除 bmw_connected_drive 中已弃用的 yaml 配置（[@rikroe] - [#66965]）（[bmw_connected_drive docs]）（破坏性变更）
+- 允许在 modbus 服务调用中使用 "slave" 参数（[@janiversen] - [#66874]）（[modbus docs]）
+- 移除已弃用的 Time of Flight 集成（[@frenck] - [#67167]）（[tof docs]）（破坏性变更）
+- 为单个 ZONNSMART TRV 添加预设（[@rforro] - [#67157]）（[zha docs]）
+- 在 webostv 测试中使用 SSDP dataclass（[@thecode] - [#67181]）（[webostv docs]）
+- 将 Google sync_seralize 改为回调（[@balloob] - [#67155]）（[google_assistant docs]）
+- 移除已弃用的 BeagleBone Black GPIO 集成（[@frenck] - [#67160]）（[bbb_gpio docs]）（破坏性变更）
+- 移除已弃用的 BH1750 集成（[@frenck] - [#67161]）（[bh1750 docs]）（破坏性变更）
+- 修复实体更新方法的返回类型（[@cdce8p] - [#67184]）（[dunehd docs]）（[fireservicerota docs]）
+- 移除已弃用的 Blinkt! 集成（[@frenck] - [#67165]）（[blinkt docs]）（破坏性变更）
+- 移除已弃用的 Orange Pi GPIO 集成（[@frenck] - [#67177]）（[orangepi_gpio docs]）（破坏性变更）
+- 移除已弃用的 MH-Z19 CO2 传感器集成（[@frenck] - [#67186]）（[mhz19 docs]）（破坏性变更）
+- 移除已弃用的 Bosch BME280 环境传感器集成（[@frenck] - [#67185]）（[bme280 docs]）（破坏性变更）
+- 当值为 None 时将 zwave_js 警报器状态设为未知（[@MartinHjelmare] - [#67172]）（[zwave_js docs]）（破坏性变更）
+- 添加对 rfxtrx 警报器和风铃的支持（[@elupus] - [#66416]）（[rfxtrx docs]）（值得注意）
+- 为 LCN 窗帘平台添加测试（[@alengwenus] - [#64832]）（[lcn docs]）
+- 清理 mysensors hass.data 网关访问（[@MartinHjelmare] - [#67233]）（[mysensors docs]）
+- 移除已弃用的 Sensirion SHT31 集成（[@frenck] - [#67176]）（[sht31 docs]）（破坏性变更）
+- 从 Modbus 中移除已弃用的 reverse_order 和 data_count（[@janiversen] - [#67236]）（[modbus docs]）（破坏性变更）
+- 移除已弃用的 Media Player Classic Home Cinema（MPC-HC）集成（[@frenck] - [#67189]）（[mpchc docs]）（破坏性变更）
+- 移除已弃用的 Piglow 集成（[@frenck] - [#67227]）（[piglow docs]）（破坏性变更）
+- 确保 Modbus 中 ATTR_ 和 CONF_ 使用相同的文本（[@janiversen] - [#66901]）（[modbus docs]）
+- 修复 modbus test_delay（[@janiversen] - [#66993]）（[modbus docs]）
+- 移除已弃用的 pigpio Daemon PWM LED 集成（[@frenck] - [#67187]）（[rpi_gpio_pwm docs]）（破坏性变更）
+- 移除已弃用的 pi4ioe5v9xxxx IO 扩展器集成（[@frenck] - [#67188]）（[pi4ioe5v9xxxx docs]）（破坏性变更）
+- 调整 SamsungTV 抽象层（[@epenet] - [#67216]）（[samsungtv docs]）
+- 修正 Modbus 测试以使用 data_type（[@janiversen] - [#67246]）（[modbus docs]）
+- 为 RFXtrx 设备配置添加模式设置（[@Jamstah] - [#67173]）（[rfxtrx docs]）
+- 将 aiogithubapi 从 22.2.3 升级到 22.2.4（[@ludeeus] - [#67269]）（[github docs]）（依赖项）
+- 更改 GitHub 协调器名称（[@ludeeus] - [#67285]）（[github docs]）
+- 仓库事件订阅（[@ludeeus] - [#67284]）（[github docs]）（值得注意）
+- 在导入步骤中验证 SleepIQ 连接/凭据（[@mfugate1] - [#67292]）（[sleepiq docs]）
+- 将自己添加为 Google 日历集成的代码所有者（[@allenporter] - [#67299]）（[google docs]）
+- 将 googel-api-python-client 升级到 2.3.8（最后更新于 2017 年）（[@allenporter] - [#67298]）（[google docs]）（依赖项）
+- 清理 Google 日历对 hass.data 的使用（[@allenporter] - [#67305]）（[google docs]）
+- 减少 Google 日历测试的不稳定性（[@allenporter] - [#67310]）（[google docs]）
+- 移除已弃用的 Raspberry Pi RF 集成（[@frenck] - [#67283]）（[rpi_rf docs]）（破坏性变更）
+- 移除 modbus 中的通用数据类型 INT、UINT、FLOAT（[@janiversen] - [#67268]）（[modbus docs]）（破坏性变更）
+- 移除已弃用的 Sense HAT 集成（[@frenck] - [#67272]）（[sensehat docs]）（破坏性变更）
+- 移除已弃用的 DHT 传感器集成（[@frenck] - [#67276]）（[dht docs]）（破坏性变更）
+- 移除已弃用的 Enviro pHAT 集成（[@frenck] - [#67277]）（[envirophat docs]）（破坏性变更）
+- 为被忽略的类型代码添加注释（[@balloob] - [#67311]）（[websocket_api docs]）
+- 修复 netgear 类型标注（[@MartinHjelmare] - [#67287]）（[netgear docs]）
+- 消除多余的 include（[@elupus] - [#67316]）
+- 简化 Google 日历身份验证设置（[@allenporter] - [#67314]）（[google docs]）
+- 简化 Google 日历事件过滤器（[@allenporter] - [#67312]）（[google docs]）
+- 简化 Google 日历 API 交互（[@allenporter] - [#67319]）（[google docs]）
+- 清理 RFXtrx 测试（[@Jamstah] - [#67278]）（[rfxtrx docs]）
+- 移除已弃用的 HTU21D(F) 传感器集成（[@frenck] - [#67279]）（[htu21d docs]）（破坏性变更）
+- 移除已弃用的 MCP23017 I/O 扩展器集成（[@frenck] - [#67281]）（[mcp23017 docs]）（破坏性变更）
+- 将 async-upnp-client 升级到 0.25.0（[@StevenLooman] - [#66414]）（[upnp docs]）（[yeelight docs]）（[dlna_dmr docs]）（[ssdp docs]）（[network docs]）（依赖项）
+- 清理 Google 日历共享测试固件（[@allenporter] - [#67343]）（[google docs]）
+- 移除已弃用的 Bosch BMP280 环境传感器集成（[@frenck] - [#67280]）（[bmp280 docs]）（破坏性变更）
+- 为 Sensibo 迁移条目唯一 ID（[@gjohansson-ST] - [#67119]）（[sensibo docs]）
+- 通过移除一些设备抽象来清理 Google 日历（[@allenporter] - [#67356]）（[google docs]）
+- 将 samsungtvws 升级到 2.0.0（[@epenet] - [#67351]）（[samsungtv docs]）（依赖项）
+- 为 SleepIQ 添加重新认证（[@kbickar] - [#67321]）（[sleepiq docs]）
+- 修复 Google 日历中的重复事件（[@allenporter] - [#67355]）（[google docs]）
+- 为缺少代码所有者的内部集成添加代码所有者（[@janiversen] - [#67286]）
+- 将 pychromecast 升级到 10.3.0（[@emontnemery] - [#67370]）（[cast docs]）
+- 移除已弃用的 Bosch BME680 环境传感器集成（[@frenck] - [#67273]）（[bme680 docs]）（破坏性变更）
+- 移除用于删除 MQTT 设备的自定义 WS 命令（[@emontnemery] - [#67381]）（[mqtt docs]）
+- 移除用于删除 Tasmota 设备的自定义 WS 命令（[@emontnemery] - [#67382]）（[tasmota docs]）
+- 更新 modbus 空调（[@k3mpaxl] - [#62483]）（[modbus docs]）
+- 修复 Google 日历注释中的拼写错误（[@allenporter] - [#67389]）（[google docs]）
+- Worldclock 代码质量改进（[@frenck] - [#67392]）（[worldclock docs]）
+- 为 Modbus 从机二进制传感器添加测试，覆盖率提升至 100%（[@janiversen] - [#67373]）（[modbus docs]）
+- 允许多次读取 Modbus 传感器（[@janiversen] - [#67378]）（[modbus docs]）
+- 改进移除设备的 cast 测试（[@emontnemery] - [#67385]）（[cast docs]）
+- 为 screenlogic 添加诊断（[@dieselrabbit] - [#67368]）（[screenlogic docs]）
+- 添加传感器以显示 Powerwall 备用储备百分比（[@mdz] - [#66393]）（[powerwall docs]）
+- 在 SamsungTV 中使用 async rest api（[@epenet] - [#67369]）（[samsungtv docs]）
+- 将 shodan 更新到 1.27.0（[@frenck] - [#67393]）（[shodan docs]）（依赖项）
+- 将 sentry-sdk 更新到 1.5.6（[@frenck] - [#67394]）（[sentry docs]）（依赖项）
+- 移除已弃用的 Raspihats 集成（[@frenck] - [#67380]）（[raspihats docs]）（破坏性变更）
+- 添加 Backup 集成（[@ludeeus] - [#66395]）（[backup docs]）（新集成）（值得注意）
+- 为 dhcp 启用严格类型检查（[@bdraco] - [#67361]）（[dhcp docs]）
+- 为 bond 添加诊断支持（[@bdraco] - [#67412]）（[bond docs]）
+- 为 WiZ 添加信号强度传感器（[@bdraco] - [#67411]）（[wiz docs]）（新平台）
+- 在 Sensibo 中将精度设为十分之一（[@gjohansson-ST] - [#67297]）（[sensibo docs]）
+- 将 actions/setup-python 从 2.3.2 升级到 3（@dependabot - [#67415]）（依赖项）
+- 将 ephem 更新到 4.1.2（[@frenck] - [#67404]）（[season docs]）（依赖项）
+- 将 coverage 更新到 6.3.2（[@frenck] - [#67395]）（依赖项）
+- 将 google-cloud-texttospeech 更新到 2.10.0（[@frenck] - [#66746]）（[google_cloud docs]）（依赖项）
+- 为 backup 集成启用严格类型检查（[@ludeeus] - [#67427]）（[backup docs]）
+- 将 hatasmota 升级到 0.4.0（[@emontnemery] - [#67421]）（[tasmota docs]）（依赖项）
+- 为 xiaomi_miio 添加 dmaker.airfresh.a1/t2017 的额外开关（[@Kirmas] - [#67033]）（[xiaomi_miio docs]）
+- 为 xiaomi_miio 添加 dmaker.airfresh.a1/t2017 的"辅助加热状态"二进制传感器（[@Kirmas] - [#67040]）（[xiaomi_miio docs]）
+- 移除备份管理器的类属性（[@ludeeus] - [#67431]）（[backup docs]）
+- 清理 samsungtv 中的 MAC 地址搜索（[@epenet] - [#67374]）（[samsungtv docs]）
+- 清理 samsungtv 网桥（[@epenet] - [#67424]）（[samsungtv docs]）
+- 升级 httpx 和 httpcore（[@uvjustin] - [#67438]）（依赖项）
+- 修复 backup/info WS 命令的返回值（[@ludeeus] - [#67439]）（[backup docs]）
+- 将 setup-python 升级到 3.0.0（[@cdce8p] - [#67448]）
+- 在可能的情况下，VLC telnet 优先使用内部 Docker URL（[@mdegat01] - [#67090]）（[media_player docs]）（[vlc_telnet docs]）
+- 重构 mysensors 测试固件（[@MartinHjelmare] - [#67331]）（[mysensors docs]）
+- 将 actions/checkout 从 2.4.0 升级到 3.0.0（[@cdce8p] - [#67456]）（依赖项）
+- 将 Pyoctoprint 更新到 1.8（[@rfleming71] - [#67459]）（[octoprint docs]）（依赖项）
+- 为 xiaomi_miio 添加 dmaker.airfresh.a1/t2017 的按钮（[@Kirmas] - [#67065]）（[xiaomi_miio docs]）
+- Mqtt 修复显示非 UTF-8 负载的问题（[@jbouwh] - [#67471]）（[mqtt docs]）
+- 处理 modbus 从机传感器中的异常（[@janiversen] - [#67472]）（[modbus docs]）
+- 将 samsungtvws 升级到 v2.1.0（[@epenet] - [#67483]）（[samsungtv docs]）（依赖项）
+- 在 samsungtv 中实现异步 websocket（[@epenet] - [#67127]）（[samsungtv docs]）
+- 调整 samsungtv 中的错误处理范围（[@epenet] - [#66692]）（[samsungtv docs]）
+- 将 pysensibo 升级到 v1.0.8（[@gjohansson-ST] - [#67506]）（[sensibo docs]）（依赖项）
+- 为 Sensibo 实现重新认证（[@gjohansson-ST] - [#67446]）（[sensibo docs]）
+- 修复 nightly manifest（[@frenck] - [#67489]）
+- 为 usb 启用严格类型检查（[@bdraco] - [#67466]）（[usb docs]）
+- 允许重载 modbus（[@janiversen] - [#67390]）（[modbus docs]）
+- 将 home-assistant/builder 从 2022.01.0 升级到 2022.03.1（@dependabot - [#67525]）（依赖项）
+- 允许区域、设备和实体选择器像目标选择器一样可选地支持多选（[@r-t-s] - [#63138]）
+- 更新 nest 媒体源，使设备播放最近的事件（[@allenporter] - [#67557]）（[nest docs]）
+- 添加 update 集成（[@ludeeus] - [#66552]）（[update docs]）（新集成）
+- 修复设备关闭时 Samsung TV 的状态（[@epenet] - [#67541]）（[samsungtv docs]）
+- 清理 samsungtv 测试中的 MAC 固件（[@epenet] - [#67529]）（[samsungtv docs]）
+- 添加用于选择 DS18B20 设备精度的配置流程（[@droberg] - [#64315]）（[onewire docs]）
+- 为 SleepIQ 添加灯光实体（[@kbickar] - [#67363]）（[sleepiq docs]）（新平台）
+- 为 SleepIQ 添加压力传感器（[@kbickar] - [#67574]）（[sleepiq docs]）
+- 使用 cached_property 代替堆叠的 property + 缓存（[@cdce8p] - [#67515]）（[dlna_dms docs]）
+- 为 Moon 添加配置流程（[@frenck] - [#67444]）（[moon docs]）（值得注意）（配置流程）
+- 将 httplib2 升级到 0.20.4（[@allenporter] - [#67552]）（[google docs]）（[remember_the_milk docs]）
+- 恢复带开或关延迟的模板二进制传感器的状态（[@emontnemery] - [#67546]）（[template docs]）（破坏性变更）（值得注意）
+- 修复不稳定的 Google 日历测试（[@allenporter] - [#67600]）（[google docs]）
+- 改进 Google 日历测试质量并共享设置（[@allenporter] - [#67441]）（[google docs]）
+- 在异常无消息时记录堆栈跟踪（[@balloob] - [#67587]）（[websocket_api docs]）
+- 将 async_resolve_entity_ids 重命名为 async_validate_entity_ids（[@emontnemery] - [#67603]）（[zone docs]）（[homeassistant docs]）
+- MQTT 改进覆盖已弃用设置的警告（[@jbouwh] - [#67609]）（[mqtt docs]）
+- 将 actions/upload-artifact 从 2.3.1 升级到 3.0.0（@dependabot - [#67598]）（依赖项）
+- 为 panasonic_viera 添加媒体源支持（[@balloob] - [#67568]）（[panasonic_viera docs]）（值得注意）
+- 添加 mysensors 通知测试（[@MartinHjelmare] - [#67634]）（[mysensors docs]）
+- 为 bluesound 添加媒体源支持（[@balloob] - [#67563]）（[bluesound docs]）（值得注意）
+- 允许 squeezebox 播放媒体源（[@balloob] - [#67561]）（[squeezebox docs]）（值得注意）
+- 为 mpd 添加媒体源支持（[@balloob] - [#67565]）（[mpd docs]）（值得注意）
+- 为 forked_daapd 添加媒体浏览器支持（[@balloob] - [#67564]）（[forked_daapd docs]）（值得注意）
+- 让脚手架脚本更新的 JSON 文件以换行符结尾（[@emontnemery] - [#67639]）
+- 为 HeOS 添加媒体源支持（[@balloob] - [#67562]）（[heos docs]）（值得注意）
+- 调整数据条目流程以支持可选的 data_schema（[@frenck] - [#67637]）
+- 为 switch.light 添加配置流程（[@emontnemery] - [#67447]）（[switch docs]）
+- 添加缺失的 Ambient PWS 传感器（[@bachya] - [#67322]）（[ambient_station docs]）
+- 在 samsungtv 中为不支持的型号添加提示消息（[@epenet] - [#67549]）（[samsungtv docs]）
+- 升级 sleepiq 库版本（[@kbickar] - [#67659]）（[sleepiq docs]）（依赖项）
+- 重构 SamsungTV 中的运行应用功能（[@epenet] - [#67616]）（[samsungtv docs]）
+- 重构 android_ip_webcam（[@MartinHjelmare] - [#67664]）（[android_ip_webcam docs]）（新平台）
+- 改进 zwave_js 自定义触发器和服务（[@raman325] - [#67461]）（[zwave_js docs]）
+- 添加 Hyperion 设备配置 URL（[@jeeftor] - [#67495]）（[hyperion docs]）
+- 将 bandit 升级到 1.7.4（[@scop] - [#67669]）（依赖项）
+- 为 Sensibo 添加基础实体（[@gjohansson-ST] - [#67696]）（[sensibo docs]）
+- Sensibo 中未上报的字段返回 None（[@gjohansson-ST] - [#67693]）（[sensibo docs]）
+- 为 SleepIQ 添加软硬度数字实体（[@mfugate1] - [#65841]）（[sleepiq docs]）（破坏性变更）
+- 为 Sensibo 实现测量传感器（[@gjohansson-ST] - [#66949]）（[sensibo docs]）（破坏性变更）
+- Sensibo 在 HVAC 模式更改时更快更新（[@gjohansson-ST] - [#67692]）（[sensibo docs]）
+- yale_smart_alarm 代码清理（[@gjohansson-ST] - [#67701]）（[yale_smart_alarm docs]）
+- 移除 rfxtrx 信号重复发送（[@elupus] - [#67675]）（[rfxtrx docs]）（破坏性变更）
+- 将 google-cloud-pubsub 升级到 2.10.0（[@allenporter] - [#67724]）（[google_pubsub docs]）（依赖项）
+- 将 google-nest-sdm 升级到 1.8.0（[@allenporter] - [#67723]）（[nest docs]）（依赖项）
+- 为 yale_smart_alarm 添加故障传感器（[@gjohansson-ST] - [#67699]）（[yale_smart_alarm docs]）
+- 将 greeclimate 升级到 1.1.0（[@cmroche] - [#67763]）（[gree docs]）（依赖项）
+- 修复脚手架（[@balloob] - [#67769]）
+- 简化 Google 日历新日历跟踪（[@allenporter] - [#67772]）（[google docs]）
+- 将 async-upnp-client 升级到 0.26.0（[@epenet] - [#67760]）（[upnp docs]）（[yeelight docs]）（[dlna_dmr docs]）（[ssdp docs]）（[dlna_dms docs]）（依赖项）
+- 更新 whoami URL（[@ludeeus] - [#67793]）
+- 将 samsungtvws 升级到 2.2.0（[@epenet] - [#67771]）（[samsungtv docs]）（依赖项）
+- 为 adguard 添加严格类型检查（[@tkdrob] - [#67775]）（[adguard docs]）
+- 为窗帘、风扇、灯光和媒体播放器分组添加配置流程（[@emontnemery] - [#67660]）（[group docs]）（值得注意）（配置流程）
+- 修复 Jellyfin 在媒体项没有来源时报错的问题（[@j-stienstra] - [#67697]）（[jellyfin docs]）
+- 为 Season 添加配置流程（[@frenck] - [#67413]）（[season docs]）（值得注意）（配置流程）
+- 将 PyTurboJPEG 更新到 1.6.6（[@frenck] - [#67800]）（[camera docs]）（[stream docs]）（依赖项）
+- 调整 Sensibo 的诊断（[@gjohansson-ST] - [#67764]）（[sensibo docs]）
+- 将 samsungtvws 升级到 2.3.0（[@epenet] - [#67821]）（[samsungtv docs]）（依赖项）
+- 调整 SamsungTV 中的 websocket 网桥日志记录（[@epenet] - [#67809]）（[samsungtv docs]）
+- 添加 Kaleidescape 集成（[@SteveEasley] - [#67711]）（[kaleidescape docs]）（新集成）
+- 回滚"添加 update 集成（#66552）"（[@ludeeus] - [#67641]）（[default_config docs]）（[update docs]）
+- 从 powerview 中移除未使用的导入代码（[@bdraco] - [#67834]）（[hunterdouglas_powerview docs]）
+- 为 Yamaha MusicCast 添加媒体源支持（[@balloob] - [#67572]）（[yamaha_musiccast docs]）（值得注意）
+- 调整 yale_smart_alarm 的诊断（[@gjohansson-ST] - [#67761]）（[yale_smart_alarm docs]）
+- 修复 todoist 解析日历事件截止日期的问题（[@boralyl] - [#65403]）
+- 将按键序列移至 SamsungTV 的网桥（[@epenet] - [#67762]）（[samsungtv docs]）
+- 在 upnp 中启用基本类型检查（[@epenet] - [#66253]）（[upnp docs]）
+- 修复 SamsungTV 配置流程中的 SSDP 唯一 ID（[@epenet] - [#67811]）（[samsungtv docs]）
+- 调整 SamsungTV 中的 get_mac 例程（[@epenet] - [#67804]）（[samsungtv docs]）
+- 调整 SamsungTV 中 TheFrame 的关机（[@epenet] - [#67841]）（[samsungtv docs]）
+- 调整 SamsungTV 中的配置条目匹配（[@epenet] - [#67842]）（[samsungtv docs]）
+- 添加 homekit pm 类型传感器（[@lesterlo] - [#46060]）（[homekit docs]）（值得注意）
+- 简化 SamsungTV 中的 SSDP 发现（[@epenet] - [#67843]）（[samsungtv docs]）
+- 在 SamsungTV 中批量发送命令（[@epenet] - [#67847]）（[samsungtv docs]）
+- 修复 profiler 在 repr 失败时转储对象的问题（[@bdraco] - [#67674]）（[profiler docs]）
+- 为 bosch_shc 集成添加开关平台（[@tschamm] - [#62315]）（[bosch_shc docs]）（新平台）
+- 添加 Shelly gen2 窗帘支持（[@thecode] - [#67705]）（[shelly docs]）（值得注意）
+- 修复 SamsungTV 中的重新认证触发器（[@epenet] - [#67850]）（[samsungtv docs]）
+- 移除 bosch_shc 开关多余的切换方法（[@tschamm] - [#67851]）（[bosch_shc docs]）
+- 添加 MQTT 通知平台（[@jbouwh] - [#64728]）（[mqtt docs]）（新平台）
+- 将 PyAV 升级到 v9.0.0（[@uvjustin] - [#67848]）（[stream docs]）（依赖项）
+- 使 Google 日历加载以 API 为中心，而不是从 yaml 加载（[@allenporter] - [#67722]）（[google docs]）
+- 允许发现更新 SamsungTV 中无效的唯一 ID（[@epenet] - [#67859]）（[samsungtv docs]）
+- 添加 Airzone HVAC 分区系统（[@Noltari] - [#67666]）（[airzone docs]）（新集成）
+- 为 Mazda 集成添加按钮实体（[@bdr99] - [#67597]）（[mazda docs]）（破坏性变更）
+- 为 Z-Wave.Me 集成添加警报器（[@PoltoS] - [#67200]）（[zwave_me docs]）
+- 完成 #59781 的风扇速度过渡（[@bdraco] - [#67743]）（[fan docs]）（破坏性变更）
+- 定时器代码清理（[@raman325] - [#67604]）（[timer docs]）
+- 重构 helper_config_entry_flow（[@emontnemery] - [#67895]）（[switch docs]）（[group docs]）
+- 将自己从 Samsung TV 代码所有者中移除（[@escoand] - [#67903]）（[samsungtv docs]）
+- 在 onboarding 测试中模拟 Radio Browser 条目设置（[@frenck] - [#67905]）（[onboarding docs]）
+- 从 group 中移除未使用的常量（[@emontnemery] - [#67910]）（[group docs]）
+- 在 Shelly 测试中使用 import 而不是 hass（[@thecode] - [#67909]）（[shelly docs]）
+- 将 volvooncall 升级到 0.10.0（[@cdce8p] - [#67918]）（[volvooncall docs]）（依赖项）
+- 处理 Airzone PR 的后期评审意见并修复华氏温度（[@Noltari] - [#67904]）（[airzone docs]）
+- 移除 2021.4 中已弃用的 "device_state_attributes" 的兼容性（[@bdraco] - [#67837]）（破坏性变更）
+- 修正 convert_time_to_isodate 的类型（[@eifinger] - [#67846]）（[here_travel_time docs]）
+- 为二进制传感器分组添加配置流程（[@emontnemery] - [#67802]）（[group docs]）（值得注意）
+- 添加 switch_as_x 集成（[@emontnemery] - [#67878]）（[switch docs]）（[switch_as_x docs]）（新集成）（值得注意）
+- 使用通用 SamsungTVBridge 作为 SamsungTV 的类型提示（[@epenet] - [#67942]）（[samsungtv docs]）
+- 移除未使用的常量（[@SteveEasley] - [#67932]）（[kaleidescape docs]）
+- 为 Kaleidescape 添加传感器平台（[@SteveEasley] - [#67884]）（[kaleidescape docs]）（新平台）
+- 使选择器与前端更新保持一致（[@emontnemery] - [#67906]）
+- 添加用于设置辅助元素配置条目名称的辅助函数（[@emontnemery] - [#67950]）（[switch_as_x docs]）
+- 处理 switch_as_x 测试的评审意见（[@emontnemery] - [#67951]）（[switch_as_x docs]）
+- 防止递归脚本调用导致死锁（[@emontnemery] - [#67861]）（[script docs]）
+- 升级到 boschshcpy==0.2.30（[@tschamm] - [#67965]）（[bosch_shc docs]）
+- 在 switch_as_x 中监听实体注册表事件以获取包装的开关（[@emontnemery] - [#67962]）
+- 将 switch_as_x 实体添加到包装开关的设备（[@emontnemery] - [#67961]）（[switch_as_x docs]）
+- 记录发送本地消息的设备 IP（[@balloob] - [#67987]）（[google_assistant docs]）
+- 为 LG Netcast 添加 DeviceClass TV（[@Drafteed] - [#67999]）（[lg_netcast docs]）
+- Modbus 空调覆盖率达 100%（[@janiversen] - [#67396]）（[modbus docs]）
+- 从 discover 检查中移除 pragma。（[@janiversen] - [#68002]）（[modbus docs]）
+- 将 mypy 升级到 0.940（[@cdce8p] - [#68007]）（[flux_led docs]）（[co2signal docs]）（[energy docs]）（[unifiprotect docs]）（依赖项）
+- 重构可用的 Sonos 音源（[@jjlawren] - [#67931]）（[sonos docs]）（破坏性变更）
+- 为 Sensibo 添加选择实体（[@gjohansson-ST] - [#67741]）（[sensibo docs]）
+- 为 Mazda 集成添加二进制传感器（[@bdr99] - [#64604]）（[mazda docs]）（新平台）（依赖项）
+- Motion blinds 支持直连 Wi-Fi 窗帘（[@starkillerOG] - [#67372]）（[motion_blinds docs]）（依赖项）
+- 添加基本的 rfxtrx 诊断（[@elupus] - [#67671]）（[rfxtrx docs]）
+- 清理 Efergy（[@tkdrob] - [#67755]）（[efergy docs]）
+- 修复 Context.user_id 的类型标注（[@bdraco] - [#68019]）（[google_assistant docs]）
+- 拆分备份管理器中的同步函数（[@ludeeus] - [#67428]）（[backup docs]）
+- 在 rest_command 中打印客户端错误（[@hmmbob] - [#67900]）（[rest_command docs]）
+- 为 deconz_device 添加类型标注（[@Kane610] - [#67501]）（[deconz docs]）
+- Websocket api 订阅实体（与 state_changed 事件相比负载减少约 80% 以上）（[@bdraco] - [#67891]）（[websocket_api docs]）
+- 调整 SamsungTV 中 ms.remote.control 的错误日志记录（[@epenet] - [#67988]）（[samsungtv docs]）
+- 为 Uptime 添加配置流程（[@frenck] - [#67408]）（[uptime docs]）（值得注意）（配置流程）
+- 为 Home Connect 洗碗机添加预冲洗功能（[@slovenec88] - [#63536]）（[home_connect docs]）
+- 移除已弃用的 PiFace Digital I/O（PFIO）集成（[@frenck] - [#67282]）（[rpi_pfio docs]）（破坏性变更）
+- 移除已弃用的 PCAL9535A I/O 扩展器集成（[@frenck] - [#67274]）（[pcal9535a docs]）（破坏性变更）
+- subscribe_entities 的小幅代码质量改进（[@bdraco] - [#68026]）（[websocket_api docs]）
+- 修复 modbus 重载服务（[@janiversen] - [#68040]）（[modbus docs]）
+- 清理 - 将 Shelly 日志记录器移至 const（[@thecode] - [#68046]）（[shelly docs]）
+- 将 python-juicenet 升级到 1.1.0（[@jesserockz] - [#67992]）（[juicenet docs]）（依赖项）
+- 移除不支持宽/高的摄像头平台的旧版兼容性（[@bdraco] - [#68039]）（[camera docs]）（破坏性变更）
+- 添加用于控制 SleepIQ 执行器位置的数字实体（[@mfugate1] - [#67770]）（[sleepiq docs]）
+- 为 Sensibo 的运动传感器添加传感器（[@gjohansson-ST] - [#67748]）（[sensibo docs]）（新平台）
+- 从订阅实体中移除不必要的权限检查（[@bdraco] - [#68044]）（[websocket_api docs]）
+- 修复开关灯将自己添加到设备的问题（[@balloob] - [#68060]）（[switch_as_x docs]）
+- 迁移使用睡眠者名称而非睡眠者 ID 的 SleepIQ 唯一 ID（[@mfugate1] - [#68062]）（[sleepiq docs]）
+- 将前端升级至 20220312.0（[@balloob] - [#68061]）（[frontend docs]）（依赖项）
+- 为 Kaleidescape 集成添加 remote 平台（[@SteveEasley] - [#67959]）（[kaleidescape docs]）（new-platform）
+- 为 Mazda 集成添加 switch 平台（[@bdr99] - [#68025]）（[mazda docs]）（breaking-change）（new-platform）
+- 将 google-cloud-pubsub 更新至 2.11.0（[@allenporter] - [#68074]）（[google_pubsub docs]）（依赖项）
+- 为 Switch as X 添加基础实体（[@frenck] - [#68057]）（[switch_as_x docs]）
+- 将 sqlalchemy 更新至 1.4.32（[@frenck] - [#68075]）（[recorder docs]）（[webostv docs]）（[sql docs]）（依赖项）
+- 将 sentry-sdk 更新至 1.5.7（[@frenck] - [#68077]）（[sentry docs]）（依赖项）
+- 将 google-cloud-texttospeech 更新至 2.11.0（[@frenck] - [#68076]）（[google_cloud docs]）（依赖项）
+- 将 wled 更新至 0.13.1（[@frenck] - [#68084]）（[wled docs]）（依赖项）
+- 清理 SleepIQ 迁移（[@mfugate1] - [#68092]）（[sleepiq docs]）
+- 对 Switch as X 的小幅改进（[@frenck] - [#68079]）（[switch_as_x docs]）
+- 将 freezegun 更新至 1.2.0（[@frenck] - [#68090]）（依赖项）
+- 将 plugwise 模块更新至 0.16.8（[@CoMPaTech] - [#68082]）（[plugwise docs]）（依赖项）
+- 将 slixmpp 更新至 1.8.0.1（[@Junker] - [#68080]）（[xmpp docs]）（依赖项）
+- 移除 emoji 中未使用的类型（[@frenck] - [#68091]）
+- 将 Pure 设备添加到 Sensibo（[@gjohansson-ST] - [#67695]）（[sensibo docs]）
+- 从 states/events 表中移除未使用的列（[@bdraco] - [#68078]）（[recorder docs]）
+- 为 Sensibo 添加 binary_sensor 平台（[@gjohansson-ST] - [#68088]）（[sensibo docs]）（new-platform）
+- 在配置开始时添加 intellifire UDP 发现（[@jeeftor] - [#67002]）（[intellifire docs]）
+- 为 WLED 测试中启用禁用实体添加 fixture（[@frenck] - [#68087]）（[wled docs]）
+- 将 pytest 更新至 7.1.0（[@frenck] - [#68108]）（依赖项）
+- 将 pyupgrade 更新至 v2.31.1（[@frenck] - [#68110]）（依赖项）
+- 清理 Whois 测试，使用 entity_registry_enabled_by_default fixture（[@frenck] - [#68113]）（[whois docs]）
+- 仅在可用时创建 WLED 电流传感器（[@frenck] - [#68116]）（[wled docs]）
+- 为 Switch as X 添加 cover 平台（[@frenck] - [#68107]）（[switch_as_x docs]）（new-platform）
+- 为 Switch as X 添加 siren 平台（[@frenck] - [#68118]）（[switch_as_x docs]）（new-platform）
+- 为 Switch as X 添加 Fan 平台（[@frenck] - [#68122]）（[switch_as_x docs]）（new-platform）
+- 移除已弃用的 OpenZWave 集成（[@frenck] - [#68054]）（[ozw docs]）（breaking-change）
+- 为 deCONZ device_trigger 添加类型标注（[@Kane610] - [#67496]）（[deconz docs]）
+- 为 tox 设置 isolated_build = True（[@mfugate1] - [#67238]）
+- 为 deconz_event 添加类型标注（[@Kane610] - [#67497]）（[deconz docs]）
+- 为 Switch as X 添加 Lock 平台（[@frenck] - [#68123]）（[switch_as_x docs]）（new-platform）
+- 将 SSDP 未能设置监听器的警告降级为调试（[@thecode] - [#68129]）（[ssdp docs]）
+- 完成 deCONZ 集成部分平台的类型标注（[@Kane610] - [#67494]）（[deconz docs]）
+- 将 Rova 升级至 0.3.0（[@GidoHakvoort] - [#67688]）（[rova docs]）（依赖项）
+- 修复具有多个网络接口的 Magic Home 设备（[@bdraco] - [#68029]）（[flux_led docs]）
+- 隐藏 switch_as_x 跟踪的实体（[@emontnemery] - [#67949]）（[switch_as_x docs]）（noteworthy）
+- 为 openhome 添加媒体源支持（[@balloob] - [#67566]）（[openhome docs]）（noteworthy）
+- 将 pytest-xdist 更新至 2.5.0（[@frenck] - [#68135]）（依赖项）
+- 恢复基于触发器的模板二进制传感器的状态（[@emontnemery] - [#67538]）（[template docs]）（breaking-change）（noteworthy）
+- 为 unifiprotect 添加媒体源支持（[@balloob] - [#67570]）（[unifiprotect docs]）（noteworthy）
+- 确保 WiZ 在标题更改时重新加载（[@bdraco] - [#68147]）（[wiz docs]）
+- 确保标题更改时重新加载 flux_led（[@bdraco] - [#68146]）（[flux_led docs]）
+- 微调 config entity_registry 测试（[@emontnemery] - [#68141]）（[config docs]）
+- 将 volkszahler 升级至 0.3.2（[@bbr111] - [#67958]）（[volkszaehler docs]）（依赖项）
+- 使用配置流程更新 Google 日历集成（[@allenporter] - [#68010]）（[google docs]）（config-flow）
+- 在 SamsungTV try_connect 中处理 ConnectionClosed（[@epenet] - [#68125]）（[samsungtv docs]）
+- 移除未使用的 TypeVars（[@cdce8p] - [#68155]）（[dlna_dmr docs]）（[vlc_telnet docs]）
+- 清理 onewire 配置流程代码（[@droberg] - [#67970]）（[onewire docs]）
+- 防止添加用作次要控制器的 plugwise 产品（[@CoMPaTech] - [#68098]）（[plugwise docs]）
+- 改进 sonos 错误装饰器的类型标注（[@cdce8p] - [#67199]）（[sonos docs]）
+- 不从核心模块导入 TypeVars（[@cdce8p] - [#68154]）（[zha docs]）
+- 修复 deconz 类型标注（[@Kane610] - [#68143]）（[deconz docs]）
+- 将 flake8-comprehensions 更新至 3.8.0（[@frenck] - [#68164]）（依赖项）
+- 将 twentemilieu 更新至 0.6.0（[@frenck] - [#68171]）（[twentemilieu docs]）（依赖项）
+- 防止在关闭时启动脚本运行（[@emontnemery] - [#68170]）
+- 修复 met 的 TypeVar 用法（[@cdce8p] - [#68152]）（[met docs]）
+- 修复停止排队脚本时的死锁（[@emontnemery] - [#68175]）
+- 从目标中排除隐藏实体（[@emontnemery] - [#68149]）（noteworthy）
+- 在测试中禁用 recorder 的夜间任务（[@emontnemery] - [#68188]）（[recorder docs]）
+- 将 gTTS 升级至 2.2.4（[@leranp] - [#68180]）（[google_translate docs]）
+- 清理 twitch（[@tkdrob] - [#67595]）（[twitch docs]）
+- 对 switch_as_x 测试的小幅调整（[@emontnemery] - [#68195]）（[switch_as_x docs]）
+- 对 group 测试的小幅调整（[@emontnemery] - [#68196]）（[group docs]）
+- 不再阻止自动化触发自身（[@emontnemery] - [#68178]）（[automation docs]）（[script docs]）
+- 替换 deCONZ 设备触发器测试中的 hass 辅助元素调用（[@Kane610] - [#68197]）（[deconz docs]）
+- 当唯一 ID 已配置时更新 SMA 配置条目（[@frenck] - [#68179]）（[sma docs]）
+- 为 august 添加诊断（[@bdraco] - [#68157]）（[august docs]）
+- 添加备份平台支持（[@ludeeus] - [#68182]）（[backup docs]）
+- IntelliFire 诊断错误传感器（[@jeeftor] - [#67403]）（[intellifire docs]）（依赖项）
+- 为 nexia 添加诊断支持（[@bdraco] - [#68215]）（[nexia docs]）
+- 添加 Z-Wave 恒温器风扇实体（[@EiNSTeiN-] - [#65865]）（[zwave_js docs]）
+- 验证 TTS 基础 URL（[@balloob] - [#68212]）（[tts docs]）
+- 将 aioairzone 更新至 v0.1.0（[@Noltari] - [#68194]）（[airzone docs]）（依赖项）
+- 在 Hassfest 清单插件中使用 Platform StrEnum（[@frenck] - [#68234]）
+- 为辅助元素集成配置流程添加脚手架（[@emontnemery] - [#67803]）
+- 修复 vicare 目标温度和当前温度的精度（[@oischinger] - [#66456]）（[vicare docs]）
+- 修复 Sonos 上的 Spotify 播客和 Plex `allow_multiple`（[@jjlawren] - [#68131]）（[sonos docs]）（依赖项）
+- 改进 Discord 集成的日志记录（[@d6e] - [#68160]）（[discord docs]）
+- 添加对菜单步骤的支持（[@balloob] - [#68203]）
+- 将 PyNaCl 升级至 1.5.0（[@raman325] - [#68226]）（[owntracks docs]）（[mobile_app docs]）（依赖项）
+- 20220316.0（[@zsarnett] - [#68276]）（[frontend docs]）
+- 将 samsungtvws 升级至 2.4.0（[@epenet] - [#68225]）（[samsungtv docs]）（依赖项）
+- 在云状态中添加订阅是否处于活动状态（[@balloob] - [#68266]）（[cloud docs]）
+- 更改 SNMP 组件中操作的默认超时（[@wchan-ranelagh] - [#68230]）（[snmp docs]）
+- 添加 amberelectric 价格描述符（[@madpilot] - [#67981]）（[amberelectric docs]）
+- 将根节点重命名为集成名称（[@elupus] - [#68214]）（[arcam_fmj docs]）
+- 将根媒体文件夹重命名为集成名称（[@elupus] - [#68213]）（[philips_js docs]）
+- 移除重复的（部分）pytest 任务（[@cdce8p] - [#68221]）
+- 改进辅助元素流程脚手架的字符串（[@emontnemery] - [#68257]）
+- 更正电能表的命名（[@gigatexel] - [#68290]）（[dsmr docs]）
+- 将 TypeVars 设为私有（1）（[@cdce8p] - [#68205]）（[diagnostics docs]）
+- 将 TypeVars 设为私有（2）（[@cdce8p] - [#68206]）
+- 将 TypeVars 设为私有（3）（[@cdce8p] - [#68207]）
+- 在发现过程中跳过不受支持的 LIFX 开关（[@Djelibeybi] - [#67726]）（[lifx docs]）
+- 在 SamsungTV 中使 new_token_callback 更通用（[@epenet] - [#67990]）（[samsungtv docs]）
+- 将 geo_json_events 迁移到异步库（[@exxamalte] - [#68236]）（[geo_json_events docs]）
+- 规范化在 Sonos 上将 Plex 媒体加入队列（[@jjlawren] - [#68132]）（[sonos docs]）
+- 改进 Plex 媒体搜索失败的反馈（[@jjlawren] - [#67493]）（[plex docs]）
+- 将 async-upnp-client 升级至 0.27.0（[@StevenLooman] - [#68310]）（[upnp docs]）（[yeelight docs]）（[dlna_dmr docs]）（[ssdp docs]）（[dlna_dms docs]）（依赖项）
+- 将前端升级至 20220317.0（[@zsarnett] - [#68314]）（[frontend docs]）
+- 在 generic camera 测试中不直接访问 hass.data。（[@davet2001] - [#68316]）（[generic docs]）
+- 在 recorder 中运行非 EventTasks 之前提交所有待处理的更改（[@bdraco] - [#68287]）（[recorder docs]）
+- 将 plexapi 升级至 4.10.1（[@jjlawren] - [#68313]）（[plex docs]）（依赖项）
+- 添加 zha 类型标注 [api]（1）（[@cdce8p] - [#68220]）（[zha docs]）
+- 为触发器添加变量支持（[@balloob] - [#68275]）（noteworthy）
+- 为 integration 传感器添加配置流程（[@emontnemery] - [#68288]）（[integration docs]）（noteworthy）（config-flow）
+- 为数据库操作使用专用执行器池（[@bdraco] - [#68105]）（[recorder docs]）（[history docs]）（[logbook docs]）（[plant docs]）
+- 为 sun 添加配置流程（[@emontnemery] - [#68295]）（[sun docs]）（noteworthy）（config-flow）
+- 微调选择器（[@emontnemery] - [#68267]）
+- 将 attrs 分离到另一个表中（减小数据库大小）（[@bdraco] - [#68224]）（[recorder docs]）（breaking-change）
+- 修复统计功能在事件循环中进行 I/O 的问题（[@bdraco] - [#68315]）（[statistics docs]）
+- 为 derivative 传感器添加配置流程（[@emontnemery] - [#68268]）（[derivative docs]）（noteworthy）（config-flow）
+- 为 UptimeRobot 添加 switch 平台（[@chemelli74] - [#65394]）（[uptimerobot docs]）（breaking-change）（new-platform）
+- 移除已弃用的（旧）Z-Wave 集成（[@frenck] - [#67221]）（[zwave docs]）（[config docs]）（breaking-change）
+- 为 stream 的 Stream 对象添加诊断（[@allenporter] - [#68020]）（[stream docs]）
+- 在 LazyState 中缓存属性解析（[@bdraco] - [#68232]）（[recorder docs]）
+- 将 mypy 更新至 0.941（[@frenck] - [#68305]）（依赖项）
+- 添加对 Sonos 低音炮增益控制的支持（[@jjlawren] - [#68334]）（[sonos docs]）
+- 添加 zha 类型标注 [api]（2）（[@cdce8p] - [#68335]）（[zha docs]）
+- 从 trafikverket_weatherstation 中移除已弃用的 YAML 配置（[@tkdrob] - [#68336]）（[trafikverket_weatherstation docs]）（breaking-change）
+- 将 powerwall 属性传感器改为独立的传感器（[@bdraco] - [#68345]）（[powerwall docs]）（breaking-change）
+- 将 Lovelace 重命名为仪表盘（[@frenck] - [#68346]）（[lovelace docs]）（noteworthy）
+- 添加 zha 类型标注 [core.group]（[@cdce8p] - [#68350]）（[zha docs]）
+- 添加 zwave_js 风扇预设模式并为 Inovelli LZW36 启用它们（[@mkowalchuk] - [#60947]）（[zwave_js docs]）（breaking-change）
+- 对 zwave_js 诊断中的数据进行脱敏（[@raman325] - [#68348]）（[zwave_js docs]）
+- 添加新的 tomorrow.io 集成以替换 Climacell（[@raman325] - [#68156]）（[climacell docs]）（[tomorrowio docs]）（breaking-change）（new-integration）
+- 将 python-smarttub 依赖项升级至 0.0.30（[@swbradshaw] - [#68356]）（[smarttub docs]）（依赖项）
+- 将 pytest 更新至 7.1.1（[@frenck] - [#68366]）（依赖项）
+- 添加 zha 类型标注 [core.discovery]（1）（[@cdce8p] - [#68359]）（[zha docs]）
+- 将 sentry-sdk 更新至 1.5.8（[@frenck] - [#68367]）（[sentry docs]）（依赖项）
+- 将 zwave_js 脱敏键从元组改为集合（[@raman325] - [#68375]）（[zwave_js docs]）
+- 在空闲超时时将流标记为可用（[@allenporter] - [#68380]）（[stream docs]）
+- 将 broadlink 升级至 0.18.1（[@felipediel] - [#68391]）（[broadlink docs]）（依赖项）
+- 修复移除 state_attributes 时 FOREIGN KEY 约束失败的问题（[@bdraco] - [#68364]）（[recorder docs]）
+- 添加 Airzone 协调器测试（[@Noltari] - [#68384]）（[airzone docs]）
+- 不再使用 hass.helpers（[@balloob] - [#68393]）
+- 当属性已在缓存中时避免对其进行哈希处理（[@bdraco] - [#68395]）（[recorder docs]）
+- 将 pyaussiebb 更新至 0.0.14（[@yaleman] - [#68293]）（[aussie_broadband docs]）（依赖项）
+- 简化测试中的时区设置（[@emontnemery] - [#68330]）
+- 修复 CI 文件更改过滤器（[@cdce8p] - [#68351]）
+- 为 Subaru 集成添加车门锁（[@G-Two] - [#52852]）（[subaru docs]）（new-platform）
+- 当传入 `no_attributes` 时避免在 history API 中选择属性（[@bdraco] - [#68352]）（[recorder docs]）（[history docs]）
+- 将未建立索引的 domain 查询转换为 entity_id 查询（[@bdraco] - [#68404]）（[recorder docs]）（[history docs]）（[logbook docs]）（breaking-change）
+- 为 Recorder 池添加关闭保护，以防没有连接（[@bdraco] - [#68407]）（[recorder docs]）
+- 将 device_id 添加到 ESPHome 事件数据中（[@jesserockz] - [#68408]）（[esphome docs]）
+- 为 Z-Wave.Me 集成添加 Cover（[@PoltoS] - [#68233]）（[zwave_me docs]）（new-platform）
+- 修复 pip_check（[@cdce8p] - [#68421]）（依赖项）
+- 将 simplisafe-python 升级至 2022.03.0（[@bachya] - [#68424]）（[simplisafe docs]）（依赖项）
+- 将 yale_smart_alarm 添加到严格类型标注（[@gjohansson-ST] - [#68422]）（[yale_smart_alarm docs]）
+- 移除 SmartHab 集成（[@outadoc] - [#67874]）（[smarthab docs]）（breaking-change）
+- 将 aioridwell 升级至 2022.03.0（[@bachya] - [#68423]）（[ridwell docs]）（依赖项）
+- 为 Twente Milieu 添加 calendar 平台（[@frenck] - [#68190]）（[twentemilieu docs]）（new-platform）
+- 修复使用 Postgresql 迁移到 schema v25 的问题（[@bdraco] - [#68426]）（[recorder docs]）
+- 微调 hassfest codeowners 脚本（[@tkdrob] - [#68382]）
+- 通过 YAML 为 integration 组件添加 unique_id（[@dgomes] - [#68435]）（[integration docs]）
+- 如果引用的实体不支持该服务则引发异常（[@balloob] - [#68394]）（breaking-change）
+- Intellifire DHCP 自动发现（[@jeeftor] - [#67053]）（[intellifire docs]）
+- 改进 process_play_media_url 的错误处理（[@balloob] - [#68322]）（[media_player docs]）
+- 修复 logbook 测试（[@bdraco] - [#68443]）（[logbook docs]）
+- 添加集成类型（[@balloob] - [#68349]）（[config docs]）（[derivative docs]）
+- 在 Utility Meter 中采用 SelectEntity（[@dgomes] - [#55690]）（[utility_meter docs]）（breaking-change）
+- 改进 `CoordinatorEntity` 类型标注（[@cdce8p] - [#68441]）
+- 添加 update 实体平台（[@frenck] - [#68248]）（[update docs]）（new-integration）
+- 更新协调器类型标注（2）[e-f]（[@cdce8p] - [#68462]）
+- 更新协调器类型标注（3）[g-n]（[@cdce8p] - [#68463]）
+- 更新协调器类型标注（6）[t-v]（[@cdce8p] - [#68466]）
+- 根据功能更改 update 的默认实体类别（[@frenck] - [#68455]）（[update docs]）
+- 更新协调器类型标注（4）[o-p]（[@cdce8p] - [#68464]）（[octoprint docs]）（[philips_js docs]）（[pvoutput docs]）（[pvpc_hourly_pricing docs]）（[omnilogic docs]）（[overkiz docs]）（[p1_monitor docs]）（[open_meteo docs]）
+- 更新协调器类型标注（5）[r-s]（[@cdce8p] - [#68465]）
+- 更新协调器类型标注（7）[w-z]（[@cdce8p] - [#68467]）（[wemo docs]）（[xiaomi_miio docs]）（[yamaha_musiccast docs]）（[yale_smart_alarm docs]）（[wled docs]）（[xbox docs]）（[wallbox docs]）
+- 为 WLED 添加 update 平台（[@frenck] - [#68454]）（[wled docs]）（breaking-change）
+- 更新协调器类型标注（1）[a-c]（[@cdce8p] - [#68442]）
+- 将 WLED 更新标题移至类属性（[@frenck] - [#68470]）（[wled docs]）
+- 在标签上触发完整 CI 运行（[@cdce8p] - [#68469]）
+- 跟踪地理位置区域中的人数（[@frenck] - [#68473]）（[zone docs]）（noteworthy）
+- 将 asyncsleepiq 升级至 1.2.0（[@mfugate1] - [#68438]）（[sleepiq docs]）（依赖项）
+- 从 pvoutput 传感器中移除多余的属性（[@bdraco] - [#68481]）（[pvoutput docs]）（breaking-change）
+- 为 Plugwise 添加 select 平台（[@CoMPaTech] - [#68303]）（[plugwise docs]）（breaking-change）
+- 在媒体浏览器中支持多个 Plex 服务器（[@jjlawren] - [#68321]）（[sonos docs]）（[plex docs]）（breaking-change）
+- 改进测试中的 recorder 设置（[@emontnemery] - [#68333]）（[demo docs]）
+- 添加 PECO 停电计数器集成（[@IceBotYT] - [#65194]）（[peco docs]）（new-integration）
+- 添加 API 端点 get_statistics_metadata（[@pszafer] - [#68471]）（[recorder docs]）（[history docs]）（[sensor docs]）
+- 将 emonitor 的 extra_state_attributes 分离为独立的传感器（[@bdraco] - [#68479]）（[emonitor docs]）（breaking-change）
+- 为 tplink 灯带添加对效果的支持（[@bdraco] - [#65166]）（[tplink docs]）（noteworthy）
+- 弃用 mysensors 的 YAML 配置（[@MartinHjelmare] - [#68504]）（[mysensors docs]）（breaking-change）
+- 为 SamsungTV 加密型号添加基本支持（[@epenet] - [#68500]）（[samsungtv docs]）（noteworthy）
+- 为 threshold 二进制传感器添加配置流程（[@emontnemery] - [#68238]）（[threshold docs]）（config-flow）
+- 允许隐藏和取消隐藏分组（group）成员（[@emontnemery] - [#68192]）（[group docs]）（noteworthy）
+- 为 Supervisor 集成添加 update 平台（[@ludeeus] - [#68475]）（[hassio docs]）（breaking-change）
+- 回退"添加 MQTT notify 平台（#64728）"（[@jbouwh] - [#68505]）（[mqtt docs]）
+- 澄清 Tailscale 集成不做什么（[@frenck] - [#68499]）（[tailscale docs]）
+- 弃用 Dune HD 的 YAML 配置（[@tkdrob] - [#68381]）（[dunehd docs]）（breaking-change）
+- 移除 eight_sleep 已弃用的配置选项（[@raman325] - [#68495]）（[eight_sleep docs]）（breaking-change）
+- 将 actions/cache 从 2.1.7 升级到 3（@dependabot - [#68496]）（依赖项）
+- 为 Alert 集成添加类型标注（[@frenck] - [#68365]）（[alert docs]）
+- 在 analytics 中添加用于证书使用的布尔值（[@ludeeus] - [#68254]）（[analytics docs]）（new-integration）（noteworthy）
+- 在 tplink 诊断中使用新的 internal_state 属性（[@bdraco] - [#68497]）（[tplink docs]）
+- 添加 zha 类型标注 [core.gateway]（1）（[@cdce8p] - [#68397]）（[zha docs]）
+- 添加 zha 类型标注 [core.channels]（[@cdce8p] - [#68377]）（[zha docs]）
+- 添加 zha 类型标注 [api]（3）（[@cdce8p] - [#68353]）（[zha docs]）
+- 为灯光分组（light group）添加 all 选项（[@JeffResc] - [#68447]）（[group docs]）
+- 修复 tuya 双通道调光器模块（[@Waz-Cpt] - [#68109]）（[tuya docs]）
+- 为 MinecraftServer 集成添加世界消息/MOTD 支持（[@itjedi42] - [#66297]）（[minecraft_server docs]）
+- 将 plant 转换为使用 history API 访问数据库（[@bdraco] - [#68410]）（[plant docs]）
+- 从 history_states API 调用中移除不必要的属性选择（[@bdraco] - [#68409]）（[history_stats docs]）
+- 修复脚手架脚本（[@emontnemery] - [#68516]）
+- 更新以支持 Inovelli 设备的按钮按下事件日志（[@InovelliUSA] - [#68277]）（[zha docs]）（new-integration）
+- 默认禁用多余的 emonitor 传感器（[@bdraco] - [#68519]）（[emonitor docs]）
+- 添加 WS API 以调整不正确的能源统计（[@emontnemery] - [#65147]）（[recorder docs]）（[sensor docs]）
+- 将前端升级至 20220322.0（[@zsarnett] - [#68535]）（[frontend docs]）
+- 从 androidtv 中移除已弃用的 YAML 配置（[@tkdrob] - [#68339]）（[androidtv docs]）（breaking-change）
+- 在 zwave_js 设备诊断中导出实体（[@raman325] - [#68536]）（[zwave_js docs]）
+- 为 deluge 添加配置流程（[@tkdrob] - [#58789]）（[deluge docs]）（breaking-change）（config-flow）
+- 移除 Hue 集成中的色温变通方法（[@marcelveldt] - [#68531]）（[hue docs]）
+- 将 sqlalchemy 的 execute 从对迭代器使用 list() 改为使用 .all()（[@bdraco] - [#68540]）（[recorder docs]）
+- 将 freezegun 更新至 1.2.1（[@frenck] - [#68512]）（依赖项）
+- 缓存新写入的状态属性 ID（[@bdraco] - [#68355]）（[recorder docs]）
+- 将 samsungtvws 升级至 2.5.0（[@epenet] - [#68542]）（[samsungtv docs]）（依赖项）
+- 为 Forecast.Solar 添加逆变器容量（[@klaasnicolaas] - [#68263]）（[forecast_solar docs]）（依赖项）（noteworthy）
+- 修复不稳定的 datetime 测试（[@cdce8p] - [#68524]）
+- 修复 tplink 效果在重新打开时未恢复的问题（[@bdraco] - [#68533]）（[tplink docs]）
+- 从 homekit 中排除隐藏实体（[@emontnemery] - [#68552]）（[homekit docs]）（noteworthy）
+- 调整 Update 实体的备份类型（[@frenck] - [#68553]）（[hassio docs]）（[demo docs]）（[wled docs]）（[update docs]）（breaking-change）
+- 改进重新加载辅助元素的类型标注（[@MartinHjelmare] - [#68558]）
+- 从 alexa 中排除隐藏实体（[@emontnemery] - [#68555]）（[alexa docs]）（noteworthy）
+- 从 cloud 中排除隐藏实体（[@emontnemery] - [#68557]）（[cloud docs]）（noteworthy）
+- 从 google_assistant 中排除隐藏实体（[@emontnemery] - [#68554]）（[google_assistant docs]）（noteworthy）
+- 从 AndroidTV 中移除无用的 async_setup（[@ollo69] - [#68561]）（[androidtv docs]）
+- 将 isort 更新至 5.10.1（[@frenck] - [#68564]）（依赖项）
+- 更新 group 字符串（[@emontnemery] - [#68571]）（[group docs]）
+- 将 group 的初始配置流程步骤改为菜单（[@emontnemery] - [#68565]）（[group docs]）
+- 将 motionblinds 升级至 0.6.2（[@starkillerOG] - [#68570]）（[motion_blinds docs]）（依赖项）
+- 在依赖项升级后清理 SamsungTV（[@epenet] - [#68562]）（[samsungtv docs]）
+- 从 Awair 中移除已弃用的 YAML 配置（[@tkdrob] - [#68572]）（[awair docs]）（breaking-change）
+- Fronius - 将容量的单位从 Ah 更改为 Wh（[@JonasClever] - [#68543]）（[fronius docs]）
+- 为 wallbox 添加 Lock 平台（[@hesselonline] - [#68414]）（[wallbox docs]）（new-platform）
+- Motion 请求更新直至停止（[@starkillerOG] - [#68580]）（[motion_blinds docs]）
+- Hue 对分组灯光的聚合控制（[@marcelveldt] - [#68566]）（[hue docs]）（noteworthy）
+- 对 zwave_js 诊断中的用户码进行脱敏（[@raman325] - [#68515]）（[zwave_js docs]）
+- 在 SamsungTV 中使用回调获取 app_list（[@epenet] - [#68506]）（[samsungtv docs]）
+- 将 HelperFlowStep 重命名为 HelperFlowFormStep（[@emontnemery] - [#68583]）（[group docs]）（[integration docs]）（[threshold docs]）（[derivative docs]）（[switch_as_x docs]）
+- 对 recorder 的小幅清理（[@bdraco] - [#68551]）（[recorder docs]）
+- 为 Hue 灯光添加效果功能（[@marcelveldt] - [#68567]）（[hue docs]）（noteworthy）
+- 将 filter 切换为使用数据库执行器（[@bdraco] - [#68594]）（[filter docs]）
+- 添加 SleepIQ select 实体，用于床架预设位置（[@mfugate1] - [#68489]）（[sleepiq docs]）
+- 在 here_travel_time 中使用 DataUpdateCoordinator（[@eifinger] - [#61398]）（[here_travel_time docs]）
+- 更新 Times of the Day 测试以使用 freezegun（[@emontnemery] - [#68327]）（[tod docs]）
+- 将 pyaussiebb 升级至 0.0.15（[@yaleman] - [#68600]）（[aussie_broadband docs]）（依赖项）
+- 在统计元数据 WS 响应中包含 has_mean + has_sum（[@emontnemery] - [#68546]）（[recorder docs]）（[sensor docs]）
+- 将"移除所有灯光"选项从 group 配置流程中移出（[@frenck] - [#68609]）（[group docs]）
+- 为 Forecast.Solar 添加诊断支持（[@klaasnicolaas] - [#65063]）（[forecast_solar docs]）
+- 清理 async_dispatcher_connect 辅助元素的使用（[@frenck] - [#68613]）
+- 按字母顺序排列选择器（[@emontnemery] - [#68612]）
+- 在 WS recorder/get_statistics_metadata 中使用 recorder 线程池（[@emontnemery] - [#68615]）（[recorder docs]）
+- 清理 async_reproduce_state 辅助元素的使用（[@frenck] - [#68617]）
+- 仅在高级模式下显示灯光分组的 all 选项（[@emontnemery] - [#68610]）（[group docs]）
+- 修复 Lyric 在关闭状态下的温度设置（[@nprez83] - [#68573]）（[lyric docs]）
+- 为 SamsungTV H/J 型号添加命令支持（[@epenet] - [#68301]）（[samsungtv docs]）（noteworthy）
+- 将 grpcio 更新至 1.45.0（[@frenck] - [#68632]）（依赖项）
+- 为 times of the day 二进制传感器添加配置流程（[@emontnemery] - [#68246]）（[tod docs]）（config-flow）
+- 确保 recorder 统计在数据库执行器中处理注册表更新（[@bdraco] - [#68633]）（[recorder docs]）
+- 移除 recorder 中对 concurrent.futures 的直接使用（[@bdraco] - [#68593]）（[recorder docs]）
+- 修复数据库迁移进行期间的历史记录查询问题 ([@bdraco] - [#68598]) ([recorder docs])
+- Wallbox 移除不必要的 try..except ([@hesselonline] - [#68636]) ([wallbox docs])
+- 改进 Sensibo 的数据处理 ([@gjohansson-ST] - [#68419]) ([sensibo docs]) (dependency)
+- 将 jinja2 更新至 3.1.0 ([@frenck] - [#68625]) (dependency)
+- 移除未使用的常量 ([@farmio] - [#68646]) ([fronius docs])
+- 将 Unifi Protect 的最后触发时间属性迁移为独立实体 ([@bdraco] - [#68347]) ([unifiprotect docs]) (breaking-change)
+- 在配置流程中添加字段描述支持 ([@balloob] - [#68604]) ([derivative docs])
+- recorder 历史记录的类型标注与代码质量改进 ([@bdraco] - [#68647]) ([recorder docs])
+- Honeywell 外出温度 ([@rdfurman] - [#54704]) ([honeywell docs])
+- 将 mypy 更新至 0.942 ([@cdce8p] - [#68652]) (dependency)
+- 将 Blinkpy 升级至 0.19.0 ([@fronzbot] - [#68653]) ([blink docs]) (dependency)
+- 简化 zha IEEE 验证 schema ([@cdce8p] - [#68645]) ([zha docs])
+- 添加 zha 类型标注 [core.gateway] (2) ([@cdce8p] - [#68644]) ([zha docs])
+- 改进 zha websocket api 逻辑 ([@cdce8p] - [#68648]) ([zha docs])
+- 改进 zha 类型标注 [api] (4) ([@cdce8p] - [#68649]) ([zha docs])
+- 为 Wallbox 测试文件添加类型标注 ([@hesselonline] - [#68635]) ([wallbox docs])
+- 改进 zha 类型标注 [core.decorators] ([@cdce8p] - [#68650]) ([zha docs])
+- 为 filesize 实现配置流程 ([@gjohansson-ST] - [#67668]) ([filesize docs]) (breaking-change) (config-flow)
+- Motion 允许更改 IP ([@starkillerOG] - [#68589]) ([motion_blinds docs])
+- 将 asyncsleepiq 升级至 1.2.1 ([@mfugate1] - [#68680]) ([sleepiq docs]) (dependency)
+- 为 recorder util 添加严格类型标注 ([@bdraco] - [#68681]) ([recorder docs])
+- 将 pylint 更新至 2.13.0 ([@cdce8p] - [#68656]) (dependency)
+- 清理 async_update_entity 辅助函数的使用 ([@frenck] - [#68641])
+- pylint 更新后的清理工作 ([@cdce8p] - [#68657])
+- 添加 CONF_LOCATION 常量 ([@raman325] - [#68474])
+- 为 recorder 添加备份平台 ([@ludeeus] - [#68229]) ([recorder docs])
+- 将 objgraph 升级至 3.5.0 以修复性能分析器测试中的停滞 ([@bdraco] - [#68690]) ([profiler docs])
+- 更新 derivative 配置流程时间单位的标签 ([@emontnemery] - [#68665]) ([derivative docs])
+- 修复 filesize 的评审意见 ([@gjohansson-ST] - [#68703]) ([filesize docs])
+- 支持通过带集成 P1 读取器的 RFXtrx 读取 DSMR 数据 ([@rhpijnacker] - [#63529]) ([dsmr docs])
+- 拆分 filesize 的传感器 ([@gjohansson-ST] - [#68702]) ([filesize docs]) (breaking-change)
+- 为 fibaro 添加配置流程 ([@rappenze] - [#65203]) ([fibaro docs]) (breaking-change) (config-flow)
+- 将 androidtv 升级至 0.0.66（支持 Android 11）([@JeffLIrion] - [#68720]) (dependency) (noteworthy)
+- 修复 NMAP Tracker 配置流程中的拼写错误 ([@ntilley905] - [#68712]) ([nmap_tracker docs])
+- 为时长选择器添加 enable_day ([@frenck] - [#68705])
+- 根据前端变更更新选择器 ([@emontnemery] - [#68623])
+- 在入门引导测试中屏蔽 Met ([@frenck] - [#68732]) ([onboarding docs])
+- 暂缓弃用旧版 Nest API 兼容功能 ([@allenporter] - [#68715]) ([nest docs]) (breaking-change)
+- 将 pylint 更新至 2.13.2 ([@cdce8p] - [#68704]) (dependency)
+- 为日历集成添加更多类型标注 ([@allenporter] - [#68660]) ([calendar docs])
+- 在重新配置成功后更新 Huawei LTE 配置条目数据 ([@scop] - [#68727]) ([huawei_lte docs])
+- 从日历事件中移除部分偏移量复杂逻辑 ([@allenporter] - [#68724]) ([google docs]) ([calendar docs]) ([caldav docs]) (breaking-change)
+- 将 adb-shell 升级至 0.4.2 ([@JeffLIrion] - [#68742]) (dependency)
+- 添加 Airzone 空调平台 ([@Noltari] - [#67924]) ([airzone docs]) (new-platform)
+- 支持通过配置流程设置加密的 Samsung 电视 ([@bdraco] - [#68717]) ([samsungtv docs])
+- 添加 Airzone 二进制传感器平台 ([@Noltari] - [#68140]) ([airzone docs]) (new-platform)
+- 使用新的 samsungtv 异常来检测何时需要重新认证 ([@bdraco] - [#68762]) ([samsungtv docs])
+- 为 SamsungTV 添加 Upnp 音量控制/状态 ([@epenet] - [#68663]) ([samsungtv docs])
+- 从迁移中恢复 AndroidTV 实体名称 ([@ollo69] - [#68756]) ([androidtv docs])
+- 修复通知服务发现设置 ([@jbouwh] - [#68451]) ([notify docs])
+- 澄清时长选择器 ([@emontnemery] - [#68731])
+- 为 min_max 传感器添加配置流程 ([@emontnemery] - [#67807]) ([min_max docs]) (config-flow)
+- 为 Tankerkoenig 油价传感器添加状态类别 ([@mib1185] - [#68737]) ([tankerkoenig docs])
+- 支持查找 samsungtv MainTvAgent 服务位置 ([@bdraco] - [#68763]) ([samsungtv docs])
+- 在测试中屏蔽所有默认入门引导集成 ([@frenck] - [#68776]) ([onboarding docs])
+- 将 switch_as_x 标记为辅助元素集成 ([@emontnemery] - [#68779]) ([switch_as_x docs])
+- 将 integration 标记为辅助元素集成 ([@emontnemery] - [#68778]) ([integration docs])
+- 在测试中本地屏蔽 AirzoneLocalApi ([@Noltari] - [#68770]) ([airzone docs])
+- 不再为单个设备创建两个 zwave_js.lock 实体 ([@raman325] - [#68651]) ([zwave_js docs])
+- 将 aiowebostv 升级至 0.2.0 ([@thecode] - [#68773]) ([webostv docs]) (dependency)
+- 将 threshold 标记为辅助元素集成 ([@emontnemery] - [#68780]) ([threshold docs])
+- 添加开关分组 ([@frenck] - [#68528]) ([group docs]) (new-platform)
+- 将 light.switch 回退至 2022.3 ([@emontnemery] - [#68772]) ([switch docs])
+- 将 group 标记为辅助元素集成 ([@emontnemery] - [#68775]) ([group docs])
+- 为 SamsungTV 添加 OUI ([@epenet] - [#68771]) ([samsungtv docs])
+- 更新 climate.py ([@rforro] - [#68786]) ([zha docs])
+- 在 Overkiz 集成中升级依赖（pyoverkiz 至 1.3.12）([@iMicknl] - [#68788]) ([overkiz docs]) (dependency)
+- 修复 Overkiz 集成中的重新认证消息 ([@iMicknl] - [#68787]) ([overkiz docs])
+- 将 fibaro 断开连接的日志级别改为 debug ([@rappenze] - [#68783]) ([fibaro docs])
+- 移除 Huawei LTE YAML 配置支持的残留代码 ([@scop] - [#68728]) ([huawei_lte docs]) (breaking-change)
+- 为 AccuWeather 集成添加诊断平台 ([@bieniu] - [#68752]) ([accuweather docs])
+- 调整默认配置中 "default_config" 的注释 ([@wmarler] - [#68679])
+- 为 Google 日历事件响应格式添加测试覆盖 ([@allenporter] - [#68767]) ([google docs])
+- 处理 motion blinds 迟到的评审意见 ([@starkillerOG] - [#68793]) ([motion_blinds docs])
+- 强制辅助元素必须包含描述 ([@balloob] - [#68796]) ([derivative docs]) ([switch_as_x docs])
+- 禁止将品牌名称翻译用作步骤标题 ([@balloob] - [#68801])
+- 更新 SamsungTV 中的 REST api 模拟 ([@epenet] - [#68172]) ([samsungtv docs])
+- 通用 IP 摄像头配置流程 2 ([@davet2001] - [#52360]) ([generic docs]) (breaking-change) (config-flow)
+- 将测试中新出现的 DISABLED_USER 改为 RegistryEntryDisabler ([@scop] - [#68799]) ([tomorrowio docs]) ([homewizard docs])
+- 改进 caldav 测试，使用 API 而非实体方法 ([@allenporter] - [#68745]) ([caldav docs])
+- 在单独线程中运行 KNX 协议逻辑 ([@farmio] - [#68807]) ([knx docs])
+- 添加 zha 类型标注 [core.gateway] (3) ([@cdce8p] - [#68685]) ([zha docs])
+- 添加 zha 类型标注 [core.device] (1) ([@cdce8p] - [#68686]) ([zha docs])
+- 为 Overkiz 集成添加警报控制面板 ([@iMicknl] - [#67164]) ([overkiz docs]) (new-platform)
+- 使用 DmrDevice 与 SamsungTV 通信 ([@epenet] - [#68777]) ([samsungtv docs])
+- Motion Blinds DHCP 发现 ([@starkillerOG] - [#68809]) ([motion_blinds docs])
+- 将 aioairzone 更新至 v0.2.1 ([@Noltari] - [#68798]) ([airzone docs]) (dependency)
+- 为 trafikverket_weather 实现协调器 ([@gjohansson-ST] - [#65233]) ([trafikverket_weatherstation docs]) (breaking-change)
+- 使用新选择器更新核心服务文件 ([@frenck] - [#68810])
+- 默认禁用 Unifi Protect 最旧录像传感器 ([@bdraco] - [#68804]) ([unifiprotect docs])
+- 为 WeMo Insight 传感器使用设备属性 ([@esev] - [#63525]) ([wemo docs])
+- 从开关基类中移除能耗功能 ([@balloob] - [#68821]) ([switch docs]) ([mqtt docs]) ([wemo docs]) ([vera docs]) ([hive docs]) ([homematicip_cloud docs]) ([fibaro docs]) ([mfi docs]) ([mystrom docs]) ([dlink docs]) ([netio docs]) ([edimax docs]) ([elv docs]) ([aten_pe docs]) ([emulated_kasa docs]) (breaking-change)
+- 简化开关分组的 is_on 状态 ([@frenck] - [#68805]) ([group docs])
+- 移除 samsungtv 日志中不需要的 __repr__ ([@bdraco] - [#68817]) ([samsungtv docs])
+- 更新 samsungtv 的 iot_class ([@bdraco] - [#68812]) ([samsungtv docs])
+- 为 PECO 库添加静态类型标注支持 ([@IceBotYT] - [#68707]) ([peco docs]) (dependency)
+- 将 xknx 更新至 0.20.0 版本 ([@marvin-w] - [#68818]) ([knx docs]) (dependency)
+- 处理包含多位艺术家的 MPD 歌曲 ([@patagonaa] - [#68759]) ([mpd docs])
+- 修复 _abort_if_unique_id_configured 的类型标注 ([@scop] - [#68730])
+- 为 recorder 更多内部组件添加严格类型标注 ([@bdraco] - [#68689]) ([recorder docs])
+- 修复启动时的灯光状态 ([@syssi] - [#68606]) ([xiaomi_aqara docs])
+- 将 CONF_MODEL 添加到核心常量 ([@epenet] - [#68806]) ([samsungtv docs])
+- 添加更多属性 ([@DeerMaximum] - [#67135]) ([nina docs])
+- 为 mpd 流媒体添加时长支持 ([@yoedf] - [#66110]) ([mpd docs])
+- 移除 AndroidTV 配置流程中的 IP 地址检查 ([@ollo69] - [#68630]) ([androidtv docs])
+- 为 2 个新的 tuya TRV 添加预设 ([@MattWestb] - [#68576]) ([zha docs])
+- 优化 SamsungTV 中的 Upnp 事件处理 ([@epenet] - [#68828]) ([samsungtv docs])
+- 从 Plex 媒体浏览器自动恢复正在播放的项目 ([@jjlawren] - [#68494]) ([plex docs])
+- 改进无法连接 kodi 媒体播放器时的日志 ([@cvwillegen] - [#68458]) ([kodi docs])
+- 使用新的 CONF_MODEL 核心常量 (1/3) ([@epenet] - [#68829])
+- 使用新的 CONF_MODEL 核心常量 (2/3) ([@epenet] - [#68831]) ([xiaomi docs]) ([xiaomi_miio docs])
+- 在 mqtt 中使用新的 CONF_MODEL ([@epenet] - [#68832]) ([mqtt docs])
+- 在 here_travel_time 中等待 Home Assistant 启动 ([@eifinger] - [#68757]) ([here_travel_time docs])
+- 为 AndroidTV 添加诊断支持 ([@ollo69] - [#68748]) ([androidtv docs])
+- 改进 Z-Wave.Me 集成的添加屏幕 ([@PoltoS] - [#68568]) ([zwave_me docs])
+- 修复嵌套文件的 codeowners 脚本 ([@cdce8p] - [#68590])
+- 将一天中时间配置流程的前/后时间标记为必填 ([@emontnemery] - [#68789]) ([tod docs])
+- 为 utility_meter 添加配置流程 ([@emontnemery] - [#68457]) ([utility_meter docs]) (config-flow)
+- 来自代码评审的 dlna_dms 修复 ([@chishm] - [#67796]) ([dlna_dms docs])
+- 清理 KNX 集成 ([@marvin-w] - [#68820]) ([knx docs])
+- Motion Blinds API 锁 ([@starkillerOG] - [#68587]) ([motion_blinds docs]) (dependency)
+- 为 trafikverket_train 实现配置流程 ([@gjohansson-ST] - [#65182]) ([trafikverket_train docs]) (breaking-change) (config-flow)
+- 通过升级 black 修复 pre-commit ([@hunterjm] - [#68855])
+- 为 fibaro 集成添加功率传感器 ([@rappenze] - [#68848]) ([fibaro docs])
 - 20220329.0 ([@zsarnett] - [#68867]) ([frontend docs])
-- Use location selector in tomorrowio config flow ([@raman325] - [#68431]) ([tomorrowio docs])
-- Rework config flow in AVM Fritz!Tools ([@mib1185] - [#67767]) ([fritz docs])
-- Add tests for Fritz!Tools sensors ([@mib1185] - [#67776]) ([fritz docs])
-- Add update entities to PI-Hole ([@mib1185] - [#68749]) ([pi_hole docs]) (breaking-change)
-- Add update entity to Synology DSM ([@mib1185] - [#68664]) ([synology_dsm docs]) (breaking-change) (dependency)
-- Add lock groups ([@hunterjm] - [#68857]) ([group docs]) (new-platform)
-- Add release_notes method to update entities ([@ludeeus] - [#68842]) ([demo docs]) ([update docs])
-- Improve Config Flow and handle TooManyAttemptsBannedException in Overkiz ([@iMicknl] - [#68868]) ([overkiz docs]) (dependency)
-- Bump notifications-android-tv to 0.1.5 ([@tkdrob] - [#68599]) ([nfandroidtv docs]) (dependency)
-- Add nest device level diagnostics ([@allenporter] - [#68024]) ([nest docs])
-- Vesync core400s fan speed ([@nikolairahimi] - [#67672]) ([vesync docs])
-- Use fixture for enabling entities in Sonarr tests ([@ctalkington] - [#68177]) ([sonarr docs])
-- Add Vallox cell state sensor tests ([@slovdahl] - [#67069]) ([vallox docs])
-- Add ability to exclude attributes from being recorded by entity domain ([@bdraco] - [#68824]) ([camera docs]) ([recorder docs]) (breaking-change)
-- Add config flow to Tankerkoenig ([@mib1185] - [#68386]) ([tankerkoenig docs]) (breaking-change) (config-flow)
-- Move envoy last reported attribute to its own sensor ([@bdraco] - [#68360]) ([enphase_envoy docs]) (breaking-change)
-- Fix race when handling rapid succession of MQTT discovery messages ([@emontnemery] - [#68785]) ([mqtt docs])
-- Add virtual device/service for Hue groups ([@marcelveldt] - [#68569]) ([hue docs])
-- Add overlay options to Tado ([@north3221] - [#65886]) ([tado docs])
-- Remove duplicate code in SamsungTV bridge ([@epenet] - [#68839]) ([samsungtv docs])
-- Allow timer state to be restored on restart ([@raman325] - [#67658]) ([timer docs]) (noteworthy)
-- Add code comment in SamsungTV ([@epenet] - [#68841]) ([samsungtv docs])
-- Fix NoEntitySpecifiedError in SamsungTV ([@epenet] - [#68880]) ([samsungtv docs])
-- Move Intellifire error codes to individual sensors ([@jeeftor] - [#68249]) ([intellifire docs]) (dependency)
-- Prettify yaml (services.yaml) ([@epenet] - [#68878])
-- Improve code quality of PECO integration ([@IceBotYT] - [#68865]) ([peco docs])
-- Add full release notes to add-on update entities ([@ludeeus] - [#68876]) ([hassio docs]) (new-integration)
-- Disable the SoChain integration ([@emontnemery] - [#68856]) ([sochain docs]) (breaking-change)
-- Address Overkiz switch feedback ([@iMicknl] - [#68813]) ([overkiz docs])
-- Extend Overkiz diagnostics and implement device diagnostics ([@iMicknl] - [#68859]) ([overkiz docs])
-- Expand group lights/covers etc ([@balloob] - [#68875])
-- Update group description ([@balloob] - [#68882]) ([group docs])
-- Return cached device_info if refresh fails in SamsungTV ([@epenet] - [#68844]) ([samsungtv docs])
-- Prettify json (strings.json) ([@epenet] - [#68885])
-- Prettify yaml (2/2) ([@epenet] - [#68879])
-- Get cast type and manufacturer via http protocol ([@emontnemery] - [#68863]) ([cast docs])
-- Update yeelight services file with new selectors ([@TheZoker] - [#68814]) ([yeelight docs])
-- Prettify json (manifest.json) ([@epenet] - [#68886])
-- Exclude sun attributes from being recorded in the database ([@bdraco] - [#68887]) ([sun docs]) (breaking-change)
-- Prettify json (tests) ([@epenet] - [#68888])
-- Strict typing for homekit part 1 ([@bdraco] - [#67657]) ([homekit docs])
-- Prettify yaml (tests) ([@epenet] - [#68891])
-- Prettify json (component test fixtures) ([@epenet] - [#68892])
-- Prettify json ([@epenet] - [#68895]) ([rainmachine docs]) ([nexia docs]) ([zwave_js docs]) ([open_meteo docs]) ([unifiprotect docs]) ([peco docs])
-- Auto detect call write register or write registers in set_temperature modbus ([@janiversen] - [#68678]) ([modbus docs]) (breaking-change)
-- Bump prettier to v2.6.1 and enable on CI ([@epenet] - [#68877]) (dependency)
-- Add config flow to discord ([@tkdrob] - [#61069]) ([discord docs]) (breaking-change) (config-flow)
-- Fix error handling for expired html5 registration ([@esev] - [#67676]) ([html5 docs])
-- Fix HVAC modes for Airzone slave zones ([@Noltari] - [#68851]) ([airzone docs])
-- Bump PyJWT from 2.1.0 to 2.3.0 ([@kaareseras] - [#68858])
-- Discard Solaredge updates for invalid overview data ([@ulmerkott] - [#68048]) ([solaredge docs])
-- Ensure API is called correctly in here_travel_time ([@eifinger] - [#68840]) ([here_travel_time docs])
-- Add option for exchange rate sensor precision to Coinbase ([@TomBrien] - [#68792]) ([coinbase docs])
-- Add 2FA support for Subaru integration setup ([@G-Two] - [#68753]) ([subaru docs]) (dependency)
-- Prettify json ([@epenet] - [#68898]) ([discord docs])
-- Fix DEPENDENCY_CONFLICTS ([@epenet] - [#68900])
-- Allow customizing unit for temperature and pressure sensors ([@emontnemery] - [#64366]) ([sensor docs]) ([broadlink docs])
-- Refactor MQTT scene to inherit MqttEntity ([@jbouwh] - [#68883]) ([mqtt docs])
-- Fix zha InovelliCluster base class ([@cdce8p] - [#68683]) ([zha docs])
-- Improve zha typing [api] (5) ([@cdce8p] - [#68684]) ([zha docs])
-- Update vehicle to 0.4.0 ([@frenck] - [#68896]) ([rdw docs]) (dependency)
-- Prioritize channels for homematic event subscriptions ([@sVnsation] - [#56619]) ([homematic docs])
-- Update plugwise module to 0.16.9 ([@CoMPaTech] - [#68255]) ([plugwise docs]) (dependency)
-- Add Uonet+ Vulcan integration ([@Antoni-Czaplicki] - [#56357]) ([vulcan docs]) (new-integration)
-- Bump python-awair to 0.2.3 ([@epenet] - [#68905]) ([awair docs]) (dependency)
-- Exclude own entity from group entity selector ([@emontnemery] - [#68782]) ([group docs])
-- Update pylint to 2.13.3 ([@cdce8p] - [#68904]) (dependency)
-- Additional strict typing for recorder ([@bdraco] - [#68860]) ([recorder docs])
-- Add support for custom effects to tplink light strips ([@bdraco] - [#68502]) ([tplink docs])
-- Do not mark downgrades as updates ([@ludeeus] - [#68893]) ([update docs])
-- Don't override temperature unit for sensors ([@emontnemery] - [#68910]) ([sensor docs])
-- Update plugwise module to 0.17.2 ([@CoMPaTech] - [#68908]) ([plugwise docs]) (dependency)
-- Address late review of nina ([@DeerMaximum] - [#68911]) ([nina docs]) (breaking-change)
-- Fix on state for fibaro light entity ([@rappenze] - [#68914]) ([fibaro docs])
-- Remove Daikin int conversion to allow decimal target temperature steps ([@vanackej] - [#61616]) ([daikin docs])
-- Don't close aiohttp session in Overkiz config flow ([@iMicknl] - [#68913]) ([overkiz docs])
-- Change sharkiqpy to sharkiq ([@JeffResc] - [#68864]) ([sharkiq docs]) (dependency)
-- Address late review of Tankerkoenig ([@mib1185] - [#68919]) ([tankerkoenig docs])
-- Add support for IP secure to KNX config flow ([@marvin-w] - [#68906]) ([knx docs])
-- Initialize xiaomi aqara binary sensor state ([@syssi] - [#68791]) ([xiaomi_aqara docs])
-- Catch kodi protocol errors ([@martin3000] - [#67555]) ([kodi docs])
-- Add Identity Attribute to enable areas ([@Jjbasso] - [#62698]) ([decora_wifi docs])
-- Change xiaomi _retrieve_list() timeout setting ([@Ljzd-PRO] - [#63964]) ([xiaomi docs])
-- Add supported brands to Overkiz ([@iMicknl] - [#67024]) ([overkiz docs])
-- Provide conv_id to intent ([@cyrilperrin] - [#68102]) ([hangouts docs])
-- Frontend Version Bump to 20220330.0 ([@zsarnett] - [#68918]) ([frontend docs])
-- Add support for joaoapps_join notification categories ([@muchtall] - [#67445]) ([joaoapps_join docs]) (dependency)
-- Calculate temperature precision based on user units ([@rianadon] - [#59560]) ([weather docs]) ([climacell docs]) (beta fix)
-- Bump zigpy to 0.44.1 and zha-quirks to 0.0.69 ([@puddly] - [#68921]) ([zha docs]) (beta fix) (dependency)
-- Mark all input integrations as helpers ([@balloob] - [#68922]) ([input_boolean docs]) ([input_select docs]) ([input_datetime docs]) ([input_text docs]) ([input_number docs]) ([input_button docs]) (beta fix)
-- Rename helper_config_entry_flow to schema_config_entry_flow ([@emontnemery] - [#68924]) (beta fix)
-- Add "station is open" sensor to Tankerkoenig ([@mib1185] - [#68925]) ([tankerkoenig docs]) (breaking-change) (new-platform) (beta fix)
-- Handle config entries of integrations that are removed ([@bramkragten] - [#68928]) ([config docs]) (beta fix)
-- Bump pylitterbot to 2022.3.0 ([@natekspencer] - [#68929]) ([litterrobot docs]) (beta fix) (dependency)
-- Improve utility_meter services.yaml ([@emontnemery] - [#68930]) ([utility_meter docs]) (beta fix)
-- Generic camera: Allow svg detect to accept leading whitespace ([@davet2001] - [#68932]) ([generic docs]) (beta fix)
-- Generic camera: Allow gif image type in still image checker ([@davet2001] - [#68933]) ([generic docs]) (beta fix)
-- Prevent issues with setting up "Timer" integration (unknown "restore" key) ([@spacegaier] - [#68936]) ([timer docs]) (beta fix)
-- Exclude large and chatty attributes from being recorded for update entities ([@bdraco] - [#68940]) ([update docs]) (beta fix)
-- Rename google hangouts to google chat ([@tkdrob] - [#68941]) ([hangouts docs]) (beta fix)
-- Fix google calendar blocking call, running outside of executor ([@allenporter] - [#68948]) ([google docs]) (beta fix)
-- Add support for new select selector properties ([@raman325] - [#68952]) (beta fix)
-- Change privacy mode to config ([@balloob] - [#68954]) ([unifiprotect docs]) (breaking-change) (beta fix)
-- Improve utility_meter services.yaml ([@emontnemery] - [#68960]) ([utility_meter docs]) (beta fix)
-- Make utility_meter tariffs a list ([@emontnemery] - [#68967]) ([utility_meter docs]) (beta fix)
-- Deprecate temperature conversion in base entity class ([@emontnemery] - [#68978]) (breaking-change) (beta fix)
-- bump pynetgear to 0.9.2 ([@starkillerOG] - [#68986]) ([netgear docs]) (beta fix) (dependency)
-- Don't log the stack trace ([@balloob] - [#69000]) ([kodi docs]) (beta fix)
-- Remove deprecated Switchbot import ([@balloob] - [#69002]) ([switchbot docs]) (breaking-change) (beta fix)
-- Solax: remove deprecated YAML import ([@balloob] - [#69003]) ([solax docs]) (breaking-change) (beta fix)
-- Nanoleaf: remove deprecated YAML import ([@balloob] - [#69004]) ([nanoleaf docs]) (breaking-change) (beta fix)
-- Update tradfri deprecation message ([@balloob] - [#69005]) ([tradfri docs]) (beta fix)
-- iCloud: remove deprecated YAML import ([@balloob] - [#69006]) ([icloud docs]) (breaking-change) (beta fix)
-- DNS IP: Remove deprecated YAML import ([@balloob] - [#69007]) ([dnsip docs]) (breaking-change) (beta fix)
-- Launch Library: remove deprecated YAML import ([@balloob] - [#69008]) ([launch_library docs]) (breaking-change) (beta fix)
-- Version: remove deprecated YAML import ([@balloob] - [#69010]) ([version docs]) (breaking-change) (beta fix)
-- Device Automation: enforce passing in device-automation-enum ([@balloob] - [#69013]) ([device_automation docs]) (breaking-change) (beta fix)
-- Enforce RegistryEntryDisabler enum ([@balloob] - [#69017]) (breaking-change) (beta fix)
-- Enforce EntityCategory enum ([@balloob] - [#69015]) (breaking-change) (beta fix)
-- Cleanup Version after removing YAML ([@ludeeus] - [#69020]) ([version docs]) (beta fix)
-- Remove deprecated template support in persistent notifications ([@frenck] - [#69021]) ([persistent_notification docs]) (breaking-change) (beta fix)
-- Remove deprecated YAML configuration from Brunt ([@frenck] - [#69024]) ([brunt docs]) (breaking-change) (beta fix)
-- Remove deprecated YAML configuration from Yale Smart Alarm ([@frenck] - [#69025]) ([yale_smart_alarm docs]) (breaking-change) (beta fix)
-- Remove deprecated YAML configuration from Met.no ([@frenck] - [#69027]) ([met docs]) (breaking-change) (beta fix)
-- Remove deprecated YAML configuration from Sensibo ([@frenck] - [#69028]) ([sensibo docs]) (breaking-change) (beta fix)
-- Remove deprecated YAML configuration from EZVIZ ([@frenck] - [#69031]) ([ezviz docs]) (breaking-change) (beta fix)
-- Remove deprecated YAML configuration from Fronius ([@frenck] - [#69032]) ([fronius docs]) (breaking-change) (beta fix)
-- Remove deprecated YAML configuration from Yamaha Music Cast ([@frenck] - [#69033]) ([yamaha_musiccast docs]) (breaking-change) (beta fix)
-- Improve image checks for generic camera ([@davet2001] - [#69037]) ([generic docs]) (beta fix)
-- Convert statistics to use history api for database access ([@bdraco] - [#68411]) ([statistics docs]) (beta fix)
-- Update rokuecp to 0.16.0 ([@ctalkington] - [#68822]) ([roku docs]) (beta fix) (dependency)
-- Update KNX flow strings to use "data_description" and remove invalid options ([@farmio] - [#68935]) ([knx docs]) (beta fix)
-- Mend incorrectly imported MQTT config entries ([@emontnemery] - [#68987]) ([mqtt docs]) (beta fix)
-- Enable select platform in Overkiz integration ([@iMicknl] - [#68995]) ([overkiz docs]) (beta fix)
-- Prevent HomeKit from offering hidden entities ([@bdraco] - [#69042]) ([homekit docs]) (beta fix)
-- Remove webostv deprecated YAML import ([@thecode] - [#69043]) ([webostv docs]) (breaking-change) (beta fix)
-- Fix zwave_js device action logic ([@raman325] - [#69049]) ([zwave_js docs]) (beta fix)
-- Add auto_update property to UpdateEntity ([@ludeeus] - [#69054]) ([update docs]) (beta fix)
-- Add auto_update property to supervisor and addon update entities ([@ludeeus] - [#69055]) ([hassio docs]) (beta fix)
-- Bump pychromecast to 11.0.0 ([@emontnemery] - [#69057]) ([cast docs]) (beta fix)
-- coerce number selector values to int ([@farmio] - [#69059]) ([knx docs]) (beta fix)
-- Fix utility_meter startup ([@emontnemery] - [#69064]) ([utility_meter docs]) (beta fix)
-- Update zengge codeowners ([@emontnemery] - [#69068]) ([zengge docs]) (beta fix)
-- Add bluepy as a dependency for zengge ([@emontnemery] - [#69067]) ([zengge docs]) (beta fix) (dependency)
-- Bump pyoverkiz to 1.3.14 in Overkiz integration ([@iMicknl] - [#69084]) ([overkiz docs]) (beta fix) (dependency)
-- Fix Protexial alarm in Overkiz integration ([@iMicknl] - [#68996]) ([overkiz docs]) (beta fix)
-- Add image test cases to generic ([@davet2001] - [#69040]) ([generic docs]) (beta fix)
-- Rename current_version to installed_version in Update platform ([@frenck] - [#69093]) ([hassio docs]) ([demo docs]) ([pi_hole docs]) ([wled docs]) ([synology_dsm docs]) ([update docs]) (breaking-change) (beta fix)
-- Remove use of HVAC_MODE_OFF in plugwise climate, it's not implemented ([@bouwew] - [#69094]) ([plugwise docs]) (beta fix)
-- Update frontend to 20220401.0 ([@bramkragten] - [#69095]) ([frontend docs]) (beta fix)
-- Bump ZHA dependency zigpy-deconz from 0.14.0 to 0.15.0 ([@puddly] - [#69099]) ([zha docs]) (beta fix) (dependency)
-- Environment Canada: Fix for when temperature is zero ([@gwww] - [#69101]) ([environment_canada docs]) (beta fix)
-- Bump asyncsleepiq to 1.2.3 ([@kbickar] - [#69104]) ([sleepiq docs]) (beta fix) (dependency)
-- Fix unit prefixes for derivative and integration ([@raman325] - [#69109]) ([integration docs]) ([derivative docs]) (beta fix)
-- Adjust check for orphaned Hue device entries for grouped lights ([@marcelveldt] - [#69110]) ([hue docs]) (beta fix)
-- Allow lowercase none for effect value in Hue lights ([@marcelveldt] - [#69111]) ([hue docs]) (beta fix)
-- Bump num of conflicts in pip check ([@frenck] - [#69112]) (beta fix)
-- Fix kodi log spamming ([@raman325] - [#69113]) ([kodi docs]) (beta fix)
-- Update wled to 0.13.2 ([@frenck] - [#69116]) ([wled docs]) (beta fix) (dependency)
-- Refactor telegram_bot polling/webhooks platforms and add tests ([@wicol] - [#66433]) ([telegram_bot docs]) (beta fix)
-- Return unsubscribe callback from start.async_at_start ([@emontnemery] - [#69083]) (beta fix)
-- Fix withings race condition for access token ([@nbogojevic] - [#69107]) ([withings docs]) (beta fix)
-- Bugfix for overkiz.alarm_control_panel platform exception ([@iMicknl] - [#69131]) ([overkiz docs]) (beta fix)
-- ignore ip6 link local address on ssdp discovery ([@mib1185] - [#69135]) ([fritz docs]) (beta fix)
-- Fix kodi log spamming again ([@raman325] - [#69137]) ([kodi docs]) (beta fix)
-- Bump plugwise to v0.17.3 ([@bouwew] - [#69139]) (beta fix) (dependency)
-- Environment Canada: allow AQHI to pull from forecast when current not available ([@gwww] - [#69142]) ([environment_canada docs]) (beta fix)
-- Set brand icon on WLED update entity ([@frenck] - [#69145]) ([wled docs]) (beta fix)
-- Bump Yeelight to v0.7.10 ([@alexyao2015] - [#69147]) ([yeelight docs]) (beta fix) (dependency)
-- Update hangups to 0.4.18 ([@cdce8p] - [#69149]) ([hangouts docs]) (beta fix) (dependency)
-- Makes sure YAML defined tariffs are unique ([@dgomes] - [#69151]) ([utility_meter docs]) (beta fix)
-- Exclude static light attributes from being recorded in the database ([@bdraco] - [#69155]) ([light docs]) (breaking-change) (beta fix)
-- Exclude static and token attributes from being recorded for media_player ([@bdraco] - [#69156]) ([media_player docs]) (breaking-change) (beta fix)
-- Exclude static climate attributes from being recorded in the database ([@bdraco] - [#69158]) ([climate docs]) (breaking-change) (beta fix)
-- Exclude static water_heater attributes from being recorded in the database ([@bdraco] - [#69159]) ([water_heater docs]) (breaking-change) (beta fix)
-- Make zwave_js config entry unique ID a string ([@raman325] - [#69163]) ([zwave_js docs]) (beta fix)
-- Exclude supported features and attribution from being recorded in the database ([@bdraco] - [#69165]) ([camera docs]) ([recorder docs]) (breaking-change) (beta fix)
-- ESPHome: Remove disconnect callbacks after they are done ([@jesserockz] - [#69169]) ([esphome docs]) (beta fix)
-- Unsubscribe listeners when entity meter sensor is removed ([@emontnemery] - [#69172]) ([utility_meter docs]) (beta fix)
-- Exclude static fan attributes from being recorded in the database ([@bdraco] - [#69192]) ([fan docs]) (breaking-change) (beta fix)
-- Exclude static humidifier attributes from being recorded in the database ([@bdraco] - [#69193]) ([humidifier docs]) (breaking-change) (beta fix)
-- Exclude static number attributes from being recorded in the database ([@bdraco] - [#69194]) ([number docs]) (breaking-change) (beta fix)
-- Exclude static select attributes from being recorded in the database ([@bdraco] - [#69195]) ([select docs]) (breaking-change) (beta fix)
-- Exclude static siren attributes from being recorded in the database ([@bdraco] - [#69196]) ([siren docs]) (breaking-change) (beta fix)
-- Exclude static vacuum attributes from being recorded in the database ([@bdraco] - [#69199]) ([vacuum docs]) (breaking-change) (beta fix)
-- Set brand icon as entity picture on update entities ([@frenck] - [#69200]) ([demo docs]) ([wled docs]) ([update docs]) (beta fix)
-- Exclude update entity picture attribute from recorder ([@frenck] - [#69201]) ([update docs]) (beta fix)
-- Exclude weather forecast attribute from recorder ([@frenck] - [#69205]) ([weather docs]) (breaking-change) (beta fix)
-- Tibber, Use a dedicated executor pool for database operations ([@Danielhiversen] - [#69208]) ([tibber docs]) (beta fix)
-- Exclude more media player attributes from recorder ([@frenck] - [#69209]) ([media_player docs]) (breaking-change) (beta fix)
-- Only fire device_registry_updated for suggested_area if the suggestion results in an area change ([@bdraco] - [#69215]) (beta fix)
-- Avoid fritz API calls during shutdown ([@chemelli74] - [#69225]) ([fritz docs]) (beta fix)
-- Drop unsupported SI-prefix peta from integration sensor ([@emontnemery] - [#69229]) ([integration docs]) (beta fix)
-- Unsubscribe from listeners when removing derivative sensor ([@emontnemery] - [#69234]) ([derivative docs]) (beta fix)
-- Unsubscribe from listeners when removing integration sensor ([@emontnemery] - [#69235]) ([integration docs]) (beta fix)
-- Unsubscribe from listeners when removing threshold binary sensor ([@emontnemery] - [#69236]) ([threshold docs]) (beta fix)
-- Fix network starting with no configured IPv4 addresses ([@tohojo] - [#69030]) ([network docs]) (beta fix)
-- Input binary sensors are not generated for Shelly 1 Pro ([@raducotescu] - [#69046]) ([shelly docs]) (beta fix)
-- Fix tomorrowio sensor units and conversions ([@raman325] - [#69166]) ([tomorrowio docs]) (beta fix)
-- Improve derivative translation strings ([@emontnemery] - [#69245]) ([derivative docs]) (beta fix)
-- Improve min_max translation strings ([@emontnemery] - [#69248]) ([min_max docs]) (beta fix)
-- Improve switch_as_x translation strings ([@emontnemery] - [#69249]) ([switch_as_x docs]) (beta fix)
-- Improve threshold translation strings ([@emontnemery] - [#69250]) ([threshold docs]) (beta fix)
-- Improve tod translation strings ([@emontnemery] - [#69251]) ([tod docs]) (beta fix)
-- Improve utility_meter translation strings ([@emontnemery] - [#69252]) ([utility_meter docs]) (beta fix)
-- Make hassio coordinator refresh data ([@ludeeus] - [#69272]) ([hassio docs]) (beta fix)
-- Correct unit_of_measurement for trigger-based template sensor ([@emontnemery] - [#69291]) ([template docs]) (beta fix)
-- bump pynetgear to 0.9.3 ([@starkillerOG] - [#69292]) ([netgear docs]) (beta fix) (dependency)
-- Update Tibber lib ([@Danielhiversen] - [#69300]) ([tibber docs]) (beta fix) (dependency)
-- Improve integration translation strings ([@emontnemery] - [#69246]) ([integration docs]) (beta fix)
-- Fix "Camera not found" error in microsoft_face integration ([@MoellerDi] - [#69295]) ([microsoft_face docs]) (beta fix)
-- Ensure state is restored when turning on tplink lights without a color mode ([@bdraco] - [#69308]) ([tplink docs]) (beta fix)
-- Use recorder executor in demo ([@MartinHjelmare] - [#69327]) ([demo docs]) (beta fix)
-- Bump pyhaversion from 22.02.0 to 22.04.0 ([@ludeeus] - [#69329]) ([version docs]) (beta fix) (dependency)
-- Prevent issues with config update of "Timer" integration (unknown "restore" key) ([@spacegaier] - [#69332]) ([timer docs]) (beta fix)
-- Try exact match first for update state ([@bdraco] - [#69335]) ([update docs]) (beta fix)
-- Fix roomba doing I/O in the event loop ([@bdraco] - [#69339]) ([roomba docs]) (beta fix)
-- Bump PyISY to 3.0.6 to fix group statuses ([@shbatm] - [#69345]) ([isy994 docs]) (beta fix)
-- bump pynetgear to 0.9.4 ([@starkillerOG] - [#69346]) ([netgear docs]) (beta fix) (dependency)
-- Update XKNX to version 0.20.1 ([@marvin-w] - [#69353]) ([knx docs]) (beta fix) (dependency)
-- Bump pyplaato to 0.0.16 ([@JohNan] - [#69361]) ([plaato docs]) (beta fix) (dependency)
-- Disable Spotify Media Player entity by default ([@frenck] - [#69372]) ([spotify docs]) (beta fix)
-- Abort samsungtv discovery of legacy devices when unique id not available ([@bdraco] - [#69376]) ([samsungtv docs]) (beta fix)
-- 20220405.0 ([@zsarnett] - [#69377]) ([frontend docs]) (beta fix)
-- Fix Wallbox charger status ([@hesselonline] - [#68708]) ([wallbox docs]) (beta fix)
-- Fix regression in zwave_js ([@raman325] - [#69312]) ([zwave_js docs]) (beta fix)
-- Restore attributes of template binary sensor ([@emontnemery] - [#69350]) ([template docs]) (beta fix)
-- Update pysma to 0.6.11 ([@rklomp] - [#69397]) ([sma docs]) (beta fix)
+- 在 tomorrowio 配置流程中使用位置选择器 ([@raman325] - [#68431]) ([tomorrowio docs])
+- 重构 AVM Fritz!Tools 的配置流程 ([@mib1185] - [#67767]) ([fritz docs])
+- 为 Fritz!Tools 传感器添加测试 ([@mib1185] - [#67776]) ([fritz docs])
+- 为 PI-Hole 添加更新实体 ([@mib1185] - [#68749]) ([pi_hole docs]) (breaking-change)
+- 为 Synology DSM 添加更新实体 ([@mib1185] - [#68664]) ([synology_dsm docs]) (breaking-change) (dependency)
+- 添加锁分组 ([@hunterjm] - [#68857]) ([group docs]) (new-platform)
+- 为更新实体添加 release_notes 方法 ([@ludeeus] - [#68842]) ([demo docs]) ([update docs])
+- 改进 Overkiz 的配置流程并处理 TooManyAttemptsBannedException ([@iMicknl] - [#68868]) ([overkiz docs]) (dependency)
+- 将 notifications-android-tv 升级至 0.1.5 ([@tkdrob] - [#68599]) ([nfandroidtv docs]) (dependency)
+- 添加 nest 设备级诊断 ([@allenporter] - [#68024]) ([nest docs])
+- Vesync core400s 风扇转速 ([@nikolairahimi] - [#67672]) ([vesync docs])
+- 在 Sonarr 测试中使用 fixture 启用实体 ([@ctalkington] - [#68177]) ([sonarr docs])
+- 添加 Vallox 电池状态传感器测试 ([@slovdahl] - [#67069]) ([vallox docs])
+- 支持按实体域排除属性不被记录 ([@bdraco] - [#68824]) ([camera docs]) ([recorder docs]) (breaking-change)
+- 为 Tankerkoenig 添加配置流程 ([@mib1185] - [#68386]) ([tankerkoenig docs]) (breaking-change) (config-flow)
+- 将 envoy 最后上报属性移至独立传感器 ([@bdraco] - [#68360]) ([enphase_envoy docs]) (breaking-change)
+- 修复处理连续快速到达的 MQTT 发现消息时的竞态问题 ([@emontnemery] - [#68785]) ([mqtt docs])
+- 为 Hue 分组添加虚拟设备/服务 ([@marcelveldt] - [#68569]) ([hue docs])
+- 为 Tado 添加覆盖选项 ([@north3221] - [#65886]) ([tado docs])
+- 移除 SamsungTV bridge 中的重复代码 ([@epenet] - [#68839]) ([samsungtv docs])
+- 允许在重启后恢复计时器状态 ([@raman325] - [#67658]) ([timer docs]) (noteworthy)
+- 在 SamsungTV 中添加代码注释 ([@epenet] - [#68841]) ([samsungtv docs])
+- 修复 SamsungTV 中的 NoEntitySpecifiedError ([@epenet] - [#68880]) ([samsungtv docs])
+- 将 Intellifire 错误代码移至独立传感器 ([@jeeftor] - [#68249]) ([intellifire docs]) (dependency)
+- 美化 yaml（services.yaml）([@epenet] - [#68878])
+- 改进 PECO 集成的代码质量 ([@IceBotYT] - [#68865]) ([peco docs])
+- 为附加组件更新实体添加完整发行说明 ([@ludeeus] - [#68876]) ([hassio docs]) (new-integration)
+- 禁用 SoChain 集成 ([@emontnemery] - [#68856]) ([sochain docs]) (breaking-change)
+- 处理 Overkiz 开关的反馈 ([@iMicknl] - [#68813]) ([overkiz docs])
+- 扩展 Overkiz 诊断并实现设备诊断 ([@iMicknl] - [#68859]) ([overkiz docs])
+- 扩展分组灯光/窗帘等 ([@balloob] - [#68875])
+- 更新分组描述 ([@balloob] - [#68882]) ([group docs])
+- 在 SamsungTV 中刷新失败时返回缓存的 device_info ([@epenet] - [#68844]) ([samsungtv docs])
+- 美化 json（strings.json）([@epenet] - [#68885])
+- 美化 yaml (2/2) ([@epenet] - [#68879])
+- 通过 http 协议获取 cast 类型和制造商 ([@emontnemery] - [#68863]) ([cast docs])
+- 使用新选择器更新 yeelight 服务文件 ([@TheZoker] - [#68814]) ([yeelight docs])
+- 美化 json（manifest.json）([@epenet] - [#68886])
+- 排除 sun 属性不被记录到数据库 ([@bdraco] - [#68887]) ([sun docs]) (breaking-change)
+- 美化 json（测试）([@epenet] - [#68888])
+- homekit 严格类型标注第 1 部分 ([@bdraco] - [#67657]) ([homekit docs])
+- 美化 yaml（测试）([@epenet] - [#68891])
+- 美化 json（组件测试 fixture）([@epenet] - [#68892])
+- 美化 json ([@epenet] - [#68895]) ([rainmachine docs]) ([nexia docs]) ([zwave_js docs]) ([open_meteo docs]) ([unifiprotect docs]) ([peco docs])
+- 在 set_temperature modbus 中自动检测调用 write register 还是 write registers ([@janiversen] - [#68678]) ([modbus docs]) (breaking-change)
+- 将 prettier 升级至 v2.6.1 并在 CI 中启用 ([@epenet] - [#68877]) (dependency)
+- 为 discord 添加配置流程 ([@tkdrob] - [#61069]) ([discord docs]) (breaking-change) (config-flow)
+- 修复 html5 注册过期时的错误处理 ([@esev] - [#67676]) ([html5 docs])
+- 修复 Airzone 从属区域的 HVAC 模式 ([@Noltari] - [#68851]) ([airzone docs])
+- 将 PyJWT 从 2.1.0 升级至 2.3.0 ([@kaareseras] - [#68858])
+- 丢弃概览数据无效的 Solaredge 更新 ([@ulmerkott] - [#68048]) ([solaredge docs])
+- 确保 here_travel_time 中正确调用 API ([@eifinger] - [#68840]) ([here_travel_time docs])
+- 为 Coinbase 添加汇率传感器精度选项 ([@TomBrien] - [#68792]) ([coinbase docs])
+- 为 Subaru 集成设置添加 2FA 支持 ([@G-Two] - [#68753]) ([subaru docs]) (dependency)
+- 美化 json ([@epenet] - [#68898]) ([discord docs])
+- 修复 DEPENDENCY_CONFLICTS ([@epenet] - [#68900])
+- 允许自定义温度和压力传感器的单位 ([@emontnemery] - [#64366]) ([sensor docs]) ([broadlink docs])
+- 重构 MQTT 场景以继承 MqttEntity ([@jbouwh] - [#68883]) ([mqtt docs])
+- 修复 zha InovelliCluster 基类 ([@cdce8p] - [#68683]) ([zha docs])
+- 改进 zha 类型标注 [api] (5) ([@cdce8p] - [#68684]) ([zha docs])
+- 将 vehicle 更新至 0.4.0 ([@frenck] - [#68896]) ([rdw docs]) (dependency)
+- 为 homematic 事件订阅优先选择通道 ([@sVnsation] - [#56619]) ([homematic docs])
+- 将 plugwise 模块更新至 0.16.9 ([@CoMPaTech] - [#68255]) ([plugwise docs]) (dependency)
+- 添加 Uonet+ Vulcan 集成 ([@Antoni-Czaplicki] - [#56357]) ([vulcan docs]) (new-integration)
+- 将 python-awair 升级至 0.2.3 ([@epenet] - [#68905]) ([awair docs]) (dependency)
+- 从分组实体选择器中排除自身实体 ([@emontnemery] - [#68782]) ([group docs])
+- 将 pylint 更新至 2.13.3 ([@cdce8p] - [#68904]) (dependency)
+- 为 recorder 添加更多严格类型标注 ([@bdraco] - [#68860]) ([recorder docs])
+- 为 tplink 灯带添加自定义效果支持 ([@bdraco] - [#68502]) ([tplink docs])
+- 不将降级标记为更新 ([@ludeeus] - [#68893]) ([update docs])
+- 不覆盖传感器的温度单位 ([@emontnemery] - [#68910]) ([sensor docs])
+- 将 plugwise 模块更新至 0.17.2 ([@CoMPaTech] - [#68908]) ([plugwise docs]) (dependency)
+- 处理 nina 迟到的评审意见 ([@DeerMaximum] - [#68911]) ([nina docs]) (breaking-change)
+- 修复 fibaro 灯光实体的开启状态 ([@rappenze] - [#68914]) ([fibaro docs])
+- 移除 Daikin 整数转换以支持小数目标温度步进 ([@vanackej] - [#61616]) ([daikin docs])
+- 不在 Overkiz 配置流程中关闭 aiohttp 会话 ([@iMicknl] - [#68913]) ([overkiz docs])
+- 将 sharkiqpy 更改为 sharkiq ([@JeffResc] - [#68864]) ([sharkiq docs]) (dependency)
+- 处理 Tankerkoenig 迟到的评审意见 ([@mib1185] - [#68919]) ([tankerkoenig docs])
+- 为 KNX 配置流程添加 IP secure 支持 ([@marvin-w] - [#68906]) ([knx docs])
+- 初始化 xiaomi aqara 二进制传感器状态 ([@syssi] - [#68791]) ([xiaomi_aqara docs])
+- 捕获 kodi 协议错误 ([@martin3000] - [#67555]) ([kodi docs])
+- 添加 Identity 属性以启用区域 ([@Jjbasso] - [#62698]) ([decora_wifi docs])
+- 更改 xiaomi _retrieve_list() 超时设置 ([@Ljzd-PRO] - [#63964]) ([xiaomi docs])
+- 为 Overkiz 添加支持的品牌 ([@iMicknl] - [#67024]) ([overkiz docs])
+- 向 intent 提供 conv_id ([@cyrilperrin] - [#68102]) ([hangouts docs])
+- 前端版本升级至 20220330.0 ([@zsarnett] - [#68918]) ([frontend docs])
+- 添加 joaoapps_join 通知类别支持 ([@muchtall] - [#67445]) ([joaoapps_join docs]) (dependency)
+- 基于用户单位计算温度精度 ([@rianadon] - [#59560]) ([weather docs]) ([climacell docs]) (beta fix)
+- 将 zigpy 升级至 0.44.1、zha-quirks 升级至 0.0.69 ([@puddly] - [#68921]) ([zha docs]) (beta fix) (dependency)
+- 将所有 input 集成标记为辅助元素 ([@balloob] - [#68922]) ([input_boolean docs]) ([input_select docs]) ([input_datetime docs]) ([input_text docs]) ([input_number docs]) ([input_button docs]) (beta fix)
+- 将 helper_config_entry_flow 重命名为 schema_config_entry_flow ([@emontnemery] - [#68924]) (beta fix)
+- 为 Tankerkoenig 添加"加油站营业中"传感器 ([@mib1185] - [#68925]) ([tankerkoenig docs]) (breaking-change) (new-platform) (beta fix)
+- 处理已移除集成的配置条目 ([@bramkragten] - [#68928]) ([config docs]) (beta fix)
+- 将 pylitterbot 升级至 2022.3.0 ([@natekspencer] - [#68929]) ([litterrobot docs]) (beta fix) (dependency)
+- 改进 utility_meter services.yaml ([@emontnemery] - [#68930]) ([utility_meter docs]) (beta fix)
+- 通用摄像头：允许 svg 检测接受前导空白 ([@davet2001] - [#68932]) ([generic docs]) (beta fix)
+- 通用摄像头：允许静态图像检查器接受 gif 图像类型 ([@davet2001] - [#68933]) ([generic docs]) (beta fix)
+- 防止设置"计时器"集成时出现问题（未知的 "restore" 键）([@spacegaier] - [#68936]) ([timer docs]) (beta fix)
+- 排除更新实体中大量且冗余的属性不被记录 ([@bdraco] - [#68940]) ([update docs]) (beta fix)
+- 将 google hangouts 重命名为 google chat ([@tkdrob] - [#68941]) ([hangouts docs]) (beta fix)
+- 修复 google 日历在 executor 之外运行的阻塞调用 ([@allenporter] - [#68948]) ([google docs]) (beta fix)
+- 添加对新的下拉选择选择器属性的支持 ([@raman325] - [#68952]) (beta fix)
+- 将隐私模式更改为配置 ([@balloob] - [#68954]) ([unifiprotect docs]) (breaking-change) (beta fix)
+- 改进 utility_meter services.yaml ([@emontnemery] - [#68960]) ([utility_meter docs]) (beta fix)
+- 将 utility_meter 费率改为列表 ([@emontnemery] - [#68967]) ([utility_meter docs]) (beta fix)
+- 弃用基础实体类中的温度转换 ([@emontnemery] - [#68978]) (breaking-change) (beta fix)
+- 将 pynetgear 升级至 0.9.2 ([@starkillerOG] - [#68986]) ([netgear docs]) (beta fix) (dependency)
+- 不记录堆栈跟踪 ([@balloob] - [#69000]) ([kodi docs]) (beta fix)
+- 移除已弃用的 Switchbot 导入 ([@balloob] - [#69002]) ([switchbot docs]) (breaking-change) (beta fix)
+- Solax：移除已弃用的 YAML 导入 ([@balloob] - [#69003]) ([solax docs]) (breaking-change) (beta fix)
+- Nanoleaf：移除已弃用的 YAML 导入 ([@balloob] - [#69004]) ([nanoleaf docs]) (breaking-change) (beta fix)
+- 更新 tradfri 弃用消息 ([@balloob] - [#69005]) ([tradfri docs]) (beta fix)
+- iCloud：移除已弃用的 YAML 导入 ([@balloob] - [#69006]) ([icloud docs]) (breaking-change) (beta fix)
+- DNS IP：移除已弃用的 YAML 导入 ([@balloob] - [#69007]) ([dnsip docs]) (breaking-change) (beta fix)
+- Launch Library：移除已弃用的 YAML 导入 ([@balloob] - [#69008]) ([launch_library docs]) (breaking-change) (beta fix)
+- Version：移除已弃用的 YAML 导入 ([@balloob] - [#69010]) ([version docs]) (breaking-change) (beta fix)
+- 设备自动化：强制传入 device-automation-enum ([@balloob] - [#69013]) ([device_automation docs]) (breaking-change) (beta fix)
+- 强制使用 RegistryEntryDisabler 枚举 ([@balloob] - [#69017]) (breaking-change) (beta fix)
+- 强制使用 EntityCategory 枚举 ([@balloob] - [#69015]) (breaking-change) (beta fix)
+- 移除 YAML 后清理 Version ([@ludeeus] - [#69020]) ([version docs]) (beta fix)
+- 移除持久通知中已弃用的模板支持 ([@frenck] - [#69021]) ([persistent_notification docs]) (breaking-change) (beta fix)
+- 从 Brunt 中移除已弃用的 YAML 配置 ([@frenck] - [#69024]) ([brunt docs]) (breaking-change) (beta fix)
+- 从 Yale Smart Alarm 中移除已弃用的 YAML 配置 ([@frenck] - [#69025]) ([yale_smart_alarm docs]) (breaking-change) (beta fix)
+- 从 Met.no 中移除已弃用的 YAML 配置 ([@frenck] - [#69027]) ([met docs]) (breaking-change) (beta fix)
+- 从 Sensibo 中移除已弃用的 YAML 配置 ([@frenck] - [#69028]) ([sensibo docs]) (breaking-change) (beta fix)
+- 从 EZVIZ 中移除已弃用的 YAML 配置 ([@frenck] - [#69031]) ([ezviz docs]) (breaking-change) (beta fix)
+- 从 Fronius 中移除已弃用的 YAML 配置 ([@frenck] - [#69032]) ([fronius docs]) (breaking-change) (beta fix)
+- 从 Yamaha Music Cast 中移除已弃用的 YAML 配置 ([@frenck] - [#69033]) ([yamaha_musiccast docs]) (breaking-change) (beta fix)
+- 改进通用摄像头的图像检查 ([@davet2001] - [#69037]) ([generic docs]) (beta fix)
+- 将 statistics 转换为使用 history api 访问数据库 ([@bdraco] - [#68411]) ([statistics docs]) (beta fix)
+- 将 rokuecp 更新至 0.16.0 ([@ctalkington] - [#68822]) ([roku docs]) (beta fix) (dependency)
+- 更新 KNX 流程字符串以使用 "data_description" 并移除无效选项（[@farmio] - [#68935]）（[knx docs]）（beta 修复）
+- 修复错误导入的 MQTT 配置条目（[@emontnemery] - [#68987]）（[mqtt docs]）（beta 修复）
+- 在 Overkiz 集成中启用 select 平台（[@iMicknl] - [#68995]）（[overkiz docs]）（beta 修复）
+- 防止 HomeKit 提供隐藏实体（[@bdraco] - [#69042]）（[homekit docs]）（beta 修复）
+- 移除 webostv 已弃用的 YAML 导入（[@thecode] - [#69043]）（[webostv docs]）（breaking-change）（beta 修复）
+- 修复 zwave_js 设备动作逻辑（[@raman325] - [#69049]）（[zwave_js docs]）（beta 修复）
+- 为 UpdateEntity 添加 auto_update 属性（[@ludeeus] - [#69054]）（[update docs]）（beta 修复）
+- 为 Supervisor 和附加组件更新实体添加 auto_update 属性（[@ludeeus] - [#69055]）（[hassio docs]）（beta 修复）
+- 将 pychromecast 升级到 11.0.0（[@emontnemery] - [#69057]）（[cast docs]）（beta 修复）
+- 将数字选择器值强制转换为 int（[@farmio] - [#69059]）（[knx docs]）（beta 修复）
+- 修复 utility_meter 启动问题（[@emontnemery] - [#69064]）（[utility_meter docs]）（beta 修复）
+- 更新 zengge 代码所有者（[@emontnemery] - [#69068]）（[zengge docs]）（beta 修复）
+- 为 zengge 添加 bluepy 依赖（[@emontnemery] - [#69067]）（[zengge docs]）（beta 修复）（依赖）
+- 在 Overkiz 集成中将 pyoverkiz 升级到 1.3.14（[@iMicknl] - [#69084]）（[overkiz docs]）（beta 修复）（依赖）
+- 修复 Overkiz 集成中的 Protexial 报警器（[@iMicknl] - [#68996]）（[overkiz docs]）（beta 修复）
+- 为 generic 添加图像测试用例（[@davet2001] - [#69040]）（[generic docs]）（beta 修复）
+- 在 Update 平台中将 current_version 重命名为 installed_version（[@frenck] - [#69093]）（[hassio docs]）（[demo docs]）（[pi_hole docs]）（[wled docs]）（[synology_dsm docs]）（[update docs]）（breaking-change）（beta 修复）
+- 移除 plugwise 空调中未实现的 HVAC_MODE_OFF 的使用（[@bouwew] - [#69094]）（[plugwise docs]）（beta 修复）
+- 将前端更新到 20220401.0（[@bramkragten] - [#69095]）（[frontend docs]）（beta 修复）
+- 将 ZHA 依赖 zigpy-deconz 从 0.14.0 升级到 0.15.0（[@puddly] - [#69099]）（[zha docs]）（beta 修复）（依赖）
+- Environment Canada：修复温度为零时的问题（[@gwww] - [#69101]）（[environment_canada docs]）（beta 修复）
+- 将 asyncsleepiq 升级到 1.2.3（[@kbickar] - [#69104]）（[sleepiq docs]）（beta 修复）（依赖）
+- 修复 derivative 和 integration 的单位前缀（[@raman325] - [#69109]）（[integration docs]）（[derivative docs]）（beta 修复）
+- 调整对成组灯的孤立 Hue 设备条目的检查（[@marcelveldt] - [#69110]）（[hue docs]）（beta 修复）
+- 允许 Hue 灯的效果值使用小写的 none（[@marcelveldt] - [#69111]）（[hue docs]）（beta 修复）
+- 在 pip 检查中增加冲突数量（[@frenck] - [#69112]）（beta 修复）
+- 修复 kodi 日志刷屏问题（[@raman325] - [#69113]）（[kodi docs]）（beta 修复）
+- 将 wled 更新到 0.13.2（[@frenck] - [#69116]）（[wled docs]）（beta 修复）（依赖）
+- 重构 telegram_bot 轮询/webhook 平台并添加测试（[@wicol] - [#66433]）（[telegram_bot docs]）（beta 修复）
+- 从 start.async_at_start 返回取消订阅回调（[@emontnemery] - [#69083]）（beta 修复）
+- 修复 withings 访问令牌的竞态条件（[@nbogojevic] - [#69107]）（[withings docs]）（beta 修复）
+- 修复 overkiz.alarm_control_panel 平台异常的 bug（[@iMicknl] - [#69131]）（[overkiz docs]）（beta 修复）
+- 在 SSDP 发现时忽略 ip6 链路本地地址（[@mib1185] - [#69135]）（[fritz docs]）（beta 修复）
+- 再次修复 kodi 日志刷屏问题（[@raman325] - [#69137]）（[kodi docs]）（beta 修复）
+- 将 plugwise 升级到 v0.17.3（[@bouwew] - [#69139]）（beta 修复）（依赖）
+- Environment Canada：允许 AQHI 在当前数据不可用时从预报中获取（[@gwww] - [#69142]）（[environment_canada docs]）（beta 修复）
+- 为 WLED 更新实体设置品牌图标（[@frenck] - [#69145]）（[wled docs]）（beta 修复）
+- 将 Yeelight 升级到 v0.7.10（[@alexyao2015] - [#69147]）（[yeelight docs]）（beta 修复）（依赖）
+- 将 hangups 更新到 0.4.18（[@cdce8p] - [#69149]）（[hangouts docs]）（beta 修复）（依赖）
+- 确保 YAML 定义的费率是唯一的（[@dgomes] - [#69151]）（[utility_meter docs]）（beta 修复）
+- 排除静态灯属性，不将其记录到数据库中（[@bdraco] - [#69155]）（[light docs]）（breaking-change）（beta 修复）
+- 排除 media_player 的静态和令牌属性，不将其记录（[@bdraco] - [#69156]）（[media_player docs]）（breaking-change）（beta 修复）
+- 排除静态空调属性，不将其记录到数据库中（[@bdraco] - [#69158]）（[climate docs]）（breaking-change）（beta 修复）
+- 排除静态热水器属性，不将其记录到数据库中（[@bdraco] - [#69159]）（[water_heater docs]）（breaking-change）（beta 修复）
+- 将 zwave_js 配置条目的唯一 ID 改为字符串（[@raman325] - [#69163]）（[zwave_js docs]）（beta 修复）
+- 排除支持的功能和署名信息，不将其记录到数据库中（[@bdraco] - [#69165]）（[camera docs]）（[recorder docs]）（breaking-change）（beta 修复）
+- ESPHome：在断开连接回调完成后将其移除（[@jesserockz] - [#69169]）（[esphome docs]）（beta 修复）
+- 在实体计量传感器被移除时取消订阅监听器（[@emontnemery] - [#69172]）（[utility_meter docs]）（beta 修复）
+- 排除静态风扇属性，不将其记录到数据库中（[@bdraco] - [#69192]）（[fan docs]）（breaking-change）（beta 修复）
+- 排除静态加湿器属性，不将其记录到数据库中（[@bdraco] - [#69193]）（[humidifier docs]）（breaking-change）（beta 修复）
+- 排除静态数字属性，不将其记录到数据库中（[@bdraco] - [#69194]）（[number docs]）（breaking-change）（beta 修复）
+- 排除静态选择属性，不将其记录到数据库中（[@bdraco] - [#69195]）（[select docs]）（breaking-change）（beta 修复）
+- 排除静态警报器属性，不将其记录到数据库中（[@bdraco] - [#69196]）（[siren docs]）（breaking-change）（beta 修复）
+- 排除静态吸尘器属性，不将其记录到数据库中（[@bdraco] - [#69199]）（[vacuum docs]）（breaking-change）（beta 修复）
+- 将品牌图标设置为更新实体的实体图片（[@frenck] - [#69200]）（[demo docs]）（[wled docs]）（[update docs]）（beta 修复）
+- 排除更新实体图片属性，不将其记录到 recorder（[@frenck] - [#69201]）（[update docs]）（beta 修复）
+- 排除天气预报属性，不将其记录到 recorder（[@frenck] - [#69205]）（[weather docs]）（breaking-change）（beta 修复）
+- Tibber：为数据库操作使用专用的执行器池（[@Danielhiversen] - [#69208]）（[tibber docs]）（beta 修复）
+- 排除更多媒体播放器属性，不将其记录到 recorder（[@frenck] - [#69209]）（[media_player docs]）（breaking-change）（beta 修复）
+- 仅当建议导致区域变更时才为 suggested_area 触发 device_registry_updated（[@bdraco] - [#69215]）（beta 修复）
+- 避免在关闭期间进行 fritz API 调用（[@chemelli74] - [#69225]）（[fritz docs]）（beta 修复）
+- 从 integration 传感器中移除不支持的 SI 前缀 peta（[@emontnemery] - [#69229]）（[integration docs]）（beta 修复）
+- 在移除 derivative 传感器时取消订阅监听器（[@emontnemery] - [#69234]）（[derivative docs]）（beta 修复）
+- 在移除 integration 传感器时取消订阅监听器（[@emontnemery] - [#69235]）（[integration docs]）（beta 修复）
+- 在移除 threshold 二进制传感器时取消订阅监听器（[@emontnemery] - [#69236]）（[threshold docs]）（beta 修复）
+- 修复网络在没有配置 IPv4 地址时启动的问题（[@tohojo] - [#69030]）（[network docs]）（beta 修复）
+- Shelly 1 Pro 不再生成输入二进制传感器（[@raducotescu] - [#69046]）（[shelly docs]）（beta 修复）
+- 修复 tomorrowio 传感器单位和转换（[@raman325] - [#69166]）（[tomorrowio docs]）（beta 修复）
+- 改进 derivative 翻译字符串（[@emontnemery] - [#69245]）（[derivative docs]）（beta 修复）
+- 改进 min_max 翻译字符串（[@emontnemery] - [#69248]）（[min_max docs]）（beta 修复）
+- 改进 switch_as_x 翻译字符串（[@emontnemery] - [#69249]）（[switch_as_x docs]）（beta 修复）
+- 改进 threshold 翻译字符串（[@emontnemery] - [#69250]）（[threshold docs]）（beta 修复）
+- 改进 tod 翻译字符串（[@emontnemery] - [#69251]）（[tod docs]）（beta 修复）
+- 改进 utility_meter 翻译字符串（[@emontnemery] - [#69252]）（[utility_meter docs]）（beta 修复）
+- 让 hassio 协调器刷新数据（[@ludeeus] - [#69272]）（[hassio docs]）（beta 修复）
+- 修正基于触发器的模板传感器的 unit_of_measurement（[@emontnemery] - [#69291]）（[template docs]）（beta 修复）
+- 将 pynetgear 升级到 0.9.3（[@starkillerOG] - [#69292]）（[netgear docs]）（beta 修复）（依赖）
+- 更新 Tibber 库（[@Danielhiversen] - [#69300]）（[tibber docs]）（beta 修复）（依赖）
+- 改进 integration 翻译字符串（[@emontnemery] - [#69246]）（[integration docs]）（beta 修复）
+- 修复 microsoft_face 集成中的"找不到摄像头"错误（[@MoellerDi] - [#69295]）（[microsoft_face docs]）（beta 修复）
+- 确保在没有颜色模式的情况下打开 tplink 灯时恢复状态（[@bdraco] - [#69308]）（[tplink docs]）（beta 修复）
+- 在 demo 中使用 recorder 执行器（[@MartinHjelmare] - [#69327]）（[demo docs]）（beta 修复）
+- 将 pyhaversion 从 22.02.0 升级到 22.04.0（[@ludeeus] - [#69329]）（[version docs]）（beta 修复）（依赖）
+- 防止"Timer"集成配置更新出现问题（未知的"restore"键）（[@spacegaier] - [#69332]）（[timer docs]）（beta 修复）
+- 更新状态时优先尝试精确匹配（[@bdraco] - [#69335]）（[update docs]）（beta 修复）
+- 修复 roomba 在事件循环中进行 I/O 操作的问题（[@bdraco] - [#69339]）（[roomba docs]）（beta 修复）
+- 将 PyISY 升级到 3.0.6 以修复组状态（[@shbatm] - [#69345]）（[isy994 docs]）（beta 修复）
+- 将 pynetgear 升级到 0.9.4（[@starkillerOG] - [#69346]）（[netgear docs]）（beta 修复）（依赖）
+- 将 XKNX 更新到 0.20.1 版本（[@marvin-w] - [#69353]）（[knx docs]）（beta 修复）（依赖）
+- 将 pyplaato 升级到 0.0.16（[@JohNan] - [#69361]）（[plaato docs]）（beta 修复）（依赖）
+- 默认禁用 Spotify 媒体播放器实体（[@frenck] - [#69372]）（[spotify docs]）（beta 修复）
+- 当唯一 ID 不可用时中止 samsungtv 对旧设备的发现（[@bdraco] - [#69376]）（[samsungtv docs]）（beta 修复）
+- 20220405.0（[@zsarnett] - [#69377]）（[frontend docs]）（beta 修复）
+- 修复 Wallbox 充电桩状态（[@hesselonline] - [#68708]）（[wallbox docs]）（beta 修复）
+- 修复 zwave_js 中的回归问题（[@raman325] - [#69312]）（[zwave_js docs]）（beta 修复）
+- 恢复模板二进制传感器的属性（[@emontnemery] - [#69350]）（[template docs]）（beta 修复）
+- 将 pysma 更新到 0.6.11（[@rklomp] - [#69397]）（[sma docs]）（beta 修复）
 
 [#46060]: https://github.com/home-assistant/core/pull/46060
 [#52360]: https://github.com/home-assistant/core/pull/52360

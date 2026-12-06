@@ -1,45 +1,45 @@
 ---
-title: "HASSbian 1.21 - It's about time isn't it"
-description: "New release of the HASSbian Raspberry Pi Image for Home Assistant"
+title: "HASSbian 1.21 - 是时候了，不是吗"
+description: "适用于 Home Assistant 的 HASSbian Raspberry Pi 镜像新版本发布"
 date: 2017-04-30 16:00:00 +0100
 date_formatted: "April 30, 2017"
 author: Fredrik Lindqvist
 categories: Technology
 ---
 
-### Hassbian 1.21 - It's about time isn't it
-Since I, the developer of HASSbian, have been moving, started a new job and so on I've had few moments over for HASSbian development. The 1.2 release has been in pre-release for a few months now and just not communicated out that well. Hopefully this release changes that and I'll do my best to release more often. There's no simple way to update from 1.1 to 1.21 but 95% of the changes can be done by installing the [hassbian-config][hassbian-config-release] package. For more information have a look at the [hassbian-config][hassbian-repo] page.
+### Hassbian 1.21 - 是时候了，不是吗
+由于我，HASSbian 的开发者，一直在搬家、换了新工作等等，我几乎没有时间用于 HASSbian 的开发。1.2 版本已经处于预发布状态好几个月了，只是没有很好地对外宣传。希望这次发布能改变这一点，我会尽力更频繁地发布。没有从 1.1 升级到 1.21 的简单方法，但 95% 的变更可以通过安装 [hassbian-config][hassbian-config-release] 软件包来完成。更多信息请查看 [hassbian-config][hassbian-repo] 页面。
 
-### Hassbian 1.22 - Sins of last night
-Development is sometimes fast and joyful but mistakes are made at times.
+### Hassbian 1.22 - 昨晚的罪过
+开发有时快速而愉快，但有时也会犯错。
 
-With the release of 1.21 a small problem with the OpenZWave build script wasn't corrected even tough it was a known bug. Problem is simple as it's only a problem with the symlink created for to the configuration folder for OpenZWave. This has been fixed and we bring some new things since they where ready anyway. The list below has been augmented with the updated information.
+在 1.21 发布时，OpenZWave 构建脚本中的一个小问题尽管是已知 bug，却没有被修正。问题很简单，只是为 OpenZWave 配置文件夹创建的符号链接有问题。这个问题已经修复，并且由于一些新内容本来就已就绪，我们也一并带来了。下面的列表已根据更新后的信息进行了补充。
 
 ### Hassbian-config
 
-To allow you to customize your installation further, we have included a tool called `hassbian-config`. This tool comes with a set of packages that can easily be installed for easier customization of your Home Assistant installation. This replaces the `hassbian-scripts` functionality from 1.1.
+为了让您能够进一步自定义安装，我们包含了一个名为 `hassbian-config` 的工具。该工具附带一组软件包，可以轻松安装，以便更方便地自定义您的 Home Assistant 安装。它取代了 1.1 中 `hassbian-scripts` 的功能。
 
-  - Install Hue. Configures the Python executable to allow usage of low numbered ports for use with Emulated Hue component that's used with Amazon Echo, Google Home and Mycroft.ai.
- - Install Mosquitto MQTT server. Installs the latest Mosquitto package and client tools from the Mosquitto projects official repository. Now includes websocket support.
- - Install Libcec. Adds local [HDMI-CEC support][cec].
- - Install Open Z-Wave-pip. Installs Python Open Z-Wave from a pip package. This is the quickest and recommended way of installing Z-Wave support but does not OZWCP pre-installed.
- - Install Open Z-Wave. Installs Python Open Z-Wave and OZWCP from git.
- - Install Samba. Allows anyone on your network to edit your configuration from any computer. This share is unsecured and its usage is not recommended if you share your network with others.
- - Install Tellstick. Installs the Tellstick package for controlling and using a connected Tellstick.
- - Install Tradfri. Installs dependencies for using IKEA Trådfri.
+  - 安装 Hue。配置 Python 可执行文件以允许使用低位端口号，供与 Amazon Echo、Google Home 和 Mycroft.ai 配合使用的 Emulated Hue 组件使用。
+ - 安装 Mosquitto MQTT 服务器。从 Mosquitto 项目的官方仓库安装最新的 Mosquitto 软件包和客户端工具。现在包含 websocket 支持。
+ - 安装 Libcec。添加本地 [HDMI-CEC 支持][cec]。
+ - 安装 Open Z-Wave-pip。从 pip 软件包安装 Python Open Z-Wave。这是安装 Z-Wave 支持最快且推荐的方式，但不预装 OZWCP。
+ - 安装 Open Z-Wave。从 git 安装 Python Open Z-Wave 和 OZWCP。
+ - 安装 Samba。允许网络上的任何人从任何计算机编辑您的配置。此共享是不安全的，如果您与他人共享网络，不建议使用。
+ - 安装 Tellstick。安装 Tellstick 软件包，用于控制和使用已连接的 Tellstick。
+ - 安装 Tradfri。安装使用 IKEA Trådfri 所需的依赖。
 
-### Spring cleaning
+### 春季大扫除
 
-With this image there also quite a bit of cleaning of the base system and the script that generates our Raspberry Pi image.
+在这个镜像中，还对基础系统以及生成我们 Raspberry Pi 镜像的脚本进行了相当多的清理。
 
-  - Replaced the `hassbian-scripts` folder with `hassbian-config`.
-  - Update `pi-gen`. Our build script has been upgraded to follow the Raspbian image closer once again. Now you could build this image with Docker if your so inclined.
-  - Added libtool and autoconf package. Dependencies for some of the pip packages.
-  - Pi ZeroW should now work with the image.
+  - 将 `hassbian-scripts` 文件夹替换为 `hassbian-config`。
+  - 更新 `pi-gen`。我们的构建脚本已升级，再次更贴近 Raspbian 镜像。现在，如果您愿意，可以使用 Docker 构建此镜像。
+  - 添加了 libtool 和 autoconf 软件包。某些 pip 软件包的依赖项。
+  - Pi ZeroW 现在应该可以在此镜像上正常工作。
 
-To follow discussions about the development of the HASSbian image or to contribute join our [Discord chat server][discord-devs].
+要关注有关 HASSbian 镜像开发的讨论或做出贡献，请加入我们的 [Discord 聊天服务器][discord-devs]。
 
-To get started with the new image, check out the installation instructions in the getting started section.
+要开始使用新镜像，请查看入门部分中的安装说明。
 
 [cec]: /integrations/hdmi_cec/
 [hassbian-repo]: https://github.com/home-assistant/hassbian-scripts/

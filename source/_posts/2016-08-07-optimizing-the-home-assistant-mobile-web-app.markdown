@@ -1,6 +1,6 @@
 ---
-title: "Optimizing the Home Assistant mobile web app"
-description: "A comprehensive list of optimizations done to improve our mobile web application."
+title: "优化 Home Assistant 移动端 Web 应用"
+description: "为改进我们的移动端 Web 应用所做的一系列优化的完整清单。"
 date: 2016-08-07 12:36 -0700
 date_formatted: "August 7, 2016"
 author: Paulus Schoutsen
@@ -8,19 +8,19 @@ categories: Technology
 og_image: /images/blog/2016-08-optimizing-web-app/performance-diagram.png
 ---
 
-_This blog post will go into detail about the recent performance optimizations that went into the Home Assistant front end. For people not familiar with the app, check out [the demo][demo] and [the source][hap]._
+_这篇博客文章将详细介绍最近对 Home Assistant 前端所做的性能优化。如果你对这个应用还不熟悉，可以看看[在线演示][demo]和[源代码][hap]。_
 
-TL; DR: Don’t hack the framework, separate responsibilities, ship less, use service workers, use (future) web standards.
+TL; DR：不要魔改框架，分离职责，减少交付内容，使用 service worker，使用（未来的）Web 标准。
 
-This year at Google I/O I saw Monica from the Polymer team talk about web components and performance. In her talk [she mentions a mantra][mantra] that they use in the Polymer team to make things fast: **Do less and be lazy**.
+今年在 Google I/O 上，我听了 Polymer 团队的 Monica 关于 Web 组件和性能的演讲。在她的演讲中，[她提到了 Polymer 团队用来提升速度的一条信条][mantra]：**少做事，保持懒惰**。
 
-Do less and be lazy. It sounds so obvious and it took a while before it started to dawn on me. I think most of the code I write is pretty fast, but I don't often stop to take a harder look at how and when it runs in practice. When do we need the result, can it be postponed?
+少做事，保持懒惰。听起来显而易见，但我花了一段时间才真正领悟。我认为我写的大部分代码都相当快，但我很少停下来认真审视它在实际中是如何以及何时运行的。我们什么时候需要结果？能不能推迟？
 
-And thus started my journey to take a critical look at how the Home Assistant app was working and how to make things faster. Below is the list of the different things that I did to make it fast.
+于是，我开始了一段旅程，批判性地审视 Home Assistant 应用的工作方式，以及如何让它更快。下面是我为了让它变快所做的各种事情的清单。
 
-I hope this list can be useful to other people, as a guide for optimizing their own apps or for avoiding pitfalls when building a new one.
+我希望这份清单能对其他人有所帮助，无论是作为优化自己应用的指南，还是作为构建新应用时避免踩坑的参考。
 
-The first thing to do is to measure. The Home Assistant front end is a mobile web app, so we shouldn’t measure this on a machine with 8 cores and gigabytes of ram but instead measure on devices you expect a mobile web app to run: phones. Below are two timelines recorded with Home Assistant 0.18.2 (pre-optimizations) and Google Chrome 53. **On my Mac the app starts in 1400 milliseconds and on my Nexus 5x in ~6500 milliseconds (~4.5 times slower!).**
+首先要做的是测量。Home Assistant 前端是一个移动端 Web 应用，所以我们不应该在拥有 8 核处理器和数 GB 内存的机器上测量，而应该在移动端 Web 应用预期运行的设备上测量：手机。下面是使用 Home Assistant 0.18.2（优化前）和 Google Chrome 53 录制的两条时间线。**在我的 Mac 上，应用启动需要 1400 毫秒，而在我的 Nexus 5x 上需要约 6500 毫秒（慢了约 4.5 倍！）。**
 
 <p class='img'>
   <img
@@ -28,7 +28,7 @@ The first thing to do is to measure. The Home Assistant front end is a mobile we
     alt='Timeline of loading the front end in Home Assistant 0.18.2' />
 </p>
 
-Although the app takes 6500 milliseconds to load on my phone, it would perform well afterwards. Still, that initial load is unacceptable. You expect to open an app on your phone and be able to use it, quickly. After I applied all the changes described below, I managed to reduce startup time to 900 milliseconds (-35%) on my Mac and 2400 milliseconds (-63%) on my Nexus 5x. [Check out the demo here.][demo]
+虽然应用在我的手机上加载需要 6500 毫秒，但之后的运行表现良好。尽管如此，这个初始加载时间是不可接受的。你期望在手机上打开一个应用后能够快速使用它。在我应用了下面描述的所有更改之后，我成功地将启动时间缩短到 Mac 上的 900 毫秒（-35%）和 Nexus 5x 上的 2400 毫秒（-63%)。[点击这里查看演示。][demo]
 
 <p class='img'>
   <img
@@ -41,19 +41,19 @@ Although the app takes 6500 milliseconds to load on my phone, it would perform w
 
 <!--more-->
 
-## Technology
+## 技术栈
 
-The Home Assistant front end consists of two parts. There is [Home Assistant JS][hajs], which controls all data and interaction between JavaScript and the server. It is a Flux architecture using [NuclearJS] and [ImmutableJS]. The UI is implemented by [Home Assistant Polymer][hap] using [Polymer] and web components.
+Home Assistant 前端由两部分组成。一个是 [Home Assistant JS][hajs]，它负责 JavaScript 与服务器之间的所有数据和交互。它是一个使用 [NuclearJS] 和 [ImmutableJS] 的 Flux 架构。UI 则由 [Home Assistant Polymer][hap] 使用 [Polymer] 和 Web 组件实现。
 
-# Don’t hack the framework
+# 不要魔改框架
 
-I thought to be smart. I split out the JavaScript part of all web components and bundled them separately using Webpack so that I could use ES2015 via BabelJS ([architecture][es2015-arch]). This is not how Polymer components are written and it meant that I was unable to use any of the tooling that is available in the community or easily split up the bundle (more on this later).
+我曾自作聪明。我把所有 Web 组件中的 JavaScript 部分拆分出来，用 Webpack 单独打包，这样我就可以通过 BabelJS 使用 ES2015（[架构][es2015-arch]）。这不是 Polymer 组件的编写方式，这意味着我无法使用社区提供的任何工具，也无法轻松地拆分打包文件（稍后会详细说明）。
 
-So I went ahead and backported all my web components back from shiny beautiful ES6 to ES5. And you know what? It’s not that bad. Yes, not being able to use the concise object notation and arrow functions make your code more verbose. But in the end it is the same code that is running in browsers.
+于是我把所有 Web 组件从漂亮华丽的 ES6 回退到了 ES5。你猜怎么着？其实也没那么糟。是的，无法使用简洁的对象写法和箭头函数会让代码更冗长。但最终在浏览器中运行的还是同样的代码。
 
-Another benefit of having each web component contain their own script tag is that the browser will process them one by one, allowing the browser to render our loading spinner animation in between.
+让每个 Web 组件包含自己的 script 标签的另一个好处是，浏览器会逐个处理它们，从而让浏览器能够在中间渲染我们的加载动画。
 
-As you can see in the timelines, we were able to get rid of most of the blocking component loading.
+正如你在时间线中看到的，我们成功摆脱了大部分阻塞式的组件加载。
 
 <p class='img'>
   <img
@@ -61,15 +61,15 @@ As you can see in the timelines, we were able to get rid of most of the blocking
     alt='Timeline of loading the front end before and after the optimization' />
 </p>
 
-# Separate responsibilities
+# 分离职责
 
-Whenever you learn a new technology, you feel like you’ve learned a new superpower. Wow, I can do all this with only 2 lines?! I had the same with bundling.
+每当你学习一项新技术时，你都会觉得自己获得了一种新的超能力。哇，只用 2 行代码就能做到这一切？！打包工具也给了我同样的感觉。
 
-I was initially very focused on shipping just a single file with everything that my app needed. The entry point would be my main component which would require all of its Flux and UI dependencies. Then, just before it all would be rendered, it would check if there is authentication and start the data fetching.
+我最初非常执着于只交付一个包含应用所需一切的单文件。入口点是我的主组件，它会引入所有 Flux 和 UI 依赖。然后，就在一切即将渲染之前，它会检查是否存在身份验证并开始获取数据。
 
-This is a very bad pattern. This means that you will not start any data fetching until your UI is ready to render. Instead, you want your data to be fetched as soon as possible, and while the request is out to the server you want the page to load all your UI components.
+这是一个非常糟糕的模式。这意味着在 UI 准备好渲染之前，你不会开始任何数据获取。相反，你应该让数据尽可能早地被获取，并且在请求发往服务器的同时，让页面加载所有 UI 组件。
 
-To accomplish this I extracted the application core out of the main bundle. In the current optimized version it’s 31.1kb gzip’d. It is loaded before any other scripts so that it can start fetching data as soon as possible.
+为了实现这一点，我把应用核心从主打包文件中提取了出来。在当前优化后的版本中，它 gzip 压缩后为 31.1kb。它在任何其他脚本之前加载，以便能够尽早开始获取数据。
 
 <p class='img'>
   <img
@@ -77,19 +77,19 @@ To accomplish this I extracted the application core out of the main bundle. In t
     alt='Timeline of loading the front end before and after the optimization' />
 </p>
 
-When the data does come back before the UI is done loading, we can process it before we start rendering the UI because of all the web components being processed individually. This means that we don't have to show a loading screen the first time our components render – we can just render the components with the data they require.
+当数据在 UI 加载完成之前返回时，我们可以在开始渲染 UI 之前处理它，因为所有 Web 组件都是被单独处理的。这意味着我们的组件首次渲染时不必显示加载画面——我们可以直接用它们所需的数据来渲染组件。
 
-# Ship less
+# 减少交付内容
 
-The theory behind this one is simple: if we manage to ship less code, the browser has to process less code and it will start faster.
+这背后的理论很简单：如果我们能交付更少的代码，浏览器需要处理的代码就更少，启动也就更快。
 
-## Only include the components for the page that you will show
+## 只包含将要显示的页面所需的组件
 
-The Home Assistant mobile web application has 10 different panels (pages). Besides that, it also has a dialog for each type of device to show more info. That’s a lot of components and screens of which only a very small set is needed at the start. That means that we are shipping a lot of unnecessary data that the browser has to process before our initial render!
+Home Assistant 移动端 Web 应用有 10 个不同的面板（页面）。除此之外，它还有每种设备类型用于显示更多信息的对话框。这是大量的组件和界面，而其中只有很小一部分在启动时是需要的。这意味着我们正在交付大量不必要的数据，浏览器必须在初始渲染之前处理它们！
 
-I broke up each panel of the app into a separate bundle that will be loaded on demand. This saved 250 kilobytes (pre-gzip) on just the embedded map alone! This change, however, required some significant changes to our build process.
+我把应用的每个面板拆分成一个独立的打包文件，按需加载。仅嵌入式地图一项就节省了 250 千字节（gzip 压缩前）！不过，这一更改需要对我们的构建流程做一些重大调整。
 
-Breaking up an app in JavaScript is complex because each module explicitly imports their dependencies. This has to continue to work in your browser after breaking it up in multiple files. Web components do not have this problem as it’s part of the platform and thus your browser is the registry! An unregistered web component will be rendered as an empty span element until the element gets registered. Loading order is not important.
+在 JavaScript 中拆分应用很复杂，因为每个模块都显式地导入它们的依赖。拆分成多个文件后，这些依赖关系在浏览器中必须继续正常工作。Web 组件没有这个问题，因为这是平台的一部分，浏览器本身就是注册表！一个未注册的 Web 组件会被渲染为一个空的 span 元素，直到该元素被注册。加载顺序并不重要。
 
 ```javascript
 // Example of the flexibility of web components.
@@ -98,64 +98,64 @@ spinner.active = true;
 document.body.appendChild(spinner);
 ```
 
-Because the browser tracks your web components, creating standalone bundles for parts of the app is easy:
+因为浏览器会跟踪你的 Web 组件，为应用的各个部分创建独立的打包文件就很容易了：
 
- - Find all dependencies included in the main bundle (using [hydrolysis])
- - Create individual bundles of each panel (page) but filter out the dependencies included in main bundle.
+ - 找出主打包文件中包含的所有依赖（使用 [hydrolysis]）
+ - 为每个面板（页面）创建单独的打包文件，但过滤掉主打包文件中已包含的依赖。
 
-The build script that bundles and minifies the main bundle and panel bundles is <100 lines.
+用于打包和压缩主打包文件及面板打包文件的构建脚本不到 100 行。
 
-## Change the JavaScript bundler to Rollup
+## 将 JavaScript 打包工具换成 Rollup
 
-Core.js is still pure JavaScript and requires bundling. In my journey to get a smaller bundle, I went from [Webpack] to Webpack 2 to [Rollup]. At each step the bundle got smaller. Rollup is the big winner here because it doesn’t wrap all your modules in function calls but instead concatenates all files with minimal changes to make it work. This not only reduces the file size but also the loading speed. This is because the JavaScript engine will no longer have to invoke a function to resolve each import, it’s doing less work. This might not mean much for a computer but on a phone, everything counts.
+Core.js 仍然是纯 JavaScript，需要打包。在追求更小打包文件的旅程中，我从 [Webpack] 到 Webpack 2 再到 [Rollup]。每一步打包文件都变得更小。Rollup 是这里的大赢家，因为它不会把你的所有模块都包裹在函数调用中，而是以最小的改动将所有文件拼接在一起使其正常工作。这不仅减小了文件体积，还提升了加载速度。这是因为 JavaScript 引擎不再需要为解析每个导入而调用一个函数，它做的工作更少了。这对计算机来说可能无关紧要，但在手机上，一切都至关重要。
 
-## Scrutinize dependencies
+## 严格审视依赖
 
-If the goal is to ship less, it’s time to take a good look at dependencies. It’s so often that we decide to fall back to yet another NPM package that makes our life a little easier but comes at the cost of size – size usually taken up by functionality that you might never need.
+如果目标是减少交付内容，那就该好好审视一下依赖了。我们经常决定退而求其次，引入又一个 NPM 包，它让我们的生活轻松一点，但代价是体积——这些体积通常被你可能永远用不到的功能占据。
 
-### Remove Lodash
-I realized that I only used a few methods of lodash. Lodash (and previously underscore) used to be one of the dependencies that would always be one of the first things that I would add to any project I start. But I could no longer justify it in the case of Home Assistant. Even with dead tree shaking it was not worth including it. Yes, they support a lot of edge cases but those were not relevant to my use case. And standalone lodash packages are [still huge][lodash.range]. The only thing that I couldn’t replace with a few lines of my own code was debounce. However I found [a 40 line replacement][debounce].
+### 移除 Lodash
+我意识到我只用了 lodash 的几个方法。Lodash（以及之前的 underscore）曾经是我开始任何项目时最先添加的依赖之一。但在 Home Assistant 的情况下，我再也找不到保留它的理由了。即使有死代码消除（tree shaking），包含它也不值得。是的，它们支持很多边缘情况，但这些与我的使用场景无关。而且独立的 lodash 包[仍然非常庞大][lodash.range]。唯一一个我无法用几行自己的代码替代的是 debounce。不过我找到了[一个 40 行的替代实现][debounce]。
 
-### Replace moment.js with Fecha
+### 用 Fecha 替换 moment.js
 
-Moment.js is one of those power libraries. It is able to handle any date problem that you can throw at it. But this obviously comes at the cost of size. [Fecha] is a date formatting library at ~8% the size of moment.js (only 4.7kb pre-gzip). The only thing that it does not contain is date manipulation, which was something that was not being used.
+Moment.js 是那种功能强大的库之一。它能处理你抛给它的任何日期问题。但这显然以体积为代价。[Fecha] 是一个日期格式化库，体积约为 moment.js 的 8%（gzip 压缩前仅 4.7kb）。它唯一不包含的功能是日期操作，而这正是我们没有用到的功能。
 
-# Use Service worker to instantly load the app
+# 使用 Service worker 实现应用的即时加载
 
-Using a service worker we’re able to store all app components and core javascript in the browser. This means that after their first visit, the browser will only have to go to the network to fetch the latest data from the server.
+使用 service worker，我们可以将所有应用组件和核心 JavaScript 存储在浏览器中。这意味着在首次访问之后，浏览器只需要访问网络从服务器获取最新数据。
 
-Creating a service worker is easy using [sw-precache], a service worker generation tool.
+使用 [sw-precache]（一个 service worker 生成工具）创建 service worker 很容易。
 
-When a browser does not support service workers, Home Assistant will serve fingerprinted assets that are aggressively cached. Only when the content changes will the client redownload the asset.
+当浏览器不支持 service worker 时，Home Assistant 会提供带有指纹标识并积极缓存的资源。只有当内容发生变化时，客户端才会重新下载该资源。
 
-Using fingerprinting with sw-precache required jumping through a few hoops. [The final build script can be found here.][build-sw]
+在 sw-precache 中使用指纹标识需要费一些周折。[最终的构建脚本可以在这里找到。][build-sw]
 
-# Make it feel fast
+# 让它感觉很快
 
-This one is more psychological: no one likes staring at a white screen because white screens are ambiguous: are we loading something, is there a crappy connection or maybe even a script error? That’s why it is very important to render something on the screen to show that the rest is being loaded, and as quickly as possible.
+这一条更多是心理层面的：没有人喜欢盯着白屏，因为白屏是模糊不清的：我们是在加载什么吗？是网络连接很差，还是甚至出现了脚本错误？这就是为什么在屏幕上渲染出一些东西来表明其余部分正在加载非常重要，而且要尽可能快。
 
-The Home Assistant landing page contains just enough CSS and HTML to render the loading screen minus the animations.
+Home Assistant 的着陆页只包含刚好足够的 CSS 和 HTML 来渲染加载画面（不含动画）。
 
-Now that the app is fast enough, I might swap out moving from a lite loading screen to drawing an empty toolbar. This makes it look like the UI is almost there.
+既然应用已经足够快了，我可能会把从简版加载画面换成绘制一个空工具栏。这会让 UI 看起来几乎已经就绪。
 
-# Using a framework build on web standards
+# 使用基于 Web 标准构建的框架
 
-_I left this to the end of the list, mainly because I had no influence on this. Polymer just happened to ship an update while I was optimizing the application which gave a big boost to the loading time._
+_我把这一条放在清单的最后，主要是因为我对此没有影响力。Polymer 恰好在我优化应用期间发布了一次更新，为加载时间带来了巨大的提升。_
 
-By using Polymer we have the ability to use tomorrow’s web standards today. This is powered by polyfills. A polyfill will use JavaScript to simulate the behavior that the web standard would have taken care of. As browsers progress, more work can move from the polyfills back to the browsers. This is great because browsers will be able to optimize the work better and thus be faster.
+通过使用 Polymer，我们能够今天就使用明天的 Web 标准。这由 polyfill 提供支持。polyfill 会用 JavaScript 来模拟本应由 Web 标准处理的行为。随着浏览器的进步，更多的工作可以从 polyfill 转移回浏览器。这很棒，因为浏览器能够更好地优化这些工作，从而更快。
 
-Polymer 1.6 was introduced at the end of June and allowed the app to take advantage of native [CSS variables][css-vars] in Chrome and Firefox. It also introduced lazy registration. Both greatly sped up our loading times.
+Polymer 1.6 于 6 月底发布，使应用能够在 Chrome 和 Firefox 中利用原生 [CSS 变量][css-vars]。它还引入了延迟注册。这两者都大大加快了我们的加载时间。
 
-# Future optimizations
+# 未来的优化
 
-A lot of optimizations have been applied but this journey will never be over. There are still a lot of opportunities to make things even faster. Some ideas that are on my list to explore:
+已经应用了很多优化，但这段旅程永远不会结束。仍然有很多机会可以让事情变得更快。以下是我清单上一些待探索的想法：
 
-- Use shadow DOM instead of shady DOM polyfill.
-- Use [closure compiler][closure] to optimize the JavaScript.
-- Reduce the number of icons that are loaded.
-- Embed initial API response in served page if not using a service worker.
-- Reduce size of initial bundle by moving out all things that are not visible for initial paint. For example the dialogs that show more info about entities.
-- Prefetch the other pages using `<link rel="preload" …>`
+- 使用 shadow DOM 代替 shady DOM polyfill。
+- 使用 [closure compiler][closure] 优化 JavaScript。
+- 减少加载的图标数量。
+- 如果不使用 service worker，则将初始 API 响应嵌入到所提供的页面中。
+- 通过移出所有对初始绘制不可见的内容来减小初始打包文件的体积。例如显示实体（entity）更多信息的对话框。
+- 使用 `<link rel="preload" …>` 预取其他页面。
 
 [demo]: /demo
 [hap]: https://github.com/home-assistant/home-assistant-polymer

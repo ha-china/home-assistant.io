@@ -1,6 +1,6 @@
 ---
-title: "0.65: Rename entities, new filter sensor, UpCloud and Channels"
-description: "A new Home Assistant release full of amazing new features. Rename entities without a restart, filter out anomalies or apply other filters to data, improved HomeKit support."
+title: "0.65：重命名实体、新的过滤传感器、UpCloud 和 Channels"
+description: "全新的 Home Assistant 版本带来了众多精彩新功能。无需重启即可重命名实体、过滤异常数据或对数据应用其他过滤器、改进的 HomeKit 支持。"
 date: 2018-03-09 00:01:00
 date_formatted: "March 9, 2018"
 author: Paulus Schoutsen
@@ -13,24 +13,24 @@ og_image: /images/blog/2018-03-0.65/entity-registry-name.gif
 
 <a href='/integrations/#version/0.65'><img src='/images/blog/2018-03-0.65/components.png' style='border: 0;box-shadow: none;'></a>
 
-Release 0.65 has arrived and oh boy, is it awesome. First off, in case you have missed the previous release notes and [announcements](/blog/2017/10/06/deprecating-python-3.4-support/): **Starting with this release, Home Assistant has dropped support for Python 3.4. The minimum supported version is now Python 3.5.3.** If you are on Hass.io or Docker, you'll automatically be running the latest and greatest. If you're on an older Hassbian installation or did your own Linux setup you'll need to upgrade to at least Python 3.5.3.
+0.65 版本已经发布，哇，它真是太棒了。首先，如果您错过了之前的版本说明和[公告](/blog/2017/10/06/deprecating-python-3.4-support/)：**从本版本开始，Home Assistant 已放弃对 Python 3.4 的支持。最低支持的版本现在是 Python 3.5.3。** 如果您使用的是 Hass.io 或 Docker，您将自动运行最新最好的版本。如果您使用的是较旧的 Hassbian 安装或自己搭建的 Linux 环境，则需要至少升级到 Python 3.5.3。
 
-## Naming entities
+## 实体命名
 
-With the introduction of the entity registry in 0.63, Home Assistant is making sure that the same devices always receive the same entity IDs. This release is taking it a step further by allowing users to change the name of a device from the frontend. Changing the name will be instantly applied and overrides whatever name the device is given by the integration. If you want to switch back to the name from the integration, set the name to blank.
+随着 0.63 中实体注册表（entity registry）的引入，Home Assistant 确保相同的设备始终获得相同的实体 ID。本版本更进一步，允许用户从前端更改设备的名称。更改名称将立即生效，并覆盖集成（integration）为设备提供的任何名称。如果您想切换回集成提供的名称，请将名称设置为空白。
 
-_This feature is, just like the entity registry, only available for integrations that provide unique IDs for their entities. Adding this to each integration is still a work in progress._
+_此功能与实体注册表一样，仅适用于为其实体提供唯一 ID 的集成。为每个集成添加此功能仍在进行中。_
 
 <p class='img'>
   <img
     src='/images/blog/2018-03-0.65/entity-registry-name.gif'
     alt='Screencap of interaction with the UI to override the name of a light.'>
-  The new entity registry settings page in action.
+  新的实体注册表设置页面实际运行效果。
 </p>
 
-## Filter sensor
+## 过滤传感器
 
-The [filter sensor][sensor.filter docs] is a new 2nd order sensor by [@dgomes]: it will consume data from a sensor entity and apply filters to it. For the initial implementation it comes with Low-pass, Outlier and Throttle filters. Expect more to be added in the future.
+[过滤传感器][sensor.filter docs]是由 [@dgomes] 开发的一个新的二阶传感器：它将从一个传感器实体获取数据并对其应用过滤器。在初始实现中，它带有低通（Low-pass）、异常值（Outlier）和节流（Throttle）过滤器。期待未来添加更多过滤器。
 
 ```yaml
 sensor:
@@ -50,14 +50,14 @@ sensor:
   <img
     src='/images/blog/2018-03-0.65/filter-example.png'
     alt='Chart showing a humidity sensor with a lot of spikes and a smooth graph produced by the new filter sensor.'>
-  Graph showing both the input sensor and the output of the filter sensor.
+  图表同时显示了输入传感器和过滤传感器的输出。
 </p>
 
-## Light Group
+## 灯光组
 
-We have had some discussion lately and realized that our current group component is very limiting. Extending it would probably lead to more confusion so we've decided to take a new approach: groups that are designed to be part of a specific component. The first one in this series comes at the hand of [@OttoWinter]: the group light ([docs][light.group docs]).
+我们最近进行了一些讨论，意识到我们当前的分组组件非常受限。扩展它可能会导致更多混乱，因此我们决定采用一种新方法：设计为特定组件一部分的组。这一系列中的第一个由 [@OttoWinter] 带来：灯光组（[文档][light.group docs]）。
 
-The group light creates a single light inside Home Assistant that is representing a group of lights. All commands will be forwarded and the state is a combination of all the lights.
+灯光组在 Home Assistant 中创建一个代表一组灯光的单一灯光。所有命令都会被转发，状态是所有灯光状态的组合。
 
 ```yaml
 light:
@@ -71,11 +71,11 @@ light:
 
 ## HomeKit
 
-HomeKit got some more upgrades. We've added support for temperature sensors in Fahrenheit, alarm systems, switches and thermostats. Just a few releases more and we should be able to cover it all.
+HomeKit 又得到了一些升级。我们添加了对华氏温度传感器、警报系统、开关和恒温器的支持。再过几个版本，我们应该就能覆盖所有功能了。
 
-## Optional words for the Conversation component
+## 对话组件的可选词
 
-The [conversation component](/integrations/conversation/) has always been a great introduction to controlling your house by voice. There is no hotword detection or powerful language engine behind it, but it gives a great intro to what is possible. Starting with this release, it will get a little bit more powerful with the introduction of optional words. To mark a word optional, wrap it in square brackets: `Change the light to [the color] {color}`.
+[对话组件](/integrations/conversation/)一直是语音控制房屋的绝佳入门。它背后没有热词检测或强大的语言引擎，但它很好地展示了可能实现的功能。从本版本开始，随着可选词的引入，它将变得更加强大一些。要将一个词标记为可选，请将其用方括号括起来：`Change the light to [the color] {color}`。
 
 ```yaml
 # Example configuration.yaml entry
@@ -95,246 +95,246 @@ intent_script:
   <img
     src='/images/blog/2018-03-0.65/voice-commands.png'
     alt='Screenshot of the frontend with the conversation panel open.'>
-  Have conversations with Home Assistant via the conversation component.
+  通过对话组件与 Home Assistant 进行对话。
 </p>
 
-## New Platforms
+## 新平台
 
-- Synology Chat as a notification platform ([@cmsimike] - [#12596]) ([notify.synology_chat docs]) (new-platform)
-- KNX Component: Scene support and expose sensor values ([@Julius2342] - [#11978]) ([knx docs]) ([scene docs]) ([binary_sensor.knx docs]) (new-platform)
-- Adds simulated sensor ([@robmarkcole] - [#12539]) ([sensor.simulated docs]) (new-platform)
-- Add Songpal ("Sony Audio Control API") platform ([@rytilahti] - [#12143]) ([media_player.songpal docs]) (new-platform)
-- Add UpCloud platform ([@scop] - [#12011]) ([upcloud docs]) ([binary_sensor.upcloud docs]) ([switch.upcloud docs]) (new-platform)
-- Added Sense energy monitor sensor ([@kbickar] - [#11580]) ([sensor.sense docs]) (new-platform)
-- Filter Sensor ([@dgomes] - [#12650]) ([sensor.filter docs]) (new-platform)
-- Add light.group platform ([@OttoWinter] - [#12229]) ([light.group docs]) (new-platform)
-- Egardia redesign - generic component and sensor support ([@jeroenterheerdt] - [#11994]) ([egardia docs]) ([alarm_control_panel.egardia docs]) ([binary_sensor.egardia docs]) (breaking change) (new-platform)
-- Add support for Zillow Zestimate sensor ([@jcconnell] - [#12597]) ([sensor.zestimate docs]) (new-platform)
-- Add a Media Player Component for Channels ([@maddox] - [#12937]) ([media_player.channels docs]) (new-platform)
-- Add support for alarm system, switch and thermostat to homekit ([@maxclaey] - [#12819]) ([homekit docs]) (new-platform)
-- Add camera proxy ([@PhracturedBlue] - [#12006]) ([camera.proxy docs]) (new-platform)
+- Synology Chat 作为通知平台（[@cmsimike] - [#12596]）（[notify.synology_chat docs]）（new-platform）
+- KNX 组件：场景支持和公开传感器值（[@Julius2342] - [#11978]）（[knx docs]）（[scene docs]）（[binary_sensor.knx docs]）（new-platform）
+- 添加模拟传感器（[@robmarkcole] - [#12539]）（[sensor.simulated docs]）（new-platform）
+- 添加 Songpal（"Sony Audio Control API"）平台（[@rytilahti] - [#12143]）（[media_player.songpal docs]）（new-platform）
+- 添加 UpCloud 平台（[@scop] - [#12011]）（[upcloud docs]）（[binary_sensor.upcloud docs]）（[switch.upcloud docs]）（new-platform）
+- 添加 Sense 能耗监测传感器（[@kbickar] - [#11580]）（[sensor.sense docs]）（new-platform）
+- 过滤传感器（[@dgomes] - [#12650]）（[sensor.filter docs]）（new-platform）
+- 添加 light.group 平台（[@OttoWinter] - [#12229]）（[light.group docs]）（new-platform）
+- Egardia 重新设计 - 通用组件和传感器支持（[@jeroenterheerdt] - [#11994]）（[egardia docs]）（[alarm_control_panel.egardia docs]）（[binary_sensor.egardia docs]）（breaking change）（new-platform）
+- 添加对 Zillow Zestimate 传感器的支持（[@jcconnell] - [#12597]）（[sensor.zestimate docs]）（new-platform）
+- 为 Channels 添加媒体播放器组件（[@maddox] - [#12937]）（[media_player.channels docs]）（new-platform）
+- 为 homekit 添加警报系统、开关和恒温器支持（[@maxclaey] - [#12819]）（[homekit docs]）（new-platform）
+- 添加摄像头代理（[@PhracturedBlue] - [#12006]）（[camera.proxy docs]）（new-platform）
 
-## Release 0.65.1 - March 10
+## 0.65.1 版本 - 3 月 10 日
 
-- allow ios device tracker see calls to go through ([@balloob] - [#13020]) ([device_tracker docs])
-- Fix config component loading YAML ([@kellerza] - [#13024])
-- Make Throttle async aware ([@balloob] - [#13027])
-- Add support for input boolean to Google Assistant ([@balloob] - [#13030]) ([google_assistant docs])
-- HomeKit Bugfix: names ([@cdce8p] - [#13031]) ([homekit docs])
+- 允许 ios 设备追踪器的 see 调用通过（[@balloob] - [#13020]）（[device_tracker docs]）
+- 修复 config 组件加载 YAML 的问题（[@kellerza] - [#13024]）
+- 使 Throttle 具备异步感知（[@balloob] - [#13027]）
+- 为 Google Assistant 添加 input boolean 支持（[@balloob] - [#13030]）（[google_assistant docs]）
+- HomeKit 错误修复：名称（[@cdce8p] - [#13031]）（[homekit docs]）
 
-## Release 0.65.2 - March 10
+## 0.65.2 版本 - 3 月 10 日
 
-- Fix translations sometimes not loading in the frontend ([@armills])
-- Fix sensibo's min/max_temp properties ([@jra3] - [#12996]) ([climate.sensibo docs])
-- Use request.query ([@ptarjan] - [#13037]) ([wink docs])
-- Ensure we have valid config AFTER merging packages #13015 ([@kellerza] - [#13038])
-- Bump pysabnzbd version ([@jeradM] - [#13042]) ([sensor.sabnzbd docs])
-- Fix async lifx_set_state ([@amelchio] - [#13045]) ([light.lifx docs])
-- Yeelight version bumped. ([@syssi] - [#13056]) ([light.yeelight docs])
-- Don't call async from sync ([@balloob] - [#13057]) ([xiaomi_aqara docs])
-- Convert decimals from SQL results ([@balloob] - [#13059]) ([sensor.sql docs])
+- 修复前端有时无法加载翻译的问题（[@armills]）
+- 修复 sensibo 的 min/max_temp 属性（[@jra3] - [#12996]）（[climate.sensibo docs]）
+- 使用 request.query（[@ptarjan] - [#13037]）（[wink docs]）
+- 确保在合并软件包 #13015 之后拥有有效配置（[@kellerza] - [#13038]）
+- 升级 pysabnzbd 版本（[@jeradM] - [#13042]）（[sensor.sabnzbd docs]）
+- 修复异步 lifx_set_state（[@amelchio] - [#13045]）（[light.lifx docs]）
+- Yeelight 版本升级。（[@syssi] - [#13056]）（[light.yeelight docs]）
+- 不要从同步代码中调用异步（[@balloob] - [#13057]）（[xiaomi_aqara docs]）
+- 转换 SQL 结果中的小数（[@balloob] - [#13059]）（[sensor.sql docs]）
 
-## Release 0.65.3 - March 11
+## 0.65.3 版本 - 3 月 11 日
 
-- Implement Hue available property ([@balloob] - [#12939]) ([light.hue docs])
-- Catch async from sync context by running asyncio event loop in debug mode during tests ([@balloob] - [#13058]) ([camera.arlo docs]) ([climate.generic_thermostat docs])
-- Fixes KNX fire event problem, issue https://github.com/home-assistant/home-assistant/issues/13049 ([@Julius2342] - [#13062]) ([knx docs])
-- Bump iGlo Version ([@jesserockz] - [#13063]) ([light.iglo docs])
-- Fix Tado doing async wrong ([@balloob] - [#13078]) ([device_tracker.tado docs])
-- Synology Camera: auto-renew session when it's expired ([@snjoetw] - [#13079]) ([camera.synology docs])
-- Revert "Cast automatically drop connection (#12635)" ([@OttoWinter] - [#13094]) ([media_player.cast docs])
-- Bump pyvera to 0.2.42. Improve event loop robustness. ([@pavoni] - [#13095]) ([vera docs])
-- Fix Kodi by updateding jsonrpc-websocket to 0.6 ([@Tadly] - [#13096]) ([media_player.kodi docs])
+- 实现 Hue 的 available 属性（[@balloob] - [#12939]）（[light.hue docs]）
+- 通过在测试期间以调试模式运行 asyncio 事件循环，从同步上下文中捕获异步（[@balloob] - [#13058]）（[camera.arlo docs]）（[climate.generic_thermostat docs]）
+- 修复 KNX 触发事件问题，issue https://github.com/home-assistant/home-assistant/issues/13049 （[@Julius2342] - [#13062]）（[knx docs]）
+- 升级 iGlo 版本（[@jesserockz] - [#13063]）（[light.iglo docs]）
+- 修复 Tado 错误的异步用法（[@balloob] - [#13078]）（[device_tracker.tado docs]）
+- Synology 摄像头：会话过期时自动续期（[@snjoetw] - [#13079]）（[camera.synology docs]）
+- 回退"Cast 自动断开连接 (#12635)"（[@OttoWinter] - [#13094]）（[media_player.cast docs]）
+- 将 pyvera 升级到 0.2.42。提高事件循环的健壮性。（[@pavoni] - [#13095]）（[vera docs]）
+- 通过将 jsonrpc-websocket 更新到 0.6 修复 Kodi（[@Tadly] - [#13096]）（[media_player.kodi docs]）
 
-## Release 0.65.4 - March 12
+## 0.65.4 版本 - 3 月 12 日
 
-- Fix unavailable property for wemo switch ([@balloob] - [#13106]) ([switch.wemo docs])
-- Hue: Catch if bridge goes unavailable ([@balloob] - [#13109]) ([hue docs]) ([light.hue docs])
-- Adding check for empty discovery info in alarm control panel Egardia. ([@jeroenterheerdt] - [#13114]) ([alarm_control_panel.egardia docs])
-- Throttle Arlo api calls ([@arsaboo] - [#13143]) ([arlo docs])
+- 修复 wemo 开关的 unavailable 属性（[@balloob] - [#13106]）（[switch.wemo docs]）
+- Hue：捕获网桥不可用的情况（[@balloob] - [#13109]）（[hue docs]）（[light.hue docs]）
+- 在 Egardia 警报控制面板中添加对空发现信息的检查。（[@jeroenterheerdt] - [#13114]）（[alarm_control_panel.egardia docs]）
+- 节流 Arlo API 调用（[@arsaboo] - [#13143]）（[arlo docs]）
 
-## Release 0.65.5 - March 14
+## 0.65.5 版本 - 3 月 14 日
 
-- Bugfix HomeKit: Error string values for temperature ([@cdce8p] - [#13162]) ([homekit docs])
-- Revert throttle Arlo api calls ([@arsaboo] - [#13174]) ([arlo docs])
-- Ignore unsupported Sonos favorites ([@amelchio] - [#13195]) ([media_player.sonos docs])
-- Avoid Sonos error when joining with self ([@amelchio] - [#13196]) ([media_player.sonos docs])
-- Fix input_boolean Google Assistant serialize error ([@balloob] - [#13220]) ([google_assistant docs])
+- HomeKit 错误修复：温度的错误字符串值（[@cdce8p] - [#13162]）（[homekit docs]）
+- 回退节流 Arlo API 调用（[@arsaboo] - [#13174]）（[arlo docs]）
+- 忽略不受支持的 Sonos 收藏（[@amelchio] - [#13195]）（[media_player.sonos docs]）
+- 避免与自身合并时出现 Sonos 错误（[@amelchio] - [#13196]）（[media_player.sonos docs]）
+- 修复 input_boolean 的 Google Assistant 序列化错误（[@balloob] - [#13220]）（[google_assistant docs]）
 
-## Release 0.65.6 - March 21
+## 0.65.6 版本 - 3 月 21 日
 
-- More robust MJPEG parser. Fixes #13138. ([@PhracturedBlue] - [#13226]) ([camera.proxy docs])
-- Tado: don't reference unset hass var ([@balloob] - [#13237]) ([device_tracker docs])
-- Fix Sonos join/unjoin in scripts ([@amelchio] - [#13248]) ([media_player.sonos docs])
-- Fix Sonos radio stations with ampersand ([@amelchio] - [#13293]) ([media_player.sonos docs])
-- Do not include unavailable entities in Google Assistant SYNC ([@balloob] - [#13358]) ([google_assistant docs]) ([light docs])
+- 更健壮的 MJPEG 解析器。修复 #13138。（[@PhracturedBlue] - [#13226]）（[camera.proxy docs]）
+- Tado：不要引用未设置的 hass 变量（[@balloob] - [#13237]）（[device_tracker docs]）
+- 修复脚本中的 Sonos join/unjoin（[@amelchio] - [#13248]）（[media_player.sonos docs]）
+- 修复包含 & 符号的 Sonos 电台（[@amelchio] - [#13293]）（[media_player.sonos docs]）
+- 不要在 Google Assistant SYNC 中包含不可用的实体（[@balloob] - [#13358]）（[google_assistant docs]）（[light docs]）
 
-## If you need help...
+## 如果您需要帮助...
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+...请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)或加入我们的[聊天](https://discord.gg/home-assistant)。版本说明已启用评论功能，但更建议您使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 向后不兼容的更改
 
-- Insteon PLM: If you have created platform overrides in your configuration.yaml file to change a your INSTEON device to map to a different Home Assistant platform, that mapping will no longer be in effect. Please see the new device override capabilities in the [insteon_plm documentation](/integrations/insteon/). ([@teharris1] - [#12534]) ([insteon_plm docs]) ([binary_sensor.insteon_plm docs]) ([fan.insteon_plm docs]) ([light.insteon_plm docs]) ([sensor.insteon_plm docs]) ([switch.insteon_plm docs]) (breaking change)
-- AirVisual's air index unit is AQI (Air Quality Index), not PSI (Pressure per Square Inch). ([@chilicheech] - [#12730]) ([sensor.airvisual docs]) (breaking change)
-- TekSavvy Sensor: The sensor entity id for peak upload usage used to be `sensor.teksavvy_on_peak_upload_` this has been changed to `sensor.teksavvy_on_peak_upload`. The `usage` title was shared between and therefore indeterminate between GB and % usage. Therefore % usage entity ID has been changed to `sensor.teksavvy_usage_ratio` ([@mikeodr] - [#12325]) (breaking change)
-- Egardia redesign - generic component and sensor support ([@jeroenterheerdt] - [#11994]) ([egardia docs]) ([alarm_control_panel.egardia docs]) ([binary_sensor.egardia docs]) (breaking change) (new-platform)
-- zip_code for the Pollen integration is now required to have quotes around it to prevent accidental errors: `zip_code: "00544"` ([@bachya] - [#12934]) ([sensor.pollen docs]) (breaking change)
-- Google Assistant integration: It is no longer possible to override the domain that Home Assistant uses for an entity. This was bound to go wrong when we would test supported features for different domains. Also removed support for disguising temperature sensors as thermostats. We should follow the traits that Google offer us and not offer things that will only work half. ([@balloob] - [#12959]) ([google_assistant docs]) ([light docs]) (breaking change)
-- The LimitlessLED white temperature range has been adjusted and should now match the Mi-Light smartphone app for identical Kelvin values. ([@amelchio] - [#12971]) ([light.limitlessled docs]) (breaking change)
+- Insteon PLM：如果您在 configuration.yaml 文件中创建了平台覆盖，以将您的 INSTEON 设备映射到不同的 Home Assistant 平台，则该映射将不再生效。请参阅 [insteon_plm 文档](/integrations/insteon/)中新的设备覆盖功能。（[@teharris1] - [#12534]）（[insteon_plm docs]）（[binary_sensor.insteon_plm docs]）（[fan.insteon_plm docs]）（[light.insteon_plm docs]）（[sensor.insteon_plm docs]）（[switch.insteon_plm docs]）（breaking change）
+- AirVisual 的空气质量指数单位是 AQI（空气质量指数），而不是 PSI（每平方英寸压力）。（[@chilicheech] - [#12730]）（[sensor.airvisual docs]）（breaking change）
+- TekSavvy 传感器：高峰上传用量的传感器实体 ID 以前是 `sensor.teksavvy_on_peak_upload_`，现已更改为 `sensor.teksavvy_on_peak_upload`。`usage` 标题在 GB 和 % 用量之间共享，因此是不确定的。因此 % 用量的实体 ID 已更改为 `sensor.teksavvy_usage_ratio`（[@mikeodr] - [#12325]）（breaking change）
+- Egardia 重新设计 - 通用组件和传感器支持（[@jeroenterheerdt] - [#11994]）（[egardia docs]）（[alarm_control_panel.egardia docs]）（[binary_sensor.egardia docs]）（breaking change）（new-platform）
+- Pollen 集成的 zip_code 现在必须用引号括起来，以防止意外错误：`zip_code: "00544"`（[@bachya] - [#12934]）（[sensor.pollen docs]）（breaking change）
+- Google Assistant 集成：不再可能覆盖 Home Assistant 为实体使用的域。当我们测试不同域支持的功能时，这注定会出错。同时移除了将温度传感器伪装成恒温器的支持。我们应该遵循 Google 提供的特性，而不是提供只能实现一半功能的东西。（[@balloob] - [#12959]）（[google_assistant docs]）（[light docs]）（breaking change）
+- LimitlessLED 的白色温度范围已调整，现在应与 Mi-Light 智能手机应用中相同的开尔文值相匹配。（[@amelchio] - [#12971]）（[light.limitlessled docs]）（breaking change）
 
-## All changes
+## 所有更改
 
-- Hello Python 3.5 ([@balloob] - [#12610])
-- Fix CODEOWNERS permissions ([@OttoWinter] - [#12621])
-- Xiaomi Aqara Gateway: Service descriptions added ([@syssi] - [#12631])
-- Removing asyncio.coroutine syntax from some components ([@Julius2342] - [#12507])
-- Allow renaming entities in entity registry ([@balloob] - [#12636]) ([config docs])
-- Check if $files is empty, don't try to execute it ([@armills] - [#12651])
-- Removed py34 ([@cdce8p] - [#12648])
-- Improved Homekit tests ([@cdce8p] - [#12647]) ([homekit docs])
-- Removing asyncio.coroutine syntax from HASS core ([@Julius2342] - [#12509])
-- Synology Chat as a notification platform ([@cmsimike] - [#12596]) ([notify.synology_chat docs]) (new-platform)
-- Enable pytradfri during build, and include in Docker ([@lwis] - [#12662])
-- Upgrade insteonplm to 0.8.2 (required refactoring) ([@teharris1] - [#12534]) ([insteon_plm docs]) ([binary_sensor.insteon_plm docs]) ([fan.insteon_plm docs]) ([light.insteon_plm docs]) ([sensor.insteon_plm docs]) ([switch.insteon_plm docs]) (breaking change)
-- Homekit Update, Support for TempSensor (°F) ([@cdce8p] - [#12676]) ([homekit docs])
-- Fix formatting of minutes for sleep start in the fitbit sensor ([@awkwardDuck] - [#12664]) ([sensor.fitbit docs])
-- KNX Component: Scene support and expose sensor values ([@Julius2342] - [#11978]) ([knx docs]) ([scene docs]) ([binary_sensor.knx docs]) (new-platform)
-- Added config validator for future group platforms ([@cdce8p] - [#12592])
-- Adds simulated sensor ([@robmarkcole] - [#12539]) ([sensor.simulated docs]) (new-platform)
-- Add history_graph component to demo ([@balloob] - [#12681]) ([demo docs])
-- Next generation of Xiaomi Aqara devices added ([@syssi] - [#12659]) ([xiaomi_aqara docs]) ([switch.xiaomi_aqara docs])
-- Fix homekit: temperature calculation ([@cdce8p] - [#12720]) ([homekit docs])
-- AsusWRT log exceptions ([@kellerza] - [#12668]) ([device_tracker.asuswrt docs])
-- Homekit schema gracefully fail with integer ([@kellerza] - [#12725]) ([homekit docs])
-- Update core HSV color scaling to standard scales: ([@armills] - [#12649]) ([light.hue docs]) ([light.lifx docs])
-- correct air index unit ([@chilicheech] - [#12730]) ([sensor.airvisual docs]) (breaking change)
-- Remove automatic sqlite vacuum ([@amelchio] - [#12728])
-- Disable asuswrt tests ([@armills] - [#12663])
-- Fix Citybikes naming ([@aronsky] - [#12661]) ([sensor.citybikes docs])
-- Xiaomi MiIO Light: Flag the device as unavailable if not reachable ([@syssi] - [#12449]) ([light.xiaomi_miio docs])
-- Check_config await error ([@kellerza] - [#12722])
-- Add Songpal ("Sony Audio Control API") platform ([@rytilahti] - [#12143]) ([media_player.songpal docs]) (new-platform)
-- Quote services.yaml string ([@amelchio] - [#12763])
-- Intent: Set light color ([@balloob] - [#12633]) ([light docs])
-- Update Yi platform to make use of async/await ([@bachya] - [#12713]) ([camera.yi docs])
-- Add custom header support for rest_command ([@doctorjames] - [#12646]) ([rest_command docs])
-- Round humidity for display purposes ([@PhilRW] - [#12766]) ([climate docs]) ([weather docs]) ([climate.wink docs]) ([weather.darksky docs])
-- Xiaomi MiIO Vacuum: Use a unique data key per domain ([@syssi] - [#12743]) ([vacuum.xiaomi_miio docs])
-- Add UpCloud platform ([@scop] - [#12011]) ([upcloud docs]) ([binary_sensor.upcloud docs]) ([switch.upcloud docs]) (new-platform)
-- Add Unit System Option For Fitbit ([@bertbert72] - [#11817]) ([sensor.fitbit docs])
-- Add 'lock' device class ([@swilson] - [#11640]) ([binary_sensor docs])
-- Bump frontend to 20180228.1 ([@balloob] - [#12786]) ([frontend docs])
-- Fix when 2 states match with same name ([@balloob] - [#12771])
-- MQTT Static Typing ([@OttoWinter] - [#12433]) ([mqtt docs])
-- Add "headers" config parameter to rest switch ([@mfrueh] - [#12706]) ([switch.rest docs])
-- Added Sense energy monitor sensor ([@kbickar] - [#11580]) ([sensor.sense docs]) (new-platform)
-- TekSavvy Sensor unlimited bandwidth support ([@mikeodr] - [#12325]) (breaking change)
-- iCloud location tracking improvements ([@reedriley] - [#12399]) ([device_tracker.icloud docs])
-- Support serving of backend translations ([@armills] - [#12453]) ([frontend docs])
-- Translation cleanup ([@armills] - [#12804])
-- Take ownership of Emby, Eight Sleep, Hikvision ([@mezz64] - [#12803])
-- Bump pyHik version, digest auth, more device support ([@mezz64] - [#12801]) ([binary_sensor.hikvision docs])
-- Only run deploy from lint branch ([@armills] - [#12805])
-- Add optional words to conversation utterances ([@balloob] - [#12772]) ([conversation docs])
-- Changed default from `all` to `changed` ([@cdce8p] - [#12660])
-- Fix flakiness in tests ([@balloob] - [#12806])
-- Tibber: retry if we fail to connect at startup ([@danielhiversen] - [#12620]) ([sensor.tibber docs])
-- Cast Python Async Await Syntax ([@OttoWinter] - [#12816]) ([media_player.cast docs])
-- Filter Sensor ([@dgomes] - [#12650]) ([sensor.filter docs]) (new-platform)
-- MQTT Python 3.5 Async Await Syntax ([@OttoWinter] - [#12815]) ([mqtt docs])
-- Improved Homekit tests ([@cdce8p] - [#12800]) ([homekit docs])
-- Add light.group platform ([@OttoWinter] - [#12229]) ([light.group docs]) (new-platform)
-- Add icons to Xiaomi Aqara sensors ([@thijsdejong] - [#12814]) ([sensor.xiaomi_aqara docs])
-- Egardia redesign - generic component and sensor support ([@jeroenterheerdt] - [#11994]) ([egardia docs]) ([alarm_control_panel.egardia docs]) ([binary_sensor.egardia docs]) (breaking change) (new-platform)
-- Skip flaky light.group test [skipci] ([@balloob] - [#12847])
-- Update volvooncall.py ([@danielhiversen] - [#12834]) ([switch.volvooncall docs])
-- Address upcloud post-merge comments (#12011) ([@scop] - [#12835]) ([upcloud docs]) ([binary_sensor.upcloud docs]) ([switch.upcloud docs])
-- Keep auto groups during group reload ([@amelchio] - [#12841]) ([group docs])
-- PyXiaomiGateway version bumped. ([@syssi] - [#12828]) ([xiaomi_aqara docs])
-- Fix light group update before add ([@OttoWinter] - [#12844]) ([light.group docs])
-- IndexError (list index out of range) fixed. ([@syssi] - [#12858]) ([sensor.xiaomi_aqara docs])
-- Fix dead Sonos web interface even more ([@amelchio] - [#12851]) ([media_player.sonos docs])
-- Updated to use latest ihcsdk version ([@dingusdk] - [#12865]) ([ihc docs])
-- Add unique id for Tibber sensor ([@danielhiversen] - [#12864]) ([sensor.tibber docs])
-- Add support for Zillow Zestimate sensor ([@jcconnell] - [#12597]) ([sensor.zestimate docs]) (new-platform)
-- Grammar fix 'an unique' ([@amelchio] - [#12870])
-- Add SQL index to states.event_id ([@amelchio] - [#12825])
-- Optimize logbook SQL query ([@amelchio] - [#12881]) ([logbook docs])
-- await syntax knx scene ([@Julius2342] - [#12879]) ([scene docs])
-- Fix 0 value when home-assistant restarts ([@bokub] - [#12874]) ([sensor.history_stats docs])
-- Fix aggressive scan intervals ([@balloob] - [#12885]) ([alarm_control_panel.concord232 docs]) ([binary_sensor.concord232 docs]) ([sensor.folder docs]) ([sensor.simulated docs])
-- Fix interaction with hyperion on NodeMCU ([@a-andre] - [#12872]) ([light.hyperion docs])
-- Add the Gamerscore and Tier of the account ([@kevintuhumury] - [#12867]) ([sensor.xbox_live docs])
-- Improve influxdb throughput ([@amelchio] - [#12882]) ([influxdb docs])
-- Add config flow for Hue ([@balloob] - [#12830]) ([config docs]) ([hue docs])
-- Fix issue with guest August lock being included ([@snjoetw] - [#12893]) ([august docs])
-- Upgrade to py-canary 0.4.1 ([@snjoetw] - [#12894]) ([canary docs])
-- update html5 to async/await ([@perosb] - [#12895]) ([notify.html5 docs])
-- Adding additional switches and sensors for Tesla ([@alandtse] - [#12241]) ([device_tracker.tesla docs]) ([sensor.tesla docs]) ([switch.tesla docs])
-- Additional radio schemes for sonos ([@amelchio] - [#12886]) ([media_player.sonos docs])
-- Fix Edimax new firmware auth error and move to pyedimax fork ([@andreipop2005] - [#12873]) ([switch.edimax docs])
-- InfluxDB cleanups ([@amelchio] - [#12903]) ([influxdb docs])
-- Fix for moisture sensors in isy994 ([@thejta] - [#12734]) ([binary_sensor.isy994 docs])
-- Apple TV should return all supported features ([@lucasweb78] - [#12167]) ([media_player.apple_tv docs])
-- Remove dynamic controls from sonos ([@amelchio] - [#12908]) ([media_player.sonos docs])
-- Fix async method call in sync context ([@balloob] - [#12890]) ([device_tracker.icloud docs])
-- update html5 to async/await tests ([@perosb] - [#12896])
-- Fixing small naming bug ([@ebfio] - [#12911]) ([sensor.serial_pm docs])
-- Tibber: Check if the current electricity price is available before we… ([@danielhiversen] - [#12905]) ([sensor.tibber docs])
-- Add empty unit to systemmonitor load averages ([@DanNixon] - [#12900]) ([sensor.systemmonitor docs])
-- update notify html5 dependencies ([@perosb] - [#12898]) ([notify.html5 docs])
-- Xiaomi MiIO Remote: Lazy discover disabled ([@syssi] - [#12710]) ([remote.xiaomi_miio docs])
-- Xiaomi MiIO Switch: Allow unavailable devices at startup by model setting ([@syssi] - [#12626]) ([switch.xiaomi_miio docs])
-- Update python-coinbase to 2.1.0 ([@balloob] - [#12925]) ([coinbase docs])
-- Remove unused cloud APIs ([@balloob] - [#12913]) ([cloud docs])
-- Upgrade to aiohttp 3 ([@balloob] - [#12921]) ([api docs]) ([http docs]) ([shopping_list docs])
-- Flaky tests ([@balloob] - [#12931])
-- Addresses issues with Pollen.com API troubles ([@bachya] - [#12930]) ([sensor.pollen docs])
-- Set supported features based on capabilities of device ([@maxclaey] - [#12922]) ([climate.nest docs])
-- Bumped (minor) version of xknx within knx-component. This fixes a bug with inverted percentage within sensors. ([@Julius2342] - [#12929]) ([knx docs]) ([light.knx docs])
-- Added checks for empty replies from REST calls and supporting tests ([@nickovs] - [#12904]) ([sensor.rest docs])
-- Reinstate our old virtual env check in favor of pip ([@balloob] - [#12932])
-- Support for queries with no results (fix for #12856) ([@dgomes] - [#12888]) ([sensor.sql docs])
-- Fix netatmo sensor warning from invalid Voluptuous default ([@amelchio] - [#12933]) ([sensor.netatmo docs])
-- Updated to enforce quoted ZIP codes for Pollen ([@bachya] - [#12934]) ([sensor.pollen docs]) (breaking change)
-- Added support for multiple onvif profiles ([@karlkar] - [#11651]) ([camera.onvif docs])
-- Make ubus dhcp name resolution optional ([@rmounce] - [#12658]) ([device_tracker.ubus docs])
-- Add add_devices back to rpi_camera ([@feanor12] - [#12947]) ([camera.rpi_camera docs])
-- Remove weird tests ([@balloob] - [#12936])
-- optional displaying the sensors location on the map ([@c7h] - [#12375]) ([sensor.luftdaten docs])
-- [SQL Sensor] partial revert of #12452 ([@dgomes] - [#12956]) ([sensor.sql docs])
-- Fix LIFX color conversions ([@amelchio] - [#12957]) ([light.lifx docs])
-- BugFix Popp strike lock not discovered in homeassistant. ([@turbokongen] - [#12951]) ([zwave docs])
-- Add a Media Player Component for Channels ([@maddox] - [#12937]) ([media_player.channels docs]) (new-platform)
-- Telegram_bot three platform support proxy_url and proxy_params ([@crhan] - [#12878]) ([telegram_bot.broadcast docs]) ([telegram_bot.polling docs]) ([telegram_bot.webhooks docs])
-- Add support for alarm system, switch and thermostat to homekit ([@maxclaey] - [#12819]) ([homekit docs]) (new-platform)
-- Pin lokalise script to working version ([@armills] - [#12965])
-- Hue: Don't change brightness when changing just color ([@balloob] - [#12940]) ([light.hue docs])
-- LIFX async/await conversion ([@amelchio] - [#12973]) ([light.lifx docs])
-- IMAP sensor async/await conversion ([@amelchio] - [#12988]) ([sensor.imap docs])
-- Refactor Google Assistant ([@balloob] - [#12959]) ([google_assistant docs]) ([light docs]) (breaking change)
-- Bump pyEmby version to support aiohttp => 3 ([@mezz64] - [#12986]) ([media_player.emby docs])
-- Update pyalarmdotcom version ([@koolsb] - [#12987])
-- Show the error message when Zabbix fails to log in ([@cyberjacob] - [#12985]) ([zabbix docs])
-- Script/gen_requirements: Ignore package families ([@cdce8p] - [#12963])
-- Fix Sonos group discovery ([@amelchio] - [#12970]) ([media_player.sonos docs])
-- Check color temp range for google assistant ([@balloob] - [#12994]) ([google_assistant docs])
-- Fix limitlessled color temperature ([@amelchio] - [#12971]) ([light.limitlessled docs]) (breaking change)
-- Fixes notify.html5 for notifications on FireFox ([@corneyl] - [#12993]) ([notify.html5 docs])
-- Move HomeAssistantView to separate file. Convert http to async syntax. [skip ci] ([@fanthos] - [#12982]) ([http docs])
-- Get zha switch and binary_sensor state on startup ([@SteveEasley] - [#11672]) ([zha docs]) ([binary_sensor.zha docs]) ([light.zha docs]) ([switch.zha docs])
-- Add camera proxy ([@PhracturedBlue] - [#12006]) ([camera.proxy docs]) (new-platform)
-- check_config script evolution ([@kellerza] - [#12792])
-- Plex mark devices unavailable if they 'vanish' and clear media ([@ryanm101] - [#12811]) ([media_player.plex docs])
-- Add consider_home and source_type to device_tracker.see service ([@mueslo] - [#12849]) ([device_tracker docs])
-- Clean up Light Groups ([@OttoWinter] - [#12962]) ([light.group docs])
-- Updated to plexapi 3.0.6 ([@ryanm101] - [#13005]) ([media_player.plex docs]) ([sensor.plex docs])
+- Hello Python 3.5（[@balloob] - [#12610]）
+- 修复 CODEOWNERS 权限（[@OttoWinter] - [#12621]）
+- Xiaomi Aqara 网关：添加服务描述（[@syssi] - [#12631]）
+- 从一些组件中移除 asyncio.coroutine 语法（[@Julius2342] - [#12507]）
+- 允许在实体注册表中重命名实体（[@balloob] - [#12636]）（[config docs]）
+- 检查 $files 是否为空，不要尝试执行它（[@armills] - [#12651]）
+- 移除 py34（[@cdce8p] - [#12648]）
+- 改进 Homekit 测试（[@cdce8p] - [#12647]）（[homekit docs]）
+- 从 HASS 核心中移除 asyncio.coroutine 语法（[@Julius2342] - [#12509]）
+- Synology Chat 作为通知平台（[@cmsimike] - [#12596]）（[notify.synology_chat docs]）（new-platform）
+- 在构建期间启用 pytradfri，并包含在 Docker 中（[@lwis] - [#12662]）
+- 将 insteonplm 升级到 0.8.2（需要重构）（[@teharris1] - [#12534]）（[insteon_plm docs]）（[binary_sensor.insteon_plm docs]）（[fan.insteon_plm docs]）（[light.insteon_plm docs]）（[sensor.insteon_plm docs]）（[switch.insteon_plm docs]）（breaking change）
+- Homekit 更新，支持温度传感器（°F）（[@cdce8p] - [#12676]）（[homekit docs]）
+- 修复 fitbit 传感器中睡眠开始时间的分钟格式（[@awkwardDuck] - [#12664]）（[sensor.fitbit docs]）
+- KNX 组件：场景支持和公开传感器值（[@Julius2342] - [#11978]）（[knx docs]）（[scene docs]）（[binary_sensor.knx docs]）（new-platform）
+- 为未来的组平台添加配置验证器（[@cdce8p] - [#12592]）
+- 添加模拟传感器（[@robmarkcole] - [#12539]）（[sensor.simulated docs]）（new-platform）
+- 向演示添加 history_graph 组件（[@balloob] - [#12681]）（[demo docs]）
+- 添加新一代 Xiaomi Aqara 设备（[@syssi] - [#12659]）（[xiaomi_aqara docs]）（[switch.xiaomi_aqara docs]）
+- 修复 homekit：温度计算（[@cdce8p] - [#12720]）（[homekit docs]）
+- AsusWRT 记录异常（[@kellerza] - [#12668]）（[device_tracker.asuswrt docs]）
+- Homekit 模式在遇到整数时优雅失败（[@kellerza] - [#12725]）（[homekit docs]）
+- 将核心 HSV 颜色缩放更新为标准比例：（[@armills] - [#12649]）（[light.hue docs]）（[light.lifx docs]）
+- 修正空气质量指数单位（[@chilicheech] - [#12730]）（[sensor.airvisual docs]）（breaking change）
+- 移除自动 sqlite vacuum（[@amelchio] - [#12728]）
+- 禁用 asuswrt 测试（[@armills] - [#12663]）
+- 修复 Citybikes 命名（[@aronsky] - [#12661]）（[sensor.citybikes docs]）
+- Xiaomi MiIO 灯：如果设备不可达，则将其标记为不可用（[@syssi] - [#12449]）（[light.xiaomi_miio docs]）
+- Check_config await 错误（[@kellerza] - [#12722]）
+- 添加 Songpal（"Sony Audio Control API"）平台（[@rytilahti] - [#12143]）（[media_player.songpal docs]）（new-platform）
+- 为 services.yaml 的字符串加引号（[@amelchio] - [#12763]）
+- 意图：设置灯光颜色（[@balloob] - [#12633]）（[light docs]）
+- 更新 Yi 平台以使用 async/await（[@bachya] - [#12713]）（[camera.yi docs]）
+- 为 rest_command 添加自定义请求头支持（[@doctorjames] - [#12646]）（[rest_command docs]）
+- 为显示目的对湿度进行四舍五入（[@PhilRW] - [#12766]）（[climate docs]）（[weather docs]）（[climate.wink docs]）（[weather.darksky docs]）
+- Xiaomi MiIO 扫地机器人：每个域使用唯一的数据键（[@syssi] - [#12743]）（[vacuum.xiaomi_miio docs]）
+- 添加 UpCloud 平台（[@scop] - [#12011]）（[upcloud docs]）（[binary_sensor.upcloud docs]）（[switch.upcloud docs]）（new-platform）
+- 为 Fitbit 添加单位系统选项（[@bertbert72] - [#11817]）（[sensor.fitbit docs]）
+- 添加 'lock' 设备类别（[@swilson] - [#11640]）（[binary_sensor docs]）
+- 将前端升级到 20180228.1（[@balloob] - [#12786]）（[frontend docs]）
+- 修复两个状态具有相同名称时匹配的问题（[@balloob] - [#12771]）
+- MQTT 静态类型（[@OttoWinter] - [#12433]）（[mqtt docs]）
+- 为 rest 开关添加 "headers" 配置参数（[@mfrueh] - [#12706]）（[switch.rest docs]）
+- 添加 Sense 能耗监测传感器（[@kbickar] - [#11580]）（[sensor.sense docs]）（new-platform）
+- TekSavvy 传感器无限带宽支持（[@mikeodr] - [#12325]）（breaking change）
+- iCloud 位置追踪改进（[@reedriley] - [#12399]）（[device_tracker.icloud docs]）
+- 支持提供后端翻译（[@armills] - [#12453]）（[frontend docs]）
+- 翻译清理（[@armills] - [#12804]）
+- 接管 Emby、Eight Sleep、Hikvision（[@mezz64] - [#12803]）
+- 升级 pyHik 版本，摘要认证，支持更多设备（[@mezz64] - [#12801]）（[binary_sensor.hikvision docs]）
+- 仅从 lint 分支运行部署（[@armills] - [#12805]）
+- 为对话语句添加可选词（[@balloob] - [#12772]）（[conversation docs]）
+- 将默认值从 `all` 更改为 `changed`（[@cdce8p] - [#12660]）
+- 修复测试中的不稳定性（[@balloob] - [#12806]）
+- Tibber：如果启动时连接失败则重试（[@danielhiversen] - [#12620]）（[sensor.tibber docs]）
+- Cast Python Async Await 语法（[@OttoWinter] - [#12816]）（[media_player.cast docs]）
+- 过滤传感器（[@dgomes] - [#12650]）（[sensor.filter docs]）（new-platform）
+- MQTT Python 3.5 Async Await 语法（[@OttoWinter] - [#12815]）（[mqtt docs]）
+- 改进 Homekit 测试（[@cdce8p] - [#12800]）（[homekit docs]）
+- 添加 light.group 平台（[@OttoWinter] - [#12229]）（[light.group docs]）（new-platform）
+- 为 Xiaomi Aqara 传感器添加图标（[@thijsdejong] - [#12814]）（[sensor.xiaomi_aqara docs]）
+- Egardia 重新设计 - 通用组件和传感器支持（[@jeroenterheerdt] - [#11994]）（[egardia docs]）（[alarm_control_panel.egardia docs]）（[binary_sensor.egardia docs]）（breaking change）（new-platform）
+- 跳过不稳定的 light.group 测试 [skipci]（[@balloob] - [#12847]）
+- 更新 volvooncall.py（[@danielhiversen] - [#12834]）（[switch.volvooncall docs]）
+- 处理 upcloud 合并后的评论（#12011）（[@scop] - [#12835]）（[upcloud docs]）（[binary_sensor.upcloud docs]）（[switch.upcloud docs]）
+- 在组重新加载期间保留自动组（[@amelchio] - [#12841]）（[group docs]）
+- PyXiaomiGateway 版本升级。（[@syssi] - [#12828]）（[xiaomi_aqara docs]）
+- 修复灯光组在添加前更新的问题（[@OttoWinter] - [#12844]）（[light.group docs]）
+- 修复 IndexError（列表索引超出范围）。（[@syssi] - [#12858]）（[sensor.xiaomi_aqara docs]）
+- 进一步修复无法访问的 Sonos 网页界面（[@amelchio] - [#12851]）（[media_player.sonos docs]）
+- 更新为使用最新的 ihcsdk 版本（[@dingusdk] - [#12865]）（[ihc docs]）
+- 为 Tibber 传感器添加唯一 ID（[@danielhiversen] - [#12864]）（[sensor.tibber docs]）
+- 添加对 Zillow Zestimate 传感器的支持（[@jcconnell] - [#12597]）（[sensor.zestimate docs]）（new-platform）
+- 语法修复 'an unique'（[@amelchio] - [#12870]）
+- 为 states.event_id 添加 SQL 索引（[@amelchio] - [#12825]）
+- 优化日志簿 SQL 查询（[@amelchio] - [#12881]）（[logbook docs]）
+- knx 场景的 await 语法（[@Julius2342] - [#12879]）（[scene docs]）
+- 修复 home-assistant 重启时的 0 值（[@bokub] - [#12874]）（[sensor.history_stats docs]）
+- 修复过于激进的扫描间隔（[@balloob] - [#12885]）（[alarm_control_panel.concord232 docs]）（[binary_sensor.concord232 docs]）（[sensor.folder docs]）（[sensor.simulated docs]）
+- 修复与 NodeMCU 上 hyperion 的交互（[@a-andre] - [#12872]）（[light.hyperion docs]）
+- 添加账户的 Gamerscore 和等级（[@kevintuhumury] - [#12867]）（[sensor.xbox_live docs]）
+- 提高 influxdb 吞吐量（[@amelchio] - [#12882]）（[influxdb docs]）
+- 为 Hue 添加配置流程（[@balloob] - [#12830]）（[config docs]）（[hue docs]）
+- 修复包含访客 August 锁的问题（[@snjoetw] - [#12893]）（[august docs]）
+- 升级到 py-canary 0.4.1（[@snjoetw] - [#12894]）（[canary docs]）
+- 将 html5 更新为 async/await（[@perosb] - [#12895]）（[notify.html5 docs]）
+- 为 Tesla 添加更多开关和传感器（[@alandtse] - [#12241]）（[device_tracker.tesla docs]）（[sensor.tesla docs]）（[switch.tesla docs]）
+- 为 sonos 添加更多电台方案（[@amelchio] - [#12886]）（[media_player.sonos docs]）
+- 修复 Edimax 新固件的认证错误并迁移到 pyedimax 分支（[@andreipop2005] - [#12873]）（[switch.edimax docs]）
+- InfluxDB 清理（[@amelchio] - [#12903]）（[influxdb docs]）
+- 修复 isy994 中的湿度传感器（[@thejta] - [#12734]）（[binary_sensor.isy994 docs]）
+- Apple TV 应返回所有支持的功能（[@lucasweb78] - [#12167]）（[media_player.apple_tv docs]）
+- 从 sonos 中移除动态控件（[@amelchio] - [#12908]）（[media_player.sonos docs]）
+- 修复同步上下文中的异步方法调用（[@balloob] - [#12890]）（[device_tracker.icloud docs]）
+- 将 html5 测试更新为 async/await（[@perosb] - [#12896]）
+- 修复小的命名错误（[@ebfio] - [#12911]）（[sensor.serial_pm docs]）
+- Tibber：在...之前检查当前电价是否可用（[@danielhiversen] - [#12905]）（[sensor.tibber docs]）
+- 为 systemmonitor 负载平均值添加空单位（[@DanNixon] - [#12900]）（[sensor.systemmonitor docs]）
+- 更新 notify html5 依赖（[@perosb] - [#12898]）（[notify.html5 docs]）
+- Xiaomi MiIO 遥控器：禁用懒发现（[@syssi] - [#12710]）（[remote.xiaomi_miio docs]）
+- Xiaomi MiIO 开关：通过型号设置允许启动时设备不可用（[@syssi] - [#12626]）（[switch.xiaomi_miio docs]）
+- 将 python-coinbase 更新到 2.1.0（[@balloob] - [#12925]）（[coinbase docs]）
+- 移除未使用的 cloud API（[@balloob] - [#12913]）（[cloud docs]）
+- 升级到 aiohttp 3（[@balloob] - [#12921]）（[api docs]）（[http docs]）（[shopping_list docs]）
+- 不稳定的测试（[@balloob] - [#12931]）
+- 解决 Pollen.com API 故障的问题（[@bachya] - [#12930]）（[sensor.pollen docs]）
+- 根据设备的功能设置支持的功能（[@maxclaey] - [#12922]）（[climate.nest docs]）
+- 在 knx 组件中升级（次要）版本的 xknx。这修复了传感器中百分比反转的错误。（[@Julius2342] - [#12929]）（[knx docs]）（[light.knx docs]）
+- 添加对 REST 调用空回复的检查及配套测试（[@nickovs] - [#12904]）（[sensor.rest docs]）
+- 恢复我们旧的虚拟环境检查，以支持 pip（[@balloob] - [#12932]）
+- 支持无结果的查询（修复 #12856）（[@dgomes] - [#12888]）（[sensor.sql docs]）
+- 修复来自无效 Voluptuous 默认值的 netatmo 传感器警告（[@amelchio] - [#12933]）（[sensor.netatmo docs]）
+- 更新为强制 Pollen 的 ZIP 代码加引号（[@bachya] - [#12934]）（[sensor.pollen docs]）（breaking change）
+- 添加对多个 onvif 配置文件的支持（[@karlkar] - [#11651]）（[camera.onvif docs]）
+- 将 ubus dhcp 名称解析设为可选（[@rmounce] - [#12658]）（[device_tracker.ubus docs]）
+- 将 add_devices 重新添加到 rpi_camera（[@feanor12] - [#12947]）（[camera.rpi_camera docs]）
+- 移除奇怪的测试（[@balloob] - [#12936]）
+- 可选地在地图上显示传感器位置（[@c7h] - [#12375]）（[sensor.luftdaten docs]）
+- [SQL 传感器] 部分回退 #12452（[@dgomes] - [#12956]）（[sensor.sql docs]）
+- 修复 LIFX 颜色转换（[@amelchio] - [#12957]）（[light.lifx docs]）
+- 错误修复：Popp 闩锁未在 homeassistant 中被发现。（[@turbokongen] - [#12951]）（[zwave docs]）
+- 为 Channels 添加媒体播放器组件（[@maddox] - [#12937]）（[media_player.channels docs]）（new-platform）
+- Telegram_bot 三个平台支持 proxy_url 和 proxy_params（[@crhan] - [#12878]）（[telegram_bot.broadcast docs]）（[telegram_bot.polling docs]）（[telegram_bot.webhooks docs]）
+- 为 homekit 添加警报系统、开关和恒温器支持（[@maxclaey] - [#12819]）（[homekit docs]）（new-platform）
+- 将 lokalise 脚本固定到可用版本（[@armills] - [#12965]）
+- Hue：仅更改颜色时不更改亮度（[@balloob] - [#12940]）（[light.hue docs]）
+- LIFX async/await 转换（[@amelchio] - [#12973]）（[light.lifx docs]）
+- IMAP 传感器 async/await 转换（[@amelchio] - [#12988]）（[sensor.imap docs]）
+- 重构 Google Assistant（[@balloob] - [#12959]）（[google_assistant docs]）（[light docs]）（breaking change）
+- 将 pyEmby 版本升级以支持 aiohttp => 3（[@mezz64] - [#12986]）（[media_player.emby docs]）
+- 更新 pyalarmdotcom 版本（[@koolsb] - [#12987]）
+- Zabbix 登录失败时显示错误消息（[@cyberjacob] - [#12985]）（[zabbix docs]）
+- Script/gen_requirements：忽略包家族（[@cdce8p] - [#12963]）
+- 修复 Sonos 分组发现（[@amelchio] - [#12970]）（[media_player.sonos docs]）
+- 为 Google Assistant 检查色温范围（[@balloob] - [#12994]）（[google_assistant docs]）
+- 修复 limitlessled 色温（[@amelchio] - [#12971]）（[light.limitlessled docs]）（破坏性变更）
+- 修复 notify.html5 在 FireFox 上的通知（[@corneyl] - [#12993]）（[notify.html5 docs]）
+- 将 HomeAssistantView 移至单独文件。将 http 转换为 async 语法。[skip ci]（[@fanthos] - [#12982]）（[http docs]）
+- 启动时获取 zha 开关和二进制传感器的状态（[@SteveEasley] - [#11672]）（[zha docs]）（[binary_sensor.zha docs]）（[light.zha docs]）（[switch.zha docs]）
+- 添加摄像头代理（[@PhracturedBlue] - [#12006]）（[camera.proxy docs]）（新平台）
+- check_config 脚本演进（[@kellerza] - [#12792]）
+- Plex 设备"消失"时标记为不可用并清除媒体（[@ryanm101] - [#12811]）（[media_player.plex docs]）
+- 为 device_tracker.see 服务添加 consider_home 和 source_type（[@mueslo] - [#12849]）（[device_tracker docs]）
+- 清理灯光分组（[@OttoWinter] - [#12962]）（[light.group docs]）
+- 更新至 plexapi 3.0.6（[@ryanm101] - [#13005]）（[media_player.plex docs]）（[sensor.plex docs]）
 
 [#11580]: https://github.com/home-assistant/home-assistant/pull/11580
 [#11640]: https://github.com/home-assistant/home-assistant/pull/11640

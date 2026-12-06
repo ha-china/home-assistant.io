@@ -1,6 +1,6 @@
 ---
 title: Yale Home
-description: Connect and control your Yale Home devices using the Yale integration
+description: 使用 Yale 集成连接并控制您的 Yale Home 设备
 ha_release: 2024.9
 ha_domain: yale_home
 ha_integration_type: virtual

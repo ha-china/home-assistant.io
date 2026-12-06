@@ -1,166 +1,166 @@
 ---
-description: Instructions on how to integrate your WeatherFlow Tempest into Home Assistant over your local network.
+description: 关于如何通过本地网络将 WeatherFlow Tempest 集成到 Home Assistant 的说明。
 ha_release: '2023.10'
 ha_domain: weatherflow
 ---
 
-The **WeatherFlow** {% term integration %} is a local-only {% term integration %} that reads weather data from all [WeatherFlow Tempest](https://tempest.earth/tempest-home-weather-system/)-compatible weather stations on the local network.
+**WeatherFlow** {% term integration %} 是一个仅限本地的 {% term integration %}，可从本地网络中所有兼容 [WeatherFlow Tempest](https://tempest.earth/tempest-home-weather-system/) 的气象站读取天气数据。
 
 {% note %}
-You may see slight deviations between the values reported in Home Assistant and the values in the WeatherFlow app. This is because the WeatherFlow app considers both forecasts and neighboring weather stations in addition to the local data used in this {% term integration %}.
+你可能会发现 Home Assistant 中报告的数值与 WeatherFlow 应用中的数值略有偏差。这是因为 WeatherFlow 应用除了使用本 {% term integration %} 所用的本地数据外，还会考虑预报和邻近气象站的数据。
 {% endnote %}
 
-## Which integration should I use?
+## 应该使用哪个集成？
 
-There are two integrations for WeatherFlow devices, and you are not limited to selecting just one.
+WeatherFlow 设备有两个集成，你可以不限于只选择其中一个。
 
-- [WeatherFlow](/integrations/weatherflow/) is a local-only, UDP-based integration that reads data directly from the device. This integration requires the Home Assistant server and the WeatherFlow device to be on the same subnet.
+- [WeatherFlow](/integrations/weatherflow/) 是一个仅限本地的、基于 UDP 的集成，直接从设备读取数据。此集成要求 Home Assistant 服务器与 WeatherFlow 设备位于同一子网。
 
-- [WeatherFlow Cloud](/integrations/weatherflow_cloud/) is a cloud-based integration that closely mirrors the data available in the Tempest app and is likely a good starting place for most users as it provides both forecast and sensor data.
+- [WeatherFlow Cloud](/integrations/weatherflow_cloud/) 是一个基于云的集成，与 Tempest 应用中提供的数据高度一致，对大多数用户来说可能是一个很好的起点，因为它同时提供预报和传感器数据。
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-This {% term integration %} will expose the following sensors:
+本 {% term integration %} 将提供以下传感器：
 
-### Atmospheric sensors
+### 大气传感器
 
-- **Air density**
-  - **Description**: The mass per unit volume of Earth’s atmosphere.
+- **空气密度**
+  - **描述**：地球大气单位体积的质量。
 
-- **Air pressure**
-  - **Description**: The atmospheric pressure at the station level.
+- **气压**
+  - **描述**：气象站所在高度的气压。
 
-- **Dew point**
-  - **Description**: The temperature to which air must be cooled to become saturated with water vapor.
+- **露点**
+  - **描述**：空气冷却到被水蒸气饱和时的温度。
 
-- **Feels like**
-  - **Description**: An index that combines temperature and humidity to determine the apparent temperature.
+- **体感温度**
+  - **描述**：结合温度和湿度来确定体感温度的指数。
 
-- **Humidity**
-  - **Description**: Percentage of moisture in the air relative to the maximum it can hold at the current temperature.
+- **湿度**
+  - **描述**：空气中水分占当前温度下最大含水量的百分比。
 
-- **Temperature**
-  - **Description**: The degree or intensity of heat present in the area.
+- **温度**
+  - **描述**：该区域的热度或温度强度。
 
-- **Vapor pressure**
-  - **Description**: Pressure exerted by water vapor in the air (absolute moisture content).
+- **蒸气压**
+  - **描述**：空气中水蒸气产生的压力（绝对含水量）。
 
-- **Wet bulb temperature**
-  - **Description**: The lowest temperature that can be reached under current ambient conditions by the evaporation of water only.
+- **湿球温度**
+  - **描述**：在当前环境条件下，仅通过水的蒸发所能达到的最低温度。
 
-### Wind sensors
+### 风传感器
 
-- **Wind direction**
-  - **Description**: Wind direction relative to the station direction.
+- **风向**
+  - **描述**：相对于气象站方向的风向。
 
-- **Wind direction average**
-  - **Description**: Average wind direction over the past minute.
+- **平均风向**
+  - **描述**：过去一分钟内的平均风向。
 
-- **Wind gust**
-  - **Description**: Highest 3-second wind speed in the past minute.
+- **阵风**
+  - **描述**：过去一分钟内最高的 3 秒风速。
 
-- **Wind lull**
-  - **Description**: Lowest 3-second wind speed in the past minute.
+- **风谷**
+  - **描述**：过去一分钟内最低的 3 秒风速。
 
-- **Wind speed**
-  - **Description**: Wind speed at the station.
+- **风速**
+  - **描述**：气象站处的风速。
 
-### Precipitation sensors
+### 降水传感器
 
-- **Precipitation**
-  - **Description**: Precipitation (accumulated over the previous minute).
+- **降水量**
+  - **描述**：降水量（过去一分钟内累积）。
 
-- **Precipitation intensity**
-  - **Description**: Precipitation intensity ([extrapolated](https://weatherflow.github.io/Tempest/api/derived-metric-formulas.html#rain-rate) from the accumulation over the previous minute).
+- **降水强度**
+  - **描述**：降水强度（根据过去一分钟的累积量[外推](https://weatherflow.github.io/Tempest/api/derived-metric-formulas.html#rain-rate)得出）。
 
-- **Precipitation type**
-  - **Description**: Precipitation type (`none`, `rain`, `hail`, `rain_hail`).
+- **降水类型**
+  - **描述**：降水类型（`none`、`rain`、`hail`、`rain_hail`）。
 
-### Lightning sensors
+### 雷电传感器
 
-The station detects lightning with an [AS3935 lightning sensor](https://www.sciosense.com/as3935-franklin-lightning-sensor-ic/). The distances it reports are estimates of how far away the storm is, not measurements of each strike. For details, refer to [Known limitations](#known-limitations).
+气象站使用 [AS3935 雷电传感器](https://www.sciosense.com/as3935-franklin-lightning-sensor-ic/) 检测雷电。它报告的距离是对风暴距离的估计值，而不是对每次雷击的测量值。详情请参阅[已知限制](#known-limitations)。
 
-- **Lightning average distance**
-  - **Description**: Average of the estimated distances reported with the lightning strikes detected in the past minute. Unknown when no strikes were detected.
+- **雷电平均距离**
+  - **描述**：过去一分钟内检测到的雷击所报告的估计距离的平均值。未检测到雷击时为未知。
 
-- **Lightning count**
-  - **Description**: Number of lightning strikes detected in the past minute.
+- **雷电计数**
+  - **描述**：过去一分钟内检测到的雷击次数。
 
-- **Lightning last distance**
-  - **Description**: Estimated distance to the storm, as reported with the most recent detected lightning strike.
+- **最近雷电距离**
+  - **描述**：到风暴的估计距离，与最近检测到的雷击一起报告。
 
-- **Lightning last energy**
-  - **Description**: Value the sensor reports for the most recent detected lightning strike. It has no unit and, according to the sensor's manufacturer, no physical meaning.
+- **最近雷电能量**
+  - **描述**：传感器为最近检测到的雷击报告的数值。它没有单位，据传感器制造商称，也没有物理意义。
 
-- **Lightning last strike**
-  - **Description**: Timestamp of the most recent detected lightning strike.
+- **最近雷击**
+  - **描述**：最近检测到的雷击的时间戳。
 
-The **Lightning last distance**, **Lightning last energy**, and **Lightning last strike** sensors keep their values when Home Assistant restarts, so they show the most recent strike even if it happened before the restart.
+**最近雷电距离**、**最近雷电能量**和**最近雷击**传感器在 Home Assistant 重启后会保留其数值，因此即使雷击发生在重启之前，它们也会显示最近的雷击。
 
-### Solar and light sensors
+### 太阳和光照传感器
 
-- **Illuminance**
-  - **Description**: Amount of visible light received, measured in lux.
+- **照度**
+  - **描述**：接收到的可见光量，以勒克斯（lux）为单位。
 
-- **Irradiance**
-  - **Description**: Total solar radiation received, measured in W/m².
+- **辐照度**
+  - **描述**：接收到的太阳总辐射，以 W/m² 为单位。
 
-- **UV index**
-  - **Description**: Intensity of ultraviolet radiation received.
+- **紫外线指数**
+  - **描述**：接收到的紫外线辐射强度。
 
-### Diagnostic sensors
+### 诊断传感器
 
-Additionally, the following diagnostic sensors are available:
+此外，还提供以下诊断传感器：
 
-- **Battery (percentage)**
-  - **Description**: Station battery (percentage).
+- **电池（百分比）**
+  - **描述**：气象站电池（百分比）。
 
-- **Battery voltage**
-  - **Description**: Battery voltage of the station.
+- **电池电压**
+  - **描述**：气象站的电池电压。
 
-- **Signal strength**
-  - **Description**: Signal strength between the station and the hub.
+- **信号强度**
+  - **描述**：气象站与集线器之间的信号强度。
 
-- **Uptime**
-  - **Description**: Uptime of the station.
+- **运行时间**
+  - **描述**：气象站的运行时间。
 
-## Event entities
+## 事件实体
 
-WeatherFlow devices also send events when precipitation starts and when they detect a lightning strike. Each device only gets the event entities for the events it sends:
+WeatherFlow 设备还会在降水开始时以及检测到雷击时发送事件。每个设备只会获得其发送的事件对应的事件实体：
 
-- **Tempest**: **Lightning strike** and **Precipitation start**
-- **AIR**: **Lightning strike** only
-- **SKY**: **Precipitation start** only
-- **Hub**: no event entities
+- **Tempest**：**雷击**和**降水开始**
+- **AIR**：仅有**雷击**
+- **SKY**：仅有**降水开始**
+- **Hub**：无事件实体
 
-This {% term integration %} will expose these {% term event %} {% term entities %} and can be used for automations. The following entities will be exposed:
+本 {% term integration %} 将提供这些 {% term event %} {% term entities %}，可用于自动化。将提供以下实体：
 
-- **Lightning strike**
-  - **Description**: Fires when the station detects a lightning strike.
+- **雷击**
+  - **描述**：当气象站检测到雷击时触发。
     
-- **Precipitation start**
-  - **Description**: Fires when precipitation starts at the station.
+- **降水开始**
+  - **描述**：当气象站处开始降水时触发。
 
-## Data updates
+## 数据更新
 
-The integration doesn't {% term polling poll %}. It listens for the updates your WeatherFlow hub broadcasts over UDP on your local network and updates the entities as they arrive. For the port this needs, see [Networking notes](#networking-notes).
+该集成不会 {% term polling poll %}。它监听你的 WeatherFlow 集线器在本地网络上通过 UDP 广播的更新，并在更新到达时更新实体。有关所需的端口，请参阅[网络说明](#networking-notes)。
 
-## Known limitations
+## 已知限制
 
-### Lightning detection
+### 雷电检测
 
-The sensor doesn't detect every lightning strike, and electrical interference near the station can cause false detections. The station broadcasts every strike it detects, and this {% term integration %} uses those broadcasts directly. WeatherFlow checks the strikes against other sources, so the WeatherFlow app and the [WeatherFlow Cloud](/integrations/weatherflow_cloud/) {% term integration %} can show a different number of strikes and different distances.
+该传感器不会检测到每一次雷击，气象站附近的电磁干扰可能导致误检测。气象站会广播它检测到的每一次雷击，本 {% term integration %} 直接使用这些广播。WeatherFlow 会将雷击与其他来源进行核对，因此 WeatherFlow 应用和 [WeatherFlow Cloud](/integrations/weatherflow_cloud/) {% term integration %} 可能显示不同的雷击次数和不同的距离。
 
-### Lightning distance
+### 雷电距离
 
-The sensor estimates the distance to the nearest edge of the storm from the strikes it detected recently. The estimate changes gradually as a storm approaches or moves away, so it can differ from the distance to the most recent strike. The sensor reports the distance in steps of 1 (overhead), 5, 6, 8, 10, 12, 14, 17, 20, 24, 27, 31, 34, 37, and 40 km.
+传感器根据最近检测到的雷击来估计到风暴最近边缘的距离。随着风暴接近或远离，估计值会逐渐变化，因此它可能与到最近一次雷击的距离不同。传感器以 1（头顶）、5、6、8、10、12、14、17、20、24、27、31、34、37 和 40 公里的步长报告距离。
 
-When a strike is out of range, the sensor can't estimate its distance, and **Lightning last distance** shows as unknown. Some Tempest firmware versions, including 181, still count such a strike as 63 km in the **Lightning average distance**, so the average is too high for a minute with an out-of-range strike.
+当雷击超出范围时，传感器无法估计其距离，**最近雷电距离**将显示为未知。某些 Tempest 固件版本（包括 181）仍会将此类雷击按 63 公里计入**雷电平均距离**，因此在有超出范围雷击的那一分钟内，平均值会偏高。
 
-## Networking notes
+## 网络说明
 
-This {% term integration %} relies on the ability of Home Assistant to receive UDP traffic on port `50222`. You may run into trouble if you have a more complex network setup using either VLANs or multiple subnets.
+本 {% term integration %} 依赖于 Home Assistant 在端口 `50222` 上接收 UDP 流量的能力。如果你的网络设置较为复杂（使用 VLAN 或多个子网），可能会遇到问题。
 
-The hub broadcasts each update once and doesn't resend it. If Home Assistant is connected over Wi-Fi, it can occasionally miss an update. A wired connection is more reliable.
+集线器对每次更新只广播一次，不会重发。如果 Home Assistant 通过 Wi-Fi 连接，偶尔可能会错过更新。有线连接更可靠。

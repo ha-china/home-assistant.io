@@ -1,6 +1,6 @@
 ---
-title: "Your hub should be local and open"
-description: "Running a hub that depends on the cloud is a risk that can cost you your home automation."
+title: "你的中枢应该本地化且开放"
+description: "运行依赖云端的中枢是一种风险，可能会让你的家庭自动化付出代价。"
 date: 2016-04-05 21:11:00 UTC
 date_formatted: "April 5, 2016"
 author: Paulus Schoutsen
@@ -8,17 +8,17 @@ author_twitter: balloob
 categories: Internet-of-Things
 ---
 
-Today the news spread that Google will be [shutting down the Revolv hubs][medium-revolv]. And shutting down here doesn't mean they stop selling or supporting them - no, they are sending an update to each hub to turn your perfectly fine home automation hub into a useless piece of plastic. The fact that this seemed like a good idea by Google astonishes me. If anything, they should have gone the same route as ninjasphere: open it all up and let people decide on the fate of their _own_ hub.
+今天消息传开了，Google 将[关停 Revolv 中枢][medium-revolv]。而这里的关停并不是指他们停止销售或停止支持这些中枢——不，他们是向每个中枢发送一个更新，把你完全正常的家庭自动化中枢变成一块无用的塑料。Google 认为这似乎是个好主意，这让我感到震惊。如果说有什么该做的，他们本应走 ninjasphere 的路线：将其全部开放，让人们决定他们_自己_中枢的命运。
 
-I've said it [before][perfect-cloud] but I'll repeat it again:
+我[之前][perfect-cloud]说过，但我要再重复一遍：
 
 <blockquote>
-The cloud should be treated as an extension to your smart home instead of running it.
+云端应该被视为智能家居的延伸，而不是用来运行它。
 </blockquote>
 
-Your hub should not be affected when your internet breaks down or the company that sold you your hub goes out of business. It should work locally so that it can continue to work even long after the vendor goes out of business or decides to kill it. Preferably, your hub should also be open so that the community can take over development after the vendor stops caring.
+当你的网络中断，或者卖给你中枢的公司倒闭时，你的中枢不应受到影响。它应该在本地运行，这样即使供应商倒闭或决定杀掉它很久之后，它也能继续工作。最好你的中枢还应该是开放的，这样在供应商不再关心之后，社区可以接管开发。
 
-Unless you can afford losing a product here and there, be cautious when buying IoT products that depend on the cloud from companies that are not well established. The chances are high that they go bankrupt or get acquired and closed. This however is easier said than done as [Gartner] predicts that by 2017, 50 percent of IoT solutions will originate in startups that are less than three years old.
+除非你能承受这里或那里损失一个产品，否则在购买来自不太成熟公司的依赖云端的 IoT 产品时要谨慎。它们破产或被收购并关停的可能性很高。然而这说起来容易做起来难，因为 [Gartner] 预测到 2017 年，50% 的 IoT 解决方案将源自成立不到三年的初创公司。
 
 [medium-revolv]: https://medium.com/@arlogilbert/the-time-that-tony-fadell-sold-me-a-container-of-hummus-cb0941c762c1#.rmppks86a
 [perfect-cloud]: /blog/2016/01/19/perfect-home-automation/#your-system-should-run-at-home-not-in-the-cloud

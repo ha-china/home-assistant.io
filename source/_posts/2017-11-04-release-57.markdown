@@ -1,6 +1,6 @@
 ---
-title: "0.57: Translations, Hacktoberfest, Timers"
-description: "Due to Hacktoberfest we had to ship more fixes, improvements and components than usual."
+title: "0.57：翻译、Hacktoberfest、计时器"
+description: "由于 Hacktoberfest，我们发布了比平时更多的修复、改进和组件。"
 date: 2017-11-04 04:00:00
 date_formatted: "November 4, 2017"
 author: Paulus Schoutsen
@@ -13,118 +13,118 @@ og_image: /images/blog/2017-11-0.57/languages.png
 
 <p class='img'>
 <img src='/images/blog/2017-11-0.57/languages.png' alt='The Home Assistant sidebar in 12 different languages'>
-The Home Assistant sidebar in 12 different languages.
+以 12 种不同语言显示的 Home Assistant 侧边栏。
 </p>
 
-Whaaaaaats up everyone?! 😁 It's been another crazy 2 weeks here at the virtual Home Assistant headquarters with a ton of great contributions from all over the world. New features, bug fixes, performance improvements. It's a lot so let's jump right in.
+大家好啊？！😁 在虚拟的 Home Assistant 总部，又度过了疯狂的两周，收到了来自世界各地的海量精彩贡献。新功能、错误修复、性能改进。内容很多，让我们直接开始吧。
 
-## Translations
+## 翻译
 
-The first great feature, if you haven't guessed it yet from the screenshot above: we are now able to translate the UI! Currently the translations are limited to the sidebar menu items. Even without a translation tool available, our contributors have jumped in and submitted translations for these menu items in over twenty languages! Home Assistant will automatically pick an available translation based on your browser settings, or a translation can be manually selected in the configuration panel.
+第一个重磅功能，如果你还没从上面的截图猜出来的话：我们现在可以对 UI 进行翻译了！目前翻译仅限于侧边栏菜单项。即使没有翻译工具可用，我们的贡献者们也踊跃参与，为这些菜单项提交了超过二十种语言的翻译！Home Assistant 会根据你的浏览器设置自动选择可用的翻译，你也可以在配置面板中手动选择翻译。
 
-We're currently working on an integration with the web based translation tool [lokalise.co](https://lokalise.co), to make the translation process accessible to anyone who would like to contribute. Stay tuned for a blog post with more documentation soon.
+我们目前正在与基于网页的翻译工具 [lokalise.co](https://lokalise.co) 进行集成，让任何想要贡献的人都能参与翻译过程。敬请期待一篇包含更多文档的博客文章。
 
-## Frontend improvements
+## 前端改进
 
-As part of getting translations to work, we did a lot of cleanup work on the frontend side. The re-organization should allow us to iterate faster on the frontend. We've already seen a lot of clean up as part of this thanks to @armills and @andrey-git for keep raising the quality!
+作为让翻译功能正常工作的一部分，我们在前端做了大量的清理工作。这次重组应该能让我们更快地迭代前端。我们已经看到了很多清理成果，感谢 @armills 和 @andrey-git 不断提升质量！
 
 ## Hacktoberfest
 
-[Hacktoberfest](https://hacktoberfest.digitalocean.com/) 2017 is over! FINALLY. Each year we're attracting more developers that want to contribute to Home Assistant. This is great but also very exhausting to our code reviewers. I want to give an enormous gigantic huge big shout out to our reviewers @pvizeli, @andrey-git, @armills, @MartinHjelmare, @fabaff. You have all done an amazing job and we couldn't run Home Assistant without any of you! ❤
+[Hacktoberfest](https://hacktoberfest.digitalocean.com/) 2017 结束了！终于。每年我们都吸引更多想要为 Home Assistant 做贡献的开发者。这很棒，但对我们的代码审查者来说也非常累人。我要向我们的审查者 @pvizeli、@andrey-git、@armills、@MartinHjelmare、@fabaff 致以巨大无比的感谢。你们都做得非常出色，没有你们中的任何一位，Home Assistant 都无法运转！❤
 
-Hacktoberfest is obviously about the people contributing to open source. Big thanks to everyone that has taken the time to learn our code base and make contributions. We hope it was a pleasant experience and show how great open source can be. Hope to see many contributions in the future 👍
+Hacktoberfest 归根结底是为开源做贡献的人们。非常感谢每一位花时间学习我们的代码库并做出贡献的人。我们希望这是一次愉快的体验，并展示了开源可以有多棒。期待未来看到更多贡献 👍
 
-Here are our Hacktoberfest 2017 stats. It's a miracle everyone is still alive:
+以下是我们 Hacktoberfest 2017 的统计数据。大家都还活着真是个奇迹：
 
-- Main repo: [273 Pull requests](https://github.com/home-assistant/home-assistant/pulls?utf8=%E2%9C%93&q=merged%3A%3E2017-10-01%20is%3Apr%20label%3AHacktoberfest%20is%3Aclosed%20) were merged out of 307.
-- Docs repo: [295 Pull requests](https://github.com/home-assistant/home-assistant.io/pulls?page=1&q=merged%3A%3E2017-10-01+is%3Apr+label%3AHacktoberfest+is%3Aclosed&utf8=%E2%9C%93) merged out of 310.
-- Frontend: [57 pull requests](https://github.com/home-assistant/home-assistant-polymer/pulls?utf8=%E2%9C%93&q=merged%3A%3E2017-10-01%20is%3Apr%20label%3AHacktoberfest%20is%3Aclosed%20) merged.
+- 主仓库：307 个中合并了 [273 个 Pull request](https://github.com/home-assistant/home-assistant/pulls?utf8=%E2%9C%93&q=merged%3A%3E2017-10-01%20is%3Apr%20label%3AHacktoberfest%20is%3Aclosed%20)。
+- 文档仓库：310 个中合并了 [295 个 Pull request](https://github.com/home-assistant/home-assistant.io/pulls?page=1&q=merged%3A%3E2017-10-01+is%3Apr+label%3AHacktoberfest+is%3Aclosed&utf8=%E2%9C%93)。
+- 前端：合并了 [57 个 pull request](https://github.com/home-assistant/home-assistant-polymer/pulls?utf8=%E2%9C%93&q=merged%3A%3E2017-10-01%20is%3Apr%20label%3AHacktoberfest%20is%3Aclosed%20)。
 
-This means that we processed over 20 Pull requests per day. The result was already visible in 0.56. This release is almost the same. In those releases we were able to add over 40 new integrations.
+这意味着我们每天处理了超过 20 个 Pull request。这一结果在 0.56 中已经显现。这个版本几乎一样。在这些版本中，我们新增了超过 40 个新集成。
 
 ## IKEA TRÅDFRI
 
-Good news and bad news on this front. The bad news is that IKEA changed the internal API for TRÅDFRI with a firmware update, breaking the Home Assistant integration. The good news is that they were nice enough to [email us with instructions on the backward-incompatible changes][ikea email].
+这方面有好消息也有坏消息。坏消息是 IKEA 通过固件更新更改了 TRÅDFRI 的内部 API，破坏了 Home Assistant 集成。好消息是他们非常友好地[发邮件告知我们不向后兼容的更改][ikea email]。
 
-Long time contributor [@lwis] jumped on the case and managed to migrate our integration in Home Assistant in time for this release. Great work!
+长期贡献者 [@lwis] 立即着手处理，并成功赶在这个版本发布前迁移了我们在 Home Assistant 中的集成。干得漂亮！
 
 <p class='img'>
 <img src='/images/blog/2017-11-0.57/pumpkin.jpeg' alt='Pumpkin with Home Assistant logo carved in.'>
-@clhett01 made us a pumpkin ([via Twitter](https://twitter.com/clhett01/status/925481848612032512))
+@clhett01 为我们做了一个南瓜灯（[来自 Twitter](https://twitter.com/clhett01/status/925481848612032512)）
 </p>
 
 
-## Timer
+## 计时器
 
-Okay, one more highlight before we'll let you check out the changelog. Contributor [@danielperna84] (famous for creating the [HASS Configurator](/addons/configurator/)), had another great component up his sleeve: the Timer component. With the timer component you'll be able to start countdown timers. A neat tool for your automation toolbox! More info in the [timer docs].
+好了，在让你查看更新日志之前，还有一个亮点。贡献者 [@danielperna84]（因创建 [HASS Configurator](/addons/configurator/) 而闻名）又拿出了另一个出色的组件：计时器（Timer）组件。使用计时器组件，你可以启动倒计时。这是自动化工具箱里的一件利器！更多信息请参阅[计时器文档]。
 
-## New Platforms
+## 新平台
 
 <a href='/integrations/#version/0.57'><img src='/images/blog/2017-11-0.57/components.png' style='border: 0;box-shadow: none;'></a>
 
-- Introducing Ring Door Bell Camera (including StickUp cameras) and WiFi sensors ([@tchellomello] - [#9962]) ([ring docs]) ([binary_sensor.ring docs]) ([camera.ring docs]) ([sensor.ring docs]) (new-platform)
-- add irish rail transport sensor ([@ttroy50] - [#9883]) ([sensor.irish_rail_transport docs]) (new-platform)
-- Add fail2ban sensor ([@fronzbot] - [#9975]) ([sensor.fail2ban docs]) (new-platform)
-- add eph ember controls ([@ttroy50] - [#9721]) ([climate.ephember docs]) (new-platform)
-- whois domain lookup sensor ([@GenericStudent] - [#10000]) ([sensor.whois docs]) (new-platform)
-- Add Deluge Switch Component ([@HydrelioxGitHub] - [#9979]) ([switch.deluge docs]) (new-platform)
-- SNMP switch ([@kirichkov] - [#9840]) ([switch.snmp docs]) (new-platform)
-- Microsoft tts ([@jeroenterheerdt] - [#9973]) ([tts.microsoft docs]) (new-platform)
-- Telldus Live: Device without methods is a binary sensor ([@rasmusbe] - [#10106]) ([tellduslive docs]) ([binary_sensor.tellduslive docs]) (new-platform)
-- Support for NO-IP ([@fabaff] - [#10155]) ([no_ip docs]) (new-platform)
-- Linode ([@ryanm101] - [#9936]) ([linode docs]) ([binary_sensor.linode docs]) (new-platform)
-- Nederlandse spoorwegen ([@b10m] - [#10136]) ([sensor.nederlandse_spoorwegen docs]) (new-platform)
-- added Yesss SMS platform ([@flowolf] - [#10177]) (new-platform)
-- Add Sytadin Traffic component ([@gautric] - [#9524]) (new-platform)
-- Added new Clickatell SMS messaging Notify Platform ([@davlloyd] - [#9775]) ([notify.clickatell docs]) (new-platform)
-- Add Random binary sensor ([@fabaff] - [#10164]) ([binary_sensor.random docs]) (new-platform)
-- Add gc100 platforms and component ([@davegravy] - [#10159]) ([gc100 docs]) ([binary_sensor.gc100 docs]) ([switch.gc100 docs]) (new-platform)
-- Timer component ([@danielperna84] - [#9889]) ([timer docs]) (new-platform)
-- integration with Remember The Milk. ([@ChristianKuehnel] - [#9803]) ([remember_the_milk docs]) (new-platform)
-- Luftdaten sensor ([@lichtteil] - [#10274]) ([sensor.luftdaten docs]) (new-platform)
+- 推出 Ring 门铃摄像头（包括 StickUp 摄像头）和 WiFi 传感器（[@tchellomello] - [#9962]）（[ring docs]）（[binary_sensor.ring docs]）（[camera.ring docs]）（[sensor.ring docs]）（new-platform）
+- 添加爱尔兰铁路交通传感器（[@ttroy50] - [#9883]）（[sensor.irish_rail_transport docs]）（new-platform）
+- 添加 fail2ban 传感器（[@fronzbot] - [#9975]）（[sensor.fail2ban docs]）（new-platform）
+- 添加 eph ember 控件（[@ttroy50] - [#9721]）（[climate.ephember docs]）（new-platform）
+- whois 域名查询传感器（[@GenericStudent] - [#10000]）（[sensor.whois docs]）（new-platform）
+- 添加 Deluge 开关组件（[@HydrelioxGitHub] - [#9979]）（[switch.deluge docs]）（new-platform）
+- SNMP 开关（[@kirichkov] - [#9840]）（[switch.snmp docs]）（new-platform）
+- Microsoft tts（[@jeroenterheerdt] - [#9973]）（[tts.microsoft docs]）（new-platform）
+- Telldus Live：没有方法的设备作为二进制传感器（[@rasmusbe] - [#10106]）（[tellduslive docs]）（[binary_sensor.tellduslive docs]）（new-platform）
+- 支持 NO-IP（[@fabaff] - [#10155]）（[no_ip docs]）（new-platform）
+- Linode（[@ryanm101] - [#9936]）（[linode docs]）（[binary_sensor.linode docs]）（new-platform）
+- Nederlandse spoorwegen（[@b10m] - [#10136]）（[sensor.nederlandse_spoorwegen docs]）（new-platform）
+- 添加 Yesss SMS 平台（[@flowolf] - [#10177]）（new-platform）
+- 添加 Sytadin 交通组件（[@gautric] - [#9524]）（new-platform）
+- 添加新的 Clickatell SMS 消息通知平台（[@davlloyd] - [#9775]）（[notify.clickatell docs]）（new-platform）
+- 添加随机二进制传感器（[@fabaff] - [#10164]）（[binary_sensor.random docs]）（new-platform）
+- 添加 gc100 平台和组件（[@davegravy] - [#10159]）（[gc100 docs]）（[binary_sensor.gc100 docs]）（[switch.gc100 docs]）（new-platform）
+- 计时器组件（[@danielperna84] - [#9889]）（[timer docs]）（new-platform）
+- 与 Remember The Milk 集成。（[@ChristianKuehnel] - [#9803]）（[remember_the_milk docs]）（new-platform）
+- Luftdaten 传感器（[@lichtteil] - [#10274]）（[sensor.luftdaten docs]）（new-platform）
 
-## release 0.57.1 - november 4
+## 0.57.1 版本 - 11月4日
 
- - Fix login screen not showing when no password stored ([@balloob])
+ - 修复未存储密码时登录界面不显示的问题（[@balloob]）
 
-## release 0.57.2 - november 5
+## 0.57.2 版本 - 11月5日
 
-- Update frontend with fixes for setting temperature on climate card ([@balloob])
-- Fix setting max brightness for TRADFRI ([@ggravlingen] - [#10359])
+- 更新前端，修复在温控卡片上设置温度的问题（[@balloob]）
+- 修复为 TRADFRI 设置最大亮度的问题（[@ggravlingen] - [#10359]）
 
-## release 0.57.3 - november 11
+## 0.57.3 版本 - 11月11日
 
-- Tellstick Duo acync callback fix ([@stefan-jonasson] - [#10384]) ([tellstick docs])
-- Fixed update() method and removed `ding` feature from stickupcams/floodlight ([@tchellomello] - [#10428]) ([binary_sensor.ring docs]) ([camera.ring docs]) ([sensor.ring docs])
+- Tellstick Duo 异步回调修复（[@stefan-jonasson] - [#10384]）（[tellstick docs]）
+- 修复 update() 方法并从 stickupcams/泛光灯中移除 `ding` 功能（[@tchellomello] - [#10428]）（[binary_sensor.ring docs]）（[camera.ring docs]）（[sensor.ring docs]）
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议你使用上述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了此版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的更改
 
-- IKEA TRÅDFRI: We no longer support entering the key in the configuration. ([@lwis] - [#10282]) ([tradfri docs]) (breaking change)
-- API.AI was renamed to [Dialogflow](/integrations/dialogflow/). This requires to rename the entry in your `configuration.yaml` file from `apiai:` to `dialogflow`. ([@fabaff] - [#10006]) ([dialogflow docs]) (breaking change)
-- Wink: Removed support for entering your `username` and `password` in your config. Use the [new authentication method][wink-auth] instead. ([@w1ll1am23] - [#10277]) ([wink docs]) (breaking change)
-- Use feed name assigned in EmonCMS if there is one. This changes the default behavior but still uses configured 'name' if it's set, so it won't break the configuration of people who have customized their feed names in HA config. ([@KlaasH] - [#10021]) ([sensor.emoncms docs]) (breaking change)
-- The `namecheapdns` now uses `password:` instead of `access_token` in the configuration. Also, `host` is now optional which allow people who are not using subdomains to keep their configuration shorter. ([@fabaff] - [#10063]) ([namecheapdns docs]) (breaking change)
-- Fix recorder crash for long state string - enforce a maximum state of 255 characters at core level ([@milanvo] - [#9696]) (breaking change)
-- Add display currency setting to CoinMarketCap sensor. The name of the sensor attribute '24h_volume_usd' is changed to '24h_volume'. ([@EarthlingRich] - [#10093]) ([sensor.coinmarketcap docs]) (breaking change)
-- MQTT Statestream now serializes all data to JSON before publishing. This means that string attributes and values will be quoted from now on (e.g.: '"on"' instead of 'on'). You can still read these strings without the quotes by using 'value_json' instead of 'value' where applicable (e.g., templates). This causes automatic JSON deserialization. Other simple types are not affected.
+- IKEA TRÅDFRI：我们不再支持在配置中输入密钥。（[@lwis] - [#10282]）（[tradfri docs]）（breaking change）
+- API.AI 已更名为 [Dialogflow](/integrations/dialogflow/)。这需要将你的 `configuration.yaml` 文件中的条目从 `apiai:` 重命名为 `dialogflow`。（[@fabaff] - [#10006]）（[dialogflow docs]）（breaking change）
+- Wink：移除了在配置中输入 `username` 和 `password` 的支持。请改用[新的身份验证方法][wink-auth]。（[@w1ll1am23] - [#10277]）（[wink docs]）（breaking change）
+- 如果 EmonCMS 中指定了 feed 名称，则使用该名称。这改变了默认行为，但如果配置了 'name'，仍会使用它，因此不会破坏那些在 HA 配置中自定义了 feed 名称的用户的配置。（[@KlaasH] - [#10021]）（[sensor.emoncms docs]）（breaking change）
+- `namecheapdns` 现在在配置中使用 `password:` 而不是 `access_token`。此外，`host` 现在是可选的，这让不使用子域名的用户可以保持配置更简短。（[@fabaff] - [#10063]）（[namecheapdns docs]）（breaking change）
+- 修复状态字符串过长导致记录器崩溃的问题 - 在核心层面强制状态最多为 255 个字符（[@milanvo] - [#9696]）（breaking change）
+- 为 CoinMarketCap 传感器添加显示货币设置。传感器属性 '24h_volume_usd' 的名称更改为 '24h_volume'。（[@EarthlingRich] - [#10093]）（[sensor.coinmarketcap docs]）（breaking change）
+- MQTT Statestream 现在在发布前将所有数据序列化为 JSON。这意味着字符串属性和值从现在起会带引号（例如：'"on"' 而不是 'on'）。你仍然可以在适用的情况下使用 'value_json' 而不是 'value' 来读取这些不带引号的字符串（例如在模板中）。这会自动进行 JSON 反序列化。其他简单类型不受影响。
 
-  This fixes errors when an entity has an attribute that is not "a string, bytearray, int, float or None" and mqtt_statestream is used. As of now, the attribute is just handed over to paho, and paho can only send the aforementioned types. This patch fixes the issue by just casting everything to string before handing it over to paho.
+  这修复了当实体具有非"字符串、bytearray、int、float 或 None"类型的属性且使用了 mqtt_statestream 时的错误。在此之前，该属性会直接交给 paho，而 paho 只能发送上述类型。此补丁通过在交给 paho 之前将所有内容转换为字符串来修复该问题。
 
-  There are a number of components / entities which have "other" attributes, e.g., light that have an RGB attribute which is a list. ([@tinloaf] - [#9872]) ([mqtt_statestream docs]) (breaking change)
-- Generic thermostat: the configuration option `tolerance` has been removed and has been replaced by `cold_tolerance` and `hot_tolerance`. This allows on and off states to have different error bands. ([@biggms] - [#9843]) ([climate.generic_thermostat docs]) (breaking change)
-- Developers only: frontend has been refactored. The method `register_panel` has been turned into a coroutine function called `async_register_panel`. The parameter `url_path` has been renamed to `frontend_url_path`. For frontend, development, you no longer pass `development: 1` to the http component but instead configure the frontend component to be in development mode by pointing it at a local checkout of the Polymer repo: ([@balloob] - [#9915]) (breaking change)
+  有一些组件/实体具有"其他"类型的属性，例如灯具有一个作为列表的 RGB 属性。（[@tinloof] - [#9872]）（[mqtt_statestream docs]）（breaking change）
+- 通用温控器：配置选项 `tolerance` 已被移除，并由 `cold_tolerance` 和 `hot_tolerance` 取代。这允许开启和关闭状态具有不同的误差范围。（[@biggms] - [#9843]）（[climate.generic_thermostat docs]）（breaking change）
+- 仅限开发者：前端已重构。方法 `register_panel` 已变为名为 `async_register_panel` 的协程函数。参数 `url_path` 已重命名为 `frontend_url_path`。对于前端开发，你不再向 http 组件传递 `development: 1`，而是通过将前端组件指向 Polymer 仓库的本地检出来将其配置为开发模式：（[@balloob] - [#9915]）（breaking change）
 
-## All changes
+## 所有更改
 
 - Update requests requirement ([@TopdRob] - [#9876])
 - Update `screenshot-components.png` file. ([@quamilek] - [#9987])
@@ -264,26 +264,26 @@ Experiencing issues introduced by this release? Please report them in our [issue
 - Add Google Assistant support for setting climate temperature and operation mode. ([@emosenkis] - [#10174]) ([google_assistant docs])
 - WIP: Cleanup async stuff on templates ([@pvizeli] - [#10275]) ([switch.template docs])
 - Removed username/password auth and moved to new save/load json ([@w1ll1am23] - [#10277]) ([wink docs]) (breaking change)
-- Support new tradfri individual DTLS identification method ([@lwis] - [#10282]) ([tradfri docs]) (breaking change)
-- Update plant for dealing with float values ([@dominikandreas] - [#10246]) ([plant docs])
-- Fixed Tradfri whitebulbs handling after #9703 ([@matemaciek] - [#10040]) ([light.tradfri docs])
-- Luftdaten sensor ([@lichtteil] - [#10274]) ([sensor.luftdaten docs]) (new-platform)
-- Improve unit tests for season sensor component. ([@cgtobi] - [#10288])
-- Better scene handling ([@joaqtor] - [#10213])
-- Follow-up: Replace emulated_hue: with emulated_hue_hidden ([@vatir] - [#9894]) ([light.hue docs])
-- Maintain recorder purge schedule ([@PeteBa] - [#10279])
-- update mask-icon to a working mask-icon.svg ([@NovapaX] - [#10290])
-- Cleanup Xiaomi Aqara ([@balloob] - [#10302]) ([xiaomi_aqara docs])
-- Fix panel_custom ([@balloob] - [#10303]) ([panel_custom docs])
-- Cloud: Authenticate with id token ([@balloob] - [#10304])
-- Allow an empty MAC address at the Xiaomi Aqara Gateway configuration. ([@syssi] - [#10307]) ([xiaomi_aqara docs])
-- Upgrade credstash to 1.14.0 ([@fabaff] - [#10310])
-- TellStick / Remove async flavor / add hassio ([@pvizeli] - [#10315]) ([tellstick docs])
-- Strip white space from configurator input ([@w1ll1am23] - [#10317]) ([wink docs])
-- Fix recorder purge ([@pvizeli] - [#10318])
-- Fix formatting invalid config text ([@balloob] - [#10319])
-- Tc update ([@craigjmidwinter] - [#10322]) ([alarm_control_panel.totalconnect docs])
-- Move timer into correct folder ([@pvizeli] - [#10324]) ([timer docs])
+- 支持新的 tradfri 单独 DTLS 识别方法（[@lwis] - [#10282]）（[tradfri docs]）（破坏性变更）
+- 更新 plant 组件以处理浮点数值（[@dominikandreas] - [#10246]）（[plant docs]）
+- 修复 #9703 之后 Tradfri 白色灯泡的处理（[@matemaciek] - [#10040]）（[light.tradfri docs]）
+- Luftdaten 传感器（[@lichtteil] - [#10274]）（[sensor.luftdaten docs]）（新平台）
+- 改进 season 传感器组件的单元测试。（[@cgtobi] - [#10288]）
+- 更好的场景处理（[@joaqtor] - [#10213]）
+- 后续：将 emulated_hue: 替换为 emulated_hue_hidden（[@vatir] - [#9894]）（[light.hue docs]）
+- 维护 recorder 清理计划（[@PeteBa] - [#10279]）
+- 将 mask-icon 更新为可用的 mask-icon.svg（[@NovapaX] - [#10290]）
+- 清理 Xiaomi Aqara（[@balloob] - [#10302]）（[xiaomi_aqara docs]）
+- 修复 panel_custom（[@balloob] - [#10303]）（[panel_custom docs]）
+- Cloud：使用 id token 进行身份验证（[@balloob] - [#10304]）
+- 允许在 Xiaomi Aqara 网关配置中使用空的 MAC 地址。（[@syssi] - [#10307]）（[xiaomi_aqara docs]）
+- 将 credstash 升级到 1.14.0（[@fabaff] - [#10310]）
+- TellStick / 移除 async 版本 / 添加 hassio（[@pvizeli] - [#10315]）（[tellstick docs]）
+- 去除 configurator 输入中的空白字符（[@w1ll1am23] - [#10317]）（[wink docs]）
+- 修复 recorder 清理（[@pvizeli] - [#10318]）
+- 修复无效配置文本的格式化（[@balloob] - [#10319]）
+- Tc 更新（[@craigjmidwinter] - [#10322]）（[alarm_control_panel.totalconnect docs]）
+- 将 timer 移动到正确的文件夹（[@pvizeli] - [#10324]）（[timer docs]）
 
 [#10000]: https://github.com/home-assistant/home-assistant/pull/10000
 [#10001]: https://github.com/home-assistant/home-assistant/pull/10001

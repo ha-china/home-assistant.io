@@ -12,53 +12,52 @@ comments: true
 categories: Public-Service-Announcement
 og_image: /images/blog/2021-01-security-disclosure2/social.png
 ---
-
-![Attention please read](/images/blog/2021-01-security-disclosure2/social.png)
+![请注意阅读](/images/blog/2021-01-security-disclosure2/social.png)
 
 {% note title="Update" %}
-From Home Assistant 2026.11, HACS is built into Home Assistant as the [Marketplace](/integrations/marketplace/). This post describes HACS as it was at time of writing.
+从 Home Assistant 2026.11 开始，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时点的 HACS。
 {% endnote %}
 
-This blog looks pretty much the same [as the security disclosure of yesterday](/blog/2021/01/22/security-disclosure/). However, **it is a new disclosure**, affecting a similar issue. We want to make sure the information is complete.
+这篇博客看起来与[昨天的安全披露](/blog/2021/01/22/security-disclosure/)非常相似。但是，**这是一次新的披露**，涉及一个类似的问题。我们希望确保信息完整。
 
-<em>This is a disclosure about security vulnerabilities found in <b>3rd party custom integrations</b>. Custom integrations are not created and/or maintained by Home Assistant. Users install them at their own risk. We want to inform you about these because the found vulnerabilities impact the security of your Home Assistant instance.</em>
+<em>这是关于在 <b>第三方自定义集成</b>中发现的安全漏洞的披露。自定义集成并非由 Home Assistant 创建和/或维护。用户安装它们需自担风险。我们希望告知您这些信息，因为所发现的漏洞会影响您的 Home Assistant 实例的安全。</em>
 
-<em>If you do not use custom integrations, your Home Assistant is not vulnerable. If you do use custom integrations, your instance might be vulnerable if you use one of the impacted integrations.</em>
+<em>如果您不使用自定义集成，您的 Home Assistant 不受此漏洞影响。如果您使用自定义集成，并且使用了受影响的集成之一，您的实例可能存在漏洞。</em>
 
-TL;DR:
+TL;DR：
 
-- Multiple custom integrations were found that allowed an attacker to steal any file without logging in. Previously implemented fixes were not sufficient.
-- Upgrade Home Assistant as soon as possible. Home Assistant Core **2021.1.5** added mitigation to prevent the issue from happening.
-- Upgrade the custom integrations to a fixed version or remove them from your installation.
-- If you have used any of the custom integrations with a known vulnerability, we recommend that you update your credentials.
+- 发现多个自定义集成允许攻击者在未登录的情况下窃取任意文件。之前实施的修复措施并不充分。
+- 请尽快升级 Home Assistant。Home Assistant Core **2021.1.5** 增加了缓解措施，以防止该问题发生。
+- 将自定义集成升级到已修复的版本，或从您的安装中移除它们。
+- 如果您使用过任何已知存在漏洞的自定义集成，我们建议您更新您的凭据。
 
-On the morning of Saturday, January 23 2021, the Home Assistant project was informed by security researcher Nathan Brady about a security vulnerability. It provided more insight on the implementation of the fixes done for the [previous security vulnerability](/blog/2021/01/22/security-disclosure/). We learned that not all custom integrations that implement security patches are sufficient to deflect the problem.
+2021 年 1 月 23 日星期六上午，Home Assistant 项目收到安全研究员 Nathan Brady 关于一个安全漏洞的报告。这让我们对[之前安全漏洞](/blog/2021/01/22/security-disclosure/)修复的实现有了更多了解。我们了解到，并非所有实施了安全补丁的自定义集成都能充分抵御该问题。
 
-We verified all fixes made to custom integrations that were found to be vulnerable in the previous security disclosure. The conclusion is that some custom integrations are still vulnerable to a directory traversal attack while not being authenticated with Home Assistant. It allows an attacker to access any file without having to log in. This access includes any credentials that you might have stored to allow Home Assistant to access other services.
+我们验证了在之前安全披露中发现存在漏洞的所有自定义集成的修复情况。结论是，一些自定义集成在未通过 Home Assistant 身份验证的情况下，仍然容易受到目录遍历攻击。这允许攻击者在无需登录的情况下访问任意文件。这种访问包括您可能已存储的、用于让 Home Assistant 访问其他服务的任何凭据。
 
-We have responsibly disclosed these issues to the authors of those custom integrations and worked with them on fixing their integrations.
+我们已负责任地向这些自定义集成的作者披露了这些问题，并与他们合作修复了他们的集成。
 
-The following have been found:
+以下集成已被发现存在问题：
 
-- [Home Assistant Community Store](https://github.com/hacs/integration) (HACS) -- fixed in **1.10.1**
-- [Font Awesome](https://github.com/thomasloven/hass-fontawesome) -- fixed in **1.3.1**
-- [BWAlarm (ak74 edition)](https://github.com/akasma74/Hass-Custom-Alarm) -- fixed in **1.12.9**
-- [Simple Icons](https://github.com/vigonotion/hass-simpleicons) -- fixed in **1.11.0**
+- [Home Assistant Community Store](https://github.com/hacs/integration)（HACS）——已在 **1.10.1** 中修复
+- [Font Awesome](https://github.com/thomasloven/hass-fontawesome)——已在 **1.3.1** 中修复
+- [BWAlarm (ak74 edition)](https://github.com/akasma74/Hass-Custom-Alarm)——已在 **1.12.9** 中修复
+- [Simple Icons](https://github.com/vigonotion/hass-simpleicons)——已在 **1.11.0** 中修复
 
-Please make sure to also read the [previous security disclosure](/blog/2021/01/22/security-disclosure/). While this specific security vulnerability might not impact them, you might be impacted by the previously found vulnerability.
+请务必同时阅读[之前的安全披露](/blog/2021/01/22/security-disclosure/)。虽然这个特定的安全漏洞可能不会影响到您，但您可能会受到之前发现的漏洞的影响。
 
-Besides working with the custom integration authors, the following actions have been taken to help protect users:
+除了与自定义集成作者合作之外，还采取了以下措施来帮助保护用户：
 
-- Home Assistant released Home Assistant Core **2021.1.5** with extra protection to stop directory traversal attacks before reaching the vulnerable code. This prevents the abuse of all found vulnerabilities.
-- This security disclosure is shared widely and linked from banners on the Home Assistant website and forums.
-- The Home Assistant Supervisor will notify the user when a possible insecure installation is found that uses custom integrations.
-- The Android & iOS Apps are updated to notify the user if their Home Assistant instance is potentially insecure.
-- Nabu Casa updated their feature to limit remote access via Home Assistant Link (formerly known as Home Assistant Cloud) and block instances that run an insecure Home Assistant Core version.
-- An alert has been placed at [alerts.home-assistant.io](https://alerts.home-assistant.io).
+- Home Assistant 发布了 Home Assistant Core **2021.1.5**，增加了额外保护，在到达存在漏洞的代码之前阻止目录遍历攻击。这可以防止所有已发现漏洞被利用。
+- 这份安全披露已被广泛分享，并从 Home Assistant 网站和论坛的横幅链接。
+- 当发现使用自定义集成的可能不安全的安装时，Home Assistant Supervisor 会通知用户。
+- Android 和 iOS 应用已更新，当用户的 Home Assistant 实例可能不安全时会通知用户。
+- Nabu Casa 更新了其功能，以限制通过 Home Assistant Link（前身为 Home Assistant Cloud）的远程访问，并阻止运行不安全 Home Assistant Core 版本的实例。
+- 已在 [alerts.home-assistant.io](https://alerts.home-assistant.io) 上发布了警报。
 
-Alright, so here we are, a day after our first major security disclosure, disclosing a second one. Surely it is not fun, but we are thankful it got reported responsibly to us. This time we were able to move quickly and got everything updated pretty fast. Therefore, we decided to disclose all information immediately.
+好了，在我们第一次重大安全披露的第二天，我们又披露了第二次。这当然不是什么有趣的事，但我们很感激有人负责任地向我们报告。这次我们能够迅速行动，很快完成了所有更新。因此，我们决定立即披露所有信息。
 
-I want to emphasize that it's not allowed to personally harass/attack/insult the developers of these custom integrations. That would be a violation of our Code of Conduct and we will enforce this.
+我想强调的是，不允许对这些自定义集成的开发者进行个人骚扰/攻击/侮辱。这将违反我们的行为准则，我们将对此进行强制执行。
 
 Paulus
 
@@ -66,6 +65,6 @@ Paulus
 
 ---
 
-### Has this vulnerability been abused?
+### 此漏洞是否已被利用？
 
-We don't know.
+我们不知道。

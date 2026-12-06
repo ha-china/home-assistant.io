@@ -10,17 +10,16 @@ comments: true
 categories:
 - Announcements
 ---
+在过去的几年里，Home Assistant 一直专注于让一切更简单、更稳定、更快速。现在有更多东西可以通过 UI 管理，大多数基于 YAML 的集成无需重启即可重新加载，而且如果出了问题，安全模式和内置备份也能为你保驾护航。
 
-With Home Assistant the last few years we’ve been focusing on making things easier, stable, and faster. More things can be managed via the UI, most YAML-based integrations can be reloaded without restarting and if something breaks, safe mode and built-in backups have your back.
+我们拥有出色的贡献者，他们每天都在努力让 Home Assistant 变得更好。然而，在同一个结构中不断添加新东西，是无法持续成长的。为 4 个项目设计的界面，一旦添加到第 10 个项目就会变得混乱（比如我们的个人资料页面）。资深 Home Assistant 用户可能没问题，因为他们见证了功能一步步的增长，清楚地知道去哪里找什么。但对新用户来说，这实在让人不知所措。
 
-We have amazing contributors who work on making Home Assistant better every single day. However, you can’t keep growing by adding new things in the same structure. An interface made for 4 items will become confusing once the 10th item is added (like our profile page). A veteran Home Assistant user might be fine because they have seen the growth feature by feature and know exactly where to find what. For new users it is overwhelming.
+2022 年的主题将是"精简体验"。我们希望更好地组织和整合构成 Home Assistant 的所有不同功能。
 
-For 2022 the motto will be “streamlining experiences”. We want to better organize and integrate all the different features that make up Home Assistant.
+例如，无论是 YAML 还是 UI，都应该有内置的方式，可以轻松地向手机发送带有摄像头快照的通知、为自动化挑选一首要播放的歌曲，或者使用文字转语音在发生某些事情时通知你。这些事情今天都可以实现，但需要对各个部分的工作原理有太多的了解。
 
-For example, there should be a built-in way, for both YAML and the UI, to easily send a notification with a camera snapshot to your phone, pick a song to play for an automation, or use text-to-speech to notify you when something is happening. All these things are possible today but require too much knowledge of how the various parts work.
+今年我们将发布 11 个版本，每个版本都应该精简更多东西。
 
-We’ll have 11 releases this year and each release should streamline more things.
-
-Have a good and healthy 2022 and see you at our first release on February 2!
+祝大家 2022 年健康顺利，2 月 2 日首个版本发布时再见！
 
 Paulus

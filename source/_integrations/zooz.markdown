@@ -1,6 +1,6 @@
 ---
 title: Zooz
-description: Connect and control your Zooz Z-Wave series devices using the Z-Wave integration
+description: 使用 Z-Wave 集成连接并控制您的 Zooz Z-Wave 系列设备
 ha_release: '2025.7'
 ha_iot_class: Local Push
 ha_categories:
@@ -20,19 +20,19 @@ ha_iot_standard: zwave
 ha_brand: true
 ---
 
-[Zooz](https://www.getzooz.com/) Z-Wave devices work locally and integrate seamlessly with the Z-Wave integration in Home Assistant (Z-Wave stick required). As all connectivity is happening locally, status updates and controlling your devices happen instantly in Home Assistant.
+[Zooz](https://www.getzooz.com/) Z-Wave 设备可在本地运行，并与 Home Assistant 中的 Z-Wave 集成无缝协作（需要 Z-Wave 适配器）。由于所有连接均在本地进行，状态更新和设备控制可在 Home Assistant 中即时完成。
 
 {% my add_zwave_device badge domain=page.ha_domain %}
 
-[Learn more about Z-Wave in Home Assistant.](/integrations/zwave_js/)
+[了解更多关于 Home Assistant 中 Z-Wave 的信息。](/integrations/zwave_js/)
 
-## Works with Home Assistant certified devices
+## 经 Home Assistant 认证可用的设备
 
 {% include integrations/device_list.html brand="zooz" %}
 
-## Other supported devices
+## 其他支持的设备
 
-In addition to the certified devices, the following devices are also supported:
+除认证设备外，以下设备同样受支持：
 
 - [ZEN53 DC Motor Controller](https://www.getzooz.com/zooz-zen53-dc-motor-controller/)
 - [ZSE41 Open / Close XS Sensor](https://www.getzooz.com/zooz-zse41-open-close-xs-sensor/)

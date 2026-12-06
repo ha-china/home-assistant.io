@@ -8,16 +8,15 @@ author_twitter: zacwest
 categories: Release-Notes
 og_image: /images/blog/2021-05-10-ios-20215/social.png
 ---
+通知是[伴侣应用](https://companion.home-assistant.io)中广受欢迎的功能，但 Android 和 iOS 之间的差异使得很难充分发挥它们的潜力。从今天发布的 iOS 2021.5 开始，绝大部分功能现在已在两个平台之间共享。作为其中的一部分，[通知文档](https://companion.home-assistant.io/docs/notifications/notifications-basic/)也进行了大量更新。
 
-Notifications are a popular feature of the [Companion apps](https://companion.home-assistant.io), but the differences between Android and iOS made it painful to use them to their full potential. Starting with today's release of iOS 2021.5, the vast majority of functionality is now shared across both platforms. As part of this, the [notifications documentation](https://companion.home-assistant.io/docs/notifications/notifications-basic/) has been extensively updated as well.
+## 可操作通知
 
-## Actionable notifications
+为 iOS 和 watchOS 构建[可操作通知](https://companion.home-assistant.io/docs/notifications/actionable-notifications)不再需要在使用前预先定义类别；相反，您可以直接在通知中包含操作。对 macOS 的支持将[在未来的版本中](https://github.com/home-assistant/iOS/issues/1592)提供。类别是多服务器支持的一个障碍之一，因此完全移除它们解决了这一部分问题！
 
-Building [actionable notifications](https://companion.home-assistant.io/docs/notifications/actionable-notifications) for iOS and watchOS no longer requires defining categories in advance of using them; instead, you can include the actions right in the notification. Support for macOS will be included [in a future release](https://github.com/home-assistant/iOS/issues/1592). Categories were one of the hurdles around multi-server support, so removing them entirely solves that part!
+文档中包含了如何[从类别迁移到动态操作](https://companion.home-assistant.io/docs/notifications/actionable-notifications#migrating-from-ios-20214-and-earlier)。目前应用中两者都仍然受支持，但类别将来会被移除。
 
-Included in the documentation is how to migrate [from categories to dynamic actions](https://companion.home-assistant.io/docs/notifications/actionable-notifications#migrating-from-ios-20214-and-earlier). Both are still supported in the app at this time, but categories will be removed in the future.
-
-Below is an example script which sends an actionable notification and uses [script variables](/docs/scripts/#variables), [wait for trigger](/docs/scripts/#wait-for-trigger), and [choose](/docs/scripts/#choose-a-group-of-actions) to decide what to run.
+下面是一个示例脚本，它发送一个可操作通知，并使用[脚本变量](/docs/scripts/#variables)、[等待触发器](/docs/scripts/#wait-for-trigger)和[choose](/docs/scripts/#choose-a-group-of-actions)来决定要运行什么。
 
 {% raw %}
 
@@ -70,7 +69,7 @@ Below is an example script which sends an actionable notification and uses [scri
 
 {% endraw %}
 
-This works for both platforms without including any platform-specific logic! Other features around actionable notifications are also shared, including adding a URL to open when picking an action:
+这在两个平台上都有效，无需包含任何平台特定的逻辑！围绕可操作通知的其他功能也是共享的，包括添加一个在选择操作时打开的 URL：
 
 ```yaml
 actions:
@@ -79,9 +78,9 @@ actions:
     uri: "/lovelace/some-dashboard"
 ```
 
-## Replacing, grouping, clearing
+## 替换、分组、清除
 
-Replacing existing notifications or threading certain notifications was another difference between platforms, and the iOS-specific versions were a bit less ergonomic, so the Android versions now work for both. You can now use the simpler [`tag` and `group` keys](https://companion.home-assistant.io/docs/notifications/notifications-basic):
+替换现有通知或对某些通知进行线程化是平台之间的另一个差异，而 iOS 特定的版本在易用性上稍逊一筹，因此现在 Android 版本对两个平台都适用。您现在可以使用更简单的 [`tag` 和 `group` 键](https://companion.home-assistant.io/docs/notifications/notifications-basic)：
 
 ```yaml
 - service: notify.mobile_app_<your_device>
@@ -94,7 +93,7 @@ Replacing existing notifications or threading certain notifications was another 
       group: doors
 ```
 
-You can also remove an existing notification by its tag:
+您还可以通过标签移除现有通知：
 
 ```yaml
 - service: notify.mobile_app_<your_device>
@@ -104,9 +103,9 @@ You can also remove an existing notification by its tag:
       tag: front_door_lock
 ```
 
-## Attachments
+## 附件
 
-Attachments no longer require certain categories for [dynamic attachment](https://companion.home-assistant.io/docs/notifications/dynamic-content), so you can include streaming playback of a camera for any notification:
+附件不再需要为[动态附件](https://companion.home-assistant.io/docs/notifications/dynamic-content)指定特定类别，因此您可以在任何通知中包含摄像头的流媒体播放：
 
 ```yaml
 - service: notify.mobile_app_<your_device>
@@ -116,7 +115,7 @@ Attachments no longer require certain categories for [dynamic attachment](https:
       entity_id: camera.outside
 ```
 
-Specifying a [non-dynamic attachment](https://companion.home-assistant.io/docs/notifications/notification-attachments) is a little easier now, allowing you to short-hand the attachment part:
+指定[非动态附件](https://companion.home-assistant.io/docs/notifications/notification-attachments)现在也更容易了，允许您使用简写形式来表示附件部分：
 
 ```yaml
 - service: notify.mobile_app_<your_device>
@@ -126,10 +125,10 @@ Specifying a [non-dynamic attachment](https://companion.home-assistant.io/docs/n
       image: /media/local/3dprinter/latest.jpg
 ```
 
-You can use `video`, `image` and `audio`. Only `image` is supported on Android.
+您可以使用 `video`、`image` 和 `audio`。Android 上仅支持 `image`。
 
-You may have noticed that iOS notifications have file limits; this release adds on-demand downloading of attachments that exceed the size limit or when requested using the `lazy` attachment option.
+您可能已经注意到 iOS 通知有文件大小限制；本次发布增加了对超过大小限制或使用 `lazy` 附件选项请求时的附件按需下载功能。
 
-## Future areas of improvement
+## 未来的改进方向
 
-We're still on the lookout for places of confusion or redundancy in notifications across the iOS and Android apps. What would you like to see improved?
+我们仍在持续关注 iOS 和 Android 应用中通知方面令人困惑或冗余的地方。您希望看到哪些方面的改进？

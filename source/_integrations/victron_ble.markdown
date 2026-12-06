@@ -1,77 +1,76 @@
 ---
-description: Instructions on how to integrate Victron BLE devices into Home Assistant.
+description: 将 Victron BLE 设备集成到 Home Assistant 的说明。
 ha_release: '2025.12'
 ha_domain: victron_ble
 ---
 
-The **Victron BLE** {% term integration %} integrates [Victron Energy](https://www.victronenergy.com/) devices that support **Instant Readout via Bluetooth** (Bluetooth Low Energy, or BLE) into Home Assistant.
+**Victron BLE** {% term integration %} 集成将支持**通过蓝牙即时读取**（蓝牙低功耗，即 BLE）的 [Victron Energy](https://www.victronenergy.com/) 设备接入 Home Assistant。
 
-## Supported devices
+## 支持的设备
 
-The integration supports the following Victron device types:
+该集成支持以下 Victron 设备类型：
 
-- **AC Charger** (Blue Smart IP22, Blue Smart IP65)
-- **Battery Monitor** (SmartShunt, BMV series)
+- **AC Charger**（Blue Smart IP22、Blue Smart IP65）
+- **Battery Monitor**（SmartShunt、BMV 系列）
 - **Battery Sense**
-- **DC-DC Converter** (Orion TR Smart)
+- **DC-DC Converter**（Orion TR Smart）
 - **DC Energy Meter**
-- **Inverter/Charger** (MultiPlus, Quattro, Inverter RS via VE.Bus)
+- **Inverter/Charger**（MultiPlus、Quattro、通过 VE.Bus 的 Inverter RS）
 - **Lithium Superpack NG**
 - **Lynx Smart BMS**
 - **Orion XS**
 - **Smart Battery Protect**
 - **Smart Lithium**
-- **Solar Charger** (SmartSolar, BlueSolar MPPT)
+- **Solar Charger**（SmartSolar、BlueSolar MPPT）
 
-## Unsupported devices
+## 不支持的设备
 
-The following device types are not yet supported:
+以下设备类型尚不支持：
 
-- **Inverter RS** (standalone, non-VE.Bus mode)
+- **Inverter RS**（独立模式，非 VE.Bus 模式）
 - **Multi RS**
 
-If your device advertises via BLE with Victron manufacturer data but is not in the supported list above, it may appear in Home Assistant with only a **Signal strength** sensor. This is because the integration can detect any Victron BLE device, but can only read sensor data from supported device types. Full sensor data will become available when support for that device type is added.
+如果您的设备通过 BLE 广播并带有 Victron 制造商数据，但不在上面的支持列表中，它可能会以仅带**信号强度**传感器的形式出现在 Home Assistant 中。这是因为该集成可以检测到任何 Victron BLE 设备，但只能从受支持的设备类型读取传感器数据。当添加对该设备类型的支持后，完整的传感器数据将变为可用。
 
 {% include integrations/config_flow.md %}
 
-The Victron BLE integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，Victron BLE 集成将自动发现设备。
 
-## Adding a device
+## 添加设备
 
-To configure a discovered device, you will need to supply the per-device encryption key.
+要配置已发现的设备，您需要提供该设备专属的加密密钥。
 
-To get the encryption key, use the VictronConnect app ([Android](https://play.google.com/store/apps/details?id=com.victronenergy.victronconnect), [iOS](https://apps.apple.com/app/id943840744), [Linux](https://www.victronenergy.com/support-and-downloads/software#victronconnect-app), [macOS](https://apps.apple.com/app/id1084677271), [Windows](https://www.victronenergy.com/support-and-downloads/software#victronconnect-app)):
+要获取加密密钥，请使用 VictronConnect 应用（[Android](https://play.google.com/store/apps/details?id=com.victronenergy.victronconnect)、[iOS](https://apps.apple.com/app/id943840744)、[Linux](https://www.victronenergy.com/support-and-downloads/software#victronconnect-app)、[macOS](https://apps.apple.com/app/id1084677271)、[Windows](https://www.victronenergy.com/support-and-downloads/software#victronconnect-app)）：
 
-1. Install the **VictronConnect** app, ideally on the device you are using to set up this integration so you can simply cut and paste the key.
-2. Open the app and pair with your device.
-3. From the list, select the device that you want to monitor.
-4. To open the **Settings** for that device, select the gear icon.
-5. Open the menu and select **Product Info**.
-6. Scroll down to **Instant Readout via Bluetooth** and enable the feature (if it is not already enabled).
-7. To display the encryption key, next to **Instant Readout Details**, select **Show**.
+1. 安装 **VictronConnect** 应用，最好安装在您用于设置此集成的设备上，这样您就可以直接复制粘贴密钥。
+2. 打开应用并与您的设备配对。
+3. 从列表中选择您要监控的设备。
+4. 要打开该设备的**设置**，请选择齿轮图标。
+5. 打开菜单并选择 **Product Info**。
+6. 向下滚动到 **Instant Readout via Bluetooth** 并启用该功能（如果尚未启用）。
+7. 要显示加密密钥，请在 **Instant Readout Details** 旁边选择 **Show**。
 
-## Troubleshooting
+## 故障排除
 
-### Device only shows signal strength
+### 设备仅显示信号强度
 
-If your device appears in Home Assistant but only shows a signal strength sensor, this can mean:
+如果您的设备出现在 Home Assistant 中但仅显示信号强度传感器，这可能意味着：
 
-- **Unsupported device type**: The device type is not yet supported by the integration. See the [supported devices](#supported-devices) list above.
-- **Incorrect encryption key**: The key validation only performs a basic check. If the key is wrong but passes the initial check, the integration will be unable to decrypt the sensor data. Try removing the device and re-adding it with the correct encryption key from the VictronConnect app.
+- **不支持的设备类型**：该设备类型尚不受集成支持。请参阅上面的[支持的设备](#supported-devices)列表。
+- **加密密钥不正确**：密钥验证仅执行基本检查。如果密钥错误但通过了初始检查，集成将无法解密传感器数据。请尝试移除该设备，并使用 VictronConnect 应用中的正确加密密钥重新添加。
 
-### Device is not discovered
+### 未发现设备
 
-1. Make sure **Instant Readout via Bluetooth** is enabled in the VictronConnect app for the device (see [Adding a device](#adding-a-device) above).
-2. Make sure no other device (such as a phone running VictronConnect) is actively connected to the device via Bluetooth, as this can prevent BLE advertisements from being sent.
-3. Make sure the [Bluetooth](/integrations/bluetooth) integration is set up and working.
+1. 确保在 VictronConnect 应用中为该设备启用了 **Instant Readout via Bluetooth**（请参阅上面的[添加设备](#adding-a-device)）。
+2. 确保没有其他设备（例如运行 VictronConnect 的手机）正通过蓝牙主动连接到该设备，因为这可能会阻止 BLE 广播的发送。
+3. 确保 [Bluetooth](/integrations/bluetooth) 集成已设置并正常工作。
 
-## Data updates
+## 数据更新
 
-This integration subscribes to passive Bluetooth updates and will update the sensors
-as often as the updates are received.
+此集成订阅被动蓝牙更新，并将在收到更新时更新传感器。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

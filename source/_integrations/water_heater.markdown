@@ -1,41 +1,41 @@
 ---
-description: Instructions on how to set up water heater devices within Home Assistant.
+description: 在 Home Assistant 中设置热水器设备的说明。
 ha_release: 0.81
 ha_domain: water_heater
 ---
 
-The **Water heater** {% term integration %} lets you monitor and control hot water heaters in Home Assistant. Water heater entities are provided by integrations that support your device. You can use them to check whether a water heater is on or off, adjust the target temperature, change the operation mode, and build automations around those changes.
+**热水器**（Water heater）{% term integration %} 让你可以在 Home Assistant 中监控和控制热水加热器。热水器实体（entity）由支持你设备的集成提供。你可以使用它们来检查热水器是开启还是关闭、调整目标温度、更改运行模式，并围绕这些更改构建自动化。
 
 {% include integrations/building_block_integration.md %}
 
 {% warning %}
 
-Water heater automations that lower water temperatures can allow Legionella bacteria to grow, particularly between 25°C and 45°C (77°F and 113°F). Legionella can cause serious illness, including potentially fatal Legionnaires' disease.
+降低水温的热水器自动化可能导致军团菌滋生，尤其是在 25°C 至 45°C（77°F 至 113°F）之间。军团菌可引发严重疾病，包括可能致命的军团病。
 
-Hot water storage temperature and the temperature delivered at taps are different. Where temperature is used to control Legionella, guidance commonly calls for storing hot water at 60°C (140°F) or higher. Water this hot can cause scalding. Thermostatic mixing valves near taps and showers mix hot and cold water to reduce this risk.
+热水储存温度与水龙头出水温度是不同的。在利用温度控制军团菌时，相关指南通常要求将热水储存在 60°C（140°F）或更高温度。如此高温的水可能导致烫伤。水龙头和淋浴器附近的恒温混合阀通过混合冷热水来降低这种风险。
 
-Follow your water heater manufacturer's instructions and local public health guidance when configuring automations. A temperature setting alone does not guarantee Legionella control. See the [CDC guidance on controlling Legionella in potable water systems](https://www.cdc.gov/control-legionella/php/toolkit/potable-water-systems-module.html) for more information.
+在配置自动化时，请遵循热水器制造商的说明以及当地公共卫生指南。仅凭温度设置并不能保证控制住军团菌。有关更多信息，请参阅 [CDC 关于控制饮用水系统中军团菌的指南](https://www.cdc.gov/control-legionella/php/toolkit/potable-water-systems-module.html)。
 
 {% endwarning %}
 
-## Water heater states
+## 热水器状态
 
-The state of a water heater entity is its current operation mode. Home Assistant knows the following operation modes. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+热水器实体（entity）的状态是其当前的运行模式。Home Assistant 支持以下运行模式。每一项都显示了你在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储的状态。如果你编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- **Off** (`off`): The water heater is off.
-- **Eco** (`eco`): Energy efficient mode, provides energy savings and fast heating.
-- **Electric** (`electric`): Electric only mode. This mode uses the most energy.
-- **Performance** (`performance`): High performance mode.
-- **High demand** (`high_demand`): Meet high demands when the water heater is undersized.
-- **Heat pump** (`heat_pump`): Heat pump is the slowest to heat, but it uses less energy.
-- **Gas** (`gas`): Gas only mode.
+- **关闭**（`off`）：热水器已关闭。
+- **节能**（`eco`）：节能模式，可节省能源并快速加热。
+- **电加热**（`electric`）：仅电加热模式。此模式耗能最多。
+- **高性能**（`performance`）：高性能模式。
+- **高需求**（`high_demand`）：当热水器容量不足时满足高需求。
+- **热泵**（`heat_pump`）：热泵加热最慢，但耗能更少。
+- **燃气**（`gas`）：仅燃气模式。
 
-Integrations can also report other operation modes, such as `on`. The exact states depend on the integration and the water heater model.
+集成也可以报告其他运行模式，例如 `on`。具体状态取决于集成和热水器型号。
 
-In addition, the entity can have the following states:
+此外，该实体还可能具有以下状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚未可知。
 
 {% include integrations/triggers.md %}
 
@@ -43,22 +43,22 @@ In addition, the entity can have the following states:
 
 {% include integrations/actions.md %}
 
-## Water heater automation examples
+## 热水器自动化示例
 
-You can use water heater triggers and conditions in automations to keep hot water ready when you need it, while still using less energy the rest of the day.
+你可以在自动化中使用热水器触发器（trigger）和条件（condition），以便在需要时随时有热水可用，同时在一天中的其余时间仍能节省能源。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: lower the recirculation pump when the water heater enters Eco mode
+### 自动化：当热水器进入节能模式时调低循环泵
 
-When the water heater changes to **Eco** mode, lower the recirculation pump speed to match the lower-demand schedule.
+当热水器切换到**节能**（Eco）模式时，调低循环泵速度以匹配较低的需求计划。
 
-- **Trigger**: Water heater operation mode changed
-  - **Target**: Utility room water heater
-  - **Operation mode**: Eco
-- **Action**: Turn on switch
+- **触发器**：热水器运行模式已更改
+  - **目标**：设备间热水器
+  - **运行模式**：节能（Eco）
+- **动作**：打开开关
 
-{% details "YAML example for lowering the recirculation pump in Eco mode" %}
+{% details "在节能模式下调低循环泵的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -77,17 +77,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: enable away mode only when the target temperature is already low
+### 自动化：仅当目标温度已经较低时才启用离家模式
 
-When everybody leaves home, enable away mode only if the target temperature is already below your normal daytime setting.
+当所有人都离开家时，仅当目标温度已经低于你正常的白天设置时才启用离家模式。
 
-- **Trigger**: State changed: Person changes to not_home
-- **Condition**: Water heater target temperature
-  - **Target**: Utility room water heater
-  - **Threshold type**: Below (50°C)
-- **Action**: Set water heater away mode
+- **触发器**：状态已更改：Person 更改为 not_home
+- **条件**：热水器目标温度
+  - **目标**：设备间热水器
+  - **阈值类型**：低于（50°C）
+- **动作**：设置热水器离家模式
 
-{% details "YAML example for enabling away mode from a lower setpoint" %}
+{% details "从较低设定点启用离家模式的 YAML 示例" %}
 
 {% example %}
 automation: |

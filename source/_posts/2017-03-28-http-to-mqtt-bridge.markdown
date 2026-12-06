@@ -1,6 +1,6 @@
 ---
-title: "HTTP to MQTT bridge"
-description: "How to integrate IFTTT with HA using MQTT"
+title: "HTTP 到 MQTT 桥接"
+description: "如何使用 MQTT 将 IFTTT 与 HA 集成"
 date: 2017-03-28 06:00:00 +0000
 date_formatted: "March 28, 2017"
 author: petkov
@@ -8,40 +8,40 @@ categories: How-To
 og_image: /images/blog/2017-03-bridge/social.png
 ---
 
-The idea of creating [HTTP to MQTT bridge](https://github.com/petkov/http_to_mqtt) appeared when I was trying to integrate Google Assistant with my Home Assistant after watching [BRUH Automation](https://youtu.be/087tQ7Ly7f4?t=265) video. Right now there is no MQTT service available in [IFTTT](https://ifttt.com/about). Existing integration solution uses [Maker Webhooks](https://ifttt.com/maker_webhooks) which requires that your Home Assistant instance is publicly accessible, which I think brings some security concerns or simply not always possible to set up.
+在观看了 [BRUH Automation](https://youtu.be/087tQ7Ly7f4?t=265) 的视频后，我尝试将 Google Assistant 与我的 Home Assistant 集成，此时便萌生了创建 [HTTP 到 MQTT 桥接](https://github.com/petkov/http_to_mqtt)的想法。目前 [IFTTT](https://ifttt.com/about) 中还没有可用的 MQTT 服务。现有的集成方案使用 [Maker Webhooks](https://ifttt.com/maker_webhooks)，这要求你的 Home Assistant 实例必须可以从公网访问，我认为这会带来一些安全隐患，或者根本无法随时进行设置。
 
-The HTTP to MQTT bridge should fill that gap. The idea is to receive messages using HTTP requests and transfer them to your MQTT broker, which can be contacted by Home Assistant. The HTTP to MQTT bridge is written using Node.js with [Express](https://expressjs.com/) for the server part and [MQTT.js](https://www.npmjs.com/package/mqtt) for the client.
+HTTP 到 MQTT 桥接应该可以填补这一空白。其思路是通过 HTTP 请求接收消息，并将它们转发到你的 MQTT 代理（broker），Home Assistant 可以连接到该代理。HTTP 到 MQTT 桥接使用 Node.js 编写，服务器部分使用了 [Express](https://expressjs.com/)，客户端部分使用了 [MQTT.js](https://www.npmjs.com/package/mqtt)。
 
 <!--more-->
 
-The app could be hosted on any Node.js hosting. I prefer [Heroku: Cloud Application Platform](https://www.heroku.com/home) for its simplicity.
+该应用可以托管在任何 Node.js 托管平台上。我更喜欢 [Heroku: Cloud Application Platform](https://www.heroku.com/home)，因为它简单易用。
 
-### Bringing pieces together
+### 将各个部分组合起来
 
-1. Configure the Home Assistant [MQTT trigger](/docs/automation/trigger/#mqtt-trigger).
-1. Configure [CloudMQTT](https://www.cloudmqtt.com/). Check this [video tutorial](https://www.youtube.com/watch?v=VaWdvVVYU3A) for details.
-1. [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/petkov/http_to_mqtt) HTTP to MQTT bridge app.
-1. Add the [Configuration Variables](https://devcenter.heroku.com/articles/config-vars#setting-up-config-vars-for-a-deployed-application) to your Heroku app mentioned here.
-  - AUTH_KEY: Can be any string, eg. `912ec803b2ce49e4a541068d495ab570`.
-  - MQTT_HOST: The host of your MQTT broker, eg. mqtts://k99.cloudmqtt.com:21234.
-  - MQTT_USER: MQTT username
-  - MQTT_PASS: MQTT password
-1. Create an IFTTT applet the same way as described in [BRUH Automation](https://youtu.be/087tQ7Ly7f4?t=265) video.
-1. Configure [Maker Webhooks](https://ifttt.com/maker_webhooks) service with below parameters.
-  - URL: `https://<app_name>.herokuapp.com/post/`
-  - Method: `POST`
-  - Content Type: `application/json`
-  - Body: `{"topic":"<mqtt_topic>","message":"<mqtt_message>","key":"<AUTH_KEY>"}`
+1. 配置 Home Assistant 的 [MQTT 触发器](/docs/automation/trigger/#mqtt-trigger)。
+1. 配置 [CloudMQTT](https://www.cloudmqtt.com/)。详情请查看这个[视频教程](https://www.youtube.com/watch?v=VaWdvVVYU3A)。
+1. [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/petkov/http_to_mqtt) HTTP 到 MQTT 桥接应用。
+1. 将这里提到的[配置变量](https://devcenter.heroku.com/articles/config-vars#setting-up-config-vars-for-a-deployed-application)添加到你的 Heroku 应用中。
+  - AUTH_KEY：可以是任意字符串，例如 `912ec803b2ce49e4a541068d495ab570`。
+  - MQTT_HOST：你的 MQTT 代理的主机，例如 mqtts://k99.cloudmqtt.com:21234。
+  - MQTT_USER：MQTT 用户名
+  - MQTT_PASS：MQTT 密码
+1. 按照 [BRUH Automation](https://youtu.be/087tQ7Ly7f4?t=265) 视频中描述的方式创建一个 IFTTT applet。
+1. 使用以下参数配置 [Maker Webhooks](https://ifttt.com/maker_webhooks) 服务。
+  - URL：`https://<app_name>.herokuapp.com/post/`
+  - Method：`POST`
+  - Content Type：`application/json`
+  - Body：`{"topic":"<mqtt_topic>","message":"<mqtt_message>","key":"<AUTH_KEY>"}`
 
-### Subscribe to latest version
+### 订阅最新版本
 
-Additionally you can make Heroku to update the HTTP to MQTT bridge app to the latest available version from the GitHub repository automatically. To do this follow the instruction on the [Heroku help page](https://devcenter.heroku.com/articles/github-integration#automatic-deploys).
+此外，你还可以让 Heroku 自动将 HTTP 到 MQTT 桥接应用更新到 GitHub 仓库中可用的最新版本。为此，请按照 [Heroku 帮助页面](https://devcenter.heroku.com/articles/github-integration#automatic-deploys)上的说明操作。
 
-### Improve response time
+### 改善响应时间
 
-After 30 minutes of inactivity Heroku will put your app into sleep mode. This will result in ~10 seconds response time. To prevent Heroku from putting your app into sleep mode, ping it every 10 minutes. You can do that by sending regular HTTP GET request to http://your_app/keep_alive/. But be careful. Heroku free quota is 550 hours per month. Without sleeping your app will be allowed to run only 22 days a month. Additionally the `keep_alive` method will send a simple MQTT message to prevent the broker from sleeping as well. The topic and message can be configured using Heroku environment variables `KEEP_ALIVE_TOPIC` and `KEEP_ALIVE_MESSAGE` and both are set to "keep_alive" by default.
+在 30 分钟不活动后，Heroku 会将你的应用置于休眠模式。这会导致约 10 秒的响应时间。为了防止 Heroku 将你的应用置于休眠模式，请每 10 分钟 ping 一次它。你可以通过向 http://your_app/keep_alive/ 发送常规 HTTP GET 请求来实现。但要小心，Heroku 的免费额度是每月 550 小时。如果不休眠，你的应用每月只能运行 22 天。此外，`keep_alive` 方法还会发送一条简单的 MQTT 消息，以防止代理也进入休眠。主题和消息可以通过 Heroku 环境变量 `KEEP_ALIVE_TOPIC` 和 `KEEP_ALIVE_MESSAGE` 进行配置，两者默认都设置为 "keep_alive"。
 
-You can even configure Home Assistant to ping HTTP to MQTT bridge every 10 minutes during daytime. Below is an example of how to do that:
+你甚至可以配置 Home Assistant 在白天每 10 分钟 ping 一次 HTTP 到 MQTT 桥接。下面是一个如何做到这一点的示例：
 
 ```yaml
 rest_command:
@@ -62,6 +62,6 @@ automation:
     service: rest_command.http_to_mqtt_keep_alive
 ```
 
-### Thanks
+### 致谢
 
-Special thanks to Ben from [BRUH Automation](https://www.youtube.com/channel/UCLecVrux63S6aYiErxdiy4w/featured) for awesome tutorials which inspired me to do this project.
+特别感谢 [BRUH Automation](https://www.youtube.com/channel/UCLecVrux63S6aYiErxdiy4w/featured) 的 Ben，他出色的教程启发了我完成这个项目。

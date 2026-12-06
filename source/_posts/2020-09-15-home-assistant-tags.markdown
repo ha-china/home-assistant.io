@@ -8,61 +8,60 @@ author: Paulus Schoutsen
 categories: Announcements
 og_image: /images/blog/2020-09-15-home-assistant-tags/social.png
 ---
+![Tag 阅读器照片](/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg)
 
-![Photo of a Tag Reader](/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg)
+自从 [@hoveeman](https://github.com/hoveeman) 两年前发布了[这段视频](https://www.youtube.com/watch?v=AvCseOQidSw)，展示他在家中使用 RFID 卡播放音乐以来，RFID 标签就进入了我的家庭自动化视野。
 
-RFID tags have been on my radar for home automation since [@hoveeman](https://github.com/hoveeman) published [this video](https://www.youtube.com/watch?v=AvCseOQidSw) two years ago of him using RFID cards to play music in his house.
+从那时起，[我的梦想](https://twitter.com/balloob/status/1256728762680393728?s=12)就是让每个 Home Assistant 用户都能轻松使用这项功能。当 [@maddox](https://github.com/maddox) 发布 [Magic Cards](https://github.com/maddox/magic-cards) 时，它已经变得更加易用了。但这仍然是一个独立的应用程序，你必须在 Home Assistant 之外运行它，而且还需要一个单独的 RFID 阅读器。
 
-It has been [my dream](https://twitter.com/balloob/status/1256728762680393728?s=12) ever since to get this easily accessible to every Home Assistant user. It already got a lot more accessible when [@maddox](https://github.com/maddox) released [Magic Cards](https://github.com/maddox/magic-cards). But this was still a separate application that you had to run besides Home Assistant, and it required a separate RFID reader.
+我们能做得更好吗？是的，我们可以。今天我们推出 <b>Home Assistant Tags</b>。这是我们 iOS、Android、前端、核心和硬件团队之间的一次合作。借助 Home Assistant Tags，我们让可扫描的标签（NFC/RFID）成为 Home Assistant 中的一等公民。轻松读取、写入和自动化！
 
-Can we do better? Yes, we can. Today we are introducing <b>Home Assistant Tags</b>. A collaboration between our iOS, Android, frontend, core and hardware groups. With Home Assistant Tags, we're making scannable tags (NFC/RFID) a first-class citizen in Home Assistant. Easy to read, write and automate!
+## 应用程序
 
-## The Apps
+官方 Home Assistant 应用已更新并支持 NFC。这大大降低了使用 NFC 标签实现家庭自动化的门槛。现在你只需要标签！
 
-The official Home Assistant apps have been updated with NFC support. This dramatically lowers the bar for starting to automate your house with NFC tags. All you need now is tags!
+现在，你可以通过应用向标签写入一个特殊的 Home Assistant URL。当你用手机靠近其中一个标签时，它会触发 Home Assistant 应用，并将标识符发送到你的 Home Assistant 实例进行处理。标签不与写入它们的手机绑定，任何手机都可以扫描它们。
 
-From the apps you can now write a special Home Assistant URL to tags. Once you hover over one of these tags with your phone, they will trigger the Home Assistant app and send the identifier to your Home Assistant instance for processing. Tags are not bound to the phone that wrote them, any phone can scan them.
-
-Thanks to [@David-Development](https://github.com/david-development) for the NFC support in the Android app and thanks to [@zacwest](https://github.com/zacwest) for the NFC support in the iOS app.
+感谢 [@David-Development](https://github.com/david-development) 为 Android 应用添加的 NFC 支持，以及 [@zacwest](https://github.com/zacwest) 为 iOS 应用添加的 NFC 支持。
 
 <div class="videoWrapper">
   <iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/Xc120lClUgA" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 </div>
 
 {% note %}
-Only iPhone XS, XR and iPhone 11 or later support background NFC tag reading.
+只有 iPhone XS、XR 和 iPhone 11 或更新机型支持后台 NFC 标签读取。
 {% endnote %}
 
-## Standalone Tag Reader
+## 独立 Tag 阅读器
 
-Having mobile tag readers is great, but there is more! The original RFID jukebox that peaked my interest worked with a dedicated RFID reader. This RFID reader was connected to a Raspberry Pi that was running a script to read the tags and send them to Home Assistant.
+拥有移动标签阅读器很棒，但还有更多！最初引起我兴趣的 RFID 点唱机使用的是专用的 RFID 阅读器。这个 RFID 阅读器连接到一台运行脚本的 Raspberry Pi 上，用于读取标签并将其发送到 Home Assistant。
 
 <p class="img">
   <img src="/images/blog/2020-09-15-home-assistant-tags/old-system.jpg" alt="Photo of the old system">
-  Photo of the old system.
+  旧系统的照片。
 </p>
 
-These solutions work great but were bulky and required hardware skills and technical skills to set up. The hardware cost for building a single reader could be around $30 (RFID reader + Raspberry Pi 0), but that's just for 1 room. What if you want more rooms? That adds up quickly.
+这些方案效果很好，但体积庞大，而且需要硬件技能和技术知识才能搭建。制作一个阅读器的硬件成本大约为 30 美元（RFID 阅读器 + Raspberry Pi 0），但这只是一个房间的费用。如果你想要更多房间呢？成本会迅速增加。
 
-[@adonno](https://github.com/adonno), with the help of [@MagnusO](https://github.com/magnusoverli), has been working on a smaller tag reader based on [ESPHome](https://www.esphome.io). It's powered by an ESP8266 chip and a PN532 NFC module. The case is 3D printed.
+[@adonno](https://github.com/adonno) 在 [@MagnusO](https://github.com/magnusoverli) 的帮助下，一直在开发一款基于 [ESPHome](https://www.esphome.io) 的更小的标签阅读器。它由 ESP8266 芯片和 PN532 NFC 模块供电，外壳是 3D 打印的。
 
-Because it's powered by ESPHome, setting up is a breeze. Once powered on, it will create an access point that allows you to add your WiFi configuration. After that Home Assistant will pick it up and you can start scanning tags.
+由于它由 ESPHome 驱动，设置起来非常简单。通电后，它会创建一个接入点，让你添加 WiFi 配置。之后 Home Assistant 会自动发现它，你就可以开始扫描标签了。
 
-![Photo of a tag reader with orange accents](/images/blog/2020-09-15-home-assistant-tags/orange-reader.jpg)
+![带有橙色点缀的标签阅读器照片](/images/blog/2020-09-15-home-assistant-tags/orange-reader.jpg)
 
-The nice thing about standalone tag readers is that they are dedicated to a room. This means automations know in which room to act when a music card is scanned and can pick the right media player. This makes it easy to have cards that can work in every room.
+独立标签阅读器的好处在于它们专属于某个房间。这意味着当扫描音乐卡时，自动化知道在哪个房间执行操作，并可以选择正确的媒体播放器。这使得制作可以在每个房间使用的卡片变得非常容易。
 
-The tag reader is open-source and [available on GitHub](https://github.com/adonno/tagreader). You can make one yourself or buy one of the pre-built ones or DIY kits that Adonno is [selling](https://adonno-crafts.myshopify.com/).
+这个标签阅读器是开源的，[可在 GitHub 上获取](https://github.com/adonno/tagreader)。你可以自己制作一个，也可以购买 Adonno [出售](https://adonno-crafts.myshopify.com/)的成品或 DIY 套件。
 
-## Managing Tags in Home Assistant 0.115
+## 在 Home Assistant 0.115 中管理标签
 
-Home Assistant 0.115 will contain a brand new tag manager, thanks to [@bramkragten](https://github.com/bramkragten) and [@dmulcahey](https://github.com/dmulcahey). On this screen you can create new tags, see the tags that have been scanned and can easily create automations for each tag. The new UI tightly integrates with the mobile apps, allowing you to write existing IDs to new tags with the tap of a button.
+感谢 [@bramkragten](https://github.com/bramkragten) 和 [@dmulcahey](https://github.com/dmulcahey)，Home Assistant 0.115 将包含一个全新的标签管理器。在这个界面上，你可以创建新标签、查看已扫描的标签，并可以轻松地为每个标签创建自动化。新界面与移动应用紧密集成，只需点击一个按钮，就可以将现有 ID 写入新标签。
 
-![Tag user interface in Home Assistant](/images/blog/2020-09-15-home-assistant-tags/tag-ui.gif)
+![Home Assistant 中的标签用户界面](/images/blog/2020-09-15-home-assistant-tags/tag-ui.gif)
 
-## Building the RFID jukebox
+## 打造 RFID 点唱机
 
-All previous things put the pieces in place for us to be able to build our own jukebox. We can do this with just a few lines of YAML using some of the cool new features coming in Home Assistant 0.115:
+以上所有内容都为我们打造自己的点唱机做好了准备。我们可以使用 Home Assistant 0.115 中即将推出的一些酷炫新功能，只需几行 YAML 即可完成：
 
 {% raw %}
 
@@ -111,18 +110,18 @@ automation:
 
 <p class='img'>
 <img src='/images/blog/2020-09-15-home-assistant-tags/cards.jpg' alt='Photo of printed NFC cards'>
-Printed NFC cards. <a href="/integrations/tag/#printing-tags">Learn how to make them</a>
+打印的 NFC 卡片。<a href="/integrations/tag/#printing-tags">了解如何制作它们</a>
 </p>
 
-## Time to get scanning!
+## 开始扫描吧！
 
-With these new features, you will be able to do a lot of cool things. Get yourself some [NFC tags](https://www.amazon.com/dp/B07N38MMTT) or [NFC cards](https://www.amazon.com/dp/B074M9J5L3) to get going. Here is some inspiration:
+有了这些新功能，你将能够做很多很酷的事情。给自己准备一些 [NFC 标签](https://www.amazon.com/dp/B07N38MMTT)或 [NFC 卡片](https://www.amazon.com/dp/B074M9J5L3)来开始吧。以下是一些灵感：
 
-- NFC cards to play music
-- NFC stickers on books that play grandparents reading the book
-- NFC tags to activate scenes in the room
-- NFC cards to open recipes on screens in the kitchen
-- NFC tags to allow access to your home
+- 用于播放音乐的 NFC 卡片
+- 贴在书上的 NFC 贴纸，播放祖父母朗读这本书的录音
+- 用于激活房间内场景的 NFC 标签
+- 用于在厨房屏幕上打开食谱的 NFC 卡片
+- 用于允许进入你家的 NFC 标签
 
 <div class="videoWrapper">
   <iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/sF83ZK9kFL4" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>

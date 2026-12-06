@@ -1,42 +1,42 @@
 ---
-description: Monitor and control Vistapool-compatible pool controllers via the Vistapool cloud API.
+description: 通过 Vistapool 云 API 监控和控制兼容 Vistapool 的泳池控制器。
 ha_release: 2026.6
 ha_domain: vistapool
 ---
 
-The **Vistapool** integration connects Home Assistant to **Vistapool-compatible pool controllers**, including AquaRite, Vistapool, Sugar Valley, Poolwatch, Kripsol, and Dagen devices.
+**Vistapool** 集成将 Home Assistant 连接到**兼容 Vistapool 的泳池控制器**，包括 AquaRite、Vistapool、Sugar Valley、Poolwatch、Kripsol 和 Dagen 设备。
 
-It communicates with the official Vistapool cloud API using real-time push updates (no polling), giving you instant visibility and control over your pool equipment.
+它通过实时推送更新（无需轮询）与官方 Vistapool 云 API 通信，让您可以即时查看和控制泳池设备。
 
-### Use case
+### 使用场景
 
-Vistapool turns your pool controller into a live source of data and a remote that you can tie into the rest of your home. Once set up, you can keep an eye on water chemistry, get notified when something needs attention, and automate routine tasks. Typical things you can do with it:
+Vistapool 将您的泳池控制器变成一个实时数据源和一个可以与家中其他部分联动的遥控器。设置完成后，您可以随时关注水质情况，在需要处理问题时收到通知，并自动化日常任务。典型用途包括：
 
-- Watch water temperature, pH, ORP (redox), and chlorine production from a dashboard.
-- Get a notification when pH or chlorine drift outside the healthy range.
-- Cycle the pool light through its built-in color shows from any automation.
-- Combine pool state with the rest of your home, such as turning off the filtration pump while a high-load appliance is running.
+- 在仪表盘上查看水温、pH、ORP（氧化还原电位）和氯产量。
+- 当 pH 或氯偏离健康范围时收到通知。
+- 通过任意自动化让泳池灯循环切换其内置的颜色秀。
+- 将泳池状态与家中其他设备结合，例如在高负载电器运行时关闭过滤泵。
 
-When your pool controller's Wi-Fi module joins your network, Home Assistant detects it automatically and offers to set up the integration for you. You only need to enter your Vistapool cloud account credentials to finish.
+当您的泳池控制器的 Wi-Fi 模块加入网络时，Home Assistant 会自动检测到它并提示您设置该集成。您只需输入 Vistapool 云账户凭据即可完成。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Vistapool Username:
-  description: "The email address of your Vistapool cloud account. All pools linked to this account are added automatically."
+  description: "您的 Vistapool 云账户的电子邮箱地址。与该账户关联的所有泳池都会自动添加。"
 Password:
-  description: "The password of your Vistapool cloud account."
+  description: "您的 Vistapool 云账户的密码。"
 {% endconfiguration_basic %}
 
-## Prerequisites
+## 前提条件
 
-- A supported Vistapool-compatible pool controller
-- A Wi-Fi module connected to the internet
-- The controller must already be linked to your Vistapool cloud account
+- 一台受支持的兼容 Vistapool 的泳池控制器
+- 一个已连接互联网的 Wi-Fi 模块
+- 控制器必须已关联到您的 Vistapool 云账户
 
-## Supported devices
+## 支持的设备
 
-Any pool controller compatible with the Vistapool cloud platform, including:
+任何兼容 Vistapool 云平台的泳池控制器，包括：
 
 - AquaRite
 - Vistapool
@@ -45,43 +45,43 @@ Any pool controller compatible with the Vistapool cloud platform, including:
 - Kripsol
 - Dagen
 
-## Supported functionality
+## 支持的功能
 
-The **Vistapool** integration provides the following entities.
+**Vistapool** 集成提供以下实体。
 
-### Switches
+### 开关
 
-The integration provides the following switch {% term entities %}, grouped by what they control.
+该集成提供以下开关实体（{% term entities %}），按其控制的对象分组。
 
-#### Pool equipment
+#### 泳池设备
 
-- **Filtration**: toggle the filtration pump on or off.
-- **Relay 1**, **Relay 2**, **Relay 3**, **Relay 4**: toggle the four generic relay outputs on the controller. The switch reads as on when the controller is currently driving the relay, even if the toggle was last set the other way. This is useful for automations that need to reflect the actual relay state, not just the last command sent.
+- **Filtration**（过滤）：打开或关闭过滤泵。
+- **Relay 1**、**Relay 2**、**Relay 3**、**Relay 4**：切换控制器上的四个通用继电器输出。当控制器当前正在驱动该继电器时，即使开关上次被设置为相反状态，该开关也会显示为开启。这对于需要反映实际继电器状态（而不仅仅是最后发送的命令）的自动化非常有用。
 
-#### Electrolysis / hydrolysis cell
+#### 电解/水解电池
 
-These are available if your controller has a hydrolysis or electrolysis module installed.
+如果您的控制器安装了水解或电解模块，则可以使用这些功能。
 
-- **Electrolysis cover**: enable cover-mode production reduction (lowers cell output while the pool cover is closed).
-- **Electrolysis boost**: enable boost dosing for shock chlorination.
+- **Electrolysis cover**（电解盖板）：启用盖板模式下的产量降低（在泳池盖板关闭时降低电池输出）。
+- **Electrolysis boost**（电解增强）：启用冲击氯化的增强投加。
 
-#### Mode toggles
+#### 模式切换
 
-- **Heating climate**: switch heating into climate mode. Available only if your controller supports Heat mode.
-- **Smart mode freeze**: enable freeze protection in Smart filtration mode. Available only if your controller supports Smart mode.
+- **Heating climate**（加热气候模式）：将加热切换到气候模式。仅当您的控制器支持 Heat 模式时可用。
+- **Smart mode freeze**（智能模式防冻）：在 Smart 过滤模式下启用防冻保护。仅当您的控制器支持 Smart 模式时可用。
 
-### Buttons
+### 按钮
 
-The integration provides the following buttons.
+该集成提供以下按钮。
 
-- **Sync time**: set the controller's clock to Home Assistant's current local time. The controller runs its filtration intervals and light schedule on its own clock, which drifts over time, so your schedules can start and stop a few minutes off. Select this button to put the clock back in step. It appears under the **Configuration** section of the device page.
-- **LED next color**: advance the LED fixture to its next color. The integration briefly toggles the pool light off and back on (or just turns it on if it was off). The physical fixture interprets the power cycle as the color-advance signal, just as the **Next** button under **LED Color** does in the Vistapool app's **Illumination** screen. Available only if your controller reports an LED fixture.
+- **Sync time**（同步时间）：将控制器的时钟设置为 Home Assistant 当前的本地时间。控制器使用自己的时钟运行过滤间隔和灯光计划，而该时钟会随时间漂移，因此您的计划可能会偏差几分钟。选择此按钮可使时钟重新同步。它显示在设备页面的 **Configuration**（配置）部分下。
+- **LED next color**（LED 下一颜色）：将 LED 灯具切换到下一个颜色。该集成会短暂关闭泳池灯然后重新打开（如果灯原本是关闭的，则仅打开它）。物理灯具会将这次断电重启解释为颜色切换信号，就像 Vistapool 应用 **Illumination**（照明）屏幕中 **LED Color** 下的 **Next** 按钮一样。仅当您的控制器报告有 LED 灯具时可用。
 
-#### Examples
+#### 示例
 
-The following automations show how you can wire pool state into the rest of your home. Replace the entity IDs with the ones your controller exposes.
+以下自动化展示了如何将泳池状态接入家中其他部分。请将实体 ID 替换为您的控制器所提供的实体 ID。
 
-Notify when chlorine production drops, which usually means the salt level or cell needs attention:
+当氯产量下降时通知，这通常意味着盐位或电池需要处理：
 
 {% example %}
 automation: |
@@ -99,7 +99,7 @@ automation: |
         message: "The salt cell is producing less than 5 gr/h. Check salt level or clean the cell."
 {% endexample %}
 
-Notify when pH drifts outside the healthy range:
+当 pH 偏离健康范围时通知：
 
 {% example %}
 automation: |
@@ -118,7 +118,7 @@ automation: |
         message: "pH is {{ states('sensor.my_pool_ph') }}. Healthy range is 7.0 to 7.6."
 {% endexample %}
 
-Cycle the pool light to the next color at sunset every evening:
+每天日落时将泳池灯切换到下一个颜色：
 
 {% example %}
 automation: |
@@ -131,46 +131,46 @@ automation: |
         entity_id: button.my_pool_led_next_color
 {% endexample %}
 
-### Sensors
+### 传感器
 
-The integration provides the following sensors:
+该集成提供以下传感器：
 
-- **Water temperature**: current pool water temperature
-- **pH**: current pH level (if pH module installed)
-- **ORP / Rx**: redox potential in mV (if Rx module installed)
-- **Chlorine (Cl)**: chlorine level (if Cl module installed)
-- **CD**: conductivity level (if CD module installed)
-- **UV**: UV module reading (if UV module installed)
-- **Electrolysis / Hydrolysis**: current production level in gr/h
-- **Filtration intel time**: daily runtime in Intel mode
-- **Wi-Fi signal strength**: controller RSSI (diagnostic, [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
+- **Water temperature**（水温）：当前泳池水温
+- **pH**：当前 pH 水平（如果安装了 pH 模块）
+- **ORP / Rx**：以 mV 为单位的氧化还原电位（如果安装了 Rx 模块）
+- **Chlorine (Cl)**：氯水平（如果安装了 Cl 模块）
+- **CD**：电导率水平（如果安装了 CD 模块）
+- **UV**：UV 模块读数（如果安装了 UV 模块）
+- **Electrolysis / Hydrolysis**：以 gr/h 为单位的当前产量水平
+- **Filtration intel time**：Intel 模式下的每日运行时间
+- **Wi-Fi signal strength**：控制器 RSSI（诊断类，[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
 
-### Binary sensors
+### 二进制传感器
 
-The integration provides the following binary sensors, grouped by what they report.
+该集成提供以下二进制传感器，按其报告的内容分组。
 
-#### State of pool equipment
+#### 泳池设备状态
 
-- **Filtration**: whether the filtration pump is running
-- **Backwash**: whether a backwash cycle is in progress
-- **Heating**: whether the heating relay is on
-- **pH acid pump**: whether the acid dosing pump is currently active (if pH module installed)
-- **pH base pump**: whether the base dosing pump is currently active (if pH module installed)
-- **Chlorine pump**: whether the chlorine dosing pump is currently active (if chlorine module installed)
-- **Redox pump**: whether the redox dosing pump is currently active (if redox module installed)
-- **Hidro cover reduction**: whether the cell is running at reduced output because the cover is closed (if hydrolysis/electrolysis module installed)
+- **Filtration**：过滤泵是否正在运行
+- **Backwash**：反冲洗循环是否正在进行
+- **Heating**：加热继电器是否开启
+- **pH acid pump**：酸投加泵当前是否处于活动状态（如果安装了 pH 模块）
+- **pH base pump**：碱投加泵当前是否处于活动状态（如果安装了 pH 模块）
+- **Chlorine pump**：氯投加泵当前是否处于活动状态（如果安装了氯模块）
+- **Redox pump**：氧化还原投加泵当前是否处于活动状态（如果安装了氧化还原模块）
+- **Hidro cover reduction**：由于盖板关闭，电池是否正在以降低的输出运行（如果安装了水解/电解模块）
 
-#### Alarms and faults
+#### 报警和故障
 
-- **pH pump alarm**: pH pump dosing alarm (if pH module installed)
-- **Hidro flow**: flow alarm on the cell (if hydrolysis/electrolysis module installed)
-- **Hidro FL2**: secondary flow alarm reported by the chlorine module (if hydrolysis/electrolysis and chlorine modules are installed)
-- **Electrolysis low** / **Hydrolysis low**: production has dropped below the configured threshold. The name reflects which cell technology your controller reports (if hydrolysis/electrolysis module installed)
-- **Dosing tank**: at least one installed dosing tank reports a low level (if any chemical dosing module is installed)
+- **pH pump alarm**：pH 泵投加报警（如果安装了 pH 模块）
+- **Hidro flow**：电池上的流量报警（如果安装了水解/电解模块）
+- **Hidro FL2**：氯模块报告的次级流量报警（如果同时安装了水解/电解模块和氯模块）
+- **Electrolysis low** / **Hydrolysis low**：产量已降至配置的阈值以下。名称反映您的控制器报告的是哪种电池技术（如果安装了水解/电解模块）
+- **Dosing tank**：至少一个已安装的投药箱报告液位过低（如果安装了任何化学投加模块）
 
-#### Diagnostic entities
+#### 诊断实体
 
-These {% term entities %} are disabled by default and let you template against which modules are installed on the controller.
+这些实体（{% term entities %}）默认禁用，可让您通过模板判断控制器上安装了哪些模块。
 
 - **Conductivity module**
 - **Chlorine module**
@@ -179,96 +179,96 @@ These {% term entities %} are disabled by default and let you template against w
 - **Hidro module**
 - **IO module**
 
-To use any of the diagnostic entities, enable them in {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
+要使用任何诊断实体，请在 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 中启用它们。
 
-## Light
+## 灯光
 
-The integration exposes the pool light wired through the controller as a standard Home Assistant {% term entity %}, so you can switch it from any dashboard, voice assistant, or automation. The controller treats the light as a simple on/off output. Brightness and color are not reported by the API and aren't exposed.
+该集成将通过控制器接线的泳池灯作为标准 Home Assistant 实体（{% term entity %}）公开，因此您可以从任何仪表盘、语音助手或自动化中控制它。控制器将灯视为简单的开/关输出。API 不报告亮度和颜色，因此也不会公开。
 
-- **Pool light**: turn the pool light on or off.
+- **Pool light**：打开或关闭泳池灯。
 
-If your controller supports light scheduling, you can also let it run the light on a schedule. See **Light mode** under [Selects](#selects).
+如果您的控制器支持灯光计划，您还可以让它按计划运行灯光。请参阅[选择项](#selects)下的 **Light mode**。
 
-### Numbers
+### 数字
 
-The integration provides the following adjustable values, grouped by what they configure. Each is exposed as a configuration {% term entity %}, so they appear under the **Configuration** section of the device page rather than in the main controls.
+该集成提供以下可调数值，按其配置的内容分组。每个数值都作为配置实体（{% term entity %}）公开，因此它们显示在设备页面的 **Configuration**（配置）部分下，而不是主控制区中。
 
-#### Chemical setpoints
+#### 化学设定点
 
-- **Redox setpoint**: target redox potential in mV (500–800). Available if a redox module is installed.
-- **pH minimum**: lower bound of the pH target window (6.00–8.00). Available if a pH module is installed.
-- **pH maximum**: upper bound of the pH target window (6.00–8.00). Available if a pH module is installed.
-- **Electrolysis setpoint**: target cell production in g/h. The maximum value is read from the cell's hardware-reported maximum, so the slider adapts automatically to different cell sizes. Available if a hydrolysis or electrolysis module is installed.
+- **Redox setpoint**：以 mV 为单位的目标氧化还原电位（500–800）。如果安装了氧化还原模块则可用。
+- **pH minimum**：pH 目标窗口的下限（6.00–8.00）。如果安装了 pH 模块则可用。
+- **pH maximum**：pH 目标窗口的上限（6.00–8.00）。如果安装了 pH 模块则可用。
+- **Electrolysis setpoint**：以 g/h 为单位的目标电池产量。最大值从电池硬件报告的最大值读取，因此滑块会自动适应不同尺寸的电池。如果安装了水解或电解模块则可用。
 
-#### Temperature targets
+#### 温度目标
 
-- **Intel temperature**: target temperature used by INTEL filtration mode (5–40 °C).
-- **Heating minimum temperature**, **Heating maximum temperature**: lower and upper bounds of the HEAT mode temperature range (5–40 °C each). Available only if your controller supports HEAT mode.
-- **Smart minimum temperature**, **Smart maximum temperature**: lower and upper bounds of the SMART mode temperature range (5–40 °C each). Available only if your controller supports SMART mode.
+- **Intel temperature**：INTEL 过滤模式使用的目标温度（5–40 °C）。
+- **Heating minimum temperature**、**Heating maximum temperature**：HEAT 模式温度范围的下限和上限（各为 5–40 °C）。仅当您的控制器支持 HEAT 模式时可用。
+- **Smart minimum temperature**、**Smart maximum temperature**：SMART 模式温度范围的下限和上限（各为 5–40 °C）。仅当您的控制器支持 SMART 模式时可用。
 
-### Selects
+### 选择项
 
-The integration provides the following select {% term entities %}, grouped by what they control. Each is exposed as a configuration {% term entity %}, so they appear under the **Configuration** section of the device page rather than in the main controls.
+该集成提供以下选择实体（{% term entities %}），按其控制的对象分组。每个都作为配置实体（{% term entity %}）公开，因此它们显示在设备页面的 **Configuration**（配置）部分下，而不是主控制区中。
 
-#### Filtration mode and speed
+#### 过滤模式和速度
 
-- **Pump mode**: how the filtration pump decides when to run. Options are `manual`, `auto`, `heat` (run while heating is active), `smart` (Smart filtration mode), and `intel` (Intel filtration mode).
-- **Pump speed**: speed used when the pump is running in manual mode. Options are `slow`, `medium`, and `high`.
+- **Pump mode**：过滤泵如何决定何时运行。选项包括 `manual`、`auto`、`heat`（加热激活时运行）、`smart`（Smart 过滤模式）和 `intel`（Intel 过滤模式）。
+- **Pump speed**：泵在手动模式下运行时使用的速度。选项包括 `slow`、`medium` 和 `high`。
 
-#### Timer speeds
+#### 定时器速度
 
-The controller has three independent timer slots. Each slot lets you choose the speed the pump should use when that slot is active.
+控制器有三个独立的定时器槽位。每个槽位允许您选择该槽位激活时泵应使用的速度。
 
-- **Filtration timer speed 1**: speed used for the first timer slot. Options are `slow`, `medium`, and `high`.
-- **Filtration timer speed 2**: same, for the second slot.
-- **Filtration timer speed 3**: same, for the third slot.
+- **Filtration timer speed 1**：第一个定时器槽位使用的速度。选项包括 `slow`、`medium` 和 `high`。
+- **Filtration timer speed 2**：同上，用于第二个槽位。
+- **Filtration timer speed 3**：同上，用于第三个槽位。
 
-#### Light schedule
+#### 灯光计划
 
-If your controller supports light scheduling, you can let it run the pool light on its own schedule instead of switching the light manually.
+如果您的控制器支持灯光计划，您可以让它按自己的计划运行泳池灯，而无需手动切换灯光。
 
-- **Light mode**: how the pool light is driven. Choose `off` or `on` to control it directly, or `auto` to hand control back to the controller's schedule.
-- **Light schedule frequency**: how often the schedule repeats. Options are `daily` and `weekly`.
+- **Light mode**：泳池灯的驱动方式。选择 `off` 或 `on` 可直接控制，或选择 `auto` 将控制权交还给控制器的计划。
+- **Light schedule frequency**：计划重复的频率。选项包括 `daily` 和 `weekly`。
 
-### Times
+### 时间
 
-Each of the three timer slots described above runs between a start time and an end time. These time {% term entities %} let you adjust that filtration schedule directly from Home Assistant, so you can shift the slots around without opening the Vistapool app. Each is exposed as a configuration {% term entity %}, so they appear under the **Configuration** section of the device page rather than in the main controls.
+上述三个定时器槽位中的每一个都在开始时间和结束时间之间运行。这些时间实体（{% term entities %}）让您可以直接从 Home Assistant 调整过滤计划，因此无需打开 Vistapool 应用即可调整槽位。每个都作为配置实体（{% term entity %}）公开，因此它们显示在设备页面的 **Configuration**（配置）部分下，而不是主控制区中。
 
-- **Filtration interval 1 start**, **Filtration interval 1 end**: start and end time of the first timer slot.
-- **Filtration interval 2 start**, **Filtration interval 2 end**: same, for the second slot.
-- **Filtration interval 3 start**, **Filtration interval 3 end**: same, for the third slot.
+- **Filtration interval 1 start**、**Filtration interval 1 end**：第一个定时器槽位的开始和结束时间。
+- **Filtration interval 2 start**、**Filtration interval 2 end**：同上，用于第二个槽位。
+- **Filtration interval 3 start**、**Filtration interval 3 end**：同上，用于第三个槽位。
 
-If your controller supports light scheduling, two more time entities set the window the pool light runs in when **Light mode** is set to `auto`.
+如果您的控制器支持灯光计划，还有两个时间实体用于设置当 **Light mode** 设置为 `auto` 时泳池灯的运行窗口。
 
-- **Light schedule start**, **Light schedule end**: start and end time of the light schedule. The window can cross midnight, for example from 22:00 to 01:00.
+- **Light schedule start**、**Light schedule end**：灯光计划的开始和结束时间。该窗口可以跨午夜，例如从 22:00 到 01:00。
 
-## Data updates
+## 数据更新
 
-Vistapool uses real-time **cloud push**. Home Assistant subscribes to the Vistapool cloud once and the controller streams every change as it happens, so dashboards and automations react within a second or two of the physical event, with no fixed polling interval.
+Vistapool 使用实时**云推送**。Home Assistant 只需订阅一次 Vistapool 云，控制器就会在每次变化发生时进行流式传输，因此仪表盘和自动化会在物理事件发生后一两秒内做出反应，无需固定的轮询间隔。
 
-When the connection drops, the integration reconnects automatically with exponential backoff. Entities go to **Unavailable** while the connection is down and recover as soon as the stream is back.
+当连接断开时，集成会以指数退避方式自动重新连接。连接断开期间实体会显示为**不可用**，并在流恢复后立即恢复。
 
-## Known limitations
+## 已知限制
 
-- The integration requires an active internet connection as it communicates via the Vistapool cloud API
-- Sensor availability depends on which modules are physically installed on your controller
+- 该集成需要有效的互联网连接，因为它通过 Vistapool 云 API 通信
+- 传感器的可用性取决于控制器上实际安装了哪些模块
 
-## Troubleshooting
+## 故障排除
 
-### Entities show "Unavailable"
+### 实体显示“不可用”
 
-Check your internet connection and verify the controller is online in the Vistapool app. The integration will automatically reconnect when the connection is restored.
+请检查您的互联网连接，并在 Vistapool 应用中确认控制器在线。连接恢复后，集成将自动重新连接。
 
-### Reauth notification appears
+### 出现重新认证通知
 
-Your stored password is no longer accepted by Vistapool. Select the notification to re-enter your password and restore the connection. Your username stays the same.
+Vistapool 不再接受您存储的密码。选择该通知以重新输入密码并恢复连接。您的用户名保持不变。
 
-### Entities not updating
+### 实体未更新
 
-The integration uses real-time cloud push. If updates stop, try reloading the integration from {% my integrations title="**Settings** > **Devices & services**" %}.
+该集成使用实时云推送。如果更新停止，请尝试从 {% my integrations title="**Settings** > **Devices & services**" %} 重新加载集成。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

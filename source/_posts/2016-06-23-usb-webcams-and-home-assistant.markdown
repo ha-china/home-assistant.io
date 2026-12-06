@@ -1,6 +1,6 @@
 ---
-title: "Using USB webcams with Home Assistant"
-description: "A how-to how to repurpose your old USB webcams and integrate them into Home Assistant."
+title: "在 Home Assistant 中使用 USB 摄像头"
+description: "一篇关于如何重新利用旧 USB 摄像头并将其集成到 Home Assistant 中的教程。"
 date: 2016-06-23 06:00:00 +0000
 date_formatted: "June 23, 2016"
 author: Fabian Affolter
@@ -10,13 +10,13 @@ og_image: /images/blog/2016-06-cranberry/social.png
 ---
 
 <img src='/images/blog/2016-06-cranberry/motion.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
-In the past month I was thinking about ways to integrate USB webcams into Home Assistant again. The main reason was that this would give those devices a second life and enable one to benefit from low-cost video surveillance. There are a couple of options available like [pygame](http://www.pygame.org/hifi.html) or [SimpleCV](http://www.simplecv.org/) but I never finished something. With the [Local File camera platform](/integrations/local_file) by [Landrash](https://github.com/Landrash) and [motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome) you could integrate a local USB webcam with a few very easy steps.
+在过去的一个月里，我一直在思考将 USB 摄像头集成到 Home Assistant 中的方法。主要原因是这能让这些设备获得第二次生命，并使人们能够以低成本享受视频监控。有一些可选方案，比如 [pygame](http://www.pygame.org/hifi.html) 或 [SimpleCV](http://www.simplecv.org/)，但我从未完成过。借助 [Landrash](https://github.com/Landrash) 开发的[本地文件摄像头平台（Local File camera platform）](/integrations/local_file)和 [motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome)，你只需几个非常简单的步骤就能集成一个本地 USB 摄像头。
 
-In this blog post I am using a Fedora 24 (will most likely work on other distributions too) installation with Home Assistant 0.22.1 on a Foxconn nT-330i with an old [Logitech QuickCam Orbit AF](http://support.logitech.com/en_us/product/quickcam-sphere-af) and a [Logitech HD Webcam C270](http://support.logitech.com/en_us/product/hd-webcam-c270). As a start only the Quickcam is used. No multi-camera setup for now.
+在这篇博文中，我使用的是安装在 Foxconn nT-330i 上的 Fedora 24（很可能在其他发行版上也能运行）和 Home Assistant 0.22.1，摄像头是一个旧的 [Logitech QuickCam Orbit AF](http://support.logitech.com/en_us/product/quickcam-sphere-af) 和一个 [Logitech HD Webcam C270](http://support.logitech.com/en_us/product/hd-webcam-c270)。作为开始，只使用 QuickCam。暂时不设置多摄像头。
 
 <!--more-->
 
-Check first if the your operating system lists your cameras.
+首先检查你的操作系统是否列出了你的摄像头。
 
 ```bash
 $ lsusb
@@ -25,7 +25,7 @@ Bus 002 Device 016: ID 046d:08cc Logitech, Inc. Mic (PTZ)
 [...]
 ```
 
-The camera we are going to use is available at `/dev/video1`. The C270 is the one on `/dev/video0`.
+我们要使用的摄像头位于 `/dev/video1`。C270 则在 `/dev/video0` 上。
 
 ```bash
 $ ls -al /dev/video*
@@ -33,13 +33,13 @@ crw-rw----+ 1 root video 81, 0 Jun 23 08:05 /dev/video0
 crw-rw----+ 1 root video 81, 1 Jun 23 08:36 /dev/video1
 ```
 
-We need an additional software part to handle the cameras. [motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome) is capable of monitoring the video signal from USB and network cameras, do motion detection, and other nifty stuff like saving images, add text, or basic image manipulations. Make sure that you have the [RPM Fusion repository](http://rpmfusion.org/) enabled.
+我们需要一个额外的软件来处理摄像头。[motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome) 能够监控来自 USB 摄像头和网络摄像头的视频信号，进行移动侦测，以及其他一些实用功能，比如保存图片、添加文字或基本的图像处理。请确保你已启用 [RPM Fusion 软件仓库](http://rpmfusion.org/)。
 
 ```bash
 sudo dnf -y install motion
 ```
 
-For our setup we need to modify the file `/etc/motion/motion.conf`. For now the most important parameters are `videodevice`, `snapshot_interval`, and `target_dir`. The other settings can be left to their defaults. We are going to use the device `/dev/video1`, use a 30 seconds interval, and set the path to `/tmp`.
+对于我们的设置，需要修改文件 `/etc/motion/motion.conf`。目前最重要的参数是 `videodevice`、`snapshot_interval` 和 `target_dir`。其他设置可以保持默认值。我们将使用设备 `/dev/video1`，设置 30 秒的间隔，并将路径设置为 `/tmp`。
 
 ```bash
 [...]
@@ -81,7 +81,7 @@ target_dir /tmp
 [...]
 ```
 
-It's suggested that you adjust at least `width` and `height` to get a bigger image from your camera. If you are done, fire up `motion`.
+建议你至少调整 `width` 和 `height`，以便从摄像头获得更大的图像。完成后，启动 `motion`。
 
 ```bash
 $ sudo motion
@@ -91,7 +91,7 @@ $ sudo motion
 [0] [NTC] [ALL] motion_startup: Logging to file (/var/log/motion.log)
 ```
 
-Your `target_dir` will start filling up with images from your camera. `motion` will create a symlink called `lastsnap.jpg` which always point to the latest snapshot. We will setup the [Local File camera platform](/integrations/local_file) to use this file.
+你的 `target_dir` 将开始充满来自摄像头的图像。`motion` 会创建一个名为 `lastsnap.jpg` 的符号链接，它始终指向最新的快照。我们将设置[本地文件摄像头平台（Local File camera platform）](/integrations/local_file)来使用这个文件。
 
 ```yaml
 camera:
@@ -102,12 +102,12 @@ camera:
 
 <p class='img'>
   <img src='/images/blog/2016-06-cranberry/cam.png' />
-  The "Cranberry cam" in action
+  运行中的"Cranberry cam"
 </p>
 
-The machine with the attached USB camera will become a webcam server as well because `motion`'s built-in HTTP server is enabled by default. This means that you could connect your USB webcams to a different machine in your network, run `motion` there, adjust your firewall rules, and use Home Assistant to display the videos. Just check `http://[IP of your webcam host]:8081/` to see the stream. This required more powerful hardware than using snapshots, of course.
+连接了 USB 摄像头的机器也将成为一个网络摄像头服务器，因为 `motion` 内置的 HTTP 服务器默认是启用的。这意味着你可以将 USB 摄像头连接到网络中的另一台机器，在那里运行 `motion`，调整防火墙规则，然后使用 Home Assistant 来显示视频。只需访问 `http://[IP of your webcam host]:8081/` 即可查看视频流。当然，这比使用快照需要更强大的硬件。
 
-In a scenario like this needs a [Generic MJPEG IP Camera](/integrations/mjpeg) in your `configuration.yaml` file.
+在这样的场景中，需要在你的 `configuration.yaml` 文件中配置一个[通用 MJPEG IP 摄像头（Generic MJPEG IP Camera）](/integrations/mjpeg)。
 
 ```yaml
 camera:
@@ -116,4 +116,4 @@ camera:
     name: Cranberry Live cam
 ```
 
-[motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome) is a powerful tool and this blog post only showed two very simple use cases. Take a look at the [documentation](http://www.lavrsen.dk/foswiki/bin/view/Motion/MotionGuide) of `motion` to unleash its potential.
+[motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome) 是一个强大的工具，而这篇博文只展示了两个非常简单的用例。请查看 `motion` 的[文档](http://www.lavrsen.dk/foswiki/bin/view/Motion/MotionGuide)以发掘它的潜力。

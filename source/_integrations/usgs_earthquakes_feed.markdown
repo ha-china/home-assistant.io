@@ -1,29 +1,29 @@
 ---
-description: Instructions on how to integrate the U.S. Geological Survey Earthquake Hazards Program Feed feed into Home Assistant.
+description: 将美国地质调查局地震灾害计划（U.S. Geological Survey Earthquake Hazards Program）数据源集成到 Home Assistant 的说明。
 ha_release: 0.84
 ha_domain: usgs_earthquakes_feed
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **U.S. Geological Survey Earthquake Hazards (USGS)** {% term integration %} lets you integrate a GeoJSON feed provided by the [U.S. Geological Survey](https://earthquake.usgs.gov/) with information about seismic events like earthquakes. It retrieves incidents from a feed and shows information of those incidents filtered by distance to Home Assistant's location.
+**美国地质调查局地震灾害计划（U.S. Geological Survey Earthquake Hazards，USGS）**{% term integration %}可让您集成由[美国地质调查局](https://earthquake.usgs.gov/)提供的 GeoJSON 数据源，其中包含地震等地震事件的信息。它会从数据源中获取事件，并根据与 Home Assistant 所在位置的距离进行筛选，显示这些事件的信息。
 
 <p class='img'>
   <img src='/images/screenshots/usgs-earthquake-hazards-program-feed-entities.png' />
 </p>
 
-Entities are generated, updated and removed automatically with each update from the feed. Each {% term entity %} defines latitude and longitude and will be shown on the map automatically. The distance in kilometers is available as the state of each {% term entity %}.
+实体（entity）会在每次从数据源更新时自动生成、更新和删除。每个{% term entity %}都定义了纬度和经度，并会自动显示在地图上。以公里为单位的距离可作为每个{% term entity %}的状态（state）获取。
 
 <p class='img'>
   <img src='/images/screenshots/usgs-earthquake-hazards-program-feed-map.png' />
 </p>
 
-The data is updated every 5 minutes.
+数据每 5 分钟更新一次。
 
-## Configuration
+## 配置
 
-To integrate the U.S. Geological Survey Earthquake Hazards Program feed, add the following lines to your {% term "`configuration.yaml`" %} file.
+要集成美国地质调查局地震灾害计划数据源，请将以下几行添加到您的{% term "`configuration.yaml`" %}文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -35,76 +35,76 @@ geo_location:
 
 {% configuration %}
 feed_type:
-  description: The U.S. Geological Survey Earthquake Hazards Program provides 20 feeds covering different timeframes and magnitudes. You must select one of the feed types listed below.
+  description: 美国地质调查局地震灾害计划提供 20 个涵盖不同时间范围和震级的数据源。您必须从下面列出的数据源类型中选择一个。
   type: string
   required: true
 minimum_magnitude:
-  description: The minimum magnitude of an earthquake to be included.
+  description: 要包含的地震的最小震级。
   required: false
   type: float
   default: 0.0
 radius:
-  description: The distance in kilometers around Home Assistant's coordinates in which seismic events are included.
+  description: 以 Home Assistant 坐标为中心、以公里为单位的半径范围，该范围内的地震事件将被包含。
   required: false
   type: float
   default: 50.0
 latitude:
-  description: Latitude of the coordinates around which events are considered.
+  description: 作为事件考虑范围中心的坐标的纬度。
   required: false
   type: string
-  default: Latitude defined in your `configuration.yaml`
+  default: 在您的 `configuration.yaml` 中定义的纬度
 longitude:
-  description: Longitude of the coordinates around which events are considered.
+  description: 作为事件考虑范围中心的坐标的经度。
   required: false
   type: string
-  default: Longitude defined in your `configuration.yaml`
+  default: 在您的 `configuration.yaml` 中定义的经度
 {% endconfiguration %}
 
-### Supported feed types
+### 支持的数据源类型
 
-| Description                            | Feed Type                            |
+| 描述                                   | 数据源类型                           |
 | -------------------------------------- | ------------------------------------ |
-| Past Hour - Significant Earthquakes    | `past_hour_significant_earthquakes`  |
-| Past Hour - M4.5+ Earthquakes          | `past_hour_m45_earthquakes`          |
-| Past Hour - M2.5+ Earthquakes          | `past_hour_m25_earthquakes`          |
-| Past Hour - M1.0+ Earthquakes          | `past_hour_m10_earthquakes`          |
-| Past Hour - All Earthquakes            | `past_hour_all_earthquakes`          |
-| Past Day - Significant Earthquakes     | `past_day_significant_earthquakes`   |
-| Past Day - M4.5+ Earthquakes           | `past_day_m45_earthquakes`           |
-| Past Day - M2.5+ Earthquakes           | `past_day_m25_earthquakes`           |
-| Past Day - M1.0+ Earthquakes           | `past_day_m10_earthquakes`           |
-| Past Day - All Earthquakes             | `past_day_all_earthquakes`           |
-| Past 7 Days - Significant Earthquakes  | `past_week_significant_earthquakes`  |
-| Past 7 Days - M4.5+ Earthquakes        | `past_week_m45_earthquakes`          |
-| Past 7 Days - M2.5+ Earthquakes        | `past_week_m25_earthquakes`          |
-| Past 7 Days - M1.0+ Earthquakes        | `past_week_m10_earthquakes`          |
-| Past 7 Days - All Earthquakes          | `past_week_all_earthquakes`          |
-| Past 30 Days - Significant Earthquakes | `past_month_significant_earthquakes` |
-| Past 30 Days - M4.5+ Earthquakes       | `past_month_m45_earthquakes`         |
-| Past 30 Days - M2.5+ Earthquakes       | `past_month_m25_earthquakes`         |
-| Past 30 Days - M1.0+ Earthquakes       | `past_month_m10_earthquakes`         |
-| Past 30 Days - All Earthquakes         | `past_month_all_earthquakes`         |
+| 过去一小时 - 显著地震                  | `past_hour_significant_earthquakes`  |
+| 过去一小时 - M4.5+ 地震                | `past_hour_m45_earthquakes`          |
+| 过去一小时 - M2.5+ 地震                | `past_hour_m25_earthquakes`          |
+| 过去一小时 - M1.0+ 地震                | `past_hour_m10_earthquakes`          |
+| 过去一小时 - 所有地震                  | `past_hour_all_earthquakes`          |
+| 过去一天 - 显著地震                    | `past_day_significant_earthquakes`   |
+| 过去一天 - M4.5+ 地震                  | `past_day_m45_earthquakes`           |
+| 过去一天 - M2.5+ 地震                  | `past_day_m25_earthquakes`           |
+| 过去一天 - M1.0+ 地震                  | `past_day_m10_earthquakes`           |
+| 过去一天 - 所有地震                    | `past_day_all_earthquakes`           |
+| 过去 7 天 - 显著地震                   | `past_week_significant_earthquakes`  |
+| 过去 7 天 - M4.5+ 地震                 | `past_week_m45_earthquakes`          |
+| 过去 7 天 - M2.5+ 地震                 | `past_week_m25_earthquakes`          |
+| 过去 7 天 - M1.0+ 地震                 | `past_week_m10_earthquakes`          |
+| 过去 7 天 - 所有地震                   | `past_week_all_earthquakes`          |
+| 过去 30 天 - 显著地震                  | `past_month_significant_earthquakes` |
+| 过去 30 天 - M4.5+ 地震                | `past_month_m45_earthquakes`         |
+| 过去 30 天 - M2.5+ 地震                | `past_month_m25_earthquakes`         |
+| 过去 30 天 - M1.0+ 地震                | `past_month_m10_earthquakes`         |
+| 过去 30 天 - 所有地震                  | `past_month_all_earthquakes`         |
 
 
-## State attributes
+## 状态属性
 
-The following state attributes are available for each {% term entity %} in addition to the standard ones:
+除了标准属性之外，每个{% term entity %}还可以使用以下状态属性：
 
-| Attribute   | Description                                                                                  |
+| 属性        | 描述                                                                                         |
 | ----------- | -------------------------------------------------------------------------------------------- |
-| latitude    | Latitude of the earthquake.                                                                  |
-| longitude   | Longitude of the earthquake.                                                                 |
-| source      | `usgs_earthquakes_feed` to be used in conjunction with `geo_location` automation trigger.    |
-| external_id | The external ID used in the feed to identify the earthquake in the feed.                     |
-| place       | Textual description of named geographic region near to the event.                            |
-| magnitude   | Reported magnitude of the earthquake.                                                        |
-| time        | Date and time when this event occurred.                                                      |
-| updated     | Date and time when this event was most recently updated.                                     |
-| status      | Indicates whether the event has been reviewed by a human: "automatic", "reviewed", "deleted" |
-| type        | Type of seismic event: "earthquake" or "quarry".                                             |
+| latitude    | 地震的纬度。                                                                                 |
+| longitude   | 地震的经度。                                                                                 |
+| source      | `usgs_earthquakes_feed`，可与 `geo_location` 自动化触发器配合使用。                          |
+| external_id | 数据源中用于标识该地震的外部 ID。                                                            |
+| place       | 事件附近命名地理区域的文字描述。                                                             |
+| magnitude   | 报告的地震震级。                                                                             |
+| time        | 该事件发生的日期和时间。                                                                     |
+| updated     | 该事件最近一次更新的日期和时间。                                                             |
+| status      | 表示该事件是否已经过人工审核："automatic"（自动）、"reviewed"（已审核）、"deleted"（已删除） |
+| type        | 地震事件的类型："earthquake"（地震）或 "quarry"（采石场爆破）。                              |
 
 
-## Full configuration
+## 完整配置
 
 ```yaml
 # Example configuration.yaml entry
@@ -116,9 +116,9 @@ geo_location:
     latitude: 35.899722
     longitude: -120.432778
 ```
-## Card example
+## 卡片示例
 
-Assuming you configure this service using `feed_type: past_week_all_earthquakes`, you can create a corresponding map card in a dashboard with the following card:
+假设您使用 `feed_type: past_week_all_earthquakes` 配置了此服务，您可以在仪表盘中使用以下卡片创建相应的地图卡片：
 ```yaml
 type: map
 geo_location_sources:

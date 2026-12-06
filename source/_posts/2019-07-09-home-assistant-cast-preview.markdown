@@ -8,19 +8,18 @@ author_twitter: balloob
 categories: Announcements
 og_image: /images/blog/2019-07-home-assistant-cast-preview/home-assistant-cast.jpg
 ---
-
-Today is my birthday. I'm turning 33. And to celebrate, I want to share a preview of a project that I have been working on: Home Assistant Cast. It's the Home Assistant Lovelace interface, but for Cast-enabled devices like Chromecasts or Google Assistant devices with screens.
+今天是我的生日。我 33 岁了。为了庆祝，我想分享一个我一直在开发的项目预览：Home Assistant Cast。它是 Home Assistant 的 Lovelace 界面，但面向支持 Cast 的设备，例如 Chromecast 或带屏幕的 Google Assistant 设备。
 
 <p class='img'>
 <img src='/images/blog/2019-07-home-assistant-cast-preview/home-assistant-cast.jpg' alt='Photo of a Google Nest Hub running the Home Assistant Cast interface.'>
-Photo of the Google Nest Hub running the Home Assistant Cast interface.
+运行 Home Assistant Cast 界面的 Google Nest Hub 照片。
 </p>
 
-It will work with any Cast enabled device, and if available, will allow the user to use the touch screen to interact with the interface. The interface is built with Lovelace, so it's the same powerful features and real-time interaction that you are used to today.
+它适用于任何支持 Cast 的设备，如果设备配备触摸屏，用户还可以通过触摸屏与界面进行交互。该界面基于 Lovelace 构建，因此具备你如今已经习惯的同样强大的功能和实时交互体验。
 
-Chromecast apps are usually launched from a browser or a mobile app on Android or iOS. But we wouldn't be Home Assistant if we had just one solution. Home Assistant has been integrated with Chromecasts for over 5 years. This means that you will be able to launch Home Assistant Cast as part of your automations. For example, you will be able to show information on your TV if a visitor has been detected at the frontdoor. Nice!
+Chromecast 应用通常从浏览器或 Android 或 iOS 上的移动应用启动。但如果只有一种解决方案，那就不像 Home Assistant 了。Home Assistant 与 Chromecast 的集成已经超过 5 年。这意味着你将能够在自动化中启动 Home Assistant Cast。例如，当前门检测到访客时，你可以在电视上显示信息。很棒吧！
 
-For a full demo walkthrough of how it works, check the video below:
+有关其工作原理的完整演示讲解，请观看下面的视频：
 
 <div class="videoWrapper">
   <iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/Y1IcFukTuPY" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>

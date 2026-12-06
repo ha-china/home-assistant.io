@@ -8,84 +8,83 @@ author: Daniel Shokouhi
 categories: Release-Notes
 og_image: /images/blog/2020-08-28-android-230-release/Companion.png
 ---
+嘿，大家好！距离我们上次更新移动应用的消息已经很久了，是时候给大家带来更多更新了！这次我们将重点介绍 Android 应用的新功能。期间发布了几个版本，所以我们将涵盖直到刚刚发布到 Google Play 商店的 2.3.0 版本为止的所有新内容。
 
-Hey there, it's been so long since we last gave an update on our mobile apps we thought it would be time to give you more updates! This time around we will focus on whats new in the Android app. There have been a few releases so were going to cover everything new up until version 2.3.0 which was just released to the Google Play Store.
+## 管理传感器
 
-## Manage Sensors
-
-Starting from version 2.2.0 there is a new Manage Sensors screen that you can find under App Configuration. Users can now disable sensors they don't want while continuing to receive updates from the sensors they do care about. This includes turning off the Geocoded sensor while keeping location tracking on. Speaking of which the 2 location toggles that used to be found in App Configuration are now located in this new screen. You can expect to see the live data that was recently sent over to your Home Assistant instance as well as the attributes and other sensor details.
+从 2.2.0 版本开始，在应用配置（App Configuration）下新增了一个管理传感器（Manage Sensors）界面。用户现在可以禁用不想要的传感器，同时继续接收他们关心的传感器的更新。这包括关闭地理编码传感器，同时保持位置追踪开启。顺便说一下，以前位于应用配置中的两个位置开关现在也移到了这个新界面中。你还可以看到最近发送到 Home Assistant 实例的实时数据，以及属性和其他传感器详情。
 
 <p class='img'>
 <img src='/images/blog/2020-08-28-android-230-release/manage_sensors.png' alt='Screenshot of Manage Sensors'></a>
-Screenshot of the Manage Sensors.
+管理传感器界面截图。
 </p>
 
 <p class='img'>
 <img src='/images/blog/2020-08-28-android-230-release/sensor_management.png' alt='Screenshot of Sensor Management'></a>
-Screenshot of Sensor Management.
+传感器管理界面截图。
 </p>
 
-## New Sensors
+## 新传感器
 
-We have had quite a bit of sensors get added since we last spoke so here's whats new. Some of these sensors will update their state in your Home Assistant instance upon certain state changes. All of the sensors listed below will also update during the normal 15 minute update interval. To get more details about what to expect from each sensor check out the [docs](https://companion.home-assistant.io/docs/core/sensors).
+自上次交流以来，我们添加了相当多的传感器，以下是新增内容。其中一些传感器会在特定状态变化时更新 Home Assistant 实例中的状态。下面列出的所有传感器也会在正常的 15 分钟更新间隔内更新。要了解每个传感器的更多详细信息，请查看[文档](https://companion.home-assistant.io/docs/core/sensors)。
 
-Available for Google Play Store version only:
+仅适用于 Google Play 商店版本：
 
-- Activity
+- 活动
 
-Available for all users:
+适用于所有用户：
 
-- Audio
-- Bluetooth
-- Do Not Disturb
-- Last Reboot
-- Light
-- Phone
-- Pressure
-- Proximity
-- Next Alarm
-- Sim 1 & 2
-- Steps
-- Storage
+- 音频
+- 蓝牙
+- 请勿打扰
+- 上次重启
+- 光线
+- 电话
+- 气压
+- 接近
+- 下一个闹钟
+- SIM 1 和 2
+- 步数
+- 存储
 
-## Sensor Enhancements
+## 传感器增强
 
-In addition to all the new sensors mentioned above we also had some improvements to our existing set of sensors. The battery state sensor now includes the battery health as a attribute and will also issue a second update call a few seconds after being plugged in so the state can update faster. The WiFi connection sensor was also updated so the state and certain attributes will update upon any network detected change. This state change also means that if you have multiple access points you will be able to see the device switching in real time.
+除了上述所有新传感器之外，我们还对现有传感器进行了一些改进。电池状态传感器现在将电池健康状况作为属性包含在内，并且在插入电源几秒后会发出第二次更新调用，以便更快地更新状态。WiFi 连接传感器也进行了更新，当检测到任何网络变化时，状态和某些属性会随之更新。这一状态变化还意味着，如果你有多个接入点，你将能够实时看到设备的切换。
 
 ## NFC
 
-The app now supports reading and writing to NFC tags so you can build automations off scanning the tag. Home Assistant Core 0.114+ is required for this feature. Keep in mind that certain phones will require you to have your phone unlocked before it can read the tag. More details about how it works in the [docs](https://companion.home-assistant.io/docs/integrations/universal-links).
+应用现在支持读取和写入 NFC 标签，因此你可以基于扫描标签来构建自动化。此功能需要 Home Assistant Core 0.114+。请注意，某些手机需要先解锁才能读取标签。有关其工作原理的更多详细信息，请参阅[文档](https://companion.home-assistant.io/docs/integrations/universal-links)。
 
 <p class='img'>
 <img src='/images/blog/2020-08-28-android-230-release/nfc.png' alt='Screenshot of NFC'></a>
-Screenshot of NFC.
+NFC 界面截图。
 </p>
 
-## Template Widget
+## 模板小部件
 
-A new widget was added to give the user full control over creating a template widget with just about any data they want! Users will see the template rendering in real time as they build it. I personally recommend to start building your templates on a desktop as it can feel a bit cumbersome on a phone or tablet. This widget will update every 15 minutes or when it is tapped.
+我们添加了一个新小部件，让用户可以完全掌控创建包含几乎任何所需数据的模板小部件！用户在构建模板时可以实时看到模板的渲染效果。我个人建议先在桌面上构建模板，因为在手机或平板上操作会感觉有些繁琐。此小部件每 15 分钟更新一次，或在被点击时更新。
 
 <p class='img'>
 <img src='/images/blog/2020-08-28-android-230-release/template_widget.png' alt='Screenshot of the Template Widget'></a>
-Screenshot of the Template Widget.
+模板小部件截图。
 </p>
 
 
-## Theming
+## 主题
 
-You can now set the theme of the app independently from the device theme. This is useful for users who like a dark theme on their device but use a light theme for Home Assistant. In addition to this change we also had a few more fixes around themes.
+你现在可以独立于设备主题来设置应用的主题。这对于喜欢设备使用深色主题、但 Home Assistant 使用浅色主题的用户非常有用。除了这一变化之外，我们还对主题进行了其他一些修复。
 
 <p class='img'>
 <img src='/images/blog/2020-08-28-android-230-release/app_theme.png' alt='Screenshot of App Theme selection'></a>
-Screenshot of App Theme selection.
+应用主题选择截图。
 </p>
 
-## Additional Improvements
+## 其他改进
 
-- Support for H265 videos was added
-- Entity state widget was enhanced to allow for multiple attributes and a custom separator
-- Widgets were enhanced overall to allow material icons
-- Notifications can now use `:smiley:` like you can in Discord
-- Lots of fixes across the board
+- 新增了对 H265 视频的支持
+- 实体状态小部件得到增强，支持多个属性和自定义分隔符
+- 小部件整体得到增强，支持 material 图标
+- 通知现在可以使用 `:smiley:`，就像在 Discord 中那样
+- 各方面的诸多修复
 
-Special thanks to [chriss158](https://github.com/chriss158), [colincachia](https://github.com/colincachia), [David-Development](https://github.com/David-Development), [JBassett](https://github.com/JBassett), [klejejs](https://github.com/klejejs), [noam148](https://github.com/noam148), [skynetua](https://github.com/skynetua) and [uvjustin](https://github.com/uvjustin) for all of your contributions. So keep them bug reports and feature requests [coming](https://github.com/home-assistant/android/issues/new/choose), we'll chat again soon!
+特别感谢 [chriss158](https://github.com/chriss158)、[colincachia](https://github.com/colincachia)、[David-Development](https://github.com/David-Development)、[JBassett](https://github.com/JBassett)、[klejejs](https://github.com/klejejs)、[noam148](https://github.com/noam148)、[skynetua](https://github.com/skynetua) 和 [uvjustin](https://github.com/uvjustin) 的所有贡献。请继续[提交](https://github.com/home-assistant/android/issues/new/choose)错误报告和功能请求，我们很快会再聊！

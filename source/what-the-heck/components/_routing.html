@@ -1,13 +1,10 @@
 {% comment %}
-  Decorative routing lines from the key visual. Pass a variant so each
-  section gets a different arrangement:
+  取自主视觉的装饰性布线线条。传入一个变体，让每个区块获得不同的排布：
   {% include_relative components/_routing.html variant="left" %}
 
-  Every line keeps the artwork's single stroke weight and 40px corner radius.
-  The variety comes from the routing itself: how many bends a line takes,
-  which edge it enters and leaves by, and how far it runs. Colours come from
-  the section the lines sit in, so a dark section restyles them without
-  needing its own markup.
+  每条线条都保持插画的单一描边粗细和 40px 圆角半径。
+  多样性来自布线本身：线条拐几个弯、从哪条边进入和离开，以及延伸多远。
+  颜色来自线条所在的区块，因此深色区块无需自己的标记即可为它们重新设置样式。
 {% endcomment %}
 {% assign variant = include.variant | default: "center" %}
 <div class="wth-routing wth-routing--{{ variant }}" aria-hidden="true">

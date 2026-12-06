@@ -7,45 +7,44 @@ author: Robbie Trencheny
 author_twitter: robbie
 categories: Announcements
 ---
+1 年 11 个月零 17 天前，也就是 716 天前，[我在这个博客上宣布了 Home Assistant Companion for iOS](/blog/2017/04/15/ios/)。
+从那时起，至少每周一次，有时频率更高，我都会被问到一个直到今天我才真正能够回答的问题。
+这个问题几乎每次出现都让我心烦。我能理解为什么人们想要一个官方 Android 应用来实现与 iOS 应用相同的功能。
+但我从未认为自己是最适合实现这个想法的人。
 
-1 year, 11 months and 17 days ago or 716 days ago, [I announced Home Assistant Companion for iOS on this blog](/blog/2017/04/15/ios/).
-Ever since then, at least once a week, sometimes far more often, I am asked a question that I haven't been able to truly answer until today.
-It's a question that has gotten on my nerves almost every time I've seen it. I could understand why people were wanting an official Android app to mirror the functionality of the iOS app.
-But I never thought of myself as the person to best deliver on that idea.
+最近，这些请求已经达到了震耳欲聋的程度，我受够了。快两年过去了，官方应用仍未问世。是时候让我行动了。
+于是我买了一部 Pixel 3，重新沉浸在 Android 中——自从我的 Nexus 5 之后，我就再没使用过它超过几分钟的时间。从那时起，它已经发生了很大变化，在我看来是变得更好了。
+我知道我能做到，因为我以前就做到过一次。这需要学习一门新语言——Kotlin，但我曾为了开发 iOS 应用学过 Swift，而且效果很好。
 
-Recently, these requests have reached a ear shattering volume and I had enough. It had been almost 2 years and no official app had materialized. It was time for me to act.
-So I bought a Pixel 3 and re-immersed myself in Android, not having used it for more than a few minutes since my Nexus 5. It's changed a lot, for the better in my mind, since that time.
-I knew I could do this. I did it once before. It will require learning a new language, Kotlin, but I learned Swift to build the iOS app and that worked out well.
+所以，我在此向大家宣布：官方的 Home Assistant Companion for Android 即将开始开发。
 
-So here I am, announcing to you, that the official Home Assistant Companion for Android will soon be under development.
+我会尽可能复制 iOS 应用的时间线，不过一开始发布之间的间隔会更短。1.0 版本将具备三个核心功能：
 
-I'm going to try to duplicate the timeline of the iOS app as much as possible, although with less time between releases to start. The 1.0 will feature three core features:
+1. 一个足以与 iOS 应用匹敌的位置引擎。这意味着外出时的位置更新以及区域监控。
+2. 力求与 iOS 同样强大的推送通知。首先会加入动作和声音，最终我希望加入摄像头视频流和地图等嵌入式内容。再也不需要 HTML5 通知了。
+3. 全屏展示 Paulus 及其团队打造的精美 Web UI。没错，没有原生 UI，至少目前是这样。
 
-1. A location engine to rival the iOS app. This means location updates while out and about as well as region monitoring.
-2. Push notifications that aim to be just as powerful as iOS. Actions and sounds will be added to start and eventually I hope to add embedded content like camera streams and maps. No more need for HTML5 notifications.
-3. A full screen view for the beautiful web UI that Paulus and co have built. That's right, no native UI, at least for now.
+从长远来看，我希望在 Android 上提供与 iOS 类似的功能集。这意味着 Android Wear 支持、传感器和小部件。
 
-Long term, I hope to provide a similar feature set on Android as on iOS. That means Android Wear support, sensors and widgets.
+如果你是正在阅读本文的 iOS 用户，不用担心。以下是我目前的时间表：
 
-If you're an iOS user reading this, don't fret. Here's the current timeline I'm working on:
+- 2019 年 4 月 1 日：宣布 Android 应用
+- 不晚于 2019 年 4 月 31 日：向 App Store 发布 iOS 2.0
+- 2019 年夏初至仲夏：发布 Android 应用的首个测试版
+- 2019 年仲夏至夏末：向 Play Store 发布 Android 应用 1.0
+- 2019 年夏末至仲秋：将 iOS 13 的新功能引入 iOS 应用，即 2.5 版本。
 
-- April 1, 2019: Announce the Android app
-- No later than April 31st, 2019: Release iOS 2.0 to the App Store
-- Early to mid summer, 2019: Release first beta of the Android app
-- Mid to late summer, 2019: Release 1.0 of the Android app to the Play Store
-- Late summer to mid fall, 2019: Adopt new features in iOS 13 into the iOS app, version 2.5.
+我已经在 Home Assistant 本身中打好了基础，实现了极其出色的 `mobile_app` 组件，它为移动应用提供了非常安全且功能丰富的集成系统。
 
-I've already laid the groundwork in Home Assistant itself by implementing the utterly fantastic `mobile_app` component which provides a very secure and featureful integration system for mobile apps.
+现在，我想花点时间谈谈那个大家都心知肚明的问题：那些为了填补长期没有官方应用而留下的空白而纷纷涌现的其他 Android 应用怎么办？答案是：什么都不会变。
+第三方应用的作者可以继续开发他们的应用，提供将手机与 Home Assistant 融合的创新功能。他们将能够利用已经为他们准备好的基础：mobile app 组件。
+这些应用是我们生态系统的一部分，我们不打算排挤它们，而是要拥抱它们。它们能提供的应用越好，用户的选择就越多，对 Home Assistant 生态系统也就越有利。
 
-Now, i'd like to take a moment to address the elephant in the room: What about the other Android apps that have cropped up to fill the void left without having an official app for so long? The answer is, nothing.
-Authors of third party apps can continue to build their app and provide innovative features that blend phone and Home Assistant. They will be able to leverage the foundation that was put in place for them: the mobile app component.
-These apps are part of our ecosystem and we don't intend to push them out, but embrace them. The better apps they can offer, the more choice our users have and the better it is for the Home Assistant ecosystem.
+你可能想知道，除了前面提到的那些没完没了的提问之外，我们为什么选择现在做这件事。最近，我们看到越来越多的应用做出了糟糕的集成选择，甚至是令人震惊的安全选择，数量之多令人担忧。
+此外，Home Assistant 将永远保持免费，而你的隐私是我们使命的关键部分。基于这一核心理念，我们不喜欢在 Home Assistant 移动应用中看到广告，因为此前已经证明这些应用并不关心你的隐私，在某些情况下甚至相当危险。
+我们希望提供一个功能齐全、开源并且关心你隐私的解决方案。
 
-You might be wondering why we are choosing to do this now, other than the previously mentioned constant questions. Recently, we've seen a worrying uptick in the number of apps making poor integration choices or outright horrifying security choices.
-Furthermore, Home Assistant will always remain free and your privacy is a key part of our mission. Because of that key ideal, we don't like seeing ads in Home Assistant mobile apps as they have been previously shown to not care about your privacy and in some cases be downright dangerous.
-We wanted to provide a full featured solution that was open source and cared about your privacy.
+就是这样。这就是你们中 74.15 % 的人一直在等待的应用。很快就会来到你身边的 Play Store。你很快就能通过这个博客、Twitter、Facebook、Discord 等渠道听到并看到它的进展。
 
-So that's it. The app that 74.15 % of you have been waiting for. Coming soon to a Play Store near you. You'll be hearing and seeing progress on it very soon via this blog, Twitter, Facebook, Discord, and more.
-
-Finally, I'm going to make a public plug for my [Patreon](https://patreon.com/robbiet480) which will hopefully soon enable me to spend 100% of my time on Home Assistant for the rest of 2019.
-That means full time on iOS, Android and more fun. Thanks in advance for your ongoing support.
+最后，我要公开宣传一下我的 [Patreon](https://patreon.com/robbiet480)，希望它能很快让我在 2019 年剩下的时间里把 100% 的时间都投入到 Home Assistant 上。
+这意味着全职投入 iOS、Android 以及更多有趣的事情。提前感谢你们一直以来的支持。

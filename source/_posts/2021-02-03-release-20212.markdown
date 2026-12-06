@@ -12,126 +12,95 @@ categories:
 - Core
 og_image: /images/blog/2021-02/social.png
 ---
-
 <a href='/integrations/#version/2021.2'><img src='/images/blog/2021-02/social.png' style='border: 0;box-shadow: none;'></a>
 
-Dear reader,
+亲爱的读者：
 
-Usually, I try to write a small introduction that recaps the release, while
-putting a bit of my view in it as well. This release, however, I'm struggling
-to find the right words...
+通常，我会尝试写一段简短的引言来回顾本次发布，同时加入一些我个人的看法。但这一次，我却难以找到合适的词语……
 
-So there is DHCP discovery added, which is super nice! And some really
-helpful new Blueprint selectors, tons of UI tweaks! But honestly...
+所以，本次新增了 DHCP 发现功能，这非常棒！还有一些十分实用的新蓝图选择器，以及大量的界面微调！但说实话……
 
-**Have you heard about Z-Wave JS?!**
+**你听说过 Z-Wave JS 吗？！**
 
-Well, out of nowhere, a huge bunch of developers came together this month and
-spat out a completely new, full-blown, fast, slick, sexy, complete, Z-Wave
-integration! 🤯
+就在这个月，一大群开发者不知从哪里冒了出来，共同打造出了一个全新的、功能完备、快速、流畅、性感、完整的 Z-Wave 集成！🤯
 
-So, thanks guys! An achievement beyond words, really; You all rock ❤️
+所以，谢谢你们！这真是一项难以言表的成就；你们都太棒了 ❤️
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
-- [Erik Montnemery joins Nabu Casa](#erik-montnemery-joins-nabu-casa)
-- [Python 3.7 dropped, Python 3.9 supported](#python-37-dropped-python-39-supported)
+- [Erik Montnemery 加入 Nabu Casa](#erik-montnemery-joins-nabu-casa)
+- [弃用 Python 3.7，支持 Python 3.9](#python-37-dropped-python-39-supported)
 - [Z-Wave JS](#z-wave-js)
-  - [Current state of Z-Wave JS](#current-state-of-z-wave-js)
-  - [Thanks to all](#thanks-to-all)
-  - [What about the old Z-Wave integration?](#what-about-the-old-z-wave-integration)
-  - [What about the OpenZWave beta integration?](#what-about-the-openzwave-beta-integration)
-- [No more badges in auto generated dashboards](#no-more-badges-in-auto-generated-dashboards)
-- [DHCP Discovery](#dhcp-discovery)
-- [New Blueprint selectors](#new-blueprint-selectors)
-- [Link Text to Speech settings](#link-text-to-speech-settings)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New Integrations](#new-integrations)
-- [New Platforms](#new-platforms)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2021.2.1 - February 5](#release-202121---february-5)
-- [Release 2021.2.2 - February 9](#release-202122---february-9)
-- [Release 2021.2.3 - February 11](#release-202123---february-11)
-- [If you need help...](#if-you-need-help)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+  - [Z-Wave JS 的现状](#current-state-of-z-wave-js)
+  - [感谢所有人](#thanks-to-all)
+  - [旧的 Z-Wave 集成怎么办？](#what-about-the-old-z-wave-integration)
+  - [OpenZWave 测试版集成怎么办？](#what-about-the-openzwave-beta-integration)
+- [自动生成的仪表盘中不再显示徽章](#no-more-badges-in-auto-generated-dashboards)
+- [DHCP 发现](#dhcp-discovery)
+- [新的蓝图选择器](#new-blueprint-selectors)
+- [链接文本转语音设置](#link-text-to-speech-settings)
+- [其他值得关注的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [新平台](#new-platforms)
+- [现在可以从 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [Release 2021.2.1 - 2月5日](#release-202121---february-5)
+- [Release 2021.2.2 - 2月9日](#release-202122---february-9)
+- [Release 2021.2.3 - 2月11日](#release-202123---february-11)
+- [如果您需要帮助……](#if-you-need-help)
+- [向后不兼容的变更](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变更](#all-changes)
 
-## Erik Montnemery joins Nabu Casa
+## Erik Montnemery 加入 Nabu Casa
 
-Today, we are proud to announce that Erik Montnemery has joined Nabu Casa
-to work full-time on the Home Assistant project.
+今天，我们自豪地宣布，Erik Montnemery 已加入 Nabu Casa，全职从事 Home Assistant 项目的工作。
 
-Some of you might know Erik better by his GitHub handle: [@emontnemery], or
-by one of the integrations he works on: [Cast](/integrations/cast),
-[Tasmota](/integrations/tasmota) and [MQTT](/integrations/mqtt)!
+有些人可能更熟悉他的 GitHub 用户名：[@emontnemery]，或者他参与开发的集成：[Cast](/integrations/cast)、[Tasmota](/integrations/tasmota) 和 [MQTT](/integrations/mqtt)！
 
-We are excited to have you aboard Erik! Welcome!
+Erik，很高兴你能加入我们！欢迎！
 
-## Python 3.7 dropped, Python 3.9 supported
+## 弃用 Python 3.7，支持 Python 3.9
 
-Support for Python 3.7 has been removed, raising the minimum Python version
-you need to run Home Assistant Core to Python 3.8. Python 3.7 was already
-deprecated since Home Assistant Core 0.116.0.
+对 Python 3.7 的支持已被移除，运行 Home Assistant Core 所需的最低 Python 版本提升至 Python 3.8。自 Home Assistant Core 0.116.0 起，Python 3.7 就已被弃用。
 
-This is only a concern if you are running Home Assistant Core directly on
-Python. If you run Home Assistant OS, Supervised or Container, you don’t have
-to worry about this, as the Home Assistant project takes care of this for you.
+只有当您直接在 Python 上运行 Home Assistant Core 时，这才是个问题。如果您运行的是 Home Assistant OS、Supervised 或 Container，则无需担心，因为 Home Assistant 项目会为您处理好这一切。
 
-However, say hello to: Python 3.9. As of this release, Python 3.9 is fully
-supported and tested.
+不过，来打个招呼吧：Python 3.9。从本版本起，Python 3.9 已得到完全支持和测试。
 
 ## Z-Wave JS
 
-This release brings you the [Z-Wave JS integration](/integrations/zwave_js)!
+本版本为您带来了 [Z-Wave JS 集成](/integrations/zwave_js)！
 
-A brand new integration for Z-Wave in Home Assistant, full-blown, created
-in just a month by a bunch of awesome people!
+一个全新的 Home Assistant Z-Wave 集成，功能完备，由一群了不起的人在短短一个月内打造而成！
 
-More and more people were concerned about the future of Z-Wave with
-Home Assistant; meanwhile the [Z-Wave JS][zwavejs] project was rapidly growing
-and gathering a large community around it. Long story short: Home Assistant and
-Z-Wave JS teamed up! And a lot of contributors jumped on the train!
+越来越多的人开始担心 Z-Wave 在 Home Assistant 上的未来；与此同时，[Z-Wave JS][zwavejs] 项目正在迅速发展，并聚集了一个庞大的社区。长话短说：Home Assistant 与 Z-Wave JS 携手合作了！而且许多贡献者也纷纷加入！
 
-This new integration is based on the same base principles as the OpenZWave
-integration: It is decoupled from Home Assistant. Instead of MQTT, the Z-Wave
-JS integration uses a WebSocket connection to a Z-Wave JS server.
+这个新集成基于与 OpenZWave 集成相同的基本原则：它与 Home Assistant 解耦。Z-Wave JS 集成不使用 MQTT，而是使用 WebSocket 连接到 Z-Wave JS 服务器。
 
-This means, in order to use this new integration, you'll need to run the
-Z-Wave JS server that sits in between your Z-Wave USB stick and Home Assistant.
-There are multiple options available for running the Z-Wave JS server,
-via Docker or manually, and there is also a Home Assistant add-on available.
+这意味着，要使用这个新集成，您需要运行 Z-Wave JS 服务器，它位于您的 Z-Wave USB 棒和 Home Assistant 之间。运行 Z-Wave JS 服务器有多种方式，可以通过 Docker 或手动运行，也有一个 Home Assistant 附加组件可用。
 
-If you run an installation with a Supervisor, the add-on will even be
-set up automatically for you.
+如果您运行的安装带有 Supervisor，该附加组件甚至会自动为您设置好。
 
 [zwavejs]: https://zwave-js.github.io/node-zwave-js/#/
 
-### Current state of Z-Wave JS
+### Z-Wave JS 的现状
 
-The new Z-Wave JS integration is amazingly complete. It supports the following
-platforms from the start: Binary Sensors, Climate, Covers, Fans, Lights, Locks,
-Sensors and Switches. Scenes are also supported!
+新的 Z-Wave JS 集成完成度惊人。它从一开始就支持以下平台：二进制传感器、温控、窗帘、风扇、灯、锁、传感器和开关。场景也受支持！
 
-Besides that, it is just _blazing_ fast! ⚡️
+除此之外，它还_飞快_！⚡️
 
-While fast-growing, it is a new integration and there is still a lot
-in progress. Of course, no doubt, there will be bugs. Bugs that will
-be squashed and handled. Please, be sure to
-[report issues in our issue tracker][issues].
+虽然发展迅速，但它仍是一个新集成，还有很多工作在进行中。当然，毫无疑问，会有 bug。这些 bug 会被修复和处理。请务必[在我们的 issue 跟踪器中报告问题][issues]。
 
-What is left? See our [Z-Wave JS integration roadmap][roadmap]
-for those details.
+还缺什么？详情请参阅我们的 [Z-Wave JS 集成路线图][roadmap]。
 
 [roadmap]: https://github.com/home-assistant-libs/zwave-js-server-python/issues/56
 [issues]: https://github.com/home-assistant/core/issues/new/choose
 
-### Thanks to all
+### 感谢所有人
 
-Thanks to all of the following people, the Z-Wave JS integration was able
-to see the light in just a month!
+多亏了以下所有人，Z-Wave JS 集成才能在短短一个月内问世！
 
 - [@AlCalzone]
 - [@balloob]
@@ -149,8 +118,7 @@ to see the light in just a month!
 - [@raman325]
 - [@robertsLando]
 
-Yes, that is an awful lot of people! Amazing how this all came together
-and incredible work!
+是的，这真是非常多的人！这一切能汇聚在一起令人惊叹，工作也令人难以置信！
 
 [@AlCalzone]: https://github.com/AlCalzone
 [@itewk]: https://github.com/itewk
@@ -159,195 +127,142 @@ and incredible work!
 [@Michsior14]: https://github.com/Mchsior14
 [@robertsLando]: http://github.com/robertsLando
 
-### What about the old Z-Wave integration?
+### 旧的 Z-Wave 集成怎么办？
 
-The old [`zwave`](/integrations/zwave) integration has been based on
-OpenZWave 1.4, which is really old and does not get any upstream updates
-anymore. This also means that it is hard for us to keep it in a working state
-for the upcoming future.
+旧的 [`zwave`](/integrations/zwave) 集成基于 OpenZWave 1.4，它非常老旧，并且不再有任何上游更新。这也意味着我们很难让它在未来保持可用状态。
 
-Therefore, as of today, the old Z-Wave is marked as being **deprecated**.
+因此，从今天起，旧的 Z-Wave 被标记为**已弃用**。
 
-If one is starting with Home Assistant and Z-Wave, the `zwave` integration is
-no longer recommended. For existing users, we recommend migrating to the
-[Z-Wave JS integration](/integrations/zwave_js). However, don't panic,
-`zwave` is deprecated but not removed yet. We currently have no plans for
-removing it, unless it can no longer be made to be build for the
-latest Python
+如果您刚开始使用 Home Assistant 和 Z-Wave，`zwave` 集成已不再被推荐。对于现有用户，我们建议迁移到 [Z-Wave JS 集成](/integrations/zwave_js)。不过，别慌张，`zwave` 只是已弃用，尚未被移除。我们目前没有移除它的计划，除非它再也无法针对最新的 Python 进行构建。
 
-### What about the OpenZWave beta integration?
+### OpenZWave 测试版集成怎么办？
 
-Over a year ago, Home Assistant started working on the
-[OpenZWave integration](/integrations/ozw). Based on OpenZWave 1.6 and the
-OZW daemon, using MQTT as a transport. This project was promising and something
-we put a lot of time and effort in.
+一年多以前，Home Assistant 开始开发 [OpenZWave 集成](/integrations/ozw)。它基于 OpenZWave 1.6 和 OZW 守护进程，使用 MQTT 作为传输方式。这个项目很有前景，我们也在其中投入了大量的时间和精力。
 
-Unfortunately, the OpenZWave project itself became a bit stale as most
-of the upstream development is done by a single person:
-Justin Hammond (Fishwaldo).
+不幸的是，OpenZWave 项目本身变得有些停滞，因为大部分上游开发都是由一个人完成的：Justin Hammond（Fishwaldo）。
 
-Quite a few people were worried about the lesser activity on OpenZWave.
-Justin [has responded on our forum][fishwaldo] on what is happening in his life
-and it is sad to read how many people have personally impacted him negatively.
+不少人对 OpenZWave 活跃度下降感到担忧。Justin [在我们的论坛上做出了回应][fishwaldo]，讲述了他生活中发生的事情，读到有如此多的人对他个人造成了负面影响，令人难过。
 
-> Is OZW Dead - No. I’ll tinker with it, I’ll make changes as time allows,
-> but it will be at my own pace, to scratch my own itches now.
+> OZW 死了吗？——没有。我会继续摆弄它，在时间允许的情况下做出修改，但会按照我自己的节奏，只为解决我自己关心的问题。
 
-Let us be straight here: OpenZWave is an 11 year-old project, which is used
-by an incredible amount of systems (besides Home Assistant) in this world,
-with an even greater track record. So:
+让我们直说吧：OpenZWave 是一个有 11 年历史的项目，被世界上数量惊人的系统（除 Home Assistant 之外）所使用，有着更加辉煌的履历。所以：
 
-**Thank you Justin for all you have done in all those years!**
+**感谢 Justin 这些年来所做的一切！**
 
-The team that was working on the OZW integration have shifted their focus to
-the new Z-Wave JS integration. We don't think the OpenZWave integration will
-make it out of beta. We recommend Home Assistant users migrate to the
-Z-Wave JS integration.
+曾致力于 OZW 集成的团队已将重心转移到新的 Z-Wave JS 集成上。我们认为 OpenZWave 集成不会走出测试阶段。我们建议 Home Assistant 用户迁移到 Z-Wave JS 集成。
 
 [fishwaldo]: https://community.home-assistant.io/t/can-we-revisit-the-move-to-qt-openzwave/262612/140
 
-## No more badges in auto generated dashboards
+## 自动生成的仪表盘中不再显示徽章
 
-If you are using an auto generated Lovelace dashboard, you probably always had
-a ton of badges on the top of your dashboard. If there are just a few it works,
-but as more start to appear, it soon becomes cluttered.
+如果您使用自动生成的 Lovelace 仪表盘，您的仪表盘顶部可能一直堆满了大量徽章。数量少的时候还行，但一旦多起来，很快就会变得杂乱不堪。
 
 <p class='img'>
 <img src='/images/blog/2021-02/badges.png' alt='Screenshot of the old badges clutter'>
-Screenshot of the old badges clutter that is now gone!
+旧徽章堆砌的截图，现在已经不复存在了！
 </p>
 
-We decided to no longer use badges in the auto generated Lovelace dashboards.
-Instead, every entity is neatly grouped by area or domain in an entities card.
+我们决定不再在自动生成的 Lovelace 仪表盘中使用徽章。取而代之的是，每个实体都会按区域或域整齐地分组在实体卡片中。
 
-If you liked the badges, you can always take control of your dashboard
-and add them.
+如果您喜欢徽章，随时可以接管您的仪表盘并自行添加。
 
-## DHCP Discovery
+## DHCP 发现
 
-Home Assistant now listens on your network for devices that request a
-IP address. Based on those intercepted messages, Home Assistant can now
-discover integrations for you to use with the discovered devices.
+Home Assistant 现在会在您的网络上监听请求 IP 地址的设备。基于这些截获的消息，Home Assistant 现在可以为您发现集成，供您与发现的设备一起使用。
 
-This really powerful addition has been made by [@bdraco], and many
-integrations have quickly enriched their integrations to use this new
-discovery method.
+这一非常强大的新功能由 [@bdraco] 完成，许多集成也迅速丰富了自身，以使用这种新的发现方式。
 
-So as of this release, your Home Assistant might actually find some new
-devices it can use! Thanks [@bdraco]!
+因此从本版本起，您的 Home Assistant 可能真的会发现一些它可以使用的全新设备！感谢 [@bdraco]！
 
-## New Blueprint selectors
+## 新的蓝图选择器
 
-For our Blueprint fanatics, some new goodies to the Blueprint has been added
-this release. Thanks to [@thomasloven], we now have two new selectors:
+对于我们的蓝图爱好者来说，本版本为蓝图添加了一些新玩意。感谢 [@thomasloven]，我们现在有了两个新的选择器：
 
 <p class='img'>
 <img src='/images/blueprints/selector-text.png' alt='Screenshot of the new text selector'>
-Screenshot of the text selectors.
+文本选择器的截图。
 </p>
 
-- An object selector: Shows an YAML editor in the UI.
-- An text selector: Show a single line text input or text area for longer
-  messages in the UI.
-- Blueprint descriptions now support Markdown.
+- 对象选择器：在 UI 中显示一个 YAML 编辑器。
+- 文本选择器：在 UI 中显示单行文本输入框，或用于较长消息的文本区域。
+- 蓝图描述现在支持 Markdown。
 
 <p class='img'>
 <img src='/images/blueprints/selector-object.png' alt='Screenshot of new object selector'>
-Screenshot of the object selector, giving a YAML input field.
+对象选择器的截图，提供了一个 YAML 输入框。
 </p>
 
-## Link text-to-speech settings
+## 链接文本转语音设置
 
-Nabu Casa has been offering an amazing text-to-speech service for a while now,
-yet it was hard to find, and even harder to setup and use.
+Nabu Casa 提供出色的文本转语音服务已有一段时间了，但它很难被找到，设置和使用起来更是困难。
 
-To fix this, a new settings UI has been added where you can select the default
-language and gender to use for the text-to-speech service, so you no longer have
-to attach that to every service call. You can find it in the Home Assistant Link (formerly known as Home Assistant Cloud)
-panel.
+为了解决这个问题，我们添加了一个新的设置界面，您可以在其中选择文本转语音服务使用的默认语言和性别，这样您就不必在每次服务调用时都附加这些参数了。您可以在 Home Assistant Link（前身为 Home Assistant Cloud）面板中找到它。
 
 <p class='img'>
 <img src='/images/blog/2021-02/tts.png' alt='Screenshot of Link TTS options'>
-Screenshot of Link TTS options.
+Link TTS 选项的截图。
 </p>
 
-We also added the ability to try the chosen settings right in your browser.
-Click the try button, enter some text and click play to hear the
-text being spoken.
+我们还添加了直接在浏览器中试用所选设置的功能。点击试用按钮，输入一些文本，然后点击播放，即可听到文本被朗读出来。
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-This release has no big new features, but we do have quite a bit of tweaks
-that are definitely noteworthy to mention.
+本版本没有重大的新功能，但我们确实有不少绝对值得一提的调整。
 
-- We now give you a clearer reason why your Lovelace card configuration is not
-  supported in the UI editor thanks to [@spacegaier].
-- Shelly RGB devices are now fully supported!! Nice [@chemelli74]!
-- [@dmulcahey] Added filtering and zoom to node to the ZHA network visualization.
-  Very useful to find you Zigbee network issues.
-- The deCONZ integration added support for logging basic event in the logbook.
-  Nicely done [@Kane610].
-- The Tasmota integration is out of beta! Awesome [@emontnemery]!
-- [@spacegaier] Added support for themes on the media card.
-- The items in the shopping list card can be ordered using drag & drop!
-  Thanks [@ShaneQi]!
-- Newly ignored discovered integrations now show a name of the item ignored.
-  This makes it easier to undo that later.
-- [@balloob] made a new framework that can detect significant changes in
-  entities, allowing to reduce the amount of update we need to send to both
-  Google Assistant and Alexa!
-- Setting up Lutron Caseta was quite a pain, but not anymore! [@bdraco] added
-  one-touch pairing to the integration set up!
-- If you use [light profiles](/integrations/light/#default-turn-on-values),
-  [@Adminiuga] is your man. All parameters of a light profile can now be
-  optional and default profiles are always applied.
-- Dropdown helpers (`input_select`) got some new service capabilities added by
-  [@l-mb]. They can now cycle through the options, and service calls to jump
-  to the first or last item have been added as well.
-- If you have a Foscam camera, [@joe248] added a service to move to PTZ presets.
+- 感谢 [@spacegaier]，当您的 Lovelace 卡片配置在 UI 编辑器中不受支持时，我们现在会给出更清晰的原因。
+- Shelly RGB 设备现在得到完全支持！！太棒了 [@chemelli74]！
+- [@dmulcahey] 为 ZHA 网络可视化添加了节点过滤和缩放功能。这对于查找您的 Zigbee 网络问题非常有用。
+- deCONZ 集成添加了在日志簿中记录基本事件的支持。干得漂亮 [@Kane610]。
+- Tasmota 集成已脱离测试阶段！太棒了 [@emontnemery]！
+- [@spacegaier] 为媒体卡片添加了主题支持。
+- 购物清单卡片中的项目现在可以通过拖放来排序！感谢 [@ShaneQi]！
+- 新忽略的已发现集成现在会显示被忽略项目的名称。这让以后撤销忽略变得更容易。
+- [@balloob] 制作了一个可以检测实体重大变化的新框架，从而减少了我们需要发送给 Google Assistant 和 Alexa 的更新数量！
+- 设置 Lutron Caseta 一直很麻烦，但现在不再如此了！[@bdraco] 为集成设置添加了一键配对功能！
+- 如果您使用[灯光配置文件](/integrations/light/#default-turn-on-values)，[@Adminiuga] 就是您的救星。灯光配置文件的所有参数现在都可以是可选的，并且默认配置文件总是会被应用。
+- 下拉列表辅助元素(`input_select`)由 [@l-mb] 添加了一些新的服务功能。它们现在可以循环切换选项，还添加了跳转到第一项或最后一项的服务调用。
+- 如果您有 Foscam 摄像头，[@joe248] 添加了一个移动到 PTZ 预设位的服务。
 
-## New Integrations
+## 新集成
 
-We welcome the following new integrations this release:
+我们欢迎本版本中以下新集成的加入：
 
-- [AirNow][airnow docs], added by [@asymworks]
-- [DHCP Discovery][dhcp docs], added by [@bdraco]
-- [Huisbaasje][huisbaasje docs], added by [@denniss17]
-- [Ondilo ICO][ondilo_ico docs], added by [@JeromeHXP]
-- [Z-Wave JS][zwave_js docs], added by [@cgarwood], [@MartinHjelmare], [@marcelveldt], [@raman325], [@firstof9], [@balloob]
+- [AirNow][airnow docs]，由 [@asymworks] 添加
+- [DHCP Discovery][dhcp docs]，由 [@bdraco] 添加
+- [Huisbaasje][huisbaasje docs]，由 [@denniss17] 添加
+- [Ondilo ICO][ondilo_ico docs]，由 [@JeromeHXP] 添加
+- [Z-Wave JS][zwave_js docs]，由 [@cgarwood]、[@MartinHjelmare]、[@marcelveldt]、[@raman325]、[@firstof9]、[@balloob] 添加
 
-## New Platforms
+## 新平台
 
-The following integration got support for a new platform:
+以下集成获得了对新平台的支持：
 
-- [Logitech Harmony Hub][harmony docs] now adds switches for activities,
-  added by [@mkeesey]
-- [WiLight][wilight docs] now supports fans, added by [@leofig-rj]
-- [Hyperion][hyperion docs] now has all kinds of advanced control switches,
-  added by [@dermotduffy]
+- [Logitech Harmony Hub][harmony docs] 现在为活动添加开关，由 [@mkeesey] 添加
+- [WiLight][wilight docs] 现在支持风扇，由 [@leofig-rj] 添加
+- [Hyperion][hyperion docs] 现在拥有各种高级控制开关，由 [@dermotduffy] 添加
 
-## Integrations now available to set up from the UI
+## 现在可以从 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- [Somfy MyLink][somfy_mylink docs], done by [@bdraco]
-- [Foscam][foscam docs], done by [@skgsergio]
+- [Somfy MyLink][somfy_mylink docs]，由 [@bdraco] 完成
+- [Foscam][foscam docs]，由 [@skgsergio] 完成
 
-## Release 2021.2.1 - February 5
+## Release 2021.2.1 - 2月5日
 
-- Convert ozw climate values to correct units ([@Chrisgozd] - [#45369]) ([ozw docs])
-- Add support for iCloud 2FA ([@nzapponi] - [#45818]) ([icloud docs])
-- Don't log missing mpd artwork inappropriately ([@mweinelt] - [#45908]) ([mpd docs])
-- Fix entities device_info property in Harmony integration ([@bieniu] - [#45964]) ([harmony docs])
-- Fix Local Media in Media Browser ([@DeadEnded] - [#45987]) ([media_source docs])
-- Bump zwave-js-server-python to 0.17.1 ([@MartinHjelmare] - [#45988]) ([zwave_js docs])
-- Bump awesomeversion from 21.2.0 to 21.2.2 ([@ludeeus] - [#45993])
-- Do not listen for dhcp packets if the filter cannot be setup ([@bdraco] - [#46006]) ([dhcp docs])
-- Bump zwave-js-server-python to 0.17.2 ([@MartinHjelmare] - [#46010]) ([zwave_js docs])
-- dhcp does not need promisc mode. Disable it in scapy ([@bdraco] - [#46018]) ([dhcp docs])
-- Revert aioshelly ([@balloob] - [#46038]) ([shelly docs])
-- Prevent fritzbox callmonitor phonebook_id 0 from being ignored ([@obelix05] - [#45990]) ([fritzbox_callmonitor docs])
-- Upgrade holidays to 0.10.5.2 ([@fabaff] - [#46013]) ([workday docs])
+- 将 ozw 温控值转换为正确的单位（[@Chrisgozd] - [#45369]）（[ozw docs]）
+- 添加对 iCloud 2FA 的支持（[@nzapponi] - [#45818]）（[icloud docs]）
+- 不再不适当地记录缺失的 mpd 封面（[@mweinelt] - [#45908]）（[mpd docs]）
+- 修复 Harmony 集成中实体的 device_info 属性（[@bieniu] - [#45964]）（[harmony docs]）
+- 修复媒体浏览器中的本地媒体（[@DeadEnded] - [#45987]）（[media_source docs]）
+- 将 zwave-js-server-python 升级到 0.17.1（[@MartinHjelmare] - [#45988]）（[zwave_js docs]）
+- 将 awesomeversion 从 21.2.0 升级到 21.2.2（[@ludeeus] - [#45993]）
+- 如果过滤器无法设置，则不监听 dhcp 数据包（[@bdraco] - [#46006]）（[dhcp docs]）
+- 将 zwave-js-server-python 升级到 0.17.2（[@MartinHjelmare] - [#46010]）（[zwave_js docs]）
+- dhcp 不需要混杂模式。在 scapy 中将其禁用（[@bdraco] - [#46018]）（[dhcp docs]）
+- 回退 aioshelly（[@balloob] - [#46038]）（[shelly docs]）
+- 防止 fritzbox callmonitor 的 phonebook_id 0 被忽略（[@obelix05] - [#45990]）（[fritzbox_callmonitor docs]）
+- 将 holidays 升级到 0.10.5.2（[@fabaff] - [#46013]）（[workday docs]）
 
 [#45369]: https://github.com/home-assistant/core/pull/45369
 [#45818]: https://github.com/home-assistant/core/pull/45818
@@ -384,25 +299,25 @@ The following integrations are now available via the Home Assistant UI:
 [workday docs]: /integrations/workday/
 [zwave_js docs]: /integrations/zwave_js/
 
-## Release 2021.2.2 - February 9
+## Release 2021.2.2 - 2月9日
 
-- Fix zwave_js cover control for Up/Down and Open/Close ([@natekspencer] - [#45965]) ([zwave_js docs])
-- Fix foscam to work again with non-admin accounts and make RTSP port configurable again ([@skgsergio] - [#45975]) ([foscam docs])
-- Fix downloader path validation on subdir ([@gadgetchnnel] - [#46061]) ([downloader docs])
-- Fix deprecated method isAlive() ([@cdce8p] - [#46062]) ([zwave docs])
-- Improve deCONZ logbook to be more robust in different situations ([@Kane610] - [#46063]) ([deconz docs])
-- Fix zwave_js Notification CC sensors and binary sensors ([@raman325] - [#46072]) ([zwave_js docs])
-- Fix incorrect current temperature for homekit water heaters ([@bdraco] - [#46076]) ([homekit docs])
-- Use async_update_entry rather than updating config_entry.data directly in Axis ([@Kane610] - [#46078]) ([axis docs])
-- Handle missing value in all platforms of zwave_js ([@marcelveldt] - [#46081]) ([zwave_js docs])
-- update discovery scheme for zwave_js light platform ([@marcelveldt] - [#46082]) ([zwave_js docs])
-- Update zwave_js discovery scheme for boolean sensors in the Alarm CC ([@marcelveldt] - [#46085]) ([zwave_js docs])
-- Fix Google translate TTS by bumping gTTS from 2.2.1 to 2.2.2 ([@hmmbob] - [#46110]) ([google_translate docs])
-- Revert "Convert ozw climate values to correct units (#45369)" ([@dshokouhi] - [#46163]) ([ozw docs])
-- Enable KNX auto_reconnect for auto-discovered connections ([@farmio] - [#46178]) ([knx docs])
-- Ensure creating an index that already exists is forgiving for postgresql ([@bdraco] - [#46185]) ([recorder docs])
-- Fix Tado Power and Link binary sensors ([@Noltari] - [#46235]) ([tado docs])
-- Handle empty mylink response at startup ([@bdraco] - [#46241]) ([somfy_mylink docs])
+- 修复 zwave_js 窗帘的 Up/Down 和 Open/Close 控制（[@natekspencer] - [#45965]）（[zwave_js docs]）
+- 修复 foscam 使其能与非管理员账户配合工作，并使 RTSP 端口再次可配置（[@skgsergio] - [#45975]）（[foscam docs]）
+- 修复 downloader 在子目录中的路径验证（[@gadgetchnnel] - [#46061]）（[downloader docs]）
+- 修复已弃用的方法 isAlive()（[@cdce8p] - [#46062]）（[zwave docs]）
+- 改进 deCONZ 日志簿，使其在不同情况下更加健壮（[@Kane610] - [#46063]）（[deconz docs]）
+- 修复 zwave_js 的 Notification CC 传感器和二进制传感器（[@raman325] - [#46072]）（[zwave_js docs]）
+- 修复 homekit 热水器当前温度不正确的问题（[@bdraco] - [#46076]）（[homekit docs]）
+- 在 Axis 中使用 async_update_entry 而不是直接更新 config_entry.data（[@Kane610] - [#46078]）（[axis docs]）
+- 在 zwave_js 的所有平台中处理缺失值（[@marcelveldt] - [#46081]）（[zwave_js docs]）
+- 更新 zwave_js 灯平台的发现方案（[@marcelveldt] - [#46082]）（[zwave_js docs]）
+- 更新 zwave_js 对 Alarm CC 中布尔传感器的发现方案（[@marcelveldt] - [#46085]）（[zwave_js docs]）
+- 通过将 gTTS 从 2.2.1 升级到 2.2.2 修复 Google 翻译 TTS（[@hmmbob] - [#46110]）（[google_translate docs]）
+- 回退"将 ozw 温控值转换为正确的单位（#45369）"（[@dshokouhi] - [#46163]）（[ozw docs]）
+- 为自动发现的连接启用 KNX auto_reconnect（[@farmio] - [#46178]）（[knx docs]）
+- 确保对 postgresql 而言，创建已存在的索引是可容忍的（[@bdraco] - [#46185]）（[recorder docs]）
+- 修复 Tado Power 和 Link 二进制传感器（[@Noltari] - [#46235]）（[tado docs]）
+- 处理启动时 mylink 的空响应（[@bdraco] - [#46241]）（[somfy_mylink docs]）
 
 [#45965]: https://github.com/home-assistant/core/pull/45965
 [#45975]: https://github.com/home-assistant/core/pull/45975
@@ -447,20 +362,19 @@ The following integrations are now available via the Home Assistant UI:
 [zwave docs]: /integrations/zwave/
 [zwave_js docs]: /integrations/zwave_js/
 
-## Release 2021.2.3 - February 11
-
-- Fix SNMP engine memory leak in Brother integration ([@bieniu] - [#46272]) ([brother docs])
-- Use oauthv3 for Tesla ([@alandtse] - [#45766]) ([tesla docs]) (breaking-change)
-- Bump pymyq to 3.0.1 ([@ehendrix23] - [#46079]) ([myq docs])
-- Revert transmission to check torrent lists by name rather than object ([@JPHutchins] - [#46190]) ([transmission docs])
-- Update powerwall for new authentication requirements ([@bdraco] - [#46254]) ([powerwall docs])
-- Fix Lutron Integration Protocol reconnect logic ([@bdraco] - [#46264]) ([lutron_caseta docs])
-- Bump roonapi to 0.0.32 ([@pavoni] - [#46286]) ([roon docs])
-- Add guards for missing value in binary_sensor platform of zwave_js integration ([@marcelveldt] - [#46293]) ([zwave_js docs])
-- Add reauth support for tesla ([@bdraco] - [#46307]) ([tesla docs])
-- Add `already_in_progress` string to roku config flow ([@bramkragten] - [#46333]) ([roku docs])
-- Restore Google/Alexa extra significant change checks ([@balloob] - [#46335]) ([alexa docs]) ([google_assistant docs])
-- Fix Shelly relay device set to light appliance type ([@thecode] - [#46181]) ([shelly docs])
+## Release 2021.2.3 - 2月11日
+- 修复 Brother 集成中 SNMP 引擎的内存泄漏（[@bieniu] - [#46272]）（[brother docs]）
+- Tesla 改用 oauthv3（[@alandtse] - [#45766]）（[tesla docs]）（破坏性变更）
+- 将 pymyq 升级到 3.0.1（[@ehendrix23] - [#46079]）（[myq docs]）
+- 将 transmission 恢复为按名称而非对象检查种子列表（[@JPHutchins] - [#46190]）（[transmission docs]）
+- 更新 powerwall 以适应新的身份验证要求（[@bdraco] - [#46254]）（[powerwall docs]）
+- 修复 Lutron Integration Protocol 的重连逻辑（[@bdraco] - [#46264]）（[lutron_caseta docs]）
+- 将 roonapi 升级到 0.0.32（[@pavoni] - [#46286]）（[roon docs]）
+- 为 zwave_js 集成的 binary_sensor 平台添加缺失值的保护（[@marcelveldt] - [#46293]）（[zwave_js docs]）
+- 为 tesla 添加重新身份验证支持（[@bdraco] - [#46307]）（[tesla docs]）
+- 在 roku 配置流程中添加 `already_in_progress` 字符串（[@bramkragten] - [#46333]）（[roku docs]）
+- 恢复 Google/Alexa 的额外重要变更检查（[@balloob] - [#46335]）（[alexa docs]）（[google_assistant docs]）
+- 修复 Shelly 继电器设备被设置为灯具类型的问题（[@thecode] - [#46181]）（[shelly docs]）
 
 [#45766]: https://github.com/home-assistant/core/pull/45766
 [#46079]: https://github.com/home-assistant/core/pull/46079
@@ -497,37 +411,29 @@ The following integrations are now available via the Home Assistant UI:
 [transmission docs]: /integrations/transmission/
 [zwave_js docs]: /integrations/zwave_js/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/core/issues). Make sure to fill in all fields of the issue template.
+遇到此版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-Below is a listing of the breaking change for this release, per subject or
-integration. Click on one of those to read more about the breaking change
-for that specific item.
+以下是此版本按主题或集成列出的破坏性变更。点击其中一项可阅读有关该特定项目破坏性变更的更多信息。
 
 <details>
   <summary><b>Python 3.7</b></summary>
   <p>
 
-Support for Python 3.7 has been dropped, after being deprecated since
-Home Assistant 0.116.
+自 Home Assistant 0.116 起被弃用后，现已不再支持 Python 3.7。
 
-This is only a concern if you are running Home Assistant Core directly on
-Python. You can check the Python version Home Assistant uses by going to the
-information screen in Configuration -> Info.
+仅当您直接在 Python 上运行 Home Assistant Core 时才需要关注此问题。您可以通过前往 配置 -> 信息 中的信息页面来查看 Home Assistant 使用的 Python 版本。
 
-If you run Home Assistant OS, Supervised or Container, you don’t have to worry
-about this, as the Home Assistant project takes care of this for you.
-As a matter of fact, if you use one of those methods, you are already
-running Python 3.8.
+如果您运行的是 Home Assistant OS、Supervised 或 Container，则无需担心此问题，因为 Home Assistant 项目会为您处理好这些。事实上，如果您使用其中一种方式，您已经在运行 Python 3.8 了。
 
-([@frenck] - [#43805])
+（[@frenck] - [#43805]）
 
   </p>
 </details>
@@ -536,15 +442,12 @@ running Python 3.8.
   <summary><b>Z-Wave</b></summary>
   <p>
 
-The old `zwave` integration is now considered legacy and deprecated. This
-integration is still based on OpenZwave 1.4, which has been out of active
-maintenance for quite some time now.
+旧的 `zwave` 集成现在被视为遗留并已弃用。该集成仍基于 OpenZwave 1.4，而它已经很长时间没有处于积极维护状态了。
 
-Alternatively, you can move to one of the other Z-Wave solutions Home Assistant
-offers:
+或者，您可以迁移到 Home Assistant 提供的其他 Z-Wave 解决方案之一：
 
-- OpenZWave (currently not maintained)
-- Z-Wave JS (introduced in this release, recommended)
+- OpenZWave（目前未维护）
+- Z-Wave JS（在此版本中引入，推荐使用）
 
   </p>
 </details>
@@ -553,10 +456,9 @@ offers:
   <summary><b>PTVSD</b></summary>
   <p>
 
-The PTVSD extension has deprecated a couple of releases back and is now removed.
-The debugpy integration is a full replacement for this integration.
+PTVSD 扩展在几个版本前已被弃用，现在已被移除。debugpy 集成是该集成的完整替代品。
 
-([@frenck] - [#44748])
+（[@frenck] - [#44748]）
 
   </p>
 </details>
@@ -565,31 +467,24 @@ The debugpy integration is a full replacement for this integration.
   <summary><b>Tado</b></summary>
   <p>
 
-Tado's primary functionality has fully transitioned to configuration via UI.
-YAML configuration has been removed except for `device_tracker`. Existing YAML
-configuration has already been imported automatically in the previous releases
-and can now safely be removed from your configuration files.
+Tado 的主要功能已完全过渡为通过 UI 进行配置。除 `device_tracker` 外，YAML 配置已被移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-The `device_tracker` platform continues to use YAML, and will be updated at a
-later date when the device tracker platform is modernized.
+`device_tracker` 平台继续使用 YAML，并将在设备跟踪平台现代化后的稍后日期进行更新。
 
-Tado zone sensors have been replaced by their corresponding `binary_sensors`.
-Therefore, you'll have to update Lovelace panels, scripts and automations
-referring to the following sensors by their corresponding binary sensor
-(replace `sensor` with `binary_sensor`):
+Tado 区域传感器已被其对应的 `binary_sensors` 取代。因此，您需要更新引用以下传感器的 Lovelace 面板、脚本和自动化，改用对应的二进制传感器（将 `sensor` 替换为 `binary_sensor`）：
 
-- `sensor.ZONE_early_start` is replaced by `binary_sensor.ZONE_early_start`
-- `sensor.ZONE_link` is replaced by `binary_sensor.ZONE_link`
-- `sensor.ZONE_open_window` is replaced by `binary_sensor.ZONE_open_window`
-- `sensor.ZONE_overlay` is replaced by `binary_sensor.ZONE_overlay`
-- `sensor.ZONE_power` is replaced by `binary_sensor.ZONE_power`
+- `sensor.ZONE_early_start` 被 `binary_sensor.ZONE_early_start` 取代
+- `sensor.ZONE_link` 被 `binary_sensor.ZONE_link` 取代
+- `sensor.ZONE_open_window` 被 `binary_sensor.ZONE_open_window` 取代
+- `sensor.ZONE_overlay` 被 `binary_sensor.ZONE_overlay` 取代
+- `sensor.ZONE_power` 被 `binary_sensor.ZONE_power` 取代
 
-The following state attributes have been removed:
+以下状态属性已被移除：
 
-- `sensor.ZONE_overlay`: termination
-- `sensor.ZONE_open_window`: open_window_attr
+- `sensor.ZONE_overlay`：termination
+- `sensor.ZONE_open_window`：open_window_attr
 
-([@Noltari] - [#44576]) ([@bdraco] - [#45384]) ([tado docs])
+（[@Noltari] - [#44576]）（[@bdraco] - [#45384]）（[tado docs]）
 
   </p>
 </details>
@@ -598,19 +493,19 @@ The following state attributes have been removed:
   <summary><b>KNX</b></summary>
   <p>
 
-Some `knx_event`s changed the name of `event_data` fields:
+一些 `knx_event` 更改了 `event_data` 字段的名称：
 
-- `address` renamed to `destination`
-- Added `source`
-- Added `direction`
-- Added `telegramtype`
+- `address` 重命名为 `destination`
+- 新增 `source`
+- 新增 `direction`
+- 新增 `telegramtype`
 
-Additionally:
+此外：
 
-- `fire_event` in the knx configuration is deprecated.
-- `fire_event_filter` in the knx configuration is renamed to `event_filter`.
+- knx 配置中的 `fire_event` 已弃用。
+- knx 配置中的 `fire_event_filter` 重命名为 `event_filter`。
 
-([@farmio] - [#44749] [#45248]) ([knx docs])
+（[@farmio] - [#44749] [#45248]）（[knx docs]）
 
   </p>
 </details>
@@ -619,11 +514,9 @@ Additionally:
   <summary><b>RainMachine</b></summary>
   <p>
 
-RainMachine services now require an `entity_id`, an `area_id`, or
-a `device_id` parameter to be provided. You need to check your automations
-to make sure all RainMachine service calls have those.
+RainMachine 服务现在需要提供 `entity_id`、`area_id` 或 `device_id` 参数。您需要检查您的自动化，确保所有 RainMachine 服务调用都包含这些参数。
 
-([@bachya] - [#44139]) ([rainmachine docs])
+（[@bachya] - [#44139]）（[rainmachine docs]）
 
   </p>
 </details>
@@ -632,19 +525,17 @@ to make sure all RainMachine service calls have those.
   <summary><b>ecobee</b></summary>
   <p>
 
-The current state of the ecobee integration always behaves as if the
-selected hold duration is **Until next scheduled activity**.
+ecobee 集成的当前状态始终表现为所选保持时长为**直到下一个计划活动**。
 
-With this change the following settings are now respected:
+通过此变更，现在支持以下设置：
 
-- 2 hours
-- 4 hours
-- Until I change it
+- 2 小时
+- 4 小时
+- 直到我更改它
 
-If you rely on the previous behavior may need to update your automations
-to account for the support for the new settings.
+如果您依赖之前的行为，可能需要更新您的自动化，以适应对新设置的支持。
 
-([@jamincollins] - [#40520]) ([ecobee docs])
+（[@jamincollins] - [#40520]）（[ecobee docs]）
 
   </p>
 </details>
@@ -653,12 +544,9 @@ to account for the support for the new settings.
   <summary><b>August</b></summary>
   <p>
 
-August has fully transitioned to configuration via UI. YAML configuration
-will be removed in an upcoming version. Existing YAML configuration has
-already been imported automatically in the previous releases and can now
-safely be removed from your configuration files.
+August 已完全过渡为通过 UI 进行配置。YAML 配置将在即将发布的版本中移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45039]) ([august docs])
+（[@bdraco] - [#45039]）（[august docs]）
 
   </p>
 </details>
@@ -667,12 +555,9 @@ safely be removed from your configuration files.
   <summary><b>Roomba</b></summary>
   <p>
 
-Roomba has fully transitioned to configuration via UI. YAML configuration is
-no longer supported. Existing YAML configuration has already been imported
-automatically in the previous releases and can now safely be removed from
-your configuration files.
+Roomba 已完全过渡为通过 UI 进行配置。不再支持 YAML 配置。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45037]) ([roomba docs])
+（[@bdraco] - [#45037]）（[roomba docs]）
 
   </p>
 </details>
@@ -681,13 +566,11 @@ your configuration files.
   <summary><b>Plex</b></summary>
   <p>
 
-The `plex.play_on_sonos` service has been removed and functionality moved
-to the built-in `media_player.play_media` service.
+`plex.play_on_sonos` 服务已被移除，其功能已移至内置的 `media_player.play_media` 服务。
 
-Existing service payloads can be used as-is after prepending the
-`media_content_id` with `plex://`.
+现有的服务负载在将 `media_content_id` 前置为 `plex://` 后即可原样使用。
 
-([@jjlawren] - [#45066]) ([plex docs])
+（[@jjlawren] - [#45066]）（[plex docs]）
 
   </p>
 </details>
@@ -696,11 +579,9 @@ Existing service payloads can be used as-is after prepending the
   <summary><b>Lutron</b></summary>
   <p>
 
-The `Lutron Integration ID` attribute changed to `lutron_integration_id`,
-so any automations, template sensors, etc. using that attribute will need to
-be updated accordingly.
+`Lutron Integration ID` 属性已更改为 `lutron_integration_id`，因此任何使用该属性的自动化、模板传感器等都需要相应更新。
 
-([@TimothyLeeAdams] - [#45114]) ([lutron docs])
+（[@TimothyLeeAdams] - [#45114]）（[lutron docs]）
 
   </p>
 </details>
@@ -709,12 +590,9 @@ be updated accordingly.
   <summary><b>DoorBird</b></summary>
   <p>
 
-DoorBird has fully transitioned to configuration via UI. YAML configuration
-will be removed in an upcoming version. Existing YAML configuration has already
-been imported automatically in the previous releases and can now safely be
-removed from your configuration files.
+DoorBird 已完全过渡为通过 UI 进行配置。YAML 配置将在即将发布的版本中移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45139]) ([doorbird docs])
+（[@bdraco] - [#45139]）（[doorbird docs]）
 
   </p>
 </details>
@@ -723,12 +601,9 @@ removed from your configuration files.
   <summary><b>Logitech Harmony Hub</b></summary>
   <p>
 
-Harmony has fully transitioned to configuration via UI. YAML configuration
-has been removed. Existing YAML configuration has already been imported
-automatically in the previous releases and can now safely be removed from
-your configuration files.
+Harmony 已完全过渡为通过 UI 进行配置。YAML 配置已被移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45140]) ([harmony docs])
+（[@bdraco] - [#45140]）（[harmony docs]）
 
   </p>
 </details>
@@ -737,10 +612,9 @@ your configuration files.
   <summary><b>Mikrotik</b></summary>
   <p>
 
-Mikrotik now uses the `device_tracker` standard attributes for `ip` and `mac`.
-The `mac_address` and `ip_address` attributes have been removed.
+Mikrotik 现在对 `ip` 和 `mac` 使用 `device_tracker` 标准属性。`mac_address` 和 `ip_address` 属性已被移除。
 
-([@bdraco] - [#45255]) ([mikrotik docs])
+（[@bdraco] - [#45255]）（[mikrotik docs]）
 
   </p>
 </details>
@@ -749,13 +623,11 @@ The `mac_address` and `ip_address` attributes have been removed.
   <summary><b>RoonLabs music player</b></summary>
   <p>
 
-This PR changes how the `play_media` call works for roon players.
-The previous implementation was very limited - but anyone using it in
-automations will need to change their calls to the new structure.
+此 PR 更改了 roon 播放器的 `play_media` 调用方式。之前的实现非常有限——但任何在自动化中使用它的人都需要将其调用更改为新结构。
 
-Please refer to the integration documentation for more information.
+更多信息请参阅集成文档。
 
-([@pavoni] - [#45221]) ([roon docs])
+（[@pavoni] - [#45221]）（[roon docs]）
 
   </p>
 </details>
@@ -764,12 +636,9 @@ Please refer to the integration documentation for more information.
   <summary><b>Network UPS Tools (NUT)</b></summary>
   <p>
 
-Network UPS Tools (NUT) has fully transitioned to configuration via UI.
-YAML configuration has been removed. Existing YAML configuration has already
-been imported automatically in the previous releases and can now safely be
-removed from your configuration files.
+Network UPS Tools (NUT) 已完全过渡为通过 UI 进行配置。YAML 配置已被移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45276]) ([nut docs])
+（[@bdraco] - [#45276]）（[nut docs]）
 
   </p>
 </details>
@@ -778,13 +647,11 @@ removed from your configuration files.
   <summary><b>Dyson</b></summary>
   <p>
 
-The speed of the Dyson Pure Cool Link fan is now one of `low`, `medium`,
-and `high` instead of the original `auto` and integer `1` to `10`.
+Dyson Pure Cool Link 风扇的速度现在是 `low`、`medium` 和 `high` 之一，而不是原来的 `auto` 和整数 `1` 到 `10`。
 
-In order to set the fan speed more precisely and switch auto mode, you
-should use the services `dyson.set_speed` and `dyson.set_auto_mode`.
+为了更精确地设置风扇速度并切换自动模式，您应使用 `dyson.set_speed` 和 `dyson.set_auto_mode` 服务。
 
-([@shenxn] - [#45331]) ([dyson docs])
+（[@shenxn] - [#45331]）（[dyson docs]）
 
   </p>
 </details>
@@ -793,10 +660,9 @@ should use the services `dyson.set_speed` and `dyson.set_auto_mode`.
   <summary><b>Viessmann ViCare</b></summary>
   <p>
 
-The current power sensor has been removed since it was not provided by the
-Viessmann API anymore.
+当前功率传感器已被移除，因为 Viessmann API 不再提供该数据。
 
-([@oischinger] - [#45301]) ([vicare docs])
+（[@oischinger] - [#45301]）（[vicare docs]）
 
   </p>
 </details>
@@ -805,12 +671,9 @@ Viessmann API anymore.
   <summary><b>MyQ</b></summary>
   <p>
 
-MyQ has fully transitioned to configuration via UI. YAML configuration has
-been removed. Existing YAML configuration has already been imported
-automatically in the previous releases and can now safely be removed from
-your configuration files.
+MyQ 已完全过渡为通过 UI 进行配置。YAML 配置已被移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45375]) ([myq docs])
+（[@bdraco] - [#45375]）（[myq docs]）
 
   </p>
 </details>
@@ -819,12 +682,9 @@ your configuration files.
   <summary><b>Nexia</b></summary>
   <p>
 
-Nexia has fully transitioned to configuration via UI. YAML configuration has
-been removed. Existing YAML configuration has already been imported
-automatically in the previous releases and can now safely be removed from
-your configuration files.
+Nexia 已完全过渡为通过 UI 进行配置。YAML 配置已被移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45379]) ([nexia docs])
+（[@bdraco] - [#45379]）（[nexia docs]）
 
   </p>
 </details>
@@ -833,12 +693,9 @@ your configuration files.
   <summary><b>Hunter Douglas PowerView</b></summary>
   <p>
 
-Hunter Douglas PowerView has fully transitioned to configuration via UI.
-YAML configuration has been removed. Existing YAML configuration has already
-been imported automatically in the previous releases and can now safely be
-removed from your configuration files.
+Hunter Douglas PowerView 已完全过渡为通过 UI 进行配置。YAML 配置已被移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45376]) ([hunterdouglas_powerview docs])
+（[@bdraco] - [#45376]）（[hunterdouglas_powerview docs]）
 
   </p>
 </details>
@@ -847,12 +704,9 @@ removed from your configuration files.
   <summary><b>Rachio</b></summary>
   <p>
 
-Rachio has fully transitioned to configuration via UI. YAML configuration has
-been removed. Existing YAML configuration has already been imported
-automatically in the previous releases and can now safely be removed
-from your configuration files.
+Rachio 已完全过渡为通过 UI 进行配置。YAML 配置已被移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45383]) ([rachio docs])
+（[@bdraco] - [#45383]）（[rachio docs]）
 
   </p>
 </details>
@@ -861,12 +715,9 @@ from your configuration files.
   <summary><b>Tesla Powerwall</b></summary>
   <p>
 
-Tesla Powerwall has fully transitioned to configuration via UI. YAML
-configuration has been removed. Existing YAML configuration has already been
-imported automatically in the previous releases and can now safely be removed
-from your configuration files.
+Tesla Powerwall 已完全过渡为通过 UI 进行配置。YAML 配置已被移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45381]) ([powerwall docs])
+（[@bdraco] - [#45381]）（[powerwall docs]）
 
   </p>
 </details>
@@ -875,21 +726,17 @@ from your configuration files.
   <summary><b>Light Profiles</b></summary>
   <p>
 
-Nominally a breaking change. A default profile for the light, now is always
-applied, so controlling a light from UI would set all the parameters defined
-in the profile.
+名义上属于破坏性变更。灯具的默认配置文件现在总是会被应用，因此从 UI 控制灯具将设置配置文件中定义的所有参数。
 
-For example, if the default profile for a particular light is set to:
+例如，如果某个灯具的默认配置文件设置为：
 
-- Color: Green
-- Brightness: 255
-- Transition: 5
+- 颜色：绿色
+- 亮度：255
+- 过渡：5
 
-And the current light status is: Color - red, brightness - 20 and in UI you
-change the brightness to 100 with the intention to only change the brightness,
-then the default profile would also apply the color and transition.
+而当前灯具状态为：颜色 - 红色，亮度 - 20，并且您在 UI 中将亮度更改为 100，本意只是更改亮度，那么默认配置文件也会应用颜色和过渡设置。
 
-([@Adminiuga] - [#45450]) ([light docs])
+（[@Adminiuga] - [#45450]）（[light docs]）
 
   </p>
 </details>
@@ -898,13 +745,11 @@ then the default profile would also apply the color and transition.
   <summary><b>MQTT</b></summary>
   <p>
 
-MQTT allowed passing an arbitrary speed that was not in the `speed_list`.
+MQTT 之前允许传递不在 `speed_list` 中的任意速度。
 
-With the conversion to percentages in upcoming releases, this aberration from
-the spec could not be converted to a percentage. Since it does not
-conform to the entity model, it is not possible to preserve this exception.
+随着即将发布的版本中转换为百分比，这种偏离规范的做法无法转换为百分比。由于它不符合实体模型，因此无法保留此例外。
 
-([@bdraco] - [#45445]) ([mqtt docs])
+（[@bdraco] - [#45445]）（[mqtt docs]）
 
   </p>
 </details>
@@ -913,12 +758,9 @@ conform to the entity model, it is not possible to preserve this exception.
   <summary><b>NuHeat</b></summary>
   <p>
 
-NuHeat has fully transitioned to configuration via UI. YAML configuration has
-been removed. Existing YAML configuration has already been imported
-automatically in the previous releases and can now safely be removed from your
-configuration files.
+NuHeat 已完全过渡为通过 UI 进行配置。YAML 配置已被移除。现有的 YAML 配置已在前几个版本中自动导入，现在可以安全地从您的配置文件中删除。
 
-([@bdraco] - [#45380]) ([nuheat docs])
+（[@bdraco] - [#45380]）（[nuheat docs]）
 
   </p>
 </details>
@@ -927,13 +769,11 @@ configuration files.
   <summary><b>Rheem EcoNET Water Products</b></summary>
   <p>
 
-EcoNET has swirtched over to EcoNET's new API.
+EcoNET 已切换到 EcoNET 的新 API。
 
-Water Heaters will no longer report current tank
-temperature. The add/remove vacation services are also removed,
-alternatively, you can use away mode now.
+热水器将不再报告当前水箱温度。添加/删除假期服务也已被移除，或者，您现在可以使用离家模式。
 
-([@w1ll1am23] - [#44427]) ([econet docs])
+（[@w1ll1am23] - [#44427]）（[econet docs]）
 
   </p>
 </details>
@@ -942,14 +782,11 @@ alternatively, you can use away mode now.
   <summary><b>Intents</b></summary>
   <p>
 
-The method for matching entities in intents has changed slightly to prefer
-shorter matches before ordering.
+意图中匹配实体的方法略有更改，现在优先选择较短的匹配再进行排序。
 
-This means some intents and/or entity names may need to be adjusted to maintain
-consistency in some edge cases. For most uses, this should only improve
-the quality of matches.
+这意味着某些意图和/或实体名称可能需要调整，以在某些边缘情况下保持一致性。对于大多数用途，这只会提高匹配质量。
 
-([@CtrlZvi] - [#43672])
+（[@CtrlZvi] - [#43672]）
 
   </p>
 </details>
@@ -958,471 +795,469 @@ the quality of matches.
   <summary><b>Obihai</b></summary>
   <p>
 
-The `last_caller_info` sensor now has the leading `'' ` (quotes and space) removed
-as those were not needed and were randomly provided by the Obihai device.
+`last_caller_info` 传感器现在移除了开头的 `'' `（引号和空格），因为它们并非必需，且是由 Obihai 设备随机提供的。
 
-So previously the state would be `'' 8185551212` now it is `8185551212`
+因此，之前的状态是 `'' 8185551212`，现在是 `8185551212`
 
-([@dshokouhi] - [#44768])
+（[@dshokouhi] - [#44768]）
 
   </p>
 </details>
 
-## Farewell to the following
+## 告别以下内容
+以下集成已被移除：
 
-The following integrations have been removed:
+- **PTVSD**（[@frenck] - [#44748]）
 
-- **PTVSD** ([@frenck] - [#44748])
-
-## All changes
+## 所有变更
 
 <details>
-  <summary>Click to see all changes!</summary>
+  <summary>点击查看所有变更！</summary>
 
-- Bumped version to 2021.2.0dev0 ([@frenck] - [#44647])
-- Upgrade sendgrid to 6.4.8 ([@fabaff] - [#44646]) ([sendgrid docs])
-- Add yeelight service to enable disable music mode ([@zewelor] - [#44533]) ([yeelight docs])
-- Upgrade colorlog to 4.6.2 ([@fabaff] - [#44652])
-- Add AirNow Integration ([@asymworks] - [#40091]) ([airnow docs]) ([sensor docs]) (new-integration)
-- Upgrade vsure to 1.6.1 ([@frenck] - [#44657]) ([verisure docs])
-- Device automation config error message improvements ([@scop] - [#44656]) ([deconz docs]) ([sensor docs])
-- Upgrade feedparser to 6.0.2 ([@frenck] - [#44683]) ([feedreader docs])
-- Upgrade pubnubsub-handler to 1.0.9 ([@mkeesey] - [#44542]) ([wink docs])
-- Upgrade codespell to 2.0.0 ([@scop] - [#44695]) ([homematicip_cloud docs]) ([rflink docs])
-- Bump elkm1-lib to 0.8.10 ([@gwww] - [#44714]) ([elkm1 docs])
-- Upgrade pytz to >=2020.5 ([@fabaff] - [#44702])
-- Bump upb-lib to 0.4.12 ([@gwww] - [#44721]) ([upb docs])
-- Upgrade sqlalchemy to 1.3.22 ([@fabaff] - [#44698]) ([recorder docs]) ([sql docs])
-- Add device info to Météo-France ([@oncleben31] - [#44457]) ([meteo_france docs])
-- Add Chinese (Hong Kong) to Google Cloud TTS ([@hung2kgithub] - [#44689]) ([google_cloud docs])
-- Use the async_call context in result of call_service ([@jcronq] - [#44458]) ([websocket_api docs])
-- Upgrade slixmpp to 1.6.0 ([@fabaff] - [#44693]) ([xmpp docs])
-- Upgrade pyowm to 3.1.1 ([@fabaff] - [#44706]) ([openweathermap docs])
-- Do not restore unavailable state for august locks ([@bdraco] - [#44722]) ([august docs])
-- Add Python 3.9 to CI ([@frenck] - [#41373])
-- Updated certifi to >=2020.12.5 ([@fabaff] - [#44701])
-- Increase test coverage for Nest SDM integration ([@allenporter] - [#44718]) ([nest docs])
-- Drop Python 3.7 support ([@frenck] - [#43805]) (breaking-change)
-- Upgrade alpha-vantage to 2.3.1 ([@fabaff] - [#44705]) ([alpha_vantage docs])
-- Upgrade volkszaehler to 0.2.1 ([@fabaff] - [#44703]) ([volkszaehler docs])
-- Add turn_on and turn_off to gree climate component ([@cmroche] - [#43207]) ([gree docs])
-- Fix Gree climate turn on/off ([@frenck] - [#44731]) ([gree docs])
-- Fix AccuWeather condition mapping ([@firstof9] - [#44710]) ([accuweather docs])
-- Update pyhomematic to 0.1.71 ([@danielperna84] - [#44732]) ([homematic docs])
-- Upgrade sentry-sdk to 0.19.5 ([@frenck] - [#44738]) ([sentry docs])
-- Upgrade debugpy to 1.2.1 ([@frenck] - [#44737]) ([debugpy docs])
-- Upgrade pre-commit to 2.9.3 ([@frenck] - [#44740])
-- Bump locationsharinglib to 4.1.5 ([@MartinHjelmare] - [#44742]) ([google_maps docs])
-- Drop asynctest ([@frenck] - [#44746]) ([abode docs]) ([accuweather docs]) ([acmeda docs]) ([adguard docs]) ([advantage_air docs])
-- Remove deprecated PTVSD integration ([@frenck] - [#44748]) (breaking-change)
-- Resolve nest pub/sub subscriber token refresh issues ([@allenporter] - [#44686]) ([nest docs])
-- Update surepy to v0.4.0 ([@insertjokehere] - [#44556]) ([surepetcare docs])
-- Add tado zone binary sensors ([@Noltari] - [#44576]) ([tado docs]) (breaking-change)
-- Support google assistant stopping for assumed state covers ([@elupus] - [#44266]) ([google_assistant docs])
-- Fix Soma integration reload ([@badguy99] - [#44750]) ([soma docs])
-- Add RFXtrx Rfy venetian blinds tilt control ([@dzukero] - [#44309]) ([rfxtrx docs])
-- Add service to lock/unlock Sure Petcare pet flaps ([@insertjokehere] - [#44557]) ([surepetcare docs])
-- Reconnect mochad light on on/off command ([@migube] - [#44507]) ([mochad docs])
-- Update xknx to 0.16.0 ([@farmio] - [#44749]) ([knx docs]) (breaking-change)
-- Bump PyTado to 0.10.0 ([@Noltari] - [#44770]) ([tado docs])
-- Bump dessant/lock-threads from v2.0.1 to v2.0.3 (@dependabot] - [#44806])
-- Update to denonavr version 0.9.10 ([@scarface-4711] - [#44791]) ([denonavr docs])
-- Bumo pyroon version to 0.0.30 ([@pavoni] - [#44800]) ([roon docs])
-- Bump pyobihai ([@dshokouhi] - [#44768]) ([obihai docs])
-- Drop remaining Python < 3.8 support ([@scop] - [#44743]) ([plex docs]) ([webostv docs])
-- Fix race when handling MQTT discovery messages ([@emontnemery] - [#44730]) ([mqtt docs])
-- Change WHITELIST to ALLOWLIST for websockets ([@KTibow] - [#44766]) ([websocket_api docs])
-- Add more debug details to running timeouts ([@pvizeli] - [#43644])
-- Cleanup timeouts values for Shelly ([@chemelli74] - [#44790]) ([shelly docs])
-- Add myself to codeowners for Shelly ([@chemelli74] - [#44814]) ([shelly docs])
-- Try to fix flaky Risco test ([@OnFreund] - [#44788]) ([risco docs])
-- Add device entry id to events ([@elupus] - [#44407]) ([rfxtrx docs])
-- Fix Fan support in nest climate by adding HVAC_MODE_FAN_ONLY support ([@allenporter] - [#44203]) ([nest docs])
-- Add Ondilo ico integration ([@JeromeHXP] - [#44728]) ([ondilo_ico docs]) (new-integration)
-- Adjust system info for lovelace with multiple dashboards ([@ludeeus] - [#44796]) ([lovelace docs])
-- Updated Ondilo translation files to remove title ([@JeromeHXP] - [#44824]) ([ondilo_ico docs])
-- Move RainMachine services to entity services ([@bachya] - [#44139]) ([rainmachine docs]) (breaking-change)
-- Add logbook and device trigger platforms to Shelly ([@thecode] - [#44020]) ([shelly docs])
-- Add nearest method to get data for Airly integration ([@bieniu] - [#44288]) ([airly docs])
-- Generate switches for harmony activities automatically ([@mkeesey] - [#42331]) ([harmony docs]) (new-platform)
-- Bump caldav version to 0.7.1 ([@chpego] - [#44815]) ([caldav docs])
-- Complete device and entity registry type hints ([@scop] - [#44406])
-- Propose an integration quality for nest SDM integration ([@allenporter] - [#44755]) ([nest docs])
-- Bump codecov/codecov-action from v1.1.1 to v1.2.0 (@dependabot] - [#44836])
-- Bump actions/upload-artifact from v2.2.1 to v2.2.2 (@dependabot] - [#44835])
-- Add support for reordering Shopping List Items via Drag and Drop ([@ShaneQi] - [#41585]) ([shopping_list docs])
-- Add Vicare set mode service ([@oischinger] - [#44563])
-- Better general/fallback error message and traceback for unknown config errors ([@scop] - [#44655])
-- Patch Shelly test setting up entry ([@balloob] - [#44842]) ([shelly docs])
-- Fix opentherm_gw firmware version in device registry ([@mvn23] - [#44756]) ([opentherm_gw docs])
-- Avoid Ps4 doing I/O during tests ([@balloob] - [#44845]) ([ps4 docs]) ([shelly docs])
-- Add MQTT Number ([@dgomes] - [#44739]) ([mqtt docs])
-- Support dynamic Google Cast groups ([@emontnemery] - [#44484]) ([cast docs])
-- Address late review of ondilo_ico ([@JeromeHXP] - [#44837]) ([ondilo_ico docs])
-- Improve MQTT number test coverage ([@emontnemery] - [#44870]) ([mqtt docs])
-- Bump pychromecast to 7.7.2 ([@emontnemery] - [#44871]) ([cast docs])
-- Bump codecov/codecov-action from v1.2.0 to v1.2.1 (@dependabot] - [#44869])
-- Generate nest images thumbnails from events ([@allenporter] - [#44638]) ([nest docs])
-- Fix notion bridge id update device registry identifier usage ([@scop] - [#44872]) ([notion docs])
-- Revert "Revert "Bump pypck to 0.7.8"" ([@frenck] - [#44885]) ([lcn docs])
-- Bump pydaikin version to 2.4.1 ([@emufan] - [#44888]) ([daikin docs])
-- Make DeviceRegistry.async_get_device connections arg optional ([@scop] - [#44897])
-- Homekit has two types ([@balloob] - [#44879]) ([zeroconf docs])
-- Rewrite Plex tests to use mocked payloads ([@jjlawren] - [#44044]) ([plex docs])
-- Improve device registry type hints ([@scop] - [#44919])
-- Correct Plugwise sensor scaling ([@bouwew] - [#44344]) ([plugwise docs])
-- Update nexia to 0.9.5 ([@bdraco] - [#44924]) ([nexia docs])
-- Implement support for additional ecobee hold modes ([@jamincollins] - [#40520]) ([ecobee docs]) (breaking-change)
-- Use parent_id to find cause of logbook events with new contexts ([@chishm] - [#44416]) ([logbook docs])
-- Upgrade discord.py to 1.6.0 ([@fabaff] - [#44941]) ([discord docs])
-- Upgrade youtube_dl to 2021.01.03 ([@fabaff] - [#44942]) ([media_extractor docs])
-- Fix media renderers without volume control ([@ocampana] - [#44874]) ([dlna_dmr docs])
-- Prefix versions in system health ([@ludeeus] - [#44921]) ([hassio docs]) ([homeassistant docs])
-- Add torrent id to Transmission events ([@JPHutchins] - [#44187]) ([transmission docs])
-- Fix Netatmo climate boost for valves ([@cgtobi] - [#44957]) ([netatmo docs])
-- Add MQTT Number (non optimistic) ([@dgomes] - [#44883]) ([mqtt docs])
-- Remove script/test ([@scop] - [#44967])
-- Helpers type hint improvements ([@scop] - [#44964])
-- Move MQTT entity helpers to separate file ([@emontnemery] - [#44838]) ([mqtt docs])
-- Deduplicate MQTT entity discovery code ([@emontnemery] - [#44970]) ([mqtt docs])
-- Add pressure forecast to HA weather entity model ([@bchastain] - [#44965]) ([weather docs])
-- Add zwave to ozw migration ([@MartinHjelmare] - [#39081]) ([ozw docs]) ([zwave docs])
-- Add MQTT base entity ([@emontnemery] - [#44971]) ([mqtt docs])
-- Upgrade requests to 2.25.1 ([@BKPepe] - [#44989])
-- Improve nest client error handling using newest library ([@allenporter] - [#44998]) ([nest docs])
-- Add stop support to openzwave (mqtt) cover ([@clook] - [#44622]) ([ozw docs])
-- Improve unifi performance with many devices ([@bdraco] - [#45006]) ([unifi docs])
-- Add config flow for somfy_mylink ([@bdraco] - [#44977]) ([somfy_mylink docs])
-- Warn users when their HomeKit configuration may be unstable ([@bdraco] - [#44999]) ([homekit docs])
-- Include current version in updater log output ([@spacegaier] - [#45022]) ([updater docs])
-- Use the camera UUID as the entity unique id ([@rfleming71] - [#44937]) ([uvc docs])
-- Add zwave_js integration ([@cgarwood] - [#45020]) ([zwave_js docs]) (new-integration)
-- Shutdown asyncio http server within 10 seconds ([@agners] - [#45033]) ([http docs])
-- Increase timeout to avoid killing the core during shutdown ([@agners] - [#45029])
-- Remove empty schema ([@balloob] - [#45044])
-- Remove safe mode from HomeKit ([@bdraco] - [#45028]) ([homekit docs])
-- Bump zwave-js-server-python to 0.7.0 ([@cgarwood] - [#45045]) ([zwave_js docs])
-- Repair flaky and broken stream tests in test_hls.py, and turn back on ([@allenporter] - [#45025]) ([stream docs])
-- Fix vacuums that do not support start with homekit ([@bdraco] - [#45030]) ([homekit docs])
-- Mark YAML support for August deprecated ([@bdraco] - [#45039]) ([august docs]) (breaking-change)
-- Update roomba config flow to walk users through pairing ([@bdraco] - [#45037]) ([roomba docs]) (breaking-change)
-- Add availability_mode "all" and "any" to MQTT entities ([@emontnemery] - [#44987]) ([mqtt docs])
-- Add zwave_js init module tests ([@MartinHjelmare] - [#45048]) ([zwave_js docs])
-- Add 100% tests coverage for Shelly cover and switch platforms ([@thecode] - [#45001]) ([shelly docs])
-- Add Shelly RGB devices management ([@chemelli74] - [#43993]) ([shelly docs])
-- Drop awarecan from codeowners ([@balloob] - [#45049]) ([aws docs]) ([nest docs])
-- Cleanups for somfy_mylink ([@bdraco] - [#45026]) ([somfy_mylink docs])
-- Fix tests for input_datetime ([@spacegaier] - [#45055]) ([input_datetime docs])
-- Default `input_datetime` to current date ([@spacegaier] - [#45052]) ([input_datetime docs])
-- Add switch platform to zwave_js ([@cgarwood] - [#45046]) ([zwave_js docs]) (new-platform)
-- Add name to ignored entries ([@balloob] - [#45051]) ([config docs])
-- Fix docstring in zwave_js switch test ([@cgarwood] - [#45076]) ([zwave_js docs])
-- Bump Z-Wave JS to 0.7.1 ([@balloob] - [#45080]) ([zwave_js docs])
-- Cloud: Add web socket API to pick default TTS language ([@balloob] - [#45064]) ([cloud docs])
-- Clear cached nest event images after expiration ([@allenporter] - [#44956]) ([nest docs])
-- Roomba cleanups ([@bdraco] - [#45097]) ([roomba docs])
-- Allow any parameter of a light profile as an optional parameter ([@Adminiuga] - [#44079]) ([light docs])
-- Add device class attribute to tado humidity sensor state ([@ErnstEeldert] - [#45084]) ([tado docs])
-- Follow Axis library changes and improve tests ([@Kane610] - [#44126]) ([axis docs])
-- Soma: fix battery drain issue caused by excess update requests ([@badguy99] - [#45104]) ([soma docs])
-- Add additional roku model to discovery ([@bdraco] - [#45103]) ([roku docs])
-- Do not try to connect to disabled ESPHome devices. ([@jesserockz] - [#45092]) ([esphome docs])
-- Move Plex->Sonos playback to built-in service ([@jjlawren] - [#45066]) ([plex docs]) ([sonos docs]) (breaking-change)
-- Correct zwave_js value changed callback signature ([@MartinHjelmare] - [#45110]) ([zwave_js docs])
-- Add config_flow and stream selection to foscam ([@skgsergio] - [#41429]) ([foscam docs])
-- Allow input_number entity_id as for numeric_state trigger thresholds ([@Adminiuga] - [#45091]) ([homeassistant docs])
-- Add zwave_js light platform tests ([@MartinHjelmare] - [#45107]) ([zwave_js docs])
-- Filter some Alexa reports that are duplicate ([@balloob] - [#45093]) ([alexa docs])
-- Expose selected Netatmo schedule ([@cgtobi] - [#45077]) ([netatmo docs])
-- Add start torrent and stop torrent service for transmission integration ([@royto] - [#43920]) ([transmission docs])
-- Change attribute key for Lutron cover to lutron_integration_id ([@TimothyLeeAdams] - [#45114]) ([lutron docs]) (breaking-change)
-- Starline OBD information ([@Anonym-tsk] - [#37608]) ([starline docs])
-- Add energy and power sensor tests & fix device_class ([@Petro31] - [#45122]) ([zwave_js docs])
-- Add support for discovery via DHCP ([@bdraco] - [#45087]) (new-integration)
-- Remove from_state from alarm device triggers ([@emontnemery] - [#45127]) ([alarm_control_panel docs])
-- Get A/V info for Onkyo receivers ([@OnFreund] - [#34477]) ([onkyo docs])
-- Mark YAML support for DoorBird deprecated ([@bdraco] - [#45139]) ([doorbird docs]) (breaking-change)
-- Remove YAML support from harmony ([@bdraco] - [#45140]) ([harmony docs]) (breaking-change)
-- Rework Proxmoxve to use a DataUpdateCoordinator ([@Corbeno] - [#45068]) ([proxmoxve docs])
-- Migrate to maxcube-api 0.3.0 version ([@unaiur] - [#45126]) ([maxcube docs])
-- Add pressure to OWM forecast data ([@bchastain] - [#43843]) ([openweathermap docs]) ([weather docs])
-- Remove beta tag from Tasmota integration ([@emontnemery] - [#45153]) ([tasmota docs])
-- Downgrade dhcp log message error message when running without CAP_NET_RAW ([@bdraco] - [#45157]) ([dhcp docs])
-- Fix zwave_js adding not fully interviewed nodes ([@marcelveldt] - [#45162]) ([zwave_js docs])
-- Bump Z-Wave JS Server Python to 0.9.0 ([@balloob] - [#45181]) ([zwave_js docs])
-- Auto-create friendly name for persistent notifications ([@spacegaier] - [#42427]) ([persistent_notification docs])
-- Only add Netatmo climate schedule attribute if not None ([@cgtobi] - [#45176]) ([netatmo docs])
-- Add binary_sensor platform to zwave_js ([@marcelveldt] - [#45081]) ([zwave_js docs]) (new-platform)
-- Add WebSocket API Foundation for zwave_js ([@cgarwood] - [#45151]) ([zwave_js docs])
-- Remove service and config schemas from foscam ([@skgsergio] - [#45154]) ([foscam docs])
-- Bump zwave-js-server-python to 0.10.0 ([@MartinHjelmare] - [#45189]) ([zwave_js docs])
-- Improve dhcp discovery for somfy_mylink to handle multiple devices ([@bdraco] - [#45166]) ([somfy_mylink docs])
-- Fix Typo in Onkyo A/V info ([@OnFreund] - [#45194]) ([onkyo docs])
-- Fix exception when trying to configure an ignored somfy mylink ([@bdraco] - [#45198]) ([somfy_mylink docs])
-- Normalise unique ID in Axis integration ([@Kane610] - [#45203]) ([axis docs])
-- Discover devices from device_trackers with router sources ([@bdraco] - [#45160]) ([device_tracker docs]) ([dhcp docs]) ([unifi docs])
-- Add support for discovering individual roombas ([@bdraco] - [#45200]) ([roomba docs])
-- Add DHCP discovery support to Axis integration ([@Kane610] - [#45167]) ([axis docs])
-- Handle older Izone controller ([@Swamp-Ig] - [#45218]) ([izone docs])
-- Add dhcp discovery to squeezebox ([@bdraco] - [#45210]) ([squeezebox docs])
-- Add DHCP discovery to Toon ([@frenck] - [#45222]) ([toon docs])
-- Add lock platform to zwave_js ([@raman325] - [#45175]) ([zwave_js docs]) (new-platform)
-- Move switcher_kis services to entity services ([@thecode] - [#45204]) ([switcher_kis docs])
-- Prettier Zeroconf discovery name for Axis devices ([@Kane610] - [#45216]) ([axis docs])
-- Bump zwave-js-server-python to 0.11.0 ([@MartinHjelmare] - [#45231]) ([zwave_js docs])
-- Create shortcuts for config entry parameters in Axis device ([@Kane610] - [#45233]) ([axis docs])
-- Add Homekit discovery for iZone ([@Swamp-Ig] - [#45223]) ([izone docs])
-- Bump pycomfoconnect to 0.4 ([@chmielowiec] - [#45201]) ([comfoconnect docs])
-- Switch somfy to zeroconf discovery ([@bdraco] - [#45158]) ([somfy docs])
-- Bump mychevy version to 2.1.0 ([@sdague] - [#44810]) ([mychevy docs])
-- Fix the use of muted volume if not previously set in mpd ([@kstaniek] - [#45018]) ([mpd docs])
-- Bump google-nest-sdm to 0.2.9 ([@allenporter] - [#45244]) ([nest docs])
-- Re-add support for input_number as source of filter integration ([@dgomes] - [#45245]) ([filter docs])
-- Add dhcp discovery properties to mikrotik ([@bdraco] - [#45205]) ([mikrotik docs])
-- Prefill the ip address for powerwall discovery ([@bdraco] - [#45209]) ([powerwall docs])
-- Use dispatcher for unifi heartbeat tracking ([@bdraco] - [#45211]) ([unifi docs])
-- Use standard device tracker attributes for "ip" and "mac" in Mikrotik ([@bdraco] - [#45255]) ([mikrotik docs]) (breaking-change)
-- Improve dyson code ([@shenxn] - [#45172]) ([dyson docs])
-- Make DHCP discovery ignore self assigned ip addresses ([@bdraco] - [#45256]) ([dhcp docs])
-- Add preheater current power to comfoconnect ([@hsmade] - [#44083]) ([comfoconnect docs])
-- Add device classes to Dyson sensors ([@shenxn] - [#45264]) ([dyson docs])
-- Update Tibber library, pyTibber==0.16.1 ([@Danielhiversen] - [#45263]) ([tibber docs])
-- Bump pypck to 0.7.9 ([@alengwenus] - [#45267]) ([lcn docs])
-- more graceful shutdown in the presence of a proxy_stream ([@jlvaillant] - [#45246])
-- Update gogogate2 to be async ([@bdraco] - [#42066]) ([gogogate2 docs])
-- Improve Roon media player play_media ([@pavoni] - [#45221]) ([roon docs]) (breaking-change)
-- Add climate platform to zwave_js ([@raman325] - [#45177]) ([zwave_js docs]) (new-platform)
-- Sanitize user-agent in wrong_login message ([@gregod] - [#45251]) ([http docs])
-- Fix error with Axis light events without representation in light control ([@Kane610] - [#45277]) ([axis docs])
-- Remove YAML support from nut ([@bdraco] - [#45276]) ([nut docs]) (breaking-change)
-- Rewrite dyson vacuum test ([@shenxn] - [#45265]) ([dyson docs])
-- Pyroon discovery ([@pavoni] - [#44811]) ([roon docs])
-- Add add & remove node commands to zwave_js websocket api ([@cgarwood] - [#45232]) ([zwave_js docs]) (new-integration)
-- Update xknx to 0.16.1 ([@farmio] - [#45247]) ([knx docs])
-- Allow notify services to update existing targets ([@alandtse] - [#45283]) ([notify docs])
-- Generics and other type hint improvements ([@scop] - [#45250])
-- Bump hatasmota to 0.2.5 ([@emontnemery] - [#45297]) ([tasmota docs])
-- Use methods available to verify link local address ([@Kane610] - [#45309]) ([dhcp docs])
-- Rewrite dyson fan test ([@shenxn] - [#45295]) ([dyson docs])
-- Disable pytest enabled in vscode default settings ([@balloob] - [#45317])
-- Include config entry id in zwave_js signal names ([@kpine] - [#45282]) ([zwave_js docs])
-- Add node_status websocket API command to zwave_js ([@cgarwood] - [#45325]) ([zwave_js docs])
-- Replace outdated / closed URL for reporting HA startup blocks ([@spacegaier] - [#45334])
-- Move device tracker scanner attributes to ScannerEntity ([@MartinHjelmare] - [#45312]) ([device_tracker docs])
-- Switch dhcp to use async sniff for faster shutdown ([@bdraco] - [#45339]) ([dhcp docs])
-- bump libs for zha ([@dmulcahey] - [#45345]) ([zha docs])
-- Update .pre-commit-config.yaml to prevent loops between isort and black ([@mduran80] - [#45321])
-- Add permanent_hold attribute to Honeywell climate ([@cgarwood] - [#45341]) ([honeywell docs])
-- Repair stream test_recorder.py and mark not flaky ([@allenporter] - [#45054]) ([stream docs])
-- Add empty password support to pi-hole ([@shenxn] - [#37958]) ([pi_hole docs])
-- Add default URL to zwave_js config flow ([@cgarwood] - [#45366]) ([zwave_js docs])
-- Remove yeelight init dispatcher on unloading ([@shenxn] - [#45359]) ([yeelight docs])
-- Increase update interval in AccuWeather integration ([@bieniu] - [#44984]) ([accuweather docs])
-- Replace strange "dict logic" in AirVisual pollutant level sensors (1 of 2) ([@bachya] - [#44868]) ([airvisual docs])
-- Introduce reauthentication flow to UniFi integration ([@Kane610] - [#45360]) ([unifi docs])
-- Wait for all triggers when one fails to attach ([@bdraco] - [#45361]) ([automation docs])
-- Change Dyson PureCoolLink fan speeds to adhere the standard ([@shenxn] - [#45331]) ([dyson docs]) (breaking-change)
-- Fix test_wait_template_with_utcnow ([@bdraco] - [#45356])
-- Switch frequently used unifi controller properties to attributes ([@bdraco] - [#45365]) ([unifi docs])
-- Prevent isort from modifying files formatted with black and causing pipeline to fail ([@mduran80] - [#45371])
-- Add DemoCover with only tilt controls ([@iMicknl] - [#45228]) ([demo docs])
-- Bump pyVicare to 0.2.5 ([@oischinger] - [#45301]) ([vicare docs]) (breaking-change)
-- Fix memory leak in dhcp integration ([@bdraco] - [#45378]) ([dhcp docs])
-- Fix yeelight brightness in music mode ([@shenxn] - [#45358]) ([yeelight docs])
-- Remove YAML support from myq ([@bdraco] - [#45375]) ([myq docs]) (breaking-change)
-- Bump required hyperion-py version ([@dermotduffy] - [#45385]) ([hyperion docs])
-- Format SNMP sensor data which are not strings/counters ([@RomRider] - [#44823]) ([snmp docs])
-- Revert "Update .pre-commit-config.yaml to prevent loops between isort and black" ([@frenck] - [#45391])
-- Revert "Update azure-pipelines-ci.yml to enable black mode in isort" ([@frenck] - [#45390])
-- Separate Plex/Sonos cross-integration tests ([@jjlawren] - [#45370]) ([plex docs]) ([sonos docs])
-- Don't update systemmonitor static boot time timestamp ([@Ebbe] - [#45165]) ([systemmonitor docs])
-- Introduce reauthentication flow to Axis integration ([@Kane610] - [#45307]) ([axis docs])
-- Treat Huawei LTE response error code -1 as apparently unsupported ([@scop] - [#45304]) ([huawei_lte docs])
-- Add SSDP discovery to unifi ([@bdraco] - [#45364]) ([unifi docs])
-- Rewrite dyson sensor test ([@shenxn] - [#45382]) ([dyson docs])
-- Remove YAML support from nexia ([@bdraco] - [#45379]) ([nexia docs]) (breaking-change)
-- Remove YAML support from hunterdouglas_powerview ([@bdraco] - [#45376]) ([hunterdouglas_powerview docs]) (breaking-change)
-- Remove YAML support from rachio ([@bdraco] - [#45383]) ([rachio docs]) (breaking-change)
-- Stop update_coordinator schedule refresh when HA is stopping ([@thecode] - [#45338])
-- Bump hatasmota to 0.2.6 ([@emontnemery] - [#45403]) ([tasmota docs])
-- Remove YAML support from powerwall ([@bdraco] - [#45381]) ([powerwall docs]) (breaking-change)
-- Fix zwave_js climate entity temperature unit ([@raman325] - [#45377]) ([zwave_js docs])
-- Upgrade TwitterAPI to 2.6.3 ([@fabaff] - [#45415]) ([twitter docs])
-- Upgrade pylast to 4.1.0 ([@fabaff] - [#45413]) ([lastfm docs])
-- Bump hass-nabucasa 0.41.0 ([@pvizeli] - [#45422]) ([cloud docs])
-- Upgrade sendgrid to 6.5.0 ([@fabaff] - [#45412]) ([sendgrid docs])
-- Slightly improve error message in case of duplicate entity IDs ([@spacegaier] - [#45424]) ([config docs])
-- Add KNX service event_register ([@farmio] - [#45248]) ([knx docs]) (breaking-change)
-- Rewrite dyson init test ([@shenxn] - [#45409]) ([dyson docs])
-- Add cover platform to zwave js ([@firstof9] - [#45193]) ([zwave_js docs]) (new-platform)
-- Clarify ConfigEntryNotReady log ([@chemelli74] - [#45425])
-- Bump zwave-js-server-python to 0.12.0 ([@cgarwood] - [#45438]) ([zwave_js docs])
-- Basic logbook support for deCONZ events ([@Kane610] - [#45400]) ([deconz docs])
-- Fix hs_color crashing when activating scenes in deCONZ on color_temp lights ([@Kane610] - [#45159]) ([deconz docs])
-- Introduce reauth flow to deCONZ ([@Kane610] - [#45443]) ([deconz docs])
-- Base deCONZ group supported features on the sum of all its lights ([@Kane610] - [#45440]) ([deconz docs])
-- Add zwave-js fan platform ([@firstof9] - [#45439]) ([zwave_js docs]) (new-platform)
-- Option to select what video source Axis camera should use ([@Kane610] - [#45268]) ([axis docs])
-- Add a one touch pairing config flow for lutron caseta ([@bdraco] - [#45136]) ([lutron_caseta docs])
-- Always apply default light profiles, unless a profile is given ([@Adminiuga] - [#45450]) ([light docs]) (breaking-change)
-- Disconnect Hyperion client in error conditions ([@dermotduffy] - [#45411]) ([hyperion docs])
-- Upgrade aiolifx to 0.6.9 ([@amelchio] - [#45448]) ([lifx docs])
-- Remove the ability for mqtt to set speeds that are not in the speed_list ([@bdraco] - [#45445]) ([mqtt docs]) (breaking-change)
-- Step Axis integration to platinum score on Integration Quality Scale ([@Kane610] - [#45442]) ([axis docs])
-- Remove YAML support from nuheat ([@bdraco] - [#45380]) ([nuheat docs]) (breaking-change)
-- Subscribe only to valid MQTT discovery topics ([@emontnemery] - [#45456]) ([mqtt docs])
-- Fix flaky SRP_Energy test ([@balloob] - [#45471]) ([srp_energy docs])
-- Truncate MQTT payload in debug messages to 8kB ([@emontnemery] - [#45465]) ([mqtt docs])
-- Rewrite dyson air quality tests ([@shenxn] - [#45466]) ([dyson docs])
-- Add SSDP discovery support to Axis integration ([@Kane610] - [#45474]) ([axis docs])
-- Add support for zwave_js lock services ([@raman325] - [#45451]) ([zwave_js docs])
-- Remove YAML support from tado ([@bdraco] - [#45384]) ([tado docs]) (breaking-change)
-- Upgrade youtube_dl to version 2021.01.16 ([@BKPepe] - [#45484]) ([media_extractor docs])
-- Improve Axis tests following late review in SSDP PR ([@Kane610] - [#45489]) ([axis docs])
-- Rewrite dyson climate tests ([@shenxn] - [#45493]) ([dyson docs])
-- Bump pyWeMo to 0.6.1 ([@esev] - [#45501]) ([wemo docs])
-- Fix for radiotherm component stall ([@vinnyfuria] - [#45482]) ([radiotherm docs])
-- Update xknx to 0.16.2 ([@farmio] - [#45511]) ([knx docs])
-- Use image proxy in volumio media browser ([@OnFreund] - [#43819]) ([volumio docs])
-- Bump actions/stale from v3.0.14 to v3.0.15 (@dependabot] - [#45516])
-- Bump Z-Wave JS Server Python to 0.13 ([@balloob] - [#45524]) ([zwave_js docs])
-- Better wait for Z-Wave to be initialized ([@balloob] - [#45520]) ([zwave_js docs])
-- Bump dependency for HomematicIP Cloud to 0.13.1 ([@SukramJ] - [#45475]) ([homematicip_cloud docs])
-- Fix Tado fallback modes (overlay) ([@Savjee] - [#44665]) ([tado docs])
-- Add version to hassfest for custom integrations ([@ludeeus] - [#45523])
-- Add WiLight Fan ([@leofig-rj] - [#39541]) ([wilight docs]) (new-platform)
-- Add zwave_js ZWavePropertyBinarySensory ([@itewk] - [#45504]) ([zwave_js docs])
-- Fix Roon play_media ([@pavoni] - [#45532]) ([roon docs])
-- Tibber, fix spreading requests ([@Danielhiversen] - [#45533]) ([tibber docs])
-- Improve zwave_js light targetvalue vs currentValue selection ([@marcelveldt] - [#45477]) ([zwave_js docs])
-- Increase stalebot operations per run ([@frenck] - [#45548])
-- Clean up unnecessary method from Netatmo code ([@cgtobi] - [#45546]) ([netatmo docs])
-- Improve Slack notify component ([@cdce8p] - [#45479]) ([slack docs])
-- Fix Vera race condition on start ([@pavoni] - [#45535]) ([vera docs])
-- Add better message to deCONZ event logbook when information is available ([@Kane610] - [#45545]) ([deconz docs])
-- Add tado service set temperature offset ([@north3221] - [#45014]) ([tado docs])
-- Upgrade econet to use new API ([@w1ll1am23] - [#44427]) ([econet docs]) (breaking-change)
-- Add an HTTP view to dump the Z-Wave JS state ([@balloob] - [#45452]) ([http docs]) ([zwave_js docs])
-- Fix Hyperion brightness setting ([@starkillerOG] - [#45335]) ([hyperion docs])
-- Set hyperion icon to lightbulb when off ([@starkillerOG] - [#45351]) ([hyperion docs])
-- Add support for Discord embed in messages ([@popboxgun] - [#44986]) ([discord docs])
-- Bump python-velbus version to 2.1.2 ([@Cereal2nd] - [#45553]) ([velbus docs])
-- Add "significant change" base ([@balloob] - [#45555]) ([binary_sensor docs]) ([sensor docs])
-- Upgrade shodan to 1.25.0 ([@fabaff] - [#45560]) ([shodan docs])
-- Limit data sending to Alexa to significant changes ([@balloob] - [#45563]) ([alexa docs])
-- Changes to filename and path validation ([@ludeeus] - [#45529]) ([downloader docs]) ([lovelace docs]) ([media_source docs]) ([python_script docs])
-- Added command templates for the mqtt climate component. ([@radovanbauer] - [#44976]) ([mqtt docs])
-- Don't parse previous messages when UniFi connection state change to available ([@Kane610] - [#45544]) ([unifi docs])
-- Bump plexapi to 4.3.0 ([@jjlawren] - [#45567]) ([plex docs])
-- Update ZHA dependencies ([@Adminiuga] - [#45569]) ([zha docs])
-- Upgrade pillow to 8.1.0 ([@frenck] - [#45574])
-- Fix zwave_js Color Switch Device Type discovery for RGB dimmers ([@kpine] - [#45571]) ([zwave_js docs])
-- Bump httplib2 in google and remember_the_milk ([@bdraco] - [#45578]) ([google docs]) ([remember_the_milk docs])
-- Upgrade pytest to 6.2.2 ([@frenck] - [#45572])
-- Upgrade coverage to 5.4 ([@frenck] - [#45570])
-- Tweak stale policies ([@frenck] - [#45568])
-- Add support for homekit_controller secondary entities like power usage ([@Jc2k] - [#44013]) ([homekit_controller docs])
-- Add gen3 Hue remote to deCONZ device trigger ([@Kane610] - [#45581]) ([deconz docs])
-- Remove hyperion entry from registry only when instances are fully removed ([@dermotduffy] - [#44488]) ([hyperion docs])
-- Add significant change filtering to Google ([@balloob] - [#45566]) ([google_assistant docs]) ([sensor docs]) ([switch docs])
-- Add device metadata for Google Assistant ([@deiger] - [#45507]) ([google_assistant docs])
-- Light significant changes + sensor tweaks ([@balloob] - [#45583]) ([light docs]) ([sensor docs])
-- Do not reset ble tracker adapter to read battery ([@guillempages] - [#44229]) ([bluetooth_le_tracker docs])
-- Extend add_update_listener support to bound methods ([@jpcornil-git] - [#44238])
-- Remove tuya/climate precision property override ([@ollo69] - [#44148]) ([tuya docs])
-- Add support for EDS0068 onewire sensor ([@sampod] - [#44029]) ([onewire docs])
-- Round Mold Indicator attributes ([@yuvalabou] - [#43622]) ([mold_indicator docs])
-- Add tilt functionality to Velux covers ([@pawlizio] - [#43669]) ([velux docs])
-- Avoid proxied Roku images during internal requests ([@ctalkington] - [#43547]) ([roku docs])
-- Add reminder support to todoist.new_task service ([@matejdro] - [#44142]) ([todoist docs])
-- Add support for Pico and Shade remotes to Lutron Caseta ([@bdraco] - [#45315]) ([lutron_caseta docs])
-- Refactor slack tests ([@cdce8p] - [#45561]) ([slack docs])
-- Add zwave_js add-on config flow support ([@MartinHjelmare] - [#45552]) ([zwave_js docs])
-- Add temperature step size for generic_thermostat ([@spacegaier] - [#41972]) ([generic_thermostat docs])
-- Add selectors for text and arbitrary objects ([@thomasloven] - [#45112])
-- Add advanced Hyperion entities ([@dermotduffy] - [#45410]) ([hyperion docs]) (new-platform)
-- Optimized state handling of Panasonic Viera TVs ([@thegnuu] - [#42913]) ([panasonic_viera docs])
-- Implement remote.delete_command in the Broadlink integration ([@felipediel] - [#44041]) ([broadlink docs])
-- Add check and remove temporary fix for lg soundbar eq and source list ([@bernimoses] - [#38798]) ([lg_soundbar docs])
-- Explicitly return None in Velux covers ([@frenck] - [#45596]) ([velux docs])
-- Rewrite hddtemp unittest tests to pytest ([@adriansuwala] - [#42513]) ([hddtemp docs])
-- Esphome fan direction ([@blejdfist] - [#44495]) ([esphome docs])
-- Camera Status and Motion record status ([@rfleming71] - [#44936]) ([uvc docs])
-- Fix home connect lights setting color ([@josiasmontag] - [#45470]) ([home_connect docs])
-- Bump zwave-js-server-python to 0.14.1 ([@MartinHjelmare] - [#45598]) ([zwave_js docs])
-- New methods for input_select component ([@l-mb] - [#42968]) ([input_select docs])
-- Re-architect Tile integration with new pytile ([@bachya] - [#43071]) ([tile docs])
-- Prefer shorter keys for intent matching ([@CtrlZvi] - [#43672]) (breaking-change)
-- Make sure generated slugs are not empty ([@Tho85] - [#43153])
-- Remove unwanted brightness check in zwave_js light ([@marcelveldt] - [#45597]) ([zwave_js docs])
-- Change update interval tests in AccuWeather integration ([@bieniu] - [#45562]) ([accuweather docs])
-- Add device actions for Number ([@Shulyaka] - [#44240]) ([number docs])
-- Add total energy, preheater and RMOT sensors to comfoconnect ([@chmielowiec] - [#45373]) ([comfoconnect docs])
-- Fix exception when last Shelly device is removed ([@thecode] - [#45476]) ([shelly docs])
-- Convert media_player unittest tests to pytest style ([@linebp] - [#41950]) ([media_player docs])
-- Add schema error handling to websocket_api ([@cdce8p] - [#45602]) ([websocket_api docs])
-- Add service to move camera to PTZ preset ([@joe248] - [#43083]) ([foscam docs])
-- Add Huisbaasje integration ([@denniss17] - [#42716]) ([huisbaasje docs]) (new-integration)
-- Migrate RMV to use httpx ([@cgtobi] - [#42560]) ([rmvtransport docs])
-- Add config flow to fritzbox_callmonitor ([@springstan] - [#40736]) ([fritzbox_callmonitor docs])
-- Restore the device id after deleting and re-adding an integration ([@bdraco] - [#45348])
-- Bump motionblinds to 0.4.8 ([@starkillerOG] - [#45609]) ([motion_blinds docs])
-- Update frontend to 20210127.1 ([@bramkragten] - [#45612]) ([frontend docs])
-- Add mobile_app notify ClientError handling ([@cdce8p] - [#45480]) ([mobile_app docs])
-- Fix Notion binary sensor bug due to API changes ([@bachya] - [#45616]) ([notion docs])
-- Allow Plex playback using provided playqueue ID ([@jjlawren] - [#45580]) ([plex docs]) (beta fix)
-- Add additional error handling for automation script run ([@cdce8p] - [#45613]) ([automation docs]) (beta fix)
-- Include relative path in tts get url ([@balloob] - [#45623]) ([tts docs]) (beta fix)
-- Upgrade pyyaml to 5.4.1 (CVE-2020-14343) ([@fabaff] - [#45624]) (beta fix)
-- Bump hatasmota to 0.2.7 ([@emontnemery] - [#45625]) ([tasmota docs]) (beta fix)
-- Ensure history LazyState state value is always a string ([@bdraco] - [#45644]) ([history docs]) (beta fix)
-- Update httpcore to prevent unhandled exception on dropped connection ([@bdraco] - [#45667]) (beta fix)
-- Fix removing nodes in zwave_js integration ([@marcelveldt] - [#45676]) ([zwave_js docs]) (beta fix)
-- Update frontend to 20210127.3 ([@bramkragten] - [#45679]) ([frontend docs]) (beta fix)
-- SSDP response decode: replace invalid utf-8 characters ([@vzahradnik] - [#42681]) ([ssdp docs]) (beta fix)
-- Update docker base image 2021.01.1 ([@pvizeli] - [#45697]) (beta fix)
-- Bump pysmappee to 0.2.16 ([@bsmappee] - [#45699]) ([smappee docs]) (beta fix)
-- Fix mqtt check in ozw ([@MartinHjelmare] - [#45709]) ([ozw docs]) (beta fix)
-- Updated frontend to 20210127.5 ([@bramkragten] - [#45714]) ([frontend docs]) (beta fix)
-- Bump simplisafe-python to 9.6.4 ([@bachya] - [#45716]) ([simplisafe docs]) (beta fix)
-- Fix exception when a unifi config entry is ignored ([@bdraco] - [#45735]) ([unifi docs]) (beta fix)
-- Bump awesomeversion from 21.1.3 to 21.1.6 ([@ludeeus] - [#45738]) (beta fix)
-- Update frontend to 20210127.6 ([@bramkragten] - [#45760]) ([frontend docs]) (beta fix)
-- Add timeout to lutron_caseta to prevent it blocking startup ([@bdraco] - [#45769]) ([lutron_caseta docs]) (beta fix)
-- Bump pychromecast to 8.0.0 ([@emontnemery] - [#45776]) ([cast docs]) (beta fix)
-- Ensure lutron_caseta is only discovered once ([@bdraco] - [#45792]) ([lutron_caseta docs]) (beta fix)
-- Prevent AttributError for uninitilized KNX ClimateMode ([@farmio] - [#45793]) ([knx docs]) (beta fix)
-- Bump pyatv to 0.7.6 ([@postlund] - [#45799]) ([apple_tv docs]) (beta fix)
-- Bump zwave-js-server-python to 0.14.2 ([@marcelveldt] - [#45800]) ([zwave_js docs]) (beta fix)
-- Add stop_cover service for zwave_js ([@firstof9] - [#45805]) ([zwave_js docs]) (beta fix)
-- Fix shutdown deadlock with run_callback_threadsafe ([@bdraco] - [#45807]) (beta fix)
-- Search all endpoints for value in zwave_js ([@raman325] - [#45809]) ([zwave_js docs]) (beta fix)
-- Add zwave_js binary sensors property name for Notification CC ([@raman325] - [#45810]) ([zwave_js docs]) (beta fix)
-- Fix missing async for lutron_caseta timeout ([@bdraco] - [#45812]) ([lutron_caseta docs]) (beta fix)
-- Bump zwave-js-server-python to 0.15.0 ([@MartinHjelmare] - [#45813]) ([zwave_js docs]) (beta fix)
-- Bump awesomeversion from 21.1.6 to 21.2.0 ([@ludeeus] - [#45821]) (beta fix)
-- Improve MQTT JSON light to allow non-ambiguous states ([@emontnemery] - [#45522]) ([mqtt docs]) (beta fix)
-- Add value notification events to zwave_js integration ([@marcelveldt] - [#45814]) ([zwave_js docs]) (beta fix)
-- Add notification events to zwave_js integration ([@raman325] - [#45827]) ([zwave_js docs]) (beta fix)
-- Fix sensor discovery for zwave_js integration ([@marcelveldt] - [#45834]) ([zwave_js docs]) (beta fix)
-- Disable Osramlightify, upstream package is missing ([@frenck] - [#45775]) ([osramlightify docs]) (breaking-change) (beta fix)
-- Enable Osramlightify again ([@tfriedel] - [#45849]) ([osramlightify docs]) (beta fix)
-- Remove zwave_js devices that the controller is no longer connected to on initialization ([@raman325] - [#45853]) ([zwave_js docs]) (beta fix)
-- Add current humidity to zwave_js climate platform ([@raman325] - [#45857]) ([zwave_js docs]) (beta fix)
-- Update zwave_js discovery schema for light platform ([@marcelveldt] - [#45861]) ([zwave_js docs]) (beta fix)
-- Fix zwave_js sensor device class attribute error ([@MartinHjelmare] - [#45863]) ([zwave_js docs]) (beta fix)
-- Fix zwave_js device remove test ([@MartinHjelmare] - [#45864]) ([zwave_js docs]) (beta fix)
-- Guard for missing value ([@marcelveldt] - [#45867]) ([zwave_js docs]) (beta fix)
-- Use new zwave_js client ([@MartinHjelmare] - [#45872]) ([zwave_js docs]) (beta fix)
-- Update frontend to 20210127.7 ([@bramkragten] - [#45874]) ([frontend docs]) (beta fix)
-- Bump plexapi to 3.4.1 ([@jjlawren] - [#45878]) ([plex docs]) (beta fix)
-- Update docker base image 2021.02.0 ([@pvizeli] - [#45889]) (beta fix)
-- Upgrade Z-Wave JS Python to 0.17.0 ([@balloob] - [#45895]) ([zwave_js docs]) (beta fix)
-- Mark Z-Wave as deprecated ([@balloob] - [#45896]) ([zwave docs]) (beta fix)
-- Remove v4 multilevel transitional currentValue workaround in zwave_js ([@jcam] - [#45884]) ([zwave_js docs]) (beta fix)
-- Add support for climate setpoint thermostats to zwave_js ([@cgtobi] - [#45890]) ([zwave_js docs]) (beta fix)
-- Update discovery scheme for Meter CC in zwave_js integration ([@marcelveldt] - [#45897]) ([zwave_js docs]) (beta fix)
-- Add integration name to the deprecation warnings ([@ludeeus] - [#45901]) (beta fix)
+- 将版本提升至 2021.2.0dev0（[@frenck] - [#44647]）
+- 将 sendgrid 升级到 6.4.8（[@fabaff] - [#44646]）（[sendgrid docs]）
+- 为 yeelight 添加启用/禁用音乐模式的服务（[@zewelor] - [#44533]）（[yeelight docs]）
+- 将 colorlog 升级到 4.6.2（[@fabaff] - [#44652]）
+- 添加 AirNow 集成（[@asymworks] - [#40091]）（[airnow docs]）（[sensor docs]）（new-integration）
+- 将 vsure 升级到 1.6.1（[@frenck] - [#44657]）（[verisure docs]）
+- 改进设备自动化配置错误消息（[@scop] - [#44656]）（[deconz docs]）（[sensor docs]）
+- 将 feedparser 升级到 6.0.2（[@frenck] - [#44683]）（[feedreader docs]）
+- 将 pubnubsub-handler 升级到 1.0.9（[@mkeesey] - [#44542]）（[wink docs]）
+- 将 codespell 升级到 2.0.0（[@scop] - [#44695]）（[homematicip_cloud docs]）（[rflink docs]）
+- 将 elkm1-lib 提升至 0.8.10（[@gwww] - [#44714]）（[elkm1 docs]）
+- 将 pytz 升级到 >=2020.5（[@fabaff] - [#44702]）
+- 将 upb-lib 提升至 0.4.12（[@gwww] - [#44721]）（[upb docs]）
+- 将 sqlalchemy 升级到 1.3.22（[@fabaff] - [#44698]）（[recorder docs]）（[sql docs]）
+- 为 Météo-France 添加设备信息（[@oncleben31] - [#44457]）（[meteo_france docs]）
+- 在 Google Cloud TTS 中添加中文（香港）（[@hung2kgithub] - [#44689]）（[google_cloud docs]）
+- 在 call_service 的结果中使用 async_call 上下文（[@jcronq] - [#44458]）（[websocket_api docs]）
+- 将 slixmpp 升级到 1.6.0（[@fabaff] - [#44693]）（[xmpp docs]）
+- 将 pyowm 升级到 3.1.1（[@fabaff] - [#44706]）（[openweathermap docs]）
+- 不要为 August 门锁恢复不可用状态（[@bdraco] - [#44722]）（[august docs]）
+- 在 CI 中添加 Python 3.9（[@frenck] - [#41373]）
+- 将 certifi 更新到 >=2020.12.5（[@fabaff] - [#44701]）
+- 提高 Nest SDM 集成的测试覆盖率（[@allenporter] - [#44718]）（[nest docs]）
+- 停止支持 Python 3.7（[@frenck] - [#43805]）（breaking-change）
+- 将 alpha-vantage 升级到 2.3.1（[@fabaff] - [#44705]）（[alpha_vantage docs]）
+- 将 volkszaehler 升级到 0.2.1（[@fabaff] - [#44703]）（[volkszaehler docs]）
+- 为 gree 温控组件添加 turn_on 和 turn_off（[@cmroche] - [#43207]）（[gree docs]）
+- 修复 Gree 温控的开启/关闭（[@frenck] - [#44731]）（[gree docs]）
+- 修复 AccuWeather 条件映射（[@firstof9] - [#44710]）（[accuweather docs]）
+- 将 pyhomematic 更新到 0.1.71（[@danielperna84] - [#44732]）（[homematic docs]）
+- 将 sentry-sdk 升级到 0.19.5（[@frenck] - [#44738]）（[sentry docs]）
+- 将 debugpy 升级到 1.2.1（[@frenck] - [#44737]）（[debugpy docs]）
+- 将 pre-commit 升级到 2.9.3（[@frenck] - [#44740]）
+- 将 locationsharinglib 提升至 4.1.5（[@MartinHjelmare] - [#44742]）（[google_maps docs]）
+- 移除 asynctest（[@frenck] - [#44746]）（[abode docs]）（[accuweather docs]）（[acmeda docs]）（[adguard docs]）（[advantage_air docs]）
+- 移除已弃用的 PTVSD 集成（[@frenck] - [#44748]）（breaking-change）
+- 解决 nest pub/sub 订阅者令牌刷新问题（[@allenporter] - [#44686]）（[nest docs]）
+- 将 surepy 更新到 v0.4.0（[@insertjokehere] - [#44556]）（[surepetcare docs]）
+- 添加 tado 区域二进制传感器（[@Noltari] - [#44576]）（[tado docs]）（breaking-change）
+- 支持 Google Assistant 停止处于假定状态的卷帘（[@elupus] - [#44266]）（[google_assistant docs]）
+- 修复 Soma 集成的重载（[@badguy99] - [#44750]）（[soma docs]）
+- 添加 RFXtrx Rfy 百叶窗倾斜控制（[@dzukero] - [#44309]）（[rfxtrx docs]）
+- 添加锁定/解锁 Sure Petcare 宠物门的服务（[@insertjokehere] - [#44557]）（[surepetcare docs]）
+- 在收到开/关命令时重连 mochad 灯（[@migube] - [#44507]）（[mochad docs]）
+- 将 xknx 更新到 0.16.0（[@farmio] - [#44749]）（[knx docs]）（breaking-change）
+- 将 PyTado 提升至 0.10.0（[@Noltari] - [#44770]）（[tado docs]）
+- 将 dessant/lock-threads 从 v2.0.1 提升至 v2.0.3（@dependabot] - [#44806]）
+- 更新到 denonavr 0.9.10 版本（[@scarface-4711] - [#44791]）（[denonavr docs]）
+- 将 pyroon 版本提升到 0.0.30（[@pavoni] - [#44800]）（[roon docs]）
+- 提升 pyobihai（[@dshokouhi] - [#44768]）（[obihai docs]）
+- 移除剩余的 Python < 3.8 支持（[@scop] - [#44743]）（[plex docs]）（[webostv docs]）
+- 修复处理 MQTT 发现消息时的竞态问题（[@emontnemery] - [#44730]）（[mqtt docs]）
+- 将 websockets 的 WHITELIST 改为 ALLOWLIST（[@KTibow] - [#44766]）（[websocket_api docs]）
+- 为运行超时添加更多调试细节（[@pvizeli] - [#43644]）
+- 清理 Shelly 的超时值（[@chemelli74] - [#44790]）（[shelly docs]）
+- 将我自己添加为 Shelly 的代码所有者（[@chemelli74] - [#44814]）（[shelly docs]）
+- 尝试修复不稳定的 Risco 测试（[@OnFreund] - [#44788]）（[risco docs]）
+- 在事件中添加设备条目 ID（[@elupus] - [#44407]）（[rfxtrx docs]）
+- 通过添加 HVAC_MODE_FAN_ONLY 支持修复 nest 温控中的风扇支持（[@allenporter] - [#44203]）（[nest docs]）
+- 添加 Ondilo ico 集成（[@JeromeHXP] - [#44728]）（[ondilo_ico docs]）（new-integration）
+- 调整多仪表盘情况下 lovelace 的系统信息（[@ludeeus] - [#44796]）（[lovelace docs]）
+- 更新 Ondilo 翻译文件以移除标题（[@JeromeHXP] - [#44824]）（[ondilo_ico docs]）
+- 将 RainMachine 服务移至实体服务（[@bachya] - [#44139]）（[rainmachine docs]）（breaking-change）
+- 为 Shelly 添加 logbook 和设备触发器平台（[@thecode] - [#44020]）（[shelly docs]）
+- 为 Airly 集成添加 nearest 方法以获取数据（[@bieniu] - [#44288]）（[airly docs]）
+- 自动为 harmony 活动生成开关（[@mkeesey] - [#42331]）（[harmony docs]）（new-platform）
+- 将 caldav 版本提升至 0.7.1（[@chpego] - [#44815]）（[caldav docs]）
+- 完成设备和实体注册表的类型注解（[@scop] - [#44406]）
+- 为 nest SDM 集成提出集成质量评级（[@allenporter] - [#44755]）（[nest docs]）
+- 将 codecov/codecov-action 从 v1.1.1 提升至 v1.2.0（@dependabot] - [#44836]）
+- 将 actions/upload-artifact 从 v2.2.1 提升至 v2.2.2（@dependabot] - [#44835]）
+- 支持通过拖放对购物清单项目进行重新排序（[@ShaneQi] - [#41585]）（[shopping_list docs]）
+- 添加 Vicare 设置模式服务（[@oischinger] - [#44563]）
+- 为未知配置错误提供更好的通用/回退错误消息和回溯信息（[@scop] - [#44655]）
+- 修补 Shelly 测试中的条目设置（[@balloob] - [#44842]）（[shelly docs]）
+- 修复设备注册表中的 opentherm_gw 固件版本（[@mvn23] - [#44756]）（[opentherm_gw docs]）
+- 避免 Ps4 在测试期间进行 I/O 操作（[@balloob] - [#44845]）（[ps4 docs]）（[shelly docs]）
+- 添加 MQTT Number（[@dgomes] - [#44739]）（[mqtt docs]）
+- 支持动态 Google Cast 群组（[@emontnemery] - [#44484]）（[cast docs]）
+- 处理 ondilo_ico 的后期评审意见（[@JeromeHXP] - [#44837]）（[ondilo_ico docs]）
+- 提高 MQTT number 的测试覆盖率（[@emontnemery] - [#44870]）（[mqtt docs]）
+- 将 pychromecast 提升至 7.7.2（[@emontnemery] - [#44871]）（[cast docs]）
+- 将 codecov/codecov-action 从 v1.2.0 提升至 v1.2.1（@dependabot] - [#44869]）
+- 从事件生成 nest 图像缩略图（[@allenporter] - [#44638]）（[nest docs]）
+- 修复 notion 网桥 ID 更新时设备注册表标识符的使用（[@scop] - [#44872]）（[notion docs]）
+- 还原"还原"将 pypck 提升至 0.7.8""（[@frenck] - [#44885]）（[lcn docs]）
+- 将 pydaikin 版本提升至 2.4.1（[@emufan] - [#44888]）（[daikin docs]）
+- 使 DeviceRegistry.async_get_device 的 connections 参数可选（[@scop] - [#44897]）
+- Homekit 有两种类型（[@balloob] - [#44879]）（[zeroconf docs]）
+- 重写 Plex 测试以使用模拟载荷（[@jjlawren] - [#44044]）（[plex docs]）
+- 改进设备注册表的类型注解（[@scop] - [#44919]）
+- 修正 Plugwise 传感器的数值缩放（[@bouwew] - [#44344]）（[plugwise docs]）
+- 将 nexia 更新到 0.9.5（[@bdraco] - [#44924]）（[nexia docs]）
+- 实现对 ecobee 额外恒温模式的支持（[@jamincollins] - [#40520]）（[ecobee docs]）（breaking-change）
+- 使用 parent_id 查找带有新上下文的日志簿事件的原因（[@chishm] - [#44416]）（[logbook docs]）
+- 将 discord.py 升级到 1.6.0（[@fabaff] - [#44941]）（[discord docs]）
+- 将 youtube_dl 升级到 2021.01.03（[@fabaff] - [#44942]）（[media_extractor docs]）
+- 修复没有音量控制的媒体渲染器（[@ocampana] - [#44874]）（[dlna_dmr docs]）
+- 在系统健康信息中为版本添加前缀（[@ludeeus] - [#44921]）（[hassio docs]）（[homeassistant docs]）
+- 在 Transmission 事件中添加种子 ID（[@JPHutchins] - [#44187]）（[transmission docs]）
+- 修复 Netatmo 温控阀门加速功能（[@cgtobi] - [#44957]）（[netatmo docs]）
+- 添加 MQTT Number（非乐观模式）（[@dgomes] - [#44883]）（[mqtt docs]）
+- 移除 script/test（[@scop] - [#44967]）
+- 改进辅助元素（helpers）的类型注解（[@scop] - [#44964]）
+- 将 MQTT 实体辅助元素移至单独文件（[@emontnemery] - [#44838]）（[mqtt docs]）
+- 去重 MQTT 实体发现代码（[@emontnemery] - [#44970]）（[mqtt docs]）
+- 在 HA 天气实体模型中添加气压预报（[@bchastain] - [#44965]）（[weather docs]）
+- 添加从 zwave 到 ozw 的迁移（[@MartinHjelmare] - [#39081]）（[ozw docs]）（[zwave docs]）
+- 添加 MQTT 基础实体（[@emontnemery] - [#44971]）（[mqtt docs]）
+- 将 requests 升级到 2.25.1（[@BKPepe] - [#44989]）
+- 使用最新库改进 nest 客户端的错误处理（[@allenporter] - [#44998]）（[nest docs]）
+- 为 openzwave（mqtt）卷帘添加停止支持（[@clook] - [#44622]）（[ozw docs]）
+- 改进 unifi 在大量设备情况下的性能（[@bdraco] - [#45006]）（[unifi docs]）
+- 为 somfy_mylink 添加配置流程（[@bdraco] - [#44977]）（[somfy_mylink docs]）
+- 当用户的 HomeKit 配置可能不稳定时发出警告（[@bdraco] - [#44999]）（[homekit docs]）
+- 在更新程序日志输出中包含当前版本（[@spacegaier] - [#45022]）（[updater docs]）
+- 使用摄像头 UUID 作为实体的唯一 ID（[@rfleming71] - [#44937]）（[uvc docs]）
+- 添加 zwave_js 集成（[@cgarwood] - [#45020]）（[zwave_js docs]）（new-integration）
+- 在 10 秒内关闭 asyncio http 服务器（[@agners] - [#45033]）（[http docs]）
+- 增加超时时间以避免在关闭期间杀死核心（[@agners] - [#45029]）
+- 移除空模式（[@balloob] - [#45044]）
+- 从 HomeKit 中移除安全模式（[@bdraco] - [#45028]）（[homekit docs]）
+- 将 zwave-js-server-python 提升至 0.7.0（[@cgarwood] - [#45045]）（[zwave_js docs]）
+- 修复 test_hls.py 中不稳定和损坏的流测试，并重新启用（[@allenporter] - [#45025]）（[stream docs]）
+- 修复 homekit 中不支持启动的扫地机器人（[@bdraco] - [#45030]）（[homekit docs]）
+- 将 August 的 YAML 支持标记为已弃用（[@bdraco] - [#45039]）（[august docs]）（breaking-change）
+- 更新 roomba 配置流程以引导用户完成配对（[@bdraco] - [#45037]）（[roomba docs]）（breaking-change）
+- 为 MQTT 实体添加 availability_mode "all" 和 "any"（[@emontnemery] - [#44987]）（[mqtt docs]）
+- 添加 zwave_js 初始化模块测试（[@MartinHjelmare] - [#45048]）（[zwave_js docs]）
+- 为 Shelly 卷帘和开关平台添加 100% 测试覆盖率（[@thecode] - [#45001]）（[shelly docs]）
+- 添加 Shelly RGB 设备管理（[@chemelli74] - [#43993]）（[shelly docs]）
+- 从代码所有者中移除 awarecan（[@balloob] - [#45049]）（[aws docs]）（[nest docs]）
+- 清理 somfy_mylink（[@bdraco] - [#45026]）（[somfy_mylink docs]）
+- 修复 input_datetime 的测试（[@spacegaier] - [#45055]）（[input_datetime docs]）
+- 将 `input_datetime` 默认为当前日期（[@spacegaier] - [#45052]）（[input_datetime docs]）
+- 为 zwave_js 添加开关平台（[@cgarwood] - [#45046]）（[zwave_js docs]）（new-platform）
+- 为被忽略的条目添加名称（[@balloob] - [#45051]）（[config docs]）
+- 修复 zwave_js 开关测试中的文档字符串（[@cgarwood] - [#45076]）（[zwave_js docs]）
+- 将 Z-Wave JS 提升至 0.7.1（[@balloob] - [#45080]）（[zwave_js docs]）
+- Cloud：添加用于选择默认 TTS 语言的 WebSocket API（[@balloob] - [#45064]）（[cloud docs]）
+- 在过期后清除缓存的 nest 事件图像（[@allenporter] - [#44956]）（[nest docs]）
+- Roomba 清理（[@bdraco] - [#45097]）（[roomba docs]）
+- 允许灯光配置文件的任意参数作为可选参数（[@Adminiuga] - [#44079]）（[light docs]）
+- 为 tado 湿度传感器状态添加设备类别属性（[@ErnstEeldert] - [#45084]）（[tado docs]）
+- 跟随 Axis 库的变更并改进测试（[@Kane610] - [#44126]）（[axis docs]）
+- Soma：修复由过多更新请求导致的电池耗尽问题（[@badguy99] - [#45104]）（[soma docs]）
+- 在发现中添加额外的 Roku 型号（[@bdraco] - [#45103]）（[roku docs]）
+- 不要尝试连接已禁用的 ESPHome 设备。（[@jesserockz] - [#45092]）（[esphome docs]）
+- 将 Plex->Sonos 播放移至内置服务（[@jjlawren] - [#45066]）（[plex docs]）（[sonos docs]）（breaking-change）
+- 修正 zwave_js 值变更回调的签名（[@MartinHjelmare] - [#45110]）（[zwave_js docs]）
+- 为 foscam 添加配置流程和流选择（[@skgsergio] - [#41429]）（[foscam docs]）
+- 允许将 input_number 的 entity_id 用作数字状态触发器的阈值（[@Adminiuga] - [#45091]）（[homeassistant docs]）
+- 添加 zwave_js 灯光平台测试（[@MartinHjelmare] - [#45107]）（[zwave_js docs]）
+- 过滤一些重复的 Alexa 报告（[@balloob] - [#45093]）（[alexa docs]）
+- 公开所选的 Netatmo 日程（[@cgtobi] - [#45077]）（[netatmo docs]）
+- 为 transmission 集成添加启动种子和停止种子服务（[@royto] - [#43920]）（[transmission docs]）
+- 将 Lutron 卷帘的属性键更改为 lutron_integration_id（[@TimothyLeeAdams] - [#45114]）（[lutron docs]）（breaking-change）
+- Starline OBD 信息（[@Anonym-tsk] - [#37608]）（[starline docs]）
+- 添加能量和功率传感器测试并修复 device_class（[@Petro31] - [#45122]）（[zwave_js docs]）
+- 添加通过 DHCP 进行发现的支持（[@bdraco] - [#45087]）（new-integration）
+- 从警报设备触发器中移除 from_state（[@emontnemery] - [#45127]）（[alarm_control_panel docs]）
+- 为 Onkyo 接收器获取 A/V 信息（[@OnFreund] - [#34477]）（[onkyo docs]）
+- 将 DoorBird 的 YAML 支持标记为已弃用（[@bdraco] - [#45139]）（[doorbird docs]）（breaking-change）
+- 从 harmony 中移除 YAML 支持（[@bdraco] - [#45140]）（[harmony docs]）（breaking-change）
+- 重构 Proxmoxve 以使用 DataUpdateCoordinator（[@Corbeno] - [#45068]）（[proxmoxve docs]）
+- 迁移到 maxcube-api 0.3.0 版本（[@unaiur] - [#45126]）（[maxcube docs]）
+- 在 OWM 预报数据中添加气压（[@bchastain] - [#43843]）（[openweathermap docs]）（[weather docs]）
+- 从 Tasmota 集成中移除 beta 标签（[@emontnemery] - [#45153]）（[tasmota docs]）
+- 在没有 CAP_NET_RAW 的情况下运行时降低 dhcp 日志消息的错误级别（[@bdraco] - [#45157]）（[dhcp docs]）
+- 修复 zwave_js 添加未完成访谈的节点的问题（[@marcelveldt] - [#45162]）（[zwave_js docs]）
+- 将 Z-Wave JS Server Python 提升至 0.9.0（[@balloob] - [#45181]）（[zwave_js docs]）
+- 为持久通知自动创建友好名称（[@spacegaier] - [#42427]）（[persistent_notification docs]）
+- 仅在 Netatmo 温控日程属性不为 None 时添加（[@cgtobi] - [#45176]）（[netatmo docs]）
+- 为 zwave_js 添加二进制传感器平台（[@marcelveldt] - [#45081]）（[zwave_js docs]）（new-platform）
+- 为 zwave_js 添加 WebSocket API 基础（[@cgarwood] - [#45151]）（[zwave_js docs]）
+- 从 foscam 中移除服务和配置模式（[@skgsergio] - [#45154]）（[foscam docs]）
+- 将 zwave-js-server-python 提升至 0.10.0（[@MartinHjelmare] - [#45189]）（[zwave_js docs]）
+- 改进 somfy_mylink 的 DHCP 发现以处理多个设备（[@bdraco] - [#45166]）（[somfy_mylink docs]）
+- 修复 Onkyo A/V 信息中的拼写错误（[@OnFreund] - [#45194]）（[onkyo docs]）
+- 修复尝试配置被忽略的 somfy mylink 时的异常（[@bdraco] - [#45198]）（[somfy_mylink docs]）
+- 在 Axis 集成中规范化唯一 ID（[@Kane610] - [#45203]）（[axis docs]）
+- 从使用路由器来源的 device_trackers 中发现设备（[@bdraco] - [#45160]）（[device_tracker docs]）（[dhcp docs]）（[unifi docs]）
+- 添加对发现单个 roomba 的支持（[@bdraco] - [#45200]）（[roomba docs]）
+- 为 Axis 集成添加 DHCP 发现支持（[@Kane610] - [#45167]）（[axis docs]）
+- 处理较旧版本的 Izone 控制器（[@Swamp-Ig] - [#45218]）（[izone docs]）
+- 为 squeezebox 添加 DHCP 发现（[@bdraco] - [#45210]）（[squeezebox docs]）
+- 为 Toon 添加 DHCP 发现（[@frenck] - [#45222]）（[toon docs]）
+- 为 zwave_js 添加锁平台（[@raman325] - [#45175]）（[zwave_js docs]）（new-platform）
+- 将 switcher_kis 服务移至实体服务（[@thecode] - [#45204]）（[switcher_kis docs]）
+- 为 Axis 设备提供更美观的 Zeroconf 发现名称（[@Kane610] - [#45216]）（[axis docs]）
+- 将 zwave-js-server-python 提升至 0.11.0（[@MartinHjelmare] - [#45231]）（[zwave_js docs]）
+- 在 Axis 设备中为配置条目参数创建快捷方式（[@Kane610] - [#45233]）（[axis docs]）
+- 为 iZone 添加 Homekit 发现（[@Swamp-Ig] - [#45223]）（[izone docs]）
+- 将 pycomfoconnect 提升至 0.4（[@chmielowiec] - [#45201]）（[comfoconnect docs]）
+- 将 somfy 切换为 zeroconf 发现（[@bdraco] - [#45158]）（[somfy docs]）
+- 将 mychevy 版本提升至 2.1.0（[@sdague] - [#44810]）（[mychevy docs]）
+- 修复 mpd 中未预先设置时静音音量的使用（[@kstaniek] - [#45018]）（[mpd docs]）
+- 将 google-nest-sdm 提升至 0.2.9（[@allenporter] - [#45244]）（[nest docs]）
+- 重新添加对 input_number 作为 filter 集成数据源的支持（[@dgomes] - [#45245]）（[filter docs]）
+- 为 mikrotik 添加 DHCP 发现属性（[@bdraco] - [#45205]）（[mikrotik docs]）
+- 为 powerwall 发现预填 IP 地址（[@bdraco] - [#45209]）（[powerwall docs]）
+- 使用 dispatcher 进行 unifi 心跳跟踪（[@bdraco] - [#45211]）（[unifi docs]）
+- 在 Mikrotik 中为 "ip" 和 "mac" 使用标准设备跟踪器属性（[@bdraco] - [#45255]）（[mikrotik docs]）（breaking-change）
+- 改进 dyson 代码（[@shenxn] - [#45172]）（[dyson docs]）
+- 使 DHCP 发现忽略自分配的 IP 地址（[@bdraco] - [#45256]）（[dhcp docs]）
+- 为 comfoconnect 添加预热器当前功率（[@hsmade] - [#44083]）（[comfoconnect docs]）
+- 为 Dyson 传感器添加设备类别（[@shenxn] - [#45264]）（[dyson docs]）
+- 更新 Tibber 库，pyTibber==0.16.1（[@Danielhiversen] - [#45263]）（[tibber docs]）
+- 将 pypck 提升至 0.7.9（[@alengwenus] - [#45267]）（[lcn docs]）
+- 在存在 proxy_stream 时更优雅地关闭（[@jlvaillant] - [#45246]）
+- 将 gogogate2 更新为异步（[@bdraco] - [#42066]）（[gogogate2 docs]）
+- 改进 Roon 媒体播放器的 play_media（[@pavoni] - [#45221]）（[roon docs]）（breaking-change）
+- 为 zwave_js 添加温控平台（[@raman325] - [#45177]）（[zwave_js docs]）（new-platform）
+- 清理 wrong_login 消息中的 user-agent（[@gregod] - [#45251]）（[http docs]）
+- 修复 Axis 灯光事件在灯光控制中没有对应表示时的错误（[@Kane610] - [#45277]）（[axis docs]）
+- 从 nut 中移除 YAML 支持（[@bdraco] - [#45276]）（[nut docs]）（breaking-change）
+- 重写 dyson 扫地机器人测试（[@shenxn] - [#45265]）（[dyson docs]）
+- Pyroon 发现（[@pavoni] - [#44811]）（[roon docs]）
+- 为 zwave_js websocket API 添加添加和移除节点命令（[@cgarwood] - [#45232]）（[zwave_js docs]）（new-integration）
+- 将 xknx 更新到 0.16.1（[@farmio] - [#45247]）（[knx docs]）
+- 允许通知服务更新现有目标（[@alandtse] - [#45283]）（[notify docs]）
+- 泛型及其他类型注解改进（[@scop] - [#45250]）
+- 将 hatasmota 提升至 0.2.5（[@emontnemery] - [#45297]）（[tasmota docs]）
+- 使用可用的方法验证链路本地地址（[@Kane610] - [#45309]）（[dhcp docs]）
+- 重写 dyson 风扇测试（[@shenxn] - [#45295]）（[dyson docs]）
+- 在 vscode 默认设置中禁用 pytest enabled（[@balloob] - [#45317]）
+- 在 zwave_js 信号名称中包含配置条目 ID（[@kpine] - [#45282]）（[zwave_js docs]）
+- 为 zwave_js 添加 node_status WebSocket API 命令（[@cgarwood] - [#45325]）（[zwave_js docs]）
+- 替换用于报告 HA 启动阻塞问题的过期/失效 URL（[@spacegaier] - [#45334]）
+- 将设备跟踪器扫描器属性移至 ScannerEntity（[@MartinHjelmare] - [#45312]）（[device_tracker docs]）
+- 将 dhcp 切换为使用异步嗅探以加快关闭速度（[@bdraco] - [#45339]）（[dhcp docs]）
+- 为 zha 提升依赖库（[@dmulcahey] - [#45345]）（[zha docs]）
+- 更新 .pre-commit-config.yaml 以防止 isort 和 black 之间出现循环（[@mduran80] - [#45321]）
+- 为 Honeywell 温控添加 permanent_hold 属性（[@cgarwood] - [#45341]）（[honeywell docs]）
+- 修复 stream test_recorder.py 并标记为非不稳定（[@allenporter] - [#45054]）（[stream docs]）
+- 为 pi-hole 添加空密码支持（[@shenxn] - [#37958]）（[pi_hole docs]）
+- 为 zwave_js 配置流程添加默认 URL（[@cgarwood] - [#45366]）（[zwave_js docs]）
+- 在卸载时移除 yeelight 初始化 dispatcher（[@shenxn] - [#45359]）（[yeelight docs]）
+- 增加 AccuWeather 集成的更新间隔（[@bieniu] - [#44984]）（[accuweather docs]）
+- 替换 AirVisual 污染物等级传感器中奇怪的"字典逻辑"（1/2）（[@bachya] - [#44868]）（[airvisual docs]）
+- 为 UniFi 集成引入重新认证流程（[@Kane610] - [#45360]）（[unifi docs]）
+- 当某个触发器附加失败时等待所有触发器（[@bdraco] - [#45361]）（[automation docs]）
+- 更改 Dyson PureCoolLink 风扇速度以符合标准（[@shenxn] - [#45331]）（[dyson docs]）（breaking-change）
+- 修复 test_wait_template_with_utcnow（[@bdraco] - [#45356]）
+- 将常用的 unifi 控制器属性切换为 attribute（[@bdraco] - [#45365]）（[unifi docs]）
+- 防止 isort 修改已由 black 格式化的文件并导致流水线失败（[@mduran80] - [#45371]）
+- 添加仅有倾斜控制的 DemoCover（[@iMicknl] - [#45228]）（[demo docs]）
+- 将 pyVicare 提升至 0.2.5（[@oischinger] - [#45301]）（[vicare docs]）（breaking-change）
+- 修复 dhcp 集成中的内存泄漏（[@bdraco] - [#45378]）（[dhcp docs]）
+- 修复 yeelight 音乐模式下的亮度（[@shenxn] - [#45358]）（[yeelight docs]）
+- 从 myq 中移除 YAML 支持（[@bdraco] - [#45375]）（[myq docs]）（breaking-change）
+- 提升所需的 hyperion-py 版本（[@dermotduffy] - [#45385]）（[hyperion docs]）
+- 格式化非字符串/计数器类型的 SNMP 传感器数据（[@RomRider] - [#44823]）（[snmp docs]）
+- 还原"更新 .pre-commit-config.yaml 以防止 isort 和 black 之间出现循环"（[@frenck] - [#45391]）
+- 还原"更新 azure-pipelines-ci.yml 以在 isort 中启用 black 模式"（[@frenck] - [#45390]）
+- 分离 Plex/Sonos 跨集成测试（[@jjlawren] - [#45370]）（[plex docs]）（[sonos docs]）
+- 不更新 systemmonitor 的静态启动时间戳（[@Ebbe] - [#45165]）（[systemmonitor docs]）
+- 为 Axis 集成引入重新认证流程（[@Kane610] - [#45307]）（[axis docs]）
+- 将 Huawei LTE 响应错误代码 -1 视为明显不受支持（[@scop] - [#45304]）（[huawei_lte docs]）
+- 为 unifi 添加 SSDP 发现（[@bdraco] - [#45364]）（[unifi docs]）
+- 重写 dyson 传感器测试（[@shenxn] - [#45382]）（[dyson docs]）
+- 从 nexia 中移除 YAML 支持（[@bdraco] - [#45379]）（[nexia docs]）（breaking-change）
+- 从 hunterdouglas_powerview 中移除 YAML 支持（[@bdraco] - [#45376]）（[hunterdouglas_powerview docs]）（breaking-change）
+- 从 rachio 中移除 YAML 支持（[@bdraco] - [#45383]）（[rachio docs]）（breaking-change）
+- 在 HA 停止时停止 update_coordinator 的计划刷新（[@thecode] - [#45338]）
+- 将 hatasmota 提升至 0.2.6（[@emontnemery] - [#45403]）（[tasmota docs]）
+- 从 powerwall 中移除 YAML 支持（[@bdraco] - [#45381]）（[powerwall docs]）（breaking-change）
+- 修复 zwave_js 温控实体的温度单位（[@raman325] - [#45377]）（[zwave_js docs]）
+- 将 TwitterAPI 升级到 2.6.3（[@fabaff] - [#45415]）（[twitter docs]）
+- 将 pylast 升级到 4.1.0（[@fabaff] - [#45413]）（[lastfm docs]）
+- 将 hass-nabucasa 提升至 0.41.0（[@pvizeli] - [#45422]）（[cloud docs]）
+- 将 sendgrid 升级到 6.5.0（[@fabaff] - [#45412]）（[sendgrid docs]）
+- 在实体 ID 重复的情况下稍微改进错误消息（[@spacegaier] - [#45424]）（[config docs]）
+- 添加 KNX 服务 event_register（[@farmio] - [#45248]）（[knx docs]）（breaking-change）
+- 重写 dyson 初始化测试（[@shenxn] - [#45409]）（[dyson docs]）
+- 为 zwave js 添加 cover 平台（[@firstof9] - [#45193]）（[zwave_js docs]）（new-platform）
+- 澄清 ConfigEntryNotReady 日志（[@chemelli74] - [#45425]）
+- 将 zwave-js-server-python 升级到 0.12.0（[@cgarwood] - [#45438]）（[zwave_js docs]）
+- 为 deCONZ 事件提供基础日志簿支持（[@Kane610] - [#45400]）（[deconz docs]）
+- 修复在 deCONZ 中对 color_temp 灯具激活场景时 hs_color 导致崩溃的问题（[@Kane610] - [#45159]）（[deconz docs]）
+- 为 deCONZ 引入重新认证流程（[@Kane610] - [#45443]）（[deconz docs]）
+- deCONZ 分组支持的功能基于其所有灯具功能之和（[@Kane610] - [#45440]）（[deconz docs]）
+- 添加 zwave-js 风扇平台（[@firstof9] - [#45439]）（[zwave_js docs]）（new-platform）
+- 可选择 Axis 摄像头使用的视频源（[@Kane610] - [#45268]）（[axis docs]）
+- 为 lutron caseta 添加一键配对配置流程（[@bdraco] - [#45136]）（[lutron_caseta docs]）
+- 始终应用默认灯光配置文件，除非指定了配置文件（[@Adminiuga] - [#45450]）（[light docs]）（breaking-change）
+- 在错误情况下断开 Hyperion 客户端连接（[@dermotduffy] - [#45411]）（[hyperion docs]）
+- 将 aiolifx 升级到 0.6.9（[@amelchio] - [#45448]）（[lifx docs]）
+- 移除 mqtt 设置 speed_list 之外速度的功能（[@bdraco] - [#45445]）（[mqtt docs]）（breaking-change）
+- Axis 集成在集成质量量表上达到白金级（[@Kane610] - [#45442]）（[axis docs]）
+- 从 nuheat 中移除 YAML 支持（[@bdraco] - [#45380]）（[nuheat docs]）（breaking-change）
+- 仅订阅有效的 MQTT 发现主题（[@emontnemery] - [#45456]）（[mqtt docs]）
+- 修复不稳定的 SRP_Energy 测试（[@balloob] - [#45471]）（[srp_energy docs]）
+- 在调试消息中将 MQTT 负载截断至 8kB（[@emontnemery] - [#45465]）（[mqtt docs]）
+- 重写 dyson 空气质量测试（[@shenxn] - [#45466]）（[dyson docs]）
+- 为 Axis 集成添加 SSDP 发现支持（[@Kane610] - [#45474]）（[axis docs]）
+- 添加对 zwave_js 锁服务（lock services）的支持（[@raman325] - [#45451]）（[zwave_js docs]）
+- 从 tado 中移除 YAML 支持（[@bdraco] - [#45384]）（[tado docs]）（breaking-change）
+- 将 youtube_dl 升级到 2021.01.16 版本（[@BKPepe] - [#45484]）（[media_extractor docs]）
+- 根据 SSDP PR 的后期评审改进 Axis 测试（[@Kane610] - [#45489]）（[axis docs]）
+- 重写 dyson 气候测试（[@shenxn] - [#45493]）（[dyson docs]）
+- 将 pyWeMo 升级到 0.6.1（[@esev] - [#45501]）（[wemo docs]）
+- 修复 radiotherm 组件卡住的问题（[@vinnyfuria] - [#45482]）（[radiotherm docs]）
+- 将 xknx 更新到 0.16.2（[@farmio] - [#45511]）（[knx docs]）
+- 在 volumio 媒体浏览器中使用图片代理（[@OnFreund] - [#43819]）（[volumio docs]）
+- 将 actions/stale 从 v3.0.14 升级到 v3.0.15（@dependabot] - [#45516]）
+- 将 Z-Wave JS Server Python 升级到 0.13（[@balloob] - [#45524]）（[zwave_js docs]）
+- 更好地等待 Z-Wave 初始化完成（[@balloob] - [#45520]）（[zwave_js docs]）
+- 将 HomematicIP Cloud 依赖升级到 0.13.1（[@SukramJ] - [#45475]）（[homematicip_cloud docs]）
+- 修复 Tado 回退模式（overlay）（[@Savjee] - [#44665]）（[tado docs]）
+- 为自定义集成的 hassfest 添加版本检查（[@ludeeus] - [#45523]）
+- 添加 WiLight 风扇（[@leofig-rj] - [#39541]）（[wilight docs]）（new-platform）
+- 添加 zwave_js ZWavePropertyBinarySensory（[@itewk] - [#45504]）（[zwave_js docs]）
+- 修复 Roon play_media（[@pavoni] - [#45532]）（[roon docs]）
+- Tibber，修复请求分发问题（[@Danielhiversen] - [#45533]）（[tibber docs]）
+- 改进 zwave_js 灯光 targetvalue 与 currentValue 的选择（[@marcelveldt] - [#45477]）（[zwave_js docs]）
+- 增加 stalebot 每次运行的操作次数（[@frenck] - [#45548]）
+- 从 Netatmo 代码中清理不必要的方法（[@cgtobi] - [#45546]）（[netatmo docs]）
+- 改进 Slack 通知组件（[@cdce8p] - [#45479]）（[slack docs]）
+- 修复 Vera 启动时的竞态条件（[@pavoni] - [#45535]）（[vera docs]）
+- 在信息可用时，为 deCONZ 事件日志簿添加更好的消息（[@Kane610] - [#45545]）（[deconz docs]）
+- 为 tado 添加设置温度偏移的服务（[@north3221] - [#45014]）（[tado docs]）
+- 升级 econet 以使用新 API（[@w1ll1am23] - [#44427]）（[econet docs]）（breaking-change）
+- 添加用于导出 Z-Wave JS 状态的 HTTP 视图（[@balloob] - [#45452]）（[http docs]）（[zwave_js docs]）
+- 修复 Hyperion 亮度设置（[@starkillerOG] - [#45335]）（[hyperion docs]）
+- 关闭时将 hyperion 图标设置为灯泡（[@starkillerOG] - [#45351]）（[hyperion docs]）
+- 添加对消息中 Discord 嵌入（embed）的支持（[@popboxgun] - [#44986]）（[discord docs]）
+- 将 python-velbus 版本升级到 2.1.2（[@Cereal2nd] - [#45553]）（[velbus docs]）
+- 添加"显著变化"基础功能（[@balloob] - [#45555]）（[binary_sensor docs]）（[sensor docs]）
+- 将 shodan 升级到 1.25.0（[@fabaff] - [#45560]）（[shodan docs]）
+- 限制仅向 Alexa 发送显著变化的数据（[@balloob] - [#45563]）（[alexa docs]）
+- 文件名和路径验证的更改（[@ludeeus] - [#45529]）（[downloader docs]）（[lovelace docs]）（[media_source docs]）（[python_script docs]）
+- 为 mqtt climate 组件添加命令模板。（[@radovanbauer] - [#44976]）（[mqtt docs]）
+- 当 UniFi 连接状态变为可用时，不再解析之前的消息（[@Kane610] - [#45544]）（[unifi docs]）
+- 将 plexapi 升级到 4.3.0（[@jjlawren] - [#45567]）（[plex docs]）
+- 更新 ZHA 依赖（[@Adminiuga] - [#45569]）（[zha docs]）
+- 将 pillow 升级到 8.1.0（[@frenck] - [#45574]）
+- 修复 RGB 调光器的 zwave_js Color Switch 设备类型发现（[@kpine] - [#45571]）（[zwave_js docs]）
+- 在 google 和 remember_the_milk 中升级 httplib2（[@bdraco] - [#45578]）（[google docs]）（[remember_the_milk docs]）
+- 将 pytest 升级到 6.2.2（[@frenck] - [#45572]）
+- 将 coverage 升级到 5.4（[@frenck] - [#45570]）
+- 调整 stale 策略（[@frenck] - [#45568]）
+- 添加对 homekit_controller 次级实体（如用电量）的支持（[@Jc2k] - [#44013]）（[homekit_controller docs]）
+- 将 gen3 Hue 遥控器添加到 deCONZ 设备触发器（[@Kane610] - [#45581]）（[deconz docs]）
+- 仅在实例被完全移除后才从注册表中移除 hyperion 条目（[@dermotduffy] - [#44488]）（[hyperion docs]）
+- 为 Google 添加显著变化过滤（[@balloob] - [#45566]）（[google_assistant docs]）（[sensor docs]）（[switch docs]）
+- 为 Google Assistant 添加设备元数据（[@deiger] - [#45507]）（[google_assistant docs]）
+- 灯光显著变化 + 传感器微调（[@balloob] - [#45583]）（[light docs]）（[sensor docs]）
+- 读取电池时不再重置 ble tracker 适配器（[@guillempages] - [#44229]）（[bluetooth_le_tracker docs]）
+- 将 add_update_listener 支持扩展到绑定方法（[@jpcornil-git] - [#44238]）
+- 移除 tuya/climate 精度属性覆盖（[@ollo69] - [#44148]）（[tuya docs]）
+- 添加对 onewire 传感器 EDS0068 的支持（[@sampod] - [#44029]）（[onewire docs]）
+- 对 Mold Indicator 属性进行四舍五入（[@yuvalabou] - [#43622]）（[mold_indicator docs]）
+- 为 Velux 窗帘添加倾斜功能（[@pawlizio] - [#43669]）（[velux docs]）
+- 在内部请求期间避免使用 Roku 代理图片（[@ctalkington] - [#43547]）（[roku docs]）
+- 为 todoist.new_task 服务添加提醒支持（[@matejdro] - [#44142]）（[todoist docs]）
+- 为 Lutron Caseta 添加对 Pico 和 Shade 遥控器的支持（[@bdraco] - [#45315]）（[lutron_caseta docs]）
+- 重构 slack 测试（[@cdce8p] - [#45561]）（[slack docs]）
+- 添加 zwave_js 附加组件配置流程支持（[@MartinHjelmare] - [#45552]）（[zwave_js docs]）
+- 为 generic_thermostat 添加温度步长（[@spacegaier] - [#41972]）（[generic_thermostat docs]）
+- 添加文本和任意对象的选择器（[@thomasloven] - [#45112]）
+- 添加高级 Hyperion 实体（[@dermotduffy] - [#45410]）（[hyperion docs]）（new-platform）
+- 优化 Panasonic Viera 电视的状态处理（[@thegnuu] - [#42913]）（[panasonic_viera docs]）
+- 在 Broadlink 集成中实现 remote.delete_command（[@felipediel] - [#44041]）（[broadlink docs]）
+- 为 lg soundbar 的 eq 和 source 列表添加检查并移除临时修复（[@bernimoses] - [#38798]）（[lg_soundbar docs]）
+- 在 Velux 窗帘中显式返回 None（[@frenck] - [#45596]）（[velux docs]）
+- 将 hddtemp unittest 测试重写为 pytest（[@adriansuwala] - [#42513]）（[hddtemp docs]）
+- ESPHome 风扇方向（[@blejdfist] - [#44495]）（[esphome docs]）
+- 摄像头状态和移动侦测录制状态（[@rfleming71] - [#44936]）（[uvc docs]）
+- 修复 home connect 灯光颜色设置（[@josiasmontag] - [#45470]）（[home_connect docs]）
+- 将 zwave-js-server-python 升级到 0.14.1（[@MartinHjelmare] - [#45598]）（[zwave_js docs]）
+- 为 input_select 组件添加新方法（[@l-mb] - [#42968]）（[input_select docs]）
+- 使用新的 pytile 重新构建 Tile 集成（[@bachya] - [#43071]）（[tile docs]）
+- 意图匹配时优先使用较短的键（[@CtrlZvi] - [#43672]）（breaking-change）
+- 确保生成的 slug 不为空（[@Tho85] - [#43153]）
+- 移除 zwave_js 灯光中不需要的亮度检查（[@marcelveldt] - [#45597]）（[zwave_js docs]）
+- 更改 AccuWeather 集成中的更新间隔测试（[@bieniu] - [#45562]）（[accuweather docs]）
+- 为 Number 添加设备动作（[@Shulyaka] - [#44240]）（[number docs]）
+- 为 comfoconnect 添加总能耗、预热器和 RMOT 传感器（[@chmielowiec] - [#45373]）（[comfoconnect docs]）
+- 修复移除最后一个 Shelly 设备时的异常（[@thecode] - [#45476]）（[shelly docs]）
+- 将 media_player unittest 测试转换为 pytest 风格（[@linebp] - [#41950]）（[media_player docs]）
+- 为 websocket_api 添加模式错误处理（[@cdce8p] - [#45602]）（[websocket_api docs]）
+- 添加将摄像头移动到 PTZ 预设位的服务（[@joe248] - [#43083]）（[foscam docs]）
+- 添加 Huisbaasje 集成（[@denniss17] - [#42716]）（[huisbaasje docs]）（new-integration）
+- 将 RMV 迁移为使用 httpx（[@cgtobi] - [#42560]）（[rmvtransport docs]）
+- 为 fritzbox_callmonitor 添加配置流程（[@springstan] - [#40736]）（[fritzbox_callmonitor docs]）
+- 删除并重新添加集成后恢复设备 ID（[@bdraco] - [#45348]）
+- 将 motionblinds 升级到 0.4.8（[@starkillerOG] - [#45609]）（[motion_blinds docs]）
+- 将前端更新到 20210127.1（[@bramkragten] - [#45612]）（[frontend docs]）
+- 为 mobile_app 通知添加 ClientError 处理（[@cdce8p] - [#45480]）（[mobile_app docs]）
+- 修复因 API 变更导致的 Notion 二进制传感器错误（[@bachya] - [#45616]）（[notion docs]）
+- 允许使用提供的 playqueue ID 进行 Plex 播放（[@jjlawren] - [#45580]）（[plex docs]）（beta fix）
+- 为自动化脚本运行添加额外的错误处理（[@cdce8p] - [#45613]）（[automation docs]）（beta fix）
+- 在 tts get url 中包含相对路径（[@balloob] - [#45623]）（[tts docs]）（beta fix）
+- 将 pyyaml 升级到 5.4.1（CVE-2020-14343）（[@fabaff] - [#45624]）（beta fix）
+- 将 hatasmota 升级到 0.2.7（[@emontnemery] - [#45625]）（[tasmota docs]）（beta fix）
+- 确保 history LazyState 的状态值始终为字符串（[@bdraco] - [#45644]）（[history docs]）（beta fix）
+- 更新 httpcore 以防止连接断开时出现未处理的异常（[@bdraco] - [#45667]）（beta fix）
+- 修复 zwave_js 集成中移除节点的问题（[@marcelveldt] - [#45676]）（[zwave_js docs]）（beta fix）
+- 将前端更新到 20210127.3（[@bramkragten] - [#45679]）（[frontend docs]）（beta fix）
+- SSDP 响应解码：替换无效的 utf-8 字符（[@vzahradnik] - [#42681]）（[ssdp docs]）（beta fix）
+- 更新 docker 基础镜像 2021.01.1（[@pvizeli] - [#45697]）（beta fix）
+- 将 pysmappee 升级到 0.2.16（[@bsmappee] - [#45699]）（[smappee docs]）（beta fix）
+- 修复 ozw 中的 mqtt 检查（[@MartinHjelmare] - [#45709]）（[ozw docs]）（beta fix）
+- 将前端更新到 20210127.5（[@bramkragten] - [#45714]）（[frontend docs]）（beta fix）
+- 将 simplisafe-python 升级到 9.6.4（[@bachya] - [#45716]）（[simplisafe docs]）（beta fix）
+- 修复忽略 unifi 配置条目时的异常（[@bdraco] - [#45735]）（[unifi docs]）（beta fix）
+- 将 awesomeversion 从 21.1.3 升级到 21.1.6（[@ludeeus] - [#45738]）（beta fix）
+- 将前端更新到 20210127.6（[@bramkragten] - [#45760]）（[frontend docs]）（beta fix）
+- 为 lutron_caseta 添加超时以防止其阻塞启动（[@bdraco] - [#45769]）（[lutron_caseta docs]）（beta fix）
+- 将 pychromecast 升级到 8.0.0（[@emontnemery] - [#45776]）（[cast docs]）（beta fix）
+- 确保 lutron_caseta 只被发现一次（[@bdraco] - [#45792]）（[lutron_caseta docs]）（beta fix）
+- 防止未初始化的 KNX ClimateMode 出现 AttributError（[@farmio] - [#45793]）（[knx docs]）（beta fix）
+- 将 pyatv 升级到 0.7.6（[@postlund] - [#45799]）（[apple_tv docs]）（beta fix）
+- 将 zwave-js-server-python 升级到 0.14.2（[@marcelveldt] - [#45800]）（[zwave_js docs]）（beta fix）
+- 为 zwave_js 添加 stop_cover 服务（[@firstof9] - [#45805]）（[zwave_js docs]）（beta fix）
+- 使用 run_callback_threadsafe 修复关闭时的死锁（[@bdraco] - [#45807]）（beta fix）
+- 在 zwave_js 中搜索所有端点以查找值（[@raman325] - [#45809]）（[zwave_js docs]）（beta fix）
+- 为 zwave_js 添加 Notification CC 的二进制传感器属性名称（[@raman325] - [#45810]）（[zwave_js docs]）（beta fix）
+- 修复 lutron_caseta 超时缺少 async 的问题（[@bdraco] - [#45812]）（[lutron_caseta docs]）（beta fix）
+- 将 zwave-js-server-python 升级到 0.15.0（[@MartinHjelmare] - [#45813]）（[zwave_js docs]）（beta fix）
+- 将 awesomeversion 从 21.1.6 升级到 21.2.0（[@ludeeus] - [#45821]）（beta fix）
+- 改进 MQTT JSON 灯光以允许无歧义的状态（[@emontnemery] - [#45522]）（[mqtt docs]）（beta fix）
+- 为 zwave_js 集成添加值通知事件（[@marcelveldt] - [#45814]）（[zwave_js docs]）（beta fix）
+- 为 zwave_js 集成添加通知事件（[@raman325] - [#45827]）（[zwave_js docs]）（beta fix）
+- 修复 zwave_js 集成的传感器发现（[@marcelveldt] - [#45834]）（[zwave_js docs]）（beta fix）
+- 禁用 Osramlightify，上游软件包缺失（[@frenck] - [#45775]）（[osramlightify docs]）（breaking-change）（beta fix）
+- 重新启用 Osramlightify（[@tfriedel] - [#45849]）（[osramlightify docs]）（beta fix）
+- 初始化时移除控制器不再连接的 zwave_js 设备（[@raman325] - [#45853]）（[zwave_js docs]）（beta fix）
+- 为 zwave_js 气候平台添加当前湿度（[@raman325] - [#45857]）（[zwave_js docs]）（beta fix）
+- 更新 zwave_js 灯光平台的发现模式（[@marcelveldt] - [#45861]）（[zwave_js docs]）（beta fix）
+- 修复 zwave_js 传感器设备类属性错误（[@MartinHjelmare] - [#45863]）（[zwave_js docs]）（beta fix）
+- 修复 zwave_js 设备移除测试（[@MartinHjelmare] - [#45864]）（[zwave_js docs]）（beta fix）
+- 防范缺失值（[@marcelveldt] - [#45867]）（[zwave_js docs]）（beta fix）
+- 使用新的 zwave_js 客户端（[@MartinHjelmare] - [#45872]）（[zwave_js docs]）（beta fix）
+- 将前端更新到 20210127.7（[@bramkragten] - [#45874]）（[frontend docs]）（beta fix）
+- 将 plexapi 升级到 3.4.1（[@jjlawren] - [#45878]）（[plex docs]）（beta fix）
+- 更新 docker 基础镜像 2021.02.0（[@pvizeli] - [#45889]）（beta fix）
+- 将 Z-Wave JS Python 升级到 0.17.0（[@balloob] - [#45895]）（[zwave_js docs]）（beta fix）
+- 将 Z-Wave 标记为已弃用（[@balloob] - [#45896]）（[zwave docs]）（beta fix）
+- 在 zwave_js 中移除 v4 多级过渡 currentValue 的临时解决方案（[@jcam] - [#45884]）（[zwave_js docs]）（beta fix）
+- 为 zwave_js 添加对气候设定点恒温器的支持（[@cgtobi] - [#45890]）（[zwave_js docs]）（beta fix）
+- 更新 zwave_js 集成中 Meter CC 的发现模式（[@marcelveldt] - [#45897]）（[zwave_js docs]）（beta fix）
+- 在弃用警告中添加集成名称（[@ludeeus] - [#45901]）（beta fix）
 
 </details>
 

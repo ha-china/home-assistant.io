@@ -1,6 +1,6 @@
 ---
-title: Introducing Home Assistant Link
-description: "Use Alexa to control any device that is connected to Home Assistant."
+title: Home Assistant Link 正式发布
+description: "使用 Alexa 控制连接到 Home Assistant 的任何设备。"
 date: 2017-12-17 03:00:00
 date_formatted: "December 17, 2017"
 author: Paulus Schoutsen
@@ -8,27 +8,27 @@ author_twitter: balloob
 categories: Announcements
 ---
 
-Today we’re introducing the next step in the Home Assistant saga: Home Assistant Link (formerly known as Home Assistant Cloud). The goal of Home Assistant Link is to bridge the gap between your local Home Assistant instance and services in the cloud while delivering the maximum possible security and privacy.
+今天我们宣布 Home Assistant 传奇的下一步：Home Assistant Link（前身为 Home Assistant Cloud）。Home Assistant Link 的目标是弥合您本地 Home Assistant 实例与云端服务之间的鸿沟，同时提供最大程度的安全性和隐私保护。
 
-The first service that is supported via Home Assistant Link is the Amazon Alexa Smart Home skill. This integration will allow you to control all your devices in Home Assistant via Amazon Alexa. You will be able to say _“Alexa, turn on the kitchen lights”_ and your local Home Assistant will turn on the lights. Because Alexa talks to Home Assistant, it doesn’t matter what kind of lights they are! Anything that is linked to Home Assistant will work. IKEA lights, a 10 year old X10 switch or something you’ve made yourself. As long as Home Assistant can control it, you can control it via Alexa.
+第一个通过 Home Assistant Link 支持的服务是 Amazon Alexa Smart Home 技能。此集成（integration）将允许您通过 Amazon Alexa 控制 Home Assistant 中的所有设备。您可以说 _"Alexa，打开厨房的灯"_，然后您本地的 Home Assistant 就会打开灯。因为是 Alexa 与 Home Assistant 通信，所以灯是什么类型并不重要！任何连接到 Home Assistant 的设备都可以工作。IKEA 的灯、一个有 10 年历史的 X10 开关，或者您自己制作的东西。只要 Home Assistant 能控制它，您就可以通过 Alexa 控制它。
 
-We have designed Home Assistant Link with security in mind. When you activate the new Link component, your instance will create a secure connection to Home Assistant Link. There is no need for any further configuration or to expose your instance to the internet.
+我们在设计 Home Assistant Link 时充分考虑了安全性。当您激活新的 Link 组件（component）时，您的实例将创建一个到 Home Assistant Link 的安全连接。无需任何进一步的配置，也无需将您的实例暴露到互联网上。
 
-Integrations like Alexa will deliver messages to our cloud which we will forward to your local instance for processing. We just forward the response back to Alexa. This means that we do not have to store the state of your house in our cloud, we’re just the messenger!
+像 Alexa 这样的集成会将消息发送到我们的云端，我们会将其转发到您的本地实例进行处理。我们只是将响应转发回 Alexa。这意味着我们不必在云端存储您家的状态，我们只是个信使！
 
-We are making the beta of Home Assistant Link publicly available today. During the beta period Home Assistant Link will be free to use. We are currently planning to run a beta till March 1, 2018 0:00 UTC. Once the beta ends, Home Assistant Link will be part of our Community Support package which will run at $5 USD/month.
+我们今天公开发布 Home Assistant Link 的测试版。在测试期间，Home Assistant Link 将免费使用。我们目前计划将测试版运行至 2018 年 3 月 1 日 0:00 UTC。测试结束后，Home Assistant Link 将成为我们 Community Support 套餐的一部分，价格为每月 5 美元。
 
-By subscribing to the Community Support package you will show your support for the Home Assistant organization, its projects and its community. It will help fund development, cover our operating costs and gives you access to use Home Assistant Link.
+通过订阅 Community Support 套餐，您将表达对 Home Assistant 组织、其项目及其社区的支持。这将有助于资助开发、支付我们的运营成本，并让您有权使用 Home Assistant Link。
 
-So if you ever felt like donating money to support the development of Home Assistant and Hass.io: sign up for Home Assistant Link!
+所以，如果您曾经想过捐款以支持 Home Assistant 和 Hass.io 的开发：那就注册 Home Assistant Link 吧！
 
-### Why not take donations?
+### 为什么不接受捐款？
 
-With donations you have to convince people to keep donating and it will be hard to plan around the amount of available money. The biggest concern is what do you do when there is not enough money. We could shut down the servers or again depend on the wallets of our developers. We could run Wikipedia style advertisements for donating, but those are even more annoying than running advertisements.
+接受捐款的话，您必须说服人们持续捐款，而且很难根据可用资金的数额进行规划。最大的担忧是当资金不足时该怎么办。我们可能不得不关闭服务器，或者再次依赖开发者的钱包。我们可以像 Wikipedia 那样投放求捐广告，但那比投放普通广告更令人厌烦。
 
-## Getting started
+## 开始使用
 
-Upgrade Home Assistant to 0.60 and enable the [`cloud`](/integrations/cloud/) and [`config`](/integrations/config/) components:
+将 Home Assistant 升级到 0.60，并启用 [`cloud`](/integrations/cloud/) 和 [`config`](/integrations/config/) 组件：
 
 ```yaml
 # Example configuration.yaml entry
@@ -36,70 +36,70 @@ cloud:
 config:
 ```
 
-Now restart Home Assistant and navigate to the configuration panel. It will offer a new cloud section. Here you can create an account and login. Once logged in, your instance will connect to the cloud.
+现在重启 Home Assistant 并导航到配置面板。它会提供一个新的 cloud 部分。在这里您可以创建账户并登录。登录后，您的实例将连接到云端。
 
-The next step is to configure Alexa. This can be done by enabling the Home Assistant skill for Alexa and link your Home Assistant Link account.
+下一步是配置 Alexa。这可以通过启用 Home Assistant 的 Alexa 技能并关联您的 Home Assistant Link 账户来完成。
 
-Once you’re done, ask Alexa to discover devices (“Alexa, discover devices”) and you are all set to control them: “Alexa, turn on &lt;device name&gt;”.
+完成后，让 Alexa 发现设备（"Alexa，发现设备"），然后您就可以控制它们了："Alexa，打开 &lt;设备名称&gt;"。
 
-See the [Link component configuration](/integrations/cloud/) to learn how to filter which devices get exposed to Alexa.
+请参阅 [Link 组件配置](/integrations/cloud/)，了解如何筛选哪些设备会暴露给 Alexa。
 
-## FAQ
+## 常见问题
 
-_Last updated: February 22, 2018_
+_最后更新：2018 年 2 月 22 日_
 
-#### I thought the Home Assistant crew didn't like the cloud?
+#### 我记得 Home Assistant 团队不喜欢云端？
 
-You are right, [we don't](/blog/2016/01/19/perfect-home-automation/#your-system-should-run-at-home-not-in-the-cloud)! Home Assistant Link is not an alternative to running your local Home Assistant instance. All control and automations are still running locally.
+您说得对，[我们确实不喜欢](/blog/2016/01/19/perfect-home-automation/#your-system-should-run-at-home-not-in-the-cloud)！Home Assistant Link 并不是运行本地 Home Assistant 实例的替代方案。所有控制和自动化（automation）仍然在本地运行。
 
-Instead, Home Assistant Link is an extension of your local instance. It allows to communicate with companies that force us to communicate via a public available cloud endpoint like Amazon Alexa and Google Assistant.
+相反，Home Assistant Link 是您本地实例的扩展。它允许与那些迫使我们通过公开可用的云端端点进行通信的公司（如 Amazon Alexa 和 Google Assistant）进行通信。
 
-Home Assistant Link is only used to route the messages to your local Home Assistant instance. All messages are processed locally.
+Home Assistant Link 仅用于将消息路由到您本地的 Home Assistant 实例。所有消息都在本地处理。
 
-_(Some people have suggested we rename to Home Assistant Bridge to avoid this confusion)_
+_（有些人建议我们改名为 Home Assistant Bridge 以避免这种混淆）_
 
-#### Will Home Assistant and Hass.io remain open source?
+#### Home Assistant 和 Hass.io 会保持开源吗？
 
-Yes. Yes. Yes! Home Assistant is the work of hundreds of developers all working together in creating something amazing. The only thing that will require a subscription is the optional cloud functionality.
+是的。是的。是的！Home Assistant 是数百名开发者共同努力创造神奇作品的成果。唯一需要订阅的是可选的云端功能。
 
-#### Where is the source code for the Alexa skill?
+#### Alexa 技能的源代码在哪里？
 
-All messages are processed locally and so the Alexa skill code is part of the Home Assistant code. Home Assistant Link only routes the messages to your local Home Assistant instance. This means that you can audit the source code to check all the things that the cloud can do:
+所有消息都在本地处理，因此 Alexa 技能代码是 Home Assistant 代码的一部分。Home Assistant Link 只是将消息路由到您本地的 Home Assistant 实例。这意味着您可以审计源代码，以检查云端能做的所有事情：
 
- - [Module that processes incoming cloud messages](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/cloud/iot.py)
- - [Alexa Smart Home v3 skill](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/alexa/smart_home.py)
+ - [处理传入云端消息的模块](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/cloud/iot.py)
+ - [Alexa Smart Home v3 技能](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/alexa/smart_home.py)
 
-#### What other features will come to the cloud?
+#### 云端还会有哪些其他功能？
 
-We have a lot of ideas! We are not going to make any promises but here are some things that we’re looking into:
+我们有很多想法！我们不会做出任何承诺，但以下是我们正在研究的一些内容：
 
-- Google Home / Google Assistant Smart Home skill
-- Allow easy linking of other cloud services to Home Assistant. No more local juggling with OAuth flows. For example, link your Fitbit account and the Fitbit component will show up in Home Assistant.
-- Encrypted backups of your Hass.io data
-- Text-to-speech powered by AWS Polly
-- Generic HTTP cloud endpoint for people to send messages to their local instance. This will allow people to build applications on top of Home Assistant Link.
-- IFTTT integration
-- Alexa shopping list integration
+- Google Home / Google Assistant Smart Home 技能
+- 允许轻松地将其他云服务关联到 Home Assistant。不再需要在本地折腾 OAuth 流程。例如，关联您的 Fitbit 账户，Fitbit 组件就会出现在 Home Assistant 中。
+- Hass.io 数据的加密备份
+- 由 AWS Polly 提供支持的文本转语音
+- 供人们向其本地实例发送消息的通用 HTTP 云端点。这将允许人们在 Home Assistant Link 之上构建应用程序。
+- IFTTT 集成
+- Alexa 购物清单集成
 
-#### What countries are supported at launch?
+#### 发布时支持哪些国家？
 
-As of February 2018, we are live in all countries that have Alexa except for Japan (which is under certification).
+截至 2018 年 2 月，我们已在所有支持 Alexa 的国家/地区上线，日本除外（正在认证中）。
 
-#### How is the connection made to the cloud?
+#### 与云端的连接是如何建立的？
 
-The connection is made using a WebSocket connection over HTTPS. [See the source here](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/cloud/iot.py).
+该连接是通过 HTTPS 上的 WebSocket 连接建立的。[源代码见此处](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/cloud/iot.py)。
 
-#### I think that the price is too high for what I get.
+#### 我觉得相对于我得到的东西，价格太高了。
 
-The Home Assistant Link functionality is a perk for becoming a supporter of the Home Assistant project. As a supporter you will help fund development, cover our operating costs and gives you access to use Home Assistant Link. You are not paying to just maintain the cloud servers.
+Home Assistant Link 功能是成为 Home Assistant 项目支持者的一项福利。作为支持者，您将帮助资助开发、支付我们的运营成本，并让您有权使用 Home Assistant Link。您支付的费用并不仅仅用于维护云服务器。
 
-The perks offered for being a supporter will also extend over time, as noted in [this answer](#what-other-features-will-come-to-the-cloud).
+作为支持者的福利也会随着时间推移而增加，如[此回答](#what-other-features-will-come-to-the-cloud)所述。
 
-#### What will the Home Assistant organization do with the funds ?
+#### Home Assistant 组织将如何使用这些资金？
 
-The plan is to hire developers to work fulltime on Home Assistant. We have grown a lot in the last 4 years and the work load is pushing the limits of what our core developers can do. Open source burn out is very common ([1], [2]) and we want to avoid this by moving most organization and release chores to a paid position.
+计划是聘请开发者全职从事 Home Assistant 的工作。在过去 4 年中，我们已经发展了很多，工作量正在逼近我们核心开发者能力的极限。开源倦怠非常常见（[1]、[2]），我们希望通过将大部分组织和发布事务性工作转移到有薪职位上来避免这种情况。
 
-_For more background on these topics, check out [HASS Podcast 15](https://hasspodcast.io/ha015/)._
+_有关这些主题的更多背景信息，请查看 [HASS Podcast 15](https://hasspodcast.io/ha015/)。_
 
 [1]: https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/
 [2]: https://kennethreitz.org/essays/2017/01/05/the-reality-of-developer-burnout

@@ -3,900 +3,899 @@ title: Full changelog for Home Assistant Core 2023.12
 description: Detailed changelog for the Home Assistant Core 2023.12 release
 replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 ---
+以下是 Home Assistant Core 2023.12 版本中包含的所有更改。
 
-These are all the changes included in the Home Assistant Core 2023.12 release.
+如需更易读的摘要，请参阅：
+[本版本的发布说明博客](/blog/2023/12/06/release-202312/)。
 
-For a summary in a more readable format:
-[Release notes blog for this release](/blog/2023/12/06/release-202312/).
+## 所有更改
 
-## All changes
+- 将版本提升至 2023.12.0dev0（[@frenck] - [#102798]）
+- 将自己添加为 ZHA 的代码所有者（[@TheJulianJES] - [#102812]）
+- 移除代码所有者。（[@vangorra] - [#102829]）
+- 将 homematicip 提升至 1.0.16（[@hahn-th] - [#102822]）
+- 改进时间相关事件辅助元素的 docstring（[@emontnemery] - [#102839]）
+- 添加 Freebox Home 报警面板（[@nachonam] - [#102607]）
+- 将 goodwe 库更新至 0.2.32（[@mletenay] - [#102868]）
+- 清理 Idasen Desk 中的异常日志记录（[@abmantis] - [#102617]）
+- 在版本提升脚本中使用现在时措辞（[@joostlek] - [#102897]）
+- 将 python-ecobee-api 提升至 0.2.17（[@myztillx] - [#102900]）
+- 为 Airzone 添加实体翻译（[@joostlek] - [#99054]）
+- 为 check_config 辅助元素添加测试（[@emontnemery] - [#102898]）
+- 改进 dlna_dmr 测试（[@emontnemery] - [#102905]）
+- 修复使用 partial 的内部回调装饰器（[@bdraco] - [#102873]）
+- 将 prettier 更新至 3.0.3（[@scop] - [#102929]）
+- 对 mobile_app 加密进行小幅清理（[@bdraco] - [#102883]）
+- 减少订阅实体所需的字符串复制（[@bdraco] - [#102870]）
+- 在 Airzone Cloud 中将 has entity name 移至父实体（[@Noltari] - [#102961]）
+- 对旧版分组进行小幅清理（[@emontnemery] - [#102918]）
+- 将 AEMET 库数据添加到协调器并将其用于天气平台（[@Noltari] - [#102954]）
+- 在 Advantage Air 中为主空调实体添加当前温度（[@Bre77] - [#102938]）
+- 更新 caldav 以使用 DataUpdateCoordinator 获取数据（[@allenporter] - [#102089]）
+- 将 caldav 协调器移至独立文件（[@allenporter] - [#102976]）
+- 清理 caldav 测试 fixtures（[@allenporter] - [#102982]）
+- 清理 Tuya 中两年前的实体迁移（[@frenck] - [#103003]）
+- 在 HomeWizard 中使用协调器内置的配置条目（[@joostlek] - [#102959]）
+- 清理 Tuya 中旧的配置条目迁移（[@frenck] - [#103026]）
+- 给 mqtt 测试更多时间处理订阅（[@jbouwh] - [#103006]）
+- 将 github/codeql-action 从 2.22.4 提升至 2.22.5（@dependabot - [#103045]）
+- 将 Starlink 的 Idle 重命名为 Sleep（[@boswelja] - [#103048]）
+- 为 ecoforest 集成添加更多传感器（[@pjanuario] - [#102734]）
+- 在 Airzone Cloud 错误中显示正确的名称（[@Noltari] - [#102998]）
+- 在 Airzone 错误中显示正确的名称（[@Noltari] - [#102997]）
+- 在已知类型时避免为 HassJob 查找可调用类型（[@bdraco] - [#102962]）
+- 重写 HomeWizard Energy 测试（[@frenck] - [#103000]）
+- 将 AEMET-OpenData 更新至 v0.4.6（[@Noltari] - [#102996]）
+- 在 HomeWizard 中将 power 重命名为 energy（[@DCSBL] - [#102948]）
+- 允许在 Gree 集成中通过 set_temperature 空调方法设置 hvac 模式（[@MislavMandaric] - [#101196]）
+- 将 pytrafikverket 提升至 0.3.8（[@gjohansson-ST] - [#103080]）
+- 将 python-homewizard-energy 提升至 3.1.0（[@DCSBL] - [#103011]）
+- 为 Sensibo 添加序列号（[@gjohansson-ST] - [#103089]）
+- 为 input_text 添加严格类型检查（[@jbouwh] - [#103095]）
+- workday 中不使用别名（[@gjohansson-ST] - [#103091]）
+- 将 Freebox 测试移至 fixtures（[@Narmishka] - [#103128]）
+- 在 Freebox 测试中为 fixtures 使用正确的函数（[@joostlek] - [#103135]）
+- 为 System Bridge 创建更新组件（[@timmo001] - [#102966]）
+- 静态文件缓存命中时避免路径构建（[@bdraco] - [#102882]）
+- 改进旧版分组的重新加载（[@emontnemery] - [#102925]）
+- 避免 API 服务调用时枚举整个状态机（[@bdraco] - [#103147]）
+- 将 system_bridge 的基础实体移至独立模块（[@jpbede] - [#103167]）
+- 为 Roomba 添加硬件版本（[@Xitee1] - [#103171]）
+- 为锁领域支持 HassTurnOn/Off 意图（[@tetele] - [#93231]）
+- 为 Renson 集成添加重置滤芯计数器按钮（[@jimmyd-be] - [#103126]）
+- 为 roomba 使用简写设备信息属性（[@jpbede] - [#103176]）
+- 为 roborock 设备信息添加 MAC 地址（[@jpbede] - [#103175]）
+- 为 august 添加蓝牙地址（[@bdraco] - [#103177]）
+- 为 bsblan 设备信息添加 MAC 地址（[@jpbede] - [#103180]）
+- 在 roborock 和 roomba 中为设备信息连接使用常量而非普通键名（[@jpbede] - [#103182]）
+- 为 Roborock 添加按钮平台（[@Lash-L] - [#103010]）
+- 添加现代化的 fitbit 电池电量传感器（[@allenporter] - [#102500]）
+- 在 REST API 连接断开时保护服务调用免受取消影响（[@Shulyaka] - [#102657]）
+- 移除 Random 中的图标（[@joostlek] - [#103235]）
+- 在 Random 中使用简写属性（[@joostlek] - [#103206]）
+- 修复 fibaro 事件处理（[@rappenze] - [#103199]）
+- 使用 aiohttp-zlib-ng 加速 websocket 和 ingress（[@bdraco] - [#103247]）
+- 减少运行事件触发器的开销（[@bdraco] - [#103172]）
+- 为设备信息属性使用常量而非普通键名（[@jpbede] - [#103188]）
+- 添加连接/断开 Idasen Desk 的按钮（[@abmantis] - [#102433]）
+- 优化 timing executor 超时测试（[@jbouwh] - [#103276]）
+- 支持服务调用的多个响应（[@eifinger] - [#96370]）
+- 为 CalDAV 添加配置流程（[@allenporter] - [#103215]）
+- 清理天气测试（[@gjohansson-ST] - [#103090]）
+- 在实体异常中为实体 ID 加引号（[@emontnemery] - [#103286]）
+- 为 devolo Home Network DeviceInfo 添加 MAC 地址（[@Shutgun] - [#103290]）
+- 为蓝图添加触发器选择器（[@piitaya] - [#103050]）
+- 为 duotecno 集成添加日志记录器（[@Cereal2nd] - [#103300]）
+- 移除基础蓝牙协调器中无用的内部函数（[@bdraco] - [#103305]）
+- 将 SQLAlchemy 提升至 2.0.23（[@bdraco] - [#103313]）
+- 为 Workday 状态属性添加翻译（[@jrieger] - [#103320]）
+- 将 pytraccar 从 1.0.0 提升至 2.0.0（[@ludeeus] - [#103318]）
+- 缓存静态文件的 MIME 类型（[@bdraco] - [#103281]）
+- 小幅加速 async_listen（[@bdraco] - [#103307]）
+- 防止意外重用实体对象（[@emontnemery] - [#102911]）
+- 修复实体重用测试失败的问题（[@jpbede] - [#103342]）
+- Nextbus：将方向列表化（[@ViViDboarder] - [#103337]）
+- 减少模板渲染开销（[@bdraco] - [#103343]）
+- 在脚手架脚本中使用 `setdefault()` 来设置 `hass.data`（[@farmio] - [#103338]）
+- 为 DWD 状态属性添加翻译（[@jrieger] - [#103359]）
+- 使用 pyatmo 设备类型枚举而非字符串（[@cgtobi] - [#103030]）
+- 在 Netatmo 中将日志级别更改为 debug（[@cgtobi] - [#103365]）
+- 为固件更新场景添加测试（[@raman325] - [#103314]）
+- 为 Tankerkoenig 状态属性添加翻译（[@jrieger] - [#103363]）
+- AirNow 传感器应共享设备标识符（[@chrisx8] - [#103279]）
+- 为 NINA 添加 DeviceInfo（[@jpbede] - [#103361]）
+- 为 speedtest.net 状态属性添加翻译（[@jrieger] - [#103362]）
+- 替换/重构 HomeWizard 设备 fixtures 以反映实际情况（[@frenck] - [#103311]）
+- 处理 NINA 的后期评审意见（[@jpbede] - [#103367]）
+- 为 dwd_weather_warnings 设置设备条目类型（[@jpbede] - [#103370]）
+- 移除已弃用的 /config/server_control 重定向（[@jpbede] - [#103331]）
+- 为 HomeWizard Energy 功率传感器设置建议显示精度（[@frenck] - [#103369]）
+- 从命令行中移除平台 YAML（[@gjohansson-ST] - [#103202]）
+- 移除计数器 configure 服务（[@gjohansson-ST] - [#103204]）
+- 处理 blink 的后期评审意见（[@mkmer] - [#103376]）
+- 从 myStrom 中移除平台 YAML（[@gjohansson-ST] - [#103378]）
+- 为 Schlage 添加诊断支持（[@dknowles2] - [#103347]）
+- 移除 logbook 中不可达的代码（[@bdraco] - [#103309]）
+- 将 protobuf 提升至 4.25.0（[@bdraco] - [#103373]）
+- 从 Qnap 中移除平台 YAML（[@gjohansson-ST] - [#103377]）
+- 从 DWD Weather Warnings 中移除平台 YAML（[@gjohansson-ST] - [#103379]）
+- 从 LastFM 中移除平台 YAML（[@gjohansson-ST] - [#103391]）
+- 将 vallox_websocket_api 提升至 4.0.2（[@slovdahl] - [#103339]）
+- 修复从 UI 配置时 CalDAV 支持组件的检查（[@allenporter] - [#103411]）
+- 在 check_config 辅助元素中区分警告和错误（[@emontnemery] - [#102902]）
+- 将 zeroconf 提升至 0.120.0（[@bdraco] - [#103412]）
+- 在 Blink 中使用局部变量（[@mkmer] - [#103430]）
+- 修复 fritz 实体类别二进制传感器无效的问题（[@jbouwh] - [#103470]）
+- 从 GeoJSON 中移除平台 YAML（[@gjohansson-ST] - [#103393]）
+- 重构 fibaro 配置流程测试（[@rappenze] - [#102604]）
+- 允许在 Airzone 集成中通过 set_temperature 服务设置 HVAC 模式（[@Noltari] - [#103185]）
+- 允许在 Airzone Cloud 集成中通过 set_temperature 服务设置 HVAC 模式（[@Noltari] - [#103184]）
+- 重构 Islamic Prayer Times 的测试（[@engrbm87] - [#103439]）
+- 将 Islamic Prayer Times 协调器存储在 'entry_id' 键中（[@engrbm87] - [#103405]）
+- 将 evohome-async 提升至 0.4.4（[@zxdavb] - [#103084]）
+- 为 Workday 添加检查日期服务（[@gjohansson-ST] - [#97280]）
+- 为 binary_sensor 验证实体的类别（[@jbouwh] - [#103464]）
+- Airzone cloud 卸载时执行登出（[@Noltari] - [#103487]）
+- 将 pycfdns 从 2.0.1 提升至 3.0.0（[@ludeeus] - [#103426]）
+- 为 nibe_heatpump 拆分协调器并添加测试（[@elupus] - [#103452]）
+- 从 evohome 集成中移除冗余代码（[@zxdavb] - [#103508]）
+- 添加 ServiceValidationError 及翻译支持（[@jbouwh] - [#102592]）
+- 将 systembridgeconnector 更新至 3.9.4（[@timmo001] - [#103425]）
+- 为 HomeWizard Energy 水浸传感器添加设备 fixtures 和测试（[@frenck] - [#103383]）
+- 将 elgato 更新至 5.1.0（[@frenck] - [#103530]）
+- 将 nextdns 提升至 2.0.1（[@bieniu] - [#103531]）
+- 将 gios 提升至 3.2.1（[@bieniu] - [#103533]）
+- 尽量避免在 hassio ingress 中重复解析 content-type（[@bdraco] - [#103477]）
+- 将 systembridgeconnector 版本更新至 3.9.5（[@timmo001] - [#103515]）
+- 将 nettigo-air-monitor 提升至 2.2.1（[@joostlek] - [#103529]）
+- 按需自动将 TTS 音频转换为 MP3（[@synesthesiam] - [#102814]）
+- 修复 bsblan 中条目数据的类型标注（[@jpbede] - [#103544]）
+- 将 evohome-async 提升至 0.4.6（[@zxdavb] - [#103534]）
+- 将 vehicle 更新至 2.2.0（[@frenck] - [#103545]）
+- 为 System Bridge 添加进程数传感器（[@timmo001] - [#103516]）
+- 将 reolink_aio 提升至 0.7.15（[@starkillerOG] - [#103548]）
+- 允许移除 WeatherFlow 设备（[@natekspencer] - [#103556]）
+- 将 pvo 更新至 2.1.0（[@frenck] - [#103551]）
+- 为 Overkiz 集成添加诊断测试（[@iMicknl] - [#103560]）
+- 将 aioairzone-cloud 更新至 v0.3.6（[@Noltari] - [#103535]）
+- 将 transmission-rpc 提升至 7.0.3（[@engrbm87] - [#103502]）
+- 添加只读 Caldav 待办事项平台（[@allenporter] - [#103415]）
+- 为 melcloud 添加 hvac_action 支持（[@ffourcot] - [#103372]）
+- 对 process_success_login 进行小幅清理（[@bdraco] - [#103282]）
+- 移除 Ezviz 检测灵敏度服务（[@gjohansson-ST] - [#103392]）
+- 在 Overkiz 中为部分位置（车库门）添加选择器（[@fetzerch] - [#99500]）
+- 在 Overkiz 集成中添加对 SomfyHeatingTemperatureInterface 的支持（[@egguy] - [#83514]）
+- 在 Overkiz 集成中从客户端获取 manufacturer 和 configuration_url（[@iMicknl] - [#103585]）
+- 在 Overkiz 中为 Somfy Thermostat 添加地理围栏模式（[@bilak] - [#103160]）
+- 移除 MyQ 集成（[@Lash-L] - [#103565]）
+- 参数化 DSMR 串口配置流程测试（[@joostlek] - [#103524]）
+- 将 python-songpal 提升至 0.16（[@rytilahti] - [#103561]）
+- 添加 `zwave_js.refresh_notifications` 服务（[@raman325] - [#101370]）
+- 加载 yaml 时为字符串添加文件和行号标注（[@emontnemery] - [#103586]）
+- 验证空句子触发器（[@tetele] - [#103579]）
+- 在使用 aiohttp 3.9.0 时确保大型载荷在执行器中被压缩（[@bdraco] - [#103592]）
+- 小幅代码清理（[@synesthesiam] - [#103603]）
+- 添加 V2C Trydan EVSE 集成（[@dgomes] - [#103478]）
+- 修复 metoffice test_forecast_subscription 引发键错误的问题（[@jbouwh] - [#103598]）
+- 将 open-meteo 更新至 v0.3.1（[@frenck] - [#103613]）
+- 修正 yaml 节点标注中的行号（[@emontnemery] - [#103605]）
+- 修复 yaml 加载器测试以同时测试 C 和 Python 实现（[@emontnemery] - [#103606]）
+- 移除 Overkiz 中卷帘的遮挡检测属性（[@iMicknl] - [#103597]）
+- 为 cloud 集成添加实例 ID（[@ludeeus] - [#103162]）
+- 将 radios 更新至 v0.2.0（[@frenck] - [#103614]）
+- 将自己从 verisure 代码所有者中移除（[@frenck] - [#103625]）
+- 在 Overkiz 中为命令执行支持 continue_on_error（[@iMicknl] - [#103591]）
+- 修复 sensor 实体类别导致 mqtt 传感器平台设置失败的问题（[@jbouwh] - [#103449]）
+- 为 Transmission 实体使用 EntityDescription（[@engrbm87] - [#103581]）
+- 改进 HomeKit 中 PIN 码外观的描述（[@gladhorn] - [#103170]）
+- 重命名 YAML 加载器类（[@emontnemery] - [#103609]）
+- 将 sentry-sdk 更新至 1.34.0（[@frenck] - [#103623]）
+- 小幅清理 PVOutput 的 conftest 模拟（[@frenck] - [#103628]）
+- 将 syrupy 更新至 4.6.0（[@frenck] - [#103626]）
+- 将 cryptography 更新至 40.0.5（[@frenck] - [#103624]）
+- 小幅清理 Sensors.Community 的 conftest 模拟（[@frenck] - [#103630]）
+- 为 Reolink 添加 HDR 开关（[@starkillerOG] - [#103550]）
+- 将 dbus-fast 提升至 2.13.1（[@bdraco] - [#103621]）
+- 为 V2C 添加 4 个新传感器（[@dgomes] - [#103634]）
+- 将 pytest-picked 更新至 0.5.0（[@frenck] - [#103631]）
+- 将 awesomeversion 从 23.8.0 提升至 23.11.0（[@ludeeus] - [#103641]）
+- 将 pydrawise 提升至 2023.11.0（[@dknowles2] - [#103638]）
+- 通过使用表来减少 modbus 验证器（[@janiversen] - [#103488]）
+- 在 check_config 辅助元素中人性化核心配置错误（[@emontnemery] - [#103635]）
+- 从 modbus 配置中移除非法的 int8（[@janiversen] - [#103489]）
+- 将 sigstore/cosign-installer 从 3.1.2 提升至 3.2.0（@dependabot - [#103640]）
+- 添加运行已更改测试的 vscode 任务（[@vhartikainen] - [#103501]）
+- 在 Overkiz 集成中移除冗余异常并捕获 NotSuchTokenException（[@iMicknl] - [#103584]）
+- 扩展 nibe heatpump 的空调测试（[@elupus] - [#103522]）
+- 添加 duotecno 的 OFF hvac 模式（[@Cereal2nd] - [#103223]）
+- 将 python-roborock 提升至 0.36.0（[@Lash-L] - [#103465]）
+- 允许多次移除实体（[@emontnemery] - [#102904]）
+- 将 black 更新至 23.11.0（[@frenck] - [#103644]）
+- Wallbox 添加认证装饰器（[@hesselonline] - [#102520]）
+- 修复 binary_sensor 实体类别导致设置失败的问题（[@jbouwh] - [#103511]）
+- 将 NP、NO 代码更改为 Disarmed（[@ccrepin] - [#103617]）
+- 将 met 协调器移至独立模块（[@jpbede] - [#103546]）
+- 在 Google Tasks 中添加删除待办事项的支持（[@allenporter] - [#102967]）
+- 将 Python-Roborock 提升至 0.36.1（[@Lash-L] - [#103662]）
+- 使用附加参数扩展 `zwave_js.set_config_parameter`（[@raman325] - [#102092]）
+- 在 check_config 警告和错误中附加正确的平台配置（[@emontnemery] - [#103633]）
+- 将 aioesphomeapi 提升至 18.2.7（[@bdraco] - [#103676]）
+- 改进 AsusWRT 集成测试（[@ollo69] - [#102810]）
+- 将 pytrydan 提升至 0.3.0（[@dgomes] - [#103691]）
+- 为 V2C 添加开关平台（[@dgomes] - [#103678]）
+- 为带响应的服务函数添加类型标注（[@tronikos] - [#102813]）
+- 迁移至使用 aiohttp-fast-url-dispatcher（[@bdraco] - [#103656]）
+- 更新 deconz 测试以使用设备和实体注册表 fixtures（[@frenck] - [#103703]）
+- 更新 nut 传感器测试以使用参数化（[@jpbede] - [#103707]）
+- 将 zeroconf 提升至 0.122.3（[@bdraco] - [#103657]）
+- 更新 bond 测试以使用实体和设备注册表 fixtures（[@jpbede] - [#103708]）
+- 更新 a* 测试以使用设备和实体注册表 fixtures（[@frenck] - [#103711]）
+- 为自定义意图脚本添加 script_mode 参数（[@tetele] - [#102203]）
+- 将 pytrydan 提升至 0.4.0（[@dgomes] - [#103721]）
+- 将 aioesphomeapi 提升至 18.3.0（[@bdraco] - [#103730]）
+- 更新辅助元素测试以使用设备和实体注册表 fixtures（[@frenck] - [#103710]）
+- 处理 flume 合并后的评审意见（[@tronikos] - [#102807]）
+- 将自己添加为 vicare 的代码所有者（[@CFenner] - [#103738]）
+- 为 V2C 添加 number（[@dgomes] - [#103681]）
+- 修复 Freebox 不稳定的测试（[@Quentame] - [#103745]）
+- 修复 TOD 中的夏令时处理（[@jmwhite5] - [#84931]）
+- 将 dbus-fast 提升至 2.14.0（[@bdraco] - [#103754]）
+- Conversation 以 language=None 重新加载时清除所有语言（[@synesthesiam] - [#103757]）
+- 添加获取 matter 设备信息的辅助方法（[@marcelveldt] - [#103765]）
+- 将自己添加为 ring 集成的代码所有者（[@sdb9696] - [#103767]）
+- 为 `call_service` WS 命令添加响应支持（[@raman325] - [#98610]）
+- 为更新实体组件添加翻译（[@piitaya] - [#103752]）
+- 为 Google Calendar 添加 Web 认证凭据支持（[@allenporter] - [#103570]）
+- 改进配置流程中的 OAuth 错误处理（[@allenporter] - [#103157]）
+- 添加 Komfovent（[@ProstoSanja] - [#95722]）
+- 处理来自 asyncio gather 的 BaseException（[@cdce8p] - [#103814]）
+- 更新 ReadOnlyEntityOptions 类型标注（[@cdce8p] - [#103813]）
+- 将 mypy 更新至 1.7.0（[@cdce8p] - [#103800]）
+- 根据本地待办事项评审反馈改进本地日历（[@allenporter] - [#103483]）
+- 将 aioesphomeapi 提升至 18.4.0（[@bdraco] - [#103817]）
+- 将 zeroconf 提升至 0.123.0（[@bdraco] - [#103830]）
+- 更新 d-e* 测试以使用实体和设备注册表 fixtures（[@jpbede] - [#103804]）
+- 小幅清理 HomeWizard 测试（[@frenck] - [#103837]）
+- 添加 Roon 音量钩子（[@pavoni] - [#102470]）
+- 处理 V2C 的后期评审意见（[@dgomes] - [#103808]）
+- 更新 f-g* 测试以使用实体和设备注册表 fixtures（[@jpbede] - [#103841]）
+- 为 transmission 开关添加实体描述混入（[@engrbm87] - [#103843]）
+- 完成 HomeWizard kWh Meter SDM230 的测试（[@frenck] - [#103840]）
+- services.yaml 解析错误时提供更有用的消息（[@KapJI] - [#103847]）
+- 微调 loader.resolve_dependencies（[@emontnemery] - [#103851]）
+- 在 Proximity 中实现更新协调器（[@mib1185] - [#103443]）
+- 从实体辅助元素测试中移除无用代码（[@emontnemery] - [#103854]）
+- 微调 config._recursive_merge（[@emontnemery] - [#103850]）
+- 小幅改进 yaml 工具测试（[@emontnemery] - [#103853]）
+- 在 `helpers.check_config.async_check_ha_config_file` 中去重部分代码（[@emontnemery] - [#103852]）
+- 为 V2C 添加二进制传感器（[@dgomes] - [#103722]）
+- 更新 a-c* 测试以使用实体和设备注册表 fixtures（[@jpbede] - [#103793]）
+- 添加 Hitachi 热泵室外温度传感器（[@dotvav] - [#103806]）
+- 更新 h* 测试以使用实体和设备注册表 fixtures（[@jpbede] - [#103866]）
+- 将 nibe heatpump 更新至 2.5.0（[@elupus] - [#103788]）
+- 修复无效的 oauth2_unauthorized 翻译引用（[@jbouwh] - [#103873]）
+- 处理 proximity 协调器的后期评审意见（[@mib1185] - [#103879]）
+- Hydrawise：切换时显式设置开关状态（[@dknowles2] - [#103827]）
+- 将 zeroconf 提升至 0.125.0（[@bdraco] - [#103877]）
+- 为配置验证错误添加测试（[@emontnemery] - [#103848]）
+- 为包错误添加测试（[@emontnemery] - [#103902]）
+- 更新 i-j* 测试以使用实体和设备注册表 fixtures（[@jpbede] - [#103900]）
+- 添加 Risco 通信延迟（[@FredericMa] - [#101349]）
+- Workday 添加语言（[@gjohansson-ST] - [#103127]）
+- 为 AsusWRT API 调用使用装饰器（[@ollo69] - [#103690]）
+- 为 ViCare 集成添加重新认证流程（[@CFenner] - [#103109]）
+- 为 yaml 语法错误添加测试（[@emontnemery] - [#103908]）
+- 将 Islamic prayer times 库提升至 0.0.10（[@engrbm87] - [#103420]）
+- 重置 mypy CI 缓存（[@cdce8p] - [#103910]）
+- 从配置错误消息中移除尾随空格（[@emontnemery] - [#103909]）
+- 修复包含标量值 yaml 文件的问题（[@emontnemery] - [#103914]）
+- 清理 CalDAV 测试 fixtures（[@allenporter] - [#103893]）
+- 将 `number` 状态添加到 prometheus 指标（[@maximweb] - [#102518]）
+- 对于 upnp 设备/组件，优先使用 IPv4 位置而非 IPv6 位置（[@StevenLooman] - [#103792]）
+- 为 Fully Kiosk 添加 HTTPS 支持（[@r01k] - [#89592]）
+- 为 fints 添加配置不受支持 account_types 的支持（[@mricharz] - [#83537]）
+- 为生成的文件添加"请勿编辑"注释（[@KapJI] - [#103923]）
+- 在 ping 集成中将 icmplib 权限检测函数更新为异步（[@jpbede] - [#103925]）
+- 修复 entity_platform.async_register_entity_service 的类型标注（[@KapJI] - [#103777]）
+- 更新 k-l* 测试以使用实体和设备注册表 fixtures（[@jpbede] - [#103929]）
+- 将 co2signal 包替换为 aioelectricitymaps（[@jpbede] - [#101955]）
+- 为 Blink 添加诊断平台和测试（[@mkmer] - [#102650]）
+- 提升 intents 和 hassil（[@synesthesiam] - [#103927]）
+- 将 zeroconf 提升至 0.126.0（[@bdraco] - [#103934]）
+- 移除 Blink 中不需要的 self.async_write_ha_state()（[@mkmer] - [#103932]）
+- 将 ring_doorbell 提升至 0.8.0 并处理新异常（[@sdb9696] - [#103904]）
+- 将 dessant/lock-threads 从 4.0.1 提升至 5.0.0（@dependabot - [#103954]）
+- 改进配置错误时行号的打印（[@emontnemery] - [#103216]）
+- 添加 Vicare 体积流量和压缩机相位传感器（[@fb22] - [#103875]）
+- 为通用摄像头添加设备信息（[@jpbede] - [#103715]）
+- 为带额外键的组件配置添加测试（[@emontnemery] - [#103959]）
+- 为包错误添加额外测试（[@emontnemery] - [#103955]）
+- 改进配置验证错误的格式（[@emontnemery] - [#103957]）
+- 改进 config.stringify_invalid 的 docstring（[@emontnemery] - [#103965]）
+- 为带多个错误的组件配置添加测试（[@emontnemery] - [#103964]）
+- 添加 broadlink 空调（[@eifinger] - [#91183]）
+- 移除 growatt_server 的代码所有者（[@muppet3000] - [#103970]）
+- 为所有 telegram_bot 消息类型添加 reply_to_message_id（[@TheKalpit] - [#103566]）
+- 为带文档链接的组件配置添加测试（[@emontnemery] - [#103971]）
+- 添加 HassListAddItem 意图（[@synesthesiam] - [#103716]）
+- 移除 openexchangerates 传感器的四舍五入（[@MartinHjelmare] - [#103972]）
+- 改进带多个错误的组件配置的错误信息（[@emontnemery] - [#103969]）
+- 仅为 python 3.12 将 aiohttp 提升至 3.9.0rc0（[@bdraco] - [#103507]）
+- 移除 Plugwise 实体描述必填字段混入（[@frenck] - [#104004]）
+- 移除 DSMR 实体描述必填字段混入（[@frenck] - [#104002]）
+- 移除 LaMetric 实体描述必填字段混入（[@frenck] - [#104001]）
+- 移除 Rituals Parfume Genie 实体描述必填字段混入（[@frenck] - [#103999]）
+- 移除 Tailscale 实体描述必填字段混入（[@frenck] - [#103998]）
+- 移除 Whois 实体描述必填字段混入（[@frenck] - [#103997]）
+- 移除 WLED 实体描述必填字段混入（[@frenck] - [#103996]）
+- 移除 PVOutput 实体描述必填字段混入（[@frenck] - [#103993]）
+- 移除 Elgato 实体描述必填字段混入（[@frenck] - [#103989]）
+- 移除 TwenteMilieu 实体描述必填字段混入（[@frenck] - [#103990]）
+- 移除 AdGuard 实体描述必填字段混入（[@frenck] - [#103991]）
+- 为 ring 集成添加重新认证流程（[@sdb9696] - [#103758]）
+- 移除 Withings 实体描述必填字段混入（[@frenck] - [#104008]）
+- 移除 HomeWizard 实体描述必填字段混入（[@frenck] - [#103994]）
+- 将 github/codeql-action 从 2.22.5 提升至 2.22.6（@dependabot - [#104016]）
+- 移除 Reolink 实体描述必填字段混入（[@frenck] - [#104006]）
+- 移除 RDW 实体描述必填字段混入（[@frenck] - [#103995]）
+- 将 systembridgeconnector 更新至 3.10.0（[@timmo001] - [#103983]）
+- 加速连接 ESPHome 设备（[@bdraco] - [#104018]）
+- 将 zeroconf 提升至 0.127.0（[@bdraco] - [#104017]）
+- 更新 m* 测试以使用实体和设备注册表 fixtures（[@jpbede] - [#103980]）
+- 添加检查 ZHA 灯是否使用 `None` 属性恢复的测试（[@TheJulianJES] - [#102806]）
+- 改进组件配置缺少键时的错误提示（[@emontnemery] - [#103982]）
+- 修正 evohome 服务调用描述中的拼写错误（[@zxdavb] - [#103986]）
+- 添加 todo.get_items 服务（[@allenporter] - [#103285]）
+- 移除 Discovergy 实体描述必填字段 mixin（[@jpbede] - [#104028]）
+- 为使用自定义验证器的组件添加测试（[@emontnemery] - [#104024]）
+- 移除 CO2Signal 实体描述必填字段 mixin（[@jpbede] - [#104031]）
+- 为 Trafikverket Weatherstation 添加重新认证流程（[@joostlek] - [#104027]）
+- 重构 discovergy 测试（[@jpbede] - [#103667]）
+- 为 Shelly 更新实体添加 `release_url` 属性（[@bieniu] - [#103739]）
+- 添加对 lupusec 烟雾和水浸传感器的支持（[@suaveolent] - [#103905]）
+- 将 python-homewizard-energy 升级到 4.0.0（[@DCSBL] - [#104032]）
+- 为 Shelly Wall Display 禁用选项流程（[@bieniu] - [#103988]）
+- 添加 zwave_js.set_lock_configuration 服务（[@raman325] - [#103595]）
+- 重构 config.async_log_exception（[@emontnemery] - [#104034]）
+- 添加 HassGetWeather 意图（[@synesthesiam] - [#102613]）
+- 将 Hydrawise 迁移到异步客户端库（[@dknowles2] - [#103636]）
+- 将 python-holidays 升级到 0.36（[@jrieger] - [#104055]）
+- 为 CalDAV 待办事项添加添加、更新和删除支持（[@allenporter] - [#103922]）
+- 将相关配置附加到 check_config 错误中（[@emontnemery] - [#104048]）
+- 为 Schlage 添加重新认证支持（[@dknowles2] - [#103351]）
+- 从所有 DSMR 实体中移除 force_update（[@gigatexel] - [#104037]）
+- 改进包错误的格式（[@emontnemery] - [#103976]）
+- 在配置验证错误消息中使用相对路径（[@emontnemery] - [#104064]）
+- 在引导程序中使用核心域常量（[@emontnemery] - [#104061]）
+- 为 AsusWRT 添加 HTTP 协议支持（[@ollo69] - [#95720]）
+- 为 ring 集成添加诊断平台（[@sdb9696] - [#104049]）
+- 修复 Discovergy 的 mock 类型（[@jpbede] - [#104047]）
+- 在自定义验证器错误中引用域配置（[@emontnemery] - [#104065]）
+- 移除 Deconz 实体描述必填字段 mixin（[@frenck] - [#104009]）
+- 为 Discovergy 添加测试以达到完整测试覆盖率（[@jpbede] - [#104039]）
+- 移除 mock_entity_platform 测试辅助工具（[@emontnemery] - [#104073]）
+- 添加用于从设备捕获音频的 websocket 命令（[@synesthesiam] - [#103936]）
+- 在 ZHA `ForceOnLight` 中添加 "Jasco Products" 制造商（[@TheJulianJES] - [#104089]）
+- 将 catsmanac 添加到 enphase_envoy 代码所有者（[@catsmanac] - [#104086]）
+- 用扩展替换已弃用的 lint 和格式化设置（[@mib1185] - [#104050]）
+- 将自己添加为 Proximity 的代码所有者（[@mib1185] - [#104100]）
+- 将 aioesphomeapi 升级到 18.5.1（[@bdraco] - [#104085]）
+- 将 nextcloud 集成传感器设置为数值（[@laurentriffard] - [#103856]）
+- 将 pyinsteon 升级到 1.5.2（[@teharris1] - [#104098]）
+- 调整 assist pipeline 录制的日志簿消息（[@synesthesiam] - [#104105]）
+- 避免 emulated_hue 中重复调用 color_supported 和 color_temp_supported（[@bdraco] - [#104096]）
+- 为 HomeWizard Energy 三相 kWh 电表添加设备测试固件和测试（[@frenck] - [#104118]）
+- 将 github/codeql-action 从 2.22.6 升级到 2.22.7（@dependabot - [#104114]）
+- 将 aioesphomeapi 升级到 18.5.2（[@bdraco] - [#104113]）
+- 将 RestrictedPython 更新到 7.0（[@cdce8p] - [#104117]）
+- 将 python-homewizard-energy 升级到 4.1.0（[@DCSBL] - [#104121]）
+- 在意图识别期间使用设备所在区域作为上下文（[@synesthesiam] - [#103939]）
+- 修正 Netatmo homekit 自动发现中的拼写错误（[@codyc1515] - [#104060]）
+- 改进包错误的格式（[@emontnemery] - [#104078]）
+- 移除 marthoc 的 ecobee 代码所有者身份（[@marthoc] - [#104053]）
+- 将上下文槽决策移入 hassil（[@synesthesiam] - [#104132]）
+- 修复 ZHA 中 Aqara E1 窗帘驱动器未初始化时的覆盖模式（[@TheJulianJES] - [#102749]）
+- 将 ZHA Tuya 插座改为使用 quirk ID（[@TheJulianJES] - [#102489]）
+- 修复 ZHA VZM35-SN 属性（[@codyhackw] - [#102924]）
+- 为 ring 集成添加常量（[@sdb9696] - [#104134]）
+- 修复 check_config 脚本中的颜色（[@emontnemery] - [#104069]）
+- 减少 discovergy 设置中的嵌套（[@jpbede] - [#104127]）
+- 为 Ping 添加配置流程（[@jpbede] - [#103743]）
+- 在 YAML 语法错误消息中使用相对路径（[@emontnemery] - [#104084]）
+- 改进组件错误的格式（[@emontnemery] - [#104081]）
+- 修复 zeroconf 模拟（[@bdraco] - [#104144]）
+- 将 aioesphomeapi 升级到 18.5.3（[@bdraco] - [#104141]）
+- 将 aiohttp 更新到 3.9.0（Python 3.12）（[@cdce8p] - [#104152]）
+- 为 ping 添加更新协调器（[@jpbede] - [#104148]）
+- 为 Roborock 添加 Image 以显示地图（[@Lash-L] - [#102941]）
+- 更新 Idasen Desk 以满足 Silver 要求（[@abmantis] - [#102979]）
+- 接手 tplink 代码所有者（[@bdraco] - [#104189]）
+- 为 ping 添加实体测试（[@jpbede] - [#104168]）
+- 修复 freebox 在桥接模式下配置时集成失败的问题（[@jflefebvre06] - [#103221]）
+- 将 mopeka-iot-ble 升级到 0.5.0（[@coffeehorn] - [#104186]）
+- 重构 Honeywell 中的 async_update（[@mkmer] - [#103069]）
+- Trafikverket Weather 的新 API 端点（[@gjohansson-ST] - [#104165]）
+- 小幅加速 Bluetooth service_uuids 的构建（[@bdraco] - [#104193]）
+- 弃用 calendar.list_events（[@eifinger] - [#102481]）
+- Reolink 在尝试安装后更新当前固件状态（[@starkillerOG] - [#104210]）
+- 将通用媒体播放器的名称改为句首大写（[@joostlek] - [#104204]）
+- 将 reolink_aio 升级到 0.8.0（[@starkillerOG] - [#104211]）
+- 为 Trafikverket Weather 添加新传感器（[@gjohansson-ST] - [#104199]）
+- 为 Reolink IPC 摄像头添加固件版本（[@starkillerOG] - [#104212]）
+- 弃用 weather.get_forecast（[@eifinger] - [#102534]）
+- 为 Reolink 添加日夜开关阈值（[@starkillerOG] - [#104219]）
+- 为 roborock 添加监听器（[@Lash-L] - [#103651]）
+- 未传入时间戳时使用 ulid_now 而非 ulid_at_timestamp（[@bdraco] - [#104226]）
+- 将 aioesphomeapi 升级到 18.5.4（[@bdraco] - [#104187]）
+- 为 Idasen Desk 集成添加高度传感器（[@abmantis] - [#103324]）
+- Reolink：修正 UI 字符串中的拼写错误（[@c0ffeeca7] - [#104236]）
+- 修复 yaml 工具中的文档字符串（[@emontnemery] - [#104240]）
+- 将 protobuf 升级到 4.25.1（[@bdraco] - [#104231]）
+- 在设置日志中为域名加引号（[@emontnemery] - [#104239]）
+- 不要在 check_config 辅助工具中修改配置（[@emontnemery] - [#104241]）
+- 重命名部分 check_config 测试用例（[@emontnemery] - [#104244]）
+- 小幅改进配置测试（[@emontnemery] - [#104243]）
+- 将 twentemilieu 更新到 2.0.1（[@frenck] - [#104250]）
+- 修复 Freebox Home 报警器并改进平台测试（[@Quentame] - [#103475]）
+- 在 AVM Fritz!Smarthome 中于运行时发现新添加的设备（[@mib1185] - [#103859]）
+- 在 todo 测试中使用 send_json_auto_id（[@emontnemery] - [#104245]）
+- 为 Reolink 摄像头使用实体描述（[@starkillerOG] - [#104139]）
+- 处理关于 fritzbox 协调器运行时设备发现的评审意见（[@mib1185] - [#104267]）
+- 将 elgato 更新到 5.1.1（[@frenck] - [#104252]）
+- 为 imap 解码使用更具体的异常类型（[@jbouwh] - [#104227]）
+- 将 pvo 更新到 2.1.1（[@frenck] - [#104271]）
+- 将 yt-dlp 升级到 2023.11.16（[@blastoise186] - [#104255]）
+- 修复锁服务的默认锁代码（[@oyvindwe] - [#103463]）
+- 添加 `todo.remove_completed_items` 服务调用（[@edenhaus] - [#104035]）
+- 将 pyOverkiz 升级到 1.13.3（[@iMicknl] - [#104280]）
+- 将 adguardhome 更新到 0.6.3（[@frenck] - [#104253]）
+- 将 aioesphomeapi 升级到 18.5.5（[@bdraco] - [#104285]）
+- 从灯光场景中移除对已弃用灯光属性的支持（[@emontnemery] - [#104254]）
+- 将 easyenergy 库升级到 v1.0.0（[@klaasnicolaas] - [#104289]）
+- 将 energyzero 库升级到 v1.0.0（[@klaasnicolaas] - [#104288]）
+- 更改重载辅助工具中令人困惑的参数命名（[@emontnemery] - [#104257]）
+- 在 ViCare 集成中由基础实体设置 unique_id（[@CFenner] - [#104277]）
+- 添加 Fastdotcom 配置流程（[@erwindouna] - [#98686]）
+- 将 vehicle 更新到 2.2.1（[@frenck] - [#104299]）
+- 清理 stt 和 tts 代码所有者（[@MartinHjelmare] - [#104307]）
+- Reolink 添加动物检测（[@starkillerOG] - [#104216]）
+- 将 aiowaqi 升级到 3.0.1（[@joostlek] - [#104314]）
+- Reolink 改进错误处理（[@starkillerOG] - [#104301]）
+- 将 Motion Blinds 电池传感器设置为诊断类（[@allenporter] - [#104329]）
+- 将未选中的 Roborock 图像设为诊断类（[@Lash-L] - [#104233]）
+- 使用 DataUpdateCoordinator 重写 APCUPSD 传感器（[@yuxincs] - [#88467]）
+- APC 集成改用 asyncio.timeout（[@klaasnicolaas] - [#104340]）
+- Reolink 添加用于回放录像的媒体浏览器（[@starkillerOG] - [#103407]）
+- 为 Roborock 添加重新认证（[@Lash-L] - [#104215]）
+- 将 aiounifi 升级到 v66（[@Kane610] - [#104336]）
+- 为 UniFi 集成添加 PoE 断电重启按钮（[@Kane610] - [#104332]）
+- 为 template.light 添加 RGB、RGBW 和 RGBWW 能力（[@Vaarlion] - [#86047]）
+- 将 Picnic 购物车添加为待办列表（[@DCSBL] - [#102855]）
+- 将 aioesphomeapi 升级到 18.5.6（[@bdraco] - [#104341]）
+- Reolink 对多行 lambda 使用括号（[@starkillerOG] - [#104321]）
+- 添加 Linear Garage Door 集成（[@IceBotYT] - [#91436]）
+- 将 sentry-sdk 更新到 1.36.0（[@frenck] - [#104317]）
+- 在 Overkiz 中支持 DynamicVenetianBlind 的倾斜命令（[@iMicknl] - [#104330]）
+- 将 odp-amsterdam 库更新到 v6.0.0（[@klaasnicolaas] - [#104339]）
+- Plugwise：将报告最大值为 100 的恒温器的 _attr_max_temp 限制为 35.0。（[@bouwew] - [#104324]）
+- 将 MTrab 从 Repetier 代码所有者中移除（[@MTrab] - [#104356]）
+- 修复 idasen_desk 协调器类型（[@cdce8p] - [#104361]）
+- 为 Philips TV 添加录制状态（[@Floyer007] - [#94691]）
+- 为 Overkiz 集成添加本地 API 支持（Somfy TaHoma 开发者模式）（[@iMicknl] - [#71644]）
+- 为 Roborock 初始化添加更好的错误处理（[@Lash-L] - [#104181]）
+- 移除 Overkiz 配置流程构造函数（[@joostlek] - [#104375]）
+- 重命名 Overkiz 配置流程中的变量（[@joostlek] - [#104377]）
+- 为 Skybell 添加二进制传感器测试（[@tkdrob] - [#79568]）
+- 将 Aurora_ABB_Powerone 迁移到 DataUpdateCoordinator（[@davet2001] - [#72363]）
+- 为 smartthings 空调支持更多功能（[@jakubcermak] - [#99424]）
+- 改进 Unifi 开关实体唯一 ID 命名函数（[@akx] - [#104370]）
+- 将 reolink-aio 升级到 0.8.1（[@starkillerOG] - [#104382]）
+- 测试平台设置错误是否已通知（[@jbouwh] - [#104384]）
+- 添加 Nobø Hub 周计划和全局覆盖（[@oyvindwe] - [#80866]）
+- 添加 Reolink 序列号（[@starkillerOG] - [#104383]）
+- 加速 ESPHome 连接设置（[@bdraco] - [#104304]）
+- 在 ViCare 集成中添加用于调整加热曲线的数字实体（[@CFenner] - [#103901]）
+- 将 p1monitor 库更新到 v3.0.0（[@klaasnicolaas] - [#104395]）
+- 添加 Netatmo 温度服务（[@deosrc] - [#104124]）
+- 将 dessant/lock-threads 从 5.0.0 升级到 5.0.1（@dependabot - [#104403]）
+- 为 pvpc 小时电价添加可选 API Token 支持（[@azogue] - [#85767]）
+- 将 pysuez 升级到 0.2.0（[@nachonam] - [#104338]）
+- 将 gridnet 库更新到 v5.0.0（[@klaasnicolaas] - [#104396]）
+- 获取位置信息时强制使用 IPv4（[@ludeeus] - [#104363]）
+- 为 Sure Petcare 添加重新认证配置流程字符串（[@klaasnicolaas] - [#104357]）
+- 为 fully_kiosk 添加对使用 MQTT 的混合本地推送/拉取开关的支持（[@mheath] - [#89010]）
+- Blebox 在已通过 zeroconf 配置的情况下更新 IP 地址（[@riokuu] - [#90511]）
+- 为 zwave_js Door Lock CC 添加选择实体（[@raman325] - [#104292]）
+- 为 Reolink 添加诊断平台（[@starkillerOG] - [#104378]）
+- 在禁用 html 时让 SMTP 通知以附件形式发送图片（[@aptalca] - [#93562]）
+- 添加 Huawei LTE 重启和清除流量统计按钮（[@scop] - [#91967]）
+- 在 UniFi 中处理 403 错误（[@Kane610] - [#104387]）
+- 将 aioesphomeapi 升级到 18.5.7（[@bdraco] - [#104426]）
+- 将 yeelight 升级到 0.7.14（[@dsypniewski] - [#104439]）
+- 将 Python Roborock 升级到 0.36.2（[@Lash-L] - [#104441]）
+- 将 mypy 更新到 1.7.1（[@cdce8p] - [#104434]）
+- 将 nibe heatpump 依赖更新到 2.5.1（[@elupus] - [#104429]）
+- 添加 Mypermobil 集成（[@IsakNyberg] - [#95613]）
+- 清理 mqtt patch.dict 配置条目（[@MartinHjelmare] - [#104449]）
+- 将 github/codeql-action 从 2.22.7 升级到 2.22.8（@dependabot - [#104444]）
+- 为 Heatit Z-TRM6 添加 Z-Wave 气候传感器覆盖（[@geirra] - [#103896]）
+- 重构部分 UniFi 唯一 ID（[@Kane610] - [#104390]）
+- 为 ping 引入基础实体（[@jpbede] - [#104197]）
+- 移除 Wiz 实体描述必填字段 mixin（[@frenck] - [#104005]）
+- 在配置流程中等待步骤完成，而不是跳转到另一个表单（[@azogue] - [#104412]）
+- 支持新的 deCONZ 颗粒物端点（[@Kane610] - [#104276]）
+- 对旧版 SQLite 分块清除属性和数据 ID（[@bdraco] - [#104296]）
+- Reolink PTZ 服务可指定移动速度（[@starkillerOG] - [#104350]）
+- 弃用 Harmony 开关平台（[@tkdrob] - [#92787]）
+- 允许手动配置 Insteon PLM 路径（[@teharris1] - [#103705]）
+- 仅显示作为父级的 Google Tasks 并修复排序（[@allenporter] - [#103820]）
+- 将 Matter 信息附加到 Google Assistant 序列化（[@balloob] - [#103768]）
+- 添加对 Shelly Wall Display 恒温器模式的支持（[@bieniu] - [#103937]）
+- 允许通过搜索将商品添加到 Picnic 购物车（[@DCSBL] - [#102862]）
+- 枚举 openai.Models 以验证配置（[@joseph39] - [#99438]）
+- 为 command_line 认证提供程序支持分组（[@Hejki] - [#92906]）
+- 在 Overkiz 中支持 HitachiAirToAirHeatPump（hlrrwifi:HLinkMainController）（[@dotvav] - [#103803]）
+- 为 Blink 添加运动检测开关平台（[@mkmer] - [#102789]）
+- 扩展 `auth/providers` 端点并为本地 IP 请求添加 `/api/person/list` 端点（[@edenhaus] - [#103906]）
+- 重新加载 YAML 失败时抛出并抑制堆栈跟踪（[@jbouwh] - [#102410]）
+- 将 compWaterHeater 添加到 ecobee HVAC 动作（[@marcolivierarsenault] - [#103278]）
+- 为 Daikin HVAC 设备添加切换开关（[@disforw] - [#95954]）
+- 在 co2signal 测试中使用 AsyncMock 和测试固件（[@jpbede] - [#104041]）
+- 将 aioshelly 升级到 6.1.0 版本（[@bieniu] - [#104456]）
+- 为 Plugwise Adam 添加 HVACMode.OFF（[@bouwew] - [#103360]）
+- 在记录日志期间不通知配置错误（[@jbouwh] - [#104466]）
+- 为 co2signal 添加传感器测试（[@jpbede] - [#104464]）
+- 修复 HomeWizard 传感器在值为 '0' 时不可用的问题（[@DCSBL] - [#104302]）
+- 修复 hassio mqtt 发现 CI 测试（[@jbouwh] - [#104463]）
+- 将 ring_doorbell 升级到 0.8.2 并附带 listen extra（[@sdb9696] - [#104033]）
+- 将 aioesphomeapi 升级到 18.5.9（[@bdraco] - [#104465]）
+- 完善 HomeWizard 能量插座 HWE-SKT 的测试（[@frenck] - [#104474]）
+- 将 bluetooth-data-tools 升级到 1.15.0（[@bdraco] - [#104480]）
+- 将异常的名称从 ex 重命名为 exc（[@jbouwh] - [#104479]）
+- 改进 ESPHome 深度睡眠实体的测试覆盖率（[@bdraco] - [#104476]）
+- 移除 ESPHome 冗长的状态调试日志（[@bdraco] - [#104477]）
+- 在 Workday 中改用语言选择器（[@gjohansson-ST] - [#104472]）
+- 为 IPP 墨水/碳粉水平添加长期统计（[@tronikos] - [#102632]）
+- 为 OctoPrint 摄像头添加可用状态（[@Xitee1] - [#104162]）
+- 修复 Tibber 配置菜单中的链接（[@Danielhiversen] - [#104322]）
+- 允许在导入时覆盖蓝图（[@balloob] - [#103340]）
+- 为 ViCare 集成添加翻译键（[@CFenner] - [#104425]）
+- 获取祷告时间时使用 iso8601 格式（[@engrbm87] - [#104458]）
+- 升级 aiolifx 和 aiolifx-themes 以支持新的 LIFX 设备（[@Djelibeybi] - [#104498]）
+- 将 sentry-sdk 更新到 1.37.1（[@frenck] - [#104499]）
+- 添加 HassClimateGetTemperature 意图（[@synesthesiam] - [#102831]）
+- 为 Tuya DIN 添加更多传感器（[@cronjefourie] - [#98752]）
+- 在 ViCare 集成中添加访问回路、燃烧器和压缩机的复用函数（[@CFenner] - [#104371]）
+- 为动态创建的场景（通过 scene.create）添加 scene.delete 服务（[@tetele] - [#89090]）
+- 将 aioesphomeapi 升级到 19.0.0（[@bdraco] - [#104512]）
+- 在 modbus 中将地址添加到错误文本（[@janiversen] - [#104520]）
+- 将 aioesphomeapi 升级到 19.0.1（[@bdraco] - [#104527]）
+- 将 PyViCare 升级到 2.29.0（[@CFenner] - [#104516]）
+- 将 aiowithings 升级到 1.0.3（[@joostlek] - [#104530]）
+- 将 nibe heatpump 依赖更新到 2.5.2（[@elupus] - [#104526]）
+- 在 zwave_js 设备信息页面为自定义设备配置添加警告（[@raman325] - [#104115]）
+- 修复 ViCare 集成中的翻译键（[@CFenner] - [#104536]）
+- 调整 HomeWizard 测试固件以匹配实际设备（[@frenck] - [#104537]）
+- 将 Epson 迁移为使用实体名称（[@joostlek] - [#98164]）
+- 移除单相 HomeWizard 电表上的重复传感器（[@frenck] - [#104493]）
+- 将 APCUPSd 协调器移到单独文件（[@joostlek] - [#104540]）
+- 为 Balboa 添加实体翻译（[@joostlek] - [#104543]）
+- Plugwise：修复 Anna + Techneco Elga 组合的缺陷（[@bouwew] - [#104521]）
+- 将 `nextdns` 升级到 2.1.0 版本（[@bieniu] - [#104545]）
+- 仅当继电器用作恒温器执行器时才移除 Shelly Wall Display 开关实体（[@bieniu] - [#104506]）
+- 修复 ViCare 集成中的异步问题（[@CFenner] - [#104541]）
+- 稍微清理 Discovergy（[@jpbede] - [#104552]）
+- 为部分 mqtt 异常添加翻译键（[@jbouwh] - [#104550]）
+- 添加 OurGroceries 集成（[@OnFreund] - [#103387]）
+- 将 modbus 验证表更新为三态，以简化代码（[@janiversen] - [#104514]）
+- 将日立风管式空调添加到 Climate 平台（[@dotvav] - [#104517]）
+- 将 aioesphomeapi 升级到 19.1.0（[@bdraco] - [#104557]）
+- Wallbox 更改最小充电电流值（[@hesselonline] - [#104553]）
+- 为 co2signal 添加重新认证流程（[@jpbede] - [#104507]）
+- 将 `nettigo-air-monitor` 升级到 2.2.2 版本（[@bieniu] - [#104562]）
+- 改进 HomeWizard Energy 中面向用户的错误消息（[@frenck] - [#104547]）
+- 将 aioesphomeapi 升级到 19.1.1（[@bdraco] - [#104569]）
+- 将 `accuweather` 升级到 2.1.1 版本（[@bieniu] - [#104563]）
+- 移除 envisalink 集成的代码所有者（[@ufodone] - [#103864]）
+- 将 aiowithings 升级到 2.0.0（[@joostlek] - [#104579]）
+- 为 Blink 添加初始化测试（[@mkmer] - [#103263]）
+- 每小时轮询一次 econet 热水器（[@CodingSquirrel] - [#90961]）
+- 将 `gios` 升级到 3.2.2 版本（[@bieniu] - [#104582]）
+- 改进 picnic 类型标注（[@cdce8p] - [#104587]）
+- 为 Fronius 状态码添加文本表示实体（[@farmio] - [#94155]）
+- 弃用 legacy api 认证提供程序（[@edenhaus] - [#104409]）
+- 将格式化工具从 black 切换为 ruff-format（[@akx] - [#102893]）
+- 在 ViCare 集成中处理预设更改错误（[@CFenner] - [#103992]）
+- 将 aiohttp-fast-url-dispatcher 升级到 0.3.0（[@bdraco] - [#104592]）
+- 支持通过 HTTPS 连接 Huawei LTE 设备（[@scop] - [#86119]）
+- 为 MPD 使用非持久连接（[@thijsputman] - [#94507]）
+- OurGroceries 评审意见（[@OnFreund] - [#104606]）
+- CI：简化与 Ruff 相关的内容（[@akx] - [#104602]）
+- 从 bsblan 中移除重复的测试固件（[@jpbede] - [#104612]）
+- 将遗留注释中的 black 引用更新为 ruff（[@scop] - [#104605]）
+- 将 ring_doorbell 升级到 0.8.3（[@sdb9696] - [#104611]）
+- 从测试中发出 bytes 与 str 相关的警告（[@scop] - [#101186]）
+- 将 huawei-lte-api 升级到 1.7.3（[@scop] - [#104613]）
+- 将 aioesphomeapi 升级到 19.1.3（[@bdraco] - [#104628]）
+- 将 aioesphomeapi 升级到 19.1.4（[@bdraco] - [#104629]）
+- 添加用于订阅待办列表项变更的 websocket `todo/item/subscribe`（[@allenporter] - [#103952]）
+- 在 Blink 中改用新的服务处理方法（[@mkmer] - [#103435]）
+- 移除 eq3btsmart 集成（[@rytilahti] - [#94698]）
+- 为 Roku 主机添加字段描述（[@frenck] - [#104631]）
+- 修复 ViCare 气候实体中的异步问题（[@CFenner] - [#104619]）
+- 为 ViCare 数字实体设置最小值、最大值和步长（[@CFenner] - [#104593]）
+- 修复 Tractive 开关可用性（[@bieniu] - [#104502]）
+- 将 cryptography 更新到 41.0.7（[@frenck] - [#104632]）
+- 为待办事项添加截止日期和描述字段（[@allenporter] - [#104128]）
+- 将 stookwijzer API 更新为 atlas leefomgeving（[@fwestenberg] - [#103323]）
+- 在 HVV departures 中使用简写属性（[@jpbede] - [#104637]）
+- 添加 Devialet 集成（[@fwestenberg] - [#86551]）
+- 将标签名称添加到 `tag_scanned` 事件数据中（[@glanch] - [#97553]）
+- 将 aiosomecomfort 升级到 0.0.23（[@mkmer] - [#104641]）
+- 添加关于主机字段应填写内容的说明（[@c0ffeeca7] - [#104658]）
+- 将 aiosomecomfort 升级到 0.0.24（[@mkmer] - [#104649]）
+- 将 pyAdax 升级到 0.4.0（[@Danielhiversen] - [#104660]）
+- 将 aioesphomeapi 升级到 19.1.7（[@bdraco] - [#104644]）
+- 为 Wolf SmartSet 实体添加 DeviceInfo（[@Adi146] - [#104642]）
+- 修复 huawei_lte 传感器的人类可读名称（[@scop] - [#104672]）
+- 显著改进历史记录开始时间状态查询在某些情况下的性能（[@gaaf] - [#99450]）
+- 从 ESPHome 中移除 BLE 连接状态取消订阅的变通方法（[@bdraco] - [#104674]）
+- 将 aioesphomeapi 升级到 19.2.0（[@bdraco] - [#104677]）
+- 为 ESPHome 气候实体添加湿度和辅助加热支持（[@kroimon] - [#103807]）
+- 回退"为 ping 引入基础实体"（[@jpbede] - [#104682]）
+- 将 aioairq 升级到 0.3.1（[@Sibgatulin] - [#104659]）
+- 主机字段描述：实现 #104658 的评审意见（[@c0ffeeca7] - [#104685]）
+- 为 Shelly 主机添加字段描述（[@bieniu] - [#104686]）
+- 添加 PECO 智能电表二进制传感器（[@IceBotYT] - [#71034]）
+- Agent DVR 和 Android IP webcam：添加主机字段描述（[@c0ffeeca7] - [#104688]）
+- 修复 ViCare 数字平台中的 HA 状态更新（[@CFenner] - [#104687]）
+- 将 zha-quirks 升级到 0.0.107（[@TheJulianJES] - [#104683]）
+- 优化 ViCare 集成中异步执行器的使用（[@CFenner] - [#104645]）
+- ASUSWRT：添加主机字段描述。修复标题（[@c0ffeeca7] - [#104690]）
+- 为 Bravia、Brother 和 NAM 添加主机字段描述（[@bieniu] - [#104689]）
+- 添加 Tuya 智能浇水定时器（[@syepes] - [#95053]）
+- Atag：添加主机字段描述（[@c0ffeeca7] - [#104691]）
+- 使 huawei_lte 运营商搜索和首选网络模式可翻译（[@scop] - [#104673]）
+- 在 websocket_api 脚本错误时发送本地化信息（[@jbouwh] - [#104638]）
+- Balboa、Bond、Bosch：添加主机字段描述（[@c0ffeeca7] - [#104695]）
+- 自动生成 Dockerfile（[@emontnemery] - [#104669]）
+- 升级 ZHA 依赖（[@puddly] - [#104335]）
+- 将 proj 依赖添加到我们的 wheels 构建器（[@frenck] - [#104699]）
+- 部分回退 #103807：从 ESPHome 气候实体中移除已弃用的辅助加热支持（[@kroimon] - [#104694]）
+- 为色温选择器添加开尔文单位选项（[@schelv] - [#103799]）
+- 将 proj-util 依赖添加到我们的 wheels 构建器（[@frenck] - [#104708]）
+- 为 websocket_api 连接异常中的 HomeAssistantError 分配特定错误代码（[@jbouwh] - [#104700]）
+- 将 todo 的 due_date_time 参数重命名为 due_datetime（[@MartinHjelmare] - [#104698]）
+- 将 proj-dev 依赖添加到我们的 wheels 构建器（[@frenck] - [#104711]）
+- 在 Trafikverket Camera 中使用 id 作为位置数据（[@gjohansson-ST] - [#104473]）
+- 将前端更新到 20231129.0（[@bramkragten] - [#104710]）
+- 对无效的风扇 preset_mode 使用 ServiceValidationError，并将检查移至风扇实体组件（[@jbouwh] - [#104560]）
+- 改进 devialet 协调器类型标注（[@cdce8p] - [#104707]）
+- 添加 Kostal Plenticore 集成的新传感器（[@stegm] - [#103802]）
+- 移除 REST API 服务调用超时（[@MartinHjelmare] - [#104709]）
+- 回退"将 stookwijzer API 更新为 atlas leefomgeving (#103323)"（[@frenck] - [#104705]）
+- 微调 Dockerfile 生成（[@emontnemery] - [#104717]）
+- 将 aioesphomeapi 升级到 19.2.1（[@kroimon] - [#104703]）
+- 重命名 Epson 测试中的变量（[@joostlek] - [#104722]）
+- 在 dsmr 中支持多个 mbus 设备（[@dupondje] - [#84097]）
+- 将 aiohttp 升级到 3.9.1（[@bdraco] - [#104176]）
+- 避免 bsblan 添加实体时重复刷新（[@jpbede] - [#104647]）
+- 将前端更新至 20231129.1（[@bramkragten] - [#104723]）
+- 修复 mqtt 窗帘在收到 stopped 载荷后状态为 open 的问题（[@jbouwh] - [#104726]）
+- 更改 Withings Calendar 的父类顺序（[@joostlek] - [#104721]）
+- 改进 MQTT JSON 灯亮度缩放（[@jbouwh] - [#104510]）
+- 移除冗余的 websocket_api 异常处理器（[@jbouwh] - [#104727]）
+- 修复 VoIP 的 TTS 流式传输（[@synesthesiam] - [#104620]）
+- 将 bimmer-connected 升级至 0.14.5（[@rikroe] - [#104715]）
+- 移除 aiohttp enable_compression 辅助函数（[@bdraco] - [#104174]）
+- 为文本选择器添加 multiple 选项（[@piitaya] - [#104635]）
+- 处理 Picnic 的评审意见（[@DCSBL] - [#104732]）
+- 移除 HomeAssistantAccessLogger（[@bdraco] - [#104173]）
+- 将 intents 升级至 2023.11.29（[@synesthesiam] - [#104738]）
+- 在 Gree 中使用配置项回调（[@joostlek] - [#104740]）
+- 对不可能的历史查询避免数据库访问和执行器任务（[@bdraco] - [#104724]）
+- 移除 aiohttp 断开连接时取消的临时解决方案（[@bdraco] - [#104175]）
+- 为 CalDAV 待办事项添加截止日期和描述（[@allenporter] - [#104656]）
+- 修复 wirelesstag 的 unique_id，改用 uuid 而非 tag_id（[@sergeymaysak] - [#104394]）
+- 修复 Philips TV recordings_list 为 none 的问题（[@Floyer007] - [#104665]）
+- 将 pynws 升级至 1.6.0（[@cgarwood] - [#104679]）
+- Axis：添加主机和用户名字段描述（[@c0ffeeca7] - [#104693]）
+- 更新 ViCare 热水器实体的初始翻译（[@CFenner] - [#104696]）
+- 回退"为我们的 wheels 构建添加 proj 依赖（#104699）"（[@frenck] - [#104704]）
+- 文本为空时跳过 TTS（[@synesthesiam] - [#104741]）
+- 将 zamg 升级至 0.3.3（[@killer0071234] - [#104756]）
+- 为 DSMR 迁移代码添加调试级别日志（[@jbouwh] - [#104757]）
+- 修复 rainbird 设备 ID 为整数序列号时的错误（[@allenporter] - [#104768]）
+- Broadlink、BSB-Lan：添加主机字段描述（[@c0ffeeca7] - [#104770]）
+- Comelit、Coolmaster：添加主机字段描述（[@c0ffeeca7] - [#104771]）
+- Deconz 至 DoorBird：添加主机字段描述（[@c0ffeeca7] - [#104772]）
+- Dremel 至 Duotecno：添加主机字段描述（[@c0ffeeca7] - [#104776]）
+- Ecoforest 至 Emonitor：添加主机字段描述（[@c0ffeeca7] - [#104778]）
+- Enphase 至 Evil：添加主机字段描述（[@c0ffeeca7] - [#104779]）
+- FiveM 至 Foscam：添加主机字段描述（[@c0ffeeca7] - [#104782]）
+- Freebox 至 FRITZ!Box：添加主机字段描述（[@c0ffeeca7] - [#104784]）
+- 修复 Fastdotcom 无实体的问题（[@erwindouna] - [#104785]）
+- Goalzero 至 HEOS：添加主机字段描述（[@c0ffeeca7] - [#104786]）
+- Frontier 至 Glances：添加主机字段描述（[@c0ffeeca7] - [#104787]）
+- HLK 至 Hyperion：添加主机字段描述（[@c0ffeeca7] - [#104789]）
+- iAlarm 至 Keenetic：添加主机字段描述（[@c0ffeeca7] - [#104791]）
+- KMtronic 至 LG Soundbar：添加主机字段描述（[@c0ffeeca7] - [#104792]）
+- 修复 Matter 集成激活时与 Google Assistant 的设备同步问题（[@marcelveldt] - [#104796]）
+- 修复 CalDAV 中的运行时错误（[@mib1185] - [#104800]）
+- 在协调器中对 Fully Kiosk SSL 设置使用 .get（[@cgarwood] - [#104801]）
+- 将 python-matter-server 升级至 5.0.0 版本（[@marcelveldt] - [#104805]）
+- 添加 NodeStrClass.__voluptuous_compile__（[@emontnemery] - [#104808]）
+- 使 Shelly Wall Display 温控器实现兼容固件 1.2.5（[@bieniu] - [#104812]）
+- 为 LaCross 湿度传感器添加湿度设备类别（[@Mappenhei] - [#104814]）
+- 处理 Shelly 集成主机字段描述的延迟评审意见（[@bieniu] - [#104815]）
+- 将前端更新至 20231130.0（[@bramkragten] - [#104816]）
+- 恢复已重命名的 yaml 加载器类并在使用时发出警告（[@emontnemery] - [#104818]）
+- 回退"添加 Komfovent（#95722）"（[@frenck] - [#104819]）
+- 向 ZHA 清单添加 CB3 描述符（[@Haerteleric] - [#104071]）
+- Blink 的延迟评审更新（[@mkmer] - [#104755]）
+- 将 Matter 测试固件更新至 schema 版本 5（[@marcelveldt] - [#104829]）
+- 在已弃用的 YAML 加载器类中使用 deprecated_class 装饰器（[@emontnemery] - [#104835]）
+- 升级 Mill 库（[@Danielhiversen] - [#104836]）
+- 修复 Harmony 开关移除的版本号（[@tkdrob] - [#104838]）
+- 过滤 DSMR 能耗传感器中的零读数（[@jbouwh] - [#104843]）
+- 修复 Synology DSM 照片集成中未识别 mimetype 的处理（[@mib1185] - [#104848]）
+- Lifx、Lutron：添加主机字段描述（[@c0ffeeca7] - [#104855]）
+- Modern Forms 至 MyStrom：添加主机字段描述（[@c0ffeeca7] - [#104856]）
+- Nanoleaf 至 Nut：添加主机字段描述（[@c0ffeeca7] - [#104857]）
+- Obihai 至 OpenGarage：添加主机字段描述（[@c0ffeeca7] - [#104858]）
+- Ping 至 Qnap：添加主机字段描述（[@c0ffeeca7] - [#104859]）
+- Radio Thermostat 至 Renson：添加主机字段描述（[@c0ffeeca7] - [#104860]）
+- Reolink 至 Ruckus：添加主机字段描述（[@c0ffeeca7] - [#104861]）
+- SamsungTV 至 Snapcast：添加主机字段描述（[@c0ffeeca7] - [#104862]）
+- Solar-Log 至 Soundtouch：添加主机字段描述（[@c0ffeeca7] - [#104863]）
+- Reolink 固件更新后更新日程（[@starkillerOG] - [#104867]）
+- T：添加主机字段描述（[@c0ffeeca7] - [#104871]）
+- U-V：添加主机字段描述（[@c0ffeeca7] - [#104872]）
+- 链接第二个 Hue 主机字段描述（[@jbouwh] - [#104885]）
+- 修复 Overkiz 中不兼容的 'measurement' 状态与 'volume' 设备类别的警告（[@pdecat] - [#104896]）
+- 修复 dsmr 零重连间隔选项可能导致 HA 崩溃的问题（[@jbouwh] - [#104900]）
+- 修复日历字符串中 get_events 的名称（[@gjohansson-ST] - [#104902]）
+- 修复 Lyric HVAC 模式在温度变化时被重置的问题（[@apt-itude] - [#104910]）
+- 仅当 Logitech Harmony Hub 中使用了开关时才引发问题（[@gjohansson-ST] - [#104941]）
+- Reolink ONVIF 无法连接时不失败（[@starkillerOG] - [#104947]）
+- 将 bimmer-connected 升级至 0.14.6（[@rikroe] - [#104961]）
+- 不允许 smtp 访问不安全的文件（[@jbouwh] - [#104972]）
+- smtp 通知中附件不被允许时引发错误（[@jbouwh] - [#104981]）
+- 将前端更新至 20231204.0（[@bramkragten] - [#104990]）
+- W-Z：添加主机字段描述（[@c0ffeeca7] - [#104996]）
+- 修复 geniushub 智能插座启动时的状态（[@GeoffAtHome] - [#102110]）
+- 为 Google Tasks 添加截止日期和描述（[@allenporter] - [#104654]）
+- 为 Todoist 待办实体添加截止日期和描述字段（[@allenporter] - [#104655]）
+- 添加 Wyoming 卫星（[@synesthesiam] - [#104759]）
+- 添加 Matter 自定义集群传感器（Eve Energy Plug 能耗测量）（[@marcelveldt] - [#104830]）
+- 在 todo 平台中排除 Todoist 子任务（[@boralyl] - [#104914]）
+- 修复 Mikrotik 为即将发布的 RouterOS 7.13 将 wifiwave2 重命名为 wifi 的问题（[@Marco98] - [#104966]）
+- 对弃用辅助函数的小幅改进（[@emontnemery] - [#104980]）
+- 更新 Todoist 配置流程 URL（[@MrBartusek] - [#104992]）
+- 将 unifi 的 RX/TX 传感器设为诊断实体（[@Kane610] - [#105022]）
+- 修复 UniFi 选项中卡住的客户端（[@Kane610] - [#105028]）
+- 将 UniFi WiFi 客户端数值化（[@Kane610] - [#105032]）
+- 不在已弃用的 YAML 类上使用 deprecated_class 装饰器（[@emontnemery] - [#105063]）
+- 在 ping 设备追踪器导入时从 known_devices 中移除设备（[@jpbede] - [#105009]）
+- 将前端更新至 20231205.0（[@bramkragten] - [#105081]）
+- 将 apple_weatherkit 更新至 1.1.1（[@tjhorner] - [#105079]）
+- 修复 overkiz 测量传感器在值为 0 时返回 None 的问题（[@jbouwh] - [#105090]）
+- 将 aiounifi 升级至 v67（[@Kane610] - [#105099]）
+- 修复 v2c strings.json 中的拼写错误（[@lunmay] - [#105104]）
+- 将 intents 升级至 2023.12.05（[@synesthesiam] - [#105116]）
 
-- Bump version to 2023.12.0dev0 ([@frenck] - [#102798])
-- Add myself as a code owner for ZHA ([@TheJulianJES] - [#102812])
-- Remove code owner. ([@vangorra] - [#102829])
-- Bump homematicip to 1.0.16 ([@hahn-th] - [#102822])
-- Improve docstrings for time related event helpers ([@emontnemery] - [#102839])
-- Add Freebox Home alarm panel ([@nachonam] - [#102607])
-- Update goodwe library to 0.2.32 ([@mletenay] - [#102868])
-- Cleanup exception logging in Idasen Desk ([@abmantis] - [#102617])
-- Use present wording in version bump script ([@joostlek] - [#102897])
-- Bump python-ecobee-api to 0.2.17 ([@myztillx] - [#102900])
-- Add entity translations to Airzone ([@joostlek] - [#99054])
-- Add test for check_config helper ([@emontnemery] - [#102898])
-- Improve dlna_dmr tests ([@emontnemery] - [#102905])
-- Fix inner callback decorators with partials ([@bdraco] - [#102873])
-- Update prettier to 3.0.3 ([@scop] - [#102929])
-- Small cleanups to mobile_app encryption ([@bdraco] - [#102883])
-- Reduce string copy needed to subscribe to entities ([@bdraco] - [#102870])
-- Move has entity name to parent entity in Airzone Cloud ([@Noltari] - [#102961])
-- Small cleanup of legacy groups ([@emontnemery] - [#102918])
-- Add AEMET library data to coordinator and use it for weather platform ([@Noltari] - [#102954])
-- Add current temperature to master climate entity in Advantage Air ([@Bre77] - [#102938])
-- Update caldav to use an DataUpdateCoordinator for fetching data ([@allenporter] - [#102089])
-- Move caldav coordinator to its own file ([@allenporter] - [#102976])
-- Cleanup caldav test fixtures ([@allenporter] - [#102982])
-- Clean up two year old entity migration from Tuya ([@frenck] - [#103003])
-- Use built in config entry from coordinator in HomeWizard ([@joostlek] - [#102959])
-- Clean up old config entry migration from Tuya ([@frenck] - [#103026])
-- Give mqtt test more time to process subscriptions ([@jbouwh] - [#103006])
-- Bump github/codeql-action from 2.22.4 to 2.22.5 (@dependabot - [#103045])
-- Rename Starlink Idle to Sleep ([@boswelja] - [#103048])
-- Add additional sensors to ecoforest integration ([@pjanuario] - [#102734])
-- Show proper name on Airzone Cloud errors ([@Noltari] - [#102998])
-- Show proper name on Airzone errors ([@Noltari] - [#102997])
-- Avoid looking up the callable type for HassJob when we already know it ([@bdraco] - [#102962])
-- Rewrite HomeWizard Energy tests ([@frenck] - [#103000])
-- Update AEMET-OpenData to v0.4.6 ([@Noltari] - [#102996])
-- Rename power to energy in HomeWizard ([@DCSBL] - [#102948])
-- Allow setting hvac mode through set_temperature climate method in Gree integration ([@MislavMandaric] - [#101196])
-- Bump pytrafikverket to 0.3.8 ([@gjohansson-ST] - [#103080])
-- Bumb python-homewizard-energy to 3.1.0 ([@DCSBL] - [#103011])
-- Add serial to Sensibo ([@gjohansson-ST] - [#103089])
-- Add strict typing for input_text ([@jbouwh] - [#103095])
-- No aliases in workday ([@gjohansson-ST] - [#103091])
-- Move Freebox tests to fixtures ([@Narmishka] - [#103128])
-- Use right functions for fixtures in Freebox test ([@joostlek] - [#103135])
-- Create update component for System Bridge ([@timmo001] - [#102966])
-- Avoid path construction for static files cache hit ([@bdraco] - [#102882])
-- Improve reload of legacy groups ([@emontnemery] - [#102925])
-- Avoid enumerating the whole state machine on api service calls ([@bdraco] - [#103147])
-- Move base entity of system_bridge to own module ([@jpbede] - [#103167])
-- Add hardware version to Roomba ([@Xitee1] - [#103171])
-- Support HassTurnOn/Off intents for lock domain ([@tetele] - [#93231])
-- Add reset filter counter button to Renson integration ([@jimmyd-be] - [#103126])
-- Use shorthand device info attribute for roomba ([@jpbede] - [#103176])
-- Add MAC address to roborock device info ([@jpbede] - [#103175])
-- Add bluetooth address to august ([@bdraco] - [#103177])
-- Add MAC address to bsblan device info ([@jpbede] - [#103180])
-- Use constant instead of plain key name for device info connections in roborock and roomba ([@jpbede] - [#103182])
-- Add button platform to Roborock ([@Lash-L] - [#103010])
-- Add modernized fitbit battery level sensor ([@allenporter] - [#102500])
-- Shield service call from cancellation on REST API connection loss ([@Shulyaka] - [#102657])
-- Remove icon in Random ([@joostlek] - [#103235])
-- Use shorthand attributes in Random ([@joostlek] - [#103206])
-- Fix fibaro event handling ([@rappenze] - [#103199])
-- Speed up websocket and ingress with aiohttp-zlib-ng ([@bdraco] - [#103247])
-- Reduce overhead to run event triggers ([@bdraco] - [#103172])
-- Use constant instead of plain key name for device info attributes ([@jpbede] - [#103188])
-- Add buttons to connect/disconnect the Idasen Desk ([@abmantis] - [#102433])
-- Optmize timing excecutor timeout test ([@jbouwh] - [#103276])
-- Support multiple responses for service calls ([@eifinger] - [#96370])
-- Add config flow to CalDAV ([@allenporter] - [#103215])
-- Cleanup weather test ([@gjohansson-ST] - [#103090])
-- Quote entity ids in entity excpetions ([@emontnemery] - [#103286])
-- Add MAC adress to devolo Home Network DeviceInfo ([@Shutgun] - [#103290])
-- Add trigger selector for blueprint ([@piitaya] - [#103050])
-- Add loggers to the duotecno integration ([@Cereal2nd] - [#103300])
-- Remove useless inner function in the base Bluetooth coordinator ([@bdraco] - [#103305])
-- Bump SQLAlchemy to 2.0.23 ([@bdraco] - [#103313])
-- Add translations to Workday state attributes ([@jrieger] - [#103320])
-- Bump pytraccar from 1.0.0 to 2.0.0 ([@ludeeus] - [#103318])
-- Cache the mime type of static files ([@bdraco] - [#103281])
-- Small speed up to async_listen ([@bdraco] - [#103307])
-- Prevent accidentally reusing an entity object ([@emontnemery] - [#102911])
-- Fix failing entity reuse test ([@jpbede] - [#103342])
-- Nextbus: Listify directions ([@ViViDboarder] - [#103337])
-- Reduce template render overhead ([@bdraco] - [#103343])
-- Use `setdefault()` in scaffold script for setting `hass.data` ([@farmio] - [#103338])
-- Add translations to DWD state attributes ([@jrieger] - [#103359])
-- Use pyatmo device type enum instead of string ([@cgtobi] - [#103030])
-- Change log level to debug in Netatmo ([@cgtobi] - [#103365])
-- Add test for firmware update scenario ([@raman325] - [#103314])
-- Add translations to Tankerkoenig state attributes ([@jrieger] - [#103363])
-- AirNow sensors should share device identifier ([@chrisx8] - [#103279])
-- Add DeviceInfo to NINA ([@jpbede] - [#103361])
-- Add translations to speedtest.net state attributes ([@jrieger] - [#103362])
-- Replace/restructure HomeWizard device fixtures to reflect reality ([@frenck] - [#103311])
-- Address late review for NINA ([@jpbede] - [#103367])
-- Set device entry type for dwd_weather_warnings ([@jpbede] - [#103370])
-- Remove deprecated /config/server_control redirect ([@jpbede] - [#103331])
-- Set suggested display precision for HomeWizard Energy power sensors ([@frenck] - [#103369])
-- Remove platform YAML from Command line ([@gjohansson-ST] - [#103202])
-- Remove counter configure service ([@gjohansson-ST] - [#103204])
-- Address late review for blink ([@mkmer] - [#103376])
-- Remove platform yaml from myStrom ([@gjohansson-ST] - [#103378])
-- Add diagnostics support to Schlage ([@dknowles2] - [#103347])
-- Remove unreachable code in logbook ([@bdraco] - [#103309])
-- Bump protobuf to 4.25.0 ([@bdraco] - [#103373])
-- Remove platform YAML from Qnap ([@gjohansson-ST] - [#103377])
-- Remove platform YAML from DWD Weather Warnings ([@gjohansson-ST] - [#103379])
-- Remove platform YAML from LastFM ([@gjohansson-ST] - [#103391])
-- Bump vallox_websocket_api to 4.0.2 ([@slovdahl] - [#103339])
-- Fix CalDAV supported components check when configured from the UI ([@allenporter] - [#103411])
-- Differentiate between warnings and errors in check_config helper ([@emontnemery] - [#102902])
-- Bump zeroconf to 0.120.0 ([@bdraco] - [#103412])
-- Use local variables in Blink ([@mkmer] - [#103430])
-- Fix fritz entity category binary sensor is invalid ([@jbouwh] - [#103470])
-- Remove platform YAML from GeoJSON ([@gjohansson-ST] - [#103393])
-- Refactor fibaro config flow test ([@rappenze] - [#102604])
-- Allow setting HVAC mode through set_temperature service in Airzone integration ([@Noltari] - [#103185])
-- Allow setting HVAC mode through set_temperature service in Airzone Cloud integration ([@Noltari] - [#103184])
-- Refactor tests for Islamic Prayer Times ([@engrbm87] - [#103439])
-- Store Islamic Prayer Times coordinator in 'entry_id' key ([@engrbm87] - [#103405])
-- Bump evohome-async to 0.4.4 ([@zxdavb] - [#103084])
-- Add Check date service for Workday ([@gjohansson-ST] - [#97280])
-- Validate entity category for binary_sensor ([@jbouwh] - [#103464])
-- On Airzone cloud unload logout ([@Noltari] - [#103487])
-- Bump pycfdns from 2.0.1 to 3.0.0 ([@ludeeus] - [#103426])
-- Split out coordinator and add tests for nibe_heatpump ([@elupus] - [#103452])
-- Remove redundant code from the evohome integration ([@zxdavb] - [#103508])
-- Add ServiceValidationError and translation support ([@jbouwh] - [#102592])
-- Update systembridgeconnector to 3.9.4 ([@timmo001] - [#103425])
-- Add device fixtures and tests for HomeWizard Energy Watersensor ([@frenck] - [#103383])
-- Update elgato to 5.1.0 ([@frenck] - [#103530])
-- Bump nextdns to version 2.0.1 ([@bieniu] - [#103531])
-- Bump gios to version 3.2.1 ([@bieniu] - [#103533])
-- Try to avoid re-parsing the content-type in hassio ingress if possible ([@bdraco] - [#103477])
-- Update systembridgeconnector version to 3.9.5 ([@timmo001] - [#103515])
-- Bump nettigo-air-monitor to 2.2.1 ([@joostlek] - [#103529])
-- Automatically convert TTS audio to MP3 on demand ([@synesthesiam] - [#102814])
-- Fix entry data typing in bsblan ([@jpbede] - [#103544])
-- Bump evohome-async to 0.4.6 ([@zxdavb] - [#103534])
-- Update vehicle to 2.2.0 ([@frenck] - [#103545])
-- Add processes count sensor to System Bridge ([@timmo001] - [#103516])
-- Bump reolink_aio to 0.7.15 ([@starkillerOG] - [#103548])
-- Allow WeatherFlow devices to be removed ([@natekspencer] - [#103556])
-- Update pvo to 2.1.0 ([@frenck] - [#103551])
-- Add diagnostics tests to Overkiz integration ([@iMicknl] - [#103560])
-- Update aioairzone-cloud to v0.3.6 ([@Noltari] - [#103535])
-- Bump transmission-rpc to version 7.0.3 ([@engrbm87] - [#103502])
-- Add read-only Caldav todo platform ([@allenporter] - [#103415])
-- Add hvac_action support to melcloud ([@ffourcot] - [#103372])
-- Small cleanups to process_success_login ([@bdraco] - [#103282])
-- Remove Ezviz detection sensitivity service ([@gjohansson-ST] - [#103392])
-- Add select for partial position (garage door) in Overkiz ([@fetzerch] - [#99500])
-- Add support for SomfyHeatingTemperatureInterface in Overkiz integration ([@egguy] - [#83514])
-- Retrieve manufacturer and configuration_url from client in Overkiz integration ([@iMicknl] - [#103585])
-- Add geofencing mode for Somfy Thermostat in Overkiz ([@bilak] - [#103160])
-- Remove MyQ Integration ([@Lash-L] - [#103565])
-- Parametrize DSMR serial config flow tests ([@joostlek] - [#103524])
-- Bump python-songpal to 0.16 ([@rytilahti] - [#103561])
-- Add `zwave_js.refresh_notifications` service ([@raman325] - [#101370])
-- Add file and line annotation to strings when loading yaml ([@emontnemery] - [#103586])
-- Validate empty sentence triggers ([@tetele] - [#103579])
-- Ensure large payloads are compressed in the executor with aiohttp 3.9.0 ([@bdraco] - [#103592])
-- Small code clean up ([@synesthesiam] - [#103603])
-- Add V2C Trydan EVSE integration ([@dgomes] - [#103478])
-- Fix metoffice test_forecast_subscription raises key error ([@jbouwh] - [#103598])
-- Update open-meteo to v0.3.1 ([@frenck] - [#103613])
-- Correct line numbers in yaml node annotations ([@emontnemery] - [#103605])
-- Fix yaml loader tests to test both C and Python implementations ([@emontnemery] - [#103606])
-- Remove obstruction detected property for covers in Overkiz ([@iMicknl] - [#103597])
-- Add instance id to the cloud integration ([@ludeeus] - [#103162])
-- Update radios to v0.2.0 ([@frenck] - [#103614])
-- Remove myself from verisure codeowners ([@frenck] - [#103625])
-- Support continue_on_error for command execution in Overkiz ([@iMicknl] - [#103591])
-- Fix entity category for sensor fails mqtt sensor platform setup ([@jbouwh] - [#103449])
-- Use EntityDescription for Transmission entities ([@engrbm87] - [#103581])
-- Improve HomeKit description of what the PIN looks like ([@gladhorn] - [#103170])
-- Rename YAML loader classes ([@emontnemery] - [#103609])
-- Update sentry-sdk to 1.34.0 ([@frenck] - [#103623])
-- Small cleanup in conftest mocks of PVOutput ([@frenck] - [#103628])
-- Update syrupy to 4.6.0 ([@frenck] - [#103626])
-- Update cryptography to 40.0.5 ([@frenck] - [#103624])
-- Small cleanup in conftest mocks of Sensors.Community ([@frenck] - [#103630])
-- Add HDR switch to Reolink ([@starkillerOG] - [#103550])
-- Bump dbus-fast to 2.13.1 ([@bdraco] - [#103621])
-- Add 4 new sensors to V2C ([@dgomes] - [#103634])
-- Update pytest-picked to 0.5.0 ([@frenck] - [#103631])
-- Bump awesomeversion from 23.8.0 to 23.11.0 ([@ludeeus] - [#103641])
-- Bump pydrawise to 2023.11.0 ([@dknowles2] - [#103638])
-- Reduce modbus validator by using table ([@janiversen] - [#103488])
-- Humanize core config errors in check_config helper ([@emontnemery] - [#103635])
-- Remove illegal int8 from modbus config ([@janiversen] - [#103489])
-- Bump sigstore/cosign-installer from 3.1.2 to 3.2.0 (@dependabot - [#103640])
-- Add vscode task to run changed tests ([@vhartikainen] - [#103501])
-- Remove redundant exception and catch NotSuchTokenException in Overkiz integration ([@iMicknl] - [#103584])
-- Extend climate tests for nibe heatpump ([@elupus] - [#103522])
-- Add duotecno OFF hvac mode ([@Cereal2nd] - [#103223])
-- Bump python-roborock to 0.36.0 ([@Lash-L] - [#103465])
-- Allow removing an entity more than once ([@emontnemery] - [#102904])
-- Update black to 23.11.0 ([@frenck] - [#103644])
-- Wallbox Add Authentication Decorator ([@hesselonline] - [#102520])
-- Fix entity category for binary_sensor fails setup ([@jbouwh] - [#103511])
-- Change NP, NO code to Disarmed ([@ccrepin] - [#103617])
-- Move met coordinator to own module ([@jpbede] - [#103546])
-- Add support for deleting To-do items in Google Tasks ([@allenporter] - [#102967])
-- Bump Python-Roborock to 0.36.1 ([@Lash-L] - [#103662])
-- Expand `zwave_js.set_config_parameter` with additional parameters ([@raman325] - [#102092])
-- Attach correct platform config in check_config warnings and errors ([@emontnemery] - [#103633])
-- Bump aioesphomeapi to 18.2.7 ([@bdraco] - [#103676])
-- Improve AsusWRT integration tests ([@ollo69] - [#102810])
-- Bump pytrydan to 0.3.0 ([@dgomes] - [#103691])
-- Add switch platform to V2C ([@dgomes] - [#103678])
-- Add type annotation for service functions with response ([@tronikos] - [#102813])
-- Migrate to using aiohttp-fast-url-dispatcher ([@bdraco] - [#103656])
-- Update deconz tests to use device & entity registry fixtures ([@frenck] - [#103703])
-- Update nut sensor tests to use parametrize ([@jpbede] - [#103707])
-- Bump zeroconf to 0.122.3 ([@bdraco] - [#103657])
-- Update bond tests to use entity & device registry fixtures ([@jpbede] - [#103708])
-- Update a* tests to use device & entity registry fixtures ([@frenck] - [#103711])
-- Add script_mode parameter to custom intent scripts ([@tetele] - [#102203])
-- Bump pytrydan to 0.4.0 ([@dgomes] - [#103721])
-- Bump aioesphomeapi to 18.3.0 ([@bdraco] - [#103730])
-- Update helper tests to use device & entity registry fixtures ([@frenck] - [#103710])
-- Address flume post merge review comments ([@tronikos] - [#102807])
-- Add myself to vicare codeowners ([@CFenner] - [#103738])
-- Add number to V2C ([@dgomes] - [#103681])
-- Fix Freebox flaky tests ([@Quentame] - [#103745])
-- Fix DST handling in TOD ([@jmwhite5] - [#84931])
-- Bump dbus-fast to 2.14.0 ([@bdraco] - [#103754])
-- Conversation reload with language=None clears all languages ([@synesthesiam] - [#103757])
-- Add helper method to get matter device info ([@marcelveldt] - [#103765])
-- Add myself as code owner for ring integration ([@sdb9696] - [#103767])
-- Add support for responses to `call_service` WS cmd ([@raman325] - [#98610])
-- Add translations for update entity components ([@piitaya] - [#103752])
-- Add support to Google Calendar for Web auth credentials ([@allenporter] - [#103570])
-- Improve OAuth error handling in configuration flows ([@allenporter] - [#103157])
-- Add Komfovent ([@ProstoSanja] - [#95722])
-- Handle BaseException from asyncio gather ([@cdce8p] - [#103814])
-- Update ReadOnlyEntityOptions typing ([@cdce8p] - [#103813])
-- Update mypy to 1.7.0 ([@cdce8p] - [#103800])
-- Improve local calendar based on local todo review feedback ([@allenporter] - [#103483])
-- Bump aioesphomeapi to 18.4.0 ([@bdraco] - [#103817])
-- Bump zeroconf to 0.123.0 ([@bdraco] - [#103830])
-- Update d-e* tests to use entity & device registry fixtures ([@jpbede] - [#103804])
-- Small cleanup in HomeWizard tests ([@frenck] - [#103837])
-- Add Roon volume hooks ([@pavoni] - [#102470])
-- Address late V2C review comments ([@dgomes] - [#103808])
-- Update f-g* tests to use entity & device registry fixtures ([@jpbede] - [#103841])
-- Add entity description mixin to transmission switches ([@engrbm87] - [#103843])
-- Complete tests for HomeWizard kWh Meter SDM230 ([@frenck] - [#103840])
-- More useful message on services.yaml parse error ([@KapJI] - [#103847])
-- Tweak loader.resolve_dependencies ([@emontnemery] - [#103851])
-- Implement update coordinator in Proximity ([@mib1185] - [#103443])
-- Remove useless code from entity helper tests ([@emontnemery] - [#103854])
-- Tweak config._recursive_merge ([@emontnemery] - [#103850])
-- Small improvement of yaml util tests ([@emontnemery] - [#103853])
-- Deduplicate some code in `helpers.check_config.async_check_ha_config_file` ([@emontnemery] - [#103852])
-- Add binary sensors to V2C ([@dgomes] - [#103722])
-- Update a-c* tests to use entity & device registry fixtures ([@jpbede] - [#103793])
-- Add Hitachi Heat Pumps outdoor temperature sensors ([@dotvav] - [#103806])
-- Update h* tests to use entity & device registry fixtures ([@jpbede] - [#103866])
-- Update nibe heatpump to 2.5.0 ([@elupus] - [#103788])
-- Fix invalid oauth2_unauthorized translation ref ([@jbouwh] - [#103873])
-- Address late proximity coordinator review comments ([@mib1185] - [#103879])
-- Hydrawise: Explicitly set switch state on toggle ([@dknowles2] - [#103827])
-- Bump zeroconf to 0.125.0 ([@bdraco] - [#103877])
-- Add tests for configuration validation errors ([@emontnemery] - [#103848])
-- Add tests for package errors ([@emontnemery] - [#103902])
-- Update i-j* tests to use entity & device registry fixtures ([@jpbede] - [#103900])
-- Add Risco communication delay ([@FredericMa] - [#101349])
-- Workday add languages ([@gjohansson-ST] - [#103127])
-- Use decorator for AsusWrt api calls ([@ollo69] - [#103690])
-- Add reauth flow to ViCare integration ([@CFenner] - [#103109])
-- Add tests for yaml syntax errors ([@emontnemery] - [#103908])
-- Bump Islamic prayer times library to 0.0.10 ([@engrbm87] - [#103420])
-- Reset mypy ci cache ([@cdce8p] - [#103910])
-- Remove trailing space from configuration error messages ([@emontnemery] - [#103909])
-- Fix including yaml files with scalar values ([@emontnemery] - [#103914])
-- Cleanup CalDAV test fixtures ([@allenporter] - [#103893])
-- Add `number` state to prometheus metrics ([@maximweb] - [#102518])
-- Prefer IPv4 locations over IPv6 locations for upnp devices/component ([@StevenLooman] - [#103792])
-- Add HTTPS support for Fully Kiosk ([@r01k] - [#89592])
-- Add support to fints for configuring unsupported account_types ([@mricharz] - [#83537])
-- Add 'do not edit' comment to generated files ([@KapJI] - [#103923])
-- Update icmplib privilege detection function to be async in ping integration ([@jpbede] - [#103925])
-- Fix typing for entity_platform.async_register_entity_service ([@KapJI] - [#103777])
-- Update k-l* tests to use entity & device registry fixtures ([@jpbede] - [#103929])
-- Exchange co2signal package with aioelectricitymaps ([@jpbede] - [#101955])
-- Add diagnostic platform and tests to Blink ([@mkmer] - [#102650])
-- Bump intents and hassil ([@synesthesiam] - [#103927])
-- Bump zeroconf to 0.126.0 ([@bdraco] - [#103934])
-- Remove unneeded self.async_write_ha_state() in Blink ([@mkmer] - [#103932])
-- Bump ring_doorbell to 0.8.0 and handle new exceptions ([@sdb9696] - [#103904])
-- Bump dessant/lock-threads from 4.0.1 to 5.0.0 (@dependabot - [#103954])
-- Improve print of line numbers when there are configuration errors ([@emontnemery] - [#103216])
-- Add Vicare volumetric flow and compressor phase sensors ([@fb22] - [#103875])
-- Add device info to generic camera ([@jpbede] - [#103715])
-- Add tests for component configuration with extra keys ([@emontnemery] - [#103959])
-- Add additional test for package errors ([@emontnemery] - [#103955])
-- Improve formatting of config validation errors ([@emontnemery] - [#103957])
-- Improve docstring of config.stringify_invalid ([@emontnemery] - [#103965])
-- Add tests for component configuration with multiple errors ([@emontnemery] - [#103964])
-- Add broadlink climate ([@eifinger] - [#91183])
-- Removed codeowner for growatt_server ([@muppet3000] - [#103970])
-- Add reply_to_message_id to all telegram_bot message types ([@TheKalpit] - [#103566])
-- Add tests for component configuration with documentation links ([@emontnemery] - [#103971])
-- Add HassListAddItem intent ([@synesthesiam] - [#103716])
-- Remove openexchangerates sensor rounding ([@MartinHjelmare] - [#103972])
-- Improve errors for component configuration with multiple errors ([@emontnemery] - [#103969])
-- Bump aiohttp to 3.9.0rc0 for python 3.12 only ([@bdraco] - [#103507])
-- Remove Plugwise entity descriptions required fields mixins ([@frenck] - [#104004])
-- Remove DSMR entity descriptions required fields mixins ([@frenck] - [#104002])
-- Remove LaMetric entity descriptions required fields mixins ([@frenck] - [#104001])
-- Remove Rituals Parfume Genie entity descriptions required fields mixins ([@frenck] - [#103999])
-- Remove Tailscale entity descriptions required fields mixins ([@frenck] - [#103998])
-- Remove Whois entity descriptions required fields mixins ([@frenck] - [#103997])
-- Remove WLED entity descriptions required fields mixins ([@frenck] - [#103996])
-- Remove PVOutput entity descriptions required fields mixins ([@frenck] - [#103993])
-- Remove Elgato entity descriptions required fields mixins ([@frenck] - [#103989])
-- Remove TwenteMilieu entity descriptions required fields mixins ([@frenck] - [#103990])
-- Remove AdGuard entity descriptions required fields mixins ([@frenck] - [#103991])
-- Add reauth flow to ring integration ([@sdb9696] - [#103758])
-- Remove Withings entity descriptions required fields mixins ([@frenck] - [#104008])
-- Remove HomeWizard entity descriptions required fields mixins ([@frenck] - [#103994])
-- Bump github/codeql-action from 2.22.5 to 2.22.6 (@dependabot - [#104016])
-- Remove Reolink entity descriptions required fields mixins ([@frenck] - [#104006])
-- Remove RDW entity descriptions required fields mixins ([@frenck] - [#103995])
-- Update systembridgeconnector to 3.10.0 ([@timmo001] - [#103983])
-- Speed up connecting to ESPHome devices ([@bdraco] - [#104018])
-- Bump zeroconf to 0.127.0 ([@bdraco] - [#104017])
-- Update m* tests to use entity & device registry fixtures ([@jpbede] - [#103980])
-- Add test checking ZHA light restores with `None` attributes ([@TheJulianJES] - [#102806])
-- Improve errors for component configuration with missing keys ([@emontnemery] - [#103982])
-- Correct typo in evohome service call description ([@zxdavb] - [#103986])
-- Add the todo.get_items service ([@allenporter] - [#103285])
-- Remove Discovergy entity description required fields mixin ([@jpbede] - [#104028])
-- Add tests for components with custom validators ([@emontnemery] - [#104024])
-- Remove CO2Signal entity description required fields mixin ([@jpbede] - [#104031])
-- Add reauth flow to Trafikverket Weatherstation ([@joostlek] - [#104027])
-- Refactor tests for discovergy ([@jpbede] - [#103667])
-- Add `release_url` property of Shelly update entities ([@bieniu] - [#103739])
-- Add support for lupusec smoke and water sensor ([@suaveolent] - [#103905])
-- Bumb python-homewizard-energy to 4.0.0 ([@DCSBL] - [#104032])
-- Disable options flow for Shelly Wall Display ([@bieniu] - [#103988])
-- Add zwave_js.set_lock_configuration service ([@raman325] - [#103595])
-- Refactor config.async_log_exception ([@emontnemery] - [#104034])
-- Add HassGetWeather intent ([@synesthesiam] - [#102613])
-- Migrate Hydrawise to an async client library ([@dknowles2] - [#103636])
-- Bump python-holidays to 0.36 ([@jrieger] - [#104055])
-- Add CalDAV To-do item support for Add, Update, and Delete ([@allenporter] - [#103922])
-- Attach relevant config to check_config errors ([@emontnemery] - [#104048])
-- Add reauth support to Schlage ([@dknowles2] - [#103351])
-- Remove force_update from all DSMR entities ([@gigatexel] - [#104037])
-- Improve formatting of package errors ([@emontnemery] - [#103976])
-- Use relative paths in configuration validation error messages ([@emontnemery] - [#104064])
-- Use core domain constant in bootstrap ([@emontnemery] - [#104061])
-- Add HTTP protocol support to AsusWRT ([@ollo69] - [#95720])
-- Add diagnostics platform to ring integration ([@sdb9696] - [#104049])
-- Fix mock typing for Discovergy ([@jpbede] - [#104047])
-- Refer to domain configuration in custom validator errors ([@emontnemery] - [#104065])
-- Remove Deconz entity descriptions required fields mixins ([@frenck] - [#104009])
-- Add tests for Discovergy to reach full test coverage ([@jpbede] - [#104039])
-- Remove mock_entity_platform test helper ([@emontnemery] - [#104073])
-- Add websocket command to capture audio from a device ([@synesthesiam] - [#103936])
-- Add "Jasco Products" manufacturer to ZHA `ForceOnLight` ([@TheJulianJES] - [#104089])
-- Add catsmanac to enphase_envoy codeowners ([@catsmanac] - [#104086])
-- Replace deprecated linting and formatting settings by extensions ([@mib1185] - [#104050])
-- Add myself as codeowner for Proximity ([@mib1185] - [#104100])
-- Bump aioesphomeapi to 18.5.1 ([@bdraco] - [#104085])
-- Set nextcloud integration sensors as numerical values ([@laurentriffard] - [#103856])
-- Bump pyinsteon to 1.5.2 ([@teharris1] - [#104098])
-- Adjust logbook message for assist pipeline recording ([@synesthesiam] - [#104105])
-- Avoid duplicate calls to color_supported and color_temp_supported in emulated_hue ([@bdraco] - [#104096])
-- Add device fixtures and tests for HomeWizard Energy 3-phase kWh meter ([@frenck] - [#104118])
-- Bump github/codeql-action from 2.22.6 to 2.22.7 (@dependabot - [#104114])
-- Bump aioesphomeapi to 18.5.2 ([@bdraco] - [#104113])
-- Update RestrictedPython to 7.0 ([@cdce8p] - [#104117])
-- Bumb python-homewizard-energy to 4.1.0 ([@DCSBL] - [#104121])
-- Use device area as context during intent recognition ([@synesthesiam] - [#103939])
-- Fix typo in Netatmo homekit auto-discovery ([@codyc1515] - [#104060])
-- Improve formatting of package errors ([@emontnemery] - [#104078])
-- Remove marthoc as ecobee code owner ([@marthoc] - [#104053])
-- Context slot decisions moved into hassil ([@synesthesiam] - [#104132])
-- Fix ZHA covering mode for Aqara E1 curtain driver not initialized ([@TheJulianJES] - [#102749])
-- Change ZHA Tuya plugs to use quirk IDs ([@TheJulianJES] - [#102489])
-- Fix ZHA VZM35-SN attributes ([@codyhackw] - [#102924])
-- Add constants to ring integration ([@sdb9696] - [#104134])
-- Fix colors in check_config script ([@emontnemery] - [#104069])
-- Reduce nesting in discovergy setup ([@jpbede] - [#104127])
-- Add config flow for Ping ([@jpbede] - [#103743])
-- Use relative paths in yaml syntax error messages ([@emontnemery] - [#104084])
-- Improve formatting of component errors ([@emontnemery] - [#104081])
-- Fix zeroconf mocking ([@bdraco] - [#104144])
-- Bump aioesphomeapi to 18.5.3 ([@bdraco] - [#104141])
-- Update aiohttp to 3.9.0 (Python 3.12) ([@cdce8p] - [#104152])
-- Add update coordinator to ping ([@jpbede] - [#104148])
-- Add Image to Roborock to display maps ([@Lash-L] - [#102941])
-- Update Idasen Desk to fulfill Silver requirements ([@abmantis] - [#102979])
-- Pickup tplink codeowner ([@bdraco] - [#104189])
-- Add entity tests for ping ([@jpbede] - [#104168])
-- Fix integration failed when freebox is configured in bridge mode ([@jflefebvre06] - [#103221])
-- Bump mopeka-iot-ble to 0.5.0 ([@coffeehorn] - [#104186])
-- Refactor async_update in Honeywell ([@mkmer] - [#103069])
-- New api endpoint for Trafikverket Weather ([@gjohansson-ST] - [#104165])
-- Small speed up to constructing Bluetooth service_uuids ([@bdraco] - [#104193])
-- Deprecate calendar.list_events ([@eifinger] - [#102481])
-- Reolink update current firmware state after install attempt ([@starkillerOG] - [#104210])
-- Change name of universal media player to sentence case ([@joostlek] - [#104204])
-- Bump reolink_aio to 0.8.0 ([@starkillerOG] - [#104211])
-- Add new sensors to Trafikverket Weather ([@gjohansson-ST] - [#104199])
-- Add Reolink firmware version for IPC cams ([@starkillerOG] - [#104212])
-- Deprecate weather.get_forecast ([@eifinger] - [#102534])
-- Add Reolink day night switch threshold ([@starkillerOG] - [#104219])
-- Add listeners for roborock ([@Lash-L] - [#103651])
-- Use ulid_now instead of ulid_at_timestamp if no timestamp is passed ([@bdraco] - [#104226])
-- Bump aioesphomeapi to 18.5.4 ([@bdraco] - [#104187])
-- Add height sensor to Idasen Desk integration ([@abmantis] - [#103324])
-- Reolink: fix typo in UI strings ([@c0ffeeca7] - [#104236])
-- Fix docstring in yaml util ([@emontnemery] - [#104240])
-- Bump protobuf to 4.25.1 ([@bdraco] - [#104231])
-- Quote domain name in setup logs ([@emontnemery] - [#104239])
-- Don't mutate config in the check_config helper ([@emontnemery] - [#104241])
-- Rename some check_config test cases ([@emontnemery] - [#104244])
-- Small improvement of config tests ([@emontnemery] - [#104243])
-- Update twentemilieu to 2.0.1 ([@frenck] - [#104250])
-- Fix Freebox Home alarm & improve platform tests ([@Quentame] - [#103475])
-- Discover new added device at runtime in AVM Fritz!Smarthome ([@mib1185] - [#103859])
-- Use send_json_auto_id in todo tests ([@emontnemery] - [#104245])
-- Use entity description for Reolink cameras ([@starkillerOG] - [#104139])
-- Address late fritzbox coordinator runtime device discover review comments ([@mib1185] - [#104267])
-- Update elgato to 5.1.1 ([@frenck] - [#104252])
-- Use more specific exception type for imap decoding ([@jbouwh] - [#104227])
-- Update pvo to 2.1.1 ([@frenck] - [#104271])
-- Bump yt-dlp to 2023.11.16 ([@blastoise186] - [#104255])
-- Fix default lock code for lock services ([@oyvindwe] - [#103463])
-- Add `todo.remove_completed_items` service call ([@edenhaus] - [#104035])
-- Bump pyOverkiz to 1.13.3 ([@iMicknl] - [#104280])
-- Update adguardhome to 0.6.3 ([@frenck] - [#104253])
-- Bump aioesphomeapi to 18.5.5 ([@bdraco] - [#104285])
-- Remove support for deprecated light attributes from light scenes ([@emontnemery] - [#104254])
-- Bump easyenergy lib to v1.0.0 ([@klaasnicolaas] - [#104289])
-- Bump energyzero lib to v1.0.0 ([@klaasnicolaas] - [#104288])
-- Change confusing parameter naming in reload helper ([@emontnemery] - [#104257])
-- Set unique_id by base entity in ViCare integration ([@CFenner] - [#104277])
-- Add Fastdotcom config flow ([@erwindouna] - [#98686])
-- Update vehicle to 2.2.1 ([@frenck] - [#104299])
-- Clean stt and tts codeowners ([@MartinHjelmare] - [#104307])
-- Reolink add animal detection ([@starkillerOG] - [#104216])
-- Bump aiowaqi to 3.0.1 ([@joostlek] - [#104314])
-- Reolink improve error handeling ([@starkillerOG] - [#104301])
-- Set Motion Blinds battery sensor as a diagnostic ([@allenporter] - [#104329])
-- Make non-selected Roborock images diagnostic ([@Lash-L] - [#104233])
-- Rewrite APCUPSD sensors using DataUpdateCoordinator ([@yuxincs] - [#88467])
-- Move to asyncio.timeout for APC integration ([@klaasnicolaas] - [#104340])
-- Reolink add media browser for playback of recordings ([@starkillerOG] - [#103407])
-- Add reauthentication to Roborock ([@Lash-L] - [#104215])
-- Bump aiounifi to v66 ([@Kane610] - [#104336])
-- Add PoE power cycle button to UniFi integration ([@Kane610] - [#104332])
-- Add RGB, RGBW and RGBWW capability to template.light ([@Vaarlion] - [#86047])
-- Add Picnic shopping cart as Todo list ([@DCSBL] - [#102855])
-- Bump aioesphomeapi to 18.5.6 ([@bdraco] - [#104341])
-- Reolink use parenthesis for multi-line lambda ([@starkillerOG] - [#104321])
-- Add Linear Garage Door integration ([@IceBotYT] - [#91436])
-- Update sentry-sdk to 1.36.0 ([@frenck] - [#104317])
-- Support tilt commands for DynamicVenetianBlind in Overkiz ([@iMicknl] - [#104330])
-- Update odp-amsterdam lib to v6.0.0 ([@klaasnicolaas] - [#104339])
-- Plugwise: limit _attr_max_temp to 35.0 for thermostats that report a max of 100. ([@bouwew] - [#104324])
-- Remove MTrab from Repetier CodeOwners ([@MTrab] - [#104356])
-- Fix idasen_desk coordinator typing ([@cdce8p] - [#104361])
-- Add recording status for Philips TV ([@Floyer007] - [#94691])
-- Add local API support to Overkiz integration (Somfy TaHoma Developer Mode) ([@iMicknl] - [#71644])
-- Add better error handling for Roborock initialization ([@Lash-L] - [#104181])
-- Remove Overkiz config flow constructor ([@joostlek] - [#104375])
-- Rename variable in Overkiz config flow ([@joostlek] - [#104377])
-- Add binary sensor tests to Skybell ([@tkdrob] - [#79568])
-- Migrate Aurora_ABB_Powerone to DataUpdateCoordinator ([@davet2001] - [#72363])
-- Support for more features on smartthings AC ([@jakubcermak] - [#99424])
-- Improve Unifi switch entity unique ID naming function ([@akx] - [#104370])
-- Bump reolink-aio to 0.8.1 ([@starkillerOG] - [#104382])
-- Test platform setup errors are notified ([@jbouwh] - [#104384])
-- Add Nobø Hub week profiles and global override ([@oyvindwe] - [#80866])
-- Add Reolink serial number ([@starkillerOG] - [#104383])
-- Speed up ESPHome connection setup ([@bdraco] - [#104304])
-- Add number entities to adjust heating curve in ViCare integration ([@CFenner] - [#103901])
-- Update p1monitor lib to v3.0.0 ([@klaasnicolaas] - [#104395])
-- Add Netatmo temperature services ([@deosrc] - [#104124])
-- Bump dessant/lock-threads from 5.0.0 to 5.0.1 (@dependabot - [#104403])
-- Add pvpc hourly pricing optional API Token support ([@azogue] - [#85767])
-- Bump pysuez to 0.2.0 ([@nachonam] - [#104338])
-- Update gridnet lib to v5.0.0 ([@klaasnicolaas] - [#104396])
-- Force IPv4 when getting location information ([@ludeeus] - [#104363])
-- Add re-auth config flow strings for Sure Petcare ([@klaasnicolaas] - [#104357])
-- Add support to fully_kiosk for hybrid local push/pull switches using MQTT ([@mheath] - [#89010])
-- Blebox update IP address if already configured via zeroconf ([@riokuu] - [#90511])
-- Add select entity for zwave_js Door Lock CC ([@raman325] - [#104292])
-- Add diagnostics platform to Reolink ([@starkillerOG] - [#104378])
-- Make SMTP notify send images as attachments if html is disabled ([@aptalca] - [#93562])
-- Add Huawei LTE restart and clear traffic statistics buttons ([@scop] - [#91967])
-- Handle 403 errors in UniFi ([@Kane610] - [#104387])
-- Bump aioesphomeapi to 18.5.7 ([@bdraco] - [#104426])
-- Bump yeelight to 0.7.14 ([@dsypniewski] - [#104439])
-- Bump Python Roborock to 0.36.2 ([@Lash-L] - [#104441])
-- Update mypy to 1.7.1 ([@cdce8p] - [#104434])
-- Update nibe heatpump dependency to 2.5.1 ([@elupus] - [#104429])
-- Add Mypermobil integration ([@IsakNyberg] - [#95613])
-- Clean mqtt patch.dict config entries ([@MartinHjelmare] - [#104449])
-- Bump github/codeql-action from 2.22.7 to 2.22.8 (@dependabot - [#104444])
-- Add Z-wave climate sensor override for Heatit Z-TRM6 ([@geirra] - [#103896])
-- Rework some UniFi unique IDs ([@Kane610] - [#104390])
-- Introduce base entity for ping ([@jpbede] - [#104197])
-- Remove Wiz entity descriptions required fields mixins ([@frenck] - [#104005])
-- Await step in config-flow instead of moving to another form ([@azogue] - [#104412])
-- Support new deCONZ Particulate Matter endpoint ([@Kane610] - [#104276])
-- Chunk purging attributes and data ids for old SQLite versions ([@bdraco] - [#104296])
-- Reolink ptz service to specify move speed ([@starkillerOG] - [#104350])
-- Deprecate Harmony switch platform ([@tkdrob] - [#92787])
-- Allow for manual config entry of Insteon PLM path ([@teharris1] - [#103705])
-- Only show Google Tasks that are parents and fix ordering ([@allenporter] - [#103820])
-- Attach Matter info to Google Assistant serialize ([@balloob] - [#103768])
-- Add support for Shelly Wall Display in thermostat mode ([@bieniu] - [#103937])
-- Allow adding items Picnic shopping cart by searching ([@DCSBL] - [#102862])
-- Enumerate openai.Models to validate config ([@joseph39] - [#99438])
-- Support for group into command_line auth provider ([@Hejki] - [#92906])
-- Support HitachiAirToAirHeatPump (hlrrwifi:HLinkMainController) in Overkiz ([@dotvav] - [#103803])
-- Add Switch platform for motion detection in Blink ([@mkmer] - [#102789])
-- Extend `auth/providers` endpoint and add `/api/person/list` endpoint for local ip requests ([@edenhaus] - [#103906])
-- Raise and suppress stack trace when reloading yaml fails ([@jbouwh] - [#102410])
-- Add compWaterHeater to ecobee HVAC actions ([@marcolivierarsenault] - [#103278])
-- Add toggle switch to Daikin HVAC units ([@disforw] - [#95954])
-- Use AsyncMock and fixtures in co2signal tests ([@jpbede] - [#104041])
-- Bump aioshelly to version 6.1.0 ([@bieniu] - [#104456])
-- Add HVACMode.OFF to Plugwise Adam ([@bouwew] - [#103360])
-- Do not notify config errors during logging ([@jbouwh] - [#104466])
-- Add sensor tests to co2signal ([@jpbede] - [#104464])
-- Fix HomeWizard sensors unavailable when value is '0' ([@DCSBL] - [#104302])
-- Fix hassio mqtt discovery CI test ([@jbouwh] - [#104463])
-- Bump ring_doorbell to 0.8.2 with listen extra ([@sdb9696] - [#104033])
-- Bump aioesphomeapi to 18.5.9 ([@bdraco] - [#104465])
-- Complete tests for HomeWizard energy plug HWE-SKT ([@frenck] - [#104474])
-- Bump bluetooth-data-tools to 1.15.0 ([@bdraco] - [#104480])
-- Rename ex to exc as name for exceptions ([@jbouwh] - [#104479])
-- Improve test coverage for ESPHome deep sleep entities ([@bdraco] - [#104476])
-- Remove chatty ESPHome state debug logging ([@bdraco] - [#104477])
-- Change to language selector in Workday ([@gjohansson-ST] - [#104472])
-- Add long term statistics for IPP ink/toner levels ([@tronikos] - [#102632])
-- Add available state to OctoPrint camera ([@Xitee1] - [#104162])
-- Fix link in Tibber configuration menu ([@Danielhiversen] - [#104322])
-- Allow overriding blueprints on import ([@balloob] - [#103340])
-- Add translation keys to ViCare integration ([@CFenner] - [#104425])
-- Use iso8601 format when fetching prayer times ([@engrbm87] - [#104458])
-- Bump aiolifx and aiolifx-themes to support new LIFX devices ([@Djelibeybi] - [#104498])
-- Update sentry-sdk to 1.37.1 ([@frenck] - [#104499])
-- Add HassClimateGetTemperature intent ([@synesthesiam] - [#102831])
-- Add additional sensors for Tuya DIN ([@cronjefourie] - [#98752])
-- Add reuse functions to access circuits, burners and compressors in ViCare integration ([@CFenner] - [#104371])
-- Add scene.delete service for dynamically created scenes (with scene.create) ([@tetele] - [#89090])
-- Bump aioesphomeapi to 19.0.0 ([@bdraco] - [#104512])
-- Add address to error text in modbus ([@janiversen] - [#104520])
-- Bump aioesphomeapi to 19.0.1 ([@bdraco] - [#104527])
-- Bump PyViCare to 2.29.0 ([@CFenner] - [#104516])
-- Bump aiowithings to 1.0.3 ([@joostlek] - [#104530])
-- Update nibe heatpump dependency to 2.5.2 ([@elupus] - [#104526])
-- Add alert to zwave_js device info page for custom device config ([@raman325] - [#104115])
-- Fix translation key in ViCare integration ([@CFenner] - [#104536])
-- Adjust HomeWizard test fixtures to match actual devices ([@frenck] - [#104537])
-- Migrate Epson to has entity name ([@joostlek] - [#98164])
-- Remove duplicate sensors on single phase HomeWizard meters ([@frenck] - [#104493])
-- Move APCUPSd coordinator to separate file ([@joostlek] - [#104540])
-- Add entity translations to Balboa ([@joostlek] - [#104543])
-- Plugwise: bug-fix for Anna + Techneco Elga combination ([@bouwew] - [#104521])
-- Bump `nextdns` to version 2.1.0 ([@bieniu] - [#104545])
-- Remove Shelly Wall Display switch entity only if the relay is used as the thermostat actuator ([@bieniu] - [#104506])
-- Fix async issue in ViCare integration ([@CFenner] - [#104541])
-- Cleanup Discovergy a bit ([@jpbede] - [#104552])
-- Add translation key for some mqtt exceptions ([@jbouwh] - [#104550])
-- Add OurGroceries integration ([@OnFreund] - [#103387])
-- Update modbus validate table to be 3 state, to simplify the code ([@janiversen] - [#104514])
-- Add Hitachi air to air heat pumps to the Climate platform ([@dotvav] - [#104517])
-- Bump aioesphomeapi to 19.1.0 ([@bdraco] - [#104557])
-- Wallbox Change Minimum Value Charging Current ([@hesselonline] - [#104553])
-- Add reauth flow to co2signal ([@jpbede] - [#104507])
-- Bump `nettigo-air-monitor` to version 2.2.2 ([@bieniu] - [#104562])
-- Improve user-facing error messages in HomeWizard Energy ([@frenck] - [#104547])
-- Bump aioesphomeapi to 19.1.1 ([@bdraco] - [#104569])
-- Bump `accuweather` to version 2.1.1 ([@bieniu] - [#104563])
-- Remove code owner for envisalink integration ([@ufodone] - [#103864])
-- Bump aiowithings to 2.0.0 ([@joostlek] - [#104579])
-- Add init test to Blink ([@mkmer] - [#103263])
-- Poll econet water heater once an hour ([@CodingSquirrel] - [#90961])
-- Bump `gios` to version 3.2.2 ([@bieniu] - [#104582])
-- Improve picnic typing ([@cdce8p] - [#104587])
-- Add textual representation entities for Fronius status codes ([@farmio] - [#94155])
-- Deprecate legacy api auth provider ([@edenhaus] - [#104409])
-- Switch formatting from black to ruff-format ([@akx] - [#102893])
-- Handle preset change errors in ViCare integration ([@CFenner] - [#103992])
-- Bump aiohttp-fast-url-dispatcher to 0.3.0 ([@bdraco] - [#104592])
-- Support HTTPS connections to Huawei LTE devices ([@scop] - [#86119])
-- Use non-persistent connection for MPD ([@thijsputman] - [#94507])
-- OurGroceries review comments ([@OnFreund] - [#104606])
-- CI: simplify Ruff-related things ([@akx] - [#104602])
-- Remove duplicate fixture from bsblan ([@jpbede] - [#104612])
-- Update leftover comment reference from black to ruff ([@scop] - [#104605])
-- Bump ring_doorbell to 0.8.3 ([@sdb9696] - [#104611])
-- Issue bytes vs str related warnings from tests ([@scop] - [#101186])
-- Upgrade huawei-lte-api to 1.7.3 ([@scop] - [#104613])
-- Bump aioesphomeapi to 19.1.3 ([@bdraco] - [#104628])
-- Bump aioesphomeapi to 19.1.4 ([@bdraco] - [#104629])
-- Add websocket `todo/item/subscribe` for subscribing to changes to todo list items ([@allenporter] - [#103952])
-- Move to new service handeling methods in Blink ([@mkmer] - [#103435])
-- Remove eq3btsmart integration ([@rytilahti] - [#94698])
-- Add field description for Roku host ([@frenck] - [#104631])
-- Fix async issue in ViCare climate entity ([@CFenner] - [#104619])
-- Set min, max, and step for ViCare number entities ([@CFenner] - [#104593])
-- Fix Tractive switch availability ([@bieniu] - [#104502])
-- Update cryptography to 41.0.7 ([@frenck] - [#104632])
-- Add To-do due date and description fields ([@allenporter] - [#104128])
-- Update stookwijzer api to atlas leefomgeving ([@fwestenberg] - [#103323])
-- Use shorthand attributes in HVV departures ([@jpbede] - [#104637])
-- Add Devialet integration ([@fwestenberg] - [#86551])
-- Add tag name to `tag_scanned` event data ([@glanch] - [#97553])
-- Bump aiosomecomfort to 0.0.23 ([@mkmer] - [#104641])
-- Add info what to enter into host field ([@c0ffeeca7] - [#104658])
-- Bump aiosomecomfort to 0.0.24 ([@mkmer] - [#104649])
-- Bump pyAdax to 0.4.0 ([@Danielhiversen] - [#104660])
-- Bump aioesphomeapi to 19.1.7 ([@bdraco] - [#104644])
-- Add DeviceInfo to Wolf SmartSet Entities ([@Adi146] - [#104642])
-- Fix human readable huawei_lte sensor names ([@scop] - [#104672])
-- Significantly improve performance for some cases of the history start time state query ([@gaaf] - [#99450])
-- Remove BLE connection state unsubscribe workaround from ESPHome ([@bdraco] - [#104674])
-- Bump aioesphomeapi to 19.2.0 ([@bdraco] - [#104677])
-- Add humidity and aux heat support to ESPHome climate entities ([@kroimon] - [#103807])
-- Revert "Introduce base entity for ping" ([@jpbede] - [#104682])
-- Bump aioairq to 0.3.1 ([@Sibgatulin] - [#104659])
-- Host field description: implement review from #104658 ([@c0ffeeca7] - [#104685])
-- Add field description for Shelly host ([@bieniu] - [#104686])
-- Add PECO smart meter binary_sensor ([@IceBotYT] - [#71034])
-- Agent DVR and Android IP webcam: Add description of host field ([@c0ffeeca7] - [#104688])
-- Fix HA state update in ViCare number platform ([@CFenner] - [#104687])
-- Bump zha-quirks to 0.0.107 ([@TheJulianJES] - [#104683])
-- Optimize async executor use in ViCare integration ([@CFenner] - [#104645])
-- ASUSWRT: add description of host field. Fix title ([@c0ffeeca7] - [#104690])
-- Add a host field description for Bravia, Brother and NAM ([@bieniu] - [#104689])
-- Add Tuya Smart Water Timer ([@syepes] - [#95053])
-- Atag: add host field description ([@c0ffeeca7] - [#104691])
-- Make huawei_lte operator search and preferred network modes translatable ([@scop] - [#104673])
-- Send localization info on websocket_api script errors ([@jbouwh] - [#104638])
-- Balboa, Bond, Bosch: add host field description ([@c0ffeeca7] - [#104695])
-- Autogenerate Dockerfile ([@emontnemery] - [#104669])
-- Bump ZHA dependencies ([@puddly] - [#104335])
-- Add proj dependency to our wheels builder ([@frenck] - [#104699])
-- Partially revert #103807: Remove deprecated aux heat support from ESPHome climate entities ([@kroimon] - [#104694])
-- Add Option For Kelvin Unit To Color Temperature Selector ([@schelv] - [#103799])
-- Add proj-util dependency to our wheels builder ([@frenck] - [#104708])
-- Assign specific error code for HomeAssistantError on websocket_api connection exceptions ([@jbouwh] - [#104700])
-- Rename todo due_date_time parameter to due_datetime ([@MartinHjelmare] - [#104698])
-- Add proj-dev dependency to our wheels builder ([@frenck] - [#104711])
-- Use id as location data in Trafikverket Camera ([@gjohansson-ST] - [#104473])
-- Update frontend to 20231129.0 ([@bramkragten] - [#104710])
-- Use ServiceValidationError for invalid fan preset_mode and move check to fan entity component ([@jbouwh] - [#104560])
-- Improve devialet coordinator typing ([@cdce8p] - [#104707])
-- Add new sensors of Kostal Plenticore integration ([@stegm] - [#103802])
-- Remove rest api service call timeout ([@MartinHjelmare] - [#104709])
-- Revert "Update stookwijzer api to atlas leefomgeving (#103323)" ([@frenck] - [#104705])
-- Tweak dockerfile generation ([@emontnemery] - [#104717])
-- Bump aioesphomeapi to 19.2.1 ([@kroimon] - [#104703])
-- Rename variable in Epson tests ([@joostlek] - [#104722])
-- Add support for multiple mbus devices in dsmr ([@dupondje] - [#84097])
-- Bump aiohttp to 3.9.1 ([@bdraco] - [#104176])
-- Avoid double refresh when adding entities in bsblan ([@jpbede] - [#104647])
-- Update frontend to 20231129.1 ([@bramkragten] - [#104723])
-- Fix mqtt cover state is open after receiving stopped payload ([@jbouwh] - [#104726])
-- Change super class order in Withings Calendar ([@joostlek] - [#104721])
-- Improve MQTT json light brightness scaling ([@jbouwh] - [#104510])
-- Remove redundant websocket_api exception handler ([@jbouwh] - [#104727])
-- Fix TTS streaming for VoIP ([@synesthesiam] - [#104620])
-- Bump bimmer-connected to 0.14.5 ([@rikroe] - [#104715])
-- Remove aiohttp enable_compression helper ([@bdraco] - [#104174])
-- Add multiple option to text selector ([@piitaya] - [#104635])
-- Address review comments for Picnic ([@DCSBL] - [#104732])
-- Remove HomeAssistantAccessLogger ([@bdraco] - [#104173])
-- Bump intents to 2023.11.29 ([@synesthesiam] - [#104738])
-- Use config entry callbacks in Gree ([@joostlek] - [#104740])
-- Avoid db hit and executor job for impossible history queries ([@bdraco] - [#104724])
-- Remove aiohttp cancel on disconnect workaround ([@bdraco] - [#104175])
-- Add due date and description to CalDAV To-do ([@allenporter] - [#104656])
-- Fix wirelesstag unique_id to use uuid instead of tag_id ([@sergeymaysak] - [#104394])
-- Fix Philips TV none recordings_list ([@Floyer007] - [#104665])
-- Bump pynws to 1.6.0 ([@cgarwood] - [#104679])
-- Axis: add host and user name field description ([@c0ffeeca7] - [#104693])
-- Update initial translation for ViCare water heater entity ([@CFenner] - [#104696])
-- Revert "Add proj dependency to our wheels builder (#104699)" ([@frenck] - [#104704])
-- Skip TTS when text is empty ([@synesthesiam] - [#104741])
-- Bump zamg to 0.3.3 ([@killer0071234] - [#104756])
-- Debug level logging for DSMR migration code ([@jbouwh] - [#104757])
-- Fix bug in rainbird device ids that are int serial numbers ([@allenporter] - [#104768])
-- Broadlink, BSB-Lan: add host field description ([@c0ffeeca7] - [#104770])
-- Comelit, Coolmaster: add host field description ([@c0ffeeca7] - [#104771])
-- Deconz to DoorBird: add host field description ([@c0ffeeca7] - [#104772])
-- Dremel to Duotecno: add host field description ([@c0ffeeca7] - [#104776])
-- Ecoforest to Emonitor: add host field description ([@c0ffeeca7] - [#104778])
-- Enphase to Evil: add host field description ([@c0ffeeca7] - [#104779])
-- FiveM to Foscam: add host field description ([@c0ffeeca7] - [#104782])
-- Freebox to FRITZ!Box add host field description ([@c0ffeeca7] - [#104784])
-- Fix Fastdotcom no entity ([@erwindouna] - [#104785])
-- Goalzero to HEOS: add host field description ([@c0ffeeca7] - [#104786])
-- Frontier to Glances: add host field description ([@c0ffeeca7] - [#104787])
-- HLK to Hyperion: add host field description ([@c0ffeeca7] - [#104789])
-- iAlarm to Keenetic: add host field description ([@c0ffeeca7] - [#104791])
-- KMtronic to LG Soundbar: add host field description ([@c0ffeeca7] - [#104792])
-- Fix device sync to Google Assistant if Matter integration is active ([@marcelveldt] - [#104796])
-- Fix runtime error in CalDAV ([@mib1185] - [#104800])
-- Use .get for Fully Kiosk SSL settings in coordinator ([@cgarwood] - [#104801])
-- Bump python-matter-server to version 5.0.0 ([@marcelveldt] - [#104805])
-- Add NodeStrClass.__voluptuous_compile__ ([@emontnemery] - [#104808])
-- Make Shelly Wall Display thermostat implementation compatible with firmware 1.2.5 ([@bieniu] - [#104812])
-- Add Humidity device class to LaCross humidity sensor ([@Mappenhei] - [#104814])
-- Address late review for the host field description in Shelly integration ([@bieniu] - [#104815])
-- Update frontend to 20231130.0 ([@bramkragten] - [#104816])
-- Restore renamed yaml loader classes and warn when used ([@emontnemery] - [#104818])
-- Revert "Add Komfovent (#95722)" ([@frenck] - [#104819])
-- Add CB3 descriptor to ZHA manifest ([@Haerteleric] - [#104071])
-- Late review updates for Blink ([@mkmer] - [#104755])
-- Update Matter test fixtures to schema version 5 ([@marcelveldt] - [#104829])
-- Use deprecated_class decorator in deprecated YAML loader classes ([@emontnemery] - [#104835])
-- Bump Mill library ([@Danielhiversen] - [#104836])
-- Fix Harmony switch removal version ([@tkdrob] - [#104838])
-- Filter out zero readings for DSMR enery sensors ([@jbouwh] - [#104843])
-- Fix handling of unrecognized mimetypes in Synology DSM photos integration ([@mib1185] - [#104848])
-- Lifx, Lutron: add host field description ([@c0ffeeca7] - [#104855])
-- Modern Forms to MyStrom: add host field description ([@c0ffeeca7] - [#104856])
-- Nanoleaf to Nut: add host field description ([@c0ffeeca7] - [#104857])
-- Obihai to OpenGarage: add host field description ([@c0ffeeca7] - [#104858])
-- Ping to Qnap: add host field description ([@c0ffeeca7] - [#104859])
-- Radio Thermostat to Renson: add host field description ([@c0ffeeca7] - [#104860])
-- Reolink to Ruckus: add host field description ([@c0ffeeca7] - [#104861])
-- SamsungTV to Snapcast: add host field description ([@c0ffeeca7] - [#104862])
-- Solar-Log to Soundtouch: add host field description ([@c0ffeeca7] - [#104863])
-- Reolink schedule update after firmware update ([@starkillerOG] - [#104867])
-- T-add host field description ([@c0ffeeca7] - [#104871])
-- U-V add host field description ([@c0ffeeca7] - [#104872])
-- Link second Hue host field description ([@jbouwh] - [#104885])
-- Fix incompatible 'measurement' state and 'volume' device class warnings in Overkiz ([@pdecat] - [#104896])
-- Fix dsmr zero reconnect interval option could crash HA ([@jbouwh] - [#104900])
-- Fix get_events name in calendar strings ([@gjohansson-ST] - [#104902])
-- Fix Lyric HVAC mode reset on temperature change ([@apt-itude] - [#104910])
-- Only raise issue if switch used in Logitech Harmony Hub ([@gjohansson-ST] - [#104941])
-- Do not fail if Reolink ONVIF cannot be connected ([@starkillerOG] - [#104947])
-- Bump bimmer-connected to 0.14.6 ([@rikroe] - [#104961])
-- Do not allow smtp to access insecure files ([@jbouwh] - [#104972])
-- Raise on smtp notification if attachment is not allowed ([@jbouwh] - [#104981])
-- Update frontend to 20231204.0 ([@bramkragten] - [#104990])
-- W-Z: add host field description ([@c0ffeeca7] - [#104996])
-- Fix geniushub smart plug state at start-up ([@GeoffAtHome] - [#102110])
-- Add due date and description to Google Tasks ([@allenporter] - [#104654])
-- Add due date and description fields to Todoist To-do entity ([@allenporter] - [#104655])
-- Add Wyoming satellite ([@synesthesiam] - [#104759])
-- Add Matter custom cluster sensors (Eve Energy Plug energy measurements) ([@marcelveldt] - [#104830])
-- Exclude Todoist sub-tasks for the todo platform ([@boralyl] - [#104914])
-- Fix Mikrotik rename from wifiwave2 to wifi for upcoming RouterOS 7.13 ([@Marco98] - [#104966])
-- Minor improvements of deprecation helper ([@emontnemery] - [#104980])
-- Update Todoist config flow URL ([@MrBartusek] - [#104992])
-- Make unifi RX-/TX-sensors diagnostic entities ([@Kane610] - [#105022])
-- Fix stuck clients in UniFi options ([@Kane610] - [#105028])
-- Make UniFi WiFi clients numerical ([@Kane610] - [#105032])
-- Don't use deprecated_class decorator on deprecated YAML classes ([@emontnemery] - [#105063])
-- Remove device from known_devices upon import in ping device tracker ([@jpbede] - [#105009])
-- Update frontend to 20231205.0 ([@bramkragten] - [#105081])
-- Update apple_weatherkit to 1.1.1 ([@tjhorner] - [#105079])
-- Fix overkiz measurement sensor returns None if 0 ([@jbouwh] - [#105090])
-- Bump aiounifi to v67 ([@Kane610] - [#105099])
-- Fix typo in v2c strings.json ([@lunmay] - [#105104])
-- Bump intents to 2023.12.05 ([@synesthesiam] - [#105116])
+## 2023.12.1 版本 - 12 月 8 日
 
-## Release 2023.12.1 - December 8
+- 初始化不带价格的 energy_state（[@Excentyl] - [#97031]）
+- 将 yolink-api 升级至 0.3.4（[@matrixd2] - [#105124]）
+- 将 apple_weatherkit 升级至 1.1.2（[@tjhorner] - [#105140]）
+- 更正 smtp 错误消息字符串（[@jbouwh] - [#105148]）
+- 默认将待办实体暴露给 Assist（[@synesthesiam] - [#105150]）
+- 在 Overkiz 中禁用本地 API 的场景（[@iMicknl] - [#105153]）
+- 改进 deCONZ 中 LIDL 圣诞彩灯检测（[@Kane610] - [#105155]）
+- 将 reolink_aio 升级至 0.8.2（[@starkillerOG] - [#105157]）
+- 不在 Assist 管道中返回 TTS URL（[@synesthesiam] - [#105164]）
+- 将 Météo-France 升级至 1.3.0（[@Quentame] - [#105170]）
+- 修复 ZHA quirk ID 自定义实体匹配所有设备的问题（[@TheJulianJES] - [#105184]）
+- 修复 smtp 中缺失的撇号（[@lunmay] - [#105189]）
+- 将 ping 间隔从 5 分钟改为 15 秒（[@nohn] - [#105191]）
+- 将 ping 更新间隔增加至 30 秒（[@jpbede] - [#105199]）
+- 修复 roon 增量音量控制中的错误（[@pavoni] - [#105201]）
+- 修复 supportedFanOscillationModes 为 null 的问题（[@haimn] - [#105205]）
+- 在 peco 配置流程中禁用配置流程进度（[@emontnemery] - [#105222]）
+- 修复 Fritzbox 灯的设置（[@flabbamann] - [#105232]）
+- 修复 workday 中的 check_date 服务（[@gjohansson-ST] - [#105241]）
+- 修复 AsusWrt 元组类型的无效数据类型（[@ollo69] - [#105247]）
+- 在 Discovergy 实体 if 条件中显式检查 None（[@jpbede] - [#105248]）
+- 为旧版 HomeWizard 传感器添加迁移（[@DCSBL] - [#105251]）
+- 修复未分类 OurGroceries 项目的更新（[@OnFreund] - [#105255]）
+- 将 pyunifiprotect 升级至 4.22.0（[@bdraco] - [#105265]）
+- 设置设备 ID 并将错误转发给 Wyoming 卫星（[@synesthesiam] - [#105266]）
+- 修复 mqtt JSON 灯使用已弃用颜色处理时的状态更新（[@jbouwh] - [#105283]）
+- 始终在 Nobø Hub 选择实体中设置 _attr_current_option（[@oyvindwe] - [#105289]）
+- 将前端更新至 20231208.2（[@piitaya] - [#105299]）
+- 为延迟价格传感器的能耗成本传感器添加测试（[@emontnemery] - [#105312]）
+- 使用区域 ID 而非名称作为上下文（[@synesthesiam] - [#105313]）
+- 为 orjson 不处理 str 子类的问题添加临时解决方案（[@emontnemery] - [#105314]）
+- 在 SQL 中为需要回滚的异常添加回滚（[@gjohansson-ST] - [#104948]）
+- 针对 `to_json` 模板过滤器解析字典键的临时解决方案（[@jbouwh] - [#105327]）
+- 将 plugwise 升级至 v0.34.5（[@bouwew] - [#105330]）
 
-- Initialize energy_state without price ([@Excentyl] - [#97031])
-- Bump yolink-api to 0.3.4 ([@matrixd2] - [#105124])
-- Bump apple_weatherkit to 1.1.2 ([@tjhorner] - [#105140])
-- Correct smtp error message string ([@jbouwh] - [#105148])
-- Expose todo entities to Assist by default ([@synesthesiam] - [#105150])
-- Disable scenarios (scenes) for local API in Overkiz ([@iMicknl] - [#105153])
-- Improve LIDL christmas light detection in deCONZ ([@Kane610] - [#105155])
-- Bump reolink_aio to 0.8.2 ([@starkillerOG] - [#105157])
-- Don't return TTS URL in Assist pipeline ([@synesthesiam] - [#105164])
-- Bump Météo-France to 1.3.0 ([@Quentame] - [#105170])
-- Fix ZHA quirk ID custom entities matching all devices ([@TheJulianJES] - [#105184])
-- Fix missing apostrophe in smtp ([@lunmay] - [#105189])
-- Set ping interval to 15 seconds instead of 5 minutes ([@nohn] - [#105191])
-- Increase ping update interval to 30 seconds ([@jpbede] - [#105199])
-- Fix bug in roon incremental volume control. ([@pavoni] - [#105201])
-- fix supportedFanOscillationModes is null ([@haimn] - [#105205])
-- Disable config flow progress in peco config flow ([@emontnemery] - [#105222])
-- Fix Fritzbox light setup ([@flabbamann] - [#105232])
-- Fix check_date service in workday ([@gjohansson-ST] - [#105241])
-- Fix AsusWrt invalid data type with tuple type ([@ollo69] - [#105247])
-- Explicit check for None in Discovergy entity if condition ([@jpbede] - [#105248])
-- Add migration for old HomeWizard sensors ([@DCSBL] - [#105251])
-- Fix update of uncategorized OurGroceries items ([@OnFreund] - [#105255])
-- Bump pyunifiprotect to 4.22.0 ([@bdraco] - [#105265])
-- Set device id and forward errors to Wyoming satellites ([@synesthesiam] - [#105266])
-- Fix mqtt json light state updates using deprecated color handling ([@jbouwh] - [#105283])
-- Always set _attr_current_option in Nobø Hub select entities ([@oyvindwe] - [#105289])
-- Update frontend to 20231208.2 ([@piitaya] - [#105299])
-- Add test for energy cost sensor for late price sensor ([@emontnemery] - [#105312])
-- Use area id for context instead of name ([@synesthesiam] - [#105313])
-- Add workaround for orjson not handling subclasses of str ([@emontnemery] - [#105314])
-- Add rollback on exception that needs rollback in SQL ([@gjohansson-ST] - [#104948])
-- Workaround `to_json` template filter in parsing dict key ([@jbouwh] - [#105327])
-- Bump plugwise to v0.34.5 ([@bouwew] - [#105330])
+## 2023.12.2 版本 - 12 月 13 日
 
-## Release 2023.12.2 - December 13
+- 修复 Lyric LCC 温控器自动模式（[@apt-itude] - [#104853]）
+- 将 zeroconf 升级至 0.128.0（[@bdraco] - [#104936]）
+- 通过冻结时间修复 CI 测试 test_invalid_rrule_fix（[@jbouwh] - [#105294]）
+- 为 blink 的 services.yaml 添加缺失的配置（[@mkmer] - [#105310]）
+- 将 pyschlage 升级至 2023.12.0（[@dknowles2] - [#105349]）
+- 修复 Smartthings 中的预设模式错误（[@gjohansson-ST] - [#105375]）
+- 修复 Blink 中服务缺失键的问题（[@mkmer] - [#105387]）
+- 修复 CalDAV 集成中添加/更新带截止日期待办事项的问题（[@DerFlob] - [#105435]）
+- 在 moehlenhoff alpha2 中设置阀门开度和电池传感器时检查供暖区域是否存在（[@j-a-n] - [#105437]）
+- 将 hatasmota 升级至 0.8.0（[@emontnemery] - [#105440]）
+- 将 plugwise 升级至 v0.35.3（[@bouwew] - [#105442]）
+- 修复 alexa 调用不支持窗帘服务的问题（[@jbouwh] - [#105444]）
+- 修复 fitbit oauth 重新认证的调试日志（[@allenporter] - [#105450]）
+- 在调试模式下将 Enphase Envoy 数据写入日志（[@catsmanac] - [#105456]）
+- 将 ical 升级至 6.1.1（[@allenporter] - [#105462]）
+- 将 zeroconf 升级至 0.128.4（[@bdraco] - [#105465]）
+- 当条目已存在时移除 Aftership 导入问题（[@joostlek] - [#105476]）
+- 重新连接卫星前先断开连接（[@synesthesiam] - [#105500]）
+- 将 caldav 升级至 1.3.8（[@FrnchFrgg] - [#105508]）
+- 将 pyhiveapi 升级至 v0.5.16（[@KJonline] - [#105513]）
+- 修复 Fast.com 的设置（[@gjohansson-ST] - [#105580]）
+- 为 HassClimateGetTemperature 意图添加名称槽（[@synesthesiam] - [#105585]）
+- 文本为空时完全跳过 TTS 事件（[@synesthesiam] - [#105617]）
+- 将"satellite enabled"重命名为"mute"（[@synesthesiam] - [#105619]）
+- 修复 Withings 中的时序问题（[@joostlek] - [#105203]）
+- 将 pylint 更新至 3.0.3（[@cdce8p] - [#105491]）
+- ZHA 集成遇到任何错误时都重新加载，而不仅仅是可恢复的错误（[@puddly] - [#105659]）
+- 升级 ZHA 依赖（[@puddly] - [#105661]）
 
-- Fix Lyric LCC thermostats auto mode ([@apt-itude] - [#104853])
-- Bump zeroconf to 0.128.0 ([@bdraco] - [#104936])
-- Fix CI test_invalid_rrule_fix test by freezing the time ([@jbouwh] - [#105294])
-- Add missing configuration for services.yaml in blink ([@mkmer] - [#105310])
-- Bump pyschlage to 2023.12.0 ([@dknowles2] - [#105349])
-- Fix preset modes error in Smartthings ([@gjohansson-ST] - [#105375])
-- Fix service missing key in Blink ([@mkmer] - [#105387])
-- Fix adding/updating todo items with due date in CalDAV integration ([@DerFlob] - [#105435])
-- Check if heat area exists when setting up valve opening and battery sensors in moehlenhoff alpha2 ([@j-a-n] - [#105437])
-- Bump hatasmota to 0.8.0 ([@emontnemery] - [#105440])
-- Bump plugwise to v0.35.3 ([@bouwew] - [#105442])
-- Fix alexa calling not featured cover services ([@jbouwh] - [#105444])
-- Fix fitbit oauth reauth debug logging ([@allenporter] - [#105450])
-- Write Enphase Envoy data to log when in debug mode ([@catsmanac] - [#105456])
-- Bump ical to 6.1.1 ([@allenporter] - [#105462])
-- Bump zeroconf to 0.128.4 ([@bdraco] - [#105465])
-- Remove Aftership import issue when entry already exists ([@joostlek] - [#105476])
-- Disconnect before reconnecting to satellite ([@synesthesiam] - [#105500])
-- Bump caldav to 1.3.8 ([@FrnchFrgg] - [#105508])
-- Bump pyhiveapi to v0.5.16 ([@KJonline] - [#105513])
-- Fix setup Fast.com ([@gjohansson-ST] - [#105580])
-- Add name slot to HassClimateGetTemperature intent ([@synesthesiam] - [#105585])
-- Skip TTS events entirely with empty text ([@synesthesiam] - [#105617])
-- Rename "satellite enabled" to "mute" ([@synesthesiam] - [#105619])
-- Fix timing issue in Withings ([@joostlek] - [#105203])
-- Update pylint to 3.0.3 ([@cdce8p] - [#105491])
-- Reload ZHA integration on any error, not just recoverable ones ([@puddly] - [#105659])
-- Bump ZHA dependencies ([@puddly] - [#105661])
+## 2023.12.3 版本 - 12 月 14 日
 
-## Release 2023.12.3 - December 14
+- 确保所有 AVM FRITZ!SmartHome 设备的平台设置（[@mib1185] - [#105515]）
+- 将 AEMET-OpenData 更新至 v0.4.7（[@Noltari] - [#105676]）
+- 修复恢复使用旧 unique id 的 UniFi 客户端的问题（[@Kane610] - [#105691]）
+- 将 zeroconf 升级至 0.128.5（[@bdraco] - [#105694]）
+- 向 services.yaml 添加缺失的 rest_command 重载服务（[@jpbede] - [#105714]）
+- 修复清除 renault 日程的问题（[@epenet] - [#105719]）
+- 修复 Fully Kiosk Browser MQTT 事件回调处理非标准事件主题的问题（[@cgarwood] - [#105735]）
+- 在登录屏幕上禁用用户资料（[@frenck] - [#105749]）
 
-- Ensure platform setup for all AVM FRITZ!SmartHome devices ([@mib1185] - [#105515])
-- Update AEMET-OpenData to v0.4.7 ([@Noltari] - [#105676])
-- Fix restoring UniFi clients with old unique id ([@Kane610] - [#105691])
-- Bump zeroconf to 0.128.5 ([@bdraco] - [#105694])
-- Add missing rest_command reload service to services.yaml ([@jpbede] - [#105714])
-- Fix issue clearing renault schedules ([@epenet] - [#105719])
-- Fix Fully Kiosk Browser MQTT event callbacks with non-standard event topics ([@cgarwood] - [#105735])
-- Disable user profiles on login screen ([@frenck] - [#105749])
+## 2023.12.4 版本 - 12 月 27 日
 
-## Release 2023.12.4 - December 27
-
-- Pass timeout to httpx in RESTful Switch ([@vexofp] - [#105364])
-- Add Raspberry Pi 5 specific container image ([@agners] - [#105488])
-- Set todo item status in intent ([@synesthesiam] - [#105743])
-- Bump aioairzone to v0.7.0 ([@Noltari] - [#105807])
-- Update aioairzone to v0.7.2 ([@Noltari] - [#105811])
-- Fix HVAC mode duplication for Shelly Gen2 climate platform ([@bieniu] - [#105812])
-- Fix Airzone temperature range on new climate card ([@Noltari] - [#105830])
-- Bump pyunifiprotect to 4.22.3 ([@bdraco] - [#105833])
-- Address late review comments on AVM FRITZ!SmartHome ([@mib1185] - [#105860])
-- Set WiFi QR code entity to unknown when Fritzbox is not available ([@mib1185] - [#105870])
-- Bump reolink_aio to 0.8.3 ([@starkillerOG] - [#105489])
-- Bump reolink_aio to 0.8.4 ([@starkillerOG] - [#105946])
-- Bump motionblinds to 0.6.19 ([@starkillerOG] - [#105951])
-- Fix unreachable Netatmo sensor returning false values ([@cgtobi] - [#105954])
-- Add Raspberry Pi 5 to version and hardware integration ([@agners] - [#105992])
-- Bump blinkpy 0.22.4 ([@mkmer] - [#105993])
-- Don't fetch unchanged OurGroceries lists ([@OnFreund] - [#105998])
-- Bump pyatmo to 8.0.1 ([@cgtobi] - [#106094])
-- Bump surepy to 0.9.0 ([@benleb] - [#106101])
-- Bump pyenphase to 1.15.2 ([@bdraco] - [#106134])
-- Bump ZHA dependencies ([@puddly] - [#106147])
-- Bump life360 to 6.0.1 ([@pnbruckner] - [#106149])
-- Fix bug with non-existent Notion bridge IDs ([@bachya] - [#106152])
-- Fix Netatmo light switching states by assuming state until next update ([@cgtobi] - [#106162])
-- Bump Devialet to 1.4.4 ([@fwestenberg] - [#106171])
-- Bump ring-doorbell to 0.8.5 ([@sdb9696] - [#106178])
-- Bump Devialet to 1.4.5 ([@fwestenberg] - [#106184])
-- Bump aiopulse to 0.4.4 ([@atmurray] - [#106239])
-- Fix Shelly consumption_types ([@emontnemery] - [#106273])
-- Missing exception on relogin in Honeywell ([@mkmer] - [#106324])
-- Redact unique id from diagnostics in blink ([@mkmer] - [#106413])
+- 在 RESTful 开关中向 httpx 传递超时（[@vexofp] - [#105364]）
+- 添加 Raspberry Pi 5 专用容器镜像（[@agners] - [#105488]）
+- 在意图中设置待办事项状态（[@synesthesiam] - [#105743]）
+- 将 aioairzone 升级至 v0.7.0（[@Noltari] - [#105807]）
+- 将 aioairzone 更新至 v0.7.2（[@Noltari] - [#105811]）
+- 修复 Shelly Gen2 空调平台 HVAC 模式重复的问题（[@bieniu] - [#105812]）
+- 修复新空调卡片上 Airzone 的温度范围（[@Noltari] - [#105830]）
+- 将 pyunifiprotect 升级至 4.22.3（[@bdraco] - [#105833]）
+- 处理 AVM FRITZ!SmartHome 的延迟评审意见（[@mib1185] - [#105860]）
+- Fritzbox 不可用时将 WiFi 二维码实体设为未知（[@mib1185] - [#105870]）
+- 将 reolink_aio 升级至 0.8.3（[@starkillerOG] - [#105489]）
+- 将 reolink_aio 升级至 0.8.4（[@starkillerOG] - [#105946]）
+- 将 motionblinds 升级至 0.6.19（[@starkillerOG] - [#105951]）
+- 修复无法访问的 Netatmo 传感器返回错误值的问题（[@cgtobi] - [#105954]）
+- 将 Raspberry Pi 5 添加到版本和硬件集成（[@agners] - [#105992]）
+- 将 blinkpy 升级至 0.22.4（[@mkmer] - [#105993]）
+- 不获取未更改的 OurGroceries 列表（[@OnFreund] - [#105998]）
+- 将 pyatmo 升级至 8.0.1（[@cgtobi] - [#106094]）
+- 将 surepy 升级至 0.9.0（[@benleb] - [#106101]）
+- 将 pyenphase 升级至 1.15.2（[@bdraco] - [#106134]）
+- 升级 ZHA 依赖（[@puddly] - [#106147]）
+- 将 life360 升级至 6.0.1（[@pnbruckner] - [#106149]）
+- 修复不存在的 Notion 桥接 ID 的错误（[@bachya] - [#106152]）
+- 修复 Netatmo 灯的状态切换，假定状态保持到下次更新（[@cgtobi] - [#106162]）
+- 将 Devialet 升级至 1.4.4（[@fwestenberg] - [#106171]）
+- 将 ring-doorbell 升级至 0.8.5（[@sdb9696] - [#106178]）
+- 将 Devialet 升级至 1.4.5（[@fwestenberg] - [#106184]）
+- 将 aiopulse 升级至 0.4.4（[@atmurray] - [#106239]）
+- 修复 Shelly consumption_types（[@emontnemery] - [#106273]）
+- 修复 Honeywell 中重新登录时缺失的异常（[@mkmer] - [#106324]）
+- 在 blink 诊断中隐去 unique id（[@mkmer] - [#106413]）
 
 [#101186]: https://github.com/home-assistant/core/pull/101186
 [#101196]: https://github.com/home-assistant/core/pull/101196

@@ -1,95 +1,95 @@
 ---
-description: Instructions on how to integrate Transmission within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Transmission 的说明。
 ha_release: 0.87
 ha_domain: transmission
 ---
 
-The **Transmission** {% term integration %} allows you to monitor your [Transmission](https://www.transmissionbt.com/) BitTorrent downloads from within Home Assistant and set up automations based on that information.
+**Transmission** {% term integration %} 集成允许您在 Home Assistant 中监控 [Transmission](https://www.transmissionbt.com/) 的 BitTorrent 下载，并基于这些信息设置自动化。
 
-## Prerequisites
+## 前提条件
 
-Before setting up the Transmission integration, ensure you have:
+在设置 Transmission 集成之前，请确保您已具备：
 
-1. Transmission installed and running on your network.
-2. The IP address or hostname and port of your Transmission instance.
-3. The username and password of your Transmission instance, if set.
-4. Your Transmission client must first be configured to allow remote access. In your Transmission client navigate to **Preferences** > **Remote** tab and then click the **Allow remote access** checkbox.
+1. 在您的网络中安装并运行 Transmission。
+2. 您的 Transmission 实例的 IP 地址或主机名及端口。
+3. 您的 Transmission 实例的用户名和密码（如果已设置）。
+4. 您的 Transmission 客户端必须先配置为允许远程访问。在您的 Transmission 客户端中，导航到 **Preferences**（偏好设置）> **Remote**（远程）选项卡，然后勾选 **Allow remote access**（允许远程访问）复选框。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your Transmission instance. For example: `192.168.1.100` or `transmission.local`."
+  description: "您的 Transmission 实例的 IP 地址或主机名。例如：`192.168.1.100` 或 `transmission.local`。"
 Path:
-  description: "The RPC request target path, for example, `/transmission/rpc`."
+  description: "RPC 请求目标路径，例如 `/transmission/rpc`。"
 Port:
-  description: "The port Transmission is running on. Default is `9091`."
+  description: "Transmission 运行所在的端口。默认为 `9091`。"
 Username:
-  description: "Your Transmission username, if set."
+  description: "您的 Transmission 用户名（如果已设置）。"
 Password:
-  description: "Your Transmission password, if set."
+  description: "您的 Transmission 密码（如果已设置）。"
 Uses an SSL certificate:
-  description: "Connect to the Transmission RPC interface using HTTPS."
+  description: "使用 HTTPS 连接到 Transmission RPC 接口。"
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Limit:
-  description: "The maximum number of torrents listed in the `torrent_info` attribute, from 1 to 500. Defaults to 10."
+  description: "`torrent_info` 属性中列出的种子最大数量，范围为 1 到 500。默认为 10。"
 Order:
-  description: "The order of the torrents in the `torrent_info` attribute: oldest first (the default), newest first, best ratio first, or worst ratio first."
+  description: "`torrent_info` 属性中种子的排序方式：最旧优先（默认）、最新优先、分享率最高优先，或分享率最低优先。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Transmission** integration provides the following sensors and switches.
+**Transmission** 集成提供以下传感器和开关。
 
-### Sensors
+### 传感器
 
-- The status of your Transmission daemon.
-- The current download speed [MB/s].
-- The current upload speed [MB/s].
-- The current number of active torrents.
-- The current number of paused torrents.
-- The total number of torrents present in the client.
-- The current number of started torrents (downloading).
-- The current number of completed torrents (seeding).
-- The current session downloaded data [GB].
-- The current session uploaded data [GB].
-- The total downloaded data [GB].
-- The total uploaded data [GB].
-- The current session upload/download ratio.
-- The total upload/download ratio.
-- The available disk space of the download directory [GB].
+- Transmission 守护进程的状态。
+- 当前下载速度 [MB/s]。
+- 当前上传速度 [MB/s]。
+- 当前活跃种子数量。
+- 当前暂停种子数量。
+- 客户端中种子的总数。
+- 当前已开始的种子数量（下载中）。
+- 当前已完成的种子数量（做种中）。
+- 当前会话已下载数据量 [GB]。
+- 当前会话已上传数据量 [GB]。
+- 总下载数据量 [GB]。
+- 总上传数据量 [GB]。
+- 当前会话上传/下载比率。
+- 总上传/下载比率。
+- 下载目录的可用磁盘空间 [GB]。
 
-### Switches
+### 开关
 
-- A switch to start/stop all torrents.
-- A switch to enable turtle mode (a.k.a. alternative speed limits).
+- 用于开始/停止所有种子的开关。
+- 用于启用乌龟模式（即替代速度限制）的开关。
 
-## Event entity
+## 事件实体
 
-The **Transmission** {% term integration %} provides an {% term "Event entity" %} that records the last torrent event. The entity state stores the time of that event, and several event attributes provide more details that you can use in automations.
+**Transmission** {% term integration %} 集成提供一个 {% term "Event entity" %}（事件实体），用于记录最近的种子事件。该实体的状态存储事件发生的时间，多个事件属性提供更多详细信息，您可以在自动化中使用这些信息。
 
-- **State attribute**: `event_type`
-  - **Description**: The type of the last torrent event. Possible states are Started, Downloaded, and Removed.
+- **状态属性**：`event_type`
+  - **描述**：最近的种子事件的类型。可能的状态为 Started（已开始）、Downloaded（已下载）和 Removed（已移除）。
 
-- **State attribute**: `name`
-  - **Description**: The filename of the torrent.
+- **状态属性**：`name`
+  - **描述**：种子的文件名。
 
-- **State attribute**: `id`
-  - **Description**: The ID of the torrent within **Transmission**.
+- **状态属性**：`id`
+  - **描述**：种子在 **Transmission** 中的 ID。
 
-- **State attribute**: `download_path`
-  - **Description**: The path where the torrent content is downloaded.
+- **状态属性**：`download_path`
+  - **描述**：种子内容下载到的路径。
 
-- **State attribute**: `labels`
-  - **Description**: The list of labels added to the torrent.
+- **状态属性**：`labels`
+  - **描述**：添加到种子的标签列表。
 
-### Usage examples
+### 使用示例
 
-Create a persistent notification when a torrent is downloaded.
+当种子下载完成时创建持久通知。
 
 ```yaml
 alias: Transmission torrent downloaded event
@@ -113,19 +113,19 @@ actions:
 mode: single
 ```
 
-## Event automation
+## 事件自动化
 
-The Transmission integration is continuously monitoring the status of torrents in the target client. Once a torrent is started or completed, an event is triggered on the Home Assistant Bus containing the torrent name, ID, and labels, which can be used with automations.
+Transmission 集成会持续监控目标客户端中种子的状态。一旦种子开始或完成，就会在 Home Assistant 总线上触发一个事件，其中包含种子的名称、ID 和标签，可用于自动化。
 
-Possible events are:
+可能的事件有：
 
 - `transmission_downloaded_torrent`
 - `transmission_started_torrent`
 - `transmission_removed_torrent`
 
-Inside the event, there is the name of the torrent that is started or completed and the path where the files are downloaded, as seen in the Transmission User Interface.
+事件中包含已开始或已完成的种子的名称，以及文件下载到的路径（如 Transmission 用户界面中所示）。
 
-Example of an automation that notifies on successful download and removes the torrent from the client if the torrent has a label of Remove:
+以下是一个自动化示例：在下载成功时发送通知，并且如果种子带有 Remove 标签，则将其从客户端中移除：
 
 ```yaml
 alias: Transmission download complete
@@ -154,11 +154,11 @@ actions:
 
 {% include integrations/actions.md %}
 
-## Templating
+## 模板
 
-### Attribute `torrent_info`
+### 属性 `torrent_info`
 
-All `*_torrents` sensors, such as `sensor.transmission_total_torrents` or `sensor.transmission_started_torrents`, have a state attribute `torrent_info` that contains information about the torrents that are currently in a corresponding state. You can see this information in {% my tools_states title="**Settings** > **Tools** > **States**" %} > `sensor.transmission_total_torrents` > **Attributes**, or by adding a [Markdown card](/dashboards/markdown/) to a dashboard with the following code:
+所有 `*_torrents` 传感器，例如 `sensor.transmission_total_torrents` 或 `sensor.transmission_started_torrents`，都有一个状态属性 `torrent_info`，其中包含当前处于相应状态的种子的信息。您可以在 {% my tools_states title="**Settings** > **Tools** > **States**" %} > `sensor.transmission_total_torrents` > **Attributes**（属性）中查看此信息，或者在仪表盘中添加一张 [Markdown 卡片](/dashboards/markdown/) 并使用以下代码：
 
 ```yaml
 content: >
@@ -170,12 +170,12 @@ content: >
 type: markdown
 ```
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Transmission server every 2 minutes.
+该集成每 2 分钟{% term polling 轮询 %}一次 Transmission 服务器。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. After removal, your Transmission instance continues running with its current configuration.
+此集成遵循标准的集成移除流程。移除后，您的 Transmission 实例将继续以其当前配置运行。
 
 {% include integrations/remove_device_service.md %}

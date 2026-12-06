@@ -5,17 +5,16 @@ feedback: false
 regenerate: false
 toc: true
 ---
-
 {%- assign all_conditions = site.conditions | sort: 'condition' -%}
 
 <p>
-  Conditions gate an automation. After a trigger reacts, Home Assistant checks every condition, and only runs the actions if they all pass. Use them to make sure an automation only runs when it should, like only dimming the lights after sunset, or only notifying you when you're home.
+  条件用于控制自动化的运行。触发器响应后，Home Assistant 会检查每一个条件，只有当所有条件都通过时，才会运行动作。使用条件可以确保自动化只在应当运行时运行，例如仅在日落后调暗灯光，或仅在你在家时才通知你。
 </p>
 <p>
-  Browse the full list below, or use the search box to find a specific condition by name or description. Each condition has its own page with a step-by-step UI walkthrough, examples, and a complete field reference.
+  请在下方浏览完整列表，或使用搜索框按名称或描述查找特定条件。每种条件都有独立的页面，包含分步的界面操作指南、示例以及完整的字段参考。
 </p>
 <p>
-  New to conditions? Read about <a href="/docs/automation/condition/">conditions in automations</a> to learn how they fit together with triggers and actions.
+  刚接触条件？请阅读<a href="/docs/automation/condition/">自动化中的条件</a>，了解它们如何与触发器和动作配合使用。
 </p>
 
 <div class="grid">
@@ -23,7 +22,7 @@ toc: true
     <div class="component-search">
       <form onsubmit="event.preventDefault(); return false">
         <input type="text" name="search" id="search" class="search text-input"
-          placeholder="Search conditions..." autofocus />
+          placeholder="搜索条件..." autofocus />
       </form>
     </div>
   </div>
@@ -67,7 +66,7 @@ toc: true
         {%- endif -%}
       {%- endfor -%}
       <div class="tf-no-results" style="display:none">
-        <div class="alert alert-note"><p class="alert-content">No conditions matching your search.</p></div>
+        <div class="alert alert-note"><p class="alert-content">没有与您的搜索匹配的条件。</p></div>
       </div>
     </div>
   </div>

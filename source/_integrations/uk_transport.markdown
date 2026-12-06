@@ -1,23 +1,23 @@
 ---
-description: Display the current status of UK train and bus departures.
+description: 显示英国火车和公交出发信息的当前状态。
 ha_release: '0.50'
 ha_domain: uk_transport
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **UK Transport** {% term integration %} will display the time in minutes until the next departure in a specified direction from of a configured train station or bus stop. The sensor uses [transportAPI](https://www.transportapi.com/) to query live departure data and requires a developer application ID and key which can be obtained [here](https://developer.transportapi.com/). The [free tier](https://www.transportapi.com/blog/2022/08/introducing-the-home-use-plan-for-transportapi/) allows 30 requests a day, which is sufficient for a single sensor refreshing every 48 minutes.
+**UK Transport** {% term integration %} 集成将显示从配置的火车站或公交站到指定方向的下一班车出发前的剩余时间（以分钟为单位）。该传感器使用 [transportAPI](https://www.transportapi.com/) 查询实时出发数据，并需要开发者应用 ID 和密钥，可在[此处](https://developer.transportapi.com/)获取。[免费套餐](https://www.transportapi.com/blog/2022/08/introducing-the-home-use-plan-for-transportapi/)每天允许 30 次请求，对于每 48 分钟刷新一次的单个传感器来说已经足够。
 
 {% note %}
-Additional sensors can be added but at the expense of a reduced refresh rate. 2 sensors can be updated every 2*48 = 96 minutes, and so on. Calculating and setting this rate is automatically handles by the integration.
+可以添加更多传感器，但代价是降低刷新频率。2 个传感器可以每 2*48 = 96 分钟更新一次，依此类推。该集成会自动计算并设置此刷新率。
 {% endnote %}
 
-Queries are entered as a list, with the two transport modes available being `bus` and `train`.
+查询以列表形式输入，可用的两种交通模式为 `bus` 和 `train`。
 
-Train departure sensors require three character long `origin` and `destination` station codes which are searchable on the [National Rail enquiries](https://www.nationalrail.co.uk/times_fares/ldb.aspx) website (e.g., `WAT` is London Waterloo). The validity of a route can be checked by performing a GET request to `/uk/train/station/{station_code}/live.json` in the [API reference webpage](https://developer.transportapi.com/docs?raml=https://transportapi.com/v3/raml/transportapi.raml#request_uk_train_station_station_code_live_json).
+火车出发传感器需要三个字符长的 `origin` 和 `destination` 车站代码，可在 [National Rail enquiries](https://www.nationalrail.co.uk/times_fares/ldb.aspx) 网站上查询（例如，`WAT` 是伦敦滑铁卢站）。可以通过在 [API 参考网页](https://developer.transportapi.com/docs?raml=https://transportapi.com/v3/raml/transportapi.raml#request_uk_train_station_station_code_live_json)中对 `/uk/train/station/{station_code}/live.json` 执行 GET 请求来检查路线的有效性。
 
-To add a single train departure {% term integration %} add the following to your {% term "`configuration.yaml`" %} file.
+要添加单个火车出发 {% term integration %} 集成，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -34,47 +34,47 @@ sensor:
 
 {% configuration %}
 app_id:
-  description: Your application ID.
+  description: 您的应用 ID。
   required: true
   type: string
 app_key:
-  description: Your application Key.
+  description: 您的应用密钥。
   required: true
   type: string
 queries:
-  description: At least one entry required.
+  description: 至少需要一个条目。
   required: true
   type: list
   keys:
     mode:
-      description: One of `bus` or `train`.
+      description: `bus` 或 `train` 之一。
       required: true
       type: list
     origin:
-      description: Specify the three character long origin station code.
+      description: 指定三个字符长的出发站代码。
       required: true
       type: string
     destination:
-      description: Specify the three character long destination station code.
+      description: 指定三个字符长的到达站代码。
       required: true
       type: string
 {% endconfiguration %}
 
-A large amount of information about upcoming departures is available within the attributes of the sensor. The example above creates a sensor with ID `sensor.next_train_to_wat` with the attribute `next_trains` which is a list of the next 25 departing trains.
+传感器的属性中包含大量关于即将出发班次的信息。上面的示例创建了一个 ID 为 `sensor.next_train_to_wat` 的传感器，其属性 `next_trains` 是接下来 25 班出发列车的列表。
 
-These attributes are available for each departing train:
+每班出发列车都有以下可用属性：
 
 - `origin_name`
 - `destination_name`
 - `status`
-- `scheduled`: (API attribute is `aimed_departure_time`)
-- `estimated`: (API attribute is `expected_departure_time`)
+- `scheduled`：（API 属性为 `aimed_departure_time`）
+- `estimated`：（API 属性为 `expected_departure_time`）
 - `platform`
 - `operator_name`
 
-Refer to the [API reference webpage](https://developer.transportapi.com/docs?raml=https://transportapi.com/v3/raml/transportapi.raml##request_uk_train_station_station_code_live_json) for definitions.
+定义请参考 [API 参考网页](https://developer.transportapi.com/docs?raml=https://transportapi.com/v3/raml/transportapi.raml##request_uk_train_station_station_code_live_json)。
 
-Attributes can be accessed using the [template sensor](/integrations/template) as per this example:
+可以按照此示例使用[模板传感器](/integrations/template)访问这些属性：
 
 ```yaml
 # Example configuration.yaml entry for a template sensor to access the attributes of the next departing train.
@@ -97,15 +97,14 @@ template:
         {{state_attr('sensor.next_train_to_wat', 'next_trains')[0].platform}}
 ```
 
-Bus sensors require as their `origin` a bus stop ATCO code which can be found by browsing OpenStreetMap data as
-follows:
+公交传感器需要将公交站 ATCO 代码作为其 `origin`，可通过如下方式浏览 OpenStreetMap 数据找到：
 
-1. On [OpenStreetMap.org](https://www.openstreetmap.org/) zoom right in on a bus stop you're interested in.
-2. Click the layers picker button on the right hand side.
-3. Tick the 'map data' layer, and wait for clickable objects to load.
-4. Click the bus stop node to reveal its tags on the left.
+1. 在 [OpenStreetMap.org](https://www.openstreetmap.org/) 上放大到您感兴趣的公交站。
+2. 点击右侧的图层选择按钮。
+3. 勾选“map data”图层，并等待可点击的对象加载。
+4. 点击公交站节点，在左侧查看其标签。
 
-The `destination` must be a valid location in the "direction" field returned by a GET query to `/uk/bus/stop/{atcocode}/live.json` as described in the [API reference webpage](https://developer.transportapi.com/docs?raml=https://transportapi.com/v3/raml/transportapi.raml##bus_information). A bus sensor is added in the following {% term "`configuration.yaml`" %} file entry:
+`destination` 必须是对 `/uk/bus/stop/{atcocode}/live.json` 执行 GET 查询所返回的“direction”字段中的有效位置，如 [API 参考网页](https://developer.transportapi.com/docs?raml=https://transportapi.com/v3/raml/transportapi.raml##bus_information)所述。在 {% term "`configuration.yaml`" %} 文件中按以下条目添加公交传感器：
 
 ```yaml
 # Example configuration.yaml entry for multiple sensors
@@ -122,7 +121,7 @@ sensor:
         destination: WAT
 ```
 
-And the template sensor for viewing the next bus attributes.
+以及用于查看下一班公交属性的模板传感器。
 
 ```yaml
 # Example configuration.yaml entry for a template sensor to access the attributes of the next departing bus.
@@ -138,8 +137,8 @@ template:
       state: "{{state_attr('sensor.next_bus_to_wantage', 'next_buses')[0].estimated}}"
 ```
 
-## Managing API requests
+## 管理 API 请求
 
-If you wish to manage the rate of API requests (e.g., to disable requests when you aren't interested in travel, so that you can request updates more frequently when you do travel) set a really long `scan_interval` in the configuration options, and use the `homeassistant.update_entity` action to request the update of an {% term entity %}, rather than waiting for the next scheduled update.
+如果您希望管理 API 请求的频率（例如，在您不关心出行时禁用请求，以便在您出行时更频繁地请求更新），请在配置选项中设置一个非常长的 `scan_interval`，并使用 `homeassistant.update_entity` 动作来请求更新某个 {% term entity %} 实体，而不是等待下一次计划更新。
 
-Powered by [transportAPI](https://www.transportapi.com/)
+由 [transportAPI](https://www.transportapi.com/) 提供支持

@@ -1,6 +1,6 @@
 ---
-title: "Secure remote access to Home Assistant using Tor"
-description: "Using Tor with Home Assistant and Hass.io."
+title: "使用 Tor 安全地远程访问 Home Assistant"
+description: "在 Home Assistant 和 Hass.io 中使用 Tor。"
 date: 2017-11-12 10:00:00 +0200
 date_formatted: "November 12, 2017"
 author:
@@ -11,26 +11,26 @@ categories: How-To
 og_image: /images/blog/2017-11-tor/social.png
 ---
 
-Routers and gateways provided by broadband internet providers are very often limited regarding features and configuration possibilities. Most of these limitations affect the opportunities that allow users to set up port-forwarding, DMZ, and DHCP reservations since the suppliers figured that average user does not want (or should not) deal with these. Making your Home Assistant instance available remotely (and securely), in this case, becomes more difficult. Are you one of those unlucky ones?
+宽带互联网提供商提供的路由器和网关在功能和配置可能性方面通常非常有限。这些限制大多影响了用户设置端口转发、DMZ 和 DHCP 保留的能力，因为供应商认为普通用户不想（或不应该）处理这些。在这种情况下，让您的 Home Assistant 实例可以远程（且安全地）访问就变得更加困难。您是那些不幸的人之一吗？
 
-There are a couple of options available to achieve a remote (and secure) accessible Home Assistant instance. However, almost all of them require you to: open one or more ports on your router, expose a public IP address, and require you to reserve a fixed IP in your DHCP server (or set up a static IP address). Examples of these are:
+有几种方法可以实现远程（且安全）可访问的 Home Assistant 实例。然而，几乎所有这些方法都要求您：在路由器上打开一个或多个端口、暴露一个公网 IP 地址，并要求您在 DHCP 服务器中保留一个固定 IP（或设置静态 IP 地址）。例如：
 
-- Combination of [DuckDNS](/integrations/duckdns/) (or similar), [Let's Encrypt](/docs/ecosystem/certificates/lets_encrypt/) (SSL), DHCP reservation, and forwarding a port to your device running Home Assistant.
-- Setup a VPN, which often requires more hardware and software. Additionally, it also requires port-forwarding, DHCP reservation and most likely [DuckDNS](/integrations/duckdns/) (or similar).
-- [SSH tunnel-ing](/blog/2017/11/02/secure-shell-tunnel/). Which still requires port-forwarding, DHCP reservation and most likely (yeah, you've guessed it) [DuckDNS](/integrations/duckdns/) (or similar).
+- [DuckDNS](/integrations/duckdns/)（或类似服务）、[Let's Encrypt](/docs/ecosystem/certificates/lets_encrypt/)（SSL）、DHCP 保留以及将端口转发到运行 Home Assistant 的设备的组合。
+- 设置 VPN，这通常需要更多的硬件和软件。此外，它还需要端口转发、DHCP 保留，并且很可能还需要 [DuckDNS](/integrations/duckdns/)（或类似服务）。
+- [SSH 隧道](/blog/2017/11/02/secure-shell-tunnel/)。这仍然需要端口转发、DHCP 保留，并且很可能（是的，您猜对了）还需要 [DuckDNS](/integrations/duckdns/)（或类似服务）。
 
-There is, however, another option available that most people do not realize: [Tor](https://www.torproject.org). [Tor](https://www.torproject.org) offers a capability that they refer to as [Tor's Hidden Services](https://www.torproject.org/docs/hidden-services.html.en), which allows you to securely access your Home Assistant installation *without* the need for all these things. No need to forward and open ports, no need to expose your public IP, no DNS entry, no need for SSL certificates, and you do not have to assign a fixed IP to the device running your Home Assistant.
+然而，还有一个大多数人都没意识到的选择：[Tor](https://www.torproject.org)。[Tor](https://www.torproject.org) 提供了一项他们称之为 [Tor 隐藏服务（Tor's Hidden Services）](https://www.torproject.org/docs/hidden-services.html.en)的功能，它允许您*无需*所有这些东西就能安全地访问您的 Home Assistant 安装。无需转发和打开端口，无需暴露您的公网 IP，无需 DNS 记录，无需 SSL 证书，也不必为运行 Home Assistant 的设备分配固定 IP。
 
-The most amazing part? It is super easy to set up!
+最棒的部分是什么？设置起来超级简单！
 
 <!--more-->
 
-## Setting up Tor
+## 设置 Tor
 
-The setup is straight-forward:
+设置过程非常直接：
 
-1. Install Tor. On a Debian-based system: `$ sudo apt-get install tor`. On Fedora: `$ sudo dnf install tor`
-2. Modify Tor's main configuration file `/etc/tor/torrc` to include the following lines:
+1. 安装 Tor。在基于 Debian 的系统上：`$ sudo apt-get install tor`。在 Fedora 上：`$ sudo dnf install tor`
+2. 修改 Tor 的主配置文件 `/etc/tor/torrc`，加入以下几行：
 
     ```bash
     ############### This section is just for location-hidden services ###
@@ -43,19 +43,19 @@ The setup is straight-forward:
     HiddenServicePort 80 127.0.0.1:8123
     ...
     ```
-3. Restart Tor: `$ sudo systemctl restart tor`
-4. The Tor-generated hostname file contains the hostname you need to access your installation.
+3. 重启 Tor：`$ sudo systemctl restart tor`
+4. Tor 生成的 hostname 文件包含您访问安装所需的域名。
 
     ```bash
     $ sudo cat /var/lib/tor/homeassistant/hostname
     abcdef1234567890.onion
     ```
 
-## Tor add-on for Hass.io
+## Hass.io 的 Tor 加载项
 
-[Franck Nijhof (@frenck)](https://github.com/frenck) created the [Tor add-on](https://github.com/hassio-addons/addon-tor) for [Hass.io](/hassio/). This add-on makes the installation and the setup extremely simple. Go to the **Hass.io** panel, then to the **Store**, copy `https://github.com/hassio-addons/repository` into the text box of **Add-On Repositories** and save it.
+[Franck Nijhof (@frenck)](https://github.com/frenck) 为 [Hass.io](/hassio/) 创建了 [Tor 加载项（add-on）](https://github.com/hassio-addons/addon-tor)。这个加载项让安装和设置变得极其简单。前往 **Hass.io** 面板，然后进入 **Store**，将 `https://github.com/hassio-addons/repository` 复制到 **Add-On Repositories** 的文本框中并保存。
 
-A new entry **Tor** will show-up in the list of add-ons. Click on it to install it. The configuration is done in **Options**. Please refer to the [Configuration documentation](https://github.com/hassio-addons/addon-tor#configuration) for further details. A possible configuration could look like the sample below (which is the default configuration).
+加载项列表中会出现一个新条目 **Tor**。点击它进行安装。配置在 **Options** 中完成。更多详情请参阅[配置文档](https://github.com/hassio-addons/addon-tor#configuration)。一个可能的配置示例如下所示（这是默认配置）。
 
 ```json
 {
@@ -70,7 +70,7 @@ A new entry **Tor** will show-up in the list of add-ons. Click on it to install 
 }
 ```
 
-When you are done, press **Save** and then **Start**. In the **Logs** section, you can see what the add-on is doing. Watch out for an entry like the one below, which will tell you your hostname on the Tor network.
+完成后，按下 **Save**，然后按下 **Start**。在 **Logs** 部分，您可以看到加载项正在做什么。留意类似下面这样的条目，它会告诉您在 Tor 网络上的域名。
 
 ```bash
 INFO: -----------------------------------------------------------
@@ -79,24 +79,24 @@ INFO: Address: abcdef1234567890.onion
 INFO: -----------------------------------------------------------
 ```
 
-Don't worry if you missed it, restarting the add-on will display it again. The details are also stored and available in the `/ssl/tor/hidden_service/hostname` file.
+如果您错过了也不必担心，重启加载项会再次显示它。详细信息也存储在 `/ssl/tor/hidden_service/hostname` 文件中。
 
-## Tor clients
+## Tor 客户端
 
-To access you Home Assistant via the Tor Hidden Service, you will need a Tor client. There are multiple clients, for different devices and platforms, available. The [Tor Browser](https://www.torproject.org/projects/torbrowser.html.en) is by far the simplest option, which is available for Windows, MacOS & Linux.
+要通过 Tor 隐藏服务访问您的 Home Assistant，您需要一个 Tor 客户端。有多种适用于不同设备和平台的客户端可供选择。[Tor Browser](https://www.torproject.org/projects/torbrowser.html.en) 是迄今为止最简单的选择，它适用于 Windows、MacOS 和 Linux。
 
-Simply download and install the [Tor Browser](https://www.torproject.org/projects/torbrowser.html.en), start it, and enter the "dot onion" address you've gained from the earlier steps (`abcdef1234567890.onion` in this case). Voila!
+只需下载并安装 [Tor Browser](https://www.torproject.org/projects/torbrowser.html.en)，启动它，然后输入您在前面步骤中获得的"dot onion"地址（在本例中为 `abcdef1234567890.onion`）。瞧！
 
-Some other clients:
+其他一些客户端：
 
-- [Orbot](https://guardianproject.info/apps/orbot/) for Android
-- Orfox for Android has been deprecated. Please use [Tor Browser for Android](https://www.torproject.org/download/#android). More information about the deprecation [here](https://trac.torproject.org/projects/tor/ticket/29955).
-- [Onion Browser](https://mike.tig.as/onionbrowser/) for iOS
+- 适用于 Android 的 [Orbot](https://guardianproject.info/apps/orbot/)
+- 适用于 Android 的 Orfox 已被弃用。请使用 [Tor Browser for Android](https://www.torproject.org/download/#android)。关于弃用的更多信息请见[这里](https://trac.torproject.org/projects/tor/ticket/29955)。
+- 适用于 iOS 的 [Onion Browser](https://mike.tig.as/onionbrowser/)
 
-## Cranking up security
+## 提升安全性
 
-The setup described in this blog post is easy and relatively secure, but anyone who knows your `.onion` address can still connect to your Home Assistant instance (Remember to use passwords!). With all of the [discussion](https://blog.torproject.org/quick-simple-guide-tor-and-internet-things-so-far) about putting your IoT on the Tor Network, maybe you want to add an extra layer of defense, especially if you’re going to be the only one that uses it. Tor offers an additional layer of security, called "Hidden Service Authentication", usually referred to as "Stealth"-mode.
+这篇博文中描述的设置简单且相对安全，但任何知道您 `.onion` 地址的人仍然可以连接到您的 Home Assistant 实例（记得使用密码！）。鉴于关于将您的 IoT 设备放入 Tor 网络的诸多[讨论](https://blog.torproject.org/quick-simple-guide-tor-and-internet-things-so-far)，您可能想增加一层额外的防御，尤其是当您将是唯一的用户时。Tor 提供了一层额外的安全保护，称为"隐藏服务认证（Hidden Service Authentication）"，通常被称为"Stealth"（隐身）模式。
 
-This "Stealth"-mode adds an extra layer of security to your Hidden Service by only responding to a client that passes a unique secret cookie as it connects. Obviously, this requires additional configuration on the Tor client applications.
+这种"Stealth"模式通过只响应在连接时提供唯一秘密 cookie 的客户端，为您的隐藏服务增加了一层额外的安全保障。显然，这需要在 Tor 客户端应用程序上进行额外的配置。
 
-The Tor Project itself provides details about a variety of topics in their [documentation](https://www.torproject.org/docs/documentation.html.en).
+Tor Project 本身在他们的[文档](https://www.torproject.org/docs/documentation.html.en)中提供了关于各种主题的详细信息。

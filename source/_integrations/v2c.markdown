@@ -1,71 +1,71 @@
 ---
-description: Instructions on how to integrate V2C Trydan EVSE with Home Assistant.
+description: 将 V2C Trydan EVSE 与 Home Assistant 集成的说明。
 ha_release: '2023.12'
 ha_domain: v2c
 ---
 
-The **V2C** {% term integration %} allows monitoring and control of a local [V2C](https://v2charge.com/trydan/) Trydan EVSE in Home Assistant.
+**V2C** {% term integration %} 允许在 Home Assistant 中监控和控制本地的 [V2C](https://v2charge.com/trydan/) Trydan EVSE。
 
-There is currently support for the following platforms within Home Assistant:
+Home Assistant 目前支持以下平台：
 
-- [Binary sensor](#binary-sensor)
-- [Sensor](#sensor)
-- [Number](#number)
-- [Select](#select)
-- [Light](#light)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [传感器](#sensor)
+- [数字](#number)
+- [选择](#select)
+- [灯](#light)
+- [开关](#switch)
 
-## Prerequisites
+## 前提条件
 
-To configure the V2C integration you will need to enter the IP address of your Trydan EVSE.
+要配置 V2C 集成，您需要输入 Trydan EVSE 的 IP 地址。
 
 {% include integrations/config_flow.md %}
 
-## Binary Sensor
+## 二进制传感器
 
-The V2C integration currently exposes the following binary sensors:
+V2C 集成目前提供以下二进制传感器：
 
-- connected: indicates if the EVSE is connected to the car
-- charging: indicates an ongoing charging session
-- ready: indicates you may disconnect from the car
+- connected：指示 EVSE 是否已连接到车辆
+- charging：指示正在进行的充电会话
+- ready：指示您可以断开与车辆的连接
 
-## Sensor
+## 传感器
 
-The V2C integration currently exposes the following sensors:
+V2C 集成目前提供以下传感器：
 
-- charge_power: Current power charging your vehicle.
-- charge_energy: Energy transferred to your car during the current charging session.
-- charge_time: Time spent in the current charging session.
-- meter_error: Information from the EVSE on errors associated with the dynamic power control mode. It can be ignored when this mode is not used.
-- house_power: Power consumed by your household. This data is available if you installed and configured the settings in the V2C app for the <abbr title="current transformer">CT</abbr> clamp that was supplied with your <abbr title="electric vehicle supply equipment">EVSE</abbr>).
-- fv_power: Power produced by your photovoltaic system. This data is available if you installed and configured the settings in the V2C app for the <abbr title="current transformer">CT</abbr> clamp that was supplied with your <abbr title="electric vehicle supply equipment">EVSE</abbr>).
-- battery_power: Power directed to a home battery. This data is available if you installed and configured the settings in the V2C app for the <abbr title="current transformer">CT</abbr> clamp that was supplied with your <abbr title="electric vehicle supply equipment">EVSE</abbr>).
+- charge_power：当前为车辆充电的功率。
+- charge_energy：当前充电会话中传输到车辆的电能。
+- charge_time：当前充电会话所花费的时间。
+- meter_error：来自 EVSE 的关于动态功率控制模式相关错误的信息。在不使用该模式时可以忽略。
+- house_power：您家庭消耗的功率。如果您安装并配置了 V2C 应用中随您的 <abbr title="electric vehicle supply equipment">EVSE</abbr>（电动汽车供电设备）附带的 <abbr title="current transformer">CT</abbr>（电流互感器）钳形表的设置，则此数据可用。
+- fv_power：您的光伏系统产生的功率。如果您安装并配置了 V2C 应用中随您的 <abbr title="electric vehicle supply equipment">EVSE</abbr>（电动汽车供电设备）附带的 <abbr title="current transformer">CT</abbr>（电流互感器）钳形表的设置，则此数据可用。
+- battery_power：输送至家用电池的功率。如果您安装并配置了 V2C 应用中随您的 <abbr title="electric vehicle supply equipment">EVSE</abbr>（电动汽车供电设备）附带的 <abbr title="current transformer">CT</abbr>（电流互感器）钳形表的设置，则此数据可用。
 
-## Number
+## 数字
 
-The V2C integration currently exposes the following number entity:
+V2C 集成目前提供以下数字实体（entity）：
 
-- intensity: current used to charge your vehicle
-- voltage_installation: installation voltage
+- intensity：用于为车辆充电的电流
+- voltage_installation：安装电压
 
-## Select
+## 选择
 
-The V2C integration currently exposes the following select entity:
+V2C 集成目前提供以下选择实体：
 
-- charge_mode: Sets the charger mode to either single-phase or three-phase.
-## Light
+- charge_mode：将充电模式设置为单相或三相。
+## 灯
 
-The V2C integration currently exposes the following lights:
+V2C 集成目前提供以下灯：
 
-- Logo LED: Indicates the light behind the V2C logo.
-- Light LED: Indicates the light of the charger.
+- Logo LED：指示 V2C 标志背后的灯。
+- Light LED：指示充电器的灯。
 
-## Switch
+## 开关
 
-The V2C integration currently exposes the following switches:
+V2C 集成目前提供以下开关：
 
-- pause session: pause the charging session
-- lock EVSE: disables the EVSE
-- charge point timer: only allow charging during predefined period (set on the mobile application)
-- dynamic intensity modulation: enable dynamic intensity modulation
-- pause dynamic control modulation: paused the dynamic control modulation
+- pause session：暂停充电会话
+- lock EVSE：禁用 EVSE
+- charge point timer：仅允许在预定义时间段内充电（在移动应用中设置）
+- dynamic intensity modulation：启用动态电流调制
+- pause dynamic control modulation：暂停动态控制调制

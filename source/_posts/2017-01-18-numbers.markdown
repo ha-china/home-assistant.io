@@ -1,6 +1,6 @@
 ---
-title: "Numbers"
-description: "Numbers, lists, etc."
+title: "数字"
+description: "数字、列表等"
 date: 2017-01-18 08:04:05 +0000
 date_formatted: "January 18, 2017"
 author: Fabian Affolter
@@ -8,16 +8,16 @@ author_twitter: fabaff
 categories: Community
 ---
 
-It's week 3 of 2017 and great things did already happen. This is just a little recap.
+2017 年的第 3 周，已经发生了很多了不起的事情。这只是一个小小的回顾。
 
-- In the OSS Metrics leaderboard we are on place 30. Within three months we moved from our starting place which was 66 in September 2016 up to the current one.
-- We were listed on [Github Trending](https://github.com/trending/python). Also, was [@balloob](https://github.com/balloob) mentioned as trending developer.
-- [@balloob](https://github.com/balloob)'s talk at the OpenIoT Summit 2016 was rated as one of the [Top 5 videos](https://www.linuxfoundation.org/blog/2017/01/top-5-videos-from-embedded-linux-conference-and-openiot-summit-2016/) of the conference.
-- We now ship over [500](/integrations/#all) components and platforms.
-- We processed over 3500 Pull requests on the [main repository](https://github.com/home-assistant/home-assistant) so far. 
+- 在 OSS Metrics 排行榜上，我们排在第 30 位。在三个月内，我们从 2016 年 9 月起步时的第 66 位上升到了现在的位置。
+- 我们登上了 [Github Trending](https://github.com/trending/python)。[@balloob](https://github.com/balloob) 也被列为热门开发者。
+- [@balloob](https://github.com/balloob) 在 OpenIoT Summit 2016 上的演讲被评为该会议的[五大视频](https://www.linuxfoundation.org/blog/2017/01/top-5-videos-from-embedded-linux-conference-and-openiot-summit-2016/)之一。
+- 我们现在已提供超过 [500](/integrations/#all) 个组件和平台。
+- 到目前为止，我们已经在[主仓库](https://github.com/home-assistant/home-assistant)上处理了超过 3500 个 Pull request。
 
-You may ask yourself why this is amazing. It's amazing because we are a community-only project driven by volunteers there is no financial support, no company in the background, and no paid developers who are working on Home Assistant. Here is another "Thank you" because you are the driving force behind Home Assistant.
+你可能会问为什么这很了不起。这很了不起，因为我们是一个完全由社区驱动的项目，由志愿者推动，没有资金支持，没有背后的公司，也没有拿薪水的开发者在为 Home Assistant 工作。这里再说一声"谢谢"，因为你们是 Home Assistant 背后的推动力量。
 
-What more numbers? Checkout the [Trivia page](/help/trivia/#numbers)...
+还想要更多数字？请查看 [Trivia 页面](/help/trivia/#numbers)……
 
 -- Fabian

@@ -1,60 +1,60 @@
 ---
-description: Instructions for how to integrate Venstar WiFi thermostats within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Venstar WiFi 温控器的说明。
 ha_release: 0.62
 ha_domain: venstar
 ---
 
-The **Venstar** {% term integration %} allows you to control [Venstar](https://www.venstar.com/) thermostats from Home Assistant.
-Venstar thermostats feature a local API that allows for automation without the need for their Skyport cloud service.
+**Venstar** {% term integration %} 允许您在 Home Assistant 中控制 [Venstar](https://www.venstar.com/) 温控器。
+Venstar 温控器具有本地 API，无需依赖其 Skyport 云服务即可实现自动化。
 
-Currently supported and tested thermostats:
+目前支持并经过测试的温控器：
 
 - ColorTouch T7900  
-- ColorTouch T7850  (No Humidity control)
+- ColorTouch T7850（不支持湿度控制）
 - Explorer Mini T2000
 - Explorer IAQ T3950
 
-Currently supported functionality:
+目前支持的功能：
 
-- Setting heat/cool temperature when the thermostat is in the appropriate mode.
-- Changing the operation mode of the thermostat (heat/cool/off/auto)
-- Turning the fan on/off
-- Reading and setting the humidity level and limits (T7900 only)
-- Turning on away preset
-- Turning on hold mode preset
-- Remote temperature sensors
-- Thermostat alerts (Filter replacement/etc)
-- Reading IAQ and CO2 levels (on supported devices, e.g. T3950, only)
-- Reading the current schedule state (morning/day/evening/night/inactive)
+- 当温控器处于相应模式时，设置制热/制冷温度。
+- 更改温控器的运行模式（制热/制冷/关闭/自动）
+- 打开/关闭风扇
+- 读取和设置湿度水平及限制（仅限 T7900）
+- 开启离家预设
+- 开启保持模式预设
+- 远程温度传感器
+- 温控器警报（滤网更换等）
+- 读取 IAQ 和 CO2 水平（仅限支持的设备，例如 T3950）
+- 读取当前日程状态（早晨/白天/傍晚/夜间/未激活）
 
-The following values are supported for the preset_mode state attribute:
+preset_mode 状态属性支持以下值：
 
-- `none`: *Enables* the scheduling functionality.
-- `temperature`: *Disables* the schedule and holds the set temperature indefinitely.
-- `away`: Places the thermostat in away mode
+- `none`：*启用*日程功能。
+- `temperature`：*禁用*日程并无限期保持设定温度。
+- `away`：将温控器置于离家模式
 
-Note - Please ensure that you update your thermostat to the latest firmware. Initially tested on firmware 5.10 and currently VH6.79.  
+注意 - 请确保将您的温控器更新到最新固件。最初在固件 5.10 上测试，目前为 VH6.79。
 
-### Enabling local API
+### 启用本地 API
 
-Local API mode needs to be enabled on the thermostat itself. It cannot be enabled using the Venstar mobile apps or Skyport cloud service. Exact steps vary across different [series](https://venstar.com/thermostats/) of thermostats:
+需要在温控器本身上启用本地 API 模式。无法通过 Venstar 移动应用或 Skyport 云服务启用。不同[系列](https://venstar.com/thermostats/)的温控器具体步骤有所不同：
 
 - [ColorTouch](https://venstar.com/thermostats/colortouch/)
-  - **Menu** > **WiFi** > **Local API Option** > **[Local API - ON](https://www.youtube.com/watch?v=kB_HcJ3kqCg&t=51s)**.
+  - **Menu** > **WiFi** > **Local API Option** > **[Local API - ON](https://www.youtube.com/watch?v=kB_HcJ3kqCg&t=51s)**。
 
 - [EXPLORER](https://venstar.com/thermostats/explorer/) / [EXPLORER IAQ](https://venstar.com/thermostats/explorer-iaq/)
-  - Press **SETUP**.
-  - Press **MODE** repeatedly until you see [LOCAL API](https://www.youtube.com/watch?v=HRmWFwfQAhU&t=276s).
-  - Press **WARMER** to toggle "ON".
-  - Press **SETUP** to exit.
+  - 按 **SETUP**。
+  - 反复按 **MODE**，直到看到 [LOCAL API](https://www.youtube.com/watch?v=HRmWFwfQAhU&t=276s)。
+  - 按 **WARMER** 切换为 "ON"。
+  - 按 **SETUP** 退出。
 
 - [EXPLORER Mini](https://venstar.com/thermostats/explorermini/)
-  - Press and hold **MODE** + **FAN** together for 5 seconds.
-  - Press **MODE** repeatedly until you see "API".
-  - Press **WARMER** to toggle "ON".
-  - Press **MODE** + **FAN** together to exit.
+  - 同时按住 **MODE** + **FAN** 5 秒钟。
+  - 反复按 **MODE**，直到看到 "API"。
+  - 按 **WARMER** 切换为 "ON"。
+  - 同时按 **MODE** + **FAN** 退出。
 
-If the local API is successfully enabled on the thermostat, you should see some basic API info when you navigate to its IP address in a web browser:
+如果本地 API 在温控器上成功启用，当您在网页浏览器中访问其 IP 地址时，应该会看到一些基本的 API 信息：
 
 ```json
 {"api_ver":7,"type":"commercial","model":"VYG-4800","firmware":"2.22.19"}
@@ -64,17 +64,17 @@ If the local API is successfully enabled on the thermostat, you should see some 
 
 {% configuration_basic %}
 Host:
-  description: "The IP address of your thermostat, for example, `192.168.1.32`."
+  description: "您的温控器的 IP 地址，例如 `192.168.1.32`。"
 Username:
-  description: "Username for the thermostat. Only supported on ColorTouch models."
+  description: "温控器的用户名。仅 ColorTouch 型号支持。"
 Password:
-  description: "Password for the thermostat. Only supported on ColorTouch models."
+  description: "温控器的密码。仅 ColorTouch 型号支持。"
 PIN:
-  description: "The lock screen PIN, if you have enabled the lock screen on the thermostat."
+  description: "锁屏 PIN 码（如果您在温控器上启用了锁屏）。"
 SSL:
-  description: "Whether to use HTTPS when communicating with the thermostat. Only supported on ColorTouch models."
+  description: "与温控器通信时是否使用 HTTPS。仅 ColorTouch 型号支持。"
 {% endconfiguration_basic %}
 
 {% note %}
-HTTPS, username, and password authentication are only available on ColorTouch thermostats. Other models, such as the Explorer Mini and Explorer IAQ, only support unencrypted HTTP connections with no authentication.
+HTTPS、用户名和密码验证仅在 ColorTouch 温控器上可用。其他型号（如 Explorer Mini 和 Explorer IAQ）仅支持无验证的未加密 HTTP 连接。
 {% endnote %}

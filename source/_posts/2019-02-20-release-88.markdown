@@ -10,30 +10,29 @@ categories:
 - Core
 og_image: /images/blog/2019-02-release-88/components.png
 ---
-
 <a href='/integrations/#version/0.88'><img src='/images/blog/2019-02-release-88/components.png' style='border: 0;box-shadow: none;'></a>
 
-Release 0.88 has landed. It's been a busy two weeks with a ton of cool stuff and improvements.
+0.88 版本已经发布。这两周非常忙碌，带来了大量酷炫的功能和改进。
 
-This release introduces a new [person component][person docs] thanks to [@MartinHjelmare]. With this component, Home Assistant can be set up to track the people in your home. Each person can be linked to a user and multiple device tracker entities. This release does basic device tracker state merging, which will be evolved in the future. Device trackers merging their own states will be phased out in favor of persons. You can configure persons via the config panel. To get started, add the person component to your configuration.yaml file: `person:`. If you want to automatically stay up to date with the latest default Home Assistant components, you can now also add `default_config:` to your config.
+本次发布引入了新的[person 组件][person docs]，感谢 [@MartinHjelmare]。借助该组件，Home Assistant 可以设置追踪您家中的成员。每个人可以关联一个用户和多个设备追踪器实体。本次发布实现了基础的设备追踪器状态合并，未来还会继续演进。自行合并状态的设备追踪器将逐步被淘汰，取而代之的是 person。您可以通过配置面板来配置 person。要开始使用，请将 person 组件添加到您的 configuration.yaml 文件中：`person:`。如果您想自动保持与最新默认 Home Assistant 组件同步，现在还可以将 `default_config:` 添加到您的配置中。
 
-This release also extends the event dev tool to include an event debugger. It allows you to listen to core events and get them printend to the screen. This makes it easy to find the event data that your remote is sending out.
+本次发布还扩展了事件开发工具，加入了事件调试器。它允许您监听核心事件并将其打印到屏幕上。这让查找您的遥控器所发送的事件数据变得非常容易。
 
 <img src='/images/blog/2019-02-release-88/event_subscription.png' style='border: 0;box-shadow: none; margin: 0 auto; display: block;' alt='Screenshot of the new event subscription tool.'>
 
-We also have a new command line auth provider. This will allow you to use a shell script to validate users logging in to the system. This gives a lot of flexibility. For example, you can now authenticate against LDAP. More info in [the documentation](/docs/authentication/providers/#command-line).
+我们还新增了命令行认证提供程序。这允许您使用 shell 脚本来验证登录系统的用户。这带来了极大的灵活性。例如，您现在可以通过 LDAP 进行认证。更多信息请参阅[文档](/docs/authentication/providers/#command-line)。
 
-[@andrewsayre] has been working hard on extending the SmartThings support. This release brings sensors and climate devices into the mix. Awesome!
+[@andrewsayre] 一直在努力扩展 SmartThings 支持。本次发布将传感器和温控设备纳入其中。太棒了！
 
-## Noteworthy backward-incompatible changes
+## 值得注意的不向后兼容变更
 
-We have tightened config validation, so expect a couple of new warnings. Platform configuration will no longer allow to contain keys that are not supported. This should help with finding typos in your current and future YAML configs. This will currently fallback to a warning and will become a full error in the future.
+我们收紧了配置验证，因此预计会出现一些新的警告。平台配置将不再允许包含不支持的键。这有助于发现您当前和未来 YAML 配置中的拼写错误。目前这只会降级为警告，未来将成为完整的错误。
 
-Note for Lovelace custom card developers: if you relied on the availability of `<paper-button>` in your code, you will have to update it to `<mwc-button>` to get a similar component.
+给 Lovelace 自定义卡片开发者的提示：如果您的代码依赖于 `<paper-button>` 的可用性，您需要将其更新为 `<mwc-button>` 以获得类似的组件。
 
-Note for custom component developers: We are moving to a new file structure. More information on [our dev blog](https://developers.home-assistant.io/blog/2019/02/19/the-great-migration.html).
+给自定义组件开发者的提示：我们正在迁移到新的文件结构。更多信息请参阅[我们的开发者博客](https://developers.home-assistant.io/blog/2019/02/19/the-great-migration.html)。
 
-## New Platforms
+## 新平台
 
 - Split googlehome to a component with device tracker platform ([@ludeeus] - [#19971]) ([device_tracker docs]) ([googlehome docs]) (breaking change) (new-platform)
 - Support for new velux api, added cover.velux ([@Julius2342] - [#18738]) ([velux docs]) ([cover.velux docs]) (breaking change) (new-feature) (new-platform)
@@ -55,7 +54,7 @@ Note for custom component developers: We are moving to a new file structure. Mor
 - Norway air quality ([@Danielhiversen] - [#20683]) (new-platform)
 - Add Lock capability to SmartThings platform ([@bendews] - [#20977]) ([smartthings docs]) (new-platform)
 
-## New Features
+## 新功能
 
 - Support for new velux api, added cover.velux ([@Julius2342] - [#18738]) ([velux docs]) ([cover.velux docs]) (breaking change) (new-feature) (new-platform)
 - Added HomeKit fan speed based on speed_list ([@nd-net] - [#19767]) ([homekit docs]) (new-feature)
@@ -120,17 +119,17 @@ Note for custom component developers: We are moving to a new file structure. Mor
 [smartthings docs]: /integrations/smartthings/
 [xiaomi_aqara docs]: /integrations/xiaomi_aqara/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议您使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
 - Split googlehome to a component with device tracker platform ([@ludeeus] - [#19971]) ([device_tracker docs]) ([googlehome docs]) (breaking change) (new-platform)
 - Support for new velux api, added cover.velux ([@Julius2342] - [#18738]) ([velux docs]) ([cover.velux docs]) (breaking change) (new-feature) (new-platform)
@@ -148,7 +147,7 @@ Experiencing issues introduced by this release? Please report them in our [issue
 - Return None if no GTFS departures found ([@renemarc] - [#20919]) ([sensor.gtfs docs]) (breaking change) (beta fix)
 - Set aioharmony version to 0.1.8 ([@ehendrix23] - [#21213]) ([harmony docs]) (breaking change) (beta fix)
 
-## Beta Fixes
+## Beta 修复
 
 - Set ZHA device availability on new join ([@dmulcahey] - [#21066]) ([zha docs]) (beta fix)
 - Set uvloop version consistent with hass.io ([@philhawthorne] - [#21080]) (beta fix)
@@ -177,7 +176,7 @@ Experiencing issues introduced by this release? Please report them in our [issue
 - Fix an Ambient PWS exception when location info is missing ([@bachya] - [#21220]) ([ambient_station docs]) (beta fix)
 - Prevent invalid context from crashing ([@balloob] - [#21231]) (beta fix)
 
-## All changes
+## 全部变更
 
 - Fix typo in config entries doc ([@therve] - [#20619]) ([point docs])
 - Update synology-srm dependency to 0.0.4 ([@aerialls] - [#20625]) ([device_tracker docs])
@@ -313,55 +312,55 @@ Experiencing issues introduced by this release? Please report them in our [issue
 - Allow target all timer services using 'entity_id: all' ([@rbflurry] - [#21008]) ([timer docs])
 - RFC: Embed platforms without component for remote component. ([@balloob] - [#20809])
 - Fix discovery of audio groups ([@emontnemery] - [#20947]) ([cast docs])
-- Update entity state when ZHA device becomes available ([@dmulcahey] - [#20993]) ([zha docs])
-- Update co2signal==0.4.2 to fix #20805 ([@danielsjf] - [#21022]) ([sensor.co2signal docs])
-- Add missing helpers ([@fabaff] - [#21021])
-- Add lock config entry unload support. ([@andrewsayre] - [#21025]) ([lock docs])
-- Bump aioambient to 0.1.1 ([@bachya] - [#21024]) ([ambient_station docs])
-- Upgrade sqlalchemy to 1.2.17 ([@fabaff] - [#21020]) ([sensor.sql docs])
-- Run tasks when ZHA devices become available ([@dmulcahey] - [#20998]) ([zha docs])
-- Fix broken links to code examples ([@cisasteelersfan] - [#21039])
-- Update scan interval to 5 minutes. ([@fronzbot] - [#21041]) ([blink docs])
-- Add support for device_class to MQTT cover ([@emontnemery] - [#21044]) ([mqtt docs])
-- Update file header ([@fabaff] - [#21023])
-- Add night arm mode to MQTT alarm control panel ([@rwagoner] - [#20961]) ([mqtt docs])
-- Fix updated file header ([@OttoWinter] - [#21049]) ([esphome docs])
-- Add Lock capability to SmartThings platform ([@bendews] - [#20977]) ([smartthings docs]) (new-platform)
-- Add template support to Bayesian sensor ([@arsaboo] - [#20757]) ([binary_sensor.bayesian docs])
-- Create a person during onboarding ([@balloob] - [#21057]) ([default_config docs]) ([onboarding docs]) ([person docs])
-- Person checks ([@balloob] - [#21056]) ([person docs])
-- Person: Ignore unavailable states ([@balloob] - [#21058]) ([person docs])
-- Add integration method to sensor.integration ([@dgomes] - [#21050]) ([sensor.integration docs])
-- fix webhook update ([@fredrike] - [#21048]) ([point docs])
-- Upgrade ruamel.yaml to 0.15.88 ([@fabaff] - [#21055])
-- Update file header ([@fabaff] - [#21054])
-- Don't directly update config entries ([@balloob] - [#20877]) ([deconz docs]) ([homematicip_cloud docs]) ([hue docs]) ([unifi docs])
-- Set ZHA device availability on new join ([@dmulcahey] - [#21066]) ([zha docs]) (beta fix)
-- Set uvloop version consistent with hass.io ([@philhawthorne] - [#21080]) (beta fix)
-- Check against unlinked user ([@balloob] - [#21081]) ([person docs]) (beta fix)
-- Fix hue retry crash ([@balloob] - [#21083]) ([hue docs]) (beta fix)
-- Update pychromecast ([@balloob] - [#21097]) ([cast docs]) (beta fix)
-- Bump aioambient to 0.1.2 ([@bachya] - [#21098]) ([ambient_station docs]) (beta fix)
-- Bump thermoworks_smoke version to get new pyrebase version ([@nhorvath] - [#21100]) ([sensor.thermoworks_smoke docs]) (beta fix)
-- Don't expose services in Utility_Meter unless tariffs are available ([@dgomes] - [#20878]) ([utility_meter docs]) (beta fix)
-- Deprecate conf_update_interval ([@rohankapoorcom] - [#20924]) (breaking change) (beta fix)
-- Fix battery_level error - HomeKit ([@cdce8p] - [#21120]) ([homekit docs]) (beta fix)
-- Handle ValueError ([@balloob] - [#21126]) ([person docs]) (beta fix)
-- Bump pychromecast to 2.5.2 ([@balloob] - [#21127]) ([cast docs]) (beta fix)
-- Return None if no GTFS departures found ([@renemarc] - [#20919]) ([sensor.gtfs docs]) (breaking change) (beta fix)
-- SmartThings Component Enhancements/Fixes ([@andrewsayre] - [#21085]) ([smartthings docs]) (beta fix)
-- Fix SmartThings Translation Error ([@andrewsayre] - [#21103]) ([smartthings docs]) (beta fix)
-- Fix track_change error in utility_meter ([@dgomes] - [#21134]) ([utility_meter docs]) (beta fix)
-- Update pyEight for Python 3.7 Compatibility ([@mezz64] - [#21161]) ([eight_sleep docs]) (beta fix)
-- Add power source to device and clean up zha listeners ([@dmulcahey] - [#21174]) ([zha docs]) (beta fix)
-- Fix for #19072 ([@sjabby] - [#21175]) ([light.flux_led docs]) (beta fix)
-- Upgrade aioimaplib for Python 3.7 compatibility ([@amelchio] - [#21197]) ([sensor.imap docs]) (beta fix)
-- ordered by last occurrence ([@dgomes] - [#21200]) ([system_log docs]) (beta fix)
-- Set aioharmony version to 0.1.8 ([@ehendrix23] - [#21213]) ([harmony docs]) (breaking change) (beta fix)
-- Push pyads to 3.0.7 ([@carstenschroeder] - [#21216]) ([ads docs]) (beta fix)
-- Refactor ZHA listeners into channels ([@dmulcahey] - [#21196]) ([zha docs]) (beta fix)
-- Fix an Ambient PWS exception when location info is missing ([@bachya] - [#21220]) ([ambient_station docs]) (beta fix)
-- Prevent invalid context from crashing ([@balloob] - [#21231]) (beta fix)
+- 当 ZHA 设备变为可用时更新实体状态（[@dmulcahey] - [#20993]）（[zha docs]）
+- 更新 co2signal==0.4.2 以修复 #20805（[@danielsjf] - [#21022]）（[sensor.co2signal docs]）
+- 添加缺失的辅助函数（[@fabaff] - [#21021]）
+- 为锁添加配置条目卸载支持。（[@andrewsayre] - [#21025]）（[lock docs]）
+- 将 aioambient 升级到 0.1.1（[@bachya] - [#21024]）（[ambient_station docs]）
+- 将 sqlalchemy 升级到 1.2.17（[@fabaff] - [#21020]）（[sensor.sql docs]）
+- 当 ZHA 设备变为可用时运行任务（[@dmulcahey] - [#20998]）（[zha docs]）
+- 修复指向代码示例的失效链接（[@cisasteelersfan] - [#21039]）
+- 将扫描间隔更新为 5 分钟。（[@fronzbot] - [#21041]）（[blink docs]）
+- 为 MQTT 卷帘添加 device_class 支持（[@emontnemery] - [#21044]）（[mqtt docs]）
+- 更新文件头（[@fabaff] - [#21023]）
+- 为 MQTT 防盗报警控制面板添加夜间布防模式（[@rwagoner] - [#20961]）（[mqtt docs]）
+- 修复更新后的文件头（[@OttoWinter] - [#21049]）（[esphome docs]）
+- 为 SmartThings 平台添加锁功能（[@bendews] - [#20977]）（[smartthings docs]）（new-platform）
+- 为贝叶斯传感器添加模板支持（[@arsaboo] - [#20757]）（[binary_sensor.bayesian docs]）
+- 在引导设置过程中创建人员（[@balloob] - [#21057]）（[default_config docs]）（[onboarding docs]）（[person docs]）
+- 人员检查（[@balloob] - [#21056]）（[person docs]）
+- 人员：忽略不可用状态（[@balloob] - [#21058]）（[person docs]）
+- 为 sensor.integration 添加积分方法（[@dgomes] - [#21050]）（[sensor.integration docs]）
+- 修复 webhook 更新（[@fredrike] - [#21048]）（[point docs]）
+- 将 ruamel.yaml 升级到 0.15.88（[@fabaff] - [#21055]）
+- 更新文件头（[@fabaff] - [#21054]）
+- 不直接更新配置条目（[@balloob] - [#20877]）（[deconz docs]）（[homematicip_cloud docs]）（[hue docs]）（[unifi docs]）
+- 在新设备加入时设置 ZHA 设备可用性（[@dmulcahey] - [#21066]）（[zha docs]）（beta fix）
+- 将 uvloop 版本设置为与 hass.io 一致（[@philhawthorne] - [#21080]）（beta fix）
+- 检查未关联的用户（[@balloob] - [#21081]）（[person docs]）（beta fix）
+- 修复 Hue 重试崩溃（[@balloob] - [#21083]）（[hue docs]）（beta fix）
+- 更新 pychromecast（[@balloob] - [#21097]）（[cast docs]）（beta fix）
+- 将 aioambient 升级到 0.1.2（[@bachya] - [#21098]）（[ambient_station docs]）（beta fix）
+- 升级 thermoworks_smoke 版本以获取新的 pyrebase 版本（[@nhorvath] - [#21100]）（[sensor.thermoworks_smoke docs]）（beta fix）
+- 在没有可用费率时不在 Utility_Meter 中暴露服务（[@dgomes] - [#20878]）（[utility_meter docs]）（beta fix）
+- 弃用 conf_update_interval（[@rohankapoorcom] - [#20924]）（breaking change）（beta fix）
+- 修复 battery_level 错误 - HomeKit（[@cdce8p] - [#21120]）（[homekit docs]）（beta fix）
+- 处理 ValueError（[@balloob] - [#21126]）（[person docs]）（beta fix）
+- 将 pychromecast 升级到 2.5.2（[@balloob] - [#21127]）（[cast docs]）（beta fix）
+- 未找到 GTFS 班次时返回 None（[@renemarc] - [#20919]）（[sensor.gtfs docs]）（breaking change）（beta fix）
+- SmartThings 组件增强/修复（[@andrewsayre] - [#21085]）（[smartthings docs]）（beta fix）
+- 修复 SmartThings 翻译错误（[@andrewsayre] - [#21103]）（[smartthings docs]）（beta fix）
+- 修复 utility_meter 中的 track_change 错误（[@dgomes] - [#21134]）（[utility_meter docs]）（beta fix）
+- 更新 pyEight 以兼容 Python 3.7（[@mezz64] - [#21161]）（[eight_sleep docs]）（beta fix）
+- 为设备添加电源来源并清理 zha 监听器（[@dmulcahey] - [#21174]）（[zha docs]）（beta fix）
+- 修复 #19072（[@sjabby] - [#21175]）（[light.flux_led docs]）（beta fix）
+- 升级 aioimaplib 以兼容 Python 3.7（[@amelchio] - [#21197]）（[sensor.imap docs]）（beta fix）
+- 按最后出现顺序排序（[@dgomes] - [#21200]）（[system_log docs]）（beta fix）
+- 将 aioharmony 版本设置为 0.1.8（[@ehendrix23] - [#21213]）（[harmony docs]）（breaking change）（beta fix）
+- 将 pyads 升级到 3.0.7（[@carstenschroeder] - [#21216]）（[ads docs]）（beta fix）
+- 将 ZHA 监听器重构为通道（[@dmulcahey] - [#21196]）（[zha docs]）（beta fix）
+- 修复缺少位置信息时 Ambient PWS 的异常（[@bachya] - [#21220]）（[ambient_station docs]）（beta fix）
+- 防止无效上下文导致崩溃（[@balloob] - [#21231]）（beta fix）
 
 [#18700]: https://github.com/home-assistant/home-assistant/pull/18700
 [#18738]: https://github.com/home-assistant/home-assistant/pull/18738

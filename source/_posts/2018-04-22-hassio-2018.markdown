@@ -1,6 +1,6 @@
 ---
 title: "Hass.io 2018"
-description: "We want to clarify how Hass.io relates to Home Assistant and talk about the roadmap for Hass.io in 2018."
+description: "我们想澄清 Hass.io 与 Home Assistant 的关系，并谈谈 Hass.io 在 2018 年的发展路线图。"
 date: 2018-04-22 00:00:00
 date_formatted: "April 22, 2018"
 author: Pascal Vizeli
@@ -9,52 +9,52 @@ categories: Announcements
 og_image: /images/blog/2018-04-hassio-2018/blogpost.png
 ---
 
-We noticed that there is some confusion in the community about how Hass.io relates to Home Assistant and what impact the upcoming Hass.io changes will have. We will try to clarify it all in this blog post.
+我们注意到，社区中对 Hass.io 与 Home Assistant 的关系，以及即将到来的 Hass.io 变更会带来什么影响，存在一些困惑。我们将在这篇博文中尽力澄清这一切。
 
-## What is Hass.io
-Hass.io is a complete solution to run Home Assistant, by the authors of Home Assistant. The goal of Hass.io is to provide an easy to use and secure system, entirely managed from within the Home Assistant user interface.
+## 什么是 Hass.io
+Hass.io 是由 Home Assistant 的作者推出的、用于运行 Home Assistant 的完整解决方案。Hass.io 的目标是提供一个易于使用且安全的系统，并完全通过 Home Assistant 用户界面进行管理。
 
-Hass.io is a complete solution, which means that it comes with its own highly secure and optimized operating system, a supervisor application to maintain and configure that system, and of course Home Assistant itself.
+Hass.io 是一个完整的解决方案，这意味着它自带高度安全且经过优化的操作系统、一个用于维护和配置该系统的 Supervisor（管理器）应用程序，当然还有 Home Assistant 本身。
 
-When using Hass.io, you'll see a new Hass.io panel inside the Home Assistant UI. From here users can configure the system and install Home Assistant updates with a simple click of a button. Users are also able to make snapshots of their system, making it easy to migrate all their configuration to a new system or restore their system to a previous state.
+使用 Hass.io 时，你会在 Home Assistant 界面中看到一个新的 Hass.io 面板。用户可以从这里配置系统，只需点击一下按钮即可安装 Home Assistant 更新。用户还可以为系统创建快照（snapshot），从而轻松地将所有配置迁移到新系统，或将系统恢复到之前的状态。
 
-We wanted to be able to provide the convenience of seamless updates and configuration via the UI to other applications too, and so we introduced Hass.io add-ons. Any application can be packaged up as a Hass.io add-on, allowing any user to install and manage it easily. Since the introduction, we’ve seen an amazing growth in users sharing their add-ons with the community. It’s now possible to install an adblocker for your network, an MQTT broker or Tor with a single click.
+我们也希望能通过 UI 为其他应用程序提供无缝更新和配置的便利，因此我们推出了 Hass.io 附加组件（add-on）。任何应用程序都可以打包成 Hass.io 附加组件，让任何用户都能轻松安装和管理。自推出以来，我们看到用户与社区分享附加组件的数量增长惊人。现在只需点击一下，就可以为你的网络安装广告拦截器、MQTT 代理或 Tor。
 
-## Upcoming changes to Hass.io
-We’ve introduced Hass.io [last July]. Since then, we’ve noticed some room for improvements in making Hass.io easier to use, lighter to maintain and easier to integrate with other host systems.
+## Hass.io 即将到来的变更
+我们于[去年 7 月]推出了 Hass.io。从那时起，我们注意到在让 Hass.io 更易用、更轻量易维护、以及更易于与其他主机系统集成方面，还有一些改进空间。
 
-Note that the descriptions of upcoming improvements can get quite technical. Feel free to jump to [the conclusion].
+请注意，以下对即将到来的改进的描述可能会相当技术化。你可以直接跳到[结论部分]。
 
-### Automatic add-on configuration
-Home Assistant has recently introduced configuration entries. We’re going to hook into this new functionality and allow add-ons to configure their related integration in Home Assistant automatically. For example, if a user installs the MQTT broker add-on, we will automatically set up Home Assistant to connect to it.
+### 附加组件自动配置
+Home Assistant 最近引入了配置条目（configuration entries）。我们将接入这一新功能，允许附加组件自动配置其在 Home Assistant 中相关的集成（integration）。例如，如果用户安装了 MQTT 代理附加组件，我们将自动设置 Home Assistant 连接到它。
 
-### Host management
-To control the host system, we currently use a custom service called HostControl. This allows the user to manage here host and restart/shutdown the computer from within Home Assistant. Instead of relying on our own system, we’re going to change to use D-Bus. D-Bus is a standardized mechanism for services and applications to communicate. Using a defined standard means that all parts of the host can now be remotely configured: sound, network, etc, etc. We will be extending the Hass.io panel in Home Assistant with controls to configure various parts of the host.
+### 主机管理
+为了控制主机系统，我们目前使用一个名为 HostControl 的自定义服务。它允许用户管理主机，并在 Home Assistant 中重启/关闭计算机。我们将不再依赖我们自己的系统，而是改用 D-Bus。D-Bus 是一种标准化的机制，供服务和应用程序之间进行通信。使用定义好的标准意味着主机的所有部分现在都可以远程配置：声音、网络等等。我们将在 Home Assistant 的 Hass.io 面板中扩展控件，以配置主机的各个部分。
 
 ### Hass.io OS
-Hass.io is currently using a forked version of ResinOS as our operating system. ResinOS has been designed to run a minimal environment for Docker, simple over the air updates and connect to the ResinIO cloud. Our fork removed the ResinIO logic. Over time, ResinOS has been evolving but not in a direction that is aligned with our goals, resulting in the maintenance of our fork to take up a lot of time.
+Hass.io 目前使用 ResinOS 的一个分支版本作为我们的操作系统。ResinOS 的设计初衷是运行一个精简的 Docker 环境、支持简单的空中（OTA）更新，并连接到 ResinIO 云。我们的分支移除了 ResinIO 的逻辑。随着时间的推移，ResinOS 一直在演进，但其方向与我们的目标并不一致，导致维护我们的分支占用了大量时间。
 
-The ResinOS build system is based on the Yocto Project. This is a very powerful system, but also requires specific support for each hardware platform need to be specifically added and maintained (like each version of Raspberry Pi), which caused long build and development times for Hass.io.
+ResinOS 的构建系统基于 Yocto Project。这是一个非常强大的系统，但也需要为每种硬件平台专门添加并维护支持（比如 Raspberry Pi 的每个版本），这导致 Hass.io 的构建和开发周期很长。
 
-All these factors made us decide to build our own, custom, operating system. We’re obviously not starting from scratch, but instead, are basing it off [Buildroot] as the foundation and use [RAUC] for over the air updates.
+所有这些因素促使我们决定构建自己的定制操作系统。我们显然不会从零开始，而是以 [Buildroot] 为基础，并使用 [RAUC] 进行空中（OTA）更新。
 
-Some things that the new operating system will be able to do:
-- Easier to add support for new hardware.
-- Updating will be atomic and has a Fail-safe. If a system fails to boot after an OS upgrade, it will fallback, by booting the previous working version.
-- Updates are required to be securely signed by the Home Assistant team, adding a whole new level of security.
-- Compressing the root file system, making it faster on SD cards and slow IO-Interfaces.
-- Compressing parts of the memory so that we can store more information.
+新操作系统将能够实现的一些功能：
+- 更容易为新硬件添加支持。
+- 更新将是原子化的，并具有故障安全（Fail-safe）机制。如果系统在操作系统升级后无法启动，它将回退并启动之前可正常工作的版本。
+- 更新必须由 Home Assistant 团队进行安全签名，增加了一层全新的安全保障。
+- 压缩根文件系统，使其在 SD 卡和慢速 IO 接口上运行更快。
+- 压缩部分内存，以便存储更多信息。
 
-## What Hass.io users should do to prepare for these updates
-At this moment: Nothing.
+## Hass.io 用户应为这些更新做哪些准备
+目前：什么都不用做。
 
-The new Hass.io supervisor still supports the old ResinOS builds (our official downloads for Raspberry Pi and Intel NUC) and generic Linux installations. If you’re using a generic Linux installation on SUSE Linux or Ubuntu, you have to update your local AppArmor profile if you want to use the new functionality (instructions will be provided upon release).
+新的 Hass.io Supervisor 仍然支持旧的 ResinOS 构建（我们针对 Raspberry Pi 和 Intel NUC 的官方下载版本）以及通用 Linux 安装。如果你在 SUSE Linux 或 Ubuntu 上使用通用 Linux 安装，并且想使用新功能，则需要更新你本地的 AppArmor 配置文件（发布时会提供操作说明）。
 
-Once our new installation images with HassioOS are released, you have to reflash your device once. You can do this without losing any configuration by using our Snapshot feature:
-- Create a snapshot of your current installation and download it to your PC.
-- Flash the SD card with the new Hass.io OS image.
-- Restore your snapshot.
-- Enjoy a new and improved Hass.io
+一旦我们发布了带有 HassioOS 的新安装镜像，你需要重新刷写一次设备。你可以使用我们的快照功能来完成此操作，而不会丢失任何配置：
+- 为你当前的安装创建一个快照，并将其下载到你的电脑。
+- 使用新的 Hass.io OS 镜像刷写 SD 卡。
+- 恢复你的快照。
+- 尽享全新且改进的 Hass.io
 
 [last July]: /blog/2017/07/25/introducing-hassio/
 [the conclusion]: #what-hassio-users-should-do-to-prepare-for-these-updates

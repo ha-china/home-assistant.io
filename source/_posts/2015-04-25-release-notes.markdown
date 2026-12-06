@@ -1,6 +1,6 @@
 ---
-title: "Release notes for April 25, 2015"
-description: "Introducing support for line charts, a logbook, ISY994 hub, Transmission and modbus."
+title: "2015年4月25日发布说明"
+description: "引入对折线图、日志簿、ISY994 集线器、Transmission 和 modbus 的支持。"
 date: 2015-04-25 6:57 -0700
 date_formatted: "April 25, 2015"
 author: Paulus Schoutsen
@@ -10,27 +10,27 @@ categories:
 - Core
 ---
 
-It's been a month since the latest update and a lot has happened again. Here a quick overview of the new things.
+距离上次更新已经过去一个月，期间又发生了许多变化。以下是新增内容的简要概览。
 
-__Line Charts__
-[James](https://github.com/jamespcole) has upgraded the history in the frontend to support line graphs. Line graphs will be shown for any entity that has a unit of measurement. The line graphs will also be shown in the more info card of an entity. [See the demo for a live example.](/demo/)
+__折线图__
+[James](https://github.com/jamespcole) 升级了前端的 history，使其支持折线图。任何带有计量单位的实体都会显示折线图。折线图也会显示在实体的更多信息卡片中。[查看演示以了解实时示例。](/demo/)
 
 <p class='img'>
 <img src='/images/screenshots/history-line-graphs.png'>
 </p>
 
-__ISY994 hub support__
-<img src='/images/supported_brands/universal_devices.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Ryan](https://github.com/rmkraus) has contributed support to integrate the ISY994 hub by Universal Devices. This allows you to integrate your X10/Insteon sensors, switches and lights.
+__ISY994 集线器支持__
+<img src='/images/supported_brands/universal_devices.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Ryan](https://github.com/rmkraus) 贡献了对 Universal Devices 的 ISY994 集线器的集成支持。这使你可以集成你的 X10/Insteon 传感器、开关和灯光。
 
-He has created an extensive getting started guide which can be found on [the ISY994 component page](/integrations/isy994/).
+他编写了一份详尽的上手指南，可在 [ISY994 组件页面](/integrations/isy994/) 找到。
 
 ```yaml
 # Example configuration.yaml entry
 isy994:
 ```
 
-__Logbook__
-I (Paulus) have added a logbook component. The logbook component provides a different perspective on the history of your house by showing all the changes that happened to your house in chronological order. [See the demo for a live example.](/demo/)
+__日志簿__
+我（Paulus）添加了一个日志簿组件。日志簿组件通过按时间顺序显示你家发生的所有变化，为你家的历史提供了另一种视角。[查看演示以了解实时示例。](/demo/)
 <span class='clearfix'></span>
 
 ```yaml
@@ -40,8 +40,8 @@ logbook:
 
 <!--more-->
 
-__Transmission support__
-<img src='/images/supported_brands/transmission.png' style='border:none; box-shadow: none; float: right;' height='50' /> James has also contributed support for integrating Transmission into Home Assistant.
+__Transmission 支持__
+<img src='/images/supported_brands/transmission.png' style='border:none; box-shadow: none; float: right;' height='50' /> James 还贡献了将 Transmission 集成到 Home Assistant 的支持。
 
 ```yaml
 # Example configuration.yaml entry
@@ -58,8 +58,8 @@ sensor:
     - type: 'upload_speed'
 ```
 
-__Modbus support__
-[Kixam](https://github.com/kixam) has contributed support for modbus, a serial communication protocol to control PLCs. It currently supports sensors and switches which can be controlled over serial, TCP and UDP connections.
+__Modbus 支持__
+[Kixam](https://github.com/kixam) 贡献了对 modbus 的支持，这是一种用于控制 PLC 的串行通信协议。它目前支持可通过串行、TCP 和 UDP 连接控制的传感器和开关。
 
 ```yaml
 # Example configuration.yaml entry

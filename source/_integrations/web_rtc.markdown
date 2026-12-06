@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to configure the WebRTC integration for Home Assistant.
+description: 如何为 Home Assistant 配置 WebRTC 集成的说明。
 ha_release: '2026.1'
 ha_domain: web_rtc
 ---
 
-The **WebRTC** {% term integration %} is an internal integration that provides WebRTC functionality for camera streaming in Home Assistant. It is automatically set up when needed and does not require any manual configuration.
+**WebRTC** {% term integration %} 是一个内部集成，为 Home Assistant 中的摄像头串流提供 WebRTC 功能。它会在需要时自动设置，无需任何手动配置。
 
-## Configuration of STUN and TURN servers
+## STUN 和 TURN 服务器的配置
 
-To configure your own <abbr title="session traversal utilities for NAT">STUN</abbr> and <abbr title="traversal using relays around NAT">TURN</abbr> servers, add the following to your {% term "`configuration.yaml`" %} file:
+要配置您自己的 <abbr title="session traversal utilities for NAT">STUN</abbr> 和 <abbr title="traversal using relays around NAT">TURN</abbr> 服务器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -17,30 +17,30 @@ web_rtc:
 
 {% configuration %}
 web_rtc:
-  description: Enables the WebRTC integration. Only allowed once.
+  description: 启用 WebRTC 集成。仅允许配置一次。
   required: true
   type: map
   keys:
     ice_servers:
-      description: List of STUN and TURN server configurations.
+      description: STUN 和 TURN 服务器配置列表。
       required: true
       type: list
       keys:
         url:
-          description: STUN or TURN server URLs. This can either be a single URL or a list of URLs.
+          description: STUN 或 TURN 服务器 URL。可以是单个 URL，也可以是 URL 列表。
           required: true
           type: string
         username:
-          description: Username for TURN server authentication.
+          description: 用于 TURN 服务器身份验证的用户名。
           required: false
           type: string
         credential:
-          description: Credential for TURN server authentication.
+          description: 用于 TURN 服务器身份验证的凭据。
           required: false
           type: string
 {% endconfiguration %}
 
-### Configuration example
+### 配置示例
 
 ```yaml
 # Example configuration.yaml entry with custom STUN and TURN servers

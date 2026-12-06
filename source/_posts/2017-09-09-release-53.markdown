@@ -1,6 +1,6 @@
 ---
-title: "0.53: Tesla, Customize editor, and super fast KNX rewrite"
-description: "Also now supports a text input UI component, Mopar and Geofency."
+title: "0.53：Tesla、自定义编辑器以及超快的 KNX 重写"
+description: "现在还支持文本输入 UI 组件、Mopar 和 Geofency。"
 date: 2017-09-09 00:11:05
 date_formatted: "September 9, 2017"
 author: Paulus Schoutsen
@@ -13,20 +13,20 @@ og_image: /images/blog/2017-09-0.53/components.png
 
 <a href='/integrations/#version/0.53'><img src='/images/blog/2017-09-0.53/components.png' style='border: 0;box-shadow: none;'></a>
 
-The Home Assistant community has been super busy in the last two weeks to bring you this amazing release. 60 different contributors have done over a 100 PRs filled with new features, bug fixes and performance improvements.
+在过去的两周里，Home Assistant 社区一直非常忙碌，为您带来了这个精彩的版本。60 位不同的贡献者提交了超过 100 个 PR，其中充满了新功能、错误修复和性能改进。
 
-9 days away from our 4th birthday, we've just accomplished a couple of great milestones that I would love to share with you. We've hit over 8000 stars 🌟  on GitHub and starting this release we now ship over 800 platforms and components!
+距离我们 4 周年生日还有 9 天，我们刚刚完成了几个了不起的里程碑，我很乐意与大家分享。我们在 GitHub 上的星标数已超过 8000 🌟，并且从本版本开始，我们现在提供了超过 800 个平台和组件！
 
-## Customize editor
+## 自定义编辑器
 
-Another step in making Home Assistant configurable via the frontend has been contributed by @andrey-git: a customization editor! You are now able to inspect all (possible) customizations of an entity and update them with just a few taps. Want to change the name or icon of an entity? All possible in mere seconds.
+让 Home Assistant 可以通过前端进行配置的又一步由 @andrey-git 贡献：一个自定义（customization）编辑器！现在您可以查看实体的所有（可能的）自定义设置，并且只需轻点几下即可更新它们。想更改实体的名称或图标吗？几秒钟内即可完成。
 
 <p class='img'>
 <img src='/images/blog/2017-09-0.53/customize-editor.png'>
-Screenshot of the new customize editor.
+新自定义编辑器的截图。
 </p>
 
-New Home Assistant configurations will be created correctly automatically. If you are an existing user, make sure you have the config screen enabled and that you include customizations from `customize.yaml`.
+新的 Home Assistant 配置会自动正确创建。如果您是现有用户，请确保已启用配置界面，并且包含来自 `customize.yaml` 的自定义设置。
 
 ```yaml
 # Example configuration.yaml entry
@@ -40,59 +40,59 @@ config:
 
 ## Tesla
 
-Thanks to the contribution by @zabuldon, you will now be able to control your Tesla car from Home Assistant. You're able to check the temperature inside and outside your car, control your AC and unlock the car.
+感谢 @zabuldon 的贡献，您现在可以从 Home Assistant 控制您的 Tesla 汽车。您可以查看车内和车外的温度、控制空调以及解锁汽车。
 
-## Input text
+## 输入文本
 
-This release introduces a new input component: `input_text` contributed by @BioSehnsucht. With this component you will be able to set free form from the UI and then let that be used by your automations or templates.
+本版本引入了一个新的输入组件：由 @BioSehnsucht 贡献的 `input_text`。借助此组件，您可以在 UI 中自由输入文本，然后让您的自动化或模板使用它。
 
 ## KNX
 
-This release ships a new KNX implementation thanks to @Julius2342. It will instantly show all changed states of KNX devices within Home Assistant. Additionally it brings support for HVAC devices and notification services. It also adds a service for direct communication with the KNX bus. You can connect to KNX/IP routing and tunneling devices. In the background it uses asyncio communication. Check the climate integration in action [here](https://www.youtube.com/watch?v=JI0VJzlGpx4) and see the lights in action below:
+感谢 @Julius2342，本版本提供了全新的 KNX 实现。它会立即在 Home Assistant 中显示 KNX 设备的所有状态变化。此外，它还带来了对 HVAC 设备和通知服务的支持。它还添加了一个用于与 KNX 总线直接通信的服务。您可以连接到 KNX/IP 路由和隧道设备。它在后台使用 asyncio 通信。请[在此处](https://www.youtube.com/watch?v=JI0VJzlGpx4)查看气候（climate）集成的实际运行效果，并在下方观看灯光的实际运行效果：
 
 <div class='videoWrapper'>
 <iframe src="https://www.youtube.com/embed/Fe3yaflU2XM" frameborder="0" allowfullscreen></iframe>
 </div>
 
-## New Platforms
+## 新平台
 
-- Xiaomi Philips Lights integration ([@syssi] - [#9087]) ([light.xiaomi_philipslight docs]) (new-platform)
-- Mycroft notify/component ([@btotharye] - [#9173]) ([mycroft docs]) ([notify.mycroft docs]) (new-platform)
-- Add counter component ([@fabaff] - [#9146]) ([counter docs]) (new-platform)
-- Support for season sensor ([@w1ll1am23] - [#8958]) ([sensor.season docs]) (new-platform)
-- Abode push events and lock, cover, and switch components (@[MisterWil] - [#9095]) ([abode docs]) ([alarm_control_panel.abode docs]) ([binary_sensor.abode docs]) ([cover.abode docs]) ([lock.abode docs]) ([switch.abode docs]) (new-platform)
-- Bayesian Binary Sensor ([@jlmcgehee21] - [#8810]) ([binary_sensor.bayesian docs]) (new-platform)
-- Add Tank Utility sensor ([@krismolendyke] - [#9132]) ([sensor.tank_utility docs]) (new-platform)
-- Tesla platform ([@zabuldon] - [#9211]) ([tesla docs]) ([binary_sensor.tesla docs]) ([climate.tesla docs]) ([device_tracker.tesla docs]) ([lock.tesla docs]) ([sensor.tesla docs]) (new-platform)
-- mopar sensor ([@happyleavesaoc] - [#9136]) (new-platform)
-- Add Geofency device tracker ([@gunnarhelgason] - [#9106]) ([device_tracker.geofency docs]) (new-platform)
-- Added DWD WarnApp Sensor ([@runningman84] - [#8657]) ([sensor.dwdwarnapp docs]) (new-platform)
-- Add input_text component ([@BioSehnsucht] - [#9112]) ([input_text docs]) (new-platform)
-- Introducing a media_player component for Yamaha Multicast devices ([@jalmeroth] - [#9258]) ([media_player.yamaha_musiccast docs]) (new-platform)
-- Stable and asynchronous KNX library. ([@Julius2342] - [#8725]) ([knx docs]) ([binary_sensor.knx docs]) ([climate.knx docs]) ([cover.knx docs]) ([light.knx docs]) ([sensor.knx docs]) ([switch.knx docs]) (new-platform)
-- Adds the AirVisual air quality sensor platform ([@bachya] - [#9320]) ([sensor.airvisual docs]) (new-platform)
+- Xiaomi Philips Lights 集成 ([@syssi] - [#9087]) ([light.xiaomi_philipslight docs]) (new-platform)
+- Mycroft notify/组件 ([@btotharye] - [#9173]) ([mycroft docs]) ([notify.mycroft docs]) (new-platform)
+- 添加 counter 组件 ([@fabaff] - [#9146]) ([counter docs]) (new-platform)
+- 支持季节传感器 ([@w1ll1am23] - [#8958]) ([sensor.season docs]) (new-platform)
+- Abode 推送事件以及锁、卷帘和开关组件 (@[MisterWil] - [#9095]) ([abode docs]) ([alarm_control_panel.abode docs]) ([binary_sensor.abode docs]) ([cover.abode docs]) ([lock.abode docs]) ([switch.abode docs]) (new-platform)
+- 贝叶斯二进制传感器 ([@jlmcgehee21] - [#8810]) ([binary_sensor.bayesian docs]) (new-platform)
+- 添加 Tank Utility 传感器 ([@krismolendyke] - [#9132]) ([sensor.tank_utility docs]) (new-platform)
+- Tesla 平台 ([@zabuldon] - [#9211]) ([tesla docs]) ([binary_sensor.tesla docs]) ([climate.tesla docs]) ([device_tracker.tesla docs]) ([lock.tesla docs]) ([sensor.tesla docs]) (new-platform)
+- mopar 传感器 ([@happyleavesaoc] - [#9136]) (new-platform)
+- 添加 Geofency 设备追踪器 ([@gunnarhelgason] - [#9106]) ([device_tracker.geofency docs]) (new-platform)
+- 添加 DWD WarnApp 传感器 ([@runningman84] - [#8657]) ([sensor.dwdwarnapp docs]) (new-platform)
+- 添加 input_text 组件 ([@BioSehnsucht] - [#9112]) ([input_text docs]) (new-platform)
+- 为 Yamaha Multicast 设备引入 media_player 组件 ([@jalmeroth] - [#9258]) ([media_player.yamaha_musiccast docs]) (new-platform)
+- 稳定且异步的 KNX 库。([@Julius2342] - [#8725]) ([knx docs]) ([binary_sensor.knx docs]) ([climate.knx docs]) ([cover.knx docs]) ([light.knx docs]) ([sensor.knx docs]) ([switch.knx docs]) (new-platform)
+- 添加 AirVisual 空气质量传感器平台 ([@bachya] - [#9320]) ([sensor.airvisual docs]) (new-platform)
 
-## Release 0.53.1 - September 12
+## 0.53.1 版本 - 9 月 12 日
 
-- Fix Twitter notifications with certain media such as small images ([@MikeChristianson] - [#9354]) ([notify.twitter docs])
-- Added additional string check in Wunderground sensor ([@arsaboo] - [#9380]) ([sensor.wunderground docs])
-- Fixing foscam library dependency/requirements ([@viswa-swami] - [#9387]) ([camera.foscam docs])
-- Fixes for customize editor ([@andrey-git])
+- 修复某些媒体（如小图片）的 Twitter 通知 ([@MikeChristianson] - [#9354]) ([notify.twitter docs])
+- 在 Wunderground 传感器中添加了额外的字符串检查 ([@arsaboo] - [#9380]) ([sensor.wunderground docs])
+- 修复 foscam 库的依赖/要求 ([@viswa-swami] - [#9387]) ([camera.foscam docs])
+- 修复自定义编辑器 ([@andrey-git])
 
-## If you need help...
-...don't hesitate to use our very active [forums][forum] or join us for a little [chat][discord]. The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+## 如果您需要帮助...
+...请随时使用我们非常活跃的[论坛][forum]，或加入我们的[聊天][discord]。发布说明已启用评论，但更建议您使用前述沟通渠道。谢谢。
 
-## Reporting Issues
-Experiencing issues introduced by this release? Please report them in our [issue tracker][issue]. Make sure to fill in all fields of the issue template.
+## 报告问题
+遇到了本版本引入的问题？请在我们的[问题追踪器][issue]中报告。请确保填写问题模板的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- The new customize editor is using the file `customize.yaml` in your config folder. If you are using this file today for other config, make sure to rename it before using the new customize UI editor. ([@andrey-git] - [#9134]) ([config docs]) (breaking change) (new-platform)
-- The frontend component now supports loading custom html files when Home Assistant front end starts  ([@andrey-git] - [#9150]) (breaking change). It could be Javascript, CSS or custom Web Components. Along there was a breaking change in the way Custom UI is used:
-  - `custom_ui_state_card` now specifies the exact element name and not a suffix after `state-card`. So if you had `state_card_custom_ui: custom-ui` in your config, you should change it to `state_card_custom_ui: state-card-custom-ui`
-  - `custom_ui_state_card` no longer makes the html fetch, you should make it separately:
+- 新的自定义编辑器使用您配置文件夹中的 `customize.yaml` 文件。如果您目前将该文件用于其他配置，请确保在使用新的自定义 UI 编辑器之前将其重命名。([@andrey-git] - [#9134]) ([config docs]) (breaking change) (new-platform)
+- 前端组件现在支持在 Home Assistant 前端启动时加载自定义 html 文件 ([@andrey-git] - [#9150]) (breaking change)。它可以是 Javascript、CSS 或自定义 Web Components。同时，Custom UI 的使用方式也有一个不向后兼容的变更：
+  - `custom_ui_state_card` 现在指定确切的元素名称，而不是 `state-card` 之后的后缀。因此，如果您的配置中有 `state_card_custom_ui: custom-ui`，则应将其更改为 `state_card_custom_ui: state-card-custom-ui`
+  - `custom_ui_state_card` 不再自动获取 html，您需要单独获取：
 
 ```yaml
 frontend:
@@ -100,105 +100,105 @@ frontend:
     - /local/custom_ui/state-card-custom-ui.html
 ```
 
-- The Egardia alarm control panel now defaults to port 52010 instead of 85. ([@jeroenterheerdt] - [#9225]) ([alarm_control_panel.egardia docs]) (breaking change)
-- The Homematic `delay` option has been dropped because it is no longer necessary ([@pvizeli] - [#9058]) ([homematic docs]) ([binary_sensor.homematic docs]) ([climate.homematic docs]) ([cover.homematic docs]) ([light.homematic docs]) ([sensor.homematic docs]) ([switch.homematic docs]) (breaking change)
-- Switch - Dlink: Remove spaces and capital letters from attribute names for consistency ([@emlt] - [#9277]) ([switch.dlink docs]) (breaking change)
+- Egardia 报警控制面板现在默认使用端口 52010 而不是 85。([@jeroenterheerdt] - [#9225]) ([alarm_control_panel.egardia docs]) (breaking change)
+- Homematic 的 `delay` 选项已被移除，因为它不再必要 ([@pvizeli] - [#9058]) ([homematic docs]) ([binary_sensor.homematic docs]) ([climate.homematic docs]) ([cover.homematic docs]) ([light.homematic docs]) ([sensor.homematic docs]) ([switch.homematic docs]) (breaking change)
+- Switch - Dlink：为保持一致性，从属性名称中移除空格和大写字母 ([@emlt] - [#9277]) ([switch.dlink docs]) (breaking change)
 
-## All changes
+## 所有变更
 
-- Xiaomi Philips Lights integration ([@syssi] - [#9087]) ([light.xiaomi_philipslight docs]) (new-platform)
-- Backend changes for customize config panel. ([@andrey-git] - [#9134]) ([config docs]) (breaking change)
-- Upgrade async_timeout to 1.3.0 ([@fabaff] - [#9156])
-- Remove links to gitter ([@fabaff] - [#9155])
-- Upgrade sphinx-autodoc-typehints to 1.2.3 ([@fabaff] - [#9151])
-- Upgrade uber_rides to 0.5.2 ([@fabaff] - [#9149]) (sensor.uber docs)
-- Allow specifying custom html urls to load. ([@andrey-git] - [#9150]) (breaking change)
-- Allow getting number of available states in template ([@balloob] - [#9158])
-- upgrade xiaomi lib to 0.3.1 to supprt water sensor ([@danielhiversen] - [#9168]) ([xiaomi docs])
-- Use node_modules gulp in script/build_frontend ([@armills] - [#9170])
-- Mysensors nodes can be renamed in config file ([@EmitKiwi] - [#9123]) ([mysensors docs])
-- Xiaomi gateway: Device support for the Aqara Water Leak Sensor (sensor_wleak.aq1) ([@syssi] - [#9172]) ([xiaomi docs]) ([binary_sensor.xiaomi docs])
-- "TypeError: write_to_hub() takes 2 positional arguments but 4 were given" fixed. ([@syssi] - [#9174]) ([cover.xiaomi docs])
-- Mycroft notify/component ([@btotharye] - [#9173]) ([mycroft docs]) ([notify.mycroft docs]) (new-platform)
-- Fix dht22 when no data was read initially #8976 ([@maweki] - [#9198]) ([sensor.dht docs])
-- Update pushbullet.py ([@bobnwk] - [#9200]) ([notify.pushbullet docs])
-- fix worldtidesinfo #9184 ([@aetolus] - [#9201]) ([sensor.worldtidesinfo docs])
-- Add "status" to Sonarr sensor ([@tboyce021] - [#9204]) ([sensor.radarr docs]) ([sensor.sonarr docs])
-- Prevent error when no forecast data was available ([@mjj4791] - [#9176]) ([sensor.buienradar docs])
-- Fix and optimize digitalloggers platform ([@dale3h] - [#9203]) ([switch.digitalloggers docs])
-- Add counter component ([@fabaff] - [#9146]) ([counter docs]) (new-platform)
-- Support for season sensor ([@w1ll1am23] - [#8958]) ([sensor.season docs]) (new-platform)
-- Issue #6893 in rfxtrx ([@danielhiversen] - [#9130]) ([rfxtrx docs])
-- Refactor rfxtrx ([@danielhiversen] - [#9117]) ([rfxtrx docs]) ([cover.rfxtrx docs]) ([light.rfxtrx docs]) ([switch.rfxtrx docs])
-- Upgrade pymysensors to 0.11.1 ([@MartinHjelmare] - [#9212]) ([mysensors docs])
-- Abode push events and lock, cover, and switch components (@[MisterWil] - [#9095]) ([abode docs]) ([alarm_control_panel.abode docs]) ([binary_sensor.abode docs]) ([cover.abode docs]) ([lock.abode docs]) ([switch.abode docs]) (new-platform)
-- Add cloud auth support ([@balloob] - [#9208])
-- Bayesian Binary Sensor ([@jlmcgehee21] - [#8810]) ([binary_sensor.bayesian docs]) (new-platform)
-- directv: extended discovery via REST api, bug fix ([@sielicki] - [#8800]) ([media_player.directv docs])
-- Upgrade pyasn1 to 0.3.3 and pyasn1-modules to 0.1.1 ([@fabaff] - [#9216]) ([notify.xmpp docs])
-- Upgrade sendgrid to 5.0.1 ([@fabaff] - [#9215]) ([notify.sendgrid docs])
-- Fix fitbit error when trying to access token after upgrade. ([@tchellomello] - [#9183]) ([sensor.fitbit docs])
-- Allow sonos to select album as a source ([@commento] - [#9221]) ([media_player.sonos docs])
-- Add max_age to statistics sensor ([@tinloaf] - [#8790]) ([sensor.statistics docs])
-- Egardia package to .19 and change in port number for egardiaserver ([@jeroenterheerdt] - [#9225]) ([alarm_control_panel.egardia docs]) (breaking change)
-- pushbullet, send a file from url ([@danielhiversen] - [#9189]) ([notify.pushbullet docs])
-- Add Tank Utility sensor ([@krismolendyke] - [#9132]) ([sensor.tank_utility docs]) (new-platform)
-- Upgrade shodan to 1.7.5 ([@fabaff] - [#9228]) ([sensor.shodan docs])
-- Tesla platform ([@zabuldon] - [#9211]) ([tesla docs]) ([binary_sensor.tesla docs]) ([climate.tesla docs]) ([device_tracker.tesla docs]) ([lock.tesla docs]) ([sensor.tesla docs]) (new-platform)
-- [light.tradfri] Full range of white spectrum lightbulbs support ([@matemaciek] - [#9224]) ([tradfri docs]) ([light.tradfri docs])
-- Allow panels with external URL ([@andrey-git] - [#9214])
-- Use ZCL mandatory attribute to determine ZHA light capabilities ([@jkl1337] - [#9232]) ([light.zha docs])
-- A bugfix for pushbullet ([@danielhiversen] - [#9237]) ([notify.pushbullet docs])
-- mopar sensor ([@happyleavesaoc] - [#9136]) (new-platform)
-- Upgrade discord.py to 0.16.11 ([@fabaff] - [#9239]) ([notify.discord docs])
-- Skip automatic events older than latest data ([@armills] - [#9230])
-- title and message was swapped in pushbullet ([@danielhiversen] - [#9241]) ([notify.pushbullet docs])
-- Fix possible KeyError ([@MartinHjelmare] - [#9242]) ([mysensors docs])
-- WIP: Homematic improvements with new hass interfaces ([@pvizeli] - [#9058]) ([homematic docs]) ([binary_sensor.homematic docs]) ([climate.homematic docs]) ([cover.homematic docs]) ([light.homematic docs]) ([sensor.homematic docs]) ([switch.homematic docs]) (breaking change)
-- Add available to sonos ([@pvizeli] - [#9243]) ([media_player.sonos docs])
-- Make sure Ring binary_sensor state will update only if device_id matches ([@tchellomello] - [#9247]) ([binary_sensor.ring docs])
-- Added configurable timeout for receiver HTTP requests | Additional AV… ([@scarface-4711] - [#9244]) ([media_player.denonavr docs])
-- upgrade xiaomi lib ([@danielhiversen] - [#9250]) ([xiaomi docs])
-- Fix nello.io login ([@pschmitt] - [#9251]) ([lock.nello docs])
-- This is to fix #6386: Manual Alarm not re-arm after 2nd trigger ([@snjoetw] - [#9249]) ([alarm_control_panel.manual docs])
-- Version bump of DLink switch to v0.6.0 ([@LinuxChristian] - [#9252]) ([switch.dlink docs])
-- Upgrade sendgrid to 5.2.0 ([@fabaff] - [#9254]) ([notify.sendgrid docs])
-- Upgrade psutil to 5.3.0 ([@fabaff] - [#9253]) ([sensor.systemmonitor docs])
-- Adding ZWave CentralScene activation handler. ([@sirmalloc] - [#9178]) ([zwave docs])
-- Add Geofency device tracker ([@gunnarhelgason] - [#9106]) ([device_tracker.geofency docs]) (new-platform)
-- flux: fix for when stop_time is after midnight ([@abmantis] - [#8932])
-- Change attribute names ([@emlt] - [#9277]) ([switch.dlink docs]) (breaking change)
-- insteon_plm: fix typo in attributes ([@drkp] - [#9284]) ([insteon_plm docs])
-- discovery: If unknown NetDisco service discovered, log about it. ([@pfalcon] - [#9280])
-- Upgrade youtube_dl to 2017.9.2 ([@fabaff] - [#9279]) ([media_extractor docs])
-- Upgrade python-telegram-bot to 8.0.0 ([@fabaff] - [#9282]) ([telegram_bot docs]) ([switch.rest docs])
-- rfxtrx lib upgrade ([@danielhiversen] - [#9288]) ([rfxtrx docs])
-- Fixing bug when using egardiaserver - package requirement updated to 1.0.20. ([@jeroenterheerdt] - [#9294]) ([alarm_control_panel.egardia docs])
-- Added intent_type to exception log ([@andreasjacobsen93] - [#9289]) ([snips docs])
-- Handle spotify failing to refresh access_token ([@Tommatheussen] - [#9295]) ([media_player.spotify docs])
-- Core track same state for a period / Allow on platforms ([@pvizeli] - [#9273])
-- Improved Lutron Caseta shade support ([@upsert] - [#9302]) ([lutron_caseta docs]) ([cover.lutron_caseta docs]) ([light.lutron_caseta docs]) ([switch.lutron_caseta docs])
-- Upgrade mycroftapi to 2.0 ([@btotharye] - [#9309]) ([mycroft docs])
-- Fix for Honeywell Round thermostats ([@dansarginson] - [#9308]) ([climate.honeywell docs])
-- Update jinja to 2.9.6 ([@pvizeli] - [#9306])
-- Ensure display-name does not exceed 12 characters for CecAdapter. ([@gollo] - [#9268]) ([hdmi_cec docs])
-- Expose hue group 0 ([@filcole] - [#8663]) ([light.hue docs])
-- Added DWD WarnApp Sensor ([@runningman84] - [#8657]) ([sensor.dwdwarnapp docs]) (new-platform)
-- Add input_text component ([@BioSehnsucht] - [#9112]) ([input_text docs]) (new-platform)
-- Introducing a media_player component for Yamaha Multicast devices ([@jalmeroth] - [#9258]) ([media_player.yamaha_musiccast docs]) (new-platform)
-- Handle the case where no registration number is available (instead display VIN (vehicle identification number)). ([@molobrakos] - [#9073]) ([volvooncall docs]) ([device_tracker.volvooncall docs])
-- Add post_pending_state attribute to manual alarm_control_panel ([@snjoetw] - [#9291]) ([alarm_control_panel.manual docs])
-- Add new config variable to MQTT light ([@belyalov] - [#9304]) ([light.mqtt docs])
-- Follow Twitter guidelines for media upload by conforming to the "STATUS" phase, when required, and by providing "media_category" information. These will, for example, allow users to upload videos that exceed the basic 30 second limit. ([@MikeChristianson] - [#9261]) ([notify.twitter docs])
-- Optionally disable ssl certificate validity check. ([@ohmer1] - [#9181]) ([notify.xmpp docs])
-- Version bump dlib to 1.0.0 ([@arsaboo] - [#9316]) ([image_processing.dlib_face_detect docs]) ([image_processing.dlib_face_identify docs])
-- Fixed bug with devices not being discovered correctly. ([@MisterWil] - [#9311]) ([abode docs])
-- Platform not ready behavior fixed. ([@syssi] - [#9325]) ([light.xiaomi_philipslight docs])
-- Stable and asynchronous KNX library. ([@Julius2342] - [#8725]) ([knx docs]) ([binary_sensor.knx docs]) ([climate.knx docs]) ([cover.knx docs]) ([light.knx docs]) ([sensor.knx docs]) ([switch.knx docs]) (new-platform)
-- Fix for potential issue with tesla initialization ([@zabuldon] - [#9307]) ([tesla docs])
-- Adds the AirVisual air quality sensor platform ([@bachya] - [#9320]) ([sensor.airvisual docs]) (new-platform)
-- Cleanup input_text ([@balloob] - [#9326]) ([input_text docs])
-- Bump pyHik version to add IO support ([@mezz64] - [#9341]) ([binary_sensor.hikvision docs])
+- Xiaomi Philips Lights 集成 ([@syssi] - [#9087]) ([light.xiaomi_philipslight docs]) (new-platform)
+- 自定义配置面板的后端变更。([@andrey-git] - [#9134]) ([config docs]) (breaking change)
+- 将 async_timeout 升级到 1.3.0 ([@fabaff] - [#9156])
+- 移除指向 gitter 的链接 ([@fabaff] - [#9155])
+- 将 sphinx-autodoc-typehints 升级到 1.2.3 ([@fabaff] - [#9151])
+- 将 uber_rides 升级到 0.5.2 ([@fabaff] - [#9149]) (sensor.uber docs)
+- 允许指定要加载的自定义 html URL。([@andrey-git] - [#9150]) (breaking change)
+- 允许在模板中获取可用状态的数量 ([@balloob] - [#9158])
+- 将 xiaomi 库升级到 0.3.1 以支持水浸传感器 ([@danielhiversen] - [#9168]) ([xiaomi docs])
+- 在 script/build_frontend 中使用 node_modules 的 gulp ([@armills] - [#9170])
+- Mysensors 节点可以在配置文件中重命名 ([@EmitKiwi] - [#9123]) ([mysensors docs])
+- Xiaomi 网关：支持 Aqara 水浸传感器（sensor_wleak.aq1）设备 ([@syssi] - [#9172]) ([xiaomi docs]) ([binary_sensor.xiaomi docs])
+- 修复 "TypeError: write_to_hub() takes 2 positional arguments but 4 were given"。([@syssi] - [#9174]) ([cover.xiaomi docs])
+- Mycroft notify/组件 ([@btotharye] - [#9173]) ([mycroft docs]) ([notify.mycroft docs]) (new-platform)
+- 修复最初未读取到数据时的 dht22 问题 #8976 ([@maweki] - [#9198]) ([sensor.dht docs])
+- 更新 pushbullet.py ([@bobnwk] - [#9200]) ([notify.pushbullet docs])
+- 修复 worldtidesinfo #9184 ([@aetolus] - [#9201]) ([sensor.worldtidesinfo docs])
+- 为 Sonarr 传感器添加 "status" ([@tboyce021] - [#9204]) ([sensor.radarr docs]) ([sensor.sonarr docs])
+- 防止在没有预报数据时出现错误 ([@mjj4791] - [#9176]) ([sensor.buienradar docs])
+- 修复并优化 digitalloggers 平台 ([@dale3h] - [#9203]) ([switch.digitalloggers docs])
+- 添加 counter 组件 ([@fabaff] - [#9146]) ([counter docs]) (new-platform)
+- 支持季节传感器 ([@w1ll1am23] - [#8958]) ([sensor.season docs]) (new-platform)
+- rfxtrx 中的问题 #6893 ([@danielhiversen] - [#9130]) ([rfxtrx docs])
+- 重构 rfxtrx ([@danielhiversen] - [#9117]) ([rfxtrx docs]) ([cover.rfxtrx docs]) ([light.rfxtrx docs]) ([switch.rfxtrx docs])
+- 将 pymysensors 升级到 0.11.1 ([@MartinHjelmare] - [#9212]) ([mysensors docs])
+- Abode 推送事件以及锁、卷帘和开关组件 (@[MisterWil] - [#9095]) ([abode docs]) ([alarm_control_panel.abode docs]) ([binary_sensor.abode docs]) ([cover.abode docs]) ([lock.abode docs]) ([switch.abode docs]) (new-platform)
+- 添加云认证支持 ([@balloob] - [#9208])
+- 贝叶斯二进制传感器 ([@jlmcgehee21] - [#8810]) ([binary_sensor.bayesian docs]) (new-platform)
+- directv：通过 REST api 扩展发现功能，错误修复 ([@sielicki] - [#8800]) ([media_player.directv docs])
+- 将 pyasn1 升级到 0.3.3，pyasn1-modules 升级到 0.1.1 ([@fabaff] - [#9216]) ([notify.xmpp docs])
+- 将 sendgrid 升级到 5.0.1 ([@fabaff] - [#9215]) ([notify.sendgrid docs])
+- 修复升级后尝试访问令牌时的 fitbit 错误。([@tchellomello] - [#9183]) ([sensor.fitbit docs])
+- 允许 sonos 选择专辑作为音源 ([@commento] - [#9221]) ([media_player.sonos docs])
+- 为统计传感器添加 max_age ([@tinloaf] - [#8790]) ([sensor.statistics docs])
+- Egardia 包升级到 .19 并更改 egardiaserver 的端口号 ([@jeroenterheerdt] - [#9225]) ([alarm_control_panel.egardia docs]) (breaking change)
+- pushbullet，从 URL 发送文件 ([@danielhiversen] - [#9189]) ([notify.pushbullet docs])
+- 添加 Tank Utility 传感器 ([@krismolendyke] - [#9132]) ([sensor.tank_utility docs]) (new-platform)
+- 将 shodan 升级到 1.7.5 ([@fabaff] - [#9228]) ([sensor.shodan docs])
+- Tesla 平台 ([@zabuldon] - [#9211]) ([tesla docs]) ([binary_sensor.tesla docs]) ([climate.tesla docs]) ([device_tracker.tesla docs]) ([lock.tesla docs]) ([sensor.tesla docs]) (new-platform)
+- [light.tradfri] 支持全范围白色光谱灯泡 ([@matemaciek] - [#9224]) ([tradfri docs]) ([light.tradfri docs])
+- 允许使用外部 URL 的面板 ([@andrey-git] - [#9214])
+- 使用 ZCL 必需属性来确定 ZHA 灯光的能力 ([@jkl1337] - [#9232]) ([light.zha docs])
+- pushbullet 的一个错误修复 ([@danielhiversen] - [#9237]) ([notify.pushbullet docs])
+- mopar 传感器 ([@happyleavesaoc] - [#9136]) (new-platform)
+- 将 discord.py 升级到 0.16.11 ([@fabaff] - [#9239]) ([notify.discord docs])
+- 跳过早于最新数据的自动事件 ([@armills] - [#9230])
+- pushbullet 中 title 和 message 被颠倒了 ([@danielhiversen] - [#9241]) ([notify.pushbullet docs])
+- 修复可能的 KeyError ([@MartinHjelmare] - [#9242]) ([mysensors docs])
+- WIP：使用新的 hass 接口改进 Homematic ([@pvizeli] - [#9058]) ([homematic docs]) ([binary_sensor.homematic docs]) ([climate.homematic docs]) ([cover.homematic docs]) ([light.homematic docs]) ([sensor.homematic docs]) ([switch.homematic docs]) (breaking change)
+- 为 sonos 添加 available ([@pvizeli] - [#9243]) ([media_player.sonos docs])
+- 确保 Ring 二进制传感器状态仅在 device_id 匹配时更新 ([@tchellomello] - [#9247]) ([binary_sensor.ring docs])
+- 为接收器 HTTP 请求添加可配置的超时 | 额外的 AV… ([@scarface-4711] - [#9244]) ([media_player.denonavr docs])
+- 升级 xiaomi 库 ([@danielhiversen] - [#9250]) ([xiaomi docs])
+- 修复 nello.io 登录 ([@pschmitt] - [#9251]) ([lock.nello docs])
+- 这是为了修复 #6386：手动报警在第二次触发后不再重新布防 ([@snjoetw] - [#9249]) ([alarm_control_panel.manual docs])
+- 将 DLink 开关版本提升到 v0.6.0 ([@LinuxChristian] - [#9252]) ([switch.dlink docs])
+- 将 sendgrid 升级到 5.2.0 ([@fabaff] - [#9254]) ([notify.sendgrid docs])
+- 将 psutil 升级到 5.3.0 ([@fabaff] - [#9253]) ([sensor.systemmonitor docs])
+- 添加 ZWave CentralScene 激活处理器。([@sirmalloc] - [#9178]) ([zwave docs])
+- 添加 Geofency 设备追踪器 ([@gunnarhelgason] - [#9106]) ([device_tracker.geofency docs]) (new-platform)
+- flux：修复 stop_time 在午夜之后的情况 ([@abmantis] - [#8932])
+- 更改属性名称 ([@emlt] - [#9277]) ([switch.dlink docs]) (breaking change)
+- insteon_plm：修复属性中的拼写错误 ([@drkp] - [#9284]) ([insteon_plm docs])
+- discovery：如果发现了未知的 NetDisco 服务，则记录日志。([@pfalcon] - [#9280])
+- 将 youtube_dl 升级到 2017.9.2 ([@fabaff] - [#9279]) ([media_extractor docs])
+- 将 python-telegram-bot 升级到 8.0.0 ([@fabaff] - [#9282]) ([telegram_bot docs]) ([switch.rest docs])
+- rfxtrx 库升级 ([@danielhiversen] - [#9288]) ([rfxtrx docs])
+- 修复使用 egardiaserver 时的错误 - 包要求更新到 1.0.20。([@jeroenterheerdt] - [#9294]) ([alarm_control_panel.egardia docs])
+- 在异常日志中添加 intent_type ([@andreasjacobsen93] - [#9289]) ([snips docs])
+- 处理 spotify 刷新 access_token 失败的情况 ([@Tommatheussen] - [#9295]) ([media_player.spotify docs])
+- 核心在一段时间内跟踪相同状态 / 允许在平台上使用 ([@pvizeli] - [#9273])
+- 改进 Lutron Caseta 卷帘支持 ([@upsert] - [#9302]) ([lutron_caseta docs]) ([cover.lutron_caseta docs]) ([light.lutron_caseta docs]) ([switch.lutron_caseta docs])
+- 将 mycroftapi 升级到 2.0 ([@btotharye] - [#9309]) ([mycroft docs])
+- 修复 Honeywell Round 恒温器 ([@dansarginson] - [#9308]) ([climate.honeywell docs])
+- 将 jinja 更新到 2.9.6 ([@pvizeli] - [#9306])
+- 确保 CecAdapter 的显示名称不超过 12 个字符。([@gollo] - [#9268]) ([hdmi_cec docs])
+- 公开 hue 分组 0 ([@filcole] - [#8663]) ([light.hue docs])
+- 添加 DWD WarnApp 传感器 ([@runningman84] - [#8657]) ([sensor.dwdwarnapp docs]) (new-platform)
+- 添加 input_text 组件 ([@BioSehnsucht] - [#9112]) ([input_text docs]) (new-platform)
+- 为 Yamaha Multicast 设备引入 media_player 组件 ([@jalmeroth] - [#9258]) ([media_player.yamaha_musiccast docs]) (new-platform)
+- 处理没有注册号可用的情况（改为显示 VIN（车辆识别号码））。([@molobrakos] - [#9073]) ([volvooncall docs]) ([device_tracker.volvooncall docs])
+- 为手动 alarm_control_panel 添加 post_pending_state 属性 ([@snjoetw] - [#9291]) ([alarm_control_panel.manual docs])
+- 为 MQTT 灯光添加新的配置变量 ([@belyalov] - [#9304]) ([light.mqtt docs])
+- 遵循 Twitter 媒体上传指南：在需要时遵循 "STATUS" 阶段，并提供 "media_category" 信息。例如，这将允许用户上传超过基本 30 秒限制的视频。([@MikeChristianson] - [#9261]) ([notify.twitter docs])
+- 可选择禁用 ssl 证书有效性检查。([@ohmer1] - [#9181]) ([notify.xmpp docs])
+- 将 dlib 版本提升到 1.0.0 ([@arsaboo] - [#9316]) ([image_processing.dlib_face_detect docs]) ([image_processing.dlib_face_identify docs])
+- 修复设备无法被正确发现的错误。([@MisterWil] - [#9311]) ([abode docs])
+- 修复平台未就绪的行为。([@syssi] - [#9325]) ([light.xiaomi_philipslight docs])
+- 稳定且异步的 KNX 库。([@Julius2342] - [#8725]) ([knx docs]) ([binary_sensor.knx docs]) ([climate.knx docs]) ([cover.knx docs]) ([light.knx docs]) ([sensor.knx docs]) ([switch.knx docs]) (new-platform)
+- 修复 tesla 初始化的潜在问题 ([@zabuldon] - [#9307]) ([tesla docs])
+- 添加 AirVisual 空气质量传感器平台 ([@bachya] - [#9320]) ([sensor.airvisual docs]) (new-platform)
+- 清理 input_text ([@balloob] - [#9326]) ([input_text docs])
+- 提升 pyHik 版本以添加 IO 支持 ([@mezz64] - [#9341]) ([binary_sensor.hikvision docs])
 
 [#8657]: https://github.com/home-assistant/home-assistant/pull/8657
 [#8663]: https://github.com/home-assistant/home-assistant/pull/8663

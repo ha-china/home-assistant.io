@@ -1,6 +1,6 @@
 ---
-title: "Github-style calendar heatmap of device data"
-description: "Generating a Github-style calendar heatmap from your device data."
+title: "Github 风格的设备数据日历热力图"
+description: "从你的设备数据生成 Github 风格的日历热力图。"
 date: 2016-08-19 06:00:00 +0000
 date_formatted: "August 19, 2016"
 author: Fabian Affolter
@@ -10,11 +10,11 @@ og_image: /images/blog/2016-08-data-exploration/heatmap.png
 ---
 
 
-Thanks to [Anton Kireyeu](https://github.com/kireyeu) we are able to present another awesome [Jupyter notebook]. I guess that you all know the graph which Github is using to visualize your commits per day over a time-line. It's a so-called [heatmap]. If there are more commits, it's getting hotter. The latest [notebook][nb-prev] is capable to do the same thing for your devices. To be more precise, for the hours your devices are home.
+感谢 [Anton Kireyeu](https://github.com/kireyeu)，我们得以呈现另一个精彩的 [Jupyter notebook]。我想大家都知道 Github 用来在时间线上可视化你每天提交次数的图表。它是一种所谓的[热力图]（heatmap）。提交越多，颜色就越热。最新的 [notebook][nb-prev] 能够为你的设备实现同样的功能。更准确地说，是针对你的设备在家的时段。
 
 <p class='img'>
 <img src='/images/blog/2016-08-data-exploration/heatmap.png'>
-Heatmap
+热力图
 </p>
 
 [heatmap]: https://en.wikipedia.org/wiki/Heat_map

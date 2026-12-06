@@ -1,6 +1,6 @@
 ---
-title: "1 year and 22 days ago I had an idea..."
-description: "An Easter gift from Home Assistant for all iOS fans"
+title: "1 年零 22 天前，我有了一个想法……"
+description: "Home Assistant 送给所有 iOS 粉丝的复活节礼物"
 date: 2017-04-15 08:04:05 +0000
 date_formatted: "April 16, 2017"
 author: Robbie Trencheny
@@ -8,35 +8,34 @@ author_twitter: robbie
 categories: Announcements
 ---
 
-1 year and 22 days ago, or 387 days ago, on March 25th, 2016, I started a project to bring Home Assistant to the iPhone.
+1 年零 22 天前，也就是 387 天前的 2016 年 3 月 25 日，我启动了一个项目，要把 Home Assistant 带到 iPhone 上。
 
-I thought the existing notification and location solutions were lacking in one way or another and had wanted for _years_ to have a project I could call my own which would allow me to learn iOS development. What better way then implementing an extremely complex application like Home Assistant?
+我觉得当时现有的通知和位置解决方案在某些方面都有所欠缺，而且我 _多年来_ 一直想拥有一个属于自己的项目，借此学习 iOS 开发。还有什么比实现 Home Assistant 这样一个极其复杂的应用更好的方式呢？
 
-I started with a lot of steam. I remember cranking out the initial work that night and showing Paulus who was astounded at how fast the UI was coming together.
+一开始我干劲十足。我记得那天晚上就完成了最初的工作，并展示给 Paulus 看，他对 UI 进展如此之快感到惊讶。
 
-Little would I know how many problems I would create and uncover throughout the process. Writing a mobile app for a project that moves as fast as Home Assistant is... tricky, to say the least. In the time since I started writing the app, Home Assistant had 90 releases. I started writing the day before 0.16 was released. Now we are at 0.42.3. Time flies...
+我完全没想到在这个过程中我会制造并发现多少问题。为一个像 Home Assistant 这样发展迅速的项目编写移动应用……至少可以说，是件棘手的事。自我开始编写这个应用以来，Home Assistant 已经发布了 90 个版本。我开始编写时是 0.16 发布的前一天，现在已经是 0.42.3 了。时光飞逝……
 
-I couldn't have completed the app without help and input from the community. By the end I had 700 beta testers, of which about 500 were very active in testing the app.
+如果没有社区的帮助和反馈，我不可能完成这个应用。到最后，我有 700 名 beta 测试者，其中约 500 人非常积极地参与测试。
 
-I received emails and forum posts almost every day, even when the app would go without an update for weeks and sometimes months at a time as my life got busier and busier.
+我几乎每天都会收到邮件和论坛帖子，即使在我生活越来越忙碌、应用连续几周甚至几个月没有更新的时候也是如此。
 
-I wanted this app to be done 9 months ago, at least, but my drive to add more and more features killed that idea. This really taught me the value of the MVP over the kitchen sink.
+我本想至少在 9 个月前就完成这个应用，但不断添加更多功能的冲动让这个想法落空了。这真正让我体会到 MVP 相比大而全的价值。
 
-It may not look the way that I wanted it to initially, with beautiful native UI components, but that's okay. What I really cared about is there. The notification and location engines are some of the most customizable and powerful available in an iOS app if I do say so myself. I made them this way to keep with the spirit of infinite flexibility that is enshrined in Home Assistant.
+它可能看起来和我最初想要的不一样，没有漂亮的原生 UI 组件，但这没关系。我真正在意的东西都在。如果让我自己来说，其中的通知和位置引擎是 iOS 应用中最可定制、最强大的之一。我这样做是为了延续 Home Assistant 所奉行的无限灵活的精神。
 
-Just because the app is released doesn't mean we are at the end of the road. It's only the beginning. There's plenty of bugs to fix still, improvements to make, features to add. Beta testing will continue, and if anything, be expanded. I do want to have a native UI someday, but that's pretty hard with how fast the project moves.
+应用发布并不意味着我们走到了终点，这仅仅是个开始。还有很多 bug 要修复、要改进的地方、要添加的功能。Beta 测试将继续进行，甚至可能扩大规模。我确实希望有一天能做出原生 UI，但以这个项目的发展速度来说，这相当困难。
 
-The biggest request I have is for more developers on the project. As many of you know, I have my hands in many different parts of Home Assistant, from governance and organization to managing the forums to writing this app, managing the Homebridge plugin and even sometimes writing code for the actual core codebase! I can't do it all, and I'm still a new iOS developer who doesn't know all the best practices.
+我最大的请求是希望有更多开发者加入这个项目。正如你们许多人所知，我参与了 Home Assistant 的许多不同部分，从治理和组织，到管理论坛，再到编写这个应用、管理 Homebridge 插件，甚至有时还会为核心代码库编写代码！我不可能包揽一切，而且我还是一名并不了解所有最佳实践的新手 iOS 开发者。
 
-The app is [open source](https://github.com/home-assistant/home-assistant-iOS), has been for the last few months when I first prepared to submit it to Apple for review. I invite Swift developers to come and join me in building it. Trust me, there's tons to do.
+这个应用是[开源的](https://github.com/home-assistant/home-assistant-iOS)，自从几个月前我第一次准备将其提交给 Apple 审核以来就一直如此。我邀请 Swift 开发者们来和我一起构建它。相信我，有大量的事情要做。
 
-**1 year and 22 days ago, on March 25th, 2016 I began work on Home Assistant for iOS.**
+**1 年零 22 天前，2016 年 3 月 25 日，我开始开发 Home Assistant for iOS。**
 
-**Today, April 16th, 2017, I am _extremely_ excited to announce that Home Assistant for iOS has been approved by Apple and is now available to download for ~~a monthly subscription starting at $9.99~~ free! (had to get a joke in here somewhere!) on the iOS App Store in every country.**
+**今天，2017 年 4 月 16 日，我 _非常_ 激动地宣布，Home Assistant for iOS 已通过 Apple 审核，现在可以在所有国家的 iOS App Store 上下载了，价格是~~每月 9.99 美元起的订阅~~免费！（总得在哪儿开个玩笑吧！）**
 
 <p style="text-align: center;"><a target="_blank" href="https://itunes.apple.com/us/app/home-assistant-open-source-home-automation/id1099568401?mt=8" style="display:inline-block;overflow:hidden;background:url(//linkmaker.itunes.apple.com/assets/shared/badges/en-us/appstore-lrg.svg) no-repeat;width:135px;height:40px;background-size:contain;"></a></p>
 
-_Please note, you must have Home Assistant 0.42.4 or later installed for the app to function properly._
+_请注意，您必须安装 Home Assistant 0.42.4 或更高版本，应用才能正常运行。_
 
-Thanks for everything so far, I'm looking forward to the road that lies ahead for Home Assistant on iOS!
-
+感谢大家迄今为止的一切支持，我期待着 Home Assistant on iOS 前方的道路！

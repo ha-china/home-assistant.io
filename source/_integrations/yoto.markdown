@@ -1,57 +1,57 @@
 ---
-description: Instructions on how to integrate Yoto players with Home Assistant.
+description: 有关如何将 Yoto 播放器与 Home Assistant 集成的说明。
 ha_release: 2026.6
 ha_domain: yoto
 ---
 
-The **Yoto** {% term integration %} lets you control your [Yoto](https://yotoplay.com) audio players from Home Assistant. You can play and pause cards, change the volume, skip tracks, seek within a track, see what is currently playing, and browse your card library to start a specific card, chapter, or track. You can also monitor each player's battery level, what content source it is playing from, and its current day or night mode.
+**Yoto** {% term integration %} 让您可以从 Home Assistant 控制 [Yoto](https://yotoplay.com) 音频播放器。您可以播放和暂停卡片、调节音量、跳过曲目、在曲目内快进快退、查看当前正在播放的内容，以及浏览您的卡片库以启动特定的卡片、章节或曲目。您还可以监控每个播放器的电池电量、正在播放的内容来源，以及其当前的日间或夜间模式。
 
-The integration talks to the official Yoto cloud over OAuth2 and receives playback updates over MQTT, so changes that happen on a player, including when it goes online or offline, show up in Home Assistant almost immediately.
+该集成通过 OAuth2 与官方 Yoto 云通信，并通过 MQTT 接收播放更新，因此在播放器上发生的变化（包括播放器上线或离线）几乎会立即显示在 Home Assistant 中。
 
-With your players connected, you can fold them into your everyday routines. For example, you can start a calming card at bedtime or pause playback automatically when everyone leaves the house. You can also get a notification when a player's battery is running low.
+将播放器连接后，您可以将它们融入日常例程。例如，您可以在睡前启动一张舒缓的卡片，或在所有人离开家时自动暂停播放。您还可以在播放器电量不足时收到通知。
 
-## Supported devices
+## 支持的设备
 
-The following Yoto players are known to be supported:
+以下 Yoto 播放器已知受支持：
 
-- Yoto Player (2nd gen)
-- Yoto Player (3rd gen)
-- Yoto Player (4th gen)
+- Yoto Player（第 2 代）
+- Yoto Player（第 3 代）
+- Yoto Player（第 4 代）
 - Yoto Mini
-- Yoto Mini (4th gen)
+- Yoto Mini（第 4 代）
 
-## Prerequisites
+## 前提条件
 
-To use the integration, you need a Yoto account with at least one player linked in the Yoto app.
+要使用该集成，您需要一个 Yoto 账户，并且在 Yoto 应用中至少关联了一台播放器。
 
 {% include integrations/config_flow.md %}
 
-During setup, Home Assistant opens the Yoto authorization page so you can grant access. After you approve, Home Assistant creates one {% term device %} for every Yoto player in your family, each with its media player, sensors, and other {% term entity entities %}.
+在设置过程中，Home Assistant 会打开 Yoto 授权页面，以便您授予访问权限。批准后，Home Assistant 会为家庭中的每台 Yoto 播放器创建一个 {% term device %}，每个设备都包含其媒体播放器、传感器和其他 {% term entity entities %}。
 
-## Supported functionality
+## 支持的功能
 
-### Media player
+### 媒体播放器
 
-The integration provides one media player entity per Yoto player. Each entity supports:
+该集成为每台 Yoto 播放器提供一个媒体播放器实体。每个实体支持：
 
-- Play, pause, and stop
-- Skip to the previous or next track
-- Seek to a position within the current track
-- Set the volume directly, or step up and down in the 16 hardware steps the player uses
-- Show the currently playing track title, the card title and author, and the card cover art as media artwork
-- Browse your Yoto card library and start playback of a card, chapter, or track
+- 播放、暂停和停止
+- 跳到上一首或下一首曲目
+- 在当前曲目内定位到某个位置
+- 直接设置音量，或按播放器使用的 16 级硬件音量逐级调节
+- 显示当前播放的曲目名称、卡片名称和作者，并将卡片封面作为媒体插图显示
+- 浏览您的 Yoto 卡片库并开始播放卡片、章节或曲目
 
-Yoto players cannot be powered on or woken remotely. While a player is offline, its media player, sensors, and binary sensors show as unavailable. The day and night mode settings stay available, because they come from the Yoto cloud rather than the player.
+Yoto 播放器无法远程开机或唤醒。当播放器离线时，其媒体播放器、传感器和二进制传感器会显示为不可用。日间和夜间模式设置仍然可用，因为它们来自 Yoto 云而非播放器本身。
 
-To browse your Yoto card library, open the {% term "more info dialog" %} of the Yoto player and select the browse media button. From there, you can select a card, chapter, or track to start playback.
+要浏览您的 Yoto 卡片库，请打开 Yoto 播放器的 {% term "more info dialog" %}，然后选择浏览媒体按钮。在那里，您可以选择一张卡片、章节或曲目来开始播放。
 
-To start playback from a script or automation, call the [`media_player.play_media`](/integrations/media_player/#action-media_playerplay_media) action with `media_content_type: music` and a `yoto://` URI:
+要从脚本或自动化中开始播放，请调用 [`media_player.play_media`](/integrations/media_player/#action-media_playerplay_media) 动作，并使用 `media_content_type: music` 和一个 `yoto://` URI：
 
-- `yoto://card/<card_id>` plays the card, honoring its own resume setting.
-- `yoto://card/<card_id>/<chapter_key>` plays the chapter from its first track.
-- `yoto://card/<card_id>/<chapter_key>/<track_key>` plays the track from the start.
+- `yoto://card/<card_id>` 播放该卡片，并遵循其自身的续播设置。
+- `yoto://card/<card_id>/<chapter_key>` 从第一章开始播放该章节。
+- `yoto://card/<card_id>/<chapter_key>/<track_key>` 从头开始播放该曲目。
 
-The URI is case-sensitive. When picking a card in the media browser, the corresponding URI is the value passed to `media_content_id`.
+URI 区分大小写。在媒体浏览器中选择卡片时，对应的 URI 就是传递给 `media_content_id` 的值。
 
 ```yaml
 action: media_player.play_media
@@ -62,61 +62,61 @@ data:
   media_content_id: "yoto://card/abc123/01/02"
 ```
 
-### Time
+### 时间
 
-Yoto players can switch between a day display and a night display. Set when each mode starts:
+Yoto 播放器可以在日间显示和夜间显示之间切换。设置每种模式的开始时间：
 
-- **Day mode start**: The time the player switches to day mode.
-- **Night mode start**: The time the player switches to night mode.
+- **日间模式开始时间**：播放器切换到日间模式的时间。
+- **夜间模式开始时间**：播放器切换到夜间模式的时间。
 
-### Numbers
+### 数字
 
-Set the display brightness and volume limit for each mode:
+设置每种模式的显示亮度和音量限制：
 
-- **Day mode brightness**: The display brightness in day mode, from 0% to 100%. Unavailable while day mode uses automatic brightness.
-- **Night mode brightness**: The display brightness in night mode, from 0% to 100%. Unavailable while night mode uses automatic brightness.
-- **Day mode maximum volume**: The highest volume the player can reach in day mode, from 0 to 16.
-- **Night mode maximum volume**: The highest volume the player can reach in night mode, from 0 to 16.
+- **日间模式亮度**：日间模式下的显示亮度，范围为 0% 到 100%。当日间模式使用自动亮度时不可用。
+- **夜间模式亮度**：夜间模式下的显示亮度，范围为 0% 到 100%。当夜间模式使用自动亮度时不可用。
+- **日间模式最大音量**：日间模式下播放器可达到的最高音量，范围为 0 到 16。
+- **夜间模式最大音量**：夜间模式下播放器可达到的最高音量，范围为 0 到 16。
 
-### Selects
+### 选择
 
-Set the player's ambient light color for each mode, picked from a fixed palette. Available on players with an ambient light:
+设置播放器在每种模式下的氛围灯颜色，可从固定调色板中选择。适用于带有氛围灯的播放器：
 
-- **Day mode color**: The ambient light color in day mode.
-- **Night mode color**: The ambient light color in night mode.
+- **日间模式颜色**：日间模式下的氛围灯颜色。
+- **夜间模式颜色**：夜间模式下的氛围灯颜色。
 
-### Switches
+### 开关
 
-Turn the following player settings on or off:
+打开或关闭以下播放器设置：
 
-- **Bluetooth pairing**: Enables Bluetooth so you can pair an audio device.
-- **Maximum headphone volume**: Limits the volume when headphones are connected.
-- **Day mode automatic brightness**: Automatically adjusts the display brightness in day mode (only available on players with a light sensor). Turning this off sets the brightness to 100%.
-- **Night mode automatic brightness**: Automatically adjusts the display brightness in night mode (only available on players with a light sensor). Turning this off sets the brightness to 100%.
+- **蓝牙配对**：启用蓝牙，以便您可以配对音频设备。
+- **耳机最大音量**：限制连接耳机时的音量。
+- **日间模式自动亮度**：在日间模式下自动调节显示亮度（仅适用于带有光线传感器的播放器）。关闭此选项会将亮度设置为 100%。
+- **夜间模式自动亮度**：在夜间模式下自动调节显示亮度（仅适用于带有光线传感器的播放器）。关闭此选项会将亮度设置为 100%。
 
-### Binary sensors
+### 二进制传感器
 
-Each Yoto player also provides several binary sensors:
+每台 Yoto 播放器还提供多个二进制传感器：
 
-- **Charging**: whether the player's battery is charging.
-- **Headphones**: whether headphones are connected to the player.
-- **Bluetooth audio**: whether a Bluetooth audio device is connected to the player.
+- **充电中**：播放器电池是否正在充电。
+- **耳机**：是否有耳机连接到播放器。
+- **蓝牙音频**：是否有蓝牙音频设备连接到播放器。
 
-### Sensors
+### 传感器
 
-Each Yoto player also provides several sensors:
+每台 Yoto 播放器还提供多个传感器：
 
-- **Battery**: the player's battery charge.
-- **Content source**: what the player is playing from, such as a physical card, the app, or streaming content.
-- **Day mode**: the player's current mode (day or night).
+- **电池**：播放器的电池电量。
+- **内容来源**：播放器正在从何处播放，例如实体卡片、应用或流媒体内容。
+- **日间模式**：播放器当前的模式（日间或夜间）。
 
-## Examples
+## 示例
 
-Here are a few ways to use your Yoto players in automations.
+以下是在自动化中使用 Yoto 播放器的几种方式。
 
-### Play a card from a bedside button
+### 通过床头按钮播放卡片
 
-Pair a wireless button with a player so a card starts on demand, for example a bedtime story at the press of a button by the bed. The easiest way to set this up is in the automation editor: add your button as the trigger, then add the action that plays the card. The exact trigger depends on your button. The example below uses a button that exposes an event entity. Replace the card ID with one from your own library by browsing it in the media browser and copying the `media_content_id` of the card you want.
+将无线按钮与播放器配对，以便按需启动卡片，例如按一下床边的按钮就播放睡前故事。最简单的设置方法是在自动化编辑器中：将您的按钮添加为触发器，然后添加播放卡片的动作。具体的触发器取决于您的按钮。下面的示例使用一个提供事件实体的按钮。通过在媒体浏览器中浏览您自己的卡片库并复制所需卡片的 `media_content_id`，将卡片 ID 替换为您自己卡片库中的 ID。
 
 ```yaml
 automation:
@@ -133,9 +133,9 @@ automation:
           media_content_id: "yoto://card/abc123"
 ```
 
-### Set a later wake-up time on weekends
+### 在周末设置更晚的唤醒时间
 
-Each player has a **Day mode start** time entity that controls when it switches to day mode. This automation changes that time so the player lights up later on weekends. Just after midnight, it sets the day mode start to 8:00 AM on Saturday and Sunday, and back to 7:00 AM on the other days.
+每台播放器都有一个 **日间模式开始时间** 时间实体，用于控制其切换到日间模式的时间。此自动化会更改该时间，使播放器在周末更晚亮起。在午夜刚过时，它会在周六和周日将日间模式开始时间设置为上午 8:00，在其他日子恢复为上午 7:00。
 
 ```yaml
 automation:
@@ -163,9 +163,9 @@ automation:
               time: "07:00:00"
 ```
 
-### Notify when the battery is low
+### 电量不足时通知
 
-This automation sends a notification to your phone when a player's battery drops below 20%.
+当播放器的电量低于 20% 时，此自动化会向您的手机发送通知。
 
 ```yaml
 automation:
@@ -180,42 +180,42 @@ automation:
           message: "The Yoto player battery is below 20%."
 ```
 
-## Data updates
+## 数据更新
 
-The integration updates each Yoto player's data in three ways:
+该集成通过三种方式更新每台 Yoto 播放器的数据：
 
-- Media player and playback state are pushed live over MQTT, so play, pause, volume, and track changes appear in Home Assistant right away. A player going online or offline is pushed the same way, so its media player, sensors, and binary sensors switch to available or unavailable instantly.
-- Sensor values are refreshed every minute, when the integration requests a status snapshot from each player.
-- Configuration, such as the day and night mode settings, is refreshed from the Yoto cloud through {% term polling %} every 5 minutes. This is also when newly linked players are added.
+- 媒体播放器和播放状态通过 MQTT 实时推送，因此播放、暂停、音量和曲目更改会立即显示在 Home Assistant 中。播放器上线或离线也以相同方式推送，因此其媒体播放器、传感器和二进制传感器会立即切换为可用或不可用。
+- 传感器值每分钟刷新一次，此时集成会向每台播放器请求状态快照。
+- 配置（例如日间和夜间模式设置）通过 {% term polling %} 每 5 分钟从 Yoto 云刷新一次。新关联的播放器也会在此期间被添加。
 
-## Known limitations
+## 已知限制
 
-- Yoto players cannot be powered on or off from Home Assistant.
+- 无法从 Home Assistant 开启或关闭 Yoto 播放器。
 
-## Troubleshooting
+## 故障排除
 
-### The media player and sensors show as unavailable
+### 媒体播放器和传感器显示为不可用
 
-To save battery, a Yoto player turns itself off after a period of inactivity. While it is off, it disconnects from the Yoto cloud, so its media player, sensors, and binary sensors show as unavailable in Home Assistant. The day and night mode settings stay available. To bring the rest back, wake the player by pressing a button on it or inserting a card, or plug it into power to keep it awake.
+为了节省电量，Yoto 播放器会在一段时间不活动后自动关机。关机期间，它会与 Yoto 云断开连接，因此其媒体播放器、传感器和二进制传感器在 Home Assistant 中显示为不可用。日间和夜间模式设置仍然可用。要让其他功能恢复，请按播放器上的按钮或插入卡片来唤醒播放器，或将其接通电源以保持唤醒状态。
 
-### Home Assistant asks you to sign in again
+### Home Assistant 要求您重新登录
 
-Access to your Yoto account can expire or be revoked, for example if you change your Yoto password. When that happens, Home Assistant starts a reauthentication flow and shows a notification. Follow the prompts to sign in again and restore the connection.
+对您 Yoto 账户的访问权限可能会过期或被撤销，例如当您更改了 Yoto 密码时。发生这种情况时，Home Assistant 会启动重新认证流程并显示通知。按照提示重新登录以恢复连接。
 
-### Playback controls do not respond
+### 播放控制无响应
 
-Yoto players cannot be powered on remotely, so playback actions have no effect while a player is off or disconnected. Wake the player by pressing a button on it or inserting a card, then try again.
+Yoto 播放器无法远程开机，因此在播放器关机或断开连接时，播放操作不会生效。请按播放器上的按钮或插入卡片来唤醒播放器，然后重试。
 
-## Development and testing with your own client ID
+## 使用您自己的客户端 ID 进行开发和测试
 
-Only follow these steps if you need to use your own OAuth application, like when you are developing or testing the integration.
+仅当您需要使用自己的 OAuth 应用程序（例如在开发或测试该集成时）时，才需要执行以下步骤。
 
 {% details "Set up your own client ID" icon="mdi:account-key" %}
 
-To set up the integration with your own development credentials, create a **Confidential Client** application in the [Yoto developer dashboard](https://dashboard.yoto.dev/) with the following settings:
+要使用您自己的开发凭据设置该集成，请在 [Yoto 开发者仪表盘](https://dashboard.yoto.dev/) 中创建一个 **Confidential Client** 应用程序，并使用以下设置：
 
-1. Under **Allowed Callback URLs**, enter `https://my.home-assistant.io/redirect/oauth`.
-2. Under **Scopes**, select:
+1. 在 **Allowed Callback URLs** 下，输入 `https://my.home-assistant.io/redirect/oauth`。
+2. 在 **Scopes** 下，选择：
    - `offline_access`
    - `family:view`
    - `family:devices:view`
@@ -224,16 +224,16 @@ To set up the integration with your own development credentials, create a **Conf
    - `family:library:view`
    - `user:content:view`
    - `user:icons:manage`
-3. Copy the **Client ID** and **Client secret**, and add them as [Application Credentials](/integrations/application_credentials/) before starting the integration setup.
+3. 复制 **Client ID** 和 **Client secret**，并在开始集成设置之前将它们添加为[应用程序凭据](/integrations/application_credentials/)。
 
-For more details, see the [Yoto Developers documentation](https://yoto.dev/get-started/start-here/).
+更多详情，请参阅 [Yoto Developers 文档](https://yoto.dev/get-started/start-here/)。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After removing the integration, you can also delete the developer application you created on the Yoto developer portal if you no longer need it.
+移除集成后，如果您不再需要，还可以删除在 Yoto 开发者门户上创建的开发者应用程序。

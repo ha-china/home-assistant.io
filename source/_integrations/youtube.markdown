@@ -1,30 +1,30 @@
 ---
-description: Instructions on how to integrate YouTube within Home Assistant.
+description: 如何在 Home Assistant 中集成 YouTube 的说明。
 ha_release: '2023.6'
 ha_domain: youtube
 api: YouTube Data API v3
 api_link: https://console.cloud.google.com/apis/library/youtube.googleapis.com
 ---
 
-The **YouTube** {% term integration %} allows you to connect YouTube channels to Home Assistant.
+**YouTube** {% term integration %} 允许您将 YouTube 频道连接到 Home Assistant。
 
-For every channel you add, it will create sensors for:
+对于您添加的每个频道，它将创建以下传感器：
 
-- Views count
-- Subscriber count
-- Video count
-- The latest upload (videos and Shorts)
-- The latest uploaded Short
-- The latest uploaded video (excludes Shorts)
+- 观看次数
+- 订阅者数量
+- 视频数量
+- 最新上传（视频和 Shorts）
+- 最新上传的 Short
+- 最新上传的视频（不包括 Shorts）
 
-## Prerequisites
+## 前提条件
 
-To be able to configure the {% term integration %}, you need to have a YouTube channel.
-To learn how to create one, refer to the [YouTube documentation](https://support.google.com/youtube/answer/1646861).
+要能够配置该 {% term integration %}，您需要拥有一个 YouTube 频道。
+要了解如何创建频道，请参阅 [YouTube 文档](https://support.google.com/youtube/answer/1646861)。
 
-You need to configure developer credentials to allow Home Assistant to access your Google Account.
-These credentials are the same as the ones for [Nest](/integrations/nest), [Google Mail](/integrations/google_mail) and [Google Sheets](/integrations/google_sheets).
-These are not the same as the one for [Google Calendar](/integrations/google).
+您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。
+这些凭据与 [Nest](/integrations/nest)、[Google Mail](/integrations/google_mail) 和 [Google Sheets](/integrations/google_sheets) 所使用的凭据相同。
+它们与 [Google Calendar](/integrations/google) 所使用的凭据不同。
 
 {% include integrations/google_client_secret.md %}
 
@@ -32,8 +32,8 @@ These are not the same as the one for [Google Calendar](/integrations/google).
 
 {% include integrations/google_oauth.md %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+该集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

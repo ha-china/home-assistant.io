@@ -1,30 +1,30 @@
 ---
 title: "Hassbian 1.3 - A bit of a stretch"
-description: "Raspbian Stretch release of the HASSbian Raspberry Pi Image for Home Assistant"
+description: "基于 Raspbian Stretch 的 Home Assistant HASSbian Raspberry Pi 镜像发布"
 date: 2017-09-16 16:00:00 +0100
 date_formatted: "September 16, 2017"
 author: Fredrik Lindqvist
 categories: Technology
 ---
 
-This new release finally brings us the release of Hassbian based on the release of Raspbian Stretch. The most significant change with this is that we now run Home Assistant on Python 3.5.
-Other than that the changes are mostly to our tool `hassbian-config`.
+这个新版本终于为我们带来了基于 Raspbian Stretch 的 Hassbian 发布。其中最重要的变化是，我们现在在 Python 3.5 上运行 Home Assistant。
+除此之外，改动主要集中在我们工具 `hassbian-config` 上。
 
 ### Hassbian-config
 
-To allow you to customize your installation further, we have made a few additions to our tool called `hassbian-config`. Majority of these changes where contributed by [@Ludeeus][ludeeus].
+为了让您能够进一步自定义安装，我们对名为 `hassbian-config` 的工具做了一些新增功能。这些改动大部分由 [@Ludeeus][ludeeus] 贡献。
 
-#### Upgrade scripts
+#### 升级脚本
 
-[@Ludeeus][ludeeus] contributed the possibility to run upgrade scripts to the `hassbian-config` tool.
+[@Ludeeus][ludeeus] 为 `hassbian-config` 工具贡献了运行升级脚本的功能。
 
- - Upgrade Hassbian: Upgrades packages of the base operating system. Contributed by [@Landrash][landrash].
- - Upgrade Hassbian-script: Downloads and upgrades the latest release of Hassbian-scripts. Contributed by [@Ludeeus][ludeeus].
- - Upgrade Home-assistant: Upgrades the Home Assistant installation to the latest release. Contributed by [@Ludeeus][ludeeus].
+ - Upgrade Hassbian：升级基础操作系统的软件包。由 [@Landrash][landrash] 贡献。
+ - Upgrade Hassbian-script：下载并升级最新版本的 Hassbian-scripts。由 [@Ludeeus][ludeeus] 贡献。
+ - Upgrade Home-assistant：将 Home Assistant 安装升级到最新版本。由 [@Ludeeus][ludeeus] 贡献。
 
-To follow discussions about the development of the HASSbian image or to contribute join our [Discord chat server][discord-hassbian].
+要参与关于 HASSbian 镜像开发的讨论或做出贡献，请加入我们的 [Discord 聊天服务器][discord-hassbian]。
 
-To get started with the new image, check out the installation instructions on the installing Hassbian page.
+要开始使用新镜像，请查看 Hassbian 安装页面上的安装说明。
 
 [landrash]: http://github.com/landrash
 [ludeeus]: http://github.com/ludeeus

@@ -1,6 +1,6 @@
 ---
-title: "0.34: New Remote component, Websockets, Sonarr, GPSLogger"
-description: "Major improvements of HomeMatic, Tellstick, the HTTP component, and more."
+title: "0.34：新增 Remote 组件、Websockets、Sonarr、GPSLogger"
+description: "HomeMatic、Tellstick、HTTP 组件的重大改进，以及更多内容。"
 date: 2016-12-03 08:04:05 +0000
 date_formatted: "December 3, 2016"
 author: Fabian Affolter et al.
@@ -11,75 +11,75 @@ categories:
 og_image: /images/blog/2016-12-0.34/social.png
 ---
 
-Here we go... 0.34. Let's call it the "Santa Claus" release. Rudolph was faster than expected and there's lot's of goodies on the sleigh. Of course, more work on async programming done by [@pvizeli] and [@balloob], new components, new platforms, major improvements, and much more.
+来了……0.34。我们把它称为"圣诞老人"版本。鲁道夫比预期跑得更快，雪橇上装满了好东西。当然，还有 [@pvizeli] 和 [@balloob] 在异步编程方面的更多工作、新组件、新平台、重大改进等等。
 
 ### GPSLogger
 
-The work of [@dainok] let's you use your Android device, with the Geolocation feature enabled, to track itself using GPS or WiFi networks with the [GPSLogger](https://github.com/mendhak/gpslogger/releases) app. GPSLogger can use multiple sources: the passive one just get the latest Android known location, without activating GPS sensors or scanning for WiFi networks.
+[@dainok] 的工作让你可以在 Android 设备上启用地理定位功能，使用 [GPSLogger](https://github.com/mendhak/gpslogger/releases) 应用通过 GPS 或 WiFi 网络进行自我追踪。GPSLogger 可以使用多种数据源：被动模式只是获取 Android 最近一次已知的位置，而不会激活 GPS 传感器或扫描 WiFi 网络。
 
-###  Remote component
+###  Remote 组件
 
-The brand new [`remote`][remote] component made by [@iandday] will simplify the integration of all kinds of remote control units. The first platform for [Harmony][harmony] is included in this release.
+由 [@iandday] 制作的全新 [`remote`][remote] 组件将简化各种遥控设备的集成。本版本中包含了 [Harmony][harmony] 的第一个平台。
 
 ### HomeMatic
 
-The [HomeMatic][homematic] component has received some updates worth mentioning:
+[HomeMatic][homematic] 组件收到了一些值得一提的更新：
 
-- Additional services
-  - `reconnect`: Reconnect to your CCU/Homegear without restarting Home Assistant.
-  - `set_dev_value`: Manually control a device, even if it's not supported by Home Assistant yet.
-- Support for multiple HomeMatic hosts
-- Support for HomeMatic Wired (most devices) and HomeMatic IP (a few devices)
-- Various improvements and fixes, especially for HM-Sec-Key (KeyMatic)
+- 新增服务
+  - `reconnect`：无需重启 Home Assistant 即可重新连接到你的 CCU/Homegear。
+  - `set_dev_value`：手动控制设备，即使 Home Assistant 尚不支持该设备。
+- 支持多个 HomeMatic 主机
+- 支持 HomeMatic Wired（大多数设备）和 HomeMatic IP（少数设备）
+- 各种改进和修复，尤其是针对 HM-Sec-Key（KeyMatic）
 
-The support for multiple hosts is a result of allowing mixed configurations with wireless, wired, and IP devices. This has the drawback of making the update a breaking change (along with the renamed `set_value` service). However, the benefits and possibilities gained will be worth it.
+对多主机的支持是允许无线、有线和 IP 设备混合配置的结果。这带来的缺点是使本次更新成为破坏性变更（连同重命名的 `set_value` 服务）。不过，所获得的收益和可能性将是值得的。
 
 ### Websocket API
 
-This release includes a new [websockets][websockets] based API by [@balloob] to power the next generation of Home Assistant frontends. The current frontend has been partly migrated to use it and will be further migrated in the future.
+本版本包含了由 [@balloob] 开发的基于 [websockets][websockets] 的新 API，用于驱动下一代 Home Assistant 前端。当前前端已部分迁移以使用它，未来还将进一步迁移。
 
-## All changes
+## 所有变更
 
-- New services and improved device support for [HomeMatic][homematic] ([@pvizeli], [@danielperna84])
-- Device tracker: New support for [GPSLogger][gpslogger] ([@dainok])
-- Sensor: Support for [Sonarr][sonarr] ([@hborawski])
-- Sensor: [World Air Quality Index][waqi] sensor ([@valentinalexeev], [@fabaff])
-- Sensor: Support for [Dutch Smart Meter Requirements][dsmr] ([@aequitas])
-- Switch: Hook support by hooksmarthome.com ([@dasos])
-- Camera: Integration for [Nest cameras][nest-cam] ([@technicalpickles])
-- Light: Support for light effects ([@Diaoul])
-- Sensor: New [Threshold][threshold] sensor ([@fabaff])
-- Media player: New [DuneHD][dunehd] integration([@valentinalexeev])
-- Media player: Controlling support for [Philips TVs][philips] ([@aequitas])
-- Camera: Support for [Amcrest][amcrest] cameras ([@tchellomello])
-- Sensor: Monitoring support for [Network UPS Tools (NUT)][nut] ([@mezz64])
+- 为 [HomeMatic][homematic] 新增服务并改进设备支持（[@pvizeli], [@danielperna84]）
+- 设备追踪器：新增对 [GPSLogger][gpslogger] 的支持（[@dainok]）
+- 传感器：支持 [Sonarr][sonarr]（[@hborawski]）
+- 传感器：[世界空气质量指数][waqi] 传感器（[@valentinalexeev], [@fabaff]）
+- 传感器：支持 [荷兰智能电表要求][dsmr]（[@aequitas]）
+- 开关：hooksmarthome.com 提供的 Hook 支持（[@dasos]）
+- 摄像头：[Nest 摄像头][nest-cam] 集成（[@technicalpickles]）
+- 灯光：支持灯光效果（[@Diaoul]）
+- 传感器：新增 [Threshold][threshold] 传感器（[@fabaff]）
+- 媒体播放器：新增 [DuneHD][dunehd] 集成（[@valentinalexeev]）
+- 媒体播放器：支持控制 [Philips 电视][philips]（[@aequitas]）
+- 摄像头：支持 [Amcrest][amcrest] 摄像头（[@tchellomello]）
+- 传感器：支持监控 [Network UPS Tools (NUT)][nut]（[@mezz64]）
 
-- Mediap player - Denon: Source selection support ([@Gilles95])
-- Sensor - MinMax: Precision now configurable ([@exxamalte])
-- Tellstick: Massive [improvement][tellstick] ([@magicus])
-- Light - Osram: New requirement ([@tfriedel])
-- Sensor - Systemmonitor: Support for removable network adapters ([@mnoorenberghe])
-- LiteJet: New trigger option ([@joncar])
-- Media player - Bose: Add Bose SoundTouch device support ([@CharlesBlonde])
-- HTTP: Re-organisation and [websockets] support ([@balloob])
-- HTTP: Advanced [IP filtering][filtering] ([@vkorn])
-- Sensor - KNX: Fix unit of mesaurement ([@cyberjunky])
-- Climate: New precision properties ([@sdague])
-- Sensor - TEMPer: Reset [devices][temper] on address change ([@vemek])
-- Core: Color names now follow w3.org recommandations ([@srcLurker])
-- Updater: Robustness improvements ([@balloob]])
-- Media player - MPD: Reconnect to daemon ([@janLo])
-- Device tracker: Fall-back for MAC address lookup ([@aequitas])
-- Sensor - Efergy: Get the amount of [energy consumed][efergy] ([@gonzalezcalleja])
-- Zeroconf: Fix for IPv6 support ([@rcloran])
-- Minor and not so minor features and bug fixes by [@turbokongen], [@sdague], [@pvizeli], [@fabaff], [@chapple], [@mweinelt], [@Khabi], [@balloob], [@mnestor], [@kellerza], [@Morrisai],
-[@michaelarnauts], [@tchellomello], [@lwis], [@bjarniivarsson], [@danielperna84], [@LinuxChristian], [@MartinHjelmare], [@dethpickle], [@jnewland], [@lichtteil], [@brandonweeks], [@partofthething], [@mnoorenberghe], [@bah2830], and [@albertoarias].
+- 媒体播放器 - Denon：支持音源选择（[@Gilles95]）
+- 传感器 - MinMax：精度现在可配置（[@exxamalte]）
+- Tellstick：大规模[改进][tellstick]（[@magicus]）
+- 灯光 - Osram：新增要求（[@tfriedel]）
+- 传感器 - Systemmonitor：支持可移动网络适配器（[@mnoorenberghe]）
+- LiteJet：新增触发器选项（[@joncar]）
+- 媒体播放器 - Bose：添加 Bose SoundTouch 设备支持（[@CharlesBlonde]）
+- HTTP：重组并支持 [websockets]（[@balloob]）
+- HTTP：高级 [IP 过滤][filtering]（[@vkorn]）
+- 传感器 - KNX：修复测量单位（[@cyberjunky]）
+- 温控：新增精度属性（[@sdague]）
+- 传感器 - TEMPer：在地址变更时重置[设备][temper]（[@vemek]）
+- 核心：颜色名称现在遵循 w3.org 的建议（[@srcLurker]）
+- 更新器：健壮性改进（[@balloob]]）
+- 媒体播放器 - MPD：重新连接到守护进程（[@janLo]）
+- 设备追踪器：MAC 地址查询的回退机制（[@aequitas]）
+- 传感器 - Efergy：获取[已消耗电量][efergy]（[@gonzalezcalleja]）
+- Zeroconf：修复 IPv6 支持（[@rcloran]）
+- 由 [@turbokongen], [@sdague], [@pvizeli], [@fabaff], [@chapple], [@mweinelt], [@Khabi], [@balloob], [@mnestor], [@kellerza], [@Morrisai],
+[@michaelarnauts], [@tchellomello], [@lwis], [@bjarniivarsson], [@danielperna84], [@LinuxChristian], [@MartinHjelmare], [@dethpickle], [@jnewland], [@lichtteil], [@brandonweeks], [@partofthething], [@mnoorenberghe], [@bah2830], 和 [@albertoarias] 贡献的或大或小的功能和错误修复。
 
-### Release 0.34.1 - December 4
+### 0.34.1 版本 - 12 月 4 日
 
-This release has a bunch of bug fixes including a big one: emulated_hue will now work with Google Home! We usually reserve patch releases for small bug fixes but we considered this more impactful bug fix so important that we're including it now instead of having people wait two weeks.
+本版本包含一系列错误修复，其中包括一个重大修复：emulated_hue 现在可以与 Google Home 一起工作了！我们通常将补丁版本保留给小的错误修复，但我们认为这个影响较大的错误修复非常重要，因此现在就包含它，而不是让人们再等两周。
 
-To make the fix backwards compatible (it is a patch release after all) you will have to add two new configuration option to emulated_hue to have it work with Google Home:
+为了使修复向后兼容（毕竟这是一个补丁版本），你需要在 emulated_hue 中添加两个新的配置选项，才能使其与 Google Home 一起工作：
 
 ```yaml
 emulated_hue:
@@ -88,59 +88,59 @@ emulated_hue:
   listen_port: 80
 ```
 
-We are working on a better solution for 0.35.
+我们正在为 0.35 开发更好的解决方案。
 
-- Fix emulated_hue with Google Home ([@balloob])
-- Fix Sonos invalid config error ([@pvizeli])
-- Fix Synology DSM doing I/O inside event loop ([@balloob])
-- Fix Nest camera issues ([@technicalpickles])
-- Fix occasional hangs in Homematic ([@pvizeli])
-- Revert TP-Link upgrade to fix issues ([@mweinelt])
-- Fix CORS ([@balloob])
+- 修复 emulated_hue 与 Google Home 的问题（[@balloob]）
+- 修复 Sonos 无效配置错误（[@pvizeli]）
+- 修复 Synology DSM 在事件循环内进行 I/O 操作的问题（[@balloob]）
+- 修复 Nest 摄像头问题（[@technicalpickles]）
+- 修复 Homematic 偶尔卡死的问题（[@pvizeli]）
+- 回退 TP-Link 升级以修复问题（[@mweinelt]）
+- 修复 CORS（[@balloob]）
 
-### Release 0.34.2 - December 5
+### 0.34.2 版本 - 12 月 5 日
 
-- Fix Nest interpreting Celsius as Fahrenheit and converting it ([@balloob])
-- Fix Nest sensor platforms throwing errors ([@technicalpickles])
-- Frontend will now always show persistent_notification and configurator entities even if not part of the active view ([@balloob])
-- Fixed media player cards taking up unnecessary space ([@balloob])
+- 修复 Nest 将摄氏度误认为华氏度并进行转换的问题（[@balloob]）
+- 修复 Nest 传感器平台抛出错误的问题（[@technicalpickles]）
+- 前端现在始终显示 persistent_notification 和 configurator 实体，即使它们不属于当前活动视图（[@balloob]）
+- 修复媒体播放器卡片占用不必要空间的问题（[@balloob]）
 
-### Release 0.34.3 - December 6
+### 0.34.3 版本 - 12 月 6 日
 
- - Fix Hook connections ([@dasos])
- - Fix random websocket connections ([@balloob])
- - Fix Google Home sometimes not finding our emulated_hue ([@jawilson])
- - Fix EnOcean config validation ([@rubund])
+ - 修复 Hook 连接（[@dasos]）
+ - 修复随机的 websocket 连接（[@balloob]）
+ - 修复 Google Home 有时找不到我们的 emulated_hue 的问题（[@jawilson]）
+ - 修复 EnOcean 配置验证（[@rubund]）
 
-### Release 0.34.4 - December 7
+### 0.34.4 版本 - 12 月 7 日
 
- - Fix InfluxDB without authentication ([@balloob])
- - Fix Kodi without authentication ([@balloob])
- - Fix incorrect caching of /api/error_log ([@armills])
- - Fix incorrect ordering of service calls which could cause delays between turning on multiple entities ([@balloob])
- - Fix Nest Climate temperature issues ([@technicalpickles])
+ - 修复无身份验证的 InfluxDB（[@balloob]）
+ - 修复无身份验证的 Kodi（[@balloob]）
+ - 修复 /api/error_log 的错误缓存（[@armills]）
+ - 修复服务调用的错误顺序，该问题可能导致开启多个实体之间出现延迟（[@balloob]）
+ - 修复 Nest 温控温度问题（[@technicalpickles]）
 
-### Release 0.34.5 - December 12
+### 0.34.5 版本 - 12 月 12 日
 
- - Fix Nest sensors doing I/O inside event loop ([@balloob])
- - Fix Nest version bump not triggering re-install ([@EarthlingRich])
- - Fix Nest cameras without activity zones ([@technicalpickles])
- - Fix Plex doing I/O inside event loop ([@balloob])
+ - 修复 Nest 传感器在事件循环内进行 I/O 操作的问题（[@balloob]）
+ - 修复 Nest 版本升级未触发重新安装的问题（[@EarthlingRich]）
+ - 修复没有活动区域的 Nest 摄像头（[@technicalpickles]）
+ - 修复 Plex 在事件循环内进行 I/O 操作的问题（[@balloob]）
 
-### Backward-incompatible changes
+### 向后不兼容的变更
 
-- The [HomeMatic][homematic] component now uses a different syntax for hosts and the `set_value` service has been renamed.
-- All [RFXtrx][rfxtrx] sensors will get a new entity ID.
-- The frontend now uses websockets. If you run a server in front of Home Assistant, you will have to update your config (example [nginx][nginx])
-- [Nest][nest] contains changes which will require your attention.
+- [HomeMatic][homematic] 组件现在对主机使用不同的语法，并且 `set_value` 服务已被重命名。
+- 所有 [RFXtrx][rfxtrx] 传感器将获得新的实体 ID。
+- 前端现在使用 websockets。如果你在 Home Assistant 前面运行了一个服务器，你将需要更新你的配置（示例见 [nginx][nginx]）
+- [Nest][nest] 包含一些需要你注意的变更。
 
-### If you need help...
+### 如果你需要帮助……
 
-...don't hesitate to use our [Forum](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use these communication channels. Thanks.
+……请随时使用我们的[论坛](https://community.home-assistant.io/)或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议你使用这些沟通渠道。谢谢。
 
-### Reporting Issues
+### 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 [@EarthlingRich]: https://github.com/EarthlingRich
 [@armills]: https://github.com/armills

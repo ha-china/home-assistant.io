@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to set up Yeelight Sunflower hub and bulbs within Home Assistant.
+description: 在 Home Assistant 中设置 Yeelight Sunflower 网关和灯泡的说明。
 ha_release: 0.39
 ha_domain: yeelightsunflower
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Yeelight Sunflower** {% term integration %} allows you to control your Yeelight Sunflower light bulbs with Home Assistant.
+**Yeelight Sunflower** {% term integration %} 允许您通过 Home Assistant 控制 Yeelight Sunflower 灯泡。
 
 {% note %}
-The "Yeelight Sunflower" bulbs are not the same as the "Yeelight WiFi" bulbs.
+"Yeelight Sunflower" 灯泡与 "Yeelight WiFi" 灯泡并不相同。
 {% endnote %}
 
-To enable your lights, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用您的灯具，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -25,11 +25,11 @@ light:
 
 {% configuration %}
 host:
-  description: IP address of your Yeelight Sunflower hub.
+  description: 您的 Yeelight Sunflower 网关的 IP 地址。
   required: true
   type: string
 {% endconfiguration %}
 
 {% note %}
-When the hub is loaded, your lights will appear as devices with their Zigbee IDs as part of the entity name.
+当网关加载后，您的灯具将显示为设备，其实体名称中会包含它们的 Zigbee ID。
 {% endnote %}

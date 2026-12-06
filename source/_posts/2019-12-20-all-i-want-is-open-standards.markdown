@@ -9,34 +9,33 @@ author_twitter: balloob
 comments: true
 categories: Technology
 ---
+这一周非常忙碌，围绕 IoT 标准发布了许多公告，因此我想快速总结一下这些公告，以及它们可能对 Home Assistant 用户产生的影响。
 
-It's been a busy week with a lot of announcements around IoT standards, so I thought I would do a quick round up of them, and how it might impact Home Assistant users.
+## 新的 IoT 标准公布
 
-## New IoT standard announced
+由于已经有一段时间了，业界又宣布了一项创建名为 [Project Matter](https://buildwithmatter.com)（正式名称为："Connected Home over IP"）的新 IoT 标准的举措。我认为这个标准有几个值得关注的亮点：
 
-As it's been a while, the industry has announced yet a new effort to create a new IoT standard called [Project Matter](https://buildwithmatter.com) (formally called: 'Connected Home over IP'). I think that there are a few interesting bits to this standard:
+该标准将免收专利费。这一点意义重大，因为这意味着企业可以轻松地构建产品。以 Homekit 为例，它是一个优秀的基于 IP 的本地标准。但 Homekit 有严格的授权和专利费要求，这阻碍了它的广泛普及。
 
-The standard will be royalty-free. This is big, as it means that it will be easy for companies to build products. Take, for example, Homekit, which is a great IP-based local standard. Homekit has strict licensing and royalties, which prevented it from widespread adoption.
+新标准的规范将与该标准的开源实现同步编写。一旦全部完成，我们就能将这个实现集成到 Home Assistant 中。
 
-The new standard specification will be written in conjunction with building an open source implementation of the standard. Once it's all finished, we'll be able to integrate this implementation into Home Assistant.
+最后，Apple、Google 和 Amazon 都在认真参与，甚至贡献了各自的 IoT 标准来帮助启动这一规范。这大大提高了他们也将该标准集成到自己产品中的可能性。由于他们的产品无处不在，这意味着更多公司可能会采用该标准，从而使其得到广泛普及。
 
-Finally, Apple, Google and Amazon are seriously involved, even contributing their own IoT standards to help bootstrap this specification. This significantly increases the odds of them also integrating it into their products. Since their products are everywhere, it means that more companies might incorporate the standard and it can get widespread adoption.
-
-But don't hold your breath. Developing a standard takes time. They aim for a draft to be released at the end of 2020. And that's just the specification. Not any of the devices built with it. If (and that's a big IF) everything works out, expect this standard to get into your home in 2022.
+但别抱太大期望。制定标准需要时间。他们的目标是在 2020 年底发布草案。而这仅仅是规范本身，并不包括使用它构建的任何设备。如果（这是一个很大的"如果"）一切顺利，预计这个标准要到 2022 年才能进入你的家中。
 
 <!--more-->
 
-## Z-Wave to become an open standard
+## Z-Wave 将成为开放标准
 
-Silicon Labs and the Z-Wave Alliance have announced plans to [open up Z-Wave](https://news.silabs.com/2019-12-19-Silicon-Labs-and-Z-Wave-Alliance-Expand-Smart-Home-Ecosystem-by-Opening-Z-Wave-to-Silicon-and-Stack-Suppliers) in the second half of 2020. Among other things, this allows other companies to create Z-Wave radios, which could result in wider adoption and cheaper devices.
+Silicon Labs 和 Z-Wave Alliance 已宣布计划在 2020 年下半年[开放 Z-Wave](https://news.silabs.com/2019-12-19-Silicon-Labs-and-Z-Wave-Alliance-Expand-Smart-Home-Ecosystem-by-Opening-Z-Wave-to-Silicon-and-Stack-Suppliers)。除其他事项外，这将允许其他公司制造 Z-Wave 无线电设备，从而可能带来更广泛的普及和更便宜的设备。
 
-## Open Source HomeKit Accessory Development Kit
+## 开源 HomeKit 配件开发工具包
 
-As part of the Connected Home over IP announcement, Apple has released an [open source version](https://github.com/apple/HomeKitADK) of their Accessory Development Kit (ADK). The ADK allows devices to be controlled by HomeKit controllers like Home Assistant (and ok, iOS devices). The spec was already open and Home Assistant implements it via the [Homekit integration](/integrations/homekit/). Opening up the ADK still helps because it gives a reference implementation to see how the spec should work.
+作为 Connected Home over IP 公告的一部分，Apple 发布了其配件开发工具包（ADK）的[开源版本](https://github.com/apple/HomeKitADK)。ADK 允许设备被 HomeKit 控制器（如 Home Assistant，当然还有 iOS 设备）控制。该规范早已开放，Home Assistant 通过 [Homekit 集成](/integrations/homekit/)实现了它。开放 ADK 仍然很有帮助，因为它提供了一个参考实现，可以了解该规范应该如何运作。
 
-## Bonus: deCONZ hass.io add-on gets Ingress support
+## 附赠：deCONZ hass.io 附加组件获得 Ingress 支持
 
-It's not really related, but a little. deCONZ is Zigbee controller software that works with the Conbee Zigbee stick. It's a platinum Home Assistant integration and we've been working with [Phoscon](https://phoscon.de), the company behind deCONZ and Conbee, to add Ingress support to the Hass.io add-on.
+这其实关系不大，但也有一点关联。deCONZ 是与 Conbee Zigbee 棒配合使用的 Zigbee 控制器软件。它是一个白金级 Home Assistant 集成，我们一直在与 deCONZ 和 Conbee 背后的公司 [Phoscon](https://phoscon.de) 合作，为 Hass.io 附加组件添加 Ingress 支持。
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Wait... did I just release the deCONZ add-on 4.0 for <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> with Ingress support? 🎉<br><br>Thanks to <a href="https://twitter.com/phosconde?ref_src=twsrc%5Etfw">@phosconde</a> for solving the last issues in deCONZ 2.05.72, that allows for this awesomeness! <a href="https://t.co/t9aVNdLJEg">pic.twitter.com/t9aVNdLJEg</a></p>&mdash; Franck Nijhof (@Frenck) <a href="https://twitter.com/Frenck/status/1207770759273353231?ref_src=twsrc%5Etfw">December 19, 2019</a>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">等等……我刚刚是不是为 <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> 发布了支持 Ingress 的 deCONZ 附加组件 4.0？ 🎉<br><br>感谢 <a href="https://twitter.com/phosconde?ref_src=twsrc%5Etfw">@phosconde</a> 解决了 deCONZ 2.05.72 中的最后几个问题，才让这一切成为可能！ <a href="https://t.co/t9aVNdLJEg">pic.twitter.com/t9aVNdLJEg</a></p>&mdash; Franck Nijhof (@Frenck) <a href="https://twitter.com/Frenck/status/1207770759273353231?ref_src=twsrc%5Etfw">December 19, 2019</a>
 </blockquote>

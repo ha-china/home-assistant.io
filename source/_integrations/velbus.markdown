@@ -1,206 +1,206 @@
 ---
-description: Access and control your Velbus devices.
+description: 访问并控制您的 Velbus 设备。
 ha_release: '0.50'
 ha_domain: velbus
 ---
 
-The **Velbus** {% term integration %} is used to control [Velbus](https://www.velbus.eu/?lang=en) modules. It connects through a Velbus USB interface, a Velbus TCP/IP gateway, or [Velbus Manager](https://github.com/velbus/velbus-manager).
+**Velbus** {% term integration %} 集成用于控制 [Velbus](https://www.velbus.eu/?lang=en) 模块。它可以通过 Velbus USB 接口、Velbus TCP/IP 网关或 [Velbus Manager](https://github.com/velbus/velbus-manager) 进行连接。
 
-To use the Velbus integration, you need Velbus modules on the bus and one of these interfaces. Velbus Manager connects to the bus itself, over USB or TCP/IP, and Home Assistant connects to Velbus Manager. On Home Assistant OS, you can run it with the [Velbus Manager app](https://github.com/cereal2nd/hassio-velbus-manager).
+要使用 Velbus 集成，您需要在总线上有 Velbus 模块，并拥有上述接口之一。Velbus Manager 本身通过 USB 或 TCP/IP 连接到总线，而 Home Assistant 则连接到 Velbus Manager。在 Home Assistant OS 上，您可以通过 [Velbus Manager 应用](https://github.com/cereal2nd/hassio-velbus-manager) 运行它。
 
 {% include integrations/config_flow.md %}
 
-## Configuration parameters
+## 配置参数
 
-During setup you choose how Home Assistant connects to the bus:
+在设置过程中，您需要选择 Home Assistant 如何连接到总线：
 
 - USB
-- Via network connection (Velbus TCP/IP gateway)
-- Via Velbus Manager
+- 通过网络连接（Velbus TCP/IP 网关）
+- 通过 Velbus Manager
 
-A connection test runs for USB and network setups. Velbus Manager is added after a successful API connection. If setup succeeds, the integration is added to Home Assistant.
+USB 和网络设置会运行连接测试。Velbus Manager 在 API 连接成功后添加。如果设置成功，该集成将被添加到 Home Assistant。
 
 ### USB
 
-The USB connection is a way to connect to the Velbus bus. You will need a Velbus USB interface to connect to the bus. The USB interface is connected to the USB port of your Home Assistant device.
-The interface USB devices are automatically detected and shown in a list.
-Select the correct USB interface from the list and select **Submit**.
+USB 连接是一种连接 Velbus 总线的方式。您需要一个 Velbus USB 接口来连接到总线。USB 接口连接到 Home Assistant 设备的 USB 端口。
+接口的 USB 设备会被自动检测并显示在列表中。
+从列表中选择正确的 USB 接口，然后选择 **提交**。
 
-There will be a connection test to make sure the connection is working, and if it's working the integration will be added to Home Assistant.
+随后会进行连接测试以确保连接正常工作，如果连接正常，该集成将被添加到 Home Assistant。
 
 ### TCP/IP
 
-Use this when Home Assistant connects directly to a Velbus TCP/IP gateway on your network (for example VelServ, velbus-tcp, or a Signum with the Velbus TCP service).
+当 Home Assistant 直接连接到网络上的 Velbus TCP/IP 网关时使用此方式（例如 VelServ、velbus-tcp 或带有 Velbus TCP 服务的 Signum）。
 
 {% configuration_basic %}
 tls:
-    description: Enable TLS when the Velbus TCP/IP gateway requires a secure connection (typical for a Signum).
+    description: 当 Velbus TCP/IP 网关需要安全连接时启用 TLS（Signum 通常如此）。
 host:
-    description: IP address or hostname of the Velbus TCP/IP gateway.
+    description: Velbus TCP/IP 网关的 IP 地址或主机名。
 port:
-    description: TCP port of the Velbus gateway (often 27015 or 6000, depending on the product).
+    description: Velbus 网关的 TCP 端口（通常为 27015 或 6000，取决于产品）。
 password:
-    description: Gateway password, if the device uses Velbus TCP authentication.
+    description: 网关密码（如果设备使用 Velbus TCP 身份验证）。
 {% endconfiguration_basic %}
 
-#### Example: signum
+#### 示例：signum
 
-- tls: yes
-- host: your signum IP address
+- tls: 是
+- host: 您的 signum IP 地址
 - port: 27015
-- password: your signum password (if configured)
+- password: 您的 signum 密码（如果已配置）
 
-#### Example: velser
+#### 示例：velser
 
-- tls: no
-- host: your velser IP address
+- tls: 否
+- host: 您的 velser IP 地址
 - port: 6000
-- password: leave empty
+- password: 留空
 
-#### Example: TCP gateway on another host
+#### 示例：其他主机上的 TCP 网关
 
-- tls: depending on your gateway
-- host: IP address of the machine running the TCP gateway
-- port: 27015 if you kept the default
-- password: leave empty unless configured on the gateway
+- tls: 取决于您的网关
+- host: 运行 TCP 网关的机器的 IP 地址
+- port: 如果保持默认值则为 27015
+- password: 除非在网关上已配置，否则留空
 
 ### Velbus Manager
 
-Velbus Manager exposes the installation over HTTP (REST API v2 and WebSocket). Home Assistant uses this path instead of the Velbus TCP wire protocol. Configure bus gateways (USB or TCP) in the Manager UI first, then add the Velbus integration.
+Velbus Manager 通过 HTTP（REST API v2 和 WebSocket）公开安装。Home Assistant 使用此方式而非 Velbus TCP 线路协议。请先在 Manager UI 中配置总线网关（USB 或 TCP），然后再添加 Velbus 集成。
 
 {% configuration_basic %}
 host:
-    description: Hostname or IP address where Velbus Manager is reachable. On Home Assistant OS, the default suggested host is `manager`, which resolves on the Supervisor internal network. For a native Home Assistant Core install on the same machine as Manager, use `127.0.0.1` or the host LAN address. For Home Assistant Container or Docker, use the host gateway IP, the Manager container hostname, or another address reachable from the Home Assistant container; `127.0.0.1` points at the container itself, not the host. For a remote Manager instance, use its hostname or IP.
+    description: Velbus Manager 可访问的主机名或 IP 地址。在 Home Assistant OS 上，默认建议的主机为 `manager`，它会在 Supervisor 内部网络上解析。对于与 Manager 在同一台机器上的原生 Home Assistant Core 安装，请使用 `127.0.0.1` 或主机的局域网地址。对于 Home Assistant Container 或 Docker，请使用主机网关 IP、Manager 容器主机名或 Home Assistant 容器可访问的其他地址；`127.0.0.1` 指向容器本身，而不是主机。对于远程 Manager 实例，请使用其主机名或 IP 地址。
 port:
-    description: Velbus Manager HTTP port (default `4201`).
+    description: Velbus Manager HTTP 端口（默认 `4201`）。
 access_token:
-    description: Bearer token when Velbus Manager authentication is enabled. Leave empty only if authentication is disabled and the API is not reachable by untrusted clients; otherwise configure authentication in Manager and provide the token here.
+    description: 当 Velbus Manager 启用身份验证时使用的 Bearer 令牌。仅当身份验证已禁用且 API 不会被不受信任的客户端访问时才留空；否则请在 Manager 中配置身份验证并在此处提供令牌。
 {% endconfiguration_basic %}
 
-#### Example: Velbus Manager app on Home Assistant OS
+#### 示例：Home Assistant OS 上的 Velbus Manager 应用
 
-1. Install and start the Velbus Manager app and configure **Bus connections** in the Manager UI.
-2. Add the Velbus integration and choose **Via Velbus Manager**.
-3. Enter these values:
+1. 安装并启动 Velbus Manager 应用，并在 Manager UI 中配置 **总线连接**。
+2. 添加 Velbus 集成并选择 **通过 Velbus Manager**。
+3. 输入以下值：
    - host: `manager`
    - port: `4201`
-   - access_token: the token from Velbus Manager, if authentication is enabled
+   - access_token: 来自 Velbus Manager 的令牌（如果启用了身份验证）
 
-You can open the Manager web UI from the app sidebar (ingress) under `/velbus-ui/`.
+您可以从应用侧边栏（ingress）中的 `/velbus-ui/` 打开 Manager Web UI。
 
-#### Example: Velbus Manager on the same machine (Home Assistant Core)
+#### 示例：同一台机器上的 Velbus Manager（Home Assistant Core）
 
-- host: `127.0.0.1` or the host LAN address
+- host: `127.0.0.1` 或主机的局域网地址
 - port: `4201`
-- access_token: leave empty only if authentication is disabled and Manager is not reachable from untrusted clients
+- access_token: 仅当身份验证已禁用且 Manager 不会被不受信任的客户端访问时才留空
 
-#### Example: Velbus Manager with Home Assistant Container
+#### 示例：配合 Home Assistant Container 的 Velbus Manager
 
-- host: host gateway IP, Manager container name, or LAN address (not `127.0.0.1`)
+- host: 主机网关 IP、Manager 容器名称或局域网地址（不要使用 `127.0.0.1`）
 - port: `4201`
-- access_token: use a token if Manager authentication is enabled or the API may be reached from other networks
+- access_token: 如果启用了 Manager 身份验证或 API 可能从其他网络访问，请使用令牌
 
-If the access token is rejected, Home Assistant prompts you to **Reauthenticate** and enter a new token.
+如果访问令牌被拒绝，Home Assistant 会提示您 **重新进行身份验证** 并输入新令牌。
 
 {% note %}
-Velbus Manager already stores module configuration (including VLP data). The optional VLP upload step is not used for Manager connections.
+Velbus Manager 已经存储了模块配置（包括 VLP 数据）。可选的 VLP 上传步骤不用于 Manager 连接。
 {% endnote %}
 
 
-## Supported functionality
+## 支持的功能
 
-The Velbus integration supports the following functionality:
+Velbus 集成支持以下功能：
 
-### Switch
+### 开关
 
-Every relay module will be represented as a switch entity in Home Assistant. You can turn the switch on and off to control the relay.
+每个继电器模块都会在 Home Assistant 中表示为一个开关实体。您可以打开和关闭该开关来控制继电器。
 
-### Light
+### 灯
 
-Every dimmer module will be represented as a light entity in Home Assistant. You can turn the light on and off and set the brightness level.
-For each input module, a light entity will be created to control the LED of the push buttons. You can turn the LED on and off and set the flash mode.
-
-{% note %}
-The pushbutton LEDs of input modules are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). These can be enabled from the **Devices** panel in the **Configuration** page of the web interface.
-{% endnote %}
-
-### Binary sensor
-
-Every input module will be represented as a binary sensor entity in Home Assistant. The binary sensor will be on when the input is active and off when the input is inactive.
-
-### Event
-
-Each physical Velbus button also has an event entity, with the same name as the button's binary sensor. The event entity records how the button was pressed, so you can react to a short or long press in an automation:
-
-- `short_press`: The button was pressed and released without a long press. This is recorded when you release the button.
-- `long_press`: The Velbus module reported a long press. This is recorded right away, while you're still holding the button. Releasing the button afterward doesn't record another press.
-
-The Velbus module decides whether a press counts as long. You can't change this in Home Assistant.
-### Select
-
-Every module that supports programs will have a select entity in Home Assistant. You can select the program that you want to activate.
-
-### Climate
-
-Every module that supports thermostat functionality will be represented as a climate entity in Home Assistant. You can set the target temperature, the mode (heat/cool) and the preset mode (away/comfort/eco/home).
-
-### Cover
-
-Every blind module will be represented as a cover entity in Home Assistant. You can open and close the blind and if the module supports it, you can set the position of the blind.
-
-### Button
-
-Every input module will have a button entity in Home Assistant to trigger a button press event. This can be used to trigger Velbus actions from Home Assistant.
-
-### Sensor
-
-Some modules expose sensors that can be used in Home Assistant.
-Known and implemented sensors are:
-
-- energy consumption sensor: kWh
-- temperature sensor: °C
-- light level sensor: Lux
-- PSU voltage sensor: Voltage
-- PSU current sensor: Amps
-- PSU load sensor: Percentage
-
-The Analog input module (VMB4AN) will have 4 sensor entities to read the analog values.
-The VMBMETEO module will have multiple sensor entities to read temperature, humidity, wind speed, wind direction, and rain level.
-
-### VLP file import
+每个调光器模块都会在 Home Assistant 中表示为一个灯实体。您可以打开和关闭灯并设置亮度级别。
+对于每个输入模块，都会创建一个灯实体来控制按键按钮的 LED。您可以打开和关闭 LED 并设置闪烁模式。
 
 {% note %}
-This step is optional.
+输入模块的按键按钮 LED [默认是禁用的](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。可以在 Web 界面的 **配置** 页面的 **设备** 面板中启用它们。
 {% endnote %}
 
-After USB or TCP/IP setup, you can import a Velbus VLP configuration file exported from VelbusLink. That can reduce scan time and improve module detection. This step is skipped when you connect **Via Velbus Manager**.
+### 二进制传感器
+
+每个输入模块都会在 Home Assistant 中表示为一个二进制传感器实体。当输入激活时，二进制传感器为开启状态；当输入未激活时，为关闭状态。
+
+### 事件
+
+每个物理 Velbus 按钮还有一个事件实体，其名称与该按钮的二进制传感器相同。事件实体记录按钮的按压方式，因此您可以在自动化中对短按或长按做出反应：
+
+- `short_press`：按钮被按下并释放，且没有长按。这会在您释放按钮时记录。
+- `long_press`：Velbus 模块报告了长按。这会在您仍按住按钮时立即记录。之后释放按钮不会记录另一次按压。
+
+由 Velbus 模块决定一次按压是否算作长按。您无法在 Home Assistant 中更改此设置。
+### 选择
+
+每个支持程序的模块都会在 Home Assistant 中有一个选择实体。您可以选择要激活的程序。
+
+### 气候
+
+每个支持恒温器功能的模块都会在 Home Assistant 中表示为一个气候实体。您可以设置目标温度、模式（制热/制冷）和预设模式（离家/舒适/节能/在家）。
+
+### 遮帘
+
+每个百叶窗模块都会在 Home Assistant 中表示为一个遮帘实体。您可以打开和关闭百叶窗，如果模块支持，还可以设置百叶窗的位置。
+
+### 按钮
+
+每个输入模块都会在 Home Assistant 中有一个按钮实体，用于触发按钮按压事件。这可用于从 Home Assistant 触发 Velbus 动作。
+
+### 传感器
+
+一些模块公开可在 Home Assistant 中使用的传感器。
+已知并已实现的传感器包括：
+
+- 能耗传感器：kWh
+- 温度传感器：°C
+- 光照度传感器：Lux
+- PSU 电压传感器：电压
+- PSU 电流传感器：安培
+- PSU 负载传感器：百分比
+
+模拟输入模块（VMB4AN）将有 4 个传感器实体用于读取模拟值。
+VMBMETEO 模块将有多个传感器实体用于读取温度、湿度、风速、风向和降雨量。
+
+### VLP 文件导入
+
+{% note %}
+此步骤是可选的。
+{% endnote %}
+
+在 USB 或 TCP/IP 设置完成后，您可以导入从 VelbusLink 导出的 Velbus VLP 配置文件。这可以减少扫描时间并改善模块检测。当您选择 **通过 Velbus Manager** 连接时，将跳过此步骤。
 
 {% configuration_basic %}
 vlp:
-    description: "Path to the VLP file to import. If not provided, no VLP file will be imported and a bus scan will be performed."
+    description: "要导入的 VLP 文件的路径。如果未提供，则不会导入 VLP 文件，并将执行总线扫描。"
 {% endconfiguration_basic %}
 
-If you don't have a VLP file or don't want to import it, you can skip this step, and the integration will perform a scan of the bus to discover the connected modules, but this is known to be less reliable than using a VLP file.
+如果您没有 VLP 文件或不想导入它，可以跳过此步骤，集成将执行总线扫描以发现已连接的模块，但已知这不如使用 VLP 文件可靠。
 
-## Re-configuring the integration
+## 重新配置集成
 
-You can re-configure the Velbus integration by following these steps:
+您可以按照以下步骤重新配置 Velbus 集成：
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 vlp:
-    description: "Path to the VLP file to import during re-configuration. If not provided, no VLP file will be imported and a bus scan will be performed."
+    description: "重新配置期间要导入的 VLP 文件的路径。如果未提供，则不会导入 VLP 文件，并将执行总线扫描。"
 {% endconfiguration_basic %}
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Linking a Velbus button to another entity
+### 将 Velbus 按钮链接到另一个实体
 
-The Velbus {% term integration %} allows you to link a Velbus button (such as a button of a [VMBGPOD](https://www.velbus.eu/products/view/?id=416302&lang=en) module) to a controllable {% term entity %} of Home Assistant.
-The actual linking can be realized by two automation rules. One rule to control the device using the push button and a second rule to update the LED state of the push button as soon as the {% term entity %} state changes.
+Velbus {% term integration %} 允许您将 Velbus 按钮（例如 [VMBGPOD](https://www.velbus.eu/products/view/?id=416302&lang=en) 模块的按钮）链接到 Home Assistant 的可控制 {% term entity %}。
+实际的链接可以通过两条自动化规则实现。一条规则用于使用按键按钮控制设备，另一条规则用于在 {% term entity %} 状态变化时更新按键按钮的 LED 状态。
 
 ```yaml
 # Control light living from Velbus push_button_10
@@ -248,12 +248,12 @@ The actual linking can be realized by two automation rules. One rule to control 
       
 ```
 
-### VMB7IN and the Energy dashboard
+### VMB7IN 与能源仪表盘
 
-The VMB7IN sensor can be integrated with Home Assistant's Energy dashboard to track your utility consumption.
+VMB7IN 传感器可以与 Home Assistant 的能源仪表盘集成，以跟踪您的公用事业消耗。
 
-In some cases, the VMB7IN sensor does not report what the counter is counting. If the counter is related to an energy device, everything will work out of the box.
-But if the VMB7IN sensor is a water or gas counter, you will need to specify this in your {% term "`configuration.yaml`" %} file.
+在某些情况下，VMB7IN 传感器不会报告计数器正在统计什么。如果计数器与能源设备相关，一切都会开箱即用。
+但如果 VMB7IN 传感器是水表或燃气表，您需要在 {% term "`configuration.yaml`" %} 文件中进行指定。
 
 ```yaml
 homeassistant:
@@ -262,76 +262,76 @@ homeassistant:
       device_class: water
 ```
 
-The `device_class` attribute can have 2 values:
+`device_class` 属性可以有 2 个值：
 
-- gas: if the counter represents a gas meter
-- water: if the counter represents a water meter
+- gas：如果计数器代表燃气表
+- water：如果计数器代表水表
 
-## Data updates
+## 数据更新
 
-The integration is event driven, meaning that updates are pushed from the Velbus modules to Home Assistant as soon as a change occurs. This ensures that the state of the entities in Home Assistant is always up to date.
+该集成是事件驱动的，这意味着一旦发生变化，更新就会从 Velbus 模块推送到 Home Assistant。这确保了 Home Assistant 中实体的状态始终是最新的。
 
-For sensor entities, Velbus modules send periodic updates. The interval of these updates is configurable via VelbusLink software.
+对于传感器实体，Velbus 模块会定期发送更新。这些更新的间隔可以通过 VelbusLink 软件进行配置。
 
-## Known limitations
+## 已知限制
 
-- The integration will never reprogram Velbus modules. All changes that are not implemented in the [Velbus module protocol](https://github.com/velbus/moduleprotocol) need to be done via VelbusLink software.
-- The integration does not support upgrading Velbus modules firmware. This needs to be done via VelbusLink software.
-- For relay modules, the integration does not support the forced on/off state. This needs to be done via VelbusLink software.
+- 该集成永远不会重新编程 Velbus 模块。所有未在 [Velbus 模块协议](https://github.com/velbus/moduleprotocol) 中实现的更改都需要通过 VelbusLink 软件完成。
+- 该集成不支持升级 Velbus 模块固件。这需要通过 VelbusLink 软件完成。
+- 对于继电器模块，该集成不支持强制开/关状态。这需要通过 VelbusLink 软件完成。
 
-## Troubleshooting
+## 故障排除
 
-If you encounter issues with the Velbus integration, you can enable debug logging to get more information about the problem.
+如果您在使用 Velbus 集成时遇到问题，可以启用调试日志记录以获取有关问题的更多信息。
 
-### Common issues
+### 常见问题
 
-- If you have changed the configuration of your Velbus modules using VelbusLink software, you may need to clear the Velbus cache using the `velbus.clear_cache` action to ensure that Home Assistant has the latest configuration.
-- If you use the VLP file configuration for the integration, ensure that the VLP file is up to date and matches the configuration of your Velbus modules.
+- 如果您使用 VelbusLink 软件更改了 Velbus 模块的配置，您可能需要使用 `velbus.clear_cache` 动作清除 Velbus 缓存，以确保 Home Assistant 拥有最新的配置。
+- 如果您为集成使用 VLP 文件配置，请确保 VLP 文件是最新的，并且与您的 Velbus 模块配置相匹配。
 
-### Enabling debug logging
+### 启用调试日志记录
 
-To enable debug logging for the Velbus integration, you can check [Home Assistant Troubleshooting documentation](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) for more information.
+要为 Velbus 集成启用调试日志记录，您可以查看 [Home Assistant 故障排除文档](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) 以获取更多信息。
 
-### Can't connect to Velbus interface
+### 无法连接到 Velbus 接口
 
-#### Symptom: “Unable to setup Velbus”
+#### 症状：“无法设置 Velbus”
 
-This error indicates that Home Assistant is unable to connect to the Velbus interface.
+此错误表示 Home Assistant 无法连接到 Velbus 接口。
 
-#### Resolution
+#### 解决方法
 
-Try the following steps:
-- For USB connections:
-  - Make sure the Velbus USB interface is properly connected to the Home Assistant device.
-  - Make sure no other application (like VelbusLink) is using the Velbus USB interface at the same time.
-- For TCP/IP connections:
-  - Make sure the Velbus TCP/IP interface is powered on and connected to the network.
-  - Make sure the IP address and the port number are correct.
-  - Make sure the firewall or network security settings are not blocking the connection to the Velbus TCP/IP interface
+请尝试以下步骤：
+- 对于 USB 连接：
+  - 确保 Velbus USB 接口已正确连接到 Home Assistant 设备。
+  - 确保没有其他应用程序（如 VelbusLink）同时使用 Velbus USB 接口。
+- 对于 TCP/IP 连接：
+  - 确保 Velbus TCP/IP 接口已通电并连接到网络。
+  - 确保 IP 地址和端口号正确。
+  - 确保防火墙或网络安全设置没有阻止与 Velbus TCP/IP 接口的连接
 
-### Module not detected
+### 模块未被检测到
 
-#### Symptom: "Certain modules are not detected by the integration"
+#### 症状：“某些模块未被集成检测到”
 
-This issue indicates that some Velbus modules are not detected by the Velbus integration.
+此问题表示某些 Velbus 模块未被 Velbus 集成检测到。
 
-#### Description
+#### 描述
 
-This is likely caused by one of the following issues:
-- The Velbus modules are not properly connected to the Velbus bus.
-- The Velbus modules are not powered on.
-- The Velbus bus scan has not been performed after adding new modules.
-- The Velbus modules are not detected by the VelbusLink software.
-- There are error messages in the Velbus integration debug logs related to module detection.
+这可能是由以下问题之一引起的：
+- Velbus 模块未正确连接到 Velbus 总线。
+- Velbus 模块未通电。
+- 添加新模块后未执行 Velbus 总线扫描。
+- Velbus 模块未被 VelbusLink 软件检测到。
+- Velbus 集成调试日志中存在与模块检测相关的错误消息。
 
-#### Resolution
+#### 解决方法
 
-- Check if Velbuslink software detects all modules correctly.
-- If the Velbuslink software detects all modules, but they do not show in Home Assistant, file a bug report including debug logs, diagnostics, and your VLP file.
+- 检查 VelbusLink 软件是否正确检测到所有模块。
+- 如果 VelbusLink 软件检测到所有模块，但它们未显示在 Home Assistant 中，请提交包含调试日志、诊断信息和您的 VLP 文件的错误报告。
 
-## Supported devices
+## 支持的设备
 
-The Velbus integration supports a wide range of Velbus modules. A non-exhaustive list of supported modules is given below:
+Velbus 集成支持多种 Velbus 模块。以下是不完整的支持模块列表：
 
 - VMB1RYNOS
 - VMBPIRM
@@ -377,9 +377,9 @@ The Velbus integration supports a wide range of Velbus modules. A non-exhaustive
 - VMBGP4PIR-20
 - VMB2BLE-20
 
-## Unsupported devices
+## 不支持的设备
 
-The following Velbus modules are currently not supported by the integration:
+以下 Velbus 模块目前不受该集成支持：
 
 - VMBRF8S
 - VMBVP01
@@ -390,23 +390,23 @@ The following Velbus modules are currently not supported by the integration:
 - VMBSIG-20
 - VMBSIG-21
 
-## Use cases
+## 使用场景
 
-1. Keep long term statistics of the Velbus sensor data using Home Assistant's built-in recorder and history features.
-2. Create automations to control your Velbus devices based on time, state changes, or other sensor data.
-3. Integrate Velbus devices with other smart home devices and services supported by Home Assistant.
-4. Use voice assistants like Google Home or Amazon Alexa to control your Velbus devices via Home Assistant.
-5. Create custom dashboards in Home Assistant to monitor and control your Velbus devices.
-6. Use Home Assistant's energy management features to monitor and optimize energy consumption using Velbus energy sensors.
-7. Link Velbus buttons to other Home Assistant entities for seamless control.
-8. Automate climate control using Velbus thermostat modules integrated with Home Assistant.
-9. Monitor environmental conditions using Velbus weather modules and create automations based on sensor readings.
-10. Set up notifications for specific events, such as when a Velbus sensor detects motion or when a door is opened.
+1. 使用 Home Assistant 内置的记录器和历史功能保存 Velbus 传感器数据的长期统计信息。
+2. 创建自动化，基于时间、状态变化或其他传感器数据来控制您的 Velbus 设备。
+3. 将 Velbus 设备与 Home Assistant 支持的其他智能家居设备和服务集成。
+4. 使用 Google Home 或 Amazon Alexa 等语音助手通过 Home Assistant 控制您的 Velbus 设备。
+5. 在 Home Assistant 中创建自定义仪表盘，以监控和控制您的 Velbus 设备。
+6. 使用 Home Assistant 的能源管理功能，通过 Velbus 能源传感器监控和优化能源消耗。
+7. 将 Velbus 按钮链接到其他 Home Assistant 实体，实现无缝控制。
+8. 使用与 Home Assistant 集成的 Velbus 恒温器模块实现气候控制自动化。
+9. 使用 Velbus 天气模块监控环境条件，并基于传感器读数创建自动化。
+10. 为特定事件设置通知，例如当 Velbus 传感器检测到移动或门被打开时。
 
-## Removing the integration
+## 移除集成
 
-The Velbus integration and its entities can be removed by following these steps:
+可以按照以下步骤移除 Velbus 集成及其实体：
 
 {% include integrations/remove_device_service.md %}
 
-Note: Removing the integration will delete all Velbus devices and their history from Home Assistant.
+注意：移除集成将从 Home Assistant 中删除所有 Velbus 设备及其历史记录。

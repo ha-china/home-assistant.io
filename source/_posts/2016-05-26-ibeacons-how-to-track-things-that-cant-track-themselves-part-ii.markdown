@@ -1,6 +1,6 @@
 ---
-title: "iBeacons: How to track things that can’t track themselves (part II)"
-description: A step by step guide how to tracking dumb devices by using iBeacons.
+title: "iBeacons：如何追踪那些无法自我追踪的物品（第二部分）"
+description: 一份关于如何使用 iBeacons 追踪非智能设备的分步指南。
 date: 2016-05-26 12:06:12 +0100
 date_formatted: "May 26, 2016"
 author: Greg Dowling
@@ -9,54 +9,54 @@ categories: iBeacons Device-Tracking OwnTracks
 og_image: /images/blog/2016-05-ibeacons/keys_device.png
 ---
 
-_This post is by Home Assistant contributor [Greg Dowling](https://github.com/pavoni)._
+_本文作者是 Home Assistant 贡献者 [Greg Dowling](https://github.com/pavoni)。_
 
 
-In [Part 1](/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better) I talked about using iBeacons to improve presence tracking. In part 2 I’ll talk about how to track things like keys that can’t track themselves by using iBeacons.
+在[第 1 部分](/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better)中，我讨论了如何使用 iBeacons 改善存在检测。在第 2 部分中，我将介绍如何利用 iBeacons 追踪钥匙之类无法自我追踪的物品。
 
-### Tracking things using iBeacons
-In the first part I mentioned that iBeacons just send out *I’m here* packets, and we used this to trigger an update when your phone came close to a fixed beacon.
+### 使用 iBeacons 追踪物品
+在第一部分中，我提到 iBeacons 只会发出 *我在这里* 数据包，我们利用这一点在手机靠近固定信标（beacon）时触发更新。
 
-But beacons don’t have to be fixed.
+但信标不一定非要固定不动。
 
-Your phone knows roughly where it is located (based on mobile phone masts, Wi-Fi networks or GPS). If your phone sees an *I’m here* message then it knows the beacon is close.
+你的手机大致知道自己所在的位置（基于移动基站、Wi-Fi 网络或 GPS）。如果手机看到 *我在这里* 消息，它就知道信标就在附近。
 
-If your phone can remember (or tell a server) where it was when it last saw the iBeacon - then it knows where the beacon was. So the result of this is that you can track where an iBeacon was - even though the iBeacon doesn't have any tracking technology itself.
+如果手机能记住（或告知服务器）上次看到该 iBeacon 时自己所在的位置，那么它就知道该信标当时的位置。这样带来的结果就是，你可以追踪某个 iBeacon 曾经所在的位置——即使 iBeacon 本身并不具备任何追踪技术。
 
-So if you put an iBeacon on your keys or in your car - then you can track them.
+因此，如果你把 iBeacon 挂在钥匙上或放在车里，就能追踪它们。
 
 <p class='img'>
   <img  width='200' src='/images/blog/2016-05-ibeacons/keys_with_beacon.jpg'>
-  Here are my keys - with a Estimote Nearable iBeacon stuck to them. Ugly but effective!
+  这是我的钥匙——上面粘着一个 Estimote Nearable iBeacon。不好看但很有效！
 </p>
 
 <!--more-->
 
-It’s easier to set up OwnTracks and HA to track a mobile beacon than the fixed beacon I discussed in Part 1, because you only need to tell OwnTracks about your iBeacon. You don’t need to configure HA at all.
+相比我在第 1 部分讨论的固定信标，设置 OwnTracks 和 HA 来追踪移动信标要更容易，因为你只需让 OwnTracks 知道你的 iBeacon，完全不需要配置 HA。
 
 {% warning %}
-OwnTracks currently only supports mobile beacons on iOS.
+OwnTracks 目前仅在 iOS 上支持移动信标。
 {% endwarning %}
 
-You set up the beacon the same way as we discussed in part 1. The only difference is that instead of calling the region the name of a location (eg -drive) you call it the name of the device you want to track (eg -keys). Remember the leading ‘-’ that makes the connection more reliable.
+信标的设置方式与我们在第 1 部分讨论的相同。唯一的区别是，不要用位置名称（例如 -drive）来命名区域，而要用你想追踪的设备名称（例如 -keys）。记住开头的"-"，它能让连接更可靠。
 
 <p class='img'>
   <img  width='200' src='/images/blog/2016-04-ibeacons/owntracks_beacon_setup.png'>
 </p>
 
-Once you’ve added the iBeacon - you should be able to see it on the OwnTracks region screen. If your phone can see the packets from that beacon, OwnTracks will turn the relevant Region red.
+添加 iBeacon 后，你应该能在 OwnTracks 的区域（region）界面上看到它。如果手机能接收到该信标的数据包，OwnTracks 会把相应区域标记为红色。
 
-Because you turned *Share* on for the region, when OwnTracks sees the beacon it will send HA a message. HA will use this message to add the beacon as a tracked device if it hasn’t seen it before. So you should see a new device appear in HA called device_tracker.beacon_[name] - and its location will be where your phone thought it was when it last saw the beacon.
+因为你为该区域开启了 *共享*（Share），所以当 OwnTracks 看到该信标时，会向 HA 发送一条消息。如果 HA 之前没见过该信标，它会利用这条消息把信标添加为被追踪设备。因此，你应该会看到 HA 中出现一个名为 device_tracker.beacon_[name] 的新设备，其位置将是手机上次看到该信标时所认为的位置。
 
 <p class='img'>
   <img  width='200' src='/images/blog/2016-05-ibeacons/keys_device.png'>
 </p>
 
-If your phone moves and sends HA a new location while it is still in range of the beacon - HA will update the location of the beacon. So if go for a drive in your car - you will see both your phone and the *device_tracker.beacon_car* move together.
+如果手机在仍处于信标范围内时移动，并向 HA 发送新位置，HA 就会更新该信标的位置。所以，如果你开车外出，就会看到手机和 *device_tracker.beacon_car* 一起移动。
 
-If you park your car and go shopping - *device_tracker.beacon_car* will stop moving.
+如果你停好车去购物，*device_tracker.beacon_car* 就会停止移动。
 
-With the basic tracking working - you can use automation to do things like open your gates if your car comes home
+基础追踪正常工作后，你可以使用自动化来实现一些操作，例如在车回家时打开大门
 
 ```yaml
 automation:
@@ -76,7 +76,7 @@ automation:
             entity_id: switch.gate
 ```
 
-Or warn you if you leave your keys behind
+或者在你落下钥匙时提醒你
 
 {% raw %}
 
@@ -123,35 +123,33 @@ script:
 ```
 
 
-(The delay is needed for two reasons: -
-1. HA updates the beacon and phone locations at slightly different times - so you don’t want the automation to trigger in the gap between the updates
-2. I’ve found that beacons (especially the low power Estimote Nearables) can get disconnected for a few seconds so it’s best to wait a minute or so before deciding that you’ve left your keys behind)
+（需要延迟有两个原因：-
+1. HA 更新信标和手机位置的时间略有不同——因此你不希望在两次更新之间的间隙触发自动化
+2. 我发现信标（尤其是低功耗的 Estimote Nearables）可能会断开连接几秒钟，所以最好等一分钟左右再判断你是否落下了钥匙）
 
 
-### Using both types of iBeacons at the same time
-Of course you can use both fixed and mobile beacons at the same time. I want my gates to open when I arrive home in the car - so I use an iBeacon in the car so that I can track the car, and an iBeacon on my drive so that a location update is triggered when I arrive. I've been experimenting with a high power beacon in a waterproof box on my drive which seems to work well to notice when I get home.
+### 同时使用两种类型的 iBeacons
+当然，你可以同时使用固定信标和移动信标。我希望开车到家时大门能自动打开——所以我在车里放了一个 iBeacon 来追踪车辆，并在车道（drive）上放了一个 iBeacon，以便我到达时触发位置更新。我最近在车道上一个防水盒里试验了一个高功率信标，它似乎能很好地检测到我到家。
 
 
-### Buying Beacons
-This isn’t a buyer's guide, but I just wanted to mention the iBeacons I’ve been using. I think you should be able to use any iBeacon with HA and OwnTracks. You generally can’t buy beacons in your local electronics shop - so I just wanted to briefly mention the two suppliers I’ve used so far.
+### 购买信标
+这并不是一份购买指南，我只是想提一下我一直在使用的 iBeacons。我认为任何 iBeacon 都应该能与 HA 和 OwnTracks 配合使用。你通常无法在当地电子产品商店买到信标——所以我只想简要介绍一下目前用过的两家供应商。
 
-I’ve bought quite a few iBeacons from a company called Blue Sense Networks. I work in the tech startup sector in the UK so I partly chose them because they are a local start-up who seemed worth supporting. The products, support and software all seem good. I use a number of their beacons - from a simple USB dongle, to a long range beacon. All their products have batteries that can be changed (or no batteries in the case of the externally powered USB device) - and you can configure all the parameters you’d want to using their software. I had one software issue, support got back to me at a weekend(!) - and the issue was resolved with a software release two days later.
+我从一家名为 Blue Sense Networks 的公司购买了不少 iBeacons。我在英国的科技初创行业工作，所以部分原因是他们是一家本地初创公司，看起来值得支持。他们的产品、支持和软件似乎都不错。我用了他们的多款信标——从简单的 USB 加密狗到远距离信标。他们的所有产品都配有可更换电池（外部供电的 USB 设备则没有电池）——而且你可以使用他们的软件配置所有想要的参数。我曾遇到一个软件问题，支持团队在周末（！）回复了我——问题在两天后通过一次软件发布得到解决。
 
-All the beacons seem fine - and the long range unit does work over a longer range than my other beacons.
+所有信标似乎都没问题——而且远距离型号确实比其他信标的工作距离更远。
 
-I bought some other beacons from a US/Polish startup called [Estimote](http://estimote.com/), who I think are better known. I bought a developer pack of 10 of their *nearables* which as well as being iBeacons also send out other data (orientation and motion) using their own protocol. This is interesting if you’re developing your own application, but for OwnTracks and HA they are just regular beacons. They are small and self adhesive - so you can stick them to things (like your keys). You can’t change all the parameters on these devices (UUID/Major/Minor are fixed) - and the batteries can’t be replaced. I also killed one of the estimote beacons (I assume the battery died) after I carried it around for a few months and dropped it many times! On the other hand they are well priced, small and waterproof!
+我从一家名为 [Estimote](http://estimote.com/) 的美国/波兰初创公司购买了一些其他信标，我认为他们更有名。我买了他们的一个包含 10 个 *nearables* 的开发者套装，这些设备除了作为 iBeacons 外，还会使用自己的协议发送其他数据（方向和运动）。如果你在开发自己的应用，这会很有趣，但对于 OwnTracks 和 HA 来说，它们只是普通信标。它们体积小且自带粘性——所以你可以把它们粘到东西上（比如你的钥匙）。你无法更改这些设备上的所有参数（UUID/Major/Minor 是固定的）——而且电池无法更换。我还弄坏了一个 Estimote 信标（我猜是电池没电了），那是我随身携带了几个月并摔了很多次之后发生的！另一方面，它们价格合理、体积小且防水！
 
-I’ve mainly used these as *devices to track* rather that *location* beacons. Estimote also sell some slightly larger iBeacons with replaceable batteries. Estimote support responded quickly and were helpful when I couldn’t work out how to edit their beacon’s parameters (although the answer was *you can’t yet*).
+我主要把它们用作 *被追踪的设备*，而不是 *位置* 信标。Estimote 也销售一些稍大、配备可更换电池的 iBeacons。当我搞不清楚如何编辑他们信标的参数时，Estimote 支持团队回复迅速且很有帮助（尽管答案是 *目前还不能*）。
 
-The larger Blue Sense Network beacons seem to be better at maintaining a connection that the Estimotes - although that might be because I’m reluctant to turn the power to maximum and reduce the gap between sending packets on the Estimotes where I can’t replace the batteries!
+较大的 Blue Sense Network 信标似乎比 Estimote 信标更善于保持连接——不过这也许是因为对于无法更换电池的 Estimote 信标，我不太愿意把功率调到最大并缩短发送数据包之间的间隔！
 
-### Conclusion
-As I said in [part 1](/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better), I’ve found iBeacons to be a good way of improving presence detection. I also used them to track devices like my car and my keys that can’t track themselves.
+### 结论
+正如我在[第 1 部分](/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better)中所说，我发现 iBeacons 是改善存在检测的好方法。我还用它们追踪我的汽车和钥匙之类无法自我追踪的设备。
 
-I'm still experimenting, so I hope I can do more with iBeacons. I hope I've encouraged you do so the same. If you do please share your experiences.
+我仍在试验，所以希望能用 iBeacons 做更多事情。我希望这也能鼓励你这样做。如果你这样做了，请分享你的经验。
 
-### Notes
+### 备注
 
-Please see the [notes at the end of Part 1](/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better/#tips) for documentation information.
-
-
+请参阅[第 1 部分末尾的备注](/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better/#tips)，了解文档相关信息。

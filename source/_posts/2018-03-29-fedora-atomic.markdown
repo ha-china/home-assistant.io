@@ -1,6 +1,6 @@
 ---
-title: "Using Fedora Atomic with Home Assistant"
-description: "Running Home Assistant on a Fedora Atomic host."
+title: "在 Home Assistant 中使用 Fedora Atomic"
+description: "在 Fedora Atomic 主机上运行 Home Assistant。"
 date: 2018-03-29 22:00:00
 date_formatted: "March 29, 2018"
 author: Fabian Affolter
@@ -10,17 +10,17 @@ og_image: /images/blog/2018-03-fedora-atomic/social.png
 ---
 
 
-The Hackerspace [Eastermundigen](http://www.eastermundigen.ch/) is often my real-world playground for Home Assistant-related topics which sometimes more belong in the industrial automation area than in a home. Also, it gives me access to devices which I don't have like 3D printers, laser cutters, connected power strips and a like. In the past the local Home Assistant instance there was running on an old [CubieBoard2](http://cubieboard.org/) with [Fedora ARM](https://arm.fedoraproject.org/). It was one of several systems which were running 24/7. To reduce the electricity costs we decided to consolidate the physical systems to only two. One for storage and one for all other services.
+黑客空间 [Eastermundigen](http://www.eastermundigen.ch/) 经常是我测试 Home Assistant 相关主题的现实世界游乐场，这些主题有时更属于工业自动化领域，而不是家庭环境。此外，它还让我能接触到一些我没有的设备，比如 3D 打印机、激光切割机、智能插线板等等。过去，那里的本地 Home Assistant 实例运行在一台旧的 [CubieBoard2](http://cubieboard.org/) 上，系统是 [Fedora ARM](https://arm.fedoraproject.org/)。它是 24/7 全天候运行的几台系统之一。为了降低电费，我们决定将物理系统整合为仅两台：一台用于存储，另一台用于所有其他服务。
 
 <!--more-->
 
-This blog post contains the details of the setup. They may be useful for others as well. Our new system is running Fedora 27 from [Project Atomic](http://www.projectatomic.io). We will not cover the setup of an Atomic host and the details of Project Atomic itself. For more details, have a look at [Benjamin Affolter](https://twitter.com/bliemli)'s [blog post](https://www.puzzle.ch/blog/articles/2017/09/28/atomic-host-basic-setup-and-usage) which also covers some of the basics. 
+这篇博文包含了此设置的详细信息，可能对其他人也有用。我们的新系统运行来自 [Project Atomic](http://www.projectatomic.io) 的 Fedora 27。我们不会介绍 Atomic 主机的安装以及 Project Atomic 本身的细节。更多详情，请参阅 [Benjamin Affolter](https://twitter.com/bliemli) 的[博文](https://www.puzzle.ch/blog/articles/2017/09/28/atomic-host-basic-setup-and-usage)，其中也涵盖了一些基础知识。
 
-The installation process of an Atomic host is pretty much the same as for Fedora Server or Fedora Workstation. Either create a Live USB device or use PXE to get the installation going. E.g., lauch iPXE and chainload [netboot.yxz](https://netboot.xyz/) with `chain --autofree https://boot.netboot.xyz`. Then let `anaconda` guide you through the setup.
+Atomic 主机的安装过程与 Fedora Server 或 Fedora Workstation 基本相同。可以创建一个 Live USB 设备，或者使用 PXE 来启动安装。例如，启动 iPXE 并链式加载 [netboot.yxz](https://netboot.xyz/)，使用 `chain --autofree https://boot.netboot.xyz`。然后让 `anaconda` 引导你完成设置。
 
-After the first boot, copy the SSH keys, use `visudo` to add users and perform the usual steps you do for a new system. We only allow SSH with keys, are enforcing the usage of `sudo`, need special network settings and a couple of other things. But those configuration settings are irrelevant for a setup in a local network.
+首次启动后，复制 SSH 密钥，使用 `visudo` 添加用户，并执行新系统的常规步骤。我们只允许使用密钥进行 SSH 登录，强制使用 `sudo`，需要特殊的网络设置以及其他一些配置。不过这些配置对于本地网络中的设置来说并不重要。
 
-If the system is up and running then check if you are using the latest release. 
+如果系统已经启动并运行，请检查你是否使用的是最新版本。
 
 ```bash
 $ sudo atomic host status
@@ -32,14 +32,14 @@ Deployments:
               GPGSignature: Valid signature by 860E19B0AFA800A1751881A6F55E7430F5282EE4
 ```
 
-The release is 27.100. The latest is 27.105. So, let's update the host and reboot it.
+当前版本是 27.100，最新版本是 27.105。那么，让我们更新主机并重启。
 
 ```bash
 sudo atomic host upgrade
 sudo systemctl reboot
 ```
 
-You can also see that Docker is already running. No installation needed.
+你还可以看到 Docker 已经在运行了，无需安装。
 
 ```bash
 $ sudo systemctl status docker
@@ -49,30 +49,30 @@ $ sudo systemctl status docker
 ...
 ```
 
-Further we will cover how it works for Home Assistant and [Mosquitto](https://mosquitto.org/). For a small setup using [kubernetes](https://kubernetes.io) seems a bit overkill. Thus, we decided to stick to `systemd`.
+接下来我们将介绍它如何用于 Home Assistant 和 [Mosquitto](https://mosquitto.org/)。对于小型设置来说，使用 [kubernetes](https://kubernetes.io) 似乎有点大材小用。因此，我们决定坚持使用 `systemd`。
 
-Instead of `docker` we can use the command-line tool [`atomic`](http://www.projectatomic.io/docs/usr-bin-atomic/) to perform a lot of tasks. Download the images for the containers. We are pulling the images from [Docker Hub](https://hub.docker.com/), thus we need to add the registry to use.
+我们可以使用命令行工具 [`atomic`](http://www.projectatomic.io/docs/usr-bin-atomic/) 代替 `docker` 来执行许多任务。下载容器的镜像。我们从 [Docker Hub](https://hub.docker.com/) 拉取镜像，因此需要添加要使用的镜像仓库。
 
 ```bash
 sudo atomic install docker.io/​homeassistant/home-assistant
 sudo atomic install docker.io/eclipse-mosquitto
 ```
 
-Both containers need additional directories for persistent storage.
+两个容器都需要额外的目录用于持久化存储。
 
 ```bash
 sudo mkdir -p /opt/home-assistant
 sudo mkdir -p /opt/mosquitto/{config,data,log}
 ```
 
-We need a copy of `mosquitto.conf` to run Mosquitto later:
+我们需要一份 `mosquitto.conf` 的副本，以便稍后运行 Mosquitto：
 
 ```bash
 sudo curl -o /opt/mosquitto/config/mosquitto.conf \
   https://raw.githubusercontent.com/eclipse/mosquitto/master/mosquitto.conf
 ```
 
-To handle the containers we created service unit files for the [Home Assistant](https://hub.docker.com/r/homeassistant/home-assistant/) and the [Mosquitto](https://hub.docker.com/_/eclipse-mosquitto/) container. For Home Assistant and Mosquitto the file can looks like the sample below. Further details about the `ExecStart` line can be found in the documentation about a [Docker](/docs/installation/docker/) setup. For Home Assistant
+为了管理容器，我们为 [Home Assistant](https://hub.docker.com/r/homeassistant/home-assistant/) 和 [Mosquitto](https://hub.docker.com/_/eclipse-mosquitto/) 容器创建了服务单元文件。对于 Home Assistant 和 Mosquitto，文件可以如下面的示例所示。关于 `ExecStart` 行的更多细节，请参阅关于 [Docker](/docs/installation/docker/) 设置的文档。Home Assistant 的文件如下：
 
 ```bash
 $ su
@@ -94,7 +94,7 @@ WantedBy=multi-user.target
 EOF
 ```
 
-and for Mosquitto.
+Mosquitto 的文件如下。
 
 ```bash
 # cat <<'EOF' >> /etc/systemd/system/mosquitto.service
@@ -116,26 +116,25 @@ WantedBy=multi-user.target
 EOF
 ```
 
-Exit to be not longer `root`.
+退出，不再以 `root` 身份操作。
 
 ```bash
 # exit
 ```
 
-Reload `systemd` to make it aware of the new configurations.
+重新加载 `systemd`，使其感知新的配置。
 
 ```bash
 sudo systemctl daemon-reload
 ```
 
-Now, both container can be controlled by `systemctl`.
+现在，两个容器都可以通过 `systemctl` 进行控制了。
 
 ```bash
 sudo systemctl enable home-assistant.service --now
 sudo systemctl enable mosquitto.service --now
 ```
 
-Check with `$ sudo systemctl status [name].service` if there are error or the services are running.
+使用 `$ sudo systemctl status [name].service` 检查是否有错误以及服务是否正在运行。
 
-The deployment of [NGINX](https://nginx.org/en/) as webserver for static content, [grafana](https://grafana.com/) and [InfluxBD](https://www.influxdata.com/) works the same way as for Home Assistant and Mosquitto. To get a proper [traefik](https://traefik.io/) setup additional reading and work is required. 
-
+部署 [NGINX](https://nginx.org/en/) 作为静态内容的 Web 服务器，以及 [grafana](https://grafana.com/) 和 [InfluxBD](https://www.influxdata.com/)，其方式与 Home Assistant 和 Mosquitto 相同。要正确设置 [traefik](https://traefik.io/)，则需要额外的阅读和工作。

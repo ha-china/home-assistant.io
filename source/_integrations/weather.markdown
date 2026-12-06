@@ -1,46 +1,46 @@
 ---
-description: Instructions on how to set up your Weather platforms with Home Assistant.
+description: 关于如何在 Home Assistant 中设置天气（Weather）平台的说明。
 ha_release: 0.32
 ha_domain: weather
 ---
 
-The **Weather** {% term integration %} gather meteorological information from web services and display the conditions and other details about the weather at the given location.
+**天气（Weather）**{% term integration %}从网络服务收集气象信息，并显示给定位置的天气状况及其他详细信息。
 
 {% include integrations/building_block_integration.md %}
 
-For a list of weather integrations, on the integrations page, select the [weather category](/integrations/#weather).
+要查看天气集成列表，请在集成页面上选择[天气类别](/integrations/#weather)。
 
-Read the {% term integration %} documentation for your particular weather provider to learn how to set it up.
+请阅读您所用天气提供商的{% term integration %}文档，了解如何进行设置。
 
-Home Assistant currently supports free web services some of which require registration.
+Home Assistant 目前支持免费的天气服务，其中部分服务需要注册。
 
-## State and state attributes
+## 状态与状态属性
 
-A weather {% term entity %}'s state is used to indicate the current overall conditions, such as 'cloudy' or 'sunny'.
+天气{% term entity %}的状态用于指示当前的整体天气状况，例如“多云”或“晴天”。
 
-### Condition mapping
+### 天气状况映射
 
-The `weather` {% term entity %} can provide the conditions listed below as its state:
+`weather`{% term entity %}可以提供下面列出的状况作为其状态：
 
-- **Clear, night**: The sky is clear during the night. `clear-night`.
-- **Cloudy**: There are many clouds in the sky. `cloudy`.
-- **Fog**: There is a thick mist or fog reducing visibility. `fog`.
-- **Hail**: Hailstones are falling. `hail`.
-- **Lightning**: Lightning/thunderstorms are occurring. `lightning`.
-- **Lightning, rainy**: Lightning/thunderstorm is occurring along with rain. `lightning-rainy`.
-- **Partly cloudy**: The sky is partially covered with clouds. `partlycloudy`.
-- **Pouring**: It is raining heavily. `pouring`.
-- **Rainy**: It is raining. `rainy`.
-- **Snowy**: It is snowing. `snowy`.
-- **Snowy, rainy**: It is snowing and raining at the same time. `snowy-rainy`.
-- **Sunny**: The sky is clear and the sun is shining. `sunny`.
-- **Windy**: It is windy. `windy`.
-- **Windy, cloudy**: It is windy and cloudy. `windy-variant`.
-- **Exceptional**: Exceptional weather conditions are occurring. `exceptional`.
+- **晴朗，夜间**：夜间天空晴朗。`clear-night`。
+- **多云**：天空中有许多云。`cloudy`。
+- **雾**：有浓雾或雾气，能见度降低。`fog`。
+- **冰雹**：正在下冰雹。`hail`。
+- **雷电**：正在发生闪电/雷暴。`lightning`。
+- **雷电，雨天**：正在发生闪电/雷暴并伴有降雨。`lightning-rainy`。
+- **局部多云**：天空部分被云覆盖。`partlycloudy`。
+- **大雨**：正在下大雨。`pouring`。
+- **雨天**：正在下雨。`rainy`。
+- **雪天**：正在下雪。`snowy`。
+- **雪天，雨天**：同时下雪和下雨。`snowy-rainy`。
+- **晴天**：天空晴朗，阳光明媚。`sunny`。
+- **大风**：正在刮风。`windy`。
+- **大风，多云**：刮风且多云。`windy-variant`。
+- **异常**：正在发生异常天气状况。`exceptional`。
 
-### State attributes
+### 状态属性
 
-Detailed weather conditions as well as the unit of measurements used for the conditions are indicated by state attributes. A weather {% term entity %} may not support all the state attributes.
+详细的天气状况以及这些状况所使用的计量单位由状态属性表示。天气{% term entity %}可能不支持所有状态属性。
 
 ```yaml
 apparent_temperature: 12.0
@@ -63,11 +63,11 @@ wind_speed_unit: km/h
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-{% details "Example template sensor using get_forecasts" %}
+{% details "使用 get_forecasts 的模板传感器示例" %}
 
-Example [template sensor](/integrations/template#yaml-configuration) that contains the hourly forecast
+包含每小时天气预报的[模板传感器](/integrations/template#yaml-configuration)示例
 
 ```yaml
 template:
@@ -93,7 +93,7 @@ template:
 
 {% enddetails %}
 
-{% details "Example action response" %}
+{% details "动作响应示例" %}
 
 ```yaml
 weather.tomorrow_io_home_nowcast:

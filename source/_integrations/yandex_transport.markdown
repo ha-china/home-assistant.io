@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to set up Yandex transport with Home Assistant.
+description: 如何在 Home Assistant 中设置 Yandex Transport 的说明。
 ha_release: '0.100'
 ha_domain: yandex_transport
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Yandex Transport** {% term integration %} uses [Yandex Maps](https://maps.yandex.ru/) it will give you the time until the next departure time from a bus/tramway/etc stop.
+**Yandex Transport** {% term integration %} 集成使用 [Yandex Maps](https://maps.yandex.ru/)，它会为您提供距离公交车/有轨电车等站点下一班发车的时间。
 
-The [Yandex Maps](https://maps.yandex.ru/) website can help to determine the id of your bus stop. You can select a bus stop by clicking on the map, and look to the URL:
+[Yandex Maps](https://maps.yandex.ru/) 网站可以帮助确定您公交站点的 ID。您可以通过点击地图选择一个公交站点，然后查看 URL：
 
 `https://yandex.ru/maps/213/moscow/?ll=37.722565%2C55.806662&masstransit%5BstopId%5D=stop__9642962&mode=masstransit&z=16.52`
 
-Where stop id is: **stop__9642962**
+其中站点 ID 为：**stop__9642962**
 
-If you want to track only specific routes, you can add them in the routes section.
+如果您只想跟踪特定的路线，可以在 routes 部分中添加它们。
 
-## Configuration
+## 配置
 
-To activate Yandex Transport, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用 Yandex Transport，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -31,23 +31,23 @@ sensor:
 
 {% configuration %}
 stop_id:
-  description: The ID of the transport stop to get the information for.
+  description: 要获取信息的交通站点的 ID。
   required: true
   type: string
 routes:
-  description: "A list of a specific bus, tramway, etc routes at the stop. This is the same as the bus number, e.g., `83`. If the routes with letters contain Cyrillic symbols, so write them to `configuration.yaml` in Cyrillic."
+  description: "该站点特定公交、有轨电车等路线的列表。这与公交车编号相同，例如 `83`。如果路线中包含西里尔字母，请将它们以西里尔字母写入 `configuration.yaml`。"
   required: false
   type: list
 name:
-  description: A friendly name for this sensor.
+  description: 此传感器的友好名称。
   required: false
   default: Yandex Transport
   type: string
 {% endconfiguration %}
 
-## Full configuration example
+## 完整配置示例
 
-The configuration sample below shows how an entry can look like:
+以下配置示例展示了条目的可能形式：
 
 ```yaml
 # Example configuration.yaml entry
@@ -64,10 +64,10 @@ sensor:
       - 677к
 ```
 
-## Options for entities
+## 实体选项
 
-You can configure view information about the next bus using dashboard card.
-To enable displaying the relative time in your `default_view` add the following lines:
+您可以使用仪表盘卡片配置下一班车的查看信息。
+要在您的 `default_view` 中启用相对时间的显示，请添加以下行：
 
 ```yaml
 # Example default_view entry
@@ -80,4 +80,4 @@ views:
     path: default_view
 ```
 
-Data provided by https://maps.yandex.ru
+数据由 https://maps.yandex.ru 提供

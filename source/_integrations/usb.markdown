@@ -1,22 +1,22 @@
 ---
-description: Discover usb devices on the host.
+description: 在主机上发现 USB 设备。
 ha_release: 2021.9
 ha_domain: usb
 ---
 
-The **USB Discovery** {% term integration %} detects supported USB devices that can be discovered by Home Assistant integrations. Devices that match a supported integration appear in the **Discovered** section on {% my integrations title="**Settings** > **Devices & services**" %}.
+**USB 发现**（USB Discovery）{% term integration %} 用于检测可被 Home Assistant 集成发现的受支持 USB 设备。匹配受支持集成的设备会显示在 {% my integrations title="**Settings** > **Devices & services**" %} 的 **Discovered**（已发现）部分。
 
-This integration does not manage USB storage devices. To use a USB-attached drive, such as an SSD or HDD, as storage with {% term "Home Assistant Operating System" %}, see [using an external data disk](/common-tasks/os/#using-external-data-disk).
+此集成不管理 USB 存储设备。要将 USB 连接的驱动器（如 SSD 或 HDD）用作 {% term "Home Assistant Operating System" %} 的存储，请参阅[使用外部数据磁盘](/common-tasks/os/#using-external-data-disk)。
 
-- On all supported systems, devices are detected during startup.
-- On Linux systems that have functional `udev` support, including Home Assistant Operating System, devices are detected as soon as they are plugged in.
-- On non-Linux systems or systems without `udev` support, devices are detected when visiting the integrations page and during onboarding.
+- 在所有受支持的系统上，设备会在启动时被检测。
+- 在具有正常 `udev` 支持的 Linux 系统上（包括 Home Assistant Operating System），设备在插入时会立即被检测。
+- 在非 Linux 系统或没有 `udev` 支持的系统上，设备会在访问集成页面时以及引导过程中被检测。
 
-The USB Discovery integration also provides the **Serial** panel under **Settings** > **Connectivity**. This panel lists serial ports that Home Assistant detects or tracks through an integration or {% term app %}. This includes USB devices, but also serial ports that are built into your system or shared over your network. For details about this panel, refer to [Viewing your serial ports](/connectivity/serial/#viewing-your-serial-ports).
+USB 发现集成还在 **Settings**（设置）> **Connectivity**（连接）下提供 **Serial**（串口）面板。此面板列出 Home Assistant 通过集成或 {% term app %} 检测或跟踪的串口。这包括 USB 设备，也包括内置于系统中或通过网络共享的串口。有关此面板的详细信息，请参阅[查看您的串口](/connectivity/serial/#viewing-your-serial-ports)。
 
-## Configuration
+## 配置
 
-This {% term integration %} is part of [`default_config:`](/integrations/default_config/). If you have opted not to use [`default_config:`](/integrations/default_config/), you can add this {% term integration %} by adding the following lines to your {% term "`configuration.yaml`" %}:
+此 {% term integration %} 是 [`default_config:`](/integrations/default_config/) 的一部分。如果您选择不使用 [`default_config:`](/integrations/default_config/)，可以通过将以下行添加到您的 {% term "`configuration.yaml`" %} 来添加此 {% term integration %}：
 
 ```yaml
 # Example configuration.yaml entry

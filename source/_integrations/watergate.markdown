@@ -1,204 +1,204 @@
 ---
-description: Instructions on how to integrate Watergate with Home Assistant.
+description: 如何将 Watergate 与 Home Assistant 集成的说明。
 ha_release: '2025.1'
 ha_domain: watergate
 ---
 
-The **Watergate** {% term integration %} integrates your Watergate Devices (currently Sonic Wi-Fi) with your Home Assistant.
-With this integration, you can:
+**Watergate** {% term integration %} 集成（integration）将您的 Watergate 设备（目前为 Sonic Wi-Fi）与您的 Home Assistant 连接起来。
+通过此集成，您可以：
 
-- Control your valve
-- Monitor live telemetry (water flow, water pressure, water temperature)
-- Monitor water usage
-- Receive information when Sonic shuts off the valve due to potential leak
-- Turn the automatic leak shut-off on or off
+- 控制您的阀门
+- 监控实时遥测数据（水流、水压、水温）
+- 监控用水量
+- 当 Sonic 因检测到潜在漏水而关闭阀门时接收信息
+- 开启或关闭自动漏水关闭功能
 
-## Prerequisites
+## 前提条件
 
-- You need to have a Sonic device.
-- The Local API feature must be enabled in the Watergate application.
+- 您需要拥有一台 Sonic 设备。
+- 必须在 Watergate 应用程序中启用本地 API 功能。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知受此集成支持：
 
 - Watergate Sonic Wi-Fi
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported by the integration:
+以下设备不受此集成支持：
 
 - Watergate Sonic Pro
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The Watergate integration provides the following entities.
+Watergate 集成提供以下实体。
 
-#### Binary sensors
+#### 二进制传感器（Binary sensors）
 
 - **Water flowing**
-  - **Description**: Whether water is currently flowing through the device.
-  - **Remarks**: It is updated when the device is polled (see [Data updates](#data-updates)), so it can lag behind the real state by up to 2 minutes. Use the **Water flow rate** sensor for live flow information.
+  - **描述**：当前是否有水流经该设备。
+  - **备注**：该状态在设备被轮询时更新（参见[数据更新](#data-updates)），因此可能比实际状态滞后最多 2 分钟。如需实时流量信息，请使用 **Water flow rate** 传感器。
 
 - **MQTT connected**
-  - **Description**: Whether the device is connected to its MQTT broker.
-  - **Remarks**: This is a diagnostic entity and is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  - **描述**：设备是否已连接到其 MQTT 代理。
+  - **备注**：这是一个诊断实体，[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **Wi-Fi connected**
-  - **Description**: Whether the device is connected to Wi-Fi.
-  - **Remarks**: This is a diagnostic entity and is disabled by default.
+  - **描述**：设备是否已连接到 Wi-Fi。
+  - **备注**：这是一个诊断实体，默认处于禁用状态。
 
 - **External power**
-  - **Description**: Whether the device is powered by an external (mains) power supply. It stays on while the device also runs on batteries.
-  - **Remarks**: This is a diagnostic entity. It is updated as soon as the device reports a change of its power source.
+  - **描述**：设备是否由外部（市电）电源供电。当设备同时使用电池运行时，该状态保持开启。
+  - **备注**：这是一个诊断实体。一旦设备报告其电源发生变化，该状态就会更新。
 
-#### Sensors
+#### 传感器（Sensors）
 
 
 - **Water meter volume**
-  - **Description**: Water volume that flowed through this device in the normal flow direction, for the entire lifetime of a Sonic device.
-  - **Remarks**: It can be used in the Energy Dashboard.
+  - **描述**：在 Sonic 设备的整个使用寿命期间，以正常流动方向流经该设备的水量。
+  - **备注**：可在能源仪表盘中使用。
 
 - **Water meter duration**
-  - **Description**: Time that water flowed through this device in the normal flow direction, for the entire lifetime of a Sonic device.
+  - **描述**：在 Sonic 设备的整个使用寿命期间，水以正常流动方向流经该设备的时间。
 
 - **Water meter negative volume**
-  - **Description**: Water volume that flowed through this device in the reverse direction, for the entire lifetime of a Sonic device.
-  - **Remarks**: Reverse flow is uncommon in a healthy installation, so a rising value can point to a backflow problem. Requires a Sonic firmware version that reports directional readings.
+  - **描述**：在 Sonic 设备的整个使用寿命期间，以反向流动方向流经该设备的水量。
+  - **备注**：在正常运行的安装中，反向流动并不常见，因此该值上升可能表明存在回流问题。需要支持报告方向性读数的 Sonic 固件版本。
 
 - **Water meter negative duration**
-  - **Description**: Time that water flowed through this device in the reverse direction, for the entire lifetime of a Sonic device.
-  - **Remarks**: Requires a Sonic firmware version that reports directional readings.
+  - **描述**：在 Sonic 设备的整个使用寿命期间，水以反向流动方向流经该设备的时间。
+  - **备注**：需要支持报告方向性读数的 Sonic 固件版本。
 
 - **Water flow rate**
-  - **Description**: The current flow rate of water through the device.
-  - **Remarks**: Useful for monitoring real-time water usage.
+  - **描述**：当前流经设备的水流速率。
+  - **备注**：可用于监控实时用水情况。
 
 - **Water pressure**
-  - **Description**: The current water pressure in the system.
-  - **Remarks**: Can be used to detect potential issues in the water supply.
+  - **描述**：系统中的当前水压。
+  - **备注**：可用于检测供水系统中的潜在问题。
 
 - **Water temperature**
-  - **Description**: The current temperature of the water.
-  - **Remarks**: Useful for monitoring and ensuring safe water temperatures.
+  - **描述**：当前的水温。
+  - **备注**：可用于监控并确保水温安全。
 
 - **Battery voltage**
-  - **Description**: The voltage of the device's batteries.
-  - **Remarks**: This is a diagnostic entity. It is only available while the device has batteries inserted, and is unavailable on a device powered only by an external power supply.
+  - **描述**：设备电池的电压。
+  - **备注**：这是一个诊断实体。仅在设备装有电池时可用，对于仅由外部电源供电的设备不可用。
 
-#### Valves
+#### 阀门（Valves）
 
 - **Water valve state**
-  - **Description**: The current state of the water valve (open/closed).
-  - **Remarks**: It is automatically updated when the valve state is changed.
+  - **描述**：水阀的当前状态（打开/关闭）。
+  - **备注**：当阀门状态发生变化时会自动更新。
   
-#### Switches
+#### 开关（Switches）
 
 - **Auto shut-off**
-  - **Description**: Turns automatic leak shut-off on or off. When enabled, Sonic automatically closes the valve if it detects a potential leak.
-  - **Remarks**: This is a configuration switch. When disabled, Sonic no longer closes the valve automatically on a detected leak. Leak detection and monitoring are not affected.
+  - **描述**：开启或关闭自动漏水关闭功能。启用后，如果 Sonic 检测到潜在漏水，会自动关闭阀门。
+  - **备注**：这是一个配置开关。禁用后，Sonic 在检测到漏水时不再自动关闭阀门。漏水检测和监控不受影响。
 
-#### Numbers
+#### 数字（Numbers）
 
 - **Auto shut-off volume threshold**
-  - **Description**: The volume of water, in liters, that triggers the automatic shut-off.
-  - **Remarks**: This is a configuration entity. It has no effect while the **Auto shut-off** switch is turned off.
+  - **描述**：触发自动关闭的水量阈值（以升为单位）。
+  - **备注**：这是一个配置实体。在 **Auto shut-off** 开关关闭时不起作用。
 
 - **Auto shut-off duration threshold**
-  - **Description**: The duration of continuous water flow, in minutes, that triggers the automatic shut-off.
-  - **Remarks**: This is a configuration entity. It has no effect while the **Auto shut-off** switch is turned off.
+  - **描述**：触发自动关闭的持续水流时间阈值（以分钟为单位）。
+  - **备注**：这是一个配置实体。在 **Auto shut-off** 开关关闭时不起作用。
 
-#### Buttons
+#### 按钮（Buttons）
 
 - **Reboot**
-  - **Description**: Reboots the Sonic device.
-  - **Remarks**: This is a configuration entity. The device is unreachable while it restarts, so entities may briefly become unavailable and recover on their own once the device is back online. The button never retries a reboot on its own.
+  - **描述**：重启 Sonic 设备。
+  - **备注**：这是一个配置实体。设备在重启期间无法访问，因此实体可能会短暂变为不可用状态，并在设备恢复在线后自行恢复。该按钮不会自动重试重启。
 
-#### Events
+#### 事件（Events）
 
 - **Auto Shut-Off**
-  - **Description**: Event triggered when the valve automatically shuts off due to detected leak.
-  - **Event Type**: Either `volume_threshold` or `duration_threshold`
-  - **Event Data**:
-    - `volume`: The volume of water that triggered the shut-off
-    - `duration`: The duration of leak that triggered the shut-off
-  - **Remarks**: Historical events are not preserved across Home Assistant restarts.
+  - **描述**：当阀门因检测到漏水而自动关闭时触发的事件。
+  - **事件类型**：`volume_threshold` 或 `duration_threshold`
+  - **事件数据**：
+    - `volume`：触发关闭的水量
+    - `duration`：触发关闭的漏水持续时间
+  - **备注**：历史事件不会在 Home Assistant 重启后保留。
 
-## Data updates
+## 数据更新
 
-The Watergate integration fetches data from the Sonic device every 2 minutes.
-Thanks to the webhook option, Sonic will provide live telemetry every second when water is flowing directly to Home Assistant.
+Watergate 集成每 2 分钟从 Sonic 设备获取一次数据。
+借助 webhook 选项，当有水流时，Sonic 会每秒将实时遥测数据直接发送到 Home Assistant。
 
-## Known limitations
+## 已知限制
 
-The integration does not provide the ability to control the device buzzer or change the device's Wi-Fi configuration.
+该集成不提供控制设备蜂鸣器或更改设备 Wi-Fi 配置的功能。
 
-Sonic firmware 2.11 and older does not report the two flow directions separately. On such a device, the **Water meter negative volume** and **Water meter negative duration** entities stay unavailable, and **Water meter volume** and **Water meter duration** report the difference between the normal and reverse readings rather than the normal direction alone.
+Sonic 固件 2.11 及更早版本不会分别报告两个流动方向。在此类设备上，**Water meter negative volume** 和 **Water meter negative duration** 实体保持不可用状态，而 **Water meter volume** 和 **Water meter duration** 报告的是正常方向与反向读数之间的差值，而非仅正常方向的读数。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 IP address:
-    description: "The IP address of your Sonic device."
+    description: "您的 Sonic 设备的 IP 地址。"
 {% endconfiguration_basic %}
 
-## Reconfiguration
+## 重新配置
 
-If the IP address of your Sonic device changes, you can update it without removing and re-adding the integration:
+如果您的 Sonic 设备的 IP 地址发生变化，您无需移除并重新添加集成即可更新它：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select **Watergate**.
-3. Next to the entry, select **Menu** {% icon "mdi:dots-vertical" %} and then select **Reconfigure**.
-4. Enter the new IP address and select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **Watergate**。
+3. 在该条目旁边，选择 **菜单** {% icon "mdi:dots-vertical" %}，然后选择 **重新配置**。
+4. 输入新的 IP 地址并选择 **提交**。
 
-The new address must belong to the same Sonic device that was originally set up. If it belongs to a different device, the reconfiguration stops with the message "The device at this address is not the one that was originally configured." To add a different Sonic device, [set up a new integration entry](#configuration) instead.
+新地址必须属于最初设置的那台 Sonic 设备。如果它属于其他设备，重新配置将停止，并显示消息“此地址上的设备不是最初配置的设备。”要添加其他 Sonic 设备，请改为[设置新的集成条目](#configuration)。
 
-## Examples
+## 示例
 
-### Monitor water usage in the Energy Dashboard
+### 在能源仪表盘中监控用水量
 
-The water meter volume entity can be added to the Energy Dashboard, allowing you to monitor water usage.
+水表体积实体可以添加到能源仪表盘中，让您能够监控用水量。
 
-### Automation ideas
+### 自动化创意
 
-- Turn off the water when no one is at home.
-- Turn on the water when someone arrives home.
-- Send a notification when the water is too hot.
-- Send a notification when the water is too cold.
-- Send a notification when water is flowing for too long.
+- 当家中无人时关闭水源。
+- 当有人到家时打开水源。
+- 当水温过高时发送通知。
+- 当水温过低时发送通知。
+- 当水流持续时间过长时发送通知。
 
-## Troubleshooting
+## 故障排除
 
-### The Energy dashboard shows a one-time spike in water use
+### 能源仪表盘显示用水量出现一次性激增
 
-#### Symptom: A large, one-time increase in water use after updating Home Assistant or the Sonic firmware
+#### 症状：更新 Home Assistant 或 Sonic 固件后，用水量出现一次性的大幅增加
 
-#### Description
+#### 描述
 
-Since Home Assistant 2026.11, **Water meter volume** and **Water meter duration** report only water that flows in the normal direction. Before, they reported the normal reading minus the reverse reading. If your Sonic device had recorded reverse flow, both values rose once by that amount, and Home Assistant counted the rise as water use.
+自 Home Assistant 2026.11 起，**Water meter volume** 和 **Water meter duration** 仅报告以正常方向流动的水。在此之前，它们报告的是正常读数减去反向读数。如果您的 Sonic 设备曾记录过反向流动，这两个数值会一次性上升该数量，而 Home Assistant 会将这一上升计为用水量。
 
-#### Resolution
+#### 解决方法
 
-To remove the spike, [adjust the statistic](/docs/tools/dev-tools/#adjusting-a-statistic) of **Water meter volume** for the hour in which the spike happened.
+要消除该激增，请针对激增发生的那一小时[调整统计信息](/docs/tools/dev-tools/#adjusting-a-statistic)中的 **Water meter volume**。
 
-### The water meter negative entities are unavailable
+### 水表反向实体不可用
 
-#### Symptom: The **Water meter negative volume** and **Water meter negative duration** entities are unavailable
+#### 症状：**Water meter negative volume** 和 **Water meter negative duration** 实体不可用
 
-#### Description
+#### 描述
 
-These entities need Sonic firmware newer than 2.11. A Sonic connected to the Watergate cloud is kept up to date by Watergate, so it already has this firmware. A Sonic that has been offline may still run an older version.
+这些实体需要高于 2.11 的 Sonic 固件。连接到 Watergate 云端的 Sonic 由 Watergate 保持更新，因此它已经拥有此固件。曾处于离线状态的 Sonic 可能仍在运行较旧的版本。
 
-#### Resolution
+#### 解决方法
 
-1. Connect the Sonic to your network. The device updates itself within 24 hours.
-2. After the update, reload the integration: go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Watergate**, select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, and select **Reload**. Restarting Home Assistant works too.
-3. If your Sonic had recorded reverse flow, **Water meter volume** and **Water meter duration** rise once after the reload. To remove the spike, refer to [The Energy dashboard shows a one-time spike in water use](#the-energy-dashboard-shows-a-one-time-spike-in-water-use).
+1. 将 Sonic 连接到您的网络。设备会在 24 小时内自行更新。
+2. 更新完成后，重新加载集成：前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Watergate**，选择该条目旁边的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **重新加载**。重启 Home Assistant 也可以。
+3. 如果您的 Sonic 曾记录过反向流动，**Water meter volume** 和 **Water meter duration** 会在重新加载后一次性上升。要消除该激增，请参阅[能源仪表盘显示用水量出现一次性激增](#the-energy-dashboard-shows-a-one-time-spike-in-water-use)。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal procedures. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

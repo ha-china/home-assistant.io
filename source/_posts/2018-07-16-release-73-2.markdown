@@ -9,19 +9,18 @@ categories:
 - Release-Notes
 - Core
 ---
+今天我们发布了 0.73.2，以修复一起安全事件。我们发现，9 个月前在发布 Home Assistant 0.56 时，我们错误地配置了 aiohttp 所使用的 SSL 上下文（[PR](https://github.com/home-assistant/home-assistant/pull/9958)）。我们本想做正确的事情（使用最新的证书存储，而不是依赖系统证书），结果却完全适得其反：通过共享的 aiohttp 会话发出的**传出**请求，其 SSL 验证被禁用了。这是我们的错，而不是 aiohttp 的错。其影响在于，Home Assistant 中的某些集成一直容易受到[中间人攻击](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)。
 
-Today we are releasing 0.73.2 to fix a security incident. We've discovered that 9 months ago, with the release of Home Assistant 0.56, we misconfigured the SSL context that aiohttp used ([PR](https://github.com/home-assistant/home-assistant/pull/9958)). By trying to do the right thing (use an up to date cert store instead of relying on the system certs), we ended up doing the complete opposite: SSL verification was disabled for **outgoing** requests that were done using the shared aiohttp session. This is our fault, and not aiohttp's faults. The impact of this is that certain integrations in Home Assistant have been susceptible to [man in the middle attacks](https://en.wikipedia.org/wiki/Man-in-the-middle_attack).
+中间人攻击是指攻击者能够将自己注入到你与所通信的服务器之间，从而可以读取和篡改通信内容。这种情况在家中发生的几率非常小，但我们仍希望对这一事件保持透明。
 
-A man in the middle attack is when an attacker is able to inject itself between you and the server you're communicating with, allowing it to read and alter the communication. The odds of this happening at home is very rare, yet we wanted to be transparent about this incident.
-
-After research, the following integrations have been impacted. Although the odds are extremely small, we still suggest that if you use any of these integrations, to create new API keys or change your password.
+经过调查，以下集成受到了影响。尽管几率极小，我们仍然建议，如果您使用其中任何集成，请创建新的 API 密钥或更改您的密码。
 
 - [climate.sensibo](/integrations/sensibo)
-- [cloud](/integrations/cloud/) (only short lived tokens impacted)
+- [cloud](/integrations/cloud/)（仅短期令牌受到影响）
 - device_tracker.automatic
 - [duckdns](/integrations/duckdns/)
 - [freedns](/integrations/freedns/)
-- [google_assistant](/integrations/google_assistant/) (manual setup)
+- [google_assistant](/integrations/google_assistant/)（手动设置）
 - [google_domains](/integrations/google_domains/)
 - [homematicip_cloud](/integrations/homematicip_cloud/)
 - [image_processing.openalpr_cloud](/integrations/openalpr_cloud)
@@ -36,7 +35,7 @@ After research, the following integrations have been impacted. Although the odds
 - [telegram_bot.polling](/integrations/telegram_polling)
 - [tts.voicerss](/integrations/voicerss)
 
-Also impacted, but integrations are read only:
+以下集成也受到影响，但它们是只读的：
 
 - [sensor.airvisual](/integrations/airvisual)
 - [sensor.ebox](/integrations/ebox)
@@ -49,13 +48,13 @@ Also impacted, but integrations are read only:
 - [sensor.tibber](/integrations/tibber#sensor)
 - [sensor.waqi](/integrations/waqi)
 
-If you are running Home Assistant on a system with Python 3.4, we've created a new release 0.64.4b0 with the patch applied. We have made it available as a beta. To install the pre-release run `python3 -m pip install homeassistant==0.64.4b0`.
+如果您在 Python 3.4 的系统上运行 Home Assistant，我们已创建了应用补丁的新版本 0.64.4b0，并将其作为 beta 版提供。要安装此预发布版本，请运行 `python3 -m pip install homeassistant==0.64.4b0`。
 
 <!--more-->
 
-For complete transparency, the following two sets of integrations also used aiohttp to send or retrieve data. However, they either did not transmit authentication or only communicated with local devices and services.
+为了完全透明起见，以下两组集成也使用 aiohttp 发送或获取数据。不过，它们要么不传输身份验证信息，要么只与本地设备和服务通信。
 
-Affected, but not transmitting authentication:
+受到影响，但不传输身份验证信息：
 
 - [sensor.buienradar](/integrations/sensor.buienradar/)
 - [sensor.citybikes](/integrations/citybikes)
@@ -72,7 +71,7 @@ Affected, but not transmitting authentication:
 - [tts.yandextts](/integrations/yandextts)
 - [updater](/integrations/updater/)
 
-Local, so cannot be impacted:
+本地集成，因此不会受到影响：
 
 - [android_ip_webcam](/integrations/android_ip_webcam/)
 - [apple_tv](/integrations/apple_tv/)

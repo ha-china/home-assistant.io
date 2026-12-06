@@ -1,72 +1,72 @@
 ---
-description: Instructions on how to integrate WAREMA devices via WMS WebControl pro within Home Assistant.
+description: 有关如何在 Home Assistant 中通过 WMS WebControl pro 集成 WAREMA 设备的说明。
 ha_release: '2024.10'
 ha_domain: wmspro
 related:
   - url: https://www.warema.com/en/smart-home/wms-webcontrol-pro/
-    title: Consumer information about WMS WebControl pro
+    title: 关于 WMS WebControl pro 的消费者信息
   - url: https://smartbuildings.warema.com/en/control-systems/radio-systems/wms/wms-webcontrolpro/
-    title: Technical documentation for WMS WebControl pro
+    title: WMS WebControl pro 的技术文档
 ---
 
-The **WMS WebControl pro** {% term integration %} allows you to integrate WAREMA devices into Home Assistant.
+**WMS WebControl pro** {% term integration %} 集成允许您将 WAREMA 设备集成到 Home Assistant 中。
 
-This integration uses a local API which is available since firmware container version 11H.
+此集成使用本地 API，该 API 自固件容器版本 11H 起可用。
 
-See device section for support information: [buttons](#buttons), [covers](#covers), [lights](#lights),
-[numbers](#numbers), [scenes](#scenes), and [switches](#switches).
+有关支持信息，请参阅设备部分：[按钮](#buttons)、[卷帘/窗帘](#covers)、[灯](#lights)、
+[数字](#numbers)、[场景](#scenes)和[开关](#switches)。
 
 {% include integrations/config_flow.md %}
 
-The WMS WebControl pro *may* also be discovered on your local network via DHCP.
+WMS WebControl pro 也*可能*会通过 DHCP 在您的本地网络中被发现。
 
 {% include integrations/actions.md %}
 
-## Supported functionality
+## 支持的功能
 
-The **WMS WebControl pro** integration provides the following entities.
+**WMS WebControl pro** 集成提供以下实体。
 
-### Buttons
+### 按钮
 
-- All devices that support an identification activity (for example, winking an awning or blinking a light) can be triggered to perform such activity.
+- 所有支持识别活动的设备（例如，遮阳篷摆动或灯光闪烁）都可以被触发执行此类活动。
 
-### Covers
+### 卷帘/窗帘
 
-- *Awnings*, *volant awnings* (vertical drop sun shades), and *roller shutters/blinds* can be opened, closed, set to a certain position, and stopped.
-- *Slat-based blinds* can additionally have their slats rotated open, closed, or to a specific rotation angle.
+- *遮阳篷*、*垂帘遮阳篷*（垂直下落的遮阳帘）和*卷帘/百叶帘*可以打开、关闭、设置到特定位置以及停止。
+- *百叶式窗帘*还可以将叶片旋转至打开、关闭或特定的旋转角度。
 
-#### Rotation support
+#### 旋转支持
 
-Home Assistant treats the slat rotation as a linear scale from fully open to fully closed. The integration uses the maximum rotation angle as the fully closed position, but the minimum (opposite) angle is not treated as fully open. Instead when you set the slats to the open position in Home Assistant, they move to the position where the slats are parallel to the ground as expected. You can change the minimum and maximum rotation angles via configuration [number](#numbers) entities or [automatic learning](#automatic-learning).
+Home Assistant 将叶片旋转视为从完全打开到完全关闭的线性刻度。此集成使用最大旋转角度作为完全关闭的位置，但最小（相反）角度并不被视为完全打开。相反，当您在 Home Assistant 中将叶片设置为打开位置时，它们会按预期移动到叶片与地面平行的位置。您可以通过配置[数字](#numbers)实体或[自动学习](#automatic-learning)来更改最小和最大旋转角度。
 
-### Lights
+### 灯
 
-- Dimmers (with brightness control) and switches are fully supported.
+- 调光器（带亮度控制）和开关均完全受支持。
 
-### Numbers
+### 数字
 
-- *Slat-based blinds* have configuration entities to overwrite the minimum and maximum rotation angle.
-  This is required as the WMS WebControl pro currently reports invalid minimum and maximum rotation values.
-- *Slat-drives supporting rotation* also have a diagnostic entity to control the raw rotation angle.
-  This is especially useful for *slat-based roofs* which currently have no other way to be controlled.
-- *Slat-based covers* like roofs that only have rotation, but not position control, only have this entity.
-   For covers with rotation only, this entity appears as the main control.
+- *百叶式窗帘*具有配置实体，可用于覆盖最小和最大旋转角度。
+  这是必需的，因为 WMS WebControl pro 目前报告的最小和最大旋转值无效。
+- *支持旋转的叶片驱动器*还具有一个诊断实体，用于控制原始旋转角度。
+  这对于*百叶式屋顶*尤其有用，因为目前没有其他方式可以控制它们。
+- *仅具有旋转而没有位置控制的百叶式卷帘/窗帘*（如屋顶）仅具有此实体。
+  对于仅支持旋转的卷帘/窗帘，此实体将作为主控制显示。
 
-#### Automatic learning
+#### 自动学习
 
-The number entities persist across Home Assistant restarts. They are updated automatically on slat rotation to allow automatic learning of the valid rotation range based on the current rotation angle. For learning, it is sufficient to rotate *slat-based blinds* to both end positions while Home Assistant is connected and wait until the position has updated.
+数字实体会跨 Home Assistant 重启持久保存。它们会在叶片旋转时自动更新，以便根据当前旋转角度自动学习有效的旋转范围。对于学习，只需在 Home Assistant 连接时将*百叶式窗帘*旋转到两个端点位置，然后等待位置更新即可。
 
-### Scenes
+### 场景
 
-- Scenes can be activated, but not changed or monitored.
-- Scenes are accessible via a virtual device per room.
+- 场景可以被激活，但不能更改或监控。
+- 场景可通过每个房间的虚拟设备进行访问。
 
-### Switches
+### 开关
 
-- Load switches (for example, a connected heater) can be turned on and off.
+- 负载开关（例如，连接的加热器）可以打开和关闭。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

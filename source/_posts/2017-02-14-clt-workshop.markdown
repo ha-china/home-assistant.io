@@ -1,6 +1,6 @@
 ---
-title: "Workshop at CLT 2017"
-description: "Home Assistant Workshop at the Chemnitzer Linux-Tage 2017"
+title: "CLT 2017 工作坊"
+description: "2017 年 Chemnitzer Linux-Tage 上的 Home Assistant 工作坊"
 date: 2017-02-14 08:04:05 +0000
 date_formatted: "February 14, 2017"
 author: Fabian Affolter
@@ -9,18 +9,17 @@ categories: Community
 og_image: /images/blog/2017-02-workshop/social.png
 ---
 
-There will be a Home Assistant Workshop at the [Chemnitzer Linux-Tage 2017][clt]. First I will cover the installation, the setup, and the configuration process. The second part will be all about automation. Last but not least, we will talk about the integration of a new platform/component. 
+在 [Chemnitzer Linux-Tage 2017][clt] 上将举办一场 Home Assistant 工作坊。首先我会讲解安装、设置和配置过程。第二部分将全部围绕自动化展开。最后，我们还会讨论新平台/组件（component）的集成。
 
-Check the Workshop [overview][overview] to get the details.
+详情请查看工作坊[概览][overview]。
 
-[Reqistration][anmeldung] is required as the places in the room are limited. The deadline for the registration is March, 8th 2017.
+由于房间座位有限，需要[报名][anmeldung]。报名截止日期为 2017 年 3 月 8 日。
 
-- Location: Technische Universität Chemnitz, Reichenhainer Straße 90, 09126 Chemnitz, Germany
-- Date: March, 12th 2017
-- Time: 10:00, Room W2
-- Language: German
+- 地点：Technische Universität Chemnitz, Reichenhainer Straße 90, 09126 Chemnitz, Germany
+- 日期：2017 年 3 月 12 日
+- 时间：10:00，W2 教室
+- 语言：德语
 
 [clt]: https://chemnitzer.linux-tage.de/2017/
 [overview]: https://chemnitzer.linux-tage.de/2017/en/programm/beitrag/356
 [anmeldung]: https://chemnitzer.linux-tage.de/2017/en/programm/anmeldung/workshop/356
-

@@ -1,6 +1,6 @@
 ---
-title: "Smarter SmartThings with MQTT and Home Assistant"
-description: "Jer and St. John describe how they connected SmartThings with Home Assistant."
+title: "用 MQTT 和 Home Assistant 让 SmartThings 更智能"
+description: "Jer 和 St. John 介绍了他们如何将 SmartThings 与 Home Assistant 连接起来。"
 date: 2016-02-09 0:44 -0700
 date_formatted: "February 09, 2016"
 author:
@@ -11,13 +11,13 @@ og_image: /images/blog/2016-02-smartthings/social.png
 ---
 
 
-_This is a guest post by Home Assistant users [Jeremiah Wuenschel](https://github.com/jer) and [St. John Johnson](https://github.com/stjohnjohnson)._
+_这是一篇由 Home Assistant 用户 [Jeremiah Wuenschel](https://github.com/jer) 和 [St. John Johnson](https://github.com/stjohnjohnson) 撰写的客座文章。_
 
-So you own a [SmartThings][smartthings] Hub. You probably bought it when you were looking to get into the whole Home Automation hobby because it worked with pretty much everything and offered you the ability to automate __anything.__ After a week of ownership, you realized that building dashboards and automating required writing way more Groovy then you expected. Then one day you were browsing [reddit][r/homeautomation] and discovered the amazingness that is Home Assistant! A solution that offered dashboards, graphs, working support for Nest, and REAL EASY automation!
+假设你拥有一个 [SmartThings][smartthings] Hub。你很可能是在想进入家庭自动化这个爱好领域时购买了它，因为它几乎兼容所有设备，并让你能够自动化__任何东西。__拥有它一周之后，你发现构建仪表盘和实现自动化需要编写的 Groovy 代码远超你的预期。然后某一天，你在浏览 [reddit][r/homeautomation] 时发现了 Home Assistant 的神奇之处！一个提供仪表盘、图表、对 Nest 的可用支持，以及真正简单的自动化的解决方案！
 
-You spent your weekend getting everything set up, showing it off to your significant other, but in the end you got stumped when it came to integrating with all your existing SmartThings toys. What do I do now? Should I buy another hub? Should I just buy a Z-Wave stick?
+你花了一个周末把一切设置好，并向你的另一半炫耀，但最后在集成你现有的所有 SmartThings 设备时卡住了。现在该怎么办？我应该再买一个 Hub 吗？还是直接买一个 Z-Wave 适配器？
 
-That's where we came in. We wanted a solution that can bridge the awesomeness of Home Assistant with the SmartThings hub that works with almost everything.
+这就是我们介入的地方。我们想要一个解决方案，把 Home Assistant 的强大功能与几乎兼容所有设备的 SmartThings Hub 桥接起来。
 
 <p class='img'>
   <img src='/images/blog/2016-02-smartthings/splash.png'>
@@ -25,20 +25,20 @@ That's where we came in. We wanted a solution that can bridge the awesomeness of
 
 <!--more-->
 
-## Glossary
+## 术语表
 
-This is going to be a pretty detailed tutorial on setting up our SmartThings bridge. However, there are a couple key terms that _might_ be new to you:
+这将是一篇关于设置我们的 SmartThings 桥接器的相当详细的教程。不过，有几个关键术语你_可能_还不熟悉：
 
-- [MQTT][mqtt]: A lightweight message protocol for listening and publishing events that happen. Many home automation platforms have built in support for this [(especially Home Assistant)][mqtt-ha].
-- [Docker][docker]: A tool for running applications that are self-contained. No need for installing any dependencies or worrying about conflicts. Installs easily on Linux and macOS.
+- [MQTT][mqtt]：一种轻量级消息协议，用于监听和发布发生的事件。许多家庭自动化平台都内置了对它的支持[（尤其是 Home Assistant）][mqtt-ha]。
+- [Docker][docker]：一种用于运行自包含应用程序的工具。无需安装任何依赖项，也无需担心冲突问题。在 Linux 和 macOS 上可以轻松安装。
 
-## Setting up the Bridge
+## 设置桥接器
 
 ### MQTT
 
-Assuming that you already have Home Assistant and Smart Things running, you will first want to get an MQTT broker running. There are a handful of [MQTT][mosquitto] [brokers][emqttd] available in Open Source land. We chose [Mosca][mosca] for its simplicity.
+假设你已经让 Home Assistant 和 SmartThings 运行起来了，你首先需要运行一个 MQTT broker。开源领域有不少 [MQTT][mosquitto] [broker][emqttd] 可供选择。我们选择了 [Mosca][mosca]，因为它简单。
 
-There is very little you need to do to get Mosca running. The easiest approach is to use [Docker][docker], and run a command like the following:
+让 Mosca 运行起来几乎不需要做什么。最简单的方法是使用 [Docker][docker]，运行如下命令：
 
 ```bash
 $ docker run \
@@ -49,13 +49,13 @@ $ docker run \
     matteocollina/mosca
 ```
 
-This will start Mosca up inside of a Docker container, while keeping persistent storage for Mosca in `/opt/mosca`. The default configuration is the only thing we need to get things up and running.
+这会在 Docker 容器内启动 Mosca，同时将 Mosca 的持久化存储保存在 `/opt/mosca` 中。默认配置就足以让一切启动并运行起来。
 
-If you don't want to mess with Docker and can get node.js installed without trouble, the [standalone][mosca-standalone] instructions are all you need.
+如果你不想折腾 Docker，并且能够顺利安装 node.js，那么[独立运行][mosca-standalone]的说明就是你所需要的全部内容。
 
-### MQTT Bridge
+### MQTT 桥接器
 
-This is the small piece of magic that bridges the gap between MQTT and SmartThings. It is a node.js app, and like Mosca it is probably easiest to install with Docker:
+这是连接 MQTT 和 SmartThings 之间鸿沟的一小段魔法。它是一个 node.js 应用，与 Mosca 一样，使用 Docker 安装可能是最简单的方式：
 
 ```bash
 $ docker run \
@@ -66,9 +66,9 @@ $ docker run \
     stjohnjohnson/smartthings-mqtt-bridge
 ```
 
-The code for this bridge is [on Github][mqtt-bridge] if you want to start it up independently.
+如果你想独立启动它，这个桥接器的代码[在 Github 上][mqtt-bridge]。
 
-The MQTT Bridge only needs to know where your MQTT broker lives. If you are using these Docker commands as-is, edit `/opt/mqtt-bridge/config.yml` to look like this:
+MQTT 桥接器只需要知道你的 MQTT broker 的位置。如果你按原样使用这些 Docker 命令，请编辑 `/opt/mqtt-bridge/config.yml`，使其如下所示：
 
 ```yaml
 ---
@@ -76,51 +76,51 @@ mqtt:
     host: <IP of the host>
 ```
 
-Restart the bridge, and you are ready to go:
+重启桥接器，你就准备好了：
 
 ```bash
 docker restart mqtt-bridge
 ```
 
-### SmartThings Device
+### SmartThings 设备
 
-The next step (and possibly the most confusing) is the device type. Go to the [Smart Things Device IDE][ide-dt] and `Create New Device Handler`. Choose `From Code` and paste in the [MQTT Bridge Device Code][devicetype]. Click `Save`, `Publish`, and then `For Me`.
+下一步（也可能是最令人困惑的一步）是设备类型。前往 [Smart Things Device IDE][ide-dt] 并 `Create New Device Handler`。选择 `From Code` 并粘贴 [MQTT Bridge Device Code][devicetype]。点击 `Save`、`Publish`，然后 `For Me`。
 
-Now to install your new Device Handler. Go back to `My Devices` in the IDE, and click `New Device`. Enter a name, and pick any random set of characters for the Device Network Id (this will automatically update later). For Type, scroll to the bottom of the list and find your newly created `MQTT Bridge`. Fill in the other boxes however you like.
+现在安装你的新 Device Handler。回到 IDE 中的 `My Devices`，点击 `New Device`。输入一个名称，并为 Device Network Id 填入任意随机字符（稍后会自动更新）。对于 Type，滚动到列表底部，找到你刚创建的 `MQTT Bridge`。其他框随意填写即可。
 
-Go back to `My Devices`, and click on your new device in the list. This will bring up a page that allows you to edit your device's Preferences. Click `edit` and fill in the 3 pieces of information it asks for.
+回到 `My Devices`，在列表中点击你的新设备。这会打开一个页面，允许你编辑设备的 Preferences。点击 `edit` 并填写它要求的 3 项信息。
 
-- MQTT Bridge IP Address: \<IP address of the MQTT Bridge from the previous step>
-- MQTT Bridge Port: \<8080 if you have changed nothing in the previous commands>
-- MQTT Bridge MAC Address: \<Mac address of machine running the Bridge code>
+- MQTT Bridge IP Address：\<上一步中 MQTT 桥接器的 IP 地址>
+- MQTT Bridge Port：\<如果你没有更改之前的命令，则为 8080>
+- MQTT Bridge MAC Address：\<运行桥接器代码的机器的 MAC 地址>
 
-This will create the link between SmartThings and the MQTT Bridge.
+这将在 SmartThings 和 MQTT 桥接器之间建立连接。
 
-### SmartThings App
+### SmartThings 应用
 
-The last step is to setup the SmartApp. After this, any registered devices will start sending their events to MQTT.
+最后一步是设置 SmartApp。完成之后，任何已注册的设备都会开始将它们的事件发送到 MQTT。
 
-Go to the [Smart App IDE][ide-app]. Click `New SmartApp`, followed by `From Code`. Paste in the [MQTT Bridge SmartApp code][smartapp] and click `Save`. Click `Publish` and then `For Me`. In the SmartThings mobile app, add the new SmartApp and configure it with your devices and MQTT Bridge device. Clicking `done` will subscribe SmartThings to your MQTT broker and begin 2-way propagation of events.
+前往 [Smart App IDE][ide-app]。点击 `New SmartApp`，然后 `From Code`。粘贴 [MQTT Bridge SmartApp code][smartapp] 并点击 `Save`。点击 `Publish`，然后 `For Me`。在 SmartThings 移动应用中，添加新的 SmartApp，并用你的设备和 MQTT 桥接器设备进行配置。点击 `done` 将使 SmartThings 订阅你的 MQTT broker，并开始事件的双向传播。
 
-### Configure Home Assistant
+### 配置 Home Assistant
 
-To add SmartThings devices to Home Assistant over MQTT, first enable MQTT in Home Assistant:
+要通过 MQTT 将 SmartThings 设备添加到 Home Assistant，首先在 Home Assistant 中启用 MQTT：
 
 ```yaml
 mqtt:
   broker: localhost
 ```
 
-Replace `localhost` with the location of the running MQTT Broker. Devices from the MQTT Bridge are published to the path `smartthings/<Device Name>/<Attribute>`
+将 `localhost` 替换为正在运行的 MQTT broker 的位置。来自 MQTT 桥接器的设备会发布到路径 `smartthings/<Device Name>/<Attribute>`
 
-For example, my Dimmer Z-Wave Lamp is called "Fireplace Lights" in SmartThings. The following topics are published:
+例如，我的 Z-Wave 调光台灯在 SmartThings 中名为 "Fireplace Lights"。会发布以下主题：
 
-| Topic | Description
+| 主题 | 描述
 | ----- | -----------
-| smartthings/Fireplace Lights/level | Brightness (0-99)
-| smartthings/Fireplace Lights/switch | Switch State (on/off)
+| smartthings/Fireplace Lights/level | 亮度（0-99）
+| smartthings/Fireplace Lights/switch | 开关状态（on/off）
 
-Here is an example Home Assistant config:
+下面是一个 Home Assistant 配置示例：
 
 ```yaml
 switch:
@@ -135,13 +135,13 @@ switch:
   retain: true
 ```
 
-We recommend `retain: true` for every MQTT device in order to keep states in sync when things become disconnected.
+我们建议为每个 MQTT 设备设置 `retain: true`，以便在连接断开时保持状态同步。
 
-Start digging through the [MQTT Components][mqtt-ha] in Home Assistant to find which components map to the new events being published to MQTT.
+开始翻阅 Home Assistant 中的 [MQTT 组件][mqtt-ha]，找出哪些组件可以映射到发布到 MQTT 的新事件。
 
-### Configuring with Docker-Compose
+### 使用 Docker-Compose 进行配置
 
-Our personal preference for starting the whole suite of software is to use a single Docker-Compose file. Just create a file called `docker-compose.yml` like this:
+我们个人更倾向于使用单个 Docker-Compose 文件来启动整套软件。只需创建一个名为 `docker-compose.yml` 的文件，如下所示：
 
 ```yaml
 mqtt:
@@ -169,13 +169,13 @@ homeassistant:
         - mqtt
 ```
 
-This will start home-assistant, MQTT, and the Bridge, in dependency order. All configuration can reference the name of the Docker container instead of using IP addresses (e.g., MQTT for the broker host in Home Assistant).
+这会按依赖顺序启动 home-assistant、MQTT 和桥接器。所有配置都可以引用 Docker 容器的名称，而无需使用 IP 地址（例如，在 Home Assistant 中 broker 主机使用 MQTT）。
 
-### How it works
+### 工作原理
 
-**HTTP Endpoint**: There are really only 2 ways to communicate with the SmartThings hub that we could find. The easiest approach is to create a RESTful SmartApp authenticated with OAuth that provides state changes via HTTP directly. This approach is pretty straightforward to implement, but it requires communication with the SmartThings cloud service, and can't be done entirely on your LAN. We hoped to keep all communication internal, and came up with a second approach.
+**HTTP 端点**：我们所能找到的与 SmartThings Hub 通信的方式实际上只有 2 种。最简单的方法是创建一个通过 OAuth 认证的 RESTful SmartApp，通过 HTTP 直接提供状态变更。这种方法实现起来相当简单，但它需要与 SmartThings 云服务通信，无法完全在你的局域网内完成。我们希望所有通信都保持在内部，因此想出了第二种方法。
 
-**Custom Device Type:** SmartThings custom device types allow developers to define handlers for HTTP events received directly over the local network by the SmartThings hub. Messages received are authenticated by MAC address, and can contain arbitrary strings in their payload. Since a Device Type is only ever tied to a single device, we need to add a SmartApp to the mix in order to translate events between individual devices and our special Home Assistant Bridge device. Here is what we have so far:
+**自定义设备类型：** SmartThings 的自定义设备类型允许开发者为 SmartThings Hub 直接通过本地网络接收的 HTTP 事件定义处理器。接收到的消息通过 MAC 地址进行认证，并且其载荷中可以包含任意字符串。由于一个设备类型（Device Type）只能绑定到单个设备，我们需要加入一个 SmartApp，以便在各个设备与我们特殊的 Home Assistant 桥接器设备之间转换事件。以下是我们目前所拥有的：
 
 ```text
 Z-Wave Switch        |
@@ -183,24 +183,24 @@ Zigbee motion sensor |<---> Bridge App <---> Bridge Device Type <---> <Local net
 Z-Wave light bulb    |
 ```
 
-On the Home Assistant side, there is a powerful platform available based on the MQTT lightweight message bus protocol. Everything from lights to switches to temperature sensors can be defined in Home Assistant as an MQTT component, so it makes for a convenient integration point. This requires an MQTT broker for handling the message bus, and one last piece to translate between the HTTP that SmartThings supports and MQTT.
+在 Home Assistant 这边，有一个基于 MQTT 轻量级消息总线协议的强大平台可用。从灯到开关再到温度传感器，一切都可以在 Home Assistant 中定义为 MQTT 组件，因此它是一个方便的集成点。这需要一个 MQTT broker 来处理消息总线，以及最后一块用于在 SmartThings 支持的 HTTP 和 MQTT 之间进行转换的组件。
 
-Here is the final sequence of events:
+以下是最终的事件序列：
 
 <p class='img'>
   <a href='/images/blog/2016-02-smartthings/SmartThings-HomeAssistant.png'>
     <img src='/images/blog/2016-02-smartthings/SmartThings-HomeAssistant.png' alt='SmartThings Bridge Sequence'>
   </a>
-  SmartThings Bridge Sequence
+  SmartThings 桥接器事件序列
 </p>
 
-There are a lot of stops along the way for these events, but each piece is a simple translation layer to shuttle the events between systems.
+这些事件在途中要经过很多环节，但每一部分都只是一个在系统之间传递事件的简单转换层。
 
-### Future Improvements
+### 未来的改进
 
-- **Raspberry Pi**: There is a lot of interest in getting this running on the Raspberry Pi. It only requires binaries compiled for ARM, so we plan to get ARM-compatible versions of the containers going at some point.
-- **Authentication for MQTT**: At the moment, the MQTT bridge doesn't understand how to authenticate to MQTT, so only unauthenticated MQTT is supported. This is mitigated to some degree if you use our Docker Compose config, because MQTT's port is not actually shared publicly.
-- **Authentication for MQTT Bridge**: Right now the bridge expects that anyone subscribing is the SmartThings hub. This could use proper authentication.
+- **Raspberry Pi**：很多人希望让它在 Raspberry Pi 上运行。它只需要为 ARM 编译的二进制文件，因此我们计划在某个时候推出 ARM 兼容版本的容器。
+- **MQTT 认证**：目前，MQTT 桥接器不知道如何向 MQTT 进行认证，因此仅支持无认证的 MQTT。如果你使用我们的 Docker Compose 配置，这个问题在一定程度上得到了缓解，因为 MQTT 的端口实际上并未公开共享。
+- **MQTT 桥接器的认证**：目前，桥接器假定任何订阅者都是 SmartThings Hub。这需要加入适当的认证。
 
 [mosquitto]: http://mosquitto.org/
 [emqttd]: https://github.com/emqtt/emqttd

@@ -1,6 +1,6 @@
 ---
 title: Trimlight
-description: Instructions on how to control Trimlight Edge Pro lights in Home Assistant.
+description: 在 Home Assistant 中控制 Trimlight Edge Pro 灯光的说明。
 ha_categories:
   - lighting.led_strips_controllers
 ha_release: '2026.12'
@@ -17,57 +17,57 @@ ha_quality_scale: bronze
 ha_zeroconf: true
 ---
 
-The **Trimlight** {% term integration %} lets you control [Trimlight](https://trimlight.com/) Edge Pro permanent lighting over your local network. For example, you can schedule your outdoor lights to turn off at bedtime.
+**Trimlight** {% term integration %}（集成）可让您通过本地网络控制 [Trimlight](https://trimlight.com/) Edge Pro 永久照明。例如，您可以安排室外灯光在就寝时间关闭。
 
-## Supported devices
+## 支持的设备
 
-The integration supports **Trimlight Edge Pro** controllers.
+该集成支持 **Trimlight Edge Pro** 控制器。
 
-## Unsupported devices
+## 不支持的设备
 
-Earlier Trimlight Edge controllers are not supported.
+早期的 Trimlight Edge 控制器不受支持。
 
-## Prerequisites
+## 前提条件
 
-1. Set up your Trimlight Edge Pro controller in the Trimlight app.
-2. Make sure the controller is powered on and connected to the same network as Home Assistant.
+1. 在 Trimlight 应用中设置您的 Trimlight Edge Pro 控制器。
+2. 确保控制器已通电，并与 Home Assistant 连接到同一网络。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "Hostname or IP address of your Trimlight controller."
+  description: "Trimlight 控制器的主机名或 IP 地址。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Trimlight** integration provides the following entities.
+**Trimlight** 集成提供以下实体（entity）。
 
-### Lights
+### 灯光
 
-Each Trimlight Edge Pro controller provides one [light](/integrations/light/) entity.
+每个 Trimlight Edge Pro 控制器提供一个[灯光](/integrations/light/)实体。
 
-- **Light**
-  - **Description**: Turns the lights on or off and sets their brightness and static color. The entity uses the controller's name by default.
-  - **Remarks**: The available color and white-channel controls depend on the LED type configured on the controller. Supported types are RGB, RGB with one white channel (RGBW), and RGB with cold and warm white channels (RGBWW).
+- **灯光**
+  - **描述**：打开或关闭灯光，并设置亮度和静态颜色。该实体默认使用控制器的名称。
+  - **备注**：可用的颜色和白色通道控制取决于控制器上配置的 LED 类型。支持的类型为 RGB、带一个白色通道的 RGB（RGBW），以及带冷白和暖白通道的 RGB（RGBWW）。
 
-## Trimlight automation examples
+## Trimlight 自动化示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Turn on the lights at sunset
+### 自动化：日落时打开灯光
 
-This example turns on the lights at 50% brightness with a static orange color at sunset.
+此示例在日落时以 50% 亮度和静态橙色打开灯光。
 
-- **Trigger**: Sunset
-- **Action**: Turn on light
-  - **Target**: Trimlight Edge Pro (`light.trimlight_edge_pro`)
-  - **Brightness**: 50%
-  - **Color**: Orange
+- **触发器**：日落
+- **动作**：打开灯光
+  - **目标**：Trimlight Edge Pro (`light.trimlight_edge_pro`)
+  - **亮度**：50%
+  - **颜色**：橙色
 
 {% details "YAML example for turning on the lights at sunset" %}
 
-Replace `light.trimlight_edge_pro` with the entity ID of your Trimlight light.
+将 `light.trimlight_edge_pro` 替换为您的 Trimlight 灯光的实体 ID。
 
 {% example %}
 automation: |
@@ -85,14 +85,14 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration polls each controller every 30 seconds. Commands from Home Assistant update the displayed light state immediately; the next successful poll checks the controller's actual state and corrects any differences.
+该集成每 30 秒轮询一次每个控制器。来自 Home Assistant 的命令会立即更新显示的灯光状态；下一次成功轮询会检查控制器的实际状态并纠正任何差异。
 
-## Known limitations
+## 已知限制
 
-Scene selection and individual zone control are not supported.
+不支持场景选择和单个区域控制。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

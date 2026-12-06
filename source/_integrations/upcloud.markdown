@@ -1,26 +1,26 @@
 ---
-description: Instructions on how to integrate UpCloud within Home Assistant.
+description: 如何在 Home Assistant 中集成 UpCloud 的说明。
 ha_release: 0.65
 ha_domain: upcloud
 ---
 
-The **UpCloud** {% term integration %} allows you to access the information about your [UpCloud](https://upcloud.com/) servers from Home Assistant.
+**UpCloud** {% term integration %} 集成允许您从 Home Assistant 访问 [UpCloud](https://upcloud.com/) 服务器的信息。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [开关](#switch)
 
-## Setup
+## 设置
 
-Set up your API user credentials in your [UpCloud control panel](https://hub.upcloud.com/).
+在您的 [UpCloud 控制面板](https://hub.upcloud.com/) 中设置 API 用户凭据。
 
 {% include integrations/config_flow.md %}
 
-## Binary sensor
+## 二进制传感器
 
-A binary sensor {% term entity %} is set up for all discovered servers.
+系统会为所有发现的服务器设置一个二进制传感器 {% term entity %} 实体。
 
-## Switch
+## 开关
 
-A switch {% term entity %} is set up for all discovered servers. You can use the switch to control (start/stop) them.
+系统会为所有发现的服务器设置一个开关 {% term entity %} 实体。您可以使用该开关来控制（启动/停止）它们。

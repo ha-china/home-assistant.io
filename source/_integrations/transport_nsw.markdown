@@ -1,24 +1,24 @@
 ---
-description: Instructions on how to integrate timetable data for Transport NSW (Australia) within Home Assistant.
+description: 在 Home Assistant 中集成 Transport NSW（澳大利亚）时刻表数据的说明。
 ha_release: 0.81
 ha_domain: transport_nsw
 ---
 
-The **Transport NSW** {% term integration %} will give you the time until the next departure from a Transport NSW stop for bus, train, light rail or ferry.
+**Transport NSW** {% term integration %} 集成可以显示从 Transport NSW 车站出发的下一班公交、火车、轻轨或渡轮的等待时间。
 
 ## Setup
 
-Prerequisite is a free API key from [Transport NSW](https://opendata.transport.nsw.gov.au/). You will need to register an account and then create a new application. You will need to add the 'Trip Planner APIs' to your application. Transport NSW has [instructions for doing so](https://opendata.transport.nsw.gov.au/developers/userguide).
+前提条件是需要一个来自 [Transport NSW](https://opendata.transport.nsw.gov.au/) 的免费 API 密钥。您需要注册一个账户，然后创建一个新的应用程序。您需要将“Trip Planner APIs”添加到您的应用程序中。Transport NSW 提供了[相关操作说明](https://opendata.transport.nsw.gov.au/developers/userguide)。
 
-To find your stop id, use the [Transport NSW stop finder](https://transportnsw.info/stop#/) and search for your stop. The URL will contain the stop id as a number.
+要查找您的车站 ID，请使用 [Transport NSW 车站查找器](https://transportnsw.info/stop#/)搜索您的车站。URL 中将包含以数字表示的车站 ID。
 
-You may also try going to Google maps and clicking on any bus/train/ferry stop. The pop up window shows the stop ID underneath the station name. For train stations the easiest way to get a stop id for a platform is through [Transport NSW Info](https://transportnsw.info/).
+您也可以尝试打开 Google 地图并点击任意公交/火车/渡轮站点。弹出的窗口会在车站名称下方显示车站 ID。对于火车站，获取某个站台车站 ID 的最简单方法是通过 [Transport NSW Info](https://transportnsw.info/)。
 
-As a default the sensor picks up the next mode of transport leaving from a stop id.
+默认情况下，传感器会获取从某个车站 ID 出发的下一种交通方式。
 
 ## Configuration
 
-To enable the sensor, add the following lines to your {% term "`configuration.yaml`" %} file:
+要启用该传感器，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -30,32 +30,32 @@ sensor:
 
 {% configuration %}
 api_key:
-  description: Your API key for Open Data Transport NSW.
+  description: 您的 Open Data Transport NSW API 密钥。
   required: true
   type: string
 stop_id:
-  description: The ID of the stop to get the information for.
+  description: 要获取信息的车站 ID。
   required: true
   type: string
 route:
-  description: Filter on bus route at the stop. This is the same as the bus number, e.g., `83`.
+  description: 按车站的公交线路过滤。这与公交路线编号相同，例如 `83`。
   required: false
   type: string
 destination:
-  description: Useful for ferry or train stops to filter the destination of the sensor, e.g.,  `Circular Quay`.
+  description: 对于渡轮或火车站，可用于过滤传感器的目的地，例如 `Circular Quay`。
   required: false
   type: string
 name:
-  description: A friendly name for this sensor.
+  description: 此传感器的友好名称。
   required: false
   type: string
 {% endconfiguration %}
 
-The public information is provided from [Transport NSW](https://opendata.transport.nsw.gov.au/).
+公开信息由 [Transport NSW](https://opendata.transport.nsw.gov.au/) 提供。
 
 ## Examples
 
-More example configurations for bus or ferry.
+更多公交或渡轮的配置示例。
 
 ```yaml
 # Example bus route configuration.yaml entry
@@ -77,7 +77,7 @@ sensor:
     api_key: "YOUR API KEY"
 ```
 
-The sensor returns n/a if no stop event is found within the next 24h. A `template` sensor can help building a more meaningful string.
+如果在未来 24 小时内未找到任何车站事件，传感器将返回 n/a。使用 `template` 传感器可以帮助构建更有意义的字符串。
 
 ```yaml
 # Sample template sensor

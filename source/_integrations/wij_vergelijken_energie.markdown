@@ -1,6 +1,6 @@
 ---
 title: Wij Vergelijken Energie
-description: Connect your Wij Vergelijken Energie energy monitor using the EARN-E P1 Meter integration.
+description: 通过 EARN-E P1 Meter 集成连接您的 Wij Vergelijken Energie 能源监测器。
 ha_categories:
   - energy.meters_monitoring
 ha_release: '2026.12'

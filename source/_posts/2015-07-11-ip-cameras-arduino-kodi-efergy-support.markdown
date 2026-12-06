@@ -1,6 +1,6 @@
 ---
-title: "IP Cameras, Arduinos, Kodi and Efergy Energy Monitors now supported"
-description: "New support for IP Cameras, Arduinos, Kodi and Efergy monitors"
+title: "现已支持 IP 摄像头、Arduino、Kodi 和 Efergy 能源监测器"
+description: "新增对 IP 摄像头、Arduino、Kodi 和 Efergy 监测器的支持"
 date: 2015-07-11 01:37 -0700
 date_formatted: "July 11, 2015"
 author: Paulus Schoutsen
@@ -10,14 +10,14 @@ categories:
 - Core
 ---
 
-Another month has passed and some great new features have landed in Home Assistant. This month release has been made possible by [balloob](https://github.com/balloob), [ettisan](https://github.com/ettisan), [fabaff](https://github.com/fabaff), [gyran](https://github.com/gyran), [jamespcole](https://github.com/jamespcole), [michaelarnauts](https://github.com/michaelarnauts), [miniconfig](https://github.com/miniconfig) and [rmkraus](https://github.com/rmkraus).
+又一个月过去了，Home Assistant 中新增了一些很棒的新功能。本月的版本由 [balloob](https://github.com/balloob)、[ettisan](https://github.com/ettisan)、[fabaff](https://github.com/fabaff)、[gyran](https://github.com/gyran)、[jamespcole](https://github.com/jamespcole)、[michaelarnauts](https://github.com/michaelarnauts)、[miniconfig](https://github.com/miniconfig) 和 [rmkraus](https://github.com/rmkraus) 共同实现。
 
-This release includes some architectural changes by me. The first is that the frontend is now based on a [NuclearJS](http://optimizely.github.io/nuclear-js/) JavaScript backend. This has greatly helped to organize and optimize the frontend code. Another change is that Home Assistant will now install dependencies on-demand instead of installing dependencies for all supported devices.
+此版本包含了我做出的一些架构变更。首先是前端现在基于 [NuclearJS](http://optimizely.github.io/nuclear-js/) JavaScript 后端。这极大地帮助了前端代码的组织和优化。另一项变更是，Home Assistant 现在会按需安装依赖，而不是为所有支持的设备安装依赖。
 
-__IP Camera Support__
-James has worked very hard to add support for IP cameras to Home Assistant which is included in this release. The initial release focusses on providing generic IP camera support. This means that any webcam that can exposes a JPEG image via a URL can be integrated.
+__IP 摄像头支持__
+James 非常努力地为 Home Assistant 添加了 IP 摄像头支持，并已包含在此版本中。初始版本侧重于提供通用 IP 摄像头支持。这意味着任何能通过 URL 提供 JPEG 图像的网络摄像头都可以集成。
 
-Home Assistant will route the requests to your camera via the server allowing you to expose IP camera's inside your network via the Home Assistant app.
+Home Assistant 会通过服务器将请求路由到你的摄像头，让你可以通过 Home Assistant 应用将网络内部的 IP 摄像头暴露出来。
 
 ```yaml
 # Example configuration.yaml entry
@@ -30,13 +30,13 @@ camera:
 ```
 
 {% note %}
-To update to the latest version, run <code>scripts/update</code>. Please report any issues on <a href='https://github.com/home-assistant/home-assistant/issues'>GitHub</a>.
+要更新到最新版本，请运行 <code>scripts/update</code>。请在 <a href='https://github.com/home-assistant/home-assistant/issues'>GitHub</a> 上报告任何问题。
 {% endnote %}
 
 <!--more-->
 
 __Arduino__
-<img src='/images/supported_brands/arduino.png' style='border:none; box-shadow: none; float: right;' height='50' /> Fabian has contributed support for interfacing with Arduinos. This makes it possible to connect your Arduino via USB and expose pins as sensor data and write to pins via switches. Have a look at [the docs](/integrations/arduino/) for an extensive guide to get started.
+<img src='/images/supported_brands/arduino.png' style='border:none; box-shadow: none; float: right;' height='50' /> Fabian 贡献了与 Arduino 对接的支持。这样你就可以通过 USB 连接 Arduino，将引脚暴露为传感器数据，并通过开关写入引脚。请查看[文档](/integrations/arduino/)获取详尽的入门指南。
 
 ```yaml
 # Example configuration.yaml entry
@@ -62,7 +62,7 @@ sensor:
 ```
 
 __Kodi (XBMC)__
-<img src='/images/supported_brands/kodi.png' style='border:none; box-shadow: none; float: right;' height='50' /> Ettisan has contributed a Kodi (XBMC) platform for the media player component. This allows you to track all the media that you are playing and allow you to control it.
+<img src='/images/supported_brands/kodi.png' style='border:none; box-shadow: none; float: right;' height='50' /> Ettisan 为媒体播放器组件贡献了 Kodi (XBMC) 平台。这样你就可以跟踪正在播放的所有媒体，并对其进行控制。
 
 ```yaml
 # Example configuration.yaml entry
@@ -75,7 +75,7 @@ media_player:
 ```
 
 __TP-Link__
-<img src='/images/supported_brands/tp-link.png' style='border:none; box-shadow: none; float: right;' width='150' /> Michael has added TP-Link support to the device tracker. This allows you to now detect presence if you have a TP-Link router.
+<img src='/images/supported_brands/tp-link.png' style='border:none; box-shadow: none; float: right;' width='150' /> Michael 为设备追踪器添加了 TP-Link 支持。这样如果你有 TP-Link 路由器，现在就可以检测在家状态。
 
 ```yaml
 # Example configuration.yaml entry
@@ -86,8 +86,8 @@ device_tracker:
   password: YOUR_ADMIN_PASSWORD
 ```
 
-__Efergy energy monitor__
-<img src='/images/supported_brands/efergy.png' style='border:none; box-shadow: none; float: right;' height='50' /> Miniconfig has contributed support for the [Efergy energy meters](https://efergy.com). To get an app token, log in to your efergy account, go to the Settings page, click on App tokens, and click "Add token".
+__Efergy 能源监测器__
+<img src='/images/supported_brands/efergy.png' style='border:none; box-shadow: none; float: right;' height='50' /> Miniconfig 贡献了对 [Efergy 电能表](https://efergy.com)的支持。要获取应用令牌，请登录你的 Efergy 账户，前往设置页面，点击 App tokens，然后点击"Add token"。
 
 ```yaml
 # Example configuration.yaml entry
@@ -104,7 +104,7 @@ sensor:
 ```
 
 __Forecast.io__
-Fabian has added support for [Forecast.io](https://forecast.io/) to get weather forecasts for Home Assistant. You need an API key which is free but requires a [registration](https://developer.forecast.io/register). To add Forecast.io to your installation, add the following to your `configuration.yaml` file:
+Fabian 为 Home Assistant 添加了对 [Forecast.io](https://forecast.io/) 的支持，以获取天气预报。你需要一个 API 密钥，它是免费的，但需要[注册](https://developer.forecast.io/register)。要将 Forecast.io 添加到你的安装中，请将以下内容添加到你的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry

@@ -10,63 +10,62 @@ categories:
 - Core
 og_image: /images/blog/2019-01-release-86/zha.png
 ---
+今天我们发布了 Home Assistant 0.86。哇，这是一个非常棒的版本。第一件令人惊喜的事情是：我们过去 8 个月一直在开发的 Lovelace 用户界面，现在已成为 Home Assistant 的默认界面。我们有很多内容要讲，所以我们专门为 Lovelace 的发布写了一篇[单独的博客文章](/blog/2019/01/23/lovelace-released/)。
 
-Today we're releasing Home Assistant 0.86. And oh wow, this is an amazing release. First awesome thing: the Lovelace user interface, which we've been working on for the last 8 months, is now the default in Home Assistant. We have a lot to talk about, so we created a separate blog post just for the Lovelace release [here](/blog/2019/01/23/lovelace-released/).
-
-Next up, we've updated the [Home Assistant demo](https://demo.home-assistant.io). It's snappier, it's snazzier, and best of all: it contains four fully functional Lovelace user interfaces that you can play with! Change the states or go in config mode and add, edit or re-organize the cards. We've set it up in such a way now that the demo will be automatically updated with the latest release of Home Assistant, so it will always feature the latest things.
+接下来，我们更新了 [Home Assistant 演示](https://demo.home-assistant.io)。它更流畅、更炫酷，最棒的是：它包含四个功能完整的 Lovelace 用户界面供您把玩！您可以更改状态，或者进入配置模式来添加、编辑或重新组织卡片。我们现在的设置方式是，演示会随 Home Assistant 的最新版本自动更新，因此它将始终展示最新的功能。
 
 <p class='img'>
   <a href="https://demo.home-assistant.io"><img src='/images/blog/2019-01-release-86/demo.png' alt='Screenshot of the new demo.'></a>
-  Screenshot of Lovelace in the new demo.
+  新演示中 Lovelace 的截图。
 </p>
 
-## Zigbee management panel
+## Zigbee 管理面板
 
-This release includes a brand new Zigbee management panel to manage your Zigbee network thanks to the hard work by [@dmulcahey] with the help of [@Adminiuga] and [@damarco]. The new panel makes it easy to:
+感谢 [@dmulcahey] 在 [@Adminiuga] 和 [@damarco] 的帮助下的辛勤工作，本版本包含一个全新的 Zigbee 管理面板，用于管理您的 Zigbee 网络。新面板让以下操作变得简单：
 
- - Issue Permit and Remove operations
- - Reconfigure Node, which will rebind and reconfigure the reporting for a device. Which can help solve issues.
- - Reading and setting cluster attributes. This is useful for viewing and setting things such as device sensitivity levels.
- - View and issue cluster commands. Note on this feature: support for commands with arguments is coming soon.
+ - 执行 Permit 和 Remove 操作
+ - 重新配置节点（Reconfigure Node），这将重新绑定并重新配置设备的上报功能，有助于解决问题。
+ - 读取和设置集群属性。这对于查看和设置诸如设备灵敏度级别之类的参数非常有用。
+ - 查看和执行集群命令。关于此功能的说明：对带参数命令的支持即将推出。
 
-The Zigbee team is also planning a bunch of cool things for 2019. Direct device binding (directly pairing remotes to lights) is already in development and they are planning support for group management as well. Targeted and broadcast joins are also right around the corner (we’re waiting for a new Zigpy release). Exciting times for Zigbee users!
+Zigbee 团队还在为 2019 年规划许多很酷的功能。直接设备绑定（将遥控器直接与灯配对）已在开发中，他们还计划支持群组管理。定向和广播加入也即将到来（我们正在等待新的 Zigpy 版本发布）。对 Zigbee 用户来说是激动人心的时刻！
 
 <p class='img'>
   <img src='/images/blog/2019-01-release-86/zha.png' alt='Screenshot of the Zigbee management panel.'>
-  Screenshot of the Zigbee management panel.
+  Zigbee 管理面板的截图。
 </p>
 
-## Noteworthy backward-incompatible changes
+## 值得注意的不向后兼容变更
 
-Update: the entity ID one was too harsh, it's now a warning.
+更新：实体 ID 那条变更过于严格，现在改为警告。
 
-This release also includes two noteworthy backward-incompatible changes. One is a follow-up on the slugify breaking change from last release. We did not update the validation check for config options that need to be valid slugs. This means that some of your config values might be invalid. Keep an eye at the console as we have a new message to tell you which ones are wrong.
+本版本还包含两项值得注意的不向后兼容变更。其一是对上一版本 slugify 破坏性变更的后续处理。我们没有更新针对需要为有效 slug 的配置选项的验证检查。这意味着您的某些配置值可能是无效的。请留意控制台，我们新增了一条消息来告诉您哪些配置有误。
 
-The following things are not allowed in entity IDs:
+实体 ID 中不允许出现以下内容：
 
- - No capital letters
- - No leading or ending underscores
- - No double underscores
+ - 不能有大写字母
+ - 开头或结尾不能有下划线
+ - 不能有连续双下划线
 
-This issue also impacts the entity registry, which could contain in some cases invalid entity IDs. Expect entity IDs to change if they contained a double underscore (which becomes 1) or if they started/ended in an underscore (which will be removed).
+此问题还影响实体注册表，某些情况下其中可能包含无效的实体 ID。如果实体 ID 中包含双下划线（将变为 1）或以下划线开头/结尾（将被移除），预计实体 ID 会发生变化。
 
-Another noteworthy breaking change (sorry!), is that the automation `time` trigger has been split into two: `time` and `time_pattern`. If you had a time trigger containing the keys `hours`, `minutes` or `seconds`, update the platform from `time` to `time_pattern`.
+另一个值得注意的破坏性变更（抱歉！），是自动化 `time` 触发器被拆分为两个：`time` 和 `time_pattern`。如果您的时间触发器包含 `hours`、`minutes` 或 `seconds` 键，请将平台从 `time` 更新为 `time_pattern`。
 
-## New Platforms
+## 新平台
 
-- Support for Homekit controller/alarm control panel ([@adrum] - [#19612]) ([homekit_controller docs]) ([alarm_control_panel.homekit_controller docs]) (new-platform)
-- Add support for HomeKit Controller Locks ([@adrum] - [#19867]) ([homekit_controller docs]) ([lock.homekit_controller docs]) (new-platform)
-- Add support for HomeKit Controller covers ([@adrum] - [#19866]) ([homekit_controller docs]) ([cover.homekit_controller docs]) (new-platform)
-- Add Roku hub and remote ([@soberstadt] - [#17548]) ([roku docs]) ([media_player.roku docs]) ([remote.roku docs]) (breaking change) (new-platform)
-- Add emulated_roku component ([@mindigmarton] - [#17596]) ([emulated_roku docs])
+- 支持 Homekit controller/报警控制面板（[@adrum] - [#19612]）（[homekit_controller 文档]）（[alarm_control_panel.homekit_controller 文档]）（new-platform）
+- 添加对 HomeKit Controller 门锁的支持（[@adrum] - [#19867]）（[homekit_controller 文档]）（[lock.homekit_controller 文档]）（new-platform）
+- 添加对 HomeKit Controller 窗帘的支持（[@adrum] - [#19866]）（[homekit_controller 文档]）（[cover.homekit_controller 文档]）（new-platform）
+- 添加 Roku 集线器和遥控器（[@soberstadt] - [#17548]）（[roku 文档]）（[media_player.roku 文档]）（[remote.roku 文档]）（breaking change）（new-platform）
+- 添加 emulated_roku 组件（[@mindigmarton] - [#17596]）（[emulated_roku 文档]）
 
-## Release 0.86.1 - January 23
+## 0.86.1 版本 - 1 月 23 日
 
-- Hotfix for blink initialization failure. Fixes #20335 ([@fronzbot] - [#20351]) ([blink docs])
-- [FIX] Time reporting incorrect in sensor.gtt ([@eliseomartelli] - [#20362])
-- Fix error when API doesn't return a forecast. ([@dgomes] - [#20365])
-- Fix restore state crashing invalid entity ID ([@balloob] - [#20367])
-- Calling save before load would crash Lovelace storage ([@balloob] - [#20368])
+- 修复 blink 初始化失败的热修复。修复 #20335（[@fronzbot] - [#20351]）（[blink 文档]）
+- [FIX] sensor.gtt 时间上报不正确（[@eliseomartelli] - [#20362]）
+- 修复 API 不返回预报时的错误。（[@dgomes] - [#20365]）
+- 修复恢复状态时因无效实体 ID 而崩溃的问题（[@balloob] - [#20367]）
+- 在加载之前调用保存会导致 Lovelace 存储崩溃（[@balloob] - [#20368]）
 
 [#20351]: https://github.com/home-assistant/home-assistant/pull/20351
 [#20362]: https://github.com/home-assistant/home-assistant/pull/20362
@@ -77,35 +76,35 @@ Another noteworthy breaking change (sorry!), is that the automation `time` trigg
 [@dgomes]: https://github.com/dgomes
 [@eliseomartelli]: https://github.com/eliseomartelli
 [@fronzbot]: https://github.com/fronzbot
-[blink docs]: /integrations/blink/
+[blink 文档]: /integrations/blink/
 
-## Release 0.86.2 - January 24
+## 0.86.2 版本 - 1 月 24 日
 
-- Philips Hue - Remove unnessesary warning ([@starkillerOG] - [#20394]) ([hue docs])
-- history allowed to load states with invalid entity IDs ([@balloob] - [#20399])
+- Philips Hue - 移除不必要的警告（[@starkillerOG] - [#20394]）（[hue 文档]）
+- history 允许加载具有无效实体 ID 的状态（[@balloob] - [#20399]）
 
 [#20394]: https://github.com/home-assistant/home-assistant/pull/20394
 [#20399]: https://github.com/home-assistant/home-assistant/pull/20399
 [@balloob]: https://github.com/balloob
 [@starkillerOG]: https://github.com/starkillerOG
-[hue docs]: /integrations/hue/
+[hue 文档]: /integrations/hue/
 
-## Release 0.86.3 - January 26
+## 0.86.3 版本 - 1 月 26 日
 
-- Philips Hue, include debug message for color gamut ([@starkillerOG] - [#20455]) ([hue docs])
-- Warn instead of break for old slugs/entity ids ([@balloob] - [#20478])
+- Philips Hue，添加色域的调试消息（[@starkillerOG] - [#20455]）（[hue 文档]）
+- 对旧的 slug/实体 ID 改为警告而不是中断（[@balloob] - [#20478]）
 
 [#20455]: https://github.com/home-assistant/home-assistant/pull/20455
 [#20478]: https://github.com/home-assistant/home-assistant/pull/20478
 [@balloob]: https://github.com/balloob
 [@starkillerOG]: https://github.com/starkillerOG
-[hue docs]: /integrations/hue/
+[hue 文档]: /integrations/hue/
 
-## Release 0.86.4 - January 28
+## 0.86.4 版本 - 1 月 28 日
 
-- Bumps aioasuswrt ([@kennedyshead] - [#20432]) ([asuswrt docs])
-- Add check to validate gamut ([@starkillerOG] - [#20518])
-- fix #20387 devices without model/protocol ([@fredrike] - [#20530]) ([tellduslive docs])
+- 升级 aioasuswrt（[@kennedyshead] - [#20432]）（[asuswrt 文档]）
+- 添加验证色域的检查（[@starkillerOG] - [#20518]）
+- 修复 #20387 没有 model/protocol 的设备（[@fredrike] - [#20530]）（[tellduslive 文档]）
 
 [#20432]: https://github.com/home-assistant/home-assistant/pull/20432
 [#20518]: https://github.com/home-assistant/home-assistant/pull/20518
@@ -113,233 +112,233 @@ Another noteworthy breaking change (sorry!), is that the automation `time` trigg
 [@fredrike]: https://github.com/fredrike
 [@kennedyshead]: https://github.com/kennedyshead
 [@starkillerOG]: https://github.com/starkillerOG
-[asuswrt docs]: /integrations/asuswrt/
-[tellduslive docs]: /integrations/tellduslive/
+[asuswrt 文档]: /integrations/asuswrt/
+[tellduslive 文档]: /integrations/tellduslive/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或者加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议您使用上述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- Automation: Split time_pattern triggers from time trigger ([@armills] - [#19825]) ([automation.interval docs]) ([automation.time docs]) (breaking change)
-- Each instance of Home Assistant will now generate it's own unique webhook url for Geofencyto use. One will need to be generated and provided to the iOS app to replace the existing url: `https://myhome.duckdns.org/api/geofency?api_password=HA_PASSWORD` ([@rohankapoorcom] - [#18951]) ([geofency docs]) (breaking change)
-- Nest sensor: Correctly map hvac_state to Home Assistant states. Heating -> heat, Cooling -> cool. ([@mitchellrj] - [#19895]) ([sensor.nest docs]) (breaking change)
-- Add nad telnet media player and merge nadtcp into media_player.nad ([@rymsha] - [#19704]) ([media_player.nad docs]) (breaking change)
-- Prezzi Benzina: Added the service type to the name of the sensor to better differentiate between different service tiers. ([@eliseomartelli] - [#19980]) (breaking change)
-- PostNL attributes are updated, contain now more information ([@basbl] - [#18334]) (breaking change)
-- Support for multiple Fibaro gateways. A list of gateways is expected instead of a single config. ([@pbalogh77] - [#19705]) ([fibaro docs]) ([binary_sensor.fibaro docs]) ([cover.fibaro docs]) ([light.fibaro docs]) ([scene.fibaro docs]) ([sensor.fibaro docs]) ([switch.fibaro docs]) (breaking change)
-- Upgrade greeneye_monitor to 1.0. It now requires the full 8 digit serial number. ([@jkeljo] - [#19631]) ([greeneye_monitor docs]) (breaking change)
-- Previous "manual" registration of roku devices will need to be updated or removed (discovery should discover all rokus on your network). ([@soberstadt] - [#17548]) ([roku docs]) ([media_player.roku docs]) ([remote.roku docs]) (breaking change) (new-platform)
-- Alarm control panel entities will now use `number` as their code_format instead of `Number` ([@balloob] - [#20077]) ([alarm_control_panel docs]) (breaking change)
-- OpenUV: users will now need to use the openuv.update_data service to request new data from the API. ([@bachya] - [#19949]) ([openuv docs]) (breaking change)
-- Add support for connecting to multiple zoneminder instances ([@rohankapoorcom] - [#19955]) ([zoneminder docs]) ([camera.zoneminder docs]) ([sensor.zoneminder docs]) ([switch.zoneminder docs]) (breaking change)
-- The gpslogger device_tracker platform no longer takes any configuration. The configuration needs to be applied to the component gpslogger instead. The platform will be automatically loaded with the component and should not be specified in configuration.yaml. Each instance of Home Assistant will now generate it's own unique webhook for GPSLogger to use. One will need to be generated and provided to the mobile app to the replace the existing url: `https://myhome.duckdns.org/api/gpslogger?api_password=HA_PASSWORD`. Home Assistant only supports using POST (no longer GET) for GPSLogger. The long lived access token is also no longer needed. ([@rohankapoorcom] - [#20044] - [#20079]) ([device_tracker docs]) ([gpslogger docs]) (breaking change)
-- The locative device_tracker platform no longer takes any configuration. The configuration needs to be applied to the component locative instead. The platform will be automatically loaded with the component and should not be specified in configuration.yaml. Each instance of Home Assistant will now generate it's own unique webhook url for Locative to use. One will need to be generated and provided to the mobile app to replace the existing url: https://myhome.duckdns.org/api/locative?api_password=HA_PASSWORD. Home Assistant only supports using POST (no longer GET) for Locative. ([@rohankapoorcom] - [#19964] - [#20043]) ([device_tracker docs]) ([locative docs]) (breaking change)
-- Sensibo to adhere to the operation mode states in HA climate component. ([@balloob] - [#20180]) ([climate.sensibo docs]) (breaking change) (beta fix)
-- Any registered entity that started/ended with an underscore (will be removed) or had 2 subsequent underscores (1 will be removed) will be updated. ([@balloob] - [#20328]) (breaking change) (beta fix)
-- The SMA sensor can monitor several new sensors. Unfortunately some of the existing sensors were renamed:
-`current_power` is now `grid_power` and `grid_voltage` is now `voltage_l1` (the voltage from all three phases are available). The sensors also support the entity registry, making editing their names a breeze from the frontend. ([@kellerza] - [#19753]) ([sensor.sma docs])
+- 自动化：将 time_pattern 触发器从 time 触发器中拆分出来（[@armills] - [#19825]）（[automation.interval 文档]）（[automation.time 文档]）（breaking change）
+- 每个 Home Assistant 实例现在都会为 Geofency 生成自己唯一的 webhook URL。需要生成一个新的并提供给 iOS 应用以替换现有的 URL：`https://myhome.duckdns.org/api/geofency?api_password=HA_PASSWORD`（[@rohankapoorcom] - [#18951]）（[geofency 文档]）（breaking change）
+- Nest 传感器：将 hvac_state 正确映射到 Home Assistant 状态。Heating -> heat，Cooling -> cool。（[@mitchellrj] - [#19895]）（[sensor.nest 文档]）（breaking change）
+- 添加 nad telnet 媒体播放器，并将 nadtcp 合并到 media_player.nad（[@rymsha] - [#19704]）（[media_player.nad 文档]）（breaking change）
+- Prezzi Benzina：在传感器名称中添加了服务类型，以便更好地区分不同的服务等级。（[@eliseomartelli] - [#19980]）（breaking change）
+- PostNL 属性已更新，现在包含更多信息（[@basbl] - [#18334]）（breaking change）
+- 支持多个 Fibaro 网关。现在需要一个网关列表而不是单个配置。（[@pbalogh77] - [#19705]）（[fibaro 文档]）（[binary_sensor.fibaro 文档]）（[cover.fibaro 文档]）（[light.fibaro 文档]）（[scene.fibaro 文档]）（[sensor.fibaro 文档]）（[switch.fibaro 文档]）（breaking change）
+- 将 greeneye_monitor 升级到 1.0。现在需要完整的 8 位序列号。（[@jkeljo] - [#19631]）（[greeneye_monitor 文档]）（breaking change）
+- 之前"手动"注册的 Roku 设备需要更新或移除（发现功能应该能发现您网络上的所有 Roku）。（[@soberstadt] - [#17548]）（[roku 文档]）（[media_player.roku 文档]）（[remote.roku 文档]）（breaking change）（new-platform）
+- 报警控制面板实体现在将使用 `number` 作为其 code_format，而不是 `Number`（[@balloob] - [#20077]）（[alarm_control_panel 文档]）（breaking change）
+- OpenUV：用户现在需要使用 openuv.update_data 服务来从 API 请求新数据。（[@bachya] - [#19949]）（[openuv 文档]）（breaking change）
+- 添加对连接多个 zoneminder 实例的支持（[@rohankapoorcom] - [#19955]）（[zoneminder 文档]）（[camera.zoneminder 文档]）（[sensor.zoneminder 文档]）（[switch.zoneminder 文档]）（breaking change）
+- gpslogger device_tracker 平台不再接受任何配置。配置需要应用到 gpslogger 组件上。该平台将随组件自动加载，不应在 configuration.yaml 中指定。每个 Home Assistant 实例现在都会为 GPSLogger 生成自己唯一的 webhook。需要生成一个新的并提供给移动应用以替换现有的 URL：`https://myhome.duckdns.org/api/gpslogger?api_password=HA_PASSWORD`. Home Assistant 仅支持使用 POST（不再支持 GET）用于 GPSLogger。也不再需要长期访问令牌。（[@rohankapoorcom] - [#20044] - [#20079]）（[device_tracker 文档]）（[gpslogger 文档]）（breaking change）
+- locative device_tracker 平台不再接受任何配置。配置需要应用到 locative 组件上。该平台将随组件自动加载，不应在 configuration.yaml 中指定。每个 Home Assistant 实例现在都会为 Locative 生成自己唯一的 webhook URL。需要生成一个新的并提供给移动应用以替换现有的 URL：https://myhome.duckdns.org/api/locative?api_password=HA_PASSWORD. Home Assistant 仅支持使用 POST（不再支持 GET）用于 Locative。（[@rohankapoorcom] - [#19964] - [#20043]）（[device_tracker 文档]）（[locative 文档]）（breaking change）
+- Sensibo 遵循 HA climate 组件的运行模式状态。（[@balloob] - [#20180]）（[climate.sensibo 文档]）（breaking change）（beta fix）
+- 任何以下划线开头/结尾（将被移除）或包含 2 个连续下划线（将移除 1 个）的已注册实体都将被更新。（[@balloob] - [#20328]）（breaking change）（beta fix）
+- SMA 传感器可以监测多个新传感器。遗憾的是，一些现有传感器被重命名了：
+`current_power` 现在是 `grid_power`，`grid_voltage` 现在是 `voltage_l1`（所有三个相位的电压均可用）。这些传感器还支持实体注册表，可以在前端轻松编辑它们的名称。（[@kellerza] - [#19753]）（[sensor.sma 文档]）
 
-## Beta Fixes
+## Beta 修复
 
-- Sensibo to use HA operation modes ([@balloob] - [#20180]) ([climate.sensibo docs]) (breaking change) (beta fix)
-- Distribute reconnect ([@balloob] - [#20181]) ([cloud docs]) (beta fix)
-- Add command to refresh auth ([@balloob] - [#20183]) ([cloud docs]) (beta fix)
-- Improve Sonos discovery ([@amelchio] - [#20196]) ([sonos docs]) (beta fix)
-- Handle non-string values in JSON renderer ([@pnbruckner] - [#20233]) (beta fix)
-- Bump aioesphomeapi to 1.4.2 ([@OttoWinter] - [#20247]) ([esphome docs]) (beta fix)
-- Remove double logging of automation action ([@amelchio] - [#20264]) (beta fix)
-- Allow 'all' entity_id in service schema ([@amelchio] - [#20278]) (beta fix)
-- Fix 'all' entity_id in service call extraction ([@amelchio] - [#20281]) (beta fix)
-- Align valid_entity_id with new slugify ([@kellerza] - [#20231]) (beta fix)
-- Config Validator: schema_with_slug_keys ([@kellerza] - [#20298]) (beta fix)
-- Bugfix: prevent error notification when octoprint server auto detected but no configuration present. ([@reefab] - [#20303]) ([octoprint docs]) (beta fix)
-- Should require the 'GATTOOL' setup extras which includes pexpect. ([@mitchellrj] - [#20263]) ([device_tracker docs]) (beta fix)
-- Fix xiaomi speed attribute name clash ([@syssi] - [#20312]) ([fan.xiaomi_miio docs]) (beta fix)
-- Update locationsharinglib to version 3.0.11 ([@rolfberkenbosch] - [#20322]) ([device_tracker docs]) (beta fix)
-- Fix invalid entity ID in entity registry ([@balloob] - [#20328]) (breaking change) (beta fix)
+- Sensibo 使用 HA 运行模式（[@balloob] - [#20180]）（[climate.sensibo 文档]）（breaking change）（beta fix）
+- 分散重连（[@balloob] - [#20181]）（[cloud 文档]）（beta fix）
+- 添加刷新认证的命令（[@balloob] - [#20183]）（[cloud 文档]）（beta fix）
+- 改进 Sonos 发现（[@amelchio] - [#20196]）（[sonos 文档]）（beta fix）
+- 处理 JSON 渲染器中的非字符串值（[@pnbruckner] - [#20233]）（beta fix）
+- 将 aioesphomeapi 升级到 1.4.2（[@OttoWinter] - [#20247]）（[esphome 文档]）（beta fix）
+- 移除自动化动作的重复日志（[@amelchio] - [#20264]）（beta fix）
+- 允许在服务模式中使用 'all' entity_id（[@amelchio] - [#20278]）（beta fix）
+- 修复服务调用提取中的 'all' entity_id（[@amelchio] - [#20281]）（beta fix）
+- 将 valid_entity_id 与新的 slugify 对齐（[@kellerza] - [#20231]）（beta fix）
+- 配置验证器：schema_with_slug_keys（[@kellerza] - [#20298]）（beta fix）
+- Bug 修复：当 octoprint 服务器被自动检测到但没有配置时，防止出现错误通知。（[@reefab] - [#20303]）（[octoprint 文档]）（beta fix）
+- 应该要求包含 pexpect 的 'GATTOOL' 安装附加项。（[@mitchellrj] - [#20263]）（[device_tracker 文档]）（beta fix）
+- 修复小米风速属性名称冲突（[@syssi] - [#20312]）（[fan.xiaomi_miio 文档]）（beta fix）
+- 将 locationsharinglib 更新到 3.0.11 版本（[@rolfberkenbosch] - [#20322]）（[device_tracker 文档]）（beta fix）
+- 修复实体注册表中的无效实体 ID（[@balloob] - [#20328]）（breaking change）（beta fix）
 
-## All changes
+## 所有变更
 
-- Support for Homekit controller/alarm control panel ([@adrum] - [#19612]) ([homekit_controller docs]) ([alarm_control_panel.homekit_controller docs]) (new-platform)
-- update powerview scene component to latest api. ([@sander76] - [#19717]) ([scene.hunterdouglas_powerview docs])
-- Add support for Kwikset 914 Convert - lock.zwave id0446 (#19710) ([@cdkonecny] - [#19722]) ([lock.zwave docs])
-- Added zwave lock state from alarm type workaround ([@adrum] - [#18996]) ([lock.zwave docs])
-- Upgrade pwmled to 1.4.0 ([@soldag] - [#19783]) ([light.rpi_gpio_pwm docs])
-- HomematicIP update version to 0.10.1 ([@mxworm] - [#19788]) ([homematicip_cloud docs])
-- Remove duplicated MQTT switch test case ([@emontnemery] - [#19799])
-- [1/3] Refactor mqtt-vacuum in preparation for discovery and device registry ([@quazzie] - [#19462]) ([vacuum.mqtt docs])
-- [2/3] vacuum mqtt-discovery ([@quazzie] - [#19478]) ([mqtt docs]) ([vacuum docs]) ([vacuum.mqtt docs])
-- SMA sensor - updated library ([@kellerza] - [#19753]) ([sensor.sma docs])
-- [3/3] mqtt-vacuum device-registry ([@quazzie] - [#19479]) ([mqtt docs]) ([vacuum docs]) ([vacuum.mqtt docs])
-- Remove temperature from the list of available forecast sensors ([@ReneNulschDE] - [#19818]) ([sensor.darksky docs])
-- This makes the vasttrafik platform stop spamming the logs with warnings ([@kennedyshead] - [#19792]) ([sensor.vasttrafik docs])
-- Bump pybotvac ([@dshokouhi] - [#19831]) ([neato docs])
-- Cleanup if discovered mqtt switch can't be added ([@emontnemery] - [#19721]) ([switch.mqtt docs])
-- adding more dimmer components ([@sander76] - [#19843]) ([light.homematicip_cloud docs])
-- bump watefurnace version to 1.1.0 ([@sdague] - [#19847]) ([waterfurnace docs])
-- Fix 2 ResourceWarning: unclosed file in test_ruamel_yaml.py ([@BoboTiG] - [#19780])
-- Upgrade tahoma-api to 0.0.14 ([@koomik] - [#19840]) ([tahoma docs])
-- Fix french Amazon Polly voice 'Léa'. ([@vincent-k] - [#19852]) ([tts docs])
-- Upgrade holidays to 0.9.9 ([@fabaff] - [#19851]) ([binary_sensor.workday docs])
-- Small cleanup of MQTT light ([@emontnemery] - [#19816]) ([light.mqtt docs])
-- Fix state and attribute fetching in vasttrafik ([@kennedyshead] - [#19856])
-- Geo Location -> Geolocation (comments and default group name) ([@exxamalte] - [#19865]) ([geo_location docs]) ([automation.geo_location docs])
-- Replace MyChevy persistant_notification with error log entry ([@ReneNulschDE] - [#19804]) ([sensor.mychevy docs])
-- Upgrade bcrypt to 3.1.5 ([@fabaff] - [#19854])
-- Cleanup if discovered mqtt lock can't be added ([@emontnemery] - [#19746]) ([lock.mqtt docs])
-- Cleanup if discovered mqtt sensor can't be added ([@emontnemery] - [#19745]) ([sensor.mqtt docs])
-- Cleanup if discovered mqtt cover can't be added ([@emontnemery] - [#19743]) ([cover.mqtt docs])
-- Cleanup if discovered mqtt alarm can't be added ([@emontnemery] - [#19742]) ([alarm_control_panel.mqtt docs])
-- Cleanup if discovered mqtt fan can't be added ([@emontnemery] - [#19741]) ([fan.mqtt docs])
-- Cleanup if discovered mqtt climate can't be added ([@emontnemery] - [#19739]) ([climate.mqtt docs])
-- Relay events for onoff and levelcontrol output clusters in ZHA ([@dmulcahey] - [#19863]) ([zha docs])
-- Replace influxdb query by another query that is more lightweight ([@BaQs] - [#19880]) ([sensor.influxdb docs])
-- Allow other icon prefixes than mdi: ([@thomasloven] - [#19872])
-- Geo Location -> Geolocation (class names and unit test comments) ([@exxamalte] - [#19877]) ([geo_location docs])
-- add entity support to hive ([@Rendili] - [#19879]) ([binary_sensor.hive docs]) ([climate.hive docs]) ([light.hive docs]) ([sensor.hive docs]) ([switch.hive docs])
-- Migrate geofency over to the Webhook component ([@rohankapoorcom] - [#18951]) ([geofency docs]) (breaking change)
-- Refactor motion sensor of the xiaomi_aqara platform ([@syssi] - [#19805]) ([binary_sensor.xiaomi_aqara docs])
-- Fix deprecation warning ([@balloob] - [#19882])
-- Bug fix with getting a device battery level when API unavailable for Hive ([@Rendili] - [#19841]) ([hive docs]) ([binary_sensor.hive docs]) ([climate.hive docs]) ([light.hive docs]) ([sensor.hive docs]) ([switch.hive docs])
-- Bump pyflunearyou to 1.0.1 ([@bachya] - [#19899]) ([sensor.flunearyou docs])
-- Removed mkdir, If the WORKDIR doesn’t exist, it will be created. ([@RealArtemiy] - [#19892])
-- Plant monitor defaults ([@royduin] - [#19891]) ([plant docs])
-- Correctly map Nest hvac_state to Home Assistant states. ([@mitchellrj] - [#19895]) ([sensor.nest docs]) (breaking change)
-- Add btle_name attribute to devices ([@cliffordwhansen] - [#19915]) ([device_tracker docs])
-- Add Alexa's EndpointHealth reporting ([@abmantis] - [#19784]) ([alexa docs])
-- Remove Discovery dependency from konnected.py ([@so3n] - [#19910]) ([konnected docs])
-- Add sensors to jewish_calendar for upcoming Shabbat times ([@arigilder] - [#19278]) ([sensor.jewish_calendar docs])
-- add_entities -> async_add_entities ([@SNoof85] - [#19943]) ([sensor.freebox docs])
-- Add nad telnet ([@rymsha] - [#19704]) ([media_player.nad docs]) (breaking change)
-- Upgrade blinkpy and use calibrated temperature for sensor ([@fronzbot] - [#19723]) ([blink docs]) ([sensor.blink docs])
-- Small refactoring for the alexa component ([@abmantis] - [#19782]) ([alexa docs])
-- Upgrade pylast to 3.0.0 ([@fabaff] - [#19938]) ([sensor.lastfm docs])
-- Remove spurious libzwave error ([@therve] - [#19928]) ([zwave docs])
-- Add emulated_roku component ([@mindigmarton] - [#17596]) ([emulated_roku docs])
-- Change state() to try/except to catch KeyError ([@iamtpage] - [#19935]) ([sensor.tautulli docs])
-- Upgrade mutagen to 1.42.0 ([@fabaff] - [#19956]) ([tts docs])
-- Upgrade pillow to 5.4.1 ([@fabaff] - [#19958]) ([camera.proxy docs]) ([image_processing.tensorflow docs])
-- Upgrade ruamel.yaml to 0.15.85 ([@fabaff] - [#19960])
-- Upgrade pysnmp to 4.4.8 ([@fabaff] - [#19961]) ([device_tracker docs]) ([sensor.snmp docs]) ([switch.snmp docs])
-- Upgrade keyring to 17.1.1 ([@fabaff] - [#19962])
-- Add support for restoring state to rpi_gpio_pwm ([@soldag] - [#19944])
-- min_max sensor support for STATE_UNAVAILABLE ([@RomRider] - [#19914]) ([sensor.min_max docs])
-- add service type in name ([@eliseomartelli] - [#19980]) (breaking change)
-- Add support for spot cleaning that was introduced in pybotvac 0.12 ([@larsvinc] - [#19857]) ([vacuum.neato docs])
-- Support next generation of the Xiaomi Mi Smart Plug (chuangmi.plug.m3) ([@syssi] - [#19972]) ([switch.xiaomi_miio docs])
-- When tradfri experience communication errors make the lights/devices unavailable. ([@jarlebh] - [#19288]) ([light.tradfri docs]) ([switch.tradfri docs])
-- Allow embedded platforms ([@balloob] - [#19948])
-- Add services and helper functions to support a config panel for ZHA ([@dmulcahey] - [#19664]) ([zha docs])
-- Adding IPv6 to fail2ban sensor ([@grea09] - [#19457]) ([sensor.fail2ban docs])
-- Always use datetime and timedelta in camera.proxy instead of int/float ([@mikeage] - [#19571]) ([camera.proxy docs])
-- Include Scripts/ directory to .gitignore - this is created by virtualenv on Windows ([@scarface-4711] - [#18918])
-- Add mysensors state update delay ([@MartinHjelmare] - [#18891]) ([device_tracker docs]) ([mysensors docs])
-- Add ability to monitor relay events ([@oblogic7] - [#18730]) ([doorbird docs])
-- Add support for 'via_hub' for device_info ([@fredrike] - [#19454]) ([mqtt docs])
-- Fix the anthemav component by removing a debugging line. ([@achatham] - [#19979]) ([media_player.anthemav docs])
-- Expose more information about shipments by PostNL ([@basbl] - [#18334]) (breaking change)
-- Split locative to a separate component ([@rohankapoorcom] - [#19964]) ([device_tracker docs]) ([locative docs]) (breaking change)
-- Support for multiple Fibaro gateways ([@pbalogh77] - [#19705]) ([fibaro docs]) ([binary_sensor.fibaro docs]) ([cover.fibaro docs]) ([light.fibaro docs]) ([scene.fibaro docs]) ([sensor.fibaro docs]) ([switch.fibaro docs]) (breaking change)
-- Add Hass.io user headers to supervisor proxy ([@balloob] - [#19395]) ([hassio docs])
-- Upgrade huawei-lte-api to 1.1.3 ([@scop] - [#19987])
-- Upgrade pytest-cov to 2.6.1 ([@scop] - [#19988])
-- Wink: Update pubnubsub-handler version to make it compatible with python 3.7 ([@ledor473] - [#19625]) ([wink docs])
-- Don't set friendly_name in Zha entity. ([@Adminiuga] - [#19991]) ([zha docs])
-- Add support for HomeKit Controller Locks ([@adrum] - [#19867]) ([homekit_controller docs]) ([lock.homekit_controller docs]) (new-platform)
-- Repackage ZHA component ([@dmulcahey] - [#19989]) ([zha docs])
-- 'latest_dir' referenced before assignment ([@vaidyasr] - [#19952]) ([camera.xiaomi docs])
-- catch TypeError's in addition to ValueError's for unifi direct device tracker ([@thomasdelaet] - [#19994])
-- Support for html5 notifications to suggest their names ([@quazzie] - [#19965]) ([notify docs])
-- Update doorbird events to include URLs on event_data ([@oblogic7] - [#19262]) ([doorbird docs])
-- Upgrade greeneye_monitor to 1.0 ([@jkeljo] - [#19631]) ([greeneye_monitor docs]) (breaking change)
-- version bump for zha-quirks ([@dmulcahey] - [#20019]) ([zha docs])
-- Enable bool type for ADS service ([@carstenschroeder] - [#20011]) ([ads docs])
-- UniFi - Fix issue with POE switch reset switch config ([@Kane610] - [#20021]) ([unifi docs])
-- Add service change_channel to Harmony component ([@ehendrix23] - [#19649]) ([remote.harmony docs])
-- mychevy: Fix wrong attribute on battery level selector ([@sdague] - [#20016]) ([sensor.mychevy docs])
-- Add harmony service to remote services.yaml ([@ehendrix23] - [#20031])
-- update to pyunifi 2.16 ([@finish06] - [#20042]) ([device_tracker docs])
-- Upgrade pytest to 4.1.0 ([@scop] - [#20013])
-- Change alarm panel code format ([@arsaboo] - [#20037]) ([alarm_control_panel.elkm1 docs])
-- ADS service: Enable use of templates for value ([@carstenschroeder] - [#20024]) ([ads docs])
-- Fix remote.harmony_change_channel services.yaml indentation ([@amelchio] - [#20051])
-- Show persistent notification on Doorbird schedule failure ([@oblogic7] - [#20033]) ([doorbird docs])
-- Add support for HomeKit Controller covers ([@adrum] - [#19866]) ([homekit_controller docs]) ([cover.homekit_controller docs]) (new-platform)
-- warning -> debug, this should not have been visible to users ([@rytilahti] - [#20061]) ([media_player.songpal docs])
-- Split out gpslogger into a separate component and platform ([@rohankapoorcom] - [#20044]) ([device_tracker docs]) ([gpslogger docs]) (breaking change)
-- Add Roku hub and remote ([@soberstadt] - [#17548]) ([roku docs]) ([media_player.roku docs]) ([remote.roku docs]) (breaking change) (new-platform)
-- Upgrade pytest to 4.1.1 ([@scop] - [#20088])
-- Lowercase code format ([@balloob] - [#20077]) ([alarm_control_panel docs]) (breaking change)
-- fix logic error in dubln bus ([@ttroy50] - [#20075]) ([sensor.dublin_bus_transport docs])
-- Bump abode to 0.15.0 ([@shred86] - [#20064]) ([abode docs])
-- Change return text code for alarm control panels ([@arsaboo] - [#20055])
-- Adjust OpenUV integration for upcoming API limit changes ([@bachya] - [#19949]) ([openuv docs]) (breaking change)
-- Fix ihc issues caused by update to defusedxml ([@mopolus] - [#20091]) ([ihc docs])
-- Move ESPHome Source Files ([@OttoWinter] - [#20092]) ([esphome docs])
-- Embed RainMachine platforms into the component ([@bachya] - [#20066]) ([rainmachine docs])
-- Embed SimpliSafe platforms into the component ([@bachya] - [#20069]) ([simplisafe docs])
-- Embed OpenUV platforms into the component ([@bachya] - [#20072]) ([openuv docs])
-- Reconfigure MQTT lock component if discovery info is changed ([@emontnemery] - [#19468]) ([lock.mqtt docs])
-- Added partial detection to async_add_job ([@andrewsayre] - [#20119])
-- Fix tellduslive discovery and auth issues ([@fredrike] - [#20023]) ([tellduslive docs])
-- Use voluptuous to perform validation for the geofency webhook ([@rohankapoorcom] - [#20067]) ([geofency docs])
-- fixed gtt to report isotime ([@eliseomartelli] - [#20128])
-- Move MQTT platforms under the component ([@emontnemery] - [#20050]) ([mqtt docs])
-- Split time_pattern triggers from time trigger ([@armills] - [#19825]) ([automation.interval docs]) ([automation.time docs]) (breaking change)
-- Change deCONZ to embedded platforms ([@Kane610] - [#20113]) ([deconz docs])
-- Improve Philips Hue color conversion 2 ([@starkillerOG] - [#20118])
-- Minor refactoring of MQTT availability ([@emontnemery] - [#20136]) ([mqtt docs])
-- Add notify.html5_dismiss service ([@quazzie] - [#19912]) ([notify docs])
-- Fix loading translations for embedded platforms ([@balloob] - [#20122])
-- Switch geofency tests to using an unauthenticated HTTP client ([@rohankapoorcom] - [#20080])
-- Zha light.turn_on service fixes. ([@Adminiuga] - [#20085]) ([zha docs])
-- Switch to ipapi.co (fixes #19846) ([@fabaff] - [#19886])
-- Accept both domains and entities in influxdb include ([@amelchio] - [#19927]) ([influxdb docs])
-- Make all deCONZ platforms use a common base ([@Kane610] - [#20137])
-- Reconnect and device name fix for harmony platform ([@ehendrix23] - [#20108]) ([remote.harmony docs])
-- Fix TTS say config validation ([@balloob] - [#20145]) ([tts docs])
-- Use the correct Unicode degree symbol ([@tgerla] - [#20058]) ([sensor.ambient_station docs])
-- Add support for connecting to multiple zoneminder instances ([@rohankapoorcom] - [#19955]) ([zoneminder docs]) ([camera.zoneminder docs]) ([sensor.zoneminder docs]) ([switch.zoneminder docs]) (breaking change)
-- Embed geofency platform into component ([@rohankapoorcom] - [#20083]) ([geofency docs])
-- Remove .isort because we use the config from setup.cfg ([@pvizeli] - [#20158])
-- Fix link to documentation link, select read-only ([@cvwillegen] - [#20155]) ([sensor.imap_email_content docs])
-- Embed mailgun platform into component ([@rohankapoorcom] - [#20147]) ([mailgun docs])
-- Enable setting alarm mode night for arlo platform ([@keslerm] - [#20143]) ([alarm_control_panel.arlo docs])
-- Support device_class for rest sensor ([@Anonym-tsk] - [#20132]) ([sensor.rest docs])
-- Migrate gpslogger to the automatically generated webhook ([@rohankapoorcom] - [#20079]) ([gpslogger docs]) (breaking change)
-- imap_email_content: allow configuring folder to read. ([@cvwillegen] - [#20160])
-- Make imports relative in ZHA component ([@dmulcahey] - [#20020]) ([zha docs])
-- Switch locative to use the webhook component ([@rohankapoorcom] - [#20043]) ([locative docs]) (breaking change)
-- Log exceptions thrown by MQTT message callbacks ([@emontnemery] - [#19977]) ([mqtt docs])
-- Upgrade aiohttp to 3.5.3 ([@fabaff] - [#19957])
-- Strip login username in backend ([@balloob] - [#20150])
-- Bump pynuki to 1.3.2 ([@damarco] - [#20173]) ([lock.nuki docs])
-- Add Xiaomi Airpurifier Pro V7 support ([@syssi] - [#20093]) ([fan.xiaomi_miio docs])
-- Add support for deconz radios to zha component ([@damarco] - [#20167]) ([zha docs])
-- Sensibo to use HA operation modes ([@balloob] - [#20180]) ([climate.sensibo docs]) (breaking change) (beta fix)
-- Distribute reconnect ([@balloob] - [#20181]) ([cloud docs]) (beta fix)
-- Add command to refresh auth ([@balloob] - [#20183]) ([cloud docs]) (beta fix)
-- Improve Sonos discovery ([@amelchio] - [#20196]) ([sonos docs]) (beta fix)
-- Handle non-string values in JSON renderer ([@pnbruckner] - [#20233]) (beta fix)
-- Bump aioesphomeapi to 1.4.2 ([@OttoWinter] - [#20247]) ([esphome docs]) (beta fix)
-- Remove double logging of automation action ([@amelchio] - [#20264]) (beta fix)
-- Allow 'all' entity_id in service schema ([@amelchio] - [#20278]) (beta fix)
-- Fix 'all' entity_id in service call extraction ([@amelchio] - [#20281]) (beta fix)
-- Align valid_entity_id with new slugify ([@kellerza] - [#20231]) (beta fix)
-- Config Validator: schema_with_slug_keys ([@kellerza] - [#20298]) (beta fix)
-- Bugfix: prevent error notification when octoprint server auto detected but no configuration present. ([@reefab] - [#20303]) ([octoprint docs]) (beta fix)
-- Should require the 'GATTOOL' setup extras which includes pexpect. ([@mitchellrj] - [#20263]) ([device_tracker docs]) (beta fix)
-- Fix xiaomi speed attribute name clash ([@syssi] - [#20312]) ([fan.xiaomi_miio docs]) (beta fix)
-- Update locationsharinglib to version 3.0.11 ([@rolfberkenbosch] - [#20322]) ([device_tracker docs]) (beta fix)
-- Fix invalid entity ID in entity registry ([@balloob] - [#20328]) (breaking change) (beta fix)
+- 支持 Homekit controller/报警控制面板（[@adrum] - [#19612]）（[homekit_controller 文档]）（[alarm_control_panel.homekit_controller 文档]）（new-platform）
+- 将 powerview 场景组件更新到最新 API。（[@sander76] - [#19717]）（[scene.hunterdouglas_powerview 文档]）
+- 添加对 Kwikset 914 Convert 的支持 - lock.zwave id0446 (#19710)（[@cdkonecny] - [#19722]）（[lock.zwave 文档]）
+- 添加从报警类型获取 Z-Wave 门锁状态的变通方法（[@adrum] - [#18996]）（[lock.zwave 文档]）
+- 将 pwmled 升级到 1.4.0（[@soldag] - [#19783]）（[light.rpi_gpio_pwm 文档]）
+- HomematicIP 版本更新到 0.10.1（[@mxworm] - [#19788]）（[homematicip_cloud 文档]）
+- 移除重复的 MQTT 开关测试用例（[@emontnemery] - [#19799]）
+- [1/3] 重构 mqtt-vacuum，为发现功能和设备注册表做准备（[@quazzie] - [#19462]）（[vacuum.mqtt 文档]）
+- [2/3] vacuum mqtt-discovery（[@quazzie] - [#19478]）（[mqtt 文档]）（[vacuum 文档]）（[vacuum.mqtt 文档]）
+- SMA 传感器 - 更新库（[@kellerza] - [#19753]）（[sensor.sma 文档]）
+- [3/3] mqtt-vacuum 设备注册表（[@quazzie] - [#19479]）（[mqtt 文档]）（[vacuum 文档]）（[vacuum.mqtt 文档]）
+- 从可用预报传感器列表中移除温度（[@ReneNulschDE] - [#19818]）（[sensor.darksky 文档]）
+- 这使 vasttrafik 平台不再向日志中刷屏警告（[@kennedyshead] - [#19792]）（[sensor.vasttrafik 文档]）
+- 升级 pybotvac（[@dshokouhi] - [#19831]）（[neato 文档]）
+- 当发现的 MQTT 开关无法添加时进行清理（[@emontnemery] - [#19721]）（[switch.mqtt 文档]）
+- 添加更多调光器组件（[@sander76] - [#19843]）（[light.homematicip_cloud 文档]）
+- 将 watefurnace 版本升级到 1.1.0（[@sdague] - [#19847]）（[waterfurnace 文档]）
+- 修复 test_ruamel_yaml.py 中的 2 个 ResourceWarning: unclosed file（[@BoboTiG] - [#19780]）
+- 将 tahoma-api 升级到 0.0.14（[@koomik] - [#19840]）（[tahoma 文档]）
+- 修复法语 Amazon Polly 语音 'Léa'。（[@vincent-k] - [#19852]）（[tts 文档]）
+- 将 holidays 升级到 0.9.9（[@fabaff] - [#19851]）（[binary_sensor.workday 文档]）
+- 对 MQTT 灯进行小幅清理（[@emontnemery] - [#19816]）（[light.mqtt 文档]）
+- 修复 vasttrafik 中状态和属性的获取（[@kennedyshead] - [#19856]）
+- Geo Location -> Geolocation（注释和默认组名）（[@exxamalte] - [#19865]）（[geo_location 文档]）（[automation.geo_location 文档]）
+- 用错误日志条目替换 MyChevy 的 persistant_notification（[@ReneNulschDE] - [#19804]）（[sensor.mychevy 文档]）
+- 将 bcrypt 升级到 3.1.5（[@fabaff] - [#19854]）
+- 当发现的 MQTT 门锁无法添加时进行清理（[@emontnemery] - [#19746]）（[lock.mqtt 文档]）
+- 当发现的 MQTT 传感器无法添加时进行清理（[@emontnemery] - [#19745]）（[sensor.mqtt 文档]）
+- 当发现的 MQTT 窗帘无法添加时进行清理（[@emontnemery] - [#19743]）（[cover.mqtt 文档]）
+- 当发现的 MQTT 报警无法添加时进行清理（[@emontnemery] - [#19742]）（[alarm_control_panel.mqtt 文档]）
+- 当发现的 MQTT 风扇无法添加时进行清理（[@emontnemery] - [#19741]）（[fan.mqtt 文档]）
+- 当发现的 MQTT 空调无法添加时进行清理（[@emontnemery] - [#19739]）（[climate.mqtt 文档]）
+- 在 ZHA 中转发 onoff 和 levelcontrol 输出集群的事件（[@dmulcahey] - [#19863]）（[zha 文档]）
+- 用更轻量级的查询替换 influxdb 查询（[@BaQs] - [#19880]）（[sensor.influxdb 文档]）
+- 允许使用 mdi: 以外的图标前缀（[@thomasloven] - [#19872]）
+- Geo Location -> Geolocation（类名和单元测试注释）（[@exxamalte] - [#19877]）（[geo_location 文档]）
+- 为 hive 添加实体支持（[@Rendili] - [#19879]）（[binary_sensor.hive 文档]）（[climate.hive 文档]）（[light.hive 文档]）（[sensor.hive 文档]）（[switch.hive 文档]）
+- 将 geofency 迁移到 Webhook 组件（[@rohankapoorcom] - [#18951]）（[geofency 文档]）（breaking change）
+- 重构 xiaomi_aqara 平台的运动传感器（[@syssi] - [#19805]）（[binary_sensor.xiaomi_aqara 文档]）
+- 修复弃用警告（[@balloob] - [#19882]）
+- 修复 Hive 在 API 不可用时获取设备电池电量的问题（[@Rendili] - [#19841]）（[hive 文档]）（[binary_sensor.hive 文档]）（[climate.hive 文档]）（[light.hive 文档]）（[sensor.hive 文档]）（[switch.hive 文档]）
+- 将 pyflunearyou 升级到 1.0.1（[@bachya] - [#19899]）（[sensor.flunearyou 文档]）
+- 移除 mkdir，如果 WORKDIR 不存在，将会被创建。（[@RealArtemiy] - [#19892]）
+- 植物监测默认值（[@royduin] - [#19891]）（[plant 文档]）
+- 将 Nest hvac_state 正确映射到 Home Assistant 状态。（[@mitchellrj] - [#19895]）（[sensor.nest 文档]）（breaking change）
+- 为设备添加 btle_name 属性（[@cliffordwhansen] - [#19915]）（[device_tracker 文档]）
+- 添加 Alexa 的 EndpointHealth 上报（[@abmantis] - [#19784]）（[alexa 文档]）
+- 从 konnected.py 中移除 Discovery 依赖（[@so3n] - [#19910]）（[konnected 文档]）
+- 为 jewish_calendar 添加即将到来的安息日时间的传感器（[@arigilder] - [#19278]）（[sensor.jewish_calendar 文档]）
+- add_entities -> async_add_entities（[@SNoof85] - [#19943]）（[sensor.freebox 文档]）
+- 添加 nad telnet（[@rymsha] - [#19704]）（[media_player.nad 文档]）（breaking change）
+- 升级 blinkpy 并为传感器使用校准后的温度（[@fronzbot] - [#19723]）（[blink 文档]）（[sensor.blink 文档]）
+- 对 alexa 组件进行小幅重构（[@abmantis] - [#19782]）（[alexa 文档]）
+- 将 pylast 升级到 3.0.0（[@fabaff] - [#19938]）（[sensor.lastfm 文档]）
+- 移除多余的 libzwave 错误（[@therve] - [#19928]）（[zwave 文档]）
+- 添加 emulated_roku 组件（[@mindigmarton] - [#17596]）（[emulated_roku 文档]）
+- 将 state() 改为 try/except 以捕获 KeyError（[@iamtpage] - [#19935]）（[sensor.tautulli 文档]）
+- 将 mutagen 升级到 1.42.0（[@fabaff] - [#19956]）（[tts 文档]）
+- 将 pillow 升级到 5.4.1（[@fabaff] - [#19958]）（[camera.proxy 文档]）（[image_processing.tensorflow 文档]）
+- 将 ruamel.yaml 升级到 0.15.85（[@fabaff] - [#19960]）
+- 将 pysnmp 升级到 4.4.8（[@fabaff] - [#19961]）（[device_tracker 文档]）（[sensor.snmp 文档]）（[switch.snmp 文档]）
+- 将 keyring 升级到 17.1.1（[@fabaff] - [#19962]）
+- 为 rpi_gpio_pwm 添加恢复状态的支持（[@soldag] - [#19944]）
+- min_max 传感器支持 STATE_UNAVAILABLE（[@RomRider] - [#19914]）（[sensor.min_max 文档]）
+- 在名称中添加服务类型（[@eliseomartelli] - [#19980]）（breaking change）
+- 添加对 pybotvac 0.12 中引入的局部清扫的支持（[@larsvinc] - [#19857]）（[vacuum.neato 文档]）
+- 支持新一代小米智能插座（chuangmi.plug.m3）（[@syssi] - [#19972]）（[switch.xiaomi_miio 文档]）
+- 当 tradfri 遇到通信错误时，将灯/设备标记为不可用。（[@jarlebh] - [#19288]）（[light.tradfri 文档]）（[switch.tradfri 文档]）
+- 允许嵌入式平台（[@balloob] - [#19948]）
+- 添加服务和辅助函数以支持 ZHA 的配置面板（[@dmulcahey] - [#19664]）（[zha 文档]）
+- 为 fail2ban 传感器添加 IPv6（[@grea09] - [#19457]）（[sensor.fail2ban 文档]）
+- 在 camera.proxy 中始终使用 datetime 和 timedelta 而不是 int/float（[@mikeage] - [#19571]）（[camera.proxy 文档]）
+- 将 Scripts/ 目录添加到 .gitignore - 这是 Windows 上 virtualenv 创建的（[@scarface-4711] - [#18918]）
+- 添加 mysensors 状态更新延迟（[@MartinHjelmare] - [#18891]）（[device_tracker 文档]）（[mysensors 文档]）
+- 添加监控继电器事件的功能（[@oblogic7] - [#18730]）（[doorbird 文档]）
+- 为 device_info 添加 'via_hub' 支持（[@fredrike] - [#19454]）（[mqtt 文档]）
+- 通过移除一行调试代码修复 anthemav 组件。（[@achatham] - [#19979]）（[media_player.anthemav 文档]）
+- 公开更多关于 PostNL 包裹的信息（[@basbl] - [#18334]）（breaking change）
+- 将 locative 拆分为单独的组件（[@rohankapoorcom] - [#19964]）（[device_tracker 文档]）（[locative 文档]）（breaking change）
+- 支持多个 Fibaro 网关（[@pbalogh77] - [#19705]）（[fibaro 文档]）（[binary_sensor.fibaro 文档]）（[cover.fibaro 文档]）（[light.fibaro 文档]）（[scene.fibaro 文档]）（[sensor.fibaro 文档]）（[switch.fibaro 文档]）（breaking change）
+- 为 Supervisor 代理添加 Hass.io 用户头（[@balloob] - [#19395]）（[hassio 文档]）
+- 将 huawei-lte-api 升级到 1.1.3（[@scop] - [#19987]）
+- 将 pytest-cov 升级到 2.6.1（[@scop] - [#19988]）
+- Wink：更新 pubnubsub-handler 版本以兼容 Python 3.7（[@ledor473] - [#19625]）（[wink 文档]）
+- 不在 ZHA 实体中设置 friendly_name。（[@Adminiuga] - [#19991]）（[zha 文档]）
+- 添加对 HomeKit Controller 门锁的支持（[@adrum] - [#19867]）（[homekit_controller 文档]）（[lock.homekit_controller 文档]）（new-platform）
+- 重新打包 ZHA 组件（[@dmulcahey] - [#19989]）（[zha 文档]）
+- 'latest_dir' 在赋值前被引用（[@vaidyasr] - [#19952]）（[camera.xiaomi 文档]）
+- 为 unifi direct 设备跟踪器捕获 TypeError 以及 ValueError（[@thomasdelaet] - [#19994]）
+- 支持 html5 通知建议其名称（[@quazzie] - [#19965]）（[notify 文档]）
+- 更新 doorbird 事件以在 event_data 中包含 URL（[@oblogic7] - [#19262]）（[doorbird 文档]）
+- 将 greeneye_monitor 升级到 1.0（[@jkeljo] - [#19631]）（[greeneye_monitor 文档]）（breaking change）
+- zha-quirks 版本升级（[@dmulcahey] - [#20019]）（[zha 文档]）
+- 为 ADS 服务启用 bool 类型（[@carstenschroeder] - [#20011]）（[ads 文档]）
+- UniFi - 修复 POE 交换机重置开关配置的问题（[@Kane610] - [#20021]）（[unifi 文档]）
+- 为 Harmony 组件添加 change_channel 服务（[@ehendrix23] - [#19649]）（[remote.harmony 文档]）
+- mychevy：修复电池电量选择器上的错误属性（[@sdague] - [#20016]）（[sensor.mychevy 文档]）
+- 将 harmony 服务添加到 remote 的 services.yaml（[@ehendrix23] - [#20031]）
+- 更新到 pyunifi 2.16（[@finish06] - [#20042]）（[device_tracker 文档]）
+- 将 pytest 升级到 4.1.0（[@scop] - [#20013]）
+- 更改报警面板代码格式（[@arsaboo] - [#20037]）（[alarm_control_panel.elkm1 文档]）
+- ADS 服务：为值启用模板（[@carstenschroeder] - [#20024]）（[ads 文档]）
+- 修复 remote.harmony_change_channel 的 services.yaml 缩进（[@amelchio] - [#20051]）
+- 在 Doorbird 计划失败时显示持久通知（[@oblogic7] - [#20033]）（[doorbird 文档]）
+- 添加对 HomeKit Controller 窗帘的支持（[@adrum] - [#19866]）（[homekit_controller 文档]）（[cover.homekit_controller 文档]）（new-platform）
+- warning -> debug，这本来不应该对用户可见（[@rytilahti] - [#20061]）（[media_player.songpal 文档]）
+- 将 gpslogger 拆分为单独的组件和平台（[@rohankapoorcom] - [#20044]）（[device_tracker 文档]）（[gpslogger 文档]）（breaking change）
+- 添加 Roku 集线器和遥控器（[@soberstadt] - [#17548]）（[roku 文档]）（[media_player.roku 文档]）（[remote.roku 文档]）（breaking change）（new-platform）
+- 将 pytest 升级到 4.1.1（[@scop] - [#20088]）
+- 代码格式改为小写（[@balloob] - [#20077]）（[alarm_control_panel 文档]）（breaking change）
+- 修复 dublin bus 中的逻辑错误（[@ttroy50] - [#20075]）（[sensor.dublin_bus_transport 文档]）
+- 将 abode 升级到 0.15.0（[@shred86] - [#20064]）（[abode 文档]）
+- 更改报警控制面板的返回文本代码（[@arsaboo] - [#20055]）
+- 调整 OpenUV 集成以应对即将到来的 API 限制变更（[@bachya] - [#19949]）（[openuv 文档]）（breaking change）
+- 修复由 defusedxml 更新引起的 ihc 问题（[@mopolus] - [#20091]）（[ihc 文档]）
+- 移动 ESPHome 源文件（[@OttoWinter] - [#20092]）（[esphome 文档]）
+- 将 RainMachine 平台嵌入到组件中（[@bachya] - [#20066]）（[rainmachine 文档]）
+- 将 SimpliSafe 平台嵌入到组件中（[@bachya] - [#20069]）（[simplisafe 文档]）
+- 将 OpenUV 平台嵌入到组件中（[@bachya] - [#20072]）（[openuv 文档]）
+- 当发现信息变更时重新配置 MQTT 门锁组件（[@emontnemery] - [#19468]）（[lock.mqtt 文档]）
+- 为 async_add_job 添加部分检测（[@andrewsayre] - [#20119]）
+- 修复 tellduslive 的发现和认证问题（[@fredrike] - [#20023]）（[tellduslive 文档]）
+- 使用 voluptuous 对 geofency webhook 进行验证（[@rohankapoorcom] - [#20067]）（[geofency 文档]）
+- 修复 gtt 以报告 isotime（[@eliseomartelli] - [#20128]）
+- 将 MQTT 平台移至组件之下（[@emontnemery] - [#20050]）（[mqtt 文档]）
+- 将 time_pattern 触发器从 time 触发器中拆分出来（[@armills] - [#19825]）（[automation.interval docs]）（[automation.time docs]）（重大变更）
+- 将 deCONZ 改为嵌入式平台（[@Kane610] - [#20113]）（[deconz docs]）
+- 改进 Philips Hue 颜色转换 2（[@starkillerOG] - [#20118]）
+- 对 MQTT 可用性进行小幅重构（[@emontnemery] - [#20136]）（[mqtt docs]）
+- 添加 notify.html5_dismiss 服务（[@quazzie] - [#19912]）（[notify docs]）
+- 修复嵌入式平台的翻译加载（[@balloob] - [#20122]）
+- 将 geofency 测试切换为使用未经身份验证的 HTTP 客户端（[@rohankapoorcom] - [#20080]）
+- 修复 Zha light.turn_on 服务。（[@Adminiuga] - [#20085]）（[zha docs]）
+- 切换到 ipapi.co（修复 #19846）（[@fabaff] - [#19886]）
+- 在 influxdb include 中同时接受域名和实体（[@amelchio] - [#19927]）（[influxdb docs]）
+- 让所有 deCONZ 平台使用共同的基类（[@Kane610] - [#20137]）
+- 修复 harmony 平台的重连和设备名称问题（[@ehendrix23] - [#20108]）（[remote.harmony docs]）
+- 修复 TTS say 配置验证（[@balloob] - [#20145]）（[tts docs]）
+- 使用正确的 Unicode 度数符号（[@tgerla] - [#20058]）（[sensor.ambient_station docs]）
+- 添加连接多个 zoneminder 实例的支持（[@rohankapoorcom] - [#19955]）（[zoneminder docs]）（[camera.zoneminder docs]）（[sensor.zoneminder docs]）（[switch.zoneminder docs]）（重大变更）
+- 将 geofency 平台嵌入到组件中（[@rohankapoorcom] - [#20083]）（[geofency docs]）
+- 移除 .isort，因为我们使用 setup.cfg 中的配置（[@pvizeli] - [#20158]）
+- 修复文档链接，选择只读（[@cvwillegen] - [#20155]）（[sensor.imap_email_content docs]）
+- 将 mailgun 平台嵌入到组件中（[@rohankapoorcom] - [#20147]）（[mailgun docs]）
+- 为 arlo 平台启用设置夜间警报模式（[@keslerm] - [#20143]）（[alarm_control_panel.arlo docs]）
+- 为 rest 传感器支持 device_class（[@Anonym-tsk] - [#20132]）（[sensor.rest docs]）
+- 将 gpslogger 迁移到自动生成的 webhook（[@rohankapoorcom] - [#20079]）（[gpslogger docs]）（重大变更）
+- imap_email_content：允许配置要读取的文件夹。（[@cvwillegen] - [#20160]）
+- 使 ZHA 组件中的导入为相对导入（[@dmulcahey] - [#20020]）（[zha docs]）
+- 将 locative 切换为使用 webhook 组件（[@rohankapoorcom] - [#20043]）（[locative docs]）（重大变更）
+- 记录 MQTT 消息回调抛出的异常（[@emontnemery] - [#19977]）（[mqtt docs]）
+- 将 aiohttp 升级到 3.5.3（[@fabaff] - [#19957]）
+- 在后端中去除登录用户名的空白（[@balloob] - [#20150]）
+- 将 pynuki 升级到 1.3.2（[@damarco] - [#20173]）（[lock.nuki docs]）
+- 添加小米空气净化器 Pro V7 支持（[@syssi] - [#20093]）（[fan.xiaomi_miio docs]）
+- 为 zha 组件添加 deconz 无线电支持（[@damarco] - [#20167]）（[zha docs]）
+- Sensibo 使用 HA 操作模式（[@balloob] - [#20180]）（[climate.sensibo docs]）（重大变更）（beta 修复）
+- 分发重连（[@balloob] - [#20181]）（[cloud docs]）（beta 修复）
+- 添加刷新身份验证的命令（[@balloob] - [#20183]）（[cloud docs]）（beta 修复）
+- 改进 Sonos 发现（[@amelchio] - [#20196]）（[sonos docs]）（beta 修复）
+- 处理 JSON 渲染器中的非字符串值（[@pnbruckner] - [#20233]）（beta 修复）
+- 将 aioesphomeapi 升级到 1.4.2（[@OttoWinter] - [#20247]）（[esphome docs]）（beta 修复）
+- 移除自动化动作的重复日志记录（[@amelchio] - [#20264]）（beta 修复）
+- 允许在服务模式中使用 'all' entity_id（[@amelchio] - [#20278]）（beta 修复）
+- 修复服务调用提取中的 'all' entity_id（[@amelchio] - [#20281]）（beta 修复）
+- 使 valid_entity_id 与新的 slugify 保持一致（[@kellerza] - [#20231]）（beta 修复）
+- 配置验证器：schema_with_slug_keys（[@kellerza] - [#20298]）（beta 修复）
+- Bug 修复：当自动检测到 octoprint 服务器但没有配置时，防止出现错误通知。（[@reefab] - [#20303]）（[octoprint docs]）（beta 修复）
+- 应要求安装包含 pexpect 的 'GATTOOL' setup extras。（[@mitchellrj] - [#20263]）（[device_tracker docs]）（beta 修复）
+- 修复小米速度属性名称冲突（[@syssi] - [#20312]）（[fan.xiaomi_miio docs]）（beta 修复）
+- 将 locationsharinglib 更新到 3.0.11 版本（[@rolfberkenbosch] - [#20322]）（[device_tracker docs]）（beta 修复）
+- 修复实体注册表中的无效实体 ID（[@balloob] - [#20328]）（重大变更）（beta 修复）
 
 [#17548]: https://github.com/home-assistant/home-assistant/pull/17548
 [#17596]: https://github.com/home-assistant/home-assistant/pull/17596

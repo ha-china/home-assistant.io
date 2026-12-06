@@ -1,7 +1,7 @@
 ---
-title: "InfluxDB and Grafana"
+title: "InfluxDB 与 Grafana"
 date: 2015-12-07 15:15:13 +0100
-description: "A step by step guide to start recording data from Home Assistant in InfluxDB and visualizing it using Grafana."
+description: "一份分步指南，介绍如何开始将 Home Assistant 中的数据记录到 InfluxDB，并使用 Grafana 进行可视化。"
 date_formatted: "December 07, 2015"
 author: Fabian Affolter
 categories: How-To
@@ -9,29 +9,29 @@ og_image: /images/blog/2015-12-influxdb/grafana-graph.png
 ---
 
 <img src='/images/supported_brands/influxdb.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' /><img src='/images/supported_brands/grafana.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
-The [InfluxDB](https://influxdb.com/) database is a so-called time series database primarily designed to store sensor data and real-time analytics.
+[InfluxDB](https://influxdb.com/) 数据库是一种所谓的时间序列数据库，主要用于存储传感器数据和实时分析。
 
-The `influxdb` component makes it possible to transfer all state changes from Home Assistant to an external [InfluxDB](https://influxdb.com/) database.
+`influxdb` 组件可以将 Home Assistant 中的所有状态变化传输到外部 [InfluxDB](https://influxdb.com/) 数据库。
 
 <!--more-->
 
-The first step is to install the InfluxDB packages. If you are not running Fedora, check the [installation](https://influxdb.com/docs/v0.9/introduction/installation.html) section for further details.
+第一步是安装 InfluxDB 软件包。如果你使用的不是 Fedora，请查看[安装](https://influxdb.com/docs/v0.9/introduction/installation.html)部分以了解详细信息。
 
 ```bash
 sudo dnf -y install http://influxdb.s3.amazonaws.com/influxdb-0.9.5.1-1.x86_64.rpm
 ```
 
-Launch the InfluxDB service.
+启动 InfluxDB 服务。
 
 ```bash
 sudo systemctl start influxdb
 ```
 
-If everything went well, then the web interface of the database should be accessible at `http://localhost:8083/`. Create a database `home_assistant` to use with Home Assistant either with the web interface or the commandline tool `influx`.
+如果一切顺利，那么数据库的 Web 界面应该可以通过 `http://localhost:8083/` 访问。请通过 Web 界面或命令行工具 `influx` 创建一个名为 `home_assistant` 的数据库，以供 Home Assistant 使用。
 
 <p class='img'>
   <img src='/images/blog/2015-12-influxdb/influxdb-frontend.png' />
-  InfluxDB web frontend
+  InfluxDB Web 前端
 </p>
 
 ```bash
@@ -42,20 +42,20 @@ InfluxDB shell 0.9.5.1
 > CREATE DATABASE home_assistant
 ```
 
-An optional step is to create a user. Keep in mind to adjust the configuration (add `username` and `password`) in the next step if you prefer to go this way.
+一个可选的步骤是创建用户。如果你选择这样做，请记得在下一步中调整配置（添加 `username` 和 `password`）。
 
 ```bash
 > CREATE USER "home-assistant" WITH PASSWORD 'password'
 ```
 
-To use the `influxdb` component in your installation, add the following to your `configuration.yaml` file:
+要在你的安装中使用 `influxdb` 组件，请将以下内容添加到你的 `configuration.yaml` 文件中：
 
 ```yaml
 influxdb:
   host: 127.0.0.1
 ```
 
-After you restart Home Assistant you should see that the InfluxDB database gets filled. The [language](https://influxdb.com/docs/v0.9/query_language/index.html) to query the database is similar to SQL.
+重启 Home Assistant 后，你应该会看到 InfluxDB 数据库正在被填充。查询数据库的[语言](https://influxdb.com/docs/v0.9/query_language/index.html)类似于 SQL。
 
 ```bash
 $ influx
@@ -74,13 +74,13 @@ time			domain		entity_id	value
 [...]
 ```
 
-[Grafana](http://grafana.org/) is a dashboard that can create graphs from different sources including InfluxDB. The installation is simple, and there are detailed steps for many different configurations on the [Grafana installation](http://docs.grafana.org/installation/) page. For a recent system that is running Fedora:
+[Grafana](http://grafana.org/) 是一个仪表盘，可以从包括 InfluxDB 在内的不同来源创建图表。安装很简单，[Grafana 安装](http://docs.grafana.org/installation/)页面上针对许多不同的配置提供了详细步骤。对于运行 Fedora 的较新系统：
 
 ```bash
 sudo dnf -y install https://grafanarel.s3.amazonaws.com/builds/grafana-2.5.0-1.x86_64.rpm
 ```
 
-Start the grafana server.
+启动 grafana 服务器。
 
 ```bash
 sudo systemctl daemon-reload
@@ -88,18 +88,18 @@ sudo systemctl start grafana-server
 sudo systemctl status grafana-server
 ```
 
-Login with the username `admin` and the password `admin` at `http://localhost:3000/login`. Now follow the [InfluxDB setup instructions](http://docs.grafana.org/datasources/influxdb/).
+在 `http://localhost:3000/login` 使用用户名 `admin` 和密码 `admin` 登录。现在按照 [InfluxDB 设置说明](http://docs.grafana.org/datasources/influxdb/)进行操作。
 
-Now you can start to create dashboards and graphs. You have various options to get the data from the graph. The next image just shows a screenshot of the setting for a temperature sensor.
+现在你可以开始创建仪表盘和图表了。你有多种选项来从图表中获取数据。下一张图仅展示了温度传感器设置的截图。
 
 <p class='img'>
   <img src='/images/blog/2015-12-influxdb/grafana-settings.png' />
-  Grafana settings
+  Grafana 设置
 </p>
 
-If the graph is not showing up in the dashboard you need to adjust the time range in the right upper corner. The graph is created for all state changes recorded by Home Assistant.
+如果图表没有显示在仪表盘中，你需要调整右上角的时间范围。该图表是针对 Home Assistant 记录的所有状态变化创建的。
 
 <p class='img'>
   <img src='/images/blog/2015-12-influxdb/grafana-graph.png' />
-  Grafana Temperature graph
+  Grafana 温度图表
 </p>

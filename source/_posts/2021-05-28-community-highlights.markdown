@@ -8,44 +8,35 @@ author_twitter: klaasnicolaas
 categories: Community
 og_image: /images/blog/2021-05-28-community-highlights/social.png
 ---
+Home Assistant 社区精选第 23 期！我们的社区里出现了一些有趣的内容，我们认为值得与大家分享。
 
-The 23rd edition of the Home Assistant Community Highlights! Some interesting
-things popped up around our community, which we thought was worth sharing.
-
-Do you want to share something for the next edition?
-Information on [how to share](#got-a-tip-for-the-next-edition).
+你想为下一期分享一些内容吗？
+请参阅[分享方法](#got-a-tip-for-the-next-edition)。
 
 ./Klaas <br>
-*Intern on Home Assistant Energy*
+*Home Assistant Energy 实习生*
 
-## Blueprint of the week
+## 本周蓝图
 ------
 
-This week's blueprint is all about medication. It may happen that you forget
-to swallow it, what if you create an automation that sends you a message as a
-reminder every time? [Mati24](https://community.home-assistant.io/u/mati24) has
-now made a handy blueprint for that, try it out!
+本周的蓝图与药物有关。你可能会忘记服药，如果你创建一个自动化，每次都发送消息提醒你，会怎么样呢？[Mati24](https://community.home-assistant.io/u/mati24) 为此制作了一个实用的蓝图，快来试试吧！
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/advanced-medication-reminder/300137" %}
 
-Read more about it on the [community forum][week_blueprint] or install this
-automation in your instance with a click on the My button!
+欲了解更多信息，请访问[社区论坛][week_blueprint]，或者只需点击 My 按钮，即可将此自动化安装到你的实例中！
 
-## Swiper card
+## Swiper 卡片
 ------
 
-Not enough space on your Lovelace dashboard? Then try the [swiper card](https://github.com/bramkragten/swipe-card)
-made by [bramkragten](https://github.com/bramkragten), with which you can easily
-swipe through different cards in the same card frame.
+你的 Lovelace 仪表盘空间不够？那就试试由 [bramkragten](https://github.com/bramkragten) 制作的 [swiper 卡片](https://github.com/bramkragten/swipe-card)，它让你可以在同一个卡片框架内轻松滑动浏览不同的卡片。
 
 <a href="https://github.com/bramkragten/swipe-card"><img style="border: 0;" src="https://gh-card.dev/repos/bramkragten/swipe-card.svg"></a>
 
-## Lovelace dashboard
+## Lovelace 仪表盘
 ------
 
-Also this week we have a new Lovelace dashboard for the necessary portion of inspiration 😄
-This time the dashboard of [DoIGotSkillz](https://www.reddit.com/user/DoIGotSkillz/),
-who made one for use on a tablet wall mount.
+本周我们同样带来了一个新的 Lovelace 仪表盘，为你提供必要的灵感 😄
+这次是 [DoIGotSkillz](https://www.reddit.com/user/DoIGotSkillz/) 的仪表盘，他是为平板电脑壁挂支架的使用而制作的。
 
 <div style="margin:0 auto; text-align:center">
     <a href="https://www.reddit.com/r/homeassistant/comments/niyo5h/my_wall_mounted_dashboard/" target="_blank">
@@ -57,16 +48,12 @@ who made one for use on a tablet wall mount.
     </a>
 </div>
 
-Would you also like your dashboard to be in the community highlight? Drop it on
-[Reddit][reddit] and maybe I'll pick it out for the next edition.
+你也想让自己的仪表盘出现在社区精选中吗？把它发布到 [Reddit][reddit] 上，也许我会为下一期挑选它。
 
 ## Homegame
 ------
 
-Recently we had an [item][item] about switching entities in Minecraft, well this
-time it's a game again but in 2D. [svendroid](https://github.com/svendroid) made
-a proof of concept game that you can play in the browser, you can adjust the map
-so that your own light entities work with it.
+之前我们曾有一篇[内容][item]介绍在 Minecraft 中切换实体，而这次又是一个游戏，不过是 2D 的。[svendroid](https://github.com/svendroid) 制作了一个概念验证游戏，你可以在浏览器中游玩，你还可以调整地图，让你自己的灯光实体与之配合工作。
 
 <div style="margin:0 auto; text-align:center">
     <img src="https://github.com/svendroid/homegame/blob/master/docs/demo_video.webp?raw=true" 
@@ -74,27 +61,26 @@ so that your own light entities work with it.
         style='border: 0;box-shadow: none;width:80%;margin-bottom:15px;' />
 </div>
 
-Doesn't this also remind you of the old Pokemon games from the past? 😅
+这是否也让你想起了过去的宝可梦老游戏呢？😅
 
 <a href="https://github.com/svendroid/homegame"><img style="border: 0;" src="https://gh-card.dev/repos/svendroid/homegame.svg"></a>
 
-## Got a tip for the next edition?
+## 有下一期的建议吗？
 ------
 
-Have you seen (or made) something awesome, interesting, unique, amazing,
-inspirational, unusual or funny, using Home Assistant?
+你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊艳、鼓舞人心、与众不同或搞笑的作品？
 
-[Click here to send us your Community Highlight suggestion](/suggest-community-highlight).
+[点击此处向我们发送你的社区精选建议](/suggest-community-highlight)。
 
-Also, don't forget to share your creations with us via Social Media:
+另外，别忘了通过社交媒体与我们分享你的作品：
 
-- Tweet it! Be sure to mention [@home_assistant][twitter]
-- Share it on our [Facebook group][facebook-group]
-- Post it to our [subreddit][reddit]
-- Tag [@homeassistant][instagram] on Instagram
-- Or via chat, drop us a line in the [#lounge at Discord][chat]
+- 发推分享！记得提及 [@home_assistant][twitter]
+- 在我们的 [Facebook 群组][facebook-group]上分享
+- 发布到我们的 [subreddit][reddit]
+- 在 Instagram 上标记 [@homeassistant][instagram]
+- 或者通过聊天，在 [#lounge at Discord][chat] 给我们留言
 
-See you next edition!
+下期再见！
 
 [chat]: https://www.home-assistant.io/join-chat
 [facebook-group]: https://www.facebook.com/groups/HomeAssistant

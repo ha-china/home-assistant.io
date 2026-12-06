@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to set up VoiceRSS TTS with Home Assistant.
+description: 如何在 Home Assistant 中设置 VoiceRSS TTS 的说明。
 ha_release: 0.35
 ha_domain: voicerss
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **VoiceRSS** {% term integration %} uses [VoiceRSS](http://www.voicerss.org/) text-to-speech engine to read a text with natural sounding voices.
+**VoiceRSS** {% term integration %} 使用 [VoiceRSS](http://www.voicerss.org/) 文本转语音引擎，以自然的声音朗读文本。
 
-## Configuration
+## 配置
 
-To enable text-to-speech with VoiceRSS, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用 VoiceRSS 的文本转语音功能，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -23,31 +23,31 @@ tts:
 
 {% configuration %}
 api_key:
-  description: The API Key for VoiceRSS.
+  description: VoiceRSS 的 API 密钥。
   required: true
   type: string
 language:
-  description: The language to use.
+  description: 要使用的语言。
   required: false
   type: string
   default: "`en-us`"
 codec:
-  description: The audio codec.
+  description: 音频编解码器。
   required: false
   type: string
   default: mp3
 format:
-  description: The audio sample format.
+  description: 音频采样格式。
   required: false
   type: string
   default: 8khz_8bit_mono
 {% endconfiguration %}
 
-Check the [VoiceRSS API documentation](http://www.voicerss.org/api/) for allowed values.
+允许的取值请查看 [VoiceRSS API 文档](http://www.voicerss.org/api/)。
 
-## Full configuration example
+## 完整配置示例
 
-The configuration sample below shows how an entry can look like:
+下面的配置示例展示了一个条目的样子：
 
 ```yaml
 # Example configuration.yaml entry
@@ -59,4 +59,4 @@ tts:
     format: "8khz_8bit_mono"
 ```
 
-Some media_players require a certain format. For example the Sonos requires a format of '44khz_16bit_stereo'
+某些 media_player 需要特定的格式。例如 Sonos 需要使用 '44khz_16bit_stereo' 格式。

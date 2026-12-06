@@ -1,6 +1,6 @@
 ---
-title: "0.18: Bluetooth, LG WebOS TVs and Roombas."
-description: "Home Assistant 0.18 has arrived."
+title: "0.18：蓝牙、LG WebOS 电视和 Roomba。"
+description: "Home Assistant 0.18 已发布。"
 date: 2016-04-20 23:10:00 UTC
 date_formatted: "April 20, 2016"
 author: Paulus Schoutsen
@@ -11,35 +11,35 @@ categories:
 og_image: /images/blog/2016-04-release-18/social.png
 ---
 
-It's time for 0.18. This release cycle is 2 days shorter than usual as I'll be traveling to Europe. This also means that it can take some more time before you get feedback on PRs.
+0.18 来了。本次发布周期比通常短 2 天，因为我要去欧洲旅行。这也意味着你收到 PR 反馈可能需要更长时间。
 
-Since the last release we have moved all Home Assistant source code etc into its own [organization on GitHub](https://github.com/home-assistant). We're growing up! This sadly did cause us to have to move all Docker images. Check the backward-incompatible changes section for more info.
+自上个版本以来，我们已将 Home Assistant 的所有源代码等迁移到其在 GitHub 上的独立[组织](https://github.com/home-assistant)。我们正在成长！遗憾的是，这导致我们不得不迁移所有 Docker 镜像。查看向后不兼容变更部分以了解更多信息。
 
 <a href='/demo/'><img src='/images/blog/2016-04-release-18/media_player.png' style='box-shadow: none; border: 0;' /></a>
 
 <img src='/images/supported_brands/bluetooth.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/webos.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/rss.gif' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/eq3.gif' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/thinkingcleaner.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
-- Media Player: redesign in the UI! ([@DesignFirst], [@balloob])
-- New component: [Zeroconf] for Home Assistant discovery ([@robbiet480])
-- Garage door: [MQTT] now supported ([@joelash])
-- Thermostat: [Homematic platform] now supports Max! devices ([@bimbar])
-- New component Thinkingcleaner ([switch][switch.thinkingcleaner]/[sensor][sensor.thinkingcleaner]) to integrate your Roomba into Home Assistant ([@TheRealLink])
-- New component: [upnp] to automatically open a upnp port on your router for Home Assistant ([@robbiet480])
-- Thermostat: [EQ3 Bluetooth Smart Thermostats] now supported ([@bimbar])
-- New component [Feedreader] will track RSS feeds ([@shaftoe])
-- Device Tracker: [Bluetooth tracking platform] added ([@vmulpuru])
-- Media Player: [LG WebOS TVs][media_player.lg] now supported ([@TheRealLink])
-- Notify: [LG WebOS TVs][notify.lg] now supported ([@TheRealLink])
-- HTTP: Use constant time comparison for auth ([@JshWright])
-- Config and service validations ([@jaharkes], [@Danielhiversen])
-- MySensors: Entity IDs will more clearly differentiate between node ID and child ID ([@oeysteinhansen])
-- MySensors: Add support for [ethernet gateway][mysensors] ([@MartinHjelmare])
-- Media player: [Plex] will now monitor the server and add clients as they pop up ([@infamy])
-- Core: We now use iso8601 for datetimes ([@balloob]).
-- Media Player: [MPD] now supports service to play playlists ([@Cinntax])
-- Z-Wave should be a little bit more stable ([@Turbokongen])
-- Media Player: [Sonos] will now only add visible devices ([@jpmossin])
-- Light: [Wink] will now allow controlling the colors ([@bradsk88])
+- 媒体播放器：UI 重新设计！([@DesignFirst], [@balloob])
+- 新组件：[Zeroconf] 用于 Home Assistant 发现 ([@robbiet480])
+- 车库门：[MQTT] 现已支持 ([@joelash])
+- 恒温器：[Homematic 平台][Homematic platform] 现在支持 Max! 设备 ([@bimbar])
+- 新组件 Thinkingcleaner（[开关][switch.thinkingcleaner]/[传感器][sensor.thinkingcleaner]）可将你的 Roomba 接入 Home Assistant ([@TheRealLink])
+- 新组件：[upnp] 可自动在路由器上为 Home Assistant 打开 UPnP 端口 ([@robbiet480])
+- 恒温器：现已支持 [EQ3 蓝牙智能恒温器][EQ3 Bluetooth Smart Thermostats] ([@bimbar])
+- 新组件 [Feedreader] 将追踪 RSS 订阅源 ([@shaftoe])
+- 设备追踪器：新增 [蓝牙追踪平台][Bluetooth tracking platform] ([@vmulpuru])
+- 媒体播放器：现已支持 [LG WebOS 电视][media_player.lg] ([@TheRealLink])
+- 通知：现已支持 [LG WebOS 电视][notify.lg] ([@TheRealLink])
+- HTTP：认证使用恒定时间比较 ([@JshWright])
+- 配置和服务验证 ([@jaharkes], [@Danielhiversen])
+- MySensors：实体 ID 将更清晰地区分节点 ID 和子 ID ([@oeysteinhansen])
+- MySensors：新增对 [以太网网关][mysensors] 的支持 ([@MartinHjelmare])
+- 媒体播放器：[Plex] 现在会监控服务器，并在客户端出现时将其添加 ([@infamy])
+- 核心：我们现在使用 iso8601 表示日期时间 ([@balloob])。
+- 媒体播放器：[MPD] 现在支持播放播放列表的服务 ([@Cinntax])
+- Z-Wave 应该会稍微更稳定一些 ([@Turbokongen])
+- 媒体播放器：[Sonos] 现在只会添加可见设备 ([@jpmossin])
+- 灯光：[Wink] 现在允许控制颜色 ([@bradsk88])
 
 [@balloob]: https://github.com/balloob/
 [@bimbar]: https://github.com/bimbar/
@@ -76,10 +76,10 @@ Since the last release we have moved all Home Assistant source code etc into its
 [Wink]: /integrations/wink#light
 [Zeroconf]: /integrations/zeroconf/
 
-### Backward-incompatible changes
-- We have migrated our datetime format to be iso8601. This will only impact you if you are consuming the date times from the API directly. You can ignore this if you are just using Home Assistant via configuration and the frontend.
-- The constant `TEMP_CELCIUS` is now correctly called `TEMP_CELSIUS`. Old one is deprecated and will eventually be removed.
-- The location of the Docker image has changed. There was no possibility for us to keep maintaining the old image (as it was bound to the GitHub repo under my name) or to make a redirect. So if you are using the Home Assistant Docker image,  change it to run `homeassistant/home-assistant:latest` for the latest release and `homeassistant/home-assistant:dev` for the latest dev version.
-- MySensors received two big changes that will cause you to update your configs. See [component page][mysensors] for new example config.
-  1. All MySensors entity IDs are different! There was an error in the naming that caused MySensors to append node ID and child ID instead of separating them with an underscore. This has been fixed but will cause all your MySensors entity IDs to change. This is a one time breaking change.
-  2. The second change is that we now support the TCP ethernet gateway. This is causing a slight change to the config format: you have to change `port:` under `gateways` to `device:`.
+### 向后不兼容的变更
+- 我们已将日期时间格式迁移为 iso8601。这只会影响直接从 API 读取日期时间的用户。如果你仅通过配置和前端使用 Home Assistant，可忽略此项。
+- 常量 `TEMP_CELCIUS` 现在已正确命名为 `TEMP_CELSIUS`。旧常量已弃用，最终将被移除。
+- Docker 镜像的位置已更改。我们无法继续维护旧镜像（因为它绑定到我名下的 GitHub 仓库），也无法进行重定向。因此，如果你使用 Home Assistant Docker 镜像，请将其改为运行 `homeassistant/home-assistant:latest` 以获取最新版本，运行 `homeassistant/home-assistant:dev` 以获取最新开发版本。
+- MySensors 有两项重大变更，需要你更新配置。请参阅[组件页面][mysensors]获取新的示例配置。
+  1. 所有 MySensors 实体 ID 都不同了！命名中存在一个错误，导致 MySensors 将节点 ID 和子 ID 直接拼接，而不是用下划线分隔。此问题已修复，但会导致所有 MySensors 实体 ID 发生变化。这是一次性破坏性变更。
+  2. 第二项变更是我们现在支持 TCP 以太网网关。这会导致配置格式略有变化：你需要将 `gateways` 下的 `port:` 改为 `device:`。

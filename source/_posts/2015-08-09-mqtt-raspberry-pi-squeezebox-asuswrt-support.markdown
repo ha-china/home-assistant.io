@@ -1,6 +1,6 @@
 ---
-title: "MQTT, Rasperry Pi, Logitech Squeezebox and ASUSWRT routers now supported"
-description: "New support for MQTT, Rasperry Pi GPIO, Logitech Squeezebox and ASUSWRT routers"
+title: "现在支持 MQTT、树莓派、Logitech Squeezebox 和 ASUSWRT 路由器"
+description: "新增对 MQTT、树莓派 GPIO、Logitech Squeezebox 和 ASUSWRT 路由器的支持"
 date: 2015-08-09 18:01 0000
 date_formatted: "August 9, 2015"
 author: Paulus Schoutsen
@@ -10,10 +10,10 @@ categories:
 - Core
 ---
 
-It's time for the August release and there is some serious good stuff this time. The core of Home Assistant has gone some serious clean up and a bump in test coverage thanks to [@balloob](https://github.com/balloob). If you're a developer, make sure you read up on [the deprecation notices](https://github.com/home-assistant/home-assistant/pull/251). [@fabaff](https://github.com/fabaff) did another great round of documenting all the various components.
+又到了八月发布的时间，这一次有一些非常棒的内容。得益于 [@balloob](https://github.com/balloob)，Home Assistant 的核心经过了大量清理，测试覆盖率也有所提升。如果你是开发者，请务必阅读[弃用通知](https://github.com/home-assistant/home-assistant/pull/251)。[@fabaff](https://github.com/fabaff) 又完成了一轮出色的工作，为各种组件编写了文档。
 
-__MQTT Support__
-<img src='/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='50' /> The big new addition in this release is the support for the MQTT protocol by [@fabaff](https://github.com/fabaff) with some help from [@balloob](https://github.com/balloob). It will now be possible to integrate any IoT device that talks via MQTT. For the initial release we support connecting Home Assistant to a broker (no TLS yet). Components can now subscribe and publish to MQTT topics and also support for the automation component [has been added][mqtt-automation]. For more information, see [the MQTT component page][mqtt-component].
+__MQTT 支持__
+<img src='/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='50' /> 本次发布最大的新增功能是由 [@fabaff](https://github.com/fabaff) 在 [@balloob](https://github.com/balloob) 的协助下实现的 MQTT 协议支持。现在可以将任何通过 MQTT 通信的 IoT 设备集成进来。在初始版本中，我们支持将 Home Assistant 连接到 broker（尚不支持 TLS）。组件现在可以订阅和发布 MQTT 主题，并且自动化组件也[已添加支持][mqtt-automation]。更多信息请参阅 [MQTT 组件页面][mqtt-component]。
 
 
 [mqtt-automation]: /getting-started/automation-trigger/#mqtt-trigger
@@ -33,8 +33,8 @@ mqtt:
 
 <!--more-->
 
-__Raspberry Pi GPIO Support__
-<img src='/images/supported_brands/raspberry-pi.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@gbarba](https://github.com/gbarba) has contributed support to use the general purpose input and output pins on a Raspberry Pi as switches inside Home Assistant.
+__树莓派 GPIO 支持__
+<img src='/images/supported_brands/raspberry-pi.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@gbarba](https://github.com/gbarba) 贡献了对树莓派通用输入输出引脚的支持，可将其作为 Home Assistant 中的开关使用。
 
 ```yaml
 # Example configuration.yaml entry
@@ -45,8 +45,8 @@ switch:
     12: Light Desk
 ```
 
-__ASUSWRT based routers__
-<img src='/images/supported_brands/asus.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@persandstrom](https://github.com/persandstrom) has contributed support to do prescence detection using ASUSWRT based routers.
+__基于 ASUSWRT 的路由器__
+<img src='/images/supported_brands/asus.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@persandstrom](https://github.com/persandstrom) 贡献了使用基于 ASUSWRT 的路由器进行存在检测的支持。
 
 ```yaml
 # Example configuration.yaml entry
@@ -57,8 +57,8 @@ device_tracker:
   password: YOUR_ADMIN_PASSWORD
 ```
 
-__Logitech Squeezebox media player support__
-<img src='/images/supported_brands/logitech.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@persandstrom](https://github.com/persandstrom) also contributed support for the Logitech Squeezebox media player. This allows you to control your Logitech Squeezebox from Home Assistant.
+__Logitech Squeezebox 媒体播放器支持__
+<img src='/images/supported_brands/logitech.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@persandstrom](https://github.com/persandstrom) 还贡献了对 Logitech Squeezebox 媒体播放器的支持。这让你可以从 Home Assistant 控制你的 Logitech Squeezebox。
 
 ```yaml
 # Example configuration.yaml entry
@@ -70,8 +70,8 @@ media_player:
   password: password
 ```
 
-__Slack notification support__
-<img src='/images/supported_brands/slack.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@jamespcole](https://github.com/jamespcole) has contributed a Slack platform for the notification platform. This allows you to deliver messages to any channel.
+__Slack 通知支持__
+<img src='/images/supported_brands/slack.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@jamespcole](https://github.com/jamespcole) 为通知平台贡献了一个 Slack 平台。这让你可以向任意频道发送消息。
 
 ```yaml
 # Example configuration.yaml entry
@@ -81,8 +81,8 @@ notify:
   default_channel: "#general"
 ```
 
-__Edimax Smart Switches support__
-<img src='/images/supported_brands/edimax.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@rkabadi](https://github.com/rkabadi) has contributed support for integrating Edimax Smart Switches into Home Assistant.
+__Edimax 智能开关支持__
+<img src='/images/supported_brands/edimax.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@rkabadi](https://github.com/rkabadi) 贡献了将 Edimax 智能开关集成到 Home Assistant 的支持。
 
 ```yaml
 # Example configuration.yaml entry
@@ -94,8 +94,8 @@ switch:
   name: Edimax Smart Plug
 ```
 
-__RFXtrx sensor support__
-[@danielhiversen](https://github.com/danielhiversen) has contributed support for RFXtrx sensors. It supports sensors that communicate in the frequency range of 433.92 MHz.
+__RFXtrx 传感器支持__
+[@danielhiversen](https://github.com/danielhiversen) 贡献了对 RFXtrx 传感器的支持。它支持在 433.92 MHz 频率范围内通信的传感器。
 
 ```yaml
 # Example configuration.yaml entry
@@ -104,10 +104,10 @@ sensor:
     device: PATH_TO_DEVICE
 ```
 
-The path to your device, e.g., `/dev/serial/by-id/usb-RFXCOM_RFXtrx433_A1Y0NJGR-if00-port0`
+你的设备的路径，例如 `/dev/serial/by-id/usb-RFXCOM_RFXtrx433_A1Y0NJGR-if00-port0`
 
-__TEMPer temperature sensor support__
-Support for Temper temperature sensors has been contributed by [@rkabadi](https://github.com/rkabadi).
+__TEMPer 温度传感器支持__
+对 Temper 温度传感器的支持由 [@rkabadi](https://github.com/rkabadi) 贡献。
 
 ```yaml
 # Example configuration.yaml entry

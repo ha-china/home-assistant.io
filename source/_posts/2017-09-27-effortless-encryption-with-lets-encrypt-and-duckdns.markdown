@@ -1,6 +1,6 @@
 ---
-title: "Effortless encryption with Let's Encrypt and DuckDNS"
-description: "Get Home Assistant encrypted in less than 5 minutes."
+title: "使用 Let's Encrypt 和 DuckDNS 轻松实现加密"
+description: "在不到 5 分钟内为 Home Assistant 启用加密。"
 date: 2017-09-27 00:05:00 +0000
 date_formatted: "September 27, 2017"
 author: Paulus Schoutsen
@@ -9,15 +9,15 @@ categories: How-To
 og_image: /images/blog/2015-12-lets-encrypt/letsencrypt-secured-fb.png
 ---
 
-When Let's Encrypt launched we were estatic: finally an easy and free way for our users to securely access their homes remotely. Let's Encrypt signifianctly lowered the bar to get and renew SSL certificates. However, this process could still be quite an obstacle for our users. It required opening ports on the router and remembering to renew the certificate every so often.
+当 Let's Encrypt 发布时，我们欣喜若狂：终于有了一种简单且免费的方式，让我们的用户可以安全地远程访问自己的家。Let's Encrypt 大大降低了获取和续订 SSL 证书的门槛。然而，这个过程对我们的用户来说仍然可能是一个不小的障碍。它需要在路由器上开放端口，并且要记得定期续订证书。
 
-Thanks to a [blog post][splitbrain] by Andreas Gohr I realized that DuckDNS supports setting TXT records, making it compatible with the DNS-01 challenge of Let's Encrypt. The DNS-01 challenge is using the DNS record of the domain instead of interacting with the server. This means that it's not needed for the user to open any ports!
+多亏了 Andreas Gohr 的一篇[博客文章][splitbrain]，我意识到 DuckDNS 支持设置 TXT 记录，这使其与 Let's Encrypt 的 DNS-01 验证兼容。DNS-01 验证使用域名的 DNS 记录，而不是与服务器交互。这意味着用户无需开放任何端口！
 
-I have worked together with [Pascal Vizeli][pvizeli] on updating the DuckDNS add-on for Hass.io and today we're proud to announce it now includes automatic generation and updating of Let's Encrypt certificates for your DuckDNS domain. The only thing that you have to add to your DuckDNS configuration is that you accept the Let's Encrypt [terms of service][terms] and point Home Assistant at the generated certificates and you're good to go. No other work is required.
+我与 [Pascal Vizeli][pvizeli] 合作更新了 Hass.io 的 DuckDNS 加载项（add-on），今天我们很自豪地宣布，它现在可以为您的 DuckDNS 域名自动生成和更新 Let's Encrypt 证书。您只需在 DuckDNS 配置中添加接受 Let's Encrypt 的[服务条款][terms]，并将 Home Assistant 指向生成的证书，一切就绪。无需其他任何操作。
 
-To get started today, start with making sure that you have [Hass.io installed][hassio]. After that, go to the Hass.io panel in Home Assistant, open the add-on store, scroll down to DuckDNS and install it. In the DuckDNS settings change "accept_terms" to true and start it.
+要立即开始使用，请先确保您已[安装 Hass.io][hassio]。之后，进入 Home Assistant 中的 Hass.io 面板，打开加载项商店，向下滚动找到 DuckDNS 并安装它。在 DuckDNS 设置中将 "accept_terms" 改为 true 并启动它。
 
-Next up is to configure Home Assistant with the config below and restart it. You're now good to go! Make sure to use the right protocol when browsing to your instance: `https://<your_domain>.duckdns.org`. Happy secure controlling your house!
+接下来，使用下面的配置来配置 Home Assistant 并重启它。现在您就可以开始使用了！请确保在浏览到您的实例时使用正确的协议：`https://<your_domain>.duckdns.org`。祝您安全愉快地掌控您的家！
 
 ```yaml
 # Example configuration.yaml entry for the HTTP component
@@ -26,18 +26,18 @@ http:
   ssl_key: /ssl/privkey.pem
 ```
 
-If you're not using Hass.io, check out the [blog post][splitbrain] by Andreas for instructions.
+如果您没有使用 Hass.io，请查看 Andreas 的[博客文章][splitbrain]以获取操作说明。
 
-If you enjoy the free service provided by DuckDNS and Let's Encrypt, consider donating to their cause:
+如果您喜欢 DuckDNS 和 Let's Encrypt 提供的免费服务，请考虑为它们的事业捐款：
 
- - [Become a Patreon of DuckDNS](https://www.patreon.com/user?u=3209735)
- - [Donate to Let's Encrypt](https://letsencrypt.org/donate/)
+ - [成为 DuckDNS 的 Patreon 赞助者](https://www.patreon.com/user?u=3209735)
+ - [向 Let's Encrypt 捐款](https://letsencrypt.org/donate/)
 
-More information:
+更多信息：
 
  - [Hass.io][hassio]
- - [Installing Hass.io][hassio-install]
- - [DuckDNS add-on][addon-duckdns]
+ - [安装 Hass.io][hassio-install]
+ - [DuckDNS 加载项][addon-duckdns]
  - [DuckDNS][duckdns]
  - [Let's Encrypt][le]
 

@@ -8,32 +8,24 @@ author_twitter: klaasnicolaas
 categories: Community
 og_image: /images/blog/2021-06-04-community-highlights/social.png
 ---
+第24期 Home Assistant 社区精选！我们的社区里出现了一些有趣的东西，我们认为值得分享。
 
-The 24th edition of the Home Assistant Community Highlights! Some interesting
-things popped up around our community, which we thought was worth sharing.
-
-Do you want to share something for the next edition?
-Information on [how to share](#got-a-tip-for-the-next-edition).
+你想为下一期分享一些内容吗？
+请参阅[如何分享](#got-a-tip-for-the-next-edition)的信息。
 
 ./Klaas <br>
-*Intern on Home Assistant Energy*
+*Home Assistant Energy 实习生*
 
-## Blueprint of the week
+## 本周蓝图
 ------
 
-I think this situation is familiar to many parents: your children who get
-out of bed too early and who you would like to learn when it is the right
-time to get out of bed.
+我想这种情况对许多家长来说都很熟悉：你的孩子起床太早，而你希望让他们知道什么时候才是起床的合适时间。
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/sleep-trainer-for-children-using-input-datetime-and-an-rgb-light/292003" %}
 
-This week's blueprint is that of [koosvanw](https://community.home-assistant.io/u/koosvanw),
-who created a blueprint for the above situation that works with a light that
-can change color and where the brightness can also be adjusted. Try it out!
-Read more about it on the [community forum][week_blueprint] or install this
-automation in your instance with a click on the My button!
+本周的蓝图来自 [koosvanw](https://community.home-assistant.io/u/koosvanw)，他为上述情况创建了一个蓝图，该蓝图适用于可以变换颜色且亮度可调的灯。试试吧！在[社区论坛][week_blueprint]上了解更多信息，或者只需点击 My 按钮，即可将此自动化安装到你的实例中！
 
-## Threedy card
+## Threedy 卡片
 ------
 
 <div style="margin:0 auto; text-align:center">
@@ -46,14 +38,11 @@ automation in your instance with a click on the My button!
     </a>
 </div>
 
-Do you have a 3D printer and are you not quite sure how to display it in a
-beautiful way in your Lovelace dashboard? Then try this card from
-[dangreco](https://github.com/dangreco), which works well in combination
-with [octoprint](/integrations/octoprint).
+你有一台 3D 打印机，但不太清楚如何在 Lovelace 仪表盘中以美观的方式展示它吗？那就试试 [dangreco](https://github.com/dangreco) 的这张卡片吧，它与 [octoprint](/integrations/octoprint) 配合使用效果很好。
 
 <a href="https://github.com/dangreco/threedy"><img style="border: 0;" src="https://gh-card.dev/repos/dangreco/threedy.svg"></a>
 
-## ESPHome weather station
+## ESPHome 气象站
 ------
 
 <div style="margin:0 auto; text-align:center">
@@ -66,42 +55,35 @@ with [octoprint](/integrations/octoprint).
     </a>
 </div>
 
-Have you always wanted to build a weather station in your garden? Then
-try the ESPHome variant of [hugokernel](https://github.com/hugokernel),
-it is quite extensive with many measuring options.
+你一直想在自家花园里搭建一个气象站吗？那就试试 [hugokernel](https://github.com/hugokernel) 的 ESPHome 版本吧，它相当全面，具有多种测量选项。
 
 <a href="https://github.com/hugokernel/esphome-weather-station"><img style="border: 0;" src="https://gh-card.dev/repos/hugokernel/esphome-weather-station.svg"></a>
 
-## Garage fingerprint
+## 车库指纹识别
 ------
 
-This week we also came across something cool that was shared on our [subreddit][reddit]
-page. For example, you could open a garage door by means of geofencing from your
-phone or with an NFC tag. But [Nhminer](https://www.reddit.com/user/Nhminer/) has
-tried another option, namely opening with a fingerprint sensor 😲
+本周我们还在 [subreddit][reddit] 页面上发现了一些很酷的分享。例如，你可以通过手机的地理围栏或 NFC 标签来打开车库门。但 [Nhminer](https://www.reddit.com/user/Nhminer/) 尝试了另一种方式，即使用指纹传感器开门 😲
 
 <iframe id="reddit-embed" src="https://www.redditmedia.com/r/homeassistant/comments/nraofm/made_a_fingerprint_sensor_for_my_garage/?ref_source=embed&amp;ref=share&amp;embed=true" sandbox="allow-scripts allow-same-origin allow-popups" style="border: none;" height="621" width="640" scrolling="no"></iframe>
 
-Do you want to know more about it? Then also check
-[this forum topic](https://community.home-assistant.io/t/garage-fingerprint-sensor/312977).
+想了解更多吗？那就也看看[这个论坛主题](https://community.home-assistant.io/t/garage-fingerprint-sensor/312977)吧。
 
-## Got a tip for the next edition?
+## 有下一期的建议吗？
 ------
 
-Have you seen (or made) something awesome, interesting, unique, amazing,
-inspirational, unusual or funny, using Home Assistant?
+你是否见过（或制作过）使用 Home Assistant 实现的令人惊叹、有趣、独特、精彩、鼓舞人心、不寻常或有趣的东西？
 
-[Click here to send us your Community Highlight suggestion](/suggest-community-highlight).
+[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
 
-Also, don't forget to share your creations with us via Social Media:
+另外，别忘了通过社交媒体与我们分享你的作品：
 
-- Tweet it! Be sure to mention [@home_assistant][twitter]
-- Share it on our [Facebook group][facebook-group]
-- Post it to our [subreddit][reddit]
-- Tag [@homeassistant][instagram] on Instagram
-- Or via chat, drop us a line in the [#lounge at Discord][chat]
+- 发推分享！记得提及 [@home_assistant][twitter]
+- 在我们的 [Facebook 群组][facebook-group]上分享
+- 发布到我们的 [subreddit][reddit]
+- 在 Instagram 上标记 [@homeassistant][instagram]
+- 或者通过聊天，在 Discord 的 [#lounge][chat] 给我们留言
 
-See you next edition!
+下期再见！
 
 [chat]: https://www.home-assistant.io/join-chat
 [facebook-group]: https://www.facebook.com/groups/HomeAssistant

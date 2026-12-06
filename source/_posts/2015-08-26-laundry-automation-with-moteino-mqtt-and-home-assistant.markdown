@@ -1,6 +1,6 @@
 ---
-title: "Laundry Automation: insight and notifications"
-description: "Nolan describes how he gets notified when laundry is done."
+title: "洗衣自动化：洞察与通知"
+description: "Nolan 描述了他如何在洗衣完成时收到通知。"
 date: 2015-08-26 08:12 -0700
 date_formatted: "August 26, 2015"
 author: Nolan Gilley
@@ -9,52 +9,52 @@ og_image: /images/blog/2015-08-laundry-automation/moteino-and-sensors.jpg
 ---
 
 
-_This is a guest post by Home Assistant user and contributor [Nolan Gilley](https://github.com/nkgilley)._
+_这是一篇由 Home Assistant 用户及贡献者 [Nolan Gilley](https://github.com/nkgilley) 撰写的客座文章。_
 
-In our house, laundry has been a struggle for quite some time.  Our washer and dryer both lack a buzzer which leads to forgotten laundry, and stinky mess that needs to be rewashed.  I decided to create a solution by monitoring the washer and dryer myself with some cheap electronics.
+在我们家，洗衣服这件事已经困扰我们相当长一段时间了。我们的洗衣机和烘干机都没有蜂鸣器，这导致衣物常常被遗忘，进而变成需要重新清洗的臭烘烘的一团。我决定用一些廉价的电子元件自己来监控洗衣机和烘干机，以此打造一个解决方案。
 
-As an avid user of Home Assistant, I decided it would be the perfect application to manage the UI and notification system.  Now all I needed was a way to monitor the washer and dryer.  I tried using sound sensors but found them unreliable.  I ended up opting for an accelerometer attached to the back of each appliance.  I also added magnetic reed switches on the doors of the washer and dryer to detect if the doors are open or closed.  I connected the accelerometers and reed switches to a [Moteino](https://lowpowerlab.com/moteino/), an arduino clone with an RF transceiver.  The Moteino can perform the logic to figure out which state the appliances are in and wirelessly communicate that data with another Moteino that is connected via serial to my Raspberry Pi.  The Raspberry Pi reads the serial data and repeats it over MQTT for Home Assistant to use.  This is great because I don't have to run Home Assistant on the Raspberry Pi.  I can run it on a faster machine and point the [MQTT component](/integrations/mqtt/) to my Raspberry Pi.
+作为 Home Assistant 的忠实用户，我认为它是管理界面和通知系统的完美应用。现在我只差一种监控洗衣机和烘干机的方法。我尝试过使用声音传感器，但发现它们不可靠。最终我选择在每台电器的背面安装一个加速度计。我还在洗衣机和烘干机的门上加了磁簧开关，用来检测门是开着还是关着。我把加速度计和磁簧开关连接到一个 [Moteino](https://lowpowerlab.com/moteino/) 上，这是一款带有射频收发器的 Arduino 兼容板。Moteino 可以执行逻辑来判断电器处于哪种状态，并通过无线方式将这些数据传给另一个通过串口连接到我的 Raspberry Pi 的 Moteino。Raspberry Pi 读取串口数据，并通过 MQTT 转发出去供 Home Assistant 使用。这很棒，因为我不必在 Raspberry Pi 上运行 Home Assistant。我可以把它运行在一台更快的机器上，并将 [MQTT 组件](/integrations/mqtt/) 指向我的 Raspberry Pi。
 
-After taking some sample data from the accelerometers while each appliance was in operation, I decided to plot the data to help determine the proper thresholds of when the devices were running or off.  I had to do this in order to get precise ranges so the dryer sensor wouldn't get tripped by the washer or vice versa.  In the plot below you can see the acceleration in the x direction for the accelerometer connected to the washing machine.   It's easy to see when the washing machine is in operation here.  I used the same technique for the dryer's accelerometer.
+在每台电器运行期间采集了一些加速度计样本数据后，我决定把数据绘制成图，以帮助确定设备处于运行还是关闭状态时的合适阈值。我必须这样做才能得到精确的范围，从而避免烘干机传感器被洗衣机误触发，反之亦然。在下面的图表中，你可以看到连接到洗衣机的加速度计在 x 方向上的加速度。在这里很容易看出洗衣机何时在运行。我对烘干机的加速度计也采用了同样的方法。
 
 <p class='img'>
   <a href='/images/blog/2015-08-laundry-automation/data-graph.png'>
     <img src='/images/blog/2015-08-laundry-automation/data-graph.png' />
   </a>
-  Graph showing the accelerometer data
+  显示加速度计数据的图表
 </p>
 
 <!--more-->
 
-Next it was just a matter of integrating everything with Home Assistant.  I was able to use the [MQTT component](/integrations/mqtt/) to read the washer and dryer states from the Moteino and display it in Home Assistant.
+接下来就只是把所有东西与 Home Assistant 集成起来的问题了。我能够使用 [MQTT 组件](/integrations/mqtt/) 从 Moteino 读取洗衣机和烘干机的状态，并在 Home Assistant 中显示出来。
 
 <p class='img'>
   <img src='/images/blog/2015-08-laundry-automation/screenshot-ha.png' />
-  Status of the dryer and washer in Home Assistant
+  Home Assistant 中烘干机和洗衣机的状态
 </p>
 
-Next I wrote [scripts](/integrations/script/) that are run whenever the washer or dryer completes a load.  This is triggered by the [automation component](/getting-started/automation/).  When the laundry is complete I have the lights in the house turn red and [notify me via PushBullet](/integrations/pushbullet).  Once the laundry is taken care of another script runs that sets the lights back to normal.  So far it has been very helpful and very reliable.
+接着我编写了 [脚本](/integrations/script/)，每当洗衣机或烘干机完成一次洗涤周期时就会运行。这由 [自动化组件](/getting-started/automation/) 触发。当洗衣完成时，我会让屋里的灯变成红色，并[通过 PushBullet 通知我](/integrations/pushbullet)。一旦衣物得到处理，另一个脚本就会运行，把灯光恢复正常。到目前为止，它非常有用，也非常可靠。
 
 <p class='img'>
   <a href='/images/blog/2015-08-laundry-automation/moteino-and-sensors.jpg'>
     <img src='/images/blog/2015-08-laundry-automation/moteino-and-sensors.jpg' />
   </a>
-  Top left: reed switch. Bottom left: moteino. Right: Accelerometer.
+  左上：磁簧开关。左下：Moteino。右：加速度计。
 </p>
 
-Materials used:
+使用的材料：
 
  - [Moteino](https://lowpowerlab.com/moteino/)
- - [2 x Accelerometers](https://www.amazon.com/dp/B008BOPN40)
- - [2 x Reed switch](https://www.amazon.com/dp/B01IU7NWMM)
+ - [2 个加速度计](https://www.amazon.com/dp/B008BOPN40)
+ - [2 个磁簧开关](https://www.amazon.com/dp/B01IU7NWMM)
  - [Home Assistant](/)
 
-[Sketch for the Moteino is available here.](https://codebender.cc/sketch:144743)
+[Moteino 的草图可在此处获取。](https://codebender.cc/sketch:144743)
 
-Home Assistant Configuration:
+Home Assistant 配置：
 
 {% note %}
-The automation and script syntax here is using a deprecated and no longer supported format.
+此处的自动化和脚本语法使用的是已弃用且不再支持的格式。
 {% endnote %}
 
 ```yaml
@@ -138,7 +138,7 @@ script:
           entity_id: scene.normal
 ```
 
-Resources used:
+使用的资源：
 
- - [Inspiration and Help with Arduino code](http://www.instructables.com/id/Uber-Home-Automation-w-Arduino-Pi/step13/Washer-Dryer-Smartifier-Water-Leak-Sensor/)
- - [Moteino Code](https://github.com/LowPowerLab/RFM69/)
+ - [Arduino 代码的灵感与帮助](http://www.instructables.com/id/Uber-Home-Automation-w-Arduino-Pi/step13/Washer-Dryer-Smartifier-Water-Leak-Sensor/)
+ - [Moteino 代码](https://github.com/LowPowerLab/RFM69/)

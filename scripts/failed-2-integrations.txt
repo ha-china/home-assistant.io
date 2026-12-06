@@ -2,3 +2,7 @@ source/_integrations/denon_rs232.markdown
 source/_integrations/fully_kiosk.markdown
 source/_integrations/signal_messenger.markdown
 source/_integrations/statistics.markdown
+source/_integrations/unifi.markdown
+source/_integrations/weatherkit.markdown
+source/_integrations/xiaomi.markdown
+source/_integrations/yeelight.markdown

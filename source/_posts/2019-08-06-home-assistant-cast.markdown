@@ -8,43 +8,42 @@ author_twitter: balloob
 categories: Announcements
 og_image: /images/blog/2019-08-home-assistant-cast/social.png
 ---
-
 <p class='img'>
 <img src='/images/blog/2019-08-home-assistant-cast/hero.png' alt='Picture of a Google Nest Hub with the Home Assistant UI on it.'>
 </p>
 
-Home automation itself has never been a goal of Home Assistant. Instead, it's a tool that allows us to have technology improve our life, and that of the people around us. I wrote about this [3,5 years ago](https://www.home-assistant.io/blog/2016/01/19/perfect-home-automation/), and it's been our guiding principle in building out Home Assistant.
+家庭自动化本身从来都不是 Home Assistant 的目标。相反，它是一个工具，让我们能够借助技术改善自己和身边人的生活。我在 [3 年半前](https://www.home-assistant.io/blog/2016/01/19/perfect-home-automation/)曾写过这方面的文章，而这一直是我们在构建 Home Assistant 过程中的指导原则。
 
-Today we're introducing Home Assistant Cast to help with this. With Home Assistant Cast, people in your house can have quick access to see the state of your house and its residents, and quickly adjust the most important settings. This is achieved by running on Chromecast powered screens that you already have throughout your house: your Google Nest Hubs and TVs.
+今天，我们推出 Home Assistant Cast 来帮助实现这一目标。借助 Home Assistant Cast，家中的每个人都可以快速查看房屋状态和住户情况，并快速调整最重要的设置。这是通过在你家中已有的 Chromecast 驱动的屏幕上运行来实现的：你的 Google Nest Hub 和电视。
 
-You can launch Home Assistant Cast by going to [**the Home Assistant Cast launcher website**](https://cast.home-assistant.io). It works with any version of Home Assistant released in the last year. Home Assistant Cast can show any Lovelace view, including support for custom cards and themes. Got no Lovelace configuration? Don't worry, we'll generate a view and show that instead.
+你可以访问 [**Home Assistant Cast 启动器网站**](https://cast.home-assistant.io)来启动 Home Assistant Cast。它适用于过去一年内发布的任何版本的 Home Assistant。Home Assistant Cast 可以显示任何 Lovelace 视图，包括对自定义卡片和主题的支持。没有 Lovelace 配置？别担心，我们会生成一个视图并显示它。
 
-For a demo, also check out the [Home Assistant Cast launcher](https://cast.home-assistant.io). If you have any questions, make sure to check the [Frequently Asked Questions](https://cast.home-assistant.io/faq.html).
+如需演示，也可以查看 [Home Assistant Cast 启动器](https://cast.home-assistant.io)。如果你有任何问题，请务必查看[常见问题解答](https://cast.home-assistant.io/faq.html)。
 
-## How it works
+## 工作原理
 
-You need to authorize Home Assistant Cast to access your Home Assistant instance. Once it's authorized, you can start Home Assistant Cast on your Chromecast device. Next, your Chromecast device will set up a direct connection to your Home Assistant instance and give you the option to pick a view to display.
+你需要授权 Home Assistant Cast 访问你的 Home Assistant 实例。授权完成后，你就可以在 Chromecast 设备上启动 Home Assistant Cast。接下来，你的 Chromecast 设备将建立与 Home Assistant 实例的直接连接，并让你选择要显示的视图。
 
-Home Assistant Cast can:
+Home Assistant Cast 可以：
 
-- Render Lovelace views, including custom cards.
-- Stream real-time data to make sure that the UI always shows the latest state of your house.
-- Navigate between views using navigate actions inside an entities card or using weblinks.
-- Instantly update the casted Lovelace UI when you update your Lovelace configuration.
+- 渲染 Lovelace 视图，包括自定义卡片。
+- 流式传输实时数据，确保界面始终显示你房屋的最新状态。
+- 使用实体卡片内的导航动作或网页链接在视图之间进行导航。
+- 当你更新 Lovelace 配置时，立即更新投屏的 Lovelace 界面。
 
-## About touch
+## 关于触控
 
-We have been able to get touch controls working on the Google Nest Hub and other Google Assistant devices with a screen. The available configuration options to indicate that we're a touch-optimized app [did not work](https://github.com/home-assistant/home-assistant-polymer/blob/98b882d5991e05fae7962d96e5d0f7a5ae773a5b/cast/src/receiver/entrypoint.ts#L18-L30). We were still able to achieve touch controls by [manipulating code](https://github.com/home-assistant/home-assistant-polymer/blob/98b882d5991e05fae7962d96e5d0f7a5ae773a5b/cast/src/receiver/layout/hc-main.ts#L200-L206) that is injected into the Home Assistant Cast website when the Chromecast runs our receiver application.
+我们已经成功让触控在 Google Nest Hub 和其他带屏幕的 Google Assistant 设备上正常工作。用于表明我们是触控优化应用的现有配置选项[并不起作用](https://github.com/home-assistant/home-assistant-polymer/blob/98b882d5991e05fae7962d96e5d0f7a5ae773a5b/cast/src/receiver/entrypoint.ts#L18-L30)。我们仍然通过[修改代码](https://github.com/home-assistant/home-assistant-polymer/blob/98b882d5991e05fae7962d96e5d0f7a5ae773a5b/cast/src/receiver/layout/hc-main.ts#L200-L206)实现了触控，这些代码会在 Chromecast 运行我们的接收器应用时被注入到 Home Assistant Cast 网站中。
 
-There is no guarantee that touch controls will keep working, it might be blocked. It might stop this week, next month, next year, or it keeps working forever.
+无法保证触控功能会一直有效，它可能会被屏蔽。它可能在本周、下个月或明年停止工作，也可能永远正常工作。
 
-I hope that by releasing it with touch controls enabled, we can show Google that this is something that people want, and are willing to invest in for just this reason.
+我希望通过在启用触控的情况下发布它，能够向 Google 表明这是人们想要的功能，而且人们愿意仅仅为此而投入。
 
-**To make sure everyone sees it, I encourage people to share photos and videos of Home Assistant Cast in action on Twitter, Facebook, YouTube and other social media with the hashtag `#homeassistantcast`. Let's share the love!**
+**为了让更多人看到，我鼓励大家在 Twitter、Facebook、YouTube 和其他社交媒体上分享 Home Assistant Cast 实际运行的照片和视频，并加上话题标签 `#homeassistantcast`。让我们一起分享这份爱吧！**
 
-## Coming soon and future plans
+## 即将推出和未来计划
 
-On August 7, Home Assistant 0.97 will be released. This release will allow launching Home Assistant Cast from the Home Assistant frontend. You can do this by including a new `cast` row that can be placed inside an entities card.
+8 月 7 日，Home Assistant 0.97 将会发布。该版本将允许从 Home Assistant 前端启动 Home Assistant Cast。你可以通过添加一个新的 `cast` 行来实现，该行可以放置在实体卡片中。
 
 ```yaml
 # Example entities card configuration
@@ -57,7 +56,7 @@ entities:
     hide_if_unavailable: true
 ```
 
-This is the first release of Home Assistant Cast, and so we focused on the minimum that was worthy of a release. We still have some more things planned:
+这是 Home Assistant Cast 的第一个版本，因此我们专注于实现足以发布的最小功能集。我们还有更多计划：
 
-- Allow starting Home Assistant Cast from Home Assistant itself (not a browser), as part of an automation or script. [This is live now since Home Assistant 0.99.](/integrations/cast/#home-assistant-cast)
-- Use Home Assistant Cast as a text-to-speech target (inspired by [lovelace-browser-commander by @thomasloven](https://github.com/thomasloven/lovelace-browser-commander)).
+- 允许从 Home Assistant 本身（而非浏览器）启动 Home Assistant Cast，作为自动化或脚本的一部分。[该功能自 Home Assistant 0.99 起已上线。](/integrations/cast/#home-assistant-cast)
+- 将 Home Assistant Cast 用作文本转语音的目标（灵感来自 [@thomasloven 的 lovelace-browser-commander](https://github.com/thomasloven/lovelace-browser-commander)）。

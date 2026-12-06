@@ -10,80 +10,79 @@ categories:
 - Core
 og_image: /images/blog/2019-03-release-90/remote.png
 ---
+Home Assistant 0.90 来了，简直太棒了。这个版本包含了太多酷炫的内容，以至于都不知道从哪里开始介绍，那就直接开始吧。
 
-It's time for Home Assistant 0.90 and it's just wow. This release is so packed with cool stuff that it's difficult to even know where to start, so let's just jump in.
+第一个重磅功能是 Home Assistant Link（前身为 Home Assistant Cloud）现在支持远程控制。这让你在外出时也能查看家中的情况。收到检测到移动的通知？现在你可以在外出时轻松查看发生了什么并采取行动。它是端到端加密的。开始使用只需启用它，就这么简单。
 
-The first big feature is that Home Assistant Link (formerly known as Home Assistant Cloud) now supports remote control. This allows you to check in on your home while away from home. Get a notification that motion was detected? Now you can easily check what happened and take action while away. It works end-to-end encrypted. Only thing needed to get started is to enable it. That's it.
-
-For more information on how it works, check out [the documentation](https://www.nabucasa.com/config/remote/) or listen to [the latest episode of the Home Assistant Podcast](https://hasspodcast.io/ha046/).
+有关其工作原理的更多信息，请查看[文档](https://www.nabucasa.com/config/remote/)，或收听[最新一期 Home Assistant Podcast](https://hasspodcast.io/ha046/)。
 
 <p class='img'>
 <img src='/images/blog/2019-03-release-90/remote.png' alt='Screenshot of the Remote UI preference.'>
-Screenshot of the Remote UI preference.
+远程 UI 偏好设置截图。
 </p>
 
-## Camera streams for everyone
+## 人人都能用的摄像头视频流
 
-With this release we're getting serious about cameras. [@hunterjm] has worked months on this and it's finally ready for the first reveal. With the stream component, we will be able to forward streams from cameras in your house and repackage it into formats that your display devices understand. Previously, streaming cameras was limited to 2 frames per second and only in the frontend. For the first version we focused on the HLS format, which is supported by modern browsers and Chromecast. Each camera integration will need to be individually updated, for the first version we have only added support for the generic camera integration.
+在这个版本中，我们开始认真对待摄像头。[@hunterjm] 为此工作了几个月，现在终于准备好首次亮相了。借助 stream 组件，我们可以转发家中摄像头的视频流，并将其重新打包为显示设备能够理解的格式。以前，摄像头视频流被限制为每秒 2 帧，而且只能在前端使用。第一个版本我们专注于 HLS 格式，现代浏览器和 Chromecast 都支持该格式。每个摄像头集成都需要单独更新，第一个版本我们仅添加了对 generic camera 集成的支持。
 
-So what is possible now? You can start streaming your frontdoor feed on your TV when the doorbell rings or you can install a camera in the nursery and turn your Google Home Hub into a babymonitor.
+那么现在能做什么呢？你可以在门铃响起时在电视上播放前门的视频流，或者在婴儿房安装摄像头，把 Google Home Hub 变成婴儿监视器。
 
-To get started, add `stream:` to your configuration.yaml, configure the [generic camera][camera.generic docs] and start using the new `camera.play_stream` service.
+要开始使用，请在 configuration.yaml 中添加 `stream:`，配置 [generic camera][camera.generic docs]，然后开始使用新的 `camera.play_stream` 服务。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/l9eBRNBf5Zg" frameborder="0" allowfullscreen></iframe>
 </div>
 
-<blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">Stream any camera on any device.<br><br>New feature by <a href="https://twitter.com/hunterjm?ref_src=twsrc%5Etfw">@hunterjm</a> coming soon to a <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> near you. <a href="https://t.co/At9wUkcZZJ">pic.twitter.com/At9wUkcZZJ</a></p>&mdash; Paulus Schoutsen (@balloob) <a href="https://twitter.com/balloob/status/1101216098442067968?ref_src=twsrc%5Etfw">February 28, 2019</a>
+<blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">在任何设备上播放任何摄像头的视频流。<br><br>由 <a href="https://twitter.com/hunterjm?ref_src=twsrc%5Etfw">@hunterjm</a> 带来的新功能即将来到你身边的 <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a>。 <a href="https://t.co/At9wUkcZZJ">pic.twitter.com/At9wUkcZZJ</a></p>&mdash; Paulus Schoutsen (@balloob) <a href="https://twitter.com/balloob/status/1101216098442067968?ref_src=twsrc%5Etfw">February 28, 2019</a>
 </blockquote>
 
-## User Groups
+## 用户组
 
-This has been a long time in the making, and has been worked on for a long time: you can now put users in groups to prevent them from being able to configure things from the UI. Users in the new "users" group will not see links to the configuration panel or to the developer tools. This is currently a UI feature, not a security feature. [We're working](https://developers.home-assistant.io/blog/2019/03/11/user-permissions.html) on making this a security feature by limiting access at API level too.
+这个功能酝酿已久，也开发了很久：现在你可以将用户放入组中，阻止他们从 UI 进行配置。新"users"组中的用户将看不到配置面板或开发者工具的链接。这目前是一个 UI 功能，而不是安全功能。[我们正在努力](https://developers.home-assistant.io/blog/2019/03/11/user-permissions.html)通过在 API 层面也限制访问，使其成为安全功能。
 
-## Smarter SmartThings
+## 更智能的 SmartThings
 
-If you use Home Assistant Link, setting up SmartThings will now automatically leverage Cloudhooks. This means that you will not need to expose your instance to the internet to start using SmartThings. Yay for easy set up and thanks [@andrewsayre]! SmartThings support has also been added for 3 axis sensors and air conditioners.
+如果你使用 Home Assistant Link，设置 SmartThings 时现在会自动使用 Cloudhooks。这意味着你无需将实例暴露到互联网上即可开始使用 SmartThings。为简单的设置欢呼，感谢 [@andrewsayre]！SmartThings 还添加了对三轴传感器和空调的支持。
 
-## Area love
+## 区域的关爱
 
-This release also adds some more love to areas. Thanks to [@Swamp-Ig], areas will now be included as room hints when you sync Home Assistant with Google Assistant. This should make setting up a breeze.
+这个版本还为区域添加了更多关爱。感谢 [@Swamp-Ig]，当你将 Home Assistant 与 Google Assistant 同步时，区域现在会作为房间提示包含在内。这应该能让设置变得轻而易举。
 
-Areas can now also be used as targets in services. Just specify `area_id` instead of `entity_id` in your scripts or automations.
+区域现在还可以用作服务中的目标。只需在脚本或自动化中指定 `area_id` 而不是 `entity_id`。
 
-We've also made areas a part of the set up flow for integrations. When you add an integration, we will check which devices are added and ask you to configure them right away. That way you won't forget.
+我们还将区域纳入了集成的设置流程。当你添加集成时，我们会检查添加了哪些设备，并要求你立即进行配置。这样你就不会忘记。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/DVQtsFFg4mc" frameborder="0" allowfullscreen></iframe>
 </div>
 
-## VSCode extension
+## VSCode 扩展
 
-In case you missed it, earlier this week Kees Schollaart released the first version of his Home Assistant extension for the free text editor [VSCode](https://code.visualstudio.com/). It will connect to your instance and will provide you with entity ID autocompletion while editing your config!
+如果你错过了，本周早些时候 Kees Schollaart 发布了他的 Home Assistant 扩展的首个版本，适用于免费文本编辑器 [VSCode](https://code.visualstudio.com/)。它会连接到你的实例，并在编辑配置时为你提供实体 ID 自动补全！
 
-<blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">This weekend I built a <a href="https://twitter.com/code?ref_src=twsrc%5Etfw">@code</a> extension for <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a>! It connects with your Home Assistant host and will provide auto-completion for your entity_id&#39;s! Check it out in the Marketplace: <a href="https://t.co/21PxCqWrlQ">https://t.co/21PxCqWrlQ</a> Ideas/feedback more than welcome! Thanks for helping <a href="https://twitter.com/balloob?ref_src=twsrc%5Etfw">@balloob</a>! <a href="https://t.co/la9SPr5Rjw">pic.twitter.com/la9SPr5Rjw</a></p>&mdash; Kees Schollaart (@keesschollaart) <a href="https://twitter.com/keesschollaart/status/1107362271095898113?ref_src=twsrc%5Etfw">March 17, 2019</a>
+<blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">这个周末我为 <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> 构建了一个 <a href="https://twitter.com/code?ref_src=twsrc%5Etfw">@code</a> 扩展！它会连接到你的 Home Assistant 主机，并为你的 entity_id 提供自动补全！在 Marketplace 中查看：<a href="https://t.co/21PxCqWrlQ">https://t.co/21PxCqWrlQ</a> 非常欢迎想法/反馈！感谢 <a href="https://twitter.com/balloob?ref_src=twsrc%5Etfw">@balloob</a> 的帮助！ <a href="https://t.co/la9SPr5Rjw">pic.twitter.com/la9SPr5Rjw</a></p>&mdash; Kees Schollaart (@keesschollaart) <a href="https://twitter.com/keesschollaart/status/1107362271095898113?ref_src=twsrc%5Etfw">March 17, 2019</a>
 </blockquote>
 
-## New Platforms
+## 新平台
 
-- Live Streams Component ([@hunterjm] - [#21473]) ([camera docs]) ([stream docs]) (new-platform)
-- Add support for homekit controller sensors ([@cpopp] - [#21535]) ([homekit_controller docs]) (new-platform)
-- Add SmartThingsAccelCluster to ZHA binary_sensor ([@roblandry] - [#21609]) ([zha docs]) (new-platform)
-- Xfinity Gateway device_tracker platform ([@cisasteelersfan] - [#21026]) ([device_tracker docs]) (new-platform)
-- Add Time of Flight Sensor using VL53L1X ([@josemotta] - [#21230]) ([tof docs]) (new-platform)
-- Adding enigma2 media player ([@fbradyirl] - [#21271]) ([media_player.enigma2 docs]) (new-platform)
-- Add support for Cisco Mobility Express ([@fbradyirl] - [#21531]) ([cisco_mobility_express docs]) (new-platform)
-- Add ClearPass Policy Manger device tracker ([@zemerick1] - [#21673]) ([device_tracker docs]) (new-platform)
-- Add Weather Sensors to Homematic IP ([@SukramJ] - [#21887]) ([homematicip_cloud docs]) (new-platform)
+- Live Streams 组件（[@hunterjm] - [#21473]）（[camera docs]）（[stream docs]）（new-platform）
+- 为 homekit controller 传感器添加支持（[@cpopp] - [#21535]）（[homekit_controller docs]）（new-platform）
+- 将 SmartThingsAccelCluster 添加到 ZHA binary_sensor（[@roblandry] - [#21609]）（[zha docs]）（new-platform）
+- Xfinity Gateway device_tracker 平台（[@cisasteelersfan] - [#21026]）（[device_tracker docs]）（new-platform）
+- 使用 VL53L1X 添加飞行时间传感器（[@josemotta] - [#21230]）（[tof docs]）（new-platform）
+- 添加 enigma2 媒体播放器（[@fbradyirl] - [#21271]）（[media_player.enigma2 docs]）（new-platform）
+- 添加对 Cisco Mobility Express 的支持（[@fbradyirl] - [#21531]）（[cisco_mobility_express docs]）（new-platform）
+- 添加 ClearPass Policy Manger 设备跟踪器（[@zemerick1] - [#21673]）（[device_tracker docs]）（new-platform）
+- 为 Homematic IP 添加天气传感器（[@SukramJ] - [#21887]）（[homematicip_cloud docs]）（new-platform）
 
-## Release 0.90.1 - March 21
+## Release 0.90.1 - 3月21日
 
-- Fix ZHA force polled entities. ([@Adminiuga] - [#22222])
-- Bump total-connect-client to 0.25, fixing issue with Total Connect ([@kkr16] - [#22230])
-- Stream fixes ([@hunterjm] - [#22238]) ([stream docs])
-- Allow on/off on tado climate component. ([@michaelarnauts] - [#22242]) ([tado docs])
-- Fix validate webhook requirements ([@andrewsayre] - [#22248]) ([smartthings docs])
-- Update Hass-NabuCasa 0.9 ([@pvizeli] - [#22258]) ([cloud docs])
+- 修复 ZHA 强制轮询的实体。（[@Adminiuga] - [#22222]）
+- 将 total-connect-client 升级到 0.25，修复 Total Connect 的问题（[@kkr16] - [#22230]）
+- Stream 修复（[@hunterjm] - [#22238]）（[stream docs]）
+- 允许在 tado 气候组件上进行开/关操作。（[@michaelarnauts] - [#22242]）（[tado docs]）
+- 修复 webhook 需求验证（[@andrewsayre] - [#22248]）（[smartthings docs]）
+- 更新 Hass-NabuCasa 0.9（[@pvizeli] - [#22258]）（[cloud docs]）
 
 [#22222]: https://github.com/home-assistant/home-assistant/pull/22222
 [#22230]: https://github.com/home-assistant/home-assistant/pull/22230
@@ -102,17 +101,17 @@ In case you missed it, earlier this week Kees Schollaart released the first vers
 [stream docs]: /integrations/stream/
 [tado docs]: /integrations/tado/
 
-## Release 0.90.2 - March 26
+## Release 0.90.2 - 3月26日
 
-- Fix ps4 no creds with additional device ([@ktnrg45] - [#22300])
-- Prefer TCP for RTSP streams ([@hunterjm] - [#22338])
-- Update hass-nabucasa & fix state ([@pvizeli] - [#22385])
-- Enable hass.io panel without ping ([@pvizeli] - [#22388])
-- reset unsub to None on timeout ([@hunterjm] - [#22404])
-- Bump pyotgw to 0.4b2 ([@mvn23] - [#21973])
-- Fix opentherm_gw blocks HA startup when gateway unreachable. ([@mvn23] - [#22106])
-- Fix TypeError in current_temperature if no temperature is known. ([@mvn23] - [#22112])
-- Improve opentherm gw startup ([@mvn23] - [#22121])
+- 修复 ps4 在有额外设备时无凭据的问题（[@ktnrg45] - [#22300]）
+- RTSP 视频流优先使用 TCP（[@hunterjm] - [#22338]）
+- 更新 hass-nabucasa 并修复状态（[@pvizeli] - [#22385]）
+- 无需 ping 即可启用 hass.io 面板（[@pvizeli] - [#22388]）
+- 超时时将 unsub 重置为 None（[@hunterjm] - [#22404]）
+- 将 pyotgw 升级到 0.4b2（[@mvn23] - [#21973]）
+- 修复 opentherm_gw 在网关不可达时阻塞 HA 启动的问题。（[@mvn23] - [#22106]）
+- 修复在未知温度时 current_temperature 中的 TypeError。（[@mvn23] - [#22112]）
+- 改进 opentherm gw 启动（[@mvn23] - [#22121]）
 
 [#21973]: https://github.com/home-assistant/home-assistant/pull/21973
 [#22106]: https://github.com/home-assistant/home-assistant/pull/22106
@@ -128,285 +127,284 @@ In case you missed it, earlier this week Kees Schollaart released the first vers
 [@mvn23]: https://github.com/mvn23
 [@pvizeli]: https://github.com/pvizeli
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了这个版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
--  __http.api_password__ - __Deprecated__ - Users who are still using api_password for authentication will need to move its configuration under auth_providers. Please see the [updated documentation](/docs/authentication/providers/#legacy-api-password) for further details. Those who don't make this change will see an INFO level reminder in the Home Assistant logs until the fix is made for a time, but please note, __api_password authentication will eventually be removed completely__ and we advise users to change to use one of the [other authentication methods](/docs/authentication/providers/#available-auth-providers). If you manually specify auth providers in your `configuration.yaml`, you will need to migrate your API Password from the http section to the auth provider section to continue using it. ([@awarecan] - [#21884]) ([api docs]) ([frontend docs]) ([hassio docs]) ([http docs]) ([mqtt docs]) ([websocket_api docs]) ([zeroconf docs]) ([camera.proxy docs])
-- __Default Config__ - Default config no longer contains the discovery component. That is now part of the initial written configuration.yaml. If you rely on default config and want to use discovery, add `discovery:` back to your configuration.yaml.
+-  __http.api_password__ - __已弃用__ - 仍在使用 api_password 进行身份验证的用户需要将其配置移至 auth_providers 下。详情请参阅[更新后的文档](/docs/authentication/providers/#legacy-api-password)。未进行此更改的用户会在一段时间内在 Home Assistant 日志中看到 INFO 级别的提醒，但请注意，__api_password 身份验证最终将被完全移除__，我们建议用户改用[其他身份验证方法](/docs/authentication/providers/#available-auth-providers)之一。如果你在 `configuration.yaml` 中手动指定了身份验证提供程序，则需要将 API 密码从 http 部分迁移到身份验证提供程序部分才能继续使用。（[@awarecan] - [#21884]）（[api docs]）（[frontend docs]）（[hassio docs]）（[http docs]）（[mqtt docs]）（[websocket_api docs]）（[zeroconf docs]）（[camera.proxy docs]）
+- __Default Config__ - 默认配置不再包含 discovery 组件。它现在是初始写入的 configuration.yaml 的一部分。如果你依赖默认配置并想使用 discovery，请将 `discovery:` 重新添加到你的 configuration.yaml 中。
 - __Netatmo__
-  - Added support for multiple Netatmo thermostats/valves allowing the user to specify different homes or rooms! Please check the [updated documentation](/integrations/netatmo#climate) for configuration details.  ([@shanbs] - [#19407]) ([netatmo docs]) ([climate.netatmo docs])
-  - `current_operation` will no longer return the the boiler status, but the operation_mode. For example, heat, cool, or idle. Please check the [updated documentation](/integrations/netatmo#climate) for more details. ([@shanbs] - [#21633]) ([netatmo docs])
-- __Utility Meter__ - Currently the offset configuration parameter is an integer that limits daily cycles to have offsets in days, monthly cycles to have offsets in months, etc.
-This change increases the flexibility of offset by making it a more flexible time period that can be described in a combination of hours, days, months, etc. This makes it possible for a yearly cycle to start at a given day of a given month. Please see the [updated documentation](/integrations/utility_meter/) for the new configuration options. ([@dgomes] - [#20926]) ([utility_meter docs])
-- __KNX__ - An update for xknx to version 0.10.0 requires users to update their configuration by changing `target_temperature_address` to `target_temperature_state_address`. Other fixes and features:
-  - Connection config can now be configured in xknx.yml.
-  - Introduce a configurable rate limit which limits the number of KNX telegrams sent to the bus per second.
-  - Users who configured their lights via xknx.yml no longer need to manually set min_kelvin and max_kelvin (fixes #21251) ([@marvin-w] - [#21541]) ([knx docs])
--  __Nanoleaf__ - The Nanoleaf component now supports _both_ nanoleaf lights, Aurora and Canvas. As a result of this change the user needs to change the platform from `nanoleaf_aurora` to `nanoleaf` ([@Oro] - [#21913]) ([light.nanoleaf docs])
-- __FireTV__- is now androidtv. Instead of having near-duplicate integrations for androidtv and firetv, the decision was made to combine them into one.
-Users will need to change `- platform: firetv` to `- platform: androidtv` in their configuration. ([@JeffLIrion] - [#21944])
-- __Tellstick__ - Some configuration cleanup. The way Tellsick sensor configuration was set up using dynamic values for named sensors will not be supported in future versions of Home Assistant. Users that have configured the optional named sensors initiated with only_named will have to update their configuration. Make sure to check the updated documentation for further details. ([@endor-force] - [#21402]) ([tellstick docs])
--  __MQTT__ - Pass `Message` object to MQTT message callbacks instead of `topic`, `message` and `qos`. Users of custom components please take note, these values are now available on the passed in message object: `msg.topic`, `msg.message`, `msg.qos`. The old method will continue to work for now but will print warnings. ([@emontnemery] - [#21959]) ([mqtt docs])
+  - 添加了对多个 Netatmo 恒温器/阀门的支持，允许用户指定不同的房屋或房间！配置详情请查看[更新后的文档](/integrations/netatmo#climate)。（[@shanbs] - [#19407]）（[netatmo docs]）（[climate.netatmo docs]）
+  - `current_operation` 将不再返回锅炉状态，而是返回 operation_mode。例如，heat、cool 或 idle。详情请查看[更新后的文档](/integrations/netatmo#climate)。（[@shanbs] - [#21633]）（[netatmo docs]）
+- __Utility Meter__ - 目前 offset 配置参数是一个整数，它限制每日周期以天为偏移量、每月周期以月为偏移量等。
+此更改通过将 offset 变为更灵活的时间段（可以用小时、天、月等的组合来描述）来提高其灵活性。这使得年度周期可以从给定月份的给定日期开始。新的配置选项请参阅[更新后的文档](/integrations/utility_meter/)。（[@dgomes] - [#20926]）（[utility_meter docs]）
+- __KNX__ - 将 xknx 更新到 0.10.0 版本要求用户通过将 `target_temperature_address` 更改为 `target_temperature_state_address` 来更新其配置。其他修复和功能：
+  - 连接配置现在可以在 xknx.yml 中配置。
+  - 引入可配置的速率限制，限制每秒发送到总线的 KNX 电报数量。
+  - 通过 xknx.yml 配置灯的用户不再需要手动设置 min_kelvin 和 max_kelvin（修复 #21251）（[@marvin-w] - [#21541]）（[knx docs]）
+-  __Nanoleaf__ - Nanoleaf 组件现在同时支持 _两种_ Nanoleaf 灯：Aurora 和 Canvas。由于此更改，用户需要将平台从 `nanoleaf_aurora` 更改为 `nanoleaf`（[@Oro] - [#21913]）（[light.nanoleaf docs]）
+- __FireTV__ - 现在是 androidtv。与其为 androidtv 和 firetv 维护几乎重复的集成，我们决定将它们合并为一个。
+用户需要在其配置中将 `- platform: firetv` 更改为 `- platform: androidtv`。（[@JeffLIrion] - [#21944]）
+- __Tellstick__ - 一些配置清理。使用动态值设置命名传感器的 Tellsick 传感器配置方式在未来的 Home Assistant 版本中将不再受支持。配置了以 only_named 启用的可选命名传感器的用户需要更新其配置。详情请务必查看更新后的文档。（[@endor-force] - [#21402]）（[tellstick docs]）
+-  __MQTT__ - 将 `Message` 对象传递给 MQTT 消息回调，而不是 `topic`、`message` 和 `qos`。自定义组件的用户请注意，这些值现在可以在传入的消息对象上获取：`msg.topic`、`msg.message`、`msg.qos`。旧方法目前仍可继续使用，但会打印警告。（[@emontnemery] - [#21959]）（[mqtt docs]）
 
-## Beta Fixes
+## Beta 修复
 
-- mobile_app component ([@robbiet480] - [#21475]) ([mobile_app docs]) (beta fix) (new-platform)
-- Remove UTF8 decoding for Waze ([@philhawthorne] - [#22020]) ([sensor.waze_travel_time docs]) (beta fix)
-- Bring back the boiler status ([@cgtobi] - [#22021]) ([netatmo docs]) (beta fix)
-- Update additional platforms to use new MQTT message callback ([@emontnemery] - [#22030]) ([device_tracker docs]) ([mqtt_eventstream docs]) ([owntracks docs]) ([snips docs]) ([alarm_control_panel.manual_mqtt docs]) ([automation.mqtt docs]) ([sensor.arwn docs]) ([sensor.mqtt_room docs]) (beta fix)
-- Fix lifx light async error ([@awarecan] - [#22031]) ([lifx docs]) (beta fix)
-- Fix Google Assistant User with Cloud ([@pvizeli] - [#22042]) ([cloud docs]) (beta fix)
-- Mobile App: Require encryption for registrations that support it ([@robbiet480] - [#21852]) ([mobile_app docs]) (beta fix)
-- Mobile App: Support rendering multiple templates at once ([@robbiet480] - [#21851]) ([mobile_app docs]) (beta fix)
-- Mobile App: Update Location schema updates & device ID generation ([@robbiet480] - [#21849]) ([mobile_app docs]) (beta fix)
-- Mobile App: Register devices into the registry ([@robbiet480] - [#21856]) ([mobile_app docs]) (beta fix)
-- Mobile App: Sensors ([@robbiet480] - [#21854]) ([mobile_app docs]) (beta fix) (new-platform)
-- Bump androidtv to 0.0.11 ([@JeffLIrion] - [#22025]) ([androidtv docs]) (beta fix)
-- Mobile App: Enable loading via discovery (surprise inside!) ([@robbiet480] - [#22027]) ([mobile_app docs]) (beta fix)
-- Mobile App: Discovery to default configuration.yaml, zeroconf to default_config ([@robbiet480] - [#22028]) ([default_config docs]) ([mobile_app docs]) (beta fix)
-- Mobile App: Expose Cloud Remote UI FQDN in registration response ([@robbiet480] - [#22055]) ([cloud docs]) ([mobile_app docs]) (beta fix)
-- Return config entry ID after creation ([@balloob] - [#22060]) ([config docs]) (beta fix)
-- Correct context ([@awarecan] - [#22061]) ([alexa docs]) (beta fix)
-- Binary Sensor for Remote UI & Fix timezone ([@pvizeli] - [#22076]) (beta fix)
-- Bump androidtv to 0.0.12 ([@JeffLIrion] - [#22072]) ([androidtv docs]) (beta fix)
-- Prevent cloud remote UI when using 127.0.0.1 as trusted network ([@balloob] - [#22093]) ([cloud docs]) (beta fix)
-- Beta Fix: FFMPEG and Stream component ([@hunterjm] - [#22091]) ([camera.ffmpeg docs]) ([camera.generic docs]) ([camera.onvif docs]) (beta fix)
-- delete previously removed service option from services yaml ([@hunterjm] - [#22123]) (beta fix)
-- Remove hass.config from aws_lambda notify payload ([@awarecan] - [#22125]) (breaking change) (beta fix)
-- Allow non-admins to listen to certain events ([@balloob] - [#22137]) ([websocket_api docs]) (beta fix)
-- Bump tado version ([@WebSpider] - [#22145]) ([tado docs]) (beta fix)
-- Fix resetting access token on streams with keepalive ([@hunterjm] - [#22148]) ([stream docs]) (beta fix)
-- Remove config check over supervisor ([@pvizeli] - [#22156]) ([hassio docs]) (beta fix)
-- Upgrade toonapilib to 3.2.2 + lower interval ([@frenck] - [#22160]) ([toon docs]) (beta fix)
-- bump total_connect_client to 0.24 ([@uchagani] - [#22166]) ([totalconnect docs]) (beta fix)
-- Update Hass-NabuCasa 0.8 ([@pvizeli] - [#22177]) ([cloud docs]) (beta fix)
-- Always load Hass.io component on Hass.io ([@balloob] - [#22185]) (beta fix)
-- Fixed typing errors ([@Swamp-Ig] - [#22207]) (beta fix)
+- mobile_app 组件（[@robbiet480] - [#21475]）（[mobile_app docs]）（beta fix）（new-platform）
+- 移除 Waze 的 UTF8 解码（[@philhawthorne] - [#22020]）（[sensor.waze_travel_time docs]）（beta fix）
+- 恢复锅炉状态（[@cgtobi] - [#22021]）（[netatmo docs]）（beta fix）
+- 更新其他平台以使用新的 MQTT 消息回调（[@emontnemery] - [#22030]）（[device_tracker docs]）（[mqtt_eventstream docs]）（[owntracks docs]）（[snips docs]）（[alarm_control_panel.manual_mqtt docs]）（[automation.mqtt docs]）（[sensor.arwn docs]）（[sensor.mqtt_room docs]）（beta fix）
+- 修复 lifx 灯异步错误（[@awarecan] - [#22031]）（[lifx docs]）（beta fix）
+- 修复使用 Cloud 的 Google Assistant 用户（[@pvizeli] - [#22042]）（[cloud docs]）（beta fix）
+- Mobile App：对支持加密的注册要求加密（[@robbiet480] - [#21852]）（[mobile_app docs]）（beta fix）
+- Mobile App：支持一次渲染多个模板（[@robbiet480] - [#21851]）（[mobile_app docs]）（beta fix）
+- Mobile App：更新位置模式及设备 ID 生成（[@robbiet480] - [#21849]）（[mobile_app docs]）（beta fix）
+- Mobile App：将设备注册到注册表（[@robbiet480] - [#21856]）（[mobile_app docs]）（beta fix）
+- Mobile App：传感器（[@robbiet480] - [#21854]）（[mobile_app docs]）（beta fix）（new-platform）
+- 将 androidtv 升级到 0.0.11（[@JeffLIrion] - [#22025]）（[androidtv docs]）（beta fix）
+- Mobile App：启用通过 discovery 加载（内有惊喜！）（[@robbiet480] - [#22027]）（[mobile_app docs]）（beta fix）
+- Mobile App：discovery 加入默认 configuration.yaml，zeroconf 加入 default_config（[@robbiet480] - [#22028]）（[default_config docs]）（[mobile_app docs]）（beta fix）
+- Mobile App：在注册响应中公开 Cloud 远程 UI FQDN（[@robbiet480] - [#22055]）（[cloud docs]）（[mobile_app docs]）（beta fix）
+- 创建后返回配置条目 ID（[@balloob] - [#22060]）（[config docs]）（beta fix）
+- 修正上下文（[@awarecan] - [#22061]）（[alexa docs]）（beta fix）
+- 远程 UI 的二进制传感器及修复时区（[@pvizeli] - [#22076]）（beta fix）
+- 将 androidtv 升级到 0.0.12（[@JeffLIrion] - [#22072]）（[androidtv docs]）（beta fix）
+- 当使用 127.0.0.1 作为受信任网络时阻止云远程 UI（[@balloob] - [#22093]）（[cloud docs]）（beta fix）
+- Beta 修复：FFMPEG 和 Stream 组件（[@hunterjm] - [#22091]）（[camera.ffmpeg docs]）（[camera.generic docs]）（[camera.onvif docs]）（beta fix）
+- 从 services yaml 中删除之前已移除的服务选项（[@hunterjm] - [#22123]）（beta fix）
+- 从 aws_lambda 通知负载中移除 hass.config（[@awarecan] - [#22125]）（breaking change）（beta fix）
+- 允许非管理员监听某些事件（[@balloob] - [#22137]）（[websocket_api docs]）（beta fix）
+- 升级 tado 版本（[@WebSpider] - [#22145]）（[tado docs]）（beta fix）
+- 修复带 keepalive 的视频流上重置访问令牌的问题（[@hunterjm] - [#22148]）（[stream docs]）（beta fix）
+- 移除对 Supervisor 的配置检查（[@pvizeli] - [#22156]）（[hassio docs]）（beta fix）
+- 将 toonapilib 升级到 3.2.2 并降低间隔（[@frenck] - [#22160]）（[toon docs]）（beta fix）
+- 将 total_connect_client 升级到 0.24（[@uchagani] - [#22166]）（[totalconnect docs]）（beta fix）
+- 更新 Hass-NabuCasa 0.8（[@pvizeli] - [#22177]）（[cloud docs]）（beta fix）
+- 在 Hass.io 上始终加载 Hass.io 组件（[@balloob] - [#22185]）（beta fix）
+- 修复类型错误（[@Swamp-Ig] - [#22207]）（beta fix）
 
-## All changes
-
-- Upgrade pyopenuv to 1.0.9 ([@bachya] - [#21513]) ([openuv docs])
-- Upgrade pypollencom to 2.2.3 ([@bachya] - [#21517]) ([sensor.pollen docs])
-- Upgrade pytile to 2.0.6 ([@bachya] - [#21516]) ([device_tracker docs])
-- Upgraded py17track to 2.2.2 ([@bachya] - [#21515]) ([sensor.seventeentrack docs])
-- Upgrade pyflunearyou to 1.0.2 ([@bachya] - [#21514]) ([sensor.flunearyou docs])
-- Bump starlingbank version to 3.1 ([@Dullage] - [#21501]) ([sensor.starlingbank docs])
-- Upgrade opensensemap-api to 0.1.5 ([@fabaff] - [#21524]) ([air_quality docs])
-- Register 'firetv.adb_command' service ([@JeffLIrion] - [#21419]) ([media_player.firetv docs])
-- Add arm night for alarm decoder ([@koolsb] - [#21488]) ([alarmdecoder docs])
-- Upgrade numpy to 1.16.2 ([@fabaff] - [#21525]) ([binary_sensor.trend docs]) ([image_processing.opencv docs]) ([image_processing.tensorflow docs]) ([sensor.pollen docs])
-- Upgrade python-mystrom to 0.5.0 ([@fabaff] - [#21523]) ([light.mystrom docs]) ([switch.mystrom docs])
-- Mqtt alarm added value_template and code_arm_required ([@ToRvaLDz] - [#19558]) ([alarm_control_panel.mqtt docs])
-- Add direct binding for remotes and lights for ZHA ([@dmulcahey] - [#21498]) ([zha docs])
-- Add support for homekit controller sensors ([@cpopp] - [#21535]) ([homekit_controller docs]) (new-platform)
-- Update CODEOWNERS ([@dgomes] - [#21545])
-- Clean up gpslogger tests ([@MartinHjelmare] - [#21543])
-- new websocket api way ([@dmulcahey] - [#21533]) ([zha docs])
-- Add pause/unpause services to RainMachine ([@bachya] - [#21548]) ([rainmachine docs])
-- prevent duplicate event channel registration ([@dmulcahey] - [#21534]) ([zha docs])
-- Allow config entry reloading ([@balloob] - [#21502])
-- Add separate on/off ids on manual configured IHC lights ([@msvinth] - [#20253]) ([ihc docs]) ([light.ihc docs]) (new-platform)
-- add friendly name to devices in the device registry ([@dmulcahey] - [#21499]) ([zha docs])
-- Allow chaining contexts ([@balloob] - [#21028]) ([automation docs])
-- bump pyxeoma to 1.4.1 to fix and close #19306 ([@trunet] - [#21568]) ([camera.xeoma docs])
-- fix exception ([@dmulcahey] - [#21571]) ([zha docs])
-- Add config entry remove callback ([@andrewsayre] - [#21576])
-- mobile_app component ([@robbiet480] - [#21475]) ([mobile_app docs]) (beta fix) (new-platform)
-- Memory optimization for logbook ([@amelchio] - [#21549]) ([logbook docs])
-- Get room hints from areas ([@Swamp-Ig] - [#21519]) ([google_assistant docs])
-- Centrally define Watt ([@dgomes] - [#21570])
-- Add network throughput statistics to systemmonitor sensor ([@dgomes] - [#21575]) ([sensor.systemmonitor docs])
-- Update for new pyvesyncv_v2 library and vesync switch support ([@webdjoe] - [#21449]) ([switch.vesync docs])
-- ZHA fixes ([@dmulcahey] - [#21592]) ([zha docs])
-- Update pyhomematic ([@danielperna84] - [#21600]) ([homematic docs])
-- Add parameter hold_secs for Harmony remote send command ([@ehendrix23] - [#19650]) ([remote docs]) ([remote.harmony docs])
-- Upgrade motorparts to 1.1.0 ([@rohankapoorcom] - [#21602])
-- Further Yale ZWave lock device mapping cleanup ([@mw-white] - [#21128]) ([zwave docs])
-- Added support for multiple Netatmo thermostats/valves ([@shanbs] - [#19407]) ([netatmo docs]) ([climate.netatmo docs]) (breaking change)
-- Add the velbus sync clock service ([@Cereal2nd] - [#21308]) ([velbus docs])
-- SmartThings remove SmartApp/Automation on integration removal ([@andrewsayre] - [#21594]) ([smartthings docs]) (new-feature)
-- Bumping aioasuswrt ([@kennedyshead] - [#21627]) ([asuswrt docs])
-- Add device HMIP-eTRV-C to HomematicIP ([@SukramJ] - [#21612])
-- Add 'app_name' property and 'apps' config entry to Fire TV ([@JeffLIrion] - [#21601]) ([androidtv docs])
-- Add optional sender name for SendGrid ([@srirams] - [#21610]) ([notify.sendgrid docs])
-- fix derived rate, fixes #20097 ([@wburgers] - [#21620]) ([sensor.dsmr docs])
-- Bump pyflunearyou to 1.0.3 ([@bachya] - [#21634]) ([sensor.flunearyou docs])
-- Return Netatmo climate operation_mode instead of boiler status ([@shanbs] - [#21633]) ([netatmo docs]) (breaking change)
-- Expose create/delete cloudhook ([@balloob] - [#21606]) ([cloud docs])
-- Add storage helper to ZHA and use it for the device node descriptor ([@dmulcahey] - [#21500]) ([zha docs]) (new-platform)
-- Allow configuration of update interval for ness_alarm ([@nickw444] - [#21415]) ([ness_alarm docs])
-- Replace travis ([@pvizeli] - [#21641])
-- Fix actions with tox ([@pvizeli] - [#21642])
-- GitHub Workflow ([@pvizeli] - [#21643])
-- Upgrade youtube_dl to 2019.03.01 ([@fabaff] - [#21647]) ([media_extractor docs])
-- Add support for DHT and DS18B20 sensors via Konnected firmware ([@heythisisnate] - [#21189]) ([konnected docs])
-- Allow targeting areas in service calls ([@balloob] - [#21472]) ([alert docs]) ([automation docs]) ([group docs]) ([image_processing docs]) ([light docs]) ([scene docs]) ([script docs])
-- Add camera name to logs ([@arsaboo] - [#21653]) ([camera.generic docs])
-- Netatmo, handle missing thermostat devices ([@Danielhiversen] - [#21651]) ([netatmo docs])
-- Add SmartThingsAccelCluster to ZHA binary_sensor ([@roblandry] - [#21609]) ([zha docs]) (new-platform)
-- Add support for multiple devices for PS4 component ([@ktnrg45] - [#21302]) ([ps4 docs])
-- Xfinity Gateway device_tracker platform ([@cisasteelersfan] - [#21026]) ([device_tracker docs]) (new-platform)
-- Adds option in UPnP component to override callback url ([@StevenLooman] - [#21583]) ([media_player.dlna_dmr docs])
-- Serialize amcrest snapshot commands and bump PyPI package to 1.2.4 ([@pnbruckner] - [#21664]) ([amcrest docs])
-- Bump nessclient version to 0.9.14 ([@nickw444] - [#21679]) ([ness_alarm docs])
-- Allow 202 status code as a successful REST notify response ([@u1f35c] - [#21678]) ([notify docs])
-- Bump teslajsonpy to 0.0.24 ([@alandtse] - [#21675]) ([tesla docs])
-- Fix Z-Wave relative imports ([@balloob] - [#21693]) ([zwave docs])
-- Use new style for built-in ws commmands ([@balloob] - [#21694]) ([websocket_api docs])
-- Google Assistant: Create and pass context to service calls ([@Swamp-Ig] - [#21551]) ([google_assistant docs])
-- Update to teslajsonpy v0.0.25 ([@alandtse] - [#21702]) ([tesla docs])
-- Utility Meter offset defined by a time_period ([@dgomes] - [#20926]) ([utility_meter docs]) (breaking change)
-- Change amcrest camera_image to async ([@pnbruckner] - [#21720]) ([amcrest docs])
-- Start preparing for homekit_controller config entries ([@Jc2k] - [#21564]) ([homekit_controller docs])
-- Support multiple keys in ifttt triggers ([@zeehio] - [#21454]) ([ifttt docs])
-- Fix initialization and add "pending" status of Satel integra ([@c-soft] - [#21194]) ([satel_integra docs])
-- Fix pylint warning on python 3.7 ([@awarecan] - [#21714]) ([climate.eq3btsmart docs])
-- Make pytest in tox quite ([@awarecan] - [#21727])
-- tplink - catch SmartDeviceException on is_dimmable call ([@ljmerza] - [#21726]) ([tplink docs])
-- Remove pytest warning message ([@awarecan] - [#21713])
-- Update .travis.yml ([@pvizeli] - [#21736])
-- Revert Travis until github actions work better for PR ([@pvizeli] - [#21746])
-- Allow light toggle service to accept all turn on params ([@zewelor] - [#20912]) ([light docs])
-- Introduce target_temperature_state_address for climate device ([@marvin-w] - [#21541]) ([knx docs]) (breaking change)
-- Upgrade pylint to 2.3.1 ([@scop] - [#21789])
-- Add Time of Flight Sensor using VL53L1X ([@josemotta] - [#21230]) ([tof docs]) (new-platform)
-- Upgrade huawei-lte-api to 1.1.5 ([@scop] - [#21791]) ([huawei_lte docs])
-- Adding enigma2 media player ([@fbradyirl] - [#21271]) ([media_player.enigma2 docs]) (new-platform)
-- Bump loopenergy to 0.1.0. Loop updated their socket.io server from 0.9 to 2.0 - which required a library update. ([@pavoni] - [#21809]) ([sensor.loopenergy docs])
-- remove occupancy, as it is not available at this level in the iRail api ([@nudded] - [#21810]) ([sensor.nmbs docs])
-- Onboarding to generate auth code ([@balloob] - [#21777]) ([auth docs]) ([onboarding docs])
-- Remove stub from config component ([@balloob] - [#21822]) ([config docs])
-- change paths to be relative ([@uchagani] - [#21827]) ([zwave docs])
-- Change how we import config modules ([@balloob] - [#21824]) ([config docs])
-- Load logger and system_log components as soon as possible ([@awarecan] - [#21799])
-- Resolve auth_store loading race condition ([@awarecan] - [#21794])
-- Log if aiohttp hits error during IndieAuth ([@robbiet480] - [#21780]) ([auth docs])
-- Add support for Cisco Mobility Express ([@fbradyirl] - [#21531]) ([cisco_mobility_express docs]) (new-platform)
-- Synology sensor quick return if attr is null ([@cmsimike] - [#21709]) ([sensor.synologydsm docs])
-- fix empty TOPIC_BASE issue ([@engrbm87] - [#21740]) ([mqtt docs])
-- Updated to pyeconet 0.0.10 ([@w1ll1am23] - [#21837]) ([water_heater docs])
-- Fix config entry exception in Ambient PWS ([@bachya] - [#21836]) ([ambient_station docs])
-- Fixed a misspelling in a docstring ([@bachya] - [#21846]) ([ambient_station docs])
-- mobile_app improvements ([@robbiet480] - [#21607]) ([mobile_app docs])
-- Update honeywell.py to read current humidity for US Thermostats ([@Hackashaq666] - [#21728]) ([climate.honeywell docs])
-- Fix TypeError ([@wburgers] - [#21734]) ([sensor.dsmr docs])
-- Introduce Entity.async_write_ha_state() to not miss state transition ([@emontnemery] - [#21590])
-- Fix authorization header in cors ([@piitaya] - [#21662]) ([http docs])
-- Only commit if need. ([@awarecan] - [#21848])
-- Bump quirks for ZHA and handle resulting battery % change ([@dmulcahey] - [#21869]) ([zha docs])
-- Better cloud check ([@balloob] - [#21875]) ([cloud docs]) ([mobile_app docs])
-- Add ClearPass Policy Manger device tracker ([@zemerick1] - [#21673]) ([device_tracker docs]) (new-platform)
-- Add SmartThings climate support for Air Conditioners ([@andrewsayre] - [#21840]) ([smartthings docs]) (new-feature)
-- Add SmartThings sensor support for Three Axis ([@andrewsayre] - [#21841]) ([smartthings docs]) (new-feature)
-- Add user group ([@balloob] - [#21832])
-- Update ZHA state handling ([@dmulcahey] - [#21866]) ([zha docs])
-- Change lib for whois sensor ([@ludeeus] - [#21878]) ([sensor.whois docs])
-- Don't wait until final position of Velux cover is reached ([@Julius2342] - [#21558]) ([velux docs])
-- Fix missing code_required check in async_alarm_arm_night ([@ToRvaLDz] - [#21858]) ([mqtt docs])
-- Fix icon for sensor.discogs_random_record ([@thibmaek] - [#21891]) ([sensor.discogs docs])
-- Add myself to CODEOWNERS for NMBS code ([@thibmaek] - [#21892])
-- Modbus write_register accept single value and array ([@gertdb] - [#21621]) ([modbus docs])
-- Add custom holidays to workday sensor ([@epleypa] - [#21718]) ([binary_sensor.workday docs])
-- Return time based attributes as datetime in Unifi module ([@ndonegan] - [#21146]) ([device_tracker docs])
-- Allow emulated hue to set climate component temperature ([@chilicheech] - [#19034]) ([emulated_hue docs])
-- bump netdisco to 2.4.0 ([@fbradyirl] - [#21914])
-- Deprecate http.api_password ([@awarecan] - [#21884]) ([api docs]) ([frontend docs]) ([hassio docs]) ([http docs]) ([mqtt docs]) ([websocket_api docs]) ([zeroconf docs]) ([camera.proxy docs]) (breaking change)
-- Don't hang forever if manually added cast is down ([@emontnemery] - [#21565]) ([cast docs])
-- Add WS subscription command for MQTT ([@balloob] - [#21696]) ([mqtt docs]) ([websocket_api docs])
-- Add 'ssl' parameter for FiOS Quantum Gateway and upgrade Pypi ([@cisasteelersfan] - [#21669]) ([device_tracker docs])
-- Add as_timestamp() to Jinja filters. ([@rbdixon] - [#21910])
-- HomeKit controller config flow fixes ([@Jc2k] - [#21898]) ([homekit_controller docs])
-- Update enigma2 based on review comments ([@fbradyirl] - [#21890]) ([enigma2 docs])
-- Remove confusing warning for TTS without entity_id ([@amelchio] - [#21927]) ([tts docs])
-- Fixes Modbus service.yaml validity ([@gertdb] - [#21923])
-- Add cloudhook support to SmartThings component ([@andrewsayre] - [#21905]) ([smartthings docs])
-- If registration supports encryption then return encrypted payloads ([@robbiet480] - [#21853]) ([mobile_app docs])
-- Allow inverting netdata sensor values ([@michaelarnauts] - [#21711]) ([sensor.netdata docs])
-- Changed from nanoleaf_aurora to nanoleaf ([@Oro] - [#21913]) ([light.nanoleaf docs]) (breaking change)
-- Minor version bump for anthemav package ([@nugget] - [#21932]) ([media_player.anthemav docs])
-- Add area permission check ([@balloob] - [#21835])
-- Add an asyncio Lock around pairing, which cant be used concurrently ([@Jc2k] - [#21933]) ([homekit_controller docs])
-- Add update user command ([@balloob] - [#21922]) ([config docs])
-- Offload Cloud component ([@pvizeli] - [#21937]) ([cloud docs])
-- Upgrade schiene to 0.23 ([@fabaff] - [#21940]) ([sensor.deutsche_bahn docs])
-- Live Streams Component ([@hunterjm] - [#21473]) ([camera docs]) ([stream docs]) (new-platform)
-- Update lametric icon to be HA logo ([@robbiet480] - [#21957]) ([lametric docs])
-- Avoid playing queue pollution when restoring Sonos snapshots ([@amelchio] - [#21963]) ([sonos docs])
-- Update to sense component to fully be async ([@kbickar] - [#21698]) ([sense docs])
-- fix ephember doing http call from property ([@ttroy50] - [#21855]) ([climate.ephember docs])
-- Add Weather Sensors to Homematic IP ([@SukramJ] - [#21887]) ([homematicip_cloud docs]) (new-platform)
-- Add cloud status ([@balloob] - [#21960]) ([cloud docs])
-- Fix MagicHome LEDs with flux_led component ([@autinerd] - [#20733]) ([light.flux_led docs])
-- Stream: Only add base url when needed ([@balloob] - [#21979]) ([camera docs]) ([stream docs])
-- Allow changing password without being admin ([@balloob] - [#21978]) ([config docs])
-- Fix some cloud things ([@balloob] - [#21977])
-- homekit_controller: Bump homekit to 0.13.0 ([@Jc2k] - [#21965]) ([homekit_controller docs])
-- skip flaky test ([@balloob] - [#21981])
-- Write state directly in all MQTT platforms ([@emontnemery] - [#21971]) ([mqtt docs])
-- Use .get to ensure we dont get KeyError ([@robbiet480] - [#21993]) ([mobile_app docs])
-- Fix error introduced by #21933 ([@Jc2k] - [#21988]) ([homekit_controller docs])
-- Add stream source for amcrest component ([@dshokouhi] - [#21983]) ([amcrest docs])
-- Set homekit controller entity as unavailable if new connections fail ([@Jc2k] - [#21901]) ([homekit_controller docs])
-- Centrally define Energy Units (kWh and Wh) ([@dgomes] - [#21719])
-- Mobile App: Registration schema improvements ([@robbiet480] - [#21850]) ([mobile_app docs])
-- Add a service require_admin wrapper ([@balloob] - [#21953])
-- Update pyhomematic to 0.1.58 ([@danielperna84] - [#21989]) ([homematic docs])
-- Use asyncio lock ([@amelchio] - [#21985]) ([sonos docs])
-- Add breaking change section to PR template ([@awarecan] - [#21994])
-- Rename 'firetv' to 'androidtv' and add Android TV functionality ([@JeffLIrion] - [#21944]) (breaking change)
-- Tellstick sensor configuration cleanup ([@endor-force] - [#21402]) ([tellstick docs]) (breaking change)
-- Add availability and next run datetime to RainMachine switches ([@bachya] - [#21786]) ([rainmachine docs])
-- Add program/zone enable/disable services to RainMachine ([@bachya] - [#21785]) ([rainmachine docs])
-- Bump NabuCasa library to 0.5 ([@pvizeli] - [#22010]) ([cloud docs])
-- Avoid playing queue pollution with Sonos unjoin ([@amelchio] - [#22004]) ([sonos docs])
-- Wait for Sonos regrouping in service calls ([@amelchio] - [#22006]) ([sonos docs])
-- fix error in LutronButton init if Button doesn't have a type ([@beavis9k] - [#21921]) ([lutron docs])
-- HomeKit controller light - remove code that can never execute ([@Jc2k] - [#21951]) ([homekit_controller docs])
-- Nanoleaf availability check ([@Oro] - [#21945]) ([light.nanoleaf docs])
-- Pass Message object to MQTT message callbacks ([@emontnemery] - [#21959]) ([mqtt docs]) (breaking change)
-- Remove default temp unit ([@andrewsayre] - [#22012]) ([smartthings docs])
-- Allow all success status codes in REST notify response ([@isabellaalstrom] - [#22011]) ([notify docs])
-- Check updated_date for list and pick first ([@GGeezes] - [#22008])
-- Remove UTF8 decoding for Waze ([@philhawthorne] - [#22020]) ([sensor.waze_travel_time docs]) (beta fix)
-- Bring back the boiler status ([@cgtobi] - [#22021]) ([netatmo docs]) (beta fix)
-- Update additional platforms to use new MQTT message callback ([@emontnemery] - [#22030]) ([device_tracker docs]) ([mqtt_eventstream docs]) ([owntracks docs]) ([snips docs]) ([alarm_control_panel.manual_mqtt docs]) ([automation.mqtt docs]) ([sensor.arwn docs]) ([sensor.mqtt_room docs]) (beta fix)
-- Fix lifx light async error ([@awarecan] - [#22031]) ([lifx docs]) (beta fix)
-- Fix Google Assistant User with Cloud ([@pvizeli] - [#22042]) ([cloud docs]) (beta fix)
-- Mobile App: Require encryption for registrations that support it ([@robbiet480] - [#21852]) ([mobile_app docs]) (beta fix)
-- Mobile App: Support rendering multiple templates at once ([@robbiet480] - [#21851]) ([mobile_app docs]) (beta fix)
-- Mobile App: Update Location schema updates & device ID generation ([@robbiet480] - [#21849]) ([mobile_app docs]) (beta fix)
-- Mobile App: Register devices into the registry ([@robbiet480] - [#21856]) ([mobile_app docs]) (beta fix)
-- Mobile App: Sensors ([@robbiet480] - [#21854]) ([mobile_app docs]) (beta fix) (new-platform)
-- Bump androidtv to 0.0.11 ([@JeffLIrion] - [#22025]) ([androidtv docs]) (beta fix)
-- Mobile App: Enable loading via discovery (surprise inside!) ([@robbiet480] - [#22027]) ([mobile_app docs]) (beta fix)
-- Mobile App: Discovery to default configuration.yaml, zeroconf to default_config ([@robbiet480] - [#22028]) ([default_config docs]) ([mobile_app docs]) (beta fix)
-- Mobile App: Expose Cloud Remote UI FQDN in registration response ([@robbiet480] - [#22055]) ([cloud docs]) ([mobile_app docs]) (beta fix)
-- Return config entry ID after creation ([@balloob] - [#22060]) ([config docs]) (beta fix)
-- Correct context ([@awarecan] - [#22061]) ([alexa docs]) (beta fix)
-- Binary Sensor for Remote UI & Fix timezone ([@pvizeli] - [#22076]) (beta fix)
-- Bump androidtv to 0.0.12 ([@JeffLIrion] - [#22072]) ([androidtv docs]) (beta fix)
-- Prevent cloud remote UI when using 127.0.0.1 as trusted network ([@balloob] - [#22093]) ([cloud docs]) (beta fix)
-- Beta Fix: FFMPEG and Stream component ([@hunterjm] - [#22091]) ([camera.ffmpeg docs]) ([camera.generic docs]) ([camera.onvif docs]) (beta fix)
-- delete previously removed service option from services yaml ([@hunterjm] - [#22123]) (beta fix)
-- Remove hass.config from aws_lambda notify payload ([@awarecan] - [#22125]) (breaking change) (beta fix)
-- Allow non-admins to listen to certain events ([@balloob] - [#22137]) ([websocket_api docs]) (beta fix)
-- Bump tado version ([@WebSpider] - [#22145]) ([tado docs]) (beta fix)
-- Fix resetting access token on streams with keepalive ([@hunterjm] - [#22148]) ([stream docs]) (beta fix)
-- Remove config check over supervisor ([@pvizeli] - [#22156]) ([hassio docs]) (beta fix)
-- Upgrade toonapilib to 3.2.2 + lower interval ([@frenck] - [#22160]) ([toon docs]) (beta fix)
-- bump total_connect_client to 0.24 ([@uchagani] - [#22166]) ([totalconnect docs]) (beta fix)
-- Update Hass-NabuCasa 0.8 ([@pvizeli] - [#22177]) ([cloud docs]) (beta fix)
-- Always load Hass.io component on Hass.io ([@balloob] - [#22185]) (beta fix)
-- Fixed typing errors ([@Swamp-Ig] - [#22207]) (beta fix)
+## 所有变更
+- 将 pyopenuv 升级到 1.0.9（[@bachya] - [#21513]）（[openuv docs]）
+- 将 pypollencom 升级到 2.2.3（[@bachya] - [#21517]）（[sensor.pollen docs]）
+- 将 pytile 升级到 2.0.6（[@bachya] - [#21516]）（[device_tracker docs]）
+- 将 py17track 升级到 2.2.2（[@bachya] - [#21515]）（[sensor.seventeentrack docs]）
+- 将 pyflunearyou 升级到 1.0.2（[@bachya] - [#21514]）（[sensor.flunearyou docs]）
+- 将 starlingbank 版本提升到 3.1（[@Dullage] - [#21501]）（[sensor.starlingbank docs]）
+- 将 opensensemap-api 升级到 0.1.5（[@fabaff] - [#21524]）（[air_quality docs]）
+- 注册 'firetv.adb_command' 服务（[@JeffLIrion] - [#21419]）（[media_player.firetv docs]）
+- 为 alarm decoder 添加布防夜间模式（[@koolsb] - [#21488]）（[alarmdecoder docs]）
+- 将 numpy 升级到 1.16.2（[@fabaff] - [#21525]）（[binary_sensor.trend docs]）（[image_processing.opencv docs]）（[image_processing.tensorflow docs]）（[sensor.pollen docs]）
+- 将 python-mystrom 升级到 0.5.0（[@fabaff] - [#21523]）（[light.mystrom docs]）（[switch.mystrom docs]）
+- MQTT 报警新增 value_template 和 code_arm_required（[@ToRvaLDz] - [#19558]）（[alarm_control_panel.mqtt docs]）
+- 为 ZHA 添加遥控器与灯具的直接绑定（[@dmulcahey] - [#21498]）（[zha docs]）
+- 添加对 homekit controller 传感器的支持（[@cpopp] - [#21535]）（[homekit_controller docs]）（new-platform）
+- 更新 CODEOWNERS（[@dgomes] - [#21545]）
+- 清理 gpslogger 测试（[@MartinHjelmare] - [#21543]）
+- 新的 websocket API 方式（[@dmulcahey] - [#21533]）（[zha docs]）
+- 为 RainMachine 添加暂停/恢复服务（[@bachya] - [#21548]）（[rainmachine docs]）
+- 防止重复注册事件通道（[@dmulcahey] - [#21534]）（[zha docs]）
+- 允许重新加载配置条目（[@balloob] - [#21502]）
+- 为手动配置的 IHC 灯添加独立的开/关 ID（[@msvinth] - [#20253]）（[ihc docs]）（[light.ihc docs]）（new-platform）
+- 在设备注册表中为设备添加友好名称（[@dmulcahey] - [#21499]）（[zha docs]）
+- 允许链接上下文（[@balloob] - [#21028]）（[automation docs]）
+- 将 pyxeoma 提升到 1.4.1 以修复并关闭 #19306（[@trunet] - [#21568]）（[camera.xeoma docs]）
+- 修复异常（[@dmulcahey] - [#21571]）（[zha docs]）
+- 添加配置条目移除回调（[@andrewsayre] - [#21576]）
+- mobile_app 组件（[@robbiet480] - [#21475]）（[mobile_app docs]）（beta fix）（new-platform）
+- logbook 内存优化（[@amelchio] - [#21549]）（[logbook docs]）
+- 从区域获取房间提示（[@Swamp-Ig] - [#21519]）（[google_assistant docs]）
+- 集中定义瓦特（[@dgomes] - [#21570]）
+- 为 systemmonitor 传感器添加网络吞吐量统计（[@dgomes] - [#21575]）（[sensor.systemmonitor docs]）
+- 更新以支持新的 pyvesyncv_v2 库及 vesync 开关（[@webdjoe] - [#21449]）（[switch.vesync docs]）
+- ZHA 修复（[@dmulcahey] - [#21592]）（[zha docs]）
+- 更新 pyhomematic（[@danielperna84] - [#21600]）（[homematic docs]）
+- 为 Harmony 遥控发送命令添加参数 hold_secs（[@ehendrix23] - [#19650]）（[remote docs]）（[remote.harmony docs]）
+- 将 motorparts 升级到 1.1.0（[@rohankapoorcom] - [#21602]）
+- 进一步清理 Yale ZWave 锁设备映射（[@mw-white] - [#21128]）（[zwave docs]）
+- 添加对多个 Netatmo 温控器/阀门的支持（[@shanbs] - [#19407]）（[netatmo docs]）（[climate.netatmo docs]）（breaking change）
+- 添加 velbus 同步时钟服务（[@Cereal2nd] - [#21308]）（[velbus docs]）
+- SmartThings 在移除集成时移除 SmartApp/自动化（[@andrewsayre] - [#21594]）（[smartthings docs]）（new-feature）
+- 提升 aioasuswrt（[@kennedyshead] - [#21627]）（[asuswrt docs]）
+- 为 HomematicIP 添加设备 HMIP-eTRV-C（[@SukramJ] - [#21612]）
+- 为 Fire TV 添加 'app_name' 属性和 'apps' 配置条目（[@JeffLIrion] - [#21601]）（[androidtv docs]）
+- 为 SendGrid 添加可选的发件人名称（[@srirams] - [#21610]）（[notify.sendgrid docs]）
+- 修复派生速率，修复 #20097（[@wburgers] - [#21620]）（[sensor.dsmr docs]）
+- 将 pyflunearyou 提升到 1.0.3（[@bachya] - [#21634]）（[sensor.flunearyou docs]）
+- 返回 Netatmo 空调的 operation_mode 而非锅炉状态（[@shanbs] - [#21633]）（[netatmo docs]）（breaking change）
+- 暴露 create/delete cloudhook（[@balloob] - [#21606]）（[cloud docs]）
+- 为 ZHA 添加存储辅助元素并将其用于设备节点描述符（[@dmulcahey] - [#21500]）（[zha docs]）（new-platform）
+- 允许为 ness_alarm 配置更新间隔（[@nickw444] - [#21415]）（[ness_alarm docs]）
+- 替换 travis（[@pvizeli] - [#21641]）
+- 使用 tox 修复动作（[@pvizeli] - [#21642]）
+- GitHub Workflow（[@pvizeli] - [#21643]）
+- 将 youtube_dl 升级到 2019.03.01（[@fabaff] - [#21647]）（[media_extractor docs]）
+- 通过 Konnected 固件添加对 DHT 和 DS18B20 传感器的支持（[@heythisisnate] - [#21189]）（[konnected docs]）
+- 允许在服务调用中指定区域（[@balloob] - [#21472]）（[alert docs]）（[automation docs]）（[group docs]）（[image_processing docs]）（[light docs]）（[scene docs]）（[script docs]）
+- 将摄像头名称添加到日志（[@arsaboo] - [#21653]）（[camera.generic docs]）
+- Netatmo，处理缺失的温控器设备（[@Danielhiversen] - [#21651]）（[netatmo docs]）
+- 为 ZHA binary_sensor 添加 SmartThingsAccelCluster（[@roblandry] - [#21609]）（[zha docs]）（new-platform）
+- 为 PS4 组件添加多设备支持（[@ktnrg45] - [#21302]）（[ps4 docs]）
+- Xfinity Gateway device_tracker 平台（[@cisasteelersfan] - [#21026]）（[device_tracker docs]）（new-platform）
+- 为 UPnP 组件添加覆盖回调 URL 的选项（[@StevenLooman] - [#21583]）（[media_player.dlna_dmr docs]）
+- 序列化 amcrest 快照命令并将 PyPI 包提升到 1.2.4（[@pnbruckner] - [#21664]）（[amcrest docs]）
+- 将 nessclient 版本提升到 0.9.14（[@nickw444] - [#21679]）（[ness_alarm docs]）
+- 允许将 202 状态码视为成功的 REST 通知响应（[@u1f35c] - [#21678]）（[notify docs]）
+- 将 teslajsonpy 提升到 0.0.24（[@alandtse] - [#21675]）（[tesla docs]）
+- 修复 Z-Wave 相对导入（[@balloob] - [#21693]）（[zwave docs]）
+- 为内置 ws 命令使用新样式（[@balloob] - [#21694]）（[websocket_api docs]）
+- Google Assistant：创建上下文并传递给服务调用（[@Swamp-Ig] - [#21551]）（[google_assistant docs]）
+- 更新到 teslajsonpy v0.0.25（[@alandtse] - [#21702]）（[tesla docs]）
+- 公用事业仪表偏移量由 time_period 定义（[@dgomes] - [#20926]）（[utility_meter docs]）（breaking change）
+- 将 amcrest camera_image 改为异步（[@pnbruckner] - [#21720]）（[amcrest docs]）
+- 开始为 homekit_controller 配置条目做准备（[@Jc2k] - [#21564]）（[homekit_controller docs]）
+- 支持 ifttt 触发器中的多个键（[@zeehio] - [#21454]）（[ifttt docs]）
+- 修复 Satel integra 的初始化并添加"pending"状态（[@c-soft] - [#21194]）（[satel_integra docs]）
+- 修复 python 3.7 上的 pylint 警告（[@awarecan] - [#21714]）（[climate.eq3btsmart docs]）
+- 让 tox 中的 pytest 静默（[@awarecan] - [#21727]）
+- tplink - 在 is_dimmable 调用时捕获 SmartDeviceException（[@ljmerza] - [#21726]）（[tplink docs]）
+- 移除 pytest 警告消息（[@awarecan] - [#21713]）
+- 更新 .travis.yml（[@pvizeli] - [#21736]）
+- 在 GitHub actions 对 PR 更好用之前回退 Travis（[@pvizeli] - [#21746]）
+- 允许灯光 toggle 服务接受所有打开参数（[@zewelor] - [#20912]）（[light docs]）
+- 为空调设备引入 target_temperature_state_address（[@marvin-w] - [#21541]）（[knx docs]）（breaking change）
+- 将 pylint 升级到 2.3.1（[@scop] - [#21789]）
+- 使用 VL53L1X 添加飞行时间传感器（[@josemotta] - [#21230]）（[tof docs]）（new-platform）
+- 将 huawei-lte-api 升级到 1.1.5（[@scop] - [#21791]）（[huawei_lte docs]）
+- 添加 enigma2 媒体播放器（[@fbradyirl] - [#21271]）（[media_player.enigma2 docs]）（new-platform）
+- 将 loopenergy 提升到 0.1.0。Loop 将其 socket.io 服务器从 0.9 更新到 2.0，因此需要更新库。（[@pavoni] - [#21809]）（[sensor.loopenergy docs]）
+- 移除 occupancy，因为它在 iRail API 的此级别不可用（[@nudded] - [#21810]）（[sensor.nmbs docs]）
+- 引导流程生成授权码（[@balloob] - [#21777]）（[auth docs]）（[onboarding docs]）
+- 从 config 组件中移除存根（[@balloob] - [#21822]）（[config docs]）
+- 将路径改为相对路径（[@uchagani] - [#21827]）（[zwave docs]）
+- 更改配置模块的导入方式（[@balloob] - [#21824]）（[config docs]）
+- 尽快加载 logger 和 system_log 组件（[@awarecan] - [#21799]）
+- 解决 auth_store 加载的竞态条件（[@awarecan] - [#21794]）
+- 记录 aiohttp 在 IndieAuth 期间遇到的错误（[@robbiet480] - [#21780]）（[auth docs]）
+- 添加对 Cisco Mobility Express 的支持（[@fbradyirl] - [#21531]）（[cisco_mobility_express docs]）（new-platform）
+- Synology 传感器在属性为空时快速返回（[@cmsimike] - [#21709]）（[sensor.synologydsm docs]）
+- 修复空的 TOPIC_BASE 问题（[@engrbm87] - [#21740]）（[mqtt docs]）
+- 更新到 pyeconet 0.0.10（[@w1ll1am23] - [#21837]）（[water_heater docs]）
+- 修复 Ambient PWS 中的配置条目异常（[@bachya] - [#21836]）（[ambient_station docs]）
+- 修复 docstring 中的拼写错误（[@bachya] - [#21846]）（[ambient_station docs]）
+- mobile_app 改进（[@robbiet480] - [#21607]）（[mobile_app docs]）
+- 更新 honeywell.py 以读取美国温控器的当前湿度（[@Hackashaq666] - [#21728]）（[climate.honeywell docs]）
+- 修复 TypeError（[@wburgers] - [#21734]）（[sensor.dsmr docs]）
+- 引入 Entity.async_write_ha_state() 以免错过状态转换（[@emontnemery] - [#21590]）
+- 修复 cors 中的授权头（[@piitaya] - [#21662]）（[http docs]）
+- 仅在需要时提交。（[@awarecan] - [#21848]）
+- 提升 ZHA 的 quirks 并处理由此产生的电池百分比变化（[@dmulcahey] - [#21869]）（[zha docs]）
+- 更好的云端检查（[@balloob] - [#21875]）（[cloud docs]）（[mobile_app docs]）
+- 添加 ClearPass Policy Manager 设备追踪器（[@zemerick1] - [#21673]）（[device_tracker docs]）（new-platform）
+- 为 SmartThings 空调添加空调支持（[@andrewsayre] - [#21840]）（[smartthings docs]）（new-feature）
+- 为 SmartThings 传感器添加三轴支持（[@andrewsayre] - [#21841]）（[smartthings docs]）（new-feature）
+- 添加用户组（[@balloob] - [#21832]）
+- 更新 ZHA 状态处理（[@dmulcahey] - [#21866]）（[zha docs]）
+- 更改 whois 传感器使用的库（[@ludeeus] - [#21878]）（[sensor.whois docs]）
+- 不再等待 Velux 窗帘到达最终位置（[@Julius2342] - [#21558]）（[velux docs]）
+- 修复 async_alarm_arm_night 中缺失的 code_required 检查（[@ToRvaLDz] - [#21858]）（[mqtt docs]）
+- 修复 sensor.discogs_random_record 的图标（[@thibmaek] - [#21891]）（[sensor.discogs docs]）
+- 将自己添加到 NMBS 代码的 CODEOWNERS（[@thibmaek] - [#21892]）
+- Modbus write_register 接受单个值和数组（[@gertdb] - [#21621]）（[modbus docs]）
+- 为 workday 传感器添加自定义节假日（[@epleypa] - [#21718]）（[binary_sensor.workday docs]）
+- 在 Unifi 模块中以 datetime 返回基于时间的属性（[@ndonegan] - [#21146]）（[device_tracker docs]）
+- 允许 emulated hue 设置空调组件的温度（[@chilicheech] - [#19034]）（[emulated_hue docs]）
+- 将 netdisco 提升到 2.4.0（[@fbradyirl] - [#21914]）
+- 弃用 http.api_password（[@awarecan] - [#21884]）（[api docs]）（[frontend docs]）（[hassio docs]）（[http docs]）（[mqtt docs]）（[websocket_api docs]）（[zeroconf docs]）（[camera.proxy docs]）（breaking change）
+- 手动添加的 cast 设备离线时不再永久挂起（[@emontnemery] - [#21565]）（[cast docs]）
+- 为 MQTT 添加 WS 订阅命令（[@balloob] - [#21696]）（[mqtt docs]）（[websocket_api docs]）
+- 为 FiOS Quantum Gateway 添加 'ssl' 参数并升级 PyPI（[@cisasteelersfan] - [#21669]）（[device_tracker docs]）
+- 将 as_timestamp() 添加到 Jinja 过滤器。（[@rbdixon] - [#21910]）
+- HomeKit controller 配置流修复（[@Jc2k] - [#21898]）（[homekit_controller docs]）
+- 根据评审意见更新 enigma2（[@fbradyirl] - [#21890]）（[enigma2 docs]）
+- 移除没有 entity_id 的 TTS 的令人困惑的警告（[@amelchio] - [#21927]）（[tts docs]）
+- 修复 Modbus service.yaml 的有效性（[@gertdb] - [#21923]）
+- 为 SmartThings 组件添加 cloudhook 支持（[@andrewsayre] - [#21905]）（[smartthings docs]）
+- 如果注册支持加密，则返回加密的载荷（[@robbiet480] - [#21853]）（[mobile_app docs]）
+- 允许反转 netdata 传感器值（[@michaelarnauts] - [#21711]）（[sensor.netdata docs]）
+- 从 nanoleaf_aurora 更名为 nanoleaf（[@Oro] - [#21913]）（[light.nanoleaf docs]）（breaking change）
+- anthemav 包的小版本提升（[@nugget] - [#21932]）（[media_player.anthemav docs]）
+- 添加区域权限检查（[@balloob] - [#21835]）
+- 在配对周围添加 asyncio 锁，配对不能并发使用（[@Jc2k] - [#21933]）（[homekit_controller docs]）
+- 添加更新用户命令（[@balloob] - [#21922]）（[config docs]）
+- 卸载 Cloud 组件（[@pvizeli] - [#21937]）（[cloud docs]）
+- 将 schiene 升级到 0.23（[@fabaff] - [#21940]）（[sensor.deutsche_bahn docs]）
+- 直播流组件（[@hunterjm] - [#21473]）（[camera docs]）（[stream docs]）（new-platform）
+- 将 lametric 图标更新为 HA 标志（[@robbiet480] - [#21957]）（[lametric docs]）
+- 恢复 Sonos 快照时避免播放队列污染（[@amelchio] - [#21963]）（[sonos docs]）
+- 更新 sense 组件使其完全异步（[@kbickar] - [#21698]）（[sense docs]）
+- 修复 ephember 从属性中进行 HTTP 调用的问题（[@ttroy50] - [#21855]）（[climate.ephember docs]）
+- 为 Homematic IP 添加天气传感器（[@SukramJ] - [#21887]）（[homematicip_cloud docs]）（new-platform）
+- 添加云端状态（[@balloob] - [#21960]）（[cloud docs]）
+- 使用 flux_led 组件修复 MagicHome LED（[@autinerd] - [#20733]）（[light.flux_led docs]）
+- Stream：仅在需要时添加基础 URL（[@balloob] - [#21979]）（[camera docs]）（[stream docs]）
+- 允许非管理员更改密码（[@balloob] - [#21978]）（[config docs]）
+- 修复一些云端问题（[@balloob] - [#21977]）
+- homekit_controller：将 homekit 提升到 0.13.0（[@Jc2k] - [#21965]）（[homekit_controller docs]）
+- 跳过不稳定的测试（[@balloob] - [#21981]）
+- 在所有 MQTT 平台中直接写入状态（[@emontnemery] - [#21971]）（[mqtt docs]）
+- 使用 .get 以确保不会出现 KeyError（[@robbiet480] - [#21993]）（[mobile_app docs]）
+- 修复 #21933 引入的错误（[@Jc2k] - [#21988]）（[homekit_controller docs]）
+- 为 amcrest 组件添加流源（[@dshokouhi] - [#21983]）（[amcrest docs]）
+- 如果新连接失败，则将 homekit controller 实体设为不可用（[@Jc2k] - [#21901]）（[homekit_controller docs]）
+- 集中定义能量单位（kWh 和 Wh）（[@dgomes] - [#21719]）
+- 移动应用：注册模式改进（[@robbiet480] - [#21850]）（[mobile_app docs]）
+- 添加服务 require_admin 包装器（[@balloob] - [#21953]）
+- 将 pyhomematic 更新到 0.1.58（[@danielperna84] - [#21989]）（[homematic docs]）
+- 使用 asyncio 锁（[@amelchio] - [#21985]）（[sonos docs]）
+- 在 PR 模板中添加破坏性变更部分（[@awarecan] - [#21994]）
+- 将 'firetv' 重命名为 'androidtv' 并添加 Android TV 功能（[@JeffLIrion] - [#21944]）（breaking change）
+- Tellstick 传感器配置清理（[@endor-force] - [#21402]）（[tellstick docs]）（breaking change）
+- 为 RainMachine 开关添加可用性和下次运行时间（[@bachya] - [#21786]）（[rainmachine docs]）
+- 为 RainMachine 添加程序/区域启用/禁用服务（[@bachya] - [#21785]）（[rainmachine docs]）
+- 将 NabuCasa 库提升到 0.5（[@pvizeli] - [#22010]）（[cloud docs]）
+- 使用 Sonos unjoin 避免播放队列污染（[@amelchio] - [#22004]）（[sonos docs]）
+- 在服务调用中等待 Sonos 重新分组（[@amelchio] - [#22006]）（[sonos docs]）
+- 修复 Button 没有类型时 LutronButton 初始化中的错误（[@beavis9k] - [#21921]）（[lutron docs]）
+- HomeKit controller 灯 - 移除永远不会执行的代码（[@Jc2k] - [#21951]）（[homekit_controller docs]）
+- Nanoleaf 可用性检查（[@Oro] - [#21945]）（[light.nanoleaf docs]）
+- 将 Message 对象传递给 MQTT 消息回调（[@emontnemery] - [#21959]）（[mqtt docs]）（breaking change）
+- 移除默认温度单位（[@andrewsayre] - [#22012]）（[smartthings docs]）
+- 允许 REST 通知响应中的所有成功状态码（[@isabellaalstrom] - [#22011]）（[notify docs]）
+- 检查 updated_date 列表并选取第一个（[@GGeezes] - [#22008]）
+- 移除 Waze 的 UTF8 解码（[@philhawthorne] - [#22020]）（[sensor.waze_travel_time docs]）（beta fix）
+- 恢复锅炉状态（[@cgtobi] - [#22021]）（[netatmo docs]）（beta fix）
+- 更新更多平台以使用新的 MQTT 消息回调（[@emontnemery] - [#22030]）（[device_tracker docs]）（[mqtt_eventstream docs]）（[owntracks docs]）（[snips docs]）（[alarm_control_panel.manual_mqtt docs]）（[automation.mqtt docs]）（[sensor.arwn docs]）（[sensor.mqtt_room docs]）（beta fix）
+- 修复 lifx 灯异步错误（[@awarecan] - [#22031]）（[lifx docs]）（beta fix）
+- 修复使用 Cloud 的 Google Assistant 用户（[@pvizeli] - [#22042]）（[cloud docs]）（beta fix）
+- 移动应用：要求支持加密的注册必须加密（[@robbiet480] - [#21852]）（[mobile_app docs]）（beta fix）
+- 移动应用：支持一次渲染多个模板（[@robbiet480] - [#21851]）（[mobile_app docs]）（beta fix）
+- 移动应用：位置模式更新与设备 ID 生成（[@robbiet480] - [#21849]）（[mobile_app docs]）（beta fix）
+- 移动应用：将设备注册到注册表（[@robbiet480] - [#21856]）（[mobile_app docs]）（beta fix）
+- 移动应用：传感器（[@robbiet480] - [#21854]）（[mobile_app docs]）（beta fix）（new-platform）
+- 将 androidtv 提升到 0.0.11（[@JeffLIrion] - [#22025]）（[androidtv docs]）（beta fix）
+- 移动应用：启用通过发现加载（内有惊喜！）（[@robbiet480] - [#22027]）（[mobile_app docs]）（beta fix）
+- 移动应用：发现默认加入 configuration.yaml，zeroconf 默认加入 default_config（[@robbiet480] - [#22028]）（[default_config docs]）（[mobile_app docs]）（beta fix）
+- 移动应用：在注册响应中暴露 Cloud 远程 UI FQDN（[@robbiet480] - [#22055]）（[cloud docs]）（[mobile_app docs]）（beta fix）
+- 创建后返回配置条目 ID（[@balloob] - [#22060]）（[config docs]）（beta fix）
+- 修正上下文（[@awarecan] - [#22061]）（[alexa docs]）（beta fix）
+- 远程 UI 的二进制传感器与时区修复（[@pvizeli] - [#22076]）（beta fix）
+- 将 androidtv 提升到 0.0.12（[@JeffLIrion] - [#22072]）（[androidtv docs]）（beta fix）
+- 当使用 127.0.0.1 作为受信任网络时阻止云端远程 UI（[@balloob] - [#22093]）（[cloud docs]）（beta fix）
+- Beta 修复：FFMPEG 和 Stream 组件（[@hunterjm] - [#22091]）（[camera.ffmpeg docs]）（[camera.generic docs]）（[camera.onvif docs]）（beta fix）
+- 从 services yaml 中删除之前已移除的服务选项（[@hunterjm] - [#22123]）（beta fix）
+- 从 aws_lambda 通知载荷中移除 hass.config（[@awarecan] - [#22125]）（breaking change）（beta fix）
+- 允许非管理员监听某些事件（[@balloob] - [#22137]）（[websocket_api docs]）（beta fix）
+- 提升 tado 版本（[@WebSpider] - [#22145]）（[tado docs]）（beta fix）
+- 修复带 keepalive 的流上访问令牌的重置（[@hunterjm] - [#22148]）（[stream docs]）（beta fix）
+- 移除对 Supervisor 的配置检查（[@pvizeli] - [#22156]）（[hassio docs]）（beta fix）
+- 将 toonapilib 升级到 3.2.2 并降低间隔（[@frenck] - [#22160]）（[toon docs]）（beta fix）
+- 将 total_connect_client 提升到 0.24（[@uchagani] - [#22166]）（[totalconnect docs]）（beta fix）
+- 更新 Hass-NabuCasa 0.8（[@pvizeli] - [#22177]）（[cloud docs]）（beta fix）
+- 在 Hass.io 上始终加载 Hass.io 组件（[@balloob] - [#22185]）（beta fix）
+- 修复类型错误（[@Swamp-Ig] - [#22207]）（beta fix）
 
 [#19034]: https://github.com/home-assistant/home-assistant/pull/19034
 [#19407]: https://github.com/home-assistant/home-assistant/pull/19407

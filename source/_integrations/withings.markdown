@@ -1,139 +1,138 @@
 ---
-description: Instructions on how to integrate Withings health products within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Withings 健康产品的说明。
 ha_release: 0.99
 ha_domain: withings
 ---
 
-The **Withings** {% term integration %} consumes data from various health products produced by [Withings](https://www.withings.com).
+**Withings** {% term integration %} 集成会使用 [Withings](https://www.withings.com) 生产的各种健康产品的数据。
 
-## Prerequisites
+## 前提条件
 
-- Withings account
-  - A [Withings+](https://www.withings.com/en-us/pages/withings-plus) subscription is required for accounts created after October 11, 2026.
-- Withings app installed
-- Withings device setup in the app
-- [Withings developer account](#creating-a-withings-developer-account) to get a *ClientID* and *Secret* to connect to be able to get the data from the Withings cloud API
+- Withings 账户
+  - 2026 年 10 月 11 日之后创建的账户需要 [Withings+](https://www.withings.com/en-us/pages/withings-plus) 订阅。
+- 已安装 Withings 应用
+- 已在应用中设置 Withings 设备
+- [Withings 开发者账户](#creating-a-withings-developer-account)，用于获取连接所需的 *ClientID* 和 *Secret*，以便能够从 Withings 云 API 获取数据
 
-### Creating a Withings developer account
+### 创建 Withings 开发者账户
 
-You must have a developer account to distribute the data.
+你必须拥有一个开发者账户才能分发数据。
 
 {% note %}
-  You only need one developer account. The same account and credentials are used for each Withings configuration.
+  你只需要一个开发者账户。每次配置 Withings 时都使用相同的账户和凭据。
 {% endnote %}
 
-1. [Create a free developer account](https://account.withings.com/partner/add_oauth2).
-2. Make sure to select **Withings public cloud** (and not Withings US medical cloud or similar).
-3. Select **Create an application**.
-4. Under **Application creation**, select **Public API integration**.
-   - Read and accept the terms and select **Next**.
-5. Under **Information**:
-   - **Target environment**: *Development*
-   - **Application name**: [any name]
-   - **Application description**: [any description]
-   - **Registered URLs**: `https://my.home-assistant.io/redirect/oauth`
-     - Keep this URL when My Home Assistant is enabled, even if you access Home Assistant through a local IP address.
-     - Do not test this URL. It won't work at this stage. It will be set up once you install the integration in Home Assistant.
-   - **Change logo**: Optional
-6. **Save** your changes.
-   - Once saved, the *ClientID* and *Secret* fields will be populated.
-   - Copy and store them in a save place. You will need these in the next step.
+1. [创建一个免费的开发者账户](https://account.withings.com/partner/add_oauth2)。
+2. 确保选择 **Withings public cloud**（而不是 Withings US medical cloud 或类似选项）。
+3. 选择 **Create an application**。
+4. 在 **Application creation** 下，选择 **Public API integration**。
+   - 阅读并接受条款，然后选择 **Next**。
+5. 在 **Information** 下：
+   - **Target environment**：*Development*
+   - **Application name**：[任意名称]
+   - **Application description**：[任意描述]
+   - **Registered URLs**：`https://my.home-assistant.io/redirect/oauth`
+     - 在 My Home Assistant 启用时保留此 URL，即使你是通过本地 IP 地址访问 Home Assistant。
+     - 不要测试此 URL。在此阶段它无法工作。一旦你在 Home Assistant 中安装该集成，它就会被设置好。
+   - **Change logo**：可选
+6. **保存**你的更改。
+   - 保存后，*ClientID* 和 *Secret* 字段将被填充。
+   - 复制并妥善保存它们。下一步你将需要这些信息。
 
 {% details "I have manually disabled My Home Assistant" %}
 
-If you don't have [My Home Assistant](/integrations/my) on your installation,
-you can use `<HOME_ASSISTANT_URL>/auth/external/callback` as the redirect URI
-instead.
+如果你的安装中没有 [My Home Assistant](/integrations/my)，
+你可以使用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
-Before starting setup or reauthentication, open Home Assistant using `<HOME_ASSISTANT_URL>` in your browser. The address must match the one registered with Withings, including `https://`, the hostname, and any port number.
+在开始设置或重新认证之前，请在浏览器中使用 `<HOME_ASSISTANT_URL>` 打开 Home Assistant。该地址必须与在 Withings 注册的地址一致，包括 `https://`、主机名以及任何端口号。
 
-For example, if you registered `https://home.example.com/auth/external/callback`, start setup from `https://home.example.com`.
+例如，如果你注册了 `https://home.example.com/auth/external/callback`，则应从 `https://home.example.com` 开始设置。
 
-Home Assistant uses your browser address to generate this callback. Opening Home Assistant through a local IP address generates an IP-based callback instead. Changing the **Internet** or **Local network** URL under {% my network title="**Settings** > **System** > **Network**" %} does not change this sign-in callback. The [webhook URL](#how-the-webhook-url-is-determined) used for data updates is separate.
+Home Assistant 使用你的浏览器地址来生成此回调。通过本地 IP 地址打开 Home Assistant 会生成基于 IP 的回调。在 {% my network title="**Settings** > **System** > **Network**" %} 下更改 **Internet** 或 **Local network** URL 不会改变此登录回调。用于数据更新的 [webhook URL](#how-the-webhook-url-is-determined) 是独立的。
 
-Withings will validate (with HTTP HEAD) these requirements each time you save your Withings developer account. When these checks fail, the Withings UI is not always clear about why.
+每次保存 Withings 开发者账户时，Withings 都会（通过 HTTP HEAD）验证这些要求。当这些检查失败时，Withings 界面并不总是清楚地说明原因。
 
-- Home Assistant (For create/update of Withings developer account):
-  - Publicly accessible.
-  - Running on a fully qualified domain name.
-  - Running over HTTPS signed by a globally recognized Certificate Authority. Let's Encrypt will work.
+- Home Assistant（用于创建/更新 Withings 开发者账户）：
+  - 可公开访问。
+  - 运行在完全限定域名上。
+  - 通过由全球认可的证书颁发机构签名的 HTTPS 运行。Let's Encrypt 即可满足要求。
 
 {% enddetails %}
 
 {% include integrations/config_flow.md %}
 
-## Data updates
+## 数据更新
 
-The {% term integration %} automatically detects if you can use webhooks. This enables the {% term integration %} only to update when there is new data.
-The binary sensor for sleep will only work if the {% term integration %} can establish webhooks with Withings.
+{% term integration %} 集成会自动检测你是否可以使用 webhook。这使得{% term integration %}集成仅在有新数据时才更新。
+睡眠二进制传感器只有在{% term integration %}集成能够与 Withings 建立 webhook 时才能工作。
 
-### Webhook requirements
+### Webhook 要求
 
-For webhooks to work, your Home Assistant instance must be reachable by the Withings cloud service. The following requirements must be met:
+要使 webhook 正常工作，你的 Home Assistant 实例必须能够被 Withings 云服务访问。必须满足以下要求：
 
-- **Publicly accessible**: Your Home Assistant instance must be reachable from the internet.
-- **HTTPS on port 443**: Withings requires HTTPS specifically on port 443. Using HTTPS on a non-standard port (such as 8443) will not work.
-- **Valid SSL certificate**: The certificate must be signed by a globally recognized Certificate Authority, for example, Let's Encrypt. Self-signed certificates will not work.
+- **可公开访问**：你的 Home Assistant 实例必须可以从互联网访问。
+- **443 端口上的 HTTPS**：Withings 特别要求 HTTPS 使用 443 端口。在非标准端口（例如 8443）上使用 HTTPS 将无法工作。
+- **有效的 SSL 证书**：证书必须由全球认可的证书颁发机构签发，例如 Let's Encrypt。自签名证书将无法工作。
 
 {% important %}
-If webhooks cannot be established, some sensors will not be available. In particular, the sleep binary sensor has no polling fallback and requires working webhooks to function.
+如果无法建立 webhook，某些传感器将不可用。特别是，睡眠二进制传感器没有轮询回退机制，需要正常工作的 webhook 才能运行。
 {% endimportant %}
 
-#### How the webhook URL is determined
+#### webhook URL 是如何确定的
 
-You do not enter the webhook URL anywhere in the integration. Home Assistant builds it automatically from the URLs configured under {% my network title="**Settings** > **System** > **Network**" %}, followed by an internal webhook path.
+你无需在集成中的任何地方输入 webhook URL。Home Assistant 会根据在 {% my network title="**Settings** > **System** > **Network**" %} 下配置的 URL 自动构建它，后面跟随一个内部 webhook 路径。
 
-Home Assistant prefers the **Internet** URL and falls back to the **Local Network** URL. For Withings webhooks to register successfully, the URL that Home Assistant selects must be a public HTTPS URL on port 443 with a valid certificate.
+Home Assistant 优先使用 **Internet** URL，并回退到 **Local Network** URL。要成功注册 Withings webhook，Home Assistant 选择的 URL 必须是 443 端口上具有有效证书的公共 HTTPS URL。
 
-If you use Home Assistant Link from [Nabu Casa](https://www.nabucasa.com/), a cloudhook is registered instead. Cloudhooks meet all requirements above automatically and do not need any network configuration.
+如果你使用来自 [Nabu Casa](https://www.nabucasa.com/) 的 Home Assistant Link，则会注册一个 cloudhook。Cloudhook 会自动满足上述所有要求，无需任何网络配置。
 
-#### Changing the webhook URL
+#### 更改 webhook URL
 
-If you see a warning like `Webhook not registered - HTTPS is required` or `Webhook not registered - port 443 is required` in your logs, the URL that Home Assistant selected is not a valid public HTTPS URL. This often happens when the **Internet** URL is empty and the **Local Network** URL points to a local HTTP address.
+如果你在日志中看到类似 `Webhook not registered - HTTPS is required` 或 `Webhook not registered - port 443 is required` 的警告，说明 Home Assistant 选择的 URL 不是有效的公共 HTTPS URL。这通常发生在 **Internet** URL 为空且 **Local Network** URL 指向本地 HTTP 地址时。
 
-To resolve this:
+要解决此问题：
 
-1. Go to {% my network title="**Settings** > **System** > **Network**" %}.
-2. Under **Internet**, enter the public HTTPS URL that Withings should use to reach your instance, for example, `https://home.example.com`.
-3. Select **Save**.
+1. 前往 {% my network title="**Settings** > **System** > **Network**" %}。
+2. 在 **Internet** 下，输入 Withings 应用于访问你实例的公共 HTTPS URL，例如 `https://home.example.com`。
+3. 选择 **Save**。
 
-You can keep the **Local Network** URL set to your internal HTTP address. Home Assistant uses the **Internet** URL for webhooks, while integrations that prefer local communication continue to use the **Local Network** URL.
+你可以将 **Local Network** URL 保持为你的内部 HTTP 地址。Home Assistant 使用 **Internet** URL 处理 webhook，而偏好本地通信的集成则继续使用 **Local Network** URL。
 
-## Available data
+## 可用数据
 
-The {% term integration %} provides several entities, some of which are dynamically enabled if data is available.
+{% term integration %} 集成提供了多个实体（entity），其中一些只有在有数据可用时才会动态启用。
 
-For example, measurement sensors like weight only work when data has been registered in the last 14 days. So if you start using a new device, for example, to measure your temperature or you manually update a value in the app, the sensor automatically appears.
+例如，像体重这样的测量传感器只有在过去 14 天内注册了数据时才能工作。因此，如果你开始使用新设备（例如测量体温），或者你在应用中手动更新了一个数值，传感器就会自动出现。
 
-Sleep sensors are only created if the {% term integration %} can find sleep data for you within the last day.
+只有当{% term integration %}集成能够在最近一天内找到你的睡眠数据时，才会创建睡眠传感器。
 
-Workout {% term calendar %} and the workout and activity sensors show if the latest available data point is no older than 14 days.
+锻炼{% term calendar %}以及锻炼和活动传感器显示最新可用数据点是否不超过 14 天。
 
-### Basal metabolic rate
+### 基础代谢率
 
-The **Basal metabolic rate** sensor shows your estimated daily energy requirement at rest in kilocalories per day (kcal/day). It is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and is created only when Withings returns this measurement.
+**基础代谢率**（Basal metabolic rate）传感器以千卡/天（kcal/day）为单位显示你在静息状态下估计的每日能量需求。它[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，并且仅在 Withings 返回此测量值时才会创建。
 
-Withings lists basal metabolic rate as requiring its Advanced Biomarkers API plan. See [Withings' available health data](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/) for supported devices and API availability.
+Withings 列出基础代谢率需要其 Advanced Biomarkers API 计划。有关支持的设备和 API 可用性，请参阅 [Withings 可用的健康数据](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/)。
 
-### Metabolic age
+### 代谢年龄
 
-The **Metabolic age** sensor shows the metabolic age that Withings estimates for you, in years. It is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and is created only when Withings returns this measurement. To find out which devices measure it, see [Withings' available health data](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/).
+**代谢年龄**（Metabolic age）传感器以年为单位显示 Withings 为你估计的代谢年龄。它[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，并且仅在 Withings 返回此测量值时才会创建。要了解哪些设备可以测量它，请参阅 [Withings 可用的健康数据](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/)。
 
-### Sleep sensors that are disabled by default
+### 默认禁用的睡眠传感器
 
-The following sleep sensors show data from your last night's sleep. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Like all sleep sensors, they are only created if there is sleep data from the last day.
+以下睡眠传感器显示你昨晚睡眠的数据。它们[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。与所有睡眠传感器一样，只有在最近一天内有睡眠数据时才会创建它们。
 
-- **Total sleep time**: How long you slept, in hours.
-- **Time in bed**: How long you were in bed, in hours.
-- **Awake after sleep onset**: How long you were awake after you first fell asleep, in hours.
-- **Sleep efficiency**: How much of your time in bed you slept, in percent.
-- **REM sleep phases**: How many REM sleep phases you had.
-- **Out of bed count**: How many times you got out of bed.
-- **Heart rate variability at sleep start** and **Heart rate variability at sleep end**: Your average heart rate variability at the start and at the end of the night, in milliseconds.
-- **Apnea-hypopnea index**: How many times per hour your breathing stopped or became very shallow while you slept, in events per hour. Withings only provides this value in some regions and for some devices. If Withings has no value for the night, the sensor shows **Unknown**.
+- **总睡眠时间**（Total sleep time）：你睡了多久，以小时为单位。
+- **在床时间**（Time in bed）：你在床上的时间，以小时为单位。
+- **入睡后清醒时间**（Awake after sleep onset）：你首次入睡后保持清醒的时间，以小时为单位。
+- **睡眠效率**（Sleep efficiency）：你在床上时间中实际睡眠的比例，以百分比表示。
+- **REM 睡眠阶段**（REM sleep phases）：你经历的 REM 睡眠阶段数量。
+- **离床次数**（Out of bed count）：你离开床的次数。
+- **睡眠开始时的心率变异性**（Heart rate variability at sleep start）和**睡眠结束时的心率变异性**（Heart rate variability at sleep end）：夜间开始和结束时你的平均心率变异性，以毫秒为单位。
+- **呼吸暂停低通气指数**（Apnea-hypopnea index）：你睡眠时呼吸停止或变得非常浅的每小时次数，以次/小时为单位。Withings 仅在某些地区和某些设备上提供此数值。如果 Withings 没有当晚的数值，传感器将显示 **Unknown**。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -10,60 +10,59 @@ categories:
 - Core
 og_image: /images/blog/2019-03-release-89/components.png
 ---
-
 <a href='/integrations/#version/0.89'><img src='/images/blog/2019-03-release-89/components.png' style='border: 0;box-shadow: none;'></a>
 
-It's time for release 0.89. It's another great new release with some cool new features, bug fixes and improvements. The first cool new feature is that yet another car is integrated into Home Assistant: the Nissan Leaf. Both deConz and SmartThings integrations keep expanding to cover more devices.
+0.89 版本发布时间到了。这又是一个很棒的新版本，包含一些很酷的新功能、错误修复和改进。第一个很酷的新功能是又有一款汽车被集成到 Home Assistant 中：Nissan Leaf。deConz 和 SmartThings 集成也在持续扩展，以覆盖更多设备。
 
-This release introduces a new mobile app component. [@robbiet480], who also works on the iOS app, has taken the best parts of the Home Assistant iOS app component and turned it into a standardized API that any mobile app can build upon. This will allow any mobile apps to integrate with Home Assistant with a great user experience. If you are a mobile app developer, please check the updated [app integration docs](https://developers.home-assistant.io/docs/api/native-app-integration/). We will be fine tuning the API in upcoming releases. Feedback is welcome.
+本版本引入了一个新的移动应用组件。[@robbiet480] 同时也是 iOS 应用的开发者，他将 Home Assistant iOS 应用组件中最优秀的部分提炼成了一个标准化的 API，任何移动应用都可以基于它进行构建。这将使任何移动应用都能以出色的用户体验与 Home Assistant 集成。如果您是移动应用开发者，请查看更新后的[应用集成文档](https://developers.home-assistant.io/docs/api/native-app-integration/)。我们将在后续版本中持续微调该 API，欢迎反馈。
 
-## Noteworthy backward-incompatible changes
+## 值得注意的不向后兼容变更
 
-__Custom Components file structure change:__ A significant change in how the "under the hood" of Home Assistant works has led to forcing platforms to be resolved based off the component path, if it exists.
+__自定义组件文件结构变更：__ Home Assistant "底层"工作方式的一项重大变更，导致平台必须基于组件路径（如果存在）来解析。
 
-Today, if you want, you can override the Hue light platform, but not the other parts of the Hue integration. If a future update evolves the Hue component, removing or changing internal methods that the custom platform relied upon, the custom platform will start failing ([like this report](https://github.com/home-assistant/home-assistant/issues/17943#issuecomment-462014778)).
+目前，如果您愿意，可以覆盖 Hue 灯光平台，但不能覆盖 Hue 集成的其他部分。如果未来的更新演进 Hue 组件，移除或更改自定义平台所依赖的内部方法，自定义平台就会开始出错（[如这份报告](https://github.com/home-assistant/home-assistant/issues/17943#issuecomment-462014778)）。
 
-To avoid this, we're going to __no longer allow custom components to be partial overlays__ (just a platform). Instead, if you want to override a built-in platform, __you will need to override the whole component__.
+为避免这种情况，我们将__不再允许自定义组件作为部分覆盖__（仅包含一个平台）。相反，如果您想覆盖内置平台，__您需要覆盖整个组件__。
 
-This is enforced by first resolving the platform as a component, and if it exists, limiting the lookup path to the component path.
+这是通过首先将平台作为组件来解析来实现的，如果该组件存在，则将查找路径限制在组件路径内。
 
-Example: if I look up the hue component, and it is provided by a custom component, then all platform lookups will also be looked up in the custom component dir. The same works the other way around, if a user would only try to override `hue/light.py` but not` hue/__init__.py`, the custom platform will be ignored.
+示例：如果我查找 hue 组件，而它由自定义组件提供，那么所有平台查找也将在自定义组件目录中进行。反过来也一样，如果用户只尝试覆盖 `hue/light.py` 而不覆盖 ` hue/__init__.py`，则自定义平台将被忽略。
 
-Paulus has written some detailed information about this change on the developers' blog, if you'd like more information. [The Great Migration by Paulus](https://developers.home-assistant.io/blog/2019/02/19/the-great-migration.html)
+Paulus 在开发者博客上撰写了关于此变更的详细信息，如果您想了解更多，请参阅 [Paulus 的《The Great Migration》](https://developers.home-assistant.io/blog/2019/02/19/the-great-migration.html)。
 
-__Existing SmartThings configuration entries will be removed,__ including the SmartApp/Automation from the SmartThings app. Home Assistant will prompt you to configure the integration again or it can be invoked from the integrations page. The configuration process is the same as before. To prepare, have your _personal access token and a mobile device with the SmartThings Classic App handy._ This will not affect the naming of devices or entities and is a __one-time inconvenience.__ The implementation switches over to the SmartApp access token to synchronize subscriptions during setup of the config entry, which cannot be done using the personal access token.
+__现有的 SmartThings 配置条目将被删除，__ 包括 SmartThings 应用中的 SmartApp/自动化。Home Assistant 会提示您重新配置该集成，或者您可以从集成页面手动触发。配置流程与之前相同。请提前准备好_个人访问令牌以及一台安装了 SmartThings Classic 应用的移动设备。_这不会影响设备或实体的命名，只是一次性的__不便。__该实现改用 SmartApp 访问令牌在配置条目设置期间同步订阅，而这无法通过个人访问令牌完成。
 
-## New Platforms
+## 新平台
 
-- Météo-France platform for the weather component ([@victorcerutti] - [#18404]) ([sensor.meteo_france docs]) ([weather.meteo_france docs]) (new-platform)
-- Point alarm control ([@fredrike] - [#20972]) ([point docs]) (new-platform)
-- Nissan Leaf Integration (Carwings / NissanConnect EV) ([@filcole] - [#19786]) ([device_tracker docs]) ([nissan_leaf docs]) ([binary_sensor.nissan_leaf docs]) ([sensor.nissan_leaf docs]) ([switch.nissan_leaf docs]) (new-platform)
-- Rewrite of Toon component ([@frenck] - [#21186]) ([toon docs]) (breaking change) (new-platform)
-- Times of The Day Binary Sensor ([@kstaniek] - [#20068]) ([binary_sensor.tod docs]) (new-platform)
-- Add switch platform for Danfoss Air and additional sensors. ([@JonasPed] - [#21046]) ([danfoss_air docs]) (new-platform)
-- Owlet baby monitor component ([@oblogic7] - [#21108]) (new-platform)
-- deCONZ thermostat support ([@Kane610] - [#20586]) ([deconz docs]) (new-platform)
-- Added device tracker support for Ubee Router ([@mzdrale] - [#19586]) ([device_tracker docs]) (new-platform)
-- Add LCN cover platform ([@alengwenus] - [#20288]) ([lcn docs]) ([cover.lcn docs]) (new-platform)
-- Add initial support for Sony SDCP projector control ([@alistairg] - [#20269]) ([switch.sony_projector docs]) (new-platform)
-- Add SmartThings Cover platform and add cover device classes ([@andrewsayre] - [#21192]) ([cover docs]) ([smartthings docs]) (breaking change) (new-platform)
-- Add SmartThings Scene platform ([@andrewsayre] - [#21405]) ([smartthings docs]) (new-platform)
-- Reddit Sensor ([@ljmerza] - [#21344]) ([sensor.reddit docs]) (new-platform)
-- mobile_app component ([@robbiet480] - [#21475]) ([mobile_app docs]) (beta fix) (new-platform)
-- Add component media player.ps4 ([@ktnrg45] - [#21074]) ([ps4 docs])
+- 天气组件的 Météo-France 平台 ([@victorcerutti] - [#18404]) ([sensor.meteo_france docs]) ([weather.meteo_france docs]) (new-platform)
+- Point 报警控制 ([@fredrike] - [#20972]) ([point docs]) (new-platform)
+- Nissan Leaf 集成（Carwings / NissanConnect EV） ([@filcole] - [#19786]) ([device_tracker docs]) ([nissan_leaf docs]) ([binary_sensor.nissan_leaf docs]) ([sensor.nissan_leaf docs]) ([switch.nissan_leaf docs]) (new-platform)
+- 重写 Toon 组件 ([@frenck] - [#21186]) ([toon docs]) (breaking change) (new-platform)
+- Times of The Day 二进制传感器 ([@kstaniek] - [#20068]) ([binary_sensor.tod docs]) (new-platform)
+- 为 Danfoss Air 添加开关平台及额外传感器。 ([@JonasPed] - [#21046]) ([danfoss_air docs]) (new-platform)
+- Owlet 婴儿监视器组件 ([@oblogic7] - [#21108]) (new-platform)
+- deCONZ 恒温器支持 ([@Kane610] - [#20586]) ([deconz docs]) (new-platform)
+- 为 Ubee 路由器添加设备追踪器支持 ([@mzdrale] - [#19586]) ([device_tracker docs]) (new-platform)
+- 添加 LCN 窗帘平台 ([@alengwenus] - [#20288]) ([lcn docs]) ([cover.lcn docs]) (new-platform)
+- 添加对 Sony SDCP 投影仪控制的初始支持 ([@alistairg] - [#20269]) ([switch.sony_projector docs]) (new-platform)
+- 添加 SmartThings 窗帘平台并添加窗帘设备类 ([@andrewsayre] - [#21192]) ([cover docs]) ([smartthings docs]) (breaking change) (new-platform)
+- 添加 SmartThings 场景平台 ([@andrewsayre] - [#21405]) ([smartthings docs]) (new-platform)
+- Reddit 传感器 ([@ljmerza] - [#21344]) ([sensor.reddit docs]) (new-platform)
+- mobile_app 组件 ([@robbiet480] - [#21475]) ([mobile_app docs]) (beta fix) (new-platform)
+- 添加 media player.ps4 组件 ([@ktnrg45] - [#21074]) ([ps4 docs])
 
 ## Release 0.89.1 - March 8
 
 - Upgrade blinkpy==0.13.1 (Fixes #21559) ([@fronzbot] - [#21578]) ([blink docs])
-- Fix Name of Homematic IP accesspoint in devices, if name is configured ([@SukramJ] - [#21617]) ([homematicip_cloud docs])
-- Fix group-switch availability for Homematic IP ([@SukramJ] - [#21640]) ([homematicip_cloud docs])
+- 修复 Homematic IP 访问点在已配置名称时设备中的名称 ([@SukramJ] - [#21617]) ([homematicip_cloud docs])
+- 修复 Homematic IP 的分组开关可用性 ([@SukramJ] - [#21640]) ([homematicip_cloud docs])
 - automated commit 07/03/2019 10:47:38 ([@ljmerza] - [#21749]) ([sensor.google_travel_time docs])
-- Fix botvac connected maps call as it is not a supported model ([@dshokouhi] - [#21752]) ([neato docs])
-- Fix colorlog import error ([@awarecan] - [#21754])
-- Fix script load module issue ([@awarecan] - [#21763])
-- Bump PyXiaomiGateway version to 0.12.2 (Closes: #21731) ([@syssi] - [#21764]) ([xiaomi_aqara docs])
-- adds missing SUPPORT_VOLUME_SET flag to webos media_player ([@dthulke] - [#21766]) ([webostv docs])
-- Updated to newest pyeconet ([@w1ll1am23] - [#21772]) ([water_heater docs])
+- 修复 botvac connected 的地图调用，因为该型号不受支持 ([@dshokouhi] - [#21752]) ([neato docs])
+- 修复 colorlog 导入错误 ([@awarecan] - [#21754])
+- 修复脚本加载模块问题 ([@awarecan] - [#21763])
+- 将 PyXiaomiGateway 版本升级至 0.12.2 (Closes: #21731) ([@syssi] - [#21764]) ([xiaomi_aqara docs])
+- 为 webos media_player 添加缺失的 SUPPORT_VOLUME_SET 标志 ([@dthulke] - [#21766]) ([webostv docs])
+- 更新至最新的 pyeconet ([@w1ll1am23] - [#21772]) ([water_heater docs])
 
 [#21578]: https://github.com/home-assistant/home-assistant/pull/21578
 [#21617]: https://github.com/home-assistant/home-assistant/pull/21617
@@ -93,10 +92,10 @@ __Existing SmartThings configuration entries will be removed,__ including the Sm
 
 ## Release 0.89.2 - March 12
 
-- Update dependencies to receive data on webhook callbacks ([@andrewsayre] - [#21838]) ([smartthings docs])
-- Override http.trusted_networks by auth_provider.trusted_networks ([@awarecan] - [#21844]) ([http docs])
-- Fix botvac when no map exists ([@dshokouhi] - [#21877]) ([neato docs])
-- Fixes issues #21821 and #21819 ([@kstaniek] - [#21911]) ([binary_sensor.tod docs])
+- 更新依赖以在 webhook 回调时接收数据 ([@andrewsayre] - [#21838]) ([smartthings docs])
+- 用 auth_provider.trusted_networks 覆盖 http.trusted_networks ([@awarecan] - [#21844]) ([http docs])
+- 修复不存在地图时的 botvac ([@dshokouhi] - [#21877]) ([neato docs])
+- 修复问题 #21821 和 #21819 ([@kstaniek] - [#21911]) ([binary_sensor.tod docs])
 
 [#21838]: https://github.com/home-assistant/home-assistant/pull/21838
 [#21844]: https://github.com/home-assistant/home-assistant/pull/21844
@@ -111,250 +110,250 @@ __Existing SmartThings configuration entries will be removed,__ including the Sm
 [neato docs]: /integrations/neato/
 [smartthings docs]: /integrations/smartthings/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议您使用上述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- __HomeMatic component's wireless actors__ are having two RSSI values. The way the component was programmed one of them was being overwritten. With this new change, the __`rssi` attribute of HomeMatic entities has been removed.__ As a replacement the attributes rssi_device and rssi_peer have been added. The attribute of `rssi` will no longer be available, you'll need to __update to `rssi_device`,__ and you can add `rssi_peer` now as well! (fixes #20900) ([@dagobert] - [#20902]) ([homematic docs]) (breaking change)
-- You can now specifiy an action when calling the __yeelight_start_flow service__ on your yeelights. The __default action will be 'recover'__ if you do not specify something else. This action will be taken after the flow stops.  ([@zewelor] - [#21195]) ([light.yeelight docs]) (breaking change)
-- Custom platforms that override a built-in platform that has a component, should now also include the component in the custom_components/ folder. So if you want to override `hue/light.py` with a custom version, __you will also need to provide/copy over `hue/__init__.py`.__ See details in main section about this change. ([@balloob] - [#21070]) (breaking change)
-- Automatic discovery of __TP-Link switches, bulbs and dimmers.__ This is a continuation of #15329 and adds support for automatic discovery of TP-Link bulbs, switches, and dimmers based on the new config flow. The integration needs to be enabled either in the __integration configuration or__ alternatively by __adding tplink component__ to the configuration file. As the devices are now configured on the component, this is a __breaking change for light.tplink and switch.tplink.__ ([@rytilahti] - [#18091]) ([tplink docs]) ([light.tplink docs]) ([switch.tplink docs]) (breaking change)
-- Enhance __SmartThings component__ subscription. See details in main section about this change. ([@andrewsayre] - [#21124]) ([smartthings docs]) (breaking change) (new-feature)
-- The __iperf3 sensor platform__ has been __separated__ into a component and a sensor to remove the service from the sensor platform. Configuration options have changed, __please review the documentation__ and select the correct options. ([@rohankapoorcom] - [#21138]) ([iperf3 docs]) __([sensor.iperf3 docs])__ (breaking change) (new-platform)
-- The __`google_travel_time`__ platform no longer has an update service, use __homeassistant.update with the appropriate entity_id(s) instead.__ ([@rohankapoorcom] - [#21153]) ([sensor.google_travel_time docs]) (breaking change)
-- Add ADB server functionality to __Fire TV.__ This change __removes the `get_source`__ configuration option. ([@JeffLIrion] - [#21221]) ([media_player.firetv docs]) (breaking change)
-- With the addition of the __SmartThings Cover__ platform, the SmartThings __Sensor platform will no longer represent Door, Garage Door and Window Share attributes.__ Additionally, if the cover device reports battery status, the value will be present as a __state attribute__ (battery_level) and not a discrete sensor. ([@andrewsayre] - [#21192]) ([cover docs]) ([smartthings docs]) (breaking change) (new-platform)
-- The __Toon component__ was broken some time ago, so now requires a Toon API developer account and __can be configured using the Home Assistant integrations.__ Support for Switches & Smoke detectors has been removed. ([@frenck] - [#21186]) ([toon docs]) (breaking change) (new-platform)
-- Addition of config for __trusted networks auth provider.__ It is a backward-incompatible changes for users who __manually configured__ trusted network auth provider. An invalid config error will be thrown and HA won't be able to fully started. (It is NOT a backward-incompatible changes for user who didn't manual configured trusted network auth provider.) ([@awarecan] - [#21111]) (breaking change)
-- For some __HomeMatic devices the `sabotage` attribute is replaced by `error`.__ The value (if not 0) is a device specific error code. ([@dagobert] - [#21009]) ([homematic docs]) (breaking change)
+- __HomeMatic 组件的无线执行器__有两个 RSSI 值。由于该组件的编程方式，其中一个值被覆盖了。根据这项新变更，__HomeMatic 实体的 `rssi` 属性已被移除。__作为替代，新增了 rssi_device 和 rssi_peer 属性。`rssi` 的属性将不再可用，您需要__更新到 `rssi_device`，__而且现在还可以添加 `rssi_peer`！ (fixes #20900) ([@dagobert] - [#20902]) ([homematic docs]) (breaking change)
+- 您现在可以在 yeelights 上调用 __yeelight_start_flow 服务__时指定一个动作。如果您未指定其他内容，__默认动作将为 'recover'__。该动作将在流程停止后执行。 ([@zewelor] - [#21195]) ([light.yeelight docs]) (breaking change)
+- 覆盖带有组件的内置平台的自定义平台，现在也应将该组件包含在 custom_components/ 文件夹中。因此，如果您想用自定义版本覆盖 `hue/light.py`，__您还需要提供/复制 `hue/__init__.py`。__详情请参阅主章节中关于此变更的说明。 ([@balloob] - [#21070]) (breaking change)
+- 自动发现 __TP-Link 开关、灯泡和调光器。__这是 #15329 的延续，基于新的配置流程添加了对 TP-Link 灯泡、开关和调光器的自动发现支持。该集成需要在__集成配置中启用，__或者通过在配置文件中__添加 tplink 组件__来启用。由于设备现在是在组件上配置的，这对 __light.tplink 和 switch.tplink 来说是不向后兼容的变更。__ ([@rytilahti] - [#18091]) ([tplink docs]) ([light.tplink docs]) ([switch.tplink docs]) (breaking change)
+- 增强 __SmartThings 组件__的订阅。详情请参阅主章节中关于此变更的说明。 ([@andrewsayre] - [#21124]) ([smartthings docs]) (breaking change) (new-feature)
+- __iperf3 传感器平台__已被__拆分__为一个组件和一个传感器，以便从传感器平台中移除该服务。配置选项已更改，__请查阅文档__并选择正确的选项。 ([@rohankapoorcom] - [#21138]) ([iperf3 docs]) __([sensor.iperf3 docs])__ (breaking change) (new-platform)
+- __`google_travel_time`__ 平台不再提供更新服务，请改用__带有相应 entity_id 的 homeassistant.update。__ ([@rohankapoorcom] - [#21153]) ([sensor.google_travel_time docs]) (breaking change)
+- 为 __Fire TV__ 添加 ADB 服务器功能。此变更__移除了 `get_source`__ 配置选项。 ([@JeffLIrion] - [#21221]) ([media_player.firetv docs]) (breaking change)
+- 随着 __SmartThings 窗帘__平台的加入，SmartThings __传感器平台将不再表示门、车库门和窗户共享属性。__此外，如果窗帘设备报告电池状态，该值将作为__状态属性__（battery_level）呈现，而不是一个独立的传感器。 ([@andrewsayre] - [#21192]) ([cover docs]) ([smartthings docs]) (breaking change) (new-platform)
+- __Toon 组件__前段时间已损坏，因此现在需要一个 Toon API 开发者账户，并且__可以通过 Home Assistant 集成进行配置。__对开关和烟雾探测器的支持已被移除。 ([@frenck] - [#21186]) ([toon docs]) (breaking change) (new-platform)
+- 新增__可信网络认证提供程序__的配置。对于__手动配置__过可信网络认证提供程序的用户，这是一项不向后兼容的变更。将抛出无效配置错误，HA 将无法完全启动。（对于未手动配置可信网络认证提供程序的用户，这不是不向后兼容的变更。） ([@awarecan] - [#21111]) (breaking change)
+- 对于某些 __HomeMatic 设备，`sabotage` 属性已被 `error` 取代。__该值（如果不为 0）是设备特定的错误代码。 ([@dagobert] - [#21009]) ([homematic docs]) (breaking change)
 
-## Beta Fixes
+## Beta 修复
 
-- Add PLATFORM_SCHEMA_BASE to telegram_bot component ([@veleek] - [#21155]) ([telegram_bot docs]) (beta fix)
-- Add watchdog to Ambient PWS ([@bachya] - [#21507]) ([ambient_station docs]) (beta fix)
-- Improve new Sonos snapshot/restore ([@amelchio] - [#21509]) ([sonos docs]) (beta fix)
-- Fix lint ([@balloob] - [#21520]) ([person docs]) ([sensor.airvisual docs]) (beta fix)
-- Only use a single store instance ([@balloob] - [#21521]) ([frontend docs]) (beta fix)
-- Allow skip-pip applied to HA core ([@awarecan] - [#21527]) (beta fix)
-- Updated variable name for readability ([@gorynychzmey] - [#21528]) ([person docs]) (beta fix)
-- Add missing retain option to mqtt.climate configuration schema ([@emontnemery] - [#21536]) ([mqtt docs]) (beta fix)
-- Fix warning ([@awarecan] - [#21538]) ([http docs]) (beta fix)
-- Fix incorrect pyairvisual call ([@bachya] - [#21542]) ([sensor.airvisual docs]) (beta fix)
-- mobile_app component ([@robbiet480] - [#21475]) ([mobile_app docs]) (beta fix) (new-platform)
-- Make time trigger data trigger.now local ([@emontnemery] - [#21544]) (beta fix)
-- Bump zigpy-deconz ([@damarco] - [#21566]) ([zha docs]) (beta fix)
-- Re-thrown exception occurred in the blocking service call ([@awarecan] - [#21573]) ([websocket_api docs]) (beta fix)
-- Upgrade PyXiaomiGateway library ([@Danielhiversen] - [#21582]) ([xiaomi_aqara docs]) (beta fix)
-- Log exception occurred in WS service call command ([@awarecan] - [#21584]) ([websocket_api docs]) (beta fix)
-- Word the tplink deprecation warning more strongly ([@amelchio] - [#21586]) ([tplink docs]) (beta fix)
-- Handle when installed app has already been removed ([@andrewsayre] - [#21595]) ([smartthings docs]) (beta fix)
-- Resolve race condition when HA auth provider is loading ([@awarecan] - [#21619]) (beta fix)
-- Upgrade pysonos to 0.0.8 ([@amelchio] - [#21624]) ([sonos docs]) (beta fix)
-- Fix calc next ([@balloob] - [#21630]) (beta fix)
-- Cast displaytime to int for JSON RPC ([@GGeezes] - [#21649]) ([notify docs]) (beta fix)
-- :shirt: Corrects unit of measurement symbol for Watt ([@frenck] - [#21654]) ([toon docs]) (beta fix)
-- Rename Google Assistant events ([@balloob] - [#21655]) ([google_assistant docs]) (beta fix)
-- :ambulance: Fixes Toon doing I/O in coroutines ([@frenck] - [#21657]) ([toon docs]) (beta fix)
-- Upgrade toonapilib to 3.1.0 ([@frenck] - [#21661]) ([toon docs]) (beta fix)
-- Avoid recorder thread crashing ([@balloob] - [#21668]) (beta fix)
-- check we have a tb ([@dgomes] - [#21670]) ([system_log docs]) (beta fix)
-- Fix ADS race condition ([@carstenschroeder] - [#21677]) ([ads docs]) (beta fix)
-- resync hass that changes have occurred ([@fredrike] - [#21705]) ([tellduslive docs]) (beta fix)
-- Upgrade toonapilib to 3.2.1 ([@frenck] - [#21706]) ([toon docs]) (beta fix)
+- 为 telegram_bot 组件添加 PLATFORM_SCHEMA_BASE ([@veleek] - [#21155]) ([telegram_bot docs]) (beta fix)
+- 为 Ambient PWS 添加看门狗 ([@bachya] - [#21507]) ([ambient_station docs]) (beta fix)
+- 改进新的 Sonos 快照/恢复 ([@amelchio] - [#21509]) ([sonos docs]) (beta fix)
+- 修复 lint ([@balloob] - [#21520]) ([person docs]) ([sensor.airvisual docs]) (beta fix)
+- 仅使用单个 store 实例 ([@balloob] - [#21521]) ([frontend docs]) (beta fix)
+- 允许 skip-pip 应用于 HA 核心 ([@awarecan] - [#21527]) (beta fix)
+- 更新变量名以提高可读性 ([@gorynychzmey] - [#21528]) ([person docs]) (beta fix)
+- 为 mqtt.climate 配置模式添加缺失的 retain 选项 ([@emontnemery] - [#21536]) ([mqtt docs]) (beta fix)
+- 修复警告 ([@awarecan] - [#21538]) ([http docs]) (beta fix)
+- 修复不正确的 pyairvisual 调用 ([@bachya] - [#21542]) ([sensor.airvisual docs]) (beta fix)
+- mobile_app 组件 ([@robbiet480] - [#21475]) ([mobile_app docs]) (beta fix) (new-platform)
+- 使时间触发器的 trigger.now 数据使用本地时间 ([@emontnemery] - [#21544]) (beta fix)
+- 升级 zigpy-deconz ([@damarco] - [#21566]) ([zha docs]) (beta fix)
+- 重新抛出阻塞式服务调用中发生的异常 ([@awarecan] - [#21573]) ([websocket_api docs]) (beta fix)
+- 升级 PyXiaomiGateway 库 ([@Danielhiversen] - [#21582]) ([xiaomi_aqara docs]) (beta fix)
+- 记录 WS 服务调用命令中发生的异常 ([@awarecan] - [#21584]) ([websocket_api docs]) (beta fix)
+- 更强烈地表述 tplink 弃用警告 ([@amelchio] - [#21586]) ([tplink docs]) (beta fix)
+- 处理已安装应用已被移除的情况 ([@andrewsayre] - [#21595]) ([smartthings docs]) (beta fix)
+- 解决 HA 认证提供程序加载时的竞态条件 ([@awarecan] - [#21619]) (beta fix)
+- 将 pysonos 升级至 0.0.8 ([@amelchio] - [#21624]) ([sonos docs]) (beta fix)
+- 修复 calc next ([@balloob] - [#21630]) (beta fix)
+- 为 JSON RPC 将 displaytime 转换为 int ([@GGeezes] - [#21649]) ([notify docs]) (beta fix)
+- :shirt: 修正瓦特的单位符号 ([@frenck] - [#21654]) ([toon docs]) (beta fix)
+- 重命名 Google Assistant 事件 ([@balloob] - [#21655]) ([google_assistant docs]) (beta fix)
+- :ambulance: 修复 Toon 在协程中进行 I/O 操作的问题 ([@frenck] - [#21657]) ([toon docs]) (beta fix)
+- 将 toonapilib 升级至 3.1.0 ([@frenck] - [#21661]) ([toon docs]) (beta fix)
+- 避免记录器线程崩溃 ([@balloob] - [#21668]) (beta fix)
+- 检查是否存在 tb ([@dgomes] - [#21670]) ([system_log docs]) (beta fix)
+- 修复 ADS 竞态条件 ([@carstenschroeder] - [#21677]) ([ads docs]) (beta fix)
+- 重新同步 hass 以反映已发生的更改 ([@fredrike] - [#21705]) ([tellduslive docs]) (beta fix)
+- 将 toonapilib 升级至 3.2.1 ([@frenck] - [#21706]) ([toon docs]) (beta fix)
 
-## All changes
+## 全部变更
 
-- Météo-France platform for the weather component ([@victorcerutti] - [#18404]) ([sensor.meteo_france docs]) ([weather.meteo_france docs]) (new-platform)
-- Update file header ([@fabaff] - [#21061])
-- Climate const.py move ([@elupus] - [#20945])
-- Update file header ([@fabaff] - [#21067])
-- Rename CONF_ATTRIBUTION to ATTRIBUTION ([@fabaff] - [#21069])
-- Bump pyHik library to 0.2.2, improve connections, add sensors ([@mezz64] - [#21086]) ([binary_sensor.hikvision docs])
+- 天气组件的 Météo-France 平台 ([@victorcerutti] - [#18404]) ([sensor.meteo_france docs]) ([weather.meteo_france docs]) (new-platform)
+- 更新文件头 ([@fabaff] - [#21061])
+- Climate const.py 迁移 ([@elupus] - [#20945])
+- 更新文件头 ([@fabaff] - [#21067])
+- 将 CONF_ATTRIBUTION 重命名为 ATTRIBUTION ([@fabaff] - [#21069])
+- 将 pyHik 库升级至 0.2.2，改进连接，添加传感器 ([@mezz64] - [#21086]) ([binary_sensor.hikvision docs])
 - Meteo france ([@fabaff] - [#21065]) ([meteo_france docs])
-- Fix "Unable to find entity" at Waze component ([@VirtualL] - [#21087]) ([sensor.waze_travel_time docs])
-- Point alarm control ([@fredrike] - [#20972]) ([point docs]) (new-platform)
-- Times of The Day Binary Sensor ([@kstaniek] - [#20068]) ([binary_sensor.tod docs]) (new-platform)
-- Nissan Leaf Integration (Carwings / NissanConnect EV) ([@filcole] - [#19786]) ([device_tracker docs]) ([nissan_leaf docs]) ([binary_sensor.nissan_leaf docs]) ([sensor.nissan_leaf docs]) ([switch.nissan_leaf docs]) (new-platform)
-- Add switch platform for Danfoss Air and additional sensors. ([@JonasPed] - [#21046]) ([danfoss_air docs]) (new-platform)
-- Config Entry migrations ([@andrewsayre] - [#20888])
-- Refactor http CachingStaticResource ([@awarecan] - [#21062]) ([http docs])
-- Add index parameter to scrape sensor ([@davidbb] - [#21084]) ([sensor.scrape docs])
-- Owlet baby monitor component ([@oblogic7] - [#21108]) (new-platform)
-- Order imports ([@fabaff] - [#21117])
-- Add Groups to Homematic IP ([@SukramJ] - [#21076]) ([homematicip_cloud docs])
-- Remove outdated url pattern match support for static file hosting ([@awarecan] - [#21109]) ([http docs])
-- Upgrade pytest to 4.2.1 ([@scop] - [#21112])
-- Make Netatmo able to discover both Weather station and Health Coach ([@msvinth] - [#20274])
-- Add webhook support for Netatmo Cameras ([@danielperna84] - [#20755]) ([netatmo docs])
-- Logging to find what deCONZ events get created ([@Kane610] - [#20551])
-- Add traccar scan_interval configuration option ([@lapy] - [#21079]) ([device_tracker docs])
-- Add component media player.ps4 ([@ktnrg45] - [#21074]) ([ps4 docs])
-- Add traccar monitored_conditions option ([@lapy] - [#21149]) ([device_tracker docs])
-- RSSI_PEER and RSSI_DEVICE are different things (fixes #20900) ([@dagobert] - [#20902]) ([homematic docs]) (breaking change)
-- Upgrade voluptuous-serialize to 2.1.0 ([@fabaff] - [#21166])
-- Upgrade youtube_dl to 2019.02.18 ([@fabaff] - [#21164]) ([media_extractor docs])
-- Upgrade sqlalchemy to 1.2.18 ([@fabaff] - [#21162]) ([sensor.sql docs])
-- Upgrade psutil to 5.5.1 ([@fabaff] - [#21171]) ([sensor.systemmonitor docs])
-- Fix HomematicIP Cloud fix cover position property ([@mxworm] - [#21154]) ([homematicip_cloud docs])
-- Clean up upc_connect tests ([@MartinHjelmare] - [#21150])
-- deCONZ thermostat support ([@Kane610] - [#20586]) ([deconz docs]) (new-platform)
-- Add context to service call event ([@balloob] - [#21181])
-- Expose effect_list attribute for turned off lights ([@OleksandrBerchenko] - [#20750])
-- Philips Hue: Add bridge update prompt ([@starkillerOG] - [#21119]) ([hue docs])
-- Upgrade crimereports to 1.0.1 ([@fabaff] - [#21187]) ([sensor.crimereports docs])
-- Netatmo, address comments from #20755 ([@danielperna84] - [#21157]) ([netatmo docs])
-- Use constants from const.py ([@fabaff] - [#21068]) ([insteon docs]) ([knx docs]) ([raspihats docs]) ([light.rpi_gpio_pwm docs]) ([sensor.etherscan docs]) ([sensor.ripple docs]) ([sensor.sochain docs])
-- Bump Synology SRM dependency to version 0.0.6 ([@aerialls] - [#21212]) ([device_tracker docs])
-- Upgrade numpy to 1.16.1 ([@fabaff] - [#21190]) ([binary_sensor.trend docs]) ([image_processing.tensorflow docs]) ([sensor.pollen docs])
-- Fix Homematic IP Cloud configuration ([@bauerj] - [#21202]) ([homematicip_cloud docs])
-- Add yeelight flow action support ([@zewelor] - [#21195]) ([light.yeelight docs]) (breaking change)
-- Fix the build ([@balloob] - [#21229])
-- Update pyhomematic to 0.1.56 ([@danielperna84] - [#21227]) ([homematic docs])
-- Add self to integration sensor and utility_meter ([@dgomes] - [#21226])
-- Add zone and reps for Xiaomi vacuum ([@marcogazzola] - [#19777]) ([vacuum.xiaomi_miio docs])
-- Bump zigpy ([@damarco] - [#21203]) ([zha docs])
-- Support OpenWRT 18.06 in luci device tracker ([@fbradyirl] - [#21236]) ([device_tracker docs])
-- Remove constraint from regex ([@balloob] - [#21239])
-- Upgrade opensensemap-api to 0.1.4 ([@fabaff] - [#21240]) ([air_quality docs])
-- Alarm trigger support for Point ([@fredrike] - [#21207]) ([point docs])
-- Prevent partial custom component overlays ([@balloob] - [#21070]) (breaking change)
-- Correctly detect devices, which went offline during HA restart ([@OleksandrBerchenko] - [#20933]) ([device_tracker docs])
-- Update rova component with suffix for house number ([@GidoHakvoort] - [#21182]) ([sensor.rova docs])
-- Added device tracker support for Ubee Router ([@mzdrale] - [#19586]) ([device_tracker docs]) (new-platform)
-- account specific cookies file to enable multiple accounts ([@ToSa27] - [#19811]) ([device_tracker docs])
-- Add support for automatic discovery of TP-Link switches, bulbs and dimmers ([@rytilahti] - [#18091]) ([tplink docs]) ([light.tplink docs]) ([switch.tplink docs]) (breaking change)
-- Version bump: python-anthemav to v1.1.9 ([@nugget] - [#21273]) ([media_player.anthemav docs])
-- Do not warn for internally loaded components ([@balloob] - [#21287])
-- Remove index ([@fabaff] - [#21304])
-- Adding myself as codeowner for Freebox component ([@SNoof85] - [#21288])
+- 修复 Waze 组件中的"无法找到实体" ([@VirtualL] - [#21087]) ([sensor.waze_travel_time docs])
+- Point 报警控制 ([@fredrike] - [#20972]) ([point docs]) (new-platform)
+- Times of The Day 二进制传感器 ([@kstaniek] - [#20068]) ([binary_sensor.tod docs]) (new-platform)
+- Nissan Leaf 集成（Carwings / NissanConnect EV） ([@filcole] - [#19786]) ([device_tracker docs]) ([nissan_leaf docs]) ([binary_sensor.nissan_leaf docs]) ([sensor.nissan_leaf docs]) ([switch.nissan_leaf docs]) (new-platform)
+- 为 Danfoss Air 添加开关平台及额外传感器。 ([@JonasPed] - [#21046]) ([danfoss_air docs]) (new-platform)
+- 配置条目迁移 ([@andrewsayre] - [#20888])
+- 重构 http CachingStaticResource ([@awarecan] - [#21062]) ([http docs])
+- 为 scrape 传感器添加 index 参数 ([@davidbb] - [#21084]) ([sensor.scrape docs])
+- Owlet 婴儿监视器组件 ([@oblogic7] - [#21108]) (new-platform)
+- 排序导入 ([@fabaff] - [#21117])
+- 为 Homematic IP 添加分组 ([@SukramJ] - [#21076]) ([homematicip_cloud docs])
+- 移除静态文件托管中过时的 URL 模式匹配支持 ([@awarecan] - [#21109]) ([http docs])
+- 将 pytest 升级至 4.2.1 ([@scop] - [#21112])
+- 使 Netatmo 能够同时发现气象站和 Health Coach ([@msvinth] - [#20274])
+- 为 Netatmo 摄像头添加 webhook 支持 ([@danielperna84] - [#20755]) ([netatmo docs])
+- 记录日志以查看创建了哪些 deCONZ 事件 ([@Kane610] - [#20551])
+- 添加 traccar scan_interval 配置选项 ([@lapy] - [#21079]) ([device_tracker docs])
+- 添加 media player.ps4 组件 ([@ktnrg45] - [#21074]) ([ps4 docs])
+- 添加 traccar monitored_conditions 选项 ([@lapy] - [#21149]) ([device_tracker docs])
+- RSSI_PEER 和 RSSI_DEVICE 是不同的东西 (fixes #20900) ([@dagobert] - [#20902]) ([homematic docs]) (breaking change)
+- 将 voluptuous-serialize 升级至 2.1.0 ([@fabaff] - [#21166])
+- 将 youtube_dl 升级至 2019.02.18 ([@fabaff] - [#21164]) ([media_extractor docs])
+- 将 sqlalchemy 升级至 1.2.18 ([@fabaff] - [#21162]) ([sensor.sql docs])
+- 将 psutil 升级至 5.5.1 ([@fabaff] - [#21171]) ([sensor.systemmonitor docs])
+- 修复 HomematicIP Cloud 窗帘位置属性 ([@mxworm] - [#21154]) ([homematicip_cloud docs])
+- 清理 upc_connect 测试 ([@MartinHjelmare] - [#21150])
+- deCONZ 恒温器支持 ([@Kane610] - [#20586]) ([deconz docs]) (new-platform)
+- 为服务调用事件添加上下文 ([@balloob] - [#21181])
+- 为已关闭的灯光暴露 effect_list 属性 ([@OleksandrBerchenko] - [#20750])
+- Philips Hue：添加桥接器更新提示 ([@starkillerOG] - [#21119]) ([hue docs])
+- 将 crimereports 升级至 1.0.1 ([@fabaff] - [#21187]) ([sensor.crimereports docs])
+- Netatmo，回应 #20755 中的评论 ([@danielperna84] - [#21157]) ([netatmo docs])
+- 使用 const.py 中的常量 ([@fabaff] - [#21068]) ([insteon docs]) ([knx docs]) ([raspihats docs]) ([light.rpi_gpio_pwm docs]) ([sensor.etherscan docs]) ([sensor.ripple docs]) ([sensor.sochain docs])
+- 将 Synology SRM 依赖升级至 0.0.6 版本 ([@aerialls] - [#21212]) ([device_tracker docs])
+- 将 numpy 升级至 1.16.1 ([@fabaff] - [#21190]) ([binary_sensor.trend docs]) ([image_processing.tensorflow docs]) ([sensor.pollen docs])
+- 修复 Homematic IP Cloud 配置 ([@bauerj] - [#21202]) ([homematicip_cloud docs])
+- 添加 yeelight 流程动作支持 ([@zewelor] - [#21195]) ([light.yeelight docs]) (breaking change)
+- 修复构建 ([@balloob] - [#21229])
+- 将 pyhomematic 更新至 0.1.56 ([@danielperna84] - [#21227]) ([homematic docs])
+- 将自己添加为 integration sensor 和 utility_meter 的代码所有者 ([@dgomes] - [#21226])
+- 为小米吸尘器添加区域和清扫次数 ([@marcogazzola] - [#19777]) ([vacuum.xiaomi_miio docs])
+- 升级 zigpy ([@damarco] - [#21203]) ([zha docs])
+- 在 luci 设备追踪器中支持 OpenWRT 18.06 ([@fbradyirl] - [#21236]) ([device_tracker docs])
+- 从正则表达式中移除约束 ([@balloob] - [#21239])
+- 将 opensensemap-api 升级至 0.1.4 ([@fabaff] - [#21240]) ([air_quality docs])
+- 为 Point 添加报警触发支持 ([@fredrike] - [#21207]) ([point docs])
+- 防止自定义组件的部分覆盖 ([@balloob] - [#21070]) (breaking change)
+- 正确检测在 HA 重启期间离线的设备 ([@OleksandrBerchenko] - [#20933]) ([device_tracker docs])
+- 更新 rova 组件，为门牌号添加后缀 ([@GidoHakvoort] - [#21182]) ([sensor.rova docs])
+- 为 Ubee 路由器添加设备追踪器支持 ([@mzdrale] - [#19586]) ([device_tracker docs]) (new-platform)
+- 账户特定的 cookies 文件以支持多账户 ([@ToSa27] - [#19811]) ([device_tracker docs])
+- 添加对 TP-Link 开关、灯泡和调光器自动发现的支持 ([@rytilahti] - [#18091]) ([tplink docs]) ([light.tplink docs]) ([switch.tplink docs]) (breaking change)
+- 版本升级：python-anthemav 至 v1.1.9 ([@nugget] - [#21273]) ([media_player.anthemav docs])
+- 不对内部加载的组件发出警告 ([@balloob] - [#21287])
+- 移除索引 ([@fabaff] - [#21304])
+- 将自己添加为 Freebox 组件的代码所有者 ([@SNoof85] - [#21288])
 - Nissanleaf ([@filcole] - [#21145]) ([nissan_leaf docs]) (new-platform)
-- Config entry options ([@Kane610] - [#18929]) ([deconz docs])
-- Enhance SmartThings component subscription ([@andrewsayre] - [#21124]) ([smartthings docs]) (breaking change) (new-feature)
-- Add more ads plc types ([@philipperequile] - [#19801]) ([ads docs])
-- Add note to issue template regarding iOS issues ([@robbiet480] - [#21342])
-- Allow google home component device tracker to be optional ([@dshokouhi] - [#21335]) (googlehome docs)
-- Add LCN cover platform ([@alengwenus] - [#20288]) ([lcn docs]) ([cover.lcn docs]) (new-platform)
-- Add location to Norway airquality ([@Danielhiversen] - [#21347]) ([air_quality docs]) ([weather.met docs])
-- Updated pyvlx from 0.2.8 to 0.2.9. This version has slightly improved logging ([@Julius2342] - [#21349]) ([velux docs])
-- Update buienradar.py ([@hmmbob] - [#21351]) ([sensor.buienradar docs])
-- Fixes the sensor.filter outlier filter (handle step-changes correctly) ([@siberx] - [#21332]) ([sensor.filter docs])
-- Allows the utility_meter to net meter rather than only allow increases. ([@JBassett] - [#21204]) ([utility_meter docs])
-- implementing freedaily mode ([@tmechen] - [#21314]) ([weather.openweathermap docs])
-- Add voltage per phase ([@leeuwte] - [#21319]) ([sensor.dsmr docs])
-- Add conf_key check for LCN platform load ([@alengwenus] - [#21354]) ([lcn docs])
-- Update luci device tracker ([@fbradyirl] - [#21321]) ([device_tracker docs])
-- Support the person component in Prometheus ([@mitchellrj] - [#21363]) ([prometheus docs])
-- Update Starling Bank Integration to v2 API ([@Dullage] - [#21358]) ([sensor.starlingbank docs])
-- Split out iperf3 into a component with a sensor platform ([@rohankapoorcom] - [#21138]) ([iperf3 docs]) ([sensor.iperf3 docs]) (breaking change) (new-platform)
-- Add custom and zone cleaning to Neato Vacuums ([@RomRider] - [#20779]) ([neato docs])
-- Add initial support for Sony SDCP projector control ([@alistairg] - [#20269]) ([switch.sony_projector docs]) (new-platform)
-- Check for attribute existence for HS220 support ([@rytilahti] - [#21309]) ([tplink docs])
-- Generate new Discogs sensors + fix scan interval ([@thibmaek] - [#19443]) ([sensor.discogs docs])
-- Update panasonic_viera.py ([@Tony763] - [#21365]) ([media_player.panasonic_viera docs])
-- Handle connection issue for netatmo ([@Danielhiversen] - [#21346]) ([netatmo docs])
-- Refactoring. Moved LCN constants to const.py ([@alengwenus] - [#21376]) ([lcn docs]) (new-platform)
-- Clean up owntracks tests ([@MartinHjelmare] - [#21378])
-- Remove the google travel time update service ([@rohankapoorcom] - [#21153]) ([sensor.google_travel_time docs]) (breaking change)
-- SmartThings Lock platform state attributes enhancement ([@andrewsayre] - [#21379]) ([smartthings docs]) (new-feature)
-- Upgrade shodan to 1.11.0 ([@fabaff] - [#21384]) ([sensor.shodan docs])
-- Update ordering ([@fabaff] - [#21377]) ([modbus docs])
-- Bump nessclient version to 0.9.10 ([@nickw444] - [#21388]) ([ness_alarm docs])
-- Handle capitalized HomeKit property names ([@koreth] - [#21382]) ([homekit_controller docs])
-- Update WazeTravelSensor to 0.9 ([@hmmbob] - [#21130]) ([sensor.waze_travel_time docs])
-- Clean up geofency test ([@MartinHjelmare] - [#21397])
-- Clean up locative tests ([@MartinHjelmare] - [#21400])
-- Add Sonos discovery of multiple households ([@amelchio] - [#21337]) ([sonos docs])
-- Philips js state ([@elupus] - [#21407]) ([media_player.philips_js docs])
-- Add ADB server functionality to Fire TV ([@JeffLIrion] - [#21221]) ([media_player.firetv docs]) (breaking change)
-- Upgrade pytest to 4.3.0 ([@scop] - [#21412])
-- Upgrade mypy to 0.670 ([@scop] - [#20934])
-- Update pylinky ([@tiste] - [#21416])
-- Mark water_heater as significant domain ([@elupus] - [#21390]) ([history docs])
-- Add power and energy attributes to SmartThings switch ([@andrewsayre] - [#21375]) ([smartthings docs]) (new-feature)
-- Add SmartThings Cover platform and add cover device classes ([@andrewsayre] - [#21192]) ([cover docs]) ([smartthings docs]) (breaking change) (new-platform)
-- Add ESPHome User-Defined Services ([@OttoWinter] - [#21409]) ([esphome docs])
-- Handle GA Disconnect intent ([@balloob] - [#21387]) ([google_assistant docs])
-- Fix double events on Lutron Pico keypads ([@koreth] - [#21408]) ([lutron docs])
-- Fix Sonos snapshot/restore ([@amelchio] - [#21411]) ([sonos docs])
-- Increase travis timeout ([@andrewsayre] - [#21447])
-- Rewrite of Toon component ([@frenck] - [#21186]) ([toon docs]) (breaking change) (new-platform)
-- Check if a script requirement is available before install ([@kellerza] - [#20517])
-- Add timeout option to sensor.rest and binary_sensor.rest. ([@glogiotatidis] - [#20065]) ([binary_sensor.rest docs]) ([sensor.rest docs])
-- Clean up codeowners file ([@amelchio] - [#21442])
-- Upgrade flake8 to 3.7.7 ([@scop] - [#21452])
-- Clean up ZHA post rewrite ([@dmulcahey] - [#21448]) ([zha docs])
-- Add friendly name to devices in the device registry ([@dmulcahey] - [#21318]) ([config docs])
-- Fix ESPHome nodes being auto-added without user confirmation ([@OttoWinter] - [#21444]) ([esphome docs])
-- Fix for Snips platform update that breaks hermes api. ([@ptc] - [#21443]) ([snips docs])
-- Remove launching a server in a test ([@balloob] - [#21445])
-- Add SmartThings Scene platform ([@andrewsayre] - [#21405]) ([smartthings docs]) (new-platform)
-- Adjust GTFS dates when crossing midnight ([@renemarc] - [#20916]) ([sensor.gtfs docs])
-- Reddit Sensor ([@ljmerza] - [#21344]) ([sensor.reddit docs]) (new-platform)
-- Add config for trusted networks auth provider ([@awarecan] - [#21111]) (breaking change)
-- Add HomematicIP HmIP-OC8 module ([@mxworm] - [#21401]) ([homematicip_cloud docs])
-- Added new econet states ([@w1ll1am23] - [#21420]) ([water_heater docs])
-- Comment out bluepy libraries from requirements_all.txt ([@Danielhiversen] - [#20856]) ([switch.switchbot docs]) ([switch.switchmate docs])
-- Update sensor.nmbs to support vias better + show on map ([@thibmaek] - [#20063]) ([sensor.nmbs docs])
-- Add mitemp bt sensor device class ([@blackray12] - [#20293]) ([sensor.mitemp_bt docs])
-- Add Somfy IO Garage door ([@dfournie] - [#21320]) ([tahoma docs])
-- Add person support for Waze Travel Time ([@Petro31] - [#21471]) ([sensor.waze_travel_time docs])
-- Add cpu_use_percent as a new resource to the Glances sensor. ([@kevintuhumury] - [#21455]) ([sensor.glances docs])
-- Added a digit for precipitation ([@helto4real] - [#21439]) ([smhi docs])
-- Upgrade bcrypt to 3.1.6 ([@fabaff] - [#21476])
-- Upgrade shodan to 1.11.1 ([@fabaff] - [#21478]) ([sensor.shodan docs])
-- Upgrade astral to 1.10.1 ([@fabaff] - [#21474])
-- Refactor async_turn_on() for ZHA Light. ([@Adminiuga] - [#21156]) ([zha docs])
-- Add device_info to enable HA-devices for Homematic IP ([@SukramJ] - [#21241]) ([homematicip_cloud docs])
-- Fire events when Google Assistant commands come in #15139 ([@Swamp-Ig] - [#20204]) ([google_assistant docs])
-- pylint 2.3.0 ([@Danielhiversen] - [#21485])
-- HomeMatic: Add error-attribute ([@dagobert] - [#21009]) ([homematic docs]) (breaking change)
-- Avoid unnecessary commands in Vizio update function ([@JeffLIrion] - [#20867])
-- Upgrade pyairvisual to 3.0.1 ([@bachya] - [#21512]) ([sensor.airvisual docs])
-- Bump simplisafe-python to 3.4.1 ([@bachya] - [#21511]) ([simplisafe docs])
-- Upgrade aioambient to 0.1.3 ([@bachya] - [#21510]) ([ambient_station docs])
-- Upgrade tibber lib ([@Danielhiversen] - [#21486]) ([tibber docs])
-- ness_alarm: Bump nessclient version to 0.9.13 ([@nickw444] - [#21466]) ([ness_alarm docs])
-- Bump ihc to 2.3.0 ([@msvinth] - [#21494]) ([ihc docs])
-- Changed source priority for Person ([@gorynychzmey] - [#21479])
-- Add PLATFORM_SCHEMA_BASE to telegram_bot component ([@veleek] - [#21155]) ([telegram_bot docs]) (beta fix)
-- Add watchdog to Ambient PWS ([@bachya] - [#21507]) ([ambient_station docs]) (beta fix)
-- Improve new Sonos snapshot/restore ([@amelchio] - [#21509]) ([sonos docs]) (beta fix)
-- Fix lint ([@balloob] - [#21520]) ([person docs]) ([sensor.airvisual docs]) (beta fix)
-- Only use a single store instance ([@balloob] - [#21521]) ([frontend docs]) (beta fix)
-- Allow skip-pip applied to HA core ([@awarecan] - [#21527]) (beta fix)
-- Updated variable name for readability ([@gorynychzmey] - [#21528]) ([person docs]) (beta fix)
-- Add missing retain option to mqtt.climate configuration schema ([@emontnemery] - [#21536]) ([mqtt docs]) (beta fix)
-- Fix warning ([@awarecan] - [#21538]) ([http docs]) (beta fix)
-- Fix incorrect pyairvisual call ([@bachya] - [#21542]) ([sensor.airvisual docs]) (beta fix)
-- mobile_app component ([@robbiet480] - [#21475]) ([mobile_app docs]) (beta fix) (new-platform)
-- Make time trigger data trigger.now local ([@emontnemery] - [#21544]) (beta fix)
-- Bump zigpy-deconz ([@damarco] - [#21566]) ([zha docs]) (beta fix)
-- Re-thrown exception occurred in the blocking service call ([@awarecan] - [#21573]) ([websocket_api docs]) (beta fix)
-- Upgrade PyXiaomiGateway library ([@Danielhiversen] - [#21582]) ([xiaomi_aqara docs]) (beta fix)
-- Log exception occurred in WS service call command ([@awarecan] - [#21584]) ([websocket_api docs]) (beta fix)
-- Word the tplink deprecation warning more strongly ([@amelchio] - [#21586]) ([tplink docs]) (beta fix)
-- Handle when installed app has already been removed ([@andrewsayre] - [#21595]) ([smartthings docs]) (beta fix)
-- Resolve race condition when HA auth provider is loading ([@awarecan] - [#21619]) (beta fix)
-- Upgrade pysonos to 0.0.8 ([@amelchio] - [#21624]) ([sonos docs]) (beta fix)
-- Fix calc next ([@balloob] - [#21630]) (beta fix)
-- Cast displaytime to int for JSON RPC ([@GGeezes] - [#21649]) ([notify docs]) (beta fix)
-- :shirt: Corrects unit of measurement symbol for Watt ([@frenck] - [#21654]) ([toon docs]) (beta fix)
-- Rename Google Assistant evenets ([@balloob] - [#21655]) ([google_assistant docs]) (beta fix)
-- :ambulance: Fixes Toon doing I/O in coroutines ([@frenck] - [#21657]) ([toon docs]) (beta fix)
-- Upgrade toonapilib to 3.1.0 ([@frenck] - [#21661]) ([toon docs]) (beta fix)
-- Avoid recorder thread crashing ([@balloob] - [#21668]) (beta fix)
-- check we have a tb ([@dgomes] - [#21670]) ([system_log docs]) (beta fix)
-- Fix ADS race condition ([@carstenschroeder] - [#21677]) ([ads docs]) (beta fix)
-- resync hass that changes have occurred ([@fredrike] - [#21705]) ([tellduslive docs]) (beta fix)
-- Upgrade toonapilib to 3.2.1 ([@frenck] - [#21706]) ([toon docs]) (beta fix)
+- 配置条目选项 ([@Kane610] - [#18929]) ([deconz docs])
+- 增强 SmartThings 组件订阅 ([@andrewsayre] - [#21124]) ([smartthings docs]) (breaking change) (new-feature)
+- 添加更多 ads plc 类型 ([@philipperequile] - [#19801]) ([ads docs])
+- 在问题模板中添加关于 iOS 问题的说明 ([@robbiet480] - [#21342])
+- 允许 google home 组件的设备追踪器为可选 ([@dshokouhi] - [#21335]) (googlehome docs)
+- 添加 LCN 窗帘平台 ([@alengwenus] - [#20288]) ([lcn docs]) ([cover.lcn docs]) (new-platform)
+- 为挪威空气质量添加位置 ([@Danielhiversen] - [#21347]) ([air_quality docs]) ([weather.met docs])
+- 将 pyvlx 从 0.2.8 更新至 0.2.9。此版本略微改进了日志记录 ([@Julius2342] - [#21349]) ([velux docs])
+- 更新 buienradar.py ([@hmmbob] - [#21351]) ([sensor.buienradar docs])
+- 修复 sensor.filter 离群值过滤器（正确处理阶跃变化） ([@siberx] - [#21332]) ([sensor.filter docs])
+- 允许 utility_meter 进行净值计量，而不仅允许递增。 ([@JBassett] - [#21204]) ([utility_meter docs])
+- 实现 freedaily 模式 ([@tmechen] - [#21314]) ([weather.openweathermap docs])
+- 添加每相电压 ([@leeuwte] - [#21319]) ([sensor.dsmr docs])
+- 为 LCN 平台加载添加 conf_key 检查 ([@alengwenus] - [#21354]) ([lcn docs])
+- 更新 luci 设备追踪器 ([@fbradyirl] - [#21321]) ([device_tracker docs])
+- 在 Prometheus 中支持 person 组件 ([@mitchellrj] - [#21363]) ([prometheus docs])
+- 将 Starling Bank 集成更新至 v2 API ([@Dullage] - [#21358]) ([sensor.starlingbank docs])
+- 将 iperf3 拆分为一个带有传感器平台的组件 ([@rohankapoorcom] - [#21138]) ([iperf3 docs]) ([sensor.iperf3 docs]) (breaking change) (new-platform)
+- 为 Neato 吸尘器添加自定义和区域清扫 ([@RomRider] - [#20779]) ([neato docs])
+- 添加对 Sony SDCP 投影仪控制的初始支持 ([@alistairg] - [#20269]) ([switch.sony_projector docs]) (new-platform)
+- 检查属性是否存在以支持 HS220 ([@rytilahti] - [#21309]) ([tplink docs])
+- 生成新的 Discogs 传感器 + 修复扫描间隔 ([@thibmaek] - [#19443]) ([sensor.discogs docs])
+- 更新 panasonic_viera.py ([@Tony763] - [#21365]) ([media_player.panasonic_viera docs])
+- 处理 netatmo 的连接问题 ([@Danielhiversen] - [#21346]) ([netatmo docs])
+- 重构。将 LCN 常量移至 const.py ([@alengwenus] - [#21376]) ([lcn docs]) (new-platform)
+- 清理 owntracks 测试 ([@MartinHjelmare] - [#21378])
+- 移除 google travel time 更新服务 ([@rohankapoorcom] - [#21153]) ([sensor.google_travel_time docs]) (breaking change)
+- SmartThings 锁平台状态属性增强 ([@andrewsayre] - [#21379]) ([smartthings docs]) (new-feature)
+- 将 shodan 升级至 1.11.0 ([@fabaff] - [#21384]) ([sensor.shodan docs])
+- 更新排序 ([@fabaff] - [#21377]) ([modbus docs])
+- 将 nessclient 版本升级至 0.9.10 ([@nickw444] - [#21388]) ([ness_alarm docs])
+- 处理大写的 HomeKit 属性名 ([@koreth] - [#21382]) ([homekit_controller docs])
+- 将 WazeTravelSensor 更新至 0.9 ([@hmmbob] - [#21130]) ([sensor.waze_travel_time docs])
+- 清理 geofency 测试 ([@MartinHjelmare] - [#21397])
+- 清理 locative 测试 ([@MartinHjelmare] - [#21400])
+- 添加 Sonos 对多户家庭的发现 ([@amelchio] - [#21337]) ([sonos docs])
+- Philips js 状态 ([@elupus] - [#21407]) ([media_player.philips_js docs])
+- 为 Fire TV 添加 ADB 服务器功能 ([@JeffLIrion] - [#21221]) ([media_player.firetv docs]) (breaking change)
+- 将 pytest 升级至 4.3.0 ([@scop] - [#21412])
+- 将 mypy 升级至 0.670 ([@scop] - [#20934])
+- 更新 pylinky ([@tiste] - [#21416])
+- 将 water_heater 标记为重要领域 ([@elupus] - [#21390]) ([history docs])
+- 为 SmartThings 开关添加功率和电量属性 ([@andrewsayre] - [#21375]) ([smartthings docs]) (new-feature)
+- 添加 SmartThings 窗帘平台并添加窗帘设备类 ([@andrewsayre] - [#21192]) ([cover docs]) ([smartthings docs]) (breaking change) (new-platform)
+- 添加 ESPHome 用户自定义服务 ([@OttoWinter] - [#21409]) ([esphome docs])
+- 处理 GA 断开连接意图（[@balloob] - [#21387]）（[google_assistant docs]）
+- 修复 Lutron Pico 键盘的双重事件（[@koreth] - [#21408]）（[lutron docs]）
+- 修复 Sonos 快照/恢复（[@amelchio] - [#21411]）（[sonos docs]）
+- 增加 travis 超时（[@andrewsayre] - [#21447]）
+- 重写 Toon 组件（[@frenck] - [#21186]）（[toon docs]）（破坏性变更）（新平台）
+- 在安装前检查脚本依赖是否可用（[@kellerza] - [#20517]）
+- 为 sensor.rest 和 binary_sensor.rest 添加超时选项。（[@glogiotatidis] - [#20065]）（[binary_sensor.rest docs]）（[sensor.rest docs]）
+- 清理 codeowners 文件（[@amelchio] - [#21442]）
+- 将 flake8 升级到 3.7.7（[@scop] - [#21452]）
+- 清理 ZHA 重写后的代码（[@dmulcahey] - [#21448]）（[zha docs]）
+- 在设备注册表中为设备添加友好名称（[@dmulcahey] - [#21318]）（[config docs]）
+- 修复 ESPHome 节点未经用户确认即被自动添加的问题（[@OttoWinter] - [#21444]）（[esphome docs]）
+- 修复 Snips 平台更新导致 hermes api 损坏的问题。（[@ptc] - [#21443]）（[snips docs]）
+- 移除在测试中启动服务器的操作（[@balloob] - [#21445]）
+- 添加 SmartThings 场景平台（[@andrewsayre] - [#21405]）（[smartthings docs]）（新平台）
+- 跨越午夜时调整 GTFS 日期（[@renemarc] - [#20916]）（[sensor.gtfs docs]）
+- Reddit 传感器（[@ljmerza] - [#21344]）（[sensor.reddit docs]）（新平台）
+- 为可信网络认证提供程序添加配置（[@awarecan] - [#21111]）（破坏性变更）
+- 添加 HomematicIP HmIP-OC8 模块（[@mxworm] - [#21401]）（[homematicip_cloud docs]）
+- 添加新的 econet 状态（[@w1ll1am23] - [#21420]）（[water_heater docs]）
+- 在 requirements_all.txt 中注释掉 bluepy 库（[@Danielhiversen] - [#20856]）（[switch.switchbot docs]）（[switch.switchmate docs]）
+- 更新 sensor.nmbs 以更好地支持途经点并在地图上显示（[@thibmaek] - [#20063]）（[sensor.nmbs docs]）
+- 为 mitemp bt 传感器添加设备类别（[@blackray12] - [#20293]）（[sensor.mitemp_bt docs]）
+- 添加 Somfy IO 车库门（[@dfournie] - [#21320]）（[tahoma docs]）
+- 为 Waze Travel Time 添加对 person 的支持（[@Petro31] - [#21471]）（[sensor.waze_travel_time docs]）
+- 为 Glances 传感器添加 cpu_use_percent 作为新资源。（[@kevintuhumury] - [#21455]）（[sensor.glances docs]）
+- 为降水量添加一位小数（[@helto4real] - [#21439]）（[smhi docs]）
+- 将 bcrypt 升级到 3.1.6（[@fabaff] - [#21476]）
+- 将 shodan 升级到 1.11.1（[@fabaff] - [#21478]）（[sensor.shodan docs]）
+- 将 astral 升级到 1.10.1（[@fabaff] - [#21474]）
+- 重构 ZHA 灯光的 async_turn_on()。（[@Adminiuga] - [#21156]）（[zha docs]）
+- 为 Homematic IP 添加 device_info 以启用 HA 设备（[@SukramJ] - [#21241]）（[homematicip_cloud docs]）
+- 当 Google Assistant 命令传入时触发事件 #15139（[@Swamp-Ig] - [#20204]）（[google_assistant docs]）
+- pylint 2.3.0（[@Danielhiversen] - [#21485]）
+- HomeMatic：添加 error 属性（[@dagobert] - [#21009]）（[homematic docs]）（破坏性变更）
+- 避免 Vizio 更新函数中的不必要命令（[@JeffLIrion] - [#20867]）
+- 将 pyairvisual 升级到 3.0.1（[@bachya] - [#21512]）（[sensor.airvisual docs]）
+- 将 simplisafe-python 升级到 3.4.1（[@bachya] - [#21511]）（[simplisafe docs]）
+- 将 aioambient 升级到 0.1.3（[@bachya] - [#21510]）（[ambient_station docs]）
+- 升级 tibber 库（[@Danielhiversen] - [#21486]）（[tibber docs]）
+- ness_alarm：将 nessclient 版本升级到 0.9.13（[@nickw444] - [#21466]）（[ness_alarm docs]）
+- 将 ihc 升级到 2.3.0（[@msvinth] - [#21494]）（[ihc docs]）
+- 更改 Person 的来源优先级（[@gorynychzmey] - [#21479]）
+- 为 telegram_bot 组件添加 PLATFORM_SCHEMA_BASE（[@veleek] - [#21155]）（[telegram_bot docs]）（测试版修复）
+- 为 Ambient PWS 添加看门狗（[@bachya] - [#21507]）（[ambient_station docs]）（测试版修复）
+- 改进新的 Sonos 快照/恢复（[@amelchio] - [#21509]）（[sonos docs]）（测试版修复）
+- 修复 lint（[@balloob] - [#21520]）（[person docs]）（[sensor.airvisual docs]）（测试版修复）
+- 仅使用单个 store 实例（[@balloob] - [#21521]）（[frontend docs]）（测试版修复）
+- 允许将 skip-pip 应用于 HA 核心（[@awarecan] - [#21527]）（测试版修复）
+- 更改变量名以提高可读性（[@gorynychzmey] - [#21528]）（[person docs]）（测试版修复）
+- 在 mqtt.climate 配置模式中添加缺失的 retain 选项（[@emontnemery] - [#21536]）（[mqtt docs]）（测试版修复）
+- 修复警告（[@awarecan] - [#21538]）（[http docs]）（测试版修复）
+- 修复错误的 pyairvisual 调用（[@bachya] - [#21542]）（[sensor.airvisual docs]）（测试版修复）
+- mobile_app 组件（[@robbiet480] - [#21475]）（[mobile_app docs]）（测试版修复）（新平台）
+- 使时间触发器的 trigger.now 数据为本地时间（[@emontnemery] - [#21544]）（测试版修复）
+- 升级 zigpy-deconz（[@damarco] - [#21566]）（[zha docs]）（测试版修复）
+- 重新抛出阻塞式服务调用中发生的异常（[@awarecan] - [#21573]）（[websocket_api docs]）（测试版修复）
+- 升级 PyXiaomiGateway 库（[@Danielhiversen] - [#21582]）（[xiaomi_aqara docs]）（测试版修复）
+- 记录 WS 服务调用命令中发生的异常（[@awarecan] - [#21584]）（[websocket_api docs]）（测试版修复）
+- 更强烈地表述 tplink 弃用警告（[@amelchio] - [#21586]）（[tplink docs]）（测试版修复）
+- 处理已安装应用已被移除的情况（[@andrewsayre] - [#21595]）（[smartthings docs]）（测试版修复）
+- 解决 HA 认证提供程序加载时的竞态条件（[@awarecan] - [#21619]）（测试版修复）
+- 将 pysonos 升级到 0.0.8（[@amelchio] - [#21624]）（[sonos docs]）（测试版修复）
+- 修复 calc next（[@balloob] - [#21630]）（测试版修复）
+- 为 JSON RPC 将 displaytime 转换为 int（[@GGeezes] - [#21649]）（[notify docs]）（测试版修复）
+- :shirt: 修正瓦特的单位符号（[@frenck] - [#21654]）（[toon docs]）（测试版修复）
+- 重命名 Google Assistant 事件（[@balloob] - [#21655]）（[google_assistant docs]）（测试版修复）
+- :ambulance: 修复 Toon 在协程中进行 I/O 的问题（[@frenck] - [#21657]）（[toon docs]）（测试版修复）
+- 将 toonapilib 升级到 3.1.0（[@frenck] - [#21661]）（[toon docs]）（测试版修复）
+- 避免记录器线程崩溃（[@balloob] - [#21668]）（测试版修复）
+- 检查我们是否有 tb（[@dgomes] - [#21670]）（[system_log docs]）（测试版修复）
+- 修复 ADS 竞态条件（[@carstenschroeder] - [#21677]）（[ads docs]）（测试版修复）
+- 重新同步 hass 以反映已发生的更改（[@fredrike] - [#21705]）（[tellduslive docs]）（测试版修复）
+- 将 toonapilib 升级到 3.2.1（[@frenck] - [#21706]）（[toon docs]）（测试版修复）
 
 [#18091]: https://github.com/home-assistant/home-assistant/pull/18091
 [#18404]: https://github.com/home-assistant/home-assistant/pull/18404

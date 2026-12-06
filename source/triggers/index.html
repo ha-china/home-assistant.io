@@ -5,17 +5,16 @@ feedback: false
 regenerate: false
 toc: true
 ---
-
 {%- assign all_triggers = site.triggers | sort: 'trigger' -%}
 
 <p>
-  Triggers are what start an automation. They react when something specific happens in your home, like a light turning on, a door opening, or the sun setting. They don't keep checking whether something is true. When a trigger reacts, the automation checks its conditions and, if they are met, runs its actions.
+  触发器是启动自动化的机制。它们会在家中发生特定事件时作出反应，例如灯亮起、门被打开或太阳落山。它们不会持续检查某个条件是否为真。当触发器作出反应时，自动化会检查其条件，如果条件满足，则运行其操作。
 </p>
 <p>
-  Browse the full list below, or use the search box to find a specific trigger by name or description. Each trigger has its own page with a step-by-step UI walkthrough, examples, and a complete field reference.
+  浏览下面的完整列表，或使用搜索框按名称或描述查找特定的触发器。每个触发器都有自己的页面，其中包含分步 UI 演练、示例和完整的字段参考。
 </p>
 <p>
-  New to triggers? Read about <a href="/docs/automation/trigger/">triggers in automations</a> to learn how they fit together with conditions and actions.
+  刚接触触发器？阅读<a href="/docs/automation/trigger/">自动化中的触发器</a>，了解它们如何与条件和操作配合使用。
 </p>
 
 <div class="grid">
@@ -23,7 +22,7 @@ toc: true
     <div class="component-search">
       <form onsubmit="event.preventDefault(); return false">
         <input type="text" name="search" id="search" class="search text-input"
-          placeholder="Search triggers..." autofocus />
+          placeholder="搜索触发器..." autofocus />
       </form>
     </div>
   </div>
@@ -31,7 +30,7 @@ toc: true
   <div class="grid__item six-sixths lap-one-whole palm-one-whole">
     <div id="tf-container">
       {%- assign domain_keys = all_triggers | map: 'domain' | uniq | sort -%}
-      {%- comment -%} Show the general Home Assistant group first. {%- endcomment -%}
+      {%- comment -%} 首先显示通用的 Home Assistant 组。 {%- endcomment -%}
       {%- assign ordered_keys = "" | split: "" -%}
       {%- if domain_keys contains "homeassistant" -%}
         {%- assign ordered_keys = ordered_keys | push: "homeassistant" -%}
@@ -67,7 +66,7 @@ toc: true
         {%- endif -%}
       {%- endfor -%}
       <div class="tf-no-results" style="display:none">
-        <div class="alert alert-note"><p class="alert-content">No triggers matching your search.</p></div>
+        <div class="alert alert-note"><p class="alert-content">没有与您的搜索匹配的触发器。</p></div>
       </div>
     </div>
   </div>

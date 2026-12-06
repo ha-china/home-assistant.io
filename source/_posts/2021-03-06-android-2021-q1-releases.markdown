@@ -8,89 +8,88 @@ author: Daniel Shokouhi
 categories: Release-Notes
 og_image: /images/blog/2021-03-06-android-q1-releases/Companion.png
 ---
+大家好！距离我们上次介绍 Android 应用的新功能已经有一段时间了。你可能已经注意到，我们将发布版本号改为与 Home Assistant Core 一致。事实上，我们将尝试让我们的发布与 Core 的发布更加紧密地保持同步。这样我们就能快速支持全新的功能，例如最近发布的 [My Home Assistant](https://my.home-assistant.io)。
 
-Hey everyone! It has been quite some time since we last provided an update on all that is new with the Android app. You may have already noticed that we had changed our release versioning to match that of Home Assistant Core. In fact, we will be attempting to align our releases more closely to Core releases. This way we can start supporting brand new features quickly, like the recently released [My Home Assistant](https://my.home-assistant.io).
+## 安全检查
 
-## Security Check
+自 Home Assistant Core 2021.1.5 起，一些[安全漏洞](https://www.home-assistant.io/blog/2021/01/23/security-disclosure2/)已被修复，所有用户务必将其实例至少更新到该版本。应用现在会每 24 小时进行一次检查，以确保实例至少处于安全警报中提到的版本。每当发布新的安全警报时，此检查都会随之更新。
 
-As of Home Assistant Core 2021.1.5 some [security vulnerabilities](https://www.home-assistant.io/blog/2021/01/23/security-disclosure2/) were fixed and it is very critical that all users update their instances to at least this version. The app will now do a check every 24 hours to ensure that the instance is at least on the release mentioned in the security alert. This check will be updated anytime a new security alert is issued.
+## 位置权限禁用检查
 
-## Location Disabled Check
+某些依赖已连接 WiFi 网络（SSID）的应用功能，不仅要求授予应用位置权限，还要求在设备上启用该权限。否则，应用将无法读取已连接的 SSID，从而影响内部 URL 以及任何基于 WiFi 的传感器的使用。以前，应用会继续运行并静默失败，同时为传感器显示错误数据。虽然应用仍能运行，但某些部分因静默失败而出现了问题。
 
-Certain app features that depend on the connected WiFi network (SSID), require the location permission to not only be granted to the app, but also have it enabled on the device. Without this, the app is unable to read the connected SSID, impacting usage of the Internal URL and any WiFi based sensors. Previously, the application would continue to function and silently fail while showing bad data for the sensors. Although the application still worked, certain parts were found to be buggy as a result of the silent failure.
-
-Starting in android-2021.1, the app was showing a prompt before a user was able to interact with the Home Assistant frontend. We received feedback that users found this pop-up to be too intrusive. Starting `android-2021.2`, this pop-up has been converted to a persistent Android notification with its own notification channel. This allows the user to fully control how it is displayed on the device, including turning the channel off. The new channel name for this notification is `Location disabled`.
+从 android-2021.1 开始，应用会在用户与 Home Assistant 前端交互之前显示一个提示。我们收到反馈，用户认为这个弹窗过于打扰。从 `android-2021.2` 开始，该弹窗已改为一条持久的 Android 通知，并拥有独立的通知渠道。这让用户可以完全控制它在设备上的显示方式，包括关闭该渠道。此通知的新渠道名称为 `Location disabled`。
 
 <p class='img'>
 <img src='/images/blog/2021-03-06-android-q1-releases/location_disabled.png' alt='Screenshot of the location disabled notification'></a>
-Screenshot of the location disabled notification.
+位置权限禁用通知的截图。
 </p>
 
-## High Accuracy Mode
+## 高精度模式
 
-High accuracy mode is a new feature in android-2021.2 to allow users to get much faster location updates at the cost of additional battery drain. Background location updates typically get reported every 30 seconds to a few minutes. This new feature allows the user to specify the update interval that defaults to every 5 seconds. When enabled, a persistent notification will be displayed containing some location data. This feature is an enhancement to the Background Location sensor and you can access it from the sensor settings screen. You can also control this feature via a new notification command to enable/disable it on the fly. You can learn more about this feature in the [documentation](https://companion.home-assistant.io/docs/core/location#high-accuracy-mode).
+高精度模式是 android-2021.2 中的新功能，让用户能够以额外的电池消耗为代价获得更快的定位更新。后台定位更新通常每 30 秒到几分钟上报一次。这个新功能允许用户指定更新间隔，默认为每 5 秒。启用后，将显示一条包含部分位置数据的持久通知。此功能是对后台位置传感器的增强，你可以从传感器设置界面访问它。你还可以通过一个新的通知命令来即时启用/禁用此功能。你可以在[文档](https://companion.home-assistant.io/docs/core/location#high-accuracy-mode)中了解更多关于此功能的信息。
 
 <p class='img'>
 <img src='/images/blog/2021-03-06-android-q1-releases/high_accuracy.png' alt='Screenshot of the high accuracy mode notification'></a>
-Screenshot of the high accuracy mode notification.
+高精度模式通知的截图。
 </p>
 
-## New Sensors
+## 新传感器
 
-We have several new sensors to welcome to the app, all of which are disabled by default:
+我们为应用带来了几个新传感器，它们默认都是禁用的：
 
-- [Active Notifications](https://companion.home-assistant.io/docs/core/sensors#active-notification) - The total count of active notifications visible to the user. Attributes will include all notification data.
+- [活动通知](https://companion.home-assistant.io/docs/core/sensors#active-notification) - 用户可见的活动通知总数。属性将包含所有通知数据。
 
-- [App Data Sensors](https://companion.home-assistant.io/docs/core/sensors#app-data-sensors) - Sensors to determine how much data the app has used since the last device reboot.
+- [应用数据传感器](https://companion.home-assistant.io/docs/core/sensors#app-data-sensors) - 用于确定自上次设备重启以来应用使用了多少数据的传感器。
 
-- [App Importance Sensor](https://companion.home-assistant.io/docs/core/sensors#app-importance-sensor) - A sensor to determine if the app is in the `foreground`, `background` or any other importance level.
+- [应用重要性传感器](https://companion.home-assistant.io/docs/core/sensors#app-importance-sensor) - 用于确定应用处于 `foreground`、`background` 还是任何其他重要性级别的传感器。
 
-- [App Memory Sensor](https://companion.home-assistant.io/docs/core/sensors#app-memory-sensor) - A sensor to determine how much memory is used by the app.
+- [应用内存传感器](https://companion.home-assistant.io/docs/core/sensors#app-memory-sensor) - 用于确定应用使用了多少内存的传感器。
 
-- [App Usage sensors](https://companion.home-assistant.io/docs/core/sensors#app-usage-sensors) - Sensors to help users troubleshoot if the app is considered inactive and the current app standby bucket.
+- [应用使用情况传感器](https://companion.home-assistant.io/docs/core/sensors#app-usage-sensors) - 帮助用户排查应用是否被视为不活跃以及当前应用待机分组的传感器。
 
-- [BLE Transmitter Sensor](https://companion.home-assistant.io/docs/core/sensors#bluetooth-sensors) - A sensor to control whether or not the app is actively sending out a beacon to provide support for services like [Room Assistant](https://www.room-assistant.io/).
+- [BLE 发射器传感器](https://companion.home-assistant.io/docs/core/sensors#bluetooth-sensors) - 用于控制应用是否主动发送信标，以支持 [Room Assistant](https://www.room-assistant.io/) 等服务的传感器。
 
-- [Sleep Sensors](https://companion.home-assistant.io/docs/core/sensors#activity-sensors) - Sensors based on a new API provided by Google for devices running the full version. These sensors can be used to determine if the user is sleeping or not. The sensors update when we get data from Google so don't expect them to update as soon as you fall asleep.
+- [睡眠传感器](https://companion.home-assistant.io/docs/core/sensors#activity-sensors) - 基于 Google 为运行完整版本的设备提供的新 API 的传感器。这些传感器可用于确定用户是否正在睡觉。传感器会在我们从 Google 获取到数据时更新，所以不要指望你一入睡它们就立即更新。
 
 
-## Notification Enhancements
+## 通知增强
 
-There have been several additions and improvements to notifications:
+通知方面有多项新增和改进：
 
-- Controlling Bluetooth
-- Broadcast intent command has been updated to allow the user to send intent extras
-- A command to launch activities, see [below](#intents-and-activities) for more details
-- A new command to launch the application to any dashboard or view without needing to click on anything
-- A new actionable notification type `REPLY` which will add a reply button to the notification and the response will be sent back in the `mobile_app_notification_action` event
-- A command to control whether or not the BLE transmitter sensor is enabled
+- 控制 Bluetooth
+- 广播 intent 命令已更新，允许用户发送 intent extras
+- 启动 activity 的命令，详见[下文](#intents-and-activities)
+- 一个新命令，可直接启动应用并跳转到任意仪表盘或视图，无需点击任何内容
+- 一种新的可操作通知类型 `REPLY`，它会在通知上添加回复按钮，回复内容将通过 `mobile_app_notification_action` 事件发回
+- 用于控制 BLE 发射器传感器是否启用的命令
 
-## Intents and Activities
+## Intent 与 Activity
 
-We have made several enhancements to further integrate Home Assistant into the Android ecosystem. First and foremost, the [Last Update Trigger sensor](https://companion.home-assistant.io/docs/core/sensors#last-update-trigger-sensor) was updated in 2021.2 to allow users to register for any intent that they want. [Intents](https://developer.android.com/guide/components/intents-filters) are a way for applications to communicate with another so they can send data back and forth. In fact the app itself uses many intents provided by Android, which is why certain sensors update faster than others. This means that users can now get data from apps that have an Intent API. You will need to know the intent action string that you wish to register for. Once the intent is received the application will fire an event to Home Assistant as `android.intent_received` along with the intent action and any extra data provided by the intent. Personally, I am using my Mi Band 5 with the [Notify for Mi Band](https://play.google.com/store/apps/details?id=com.mc.miband1) application that sends out intents for when I have fallen asleep, my step count or even my heart rate.
+我们进行了多项增强，以进一步将 Home Assistant 融入 Android 生态系统。首先，[最后更新触发器传感器](https://companion.home-assistant.io/docs/core/sensors#last-update-trigger-sensor)在 2021.2 中进行了更新，允许用户注册任意他们想要的 intent。[Intent](https://developer.android.com/guide/components/intents-filters) 是应用程序之间相互通信、来回发送数据的一种方式。事实上，应用本身就使用了 Android 提供的许多 intent，这也是某些传感器比其他传感器更新更快的原因。这意味着用户现在可以从具有 Intent API 的应用获取数据。你需要知道想要注册的 intent action 字符串。一旦接收到 intent，应用将以 `android.intent_received` 的形式向 Home Assistant 触发一个事件，并附带 intent action 以及 intent 提供的任何额外数据。就我个人而言，我将我的小米手环 5 与 [Notify for Mi Band](https://play.google.com/store/apps/details?id=com.mc.miband1) 应用配合使用，该应用会在我入睡、记录步数甚至心率时发送 intent。
 
-A new notification command was added to allow the user to launch an activity on their android device. This command requires a new permission to be granted in order to launch activities from the background, Draw Over Other Apps. The first attempt to use this notification will take the user to the permission page so the user can grant proper access. It is important to note that if the app is not considered active then this permission page will not show up due to missing permissions. Try to test this with the app open or you can grant the permission manually in your device settings. There are lots of use cases for this feature such as being able to launch Google Maps driving mode or even setting an alarm on your device.
+我们新增了一个通知命令，允许用户在其 Android 设备上启动一个 activity。此命令需要授予一项新权限才能从后台启动 activity，即"显示在其他应用上层"。首次使用此通知时，会将用户带到权限页面，以便用户授予相应的访问权限。需要注意的是，如果应用不被视为活跃状态，则由于缺少权限，该权限页面将不会显示。请尝试在应用打开的情况下进行测试，或者你可以在设备设置中手动授予该权限。此功能有很多用例，例如启动 Google Maps 驾驶模式，甚至在设备上设置闹钟。
 
-Unfortunately, it is not so straightforward to determine which intents and activities are supported by applications. You really need to know what to look for and there is not much in terms of documentation here from applications. Try reaching out to the developers of your favorite apps to see if they have any intents to consume. We have provided several live examples in the [companion documentation](https://companion.home-assistant.io/docs/notifications/notification-commands#activity). I have also started a new thread in the forums to maintain a list of all that we can find [here](https://community.home-assistant.io/t/android-intents-sending-receiving-list-starting-activities-too/276192). I will be trying to keep the first post as up to date as possible.
+遗憾的是，要确定应用支持哪些 intent 和 activity 并不简单。你确实需要知道要找什么，而应用在这方面提供的文档并不多。可以尝试联系你喜欢的应用的开发者，看看他们是否有可供使用的 intent。我们在[伴侣应用文档](https://companion.home-assistant.io/docs/notifications/notification-commands#activity)中提供了几个实际示例。我还在论坛开了一个新帖子，以维护我们所能找到的所有内容的列表，见[这里](https://community.home-assistant.io/t/android-intents-sending-receiving-list-starting-activities-too/276192)。我会尽量保持第一篇帖子及时更新。
 
-## Other Enhancements
+## 其他增强
 
-We have also spent time making improvements to all other areas too:
+我们还在其他所有方面进行了改进：
 
-- Support for links from [My Home Assistant](https://my.home-assistant.io)
-- Power menu fixes and enhancements including support for vacuum entities
-- Haptic feedback support in the frontend
-- Overriding certain URL types to launch an application or an intent from the frontend
-- 3 finger swipe down gesture to trigger the [Quick Bar](https://www.home-assistant.io/docs/tools/quick-search/)
+- 支持来自 [My Home Assistant](https://my.home-assistant.io) 的链接
+- 电源菜单的修复和增强，包括对吸尘器实体的支持
+- 前端中的触觉反馈支持
+- 从前端覆盖某些 URL 类型以启动应用或 intent
+- 三指下滑手势以触发[快速栏](https://www.home-assistant.io/docs/tools/quick-search/)
 
 <p class='img'>
 <img src='/images/blog/2021-03-06-android-q1-releases/3_finger_swipe_gesture.gif' alt='3 finger swipe gesture to trigger Quick Bar' height='550'></a>
-3 finger swipe gesture to trigger Quick Bar
+触发快速栏的三指下滑手势
 </p>
 
-Big thank you to everyone involved. Please keep those bug reports and feature requests coming!
+非常感谢所有参与其中的人。请继续提交错误报告和功能请求！
 
-## Changelogs
+## 更新日志
 
 - 2021.1.1 - https://github.com/home-assistant/android/releases/tag/2021.1.1
 - 2021.1.2 - https://github.com/home-assistant/android/releases/tag/2021.1.2

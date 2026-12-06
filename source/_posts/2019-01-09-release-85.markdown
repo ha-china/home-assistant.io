@@ -10,53 +10,52 @@ categories:
 - Core
 og_image: /images/blog/2019-01-release-85/components.png
 ---
-
 <a href='/integrations/#version/0.85'><img src='/images/blog/2019-01-release-85/components.png' style='border: 0;box-shadow: none;'></a>
 
 {% warning %}
-Slugify changed, which can impact entity ID creation if the entities had names with either a `-` or characters outside of A-Z and the integration has no unique IDs. We now better handle the characters and substitute it with an alternative instead of removing that character.
+Slugify 发生了变化，如果实体名称中包含 `-` 或 A-Z 以外的字符，且集成没有唯一 ID，这可能会影响实体 ID 的创建。我们现在能更好地处理这些字符，用替代字符替换而不是直接删除。
 {% endwarning %}
 
-Read this breaking change warning? 👆 Good. Let's get started. This is the first release of 2019 and it covers a whopping 4 weeks, as we skipped the last release of the year to focus on friends and family. This is going to be a great year and we're planning a lot of cool stuff. If you haven't seen it yet, check the [State of the Union](/blog/2018/11/16/state-of-the-union/) to see what we have planned.
+看到这个不兼容变更警告了吗？👆 很好。让我们开始吧。这是 2019 年的第一个版本，涵盖了整整 4 周的内容，因为我们跳过了去年的最后一个版本，以便专注于家人和朋友。这将是精彩的一年，我们计划了很多很酷的东西。如果你还没看过，请查看[国情咨文](/blog/2018/11/16/state-of-the-union/)，了解我们的计划。
 
-We've been so good at taking a break, that we pushed Lovelace as the default UI to 86 to make sure it's super polished. We expect just bug fixes between 85 and 86, so feel free to check it out!
+我们在休息期间做得很好，将 Lovelace 作为默认界面的时间推迟到了 86 版本，以确保它足够完善。我们预计 85 到 86 之间只会修复一些 bug，所以欢迎体验！
 
-We're also busy churning through the backlog of open PRs for Home Assistant (170 as of now), if you did a contribution over the past 4 weeks, we'll get to it soon.
+我们还在努力处理 Home Assistant 的开放 PR 积压（目前有 170 个），如果你在过去 4 周内做出了贡献，我们会尽快处理。
 
-During the break we've launched the [Home Assistant Data Science Portal](https://data.home-assistant.io/). It explains all the data that Home Assistant stores and how you can get a data science environment going to explore it yourself.
+在休息期间，我们上线了 [Home Assistant 数据科学门户](https://data.home-assistant.io/)。它介绍了 Home Assistant 存储的所有数据，以及如何搭建数据科学环境来自行探索这些数据。
 
-This release also features native support for [ESPHome](https://esphomelib.com/esphomeyaml/index.html), a system for managing ESP8266 and ESP32 microchips with a YAML config inspired by Home Assistant. The native API replaces MQTT for ESPHome firmwares and is designed specifically for Home Assistant and absolute efficiency. 🏎 It also comes with a Hass.io add-on to make configuration even easier.
+本版本还包含对 [ESPHome](https://esphomelib.com/esphomeyaml/index.html) 的原生支持，这是一个用于管理 ESP8266 和 ESP32 微芯片的系统，其 YAML 配置的灵感来自 Home Assistant。原生 API 取代了 ESPHome 固件的 MQTT，专为 Home Assistant 和极致效率而设计。🏎 它还附带一个 Hass.io 附加组件，使配置更加简单。
 
-## New Platforms
+## 新平台
 
-- Add NMBS (Belgian railway) sensor platform ([@thibmaek] - [#18610]) ([sensor.nmbs docs]) (new-platform)
-- Add air pollutants component ([@fabaff] - [#18707]) ([air_pollutants docs]) ([demo docs]) (new-platform)
-- Adding support for Plum Lightpad ([@ColinHarrington] - [#16576]) ([plum_lightpad docs]) ([binary_sensor.plum_lightpad docs]) ([light.plum_lightpad docs]) ([sensor.plum_lightpad docs]) (new-platform)
-- Add Ambient Weather PWS Sensor component ([@tmd224] - [#18551]) ([sensor.ambient_station docs]) (new-platform)
-- Add Brottsplatskartan sensor ([@chrillux] - [#19018]) ([sensor.brottsplatskartan docs]) (new-platform)
-- Add native ESPHome API component ([@OttoWinter] - [#19334]) (new-platform)
-- Add GTT Sensor ([@eliseomartelli] - [#18449]) ([sensor.gtt docs]) (new-platform)
-- Add openSenseMap air pollutants platform ([@fabaff] - [#19357]) ([air_pollutants docs]) (new-platform)
-- Add Prezzibenzina (Italian Fuel Price) Sensor ([@eliseomartelli] - [#19297]) (new-platform)
-- Add sensor platform for SolarEdge Monitoring API ([@GidoHakvoort] - [#18846]) ([sensor.solaredge docs]) (new-platform)
-- Add Mythic Beasts DNSAPI Component ([@thinkl33t] - [#18333]) ([mythicbeastsdns docs]) (new-platform)
-- Add new sensor platform to expose Islamic prayer times ([@uchagani] - [#19444]) ([sensor.islamic_prayer_times docs]) (new-platform)
-- Add Lutron Homeworks component ([@dubnom] - [#18311]) ([homeworks docs]) ([binary_sensor.homeworks docs]) ([light.homeworks docs]) (new-platform)
-- Improve Lutron RadioRA2 support, adding switches and scenes ([@cdheiser] - [#18330]) ([lutron docs]) ([scene.lutron docs]) ([switch.lutron docs]) (new-platform)
-- Pencom ([@dubnom] - [#19369]) ([switch.pencom docs]) (new-platform)
-- Add AfterShip sensor for packages ([@maxandersen] - [#18034]) ([sensor.aftership docs]) (new-platform)
-- Add Freebox component with sensors and device tracker ([@SNoof85] - [#18472]) ([device_tracker docs]) ([freebox docs]) ([sensor.freebox docs]) (breaking change) (new-platform)
-- LCN component and light platform ([@alengwenus] - [#18621]) ([lcn docs]) ([light.lcn docs]) (new-platform)
-- Add RaspyRFM switch platform ([@markusressel] - [#19130]) ([switch.raspyrfm docs]) (new-platform)
-- Add IDTECK proximity card component ([@dubnom] - [#18309]) ([idteck_prox docs]) (new-platform)
-- Add ness alarm control panel using nessclient ([@nickw444] - [#18463]) ([ness_alarm docs]) ([alarm_control_panel.ness_alarm docs]) ([binary_sensor.ness_alarm docs]) (new-platform)
+- 添加 NMBS（比利时铁路）传感器平台（[@thibmaek] - [#18610]）（[sensor.nmbs 文档]）（new-platform）
+- 添加空气污染物组件（[@fabaff] - [#18707]）（[air_pollutants 文档]）（[demo 文档]）（new-platform）
+- 添加对 Plum Lightpad 的支持（[@ColinHarrington] - [#16576]）（[plum_lightpad 文档]）（[binary_sensor.plum_lightpad 文档]）（[light.plum_lightpad 文档]）（[sensor.plum_lightpad 文档]）（new-platform）
+- 添加 Ambient Weather PWS 传感器组件（[@tmd224] - [#18551]）（[sensor.ambient_station 文档]）（new-platform）
+- 添加 Brottsplatskartan 传感器（[@chrillux] - [#19018]）（[sensor.brottsplatskartan 文档]）（new-platform）
+- 添加原生 ESPHome API 组件（[@OttoWinter] - [#19334]）（new-platform）
+- 添加 GTT 传感器（[@eliseomartelli] - [#18449]）（[sensor.gtt 文档]）（new-platform）
+- 添加 openSenseMap 空气污染物平台（[@fabaff] - [#19357]）（[air_pollutants 文档]）（new-platform）
+- 添加 Prezzibenzina（意大利燃油价格）传感器（[@eliseomartelli] - [#19297]）（new-platform）
+- 为 SolarEdge 监控 API 添加传感器平台（[@GidoHakvoort] - [#18846]）（[sensor.solaredge 文档]）（new-platform）
+- 添加 Mythic Beasts DNSAPI 组件（[@thinkl33t] - [#18333]）（[mythicbeastsdns 文档]）（new-platform）
+- 添加新的传感器平台以展示伊斯兰教祈祷时间（[@uchagani] - [#19444]）（[sensor.islamic_prayer_times 文档]）（new-platform）
+- 添加 Lutron Homeworks 组件（[@dubnom] - [#18311]）（[homeworks 文档]）（[binary_sensor.homeworks 文档]）（[light.homeworks 文档]）（new-platform）
+- 改进 Lutron RadioRA2 支持，添加开关和场景（[@cdheiser] - [#18330]）（[lutron 文档]）（[scene.lutron 文档]）（[switch.lutron 文档]）（new-platform）
+- Pencom（[@dubnom] - [#19369]）（[switch.pencom 文档]）（new-platform）
+- 添加用于包裹查询的 AfterShip 传感器（[@maxandersen] - [#18034]）（[sensor.aftership 文档]）（new-platform）
+- 添加带传感器和设备追踪器的 Freebox 组件（[@SNoof85] - [#18472]）（[device_tracker 文档]）（[freebox 文档]）（[sensor.freebox 文档]）（breaking change）（new-platform）
+- LCN 组件和灯光平台（[@alengwenus] - [#18621]）（[lcn 文档]）（[light.lcn 文档]）（new-platform）
+- 添加 RaspyRFM 开关平台（[@markusressel] - [#19130]）（[switch.raspyrfm 文档]）（new-platform）
+- 添加 IDTECK 感应卡组件（[@dubnom] - [#18309]）（[idteck_prox 文档]）（new-platform）
+- 使用 nessclient 添加 ness 报警控制面板（[@nickw444] - [#18463]）（[ness_alarm 文档]）（[alarm_control_panel.ness_alarm 文档]）（[binary_sensor.ness_alarm 文档]）（new-platform）
 
-## Release 0.85.1 - January 11
+## 0.85.1 版本 - 1 月 11 日
 
-- check config instead of config_entry for quirks flag ([@dmulcahey] - [#19730]) ([zha docs])
-- Don't map LevelControl to light for single cluster devices. ([@Adminiuga] - [#19929]) ([zha docs])
-- Fix entity_id: all warning ([@balloob] - [#19946])
-- Lovelace: Fix resources being dropped in inline editor
+- 检查 config 而不是 config_entry 以获取 quirks 标志（[@dmulcahey] - [#19730]）（[zha 文档]）
+- 对于单集群设备，不要将 LevelControl 映射为灯。（[@Adminiuga] - [#19929]）（[zha 文档]）
+- 修复 entity_id: all 警告（[@balloob] - [#19946]）
+- Lovelace：修复内联编辑器中资源被丢弃的问题
 
 [#19730]: https://github.com/home-assistant/home-assistant/pull/19730
 [#19929]: https://github.com/home-assistant/home-assistant/pull/19929
@@ -66,299 +65,299 @@ This release also features native support for [ESPHome](https://esphomelib.com/e
 [@dmulcahey]: https://github.com/dmulcahey
 [zha docs]: /integrations/zha/
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- Targeting all entities in a domain by not sending an entity_id to a service is now deprecated. Instead, send `entity_id: all` if you want to target all. The old method will work for a couple of releases more, but will print a warning. Please migrate. ([@balloob] - [#19006]) (breaking change)
-- The default interval of the weather component was aligned with the sensor component and is now 30 seconds instead of 15 seconds. ([@fabaff] - [#19186]) ([weather docs]) (breaking change)
--  In order to fix the below bug, default entity_ids will change (for example, `sensor.17track_packages_delivered` will change to `sensor.seventeentrack_packages_delivered)`. ([@bachya] - [#19213]) ([sensor.seventeentrack docs]) (breaking change)
-- Change `STATE_AUTO` to `STATE_HEAT` and `STATE_AWAY` to `STATE_ECO` to conform to climate DOMAIN standards. Change made to fix Alexa/Google Assistant support for this component. ([@marchingphoenix] - [#19242]) ([climate.eq3btsmart docs]) (breaking change)
-- Add config flow for Daikin. Removes configuration option: `monitored_conditions`. Also removes configuration settings for `sensor.daikin`. ([@fredrike] - [#19182]) ([daikin docs]) ([climate.daikin docs]) ([sensor.daikin docs]) (breaking change)
-- Add traccar motion, speed and battery_level attributes. Attributes will only exist if there is data to show for that attribute.
+- 不向服务发送 entity_id 以定位某个域中所有实体的做法现已被弃用。如果你想定位所有实体，请改为发送 `entity_id: all`。旧方法在之后几个版本中仍可使用，但会打印警告。请迁移。（[@balloob] - [#19006]）（breaking change）
+- 天气组件的默认间隔已与传感器组件对齐，现在是 30 秒而不是 15 秒。（[@fabaff] - [#19186]）（[weather 文档]）（breaking change）
+- 为了修复下面的 bug，默认 entity_id 将发生变化（例如，`sensor.17track_packages_delivered` 将变为 `sensor.seventeentrack_packages_delivered)`。（[@bachya] - [#19213]）（[sensor.seventeentrack 文档]）（breaking change）
+- 将 `STATE_AUTO` 改为 `STATE_HEAT`，将 `STATE_AWAY` 改为 `STATE_ECO`，以符合 climate DOMAIN 标准。此更改是为了修复该组件的 Alexa/Google Assistant 支持。（[@marchingphoenix] - [#19242]）（[climate.eq3btsmart 文档]）（breaking change）
+- 为 Daikin 添加配置流程。移除配置选项：`monitored_conditions`。同时移除 `sensor.daikin` 的配置设置。（[@fredrike] - [#19182]）（[daikin 文档]）（[climate.daikin 文档]）（[sensor.daikin 文档]）（breaking change）
+- 为 traccar 添加 motion、speed 和 battery_level 属性。只有当该属性有数据可显示时，属性才会存在。
 
- ([@ludeeus] - [#19090]) ([device_tracker docs]) (breaking change)
-- Use unicode slugify. Characters that are not between A and Z are now replaced with their latin equivalent. Dashes are replaced with an underscore. ([@pvizeli] - [#19192]) (breaking change)
-- Various enhancements for WeMo component/platforms. `entity_id` is now required for the `wemo_set_humidity` service. ([@sqldiablo] - [#19419]) ([wemo docs]) ([binary_sensor.wemo docs]) ([fan.wemo docs]) ([light.wemo docs]) ([switch.wemo docs]) (breaking change)
-- seven_segments will incorporate the entity name into the file name changing from former hardcoded `ocr.png` to `ssocr-(ss_entity_name).png` to make each ssocr input data file unique. ([@deftdawg] - [#18634]) ([image_processing.seven_segments docs]) (breaking change)
-- Update pylaunches dependency to 0.2.0. The launch_time sensor attribute will now be a datetime which can be used in templates, as opposed to a written word string. ([@DoloresHA] - [#19570]) ([sensor.launch_library docs]) (breaking change)
-- Add Freebox component with sensors and device tracker. Static configuration for freebox in device_tracker section must be deleted. Only the config of Freebox component is needed. ([@SNoof85] - [#18472]) ([device_tracker docs]) ([freebox docs]) ([sensor.freebox docs]) (breaking change) (new-platform)
-- Refactored KNX climate component to be able to support operation types. See the documentation for the new operation modes. ([@marvin-w] - [#19546]) ([knx docs]) ([climate.knx docs]) (breaking change)
-- Move WeMo device discovery to run after home assistant start so it won't block initial component setup from completing quickly. ([@sqldiablo] - [#19563]) ([wemo docs]) ([binary_sensor.wemo docs]) ([switch.wemo docs]) (breaking change)
+ （[@ludeeus] - [#19090]）（[device_tracker 文档]）（breaking change）
+- 使用 unicode slugify。不在 A 到 Z 之间的字符现在会被替换为其拉丁等价字符。连字符会被替换为下划线。（[@pvizeli] - [#19192]）（breaking change）
+- WeMo 组件/平台的多项增强。`entity_id` 服务现在需要 `wemo_set_humidity`。（[@sqldiablo] - [#19419]）（[wemo 文档]）（[binary_sensor.wemo 文档]）（[fan.wemo 文档]）（[light.wemo 文档]）（[switch.wemo 文档]）（breaking change）
+- seven_segments 会将实体名称并入文件名，从之前硬编码的 `ocr.png` 变为 `ssocr-(ss_entity_name).png`，以使每个 ssocr 输入数据文件都是唯一的。（[@deftdawg] - [#18634]）（[image_processing.seven_segments 文档]）（breaking change）
+- 将 pylaunches 依赖更新到 0.2.0。launch_time 传感器属性现在将是一个可用于模板的 datetime，而不是书面文字字符串。（[@DoloresHA] - [#19570]）（[sensor.launch_library 文档]）（breaking change）
+- 添加带传感器和设备追踪器的 Freebox 组件。必须删除 device_tracker 部分中 freebox 的静态配置。只需要 Freebox 组件的配置。（[@SNoof85] - [#18472]）（[device_tracker 文档]）（[freebox 文档]）（[sensor.freebox 文档]）（breaking change）（new-platform）
+- 重构 KNX climate 组件以支持运行类型。请参阅文档了解新的运行模式。（[@marvin-w] - [#19546]）（[knx 文档]）（[climate.knx 文档]）（breaking change）
+- 将 WeMo 设备发现移至 Home Assistant 启动之后运行，这样它就不会阻塞初始组件设置的快速完成。（[@sqldiablo] - [#19563]）（[wemo 文档]）（[binary_sensor.wemo 文档]）（[switch.wemo 文档]）（breaking change）
 
-## Beta Fixes
+## 测试版修复
 
-- Add ESPHome native API discovery ([@OttoWinter] - [#19399]) ([esphome docs]) (beta fix)
-- Rename air pollutants to air quality ([@eliseomartelli] - [#19448]) ([air_quality docs]) (beta fix)
-- Use manufacturer id only for configure_reporting only when specified. ([@Adminiuga] - [#19729]) ([zha docs]) (beta fix)
-- Simplify data_key for a stable unique_id because the order of the dict will not be preserved (Closes: #13522) ([@syssi] - [#19766]) ([cover.xiaomi_aqara docs]) (beta fix)
-- Don't slugify unique id ([@syssi] - [#19770]) ([xiaomi_aqara docs]) (beta fix)
-- Fix some ESPHome race conditions ([@OttoWinter] - [#19772]) ([esphome docs]) (beta fix)
-- Update HAP-python to 2.4.2 ([@cdce8p] - [#19776]) ([homekit docs]) (beta fix)
-- Fix a bug in Lutron RadioRA2 Scene support ([@cdheiser] - [#19819]) ([lutron docs]) (beta fix)
-- fixes #19814, Daikin config setting ([@fredrike] - [#19823]) ([daikin docs]) (beta fix)
-- Bump aioesphomeapi ([@OttoWinter] - [#19838]) (beta fix)
-- Resolves #17196, Resolves #18739 - Hue Beyond light fixture errors ([@alistairg] - [#19874]) ([light.hue docs]) (beta fix)
-- Fix error when trying to log used UPnP device, if multiple found ([@StevenLooman] - [#19875]) ([upnp docs]) (beta fix)
-- Update OZW to 0.1.2 ([@pvizeli] - [#19878]) ([zwave docs]) (beta fix)
-- assign user to websocket connection when using legacy_api_password ([@FlorianLudwig] - [#19797]) ([websocket_api docs]) (beta fix)
+- 添加 ESPHome 原生 API 发现（[@OttoWinter] - [#19399]）（[esphome 文档]）（beta fix）
+- 将 air pollutants 重命名为 air quality（[@eliseomartelli] - [#19448]）（[air_quality 文档]）（beta fix）
+- 仅在指定时才将制造商 ID 用于 configure_reporting。（[@Adminiuga] - [#19729]）（[zha 文档]）（beta fix）
+- 简化 data_key 以获得稳定的 unique_id，因为字典的顺序不会被保留（Closes: #13522）（[@syssi] - [#19766]）（[cover.xiaomi_aqara 文档]）（beta fix）
+- 不要对 unique id 进行 slugify（[@syssi] - [#19770]）（[xiaomi_aqara 文档]）（beta fix）
+- 修复一些 ESPHome 竞态条件（[@OttoWinter] - [#19772]）（[esphome 文档]）（beta fix）
+- 将 HAP-python 更新到 2.4.2（[@cdce8p] - [#19776]）（[homekit 文档]）（beta fix）
+- 修复 Lutron RadioRA2 场景支持中的一个 bug（[@cdheiser] - [#19819]）（[lutron 文档]）（beta fix）
+- 修复 #19814，Daikin 配置设置（[@fredrike] - [#19823]）（[daikin 文档]）（beta fix）
+- 升级 aioesphomeapi（[@OttoWinter] - [#19838]）（beta fix）
+- 解决 #17196、#18739 - Hue Beyond 灯具错误（[@alistairg] - [#19874]）（[light.hue 文档]）（beta fix）
+- 修复在发现多个 UPnP 设备时记录已用设备出错的问题（[@StevenLooman] - [#19875]）（[upnp 文档]）（beta fix）
+- 将 OZW 更新到 0.1.2（[@pvizeli] - [#19878]）（[zwave 文档]）（beta fix）
+- 使用 legacy_api_password 时将用户分配给 websocket 连接（[@FlorianLudwig] - [#19797]）（[websocket_api 文档]）（beta fix）
 
-## All changes
+## 所有变更
 
-- Upgrade pylint to 2.2.2 ([@scop] - [#18750])
-- Add CM17A support ([@swilson] - [#19041]) ([light.x10 docs])
-- Set directv unavailable state when errors returned for longer then a minute ([@ehendrix23] - [#19014]) ([media_player.directv docs])
-- Bump lakeside requirement to support more Eufy devices ([@mjg59] - [#19080]) ([eufy docs])
-- Automatically detect if ipv4/ipv6 is used for cert_expiry ([@speedmann] - [#18916]) ([sensor.cert_expiry docs])
-- Support next generation of the Xiaomi Mi Smart Plug (chuangmi.plug.hmi205) ([@syssi] - [#19071]) ([switch.xiaomi_miio docs])
-- Fix the Xiaomi Aqara Cube rotate event of the LAN protocol 2.0 (Closes: #18199) ([@syssi] - [#19104]) ([binary_sensor.xiaomi_aqara docs])
-- Upgrade Mill library ([@Danielhiversen] - [#19117]) ([climate.mill docs])
-- Add Philips Moonlight Bedside Lamp support ([@syssi] - [#18496]) ([light.xiaomi_miio docs])
-- update edp_redy version ([@abmantis] - [#19078])
-- Update Google Assistant services description and request sync timeout ([@edif30] - [#19113])
-- Fixed doorbird config without events (empty list) ([@basschipper] - [#19121]) ([doorbird docs])
-- Add code support for iAlarm ([@RyuzakiKK] - [#19124])
-- Upgrade youtube_dl to 2018.12.03 ([@fabaff] - [#19139]) ([media_extractor docs])
-- Upgrade mypy to 0.650 ([@scop] - [#19150])
-- Update geizhals dependency ([@tinloaf] - [#19152]) ([sensor.geizhals docs])
-- Upgrade sphinx-autodoc-typehints to 1.5.2 ([@fabaff] - [#19140])
-- Upgrade slacker to 0.12.0 ([@fabaff] - [#19142]) ([notify docs])
-- Update radiotherm to 2.0.0 and handle change in tstat error detection ([@craftyguy] - [#19107]) ([climate.radiotherm docs])
-- Update pygtfs to upstream's 0.1.5 ([@jarondl] - [#19151]) ([sensor.gtfs docs])
-- ZHA - Event foundation ([@dmulcahey] - [#19095]) ([zha docs]) ([binary_sensor.zha docs])
-- TelldusLive config flow ([@fredrike] - [#18758]) ([tellduslive docs]) ([binary_sensor.tellduslive docs]) ([cover.tellduslive docs]) ([light.tellduslive docs]) ([sensor.tellduslive docs]) ([switch.tellduslive docs])
-- Enable alarmdecoder to see open/close state of bypassed RF zones when armed ([@jkeljo] - [#18477]) ([alarmdecoder docs]) ([binary_sensor.alarmdecoder docs])
-- Add SCAN_INTERVAL ([@fabaff] - [#19186]) ([weather docs]) (breaking change)
-- Restore states for RFLink devices ([@javicalle] - [#18816]) ([rflink docs]) ([cover.rflink docs]) ([light.rflink docs])
-- Move daikin to package ([@fredrike] - [#19187]) ([daikin docs])
-- Update switchbot library ([@Danielhiversen] - [#19202]) ([switch.switchbot docs])
-- add unique_id to SMHI ([@fredrike] - [#19183]) ([weather.smhi docs])
-- Fix geizhals crash if no price found ([@tinloaf] - [#19197])
-- Add ZHA device handler library ([@dmulcahey] - [#19099]) ([zha docs])
-- Add package data attribute to 17track.net summary sensors ([@bachya] - [#19213]) ([sensor.seventeentrack docs]) (breaking change)
-- Convert songpal to use asynchronous websocket for state updates ([@rytilahti] - [#19129]) ([media_player.songpal docs])
-- Bumped NDMS2 client to 0.0.6 ([@foxel] - [#19244]) ([device_tracker docs])
-- RFC: Deprecate auto target all for services and introduce entity_id: * ([@balloob] - [#19006]) (breaking change)
-- Make automations log errors ([@balloob] - [#18965]) ([automation docs])
-- Re-use connection-pool ([@molobrakos] - [#19249]) ([volvooncall docs])
-- Add device registry to MQTT light ([@emontnemery] - [#19013]) ([light.mqtt docs])
-- Support for the Harman Kardon AVR ([@Devqon] - [#18471])
-- Fix point sensor discovery ([@fredrike] - [#19245]) ([sensor.point docs])
-- Resolve IOLinc sensor name ([@teharris1] - [#19050]) ([insteon docs]) ([binary_sensor.insteon docs])
-- Expose ZoneMinder availability to Home Assistant ([@rohankapoorcom] - [#18946]) ([camera.zoneminder docs]) ([sensor.zoneminder docs])
-- Upgraded enturclient to 0.1.2 ([@hfurubotten] - [#19267]) ([sensor.entur_public_transport docs])
-- Synology chat add verify ssl ([@bremor] - [#19276]) ([notify docs])
-- Add NMBS (Belgian railway) sensor platform ([@thibmaek] - [#18610]) ([sensor.nmbs docs]) (new-platform)
-- Add permission check to light service ([@balloob] - [#19259]) ([light docs])
-- Check admin permission before able to manage config entries ([@balloob] - [#19265]) ([config docs])
-- Rename is_owner decorator to is_admin ([@balloob] - [#19266]) ([config docs]) ([websocket_api docs])
-- home-assistant/home-assistant#17333: update to use DOMAIN constants and standards. ([@marchingphoenix] - [#19242]) ([climate.eq3btsmart docs]) (breaking change)
-- Make variable `entity_id` available to value_template for MQTT binary sensor ([@emontnemery] - [#19195]) ([binary_sensor.mqtt docs])
-- Set unavailable when unreachable ([@MaxG88] - [#19012]) ([media_player.gpmdp docs])
-- Updated ELIQ Online sensor to async API ([@molobrakos] - [#19248]) ([sensor.eliqonline docs])
-- Add air pollutants component ([@fabaff] - [#18707]) ([air_pollutants docs]) ([demo docs]) (new-platform)
-- Device config for Fibaro hub integration ([@pbalogh77] - [#19171])
-- Set InsteonEntity name to be combo of description and address. ([@wonderslug] - [#17262]) ([insteon docs])
-- Adding support for Plum Lightpad ([@ColinHarrington] - [#16576]) ([plum_lightpad docs]) ([binary_sensor.plum_lightpad docs]) ([light.plum_lightpad docs]) ([sensor.plum_lightpad docs]) (new-platform)
-- huawei_lte: Fetch only required data ([@scop] - [#17618]) ([device_tracker docs]) ([huawei_lte docs]) ([sensor.huawei_lte docs])
-- Add Ambient Weather PWS Sensor component ([@tmd224] - [#18551]) ([sensor.ambient_station docs]) (new-platform)
-- Add note to issue template regarding frontend issues ([@cgarwood] - [#19295])
-- Bump pyEight to fix Single Sleeper ([@mezz64] - [#19316]) ([eight_sleep docs])
-- Upgrade pytest to 4.0.2 ([@scop] - [#19327])
-- Upgrade pydocstyle to 3.0.0 ([@scop] - [#19328])
-- bump georss_client to 0.5 ([@exxamalte] - [#19337]) ([sensor.geo_rss_events docs])
-- Add Brottsplatskartan sensor ([@chrillux] - [#19018]) ([sensor.brottsplatskartan docs]) (new-platform)
-- Fix broken sensor.mqtt json_attributes deprecation message ([@emontnemery] - [#19349]) ([sensor.mqtt docs])
-- Adds io:OnOffIOComponent as switch to tahoma.py ([@jensihnow] - [#19338]) ([tahoma docs])
-- Add config flow for Daikin ([@fredrike] - [#19182]) ([daikin docs]) ([climate.daikin docs]) ([sensor.daikin docs]) (breaking change)
-- Add traccar motion, speed and battery_level attributes ([@ludeeus] - [#19090]) ([device_tracker docs]) (breaking change)
-- Initialise plant attributes at startup ([@PeteBa] - [#19315]) ([plant docs])
-- Remove recorder purge protection ([@amelchio] - [#19358])
-- Add native ESPHome API component ([@OttoWinter] - [#19334]) (new-platform)
-- Add support for statewide data for Flu Near You ([@bachya] - [#19341]) ([sensor.flunearyou docs])
-- Use unicode slugify ([@pvizeli] - [#19192]) (breaking change)
-- Upgrade youtube_dl to 2018.12.17 ([@fabaff] - [#19378]) ([media_extractor docs])
-- Upgrade TwitterAPI to 2.5.7 ([@fabaff] - [#19382]) ([notify docs])
-- Upgrade ruamel.yaml to 0.15.81 ([@fabaff] - [#19384])
-- Version bump pydaikin ([@fredrike] - [#19388]) ([daikin docs]) ([climate.daikin docs])
-- Upgrade keyrings.alt==3.1.1 ([@fabaff] - [#19386])
-- Set pytz to >=2018.07 ([@fabaff] - [#19387])
-- Upgrade RPi.GPIO to 0.6.5 ([@fabaff] - [#19392]) ([rpi_gpio docs])
-- Add air pollutants PROP_TO_ATTR ([@fabaff] - [#19336]) ([air_pollutants docs])
-- fix unique_id for Tellduslive sensors ([@fredrike] - [#19389]) ([sensor.tellduslive docs])
-- Add native ESPHome API binary sensor ([@OttoWinter] - [#19371]) ([esphome docs]) ([binary_sensor.esphome docs])
-- Add native ESPHome API cover ([@OttoWinter] - [#19373]) ([esphome docs]) ([cover.esphome docs])
-- Add native ESPHome API fan ([@OttoWinter] - [#19374]) ([esphome docs]) ([fan.esphome docs])
-- Add native ESPHome API light ([@OttoWinter] - [#19375]) ([esphome docs]) ([light.esphome docs])
-- Add native ESPHome API switch ([@OttoWinter] - [#19376]) ([esphome docs]) ([switch.esphome docs])
-- Add native ESPHome API text sensor ([@OttoWinter] - [#19377]) ([sensor.esphome docs])
-- ESPHome Native API Restore Entities on startup ([@OttoWinter] - [#19379]) ([esphome docs])
-- Add native ESPHome API device registry feature ([@OttoWinter] - [#19381]) ([esphome docs])
-- Add native ESPHome API service call feature ([@OttoWinter] - [#19401]) ([esphome docs])
-- Upgade colorlog to 4.0.2 ([@fabaff] - [#19390])
-- Provide charging indicator for mychevy ([@sdague] - [#19348]) ([mychevy docs]) ([sensor.mychevy docs])
-- Add GTT Sensor ([@eliseomartelli] - [#18449]) (new-platform)
-- Upgrade volvooncall to 0.8.7 ([@molobrakos] - [#19398]) ([volvooncall docs])
-- Cast lametric cycles parameter to int ([@deftdawg] - [#19370]) ([notify docs])
-- Satel integra monitor outputs ([@c-soft] - [#19149]) ([satel_integra docs]) ([binary_sensor.satel_integra docs])
-- Fix cpu_temp issue on Raspberry Pi ([@mretegan] - [#19404]) ([sensor.glances docs])
-- Add camera selection config to skybell camera ([@nhorvath] - [#19310]) ([skybell docs]) ([camera.skybell docs])
-- Bump pyEmby to 1.6, add channel media type mapping ([@mezz64] - [#19318]) ([media_player.emby docs])
-- Add openSenseMap air pollutants platform ([@fabaff] - [#19357]) ([air_pollutants docs]) (new-platform)
-- Optionally disable ssl verification for mjpeg ([@rohankapoorcom] - [#19277]) ([zoneminder docs]) ([camera.mjpeg docs]) ([camera.zoneminder docs])
-- Use string foratting ([@fabaff] - [#19427]) ([sensor.brottsplatskartan docs])
-- Add Prezzibenzina (Italian Fuel Price) Sensor ([@eliseomartelli] - [#19297]) (new-platform)
-- Upgrade sqlalchemy to 1.2.15 ([@fabaff] - [#19383]) ([sensor.sql docs])
-- Upgrade requests to 2.21.0 ([@fabaff] - [#19385])
-- Miscellaneous ESPHome cleanups ([@OttoWinter] - [#19425]) ([esphome docs]) ([binary_sensor.esphome docs]) ([switch.esphome docs])
-- Fix typo ([@fabaff] - [#19433])
-- Various enhancements for WeMo component/platforms ([@sqldiablo] - [#19419]) ([wemo docs]) ([binary_sensor.wemo docs]) ([fan.wemo docs]) ([light.wemo docs]) ([switch.wemo docs]) (breaking change)
-- Add device_info to Daikin ([@fredrike] - [#19372]) ([daikin docs]) ([climate.daikin docs]) ([sensor.daikin docs])
-- Add sensor platform for SolarEdge Monitoring API ([@GidoHakvoort] - [#18846]) ([sensor.solaredge docs]) (new-platform)
-- Various updates ([@fabaff] - [#19449]) ([ihc docs])
-- Correct calls to subscription.async_unsubscribe_topics ([@emontnemery] - [#19414])
-- ZHA entity ZCL reporting configuration ([@Adminiuga] - [#19177]) ([zha docs]) ([binary_sensor.zha docs]) ([fan.zha docs]) ([light.zha docs]) ([sensor.zha docs]) ([switch.zha docs])
-- Add device registry to MQTT lock ([@emontnemery] - [#19333]) ([lock.mqtt docs])
-- Add device registry to MQTT alarm control panel ([@emontnemery] - [#19331]) ([alarm_control_panel.mqtt docs])
-- Add device registry to MQTT climate ([@emontnemery] - [#19332]) ([climate.mqtt docs])
-- Bump Pybotvac To Support D7 On Latest Firmware ([@dshokouhi] - [#19463]) ([neato docs])
-- Adds battery_percent which had been introduced with pyatmo 1.4 and resolves unknown var warning. ([@jensihnow] - [#19309]) ([sensor.netatmo docs])
-- Add Mythic Beasts DNSAPI Component ([@thinkl33t] - [#18333]) ([mythicbeastsdns docs]) (new-platform)
-- Rename ocr.png to ssocr-(entity_name).png to allow multiple instances ([@deftdawg] - [#18634]) ([image_processing.seven_segments docs]) (breaking change)
-- Update pynetgear to 0.5.2 ([@MatMaul] - [#19490]) ([device_tracker docs])
-- Reorder FLOW entries in config_entries.py ([@TomAFrench] - [#19475])
-- Add timeout to RainMachine login ([@bachya] - [#19476]) ([rainmachine docs])
-- Add new sensor platform to expose Islamic prayer times ([@uchagani] - [#19444]) ([sensor.islamic_prayer_times docs]) (new-platform)
-- Add native ESPHome Home Assistant state feature ([@OttoWinter] - [#19429]) ([esphome docs])
-- Fixed the range filter unknown argument precision ([@timkoers] - [#19428]) ([sensor.filter docs])
-- Disable creating port mappings from UI, add discovery from component ([@StevenLooman] - [#18565]) ([upnp docs]) ([media_player.dlna_dmr docs])
-- Add Lutron Homeworks component ([@dubnom] - [#18311]) ([homeworks docs]) ([binary_sensor.homeworks docs]) ([light.homeworks docs]) (new-platform)
-- Allow scrape sensor to retry setting up platform if initial setup fails ([@uchagani] - [#19498]) ([sensor.scrape docs])
-- Clean up RFLink tests and add two tests ([@javicalle] - [#19511])
-- Add ZHA battery sensor ([@dmulcahey] - [#19363]) ([zha docs]) ([sensor.zha docs])
-- Restore state for zha binary_sensors on restart. ([@Adminiuga] - [#19314]) ([binary_sensor.zha docs])
-- Add deprecation warning ([@ludeeus] - [#19515]) (sensor.ruter docs)
-- Update yale smart alarm client to v0.1.6 ([@domwillcode] - [#19495]) ([alarm_control_panel.yale_smart_alarm docs])
-- Add sunrise and sunset to Darksky weather sensor ([@fabaff] - [#19492]) ([sensor.darksky docs])
-- Update ZHA entity state on ZigBee zdo device announce ([@dmulcahey] - [#19208]) ([zha docs])
-- Fix fail2ban by removal of internal timer logic ([@grea09] - [#19456]) ([sensor.fail2ban docs])
-- Fix Mill connection problem ([@Danielhiversen] - [#19519]) ([climate.mill docs])
-- Add long click at new Aqara Wireless Remote Switch ([@ppanagiotis] - [#19518]) ([binary_sensor.xiaomi_aqara docs])
-- Add additional Z-Wave Bulbs to ZW098 Workaround ([@loe] - [#19480]) ([light.zwave docs])
-- Implement path in the config to fix issues for some users ([@wcomartin] - [#19491]) ([sensor.tautulli docs])
-- Add ZHA occupancy sensor ([@dmulcahey] - [#19365]) ([zha docs]) ([binary_sensor.zha docs])
-- Make ZHA entities non-polled by default ([@Adminiuga] - [#19536])
-- Pywemo version bump ([@sqldiablo] - [#19538])
-- Support ZHA light turn_off transition ([@Adminiuga] - [#19531]) ([light.zha docs])
-- increase robustness, when something upstream fails ([@dgomes] - [#19493]) ([weather.ipma docs])
-- Change ISY binary_sensor subnode to hex ([@Steve9F] - [#19471]) ([binary_sensor.isy994 docs])
-- Updated to support per device find iphone sound. ([@kdvlr] - [#19535]) ([device_tracker docs])
-- Fix issues in ZHA light ([@dmulcahey] - [#19368]) ([light.zha docs])
-- Add hub- and device-info for tellduslive ([@fredrike] - [#19180]) ([tellduslive docs]) ([sensor.tellduslive docs])
-- Configure ZHA entity on new ZHA device join ([@Adminiuga] - [#19470]) ([zha docs]) ([binary_sensor.zha docs]) ([fan.zha docs]) ([light.zha docs]) ([sensor.zha docs]) ([switch.zha docs])
-- Fix support for base topic for empty values in MQTT discovery msg ([@emontnemery] - [#19501]) ([mqtt docs])
-- Improve handling of MQTT light discovery ([@emontnemery] - [#19436]) ([mqtt docs])
-- Update homekit controller to homekit==0.12.0 ([@Jc2k] - [#19549]) ([homekit_controller docs]) ([climate.homekit_controller docs]) ([light.homekit_controller docs]) ([switch.homekit_controller docs])
-- Remove global from ZHA application controller ([@dmulcahey] - [#19557]) ([zha docs])
-- Improve Lutron RadioRA2 support, adding switches and scenes ([@cdheiser] - [#18330]) ([lutron docs]) ([scene.lutron docs]) ([switch.lutron docs]) (new-platform)
-- Clean up homematicip cloud ([@sander76] - [#19481]) ([homematicip_cloud docs])
-- Add HomematicIP SMI55 device ([@mxworm] - [#19400]) ([binary_sensor.homematicip_cloud docs]) ([sensor.homematicip_cloud docs])
-- Added support for triggered state on NX584 alarm. ([@mreiling] - [#19524]) ([alarm_control_panel.nx584 docs])
-- Add homematicip cloud full flush measuring switch ([@sander76] - [#19247]) ([switch.homematicip_cloud docs])
-- Add device_id configuration option to Bluetooth tracker ([@imotov] - [#18539]) ([device_tracker docs])
-- Whitelisting of lines on entur sensor ([@hfurubotten] - [#19539]) ([sensor.entur_public_transport docs])
-- Update pylaunches dependency to 0.2.0 ([@DoloresHA] - [#19570]) ([sensor.launch_library docs]) (breaking change)
-- Pencom ([@dubnom] - [#19369]) ([switch.pencom docs]) (new-platform)
-- Tibber, improve server reconnection ([@Danielhiversen] - [#19574]) ([tibber docs])
-- Link to dicttoxml excessive INFO logging issue ([@scop] - [#19575]) ([huawei_lte docs])
-- Add a new click_type "long_both" to improve the support of the new Xiaomi Wireless Wall Switch (remote.b286acn01) ([@syssi] - [#19573]) ([binary_sensor.xiaomi_aqara docs])
-- Clean up remaining rflink tests ([@javicalle] - [#19551])
-- Add a new click_type double_both to improve the support of the new Xiaomi aqara remote.b286acn01 dual switch. ([@tedsluis] - [#19578]) ([binary_sensor.xiaomi_aqara docs])
-- Upgrade sphinx-autodoc-typehints to 1.6.0 ([@fabaff] - [#19579])
-- Upgrade TwitterAPI to 2.5.8 ([@fabaff] - [#19581]) ([notify docs])
-- Upgrade pyowm to 2.10.0 ([@fabaff] - [#19582]) ([sensor.openweathermap docs]) ([weather.openweathermap docs])
-- Upgrade keyring to 17.1.0 ([@fabaff] - [#19583])
-- Upgrade rpi-rf to 0.9.7 ([@fabaff] - [#19394]) ([switch.rpi_rf docs])
-- Upgrade Sphinx to 1.8.3 ([@fabaff] - [#19580])
-- Fix mpd shuffle/random status ([@apetrycki] - [#19308]) ([media_player.mpd docs])
-- Add verify_ssl option to Splunk component ([@FieldofClay] - [#19112]) ([splunk docs])
-- Update pymitv dependency ([@simse] - [#19601]) ([media_player.xiaomi_tv docs])
-- Updated set of available voices for Yandex TTS ([@gipnokote] - [#19603]) ([tts docs])
-- Version Bump for aioftp ([@ioangogo] - [#19510]) ([camera.yi docs])
-- Don't truncate brightness and white_value of MQTT light ([@emontnemery] - [#19502]) ([light.mqtt docs])
-- Improve how neato displays alerts and add alerts for persistent maps ([@dshokouhi] - [#19593]) ([neato docs]) ([vacuum.neato docs])
-- Add AfterShip sensor for packages ([@maxandersen] - [#18034]) ([sensor.aftership docs]) (new-platform)
-- Upgrade aiohttp to 3.5.1 ([@fabaff] - [#19584])
-- Add Freebox component with sensors and device tracker ([@SNoof85] - [#18472]) ([device_tracker docs]) ([freebox docs]) ([sensor.freebox docs]) (breaking change) (new-platform)
-- Upgrade huawei-lte-api to 1.1.1 ([@scop] - [#19615]) ([huawei_lte docs])
-- Systemmonitor - add device_class property ([@ReneNulschDE] - [#19614]) ([sensor.systemmonitor docs])
-- LCN component and light platform ([@alengwenus] - [#18621]) ([lcn docs]) ([light.lcn docs]) (new-platform)
-- Add additional neato alerts and errors ([@dshokouhi] - [#19608]) ([neato docs])
-- Bump pyotgw to 0.4b0 ([@mvn23] - [#19618]) ([opentherm_gw docs])
-- Fix cpu_temp issue on Odroid ([@gipnokote] - [#19620]) ([sensor.glances docs])
-- Upgraded pyarlo to 0.2.3 ([@tchellomello] - [#19626]) ([arlo docs])
-- Upgrade to async_upnp_client==0.13.8 ([@StevenLooman] - [#19634]) ([upnp docs]) ([media_player.dlna_dmr docs])
-- Revert "Bump pyotgw to 0.4b0 (#19618)" ([@mvn23] - [#19635]) ([opentherm_gw docs])
-- Added events STARTED, RESTARTED AND PAUSED ([@mjrider] - [#19516]) ([timer docs])
-- Fix cpu_temp issue on Vero 4K ([@mretegan] - [#19638]) ([sensor.glances docs])
-- Use xml.etree through defusedxml ([@scop] - [#19640]) ([ihc docs]) ([namecheapdns docs]) ([sensor.ohmconnect docs])
-- Support knx operation types ([@marvin-w] - [#19546]) ([knx docs]) ([climate.knx docs]) (breaking change)
-- Improve Wemo setup speed ([@sqldiablo] - [#19563]) ([wemo docs]) ([binary_sensor.wemo docs]) ([switch.wemo docs]) (breaking change)
-- Use async_configure for ZHA IAS binary sensor ([@Adminiuga] - [#19629]) ([binary_sensor.zha docs])
-- Only bind clusters in ZHA remote entity ([@dmulcahey] - [#19577]) ([zha docs]) ([binary_sensor.zha docs])
-- Add RaspyRFM switch platform ([@markusressel] - [#19130]) ([switch.raspyrfm docs]) (new-platform)
-- Use aioharmony for remote.harmony platform ([@ehendrix23] - [#19595]) ([remote.harmony docs])
-- Bump pyHik library to 0.1.9 to improve device support. ([@mezz64] - [#19656]) ([binary_sensor.hikvision docs])
-- Fix ADS light when parameter adsvar_brightness is not set ([@carstenschroeder] - [#19636]) ([light.ads docs])
-- pytraccar version bump ([@ludeeus] - [#19659]) ([device_tracker docs])
-- Added regexp validation allowing Twilio notifications to use Sender ID instead of phone number ([@psvanstrom] - [#19644]) ([notify docs])
-- Fix exception checking for next dublin bus ([@ttroy50] - [#19663]) ([sensor.dublin_bus_transport docs])
-- Fix error in got_connected for remote.harmony ([@ehendrix23] - [#19662]) ([remote.harmony docs])
-- Fix homekit_controller pairing regression ([@Jc2k] - [#19654]) ([homekit_controller docs])
-- Add IDTECK proximity card component ([@dubnom] - [#18309]) ([idteck_prox docs]) (new-platform)
-- Fix london_underground issue ([@robmarkcole] - [#19642]) ([sensor.london_underground docs])
-- Luftdaten traceback ([@fabaff] - [#19666]) ([sensor.luftdaten docs])
-- Suppress traceback if network is not available ([@fabaff] - [#19651])
-- Improve rflink coverage ([@javicalle] - [#19596])
-- Add support for color_temp_command_template in MQTT light component ([@dchesterton] - [#19675]) ([light.mqtt docs])
-- Add ness alarm control panel using nessclient ([@nickw444] - [#18463]) ([ness_alarm docs]) ([alarm_control_panel.ness_alarm docs]) ([binary_sensor.ness_alarm docs]) (new-platform)
-- Update pyhomematic 0.1.54 + small fixes ([@danielperna84] - [#19667]) ([homematic docs]) ([sensor.homematic docs])
-- Envisalink pgm ([@Cinntax] - [#19499]) ([envisalink docs])
-- Bump pyotgw to 0.4b1 ([@mvn23] - [#19715]) ([opentherm_gw docs])
-- Bumping aioasuswrt version to 1.1.17 ([@kennedyshead] - [#19714]) ([asuswrt docs])
-- Adds ability to calibrate temperature for BME680 ([@ctborg] - [#19684]) ([sensor.bme680 docs])
-- Do not choke on no awair data ([@ahayworth] - [#19708]) ([sensor.awair docs])
-- Fix WeMo incorrect mapping of device type during discovery ([@sqldiablo] - [#19691]) ([wemo docs])
-- Drop bme680 os_lookup for temp_offset ([@ctborg] - [#19733]) ([sensor.bme680 docs])
-- Add exception handling to ADS shutdown ([@carstenschroeder] - [#19682]) ([ads docs])
-- Filter urllib3.connectionpool warnings in camera.axis and camera.zoneminder ([@rohankapoorcom] - [#19641]) ([camera.axis docs]) ([camera.mjpeg docs]) ([camera.zoneminder docs])
-- Proactive Alexa ChangeReport messages ([@abmantis] - [#18114]) ([alexa docs])
-- Move envisalink component to package and add services.yaml ([@Cinntax] - [#19731]) ([envisalink docs])
-- Add mychevy optional country parameter ([@sdague] - [#19727]) ([mychevy docs])
-- Upgrade tibber library ([@Danielhiversen] - [#19768]) ([tibber docs])
-- Round illumination and lux value to one ([@bieniu] - [#19747]) ([sensor.xiaomi_aqara docs])
-- Add ESPHome native API discovery ([@OttoWinter] - [#19399]) ([esphome docs]) (beta fix)
-- Rename air pollutants to air quality ([@eliseomartelli] - [#19448]) ([air_quality docs]) (beta fix)
-- Use manufacturer id only for configure_reporting only when specified. ([@Adminiuga] - [#19729]) ([zha docs]) (beta fix)
-- Simplify data_key for a stable unique_id because the order of the dict will not be preserved (Closes: #13522) ([@syssi] - [#19766]) ([cover.xiaomi_aqara docs]) (beta fix)
-- Don't slugify unique id ([@syssi] - [#19770]) ([xiaomi_aqara docs]) (beta fix)
-- Fix some ESPHome race conditions ([@OttoWinter] - [#19772]) ([esphome docs]) (beta fix)
-- Update HAP-python to 2.4.2 ([@cdce8p] - [#19776]) ([homekit docs]) (beta fix)
-- Fix a bug in Lutron RadioRA2 Scene support ([@cdheiser] - [#19819]) ([lutron docs]) (beta fix)
-- fixes #19814, Daikin config setting ([@fredrike] - [#19823]) ([daikin docs]) (beta fix)
-- Bump aioesphomeapi ([@OttoWinter] - [#19838]) (beta fix)
-- Resolves #17196, Resolves #18739 - Hue Beyond light fixture errors ([@alistairg] - [#19874]) ([light.hue docs]) (beta fix)
-- Fix error when trying to log used UPnP device, if multiple found ([@StevenLooman] - [#19875]) ([upnp docs]) (beta fix)
-- Update OZW to 0.1.2 ([@pvizeli] - [#19878]) ([zwave docs]) (beta fix)
-- assign user to websocket connection when using legacy_api_password ([@FlorianLudwig] - [#19797]) ([websocket_api docs]) (beta fix)
+- 将 pylint 升级到 2.2.2（[@scop] - [#18750]）
+- 添加 CM17A 支持（[@swilson] - [#19041]）（[light.x10 文档]）
+- 当错误返回超过一分钟时，将 directv 设置为不可用状态（[@ehendrix23] - [#19014]）（[media_player.directv 文档]）
+- 升级 lakeside 依赖以支持更多 Eufy 设备（[@mjg59] - [#19080]）（[eufy 文档]）
+- 自动检测 cert_expiry 使用的是 ipv4 还是 ipv6（[@speedmann] - [#18916]）（[sensor.cert_expiry 文档]）
+- 支持新一代小米智能插座（chuangmi.plug.hmi205）（[@syssi] - [#19071]）（[switch.xiaomi_miio 文档]）
+- 修复小米 Aqara 方块在 LAN 协议 2.0 下的旋转事件（Closes: #18199）（[@syssi] - [#19104]）（[binary_sensor.xiaomi_aqara 文档]）
+- 升级 Mill 库（[@Danielhiversen] - [#19117]）（[climate.mill 文档]）
+- 添加飞利浦 Moonlight 床头灯支持（[@syssi] - [#18496]）（[light.xiaomi_miio 文档]）
+- 更新 edp_redy 版本（[@abmantis] - [#19078]）
+- 更新 Google Assistant 服务描述和请求同步超时（[@edif30] - [#19113]）
+- 修复没有事件（空列表）的 doorbird 配置（[@basschipper] - [#19121]）（[doorbird 文档]）
+- 为 iAlarm 添加代码支持（[@RyuzakiKK] - [#19124]）
+- 将 youtube_dl 升级到 2018.12.03（[@fabaff] - [#19139]）（[media_extractor 文档]）
+- 将 mypy 升级到 0.650（[@scop] - [#19150]）
+- 更新 geizhals 依赖（[@tinloaf] - [#19152]）（[sensor.geizhals 文档]）
+- 将 sphinx-autodoc-typehints 升级到 1.5.2（[@fabaff] - [#19140]）
+- 将 slacker 升级到 0.12.0（[@fabaff] - [#19142]）（[notify 文档]）
+- 将 radiotherm 更新到 2.0.0 并处理 tstat 错误检测的变化（[@craftyguy] - [#19107]）（[climate.radiotherm 文档]）
+- 将 pygtfs 更新到上游的 0.1.5（[@jarondl] - [#19151]）（[sensor.gtfs 文档]）
+- ZHA - 事件基础（[@dmulcahey] - [#19095]）（[zha 文档]）（[binary_sensor.zha 文档]）
+- TelldusLive 配置流程（[@fredrike] - [#18758]）（[tellduslive 文档]）（[binary_sensor.tellduslive 文档]）（[cover.tellduslive 文档]）（[light.tellduslive 文档]）（[sensor.tellduslive 文档]）（[switch.tellduslive 文档]）
+- 使 alarmdecoder 在布防时能看到旁路 RF 地理位置区域的开/关状态（[@jkeljo] - [#18477]）（[alarmdecoder 文档]）（[binary_sensor.alarmdecoder 文档]）
+- 添加 SCAN_INTERVAL（[@fabaff] - [#19186]）（[weather 文档]）（breaking change）
+- 恢复 RFLink 设备的状态（[@javicalle] - [#18816]）（[rflink 文档]）（[cover.rflink 文档]）（[light.rflink 文档]）
+- 将 daikin 移入包中（[@fredrike] - [#19187]）（[daikin 文档]）
+- 更新 switchbot 库（[@Danielhiversen] - [#19202]）（[switch.switchbot 文档]）
+- 为 SMHI 添加 unique_id（[@fredrike] - [#19183]）（[weather.smhi 文档]）
+- 修复未找到价格时 geizhals 崩溃的问题（[@tinloaf] - [#19197]）
+- 添加 ZHA 设备处理程序库（[@dmulcahey] - [#19099]）（[zha 文档]）
+- 为 17track.net 汇总传感器添加包裹数据属性（[@bachya] - [#19213]）（[sensor.seventeentrack 文档]）（breaking change）
+- 将 songpal 转换为使用异步 websocket 进行状态更新（[@rytilahti] - [#19129]）（[media_player.songpal 文档]）
+- 将 NDMS2 客户端升级到 0.0.6（[@foxel] - [#19244]）（[device_tracker 文档]）
+- RFC：弃用服务自动定位所有目标的做法，引入 entity_id: *（[@balloob] - [#19006]）（breaking change）
+- 让自动化记录错误（[@balloob] - [#18965]）（[automation 文档]）
+- 复用连接池（[@molobrakos] - [#19249]）（[volvooncall 文档]）
+- 为 MQTT 灯添加设备注册表（[@emontnemery] - [#19013]）（[light.mqtt 文档]）
+- 支持 Harman Kardon AVR（[@Devqon] - [#18471]）
+- 修复 point 传感器发现（[@fredrike] - [#19245]）（[sensor.point 文档]）
+- 解析 IOLinc 传感器名称（[@teharris1] - [#19050]）（[insteon 文档]）（[binary_sensor.insteon 文档]）
+- 向 Home Assistant 公开 ZoneMinder 的可用性（[@rohankapoorcom] - [#18946]）（[camera.zoneminder 文档]）（[sensor.zoneminder 文档]）
+- 将 enturclient 升级到 0.1.2（[@hfurubotten] - [#19267]）（[sensor.entur_public_transport 文档]）
+- Synology chat 添加 SSL 验证（[@bremor] - [#19276]）（[notify 文档]）
+- 添加 NMBS（比利时铁路）传感器平台（[@thibmaek] - [#18610]）（[sensor.nmbs 文档]）（new-platform）
+- 为灯光服务添加权限检查（[@balloob] - [#19259]）（[light 文档]）
+- 在能够管理配置条目之前检查管理员权限（[@balloob] - [#19265]）（[config 文档]）
+- 将 is_owner 装饰器重命名为 is_admin（[@balloob] - [#19266]）（[config 文档]）（[websocket_api 文档]）
+- home-assistant/home-assistant#17333：更新为使用 DOMAIN 常量和标准。（[@marchingphoenix] - [#19242]）（[climate.eq3btsmart 文档]）（breaking change）
+- 使变量 `entity_id` 可用于 MQTT 二进制传感器的 value_template（[@emontnemery] - [#19195]）（[binary_sensor.mqtt 文档]）
+- 无法连接时设置为不可用（[@MaxG88] - [#19012]）（[media_player.gpmdp 文档]）
+- 将 ELIQ Online 传感器更新为异步 API（[@molobrakos] - [#19248]）（[sensor.eliqonline 文档]）
+- 添加空气污染物组件（[@fabaff] - [#18707]）（[air_pollutants 文档]）（[demo 文档]）（new-platform）
+- Fibaro 网关集成的设备配置（[@pbalogh77] - [#19171]）
+- 将 InsteonEntity 名称设置为描述和地址的组合。（[@wonderslug] - [#17262]）（[insteon 文档]）
+- 添加对 Plum Lightpad 的支持（[@ColinHarrington] - [#16576]）（[plum_lightpad 文档]）（[binary_sensor.plum_lightpad 文档]）（[light.plum_lightpad 文档]）（[sensor.plum_lightpad 文档]）（new-platform）
+- huawei_lte：仅获取所需数据（[@scop] - [#17618]）（[device_tracker 文档]）（[huawei_lte 文档]）（[sensor.huawei_lte 文档]）
+- 添加 Ambient Weather PWS 传感器组件（[@tmd224] - [#18551]）（[sensor.ambient_station 文档]）（new-platform）
+- 在问题模板中添加关于前端问题的说明（[@cgarwood] - [#19295]）
+- 升级 pyEight 以修复 Single Sleeper（[@mezz64] - [#19316]）（[eight_sleep 文档]）
+- 将 pytest 升级到 4.0.2（[@scop] - [#19327]）
+- 将 pydocstyle 升级到 3.0.0（[@scop] - [#19328]）
+- 将 georss_client 升级到 0.5（[@exxamalte] - [#19337]）（[sensor.geo_rss_events 文档]）
+- 添加 Brottsplatskartan 传感器（[@chrillux] - [#19018]）（[sensor.brottsplatskartan 文档]）（new-platform）
+- 修复 sensor.mqtt json_attributes 损坏的弃用消息（[@emontnemery] - [#19349]）（[sensor.mqtt 文档]）
+- 将 io:OnOffIOComponent 作为开关添加到 tahoma.py（[@jensihnow] - [#19338]）（[tahoma 文档]）
+- 为 Daikin 添加配置流程（[@fredrike] - [#19182]）（[daikin 文档]）（[climate.daikin 文档]）（[sensor.daikin 文档]）（breaking change）
+- 为 traccar 添加 motion、speed 和 battery_level 属性（[@ludeeus] - [#19090]）（[device_tracker 文档]）（breaking change）
+- 在启动时初始化 plant 属性（[@PeteBa] - [#19315]）（[plant 文档]）
+- 移除记录器清除保护（[@amelchio] - [#19358]）
+- 添加原生 ESPHome API 组件（[@OttoWinter] - [#19334]）（new-platform）
+- 为 Flu Near You 添加全州数据支持（[@bachya] - [#19341]）（[sensor.flunearyou 文档]）
+- 使用 unicode slugify（[@pvizeli] - [#19192]）（breaking change）
+- 将 youtube_dl 升级到 2018.12.17（[@fabaff] - [#19378]）（[media_extractor 文档]）
+- 将 TwitterAPI 升级到 2.5.7（[@fabaff] - [#19382]）（[notify 文档]）
+- 将 ruamel.yaml 升级到 0.15.81（[@fabaff] - [#19384]）
+- 升级 pydaikin 版本（[@fredrike] - [#19388]）（[daikin 文档]）（[climate.daikin 文档]）
+- 升级 keyrings.alt==3.1.1（[@fabaff] - [#19386]）
+- 将 pytz 设置为 >=2018.07（[@fabaff] - [#19387]）
+- 将 RPi.GPIO 升级到 0.6.5（[@fabaff] - [#19392]）（[rpi_gpio 文档]）
+- 为空气污染物添加 PROP_TO_ATTR（[@fabaff] - [#19336]）（[air_pollutants 文档]）
+- 修复 Tellduslive 传感器的 unique_id（[@fredrike] - [#19389]）（[sensor.tellduslive 文档]）
+- 添加原生 ESPHome API 二进制传感器（[@OttoWinter] - [#19371]）（[esphome 文档]）（[binary_sensor.esphome 文档]）
+- 添加原生 ESPHome API 窗帘（[@OttoWinter] - [#19373]）（[esphome 文档]）（[cover.esphome 文档]）
+- 添加原生 ESPHome API 风扇（[@OttoWinter] - [#19374]）（[esphome 文档]）（[fan.esphome 文档]）
+- 添加原生 ESPHome API 灯光（[@OttoWinter] - [#19375]）（[esphome 文档]）（[light.esphome 文档]）
+- 添加原生 ESPHome API 开关（[@OttoWinter] - [#19376]）（[esphome 文档]）（[switch.esphome 文档]）
+- 添加原生 ESPHome API 文本传感器（[@OttoWinter] - [#19377]）（[sensor.esphome 文档]）
+- ESPHome 原生 API 在启动时恢复实体（[@OttoWinter] - [#19379]）（[esphome 文档]）
+- 添加原生 ESPHome API 设备注册表功能（[@OttoWinter] - [#19381]）（[esphome 文档]）
+- 添加原生 ESPHome API 服务调用功能（[@OttoWinter] - [#19401]）（[esphome 文档]）
+- 将 colorlog 升级到 4.0.2（[@fabaff] - [#19390]）
+- 为 mychevy 提供充电指示（[@sdague] - [#19348]）（[mychevy 文档]）（[sensor.mychevy 文档]）
+- 添加 GTT 传感器（[@eliseomartelli] - [#18449]）（new-platform）
+- 将 volvooncall 升级到 0.8.7（[@molobrakos] - [#19398]）（[volvooncall 文档]）
+- 将 lametric 的 cycles 参数转换为 int（[@deftdawg] - [#19370]）（[notify 文档]）
+- Satel integra 监控输出（[@c-soft] - [#19149]）（[satel_integra 文档]）（[binary_sensor.satel_integra 文档]）
+- 修复 Raspberry Pi 上的 cpu_temp 问题（[@mretegan] - [#19404]）（[sensor.glances 文档]）
+- 为 skybell 摄像头添加摄像头选择配置（[@nhorvath] - [#19310]）（[skybell 文档]）（[camera.skybell 文档]）
+- 将 pyEmby 升级到 1.6，添加频道媒体类型映射（[@mezz64] - [#19318]）（[media_player.emby 文档]）
+- 添加 openSenseMap 空气污染物平台（[@fabaff] - [#19357]）（[air_pollutants 文档]）（new-platform）
+- 为 mjpeg 提供可选的 SSL 验证禁用（[@rohankapoorcom] - [#19277]）（[zoneminder 文档]）（[camera.mjpeg 文档]）（[camera.zoneminder 文档]）
+- 使用字符串格式化（[@fabaff] - [#19427]）（[sensor.brottsplatskartan 文档]）
+- 添加 Prezzibenzina（意大利燃油价格）传感器（[@eliseomartelli] - [#19297]）（new-platform）
+- 将 sqlalchemy 升级到 1.2.15（[@fabaff] - [#19383]）（[sensor.sql 文档]）
+- 将 requests 升级到 2.21.0（[@fabaff] - [#19385]）
+- ESPHome 的杂项清理（[@OttoWinter] - [#19425]）（[esphome 文档]）（[binary_sensor.esphome 文档]）（[switch.esphome 文档]）
+- 修复拼写错误（[@fabaff] - [#19433]）
+- WeMo 组件/平台的多项增强（[@sqldiablo] - [#19419]）（[wemo 文档]）（[binary_sensor.wemo 文档]）（[fan.wemo 文档]）（[light.wemo 文档]）（[switch.wemo 文档]）（breaking change）
+- 为 Daikin 添加 device_info（[@fredrike] - [#19372]）（[daikin 文档]）（[climate.daikin 文档]）（[sensor.daikin 文档]）
+- 为 SolarEdge 监控 API 添加传感器平台（[@GidoHakvoort] - [#18846]）（[sensor.solaredge 文档]）（new-platform）
+- 多项更新（[@fabaff] - [#19449]）（[ihc 文档]）
+- 修正对 subscription.async_unsubscribe_topics 的调用（[@emontnemery] - [#19414]）
+- ZHA 实体 ZCL 报告配置（[@Adminiuga] - [#19177]）（[zha 文档]）（[binary_sensor.zha 文档]）（[fan.zha 文档]）（[light.zha 文档]）（[sensor.zha 文档]）（[switch.zha 文档]）
+- 为 MQTT 锁添加设备注册表（[@emontnemery] - [#19333]）（[lock.mqtt 文档]）
+- 为 MQTT 报警控制面板添加设备注册表（[@emontnemery] - [#19331]）（[alarm_control_panel.mqtt 文档]）
+- 为 MQTT climate 添加设备注册表（[@emontnemery] - [#19332]）（[climate.mqtt 文档]）
+- 升级 Pybotvac 以支持最新固件上的 D7（[@dshokouhi] - [#19463]）（[neato 文档]）
+- 添加 pyatmo 1.4 引入的 battery_percent，并解决未知变量警告。（[@jensihnow] - [#19309]）（[sensor.netatmo 文档]）
+- 添加 Mythic Beasts DNSAPI 组件（[@thinkl33t] - [#18333]）（[mythicbeastsdns 文档]）（new-platform）
+- 将 ocr.png 重命名为 ssocr-(entity_name).png 以允许多个实例（[@deftdawg] - [#18634]）（[image_processing.seven_segments 文档]）（breaking change）
+- 将 pynetgear 更新到 0.5.2（[@MatMaul] - [#19490]）（[device_tracker 文档]）
+- 重新排序 config_entries.py 中的 FLOW 条目（[@TomAFrench] - [#19475]）
+- 为 RainMachine 登录添加超时（[@bachya] - [#19476]）（[rainmachine 文档]）
+- 添加新的传感器平台以展示伊斯兰教祈祷时间（[@uchagani] - [#19444]）（[sensor.islamic_prayer_times 文档]）（new-platform）
+- 添加原生 ESPHome Home Assistant 状态功能（[@OttoWinter] - [#19429]）（[esphome 文档]）
+- 修复范围过滤器未知参数的精度（[@timkoers] - [#19428]）（[sensor.filter 文档]）
+- 禁止从界面创建端口映射，添加来自组件的发现（[@StevenLooman] - [#18565]）（[upnp 文档]）（[media_player.dlna_dmr 文档]）
+- 添加 Lutron Homeworks 组件（[@dubnom] - [#18311]）（[homeworks 文档]）（[binary_sensor.homeworks 文档]）（[light.homeworks 文档]）（new-platform）
+- 允许 scrape 传感器在初始设置失败时重试平台设置（[@uchagani] - [#19498]）（[sensor.scrape 文档]）
+- 清理 RFLink 测试并添加两个测试（[@javicalle] - [#19511]）
+- 添加 ZHA 电池传感器（[@dmulcahey] - [#19363]）（[zha 文档]）（[sensor.zha 文档]）
+- 重启时恢复 zha 二进制传感器的状态。（[@Adminiuga] - [#19314]）（[binary_sensor.zha 文档]）
+- 添加弃用警告（[@ludeeus] - [#19515]）（sensor.ruter 文档）
+- 将 yale smart alarm client 更新到 v0.1.6（[@domwillcode] - [#19495]）（[alarm_control_panel.yale_smart_alarm 文档]）
+- 为 Darksky 天气传感器添加日出和日落（[@fabaff] - [#19492]）（[sensor.darksky 文档]）
+- 在 ZigBee zdo 设备通告时更新 ZHA 实体状态（[@dmulcahey] - [#19208]）（[zha 文档]）
+- 通过移除内部定时器逻辑修复 fail2ban（[@grea09] - [#19456]）（[sensor.fail2ban 文档]）
+- 修复 Mill 连接问题（[@Danielhiversen] - [#19519]）（[climate.mill 文档]）
+- 为新款 Aqara 无线遥控开关添加长按（[@ppanagiotis] - [#19518]）（[binary_sensor.xiaomi_aqara 文档]）
+- 向 ZW098 变通方案添加更多 Z-Wave 灯泡（[@loe] - [#19480]）（[light.zwave 文档]）
+- 在配置中实现 path 以修复部分用户的问题（[@wcomartin] - [#19491]）（[sensor.tautulli 文档]）
+- 添加 ZHA 占用传感器（[@dmulcahey] - [#19365]）（[zha 文档]）（[binary_sensor.zha 文档]）
+- 默认使 ZHA 实体不被轮询（[@Adminiuga] - [#19536]）
+- Pywemo 版本升级（[@sqldiablo] - [#19538]）
+- 支持 ZHA 灯光 turn_off 过渡（[@Adminiuga] - [#19531]）（[light.zha 文档]）
+- 当上游出现故障时提高健壮性（[@dgomes] - [#19493]）（[weather.ipma 文档]）
+- 将 ISY 二进制传感器子节点改为十六进制（[@Steve9F] - [#19471]）（[binary_sensor.isy994 文档]）
+- 更新以支持每台设备的查找 iPhone 声音。（[@kdvlr] - [#19535]）（[device_tracker 文档]）
+- 修复 ZHA 灯光中的问题（[@dmulcahey] - [#19368]）（[light.zha 文档]）
+- 为 tellduslive 添加集线器和设备信息（[@fredrike] - [#19180]）（[tellduslive docs]）（[sensor.tellduslive docs]）
+- 在新 ZHA 设备加入时配置 ZHA 实体（[@Adminiuga] - [#19470]）（[zha docs]）（[binary_sensor.zha docs]）（[fan.zha docs]）（[light.zha docs]）（[sensor.zha docs]）（[switch.zha docs]）
+- 修复 MQTT 发现消息中空值的基础主题支持（[@emontnemery] - [#19501]）（[mqtt docs]）
+- 改进 MQTT 灯光发现的处理（[@emontnemery] - [#19436]）（[mqtt docs]）
+- 将 homekit controller 更新至 homekit==0.12.0（[@Jc2k] - [#19549]）（[homekit_controller docs]）（[climate.homekit_controller docs]）（[light.homekit_controller docs]）（[switch.homekit_controller docs]）
+- 从 ZHA 应用控制器中移除全局变量（[@dmulcahey] - [#19557]）（[zha docs]）
+- 改进 Lutron RadioRA2 支持，新增开关和场景（[@cdheiser] - [#18330]）（[lutron docs]）（[scene.lutron docs]）（[switch.lutron docs]）（新平台）
+- 清理 homematicip cloud（[@sander76] - [#19481]）（[homematicip_cloud docs]）
+- 添加 HomematicIP SMI55 设备（[@mxworm] - [#19400]）（[binary_sensor.homematicip_cloud docs]）（[sensor.homematicip_cloud docs]）
+- 为 NX584 报警器添加触发状态支持。（[@mreiling] - [#19524]）（[alarm_control_panel.nx584 docs]）
+- 为 homematicip cloud 添加全冲量测量开关（[@sander76] - [#19247]）（[switch.homematicip_cloud docs]）
+- 为蓝牙追踪器添加 device_id 配置选项（[@imotov] - [#18539]）（[device_tracker docs]）
+- entur 传感器支持线路白名单（[@hfurubotten] - [#19539]）（[sensor.entur_public_transport docs]）
+- 将 pylaunches 依赖更新至 0.2.0（[@DoloresHA] - [#19570]）（[sensor.launch_library docs]）（重大变更）
+- Pencom（[@dubnom] - [#19369]）（[switch.pencom docs]）（新平台）
+- Tibber，改进服务器重连（[@Danielhiversen] - [#19574]）（[tibber docs]）
+- 链接到 dicttoxml 过多 INFO 日志的问题（[@scop] - [#19575]）（[huawei_lte docs]）
+- 添加新的 click_type "long_both"，以改进对新版小米无线墙壁开关（remote.b286acn01）的支持（[@syssi] - [#19573]）（[binary_sensor.xiaomi_aqara docs]）
+- 清理剩余的 rflink 测试（[@javicalle] - [#19551]）
+- 添加新的 click_type double_both，以改进对新版小米 aqara remote.b286acn01 双键开关的支持。（[@tedsluis] - [#19578]）（[binary_sensor.xiaomi_aqara docs]）
+- 将 sphinx-autodoc-typehints 升级至 1.6.0（[@fabaff] - [#19579]）
+- 将 TwitterAPI 升级至 2.5.8（[@fabaff] - [#19581]）（[notify docs]）
+- 将 pyowm 升级至 2.10.0（[@fabaff] - [#19582]）（[sensor.openweathermap docs]）（[weather.openweathermap docs]）
+- 将 keyring 升级至 17.1.0（[@fabaff] - [#19583]）
+- 将 rpi-rf 升级至 0.9.7（[@fabaff] - [#19394]）（[switch.rpi_rf docs]）
+- 将 Sphinx 升级至 1.8.3（[@fabaff] - [#19580]）
+- 修复 mpd 随机播放/随机状态（[@apetrycki] - [#19308]）（[media_player.mpd docs]）
+- 为 Splunk 组件添加 verify_ssl 选项（[@FieldofClay] - [#19112]）（[splunk docs]）
+- 更新 pymitv 依赖（[@simse] - [#19601]）（[media_player.xiaomi_tv docs]）
+- 更新 Yandex TTS 可用语音列表（[@gipnokote] - [#19603]）（[tts docs]）
+- aioftp 版本提升（[@ioangogo] - [#19510]）（[camera.yi docs]）
+- 不再截断 MQTT 灯光的亮度和 white_value（[@emontnemery] - [#19502]）（[light.mqtt docs]）
+- 改进 neato 显示警报的方式，并为持久化地图添加警报（[@dshokouhi] - [#19593]）（[neato docs]）（[vacuum.neato docs]）
+- 添加 AfterShip 包裹传感器（[@maxandersen] - [#18034]）（[sensor.aftership docs]）（新平台）
+- 将 aiohttp 升级至 3.5.1（[@fabaff] - [#19584]）
+- 添加 Freebox 组件，包含传感器和设备追踪器（[@SNoof85] - [#18472]）（[device_tracker docs]）（[freebox docs]）（[sensor.freebox docs]）（重大变更）（新平台）
+- 将 huawei-lte-api 升级至 1.1.1（[@scop] - [#19615]）（[huawei_lte docs]）
+- Systemmonitor - 添加 device_class 属性（[@ReneNulschDE] - [#19614]）（[sensor.systemmonitor docs]）
+- LCN 组件和灯光平台（[@alengwenus] - [#18621]）（[lcn docs]）（[light.lcn docs]）（新平台）
+- 添加更多 neato 警报和错误（[@dshokouhi] - [#19608]）（[neato docs]）
+- 将 pyotgw 提升至 0.4b0（[@mvn23] - [#19618]）（[opentherm_gw docs]）
+- 修复 Odroid 上的 cpu_temp 问题（[@gipnokote] - [#19620]）（[sensor.glances docs]）
+- 将 pyarlo 升级至 0.2.3（[@tchellomello] - [#19626]）（[arlo docs]）
+- 升级至 async_upnp_client==0.13.8（[@StevenLooman] - [#19634]）（[upnp docs]）（[media_player.dlna_dmr docs]）
+- 回退"Bump pyotgw to 0.4b0 (#19618)"（[@mvn23] - [#19635]）（[opentherm_gw docs]）
+- 添加 STARTED、RESTARTED 和 PAUSED 事件（[@mjrider] - [#19516]）（[timer docs]）
+- 修复 Vero 4K 上的 cpu_temp 问题（[@mretegan] - [#19638]）（[sensor.glances docs]）
+- 通过 defusedxml 使用 xml.etree（[@scop] - [#19640]）（[ihc docs]）（[namecheapdns docs]）（[sensor.ohmconnect docs]）
+- 支持 knx 操作类型（[@marvin-w] - [#19546]）（[knx docs]）（[climate.knx docs]）（重大变更）
+- 提升 Wemo 设置速度（[@sqldiablo] - [#19563]）（[wemo docs]）（[binary_sensor.wemo docs]）（[switch.wemo docs]）（重大变更）
+- 为 ZHA IAS 二进制传感器使用 async_configure（[@Adminiuga] - [#19629]）（[binary_sensor.zha docs]）
+- 仅在 ZHA 遥控实体中绑定集群（[@dmulcahey] - [#19577]）（[zha docs]）（[binary_sensor.zha docs]）
+- 添加 RaspyRFM 开关平台（[@markusressel] - [#19130]）（[switch.raspyrfm docs]）（新平台）
+- 为 remote.harmony 平台使用 aioharmony（[@ehendrix23] - [#19595]）（[remote.harmony docs]）
+- 将 pyHik 库提升至 0.1.9，以改进设备支持。（[@mezz64] - [#19656]）（[binary_sensor.hikvision docs]）
+- 修复未设置 adsvar_brightness 参数时的 ADS 灯光问题（[@carstenschroeder] - [#19636]）（[light.ads docs]）
+- pytraccar 版本提升（[@ludeeus] - [#19659]）（[device_tracker docs]）
+- 添加正则表达式校验，允许 Twilio 通知使用发件人 ID 代替电话号码（[@psvanstrom] - [#19644]）（[notify docs]）
+- 修复查询下一班都柏林巴士时的异常检查（[@ttroy50] - [#19663]）（[sensor.dublin_bus_transport docs]）
+- 修复 remote.harmony 中 got_connected 的错误（[@ehendrix23] - [#19662]）（[remote.harmony docs]）
+- 修复 homekit_controller 配对回归问题（[@Jc2k] - [#19654]）（[homekit_controller docs]）
+- 添加 IDTECK 近距离感应卡组件（[@dubnom] - [#18309]）（[idteck_prox docs]）（新平台）
+- 修复 london_underground 问题（[@robmarkcole] - [#19642]）（[sensor.london_underground docs]）
+- Luftdaten 堆栈跟踪（[@fabaff] - [#19666]）（[sensor.luftdaten docs]）
+- 网络不可用时抑制堆栈跟踪（[@fabaff] - [#19651]）
+- 提升 rflink 测试覆盖率（[@javicalle] - [#19596]）
+- 为 MQTT 灯光组件添加 color_temp_command_template 支持（[@dchesterton] - [#19675]）（[light.mqtt docs]）
+- 使用 nessclient 添加 ness 报警控制面板（[@nickw444] - [#18463]）（[ness_alarm docs]）（[alarm_control_panel.ness_alarm docs]）（[binary_sensor.ness_alarm docs]）（新平台）
+- 更新 pyhomematic 0.1.54 及若干小修复（[@danielperna84] - [#19667]）（[homematic docs]）（[sensor.homematic docs]）
+- Envisalink pgm（[@Cinntax] - [#19499]）（[envisalink docs]）
+- 将 pyotgw 提升至 0.4b1（[@mvn23] - [#19715]）（[opentherm_gw docs]）
+- 将 aioasuswrt 版本提升至 1.1.17（[@kennedyshead] - [#19714]）（[asuswrt docs]）
+- 为 BME680 添加温度校准功能（[@ctborg] - [#19684]）（[sensor.bme680 docs]）
+- 在没有 awair 数据时不报错（[@ahayworth] - [#19708]）（[sensor.awair docs]）
+- 修复 WeMo 在发现过程中设备类型映射错误的问题（[@sqldiablo] - [#19691]）（[wemo docs]）
+- 移除 bme680 中 temp_offset 的 os_lookup（[@ctborg] - [#19733]）（[sensor.bme680 docs]）
+- 为 ADS 关闭过程添加异常处理（[@carstenschroeder] - [#19682]）（[ads docs]）
+- 在 camera.axis 和 camera.zoneminder 中过滤 urllib3.connectionpool 警告（[@rohankapoorcom] - [#19641]）（[camera.axis docs]）（[camera.mjpeg docs]）（[camera.zoneminder docs]）
+- 主动式 Alexa ChangeReport 消息（[@abmantis] - [#18114]）（[alexa docs]）
+- 将 envisalink 组件移至 package 并添加 services.yaml（[@Cinntax] - [#19731]）（[envisalink docs]）
+- 为 mychevy 添加可选的国家参数（[@sdague] - [#19727]）（[mychevy docs]）
+- 升级 tibber 库（[@Danielhiversen] - [#19768]）（[tibber docs]）
+- 将照度和勒克斯值四舍五入到一位小数（[@bieniu] - [#19747]）（[sensor.xiaomi_aqara docs]）
+- 添加 ESPHome 原生 API 发现（[@OttoWinter] - [#19399]）（[esphome docs]）（beta 修复）
+- 将空气污染物重命名为空气质量（[@eliseomartelli] - [#19448]）（[air_quality docs]）（beta 修复）
+- 仅在指定时才为 configure_reporting 使用制造商 ID。（[@Adminiuga] - [#19729]）（[zha docs]）（beta 修复）
+- 简化 data_key 以获得稳定的 unique_id，因为字典的顺序不会被保留（关闭：#13522）（[@syssi] - [#19766]）（[cover.xiaomi_aqara docs]）（beta 修复）
+- 不对 unique id 进行 slugify 处理（[@syssi] - [#19770]）（[xiaomi_aqara docs]）（beta 修复）
+- 修复一些 ESPHome 竞态条件（[@OttoWinter] - [#19772]）（[esphome docs]）（beta 修复）
+- 将 HAP-python 更新至 2.4.2（[@cdce8p] - [#19776]）（[homekit docs]）（beta 修复）
+- 修复 Lutron RadioRA2 场景支持中的一个 bug（[@cdheiser] - [#19819]）（[lutron docs]）（beta 修复）
+- 修复 #19814，Daikin 配置设置（[@fredrike] - [#19823]）（[daikin docs]）（beta 修复）
+- 提升 aioesphomeapi（[@OttoWinter] - [#19838]）（beta 修复）
+- 解决 #17196、#18739 - Hue Beyond 灯具错误（[@alistairg] - [#19874]）（[light.hue docs]）（beta 修复）
+- 修复在发现多个 UPnP 设备时记录所用设备出错的问题（[@StevenLooman] - [#19875]）（[upnp docs]）（beta 修复）
+- 将 OZW 更新至 0.1.2（[@pvizeli] - [#19878]）（[zwave docs]）（beta 修复）
+- 使用 legacy_api_password 时将用户分配给 websocket 连接（[@FlorianLudwig] - [#19797]）（[websocket_api docs]）（beta 修复）
 
 [#16576]: https://github.com/home-assistant/home-assistant/pull/16576
 [#17262]: https://github.com/home-assistant/home-assistant/pull/17262

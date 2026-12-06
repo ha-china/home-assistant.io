@@ -1,6 +1,6 @@
 ---
-title: "0.52: Scripts editor, Nello.io locks, HipChat and Abode Home Security"
-description: "The summer is not holding development back at all. A brand new release including bug fixes and goodies."
+title: "0.52：脚本编辑器、Nello.io 锁、HipChat 和 Abode 家庭安防"
+description: "夏天丝毫没有拖慢开发的脚步。全新版本包含错误修复和诸多新功能。"
 date: 2017-08-26 00:11:05
 date_formatted: "August 26, 2017"
 author: Paulus Schoutsen
@@ -13,9 +13,9 @@ og_image: /images/blog/2017-08-0.52/components.png
 
 <a href='/integrations/#version/0.52'><img src='/images/blog/2017-08-0.52/components.png' style='border: 0;box-shadow: none;'></a>
 
-Although the summer is in full progress, the development hasn't stalled. This release brings bug fixes, clean ups and another 8 new integrations. On top of that we are also introducing a new [script editor](/docs/scripts/editor/)!
+尽管正值盛夏，开发工作却丝毫没有停滞。本次发布带来了错误修复、代码清理，以及另外 8 个新集成（integration）。除此之外，我们还推出了全新的[脚本编辑器](/docs/scripts/editor/)！
 
-To use the scripts editor, create a new file in your config directory named `scripts.yaml` and copy your existing scripts over:
+要使用脚本编辑器，请在您的配置目录中创建一个名为 `scripts.yaml` 的新文件，并将现有的脚本复制进去：
 
 ```yaml
 # scripts.yaml
@@ -26,7 +26,7 @@ turn_on_some_lights:
     service: light.turn_on
 ```
 
- Than update your `configuration.yaml` to look like this:
+然后将您的 `configuration.yaml` 更新为如下内容：
 
 ```yaml
 # Configuration.yaml example
@@ -37,39 +37,39 @@ script: !include scripts.yaml
 <iframe src="https://www.youtube.com/embed/_Rntpcj1CGA" frameborder="0" allowfullscreen></iframe>
 </div>
 
-## New Platforms
+## 新平台
 
-- Add version sensor ([@fabaff] - [#8912]) ([sensor.version docs]) (new-platform)
-- Nello.io lock support ([@pschmitt] - [#8957]) ([lock.nello docs]) (new-platform)
-- Add HipChat notify service. ([@BioSehnsucht] - [#8918]) (new-platform)
-- Refactor USPS into component with Sensors+Camera ([@mezz64] - [#8679]) (breaking change) (new-platform)
-- Adds London_air component ([@robmarkcole] - [#9020]) ([sensor.london_air docs]) (new-platform)
-- Add Abode home security component ([@arsaboo] - [#9030]) ([abode docs]) ([alarm_control_panel.abode docs]) ([binary_sensor.abode docs]) (new-platform)
-- Add support for Prowl notifications. ([@mbrrg] - [#9028]) ([notify.prowl docs]) (new-platform)
-- Add worldtidesinfo sensor component ([@aetolus] - [#8860]) ([sensor.worldtidesinfo docs]) (new-platform)
+- 添加版本传感器（sensor）（[@fabaff] - [#8912]）（[sensor.version docs]）（new-platform）
+- Nello.io 锁支持（[@pschmitt] - [#8957]）（[lock.nello docs]）（new-platform）
+- 添加 HipChat 通知服务（[@BioSehnsucht] - [#8918]）（new-platform）
+- 将 USPS 重构为包含传感器和摄像头的组件（[@mezz64] - [#8679]）（breaking change）（new-platform）
+- 添加 London_air 组件（[@robmarkcole] - [#9020]）（[sensor.london_air docs]）（new-platform）
+- 添加 Abode 家庭安防组件（[@arsaboo] - [#9030]）（[abode docs]）（[alarm_control_panel.abode docs]）（[binary_sensor.abode docs]）（new-platform）
+- 添加对 Prowl 通知的支持。（[@mbrrg] - [#9028]）（[notify.prowl docs]）（new-platform）
+- 添加 worldtidesinfo 传感器组件（[@aetolus] - [#8860]）（[sensor.worldtidesinfo docs]）（new-platform）
 
-## Release 0.52.1 - August 28
+## 0.52.1 版本 - 8 月 28 日
 
-- Close stream request once we end up with proxy ([@foxel] - [#9110])
-- Fix issue #9116 in pushbullet ([@danielhiversen] - [#9128]) ([notify.pushbullet docs])
-- bug fix pushbullet ([@danielhiversen] - [#9139]) ([notify.pushbullet docs])
-- Fix import for foscam ([@sdague] - [#9140]) ([camera.foscam docs])
-- Bump aioautomatic to prevent leaking exceptions ([@armills] - [#9148])
-- Wrap state when iterating a domain in templates ([@balloob] - [#9157])
-- Prevent iCloud exceptions in logfile ([@mjj4791] - [#9179]) ([device_tracker.icloud docs])
-- bump ecobee version to fix issue 9190 ([@nkgilley] - [#9191]) ([ecobee docs]) ([climate.ecobee docs])
+- 当最终使用代理时关闭流请求（[@foxel] - [#9110]）
+- 修复 pushbullet 中的 issue #9116（[@danielhiversen] - [#9128]）（[notify.pushbullet docs]）
+- pushbullet 错误修复（[@danielhiversen] - [#9139]）（[notify.pushbullet docs]）
+- 修复 foscam 的导入问题（[@sdague] - [#9140]）（[camera.foscam docs]）
+- 升级 aioautomatic 以防止异常泄漏（[@armills] - [#9148]）
+- 在模板中迭代域（domain）时包装状态（state）（[@balloob] - [#9157]）
+- 防止 iCloud 异常出现在日志文件中（[@mjj4791] - [#9179]）（[device_tracker.icloud docs]）
+- 升级 ecobee 版本以修复 issue 9190（[@nkgilley] - [#9191]）（[ecobee docs]）（[climate.ecobee docs]）
 
-## If you need help...
-...don't hesitate to use our very active [forums][forum] or join us for a little [chat][discord]. The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+## 如果您需要帮助...
+...请随时使用我们非常活跃的[论坛][forum]，或加入我们的[聊天][discord]。发布说明已启用评论功能，但更建议您使用前述沟通渠道。谢谢。
 
-## Reporting Issues
-Experiencing issues introduced by this release? Please report them in our [issue tracker][issue]. Make sure to fill in all fields of the issue template.
+## 报告问题
+遇到了本次发布引入的问题？请在我们的[问题跟踪器][issue]中报告。请务必填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- Remove spaces from Xiami switch attributes ([@syssi] - [#8952]) ([switch.xiaomi docs]) (breaking change)
-- MQTT Switch: command and availability payload are now no longer linked. Command and availability payload default to ON/OFF and must be configured individually if custom values are required. ([@timstanley1985] - [#8934]) ([switch.mqtt docs]) (breaking change)
+- 移除小米开关属性中的空格（[@syssi] - [#8952]）（[switch.xiaomi docs]）（breaking change）
+- MQTT 开关：命令负载（payload）和可用性负载不再关联。命令和可用性负载默认为 ON/OFF，如果需要自定义值，则必须单独配置。（[@timstanley1985] - [#8934]）（[switch.mqtt docs]）（breaking change）
 
 ```yaml
  -  platform: mqtt
@@ -82,7 +82,7 @@ Experiencing issues introduced by this release? Please report them in our [issue
     retain: true
 ```
 
-- Refactor USPS into component with Sensors+Camera ([@mezz64] - [#8679]) (breaking change) (new-platform)
+- 将 USPS 重构为包含传感器和摄像头的组件（[@mezz64] - [#8679]）（breaking change）（new-platform）
 
 ```yaml
 usps:
@@ -91,93 +91,93 @@ usps:
   name: optional
 ```
 
-- eliqonline: The optional channel_id configuration variable of the Eliqonline sensor needs to be a positive integer. ([@molobrakos] - [#9072]) ([sensor.eliqonline docs]) (breaking change)
-- MySensors: Not a breaking change per se but users that have not been following the mysensors [serial API](https://www.mysensors.org/download/serial_api_20) could face dropped messages after this change. Messages are now validated according to the API before being passed along from/to devices. See [0.11 release notes](https://github.com/theolind/pymysensors/releases/tag/0.11) for more info. ([@MartinHjelmare] - [#9069]) ([mysensors docs]) ([binary_sensor.mysensors docs]) ([climate.mysensors docs]) ([cover.mysensors docs]) ([device_tracker.mysensors docs]) ([light.mysensors docs]) ([notify.mysensors docs]) ([sensor.mysensors docs]) ([switch.mysensors docs]) (breaking change)
-- Automatic has disabled password authentication on their API. Home Assistant will now use OAuth2 to authenticate accounts. The following steps must be taken to transition your setup:
-  1) Log in to your Automatic developer account. In the Automatic Developer Apps Manager, specify the OAuth Redirect URL in the developer page. This should be configured to `<home-assistant-url>/api/automatic/callback`. (Example: `http://homeassistant.local:8123/api/automatic/callback`) Note that this URL only needs to be accessible from the browser you use to perform the authentication.
-  2) Remove username/password from your automatic device tracker configuration in configuration.yaml.
-  3) If you have authorized your account for `scope:current_location`, add `current_location: true` to your automatic device tracker configuration in configuration.yaml.
-  4) When you restart Home Assistant, click on the Automatic Configure link in the Configurator card, and follow the instructions to authorize Home Assistant.<br><br>NOTE: Automatic's API is currently not correctly authorizing with refresh tokens, so Step 4 currently needs to be performed after every restart. ([@armills] - [#8962] [#9002]) ([configurator docs]) (breaking change)
+- eliqonline：Eliqonline 传感器的可选配置变量 channel_id 必须为正整数。（[@molobrakos] - [#9072]）（[sensor.eliqonline docs]）（breaking change）
+- MySensors：本身并非不向后兼容的变更，但尚未跟进 mysensors [串行 API](https://www.mysensors.org/download/serial_api_20) 的用户在此变更后可能会遇到消息丢失的情况。现在，消息在从设备传出或传入设备之前，会根据 API 进行验证。更多信息请参阅 [0.11 发布说明](https://github.com/theolind/pymysensors/releases/tag/0.11)。（[@MartinHjelmare] - [#9069]）（[mysensors docs]）（[binary_sensor.mysensors docs]）（[climate.mysensors docs]）（[cover.mysensors docs]）（[device_tracker.mysensors docs]）（[light.mysensors docs]）（[notify.mysensors docs]）（[sensor.mysensors docs]）（[switch.mysensors docs]）（breaking change）
+- Automatic 已在其 API 上禁用密码认证。Home Assistant 现在将使用 OAuth2 来验证账户。要完成设置的过渡，必须执行以下步骤：
+  1) 登录您的 Automatic 开发者账户。在 Automatic Developer Apps Manager 中，在开发者页面指定 OAuth 重定向 URL。应将其配置为 `<home-assistant-url>/api/automatic/callback`。（例如：`http://homeassistant.local:8123/api/automatic/callback`）请注意，此 URL 只需要能从您用于执行认证的浏览器访问即可。
+  2) 从 configuration.yaml 中的 automatic 设备追踪器配置中移除用户名/密码。
+  3) 如果您已为账户授权 `scope:current_location`，请在 configuration.yaml 中的 automatic 设备追踪器配置中添加 `current_location: true`。
+  4) 重启 Home Assistant 后，点击 Configurator 卡片中的 Automatic Configure 链接，并按照说明授权 Home Assistant。<br><br>注意：Automatic 的 API 目前无法正确使用刷新令牌（refresh token）进行授权，因此目前每次重启后都需要执行第 4 步。（[@armills] - [#8962] [#9002]）（[configurator docs]）（breaking change）
 
-## All changes
+## 全部变更
 
-- Add version sensor ([@fabaff] - [#8912]) ([sensor.version docs]) (new-platform)
-- Fix hue lights for Philips and non-philips lights ([@groth-its] - [#8905]) ([light.hue docs])
-- Fixed cert_expiry sensor to delay firing on HA startup ([@arsaboo] - [#8920]) ([sensor.cert_expiry docs])
-- Remove spaces from Xiami switch attributes ([@syssi] - [#8952]) ([switch.xiaomi docs]) (breaking change)
-- Add service to alarm control panel for night mode arming ([@schmittx] - [#8614]) ([alarm_control_panel docs]) ([alarm_control_panel.totalconnect docs])
-- Add support for Automatic OAuth2 authentication ([@armills] - [#8962]) ([configurator docs]) (breaking change)
-- Nello.io lock support ([@pschmitt] - [#8957]) ([lock.nello docs]) (new-platform)
-- Added continue-on-errors, added value template ([@iamjackg] - [#8971]) ([sensor.snmp docs])
-- Is_allowed_path raise for None path ([@danielhiversen] - [#8953])
-- Fix #8960 - Decora Wi-Fi Switch unable to set brightness ([@tlyakhov] - [#8989]) ([light.decora_wifi docs])
-- Adds port/SSL config options for RainMachine ([@bachya] - [#8986]) ([switch.rainmachine docs])
-- Automatic device tracker remove password ([@armills] - [#9002]) (breaking change)
-- Add scripts editor backend ([@balloob] - [#8993]) ([config docs]) ([script docs]) (new-platform)
-- MQTT Switch - Add configurable availability payload ([@timstanley1985] - [#8934]) ([switch.mqtt docs]) (breaking change)
-- Buienradar newconditions ([@mjj4791] - [#8897]) ([sensor.buienradar docs]) ([weather.buienradar docs])
-- Pushbullet, fix multiple messages sent when url param is set ([@karlkar] - [#9006]) ([notify.pushbullet docs])
-- Update to pyenvisalink 2.2, and remove range validation on zonedump i… ([@Cinntax] - [#8981]) ([envisalink docs])
-- Fix #9010 - Swiss Public Transportation shows departure time in the past ([@hertg] - [#9011]) ([sensor.swiss_public_transport docs])
-- Add HipChat notify service. ([@BioSehnsucht] - [#8918]) (new-platform)
-- Update onkyo-eiscp to 1.2.3 ([@danieljkemp] - [#9019]) ([media_player.onkyo docs])
-- Check if album image(s) exist in spotify ([@Tommatheussen] - [#9024]) ([media_player.spotify docs])
-- Update ffmpeg to 1.7 to fix severals problems ([@pvizeli] - [#9029])
-- Add state_with_unit property to state objects in templates ([@balloob] - [#9014])
-- Fix Geizhals index issue when not 4 prices available ([@celeroll] - [#9035]) ([sensor.geizhals docs])
-- Refactor USPS into component with Sensors+Camera ([@mezz64] - [#8679]) (breaking change) (new-platform)
-- Set password after connecting. Fixes #8983 ([@StevenLooman] - [#9039]) ([media_player.mpd docs])
-- Update iOS sensor (battery icon fix and format updates) ([@schmittx] - [#9032])
-- Adds London_air component ([@robmarkcole] - [#9020]) ([sensor.london_air docs]) (new-platform)
-- Update pwmled to 1.2.1. ([@soldag] - [#9040]) ([light.rpi_gpio_pwm docs])
-- Configurable timeout for webostv. ([@soldag] - [#9042]) ([media_player.webostv docs])
-- Update ios.py ([@schmittx] - [#9041]) ([sensor.ios docs])
-- Support Windows in UPNP discovery ([@kabongsteve] - [#8936])
-- Upgrade python-pushover to 0.3 ([@fanaticDavid] - [#9045]) ([notify.pushover docs])
-- Add speeds to fan dropdown in ISY fan component ([@boojew] - [#9004]) ([fan.isy994 docs])
-- Update Fitbit sensor (icons, formatting, client update) ([@schmittx] - [#9031]) ([sensor.fitbit docs])
-- Add Abode home security component ([@arsaboo] - [#9030]) ([abode docs]) ([alarm_control_panel.abode docs]) ([binary_sensor.abode docs]) (new-platform)
-- LIFX: avoid rare NoneType errors ([@amelchio] - [#9054]) ([light.lifx docs])
-- Bump dlib face_recognition to 0.2.2 ([@arsaboo] - [#9060]) ([image_processing.dlib_face_detect docs]) ([image_processing.dlib_face_identify docs])
-- Update fitbit.py ([@schmittx] - [#9064]) ([sensor.fitbit docs])
-- Upgrade sendgrid to 5.0.0 ([@fabaff] - [#9062]) ([notify.sendgrid docs])
-- Upgrade slacker to 0.9.60 ([@fabaff] - [#9065]) ([notify.slack docs])
-- Add support for Prowl notifications. ([@mbrrg] - [#9028]) ([notify.prowl docs]) (new-platform)
-- Upgrade onkyo-eiscp to 1.2.4 (fixes #8995) ([@fabaff] - [#9068]) ([media_player.onkyo docs])
-- Workday sensor offset ([@LaStrada] - [#8824]) ([binary_sensor.workday docs])
-- eliqonline: channel id is an integer ([@molobrakos] - [#9072]) ([sensor.eliqonline docs]) (breaking change)
-- Use builtin constants for Abode alarm_control_panel ([@arsaboo] - [#9059]) ([alarm_control_panel.abode docs])
-- bump python-ecobee-api version to 0.0.8 ([@nkgilley] - [#9074]) ([ecobee docs])
-- Bump abodepy to 0.7.1 ([@arsaboo] - [#9077]) ([abode docs])
-- async_query returns False if connection to server failed, handle this properly ([@molobrakos] - [#9070]) ([media_player.squeezebox docs])
-- Added insteonplm device_override multiple capabilities ([@teharris1] - [#9078]) ([insteon_plm docs])
-- Upgrade uber_rides to 0.5.1 ([@fabaff] - [#9080]) (sensor.uber docs)
-- Upgrade discord.py to 0.16.10 ([@fabaff] - [#9082]) ([notify.discord docs])
-- Fix `device` attribute in fritz_callmonitor.py (fixes #9055) ([@max-te] - [#9081]) ([sensor.fritzbox_callmonitor docs])
-- Upgrade youtube_dl to 2017.8.18 ([@fabaff] - [#9079]) ([media_extractor docs])
-- Remove dash ([@fabaff] - [#9089])
-- Upgrade credstash to 1.13.3 ([@fabaff] - [#9088])
-- 9043 Fixed error while running dev docker ([@MungoRae] - [#9044])
-- Don't redefine consts ([@fabaff] - [#9086])
-- Fix octoprint errors when printer is off/disconnected ([@w1ll1am23] - [#8988]) ([octoprint docs]) ([sensor.octoprint docs])
-- Pilight switch: restore last state after restart ([@janLo] - [#8580]) ([switch.pilight docs])
-- Fix netdata system_load and add disk_free. ([@michaelarnauts] - [#9091]) ([sensor.netdata docs])
-- Add worldtidesinfo sensor component ([@aetolus] - [#8860]) ([sensor.worldtidesinfo docs]) (new-platform)
-- Support changing the bulb color for tplink smartbulbs, fixes #8766 ([@rytilahti] - [#8780]) ([light.tplink docs])
-- bump snapcast version ([@happyleavesaoc] - [#9100]) ([media_player.snapcast docs])
-- bump fedex version ([@happyleavesaoc] - [#9099])
-- Yeelight fix updates on hsv mode ([@rytilahti] - [#9093]) ([light.yeelight docs])
-- Catch exceptions ([@fabaff] - [#9085]) ([notify.discord docs])
-- Fix issue 8894 with uk_transport component if no next_buses or next_trains ([@robmarkcole] - [#9046]) ([sensor.uk_transport docs])
-- upgrade Xiaomi Gateway lib to 0.3 ([@danielhiversen] - [#9101]) ([xiaomi docs])
-- pythonegardia package requirement to .18 ([@jeroenterheerdt] - [#9104]) ([alarm_control_panel.egardia docs])
-- Simplisafe unknown status fix ([@lekobob] - [#9111]) ([alarm_control_panel.simplisafe docs])
-- Update flux_led.py ([@danielhiversen] - [#9122]) ([light.flux_led docs])
-- Xiaomi ([@danielhiversen] - [#9126]) ([xiaomi docs])
-- refactor pushbullet ([@danielhiversen] - [#9125]) ([notify.pushbullet docs])
-- optimistic mode for template covers (w/o timed movement) ([@PhracturedBlue] - [#8402]) ([cover.template docs])
-- Use const ([@fabaff] - [#9127]) ([prometheus docs])
-- Refactor mysensors callback and add validation ([@MartinHjelmare] - [#9069]) ([mysensors docs]) ([binary_sensor.mysensors docs]) ([climate.mysensors docs]) ([cover.mysensors docs]) ([device_tracker.mysensors docs]) ([light.mysensors docs]) ([notify.mysensors docs]) ([sensor.mysensors docs]) ([switch.mysensors docs]) (breaking change)
+- 添加版本传感器（[@fabaff] - [#8912]）（[sensor.version docs]）（new-platform）
+- 修复 Philips 及非 Philips 灯具的 hue 灯光问题（[@groth-its] - [#8905]）（[light.hue docs]）
+- 修复 cert_expiry 传感器，使其在 HA 启动时延迟触发（[@arsaboo] - [#8920]）（[sensor.cert_expiry docs]）
+- 移除小米开关属性中的空格（[@syssi] - [#8952]）（[switch.xiaomi docs]）（breaking change）
+- 为警报控制面板添加夜间布防服务（[@schmittx] - [#8614]）（[alarm_control_panel docs]）（[alarm_control_panel.totalconnect docs]）
+- 添加对 Automatic OAuth2 认证的支持（[@armills] - [#8962]）（[configurator docs]）（breaking change）
+- Nello.io 锁支持（[@pschmitt] - [#8957]）（[lock.nello docs]）（new-platform）
+- 添加 continue-on-errors，添加值模板（[@iamjackg] - [#8971]）（[sensor.snmp docs]）
+- Is_allowed_path 对 None 路径抛出异常（[@danielhiversen] - [#8953]）
+- 修复 #8960 - Decora Wi-Fi 开关无法设置亮度（[@tlyakhov] - [#8989]）（[light.decora_wifi docs]）
+- 为 RainMachine 添加端口/SSL 配置选项（[@bachya] - [#8986]）（[switch.rainmachine docs]）
+- Automatic 设备追踪器移除密码（[@armills] - [#9002]）（breaking change）
+- 添加脚本编辑器后端（[@balloob] - [#8993]）（[config docs]）（[script docs]）（new-platform）
+- MQTT 开关 - 添加可配置的可用性负载（[@timstanley1985] - [#8934]）（[switch.mqtt docs]）（breaking change）
+- Buienradar 新条件（[@mjj4791] - [#8897]）（[sensor.buienradar docs]）（[weather.buienradar docs]）
+- Pushbullet，修复设置了 url 参数时发送多条消息的问题（[@karlkar] - [#9006]）（[notify.pushbullet docs]）
+- 更新至 pyenvisalink 2.2，并移除 zonedump i… 上的范围验证（[@Cinntax] - [#8981]）（[envisalink docs]）
+- 修复 #9010 - 瑞士公共交通显示过去的出发时间（[@hertg] - [#9011]）（[sensor.swiss_public_transport docs]）
+- 添加 HipChat 通知服务。（[@BioSehnsucht] - [#8918]）（new-platform）
+- 将 onkyo-eiscp 更新至 1.2.3（[@danieljkemp] - [#9019]）（[media_player.onkyo docs]）
+- 检查 spotify 中专辑图片是否存在（[@Tommatheussen] - [#9024]）（[media_player.spotify docs]）
+- 将 ffmpeg 更新至 1.7 以修复多个问题（[@pvizeli] - [#9029]）
+- 为模板中的状态对象添加 state_with_unit 属性（[@balloob] - [#9014]）
+- 修复可用价格不足 4 个时 Geizhals 指数的问题（[@celeroll] - [#9035]）（[sensor.geizhals docs]）
+- 将 USPS 重构为包含传感器和摄像头的组件（[@mezz64] - [#8679]）（breaking change）（new-platform）
+- 连接后设置密码。修复 #8983（[@StevenLooman] - [#9039]）（[media_player.mpd docs]）
+- 更新 iOS 传感器（电池图标修复及格式更新）（[@schmittx] - [#9032]）
+- 添加 London_air 组件（[@robmarkcole] - [#9020]）（[sensor.london_air docs]）（new-platform）
+- 将 pwmled 更新至 1.2.1。（[@soldag] - [#9040]）（[light.rpi_gpio_pwm docs]）
+- 为 webostv 添加可配置的超时时间。（[@soldag] - [#9042]）（[media_player.webostv docs]）
+- 更新 ios.py（[@schmittx] - [#9041]）（[sensor.ios docs]）
+- 在 UPNP 发现中支持 Windows（[@kabongsteve] - [#8936]）
+- 将 python-pushover 升级至 0.3（[@fanaticDavid] - [#9045]）（[notify.pushover docs]）
+- 为 ISY 风扇组件中的风扇下拉菜单添加风速选项（[@boojew] - [#9004]）（[fan.isy994 docs]）
+- 更新 Fitbit 传感器（图标、格式、客户端更新）（[@schmittx] - [#9031]）（[sensor.fitbit docs]）
+- 添加 Abode 家庭安防组件（[@arsaboo] - [#9030]）（[abode docs]）（[alarm_control_panel.abode docs]）（[binary_sensor.abode docs]）（new-platform）
+- LIFX：避免罕见的 NoneType 错误（[@amelchio] - [#9054]）（[light.lifx docs]）
+- 将 dlib face_recognition 升级至 0.2.2（[@arsaboo] - [#9060]）（[image_processing.dlib_face_detect docs]）（[image_processing.dlib_face_identify docs]）
+- 更新 fitbit.py（[@schmittx] - [#9064]）（[sensor.fitbit docs]）
+- 将 sendgrid 升级至 5.0.0（[@fabaff] - [#9062]）（[notify.sendgrid docs]）
+- 将 slacker 升级至 0.9.60（[@fabaff] - [#9065]）（[notify.slack docs]）
+- 添加对 Prowl 通知的支持。（[@mbrrg] - [#9028]）（[notify.prowl docs]）（new-platform）
+- 将 onkyo-eiscp 升级至 1.2.4（修复 #8995）（[@fabaff] - [#9068]）（[media_player.onkyo docs]）
+- 工作日传感器偏移量（[@LaStrada] - [#8824]）（[binary_sensor.workday docs]）
+- eliqonline：频道 ID 为整数（[@molobrakos] - [#9072]）（[sensor.eliqonline docs]）（breaking change）
+- 为 Abode alarm_control_panel 使用内置常量（[@arsaboo] - [#9059]）（[alarm_control_panel.abode docs]）
+- 将 python-ecobee-api 版本升级至 0.0.8（[@nkgilley] - [#9074]）（[ecobee docs]）
+- 将 abodepy 升级至 0.7.1（[@arsaboo] - [#9077]）（[abode docs]）
+- async_query 在连接服务器失败时返回 False，正确处理此情况（[@molobrakos] - [#9070]）（[media_player.squeezebox docs]）
+- 添加 insteonplm device_override 多项能力（[@teharris1] - [#9078]）（[insteon_plm docs]）
+- 将 uber_rides 升级至 0.5.1（[@fabaff] - [#9080]）（sensor.uber docs）
+- 将 discord.py 升级至 0.16.10（[@fabaff] - [#9082]）（[notify.discord docs]）
+- 修复 fritz_callmonitor.py 中的 `device` 属性（修复 #9055）（[@max-te] - [#9081]）（[sensor.fritzbox_callmonitor docs]）
+- 将 youtube_dl 升级至 2017.8.18（[@fabaff] - [#9079]）（[media_extractor docs]）
+- 移除破折号（[@fabaff] - [#9089]）
+- 将 credstash 升级至 1.13.3（[@fabaff] - [#9088]）
+- 9043 修复运行开发 docker 时的错误（[@MungoRae] - [#9044]）
+- 不再重复定义常量（[@fabaff] - [#9086]）
+- 修复打印机关闭/断开连接时 octoprint 的错误（[@w1ll1am23] - [#8988]）（[octoprint docs]）（[sensor.octoprint docs]）
+- Pilight 开关：重启后恢复上次状态（[@janLo] - [#8580]）（[switch.pilight docs]）
+- 修复 netdata system_load 并添加 disk_free。（[@michaelarnauts] - [#9091]）（[sensor.netdata docs]）
+- 添加 worldtidesinfo 传感器组件（[@aetolus] - [#8860]）（[sensor.worldtidesinfo docs]）（new-platform）
+- 支持更改 tplink 智能灯泡的颜色，修复 #8766（[@rytilahti] - [#8780]）（[light.tplink docs]）
+- 升级 snapcast 版本（[@happyleavesaoc] - [#9100]）（[media_player.snapcast docs]）
+- 升级 fedex 版本（[@happyleavesaoc] - [#9099]）
+- Yeelight 修复 hsv 模式下的更新问题（[@rytilahti] - [#9093]）（[light.yeelight docs]）
+- 捕获异常（[@fabaff] - [#9085]）（[notify.discord docs]）
+- 修复 uk_transport 组件在没有 next_buses 或 next_trains 时的 issue 8894（[@robmarkcole] - [#9046]）（[sensor.uk_transport docs]）
+- 将小米网关库升级至 0.3（[@danielhiversen] - [#9101]）（[xiaomi docs]）
+- pythonegardia 包依赖更新至 .18（[@jeroenterheerdt] - [#9104]）（[alarm_control_panel.egardia docs]）
+- Simplisafe 未知状态修复（[@lekobob] - [#9111]）（[alarm_control_panel.simplisafe docs]）
+- 更新 flux_led.py（[@danielhiversen] - [#9122]）（[light.flux_led docs]）
+- 小米（[@danielhiversen] - [#9126]）（[xiaomi docs]）
+- 重构 pushbullet（[@danielhiversen] - [#9125]）（[notify.pushbullet docs]）
+- 模板窗帘的乐观模式（不含定时移动）（[@PhracturedBlue] - [#8402]）（[cover.template docs]）
+- 使用 const（[@fabaff] - [#9127]）（[prometheus docs]）
+- 重构 mysensors 回调并添加验证（[@MartinHjelmare] - [#9069]）（[mysensors docs]）（[binary_sensor.mysensors docs]）（[climate.mysensors docs]）（[cover.mysensors docs]）（[device_tracker.mysensors docs]）（[light.mysensors docs]）（[notify.mysensors docs]）（[sensor.mysensors docs]）（[switch.mysensors docs]）（breaking change）
 
 [#8402]: https://github.com/home-assistant/home-assistant/pull/8402
 [#8580]: https://github.com/home-assistant/home-assistant/pull/8580

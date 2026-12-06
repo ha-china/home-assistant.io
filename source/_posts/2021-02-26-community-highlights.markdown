@@ -8,19 +8,18 @@ author_twitter: klaasnicolaas
 categories: Community
 og_image: /images/blog/2021-02-26-community-highlights/social.png
 ---
+太棒了！这已经是第 10 期 Home Assistant 社区精选了！
+我们的社区里出现了一些有趣的东西，我们认为值得分享。
 
-Oh yeah! This is already the 10th edition of the Home Assistant Community Highlights!
-Some interesting things popped up around our community, we thought was worth sharing.
-
-Do you want to share something for the next edition? Information on [how to share](#got-a-tip-for-the-next-edition).
+想在下一期中分享一些内容吗？请参阅[分享方法](#got-a-tip-for-the-next-edition)。
 
 ./Klaas
 
-## Apexcharts Card
+## Apexcharts 卡片
 
-Would you like to map data in graphs? Then you should definitely try the new
-[ApexCharts card](https://github.com/RomRider/apexcharts-card) from [RomRider](https://github.com/RomRider), 
-the graphs in this card are based on the ApexChartsJS and that looks pretty cool.
+你想用图表来展示数据吗？那你一定要试试 [RomRider](https://github.com/RomRider) 制作的全新
+[ApexCharts 卡片](https://github.com/RomRider/apexcharts-card)，
+该卡片中的图表基于 ApexChartsJS，看起来非常酷。
 
 <div style="margin:0 auto; text-align:center">
     <object type="image/svg+xml" data="https://gh-card.dev/repos/RomRider/apexcharts-card.svg?link_target=_blank"></object>
@@ -34,14 +33,13 @@ the graphs in this card are based on the ApexChartsJS and that looks pretty cool
   />
 </a>
 
-If you would like to stay informed of the developments, you could also follow 
-[this topic](https://community.home-assistant.io/t/apexcharts-card-a-highly-customizable-graph-card/272877) on our forum.
+如果你想了解最新进展，也可以关注我们论坛上的
+[这个主题](https://community.home-assistant.io/t/apexcharts-card-a-highly-customizable-graph-card/272877)。
 
-## Home Assistant switch panel
+## Home Assistant 开关面板
 
-Last week, [amauryverschooren](https://github.com/amauryverschooren) shared his
-own version of a HA Switch Plate, so that you can operate your Home Assistant via
-a physically small touch panel, which you can place in a specific room, for example.
+上周，[amauryverschooren](https://github.com/amauryverschooren) 分享了他自己版本的 HA Switch Plate，
+让你可以通过一个实体的小型触摸面板来操作 Home Assistant，例如可以将其放置在某个特定的房间里。
 
 <div style="margin:0 auto; text-align:center">
     <object type="image/svg+xml" data="https://gh-card.dev/repos/amauryverschooren/HASP-LVGL.svg?link_target=_blank"></object>
@@ -55,42 +53,41 @@ a physically small touch panel, which you can place in a specific room, for exam
   />
 </a>
 
-## Lovelace dashboard inspiration
+## Lovelace 仪表盘灵感
 
-Still looking for some new inspiration for your Lovelace dashboards? Last week we
-came across some beautiful Lovelace dashboards on our [Home Assistant subreddit][reddit]
-page of [swake88](https://www.reddit.com/user/swake88/). Who knows, there might be something fun for you to make.
+还在为你的 Lovelace 仪表盘寻找新的灵感吗？上周，我们在 [Home Assistant subreddit][reddit]
+页面上发现了 [swake88](https://www.reddit.com/user/swake88/) 制作的一些漂亮的 Lovelace 仪表盘。说不定其中就有适合你制作的东西。
 
-You can find [here](https://www.reddit.com/r/homeassistant/comments/lqo7wr/ha_2_years_later_and_what_ive_built_so_far/) the related Reddit topic.
+你可以在[这里](https://www.reddit.com/r/homeassistant/comments/lqo7wr/ha_2_years_later_and_what_ive_built_so_far/)找到相关的 Reddit 主题。
 
 <blockquote class="imgur-embed-pub" lang="en" data-id="a/8BHxBVN"  ><a href="//imgur.com/a/8BHxBVN">Home Assistant - Feb 2021</a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>
 
-Which card in Lovelace are you most proud of? Share it with us!
+你在 Lovelace 中最引以为豪的卡片是哪一张？与我们分享吧！
 
-## Hidden garage
+## 隐藏式车库
 
-Do you have a vacuum cleaning robot but you don't know where to place the charging
-station? Maybe you can hide these behind a plinth, like what [ialex87](https://www.reddit.com/user/ialex87/) did.
+你有扫地机器人，但不知道该把充电座放在哪里吗？也许你可以像 [ialex87](https://www.reddit.com/user/ialex87/) 那样，
+把它藏在踢脚板后面。
 
 <blockquote class="reddit-card" data-card-created="1614344206"><a href="https://www.reddit.com/r/homeassistant/comments/l4wsyk/my_vacuum_hidden_garage_under_the_kitchen/">My vacuum hidden garage under the kitchen</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
 <script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
-## Got a tip for the next edition?
+## 有下一期的建议吗？
 
-Have you seen (or made) something awesome, interesting, unique, amazing,
-inspirational, unusual or funny, using Home Assistant?
+你是否见过（或制作过）使用 Home Assistant 实现的令人惊叹、有趣、独特、精彩、
+富有启发性、与众不同或搞笑的东西？
 
-[Click here to send us your Community Highlight suggestion](/suggest-community-highlight).
+[点击此处向我们发送你的社区精选建议](/suggest-community-highlight)。
 
-Also, don't forget to share your creations with us via Social Media:
+另外，别忘了通过社交媒体与我们分享你的作品：
 
-- Twitter it! Be sure to mention [@home_assistant][twitter]
-- Share it on our [Facebook group][facebook-group]
-- Post it to our [subreddit][reddit]
-- Tag [@homeassistant][instagram] on Instagram
-- Or via chat, drop us a line in the [#lounge at Discord][chat]
+- 在 Twitter 上分享！记得提及 [@home_assistant][twitter]
+- 在我们的 [Facebook 群组][facebook-group]中分享
+- 发布到我们的 [subreddit][reddit]
+- 在 Instagram 上标记 [@homeassistant][instagram]
+- 或者通过聊天，在 [#lounge at Discord][chat] 中给我们留言
 
-See you next edition!
+下期再见！
 
 [chat]: https://www.home-assistant.io/join-chat
 [facebook-group]: https://www.facebook.com/groups/HomeAssistant/

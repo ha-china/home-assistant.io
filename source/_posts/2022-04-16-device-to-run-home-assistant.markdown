@@ -10,23 +10,22 @@ comments: true
 categories:
 - Announcements
 ---
+Home Assistant 是一个专注于隐私和本地控制的家居自动化平台。它可以在完全没有互联网连接的情况下正常运行。Home Assistant 日常使用非常简单，我们花了大量时间来优化这一体验。
 
-Home Assistant is a home automation platform with a focus on privacy and local control. It can function fully without an internet connection. Home Assistant is easy in day-to-day use, and we've been spending a lot of time streamlining this experience.
+由于全球芯片短缺和供应链问题，目前很难买到能运行 Home Assistant 的设备。我们正在通过打造 [Home Assistant Yellow](/yellow/) 来解决这个问题，这是一款预装了 Home Assistant 的设备。坏消息是：Home Assistant Yellow 尚未就绪，要到今年晚些时候才会发货。
 
-Due to the global chip shortage and supply chain issues, it's currently very difficult to get a device that runs Home Assistant. We're fixing that by creating [Home Assistant Yellow](/yellow/), a device with Home Assistant pre-installed. Bad news: Home Assistant Yellow is not ready yet and won't be shipping until later this year.
+目前有大量用户对运行 Home Assistant 感兴趣（[感谢 Insteon](https://staceyoniot.com/insteon-is-down-and-may-not-be-coming-back/)），所以我认为现在是时候列出截至 2022 年 4 月获取能运行 Home Assistant 的设备的最佳选择。
 
-There is currently a big wave of people interested in running Home Assistant ([thanks Insteon](https://staceyoniot.com/insteon-is-down-and-may-not-be-coming-back/)) and so I thought it would be a good time to list the best options as of April 2022 to get a device that runs Home Assistant.
+Home Assistant 有[多种版本](/installation/#compare-installation-methods)。作为新用户，你会想使用我们的操作系统。它正是 Home Assistant Yellow 所采用的系统，能将设备变成一个易于维护、对用户友好的家居自动化中枢。
 
-Home Assistant comes in [different flavors](/installation/#compare-installation-methods). As a new user, you want to use our operating system. It is what powers Home Assistant Yellow and turns the device into a user-friendly home automation hub that is easy to maintain.
+**目前有现货、能运行 Home Assistant 的最佳设备是 Ameridroid 的 [ODROID-N2+ Home Assistant 套装](https://ameridroid.com/collections/kits/products/odroid-n2-home-assistant-blue-bundle-limited-edition)。** 该套装包含 ODROID-N2+，这也是我们 [Home Assistant Blue](/blue/) 所采用的硬件。它预装了 Home Assistant，开箱即用。今天就有现货。
 
-**The best device that runs Home Assistant that is in stock is the [ODROID-N2+ Home Assistant Bundle](https://ameridroid.com/collections/kits/products/odroid-n2-home-assistant-blue-bundle-limited-edition) from Ameridroid.** This bundle contains the ODROID-N2+ which is what also powers our [Home Assistant Blue](/blue/). It comes with Home Assistant pre-installed so it's ready to go. It's in stock today.
+ODROID-N2+ 也可以从其他商店购买，或直接从制造商 [Hardkernel](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram-2/) 购买。这些配置不会预装 Home Assistant，需要按照 [Home Assistant 安装指南](/installation/odroid)进行安装。
 
-The ODROID-N2+ can also be bought from other stores or directly from the manufacturer, [Hardkernel](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram-2/). These configurations will not come with Home Assistant pre-installed and require following the [Home Assistant installation guide](/installation/odroid).
+如果你不想现在就开始使用 Home Assistant，我们推荐我们的 [Home Assistant Yellow](/yellow/)。它是我们对运行 Home Assistant 的最佳硬件的诠释。它支持 Zigbee，将支持 Matter，并且凭借其 M.2 插槽，具有面向未来的扩展能力。
 
-If you don't want to start using Home Assistant right now, we recommend our [Home Assistant Yellow](/yellow/). It is our own take on the best hardware to run Home Assistant. It supports Zigbee, will support Matter and with its M.2 slot, it's future proof.
+到目前为止，人们运行 Home Assistant 最流行的方式是在 Raspberry Pi 4 上运行。由于供应链问题，Raspberry Pi 严重缺货，而且每次有货都会很快售罄。买到它的最佳途径是使用 [rpilocator.com](https://rpilocator.com/)，这是一个追踪所有授权经销商 Raspberry Pi 库存的网站。
 
-By far the most popular way that people run Home Assistant is on a Raspberry Pi 4. Due to supply chain issues there is a huge shortage of Raspberry Pis and every time they are in stock they sell out quickly. Your best bet to get one is to use [rpilocator.com](https://rpilocator.com/), a website that tracks Raspberry Pi stock across all approved resellers.
+如果你在 Twitter 上关注他们，可以点击其个人资料上的铃铛图标，在他们发布新的库存提醒时收到通知。关于 Adafruit 的提示：在购买 Raspberry Pi 之前，你需要先在账户上配置双重身份验证（这是为了防止机器人）。
 
-If you follow them on Twitter, you can enable a notification whenever they tweet a new stock alert by clicking the bell icon on their profile. Note about Adafruit: you will need to configure two-factor authentication on your account before you can purchase a Raspberry Pi (it's to keep bots out).
-
-_We get commissions for purchases made through some links in this post._
+_我们可能会通过本文中部分链接产生的购买获得佣金。_

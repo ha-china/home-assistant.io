@@ -8,23 +8,15 @@ author_twitter: klaasnicolaas
 categories: Community
 og_image: /images/blog/2021-04-09-community-highlights/social.png
 ---
+你觉得上周三的[发布版本][release]怎么样？这次加入了很多很酷的功能！本周社区也分享了许多优秀的项目，我们为你精选了其中最好的。下面就是第 16 期 Home Assistant 社区精选！
 
-What did you think of [the release][release] last Wednesday? A
-lot of cool things have been added! But there were also a lot of
-great projects shared this week from the community and we have
-selected the best for you. So here's the 16th edition of the Home
-Assistant Community Highlights!
-
-Do you want to share something for the next edition?
-Information on [how to share](#got-a-tip-for-the-next-edition).
+想在下一期中分享一些内容吗？请参阅[分享方法](#got-a-tip-for-the-next-edition)。
 
 ./Klaas
 
-## Blueprint of the week
+## 本周蓝图
 
-You're leaving home and oh dear! It turns out that one of your lights
-is on 💡 What if you then receive a notification with an option to switch
-off the light, without having to open the Home Assistant app first?
+你正要出门，哎呀！发现有一盏灯还亮着 💡 如果这时你能收到一条通知，并附带关闭灯光的选项，而无需先打开 Home Assistant 应用，会怎么样呢？
 
 <div style="margin:0 auto; text-align:center">
     <a href="https://community.home-assistant.io/t/actionable-notifications-for-android/256773" target="_blank">
@@ -36,24 +28,17 @@ off the light, without having to open the Home Assistant app first?
     </a>
 </div>
 
-With the blueprint from [vorion](https://community.home-assistant.io/u/vorion)
-you can easily get started to create your own actionable notifications, give it
-a try. Read more about it on the [community forum][week_blueprint] or install this
-automation in your instance with a click on the my button!
+借助 [vorion](https://community.home-assistant.io/u/vorion) 的蓝图，你可以轻松上手创建自己的可操作通知，快来试试吧。更多详情请阅读[社区论坛][week_blueprint]，或者点击 my 按钮将这个自动化安装到你的实例中！
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/actionable-notifications-for-android/256773" %}
 
 ## Google Home
 
-Long ago it was possible to read the alarms and timers from your Google Home
-in Home Assistant, due to a change in the API this was unfortunately no longer possible.
+很久以前，可以在 Home Assistant 中读取 Google Home 上的闹钟和计时器，但由于 API 的变更，这已经无法实现了。
 
 <object type="image/svg+xml" data="https://gh-card.dev/repos/leikoilja/ha-google-home.svg?link_target=_blank"></object>
 
-But thanks to a new [custom integration](https://github.com/leikoilja/ha-google-home)
-from [leikoilja](https://github.com/leikoilja), it’s now possible to integrate alarms
-or timers that you have set up on a Google Home device. For example, you could switch
-the lights automatically in the morning based on an alarm clock that you have set.
+不过，多亏 [leikoilja](https://github.com/leikoilja) 推出的新[自定义集成](https://github.com/leikoilja/ha-google-home)，现在可以集成你在 Google Home 设备上设置的闹钟或计时器了。例如，你可以根据设定的闹钟在早上自动开灯。
 
 ## Tempometer Gauge Card
 
@@ -67,17 +52,13 @@ the lights automatically in the morning based on an alarm clock that you have se
     </a>
 </div>
 
-Are you looking for a card to spice up your existing gauge card?
-Then try the [tempometer gauge card](https://github.com/SNoof85/lovelace-tempometer-gauge-card) made by [SNoof85](https://github.com/SNoof85).
+你在寻找一张卡片来为现有的仪表盘卡片增添亮点吗？那就试试由 [SNoof85](https://github.com/SNoof85) 制作的 [tempometer gauge card](https://github.com/SNoof85/lovelace-tempometer-gauge-card) 吧。
 
 <object type="image/svg+xml" data="https://gh-card.dev/repos/SNoof85/lovelace-tempometer-gauge-card.svg?link_target=_blank"></object>
 
-## Lovelace Dashboard
+## Lovelace 仪表盘
 
-This week also a Lovelace dashboard and this time that of [agneevX](https://github.com/agneevX),
-the nice thing about this dashboard is that it's designed from a mobile first principle. Which
-means that you make a design / dashboard for the smallest screen (mobile) and then work out step
-by step how it will look on a larger screen (desktop).
+本周还带来一个 Lovelace 仪表盘，这次是 [agneevX](https://github.com/agneevX) 的。这个仪表盘的亮点在于它遵循移动优先的设计原则，也就是说，先为最小的屏幕（手机）设计仪表盘，然后逐步完善它在更大屏幕（桌面）上的显示效果。
 
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/agneevX/my-ha-setup" target="_blank">
@@ -89,24 +70,23 @@ by step how it will look on a larger screen (desktop).
     </a>
 </div>
 
-You can find all his code in [this repository](https://github.com/agneevX/my-ha-setup) on Github.
+你可以在 Github 上的[这个仓库](https://github.com/agneevX/my-ha-setup)中找到他的全部代码。
 
-## Got a tip for the next edition?
+## 有下一期的建议吗？
 
-Have you seen (or made) something awesome, interesting, unique, amazing,
-inspirational, unusual or funny, using Home Assistant?
+你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊艳、富有启发、与众不同或搞笑的作品？
 
-[Click here to send us your Community Highlight suggestion](/suggest-community-highlight).
+[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
 
-Also, don't forget to share your creations with us via Social Media:
+另外，别忘了通过社交媒体与我们分享你的作品：
 
-- Tweet it! Be sure to mention [@home_assistant][twitter]
-- Share it on our [Facebook group][facebook-group]
-- Post it to our [subreddit][reddit]
-- Tag [@homeassistant][instagram] on Instagram
-- Or via chat, drop us a line in the [#lounge at Discord][chat]
+- 发推分享！记得提及 [@home_assistant][twitter]
+- 在我们的 [Facebook 群组][facebook-group]中分享
+- 发布到我们的 [subreddit][reddit]
+- 在 Instagram 上标记 [@homeassistant][instagram]
+- 或者通过聊天，在 Discord 的 [#lounge][chat] 中给我们留言
 
-See you next edition!
+下期再见！
 
 [chat]: https://www.home-assistant.io/join-chat
 [facebook-group]: https://www.facebook.com/groups/HomeAssistant

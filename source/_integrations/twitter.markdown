@@ -1,36 +1,36 @@
 ---
-description: Instructions on how to add X notifications to Home Assistant.
+description: 关于如何将 X 通知添加到 Home Assistant 的说明。
 ha_release: 0.12
 ha_domain: twitter
 ---
 
-The **X** {% term integration %} uses [X](https://twitter.com) to deliver notifications from Home Assistant.
+**X** {% term integration %} 使用 [X](https://twitter.com) 来发送来自 Home Assistant 的通知。
 
-## Setup
+## 设置
 
-Make sure you have a developer account registered with X, then go to [X Apps](https://developer.twitter.com/en/portal/dashboard) and create an application. If you don't have a developer account you need to apply for one, it can take some time to get approved.
+请确保您已注册 X 开发者账号，然后前往 [X Apps](https://developer.twitter.com/en/portal/dashboard) 并创建一个应用。如果您还没有开发者账号，则需要先申请，审批可能需要一些时间。
 
-### App permissions
+### 应用权限
 
-If you do not perform this step, your application will only receive read permissions and will not be able to post tweets on behalf of your account on X.
+如果不执行此步骤，您的应用将只获得读取权限，无法代表您的账号在 X 上发布推文。
 
-1. Visit **Settings** of the application.
-2. Select `Set up` under **User authentication settings**.
-3. Check the box for `OAuth 1.0a`.
-4. Set the app permission to `Read and write`.
-5. Enter a `callback` and `website` URL and click save.
+1. 访问该应用的 **Settings**（设置）。
+2. 在 **User authentication settings**（用户身份验证设置）下选择 `Set up`。
+3. 勾选 `OAuth 1.0a` 复选框。
+4. 将应用权限设置为 `Read and write`（读写）。
+5. 输入 `callback`（回调）和 `website`（网站）URL，然后点击保存。
 
-It does not matter for the integration what you enter as a callback or website URL.
+对于本集成来说，回调或网站 URL 填写什么内容并不重要。
 
-### Generate tokens and secrets
+### 生成令牌和密钥
 
-1. Visit **Keys and tokens** of the application.
-2. Select `Regenerate` under **Consumer keys** to get your **Consumer Key** and **Consumer Secret**.
-3. Select `Regenerate` under **Access Tokens and Secret** to get your **Access Token** and **Access Token Secret**.
+1. 访问该应用的 **Keys and tokens**（密钥和令牌）。
+2. 在 **Consumer keys** 下选择 `Regenerate`，以获取您的 **Consumer Key** 和 **Consumer Secret**。
+3. 在 **Access Tokens and Secret** 下选择 `Regenerate`，以获取您的 **Access Token** 和 **Access Token Secret**。
 
-## Configuration
+## 配置
 
-To add X to your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要将 X 添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -45,30 +45,30 @@ notify:
 
 {% configuration %}
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: "`notify`"
   type: string
 consumer_key:
-  description: Your Consumer Key (API Key) for the application.
+  description: 该应用的 Consumer Key（API Key）。
   required: true
   type: string
 consumer_secret:
-  description: Your Consumer Secret (API Secret) for the application.
+  description: 该应用的 Consumer Secret（API Secret）。
   required: true
   type: string
 access_token:
-  description: Your Access Token for the application.
+  description: 该应用的 Access Token。
   required: true
   type: string
 access_token_secret:
-  description: Your Access Token Secret for the application.
+  description: 该应用的 Access Token Secret。
   required: true
   type: string
 username:
-  description: "X handle without `@` or with `@` and quoting for direct messaging."
+  description: "X 用户名，不带 `@` 或带 `@` 并加引号，用于私信。"
   required: false
   type: string
 {% endconfiguration %}
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。

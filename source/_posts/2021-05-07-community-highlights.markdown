@@ -8,18 +8,15 @@ author_twitter: klaasnicolaas
 categories: Community
 og_image: /images/blog/2021-05-07-community-highlights/social.png
 ---
+该死！我们已经到了 Home Assistant 社区精选的第 20 期！我们社区周围出现了一些有趣的东西，我们认为值得分享。
 
-Damn! We are already at the 20th edition of the Home Assistant Community
-Highlights! Some interesting things popped up around our community, we
-thought was worth sharing.
-
-Do you want to share something for the next edition?
-Information on [how to share](#got-a-tip-for-the-next-edition).
+你想为下一期分享一些内容吗？
+有关[如何分享](#got-a-tip-for-the-next-edition)的信息。
 
 ./Klaas <br>
-*Intern on Home Assistant Energy*
+*Home Assistant Energy 实习生*
 
-## Blueprint of the week
+## 本周蓝图
 ------
 
 <div style="margin:0 auto; text-align:center">
@@ -32,27 +29,20 @@ Information on [how to share](#got-a-tip-for-the-next-edition).
     </a>
 </div>
 
-Recently Home Assistant has received support for the use of alarm keypads
-with deCONZ, which works with an alarm control panel entity and the `deconz_alarm_event`.
+最近 Home Assistant 支持了在 deCONZ 中使用警报键盘，它可以与警报控制面板实体以及 `deconz_alarm_event` 配合使用。
 
-Therefore this week's blueprint is that of [Robban](https://community.home-assistant.io/u/Robban),
-with which you can use a physical (Zigbee) keypad to switch your alarm on
-or off.
+因此，本周的蓝图来自 [Robban](https://community.home-assistant.io/u/Robban)，借助它，你可以使用物理（Zigbee）键盘来开启或关闭你的警报。
 
-Keep in mind: the support in deCONZ rest plugin is still in an **alpha** stage.
+请记住：deCONZ rest 插件中的支持仍处于 **alpha** 阶段。
 
-Try it out! Read more about it on the [community forum][week_blueprint] or
-install this automation in your instance with a click on the My button!
+试试看吧！在[社区论坛][week_blueprint]上了解更多信息，或者点击 My 按钮将此自动化安装到你的实例中！
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/deconz-simple-alarm-control-panel-blueprint/305397" %}
 
-## Lovelace Dashboard
+## Lovelace 仪表盘
 ------
 
-Also this week we have a new Lovelace dashboard for the necessary portion
-of inspiration 💡 This time it has become that of [StreetInevitable5427](https://www.reddit.com/user/StreetInevitable5427/),
-a beautiful Neon UI that looks so sleek that you would love to hang it
-on your wall 🖼️
+本周我们同样有一个新的 Lovelace 仪表盘，带来必要的灵感 💡 这次是 [StreetInevitable5427](https://www.reddit.com/user/StreetInevitable5427/) 的作品，一个漂亮的 Neon UI，看起来非常时尚，你会想把它挂在墙上 🖼️
 
 <div style="margin:0 auto; text-align:center">
     <a href="https://www.reddit.com/r/homeassistant/comments/n4xnp3/i_made_neon_ui_for_my_tablet_does_it_have" target="_blank">
@@ -64,11 +54,9 @@ on your wall 🖼️
     </a>
 </div>
 
-Take also a look at the [original post][dashboard] on Reddit. Would you
-like your dashboard to be in the community highlight? Drop it on
-[Reddit][reddit] and maybe I'll pick it out for the next edition.
+也可以看看 Reddit 上的[原帖][dashboard]。你想让你的仪表盘出现在社区精选中吗？把它发布到 [Reddit][reddit] 上，也许我会为下一期挑选它。
 
-## Browser Extension
+## 浏览器扩展
 ------
 
 <div style="margin:0 auto; text-align:center">
@@ -81,14 +69,10 @@ like your dashboard to be in the community highlight? Drop it on
     </a>
 </div>
 
-Fresh off the press, we came across something really cool on
-the [community forum](https://community.home-assistant.io/t/home-assistant-browser-extension/305992).
+新鲜出炉，我们在[社区论坛](https://community.home-assistant.io/t/home-assistant-browser-extension/305992)上发现了一些非常酷的东西。
 
-[bokub](https://github.com/bokub) has made browser extensions for
-[Chrome](https://chrome.google.com/webstore/detail/home-assistant/hpoiflhmfklhfcfpibmdmpeonphmdbda)
-and [Firefox](https://addons.mozilla.org/nl/firefox/addon/home-assistant/) with
-which you can display a Lovelace dashboard in your browser and thus quickly
-switch a light, for example.
+[bokub](https://github.com/bokub) 为 [Chrome](https://chrome.google.com/webstore/detail/home-assistant/hpoiflhmfklhfcfpibmdmpeonphmdbda)
+和 [Firefox](https://addons.mozilla.org/nl/firefox/addon/home-assistant/) 制作了浏览器扩展，借助它们，你可以在浏览器中显示 Lovelace 仪表盘，从而快速切换灯光等。
 
 <a href="https://github.com/bokub/home-assistant-extension"><img style="border: 0;" src="https://gh-card.dev/repos/bokub/home-assistant-extension.svg"></a>
 
@@ -105,35 +89,31 @@ switch a light, for example.
     </a>
 </div>
 
-A new version of [ESPHome][esphome] has also been released this week! 🥳
+本周 [ESPHome][esphome] 也发布了新版本！🥳
 
-In particular, I would like to point out the new [pulse_meter](https://esphome.io/components/sensor/pulse_meter.html)
-component, which is ideal for if you want to measure all your energy via a
-pulse LED on your smart meter or when you want to read what your water
-consumption is.
+我特别想指出的是新的 [pulse_meter](https://esphome.io/components/sensor/pulse_meter.html)
+组件，它非常适合你想通过智能电表上的脉冲 LED 测量所有能耗的情况，或者当你想读取用水量时。
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">The pulse meter component is also what I’ve used for the hardware I’ve been working on. I’ve made a range of improvements since the last time I shared it. Now including a status LED so it’s easy to check if it’s working. <a href="https://t.co/GwaVZS0HQj">pic.twitter.com/GwaVZS0HQj</a></p>&mdash; Klaas Schoute (@klaasnicolaas) <a href="https://twitter.com/klaasnicolaas/status/1389683162683518979?ref_src=twsrc%5Etfw">May 4, 2021</a></blockquote>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">The pulse meter component is also what I've used for the hardware I've been working on. I've made a range of improvements since the last time I shared it. Now including a status LED so it's easy to check if it's working. <a href="https://t.co/GwaVZS0HQj">pic.twitter.com/GwaVZS0HQj</a></p>&mdash; Klaas Schoute (@klaasnicolaas) <a href="https://twitter.com/klaasnicolaas/status/1389683162683518979?ref_src=twsrc%5Etfw">May 4, 2021</a></blockquote>
 
-By combining measuring how many pulses there are within a time frame and
-the time between each pulse, you get even better accurate readings!
+通过结合测量一个时间段内的脉冲数量以及每个脉冲之间的时间，你可以获得更加准确的读数！
 
-## Got a tip for the next edition?
+## 有下一期的建议吗？
 ------
 
-Have you seen (or made) something awesome, interesting, unique, amazing,
-inspirational, unusual or funny, using Home Assistant?
+你是否见过（或制作过）使用 Home Assistant 实现的令人惊叹、有趣、独特、精彩、鼓舞人心、不寻常或有趣的东西？
 
-[Click here to send us your Community Highlight suggestion](/suggest-community-highlight).
+[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
 
-Also, don't forget to share your creations with us via Social Media:
+另外，别忘了通过社交媒体与我们分享你的作品：
 
-- Tweet it! Be sure to mention [@home_assistant][twitter]
-- Share it on our [Facebook group][facebook-group]
-- Post it to our [subreddit][reddit]
-- Tag [@homeassistant][instagram] on Instagram
-- Or via chat, drop us a line in the [#lounge at Discord][chat]
+- 发推吧！一定要提及 [@home_assistant][twitter]
+- 在我们的 [Facebook 群组][facebook-group]上分享
+- 发布到我们的 [subreddit][reddit]
+- 在 Instagram 上标记 [@homeassistant][instagram]
+- 或者通过聊天，在 Discord 的 [#lounge][chat] 给我们留言
 
-See you next edition!
+下期再见！
 
 [chat]: https://www.home-assistant.io/join-chat
 [facebook-group]: https://www.facebook.com/groups/HomeAssistant

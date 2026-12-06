@@ -1,38 +1,38 @@
 ---
-description: Instructions on how to integrate the Version integration into Home Assistant.
+description: 将 Version 集成接入 Home Assistant 的说明。
 ha_release: 0.52
 ha_domain: version
 ---
 
-The **Version** {% term integration %} can display the current Home Assistant Core versions.
+**Version** {% term integration %} 可以显示当前的 Home Assistant Core 版本。
 
 {% include integrations/config_flow.md %}
 
-## Version sources
+## 版本来源
 
-With this {% term integration %} you can select various sources to get a version from.
+通过此 {% term integration %}，您可以选择多种来源来获取版本。
 
 {% configuration_basic %}
 Local installation:
-  description: This will get the version you are currently running.
+  description: 这将获取您当前正在运行的版本。
 Home Assistant Versions:
-  description: This will use the same source that are used by the Supervisor to check for updates based on the channel and image you choose.
+  description: 这将使用与 Supervisor 相同的来源，根据您选择的通道和镜像检查更新。
 Home Assistant Website:
-  description: This will check the website you are reading this on to find the latest version.
+  description: 这将检查您当前阅读此内容的网站，以查找最新版本。
 Docker Hub:
-  description: This will check the latest tag published to Docker Hub based on the channel and image you choose.
+  description: 这将根据您选择的通道和镜像，检查发布到 Docker Hub 的最新标签。
 Python Package Index (PyPI):
-  description: This will check PyPI for the latest published package.
+  description: 这将在 PyPI 上检查最新发布的软件包。
 {% endconfiguration_basic %}
 
-## Entities
+## 实体
 
-The entities created by this {% term integration %} depends on which source you set it up with (you can also set up the {% term integration %} multiple times to use more sources).
+此 {% term integration %} 创建的实体取决于您设置时选择的来源（您也可以多次设置该 {% term integration %} 以使用更多来源）。
 
-### Sensor
+### 传感器
 
-For all sources the {% term integration %} will create a [sensor](/integrations/sensor) {% term entity %} that displays the newest version published to that source.
+对于所有来源，该 {% term integration %} 都会创建一个 [sensor](/integrations/sensor) {% term entity %}，显示发布到该来源的最新版本。
 
-### Binary Sensor
+### 二进制传感器
 
-For all sources (except for the ["Local installation"](#local-installation) source) the {% term integration %} will create a [binary_sensor](/integrations/binary_sensor) {% term entity %} that show if there is a newer version than the one you are currently running published to that source.
+对于所有来源（["Local installation"](#local-installation) 来源除外），该 {% term integration %} 都会创建一个 [binary_sensor](/integrations/binary_sensor) {% term entity %}，显示该来源上是否发布了比您当前运行版本更新的版本。

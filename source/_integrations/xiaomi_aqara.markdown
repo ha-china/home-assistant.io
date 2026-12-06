@@ -1,229 +1,229 @@
 ---
-description: Instructions for how to integrate the Xiaomi Gateway (Aqara) within Home Assistant.
+description: 关于如何在 Home Assistant 中集成小米网关（Aqara）的说明。
 ha_release: 0.57
 ha_domain: xiaomi_aqara
 ---
 
-The **Xiaomi Gateway (Aqara)** {% term integration %} allows you to integrate [Xiaomi](https://www.mi.com/en/) Aqara-compatible devices into Home Assistant.
+**Xiaomi Gateway (Aqara)** {% term integration %}（集成）允许您将 [Xiaomi](https://www.mi.com/en/) 兼容 Aqara 的设备集成到 Home Assistant 中。
 
 {% note %}
-There are two versions of the hub: v1 and v2.
+该网关有两个版本：v1 和 v2。
 
-- v1 can be used with Home Assistant without any problems.
-- v2 might be less straightforward when it comes to enabling the local API. It might even require you to open up your device to do so. Xiaomi has suggested this is in the pipeline. If you have a Hub 2 and are experiencing issues, check out the [troubleshooting](#troubleshooting) section.
+- v1 可以在 Home Assistant 中毫无问题地使用。
+- v2 在启用本地 API 方面可能不那么简单，甚至可能需要您拆开设备才能操作。小米已表示此功能正在开发中。如果您使用的是 Hub 2 并且遇到问题，请查看[故障排除](#troubleshooting)部分。
 {% endnote %}
 
-## Supported devices
+## 支持的设备
 
-- Aqara Air Conditioning Companion (lumi.acpartner.v3)
-- Aqara Intelligent Door Lock (lock.aq1)
-- Aqara Wall Switch (Double)
-- Aqara Wall Switch (Single)
-- Aqara Wall Switch LN (Double)
-- Aqara Wall Switch LN (Single)
-- Aqara Wireless Switch (Double)
-- Aqara Wireless Switch (Single)
-- Battery
-- Button 1st generation (Single, Double, Long Click)
-- Button 2nd generation (Single, Double)
-- Cube
-- Door and Window Sensor (1st and 2nd generation)
-- Gas Leak Detector (reports alarm and density)
-- Gateway (Light, Illumination Sensor, Ringtone play)
-- Intelligent Curtain
-- Motion Sensor (1st and 2nd generation)
-- Plug aka Socket (Zigbee version, reports power consumed, power load, state and if the device is in use)
-- Smoke Detector (reports alarm and density)
-- Temperature and Humidity Sensor (1st and 2nd generation)
-- Vibration Sensor
-- Wall Plug (reports power consumed, power load, and state)
-- Water Leak Sensor
-- Xiaomi Mijia Gateway (lumi.gateway.v2, lumi.gateway.v3)
+- Aqara 空调伴侣（lumi.acpartner.v3）
+- Aqara 智能门锁（lock.aq1）
+- Aqara 墙壁开关（双键）
+- Aqara 墙壁开关（单键）
+- Aqara 墙壁开关 LN（双键）
+- Aqara 墙壁开关 LN（单键）
+- Aqara 无线开关（双键）
+- Aqara 无线开关（单键）
+- 电池
+- 第一代按钮（单击、双击、长按）
+- 第二代按钮（单击、双击）
+- 魔方
+- 门窗传感器（第一代和第二代）
+- 燃气泄漏检测器（报告警报和浓度）
+- 网关（夜灯、光照传感器、铃声播放）
+- 智能窗帘
+- 人体运动传感器（第一代和第二代）
+- 插座（Zigbee 版本，报告耗电量、功率负载、状态以及设备是否正在使用）
+- 烟雾检测器（报告警报和浓度）
+- 温湿度传感器（第一代和第二代）
+- 振动传感器
+- 墙壁插座（报告耗电量、功率负载和状态）
+- 水浸传感器
+- 小米米家网关（lumi.gateway.v2、lumi.gateway.v3）
 
-## Unsupported devices
+## 不支持的设备
 
-- Xiaomi Aqara Gateway (lumi.gateway.aqhm01), as it is not possible to activate dev mode in the Mi Home App.
-- Gateway Radio
-- Gateway Button
-- Xiaomi Mi Air Conditioning Companion (lumi.acpartner.v2)
-- Aqara Intelligent Air Conditioner Controller Hub (lumi.acpartner.v1)
-- Decoupled mode of the Aqara Wall Switches (Single & Double)
-- Additional alarm events of the Gas and Smoke Detector: Analog alarm, battery fault alarm (smoke detector only), sensitivity fault alarm, I2C communication failure
+- Xiaomi Aqara Gateway（lumi.gateway.aqhm01），因为无法在 Mi Home 应用中激活开发者模式。
+- 网关收音机
+- 网关按钮
+- Xiaomi Mi Air Conditioning Companion（lumi.acpartner.v2）
+- Aqara Intelligent Air Conditioner Controller Hub（lumi.acpartner.v1）
+- Aqara 墙壁开关（单键和双键）的解耦模式
+- 燃气和烟雾检测器的其他警报事件：模拟警报、电池故障警报（仅烟雾检测器）、灵敏度故障警报、I2C 通信故障
 
-## Setup
+## 设置
 
-Follow the setup process using your phone and Mi-Home app. From here you will be able to retrieve the key (password) from within the app following [this tutorial](https://www.domoticz.com/wiki/Xiaomi_Gateway_(Aqara)#Adding_the_Xiaomi_Gateway_to_Domoticz).
+请使用手机和 Mi-Home 应用完成设置流程。然后，您可以按照[此教程](https://www.domoticz.com/wiki/Xiaomi_Gateway_(Aqara)#Adding_the_Xiaomi_Gateway_to_Domoticz)从应用中获取密钥（密码）。
 
-To enable {{ page.title }} in your installation, go to **Settings** > **Devices & services**. Xiaomi Aqara gateways should be discovered automatically and should show up in the overview. Hit configure and go through the steps to specify the optional settings. If your Aqara gateway does not show up automatically, click the + icon in the lower right. Then, search for "xiaomi_aqara" and enter the setup. Multiple gateways can be configured by simply repeating the setup multiple times.
+要在您的安装中启用 {{ page.title }}，请前往 **设置** > **设备与服务**。Xiaomi Aqara 网关应会被自动发现并显示在概览中。点击配置并按照步骤指定可选设置。如果您的 Aqara 网关没有自动出现，请点击右下角的 + 图标，然后搜索 "xiaomi_aqara" 并进入设置流程。只需多次重复设置流程即可配置多个网关。
 
 {% configuration %}
 interface:
-  description: Which network interface to use.
+  description: 使用哪个网络接口。
   required: false
   type: string
   default: any
 key:
-  description: The key of your gateway. *Optional if only using sensors and/or binary sensors.*
+  description: 您网关的密钥。*如果仅使用传感器和/或二进制传感器，则为可选。*
   required: false
   type: string
 name:
-  description: Name of the Gateway
+  description: 网关的名称
   required: false
   type: string
 {% endconfiguration %}
 
-## Entities
+## 实体
 
-The Xiaomi Gateway (Aqara) integration supports the following entities.
+Xiaomi Gateway (Aqara) 集成支持以下实体。
 
-### Covers
+### 窗帘
 
-The cover entity allows you to control connected Aqara covers. You can do the following:
+窗帘实体允许您控制已连接的 Aqara 窗帘。您可以执行以下操作：
 
-- Open the cover.
-- Close the cover.
-- Stop the cover motion.
-- Move the cover to a specific position.
-- See the current position of the cover.
+- 打开窗帘。
+- 关闭窗帘。
+- 停止窗帘运动。
+- 将窗帘移动到指定位置。
+- 查看窗帘的当前位置。
 
-### Lights
+### 灯
 
-The light entity allows you to control the internal light of the Xiaomi gateway. The entity is called `light.gateway_light_28ffffffffff`. You can do the following:
+灯实体允许您控制小米网关的内部夜灯。该实体名为 `light.gateway_light_28ffffffffff`。您可以执行以下操作：
 
-- Turn the light on and off.
-- Set the brightness.
-- Set the color using HS or RGB color coding.
+- 打开和关闭灯。
+- 设置亮度。
+- 使用 HS 或 RGB 颜色编码设置颜色。
 
-The requirement is that you have set up [Xiaomi aqara](/integrations/xiaomi_aqara/).
+前提是您已设置好 [Xiaomi aqara](/integrations/xiaomi_aqara/)。
 
-### Locks
+### 锁
 
-An Aqara lock cannot be controlled by Home Assistant. However, the lock entity allows you to view the following data:
+Aqara 门锁无法由 Home Assistant 控制。但是，锁实体允许您查看以下数据：
 
-- The property `changed_by` provides the user/key ID of the last successful unlock.
+- 属性 `changed_by` 提供最后一次成功解锁的用户/密钥 ID。
 
-- If someone tries to unlock the device but fails more than 3 times, the `verified_wrong_times` attribute will be incremented. The counter resets on a successful unlock.
+- 如果有人尝试解锁设备但失败超过 3 次，`verified_wrong_times` 属性将会递增。该计数器在成功解锁后重置。
 
-### Binary sensors
+### 二进制传感器
 
-The binary sensor entities allow you to get data from your [Xiaomi](https://www.mi.com/en/) binary sensors.
+二进制传感器实体允许您从 [Xiaomi](https://www.mi.com/en/) 二进制传感器获取数据。
 
-#### Type of binary sensors supported
+#### 支持的二进制传感器类型
 
-List of supported binary sensors, including the following properties (if available): name, model no., Zigbee entity, states, and, event, event, key, and event values.
+受支持的二进制传感器列表，包括以下属性（如果可用）：名称、型号、Zigbee 实体、状态、事件、事件键和事件值。
 
-- **Motion Sensor (1st gen)**
-  - Model no.: RTCGQ01LM
-  - Zigbee entity: motion
-  - States: on, off
-  - Event: `xiaomi_aqara.motion`
+- **人体运动传感器（第一代）**
+  - 型号：RTCGQ01LM
+  - Zigbee 实体：motion
+  - 状态：on、off
+  - 事件：`xiaomi_aqara.motion`
 
-- **Motion Sensor (2nd gen)**
-  - Model no.: RTCGQ11LM
-  - Zigbee entity: sensor_motion.aq2
-  - States: on, off
-  - Event: `xiaomi_aqara.motion`
+- **人体运动传感器（第二代）**
+  - 型号：RTCGQ11LM
+  - Zigbee 实体：sensor_motion.aq2
+  - 状态：on、off
+  - 事件：`xiaomi_aqara.motion`
 
-- **Xiaomi Door and Window Sensor (1st gen)**
-  - Model no.: MCCGQ01LM
-  - Zigbee entity: magnet
-  - States: on, off
+- **小米门窗传感器（第一代）**
+  - 型号：MCCGQ01LM
+  - Zigbee 实体：magnet
+  - 状态：on、off
 
-- **Aqara Door and Window Sensor (2nd gen)**
-  - Model no.: MCCGQ11LM
-  - Zigbee entity: sensor_magnet.aq2
-  - States: on, off
+- **Aqara 门窗传感器（第二代）**
+  - 型号：MCCGQ11LM
+  - Zigbee 实体：sensor_magnet.aq2
+  - 状态：on、off
 
-- **Smoke Detector**
-  - Model no.: JTYJ-GD-01LM/BW
-  - Zigbee entity: smoke
-  - States: on, off
+- **烟雾检测器**
+  - 型号：JTYJ-GD-01LM/BW
+  - Zigbee 实体：smoke
+  - 状态：on、off
 
-- **Gas Leak Detector**
-  - Model no.: JTQJ-BF-01LM/BW
-  - Zigbee entity: natgas
-  - States: on, off
+- **燃气泄漏检测器**
+  - 型号：JTQJ-BF-01LM/BW
+  - Zigbee 实体：natgas
+  - 状态：on、off
 
-- **Water Leak Sensor**
-  - Model no.: SJCGQ11LM
-  - Zigbee entity: sensor_wleak.aq1
-  - States: on, off
+- **水浸传感器**
+  - 型号：SJCGQ11LM
+  - Zigbee 实体：sensor_wleak.aq1
+  - 状态：on、off
 
-- **Button (1st gen)**
-  - Model no.: WXKG01LM
-  - Zigbee entity: switch
-  - States: on (through long_click_press), off
-  - Event: `xiaomi_aqara.click`
-  - Event key: `click_type`
-  - Event values: `long_click_press`, `hold`, `single`, `double`
+- **按钮（第一代）**
+  - 型号：WXKG01LM
+  - Zigbee 实体：switch
+  - 状态：on（通过 long_click_press）、off
+  - 事件：`xiaomi_aqara.click`
+  - 事件键：`click_type`
+  - 事件值：`long_click_press`、`hold`、`single`、`double`
 
-- **Button (2nd gen)**
-  - Model no.: WXKG11LM
-  - Zigbee entity: sensor_switch.aq2, remote.b1acn01
-  - States: on (through long_click_press), off
-  - Event: `xiaomi_aqara.click`
-  - Event key: `click_type`
-  - Event values: `single`, `double`, `long_click_press`, `hold`
+- **按钮（第二代）**
+  - 型号：WXKG11LM
+  - Zigbee 实体：sensor_switch.aq2、remote.b1acn01
+  - 状态：on（通过 long_click_press）、off
+  - 事件：`xiaomi_aqara.click`
+  - 事件键：`click_type`
+  - 事件值：`single`、`double`、`long_click_press`、`hold`
 
-- **Button (2nd gen, model b)**
-  - Model no.: WXKG12LM
-  - Zigbee entity: sensor_switch.aq3
-  - States: off (always)
-  - Event: `xiaomi_aqara.click`
-  - Event key: `click_type`
-  - Event values: `single`, `double`, `long_click_press`, `shake`
+- **按钮（第二代，b 型）**
+  - 型号：WXKG12LM
+  - Zigbee 实体：sensor_switch.aq3
+  - 状态：off（始终）
+  - 事件：`xiaomi_aqara.click`
+  - 事件键：`click_type`
+  - 事件值：`single`、`double`、`long_click_press`、`shake`
 
-- **Aqara Wireless Switch (Single)**
-  - Model no.: WXKG03LM
-  - Zigbee entity: 86sw1
-  - States: off (always)
-  - Event: `xiaomi_aqara.click`
-  - Event key: `click_type`
-  - Event values: `single`
+- **Aqara 无线开关（单键）**
+  - 型号：WXKG03LM
+  - Zigbee 实体：86sw1
+  - 状态：off（始终）
+  - 事件：`xiaomi_aqara.click`
+  - 事件键：`click_type`
+  - 事件值：`single`
 
-- **Aqara Wireless Switch (Double)**
-  - Model no.: WXKG02LM
-  - Zigbee entity: 86sw2
-  - States: off (always)
-  - Event: `xiaomi_aqara.click`
-  - Event key: `click_type`
-  - Event values: `single`, `both`
+- **Aqara 无线开关（双键）**
+  - 型号：WXKG02LM
+  - Zigbee 实体：86sw2
+  - 状态：off（始终）
+  - 事件：`xiaomi_aqara.click`
+  - 事件键：`click_type`
+  - 事件值：`single`、`both`
 
-- **Aqara Wireless Switch (Single) (2nd gen)**
-  - Model no.: WXKG03LM
-  - Zigbee entity: remote.b186acn01
-  - States: off (always)
-  - Event: `xiaomi_aqara.click`
-  - Event key: `click_type`
-  - Event values: `single`, `double`, `long`
+- **Aqara 无线开关（单键）（第二代）**
+  - 型号：WXKG03LM
+  - Zigbee 实体：remote.b186acn01
+  - 状态：off（始终）
+  - 事件：`xiaomi_aqara.click`
+  - 事件键：`click_type`
+  - 事件值：`single`、`double`、`long`
 
-- **Aqara Wireless Switch (Double) (2nd gen)**
-  - Model no.: WXKG02LM
-  - Zigbee entity: remote.b286acn01
-  - States: off (always)
-  - Event: `xiaomi_aqara.click`
-  - Event key: `click_type`
-  - Event values: `single`, `double`, `long`, `both`, `double_both`, `long_both`
+- **Aqara 无线开关（双键）（第二代）**
+  - 型号：WXKG02LM
+  - Zigbee 实体：remote.b286acn01
+  - 状态：off（始终）
+  - 事件：`xiaomi_aqara.click`
+  - 事件键：`click_type`
+  - 事件值：`single`、`double`、`long`、`both`、`double_both`、`long_both`
 
-- **Cube**
-  - Model no.: MFKZQ01LM
-  - Zigbee entity: cube
-  - States: off (always)
-  - Event: `xiaomi_aqara.cube_action`
-  - Event key: `action_type`, `action_value` (rotate)
-  - Event values: `flip90`, `flip180`, `move`, `tap_twice`, `shake_air`, `swing`, `alert`, `free_fall`, `rotate` (degrees at action_value)
+- **魔方**
+  - 型号：MFKZQ01LM
+  - Zigbee 实体：cube
+  - 状态：off（始终）
+  - 事件：`xiaomi_aqara.cube_action`
+  - 事件键：`action_type`、`action_value`（rotate）
+  - 事件值：`flip90`、`flip180`、`move`、`tap_twice`、`shake_air`、`swing`、`alert`、`free_fall`、`rotate`（action_value 为角度值）
 
-- **Vibration Sensor**
-  - Model no.: DJT11LM
-  - Zigbee entity: vibration
-  - States: off (always)
-  - Event: `xiaomi_aqara.movement`
-  - Event key: `movement_type`
-  - Event values: `vibrate`, `tilt`, `free_fall`
+- **振动传感器**
+  - 型号：DJT11LM
+  - Zigbee 实体：vibration
+  - 状态：off（始终）
+  - 事件：`xiaomi_aqara.movement`
+  - 事件键：`movement_type`
+  - 事件值：`vibrate`、`tilt`、`free_fall`
 
-#### Automation examples for binary sensors
+#### 二进制传感器的自动化示例
 
-##### Motion
+##### 人体运动
 
 ```yaml
 - alias: "If there is motion and it's dark turn on the gateway light"
@@ -262,7 +262,7 @@ List of supported binary sensors, including the following properties (if availab
         entity_id: automation.Motion_off
 ```
 
-##### Door and/or indow binary sensors
+##### 门窗二进制传感器
 
 ```yaml
 - alias: "If the window is open turn off the radiator"
@@ -307,7 +307,7 @@ List of supported binary sensors, including the following properties (if availab
         message: "The door has been opened"
 ```
 
-#### Smoke
+#### 烟雾
 
 ```yaml
 - alias: "Send notification on fire alarm"
@@ -328,7 +328,7 @@ List of supported binary sensors, including the following properties (if availab
         ringtone_vol: 100
 ```
 
-#### Gas
+#### 燃气
 
 ```yaml
 - alias: "Send notification on gas alarm"
@@ -344,14 +344,14 @@ List of supported binary sensors, including the following properties (if availab
         message: "Gas with a density of {{ state_attr('binary_sensor.natgas_sensor_158dxxxxxxxxxx', 'density') }} detected."
 ```
 
-#### Xiaomi Wireless Button
+#### 小米无线按钮
 
-There are 3 versions of the Xiaomi Wireless button:
+小米无线按钮有 3 个版本：
 
-- For the round shaped button, the available events are `single`, `double`, `hold`, `long_click_press` and `long_click_release`.
-- Aqara branded buttons are square shaped. Model WXKG11LM only supports `single`, `double`, `long_click_press`and `hold` events. WXKG12LM supports `single`, `double`, `long_click_press` and `shake` events.
+- 对于圆形按钮，可用的事件有 `single`、`double`、`hold`、`long_click_press` 和 `long_click_release`。
+- Aqara 品牌的按钮为方形。WXKG11LM 型号仅支持 `single`、`double`、`long_click_press` 和 `hold` 事件。WXKG12LM 支持 `single`、`double`、`long_click_press` 和 `shake` 事件。
 
-For the Aqara versions, the delay between two clicks to generate a double-click must be larger than with the round button. Clicking too quickly generates a single-click event.
+对于 Aqara 版本，产生双击所需的两次点击之间的间隔必须比圆形按钮更长。点击过快会产生单击事件。
 
 ```yaml
 - alias: "Toggle dining light on single press"
@@ -391,9 +391,9 @@ For the Aqara versions, the delay between two clicks to generate a double-click 
         ringtone_vol: 8
 ```
 
-##### Xiaomi Cube
+##### 小米魔方
 
-Available events are `flip90`, `flip180`, `move`, `tap_twice`, `shake_air`, `swing`, `alert`, `free_fall` and `rotate`. The integration stores the last action as the attribute `last_action`.
+可用的事件有 `flip90`、`flip180`、`move`、`tap_twice`、`shake_air`、`swing`、`alert`、`free_fall` 和 `rotate`。该集成会将最后一次动作存储为属性 `last_action`。
 
 ```yaml
 - alias: "Cube event flip90"
@@ -463,9 +463,9 @@ Available events are `flip90`, `flip180`, `move`, `tap_twice`, `shake_air`, `swi
         color_name: "blue"
 ```
 
-##### Aqara Wireless Switch
+##### Aqara 无线开关
 
-The Aqara Wireless Switch is available as single-key and double-key version. Each key behaves like the Wireless Button limited to the click event `single`. The double key version adds a third device called `binary_sensor.wall_switch_both_158xxxxxxxxx12` which reports a click event called `both` if both keys are pressed.
+Aqara 无线开关有单键和双键两个版本。每个按键的行为类似于无线按钮，但仅限于 `single` 点击事件。双键版本会增加一个名为 `binary_sensor.wall_switch_both_158xxxxxxxxx12` 的第三个设备，当两个按键同时按下时，它会报告一个名为 `both` 的点击事件。
 
 ```yaml
 - alias: "Decrease brightness of the gateway light"
@@ -527,9 +527,9 @@ The Aqara Wireless Switch is available as single-key and double-key version. Eac
         entity_id: light.gateway_light_34xxxxxxxx13
 ```
 
-#### Vibration sensor
+#### 振动传感器
 
-This automation toggles the living room lamp on vibration/tilt.
+此自动化在检测到振动/倾斜时切换客厅灯具的状态。
 
 ```yaml
 - alias: "Turn on Living Room Lamp on vibration"
@@ -556,36 +556,36 @@ This automation toggles the living room lamp on vibration/tilt.
         entity_id: light.living_room_lamp
 ```
 
-### Sensors
+### 传感器
 
-The sensor entity allows you to read data from your [Xiaomi](https://www.mi.com/en/) sensors.
+传感器实体允许您从 [Xiaomi](https://www.mi.com/en/) 传感器读取数据。
 
-The following sensor types are supported:
+支持以下传感器类型：
 
-- Battery level (in percentage)
-- Bed activity / vibration (in micrometers)
-- Coordination
-- Humidity (in percentage)
-- Illumination (in lux)
-- Power consumed (in kWh)
-- Power load (in Watt)
-- Pressure (in hPa)
-- Temperature (depends on UI settings, Celsius or Fahrenheit)
-- Tilt angle
+- 电池电量（百分比）
+- 床上活动/振动（微米）
+- 坐标
+- 湿度（百分比）
+- 光照度（勒克斯）
+- 耗电量（千瓦时）
+- 功率负载（瓦特）
+- 气压（百帕）
+- 温度（取决于界面设置，摄氏度或华氏度）
+- 倾斜角度
 
-## Switches
+## 开关
 
-The switch entity allows you to get data from your [Xiaomi aqara](https://www.mi.com/en/) switches and to switch between states.
+开关实体允许您从 [Xiaomi aqara](https://www.mi.com/en/) 开关获取数据并在状态之间切换。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Long press on smart button 1st generation
+### 长按第一代智能按钮
 
-This example plays the sound of a dog barking when the button is held down and stops the sound when the button is pressed once. Only works for the round button of the 1st generation.
+此示例在按钮被按住时播放狗叫声，并在按钮被单击一次时停止播放。仅适用于第一代的圆形按钮。
 
-*Note: The sound will stop playing automatically when it has ended.*
+*注意：声音播放完毕后会自动停止。*
 
 ```yaml
 - alias: "Let a dog bark on long press"
@@ -615,9 +615,9 @@ This example plays the sound of a dog barking when the button is held down and s
         gw_mac: xxxxxxxxxxxx
 ```
 
-### Double click on smart button
+### 双击智能按钮
 
-This example toggles the living room lamp on a double click of the button.
+此示例在按钮被双击时切换客厅灯具的状态。
 
 ```yaml
 - alias: "Double Click to toggle living room lamp"
@@ -633,29 +633,29 @@ This example toggles the living room lamp on a double click of the button.
         entity_id: light.living_room_lamp
 ```
 
-## Troubleshooting
+## 故障排除
 
-### Initial setup problem
+### 初始设置问题
 
-If you run into trouble initializing the gateway with your app, try another smartphone. E.g., it didn't work on an OnePlus 3, but it worked with a Nexus 5.
+如果您在应用中初始化网关时遇到问题，请尝试使用另一部智能手机。例如，在 OnePlus 3 上无法正常工作，但在 Nexus 5 上可以正常工作。
 
-### Connection problem
+### 连接问题
 
 ```bash
 2017-08-20 16:51:19 ERROR (SyncWorker_0) [homeassistant.components.xiaomi] No gateway discovered
 2017-08-20 16:51:20 ERROR (MainThread) [homeassistant.setup] Setup failed for xiaomi: Component failed to initialize.
 ```
 
-That means that Home Assistant is not getting any response from your Xiaomi gateway. Might be a local network problem or your firewall.
+这意味着 Home Assistant 没有收到小米网关的任何响应。可能是本地网络问题或您的防火墙所致。
 
-- Make sure you have [enabled LAN access](https://www.domoticz.com/wiki/Xiaomi_Gateway_(Aqara)#Adding_the_Xiaomi_Gateway_to_Domoticz).
-- Turn off the firewall on the system where Home Assistant is running.
-- Ensure your router supports multicast as this is a requirement of the Xiaomi Gateway.
-- Try to disable and then enable LAN access.
-- Hard reset the gateway: Press the button of the gateway 30 seconds and start again from scratch.
-- If you are using Home Assistant in [Docker](/docs/installation/docker/), make sure to use `--net=host`.
-- If you receive an `{"error":"Invalid key"}` in your log while trying to control the gateway light
-  - You should generate the key again using an Android Phone or alternatively an emulator such as [bluestacks](https://www.bluestacks.com). In some instances, there is an issue with keys being generated using the iOS application.
-  - You need to make sure to have multicast support on your network. If you are running Home Assistant in a virtual machine (like Proxmox), try `echo 0 >/sys/class/net/vmbr0/bridge/multicast_snooping` on the host and restart the service or reboot the host.
+- 确保您已[启用局域网访问](https://www.domoticz.com/wiki/Xiaomi_Gateway_(Aqara)#Adding_the_Xiaomi_Gateway_to_Domoticz)。
+- 关闭运行 Home Assistant 的系统上的防火墙。
+- 确保您的路由器支持多播（multicast），这是小米网关的要求。
+- 尝试先禁用再重新启用局域网访问。
+- 硬重置网关：按住网关上的按钮 30 秒，然后从头开始重新设置。
+- 如果您在 [Docker](/docs/installation/docker/) 中运行 Home Assistant，请确保使用 `--net=host`。
+- 如果您在尝试控制网关灯时在日志中收到 `{"error":"Invalid key"}`
+  - 您应该使用 Android 手机或诸如 [bluestacks](https://www.bluestacks.com) 之类的模拟器重新生成密钥。在某些情况下，使用 iOS 应用生成的密钥会存在问题。
+  - 您需要确保您的网络支持多播。如果您在虚拟机（如 Proxmox）中运行 Home Assistant，请在宿主机上尝试 `echo 0 >/sys/class/net/vmbr0/bridge/multicast_snooping`，然后重启服务或重启宿主机。
 
-If your gateway's MAC address starts with `04:CF:8C` or `7C:49:EB`, there is a good chance that the required port `9898` is closed on your gateway and thus, this method doesn't work. There are workarounds available online, however this requires soldering and working with electricity.
+如果您的网关 MAC 地址以 `04:CF:8C` 或 `7C:49:EB` 开头，那么很可能网关上所需的端口 `9898` 已被关闭，因此此方法无法使用。网上有一些变通方法，但这需要焊接和接触电路操作。

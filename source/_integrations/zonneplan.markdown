@@ -1,123 +1,123 @@
 ---
-description: Get electricity and gas prices from Zonneplan in Home Assistant.
+description: 在 Home Assistant 中获取 Zonneplan 的电价和燃气价格。
 ha_release: '2026.10'
 ha_domain: zonneplan
 ---
 
-The **Zonneplan** {% term integration %} lets you retrieve electricity and gas price information from [Zonneplan](https://www.zonneplan.nl/), a Dutch provider of dynamic energy contracts and energy services, including home batteries and EV charge points.
-This integration currently provides electricity and gas price entities, your electricity and gas usage and costs for the current month, the status, control mode and settings of your Zonneplan home battery, and the status of your EV charge point. An action returns all known electricity prices, for example to plan when to charge an electric car.
+**Zonneplan** {% term integration %} 集成可让您从 [Zonneplan](https://www.zonneplan.nl/) 获取电价和燃气价格信息。Zonneplan 是一家荷兰的动态能源合同和能源服务提供商，产品包括家用电池和电动汽车充电桩。
+该集成目前提供电价和燃气价格实体、您当月的用电和用气量及费用、Zonneplan 家用电池的状态、控制模式和设置，以及您的电动汽车充电桩的状态。它还提供一个动作，可返回所有已知的电价，例如用于规划电动汽车的充电时间。
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you need an active Zonneplan account.
+要使用此集成，您需要一个有效的 Zonneplan 账户。
 
 {% include integrations/config_flow.md %}
 
-During setup, you are asked for the email address linked to your Zonneplan account. Zonneplan then sends a one-time password to that email address, which you need to enter to complete the setup.
+在设置过程中，系统会要求您输入与 Zonneplan 账户关联的电子邮箱地址。随后 Zonneplan 会向该邮箱发送一次性密码，您需要输入该密码以完成设置。
 
-## Data updates
+## 数据更新
 
-The Zonneplan integration retrieves data from the Zonneplan cloud API on a regular interval: prices and usage every 15 minutes, the status and control mode of each home battery every 5 minutes (the battery settings refresh along with the control mode), and the status of each EV charge point every minute. The price sensors also update at the start of every quarter hour, using the prices from the last update.
+Zonneplan 集成会定期从 Zonneplan 云端 API 获取数据：价格和用量每 15 分钟更新一次，每台家用电池的状态和控制模式每 5 分钟更新一次（电池设置随控制模式一同刷新），每台电动汽车充电桩的状态每分钟更新一次。价格传感器还会在每刻钟开始时更新，使用上次更新获取的价格。
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-The following sensors are provided by this integration:
+该集成提供以下传感器：
 
-- **Current electricity price**: The electricity price for the current hour.
-- **Current quarter-hour electricity price**: The electricity price for the current quarter hour.
-- **Next hour electricity price**: The electricity price for the next hour.
-- **Current electricity tariff group**: How Zonneplan classifies the price of the current hour: Low, Normal, or High.
-- **Current sustainability score**: Zonneplan's score, from 0 to 100%, for how sustainable the electricity supplied in the current hour is.
-- **Lowest electricity price today**: The lowest electricity price for today.
-- **Highest electricity price today**: The highest electricity price for today.
-- **Lowest electricity price tomorrow**: The lowest electricity price for tomorrow, once published (typically around 13:00 CET/CEST).
-- **Highest electricity price tomorrow**: The highest electricity price for tomorrow, once published (typically around 13:00 CET/CEST).
-- **Electricity prices tomorrow status**: Indicates whether tomorrow's electricity prices are already `available`, or still `incoming`.
-- **Gas price daily**: The gas price for today.
-- **Electricity used this month**: The electricity you used from the grid so far this month, in kWh.
-- **Electricity returned this month**: The electricity you returned to the grid so far this month, in kWh.
-- **Gas used this month**: The gas you used so far this month, in m³.
-- **Electricity cost this month**: The electricity delivery costs so far this month, including tax.
-- **Gas cost this month**: The gas delivery costs so far this month, including tax.
+- **当前电价**：当前小时的电价。
+- **当前刻钟电价**：当前刻钟的电价。
+- **下一小时电价**：下一小时的电价。
+- **当前电价费率组**：Zonneplan 对当前小时价格的分类：低、正常或高。
+- **当前可持续性评分**：Zonneplan 对当前小时所供电力的可持续程度的评分，范围为 0 到 100%。
+- **今日最低电价**：今天的最低电价。
+- **今日最高电价**：今天的最高电价。
+- **明日最低电价**：明天的最低电价，发布后可用（通常在欧洲中部时间 13:00 左右发布）。
+- **明日最高电价**：明天的最高电价，发布后可用（通常在欧洲中部时间 13:00 左右发布）。
+- **明日电价状态**：指示明天的电价是已经 `available`（可用），还是仍在 `incoming`（接收中）。
+- **燃气每日价格**：今天的燃气价格。
+- **本月用电量**：本月至今您从电网使用的电量，单位为 kWh。
+- **本月回馈电量**：本月至今您回馈到电网的电量，单位为 kWh。
+- **本月用气量**：本月至今您使用的燃气量，单位为 m³。
+- **本月电费**：本月至今的电力输送费用，含税。
+- **本月燃气费**：本月至今的燃气输送费用，含税。
 
-The **Electricity price low today start time** and **Electricity price low today end time** sensors mark the block of consecutive hours around today's lowest price. The matching **tomorrow** sensors do the same for tomorrow, once its prices are published. This lets you build automations that act on the entire block of cheap hours instead of a single hour.
+**今日最低电价开始时间**和**今日最低电价结束时间**传感器标记了围绕今日最低价格的连续小时区间。对应的 **tomorrow**（明天）传感器在明天的价格发布后执行相同的功能。这使您可以构建针对整个低价小时区间而非单个小时的自动化。
 
-#### Home battery
+#### 家用电池
 
-If your account has a Zonneplan home battery, the integration adds a device for each battery with these sensors:
+如果您的账户拥有 Zonneplan 家用电池，该集成会为每台电池添加一个设备，并带有以下传感器：
 
-- **Battery**: The state of charge, in %.
-- **Power**: The power the battery delivers, in W. Positive while discharging, negative while charging.
-- **Battery state**: What the battery is doing: `Charging`, `Discharging`, `Operative`, `Standby`, `Sleeping`, `Starting`, `Throttled`, `Shutting down`, `Off`, `Updating`, `Cooling`, `Preheating`, `Backup power active`, `Fault`, `Permanent fault`, or `Unknown state`.
-- **Inverter state**: What the battery inverter is doing, with the same states as **Battery state**.
-- **Total earned**: What the battery has earned in total since it was installed.
-- **Earned today**: What the battery has earned so far today. This can be negative.
-- **Energy charged today**: The energy charged into the battery so far today, in kWh.
-- **Energy discharged today**: The energy discharged from the battery so far today, in kWh.
-- **Charge cycles**: The number of full charge cycles.
-- **Backup power capacity** (diagnostic): The most energy that can be reserved for backup power, in Wh.
+- **电池**：充电状态（State of Charge），单位为 %。
+- **功率**：电池输出的功率，单位为 W。放电时为正值，充电时为负值。
+- **电池状态**：电池正在执行的操作：`Charging`（充电中）、`Discharging`（放电中）、`Operative`（运行中）、`Standby`（待机）、`Sleeping`（休眠）、`Starting`（启动中）、`Throttled`（受限）、`Shutting down`（关机中）、`Off`（关闭）、`Updating`（更新中）、`Cooling`（冷却中）、`Preheating`（预热中）、`Backup power active`（备用电源激活）、`Fault`（故障）、`Permanent fault`（永久故障）或 `Unknown state`（未知状态）。
+- **逆变器状态**：电池逆变器正在执行的操作，其状态与**电池状态**相同。
+- **总收益**：电池自安装以来的总收益。
+- **今日收益**：电池今日至今的收益。可能为负值。
+- **今日充电量**：今日至今充入电池的能量，单位为 kWh。
+- **今日放电量**：今日至今从电池放出的能量，单位为 kWh。
+- **充电循环次数**：完整充电循环的次数。
+- **备用电源容量**（诊断）：可为备用电源预留的最大能量，单位为 Wh。
 
-### Binary sensors
+### 二进制传感器
 
-- **Electricity price low**: On while the current hour falls in today's block of cheapest hours, the same block as the low price start and end time sensors. Off at all other hours. The state updates at the start of every hour.
+- **电价低**：当当前小时处于今日最便宜小时区间内时开启，该区间与最低价格开始和结束时间传感器所标记的区间相同。其他所有小时均为关闭。状态在每小时开始时更新。
 
-#### Home battery
+#### 家用电池
 
-Each home battery device also has these binary sensors:
+每台家用电池设备还具有以下二进制传感器：
 
-- **Home optimization active**: On while home optimization is actively steering the battery.
-- **Grid congestion**: On while grid congestion is limiting the battery.
-- **Load balancing overload**: On while dynamic load balancing is limiting the battery to prevent overloading your grid connection.
-- **Backup power active**: On while the battery supplies backup power to your home.
+- **家庭优化激活**：当家庭优化正在主动控制电池时开启。
+- **电网拥堵**：当电网拥堵正在限制电池时开启。
+- **负载均衡过载**：当动态负载均衡正在限制电池以防止电网连接过载时开启。
+- **备用电源激活**：当电池为您的家庭提供备用电源时开启。
 
-#### EV charge point
+#### 电动汽车充电桩
 
-If your account has a Zonneplan EV charge point, the integration adds a device for each charge point with these binary sensors:
+如果您的账户拥有 Zonneplan 电动汽车充电桩，该集成会为每台充电桩添加一个设备，并带有以下二进制传感器：
 
-- **Connectivity**: On while the charge point is connected to Zonneplan.
-- **Overload protection**: On while the charge point limits charging to prevent overloading your grid connection.
-- **Automatic charging paused**: On after you stop a charging session by hand, while automatic charging stays paused.
+- **连接状态**：当充电桩已连接到 Zonneplan 时开启。
+- **过载保护**：当充电桩限制充电以防止电网连接过载时开启。
+- **自动充电已暂停**：在您手动停止充电会话后、自动充电保持暂停期间开启。
 
-### Selects
+### 选择器
 
-#### Home battery
+#### 家用电池
 
-Each home battery device has a **Control mode** select that sets how Zonneplan steers the battery:
+每台家用电池设备都有一个**控制模式**选择器，用于设置 Zonneplan 控制电池的方式：
 
-- **Self-consumption**: The battery stores your own solar power and uses it in your home.
-- **Home optimization**: Zonneplan charges and discharges the battery based on your usage and energy prices.
-- **Dynamic charging**: Zonneplan trades with the battery on the energy market.
-- **Day-ahead arbitrage**: The battery charges and discharges based on the day-ahead prices.
+- **自用**：电池存储您自己的太阳能电力并在家中使用。
+- **家庭优化**：Zonneplan 根据您的用电情况和能源价格为电池充电和放电。
+- **动态充电**：Zonneplan 在能源市场上使用电池进行交易。
+- **日前套利**：电池根据日前市场价格进行充电和放电。
 
-The select offers the modes available for your battery and always includes the current mode, even if it is marked as unavailable. Day-ahead arbitrage has to be set up once in the Zonneplan app; until then, selecting it shows an error.
+该选择器提供适用于您电池的可用模式，并始终包含当前模式，即使该模式被标记为不可用。日前套利需要先在 Zonneplan 应用中设置一次；在此之前，选择它会显示错误。
 
-### Numbers
+### 数字
 
-#### Home battery
+#### 家用电池
 
-Each home battery device has these numbers, depending on what your battery supports:
+根据电池支持的功能，每台家用电池设备具有以下数字实体：
 
-- **Maximum charge power**: The most power home optimization charges the battery with, in W.
-- **Maximum discharge power**: The most power home optimization discharges the battery with, in W.
-- **Minimum price spread**: The minimum difference between day-ahead prices before day-ahead arbitrage charges or discharges the battery, from 0.04 to 0.20 EUR/kWh.
-- **Backup power reserve** (disabled by default): The energy the battery keeps for backup power, in Wh, up to the **Backup power capacity**. Only available for batteries that support backup power.
+- **最大充电功率**：家庭优化为电池充电的最大功率，单位为 W。
+- **最大放电功率**：家庭优化从电池放电的最大功率，单位为 W。
+- **最小价差**：日前套利对电池进行充电或放电前所需的日前价格最小差值，范围为 0.04 至 0.20 EUR/kWh。
+- **备用电源储备**（默认禁用）：电池为备用电源保留的能量，单位为 Wh，上限为**备用电源容量**。仅适用于支持备用电源的电池。
 
-Changing a setting in Zonneplan also turns on its control mode. To prevent the battery from switching modes unexpectedly, the power limits can only be changed while the control mode is **Home optimization**, and the price spread only while it is **Day-ahead arbitrage**. In any other mode, changing them shows an error.
+在 Zonneplan 中更改设置也会开启其对应的控制模式。为防止电池意外切换模式，功率限制只能在控制模式为**家庭优化**时更改，而价差只能在控制模式为**日前套利**时更改。在其他任何模式下更改它们都会显示错误。
 
 {% include integrations/actions.md %}
 
-## Known limitations
+## 已知限制
 
-### Unsupported devices and functionality
+### 不支持的设备和功能
 
-The integration does not yet expose entities for Zonneplan solar panels. EV charge points can't be controlled yet. Only the charge point entities listed above are available. For home batteries, only the control mode and the numbers listed above can be changed; other battery settings are not available yet.
+该集成尚未提供 Zonneplan 太阳能电池板的实体。电动汽车充电桩尚无法控制，仅提供上文列出的充电桩实体。对于家用电池，目前仅能更改控制模式和上文列出的数字实体；其他电池设置尚不可用。
 
-### Delayed usage data
+### 用量数据延迟
 
-Zonneplan receives usage data from your grid operator a day or more after the fact, so the monthly usage and cost sensors lag behind, and a day's values can still change afterwards. They stay unknown until the month has data. Because of this delay, these sensors are not suitable for the energy dashboard.
+Zonneplan 会在事后一天或更久才从您的电网运营商处收到用量数据，因此月度用量和费用传感器会有所滞后，某一天的数值在之后仍可能发生变化。在当月有数据之前，它们会保持未知状态。由于这种延迟，这些传感器不适用于能源仪表盘。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

@@ -2,7 +2,6 @@
 title: "CLA Signature"
 description: "The Home Assistant contributor license agreement (CLA) signature page"
 ---
-
 <style type="text/css">
   .wrapper div {
       margin-bottom: 15px;
@@ -40,52 +39,52 @@ description: "The Home Assistant contributor license agreement (CLA) signature p
 
 <div id="loading">
   <div id="spinner"></div>
-  <p>Please wait while we complete authentication and load data from GitHub...</p>
+  <p>请稍候，我们正在完成身份验证并从 GitHub 加载数据……</p>
 </div>
 <div id="error"></div>
 
 <form action="#" id="signature_form">
   <div class="wrapper">
     <div>
-      <label>I am signing for:</label>
-      <input type="radio" name="signing_for" value="self" required checked> myself
-      <input type="radio" name="signing_for" value="company" required> my company
+      <label>我代表谁签署：</label>
+      <input type="radio" name="signing_for" value="self" required checked> 本人
+      <input type="radio" name="signing_for" value="company" required> 我的公司
     </div>
     <div id="company_name_group">
-      <label>Company name:</label>
-      <input type="text" id="company_name" name="company_name" placeholder="Company's legal name" novalidate>
+      <label>公司名称：</label>
+      <input type="text" id="company_name" name="company_name" placeholder="公司的法定名称" novalidate>
     </div>
     <div>
-      <label>Full name:</label>
-      <input type="text" id="name" placeholder="Full and legal name" required>
+      <label>全名：</label>
+      <input type="text" id="name" placeholder="完整法定姓名" required>
     </div>
     <div>
-      <label>Email:</label>
+      <label>电子邮件：</label>
       <!-- <input type="email" id="email" placeholder="Email" required> -->
       <select name="email" id="email" required></select>
     </div>
     <div>
-      <label>GitHub Username:</label>
-      <input type="text" id="github_username" placeholder="GitHub Username" required>
+      <label>GitHub 用户名：</label>
+      <input type="text" id="github_username" placeholder="GitHub 用户名" required>
     </div>
     <div>
-      <label>Country</label>
+      <label>国家</label>
       <select name="country" id="country" required></select>
     </div>
     <div>
-      <label>State/Region</label>
+      <label>州/地区</label>
       <select name="region" id="region" required></select>
     </div>
-    <input type="checkbox" id="i_agree" required> <label for="i_agree"><strong>I have read and agreed to the <a href="/developers/cla/" target="_blank">Home Assistant Contributor License Agreement</a></strong></label>
+    <input type="checkbox" id="i_agree" required> <label for="i_agree"><strong>我已阅读并同意<a href="/developers/cla/" target="_blank">《Home Assistant 贡献者许可协议》</a></strong></label>
     <br>
     <input type="hidden" id="github_user_id">
-    <button type="submit" class="btn btn-danger" id="submit">Sign CLA</button>
+    <button type="submit" class="btn btn-danger" id="submit">签署 CLA</button>
   </div>
 </form>
 
 <div id="complete">
-  <h1>Thanks!</h1>
-  <p>Thank you for signing the Home Assistant Contributor license agreement. We are now redirecting you back to your pull request.</p>
+  <h1>谢谢！</h1>
+  <p>感谢您签署 Home Assistant 贡献者许可协议。我们正在将您重定向回您的拉取请求。</p>
 </div>
 
 <script

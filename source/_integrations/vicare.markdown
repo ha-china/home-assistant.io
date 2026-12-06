@@ -1,128 +1,128 @@
 ---
-description: Instructions on how to integrate Viessmann heating, ventilation, and energy devices with Home Assistant.
+description: 将 Viessmann 供暖、通风和能源设备与 Home Assistant 集成的说明。
 ha_release: 0.99
 ha_domain: vicare
 ---
 
-The **Viessmann ViCare** {% term integration %} connects Home Assistant to the [Viessmann](https://www.viessmann-climatesolutions.com) cloud, the same cloud the ViCare app uses. It shows the values your devices report and lets you control heating, domestic hot water (<abbr title="domestic hot water">DHW</abbr>), and ventilation from Home Assistant.
+**Viessmann ViCare** {% term integration 集成 %} 将 Home Assistant 连接到 [Viessmann](https://www.viessmann-climatesolutions.com) 云，即 ViCare 应用所使用的同一个云。它显示您的设备上报的数值，并让您可以从 Home Assistant 控制供暖、生活热水（<abbr title="domestic hot water">DHW</abbr>）和通风。
 
-## Supported devices
+## 支持的设备
 
-Devices that you can see in the ViCare app can be added to Home Assistant. The integration recognizes these device families:
+您在 ViCare 应用中能看到的设备都可以添加到 Home Assistant。该集成可识别以下设备系列：
 
-- **Gas boilers**: Vitodens, Vitocrossal, and Vitopend
-- **Oil boilers**: Vitoladens, Vitorondens, and Vitoradial
-- **Pellet boilers**: Vitoligno
-- **Heat pumps**: Vitocal, including hybrid systems such as the Vitocaldens
-- **Fuel cell heating**: Vitovalor and Vitoblo
-- **Electricity storage**: Vitocharge VX3
-- **Ventilation**: Vitoair and Vitovent units, and the Vitopure air purifier
-- **Water softeners**: Vitoset Aqua
-- **ViCare Smart Climate**: radiator thermostats, room sensors, floor heating distributors, and repeaters
+- **燃气锅炉**：Vitodens、Vitocrossal 和 Vitopend
+- **燃油锅炉**：Vitoladens、Vitorondens 和 Vitoradial
+- **颗粒燃料锅炉**：Vitoligno
+- **热泵**：Vitocal，包括 Vitocaldens 等混合系统
+- **燃料电池供暖**：Vitovalor 和 Vitoblo
+- **电力储存**：Vitocharge VX3
+- **通风**：Vitoair 和 Vitovent 机组，以及 Vitopure 空气净化器
+- **软水器**：Vitoset Aqua
+- **ViCare Smart Climate**：散热器恒温器、房间传感器、地暖分配器和中继器
 
-Newer devices with built-in Wi-Fi connect to the cloud directly. Older devices need a Vitoconnect gateway.
+内置 Wi-Fi 的新设备直接连接到云。较旧的设备需要 Vitoconnect 网关。
 
-## Prerequisites
+## 前提条件
 
-Home Assistant needs its own API client from the Viessmann developer portal:
+Home Assistant 需要在 Viessmann 开发者门户中拥有自己的 API 客户端：
 
-1. Sign in to the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com) with your ViCare app account.
-2. In the **Clients** section of the dashboard, select **Add** and create a client with these settings:
-   - **Name**: `HomeAssistant`
-   - **Redirect URIs**: `https://my.home-assistant.io/redirect/oauth`
-   - If the form offers **Google reCAPTCHA**, disable it.
-3. Copy the **Client ID** of the new client.
+1. 使用您的 ViCare 应用账户登录 [Viessmann 开发者门户](https://app.developer.viessmann-climatesolutions.com)。
+2. 在仪表盘的 **Clients** 部分，选择 **Add** 并使用以下设置创建一个客户端：
+   - **Name**：`HomeAssistant`
+   - **Redirect URIs**：`https://my.home-assistant.io/redirect/oauth`
+   - 如果表单提供 **Google reCAPTCHA**，请将其禁用。
+3. 复制新客户端的 **Client ID**。
 
 {% note %}
-A new client can take up to an hour to become active. Until then, Home Assistant does not find any devices.
+新客户端可能需要长达一小时才能生效。在此之前，Home Assistant 找不到任何设备。
 {% endnote %}
 
-When Home Assistant asks for application credentials during setup, enter the **Client ID**. The **Client Secret** field is not used, so you can enter any value.
+当 Home Assistant 在设置过程中要求输入应用凭据时，请输入 **Client ID**。**Client Secret** 字段不会被使用，因此您可以输入任意值。
 
-The API access is free. Viessmann currently offers no paid plans.
+API 访问是免费的。Viessmann 目前不提供付费方案。
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-The integration creates entities for the data points your device reports, so the entities differ from device to device. A single physical device usually has entities of several types.
+该集成为设备上报的数据点创建实体，因此实体因设备而异。单个物理设备通常具有多种类型的实体。
 
-### Heating
+### 供暖
 
-Each heating circuit has a **Heating** climate entity. It shows the room temperature if the device measures one, and the supply temperature otherwise.
+每个供暖回路都有一个 **Heating** 气候实体。如果设备测量室温，它显示室温，否则显示供水温度。
 
-The HVAC modes of the climate entity map to the Viessmann operation modes:
+气候实体的 HVAC 模式映射到 Viessmann 的运行模式：
 
-- `off`: `standby`, which switches off heating and domestic hot water. Devices without standby use `dhw` (hot water only) or `forcedReduced` instead.
-- `heat`: `forcedNormal`, which permanently heats to the normal temperature.
-- `auto`: the first of `dhwAndHeatingCooling`, `dhwAndHeating`, `heatingCooling`, and `heating` that the device supports. These follow the schedule programmed in your device, switching between the reduced and normal temperature.
-- `cool`: `cooling`, on heat pumps that can cool.
+- `off`：`standby`，关闭供暖和生活热水。没有待机功能的设备则使用 `dhw`（仅热水）或 `forcedReduced`。
+- `heat`：`forcedNormal`，持续以正常温度供暖。
+- `auto`：设备支持的 `dhwAndHeatingCooling`、`dhwAndHeating`、`heatingCooling` 和 `heating` 中的第一个。这些模式遵循设备中编程的时间表，在降低温度和正常温度之间切换。
+- `cool`：`cooling`，适用于可以制冷的热泵。
 
-Each heating circuit also has an **Operating mode** select that offers all operation modes the device reports, such as **DHW only**, **DHW and heating**, or **Standby**. The climate entity maps several of these modes to the same HVAC mode, but the select sets each one directly.
+每个供暖回路还有一个 **Operating mode** 选择器，提供设备上报的所有运行模式，例如 **DHW only**、**DHW and heating** 或 **Standby**。气候实体将其中多个模式映射到同一个 HVAC 模式，但选择器会直接设置每一个模式。
 
-The `climate.set_temperature` action changes the temperature of the active program: the reduced or normal temperature, following your schedule, or the temperature of the preset if one is active. The presets *eco* and *comfort* are the Viessmann programs of the same name and end after 8 hours. Eco lowers the target temperature by 3 °C, and comfort heats to a temperature you configure. Number entities set the temperatures for the reduced, normal, and comfort programs, as well as the slope and shift of the heating curve.
+`climate.set_temperature` 动作会更改当前活动程序的温度：遵循您的时间表的降低温度或正常温度，或者如果预设处于活动状态则为该预设的温度。预设 *eco* 和 *comfort* 是 Viessmann 的同名程序，并在 8 小时后结束。Eco 将目标温度降低 3 °C，comfort 则加热到您配置的温度。数字实体用于设置降低、正常和 comfort 程序的温度，以及供暖曲线的斜率和偏移。
 
-The holiday programs appear as **Holiday** and **Holiday at home** binary sensors, with sensors for their start and end dates.
+假期程序显示为 **Holiday** 和 **Holiday at home** 二进制传感器，并带有其开始和结束日期的传感器。
 
-### Hot water
+### 热水
 
-The **Domestic hot water** water heater entity shows the hot water temperature and sets its target. It cannot switch hot water on or off. Use the **DHW operating mode** select if your device has one, or the **Operating mode** select of the heating circuit.
+**Domestic hot water** 热水器实体显示热水温度并设置其目标温度。它无法打开或关闭热水。如果您的设备有 **DHW operating mode** 选择器，请使用它，或使用供暖回路的 **Operating mode** 选择器。
 
-The **Activate one-time charge** button heats the hot water once, also outside of the schedule. Depending on the device, it heats to the normal temperature or to the **DHW secondary temperature**. The **Deactivate one-time charge** button stops it.
+**Activate one-time charge** 按钮加热热水一次，也可以在时间表之外进行。根据设备的不同，它会加热到正常温度或 **DHW secondary temperature**。**Deactivate one-time charge** 按钮可停止加热。
 
-If your device has a domestic hot water circulation pump, you can read its weekly schedule with the [Get circulation schedule](/actions/vicare.get_circulation_schedule/) action and change it with the [Set circulation schedule](/actions/vicare.set_circulation_schedule/) action.
+如果您的设备有生活热水循环泵，您可以使用 [Get circulation schedule](/actions/vicare.get_circulation_schedule/) 动作读取其每周时间表，并使用 [Set circulation schedule](/actions/vicare.set_circulation_schedule/) 动作进行更改。
 
-### Ventilation
+### 通风
 
-Ventilation units appear as fans with their speeds and presets. Their quickmodes, such as **Intensive**, **Eco**, **Boost**, and **Silent**, are switches. Only one quickmode can be active at a time, so turn the active one off before you turn on another.
+通风机组显示为带有其风速和预设的风扇。它们的快速模式（quickmode），例如 **Intensive**、**Eco**、**Boost** 和 **Silent**，显示为开关。一次只能激活一个快速模式，因此在打开另一个之前请先关闭当前激活的模式。
 
-### Sensors
+### 传感器
 
-Sensors and binary sensors cover temperatures, pressures, energy and gas consumption, compressor and burner states, and more, depending on what your device reports.
+传感器和二进制传感器涵盖温度、压力、能源和燃气消耗、压缩机和燃烧器状态等，具体取决于您的设备上报的内容。
 
-The rooms of a ViCare room control appear as separate devices named **Room 0**, **Room 1**, and so on, each with a temperature and a humidity sensor and a **Window** and a **Condensation risk** binary sensor. The Viessmann API does not provide the room names, so rename the devices and assign them to areas as needed.
+ViCare 房间控制的各个房间显示为名为 **Room 0**、**Room 1** 等的独立设备，每个设备都有一个温度传感器和一个湿度传感器，以及一个 **Window** 和一个 **Condensation risk** 二进制传感器。Viessmann API 不提供房间名称，因此请根据需要重命名设备并将其分配到区域。
 
-Vitoset Aqua water softeners have the following sensors:
+Vitoset Aqua 软水器具有以下传感器：
 
-- **Salt supply**: the number of days the salt lasts
-- **Water consumption**: the total water consumption, in liters
-- **Water consumption today**: the water consumed today, in liters
-- **Water flow**: the current water flow, in liters per minute
+- **Salt supply**：盐可使用的天数
+- **Water consumption**：总用水量（升）
+- **Water consumption today**：今日用水量（升）
+- **Water flow**：当前水流量（升/分钟）
 
-Heat pumps that report the heat they produce have the following sensors:
+上报其产生热量的热泵具有以下传感器：
 
-- **Heat production**: the current heat output
-- **Heating heat production today**: the heat produced for heating today
-- **DHW heat production today**: the heat produced for domestic hot water today
+- **Heat production**：当前热输出
+- **Heating heat production today**：今日用于供暖的热量
+- **DHW heat production today**：今日用于生活热水的热量
 
-Devices that report their internal pump have an **Internal pump** binary sensor that shows whether the pump is running.
+上报其内部泵的设备有一个 **Internal pump** 二进制传感器，显示泵是否正在运行。
 
-Devices that report the modulation of their internal pump have the following sensors:
+上报其内部泵调节幅度的设备具有以下传感器：
 
-- **Internal pump modulation**: the current modulation of the internal pump, in percent
-- **Internal pump target modulation**: the modulation the device requests from the internal pump, in percent
+- **Internal pump modulation**：内部泵的当前调节幅度（百分比）
+- **Internal pump target modulation**：设备向内部泵请求的调节幅度（百分比）
 
-Not every device reports both. Some gas boilers only report the target.
+并非每个设备都同时上报两者。有些燃气锅炉只上报目标值。
 
 {% include integrations/actions.md %}
 
-## Viessmann ViCare automation examples
+## Viessmann ViCare 自动化示例
 
-With your heating in Home Assistant, you can combine it with your other devices, for example a solar system or a weather station. Here are a few ideas to get you started.
+将供暖接入 Home Assistant 后，您可以将其与其他设备结合使用，例如太阳能系统或气象站。以下是一些入门示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Heat the hot water with surplus solar power
+### 自动化：利用太阳能盈余加热热水
 
-Raise the hot water target to 60 °C when you feed more than 2 kW of solar power into the grid for 10 minutes. The device heats the hot water only within the times of its hot water schedule, so make sure the schedule covers the sunny hours. In this example, the grid power sensor reports export as a negative value. Lower the target again with a second automation, for example in the evening.
+当您向电网输送超过 2 kW 太阳能电力持续 10 分钟时，将热水目标温度提高到 60 °C。设备仅在其热水时间表的时间段内加热热水，因此请确保时间表覆盖日照时段。在此示例中，电网功率传感器以负值表示输出。请使用第二个自动化（例如在晚上）再次降低目标温度。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Your grid power sensor
-  - **Below**: `-2000`
-  - **For**: 10 minutes
-- **Action**: Set water heater target temperature
-  - **Target**: The **Domestic hot water** entity of your device
-  - **Temperature**: `60`
+- **触发器**：数值状态越过阈值
+  - **实体**：您的电网功率传感器
+  - **低于**：`-2000`
+  - **持续**：10 分钟
+- **动作**：设置热水器目标温度
+  - **目标**：您设备的 **Domestic hot water** 实体
+  - **温度**：`60`
 
 {% details "YAML example for heating the hot water with surplus solar power" %}
 
@@ -144,17 +144,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Hot water only in summer
+### 自动化：仅在夏季使用热水
 
-Stop heating once it stays warm outside for a day, and keep the hot water running.
+一旦室外持续一天保持温暖，就停止供暖，并继续供应热水。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: The **Outside temperature** sensor of your device
-  - **Above**: `18`
-  - **For**: 24 hours
-- **Action**: Select option
-  - **Target**: The **Operating mode** select of your heating circuit
-  - **Option**: **DHW only**
+- **触发器**：数值状态越过阈值
+  - **实体**：您设备的 **Outside temperature** 传感器
+  - **高于**：`18`
+  - **持续**：24 小时
+- **动作**：选择选项
+  - **目标**：您供暖回路的 **Operating mode** 选择器
+  - **选项**：**DHW only**
 
 {% details "YAML example for hot water only in summer" %}
 
@@ -176,16 +176,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Notify when the heating goes offline
+### 自动化：供暖离线时通知
 
-Get a notification when your heating has been unavailable in Home Assistant for an hour, for example because the gateway lost its connection.
+当您的供暖在 Home Assistant 中不可用一小时时收到通知，例如因为网关失去连接。
 
-- **Trigger**: State
-  - **Entity**: The **Heating** climate entity of your device
-  - **To**: Unavailable
-  - **For**: 1 hour
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态
+  - **实体**：您设备的 **Heating** 气候实体
+  - **到**：不可用
+  - **持续**：1 小时
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a notification when the heating goes offline" %}
 
@@ -207,26 +207,26 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Pause circulation while nobody is home
+### 自动化：家中无人时暂停循环
 
-This automation saves the circulation schedule when everyone leaves, turns the pump off, and restores the saved schedule once someone comes back.
+此自动化在所有人离开时保存循环时间表，关闭泵，并在有人回来后恢复已保存的时间表。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Home
-  - **Below**: `1`
-- **Action**: Viessmann ViCare: Get circulation schedule
-  - **Target**: Main water heater
-  - **Response variable**: `saved`
-- **Action**: Viessmann ViCare: Set circulation schedule
-  - **Target**: Main water heater
-  - **Monday** to **Sunday**: selected, with no slots
-- **Action**: Wait for a trigger
-  - **Trigger**: Numeric state crossed threshold
-    - **Entity**: Home
-    - **Above**: `0`
-- **Action**: Viessmann ViCare: Set circulation schedule
-  - **Target**: Main water heater
-  - **Data** (in YAML mode): the saved schedule of the water heater, as shown in the example YAML
+- **触发器**：数值状态越过阈值
+  - **实体**：Home
+  - **低于**：`1`
+- **动作**：Viessmann ViCare: Get circulation schedule
+  - **目标**：Main water heater
+  - **响应变量**：`saved`
+- **动作**：Viessmann ViCare: Set circulation schedule
+  - **目标**：Main water heater
+  - **Monday** 至 **Sunday**：已选中，无时段
+- **动作**：等待触发器
+  - **触发器**：数值状态越过阈值
+    - **实体**：Home
+    - **高于**：`0`
+- **动作**：Viessmann ViCare: Set circulation schedule
+  - **目标**：Main water heater
+  - **数据**（YAML 模式）：热水器已保存的时间表，如示例 YAML 所示
 
 {% details "YAML example for pausing circulation while nobody is home" %}
 
@@ -265,16 +265,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Turn off circulation on weekends
+### 自动化：周末关闭循环
 
-This automation turns off the circulation pump on Saturday and Sunday every Friday evening. The weekday schedule stays as it is.
+此自动化在每周五晚上关闭周六和周日的循环泵。工作日的时间表保持不变。
 
-- **Trigger**: Time
-  - **At time**: `20:00:00`
-  - **Weekdays**: Friday
-- **Action**: Viessmann ViCare: Set circulation schedule
-  - **Target**: Main water heater
-  - **Saturday** and **Sunday**: selected, with no slots
+- **触发器**：时间
+  - **在时间**：`20:00:00`
+  - **星期**：Friday
+- **动作**：Viessmann ViCare: Set circulation schedule
+  - **目标**：Main water heater
+  - **Saturday** 和 **Sunday**：已选中，无时段
 
 {% details "YAML example for turning off circulation on weekends" %}
 
@@ -296,64 +296,64 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Viessmann cloud every 60 seconds. Devices behind the same gateway share one request. With more than one gateway, the interval grows with the number of gateways, so that the total stays within the API limit: every 120 seconds with two gateways, every 180 seconds with three.
+该集成每 60 秒{% term polling 轮询 %}一次 Viessmann 云。同一网关后面的设备共享一个请求。如果有多个网关，间隔会随网关数量增加，以使总量保持在 API 限制之内：两个网关时每 120 秒一次，三个网关时每 180 秒一次。
 
-Viessmann allows 1,450 API calls in 24 hours for each API client. Polling uses most of them, and every command you send from Home Assistant counts as well. When the limit is reached, Viessmann blocks further requests until the 24-hour window ends, and the entities become unavailable in the meantime. The ViCare app uses its own client and does not count toward the limit of Home Assistant.
+Viessmann 允许每个 API 客户端在 24 小时内进行 1,450 次 API 调用。轮询占用了其中大部分，而您从 Home Assistant 发送的每个命令也会计入。达到限制后，Viessmann 会阻止后续请求，直到 24 小时窗口结束，在此期间实体将变为不可用。ViCare 应用使用自己的客户端，不计入 Home Assistant 的限制。
 
 {% important %}
-Use your API client only for one Home Assistant installation. Two installations or other tools that share a client ID also share its limit and run into it.
+请仅将您的 API 客户端用于一个 Home Assistant 安装。共享同一客户端 ID 的两个安装或其他工具也会共享其限制，并会触及该限制。
 {% endimportant %}
 
-## Known limitations
+## 已知限制
 
-- Values are as fresh as the last poll. A change made in the ViCare app or at the device shows up in Home Assistant with the next poll.
-- The water heater entity sets the target temperature only. Switching hot water on or off goes through the operating mode selects.
-- The Viessmann API does not provide the names of the rooms of a ViCare room control.
+- 数值的时效性取决于最近一次轮询。在 ViCare 应用或设备上所做的更改会在下一次轮询时显示在 Home Assistant 中。
+- 热水器实体仅设置目标温度。打开或关闭热水需通过运行模式选择器进行。
+- Viessmann API 不提供 ViCare 房间控制的房间名称。
 
-## Reporting a new device or a missing value
+## 报告新设备或缺失的数值
 
-The integration only creates entities for the data points that the Viessmann API reports for your device. If your device has only a few entities, or a value you see in the ViCare app is missing in Home Assistant, it most likely needs support in [PyViCare](https://github.com/openviess/PyViCare), the library that reads the data for Home Assistant:
+该集成仅为 Viessmann API 为您的设备上报的数据点创建实体。如果您的设备只有少量实体，或者您在 ViCare 应用中看到的某个数值在 Home Assistant 中缺失，则很可能需要在 [PyViCare](https://github.com/openviess/PyViCare)（为 Home Assistant 读取数据的库）中获得支持：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **Viessmann ViCare** integration, and select **Download diagnostics**. The file contains the data points of all your devices, with gateway IDs and credentials replaced by placeholders.
-2. Open a [new issue](https://github.com/openviess/PyViCare/issues/new) in the PyViCare repository, name your device model, describe the value you are missing, and attach the diagnostics file.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，打开 **Viessmann ViCare** 集成，并选择 **Download diagnostics**。该文件包含您所有设备的数据点，网关 ID 和凭据已替换为占位符。
+2. 在 PyViCare 仓库中打开一个[新 issue](https://github.com/openviess/PyViCare/issues/new)，说明您的设备型号，描述您缺失的数值，并附上诊断文件。
 
-## Troubleshooting
+## 故障排除
 
-### Invalid redirection URI
+### 无效的重定向 URI
 
-When adding or re-authenticating the integration, you get this error in the browser:
+在添加或重新认证集成时，您会在浏览器中看到此错误：
 
 ```text
 {"error":"invalid_request", "error_description":"Invalid redirection URI."}
 ```
 
-Set the **Redirect URIs** on your API client in the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com) to exactly `https://my.home-assistant.io/redirect/oauth`, save (it may take up to an hour to become active), and try again.
+请在 [Viessmann 开发者门户](https://app.developer.viessmann-climatesolutions.com)中将您的 API 客户端的 **Redirect URIs** 设置为确切的 `https://my.home-assistant.io/redirect/oauth`，保存（可能需要长达一小时才能生效），然后重试。
 
-This error can also happen if you use a **Client ID** from older guides, like the one used by the ViCare app. That client only allows the redirect URI `vicare://oauth-callback/everest`, which Home Assistant cannot use. Instead of trying to change the redirect URI, create your own API client (see [prerequisites](#prerequisites)) and use its **Client ID**.
+如果您使用来自旧指南的 **Client ID**（例如 ViCare 应用所使用的客户端 ID），也可能出现此错误。该客户端仅允许重定向 URI `vicare://oauth-callback/everest`，Home Assistant 无法使用它。请不要尝试更改重定向 URI，而是创建您自己的 API 客户端（参见[前提条件](#prerequisites)）并使用其 **Client ID**。
 
-### Client not registered
+### 客户端未注册
 
-When adding the integration, you get this error in the browser:
+在添加集成时，您会在浏览器中看到此错误：
 
 ```text
 {"error":"invalid_request", "error_description":"Client not registered."}
 ```
 
-The Client ID sent to Viessmann does not match a client in the developer portal. This usually happens after you have set up ViCare before: Home Assistant keeps your old Client ID as an application credential and reuses it automatically, even after you remove the integration. To enter a new Client ID, delete the stored one first:
+发送给 Viessmann 的 Client ID 与开发者门户中的任何客户端都不匹配。这通常发生在您之前设置过 ViCare 的情况下：Home Assistant 会将您旧的 Client ID 保存为应用凭据并自动重复使用，即使您移除了集成也是如此。要输入新的 Client ID，请先删除已存储的那个：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. In the top right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Application credentials**.
-3. Select the **Viessmann ViCare** credential, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Delete**.
-4. Add the integration again. Setup now prompts for the application credentials again; enter the **Client ID** from your current client in the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com).
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 在右上角，选择三个点 {% icon "mdi:dots-vertical" %} 菜单并选择 **Application credentials**。
+3. 选择 **Viessmann ViCare** 凭据，选择三个点 {% icon "mdi:dots-vertical" %} 菜单并选择 **Delete**。
+4. 再次添加集成。设置过程现在会再次要求输入应用凭据；请输入您在 [Viessmann 开发者门户](https://app.developer.viessmann-climatesolutions.com)中当前客户端的 **Client ID**。
 
-### Devices are unavailable for a while
+### 设备一段时间内不可用
 
-The Viessmann cloud loses contact with the gateway from time to time, and the Home Assistant log shows `GATEWAY_OFFLINE`. This usually resolves itself after a while. If it persists, power cycle the gateway.
+Viessmann 云偶尔会与网关失去联系，Home Assistant 日志中会显示 `GATEWAY_OFFLINE`。这通常会在一段时间后自行恢复。如果问题持续存在，请将网关断电重启。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. Once the integration is removed, you can remove the API client (assuming it was only used by this integration) by going to the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com) and deleting the client you created for Home Assistant.
+此集成遵循标准的集成移除流程。集成移除后，您可以前往 [Viessmann 开发者门户](https://app.developer.viessmann-climatesolutions.com)并删除您为 Home Assistant 创建的客户端，从而移除该 API 客户端（假设它仅被此集成使用）。
 
 {% include integrations/remove_device_service.md %}

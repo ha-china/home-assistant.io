@@ -1,111 +1,109 @@
 ---
-description: Instructions on how to set up the Tuya hub within Home Assistant.
+description: 关于如何在 Home Assistant 中设置 Tuya 集线器的说明。
 ha_release: 0.74
 ha_domain: tuya
 ---
 
-The **Tuya** {% term integration %} integrates all Powered by Tuya devices you have added to the Tuya Smart and Tuya Smart Life apps.
+**Tuya** {% term integration %} 集成可接入您已添加到 Tuya Smart 和 Tuya Smart Life 应用中的所有 Powered by Tuya 设备。
 
-All Home Assistant platforms are supported by the Tuya integration, except the lock and remote platform.
+Tuya 集成支持所有 Home Assistant 平台，但锁（lock）和遥控器（remote）平台除外。
 
-## Prerequisites
+## 前提条件
 
-You need to have the Tuya Smart or Smart Life app installed, with an account created and
-at least one device added to that account.
+您需要安装 Tuya Smart 或 Smart Life 应用，并已创建账户，且至少向该账户添加了一台设备。
 
-During the setup process, you will need:
-- A second screen (such as a phone, tablet, or another computer) to display the QR code that appears during configuration
-- The Smart Life or Tuya Smart app installed on your mobile device to scan the QR code
+在设置过程中，您需要：
+- 第二块屏幕（如手机、平板电脑或另一台电脑），用于显示配置过程中出现的二维码
+- 在移动设备上安装 Smart Life 或 Tuya Smart 应用，用于扫描二维码
 
-If you have Bluetooth devices, add them to the app through a Tuya Bluetooth or multi-mode gateway, not directly through your phone. For more information, refer to [Bluetooth device is unavailable](#bluetooth-device-is-unavailable).
+如果您有蓝牙设备，请通过 Tuya 蓝牙或多模网关将其添加到应用中，而不是直接通过手机添加。更多信息，请参阅[蓝牙设备不可用](#bluetooth-device-is-unavailable)。
 
-### Obtaining User Code for sign-in
+### 获取登录所需的用户码（User Code）
 
-To sign-in, you will need to get your **User Code** from the Smart Life /
-Tuya Smart app. You can find it by opening the app and:
+要登录，您需要从 Smart Life / Tuya Smart 应用中获取您的**用户码（User Code）**。您可以通过打开应用并按以下步骤找到它：
 
-1. On the tab bar, select **Me**.
-2. Select the **⚙️ (gear)** icon in the top-right corner.
-3. Tap **Account and Security**.
-4. At the bottom, **User Code** will be shown; you need to when setting up this integration.
+1. 在标签栏中，选择 **Me**。
+2. 选择右上角的 **⚙️（齿轮）** 图标。
+3. 点击 **Account and Security**。
+4. 在底部将显示**用户码（User Code）**；设置此集成时需要用到它。
 
 {% include integrations/config_flow.md %}
 
-### Scanning the QR code
+### 扫描二维码
 
-To scan the QR code in the Smart Life app:
-1. Open the Smart Life app
-2. Tap the **+** button or **Add Device**
-3. Select **Scan** or look for the QR code scanner option
-4. Scan the QR code displayed on your Home Assistant screen
+要在 Smart Life 应用中扫描二维码：
+1. 打开 Smart Life 应用
+2. 点击 **+** 按钮或 **Add Device**
+3. 选择 **Scan** 或寻找二维码扫描选项
+4. 扫描 Home Assistant 屏幕上显示的二维码
 
-After adding new devices to your Tuya account through the Smart Life or Tuya Smart app, you need to reload the Tuya integration in Home Assistant for the new devices to appear:
+通过 Smart Life 或 Tuya Smart 应用向您的 Tuya 账户添加新设备后，您需要在 Home Assistant 中重新加载 Tuya 集成，新设备才会出现：
 
-1. Go to **{% my integrations title="Settings > Devices & services" %}**
-2. Find the Tuya integration
-3. Click the three dots menu
-4. Select **Reload**
+1. 前往 **{% my integrations title="Settings > Devices & services" %}**
+2. 找到 Tuya 集成
+3. 点击三点菜单
+4. 选择 **重新加载**
 
-## Scenes
+## 场景
 
-Tuya supports scenes in their app. These allow triggering some of the more complex modes of various devices such as light changing effects. Scenes created in the Tuya app will automatically appear in the Scenes list in Home Assistant the next time the integration updates.
+Tuya 在其应用中支持场景。这些场景允许触发各种设备的一些较复杂模式，例如灯光变化效果。在 Tuya 应用中创建的场景将在集成下次更新时自动出现在 Home Assistant 的场景列表中。
 
 {% include integrations/actions.md %}
 
-## Troubleshooting
+## 故障排除
 
-### Unsupported device or missing device functionality
+### 不支持的设备或缺少设备功能
 
-This integration relies on the official [Python SDK provided by Tuya](https://github.com/tuya/tuya-device-sharing-sdk), which does not expose all functionality available in SmartLife.
+此集成依赖于 Tuya 提供的官方 [Python SDK](https://github.com/tuya/tuya-device-sharing-sdk)，该 SDK 并未公开 SmartLife 中可用的所有功能。
 
-The data points provided by the SDK are visible in the Home Assistant device diagnostics JSON file, under the `status`, `status_range` and `function` keys:
+SDK 提供的数据点可在 Home Assistant 设备诊断 JSON 文件中查看，位于 `status`、`status_range` 和 `function` 键下：
 
-1. Go to **{% my integrations title="Settings > Devices & services" %}**
-2. Find the Tuya integration
-3. Select the device
-4. Under the device information, click the three dots menu
-5. Select **Download diagnostics**
-6. Open the diagnostic file, and check manually the `status`, `status_range` and `function` keys
+1. 前往 **{% my integrations title="Settings > Devices & services" %}**
+2. 找到 Tuya 集成
+3. 选择该设备
+4. 在设备信息下方，点击三点菜单
+5. 选择 **下载诊断**
+6. 打开诊断文件，手动检查 `status`、`status_range` 和 `function` 键
 
-If `status`, `status_range` and `function` are all empty, then only scenes declared inside Tuya (if any) will be available inside Home Assistant.
+如果 `status`、`status_range` 和 `function` 均为空，则 Home Assistant 中仅提供在 Tuya 内部声明的场景（如果有的话）。
 
-### Integration requires re-authenticating after every integration reload
+### 集成在每次重新加载后都要求重新认证
 
-When Tuya updates the terms and conditions of iot.tuya.com, the integration will require repeated authentication.
+当 Tuya 更新 iot.tuya.com 的条款和条件时，该集成将要求反复认证。
 
-To fix this:
+要解决此问题：
 
-1. Log in to [iot.tuya.com](https://iot.tuya.com), and accept the terms and conditions.
-2. Restart Home Assistant.
-3. Reconfigure the Tuya integration.
+1. 登录 [iot.tuya.com](https://iot.tuya.com)，并接受条款和条件。
+2. 重启 Home Assistant。
+3. 重新配置 Tuya 集成。
 
-### Feeder meal plan not supported
+### 不支持喂食器的喂食计划
 
 
-#### Symptom: "Feeder not supported" warning
+#### 症状：“喂食器不受支持”警告
 
-Home Assistant shows a warning that this particular feeder is not supported.
+Home Assistant 显示警告，提示此特定喂食器不受支持。
 
-#### Description
+#### 描述
 
-Feeders are dependent on [tuya-device-handlers](https://github.com/home-assistant-libs/tuya-device-handlers) to be integrated based on feeders `product_id`. 
+喂食器依赖于 [tuya-device-handlers](https://github.com/home-assistant-libs/tuya-device-handlers) 根据喂食器的 `product_id` 进行集成。
 
-#### Resolution
+#### 解决方法
 
-Open a issue to [tuya-device-handlers](https://github.com/home-assistant-libs/tuya-device-handlers) with information provided from QueryThingsDataModel API result from iot.tuya.com (under Cloud / API Explorer / Device Control).
+使用从 iot.tuya.com 的 QueryThingsDataModel API 结果（位于 Cloud / API Explorer / Device Control 下）中获取的信息，向 [tuya-device-handlers](https://github.com/home-assistant-libs/tuya-device-handlers) 提交一个 issue。
 
-### Bluetooth device is unavailable
+### 蓝牙设备不可用
 
-#### Symptom: "Unavailable" entities on a Bluetooth device
+#### 症状：蓝牙设备上的实体显示“不可用”
 
-The device works in the Tuya Smart or Smart Life app, but its entities are unavailable in Home Assistant.
+该设备在 Tuya Smart 或 Smart Life 应用中可以正常工作，但其实体在 Home Assistant 中不可用。
 
-#### Description
+#### 描述
 
-This integration only communicates with the Tuya cloud. It doesn't use Home Assistant's Bluetooth integration or Bluetooth proxies. The app can work because your phone connects to the device directly over Bluetooth, but Home Assistant relies on what the Tuya cloud reports.
+此集成仅与 Tuya 云通信。它不使用 Home Assistant 的蓝牙集成或蓝牙代理。应用之所以能工作，是因为您的手机通过蓝牙直接连接到设备，而 Home Assistant 依赖的是 Tuya 云报告的内容。
 
-#### Resolution
+#### 解决方法
 
-1. If the device is paired directly with your phone, add it to the app through a Tuya Bluetooth or multi-mode gateway instead. 
-2. If it's already connected through a gateway, make sure the gateway and device show as online in the app. 
-3. If they do and the entities are still unavailable, [open an issue](https://github.com/home-assistant/core/issues) and include the device diagnostics.
+1. 如果设备已直接与您的手机配对，请改为通过 Tuya 蓝牙或多模网关将其添加到应用中。
+2. 如果它已经通过网关连接，请确保网关和设备在应用中显示为在线。
+3. 如果它们显示在线但实体仍然不可用，请[提交一个 issue](https://github.com/home-assistant/core/issues) 并附上设备诊断信息。

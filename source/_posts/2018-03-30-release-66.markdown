@@ -10,220 +10,218 @@ categories:
 - Core
 og_image: /images/blog/2018-03-0.66/components.png
 ---
-
 <a href='/integrations/#version/0.66'><img src='/images/blog/2018-03-0.66/components.png' style='border: 0;box-shadow: none;'></a>
 
-This is the first release with our new release schedule. During the extra week we had a total of 4 beta releases with a total of [26 fixes](https://github.com/home-assistant/home-assistant/milestone/128?closed=1). So this should be the most stable release yet!
+这是采用新发布周期后的第一个版本。在多出的这一周里，我们共发布了 4 个 beta 版本，总计包含 [26 项修复](https://github.com/home-assistant/home-assistant/milestone/128?closed=1)。所以这应该是有史以来最稳定的版本！
 
-It's also a release that is full of goodies. 80 people contributed over 223 fixes, improvements and new integrations during the last 2 weeks of this release 😎 I want to highlight the work of two people who are doing an amazing job: [@NovapaX] has been doing a great job triaging and fixing weird quirks and bugs in the frontend. And I want to give a shout out to [@armills] who has enabled backend translations. This means that a bunch of things that did not have translations yet, will now soon be translatable. We're planning some cool things with this!
+这也是一个充满惊喜的版本。在本次发布周期的最后两周里，80 位贡献者提交了超过 223 项修复、改进和新集成 😎 我想特别表扬两位表现出色的人：[@NovapaX] 在前端分类和修复各种奇怪的缺陷和 bug 方面做得非常出色。我还要向 [@armills] 致敬，他实现了后端翻译。这意味着许多此前没有翻译的内容，很快就可以被翻译了。我们正计划借此做一些很酷的事情！
 
-A quick note if you are using Philips Hue and a Hue custom component: it will no longer work due to the internal changes to the Hue platform. Remove the custom component to ensure that your Hue lights keep working.
+如果您正在使用 Philips Hue 和 Hue 自定义组件，请注意：由于 Hue 平台的内部变更，该自定义组件将无法继续工作。请移除该自定义组件，以确保您的 Hue 灯具继续正常工作。
 
-## New Platforms
+## 新平台
 
-- Add new platform for VeSync switches ([@markperdue] - [#13000]) ([switch.vesync docs]) (new-platform)
-- HomeKit Restructure (new config options) ([@cdce8p] - [#12997]) ([homekit docs]) (breaking change) (new-platform)
-- Added cover.group platform (replaces #12303) ([@cdce8p] - [#12692]) ([cover.group docs]) (new-platform)
-- Add extra sensors for BMW ConnectedDrive ([@gerard33] - [#12591]) ([bmw_connected_drive docs]) ([binary_sensor.bmw_connected_drive docs]) ([lock.bmw_connected_drive docs]) ([sensor.bmw_connected_drive docs]) (new-platform)
-- Homekit: New supported devices ([@cdce8p] - [#13244]) ([homekit docs]) (new-platform)
-- Adding Foobot device sensor ([@reefab] - [#12417]) ([sensor.foobot docs]) (new-platform)
-- Added Stride notification component ([@BioSehnsucht] - [#13221]) ([notify docs]) (new-platform)
-- Xiaomi MiIO Sensor: Xiaomi Air Quality Monitor (PM2.5) integration ([@syssi] - [#13264]) ([sensor.xiaomi_miio docs]) (new-platform)
-- Add initial support fo HomematicIP components ([@mxworm] - [#12761]) (new-platform)
-- Support for security systems controlled by IFTTT ([@maxclaey] - [#12975]) ([alarm_control_panel.ifttt docs]) (new-platform)
-- Zigbee fan ([@igorbernstein2] - [#12289]) ([zha docs]) ([fan.zha docs]) (new-platform)
-- Adding a discoverable Samsung Syncthru Printer sensor platform ([@nielstron] - [#13134]) ([sensor.syncthru docs]) (new-platform)
-- Add trafikverket_weatherstation sensor platform ([@Qxlkdr] - [#12115]) ([sensor.trafikverket_weatherstation docs]) (new-platform)
-- Security fix & lock for HomeMatic ([@PH89] - [#11980]) ([homematic docs]) ([lock docs]) ([lock.homematic docs]) (breaking change) (new-platform)
+- 为 VeSync 开关添加新平台（[@markperdue] - [#13000]）（[switch.vesync docs]）（new-platform）
+- HomeKit 重构（新增配置选项）（[@cdce8p] - [#12997]）（[homekit docs]）（breaking change）（new-platform）
+- 新增 cover.group 平台（替代 #12303）（[@cdce8p] - [#12692]）（[cover.group docs]）（new-platform）
+- 为 BMW ConnectedDrive 添加更多传感器（[@gerard33] - [#12591]）（[bmw_connected_drive docs]）（[binary_sensor.bmw_connected_drive docs]）（[lock.bmw_connected_drive docs]）（[sensor.bmw_connected_drive docs]）（new-platform）
+- Homekit：新增支持的设备（[@cdce8p] - [#13244]）（[homekit docs]）（new-platform）
+- 添加 Foobot 设备传感器（[@reefab] - [#12417]）（[sensor.foobot docs]）（new-platform）
+- 新增 Stride 通知组件（[@BioSehnsucht] - [#13221]）（[notify docs]）（new-platform）
+- Xiaomi MiIO 传感器：小米空气质量监测仪（PM2.5）集成（[@syssi] - [#13264]）（[sensor.xiaomi_miio docs]）（new-platform）
+- 为 HomematicIP 组件添加初始支持（[@mxworm] - [#12761]）（new-platform）
+- 支持由 IFTTT 控制的安防系统（[@maxclaey] - [#12975]）（[alarm_control_panel.ifttt docs]）（new-platform）
+- Zigbee 风扇（[@igorbernstein2] - [#12289]）（[zha docs]）（[fan.zha docs]）（new-platform）
+- 添加可被发现的 Samsung Syncthru 打印机传感器平台（[@nielstron] - [#13134]）（[sensor.syncthru docs]）（new-platform）
+- 添加 trafikverket_weatherstation 传感器平台（[@Qxlkdr] - [#12115]）（[sensor.trafikverket_weatherstation docs]）（new-platform）
+- HomeMatic 的安全修复与锁支持（[@PH89] - [#11980]）（[homematic docs]）（[lock docs]）（[lock.homematic docs]）（breaking change）（new-platform）
 
-## Release 0.66.1 - April 1
+## 0.66.1 版本 - 4 月 1 日
 
-- Update frontend to fix climate and chart issues ([@NovapaX] & [@c727])
-- Fix mqtt_json color commands ([@armills] - [#13617]) ([light.mqtt_json docs])
-- Add pincode fallback ([@cdce8p] - [#13587]) ([homekit docs])
-- Fix mysensors sensor type lookup ([@MartinHjelmare] - [#13574]) ([sensor.mysensors docs])
+- 更新前端以修复气候和图表问题（[@NovapaX] & [@c727]）
+- 修复 mqtt_json 颜色命令（[@armills] - [#13617]）（[light.mqtt_json docs]）
+- 添加 pincode 回退机制（[@cdce8p] - [#13587]）（[homekit docs]）
+- 修复 mysensors 传感器类型查找（[@MartinHjelmare] - [#13574]）（[sensor.mysensors docs]）
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但我们更建议您使用上述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请务必填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- Refactor Hue: If you specify a bridge in your config, the `host` key is now required and needs to be a valid IP address. Option `allow_in_emulated_hue` has been removed. Exclude the lights via the emulated hue config. Due to the internal changes of how the Hue integration works, any Hue custom component will no longer work. ([@balloob] - [#13043]) ([hue docs]) ([light.hue docs]) (breaking change)
-- Z-Wave: In version 0.47, the opt-in `new_entity_ids` configuration was added to Z-Wave to smooth the transition through the change. Support for old entity IDs is now removed, and the configuration is no longer necessary. If you are migrating from 0.63 or higher, your entity IDs will already be stored in the Entity Registry and no changes are required. If not, entity IDs can now be manually configured using the Entity Registry if necessary. ([@armills] - [#12652]) ([zwave docs]) (breaking change)
-- Spotcrime sensor: This update changes the sensor to require a user supplied API key as a configuration entry. The default key has been removed from the Spotcrime package and has also been modified to accept a user supplied API key.([@jcconnell] - [#12926]) ([sensor.spotcrime docs]) (breaking change)
-- Smappee sensor: Fixed SI units for current consumption. Total consumption should be in kWh. not kW. ([@vandenberghev] - [#13190]) ([sensor.smappee docs]) (breaking change)
-- System monitor sensor: Used and available swap space reported by the system monitor component is now measured in MiB instead of GiB. ([@DanNixon] - [#13148]) ([sensor.systemmonitor docs]) (breaking change)
-- HomeKit: The `pincode` parameter is deprecated, since the `HomeKit` component will now generate one for you and display it as a persistence notification during setup. Additionally the default `port` changed to `51827` to avoid potential conflicts with `homebridge`. Lastly to fix a major bug, we needed to change the way accessory ids are generated. This means that in turn all previous accessory settings will need to be repeated. To avoid future conflicts, it is highly recommended to remove the `Home Assistant Bridge` from the `Home` app and repeat the setup process. ([HomeKit Setup](/integrations/homekit/#setup)) ([@cdce8p] - [#12997]) ([homekit docs]) (breaking change) (new-platform)
-- Tibber: The name and the entity id for the Tibber sensor will now be the same as the nickname from the app. Default nick name is the address. So if you have not changed the nickname in the app, everything should be as before. ([@clementhk] - [#13231]) ([sensor.tibber docs]) (breaking change)
-- Darsky sensor: Fix the incorrect unit of measurement for the 'Precip Intensity' and 'Daily Max Precip Intensity' for IS units according to the dark sky api documentation.([@cgtobi] - [#13415]) ([sensor.darksky docs]) (breaking change)
-- HomeMatic: Locks are now under the lock component ([@PH89] - [#11980]) ([homematic docs]) ([lock docs]) ([lock.homematic docs]) (breaking change) (new-platform)
+- 重构 Hue：如果您在配置中指定了网桥，则现在必须提供 `host` 键，并且它需要是一个有效的 IP 地址。选项 `allow_in_emulated_hue` 已被移除。请通过模拟 Hue 配置来排除灯具。由于 Hue 集成工作方式的内部变更，任何 Hue 自定义组件都将无法继续工作。（[@balloob] - [#13043]）（[hue docs]）（[light.hue docs]）（breaking change）
+- Z-Wave：在 0.47 版本中，Z-Wave 添加了可选的 `new_entity_ids` 配置，以平滑过渡此次变更。对旧实体 ID 的支持现已被移除，该配置也不再必要。如果您是从 0.63 或更高版本迁移，您的实体 ID 已经存储在实体注册表中，无需任何更改。如果不是，则现在可以在必要时通过实体注册表手动配置实体 ID。（[@armills] - [#12652]）（[zwave docs]）（breaking change）
+- Spotcrime 传感器：此更新要求传感器必须使用用户提供的 API 密钥作为配置项。默认密钥已从 Spotcrime 包中移除，并且该包也已修改为接受用户提供的 API 密钥。（[@jcconnell] - [#12926]）（[sensor.spotcrime docs]）（breaking change）
+- Smappee 传感器：修复了当前消耗的 SI 单位。总消耗应以 kWh 为单位，而不是 kW。（[@vandenberghev] - [#13190]）（[sensor.smappee docs]）（breaking change）
+- 系统监控传感器：系统监控组件报告的已用和可用交换空间现在以 MiB 而非 GiB 为单位。（[@DanNixon] - [#13148]）（[sensor.systemmonitor docs]）（breaking change）
+- HomeKit：`pincode` 参数已被弃用，因为 `HomeKit` 组件现在会自动生成一个，并在设置过程中以持久通知的形式显示。此外，默认的 `port` 已更改为 `51827`，以避免与 `homebridge` 产生潜在冲突。最后，为了修复一个重大 bug，我们需要更改配件 ID 的生成方式。这意味着所有之前的配件设置都需要重新配置。为避免未来的冲突，强烈建议从 `Home` 应用中移除 `Home Assistant Bridge` 并重新执行设置流程。（[HomeKit Setup](/integrations/homekit/#setup)）（[@cdce8p] - [#12997]）（[homekit docs]）（breaking change）（new-platform）
+- Tibber：Tibber 传感器的名称和实体 ID 现在将与应用中的昵称相同。默认昵称是地址。因此，如果您没有在应用中更改昵称，一切应与之前相同。（[@clementhk] - [#13231]）（[sensor.tibber docs]）（breaking change）
+- Darksky 传感器：根据 dark sky api 文档，修复了 IS 单位下"Precip Intensity"和"Daily Max Precip Intensity"错误的测量单位。（[@cgtobi] - [#13415]）（[sensor.darksky docs]）（breaking change）
+- HomeMatic：锁现在归入锁组件（[@PH89] - [#11980]）（[homematic docs]）（[lock docs]）（[lock.homematic docs]）（breaking change）（new-platform）
 
-## All changes
+## 所有变更
 
-- New lazytox.py script ([@kellerza] - [#12862])
-- Update netdisco to 1.3.0 ([@balloob] - [#13007])
-- remove rounding of temperature reading ([@hthiery] - [#13018]) ([sensor.lacrosse docs])
-- Make lazytox script executable ([@OttoWinter] - [#13040])
-- python-miio version bumped. ([@syssi] - [#13055]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
-- Glances Docker Sensors ([@timmo001] - [#13026]) ([sensor.glances docs])
-- Script/lint, Lazytox: Fix issue to ignore delete files ([@cdce8p] - [#13051])
-- Sensor template don't exit early on TemplateError ([@OttoWinter] - [#13041]) ([sensor.template docs])
-- Better errors for unknown secrets ([@kellerza] - [#13072])
-- Remove Z-Wave old/new entity_id attributes ([@armills] - [#12652]) ([zwave docs]) (breaking change)
-- Make Sensibo climate registry_entity compliant ([@andrey-git] - [#13086]) ([climate.sensibo docs])
-- Rename homeassistant.util.async to .async_ ([@smurfix] - [#13088])
-- Config flow translations ([@armills] - [#13066])
-- Lint script tweaks ([@armills] - [#13093])
-- asyncio.ensure_future Python 3.5 ([@OttoWinter] - [#13141]) ([spc docs])
-- Upgrade aiohttp to 3.0.7 ([@fabaff] - [#13119])
-- Upgrade astral to 1.6 ([@fabaff] - [#13120])
-- fix: Support different JointSpace API versions ([@FezVrasta] - [#13084]) ([media_player.philips_js docs])
-- update to async/await ([@perosb] - [#13137]) ([zha docs]) ([light.zha docs])
-- Upgrade mypy to 0.570 ([@fabaff] - [#13128])
-- Upgrade TwitterAPI to 2.4.10 ([@fabaff] - [#13126]) ([notify docs])
-- Upgrade youtube_dl to 2018.03.10 ([@fabaff] - [#13124]) ([media_extractor docs])
-- Upgrade zeroconf to 0.20.0 ([@fabaff] - [#13123]) ([zeroconf docs])
-- Upgrade schiene to 0.22 ([@fabaff] - [#13121]) ([sensor.deutsche_bahn docs])
-- Remove crazy JSON encoding things that are no longer used ([@balloob] - [#13029]) ([http docs]) ([websocket_api docs])
-- Disable Monkey Patch for 3.6.3+ ([@OttoWinter] - [#13150])
-- Upgrade Sphinx to 1.7.1 ([@fabaff] - [#13127])
-- upgrade tibber library to 0.4.0 to use aiohttp 3.0 ([@danielhiversen] - [#13164]) ([sensor.tibber docs])
-- Change iglo port to cv.port validator ([@jesserockz] - [#13163]) ([light.iglo docs])
-- deConz rewrite to use async await syntax ([@Kane610] - [#13151]) ([deconz docs]) ([binary_sensor.deconz docs]) ([light.deconz docs]) ([scene.deconz docs]) ([sensor.deconz docs])
-- Upgrade holidays to 0.9.4 ([@OttoWinter] - [#13167]) ([binary_sensor.workday docs])
-- upcloud: Provide unique ID for server entities ([@scop] - [#13181]) ([upcloud docs])
-- Added IPAreaThermostat and an exception-list for HM_IGNORE_DISCOVERY_NODE ([@a-wolter] - [#13171]) ([homematic docs]) ([sensor.homematic docs])
-- Improve MQTT failed connection error message ([@OttoWinter] - [#13184]) ([mqtt docs])
-- Upgrade pytest to 3.4.2 ([@OttoWinter] - [#13169])
-- Channels clean ups ([@maddox] - [#12967]) ([media_player.channels docs])
-- Fix freegeoip ([@pvizeli] - [#13193])
-- Python Spotcrime sensor requires API key, fixes include/exclude ([@jcconnell] - [#12926]) ([sensor.spotcrime docs]) (breaking change)
-- Add new platform for VeSync switches ([@markperdue] - [#13000]) ([switch.vesync docs]) (new-platform)
-- Fixed SI units for current consumption ([@vandenberghev] - [#13190]) ([sensor.smappee docs]) (breaking change)
-- Report swap in MiB ([@DanNixon] - [#13148]) ([sensor.systemmonitor docs]) (breaking change)
-- Fix history API ([@balloob] - [#13214]) ([history docs])
-- Add notifications to downloader.py ([@engrbm87] - [#12961]) ([downloader docs])
-- HomeKit Restructure (new config options) ([@cdce8p] - [#12997]) ([homekit docs]) (breaking change) (new-platform)
-- deCONZ - Add support for consumption and power sensors ([@Kane610] - [#13218]) ([deconz docs]) ([binary_sensor.deconz docs]) ([sensor.deconz docs])
-- Change Hass.io icon to home-assistant ([@c727] - [#13230]) ([hassio docs])
-- Add docstring ([@fabaff] - [#13232]) ([sensor.crimereports docs])
-- Python 3.5 adjustments ([@OttoWinter] - [#13173]) ([mysensors docs])
-- Added cover.group platform (replaces #12303) ([@cdce8p] - [#12692]) ([cover.group docs]) (new-platform)
-- Tibber use appNickname as name ([@clementhk] - [#13231]) ([sensor.tibber docs]) (breaking change)
-- media_content_type attribute display fix ([@kuzin2006] - [#13204]) ([media_player.kodi docs])
-- Edimax component reports wrong power values ([@andreipop2005] - [#13011]) ([switch.edimax docs])
-- myStrom: Add RGB support to Wifi bulbs ([@the-glu] - [#13194]) ([light.mystrom docs])
-- Fix logbook JSON serialize issue ([@balloob] - [#13229]) ([logbook docs])
-- Try to fix caldav ([@maxlaverse] - [#13236]) ([calendar.caldav docs])
-- Cleanup Sonos platform setup ([@amelchio] - [#13225]) ([media_player.sonos docs])
-- Fix 'dict' object has no attribute 'strftime' ([@Juggels] - [#13215]) ([calendar.todoist docs])
-- Fix aiohttp deprecation warnings ([@balloob] - [#13240])
-- Add extra sensors for BMW ConnectedDrive ([@gerard33] - [#12591]) ([bmw_connected_drive docs]) ([binary_sensor.bmw_connected_drive docs]) ([lock.bmw_connected_drive docs]) ([sensor.bmw_connected_drive docs]) (new-platform)
-- Homekit: New supported devices ([@cdce8p] - [#13244]) ([homekit docs]) (new-platform)
-- Adding Foobot device sensor ([@reefab] - [#12417]) ([sensor.foobot docs]) (new-platform)
-- Fix for not setting up the camera if it is offline during setup phase ([@karlkar] - [#13082]) ([camera.onvif docs])
-- Added Stride notification component ([@BioSehnsucht] - [#13221]) ([notify docs]) (new-platform)
-- Homekit: Use util functions for unit conversion ([@cdce8p] - [#13253]) ([homekit docs])
-- Use the first, not the last volume controller when multiple are available on songpal ([@rytilahti] - [#13222]) ([media_player.songpal docs])
-- Xiaomi MiIO Switch: Power Strip support improved ([@syssi] - [#12917]) ([switch.xiaomi_miio docs])
-- Xiaomi MiIO light: Philips Eyecare Smart Lamp 2 integration ([@syssi] - [#12883]) ([light.xiaomi_miio docs])
-- Fix guide link in CONTRIBUTING.md ([@JensTimmerman] - [#13272])
-- Xiaomi MiIO Remote: Unique id added ([@syssi] - [#13266]) ([remote.xiaomi_miio docs])
-- Xiaomi MiIO Sensor: Xiaomi Air Quality Monitor (PM2.5) integration ([@syssi] - [#13264]) ([sensor.xiaomi_miio docs]) (new-platform)
-- Refactor Hue: phue -> aiohue ([@balloob] - [#13043]) ([hue docs]) ([light.hue docs]) (breaking change)
-- Unused xiaomi miio sensor method removed ([@syssi] - [#13281]) ([sensor.xiaomi_miio docs])
-- Changed to async/await ([@thrawnarn] - [#13246]) ([media_player.bluesound docs])
-- Python 3.5 async with ([@OttoWinter] - [#13283])
-- Fix WUnderground duplicate entity ids ([@OttoWinter] - [#13285]) ([sensor.wunderground docs])
-- Upgrade aiohttp to 3.0.9 ([@fabaff] - [#13288])
-- Upgrade aiohttp_cors to 0.7.0 ([@fabaff] - [#13289]) ([http docs])
-- Upgrade sqlalchemy to 1.2.5 ([@fabaff] - [#13292]) ([sensor.sql docs])
-- Upgrade TwitterAPI to 2.5.0 ([@fabaff] - [#13287]) ([notify docs])
-- Upgrade numpy to 1.14.2 ([@fabaff] - [#13291]) ([binary_sensor.trend docs]) ([image_processing.opencv docs])
-- Upgrade python-telegram-bot to 10.0.1 ([@fabaff] - [#13294]) ([telegram_bot docs])
-- Upgrade python-forecastio to 1.4.0 ([@cgtobi] - [#13282]) ([weather.darksky docs])
-- Delete .gitmodules ([@pvizeli] - [#13295])
-- Update to latest python-nest ([@cburgess] - [#12590]) ([nest docs])
-- Upgrade async_timeout to 2.0.1 ([@fabaff] - [#13290])
-- Add initial support fo HomematicIP components ([@mxworm] - [#12761]) (new-platform)
-- Added Time based SMA to Filter Sensor ([@dgomes] - [#13104]) ([sensor.filter docs])
-- Support for security systems controlled by IFTTT ([@maxclaey] - [#12975]) ([alarm_control_panel.ifttt docs]) (new-platform)
-- Add ecobee fan mode ([@uchagani] - [#12732]) ([ecobee docs]) ([climate.ecobee docs])
-- Zigbee fan ([@igorbernstein2] - [#12289]) ([zha docs]) ([fan.zha docs]) (new-platform)
-- Update plex.py ([@kraddatz] - [#12157]) ([sensor.plex docs])
-- Support MQTT Lock discovery ([@molobrakos] - [#13303]) ([mqtt docs]) ([lock.mqtt docs])
-- Adding a discoverable Samsung Syncthru Printer sensor platform ([@nielstron] - [#13134]) ([sensor.syncthru docs]) (new-platform)
-- Use hue/sat as internal light color interface ([@armills] - [#11288]) ([light docs])
-- Superfluous None ([@dgomes] - [#13326]) ([sensor.filter docs])
-- pytest 3.4.0 cache gitignore ([@OttoWinter] - [#13308])
-- Add trafikverket_weatherstation sensor platform ([@Qxlkdr] - [#12115]) ([sensor.trafikverket_weatherstation docs]) (new-platform)
-- zha: catch the exception from bellows if a device isn't available. ([@perosb] - [#13314]) ([light.zha docs]) ([switch.zha docs])
-- Plex unavailable client cleanup ([@ryanm101] - [#13156]) ([media_player.plex docs])
-- Perform check_config service in current process ([@kellerza] - [#13017])
-- Added switch for DoorBird second relay ([@sjvc] - [#13339]) ([doorbird docs]) ([switch.doorbird docs])
-- Add min and max price as attribute for Tibber sensor ([@danielhiversen] - [#13313]) ([sensor.tibber docs])
-- Bugfix: Zwave set_config_parameter failed when config list contained int ([@turbokongen] - [#13301]) ([zwave docs])
-- Update pyhomematic to 0.1.40 ([@danielperna84] - [#13354]) ([homematic docs])
-- Fix mysensors light turn on hs color ([@MartinHjelmare] - [#13349]) ([light.mysensors docs])
-- Add a polling fallback for Sonos ([@amelchio] - [#13310]) ([media_player.sonos docs])
-- Fix retrieval of track URL into medi_content_id ([@ih8gates] - [#13333]) ([media_player.spotify docs])
-- Homekit Bugfix: Use get instead of indexing ([@maxclaey] - [#13353]) ([homekit docs])
-- Configuration options for IFTTT alarm control panel ([@maxclaey] - [#13352]) ([alarm_control_panel.ifttt docs])
-- Add the possibility to filter on line(s) in Västtrafik Public Transport sensor ([@ThomasSvedberg] - [#13317]) ([sensor.vasttrafik docs])
-- Fix mysensors RGBW ([@MartinHjelmare] - [#13364]) ([light.mysensors docs])
-- Add watt to mysensors switch attributes ([@MartinHjelmare] - [#13370])
-- Mediaroom async ([@dgomes] - [#13321]) ([media_player.mediaroom docs])
-- Add language parameter to darksky sensor ([@cgtobi] - [#13297]) ([sensor.darksky docs]) ([weather.darksky docs])
-- Fixing Egardia 'home armed' state not shown correctly. ([@jeroenterheerdt] - [#13335])
-- Include all config flow translations with backend translations ([@balloob] - [#13394])
-- Avoid breaking change for BMW ConnectedDrive sensors in #12591 ([@gerard33] - [#13380]) ([binary_sensor.bmw_connected_drive docs]) ([lock.bmw_connected_drive docs]) ([sensor.bmw_connected_drive docs])
-- Support setting icon when configuring MQTT entity ([@molobrakos] - [#13304]) ([sensor.mqtt docs]) ([switch.mqtt docs])
-- Enhance mysensors sensor units and icons ([@MartinHjelmare] - [#13365]) ([sensor.mysensors docs])
-- Fix incorrect unit of measurement for precip_intensity. ([@cgtobi] - [#13415]) ([sensor.darksky docs]) (breaking change)
-- Fix Sonos playing Sveriges Radio ([@amelchio] - [#13401]) ([media_player.sonos docs])
-- Cache LaMetric devices for offline use ([@PhilRW] - [#13379])
-- Enhance mysensors binary sensor device classes ([@MartinHjelmare] - [#13367]) ([binary_sensor.mysensors docs])
-- Switched to async/await. Bumped pyxeoma version ([@jeradM] - [#13404]) ([camera.xeoma docs])
-- Added default return value for HS_Color ([@cdce8p] - [#13395]) ([homekit docs])
-- Hue: Use the currently active color mode ([@armills] - [#13376]) ([light docs]) ([light.hue docs])
-- Cleanup homematicip_cloud ([@mxworm] - [#13356]) ([homematicip_cloud docs]) ([sensor.homematicip_cloud docs])
-- Add send sticker service to telegram bot ([@syssi] - [#13387]) ([telegram_bot docs])
-- Google assistant sync ([@balloob] - [#13392]) ([cloud docs])
-- Fix current_cover_position ([@cdce8p] - [#13135]) ([cover.template docs])
-- Switched values to downcase. ([@diminishedprime] - [#13406])
-- Cast Integration Cleanup ([@OttoWinter] - [#13275]) ([media_player.cast docs])
-- Security fix & lock for HomeMatic ([@PH89] - [#11980]) ([homematic docs]) ([lock docs]) ([lock.homematic docs]) (breaking change) (new-platform)
-- Log invalid templates in script delays ([@amelchio] - [#13423])
-- LimitlessLED hs_color fixes ([@amelchio] - [#13425]) ([light.limitlessled docs])
-- Hyperion: fix typo ([@a-andre] - [#13429]) ([light.hyperion docs])
-- HomeKit: Bugfix & improved logging ([@cdce8p] - [#13431]) ([homekit docs])
-- Improve detection of entity names in templates ([@amelchio] - [#13432])
-- Add version bump script ([@balloob] - [#13447])
-- Add extra check for ESSID field in case there's a wired connection ([@Zepheus] - [#13459]) ([device_tracker docs])
-- Fix encoding errors in mikrotik device tracker ([@bdurrer] - [#13464]) ([device_tracker docs])
-- Hue: Convert XY to HS color if HS not present ([@balloob] - [#13465]) ([light.hue docs])
-- Fix ID (fixes #13444) ([@fabaff] - [#13471]) ([media_player.mpchc docs])
-- Upgrade aiohue and fix race condition ([@balloob] - [#13475]) ([hue docs])
-- version should contain just 'b' not 'beta' ([@balloob] - [#13476])
-- Fix Google Calendar caching when offline ([@PhilRW] - [#13375]) ([calendar.google docs])
-- Homekit: Bugfix Thermostat Fahrenheit support ([@cdce8p] - [#13477]) ([homekit docs])
-- Validate basic customize entries ([@cdce8p] - [#13478])
-- Homekit: Fix security systems ([@cdce8p] - [#13499]) ([homekit docs])
-- python-miio version bumped (Closes: 13449) ([@syssi] - [#13511]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([sensor.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
-- Fix mysensors light supported features ([@MartinHjelmare] - [#13512]) ([light.mysensors docs])
-- Fix Insteon Leak Sensor ([@teharris1] - [#13515])
-- HomeKit: Fix setting light brightness ([@cdce8p] - [#13518]) ([homekit docs])
-- Construct version pinned ([@syssi] - [#13528]) ([climate.eq3btsmart docs]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([sensor.eddystone_temperature docs]) ([sensor.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
-- Don't add Falsy items to list #13412 ([@kellerza] - [#13536])
-- Check whitelisted paths #13107 ([@kellerza] - [#13154])
-- Fix FLUX_LED error when no color is set ([@dramamoose] - [#13527]) ([light.flux_led docs])
-
+- 新增 lazytox.py 脚本（[@kellerza] - [#12862]）
+- 将 netdisco 更新至 1.3.0（[@balloob] - [#13007]）
+- 移除温度读数的四舍五入（[@hthiery] - [#13018]）（[sensor.lacrosse docs]）
+- 使 lazytox 脚本可执行（[@OttoWinter] - [#13040]）
+- python-miio 版本升级。（[@syssi] - [#13055]）（[fan.xiaomi_miio docs]）（[light.xiaomi_miio docs]）（[remote.xiaomi_miio docs]）（[switch.xiaomi_miio docs]）（[vacuum.xiaomi_miio docs]）
+- Glances Docker 传感器（[@timmo001] - [#13026]）（[sensor.glances docs]）
+- Script/lint、Lazytox：修复忽略已删除文件的问题（[@cdce8p] - [#13051]）
+- 传感器模板在 TemplateError 时不再提前退出（[@OttoWinter] - [#13041]）（[sensor.template docs]）
+- 改进未知密钥的错误提示（[@kellerza] - [#13072]）
+- 移除 Z-Wave 旧/新 entity_id 属性（[@armills] - [#12652]）（[zwave docs]）（breaking change）
+- 使 Sensibo 气候组件符合 registry_entity 规范（[@andrey-git] - [#13086]）（[climate.sensibo docs]）
+- 将 homeassistant.util.async 重命名为 .async_（[@smurfix] - [#13088]）
+- 配置流程翻译（[@armills] - [#13066]）
+- Lint 脚本微调（[@armills] - [#13093]）
+- asyncio.ensure_future Python 3.5（[@OttoWinter] - [#13141]）（[spc docs]）
+- 将 aiohttp 升级至 3.0.7（[@fabaff] - [#13119]）
+- 将 astral 升级至 1.6（[@fabaff] - [#13120]）
+- fix：支持不同的 JointSpace API 版本（[@FezVrasta] - [#13084]）（[media_player.philips_js docs]）
+- 更新为 async/await（[@perosb] - [#13137]）（[zha docs]）（[light.zha docs]）
+- 将 mypy 升级至 0.570（[@fabaff] - [#13128]）
+- 将 TwitterAPI 升级至 2.4.10（[@fabaff] - [#13126]）（[notify docs]）
+- 将 youtube_dl 升级至 2018.03.10（[@fabaff] - [#13124]）（[media_extractor docs]）
+- 将 zeroconf 升级至 0.20.0（[@fabaff] - [#13123]）（[zeroconf docs]）
+- 将 schiene 升级至 0.22（[@fabaff] - [#13121]）（[sensor.deutsche_bahn docs]）
+- 移除不再使用的疯狂 JSON 编码处理（[@balloob] - [#13029]）（[http docs]）（[websocket_api docs]）
+- 为 3.6.3+ 禁用 Monkey Patch（[@OttoWinter] - [#13150]）
+- 将 Sphinx 升级至 1.7.1（[@fabaff] - [#13127]）
+- 将 tibber 库升级至 0.4.0 以使用 aiohttp 3.0（[@danielhiversen] - [#13164]）（[sensor.tibber docs]）
+- 将 iglo 端口更改为 cv.port 验证器（[@jesserockz] - [#13163]）（[light.iglo docs]）
+- deConz 重写为使用 async await 语法（[@Kane610] - [#13151]）（[deconz docs]）（[binary_sensor.deconz docs]）（[light.deconz docs]）（[scene.deconz docs]）（[sensor.deconz docs]）
+- 将 holidays 升级至 0.9.4（[@OttoWinter] - [#13167]）（[binary_sensor.workday docs]）
+- upcloud：为服务器实体提供唯一 ID（[@scop] - [#13181]）（[upcloud docs]）
+- 新增 IPAreaThermostat 以及 HM_IGNORE_DISCOVERY_NODE 的例外列表（[@a-wolter] - [#13171]）（[homematic docs]）（[sensor.homematic docs]）
+- 改进 MQTT 连接失败的错误消息（[@OttoWinter] - [#13184]）（[mqtt docs]）
+- 将 pytest 升级至 3.4.2（[@OttoWinter] - [#13169]）
+- 频道清理（[@maddox] - [#12967]）（[media_player.channels docs]）
+- 修复 freegeoip（[@pvizeli] - [#13193]）
+- Python Spotcrime 传感器需要 API 密钥，修复 include/exclude（[@jcconnell] - [#12926]）（[sensor.spotcrime docs]）（breaking change）
+- 为 VeSync 开关添加新平台（[@markperdue] - [#13000]）（[switch.vesync docs]）（new-platform）
+- 修复当前消耗的 SI 单位（[@vandenberghev] - [#13190]）（[sensor.smappee docs]）（breaking change）
+- 以 MiB 报告交换空间（[@DanNixon] - [#13148]）（[sensor.systemmonitor docs]）（breaking change）
+- 修复历史记录 API（[@balloob] - [#13214]）（[history docs]）
+- 为 downloader.py 添加通知（[@engrbm87] - [#12961]）（[downloader docs]）
+- HomeKit 重构（新增配置选项）（[@cdce8p] - [#12997]）（[homekit docs]）（breaking change）（new-platform）
+- deCONZ - 添加对能耗和功率传感器的支持（[@Kane610] - [#13218]）（[deconz docs]）（[binary_sensor.deconz docs]）（[sensor.deconz docs]）
+- 将 Hass.io 图标更改为 home-assistant（[@c727] - [#13230]）（[hassio docs]）
+- 添加 docstring（[@fabaff] - [#13232]）（[sensor.crimereports docs]）
+- Python 3.5 调整（[@OttoWinter] - [#13173]）（[mysensors docs]）
+- 新增 cover.group 平台（替代 #12303）（[@cdce8p] - [#12692]）（[cover.group docs]）（new-platform）
+- Tibber 使用 appNickname 作为名称（[@clementhk] - [#13231]）（[sensor.tibber docs]）（breaking change）
+- media_content_type 属性显示修复（[@kuzin2006] - [#13204]）（[media_player.kodi docs]）
+- Edimax 组件报告错误的功率值（[@andreipop2005] - [#13011]）（[switch.edimax docs]）
+- myStrom：为 Wifi 灯泡添加 RGB 支持（[@the-glu] - [#13194]）（[light.mystrom docs]）
+- 修复 logbook JSON 序列化问题（[@balloob] - [#13229]）（[logbook docs]）
+- 尝试修复 caldav（[@maxlaverse] - [#13236]）（[calendar.caldav docs]）
+- 清理 Sonos 平台设置（[@amelchio] - [#13225]）（[media_player.sonos docs]）
+- 修复"dict"对象没有"strftime"属性的问题（[@Juggels] - [#13215]）（[calendar.todoist docs]）
+- 修复 aiohttp 弃用警告（[@balloob] - [#13240]）
+- 为 BMW ConnectedDrive 添加更多传感器（[@gerard33] - [#12591]）（[bmw_connected_drive docs]）（[binary_sensor.bmw_connected_drive docs]）（[lock.bmw_connected_drive docs]）（[sensor.bmw_connected_drive docs]）（new-platform）
+- Homekit：新增支持的设备（[@cdce8p] - [#13244]）（[homekit docs]）（new-platform）
+- 添加 Foobot 设备传感器（[@reefab] - [#12417]）（[sensor.foobot docs]）（new-platform）
+- 修复在设置阶段摄像头离线时不进行设置的问题（[@karlkar] - [#13082]）（[camera.onvif docs]）
+- 新增 Stride 通知组件（[@BioSehnsucht] - [#13221]）（[notify docs]）（new-platform）
+- Homekit：使用工具函数进行单位转换（[@cdce8p] - [#13253]）（[homekit docs]）
+- 当 songpal 上有多个音量控制器时，使用第一个而非最后一个（[@rytilahti] - [#13222]）（[media_player.songpal docs]）
+- Xiaomi MiIO 开关：改进插线板支持（[@syssi] - [#12917]）（[switch.xiaomi_miio docs]）
+- Xiaomi MiIO 灯：飞利浦 Eyecare 智能台灯 2 集成（[@syssi] - [#12883]）（[light.xiaomi_miio docs]）
+- 修复 CONTRIBUTING.md 中的指南链接（[@JensTimmerman] - [#13272]）
+- Xiaomi MiIO 遥控器：添加唯一 ID（[@syssi] - [#13266]）（[remote.xiaomi_miio docs]）
+- Xiaomi MiIO 传感器：小米空气质量监测仪（PM2.5）集成（[@syssi] - [#13264]）（[sensor.xiaomi_miio docs]）（new-platform）
+- 重构 Hue：phue -> aiohue（[@balloob] - [#13043]）（[hue docs]）（[light.hue docs]）（breaking change）
+- 移除未使用的 xiaomi miio 传感器方法（[@syssi] - [#13281]）（[sensor.xiaomi_miio docs]）
+- 更改为 async/await（[@thrawnarn] - [#13246]）（[media_player.bluesound docs]）
+- Python 3.5 async with（[@OttoWinter] - [#13283]）
+- 修复 WUnderground 重复的实体 ID（[@OttoWinter] - [#13285]）（[sensor.wunderground docs]）
+- 将 aiohttp 升级至 3.0.9（[@fabaff] - [#13288]）
+- 将 aiohttp_cors 升级至 0.7.0（[@fabaff] - [#13289]）（[http docs]）
+- 将 sqlalchemy 升级至 1.2.5（[@fabaff] - [#13292]）（[sensor.sql docs]）
+- 将 TwitterAPI 升级至 2.5.0（[@fabaff] - [#13287]）（[notify docs]）
+- 将 numpy 升级至 1.14.2（[@fabaff] - [#13291]）（[binary_sensor.trend docs]）（[image_processing.opencv docs]）
+- 将 python-telegram-bot 升级至 10.0.1（[@fabaff] - [#13294]）（[telegram_bot docs]）
+- 将 python-forecastio 升级至 1.4.0（[@cgtobi] - [#13282]）（[weather.darksky docs]）
+- 删除 .gitmodules（[@pvizeli] - [#13295]）
+- 更新至最新的 python-nest（[@cburgess] - [#12590]）（[nest docs]）
+- 将 async_timeout 升级至 2.0.1（[@fabaff] - [#13290]）
+- 为 HomematicIP 组件添加初始支持（[@mxworm] - [#12761]）（new-platform）
+- 为过滤传感器添加基于时间的 SMA（[@dgomes] - [#13104]）（[sensor.filter docs]）
+- 支持由 IFTTT 控制的安防系统（[@maxclaey] - [#12975]）（[alarm_control_panel.ifttt docs]）（new-platform）
+- 添加 ecobee 风扇模式（[@uchagani] - [#12732]）（[ecobee docs]）（[climate.ecobee docs]）
+- Zigbee 风扇（[@igorbernstein2] - [#12289]）（[zha docs]）（[fan.zha docs]）（new-platform）
+- 更新 plex.py（[@kraddatz] - [#12157]）（[sensor.plex docs]）
+- 支持 MQTT 锁发现（[@molobrakos] - [#13303]）（[mqtt docs]）（[lock.mqtt docs]）
+- 添加可被发现的 Samsung Syncthru 打印机传感器平台（[@nielstron] - [#13134]）（[sensor.syncthru docs]）（new-platform）
+- 使用 hue/sat 作为内部灯光颜色接口（[@armills] - [#11288]）（[light docs]）
+- 移除多余的 None（[@dgomes] - [#13326]）（[sensor.filter docs]）
+- pytest 3.4.0 缓存 gitignore（[@OttoWinter] - [#13308]）
+- 添加 trafikverket_weatherstation 传感器平台（[@Qxlkdr] - [#12115]）（[sensor.trafikverket_weatherstation docs]）（new-platform）
+- zha：当设备不可用时捕获来自 bellows 的异常。（[@perosb] - [#13314]）（[light.zha docs]）（[switch.zha docs]）
+- Plex 不可用客户端清理（[@ryanm101] - [#13156]）（[media_player.plex docs]）
+- 在当前进程中执行 check_config 服务（[@kellerza] - [#13017]）
+- 为 DoorBird 第二继电器添加开关（[@sjvc] - [#13339]）（[doorbird docs]）（[switch.doorbird docs]）
+- 为 Tibber 传感器添加最低和最高价格属性（[@danielhiversen] - [#13313]）（[sensor.tibber docs]）
+- Bugfix：修复 Zwave set_config_parameter 在配置列表包含 int 时失败的问题（[@turbokongen] - [#13301]）（[zwave docs]）
+- 将 pyhomematic 更新至 0.1.40（[@danielperna84] - [#13354]）（[homematic docs]）
+- 修复 mysensors 灯开启 hs 颜色的问题（[@MartinHjelmare] - [#13349]）（[light.mysensors docs]）
+- 为 Sonos 添加轮询回退（[@amelchio] - [#13310]）（[media_player.sonos docs]）
+- 修复曲目 URL 到 medi_content_id 的获取（[@ih8gates] - [#13333]）（[media_player.spotify docs]）
+- Homekit Bugfix：使用 get 而非索引（[@maxclaey] - [#13353]）（[homekit docs]）
+- IFTTT 安防控制面板的配置选项（[@maxclaey] - [#13352]）（[alarm_control_panel.ifttt docs]）
+- 为 Västtrafik 公共交通传感器添加按线路过滤的功能（[@ThomasSvedberg] - [#13317]）（[sensor.vasttrafik docs]）
+- 修复 mysensors RGBW（[@MartinHjelmare] - [#13364]）（[light.mysensors docs]）
+- 为 mysensors 开关属性添加瓦特（[@MartinHjelmare] - [#13370]）
+- Mediaroom 异步化（[@dgomes] - [#13321]）（[media_player.mediaroom docs]）
+- 为 darksky 传感器添加语言参数（[@cgtobi] - [#13297]）（[sensor.darksky docs]）（[weather.darksky docs]）
+- 修复 Egardia"home armed"状态显示不正确的问题。（[@jeroenterheerdt] - [#13335]）
+- 在后端翻译中包含所有配置流程翻译（[@balloob] - [#13394]）
+- 避免 #12591 中 BMW ConnectedDrive 传感器的破坏性变更（[@gerard33] - [#13380]）（[binary_sensor.bmw_connected_drive docs]）（[lock.bmw_connected_drive docs]）（[sensor.bmw_connected_drive docs]）
+- 支持在配置 MQTT 实体时设置图标（[@molobrakos] - [#13304]）（[sensor.mqtt docs]）（[switch.mqtt docs]）
+- 增强 mysensors 传感器单位和图标（[@MartinHjelmare] - [#13365]）（[sensor.mysensors docs]）
+- 修复 precip_intensity 错误的测量单位。（[@cgtobi] - [#13415]）（[sensor.darksky docs]）（breaking change）
+- 修复 Sonos 播放 Sveriges Radio 的问题（[@amelchio] - [#13401]）（[media_player.sonos docs]）
+- 缓存 LaMetric 设备以供离线使用（[@PhilRW] - [#13379]）
+- 增强 mysensors 二进制传感器设备类别（[@MartinHjelmare] - [#13367]）（[binary_sensor.mysensors docs]）
+- 切换为 async/await。升级 pyxeoma 版本（[@jeradM] - [#13404]）（[camera.xeoma docs]）
+- 为 HS_Color 添加默认返回值（[@cdce8p] - [#13395]）（[homekit docs]）
+- Hue：使用当前激活的颜色模式（[@armills] - [#13376]）（[light docs]）（[light.hue docs]）
+- 清理 homematicip_cloud（[@mxworm] - [#13356]）（[homematicip_cloud docs]）（[sensor.homematicip_cloud docs]）
+- 为 Telegram 机器人添加发送贴纸服务（[@syssi] - [#13387]）（[telegram_bot docs]）
+- Google 助手同步（[@balloob] - [#13392]）（[cloud docs]）
+- 修复 current_cover_position（[@cdce8p] - [#13135]）（[cover.template docs]）
+- 将值切换为小写。（[@diminishedprime] - [#13406]）
+- Cast 集成清理（[@OttoWinter] - [#13275]）（[media_player.cast docs]）
+- HomeMatic 的安全修复与锁支持（[@PH89] - [#11980]）（[homematic docs]）（[lock docs]）（[lock.homematic docs]）（breaking change）（new-platform）
+- 在脚本延迟中记录无效模板（[@amelchio] - [#13423]）
+- LimitlessLED hs_color 修复（[@amelchio] - [#13425]）（[light.limitlessled docs]）
+- Hyperion：修复拼写错误（[@a-andre] - [#13429]）（[light.hyperion docs]）
+- HomeKit：Bug 修复与日志改进（[@cdce8p] - [#13431]）（[homekit docs]）
+- 改进模板中实体名称的检测（[@amelchio] - [#13432]）
+- 添加版本号提升脚本（[@balloob] - [#13447]）
+- 为 ESSID 字段添加额外检查，以应对有线连接的情况（[@Zepheus] - [#13459]）（[device_tracker docs]）
+- 修复 mikrotik 设备跟踪器中的编码错误（[@bdurrer] - [#13464]）（[device_tracker docs]）
+- Hue：在 HS 不存在时将 XY 转换为 HS 颜色（[@balloob] - [#13465]）（[light.hue docs]）
+- 修复 ID（修复 #13444）（[@fabaff] - [#13471]）（[media_player.mpchc docs]）
+- 升级 aiohue 并修复竞态条件（[@balloob] - [#13475]）（[hue docs]）
+- 版本号应只包含"b"而非"beta"（[@balloob] - [#13476]）
+- 修复离线时 Google 日历的缓存问题（[@PhilRW] - [#13375]）（[calendar.google docs]）
+- Homekit：修复恒温器的华氏度支持（[@cdce8p] - [#13477]）（[homekit docs]）
+- 验证基本的 customize 条目（[@cdce8p] - [#13478]）
+- Homekit：修复安防系统（[@cdce8p] - [#13499]）（[homekit docs]）
+- python-miio 版本升级（关闭：13449）（[@syssi] - [#13511]）（[fan.xiaomi_miio docs]）（[light.xiaomi_miio docs]）（[remote.xiaomi_miio docs]）（[sensor.xiaomi_miio docs]）（[switch.xiaomi_miio docs]）（[vacuum.xiaomi_miio docs]）
+- 修复 mysensors 灯支持的功能（[@MartinHjelmare] - [#13512]）（[light.mysensors docs]）
+- 修复 Insteon 漏水传感器（[@teharris1] - [#13515]）
+- HomeKit：修复灯光亮度设置（[@cdce8p] - [#13518]）（[homekit docs]）
+- 固定 construct 版本（[@syssi] - [#13528]）（[climate.eq3btsmart docs]）（[fan.xiaomi_miio docs]）（[light.xiaomi_miio docs]）（[remote.xiaomi_miio docs]）（[sensor.eddystone_temperature docs]）（[sensor.xiaomi_miio docs]）（[switch.xiaomi_miio docs]）（[vacuum.xiaomi_miio docs]）
+- 不向列表添加假值项 #13412（[@kellerza] - [#13536]）
+- 检查白名单路径 #13107（[@kellerza] - [#13154]）
+- 修复未设置颜色时 FLUX_LED 的错误（[@dramamoose] - [#13527]）（[light.flux_led docs]）
 [#11288]: https://github.com/home-assistant/home-assistant/pull/11288
 [#11980]: https://github.com/home-assistant/home-assistant/pull/11980
 [#12115]: https://github.com/home-assistant/home-assistant/pull/12115

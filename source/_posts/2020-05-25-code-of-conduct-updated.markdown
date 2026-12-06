@@ -7,40 +7,22 @@ author: Franck Nijhof
 author_twitter: frenck
 categories: Announcements Organization
 ---
+2017年1月21日，Home Assistant [宣布](/blog/2017/01/21/home-assistant-governance/)我们已实施行为准则。通过这篇博文，我们想告知大家，我们正在更新我们的行为准则。
 
-On January 21st, 2017, Home Assistant [announced](/blog/2017/01/21/home-assistant-governance/)
-we had implemented a Code of Conduct. Using this blog post, we'd like to
-inform you we are updating our Code of Conduct.
+## 为什么需要行为准则？
 
-## Why a Code of Conduct?
+我们不断壮大的社区由来自世界各地的人们组成，我们希望确保我们的社区对每个人来说都是不受骚扰的体验，无论年龄、体型、显性或隐性残疾、种族、性别特征、性别认同与表达、经验水平、教育程度、社会经济地位、国籍、个人外貌、种族、宗教，或性取向与性别认同如何。
 
-Our ever-growing community, consists of people from all over the world,
-and we want to ensure our community is a harassment-free experience for everyone,
-regardless of age, body size, visible or invisible disability, ethnicity,
-sex characteristics, gender identity and expression, level of experience,
-education, socio-economic status, nationality, personal appearance, race,
-religion, or sexual identity and orientation.
+行为准则描述了在我们的社区中哪些行为被视为不可接受、我们将如何处理违规行为，以及如何举报事件。
 
-The Code of Conduct describes what type of behavior is considered unacceptable
-in our community, how we will enforce violations of it and how one can report
-incidents.
+这使我们的社区保持开放、友好、多元、包容和健康。
 
-This keeps our community open, welcoming, diverse, inclusive and healthy.
+## 更新了哪些内容？
 
-## What has been updated?
+我们的行为准则改编自 [Contributor Covenant](https://www.contributor-covenant.org/)，全球已有超过 200,000 个开源项目采用了它。他们已将其更新至 2.0 版本，Home Assistant 现在也将跟进。
 
-Our code of conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org/),
-which has been implemented by over 200,000 open source projects around the world.
-They have been updating it to version 2.0, and Home Assistant will now follow
-up on that.
+总体而言，[与我们已有的内容相比](https://github.com/home-assistant/home-assistant.io/pull/13588/files)变化不大，主要是措辞得到了改进。最主要的改动是新增了执行指南，这有助于 Home Assistant 的成员、贡献者、版主、管理员和维护者了解如何执行这些规定。
 
-In general, not much has [changed compared to what we already had](https://github.com/home-assistant/home-assistant.io/pull/13588/files).
-Mainly wording has been improved. The main change would be the addition of
-enforcement guidelines. This helps the Home Assistant members, contributors,
-moderators, admins and maintainers in how to apply enforcements.
+今后，这份更新后的行为准则将适用于 Home Assistant 组织的所有项目、社交渠道和社区交流渠道。
 
-Moving forward, this updated Code of Conduct will be active for all projects,
-social channels and community communication channels of the Home Assistant
-organization.
-
-[Read our Code of Conduct](/code_of_conduct/)
+[阅读我们的行为准则](/code_of_conduct/)

@@ -1,63 +1,63 @@
 ---
-description: Instructions on how to set up a WebDAV location for backups and file uploads.
+description: 关于如何设置用于备份和文件上传的 WebDAV 位置的说明。
 ha_release: 2025.3
 ha_domain: webdav
 related:
   - docs: /common-tasks/general/backups/
-    title: Backups
+    title: 备份
 ---
 
-This {% term integration %} lets you use a [WebDAV](https://en.wikipedia.org/wiki/WebDAV)-compatible server as a storage location for [Home Assistant backups](/common-tasks/general/backups/). You can also upload files from Home Assistant to your WebDAV server, such as camera snapshots, with the [Upload files](/actions/webdav.upload/) action.
+此{% term integration %}允许您使用兼容 [WebDAV](https://en.wikipedia.org/wiki/WebDAV) 的服务器作为 [Home Assistant 备份](/common-tasks/general/backups/)的存储位置。您还可以使用[上传文件](/actions/webdav.upload/)动作将 Home Assistant 中的文件（例如摄像头快照）上传到您的 WebDAV 服务器。
 
-## Installation
+## 安装
 
 {% include integrations/config_flow.md %}
 {% configuration_basic %}
 URL:
-  description: "URL of the WebDAV server. Common examples are provided below."
+  description: "WebDAV 服务器的 URL。下面提供了常见的示例。"
 Username:
-  description: "Username for the WebDAV server."
+  description: "WebDAV 服务器的用户名。"
 Password:
-  description: "Password for the WebDAV server."
+  description: "WebDAV 服务器的密码。"
 Backup path:
-  description: "Path to the folder where the backups should be stored. The path is relative to the root of the WebDAV server. This path is only used for backups. Files you upload with the **Upload files** action go to the destination folder you choose in the action."
+  description: "备份存储文件夹的路径。该路径相对于 WebDAV 服务器的根目录。此路径仅用于备份。通过**上传文件**动作上传的文件会保存到您在动作中选择的目标文件夹。"
 Verify SSL:
-  description: "Verify the SSL certificate of the WebDAV server."
+  description: "验证 WebDAV 服务器的 SSL 证书。"
 {% endconfiguration_basic %}
 
-### Common WebDAV URLs
+### 常见的 WebDAV URL
 
-- [Nextcloud](https://nextcloud.com/): `https://<your-nextcloud-domain>/remote.php/webdav/` alternatively this can be found in the interface of your Nextcloud instance. 
-  To do this, open the file overview and click on ‘Settings’ in the left-hand column.
-- [Owncloud](https://owncloud.com/): `https://<your-owncloud-domain>/remote.php/webdav/`
-- [Hetzner Storage Box](https://www.hetzner.com/storage/storage-box): `https://<username>.your-storagebox.de`
-- [Strato HiDrive](https://www.strato.de/): `https://webdav.hidrive.strato.com`
-- [Seafile](https://manual.seafile.com/13.0/extension/webdav/): `https://<your-seafile-domain>/seafdav` if you are running your Seafile behind a reverse proxy, make sure to add the relevant port, by default WebDAV serves at port 8080.
-- [Beeline Cloud](https://cloudbeeline.ru/): `https://webdav.cloudbeeline.ru` – free 10GB (forever), to enable WebDAV – navigate to Profile → Security and toggle the setting (screenshots and [detailed explanation here](https://t.me/another_mvp/49)).
-- [Mail.ru Cloud](https://cloud.mail.ru/): `https://webdav.cloud.mail.ru/` – free 8GB (forever).
+- [Nextcloud](https://nextcloud.com/)：`https://<your-nextcloud-domain>/remote.php/webdav/`，或者您也可以在 Nextcloud 实例的界面中找到它。
+  为此，请打开文件概览，并点击左侧栏中的“设置”。
+- [Owncloud](https://owncloud.com/)：`https://<your-owncloud-domain>/remote.php/webdav/`
+- [Hetzner Storage Box](https://www.hetzner.com/storage/storage-box)：`https://<username>.your-storagebox.de`
+- [Strato HiDrive](https://www.strato.de/)：`https://webdav.hidrive.strato.com`
+- [Seafile](https://manual.seafile.com/13.0/extension/webdav/)：`https://<your-seafile-domain>/seafdav`，如果您的 Seafile 运行在反向代理之后，请确保添加相应的端口，默认情况下 WebDAV 在端口 8080 上提供服务。
+- [Beeline Cloud](https://cloudbeeline.ru/)：`https://webdav.cloudbeeline.ru` – 免费 10GB（永久），要启用 WebDAV – 前往“个人资料” → “安全”并切换该设置（截图和[详细说明请见此处](https://t.me/another_mvp/49)）。
+- [Mail.ru Cloud](https://cloud.mail.ru/)：`https://webdav.cloud.mail.ru/` – 免费 8GB（永久）。
 
 {% include integrations/actions.md %}
 
-## WebDAV automation examples
+## WebDAV 自动化示例
 
-Besides storing backups, you can use WebDAV to keep copies of files from Home Assistant on your own server, such as camera snapshots. Here are a few ideas to get you started.
+除了存储备份之外，您还可以使用 WebDAV 将 Home Assistant 中的文件（例如摄像头快照）副本保存到自己的服务器上。以下是一些帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: upload a snapshot when motion is detected
+### 自动化：检测到移动时上传快照
 
-When motion is detected at the front door, take a snapshot and upload it to your WebDAV server, so you have a copy even if Home Assistant is offline. The snapshot uses the same filename each time, so each upload replaces the previous one on the server.
+当前门检测到移动时，拍摄快照并将其上传到您的 WebDAV 服务器，这样即使 Home Assistant 离线，您也有一份副本。快照每次都使用相同的文件名，因此每次上传都会替换服务器上的上一个快照。
 
-- **Trigger**: State changed
-  - **Entity**: Front door motion sensor
-  - **To**: Detected
-- **Action**: Take camera snapshot
-  - **Target**: Front door camera
-  - **Filename**: `/config/www/snapshots/front_door.jpg`
-- **Action**: Upload files
-  - **Config entry**: Your WebDAV server
-  - **Filenames**: `/config/www/snapshots/front_door.jpg`
-  - **Destination folder**: `Snapshots`
+- **触发器**：状态改变
+  - **实体**：前门移动传感器
+  - **到**：已检测
+- **动作**：拍摄摄像头快照
+  - **目标**：前门摄像头
+  - **文件名**：`/config/www/snapshots/front_door.jpg`
+- **动作**：上传文件
+  - **配置条目**：您的 WebDAV 服务器
+  - **文件名**：`/config/www/snapshots/front_door.jpg`
+  - **目标文件夹**：`Snapshots`
 
 {% details "YAML example for uploading a snapshot on motion" %}
 
@@ -83,16 +83,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: upload all snapshots every night
+### 自动化：每晚上传所有快照
 
-Every night, upload all snapshots from the `snapshots` folder to your WebDAV server. The wildcard picks up every JPG file in the folder, so you don't need to list each file.
+每晚将 `snapshots` 文件夹中的所有快照上传到您的 WebDAV 服务器。通配符会匹配文件夹中的每个 JPG 文件，因此您无需逐个列出文件。
 
-- **Trigger**: Time
-  - **At time**: `23:00`
-- **Action**: Upload files
-  - **Config entry**: Your WebDAV server
-  - **Filenames**: `/config/www/snapshots/*.jpg`
-  - **Destination folder**: `Snapshots/Archive`
+- **触发器**：时间
+  - **在时间**：`23:00`
+- **动作**：上传文件
+  - **配置条目**：您的 WebDAV 服务器
+  - **文件名**：`/config/www/snapshots/*.jpg`
+  - **目标文件夹**：`Snapshots/Archive`
 
 {% details "YAML example for uploading all snapshots every night" %}
 
@@ -112,20 +112,20 @@ automation: |
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行额外的步骤。
 
 {% include integrations/remove_device_service.md %}
 
-- If you remove the integration, the backup folder is not automatically deleted. You have to manually delete it.
+- 如果您移除该集成，备份文件夹不会被自动删除。您必须手动删除它。
 
-## Known issues / limitations
+## 已知问题 / 限制
 
-Due to the nature of WebDAV, it is required to have a fairly high file upload limit on the server.
-If you experience issues with the backup, please check the server configuration or with your WebDAV service provider.
+由于 WebDAV 的特性，服务器需要具有相当高的文件上传限制。
+如果您在备份时遇到问题，请检查服务器配置或咨询您的 WebDAV 服务提供商。
 
-Following WebDAV services are known to have issues with Home Assistant backups:
+以下 WebDAV 服务已知在与 Home Assistant 备份配合使用时存在问题：
 
-- Yandex Disk is not supported, as the speed is artificially slowed down when using WebDAV.
-- pCloud WebDAV implementation proved to be unstable and is not recommended for backups.
+- 不支持 Yandex Disk，因为使用 WebDAV 时速度会被人为限制。
+- pCloud 的 WebDAV 实现被证明不稳定，不推荐用于备份。

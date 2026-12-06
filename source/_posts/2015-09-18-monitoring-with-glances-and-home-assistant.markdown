@@ -1,6 +1,6 @@
 ---
-title: "Remote Monitoring with Glances"
-description: "This post describes the setup for monitoring remote hosts with Home Assistant."
+title: "使用 Glances 进行远程监控"
+description: "本文介绍使用 Home Assistant 监控远程主机的设置。"
 date: 2015-09-18 11:00:00 +0200
 date_formatted: "September 18, 2015"
 author: Fabian Affolter
@@ -9,51 +9,51 @@ og_image: /images/supported_brands/glances.png
 ---
 
 <img src='/images/supported_brands/glances.png' style='border:none; box-shadow: none; float: right;' height='80' />
-Inspired by a [feature requests](https://github.com/home-assistant/home-assistant/issues/310) I started looking into the available options to do monitoring of remote hosts. The feature request is about displaying system information in a similar way than the [systemmonitor](/integrations/systemmonitor) sensor does it for the local system. After a while I started to think that it would be a nice addition for a small home network where no full-blown system monitoring setup is present. 
+受一个[功能请求](https://github.com/home-assistant/home-assistant/issues/310)启发，我开始研究可用于监控远程主机的现有方案。该功能请求希望在 Home Assistant 前端以类似 [systemmonitor](/integrations/systemmonitor) 传感器为本地系统显示系统信息的方式来显示系统信息。过了一段时间，我开始认为，对于没有完整系统监控设置的小型家庭网络来说，这会是一个不错的补充。
 
 <!--more-->
 
-The basic problem is to get the data from the remote host. Starting with [psutil](https://pypi.python.org/pypi/psutil) that is used by the systemmonitor sensor, a possible solution is only a click away and named [Glances](https://github.com/nicolargo/glances). Glances has a nice curses-based interface and a [RESTful API](https://github.com/nicolargo/glances/wiki/The-Glances-RESTFULL-JSON-API). 
+基本问题在于从远程主机获取数据。从 systemmonitor 传感器所使用的 [psutil](https://pypi.python.org/pypi/psutil) 出发，一个可能的解决方案近在咫尺，它叫做 [Glances](https://github.com/nicolargo/glances)。Glances 具有一个不错的基于 curses 的界面，以及一个 [RESTful API](https://github.com/nicolargo/glances/wiki/The-Glances-RESTFULL-JSON-API)。
 
-The [Glances sensor](/integrations/glances) sensor uses that API to get all needed data. 
+[Glances 传感器](/integrations/glances) 传感器使用该 API 获取所有所需数据。
 
-In this post a default Fedora 22 Workstation installation is used on the host that should be monitored. In fact, it doesn't matter if the system is the local one or a remote one as long as Glances is available. With some adjustments it should work on your own systems too. The difference will be the package and the firewall management tools.
+本文在应被监控的主机上使用默认的 Fedora 22 Workstation 安装。事实上，只要 Glances 可用，系统是本地还是远程都无关紧要。经过一些调整，它也应该能在你自己的系统上运行。区别将在于软件包和防火墙管理工具。
 
-First some extra packages are needed beside Glances, especially the [bottle](http://bottlepy.org/docs/dev/index.html) webserver. I guess that Glances is available for your distribution as well. Otherwise follow those [instructions](https://github.com/nicolargo/glances#installation).
+首先，除了 Glances 之外，还需要一些额外的软件包，尤其是 [bottle](http://bottlepy.org/docs/dev/index.html) Web 服务器。我猜 Glances 也适用于你的发行版。否则请遵循这些[说明](https://github.com/nicolargo/glances#installation)。
 
 ```bash
 sudo dnf -y install glances python-bottle
 ```
 
-On Fedora the Firewall settings are strict. Let's open port 61208 to allow other hosts to connect to that port. This is not needed if you just want to observe your local machine. 
+在 Fedora 上，防火墙设置很严格。让我们开放 61208 端口，以允许其他主机连接到该端口。如果你只想观察本地机器，则不需要这样做。
 
 ```bash
 sudo firewall-cmd --permanent --add-port=61208/tcp
 sudo firewall-cmd --reload
 ```
 
-Launch `glances` and keep an eye on the output.
+启动 `glances` 并留意输出。
 
 ```bash
 $ glances -w
 Glances web server started on http://0.0.0.0:61208/
 ```
 
-Now browse to http://IP_ADRRESS:61208/. You should see the webified view of Glances.
+现在浏览到 http://IP_ADRRESS:61208/。你应该会看到 Glances 的网页视图。
 
 <p class='img'>
   <img src='/images/blog/2015-09-glances/web-glances.png' />
-  Glances web interface
+  Glances 网页界面
 </p>
 
-Another check is to access the API located at http://IP_ADRRESS:61208/api/2/mem/used and to confirm that a detail about your memory usage is provided as a JSON response. If so, you are good to proceed.
+另一项检查是访问位于 http://IP_ADRRESS:61208/api/2/mem/used 的 API，并确认以 JSON 响应形式提供了有关内存使用情况的详细信息。如果是这样，你就可以继续了。
 
 ```bash
 $ curl -X GET http://IP_ADDRESS:61208/api/2/mem/used
 {"used": 203943936}
 ```
 
-Add the [glances sensor](/integrations/glances) entry to your `configuration.yaml` file and restart Home Assistant then.
+将 [glances 传感器](/integrations/glances) 条目添加到你的 `configuration.yaml` 文件中，然后重启 Home Assistant。
 
 ```yaml
 # Example configuration.yaml entry
@@ -66,11 +66,11 @@ Add the [glances sensor](/integrations/glances) entry to your `configuration.yam
       - 'disk_free'
 ```
 
-If there are no error in the log file then you should see your new sensors.
+如果日志文件中没有错误，那么你应该会看到你的新传感器。
 
 <p class='img'>
   <img src='/images/blog/2015-09-glances/sensors.png' />
-  The Glances sensors
+  Glances 传感器
 </p>
 
-[Glances](https://github.com/nicolargo/glances) has a couple of optional dependencies which are extenting the range of provided information. This means that it would be possible to get details about the RAID system, HDD temperature, IP addresses, sensors, etc., please create a [Pull request](https://github.com/home-assistant/home-assistant/pulls) with your additions or a [Feature request](https://github.com/home-assistant/home-assistant/issues/new) if you want see more details in your Home Assistant frontend.
+[Glances](https://github.com/nicolargo/glances) 有几个可选依赖项，可扩展所提供信息的范围。这意味着可以获取有关 RAID 系统、HDD 温度、IP 地址、传感器等详细信息。请通过你的补充内容创建[拉取请求](https://github.com/home-assistant/home-assistant/pulls)，或者如果你希望在 Home Assistant 前端中看到更多详细信息，请创建一个[功能请求](https://github.com/home-assistant/home-assistant/issues/new)。

@@ -1,6 +1,6 @@
 ---
-title: "0.29: 🎈 Async, SleepIQ, OpenALPR, EmonCMS, stocks, and plants"
-description: "Move to asynchronous, Support for SleepIQ, OpenALPR, and EmonCMS, and other goodies."
+title: "0.29: 🎈 异步、SleepIQ、OpenALPR、EmonCMS、股票和植物"
+description: "迁移至异步架构，支持 SleepIQ、OpenALPR 和 EmonCMS，以及其他好东西。"
 date: 2016-09-29 03:04:05 +0000
 date_formatted: "September 29, 2016"
 author:
@@ -12,107 +12,107 @@ categories:
 - Core
 ---
 
-Two weeks ago, September 17 marked our 3 year anniversary. In this time Home Assistant managed to grow from a simple script that turned on my lights when the sun set to a kick ass open source project with the best community an open-source project could wish for. This release contains features, bug fixes and performance tweaks by a total of **50** different people! We have also managed to cross the 1000 forks on GitHub. Talking about momentum!
+两周前，9 月 17 日是我们三周年纪念日。在这段时间里，Home Assistant 从一个在日落时打开我家灯光的简单脚本，成长为一个超棒的开源项目，拥有开源项目所能期望的最好的社区。本次发布包含了来自共 **50** 位不同贡献者的新功能、错误修复和性能优化！我们还成功在 GitHub 上突破了 1000 个 fork。势头正劲！
 
-This is a big release as we've completely overhauled the internals of Home Assistant. When I initially wrote Home Assistant, still figuring out the ins and outs of Python, I went for an approach that I was familiar with for an application with many moving parts: threads and locks. This approach has served us well over the years but it was slower than it needed to be, especially on limited hardware.
+这是一个重大版本，因为我们彻底重构了 Home Assistant 的内部机制。当我最初编写 Home Assistant 时，还在摸索 Python 的方方面面，我采用了一种自己熟悉的、适用于有许多活动部件的应用程序的方法：线程和锁。这种方法多年来一直很好地服务于我们，但它比实际需要的要慢，尤其是在硬件受限的情况下。
 
-This all changed when [@bbangert] came around and took on the tough job to migrate the core over to use asynchronous programming. He did an amazing job and I am happy to say that the initial port has been done and is included in this release! On top of that, we have been able to keep our simple and straightforward API at the same time. We are still in the process of migrating more and more components over to the asynchronous API, so expect more speedups and awesome features in the upcoming releases.
+当 [@bbangert] 出现并承担起将核心迁移到异步编程这项艰巨任务时，这一切都改变了。他做得非常出色，我很高兴地告诉大家，初步移植已经完成并包含在本次发布中！除此之外，我们还同时保持了简单直观的 API。我们仍在将越来越多的组件迁移到异步 API，因此请期待在接下来的版本中会有更多提速和精彩功能。
 
-### SleepIQ and OpenALPR
+### SleepIQ 和 OpenALPR
 
-There now is support for two new super cool things: Beds and license plates. [@technicalpickles] created a [SleepIQ] component that let you monitor the sensor data of your bed. [@pvizeli] has added license plate recognition based on [OpenALPR]! This means that you can now be notified about which car is parked on your driveway or in your garage. I also would like to use this opportunity to give a big shoutout to [@pvizeli] for being such an awesome member of our community. He joined us at the end of June and has helped crush bugs and add awesome features ever since (65 pull requests already!).
+现在支持两个超酷的新事物：床和车牌。[@technicalpickles] 创建了一个 [SleepIQ] 组件，让你可以监控床的传感器数据。[@pvizeli] 添加了基于 [OpenALPR] 的车牌识别！这意味着你现在可以收到通知，知道哪辆车停在你的车道上或车库里。我也想借此机会向 [@pvizeli] 致以崇高的敬意，感谢他成为我们社区如此出色的一员。他在六月底加入我们，从那以后一直在帮助消灭错误和添加精彩功能（已经有 65 个 pull request 了！）。
 
-### Configuration validation
+### 配置验证
 
-On the voluptuous front we have also made great progress. We were able to fully remove the legacy config helpers and have migrated 323 of the 346 components and platforms that needed migrating! This does mean that for some components the configuration has slightly changed, make sure to check out the backward-incompatible changes section at the bottom for more info. Thanks everybody for reviewing the Pull requests, testing the changes, and reporting issues.
+在 voluptuous 方面我们也取得了很大进展。我们完全移除了旧版配置辅助工具，并在需要迁移的 346 个组件和平台中迁移了 323 个！这意味着某些组件的配置略有变化，请务必查看底部的向后不兼容更改部分以获取更多信息。感谢大家审查 Pull request、测试更改并报告问题。
 
-### Delayed Release
+### 延迟发布
 
-As you might have noticed, this release has been delayed by 5 days. This was due to a rare, difficult to reproduce problem with the Python interpreter. A huuuuge thanks to all the people that have helped countless hours in researching, debugging and fixing this issue: [@bbangert], [@turbokongen], [@lwis], [@kellerza], [@technicalpickles], [@pvizeli], [@persandstrom] and [@joyrider3774]. I am grateful to have all of you as part of the Home Assistant community.
+你可能已经注意到，本次发布延迟了 5 天。这是由于 Python 解释器中一个罕见且难以重现的问题。非常感谢所有花费无数时间研究、调试和修复此问题的人：[@bbangert]、[@turbokongen]、[@lwis]、[@kellerza]、[@technicalpickles]、[@pvizeli]、[@persandstrom] 和 [@joyrider3774]。我很感激你们所有人都是 Home Assistant 社区的一员。
 
-### Hide automation rules
+### 隐藏自动化规则
 
-Since 0.28 [automation rules](/blog/2016/09/10/notify-group-reload-api-pihole/#reload-automation-rules) can be reloaded directly from the frontend.
+从 0.28 开始，[自动化规则](/blog/2016/09/10/notify-group-reload-api-pihole/#reload-automation-rules)可以直接从前端重新加载。
 
-### All changes
+### 所有更改
 
 <img src='/images/supported_brands/emoncms.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/sleepiq.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/openalpr.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
-- Convert core from thread-based to be async-based ([@bbangert], [@balloob])
-- New [SleepIQ] support ([@technicalpickles])
-- Cover: [Vera] is now supported ([@pavoni])
-- Climate: Vera [climate] devices are now supported ([@robjohnson189])
-- Climate: [MySensors] is now supported ([@kaustubhphatak])
-- Control Home Assistant with [keyboard shortcuts][keyboard_remote] ([@deisi])
-- More voluptuous config validations ([@fabaff], [@kellerza], [@balloob])
-- New Nuimo controller support added ([@gross1989])
-- Sensor: BOM Weather component ([@tinglis1])
-- Automation: Option added to hide entity ([@milaq])
-- Sensor: [Emoncms] feeds now supported ([@joyrider])
-- Sensor: Mi Flora [plant] sensor now supported ([@open-homeautomation])
-- Logbook: Allow [filtering] entities and hide hidden entities ([@wokar])
-- Notify: [Kodi] support added ([@chrom3])
-- Notify: Support for [Simplepush] added ([@fabaff])
-- Sensor: [KNX] sensors now supported ([@daBONDi])
-- [Wink] improvements ([@w1ll1am23])
-- [ISY] improvements ([@Teagan42])
-- Link to relevant docs in config validation error messages ([@fabaff])
-- Greatly improve the performance of templates ([@balloob], [@pvizeli])
-- Notify - [Slack]: Support for username/icon ([@Khabi])
-- MQTT room detection: Away [timeout] now supported ([@mKeRix])
-- Climate: [Nest] can now control the fan ([@jawilson])
-- Modbus: Major cleanup for [Modbus] switches and sensors ([@persandstrom])
-- HTTP: Allow [passwordless] logins from whitelisted IP addresses ([@Danielhiversen])
-- Sensor: Yahoo! Finance stocks now supported ([@tchellomello])
-- Sensor: Set value based on incoming [email] ([@sam-io])
-- Light: White value now supported (@mxtra, [@MartinHjelmare])
-- [InfluxDB] now allows attaching extra data ([@lwis])
-- [OpenALPR] support ([@pvizeli])
-- Minor features and bug fixes by [@fabaff], [@w1ll1am23], [@turbokongen], [@clach04], [@mKeRix], [@pvizeli], [@DavidLP], [@nvella], [@Teagan42], [@ericwclymer], [@wokar], [@kellerza], [@nkgilley], [@jawilson], [@Danielhiversen], [@ej81], [@danieljkemp], [@balloob], [@philhawthorne], [@LinuxChristian], [@milas], [@simonszu], [@Cinntax], [@irvingwa], [@sytone], [@kk7ds], [@robbiet480].
+- 将核心从基于线程转换为基于异步（[@bbangert]、[@balloob]）
+- 新增 [SleepIQ] 支持（[@technicalpickles]）
+- 窗帘（Cover）：现在支持 [Vera]（[@pavoni]）
+- 温控（Climate）：现在支持 Vera [温控][climate]设备（[@robjohnson189]）
+- 温控（Climate）：现在支持 [MySensors]（[@kaustubhphatak]）
+- 使用[键盘快捷键][keyboard_remote]控制 Home Assistant（[@deisi]）
+- 更多 voluptuous 配置验证（[@fabaff]、[@kellerza]、[@balloob]）
+- 新增 Nuimo 控制器支持（[@gross1989]）
+- 传感器：BOM 天气组件（[@tinglis1]）
+- 自动化：添加了隐藏实体的选项（[@milaq]）
+- 传感器：现在支持 [Emoncms] 数据源（[@joyrider]）
+- 传感器：现在支持 Mi Flora [植物][plant]传感器（[@open-homeautomation]）
+- 日志（Logbook）：允许[过滤][filtering]实体并隐藏已隐藏的实体（[@wokar]）
+- 通知（Notify）：添加了 [Kodi] 支持（[@chrom3]）
+- 通知（Notify）：添加了对 [Simplepush] 的支持（[@fabaff]）
+- 传感器：现在支持 [KNX] 传感器（[@daBONDi]）
+- [Wink] 改进（[@w1ll1am23]）
+- [ISY] 改进（[@Teagan42]）
+- 在配置验证错误消息中链接相关文档（[@fabaff]）
+- 大幅提升模板性能（[@balloob]、[@pvizeli]）
+- 通知（Notify）- [Slack]：支持用户名/图标（[@Khabi]）
+- MQTT 房间检测：现在支持离开（Away）[超时][timeout]（[@mKeRix]）
+- 温控（Climate）：[Nest] 现在可以控制风扇（[@jawilson]）
+- Modbus：对 [Modbus] 开关和传感器进行了大规模清理（[@persandstrom]）
+- HTTP：允许来自白名单 IP 地址的[免密码][passwordless]登录（[@Danielhiversen]）
+- 传感器：现在支持 Yahoo! Finance 股票（[@tchellomello]）
+- 传感器：根据收到的[电子邮件][email]设置值（[@sam-io]）
+- 灯光（Light）：现在支持白色值（@mxtra、[@MartinHjelmare]）
+- [InfluxDB] 现在允许附加额外数据（[@lwis]）
+- [OpenALPR] 支持（[@pvizeli]）
+- 由 [@fabaff]、[@w1ll1am23]、[@turbokongen]、[@clach04]、[@mKeRix]、[@pvizeli]、[@DavidLP]、[@nvella]、[@Teagan42]、[@ericwclymer]、[@wokar]、[@kellerza]、[@nkgilley]、[@jawilson]、[@Danielhiversen]、[@ej81]、[@danieljkemp]、[@balloob]、[@philhawthorne]、[@LinuxChristian]、[@milas]、[@simonszu]、[@Cinntax]、[@irvingwa]、[@sytone]、[@kk7ds]、[@robbiet480] 贡献的小功能和错误修复。
 
-### Hotfix 0.29.1 - September 29
+### 热修复 0.29.1 - 9 月 29 日
 
-- Fix typo in Nest climate platform. [We are still experiencing issues with Nest.][nest-issues] ([@tchellomello])
+- 修复 Nest 温控平台中的拼写错误。[我们仍在遇到 Nest 的问题。][nest-issues]（[@tchellomello]）
 
-### Hotfix 0.29.2 - September 29
+### 热修复 0.29.2 - 9 月 29 日
 
- - InfluxDB config fix ([@fabaff], reported by [@lwis])
- - Netatmo config fix ([@jabesq])
+ - InfluxDB 配置修复（[@fabaff]，由 [@lwis] 报告）
+ - Netatmo 配置修复（[@jabesq]）
 
-### Hotfix 0.29.3 - September 29
+### 热修复 0.29.3 - 9 月 29 日
 
- - Hue config fix ([@pvizeli])
+ - Hue 配置修复（[@pvizeli]）
 
-### Hotfix 0.29.4 - September 30
+### 热修复 0.29.4 - 9 月 30 日
 
- - Alexa config fix ([@balloob], reported by [@lwis])
- - Envisalink discovery fix ([@cinntax])
- - Acer Projector config fix ([@pvizeli])
+ - Alexa 配置修复（[@balloob]，由 [@lwis] 报告）
+ - Envisalink 发现修复（[@cinntax]）
+ - Acer 投影仪配置修复（[@pvizeli]）
 
-### Hotfix 0.29.5 - September 30
+### 热修复 0.29.5 - 9 月 30 日
 
- - Fix Climate Nest platform ([@tchellomello], [@jawilson])
+ - 修复温控（Climate）Nest 平台（[@tchellomello]、[@jawilson]）
 
-### Hotfix 0.29.6 - October 1
+### 热修复 0.29.6 - 10 月 1 日
 
- - Fix segmentation fault ([@bbangert]) 🎉
- - Fix nested templates in `data_template` would incorrectly get cached ([@balloob])
+ - 修复段错误（[@bbangert]）🎉
+ - 修复 `data_template` 中的嵌套模板会被错误缓存的问题（[@balloob]）
 
-### Hotfix 0.29.7 - October 5
+### 热修复 0.29.7 - 10 月 5 日
 
- - Fix handling SIGTERM and SIGHUP signals (fixes Systemd restart issues) ([@pvizeli])
+ - 修复 SIGTERM 和 SIGHUP 信号的处理（修复 Systemd 重启问题）（[@pvizeli]）
 
-### Backward-incompatible changes
+### 向后不兼容的更改
 
- - The template methods `now` and `utcnow` have been changed from variables to methods. To get the current time replace `now` with `now()`.
- - `yahooweather` default name is now `yweather`. Also min and max temperature are now correctly called `Temperature Min` and `Temperature Max`.
- - `ffmpeg` is now a component for manage some things central. All `ffmpeg_bin` options have moved to this compoment from platforms.
- - Config has changed for [X10] lights.
- - For Wink, make sure your config only contains the access token as in the [docs][Wink].
- - Nest sensor 'mode' has been renamed to 'operation_mode'
+ - 模板方法 `now` 和 `utcnow` 已从变量更改为方法。要获取当前时间，请将 `now` 替换为 `now()`。
+ - `yahooweather` 的默认名称现在是 `yweather`。此外，最低和最高温度现在正确地称为 `Temperature Min` 和 `Temperature Max`。
+ - `ffmpeg` 现在是一个用于集中管理某些事物的组件。所有 `ffmpeg_bin` 选项都已从平台移至此组件。
+ - [X10] 灯光的配置已更改。
+ - 对于 Wink，请确保你的配置只包含访问令牌，如[文档][Wink]中所示。
+ - Nest 传感器的 'mode' 已重命名为 'operation_mode'。
 
-### If you need help...
-...don't hesitate to use our [Forum](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you the former communication channels. Thanks.
+### 如果你需要帮助...
+...请随时使用我们的[论坛](https://community.home-assistant.io/)或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议你使用前述的沟通渠道。谢谢。
 
 [nest-issues]: https://github.com/home-assistant/home-assistant/issues/3574
 [@jabesq]: https://github.com/jabesq

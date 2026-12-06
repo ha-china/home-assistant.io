@@ -1,13 +1,13 @@
 ---
-description: Instructions on setting up WiZ within Home Assistant.
+description: 在 Home Assistant 中设置 WiZ 的说明。
 ha_release: '2022.3'
 ha_domain: wiz
 ---
 
-The **WiZ** {% term integration %} allows you to control your WiZ lights and smart sockets.
-The devices are set up through your Wi-Fi network and don't need any additional bridge or gateway.
+**WiZ** {% term integration %} 集成允许您控制 WiZ 灯具和智能插座。
+这些设备通过您的 Wi-Fi 网络进行设置，无需任何额外的网桥或网关。
 
-These devices have been sold under at least the following brands:
+这些设备至少以以下品牌销售：
 
 - [4Lite](https://4liteuk.com/)
 - AEG
@@ -34,45 +34,45 @@ These devices have been sold under at least the following brands:
 - [Trio](https://wiz.trio-lighting.com/)
 - [Wofi](https://wofi-wiz.com/)
 
-The {% term integration %} can report the state of occupancy sensors that have been linked to a device.
+该 {% term integration %} 集成可以报告已与设备关联的占用传感器的状态。
 
 {% include integrations/config_flow.md %}
 
-## Connect WiZ devices to your network
+## 将 WiZ 设备连接到您的网络
 
-To connect a WiZ device to your Wi-Fi network, please follow the instructions in the [WiZ app](https://www.wizconnected.com/en-us/explore-wiz/app) (available for iOS and Android).
-If you have further questions, please have a look at the [WiZ Support Page](https://www.wizconnected.com/en-us/support/faq).
+要将 WiZ 设备连接到您的 Wi-Fi 网络，请按照 [WiZ 应用](https://www.wizconnected.com/en-us/explore-wiz/app)（支持 iOS 和 Android）中的说明操作。
+如果您还有其他问题，请查看 [WiZ 支持页面](https://www.wizconnected.com/en-us/support/faq)。
 
-### Enable local connectivity
+### 启用本地连接
 
-The {% term integration %} needs to communicate locally with the WiZ device. Local communication is turned on by default, but you can turn it on or off in the WiZ app.
+该 {% term integration %} 集成需要与 WiZ 设备进行本地通信。本地通信默认开启，但您可以在 WiZ 应用中将其打开或关闭。
 
-To turn on local communication:
+要开启本地通信：
 
-1. Open the WiZ app on your phone.
-2. Open the settings menu in the upper-right corner.
-3. Select **Security**.
-4. Turn on **Allow local** and **Allow all controls**.
+1. 在手机上打开 WiZ 应用。
+2. 打开右上角的设置菜单。
+3. 选择 **Security**（安全）。
+4. 开启 **Allow local**（允许本地）和 **Allow all controls**（允许所有控制）。
 
-In older versions of the WiZ app, the settings menu is in the upper-left corner, and the switch is called **Allow local communication**.
+在较旧版本的 WiZ 应用中，设置菜单位于左上角，该开关名为 **Allow local communication**（允许本地通信）。
 
-### Occupancy sensors
+### 占用传感器
 
-The occupancy sensors will only be added once a motion event is detected. Home Assistant can detect the sensors if they turn on at least one device when the room is occupied, and turn off at least one device when the room is not occupied. Sensors that are not linked to a device cannot be detected.
+只有在检测到移动事件后，才会添加占用传感器。如果房间有人时传感器至少开启一台设备，且房间无人时至少关闭一台设备，Home Assistant 就能检测到这些传感器。未与设备关联的传感器无法被检测到。
 
-When a device is linked to an occupancy sensor, by default, the sensor will be disabled for 30 minutes after manual control.
+当设备与占用传感器关联后，默认情况下，在手动控制后该传感器将被禁用 30 分钟。
 
-Devices linked to the occupancy sensor that was last controlled manually will show an unknown at startup. The state will be known the next time the light is controlled by the sensor.
+与最近一次被手动控制的占用传感器关联的设备，在启动时会显示未知状态。下次灯具由传感器控制时，状态将变为已知。
 
-### Power monitoring sensors
+### 功耗监测传感器
 
-A power monitoring sensor is available on devices with the following hardware modules:
+以下硬件模块的设备提供功耗监测传感器：
 
 - ESP25_SOCKET_01
 - ESP20_SHDW_31R
 - ESP20_SHRGB_31R
 - ESP20_SHTW_31R
 
-### Effect speed
+### 效果速度
 
-The speed of an effect can be controlled via a `number` {% term entity %}. The {% term entity %} will only be available when an effect has been set that allows the speed to be adjusted.
+效果的速度可以通过 `number` {% term entity %} 实体进行控制。只有在设置了允许调节速度的效果后，该 {% term entity %} 实体才可用。

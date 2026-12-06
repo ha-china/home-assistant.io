@@ -10,95 +10,94 @@ categories:
 - Core
 og_image: /images/blog/2019-06-release-95/social.png
 ---
-
 <a href='/integrations/#version/0.95'><img src='/images/blog/2019-06-release-95/components.png' style='border: 0;box-shadow: none;'></a>
 
-It is time for release 0.95, and guess what? It's good! First things first, did you see [the new Raspberry Pi 4](https://www.raspberrypi.org/blog/raspberry-pi-4-on-sale-now-from-35/)? 3x as fast as the model 3, gigabit ethernet port actually supports gigabit speeds now, faster memory read/write, oh well, faster everything! [The benchmarks are impressive.](https://www.raspberrypi.org/magpi/raspberry-pi-4-specs-benchmarks/) Best of all? The base price stayed the same. However, you can now also pay more for upgraded models with more memory, which is great if you like to install all the hass.io add-ons.
+0.95 版本发布的时候到了，猜猜怎么着？它很棒！先说正事，你看到[全新的 Raspberry Pi 4](https://www.raspberrypi.org/blog/raspberry-pi-4-on-sale-now-from-35/) 了吗？速度是 3 型号的 3 倍，千兆以太网口现在真正支持千兆速度了，内存读写更快，总之，一切都更快！[跑分成绩令人印象深刻。](https://www.raspberrypi.org/magpi/raspberry-pi-4-specs-benchmarks/)最棒的是什么？基础价格保持不变。不过，你现在也可以花更多钱购买内存更大的升级型号，如果你喜欢安装所有 hass.io 附加组件，这可是件好事。
 
-Talking about Hass.io support, we've received ours and work to add support will start shortly 🚀. Since we're discussing Raspberry Pi's, can we talk SD cards really quick? Quality matters. When you buy SD Cards get the pro variants, preferably the ones that are [class A1](https://www.amazon.com/dp/B073JYVKNX) or, even better, [class A2](https://www.amazon.com/dp/B07G3GMRYF). The A stands for application and they are optimized for running apps, like Home Assistant.
+说到 Hass.io 支持，我们已经收到了我们的设备，添加支持的工作很快就会开始 🚀。既然聊到了 Raspberry Pi，能顺便快速聊聊 SD 卡吗？质量很重要。购买 SD 卡时请选择 pro 版本，最好是[class A1](https://www.amazon.com/dp/B073JYVKNX)级别，或者更好的[class A2](https://www.amazon.com/dp/B07G3GMRYF)级别。A 代表应用（application），它们针对运行应用程序进行了优化，比如 Home Assistant。
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">LOOK WHAT WE HAVE HERE 😍 <a href="https://t.co/HrEu1a272Y">pic.twitter.com/HrEu1a272Y</a></p>&mdash; Pascal Vizeli (@pvizeli) <a href="https://twitter.com/pvizeli/status/1143808786983006208?ref_src=twsrc%5Etfw">June 26, 2019</a>
 </blockquote>
 
-## RV Assistant
+## 房车上的 Assistant
 
-Home Assistant is not just limited to homes. Recently we had a boat owner on [Home Assistant podcast episode 48](https://hasspodcast.io/ha048/), and Home Assistant also powers recreational vehicles (RV) ([like this schoolbus](https://thisisthebus.com/our-tech-stack.html)).
+Home Assistant 不仅限于家庭。最近[Home Assistant 播客第 48 集](https://hasspodcast.io/ha048/)迎来了一位船主，而且 Home Assistant 也为休闲车（RV）提供动力（[比如这辆校车](https://thisisthebus.com/our-tech-stack.html)）。
 
-With this release, we're making integrating Home Assistant into moving vehicles so much easier. In the last release, we introduced support for the core config to be updated without restarting Home Assistant. This release brings it a step further and introduces a new service `homeassistant.set_location`. With this service, you can automatically change the location that Home Assistant is located. Once updated, it automatically updates all the things that rely on the location, like your sunset triggers and your current weather (only [Met][met docs] supported now).
+在本次发布中，我们将 Home Assistant 集成到移动车辆中变得容易得多。在上一个版本中，我们引入了无需重启 Home Assistant 即可更新核心配置的支持。本版本更进一步，引入了新的服务 `homeassistant.set_location`。通过这个服务，你可以自动更改 Home Assistant 所在的位置。更新后，它会自动更新所有依赖位置的内容，比如你的日落触发器和当前天气（目前仅支持 [Met][met docs]）。
 
-## AdGuard Home - local ad-and-tracker blocking
+## AdGuard Home - 本地广告和跟踪器拦截
 
-Here at Home Assistant, we're big fans of privacy and we're always working on improving it. So this brings us to [AdGuard](https://adguard.com/). AdGuard Home is a local DNS server that automatically blocks any device looking up a domain that is used to serve ads, spreads malware, or isn't appropriate for your kids. Thanks to [@frenck], starting release 0.95, it has a top-notch integration with Home Assistant:
+在 Home Assistant，我们是隐私的忠实拥护者，并且一直在努力改进它。所以这就引出了 [AdGuard](https://adguard.com/)。AdGuard Home 是一个本地 DNS 服务器，会自动阻止任何设备查询用于投放广告、传播恶意软件或不适合你孩子的域名。感谢 [@frenck]，从 0.95 版本开始，它与 Home Assistant 有了顶级的集成：
 
- - One-click install the AdGuard add-on from the [Community Hass.io Add-ons](https://github.com/hassio-addons/repository/blob/master/README.md).
- - Home Assistant automatically detects the Hass.io add-on and offers to set it up. (It works with standalone installs too, see the [AdGuard integration documentation][adguard docs] on how to configure it.)
- - DONE!
+ - 从[Community Hass.io Add-ons](https://github.com/hassio-addons/repository/blob/master/README.md)一键安装 AdGuard 附加组件。
+ - Home Assistant 会自动检测 Hass.io 附加组件并主动提供设置。（它也适用于独立安装，请参阅 [AdGuard 集成文档][adguard docs]了解如何配置。）
+ - 完成！
 
-One cool new feature: because parental control is now available as a switch, you can control AdGuard via Alexa and Google: "Hey Google, turn on parental control" 😲.
+一个很酷的新功能：由于家长控制现在可以作为开关使用，你可以通过 Alexa 和 Google 控制 AdGuard："Hey Google，打开家长控制" 😲。
 
 <p class='img'>
 <a href="https://youtu.be/IyoHpU8JxSs?t=6324">
 <img src='/images/blog/2019-06-release-95/frenck.png' alt='Screenshot of Frenck during his stream demoing AdGuard.'>
 </a>
-Frenck shows a demo of the AdGuard integration during his stream. <a href="https://youtu.be/IyoHpU8JxSs?t=6324">See the demo.</a>
+Frenck 在他的直播中演示了 AdGuard 集成。 <a href="https://youtu.be/IyoHpU8JxSs?t=6324">观看演示。</a>
 </p>
 
 ## Life360
 
-More goodies. Keep paying attention as we're not done yet. Also new in 0.95 is the [Life360 integration][life360 docs] thanks to the hard work by [@pnbruckner]. This integration started its life a little over 360 days ago [on the forums as a custom integration](https://community.home-assistant.io/t/life360-device-tracker-platform/52406) and has now become part of Home Assistant. Life360 is an app to allow friends or family members to share location with each other.
+还有更多好东西。请继续关注，我们还没讲完呢。0.95 中的另一个新功能是 [Life360 集成][life360 docs]，感谢 [@pnbruckner] 的辛勤工作。这个集成大约在 360 多天前[作为自定义集成在论坛上](https://community.home-assistant.io/t/life360-device-tracker-platform/52406)诞生，现在已成为 Home Assistant 的一部分。Life360 是一款允许朋友或家人之间共享位置的应用。
 
-If you are migrating from the custom integration, [please read the instructions](https://community.home-assistant.io/t/life360-device-tracker-platform/52406/1077).
+如果你正从自定义集成迁移，[请阅读说明](https://community.home-assistant.io/t/life360-device-tracker-platform/52406/1077)。
 
-## Improved Alexa integration
+## 改进的 Alexa 集成
 
-One more thing… This release improves the Home Assistant Link (formerly known as Home Assistant Cloud) Alexa integration. Just like Google Assistant, it is now possible to manage which entities are exposed to Amazon via the user interface. Alexa actually offers some cool features around this. Any change you make is instantly reflected inside Alexa. Add an entity? Control it instantly via Alexa.
+还有一件事……本版本改进了 Home Assistant Link（前身为 Home Assistant Cloud）的 Alexa 集成。就像 Google Assistant 一样，现在可以通过用户界面管理哪些实体暴露给 Amazon。Alexa 在这方面实际上提供了一些很酷的功能。你所做的任何更改都会立即反映在 Alexa 中。添加一个实体？立即通过 Alexa 控制它。
 
-However, we didn't stop there. The [manual installations of Alexa](/integrations/alexa.smart_home/#alexa-component-configuration) has had optional proactive state reporting since earlier this year, and this is now available for Home Assistant Link users too. If you choose to opt-in to this, every state change of your exposed entities is sent to Amazon as soon as they happen. It allows Amazon Echos with displays, to instantly reflect the state and allows you to create routines inside Amazon powered by your Home Assistant entities.
+不过，我们并没有止步于此。[手动安装的 Alexa](/integrations/alexa.smart_home/#alexa-component-configuration) 自今年年初以来就支持可选的主动状态报告，现在 Home Assistant Link 用户也可以使用此功能。如果你选择启用此功能，暴露实体的每次状态更改都会在发生时立即发送给 Amazon。这让带显示屏的 Amazon Echo 能够即时反映状态，并允许你使用 Home Assistant 实体在 Amazon 中创建例程。
 
 <div class="videoWrapper">
   <iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/8NfDr5lBcmQ" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 </div>
 
-## More icons available
+## 更多可用图标
 
-[Austin Andrews](https://twitter.com/templarian), the lead designer of Material Design Icons, informed us that Material Design Icons 3.7.95 has been released. It includes a handful of the top requested Home Assistant icons (and a total of 100 new icons!).
+Material Design Icons 的首席设计师 [Austin Andrews](https://twitter.com/templarian) 告诉我们，Material Design Icons 3.7.95 已经发布。它包含了几个 Home Assistant 用户最想要的图标（以及总共 100 个新图标！）。
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Released `v3.7.95` to NPM/CDN. 100 new icons! 🧙‍♂️ Preview: <a href="https://t.co/N02X3rnQ8N">https://t.co/N02X3rnQ8N</a> Read more: <a href="https://t.co/CHQ3TEdVM2">https://t.co/CHQ3TEdVM2</a> <a href="https://twitter.com/hashtag/MaterialDesign?src=hash&amp;ref_src=twsrc%5Etfw">#MaterialDesign</a> <a href="https://twitter.com/hashtag/OpenSource?src=hash&amp;ref_src=twsrc%5Etfw">#OpenSource</a> <a href="https://t.co/LlWy8RfFVu">pic.twitter.com/LlWy8RfFVu</a></p>&mdash; Material Icons (@MaterialIcons) <a href="https://twitter.com/MaterialIcons/status/1142474126004760576?ref_src=twsrc%5Etfw">June 22, 2019</a>
 </blockquote>
 
-## Noteworthy backward-incompatible changes
+## 值得注意的不向后兼容更改
 
-For the last couple of releases, we've been printing warnings if your configuration contained invalid slugs or extra keys. Starting with this release, these warnings are now errors. No procrastination anymore, you'll need to fix it now.
+在最近几个版本中，如果你的配置包含无效的 slug 或多余的键，我们都会打印警告。从本版本开始，这些警告现在变成了错误。不能再拖延了，你现在必须修复它们。
 
-We have also realized that the default database clean up task never automatically ran as intended. Instead of running every night, cleaning up your history so that it only contains the last 10 days, it never ran. Oopsie. We've fixed it in this release, so now the defaults kick in. Want to adjust how much history you want to retain? Check [the docs][recorder docs].
+我们还发现默认的数据库清理任务从未按预期自动运行。它本应每晚运行，清理你的历史记录使其只包含最近 10 天的数据，但它从未运行过。哎呀。我们已在本版本中修复了它，现在默认设置会生效。想调整要保留多少历史记录？请查看[文档][recorder docs]。
 
-## New Integrations
+## 新集成
 
-- Adds AdGuard Home integration ([@frenck] - [#24219]) ([adguard docs]) (new-integration)
-- SolarEdge Local Component ([@drobtravels] - [#23996]) ([solaredge_local docs]) (new-integration)
-- Google Cloud Platform component (TTS) ([@lufton] - [#23629]) ([google_cloud docs]) (new-integration)
-- Life360 integration ([@pnbruckner] - [#24227]) ([life360 docs]) (new-integration)
-- Adds integration for Plaato Airlock ([@JohNan] - [#23727]) ([plaato docs]) (new-integration)
-- Queensland bushfire alert feed platform ([@exxamalte] - [#24473]) ([qld_bushfire docs]) (new-integration)
-- Vlc telnet ([@rodripf] - [#24290]) ([vlc_telnet docs]) (beta fix) (new-integration)
+- 新增 AdGuard Home 集成（[@frenck] - [#24219]）（[adguard docs]）（new-integration）
+- SolarEdge 本地组件（[@drobtravels] - [#23996]）（[solaredge_local docs]）（new-integration）
+- Google Cloud Platform 组件（TTS）（[@lufton] - [#23629]）（[google_cloud docs]）（new-integration）
+- Life360 集成（[@pnbruckner] - [#24227]）（[life360 docs]）（new-integration）
+- 新增 Plaato Airlock 集成（[@JohNan] - [#23727]）（[plaato docs]）（new-integration）
+- 昆士兰丛林火灾警报 feed 平台（[@exxamalte] - [#24473]）（[qld_bushfire docs]）（new-integration）
+- Vlc telnet（[@rodripf] - [#24290]）（[vlc_telnet docs]）（beta fix）（new-integration）
 
-## New Platforms
+## 新平台
 
-- Add LCN scene platform ([@alengwenus] - [#24242]) ([lcn docs]) (new-platform)
-- Add Environment Canada weather, sensor, and camera platforms ([@michaeldavie] - [#21110]) ([environment_canada docs]) (new-platform)
-- Support for Salda Smarty XV/XP Ventilation Unit ([@z0mbieprocess] - [#21491]) ([smarty docs]) (new-platform)
-- Add support for ZHA door locks #2 ([@presslab-us] - [#24344]) ([zha docs]) (new-platform)
-- Somfy open api ([@tetienne] - [#19548]) ([somfy docs]) (new-platform)
-- Add APRS device tracker component ([@PhilRW] - [#22469]) ([aprs docs]) (new-platform)
-- Camera platform for buienradar imagery ([@ties] - [#23358]) ([buienradar docs]) (new-platform)
-- Add incomfort sensor and binary_sensor ([@zxdavb] - [#23812]) ([incomfort docs]) (new-platform)
-- Added ELV PCA 301 smart emeter switch ([@majuss] - [#23300]) ([elv docs]) (new-platform)
+- 新增 LCN 场景平台（[@alengwenus] - [#24242]）（[lcn docs]）（new-platform）
+- 新增 Environment Canada 天气、传感器和摄像头平台（[@michaeldavie] - [#21110]）（[environment_canada docs]）（new-platform）
+- 支持 Salda Smarty XV/XP 通风设备（[@z0mbieprocess] - [#21491]）（[smarty docs]）（new-platform）
+- 新增 ZHA 门锁支持 #2（[@presslab-us] - [#24344]）（[zha docs]）（new-platform）
+- Somfy 开放 API（[@tetienne] - [#19548]）（[somfy docs]）（new-platform）
+- 新增 APRS 设备跟踪器组件（[@PhilRW] - [#22469]）（[aprs docs]）（new-platform）
+- buienradar 图像的摄像头平台（[@ties] - [#23358]）（[buienradar docs]）（new-platform）
+- 新增 incomfort 传感器和 binary_sensor（[@zxdavb] - [#23812]）（[incomfort docs]）（new-platform）
+- 新增 ELV PCA 301 智能电表开关（[@majuss] - [#23300]）（[elv docs]）（new-platform）
 
 ## Release 0.95.1 - June 26
 
-- Fix life360 exception when no location provided ([@pnbruckner] - [#24777]) ([life360 docs])
-- Pubnub to 1.0.8 ([@w1ll1am23] - [#24781]) ([wink docs])
-- Catch uncaught Alexa error ([@balloob] - [#24785]) ([cloud docs])
+- 修复未提供位置时 life360 的异常（[@pnbruckner] - [#24777]）（[life360 docs]）
+- Pubnub 升级到 1.0.8（[@w1ll1am23] - [#24781]）（[wink docs]）
+- 捕获未捕获的 Alexa 错误（[@balloob] - [#24785]）（[cloud docs]）
 
 [#24777]: https://github.com/home-assistant/home-assistant/pull/24777
 [#24781]: https://github.com/home-assistant/home-assistant/pull/24781
@@ -112,12 +111,12 @@ We have also realized that the default database clean up task never automaticall
 
 ## Release 0.95.2 - June 28
 
-- Fix netatmo weatherstation setup error ([@cgtobi] - [#24788]) ([netatmo docs])
-- Update azure-pipelines-release.yml for Azure Pipelines ([@pvizeli] - [#24800])
-- Make sure entity config is never none ([@balloob] - [#24801]) ([google_assistant docs])
-- Bump ZHA quirks module ([@dmulcahey] - [#24802]) ([zha docs])
-- Fix another Life360 bug ([@pnbruckner] - [#24805]) ([life360 docs])
-- Fix calling empty script turn off ([@balloob] - [#24827]) ([script docs])
+- 修复 netatmo 气象站设置错误（[@cgtobi] - [#24788]）（[netatmo docs]）
+- 为 Azure Pipelines 更新 azure-pipelines-release.yml（[@pvizeli] - [#24800]）
+- 确保实体配置永不为 none（[@balloob] - [#24801]）（[google_assistant docs]）
+- 升级 ZHA quirks 模块（[@dmulcahey] - [#24802]）（[zha docs]）
+- 修复另一个 Life360 bug（[@pnbruckner] - [#24805]）（[life360 docs]）
+- 修复调用空脚本关闭的问题（[@balloob] - [#24827]）（[script docs]）
 
 [#24788]: https://github.com/home-assistant/home-assistant/pull/24788
 [#24800]: https://github.com/home-assistant/home-assistant/pull/24800
@@ -138,7 +137,7 @@ We have also realized that the default database clean up task never automaticall
 
 ## Release 0.95.3 - June 28
 
-- Alexa sync state report ([@balloob] - [#24835]) ([cloud docs])
+- Alexa 同步状态报告（[@balloob] - [#24835]）（[cloud docs]）
 
 [#24835]: https://github.com/home-assistant/home-assistant/pull/24835
 [@balloob]: https://github.com/balloob
@@ -146,8 +145,8 @@ We have also realized that the default database clean up task never automaticall
 
 ## Release 0.95.4 - June 28
 
-- Improve autodiscovered yeelights model detection ([@zewelor] - [#24671]) ([yeelight docs])
-- Guard for None entity config ([@balloob] - [#24838]) ([alexa docs]) ([cloud docs])
+- 改进自动发现的 yeelights 型号检测（[@zewelor] - [#24671]）（[yeelight docs]）
+- 防护 None 实体配置（[@balloob] - [#24838]）（[alexa docs]）（[cloud docs]）
 
 [#24671]: https://github.com/home-assistant/home-assistant/pull/24671
 [#24838]: https://github.com/home-assistant/home-assistant/pull/24838
@@ -157,255 +156,255 @@ We have also realized that the default database clean up task never automaticall
 [cloud docs]: /integrations/cloud/
 [yeelight docs]: /integrations/yeelight/
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或者加入我们的[聊天](https://discord.gg/home-assistant)。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的更改
 
-- No longer allow invalid slugs or extra keys ([@balloob] - [#24176]) (breaking change)
-- Add service for adding event to google component ([@isabellaalstrom] - [#22473]) ([google docs]) (breaking change)
-- Remove deprecated AlarmControlPanel ([@SukramJ] - [#24322]) ([homematicip_cloud docs]) (breaking change)
-- Remove attribute lowBat ([@SukramJ] - [#24323]) ([homematicip_cloud docs]) (breaking change)
-- Remove binary sensors for ZHA remotes and controllers ([@dmulcahey] - [#24370]) ([zha docs]) (breaking change)
-- Restore automation last_triggered with initial_state override ([@frenck] - [#24400]) ([automation docs]) (breaking change)
-- Fix recorder defaults ([@balloob] - [#24399]) ([recorder docs]) (breaking change)
-- Uber API is going away on June 13, 2019, remove component ([@robbiet480] - [#24468]) (breaking change)
-- Add Linky sensors : yesterday + months + years ([@Quentame] - [#23726]) (breaking change)
-- Position is reversed for horizontal awnings ([@kbickar] - [#23257]) ([tahoma docs]) (breaking change)
-- Remove conversation from default config ([@balloob] - [#24515]) ([default_config docs]) (breaking change)
-- Added name to sensors ([@cliffordwhansen] - [#24525]) ([synologydsm docs]) (breaking change)
-- Battery attribute & accuracy filter ([@GoNzCiD] - [#24277]) ([traccar docs]) (breaking change)
-- Added percent to the disk,memory and swap percent labels ([@cliffordwhansen] - [#24575]) ([glances docs]) (breaking change)
-- Save cached logi_circle tokens in config folder ([@evanjd] - [#24726]) ([logi_circle docs]) (breaking change) (beta fix)
+- 不再允许无效的 slug 或多余的键（[@balloob] - [#24176]）（breaking change）
+- 为 google 组件添加添加事件的服务（[@isabellaalstrom] - [#22473]）（[google docs]）（breaking change）
+- 移除已弃用的 AlarmControlPanel（[@SukramJ] - [#24322]）（[homematicip_cloud docs]）（breaking change）
+- 移除 lowBat 属性（[@SukramJ] - [#24323]）（[homematicip_cloud docs]）（breaking change）
+- 移除 ZHA 遥控器和控制器的二进制传感器（[@dmulcahey] - [#24370]）（[zha docs]）（breaking change）
+- 使用 initial_state 覆盖恢复自动化 last_triggered（[@frenck] - [#24400]）（[automation docs]）（breaking change）
+- 修复 recorder 默认值（[@balloob] - [#24399]）（[recorder docs]）（breaking change）
+- Uber API 将于 2019 年 6 月 13 日下线，移除组件（[@robbiet480] - [#24468]）（breaking change）
+- 新增 Linky 传感器：昨天 + 月 + 年（[@Quentame] - [#23726]）（breaking change）
+- 水平遮阳篷的位置已反转（[@kbickar] - [#23257]）（[tahoma docs]）（breaking change）
+- 从默认配置中移除 conversation（[@balloob] - [#24515]）（[default_config docs]）（breaking change）
+- 为传感器添加名称（[@cliffordwhansen] - [#24525]）（[synologydsm docs]）（breaking change）
+- 电池属性和精度过滤器（[@GoNzCiD] - [#24277]）（[traccar docs]）（breaking change）
+- 为磁盘、内存和交换分区的百分比标签添加 percent（[@cliffordwhansen] - [#24575]）（[glances docs]）（breaking change）
+- 将缓存的 logi_circle 令牌保存在配置文件夹中（[@evanjd] - [#24726]）（[logi_circle docs]）（breaking change）（beta fix）
 
-## Beta Fixes
+## Beta 修复
 
-- Vlc telnet ([@rodripf] - [#24290]) ([vlc_telnet docs]) (beta fix) (new-integration)
-- Fix device tracker see for entity registry entities ([@MartinHjelmare] - [#24633]) ([device_tracker docs]) (beta fix)
-- Bump ZHA dependencies. ([@Adminiuga] - [#24637]) ([zha docs]) (beta fix)
-- Update LIFX brightness during long transitions ([@amelchio] - [#24653]) ([lifx docs]) (beta fix)
-- Upgrade blinkpy==0.14.1 for startup bugfix ([@fronzbot] - [#24656]) ([blink docs]) (beta fix)
-- Warn when user tries run custom config flow ([@balloob] - [#24657]) (beta fix)
-- Bump pysmartthings ([@andrewsayre] - [#24659]) ([smartthings docs]) (beta fix)
-- Prefere binary with wheels ([@pvizeli] - [#24669]) (beta fix)
-- Allow extra js modules to be included in frontend ([@thomasloven] - [#24675]) ([frontend docs]) (beta fix)
-- Fix time expression parsing ([@amelchio] - [#24696]) (beta fix)
-- ZHA fix device type mappings ([@dmulcahey] - [#24699]) ([zha docs]) (beta fix)
-- Bump version pyatmo to 2.0.1 ([@cgtobi] - [#24703]) ([netatmo docs]) (beta fix)
-- Extend websocket method usage to port 8002 in Samsung TV media player ([@2sheds] - [#24716]) ([samsungtv docs]) (beta fix)
-- Update ZHA dependencies ([@dmulcahey] - [#24718]) ([zha docs]) (beta fix)
-- Add show_as_state options to Life360 ([@pnbruckner] - [#24725]) ([life360 docs]) (beta fix)
-- Save cached logi_circle tokens in config folder ([@evanjd] - [#24726]) ([logi_circle docs]) (breaking change) (beta fix)
-- Update ZHA dependencies. ([@Adminiuga] - [#24736]) ([zha docs]) (beta fix)
-- AdGuard to update entry ([@balloob] - [#24737]) ([adguard docs]) (beta fix)
-- Update pysonos to 0.0.17 ([@amelchio] - [#24740]) ([sonos docs]) (beta fix)
-- Clean up Google Config ([@balloob] - [#24663]) ([cloud docs]) ([google_assistant docs]) (beta fix)
-- Fix locative device update ([@MartinHjelmare] - [#24744]) ([locative docs]) (beta fix)
-- Improve Alexa error handling ([@balloob] - [#24745]) ([alexa docs]) ([cloud docs]) ([websocket_api docs]) (beta fix)
-- Bump pyatmo to v2.1.0 ([@cgtobi] - [#24724]) ([netatmo docs]) (beta fix)
-- Handle timeouts gracefully ([@cgtobi] - [#24752]) ([netatmo docs]) (beta fix)
-- Update Waze route dependency to 0.10 ([@johntdyer] - [#24754]) ([waze_travel_time docs]) (beta fix)
-- Ignore duplicate tradfri discovery ([@balloob] - [#24759]) ([tradfri docs]) (beta fix)
-- Return correct name for met.no ([@Danielhiversen] - [#24763]) ([met docs]) (beta fix)
+- Vlc telnet（[@rodripf] - [#24290]）（[vlc_telnet docs]）（beta fix）（new-integration）
+- 修复实体注册表实体的设备跟踪器 see（[@MartinHjelmare] - [#24633]）（[device_tracker docs]）（beta fix）
+- 升级 ZHA 依赖。（[@Adminiuga] - [#24637]）（[zha docs]）（beta fix）
+- 在长过渡期间更新 LIFX 亮度（[@amelchio] - [#24653]）（[lifx docs]）（beta fix）
+- 升级 blinkpy==0.14.1 修复启动 bug（[@fronzbot] - [#24656]）（[blink docs]）（beta fix）
+- 用户尝试运行自定义配置流程时发出警告（[@balloob] - [#24657]）（beta fix）
+- 升级 pysmartthings（[@andrewsayre] - [#24659]）（[smartthings docs]）（beta fix）
+- 优先使用带 wheel 的二进制文件（[@pvizeli] - [#24669]）（beta fix）
+- 允许在前端中包含额外的 js 模块（[@thomasloven] - [#24675]）（[frontend docs]）（beta fix）
+- 修复时间表达式解析（[@amelchio] - [#24696]）（beta fix）
+- ZHA 修复设备类型映射（[@dmulcahey] - [#24699]）（[zha docs]）（beta fix）
+- 将 pyatmo 版本升级到 2.0.1（[@cgtobi] - [#24703]）（[netatmo docs]）（beta fix）
+- 将 websocket 方法使用扩展到 Samsung TV 媒体播放器的端口 8002（[@2sheds] - [#24716]）（[samsungtv docs]）（beta fix）
+- 更新 ZHA 依赖（[@dmulcahey] - [#24718]）（[zha docs]）（beta fix）
+- 为 Life360 添加 show_as_state 选项（[@pnbruckner] - [#24725]）（[life360 docs]）（beta fix）
+- 将缓存的 logi_circle 令牌保存在配置文件夹中（[@evanjd] - [#24726]）（[logi_circle docs]）（breaking change）（beta fix）
+- 更新 ZHA 依赖。（[@Adminiuga] - [#24736]）（[zha docs]）（beta fix）
+- AdGuard 更新条目（[@balloob] - [#24737]）（[adguard docs]）（beta fix）
+- 将 pysonos 更新到 0.0.17（[@amelchio] - [#24740]）（[sonos docs]）（beta fix）
+- 清理 Google 配置（[@balloob] - [#24663]）（[cloud docs]）（[google_assistant docs]）（beta fix）
+- 修复 locative 设备更新（[@MartinHjelmare] - [#24744]）（[locative docs]）（beta fix）
+- 改进 Alexa 错误处理（[@balloob] - [#24745]）（[alexa docs]）（[cloud docs]）（[websocket_api docs]）（beta fix）
+- 将 pyatmo 升级到 v2.1.0（[@cgtobi] - [#24724]）（[netatmo docs]）（beta fix）
+- 优雅地处理超时（[@cgtobi] - [#24752]）（[netatmo docs]）（beta fix）
+- 将 Waze 路线依赖更新到 0.10（[@johntdyer] - [#24754]）（[waze_travel_time docs]）（beta fix）
+- 忽略重复的 tradfri 发现（[@balloob] - [#24759]）（[tradfri docs]）（beta fix）
+- 为 met.no 返回正确的名称（[@Danielhiversen] - [#24763]）（[met docs]）（beta fix）
 
-## All changes
+## 所有更改
 
-- Update pysonos to 0.0.14 ([@amelchio] - [#24185]) ([sonos docs])
-- upgrade broadlink library, Use cryptography instead of pycryptodome ([@Danielhiversen] - [#24186]) ([broadlink docs])
-- danielhiversen as codeowner for yr ([@Danielhiversen] - [#24189])
-- No longer allow invalid slugs or extra keys ([@balloob] - [#24176]) (breaking change)
-- Update azure-pipelines.yml for check version ([@pvizeli] - [#24194])
-- Update Tibber library ([@Danielhiversen] - [#24192]) ([tibber docs])
-- :pencil2: Corrects incorrect command in hassfest ([@frenck] - [#24188])
-- Fix ESPHome config flow with invalid config entry ([@OttoWinter] - [#24213]) ([esphome docs])
-- Add control of Amcrest indicator light ([@pnbruckner] - [#23986]) ([amcrest docs])
-- ZHA requirements version bump. ([@Adminiuga] - [#24228]) ([zha docs])
-- Bump pychromecast ([@soldag] - [#24234]) ([cast docs])
-- Round Awair sensor values ([@danielsjf] - [#24093]) ([awair docs])
-- Sense update ([@kbickar] - [#24220]) ([sense docs])
-- fix gitlab_ci sad icon ([@Emilv2] - [#24241]) ([gitlab_ci docs])
-- Add details to triggered state for total connect alarms ([@austinmroczek] - [#24106]) ([totalconnect docs])
-- Bump python-velbus version for velbus component ([@Cereal2nd] - [#24226]) ([velbus docs])
-- Adds AdGuard Home integration ([@frenck] - [#24219]) ([adguard docs]) (new-integration)
-- Fix typo in integration component ([@Emilv2] - [#24250]) ([integration docs])
-- Replace pyunifi with aiounifi in UniFi device tracker ([@Kane610] - [#24149]) ([unifi docs])
-- Add service for adding event to google component ([@isabellaalstrom] - [#22473]) ([google docs]) (breaking change)
-- Remove icon() ([@fabaff] - [#24280]) ([meteoalarm docs])
-- Split devices of nodes with multiple instances ([@Swamp-Ig] - [#24032]) ([zwave docs])
-- Update pyvera to 0.3.1 for alert support ([@brandond] - [#24289]) ([vera docs])
-- Expose specific device_class for Velux covers ([@gibman] - [#24279]) ([velux docs])
-- Change meteoalertapi to version 0.1.3 ([@rolfberkenbosch] - [#24307]) ([meteoalarm docs])
-- Upgrade pytest and -cov ([@scop] - [#24258])
-- Add LCN scene platform ([@alengwenus] - [#24242]) ([lcn docs]) (new-platform)
-- Add support for learning new commands ([@felipediel] - [#23888]) ([remote docs])
-- Upgrade to newer version of rflink with improve error handling on incoming data. ([@aequitas] - [#24263]) ([rflink docs])
-- SolarEdge Local Component ([@drobtravels] - [#23996]) ([solaredge_local docs]) (new-integration)
-- Push to version 0.7.9 of denonavr ([@scarface-4711] - [#24260]) ([denonavr docs])
-- Bump simplipy to 3.4.2 ([@bachya] - [#24326]) ([simplisafe docs])
-- Meteofrance fix 24244 ([@victorcerutti] - [#24315]) ([meteo_france docs])
-- Only update media icon when necessary ([@jjlawren] - [#24324]) ([webostv docs])
-- components/cover: Typo in docstring. ([@andre-richter] - [#24329]) ([cover docs])
-- Add exception handling for Netatmo climate ([@cgtobi] - [#24311]) ([netatmo docs])
-- Remove deprecated AlarmControlPanel ([@SukramJ] - [#24322]) ([homematicip_cloud docs]) (breaking change)
-- Use node descriptor from Zigpy for ZHA ([@dmulcahey] - [#24316]) ([zha docs])
-- Add abbreviation for light template variable names ([@bieniu] - [#24336]) ([mqtt docs])
-- Remove attribute lowBat ([@SukramJ] - [#24323]) ([homematicip_cloud docs]) (breaking change)
-- Don't load last_checkpoint if shipment is pending ([@davidbb] - [#24301]) ([aftership docs])
-- UPgrade youtube_dl to 2019.05.20 ([@fabaff] - [#24347]) ([media_extractor docs])
-- Add new movement type "actively" of the Xiaomi Vibration Sensor ([@syssi] - [#24334]) ([xiaomi_aqara docs])
-- Fix set_cover_position of the xiaomi_aqara cover for LAN protocol v2 ([@syssi] - [#24333]) ([xiaomi_aqara docs])
-- Add Environment Canada weather, sensor, and camera platforms ([@michaeldavie] - [#21110]) ([environment_canada docs]) (new-platform)
-- Google Cloud Platform component (TTS) ([@lufton] - [#23629]) ([google_cloud docs]) (new-integration)
-- Add Streamlabs Water Monitor ([@cpopp] - [#21205]) ([streamlabswater docs])
-- ebusd: added check for monitored conditions validity within correct circuit ([@danielkucera] - [#22461]) ([ebusd docs])
-- Bring the Sisyphus integration to silver quality ([@jkeljo] - [#22457]) ([sisyphus docs])
-- Support for Salda Smarty XV/XP Ventilation Unit ([@z0mbieprocess] - [#21491]) ([smarty docs]) (new-platform)
-- Bump to pypck==0.6.1 ([@alengwenus] - [#24356]) ([lcn docs])
-- Add templating to MQTT Cover tilt_status ([@tommyjlong] - [#24355]) ([mqtt docs])
-- Upgrade ruamel.yaml to 0.15.97 ([@fabaff] - [#24350])
-- Bump regenmaschine to 1.5.1 ([@bachya] - [#24358]) ([rainmachine docs])
-- Life360 integration ([@pnbruckner] - [#24227]) ([life360 docs]) (new-integration)
-- Refactor Waze Travel Time & Update Requirements ([@Petro31] - [#22428]) ([waze_travel_time docs])
-- Update pyhomematic ([@danielperna84] - [#24368]) ([homematic docs])
-- Add service to update core location ([@balloob] - [#24328]) ([homeassistant docs])
-- Fix ZHA battery level when value is reported via signal ([@dmulcahey] - [#24371]) ([zha docs])
-- Remove binary sensors for ZHA remotes and controllers ([@dmulcahey] - [#24370]) ([zha docs]) (breaking change)
-- Add support for ZHA door locks #2 ([@presslab-us] - [#24344]) ([zha docs]) (new-platform)
-- Upgrade discord.py to 1.1.1 ([@fabaff] - [#24375]) ([discord docs])
-- Upgrade Mastodon.py to 1.4.3 ([@fabaff] - [#24374]) ([mastodon docs])
-- Add shuffle support for itunes component ([@kvanhoorn] - [#24319]) ([itunes docs])
-- Fixed wrong setpoint value on startup when climate was previously turned off ([@alengwenus] - [#24377]) ([lcn docs])
-- Add ATTR_FORECAST_PRECIPITATION option ([@rolfberkenbosch] - [#24308]) ([buienradar docs])
-- Provide an option for the DD-WRT device tracker to include non-wireless devices ([@Klikini] - [#24259]) ([ddwrt docs])
-- Add for option for template triggers ([@pnbruckner] - [#24330]) ([automation docs])
-- Improve amcrest error handling and bump amcrest package to 1.5.3 ([@pnbruckner] - [#24262]) ([amcrest docs])
-- Improve boolean validator ([@Swamp-Ig] - [#24294])
-- add device class to sensors ([@dmulcahey] - [#24373]) ([zha docs])
-- Fixes linter warning in ZHA sensor ([@frenck] - [#24406]) ([zha docs])
-- Use loose version ([@balloob] - [#24394])
-- Restore automation last_triggered with initial_state override ([@frenck] - [#24400]) ([automation docs]) (breaking change)
-- Fix recorder defaults ([@balloob] - [#24399]) ([recorder docs]) (breaking change)
-- Minor improvements to automation test suite ([@frenck] - [#24424])
-- Upgrade broadlink library ([@Danielhiversen] - [#24450]) ([broadlink docs])
-- Upgrade ambiclimate library ([@Danielhiversen] - [#24449]) ([ambiclimate docs])
-- Rename via_hub to via_device ([@Swamp-Ig] - [#24360])
-- Remove frequest asuswrt log spam ([@jwater7] - [#24448]) ([asuswrt docs])
-- Publish test results ([@pvizeli] - [#24460])
-- Life360: Fix config entry handling for accounts imported from configuration ([@pnbruckner] - [#24455]) ([life360 docs])
-- Add default config to constaint file ([@balloob] - [#24423])
-- Add websock command to query device for triggers ([@emontnemery] - [#24044]) ([automation docs]) ([light docs])
-- Uber API is going away on June 13, 2019, remove component ([@robbiet480] - [#24468]) (breaking change)
-- Use met.no instead of yr.no in default config ([@thomasloven] - [#24470])
-- Bump pyubee to 0.7 to support more models ([@mzdrale] - [#24477])
-- Somfy open api ([@tetienne] - [#19548]) ([somfy docs]) (new-platform)
-- Add APRS device tracker component ([@PhilRW] - [#22469]) ([aprs docs]) (new-platform)
-- Add Linky sensors : yesterday + months + years ([@Quentame] - [#23726]) (breaking change)
-- Add attributs and fix lightlevel inconsistency for LightLevel sensor ([@Cyr-ius] - [#24439]) ([hue docs])
-- Support ZLO device types to support newer Zigbee devices in ZHA ([@jurriaan] - [#24429]) ([zha docs])
-- Camera platform for buienradar imagery ([@ties] - [#23358]) ([buienradar docs]) (new-platform)
-- Position is reversed for horizontal awnings ([@kbickar] - [#23257]) ([tahoma docs]) (breaking change)
-- Fix aprs imports ([@amelchio] - [#24485]) ([aprs docs])
-- Version bump for toonapilib to include new API call for fetching thermostat states, which was sometimes missing causing errors in the library ([@reinder83] - [#24459]) ([toon docs])
-- remove docs from config entries file [skip ci] ([@balloob] - [#24488])
-- Bump adguardhome to 0.2.1 ([@frenck] - [#24486]) ([adguard docs])
-- Add Cast discovery to manifest ([@balloob] - [#24504]) ([cast docs]) ([discovery docs])
-- Bump pyatmo to 2.00 ([@cgtobi] - [#24505]) ([netatmo docs])
-- Migrate HEOS discovery to manifest ([@balloob] - [#24508]) ([discovery docs]) ([heos docs])
-- Bumping Keenetic NDMS2 client to 0.0.8 ([@foxel] - [#24469]) ([keenetic_ndms2 docs])
-- Update DelugeClient to 1.7.1 ([@GuyKh] - [#24518]) ([deluge docs])
-- Clean up Alexa smart home code ([@balloob] - [#24514]) ([alexa docs]) ([cloud docs])
-- Remove conversation from default config ([@balloob] - [#24515]) ([default_config docs]) (breaking change)
-- Refactor yeelight code ([@zewelor] - [#22547]) ([yeelight docs])
-- Migrate Sonos discovery to manifest ([@balloob] - [#24507]) ([discovery docs]) ([sonos docs])
-- Cloud: allow managing Alexa entities via UI ([@balloob] - [#24522]) ([alexa docs]) ([cloud docs])
-- WIP Ps4 Convert entity to Async / Fix entity name changing ([@ktnrg45] - [#24101]) ([ps4 docs])
-- deCONZ - Change attribute Watts to W ([@Kane610] - [#24535]) ([deconz docs])
-- Improve stability of netatmo sensor ([@Danielhiversen] - [#24190]) ([netatmo docs])
-- Update meteoalertapi to 0.1.5 ([@rolfberkenbosch] - [#24528]) ([meteoalarm docs])
-- PS4 bump to 0.8.3 ([@ktnrg45] - [#24527]) ([ps4 docs])
-- Pyyaml5.1 ([@BackSlasher] - [#24529])
-- Added name to sensors ([@cliffordwhansen] - [#24525]) ([synologydsm docs]) (breaking change)
-- Update requirement version and add switcher_kis services ([@TomerFi] - [#23477]) ([switcher_kis docs])
-- Flux switch ([@Swamp-Ig] - [#24542])
-- UniFi simplify update ([@Kane610] - [#24304]) ([unifi docs])
-- Fix incomfort issue #24478 & bump client ([@zxdavb] - [#24548]) ([incomfort docs])
-- Handle stacktrace when rtorrent host is unreachable ([@mafrosis] - [#24541]) ([rtorrent docs])
-- Fix a bug with Ambient PWS reconnection ([@bachya] - [#24540]) ([ambient_station docs])
-- Update __init__.py ([@lundan] - [#24553]) ([nissan_leaf docs])
-- Update ambiclimate library ([@Danielhiversen] - [#24562]) ([ambiclimate docs])
-- Misc. ZHA enhancements ([@dmulcahey] - [#24559]) ([zha docs])
-- Update pysonos to 0.0.15 ([@amelchio] - [#24565]) ([sonos docs])
-- Whitelist yeelight predefined effects per device type ([@zewelor] - [#24544]) ([yeelight docs])
-- Battery attribute & accuracy filter ([@GoNzCiD] - [#24277]) ([traccar docs]) (breaking change)
-- Bump androidtv to 0.0.16 ([@JeffLIrion] - [#24576]) ([androidtv docs])
-- Added percent to the disk,memory and swap percent labels ([@cliffordwhansen] - [#24575]) ([glances docs]) (breaking change)
-- SMA sensor: Add optional path ([@kellerza] - [#24558]) ([sma docs])
-- Fix geniushub issue #24530 (via a client bump) & handle edge cases ([@zxdavb] - [#24546]) ([geniushub docs])
-- Add sensitivity and sensitvity_max attributs for binary sensor ([@Cyr-ius] - [#24438]) ([hue docs])
-- Cloud: Add Alexa report state ([@balloob] - [#24536]) ([alexa docs]) ([cloud docs])
-- Added toggle service to covers ([@kbickar] - [#23198]) ([cover docs])
-- Added invert_percent configuration for zwave rollershutter ([@tommasomarchionni] - [#23101]) ([zwave docs])
-- Add code_arm_required to manual alarm with MQTT ([@JumpMaster] - [#22641]) ([manual_mqtt docs])
-- Add code_arm_required to manual alarm ([@JumpMaster] - [#22618]) ([demo docs]) ([manual docs])
-- Add source selection to Samsung TV media player ([@escoand] - [#22612]) ([samsungtv docs])
-- Fix alarm control panel tests ([@balloob] - [#24586])
-- Adds integration for Plaato Airlock ([@JohNan] - [#23727]) ([plaato docs]) (new-integration)
-- Fix honeywell issue #18932 ([@zxdavb] - [#24402]) ([honeywell docs])
-- Bump base Somfy MyLink library version ([@bendews] - [#24587]) ([somfy_mylink docs])
-- Better pairing for Xiaomi devices in ZHA ([@dmulcahey] - [#24564]) ([zha docs])
-- ESPHome config flow only connect when needed ([@OttoWinter] - [#24593]) ([esphome docs])
-- ESPHome load platforms lazily ([@OttoWinter] - [#24594]) ([esphome docs])
-- Add ESPHome event generation and user-defined service array support ([@OttoWinter] - [#24595]) ([esphome docs])
-- Fix validator for lcn.send_keys service ([@alengwenus] - [#24580]) ([lcn docs])
-- Cloud: Make sure on_connect forwards platform only once ([@balloob] - [#24582]) ([cloud docs])
-- Add config entry for Met.no ([@bachya] - [#24608]) ([met docs])
-- Notify Alexa when exposed entities change ([@balloob] - [#24609]) ([alexa docs]) ([cloud docs])
-- Update pysonos to 0.0.16 ([@amelchio] - [#24607]) ([sonos docs])
-- check for None state in broadlink ([@Danielhiversen] - [#24589]) ([broadlink docs])
-- Queensland bushfire alert feed platform ([@exxamalte] - [#24473]) ([qld_bushfire docs]) (new-integration)
-- Add incomfort sensor and binary_sensor ([@zxdavb] - [#23812]) ([incomfort docs]) (new-platform)
-- Add support for opencv wheels ([@pvizeli] - [#24620]) ([opencv docs])
-- tellstick: Add socat to package dependencies ([@torarnv] - [#24531])
-- Tolerance configuration for dlib_face_identify ([@gonzalezcalleja] - [#24497]) ([dlib_face_identify docs])
-- Fix sending update when not logged in ([@balloob] - [#24624]) ([cloud docs])
-- Uses signal dispatcher to invoke state update ([@JohNan] - [#24627]) ([plaato docs])
-- Add weather alert sensor to meteo france component ([@oncleben31] - [#23128]) ([meteo_france docs])
-- Set up Met during onboarding ([@balloob] - [#24622]) ([met docs]) ([onboarding docs])
-- Added ELV PCA 301 smart emeter switch ([@majuss] - [#23300]) ([elv docs]) (new-platform)
-- Vlc telnet ([@rodripf] - [#24290]) ([vlc_telnet docs]) (beta fix) (new-integration)
-- Fix device tracker see for entity registry entities ([@MartinHjelmare] - [#24633]) ([device_tracker docs]) (beta fix)
-- Bump ZHA dependencies. ([@Adminiuga] - [#24637]) ([zha docs]) (beta fix)
-- Update LIFX brightness during long transitions ([@amelchio] - [#24653]) ([lifx docs]) (beta fix)
-- Upgrade blinkpy==0.14.1 for startup bugfix ([@fronzbot] - [#24656]) ([blink docs]) (beta fix)
-- Warn when user tries run custom config flow ([@balloob] - [#24657]) (beta fix)
-- Bump pysmartthings ([@andrewsayre] - [#24659]) ([smartthings docs]) (beta fix)
-- Prefere binary with wheels ([@pvizeli] - [#24669]) (beta fix)
-- Allow extra js modules to be included in frontend ([@thomasloven] - [#24675]) ([frontend docs]) (beta fix)
-- Fix time expression parsing ([@amelchio] - [#24696]) (beta fix)
-- ZHA fix device type mappings ([@dmulcahey] - [#24699]) ([zha docs]) (beta fix)
-- Bump version pyatmo to 2.0.1 ([@cgtobi] - [#24703]) ([netatmo docs]) (beta fix)
-- Extend websocket method usage to port 8002 in Samsung TV media player ([@2sheds] - [#24716]) ([samsungtv docs]) (beta fix)
-- Update ZHA dependencies ([@dmulcahey] - [#24718]) ([zha docs]) (beta fix)
-- Add show_as_state options to Life360 ([@pnbruckner] - [#24725]) ([life360 docs]) (beta fix)
-- Save cached logi_circle tokens in config folder ([@evanjd] - [#24726]) ([logi_circle docs]) (breaking change) (beta fix)
-- Update ZHA dependencies. ([@Adminiuga] - [#24736]) ([zha docs]) (beta fix)
-- AdGuard to update entry ([@balloob] - [#24737]) ([adguard docs]) (beta fix)
-- Update pysonos to 0.0.17 ([@amelchio] - [#24740]) ([sonos docs]) (beta fix)
-- Clean up Google Config ([@balloob] - [#24663]) ([cloud docs]) ([google_assistant docs]) (beta fix)
-- Fix locative device update ([@MartinHjelmare] - [#24744]) ([locative docs]) (beta fix)
-- Improve Alexa error handling ([@balloob] - [#24745]) ([alexa docs]) ([cloud docs]) ([websocket_api docs]) (beta fix)
-- Bump pyatmo to v2.1.0 ([@cgtobi] - [#24724]) ([netatmo docs]) (beta fix)
-- Handle timeouts gracefully ([@cgtobi] - [#24752]) ([netatmo docs]) (beta fix)
-- Update Waze route dependency to 0.10 ([@johntdyer] - [#24754]) ([waze_travel_time docs]) (beta fix)
-- Ignore duplicate tradfri discovery ([@balloob] - [#24759]) ([tradfri docs]) (beta fix)
-- Return correct name for met.no ([@Danielhiversen] - [#24763]) ([met docs]) (beta fix)
+- 将 pysonos 更新到 0.0.14（[@amelchio] - [#24185]）（[sonos docs]）
+- 升级 broadlink 库，使用 cryptography 代替 pycryptodome（[@Danielhiversen] - [#24186]）（[broadlink docs]）
+- danielhiversen 成为 yr 的代码所有者（[@Danielhiversen] - [#24189]）
+- 不再允许无效的 slug 或多余的键（[@balloob] - [#24176]）（breaking change）
+- 更新 azure-pipelines.yml 以检查版本（[@pvizeli] - [#24194]）
+- 更新 Tibber 库（[@Danielhiversen] - [#24192]）（[tibber docs]）
+- :pencil2: 修正 hassfest 中错误的命令（[@frenck] - [#24188]）
+- 修复配置条目无效时 ESPHome 配置流程的问题（[@OttoWinter] - [#24213]）（[esphome docs]）
+- 新增 Amcrest 指示灯控制（[@pnbruckner] - [#23986]）（[amcrest docs]）
+- ZHA 依赖版本升级。（[@Adminiuga] - [#24228]）（[zha docs]）
+- 升级 pychromecast（[@soldag] - [#24234]）（[cast docs]）
+- 对 Awair 传感器数值进行四舍五入（[@danielsjf] - [#24093]）（[awair docs]）
+- Sense 更新（[@kbickar] - [#24220]）（[sense docs]）
+- 修复 gitlab_ci 悲伤图标（[@Emilv2] - [#24241]）（[gitlab_ci docs]）
+- 为 totalconnect 报警器的触发状态添加详细信息（[@austinmroczek] - [#24106]）（[totalconnect docs]）
+- 为 velbus 组件升级 python-velbus 版本（[@Cereal2nd] - [#24226]）（[velbus docs]）
+- 新增 AdGuard Home 集成（[@frenck] - [#24219]）（[adguard docs]）（new-integration）
+- 修复集成组件中的拼写错误（[@Emilv2] - [#24250]）（[integration docs]）
+- 在 UniFi 设备跟踪器中用 aiounifi 替换 pyunifi（[@Kane610] - [#24149]）（[unifi docs]）
+- 为 google 组件添加添加事件的服务（[@isabellaalstrom] - [#22473]）（[google docs]）（breaking change）
+- 移除 icon()（[@fabaff] - [#24280]）（[meteoalarm docs]）
+- 拆分具有多个实例的节点的设备（[@Swamp-Ig] - [#24032]）（[zwave docs]）
+- 更新 pyvera 到 0.3.1 以支持警报（[@brandond] - [#24289]）（[vera docs]）
+- 为 Velux 窗帘暴露特定的 device_class（[@gibman] - [#24279]）（[velux docs]）
+- 将 meteoalertapi 更改为 0.1.3 版本（[@rolfberkenbosch] - [#24307]）（[meteoalarm docs]）
+- 升级 pytest 和 -cov（[@scop] - [#24258]）
+- 新增 LCN 场景平台（[@alengwenus] - [#24242]）（[lcn docs]）（new-platform）
+- 新增学习新命令的支持（[@felipediel] - [#23888]）（[remote docs]）
+- 升级到更新版本的 rflink，改进对传入数据的错误处理。（[@aequitas] - [#24263]）（[rflink docs]）
+- SolarEdge 本地组件（[@drobtravels] - [#23996]）（[solaredge_local docs]）（new-integration）
+- 推送 denonavr 到 0.7.9 版本（[@scarface-4711] - [#24260]）（[denonavr docs]）
+- 将 simplipy 升级到 3.4.2（[@bachya] - [#24326]）（[simplisafe docs]）
+- Meteofrance 修复 24244（[@victorcerutti] - [#24315]）（[meteo_france docs]）
+- 仅在必要时更新媒体图标（[@jjlawren] - [#24324]）（[webostv docs]）
+- components/cover：docstring 中的拼写错误。（[@andre-richter] - [#24329]）（[cover docs]）
+- 为 Netatmo 空调添加异常处理（[@cgtobi] - [#24311]）（[netatmo docs]）
+- 移除已弃用的 AlarmControlPanel（[@SukramJ] - [#24322]）（[homematicip_cloud docs]）（breaking change）
+- 为 ZHA 使用 Zigpy 的节点描述符（[@dmulcahey] - [#24316]）（[zha docs]）
+- 为灯光模板变量名添加缩写（[@bieniu] - [#24336]）（[mqtt docs]）
+- 移除 lowBat 属性（[@SukramJ] - [#24323]）（[homematicip_cloud docs]）（breaking change）
+- 当货运处于待处理状态时不加载 last_checkpoint（[@davidbb] - [#24301]）（[aftership docs]）
+- 将 youtube_dl 升级到 2019.05.20（[@fabaff] - [#24347]）（[media_extractor docs]）
+- 为小米振动传感器添加新的运动类型"actively"（[@syssi] - [#24334]）（[xiaomi_aqara docs]）
+- 修复 LAN 协议 v2 下 xiaomi_aqara 窗帘的 set_cover_position（[@syssi] - [#24333]）（[xiaomi_aqara docs]）
+- 新增 Environment Canada 天气、传感器和摄像头平台（[@michaeldavie] - [#21110]）（[environment_canada docs]）（new-platform）
+- Google Cloud Platform 组件（TTS）（[@lufton] - [#23629]）（[google_cloud docs]）（new-integration）
+- 新增 Streamlabs 水监测（[@cpopp] - [#21205]）（[streamlabswater docs]）
+- ebusd：在正确的回路内添加对受监控条件有效性的检查（[@danielkucera] - [#22461]）（[ebusd docs]）
+- 将 Sisyphus 集成提升到银牌质量（[@jkeljo] - [#22457]）（[sisyphus docs]）
+- 支持 Salda Smarty XV/XP 通风设备（[@z0mbieprocess] - [#21491]）（[smarty docs]）（new-platform）
+- 升级到 pypck==0.6.1（[@alengwenus] - [#24356]）（[lcn docs]）
+- 为 MQTT 窗帘 tilt_status 添加模板支持（[@tommyjlong] - [#24355]）（[mqtt docs]）
+- 将 ruamel.yaml 升级到 0.15.97（[@fabaff] - [#24350]）
+- 将 regenmaschine 升级到 1.5.1（[@bachya] - [#24358]）（[rainmachine docs]）
+- Life360 集成（[@pnbruckner] - [#24227]）（[life360 docs]）（new-integration）
+- 重构 Waze Travel Time 并更新依赖（[@Petro31] - [#22428]）（[waze_travel_time docs]）
+- 更新 pyhomematic（[@danielperna84] - [#24368]）（[homematic docs]）
+- 新增更新核心位置的服务（[@balloob] - [#24328]）（[homeassistant docs]）
+- 修复通过信号报告数值时 ZHA 电池电量的问题（[@dmulcahey] - [#24371]）（[zha docs]）
+- 移除 ZHA 遥控器和控制器的二进制传感器（[@dmulcahey] - [#24370]）（[zha docs]）（breaking change）
+- 新增 ZHA 门锁支持 #2（[@presslab-us] - [#24344]）（[zha docs]）（new-platform）
+- 将 discord.py 升级到 1.1.1（[@fabaff] - [#24375]）（[discord docs]）
+- 将 Mastodon.py 升级到 1.4.3（[@fabaff] - [#24374]）（[mastodon docs]）
+- 为 itunes 组件添加随机播放支持（[@kvanhoorn] - [#24319]）（[itunes docs]）
+- 修复空调之前被关闭时启动时设定点数值错误的问题（[@alengwenus] - [#24377]）（[lcn docs]）
+- 新增 ATTR_FORECAST_PRECIPITATION 选项（[@rolfberkenbosch] - [#24308]）（[buienradar docs]）
+- 为 DD-WRT 设备跟踪器提供包含非无线设备的选项（[@Klikini] - [#24259]）（[ddwrt docs]）
+- 为模板触发器添加 for 选项（[@pnbruckner] - [#24330]）（[automation docs]）
+- 改进 amcrest 错误处理并将 amcrest 包升级到 1.5.3（[@pnbruckner] - [#24262]）（[amcrest docs]）
+- 改进布尔值验证器（[@Swamp-Ig] - [#24294]）
+- 为传感器添加设备类别（[@dmulcahey] - [#24373]）（[zha docs]）
+- 修复 ZHA 传感器中的 linter 警告（[@frenck] - [#24406]）（[zha docs]）
+- 使用宽松版本（[@balloob] - [#24394]）
+- 使用 initial_state 覆盖恢复自动化 last_triggered（[@frenck] - [#24400]）（[automation docs]）（breaking change）
+- 修复 recorder 默认值（[@balloob] - [#24399]）（[recorder docs]）（breaking change）
+- 对自动化测试套件的小改进（[@frenck] - [#24424]）
+- 升级 broadlink 库（[@Danielhiversen] - [#24450]）（[broadlink docs]）
+- 升级 ambiclimate 库（[@Danielhiversen] - [#24449]）（[ambiclimate docs]）
+- 将 via_hub 重命名为 via_device（[@Swamp-Ig] - [#24360]）
+- 移除频繁的 asuswrt 日志刷屏（[@jwater7] - [#24448]）（[asuswrt docs]）
+- 发布测试结果（[@pvizeli] - [#24460]）
+- Life360：修复从配置导入的账户的配置条目处理（[@pnbruckner] - [#24455]）（[life360 docs]）
+- 将默认配置添加到 constaint 文件（[@balloob] - [#24423]）
+- 新增查询设备触发器的 websock 命令（[@emontnemery] - [#24044]）（[automation docs]）（[light docs]）
+- Uber API 将于 2019 年 6 月 13 日下线，移除组件（[@robbiet480] - [#24468]）（breaking change）
+- 在默认配置中使用 met.no 代替 yr.no（[@thomasloven] - [#24470]）
+- 将 pyubee 升级到 0.7 以支持更多型号（[@mzdrale] - [#24477]）
+- Somfy 开放 API（[@tetienne] - [#19548]）（[somfy docs]）（new-platform）
+- 新增 APRS 设备跟踪器组件（[@PhilRW] - [#22469]）（[aprs docs]）（new-platform）
+- 新增 Linky 传感器：昨天 + 月 + 年（[@Quentame] - [#23726]）（breaking change）
+- 为 LightLevel 传感器添加属性并修复光照水平不一致问题（[@Cyr-ius] - [#24439]）（[hue docs]）
+- 支持 ZLO 设备类型以在 ZHA 中支持更新的 Zigbee 设备（[@jurriaan] - [#24429]）（[zha docs]）
+- buienradar 图像的摄像头平台（[@ties] - [#23358]）（[buienradar docs]）（new-platform）
+- 水平遮阳篷的位置已反转（[@kbickar] - [#23257]）（[tahoma docs]）（breaking change）
+- 修复 aprs 导入（[@amelchio] - [#24485]）（[aprs docs]）
+- 升级 toonapilib 版本以包含获取恒温器状态的新 API 调用，该调用有时缺失导致库中出错（[@reinder83] - [#24459]）（[toon docs]）
+- 从配置条目文件中移除文档 [skip ci]（[@balloob] - [#24488]）
+- 将 adguardhome 升级到 0.2.1（[@frenck] - [#24486]）（[adguard docs]）
+- 将 Cast 发现添加到 manifest（[@balloob] - [#24504]）（[cast docs]）（[discovery docs]）
+- 将 pyatmo 升级到 2.00（[@cgtobi] - [#24505]）（[netatmo docs]）
+- 将 HEOS 发现迁移到 manifest（[@balloob] - [#24508]）（[discovery docs]）（[heos docs]）
+- 将 Keenetic NDMS2 客户端升级到 0.0.8（[@foxel] - [#24469]）（[keenetic_ndms2 docs]）
+- 将 DelugeClient 更新到 1.7.1（[@GuyKh] - [#24518]）（[deluge docs]）
+- 清理 Alexa 智能家居代码（[@balloob] - [#24514]）（[alexa docs]）（[cloud docs]）
+- 从默认配置中移除 conversation（[@balloob] - [#24515]）（[default_config docs]）（breaking change）
+- 重构 yeelight 代码（[@zewelor] - [#22547]）（[yeelight docs]）
+- 将 Sonos 发现迁移到 manifest（[@balloob] - [#24507]）（[discovery docs]）（[sonos docs]）
+- Cloud：允许通过 UI 管理 Alexa 实体（[@balloob] - [#24522]）（[alexa docs]）（[cloud docs]）
+- WIP Ps4 将实体转换为异步 / 修复实体名称更改（[@ktnrg45] - [#24101]）（[ps4 docs]）
+- deCONZ - 将属性 Watts 更改为 W（[@Kane610] - [#24535]）（[deconz docs]）
+- 提高 netatmo 传感器的稳定性（[@Danielhiversen] - [#24190]）（[netatmo docs]）
+- 将 meteoalertapi 更新到 0.1.5（[@rolfberkenbosch] - [#24528]）（[meteoalarm docs]）
+- PS4 升级到 0.8.3（[@ktnrg45] - [#24527]）（[ps4 docs]）
+- Pyyaml5.1（[@BackSlasher] - [#24529]）
+- 为传感器添加名称（[@cliffordwhansen] - [#24525]）（[synologydsm docs]）（breaking change）
+- 更新依赖版本并添加 switcher_kis 服务（[@TomerFi] - [#23477]）（[switcher_kis docs]）
+- Flux 开关（[@Swamp-Ig] - [#24542]）
+- UniFi 简化更新（[@Kane610] - [#24304]）（[unifi docs]）
+- 修复 incomfort 问题 #24478 并升级客户端（[@zxdavb] - [#24548]）（[incomfort docs]）
+- 在 rtorrent 主机不可达时处理堆栈跟踪（[@mafrosis] - [#24541]）（[rtorrent docs]）
+- 修复 Ambient PWS 重连的一个 bug（[@bachya] - [#24540]）（[ambient_station docs]）
+- 更新 __init__.py（[@lundan] - [#24553]）（[nissan_leaf docs]）
+- 更新 ambiclimate 库（[@Danielhiversen] - [#24562]）（[ambiclimate docs]）
+- ZHA 杂项增强（[@dmulcahey] - [#24559]）（[zha docs]）
+- 将 pysonos 更新至 0.0.15（[@amelchio] - [#24565]）（[sonos docs]）
+- 按设备类型将 yeelight 预定义效果加入白名单（[@zewelor] - [#24544]）（[yeelight docs]）
+- 电池属性与精度过滤器（[@GoNzCiD] - [#24277]）（[traccar docs]）（重大变更）
+- 将 androidtv 升级至 0.0.16（[@JeffLIrion] - [#24576]）（[androidtv docs]）
+- 为磁盘、内存和交换分区的百分比标签添加 percent（[@cliffordwhansen] - [#24575]）（[glances docs]）（重大变更）
+- SMA 传感器：添加可选路径（[@kellerza] - [#24558]）（[sma docs]）
+- 修复 geniushub 问题 #24530（通过升级客户端）并处理边界情况（[@zxdavb] - [#24546]）（[geniushub docs]）
+- 为二进制传感器添加 sensitivity 和 sensitivity_max 属性（[@Cyr-ius] - [#24438]）（[hue docs]）
+- Cloud：添加 Alexa 状态上报（[@balloob] - [#24536]）（[alexa docs]）（[cloud docs]）
+- 为卷帘添加 toggle 服务（[@kbickar] - [#23198]）（[cover docs]）
+- 为 zwave 卷帘添加 invert_percent 配置（[@tommasomarchionni] - [#23101]）（[zwave docs]）
+- 为 MQTT 手动报警面板添加 code_arm_required（[@JumpMaster] - [#22641]）（[manual_mqtt docs]）
+- 为手动报警面板添加 code_arm_required（[@JumpMaster] - [#22618]）（[demo docs]）（[manual docs]）
+- 为 Samsung TV 媒体播放器添加音源选择（[@escoand] - [#22612]）（[samsungtv docs]）
+- 修复报警控制面板测试（[@balloob] - [#24586]）
+- 添加 Plaato Airlock 集成（[@JohNan] - [#23727]）（[plaato docs]）（新集成）
+- 修复 honeywell 问题 #18932（[@zxdavb] - [#24402]）（[honeywell docs]）
+- 升级 Somfy MyLink 基础库版本（[@bendews] - [#24587]）（[somfy_mylink docs]）
+- 改进 ZHA 中小米设备的配对（[@dmulcahey] - [#24564]）（[zha docs]）
+- ESPHome 配置流程仅在需要时连接（[@OttoWinter] - [#24593]）（[esphome docs]）
+- ESPHome 延迟加载平台（[@OttoWinter] - [#24594]）（[esphome docs]）
+- 添加 ESPHome 事件生成和用户自定义服务数组支持（[@OttoWinter] - [#24595]）（[esphome docs]）
+- 修复 lcn.send_keys 服务的验证器（[@alengwenus] - [#24580]）（[lcn docs]）
+- Cloud：确保 on_connect 仅转发平台一次（[@balloob] - [#24582]）（[cloud docs]）
+- 为 Met.no 添加配置条目（[@bachya] - [#24608]）（[met docs]）
+- 当暴露的实体发生变化时通知 Alexa（[@balloob] - [#24609]）（[alexa docs]）（[cloud docs]）
+- 将 pysonos 更新至 0.0.16（[@amelchio] - [#24607]）（[sonos docs]）
+- 在 broadlink 中检查 None 状态（[@Danielhiversen] - [#24589]）（[broadlink docs]）
+- 昆士兰山火警报数据源平台（[@exxamalte] - [#24473]）（[qld_bushfire docs]）（新集成）
+- 添加 incomfort 传感器和二进制传感器（[@zxdavb] - [#23812]）（[incomfort docs]）（新平台）
+- 添加对 opencv wheels 的支持（[@pvizeli] - [#24620]）（[opencv docs]）
+- tellstick：将 socat 添加到软件包依赖中（[@torarnv] - [#24531]）
+- dlib_face_identify 的容差配置（[@gonzalezcalleja] - [#24497]）（[dlib_face_identify docs]）
+- 修复未登录时发送更新的问题（[@balloob] - [#24624]）（[cloud docs]）
+- 使用信号分发器调用状态更新（[@JohNan] - [#24627]）（[plaato docs]）
+- 为 meteo france 组件添加天气警报传感器（[@oncleben31] - [#23128]）（[meteo_france docs]）
+- 在引导过程中设置 Met（[@balloob] - [#24622]）（[met docs]）（[onboarding docs]）
+- 添加 ELV PCA 301 智能电表开关（[@majuss] - [#23300]）（[elv docs]）（新平台）
+- Vlc telnet（[@rodripf] - [#24290]）（[vlc_telnet docs]）（测试版修复）（新集成）
+- 修复实体注册表中实体的设备追踪器 see（[@MartinHjelmare] - [#24633]）（[device_tracker docs]）（测试版修复）
+- 升级 ZHA 依赖。（[@Adminiuga] - [#24637]）（[zha docs]）（测试版修复）
+- 在长时间过渡期间更新 LIFX 亮度（[@amelchio] - [#24653]）（[lifx docs]）（测试版修复）
+- 升级 blinkpy==0.14.1 以修复启动错误（[@fronzbot] - [#24656]）（[blink docs]）（测试版修复）
+- 当用户尝试运行自定义配置流程时发出警告（[@balloob] - [#24657]）（测试版修复）
+- 升级 pysmartthings（[@andrewsayre] - [#24659]）（[smartthings docs]）（测试版修复）
+- 优先使用带 wheels 的二进制文件（[@pvizeli] - [#24669]）（测试版修复）
+- 允许在前端中包含额外的 js 模块（[@thomasloven] - [#24675]）（[frontend docs]）（测试版修复）
+- 修复时间表达式解析（[@amelchio] - [#24696]）（测试版修复）
+- ZHA 修复设备类型映射（[@dmulcahey] - [#24699]）（[zha docs]）（测试版修复）
+- 将 pyatmo 版本升级至 2.0.1（[@cgtobi] - [#24703]）（[netatmo docs]）（测试版修复）
+- 将 websocket 方法使用扩展到 Samsung TV 媒体播放器的 8002 端口（[@2sheds] - [#24716]）（[samsungtv docs]）（测试版修复）
+- 更新 ZHA 依赖（[@dmulcahey] - [#24718]）（[zha docs]）（测试版修复）
+- 为 Life360 添加 show_as_state 选项（[@pnbruckner] - [#24725]）（[life360 docs]）（测试版修复）
+- 将缓存的 logi_circle 令牌保存到配置文件夹中（[@evanjd] - [#24726]）（[logi_circle docs]）（重大变更）（测试版修复）
+- 更新 ZHA 依赖。（[@Adminiuga] - [#24736]）（[zha docs]）（测试版修复）
+- AdGuard 更新配置条目（[@balloob] - [#24737]）（[adguard docs]）（测试版修复）
+- 将 pysonos 更新至 0.0.17（[@amelchio] - [#24740]）（[sonos docs]）（测试版修复）
+- 清理 Google 配置（[@balloob] - [#24663]）（[cloud docs]）（[google_assistant docs]）（测试版修复）
+- 修复 locative 设备更新（[@MartinHjelmare] - [#24744]）（[locative docs]）（测试版修复）
+- 改进 Alexa 错误处理（[@balloob] - [#24745]）（[alexa docs]）（[cloud docs]）（[websocket_api docs]）（测试版修复）
+- 将 pyatmo 升级至 v2.1.0（[@cgtobi] - [#24724]）（[netatmo docs]）（测试版修复）
+- 优雅地处理超时（[@cgtobi] - [#24752]）（[netatmo docs]）（测试版修复）
+- 将 Waze 路线依赖更新至 0.10（[@johntdyer] - [#24754]）（[waze_travel_time docs]）（测试版修复）
+- 忽略重复的 tradfri 发现（[@balloob] - [#24759]）（[tradfri docs]）（测试版修复）
+- 为 met.no 返回正确的名称（[@Danielhiversen] - [#24763]）（[met docs]）（测试版修复）
 
 [#19548]: https://github.com/home-assistant/home-assistant/pull/19548
 [#21110]: https://github.com/home-assistant/home-assistant/pull/21110

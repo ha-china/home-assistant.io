@@ -1,6 +1,6 @@
 ---
 title: Ubisys
-description: Control your Ubisys Zigbee devices using the Zigbee integration.
+description: 使用 Zigbee 集成控制您的 Ubisys Zigbee 设备。
 ha_release: '2026.3'
 ha_iot_class: Local Push
 ha_categories:
@@ -18,6 +18,6 @@ ha_brand: true
 
 {% include integrations/wwha.md url="https://www.ubisys.de/" %}
 
-## Works with Home Assistant certified devices
+## 与 Home Assistant 兼容的认证设备
 
 {% include integrations/device_list.html brand="ubisys" %}

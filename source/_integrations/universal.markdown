@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to create a universal media player in Home Assistant.
+description: 在 Home Assistant 中创建通用媒体播放器的说明。
 ha_release: 0.11
 ha_domain: universal
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-A universal media player can combine multiple existing entities in Home Assistant into a single media player {% term entity %}. This is used to create a single media player {% term entity %} that can control an entire media center.
+通用媒体播放器可以将 Home Assistant 中多个现有实体（entity）组合成单个媒体播放器 {% term entity %}。它用于创建一个可以控制整个媒体中心的单一媒体播放器 {% term entity %}。
 
-Multiple media player entities may be controlled from a universal media player. Additionally, the universal media player can enable volume and power commands to be directed to other Home Assistant entities. This enables the media player power and volume commands to control devices like a television, amplifier or audio receiver, for example.
+一个通用媒体播放器可以控制多个媒体播放器实体。此外，通用媒体播放器可以将音量和电源命令定向到其他 Home Assistant 实体。例如，这使得媒体播放器的电源和音量命令可以控制电视、功放或音频接收器等设备。
 
-To use a universal media player add it to your {% term "`configuration.yaml`" %} file.
+要使用通用媒体播放器，请将其添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -60,64 +60,64 @@ media_player:
 
 {% configuration %}
 name:
-  description: The name to assign to the player.
+  description: 分配给该播放器的名称。
   required: true
   type: string
 children:
-  description: Ordered list of child media players that this entity will control.
+  description: 此实体将控制的子媒体播放器的有序列表。
   required: false
   type: list
 active_child_template:
-  description: "A [template](/docs/templating/) that will allow you to select (override) active child. Must return the `entity_id` of the child selected as active, or `None` to use the default behavior."
+  description: "一个[模板](/docs/templating/)，允许您选择（覆盖）活动子播放器。必须返回被选为活动状态的子播放器的 `entity_id`，或返回 `None` 以使用默认行为。"
   required: false
   type: template
 state_template:
-  description: "A [template](/docs/templating/) can be specified to render the state of the media player. In this way, the state may depend on entities that are not themselves media players, like switches or input booleans."
+  description: "可以指定一个[模板](/docs/templating/)来渲染媒体播放器的状态。这样，状态可以依赖于本身不是媒体播放器的实体，例如开关或输入布尔值。"
   required: false
   type: template
 commands:
-  description: "Media player commands to be overridden. Almost all media player action commands may be overridden. Example entries are `turn_on`, `turn_off`, `select_source`, `volume_set`, `volume_up`, `volume_down`, `volume_mute`, `media_play`, `media_pause`, `media_stop`, `media_previous_track`, `media_next_track` and `play_media` (refer to the [`media_player` documentation](/integrations/media_player/) to see the full list)."
+  description: "要覆盖的媒体播放器命令。几乎所有媒体播放器动作命令都可以被覆盖。示例条目包括 `turn_on`、`turn_off`、`select_source`、`volume_set`、`volume_up`、`volume_down`、`volume_mute`、`media_play`、`media_pause`、`media_stop`、`media_previous_track`、`media_next_track` 和 `play_media`（完整列表请参阅 [`media_player` 文档](/integrations/media_player/)）。"
   required: false
   type: string
 attributes:
-  description: "Attributes that can be overridden. Most, if not all, media player attributes can be overridden. Example entries are `is_volume_muted`, `state`, `source`, `source_list` and `volume_level`. The values should be an entity ID and state attribute separated by a pipe character (|). If the entity ID's state should be used, then only the entity id needs to be provided."
+  description: "可以覆盖的属性。大多数（即使不是全部）媒体播放器属性都可以被覆盖。示例条目包括 `is_volume_muted`、`state`、`source`、`source_list` 和 `volume_level`。值应为实体 ID 和状态属性，用竖线字符（|）分隔。如果应使用实体 ID 的状态，则只需提供实体 ID。"
   required: false
   type: string
 browse_media_entity:
-  description: Allows override the browse media entity to desired media player.
+  description: 允许将浏览媒体的实体覆盖为所需的媒体播放器。
   required: false
   type: string
 device_class:
-  description: Sets the [device class](/integrations/media_player/#device-class) of the media player, such as `tv` or `speaker`.
+  description: 设置媒体播放器的[设备类别](/integrations/media_player/#device-class)，例如 `tv` 或 `speaker`。
   required: false
   type: string
 unique_id:
-  description: A unique identifier for this entity. Needs to be unique within the `media_player` platform.
+  description: 此实体的唯一标识符。需要在 `media_player` 平台内保持唯一。
   required: false
   type: string
 {% endconfiguration %}
 
-The universal media player will primarily imitate one of its `children`. The universal media player will control the first child on the list that is active (not idle/off). The universal media player will also inherit its state from the first active child if a `state_template` is not provided. Entities in the `children:` list must be media players, but the state template can contain any {% term entity %}.
+通用媒体播放器将主要模仿其 `children` 之一。通用媒体播放器将控制列表中第一个处于活动状态（非空闲/关闭）的子播放器。如果未提供 `state_template`，通用媒体播放器还将从第一个活动子播放器继承其状态。`children:` 列表中的实体必须是媒体播放器，但状态模板可以包含任何 {% term entity %}。
 
-Using `active_child_template` will allow you to specify an active {% term entity %} if the default behavior is unsuitable for your task. The template must return the `entity_id` of the child that will be selected as active or `None` to return the default behavior.
+如果默认行为不适合您的任务，使用 `active_child_template` 将允许您指定一个活动的 {% term entity %}。模板必须返回将被选为活动状态的子播放器的 `entity_id`，或返回 `None` 以使用默认行为。
 
-It is recommended that the command `turn_on`, the command `turn_off`, and the attribute `state` all be provided together. The `state` attribute indicates if the media player is on or off. If `state` indicates the media player is off, this status will take precedence over the states of the children. If all the children are idle/off and `state` is on, the Universal Media Player's state will be on. If not provided, the `toggle` command will delegate to `turn_on` or `turn_off` based on the `state`.
+建议将命令 `turn_on`、命令 `turn_off` 和属性 `state` 一起提供。`state` 属性指示媒体播放器是开启还是关闭。如果 `state` 指示媒体播放器已关闭，此状态将优先于子播放器的状态。如果所有子播放器都处于空闲/关闭状态而 `state` 为开启，则通用媒体播放器的状态将为开启。如果未提供，`toggle` 命令将根据 `state` 委托给 `turn_on` 或 `turn_off`。
 
-It is also recommended that the command `volume_up`, the command `volume_down`, the command `volume_mute`, and the attribute `is_volume_muted` all be provided together. The attribute `is_volume_muted` should return either True or the on state when the volume is muted. The `volume_mute` {% term action %} should toggle the mute setting.
+还建议将命令 `volume_up`、命令 `volume_down`、命令 `volume_mute` 和属性 `is_volume_muted` 一起提供。当音量静音时，属性 `is_volume_muted` 应返回 True 或开启状态。`volume_mute` {% term action %} 应切换静音设置。
 
-When providing `select_source` as a command, it is recommended to also provide the attributes `source`, and `source_list`. The `source` attribute is the currently select source, while the `source_list` attribute is a list of all available sources.
+当提供 `select_source` 作为命令时，建议同时提供属性 `source` 和 `source_list`。`source` 属性是当前选择的源，而 `source_list` 属性是所有可用源的列表。
 
-When using `state_template`, if you use a template that depends on the current time it is recommended to use `now()`. Using `now()` will cause templates to be refreshed at the start of every new minute. For more information see the [time](/template-functions/now/) section in the template documentation.
+使用 `state_template` 时，如果您使用的模板依赖于当前时间，建议使用 `now()`。使用 `now()` 将使模板在每分钟开始时刷新。更多信息请参阅模板文档中的[时间](/template-functions/now/)部分。
 
-The `browse_media_entity` parameter allows you to specify which media player will be used in media browser.
+`browse_media_entity` 参数允许您指定在媒体浏览器中使用哪个媒体播放器。
 
-## Usage examples
+## 使用示例
 
-### Chromecast & Kodi control with switches
+### 使用开关控制 Chromecast 和 Kodi
 
-In this example, a switch is available to control the power to the television. Switches are also available to turn the volume up, turn the volume down, and mute the audio. These could be command line switches or any other {% term entity %} in Home Assistant. The `turn_on` and `turn_off` commands will be redirected to the television, and the volume commands will be redirected to an audio receiver. The `select_source` command will be passed directly to an A/V receiver.
+在此示例中，有一个开关可用于控制电视的电源。还有开关可用于调高音量、调低音量和静音。这些可以是命令行开关或 Home Assistant 中的任何其他 {% term entity %}。`turn_on` 和 `turn_off` 命令将被重定向到电视，音量命令将被重定向到音频接收器。`select_source` 命令将直接传递给 A/V 接收器。
 
-The children are a Chromecast and a Kodi player. If the Chromecast is playing, the Universal Media Player will reflect its status. If the Chromecast is idle and Kodi is playing, the universal media player will change to reflect its status.
+子播放器是一个 Chromecast 和一个 Kodi 播放器。如果 Chromecast 正在播放，通用媒体播放器将反映其状态。如果 Chromecast 处于空闲状态而 Kodi 正在播放，通用媒体播放器将切换以反映其状态。
 
 ```yaml
 media_player:
@@ -168,15 +168,15 @@ media_player:
     source_list: media_player.receiver|source_list
 ```
 
-### Kodi CEC-TV control
+### Kodi CEC 电视控制
 
-In this example, a [Kodi Media Player](/integrations/kodi) runs in a CEC capable device (OSMC/OpenElec running in a Raspberry Pi 24/7, for example), and, with the JSON-CEC Kodi add-on installed, it can turn on and off the attached TV.
+在此示例中，一个 [Kodi 媒体播放器](/integrations/kodi) 运行在支持 CEC 的设备上（例如全天候运行在 Raspberry Pi 上的 OSMC/OpenElec），并且安装了 JSON-CEC Kodi 加载项（add-on）后，它可以打开和关闭所连接的电视。
 
-We store the state of the attached TV in an [input boolean](/integrations/input_boolean/), so we can differentiate the TV being on or off, while Kodi is always 'idle', and use the universal media player to render its state with a template. We now can differentiate between the 'idle' and the 'off' state (being the second when it is idle and the TV is off).
+我们将所连接电视的状态存储在一个[输入布尔值](/integrations/input_boolean/)中，以便区分电视是开还是关，而 Kodi 始终处于“空闲”状态，并使用通用媒体播放器通过模板渲染其状态。这样我们就可以区分“空闲”和“关闭”状态（后者是指处于空闲状态且电视已关闭时）。
 
-Because the input boolean used to store the TV state is only changing when using the Home Assistant `turn_on` and `turn_off` actions, and Kodi could be controlled by so many ways, we also define some automations to update this Input Boolean when needed.
+由于用于存储电视状态的输入布尔值仅在使用 Home Assistant 的 `turn_on` 和 `turn_off` 动作时才会改变，而 Kodi 可以通过多种方式进行控制，因此我们还定义了一些自动化（automation），以便在需要时更新此输入布尔值。
 
-The complete configuration is:
+完整的配置如下：
 
 ```yaml
 homeassistant:
@@ -268,9 +268,9 @@ automation:
           entity_id: media_player.kodi_tv
 ```
 
-### Harmony remote example
+### Harmony 遥控器示例
 
-The complete configuration is:
+完整的配置如下：
 
 ```yaml
 media_player:
@@ -313,17 +313,17 @@ media_player:
     unique_id: media_room_harmony_hub
 ```
 
-### Denon AVR & HEOS
+### Denon AVR 和 HEOS
 
-This media player combines the media players provided by the [Denon AVR](/integrations/denonavr/) and [HEOS](/integrations/heos/) integrations. 
+此媒体播放器组合了 [Denon AVR](/integrations/denonavr/) 和 [HEOS](/integrations/heos/) 集成（integration）提供的媒体播放器。
 
-Features:
-- Volume control via Denon entity (might be more fine-granular than HEOS volume control)
-- ON/OFF button via Denon entity (not provided by HEOS media player)
-- Sound mode selector via Denon entity (not provided by HEOS media player)
-- Album art & Metadata via HEOS entity (not provided by Denon media player)
+功能：
+- 通过 Denon 实体进行音量控制（可能比 HEOS 音量控制更精细）
+- 通过 Denon 实体实现开/关按钮（HEOS 媒体播放器不提供）
+- 通过 Denon 实体进行声音模式选择（HEOS 媒体播放器不提供）
+- 通过 HEOS 实体显示专辑封面和元数据（Denon 媒体播放器不提供）
 
-The complete configuration is:
+完整的配置如下：
 
 ```yaml
 media_player:
@@ -364,9 +364,9 @@ media_player:
       sound_mode_list: media_player.denon_avr_x2700h|sound_mode_list
 ```
 
-### Override active children
+### 覆盖活动子播放器
 
-This example shows how you can use `active_child_template`:
+此示例展示了如何使用 `active_child_template`：
 
 ```yaml
 media_player:

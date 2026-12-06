@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate timetable data for traveling in Sweden within Home Assistant.
+description: 在 Home Assistant 中集成瑞典出行时刻表数据的说明。
 ha_release: '0.30'
 ha_domain: vasttrafik
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Västtrafik** {% term integration %} will provide you traveling details for the larger Göteborg area in Sweden from the [Västtrafik](https://vasttrafik.se/) public transportation service.
+**Västtrafik** {% term integration %} 集成为您提供来自瑞典[Västtrafik](https://vasttrafik.se/)公共交通服务的哥德堡（Göteborg）大区出行详情。
 
-You must create an application [here](https://developer.vasttrafik.se/applications) to obtain a `key` and a `secret`. Make sure to also subscribe to the API by clicking on `Prenumerera på nytt API`, and selecting the API `Planera Resa v4`.
+您必须在[这里](https://developer.vasttrafik.se/applications)创建一个应用以获取 `key` 和 `secret`。请确保同时点击 `Prenumerera på nytt API` 并选择 API `Planera Resa v4` 来订阅该 API。
 
-Add the data to your {% term "`configuration.yaml`" %} file.
+将数据添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -26,44 +26,44 @@ sensor:
 
 {% configuration %}
 key:
-  description: The API key to access your Västtrafik account.
+  description: 访问您的 Västtrafik 账户所需的 API 密钥。
   required: true
   type: string
 secret:
-  description: The API secret to access your Västtrafik account.
+  description: 访问您的 Västtrafik 账户所需的 API 秘钥。
   required: true
   type: string
 departures:
-  description: List of travel routes.
+  description: 出行路线列表。
   required: true
   type: list
   keys:
     name:
-      description: Name of the route.
+      description: 路线名称。
       required: false
       type: string
     from:
-      description: The start station name or ID.
+      description: 起点站名称或 ID。
       required: true
       type: string
     heading:
-      description: The destination station name or ID.
+      description: 终点站名称或 ID。
       required: false
       type: string
     lines:
-      description: Only consider these lines.
+      description: 仅考虑这些线路。
       required: false
       type: [list, string]
     delay:
-      description: Delay in minutes.
+      description: 延迟时间（分钟）。
       required: false
       type: string
       default: 0
 {% endconfiguration %}
 
-The data is coming from [Västtrafik](https://vasttrafik.se/).
+数据来自 [Västtrafik](https://vasttrafik.se/)。
 
-A full configuration example could look like this:
+完整配置示例如下：
 
 ```yaml
 # Example configuration.yaml entry
@@ -81,23 +81,23 @@ sensor:
         delay: 10
 ```
 
-## Solving incorrect selected station problems
+## 解决选错车站的问题
 
-It is possible to use the full name of the station for the from/heading values, e.g., Musikvägen, Göteborg.
+from/heading 的值可以使用车站的完整名称，例如 Musikvägen, Göteborg。
 
-In cases where the wrong station is being selected, it is possible to provide the station ID instead. To do this you first need to retrieve the station ID either via Västtrafik's [API-konsole](https://developer.vasttrafik.se/apis/13/v4) (using GET /locations/by-text) or with `curl`.
+如果选择了错误的车站，可以改为提供车站 ID。为此，您首先需要获取车站 ID，可以通过 Västtrafik 的 [API-konsole](https://developer.vasttrafik.se/apis/13/v4)（使用 GET /locations/by-text）或使用 `curl` 来获取。
 
-To retrieve the ID using `curl`:
+使用 `curl` 获取 ID 的步骤：
 
-1. Log in to the Västtrafik API and go to ["Applikationer"](https://developer.vasttrafik.se/applications)
-2. Click "* Generera accesstoken", and then "Kopiera". 
-3. Execute the following `curl` command, replacing "<ACCESS_TOKEN>" and "<STATION_NAME>" as necessary:
+1. 登录 Västtrafik API 并前往[“Applikationer”](https://developer.vasttrafik.se/applications)
+2. 点击“* Generera accesstoken”，然后点击“Kopiera”。
+3. 执行以下 `curl` 命令，并根据需要替换“<ACCESS_TOKEN>”和“<STATION_NAME>”：
 
    ```shell
       curl -H "Authorization: Bearer <ACCESS_TOKEN>" "https://ext-api.vasttrafik.se/pr/v4/locations/by-text?q=<STATION_NAME>"
    ```
 
-4. In the output locate the key called "results", and under this key, you will find a list of stops. Copy the ID (gid) for your desired stop and use it in your configuration.
+4. 在输出中找到名为“results”的键，在该键下您会找到一个站点列表。复制您所需站点的 ID（gid）并在配置中使用它。
 
 ```yaml
 # Example configuration.yaml entry using station ID as departure and station name as destination

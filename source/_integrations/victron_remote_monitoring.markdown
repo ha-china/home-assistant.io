@@ -1,5 +1,5 @@
 ---
-description: Instructions for implementation of Victron Remote Monitoring platform into Home Assistant.
+description: 将 Victron Remote Monitoring 平台接入 Home Assistant 的实现说明。
 ha_release: '2025.10'
 ha_domain: victron_remote_monitoring
 related:
@@ -11,129 +11,129 @@ related:
     title: VRM Portal manual
 ---
 
-The **Victron Remote Monitoring** (VRM) {% term integration %} pulls site statistics, solar production and consumption forecasts from [Victron Energy](https://www.victronenergy.com/)'s <abbr title="Victron Remote Monitoring">VRM</abbr> portal into Home Assistant. It provides day-ahead, next-hour, and six-day outlooks for both production and consumption. It also includes peak-time predictions. The integration requires at least 30 days of VRM history before forecasts become available.
+**Victron Remote Monitoring**（VRM）{% term integration %} 集成可将 [Victron Energy](https://www.victronenergy.com/) 的 <abbr title="Victron Remote Monitoring">VRM</abbr> 门户中的站点统计数据、太阳能发电和用电预测拉取到 Home Assistant 中。它提供次日、下一小时以及未来六天的发电和用电预测，还包括峰值时段预测。该集成需要至少 30 天的 VRM 历史数据才能提供预测。
 
-## Prerequisites
+## 前提条件
 
-- <abbr title="Victron Remote Monitoring">VRM</abbr> access token (keep this secret!). Create one in the VRM Portal under **Preferences** > **Integrations** > **Access tokens** or use [this link](https://vrm.victronenergy.com/access-tokens).
-- Access to your site(s) with the account used to create the token.
+- <abbr title="Victron Remote Monitoring">VRM</abbr> 访问令牌（请妥善保密！）。可在 VRM Portal 中的 **Preferences** > **Integrations** > **Access tokens** 下创建，或使用[此链接](https://vrm.victronenergy.com/access-tokens)。
+- 使用创建令牌的账户访问你的站点。
 
-### Forecast requirements
+### 预测要求
 
-- <abbr title="Victron Remote Monitoring">VRM</abbr> installation with a solar system and all consumption routed through inverters or a grid meter.
-- At least 30 days of data in VRM before forecasts appear.
+- <abbr title="Victron Remote Monitoring">VRM</abbr> 安装需配备太阳能系统，且所有用电均通过逆变器或电网电表计量。
+- 在预测出现之前，VRM 中需有至少 30 天的数据。
 
 {% important %}
-Your <abbr title="Victron Remote Monitoring">VRM</abbr> access token grants full access to your VRM portal, including system control and data retrieval. Treat it like a password:
+你的 <abbr title="Victron Remote Monitoring">VRM</abbr> 访问令牌可完全访问你的 VRM 门户，包括系统控制和数据检索。请像对待密码一样对待它：
 
-- Do not share it.
-- Rotate it immediately if you suspect compromise.
+- 不要分享它。
+- 如怀疑泄露，请立即更换。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
-## Setup notes
+## 设置说明
 
-1. When prompted, paste your <abbr title="Victron Remote Monitoring">VRM</abbr> access token.
-2. After validation, the integration automatically fetches the list of sites available to that token.
-3. Select your site from the dropdown and finish the setup.
+1. 出现提示时，粘贴你的 <abbr title="Victron Remote Monitoring">VRM</abbr> 访问令牌。
+2. 验证通过后，该集成会自动获取该令牌可访问的站点列表。
+3. 从下拉菜单中选择你的站点并完成设置。
 
-## Data updates
+## 数据更新
 
-The <abbr title="Victron Remote Monitoring">VRM</abbr> integration fetches fresh data from the VRM API every 60 minutes.
+<abbr title="Victron Remote Monitoring">VRM</abbr> 集成每 60 分钟从 VRM API 获取一次新数据。
 
-## Sensor entities
+## 传感器实体
 
-### Solar production forecast
+### 太阳能发电预测
 
-- Estimated energy production — Yesterday
-- Estimated energy production — Today
-- Remaining production — Today
-- Estimated energy production — Tomorrow
-- Production — Current hour
-- Production — Next hour
-- Peak production time — Yesterday
-- Peak production time — Today
-- Peak production time — Tomorrow
+- 预计发电量 — 昨天
+- 预计发电量 — 今天
+- 剩余发电量 — 今天
+- 预计发电量 — 明天
+- 发电量 — 当前小时
+- 发电量 — 下一小时
+- 峰值发电时间 — 昨天
+- 峰值发电时间 — 今天
+- 峰值发电时间 — 明天
 
-### Consumption forecast
+### 用电预测
 
-- Estimated energy consumption — Yesterday
-- Estimated energy consumption — Today
-- Remaining consumption — Today
-- Estimated energy consumption — Tomorrow
-- Consumption — Current hour
-- Consumption — Next hour
-- Peak consumption time — Yesterday
-- Peak consumption time — Today
-- Peak consumption time — Tomorrow
+- 预计用电量 — 昨天
+- 预计用电量 — 今天
+- 剩余用电量 — 今天
+- 预计用电量 — 明天
+- 用电量 — 当前小时
+- 用电量 — 下一小时
+- 峰值用电时间 — 昨天
+- 峰值用电时间 — 今天
+- 峰值用电时间 — 明天
 
-## Adding Victron Remote Monitoring to the Energy dashboard
+## 将 Victron Remote Monitoring 添加到能源仪表盘
 
-Solar production forecasts can be added to the built-in [Energy dashboard](/docs/energy/) to visualize expected solar production alongside your actual energy data.
+太阳能发电预测可以添加到内置的[能源仪表盘](/docs/energy/)中，以便在查看实际能源数据的同时直观地了解预期的太阳能发电量。
 
-### Prerequisites 
+### 前提条件
 
-- You must first add your solar panels to the Energy dashboard. 
-   - If you have not already done so, follow the instructions in the [Energy dashboard documentation](/docs/energy/) to add your solar panels.
+- 你必须先将太阳能电池板添加到能源仪表盘。
+   - 如果尚未添加，请按照[能源仪表盘文档](/docs/energy/)中的说明添加你的太阳能电池板。
 
-### To add Victron Remote Monitoring to the Energy dashboard
+### 将 Victron Remote Monitoring 添加到能源仪表盘
 
-1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-2. In the **Solar panels** section, select your solar panels.
-3. Under **Solar production forecast**, select your Victron Remote Monitoring installation.
-4. Select **Save**. 
-   - No additional parameters are required. The integration retrieves the forecast from your VRM data.
-   - **Result**: The forecast will now appear in your Energy dashboard's solar production graph.
+1. 前往 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}。
+2. 在 **Solar panels** 部分中，选择你的太阳能电池板。
+3. 在 **Solar production forecast** 下，选择你的 Victron Remote Monitoring 安装。
+4. 选择 **Save**。
+   - 无需其他参数。该集成会从你的 VRM 数据中获取预测。
+   - **结果**：预测现在将显示在能源仪表盘的太阳能发电图表中。
 
-## Troubleshooting
+## 故障排除
 
-### Can't set up authentication
+### 无法完成身份验证
 
-#### Symptom: “Invalid authentication”
+#### 症状：“Invalid authentication”
 
-#### Description
+#### 描述
 
-This usually means that the token used is invalid or expired.
+这通常意味着所使用的令牌无效或已过期。
 
-#### Resolution
+#### 解决方法
 
-Verify that you're logged in with the correct <abbr title="Victron Remote Monitoring">VRM</abbr> account, then try the following steps:
+确认你使用的是正确的 <abbr title="Victron Remote Monitoring">VRM</abbr> 账户登录，然后尝试以下步骤：
 
-1. Log in to the VRM portal and under **Preferences** > **Integrations** > **Access tokens** (or use [this link](https://vrm.victronenergy.com/access-tokens)), remove the current token if present.
-2. Generate a new token by selecting **Add** on the same page, enter the token name, leave the expiry date empty, and select **Create token**.
-3. Copy and paste the newly generated token into Home Assistant. Follow the setup instructions.
+1. 登录 VRM 门户，在 **Preferences** > **Integrations** > **Access tokens** 下（或使用[此链接](https://vrm.victronenergy.com/access-tokens)），删除当前令牌（如果存在）。
+2. 在同一页面选择 **Add** 生成新令牌，输入令牌名称，将过期日期留空，然后选择 **Create token**。
+3. 将新生成的令牌复制并粘贴到 Home Assistant 中，然后按照设置说明操作。
 
-### No sites listed during setup
+### 设置期间未列出任何站点
 
-#### Symptoms: Empty dropdown, “No sites found for this account” or “Site ID not found. Please check the ID and try again.”
+#### 症状：下拉菜单为空、“No sites found for this account” 或 “Site ID not found. Please check the ID and try again.”
 
-#### Description
+#### 描述
 
-The integration could not find any sites or installations associated with your account.
+该集成找不到与你的账户关联的任何站点或安装。
 
-#### Resolution
+#### 解决方法
 
-Verify that you're logged in with the correct <abbr title="Victron Remote Monitoring">VRM</abbr> account and that you have permission to access the desired sites or installations.
+确认你使用的是正确的 <abbr title="Victron Remote Monitoring">VRM</abbr> 账户登录，并且你有权访问所需的站点或安装。
 
-### Can't find sensors
+### 找不到传感器
 
-#### Symptom: Sensors are unavailable or missing
+#### 症状：传感器不可用或缺失
 
-#### Description
+#### 描述
 
-The integration cannot retrieve forecast data.
+该集成无法获取预测数据。
 
-#### Resolution
+#### 解决方法
 
-1. Check the logs and the **Settings** > **Devices & services** page for any errors.
-2. Check if you still have permission to access the desired site or installation.
-3. If you reset or just set up the <abbr title="Victron Remote Monitoring">VRM</abbr> Forecasts, there might be a delay of up to 30 days before data appears.
+1. 检查日志以及 **Settings** > **Devices & services** 页面是否有任何错误。
+2. 检查你是否仍有权限访问所需的站点或安装。
+3. 如果你重置或刚刚设置了 <abbr title="Victron Remote Monitoring">VRM</abbr> Forecasts，数据可能需要长达 30 天才会出现。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After deleting the integration, go to the <abbr title="Victron Remote Monitoring">VRM</abbr> Portal under **Preferences** > **Integrations** > **Access tokens** or use [this link](https://vrm.victronenergy.com/access-tokens) to remove the token.
+删除集成后，前往 VRM Portal 中的 **Preferences** > **Integrations** > **Access tokens**，或使用[此链接](https://vrm.victronenergy.com/access-tokens)移除该令牌。

@@ -1,6 +1,6 @@
 ---
-title: "0.7: Better UI and improved distribution"
-description: "Home Assistant gains a version number and a face lift."
+title: "0.7：更好的 UI 与改进的分发"
+description: "Home Assistant 获得了版本号并焕然一新。"
 date: 2015-08-31 14:12 -0700
 date_formatted: "August 31, 2015"
 author: Paulus Schoutsen
@@ -11,51 +11,51 @@ categories:
 og_image: /images/screenshots/ui2015.png
 ---
 
-As Home Assistant is gaining more and more users we started to feel the pain from not having a proper release mechanism. We had no version numbering and required users to checkout the source using Git to get started. On top of that, as the number of devices that we support keeps raising, so did the number of dependencies that are used. That's why we decided to change the way we roll. From now on:
+随着 Home Assistant 获得越来越多的用户，我们开始感受到没有合适发布机制带来的痛苦。我们当时没有版本编号，并且要求用户使用 Git 检出源代码才能开始使用。除此之外，随着我们支持的设备数量不断增加，所使用的依赖项数量也在增加。这就是为什么我们决定改变运作方式。从现在开始：
 
-- Each release will have a version number, starting with version 0.7. This was chosen because it shows that we have been around for some time but are not considering ourselves to be fully stable.
-- Each release will be pushed to PyPi. This will be the only supported method of distribution.
-- Home Assistant is available after installation as a command-line utility `hass`.
-- The default configuration location has been moved from `config` in the current working directory to `~/.homeassistant` (`%APPDATA%/.homeassistant` on Windows).
-- Requirements for components and platforms are no longer installed into the current Python environment (being virtual or not) but will be installed in `<config-dir>/lib`.
+- 每个版本都将有一个版本号，从 0.7 版开始。之所以选择这个版本号，是因为它表明我们已经存在了一段时间，但还不认为自己完全稳定。
+- 每个版本都会推送到 PyPi。这将是唯一受支持的分发方式。
+- 安装后，Home Assistant 可作为命令行工具 `hass` 使用。
+- 默认配置位置已从当前工作目录中的 `config` 移至 `~/.homeassistant`（Windows 上为 `%APPDATA%/.homeassistant`）。
+- 组件和平台的依赖项不再安装到当前 Python 环境中（无论是否为虚拟环境），而是安装到 `<config-dir>/lib`。
 
-A huge shout out to [Ryan Kraus](https://github.com/rmkraus) for making this all possible. Please make sure you read [the full blog post][self] for details on how to migrate your existing setup.
+特别感谢 [Ryan Kraus](https://github.com/rmkraus) 让这一切成为可能。请务必阅读[完整博客文章][self]，了解如何迁移现有设置的详细信息。
 
 [self]: /blog/2015/08/31/version-7-revamped-ui-and-improved-distribution/#read-more
 
-And while Ryan was fixing distribution, I have been hard at work in giving Home Assistant a face lift. We already looked pretty good but lacked proper form of organization for users with many devices. The new UI moves away from a card per entity and has cards per group and domain instead. [The demo](/demo/) has been updated so give it a spin.
+而在 Ryan 修复分发问题的同时，我一直努力为 Home Assistant 进行改头换面。我们看起来已经相当不错，但对于拥有许多设备的用户来说，缺少合适的组织方式。新 UI 不再为每个实体提供一张卡片，而是按组和域（domain）提供卡片。[演示](/demo/) 已更新，所以去试用一下吧。
 
 <p class='img'>
   <a href='/demo/'>
     <img src='/images/screenshots/ui2015.png' />
   </a>
-  Screenshots of the new UI
+  新 UI 的截图
 </p>
 
 <!--more-->
 
-## Migration to version 0.7
+## 迁移到 0.7 版本
 
-For this example, let's say we have an old Home Assistant installation in `/home/paulus/home-assistant`.
+在本示例中，假设我们在 `/home/paulus/home-assistant` 中有一个旧的 Home Assistant 安装。
 
-If you want to migrate your existing configuration to be used as the default configuration:
+如果你希望将现有配置迁移为默认配置：
 
 ```bash
 cp -r /home/paulus/home-assistant ~/.homeassistant
 ```
 
-It If you want to have the configuration in a different location, for example `/home/paulus/home-assistant-config`, you will have to point Home Assistant at this configuration folder when launching:
+如果你想将配置放在其他位置，例如 `/home/paulus/home-assistant-config`，则需要在启动时让 Home Assistant 指向这个配置文件夹：
 
 ```bash
 hass --config /home/paulus/home-assistant-config
 ```
 
-## New platforms
+## 新平台
 
-And last, but not least: new platforms!
+最后但同样重要的是：新平台！
 
-__MQTT Sensors and Switches__
-<img src='/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@sfam](https://github.com/sfam) has blessed us with two more MQTT platforms to extend our integration with MQTTT: [sensor][mqtt-sensor] and [switch][mqtt-switch]. Both platforms require the MQTT component to be connected to a broker.
+__MQTT 传感器和开关__
+<img src='/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@sfam](https://github.com/sfam) 为我们带来了另外两个 MQTT 平台，以扩展我们与 MQTTT 的集成：[sensor][mqtt-sensor] 和 [switch][mqtt-switch]。两个平台都要求 MQTT 组件连接到代理（broker）。
 
 [mqtt-sensor]: /integrations/sensor.mqtt/
 [mqtt-switch]: /integrations/switch.mqtt/
@@ -78,8 +78,8 @@ switch:
   optimistic: false
 ```
 
-__Actiontec MI424WR Verizon FIOS Wireless router__
-<img src='/images/supported_brands/actiontec.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Nolan](https://github.com/nkgilley) has contributed support for Actiontec wireless routers.
+__Actiontec MI424WR Verizon FIOS 无线路由器__
+<img src='/images/supported_brands/actiontec.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Nolan](https://github.com/nkgilley) 贡献了对 Actiontec 无线路由器的支持。
 
 ```yaml
 # Example configuration.yaml entry
@@ -90,8 +90,8 @@ device_tracker:
   password: YOUR_ADMIN_PASSWORD
 ```
 
-__DHT temperature and humidity sensors__
-@MakeMeASandwich has contributed support for DHT temperature and humidity sensors. It allows you to get the current temperature and humidity from a DHT11, DHT22, or AM2302 device.
+__DHT 温度和湿度传感器__
+@MakeMeASandwich 贡献了对 DHT 温度和湿度传感器的支持。它允许你从 DHT11、DHT22 或 AM2302 设备获取当前温度和湿度。
 
 ```yaml
 # Example configuration.yaml entry
@@ -104,8 +104,8 @@ sensor:
     - humidity
 ```
 
-__Aruba device tracker__
-[Michael Arnauts](https://github.com/michaelarnauts) has contributed support for Aruba wireless routers for presence detection.
+__Aruba 设备追踪器__
+[Michael Arnauts](https://github.com/michaelarnauts) 贡献了对 Aruba 无线路由器的支持，用于存在检测。
 
 ```yaml
 # Example configuration.yaml entry

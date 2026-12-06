@@ -10,22 +10,21 @@ categories:
 - Core
 og_image: /images/blog/2018-10-release-81/social.png
 ---
+本次发布是一个重要的里程碑——过去两周共有 100 位贡献者参与贡献。非常感谢每一位贡献者，无论是老朋友还是首次参与的新人。
 
-This release is a major milestone – 100 contributors have contributed over the last two weeks. A great bit thank you to everybody who contributed, both those returning and those who've been involved for their first time.
+为了配合配置条目支持，MQTT 现在也集成了设备注册表。LIFX、SimpliSafe 和 Z-Wave 也不甘落后，全部获得了设备注册表支持和配置条目支持。
 
-To go with the configuration entry support, MQTT also now also integrates with the device registry. Not to be left out, LIFX, SimpliSafe, and Z-Wave have all gained both device registry support, and configuration entry support.
+Lovelace 又新增了三张卡片：警报面板卡片、按钮卡片和恒温器卡片。
 
-Lovelace has another three new cards, the alarm panel, the button card, and the thermostat card.
+概览卡片和按钮卡片现在也支持主题了，概览卡片中列的排列方式也有所改变。此外还增加了长按支持、自定义 UI 支持等等（没错，Lovelace 在这次发布中备受关爱）。
 
-The glance card, and the button card can also be themed now, and the way the columns in the glance card has changed. There's also long press support, custom UI support, and more (yes, Lovelace is feeling the love this release).
+其他需要注意的事项：
 
-Other things to be aware of:
+- 我们新增了一个服务 `homeassistant.update_entity`，用于请求立即更新某个实体，而不必等待下一次计划更新。这意味着你可以在 [platform_options] 中设置一个非常长的 `scan_interval`，然后按需更新，非常适合那些 API 限额较低的服务。
+- 如果在模板中找不到相关实体，模板传感器将不再自动更新。你需要检查你的模板传感器，考虑添加相关的 `entity_id` 条目，或使用新的 `homeassistant.update_entity` 服务。
+- 热水器现在拥有独立于 `climate` 的平台，因为你可不是住在热水箱里的鱼。
 
-- We have a new service `homeassistant.update_entity` to request the update of an entity, rather than waiting for the next scheduled update. This means you can set a really long `scan_interval` in the [platform_options] and then update on demand, ideal for those services where you have low API limit.
-- Template sensors will no longer auto update if we can't find relevant entities in the template. You'll want to review your template sensors and consider adding relevant `entity_id` entries or use the new `homeassistant.update_entity` service.
-- Water heaters get their own platform separate from `climate`, because you're not a fish living inside the hot water tank
-
-## New Platforms
+## 新平台
 
 - Add support for ElkM1 alarm/automation panel ([@gwww] - [#16952]) ([elkm1 docs]) ([alarm_control_panel.elkm1 docs]) (new-platform)
 - Water heater support ([@w1ll1am23] - [#17058]) ([water_heater docs]) (new-platform)
@@ -50,7 +49,7 @@ Other things to be aware of:
 - Add new rtorrent sensor ([@terorie] - [#17421]) ([sensor.rtorrent docs]) (new-platform)
 - Elk-M1 climate ([@gwww] - [#17679]) ([elkm1 docs]) ([climate.elkm1 docs]) (beta fix) (new-platform)
 
-## New Features
+## 新功能
 
 - Add LogBook support to HomeKit ([@ehendrix23] - [#17180]) ([homekit docs]) ([logbook docs]) (new-feature)
 - Add water_heater support to HomeKit ([@cdce8p] - [#17614]) ([homekit docs]) (new-feature)
@@ -126,32 +125,32 @@ _0.81.3 was skipped because it broke LL._
 
 - Bugfix discovery (delete/mqtt) call for Hass.io  #18159
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请务必填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- LIFX can now be configured from the integrations page in the config panel and advanced configuration is available through the `lifx:` component configuration. Configuring LIFX via light platform config no longer works. ([@amelchio] - [#17201]) ([lifx docs]) ([light.lifx docs]) (breaking change)
-- Daikin Climate now follows the official operating modes, making it compatible with Google Assistant, Alexa and HomeKit. ([@MatteGary] - [#16913]) ([climate.daikin docs]) (breaking change)
-- Rewrite opentherm_gw to a component. This changes the config. ([@mvn23] - [#17133]) ([opentherm_gw docs]) ([climate.opentherm_gw docs]) (breaking change) (new-platform)
-- Template sensors for which we could not determine what states to track to re-render will now only be updated when manually refreshed using the new `homeassistant.update_entity` service. ([@balloob] - [#17276]) ([sensor.template docs]) (breaking change)
-- Changed config to make it possible to define multiple Octoprint printers ([@reefab] - [#16519]) ([octoprint docs]) ([binary_sensor.octoprint docs]) ([sensor.octoprint docs]) (breaking change)
-- SimpliSafe has a new configuration format ([docs][simplisafe docs]). And instead of defaulting each system's name to "SimpliSafe", the address of the system is used. ([@bachya] - [#17148]) ([simplisafe docs]) ([alarm_control_panel.simplisafe docs]) (breaking change)
-- Econet is now part of the new water heater component, changing entities from `climate.*` to `water_heater.*` ([@w1ll1am23] - [#17322]) ([water_heater docs]) (breaking change)
-- Remove day as a conf option as it's no longer supported ([@kennedyshead] - [#17452]) ([sensor.speedtest docs]) (breaking change)
-- Wink water heaters were moved to the new water heater implementation. All Wink water heaters will automatically be moved from climate.wate_heater to water_heater.water_heater Please update your configuration to use water_heater now. ([@w1ll1am23] - [#17504]) ([climate docs]) ([water_heater docs]) ([wink docs]) ([climate.wink docs]) (breaking change) (new-platform)
-- Toon "comfort" setting is now available as 'auto' instead of 'performance' ([@balloob] - [#17504]) (breaking change)
-- Removing ryobi gdo as API is no longer available. ([@guillaume1410] - [#17637]) (breaking change)
-- The way columns are handled in the glance card has changed ([#1832]) (breaking change)
+- LIFX 现在可以通过配置面板中的集成页面进行配置，高级配置则通过 `lifx:` 组件配置提供。通过 light 平台配置 LIFX 的方式不再有效。([@amelchio] - [#17201]) ([lifx docs]) ([light.lifx docs]) (breaking change)
+- Daikin Climate 现在遵循官方运行模式，使其与 Google Assistant、Alexa 和 HomeKit 兼容。([@MatteGary] - [#16913]) ([climate.daikin docs]) (breaking change)
+- 将 opentherm_gw 重写为一个组件。这会改变配置。([@mvn23] - [#17133]) ([opentherm_gw docs]) ([climate.opentherm_gw docs]) (breaking change) (new-platform)
+- 对于无法确定需要跟踪哪些状态以重新渲染的模板传感器，现在只有在使用新的 `homeassistant.update_entity` 服务手动刷新时才会更新。([@balloob] - [#17276]) ([sensor.template docs]) (breaking change)
+- 更改了配置，使其可以定义多个 Octoprint 打印机 ([@reefab] - [#16519]) ([octoprint docs]) ([binary_sensor.octoprint docs]) ([sensor.octoprint docs]) (breaking change)
+- SimpliSafe 采用了新的配置格式（[文档][simplisafe docs]）。并且不再将每个系统的名称默认为"SimpliSafe"，而是使用系统的地址。([@bachya] - [#17148]) ([simplisafe docs]) ([alarm_control_panel.simplisafe docs]) (breaking change)
+- Econet 现在是新的热水器组件的一部分，实体从 `climate.*` 变更为 `water_heater.*` ([@w1ll1am23] - [#17322]) ([water_heater docs]) (breaking change)
+- 移除 day 配置选项，因为它已不再受支持 ([@kennedyshead] - [#17452]) ([sensor.speedtest docs]) (breaking change)
+- Wink 热水器已迁移到新的热水器实现中。所有 Wink 热水器将自动从 climate.wate_heater 迁移到 water_heater.water_heater。请更新你的配置以使用 water_heater。([@w1ll1am23] - [#17504]) ([climate docs]) ([water_heater docs]) ([wink docs]) ([climate.wink docs]) (breaking change) (new-platform)
+- Toon 的"comfort"设置现在以'auto'提供，而不是'performance' ([@balloob] - [#17504]) (breaking change)
+- 移除 ryobi gdo，因为其 API 已不再可用。([@guillaume1410] - [#17637]) (breaking change)
+- 概览卡片中列的处理方式已改变 ([#1832]) (breaking change)
 
-## Beta Fixes
+## Beta 修复
 
 - Geo location trigger added ([@exxamalte] - [#16967]) ([automation.zone docs]) (beta fix)
 - Add lovelace websocket get and set card ([@bramkragten] - [#17600]) ([lovelace docs]) (beta fix)
@@ -168,7 +167,7 @@ Experiencing issues introduced by this release? Please report them in our [issue
 - SMHI weather component not showing correct values in current forecast ([@helto4real] - [#17783]) ([smhi docs]) ([weather.smhi docs]) (beta fix)
 - Fix unloading an entry can leave states around ([@balloob] - [#17786]) (beta fix)
 
-## All changes
+## 全部变更
 
 - Adding myself as melissa owner ([@kennedyshead] - [#17157])
 - Update core, add myself and introduce grouping ([@fabaff] - [#17175])
@@ -308,76 +307,76 @@ Experiencing issues introduced by this release? Please report them in our [issue
 - UniFi POE control ([@Kane610] - [#17011]) ([unifi docs]) ([switch.unifi docs])
 - Moved Wink water heater from climate to water heater. ([@w1ll1am23] - [#17504]) ([climate docs]) ([water_heater docs]) ([wink docs]) ([climate.wink docs]) (breaking change) (new-platform)
 - Add LogBook support to HomeKit ([@ehendrix23] - [#17180]) ([homekit docs]) ([logbook docs]) (new-feature)
-- Bump hdate version to 0.6.5 ([@tsvi] - [#17510]) ([sensor.jewish_calendar docs])
-- Z-Wave Device Registry Support ([@cgarwood] - [#17291]) ([zwave docs]) ([light.zwave docs]) ([sensor.zwave docs]) ([switch.zwave docs])
-- Fix unhandled exception which creates many useless logs ([@benleb] - [#17508]) ([media_player.horizon docs])
-- Update mill library ([@Danielhiversen] - [#17520]) ([climate.mill docs])
-- Update switchmate library ([@Danielhiversen] - [#17519])
-- Add unique_id to Vera entities ([@brantlk] - [#17450]) ([vera docs])
-- Manual IP & port configuration for Konnected devices ([@heythisisnate] - [#17120]) ([konnected docs])
-- Huawei LTE sensor improvements ([@scop] - [#17533]) ([sensor.huawei_lte docs])
-- Tweak sensors comments in default config ([@scop] - [#17526])
-- Scan all network interfaces for LIFX bulbs ([@amelchio] - [#17530]) ([lifx docs]) ([light.lifx docs])
-- Remove unnecessary call ([@cgtobi] - [#17514]) ([media_player.volumio docs])
-- Adding id to lovelace cards in ui-lovelace.yaml ([@bramkragten] - [#17498]) ([lovelace docs])
-- Fix mold_indicator errors at startup ([@ehendrix23] - [#17346]) ([sensor.mold_indicator docs])
-- Updated package to fix #16960 ([@eavanvalkenburg] - [#17555]) ([notify docs]) ([media_player.webostv docs])
-- Validate ports as a port ([@tjorim] - [#17549]) ([upnp docs])
-- danielhiversen as mill codeowner ([@Danielhiversen] - [#17571])
-- Upgrade twilio package to version 6.19.1 (#17395) ([@bgianfo] - [#17424]) ([twilio docs])
-- Add support for LG soundbars ([@mjg59] - [#17570]) ([media_player.lg_soundbar docs]) (new-platform)
-- Fixing race condition in geo location platforms ([@exxamalte] - [#17581]) ([geo_location docs])
-- Fix: Xiaomi Plug state is set twice ([@Anonym-tsk] - [#17482]) ([switch.xiaomi_aqara docs])
-- Bump blinkpy version to 0.10.1 ([@fronzbot] - [#17595]) ([blink docs])
-- Upgrade pytest to 3.9.1 ([@scop] - [#17598])
-- Add binary_sensor support to RFlink ([@emontnemery] - [#17146]) ([rflink docs]) ([binary_sensor.rflink docs]) ([sensor.rflink docs]) (new-platform)
-- Fix flux switch update interval ([@amelchio] - [#17458]) ([switch.flux docs])
-- Add sensor support to opentherm_gw ([@mvn23] - [#17314]) ([opentherm_gw docs]) ([sensor.opentherm_gw docs]) (new-platform)
-- Add missing await for coroutine ([@jjlawren] - [#17609]) ([camera.ffmpeg docs])
-- Tuya light icon fix ([@thomasloven] - [#17605]) ([light.tuya docs])
-- Add doorsense sensor for August 3rd Gen Smart Lock Pro ([@ehendrix23] - [#17299]) ([august docs]) ([binary_sensor.august docs]) ([lock.august docs])
-- Bump thermoworks version to fix conflict from upstream pyrebase sseclient ([@nhorvath] - [#17620]) ([sensor.thermoworks_smoke docs])
-- Upgrade async_upnp_client to 0.12.7 ([@StevenLooman] - [#17601]) ([upnp docs]) ([media_player.dlna_dmr docs])
-- Upgrade gstreamer-player to 1.1.2 ([@partofthething] - [#17568])
-- Add water_heater support to HomeKit ([@cdce8p] - [#17614]) ([homekit docs]) (new-feature)
-- Add Elk-M1 sensor platform ([@gwww] - [#17342]) ([elkm1 docs]) ([sensor.elkm1 docs]) (new-platform)
-- Homekit component cleanup ([@cdce8p] - [#17627]) ([homekit docs])
-- Use cached robot serial for Neato update ([@dshokouhi] - [#17633]) ([vacuum.neato docs])
-- deCONZ - Add support for Xiaomi window covers ([@Kane610] - [#17337]) ([deconz docs]) ([cover.deconz docs])
-- Fix linky sensor login error ([@Debaru] - [#17110])
-- Fix mqtt light brightness slider ([@thinkl33t] - [#17075]) ([light.mqtt docs])
-- Add opentherm_gw binary sensor support ([@mvn23] - [#17625]) ([opentherm_gw docs]) ([binary_sensor.opentherm_gw docs]) (new-platform)
-- Upgrade dsmr_parser to 0.12 ([@raymondelooff] - [#17634]) ([sensor.dsmr docs])
-- Removing ryobi gdo ([@guillaume1410] - [#17637]) (breaking change)
-- Remove ryobi from .coveragerc ([@Danielhiversen] - [#17647])
-- Reconnect if sub info comes in that is valid again ([@balloob] - [#17651]) ([cloud docs])
-- Very minor cleanup of RFLink components ([@emontnemery] - [#17649]) ([light.rflink docs]) ([sensor.rflink docs]) ([switch.rflink docs])
-- available to switchmate ([@Danielhiversen] - [#17640]) ([switch.switchmate docs])
-- Upgrade async_timeout to 3.0.1 ([@fabaff] - [#17655])
-- Upgrade holidays to 0.9.8 ([@fabaff] - [#17656]) ([binary_sensor.workday docs])
-- Add support for Dyson Hot+Cool Fan as a climate device ([@soraxas] - [#14598]) ([dyson docs]) ([climate.dyson docs]) (new-platform)
-- Update pynetgear to 0.5.0 ([@MatMaul] - [#17652]) ([device_tracker docs])
-- Bump pyarlo==0.2.2 ([@lukiffer] - [#17673]) ([arlo docs])
-- Add new rtorrent sensor ([@terorie] - [#17421]) ([sensor.rtorrent docs]) (new-platform)
-- Geo location trigger added ([@exxamalte] - [#16967]) ([automation.zone docs]) (beta fix)
-- Add lovelace websocket get and set card ([@bramkragten] - [#17600]) ([lovelace docs]) (beta fix)
-- Fixed issue #16903 re exception with multiple simultanious writes ([@nickovs] - [#17636]) (beta fix)
-- Update flux library version ([@oblogic7] - [#17677]) ([light.flux_led docs]) (beta fix)
-- Update limitlessled to 1.1.3 ([@amelchio] - [#17703]) ([light.limitlessled docs]) (beta fix)
-- Bug fix for clicksend ([@JaxomCS] - [#17713]) ([notify docs]) (beta fix)
-- Elk-M1 climate ([@gwww] - [#17679]) ([elkm1 docs]) ([climate.elkm1 docs]) (beta fix) (new-platform)
-- Add cover to supported platforms ([@cgarwood] - [#17725]) ([zwave docs]) (beta fix)
-- Lovelace ws: add card ([@bramkragten] - [#17730]) ([lovelace docs]) (beta fix)
-- Remove day (fixes #17741) ([@fabaff] - [#17743]) ([sensor.fastdotcom docs]) (beta fix)
-- Fixed an incorrect reference in the entity registry ([@bachya] - [#17775]) (beta fix)
-- Update HAP-python to 2.3.0 ([@cdce8p] - [#17778]) ([homekit docs]) (beta fix)
-- SMHI weather component not showing correct values in current forecast ([@helto4real] - [#17783]) ([smhi docs]) ([weather.smhi docs]) (beta fix)
-- Fix unloading an entry can leave states around ([@balloob] - [#17786]) (beta fix)
-- The way columns are handled in the glance card has changed ([#1832]) (breaking change)
-- Alarm control panel card ([#1758])
-- Lovelace button card ([#1766])
-- Long press is supported in Lovelace ([#1848])
-- Lovelace has custom UI support ([#1824])
+- 将 hdate 版本升级至 0.6.5（[@tsvi] - [#17510]）（[sensor.jewish_calendar docs]）
+- Z-Wave 设备注册表支持（[@cgarwood] - [#17291]）（[zwave docs]）（[light.zwave docs]）（[sensor.zwave docs]）（[switch.zwave docs]）
+- 修复产生大量无用日志的未处理异常（[@benleb] - [#17508]）（[media_player.horizon docs]）
+- 更新 mill 库（[@Danielhiversen] - [#17520]）（[climate.mill docs]）
+- 更新 switchmate 库（[@Danielhiversen] - [#17519]）
+- 为 Vera 实体添加 unique_id（[@brantlk] - [#17450]）（[vera docs]）
+- Konnected 设备支持手动配置 IP 和端口（[@heythisisnate] - [#17120]）（[konnected docs]）
+- Huawei LTE 传感器改进（[@scop] - [#17533]）（[sensor.huawei_lte docs]）
+- 调整默认配置中的传感器注释（[@scop] - [#17526]）
+- 扫描所有网络接口以查找 LIFX 灯泡（[@amelchio] - [#17530]）（[lifx docs]）（[light.lifx docs]）
+- 移除不必要的调用（[@cgtobi] - [#17514]）（[media_player.volumio docs]）
+- 在 ui-lovelace.yaml 中为 Lovelace 卡片添加 id（[@bramkragten] - [#17498]）（[lovelace docs]）
+- 修复 mold_indicator 启动时的错误（[@ehendrix23] - [#17346]）（[sensor.mold_indicator docs]）
+- 更新软件包以修复 #16960（[@eavanvalkenburg] - [#17555]）（[notify docs]）（[media_player.webostv docs]）
+- 将端口作为端口进行验证（[@tjorim] - [#17549]）（[upnp docs]）
+- danielhiversen 成为 mill 的代码负责人（[@Danielhiversen] - [#17571]）
+- 将 twilio 软件包升级至 6.19.1（#17395）（[@bgianfo] - [#17424]）（[twilio docs]）
+- 添加对 LG 回音壁的支持（[@mjg59] - [#17570]）（[media_player.lg_soundbar docs]）（新平台）
+- 修复地理位置平台中的竞态条件（[@exxamalte] - [#17581]）（[geo_location docs]）
+- 修复：小米插座状态被设置两次（[@Anonym-tsk] - [#17482]）（[switch.xiaomi_aqara docs]）
+- 将 blinkpy 版本升级至 0.10.1（[@fronzbot] - [#17595]）（[blink docs]）
+- 将 pytest 升级至 3.9.1（[@scop] - [#17598]）
+- 为 RFlink 添加 binary_sensor 支持（[@emontnemery] - [#17146]）（[rflink docs]）（[binary_sensor.rflink docs]）（[sensor.rflink docs]）（新平台）
+- 修复 flux 开关的更新间隔（[@amelchio] - [#17458]）（[switch.flux docs]）
+- 为 opentherm_gw 添加传感器支持（[@mvn23] - [#17314]）（[opentherm_gw docs]）（[sensor.opentherm_gw docs]）（新平台）
+- 为协程添加缺失的 await（[@jjlawren] - [#17609]）（[camera.ffmpeg docs]）
+- 修复 Tuya 灯图标（[@thomasloven] - [#17605]）（[light.tuya docs]）
+- 为 August 第三代智能锁 Pro 添加 doorsense 传感器（[@ehendrix23] - [#17299]）（[august docs]）（[binary_sensor.august docs]）（[lock.august docs]）
+- 升级 thermoworks 版本以修复上游 pyrebase sseclient 引起的冲突（[@nhorvath] - [#17620]）（[sensor.thermoworks_smoke docs]）
+- 将 async_upnp_client 升级至 0.12.7（[@StevenLooman] - [#17601]）（[upnp docs]）（[media_player.dlna_dmr docs]）
+- 将 gstreamer-player 升级至 1.1.2（[@partofthething] - [#17568]）
+- 为 HomeKit 添加 water_heater 支持（[@cdce8p] - [#17614]）（[homekit docs]）（新功能）
+- 添加 Elk-M1 传感器平台（[@gwww] - [#17342]）（[elkm1 docs]）（[sensor.elkm1 docs]）（新平台）
+- Homekit 组件清理（[@cdce8p] - [#17627]）（[homekit docs]）
+- Neato 更新使用缓存的机器人序列号（[@dshokouhi] - [#17633]）（[vacuum.neato docs]）
+- deCONZ - 添加对小米窗帘的支持（[@Kane610] - [#17337]）（[deconz docs]）（[cover.deconz docs]）
+- 修复 linky 传感器登录错误（[@Debaru] - [#17110]）
+- 修复 MQTT 灯亮度滑块（[@thinkl33t] - [#17075]）（[light.mqtt docs]）
+- 为 opentherm_gw 添加 binary sensor 支持（[@mvn23] - [#17625]）（[opentherm_gw docs]）（[binary_sensor.opentherm_gw docs]）（新平台）
+- 将 dsmr_parser 升级至 0.12（[@raymondelooff] - [#17634]）（[sensor.dsmr docs]）
+- 移除 ryobi gdo（[@guillaume1410] - [#17637]）（重大变更）
+- 从 .coveragerc 中移除 ryobi（[@Danielhiversen] - [#17647]）
+- 当收到再次有效的订阅信息时重新连接（[@balloob] - [#17651]）（[cloud docs]）
+- 对 RFLink 组件进行小幅清理（[@emontnemery] - [#17649]）（[light.rflink docs]）（[sensor.rflink docs]）（[switch.rflink docs]）
+- 为 switchmate 添加 available（[@Danielhiversen] - [#17640]）（[switch.switchmate docs]）
+- 将 async_timeout 升级至 3.0.1（[@fabaff] - [#17655]）
+- 将 holidays 升级至 0.9.8（[@fabaff] - [#17656]）（[binary_sensor.workday docs]）
+- 添加将 Dyson Hot+Cool 风扇作为空调设备支持（[@soraxas] - [#14598]）（[dyson docs]）（[climate.dyson docs]）（新平台）
+- 将 pynetgear 更新至 0.5.0（[@MatMaul] - [#17652]）（[device_tracker docs]）
+- 将 pyarlo 升级至 0.2.2（[@lukiffer] - [#17673]）（[arlo docs]）
+- 添加新的 rtorrent 传感器（[@terorie] - [#17421]）（[sensor.rtorrent docs]）（新平台）
+- 添加地理位置触发器（[@exxamalte] - [#16967]）（[automation.zone docs]）（测试版修复）
+- 添加 Lovelace websocket 获取和设置卡片（[@bramkragten] - [#17600]）（[lovelace docs]）（测试版修复）
+- 修复问题 #16903：多次同时写入导致的异常（[@nickovs] - [#17636]）（测试版修复）
+- 更新 flux 库版本（[@oblogic7] - [#17677]）（[light.flux_led docs]）（测试版修复）
+- 将 limitlessled 更新至 1.1.3（[@amelchio] - [#17703]）（[light.limitlessled docs]）（测试版修复）
+- 修复 clicksend 的错误（[@JaxomCS] - [#17713]）（[notify docs]）（测试版修复）
+- Elk-M1 空调（[@gwww] - [#17679]）（[elkm1 docs]）（[climate.elkm1 docs]）（测试版修复）（新平台）
+- 为支持的平台添加 cover（[@cgarwood] - [#17725]）（[zwave docs]）（测试版修复）
+- Lovelace ws：添加卡片（[@bramkragten] - [#17730]）（[lovelace docs]）（测试版修复）
+- 移除 day（修复 #17741）（[@fabaff] - [#17743]）（[sensor.fastdotcom docs]）（测试版修复）
+- 修复实体注册表中的一处错误引用（[@bachya] - [#17775]）（测试版修复）
+- 将 HAP-python 更新至 2.3.0（[@cdce8p] - [#17778]）（[homekit docs]）（测试版修复）
+- 修复 SMHI 天气组件当前预报显示值不正确的问题（[@helto4real] - [#17783]）（[smhi docs]）（[weather.smhi docs]）（测试版修复）
+- 修复卸载配置项后可能残留状态的问题（[@balloob] - [#17786]）（测试版修复）
+- glance 卡片中列的处理方式已更改（[#1832]）（重大变更）
+- 安防控制面板卡片（[#1758]）
+- Lovelace 按钮卡片（[#1766]）
+- Lovelace 支持长按（[#1848]）
+- Lovelace 支持自定义 UI（[#1824]）
 
 
 [#1758]: https://github.com/home-assistant/home-assistant-polymer/pull/1758

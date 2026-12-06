@@ -1,6 +1,6 @@
 ---
-title: "0.67: Mastodon, Tahoma switches, Nanoleaf Aurora Light Panels"
-description: "Security fixes and performance improvements 😅"
+title: "0.67：Mastodon、Tahoma 开关、Nanoleaf Aurora Light Panels"
+description: "安全修复和性能改进 😅"
 date: 2018-04-13 00:01:00
 date_formatted: "April 13, 2018"
 author: Paulus Schoutsen
@@ -13,158 +13,158 @@ og_image: /images/blog/2018-04-0.67/components.png
 
 <a href='/integrations/#version/0.67'><img src='/images/blog/2018-04-0.67/components.png' style='border: 0;box-shadow: none;'></a>
 
-Release 0.67 is here! In case you missed [the announcement from yesterday][ann-ubiquiti], Ubiquiti is paying me to write these release notes. Ooooooh yeah. With more time on my hands I'm going to be focusing on major improvements that we have been postponing for a while, first up will be a user system.
+0.67 版本发布了！如果您错过了[昨天的公告][ann-ubiquiti]，Ubiquiti 正在付费请我撰写这些发布说明。哦耶。由于有了更多的空闲时间，我将专注于那些我们已经推迟了一段时间的重大改进，首先是用户系统。
 
-This release includes a security fix. The error log was accessible via the API without requiring authentication in previous releases. Although not a leak on its own, combined with a faulty component that would log sensitive information to the error log could lead to that being exposed (we don't know of any component that does this). Thanks to [Matt Hamilton](https://github.com/Eriner) for disclosing this issue to us.
+本版本包含一个安全修复。在之前的版本中，错误日志可以通过 API 在无需身份验证的情况下访问。虽然这本身并不算泄露，但如果与某个会将敏感信息记录到错误日志的故障组件结合，就可能导致这些信息被暴露（我们尚不知道有任何组件会这样做）。感谢 [Matt Hamilton](https://github.com/Eriner) 向我们披露了此问题。
 
-## New Platforms
+## 新平台
 
-- Adds folder_watcher component ([@robmarkcole] - [#12918]) ([folder_watcher docs]) (new-platform)
-- Add FreeDNS component ([@bdurrer] - [#13526]) ([freedns docs]) (new-platform)
-- Google Maps location sharing device tracker ([@michaelarnauts] - [#12301]) ([device_tracker.google_maps docs]) (new-platform)
-- Added Waze travel time sensor ([@Myrddyn1] - [#12387]) ([sensor.waze_travel_time docs]) (new-platform)
-- Added switch component to Amcrest IP Camera. ([@adpriebe] - [#12992]) ([amcrest docs]) ([switch.amcrest docs]) (new-platform)
-- Add mastodon ([@fabaff] - [#13441]) ([notify docs]) (new-platform)
-- Tahoma switches ([@ikucuze] - [#13636]) ([tahoma docs]) ([switch.tahoma docs]) (new-platform)
-- Add support for Nanoleaf Aurora Light Panels ([@Oro] - [#13456]) ([light.nanoleaf_aurora docs]) (new-platform)
+- 新增 folder_watcher 组件（[@robmarkcole] - [#12918]）（[folder_watcher docs]）（new-platform）
+- 新增 FreeDNS 组件（[@bdurrer] - [#13526]）（[freedns docs]）（new-platform）
+- Google Maps 位置共享设备追踪器（[@michaelarnauts] - [#12301]）（[device_tracker.google_maps docs]）（new-platform）
+- 新增 Waze 通行时间传感器（[@Myrddyn1] - [#12387]）（[sensor.waze_travel_time docs]）（new-platform）
+- 为 Amcrest 网络摄像头添加了 switch 组件。（[@adpriebe] - [#12992]）（[amcrest docs]）（[switch.amcrest docs]）（new-platform）
+- 新增 mastodon（[@fabaff] - [#13441]）（[notify docs]）（new-platform）
+- Tahoma 开关（[@ikucuze] - [#13636]）（[tahoma docs]）（[switch.tahoma docs]）（new-platform）
+- 新增对 Nanoleaf Aurora Light Panels 的支持（[@Oro] - [#13456]）（[light.nanoleaf_aurora docs]）（new-platform）
 
-## Release 0.67.1 - April 17
+## 0.67.1 版本 - 4 月 17 日
 
-- Fix Gogogate2 'available' attribute ([@dlbroadfoot] - [#13728])
-- Fix so it is possible to ignore discovered config entry handlers ([@Kane610] - [#13741])
-- Prevent vesync doing I/O in event loop ([@balloob] - [#13862]) ([switch.vesync docs])
-- Fix #13846 Double underscore in bluetooth address ([@aav7fl] - [#13884]) ([device_tracker docs])
-- Fix race condition for component loaded before listening ([@balloob] - [#13887]) ([config docs])
-- Missing property decorator added ([@syssi] - [#13889]) ([fan.xiaomi_miio docs])
-- Fix call to parent broadlink switch ([@Danielhiversen] - [#13906]) ([switch.broadlink docs])
-- Import operation modes from air humidifier ([@syssi] - [#13908]) ([fan.xiaomi_miio docs])
-- Upgrade pyqwikswitch to 0.71 ([@kellerza] - [#13920]) ([qwikswitch docs])
-- Upgrade somecomfort to 0.5.2 ([@balloob] - [#13940]) ([climate.honeywell docs])
-- Update pyhydroquebec to 2.2.2 ([@titilambert] - [#13946])
-- Update pyfido to 2.1.1 ([@titilambert] - [#13947]) ([sensor.fido docs])
-- Bumped pypollencom to 1.1.2 ([@bachya] - [#13959]) ([sensor.pollen docs])
-- Revert "Upgrade pyqwikswitch to 0.71 ([@balloob] - [#13920]) ([qwikswitch docs])
+- 修复 Gogogate2 的 'available' 属性（[@dlbroadfoot] - [#13728]）
+- 修复后可以忽略已发现的配置条目处理器（[@Kane610] - [#13741]）
+- 防止 vesync 在事件循环中进行 I/O 操作（[@balloob] - [#13862]）（[switch.vesync docs]）
+- 修复 #13846 蓝牙地址中的双下划线问题（[@aav7fl] - [#13884]）（[device_tracker docs]）
+- 修复组件在开始监听之前加载的竞态条件（[@balloob] - [#13887]）（[config docs]）
+- 补充缺失的 property 装饰器（[@syssi] - [#13889]）（[fan.xiaomi_miio docs]）
+- 修复对父类 broadlink 开关的调用（[@Danielhiversen] - [#13906]）（[switch.broadlink docs]）
+- 从空气加湿器导入运行模式（[@syssi] - [#13908]）（[fan.xiaomi_miio docs]）
+- 将 pyqwikswitch 升级到 0.71（[@kellerza] - [#13920]）（[qwikswitch docs]）
+- 将 somecomfort 升级到 0.5.2（[@balloob] - [#13940]）（[climate.honeywell docs]）
+- 将 pyhydroquebec 更新到 2.2.2（[@titilambert] - [#13946]）
+- 将 pyfido 更新到 2.1.1（[@titilambert] - [#13947]）（[sensor.fido docs]）
+- 将 pypollencom 升级到 1.1.2（[@bachya] - [#13959]）（[sensor.pollen docs]）
+- 回退"将 pyqwikswitch 升级到 0.71（[@balloob] - [#13920]）（[qwikswitch docs]）
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议您使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- Updates default Pilight port number ([@frenck] - [#13419]) ([pilight docs]) (breaking change)
-- Update to new "b2vapi" of BMW ConnectedDrive ([@ChristianKuehnel] - [#13305]) ([bmw_connected_drive docs]) ([binary_sensor.bmw_connected_drive docs]) ([lock.bmw_connected_drive docs]) ([sensor.bmw_connected_drive docs]) (breaking change)
-- Remove MercedesME component ([@ReneNulschDE] - [#13538]) ([device_tracker docs]) (mercedesme docs) (binary_sensor.mercedesme docs) (sensor.mercedesme docs) (breaking change)
-- Channel up and down for webostv ([@stephanerosi] - [#13624]) ([media_player.webostv docs]) (breaking change)
-- Add media type separation for video/movie ([@tadly] - [#13612]) (breaking change)
-- Added ENTITY_ID_FORMAT import and set entity_id in __init__ ([@timmo001] - [#13642]) ([switch.broadlink docs]) (breaking change)
+- 更新 Pilight 默认端口号（[@frenck] - [#13419]）（[pilight docs]）（breaking change）
+- 更新为 BMW ConnectedDrive 的新 "b2vapi"（[@ChristianKuehnel] - [#13305]）（[bmw_connected_drive docs]）（[binary_sensor.bmw_connected_drive docs]）（[lock.bmw_connected_drive docs]）（[sensor.bmw_connected_drive docs]）（breaking change）
+- 移除 MercedesME 组件（[@ReneNulschDE] - [#13538]）（[device_tracker docs]）（mercedesme docs）（binary_sensor.mercedesme docs）（sensor.mercedesme docs）（breaking change）
+- 为 webostv 添加频道上下切换（[@stephanerosi] - [#13624]）（[media_player.webostv docs]）（breaking change）
+- 为视频/电影添加媒体类型区分（[@tadly] - [#13612]）（breaking change）
+- 添加 ENTITY_ID_FORMAT 导入并在 __init__ 中设置 entity_id（[@timmo001] - [#13642]）（[switch.broadlink docs]）（breaking change）
 
-## All changes
+## 全部变更
 
-- Updates default Pilight port number ([@frenck] - [#13419]) ([pilight docs]) (breaking change)
-- Upgrade mypy to 0.580 ([@fabaff] - [#13420])
-- Update to new "b2vapi" of BMW ConnectedDrive ([@ChristianKuehnel] - [#13305]) ([bmw_connected_drive docs]) ([binary_sensor.bmw_connected_drive docs]) ([lock.bmw_connected_drive docs]) ([sensor.bmw_connected_drive docs]) (breaking change)
-- Add code owner for Manual Alarm with MQTT Control ([@colinodell] - [#13438])
-- QNAP updates ([@colinodell] - [#13435]) ([sensor.qnap docs])
-- Xiaomi MiIO Fan: Xiaomi Air Humidifier integration ([@syssi] - [#12627]) ([fan.xiaomi_miio docs])
-- Bump songpal version, fixes lots of issues mentioned in #13022 ([@rytilahti] - [#13440]) ([media_player.songpal docs])
-- Removed the google home warning from emulated_hue ([@mf-social] - [#13436])
-- Fixing odometer to display km ([@alandtse] - [#13427]) ([sensor.tesla docs])
-- Upgrade keyring to 12.0.0 and keyrings.alt to 3.0 ([@fabaff] - [#13452])
-- Upgrade aiohttp to 3.1.0 ([@fabaff] - [#13451])
-- Qwikswitch async & updates ([@kellerza] - [#12641]) ([qwikswitch docs]) ([light.qwikswitch docs]) ([switch.qwikswitch docs])
-- Make Telnet Switch value template optional ([@DanNixon] - [#13433]) ([switch.telnet docs])
-- Update yeelightsunflower to 0.0.10 ([@lindsaymarkward] - [#13448])
-- Add more info to issue template ([@c727] - [#12955])
-- [RFC] Update issue template ([@amelchio] - [#12989])
-- Update total_connect_client to 0.17 for Honeywell L5100-WiFi Support ([@phileaton] - [#13473]) ([alarm_control_panel.totalconnect docs])
-- Upgrade python-mystrom to 0.4.2 ([@fabaff] - [#13485]) ([light.mystrom docs]) ([switch.mystrom docs])
-- New service added to control the power mode of the yeelight ([@syssi] - [#13267]) ([light.yeelight docs])
-- Upgrade slacker to 0.9.65 ([@fabaff] - [#13496]) ([notify docs])
-- Adds template function state_attr to get attribute from a state ([@Nossnevs] - [#13378])
-- Upgrade aiohttp to 3.1.1 ([@fabaff] - [#13510])
-- Update tradfri v5 ([@lwis] - [#11187]) ([tradfri docs]) ([light.tradfri docs]) ([sensor.tradfri docs])
-- Fix typos and update link (fixes #13520) ([@fabaff] - [#13529])
-- Tradfri - unique_id's and color_temp support for rgb-bulbs ([@NovapaX] - [#13531]) ([light.tradfri docs])
-- Qwikswitch async refactor & sensor ([@kellerza] - [#13509]) ([qwikswitch docs]) ([light.qwikswitch docs]) ([sensor.qwikswitch docs]) ([switch.qwikswitch docs]) (new-platform)
-- Adds folder_watcher component ([@robmarkcole] - [#12918]) ([folder_watcher docs]) (new-platform)
-- Update rflink to 0.0.37 ([@olskar] - [#12603]) ([rflink docs])
-- Added file path validity checks to file sensor ([@FrederikBolding] - [#12505]) ([sensor.file docs])
-- Allow for overriding the DoorBird push notification URL in configuration ([@Klikini] - [#13268]) ([doorbird docs])
-- Convert Hue to always use config entries ([@balloob] - [#13034]) ([hue docs])
-- Implement thermostat support for Alexa ([@trisk] - [#13340]) ([alexa docs])
-- deCONZ config entry ([@Kane610] - [#13402]) ([deconz docs])
-- Remove andrey-git from requirements monitoring ([@andrey-git] - [#13547])
-- Fix BMW device tracker toggling state if vehicle tracking is disabled ([@ChristianKuehnel] - [#12999]) ([device_tracker.bmw_connected_drive docs])
-- Xiaomi MiIO Switch: Support for the Xiaomi Chuangmi Plug V3 ([@syssi] - [#13271]) ([switch.xiaomi_miio docs])
-- Add FreeDNS component ([@bdurrer] - [#13526]) ([freedns docs]) (new-platform)
-- Update pylint to 1.8.3 ([@scop] - [#13544])
-- Google Maps location sharing device tracker ([@michaelarnauts] - [#12301]) ([device_tracker.google_maps docs]) (new-platform)
-- Check_config: Handle numbers correctly when printing config ([@hAmpzter] - [#13377])
-- Add support for Canary Flex ([@snjoetw] - [#13280]) ([canary docs]) ([sensor.canary docs])
-- Fixes #12758. Try other cameras even if one fails to initialize ([@PhracturedBlue] - [#13276]) ([amcrest docs])
-- Added HassOpenCover and HassCloseCover intents ([@tschmidty69] - [#13372]) ([conversation docs]) ([cover docs])
-- rfxtrx lib 0.22.0 ([@Danielhiversen] - [#13576]) ([rfxtrx docs])
-- xiaomi lib upgrade ([@Danielhiversen] - [#13577]) ([xiaomi_aqara docs])
-- Remove MercedesME component ([@ReneNulschDE] - [#13538]) ([device_tracker docs]) (mercedesme docs) (binary_sensor.mercedesme docs) (sensor.mercedesme docs) (breaking change)
-- Added Waze travel time sensor ([@Myrddyn1] - [#12387]) ([sensor.waze_travel_time docs]) (new-platform)
-- Added switch component to Amcrest IP Camera. ([@adpriebe] - [#12992]) ([amcrest docs]) ([switch.amcrest docs]) (new-platform)
-- Upgrade pyhydroquebec 2.2.1 ([@titilambert] - [#13586])
-- Add mastodon ([@fabaff] - [#13441]) ([notify docs]) (new-platform)
-- Added support for requesting RSSI values from Bluetooth devices ([@FrederikBolding] - [#12458]) ([device_tracker.bluetooth_tracker docs])
-- Fix mysensors update callback ([@MartinHjelmare] - [#13602]) ([mysensors docs])
-- Broadlink ([@Danielhiversen] - [#13585]) ([sensor.broadlink docs]) ([switch.broadlink docs])
-- Fix IMAP email message_data ([@zhaokoh] - [#13606]) ([sensor.imap_email_content docs])
-- Re-add group polling as a fallback for observation ([@lwis] - [#13613]) ([light.tradfri docs])
-- Unflake folder watcher test ([@balloob] - [#13569])
-- Make mysensors updates and platform setup async ([@MartinHjelmare] - [#13603])
-- Use 0/1 for raspberry pi cover GPIO writes rather than true/false ([@fezfox] - [#13610]) ([cover.rpi_gpio docs])
-- Fix Hue error logging ([@balloob] - [#13616]) ([hue docs])
-- Bugfix for tradfri to correctly execute Command. ([@lwis] - [#13618]) ([light.tradfri docs])
-- Hue mireds value is actually 153 not 154 ([@Skaronator] - [#13601]) ([light docs])
-- changed PyTado version ([@wmalgadey] - [#13626]) ([tado docs])
-- Upgrade py-cpuinfo to 4.0.0 ([@fabaff] - [#13629]) ([sensor.cpuspeed docs])
-- Add Switzerland ([@fabaff] - [#13630]) ([binary_sensor.workday docs])
-- Xiaomi Mi WiFi Repeater 2 integration as device tracker ([@syssi] - [#13521])
-- Upgrade youtube_dl to 2018.04.03 ([@fabaff] - [#13647]) ([media_extractor docs])
-- Update plex.py ([@kraddatz] - [#13659]) ([sensor.plex docs])
-- Always enable config entries & remove config_entry_example ([@balloob] - [#13663]) ([config docs])
-- Add missing service docs for hs_color ([@armills] - [#13667])
-- Add regex functions as templating helpers ([@mountainsandcode] - [#13631])
-- Channel up and down for webostv ([@stephanerosi] - [#13624]) ([media_player.webostv docs]) (breaking change)
-- Added headers configuration variable to notify.rest component ([@5LICK] - [#13674]) ([notify docs])
-- Spelling fixes ([@scop] - [#13681]) ([device_tracker docs]) ([smappee docs]) ([alarm_control_panel.ifttt docs]) ([climate.nest docs]) ([remote.xiaomi_miio docs])
-- Xiaomi MiIO Light: White Philips Candle Light support ([@syssi] - [#13682]) ([light.xiaomi_miio docs])
-- Bugfixes HomeKit covers, lights ([@cdce8p] - [#13689]) ([homekit docs])
-- Minor style changes, cleanup ([@cdce8p] - [#13654]) ([homekit docs])
-- Bugfix: Zwave Print_node to logfile instead of console ([@turbokongen] - [#13302]) ([zwave docs])
-- Update HAP-python to 1.1.8 ([@cdce8p] - [#13563]) ([homekit docs])
-- Update ha-philips_js to 0.0.3 ([@danielperna84] - [#13702]) ([media_player.philips_js docs])
-- Coverage & Codeowners ([@kellerza] - [#13700])
-- Bump insteonplm to 0.8.6 to fix sensor message handling ([@teharris1] - [#13691]) ([insteon_plm docs])
-- Fix asuswrt ap mode failure ([@shuaiger] - [#13693]) ([device_tracker docs])
-- Support color temperature in Homekit ([@morberg] - [#13658]) ([homekit docs])
-- Remove unused CONF_WATCHERS ([@robmarkcole] - [#13678]) ([folder_watcher docs])
-- Add media type separation for video/movie ([@tadly] - [#13612]) (breaking change)
-- Adding configuration to disable IP address as a requirement Fixes: #13399 ([@PlanetJ] - [#13692]) ([device_tracker docs])
-- Tahoma switches ([@ikucuze] - [#13636]) ([tahoma docs]) ([switch.tahoma docs]) (new-platform)
-- Send XY color for non-osram hue bulbs ([@armills] - [#13665]) ([light.hue docs])
-- Update AbodePy version to 0.12.3 ([@MisterWil] - [#13709]) ([abode docs])
-- Enable autodiscovery for mqtt cameras ([@jmtatsch] - [#13697]) ([mqtt docs]) ([camera.mqtt docs])
-- Added ENTITY_ID_FORMAT import and set entity_id in __init__ ([@timmo001] - [#13642]) ([switch.broadlink docs]) (breaking change)
-- Fix #10175 ([@pschmitt] - [#13713])
-- Add support for Nanoleaf Aurora Light Panels ([@Oro] - [#13456]) ([light.nanoleaf_aurora docs]) (new-platform)
-- Added gogogate2 cover ([@dlbroadfoot] - [#13467])
-- Remove vendor lookup for mac addresses ([@balloob] - [#13788]) ([device_tracker docs])
-- iglo hs color fix ([@armills] - [#13808]) ([light.iglo docs])
-- Fix too green color conversion ([@amelchio] - [#13828])
-- Rename from aurora light to nanoleaf_aurora ([@Oro] - [#13831]) ([light.nanoleaf_aurora docs])
-- Channel up/down for LiveTV and next/previous for other apps ([@stephanerosi] - [#13829]) ([media_player.webostv docs])
-- Add authentication to error log endpoint ([@balloob] - [#13836]) ([api docs])
+- 更新 Pilight 默认端口号（[@frenck] - [#13419]）（[pilight docs]）（breaking change）
+- 将 mypy 升级到 0.580（[@fabaff] - [#13420]）
+- 更新为 BMW ConnectedDrive 的新 "b2vapi"（[@ChristianKuehnel] - [#13305]）（[bmw_connected_drive docs]）（[binary_sensor.bmw_connected_drive docs]）（[lock.bmw_connected_drive docs]）（[sensor.bmw_connected_drive docs]）（breaking change）
+- 为带 MQTT 控制的手动报警添加代码所有者（[@colinodell] - [#13438]）
+- QNAP 更新（[@colinodell] - [#13435]）（[sensor.qnap docs]）
+- Xiaomi MiIO 风扇：集成小米空气加湿器（[@syssi] - [#12627]）（[fan.xiaomi_miio docs]）
+- 升级 songpal 版本，修复 #13022 中提到的许多问题（[@rytilahti] - [#13440]）（[media_player.songpal docs]）
+- 从 emulated_hue 中移除 Google Home 警告（[@mf-social] - [#13436]）
+- 修正里程表以显示公里（[@alandtse] - [#13427]）（[sensor.tesla docs]）
+- 将 keyring 升级到 12.0.0，keyrings.alt 升级到 3.0（[@fabaff] - [#13452]）
+- 将 aiohttp 升级到 3.1.0（[@fabaff] - [#13451]）
+- Qwikswitch 异步与更新（[@kellerza] - [#12641]）（[qwikswitch docs]）（[light.qwikswitch docs]）（[switch.qwikswitch docs]）
+- 将 Telnet 开关的值模板设为可选（[@DanNixon] - [#13433]）（[switch.telnet docs]）
+- 将 yeelightsunflower 更新到 0.0.10（[@lindsaymarkward] - [#13448]）
+- 为问题模板添加更多信息（[@c727] - [#12955]）
+- [RFC] 更新问题模板（[@amelchio] - [#12989]）
+- 将 total_connect_client 更新到 0.17 以支持 Honeywell L5100-WiFi（[@phileaton] - [#13473]）（[alarm_control_panel.totalconnect docs]）
+- 将 python-mystrom 升级到 0.4.2（[@fabaff] - [#13485]）（[light.mystrom docs]）（[switch.mystrom docs]）
+- 新增用于控制 yeelight 电源模式的服务（[@syssi] - [#13267]）（[light.yeelight docs]）
+- 将 slacker 升级到 0.9.65（[@fabaff] - [#13496]）（[notify docs]）
+- 新增模板函数 state_attr，用于从状态中获取属性（[@Nossnevs] - [#13378]）
+- 将 aiohttp 升级到 3.1.1（[@fabaff] - [#13510]）
+- 更新 tradfri v5（[@lwis] - [#11187]）（[tradfri docs]）（[light.tradfri docs]）（[sensor.tradfri docs]）
+- 修复拼写错误并更新链接（修复 #13520）（[@fabaff] - [#13529]）
+- Tradfri - 为 RGB 灯泡提供 unique_id 和 color_temp 支持（[@NovapaX] - [#13531]）（[light.tradfri docs]）
+- Qwikswitch 异步重构与传感器（[@kellerza] - [#13509]）（[qwikswitch docs]）（[light.qwikswitch docs]）（[sensor.qwikswitch docs]）（[switch.qwikswitch docs]）（new-platform）
+- 新增 folder_watcher 组件（[@robmarkcole] - [#12918]）（[folder_watcher docs]）（new-platform）
+- 将 rflink 更新到 0.0.37（[@olskar] - [#12603]）（[rflink docs]）
+- 为文件传感器添加文件路径有效性检查（[@FrederikBolding] - [#12505]）（[sensor.file docs]）
+- 允许在配置中覆盖 DoorBird 推送通知 URL（[@Klikini] - [#13268]）（[doorbird docs]）
+- 将 Hue 转换为始终使用配置条目（[@balloob] - [#13034]）（[hue docs]）
+- 为 Alexa 实现恒温器支持（[@trisk] - [#13340]）（[alexa docs]）
+- deCONZ 配置条目（[@Kane610] - [#13402]）（[deconz docs]）
+- 从依赖监控中移除 andrey-git（[@andrey-git] - [#13547]）
+- 修复在禁用车辆追踪时 BMW 设备追踪器状态切换的问题（[@ChristianKuehnel] - [#12999]）（[device_tracker.bmw_connected_drive docs]）
+- Xiaomi MiIO 开关：支持小米创米插座 V3（[@syssi] - [#13271]）（[switch.xiaomi_miio docs]）
+- 新增 FreeDNS 组件（[@bdurrer] - [#13526]）（[freedns docs]）（new-platform）
+- 将 pylint 更新到 1.8.3（[@scop] - [#13544]）
+- Google Maps 位置共享设备追踪器（[@michaelarnauts] - [#12301]）（[device_tracker.google_maps docs]）（new-platform）
+- Check_config：打印配置时正确处理数字（[@hAmpzter] - [#13377]）
+- 新增对 Canary Flex 的支持（[@snjoetw] - [#13280]）（[canary docs]）（[sensor.canary docs]）
+- 修复 #12758。即使某个摄像头初始化失败也尝试其他摄像头（[@PhracturedBlue] - [#13276]）（[amcrest docs]）
+- 新增 HassOpenCover 和 HassCloseCover 意图（[@tschmidty69] - [#13372]）（[conversation docs]）（[cover docs]）
+- rfxtrx 库 0.22.0（[@Danielhiversen] - [#13576]）（[rfxtrx docs]）
+- xiaomi 库升级（[@Danielhiversen] - [#13577]）（[xiaomi_aqara docs]）
+- 移除 MercedesME 组件（[@ReneNulschDE] - [#13538]）（[device_tracker docs]）（mercedesme docs）（binary_sensor.mercedesme docs）（sensor.mercedesme docs）（breaking change）
+- 新增 Waze 通行时间传感器（[@Myrddyn1] - [#12387]）（[sensor.waze_travel_time docs]）（new-platform）
+- 为 Amcrest 网络摄像头添加了 switch 组件。（[@adpriebe] - [#12992]）（[amcrest docs]）（[switch.amcrest docs]）（new-platform）
+- 将 pyhydroquebec 升级到 2.2.1（[@titilambert] - [#13586]）
+- 新增 mastodon（[@fabaff] - [#13441]）（[notify docs]）（new-platform）
+- 新增从蓝牙设备请求 RSSI 值的支持（[@FrederikBolding] - [#12458]）（[device_tracker.bluetooth_tracker docs]）
+- 修复 mysensors 更新回调（[@MartinHjelmare] - [#13602]）（[mysensors docs]）
+- Broadlink（[@Danielhiversen] - [#13585]）（[sensor.broadlink docs]）（[switch.broadlink docs]）
+- 修复 IMAP 邮件 message_data（[@zhaokoh] - [#13606]）（[sensor.imap_email_content docs]）
+- 重新添加组轮询作为观察的回退方式（[@lwis] - [#13613]）（[light.tradfri docs]）
+- 消除文件夹监视器测试的不稳定性（[@balloob] - [#13569]）
+- 将 mysensors 更新和平台设置改为异步（[@MartinHjelmare] - [#13603]）
+- 树莓派窗帘 GPIO 写入使用 0/1 而非 true/false（[@fezfox] - [#13610]）（[cover.rpi_gpio docs]）
+- 修复 Hue 错误日志记录（[@balloob] - [#13616]）（[hue docs]）
+- 修复 tradfri 以正确执行 Command。（[@lwis] - [#13618]）（[light.tradfri docs]）
+- Hue 的 mireds 值实际上是 153 而不是 154（[@Skaronator] - [#13601]）（[light docs]）
+- 更改 PyTado 版本（[@wmalgadey] - [#13626]）（[tado docs]）
+- 将 py-cpuinfo 升级到 4.0.0（[@fabaff] - [#13629]）（[sensor.cpuspeed docs]）
+- 新增瑞士（[@fabaff] - [#13630]）（[binary_sensor.workday docs]）
+- 将小米 WiFi 中继器 2 集成为设备追踪器（[@syssi] - [#13521]）
+- 将 youtube_dl 升级到 2018.04.03（[@fabaff] - [#13647]）（[media_extractor docs]）
+- 更新 plex.py（[@kraddatz] - [#13659]）（[sensor.plex docs]）
+- 始终启用配置条目并移除 config_entry_example（[@balloob] - [#13663]）（[config docs]）
+- 为 hs_color 添加缺失的服务文档（[@armills] - [#13667]）
+- 添加正则表达式函数作为模板辅助工具（[@mountainsandcode] - [#13631]）
+- 为 webostv 添加频道上下切换（[@stephanerosi] - [#13624]）（[media_player.webostv docs]）（breaking change）
+- 为 notify.rest 组件添加 headers 配置变量（[@5LICK] - [#13674]）（[notify docs]）
+- 拼写修复（[@scop] - [#13681]）（[device_tracker docs]）（[smappee docs]）（[alarm_control_panel.ifttt docs]）（[climate.nest docs]）（[remote.xiaomi_miio docs]）
+- Xiaomi MiIO 灯：支持飞利浦烛光灯（[@syssi] - [#13682]）（[light.xiaomi_miio docs]）
+- 修复 HomeKit 窗帘和灯具的缺陷（[@cdce8p] - [#13689]）（[homekit docs]）
+- 微调样式，清理代码（[@cdce8p] - [#13654]）（[homekit docs]）
+- 修复：Zwave Print_node 输出到日志文件而非控制台（[@turbokongen] - [#13302]）（[zwave docs]）
+- 将 HAP-python 更新到 1.1.8（[@cdce8p] - [#13563]）（[homekit docs]）
+- 将 ha-philips_js 更新到 0.0.3（[@danielperna84] - [#13702]）（[media_player.philips_js docs]）
+- 覆盖率与 Codeowners（[@kellerza] - [#13700]）
+- 将 insteonplm 升级到 0.8.6 以修复传感器消息处理（[@teharris1] - [#13691]）（[insteon_plm docs]）
+- 修复 asuswrt AP 模式失败问题（[@shuaiger] - [#13693]）（[device_tracker docs]）
+- 在 Homekit 中支持色温（[@morberg] - [#13658]）（[homekit docs]）
+- 移除未使用的 CONF_WATCHERS（[@robmarkcole] - [#13678]）（[folder_watcher docs]）
+- 为视频/电影添加媒体类型区分（[@tadly] - [#13612]）（breaking change）
+- 添加配置以取消 IP 地址作为必要条件 修复：#13399（[@PlanetJ] - [#13692]）（[device_tracker docs]）
+- Tahoma 开关（[@ikucuze] - [#13636]）（[tahoma docs]）（[switch.tahoma docs]）（new-platform）
+- 为非飞利浦（非 osram）Hue 灯泡发送 XY 颜色（[@armills] - [#13665]）（[light.hue docs]）
+- 将 AbodePy 版本更新到 0.12.3（[@MisterWil] - [#13709]）（[abode docs]）
+- 为 MQTT 摄像头启用自动发现（[@jmtatsch] - [#13697]）（[mqtt docs]）（[camera.mqtt docs]）
+- 添加 ENTITY_ID_FORMAT 导入并在 __init__ 中设置 entity_id（[@timmo001] - [#13642]）（[switch.broadlink docs]）（breaking change）
+- 修复 #10175（[@pschmitt] - [#13713]）
+- 新增对 Nanoleaf Aurora Light Panels 的支持（[@Oro] - [#13456]）（[light.nanoleaf_aurora docs]）（new-platform）
+- 新增 gogogate2 窗帘（[@dlbroadfoot] - [#13467]）
+- 移除 MAC 地址的厂商查询（[@balloob] - [#13788]）（[device_tracker docs]）
+- 修复 iglo 的 hs 颜色（[@armills] - [#13808]）（[light.iglo docs]）
+- 修复颜色转换偏绿的问题（[@amelchio] - [#13828]）
+- 从 aurora light 重命名为 nanoleaf_aurora（[@Oro] - [#13831]）（[light.nanoleaf_aurora docs]）
+- 为 LiveTV 添加频道上下切换，为其他应用添加下一个/上一个（[@stephanerosi] - [#13829]）（[media_player.webostv docs]）
+- 为错误日志端点添加身份验证（[@balloob] - [#13836]）（[api docs]）
 
 [#11187]: https://github.com/home-assistant/home-assistant/pull/11187
 [#12301]: https://github.com/home-assistant/home-assistant/pull/12301

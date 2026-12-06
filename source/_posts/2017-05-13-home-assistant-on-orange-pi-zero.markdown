@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant on an Orange Pi Zero"
-description: "Installing Home Assistant on a Orange Pi Zero with armbian."
+title: "在 Orange Pi Zero 上运行 Home Assistant"
+description: "在 Orange Pi Zero 上使用 armbian 安装 Home Assistant。"
 date: 2017-05-13 09:00:00
 date_formatted: "May 13, 2017"
 author: Fabian Affolter
@@ -9,7 +9,7 @@ categories: How-To
 og_image: /images/blog/2017-05-orangepi/social.png
 ---
 
-This blog post is about the setup of Home Assistant on an [Orange Pi Zero](http://www.orangepi.org/orangepizero/). Like the setup on a [Raspberry Pi Zero](/blog/2017/05/01/home-assistant-on-raspberry-pi-zero-in-30-minutes/) it will only take a couple of minutes to get a fully functional super cheap (less than 18 Euro incl. casing and power supply) Home Assistant hub. The reasons to use an Orange Pi Zero beside the prize are the built-in Ethernet port and the availability. 
+这篇博文介绍如何在 [Orange Pi Zero](http://www.orangepi.org/orangepizero/) 上搭建 Home Assistant。就像在 [Raspberry Pi Zero](/blog/2017/05/01/home-assistant-on-raspberry-pi-zero-in-30-minutes/) 上搭建一样，只需几分钟就能得到一个功能齐全、超级便宜（含外壳和电源不到 18 欧元）的 Home Assistant 中心。除了价格之外，使用 Orange Pi Zero 的原因还有它内置的以太网端口以及货源充足。
 
 <p class="img">
   <img src="/images/blog/2017-05-orangepi/orangie-pi-setup.png" />
@@ -17,9 +17,9 @@ This blog post is about the setup of Home Assistant on an [Orange Pi Zero](http:
 
 <!--more-->
 
-Download the [Armbian](https://www.armbian.com/orange-pi-zero/) and create the SD card with [balenaEtcher](https://www.balena.io/etcher). There is no possibility to connect a display to the Orange Pi Zero. This means that you need a wired network setup with DHCP server. After your Orange Pi Zero is running, give it some time, and look for its IP address. The hostname is `orangepizero`.
+下载 [Armbian](https://www.armbian.com/orange-pi-zero/)，并使用 [balenaEtcher](https://www.balena.io/etcher) 制作 SD 卡。Orange Pi Zero 无法连接显示器，这意味着你需要一个带有 DHCP 服务器的有线网络环境。Orange Pi Zero 启动后，稍等片刻，然后查找它的 IP 地址。主机名是 `orangepizero`。
 
-If you found the IP address then use your SSH client to connect to the Orange Pi Zero. The default password is `1234`.
+找到 IP 地址后，使用你的 SSH 客户端连接到 Orange Pi Zero。默认密码是 `1234`。
 
 ```bash
 $ ssh root@192.168.0.151
@@ -90,7 +90,7 @@ Please use this account for your daily work from now on.
 
 root@orangepizero:~# 
 ```
-Get the latest details about the packages.
+获取软件包的最新信息。
 
 ```bash
 root@orangepizero:~# apt-get update
@@ -104,18 +104,18 @@ Get:7 http://ports.ubuntu.com xenial-updates/universe armhf Packages [419 kB]
 Fetched 1205 kB in 7s (158 kB/s)
 Reading package lists... Done
 ```
-Let's run an upgrade to make sure that all available packages are up-to-date.
+让我们运行一次升级，确保所有可用的软件包都是最新的。
 
 ```bash
 root@orangepizero:~# apt-get upgrade
 ```
-Now, we are installing the requirements for Home Assistant.
+现在，我们来安装 Home Assistant 所需的依赖。
 
 ```bash
 root@orangepizero:~# apt-get install python3-dev python3-pip python3-venv
 ```
 
-Those steps to install Home Assistant are described in the [documentation](/docs/installation/armbian/) and the guide for [`venv`](/docs/installation/virtualenv/) as well. Switch to the create user `ha` and perform the remaining installation steps which are reduced to the minimum below:
+安装 Home Assistant 的这些步骤在[文档](/docs/installation/armbian/)以及 [`venv`](/docs/installation/virtualenv/) 指南中都有描述。切换到已创建的用户 `ha`，并执行其余的安装步骤，以下已精简到最少：
 
 ```bash
 ha@orangepizero:~$ pyvenv-3.5 homeassistant

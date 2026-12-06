@@ -10,64 +10,63 @@ categories:
 - Core
 og_image: /images/blog/2018-12-release-84/components.png
 ---
-
 <a href='/integrations/#version/0.84'><img src='/images/blog/2018-12-release-84/components.png' style='border: 0;box-shadow: none;'></a>
 
-Time for the last release of the year. We were hoping to end the year with an enormous bang and make Lovelace the default UI. However, in our final stretch we realized that to get to the experience that we wanted, we had to make more last minute changes than we felt comfortable making. If you are a Lovelace tester, please read the section for existing testers below.
+又到了今年最后一个发布的时间。我们原本希望以一个巨大的惊喜来结束这一年，将 Lovelace 设为默认 UI。然而，在最后的冲刺阶段，我们意识到要达到我们期望的体验，需要做出比我们所能接受的更多的临期改动。如果你是 Lovelace 测试者，请阅读下方针对现有测试者的部分。
 
-We want to wish everybody happy holidays and want to thank all our contributors to the code, the documentation and all the ones in the chat for making up our amazing community. We had a great year with a lot of accomplishments and are looking forward to see all the great stuff you all come up with in 2019. Cheers! 🥂
+我们祝愿大家节日快乐，并感谢所有为代码、文档做出贡献的人，以及聊天频道中构成我们精彩社区的所有人。这一年我们收获颇丰，期待在 2019 年看到大家带来的更多精彩内容。干杯！🥂
 
 Paulus
 
-_We will skip our next release in our bi-weekly release cycle and plan to be back on January 9. See you then!_
+_我们将跳过双周发布周期中的下一次发布，计划于 1 月 9 日回归。到时见！_
 
 ## Webhooks
 
-This release introduces a new Home Assistant Link feature available: webhooks. With cloud webhooks you can enable any webhook-enabled integration or automation in Home Assistant to be accessible via a unique URL in the cloud without having to open up a port on your router.
+本次发布引入了一项新的 Home Assistant Link 功能：webhooks。通过云端 webhook，你可以让 Home Assistant 中任何支持 webhook 的集成或自动化通过云端的一个唯一 URL 进行访问，而无需在路由器上开放端口。
 
-This means that you can send any data back to your instance for OwnTracks, IFTTT or an automation with a webhook-trigger. Check the cloud page in the configuration panel to get started or read more about the new functionality at [the Nabu Casa website](https://www.nabucasa.com/config/webhooks/).
+这意味着你可以将任何数据发送回你的实例，用于 OwnTracks、IFTTT 或带有 webhook 触发器的自动化。请查看配置面板中的 cloud 页面以开始使用，或在 [Nabu Casa 网站](https://www.nabucasa.com/config/webhooks/)上阅读有关新功能的更多信息。
 
-## Improved state restoring
+## 改进的状态恢复
 
-We have a new more reliable way of state restoration introduced by [@armills]. Instead of relying on the database it will now leverage the storage helper to keep track of states that need to be tracked. This should improve reliability and startup speed.
+[@armills] 引入了一种更可靠的状态恢复新方式。它不再依赖数据库，而是利用存储辅助元素来跟踪需要记录的状态。这应该能提高可靠性并加快启动速度。
 
-This comes with a downside: we will be unable to restore states the first time you start 0.84.
+这也有一个缺点：在你首次启动 0.84 时，我们将无法恢复状态。
 
-This means that on upgrade to 0.84 any automation that doesn't have an `initial_state` defined **will be disabled**.
+这意味着升级到 0.84 后，任何没有定义 `initial_state` 的自动化**都将被禁用**。
 
-## Improved service calling
+## 改进的服务调用
 
-We have improved how we call services with better validation checks. This means that if you have an automation or a script that sends invalid data, we will now stop the execution and be better able to point out where your incorrect calls are coming from.
+我们改进了服务调用方式，加入了更好的验证检查。这意味着如果你的自动化或脚本发送了无效数据，我们现在会停止执行，并能更好地指出错误调用来自何处。
 
-## For existing Lovelace testers
+## 针对现有 Lovelace 测试者
 
-If you are currently testing Lovelace, please read the notes thoroughly as a lot has changed. First, we now have now three different Lovelace modes: auto-generated, storage, and yaml (the old way of doing Lovelace). The UI editor will be limited to the storage mode, in which we control how the config is stored.
+如果你目前正在测试 Lovelace，请仔细阅读以下说明，因为很多内容已经改变。首先，我们现在有三种不同的 Lovelace 模式：自动生成、存储和 yaml（旧的 Lovelace 方式）。UI 编辑器仅限于存储模式，在该模式下我们控制配置的存储方式。
 
-So if you were using Lovelace before 0.84, you now have two options. Option one is to use the new storage mode and import your existing file. You can do this by opening the Lovelace UI and click on Configure UI, this will prompt you to change to storage mode. This will unlock a new option in the menu called "raw config editor". Open this and paste the content of your `ui-lovelace.yaml` file into it and click save. Note that YAML comments are not persisted and `!include`/`!secret` are not supported if in storage mode.
+所以如果你在 0.84 之前就在使用 Lovelace，现在有两个选择。选项一是使用新的存储模式并导入你现有的文件。你可以打开 Lovelace UI 并点击"配置 UI"，系统会提示你切换到存储模式。这会解锁菜单中一个名为"原始配置编辑器"的新选项。打开它，将你的 `ui-lovelace.yaml` 文件内容粘贴进去并点击保存。注意，YAML 注释不会被保留，并且在存储模式下不支持 `!include`/`!secret`。
 
-If you want to continue managing a YAML file, [check here how to enable the YAML mode](/dashboards/yaml-mode/). The file `ui-lovelace.yaml` will now follow the same options as `configuration.yaml`. This means that the Lovelace YAML config is now parsed with YAML 1.1 instead of YAML 1.2. Major change is that you need to make sure that you wrap `on` and `off` with quotes in your configs!
+如果你想继续管理 YAML 文件，[请查看这里了解如何启用 YAML 模式](/dashboards/yaml-mode/)。文件 `ui-lovelace.yaml` 现在将遵循与 `configuration.yaml` 相同的选项。这意味着 Lovelace YAML 配置现在使用 YAML 1.1 而不是 YAML 1.2 进行解析。主要变化是你需要确保在配置中用引号包裹 `on` 和 `off`！
 
-We have also aligned the configuration of all the cards, causing backward-incompatible changes. Changes are especially focused around how we define actions for short and long presses. See [the docs](/dashboards/changelog/) for more info.
+我们还统一了所有卡片的配置，这导致了不向后兼容的变更。变更尤其集中在如何为短按和长按定义动作上。更多信息请参阅[文档](/dashboards/changelog/)。
 
-Editor UI is now further processed. You can manage your Lovelace UI without leaving your browser! It is possible to add, edit and delete views. It is possible to add, edit, move and delete cards, including custom cards!
+编辑器 UI 得到了进一步改进。你无需离开浏览器即可管理你的 Lovelace UI！现在可以添加、编辑和删除视图，可以添加、编辑、移动和删除卡片，包括自定义卡片！
 
-## New Platforms
+## 新平台
 
-- Refactor ZHA ([@dmulcahey] - [#18629]) ([zha docs]) ([binary_sensor.zha docs]) ([fan.zha docs]) ([light.zha docs]) ([sensor.zha docs]) ([switch.zha docs]) (new-platform)
-- Add Awair sensor platform ([@ahayworth] - [#18570]) ([sensor.awair docs]) (new-platform)
-- Allow managing cloud webhook ([@balloob] - [#18672]) ([cloud docs]) (new-platform)
-- U.S. Geological Survey Earthquake Hazards Program Feed platform ([@exxamalte] - [#18207]) ([geo_location docs]) (new-platform)
-- Mqtt light refactor ([@emontnemery] - [#18227]) ([mqtt docs]) ([light.mqtt docs]) (breaking change) (new-platform)
-- Added qbittorrent sensor platform ([@eliseomartelli] - [#18618]) ([sensor.qbittorrent docs]) (new-platform)
-- Add Entur departure information sensor ([@hfurubotten] - [#17286]) ([sensor.entur_public_transport docs]) (new-platform)
-- Add lightwave components for switches and lights ([@GeoffAtHome] - [#18026]) ([lightwave docs]) ([light.lightwave docs]) ([switch.lightwave docs]) (new-platform)
-- Initial hlk-sw16 relay switch support ([@jameshilliard] - [#17855]) ([hlk_sw16 docs]) ([switch.hlk_sw16 docs]) (new-platform)
-- Initial scene support for Fibaro hubs ([@pbalogh77] - [#18779]) ([fibaro docs]) ([scene.fibaro docs]) (new-platform)
+- 重构 ZHA（[@dmulcahey] - [#18629]）（[zha docs]）（[binary_sensor.zha docs]）（[fan.zha docs]）（[light.zha docs]）（[sensor.zha docs]）（[switch.zha docs]）（new-platform）
+- 添加 Awair 传感器平台（[@ahayworth] - [#18570]）（[sensor.awair docs]）（new-platform）
+- 允许管理云端 webhook（[@balloob] - [#18672]）（[cloud docs]）（new-platform）
+- 美国地质调查局地震灾害计划信息源平台（[@exxamalte] - [#18207]）（[geo_location docs]）（new-platform）
+- MQTT 灯光重构（[@emontnemery] - [#18227]）（[mqtt docs]）（[light.mqtt docs]）（breaking change）（new-platform）
+- 添加 qbittorrent 传感器平台（[@eliseomartelli] - [#18618]）（[sensor.qbittorrent docs]）（new-platform）
+- 添加 Entur 出发信息传感器（[@hfurubotten] - [#17286]）（[sensor.entur_public_transport docs]）（new-platform）
+- 为开关和灯添加 lightwave 组件（[@GeoffAtHome] - [#18026]）（[lightwave docs]）（[light.lightwave docs]）（[switch.lightwave docs]）（new-platform）
+- 初始 hlk-sw16 继电器开关支持（[@jameshilliard] - [#17855]）（[hlk_sw16 docs]）（[switch.hlk_sw16 docs]）（new-platform）
+- Fibaro 集线器的初始场景支持（[@pbalogh77] - [#18779]）（[fibaro docs]）（[scene.fibaro docs]）（new-platform）
 
-## Release 0.84.1 - December 12
+## Release 0.84.1 - 12 月 12 日
 
-- Add automation and script events to logbook event types ([@hunterjm] - [#19219]) ([logbook docs])
-- Fix owntracks topic in encrypted ios ([@balloob] - [#19220]) ([device_tracker docs]) ([owntracks docs])
+- 将自动化和脚本事件添加到 logbook 事件类型（[@hunterjm] - [#19219]）（[logbook docs]）
+- 修复加密 iOS 中 owntracks 的主题（[@balloob] - [#19220]）（[device_tracker docs]）（[owntracks docs]）
 
 [#19219]: https://github.com/home-assistant/home-assistant/pull/19219
 [#19220]: https://github.com/home-assistant/home-assistant/pull/19220
@@ -77,17 +76,17 @@ Editor UI is now further processed. You can manage your Lovelace UI without leav
 [logbook docs]: /integrations/logbook/
 [owntracks docs]: /integrations/owntracks/
 
-## Release 0.84.2 - December 14
+## Release 0.84.2 - 12 月 14 日
 
-- Don't avoid async_schedule_update_ha_state by returning false ([@syssi] - [#19102]) ([binary_sensor.xiaomi_aqara docs])
-- Always add friendly name attribute to ZHA entities ([@damarco] - [#19141]) ([zha docs])
-- Bump aioasuswrt ([@kennedyshead] - [#19229]) ([asuswrt docs])
-- Add automation and script events to logbook filter events ([@luca-angemi] - [#19253]) ([logbook docs])
-- Fix list (fixes #19235) ([@fabaff] - [#19258]) ([tts docs])
-- Fix OwnTracks deadlocking ([@balloob] - [#19260]) ([owntracks docs])
-- Fix call to super() ([@marchingphoenix] - [#19279]) ([light.lutron docs])
-- Improve check for duplicated entity_id ([@emontnemery] - [#19194])
-- Fix race in entity_platform.async_add_entities ([@emontnemery] - [#19222])
+- 不再通过返回 false 来避免 async_schedule_update_ha_state（[@syssi] - [#19102]）（[binary_sensor.xiaomi_aqara docs]）
+- 始终为 ZHA 实体添加友好名称属性（[@damarco] - [#19141]）（[zha docs]）
+- 升级 aioasuswrt（[@kennedyshead] - [#19229]）（[asuswrt docs]）
+- 将自动化和脚本事件添加到 logbook 过滤事件（[@luca-angemi] - [#19253]）（[logbook docs]）
+- 修复列表（修复 #19235）（[@fabaff] - [#19258]）（[tts docs]）
+- 修复 OwnTracks 死锁问题（[@balloob] - [#19260]）（[owntracks docs]）
+- 修复对 super() 的调用（[@marchingphoenix] - [#19279]）（[light.lutron docs]）
+- 改进对重复 entity_id 的检查（[@emontnemery] - [#19194]）
+- 修复 entity_platform.async_add_entities 中的竞态问题（[@emontnemery] - [#19222]）
 
 [#19102]: https://github.com/home-assistant/home-assistant/pull/19102
 [#19141]: https://github.com/home-assistant/home-assistant/pull/19141
@@ -114,17 +113,17 @@ Editor UI is now further processed. You can manage your Lovelace UI without leav
 [tts docs]: /integrations/tts/
 [zha docs]: /integrations/zha/
 
-## Release 0.84.3 - December 17
+## Release 0.84.3 - 12 月 17 日
 
-- Set lock status correctly for Schlage BE469 Z-Wave locks ([@ahayworth] - [#18737]) ([lock.zwave docs])
-- Fix restore state for manual alarm control panel ([@liaanvdm] - [#19284]) ([alarm_control_panel.manual docs])
-- Fix not being able to update entities ([@glentakahashi] - [#19344]) ([config docs])
+- 为 Schlage BE469 Z-Wave 锁正确设置锁定状态（[@ahayworth] - [#18737]）（[lock.zwave docs]）
+- 修复手动警报控制面板的状态恢复（[@liaanvdm] - [#19284]）（[alarm_control_panel.manual docs]）
+- 修复无法更新实体的问题（[@glentakahashi] - [#19344]）（[config docs]）
 
-## Release 0.84.4 - December 19
+## Release 0.84.4 - 12 月 19 日
 
-- Fix parts of the frontend not picking up translations ([@balloob])
-- Fix IHC config schema ([@mopolus] - [#19415]) ([ihc docs])
-- Use web sockets for Harmony HUB ([@ehendrix23] - [#19440]) ([remote.harmony docs])
+- 修复前端部分未加载翻译的问题（[@balloob]）
+- 修复 IHC 配置模式（[@mopolus] - [#19415]）（[ihc docs]）
+- 为 Harmony HUB 使用 web sockets（[@ehendrix23] - [#19440]）（[remote.harmony docs]）
 
 [#19415]: https://github.com/home-assistant/home-assistant/pull/19415
 [#19440]: https://github.com/home-assistant/home-assistant/pull/19440
@@ -133,26 +132,26 @@ Editor UI is now further processed. You can manage your Lovelace UI without leav
 [ihc docs]: /integrations/ihc/
 [remote.harmony docs]: /integrations/harmony
 
-## Release 0.84.5 - December 19
+## Release 0.84.5 - 12 月 19 日
 
-- Fix Harmony for people not running Home Assistant in Docker ([@ehendrix23])
+- 修复未在 Docker 中运行 Home Assistant 的用户的 Harmony 问题（[@ehendrix23]）
 
-## Release 0.84.6 - December 21
+## Release 0.84.6 - 12 月 21 日
 
-- Fix incorrect local check when creating webhooks via a config flow (impacted all but Owntracks) ([@balloob] - [#19494])
+- 修复通过配置流创建 webhook 时错误的本地检查（影响了除 Owntracks 之外的所有功能）（[@balloob] - [#19494]）
 
 [#19494]: https://github.com/home-assistant/home-assistant/pull/19494
 [@balloob]: https://github.com/balloob
 
-#### Frontend
+#### 前端
 
-- Fix setting aspect ratio in percentage ([#2289](https://github.com/home-assistant/home-assistant-polymer/pull/2289)) [@balloob]
-- Fix opening edit dialog twice when closed by clicking on overlay ([#2290](https://github.com/home-assistant/home-assistant-polymer/pull/2290)) [@balloob]
-- Fix translations not loading on first load ([#2293](https://github.com/home-assistant/home-assistant-polymer/pull/2293)) [@balloob]
-- remove Animation for thermostat and light ([#2303](https://github.com/home-assistant/home-assistant-polymer/pull/2303)) [@zsarnett]
-- Fix for picture element positioning ([#2335](https://github.com/home-assistant/home-assistant-polymer/pull/2335)) [@iantrich]
-- Fix undefined on plant/weather card ([#2339](https://github.com/home-assistant/home-assistant-polymer/pull/2339)) [@balloob]
-- Fix service button element ([#2343](https://github.com/home-assistant/home-assistant-polymer/pull/2343)) [@balloob]
+- 修复以百分比设置宽高比（[#2289](https://github.com/home-assistant/home-assistant-polymer/pull/2289)）[@balloob]
+- 修复通过点击遮罩层关闭时重复打开编辑对话框的问题（[#2290](https://github.com/home-assistant/home-assistant-polymer/pull/2290)）[@balloob]
+- 修复首次加载时翻译未加载的问题（[#2293](https://github.com/home-assistant/home-assistant-polymer/pull/2293)）[@balloob]
+- 移除恒温器和灯光的动画（[#2303](https://github.com/home-assistant/home-assistant-polymer/pull/2303)）[@zsarnett]
+- 修复 picture 元素定位（[#2335](https://github.com/home-assistant/home-assistant-polymer/pull/2335)）[@iantrich]
+- 修复植物/天气卡片上的 undefined（[#2339](https://github.com/home-assistant/home-assistant-polymer/pull/2339)）[@balloob]
+- 修复服务按钮元素（[#2343](https://github.com/home-assistant/home-assistant-polymer/pull/2343)）[@balloob]
 
 
 [#18737]: https://github.com/home-assistant/home-assistant/pull/18737
@@ -167,228 +166,228 @@ Editor UI is now further processed. You can manage your Lovelace UI without leav
 [config docs]: /integrations/config/
 [lock.zwave docs]: /integrations/zwave#lock
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- State restoration will not work the first time you start 0.84. ([@armills] - [#17270]) ([history docs])
-- Support for multiple IHC controllers added. Manual IHC device configuration must be moved from platform sections to controller configuration section under the ihc component section. ([@mopolus] - [#18058]) ([ihc docs]) ([binary_sensor.ihc docs]) ([light.ihc docs]) ([switch.ihc docs]) (breaking change)
-- Lutron: Change device_state_attributes() to use lowercase snakecase (Rename 'Lutron Integration ID' to 'lutron_integration_id') ([@cdheiser] - [#18650]) ([light.lutron docs]) (breaking change)
-- Remove "since last boot" from systemmonitor sensor, use `last_boot` instead. ([@balloob] - [#18644]) ([sensor.systemmonitor docs]) (breaking change)
-- All MQTT lights are merged into a single platform: `light.mqtt` ([@emontnemery] - [#18227]) ([mqtt docs]) ([light.mqtt docs]) (breaking change) (new-platform)
-- Use a webhook to send data to push camera ([@dgomes] - [#18380]) ([camera.push docs]) (breaking change)
-- Call services directly. Automations and scripts will now stop executing when a service call fails. The `service_executed` event is no longer being fired when a service is done. ([@balloob] - [#18720]) (breaking change)
-- Fix issues with 17track.net sensor names. See PR for details. ([@bachya] - [#18860]) ([sensor.seventeentrack docs]) (breaking change)
-- rtorrent: Changed the returned states of sensor.rtorrent from `Up`/`Down`, `Downloading` and `Seeding` to `up_down`, `downloading` and `seeding` to reflect the guidelines. Hence by automations relying on the state of this sensor should be updated. ([@eliseomartelli] - [#18778]) ([sensor.rtorrent docs]) (breaking change)
-- Blink alarm control panel now inherits the name of the actual sync module rather than defaulting to blink_sync ([@fronzbot] - [#18663]) ([blink docs]) ([alarm_control_panel.blink docs]) ([binary_sensor.blink docs]) ([camera.blink docs]) ([sensor.blink docs]) (breaking change)
-- Fix toon operation mode to follow our climate standard so it will work with Google Assistant / Alexa. ([@balloob] - [#18966]) ([climate.toon docs]) (breaking change)
-- Waterfurnace: the unit parameter is removed from config. ([@sdague] - [#19040]) ([waterfurnace docs]) (breaking change)
-- RainMachine: `configuration.yaml` format has changed to add support for multiple RainMachine controllers ([@bachya] - [#18989]) ([rainmachine docs]) (breaking change)
-- Fibaro: the `id` attribute has been renamed to `fibaro_id` ([@pbalogh77] - [#19055]) ([fibaro docs]) (breaking change)
-- Remove Instapush notify platform ([@fabaff] - [#19051]) ([notify docs]) (breaking change)
+- 首次启动 0.84 时状态恢复将无法工作。（[@armills] - [#17270]）（[history docs]）
+- 添加了对多个 IHC 控制器的支持。必须将手动 IHC 设备配置从平台部分移动到 ihc 组件部分下的控制器配置部分。（[@mopolus] - [#18058]）（[ihc docs]）（[binary_sensor.ihc docs]）（[light.ihc docs]）（[switch.ihc docs]）（breaking change）
+- Lutron：将 device_state_attributes() 改为使用小写蛇形命名（将 'Lutron Integration ID' 重命名为 'lutron_integration_id'）（[@cdheiser] - [#18650]）（[light.lutron docs]）（breaking change）
+- 从 systemmonitor 传感器中移除"自上次启动以来"，改用 `last_boot`。（[@balloob] - [#18644]）（[sensor.systemmonitor docs]）（breaking change）
+- 所有 MQTT 灯光合并为单一平台：`light.mqtt`（[@emontnemery] - [#18227]）（[mqtt docs]）（[light.mqtt docs]）（breaking change）（new-platform）
+- 使用 webhook 向 push 摄像头发送数据（[@dgomes] - [#18380]）（[camera.push docs]）（breaking change）
+- 直接调用服务。当服务调用失败时，自动化和脚本现在将停止执行。服务完成时不再触发 `service_executed` 事件。（[@balloob] - [#18720]）（breaking change）
+- 修复 17track.net 传感器名称的问题。详情见 PR。（[@bachya] - [#18860]）（[sensor.seventeentrack docs]）（breaking change）
+- rtorrent：将 sensor.rtorrent 返回的状态从 `Up`/`Down`、`Downloading` 和 `Seeding` 更改为 `up_down`、`downloading` 和 `seeding`，以符合规范。因此，依赖此传感器状态的自动化应进行更新。（[@eliseomartelli] - [#18778]）（[sensor.rtorrent docs]）（breaking change）
+- Blink 警报控制面板现在继承实际同步模块的名称，而不是默认为 blink_sync（[@fronzbot] - [#18663]）（[blink docs]）（[alarm_control_panel.blink docs]）（[binary_sensor.blink docs]）（[camera.blink docs]）（[sensor.blink docs]）（breaking change）
+- 修复 toon 运行模式以遵循我们的气候标准，使其能与 Google Assistant / Alexa 配合使用。（[@balloob] - [#18966]）（[climate.toon docs]）（breaking change）
+- Waterfurnace：从配置中移除了 unit 参数。（[@sdague] - [#19040]）（[waterfurnace docs]）（breaking change）
+- RainMachine：`configuration.yaml` 格式已更改，以支持多个 RainMachine 控制器（[@bachya] - [#18989]）（[rainmachine docs]）（breaking change）
+- Fibaro：`id` 属性已重命名为 `fibaro_id`（[@pbalogh77] - [#19055]）（[fibaro docs]）（breaking change）
+- 移除 Instapush 通知平台（[@fabaff] - [#19051]）（[notify docs]）（breaking change）
 
-## Beta Fixes
+## Beta 修复
 
-- Revert #17745 ([@balloob] - [#19064]) ([google_assistant docs]) (beta fix)
-- Fix missing colorTemperatureInKelvin from Alexa responses ([@mikeage] - [#19069]) ([alexa docs]) (beta fix)
-- Force refresh Lovelace ([@bramkragten] - [#19073]) ([lovelace docs]) (beta fix)
-- Upgrade aiolifx to 0.6.7 ([@amelchio] - [#19077]) ([lifx docs]) (beta fix)
-- Upgrade pyatv to 0.3.12 ([@postlund] - [#19085]) ([apple_tv docs]) (beta fix)
-- Upgrade Tibber lib ([@Danielhiversen] - [#19098]) ([tibber docs]) (beta fix)
-- Bump skybellpy version to fix api issue ([@nhorvath] - [#19100]) ([skybell docs]) (beta fix)
-- Lovelace using storage ([@balloob] - [#19101]) ([frontend docs]) ([lovelace docs]) (beta fix)
-- Remove marking device tracker stale if state is stale ([@arigilder] - [#19133]) ([device_tracker docs]) (beta fix)
-- Google assistant fix target temp for *F values. ([@marchingphoenix] - [#19083]) ([google_assistant docs]) (beta fix)
-- Drop OwnTracks bad packets ([@balloob] - [#19161]) ([owntracks docs]) (beta fix)
-- Fix lovelace save ([@balloob] - [#19162]) ([lovelace docs]) (beta fix)
-- Add raw service data to event ([@balloob] - [#19163]) (beta fix)
-- Fix cloud defaults ([@balloob] - [#19172]) ([cloud docs]) (beta fix)
-- Revert PR #18602 ([@balloob] - [#19188]) ([camera.mjpeg docs]) (beta fix)
+- 回退 #17745（[@balloob] - [#19064]）（[google_assistant docs]）（beta fix）
+- 修复 Alexa 响应中缺失的 colorTemperatureInKelvin（[@mikeage] - [#19069]）（[alexa docs]）（beta fix）
+- 强制刷新 Lovelace（[@bramkragten] - [#19073]）（[lovelace docs]）（beta fix）
+- 将 aiolifx 升级到 0.6.7（[@amelchio] - [#19077]）（[lifx docs]）（beta fix）
+- 将 pyatv 升级到 0.3.12（[@postlund] - [#19085]）（[apple_tv docs]）（beta fix）
+- 升级 Tibber 库（[@Danielhiversen] - [#19098]）（[tibber docs]）（beta fix）
+- 升级 skybellpy 版本以修复 API 问题（[@nhorvath] - [#19100]）（[skybell docs]）（beta fix）
+- Lovelace 使用存储（[@balloob] - [#19101]）（[frontend docs]）（[lovelace docs]）（beta fix）
+- 如果状态已过期，则不再将设备跟踪器标记为过期（[@arigilder] - [#19133]）（[device_tracker docs]）（beta fix）
+- Google Assistant 修复 *F 值的目标温度。（[@marchingphoenix] - [#19083]）（[google_assistant docs]）（beta fix）
+- 丢弃 OwnTracks 的坏数据包（[@balloob] - [#19161]）（[owntracks docs]）（beta fix）
+- 修复 lovelace 保存（[@balloob] - [#19162]）（[lovelace docs]）（beta fix）
+- 将原始服务数据添加到事件（[@balloob] - [#19163]）（beta fix）
+- 修复云端默认值（[@balloob] - [#19172]）（[cloud docs]）（beta fix）
+- 回退 PR #18602（[@balloob] - [#19188]）（[camera.mjpeg docs]）（beta fix）
 
-## All changes
+## 所有变更
 
-- Add /sbin to launchd PATH ([@andersonshatch] - [#18601])
-- Minor change to still image on mjpeg ([@nragon] - [#18602]) ([camera.mjpeg docs])
-- Cleanup BOM dependencies + add basic test + IDEA autoformat ([@nickw444] - [#18462])
-- Add support for multiple IHC controllers ([@mopolus] - [#18058]) ([ihc docs]) ([binary_sensor.ihc docs]) ([light.ihc docs]) ([switch.ihc docs]) (breaking change)
-- Add support for cropping pictures in proxy camera ([@glpatcern] - [#18431]) ([camera.proxy docs])
-- Refactor ZHA ([@dmulcahey] - [#18629]) ([zha docs]) ([binary_sensor.zha docs]) ([fan.zha docs]) ([light.zha docs]) ([sensor.zha docs]) ([switch.zha docs]) (new-platform)
-- IPMA Weather Service - version bump ([@dgomes] - [#18626]) ([weather.ipma docs])
-- [Breaking Change] Cleanup Lutron light component ([@cdheiser] - [#18650]) ([light.lutron docs]) (breaking change)
-- Convert device tracker init tests to async ([@armills] - [#18640])
-- Remove since last boot from systemmonitor sensor ([@balloob] - [#18644]) ([sensor.systemmonitor docs]) (breaking change)
-- Added deviceclass timestamp constant ([@eliseomartelli] - [#18652])
-- Add save command to lovelace ([@bramkragten] - [#18655]) ([lovelace docs])
-- converted majority of effects from ifs to dict map, which makes it easier to extend in the future. Also, added LSD effect! ([@pagenoare] - [#18656]) ([light.yeelight docs])
-- Dict -> dict ([@bramkragten] - [#18665]) ([lovelace docs])
-- Reconfigure MQTT climate component if discovery info is changed ([@emontnemery] - [#18174]) ([mqtt docs]) ([binary_sensor.mqtt docs]) ([climate.mqtt docs])
-- Reconfigure MQTT alarm component if discovery info is changed ([@emontnemery] - [#18173]) ([mqtt docs]) ([alarm_control_panel.mqtt docs]) ([binary_sensor.mqtt docs])
-- Async tests for device tracker mqtt ([@armills] - [#18680])
-- Async tests for remaining device trackers ([@armills] - [#18682])
-- Async timer tests ([@armills] - [#18683])
-- Async tests for counter ([@armills] - [#18684])
-- Async tests for mqtt switch ([@armills] - [#18685])
-- Add Awair sensor platform ([@ahayworth] - [#18570]) ([sensor.awair docs]) (new-platform)
-- update mill lib, handle bad data from mill server ([@Danielhiversen] - [#18693]) ([climate.mill docs])
-- Upgrade youtube_dl to 2018.11.23 ([@fabaff] - [#18694]) ([media_extractor docs])
-- Fix false log message on CAPsMAN only devices ([@soosp] - [#18687]) ([device_tracker docs])
-- Adds SomfyContactIOSystemSensor to TaHoma ([@jensihnow] - [#18560])
-- Async device sun light trigger tests ([@armills] - [#18689])
-- Async cover template tests ([@armills] - [#18690])
-- Upgrade pysnmp to 4.4.6 ([@fabaff] - [#18695]) ([device_tracker docs]) ([sensor.snmp docs]) ([switch.snmp docs])
-- :arrow_up: Upgrades InfluxDB dependency to 5.2.0 ([@frenck] - [#18668]) ([influxdb docs]) ([sensor.influxdb docs])
-- Small refactoring of MQTT binary_sensor ([@emontnemery] - [#18674]) ([binary_sensor.mqtt docs])
-- Allow managing cloud webhook ([@balloob] - [#18672]) ([cloud docs]) (new-platform)
-- Upgrade pytest and -timeout ([@scop] - [#18722])
-- Remove some unused imports ([@scop] - [#18732])
-- Enforce permissions for Websocket API ([@balloob] - [#18719]) ([websocket_api docs])
-- remove pbkdf2 upgrade path ([@Eriner] - [#18736])
-- Reconfigure MQTT cover component if discovery info is changed ([@emontnemery] - [#18175]) ([mqtt docs]) ([binary_sensor.mqtt docs]) ([cover.mqtt docs])
-- Reconfigure MQTT fan component if discovery info is changed ([@emontnemery] - [#18177]) ([mqtt docs]) ([binary_sensor.mqtt docs]) ([fan.mqtt docs])
-- Reconfigure MQTT sensor component if discovery info is changed ([@emontnemery] - [#18178]) ([mqtt docs]) ([binary_sensor.mqtt docs]) ([sensor.mqtt docs])
-- Add zones to evohome component ([@zxdavb] - [#18428]) ([evohome docs]) ([climate.evohome docs])
-- U.S. Geological Survey Earthquake Hazards Program Feed platform ([@exxamalte] - [#18207]) ([geo_location docs]) (new-platform)
-- Geo Location platform code clean up ([@exxamalte] - [#18717]) ([geo_location docs])
-- Fix remaining issues ([@fabaff] - [#18416]) ([light.niko_home_control docs])
-- Update librouteros and re-connect to api if connection is lost ([@slackr31337] - [#18421]) ([device_tracker docs])
-- Mqtt light refactor ([@emontnemery] - [#18227]) ([mqtt docs]) ([light.mqtt docs]) (breaking change) (new-platform)
-- Supports the new Netatmo Home Coach ([@lasote] - [#18308]) ([netatmo docs]) ([sensor.netatmo docs])
-- Fix google assistant request sync service call ([@awarecan] - [#17415]) ([google_assistant docs])
-- Updated codeowners ([@fredrike] - [#18746])
-- Add unique_id for tellduslive ([@fredrike] - [#18744]) ([tellduslive docs]) ([sensor.tellduslive docs])
-- Add unique_id for Daikin entities ([@fredrike] - [#18747]) ([daikin docs]) ([climate.daikin docs]) ([sensor.daikin docs])
-- Wunderlist component ([@lasote] - [#18339])
-- Fix decora_wifi residences ([@trainman419] - [#17228]) ([light.decora_wifi docs])
-- Enable Google Assistant OnOffTrait for climate devices that support them ([@bryanyork] - [#18544]) ([google_assistant docs])
-- Fix typo in log ([@anton-johansson] - [#18751])
-- Bumped simplisafe-python to 3.1.14 ([@bachya] - [#18752]) ([simplisafe docs])
-- Moved stop method and registering STOP_EVENT outside of init ([@ehendrix23] - [#18582]) ([august docs])
-- Add config entry for ZHA ([@damarco] - [#18352]) ([zha docs]) ([binary_sensor.zha docs]) ([fan.zha docs]) ([light.zha docs]) ([sensor.zha docs]) ([switch.zha docs])
-- Update lupupy version to 0.0.13 ([@majuss] - [#18754]) ([lupusec docs])
-- Replace token in camera.push with webhook ([@dgomes] - [#18380]) ([camera.push docs]) (breaking change)
-- Restore states through a JSON store instead of recorder ([@armills] - [#17270]) ([history docs])
-- Forbid float NaN in JSON ([@balloob] - [#18757]) ([http docs]) ([websocket_api docs])
-- Upgrade Adafruit-DHT to 1.4.0 (fixes #15847) ([@fabaff] - [#18614]) ([sensor.dht docs])
-- Add block after setting up component ([@ehendrix23] - [#18756])
-- Fix statistics for binary sensor ([@ehendrix23] - [#18764]) ([sensor.statistics docs])
-- Convert shopping-list clear to WebSockets ([@iantrich] - [#18769]) ([shopping_list docs])
-- Add more waterfurnace sensors ([@mdallaire] - [#18451]) ([sensor.waterfurnace docs])
-- Round average price for Tibber ([@Danielhiversen] - [#18784]) ([sensor.tibber docs])
-- Raise NotImplementedError ([@balloob] - [#18777]) ([owntracks docs])
-- Update switchmate lib ([@Danielhiversen] - [#18785]) ([switch.switchmate docs])
-- Update lang list (fixes #18768) ([@fabaff] - [#18773]) ([tts docs])
-- Added qbittorrent sensor platform ([@eliseomartelli] - [#18618]) ([sensor.qbittorrent docs]) (new-platform)
-- Add support for Mode trait in Google Assistant. ([@marchingphoenix] - [#18772]) ([google_assistant docs])
-- Service already discovered log entry ([@ehendrix23] - [#18800])
-- Increase pyatv to 0.3.11 ([@ehendrix23] - [#18801]) ([apple_tv docs])
-- Store state last seen time separately ([@armills] - [#18806])
-- Bump python_awair to 0.0.3 ([@ahayworth] - [#18819]) ([sensor.awair docs])
-- Add Entur departure information sensor ([@hfurubotten] - [#17286]) ([sensor.entur_public_transport docs]) (new-platform)
-- update netatmo library ([@Danielhiversen] - [#18823]) ([netatmo docs])
-- Add services description ([@schmittx] - [#18839])
-- Update of volvooncall component ([@molobrakos] - [#18702]) ([device_tracker docs]) ([volvooncall docs]) ([binary_sensor.volvooncall docs]) ([lock.volvooncall docs]) ([sensor.volvooncall docs]) ([switch.volvooncall docs])
-- Fix flaky geofency test ([@balloob] - [#18855])
-- RFC: Call services directly ([@balloob] - [#18720]) (breaking change)
-- Bump py17track to 2.1.1 ([@bachya] - [#18861]) ([sensor.seventeentrack docs])
-- Fix issues with 17track.net sensor names ([@bachya] - [#18860]) ([sensor.seventeentrack docs]) (breaking change)
-- Add tests for directv platform ([@ehendrix23] - [#18590])
-- Add support for zha device registry ([@damarco] - [#18755]) ([zha docs])
-- Added new filters for templates ([@skalavala] - [#18125])
-- Updated UVC camera component to support SSL connections ([@carlos-sarmiento] - [#18829]) ([camera.uvc docs])
-- fixed state case for rtorrent ([@eliseomartelli] - [#18778]) ([sensor.rtorrent docs]) (breaking change)
-- Fix ordinal filter in template ([@ludeeus] - [#18878])
-- Reintroduce unique_id for Netatmo sensor ([@heinemml] - [#18774]) ([sensor.netatmo docs])
-- Upgrade keyring to 17.0.0 ([@fabaff] - [#18901])
-- Upgrade sphinx-autodoc-typehints to 1.5.1 ([@fabaff] - [#18893])
-- Small refactoring of MQTT cover ([@emontnemery] - [#18850]) ([cover.mqtt docs])
-- Small refactoring of MQTT alarm ([@emontnemery] - [#18813]) ([alarm_control_panel.mqtt docs])
-- Small refactoring of MQTT climate ([@emontnemery] - [#18814]) ([climate.mqtt docs])
-- Optionally do not log template rendering errors ([@emontnemery] - [#18724])
-- Restore states when removing/adding entities ([@armills] - [#18890])
-- Fibaro ubs ([@pbalogh77] - [#18889]) ([fibaro docs]) ([binary_sensor.fibaro docs])
-- Use string formatting ([@fabaff] - [#18886]) ([sense docs]) ([binary_sensor.sense docs]) ([sensor.sense docs])
-- Show ANSI color codes in logs in Hass.io ([@OttoWinter] - [#18834]) ([hassio docs])
-- Fix hdmi_cec entity race ([@yottatsa] - [#18753]) ([hdmi_cec docs]) ([media_player.hdmi_cec docs]) ([switch.hdmi_cec docs])
-- Set sensor to unavailable if battery is dead. ([@fucm] - [#18802]) ([binary_sensor.tahoma docs])
-- Reconfigure MQTT light component if discovery info is changed ([@emontnemery] - [#18176]) ([mqtt docs]) ([binary_sensor.mqtt docs]) ([light.mqtt docs])
-- Reconfigure MQTT switch component if discovery info is changed ([@emontnemery] - [#18179]) ([mqtt docs]) ([binary_sensor.mqtt docs]) ([switch.mqtt docs])
-- No more opt-out auth ([@balloob] - [#18854]) ([config docs]) ([frontend docs]) ([hassio docs]) ([http docs]) ([notify docs]) ([websocket_api docs])
-- Remove commented out code ([@emontnemery] - [#18925]) ([climate.mqtt docs])
-- Add lightwave components for switches and lights ([@GeoffAtHome] - [#18026]) ([lightwave docs]) ([light.lightwave docs]) ([switch.lightwave docs]) (new-platform)
-- Allow verisure locks to be configured with a default code ([@ahayworth] - [#18873]) ([verisure docs]) ([lock.verisure docs])
-- Initial hlk-sw16 relay switch support ([@jameshilliard] - [#17855]) ([hlk_sw16 docs]) ([switch.hlk_sw16 docs]) (new-platform)
-- Push to version 0.7.7 of denonavr ([@scarface-4711] - [#18917]) ([media_player.denonavr docs])
-- Extend partial reload to include packages ([@cdce8p] - [#18884])
-- Initial scene support for Fibaro hubs ([@pbalogh77] - [#18779]) ([fibaro docs]) ([scene.fibaro docs]) (new-platform)
-- Add id when not exist and fix dup id check ([@bramkragten] - [#18960]) ([lovelace docs])
-- Refactor script helper actions into their own methods ([@balloob] - [#18962])
-- Point fix for multiple devices ([@fredrike] - [#18959]) ([point docs]) ([binary_sensor.point docs]) ([sensor.point docs])
-- VOC: Update library version. Moved method one step out. Instruments can be a set as well ([@molobrakos] - [#18967])
-- Support for mulitple Blink sync modules ([@fronzbot] - [#18663]) ([blink docs]) ([alarm_control_panel.blink docs]) ([binary_sensor.blink docs]) ([camera.blink docs]) ([sensor.blink docs]) (breaking change)
-- no ordered dict ([@bramkragten] - [#18982]) ([lovelace docs])
-- Update CODEOWNERS ([@ludeeus] - [#18976])
-- Add @danielhiversen as codeowner ([@Danielhiversen] - [#18979])
-- Upgrade switchbot lib ([@Danielhiversen] - [#18980]) ([switch.switchbot docs])
-- New Events and Context Fixes ([@hunterjm] - [#18765]) ([automation docs]) ([image_processing docs]) ([logbook docs]) ([script docs])
-- Updated Yale Smart Alarm platform to new Yale API ([@domwillcode] - [#18990]) ([alarm_control_panel.yale_smart_alarm docs])
-- Lovelace fix: badges are removed from view after update ([@bramkragten] - [#18983]) ([lovelace docs])
-- remove the need to have query feature support ([@ticapix] - [#18942]) ([influxdb docs])
-- Tellduslive refactoring ([@fredrike] - [#18780]) ([tellduslive docs]) ([binary_sensor.tellduslive docs]) ([cover.tellduslive docs]) ([light.tellduslive docs]) ([sensor.tellduslive docs]) ([switch.tellduslive docs]) (new-platform)
-- Add unnecessary-pass for pylint-update ([@cdce8p] - [#18985])
-- Mock out device tracker configuration loading funcs in Geofency + OwnTracks ([@balloob] - [#18968])
-- Fibaro Light fixes ([@pbalogh77] - [#18972]) ([fibaro docs]) ([light.fibaro docs])
-- Sort import order of zha component. ([@Adminiuga] - [#18993]) ([zha docs]) ([binary_sensor.zha docs]) ([fan.zha docs]) ([light.zha docs]) ([sensor.zha docs]) ([switch.zha docs])
-- Fix VOC configuration resource list ([@bratanon] - [#18992]) ([volvooncall docs])
-- Fix toon operation mode ([@balloob] - [#18966]) ([climate.toon docs]) (breaking change)
-- Remove stale user salts code ([@Eriner] - [#19004])
-- Lupupy version push to 0.0.17 - will now transmitted state_alarm_triggered ([@majuss] - [#19008]) ([lupusec docs]) ([alarm_control_panel.lupusec docs])
-- Update requirement btsmarthub_devicelist==0.1.3 ([@jxwolstenholme] - [#18961]) ([device_tracker docs])
-- Allow checking entity permissions based on devices ([@balloob] - [#19007])
-- Add states to panels ([@bramkragten] - [#19026]) ([frontend docs])
-- Fix CI by pinning IDNA ([@balloob] - [#19038])
-- Bump waterfurnace to 1.0 ([@sdague] - [#19040]) ([waterfurnace docs]) (breaking change)
-- Don't wait for answer for webhook register ([@balloob] - [#19025]) ([cloud docs])
-- Small refactoring of MQTT light ([@emontnemery] - [#19009]) ([light.mqtt docs])
-- Small refactoring of MQTT switch ([@emontnemery] - [#19010]) ([switch.mqtt docs])
-- Bump version of elkm1_lib ([@gwww] - [#19030]) ([elkm1 docs])
-- Change error to warning ([@doudz] - [#19035]) ([media_player.plex docs])
-- Catch 'BrokenPipeError' exceptions for ADB commands ([@JeffLIrion] - [#19011]) ([media_player.firetv docs])
-- Bump python-miio to 0.4.4 ([@rytilahti] - [#19042]) ([device_tracker docs]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([sensor.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
-- Add last clean times to xiaomi vacuum ([@rytilahti] - [#19043]) ([vacuum.xiaomi_miio docs])
-- Add support for multiple RainMachine controllers ([@bachya] - [#18989]) ([rainmachine docs]) (breaking change)
-- Remove unsupported strong mode of the Xiaomi Air Humidifier CA1 ([@syssi] - [#18926]) ([fan.xiaomi_miio docs])
-- Bump pyvizio version ([@photinus] - [#19048]) ([media_player.vizio docs])
-- Fix cloud const ([@balloob] - [#19052]) ([cloud docs])
-- VOC: Update external dependency to fix engine start issue ([@molobrakos] - [#19062]) ([volvooncall docs])
-- Fix saving YAML as JSON with empty array ([@bramkragten] - [#19057]) ([lovelace docs])
-- Update pyhomematic to 0.1.53 ([@danielperna84] - [#19056]) ([homematic docs])
-- Implemented unique ID support for Fibaro hub integration ([@pbalogh77] - [#19055]) ([fibaro docs]) (breaking change)
-- Remove Instapush notify platform ([@fabaff] - [#19051]) ([notify docs]) (breaking change)
-- Update locationsharinglib to 3.0.9 ([@pc-coholic] - [#19045]) ([device_tracker docs])
-- Add support for more Tibber Pulse data ([@Danielhiversen] - [#19033]) ([tibber docs]) ([sensor.tibber docs])
-- Revert #17745 ([@balloob] - [#19064]) ([google_assistant docs]) (beta fix)
-- Fix missing colorTemperatureInKelvin from Alexa responses ([@mikeage] - [#19069]) ([alexa docs]) (beta fix)
-- Force refresh Lovelace ([@bramkragten] - [#19073]) ([lovelace docs]) (beta fix)
-- Upgrade aiolifx to 0.6.7 ([@amelchio] - [#19077]) ([lifx docs]) (beta fix)
-- Upgrade pyatv to 0.3.12 ([@postlund] - [#19085]) ([apple_tv docs]) (beta fix)
-- Upgrade Tibber lib ([@Danielhiversen] - [#19098]) ([tibber docs]) (beta fix)
-- Bump skybellpy version to fix api issue ([@nhorvath] - [#19100]) ([skybell docs]) (beta fix)
-- Lovelace using storage ([@balloob] - [#19101]) ([frontend docs]) ([lovelace docs]) (beta fix)
-- Remove marking device tracker stale if state is stale ([@arigilder] - [#19133]) ([device_tracker docs]) (beta fix)
-- Google assistant fix target temp for *F values. ([@marchingphoenix] - [#19083]) ([google_assistant docs]) (beta fix)
-- Drop OwnTracks bad packets ([@balloob] - [#19161]) ([owntracks docs]) (beta fix)
-- Fix lovelace save ([@balloob] - [#19162]) ([lovelace docs]) (beta fix)
-- Add raw service data to event ([@balloob] - [#19163]) (beta fix)
-- Fix cloud defaults ([@balloob] - [#19172]) ([cloud docs]) (beta fix)
-- Revert PR #18602 ([@balloob] - [#19188]) ([camera.mjpeg docs]) (beta fix)
+- 将 /sbin 添加到 launchd PATH（[@andersonshatch] - [#18601]）
+- 对 mjpeg 静态图像的小改动（[@nragon] - [#18602]）（[camera.mjpeg docs]）
+- 清理 BOM 依赖 + 添加基本测试 + IDEA 自动格式化（[@nickw444] - [#18462]）
+- 添加对多个 IHC 控制器的支持（[@mopolus] - [#18058]）（[ihc docs]）（[binary_sensor.ihc docs]）（[light.ihc docs]）（[switch.ihc docs]）（breaking change）
+- 添加在代理摄像头中裁剪图片的支持（[@glpatcern] - [#18431]）（[camera.proxy docs]）
+- 重构 ZHA（[@dmulcahey] - [#18629]）（[zha docs]）（[binary_sensor.zha docs]）（[fan.zha docs]）（[light.zha docs]）（[sensor.zha docs]）（[switch.zha docs]）（new-platform）
+- IPMA 天气服务 - 版本升级（[@dgomes] - [#18626]）（[weather.ipma docs]）
+- [破坏性变更] 清理 Lutron 灯光组件（[@cdheiser] - [#18650]）（[light.lutron docs]）（breaking change）
+- 将设备跟踪器初始化测试转换为异步（[@armills] - [#18640]）
+- 从 systemmonitor 传感器中移除"自上次启动以来"（[@balloob] - [#18644]）（[sensor.systemmonitor docs]）（breaking change）
+- 添加 deviceclass 时间戳常量（[@eliseomartelli] - [#18652]）
+- 为 lovelace 添加保存命令（[@bramkragten] - [#18655]）（[lovelace docs]）
+- 将大部分效果从 if 语句转换为字典映射，使其在未来更易于扩展。另外，添加了 LSD 效果！（[@pagenoare] - [#18656]）（[light.yeelight docs]）
+- Dict -> dict（[@bramkragten] - [#18665]）（[lovelace docs]）
+- 如果发现信息更改，则重新配置 MQTT 气候组件（[@emontnemery] - [#18174]）（[mqtt docs]）（[binary_sensor.mqtt docs]）（[climate.mqtt docs]）
+- 如果发现信息更改，则重新配置 MQTT 警报组件（[@emontnemery] - [#18173]）（[mqtt docs]）（[alarm_control_panel.mqtt docs]）（[binary_sensor.mqtt docs]）
+- 设备跟踪器 MQTT 的异步测试（[@armills] - [#18680]）
+- 其余设备跟踪器的异步测试（[@armills] - [#18682]）
+- 异步定时器测试（[@armills] - [#18683]）
+- 计数器的异步测试（[@armills] - [#18684]）
+- MQTT 开关的异步测试（[@armills] - [#18685]）
+- 添加 Awair 传感器平台（[@ahayworth] - [#18570]）（[sensor.awair docs]）（new-platform）
+- 更新 mill 库，处理来自 mill 服务器的坏数据（[@Danielhiversen] - [#18693]）（[climate.mill docs]）
+- 将 youtube_dl 升级到 2018.11.23（[@fabaff] - [#18694]）（[media_extractor docs]）
+- 修复仅 CAPsMAN 设备上的错误日志消息（[@soosp] - [#18687]）（[device_tracker docs]）
+- 向 TaHoma 添加 SomfyContactIOSystemSensor（[@jensihnow] - [#18560]）
+- 设备阳光触发器的异步测试（[@armills] - [#18689]）
+- 窗帘模板的异步测试（[@armills] - [#18690]）
+- 将 pysnmp 升级到 4.4.6（[@fabaff] - [#18695]）（[device_tracker docs]）（[sensor.snmp docs]）（[switch.snmp docs]）
+- :arrow_up: 将 InfluxDB 依赖升级到 5.2.0（[@frenck] - [#18668]）（[influxdb docs]）（[sensor.influxdb docs]）
+- MQTT binary_sensor 的小型重构（[@emontnemery] - [#18674]）（[binary_sensor.mqtt docs]）
+- 允许管理云端 webhook（[@balloob] - [#18672]）（[cloud docs]）（new-platform）
+- 升级 pytest 和 -timeout（[@scop] - [#18722]）
+- 移除一些未使用的导入（[@scop] - [#18732]）
+- 为 Websocket API 强制执行权限（[@balloob] - [#18719]）（[websocket_api docs]）
+- 移除 pbkdf2 升级路径（[@Eriner] - [#18736]）
+- 如果发现信息更改，则重新配置 MQTT 窗帘组件（[@emontnemery] - [#18175]）（[mqtt docs]）（[binary_sensor.mqtt docs]）（[cover.mqtt docs]）
+- 如果发现信息更改，则重新配置 MQTT 风扇组件（[@emontnemery] - [#18177]）（[mqtt docs]）（[binary_sensor.mqtt docs]）（[fan.mqtt docs]）
+- 如果发现信息更改，则重新配置 MQTT 传感器组件（[@emontnemery] - [#18178]）（[mqtt docs]）（[binary_sensor.mqtt docs]）（[sensor.mqtt docs]）
+- 为 evohome 组件添加地理位置区域（[@zxdavb] - [#18428]）（[evohome docs]）（[climate.evohome docs]）
+- 美国地质调查局地震灾害计划信息源平台（[@exxamalte] - [#18207]）（[geo_location docs]）（new-platform）
+- 地理位置平台代码清理（[@exxamalte] - [#18717]）（[geo_location docs]）
+- 修复剩余问题（[@fabaff] - [#18416]）（[light.niko_home_control docs]）
+- 更新 librouteros 并在连接丢失时重新连接到 API（[@slackr31337] - [#18421]）（[device_tracker docs]）
+- MQTT 灯光重构（[@emontnemery] - [#18227]）（[mqtt docs]）（[light.mqtt docs]）（breaking change）（new-platform）
+- 支持新的 Netatmo Home Coach（[@lasote] - [#18308]）（[netatmo docs]）（[sensor.netatmo docs]）
+- 修复 Google Assistant 请求同步服务调用（[@awarecan] - [#17415]）（[google_assistant docs]）
+- 更新代码所有者（[@fredrike] - [#18746]）
+- 为 tellduslive 添加 unique_id（[@fredrike] - [#18744]）（[tellduslive docs]）（[sensor.tellduslive docs]）
+- 为 Daikin 实体添加 unique_id（[@fredrike] - [#18747]）（[daikin docs]）（[climate.daikin docs]）（[sensor.daikin docs]）
+- Wunderlist 组件（[@lasote] - [#18339]）
+- 修复 decora_wifi 住宅（[@trainman419] - [#17228]）（[light.decora_wifi docs]）
+- 为支持该特性的气候设备启用 Google Assistant OnOffTrait（[@bryanyork] - [#18544]）（[google_assistant docs]）
+- 修复日志中的拼写错误（[@anton-johansson] - [#18751]）
+- 将 simplisafe-python 升级到 3.1.14（[@bachya] - [#18752]）（[simplisafe docs]）
+- 将 stop 方法和 STOP_EVENT 注册移出 init（[@ehendrix23] - [#18582]）（[august docs]）
+- 为 ZHA 添加配置条目（[@damarco] - [#18352]）（[zha docs]）（[binary_sensor.zha docs]）（[fan.zha docs]）（[light.zha docs]）（[sensor.zha docs]）（[switch.zha docs]）
+- 将 lupupy 版本更新到 0.0.13（[@majuss] - [#18754]）（[lupusec docs]）
+- 将 camera.push 中的 token 替换为 webhook（[@dgomes] - [#18380]）（[camera.push docs]）（breaking change）
+- 通过 JSON 存储而非记录器恢复状态（[@armills] - [#17270]）（[history docs]）
+- 禁止 JSON 中的浮点 NaN（[@balloob] - [#18757]）（[http docs]）（[websocket_api docs]）
+- 将 Adafruit-DHT 升级到 1.4.0（修复 #15847）（[@fabaff] - [#18614]）（[sensor.dht docs]）
+- 在设置组件后添加阻塞（[@ehendrix23] - [#18756]）
+- 修复二进制传感器的统计信息（[@ehendrix23] - [#18764]）（[sensor.statistics docs]）
+- 将购物清单清空转换为 WebSockets（[@iantrich] - [#18769]）（[shopping_list docs]）
+- 添加更多 waterfurnace 传感器（[@mdallaire] - [#18451]）（[sensor.waterfurnace docs]）
+- 对 Tibber 的平均价格进行四舍五入（[@Danielhiversen] - [#18784]）（[sensor.tibber docs]）
+- 抛出 NotImplementedError（[@balloob] - [#18777]）（[owntracks docs]）
+- 更新 switchmate 库（[@Danielhiversen] - [#18785]）（[switch.switchmate docs]）
+- 更新语言列表（修复 #18768）（[@fabaff] - [#18773]）（[tts docs]）
+- 添加 qbittorrent 传感器平台（[@eliseomartelli] - [#18618]）（[sensor.qbittorrent docs]）（new-platform）
+- 在 Google Assistant 中添加对 Mode 特性的支持。（[@marchingphoenix] - [#18772]）（[google_assistant docs]）
+- 服务已被发现的日志条目（[@ehendrix23] - [#18800]）
+- 将 pyatv 升级到 0.3.11（[@ehendrix23] - [#18801]）（[apple_tv docs]）
+- 单独存储状态最后可见时间（[@armills] - [#18806]）
+- 将 python_awair 升级到 0.0.3（[@ahayworth] - [#18819]）（[sensor.awair docs]）
+- 添加 Entur 出发信息传感器（[@hfurubotten] - [#17286]）（[sensor.entur_public_transport docs]）（new-platform）
+- 更新 netatmo 库（[@Danielhiversen] - [#18823]）（[netatmo docs]）
+- 添加服务描述（[@schmittx] - [#18839]）
+- 更新 volvooncall 组件（[@molobrakos] - [#18702]）（[device_tracker docs]）（[volvooncall docs]）（[binary_sensor.volvooncall docs]）（[lock.volvooncall docs]）（[sensor.volvooncall docs]）（[switch.volvooncall docs]）
+- 修复不稳定的 geofency 测试（[@balloob] - [#18855]）
+- RFC：直接调用服务（[@balloob] - [#18720]）（breaking change）
+- 将 py17track 升级到 2.1.1（[@bachya] - [#18861]）（[sensor.seventeentrack docs]）
+- 修复 17track.net 传感器名称的问题（[@bachya] - [#18860]）（[sensor.seventeentrack docs]）（breaking change）
+- 为 directv 平台添加测试（[@ehendrix23] - [#18590]）
+- 添加对 zha 设备注册表的支持（[@damarco] - [#18755]）（[zha docs]）
+- 为模板添加新的过滤器（[@skalavala] - [#18125]）
+- 更新 UVC 摄像头组件以支持 SSL 连接（[@carlos-sarmiento] - [#18829]）（[camera.uvc docs]）
+- 修复 rtorrent 的状态大小写（[@eliseomartelli] - [#18778]）（[sensor.rtorrent docs]）（breaking change）
+- 修复模板中的序数过滤器（[@ludeeus] - [#18878]）
+- 为 Netatmo 传感器重新引入 unique_id（[@heinemml] - [#18774]）（[sensor.netatmo docs]）
+- 将 keyring 升级到 17.0.0（[@fabaff] - [#18901]）
+- 将 sphinx-autodoc-typehints 升级到 1.5.1（[@fabaff] - [#18893]）
+- MQTT 窗帘的小型重构（[@emontnemery] - [#18850]）（[cover.mqtt docs]）
+- MQTT 警报的小型重构（[@emontnemery] - [#18813]）（[alarm_control_panel.mqtt docs]）
+- MQTT 气候的小型重构（[@emontnemery] - [#18814]）（[climate.mqtt docs]）
+- 可选择不记录模板渲染错误（[@emontnemery] - [#18724]）
+- 在移除/添加实体时恢复状态（[@armills] - [#18890]）
+- Fibaro ubs（[@pbalogh77] - [#18889]）（[fibaro docs]）（[binary_sensor.fibaro docs]）
+- 使用字符串格式化（[@fabaff] - [#18886]）（[sense docs]）（[binary_sensor.sense docs]）（[sensor.sense docs]）
+- 在 Hass.io 的日志中显示 ANSI 颜色代码（[@OttoWinter] - [#18834]）（[hassio docs]）
+- 修复 hdmi_cec 实体竞态（[@yottatsa] - [#18753]）（[hdmi_cec docs]）（[media_player.hdmi_cec docs]）（[switch.hdmi_cec docs]）
+- 如果电池耗尽，则将传感器设为不可用。（[@fucm] - [#18802]）（[binary_sensor.tahoma docs]）
+- 如果发现信息更改，则重新配置 MQTT 灯光组件（[@emontnemery] - [#18176]）（[mqtt docs]）（[binary_sensor.mqtt docs]）（[light.mqtt docs]）
+- 如果发现信息更改，则重新配置 MQTT 开关组件（[@emontnemery] - [#18179]）（[mqtt docs]）（[binary_sensor.mqtt docs]）（[switch.mqtt docs]）
+- 不再允许退出认证（[@balloob] - [#18854]）（[config docs]）（[frontend docs]）（[hassio docs]）（[http docs]）（[notify docs]）（[websocket_api docs]）
+- 移除被注释掉的代码（[@emontnemery] - [#18925]）（[climate.mqtt docs]）
+- 为开关和灯添加 lightwave 组件（[@GeoffAtHome] - [#18026]）（[lightwave docs]）（[light.lightwave docs]）（[switch.lightwave docs]）（new-platform）
+- 允许使用默认代码配置 verisure 锁（[@ahayworth] - [#18873]）（[verisure docs]）（[lock.verisure docs]）
+- 初始 hlk-sw16 继电器开关支持（[@jameshilliard] - [#17855]）（[hlk_sw16 docs]）（[switch.hlk_sw16 docs]）（new-platform）
+- 推送到 denonavr 0.7.7 版本（[@scarface-4711] - [#18917]）（[media_player.denonavr docs]）
+- 扩展部分重载以包含包（[@cdce8p] - [#18884]）
+- Fibaro 集线器的初始场景支持（[@pbalogh77] - [#18779]）（[fibaro docs]）（[scene.fibaro docs]）（new-platform）
+- 不存在时添加 id 并修复重复 id 检查 ([@bramkragten] - [#18960]) ([lovelace docs])
+- 将脚本辅助动作重构为独立的方法 ([@balloob] - [#18962])
+- 修复多个设备的问题 ([@fredrike] - [#18959]) ([point docs]) ([binary_sensor.point docs]) ([sensor.point docs])
+- VOC：更新库版本。将方法向外移了一层。Instruments 也可以是一个集合 ([@molobrakos] - [#18967])
+- 支持多个 Blink 同步模块 ([@fronzbot] - [#18663]) ([blink docs]) ([alarm_control_panel.blink docs]) ([binary_sensor.blink docs]) ([camera.blink docs]) ([sensor.blink docs])（重大变更）
+- 不使用有序字典 ([@bramkragten] - [#18982]) ([lovelace docs])
+- 更新 CODEOWNERS ([@ludeeus] - [#18976])
+- 添加 @danielhiversen 为代码所有者 ([@Danielhiversen] - [#18979])
+- 升级 switchbot 库 ([@Danielhiversen] - [#18980]) ([switch.switchbot docs])
+- 新事件与上下文修复 ([@hunterjm] - [#18765]) ([automation docs]) ([image_processing docs]) ([logbook docs]) ([script docs])
+- 将 Yale Smart Alarm 平台更新为新的 Yale API ([@domwillcode] - [#18990]) ([alarm_control_panel.yale_smart_alarm docs])
+- Lovelace 修复：更新后徽章从视图中消失 ([@bramkragten] - [#18983]) ([lovelace docs])
+- 移除对查询功能支持的需求 ([@ticapix] - [#18942]) ([influxdb docs])
+- Tellduslive 重构 ([@fredrike] - [#18780]) ([tellduslive docs]) ([binary_sensor.tellduslive docs]) ([cover.tellduslive docs]) ([light.tellduslive docs]) ([sensor.tellduslive docs]) ([switch.tellduslive docs])（新平台）
+- 为 pylint-update 添加 unnecessary-pass ([@cdce8p] - [#18985])
+- 在 Geofency 和 OwnTracks 中模拟设备追踪器配置加载函数 ([@balloob] - [#18968])
+- Fibaro 灯光修复 ([@pbalogh77] - [#18972]) ([fibaro docs]) ([light.fibaro docs])
+- 调整 zha 组件的导入顺序。([@Adminiuga] - [#18993]) ([zha docs]) ([binary_sensor.zha docs]) ([fan.zha docs]) ([light.zha docs]) ([sensor.zha docs]) ([switch.zha docs])
+- 修复 VOC 配置资源列表 ([@bratanon] - [#18992]) ([volvooncall docs])
+- 修复 toon 运行模式 ([@balloob] - [#18966]) ([climate.toon docs])（重大变更）
+- 移除过时的用户 salts 代码 ([@Eriner] - [#19004])
+- Lupupy 版本升级到 0.0.17 - 现在会发送 state_alarm_triggered ([@majuss] - [#19008]) ([lupusec docs]) ([alarm_control_panel.lupusec docs])
+- 更新依赖 btsmarthub_devicelist==0.1.3 ([@jxwolstenholme] - [#18961]) ([device_tracker docs])
+- 允许基于设备检查实体权限 ([@balloob] - [#19007])
+- 为面板添加状态 ([@bramkragten] - [#19026]) ([frontend docs])
+- 通过固定 IDNA 版本修复 CI ([@balloob] - [#19038])
+- 将 waterfurnace 升级到 1.0 ([@sdague] - [#19040]) ([waterfurnace docs])（重大变更）
+- webhook 注册不再等待应答 ([@balloob] - [#19025]) ([cloud docs])
+- MQTT 灯光的小幅重构 ([@emontnemery] - [#19009]) ([light.mqtt docs])
+- MQTT 开关的小幅重构 ([@emontnemery] - [#19010]) ([switch.mqtt docs])
+- 升级 elkm1_lib 版本 ([@gwww] - [#19030]) ([elkm1 docs])
+- 将错误改为警告 ([@doudz] - [#19035]) ([media_player.plex docs])
+- 为 ADB 命令捕获 'BrokenPipeError' 异常 ([@JeffLIrion] - [#19011]) ([media_player.firetv docs])
+- 将 python-miio 升级到 0.4.4 ([@rytilahti] - [#19042]) ([device_tracker docs]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([sensor.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
+- 为小米扫地机器人添加上次清扫时间 ([@rytilahti] - [#19043]) ([vacuum.xiaomi_miio docs])
+- 支持多个 RainMachine 控制器 ([@bachya] - [#18989]) ([rainmachine docs])（重大变更）
+- 移除小米空气净化器 CA1 不支持的强风模式 ([@syssi] - [#18926]) ([fan.xiaomi_miio docs])
+- 升级 pyvizio 版本 ([@photinus] - [#19048]) ([media_player.vizio docs])
+- 修复 cloud 常量 ([@balloob] - [#19052]) ([cloud docs])
+- VOC：更新外部依赖以修复引擎启动问题 ([@molobrakos] - [#19062]) ([volvooncall docs])
+- 修复将 YAML 保存为 JSON 时空数组的问题 ([@bramkragten] - [#19057]) ([lovelace docs])
+- 将 pyhomematic 更新到 0.1.53 ([@danielperna84] - [#19056]) ([homematic docs])
+- 为 Fibaro 集线器集成实现唯一 ID 支持 ([@pbalogh77] - [#19055]) ([fibaro docs])（重大变更）
+- 移除 Instapush 通知平台 ([@fabaff] - [#19051]) ([notify docs])（重大变更）
+- 将 locationsharinglib 更新到 3.0.9 ([@pc-coholic] - [#19045]) ([device_tracker docs])
+- 支持更多 Tibber Pulse 数据 ([@Danielhiversen] - [#19033]) ([tibber docs]) ([sensor.tibber docs])
+- 回退 #17745 ([@balloob] - [#19064]) ([google_assistant docs])（测试版修复）
+- 修复 Alexa 响应中缺失的 colorTemperatureInKelvin ([@mikeage] - [#19069]) ([alexa docs])（测试版修复）
+- 强制刷新 Lovelace ([@bramkragten] - [#19073]) ([lovelace docs])（测试版修复）
+- 将 aiolifx 升级到 0.6.7 ([@amelchio] - [#19077]) ([lifx docs])（测试版修复）
+- 将 pyatv 升级到 0.3.12 ([@postlund] - [#19085]) ([apple_tv docs])（测试版修复）
+- 升级 Tibber 库 ([@Danielhiversen] - [#19098]) ([tibber docs])（测试版修复）
+- 升级 skybellpy 版本以修复 API 问题 ([@nhorvath] - [#19100]) ([skybell docs])（测试版修复）
+- Lovelace 使用存储 ([@balloob] - [#19101]) ([frontend docs]) ([lovelace docs])（测试版修复）
+- 当状态过时时不再将设备追踪器标记为过时 ([@arigilder] - [#19133]) ([device_tracker docs])（测试版修复）
+- 修复 Google 助手中 *F 值的目标温度。([@marchingphoenix] - [#19083]) ([google_assistant docs])（测试版修复）
+- 丢弃 OwnTracks 的坏数据包 ([@balloob] - [#19161]) ([owntracks docs])（测试版修复）
+- 修复 lovelace 保存 ([@balloob] - [#19162]) ([lovelace docs])（测试版修复）
+- 将原始服务数据添加到事件 ([@balloob] - [#19163])（测试版修复）
+- 修复 cloud 默认值 ([@balloob] - [#19172]) ([cloud docs])（测试版修复）
+- 回退 PR #18602 ([@balloob] - [#19188]) ([camera.mjpeg docs])（测试版修复）
 
 [#17228]: https://github.com/home-assistant/home-assistant/pull/17228
 [#17270]: https://github.com/home-assistant/home-assistant/pull/17270

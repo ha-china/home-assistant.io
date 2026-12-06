@@ -1,28 +1,28 @@
 ---
-description: Instructions on how to integrate an uptime sensor into Home Assistant.
+description: 将 uptime 传感器集成到 Home Assistant 的说明。
 ha_release: 0.56
 ha_domain: uptime
 ---
 
-The **Uptime** {% term integration %} provides a sensor that stores the date and time when Home Assistant was last started. This is useful for automations that should behave differently right after a restart, for example, to avoid triggering actions while devices are still coming online.
+**Uptime** {% term integration %}（集成）提供一个传感器，用于存储 Home Assistant 上次启动的日期和时间。这对于重启后需要不同行为的自动化非常有用，例如，避免在设备仍处于上线过程中时触发动作。
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
 - **Uptime**
-  - **Description**: The date and time when Home Assistant was last started.
-  - **Device class**: Timestamp. The state is a UTC datetime.
+  - **描述**：Home Assistant 上次启动的日期和时间。
+  - **设备类别**：时间戳。状态是一个 UTC 日期时间。
 
-The sensor value is set once at startup and does not change until Home Assistant is restarted again.
+传感器值在启动时设置一次，直到 Home Assistant 再次重启之前不会改变。
 
-## Examples
+## 示例
 
-### Skipping automations right after a restart
+### 在重启后跳过自动化
 
-You can use the uptime sensor in a condition to prevent an automation from running within the first few minutes after Home Assistant starts. This avoids false triggers while devices and integrations are still initializing.
+您可以在条件中使用 uptime 传感器，以防止自动化在 Home Assistant 启动后的最初几分钟内运行。这可以避免在设备和集成仍在初始化时出现误触发。
 
 ```yaml
 conditions:
@@ -34,14 +34,14 @@ conditions:
       }}
 ```
 
-This condition passes only when Home Assistant has been running for more than 5 minutes.
+此条件仅在 Home Assistant 已运行超过 5 分钟时才会通过。
 
-## Data updates
+## 数据更新
 
-The sensor value is set once when Home Assistant starts and is not polled or updated after that.
+传感器值在 Home Assistant 启动时设置一次，之后不会被轮询或更新。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

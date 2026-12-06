@@ -1,57 +1,57 @@
 ---
-title: "HASSbian 1.1 - The Toy-box"
-description: "New release of the HASSbian Raspberry Pi Image for Home Assistant"
+title: "HASSbian 1.1 - 玩具箱"
+description: "面向 Home Assistant 的 HASSbian Raspberry Pi 镜像新版本发布"
 date: 2017-02-04 05:00:00 -0400
 date_formatted: "February 4, 2017"
 author: Fredrik Lindqvist
 categories: Technology
 ---
 
-Tonight I'm happy to announce a new release of the our Raspberry Pi image, **HASSbian 1.1 - The Toy-box.**  
-Why Toy-box you wonder? Because it encompass the changes pretty well.
+今晚我很高兴地宣布我们的 Raspberry Pi 镜像 **HASSbian 1.1 - The Toy-box** 发布新版本。  
+你可能会问为什么叫 Toy-box（玩具箱）？因为它很好地概括了这些变化。
 
-Changes from previous image are big and small but lets start with the interesting things.
+相比之前的镜像，变化有大有小，让我们先从有趣的部分开始。
 
 ### Hassbian-scripts
-A set of script written to add extra functionality to your Raspberry Pi installation. 
-This scripts are run as the `pi` user and installs a set of tools or packages.
-Currently includes:
- - Install Libcec. Adds local [HDMI-CEC support][cec].
- - Install Mossquitto. Installs the latest Mosquitto package and client tools from the Mosquitto projects official repository. Now includes websocket support.
- - Install OpenZWave. Installs OpenZWave and prepares for using a USB or GPIO ZWave controller.
- - Install Samba. Installs the Samba packages and shares your configuration over smb to be available to edit on any computer without the need for separate file transfer software. This share is unsecured and its usage is not recommended if your installation is publicly available.
+这是一组为你的 Raspberry Pi 安装添加额外功能的脚本。
+这些脚本以 `pi` 用户身份运行，并安装一组工具或软件包。
+目前包括：
+ - 安装 Libcec。添加本地 [HDMI-CEC 支持][cec]。
+ - 安装 Mosquitto。从 Mosquitto 项目的官方仓库安装最新的 Mosquitto 软件包和客户端工具。现在包含 websocket 支持。
+ - 安装 OpenZWave。安装 OpenZWave 并为使用 USB 或 GPIO ZWave 控制器做好准备。
+ - 安装 Samba。安装 Samba 软件包并通过 smb 共享你的配置，使其可以在任何计算机上编辑，无需单独的文件传输软件。此共享未加密，如果你的安装可公开访问，则不建议使用。
 
-All of these scripts are available in the directory `/home/pi/hassbian-scripts/`. This directory is actually a cloned git repository that's cloned on first boot and can be updated to the latest release with ease after.
-To update the hassbian-scripts directory execute the following command as the `pi` user.
+所有这些脚本都位于 `/home/pi/hassbian-scripts/` 目录中。该目录实际上是一个在首次启动时克隆的 git 仓库，之后可以轻松更新到最新版本。
+要以 `pi` 用户身份更新 hassbian-scripts 目录，请执行以下命令。
 ```bash
 cd hassbian-scripts
 git pull
 ```
-To use any of the hassbian-scripts, execute the following command as the `pi` user. Here we use the libcec script as an example.
+要使用任何 hassbian-scripts，请以 `pi` 用户身份执行以下命令。这里以 libcec 脚本为例。
 ```bash
 sudo ./hassbian-scripts/install_libcec.sh
 ```
 
-For more information about these scripts have a look a the [hassbian-scripts repository][hassbian-repo]. 
+有关这些脚本的更多信息，请查看 [hassbian-scripts 仓库][hassbian-repo]。
 
-### Spring cleaning
-With this image there also quite a bit of cleaning of the base system and the script that generates our Raspberry Pi image.
- - Update pi-gen. Our build script has been upgraded to follow the Raspbian image closer. This image is basically a Raspbian lite image with Home Assistant, dependencies and a small set of changes to the base system.
- - Removed Mosquitto. Not as bad as it sounds since it's installation has been move to one of our new hassbian-scripts.
- - Added rng-tools. Let's your HASSbian installation use the hardware support in the Raspberry Pi for entropy generation.
- - Added avahi-daemon package. Your Raspberry Pi should now be available at [hassbian.local][hassbian-avahi]. 
- - Added htop. User friendly interactive process monitor.
- - Added tmux. A great terminal multiplexer that makes working with the command line over ssh easier.
- - Added the `homeassistant` user to the `dialout` group. Simplifies use of hardware such as ZWave USB controllers that requires this permission.
- 
-### On the horizon
-There's of course more on the horizon and there's even more plans and wishes for how this image will function in the future.
-On the close horizon from [@Landrash][landrash-github] there a few more script in the works and for tellstick, emulated_hue and for controlling Home Assistant.
+### 春季大扫除
+在这个镜像中，还对基础系统以及生成我们 Raspberry Pi 镜像的脚本进行了不少清理。
+ - 更新 pi-gen。我们的构建脚本已升级，以更贴近 Raspbian 镜像。这个镜像基本上是一个 Raspbian lite 镜像，加上 Home Assistant、依赖项以及对基础系统的一小部分更改。
+ - 移除了 Mosquitto。没有听起来那么糟糕，因为它的安装已被移至我们新的 hassbian-scripts 之一。
+ - 添加了 rng-tools。让你的 HASSbian 安装使用 Raspberry Pi 的硬件熵生成支持。
+ - 添加了 avahi-daemon 软件包。你的 Raspberry Pi 现在应该可以通过 [hassbian.local][hassbian-avahi] 访问。
+ - 添加了 htop。用户友好的交互式进程监视器。
+ - 添加了 tmux。一个出色的终端复用器，让通过 ssh 使用命令行更加轻松。
+ - 将 `homeassistant` 用户添加到 `dialout` 组。简化了对需要此权限的硬件（如 ZWave USB 控制器）的使用。
 
-To follow discussions about the development of the HASSbian image or to contribute join our [Discord chat server][discord].
- 
-To get started with the new image, check out the installation instructions in the getting started section.
- 
+### 未来展望
+当然，未来还有更多计划，对于这个镜像将来如何运作，还有更多的计划和期望。
+在不久的将来，[@Landrash][landrash-github] 还在开发更多脚本，包括 tellstick、emulated_hue 以及控制 Home Assistant 的脚本。
+
+要参与有关 HASSbian 镜像开发的讨论或做出贡献，请加入我们的 [Discord 聊天服务器][discord]。
+
+要开始使用新镜像，请查看入门部分中的安装说明。
+
 [cec]: /integrations/hdmi_cec/
 [hassbian-repo]: https://github.com/home-assistant/hassbian-scripts
 [hassbian-avahi]: https://hassbian.local

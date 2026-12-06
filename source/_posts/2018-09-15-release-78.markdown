@@ -10,33 +10,32 @@ categories:
 - Core
 og_image: /images/blog/2018-09-release-0.78/components.png
 ---
-
 <a href='/integrations/#version/0.78'><img src='/images/blog/2018-09-release-0.78/components.png' style='border: 0;box-shadow: none;'></a>
 
-It's time for a new release and oh boy, what a time to be alive! Today marks our 5th (!!!) anniversary. That's 5 years we've been bringing privacy focused and locally controlled home automation to your home. Happy birthday to us.
+新版本发布的时候到了，哦天哪，活着真好！今天是我们五周年（！！！）纪念日。五年来，我们一直把注重隐私、本地控制的家庭自动化带给您的家。祝我们生日快乐。
 
-This release includes two new features for the auth system. The first one is long-lived access tokens. These are tokens that don't expire and can be used in your scripts instead of API password. Instructions on how to create and use them can be found on your profile.
+本次发布为认证系统带来了两个新功能。第一个是长期有效的访问令牌（long-lived access tokens）。这类令牌不会过期，可以在您的脚本中代替 API 密码使用。关于如何创建和使用它们的说明，可以在您的个人资料页面找到。
 
-Also on your profile page is a new list of existing refresh tokens. These are all the tokens that are currently active for your account. If you ran into issues that the remember login dialog didn't show, you might have a lot. Don't worry, you can delete them all.
+个人资料页面上还新增了一个现有刷新令牌（refresh tokens）的列表。这些是当前对您的账户处于活动状态的所有令牌。如果您遇到过"记住登录"对话框未显示的问题，您可能积累了很多。别担心，您可以全部删除。
 
-## New Platforms
+## 新平台
 
-- Add temperature sensors to the velbus component ([@Cereal2nd] - [#16203]) ([velbus docs]) ([sensor.velbus docs]) (new-platform)
-- Add Volkszaehler sensor ([@fabaff] - [#16188]) ([sensor.volkszaehler docs]) (new-platform)
-- Switchmate ([@Danielhiversen] - [#15535]) ([switch.switchmate docs]) (new-platform)
-- Add support for Habitica ([@ASMfreaK] - [#15744]) ([habitica docs]) ([sensor.habitica docs]) (new-platform)
-- Geo Location component ([@exxamalte] - [#15953]) ([feedreader docs]) ([geo_location docs]) (new-platform)
-- Add Cover to the Insteon component ([@teharris1] - [#16215]) ([insteon docs]) ([cover.insteon docs]) (new-platform)
-- switchbot ([@Danielhiversen] - [#16396]) ([switch.switchbot docs]) (new-platform)
-- Add Yale Smart Alarm component ([@domwillcode] - [#16377]) ([alarm_control_panel.yale_smart_alarm docs]) (new-platform)
-- Add OpenTherm Gateway climate platform ([@mvn23] - [#16299]) ([climate.opentherm_gw docs]) (new-platform)
+- 为 velbus 组件添加温度传感器（[@Cereal2nd] - [#16203]）（[velbus docs]）（[sensor.velbus docs]）（new-platform）
+- 添加 Volkszaehler 传感器（[@fabaff] - [#16188]）（[sensor.volkszaehler docs]）（new-platform）
+- Switchmate（[@Danielhiversen] - [#15535]）（[switch.switchmate docs]）（new-platform）
+- 添加对 Habitica 的支持（[@ASMfreaK] - [#15744]）（[habitica docs]）（[sensor.habitica docs]）（new-platform）
+- 地理位置组件（[@exxamalte] - [#15953]）（[feedreader docs]）（[geo_location docs]）（new-platform）
+- 为 Insteon 组件添加窗帘（Cover）（[@teharris1] - [#16215]）（[insteon docs]）（[cover.insteon docs]）（new-platform）
+- switchbot（[@Danielhiversen] - [#16396]）（[switch.switchbot docs]）（new-platform）
+- 添加 Yale Smart Alarm 组件（[@domwillcode] - [#16377]）（[alarm_control_panel.yale_smart_alarm docs]）（new-platform）
+- 添加 OpenTherm Gateway 气候平台（[@mvn23] - [#16299]）（[climate.opentherm_gw docs]）（new-platform）
 
-## Release 0.78.1 - September 20
+## 0.78.1 版本 - 9 月 20 日
 
-- Updates documentation repo URL in PR template ([@frenck] - [#16537])
-- SnmpSensor: Fix async_update (#16679) ([@mtdcr] - [#16716]) ([sensor.snmp docs])
-- Handle chromecast CONNECTION_STATUS_DISCONNECTED event ([@awarecan] - [#16732]) ([media_player.cast docs])
-- Upgrade netdisco to 2.1.0 ([@awarecan] - [#16735])
+- 在 PR 模板中更新文档仓库 URL（[@frenck] - [#16537]）
+- SnmpSensor：修复 async_update（#16679）（[@mtdcr] - [#16716]）（[sensor.snmp docs]）
+- 处理 chromecast 的 CONNECTION_STATUS_DISCONNECTED 事件（[@awarecan] - [#16732]）（[media_player.cast docs]）
+- 将 netdisco 升级到 2.1.0（[@awarecan] - [#16735]）
 
 [#16537]: https://github.com/home-assistant/home-assistant/pull/16537
 [#16716]: https://github.com/home-assistant/home-assistant/pull/16716
@@ -48,13 +47,13 @@ Also on your profile page is a new list of existing refresh tokens. These are al
 [media_player.cast docs]: /integrations/cast
 [sensor.snmp docs]: /integrations/snmp#sensor
 
-## Release 0.78.2 - September 21
+## 0.78.2 版本 - 9 月 21 日
 
-- Fix discovery
+- 修复发现功能
 
-## Release 0.78.3 - September 22
+## 0.78.3 版本 - 9 月 22 日
 
-- Bump gtts-token to 1.1.2 ([@edif30] - [#16775]) ([tts docs])
+- 将 gtts-token 升级到 1.1.2（[@edif30] - [#16775]）（[tts docs]）
 
 [#16537]: https://github.com/home-assistant/home-assistant/pull/16537
 [#16775]: https://github.com/home-assistant/home-assistant/pull/16775
@@ -62,160 +61,160 @@ Also on your profile page is a new list of existing refresh tokens. These are al
 [@frenck]: https://github.com/frenck
 [tts docs]: /integrations/tts/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议您使用上述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请务必填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的更改
 
-- Trafikverket weather: Instead of having multiple sensor configurations per station, add only one configuration per station and select the type of measurement data to subscribe to using monitored_conditions.
-The configuration value type should no longer be used. ([@endor-force] - [#15935]) ([sensor.trafikverket_weatherstation docs]) (breaking change)
-- Geizhals: config has changed. Remove domain and regex, specify locale instead: `AT`, `EU`, `DE`, `UK` or `PL`. ([@JulianKahnert] - [#15990]) ([sensor.geizhals docs]) (breaking change)
-- Update to EnvoyReader 0.2, support for more hardware. Change keys in monitored_conditions from `7_days_production` and `7_days_consumption` to `seven_days_production` and `seven_days_consumption` ([@jesserizzo] - [#16212]) ([sensor.enphase_envoy docs]) (breaking change)
-- Fix Mi Flora median calculation. Removed `retries` and `timeout` config parameters, they were not used for several months. Replaced `cache_value` config with `scan_interval` to fix a bug in the PR. ([@PaulAnnekov] - [#16085]) ([sensor.miflora docs]) (breaking change)
-- Twitch now requires a `client_id` and so the platform got updated. ([@ioangogo] - [#16428]) ([sensor.twitch docs]) (breaking change)
-- The radiotherm `fan` and `mode` state attributes were updated to reflect the real-time fan and mode states of the thermostat, rather than the overall selected state (automatic, mostly). The mode attributes still contain the selected modes (fan on/auto, heat/cool/auto). ([@cpw] - [#15031]) ([climate.radiotherm docs]) (breaking change)
-- The `dnsip` sensor now uses `myip` as default name. ([@grea09] - [#16205]) ([sensor.dnsip docs]) (breaking change)
+- Trafikverket 天气：不再为每个站点配置多个传感器，而是每个站点只添加一个配置，并使用 monitored_conditions 选择要订阅的测量数据类型。
+不应再使用配置值 type。（[@endor-force] - [#15935]）（[sensor.trafikverket_weatherstation docs]）（breaking change）
+- Geizhals：配置已更改。移除 domain 和 regex，改为指定 locale：`AT`、`EU`、`DE`、`UK` 或 `PL`。（[@JulianKahnert] - [#15990]）（[sensor.geizhals docs]）（breaking change）
+- 更新到 EnvoyReader 0.2，支持更多硬件。将 monitored_conditions 中的键从 `7_days_production` 和 `7_days_consumption` 改为 `seven_days_production` 和 `seven_days_consumption`（[@jesserizzo] - [#16212]）（[sensor.enphase_envoy docs]）（breaking change）
+- 修复 Mi Flora 中位数计算。移除了 `retries` 和 `timeout` 配置参数，它们已数月未被使用。将 `cache_value` 配置替换为 `scan_interval` 以修复该 PR 中的一个 bug。（[@PaulAnnekov] - [#16085]）（[sensor.miflora docs]）（breaking change）
+- Twitch 现在需要 `client_id`，因此该平台已更新。（[@ioangogo] - [#16428]）（[sensor.twitch docs]）（breaking change）
+- radiotherm 的 `fan` 和 `mode` 状态属性已更新，以反映温控器实时的风扇和模式状态，而非整体选择的状态（通常是自动）。模式属性仍包含所选模式（风扇开/自动、制热/制冷/自动）。（[@cpw] - [#15031]）（[climate.radiotherm docs]）（breaking change）
+- `dnsip` 传感器现在默认使用 `myip` 作为名称。（[@grea09] - [#16205]）（[sensor.dnsip docs]）（breaking change）
 
-## Beta Fixes
+## Beta 修复
 
-- Replace api_password in Camera.Push ([@dgomes] - [#16339]) ([camera.push docs]) (beta fix)
-- Fail fetch auth providers if onboarding required ([@balloob] - [#16454]) ([auth docs]) (beta fix)
-- Fix insteon Hub v1 support ([@teharris1] - [#16472]) ([insteon docs]) (beta fix)
-- bugfix - incorrect camera type and missing sensors when multiple netatmo cameras ([@vikramgorla] - [#16490]) ([netatmo docs]) (beta fix)
-- Fix arlo intilization when no base station available ([@zellux] - [#16529]) ([arlo docs]) (beta fix)
-- Long-lived access token ([@awarecan] - [#16453]) ([auth docs]) (beta fix)
-- Fix typo ([@balloob] - [#16556]) (beta fix)
-- Fix invalid state ([@balloob] - [#16558]) (beta fix)
-- Add websocket commands for refresh tokens ([@balloob] - [#16559]) ([auth docs]) (beta fix)
-- Return if refresh token is current used one in WS API ([@awarecan] - [#16575]) ([auth docs]) ([websocket_api docs]) (beta fix)
-- Track refresh token last usage information ([@awarecan] - [#16408]) ([auth docs]) (beta fix)
-- Increasing python-websockets' version number ([@zoe1337] - [#16578]) ([media_player.webostv docs]) (beta fix)
-- Add retry limit for chromecast connection ([@awarecan] - [#16471]) ([media_player.cast docs]) (beta fix)
-- Fix broken bluetooth tracker ([@awarecan] - [#16589]) ([device_tracker docs]) (beta fix)
-- Rewrite bluetooth le ([@pvizeli] - [#16592]) ([device_tracker docs]) (beta fix)
+- 在 Camera.Push 中替换 api_password（[@dgomes] - [#16339]）（[camera.push docs]）（beta fix）
+- 如果需要引导（onboarding），则获取认证提供程序失败（[@balloob] - [#16454]）（[auth docs]）（beta fix）
+- 修复 insteon Hub v1 支持（[@teharris1] - [#16472]）（[insteon docs]）（beta fix）
+- bugfix - 多个 netatmo 摄像头时摄像头类型错误且缺少传感器（[@vikramgorla] - [#16490]）（[netatmo docs]）（beta fix）
+- 修复没有可用基站时 arlo 的初始化（[@zellux] - [#16529]）（[arlo docs]）（beta fix）
+- 长期有效的访问令牌（[@awarecan] - [#16453]）（[auth docs]）（beta fix）
+- 修复拼写错误（[@balloob] - [#16556]）（beta fix）
+- 修复无效状态（[@balloob] - [#16558]）（beta fix）
+- 为刷新令牌添加 websocket 命令（[@balloob] - [#16559]）（[auth docs]）（beta fix）
+- 在 WS API 中，如果刷新令牌是当前正在使用的令牌则直接返回（[@awarecan] - [#16575]）（[auth docs]）（[websocket_api docs]）（beta fix）
+- 跟踪刷新令牌的最后使用信息（[@awarecan] - [#16408]）（[auth docs]）（beta fix）
+- 提高 python-websockets 的版本号（[@zoe1337] - [#16578]）（[media_player.webostv docs]）（beta fix）
+- 为 chromecast 连接添加重试上限（[@awarecan] - [#16471]）（[media_player.cast docs]）（beta fix）
+- 修复损坏的蓝牙跟踪器（[@awarecan] - [#16589]）（[device_tracker docs]）（beta fix）
+- 重写蓝牙 LE（[@pvizeli] - [#16592]）（[device_tracker docs]）（beta fix）
 
-## All changes
+## 全部更改
 
-- Add 'moon_phase' to Dark Sky sensor ([@fabaff] - [#16179]) ([sensor.darksky docs])
-- Zoneminder SSL fix ([@djm300] - [#16157]) ([zoneminder docs])
-- update python-velbus library version ([@thomasdelaet] - [#16194]) ([velbus docs])
-- MQTT: Log transmitted as well as received messages ([@smurfix] - [#16195]) ([mqtt docs])
-- Upgrade sqlalchemy to 1.2.11 ([@fabaff] - [#16192]) ([sensor.sql docs])
-- Add battery warning, rssi level and check for availability ([@fucm] - [#16193]) ([sensor.tahoma docs])
-- Inconsistent entity_id when multiple sensors ([@grea09] - [#16205]) ([sensor.dnsip docs])
-- Add temperature sensors to the velbus component ([@Cereal2nd] - [#16203]) ([velbus docs]) ([sensor.velbus docs]) (new-platform)
-- Rewrite of Trafikverket weather - Multiple sensor types supported ([@endor-force] - [#15935]) ([sensor.trafikverket_weatherstation docs]) (breaking change)
-- Add device_tracker.bluetooth_update service ([@kariudo] - [#15252]) ([device_tracker docs])
-- Fix geizhals price parsing ([@JulianKahnert] - [#15990]) ([sensor.geizhals docs]) (breaking change)
-- Add Volkszaehler sensor ([@fabaff] - [#16188]) ([sensor.volkszaehler docs]) (new-platform)
-- openalpr flag `WITH_TEST` should be `WITH_TESTS` ([@vrih] - [#16218])
-- Upgrade alpha_vantage to 2.1.0 ([@fabaff] - [#16217]) ([sensor.alpha_vantage docs])
-- Store devices as dict instead of list ([@Kane610] - [#16229])
-- Improve package loadable ([@balloob] - [#16237])
-- Switchmate ([@Danielhiversen] - [#15535]) ([switch.switchmate docs]) (new-platform)
-- Add support for discrete states to MyQ cover ([@schmittx] - [#16251]) ([cover.myq docs])
-- bump version ([@dgomes] - [#16262]) ([upnp docs])
-- Replace Authorization by Authentication ([@cgtobi] - [#16259]) ([hangouts docs])
-- Add device info to Chromecast ([@balloob] - [#16261]) ([media_player.cast docs])
-- Add device info for sonos ([@balloob] - [#16263]) ([media_player.sonos docs])
-- Add device info Nest ([@balloob] - [#16265]) ([climate.nest docs])
-- Add Hue device info ([@balloob] - [#16267]) ([hue docs]) ([light.hue docs])
-- Nest Thermostat has software version ([@awarecan] - [#16275]) ([climate.nest docs])
-- Add support for Habitica ([@ASMfreaK] - [#15744]) ([habitica docs]) ([sensor.habitica docs]) (new-platform)
-- Fix so that entities are properly unloaded with config entry ([@Kane610] - [#16281]) ([deconz docs]) ([binary_sensor.deconz docs]) ([light.deconz docs]) ([scene.deconz docs]) ([sensor.deconz docs]) ([switch.deconz docs])
-- Geo Location component ([@exxamalte] - [#15953]) ([feedreader docs]) ([geo_location docs]) (new-platform)
-- Bump songpal dependency ([@rytilahti] - [#16297]) ([media_player.songpal docs])
-- Use asterisk_mbox 0.5.0 client ([@PhracturedBlue] - [#16296]) ([asterisk_mbox docs])
-- Upgrade Adafruit-DHT to 1.3.4 ([@thomaslian] - [#16327]) ([sensor.dht docs])
-- Add unique ID ([@schmittx] - [#16323]) ([cover.myq docs])
-- Add Cover to the Insteon component ([@teharris1] - [#16215]) ([insteon docs]) ([cover.insteon docs]) (new-platform)
-- Fix missing humidity sensor ([@danielperna84] - [#16337]) ([homematic docs])
-- Support Sonos Beam HDMI input ([@phil65] - [#16340]) ([media_player.sonos docs])
-- Make last_seen attribute a timezone aware datetime in UTC ([@pnbruckner] - [#16348]) ([device_tracker docs])
-- Handle netatmo exception ([@Danielhiversen] - [#16344]) ([sensor.netatmo docs])
-- Add support for sound_mode for Yamaha rxv media_player ([@Joshi425] - [#16352]) ([media_player.yamaha docs])
-- Add unique_id to MQTT Light ([@bieniu] - [#16303]) ([light.mqtt docs])
-- Update to EnvoyReader 0.2, support for more hardware ([@jesserizzo] - [#16212]) ([sensor.enphase_envoy docs]) (breaking change)
-- Snips: Added special slot values, session_id and slotname_raw ([@tschmidty69] - [#16185]) ([snips docs])
-- Upgrade hbmqtt to 0.9.4 ([@awarecan] - [#16356]) ([mqtt docs])
-- Upgrade Sphinx to 1.7.7 ([@fabaff] - [#16359])
-- Upgrade qnapstats to 0.2.7 ([@fabaff] - [#16360]) ([sensor.qnap docs])
-- Upgrade mutagen to 1.41.1 ([@fabaff] - [#16361]) ([tts docs])
-- Upgrade shodan to 1.10.0 ([@fabaff] - [#16363]) ([sensor.shodan docs])
-- Upgrade to youtube_dl to 2018.09.01 ([@fabaff] - [#16365]) ([media_extractor docs])
-- Added 'nomapnt', 'outcurnt', 'loadapnt' fields ([@MarcSN311] - [#16176]) ([sensor.apcupsd docs])
-- Generic Thermostat: add support for climate.turn_on/climate.turn_off ([@aronsky] - [#16080]) ([climate.generic_thermostat docs])
-- Add support for Tahoma Lighting Receiver on/off io ([@fucm] - [#15925]) ([tahoma docs]) ([switch.tahoma docs])
-- Update discord.py ([@htotoo] - [#16248]) ([notify docs])
-- Upgrade python-telegram-bot to 11.0.0 ([@fabaff] - [#16373]) ([telegram_bot docs])
-- Upgrade attrs to 18.2.0 ([@fabaff] - [#16372])
-- Update server.py ([@awarecan] - [#16375]) ([mqtt docs])
-- add_entities for switchmate ([@Danielhiversen] - [#16368]) ([switch.switchmate docs])
-- Support for playing radio preset by Onkyo media_player ([@pszafer] - [#16258]) ([cover.mqtt docs]) ([media_player.onkyo docs])
-- Bug fix for Tibber ([@Danielhiversen] - [#16397]) ([sensor.tibber docs])
-- zha: Bump to zigpy 0.2.0/bellows 0.7.0 ([@rcloran] - [#16404]) ([zha docs])
-- Fix SystemMonitor IP address sensor ([@ReneNulschDE] - [#16394]) ([sensor.systemmonitor docs])
-- add ExpressBus icon key to sensor.mvg ([@9R] - [#16387]) ([sensor.mvglive docs])
-- Device and entity registry remove config entry on unload ([@Kane610] - [#16247])
-- Add config flow for OpenUV ([@bachya] - [#16159]) ([openuv docs]) ([binary_sensor.openuv docs]) ([sensor.openuv docs])
-- Service to load new deCONZ devices without restart ([@Kane610] - [#16308]) ([deconz docs])
-- Delegate mqtt topic match validation to the paho mqtt client ([@rohankapoorcom] - [#16403]) ([mqtt docs])
-- Clean up dlink and some bug fix ([@Danielhiversen] - [#16346]) ([switch.dlink docs])
-- Implement correct state for RFlink cover ([@nudded] - [#16304]) ([cover.rflink docs])
-- Fix Mi Flora median calculation ([@PaulAnnekov] - [#16085]) ([sensor.miflora docs]) (breaking change)
-- Add context to scripts and automations ([@balloob] - [#16415]) ([automation docs]) ([script docs]) ([automation.event docs]) ([automation.homeassistant docs]) ([automation.numeric_state docs]) ([automation.state docs]) ([automation.template docs]) ([automation.zone docs])
-- Fix openuv.config_flow unit test ([@awarecan] - [#16419])
-- Upgrade sense library to 0.4.2 ([@kbickar] - [#16429]) ([sensor.sense docs])
-- switchbot ([@Danielhiversen] - [#16396]) ([switch.switchbot docs]) (new-platform)
-- Fix camera proxy to not require api_password to function ([@PhracturedBlue] - [#16450]) ([camera docs]) ([camera.proxy docs])
-- Upgrade shodan to 1.10.1 ([@fabaff] - [#16460]) ([sensor.shodan docs])
-- Upgrade Sphinx to 1.7.8 ([@fabaff] - [#16459])
-- update rfxtrx lib ([@Danielhiversen] - [#16463]) ([rfxtrx docs])
-- Added Twitch v5 support to the twitch platform ([@ioangogo] - [#16428]) ([sensor.twitch docs]) (breaking change)
-- Fix waze_travel_time component startup ([@tsvi] - [#16465]) ([sensor.waze_travel_time docs])
-- Update license to official GitHub template ([@OverloadUT] - [#16470])
-- Add Yale Smart Alarm component ([@domwillcode] - [#16377]) ([alarm_control_panel.yale_smart_alarm docs]) (new-platform)
-- Update radiotherm ([@cpw] - [#15031]) ([climate.radiotherm docs]) (breaking change)
-- Support SNMPv3 and asyncio in snmp switch ([@mtdcr] - [#14754]) ([switch.snmp docs])
-- Fix GitHub change to resolve conflicts ([@fabaff] - [#16477]) ([switch.snmp docs])
-- Add OpenTherm Gateway climate platform ([@mvn23] - [#16299]) ([climate.opentherm_gw docs]) (new-platform)
-- Support SNMPv3 and asyncio in snmp sensor ([@mtdcr] - [#14753]) ([sensor.snmp docs])
-- Add rate of change to statistics sensor ([@flo-wer] - [#15632]) ([sensor.statistics docs])
-- Restore status attribute for xiaomi_vacuum ([@tamasv] - [#16366]) ([vacuum docs]) ([vacuum.xiaomi_miio docs])
-- Check if API key is valid and users available ([@fabaff] - [#16494]) ([sensor.lastfm docs])
-- Update name legacy api password ([@balloob] - [#16455])
-- Fix Netgear LTESensor docstring ([@scop] - [#16501]) ([sensor.netgear_lte docs])
-- Update pyHS100 to 0.3.3 ([@amelchio] - [#16502]) ([light.tplink docs]) ([switch.tplink docs])
-- Move voluptuous-serialize to core requirement ([@awarecan] - [#16507]) ([config docs])
-- adds listener for OnAVStart and OnAVChange ([@tadly] - [#16495]) ([media_player.kodi docs])
-- Order imports ([@fabaff] - [#16515])
-- Upgrade aiohttp to 3.4.4 ([@awarecan] - [#16486])
-- Add a base_url configuration setting to tts. ([@lddubeau] - [#16478]) ([tts docs])
-- Upgrade youtube_dl to 2018.09.10 ([@fabaff] - [#16534]) ([media_extractor docs])
-- Upgrade keyring to 15.0.0 ([@fabaff] - [#16536])
-- Updates documentation repo URL in PR template ([@frenck] - [#16537])
-- Replace api_password in Camera.Push ([@dgomes] - [#16339]) ([camera.push docs]) (beta fix)
-- Fail fetch auth providers if onboarding required ([@balloob] - [#16454]) ([auth docs]) (beta fix)
-- Fix insteon Hub v1 support ([@teharris1] - [#16472]) ([insteon docs]) (beta fix)
-- bugfix - incorrect camera type and missing sensors when multiple netatmo cameras ([@vikramgorla] - [#16490]) ([netatmo docs]) (beta fix)
-- Fix arlo intilization when no base station available ([@zellux] - [#16529]) ([arlo docs]) (beta fix)
-- Long-lived access token ([@awarecan] - [#16453]) ([auth docs]) (beta fix)
-- Fix typo ([@balloob] - [#16556]) (beta fix)
-- Fix invalid state ([@balloob] - [#16558]) (beta fix)
-- Add websocket commands for refresh tokens ([@balloob] - [#16559]) ([auth docs]) (beta fix)
-- Return if refresh token is current used one in WS API ([@awarecan] - [#16575]) ([auth docs]) ([websocket_api docs]) (beta fix)
-- Track refresh token last usage information ([@awarecan] - [#16408]) ([auth docs]) (beta fix)
-- Increasing python-websockets' version number ([@zoe1337] - [#16578]) ([media_player.webostv docs]) (beta fix)
-- Add retry limit for chromecast connection ([@awarecan] - [#16471]) ([media_player.cast docs]) (beta fix)
-- Fix broken bluetooth tracker ([@awarecan] - [#16589]) ([device_tracker docs]) (beta fix)
-- Rewrite bluetooth le ([@pvizeli] - [#16592]) ([device_tracker docs]) (beta fix)
+- 为 Dark Sky 传感器添加 'moon_phase'（[@fabaff] - [#16179]）（[sensor.darksky docs]）
+- Zoneminder SSL 修复（[@djm300] - [#16157]）（[zoneminder docs]）
+- 更新 python-velbus 库版本（[@thomasdelaet] - [#16194]）（[velbus docs]）
+- MQTT：记录发送和接收的消息（[@smurfix] - [#16195]）（[mqtt docs]）
+- 将 sqlalchemy 升级到 1.2.11（[@fabaff] - [#16192]）（[sensor.sql docs]）
+- 添加电池警告、rssi 级别和可用性检查（[@fucm] - [#16193]）（[sensor.tahoma docs]）
+- 多个传感器时 entity_id 不一致（[@grea09] - [#16205]）（[sensor.dnsip docs]）
+- 为 velbus 组件添加温度传感器（[@Cereal2nd] - [#16203]）（[velbus docs]）（[sensor.velbus docs]）（new-platform）
+- 重写 Trafikverket 天气 - 支持多种传感器类型（[@endor-force] - [#15935]）（[sensor.trafikverket_weatherstation docs]）（breaking change）
+- 添加 device_tracker.bluetooth_update 服务（[@kariudo] - [#15252]）（[device_tracker docs]）
+- 修复 geizhals 价格解析（[@JulianKahnert] - [#15990]）（[sensor.geizhals docs]）（breaking change）
+- 添加 Volkszaehler 传感器（[@fabaff] - [#16188]）（[sensor.volkszaehler docs]）（new-platform）
+- openalpr 标志 `WITH_TEST` 应为 `WITH_TESTS`（[@vrih] - [#16218]）
+- 将 alpha_vantage 升级到 2.1.0（[@fabaff] - [#16217]）（[sensor.alpha_vantage docs]）
+- 将设备存储为字典而非列表（[@Kane610] - [#16229]）
+- 改进包的可加载性（[@balloob] - [#16237]）
+- Switchmate（[@Danielhiversen] - [#15535]）（[switch.switchmate docs]）（new-platform）
+- 为 MyQ 窗帘添加对离散状态的支持（[@schmittx] - [#16251]）（[cover.myq docs]）
+- 提升版本号（[@dgomes] - [#16262]）（[upnp docs]）
+- 将 Authorization 替换为 Authentication（[@cgtobi] - [#16259]）（[hangouts docs]）
+- 为 Chromecast 添加设备信息（[@balloob] - [#16261]）（[media_player.cast docs]）
+- 为 sonos 添加设备信息（[@balloob] - [#16263]）（[media_player.sonos docs]）
+- 为 Nest 添加设备信息（[@balloob] - [#16265]）（[climate.nest docs]）
+- 添加 Hue 设备信息（[@balloob] - [#16267]）（[hue docs]）（[light.hue docs]）
+- Nest 温控器具有软件版本（[@awarecan] - [#16275]）（[climate.nest docs]）
+- 添加对 Habitica 的支持（[@ASMfreaK] - [#15744]）（[habitica docs]）（[sensor.habitica docs]）（new-platform）
+- 修复实体未能随配置条目正确卸载的问题（[@Kane610] - [#16281]）（[deconz docs]）（[binary_sensor.deconz docs]）（[light.deconz docs]）（[scene.deconz docs]）（[sensor.deconz docs]）（[switch.deconz docs]）
+- 地理位置组件（[@exxamalte] - [#15953]）（[feedreader docs]）（[geo_location docs]）（new-platform）
+- 提升 songpal 依赖（[@rytilahti] - [#16297]）（[media_player.songpal docs]）
+- 使用 asterisk_mbox 0.5.0 客户端（[@PhracturedBlue] - [#16296]）（[asterisk_mbox docs]）
+- 将 Adafruit-DHT 升级到 1.3.4（[@thomaslian] - [#16327]）（[sensor.dht docs]）
+- 添加唯一 ID（[@schmittx] - [#16323]）（[cover.myq docs]）
+- 为 Insteon 组件添加窗帘（Cover）（[@teharris1] - [#16215]）（[insteon docs]）（[cover.insteon docs]）（new-platform）
+- 修复缺失的湿度传感器（[@danielperna84] - [#16337]）（[homematic docs]）
+- 支持 Sonos Beam HDMI 输入（[@phil65] - [#16340]）（[media_player.sonos docs]）
+- 将 last_seen 属性设为带时区的 UTC 日期时间（[@pnbruckner] - [#16348]）（[device_tracker docs]）
+- 处理 netatmo 异常（[@Danielhiversen] - [#16344]）（[sensor.netatmo docs]）
+- 为 Yamaha rxv media_player 添加 sound_mode 支持（[@Joshi425] - [#16352]）（[media_player.yamaha docs]）
+- 为 MQTT 灯添加 unique_id（[@bieniu] - [#16303]）（[light.mqtt docs]）
+- 更新到 EnvoyReader 0.2，支持更多硬件（[@jesserizzo] - [#16212]）（[sensor.enphase_envoy docs]）（breaking change）
+- Snips：添加特殊槽值、session_id 和 slotname_raw（[@tschmidty69] - [#16185]）（[snips docs]）
+- 将 hbmqtt 升级到 0.9.4（[@awarecan] - [#16356]）（[mqtt docs]）
+- 将 Sphinx 升级到 1.7.7（[@fabaff] - [#16359]）
+- 将 qnapstats 升级到 0.2.7（[@fabaff] - [#16360]）（[sensor.qnap docs]）
+- 将 mutagen 升级到 1.41.1（[@fabaff] - [#16361]）（[tts docs]）
+- 将 shodan 升级到 1.10.0（[@fabaff] - [#16363]）（[sensor.shodan docs]）
+- 将 youtube_dl 升级到 2018.09.01（[@fabaff] - [#16365]）（[media_extractor docs]）
+- 添加 'nomapnt'、'outcurnt'、'loadapnt' 字段（[@MarcSN311] - [#16176]）（[sensor.apcupsd docs]）
+- 通用温控器：添加对 climate.turn_on/climate.turn_off 的支持（[@aronsky] - [#16080]）（[climate.generic_thermostat docs]）
+- 添加对 Tahoma 照明接收器开/关 io 的支持（[@fucm] - [#15925]）（[tahoma docs]）（[switch.tahoma docs]）
+- 更新 discord.py（[@htotoo] - [#16248]）（[notify docs]）
+- 将 python-telegram-bot 升级到 11.0.0（[@fabaff] - [#16373]）（[telegram_bot docs]）
+- 将 attrs 升级到 18.2.0（[@fabaff] - [#16372]）
+- 更新 server.py（[@awarecan] - [#16375]）（[mqtt docs]）
+- 为 switchmate 添加 add_entities（[@Danielhiversen] - [#16368]）（[switch.switchmate docs]）
+- 支持通过 Onkyo media_player 播放电台预设（[@pszafer] - [#16258]）（[cover.mqtt docs]）（[media_player.onkyo docs]）
+- Tibber 的 bug 修复（[@Danielhiversen] - [#16397]）（[sensor.tibber docs]）
+- zha：升级到 zigpy 0.2.0/bellows 0.7.0（[@rcloran] - [#16404]）（[zha docs]）
+- 修复 SystemMonitor IP 地址传感器（[@ReneNulschDE] - [#16394]）（[sensor.systemmonitor docs]）
+- 为 sensor.mvg 添加 ExpressBus 图标键（[@9R] - [#16387]）（[sensor.mvglive docs]）
+- 卸载时从设备和实体注册表中移除配置条目（[@Kane610] - [#16247]）
+- 为 OpenUV 添加配置流程（[@bachya] - [#16159]）（[openuv docs]）（[binary_sensor.openuv docs]）（[sensor.openuv docs]）
+- 无需重启即可加载新 deCONZ 设备的服务（[@Kane610] - [#16308]）（[deconz docs]）
+- 将 MQTT 主题匹配验证委托给 paho mqtt 客户端（[@rohankapoorcom] - [#16403]）（[mqtt docs]）
+- 清理 dlink 并修复一些 bug（[@Danielhiversen] - [#16346]）（[switch.dlink docs]）
+- 为 RFlink 窗帘实现正确的状态（[@nudded] - [#16304]）（[cover.rflink docs]）
+- 修复 Mi Flora 中位数计算（[@PaulAnnekov] - [#16085]）（[sensor.miflora docs]）（breaking change）
+- 为脚本和自动化添加上下文（[@balloob] - [#16415]）（[automation docs]）（[script docs]）（[automation.event docs]）（[automation.homeassistant docs]）（[automation.numeric_state docs]）（[automation.state docs]）（[automation.template docs]）（[automation.zone docs]）
+- 修复 openuv.config_flow 单元测试（[@awarecan] - [#16419]）
+- 将 sense 库升级到 0.4.2（[@kbickar] - [#16429]）（[sensor.sense docs]）
+- switchbot（[@Danielhiversen] - [#16396]）（[switch.switchbot docs]）（new-platform）
+- 修复摄像头代理，使其无需 api_password 即可工作（[@PhracturedBlue] - [#16450]）（[camera docs]）（[camera.proxy docs]）
+- 将 shodan 升级到 1.10.1（[@fabaff] - [#16460]）（[sensor.shodan docs]）
+- 将 Sphinx 升级到 1.7.8（[@fabaff] - [#16459]）
+- 更新 rfxtrx 库（[@Danielhiversen] - [#16463]）（[rfxtrx docs]）
+- 为 twitch 平台添加 Twitch v5 支持（[@ioangogo] - [#16428]）（[sensor.twitch docs]）（breaking change）
+- 修复 waze_travel_time 组件启动（[@tsvi] - [#16465]）（[sensor.waze_travel_time docs]）
+- 将许可证更新为官方 GitHub 模板（[@OverloadUT] - [#16470]）
+- 添加 Yale Smart Alarm 组件（[@domwillcode] - [#16377]）（[alarm_control_panel.yale_smart_alarm docs]）（new-platform）
+- 更新 radiotherm（[@cpw] - [#15031]）（[climate.radiotherm docs]）（breaking change）
+- 在 snmp 开关中支持 SNMPv3 和 asyncio（[@mtdcr] - [#14754]）（[switch.snmp docs]）
+- 修复 GitHub 更改以解决冲突（[@fabaff] - [#16477]）（[switch.snmp docs]）
+- 添加 OpenTherm Gateway 气候平台（[@mvn23] - [#16299]）（[climate.opentherm_gw docs]）（new-platform）
+- 在 snmp 传感器中支持 SNMPv3 和 asyncio（[@mtdcr] - [#14753]）（[sensor.snmp docs]）
+- 为统计传感器添加变化率（[@flo-wer] - [#15632]）（[sensor.statistics docs]）
+- 为 xiaomi_vacuum 恢复状态属性（[@tamasv] - [#16366]）（[vacuum docs]）（[vacuum.xiaomi_miio docs]）
+- 检查 API 密钥是否有效以及用户是否可用（[@fabaff] - [#16494]）（[sensor.lastfm docs]）
+- 更新旧版 API 密码的名称（[@balloob] - [#16455]）
+- 修复 Netgear LTESensor 文档字符串（[@scop] - [#16501]）（[sensor.netgear_lte docs]）
+- 将 pyHS100 更新到 0.3.3（[@amelchio] - [#16502]）（[light.tplink docs]）（[switch.tplink docs]）
+- 将 voluptuous-serialize 移至核心依赖（[@awarecan] - [#16507]）（[config docs]）
+- 添加 OnAVStart 和 OnAVChange 的监听器（[@tadly] - [#16495]）（[media_player.kodi docs]）
+- 排序导入（[@fabaff] - [#16515]）
+- 将 aiohttp 升级到 3.4.4（[@awarecan] - [#16486]）
+- 为 tts 添加 base_url 配置项。（[@lddubeau] - [#16478]）（[tts docs]）
+- 将 youtube_dl 升级到 2018.09.10（[@fabaff] - [#16534]）（[media_extractor docs]）
+- 将 keyring 升级到 15.0.0（[@fabaff] - [#16536]）
+- 在 PR 模板中更新文档仓库 URL（[@frenck] - [#16537]）
+- 在 Camera.Push 中替换 api_password（[@dgomes] - [#16339]）（[camera.push docs]）（beta fix）
+- 如果需要引导（onboarding），则获取认证提供程序失败（[@balloob] - [#16454]）（[auth docs]）（beta fix）
+- 修复 insteon Hub v1 支持（[@teharris1] - [#16472]）（[insteon docs]）（beta fix）
+- bugfix - 多个 netatmo 摄像头时摄像头类型错误且缺少传感器（[@vikramgorla] - [#16490]）（[netatmo docs]）（beta fix）
+- 修复没有可用基站时 arlo 的初始化（[@zellux] - [#16529]）（[arlo docs]）（beta fix）
+- 长期有效的访问令牌（[@awarecan] - [#16453]）（[auth docs]）（beta fix）
+- 修复拼写错误（[@balloob] - [#16556]）（beta fix）
+- 修复无效状态（[@balloob] - [#16558]）（beta fix）
+- 为刷新令牌添加 websocket 命令（[@balloob] - [#16559]）（[auth docs]）（beta fix）
+- 在 WS API 中，如果刷新令牌是当前正在使用的令牌则直接返回（[@awarecan] - [#16575]）（[auth docs]）（[websocket_api docs]）（beta fix）
+- 跟踪刷新令牌的最后使用信息（[@awarecan] - [#16408]）（[auth docs]）（beta fix）
+- 提高 python-websockets 的版本号（[@zoe1337] - [#16578]）（[media_player.webostv docs]）（beta fix）
+- 为 chromecast 连接添加重试上限（[@awarecan] - [#16471]）（[media_player.cast docs]）（beta fix）
+- 修复损坏的蓝牙跟踪器（[@awarecan] - [#16589]）（[device_tracker docs]）（beta fix）
+- 重写蓝牙 LE（[@pvizeli] - [#16592]）（[device_tracker docs]）（beta fix）
 
 [#14753]: https://github.com/home-assistant/home-assistant/pull/14753
 [#14754]: https://github.com/home-assistant/home-assistant/pull/14754

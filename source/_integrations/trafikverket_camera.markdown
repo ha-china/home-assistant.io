@@ -1,110 +1,110 @@
 ---
-description: Instructions on how to integrate Trafikverket Camera within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Trafikverket Camera 的说明。
 ha_release: 2023.9
 ha_domain: trafikverket_camera
 ---
 
-The **Trafikverket Camera** {% term integration %} shows images from the public traffic cameras of [Trafikverket](https://www.trafikverket.se/), the Swedish Transport Administration. Use it to check road and traffic conditions on your route in Sweden directly from your Home Assistant dashboard.
+**Trafikverket Camera** {% term integration %} 集成显示来自瑞典交通管理局 [Trafikverket](https://www.trafikverket.se/) 的公共交通摄像头图像。使用它可以直接从 Home Assistant 仪表盘查看您在瑞典的路线上的道路和交通状况。
 
-Each camera you add becomes its own entry in Home Assistant, with a camera entity showing the latest picture and sensors with details about the camera.
+您添加的每个摄像头都会成为 Home Assistant 中的一个独立条目，包含一个显示最新图片的摄像头实体，以及包含摄像头详细信息的传感器。
 
-## Use cases
+## 使用场景
 
-- Check the road conditions on your daily commute before you leave home.
-- Show a traffic camera next to the weather on your dashboard, for example together with the [Trafikverket Weather Station](/integrations/trafikverket_weatherstation/) integration.
-- Get a notification when a camera you rely on stops working.
-- Save a snapshot of the road at a fixed time every day.
+- 出门前查看您日常通勤路线上的道路状况。
+- 在仪表盘上将交通摄像头显示在天气旁边，例如与 [Trafikverket Weather Station](/integrations/trafikverket_weatherstation/) 集成一起使用。
+- 当您依赖的摄像头停止工作时收到通知。
+- 每天在固定时间保存一张道路快照。
 
-## Prerequisites
+## 前提条件
 
-1. Register an account on the [Trafikverket open data portal](https://data.trafikverket.se/).
-2. After you sign in, create an API key and copy it.
-3. Find the camera you want to add on the [Trafikverket traffic information map](https://www.trafikverket.se/trafikinformation/vag/?TrafficType=personalTraffic&map=0%2F650778%2F7200000%2F&Layers=TrafficCameras%2B=). Note the name or location of the camera.
+1. 在 [Trafikverket 开放数据门户](https://data.trafikverket.se/) 上注册一个账户。
+2. 登录后，创建一个 API 密钥并复制它。
+3. 在 [Trafikverket 交通信息地图](https://www.trafikverket.se/trafikinformation/vag/?TrafficType=personalTraffic&map=0%2F650778%2F7200000%2F&Layers=TrafficCameras%2B=) 上找到您想添加的摄像头。记下摄像头的名称或位置。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "The API key you created on the [Trafikverket open data portal](https://data.trafikverket.se/)."
+  description: "您在 [Trafikverket 开放数据门户](https://data.trafikverket.se/) 上创建的 API 密钥。"
 Location:
-  description: "The name, description, or ID of the camera, or part of it. For example, `Hisingsleden`. Be as specific as possible, so the search finds only one camera."
+  description: "摄像头的名称、描述或 ID，或其中的一部分。例如，`Hisingsleden`。请尽可能具体，以便搜索只找到一个摄像头。"
 {% endconfiguration_basic %}
 
-If more than one camera matches your search, Home Assistant shows a list of the matching cameras. Each camera is listed with its ID, name, and location.
+如果有多个摄像头与您的搜索匹配，Home Assistant 会显示匹配摄像头的列表。每个摄像头都会列出其 ID、名称和位置。
 
 {% configuration_basic %}
 Choose camera:
-  description: "The camera you want to add from the list of matching cameras."
+  description: "您想从匹配摄像头列表中添加的摄像头。"
 {% endconfiguration_basic %}
 
-For example, a search for [Hisingsleden](https://www.trafikverket.se/trafikinformation/vag/?TrafficType=personalTraffic&map=12%2F312855%2F6401262.65%2F&Layers=TrafficCameras%2B=) matches several cameras. To go straight to one camera, use a more detailed location, such as `Hisingsleden norrut`.
+例如，搜索 [Hisingsleden](https://www.trafikverket.se/trafikinformation/vag/?TrafficType=personalTraffic&map=12%2F312855%2F6401262.65%2F&Layers=TrafficCameras%2B=) 会匹配多个摄像头。要直接定位到一个摄像头，请使用更详细的位置，例如 `Hisingsleden norrut`。
 
-To add more cameras, add the integration again for each camera.
+要添加更多摄像头，请为每个摄像头再次添加该集成。
 
-## Reconfiguration
+## 重新配置
 
-You can change the API key or switch to another camera without removing the integration.
+您可以在不移除集成的情况下更改 API 密钥或切换到另一个摄像头。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Trafikverket Camera** integration.
-2. Next to the camera entry, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
-3. Enter the new **API key** or **Location**, and select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择 **Trafikverket Camera** 集成。
+2. 在摄像头条目旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reconfigure**。
+3. 输入新的 **API key** 或 **Location**，然后选择 **Submit**。
 
-## Supported functionality
+## 支持的功能
 
-The **Trafikverket Camera** integration provides the following entities for each camera.
+**Trafikverket Camera** 集成为每个摄像头提供以下实体。
 
-### Camera
+### 摄像头
 
 - **Camera**
-  - **Description**: The latest picture from the traffic camera. If Trafikverket provides a full-size picture, the integration uses it.
-  - **Attributes**:
-    - **Description**: A free-text description of the camera.
-    - **Location**: Where the camera is placed.
-    - **Camera type**: The type of camera.
+  - **描述**：来自交通摄像头的最新图片。如果 Trafikverket 提供全尺寸图片，集成将使用它。
+  - **属性**：
+    - **描述**：摄像头的自由文本描述。
+    - **位置**：摄像头的放置位置。
+    - **摄像头类型**：摄像头的类型。
 
-### Binary sensors
+### 二进制传感器
 
 - **Active**
-  - **Description**: Shows whether the camera is active.
+  - **描述**：显示摄像头是否处于活动状态。
 
-### Sensors
+### 传感器
 
 - **Direction**
-  - **Description**: The direction the camera is pointing, in degrees.
+  - **描述**：摄像头指向的方向，以度为单位。
 - **Photo time**
-  - **Description**: The date and time when the latest picture was taken.
+  - **描述**：拍摄最新图片的日期和时间。
 - **Modified**
-  - **Description**: The date and time when the camera information was last changed.
-  - **Remarks**: [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  - **描述**：摄像头信息上次更改的日期和时间。
+  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **Photo URL**
-  - **Description**: The web address of the latest picture.
-  - **Remarks**: Disabled by default.
+  - **描述**：最新图片的网址。
+  - **备注**：默认禁用。
 - **Status**
-  - **Description**: The status of the camera, as reported by Trafikverket.
-  - **Remarks**: Disabled by default.
+  - **描述**：Trafikverket 报告的摄像头状态。
+  - **备注**：默认禁用。
 - **Camera type**
-  - **Description**: The type of camera.
-  - **Remarks**: Disabled by default.
+  - **描述**：摄像头的类型。
+  - **备注**：默认禁用。
 
-## Trafikverket Camera automation examples
+## Trafikverket Camera 自动化示例
 
-You can use the camera entities in automations, for example to know when a camera stops working or to keep a picture of the road from a certain time of day.
+您可以在自动化中使用摄像头实体，例如了解摄像头何时停止工作，或保存一天中特定时间的道路图片。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Get notified when a camera stops working
+### 自动化：摄像头停止工作时收到通知
 
-If you rely on a camera to check your route, it's useful to know when it's no longer active. This automation sends a notification to your phone when the **Active** binary sensor has been off for 30 minutes.
+如果您依赖某个摄像头来查看路线，了解它何时不再活动会很有用。当 **Active** 二进制传感器关闭 30 分钟后，此自动化会向您的手机发送通知。
 
-- **Trigger**: State changed
-  - **Target**: Hisingsleden norrut Active (`binary_sensor.hisingsleden_norrut_active`)
-  - **To**: Off
-  - **For**: 00:30:00
-  - **For at least**: `00:30:00`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变
+  - **目标**：Hisingsleden norrut Active (`binary_sensor.hisingsleden_norrut_active`)
+  - **到**：Off
+  - **持续**：00:30:00
+  - **至少持续**：`00:30:00`
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
-{% details "YAML example for a notification when a camera stops working" %}
+{% details "摄像头停止工作时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -126,17 +126,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Save a picture of the road every morning
+### 自动化：每天早上保存一张道路图片
 
-This automation saves a picture from the camera every weekday morning, so you can look back at the road conditions on different days.
+此自动化在每个工作日早上保存一张来自摄像头的图片，以便您回顾不同日期的道路状况。
 
-- **Trigger**: Time: At 07:00:00
-- **Condition**: Time: Weekdays Monday to Friday
-- **Action**: Take camera snapshot
-  - **Target**: Hisingsleden norrut (`camera.hisingsleden_norrut`)
-  - **Filename**: {% raw %}`/config/www/traffic/hisingsleden_{{ now().strftime('%Y-%m-%d') }}.jpg`{% endraw %}
+- **触发器**：时间：在 07:00:00
+- **条件**：时间：周一至周五（工作日）
+- **动作**：拍摄摄像头快照
+  - **目标**：Hisingsleden norrut (`camera.hisingsleden_norrut`)
+  - **文件名**：{% raw %}`/config/www/traffic/hisingsleden_{{ now().strftime('%Y-%m-%d') }}.jpg`{% endraw %}
 
-{% details "YAML example for saving a picture every morning" %}
+{% details "每天早上保存图片的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -162,78 +162,78 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} Trafikverket for new camera information and a new picture every 5 minutes.
+该集成每 5 分钟向 Trafikverket {% term polling 轮询 %} 一次，以获取新的摄像头信息和最新图片。
 
-Trafikverket cameras take new pictures on their own schedule, which can be less often than every 5 minutes. The **Photo time** sensor shows when the current picture was taken.
+Trafikverket 摄像头按照自己的时间表拍摄新图片，可能少于每 5 分钟一次。**Photo time** 传感器显示当前图片的拍摄时间。
 
-## Known limitations
+## 已知限制
 
-- Only cameras from Trafikverket in Sweden are available.
-- The integration shows still pictures, not a live video stream.
-- Each integration entry covers one camera. To follow several cameras, add the integration once for each camera.
+- 仅提供瑞典 Trafikverket 的摄像头。
+- 该集成显示静态图片，而不是实时视频流。
+- 每个集成条目对应一个摄像头。要关注多个摄像头，请为每个摄像头分别添加一次集成。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Could not find a camera location with the specified name" %}
+{% details "找不到具有指定名称的摄像头位置" %}
 
-### Symptom: "Could not find a camera location with the specified name"
+### 症状："Could not find a camera location with the specified name"
 
-When you set up or reconfigure the integration, the form shows the message "Could not find a camera location with the specified name".
+在设置或重新配置集成时，表单显示消息 "Could not find a camera location with the specified name"。
 
-#### Description
+#### 描述
 
-No camera matches the text you entered in **Location**.
+没有摄像头与您在 **Location** 中输入的文本匹配。
 
-#### Resolution
+#### 解决方法
 
-1. Open the [Trafikverket traffic information map](https://www.trafikverket.se/trafikinformation/vag/?TrafficType=personalTraffic&map=0%2F650778%2F7200000%2F&Layers=TrafficCameras%2B=) and select the camera you want to add.
-2. Copy the name of the camera exactly as it's shown on the map.
-3. Paste it in **Location** and try again. If you still get the message, try a shorter part of the name.
-
-{% enddetails %}
-
-{% details "Invalid authentication" %}
-
-### Symptom: "Invalid authentication"
-
-During setup, the form shows the message "Invalid authentication". Or, after setup, Home Assistant asks you to reauthenticate the integration.
-
-#### Description
-
-Trafikverket did not accept the API key. The key may have been entered incorrectly, or it may have been removed on the Trafikverket open data portal.
-
-#### Resolution
-
-1. Sign in to the [Trafikverket open data portal](https://data.trafikverket.se/) and check that your API key is still listed.
-2. Copy the API key again, or create a new one.
-3. Enter the API key in Home Assistant. If Home Assistant asks you to reauthenticate, follow the steps on the screen.
+1. 打开 [Trafikverket 交通信息地图](https://www.trafikverket.se/trafikinformation/vag/?TrafficType=personalTraffic&map=0%2F650778%2F7200000%2F&Layers=TrafficCameras%2B=)，并选择您想添加的摄像头。
+2. 完全按照地图上显示的名称复制摄像头名称。
+3. 将其粘贴到 **Location** 中并重试。如果仍然收到该消息，请尝试名称中较短的一部分。
 
 {% enddetails %}
 
-{% details "The camera picture is old or doesn't change" %}
+{% details "身份验证无效" %}
 
-### Symptom: The camera picture doesn't update
+### 症状："Invalid authentication"
 
-The camera entity keeps showing the same picture.
+在设置过程中，表单显示消息 "Invalid authentication"。或者，在设置完成后，Home Assistant 要求您重新验证该集成。
 
-#### Description
+#### 描述
 
-The camera may be inactive, or it may not have taken a new picture yet.
+Trafikverket 未接受该 API 密钥。密钥可能输入有误，或者可能已在 Trafikverket 开放数据门户上被删除。
 
-#### Resolution
+#### 解决方法
 
-1. Check the **Active** binary sensor. If it's off, the camera is not in service at the moment.
-2. Check the **Photo time** sensor to see when the latest picture was taken.
-3. If the camera is active and the picture is still old, check the [Trafikverket traffic information map](https://www.trafikverket.se/trafikinformation/vag/?TrafficType=personalTraffic&map=0%2F650778%2F7200000%2F&Layers=TrafficCameras%2B=) to see if the picture is also old there.
+1. 登录 [Trafikverket 开放数据门户](https://data.trafikverket.se/)，并检查您的 API 密钥是否仍然存在。
+2. 再次复制 API 密钥，或创建一个新的密钥。
+3. 在 Home Assistant 中输入 API 密钥。如果 Home Assistant 要求您重新验证，请按照屏幕上的步骤操作。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "摄像头图片陈旧或不更新" %}
 
-This integration follows standard integration removal. No extra steps are required.
+### 症状：摄像头图片不更新
+
+摄像头实体一直显示同一张图片。
+
+#### 描述
+
+摄像头可能处于非活动状态，或者尚未拍摄新图片。
+
+#### 解决方法
+
+1. 检查 **Active** 二进制传感器。如果它处于关闭状态，则摄像头当前未在使用中。
+2. 检查 **Photo time** 传感器，查看最新图片的拍摄时间。
+3. 如果摄像头处于活动状态但图片仍然陈旧，请检查 [Trafikverket 交通信息地图](https://www.trafikverket.se/trafikinformation/vag/?TrafficType=personalTraffic&map=0%2F650778%2F7200000%2F&Layers=TrafficCameras%2B=)，看看那里的图片是否也陈旧。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-If you no longer use the API key for anything else, you can also remove it from the [Trafikverket open data portal](https://data.trafikverket.se/).
+如果您不再将 API 密钥用于其他用途，也可以从 [Trafikverket 开放数据门户](https://data.trafikverket.se/) 中将其删除。

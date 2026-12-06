@@ -1,7 +1,5 @@
 {% comment %}
-    The editions are downloaded from the newsletter's RSS feed at build time by
-    the newsletter_data task in the Rakefile, newest first. The stack shows the
-    last edition on top, so they are rendered oldest to newest.
+    各期内容在构建时由 Rakefile 中的 newsletter_data 任务从新闻通讯的 RSS 源下载，最新的在前。堆叠效果将最新一期显示在最上方，因此它们按从旧到新的顺序渲染。
 {% endcomment %}
 {% assign editions = site.data.newsletter_data | reverse %}
 <section id="newsletter">
@@ -14,14 +12,14 @@
             {% endfor %}
         </div>
         <div class="content">
-            <h2>Subscribe to the newsletter</h2>
-            <p class="small">Imagine a smart home with privacy, choice, and sustainability at its heart: the Open Home. Find out how projects like Home Assistant, ESPHome, and Music Assistant are making this vision a reality.</p>
+            <h2>订阅新闻通讯</h2>
+            <p class="small">想象一个以隐私、选择和可持续性为核心的智能家居：开放之家（Open Home）。了解 Home Assistant、ESPHome 和 Music Assistant 等项目如何让这一愿景成为现实。</p>
             <div class="buttons">
                 <a href="https://newsletter.openhomefoundation.org/#/portal/signup" class="button secondary" target="_blank" rel="noopener">
-                    Subscribe now
+                    立即订阅
                 </a>
                 <a href="https://newsletter.openhomefoundation.org/" class="button hollow">
-                    Read our latest posts
+                    阅读我们的最新文章
                 </a>
             </div>
         </div>

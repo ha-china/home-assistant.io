@@ -7,56 +7,52 @@ author: Max Rydahl Andersen
 author_twitter: maxandersen
 categories: Announcements
 ---
+当我开始使用 Home Assistant（HA）时，我一直缺少一种通过命令行（CLI）与 HA 交互的方式。CLI 可以让你利用自动补全、脚本编写和直接访问的强大功能。
 
-When I started using Home Assistant (HA) I was missing a way to interact with HA via a command
-line (CLI). A CLI allows you to utilize the power of auto-completion, scripting and direct access.
+因此，我开始开发 [Home Assistant CLI][github-hass-cli]，这个项目最初由 [Fabian Affolter][@fabaff] 发起。
 
-Thus I started working on [Home Assistant CLI][github-hass-cli], a project that
-was initially started by [Fabian Affolter][@fabaff].
+`hass-cli` 的妙处在于，它使用的 API 与其他 UI 和集成所使用的完全相同，因此它是对 Home Assistant 工具家族的绝佳补充。
 
-The great thing about `hass-cli` is that it uses the exact same API's as the other UI's and integration uses thus it makes a great complement to the Home Assistant family of tools.
+上周我们发布了 0.4 版本，它提供了我原本希望在 CLI 中实现的大部分功能。
 
-Last week we released version 0.4, which provides majority of the features I was
-looking for to do from a CLI.
+## 功能亮点：
 
-## Feature highlights:
+   - 获取配置信息(`hass-cli config`)
+   - 列出、获取、编辑和删除实体的状态（`hass-cli entity`'）
+   - 使用相对时间查询历史（'hass-cli entity history'）
+   - 列出并运行服务(`hass-cli services`)
+   - 在本地和远程执行模板(`hass-cli template`)
+   - 控制列、排序等(`hass-cli --columns attr1,attr2 --sort-by attr3`)
+   - 为大多数命令和参数提供 Shell 自动补全(`hass-cli completion zsh`)
+   - 获取日志(`hass-cli system log`)
+   - 运行发现(`hass-cli discover`)
+   - 在地图上显示地理位置区域(`hass-cli map`)
+   - 直接调用原始 API(`hass-cli raw`)
+   - ……以及更多
 
-   - Get configuration info (`hass-cli config`)
-   - List, get, edit and delete state for entities (`hass-cli entity`')
-   - Query history with relative time ('hass-cli entity history')
-   - List and run services (`hass-cli services`)
-   - Execute templates locally and remotely (`hass-cli template`)
-   - Control over columns, sorting, etc. (`hass-cli --columns attr1,attr2 --sort-by attr3`)
-   - Shell completion for most commands and arguments (`hass-cli completion zsh`)
-   - Get logs (`hass-cli system log`)
-   - Run discovery (`hass-cli discover`)
-   - Show map for zone (`hass-cli map`)
-   - Call raw api directly (`hass-cli raw`)
-   - ... and more
+## 用法
 
-## Usage
+有关 `hass-cli` 的基本介绍，请参阅 [github][github-hass-cli] 上的文档。
 
-For the basic intro to `hass-cli` see the docs at [github][github-hass-cli].
+## 安装
 
-## Installation
-
-Install latest `homeassistant-cli` by pip:
+通过 pip 安装最新的 `homeassistant-cli`：
 
     $ pip3 install homeassistant-cli
 
-or if upgrade use:
+或者如果需要升级，请使用：
 
     $ pip3 install --upgrade homeassistant-cli
 
-or if you like an isolated install you can use [pipsi][pipsi]
+或者如果你喜欢隔离安装，可以使用 [pipsi][pipsi]
 
     $ pipsi install --python python3 homeassistant-cli
 
-or if you are adventurous you can build it from [source][github-hass-cli] at.
+或者如果你喜欢冒险，也可以从[源码][github-hass-cli]构建。
 
-## Changes since 0.1-0.3
+## 自 0.1-0.3 以来的变化
 
-The first thing is that the commands have been cleaned up to be more logcial/explicit.
+首先，命令经过了清理，变得更加合理/明确。
 
     $ hass-cli
     ...
@@ -74,11 +70,9 @@ The first thing is that the commands have been cleaned up to be more logcial/exp
     system      System details and operations for Home Assistant.
     template    Render templates on server or locally.
 
-Rather than using generic terms (eg. get, list), the commands are now explicit
-and have further sub-commands.
+命令不再使用通用术语（例如 get、list），而是变得明确，并带有更多子命令。
 
-The biggest change is that most operations, by default now use
-"table" mode. i.e., instead of getting a yaml or json dump you get a more concise view:
+最大的变化是，大多数操作默认使用"表格"模式。也就是说，你得到的不再是 yaml 或 json 转储，而是更简洁的视图：
 
     $ hass-cli entity list winter
     ENTITY                           DESCRIPTION                STATE    
@@ -94,9 +88,9 @@ The biggest change is that most operations, by default now use
     sensor.lightlevel_winter_garden  Winter Garden Motion       1.0      
     sensor.temperature_winter_garden Winter Garden Temperature  5.0      
 
-On top of better tables you can also use `--sort-by` to sort by an attribute and you can use `--columns` to control which attributes to show.
+除了更好的表格之外，你还可以使用 `--sort-by` 按属性排序，并使用 `--columns` 控制显示哪些属性。
 
-You can combine it all and do history querying with things like:
+你可以将它们组合起来，进行类似这样的历史查询：
 
     $ hass-cli --sort-by last_changed entity history \
       --since 50m  light.kitchen_light_1 binary_sensor.presence_kitchen
@@ -107,67 +101,45 @@ You can combine it all and do history querying with things like:
     binary_sensor.presence_kitchen  Kitchen Motion   off
     light.kitchen_light_1           Kitchen Light 1  off
 
-If you still want to get all the glory details you can use `-o yaml` to get the full details.
+如果你仍然想获取所有详细信息，可以使用 `-o yaml` 来获取完整细节。
 
-## Frequently Asked Questions
+## 常见问题
 
-A few frequent asked questions we've seen the last months are as follows:
+以下是我们最近几个月看到的几个常见问题：
 
-### Why would anyone use this ?
+### 为什么会有人使用这个？
 
-This is not removing or trying to compete with existing ways to access Home
-Assistant - this is a complementary way to access Home Assistant. If you like to
-use CLI's and its power of auto-completion you'll find `hass-cli` to be awesome;
-if not and you prefer the browser UI you just continue using it. We still use it
-for normal interactions, but when we want to be fast or script things `hass-cli`
-is great.
+这并不是要移除或与现有的 Home Assistant 访问方式竞争——这是一种访问 Home Assistant 的补充方式。如果你喜欢使用 CLI 及其自动补全的强大功能，你会发现 `hass-cli` 非常棒；如果不喜欢，你更偏好浏览器 UI，那就继续使用它。我们日常交互仍然使用它，但当我们想要快速操作或编写脚本时，`hass-cli` 就非常出色。
 
-### Why not just use the REST API's directly via curl or similar ?
+### 为什么不直接通过 curl 或类似工具使用 REST API？
 
-You can most definitely use `curl` or similar to access REST API directly - it's
-basically what `hass-cli` does behind the scenes. `hass-cli` give though a few
-advantages. Firstly that you do not need to remember the exact commands,
-`hass-cli` have contextual help and auto completion to make it super easy to
-type out. Finally over time as `hass-cli` will get support for utilizing the
-more extensive websocket API's `hass-cli` will be more consistent and simpler to
-use than using "raw" access via `curl`.
+你当然可以使用 `curl` 或类似工具直接访问 REST API——这基本上就是 `hass-cli` 在幕后所做的事情。不过 `hass-cli` 有几个优势。首先，你不需要记住确切的命令，`hass-cli` 提供上下文帮助和自动补全，让输入变得非常容易。最后，随着 `hass-cli` 逐渐获得对更强大的 websocket API 的支持，`hass-cli` 将比通过 `curl` 进行"原始"访问更加一致且更易于使用。
 
-### Does this only work with HTTPS and hass.io ?
+### 这是否只适用于 HTTPS 和 hass.io？
 
-No, it works with *any* Home Assistant that has REST API exposed - something
-that is done by default. In short - if you can access Home Assistant with your
-browser and see the UI `hass-cli` can communicate and control it too.
+不，它适用于*任何*暴露了 REST API 的 Home Assistant——这是默认开启的。简而言之——如果你能用浏览器访问 Home Assistant 并看到 UI，`hass-cli` 也能与之通信并控制它。
 
-Thus http, https, hass.io, non-hass.io, etc. are all supported by `hass-cli`
+因此，http、https、hass.io、非 hass.io 等都受 `hass-cli` 支持。
 
-### Do I need to install Home Assistant to use this ?
+### 我需要安装 Home Assistant 才能使用它吗？
 
-No, `hass-cli` does not require Home Assistant installed on the computer you
-want to run it on. It should run on any install with Python 3.5 or higher on all
-major operating systems.
+不需要，`hass-cli` 不要求在你要运行它的计算机上安装 Home Assistant。它应该可以在所有主流操作系统上、任何安装了 Python 3.5 或更高版本的环境中运行。
 
-### Does this work with client-generated certificates ?
+### 这是否支持客户端生成的证书？
 
-It should, but we have not yet been able to verify it. If you would like to help
-us try it run with `--cert <certificate.pem>` and let us know if it works on
-issue [#66][client-cert-git].
+应该支持，但我们尚未验证。如果你愿意帮助我们测试，请使用 `--cert <certificate.pem>` 运行，并在 issue [#66][client-cert-git] 中告诉我们是否有效。
 
-## Next steps
+## 下一步
 
-Personally the next feature I would like to add is more specific support for
-system control commands (like refreshing groups, restarting, etc.) but also for
-accessing hass.io add-ons. Also having an easy way to hook into the event bus
-(via websocket) to see what is happening live.
+就我个人而言，我想添加的下一个功能是对系统控制命令（如刷新分组、重启等）的更具体支持，以及访问 hass.io 附加组件的功能。另外，还希望能有一种简单的方式接入事件总线（通过 websocket），实时查看正在发生的事情。
 
-What would you like to see ?
+你想看到什么功能？
 
-## Feedback
+## 反馈
 
-If you have questions for feedback you can put a comment on this blog, use the
-[hass-cli forum thread][forum-thread-hasscli] or open issues or pull-requests at
-[github][github-hass-cli].
+如果你有问题或反馈，可以在这篇博客上留言，使用 [hass-cli 论坛帖子][forum-thread-hasscli]，或者在 [github][github-hass-cli] 上提交 issue 或 pull request。
 
-Have fun!
+祝使用愉快！
 
 [Max Rydahl Andersen][@maxandersen]
 

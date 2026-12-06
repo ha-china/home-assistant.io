@@ -1,6 +1,6 @@
 ---
-title: "0.28: Reload automation and groups, API documentation, car tracking, Pi-Hole stats"
-description: "No Home Assistant restart for reloading automations and groups, Automatic car tracking, Pi-Hole and battery details, and bugfixes for climate and cover"
+title: "0.28：重载自动化与分组、API 文档、汽车追踪、Pi-Hole 统计"
+description: "无需重启 Home Assistant 即可重载自动化和分组、Automatic 汽车追踪、Pi-Hole 和电池详情，以及针对 climate 和 cover 的错误修复"
 date: 2016-09-10 08:00:00 +0200
 date_formatted: "September 10, 2016"
 author: Fabian Affolter
@@ -10,96 +10,96 @@ categories:
 - Core
 ---
 
-It's already time for 0.28 thanks to our super short release cycles. Now, it' official...we hit 4000 stars on Github. That's amazing. Sorry, not as amazing as all the stuff that was going on for 0.27 but still pretty awesome.
+由于我们的发布周期非常短，0.28 已经到来了。现在，官方消息……我们在 Github 上达到了 4000 颗星。这太惊人了。抱歉，虽然不像 0.27 的所有内容那样令人惊叹，但仍然相当了不起。
 
-### Reload automation rules
+### 重载自动化规则
 
-This release brings you a huge improvement of the [automation] and [group] handling. Both can be reloaded without a Home Assistant restart by calling their new reload services. The automations can be controlled directly from the frontend.
+本次发布为 [automation]（自动化）和 [group]（分组）的处理带来了巨大的改进。现在可以通过调用它们新的重载服务来重载这两者，而无需重启 Home Assistant。自动化可以直接从前端进行控制。
 
 <p class='img'>
   <img src='/images/screenshots/automation-switches.png' />
 </p>
 
-### Raspberry Pi installation guide
-Singleboard computers are very popular to run Home Assistant. To support this fact, the [installation documentation][rpi] for the Raspberry Pi devices was re-written to get users started as quickly as possible. [@Landrash] took the lead with on this tasks with help from [@kellerza] and [@MartinHjelmare]. 
+### Raspberry Pi 安装指南
+单板计算机是运行 Home Assistant 的热门选择。为了支持这一点，Raspberry Pi 设备的[安装文档][rpi]被重写，以便让用户尽快上手。[@Landrash] 在 [@kellerza] 和 [@MartinHjelmare] 的帮助下主导了这项任务。
 
-### Climate and  cover
-There are countless bugfixes included in this release which will make your experience with the `climate` and the `cover` platforms better. Two week ago was the biggest merger of implementations released that ever happened in the history of Home Assistant. Thanks to [@turbokongen], [@pvizeli], [@djbanks], [@danielperna84], and others the improvements on the code and the frontend side is continuing... 
+### Climate 和 cover
+本次发布包含无数的错误修复，将改善您使用 `climate` 和 `cover` 平台的体验。两周前，Home Assistant 历史上最大的一次实现合并发布了。感谢 [@turbokongen]、[@pvizeli]、[@djbanks]、[@danielperna84] 以及其他人，代码和前端方面的改进仍在继续……
 
-### API documentation
-The [Home Assistant API Documentation](https://dev-docs.home-assistant.io/en/dev/) is a great addition to the already existing user documentation. The focus is not end-users but developers who want to get details about the code without actually browsing the code on Github.
+### API 文档
+[Home Assistant API 文档](https://dev-docs.home-assistant.io/en/dev/)是对现有用户文档的一个很好的补充。它的重点不是最终用户，而是那些想要了解代码细节而又无需实际浏览 Github 上代码的开发者。
 
-### Configuration validation
-The validation of the configuration is still on-going. Approximately 80 % is done. This means that we will propably talk about this topic in the next release notes again. To align the configuration of components and platforms we needed to break some. Please refer to the Backward-incompatible changes section to check if you need to update your configuration or simple check your log for configuration validation errors. Thanks to [@kellerza], [@fabaff], [@Teagan42], and [@pvizeli] for your effort!
+### 配置验证
+配置验证仍在进行中。大约完成了 80%。这意味着我们可能会在下一期的发布说明中再次讨论这个话题。为了统一组件和平台的配置，我们不得不破坏一些配置。请参阅"不向后兼容的更改"部分，检查您是否需要更新配置，或者简单地查看日志中的配置验证错误。感谢 [@kellerza]、[@fabaff]、[@Teagan42] 和 [@pvizeli] 的努力！
 
-### All changes
+### 所有更改
 
 <img src='/images/supported_brands/xbox-live.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='https://brands.home-assistant.io/automatic/icon.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/pi_hole.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
-- Light: Added bitfield to Flux LED since we are supporting effects ([@tchellomello])
-- Device tracker: [Owntracks] waypoint import ([@pavoni])
-- Climate: A lot of bugfix ([@turbokongen], [@pvizeli], [@djbanks])
-- Notify: Improvement of the title handling ([@lwis])
-- RFXtrx: Sensor cleanup ([@turbokongen])
-- Device tracker: Fix for BLE device tracker ([@open-homeautomation])
-- Device tracker: Allow 'None' MAC addresses to be loaded from `known_devices` file ([@kellerza])
-- Cover: Bugfixes ([@turbokongen], [@danielperna84])
-- Sensor: Support for displaying details about [crypto currencies][Coinmarketcap] ([@fabaff])
-- Device tracker: Support for automatic to track your vehicles ([@Teagan42])
-- Devie tracker: Add exclude option to [Nmap] device tracker ([@danieljkemp])
-- Device tracker: Improved login errors for Asus device tracker ([@kellerza])
-- Sensor: Support for displaying the status of [Xbox] Live accounts ([@mKerix])
-- Notify: Adding `link_names` for sending Slack message ([@salt-lick])
-- Binary sensor: Add the occupancy sensor class ([@robbiet480])
-- Fan: Add supoort for [MQTT fans][mqtt-fan] ([@robbiet480])
-- Docs: Add Sphinx API doc generation ([@bbangert])
-- Core: Allow reloading automation without restart ([@balloob])
-- Sensor: Added scale and offset to the [Temper] sensor ([@mKerix])
-- Sensor: New support for [Trend] sensor ([@pavoni])
-- Device tracker: Keep looking for new BLE devices ([@Bart274])
-- Switch: Added device state attributes and support for legacy firmware for D-Link switches ([@LinuxChristian])
-- Sensor: Improve 1-Wire device family detection ([@Ardetus])
-- Modbus: Update to be thread safe ([@persandstrom])
-- Camera: FFMpeg is abale to get the images ([@pvizeli])
-- Core: Reload groups without restart ([@balloob])
-- Core: Fix remove listener ([@balloob])
-- Sensor: Support for monitoring your [battery] on a Linux host ([@fabaff])
-- Core: Add support for complex template structures to `data_template` ([@pvizeli])
-- `check_config`: Improve yaml fault tolerance and handle border cases ([@kellerza])
-- Core: Add additional [template] for custom date formats ([@lwis])
-- Sensor: Support for getting stats from Pi-Hole systems ([@fabaff])
-- Modbus: New `write_registers` [Modbus] service ([@persandstrom])
-- Device tracker: Fix TP-Link Archer C7 long passwords ([@snikch])
+- Light：为 Flux LED 添加了 bitfield，因为我们现在支持效果（[@tchellomello]）
+- Device tracker：[Owntracks] 航点导入（[@pavoni]）
+- Climate：大量错误修复（[@turbokongen]、[@pvizeli]、[@djbanks]）
+- Notify：改进了标题处理（[@lwis]）
+- RFXtrx：传感器清理（[@turbokongen]）
+- Device tracker：修复 BLE 设备追踪器（[@open-homeautomation]）
+- Device tracker：允许从 `known_devices` 文件加载 'None' MAC 地址（[@kellerza]）
+- Cover：错误修复（[@turbokongen]、[@danielperna84]）
+- Sensor：支持显示[加密货币][Coinmarketcap]的详细信息（[@fabaff]）
+- Device tracker：支持使用 Automatic 追踪您的车辆（[@Teagan42]）
+- Device tracker：为 [Nmap] 设备追踪器添加排除选项（[@danieljkemp]）
+- Device tracker：改进了 Asus 设备追踪器的登录错误提示（[@kellerza]）
+- Sensor：支持显示 [Xbox] Live 账户的状态（[@mKerix]）
+- Notify：为发送 Slack 消息添加 `link_names`（[@salt-lick]）
+- Binary sensor：添加占用传感器类（[@robbiet480]）
+- Fan：添加对 [MQTT 风扇][mqtt-fan]的支持（[@robbiet480]）
+- Docs：添加 Sphinx API 文档生成（[@bbangert]）
+- Core：允许在不重启的情况下重载自动化（[@balloob]）
+- Sensor：为 [Temper] 传感器添加了 scale 和 offset（[@mKerix]）
+- Sensor：新增对 [Trend] 传感器的支持（[@pavoni]）
+- Device tracker：持续寻找新的 BLE 设备（[@Bart274]）
+- Switch：为 D-Link 开关添加了设备状态属性和对旧版固件的支持（[@LinuxChristian]）
+- Sensor：改进 1-Wire 设备系列检测（[@Ardetus]）
+- Modbus：更新为线程安全（[@persandstrom]）
+- Camera：FFMpeg 现在能够获取图像（[@pvizeli]）
+- Core：无需重启即可重载分组（[@balloob]）
+- Core：修复移除监听器的问题（[@balloob]）
+- Sensor：支持在 Linux 主机上监控您的[电池][battery]（[@fabaff]）
+- Core：为 `data_template` 添加对复杂模板结构的支持（[@pvizeli]）
+- `check_config`：提高 yaml 容错能力并处理边界情况（[@kellerza]）
+- Core：为自定义日期格式添加额外的[模板][template]（[@lwis]）
+- Sensor：支持从 Pi-Hole 系统获取统计信息（[@fabaff]）
+- Modbus：新增 `write_registers` [Modbus] 服务（[@persandstrom]）
+- Device tracker：修复 TP-Link Archer C7 长密码问题（[@snikch]）
 
-### Hotfix 0.28.1 - September 12
+### 热修复 0.28.1 - 9 月 12 日
 
-- Fix: Simplisafe alarm control panels accept any string for code ([@tchellomello])
-- Fix: Z-Wave would sometimes not detect all thermostats ([@turbokongen])
-- Fix: Automatic device tracker when 2 or more cars are tracked ([@teagan42])
-- Fix: Group ordering is now based on config again ([@balloob], [@kellerza])
+- 修复：Simplisafe 报警控制面板接受任意字符串作为代码（[@tchellomello]）
+- 修复：Z-Wave 有时无法检测到所有恒温器（[@turbokongen]）
+- 修复：追踪 2 辆或更多汽车时的 Automatic 设备追踪器（[@teagan42]）
+- 修复：分组排序现在再次基于配置（[@balloob]、[@kellerza]）
 
-### Hotfix 0.28.2 - September 13
+### 热修复 0.28.2 - 9 月 13 日
 
-- Light - pilight: Fix send RF code ([@DavidLP])
-- Recorder: Fix specifying SQLite ([@pvizeli])
-- Wink: Fix garage door detection ([@turbokongen])
-- Climate - Ecobee: Fix inverted high and low temperatures ([@turbokongen])
-- Allow changing covers using scenes ([@nvella])
-- Device tracker - Automatic: Fix polling ([@teagan42])
+- Light - pilight：修复发送 RF 代码（[@DavidLP]）
+- Recorder：修复指定 SQLite（[@pvizeli]）
+- Wink：修复车库门检测（[@turbokongen]）
+- Climate - Ecobee：修复高低温颠倒的问题（[@turbokongen]）
+- 允许使用场景更改 cover（[@nvella]）
+- Device tracker - Automatic：修复轮询（[@teagan42]）
 
-### Backward-incompatible changes
+### 不向后兼容的更改
 
-- [OpenweatherMap] entity IDs are now like `sensor.owm_temperature`. Previously they were like `sensor.weather_temperature`. Apologies for this change, but we needed to make OpenWeatherMap more generic now that we have many weather platforms.
-- Updates of configuration variables due to configuration check or alignment with other platforms. Please update your configuration entries according to the documentation:
-  - [OctoPrint] component
-  - mFi platform ([switch][mfi-switch] and [sensor][mfi-sensor])
-  - NX584 Alarm Control Panel
-  - Mediaplayer platforms [FireTV], [Kodi] and [MPD]
-  - [switch][command-line-switch] and the [cover][command-line-cover] `command_line` platforms
-- Custom components extending `BaseNotificationService` need to be aware that `kwargs.get(ATTR_TITLE)` will now return `None` if a title has not been set, and will need to specify `kwargs.get(ATTR_TITLE, ATTR_TITLE_DEFAULT)` if they always require a title.
+- [OpenweatherMap] 的实体（entity） ID 现在类似于 `sensor.owm_temperature`。之前它们类似于 `sensor.weather_temperature`。对于此更改我们深表歉意，但现在我们有许多天气平台，需要让 OpenWeatherMap 更加通用。
+- 由于配置检查或与其他平台保持一致，配置变量有所更新。请根据文档更新您的配置条目：
+  - [OctoPrint] 组件
+  - mFi 平台（[switch][mfi-switch] 和 [sensor][mfi-sensor]）
+  - NX584 报警控制面板
+  - Mediaplayer 平台 [FireTV]、[Kodi] 和 [MPD]
+  - [switch][command-line-switch] 和 [cover][command-line-cover] 的 `command_line` 平台
+- 扩展 `BaseNotificationService` 的自定义组件需要注意，如果未设置标题，`kwargs.get(ATTR_TITLE)` 现在将返回 `None`，如果它们始终需要标题，则需要指定 `kwargs.get(ATTR_TITLE, ATTR_TITLE_DEFAULT)`。
 
-### If you need help...
-...don't hesitate to use our [Forum](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+### 如果您需要帮助...
+...请随时使用我们的[论坛](https://community.home-assistant.io/)或加入我们的[聊天](https://discord.gg/home-assistant)。
 
 
 [@DavidLP]: https://github.com/DavidLP

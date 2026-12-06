@@ -1,6 +1,6 @@
 ---
-title: "0.15: Unforked Open Z-Wave, templated service calls, extended scene support and PEP257 compliance."
-description: "Home Assistant 0.15 has arrived."
+title: "0.15：不再分叉的 Open Z-Wave、模板化服务调用、扩展的场景支持以及符合 PEP257 规范。"
+description: "Home Assistant 0.15 已经发布。"
 date: 2016-03-12 10:55:00 -0800
 date_formatted: "March 12, 2016"
 author: Paulus Schoutsen
@@ -10,22 +10,22 @@ categories:
 - Core
 ---
 
-Two weeks has past so here is 0.15! We have been focussing a lot on quality. Making sure the system is more stable and reliable. I usually try to highlight one cool thing in the release notes but this release has 4 exciting announcements!
+两周过去了，所以 0.15 来了！我们一直非常注重质量，确保系统更加稳定可靠。我通常会在发布说明中重点介绍一个很酷的功能，但这次发布有 4 个令人兴奋的公告！
 
- - [@fabaff] has upgraded the codebase to follow the PEP257 documentation standard.
- - [@partofthething] has migrated us to use the main Python Open Z-Wave library instead of our forked version.
- - To make our automations more powerful, [@persandstrom] added the option to use templates to dynamically create service calls. This works for automation, Alexa, universal media player, template switch. [Learn more.][services]
- - [@MartinHjelmare] has upgraded our scene support to now support all built-in services and components.
+ - [@fabaff] 已将代码库升级为遵循 PEP257 文档标准。
+ - [@partofthething] 已让我们迁移为使用主要的 Python Open Z-Wave 库，而不再使用我们分叉的版本。
+ - 为了让我们的自动化更加强大，[@persandstrom] 添加了使用模板动态创建服务调用的选项。这适用于自动化、Alexa、通用媒体播放器、模板开关。[了解更多。][services]
+ - [@MartinHjelmare] 已升级我们的场景支持，现在支持所有内置服务和组件。
 
-Besides bug fixes, this release also brings:
+除了错误修复之外，本次发布还带来：
 
 <img src='/images/supported_brands/hunter-douglas-powerview.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
- - Scene: Converted to a platform based component ([@sander76])
- - Scene: [Hunter Douglas Powerview] now supported ([@sander76])
- - Lock: [MQTT] platform added ([@fabaff])
- - Device Tracker: [OwnTracks] will allow filtering inaccurate GPS locations ([@HydrelioxGitHub])
- - Binary Sensor: Wemo Motion now supported ([@pavoni], [@ryanlaux])
+ - 场景：转换为基于平台的组件（[@sander76]）
+ - 场景：现在支持 [Hunter Douglas Powerview]（[@sander76]）
+ - 锁：添加了 [MQTT] 平台（[@fabaff]）
+ - 设备追踪器：[OwnTracks] 将允许过滤不准确的 GPS 位置（[@HydrelioxGitHub]）
+ - 二元传感器：现在支持 Wemo Motion（[@pavoni]、[@ryanlaux]）
 
 {% raw %}
 
@@ -49,11 +49,11 @@ automation:
 
 {% endraw %}
 
-### Backward-incompatible changes
+### 向后不兼容的变更
 
- - Media Player: Attributes to call service play_media has been renamed to
-`media_content_type` and `media_content_id`, to match the corresponding media
-player state attributes. This change affects automations, scripts and scenes.
+ - 媒体播放器：调用服务 play_media 的属性已重命名为
+`media_content_type` 和 `media_content_id`，以与相应的媒体
+播放器状态属性相匹配。此更改会影响自动化、脚本和场景。
 
 [services]: /docs/scripts/service-calls/#use-templates-to-decide-which-service-to-call
 [Hunter Douglas Powerview]: /integrations/hunterdouglas_powerview

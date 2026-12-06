@@ -1,19 +1,17 @@
 ---
-description: Instructions on how to integrate a W800rf32(a) into Home Assistant.
+description: 将 W800rf32(a) 集成到 Home Assistant 的说明。
 ha_release: 0.83
 ha_domain: w800rf32
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **WGL Designs W800RF32** {% term integration %} supports W800RF32 devices by WGL Designs which
-communicate in the frequency range of 310MHz or if you are outside Canada or the U.S., 433.92 MHz.
+**WGL Designs W800RF32** {% term integration %} 支持 WGL Designs 的 W800RF32 设备，其通信频率范围为 310MHz，如果您不在加拿大或美国，则为 433.92 MHz。
 
-The W800 family of RF receivers are designed to receive X10 RF signals generated from X10 products: Palm Pad
-remotes, key chain remotes, Hawkeye motion detectors, and many, many other X10 RF devices.
+W800 系列 RF 接收器专为接收 X10 产品产生的 X10 RF 信号而设计：Palm Pad 遥控器、钥匙扣遥控器、Hawkeye 运动探测器，以及许多其他 X10 RF 设备。
 
-To enable W800rf32 in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用 W800rf32，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -24,18 +22,18 @@ w800rf32:
 
 {% configuration %}
 device:
-  description: "The path to USB/serial device, example: /dev/ttyUSB0."
+  description: "USB/串口设备的路径，例如：/dev/ttyUSB0。"
   required: true
   type: string
 {% endconfiguration %}
 
-## Binary sensor
+## 二进制传感器
 
-The `w800rf32` platform supports X10 RF binary sensors such as Palm Pad remotes, key chain remotes, Hawkeye motion detectors, and many, many other X10 RF devices. Some that have specifically been used with this are the KR19A keychain, MS16A motion detector and the RSS18 four button wall mount keypad.
+`w800rf32` 平台支持 X10 RF 二进制传感器，例如 Palm Pad 遥控器、钥匙扣遥控器、Hawkeye 运动探测器，以及许多其他 X10 RF 设备。其中专门配合此平台使用过的有 KR19A 钥匙扣遥控器、MS16A 运动探测器和 RSS18 四按键壁挂键盘。
 
-## Setting up your devices
+## 设置您的设备
 
-Once you have set up your [w800rf32 hub](/integrations/w800rf32/), add the binary sensors to your {% term "`configuration.yaml`" %}:
+设置好 [w800rf32 集线器](/integrations/w800rf32/) 后，将二进制传感器添加到您的 {% term "`configuration.yaml`" %} 中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -50,26 +48,26 @@ binary_sensor:
 
 {% configuration %}
 devices:
-  description: A list of devices.
+  description: 设备列表。
   required: true
   type: map
   keys:
     name:
-      description: Override the name to use in the frontend.
+      description: 覆盖在前端使用的名称。
       required: false
       type: string
     device_class:
-      description: Sets the [class of the device](/integrations/binary_sensor/#device-class), changing the device state and icon that is displayed on the frontend.
+      description: 设置[设备的类别](/integrations/binary_sensor/#device-class)，从而改变前端显示的设备状态和图标。
       required: false
       type: device_class
     off_delay:
-      description: For sensors that only sends 'On' state updates, this variable sets a delay after which the sensor state will be updated back to 'Off'.
+      description: 对于仅发送“开启”状态更新的传感器，此变量设置一个延迟时间，超过该时间后传感器状态将被更新回“关闭”。
       required: false
       type: integer
 {% endconfiguration %}
 
-Binary sensors have only two states, "on" and "off". Many door or window opening sensors will send a signal each time the door/window is open or closed. However, depending on their hardware or on their purpose, some sensors are only able to signal their "on" state:
+二进制传感器只有两种状态：“开启”和“关闭”。许多门或窗的开启传感器会在门/窗每次打开或关闭时发送信号。然而，根据其硬件或用途，某些传感器只能发出其“开启”状态的信号：
 
-- Most motion sensors send a signal each time they detect motion. They stay "on" for a few seconds and go back to sleep, ready to signal other motion events. Usually, they do not send a signal when they go back to sleep.
+- 大多数运动传感器在每次检测到运动时都会发送信号。它们会保持“开启”状态几秒钟，然后回到休眠状态，准备发出其他运动事件的信号。通常，它们在回到休眠状态时不会发送信号。
 
-For those devices, use the *off_delay* parameter. It defines a delay after which a device will go back to an "Off" state. That "Off" state will be fired internally by Home Assistant, just as if the device fired it by itself. If a motion sensor can only send signals once every 5 seconds, sets the *off_delay* parameter to *seconds: 5*.
+对于这些设备，请使用 *off_delay* 参数。它定义了一个延迟时间，超过该时间后设备将回到“关闭”状态。该“关闭”状态将由 Home Assistant 在内部触发，就像设备自己触发一样。如果运动传感器每 5 秒只能发送一次信号，请将 *off_delay* 参数设置为 *seconds: 5*。

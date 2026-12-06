@@ -1,6 +1,6 @@
 ---
-title: "0.11: Extended support for DIY solutions"
-description: "Home Assistant 0.11 has been released with extended support for making your own home automation components using a Raspberry Pi and MySensors."
+title: "0.11：扩展对 DIY 解决方案的支持"
+description: "Home Assistant 0.11 已发布，扩展了对使用 Raspberry Pi 和 MySensors 制作你自己的家庭自动化组件的支持。"
 date: 2016-01-17 15:20:00 -0800
 date_formatted: "January 17, 2016"
 author: Paulus Schoutsen
@@ -10,34 +10,34 @@ categories:
 - Core
 ---
 
-First release of 2016 and we are on 🔥! The [main repository][github-ha] has passed 2500 ⭐ on GitHub (2596 ⭐ as of now). This release also has a [record number][release-pr] of 20 contributors all working on improving and extending Home Assistant. With the continued growth, I am very excited to see what 2016 will bring us 🤘.
+2016 年的首个版本，我们火力全开 🔥！[主仓库][github-ha] 在 GitHub 上的 ⭐ 已超过 2500（目前为 2596 ⭐）。本次发布还拥有[创纪录数量的][release-pr] 20 位贡献者，他们都在改进和扩展 Home Assistant。随着持续增长，我非常期待 2016 年会给我们带来什么 🤘。
 
 [github-ha]: https://github.com/home-assistant/home-assistant/
 [release-pr]: https://github.com/home-assistant/home-assistant/pull/883#partial-users-participants
 
 <img src='https://brands.home-assistant.io/mysensors/logo.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/raspberry-pi.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='50' /><img src='/images/supported_brands/telldus_tellstick.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/free_mobile.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/netatmo.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/proliphix.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
- - [MySensors] revamped and switch support added ([@MartinHjelmare][@MartinHjelmare])
- - Full refactor of RPi GPIO. Now includes [binary sensor][rpi-bs] and [switch][rpi-s] ([@sfam])
- - Sensor: [YR] platform added ([@danielhiversen])
- - Device Tracker: Geofancy platform has been renamed to [Locative] ([@philipbl])
- - Automation: Add [sun condition] ([@philipbl])
- - Switch: [command_switch] can now poll for state ([@happyleavesaoc][@happyleavesaoc])
- - Switch: [wemo] now uses subscription to states instead of polling ([@pavoni][@pavoni])
- - [Telldus Live] support added ([@molobrakos])
- - [Vera] now uses subscription to states instead of polling ([@pavoni])
- - New [template helper method] `is_state_attr(entity_id, name, value)` added ([@andythigpen])
- - Device tracker: [OwnTracks] transition events now supported ([@xifle])
- - Light: [Philips Hue] platform now supports multiple hubs ([@rhooper])
- - Notify: [Free Mobile] platform added ([@HydrelioxGitHub])
- - New [MQTT Eventstream] component to connect two Home Assistant instances over MQTT ([@moonshot])
- - Media player: [Cast] huge stability improvements ([@rmkraus])
- - Media Player: [Universal media player] added to combine multiple media players ([@rmkraus])
- - Sensor: [Netatmo] platform added ([@HydrelioxGitHub])
- - Alarm Control Panel: [Alarm.com] platform added ([@Xorso])
- - Thermostat: [Proliphix] platform added ([@sdague])
- - New component [input_boolean] will allow for customizing automation ([@balloob])
- - Support calling services via [Amazon Echo] ([@balloob])
+ - [MySensors] 已重构并添加开关支持（[@MartinHjelmare][@MartinHjelmare]）
+ - RPi GPIO 全面重构。现在包括[二进制传感器][rpi-bs]和[开关][rpi-s]（[@sfam]）
+ - 传感器：[YR] 平台已添加（[@danielhiversen]）
+ - 设备追踪器：Geofancy 平台已重命名为 [Locative]（[@philipbl]）
+ - 自动化：添加[太阳条件][sun condition]（[@philipbl]）
+ - 开关：[command_switch] 现在可以轮询状态（[@happyleavesaoc][@happyleavesaoc]）
+ - 开关：[wemo] 现在使用状态订阅而非轮询（[@pavoni][@pavoni]）
+ - 添加对 [Telldus Live] 的支持（[@molobrakos]）
+ - [Vera] 现在使用状态订阅而非轮询（[@pavoni]）
+ - 新增[模板辅助方法][template helper method] `is_state_attr(entity_id, name, value)`（[@andythigpen]）
+ - 设备追踪器：现在支持 [OwnTracks] 过渡事件（[@xifle]）
+ - 灯光：[Philips Hue] 平台现在支持多个桥接器（[@rhooper]）
+ - 通知：[Free Mobile] 平台已添加（[@HydrelioxGitHub]）
+ - 新增 [MQTT Eventstream] 组件，可通过 MQTT 连接两个 Home Assistant 实例（[@moonshot]）
+ - 媒体播放器：[Cast] 稳定性大幅改进（[@rmkraus]）
+ - 媒体播放器：添加 [Universal media player]，用于合并多个媒体播放器（[@rmkraus]）
+ - 传感器：[Netatmo] 平台已添加（[@HydrelioxGitHub]）
+ - 警报控制面板：[Alarm.com] 平台已添加（[@Xorso]）
+ - 恒温器：[Proliphix] 平台已添加（[@sdague]）
+ - 新组件 [input_boolean] 将允许自定义自动化（[@balloob]）
+ - 支持通过 [Amazon Echo] 调用服务（[@balloob]）
 
 [MySensors]: /integrations/mysensors/
 [Locative]: /integrations/locative
@@ -61,10 +61,10 @@ First release of 2016 and we are on 🔥! The [main repository][github-ha] has p
 [MySensors sensor platform]: /integrations/sensor.mysensors/
 [Amazon Echo]: /integrations/alexa/
 
-### Backwards incompatible changes
- - The [RPi.GPIO sensor platform][rpi-bs] has been moved to the `binary_sensor` component.
- - [MySensors sensor platform] now requires the [MySensors] component to be configured.
- - Geofancy platform has been renamed to [Locative].
+### 不向后兼容的变更
+ - [RPi.GPIO 传感器平台][rpi-bs] 已移至 `binary_sensor` 组件。
+ - [MySensors 传感器平台][MySensors sensor platform] 现在需要配置 [MySensors] 组件。
+ - Geofancy 平台已重命名为 [Locative]。
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [@danielhiversen]: https://github.com/danielhiversen

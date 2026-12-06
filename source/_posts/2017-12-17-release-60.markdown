@@ -1,6 +1,6 @@
 ---
-title: "0.60: Beckhoff/TwinCAT, WebDav, Gearbest, iAlarm"
-description: "Use Home Assistant for your production line or track prices and the stock market."
+title: "0.60: Beckhoff/TwinCAT、WebDav、Gearbest、iAlarm"
+description: "使用 Home Assistant 管理你的生产线，或追踪价格和股市行情。"
 date: 2017-12-17 02:00:00
 date_formatted: "December 17, 2017"
 author: Fabian Affolter
@@ -13,156 +13,156 @@ og_image: /images/blog/2017-12-0.60/components.png
 
 <a href='/integrations/#version/0.60'><img src='/images/blog/2017-12-0.60/components.png' style='border: 0;box-shadow: none;'></a>
 
-The biggest change for 0.60 will be covered in a separate [blog post](/blog/2017/12/17/introducing-home-assistant-cloud/). Thus, we will keep it short here. Just one thing: This is the last release in 2017. We will be back to our bi-weekly release cycle in 2018.
+0.60 的最大变化将在另一篇[博客文章](/blog/2017/12/17/introducing-home-assistant-cloud/)中单独介绍，因此这里我们长话短说。只提一件事：这是 2017 年的最后一个版本。我们将在 2018 年恢复双周发布周期。
 
-A big "Thank you" to all people who supported us to make this release possible.
+非常感谢所有支持我们、让这个版本得以发布的人们。
 
 ## TwinCAT
-With the brand-new [ADS (automation device specification)][ads docs] component by [@stlehmann] allows you to hook Home Assistant into this fieldbus independent interface which is often used between Beckhoff devices running with TwinCAT.
+借助 [@stlehmann] 全新的 [ADS（automation device specification，自动化设备规范）][ads docs] 组件，你可以将 Home Assistant 接入这一现场总线无关的接口，该接口常用于运行 TwinCAT 的 Beckhoff 设备之间。
 
-## WebDav calendar
-Thanks to [@maxlaverse] Home Assistant support now [WebDav calendars][calendar.caldav docs].
+## WebDav 日历
+感谢 [@maxlaverse]，Home Assistant 现在支持 [WebDav 日历][calendar.caldav docs]。
 
-## Tracking prices
-With the new `gearbest` sensor there is now an additional sensor available to track the price of a product.
+## 价格追踪
+有了新的 `gearbest` 传感器，现在又多了一个可用于追踪商品价格的传感器。
 
-## Financial details
-Yahoo! has discontinued their financial service. To fill this gap we have now the [`alpha_vantage` sensor][sensor.alpha_vantage docs] which is intruded in this release and allows you to monitor the stock market.
+## 金融数据
+Yahoo! 已停止其金融服务。为了填补这一空缺，本版本引入了 [`alpha_vantage` 传感器][sensor.alpha_vantage docs]，让你可以监控股市行情。
 
-## New Platforms
+## 新平台
 
-- Add iAlarm support ([@RyuzakiKK] - [#10878]) (new-platform)
-- Add Alpha Vantage sensor ([@fabaff] - [#10873]) ([sensor.alpha_vantage docs]) (new-platform)
-- Add ADS component ([@stlehmann] - [#10142]) ([ads docs]) ([binary_sensor.ads docs]) ([light.ads docs]) ([sensor.ads docs]) ([switch.ads docs]) (new-platform)
-- Gearbest sensor ([@HerrHofrat] - [#10556]) (new-platform)
-- Add Ziggo Mediabox XL media_player ([@b10m] - [#10514]) ([media_player.ziggo_mediabox_xl docs]) (new-platform)
-- Meraki AP Device tracker ([@masarliev] - [#10971]) ([device_tracker.meraki docs]) (new-platform)
-- Added Vera scenes ([@alanfischer] - [#10424]) ([vera docs]) ([scene.vera docs]) (new-platform)
-- Add support for Canary component and platforms ([@snjoetw] - [#10306]) ([canary docs]) ([camera.canary docs]) ([sensor.canary docs]) (new-platform)
-- Add support for Logitech UE Smart Radios. ([@GreenTurtwig] - [#10077]) ([media_player.ue_smart_radio docs]) (new-platform)
-- Added support for cover in tellstick ([@perfalk] - [#10858]) ([tellstick docs]) ([cover.tellstick docs]) (new-platform)
-- Add a caldav calendar component ([@maxlaverse] - [#10842]) ([calendar.caldav docs]) (new-platform)
-- Refactor hue to split bridge support from light platform ([@andreacampi] - [#10691]) ([hue docs]) ([light.hue docs]) (breaking change) (new-platform)
+- 添加 iAlarm 支持（[@RyuzakiKK] - [#10878]）（new-platform）
+- 添加 Alpha Vantage 传感器（[@fabaff] - [#10873]）（[sensor.alpha_vantage docs]）（new-platform）
+- 添加 ADS 组件（[@stlehmann] - [#10142]）（[ads docs]）（[binary_sensor.ads docs]）（[light.ads docs]）（[sensor.ads docs]）（[switch.ads docs]）（new-platform）
+- Gearbest 传感器（[@HerrHofrat] - [#10556]）（new-platform）
+- 添加 Ziggo Mediabox XL media_player（[@b10m] - [#10514]）（[media_player.ziggo_mediabox_xl docs]）（new-platform）
+- Meraki AP 设备追踪器（[@masarliev] - [#10971]）（[device_tracker.meraki docs]）（new-platform）
+- 添加 Vera 场景（[@alanfischer] - [#10424]）（[vera docs]）（[scene.vera docs]）（new-platform）
+- 添加对 Canary 组件及平台的支持（[@snjoetw] - [#10306]）（[canary docs]）（[camera.canary docs]）（[sensor.canary docs]）（new-platform）
+- 添加对 Logitech UE Smart Radio 的支持。（[@GreenTurtwig] - [#10077]）（[media_player.ue_smart_radio docs]）（new-platform）
+- 在 tellstick 中添加对窗帘（cover）的支持（[@perfalk] - [#10858]）（[tellstick docs]）（[cover.tellstick docs]）（new-platform）
+- 添加 caldav 日历组件（[@maxlaverse] - [#10842]）（[calendar.caldav docs]）（new-platform）
+- 重构 hue，将网桥支持从灯光平台中拆分出来（[@andreacampi] - [#10691]）（[hue docs]）（[light.hue docs]）（breaking change）（new-platform）
 
-## Release 0.60.1 - January 6
+## 0.60.1 版本 - 1 月 6 日
 
-- Fix async IO in Sesame lock component. ([@veleek] - [#11054]) ([lock.sesame docs])
-- Fix webdav calendar schema ([@maxlaverse] - [#11185]) ([calendar.caldav docs])
-- homematic: add username and password to interface config schema ([@jannau] - [#11214]) ([homematic docs])
-- Fix webostv select source ([@OddBloke] - [#11227]) ([media_player.webostv docs])
-- Fix detection of if a negative node is in use ([@OverloadUT] - [#11255]) ([binary_sensor.isy994 docs])
-- Bugfix homematic available modus ([@pvizeli] - [#11256]) ([homematic docs])
-- Support multiple Hue bridges with lights of the same id ([@andreacampi] - [#11259]) ([light.hue docs])
-- Fix inverted sensors on the concord232 binary sensor component ([@CTLS] - [#11261]) ([binary_sensor.concord232 docs])
-- Fix handling zero values for state_on/state_off ([@ziotibia81] - [#11264]) ([switch.modbus docs])
-- Fix allday events in custom_calendars ([@maxlaverse] - [#11272]) ([calendar.caldav docs])
-- Fix unpredictable entity names in concord232 binary_sensor ([@rwa] - [#11292]) ([binary_sensor.concord232 docs])
-- Fix leak sensors always showing Unknown until Wet ([@OverloadUT] - [#11313]) ([binary_sensor.isy994 docs])
-- Don't block on service call for alexa ([@pvizeli] - [#11358]) ([alexa.smart_home docs])
-- iOS 10 should be served javascript_version:es5 ([@mnoorenberghe] - [#11387])
+- 修复 Sesame 锁组件中的异步 IO。（[@veleek] - [#11054]）（[lock.sesame docs]）
+- 修复 webdav 日历 schema（[@maxlaverse] - [#11185]）（[calendar.caldav docs]）
+- homematic：在接口配置 schema 中添加用户名和密码（[@jannau] - [#11214]）（[homematic docs]）
+- 修复 webostv 选择信号源的问题（[@OddBloke] - [#11227]）（[media_player.webostv docs]）
+- 修复负节点是否被占用的检测（[@OverloadUT] - [#11255]）（[binary_sensor.isy994 docs]）
+- 修复 homematic 可用模式的问题（[@pvizeli] - [#11256]）（[homematic docs]）
+- 支持多个 Hue 网桥使用相同 id 的灯光（[@andreacampi] - [#11259]）（[light.hue docs]）
+- 修复 concord232 二进制传感器组件上反转的传感器（[@CTLS] - [#11261]）（[binary_sensor.concord232 docs]）
+- 修复 state_on/state_off 对零值的处理（[@ziotibia81] - [#11264]）（[switch.modbus docs]）
+- 修复 custom_calendars 中的全天事件（[@maxlaverse] - [#11272]）（[calendar.caldav docs]）
+- 修复 concord232 binary_sensor 中不可预测的实体名称（[@rwa] - [#11292]）（[binary_sensor.concord232 docs]）
+- 修复漏水传感器在变湿之前一直显示"未知"的问题（[@OverloadUT] - [#11313]）（[binary_sensor.isy994 docs]）
+- alexa 的服务调用不再阻塞（[@pvizeli] - [#11358]）（[alexa.smart_home docs]）
+- iOS 10 应使用 javascript_version:es5（[@mnoorenberghe] - [#11387]）
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天室](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议你使用上述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请务必填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- Update snips to listen on new mqtt topic and utilize rawValue ([@tschmidty69] - [#11020]) ([snips docs]) (breaking change)
-- Refactor hue to split bridge support from light platform ([@andreacampi] - [#10691]) ([hue docs]) ([light.hue docs]) (breaking change) (new-platform)
-- Use luftdaten module ([@fabaff] - [#10970]) ([sensor.luftdaten docs]) (breaking change)
-- ISY994 sensor improvements ([@OverloadUT] - [#10805]) ([isy994 docs]) ([binary_sensor.isy994 docs]) (breaking change)
-- Homematic next ([@pvizeli] - [#11156]) ([homematic docs]) (breaking change)
+- 更新 snips 以监听新的 mqtt 主题并使用 rawValue（[@tschmidty69] - [#11020]）（[snips docs]）（breaking change）
+- 重构 hue，将网桥支持从灯光平台中拆分出来（[@andreacampi] - [#10691]）（[hue docs]）（[light.hue docs]）（breaking change）（new-platform）
+- 使用 luftdaten 模块（[@fabaff] - [#10970]）（[sensor.luftdaten docs]）（breaking change）
+- ISY994 传感器改进（[@OverloadUT] - [#10805]）（[isy994 docs]）（[binary_sensor.isy994 docs]）（breaking change）
+- Homematic 后续更新（[@pvizeli] - [#11156]）（[homematic docs]）（breaking change）
 
-## All changes
+## 全部变更
 
-- Update ecobee version to fix stack-trace issue ([@PhracturedBlue] - [#10894]) ([ecobee docs])
-- Pybotvac multi ([@raymccarthy] - [#10843]) ([neato docs])
-- More declarative timeout syntax for manual alarm control panel. ([@bonzini] - [#10738]) ([alarm_control_panel.manual docs]) ([alarm_control_panel.manual_mqtt docs])
-- Unpacking RESTful sensor JSON results into attributes. ([@nickovs] - [#10753]) ([sensor.rest docs])
-- Bump dev to 0.60.0.dev0 ([@fabaff] - [#10912])
-- Update eliqonline.py ([@molobrakos] - [#10914]) ([sensor.eliqonline docs])
-- Add iAlarm support ([@RyuzakiKK] - [#10878]) (new-platform)
-- Correction of Samsung Power OFF behaviour ([@RiRomain] - [#10907]) ([media_player.samsungtv docs])
-- Add Alpha Vantage sensor ([@fabaff] - [#10873]) ([sensor.alpha_vantage docs]) (new-platform)
-- Don't repeat getting receiver name on each update / pushed to denonavr 0.5.5 ([@scarface-4711] - [#10915]) ([media_player.denonavr docs])
-- Add Min and Event Count Metrics To Prometheus ([@bah2830] - [#10530]) ([prometheus docs])
-- Update coveragerc ([@balloob] - [#10931])
-- Report availability of TP-Link smart sockets ([@DanNixon] - [#10933]) ([switch.tplink docs])
-- Set percent unit for battery level so that history displays properly; edited variable name for consistency ([@nbougues] - [#10932]) ([sensor.tesla docs])
-- Export climate status and target temperature to Prometheus ([@hudashot] - [#10919]) ([prometheus docs])
-- Tado ignore invalid devices ([@dasos] - [#10927]) ([climate.tado docs])
-- don't ignore voltage data if sensor data changed ([@PaulAnnekov] - [#10925]) ([xiaomi_aqara docs])
-- Add ADS component ([@stlehmann] - [#10142]) ([ads docs]) ([binary_sensor.ads docs]) ([light.ads docs]) ([sensor.ads docs]) ([switch.ads docs]) (new-platform)
-- Gearbest sensor ([@HerrHofrat] - [#10556]) (new-platform)
-- Add Ziggo Mediabox XL media_player ([@b10m] - [#10514]) ([media_player.ziggo_mediabox_xl docs]) (new-platform)
-- Generic thermostat initial_operation_mode ([@ziotibia81] - [#10690]) ([climate.generic_thermostat docs])
-- Use new build path for dev translations ([@armills] - [#10937])
-- Add option to set default hide if away for new devices ([@masarliev] - [#10762]) ([device_tracker docs])
-- Allow disabling the LEDs on TP-Link smart plugs ([@DanNixon] - [#10980]) ([switch.tplink docs])
-- Meraki AP Device tracker ([@masarliev] - [#10971]) ([device_tracker.meraki docs]) (new-platform)
-- Update tradfri.py ([@pvizeli] - [#10991]) ([light.tradfri docs])
-- webostv: Ensure source exists before use ([@OddBloke] - [#10959]) ([media_player.webostv docs])
-- Ensure Docker script files uses LF line endings to support Docker for Windows. ([@EarthlingRich] - [#10067])
-- Added Vera scenes ([@alanfischer] - [#10424]) ([vera docs]) ([scene.vera docs]) (new-platform)
-- Fix Egardia alarm status shown as unknown after restart ([@jeroenterheerdt] - [#11010]) ([alarm_control_panel.egardia docs])
-- Handle OSError when forcibly turning off media_player.samsungtv ([@lwis] - [#10997]) ([media_player.samsungtv docs])
-- Shuffle support in Sonos ([@mar-schmidt] - [#10875]) ([media_player.sonos docs])
-- Add support for Canary component and platforms ([@snjoetw] - [#10306]) ([canary docs]) ([camera.canary docs]) ([sensor.canary docs]) (new-platform)
-- Ignore Sonos players with unknown hostnames ([@amelchio] - [#11013])
-- Support LIFX Mini products ([@amelchio] - [#10996]) ([light.lifx docs])
-- Update snips to listen on new mqtt topic and utilize rawValue ([@tschmidty69] - [#11020]) ([snips docs]) (breaking change)
-- Change default js version to auto ([@andrey-git] - [#10999])
-- Serialize mochad requests ([@mtreinish] - [#11029]) ([mochad docs]) ([light.mochad docs]) ([switch.mochad docs])
-- In dev mode expose only relevant sources ([@andrey-git] - [#11026])
-- Added force_update for REST sensor ([@foxel] - [#11016]) ([sensor.miflora docs]) ([sensor.mqtt docs]) ([sensor.rest docs])
-- Add support for Logitech UE Smart Radios. ([@GreenTurtwig] - [#10077]) ([media_player.ue_smart_radio docs]) (new-platform)
-- Make notify.html5 depend on config ([@balloob] - [#11052]) ([notify.html5 docs])
-- This change fixes the error `OSError: [WinError 193]` on Windows debuggers (i.e., PyCharm) ([@tringler] - [#11034])
-- Added support for cover in tellstick ([@perfalk] - [#10858]) ([tellstick docs]) ([cover.tellstick docs]) (new-platform)
-- Add a caldav calendar component ([@maxlaverse] - [#10842]) ([calendar.caldav docs]) (new-platform)
-- Add GPS coords to meraki ([@addelovein] - [#10998]) ([device_tracker.meraki docs])
-- Refactor hue to split bridge support from light platform ([@andreacampi] - [#10691]) ([hue docs]) ([light.hue docs]) (breaking change) (new-platform)
-- add custom bypass status to total connect ([@uchagani] - [#11042]) ([alarm_control_panel.totalconnect docs])
-- Volvo on call: Optional use of Scandinavian miles. Also add average fuel consumption property ([@molobrakos] - [#11051]) ([volvooncall docs]) ([sensor.volvooncall docs])
-- Allow tradfri to read the available state of the device ([@pvizeli] - [#11056]) ([light.tradfri docs])
-- Upgrade aiohttp to 2.3.6 ([@fabaff] - [#11079])
-- Upgrade yarl to 0.16.0 ([@fabaff] - [#11078])
-- Upgrade psutil to 5.4.2 ([@fabaff] - [#11083]) ([sensor.systemmonitor docs])
-- Upgrade youtube_dl to 2017.12.10 ([@fabaff] - [#11080]) ([media_extractor docs])
-- Upgrade shodan to 1.7.7 ([@fabaff] - [#11084]) ([sensor.shodan docs])
-- Update tellcore-net to 0.4 ([@pvizeli] - [#11087]) ([tellstick docs])
-- Bump pymusiccast to version 0.1.6 ([@jalmeroth] - [#11091]) ([media_player.yamaha_musiccast docs])
-- Use luftdaten module ([@fabaff] - [#10970]) ([sensor.luftdaten docs]) (breaking change)
-- Bump pyatv to 0.3.9 ([@postlund] - [#11104]) ([apple_tv docs])
-- Report availability for TP-Link smart bulbs ([@DanNixon] - [#10976]) ([light.tplink docs])
-- Fix incorrect comment. ([@emosenkis] - [#11111])
-- Update Warrant ([@balloob] - [#11101]) ([cloud docs])
-- Fixed typo in automation.py ([@ryanm101] - [#11116]) ([config docs])
-- Add media position properties ([@pschmitt] - [#10076])
-- update pyripple ([@nkgilley] - [#11122]) ([sensor.ripple docs])
-- Skip HASS emulated Hue bridges from detection. ([@andreacampi] - [#11128]) ([hue docs])
-- Always consume the no_throttle keyword argument. ([@andreacampi] - [#11126])
-- Add problem device class ([@armills] - [#11130]) ([binary_sensor docs])
-- set default utc offset to 0 ([@pollett] - [#11114]) ([sensor.efergy docs])
-- Allow using more than one keyboard remote ([@BryanJacobs] - [#11061]) ([keyboard_remote docs])
-- ISY994 sensor improvements ([@OverloadUT] - [#10805]) ([isy994 docs]) ([binary_sensor.isy994 docs]) (breaking change)
-- Disable html5 notify dependency ([@balloob] - [#11135]) ([notify.html5 docs])
-- Upgrade Homematic ([@danielperna84] - [#11149]) ([homematic docs])
-- Fix X10 commands for mochad light turn on ([@mtreinish] - [#11146]) ([light.mochad docs])
-- Homematic next ([@pvizeli] - [#11156]) ([homematic docs]) (breaking change)
-- Resolve hostnames ([@pvizeli] - [#11160]) ([homematic docs])
-- Perform logbook filtering on the worker thread ([@armills] - [#11161]) ([logbook docs])
-- Don't connect to cloud if subscription expired ([@balloob] - [#11163]) ([cloud docs]) ([cloud.const docs])
-- Add install mode to homematic ([@pvizeli] - [#11164]) ([homematic docs])
-- convert alarmdecoder interface from async to sync ([@PhracturedBlue] - [#11168]) ([alarmdecoder docs])
-- Remove logging ([@cmsimike] - [#11173]) ([sensor.octoprint docs])
-- Revbump to SoCo 0.13 and add support for Night Sound and Speech Enhancement. ([@rbdixon] - [#10765]) ([media_player.sonos docs])
+- 更新 ecobee 版本以修复堆栈跟踪问题（[@PhracturedBlue] - [#10894]）（[ecobee docs]）
+- Pybotvac 多机器人支持（[@raymccarthy] - [#10843]）（[neato docs]）
+- 为手动警报控制面板提供更具声明式的超时语法。（[@bonzini] - [#10738]）（[alarm_control_panel.manual docs]）（[alarm_control_panel.manual_mqtt docs]）
+- 将 RESTful 传感器的 JSON 结果解包为属性。（[@nickovs] - [#10753]）（[sensor.rest docs]）
+- 将开发版本提升至 0.60.0.dev0（[@fabaff] - [#10912]）
+- 更新 eliqonline.py（[@molobrakos] - [#10914]）（[sensor.eliqonline docs]）
+- 添加 iAlarm 支持（[@RyuzakiKK] - [#10878]）（new-platform）
+- 修正 Samsung 关机行为（[@RiRomain] - [#10907]）（[media_player.samsungtv docs]）
+- 添加 Alpha Vantage 传感器（[@fabaff] - [#10873]）（[sensor.alpha_vantage docs]）（new-platform）
+- 不再在每次更新时重复获取接收器名称 / 升级至 denonavr 0.5.5（[@scarface-4711] - [#10915]）（[media_player.denonavr docs]）
+- 为 Prometheus 添加最小值和事件计数指标（[@bah2830] - [#10530]）（[prometheus docs]）
+- 更新 coveragerc（[@balloob] - [#10931]）
+- 报告 TP-Link 智能插座的可用性（[@DanNixon] - [#10933]）（[switch.tplink docs]）
+- 为电池电量设置百分比单位，以便历史记录正确显示；为保持一致性修改变量名（[@nbougues] - [#10932]）（[sensor.tesla docs]）
+- 将温控状态和目标温度导出到 Prometheus（[@hudashot] - [#10919]）（[prometheus docs]）
+- Tado 忽略无效设备（[@dasos] - [#10927]）（[climate.tado docs]）
+- 传感器数据变化时不忽略电压数据（[@PaulAnnekov] - [#10925]）（[xiaomi_aqara docs]）
+- 添加 ADS 组件（[@stlehmann] - [#10142]）（[ads docs]）（[binary_sensor.ads docs]）（[light.ads docs]）（[sensor.ads docs]）（[switch.ads docs]）（new-platform）
+- Gearbest 传感器（[@HerrHofrat] - [#10556]）（new-platform）
+- 添加 Ziggo Mediabox XL media_player（[@b10m] - [#10514]）（[media_player.ziggo_mediabox_xl docs]）（new-platform）
+- 通用温控器 initial_operation_mode（[@ziotibia81] - [#10690]）（[climate.generic_thermostat docs]）
+- 为开发版翻译使用新的构建路径（[@armills] - [#10937]）
+- 添加为新设备设置默认"离家时隐藏"的选项（[@masarliev] - [#10762]）（[device_tracker docs]）
+- 允许关闭 TP-Link 智能插座上的 LED（[@DanNixon] - [#10980]）（[switch.tplink docs]）
+- Meraki AP 设备追踪器（[@masarliev] - [#10971]）（[device_tracker.meraki docs]）（new-platform）
+- 更新 tradfri.py（[@pvizeli] - [#10991]）（[light.tradfri docs]）
+- webostv：使用前确保信号源存在（[@OddBloke] - [#10959]）（[media_player.webostv docs]）
+- 确保 Docker 脚本文件使用 LF 换行符，以支持 Docker for Windows。（[@EarthlingRich] - [#10067]）
+- 添加 Vera 场景（[@alanfischer] - [#10424]）（[vera docs]）（[scene.vera docs]）（new-platform）
+- 修复 Egardia 警报在重启后显示为未知的问题（[@jeroenterheerdt] - [#11010]）（[alarm_control_panel.egardia docs]）
+- 处理强制关闭 media_player.samsungtv 时的 OSError（[@lwis] - [#10997]）（[media_player.samsungtv docs]）
+- Sonos 中的随机播放支持（[@mar-schmidt] - [#10875]）（[media_player.sonos docs]）
+- 添加对 Canary 组件及平台的支持（[@snjoetw] - [#10306]）（[canary docs]）（[camera.canary docs]）（[sensor.canary docs]）（new-platform）
+- 忽略主机名未知的 Sonos 播放器（[@amelchio] - [#11013]）
+- 支持 LIFX Mini 产品（[@amelchio] - [#10996]）（[light.lifx docs]）
+- 更新 snips 以监听新的 mqtt 主题并使用 rawValue（[@tschmidty69] - [#11020]）（[snips docs]）（breaking change）
+- 将默认 js 版本改为 auto（[@andrey-git] - [#10999]）
+- 序列化 mochad 请求（[@mtreinish] - [#11029]）（[mochad docs]）（[light.mochad docs]）（[switch.mochad docs]）
+- 开发模式下仅暴露相关来源（[@andrey-git] - [#11026]）
+- 为 REST 传感器添加 force_update（[@foxel] - [#11016]）（[sensor.miflora docs]）（[sensor.mqtt docs]）（[sensor.rest docs]）
+- 添加对 Logitech UE Smart Radio 的支持。（[@GreenTurtwig] - [#10077]）（[media_player.ue_smart_radio docs]）（new-platform）
+- 使 notify.html5 依赖于配置（[@balloob] - [#11052]）（[notify.html5 docs]）
+- 此更改修复了 Windows 调试器（如 PyCharm）上的 `OSError: [WinError 193]` 错误（[@tringler] - [#11034]）
+- 在 tellstick 中添加对窗帘（cover）的支持（[@perfalk] - [#10858]）（[tellstick docs]）（[cover.tellstick docs]）（new-platform）
+- 添加 caldav 日历组件（[@maxlaverse] - [#10842]）（[calendar.caldav docs]）（new-platform）
+- 为 meraki 添加 GPS 坐标（[@addelovein] - [#10998]）（[device_tracker.meraki docs]）
+- 重构 hue，将网桥支持从灯光平台中拆分出来（[@andreacampi] - [#10691]）（[hue docs]）（[light.hue docs]）（breaking change）（new-platform）
+- 为 total connect 添加自定义旁路状态（[@uchagani] - [#11042]）（[alarm_control_panel.totalconnect docs]）
+- Volvo on call：可选使用斯堪的纳维亚里程。同时添加平均油耗属性（[@molobrakos] - [#11051]）（[volvooncall docs]）（[sensor.volvooncall docs]）
+- 允许 tradfri 读取设备的可用状态（[@pvizeli] - [#11056]）（[light.tradfri docs]）
+- 将 aiohttp 升级到 2.3.6（[@fabaff] - [#11079]）
+- 将 yarl 升级到 0.16.0（[@fabaff] - [#11078]）
+- 将 psutil 升级到 5.4.2（[@fabaff] - [#11083]）（[sensor.systemmonitor docs]）
+- 将 youtube_dl 升级到 2017.12.10（[@fabaff] - [#11080]）（[media_extractor docs]）
+- 将 shodan 升级到 1.7.7（[@fabaff] - [#11084]）（[sensor.shodan docs]）
+- 将 tellcore-net 更新到 0.4（[@pvizeli] - [#11087]）（[tellstick docs]）
+- 将 pymusiccast 提升到 0.1.6 版本（[@jalmeroth] - [#11091]）（[media_player.yamaha_musiccast docs]）
+- 使用 luftdaten 模块（[@fabaff] - [#10970]）（[sensor.luftdaten docs]）（breaking change）
+- 将 pyatv 提升到 0.3.9（[@postlund] - [#11104]）（[apple_tv docs]）
+- 报告 TP-Link 智能灯泡的可用性（[@DanNixon] - [#10976]）（[light.tplink docs]）
+- 修复错误的注释。（[@emosenkis] - [#11111]）
+- 更新 Warrant（[@balloob] - [#11101]）（[cloud docs]）
+- 修复 automation.py 中的拼写错误（[@ryanm101] - [#11116]）（[config docs]）
+- 添加媒体位置属性（[@pschmitt] - [#10076]）
+- 更新 pyripple（[@nkgilley] - [#11122]）（[sensor.ripple docs]）
+- 在检测时跳过 HASS 模拟的 Hue 网桥。（[@andreacampi] - [#11128]）（[hue docs]）
+- 始终消费 no_throttle 关键字参数。（[@andreacampi] - [#11126]）
+- 添加 problem 设备类别（[@armills] - [#11130]）（[binary_sensor docs]）
+- 将默认 UTC 偏移量设为 0（[@pollett] - [#11114]）（[sensor.efergy docs]）
+- 允许使用多个键盘遥控器（[@BryanJacobs] - [#11061]）（[keyboard_remote docs]）
+- ISY994 传感器改进（[@OverloadUT] - [#10805]）（[isy994 docs]）（[binary_sensor.isy994 docs]）（breaking change）
+- 禁用 html5 notify 依赖（[@balloob] - [#11135]）（[notify.html5 docs]）
+- 升级 Homematic（[@danielperna84] - [#11149]）（[homematic docs]）
+- 修复 mochad 灯光打开时的 X10 命令（[@mtreinish] - [#11146]）（[light.mochad docs]）
+- Homematic 后续更新（[@pvizeli] - [#11156]）（[homematic docs]）（breaking change）
+- 解析主机名（[@pvizeli] - [#11160]）（[homematic docs]）
+- 在工作线程上执行日志簿过滤（[@armills] - [#11161]）（[logbook docs]）
+- 订阅过期时不连接到云（[@balloob] - [#11163]）（[cloud docs]）（[cloud.const docs]）
+- 为 homematic 添加安装模式（[@pvizeli] - [#11164]）（[homematic docs]）
+- 将 alarmdecoder 接口从异步转换为同步（[@PhracturedBlue] - [#11168]）（[alarmdecoder docs]）
+- 移除日志记录（[@cmsimike] - [#11173]）（[sensor.octoprint docs]）
+- 升级到 SoCo 0.13 并添加对夜间音效和语音增强的支持。（[@rbdixon] - [#10765]）（[media_player.sonos docs]）
 
 [#10067]: https://github.com/home-assistant/home-assistant/pull/10067
 [#10076]: https://github.com/home-assistant/home-assistant/pull/10076

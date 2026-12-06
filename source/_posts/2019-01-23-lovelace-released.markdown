@@ -11,57 +11,56 @@ categories:
 - Dashboard
 og_image: /images/blog/2019-01-lovelace/demo.png
 ---
+今天，我们很高兴地宣布，在过去 8 个月里一直处于测试阶段的新 Lovelace UI，将成为 [Home Assistant 0.86](/blog/2019/01/23/release-86/) 的新默认界面。借助 Lovelace，我们为 Home Assistant 采用了构建用户界面的全新方式。我们不再将您 UI 的外观和风格存储在 configuration.yaml 中，也不再需要为更改而重启。借助 Lovelace，我们将 UI 相关的事务保留在 UI<sup>1</sup> 中，从而解锁了一整套全新的功能：
 
-Today we're happy to announce that our new Lovelace UI, which has been in beta for the last 8 months, is becoming the new default interface of [Home Assistant 0.86](/blog/2019/01/23/release-86/). With Lovelace we're taking a new approach to building user interfaces for Home Assistant. We're no longer storing the look and feel of your UI in your configuration.yaml, requiring restarts for changes. With Lovelace we're keeping the UI concerns in the UI<sup>1</sup>, unlocking a whole new set of features:
-
- - [24 cards](/dashboards/alarm-panel/) to place and configure as you like.
- - UI Editor. A configuration UI to manage your Lovelace UI including live preview when editing cards.
- - Fast. Using a static config allows us to build up the UI once.
- - Customizable.
-   - Cards have numerous options to configure how your data is presented.
-   - Themes; even at a per card basis.
-   - Ability to override names and icons of entities.
-   - Custom Cards from our amazing community are fully supported.
+ - [24 种卡片](/dashboards/alarm-panel/)，供您随心放置和配置。
+ - UI 编辑器。一个用于管理 Lovelace UI 的配置界面，编辑卡片时还支持实时预览。
+ - 快速。使用静态配置让我们只需构建一次 UI。
+ - 可定制。
+   - 卡片拥有众多选项，用于配置数据的呈现方式。
+   - 主题；甚至可以针对单个卡片进行设置。
+   - 能够覆盖实体的名称和图标。
+   - 完全支持来自我们出色社区的自定义卡片。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/XY3R0xI45wA" frameborder="0" allowfullscreen></iframe>
 </div>
 
-In case you're reading this and want to give it a try right now: we've updated [the Home Assistant demo](https://demo.home-assistant.io). It now features multiple Lovelace configuration examples. The demo is fully interactive, including the configuration UI (accessible via the menu in the top right). You can also access it by updating to Home Assistant 0.86.
+如果您正在阅读本文并想立即体验：我们已更新了 [Home Assistant 演示](https://demo.home-assistant.io)。它现在包含多个 Lovelace 配置示例。该演示完全可交互，包括配置 UI（可通过右上角的菜单访问）。您也可以通过更新到 Home Assistant 0.86 来访问它。
 
-For a deep dive into all the new features, check out the [latest episode of the Home Assistant podcast](https://hasspodcast.io/ha042/), featuring an interview with [Zack Arnett][@zsarnett] from the Lovelace team.
+欲深入了解所有新功能，请收听 [Home Assistant 播客的最新一期](https://hasspodcast.io/ha042/)，其中包含对来自 Lovelace 团队的 [Zack Arnett][@zsarnett] 的采访。
 
-For an overview of all the different features, check out the [Lovelace documentation](/dashboards/).
+有关所有不同功能的概览，请查看 [Lovelace 文档](/dashboards/)。
 
-<sup>1</sup>: If you prefer to write your Dashboard config in YAML, Home Assistant also includes an optional [YAML mode](/dashboards/yaml-mode/).
+<sup>1</sup>：如果您更喜欢以 YAML 编写仪表盘配置，Home Assistant 还提供了一个可选的 [YAML 模式](/dashboards/yaml-mode/)。
 
-## Migrating to Lovelace
+## 迁移到 Lovelace
 
-You have to do… nothing! If not configured, Lovelace will use the same algorithm to built-up the UI as the old UI did.
+您需要做的……就是什么都不用做！如果未进行配置，Lovelace 将使用与旧 UI 相同的算法来构建 UI。
 
-## History
+## 历史
 
-With Lovelace we've built a foundation that not only provides a lean and sleek interface, but will also allow us to add many new exciting features in the future. The main difference with the old UI is that we no longer store any UI concerns in the state machine.
+借助 Lovelace，我们构建了一个基础，它不仅提供了精简而优雅的界面，还将使我们未来能够添加许多令人兴奋的新功能。与旧 UI 的主要区别在于，我们不再在状态机中存储任何与 UI 相关的内容。
 
-When Home Assistant was started, I came up with an algorithm that would automatically organize the available entities in badges, cards and tabs; and then show that on the screen. Users demanded more influence; so over time, we've added a bunch of components and features of the backend whose main or sole purpose were to influence how the algorithm in the UI shows and organizes entities.
+Home Assistant 诞生之初，我设计了一种算法，它会自动将可用实体整理到徽章、卡片和标签页中，然后显示在屏幕上。用户希望拥有更多的影响力；因此随着时间的推移，我们添加了许多后端组件和功能，它们的主要甚至唯一目的就是影响 UI 中算法显示和整理实体的方式。
 
-As this kept growing, I realized that we were on the wrong path. It was impossible to get an algorithm that would fulfill all needs and the backend shouldn't be aware of anything in the frontend. It should just deliver the entities and the frontend should figure out how to display things together with the user.
+随着这些内容不断增长，我意识到我们走错了方向。不可能存在一种能满足所有需求的算法，而且后端也不应该感知前端的任何内容。后端应该只负责提供实体，而前端应该与用户一起决定如何展示这些内容。
 
-At the same time as this was happening, we also had some discussions about the development of the frontend. Users wanted more control on what is shown, when it's shown and how it's shown. Eventually, [@andrey-git] came up with Custom UI for the old interface. This allowed users to do whatever they wanted. However, it was limited to power users.
+与此同时，我们还就前端的开发进行了一些讨论。用户希望对显示什么内容、何时显示以及如何显示拥有更多控制权。最终，[@andrey-git] 为旧界面开发了 Custom UI。这让用户可以随心所欲地进行定制。然而，它仅限于高级用户使用。
 
-Lovelace was built [from the start](https://github.com/home-assistant/architecture/issues/14) to tackle these problems. The initial version completely dropped the algorithm and required users to add each card to their configuration. We went from a fully automatic UI to nothing. We launched it under the nomer "experimental UI" and it quickly gained traction. People loved the control and the ability to inject custom cards or entity rows at will.
+Lovelace [从一开始](https://github.com/home-assistant/architecture/issues/14)就是为解决这些问题而构建的。初始版本完全摒弃了算法，要求用户将每张卡片都添加到自己的配置中。我们从完全自动化的 UI 变成了什么都没有。我们以"实验性 UI"的名义发布了它，它迅速获得了关注。人们喜爱这种控制能力，以及随意注入自定义卡片或实体行的能力。
 
-The enthusiasm was great among our power users, however by switching away from an automatic UI, we were no longer beginner-friendly. A new user would open Home Assistant and they would see a blank, unconfigured UI. We realized that this had to be solved if we were to make Lovelace the default.
+高级用户们的热情非常高涨，然而，由于放弃了自动化 UI，我们不再对新手友好。新用户打开 Home Assistant 时，会看到一个空白且未配置的 UI。我们意识到，如果要让 Lovelace 成为默认界面，就必须解决这个问题。
 
-To solve this, we re-introduced our automatic algorithm. However, this time the algorithm generates a Lovelace configuration. If a user doesn't like the automatic configuration, they can take control and configure it to their liking. When you take control, the automatic generated configuration will no longer be updated by Home Assistant, allowing the user to change each detail.
+为了解决这个问题，我们重新引入了自动算法。不过，这一次算法生成的是 Lovelace 配置。如果用户不喜欢自动生成的配置，可以接管控制权，并按照自己的喜好进行配置。当您接管控制后，Home Assistant 将不再更新自动生成的配置，从而允许用户修改每一个细节。
 
-To make configuring your UI as easy as possible, Lovelace UI allows (custom) cards to include a config editor. This way the user will be able to quickly edit a card while a live preview shows how the changes look. If a card does not include an editor (yet), the user will be presented with a text editor in the browser.
+为了让配置 UI 尽可能简单，Lovelace UI 允许（自定义）卡片包含配置编辑器。这样，用户就可以快速编辑卡片，同时实时预览会显示更改后的效果。如果卡片（尚）未包含编辑器，用户将看到浏览器中的文本编辑器。
 
-Because of the ease to customize and share customizations, we've already seen a big community get created around Lovelace. They are very active in the #lovelace channel on [our chat](/join-chat/), and work is shared on [ShareTheLove.io](https://sharethelove.io/) and the [Lovelace section on Awesome HA](https://www.awesome-ha.com/#lovelace-ui).
+由于定制和分享定制内容非常方便，我们已经看到围绕 Lovelace 形成了一个庞大的社区。他们在 [我们的聊天室](/join-chat/) 的 #lovelace 频道中非常活跃，并在 [ShareTheLove.io](https://sharethelove.io/) 和 [Awesome HA 的 Lovelace 版块](https://www.awesome-ha.com/#lovelace-ui) 上分享作品。
 
-## Credits
+## 致谢
 
-Lovelace UI has been 8 months in the making and it has been a big undertaking. We've worked hard and are proud of being able to ship this first version. Lovelace UI would not have been possible without the following current and former members of the Lovelace team:
+Lovelace UI 的开发历时 8 个月，是一项浩大的工程。我们付出了辛勤的努力，并为能够发布第一个版本而感到自豪。如果没有以下 Lovelace 团队现任和前任成员，Lovelace UI 不可能问世：
 
  - [@balloob] / Paulus Schoutsen
  - [@bramkragten] / Bram Kragten
@@ -72,11 +71,11 @@ Lovelace UI has been 8 months in the making and it has been a big undertaking. W
  - [@thomasloven] / Thomas Lovén
  - [@zsarnett] / Zack Arnett
 
-I also want to thank the community for adopting this so eagerly, building a ton of helpful tooling and examples and helping one another to create beautiful UIs for their homes.
+我还要感谢社区如此热情地接纳它，构建了大量实用的工具和示例，并互相帮助为自己的家庭创建漂亮的 UI。
 
-## Old UI
+## 旧 UI
 
-The transition to Lovelace should be painless for most users. If you are encountering issues, please [let us know](https://github.com/home-assistant/home-assistant-polymer/issues). For the time being, you will be able to still change back to the old user interface on a per-device basis by going to the info developer tool and following the instructions.
+对大多数用户来说，迁移到 Lovelace 应该是无痛的。如果您遇到问题，请 [告诉我们](https://github.com/home-assistant/home-assistant-polymer/issues)。目前，您仍然可以针对每台设备切换回旧的用户界面，方法是前往 info 开发者工具并按照说明操作。
 
 [@andrey-git]: https://github.com/andrey-git
 [@balloob]: https://github.com/balloob

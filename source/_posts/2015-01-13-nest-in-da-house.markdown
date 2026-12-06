@@ -1,6 +1,6 @@
 ---
-title: "Nest in the house!"
-description: "Home Assistant has added Nest to its list of supported products."
+title: "Nest 来了！"
+description: "Home Assistant 已将 Nest 加入其支持的产品列表。"
 date: 2015-01-13 08:29:04 -0800
 date_formatted: January 13, 2015
 author: Paulus Schoutsen
@@ -10,15 +10,15 @@ categories:
 - Core
 ---
 
-For thet majority of its existence, Home Assistant primary focus was on presence detection, lights and switches. But not anymore as we're expanding the supported devices. Today, we're proud to introduce Nest Thermostat integration for Home Assistant contributed by [Stefano Fiorini](https://github.com/sfiorini)!
+在大部分时间里，Home Assistant 的主要关注点一直是存在检测、灯光和开关。但随着我们不断扩展支持的设备，情况已经不同了。今天，我们很自豪地推出由 [Stefano Fiorini](https://github.com/sfiorini) 贡献的 Home Assistant Nest 温控器集成！
 
 <p class='img'>
   <img src='/images/screenshots/nest-thermostat-card.png' />
 </p>
 
-The new integration exists out of two parts: a generic thermostat component and a Nest platform implementation. The initial version implements provides a read-only card and services to control it. The plan is in the future to add temperature and away mode controls from the thermostat card and more info dialog. Internally, we are using the Python package [python-nest by jkoelker](https://github.com/jkoelker/python-nest) to talk to the Nest.
+新的集成由两部分组成：一个通用的温控器组件和一个 Nest 平台实现。初始版本提供了一个只读卡片以及控制它的服务。计划在未来从温控器卡片和更多信息对话框中添加温度和离家模式控制。在内部，我们使用 Python 包 [python-nest by jkoelker](https://github.com/jkoelker/python-nest) 来与 Nest 通信。
 
-If you own a Nest thermostat, add the following lines to your `home-assistant.conf`:
+如果你拥有 Nest 温控器，请在你的 `home-assistant.conf` 中添加以下几行：
 
 ```conf
 [thermostat]

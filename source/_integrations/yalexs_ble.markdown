@@ -1,100 +1,100 @@
 ---
-description: Instructions on how to integrate Yale Access Bluetooth devices into Home Assistant.
+description: 将 Yale Access 蓝牙设备集成到 Home Assistant 的说明。
 ha_release: 2022.9
 ha_domain: yalexs_ble
 ---
 
-Integrates [Yale Access](https://www.yalehome.com/us/en/products/smart-technology/yale-access) Bluetooth devices into Home Assistant.
+将 [Yale Access](https://www.yalehome.com/us/en/products/smart-technology/yale-access) 蓝牙设备集成到 Home Assistant 中。
 
 {% include integrations/config_flow.md %}
 
-The **Yale Access Bluetooth** {% term integration %} will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，**Yale Access Bluetooth** {% term integration %} 将自动发现设备。
 
-Devices must have a Yale Access module installed to function with this {% term integration %} if one is not already built-in.
+如果设备没有内置 Yale Access 模块，则必须安装一个才能与此 {% term integration %} 配合使用。
 
-## Supported devices
+## 支持的设备
 
-- YRD216 (Yale Assure Lock Keypad with Physical Key)
-- YRL216 (Yale Assure Door Lever Lock with Push Button Keypad)
-- YRD226 (Yale Assure Lock Touchscreen Deadbolt with Physical Key)
-- YRL226 (Yale Assure Door Lever Lock Keypad)
-- YRD256 (Yale Assure Lock Keypad)
-- YRD420 (Yale Assure Lock 2)
-- YRD450 (Yale Assure Lock 2 Key Free)
-- YUR/SSDL/1/SIL and MBK (Yale Unity Screen Door Lock - Australia)
-- YUR/DEL/1/SIL and MBK (Yale Unity Entrance Lock - Australia)
-- IES-D210W-G0 (Yale Smart Safe)
-- YRSM-1 (Yale Smart Safe)
-- ASL-05 (August WiFi Smart Lock - Gen 4)
-- ASL-03 (August Smart Lock Pro - Gen 3)
-- ASL-02 (August Smart Lock Pro - Gen 2)
+- YRD216（Yale Assure Lock Keypad with Physical Key）
+- YRL216（Yale Assure Door Lever Lock with Push Button Keypad）
+- YRD226（Yale Assure Lock Touchscreen Deadbolt with Physical Key）
+- YRL226（Yale Assure Door Lever Lock Keypad）
+- YRD256（Yale Assure Lock Keypad）
+- YRD420（Yale Assure Lock 2）
+- YRD450（Yale Assure Lock 2 Key Free）
+- YUR/SSDL/1/SIL 和 MBK（Yale Unity Screen Door Lock - 澳大利亚）
+- YUR/DEL/1/SIL 和 MBK（Yale Unity Entrance Lock - 澳大利亚）
+- IES-D210W-G0（Yale Smart Safe）
+- YRSM-1（Yale Smart Safe）
+- ASL-05（August WiFi Smart Lock - 第 4 代）
+- ASL-03（August Smart Lock Pro - 第 3 代）
+- ASL-02（August Smart Lock Pro - 第 2 代）
 
-## Limited support devices
+## 有限支持的设备
 
-These devices do not send updates, but can be locked and unlocked.
+这些设备不会发送更新，但可以上锁和解锁。
 
-- MD-04I (Yale Conexis L1 (requires yale access module), Yale Conexis L2)
-- YRCB-490 (Yale Smart Cabinet Lock)
+- MD-04I（Yale Conexis L1（需要 Yale Access 模块）、Yale Conexis L2）
+- YRCB-490（Yale Smart Cabinet Lock）
 
-## Deadlock support
+## 死锁支持
 
-Some Yale locks support a deadlock function (secure mode) for locking both the inside and outside. A secure mode lock entity (initially disabled) is exposed for all locks and can be enabled where the lock is known to support this capability.
+某些 Yale 锁支持死锁功能（安全模式），可同时锁住内侧和外侧。所有锁都会暴露一个安全模式锁实体（entity）（初始为禁用状态），在已知锁支持此功能的情况下可以启用它。
 
-## Troubleshooting
+## 故障排除
 
-Lock operation requires setting up an encrypted connection highly sensitive to latency. It is recommended to use a [High-Performance Bluetooth adapter](/connectivity/bluetooth/#known-working-high-performance-adapters) or [ESPHome Bluetooth proxy](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) for stable operation.
+锁的操作需要建立对延迟高度敏感的加密连接。建议使用[高性能蓝牙适配器](/connectivity/bluetooth/#known-working-high-performance-adapters)或 [ESPHome 蓝牙代理](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)以获得稳定的运行效果。
 
-## Push updates
+## 推送更新
 
-Some locks only send push updates when they have an active HomeKit pairing. If your lock is not sending push updates, ensure it's paired with a HomeKit using an iOS device or the HomeKit controller {% term integration %}. The lock cannot be paired via HomeKit Controller and the Yale Access Bluetooth {% term integration %} on the same Home Assistant instance as they will both try to access the lock simultaneously and fail.
+某些锁只有在存在活动的 HomeKit 配对时才会发送推送更新。如果您的锁没有发送推送更新，请确保它已使用 iOS 设备或 HomeKit 控制器 {% term integration %} 与 HomeKit 配对。同一 Home Assistant 实例上的锁不能同时通过 HomeKit Controller 和 Yale Access Bluetooth {% term integration %} 配对，因为两者会同时尝试访问该锁并导致失败。
 
-One easy way to fix this is to create a new/second home in the Apple Home app and add the lock to that new home. Push updates should occur as intended after the lock is added.
+一个简单的解决方法是在 Apple 家庭（Home）应用中创建一个新/第二个家庭，并将锁添加到该新家庭中。锁添加完成后，推送更新应会按预期进行。
 
-Alternatively, call the `homeassistant.update_entity` action to force the {% term integration %} to update the lock state, or enable the always connected option.
+或者，可以调用 `homeassistant.update_entity` 动作强制 {% term integration %} 更新锁的状态，或者启用始终连接选项。
 
 {% include integrations/option_flow.md %}
 
-If the lock does not support push updates via advertisements or you want lock operation to be more responsive, you can enable always connected mode. Always connected will cause the lock to stay connected to Home Assistant via Bluetooth, which will use more battery.
+如果锁不支持通过广播进行推送更新，或者您希望锁的操作响应更快，可以启用始终连接模式。始终连接会使锁通过蓝牙保持与 Home Assistant 的连接，这会消耗更多电量。
 
-## Door sensors
+## 门传感器
 
-The lock must be calibrated in the Yale Access App for the door sensors to function correctly. If the door sensor has an unknown state or is not updating, try recalibrating the lock in the app.
+必须在 Yale Access 应用中对锁进行校准，门传感器才能正常工作。如果门传感器状态未知或未更新，请尝试在应用中重新校准锁。
 
-## Obtaining the offline key
+## 获取离线密钥
 
-The offline key and slot number are required to operate the lock. These credentials can be found in multiple places depending on the lock brand and model.
+操作锁需要离线密钥和槽位号。这些凭据可以在多个位置找到，具体取决于锁的品牌和型号。
 
-### Yale Access, Yale Home, or August Cloud
+### Yale Access、Yale Home 或 August 云
 
-The [Yale](/integrations/yale) or [August](/integrations/august) cloud {% term integration %} can automatically provision the offline key if the configured account has the key loaded. You may need to create or use a non-primary existing account with owner-level access to the lock, as not all accounts will have the key loaded. If the lock was not discovered by Home Assistant when the cloud {% term integration %} was loaded, reload the cloud {% term integration %} once the lock has been discovered.
+如果配置的账户中已加载密钥，[Yale](/integrations/yale) 或 [August](/integrations/august) 云 {% term integration %} 可以自动配置离线密钥。您可能需要创建或使用一个对锁具有所有者级别访问权限的非主账户，因为并非所有账户都加载了密钥。如果加载云 {% term integration %} 时 Home Assistant 未发现该锁，请在发现锁后重新加载云 {% term integration %}。
 
-If the offline key can automatically be provisioned, you will not be asked to enter it and the {% term integration %} should be automatically added, configured and running.
+如果离线密钥可以自动配置，系统将不会要求您输入密钥，{% term integration %} 应会自动添加、配置并运行。
 
-Most Yale branded locks can use the cloud {% term integration %} to obtain the offline key. Accessing the August cloud to receive the key may only work if the lock was purchased in a market that sells under both brands and the Yale cloud should be tried for other markets.
+大多数 Yale 品牌的锁可以使用云 {% term integration %} 获取离线密钥。访问 August 云获取密钥可能仅在锁购自同时销售两个品牌的市场时有效，其他市场应尝试使用 Yale 云。
 
-### iOS - Yale Access App or August App
+### iOS - Yale Access 应用或 August 应用
 
-The iOS app will only save the offline key to your device's filesystem if Auto-Unlock has been enabled and used at least once. Auto-Unlock can be disabled once the key has been loaded.
+只有在自动解锁（Auto-Unlock）已启用并至少使用过一次的情况下，iOS 应用才会将离线密钥保存到设备的文件系统中。密钥加载后可以禁用自动解锁。
 
-- Using [iMazing](https://imazing.com/) or [iPhone Backup Extractor](https://www.iphonebackupextractor.com/), find the backup files for the Yale Access app.
-- Look in the `Library/Preferences` `.plist` files for the Yale Access app and find the one with the value of `key` and `slot` using `Xcode` or any binary `plist` viewer.
+- 使用 [iMazing](https://imazing.com/) 或 [iPhone Backup Extractor](https://www.iphonebackupextractor.com/)，找到 Yale Access 应用的备份文件。
+- 在 Yale Access 应用的 `Library/Preferences` `.plist` 文件中查找，使用 `Xcode` 或任何二进制 `plist` 查看器找到包含 `key` 和 `slot` 值的文件。
 
-### Android - Yale Access App or August App
+### Android - Yale Access 应用或 August 应用
 
-The Android app will only save the offline key to your device's filesystem if Auto-Unlock has been enabled and used at least once. Auto-Unlock can be disabled once the key has been loaded.
+只有在自动解锁（Auto-Unlock）已启用并至少使用过一次的情况下，Android 应用才会将离线密钥保存到设备的文件系统中。密钥加载后可以禁用自动解锁。
 
-Root access is required to copy the `ModelDatabase.db` from `/data/data/com.august.bennu/databases`. Once copied, you can use [DB Browser for SQLite](https://sqlitebrowser.org/) to open the `ModelDatabase.db`, navigate to the table `LockData` and find the column `offlineKeys`. There, you will find a JSON that includes the `key` and `slot` properties.
+需要 root 权限才能从 `/data/data/com.august.bennu/databases` 复制 `ModelDatabase.db`。复制后，您可以使用 [DB Browser for SQLite](https://sqlitebrowser.org/) 打开 `ModelDatabase.db`，导航到 `LockData` 表并找到 `offlineKeys` 列。在那里，您会找到一个包含 `key` 和 `slot` 属性的 JSON。
 
 ### Android - Yale Home
 
-The Android app will only save the offline key to your device's filesystem if Auto-Unlock has been enabled and used at least once. Auto-Unlock can be disabled once the key has been loaded.
+只有在自动解锁（Auto-Unlock）已启用并至少使用过一次的情况下，Android 应用才会将离线密钥保存到设备的文件系统中。密钥加载后可以禁用自动解锁。
 
-Root access is required to copy the `ModelDatabase.sql` from `/data/data/com.assaabloy.yale/databases`. Once copied, you can use [DB Browser for SQLite](https://sqlitebrowser.org/) to open the `ModelDatabase.sql`, navigate to the table `LockData` and find the column `offlineKeys`. There, you will find a JSON that includes the `key` and `slot` properties.
+需要 root 权限才能从 `/data/data/com.assaabloy.yale/databases` 复制 `ModelDatabase.sql`。复制后，您可以使用 [DB Browser for SQLite](https://sqlitebrowser.org/) 打开 `ModelDatabase.sql`，导航到 `LockData` 表并找到 `offlineKeys` 列。在那里，您会找到一个包含 `key` 和 `slot` 属性的 JSON。
 
-## Troubleshooting
+## 故障排除
 
-### Lock frequently requires re-authentication
+### 锁频繁需要重新认证
 
-If you use the key from an iOS or Android device that you also frequently use to operate the lock, you may find that the key is rotated, and the integration can no longer authenticate. If you are using the [Yale](/integrations/yale) or [August](/integrations/august) integration to keep the key up to date, it may need to be reloaded to update the key. 
+如果您使用来自经常用于操作锁的 iOS 或 Android 设备的密钥，您可能会发现密钥被轮换，集成无法再进行认证。如果您使用 [Yale](/integrations/yale) 或 [August](/integrations/august) 集成来保持密钥最新，可能需要重新加载集成以更新密钥。
 
-To avoid the problem, create a second owner account in the Yale Home or August app, log in to it once on your iOS or Android device, operate the locks, log out of the account, remove the Yale or August integration from Home Assistant, and set up the integration again with the secondary owner account. This method avoids the problem because there is no longer an iOS or Android device logged into the secondary owner account that can rotate the key unexpectedly.
+为避免此问题，请在 Yale Home 或 August 应用中创建第二个所有者账户，在您的 iOS 或 Android 设备上登录一次，操作锁，然后退出该账户，从 Home Assistant 中移除 Yale 或 August 集成，并使用第二个所有者账户重新设置集成。这种方法可以避免此问题，因为不再有登录到第二个所有者账户的 iOS 或 Android 设备会意外轮换密钥。

@@ -1,13 +1,11 @@
 {%- comment -%}
-  A live demo of dashboard cards, running against the mocked backend of the
-  Home Assistant demo. The cards come from `demos` in
-  source/_data/dashboard_demos.yml, with the entities their `entity` names,
-  or that are in their `area`, from `entities` there.
+  仪表盘卡片的实时演示，运行在 Home Assistant 演示的模拟后端之上。卡片来自
+  source/_data/dashboard_demos.yml 中的 `demos`，这些卡片所用的实体取自其中
+  的 `entities`，即名称与卡片 `entity` 相同、或位于卡片 `area` 中的那些实体。
 
-  The page keeps the height from `heights` there for the demo, with a
-  placeholder, so nothing below it moves when the cards load.
-  source/javascripts/dashboard-demo.js adds the cards from the template once
-  they are in view, so their animations play where they can be seen.
+  页面通过占位符为演示保留其中 `heights` 的高度，这样在卡片加载时，其下方
+  的内容不会移动。source/javascripts/dashboard-demo.js 会在卡片进入视野后
+  从模板中添加卡片，让它们的动画能在可见之处播放。
 
   {% include dashboard/demo.html demo="feature_toggle" caption="Toggle." %}
 {%- endcomment -%}
@@ -15,8 +13,7 @@
 {%- assign demo_cards = demo_data.demos[include.demo] -%}
 {%- assign demo_height = demo_data.heights[include.demo] | default: 56 -%}
 {%- comment -%}
-  Only the entities the cards show, by their `entity` or the `area` they are
-  in, to keep the page small.
+  仅保留卡片所显示的实体（按其 `entity` 或其所在的 `area`），以保持页面精简。
 {%- endcomment -%}
 {%- assign demo_entity_ids = demo_cards | map: "entity" -%}
 {%- assign demo_area_ids = demo_cards | map: "area" | compact -%}

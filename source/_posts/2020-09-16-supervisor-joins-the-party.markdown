@@ -9,93 +9,92 @@ author_twitter: ludeeus
 categories: Announcements
 og_image: /images/blog/2020-09-16-supervisor-joins-the-party/social.png
 ---
+Supervisor 负责管理您的系统，让您可以安心管理您的家。它是 Home Assistant Operating System 跳动的心脏，确保您的系统保持安全并及时更新。当出现问题时，Supervisor 会帮助您恢复系统。
 
-The Supervisor is responsible for managing your system so that you can manage your home. It’s the beating heart of the Home Assistant Operating System and it ensures that your system stays secure and up to date. When things do go wrong, the Supervisor is there to help you recover the system.
+今年早些时候，我们限制了 Supervisor 所支持系统的范围。这让我们有机会投入更多时间和资源来提升稳定性、易用性改进以及新功能。
 
-Earlier this year, we limited the scope of what systems we support with the Supervisor. This has given us the opportunity to invest more time and resources into stability, usability improvements and new features.
+## 崩溃报告
 
-## Crash Reporting
+Supervisor 现在可以与开发 Supervisor 的 Home Assistant 开发者共享匿名化的诊断信息和崩溃信息。此选项当然是自愿开启的，默认处于禁用状态。启用后，您无需手动提交 issue 即可上报问题！
 
-The Supervisor can now share anonymized diagnostics and crash information with the Home Assistant developers that work on the Supervisor. This option is, of course, opt-in and disabled by default. With this enabled, you submit issues without needing to open an issue!
+![诊断图示](/images/blog/2020-09-16-supervisor-joins-the-party/diagnostics.png)
 
-![diagnostics graphic](/images/blog/2020-09-16-supervisor-joins-the-party/diagnostics.png)
+自我们推出此功能以来，已收到超过 25,000 个事件，生成了大约 120 个独立问题。我们已经修复了其中 80 多个问题！每次发布都因这些报告而包含修复，使 Supervisor 更加稳定；这充分展示了它的强大之处。
 
-Since we introduced this feature, over 25,000 events have been sent, generating around 120 unique issues. We have already fixed over 80 issues! With each release, fixes have been made as a result of these reports, making the Supervisor even more stable; This really shows how powerful it is.
-
-Big thanks to [Sentry][sentry], for powering and sponsoring this great feature.
-
-<blockquote>
-   "Accurate information is a key part of motivation." - Mary Ann Allison
-</blockquote>
-
-## Improve add-on availability with the new watchdog feature
-
-Add-ons for Home Assistant allow you to run third-party applications easily. These applications will benefit from the same management features also used to manage your Home Assistant installation.
-
-Add-on developers will be able to activate additional functionality for their add-on with the new “watchdog” add-on option. This enables application-level monitoring and allows the Supervisor to check if the add-on is behaving correctly using the ways specified by the developer.
-
-Not all add-ons have this feature and an add-on can still get themselves into problems that they can’t recover from, causing the application not to work as expected and crash. For this purpose, we have introduced a new watchdog toggle for advanced users. The functionality is similar to Docker’s health checks but operates outside of the container, making it a more robust option.
-
-![watchdog graphic](/images/blog/2020-09-16-supervisor-joins-the-party/watchdog.png)
-
-When the watchdog is enabled for an add-on, the Supervisor will automatically restart the add-on if it stops, regardless of the reason (crash/manual stop). The watchdog does not know if you’re testing an add-on or playing around with different options, and so it might restart when you don’t need it. You should only enable the watchdog after you are finished setting the add-on up and want to make sure it’s running 24/7.
+特别感谢 [Sentry][sentry] 为这一出色功能提供支持并赞助。
 
 <blockquote>
-   "Never stop never stopping." - Conner4Real
+   "准确的信息是激励的关键部分。" - Mary Ann Allison
 </blockquote>
 
-## Network Manager
+## 通过全新的看门狗功能提升附加组件的可用性
 
-The most requested feature is here! You can now manage the network settings from the Supervisor interface. Previously you would have to fiddle with “nmcli” or go through the tedious act of importing configuration files from USB-sticks just to set a static IP address for your Home Assistant installation. With the introduction of the Supervisor’s Network Manager this can now be handled from the Supervisor panel in your Home Assistant UI. You will find this under the system tab.
+Home Assistant 的附加组件让您可以轻松运行第三方应用程序。这些应用程序将受益于与您管理 Home Assistant 安装相同的管理功能。
 
-![dialog graphic](/images/blog/2020-09-16-supervisor-joins-the-party/dialog.png)
+附加组件开发者可以通过全新的"watchdog"（看门狗）附加组件选项为其附加组件激活额外功能。这实现了应用级别的监控，并允许 Supervisor 按照开发者指定的方式检查附加组件是否正常运行。
 
-This is just the start to make advanced host management more accessible and it only touches a minimal part of what we will be able to do with it. Support for Wi-Fi and Bluetooth will follow later as part of our usability improvements.
+并非所有附加组件都具有此功能，而且附加组件仍可能陷入无法自行恢复的问题，导致应用程序无法按预期工作甚至崩溃。为此，我们为高级用户引入了一个新的看门狗开关。其功能类似于 Docker 的健康检查，但在容器之外运行，因此是一个更稳健的选择。
+
+![看门狗图示](/images/blog/2020-09-16-supervisor-joins-the-party/watchdog.png)
+
+当为某个附加组件启用看门狗后，如果该附加组件停止运行，无论原因如何（崩溃/手动停止），Supervisor 都会自动重启它。看门狗并不知道您是在测试附加组件还是在尝试不同的选项，因此它可能会在您不需要时进行重启。您应该只在完成附加组件的设置并希望确保其全天候运行之后，才启用看门狗。
 
 <blockquote>
-   "OMG. Finally." - @cogneato
+   "永不停歇，永不停止。" - Conner4Real
 </blockquote>
 
-## Observer Plugin
+## 网络管理器
 
-The Supervisor provides several other services using “plugins”. Plugins are microservices that add features to help run Home Assistant + add-ons and manage your system. The latest plugin added is the [Observer plugin][observer]. The observer keeps an eye on the Supervisor. It provides a diagnostics portal on port `4357`(HELP). In case you ever lose access to the Supervisor, you can go to the Observer Portal to get the Supervisor status and logs and diagnose what’s wrong (and share it with us). The benefit of having this as a web portal is that you no longer need to attach a monitor and keyboard to your device or know the Linux commands to get the information out.
+呼声最高的功能来了！您现在可以从 Supervisor 界面管理网络设置。以前，您必须折腾"nmcli"，或者经历从 U 盘导入配置文件这一繁琐过程，才能为您的 Home Assistant 安装设置静态 IP 地址。随着 Supervisor 网络管理器的推出，现在可以直接在 Home Assistant UI 的 Supervisor 面板中进行处理。您可以在系统标签页下找到它。
 
-This is the first version and will be extended with more information and functionality in the future.
+![对话框图示](/images/blog/2020-09-16-supervisor-joins-the-party/dialog.png)
 
-![observer graphic](/images/blog/2020-09-16-supervisor-joins-the-party/observer.png)
+这只是让高级主机管理更易于使用的开始，而且它仅触及我们未来所能实现功能的一小部分。对 Wi-Fi 和蓝牙的支持将作为易用性改进的一部分稍后推出。
 
 <blockquote>
-   "Better to have, and not need, than to need, and not have." - Franz Kafka
+   "天哪，终于等到了。" - @cogneato
 </blockquote>
 
-## Improved Audio
+## Observer 插件
 
-Early this year, we built a new Audio layer with a central sound server based on [PulseAudio][pulseaudio]. With this system in place, all add-ons and Home Assistant can simultaneously use audio devices and paired Bluetooth-speakers work flawlessly.
+Supervisor 还通过"插件"提供若干其他服务。插件是微服务，用于添加功能以帮助运行 Home Assistant + 附加组件并管理您的系统。最新添加的插件是 [Observer 插件][observer]。Observer 负责监视 Supervisor。它在端口 `4357`（HELP）上提供一个诊断门户。万一您失去对 Supervisor 的访问权限，可以前往 Observer 门户获取 Supervisor 的状态和日志，诊断问题所在（并与我们分享）。将其作为 Web 门户的好处是，您不再需要为设备连接显示器和键盘，也不需要了解 Linux 命令即可获取信息。
 
-![audio graphic](/images/blog/2020-09-16-supervisor-joins-the-party/audio.png)
+这是第一个版本，未来将扩展更多信息和功能。
 
-We will be working on exposing more of these features via the UI in the future, such as controlling the audio volume. The command-line interface supports most of the functionality already and is accessible via the SSH & Web Terminal add-on and entering `ha audio --help`.
+![Observer 图示](/images/blog/2020-09-16-supervisor-joins-the-party/observer.png)
+
+<blockquote>
+   "有而不用，胜过用而无有。" - Franz Kafka
+</blockquote>
+
+## 改进的音频
+
+今年年初，我们基于 [PulseAudio][pulseaudio] 构建了一个带有中央声音服务器的新音频层。有了这套系统，所有附加组件和 Home Assistant 可以同时使用音频设备，已配对的蓝牙音箱也能完美工作。
+
+![音频图示](/images/blog/2020-09-16-supervisor-joins-the-party/audio.png)
+
+未来我们将致力于通过 UI 公开更多此类功能，例如控制音量。命令行界面已支持大部分功能，可通过 SSH & Web Terminal 附加组件访问并输入 `ha audio --help` 使用。
 
 <p class='img'>
    <img src='/images/blog/2020-09-16-supervisor-joins-the-party/spotify.png' alt='Screenshot of Spotify connected to Home Assistant as audio output.'>
-   The <a href="https://github.com/hassio-addons/addon-spotify-connect">Spotify Connect add-on</a> from Community Add-Ons allows playing Spotify via Home Assistant
+   来自 Community Add-Ons 的 <a href="https://github.com/hassio-addons/addon-spotify-connect">Spotify Connect 附加组件</a> 允许通过 Home Assistant 播放 Spotify
 </p>
 
-## Improved mDNS
+## 改进的 mDNS
 
-Hostnames on your network often end with `.local`, for example, `http://homeassistant.local:8123`. This is a feature called mDNS. With Home Assistant OS and Supervised systems, this hasn’t always been functioning as well as it should have. This is a side effect caused by using the Docker layers to power the systems.
+您网络中的主机名通常以 `.local` 结尾，例如 `http://homeassistant.local:8123`. 这是一项名为 mDNS 的功能。对于 Home Assistant OS 和 Supervised 系统，它的表现一直不尽如人意。这是使用 Docker 层来驱动系统所带来的副作用。
 
-Last year we introduced a new DNS backend based on [CoreDNS][coredns]. This year, we’ve extended our DNS plugin with mDNS support and are forwarding all multicast traffic from mDNS onto the Supervisor’s internal network.
+去年我们推出了基于 [CoreDNS][coredns] 的新 DNS 后端。今年，我们为 DNS 插件扩展了 mDNS 支持，并将所有来自 mDNS 的组播流量转发到 Supervisor 的内部网络。
 
-This means we now have support for `.local` domains everywhere and it is transparent throughout the whole system, including Home Assistant and all add-ons.
+这意味着我们现在在各处都支持 `.local` 域名，并且在整个系统中（包括 Home Assistant 和所有附加组件）都是透明的。
 
 <blockquote>
-   "It’s not DNS. There’s no way it’s DNS. It was DNS. - anonymous
+   "这不是 DNS。绝不可能是 DNS。原来是 DNS。" - 匿名
 </blockquote>
 
-## That’s it!
+## 就这些！
 
-There have been a lot of updates to the Supervisor. In the end, we hope that you don’t notice any of them. Because if the Supervisor does it’s job, you’re just automating your home without worrying about maintenance of your system.
+Supervisor 已经进行了大量更新。说到底，我们希望您不会注意到其中任何一项。因为如果 Supervisor 尽职尽责，您就可以专注于家庭自动化，而无需担心系统维护。
 
 [coredns]: https://coredns.io/
 [observer]: https://github.com/home-assistant/plugin-observer

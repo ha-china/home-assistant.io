@@ -1,148 +1,148 @@
 ---
-description: Instructions on how to integrate the Velux KLF 200 with Home Assistant.
+description: 将 Velux KLF 200 与 Home Assistant 集成的说明。
 ha_release: 0.49
 ha_domain: velux
 ---
 
-The [Velux](https://www.velux.com/) {% term integration %} for Home Assistant allows you to connect to a Velux KLF 200 interface so you can control [io-homecontrol](http://www.io-homecontrol.com) devices, such as windows, blinds, lights, and switches. The integration lets you start scenes configured on the KLF 200.
+Home Assistant 的 [Velux](https://www.velux.com/) {% term integration %} 允许您连接 Velux KLF 200 接口，从而控制 [io-homecontrol](http://www.io-homecontrol.com) 设备，例如窗户、百叶窗、灯具和开关。该集成还可以启动在 KLF 200 上配置的场景。
 
-## Prerequisites
+## 前提条件
 
-At least firmware version > 2.0.0.0 is required on the KLF 200 device. The firmware images may be obtained from the [vendor's website](https://www.velux.com/klf200) and may be imported via the web interface of your KLF 200.
+KLF 200 设备需要至少 2.0.0.0 以上的固件版本。固件镜像可从[厂商网站](https://www.velux.com/klf200)获取，并通过 KLF 200 的网页界面导入。
 
-1. Make sure you have the password for your gateway's wireless access point.
-    - You'll find it printed on the underside of your KLF 200 device.
-    - It is not the web login password.
-2. Reboot or power cycle the KLF 200 device.
-    - You must complete the configuration within 5 minutes of rebooting the device while its Wi-Fi access point is still visible.
-3. During configuration, keep your Home Assistant connected to your regular network.
-    - Don't connect to the device's wireless access point.
+1. 确保您拥有网关无线接入点的密码。
+    - 您可以在 KLF 200 设备底部找到印在上面的密码。
+    - 它不是网页登录密码。
+2. 重启或重新上电 KLF 200 设备。
+    - 您必须在设备重启后的 5 分钟内、且其 Wi-Fi 接入点仍然可见时完成配置。
+3. 配置期间，请让 Home Assistant 保持连接到您的常规网络。
+    - 不要连接到设备的无线接入点。
 
 {% include integrations/config_flow.md %}
 
-During configuration, you will be asked for a hostname and password:
+配置过程中，系统会要求您输入主机名和密码：
 
 {% configuration_basic %}
 Hostname:
-    description: "The IP address or hostname of the KLF 200 gateway. You can find it in your router."
+    description: "KLF 200 网关的 IP 地址或主机名。您可以在路由器中找到它。"
 Password:
-    description: "The password of the gateway's wireless access point. You can find it printed on the underside of the device. It is not the web login password."
+    description: "网关无线接入点的密码。您可以在设备底部找到印在上面的密码。它不是网页登录密码。"
 {% endconfiguration_basic %}
 
-Remember: You must complete the configuration within 5 minutes of rebooting the KLF 200 gateway. If you can't complete in time and setup fails, power cycle the device and try again.
+请记住：您必须在重启 KLF 200 网关后的 5 分钟内完成配置。如果未能及时完成导致设置失败，请重新上电设备并重试。
 
-## Supported functionality
+## 支持的功能
 
-There is currently support for the following entity platforms:
+目前支持以下实体（entity）平台：
 
-- [Binary sensor](#binary-sensor)
-- [Button](#button)
-- [Cover](#cover)
-- [Light](#light)
-- [Number](#number)
-- [Scene](#scene)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [按钮](#button)
+- [卷帘](#cover)
+- [灯](#light)
+- [数字](#number)
+- [场景](#scene)
+- [开关](#switch)
 
-### Binary sensor
+### 二进制传感器
 
-Velux windows equipped with a rain sensor provide a moisture binary sensor.
+配备雨量传感器的 Velux 窗户会提供一个湿度二进制传感器。
 
-Rain sensors:
+雨量传感器：
 
-- Are created only for windows that report a rain sensor.
-- Are disabled by default.
-- Are polled every 5 minutes because the KLF 200 does not report rain-state changes automatically.
-- May report `on` when the window's opening limitation indicates that rain protection is active.
+- 仅为报告雨量传感器的窗户创建。
+- 默认处于禁用状态。
+- 每 5 分钟轮询一次，因为 KLF 200 不会自动报告雨量状态变化。
+- 当窗户的开度限制表明防雨保护已激活时，可能会报告 `on`。
 
-The rain sensor and the opening-position limitation entities use the same gateway data. As a result, setting the opening limitation to 11% or less can cause the rain sensor to report wet even when no rain is detected.
+雨量传感器和开度位置限制实体使用相同的网关数据。因此，将开度限制设置为 11% 或更低，可能导致雨量传感器在没有检测到雨水时也报告为潮湿。
 
-### Button
+### 按钮
 
-The integration provides the following buttons:
+该集成提供以下按钮：
 
-- **Identify**: The identify button sends a `wink` command to the selected Velux device. The device briefly moves or otherwise signals its location, allowing you to match the Home Assistant entity with the physical window, blind, shutter, or other product.
-- **Restart gateway**: Reboots the KLF 200 gateway. This is a configuration entity.
+- **Identify（识别）**：识别按钮向选定的 Velux 设备发送 `wink` 命令。设备会短暂移动或以其他方式指示其位置，让您能够将 Home Assistant 实体与实际的窗户、百叶窗、卷帘或其他产品对应起来。
+- **Restart gateway（重启网关）**：重启 KLF 200 网关。这是一个配置实体。
 
-### Cover
+### 卷帘
 
-The integration creates cover entities for supported KLF 200 opening devices, including:
+该集成为受支持的 KLF 200 开合设备创建卷帘（cover）实体，包括：
 
-- Windows
-- Awnings
-- Garage doors
-- Gates
-- Roller shutters
-- Blinds
-- Dual roller shutters. A dual roller shutter creates three cover entities:
-  - A combined entity controlling both curtains
-  - An upper-curtain entity
-  - A lower-curtain entity
+- 窗户
+- 遮阳篷
+- 车库门
+- 大门
+- 卷帘门
+- 百叶窗
+- 双层卷帘门。双层卷帘门会创建三个卷帘实体：
+  - 同时控制两层帘布的组合实体
+  - 上层帘布实体
+  - 下层帘布实体
 
-All Velux cover entities support:
+所有 Velux 卷帘实体都支持：
 
-- Open
-- Close
-- Stop
-- Set position
+- 打开
+- 关闭
+- 停止
+- 设置位置
 
-The **Open cover**, **Close cover**, and **Set cover position** actions support an optional `speed` option. Use `slow` or `fast`, or omit `speed` to use the device's default speed.
+**Open cover（打开卷帘）**、**Close cover（关闭卷帘）**和 **Set cover position（设置卷帘位置）**动作支持可选的 `speed` 选项。可以使用 `slow` 或 `fast`，或省略 `speed` 以使用设备的默认速度。
 
-Blinds additionally support:
+百叶窗还额外支持：
 
-- Open tilt
-- Close tilt
-- Stop tilt
-- Set tilt position
+- 打开倾斜
+- 关闭倾斜
+- 停止倾斜
+- 设置倾斜位置
 
-### Light
+### 灯
 
-The integration supports two types of light entities:
+该集成支持两种类型的灯实体：
 
-- **On/off lights**: Support turning the light on and off.
-- **Dimmable lights**: Support turning the light on and off and setting brightness.
+- **开/关灯**：支持打开和关闭灯。
+- **可调光灯**：支持打开和关闭灯以及设置亮度。
 
-Color temperature, RGB color, and effects are not supported.
+不支持色温、RGB 颜色和效果。
 
-### Number
+### 数字
 
-The integration provides the following number entities:
+该集成提供以下数字（number）实体：
 
-- **Exterior heating intensity**: A percentage from 0 to 100%, in 1% steps.
-- **Open position limitation**: The minimum opening position allowed for a cover device.
-- **Closed position limitation**: The maximum closing position allowed for a cover device.
+- **Exterior heating intensity（外部加热强度）**：0 到 100% 的百分比，步长为 1%。
+- **Open position limitation（开度位置限制）**：卷帘设备允许的最小开度位置。
+- **Closed position limitation（关闭位置限制）**：卷帘设备允许的最大关闭位置。
 
-The open and close position limitation entities are configuration entities and [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Note that some cover devices may refuse setting an open or close limitation, resulting in an error when trying to do so.
+开度和关闭位置限制实体是配置实体，并且[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。请注意，某些卷帘设备可能会拒绝设置开度或关闭限制，尝试设置时会导致错误。
 
-### Scene
+### 场景
 
-Scenes configured on the KLF 200 are exposed as Home Assistant scenes and can be activated from Home Assistant.
+在 KLF 200 上配置的场景会作为 Home Assistant 场景公开，并可以从 Home Assistant 中激活。
 
-Scenes are loaded when the integration is set up. Changes made to the scene list on the KLF 200 are not automatically reflected in Home Assistant until the integration is reloaded or restarted.
+场景在集成设置时加载。在 KLF 200 上对场景列表所做的更改，在重新加载或重启集成之前不会自动反映到 Home Assistant 中。
 
-### Switch
+### 开关
 
-On/off switches connected to the KLF 200 are exposed as switch entities.
+连接到 KLF 200 的开/关开关会作为开关实体公开。
 
-## Known limitations
+## 已知限制
 
-The number entities for the window opening limitation and the rain sensor binary sensor use the same data from the gateway. If you set the opening limitation to 11% or less, the rain sensor can show as wet even when no rain is detected.
+窗户开度限制的数字实体和雨量传感器二进制传感器使用来自网关的相同数据。如果您将开度限制设置为 11% 或更低，即使没有检测到雨水，雨量传感器也可能显示为潮湿。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Unsupported Hardware
+## 不支持的硬件
 
 ### Velux KLF 150
 
-The Velux KLF 150 is not supported by this {% term integration %}, even though Velux markets it as the replacement for the now-discontinued KLF 200. Unlike the KLF 200, the KLF 150 does not provide a local API that Home Assistant can communicate with directly.
+Velux KLF 150 不受此 {% term integration %} 支持，尽管 Velux 将其宣传为已停产的 KLF 200 的替代品。与 KLF 200 不同，KLF 150 不提供 Home Assistant 可以直接通信的本地 API。
 
-However, there is a community [project](https://github.com/uncaught/gpio-shutter-bridge) that bridges the KLF 150's GPIO interface with MQTT. Using this project with additional hardware, you can control your KLF 150 through the [MQTT Cover integration](/integrations/cover.mqtt/).
+不过，社区有一个[项目](https://github.com/uncaught/gpio-shutter-bridge)可以将 KLF 150 的 GPIO 接口与 MQTT 桥接。将此项目与额外的硬件配合使用，您可以通过 [MQTT Cover 集成](/integrations/cover.mqtt/)控制您的 KLF 150。
 
-### Velux KIG 300 (included in the Velux Active (KIX 300) kit)
+### Velux KIG 300（包含在 Velux Active (KIX 300) 套件中）
 
-The Velux KIG 300 is not supported by this {% term integration %}. To integrate the Velux KIG 300 with Home Assistant, use the [HomeKit Controller](/integrations/homekit_controller/) {% term integration %} to control your windows and covers, including curtains. If you obtained the KIG 300 as part of the Velux Active (KIX 300) kit, the included KLA 300 air quality sensor will also be supported by the HomeKit Controller integration.
+Velux KIG 300 不受此 {% term integration %} 支持。要将 Velux KIG 300 与 Home Assistant 集成，请使用 [HomeKit Controller](/integrations/homekit_controller/) {% term integration %} 来控制您的窗户和卷帘，包括窗帘。如果您是通过 Velux Active (KIX 300) 套件获得的 KIG 300，随附的 KLA 300 空气质量传感器也将受到 HomeKit Controller 集成的支持。
 
-Add the Velux KIG 300 gateway using HomeKit pairing (with the pairing code on the sticker on the bottom of the device). The devices connected to the gateway, including sensors, will be automatically discovered and added to Home Assistant.
+使用 HomeKit 配对添加 Velux KIG 300 网关（配对码位于设备底部的贴纸上）。连接到网关的设备（包括传感器）将被自动发现并添加到 Home Assistant。

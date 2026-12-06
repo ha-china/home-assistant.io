@@ -9,184 +9,183 @@ categories:
 - Release-Notes
 - Core
 ---
+0.70 版本发布时间到了。它比预期稍晚了一些，因为我们对前端的构建方式进行了重大改造。这不会对前端的外观或行为产生任何影响。感谢所有运行 beta 版本并帮助测试的人。目前看来，Firefox 在运行 Hass.io 面板时仍然存在一些问题。我们正在努力尽快发布修复程序。
 
-It's time for release 0.70. It's a little later than expected because of a major overhaul of how our frontend is build. It should not have any impact on how the frontend looks or behaves. Thanks to all the people running the beta who helped test this. Right now it looks like Firefox is still having some issues running the Hass.io panel. We're working on releasing a fix for that soon.
+如果您正在使用自定义 UI 或面板，则有一些更改。请确保运行最新版本。更多信息请参阅我们的[开发者博客](https://developers.home-assistant.io/blog/2018/05/22/custom-ui-panels-api.html)。
 
-If you're using custom UI or Panels, some changes have been made. Make sure you run the latest version. More info on our [developer blog](https://developers.home-assistant.io/blog/2018/05/22/custom-ui-panels-api.html).
+说到开发者博客，这是一个新博客，并配有相应的 [Twitter 账号](https://twitter.com/hass_devs)。这是我们持续将 Home Assistant 用户和开发者的内容与互动分开的努力的一部分。
 
-Talking about our developer blog, this is a new blog with accompanying [Twitter account](https://twitter.com/hass_devs). This is part of our ongoing effort of splitting content and interaction for users and developers of Home Assistant.
+本次发布中一个很酷的新组件是 [Konnected][konnected docs]（[产品页面](https://konnected.io/)）。它允许您连接现有的有线报警系统，并将其直接接入 Home Assistant！
 
-One cool new component in this release is [Konnected][konnected docs] ([product page](https://konnected.io/)). It allows you to connect your existing wired alarm systen and plug it … straigt into Home Assistant!
+本次发布中另一个很酷的组件是 [Facebox][image_processing.facebox docs]。它允许您对摄像头画面进行本地人脸检测。迫不及待想看到人们用它做出的酷炫东西。
 
-Another cool one this release is [Facebox][image_processing.facebox docs]. It will allow you to do local face detection on your camera feeds. Can't wait to hear the cool things people will do with this.
+## 新平台
 
-## New Platforms
+- 将 SABnzbd 转换为组件（[@jeradM] - [#12915]）（[sabnzbd docs]）（[sensor.sabnzbd docs]）（破坏性变更）（新平台）
+- 添加更多 homematicip cloud 组件（[@mxworm] - [#14084]）（[homematicip_cloud docs]）（[binary_sensor.homematicip_cloud docs]）（[light.homematicip_cloud docs]）（[switch.homematicip_cloud docs]）（新平台）
+- 添加 facebox（[@robmarkcole] - [#14356]）（[image_processing.facebox docs]）（新平台）
+- 添加 SpaceAPI 支持（[@fabaff] - [#14204]）（[spaceapi docs]）（新平台）
+- Samsung Family hub 摄像头组件（[@Klathmon] - [#14458]）（[camera.familyhub docs]）（新平台）
+- 添加 Konnected 组件，支持发现、二进制传感器和开关（[@heythisisnate] - [#13670]）（[konnected docs]）（[binary_sensor.konnected docs]）（[switch.konnected docs]）（新平台）
+- 新传感器 FinTS（[@ChristianKuehnel] - [#14334]）（[sensor.fints docs]）（新平台）
 
-- Converted SABnzbd to a component ([@jeradM] - [#12915]) ([sabnzbd docs]) ([sensor.sabnzbd docs]) (breaking change) (new-platform)
-- Add more homematicip cloud components ([@mxworm] - [#14084]) ([homematicip_cloud docs]) ([binary_sensor.homematicip_cloud docs]) ([light.homematicip_cloud docs]) ([switch.homematicip_cloud docs]) (new-platform)
-- Adds facebox ([@robmarkcole] - [#14356]) ([image_processing.facebox docs]) (new-platform)
-- Add SpaceAPI support ([@fabaff] - [#14204]) ([spaceapi docs]) (new-platform)
-- Samsung Family hub camera component ([@Klathmon] - [#14458]) ([camera.familyhub docs]) (new-platform)
-- Add Konnected component with support for discovery, binary sensor and switch ([@heythisisnate] - [#13670]) ([konnected docs]) ([binary_sensor.konnected docs]) ([switch.konnected docs]) (new-platform)
-- New Sensor FinTS ([@ChristianKuehnel] - [#14334]) ([sensor.fints docs]) (new-platform)
+## 新功能
 
-## New Features
+- 允许自定义 HomeKit 名称（[@schmittx] - [#14159]）（[homekit docs]）（新功能）
+- 为风扇添加 HomeKit 支持（[@schmittx] - [#14351]）（[homekit docs]）（新功能）
 
-- Allow HomeKit name to be customized ([@schmittx] - [#14159]) ([homekit docs]) (new-feature)
-- Add HomeKit support for fans ([@schmittx] - [#14351]) ([homekit docs]) (new-feature)
+## Release 0.70.1 - 5 月 31 日
 
-## Release 0.70.1 - May 31
+- 将 Hue 平台更新至 aiohue 1.5.0，并重新实现重复场景名称的处理逻辑。（[@MizterB] - [#14653]）（[hue docs]）
+- 忽略不受支持的 Sonos 收藏列表（[@amelchio] - [#14665]）（[media_player.sonos docs]）
+- 修复 MQTT 窗帘的假定状态（[@OttoWinter] - [#14672]）（[cover.mqtt docs]）
+- 修复 Nest 上的 Eco 模式显示（[@ciotlosm] - [#14706]）（[climate.nest docs]）
+- 前端：修复日期时间更多信息、窗帘图标、滑块溢出问题的 bug（@c727、@cdce8p、@balloob）
+- 重新加入 Simplepush（#14728）
 
-- Update Hue platform to aiohue 1.5.0, and re-implement logic for duplicate scene names. ([@MizterB] - [#14653]) ([hue docs])
-- Ignore unsupported Sonos favorite lists ([@amelchio] - [#14665]) ([media_player.sonos docs])
-- MQTT Cover Fix Assumed State ([@OttoWinter] - [#14672]) ([cover.mqtt docs])
-- Fix Eco mode display on Nest ([@ciotlosm] - [#14706]) ([climate.nest docs])
-- Frontend: bug fixes for date time more info, cover icons, slider overflow issue (@c727, @cdce8p, @balloob)
-- Add Simplepush back (#14728)
+## 如果您需要帮助……
 
-## If you need help...
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议您使用上述沟通渠道。谢谢。
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+## 报告问题
 
-## Reporting Issues
-
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请务必填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- Converted SABnzbd to a component. Set it up using the new config:
+- 将 SABnzbd 转换为组件。使用新配置进行设置：
   ```yaml
   sabnzbd:
     api_key: YOUR_SABNZBD_API_KEY
   ```
-  ([@jeradM] - [#12915]) ([sabnzbd docs]) ([sensor.sabnzbd docs]) (breaking change) (new-platform)
-- For BMW electric cars: The current sensor `remaining_range_fuel` is replaced by `remaining_range_total` for cars with a combustion engine. ([@gerard33] - [#14293]) ([bmw_connected_drive docs]) ([binary_sensor.bmw_connected_drive docs]) ([sensor.bmw_connected_drive docs]) (breaking change)
-- Removed simplepush.io becayse website is offline and apps are no longer available. ([@c727] - [#14358]) ([notify docs]) (breaking change)
-- DarkSky sensor: Added temperature (apparent) high/low, deprecated max/min ([@nordlead2005] - [#12233]) ([sensor.darksky docs]) (breaking change)
+  （[@jeradM] - [#12915]）（[sabnzbd docs]）（[sensor.sabnzbd docs]）（破坏性变更）（新平台）
+- 对于 BMW 电动车：对于配备内燃机的汽车，当前传感器 `remaining_range_fuel` 已被 `remaining_range_total` 取代。（[@gerard33] - [#14293]）（[bmw_connected_drive docs]）（[binary_sensor.bmw_connected_drive docs]）（[sensor.bmw_connected_drive docs]）（破坏性变更）
+- 移除了 simplepush.io，因为其网站已下线且应用不再可用。（[@c727] - [#14358]）（[notify docs]）（破坏性变更）
+- DarkSky 传感器：添加了（体感）温度最高/最低值，弃用 max/min（[@nordlead2005] - [#12233]）（[sensor.darksky docs]）（破坏性变更）
 
-## Beta Fixes
+## Beta 修复
 
-- Wait for future mysensors gateway ready ([@MartinHjelmare] - [#14398]) ([mysensors docs]) (beta fix)
-- Homekit style cleanup ([@cdce8p] - [#14556]) ([homekit docs]) (beta fix)
-- fix nanoleaf aurora lights min and max temperature ([@Oro] - [#14571]) ([light.nanoleaf_aurora docs]) (beta fix)
-- Fix ISY moisure sensors showing unknown until a leak is detected ([@OverloadUT] - [#14496]) ([binary_sensor.isy994 docs]) (beta fix)
-- Bump insteonplm version to fix device hanging ([@teharris1] - [#14582]) ([insteon_plm docs]) (beta fix)
-- Fix hue discovery popping up ([@balloob] - [#14614]) (beta fix)
-- Use libsodium18 ([@balloob] - [#14624]) (beta fix)
-- No longer use backports for ffmpeg ([@balloob] - [#14626]) (beta fix)
-- Allow Hass.io panel dir ([@balloob] - [#14655]) ([hassio docs]) (beta fix)
+- 等待 mysensors 网关 future 就绪（[@MartinHjelmare] - [#14398]）（[mysensors docs]）（beta 修复）
+- Homekit 风格清理（[@cdce8p] - [#14556]）（[homekit docs]）（beta 修复）
+- 修复 nanoleaf aurora 灯的最小和最大色温（[@Oro] - [#14571]）（[light.nanoleaf_aurora docs]）（beta 修复）
+- 修复 ISY 湿度传感器在检测到漏水之前显示未知的问题（[@OverloadUT] - [#14496]）（[binary_sensor.isy994 docs]）（beta 修复）
+- 升级 insteonplm 版本以修复设备挂起问题（[@teharris1] - [#14582]）（[insteon_plm docs]）（beta 修复）
+- 修复 Hue 发现功能反复弹出的问题（[@balloob] - [#14614]）（beta 修复）
+- 使用 libsodium18（[@balloob] - [#14624]）（beta 修复）
+- 不再使用 ffmpeg 的 backports（[@balloob] - [#14626]）（beta 修复）
+- 允许 Hass.io 面板目录（[@balloob] - [#14655]）（[hassio docs]）（beta 修复）
 
-## All changes
+## 全部变更
 
-- Add unique_id to MQTT switch ([@thepotoo] - [#13719]) ([switch.mqtt docs])
-- zha: Bump to zigpy 0.1.0 ([@rcloran] - [#14305]) ([zha docs])
-- Converted SABnzbd to a component ([@jeradM] - [#12915]) ([sabnzbd docs]) ([sensor.sabnzbd docs]) (breaking change) (new-platform)
-- Adds unique ID to Roku for entity registry inclusion ([@bachya] - [#14325]) ([media_player.roku docs])
-- Update hitron_coda.py to fix login for Shaw modems ([@mikedm139] - [#14306]) ([device_tracker docs])
-- Add sensors for BMW electric cars ([@gerard33] - [#14293]) ([bmw_connected_drive docs]) ([binary_sensor.bmw_connected_drive docs]) ([sensor.bmw_connected_drive docs]) (breaking change)
-- Add more homematicip cloud components ([@mxworm] - [#14084]) ([homematicip_cloud docs]) ([binary_sensor.homematicip_cloud docs]) ([light.homematicip_cloud docs]) ([switch.homematicip_cloud docs]) (new-platform)
-- add 2 devices ([@m4dmin] - [#14321]) ([tahoma docs]) ([cover.tahoma docs])
-- Gogogate2 0.1.1 ([@dlbroadfoot] - [#14294]) ([cover.gogogate2 docs])
-- Snips: Added slot values for siteId and probability ([@tschmidty69] - [#14315]) ([snips docs])
-- Add help for conversation/process service ([@stephanerosi] - [#14323])
-- Fix BOM weather '-' value ([@nickw444] - [#14042])
-- Make sure zwave nodes/entities enter the registry is proper state. ([@andrey-git] - [#14251]) ([zwave docs])
-- Improving icloud device tracker ([@evgeniy-khatko] - [#14078]) ([device_tracker docs])
-- Adds useful attributes to RainMachine programs and zones ([@bachya] - [#14087]) ([switch.rainmachine docs])
-- Waze Travel Time: optional inclusive/exclusive filters ([@diraimondo] - [#14000]) ([sensor.waze_travel_time docs])
-- Add zone 3 for Onkyo media player ([@snikch] - [#14295]) ([media_player.onkyo docs])
-- Support control of away mode and hold mode in Venstar component. Correctly detect humidifiers. ([@nkaminski] - [#14256]) ([climate.venstar docs])
-- Upgrade keyring to 12.2.0 and keyrings.alt to 3.1 ([@fabaff] - [#14355])
-- debug++ for multiple volume controls ([@rytilahti] - [#14349]) ([media_player.songpal docs])
-- Backend tweaks to make authorization work ([@balloob] - [#14339]) ([api docs]) ([frontend docs]) ([http docs]) ([websocket_api docs])
-- script/lint: Ensure there are files to test with pylint ([@cdce8p] - [#14363])
-- Update .coveragerc ([@pvizeli] - [#14368])
-- Fix binary_sensor async_update ([@damarco] - [#14376]) ([zha docs]) ([binary_sensor.zha docs])
-- Add local auth provider ([@balloob] - [#14365])
-- Update to sensibo 1.0.3 with better error reporting ([@andrey-git] - [#14380]) ([climate.sensibo docs])
-- Fix binary_sensor device_state_attributes ([@damarco] - [#14375]) ([binary_sensor.zha docs])
-- Add support for pressure sensors ([@damarco] - [#14361]) ([zha docs]) ([sensor.zha docs])
-- Add "framerate" parameter to generic camera ([@abmantis] - [#14079]) ([camera docs]) ([camera.generic docs])
-- Rewritten HomeKit tests ([@cdce8p] - [#14377]) ([homekit docs])
-- Update sensor state before adding device ([@damarco] - [#14357]) ([sensor.zha docs])
-- Make mysensors component async ([@MartinHjelmare] - [#13641]) ([mysensors docs]) ([notify docs]) ([climate.mysensors docs]) ([cover.mysensors docs]) ([light.mysensors docs]) ([switch.mysensors docs])
-- Adds facebox ([@robmarkcole] - [#14356]) ([image_processing.facebox docs]) (new-platform)
-- more detailed error message ([@exxamalte] - [#14385]) ([sensor.rest docs])
-- Allow HomeKit name to be customized ([@schmittx] - [#14159]) ([homekit docs]) (new-feature)
-- Xiaomi Aqara: Add new cube model (sensor_cube.aqgl01) ([@syssi] - [#14393]) ([binary_sensor.xiaomi_aqara docs])
-- Bump pycmus version ([@mtreinish] - [#14395]) ([media_player.cmus docs])
-- Fix name of tox pylint env ([@MartinHjelmare] - [#14402])
-- Use None as initial state in zha component ([@damarco] - [#14389]) ([sensor.zha docs])
-- Bump PyXiaomiGateway version ([@syssi] - [#14412]) ([xiaomi_aqara docs])
-- Homekit test cleanup ([@cdce8p] - [#14416]) ([homekit docs])
-- Update pylint to 1.8.4 ([@scop] - [#14421])
-- Bring back typing check. Meanwhile just for homeassistant/*.py ([@andrey-git] - [#14410])
-- Look at registry before pulling zwave config values ([@andrey-git] - [#14408]) ([zwave docs])
-- Add Bulgarian to Google TTS ([@Chariyski] - [#14422]) ([tts docs])
-- Remove extra quotes from docstrings ([@scop] - [#14431]) ([folder_watcher docs]) ([sensor.sigfox docs]) ([sensor.simulated docs])
-- Spelling, grammar etc fixes ([@scop] - [#14432]) ([hassio docs]) ([homekit docs]) ([media_player.yamaha docs]) ([sensor.buienradar docs]) ([sensor.hive docs]) ([sensor.statistics docs]) ([switch.tahoma docs])
-- Invoke pytest instead of py.test per upstream recommendation, #dropthedot ([@scop] - [#14434])
-- Fix fan service description ([@cdce8p] - [#14423])
-- Clean up some Python 3.4 remnants ([@scop] - [#14433]) ([system_log docs])
-- Remove universal wheel setting ([@MartinHjelmare] - [#14445])
-- Upgrade requests_mock to 1.5 ([@fabaff] - [#14444])
-- Upgrade pyota to 2.0.5 ([@fabaff] - [#14442]) ([iota docs]) ([sensor.iota docs])
-- Upgrade python-telegram-bot to 10.1.0 ([@fabaff] - [#14441]) ([telegram_bot docs])
-- Upgrade Sphinx to 1.7.4 ([@fabaff] - [#14439])
-- Upgrade youtube_dl to 2018.05.09 ([@fabaff] - [#14438]) ([media_extractor docs])
-- Upgrade distro to 1.3.0 ([@fabaff] - [#14436]) ([updater docs])
-- Add priority and cycles to LaMetric ([@PhilRW] - [#14414]) ([notify docs])
-- Allow qwikswitch sensors as part of devices ([@kellerza] - [#14454]) ([qwikswitch docs])
-- Bump requirement to pydeconz v38 ([@Kane610] - [#14452]) ([deconz docs])
-- Add SpaceAPI support ([@fabaff] - [#14204]) ([spaceapi docs]) (new-platform)
-- Use ATTR_NAME from const.py ([@fabaff] - [#14450])
-- zha: Fix cluster class check in single-cluster device type ([@rcloran] - [#14303]) ([zha docs])
-- Upgrade pygatt to 3.2.0 ([@fabaff] - [#14447]) ([sensor.skybeacon docs])
-- Add support for direction to fan template ([@schmittx] - [#14371]) ([fan.template docs])
-- Samsung Family hub camera component ([@Klathmon] - [#14458]) ([camera.familyhub docs]) (new-platform)
-- Fix key error upon missing node ([@MartinHjelmare] - [#14460]) ([mysensors docs])
-- Bump lakeside version ([@mjg59] - [#14471]) ([eufy docs])
-- Minor Wink fixes ([@w1ll1am23] - [#14468]) ([climate.wink docs]) ([light.wink docs])
-- Don't poll the Samsung Family hub camera ([@syssi] - [#14473]) ([camera.familyhub docs])
-- Optimistic MQTT light ([@dgomes] - [#14401]) ([light.mqtt docs])
-- Remove simplepush.io ([@c727] - [#14358]) ([notify docs]) (breaking change)
-- Add Konnected component with support for discovery, binary sensor and switch ([@heythisisnate] - [#13670]) ([konnected docs]) ([binary_sensor.konnected docs]) ([switch.konnected docs]) (new-platform)
-- Make Feedreader component more extendable ([@exxamalte] - [#14342]) ([feedreader docs])
-- BMW code cleanup ([@gerard33] - [#14424]) ([binary_sensor.bmw_connected_drive docs]) ([sensor.bmw_connected_drive docs])
-- Don't add a url to built-in panels ([@balloob] - [#14456]) ([frontend docs])
-- Added temperature (apparent) high/low, deprecated max/min ([@nordlead2005] - [#12233]) ([sensor.darksky docs]) (breaking change)
-- Improve handling of offline Sonos devices ([@amelchio] - [#14479]) ([media_player.sonos docs])
-- "unavailable" Media players should be considered off in Universal player ([@OverloadUT] - [#14466]) ([media_player.universal docs])
-- Added option to invert aREST pin switch logic for active low relays ([@w1ll1am23] - [#14467]) ([switch.arest docs])
-- Use "Returns" consistently to avoid being treated as section ([@scop] - [#14448])
-- Add HomeKit support for fans ([@schmittx] - [#14351]) ([homekit docs]) (new-feature)
-- Add stdout and stderr to debug output for shell_command ([@n8henrie] - [#14465]) ([shell_command docs])
-- New Sensor FinTS ([@ChristianKuehnel] - [#14334]) ([sensor.fints docs]) (new-platform)
-- Update hitron_coda.py ([@mikedm139] - [#14506]) ([device_tracker docs])
-- Konnected component follow up ([@heythisisnate] - [#14491]) ([konnected docs])
-- Adjust LimitlessLED properties for running effects ([@amelchio] - [#14481]) ([light.limitlessled docs])
-- Bump locationsharinglib to 2.0.2 ([@thelittlefireman] - [#14359]) ([device_tracker docs])
-- Update frontend to 20180518.0 ([@balloob] - [#14510]) ([frontend docs])
-- Feedreader configurable update interval and max entries ([@exxamalte] - [#14487]) ([feedreader docs])
-- Flux bug fix ([@oblogic7] - [#14476]) ([light.flux_led docs]) ([switch.flux docs])
-- Show warning if no locations are shared (fixes #14177) ([@fabaff] - [#14511]) ([device_tracker docs])
-- Add code to HomeKit lock ([@cdce8p] - [#14524]) ([homekit docs])
-- Set pytz to >=2018.04 ([@fabaff] - [#14520])
-- Add Homematic IP RotaryHandleSensor support ([@hanzoh] - [#14522]) ([homematic docs])
-- Update HAP-python to 2.1.0 ([@cdce8p] - [#14528]) ([homekit docs])
-- Fix some ISY sensors not getting detected as binary sensors ([@OverloadUT] - [#14497]) ([isy994 docs])
-- Update mychevy to 0.4.0 ([@sdague] - [#14372]) ([mychevy docs]) ([binary_sensor.mychevy docs]) ([sensor.mychevy docs])
-- Set certifi to >=2018.04.16 ([@fabaff] - [#14536])
-- Wait for future mysensors gateway ready ([@MartinHjelmare] - [#14398]) ([mysensors docs]) (beta fix)
-- Homekit style cleanup ([@cdce8p] - [#14556]) ([homekit docs]) (beta fix)
-- fix nanoleaf aurora lights min and max temperature ([@Oro] - [#14571]) ([light.nanoleaf_aurora docs]) (beta fix)
-- Fix ISY moisure sensors showing unknown until a leak is detected ([@OverloadUT] - [#14496]) ([binary_sensor.isy994 docs]) (beta fix)
-- Bump insteonplm version to fix device hanging ([@teharris1] - [#14582]) ([insteon_plm docs]) (beta fix)
-- Fix hue discovery popping up ([@balloob] - [#14614]) (beta fix)
-- Use libsodium18 ([@balloob] - [#14624]) (beta fix)
-- No longer use backports for ffmpeg ([@balloob] - [#14626]) (beta fix)
-- Allow Hass.io panel dir ([@balloob] - [#14655]) ([hassio docs]) (beta fix)
+- 为 MQTT 开关添加 unique_id（[@thepotoo] - [#13719]）（[switch.mqtt docs]）
+- zha：升级至 zigpy 0.1.0（[@rcloran] - [#14305]）（[zha docs]）
+- 将 SABnzbd 转换为组件（[@jeradM] - [#12915]）（[sabnzbd docs]）（[sensor.sabnzbd docs]）（破坏性变更）（新平台）
+- 为 Roku 添加唯一 ID 以纳入实体注册表（[@bachya] - [#14325]）（[media_player.roku docs]）
+- 更新 hitron_coda.py 以修复 Shaw 调制解调器的登录问题（[@mikedm139] - [#14306]）（[device_tracker docs]）
+- 为 BMW 电动车添加传感器（[@gerard33] - [#14293]）（[bmw_connected_drive docs]）（[binary_sensor.bmw_connected_drive docs]）（[sensor.bmw_connected_drive docs]）（破坏性变更）
+- 添加更多 homematicip cloud 组件（[@mxworm] - [#14084]）（[homematicip_cloud docs]）（[binary_sensor.homematicip_cloud docs]）（[light.homematicip_cloud docs]）（[switch.homematicip_cloud docs]）（新平台）
+- 添加 2 个设备（[@m4dmin] - [#14321]）（[tahoma docs]）（[cover.tahoma docs]）
+- Gogogate2 0.1.1（[@dlbroadfoot] - [#14294]）（[cover.gogogate2 docs]）
+- Snips：为 siteId 和 probability 添加了槽位值（[@tschmidty69] - [#14315]）（[snips docs]）
+- 为 conversation/process 服务添加帮助（[@stephanerosi] - [#14323]）
+- 修复 BOM 天气的 '-' 值（[@nickw444] - [#14042]）
+- 确保 zwave 节点/实体以正确的状态进入注册表。（[@andrey-git] - [#14251]）（[zwave docs]）
+- 改进 icloud 设备跟踪器（[@evgeniy-khatko] - [#14078]）（[device_tracker docs]）
+- 为 RainMachine 程序和区域添加有用的属性（[@bachya] - [#14087]）（[switch.rainmachine docs]）
+- Waze Travel Time：可选的包含/排除过滤器（[@diraimondo] - [#14000]）（[sensor.waze_travel_time docs]）
+- 为 Onkyo 媒体播放器添加区域 3（[@snikch] - [#14295]）（[media_player.onkyo docs]）
+- 在 Venstar 组件中支持离家模式和保持模式的控制。正确检测加湿器。（[@nkaminski] - [#14256]）（[climate.venstar docs]）
+- 将 keyring 升级到 12.2.0，keyrings.alt 升级到 3.1（[@fabaff] - [#14355]）
+- 为多个音量控制增加调试信息（[@rytilahti] - [#14349]）（[media_player.songpal docs]）
+- 后端调整以使授权正常工作（[@balloob] - [#14339]）（[api docs]）（[frontend docs]）（[http docs]）（[websocket_api docs]）
+- script/lint：确保有可供 pylint 测试的文件（[@cdce8p] - [#14363]）
+- 更新 .coveragerc（[@pvizeli] - [#14368]）
+- 修复 binary_sensor async_update（[@damarco] - [#14376]）（[zha docs]）（[binary_sensor.zha docs]）
+- 添加本地认证提供程序（[@balloob] - [#14365]）
+- 更新至 sensibo 1.0.3，改进错误报告（[@andrey-git] - [#14380]）（[climate.sensibo docs]）
+- 修复 binary_sensor device_state_attributes（[@damarco] - [#14375]）（[binary_sensor.zha docs]）
+- 添加对压力传感器的支持（[@damarco] - [#14361]）（[zha docs]）（[sensor.zha docs]）
+- 为通用摄像头添加 "framerate" 参数（[@abmantis] - [#14079]）（[camera docs]）（[camera.generic docs]）
+- 重写 HomeKit 测试（[@cdce8p] - [#14377]）（[homekit docs]）
+- 在添加设备之前更新传感器状态（[@damarco] - [#14357]）（[sensor.zha docs]）
+- 将 mysensors 组件改为异步（[@MartinHjelmare] - [#13641]）（[mysensors docs]）（[notify docs]）（[climate.mysensors docs]）（[cover.mysensors docs]）（[light.mysensors docs]）（[switch.mysensors docs]）
+- 添加 facebox（[@robmarkcole] - [#14356]）（[image_processing.facebox docs]）（新平台）
+- 更详细的错误消息（[@exxamalte] - [#14385]）（[sensor.rest docs]）
+- 允许自定义 HomeKit 名称（[@schmittx] - [#14159]）（[homekit docs]）（新功能）
+- Xiaomi Aqara：添加新的魔方型号（sensor_cube.aqgl01）（[@syssi] - [#14393]）（[binary_sensor.xiaomi_aqara docs]）
+- 升级 pycmus 版本（[@mtreinish] - [#14395]）（[media_player.cmus docs]）
+- 修复 tox pylint 环境的名称（[@MartinHjelmare] - [#14402]）
+- 在 zha 组件中使用 None 作为初始状态（[@damarco] - [#14389]）（[sensor.zha docs]）
+- 升级 PyXiaomiGateway 版本（[@syssi] - [#14412]）（[xiaomi_aqara docs]）
+- Homekit 测试清理（[@cdce8p] - [#14416]）（[homekit docs]）
+- 将 pylint 更新至 1.8.4（[@scop] - [#14421]）
+- 恢复类型检查。目前仅针对 homeassistant/*.py（[@andrey-git] - [#14410]）
+- 在拉取 zwave 配置值之前先查看注册表（[@andrey-git] - [#14408]）（[zwave docs]）
+- 为 Google TTS 添加保加利亚语（[@Chariyski] - [#14422]）（[tts docs]）
+- 从文档字符串中移除多余的引号（[@scop] - [#14431]）（[folder_watcher docs]）（[sensor.sigfox docs]）（[sensor.simulated docs]）
+- 拼写、语法等修复（[@scop] - [#14432]）（[hassio docs]）（[homekit docs]）（[media_player.yamaha docs]）（[sensor.buienradar docs]）（[sensor.hive docs]）（[sensor.statistics docs]）（[switch.tahoma docs]）
+- 按照上游建议调用 pytest 而非 py.test，#dropthedot（[@scop] - [#14434]）
+- 修复风扇服务描述（[@cdce8p] - [#14423]）
+- 清理一些 Python 3.4 的残留（[@scop] - [#14433]）（[system_log docs]）
+- 移除 universal wheel 设置（[@MartinHjelmare] - [#14445]）
+- 将 requests_mock 升级到 1.5（[@fabaff] - [#14444]）
+- 将 pyota 升级到 2.0.5（[@fabaff] - [#14442]）（[iota docs]）（[sensor.iota docs]）
+- 将 python-telegram-bot 升级到 10.1.0（[@fabaff] - [#14441]）（[telegram_bot docs]）
+- 将 Sphinx 升级到 1.7.4（[@fabaff] - [#14439]）
+- 将 youtube_dl 升级到 2018.05.09（[@fabaff] - [#14438]）（[media_extractor docs]）
+- 将 distro 升级到 1.3.0（[@fabaff] - [#14436]）（[updater docs]）
+- 为 LaMetric 添加优先级和循环次数（[@PhilRW] - [#14414]）（[notify docs]）
+- 允许 qwikswitch 传感器作为设备的一部分（[@kellerza] - [#14454]）（[qwikswitch docs]）
+- 将依赖要求升级至 pydeconz v38（[@Kane610] - [#14452]）（[deconz docs]）
+- 添加 SpaceAPI 支持（[@fabaff] - [#14204]）（[spaceapi docs]）（新平台）
+- 使用 const.py 中的 ATTR_NAME（[@fabaff] - [#14450]）
+- zha：修复单集群设备类型中的集群类检查（[@rcloran] - [#14303]）（[zha docs]）
+- 将 pygatt 升级到 3.2.0（[@fabaff] - [#14447]）（[sensor.skybeacon docs]）
+- 为风扇模板添加方向支持（[@schmittx] - [#14371]）（[fan.template docs]）
+- Samsung Family hub 摄像头组件（[@Klathmon] - [#14458]）（[camera.familyhub docs]）（新平台）
+- 修复缺少节点时的键错误（[@MartinHjelmare] - [#14460]）（[mysensors docs]）
+- 升级 lakeside 版本（[@mjg59] - [#14471]）（[eufy docs]）
+- Wink 的小修复（[@w1ll1am23] - [#14468]）（[climate.wink docs]）（[light.wink docs]）
+- 不轮询 Samsung Family hub 摄像头（[@syssi] - [#14473]）（[camera.familyhub docs]）
+- 乐观模式的 MQTT 灯（[@dgomes] - [#14401]）（[light.mqtt docs]）
+- 移除 simplepush.io（[@c727] - [#14358]）（[notify docs]）（破坏性变更）
+- 添加 Konnected 组件，支持发现、二进制传感器和开关（[@heythisisnate] - [#13670]）（[konnected docs]）（[binary_sensor.konnected docs]）（[switch.konnected docs]）（新平台）
+- 使 Feedreader 组件更易于扩展（[@exxamalte] - [#14342]）（[feedreader docs]）
+- BMW 代码清理（[@gerard33] - [#14424]）（[binary_sensor.bmw_connected_drive docs]）（[sensor.bmw_connected_drive docs]）
+- 不为内置面板添加 url（[@balloob] - [#14456]）（[frontend docs]）
+- 添加了（体感）温度最高/最低值，弃用 max/min（[@nordlead2005] - [#12233]）（[sensor.darksky docs]）（破坏性变更）
+- 改进对离线 Sonos 设备的处理（[@amelchio] - [#14479]）（[media_player.sonos docs]）
+- "不可用"的媒体播放器在通用播放器中应被视为关闭（[@OverloadUT] - [#14466]）（[media_player.universal docs]）
+- 添加了为低电平有效继电器反转 aREST 引脚开关逻辑的选项（[@w1ll1am23] - [#14467]）（[switch.arest docs]）
+- 统一使用 "Returns" 以避免被当作章节（[@scop] - [#14448]）
+- 为风扇添加 HomeKit 支持（[@schmittx] - [#14351]）（[homekit docs]）（新功能）
+- 为 shell_command 的调试输出添加 stdout 和 stderr（[@n8henrie] - [#14465]）（[shell_command docs]）
+- 新传感器 FinTS（[@ChristianKuehnel] - [#14334]）（[sensor.fints docs]）（新平台）
+- 更新 hitron_coda.py（[@mikedm139] - [#14506]）（[device_tracker docs]）
+- Konnected 组件后续改进（[@heythisisnate] - [#14491]）（[konnected docs]）
+- 调整 LimitlessLED 属性以支持运行中的效果（[@amelchio] - [#14481]）（[light.limitlessled docs]）
+- 将 locationsharinglib 升级到 2.0.2（[@thelittlefireman] - [#14359]）（[device_tracker docs]）
+- 将前端更新至 20180518.0（[@balloob] - [#14510]）（[frontend docs]）
+- Feedreader 可配置的更新间隔和最大条目数（[@exxamalte] - [#14487]）（[feedreader docs]）
+- Flux bug 修复（[@oblogic7] - [#14476]）（[light.flux_led docs]）（[switch.flux docs]）
+- 如果没有共享位置则显示警告（修复 #14177）（[@fabaff] - [#14511]）（[device_tracker docs]）
+- 为 HomeKit 锁添加密码（[@cdce8p] - [#14524]）（[homekit docs]）
+- 将 pytz 设置为 >=2018.04（[@fabaff] - [#14520]）
+- 添加 Homematic IP RotaryHandleSensor 支持（[@hanzoh] - [#14522]）（[homematic docs]）
+- 将 HAP-python 更新至 2.1.0（[@cdce8p] - [#14528]）（[homekit docs]）
+- 修复某些 ISY 传感器未被检测为二进制传感器的问题（[@OverloadUT] - [#14497]）（[isy994 docs]）
+- 将 mychevy 更新至 0.4.0（[@sdague] - [#14372]）（[mychevy docs]）（[binary_sensor.mychevy docs]）（[sensor.mychevy docs]）
+- 将 certifi 设置为 >=2018.04.16（[@fabaff] - [#14536]）
+- 等待 mysensors 网关 future 就绪（[@MartinHjelmare] - [#14398]）（[mysensors docs]）（beta 修复）
+- Homekit 风格清理（[@cdce8p] - [#14556]）（[homekit docs]）（beta 修复）
+- 修复 nanoleaf aurora 灯的最小和最大色温（[@Oro] - [#14571]）（[light.nanoleaf_aurora docs]）（beta 修复）
+- 修复 ISY 湿度传感器在检测到漏水之前显示未知的问题（[@OverloadUT] - [#14496]）（[binary_sensor.isy994 docs]）（beta 修复）
+- 升级 insteonplm 版本以修复设备挂起问题（[@teharris1] - [#14582]）（[insteon_plm docs]）（beta 修复）
+- 修复 Hue 发现功能反复弹出的问题（[@balloob] - [#14614]）（beta 修复）
+- 使用 libsodium18（[@balloob] - [#14624]）（beta 修复）
+- 不再使用 ffmpeg 的 backports（[@balloob] - [#14626]）（beta 修复）
+- 允许 Hass.io 面板目录（[@balloob] - [#14655]）（[hassio docs]）（beta 修复）
 
 [#12233]: https://github.com/home-assistant/home-assistant/pull/12233
 [#12915]: https://github.com/home-assistant/home-assistant/pull/12915

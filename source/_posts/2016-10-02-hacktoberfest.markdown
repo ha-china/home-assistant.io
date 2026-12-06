@@ -1,6 +1,6 @@
 ---
-title: "Participating in Hacktoberfest"
-description: "Home Assistant will be participating in Hacktoberfest to help people to get started with open-source."
+title: "参与 Hacktoberfest"
+description: "Home Assistant 将参与 Hacktoberfest，帮助人们入门开源。"
 date: 2016-10-02 00:04:05 +0000
 date_formatted: "October 2, 2016"
 author: Paulus Schoutsen
@@ -9,24 +9,24 @@ categories: Community
 og_image: /images/blog/2016-10-hacktoberfest/social.png
 ---
 
-Home Assistant will join this year for [Hacktoberfest], an event organized by DigitalOcean and GitHub to support and celebrate open source. The idea is that open source projects like Home Assistant will gather a bunch of entry-level bugs, features and documentation enhancements and that you, a current or future contributor, will fix them. If you submit four pull-requests during the month of October you will have earned yourself a limited edition Hacktoberfest T-shirt!
+Home Assistant 将参加今年的 [Hacktoberfest]，这是由 DigitalOcean 和 GitHub 组织的一项活动，旨在支持和庆祝开源。这个活动的想法是：像 Home Assistant 这样的开源项目会收集一批入门级的缺陷、功能和文档改进，而作为现在或未来的贡献者，你将去修复它们。如果你在十月份提交了四个 pull request，你就能赢得一件限量版 Hacktoberfest T 恤！
 
-Why contribute to Home Assistant:
+为什么为 Home Assistant 做贡献：
 
- - Written in Python3 with 94% test coverage
- - Active and helpful community
- - Friendly to new contributors
+ - 使用 Python3 编写，测试覆盖率达 94%
+ - 活跃且乐于助人的社区
+ - 对新贡献者友好
 
-Resources to get started:
+入门资源：
 
- - [Sign up for Hacktoberfest][Hacktoberfest-reg]
- - [List of entry-level issues for Home Assistant][issues]
- - [Instructions to setup your development environment][dev-env]
- - [Home Assistant Development Chat][dev-chat]
- - [Home Assistant Development Forums][dev-forum]
- - [Hacktoberfest website][Hacktoberfest]
+ - [注册参加 Hacktoberfest][Hacktoberfest-reg]
+ - [Home Assistant 入门级议题列表][issues]
+ - [搭建开发环境的说明][dev-env]
+ - [Home Assistant 开发聊天][dev-chat]
+ - [Home Assistant 开发论坛][dev-forum]
+ - [Hacktoberfest 网站][Hacktoberfest]
 
-Are you not a programmer but still want to contribute to Home Assistant? Check out our [list of entry-level issues for the Home Assistant website][issues-doc].
+你不是程序员，但仍想为 Home Assistant 做贡献？请查看我们的 [Home Assistant 网站入门级议题列表][issues-doc]。
 
 [![Hacktober fest logo][logo]][Hacktoberfest]
 

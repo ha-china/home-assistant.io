@@ -1,6 +1,6 @@
 ---
-title: "0.40.2 and broken dependencies"
-description: "Due to a bug in our dependency installation, some older versions can get into a broken state."
+title: "0.40.2 与损坏的依赖"
+description: "由于依赖安装中的一个 bug，一些旧版本可能会进入损坏状态。"
 date: 2017-03-22 08:04:05 +0000
 date_formatted: "March 22, 2017"
 author: Paulus Schoutsen
@@ -10,17 +10,17 @@ categories:
 - Core
 ---
 
-TL; DR: We have just released version 0.40.2 that includes a fix related to the installation of dependencies.
+TL; DR：我们刚刚发布了 0.40.2 版本，其中包含一个与依赖安装相关的修复。
 
-Some users in the last few days have been reporting that their Home Assistant installation fails to start with an error in the http component:
+最近几天，一些用户报告他们的 Home Assistant 安装无法启动，http 组件出现错误：
 
 ```txt
 ImportError: No module named 'aiohttp.file_sender'
 ```
 
-The problem is that Home Assistant did not handle the case where a dependency would want to install a core dependency of Home Assistant that is newer than what Home Assistant works with. For now, we have identified the following two components that can cause this issue:
+问题在于 Home Assistant 没有处理这种情况：某个依赖想要安装一个比 Home Assistant 所兼容版本更新的 Home Assistant 核心依赖。目前，我们已确定以下两个组件可能导致此问题：
 
-  - AppleTV (0.38+)
-  - Android IP Webcam (0.40+)
+  - AppleTV（0.38+）
+  - Android IP Webcam（0.40+）
 
-This issue has been resolved by 0.40.2. If you are on an impacted version and cannot upgrade to the latest version just yet, a temporary workaround will be to remove the `<config dir>/deps` directory and stop using the above mentioned integrations. In the case of AppleTV, you will also have to disable the discovery component to prevent it from being auto-detected.
+此问题已在 0.40.2 中解决。如果您正在使用受影响的版本且暂时无法升级到最新版本，一个临时的解决方法是删除 `<config dir>/deps` 目录，并停止使用上述集成（integration）。对于 AppleTV，您还必须禁用 discovery 组件，以防止它被自动检测到。

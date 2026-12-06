@@ -1,6 +1,6 @@
 ---
-title: "0.31: Reading you the news, some serious business, spooky hackery and a breaking Z-Wave change"
-description: "Alexa Flash Briefing API support, Markdown in persistent notifications, a new updater component, Hacktoberfest and breaking Z-Wave changes."
+title: "0.31：为您播报新闻、一些严肃的事情、惊悚的黑客玩法以及一项破坏性的 Z-Wave 变更"
+description: "支持 Alexa Flash Briefing API、持久通知中的 Markdown、全新的 updater 组件、Hacktoberfest 以及破坏性的 Z-Wave 变更。"
 date: 2016-10-22 13:00:00 -0700
 date_formatted: "October 22, 2016"
 release_date: 2016-10-23 21:57:00 -0700
@@ -11,208 +11,208 @@ categories:
 - Core
 ---
 
-Hello again friend,
+朋友，又见面了，
 
-How are you? Having a good day? We sure are. If you aren't having a good day, this might cheer you up...
+你好吗？今天过得愉快吗？我们可是很愉快。如果你今天过得不太好，这或许能让你开心起来……
 
-Every other weekend around here gets a little hectic leading to a big sigh of relief as we release a new version of Home Assistant to the world. And this time is no different. Our developer community has once again built us a beautiful new release with lots of new features and improvements. We hope you like it.
+每隔一个周末，我们这里都会变得有点忙碌，直到我们向全世界发布新版本的 Home Assistant，才会长舒一口气。这次也不例外。我们的开发者社区再次为我们打造了一个漂亮的新版本，带来了许多新功能和改进。希望你会喜欢。
 
-One last thing before we get going though, I should warn you... [@balloob] got a bit lazy this week and let me ([@robbiet480]) step up to the plate again to write the blog post and do the release. I guess I didn't do such a bad job in [0.27][zero-two-seven-release]. You'll never know what surprises I have in store. Now that i've got all that stuff out of the way, let's get started...
+不过在开始之前，还有最后一件事要提醒你……[@balloob] 这周有点偷懒，让我（[@robbiet480]）再次挺身而出撰写这篇博文并完成发布。我想我在 [0.27][zero-two-seven-release] 中干得还不算太差吧。你永远不知道我准备了什么惊喜。好了，闲话少说，让我们开始吧……
 
-## Stats Update
-Sadly, no big amazing stats to update you with this time, but we did recently pass 7,000 commits! This release featured submissions from 45 contributors. Hopefully with the new updater component we will be able to give you some really good stats in the 0.32 blog post.
+## 统计数据更新
+遗憾的是，这次没有令人惊叹的大数据可以更新，但我们最近确实突破了 7,000 次提交！本次版本共有 45 位贡献者提交代码。希望借助新的 updater 组件，我们能在 0.32 的博文中给大家带来一些真正有价值的数据。
 
 ## Hacktoberfest
 
 ![Hacktoberfest logo][logo]
 
-October means Hacktoberfest time and our community has really come through with some excellent improvements and additions. As of this writing, we have 194 merged and 41 open pull requests to the [home-assistant repository][hacktoberfest-ha-prs] and 209 merged/28 open pull requests submitted to the [home-assistant.github.io repository][hacktoberfest-site-prs]. If you want to get in on the fun check out our [Hacktoberfest][hacktoberfest-blog] blog post or the [Hacktoberfest website][hacktoberfest-website]. You get an awesome t-shirt for free if you have 4 pull requests merged in the month of October! We even have tasks that a non-developer can easily accomplish with a tiny bit of work. Better hurry up though, only 9 days left and most of the easy tasks are gone!
+十月意味着 Hacktoberfest 的到来，我们的社区确实交出了一些出色的改进和新增内容。截至撰写本文时，[home-assistant 仓库][hacktoberfest-ha-prs] 已合并 194 个、开放 41 个拉取请求（pull request），[home-assistant.github.io 仓库][hacktoberfest-site-prs] 已提交 209 个合并/28 个开放的拉取请求。如果你想参与其中，请查看我们的 [Hacktoberfest][hacktoberfest-blog] 博文或 [Hacktoberfest 网站][hacktoberfest-website]。只要在十月份有 4 个拉取请求被合并，你就能免费获得一件超棒的 T 恤！我们甚至还有一些非开发者只需稍加努力就能轻松完成的任务。不过要抓紧了，只剩 9 天了，而且大部分简单的任务已经被认领完了！
 
-## ⚠️ A greatly improved updater component (Please read this!) ⚠️
+## ⚠️ 大幅改进的 updater 组件（请务必阅读！）⚠️
 
-This release includes an update to our [updater] component. The responsibility of the updater component is to check if a new version is available and notify the user if this is the case.
+本次版本包含对我们 [updater] 组件的更新。updater 组件的职责是检查是否有新版本可用，并在有新版本时通知用户。
 
-It used to be that this component would check with [PyPi] (the Python package manager) to see if a new update was available. This had a couple of problems:
+以前，这个组件会向 [PyPi]（Python 包管理器）检查是否有新更新。这存在几个问题：
 
- 1. We are unable to do a slow rollout
- 2. We are unable to show the user extra information (like a link to a changelog or the release date)
- 3. We are unable to warn users for critical security updates
+ 1. 我们无法进行灰度发布
+ 2. 我们无法向用户展示额外信息（例如更新日志链接或发布日期）
+ 3. 我们无法就关键安全更新向用户发出警告
 
-So to work around these problems, we decided to start hosting the version check service ourselves. Since we had to get some infrastructure spun up anyway, we figured we would take it a step further. Which leads me to this bit of the update (the most important part):
+为了解决这些问题，我们决定自己托管版本检查服务。既然反正要搭建一些基础设施，我们索性更进一步。这就引出了本次更新中的这一部分（最重要的部分）：
 
-### What you need to know (the important bit!)
+### 你需要知道的事（重要的部分！）
 
-Remember how I mentioned that up there in the title that there is some serious business in this release? Well, we also added some basic analytics to the updater component which get sent to the server and stored so that we get a better idea of our user base.
+还记得我在上面的标题中提到本次版本有一些严肃的事情吗？嗯，我们还在 updater 组件中添加了一些基础的分析数据收集功能，这些数据会被发送到服务器并存储，以便我们更好地了解我们的用户群体。
 
-Each Home Assistant instance running the updater component will generate a [unique ID][UUID] (based on UUIDv4) that will be used for the updater to be able to differentiate between instances. This UUID will be stored in your config directory in a file called `.uuid`.
+每个运行 updater 组件的 Home Assistant 实例都会生成一个[唯一 ID][UUID]（基于 UUIDv4），updater 将使用它来区分不同的实例。这个 UUID 将以 `.uuid` 文件的形式存储在你的配置目录中。
 
-#### Opting out
+#### 选择退出
 
-There are two ways to opt-out. The first way is by using the new `opt_out` option for the updater. This way the updater will continue to check for updates, but no information about your system will be shared with us.
+有两种退出方式。第一种是使用 updater 的新 `opt_out` 选项。这样 updater 将继续检查更新，但不会与我们共享任何关于你系统的信息。
 
 ```yaml
 updater:
   reporting: false
 ```
 
-You can also disable the updater component entirely by removing `updater:` from your `configuration.yaml` although **we would not suggest you do this** as you would miss any critical updates.
+你也可以通过从 `configuration.yaml` 中移除 `updater:` 来完全禁用 updater 组件，不过**我们不建议你这样做**，因为你会错过任何关键更新。
 
-Finally, you can also reset your unique identifier by deleting the `.uuid` file and restarting Home Assistant.
+最后，你还可以通过删除 `.uuid` 文件并重启 Home Assistant 来重置你的唯一标识符。
 
-#### Data stored on the Home Assistant update server
+#### 存储在 Home Assistant 更新服务器上的数据
 
-Here is what my production Home Assistant instance looks like from the server side:
+以下是我的生产环境 Home Assistant 实例在服务器端的样子：
 
-| Name                  | Description                                | Example                            |
+| 名称                  | 描述                                | 示例                            |
 |-----------------------|--------------------------------------------|------------------------------------|
-| `arch`                | CPU Architecture                           | `x86_64`                           |
-| `distribution`        | Linux Distribution name (only Linux)       | `Ubuntu`                           |
-| `docker`              | True if running inside Docker              | `false`                            |
-| `os_name`             | Operating system name                      | `Darwin`                           |
-| `os_version`          | Operating system version                   | `10.12`                            |
-| `python_version`      | Python version                             | `3.5.2`                            |
-| `timezone`            | Timezone                                   | `America/Los_Angeles`              |
-| `user_agent`          | User agent used to submit analytics        | `python-requests/2.11.1`           |
-| `uuid`                | Unique identifier                          | `10321ee6094d4a2ebb5ed55c675d5f5e` |
-| `version`             | Home Assistant version                     | `0.31.0`                           |
-| `virtualenv`          | True if running inside virtualenv          | `true`                             |
+| `arch`                | CPU 架构                           | `x86_64`                           |
+| `distribution`        | Linux 发行版名称（仅限 Linux）       | `Ubuntu`                           |
+| `docker`              | 如果在 Docker 中运行则为 True              | `false`                            |
+| `os_name`             | 操作系统名称                      | `Darwin`                           |
+| `os_version`          | 操作系统版本                   | `10.12`                            |
+| `python_version`      | Python 版本                             | `3.5.2`                            |
+| `timezone`            | 时区                                   | `America/Los_Angeles`              |
+| `user_agent`          | 用于提交分析数据的用户代理        | `python-requests/2.11.1`           |
+| `uuid`                | 唯一标识符                          | `10321ee6094d4a2ebb5ed55c675d5f5e` |
+| `version`             | Home Assistant 版本                     | `0.31.0`                           |
+| `virtualenv`          | 如果在 virtualenv 中运行则为 True          | `true`                             |
 
-In addition to the above collected data, the server will also use your IP address to do a geographic IP address lookup to determine the city that you are from. To be extremely, extremely clear about this bit: __The Home Assistant updater does not: store your IP address in a database and also does not submit the location information from your `configuration.yaml`.__
+除了上述收集的数据外，服务器还会使用你的 IP 地址进行地理位置 IP 查询，以确定你所在的城市。关于这一点，我们要非常非常明确地说明：__Home Assistant updater 不会：将你的 IP 地址存储在数据库中，也不会提交来自你 `configuration.yaml` 的位置信息。__
 
 <p class='img'>
   <img src='/images/blog/2016-10-flash-briefing-updater-hacktoberfest/map.png' />
-  Geo-lookup on my IP resolves to Oakland with latitude/longitude pointing at the geographical center of the city.
+  对我的 IP 进行地理查询解析为奥克兰（Oakland），其经纬度指向该城市的地理中心。
 </p>
 
-The server also adds two timestamps to the data: the original date your instance UUID was first seen and the timestamp of the last time we have seen your instance. This gives us the following extra data:
+服务器还会向数据添加两个时间戳：你的实例 UUID 首次被发现的原始日期，以及我们最后一次发现你的实例的时间戳。这为我们提供了以下额外数据：
 
-| Name                  | Description                                | Example                            |
+| 名称                  | 描述                                | 示例                            |
 |-----------------------|--------------------------------------------|------------------------------------|
-| `first_seen_datetime` | First time instance ID was submitted       | `2016-10-22T19:56:03.542Z`         |
-| `geo_city`            | GeoIP determined city                      | `Oakland`                          |
-| `geo_country_code`    | GeoIP determined country code              | `US`                               |
-| `geo_country_name`    | GeoIP determined country name              | `United States`                    |
-| `geo_latitude`        | GeoIP determined latitude (of the city)    | `37.8047`                          |
-| `geo_longitude`       | GeoIP determined longitude (of the city)   | `-122.2124`                        |
-| `geo_metro_code`      | GeoIP determined metro code                | `807`                              |
-| `geo_region_code`     | GeoIP determined region code               | `CA`                               |
-| `geo_region_name`     | GeoIP determined region name               | `California`                       |
-| `geo_time_zone`       | GeoIP determined time zone                 | `America/Los_Angeles`              |
-| `geo_zip_code`        | GeoIP determined zip code                  | `94602`                            |
-| `last_seen_datetime`  | Most recent time instance ID was submitted | `2016-10-22T19:56:03.542Z`         |
+| `first_seen_datetime` | 实例 ID 首次提交的时间       | `2016-10-22T19:56:03.542Z`         |
+| `geo_city`            | GeoIP 确定的城市                      | `Oakland`                          |
+| `geo_country_code`    | GeoIP 确定的国家代码              | `US`                               |
+| `geo_country_name`    | GeoIP 确定的国家名称               | `United States`                    |
+| `geo_latitude`        | GeoIP 确定的纬度（城市）    | `37.8047`                          |
+| `geo_longitude`       | GeoIP 确定的经度（城市）   | `-122.2124`                        |
+| `geo_metro_code`      | GeoIP 确定的都会区代码                | `807`                              |
+| `geo_region_code`     | GeoIP 确定的区域代码               | `CA`                               |
+| `geo_region_name`     | GeoIP 确定的区域名称               | `California`                       |
+| `geo_time_zone`       | GeoIP 确定的时区                 | `America/Los_Angeles`              |
+| `geo_zip_code`        | GeoIP 确定的邮政编码                  | `94602`                            |
+| `last_seen_datetime`  | 实例 ID 最近一次提交的时间 | `2016-10-22T19:56:03.542Z`         |
 
-This data is held in the highest security. The update system runs in a secured Amazon Web Services account owned by me ([@robbiet480]). I personally have 5 years of experience with complex AWS deployments and have an extensive security background. I have audited the entire system and made sure to take every step to protect the data, including limiting who has access (just [@balloob] and myself). While not directly personally identifiable we absolutely understand some users hesistance to giving this information out. Please understand that we are only collecting this information to better understand our user base to provide better long term support and feature development then is currently possible.
+这些数据受到最高级别的安全保护。更新系统运行在我（[@robbiet480]）拥有的一个受保护的 Amazon Web Services 账户中。我个人拥有 5 年复杂 AWS 部署经验和丰富的安全背景。我已审计了整个系统，并确保采取一切措施保护数据，包括限制访问权限（只有 [@balloob] 和我自己）。虽然这些数据不能直接识别个人身份，但我们完全理解一些用户对提供这些信息的顾虑。请理解，我们收集这些信息只是为了更好地了解我们的用户群体，从而提供比目前可能的更好的长期支持和功能开发。
 
-We currently have no plans to publicly expose any of this information. If we did do such a thing in the future we would of course notify you in advance. It must also be stated that we will never sell or allow the use of this information for non-Home Assistant purposes.
+我们目前没有公开披露任何这些信息的计划。如果将来我们真的这样做，当然会提前通知你。还必须声明的是，我们绝不会出售这些信息，也绝不允许将其用于非 Home Assistant 的目的。
 
-We thank you for understanding why we are collecting this data and hope that you leave the feature enabled but fully understand if you feel uncomfortable with this.
+感谢你理解我们为什么要收集这些数据，希望你保持启用此功能，但如果你对此感到不安，我们也完全理解。
 
-_This section was updated on October 24 to be more clear about geo-lookups being on the city level. [See original version.][blog-orig]_
+_本节于 10 月 24 日更新，以更清楚地说明地理查询仅精确到城市级别。[查看原始版本。][blog-orig]_
 
-Now, back to the fun stuff...
+现在，回到有趣的部分……
 
-## Good evening. I'm Ron Burgundy and here's what happening in your world tonight.
+## 晚上好。我是 Ron Burgundy，以下是今晚你身边世界的动态。
 
-Home Assistant got a crazy idea recently that it couldn't do enough already and wanted to challenge itself even more. I really don't understand how it came up with this kooky idea, but it now thinks that its newest hobby should be a minor career in journalism.
+Home Assistant 最近冒出了一个疯狂的想法，觉得自己已经无所不能了，还想进一步挑战自己。我真不明白它是怎么想出这个古怪主意的，但它现在认为自己的新爱好应该是从事一份小小的新闻事业。
 
-0.31 adds support for the brand spanking new [Alexa Flash Briefing API](https://developer.amazon.com/alexa-skills-kit/flash-briefing), allowing you to get updates from Home Assistant anytime you ask Alexa to read your flash briefing. What's the use case you ask? Well, now when I wake up in the morning and get my flash briefing, Home Assistant adds this to the end of it for me:
+0.31 增加了对全新的 [Alexa Flash Briefing API](https://developer.amazon.com/alexa-skills-kit/flash-briefing) 的支持，让你在请求 Alexa 播报快讯（flash briefing）时，随时都能从 Home Assistant 获取更新。你问这有什么用？嗯，现在当我早上醒来收听快讯时，Home Assistant 会在末尾为我添加这样一段内容：
 
-> Drive time with traffic is 35 minutes. There is an UberPOOL that will cost $11.52, estimated to be 2 minutes away, for a total of 37 minutes. BART is currently estimated to take 29 minutes. You should take BART, as it is estimated to be faster by 8 minutes.
+> 通勤驾车时间为 35 分钟。有一辆 UberPOOL，费用为 11.52 美元，预计 2 分钟后到达，总计 37 分钟。BART 目前预计需要 29 分钟。你应该乘坐 BART，因为预计快 8 分钟。
 
-Now I know how to best get to [my real job][runway] (no, Home Assistant is _not_ my real job, it does seem like it sometimes though) every morning. Obviously not the best home automation example, but I think you get the idea. I could see this being used to tell you any major events that happened in your home overnight or reading you your hyperlocal weather report. Thanks to the audio support you could even replace all of the default Alexa Flash Briefing sources with your own news feeds. Home Assistant supports both text and audio content as well as displaying data in the Alexa app. I also want to point out that unlike the existing Skill integration, the Flash Briefing API does _not_ require HTTPS (_but you should still be using HTTPS if possible_). For more information, check out the new [docs][flash-briefing-docs].
+现在我知道每天早上如何以最佳方式前往[我真正的工作地点][runway]了（不，Home Assistant _不是_我真正的工作，虽然有时候看起来像是）。显然这不是最好的家庭自动化示例，但我想你明白我的意思。我可以预见这可以用来告诉你家中夜间发生的任何重大事件，或者为你播报超本地化的天气预报。借助音频支持，你甚至可以用自己的新闻源替换所有默认的 Alexa Flash Briefing 来源。Home Assistant 同时支持文本和音频内容，以及在 Alexa 应用中显示数据。我还想指出，与现有的 Skill 集成不同，Flash Briefing API _不_要求 HTTPS（_但如果可能的话，你仍然应该使用 HTTPS_）。欲了解更多信息，请查看新的[文档][flash-briefing-docs]。
 
 <p class='img'>
   <img src='/images/blog/2016-10-flash-briefing-updater-hacktoberfest/stay-classy.jpg'>
-  You stay classy, San Diego. (It's funny, because balloob lives in San Diego))
+  保持风度，圣地亚哥。（这很好笑，因为 balloob 住在圣地亚哥））
 </p>
 
-## Major breaking Z-Wave changes ahead
+## 重大破坏性 Z-Wave 变更即将到来
 
-A rather nasty Z-Wave [issue][z-wave-issue] was discovered recently by [@lukas-hetzenecker]. There was a somewhat large chance that if you had multiple of the same model Z-Wave device they may both try to use the same entity IDs. To fix the issue the internal Z-Wave index is now appended to the end of all Z-Wave entity IDs.
+[@lukas-hetzenecker] 最近发现了一个相当棘手的 Z-Wave [问题][z-wave-issue]。如果你拥有多个相同型号的 Z-Wave 设备，它们很有可能会尝试使用相同的实体 ID。为了解决这个问题，现在所有 Z-Wave 实体 ID 的末尾都会附加内部 Z-Wave 索引。
 
-What this means for all you Z-Wave users is that you will need to update your configurations to reflect the change. I personally have quite a few (17) Z-Wave devices and went through the process this week. Here's what I had to do:
+对于所有 Z-Wave 用户来说，这意味着你需要更新配置以反映这一变更。我个人有相当多（17 个）Z-Wave 设备，本周经历了这个过程。以下是我必须做的事情：
 
-- Update customizations
-- Update groups
-- Update my `zwave.customize` section
-- Update my Alexa skills that used old entity IDs
-- Because I use `emulated_hue` with Alexa and `emulated_hue` uses the entity ID as a unique identifier I also had to remove all Z-Wave devices from Alexa and re-add them.
+- 更新自定义设置
+- 更新分组
+- 更新我的 `zwave.customize` 部分
+- 更新使用旧实体 ID 的 Alexa 技能
+- 因为我在 Alexa 中使用了 `emulated_hue`，而 `emulated_hue` 使用实体 ID 作为唯一标识符，所以我还必须从 Alexa 中移除所有 Z-Wave 设备并重新添加。
 
-Your todo list may be a little different from mine, I just wanted to outline the steps I took to give you an idea of what you need to think about. It's not a very hard process, especially when using global find and replace in Sublime Text but did take me about 20 minutes to complete.
+你的待办事项清单可能与我的略有不同，我只是想概述我所采取的步骤，让你了解需要考虑什么。这并不是一个很困难的过程，尤其是在 Sublime Text 中使用全局查找和替换时，但确实花了我大约 20 分钟才完成。
 
-This is super annoying, I know, especially since we had said in [0.12][zero-one-two-release] that Z-Wave IDs should hopefully never change again, but we are now forced to eat those words. I will state again that Z-Wave IDs shouldn't change in the future but obviously we see how that went. To sum up on this section... sorry but it had to happen.
+我知道这非常烦人，尤其是因为我们曾在 [0.12][zero-one-two-release] 中说过 Z-Wave ID 希望永远不会再改变，但现在我们不得不食言了。我要再次声明，Z-Wave ID 将来不应该再改变，但显然我们已经看到了结果。总结一下这一节……抱歉，但这是必须发生的。
 
-## All changes
+## 全部变更
 
-- [Updater] component ([@infamy], [@robbiet480], [@kellerza])
-- Continue to setup other platforms when 1 platform config is invalid ([@kellerza])
-- Create [persistent notifications][pers-notify] when a platform contains invalid config ([@kellerza])
-- Logbook: Allow [filtering] domains and entities to be shown ([@wokar])
-- HTTP: Change `approved_ips` from string to CIDR validation ([@mweinelt])
-- Persistent Notifications: Allow using [markdown][pers-notify] ([@justweb1])
-- Netatmo: Add [discovery][netatmo-discovery] support ([@jabesq])
-- Netatmo Welcome camera: Add [binary sensor][netatmo-bin] ([@jabesq])
-- Support added for [HaveIBeenPwned] ([@joyrider3774])
-- Device tracker: `known_devices.yaml` reading and writing tweaks and fixes ([@kellerza])
-- Fix climate platforms showing the wrong temperature unit ([@rcloran])
-- Lots of voluptuous love ([@fabaff])
-- Ensure proper attribution for weather platforms ([@fabaff])
-- Fix Telegram in Docker ([@jeanregisser])
-- Support recursive config inclusions in YAML ([@lwis])
-- Camera: [Synology] SS cameras now supported ([@jgriff2])
-- History: Allow filtering domains and entities to be shown ([@wokar])
-- Media Player - Squeezebox: Now able to show artist and album ([@ih8gates])
-- Alexa: Flash Briefing skill support added ([@robbiet480])
-- Device Tracker: Add support for Bbox Modem Router ([@HydrelioxGithub])
-- Sensor: Add support for Bbox Modem Router ([@HydrelioxGithub])
-- Input select: Services added to pick next and prev option ([@persandstrom])
-- Sensor: [ARWN] now supported ([@sdague])
-- Pushbullet: Push an URL note if an url is provided inside data ([@jabesq])
-- Z-Wave: Allow certain devices to be not added to Home Assistant ([@lukas-hetzenecker])
-- New support for [Zoneminder] added ([@Khabi])
-- Weather: Allow tracking severe weather alerts with [WUnderground] ([@tchellomello])
-- Sensor: New support added to track [min/max/mean][min] ([@fabaff])
-- Convert EntityComponent to be async ([@pvizeli], [@balloob])
-- Z-Wave: Add association service ([@turbokongen])
-- Frontend - Services dev tool: persist state and tweak UI ([@justweb1])
-- Sensor: Support added for [scraping][scrape] websites ([@fabaff])
-- Clean up of tests ([@capellini])
-- New `fail` filter added to templates to raise on UndefinedError ([@jaharkes])
-- Support added for [Emoncms history][emoncms] ([@joyrider3774])
-- Support for [Apple Push Notifications Service][APNS] ([@sam-io])
-- Thermostat: Netatmo now supported ([@gieljnssns])
-- Alarm control panel: [Concord232] now supported ([@JasonCarter80])
-- Notify: [Matrix] support added ([@mweinelt])
-- Device tracker - nmap: Allow specifying multiple inputs for [nmap] ([@hcooper])
-- Device Tracker - snmp: SNMPv3 now supported ([@T3m3z])
-- Notify: Telstra SMS now supported ([@nvella])
-- Camera: [Verisure] now supported ([@turbokongen])
-- Support added for [Neato] Connected Robot ([@jabesq])
-- Media player: More options for [Yamaha] AVR ([@ehagan])
-- Sensor: Support for [Pilight] sensor ([@DavidLP])
-- iOS support ([@robbiet480])
-- Minor features and bug fixes by [@mtl010957], [@molobrakos], [@flyte], [@fabaff], [@phardy], [@sander76], [@T3m3z], [@c-w], [@balloob], [@robbiet480], [@StaticCube], [@vittoriom], [@hartmms], [@kirichkov], [@mezz64], [@ishults], [@Danielhiversen] and [@tchellomello].
+- [Updater] 组件（[@infamy]、[@robbiet480]、[@kellerza]）
+- 当某个平台配置无效时，继续设置其他平台（[@kellerza]）
+- 当平台包含无效配置时，创建[持久通知][pers-notify]（[@kellerza]）
+- Logbook：允许[过滤]要显示的域和实体（[@wokar]）
+- HTTP：将 `approved_ips` 从字符串验证改为 CIDR 验证（[@mweinelt]）
+- 持久通知：允许使用 [markdown][pers-notify]（[@justweb1]）
+- Netatmo：添加[发现][netatmo-discovery]支持（[@jabesq]）
+- Netatmo Welcome 摄像头：添加[二进制传感器][netatmo-bin]（[@jabesq]）
+- 新增对 [HaveIBeenPwned] 的支持（[@joyrider3774]）
+- 设备追踪器：`known_devices.yaml` 读写调整与修复（[@kellerza]）
+- 修复气候平台显示错误温度单位的问题（[@rcloran]）
+- 大量 voluptuous 相关改进（[@fabaff]）
+- 确保天气平台的正确署名（[@fabaff]）
+- 修复 Docker 中的 Telegram（[@jeanregisser]）
+- 支持 YAML 中的递归配置包含（[@lwis]）
+- 摄像头：现已支持 [Synology] SS 摄像头（[@jgriff2]）
+- 历史记录：允许过滤要显示的域和实体（[@wokar]）
+- 媒体播放器 - Squeezebox：现在可以显示艺术家和专辑（[@ih8gates]）
+- Alexa：新增 Flash Briefing 技能支持（[@robbiet480]）
+- 设备追踪器：添加对 Bbox 调制解调器路由器的支持（[@HydrelioxGithub]）
+- 传感器：添加对 Bbox 调制解调器路由器的支持（[@HydrelioxGithub]）
+- 输入选择器：添加了选择下一个和上一个选项的服务（[@persandstrom]）
+- 传感器：现已支持 [ARWN]（[@sdague]）
+- Pushbullet：如果 data 中提供了 url，则推送 URL 备注（[@jabesq]）
+- Z-Wave：允许某些设备不被添加到 Home Assistant（[@lukas-hetzenecker]）
+- 新增对 [Zoneminder] 的支持（[@Khabi]）
+- 天气：允许通过 [WUnderground] 追踪恶劣天气警报（[@tchellomello]）
+- 传感器：新增追踪[最小值/最大值/平均值][min]的支持（[@fabaff]）
+- 将 EntityComponent 转换为异步（[@pvizeli]、[@balloob]）
+- Z-Wave：添加关联服务（[@turbokongen]）
+- 前端 - 服务开发工具：持久化状态并调整 UI（[@justweb1]）
+- 传感器：新增对[抓取][scrape]网站的支持（[@fabaff]）
+- 清理测试（[@capellini]）
+- 模板中新增 `fail` 过滤器，在出现 UndefinedError 时抛出异常（[@jaharkes]）
+- 新增对 [Emoncms 历史记录][emoncms]的支持（[@joyrider3774]）
+- 支持 [Apple Push Notifications Service][APNS]（[@sam-io]）
+- 温控器：现已支持 Netatmo（[@gieljnssns]）
+- 报警控制面板：现已支持 [Concord232]（[@JasonCarter80]）
+- 通知：新增 [Matrix] 支持（[@mweinelt]）
+- 设备追踪器 - nmap：允许为 [nmap] 指定多个输入（[@hcooper]）
+- 设备追踪器 - snmp：现已支持 SNMPv3（[@T3m3z]）
+- 通知：现已支持 Telstra SMS（[@nvella]）
+- 摄像头：现已支持 [Verisure]（[@turbokongen]）
+- 新增对 [Neato] Connected Robot 的支持（[@jabesq]）
+- 媒体播放器：[Yamaha] AVR 的更多选项（[@ehagan]）
+- 传感器：支持 [Pilight] 传感器（[@DavidLP]）
+- iOS 支持（[@robbiet480]）
+- 由 [@mtl010957]、[@molobrakos]、[@flyte]、[@fabaff]、[@phardy]、[@sander76]、[@T3m3z]、[@c-w]、[@balloob]、[@robbiet480]、[@StaticCube]、[@vittoriom]、[@hartmms]、[@kirichkov]、[@mezz64]、[@ishults]、[@Danielhiversen] 和 [@tchellomello] 提供的小功能和错误修复。
 
-### Release 0.31.1 - October 24
+### 0.31.1 版本 - 10 月 24 日
 
- - Identify special character encoding error in YAML files ([@kellerza], [@lwis])
- - iOS app component bug fixes ([@robbiet480])
- - Fix a spelling problem on user-facing error ([@robbiet480])
- - YAML includes will ignore dirs/files prefixed with . ([@lwis])
+ - 识别 YAML 文件中的特殊字符编码错误（[@kellerza]、[@lwis]）
+ - iOS 应用组件错误修复（[@robbiet480]）
+ - 修复面向用户的错误信息中的拼写问题（[@robbiet480]）
+ - YAML 包含将忽略以 . 为前缀的目录/文件（[@lwis]）
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
- - The [HTTP] component now takes a different format for authenticating IPs
- - Configuration format has changed for [Proximity]
- - The [Arduino] platform are now covered by the configuration check. Please check the documentation to see how.
- - The Z-Wave entity ID change mentioned above
+ - [HTTP] 组件现在使用不同的 IP 身份验证格式
+ - [Proximity] 的配置格式已更改
+ - [Arduino] 平台现在已纳入配置检查。请查看文档了解方法。
+ - 上述 Z-Wave 实体 ID 的变更
 
-## If you need help...
-...don't hesitate to use our [Forum](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you the former communication channels. Thanks.
+## 如果你需要帮助……
+……请随时使用我们的[论坛](https://community.home-assistant.io/)或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议你使用前述沟通渠道。谢谢。
 
-## Until next time
+## 下次再见
 
-Thanks for reading all of the above, especially since this week was a pretty long post. We should be back with a new post around November 5th announcing the arrival of 0.32.
+感谢你阅读以上所有内容，尤其是本周的博文相当长。我们应该会在 11 月 5 日左右带着一篇宣布 0.32 到来的新博文回来。
 
 -- Robbie
 

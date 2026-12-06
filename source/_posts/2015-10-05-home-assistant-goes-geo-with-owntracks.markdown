@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant goes geo with OwnTracks"
-description: "Home Assistant 0.7.4 has been released with support for OwnTracks and geofencing."
+title: "Home Assistant 通过 OwnTracks 实现地理定位"
+description: "Home Assistant 0.7.4 已发布，支持 OwnTracks 和地理围栏。"
 date: 2015-10-05 21:49:00 0000
 date_formatted: "October 5, 2015"
 author: Paulus Schoutsen
@@ -11,13 +11,13 @@ categories:
 og_image: /images/screenshots/map.png
 ---
 
-A few weeks have past and it is time again for another release: version 0.7.4. This time we're very glad to be able to introduce brand new integration with OwnTracks to allow tracking of people on a map. The geo support consists of three different parts:
+几周过去了，又到了发布新版本的时候：0.7.4 版。这一次我们非常高兴能够推出与 OwnTracks 的全新集成，从而可以在地图上追踪人员。地理定位支持由三个不同的部分组成：
 
- - [OwnTracks platform for the device tracker][platform-owntracks] to get locations for devices
- - Brand new [zone component][component-zone] to define zones to identify locations and [trigger automation][zone-automation]
- - A map in the UI to see all this ([see it in action in the demo](/demo/))
+ - [用于设备追踪器的 OwnTracks 平台][platform-owntracks]，用于获取设备的位置
+ - 全新的[区域组件][component-zone]，用于定义区域以识别位置，并[触发自动化][zone-automation]
+ - UI 中的地图，用于查看所有这些内容（[在演示中查看实际效果](/demo/)）
 
-We have added a new [getting started section][start-presence] to get up and running.
+我们新增了一个全新的[入门指南章节][start-presence]，帮助你快速上手。
 
 [platform-owntracks]: /integrations/owntracks
 [component-zone]: /integrations/zone/
@@ -26,20 +26,20 @@ We have added a new [getting started section][start-presence] to get up and runn
 
 <p class='img'>
 <img src='/images/screenshots/map.png' />
-Map in Home Assistant showing two people and three zones (home, school, work)
+Home Assistant 中的地图，显示两个人与三个区域（家、学校、工作）
 </p>
 
-Ofcourse more things happened in the last three weeks. I'm moving away from my usual long post to a short summary of highlights:
+当然，过去三周里还发生了更多事情。我打算改掉以往长篇大论的习惯，改为简要总结亮点：
 
 <a href='/integrations/plex#media-player'>
 <img src='/images/supported_brands/plex.png' style='border:none; box-shadow: none; float: right;' height='50' />
 </a>
 
- - Sensor: [rest platform](/integrations/rest) added ([@fabaff](https://github.com/fabaff))
- - Alarm Control Panel: [MQTT platform](/integrations/alarm_control_panel.mqtt/) added ([@sfam](https://github.com/sfam))
- - Media Player: [Plex platform](/integrations/plex#media-player) added ([@miniconfig](https://github.com/miniconfig, [@adrienbrault](https://github.com/adrienbrault))
- - Dev Tools: services can now show description of fields ([@balloob](https://github.com/balloob))
- - MQTT: Support for certificates and improved error reporting ([@balloob](https://github.com/balloob))
- - Light: [limitlessled platform](/integrations/limitlessled) extended with white light support ([@auchter](https://github.com/auchter))
- - Fuzzy matching for scenes ([@pavoni](https://github.com/pavoni))
- - Scene support for media player ([@maddox](https://github.com/maddox))
+ - 传感器：新增 [REST 平台](/integrations/rest)（[@fabaff](https://github.com/fabaff)）
+ - 警报控制面板：新增 [MQTT 平台](/integrations/alarm_control_panel.mqtt/)（[@sfam](https://github.com/sfam)）
+ - 媒体播放器：新增 [Plex 平台](/integrations/plex#media-player)（[@miniconfig](https://github.com/miniconfig, [@adrienbrault](https://github.com/adrienbrault)）
+ - 开发者工具：服务现在可以显示字段的描述（[@balloob](https://github.com/balloob)）
+ - MQTT：支持证书并改进错误报告（[@balloob](https://github.com/balloob)）
+ - 灯光：[limitlessled 平台](/integrations/limitlessled)扩展了对白光的支持（[@auchter](https://github.com/auchter)）
+ - 场景的模糊匹配（[@pavoni](https://github.com/pavoni)）
+ - 媒体播放器对场景的支持（[@maddox](https://github.com/maddox)）

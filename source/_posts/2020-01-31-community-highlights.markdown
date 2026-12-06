@@ -8,67 +8,65 @@ author_twitter: frenck
 categories: Community
 og_image: /images/blog/2020-01-31-community-highlights/social.png
 ---
+早在 [2015][community-highlights-2015] 和 [2016][community-highlights-2016]，我们就多次尝试开设一个名为"社区精选"的博客系列，偶尔会发布一篇关于我们社区用 Home Assistant 做出的令人惊叹的作品的博文。
 
-Back in [2015][community-highlights-2015] and in [2016][community-highlights-2016], we tried starting a series of blog posts called "Community Highlight",
-a few times, a blog post appeared about the amazingly awesome stuff our community does with Home Assistant.
+最近，这个想法再次被拾起，在每次 Home Assistant 发布的发布说明中增加了一个"其他新闻"栏目。然而，Home Assistant 的开发节奏非常快！结果，这个栏目总是被埋在发布说明深处的某个地方。有点可惜，因为其中有那么多酷炫的内容值得发现！
 
-Recently, that idea was picked up again by adding an "In Other News" section to the release notes on each Home Assistant release. However, the development pace of Home Assistant is high! As a result, that section is always hidden all the way down somewhere in those release notes. A bit unfortunate, since there is so much cool stuff to be found!
+所以，今天，我们向大家呈现：社区精选，第一期！
 
-So, today, we present you: the Community Highlights, the first edition!
+严格来说并不是第一期，但我们重启了这个系列，对吧？
 
-Technically, not the first, but we rebooted this series, right?
-
-We hope you enjoy this, please let us know in the comments below!  
-Or join us for a little chat in our [#lounge at Discord][chat]
+希望你们喜欢，欢迎在下面的评论中告诉我们！  
+或者来我们的 [#lounge at Discord][chat] 聊聊天吧
 
 ../Frenck
 
-## A different take on designing your frontend
+## 前端设计的另一种思路
 
-Mattias Persson showed an interesting alternative approach to the design of his Lovelace UI.
-It looks fabulous; we don't even know where to start explaining, check the video below for an impression:
+Mattias Persson 展示了一种有趣的替代方案来设计他的 Lovelace UI。
+效果非常惊艳；我们都不知道该从哪里开始介绍，看看下面的视频感受一下吧：
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/727tFhqpFAE" frameborder="0" allowfullscreen></iframe>
 </div>
 
-Mattias created [a post in the Community Forum][different-take] with all the details, including more screenshots, the things he used and links to his GitHub repository. Everything you'd need if you wanted to replicate this for your own use. Thanks Mattias!
+Mattias 在[社区论坛发了一个帖子][different-take]，包含了所有细节，包括更多截图、他使用的工具以及他的 GitHub 仓库链接。如果你想为自己的使用复刻这个方案，这些就是你所需要的一切。谢谢 Mattias！
 
-## Smart toilet roll holder
+## 智能卫生纸架
 
-Com'on, we all know what it is like to be in the restroom, taking a number two, discovering that you are out of paper.
+来吧，我们都知道在洗手间里上大号时发现纸用完了是什么感受。
 
-For the-berik, on our [subreddit][reddit], it was reason enough to do something about it. He converted his toilet roll holder into a smart version using an ESP8266 chip, a load cell and [ESPHome][esphome], allowing Home Assistant to know how many rolls of toilet paper are left on the holder.
+对于我们[ subreddit ][reddit]上的 the-berik 来说，这足以成为动手解决的理由。他使用 ESP8266 芯片、一个称重传感器和 [ESPHome][esphome]，把他的卫生纸架改造成了智能版本，让 Home Assistant 能够知道纸架上还剩多少卷卫生纸。
 
-Click on the video below to see how it works.
+点击下面的视频看看它是如何工作的。
 
 <blockquote class="reddit-card"><a href="https://www.reddit.com/r/homeassistant/comments/elwvro/smart_toiletroll_holder_with_esphome_and/">Smart toiletroll holder with Esphome and Homeassistant</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
 <script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
-## Smart mailbox sensor, the easy way
+## 智能邮箱传感器，简单易行
 
-Another one from our [subreddit][reddit], where choketube shares his pride for the mailbox sensor he created.
-He placed a Hue motion sensor inside his mailbox that will trigger if it is opened, really smart and simple!
+又是一个来自我们[ subreddit ][reddit]的作品，choketube 在那里分享了他对自己制作的邮箱传感器的自豪之情。
+他在邮箱里放置了一个 Hue 运动传感器，当邮箱被打开时就会触发，非常聪明又简单！
 
-He demonstrates his mailbox in the video below.
+他在下面的视频中演示了他的邮箱。
 
 <blockquote class="reddit-card"><a href="https://www.reddit.com/r/homeassistant/comments/ejgzeb/proud_of_my_new_automation_hue_sensor_in_my/">Proud of my new Automation - Hue Sensor in my Mailbox</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
 
-## Got a tip for the next edition?
+## 有下一期的推荐吗？
 
-Have you seen (or made) something awesome, interesting, unique, amazing, inspirational, unusual or funny, using Home Assistant?
+你有没有见过（或制作过）使用 Home Assistant 实现的酷炫、有趣、独特、惊艳、鼓舞人心、不寻常或搞笑的东西？
 
-[Click here to send us your Community Highlight suggestion](/suggest-community-highlight).
+[点击这里把你的社区精选建议发送给我们](/suggest-community-highlight)。
 
-Also, don't forget to share your creations with us via Social Media:
+另外，别忘了通过社交媒体与我们分享你的作品：
 
-- Twitter it! Be sure to mention [@home_assistant][twitter]
-- Share it on our [Facebook group][facebook-group]
-- Post it to our [subreddit][reddit]
-- Tag [@homeassistant][instagram] on Instagram
-- Or via chat, drop us a line in the [#lounge at Discord][chat]
+- 在 Twitter 上分享！记得提及 [@home_assistant][twitter]
+- 在我们的 [Facebook 群组][facebook-group]中分享
+- 发布到我们的 [subreddit][reddit]
+- 在 Instagram 上标记 [@homeassistant][instagram]
+- 或者通过聊天，在 [#lounge at Discord][chat] 给我们留言
 
-See you next edition!
+下期再见！
 
 [chat]: https://www.home-assistant.io/join-chat
 [community-highlights-2015]: https://www.home-assistant.io/blog/2015/12/05/community-highlights/

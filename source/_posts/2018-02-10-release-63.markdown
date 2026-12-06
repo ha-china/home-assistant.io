@@ -1,6 +1,6 @@
 ---
-title: "0.63: Entity Registry, SQL Sensor, Mercedes cars"
-description: "Reserve entity IDs for your devices with the new entity registry, show query results as a sensor and yet another car integrated."
+title: "0.63：实体注册表、SQL 传感器、Mercedes 汽车"
+description: "使用新的实体注册表为您的设备保留实体 ID，将查询结果显示为传感器，还集成了又一款汽车。"
 date: 2018-02-10 01:00:00
 date_formatted: "February 10, 2018"
 author: Paulus Schoutsen
@@ -13,97 +13,97 @@ og_image: /images/blog/2018-02-0.63/components.png
 
 <a href='/integrations/#version/0.63'><img src='/images/blog/2018-02-0.63/components.png' style='border: 0;box-shadow: none;'></a>
 
-## Date set for dropping Python 3.4 support
+## 移除 Python 3.4 支持的日期已确定
 
-As [announced in October](/blog/2017/10/06/deprecating-python-3.4-support/), we're going to drop Python 3.4 support in 2018. We've now decided that in two releases, 0.65, the minimum Python version that will be supported is bumped to 3.5.3. This won't impact most users. You are already fine if you're using Hass.io, the latest Debian stable (Stretch) or a derivative of that (Raspbian, Ubuntu).
+正如[十月份宣布的](/blog/2017/10/06/deprecating-python-3.4-support/)，我们将在 2018 年放弃对 Python 3.4 的支持。我们现在已经决定，在两个版本之后的 0.65 中，支持的最低 Python 版本将提升至 3.5.3。这不会影响大多数用户。如果您使用的是 Hass.io、最新的 Debian 稳定版（Stretch）或其衍生版本（Raspbian、Ubuntu），那么您已经没有问题。
 
-## Entity Registry
+## 实体注册表（Entity Registry）
 
-This release introduces the entity registry. The entity registry allows integrations to reserve entity IDs. This means that we'll automatically grant an entity ID to a device. It's reserved so that no other device will ever get that entity ID. It also means that as a user, you will be able to customize the entity IDs for these devices.
+本版本引入了实体注册表。实体注册表允许集成保留实体 ID。这意味着我们会自动为设备分配一个实体 ID。该 ID 是被保留的，因此其他设备永远不会获得该实体 ID。这也意味着，作为用户，您将能够自定义这些设备的实体 ID。
 
-For an integration to leverage the entity registry, it needs to define a unique ID for each of their entities. A unique ID is something that we can uniquely identify the device and that is not configurable. So a serial number and mac address are ok, IP addresses or names are not.
+要利用实体注册表，集成需要为其每个实体定义一个唯一 ID。唯一 ID 是我们能够唯一标识设备且不可配置的东西。因此序列号和 MAC 地址是可以的，而 IP 地址或名称则不行。
 
-Examples of integrations that have unique IDs defined in this release are Z-Wave, Hue, Nest, LIFX, Sonos, Apple TV.
+在本版本中定义了唯一 ID 的集成示例有 Z-Wave、Hue、Nest、LIFX、Sonos、Apple TV。
 
-To update the entity ID that will be assigned to your device, update `<config>/entity_registry.yaml` and restart Home Assistant (reloading on the fly is planned for a future release).
+要更新将分配给您的设备的实体 ID，请更新 `<config>/entity_registry.yaml` 并重启 Home Assistant（即时重新加载计划在未来的版本中实现）。
 
-The entity registry will assign an entity ID the first time that a device is seen. This should be the same entity ID as it always was before. If this is not the case, update the registration entity to change it back to the old entity ID.
+实体注册表将在第一次看到设备时为其分配一个实体 ID。这应该与之前一直使用的实体 ID 相同。如果不是这样，请更新注册实体以将其改回旧的实体 ID。
 
-We're planning a lot of cool stuff around the entity registry. Stay tuned!
+我们正在围绕实体注册表规划很多很酷的功能。敬请期待！
 
-## New Platforms
+## 新平台
 
-- Adds allergy/disease sensor platform from Pollen.com ([@bachya] - [#11573]) ([sensor.pollen docs]) (new-platform)
-- Add Goalfeed platform ([@craigjmidwinter] - [#11098]) ([goalfeed docs]) (new-platform)
-- Add Melissa (HVAC/climate) component ([@kennedyshead] - [#11503]) ([melissa docs]) ([sensor.melissa docs]) (new-platform)
+- 添加来自 Pollen.com 的过敏/疾病传感器平台 ([@bachya] - [#11573]) ([sensor.pollen docs]) (new-platform)
+- 添加 Goalfeed 平台 ([@craigjmidwinter] - [#11098]) ([goalfeed docs]) (new-platform)
+- 添加 Melissa（HVAC/空调）组件 ([@kennedyshead] - [#11503]) ([melissa docs]) ([sensor.melissa docs]) (new-platform)
 - Mediaroom ([@dgomes] - [#11864]) ([media_player.mediaroom docs]) (new-platform)
-- Add Xiaomi Universal IR Remote (Chuangmi IR) ([@cnrd] - [#11891]) ([remote.xiaomi_miio docs]) (new-platform)
-- SQL sensor ([@dgomes] - [#12142]) ([sensor.sql docs]) (new-platform)
-- Add Mercedes me component ([@ReneNulschDE] - [#11743]) (new-platform)
+- 添加小米万能红外遥控器（Chuangmi IR）([@cnrd] - [#11891]) ([remote.xiaomi_miio docs]) (new-platform)
+- SQL 传感器 ([@dgomes] - [#12142]) ([sensor.sql docs]) (new-platform)
+- 添加 Mercedes me 组件 ([@ReneNulschDE] - [#11743]) (new-platform)
 
-## Release 0.63.1 - February 12
+## 0.63.1 版本 - 2 月 12 日
 
-- Fix Alexa Step Volume ([@lucasweb78] - [#12314]) ([alexa docs])
-- Remove unique ID from netatmo ([@balloob] - [#12317]) ([binary_sensor.netatmo docs]) ([camera.netatmo docs]) ([sensor.netatmo docs])
-- Allow overriding name via entity registry ([@balloob] - [#12292])
-- Respect entity namespace for entity registry ([@balloob] - [#12313])
-- Fix Report State for Alexa Brightness Controller ([@lucasweb78] - [#12318]) ([alexa docs])
-- Always return lockState == LOCKED when handling Alexa.LockController ([@lucasweb78] - [#12328]) ([alexa docs])
-- Fix platform dependencies ([@balloob] - [#12330])
+- 修复 Alexa Step Volume ([@lucasweb78] - [#12314]) ([alexa docs])
+- 从 netatmo 中移除唯一 ID ([@balloob] - [#12317]) ([binary_sensor.netatmo docs]) ([camera.netatmo docs]) ([sensor.netatmo docs])
+- 允许通过实体注册表覆盖名称 ([@balloob] - [#12292])
+- 实体注册表遵循实体命名空间 ([@balloob] - [#12313])
+- 修复 Alexa Brightness Controller 的 Report State ([@lucasweb78] - [#12318]) ([alexa docs])
+- 处理 Alexa.LockController 时始终返回 lockState == LOCKED ([@lucasweb78] - [#12328]) ([alexa docs])
+- 修复平台依赖 ([@balloob] - [#12330])
 
-## Release 0.63.2 - February 14
+## 0.63.2 版本 - 2 月 14 日
 
-- Fix MercedesMe - add check for unsupported features ([@ReneNulschDE] - [#12342]) (mercedesme docs) (binary_sensor.mercedesme docs) (device_tracker.mercedesme docs) (sensor.mercedesme docs)
-- Fix WUnderground names ([@OttoWinter] - [#12346]) ([sensor.wunderground docs])
-- Updated beacontools ([@citruz] - [#12368]) ([sensor.eddystone_temperature docs])
-- Introduce zone_id to identify player+zone ([@sdague] - [#12382]) ([media_player.yamaha docs])
-- Downgrade limitlessled to 1.0.8 ([@amelchio] - [#12403]) ([light.limitlessled docs])
+- 修复 MercedesMe - 添加对不支持功能的检查 ([@ReneNulschDE] - [#12342]) (mercedesme docs) (binary_sensor.mercedesme docs) (device_tracker.mercedesme docs) (sensor.mercedesme docs)
+- 修复 WUnderground 名称 ([@OttoWinter] - [#12346]) ([sensor.wunderground docs])
+- 更新 beacontools ([@citruz] - [#12368]) ([sensor.eddystone_temperature docs])
+- 引入 zone_id 以标识播放器+区域 ([@sdague] - [#12382]) ([media_player.yamaha docs])
+- 将 limitlessled 降级到 1.0.8 ([@amelchio] - [#12403]) ([light.limitlessled docs])
 
-## Release 0.63.3 - February 17
+## 0.63.3 版本 - 2 月 17 日
 
-- python-miio version bumped. (Closes: #12389, Closes: #12298) ([@syssi] - [#12392]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
-- Fixed 3 small issues in isy994 component ([@OverloadUT] - [#12421]) ([isy994 docs])
-- Reduce the load on met.no servers, yr.no sensor ([@danielhiversen] - [#12435])
-- Fix for contentRating error ([@ryanm101] - [#12445]) ([media_player.plex docs])
-- Fix light template to return brightness as int ([@andrey-git] - [#12447]) ([light.template docs])
-- Optimize recorder purge ([@amelchio] - [#12448])
-- [SQL Sensor] always close session ([@dgomes] - [#12452]) ([sensor.sql docs])
+- python-miio 版本提升。（关闭：#12389，关闭：#12298）([@syssi] - [#12392]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
+- 修复 isy994 组件中的 3 个小问题 ([@OverloadUT] - [#12421]) ([isy994 docs])
+- 减轻 met.no 服务器的负载，yr.no 传感器 ([@danielhiversen] - [#12435])
+- 修复 contentRating 错误 ([@ryanm101] - [#12445]) ([media_player.plex docs])
+- 修复灯光模板以将亮度作为整数返回 ([@andrey-git] - [#12447]) ([light.template docs])
+- 优化记录器清除 ([@amelchio] - [#12448])
+- [SQL 传感器] 始终关闭会话 ([@dgomes] - [#12452]) ([sensor.sql docs])
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议您使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- updated sensor name ([@philklei] - [#12084]) ([sensor.tahoma docs]) (breaking change)
-- Originally Canary camera is added per location and only displays an image that was captured due to motion. Now it is per device (each location can have multiple devices) with live stream support. ([@snjoetw] - [#11949]) ([canary docs]) ([camera.canary docs]) (breaking change)
-- Avoid influxdb filling connection pool: The influxdb `retry_queue_limit` configuration variable no longer has any effect and can be removed. ([@amelchio] - [#12182]) ([influxdb docs]) (breaking change)
-- Some spelling mistakes in default entity names have been fixed in ([@OttoWinter] - [#12041]). This is causing these `entity_id` changes:
-   - [Seven segments display](/integrations/seven_segments):  `image_processing.seven_segement_ocr_[...]` → `image_processing.seven_segment_ocr_[...]`
-   - [Rain Bird Switch](/integrations/rainbird#switch): `switch.sprinker_[...]` → `switch.sprinkler_[...]`
-   - [OpenEVSE Sensor](/integrations/openevse): `sensor.ambient_termperature` → `sensor.ambient_temperature`
-   - [Fido](/integrations/fido): `sensor.[...]_internaltional_remaining` → `sensor.[...]_international remaining`
-- From version 0.64, Home Assistant will by default purge recorded state history that is older than 10 days. If you want to keep your recorded data for longer than that, you must configure the number of days to retain:
+- 更新了传感器名称 ([@philklei] - [#12084]) ([sensor.tahoma docs]) (breaking change)
+- 最初 Canary 摄像头是按位置添加的，并且仅显示因运动而捕获的图像。现在它按设备添加（每个位置可以有多个设备）并支持实时流。([@snjoetw] - [#11949]) ([canary docs]) ([camera.canary docs]) (breaking change)
+- 避免 influxdb 填满连接池：influxdb 的 `retry_queue_limit` 配置变量不再有任何效果，可以移除。([@amelchio] - [#12182]) ([influxdb docs]) (breaking change)
+- 在 ([@OttoWinter] - [#12041]) 中修复了默认实体名称中的一些拼写错误。这导致以下 `entity_id` 变更：
+   - [七段数码管显示](/integrations/seven_segments)：`image_processing.seven_segement_ocr_[...]` → `image_processing.seven_segment_ocr_[...]`
+   - [Rain Bird 开关](/integrations/rainbird#switch)：`switch.sprinker_[...]` → `switch.sprinkler_[...]`
+   - [OpenEVSE 传感器](/integrations/openevse)：`sensor.ambient_termperature` → `sensor.ambient_temperature`
+   - [Fido](/integrations/fido)：`sensor.[...]_internaltional_remaining` → `sensor.[...]_international remaining`
+- 从 0.64 版本开始，Home Assistant 将默认清除超过 10 天的已记录状态历史。如果您想将记录的数据保留更长时间，必须配置保留天数：
     ```yaml
     recorder:
       purge_keep_days: 30
     ```
 
-    If you want to keep the previous default of never deleting history, use this configuration:
+    如果您想保留之前从不删除历史的默认行为，请使用以下配置：
     ```yaml
     recorder:
       purge_interval: 0
     ```
     ([@amelchio] - [#11976])
-- Fix duplicate entity_ids in System Monitor ([@fanaticDavid] - [#12124]) ([sensor.systemmonitor docs]) (breaking change)
+- 修复系统监视器中重复的 entity_ids ([@fanaticDavid] - [#12124]) ([sensor.systemmonitor docs]) (breaking change)
 
-     | Resource         | Old Entity ID         | New Entity ID                |
+     | 资源         | 旧实体 ID         | 新实体 ID                |
      | :------------------ | :------------------ |:-------------------------|
      | disk_use | sensor.disk_used | sensor.disk_use |
      | disk_use_percent | sensor.disk_used | sensor.disk_use_percent |
@@ -121,161 +121,160 @@ Experiencing issues introduced by this release? Please report them in our [issue
      | swap_use | sensor.swap_used | sensor.swap_use |
      | swap_use_percent | sensor.swap_used | sensor.swap_use_percent |
 
-- Developers only: Following EntityComponent methods have been removed: `extract_from_service`, `async_update_group`, `async_reset`, `prepare_reload` ([@balloob] - [#12237]) (breaking change)
+- 仅限开发者：以下 EntityComponent 方法已被移除：`extract_from_service`、`async_update_group`、`async_reset`、`prepare_reload` ([@balloob] - [#12237]) (breaking change)
 
 
-## All changes
+## 所有变更
 
-- Map media_stop to idle state ([@akloeckner] - [#11819])
-- Adds allergy/disease sensor platform from Pollen.com ([@bachya] - [#11573]) ([sensor.pollen docs]) (new-platform)
-- check_config.py: allow colorlog==3.1. ([@dotlambda] - [#11927])
-- Weblink - Allow relative urls in config ([@ReneNulschDE] - [#11808])
-- Panel_Iframe - Allow relative urls in config ([@ReneNulschDE] - [#11832]) ([panel_iframe docs])
-- Python 3.6 invalid escape sequence deprecation fixes ([@scop] - [#11941])
-- tests: Use assertEqual instead of deprecated assertEquals ([@scop] - [#11943])
-- huawei_router: Fix documentation link ([@scop] - [#11961]) ([device_tracker.huawei_router docs])
-- Spelling fixes ([@scop] - [#11940])
-- Upgrade sqlalchemy to 1.2.2 ([@fabaff] - [#11956])
-- Upgrade youtube_dl to 2018.01.21 ([@fabaff] - [#11955]) ([media_extractor docs])
-- Upgrade sphinx-autodoc-typehints to 1.2.4 ([@fabaff] - [#11954])
-- Upgrade coinmarketcap to 4.2.1 ([@fabaff] - [#11953]) ([sensor.coinmarketcap docs])
-- Bump dev to 0.63.0.dev0 ([@fabaff] - [#11952])
-- Update xiaomi_aqara.py ([@MGWGIT] - [#11969]) ([sensor.xiaomi_aqara docs])
-- panasonic_viera: Set device name from discovery info ([@scop] - [#11990]) ([media_player.panasonic_viera docs])
-- Update panasonic_viera to 0.3 ([@scop] - [#11989]) ([media_player.panasonic_viera docs])
-- Fix 11982 - uvc don't handle null as username ([@bratanon] - [#11984]) ([camera.uvc docs])
-- Add Goalfeed platform ([@craigjmidwinter] - [#11098]) ([goalfeed docs]) (new-platform)
-- Added support for hourly percent change in coinmarketcap component ([@kevindgoff] - [#11996]) ([sensor.coinmarketcap docs])
-- Upgrade coinbase to 2.0.7 ([@fabaff] - [#11992]) ([coinbase docs]) ([sensor.coinbase docs])
-- Upgrade pyota to 2.0.4 ([@fabaff] - [#11991]) ([iota docs])
-- Fixed Canary temperature sensor and remapped air quality value ([@snjoetw] - [#11355]) ([canary docs]) ([sensor.canary docs])
-- Refactor Alexa Smart Home API ([@bitglue] - [#12016]) ([alexa docs])
-- Report states ([@bitglue] - [#11973]) ([alexa docs])
-- alexa: Add media_player InputController support ([@philk] - [#11946]) ([alexa docs])
-- emulated_hue: allow customization within emulated_hue configuration ([@jackwilsdon] - [#11981]) ([emulated_hue docs])
+- 将 media_stop 映射到 idle 状态 ([@akloeckner] - [#11819])
+- 添加来自 Pollen.com 的过敏/疾病传感器平台 ([@bachya] - [#11573]) ([sensor.pollen docs]) (new-platform)
+- check_config.py：允许 colorlog==3.1。([@dotlambda] - [#11927])
+- Weblink - 允许在配置中使用相对 URL ([@ReneNulschDE] - [#11808])
+- Panel_Iframe - 允许在配置中使用相对 URL ([@ReneNulschDE] - [#11832]) ([panel_iframe docs])
+- Python 3.6 无效转义序列弃用修复 ([@scop] - [#11941])
+- tests：使用 assertEqual 代替已弃用的 assertEquals ([@scop] - [#11943])
+- huawei_router：修复文档链接 ([@scop] - [#11961]) ([device_tracker.huawei_router docs])
+- 拼写修复 ([@scop] - [#11940])
+- 将 sqlalchemy 升级到 1.2.2 ([@fabaff] - [#11956])
+- 将 youtube_dl 升级到 2018.01.21 ([@fabaff] - [#11955]) ([media_extractor docs])
+- 将 sphinx-autodoc-typehints 升级到 1.2.4 ([@fabaff] - [#11954])
+- 将 coinmarketcap 升级到 4.2.1 ([@fabaff] - [#11953]) ([sensor.coinmarketcap docs])
+- 将 dev 提升到 0.63.0.dev0 ([@fabaff] - [#11952])
+- 更新 xiaomi_aqara.py ([@MGWGIT] - [#11969]) ([sensor.xiaomi_aqara docs])
+- panasonic_viera：从发现信息中设置设备名称 ([@scop] - [#11990]) ([media_player.panasonic_viera docs])
+- 将 panasonic_viera 更新到 0.3 ([@scop] - [#11989]) ([media_player.panasonic_viera docs])
+- 修复 11982 - uvc 不将 null 作为用户名处理 ([@bratanon] - [#11984]) ([camera.uvc docs])
+- 添加 Goalfeed 平台 ([@craigjmidwinter] - [#11098]) ([goalfeed docs]) (new-platform)
+- 为 coinmarketcap 组件添加每小时百分比变化支持 ([@kevindgoff] - [#11996]) ([sensor.coinmarketcap docs])
+- 将 coinbase 升级到 2.0.7 ([@fabaff] - [#11992]) ([coinbase docs]) ([sensor.coinbase docs])
+- 将 pyota 升级到 2.0.4 ([@fabaff] - [#11991]) ([iota docs])
+- 修复 Canary 温度传感器并重新映射空气质量值 ([@snjoetw] - [#11355]) ([canary docs]) ([sensor.canary docs])
+- 重构 Alexa Smart Home API ([@bitglue] - [#12016]) ([alexa docs])
+- 报告状态 ([@bitglue] - [#11973]) ([alexa docs])
+- alexa：添加 media_player InputController 支持 ([@philk] - [#11946]) ([alexa docs])
+- emulated_hue：允许在 emulated_hue 配置中进行自定义 ([@jackwilsdon] - [#11981]) ([emulated_hue docs])
 - Flake8 35 ([@scop] - [#11972]) ([feedreader docs]) ([spc docs]) ([media_player.bluesound docs]) ([media_player.clementine docs]) ([sensor.fritzbox_callmonitor docs]) ([sensor.qnap docs]) ([sensor.synologydsm docs])
-- Typing fixes ([@scop] - [#12015])
-- Fix DoorBird push notifications for installations with an API password ([@Klikini] - [#12020]) ([doorbird docs])
-- Bump upstream lib version. ([@Cinntax] - [#12021]) ([climate.venstar docs])
-- sensor.deutsche_bahn: add only_direct option ([@akloeckner] - [#11999]) ([sensor.deutsche_bahn docs])
-- Fix MQTT cover availability subscription ([@OttoWinter] - [#12036]) ([cover.mqtt docs])
-- Spelling fixes ([@OttoWinter] - [#12041]) (breaking change)
-- Online state for samsungtv is jumping when TV is idle ([@kennedyshead] - [#11998]) ([media_player.samsungtv docs])
-- Upgrade astral to 1.5 ([@fabaff] - [#12042])
-- Refactor alexa smart_home tests ([@bitglue] - [#12044])
-- Handling of payload not for this entity. ([@freol35241] - [#11836]) ([binary_sensor.mqtt docs])
-- Refactor Google Assistant query_device ([@philk] - [#12022]) ([google_assistant docs])
-- Entity registry ([@balloob] - [#11979]) ([group docs]) ([climate.nest docs])
-- Return all attributes that are not None in base lock entity class ([@snjoetw] - [#12049]) ([lock docs])
-- Extract requirements ([@balloob] - [#12051])
-- Prepare for recorder purge to be active by default ([@amelchio] - [#11976]) (breaking change)
-- Bumped up pymochad requirement to 0.2.0 as a fix for #11928 ([@aosadchyy] - [#12014]) ([mochad docs])
-- Publish errors on the event bus ([@postlund] - [#11964]) ([system_log docs])
-- Unique ID for LIFX lights ([@amelchio] - [#12064]) ([light.lifx docs])
-- Deconz use entity registry ([@Kane610] - [#12067]) ([deconz docs]) ([binary_sensor.deconz docs]) ([light.deconz docs]) ([sensor.deconz docs])
-- Flake8 bugbear fixes ([@scop] - [#12072]) ([plant docs]) ([rfxtrx docs]) ([zwave docs]) ([climate.heatmiser docs]) ([media_player.plex docs]) ([notify.kodi docs])
-- Fix demo platform support ([@ciotlosm] - [#12070])
-- fix event channel name ([@craigjmidwinter] - [#12077]) ([goalfeed docs])
-- fixed timestamp problem in firefox ([@escoand] - [#12073]) ([weather.openweathermap docs])
-- Handle more file closing using context manager ([@scop] - [#11942]) ([light.greenwave docs]) ([notify.gntp docs]) ([sensor.onewire docs])
-- Influx import improvements ([@RePeet13] - [#11988])
-- Set flux default stop time to dusk ([@infernix] - [#12062]) ([switch.flux docs])
-- Add conditions to forecast ([@escoand] - [#12074]) ([weather.openweathermap docs])
-- Squeezebox Fix duplicate server from discovery ([@mezz64] - [#12063]) ([media_player.squeezebox docs])
-- Upgrade keyring to 11.0.0 ([@fabaff] - [#12082])
-- Correct use of middleware async handling. ([@pelson] - [#12078]) ([http docs])
-- updated sensor name ([@philklei] - [#12084]) ([sensor.tahoma docs]) (breaking change)
-- Fix detection of mobile browsers ([@c727] - [#12075]) ([frontend docs])
-- update tahoma api to version 0.0.11 ([@philklei] - [#12099]) ([tahoma docs])
-- added media_stop ([@jodur] - [#12100]) ([media_player.vlc docs])
-- Goalfeed channel ([@craigjmidwinter] - [#12086]) ([goalfeed docs])
-- Update jinja2 to 2.10 ([@arsaboo] - [#12118])
-- Downgrade Sonarr and Radarr 'Host is not available' errors to warnings ([@timmo001] - [#12119]) ([sensor.radarr docs]) ([sensor.sonarr docs])
-- Fixes away_mode error on startup ([@ciotlosm] - [#12121]) ([climate.generic_thermostat docs])
-- except vol.MultipleInvalid in Broadlink #11795 ([@danielhiversen] - [#12107]) ([sensor.broadlink docs])
-- Adds SUPPORT_TARGET_TEMPERATURE_HIGH and SUPPORT_TARGET_TEMPERATURE_LOW support ([@hawk259] - [#12110]) ([climate.ecobee docs])
-- Dark sky precip accumulation ([@nordlead2005] - [#12127]) ([sensor.darksky docs])
-- fixed wrong check for valid range of 'rgb' values ([@PaulAnnekov] - [#12132]) ([light.xiaomi_aqara docs])
-- OpenALPR Cloud API - transfer image in body of POST request ([@ReneNulschDE] - [#12112]) ([image_processing.openalpr_cloud docs])
-- Add support for "off" function to iTunes ([@lexam79] - [#12109]) ([media_player.itunes docs])
-- Remove asyncio.test_utils to fix tests in Docker/Python 3.7 ([@ubnt-marc-khouri] - [#12102])
-- Add Mercedes me component ([@ReneNulschDE] - [#11743])
-- Spelling fixes ([@scop] - [#12138]) ([plant docs]) ([switch.pulseaudio_loopback docs])
-- Update volumio component ([@titilambert] - [#12045]) ([media_player.volumio docs])
-- Adding information about current TV channel to WebOS media player ([@led-spb] - [#11339]) ([media_player.webostv docs])
-- Fix #8475 device tracker ubus tracks unauthenticated and unassociated devices ([@aarnaud] - [#12140]) ([device_tracker.ubus docs])
-- Fix #11875 Ubus broken since upgrade to 0 57 ([@aarnaud] - [#12141]) ([device_tracker.ubus docs])
-- Update flake8-docstrings to 1.0.3 ([@scop] - [#12136])
-- Tado fixes ([@NigelRook] - [#11294]) ([tado docs]) ([climate.tado docs])
-- Add Melissa (HVAC/climate) component ([@kennedyshead] - [#11503]) ([melissa docs]) ([sensor.melissa docs]) (new-platform)
+- 类型注解修复 ([@scop] - [#12015])
+- 修复带有 API 密码的安装中 DoorBird 推送通知的问题 ([@Klikini] - [#12020]) ([doorbird docs])
+- 提升上游库版本。([@Cinntax] - [#12021]) ([climate.venstar docs])
+- sensor.deutsche_bahn：添加 only_direct 选项 ([@akloeckner] - [#11999]) ([sensor.deutsche_bahn docs])
+- 修复 MQTT 窗帘可用性订阅 ([@OttoWinter] - [#12036]) ([cover.mqtt docs])
+- 拼写修复 ([@OttoWinter] - [#12041]) (breaking change)
+- samsungtv 在电视空闲时在线状态跳动 ([@kennedyshead] - [#11998]) ([media_player.samsungtv docs])
+- 将 astral 升级到 1.5 ([@fabaff] - [#12042])
+- 重构 alexa smart_home 测试 ([@bitglue] - [#12044])
+- 处理不属于此实体的有效载荷。([@freol35241] - [#11836]) ([binary_sensor.mqtt docs])
+- 重构 Google Assistant query_device ([@philk] - [#12022]) ([google_assistant docs])
+- 实体注册表 ([@balloob] - [#11979]) ([group docs]) ([climate.nest docs])
+- 在基础锁实体类中返回所有非 None 属性 ([@snjoetw] - [#12049]) ([lock docs])
+- 提取依赖要求 ([@balloob] - [#12051])
+- 为记录器清除默认启用做准备 ([@amelchio] - [#11976]) (breaking change)
+- 将 pymochad 依赖提升到 0.2.0 以修复 #11928 ([@aosadchyy] - [#12014]) ([mochad docs])
+- 在事件总线上发布错误 ([@postlund] - [#11964]) ([system_log docs])
+- LIFX 灯的唯一 ID ([@amelchio] - [#12064]) ([light.lifx docs])
+- Deconz 使用实体注册表 ([@Kane610] - [#12067]) ([deconz docs]) ([binary_sensor.deconz docs]) ([light.deconz docs]) ([sensor.deconz docs])
+- Flake8 bugbear 修复 ([@scop] - [#12072]) ([plant docs]) ([rfxtrx docs]) ([zwave docs]) ([climate.heatmiser docs]) ([media_player.plex docs]) ([notify.kodi docs])
+- 修复演示平台支持 ([@ciotlosm] - [#12070])
+- 修复事件通道名称 ([@craigjmidwinter] - [#12077]) ([goalfeed docs])
+- 修复 firefox 中的时间戳问题 ([@escoand] - [#12073]) ([weather.openweathermap docs])
+- 使用上下文管理器处理更多文件关闭 ([@scop] - [#11942]) ([light.greenwave docs]) ([notify.gntp docs]) ([sensor.onewire docs])
+- Influx 导入改进 ([@RePeet13] - [#11988])
+- 将 flux 默认停止时间设置为黄昏 ([@infernix] - [#12062]) ([switch.flux docs])
+- 为预报添加天气状况 ([@escoand] - [#12074]) ([weather.openweathermap docs])
+- Squeezebox 修复发现导致的重复服务器 ([@mezz64] - [#12063]) ([media_player.squeezebox docs])
+- 将 keyring 升级到 11.0.0 ([@fabaff] - [#12082])
+- 修正中间件异步处理的使用。([@pelson] - [#12078]) ([http docs])
+- 更新了传感器名称 ([@philklei] - [#12084]) ([sensor.tahoma docs]) (breaking change)
+- 修复移动浏览器检测 ([@c727] - [#12075]) ([frontend docs])
+- 将 tahoma api 更新到 0.0.11 版本 ([@philklei] - [#12099]) ([tahoma docs])
+- 添加 media_stop ([@jodur] - [#12100]) ([media_player.vlc docs])
+- Goalfeed 频道 ([@craigjmidwinter] - [#12086]) ([goalfeed docs])
+- 将 jinja2 更新到 2.10 ([@arsaboo] - [#12118])
+- 将 Sonarr 和 Radarr 的"主机不可用"错误降级为警告 ([@timmo001] - [#12119]) ([sensor.radarr docs]) ([sensor.sonarr docs])
+- 修复启动时的 away_mode 错误 ([@ciotlosm] - [#12121]) ([climate.generic_thermostat docs])
+- 在 Broadlink 中 except vol.MultipleInvalid #11795 ([@danielhiversen] - [#12107]) ([sensor.broadlink docs])
+- 添加 SUPPORT_TARGET_TEMPERATURE_HIGH 和 SUPPORT_TARGET_TEMPERATURE_LOW 支持 ([@hawk259] - [#12110]) ([climate.ecobee docs])
+- Dark sky 降水量累积 ([@nordlead2005] - [#12127]) ([sensor.darksky docs])
+- 修复 'rgb' 值有效范围的错误检查 ([@PaulAnnekov] - [#12132]) ([light.xiaomi_aqara docs])
+- OpenALPR Cloud API - 在 POST 请求体中传输图像 ([@ReneNulschDE] - [#12112]) ([image_processing.openalpr_cloud docs])
+- 为 iTunes 添加"关闭"功能支持 ([@lexam79] - [#12109]) ([media_player.itunes docs])
+- 移除 asyncio.test_utils 以修复 Docker/Python 3.7 中的测试 ([@ubnt-marc-khouri] - [#12102])
+- 添加 Mercedes me 组件 ([@ReneNulschDE] - [#11743])
+- 拼写修复 ([@scop] - [#12138]) ([plant docs]) ([switch.pulseaudio_loopback docs])
+- 更新 volumio 组件 ([@titilambert] - [#12045]) ([media_player.volumio docs])
+- 向 WebOS 媒体播放器添加当前电视频道信息 ([@led-spb] - [#11339]) ([media_player.webostv docs])
+- 修复 #8475 设备跟踪器 ubus 跟踪未认证和未关联的设备 ([@aarnaud] - [#12140]) ([device_tracker.ubus docs])
+- 修复 #11875 Ubus 自升级到 0.57 后损坏 ([@aarnaud] - [#12141]) ([device_tracker.ubus docs])
+- 将 flake8-docstrings 更新到 1.0.3 ([@scop] - [#12136])
+- Tado 修复 ([@NigelRook] - [#11294]) ([tado docs]) ([climate.tado docs])
+- 添加 Melissa（HVAC/空调）组件 ([@kennedyshead] - [#11503]) ([melissa docs]) ([sensor.melissa docs]) (new-platform)
 - Mediaroom ([@dgomes] - [#11864]) ([media_player.mediaroom docs]) (new-platform)
-- Upgrade mutagen to 1.40.0 ([@fabaff] - [#12152]) ([tts docs])
-- Upgrade TwitterAPI to 2.4.8 ([@fabaff] - [#12148]) ([notify.twitter docs])
-- fix generic_thermostat bug when restore state from HA start up ([@crhan] - [#12134]) ([climate.generic_thermostat docs])
-- Adding xy_color attribute support to deconz lights ([@ErnstEeldert] - [#12106]) ([light.deconz docs])
-- update python-openzwave to 4.1.3 ([@perosb] - [#12057]) ([zwave docs])
-- Panasonic viera new services ([@dgomes] - [#11963]) ([media_player docs]) ([media_player.panasonic_viera docs])
-- [Mediaroom media_player] Follow up on PR #11864 ([@dgomes] - [#12155]) ([media_player.mediaroom docs])
-- Tests for samsungtv ([@kennedyshead] - [#11933])
-- Upgrade influxdb to 5.0.0 ([@fabaff] - [#12156]) ([influxdb docs])
-- add delay_arrival ([@akloeckner] - [#12169]) ([sensor.deutsche_bahn docs])
-- Move TP-Link socket LED state setting to update() ([@DanNixon] - [#12170]) ([switch.tplink docs])
-- Upgrade schiene to 0.21 ([@fabaff] - [#12176]) ([sensor.deutsche_bahn docs])
-- python-miio version bumped. Fixes all xiaomi_miio components. (Closes: #12017, Closes: #11948, Closes: #11200) ([@syssi] - [#12188]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
-- Services (small_pr)(fix): Added missing return on data template error ([@tschmidty69] - [#12184])
-- fix ecobee is_aux_heat_on property ([@titilambert] - [#12186]) ([climate.ecobee docs])
-- Upgrade pytouchline to 0.7 ([@tbergo] - [#12179]) ([climate.touchline docs])
-- Canary live stream ([@snjoetw] - [#11949]) ([canary docs]) ([camera.canary docs]) (breaking change)
-- Replace Gitter with Discord ([@fabaff] - [#12199])
-- Upgrade Sphinx to 1.6.7 ([@fabaff] - [#12200])
-- Change attributes in new Mercedes Me component ([@ReneNulschDE] - [#12147]) (mercedesme docs) (binary_sensor.mercedesme docs) (device_tracker.mercedesme docs) (sensor.mercedesme docs)
-- Binary Sensor Template: Add icon_template and entity_picture_template support ([@hawk259] - [#12158]) ([binary_sensor.template docs])
-- Bump pyeconet version to fix JSONDecodeError ([@w1ll1am23] - [#12204]) ([climate.econet docs])
-- Add support for Alexa.StepSpeaker ([@lucasweb78] - [#12183]) ([alexa docs])
-- Upgrade wakeonlan to 1.0.0 ([@Tadly] - [#12190]) ([wake_on_lan docs]) ([media_player.panasonic_viera docs]) ([media_player.samsungtv docs]) ([media_player.webostv docs]) ([switch.wake_on_lan docs])
-- zha: Update to bellows 0.5.0+zigpy ([@rcloran] - [#12187]) ([zha docs]) ([binary_sensor.zha docs]) ([light.zha docs]) ([sensor.zha docs])
-- Make waterfurnace recovery more robust ([@sdague] - [#12202]) ([waterfurnace docs])
-- Much nicer icon ([@lance36] - [#12212]) ([vacuum.xiaomi_miio docs])
-- Properly handle thresholds of zero ([@DanNixon] - [#12175]) ([binary_sensor.threshold docs])
-- zha: Add support for XBee radios ([@rcloran] - [#12205]) ([zha docs]) ([binary_sensor.zha docs])
-- Fix clear playlist in Volumio component ([@titilambert] - [#12173]) ([media_player.volumio docs])
-- Add Xiaomi Universal IR Remote (Chuangmi IR) ([@cnrd] - [#11891]) ([remote.xiaomi_miio docs]) (new-platform)
-- Fix Xeoma camera platform to allow different admin/viewer credentials ([@jeradM] - [#12161]) ([camera.xeoma docs])
-- Xiaomi MiIO Light: Brightness mapping improved ([@syssi] - [#12203]) ([light.xiaomi_miio docs])
-- Fixes according to review from @MartinHjelmare Thank you. ([@kennedyshead] - [#12171]) ([climate.melissa docs]) ([sensor.melissa docs])
-- Fix logger bug on Windows: path contains '\'. ([@fanthos] - [#12197]) ([system_log docs])
-- Catch concurrent.futures.CancelledError in websocket code. ([@pelson] - [#12150]) ([websocket_api docs])
-- Update pushsafer.py ([@appzer] - [#11466]) ([notify.pushsafer docs])
-- Add wake on lan capability to philips TV ([@frog32] - [#12065]) ([media_player.philips_js docs])
-- Specify the minimum python version in the setup.py. ([@pelson] - [#12144])
-- Return of entity_id in template platforms ([@amelchio] - [#12234]) ([binary_sensor.template docs]) ([cover.template docs]) ([light.template docs]) ([sensor.template docs]) ([switch.template docs])
-- Allow zero purge_interval to disable recorder purge ([@amelchio] - [#12220])
-- Update min js=latest version ([@andrey-git] - [#12091]) ([frontend docs])
-- librouteros version bump ([@zabuldon] - [#12227]) ([device_tracker.mikrotik docs])
-- SQL sensor ([@dgomes] - [#12142]) ([sensor.sql docs]) (new-platform)
-- Fixes for tesla. New sensors. ([@zabuldon] - [#12225]) ([tesla docs]) ([sensor.tesla docs])
-- Entity layer cleanup ([@balloob] - [#12237]) (breaking change)
-- [SMALL PATCH] Sql sensor ([@dgomes] - [#12242]) ([sensor.sql docs])
-- Set tahoma cover update interval to default ([@thijsdejong] - [#12232]) ([cover.tahoma docs])
-- Avoid influxdb filling connection pool ([@amelchio] - [#12182]) ([influxdb docs]) (breaking change)
-- Force update support for mqtt binary sensor ([@mkfink] - [#12092]) ([binary_sensor.mqtt docs])
-- Added password mode to input_text (obscure content of text box) ([@covrig] - [#11849]) ([input_text docs]) ([sensor.xiaomi_aqara docs])
-- Fix cover service description ([@cdce8p] - [#12243])
-- Add explicit first-time config for new purge_keep_days default ([@amelchio] - [#12246])
-- added more debug logging for sensor.alpha_vantage ([@ChristianKuehnel] - [#12249]) ([sensor.alpha_vantage docs])
-- Add Service Schema to Broadlink Switch ([@maddox] - [#12253]) ([switch.broadlink docs])
-- Update aiohttp 2.3.10 / yarl 1.1.0 ([@pvizeli] - [#12244])
-- Fix source code using Windows newline ([@OttoWinter] - [#12248])
-- miflora - fix for exception handling bug ([@ChristianKuehnel] - [#12149]) ([sensor.miflora docs])
-- Update pyhomematic to 0.1.39 ([@danielperna84] - [#12265]) ([homematic docs])
-- Update owntracks.py ([@luca-angemi] - [#12260]) ([device_tracker.owntracks docs])
-- Fix for iTunes media player not updating artwork ([@lexam79] - [#12089]) ([media_player.itunes docs])
-- Fix duplicate entity_ids in System Monitor ([@fanaticDavid] - [#12124]) ([sensor.systemmonitor docs]) (breaking change)
-- One bug fix and one improvement to the statistics sensor. ([@glance-] - [#12259]) ([sensor.statistics docs])
-- allow wildcards in subscription ([@escoand] - [#12247]) ([device_tracker.mqtt docs])
-- Retry keyset cloud ([@balloob] - [#12270]) ([cloud docs])
-- Update limitlessled requirement to v1.0.9 ([@vaceslav] - [#12275]) ([light.limitlessled docs])
-
+- 将 mutagen 升级到 1.40.0 ([@fabaff] - [#12152]) ([tts docs])
+- 将 TwitterAPI 升级到 2.4.8 ([@fabaff] - [#12148]) ([notify.twitter docs])
+- 修复从 HA 启动恢复状态时 generic_thermostat 的 bug ([@crhan] - [#12134]) ([climate.generic_thermostat docs])
+- 为 deconz 灯添加 xy_color 属性支持 ([@ErnstEeldert] - [#12106]) ([light.deconz docs])
+- 将 python-openzwave 更新到 4.1.3 ([@perosb] - [#12057]) ([zwave docs])
+- Panasonic viera 新服务 ([@dgomes] - [#11963]) ([media_player docs]) ([media_player.panasonic_viera docs])
+- [Mediaroom media_player] 跟进 PR #11864 ([@dgomes] - [#12155]) ([media_player.mediaroom docs])
+- samsungtv 测试 ([@kennedyshead] - [#11933])
+- 将 influxdb 升级到 5.0.0 ([@fabaff] - [#12156]) ([influxdb docs])
+- 添加 delay_arrival ([@akloeckner] - [#12169]) ([sensor.deutsche_bahn docs])
+- 将 TP-Link 插座 LED 状态设置移至 update() ([@DanNixon] - [#12170]) ([switch.tplink docs])
+- 将 schiene 升级到 0.21 ([@fabaff] - [#12176]) ([sensor.deutsche_bahn docs])
+- python-miio 版本提升。修复所有 xiaomi_miio 组件。（关闭：#12017，关闭：#11948，关闭：#11200）([@syssi] - [#12188]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
+- 服务（small_pr）（修复）：在数据模板错误时添加缺失的返回 ([@tschmidty69] - [#12184])
+- 修复 ecobee 的 is_aux_heat_on 属性 ([@titilambert] - [#12186]) ([climate.ecobee docs])
+- 将 pytouchline 升级到 0.7 ([@tbergo] - [#12179]) ([climate.touchline docs])
+- Canary 实时流 ([@snjoetw] - [#11949]) ([canary docs]) ([camera.canary docs]) (breaking change)
+- 用 Discord 替换 Gitter ([@fabaff] - [#12199])
+- 将 Sphinx 升级到 1.6.7 ([@fabaff] - [#12200])
+- 更改新 Mercedes Me 组件中的属性 ([@ReneNulschDE] - [#12147]) (mercedesme docs) (binary_sensor.mercedesme docs) (device_tracker.mercedesme docs) (sensor.mercedesme docs)
+- 二进制传感器模板：添加 icon_template 和 entity_picture_template 支持 ([@hawk259] - [#12158]) ([binary_sensor.template docs])
+- 提升 pyeconet 版本以修复 JSONDecodeError ([@w1ll1am23] - [#12204]) ([climate.econet docs])
+- 添加对 Alexa.StepSpeaker 的支持 ([@lucasweb78] - [#12183]) ([alexa docs])
+- 将 wakeonlan 升级到 1.0.0 ([@Tadly] - [#12190]) ([wake_on_lan docs]) ([media_player.panasonic_viera docs]) ([media_player.samsungtv docs]) ([media_player.webostv docs]) ([switch.wake_on_lan docs])
+- zha：更新到 bellows 0.5.0+zigpy ([@rcloran] - [#12187]) ([zha docs]) ([binary_sensor.zha docs]) ([light.zha docs]) ([sensor.zha docs])
+- 使 waterfurnace 恢复更加健壮 ([@sdague] - [#12202]) ([waterfurnace docs])
+- 更漂亮的图标 ([@lance36] - [#12212]) ([vacuum.xiaomi_miio docs])
+- 正确处理零阈值 ([@DanNixon] - [#12175]) ([binary_sensor.threshold docs])
+- zha：添加对 XBee 无线电的支持 ([@rcloran] - [#12205]) ([zha docs]) ([binary_sensor.zha docs])
+- 修复 Volumio 组件中清除播放列表的问题 ([@titilambert] - [#12173]) ([media_player.volumio docs])
+- 添加小米万能红外遥控器（Chuangmi IR）([@cnrd] - [#11891]) ([remote.xiaomi_miio docs]) (new-platform)
+- 修复 Xeoma 摄像头平台以允许不同的管理员/查看者凭据 ([@jeradM] - [#12161]) ([camera.xeoma docs])
+- 小米 MiIO 灯：改进亮度映射 ([@syssi] - [#12203]) ([light.xiaomi_miio docs])
+- 根据 @MartinHjelmare 的审查进行修复，谢谢。([@kennedyshead] - [#12171]) ([climate.melissa docs]) ([sensor.melissa docs])
+- 修复 Windows 上的日志记录器 bug：路径包含 '\'。([@fanthos] - [#12197]) ([system_log docs])
+- 在 websocket 代码中捕获 concurrent.futures.CancelledError。([@pelson] - [#12150]) ([websocket_api docs])
+- 更新 pushsafer.py ([@appzer] - [#11466]) ([notify.pushsafer docs])
+- 为 philips 电视添加网络唤醒功能 ([@frog32] - [#12065]) ([media_player.philips_js docs])
+- 在 setup.py 中指定最低 Python 版本。([@pelson] - [#12144])
+- 在模板平台中返回 entity_id ([@amelchio] - [#12234]) ([binary_sensor.template docs]) ([cover.template docs]) ([light.template docs]) ([sensor.template docs]) ([switch.template docs])
+- 允许将 purge_interval 设为零以禁用记录器清除 ([@amelchio] - [#12220])
+- 将 min js 更新为 latest 版本 ([@andrey-git] - [#12091]) ([frontend docs])
+- librouteros 版本提升 ([@zabuldon] - [#12227]) ([device_tracker.mikrotik docs])
+- SQL 传感器 ([@dgomes] - [#12142]) ([sensor.sql docs]) (new-platform)
+- tesla 修复。新传感器。([@zabuldon] - [#12225]) ([tesla docs]) ([sensor.tesla docs])
+- 实体层清理 ([@balloob] - [#12237]) (breaking change)
+- [小补丁] SQL 传感器 ([@dgomes] - [#12242]) ([sensor.sql docs])
+- 将 tahoma 窗帘更新间隔设为默认值 ([@thijsdejong] - [#12232]) ([cover.tahoma docs])
+- 避免 influxdb 填满连接池 ([@amelchio] - [#12182]) ([influxdb docs]) (breaking change)
+- 为 MQTT 二进制传感器提供强制更新支持 ([@mkfink] - [#12092]) ([binary_sensor.mqtt docs])
+- 为 input_text 添加密码模式（隐藏文本框内容）([@covrig] - [#11849]) ([input_text docs]) ([sensor.xiaomi_aqara docs])
+- 修复窗帘服务描述 ([@cdce8p] - [#12243])
+- 为新的 purge_keep_days 默认值添加显式首次配置 ([@amelchio] - [#12246])
+- 为 sensor.alpha_vantage 添加更多调试日志 ([@ChristianKuehnel] - [#12249]) ([sensor.alpha_vantage docs])
+- 为 Broadlink 开关添加服务模式 ([@maddox] - [#12253]) ([switch.broadlink docs])
+- 更新 aiohttp 2.3.10 / yarl 1.1.0 ([@pvizeli] - [#12244])
+- 修复使用 Windows 换行符的源代码 ([@OttoWinter] - [#12248])
+- miflora - 修复异常处理 bug ([@ChristianKuehnel] - [#12149]) ([sensor.miflora docs])
+- 将 pyhomematic 更新到 0.1.39 ([@danielperna84] - [#12265]) ([homematic docs])
+- 更新 owntracks.py ([@luca-angemi] - [#12260]) ([device_tracker.owntracks docs])
+- 修复 iTunes 媒体播放器不更新封面的 bug ([@lexam79] - [#12089]) ([media_player.itunes docs])
+- 修复系统监视器中重复的 entity_ids ([@fanaticDavid] - [#12124]) ([sensor.systemmonitor docs]) (breaking change)
+- 统计传感器的一个 bug 修复和一个改进。([@glance-] - [#12259]) ([sensor.statistics docs])
+- 允许在订阅中使用通配符 ([@escoand] - [#12247]) ([device_tracker.mqtt docs])
+- 重试云端密钥集 ([@balloob] - [#12270]) ([cloud docs])
+- 将 limitlessled 依赖更新到 v1.0.9 ([@vaceslav] - [#12275]) ([light.limitlessled docs])
 [#11098]: https://github.com/home-assistant/home-assistant/pull/11098
 [#11294]: https://github.com/home-assistant/home-assistant/pull/11294
 [#11339]: https://github.com/home-assistant/home-assistant/pull/11339

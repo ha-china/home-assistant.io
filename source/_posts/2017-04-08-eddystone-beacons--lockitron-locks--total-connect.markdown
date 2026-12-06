@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant 0.42: Eddystone Beacons, Lockitron locks and Total Connect alarm systems"
-description: "Tons of bug fixes, performance increasements and some cool new integrations."
+title: "Home Assistant 0.42：Eddystone 信标、Lockitron 锁和 Total Connect 报警系统"
+description: "大量错误修复、性能提升，以及一些很酷的新集成。"
 date: 2017-04-08 08:04:05 +0000
 date_formatted: "April 8, 2017"
 author: Paulus Schoutsen
@@ -13,33 +13,33 @@ og_image: /images/blog/2017-04-0.42/social.png
 
 <a href='/integrations/#added_in_current_version'><img src='/images/blog/2017-04-0.42/social.png' style='border: 0;box-shadow: none;'></a>
 
-It's time for Home Assistant 0.42. This release has been focused on refining the system and fixing a lot of bugs. We have also upgraded to the latest version of our HTTP library which should give us a significant boost serving files and API.
+Home Assistant 0.42 发布时间到了。本次发布主要专注于完善系统并修复大量错误。我们还升级到了最新版本的 HTTP 库，这应该会在文件和 API 服务方面带来显著的性能提升。
 
-On our social media front, we have crossed the 1000 likes on [our Facebook page][hass-fb]! Also on the social media front, the YouTube channel diyAutomate has been putting out a lot of great getting started videos about Home Assistant, [go check them out!][diyAutomate]
+在社交媒体方面，[我们的 Facebook 主页][hass-fb] 的点赞数已经突破了 1000！同样在社交媒体方面，YouTube 频道 diyAutomate 制作了大量关于 Home Assistant 的优秀入门视频，[快去看看吧！][diyAutomate]
 
-Also want to take a moment to thank Austin Andrews aka [Templarian] for his [Material Design Icons][mli]. He is part of what makes Home Assistant so beautiful 🤗.
+还想借此机会感谢 Austin Andrews，也就是 [Templarian]，感谢他的 [Material Design Icons][mli]。他是让 Home Assistant 如此美观的一份子 🤗。
 
 [hass-fb]: https://www.facebook.com/homeassistantio
 [diyAutomate]: https://www.youtube.com/c/diyautomate
 [mli]: https://pictogrammers.com/library/mdi/
 [Templarian]: https://github.com/templarian
 
-## New integrations
+## 新集成
 
-- Lockitron locks ([@aarya123] - [#6805])
-- Met Office weather and sensor components ([@jacobtomlinson] - [#6742])
-- Total Connect alarm systems ([@craigjmidwinter] - [#6887])
-- Eddystone Beacon Temperature Sensor ([@citruz] - [#6789])
-- CrimeReports.com integration shows crimes around a location in the US ([@happyleavesaoc] - [#6966])
-- The Ring doorbell has been integrated further with the inclusion of binary sensors ([@tchellomello] - [#6520])
+- Lockitron 锁（[@aarya123] - [#6805]）
+- Met Office 天气和传感器组件（[@jacobtomlinson] - [#6742]）
+- Total Connect 报警系统（[@craigjmidwinter] - [#6887]）
+- Eddystone Beacon 温度传感器（[@citruz] - [#6789]）
+- CrimeReports.com 集成，可显示美国某地点周边的犯罪事件（[@happyleavesaoc] - [#6966]）
+- Ring 门铃得到进一步集成，加入了二进制传感器（binary sensor）（[@tchellomello] - [#6520]）
 
 <!--more-->
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- We were incorrectly treating groups named `default_view` as default views. Make sure you set `view: true` in the config for these groups. [#251 (frontend)](https://github.com/home-assistant/home-assistant-polymer/pull/251)
-- The last release introduced a revamped LIFX platform. We only realized after deploy that this version does not work on Windows. We have added the old LIFX implementation back as `lifx_legacy`.
-- We added indexes to the database to speed up the history view. Initial boot can take a couple of minutes. Do not shut down while migration is occurring. [#6688]
-- Z-Wave cover workaround has been removed. Use device config instead. [#6832]
+- 我们之前错误地将名为 `default_view` 的分组视为默认视图。请确保在配置中为这些分组设置 `view: true`。[#251 (frontend)](https://github.com/home-assistant/home-assistant-polymer/pull/251)
+- 上一个版本引入了全新的 LIFX 平台。我们在部署之后才意识到该版本无法在 Windows 上运行。我们已将旧的 LIFX 实现以 `lifx_legacy` 的形式加回。
+- 我们为数据库添加了索引以加快历史视图的速度。首次启动可能需要几分钟时间。在迁移进行期间请勿关机。[#6688]
+- Z-Wave 窗帘的临时解决方案已被移除。请改用设备配置。[#6832]
 
 ```yaml
 zwave:
@@ -48,9 +48,9 @@ zwave:
       invert_openclose_buttons: true
 ```
 
-- If you set an initial state for an automation, input_boolean, input_slider or input_select it will overrule over the previous state. [#6911] [#6924]
-- Z-Wave rename node service parameter `entity_id` has been replaced with `node_id` to align parameters [#6938]
-- Automations are now initialized when Home Assistant finishes starting up. This means that it is deprecated to listen for event `homeassistant_start`. Instead, use the new `homeassistant` automation platform. [#6936]
+- 如果你为自动化（automation）、input_boolean、input_slider 或 input_select 设置了初始状态，它将覆盖之前的状态。[#6911] [#6924]
+- Z-Wave 重命名节点服务的参数 `entity_id` 已被替换为 `node_id`，以统一参数 [#6938]
+- 自动化现在会在 Home Assistant 完成启动后进行初始化。这意味着监听 `homeassistant_start` 事件的方式已被弃用。请改用新的 `homeassistant` 自动化平台。[#6936]
 
 ```yaml
 automation:
@@ -61,7 +61,7 @@ automation:
     service: light.turn_on
 ```
 
-- The Ring component has moved the authentication to a dedicated ring component. [#6520]
+- Ring 组件已将身份验证移至专用的 ring 组件。[#6520]
 
 ```yaml
 ring:
@@ -84,11 +84,11 @@ sensor:
       - volume
 ```
 
-## If you need help...
-...don't hesitate to use our very active [forums][forum] or join us for a little [chat][discord]. The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+## 如果你需要帮助...
+...请随时使用我们非常活跃的[论坛][forum]，或加入我们的[聊天][discord]。发布说明已启用评论功能，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
-Experiencing issues introduced by this release? Please report them in our [issue tracker][issue]. Make sure to fill in all fields of the issue template.
+## 报告问题
+遇到了本次发布引入的问题？请在我们的[问题跟踪器][issue]中报告。请务必填写问题模板中的所有字段。
 
 ## Release 0.42.1 - April 9
 

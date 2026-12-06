@@ -1,33 +1,33 @@
 ---
-description: Instructions on how to integrate Belkin WeMo devices into Home Assistant.
+description: 关于如何将 Belkin WeMo 设备集成到 Home Assistant 的说明。
 ha_release: pre 0.7
 ha_domain: wemo
 ---
 
-The **Belkin WeMo** {% term integration %} is the main {% term integration %} to integrate various [Belkin WeMo](https://www.belkin.com/products/wemo-smart-home/) devices with Home Assistant.
+**Belkin WeMo** {% term integration %} 是用于将各种 [Belkin WeMo](https://www.belkin.com/products/wemo-smart-home/) 设备与 Home Assistant 集成的主要 {% term integration %}。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Binary sensor (Belkin WeMo Motion Sensor)
-- Fan (Belkin WeMo (Holmes) Smart Humidifier)
-- Light (Belkin WeMo LED lights and Smart Dimmer Switch)
-- Switch ([Belkin WeMo Switches](https://www.belkin.com/products/wemo-smart-home/) and includes support for WeMo enabled [Mr. Coffee](https://www.mrcoffee.com/) smart coffee makers.)
+- 二进制传感器（Belkin WeMo 运动传感器）
+- 风扇（Belkin WeMo (Holmes) 智能加湿器）
+- 灯（Belkin WeMo LED 灯和智能调光开关）
+- 开关（[Belkin WeMo 开关](https://www.belkin.com/products/wemo-smart-home/)，并支持支持 WeMo 的 [Mr. Coffee](https://www.mrcoffee.com/) 智能咖啡机。）
 
-## Configuration
+## 配置
 
 {% configuration %}
   discovery:
-    description: Setting this value to false will prevent the automatic discovery of WeMo devices by the WeMo platform and the discovery platform (static devices will still be discovered)
+    description: 将此值设置为 false 将阻止 WeMo 平台和 discovery 平台自动发现 WeMo 设备（静态设备仍会被发现）
     required: false
     type: boolean
     default: true
   static:
-    description: One or more static IP addresses for WeMo to use
+    description: 供 WeMo 使用的一个或多个静态 IP 地址
     required: false
     type: list
 {% endconfiguration %}
 
-Supported devices will be automatically discovered if the optional `discovery` configuration item is omitted or set to true or if the `discovery` integration is enabled. If the `discovery` configuration item is set to false, then automatic discovery of WeMo devices is disabled both for the `wemo` integration and for the `discovery` integration. Loading the `wemo` integration with the `discovery` configuration item omitted or set to true will scan the local network for WeMo devices, even if you are not using the `discovery` integration.
+如果省略可选的 `discovery` 配置项或将其设置为 true，或者启用了 `discovery` 集成，则支持的设备将被自动发现。如果 `discovery` 配置项设置为 false，则 `wemo` 集成和 `discovery` 集成的 WeMo 设备自动发现功能都将被禁用。在省略 `discovery` 配置项或将其设置为 true 的情况下加载 `wemo` 集成时，将扫描本地网络以查找 WeMo 设备，即使您没有使用 `discovery` 集成。
 
 ```yaml
 # Example configuration.yaml entry with automatic discovery enabled (by omitting the discovery configuration item)
@@ -38,7 +38,7 @@ wemo:
   discovery: true
 ```
 
-Alternately, WeMo devices that are not discoverable can be statically configured. If you have WeMo devices on subnets other than where Home Assistant is running, or devices in a remote location reachable over a VPN, you will need to configure them manually. Statically configured devices may be used with or without automatic discovery enabled. Example static configuration:
+另外，无法被发现的 WeMo 设备可以通过静态方式进行配置。如果您的 WeMo 设备位于 Home Assistant 所在子网之外的其他子网，或者设备位于可通过 VPN 访问的远程位置，则需要手动配置它们。静态配置的设备可以在启用或不启用自动发现的情况下使用。静态配置示例：
 
 ```yaml
 # Example configuration.yaml entry with automatic discovery disabled, and 2 statically configured devices
@@ -49,31 +49,31 @@ wemo:
     - 192.168.52.172
 ```
 
-Note that if you use static device entries, you may want to set up your router (or whatever runs your DHCP server) to force your WeMo devices to use a static IP address. Check the DHCP section of your router configuration for this ability.
+请注意，如果您使用静态设备条目，可能需要设置路由器（或任何运行 DHCP 服务器的主机）以强制您的 WeMo 设备使用静态 IP 地址。请检查路由器配置中的 DHCP 部分以使用此功能。
 
-If the device doesn't seem to work and all you see is the state "unavailable" on your dashboard, check that your firewall doesn't block incoming requests on port 8989, since this is the port to which the WeMo devices send their updates.
+如果设备似乎无法工作，而您在仪表盘上只看到“不可用”（unavailable）状态，请检查您的防火墙是否阻止了端口 8989 上的传入请求，因为这是 WeMo 设备发送其更新的端口。
 
-### Device options
+### 设备选项
 
-Selecting the **Configure** button on the WeMo {% term integration %} will bring up some additional options that can be configured for WeMo devices.
+在 WeMo {% term integration %} 上选择 **Configure**（配置）按钮，将会显示一些可为 WeMo 设备配置的附加选项。
 
 ![Device Options](/images/integrations/wemo/device_options.png)
 
-**Subscribe to device local push updates**: WeMo devices support both the *Local Push* and *Local Polling* [IoT classes](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers). Home Assistant will default subscribe to event notifications from WeMo devices and use the Local Push IoT class. If the Local Push doesn't work, Home Assistant will use Local Polling as a fallback. Some devices are known not to work well with Local Push. WeMo devices expect to be on the same subnet as Home Assistant and will not work with Local Push otherwise. For devices known not to work with Local Push, the **Subscribe to local push updates** option can be disabled to force only Local Polling to be used.
+**Subscribe to device local push updates**（订阅设备本地推送更新）：WeMo 设备同时支持 *Local Push*（本地推送）和 *Local Polling*（本地轮询）[IoT 类别](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)。Home Assistant 默认会订阅来自 WeMo 设备的事件通知，并使用 Local Push IoT 类别。如果 Local Push 不起作用，Home Assistant 将回退使用 Local Polling。已知某些设备与 Local Push 配合不佳。WeMo 设备要求与 Home Assistant 处于同一子网，否则将无法使用 Local Push。对于已知无法与 Local Push 配合的设备，可以禁用 **Subscribe to local push updates**（订阅本地推送更新）选项，以强制仅使用 Local Polling。
 
-There are some downsides of disabling **Subscribe to device local push updates**:
+禁用 **Subscribe to device local push updates** 有一些缺点：
 
-- The WeMo Motion detector will not work in Home Assistant when **Subscribe to device local push updates** is disabled. The same will be for the sensor on the WeMo Maker device. Without a push subscription, Home Assistant will be unaware of motion events.
+- 当 **Subscribe to device local push updates** 被禁用时，WeMo 运动检测器在 Home Assistant 中将无法工作。WeMo Maker 设备上的传感器也是如此。没有推送订阅，Home Assistant 将无法感知运动事件。
 
-- Long press events, when the button on a wall switch/dimmer is pressed, will not work if **Subscribe to device local push updates** is disabled.
+- 长按事件（即按下墙壁开关/调光器上的按钮时）在 **Subscribe to device local push updates** 被禁用时将无法工作。
 
-- Automations based on the device being locally switched on or off will be delayed by at least the polling interval (below).
+- 基于设备在本地被打开或关闭的自动化将至少延迟一个轮询间隔（见下文）。
 
-**Register for device long-press events**: WeMo wall switches and dimmers will notify Home Assistant when the button on the device is held for more than 2 seconds. This feature is enabled by default in Home Assistant (see [below](#long-press-events-and-triggers)). If this feature causes issues for your device, it can be disabled by deselecting the **Register for device long-press events** option.
+**Register for device long-press events**（注册设备长按事件）：当设备上的按钮被按住超过 2 秒时，WeMo 墙壁开关和调光器会通知 Home Assistant。此功能在 Home Assistant 中默认启用（见[下文](#long-press-events-and-triggers)）。如果此功能给您的设备带来问题，可以通过取消选择 **Register for device long-press events** 选项来禁用它。
 
-## Emulated devices
+## 模拟设备
 
-Various software that emulate WeMo devices often use alternative ports. Static configuration should include the port value:
+各种模拟 WeMo 设备的软件通常使用替代端口。静态配置应包含端口值：
 
 ```yaml
 # Example configuration.yaml entry with static device entries that include non-standard port numbers
@@ -83,36 +83,34 @@ wemo:
     - 192.168.52.172:52002
 ```
 
-## Fan
+## 风扇
 
-The `wemo` platform allows you to control your Belkin WeMo humidifiers from within Home Assistant. This includes support for the Holmes Smart Humidifier.
+`wemo` 平台允许您在 Home Assistant 中控制您的 Belkin WeMo 加湿器。这包括对 Holmes 智能加湿器的支持。
 
-WeMo devices are automatically discovered if the `discovery` {% term integration %} is enabled.
+如果启用了 `discovery` {% term integration %}，WeMo 设备将被自动发现。
 
-### Attributes
+### 属性
 
-There are several attributes which can be used for automations and templates:
+有几个属性可用于自动化和模板：
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --------- | ----------- |
-| `current_humidity` | An integer that indicates the current relative humidity percentage of the room, as determined by the device's onboard humidity sensor.
-| `fan_mode` | String that indicates the current fan speed setting, as reported by the WeMo humidifier.
-| `filter_expired` | A boolean that indicates whether the filter has expired and needs to be replaced.
-| `filter_life` | The used lifetime of the filter (as a percentage).
-| `target_humidity` | An integer that indicates the desired relative humidity percentage (this is constrained to the humidity settings of the device, which are 45, 50, 55, 60, and 100).
-| `water level` | String that indicates whether the water level is Good, Low, or Empty.
+| `current_humidity` | 一个整数，表示由设备内置湿度传感器测得的房间当前相对湿度百分比。
+| `fan_mode` | 一个字符串，表示 WeMo 加湿器报告的当前风扇速度设置。
+| `filter_expired` | 一个布尔值，表示滤芯是否已过期并需要更换。
+| `filter_life` | 滤芯已使用的寿命（以百分比表示）。
+| `target_humidity` | 一个整数，表示所需的相对湿度百分比（受限于设备的湿度设置，即 45、50、55、60 和 100）。
+| `water level` | 一个字符串，表示水位是 Good（良好）、Low（低）还是 Empty（空）。
 
-You can control the humidifier with the standard fan actions, such as turning it on or off and setting its speed. When you set the fan speed, the speed `low` maps to the WeMo humidifier speed of minimum, and `high` maps to maximum. The WeMo humidifier speeds of low and high are unused, because of the fan speeds that Home Assistant supports.
+您可以使用标准的风扇动作来控制加湿器，例如打开或关闭它以及设置其速度。当您设置风扇速度时，速度 `low` 映射到 WeMo 加湿器的最低速度，`high` 映射到最高速度。WeMo 加湿器的低速和高速设置未被使用，这是由 Home Assistant 支持的风扇速度决定的。
 
 {% include integrations/actions.md %}
 
-## Long press events and triggers
+## 长按事件和触发器
 
-For WeMo Light Switches and Dimmers, pressing the button on the device for two seconds will activate a long press event. The long-press can trigger an automation
-either by using an `event` trigger or a `device` trigger. For an `event` trigger the `event_type` will be `wemo_subscription_event`. The event data will have a `type` parameter
-set to the value `LongPress` and a `name` parameter indicating the dimmer or light switch that was triggered.
+对于 WeMo 灯开关和调光器，按住设备上的按钮两秒钟将激活一个长按事件。长按可以通过使用 `event` 触发器或 `device` 触发器来触发自动化。对于 `event` 触发器，`event_type` 将为 `wemo_subscription_event`。事件数据将包含一个设置为 `LongPress` 值的 `type` 参数，以及一个指示被触发的调光器或灯开关的 `name` 参数。
 
-The following is an example implementation of an automation:
+以下是一个自动化实现示例：
 
 ```yaml
 # Example automation
@@ -130,6 +128,6 @@ The following is an example implementation of an automation:
         entity_id: media_player.amplifier
 ```
 
-A `device` automation can also be used through the automation editor. Look for the `Wemo button was pressed for 2 seconds` trigger for the dimmer or light switch device.
+也可以通过自动化编辑器使用 `device` 自动化。在调光器或灯开关设备中查找 `Wemo button was pressed for 2 seconds` 触发器。
 
-Note: Due to the way that long press events are received by Home Assistant, modifying any of the Rules through the WeMo app can cause long press events to stop working until Home Assistant is restarted. Home Assistant modifies the local device's rules database to enable long press event support. This local modification is not synchronized with the cloud service. Any rule changes from the cloud service (via the app) will likely overwrite the local changes made by Home Assistant.
+注意：由于 Home Assistant 接收长按事件的方式，通过 WeMo 应用修改任何规则可能导致长按事件停止工作，直到 Home Assistant 重启。Home Assistant 会修改本地设备的规则数据库以启用长按事件支持。此本地修改不会与云服务同步。来自云服务（通过应用）的任何规则更改很可能会覆盖 Home Assistant 所做的本地更改。

@@ -9,18 +9,17 @@ author_twitter: balloob
 comments: true
 categories: Release-Notes
 ---
+今天我们发布了适用于 Android 的 Home Assistant Companion 1.5.0。这是一个很棒的版本，带来了一些酷炫的新功能，还有新的协作者加入其中！
 
-Today we're releasing Home Assistant Companion for Android 1.5.0. This is a great release with some cool new features and new collaborators joining in on the fun!
+在本版本中，特别感谢我们的 Android 负责人 [@JBassett]，他修复了大量 bug，增加了状态栏适配应用主题的支持，并修复了在网络中查找现有 Home Assistant 实例的问题。
 
-Big thanks in this release goes to our Android lead [@JBassett] who has been squashing a ton of bugs, added support for the status bar to adopt the application theme and fixed finding existing Home Assistant instances on the network.
+新增的一个很酷的功能是全新的主屏幕小部件。可以用它快速触发你喜欢的脚本、场景或 Home Assistant 中的任何其他服务。感谢 [@KBerstene] 的初始实现以及 [@JBassett] 对配置界面的完善。
 
-A cool new feature that has been added is a new home screen widget. Use it to quickly trigger your favorite scripts, scenes or any other service in Home Assistant. Thanks to [@KBerstene] for the initial implementation and [@JBassett] for polishing the configuration screen.
+对于所有想把 Home Assistant 应用运行在壁挂平板上的人来说，好消息来了！感谢 [@neopilou]，现在新增了一个让应用全屏显示的选项。
 
-For all you people that want to run the Home Assistant app on a tablet on the wall, good news! Thanks to [@neopilou] there is now a new option to make the app full screen.
+要充分利用我们适用于 Android 和 iOS 的应用，请查看 [Home Assistant Companion 网站](https://companion.home-assistant.io/)。
 
-To get the most out of our apps for Android and iOS, check the [Home Assistant Companion website](https://companion.home-assistant.io/).
-
-Enjoy the new release! Don't forget to leave a rating if you like the app, it will help other users find the app.
+享受新版本吧！如果你喜欢这个应用，别忘了给它评分，这将帮助其他用户找到它。
 
 <a href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_gb/badges/static/images/badges/en_badge_web_generic.png" width="155" style='border: 0;box-shadow: none;'></a>
 

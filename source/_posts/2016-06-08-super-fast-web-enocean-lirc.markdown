@@ -1,6 +1,6 @@
 ---
-title: "0.21: Improved Web and support for EnOcean, LIRC and Osram Lightify"
-description: "This new release of Home Assistant is lightning fast with the new web stack and progressive web application. On top of that a handful of new components and platforms for EnOcean, LIRC and Osram Lightify support."
+title: "0.21：改进的 Web 体验，并支持 EnOcean、LIRC 和 Osram Lightify"
+description: "这个新的 Home Assistant 版本借助新的 Web 技术栈和渐进式 Web 应用，速度飞快。此外，还新增了若干组件和平台，以支持 EnOcean、LIRC 和 Osram Lightify。"
 date: 2016-06-08 01:06:00 +0000
 date_formatted: "June 8, 2016"
 author: Paulus Schoutsen
@@ -10,59 +10,59 @@ categories:
 - Core
 ---
 
-It's time for release 0.21 and it contains massive core improvements: replacement of our home grown HTTP stack with a standardized WSGI stack. This will improve performance, speed, security and make future development of advanced HTTP features a breeze.
+0.21 版本来了，它包含大量核心改进：用标准化的 WSGI 技术栈替换了我们自研的 HTTP 技术栈。这将提升性能、速度、安全性，并让未来开发高级 HTTP 功能变得轻而易举。
 
-This work was driven by the amazing Josh Wright. His knowledge, high standards and drive for security has helped improve Home Assistant a lot ever since he started helping out. Hip hip hurray for Josh!
+这项工作由出色的 Josh Wright 推动。自他开始帮忙以来，他的知识、高标准以及对安全的追求极大地帮助了 Home Assistant 的改进。为 Josh 欢呼！
 
-Alright, time for the changes:
+好了，来看看变更内容：
 
 <img src='/images/supported_brands/enocean.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/osramlightify.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/lirc.gif' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
- - New HTTP stack based on WSGI ([@JshWright], [@balloob])
- - Frontend: lots of performance improvements ([@balloob])
- - Initial support for EnOcean [lights][en-lights], [sensors][en-sensors] and [switches][en-switches] added ([@rubund])
- - Light: [Osram Lightify] is now supported ([@olimpiurob])
- - Light: [Insteon Hub] now supports brightness ([@wkonkel])
- - Add support for adding HA as Windows 10 tile ([@fabaff])
- - Condition: [time condition] can now cross midnight ([@jaharkes])
- - Template based sensors should now throw less warnings ([@Bart274])
- - New [LIRC component] allows receiving IR commands ([@partofthething])
- - The [Feedreader] component will now persist data to disk to prevent duplicate events ([@shaftoe])
- - Sun: azimuth attribute added ([@fabaff])
- - New [Flux like switch platform] to change light intensity in the evening ([@nkgilley])
- - We no longer crash if you live in a part of the world where the sun never sets ([@balloob])
- - Rollershutter: [RFXTRX] now supported ([@jacobtomlinson])
- - Switch: [Template switches] can now execute scripts ([@kellerza])
- - Z-Wave: automatically heal the network at midnight ([@infamy])
- - Sensor: [DTE Energy Bridge] now supported ([@kylehendricks])
- - Media Player: [Kodi] now supports different turn off commands ([@armills])
+ - 基于 WSGI 的新 HTTP 技术栈（[@JshWright]、[@balloob]）
+ - 前端：大量性能改进（[@balloob]）
+ - 新增对 EnOcean [灯][en-lights]、[传感器][en-sensors] 和 [开关][en-switches] 的初步支持（[@rubund]）
+ - 灯：现在支持 [Osram Lightify]（[@olimpiurob]）
+ - 灯：[Insteon Hub] 现在支持亮度（[@wkonkel]）
+ - 新增将 HA 添加为 Windows 10 磁贴的支持（[@fabaff]）
+ - 条件：[时间条件][time condition] 现在可以跨午夜（[@jaharkes]）
+ - 基于模板的传感器现在应会抛出更少警告（[@Bart274]）
+ - 新的 [LIRC 组件][LIRC component] 可接收红外命令（[@partofthething]）
+ - [Feedreader] 组件现在会将数据持久化到磁盘，以防止重复事件（[@shaftoe]）
+ - 太阳：新增方位角属性（[@fabaff]）
+ - 新的 [类似 Flux 的开关平台][Flux like switch platform] 可在晚间改变灯光强度（[@nkgilley]）
+ - 即使你生活在太阳永不落下的地区，程序也不会再崩溃（[@balloob]）
+ - 卷帘：现在支持 [RFXTRX]（[@jacobtomlinson]）
+ - 开关：[模板开关][Template switches] 现在可以执行脚本（[@kellerza]）
+ - Z-Wave：在午夜自动修复网络（[@infamy]）
+ - 传感器：现在支持 [DTE Energy Bridge]（[@kylehendricks]）
+ - 媒体播放器：[Kodi] 现在支持不同的关闭命令（[@armills]）
 
-### Backward-incompatible changes
+### 向后不兼容的变更
 
- - Our work in the WSGI stack is not fully done yet. We still have a minor issues where retrieving the error log in the about screen can raise an encoding error
- - The API used to incorrectly accept a JSON body with form-url-encoded headers. Our cURL examples on the website used to be wrong and have [been updated].
- - Make sure your configuration.yaml file contains `frontend:` to serve the frontend
+ - 我们在 WSGI 技术栈上的工作尚未完全完成。我们仍有一个小问题：在"关于"界面中获取错误日志时可能引发编码错误
+ - API 过去会错误地接受带有 form-url-encoded 标头的 JSON 正文。我们网站上的 cURL 示例过去有误，现已[更新][been updated]。
+ - 请确保你的 configuration.yaml 文件包含 `frontend:`，以便提供前端服务
 
-### Hotfixes 0.21.1 and 0.21.2
+### 热修复 0.21.1 和 0.21.2
 
-We released two hotfixes to address some issues that couldn't wait till the next release.
+我们发布了两个热修复，以解决一些无法等到下个版本的问题。
 
-##### 0.21.1 - June 12
+##### 0.21.1 - 6 月 12 日
 
- - Add eventlet to base requirements to resolve some installation issues ([@balloob])
- - GTFS will filter out routes in the wrong direction ([@imrehg])
- - Recover from rare error condition from LIRC ([@partofthething])
- - Z-Wave autoheal will no longer raise exception ([@balloob])
- - Alexa will now execute the script before making reply ([@balloob])
- - Fix MJPEG camera streaming ([@stjohnjohnson])
- - Fix frontend in older browsers ([@balloob])
- - Fix history in more info dialog being cut off ([@balloob])
+ - 将 eventlet 添加到基础依赖中，以解决一些安装问题（[@balloob]）
+ - GTFS 将过滤掉方向错误的路线（[@imrehg]）
+ - 从 LIRC 的罕见错误状况中恢复（[@partofthething]）
+ - Z-Wave 自动修复将不再引发异常（[@balloob]）
+ - Alexa 现在会在回复之前执行脚本（[@balloob]）
+ - 修复 MJPEG 摄像头流传输（[@stjohnjohnson]）
+ - 修复旧版浏览器中的前端（[@balloob]）
+ - 修复"更多信息"对话框中历史记录被截断的问题（[@balloob]）
 
-##### 0.21.2 - June 15
+##### 0.21.2 - 6 月 15 日
 
- - Fix input_select calling the set_option service again when changed ([@persandstrom])
- - Fix more info dialog not being able to open on Safari ([@balloob])
- - Add support for OPTIONS HTTP command to get CORS working ([@JshWright])
+ - 修复 input_select 在更改时再次调用 set_option 服务的问题（[@persandstrom]）
+ - 修复"更多信息"对话框在 Safari 上无法打开的问题（[@balloob]）
+ - 新增对 OPTIONS HTTP 命令的支持，以使 CORS 正常工作（[@JshWright]）
 
 [@stjohnjohnson]: https://github.com/stjohnjohnson
 [@imrehg]: https://github.com/imrehg

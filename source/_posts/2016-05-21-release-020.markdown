@@ -1,6 +1,6 @@
 ---
-title: "0.20: Roku, Last.fm, AWS, Twilio"
-description: "New release of Home Assistant is bringing a lot of great goodies for everyone. New media players, template optoins and a lot more."
+title: "0.20：Roku、Last.fm、AWS、Twilio"
+description: "Home Assistant 新版本为大家带来了许多出色的好东西。新的媒体播放器、模板选项以及更多内容。"
 date: 2016-05-21 11:06:00 -0700
 date_formatted: "May 21, 2016"
 author: Paulus Schoutsen
@@ -12,34 +12,34 @@ categories:
 
 <img src='https://brands.home-assistant.io/roku/icon.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='https://brands.home-assistant.io/lastfm/icon.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='https://brands.home-assistant.io/gpmdp/icon.png' srcset='https://brands.home-assistant.io/gpmdp/icon@2x.png 2x' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='https://brands.home-assistant.io/twilio/icon.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/aws_lambda.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/aws_sns.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/aws_sqs.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
-Tons of new supported things in 0.20.
+0.20 带来了大量新支持的内容。
 
-- Restarting now supported without forking ([@jaharkes])
-- Add [purge days option] to recorder component ([@justyns], [@infamy])
-- Generic load_platform mechanism for entity components ([@kellerza])
-- Template: new [`relative_time`] function to render ie. `7 seconds ago` ([@robbiet480])
-- Sensor: [supervisord] now supported ([@happyleavesaoc])
-- Docker: we should no longer get SSL errors with requests ([@lwis])
-- Media Player: [Google Play Music Desktop Player] now supported ([@GreenTurtwig])
-- Notify: [Twilio SMS] platform added ([@robbiet480])
-- Device Tracker: [Asus WRT] will now default to SSH (but telnet is still an option) ([@froz])
-- Support [Nest Protect] smoke alarms ([@khabi])
-- Configurator: allow supplying a link to the user ([@mnestor])
-- Media Player: [Roku] now supported ([@bah2830])
-- Sensor: [Last.fm] now supported ([@darookee], [@GreenTurtwig])
-- Notify: Amazon Lambda, SNS, SQS now supported ([@robbiet480])
-- Light: allow human readable colors in turn_on command ([@robbiet480])
-- YAML: new include dir options [`!include_dir_merge_list`] and [`!include_dir_merge_named`] ([@happyleavesaoc])
-- Media Player: [LG Netcast TVs] now supported ([@wokar])
-- Media Player: Allow enqueuing media on Sonos ([@shaftoe])
-- Notify: [Ecobee thermostats] now supported ([@nkgilley])
-- Sensor: [Mold indicator] added ([@xifle])
-- Export to [Logentries] support added ([@omgapuppy])
-- Group more info dialog allows control of group domain if available (@fignuts)
+- 现在支持在不 fork 的情况下重启（[@jaharkes]）
+- 为 recorder 组件添加[清除天数选项]（[@justyns]、[@infamy]）
+- 为实体组件提供通用的 load_platform 机制（[@kellerza]）
+- 模板：新增 [`relative_time`] 函数，可用于渲染例如 `7 seconds ago`（[@robbiet480]）
+- 传感器：[supervisord] 现已支持（[@happyleavesaoc]）
+- Docker：我们使用 requests 时应该不会再遇到 SSL 错误了（[@lwis]）
+- 媒体播放器：[Google Play Music Desktop Player] 现已支持（[@GreenTurtwig]）
+- 通知：[Twilio SMS] 平台已添加（[@robbiet480]）
+- 设备追踪器：[Asus WRT] 现在默认使用 SSH（但仍可选择 telnet）（[@froz]）
+- 支持 [Nest Protect] 烟雾报警器（[@khabi]）
+- 配置器：允许向用户提供一个链接（[@mnestor]）
+- 媒体播放器：[Roku] 现已支持（[@bah2830]）
+- 传感器：[Last.fm] 现已支持（[@darookee]、[@GreenTurtwig]）
+- 通知：现已支持 Amazon Lambda、SNS、SQS（[@robbiet480]）
+- 灯光：在 turn_on 命令中允许使用人类可读的颜色（[@robbiet480]）
+- YAML：新增 include 目录选项 [`!include_dir_merge_list`] 和 [`!include_dir_merge_named`]（[@happyleavesaoc]）
+- 媒体播放器：[LG Netcast TVs] 现已支持（[@wokar]）
+- 媒体播放器：允许在 Sonos 上将媒体加入队列（[@shaftoe]）
+- 通知：[Ecobee thermostats] 现已支持（[@nkgilley]）
+- 传感器：添加了 [Mold indicator]（[@xifle]）
+- 添加了对导出到 [Logentries] 的支持（[@omgapuppy]）
+- 分组（group）的更多信息对话框允许在可用时控制分组域（@fignuts）
 
-### Backward-incompatible changes
+### 不兼容的变更
 
-- Asus WRT will now default to SSH with Telnet being an option
+- Asus WRT 现在默认使用 SSH，Telnet 作为可选项
 
 ```yaml
 device_tracker:

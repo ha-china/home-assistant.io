@@ -10,63 +10,62 @@ categories:
 - Core
 og_image: /images/blog/2020-09-12-android-240-release/Companion.png
 ---
+大家好，希望大家都喜欢上一版 Android 应用。我们即将发布另一次更新，觉得应该在发布前提前告知大家。在更新到 2.4.0 之后，有几项新改动会让你立刻注意到，所以我们想介绍一下新内容。预计此版本明天就会在 Google Play 商店上架。
 
-Hey there, I hope everyone has been enjoying the last release of the Android app. We have another update coming up where we felt it's time to give everyone a heads up before release. There are several new changes done that you will immediately notice after installing the update to 2.4.0, so we wanted to cover what's new. You can expect this release to be available in the Google Play Store tomorrow.
+## 当前及未来的不兼容变更
 
-## Current and Future Backward-incompatible changes
+有时候我们进展太快，可能有点过于快了。虽然我们在添加所有新传感器时乐在其中，但我们没有停下来思考新的用户体验，以及我们通过让某些传感器具有非静态属性而给用户带来的负担。实际上，这些属性就是一种状态，我们需要这样对待它们。否则，就需要使用对用户不友好的模板。我们希望修复这个问题，并体谅现有用户，因此做了一些改动。其中一些在本版本中生效，另一些将在 2.4.0 之后的下一个版本中生效。
 
-Sometimes when we move really fast, we may move a bit too fast. While we had fun adding all the new sensors, we didn't stop to think about the new user experience and how we are making a burden on them by having non-static attributes for some of the sensors. In reality, these attributes are a state and we need to treat them as such. If we don't, there will be a need to use templates that are not user-friendly. We wanted to fix this issue and be courteous to our current users, so we have made a few changes. Some of which take place in this release and some in the following release after 2.4.0.
+本版本的第一个重大改动是，当状态方面没有新内容可报告时，应用将不再向你的 Home Assistant 实例发送多余的更新。这有助于减少发送的数据量。一些附加在某些传感器上的属性会在状态之外更新，为应对这一改动，我们将这些属性拆分为独立的传感器。例如，音频传感器原本有一个属性用于指示耳机当前是否插入设备。这本身就是一个状态变化，因此现在成为了一个二进制传感器。
 
-The first major change in this release is that the app will no longer send needless updates to your Home Assistant instance when there is nothing new to report state-wise. This helps cut down on the amount of data that gets sent out. Some attributes attached to some sensors update outside of the state, to combat this change, we have split those attributes to become their own sensor. For example, the audio sensor had an attribute to tell if headphones were currently plugged into the device. This, by itself, is a state change and thus now a binary sensor.
+我们选择在本版本中保留现有属性的位置，这样它们不会破坏现有模板。不过，在你迁移到新传感器之前，它们的更新可能会变慢。所有新传感器默认都是禁用的（电池除外），因此你可能需要启用你关心的那些。以下传感器的属性已被拆分：
 
-We have opted to keep the existing attributes where they are for this release, this way they do not break existing templates. However, they may trigger slower until you move to the new sensor. All of the new sensors are also disabled by default (with the exception of battery), so you may want to enable the ones you care for. The following sensors have had their attributes split up:
+- 音频传感器 - 所有属性。新用户的传感器名称已更改为 `Ringer Mode`，以便更好地与状态所表示的内容保持一致。
+- 电池状态传感器 - 所有属性。
+- 蓝牙连接 - 只有 `is_bt_on` 现在拥有自己的二进制传感器。其他属性随状态一起更新。
+- 存储传感器 - 外部存储属性。新传感器的行为与当前的存储传感器相同，后者现在被标记为内部存储。
+- WiFi 连接 - 除 `is_hidden` 之外的所有属性。
 
-- Audio Sensor - All attributes. The sensor name for new users is changed to `Ringer Mode` to better align with what the state represents.
-- Battery State Sensor - All attributes.
-- Bluetooth Connection - Only `is_bt_on` now has its own binary sensor. The other attributes update with the state.
-- Storage Sensor - External storage attributes. The new sensor will behave the same as the current storage sensor, which is now labeled as Internal Storage.
-- WiFi Connection - All attributes with the exception of `is_hidden`.
+上述提到的属性将在下一个版本中被移除。请现在就切换到新传感器，以避免届时出现破坏性变更。
 
-These attributes mentioned above will be removed in the next release. Please make your switch to the new sensors now to avoid the breaking change then.
+属性还有一个轻微的破坏性变更，因为我们现在为属性发送正确的数据类型。之前它们都以字符串形式发送，这意味着二进制值需要用引号包裹。
 
-Attributes have also had a slight breaking change as we are now sending the correct data type for the attribute. Previously they were all sent as a string, which meant binary values needed to be wrapped in quotes.
+地理编码位置传感器的 `Location` 属性也被拆分为它们所对应的属性 `latitude` 和 `longitude`。
 
-The Geocoded location sensor also had its attribute of `Location` split into the attributes they reflect as `latitude` and `longitude`.
+## 前台服务工作进程
 
-## Foreground Service Worker
+我们注意到一些传感器无法可靠地更新；有时传感器工作进程无法运行。我们已将其转换为前台服务，这意味着在传感器更新时，你会不时看到一个低优先级通知。这个低优先级通知不会发出声音，只是短暂地出现在状态栏中。我们认为这是一个很好的折中方案，而不必使用常驻通知。
 
-We have seen issues where some of the sensors do not update reliably; There were times when the sensor worker could not run. We have gone ahead and converted this to become a foreground service, which means from time to time, you will see a low priority notification when the sensors are updating. This low priority notification does not make a sound and just appears briefly in the status bar. We felt this to be a good compromise instead of having to use a persistent notification.
-
-If you are on Android Oreo or later you can minimize or turn off the channel completely. Please keep in mind that doing that, may affect the update reliability. Google's recommendation was to make it low priority and if you have seen recent updates to the Google Phone and Calendar apps you have already seen this described behavior.
+如果你使用的是 Android Oreo 或更高版本，你可以将该渠道最小化或完全关闭。请记住，这样做可能会影响更新的可靠性。Google 的建议是将其设为低优先级，如果你最近见过 Google 电话和日历应用的更新，你已经见过这种描述的行为。
 
 <p class='img'>
 <img src='/images/blog/2020-09-12-android-240-release/foreground_service.png' alt='Screenshot of Foreground Service'></a>
-Screenshot of the Foreground Service.
+前台服务的截图。
 </p>
 
-## New Sensors
+## 新传感器
 
-We have new sensors added this time around. All of the below sensors are disabled by default:
+这次我们添加了新的传感器。以下所有传感器默认都是禁用的：
 
-- Doze mode - Android 6.0+ only, a binary sensor to represent the state of doze mode.
+- 打盹模式 - 仅限 Android 6.0+，一个表示打盹模式状态的二进制传感器。
 
 <p class='img'>
 <img src='/images/blog/2020-09-12-android-240-release/doze_state.png' alt='Screenshot of Doze Mode'></a>
-Screenshot of Doze Mode.
+打盹模式的截图。
 </p>
 
-- Interactive - A binary sensor that represents whether or not the device is being interacted with.
-- Power Save mode - A binary sensor that turns on when the device reports it's in power-saving mode. Most manufacturers allow this to be user-configurable on the device.
-- Public IP - A sensor that shows the public IP address of the device.
+- 交互状态 - 一个表示设备是否正在被交互的二进制传感器。
+- 省电模式 - 一个在设备报告其处于省电模式时开启的二进制传感器。大多数制造商允许用户在设备上进行配置。
+- 公网 IP - 一个显示设备公网 IP 地址的传感器。
 
-## Other Changes
+## 其他改动
 
-We have also spent time making improvements in other areas of the application:
+我们还花时间在应用的其他方面进行了改进：
 
-- Several more location improvements have been made.
-- Sensors are hidden on devices that do not have them.
-- General improvements to the app architecture to help developers understand the flow.
-- More localization improvements.
-- General improvements to the settings screen.
+- 进行了更多位置方面的改进。
+- 设备上不存在的传感器会被隐藏。
+- 对应用架构进行了总体改进，以帮助开发者理解流程。
+- 更多本地化改进。
+- 设置界面的总体改进。
 
-Special thanks to [JBassett](https://github.com/JBassett), [chriss158](https://github.com/chriss158), [anyuta1166](https://github.com/anyuta1166) and [skynetua](https://github.com/skynetua) for all of your contributions. So keep them bug reports and feature requests [coming](https://github.com/home-assistant/android/issues/new/choose), we'll chat again next time!
+特别感谢 [JBassett](https://github.com/JBassett)、[chriss158](https://github.com/chriss158)、[anyuta1166](https://github.com/anyuta1166) 和 [skynetua](https://github.com/skynetua) 的所有贡献。请继续[提交](https://github.com/home-assistant/android/issues/new/choose)错误报告和功能请求，我们下次再聊！

@@ -1,20 +1,20 @@
 ---
-description: Instructions on how to add Twilio SMS notifications to Home Assistant.
+description: 将 Twilio SMS 通知添加到 Home Assistant 的说明。
 ha_release: '0.20'
 ha_domain: twilio_sms
 ---
 
-The **Twilio SMS** {% term integration %} enables sending notifications via SMS, powered by [Twilio](https://twilio.com).
+**Twilio SMS** {% term integration %} 集成由 [Twilio](https://twilio.com) 提供支持，可通过 SMS 发送通知。
 
 
-## Prerequisites
+## 前提条件
 
-- Set up the [Twilio](/integrations/twilio/) integration first.
-- If you plan to send messages to US recipients, review [Twilio's messaging registration requirements](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc) before you set up this integration. Twilio does not accept personal-use messaging programs, such as messages only to yourself, family, or friends, for A2P 10DLC registration or Toll-Free Verification. For details, see [Twilio's personal-use limitation](https://www.twilio.com/docs/api/errors/30532).
+- 首先设置 [Twilio](/integrations/twilio/) 集成。
+- 如果您计划向美国收件人发送消息，请在设置此集成之前查看 [Twilio 的消息注册要求](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc)。Twilio 不接受个人用途的消息程序（例如仅发送给自己、家人或朋友的消息）进行 A2P 10DLC 注册或免费电话验证。详情请参阅 [Twilio 的个人用途限制](https://www.twilio.com/docs/api/errors/30532)。
 
-## Configuration
+## 配置
 
-To use this notification platform in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中使用此通知平台，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -26,21 +26,21 @@ notify:
 
 {% configuration %}
 from_number:
-  description: An [E.164](https://en.wikipedia.org/wiki/E.164) formatted phone number, like +14151234567. See [Twilio's guide to formatting phone numbers](https://help.twilio.com/articles/223183008) for more information. Alternatively, a sender ID can be used instead of a phone number. The sender ID must be formatted according to Twilio's guidelines. See [Twilio's guide to sender ID](https://help.twilio.com/articles/223181348-Getting-started-with-Alphanumeric-Sender-ID) for more information. Do keep in mind that not all countries support sender ID. See [Twilio's page of supported countries](https://help.twilio.com/articles/223133767-International-support-for-Alphanumeric-Sender-ID) for more information.
+  description: 一个 [E.164](https://en.wikipedia.org/wiki/E.164) 格式的电话号码，例如 +14151234567。更多信息请参阅 [Twilio 的电话号码格式指南](https://help.twilio.com/articles/223183008)。也可以使用发件人 ID 代替电话号码。发件人 ID 必须按照 Twilio 的准则进行格式化。更多信息请参阅 [Twilio 的发件人 ID 指南](https://help.twilio.com/articles/223181348-Getting-started-with-Alphanumeric-Sender-ID)。请注意，并非所有国家/地区都支持发件人 ID。更多信息请参阅 [Twilio 的支持国家/地区页面](https://help.twilio.com/articles/223133767-International-support-for-Alphanumeric-Sender-ID)。
   required: true
   type: string
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: "`notify`"
   type: string
 {% endconfiguration %}
 
-### Usage
+### 用法
 
-Twilio is a notification platform and thus can be controlled by calling the notify action [as described here](/integrations/notify/). It will send a notification to all E.164 phone numbers in the notification **target**. See the notes above regarding the `from_number` configuration variable for information about formatting phone numbers. It's also possible to use `whatsapp:+123456789` for sending notifications to a Whatsapp user.
+Twilio 是一个通知平台，因此可以通过调用 notify 动作来控制它，[具体描述见此处](/integrations/notify/)。它会向通知 **target** 中的所有 E.164 电话号码发送通知。关于电话号码的格式，请参阅上文关于 `from_number` 配置变量的说明。也可以使用 `whatsapp:+123456789` 向 Whatsapp 用户发送通知。
 
-Media can be included with messages by setting the optional `media_url` variable. Only `.gif`, `.png`, or `.jpeg` content are supported, according to the Twilio documentation and this feature is [only supported in the US and Canada.][mms]
+可以通过设置可选的 `media_url` 变量在消息中包含媒体。根据 Twilio 文档，仅支持 `.gif`、`.png` 或 `.jpeg` 内容，并且此功能[仅在美国和加拿大受支持。][mms]
 
 [mms]: https://www.twilio.com/docs/sms/send-messages#include-media-in-your-messages
 

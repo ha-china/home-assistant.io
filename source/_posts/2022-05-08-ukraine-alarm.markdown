@@ -11,19 +11,18 @@ categories:
 - Release-Notes
 og_image: /images/blog/2022-05-ukraine-alarm/integration.png
 ---
+2022 年 2 月，[俄罗斯入侵乌克兰](https://en.wikipedia.org/wiki/2022_Russian_invasion_of_Ukraine)。两国自此一直处于战争状态。乌克兰公民随时可能被卷入交火，或成为俄罗斯军队蓄意攻击的目标。乌克兰推出了 [Ukraine Alarm](https://www.ukrainealarm.com/) 服务，帮助公民在附近发生战斗时收到通知。
 
-In February 2022, [Russia invaded Ukraine](https://en.wikipedia.org/wiki/2022_Russian_invasion_of_Ukraine). The countries have been at war ever since. Ukrainian citizens can at any moment be caught in crossfire or be deliberately targeted by the Russian army. Ukraine introduced the [Ukraine Alarm](https://www.ukrainealarm.com/) service to help citizens be notified when fighting is happening nearby.
+今天我们发布一个特别版本的 Home Assistant，让所有人都能使用全新的 Ukraine Alarm 集成。该集成由 [Paul Annekov](https://github.com/PaulAnnekov) 贡献。它会跟踪用户所在地区的警报，并以安全二进制传感器的形式呈现。这些传感器可用于自动化中，从而通知家中的成员存在危险。
 
-Today we’re doing a special release of Home Assistant to make the new Ukraine Alarm integration available to everyone. It was contributed by [Paul Annekov](https://github.com/PaulAnnekov). This integration will track the alerts for the users’ region and represent it as safety binary sensors. These sensors can be used in automations so it's possible to notify the people in your home that there is danger.
-
-Use this My button to add Ukraine Alarm to your Home Assistant:
+使用此 My 按钮将 Ukraine Alarm 添加到你的 Home Assistant：
 
 {% my config_flow_start badge domain="ukraine_alarm" %}
 
 Бережіть себе,<br>
 Paulus
 
-_(English screenshots below the Ukranian screenshots)_
+_（乌克兰语截图之后的英文截图）_
 
 <img src="/images/blog/2022-05-ukraine-alarm/integration_uk.png" class='no-shadow' alt="Screenshot in Ukranian of safety sensors provided by the Ukraine Alarm in integration in Home Assistant">
 

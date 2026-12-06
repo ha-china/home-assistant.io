@@ -1,6 +1,6 @@
 ---
-title: "0.27 is here to break eggs and take names: notifications, Hue fakery, safety and unification come to Home Assistant"
-description: "HTML5 push notifications and grouping support, Configuration validations and checking, cover, climate and fan."
+title: "0.27 来了，打破鸡蛋、留下大名：通知、Hue 模拟、安全与统一化登陆 Home Assistant"
+description: "HTML5 推送通知与分组支持、配置验证与检查、cover、climate 和 fan。"
 date: 2016-08-28 20:30:25 UTC
 date_formatted: "August 28, 2016"
 author: Robbie Trencheny
@@ -10,183 +10,183 @@ categories:
 - Core
 ---
 
-This week's blog post could only be possibly described by exactly one hashtag:
+本周的博客文章只能用一个话题标签来形容：
 
 ## #Amazing
 
-<sup>or <sup>maybe<sup>#supersized</sup></sup></sup>
+<sup>或者<sup>也许<sup>#supersized</sup></sup></sup>
 
-Keep reading to see what **#Amazing** things we have in store for you this week 😄! And make sure you read all the way to the end, because I left a present down there for those committed few among you :)
+继续阅读，看看本周我们为你准备了哪些 **#Amazing** 的内容 😄！并且一定要读到最后，因为我在下面为你们中坚持到底的少数人留了一份礼物 :)
 
-But first...
+但首先……
 
-## Some general housekeeping
+## 一些日常事务
 
-Paulus ([@balloob]) is on vacation in Europe this week, so you will all have to deal with me, Robbie ([@robbiet480]) for this release blog post. Don't worry, Paulus will be back to tearing apart your pull requests in no time 😈.
+Paulus（[@balloob]）本周在欧洲度假，所以这次发布博客将由我，Robbie（[@robbiet480]）来负责，大家得先忍一忍。别担心，Paulus 很快就会回来继续"拆解"你们的 pull request 😈。
 
-Special thanks to my awesome helpers for this week's release who are looking over my shoulder to make sure I'm crossing my t's and dotting my i's: [@Teagan42], [@infamy] and [@fabaff].
+特别感谢本周发布版中帮我把关、确保我细节无误的出色帮手们：[@Teagan42]、[@infamy] 和 [@fabaff]。
 
-For my next trick, let's hand out some...
+至于我的下一个戏法，让我们颁发一些……
 
-## Trophies
+## 奖杯
 
-I felt that I had to 1-up Paulus ([@balloob]) somehow with his 500,000 pageviews stat he shared in the [0.26 blog post](/blog/2016/08/13/foursquare-fast-com-ffmpeg-gpsd/), so I pushed myself and our development community as a whole super hard the last two weeks to put a lot of love into Home Assistant to bring you not just one, but six **#Amazing** stats for this release. As of 0.27, we have now surpassed the following milestones:
+Paulus（[@balloob]）在 [0.26 博客文章](/blog/2016/08/13/foursquare-fast-com-ffmpeg-gpsd/)中分享了他 50 万页面浏览量的数据，我觉得自己必须在某种程度上超越他，所以在过去两周里，我鞭策自己和整个开发社区，为 Home Assistant 倾注了大量心血，为这次发布带来了不是一个，而是六个 **#Amazing** 的数据。截至 0.27，我们已经超越了以下里程碑：
 
-- [10,000](https://travis-ci.org/home-assistant/home-assistant/builds/154660811) builds on Travis (congrats to [@BluGeni])
-- [3,000](https://github.com/home-assistant/home-assistant/pull/3000) issues and pull requests (thanks [@kellerza]!)
-- [2,000](https://github.com/home-assistant/home-assistant/pull/2991) pull requests alone (awesome [@fabaff]!!)
-- 900 forks on Github!
+- Travis 上的 [10,000](https://travis-ci.org/home-assistant/home-assistant/builds/154660811) 次构建（恭喜 [@BluGeni]）
+- [3,000](https://github.com/home-assistant/home-assistant/pull/3000) 个 issue 和 pull request（谢谢 [@kellerza]！）
+- 仅 pull request 就有 [2,000](https://github.com/home-assistant/home-assistant/pull/2991) 个（太棒了 [@fabaff]！！）
+- Github 上 900 个 fork！
 
-In addition,
+此外，
 
-- We are very close to 4,000 stars on Github!
-- [I'm now #5 contributor by most commits!!!](https://github.com/home-assistant/home-assistant/graphs/contributors) Hey wait, how'd this get in here 😳...
+- 我们离 Github 上 4,000 颗星非常接近了！
+- [我现在的提交数已排到贡献者第 5 名！！！](https://github.com/home-assistant/home-assistant/graphs/contributors) 咦，等等，这个怎么混进来了 😳……
 
-Now that we have that great news out of the way, onto this week's release which is going to keep the **#Amazing** gravy train rolling right along and get to the stuff you all _really_ are here for.
+好消息说完了，接下来是本周的发布版，它将继续推动 **#Amazing** 的浪潮，并进入你们 _真正_ 想看的正题。
 
 ## 0.27
 
-While this release is **#Amazing**, we had to break a few eggs (now you understand the title reference!) to make a beautiful omelette (using home automation obviously) so some platforms and components have needed to introduce backward-incompatible changes. Please make sure to read the [Backward-incompatible changes](#backward-incompatible-changes) section below.
+虽然这次发布非常 **#Amazing**，但我们不得不打破几个鸡蛋（现在你明白标题的梗了吧！）才能做出漂亮的煎蛋卷（显然是用家庭自动化做的），因此一些平台和组件需要引入不向后兼容的更改。请务必阅读下方的[不向后兼容的更改](#backward-incompatible-changes)部分。
 
-### Hue Bridge Emulation
+### Hue Bridge 模拟
 
-Thanks to [@mgbowen] we now have the functionality previously provided by [@blocke]'s [ha-local-echo](https://github.com/blocke/ha-local-echo) [built right into Home Assistant](/integrations/emulated_hue/)! This means that for those of you with devices that either lack or have a subpar integration with Home Assistant (looking at you Amazon Echo) you can now have a better experience by having your Home Assistant pretend to be a Hue Bridge. Personally, I have used [@auchter]'s [Haaska](https://github.com/auchter/haaska) previously but found that it was slow to respond and sometimes failed entirely. With the new [`emulated_hue`](/integrations/emulated_hue/) component, you can have local control of entities through Amazon Echo.
+感谢 [@mgbowen]，之前由 [@blocke] 的 [ha-local-echo](https://github.com/blocke/ha-local-echo) 提供的功能现在[直接内置到 Home Assistant 中](/integrations/emulated_hue/)了！这意味着，对于那些设备缺乏或与 Home Assistant 集成不佳的用户（说的就是你，Amazon Echo），现在可以通过让 Home Assistant 伪装成 Hue Bridge 来获得更好的体验。就我个人而言，我以前用过 [@auchter] 的 [Haaska](https://github.com/auchter/haaska)，但发现它响应缓慢，有时甚至完全失效。有了新的 [`emulated_hue`](/integrations/emulated_hue/) 组件，你可以通过 Amazon Echo 在本地控制实体（entity）。
 
-### Notification improvements
+### 通知改进
 
-We have some excellent upgrades to the notification system coming to you in 0.27, courtesy of me, [@robbiet480].
+在 0.27 中，通知系统有一些出色的升级，由我，[@robbiet480]，倾情奉献。
 
-#### HTML5 Push Notifications
+#### HTML5 推送通知
 
-This release adds support for [HTML5] push notifications on Chrome/Firefox/Opera on both desktop and Android devices. This means that you can send a notification to your phone even when your Home Assistant is not open in your mobile browser. When using Chrome you can even include 2 action buttons so that you can control your Home Assistant from your phone's lock screen, allowing you to do things like sound alarms or unlock your front door, all without leaving the notification. Thanks again to me ([@robbiet480]) and Paulus ([@balloob]) for all the hard work on this!
+本次发布增加了对 [HTML5] 推送通知的支持，适用于桌面和 Android 设备上的 Chrome/Firefox/Opera。这意味着即使你的 Home Assistant 没有在移动浏览器中打开，你也可以向手机发送通知。使用 Chrome 时，你甚至可以包含 2 个操作按钮，以便从手机的锁屏界面控制 Home Assistant，让你可以执行诸如响起警报或解锁前门等操作，而无需离开通知。再次感谢我（[@robbiet480]）和 Paulus（[@balloob]）在这方面的辛勤工作！
 
 <p class='img'>
   <img src='/images/screenshots/html5-notify.png' />
 </p>
 
-#### Notification Groups
+#### 通知分组
 
-Using the new notify `group` platform allows you to cut down a lot of duplicate automation logic by combining multiple notification platforms and `target`s into a single notify service. Check out the [documentation](/integrations/notify.group/) for more info.
+使用新的 notify `group` 平台，你可以将多个通知平台和 `target` 合并为一个通知服务，从而大幅减少重复的自动化逻辑。更多信息请查看[文档](/integrations/notify.group/)。
 
-#### `target` is no longer needed
+#### 不再需要 `target`
 
-For platforms that support it, starting with the new HTML5 platform, any `target`s that are available will be exposed as individual services, so no more having to remember which `target`s to use. Please note that the existing services also still exist so you can keep using `target` if you wish.
+对于支持该功能的平台，从新的 HTML5 平台开始，所有可用的 `target` 都将作为独立的服务公开，因此不再需要记住要使用哪个 `target`。请注意，现有的服务仍然存在，所以如果你愿意，可以继续使用 `target`。
 
-### Validate configuration before restarting Home Assistant
+### 在重启 Home Assistant 之前验证配置
 
-Ever restarted Home Assistant to test a configuration change just to find out there is a validation error? Well, not anymore! [@kellerza] has added a command line script that will validate your configuration as if you started Home Assistant.
+你是否曾经为了测试配置更改而重启 Home Assistant，结果却发现存在验证错误？好吧，再也不会了！[@kellerza] 添加了一个命令行脚本，它会像你启动 Home Assistant 一样验证你的配置。
 
 ```bash
 hass --script check_config
 ```
 
-### Configuration validation
+### 配置验证
 
-This release includes a big push on making sure all platforms contain proper configuration validation. This should help in getting your configuration right. Thanks to [@fabaff], [@pavoni], [@pvizeli], [@nkgilley] for all the hard work on this, you all rock!
+本次发布在确保所有平台都包含适当的配置验证方面做出了重大努力。这应该有助于你把配置写对。感谢 [@fabaff]、[@pavoni]、[@pvizeli]、[@nkgilley] 在这方面的辛勤工作，你们太棒了！
 
 <p class='img'>
   <img src='/images/screenshots/config-validation.png' />
 </p>
 
-### FFMpeg motion/noise sensing
+### FFMpeg 运动/噪声检测
 
-It's now possible to use [FFMpeg] to monitor a video stream and detect motion thanks to a new binary sensor platform by [@pvizeli].
+得益于 [@pvizeli] 提供的新的二进制传感器平台，现在可以使用 [FFMpeg] 监控视频流并检测运动。
 
-### Component clean up - Thermostat & HVAC -> Climate. Rollershutter & Garage Door -> Cover
+### 组件清理 - Thermostat & HVAC -> Climate。Rollershutter & Garage Door -> Cover
 
-Due to our wild growth we ended up with a few components that had a lot of overlapping functionality. [@turbokongen] took on the hard job on merging them. Thermostat and HVAC platforms are now combined under the new Climate component. Rollershutter and Garage Door platforms are now combined under the new Cover component. You can easily upgrade by just swapping out the name. For example replace `thermostat` with `climate`. The old components have been deprecated and will be removed in the near future.
+由于我们的迅猛发展，最终出现了一些功能高度重叠的组件。[@turbokongen] 承担了合并它们的艰巨任务。Thermostat 和 HVAC 平台现在合并为新的 Climate 组件。Rollershutter 和 Garage Door 平台现在合并为新的 Cover 组件。你只需替换名称即可轻松升级。例如，将 `thermostat` 替换为 `climate`。旧组件已被弃用，并将在不久的将来被移除。
 
-### A new `fan` component
+### 新的 `fan` 组件
 
-Along with the new `climate` component, [@Teagan42] and I ([@robbiet480]) decided we needed something simpler to just control a fan. Currently it has support for controlling Insteon fans. MQTT support will appear in 0.28.0. I tried to get it implemented before 0.27.0 but spent too long writing this blog post 😢.
+随着新的 `climate` 组件的推出，[@Teagan42] 和我（[@robbiet480]）决定我们需要一个更简单的东西来控制风扇。目前它支持控制 Insteon 风扇。MQTT 支持将在 0.28.0 中出现。我本想在 0.27.0 之前实现它，但写这篇博客花了太长时间 😢。
 
-### All changes
+### 所有更改
 
 <img src='/images/supported_brands/html5.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/mqtt.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/hewlett_packard_enterprise.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/wunderground.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
-- Merge thermostat and HVAC components into new [climate] component ([@turbokongen])
-- Merge rollershutter and garage door components into new [cover] component ([@turbokongen])
-- Alarm Control Panel - Manual: Allow returning to previous state after [trigger] ([@tobiebooth])
-- Sensor - DHT: Allow range [checking] ([@open-homeautomation])
-- Light entities will now [expose] their features ([@shmuelzon])
-- Sensor: Monitor HP ILO sensors on [HP] servers ([@Juggels])
-- Sensor: Monitor [Fritzbox] Calls ([@DavidMStraub])
-- Notify: LlamaLab [Automate] is now supported ([@danielperna84])
-- Sensor: Serial [CO2] sensors now supported ([@open-homeautomation])
-- Sensor: MQTT room [presence] detection ([@mKerix])
-- Notify: New group platform allows [grouping] notify targets across platforms ([@robbiet480])
-- [HTML5] push notifications ([@robbiet480], [@balloob])
-- Weather: [Wunderground] now supported ([@arsaboo], [@Teagan42])
-- New check config script to test validity before restarting HA ([@kellerza])
-- Binary Sensor: Allow [monitoring] a camera feed using FFMpeg ([@pvizeli])
-- Cover: Z-Wave platform now supports [positions] ([@nunofgs])
-- Device tracker: allow using [Gravatar] for entity picture ([@robbiet480])
-- Notify: platforms with known targets will expose them as standalone services ([@robbiet480])
-- Camera: [MJPEG] and [Generic] camera's can now authenticate using digest auth ([@meatz])
-- Weather: Forecast.io now can show daily temp/precip [forecast] values ([@DavidMStraub])
-- Media Player: WebOS TV now allows [customizing][webos] the sources ([@roidayan])
-- Device tracker: Allow tracking devices using [Bluetooth] Low-Energy ([@open-homeautomation])
-- Notify: Ensure [Slack] messages appear as correct user ([@technicalpickles])
-- YAML: [Secrets] will look for values in all parents folders up to the config root folder ([@Teagan42])
-- Camera: Generic camera now supports [template] support ([@balloob])
-- Slack: Allow sending [attachments] ([@technicalpickles])
-- Device Tracking: TP-Link Archer C7 5 GHz devices will now also be [found] ([@dpford])
-- Z-Wave: New rename [node] service added ([@jnewland])
-- Wink: [Bug] fixes ([@w1ll1am23])
-- Homematic: new device and controller variable [support] ([@danielperna84], [@pvizeli], [@mcdeck])
-- Allow emulating a [Hue] bridge to control entities ([@mgbowen])
-- New [Fan][fan] component ([@Teagan42], [@robbiet480])
+- 将 thermostat 和 HVAC 组件合并为新的 [climate] 组件（[@turbokongen]）
+- 将 rollershutter 和 garage door 组件合并为新的 [cover] 组件（[@turbokongen]）
+- Alarm Control Panel - Manual: 允许在[触发][trigger]后返回之前的状态（[@tobiebooth]）
+- Sensor - DHT: 允许范围[检查][checking]（[@open-homeautomation]）
+- 灯光实体（entity）现在将[公开][expose]其功能（[@shmuelzon]）
+- Sensor: 监控 [HP] 服务器上的 HP ILO 传感器（[@Juggels]）
+- Sensor: 监控 [Fritzbox] 通话（[@DavidMStraub]）
+- Notify: 现已支持 LlamaLab [Automate]（[@danielperna84]）
+- Sensor: 现已支持串行 [CO2] 传感器（[@open-homeautomation]）
+- Sensor: MQTT 房间[存在][presence]检测（[@mKerix]）
+- Notify: 新的 group 平台允许跨平台对通知目标进行[分组][grouping]（[@robbiet480]）
+- [HTML5] 推送通知（[@robbiet480], [@balloob]）
+- Weather: 现已支持 [Wunderground]（[@arsaboo], [@Teagan42]）
+- 新的 check config 脚本，用于在重启 HA 之前测试配置有效性（[@kellerza]）
+- Binary Sensor: 允许使用 FFMpeg [监控][monitoring]摄像头画面（[@pvizeli]）
+- Cover: Z-Wave 平台现在支持[位置][positions]（[@nunofgs]）
+- Device tracker: 允许使用 [Gravatar] 作为实体图片（[@robbiet480]）
+- Notify: 具有已知目标的平台将把它们作为独立服务公开（[@robbiet480]）
+- Camera: [MJPEG] 和 [Generic] 摄像头现在可以使用摘要认证（digest auth）进行身份验证（[@meatz]）
+- Weather: Forecast.io 现在可以显示每日温度/降水[预报][forecast]值（[@DavidMStraub]）
+- Media Player: WebOS TV 现在允许[自定义][webos]源（[@roidayan]）
+- Device tracker: 允许使用 [Bluetooth] 低功耗（Low-Energy）追踪设备（[@open-homeautomation]）
+- Notify: 确保 [Slack] 消息以正确的用户身份显示（[@technicalpickles]）
+- YAML: [Secrets] 将在配置根目录之前的所有父级文件夹中查找值（[@Teagan42]）
+- Camera: Generic camera 现在支持[模板][template]（[@balloob]）
+- Slack: 允许发送[附件][attachments]（[@technicalpickles]）
+- Device Tracking: TP-Link Archer C7 5 GHz 设备现在也能被[发现][found]（[@dpford]）
+- Z-Wave: 新增重命名[节点][node]服务（[@jnewland]）
+- Wink: [Bug] 修复（[@w1ll1am23]）
+- Homematic: 新设备和控制器变量[支持][support]（[@danielperna84], [@pvizeli], [@mcdeck]）
+- 允许模拟 [Hue] bridge 来控制实体（[@mgbowen]）
+- 新的 [Fan][fan] 组件（[@Teagan42], [@robbiet480]）
 
-### Backward-incompatible changes
-- Ecobee3 occupancy sensors have moved from sensor platform to binary sensor platform.
-- Forecast.io entity IDs are now like `sensor.forecastio_temperature`. Previously they were like `sensor.weather_temperature`. Apologies for this change, but we needed to make Forecast.io more generic now that we have many weather platforms.
-- The [Loop Energy][Loop] sensor configuration format changed slightly, please reformat based on the revised documentation.
-- The configuration for the [SABnzbd] sensor has slightly changed. The prefix `type:` is no longer required for monitored variables.
-- The [IMAP] sensor now uses `username` instead of `user`.
-- The [NZBGet] sensor has had so many changes I can't list them all. Please refer to the documentation for more info.
+### 不向后兼容的更改
+- Ecobee3 占用传感器已从 sensor 平台移至 binary sensor 平台。
+- Forecast.io 的实体 ID 现在类似于 `sensor.forecastio_temperature`。之前它们类似于 `sensor.weather_temperature`。对于此更改我们深表歉意，但既然我们已有许多天气平台，就需要让 Forecast.io 更加通用。
+- [Loop Energy][Loop] 传感器的配置格式略有变化，请根据修订后的文档重新调整格式。
+- [SABnzbd] 传感器的配置略有变化。受监控变量不再需要 `type:` 前缀。
+- [IMAP] 传感器现在使用 `username` 而不是 `user`。
+- [NZBGet] 传感器的变化太多，我无法一一列举。更多信息请参阅文档。
 
-### Deprecations
-- Using the `thermostat` and `hvac` components has been deprecated. Please migrate to the new `climate` component. (just change the component name, the configurations are compatible)
-- Using the `rollershutter` and `garage_door` components have also been deprecated. Please migrate to the new `cover` component. (just change the component name, the configurations are compatible)
+### 弃用
+- 使用 `thermostat` 和 `hvac` 组件已被弃用。请迁移到新的 `climate` 组件。（只需更改组件名称，配置是兼容的）
+- 使用 `rollershutter` 和 `garage_door` 组件也已被弃用。请迁移到新的 `cover` 组件。（只需更改组件名称，配置是兼容的）
 
-## Finishing up
+## 收尾
 
-Thanks all for sticking with me to the end. I'll be taking over a lot of Paulus's ([@balloob]) work while he is gone, but as I said, don't worry because he'll be back well before 0.28.0 comes out. Hopefully you didn't find this jovial blog post too jarring from our standard style, I just wrote a lot of this at 2am after being awake for almost 20 hours, so I'm a little loopy hahaha 😴.
+感谢大家陪我坚持到最后。在 Paulus（[@balloob]）离开期间，我会接手他的很多工作，但正如我所说，别担心，他会在 0.28.0 发布之前很久就回来。希望你没有觉得这篇轻松的博客文章与我们一贯的风格相比太过突兀，我写这篇文章时已经是凌晨 2 点，而且已经清醒了将近 20 个小时，所以我有点晕乎乎的哈哈哈 😴。
 
-Also, thanks as always to our developer contributors, documentation contributors, but most of all our users! This would've just been a script that Paulus (@balloob) used to control his lights at home if we didn't have your enthusiasm.
+另外，一如既往地感谢我们的开发者贡献者、文档贡献者，但最重要的是我们的用户！如果没有你们的热情，这只会是 Paulus（@balloob）用来控制家里灯光的一个脚本。
 
-Feel free to let me know what you thought of this blog post and release on [Discord](https://discord.gg/home-assistant) or my [Twitter](https://twitter.com/robbie), or even the [Home Assistant Twitter](https://twitter.com/home_assistant). Did I mention we have a brand new [Facebook page](https://www.facebook.com/homeassistantio) that you should absolutely Like? There's a convenient Facebook Like and Twitter follow button right on the sidebar.
+欢迎在 [Discord](https://discord.gg/home-assistant)、我的 [Twitter](https://twitter.com/robbie)，甚至 [Home Assistant Twitter](https://twitter.com/home_assistant) 上告诉我你对这篇博客文章和本次发布的看法。我有没有提到我们有一个全新的 [Facebook 页面](https://www.facebook.com/homeassistantio)，你绝对应该点赞？侧边栏上就有方便的 Facebook 点赞和 Twitter 关注按钮。
 
-I almost forgot about your 🎁 for reading all the way to here: a 🍪! Hope you enjoy it in good health 😄.
+我差点忘了你读到这里应得的 🎁：一块 🍪！祝你吃得开心健康 😄。
 
-Talk to you soon on Discord and in your pull request comments!
+很快在 Discord 和你的 pull request 评论中见！
 
 -- Robbie
 
-(p.s. To those of you that scrolled directly to the bottom to get your present, just know that you didn't earn it like the others did. 😄)
+（附言：对于那些直接滚动到底部来领取礼物的人，要知道你并没有像其他人那样赢得它。😄）
 
-## Hotfix 0.27.1 - August 30
+## 热修复 0.27.1 - 8 月 30 日
 
-- Migrate APCUPSd to voluptuous ([@fabaff])
-- Ecobee operation mode fix ([@turbokongen])
-- update ha-ffmpeg version to 0.9 ([@pvizeli])
-- Device tracker component & platform validation. No more home_range. ([@kellerza])
-- Added option to use effect:random for Flux Led light bulbs ([@tchellomello])
-- Use voluptuous for smtp ([@pvizeli])
-- Upgrade sendgrid to 3.2.10 ([@fabaff])
-- Upgrade TwitterAPI to 2.4.2 ([@fabaff])
-- Fix bug in wemo discovery caused by voluptuous addition. ([@pavoni])
-- Bug fix for asuswrt device_tracker. ([@Danielhiversen])
-- Remove units for humidity in Wundeground sensor ([@arsaboo])
-- Fix media_player descriptions and select_source ([@MartinHjelmare])
-- Allow user to configure server id to perform speed test against ([@Teagan42])
-- Bug fix for asuswrt device_tracker. ([@Danielhiversen])
-- More Ecobee operation mode fixes ([@turbokongen])
-- Map Modes to setpoint indexes ([@turbokongen])
-- fix voluptuous and cover autodiscovery ([@pvizeli])
-- Fixes wrong statevalue and problem with zwave setpoint ([@turbokongen])
+- 将 APCUPSd 迁移到 voluptuous（[@fabaff]）
+- Ecobee 操作模式修复（[@turbokongen]）
+- 将 ha-ffmpeg 版本更新到 0.9（[@pvizeli]）
+- Device tracker 组件与平台验证。不再有 home_range。（[@kellerza]）
+- 为 Flux Led 灯泡添加使用 effect:random 的选项（[@tchellomello]）
+- smtp 使用 voluptuous（[@pvizeli]）
+- 将 sendgrid 升级到 3.2.10（[@fabaff]）
+- 将 TwitterAPI 升级到 2.4.2（[@fabaff]）
+- 修复由 voluptuous 引入导致的 wemo 发现 bug。（[@pavoni]）
+- asuswrt device_tracker 的 bug 修复。（[@Danielhiversen]）
+- 移除 Wundeground 传感器中湿度的单位（[@arsaboo]）
+- 修复 media_player 描述和 select_source（[@MartinHjelmare]）
+- 允许用户配置要对其进行测速的服务器 id（[@Teagan42]）
+- asuswrt device_tracker 的 bug 修复。（[@Danielhiversen]）
+- 更多 Ecobee 操作模式修复（[@turbokongen]）
+- 将模式映射到设定点索引（[@turbokongen]）
+- 修复 voluptuous 和 cover 自动发现（[@pvizeli]）
+- 修复错误的状态值和 zwave 设定点问题（[@turbokongen]）
 
-## Hotfix 0.27.2 - September 3
+## 热修复 0.27.2 - 9 月 3 日
 ### home-assistant
 
 - Ble fix ([#3019](https://github.com/home-assistant/home-assistant/pull/3019)) - ([@open-homeautomation](https://github.com/open-homeautomation))

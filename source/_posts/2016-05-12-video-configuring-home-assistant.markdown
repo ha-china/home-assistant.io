@@ -1,6 +1,6 @@
 ---
-title: "Video: How To Configure Home Assistant"
-description: "BRUH Automation has made an excellent video to get started with configuring Home Assistant."
+title: "视频：如何配置 Home Assistant"
+description: "BRUH Automation 制作了一段非常出色的视频，帮助你开始配置 Home Assistant。"
 date: 2016-05-12 00:09:00 +0000
 date_formatted: "May 12, 2016"
 author: Paulus Schoutsen
@@ -9,9 +9,9 @@ categories: Video
 og_image: /images/blog/2016-05-video-configuring-home-assistant/preview-video.png
 ---
 
-Ben from [BRUH Automation](http://www.bruhautomation.com) authors a lot of great video's about how he is using Home Assistant and how you can get started with it too. The video below will walk you through how to configure Home Assistant. Enjoy!
+来自 [BRUH Automation](http://www.bruhautomation.com) 的 Ben 制作了许多精彩的视频，介绍他如何使用 Home Assistant，以及你也可以如何开始使用它。下面的视频将带你了解如何配置 Home Assistant。祝你观看愉快！
 
-Make sure to subscribe to [his YouTube channel](https://www.youtube.com/channel/UCLecVrux63S6aYiErxdiy4w) for more Home Assistant video's.
+请务必订阅[他的 YouTube 频道](https://www.youtube.com/channel/UCLecVrux63S6aYiErxdiy4w)，获取更多 Home Assistant 视频。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/hFDVB2H6TNo" frameborder="0" allowfullscreen></iframe>

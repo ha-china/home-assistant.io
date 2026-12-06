@@ -1,24 +1,24 @@
 ---
-description: How to integrate ZoneMinder into Home Assistant.
+description: 如何将 ZoneMinder 集成到 Home Assistant。
 ha_release: 0.31
 ha_domain: zoneminder
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **ZoneMinder** {% term integration %} sets up Home Assistant with your [ZoneMinder](https://www.zoneminder.com) instance.
+**ZoneMinder** {% term integration %} 会将 Home Assistant 与您的 [ZoneMinder](https://www.zoneminder.com) 实例连接起来。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Camera](#camera)
-- [Sensor](#sensor)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [摄像头](#camera)
+- [传感器](#sensor)
+- [开关](#switch)
 
-## Configuration
+## 配置
 
-To add the {% term integration %} to your installation, add it to the {% term "`configuration.yaml`" %} file.
+要将该 {% term integration %} 添加到您的安装中，请将其添加到 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -29,40 +29,40 @@ zoneminder:
 
 {% configuration %}
 host:
-  description: Your ZoneMinder server's host (and optional port), not including the scheme.
+  description: 您的 ZoneMinder 服务器的主机（及可选端口），不包括协议方案。
   required: true
   type: string
 path:
-  description: Path to your ZoneMinder install.
+  description: 您的 ZoneMinder 安装路径。
   required: false
   type: string
   default: "`/zm/`"
 path_zms:
-  description: Path to the CGI script for streaming. This should match `PATH_ZMS` in ZM's "Paths" settings.
+  description: 用于流媒体传输的 CGI 脚本路径。此路径应与 ZM 的“Paths”设置中的 `PATH_ZMS` 一致。
   required: false
   type: string
   default: "`/zm/cgi-bin/nph-zms`"
 ssl:
-  description: Set to `true` if your ZoneMinder installation is using SSL.
+  description: 如果您的 ZoneMinder 安装使用 SSL，请设置为 `true`。
   required: false
   type: boolean
   default: false
 verify_ssl:
-  description: Verify the certification of the endpoint.
+  description: 验证端点的证书。
   required: false
   type: boolean
   default: true
 username:
-  description: Your ZoneMinder username.
+  description: 您的 ZoneMinder 用户名。
   required: false
   type: string
 password:
-  description: Your ZoneMinder password. Required if `OPT_USE_AUTH` is enabled in ZM.
+  description: 您的 ZoneMinder 密码。如果 ZM 中启用了 `OPT_USE_AUTH`，则此项为必填。
   required: false
   type: string
 {% endconfiguration %}
 
-### Full configuration
+### 完整配置
 
 ```yaml
 # Example configuration.yaml entry
@@ -78,19 +78,19 @@ zoneminder:
 
 {% include integrations/actions.md %}
 
-## Binary sensor
+## 二进制传感器
 
-The `zoneminder` binary sensor platform lets you monitor the availability of your [ZoneMinder](https://www.zoneminder.com) install.
+`zoneminder` 二进制传感器平台可让您监控 [ZoneMinder](https://www.zoneminder.com) 安装的可用性。
 
-Each binary_sensor created will be named after the hostname used when configuring the [ZoneMinder integration](/integrations/zoneminder/).
+创建的每个 binary_sensor 将以配置 [ZoneMinder 集成](/integrations/zoneminder/)时使用的主机名命名。
 
-## Camera
+## 摄像头
 
-The `zoneminder` camera platform lets you monitor the current stream of your [ZoneMinder](https://www.zoneminder.com) cameras.
+`zoneminder` 摄像头平台可让您监控 [ZoneMinder](https://www.zoneminder.com) 摄像头的当前视频流。
 
-### Configuration
+### 配置
 
-To set it up, add the following information to your {% term "`configuration.yaml`" %} file:
+要进行设置，请将以下信息添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -98,11 +98,11 @@ camera:
   - platform: zoneminder
 ```
 
-## Sensor
+## 传感器
 
-The `zoneminder` sensor platform lets you monitor the current state of your [ZoneMinder](https://www.zoneminder.com) install including the number of events, the current state of the cameras and ZoneMinder's current run state.
+`zoneminder` 传感器平台可让您监控 [ZoneMinder](https://www.zoneminder.com) 安装的当前状态，包括事件数量、摄像头的当前状态以及 ZoneMinder 当前的运行状态。
 
-To set it up, add the following information to your {% term "`configuration.yaml`" %} file:
+要进行设置，请将以下信息添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -113,36 +113,36 @@ sensor:
 
 {% configuration %}
 include_archived:
-  description: Whether to include archived ZoneMinder events in event counts.
+  description: 是否在事件计数中包含已归档的 ZoneMinder 事件。
   required: false
   default: false
   type: boolean
 monitored_conditions:
-  description: Event count sensors to display in the frontend.
+  description: 要在前端显示的事件计数传感器。
   required: false
   type: list
   keys:
     all:
-      description: All events.
+      description: 所有事件。
     month:
-      description: Events in the last month.
+      description: 最近一个月的事件。
     week:
-      description: Events in the last week.
+      description: 最近一周的事件。
     day:
-      description: Events in the last day.
+      description: 最近一天的事件。
     hour:
-      description: Events in the last hour.
+      description: 最近一小时的事件。
 {% endconfiguration %}
 
-## Switch
+## 开关
 
-The `zoneminder` switch platform allows you to toggle the current function of all cameras attached to your [ZoneMinder](https://www.zoneminder.com) instance.
+`zoneminder` 开关平台允许您切换连接到 [ZoneMinder](https://www.zoneminder.com) 实例的所有摄像头的当前功能。
 
 {% important %}
-You must have the [ZoneMinder integration](/integrations/zoneminder/) configured to use this and if ZoneMinder authentication is enabled the account specified in the integration configuration must have "Edit" permission for "System".
+您必须已配置 [ZoneMinder 集成](/integrations/zoneminder/)才能使用此功能；如果启用了 ZoneMinder 身份验证，则集成配置中指定的账户必须拥有“System”的“Edit”权限。
 {% endimportant %}
 
-To enable this switch, add the following lines to your {% term "`configuration.yaml`" %} file:
+要启用此开关，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -154,15 +154,15 @@ switch:
 
 {% configuration %}
 command_on:
-  description: The function you want the camera to run when turned on.
+  description: 打开时您希望摄像头运行的功能。
   required: true
   type: string
 command_off:
-  description: The function you want the camera to run when turned off.
+  description: 关闭时您希望摄像头运行的功能。
   required: true
   type: string
 {% endconfiguration %}
 
 {% note %}
-The default functions installed by ZoneMinder are: None, Monitor, Modect, Record, Mocord, Nodect.
+ZoneMinder 默认安装的功能有：None、Monitor、Modect、Record、Mocord、Nodect。
 {% endnote %}

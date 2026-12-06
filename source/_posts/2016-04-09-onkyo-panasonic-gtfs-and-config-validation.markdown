@@ -1,6 +1,6 @@
 ---
-title: "0.17: Onkyo, Panasonic, GTFS and config validation"
-description: "Home Assistant 0.17 has arrived."
+title: "0.17：Onkyo、Panasonic、GTFS 和配置校验"
+description: "Home Assistant 0.17 已发布。"
 date: 2016-04-09 23:10:00 UTC
 date_formatted: "April 9, 2016"
 author: Paulus Schoutsen
@@ -10,25 +10,25 @@ categories:
 - Core
 ---
 
-Another awesome release ready to hit your homes. YAML can be hard for beginners and more experienced automators. So to help catch those pesky errors that sneak into your files we've been hard at work to introduce config validation! Especially huge thanks to [@jaharkes] for his hard work on this. Config validation is still in its early stages. More common platforms and components have been added but we didn't do everything yet.
+又一个出色的版本即将进入你的家。对初学者和更有经验的自动化用户来说，YAML 可能都很难。因此，为了帮助捕捉那些悄悄潜入你文件中的恼人错误，我们一直在努力引入配置校验！特别感谢 [@jaharkes] 对此付出的辛勤工作。配置校验仍处于早期阶段。已添加更多常见平台和组件，但我们尚未完成所有工作。
 
-When we encounter an invalid config we will now write a warning to your logs. You can see those in the frontend by clicking on the last developer tool. We're looking into options to make it more clear - it is a work in progress.
+当我们遇到无效配置时，现在会向你的日志写入一条警告。你可以通过点击最后一个开发者工具在前端中查看这些警告。我们正在研究如何让它更清晰——这仍在进行中。
 
-Another big thing is the addition of GTFS support. You probably don't know it, but GTFS is the standard that public transit companies all over the world use to distribute their schedule. This means that you can now have the time of the next bus/train/etc right in your frontend.
+另一项重要内容是新增了 GTFS 支持。你可能并不知道，GTFS 是世界各地公共交通公司用来发布时刻表的标准。这意味着你现在可以直接在前端中看到下一班公交车/火车等的发车时间。
 
 <img src='/images/supported_brands/onkyo.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/loop.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/panasonic.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
- - Config validation ([@balloob], [@jaharkes])
- - Sensor: [GTFS] support (public transit open standard) ([@robbiet480])
- - Camera: [Raspberry PI] support added ([@LucaSoldi])
- - Z-Wave: improved startup reliability ([@srcLurker])
- - Media Player: [Onkyo receiver] now supported ([@danieljkemp])
- - Sensor: [Loop Energy] now supported ([@pavoni])
- - Thermostat: [Z-Wave] now supported ([@coteyr], [@turbokongen], [@luxus])
- - Sensor: [NZBGet] now supported ([@justyns])
- - Media Player: [Panasonic Viera TV] now supported ([@florianholzapfel])
- - Thermostats: Use whole degrees if user uses Fahrenheit ([@JshWright])
- - Frontend: more material love ([@balloob])
+ - 配置校验（[@balloob]、[@jaharkes]）
+ - 传感器：[GTFS] 支持（公共交通开放标准）（[@robbiet480]）
+ - 摄像头：新增 [Raspberry PI] 支持（[@LucaSoldi]）
+ - Z-Wave：改进了启动可靠性（[@srcLurker]）
+ - 媒体播放器：[Onkyo receiver] 现已支持（[@danieljkemp]）
+ - 传感器：[Loop Energy] 现已支持（[@pavoni]）
+ - 温控器：[Z-Wave] 现已支持（[@coteyr]、[@turbokongen]、[@luxus]）
+ - 传感器：[NZBGet] 现已支持（[@justyns]）
+ - 媒体播放器：[Panasonic Viera TV] 现已支持（[@florianholzapfel]）
+ - 温控器：如果用户使用华氏度，则使用整数度数（[@JshWright]）
+ - 前端：更多 Material 设计元素（[@balloob]）
 
 [@balloob]: https://github.com/balloob/
 [@coteyr]: https://github.com/coteyr/
@@ -51,6 +51,6 @@ Another big thing is the addition of GTFS support. You probably don't know it, b
 [Raspberry PI]: /integrations/rpi_camera
 [Z-Wave]: /integrations/zwave/#climate
 
-### Backward-incompatible changes
+### 向后不兼容的变更
 
-As of now we are not aware of any backward-incompatible changes. However, it might be that Home Assistant will not start for you because of an invalid configuration. A common mistake that people are making is that they are still referring to `execute_service` in their script configs. This should be `service`.
+截至目前，我们尚未发现任何向后不兼容的变更。不过，由于无效配置，Home Assistant 可能无法为你启动。人们常犯的一个错误是，他们在脚本配置中仍然引用 `execute_service`。这里应改为 `service`。

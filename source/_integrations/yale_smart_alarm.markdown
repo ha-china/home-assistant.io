@@ -1,54 +1,54 @@
 ---
-description: Instructions on how to integrate Yale Smart Alarms into Home Assistant.
+description: 有关如何将 Yale Smart Alarm 集成到 Home Assistant 的说明。
 ha_release: 0.78
 ha_domain: yale_smart_alarm
 ---
 
-The **Yale Smart Living** {% term integration %} provides connectivity with the Yale Smart Alarm systems and Smart Hub through Yale's API.
+**Yale Smart Living** {% term integration %} 集成通过 Yale 的 API 提供 Yale Smart Alarm 系统和 Smart Hub 的连接功能。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Alarm
-- Binary sensor
-- Button
-- Lock
-- Select
-- Sensor
-- Switch
+- 报警控制面板
+- 二进制传感器
+- 按钮
+- 锁
+- 选择器
+- 传感器
+- 开关
 
 {% include integrations/config_flow.md %}
 
-## Alarm control panel
+## 报警控制面板
 
-Actions provided are `armed_away`, `armed_home`, and `disarmed`.
+提供的动作为 `armed_away`、`armed_home` 和 `disarmed`。
 
-No code is required to operate the alarm.
+操作报警系统无需输入代码。
 
-## Binary sensors
+## 二进制传感器
 
-Provides support for contact sensors for doors/windows
+支持门窗接触传感器：
 
-- Door/window is open or closed.
-- Battery is low on contact sensor
+- 门窗处于打开或关闭状态。
+- 接触传感器电池电量低。
 
-## Button
+## 按钮
 
-Provides support for pressing the panic button to trigger the alarm. Be careful as another press does not reset/turn off panic mode.
+支持按下紧急按钮以触发报警。请小心操作，因为再次按下并不会重置/关闭紧急模式。
 
-## Lock
+## 锁
 
-The lock platform requires a code for unlocking but no code for locking.
+锁平台解锁时需要输入代码，但上锁时无需代码。
 
-## Select
+## 选择器
 
-Provides support for setting the volume on locks, available options are "High", "Low" and "Off". The entity is only available for supported door locks.
+支持设置锁的音量，可用选项为 "High"、"Low" 和 "Off"。该实体仅适用于受支持的门锁。
 
-## Sensor
+## 传感器
 
-Provides support for smoke detector temperature sensors.
+支持烟雾探测器的温度传感器。
 
-## Switch
+## 开关
 
-Provides support for enable/disable autolock on locks. Entity is only available for supported door locks.
+支持启用/禁用门锁的自动上锁功能。该实体仅适用于受支持的门锁。
 
-The {% term integration %} can be configured to provide a default code that is used if no code is supplied and the number of digits required.
+该 {% term integration %} 集成可以配置为提供一个默认代码（在未提供代码时使用），以及所需的代码位数。

@@ -1,62 +1,62 @@
 ---
-description: Instructions on how to integrate WaterFurnace Geothermal System into Home Assistant.
+description: 如何将 WaterFurnace 地热系统集成到 Home Assistant 的说明。
 ha_release: 0.62
 ha_domain: waterfurnace
 ---
 
-The **WaterFurnace** {% term integration %} communicates with the WaterFurnace Symphony website's WebSocket to show you many of the sensors in your system. While not an official API, this is the same backend the Symphony website is based on, and should be reasonably stable.
+**WaterFurnace** {% term integration %} 集成通过与 WaterFurnace Symphony 网站的 WebSocket 通信，向您展示系统中的许多传感器。虽然这不是官方 API，但它与 Symphony 网站所基于的后端相同，因此应该相当稳定。
 
 ## Climate
 
-The integration creates a {% term climate %} entity for each geothermal system found in your account. You can use this entity to set the target temperature, humidity setpoint, and HVAC mode directly from Home Assistant.
+该集成会为您账户中找到的每个地热系统创建一个 {% term climate %} 实体（entity）。您可以使用此实体直接从 Home Assistant 设置目标温度、湿度设定点和 HVAC 模式。
 
-Setting the unit to E-Heat mode is not currently supported. If you need to use E-Heat, you can set it through the thermostat, Symphony website, or Symphony app.
+目前不支持将设备设置为 E-Heat 模式。如果您需要使用 E-Heat，可以通过恒温器、Symphony 网站或 Symphony 应用进行设置。
 
-## Sensors
+## 传感器
 
-The integration exposes the following sensors (if available):
+该集成公开以下传感器（如果可用）：
 
-- Thermostat Setpoint
-- Thermostat Current Temp
-- Leaving Air Temp
-- Entering / Leaving Water Loop Temp
-- Water Flow Rate
-- Current Humidity
-- Current Humidity Setpoint
-- Total system power (in Watts)
-- Furnace Mode
-- Compressor Power
-- Fan Power
-- Aux Power
-- Loop Pump Power
-- Compressor Speed
-- Fan Speed
+- 恒温器设定点
+- 恒温器当前温度
+- 出风温度
+- 进水/出水回路温度
+- 水流速率
+- 当前湿度
+- 当前湿度设定点
+- 系统总功率（瓦特）
+- 炉体模式
+- 压缩机功率
+- 风扇功率
+- 辅助功率
+- 回路泵功率
+- 压缩机速度
+- 风扇速度
 
-## Energy
+## 能源
 
-The integration is also able to track historic energy use. You can track the total energy consumption in the energy dashboard. This data is refreshed every 2 hours, so your energy use may lag behind.
+该集成还能够跟踪历史能源使用情况。您可以在能源仪表盘中跟踪总能耗。此数据每 2 小时刷新一次，因此您的能源使用数据可能会有延迟。
 
-On first setup, the integration tries to fetch the last 13 months of available data. This can take up to 40 minutes to complete.
+首次设置时，该集成会尝试获取最近 13 个月的可用数据。这可能需要长达 40 分钟才能完成。
 
-## Prerequisites
+## 前提条件
 
-To use Waterfurnace in your installation, you need to configure the integration with your Symphony Waterfurnace account.
+要在您的安装中使用 Waterfurnace，您需要使用您的 Symphony Waterfurnace 账户配置该集成。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 username:
-  description: The email address for your Symphony WaterFurnace account
+  description: 您的 Symphony WaterFurnace 账户的电子邮件地址
 password:
-  description: The password for your Symphony WaterFurnace account
+  description: 您的 Symphony WaterFurnace 账户的密码
 {% endconfiguration_basic %}
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}
 
-## Limitations
+## 限制
 
-If your account has more than one location, only devices in the first location will be available.
+如果您的账户有多个位置，则只有第一个位置中的设备可用。
 
-The WebSocket interface used by this module requires active polling to prevent the server side shuts down the connection. By default, this polling is happening every 10 seconds. All sensors are updated during every polling cycle.
+此模块使用的 WebSocket 接口需要主动轮询，以防止服务器端关闭连接。默认情况下，此轮询每 10 秒进行一次。所有传感器都会在每个轮询周期内更新。

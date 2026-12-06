@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate the Ziggo Mediabox XL into Home Assistant.
+description: 将 Ziggo Mediabox XL 集成到 Home Assistant 的说明。
 ha_release: '0.60'
 ha_domain: ziggo_mediabox_xl
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Ziggo Mediabox XL** {% term integration %} allows you to control a [Ziggo](https://www.ziggo.nl/) Mediabox XL from Home Assistant.
+**Ziggo Mediabox XL** {% term integration %} 允许您从 Home Assistant 控制 [Ziggo](https://www.ziggo.nl/) Mediabox XL。
 
-To add a Ziggo Mediabox XL to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 Ziggo Mediabox XL 添加到您的安装中，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -22,17 +22,17 @@ media_player:
 
 {% configuration %}
   host:
-    description: The hostname or address of the device.
+    description: 设备的主机名或地址。
     required: true
     type: string
   name:
-    description: The name of the device used in the frontend.
+    description: 在前端中使用的设备名称。
     required: false
     type: string
 {% endconfiguration %}
 
-The channel information (numbers and names) are downloaded from ziggo.nl on startup.
+频道信息（编号和名称）会在启动时从 ziggo.nl 下载。
 
-#### Preparation of the Mediabox
+#### 媒体盒的准备工作
 
-Makes sure to enable the Home Network ("mijn thuisnetwerk") service in the settings menu of the media box. Once you have set up the Media Library ("mediabiblotheek"), we can determine whether the device is turned on or off. Without this, the {% term integration %} will fail to start.
+请确保在媒体盒的设置菜单中启用家庭网络（"mijn thuisnetwerk"）服务。设置好媒体库（"mediabiblotheek"）后，我们就可以判断设备是开启还是关闭状态。否则，该 {% term integration %} 将无法启动。

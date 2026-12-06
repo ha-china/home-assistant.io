@@ -1,31 +1,31 @@
 ---
-description: Instructions on how to set up Verisure devices within Home Assistant.
+description: 在 Home Assistant 中设置 Verisure 设备的说明。
 ha_release: pre 0.7
 ha_domain: verisure
 ---
 
-Home Assistant has support to integrate your [Verisure](https://www.verisure.com/) devices.
+Home Assistant 支持集成你的 [Verisure](https://www.verisure.com/) 设备。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Alarm
-- Camera
-- Switch (Smartplug)
-- Sensor (Thermometers and Hygrometers)
-- Lock
-- Binary sensor (Door & Window)
+- 报警主机
+- 摄像头
+- 开关（智能插座）
+- 传感器（温度计和湿度计）
+- 锁
+- 二进制传感器（门窗）
 
 {% include integrations/config_flow.md %}
 
 {% include integrations/option_flow.md %}
 
-## Alarm control panel
+## 报警控制面板
 
-The Verisure alarm control panel platform allows you to control your [Verisure](https://www.verisure.com/) Alarms.
+Verisure 报警控制面板平台允许你控制你的 [Verisure](https://www.verisure.com/) 报警主机。
 
-The requirement is that you have set up your Verisure hub first, with the instruction above.
+前提是你已经按照上面的说明设置好了你的 Verisure 主机。
 
-The `changed_by` attribute enables one to be able to take different actions depending on who armed/disarmed the alarm in [automation](/getting-started/automation/).
+`changed_by` 属性使你能够在[自动化](/getting-started/automation/)中根据布防/撤防报警的人执行不同的动作。
 
 ```yaml
 automation:
@@ -44,29 +44,29 @@ automation:
 
 {% include integrations/actions.md %}
 
-## Binary sensor
+## 二进制传感器
 
-- Ethernet status
+- 以太网状态
 
-## Lock
+## 锁
 
-| method state attribute | Description |
+| method 状态属性 | 描述 |
 | ------- | ----------- |
-| thumb | Lock was locked/unlocked by interior thumb switch |
-| star | Lock was locked by exterior star button |
-| code | Lock was unlocked by exterior code |
-| auto | Lock was locked/unlocked automatically by Verisure rule |
-| remote | Lock was locked/unlocked automatically by Verisure App |
+| thumb | 锁通过室内拇指开关上锁/解锁 |
+| star | 锁通过室外星号按钮上锁 |
+| code | 锁通过室外密码解锁 |
+| auto | 锁由 Verisure 规则自动上锁/解锁 |
+| remote | 锁由 Verisure 应用自动上锁/解锁 |
 
-## Limitations and known issues
+## 限制和已知问题
 
-Some users have reported that this integration currently doesn't work in the following countries:
+一些用户反馈该集成目前在以下国家/地区无法使用：
 
-- France
-- Ireland
-- Italy
-- Spain
+- 法国
+- 爱尔兰
+- 意大利
+- 西班牙
 
-## Troubleshooting
+## 故障排除
 
-If you get an error message stating something like *"The code for lock.XXX doesn't match pattern `^\d{0}$`."*, make sure the number of digits for your code matches the number defined in the [configuration options](#options).
+如果你收到类似 *"The code for lock.XXX doesn't match pattern `^\d{0}$`."* 的错误信息，请确保你的密码位数与[配置选项](#options)中定义的位数一致。

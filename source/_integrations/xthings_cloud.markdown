@@ -1,96 +1,96 @@
 ---
-description: Connect and control Xthings Cloud smart home devices with Home Assistant.
+description: 通过 Home Assistant 连接和控制 Xthings Cloud 智能家居设备。
 ha_release: 2026.6
 ha_domain: xthings_cloud
 ---
 
-The **Xthings Cloud** {% term integration %} allows you to control and monitor your [Xthings](https://xthings.com) smart home devices through the Xthings Cloud service. This integration currently supports the **U-tec Bright A19 Color** smart light bulb.
+**Xthings Cloud** {% term integration %} 集成允许您通过 Xthings Cloud 服务控制和监控您的 [Xthings](https://xthings.com) 智能家居设备。该集成目前支持 **U-tec Bright A19 Color** 智能灯泡。
 
-Use case: Control your Xthings smart lights from a single Home Assistant dashboard with real-time status updates via WebSocket push.
+使用场景：通过 WebSocket 推送实时状态更新，在单个 Home Assistant 仪表盘上控制您的 Xthings 智能灯具。
 
-## Supported devices
+## 支持的设备
 
-The following device types are supported:
+支持以下设备类型：
 
-- **U-tec Bright A19 Color light bulb (Xthings Cloud)**: on/off, brightness, HS color, color temperature
+- **U-tec Bright A19 Color 灯泡（Xthings Cloud）**：开/关、亮度、HS 颜色、色温
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration, make sure you have:
+在设置该集成之前，请确保您已具备：
 
-1. A **Xthings Cloud** account. You can create one in the **Xthings** mobile app.
-2. At least one light device added and online in the **Xthings** app.
-3. If your account has two-factor authentication (2FA) enabled, have access to your registered email or phone to receive verification codes.
+1. 一个 **Xthings Cloud** 账户。您可以在 **Xthings** 移动应用中创建一个。
+2. 至少一个已在 **Xthings** 应用中添加且在线的灯具设备。
+3. 如果您的账户启用了双因素认证（2FA），请确保能够访问您注册的电子邮箱或手机以接收验证码。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-    description: "The email address used to register your Xthings Cloud account."
+    description: "用于注册 Xthings Cloud 账户的电子邮箱地址。"
 Password:
-    description: "Your Xthings Cloud account password. The password is only used during login and is not stored."
+    description: "您的 Xthings Cloud 账户密码。该密码仅在登录时使用，不会被存储。"
 Verification code:
-    description: "The 6-digit verification code sent to your email or phone. Only required if your account has 2FA enabled."
+    description: "发送到您的电子邮箱或手机的 6 位验证码。仅当您的账户启用了 2FA 时才需要。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Xthings Cloud** integration provides the following entities.
+**Xthings Cloud** 集成提供以下实体。
 
-### Lights
+### 灯
 
-- **Smart light**
-  - **Description**: On/off, brightness (0–100%), HS color, and color temperature (2000–6500K) control.
-  - **Remarks**: Devices with brightness in their status are automatically registered as light entities.
+- **智能灯**
+  - **描述**：开/关、亮度（0–100%）、HS 颜色和色温（2000–6500K）控制。
+  - **备注**：状态中包含亮度的设备会自动注册为灯实体。
 
-## Data updates
+## 数据更新
 
-The **Xthings Cloud** integration uses a combination of push and {% term polling %} for data updates:
+**Xthings Cloud** 集成结合使用推送和 {% term polling %} 来进行数据更新：
 
-- **WebSocket push** (primary): The integration maintains a persistent WebSocket connection to the Xthings Cloud. Device status changes and online/offline events are pushed in real-time, typically within 1–2 seconds.
-- **Polling** (fallback): As a safety net, the integration polls the cloud API every 30 minutes to ensure data consistency in case of missed WebSocket messages.
+- **WebSocket 推送**（主要方式）：该集成与 Xthings Cloud 保持持久的 WebSocket 连接。设备状态变化和上线/离线事件会实时推送，通常在 1–2 秒内完成。
+- **轮询**（备用方式）：作为安全保障，该集成每 30 分钟轮询一次云端 API，以确保在 WebSocket 消息丢失的情况下数据保持一致。
 
-## Known limitations
+## 已知限制
 
-- The integration communicates with devices through the Xthings Cloud service. If the cloud service is unavailable, devices cannot be controlled.
+- 该集成通过 Xthings Cloud 服务与设备通信。如果云服务不可用，则无法控制设备。
 
-## Troubleshooting
+## 故障排除
 
-### Unable to connect during setup
+### 设置期间无法连接
 
-#### Symptom: "Unable to connect to Xthings Cloud"
+#### 症状：“无法连接到 Xthings Cloud”
 
-The setup form shows the error "Unable to connect to Xthings Cloud".
+设置表单显示错误“无法连接到 Xthings Cloud”。
 
-#### Resolution
+#### 解决方法
 
-1. Check your internet connection.
-2. Verify that `api.cloud.xthings.com` is reachable from your network.
-3. If you are behind a corporate firewall or proxy, ensure HTTPS traffic to `api.cloud.xthings.com` is allowed.
+1. 检查您的互联网连接。
+2. 确认您的网络可以访问 `api.cloud.xthings.com`。
+3. 如果您位于公司防火墙或代理之后，请确保允许访问 `api.cloud.xthings.com` 的 HTTPS 流量。
 
-### Incorrect password
+### 密码错误
 
-#### Symptom: "Incorrect password"
+#### 症状：“密码错误”
 
-The setup form shows the error "Incorrect password".
+设置表单显示错误“密码错误”。
 
-#### Resolution
+#### 解决方法
 
-1. Double-check your password in the Xthings mobile app.
-2. If you have forgotten your password, use the "Forgot Password" feature in the app to reset it.
+1. 在 Xthings 移动应用中仔细核对您的密码。
+2. 如果您忘记了密码，请使用应用中的“忘记密码”功能重置密码。
 
-### Devices not showing up
+### 设备未显示
 
-After successful setup, some or all devices are missing.
+设置成功后，部分或全部设备缺失。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure the devices are added and online in the Xthings mobile app.
-2. Go to {% my integrations title="**Settings** > **Devices & services**" %} > **Xthings Cloud** > **⋮** > **Reload** to refresh.
-3. Check the Home Assistant logs for any error messages from `xthings_cloud`.
+1. 确保设备已在 Xthings 移动应用中添加且在线。
+2. 前往 {% my integrations title="**Settings** > **Devices & services**" %} > **Xthings Cloud** > **⋮** > **重新加载** 进行刷新。
+3. 检查 Home Assistant 日志中是否有来自 `xthings_cloud` 的错误消息。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+该集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

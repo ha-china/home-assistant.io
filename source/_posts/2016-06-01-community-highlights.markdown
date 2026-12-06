@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights"
-description: Showcasing some of the cool projects and videos our community has come up with.
+title: "社区亮点"
+description: 展示我们社区中一些出色的项目和视频。
 date: 2016-06-01 11:34:00 -0700
 date_formatted: "June 1, 2016"
 author: Paulus Schoutsen
@@ -9,34 +9,34 @@ categories: Community Video
 og_image: /images/blog/2016-06-community-highlights/video_preview.png
 ---
 
-Our community is amazingly helpful and creative. If you haven't been there yet, make sure to stop by our [chat room] and come hang out with us. In this blog post I want to highlight a few recent awesome projects and videos from the community.
+我们的社区非常有帮助且充满创意。如果你还没有来过，一定要到我们的[聊天室]来看看，和我们一起交流。在这篇博文中，我想重点介绍社区近期的一些出色项目和视频。
 
-### SceneGen - cli for making scenes
+### SceneGen - 用于创建场景的命令行工具
 
-SceneGen is a new command line utility developed by [Andrew Cockburn] that helps with creating scene configurations for Home Assistant. To use it, you put your house in the preferred state, run SceneGen and it will print the scene configuration for your current states.
+SceneGen 是由 [Andrew Cockburn] 开发的一款新命令行工具，可帮助为 Home Assistant 创建场景配置。要使用它，你只需将房屋置于期望的状态，运行 SceneGen，它便会根据你当前的状态打印出场景配置。
 
-### Videos
+### 视频
 
-[Nick Touran] has been working on integrating IR remotes with Home Assistant. He made it into a component which should be available in the next release which should arrive in a couple of days. In the meanwhile, he wrote up [a blog post] and has put out a video showing the new integration, very cool!
+[Nick Touran] 一直在致力于将红外遥控器与 Home Assistant 集成。他将其做成了一个组件，应该会在几天后发布的下一版本中提供。与此同时，他写了一篇[博文]，并发布了一段展示这一新集成的视频，非常酷！
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/6I_Lfpda0hc" frameborder="0" allowfullscreen></iframe>
 </div>
 
-Ben from [BRUH Automation] has put out another great video how to get started tracking your location in Home Assistant using MQTT and OwnTracks.
+来自 [BRUH Automation] 的 Ben 又发布了一段精彩的视频，介绍如何使用 MQTT 和 OwnTracks 开始在 Home Assistant 中跟踪你的位置。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/VaWdvVVYU3A" frameborder="0" allowfullscreen></iframe>
 </div>
 
-Muhammed Kilic has created a video how to make your Home Assistant instance accessible from the internet using the free dynamic DNS service DuckDNS.
+Muhammed Kilic 制作了一段视频，介绍如何使用免费的动态 DNS 服务 DuckDNS 让您的 Home Assistant 实例可从互联网访问。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/UM15pRk56h8" frameborder="0" allowfullscreen></iframe>
 </div>
 
-[chat room]: https://discord.gg/home-assistant
+[聊天室]: https://discord.gg/home-assistant
 [Andrew Cockburn]: https://github.com/acockburn
 [BRUH Automation]: http://www.bruhautomation.com/
 [Nick Touran]: https://partofthething.com
-[a blog post]: https://partofthething.com/thoughts/?p=1010
+[博文]: https://partofthething.com/thoughts/?p=1010

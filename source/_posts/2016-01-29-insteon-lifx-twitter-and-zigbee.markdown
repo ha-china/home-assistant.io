@@ -1,6 +1,6 @@
 ---
-title: "0.12: Insteon, LIFX, Twitter and Zigbee"
-description: "Home Assistant 0.12 brings improved organizational tools and makes writing automation in Python easier."
+title: "0.12：Insteon、LIFX、Twitter 和 Zigbee"
+description: "Home Assistant 0.12 带来了改进的组织工具，并使使用 Python 编写自动化更加容易。"
 date: 2016-01-30 00:22:00 -0800
 date_formatted: "January 30, 2016"
 author: Paulus Schoutsen
@@ -11,38 +11,38 @@ categories:
 og_image: /images/blog/2016-01-release-12/social.png
 ---
 
-Another sprint has come to an end and it seems that we have not slowed down a single bit 🚀. 0.12 is full of new components, platforms and organizational additions.
+又一个冲刺（sprint）已经结束，而我们似乎一点也没有放慢脚步 🚀。0.12 充满了新组件、平台和组织方面的新增功能。
 
-I would like to give a shout out to [Greg Dowling (@pavoni)][@pavoni] as every release includes new work from him. He is constantly adding support for new platforms or improving the reliability of existing components and platforms. Keep up the good work!
+我想特别感谢 [Greg Dowling (@pavoni)][@pavoni]，因为每个版本都包含他的新工作。他不断为新平台添加支持，或改进现有组件和平台的可靠性。继续保持出色的工作！
 
-This release includes a very frequent requested feature: the ability to organize entities in different tabs in the frontend. See [the demo] to see this in action and read more in the [group documentation][group] how to get started.
+此版本包含一个经常被请求的功能：能够在前端的不同标签页中组织实体。请查看[演示][the demo]了解实际效果，并在[分组文档][group]中阅读更多关于如何开始的信息。
 
 <p class='img'>
 <a href='/demo/'><img src='/images/blog/2016-01-release-12/views.png'></a>
-Example of the new views in the frontend. <a href='/integrations/group/'>Learn more.</a>
+前端中新视图的示例。<a href='/integrations/group/'>了解更多。</a>
 </p>
 
 <img src='/images/supported_brands/insteon.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/lifx.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/twitter.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/zigbee.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
- - Binary sensor: [command sensor] added ([@Bart274])
- - [Nest] support extended to include sensors and binary sensors ([@joshughes])
- - Light: [LIFX] platform added ([@TangoAlpha])
- - Notify: [Twitter] platform added ([@HydrelioxGitHub])
- - Sensor: [Template] platform added ([@pavoni])
- - Switch: [Wink] platform now supports sirens ([@w1ll1am23])
- - [Insteon hub] support added ([@FreekingDean])
- - [Statsd] component added ([@michaelkuty])
- - Light: [Rfxtrx] platform now supports dimming ([@turbokongen])
- - Time scheduling (including [time automation]) now works with intervals (ie. `/5`) ([@kennedyshead])
- - Sensor: [onewire] support added ([@deisi])
- - [Zigbee] support added ([@flyte])
- - Device Tracker: [OwnTracks] can now track iBeacons ([@pavoni])
- - Notify: Google Voice SMS platform added ([@w1ll1am23])
- - Toggle service added to `homeassistant`, `switch`, `light` and `media_player` ([@rmkraus])
- - [Thermostat] services added to control fans ([@auchter])
- - Improved Python automation: Event helpers are now also available as decorators for custom components ([@rmkraus])
- - Frontend: support added for tabs to show [different views][group] of your house ([@balloob])
- - Bugfixes by [@molobrakos], [@MartinHjelmare], [@pavoni], [@trollkarlen], [@zmrow], [@maddox], [@persandstrom], [@happyleavesaoc], [@balloob], [@fabaff], [@stefan-jonasson], [@haraldnagel].
+ - 二进制传感器：新增 [command sensor]（[@Bart274]）
+ - [Nest] 支持已扩展，包含传感器和二进制传感器（[@joshughes]）
+ - 灯光：[LIFX] 平台已添加（[@TangoAlpha]）
+ - 通知：[Twitter] 平台已添加（[@HydrelioxGitHub]）
+ - 传感器：[Template] 平台已添加（[@pavoni]）
+ - 开关：[Wink] 平台现在支持警报器（[@w1ll1am23]）
+ - 已添加 [Insteon hub] 支持（[@FreekingDean]）
+ - 已添加 [Statsd] 组件（[@michaelkuty]）
+ - 灯光：[Rfxtrx] 平台现在支持调光（[@turbokongen]）
+ - 时间调度（包括 [time automation]）现在支持间隔（例如 `/5`）（[@kennedyshead]）
+ - 传感器：已添加 [onewire] 支持（[@deisi]）
+ - 已添加 [Zigbee] 支持（[@flyte]）
+ - 设备跟踪器：[OwnTracks] 现在可以跟踪 iBeacons（[@pavoni]）
+ - 通知：已添加 Google Voice SMS 平台（[@w1ll1am23]）
+ - 已向 `homeassistant`、`switch`、`light` 和 `media_player` 添加切换服务（[@rmkraus]）
+ - 已添加 [Thermostat] 服务以控制风扇（[@auchter]）
+ - 改进的 Python 自动化：事件辅助函数现在也可作为自定义组件的装饰器使用（[@rmkraus]）
+ - 前端：已添加对标签页的支持，以显示您房屋的[不同视图][group]（[@balloob]）
+ - 错误修复由 [@molobrakos]、[@MartinHjelmare]、[@pavoni]、[@trollkarlen]、[@zmrow]、[@maddox]、[@persandstrom]、[@happyleavesaoc]、[@balloob]、[@fabaff]、[@stefan-jonasson]、[@haraldnagel] 完成。
 
 [the demo]: /demo/
 [command sensor]: /integrations/command_line/
@@ -86,6 +86,6 @@ Example of the new views in the frontend. <a href='/integrations/group/'>Learn m
 [@w1ll1am23]: https://github.com/w1ll1am23
 [@zmrow]: https://github.com/zmrow
 
-### Backwards incompatible changes
- - Nest config has moved from thermostat to the [Nest component][Nest].
- - Entity IDs for Z-Wave devices are now generated in a deterministic way causing all IDs to change starting this release. This is a one time change. [(Changed again in 0.31)](/blog/2016/10/22/flash-briefing-updater-hacktoberfest/)
+### 向后不兼容的更改
+ - Nest 配置已从 thermostat 移至 [Nest 组件][Nest]。
+ - Z-Wave 设备的实体 ID 现在以确定性方式生成，导致从本版本开始所有 ID 都会改变。这是一次性更改。[（在 0.31 中再次更改）](/blog/2016/10/22/flash-briefing-updater-hacktoberfest/)

@@ -1,55 +1,55 @@
 ---
-description: Instructions on how to integrate VIVOTEK cameras within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 VIVOTEK 摄像头的说明。
 ha_release: 0.99
 ha_domain: vivotek
 ---
 
-The **VIVOTEK** {% term integration %} allows you to integrate a VIVOTEK IP camera into Home Assistant.
+**VIVOTEK** {% term integration %} 允许您将 VIVOTEK 网络摄像头集成到 Home Assistant 中。
 
-Home Assistant will serve the images via its server, making it possible to view your IP cameras while outside of your network. The endpoint is `/api/camera_proxy/camera.[name]`.
+Home Assistant 将通过其服务器提供图像，使您可以在网络外部查看您的网络摄像头。端点为 `/api/camera_proxy/camera.[name]`。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 ip_address:
-  description: The IP address of your camera, e.g., `192.168.1.2`.
+  description: 摄像头的 IP 地址，例如 `192.168.1.2`。
 port:
-  description: The port number.
+  description: 端口号。
 name:
-  description: The name of your camera.
+  description: 摄像头的名称。
 username:
-  description: The username for accessing your camera.
+  description: 访问摄像头的用户名。
 password:
-  description: The password for accessing your camera.
+  description: 访问摄像头的密码。
 authentication:
-  description: "Type for authenticating the requests with `basic` or `digest`."
+  description: "验证请求的类型，使用 `basic` 或 `digest`。"
 security_level:
-  description: The security level of the user accessing your camera. This could be `admin` or `viewer`.
+  description: 访问摄像头的用户的安全级别。可以是 `admin` 或 `viewer`。
 ssl:
-  description: Enable or disable SSL. Set to false to use an HTTP-only camera.
+  description: 启用或禁用 SSL。设置为 false 以使用仅支持 HTTP 的摄像头。
 verify_ssl:
-  description: Enable or disable SSL certificate verification. Set to false to use an HTTP-only camera, or you have a self-signed SSL certificate and haven't installed the CA certificate to enable verification.
+  description: 启用或禁用 SSL 证书验证。设置为 false 以使用仅支持 HTTP 的摄像头，或者您拥有自签名 SSL 证书且尚未安装 CA 证书以启用验证。
 framerate:
-  description: The number of frames-per-second (FPS) of the stream. Can cause heavy traffic on the network and/or heavy load on the camera.
+  description: 视频流的每秒帧数（FPS）。可能会对网络造成大量流量和/或对摄像头造成沉重负载。
 stream_path:
-  description: This parameter allows you to override the stream path. The default is `live.sdp`.
+  description: 此参数允许您覆盖视频流路径。默认值为 `live.sdp`。
 {% endconfiguration_basic %}
 
-## Using VIVOTEK cameras in automations
+## 在自动化中使用 VIVOTEK 摄像头
 
-VIVOTEK provides a camera entity. To use a VIVOTEK camera in an automation or script, use one of the shared camera actions and select your VIVOTEK camera as the target.
+VIVOTEK 提供摄像头实体（entity）。要在自动化或脚本中使用 VIVOTEK 摄像头，请使用共享的摄像头动作之一，并选择您的 VIVOTEK 摄像头作为目标。
 
-To use a camera action from an automation or a script:
+要在自动化或脚本中使用摄像头动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you are setting up a new automation, add a trigger in the **When** section. Scripts do not need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target**, select your VIVOTEK camera.
-6. From the actions shown for that target, select the camera action you want to use.
-7. Set the required fields, if any.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的内容。在 **By target** 下，选择您的 VIVOTEK 摄像头。
+6. 从该目标显示的动作中，选择您要使用的摄像头动作。
+7. 设置所需的字段（如有）。
+8. 选择 **Save**。
 
-Supported camera actions include [**Enable camera motion detection**](/actions/camera.enable_motion_detection/), [**Disable camera motion detection**](/actions/camera.disable_motion_detection/), [**Take camera snapshot**](/actions/camera.snapshot/), and [**Play camera stream**](/actions/camera.play_stream/).
+支持的摄像头动作包括 [**Enable camera motion detection**](/actions/camera.enable_motion_detection/)、[**Disable camera motion detection**](/actions/camera.disable_motion_detection/)、[**Take camera snapshot**](/actions/camera.snapshot/) 和 [**Play camera stream**](/actions/camera.play_stream/)。
 
-For VIVOTEK cameras, the motion detection actions enable or disable the first event configured on the camera.
+对于 VIVOTEK 摄像头，移动侦测动作会启用或禁用摄像头上配置的第一个事件。

@@ -5,14 +5,13 @@ feedback: false
 regenerate: false
 toc: true
 ---
-
 {%- assign all_building_blocks = site.building_blocks | sort: 'title' -%}
 
 <p>
-  Building blocks control how the actions of an automation or a script run. For example, they wait, repeat steps, or choose between steps. In the editor, you find them under <strong>Blocks</strong> when you add an action.
+  构建块控制自动化或脚本的操作如何运行。例如，它们可以等待、重复步骤，或在步骤之间进行选择。在编辑器中，添加操作时，您可以在<strong>块</strong>下找到它们。
 </p>
 <p>
-  Browse the list below, or use the search box to find a building block by name or description. For an introduction, refer to <a href="/docs/automation/building-blocks/">Building blocks in automations and scripts</a>.
+  浏览下面的列表，或使用搜索框按名称或描述查找构建块。有关介绍，请参阅<a href="/docs/automation/building-blocks/">自动化和脚本中的构建块</a>。
 </p>
 
 <div class="grid">
@@ -20,7 +19,7 @@ toc: true
     <div class="component-search">
       <form onsubmit="event.preventDefault(); return false">
         <input type="text" name="search" id="search" class="search text-input"
-          aria-label="Search building blocks" placeholder="Search building blocks..." autofocus />
+          aria-label="搜索构建块" placeholder="搜索构建块..." autofocus />
       </form>
     </div>
   </div>
@@ -48,7 +47,7 @@ toc: true
         {%- endif -%}
       {%- endfor -%}
       <div class="tf-no-results" style="display:none">
-        <div class="alert alert-note"><p class="alert-content">No building blocks matching your search.</p></div>
+        <div class="alert alert-note"><p class="alert-content">没有与您的搜索匹配的构建块。</p></div>
       </div>
     </div>
   </div>

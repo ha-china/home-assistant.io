@@ -7,17 +7,16 @@ author: Paulus Schoutsen
 author_twitter: balloob
 categories: Public-Service-Announcement
 ---
+**更新 1（1 月 24 日）：** 我们收到一些用户反馈，称他们仍然可以创建账户并生成正确的密钥。我们刚刚进行了验证，情况确实如此。所以目前你仍然可以访问你的数据，这是件好事。我们仍然对我们那条推文所得到的回应感到困惑。同时感谢 Reddit 用户 /u/lefos123 [指出](https://www.reddit.com/r/homeassistant/comments/ajgiz2/nest_locks_users_out_of_their_own_data/eevh8on/)他们于 2018 年 11 月~~宣布了此事~~[更新了链接](https://developers.nest.com/)。
 
-**Update 1 (Jan 24):** We got some reports from people that they are still able to create accounts and generate the right keys. We just verified and this is the case. So for now you can still access your data, which is good. We're still puzzled on the response to our tweet. And thanks to Reddit user /u/lefos123 for [pointing out](https://www.reddit.com/r/homeassistant/comments/ajgiz2/nest_locks_users_out_of_their_own_data/eevh8on/) that they ~~announced this~~ [updated link](https://developers.nest.com/) on Nov 2018.
-
-Although it's still working, we're still scared about the future of the Nest API.
+尽管它目前仍然可用，但我们仍然对 Nest API 的未来感到担忧。
 
 ---
 
-Some sad news for users with a Nest product: Nest is no longer accepting new developer accounts. This means that if you bought a Nest thermostat, you are no longer able to access YOUR data.
+对于拥有 Nest 产品的用户来说，有一个悲伤的消息：Nest 不再接受新的开发者账户。这意味着，如果你购买了 Nest 温控器，你将无法再访问你自己的数据。
 
-New Home Assistant users will not be able to integrate their Nest products. Home Assistant users that have already integrated Home Assistant with Nest are not affected.
+新的 Home Assistant 用户将无法集成他们的 Nest 产品。已经将 Home Assistant 与 Nest 集成的 Home Assistant 用户不受影响。
 
-We hope that Nest will implement a new program or add support for locally controlling the Nest thermostat, if they do, we will update this post. Until then, we can no longer recommend buying or using any Nest product.
+我们希望 Nest 能够实施新的计划，或者增加对本地控制 Nest 温控器的支持；如果他们这样做了，我们将更新这篇文章。在此之前，我们不再推荐购买或使用任何 Nest 产品。
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">We&#39;re currently restructuring our developer program and are no longer accepting new developers to the program or performing client integration reviews for existing developers until the new program is implemented. Stay tuned for further details and announcements.</p>&mdash; Nest (@nest) <a href="https://twitter.com/nest/status/1085385542538276866?ref_src=twsrc%5Etfw">January 16, 2019</a></blockquote>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">我们目前正在重组开发者计划，在新计划实施之前，不再接受新的开发者加入该计划，也不再为现有开发者执行客户端集成审查。敬请关注更多细节和公告。</p>&mdash; Nest (@nest) <a href="https://twitter.com/nest/status/1085385542538276866?ref_src=twsrc%5Etfw">2019 年 1 月 16 日</a></blockquote>

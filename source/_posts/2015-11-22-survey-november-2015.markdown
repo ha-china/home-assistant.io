@@ -1,6 +1,6 @@
 ---
-title: "Survey November 2015"
-description: "Results from our survey about usage of various parts of Home Assistant."
+title: "2015 年 11 月调查"
+description: "关于 Home Assistant 各个部分使用情况的调查结果。"
 date: 2015-11-22 15:51:18 +0100
 date_formatted: "November 22, 2015"
 author: Fabian Affolter
@@ -8,82 +8,82 @@ categories: Survey
 og_image: /images/blog/2015-11-survey/releases.png
 ---
 
-<img src='/images/blog/2015-11-survey/releases.png' style='float: right; margin-left: 8px; margin-bottom: 8px;' height='120'/>Around a week ago we started with the first survey. Now 30 people have participated. Thank you very much if you did. We think that's enough time to have some "only partially representative" data. It's hard to tell how many Home Assistant users are out there. Currently there are 215 members on our [Discord chat server](https://discord.gg/home-assistant) and last week [PyPI](https://pypi.python.org/pypi/homeassistant/) counted 5063 downloads.
+<img src='/images/blog/2015-11-survey/releases.png' style='float: right; margin-left: 8px; margin-bottom: 8px;' height='120'/>大约一周前，我们启动了首次调查。现在已有 30 人参与。如果你参与了，非常感谢。我们认为这段时间已经足够获得一些"仅部分具有代表性"的数据。很难说清外面到底有多少 Home Assistant 用户。目前我们的 [Discord 聊天服务器](https://discord.gg/home-assistant)上有 215 名成员，而上周 [PyPI](https://pypi.python.org/pypi/homeassistant/) 统计的下载量为 5063 次。
 
-The idea was to anonymously collect some details about the usage of the different parts of Home Assistant and a little bit about the environment its running in.
+这个想法是匿名收集一些关于 Home Assistant 各个部分使用情况的详细信息，以及一些关于其运行环境的信息。
 
 <!--more-->
-Thanks to Python, users are running Home Assistant on the most popular Linux distributions and other operating systems including OS X and Microsoft Windows. One quarter of the operating systems are unknown which leads to the assumption that it is possible to run Home Assistant on most of the available operation systems today. We hope that *BSD users have fun too. The Hardware platform of choice seems to be x86_64 and ARM.
+得益于 Python，用户可以在最流行的 Linux 发行版以及其他操作系统（包括 OS X 和 Microsoft Windows）上运行 Home Assistant。四分之一的操作系统未知，这让人推测如今在大多数可用的操作系统上都能运行 Home Assistant。我们希望 *BSD 用户也能玩得开心。首选的硬件平台似乎是 x86_64 和 ARM。
 
-Of course most users are running with the [automation](/getting-started/automation/) component otherwise it would make much sense to use Home Assistant. The [sun](/integrations/sun/) component is used a lot too. We hope that this is not because this component is enabled by default.
+当然，大多数用户都在使用[自动化](/getting-started/automation/)组件，否则使用 Home Assistant 就没有太大意义了。[sun](/integrations/sun/) 组件的使用率也很高。我们希望这不是因为该组件默认启用。
 
-The [Alarm control panels](/integrations/alarm_control_panel/) and the [camera component](/integrations/camera/) are both used by around one third of the participants of the survey. It's safe to say that they cover a niche, but they will gain momentum when people discover how they can build alarm systems with Home Assistant.
+[警报控制面板](/integrations/alarm_control_panel/)和[摄像头组件](/integrations/camera/)都约有三分之一的调查参与者使用。可以肯定地说，它们覆盖的是一个细分领域，但当人们发现如何用 Home Assistant 构建警报系统时，它们将获得更多关注。
 
-[Philips Hue](/integrations/hue) is the "winner" in the light category closely followed by [MQTT lights](/integrations/light.mqtt/). [Google Cast](/integrations/cast) and [ Plex](/integrations/plex#media-player) are the top media player platforms. [Pushbullet](/integrations/pushbullet) is by far the most-used [notification platform](/integrations/notify/). If you followed the recent efforts to improve this platform it's comprehensible.
+[Philips Hue](/integrations/hue) 是灯光类别中的"赢家"，紧随其后的是 [MQTT 灯](/integrations/light.mqtt/)。[Google Cast](/integrations/cast) 和 [Plex](/integrations/plex#media-player) 是最受欢迎的媒体播放器平台。[Pushbullet](/integrations/pushbullet) 是迄今为止使用最多的[通知平台](/integrations/notify/)。如果你关注过最近为改进这个平台所做的努力，就不难理解这一点。
 
-It's interesting to see that most of the sensor, switch, and thermostat platforms are used. A lot of people seem to be interested in the weather data provided by the [Forecast sensor](/integrations/darksky). The MQTT sensors and switches are deployed in almost 50% of all Home Assistant setups.
+有趣的是，大多数传感器、开关和恒温器平台都有被使用。很多人似乎对 [Forecast 传感器](/integrations/darksky)提供的天气数据感兴趣。MQTT 传感器和开关部署在近 50% 的所有 Home Assistant 配置中。
 
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/releases.png' />
-  Home Assistant releases
+  Home Assistant 版本发布
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/os.png' />
-  Operating systems
+  操作系统
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/platforms.png' />
-  Hardware platforms
+  硬件平台
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/components.png' />
-  Components
+  组件
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/alarm-cameras.png' />
-  Alarm Control Panels and Cameras
+  警报控制面板和摄像头
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/trackers.png' />
-  Device trackers
+  设备追踪器
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/lights.png' />
-  Lights
+  灯光
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/players.png' />
-  Media players
+  媒体播放器
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/notifications.png' />
-  Notifications
+  通知
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/sensors.png' />
-  Sensors
+  传感器
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/switches.png' />
-  Switches
+  开关
 </p>
 
 <p class='img'>
   <img src='/images/blog/2015-11-survey/thermostats.png' />
-  Thermostats
+  恒温器
 </p>
 
-The conclusion is that [MQTT](http://mqtt.org/) is popular in almost every section from Alarm Control Panel, presence detection with [owntracks](http://owntracks.org/), sensors and switches, and now even for lights.
+结论是，[MQTT](http://mqtt.org/) 在几乎每个部分都很流行，从警报控制面板、使用 [owntracks](http://owntracks.org/) 的存在检测、传感器和开关，到如今甚至用于灯光。
 
-The interpretation of the data is up to you. Again, thanks for participating in this survey.
+数据的解读由你决定。再次感谢你参与本次调查。

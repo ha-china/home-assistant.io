@@ -10,16 +10,15 @@ comments: true
 categories:
 - Announcements
 ---
+我们开始使用 [Codenotary CAS](https://cas.codenotary.com/) 更新 Home Assistant 的内容信任机制。
 
-We started to update how Home Assistant does content trust using [Codenotary CAS](https://cas.codenotary.com/).
+借助内容信任，我们可以确保你的系统只运行由原作者发布的容器/软件。这里的作者可以是 Home Assistant 项目本身，也可以是例如附加组件开发者。这是一个重要的安全方面，因为它可以保护你的实例免于运行可能带有恶意性质的软件。内容信任会验证你下载、安装或升级的软件与其创建者发布的版本完全一致，并确保没有任何人在过程中篡改它。
 
-With content trust, we can ensure that your system only runs containers/software as released by the original author. The author, in this case, can be the Home Assistant project, but also, for example, an add-on developer. This is an important security aspect, as it protects your instance from running possibly malicious software. Content trust verifies that the software you download, install or upgrade is exactly the same as it was released by its creator and ensures nobody messed with it along the way.
+Codenotary CAS 构建在一种去中心化、密码学一致且可验证的数据库技术 [immudb](https://github.com/codenotary/immudb) 之上。它被用来存储所有这些受信任内容的签名。
 
-Codenotary CAS is built around a decentralized, cryptographically coherent and verifiable database technology called [immudb](https://github.com/codenotary/immudb). It is used to store all these trusted content signatures.
+借助 immudb，我们将能够自行托管部分受信任内容签名数据（我们目前还没有这样做）。它甚至可以作为 Home Assistant 附加组件提供，供用户在本地安装。需要了解的重要一点是，CAS 不会上传任何用户数据进行验证，所有操作都在本地完成，这正是我们喜欢的方式。
+当你安装或更新系统中已签名的部分时，它会检查 CAS 数据库，确保该镜像未被撤销（类似于 SSL 的 CRL），并验证下载内容（我们通过多个公共端点提供）与你系统刚刚下载的更新完全一致。
 
-With immudb we will be able to host parts of the trusted content signatures data ourselves (we don't do this yet). It could even be made available as a Home Assistant add-on that users can install locally. Important to know is that CAS does not upload any user data for verification, it’s all done locally, just the way we like it.
-When you install or update part of your system that is signed, it checks the CAS database to ensure that the image has not been revoked (similar to SSL with the CRL) and verifies that the download content, which we deliver over multiple public endpoints, is the same as the update that your system just has downloaded.
-
-While rolling out the new system we ran into some issues which caused users unable to install updates for ~12 hours on March 11; for which we want to apologize. Thanks to the help from Codenotary engineers we were able to get it fixed in a quick and orderly fashion.
+在推出新系统的过程中，我们遇到了一些问题，导致用户在 3 月 11 日约 12 小时内无法安装更新，对此我们深表歉意。多亏 Codenotary 工程师的帮助，我们得以快速、有序地解决了问题。
 
 Pascal

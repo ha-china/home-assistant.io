@@ -1,23 +1,23 @@
 ---
-description: Instructions on how to integrate WiiM devices into Home Assistant.
+description: 将 WiiM 设备集成到 Home Assistant 的说明。
 ha_domain: wiim
 ha_release: 2026.4
 ---
 
-The **WiiM** {% term integration %} allows you to control different [WiiM](https://www.wiimhome.com) devices from Home Assistant.
+**WiiM** {% term integration %} 允许您从 Home Assistant 控制不同的 [WiiM](https://www.wiimhome.com) 设备。
 
-## Use cases
+## 使用场景
 
-- Include WiiM players in Home Assistant media dashboards.
-- Start a favorite preset from an automation.
-- Synchronize multiple WiiM players with the standard media player grouping actions.
-- Use playback, volume, mute, and source state in automations.
+- 将 WiiM 播放器添加到 Home Assistant 媒体仪表盘中。
+- 通过自动化启动收藏的预设。
+- 使用标准媒体播放器分组动作同步多个 WiiM 播放器。
+- 在自动化中使用播放、音量、静音和音源状态。
 
-## Supported devices
+## 支持的设备
 
-The integration supports WiiM and Audio Pro speakers and streamers that advertise the `_linkplay._tcp.local.` zeroconf service and expose the WiiM UPnP/HTTP control interfaces on the local network.
+该集成支持通过 `_linkplay._tcp.local.` zeroconf 服务进行广播、并在本地网络上提供 WiiM UPnP/HTTP 控制接口的 WiiM 和 Audio Pro 音箱与流媒体播放器。
 
-The following WiiM devices are known to be supported:
+以下 WiiM 设备已知受支持：
 
 - WiiM Mini
 - WiiM Pro
@@ -32,52 +32,52 @@ The following WiiM devices are known to be supported:
 - WiiM CI MOD S
 - WiiM CI MOD A80
 
-Compatible Audio Pro devices using LinkPlay/WiiM firmware may also work when they expose the required zeroconf and local control interfaces. Other LinkPlay-based products are not guaranteed to be compatible.
+使用 LinkPlay/WiiM 固件的兼容 Audio Pro 设备，只要提供所需的 zeroconf 和本地控制接口，也可能正常工作。其他基于 LinkPlay 的产品不保证兼容。
 
-## Prerequisites
+## 前提条件
 
-- The WiiM device must be powered on and connected to the same local network as Home Assistant.
-- Home Assistant must have a valid internal URL configured so the device can send local UPnP event callbacks.
-- Local network discovery must allow mDNS/zeroconf traffic.
+- WiiM 设备必须已通电，并与 Home Assistant 连接到同一本地网络。
+- Home Assistant 必须配置了有效的内部 URL，以便设备能够发送本地 UPnP 事件回调。
+- 本地网络发现必须允许 mDNS/zeroconf 流量。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: The hostname or IP address of the WiiM device. You can find the device IP address in the WiiM app or your router.
+  description: WiiM 设备的主机名或 IP 地址。您可以在 WiiM 应用或路由器中找到设备的 IP 地址。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Media Player
+### 媒体播放器
 
-The media player entity gives you complete control over your WiiM device from Home Assistant. In addition to standard playback functionality, it offers:
+媒体播放器实体让您可以从 Home Assistant 完全控制 WiiM 设备。除了标准播放功能外，它还提供：
 
-- **Playback controls**: Control playback state, skip tracks, adjust volume, seek, select input sources, and set repeat or shuffle modes directly from the Home Assistant UI or automations.
+- **播放控制**：直接从 Home Assistant 界面或自动化中控制播放状态、跳过曲目、调节音量、跳转、选择输入音源，以及设置重复或随机播放模式。
 
-- **Multiroom Audio**: Seamlessly group multiple WiiM devices to create synchronized multiroom playback. Use the standard Home Assistant services: `media_player.join` and `media_player.unjoin`.
+- **多房间音频**：无缝将多个 WiiM 设备分组，实现同步的多房间播放。使用标准的 Home Assistant 服务：`media_player.join` 和 `media_player.unjoin`。
 
-- **Media Browsing**: Browse presets, playlists, and the device’s current playback queue, enabling dynamic selection of media from the Home Assistant interface.
+- **媒体浏览**：浏览预设、播放列表以及设备当前的播放队列，从而可以从 Home Assistant 界面动态选择媒体。
 
-### Audio output
+### 音频输出
 
-Devices with HTTP API support provide an **Audio Output** select entity. Use it to switch between the outputs reported by your device, such as Line Out or Optical Out. Available options depend on the device and its connected audio hardware.
+支持 HTTP API 的设备会提供一个**音频输出**（Audio Output）选择实体。使用它可以在设备报告的输出之间切换，例如 Line Out 或 Optical Out。可用选项取决于设备及其连接的音频硬件。
 
-The select updates when the device reports an output change, including changes made in the WiiM app. It continues to receive updates when the media player entity is disabled.
+当设备报告输出变化时（包括在 WiiM 应用中所做的更改），该选择实体也会更新。即使媒体播放器实体被禁用，它仍会继续接收更新。
 
-When the active output cannot be selected through this entity, its state is **Unknown**. If the device reports no selectable outputs, the entity is **Unavailable**.
+当当前输出无法通过此实体选择时，其状态为**未知**（Unknown）。如果设备未报告任何可选输出，则该实体为**不可用**（Unavailable）。
 
-## Examples
+## 示例
 
-### Play a preset on a schedule
+### 按计划播放预设
 
-Use the following Blueprint to play a selected WiiM preset every day at a configured time:
+使用以下蓝图（blueprint）每天在配置的时间播放选定的 WiiM 预设：
 
 {% blueprint_example blueprint="wiim/play_preset.yaml" %}
 
-### Play a preset
+### 播放预设
 
-Use the `media_player.play_media` action with a numeric preset ID:
+使用 `media_player.play_media` 动作并指定数字预设 ID：
 
 {% example %}
 action: |
@@ -89,7 +89,7 @@ action: |
     media_content_id: "1"
 {% endexample %}
 
-### Group two WiiM players
+### 将两个 WiiM 播放器分组
 
 {% example %}
 action: |
@@ -101,9 +101,9 @@ action: |
       - media_player.kitchen_wiim
 {% endexample %}
 
-### Select an audio output
+### 选择音频输出
 
-Use the `select.select_option` action with an option listed by your device's Audio Output entity:
+使用 `select.select_option` 动作，并选择设备的音频输出实体列出的选项之一：
 
 {% example %}
 action: |
@@ -114,35 +114,35 @@ action: |
     option: "Optical Out"
 {% endexample %}
 
-## Data updates
+## 数据更新
 
-WiiM updates are received locally through UPnP event subscriptions. Home Assistant also performs lightweight availability {% term polling %} every 60 seconds so the entity becomes unavailable if the device stops responding.
+WiiM 的更新通过 UPnP 事件订阅在本地接收。Home Assistant 还会每 60 秒执行一次轻量级的可用性 {% term polling %}，以便在设备停止响应时将实体标记为不可用。
 
-Playback metadata, volume, mute state, source, grouping state, and transport capabilities are refreshed from the device and reflected on the media player entity.
+播放元数据、音量、静音状态、音源、分组状态和传输控制能力会从设备刷新，并反映在媒体播放器实体上。
 
-## Known limitations
+## 已知限制
 
-- The integration only supports devices reachable on the local network.
-- Some playback sources expose limited transport capabilities, so next, previous, repeat, or shuffle controls may appear or disappear depending on the active source.
-- Direct URL playback and Home Assistant media source browsing require the device HTTP API to be available.
-- Authentication and cloud account features from the WiiM app are not used by this integration.
+- 该集成仅支持在本地网络上可访问的设备。
+- 某些播放音源提供的传输控制能力有限，因此下一曲、上一曲、重复或随机播放控件可能会根据当前音源出现或消失。
+- 直接 URL 播放和 Home Assistant 媒体源浏览需要设备的 HTTP API 可用。
+- 该集成不使用 WiiM 应用中的身份验证和云账户功能。
 
-## Troubleshooting
+## 故障排除
 
-### Device is not discovered
+### 未发现设备
 
-Check that the WiiM device and Home Assistant are on the same local network and that mDNS/zeroconf traffic is not blocked by the router, VLAN, firewall, or access point.
+请检查 WiiM 设备和 Home Assistant 是否在同一本地网络上，以及 mDNS/zeroconf 流量是否未被路由器、VLAN、防火墙或接入点阻止。
 
-### Entity is unavailable
+### 实体不可用
 
-Confirm the device is powered on and reachable from Home Assistant. If the device IP address changed and discovery does not update it automatically, use the integration reconfigure flow and enter the current host or IP address.
+请确认设备已通电并且可以从 Home Assistant 访问。如果设备的 IP 地址发生了变化且发现功能未自动更新，请使用集成的重新配置流程，输入当前的主机名或 IP 地址。
 
-### Playback controls are missing
+### 播放控件缺失
 
-Available media player features depend on the active source and the capabilities reported by the device. Try changing source or starting playback from the WiiM app, then refresh Home Assistant.
+可用的媒体播放器功能取决于当前音源以及设备报告的能力。请尝试更换音源或从 WiiM 应用开始播放，然后刷新 Home Assistant。
 
-## Removing the integration
+## 移除集成
 
-This integration follows the standard integration removal process; no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

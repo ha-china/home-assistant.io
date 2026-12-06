@@ -1,57 +1,56 @@
 ---
-description: Instructions on how to integrate a video feed (via FFmpeg) as a camera within Home Assistant.
+description: 关于如何将视频流（通过 FFmpeg）作为摄像头集成到 Home Assistant 中的说明。
 ha_release: 0.56
 ha_domain: yi
 ---
 
-The **Yi Home Cameras** {% term integration %} allows you to use [Yi Home Cameras](https://www.yitechnology.com/) within Home Assistant. Specifically, this platform supports the line of Yi Home Cameras that are based on the Hi3518e Chipset. This includes:
+**Yi Home 摄像头** {% term integration %}（集成）允许您在 Home Assistant 中使用 [Yi Home 摄像头](https://www.yitechnology.com/)。具体来说，此平台支持基于 Hi3518e 芯片组的 Yi Home 摄像头系列，包括：
 
 - Yi Home 17CN / 27US / 47US
 - Yi 1080p Home
 - Yi Dome
 - Yi 1080p Dome
 
-To successfully implement this platform, the Home Assistant host should be capable of multiple simultaneous reads. For every concurrent Home Assistant user, a connection will be made to the camera every 10 seconds. This should normally not be a problem.
+要成功实现此平台，Home Assistant 主机应能够支持多个同时读取。对于每个并发的 Home Assistant 用户，每 10 秒将建立一次与摄像头的连接。这通常不会成为问题。
 
-## Preparing the device
+## 准备设备
 
-### Installing alternative firmware
+### 安装替代固件
 
-To integrate the camera with Home Assistant, it is necessary to install a custom firmware on the device. Instructions for doing so can be found via the [yi-hack-v3 GitHub project](https://github.com/shadow-1/yi-hack-v3).
-If you have a 2019/2020 version camera use [yi-hack-MStar GitHub project](https://github.com/roleoroleo/yi-hack-MStar) or [yi-hack-Allwinner GitHub project](https://github.com/roleoroleo/yi-hack-Allwinner). In this case configure the cam as ONVIF and read the wiki for further details.
+要将摄像头与 Home Assistant 集成，必须在设备上安装自定义固件。相关操作说明可以通过 [yi-hack-v3 GitHub 项目](https://github.com/shadow-1/yi-hack-v3) 找到。
+如果您使用的是 2019/2020 版本的摄像头，请使用 [yi-hack-MStar GitHub 项目](https://github.com/roleoroleo/yi-hack-MStar) 或 [yi-hack-Allwinner GitHub 项目](https://github.com/roleoroleo/yi-hack-Allwinner)。在这种情况下，请将摄像头配置为 ONVIF，并阅读 wiki 了解更多详情。
 
-Once installed, please ensure that you have enabled FTP and Telnet on your device.
+安装完成后，请确保您已在设备上启用 FTP 和 Telnet。
 
 {% important %}
-Currently, version 0.1.4-beta2 of the custom firmware is the highest supported without having to make additional modifications. Firmwares higher than this version use [Pure-FTPd](https://www.pureftpd.org/project/pure-ftpd), which has a bug that prevents FFmpeg from correctly rendering video files. To use higher firmware versions you must also follow [this workaround](https://github.com/shadow-1/yi-hack-v3/issues/129#issuecomment-361723075) to revert back to ftpd.
+目前，自定义固件 0.1.4-beta2 版本是无需额外修改即可支持的最高版本。高于此版本的固件使用 [Pure-FTPd](https://www.pureftpd.org/project/pure-ftpd)，它存在一个导致 FFmpeg 无法正确渲染视频文件的错误。要使用更高版本的固件，您还必须按照[此解决方法](https://github.com/shadow-1/yi-hack-v3/issues/129#issuecomment-361723075)恢复为 ftpd。
 {% endimportant %}
 
 {% tip %}
-If you use a version higher than 0.1.4-beta2, you can simply solve the FTP issue by creating a symlink to `/tmp` in the `/home/yi-hack-v4` directory (the directory name can be different depending on the version which you use). For example, access the Yi camera via SSH and type command: `ln -s /tmp tmp`.
+如果您使用的版本高于 0.1.4-beta2，可以通过在 `/home/yi-hack-v4` 目录中创建一个指向 `/tmp` 的符号链接来轻松解决 FTP 问题（目录名称可能因您使用的版本而异）。例如，通过 SSH 访问 Yi 摄像头并输入命令：`ln -s /tmp tmp`。
 {% endtip %}
 
 {% important %}
-Raspbian users: don't forget to install FFmpeg support on your platform, otherwise, you'll not see video.
+Raspbian 用户：别忘了在您的平台上安装 FFmpeg 支持，否则您将看不到视频。
 {% endimportant %}
 
 {% tip %}
-Some alternative Yi firmwares enable an experimental RTSP server, which will allow you to connect to your camera via other Home Assistant camera platforms. However, this RTSP server disables the ability to use the supremely-useful Yi Home app. To maintain both Home Assistant compatibility _and_ the native app, this platform retrieves videos via FTP.
+一些替代的 Yi 固件启用了实验性的 RTSP 服务器，这将允许您通过其他 Home Assistant 摄像头平台连接到您的摄像头。但是，此 RTSP 服务器会导致无法使用非常实用的 Yi Home 应用。为了同时保持与 Home Assistant 的兼容性_以及_原生应用的使用，此平台通过 FTP 获取视频。
 {% endtip %}
 
-### Changing the FTP password
+### 修改 FTP 密码
 
-Once the custom firmware is installed, a password must be added to the FTP
-server. To do so:
+安装自定义固件后，必须为 FTP 服务器添加密码。操作步骤如下：
 
-1. Telnet into your camera: `telnet <IP ADDRESS>`.
-2. Enter `root` as the username and `<blank>` as the password.
-3. Type `passwd` and hit `<Enter>`.
-4. Enter your new password twice.
-5. Log out of Telnet.
+1. 通过 Telnet 连接到您的摄像头：`telnet <IP ADDRESS>`。
+2. 用户名输入 `root`，密码输入 `<blank>`。
+3. 输入 `passwd` 并按 `<Enter>`。
+4. 两次输入您的新密码。
+5. 退出 Telnet。
 
-## Configuring the platform
+## 配置平台
 
-To enable the platform, add the following lines to your`configuration.yaml` file:
+要启用此平台，请在您的`configuration.yaml`文件中添加以下行：
 
 ```yaml
 camera:
@@ -63,38 +62,38 @@ camera:
 
 {% configuration %}
 name:
-  description: A human-friendly name for the camera.
+  description: 摄像头的易于识别的名称。
   required: true
   type: string
 host:
-  description: The IP address or hostname of the camera.
+  description: 摄像头的 IP 地址或主机名。
   required: true
   type: string
 password:
-  description: The password for the FTP server running on the camera. Can be any string as the current firmware doesn't allow setting FTP passwords.
+  description: 摄像头上运行的 FTP 服务器的密码。可以是任意字符串，因为当前固件不允许设置 FTP 密码。
   required: true
   type: string
 path:
-  description: The path to the raw MP4 files.
+  description: 原始 MP4 文件的路径。
   required: false
   type: string
   default: /media/mmcblk0p1/record
 username:
-  description: The user that can access the FTP server.
+  description: 可以访问 FTP 服务器的用户。
   required: false
   type: string
   default: root
 ffmpeg_arguments:
-  description: Extra options to pass to `ffmpeg` (e.g., image quality or video filter options).
+  description: 传递给 `ffmpeg` 的额外选项（例如，图像质量或视频滤镜选项）。
   required: false
   type: string
 {% endconfiguration %}
 
-## Image quality
+## 图像质量
 
-Any option supported by [`ffmpeg` camera](/integrations/camera.ffmpeg/) can be utilized via the `ffmpeg_arguments` configuration parameter.
+[`ffmpeg` 摄像头](/integrations/camera.ffmpeg/)支持的任何选项都可以通过 `ffmpeg_arguments` 配置参数使用。
 
-One particularly useful adjustment deals with video size. Since Yi videos are fairly large (especially on the 1080p cameras), the following configuration will bring them down to a manageable size:
+一个特别有用的调整与视频大小有关。由于 Yi 视频文件相当大（尤其是在 1080p 摄像头上），以下配置可以将它们缩小到易于管理的大小：
 
 ```yaml
 camera:

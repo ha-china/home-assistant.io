@@ -1,6 +1,6 @@
 ---
-title: "Perfect Home Automation"
-description: "A breakdown of what the perfect home automation should consist of."
+title: "完美的家庭自动化"
+description: "剖析一个完美的家庭自动化应该由哪些部分组成。"
 date: 2016-01-19 00:20:00 -0800
 date_formatted: "January 19, 2016"
 author: Paulus Schoutsen
@@ -8,45 +8,45 @@ author_twitter: balloob
 categories: Internet-of-Things
 ---
 
-People often ask me about my vision for Home Assistant. Before I can describe where I want to go with Home Assistant, I should first talk about how home automation would look in my ideal world. This will be the aim of this post. I’m not going to focus on protocols, networks or specific hubs. That's all implementation details. Instead, this post will focus on what is most important: the interaction between the users and their home.
+人们经常问我对于 Home Assistant 的愿景。在能够描述我想把 Home Assistant 带向何方之前，我应该先谈谈在我理想的世界里，家庭自动化应该是什么样子。这将是本文的主题。我不会聚焦于协议、网络或特定的中枢设备。那些都只是实现细节。相反，本文将聚焦于最重要的东西：用户与其住宅之间的交互。
 
-### You should not have to adapt to technology.
+### 你不应该被迫去适应技术。
 
-When people start using home automation, they always experience home control first: being able to control devices in new ways using a phone or computer. They believe the future is now and their app will be their remote for their lives. They only focus on what they are getting, not on what they are losing. You install some light bulbs and all of a sudden you are no longer able to use the light switches. You'll arrive at home at night and have to pull out your phone, open the app, let it connect and finally you'll be able to turn on the light. All while turning the light on could have been a switch away.
+人们刚开始使用家庭自动化时，首先体验到的总是家居控制：能够用手机或电脑以全新的方式控制设备。他们相信未来已来，他们的应用将成为生活中万物的遥控器。他们只关注自己得到了什么，而不关注自己失去了什么。你装了一些灯泡，结果突然之间你就不能再使用墙壁开关了。你晚上回到家，不得不掏出手机、打开应用、等它连上，最后才能把灯打开。而开灯本来只需要按一下开关而已。
 
-Yes, you can solve this with presence detection. What if  your phone runs out of battery? You’ll have to resort to the switch again.
+是的，你可以通过存在检测来解决这个问题。可万一你的手机没电了呢？你就又得回到开关上。
 
-If you find that using your new home devices is cumbersome, the promise of home automation technology has failed you. Your lights should work with both a switch (or button) at the entrance of your room and via presence detection. Honestly, there are hardly any valid use cases for being able to control lights from your phone except for showing off.
+如果你发现使用这些新的家居设备很麻烦，那么家庭自动化技术对你的承诺就已经落空了。你的灯应该既能通过房间入口处的开关（或按钮）工作，也能通过存在检测工作。说实话，除了炫耀之外，几乎没有什么正当的使用场景需要你用手机来控制灯。
 <!--more-->
 
-### You are not the only user of your home automation.
+### 你并不是家庭自动化的唯一使用者。
 
-People tend to forget that they are not the only ones in their home. As the developer of your house you're enthusiastic about the possibilities and are willing to overlook flaws. Chances are very high that the other people in your household have different hobbies and just want to mind their own business.
+人们往往会忘记，自己并不是家里唯一的人。作为自己房子的开发者，你对各种可能性充满热情，也愿意忽略其中的缺陷。但很有可能，你家里的其他成员有着不同的爱好，只想安安静静地过自己的日子。
 
-This means that everything you automate has to work flawlessly. If you successfully manage to cause a response to some stimulus 90% of the time, you’re going to have a disproportionately poor experience 10% of the time.  A common automation that fits this pattern is to fade the lights when you start watching a movie or series in the living room. It only works if everyone is watching.
+这意味着你所自动化的一切都必须完美无瑕地运行。如果你成功做到在 90% 的情况下对某种刺激做出响应，那么在剩下 10% 的时间里，你获得的体验就会差得不成比例。符合这一模式的常见自动化场景是：当你在客厅开始看一部电影或剧集时，把灯光调暗。只有所有人都在一起看时，它才管用。
 
-### Limit the impact of false positives and negatives.
+### 限制误报和漏报的影响。
 
-With every automation, you always have to think: what will be the impact if it doesn’t work? Home automation is composed of many different systems by many different vendors that speak many different protocols: things will go wrong. It’s up to you to make sure that they have a limited impact when they fail. Ideally, devices should fall back to a pre-smart home experience. A Philips Hue bulb will act like a standard white light if turned on/off using a normal switch or when not connected to a hub. If things get worse when your system is out of order, your users will revolt. Take for example the Nest thermostat that [had a bug in the beginning of January][nest-bug] which caused it to stop heating the house, yikes!
+对于每一个自动化，你都必须思考：如果它不工作，会有什么影响？家庭自动化由许多不同厂商的许多不同系统组成，它们说着许多不同的协议：出问题是必然的。你要确保它们在失败时影响有限。理想情况下，设备应该降级回到智能家居出现之前的体验。飞利浦 Hue 灯泡如果通过普通开关开/关，或者未连接到中枢设备，就会表现得像一只标准的白光灯泡。如果你的系统出故障时情况变得更糟，你的用户就会造反。以 Nest 温控器为例，它[在一月初出现了一个缺陷][nest-bug]，导致它停止为房屋供暖，真是糟糕！
 
 [nest-bug]: http://www.nytimes.com/2016/01/14/fashion/nest-thermostat-glitch-battery-dies-software-freeze.html
 
-### The perfect app is no app.
+### 完美的应用就是没有应用。
 
-Home automation should blend with your current workflow, not replace it. For most devices, there is no faster way to control most devices than how you are already doing it today. Most of the time, the best app is no app. The only interface that can be more convenient, and is accessible for visitors of your home of all ages is a voice interface. The industry has realized this too and there are some major players focussing on voice interaction. Take Apple for example: the only way to control your HomeKit devices is with Siri.  Amazon has taken it one step further with the Amazon Echo, providing an always-listening connected speaker/microphone for the living room. I expect a lot more companies to join this segment in 2016.
+家庭自动化应该融入你现有的工作方式，而不是取代它。对于大多数设备而言，控制它们最快捷的方式莫过于你今天已经在用的方式。大多数时候，最好的应用就是没有应用。唯一可能更便捷、且对你家中各个年龄段的访客都可用的界面是语音界面。业界也意识到了这一点，一些主要玩家正在聚焦语音交互。以 Apple 为例：控制你的 HomeKit 设备的唯一方式就是用 Siri。Amazon 则更进一步，推出了 Amazon Echo，为客厅提供了一个始终在聆听的联网音箱/麦克风。我预计 2016 年会有更多公司加入这一领域。
 
-Voice interfaces are not perfect either. The speed at which you can issue commands is low because you have to wait for a response. There are also issues with the discoverability of commands, recognition of accents and dependency on the cloud for processing your voice. I believe that all but the first one are problems that are going to be solved eventually.
+语音界面也并非完美。你发出命令的速度很慢，因为你必须等待回应。此外还存在命令可发现性、口音识别以及语音处理依赖云端的问题。我相信除第一个之外，其他问题最终都会得到解决。
 
-This however doesn’t mean there isn’t a place for apps, there definitely is. They are perfectly well-suited for checking in while you’re away, browsing  the state changes of your house or making  the lights go all funky when there are kids visiting.
+然而这并不意味着应用没有一席之地，它们绝对有。它们非常适合在你外出时查看家中情况、浏览房屋的状态变化，或者在孩子来访时把灯光弄得花里胡哨。
 
-### Your system should run at home, not in the cloud.
+### 你的系统应该在家里运行，而不是在云端。
 
-The cloud is a magical thing. Somewhere in the world there are computers collecting the data that your house generates, testing them against your automation rules and sending commands back when needed.  The cloud will receive updates and improve itself over time so it is able to serve you better. Until it’s not. There are many reasons why your home might lose its connection to the cloud. The internet can stop working, an update might have gone wrong or the servers running the cloud crash.
+云是个神奇的东西。在世界某个地方，有计算机在收集你的房子产生的数据，用你的自动化规则来检验它们，并在需要时发回命令。云会接收更新并随时间不断自我改进，从而能更好地为你服务。直到它不再如此。你的家可能会因许多原因失去与云的连接。互联网可能中断，一次更新可能出错，或者运行云的服务器崩溃了。
 
-When this happens, your house should be able to keep functioning. The cloud should be treated as an extension to your smart home instead of running it. That way you’ll avoid awkward situations like when Amazon AWS was down and the [Amazon Echo stopped working][echo-crash].
+当这种情况发生时，你的房子应该能够继续运转。云应该被视为智能家居的延伸，而不是智能家居的运行者。这样你就能避免像 Amazon AWS 宕机、[Amazon Echo 停止工作][echo-crash]时那样的尴尬局面。
 
 [echo-crash]: http://www.zdnet.com/article/the-night-alexa-lost-her-mind/
 
-**Good home automation never annoys but is missed when it is not working.**
+**好的家庭自动化从不惹人烦，但在它不工作时却会让人想念。**
 
-*Thanks to Chris LaRose for this feedback and comments.*
+*感谢 Chris LaRose 提供的反馈和意见。*

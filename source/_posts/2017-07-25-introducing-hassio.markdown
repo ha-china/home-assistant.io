@@ -1,6 +1,6 @@
 ---
-title: "Introducing Hass.io"
-description: "The ultimate home automation hub has arrived."
+title: "Hass.io 正式发布"
+description: "终极家庭自动化中枢来了。"
 date: 2017-07-25 00:02:05 +0000
 date_formatted: "July 25, 2017"
 author: Paulus Schoutsen
@@ -9,61 +9,61 @@ categories: Announcements
 og_image: /images/default-social.png
 ---
 
-**TL;DR:** Today we're introducing [Hass.io]. Hass.io is an operating system that will take care of installing and updating Home Assistant, is managed from the Home Assistant UI, allows creating/restoring snapshots of your configuration and can easily be extended using [Hass.io add-ons][addons] including [Google Assistant] and [Let's Encrypt].
+**TL;DR：** 今天我们正式推出 [Hass.io]。Hass.io 是一个操作系统，它会负责安装和更新 Home Assistant，可以从 Home Assistant 的用户界面进行管理，支持创建/恢复配置快照，并且可以通过 [Hass.io 附加组件（add-on）][addons]（包括 [Google Assistant] 和 [Let's Encrypt]）轻松扩展。
 
 ----
 
-Home Assistant is 2 months away from being 4 years old. In that time the Internet of Things has really taken off and we've seen many new devices and services. We saw the introduction of voice assistants like Google Home and new standards like Apple HomeKit.
+Home Assistant 距离诞生四周年还有两个月。在这段时间里，物联网（Internet of Things）真正腾飞了，我们见证了许多新设备和新服务的出现，比如 Google Home 等语音助手的问世，以及 Apple HomeKit 等新标准的推出。
 
-Some things have been supported natively in Home Assistant, others have been integrated into Home Assistant via third party applications. All these moving parts caused our users to spend a lot of time maintaining their systems and applications instead of automating their homes.
+其中一些功能 Home Assistant 已经原生支持，另一些则通过第三方应用集成到 Home Assistant 中。这些繁杂的组件让用户不得不花费大量时间维护系统和应用，而不是专注于家庭自动化。
 
-So we decided to take a step back from day-to-day Home Assistant development and see if we could offer a solution that makes updating a breeze for our users. A solution that you can flash to your Raspberry Pi and no longer worry about. A solution that would still be local first and respect the user's privacy.
+于是我们决定暂时放下 Home Assistant 的日常开发，看看能否提供一个让用户轻松完成更新的解决方案。一个可以刷写到你的 Raspberry Pi 上、之后无需再操心的解决方案。一个依然以本地优先并尊重用户隐私的解决方案。
 
-And this is how [Pascal Vizeli] came up with Hass.io, an operating system based on [ResinOS] and [Docker]. Hass.io will take care of installing and updating Home Assistant, is managed from the Home Assistant UI, allows taking/restoring snapshots of your configuration and can easily be extended using [Hass.io add-ons][addons].
+这就是 [Pascal Vizeli] 提出 Hass.io 的缘由——一个基于 [ResinOS] 和 [Docker] 的操作系统。Hass.io 会负责安装和更新 Home Assistant，可以从 Home Assistant 的用户界面进行管理，支持创建/恢复配置快照，并且可以通过 [Hass.io 附加组件][addons]轻松扩展。
 
-To install add-ons, a user can browse the built-in add-on store and install, configure and update any available application. Want to turn your device into a Google Assistant or make your configuration accessible via Samba/Windows networking? Both are a couple of clicks away! ([Video demo - 38s, no audio][install-demo])
+要安装附加组件，用户可以浏览内置的附加组件商店，安装、配置和更新任何可用的应用。想把你的设备变成 Google Assistant，或者想通过 Samba/Windows 网络共享访问你的配置？两者都只需几次点击！([视频演示 - 38 秒，无声音][install-demo])
 
-At launch we have included a couple of [built-in add-ons][addons] like [Google Assistant], [Let's Encrypt] and [Duck DNS]. Besides our internal add-ons, it is also possible to create and share your own add-on repositories. During our beta period we've already seen some great add-ons being shared: [Homebridge][olivierg], [InfluxDB][bestlibre], [HASS Configurator][danielperna] and [AppDaemon][vkorn].
+发布时我们已内置了几个[附加组件][addons]，如 [Google Assistant]、[Let's Encrypt] 和 [Duck DNS]。除了我们的内部附加组件之外，你还可以创建并分享自己的附加组件仓库。在测试期间，我们已经看到一些很棒的附加组件被分享出来：[Homebridge][olivierg]、[InfluxDB][bestlibre]、[HASS Configurator][danielperna] 和 [AppDaemon][vkorn]。
 
-As we strongly believe in the openness of technology, we are releasing Hass.io as [open source] under the Apache 2.0 license. That way any user can make sure that the code that runs in their homes is secure and safe.
+由于我们坚信技术的开放性，我们以 Apache 2.0 许可证将 Hass.io 作为[开源项目]发布。这样，任何用户都可以确保在自己家中运行的代码是安全可靠的。
 
-- [Learn more about Hass.io][Hass.io]
-- [Install Hass.io][install]
-- [Available add-ons][addons]
+- [了解更多关于 Hass.io 的信息][Hass.io]
+- [安装 Hass.io][install]
+- [可用的附加组件][addons]
 
-_Some frequently asked questions are answered below in the read more section._
+_一些常见问题在下方"阅读更多"部分解答。_
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/XWPluWcYRMI" frameborder="0" allowfullscreen></iframe>
 </div>
 
-Hass.io has been built by [Pascal Vizeli], the UI has been made by [Paulus Schoutsen] and [BRUHAutomation] made the introduction video. Big thanks to [Resin.io] for building ResinOS and helping us get started with it. Also a big thanks to the community for early feedback, helping out with the documentation and add-on development ❤️
+Hass.io 由 [Pascal Vizeli] 构建，用户界面由 [Paulus Schoutsen] 制作，介绍视频由 [BRUHAutomation] 制作。特别感谢 [Resin.io] 构建 ResinOS 并帮助我们入门。也衷心感谢社区提供的早期反馈、文档协助以及附加组件开发 ❤️
 
 <!--more-->
 
-#### Will Hass.io be the only way to run Home Assistant?
+#### Hass.io 会成为运行 Home Assistant 的唯一方式吗？
 
-Hass.io is and will always be optional. You can still run Home Assistant wherever you can run Python.
+Hass.io 是可选的，并且永远都是可选的。你仍然可以在任何能运行 Python 的地方运行 Home Assistant。
 
-#### Which devices are supported at launch?
+#### 发布时支持哪些设备？
 
-Initially we support the Raspberry Pi 1, 2, 3 and Intel NUC. Advanced users can also [install Hass.io on a Linux server][advanced-install].
+最初我们支持 Raspberry Pi 1、2、3 和 Intel NUC。高级用户还可以[在 Linux 服务器上安装 Hass.io][advanced-install]。
 
-#### Can I install packages or scripts on the machine?
+#### 我可以在机器上安装软件包或脚本吗？
 
-No, this is not possible as we're using stateless Docker containers. To install a package you'll have to write a local add-on that interacts with Home Assistant. See [our tutorial][run-local].
+不可以，因为我们使用的是无状态的 Docker 容器。要安装软件包，你需要编写一个与 Home Assistant 交互的本地附加组件。参见[我们的教程][run-local]。
 
-#### Can I restore a snapshot on a different device?
+#### 我可以在另一台设备上恢复快照吗？
 
-Yes, any Hass.io snapshot can be restored on any device.
+可以，任何 Hass.io 快照都可以在任何设备上恢复。
 
-#### The Hass.io configuration panel contains powerful tools. Why is there no extra security besides the Home Assistant login?
+#### Hass.io 配置面板包含强大的工具。为什么除了 Home Assistant 登录之外没有额外的安全保护？
 
-This is in the works. We have already implemented [the backend](https://github.com/home-assistant/hassio/pull/41) and plan to release the UI soon.
+这项功能正在开发中。我们已经实现了[后端](https://github.com/home-assistant/hassio/pull/41)，并计划很快发布相应的用户界面。
 
-#### Is there a roadmap?
+#### 有路线图吗？
 
-We use [Pivotal Tracker] to track things that are in progress and what we might work on.
+我们使用 [Pivotal Tracker] 来跟踪正在进行的工作以及我们可能着手的事项。
 
 [Hass.io]: /hassio
 [install]: /hassio/installation

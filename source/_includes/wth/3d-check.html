@@ -1,15 +1,14 @@
 {%- comment -%}
-  Include before the "What the Heck?!" wordmark. When the browser can draw
-  the 3D wordmark from source/javascripts/wth/logo.js, this adds `wth-3d` to
-  the page, which keeps the CSS wordmark hidden until the 3D one replaces it.
-  That way, the flat text never flashes up first. Without JavaScript or
-  WebGL, the CSS wordmark shows straight away. logo.js removes `wth-3d` if
-  the 3D wordmark fails, and so does an error loading the script; add
-  `onerror="document.documentElement.classList.remove('wth-3d')"` to its
-  script tag. The 3D wordmark needs WebGL 2 with float color buffers, which
-  its sticker outline renders into; keep this check in step with
-  `supportsWebGL` in logo.js. Keep blank lines out of this file: the blog
-  header is placed inside Markdown.
+  在 "What the Heck?!" 字标之前引入。当浏览器能够通过
+  source/javascripts/wth/logo.js 绘制 3D 字标时，这会向页面添加
+  `wth-3d`，从而使 CSS 字标保持隐藏，直到 3D 字标将其取代。这样，
+  平面文字就绝不会先闪现出来。在没有 JavaScript 或 WebGL 的情况下，
+  CSS 字标会立即显示。如果 3D 字标绘制失败，logo.js 会移除
+  `wth-3d`；脚本加载出错时也是如此。请在其 script 标签上添加
+  `onerror="document.documentElement.classList.remove('wth-3d')"`。
+  3D 字标需要带有浮点颜色缓冲区的 WebGL 2，其贴纸轮廓会渲染到这些
+  缓冲区中；请让此检查与 logo.js 中的 `supportsWebGL` 保持同步。
+  请勿在此文件中留出空行：博客页眉会被放置在 Markdown 内部。
 {%- endcomment -%}
 <script>
   (function () {

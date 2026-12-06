@@ -10,68 +10,67 @@ categories:
 - Core
 og_image: /images/blog/2018-11-release-83/components.png
 ---
-
 <a href='/integrations/#version/0.83'><img src='/images/blog/2018-11-release-83/components.png' style='border: 0;box-shadow: none;'></a>
 
-It's release day! Today we're happy to release Home Assistant 0.83. If you might have noticed, this is using our new release schedule which evolves around releases on Wednesdays instead of Fridays (this one is one day late). It's the same 2-week release schedule as before, except that it has moved 5 days later.
+发布日到了！今天我们很高兴地发布 Home Assistant 0.83。您可能已经注意到，本次发布采用了新的发布计划，改为在周三而不是周五发布（这次晚了一天）。发布周期仍然是之前的两周，只是往后推迟了 5 天。
 
-So what's new? A LOT. First, a contributor milestone. This release the backend has 99 contributors. That means that in the last 2,5 weeks since the last release, 99 people have written code that is now part of Home Assistant. The frontend has another 15 contributors. It's amazing to see how as a community we can rally around building the best piece of home automation software out there and get it done.
+那么有什么新内容呢？非常多。首先是一个贡献者里程碑。本次发布后端有 99 位贡献者。这意味着在上次发布后的 2.5 周里，有 99 个人编写的代码现在已成为 Home Assistant 的一部分。前端还有另外 15 位贡献者。看到我们作为一个社区能够齐心协力打造出最好的家庭自动化软件并把它完成，真是令人惊叹。
 
-I want to give a shout out to [@MartinHjelmare] who is doing an amazing job going through PRs and helping out where possible. Good job! ✨
+我要特别感谢 [@MartinHjelmare]，他在审阅 PR 并在可能的地方提供帮助方面做得非常出色。干得好！✨
 
-Alright, time for some highlights. First is that thanks to [@pbalogh77], Fibaro Home Center hubs are now supported. If you had already invested in a Z-Wave network with Fibaro, you can now seamlessly integrate that into Home Assistant and combine it with all the other intgrations out there.
+好了，来看一些亮点。首先是，感谢 [@pbalogh77]，现在支持 Fibaro Home Center 集线器了。如果您已经在 Fibaro 的 Z-Wave 网络上投入过，现在可以将其无缝集成到 Home Assistant 中，并与其他所有集成结合使用。
 
-The second cool thing is that Google Assistant now supports locks. Locking is enabled by default, but if you want to support unlocking, you will need to go to the Home Assistant Link (formerly known as Home Assistant Cloud) settings to enable unlocking, or, if you're using the manual config, add `allow_unlock: true` to your config.
+第二个很酷的功能是 Google Assistant 现在支持锁了。上锁默认启用，但如果您想支持解锁，需要前往 Home Assistant Link（以前称为 Home Assistant Cloud）设置中启用解锁，或者如果您使用手动配置，请在配置中添加 `allow_unlock: true`。
 
 <p class='img'>
   <img src='/images/blog/2018-11-release-83/google-unlock.png' alt='Screenshot of the Google Assistant card on the cloud panel.'>
-  See what entities are exposed to Google and enable unlocking of locks.
+  查看哪些实体已暴露给 Google，并启用锁的解锁功能。
 </p>
 
-The frontend team hasn't sit still either. The extended release notes are [here](https://github.com/home-assistant/home-assistant-polymer/pull/2077) but the main highlight is the new shopping list card. [@iantrich] took the shopping list panel and shrunk it to the size of a Lovelace card.
+前端团队也没有闲着。详细的发布说明在[这里](https://github.com/home-assistant/home-assistant-polymer/pull/2077)，但主要的亮点是新的购物清单卡片。[@iantrich] 将购物清单面板缩小成了 Lovelace 卡片的尺寸。
 
-Oh and if you're into GPS tracking: [OwnTracks][OwnTracks docs] is a lot easier to get started with in this release. But if you really like all the data in the world: [@ludeeus] has added support for Traccar, including accompanying [Hass.io add-on](https://community.home-assistant.io/t/community-hass-io-add-on-traccar/81407?u=frenck) by [@frenck].
+哦，如果您对 GPS 追踪感兴趣：[OwnTracks][OwnTracks docs] 在这个版本中上手容易多了。但如果您真的想要所有数据：[@ludeeus] 添加了对 Traccar 的支持，包括由 [@frenck] 提供的配套 [Hass.io 附加组件](https://community.home-assistant.io/t/community-hass-io-add-on-traccar/81407?u=frenck)。
 
-Note, this release includes a migration to add an index to speed up the logbook queries. It might take a bit on first boot, please be patient.
+注意，此版本包含一项迁移，用于添加索引以加快日志簿查询速度。首次启动时可能需要一些时间，请耐心等待。
 
-## New Platforms
+## 新平台
 
-- Add Tautulli sensor platform ([@ludeeus] - [#17835]) ([sensor.tautulli docs]) (new-platform)
-- Implemented tplink_lte components and notify service via SMS ([@andtos90] - [#17111]) ([notify docs]) ([tplink_lte docs]) (new-platform)
-- Add Traccar device tracker ([@ludeeus] - [#18200]) ([device_tracker docs]) (new-platform)
-- Add support for Google Home device tracking ([@ludeeus] - [#18190]) ([device_tracker docs]) (new-platform)
-- Add Norwegian Public Transportation sensor (Ruter). ([@ludeeus] - [#18237]) (sensor.ruter docs) (new-platform)
-- Split out geofency with a component and platform. The geofency device_tracker platform no longer takes any configuration. The configuration needs to be applied to the component geofency instead. The platform will be automatically loaded with the component. ([@rohankapoorcom] - [#17933]) ([device_tracker docs]) ([geofency docs]) (breaking change) (new-platform)
-- Add support for Lupusec alarm control panel ([@majuss] - [#17691]) ([lupusec docs]) ([alarm_control_panel.lupusec docs]) ([binary_sensor.lupusec docs]) ([switch.lupusec docs]) (new-platform)
-- Add upload and download sensors and component for asuswrt ([@kennedyshead] - [#17757]) ([asuswrt docs]) ([device_tracker docs]) ([sensor.asuswrt docs]) (breaking change) (new-platform)
-- Add support for 17track.net package sensors ([@bachya] - [#18038]) ([sensor.seventeentrack docs]) (new-platform)
-- Add new launch sensor to keep track of space launches. ([@ludeeus] - [#18274]) ([sensor.launch_library docs]) (new-platform)
+- 添加 Tautulli 传感器平台 ([@ludeeus] - [#17835]) ([sensor.tautulli docs]) (new-platform)
+- 实现 tplink_lte 组件及通过短信的 notify 服务 ([@andtos90] - [#17111]) ([notify docs]) ([tplink_lte docs]) (new-platform)
+- 添加 Traccar 设备追踪器 ([@ludeeus] - [#18200]) ([device_tracker docs]) (new-platform)
+- 添加对 Google Home 设备追踪的支持 ([@ludeeus] - [#18190]) ([device_tracker docs]) (new-platform)
+- 添加挪威公共交通传感器（Ruter）。([@ludeeus] - [#18237]) (sensor.ruter docs) (new-platform)
+- 将 geofency 拆分为组件和平台。geofency device_tracker 平台不再接受任何配置。配置需要应用到 geofency 组件上。该平台将随组件自动加载。([@rohankapoorcom] - [#17933]) ([device_tracker docs]) ([geofency docs]) (breaking change) (new-platform)
+- 添加对 Lupusec 报警控制面板的支持 ([@majuss] - [#17691]) ([lupusec docs]) ([alarm_control_panel.lupusec docs]) ([binary_sensor.lupusec docs]) ([switch.lupusec docs]) (new-platform)
+- 为 asuswrt 添加上传和下载传感器及组件 ([@kennedyshead] - [#17757]) ([asuswrt docs]) ([device_tracker docs]) ([sensor.asuswrt docs]) (breaking change) (new-platform)
+- 添加对 17track.net 包裹传感器的支持 ([@bachya] - [#18038]) ([sensor.seventeentrack docs]) (new-platform)
+- 添加新的发射传感器以追踪太空发射。([@ludeeus] - [#18274]) ([sensor.launch_library docs]) (new-platform)
 - W800rf32 ([@horga83] - [#17920]) ([w800rf32 docs]) ([binary_sensor.w800rf32 docs]) (new-platform)
 - Srpenergy ([@briglx] - [#18036]) (new-platform)
-- Add support for sensors from Flu Near You ([@bachya] - [#18136]) ([sensor.flunearyou docs]) (new-platform)
-- Add niko-home-control support ([@legovaer] - [#18019]) ([light.niko_home_control docs]) (new-platform)
-- Readded climate.velbus ([@Cereal2nd] - [#18434]) ([velbus docs]) ([climate.velbus docs]) (new-platform)
-- Support for Fibaro HomeCenter hubs ([@pbalogh77] - [#17891] - [#18487]) ([fibaro docs]) ([binary_sensor.fibaro docs]) (new-platform)
-- Support for Point component ([@fredrike] - [#17466]) ([point docs]) ([binary_sensor.point docs]) ([sensor.point docs]) (new-platform)
-- Adds light switch platform ([@frenck] - [#18562]) ([light.switch docs]) (new-platform)
-- Add cloud pref for Google unlock ([@balloob] - [#18600]) ([cloud docs]) (new-platform)
-- Add support for Panasonic Blu-Ray players ([@u1f35c] - [#18541]) ([media_player.panasonic_bluray docs]) (new-platform)
+- 添加对 Flu Near You 传感器的支持 ([@bachya] - [#18136]) ([sensor.flunearyou docs]) (new-platform)
+- 添加 niko-home-control 支持 ([@legovaer] - [#18019]) ([light.niko_home_control docs]) (new-platform)
+- 重新添加 climate.velbus ([@Cereal2nd] - [#18434]) ([velbus docs]) ([climate.velbus docs]) (new-platform)
+- 支持 Fibaro HomeCenter 集线器 ([@pbalogh77] - [#17891] - [#18487]) ([fibaro docs]) ([binary_sensor.fibaro docs]) (new-platform)
+- 支持 Point 组件 ([@fredrike] - [#17466]) ([point docs]) ([binary_sensor.point docs]) ([sensor.point docs]) (new-platform)
+- 添加灯开关平台 ([@frenck] - [#18562]) ([light.switch docs]) (new-platform)
+- 添加 Google 解锁的云偏好设置 ([@balloob] - [#18600]) ([cloud docs]) (new-platform)
+- 添加对 Panasonic 蓝光播放器的支持 ([@u1f35c] - [#18541]) ([media_player.panasonic_bluray docs]) (new-platform)
 
-## Release 0.83.1 - November 29
+## 0.83.1 版本 - 11 月 29 日
 
-- Add websocket call for adding item to shopping-list ([@iantrich] - [#18623]) ([shopping_list docs])
-- Convert shopping-list update to WebSockets ([@iantrich] - [#18713]) ([shopping_list docs])
-- Legacy api fix ([@balloob] - [#18733]) ([http docs])
-- Fix logbook domain filter - alexa, homekit ([@cdce8p] - [#18790]) ([logbook docs])
-- Make auth backwards compat again ([@balloob] - [#18792])
-- Render the secret ([@balloob] - [#18793]) ([owntracks docs])
-- Fix race condition in group.set ([@balloob] - [#18796]) ([group docs])
-- BUGFIX: handle extra fan speeds. ([@marchingphoenix] - [#18799]) ([google_assistant docs])
-- Bumped py17track to 2.1.0 ([@bachya] - [#18804]) ([sensor.seventeentrack docs])
-- Remove self from update function in rainmachine ([@Danielhiversen] - [#18807]) ([binary_sensor.rainmachine docs])
-- Remove additional self from update function in RainMachine ([@bachya] - [#18810]) ([sensor.rainmachine docs])
-- Hotfix for crash with virtual devices ([@pbalogh77] - [#18808]) ([fibaro docs])
-- Use proper signals ([@balloob] - [#18613]) ([emulated_hue docs]) ([http docs])
+- 添加用于向购物清单添加条目的 websocket 调用 ([@iantrich] - [#18623]) ([shopping_list docs])
+- 将购物清单更新转换为 WebSockets ([@iantrich] - [#18713]) ([shopping_list docs])
+- 旧版 API 修复 ([@balloob] - [#18733]) ([http docs])
+- 修复日志簿域过滤器 - alexa、homekit ([@cdce8p] - [#18790]) ([logbook docs])
+- 使认证再次向后兼容 ([@balloob] - [#18792])
+- 渲染密钥 ([@balloob] - [#18793]) ([owntracks docs])
+- 修复 group.set 中的竞态条件 ([@balloob] - [#18796]) ([group docs])
+- BUGFIX：处理额外的风扇转速。([@marchingphoenix] - [#18799]) ([google_assistant docs])
+- 将 py17track 升级到 2.1.0 ([@bachya] - [#18804]) ([sensor.seventeentrack docs])
+- 移除 rainmachine 更新函数中的 self ([@Danielhiversen] - [#18807]) ([binary_sensor.rainmachine docs])
+- 移除 RainMachine 更新函数中多余的 self ([@bachya] - [#18810]) ([sensor.rainmachine docs])
+- 修复虚拟设备崩溃的热修复 ([@pbalogh77] - [#18808]) ([fibaro docs])
+- 使用正确的信号 ([@balloob] - [#18613]) ([emulated_hue docs]) ([http docs])
 
 [#18613]: https://github.com/home-assistant/home-assistant/pull/18613
 [#18623]: https://github.com/home-assistant/home-assistant/pull/18623
@@ -105,12 +104,12 @@ Note, this release includes a migration to add an index to speed up the logbook 
 [sensor.seventeentrack docs]: /integrations/seventeentrack
 [shopping_list docs]: /integrations/shopping_list/
 
-## Release 0.83.2 - November 30
+## 0.83.2 版本 - 11 月 30 日
 
-- Revert change to MQTT discovery_hash introduced in #18169 ([@emontnemery] - [#18763]) ([mqtt docs])
-- bump gtts-token to 1.1.3 ([@stonith] - [#18824]) ([tts docs])
-- Always set hass_user ([@balloob] - [#18844]) ([http docs])
-- Hotfix for Fibaro wall plug ([@pbalogh77] - [#18845]) ([light.fibaro docs])
+- 回滚 #18169 中引入的 MQTT discovery_hash 更改 ([@emontnemery] - [#18763]) ([mqtt docs])
+- 将 gtts-token 升级到 1.1.3 ([@stonith] - [#18824]) ([tts docs])
+- 始终设置 hass_user ([@balloob] - [#18844]) ([http docs])
+- Fibaro 墙插热修复 ([@pbalogh77] - [#18845]) ([light.fibaro docs])
 
 [#18763]: https://github.com/home-assistant/home-assistant/pull/18763
 [#18824]: https://github.com/home-assistant/home-assistant/pull/18824
@@ -125,15 +124,15 @@ Note, this release includes a migration to add an index to speed up the logbook 
 [mqtt docs]: /integrations/mqtt/
 [tts docs]: /integrations/tts/
 
-## Release 0.83.3 - December 3
+## 0.83.3 版本 - 12 月 3 日
 
-We had an issue where users that are still using the legacy auth for API access but not for UI access could end up with a legacy auth user without any permissions. If you run into this issue, we suggest to upgrade your scripts to use long lived access tokens, which offer the exact same functionality. Alternative is that you manually upgrade the legacy API user to be part of the admin group using [these instructions](https://github.com/home-assistant/home-assistant/pull/18922).
+我们遇到了一个问题：仍在使用旧版认证进行 API 访问但不用于 UI 访问的用户，可能会得到一个没有任何权限的旧版认证用户。如果您遇到此问题，我们建议将您的脚本升级为使用长期有效的访问令牌，它提供完全相同的功能。另一种方法是按照[这些说明](https://github.com/home-assistant/home-assistant/pull/18922)手动将旧版 API 用户升级为管理员组的成员。
 
-- bugfix: ensure the `google_assistant` component respects `allow_unlock` ([@ahayworth] - [#18874]) ([google_assistant docs])
-- Use capability of sensor if present to fix multisensor Wink devices ([@w1ll1am23] - [#18907]) ([wink docs])
-- Add users added via credentials to admin group too ([@balloob] - [#18922])
-- fix aioasuswrt sometimes return empty lists ([@kennedyshead] - [#18742]) ([sensor.asuswrt docs])
-- bump aioasuswrt version ([@kennedyshead] - [#18955]) ([asuswrt docs])
+- bugfix：确保 `google_assistant` 组件遵守 `allow_unlock` ([@ahayworth] - [#18874]) ([google_assistant docs])
+- 如果存在则使用传感器的能力来修复 Wink 多传感器设备 ([@w1ll1am23] - [#18907]) ([wink docs])
+- 将通过凭据添加的用户也加入管理员组 ([@balloob] - [#18922])
+- 修复 aioasuswrt 有时返回空列表的问题 ([@kennedyshead] - [#18742]) ([sensor.asuswrt docs])
+- 升级 aioasuswrt 版本 ([@kennedyshead] - [#18955]) ([asuswrt docs])
 
 [#18742]: https://github.com/home-assistant/home-assistant/pull/18742
 [#18874]: https://github.com/home-assistant/home-assistant/pull/18874
@@ -149,245 +148,245 @@ We had an issue where users that are still using the legacy auth for API access 
 [sensor.asuswrt docs]: /integrations/asuswrt
 [wink docs]: /integrations/wink/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议您使用上述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了此版本引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的更改
 
-- OwnTracks is now using config entries. To set it up, go to the configuration panel and configure it there. When configured and MQTT is available, will automatically listen there too. **You must remove the old device tracker before upgrading** ([@kirichkov] - [#17034]) ([@balloob] - [#18759]) ([owntracks docs]) (breaking change)
-- Removes melissa sensors (they should be state attributes as implemented in #18201) ([@kennedyshead] - [#18214]) ([melissa docs]) (breaking change)
-- Enable config flow for Luftdaten ([@fabaff] - [#17700]) ([luftdaten docs]) ([sensor.luftdaten docs]) (breaking change)
-- Update Neato states, actions and alerts based on Neato docs. The vacuum status attribute has new alerts and updated actions. ([@dshokouhi] - [#17353]) ([neato docs]) (breaking change)
-- Add services to set/update and cancel Nest ETA. Rename service set_mode to set_away_mode ([@schmittx] - [#17836]) ([nest docs]) (breaking change)
-- Split out geofency with a component and platform ([@rohankapoorcom] - [#17933]) ([device_tracker docs]) ([geofency docs]) (breaking change) (new-platform)
-- Add upload and download sensors and component for asuswrt ([@kennedyshead] - [#17757]) ([asuswrt docs]) ([device_tracker docs]) ([sensor.asuswrt docs]) (breaking change) (new-platform)
-- Show battery_level as a percent vs a decimal ([@chriskacerguis] - [#18328]) ([wirelesstag docs]) (breaking change)
-- Enable native support + ADB authentication for Fire TV ([@JeffLIrion] - [#17767]) ([media_player.firetv docs]) (breaking change)
-- Logbook speedup is now using the built-in entity filter modes. Means that  ([@jaxer] - [#18376]) (breaking change)
-- Template binary sensor will now fall back to manual updates only if we cannot extract the entity IDs to track from the templates ([@amelchio] - [#18573]) ([binary_sensor.template docs]) (breaking change)
-- Darksky: Expose missing conditions for day 0 forecast and append `_0` to the day 0 attributes: `precip_accumulation`, `temperature_high`, `temperature_low`, `apparent_temperature_high`, `apparent_temperature_low`, `precip_intensity_max`, `moon_phase`. ([@leppa] - [#18312]) ([sensor.darksky docs]) (breaking change)
-- Prefix all xiaomi_aqara events with "xiaomi_aqara". Please update your automations: `motion -> xiaomi_aqara.motion`, `click -> xiaomi_aqara.click`, `cube_action -> xiaomi_aqara.cube_action` ([@syssi] - [#17354]) ([binary_sensor.xiaomi_aqara docs]) (breaking change)
-- Change channel with play_media instead of select_source ([@ehendrix23] - [#18474]) ([media_player.directv docs]) (breaking change)
+- OwnTracks 现在使用配置条目。要进行设置，请前往配置面板并在那里进行配置。配置完成后，如果 MQTT 可用，也会自动在那里监听。**升级前必须移除旧的设备追踪器** ([@kirichkov] - [#17034]) ([@balloob] - [#18759]) ([owntracks docs]) (breaking change)
+- 移除 melissa 传感器（它们应该作为 #18201 中实现的状态属性）([@kennedyshead] - [#18214]) ([melissa docs]) (breaking change)
+- 为 Luftdaten 启用配置流程 ([@fabaff] - [#17700]) ([luftdaten docs]) ([sensor.luftdaten docs]) (breaking change)
+- 根据 Neato 文档更新 Neato 的状态、动作和警报。吸尘器状态属性有新的警报和更新的动作。([@dshokouhi] - [#17353]) ([neato docs]) (breaking change)
+- 添加设置/更新和取消 Nest ETA 的服务。将服务 set_mode 重命名为 set_away_mode ([@schmittx] - [#17836]) ([nest docs]) (breaking change)
+- 将 geofency 拆分为组件和平台 ([@rohankapoorcom] - [#17933]) ([device_tracker docs]) ([geofency docs]) (breaking change) (new-platform)
+- 为 asuswrt 添加上传和下载传感器及组件 ([@kennedyshead] - [#17757]) ([asuswrt docs]) ([device_tracker docs]) ([sensor.asuswrt docs]) (breaking change) (new-platform)
+- 将 battery_level 显示为百分比而不是小数 ([@chriskacerguis] - [#18328]) ([wirelesstag docs]) (breaking change)
+- 为 Fire TV 启用原生支持 + ADB 认证 ([@JeffLIrion] - [#17767]) ([media_player.firetv docs]) (breaking change)
+- 日志簿提速现在使用内置的实体过滤模式。意味着 ([@jaxer] - [#18376]) (breaking change)
+- 模板二进制传感器现在只有在我们无法从模板中提取要追踪的实体 ID 时，才会回退到手动更新 ([@amelchio] - [#18573]) ([binary_sensor.template docs]) (breaking change)
+- Darksky：暴露第 0 天预报中缺失的条件，并在第 0 天属性后追加 `_0`：`precip_accumulation`、`temperature_high`、`temperature_low`、`apparent_temperature_high`、`apparent_temperature_low`、`precip_intensity_max`、`moon_phase`。([@leppa] - [#18312]) ([sensor.darksky docs]) (breaking change)
+- 为所有 xiaomi_aqara 事件添加 "xiaomi_aqara" 前缀。请更新您的自动化：`motion -> xiaomi_aqara.motion`、`click -> xiaomi_aqara.click`、`cube_action -> xiaomi_aqara.cube_action` ([@syssi] - [#17354]) ([binary_sensor.xiaomi_aqara docs]) (breaking change)
+- 使用 play_media 而不是 select_source 来切换频道 ([@ehendrix23] - [#18474]) ([media_player.directv docs]) (breaking change)
 
-## Beta Fixes
+## 测试版修复
 
-- Rename sensor.launch to sensor.launch_library ([@ludeeus] - [#18337]) ([sensor.launch_library docs]) (beta fix)
-- Use asyncio Lock for fibaro light ([@pbalogh77] - [#18622]) ([light.fibaro docs]) (beta fix)
-- fixed wording that may confuse user ([@eliseomartelli] - [#18628]) (beta fix)
-- Updated webhook_register, version bump pypoint ([@fredrike] - [#18635]) ([point docs]) (beta fix)
-- Fix vol Dict -> dict ([@bramkragten] - [#18637]) ([lovelace docs]) (beta fix)
-- Set correct default offset ([@ludeeus] - [#18678]) (sensor.ruter docs) (beta fix)
-- Add permission checks to Rest API ([@balloob] - [#18639]) ([api docs]) ([http docs]) (beta fix)
-- Fix logbook filtering entities ([@balloob] - [#18721]) ([logbook docs]) (beta fix)
-- Async tests for owntracks device tracker ([@armills] - [#18681]) (beta fix)
-- OwnTracks Config Entry ([@balloob] - [#18759]) ([device_tracker docs]) ([owntracks docs]) (breaking change) (beta fix)
-- Default to on if logged in ([@balloob] - [#18766]) ([cloud docs]) (beta fix)
+- 将 sensor.launch 重命名为 sensor.launch_library ([@ludeeus] - [#18337]) ([sensor.launch_library docs]) (beta fix)
+- 为 fibaro 灯使用 asyncio Lock ([@pbalogh77] - [#18622]) ([light.fibaro docs]) (beta fix)
+- 修复了可能让用户困惑的措辞 ([@eliseomartelli] - [#18628]) (beta fix)
+- 更新 webhook_register，升级 pypoint 版本 ([@fredrike] - [#18635]) ([point docs]) (beta fix)
+- 修复 vol Dict -> dict ([@bramkragten] - [#18637]) ([lovelace docs]) (beta fix)
+- 设置正确的默认偏移量 ([@ludeeus] - [#18678]) (sensor.ruter docs) (beta fix)
+- 为 Rest API 添加权限检查 ([@balloob] - [#18639]) ([api docs]) ([http docs]) (beta fix)
+- 修复日志簿过滤实体的问题 ([@balloob] - [#18721]) ([logbook docs]) (beta fix)
+- owntracks 设备追踪器的异步测试 ([@armills] - [#18681]) (beta fix)
+- OwnTracks 配置条目 ([@balloob] - [#18759]) ([device_tracker docs]) ([owntracks docs]) (breaking change) (beta fix)
+- 已登录时默认为开启 ([@balloob] - [#18766]) ([cloud docs]) (beta fix)
 
-## All changes
+## 所有更改
 
-- Add support for various load level devices ([@rafale77] - [#18161]) ([zha docs])
-- Add Tautulli sensor platform ([@ludeeus] - [#17835]) ([sensor.tautulli docs]) (new-platform)
-- Add option to manually specify device detection method ([@heytensai] - [#17852]) ([device_tracker docs])
-- Rename huawei_lte.py to test_huawei_lte.py ([@tjorim] - [#18170])
-- Improve netgear_lte logging when unconnected ([@amelchio] - [#18163]) ([netgear_lte docs])
-- XMPP HTTP upload ([@flowolf] - [#17426]) ([notify docs])
-- Update Coinbase icons ([@tjorim] - [#18172]) ([sensor.coinbase docs])
-- Added AU (Australia) ([@troykelly] - [#18183]) ([sensor.waze_travel_time docs])
-- Upgrade toonlib to 1.1.3 ([@fabaff] - [#18189]) ([toon docs])
-- Update python-openzwave to 0.4.11 ([@rafale77] - [#18160]) ([zwave docs])
-- Refactor mysensors message handling ([@MartinHjelmare] - [#17214]) ([mysensors docs])
-- Fix temperature interval Thermostat HomeKit ([@cdce8p] - [#18192]) ([homekit docs])
-- Add more type hints to helpers ([@scop] - [#18196])
-- Implemented tplink_lte components and notify service via SMS ([@andtos90] - [#17111]) ([notify docs]) ([tplink_lte docs]) (new-platform)
-- Add destination and icon ([@Dav0815] - [#18210]) ([sensor.transport_nsw docs])
-- Webhook names ([@balloob] - [#18206])
-- Add Traccar device tracker ([@ludeeus] - [#18200]) ([device_tracker docs]) (new-platform)
-- Turn off not cancellable scripts automatically HomeKit ([@quthla] - [#17793]) ([homekit docs])
-- add service to reconnect the bot ([@hobbypunk90] - [#18142]) ([hangouts docs])
-- Bump version of pywemo to 0.4.29 ([@sqldiablo] - [#18217]) ([wemo docs])
-- Removes melissa sensors (they should be state attributes as implemented in #18201) ([@kennedyshead] - [#18214]) ([melissa docs]) (breaking change)
-- Remove unrelated scripts ([@balloob] - [#18219])
-- Add available property to DirecTV ([@ehendrix23] - [#18168]) ([media_player.directv docs])
-- deCONZ - reflect hub status on entities ([@Kane610] - [#18106]) ([deconz docs]) ([binary_sensor.deconz docs]) ([cover.deconz docs]) ([light.deconz docs]) ([scene.deconz docs]) ([sensor.deconz docs]) ([switch.deconz docs])
-- Ignore duplicate state changes GarageDoor HomeKit ([@cdce8p] - [#18149]) ([homekit docs])
-- Activate kodi media player progress bar ([@vetegrodd] - [#17626]) ([media_player.kodi docs])
-- Duplicate entities on discovery ([@ehendrix23] - [#18074]) ([media_player.directv docs])
-- Mill room temp ([@Danielhiversen] - [#18203]) ([climate.mill docs])
-- Add scenes as switches HomeKit ([@quthla] - [#17799]) ([homekit docs]) (new-feature)
-- Improve debug log information ([@ehendrix23] - [#18230]) ([sensor.statistics docs])
-- Tibber login validate ([@Danielhiversen] - [#18235]) ([tibber docs])
-- Add Xiaomi Smartmi Fresh Air System support ([@syssi] - [#18097]) ([fan.xiaomi_miio docs])
-- Elk-M1 fixes ([@gwww] - [#18154]) ([elkm1 docs])
-- Lovelace: Duplicate ID check on load config + caching ([@bramkragten] - [#18152]) ([lovelace docs])
-- deCONZ - manual input fallback in config flow ([@Kane610] - [#18116]) ([deconz docs])
-- Fix IOLinc sensor ([@teharris1] - [#18250]) ([insteon docs]) ([binary_sensor.insteon docs])
-- Add support for locks in google assistant component ([@ahayworth] - [#18233]) ([cloud docs]) ([google_assistant docs])
-- Add workaround to use notification state for zwave lock state ([@mtreinish] - [#17386]) ([zwave docs]) ([lock.zwave docs])
-- Add season icons ([@tjorim] - [#18221]) ([sensor.season docs])
-- docstring fix ([@smurfix] - [#18257])
-- Report *which* component didn't return a bool ([@smurfix] - [#18258])
-- Fritz keepalive ([@akloeckner] - [#18155]) ([sensor.fritzbox_callmonitor docs])
-- Add additional property to HomeKitSwitch to show whether the Homekit outlet is in use ([@drndos] - [#17448]) ([switch.homekit_controller docs])
-- Add support for Google Home device tracking ([@ludeeus] - [#18190]) ([device_tracker docs]) (new-platform)
-- Correct expose_by_default interaction with expose_domains ([@glentakahashi] - [#17745]) ([google_assistant docs])
+- 添加对各种负载级别设备的支持 ([@rafale77] - [#18161]) ([zha docs])
+- 添加 Tautulli 传感器平台 ([@ludeeus] - [#17835]) ([sensor.tautulli docs]) (new-platform)
+- 添加手动指定设备检测方法的选项 ([@heytensai] - [#17852]) ([device_tracker docs])
+- 将 huawei_lte.py 重命名为 test_huawei_lte.py ([@tjorim] - [#18170])
+- 改进 netgear_lte 未连接时的日志记录 ([@amelchio] - [#18163]) ([netgear_lte docs])
+- XMPP HTTP 上传 ([@flowolf] - [#17426]) ([notify docs])
+- 更新 Coinbase 图标 ([@tjorim] - [#18172]) ([sensor.coinbase docs])
+- 添加 AU（澳大利亚）([@troykelly] - [#18183]) ([sensor.waze_travel_time docs])
+- 将 toonlib 升级到 1.1.3 ([@fabaff] - [#18189]) ([toon docs])
+- 将 python-openzwave 更新到 0.4.11 ([@rafale77] - [#18160]) ([zwave docs])
+- 重构 mysensors 消息处理 ([@MartinHjelmare] - [#17214]) ([mysensors docs])
+- 修复 Thermostat HomeKit 的温度间隔 ([@cdce8p] - [#18192]) ([homekit docs])
+- 为辅助元素添加更多类型提示 ([@scop] - [#18196])
+- 实现 tplink_lte 组件及通过短信的 notify 服务 ([@andtos90] - [#17111]) ([notify docs]) ([tplink_lte docs]) (new-platform)
+- 添加目的地和图标 ([@Dav0815] - [#18210]) ([sensor.transport_nsw docs])
+- Webhook 名称 ([@balloob] - [#18206])
+- 添加 Traccar 设备追踪器 ([@ludeeus] - [#18200]) ([device_tracker docs]) (new-platform)
+- HomeKit 自动关闭不可取消的脚本 ([@quthla] - [#17793]) ([homekit docs])
+- 添加重新连接机器人的服务 ([@hobbypunk90] - [#18142]) ([hangouts docs])
+- 将 pywemo 版本升级到 0.4.29 ([@sqldiablo] - [#18217]) ([wemo docs])
+- 移除 melissa 传感器（它们应该作为 #18201 中实现的状态属性）([@kennedyshead] - [#18214]) ([melissa docs]) (breaking change)
+- 移除无关的脚本 ([@balloob] - [#18219])
+- 为 DirecTV 添加 available 属性 ([@ehendrix23] - [#18168]) ([media_player.directv docs])
+- deCONZ - 在实体上反映集线器状态 ([@Kane610] - [#18106]) ([deconz docs]) ([binary_sensor.deconz docs]) ([cover.deconz docs]) ([light.deconz docs]) ([scene.deconz docs]) ([sensor.deconz docs]) ([switch.deconz docs])
+- 忽略 GarageDoor HomeKit 的重复状态更改 ([@cdce8p] - [#18149]) ([homekit docs])
+- 激活 kodi 媒体播放器进度条 ([@vetegrodd] - [#17626]) ([media_player.kodi docs])
+- 发现时出现重复实体 ([@ehendrix23] - [#18074]) ([media_player.directv docs])
+- Mill 房间温度 ([@Danielhiversen] - [#18203]) ([climate.mill docs])
+- 将场景作为开关添加到 HomeKit ([@quthla] - [#17799]) ([homekit docs]) (new-feature)
+- 改进调试日志信息 ([@ehendrix23] - [#18230]) ([sensor.statistics docs])
+- Tibber 登录验证 ([@Danielhiversen] - [#18235]) ([tibber docs])
+- 添加对小米 Smartmi 新风系统的支持 ([@syssi] - [#18097]) ([fan.xiaomi_miio docs])
+- Elk-M1 修复 ([@gwww] - [#18154]) ([elkm1 docs])
+- Lovelace：加载配置时的重复 ID 检查 + 缓存 ([@bramkragten] - [#18152]) ([lovelace docs])
+- deCONZ - 配置流程中的手动输入回退 ([@Kane610] - [#18116]) ([deconz docs])
+- 修复 IOLinc 传感器 ([@teharris1] - [#18250]) ([insteon docs]) ([binary_sensor.insteon docs])
+- 在 google assistant 组件中添加对锁的支持 ([@ahayworth] - [#18233]) ([cloud docs]) ([google_assistant docs])
+- 添加使用通知状态作为 zwave 锁状态的变通方法 ([@mtreinish] - [#17386]) ([zwave docs]) ([lock.zwave docs])
+- 添加季节图标 ([@tjorim] - [#18221]) ([sensor.season docs])
+- docstring 修复 ([@smurfix] - [#18257])
+- 报告*哪个*组件没有返回布尔值 ([@smurfix] - [#18258])
+- Fritz 保活 ([@akloeckner] - [#18155]) ([sensor.fritzbox_callmonitor docs])
+- 为 HomeKitSwitch 添加额外属性以显示 Homekit 插座是否正在使用 ([@drndos] - [#17448]) ([switch.homekit_controller docs])
+- 添加对 Google Home 设备追踪的支持 ([@ludeeus] - [#18190]) ([device_tracker docs]) (new-platform)
+- 修正 expose_by_default 与 expose_domains 的交互 ([@glentakahashi] - [#17745]) ([google_assistant docs])
 - Melissa state_attributes ([@kennedyshead] - [#18201]) ([climate.melissa docs])
-- Support eco mode option on Ziggo Mediabox XL ([@4lloyd] - [#17990]) ([media_player.ziggo_mediabox_xl docs])
-- Add attributes of ARP table ([@akloeckner] - [#17987]) ([device_tracker docs])
-- Add input_boolean reporting to Prometheus ([@TFenby] - [#17966]) ([prometheus docs])
-- Add Xiaomi Air Purifier 2s support ([@syssi] - [#18260]) ([fan.xiaomi_miio docs])
-- Allow alexa to simply turn on and off climate components. ([@Parlane] - [#16989]) ([alexa docs])
-- Enable config flow for Luftdaten ([@fabaff] - [#17700]) ([luftdaten docs]) ([sensor.luftdaten docs]) (breaking change)
-- Adding current_humidity to attributes if its not None. ([@kennedyshead] - [#18261]) ([climate docs])
-- Add iAlarm "triggered" support ([@RyuzakiKK] - [#18263])
-- Add support for switches in homekit controller ([@drndos] - [#17916]) ([homekit_controller docs])
-- Move more MQTT platforms to config entries ([@emontnemery] - [#18180]) ([lock docs]) ([mqtt docs]) ([light.mqtt_json docs]) ([lock.mqtt docs])
-- Switch OwnTracks HTTP to use webhook component ([@kirichkov] - [#17034]) ([device_tracker docs]) (breaking change)
-- Update Neato states, actions and alerts based on Neato docs ([@dshokouhi] - [#17353]) ([neato docs]) (breaking change)
-- Add services to set/update and cancel Nest ETA ([@schmittx] - [#17836]) ([nest docs]) (breaking change)
-- Normalize MAC addresses ([@balloob] - [#16916])
-- HmIP thermostat fix with operations ([@pvizeli] - [#18068]) ([climate.homematic docs])
-- Update PR checklist with commented out code check ([@armills] - [#18272])
-- Add Norwegian Public Transportation sensor (Ruter). ([@ludeeus] - [#18237]) (sensor.ruter docs) (new-platform)
-- Split out geofency with a component and platform ([@rohankapoorcom] - [#17933]) ([device_tracker docs]) ([geofency docs]) (breaking change) (new-platform)
-- Use async_add_executor_job at the xiaomi_miio platforms ([@syssi] - [#18294]) ([device_tracker docs]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([sensor.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
-- Remove skipped device tracker tests ([@armills] - [#18291])
-- Update litejet automation tests to async ([@armills] - [#18287])
-- Update manual ACP tests to async ([@armills] - [#18289])
-- Update input component tests to async ([@armills] - [#18290])
-- Darksky: Add icon to summary sensors ([@leppa] - [#18275]) ([sensor.darksky docs])
-- Add support for Lupusec alarm control panel ([@majuss] - [#17691]) ([lupusec docs]) ([alarm_control_panel.lupusec docs]) ([binary_sensor.lupusec docs]) ([switch.lupusec docs]) (new-platform)
-- Improve version sensor ([@tjorim] - [#18292])
-- Upgrade hdate to 0.7.5 ([@tsvi] - [#18296]) ([sensor.jewish_calendar docs])
-- Add SUPPORT_SEEK for DLNA DMR devices + now (better) providing media_image_url for DLNA DMR devices ([@StevenLooman] - [#18157]) ([upnp docs]) ([media_player.dlna_dmr docs])
-- Add upload and download sensors and component for asuswrt ([@kennedyshead] - [#17757]) ([asuswrt docs]) ([device_tracker docs]) ([sensor.asuswrt docs]) (breaking change) (new-platform)
-- Update pyruter to 1.1.0 to be able to reuse aiohttp session. ([@ludeeus] - [#18310]) (sensor.ruter docs)
-- Make flux switch async ([@jawilson] - [#18277]) ([switch.flux docs])
-- Add support for 17track.net package sensors ([@bachya] - [#18038]) ([sensor.seventeentrack docs]) (new-platform)
-- Added optional precision configuration option to generic_thermostat. ([@partofthething] - [#18317]) ([climate.generic_thermostat docs])
-- System groups ([@balloob] - [#18303])
-- Doc fix: a circular dependency does not raise an error. ([@smurfix] - [#18298])
-- Add new launch sensor to keep track of space launches. ([@ludeeus] - [#18274]) ([sensor.launch_library docs]) (new-platform)
+- 支持 Ziggo Mediabox XL 的 eco 模式选项 ([@4lloyd] - [#17990]) ([media_player.ziggo_mediabox_xl docs])
+- 添加 ARP 表的属性 ([@akloeckner] - [#17987]) ([device_tracker docs])
+- 为 Prometheus 添加 input_boolean 报告 ([@TFenby] - [#17966]) ([prometheus docs])
+- 添加对小米空气净化器 2s 的支持 ([@syssi] - [#18260]) ([fan.xiaomi_miio docs])
+- 允许 alexa 直接开关空调组件。([@Parlane] - [#16989]) ([alexa docs])
+- 为 Luftdaten 启用配置流程 ([@fabaff] - [#17700]) ([luftdaten docs]) ([sensor.luftdaten docs]) (breaking change)
+- 如果 current_humidity 不为 None，则将其添加到属性中。([@kennedyshead] - [#18261]) ([climate docs])
+- 添加 iAlarm "triggered" 支持 ([@RyuzakiKK] - [#18263])
+- 在 homekit controller 中添加对开关的支持 ([@drndos] - [#17916]) ([homekit_controller docs])
+- 将更多 MQTT 平台迁移到配置条目 ([@emontnemery] - [#18180]) ([lock docs]) ([mqtt docs]) ([light.mqtt_json docs]) ([lock.mqtt docs])
+- 将 OwnTracks HTTP 切换为使用 webhook 组件 ([@kirichkov] - [#17034]) ([device_tracker docs]) (breaking change)
+- 根据 Neato 文档更新 Neato 的状态、动作和警报 ([@dshokouhi] - [#17353]) ([neato docs]) (breaking change)
+- 添加设置/更新和取消 Nest ETA 的服务 ([@schmittx] - [#17836]) ([nest docs]) (breaking change)
+- 规范化 MAC 地址 ([@balloob] - [#16916])
+- HmIP 恒温器操作修复 ([@pvizeli] - [#18068]) ([climate.homematic docs])
+- 在 PR 检查清单中添加注释掉的代码检查 ([@armills] - [#18272])
+- 添加挪威公共交通传感器（Ruter）。([@ludeeus] - [#18237]) (sensor.ruter docs) (new-platform)
+- 将 geofency 拆分为组件和平台 ([@rohankapoorcom] - [#17933]) ([device_tracker docs]) ([geofency docs]) (breaking change) (new-platform)
+- 在 xiaomi_miio 平台使用 async_add_executor_job ([@syssi] - [#18294]) ([device_tracker docs]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([sensor.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
+- 移除跳过的设备追踪器测试 ([@armills] - [#18291])
+- 将 litejet 自动化测试更新为异步 ([@armills] - [#18287])
+- 将手动 ACP 测试更新为异步 ([@armills] - [#18289])
+- 将 input 组件测试更新为异步 ([@armills] - [#18290])
+- Darksky：为概要传感器添加图标 ([@leppa] - [#18275]) ([sensor.darksky docs])
+- 添加对 Lupusec 报警控制面板的支持 ([@majuss] - [#17691]) ([lupusec docs]) ([alarm_control_panel.lupusec docs]) ([binary_sensor.lupusec docs]) ([switch.lupusec docs]) (new-platform)
+- 改进版本传感器 ([@tjorim] - [#18292])
+- 将 hdate 升级到 0.7.5 ([@tsvi] - [#18296]) ([sensor.jewish_calendar docs])
+- 为 DLNA DMR 设备添加 SUPPORT_SEEK + 现在（更好地）为 DLNA DMR 设备提供 media_image_url ([@StevenLooman] - [#18157]) ([upnp docs]) ([media_player.dlna_dmr docs])
+- 为 asuswrt 添加上传和下载传感器及组件 ([@kennedyshead] - [#17757]) ([asuswrt docs]) ([device_tracker docs]) ([sensor.asuswrt docs]) (breaking change) (new-platform)
+- 将 pyruter 更新到 1.1.0 以便复用 aiohttp 会话。([@ludeeus] - [#18310]) (sensor.ruter docs)
+- 将 flux 开关改为异步 ([@jawilson] - [#18277]) ([switch.flux docs])
+- 添加对 17track.net 包裹传感器的支持 ([@bachya] - [#18038]) ([sensor.seventeentrack docs]) (new-platform)
+- 为 generic_thermostat 添加可选的精度配置选项。([@partofthething] - [#18317]) ([climate.generic_thermostat docs])
+- 系统组 ([@balloob] - [#18303])
+- 文档修复：循环依赖不会引发错误。([@smurfix] - [#18298])
+- 添加新的发射传感器以追踪太空发射。([@ludeeus] - [#18274]) ([sensor.launch_library docs]) (new-platform)
 - W800rf32 ([@horga83] - [#17920]) ([w800rf32 docs]) ([binary_sensor.w800rf32 docs]) (new-platform)
 - Srpenergy ([@briglx] - [#18036]) (new-platform)
-- Restrict recorder query to include max age ([@ehendrix23] - [#18231]) ([sensor.statistics docs])
-- Add support for sensors from Flu Near You ([@bachya] - [#18136]) ([sensor.flunearyou docs]) (new-platform)
-- Rename sensor.launch to sensor.launch_library ([@ludeeus] - [#18337]) ([sensor.launch_library docs]) (beta fix)
-- Switchmate library update ([@Danielhiversen] - [#18336]) ([switch.switchmate docs])
-- bump total connect client to 0.22 ([@uchagani] - [#18344]) ([alarm_control_panel.totalconnect docs])
-- Update credstash.py ([@iamtpage] - [#18349])
-- Update HAP-python to 2.4.0 ([@cdce8p] - [#18355]) ([homekit docs])
-- add heartbeat support to mysensors ([@inetAnt] - [#18359]) ([mysensors docs])
-- Upgrade pytest and pytest-sugar ([@scop] - [#18338])
-- Show battery_level as a percent vs a decimal ([@chriskacerguis] - [#18328]) ([wirelesstag docs]) (breaking change)
-- Better error handling in Tibber ([@Danielhiversen] - [#18363]) ([tibber docs]) ([sensor.tibber docs])
-- Upgrade async_upnp_client to 0.13.2 ([@StevenLooman] - [#18377]) ([upnp docs]) ([media_player.dlna_dmr docs])
-- Add more type hints to helpers ([@scop] - [#18350])
-- Return color information in Alexa Smart Home response ([@jackwilsdon] - [#18368]) ([alexa docs])
-- Fix and improvment of Swiss Hydrological Data component ([@Bouni] - [#17166]) ([sensor.swiss_hydrological_data docs])
-- Fixed misspellings in some of the Pollen sensor names ([@bachya] - [#18382]) ([sensor.pollen docs])
-- Google assistant enable fan speed controls ([@marchingphoenix] - [#18373]) ([google_assistant docs])
-- Discord - Minor bugfixes ([@sqldiablo] - [#18385]) ([notify docs])
-- Update waze_travel_time.py ([@hmmbob] - [#18399]) ([sensor.waze_travel_time docs])
-- Bumping aioasuswrt ([@kennedyshead] - [#18400]) ([asuswrt docs])
-- Filter Coinbase account wallets ([@tjorim] - [#18167]) ([coinbase docs])
-- Update pynello to 2.0.2 ([@ultrara1n] - [#18402]) ([lock.nello docs])
-- Add niko-home-control support ([@legovaer] - [#18019]) ([light.niko_home_control docs]) (new-platform)
-- Add support for keypad keypress ([@gwww] - [#18393]) ([elkm1 docs]) ([sensor.elkm1 docs])
-- Use existing constant ([@fabaff] - [#18408]) ([weather.ecobee docs])
-- Bumps pytile to 2.0.5 ([@bachya] - [#18395]) ([device_tracker docs])
-- Daikin fixes ([@fredrike] - [#18415]) ([daikin docs]) ([climate.daikin docs])
-- Sense will not list removed devices ([@kbickar] - [#18410]) ([binary_sensor.sense docs])
-- Fix smhi docstrings ([@fabaff] - [#18414]) ([smhi docs]) ([weather.smhi docs])
-- Avg price for tibber sensor ([@Danielhiversen] - [#18426]) ([sensor.tibber docs])
-- Bumping aioasuswrt ([@kennedyshead] - [#18427]) ([asuswrt docs])
-- Fixes issue for returning the correct docker version. ([@ludeeus] - [#18439]) ([sensor.version docs])
-- Update Magicseaweed sensor ([@jcconnell] - [#18446]) ([sensor.magicseaweed docs])
-- Bump elkm1_lib version ([@gwww] - [#18450]) ([elkm1 docs])
-- Add Philips Zhirui Downlight support ([@syssi] - [#18455]) ([light.xiaomi_miio docs])
-- Init statistics sensor upon HASS start ([@ehendrix23] - [#18236]) ([sensor.statistics docs])
-- fixes for last version bump on pydaikin ([@fredrike] - [#18438])
-- Readded climate.velbus ([@Cereal2nd] - [#18434]) ([velbus docs]) ([climate.velbus docs]) (new-platform)
-- Make mikrotik method setting optional as intended ([@WoLpH] - [#18454]) ([device_tracker docs])
-- Improve support for 1. generation mill heater ([@Danielhiversen] - [#18423]) ([climate.mill docs])
-- Initial support for Fibaro HomeCenter hubs ([@pbalogh77] - [#17891]) ([fibaro docs]) ([binary_sensor.fibaro docs]) (new-platform)
-- Add Rainmachine config entry ([@bachya] - [#18419]) ([rainmachine docs]) ([binary_sensor.rainmachine docs]) ([sensor.rainmachine docs]) ([switch.rainmachine docs])
-- AirVisual: Show icon for air pollution level, based on its value ([@leppa] - [#18482]) ([sensor.airvisual docs])
-- Add Rainmachine to the device registry ([@bachya] - [#18452]) ([rainmachine docs]) ([binary_sensor.rainmachine docs]) ([sensor.rainmachine docs]) ([switch.rainmachine docs])
-- Fixed bug for receivers without support for new command ([@leothlon] - [#18478]) ([media_player.onkyo docs])
-- Alexa v3 name change for additionalApplianceDetails ([@pc-coholic] - [#18485]) ([alexa docs])
-- Add safe_mode HomeKit ([@cdce8p] - [#18356]) ([homekit docs])
-- Update HAP-python 2.4.1 ([@cdce8p] - [#18417]) ([homekit docs])
-- Upgrade youtube_dl to 2018.11.07 ([@fabaff] - [#18507]) ([media_extractor docs])
-- Upgrade numpy to 1.15.4 ([@fabaff] - [#18506]) ([binary_sensor.trend docs]) ([image_processing.opencv docs]) ([image_processing.tensorflow docs]) ([sensor.pollen docs])
-- Upgrade sphinx-autodoc-typehints to 1.5.0 ([@fabaff] - [#18505])
-- Upgrade sqlalchemy to 1.2.14 ([@fabaff] - [#18504]) ([sensor.sql docs])
-- Ban systemair-savecair ([@balloob] - [#18483])
-- fixed sky_hub schema to reflect documentation ([@eliseomartelli] - [#18509]) ([device_tracker docs])
-- Improve real time consumption for Tibber sensor ([@Danielhiversen] - [#18517]) ([tibber docs])
-- Clean up left-behind dispatcher handlers when removing RainMachine ([@bachya] - [#18488]) ([rainmachine docs]) ([binary_sensor.rainmachine docs]) ([sensor.rainmachine docs]) ([switch.rainmachine docs])
-- Improve handling of unavailable Sonos speakers ([@amelchio] - [#18534]) ([sonos docs]) ([media_player.sonos docs])
-- Upgrade ruamel.yaml to 0.15.78 ([@fabaff] - [#18508]) ([media_extractor docs])
-- Mill lib ([@Danielhiversen] - [#18529]) ([climate.mill docs])
-- Upgrade pytest and pytest-cov ([@scop] - [#18542])
-- Make MyQ platform async ([@bachya] - [#18489]) ([cover.myq docs])
-- Upgrade vsure to 1.5.2 ([@persandstrom] - [#18557]) ([verisure docs])
-- Allow unloading of LIFX config entry ([@amelchio] - [#18535]) ([lifx docs]) ([light.lifx docs])
-- Re-adding the season attribute ([@sdelliot] - [#18523]) ([sensor.pollen docs])
-- Enable native support + ADB authentication for Fire TV ([@JeffLIrion] - [#17767]) ([media_player.firetv docs]) (breaking change)
-- Fix small issue related to topic prefix ([@emontnemery] - [#18512]) ([mqtt docs])
-- Avoid race in entity_platform.async_add_entities() ([@emontnemery] - [#18445])
-- Logbook speedup ([@jaxer] - [#18376]) (breaking change)
-- Log delay and wait_template steps in scripts ([@pnbruckner] - [#18448])
-- Remove turn_on and turn_off feature for clients ([@ehendrix23] - [#18234]) ([media_player.directv docs])
-- Add support for sessions ([@ehendrix23] - [#18518]) ([august docs])
-- Correct cached stale device tracker handling ([@arigilder] - [#18572]) ([device_tracker docs])
-- Template binary sensor to not track all state changes ([@amelchio] - [#18573]) ([binary_sensor.template docs]) (breaking change)
-- Support for Point component ([@fredrike] - [#17466]) ([point docs]) ([binary_sensor.point docs]) ([sensor.point docs]) (new-platform)
-- Fix for epson state not updating ([@bw3] - [#18357]) ([media_player.epson docs])
-- Update pyhomematic to 0.1.52 and add features for lights ([@danielperna84] - [#18499]) ([homematic docs]) ([light.homematic docs])
-- Darksky: Expose missing conditions for day 0 forecast ([@leppa] - [#18312]) ([sensor.darksky docs]) (breaking change)
-- Reconfigure MQTT binary_sensor component if discovery info is changed ([@emontnemery] - [#18169]) ([mqtt docs]) ([binary_sensor.mqtt docs])
-- Add mikrotik SSL support ([@soosp] - [#17898]) ([device_tracker docs])
-- Fix MQTT async_added_to_hass ([@balloob] - [#18575]) ([alarm_control_panel.manual_mqtt docs]) ([camera.mqtt docs])
-- Prefix all xiaomi_aqara events ([@syssi] - [#17354]) ([binary_sensor.xiaomi_aqara docs]) (breaking change)
-- Bumped ghlocalapi to 0.1.0 ([@eliseomartelli] - [#18584]) ([device_tracker docs])
-- Added unique id to all Wink devices. ([@w1ll1am23] - [#18589]) ([wink docs])
-- Adds light switch platform ([@frenck] - [#18562]) ([light.switch docs]) (new-platform)
-- Bump Python-Nest to 4.0.5 ([@balloob] - [#18580]) ([nest docs]) ([climate.nest docs])
-- Add websocket calls to shopping-list ([@iantrich] - [#18392]) ([shopping_list docs])
-- Revert changes that broke UI ([@dapowers87] - [#18495])
-- Hass.io config check ([@pvizeli] - [#18576]) ([hassio docs])
-- Add support for Daikin BRP069B41 ([@fredrike] - [#18564]) ([daikin docs]) ([climate.daikin docs])
-- Z-Wave Lock Config Entry Support ([@cgarwood] - [#18209]) ([lock docs]) ([zwave docs]) ([lock.zwave docs])
-- Improve available for Mill heater ([@Danielhiversen] - [#18597]) ([climate.mill docs])
-- Update Z-Wave Tests asyncio/yield from -> async/await ([@cgarwood] - [#18599])
-- Add cloud pref for Google unlock ([@balloob] - [#18600]) ([cloud docs]) (new-platform)
-- Change channel with play_media instead of select_source ([@ehendrix23] - [#18474]) ([media_player.directv docs]) (breaking change)
-- Fibaro components ([@pbalogh77] - [#18487]) ([fibaro docs]) ([cover.fibaro docs]) ([light.fibaro docs]) ([sensor.fibaro docs]) ([switch.fibaro docs]) (new-platform)
-- Upgrade blinkpy to 0.10.3 (Fixes #18341) ([@fronzbot] - [#18603]) ([blink docs])
-- Add permissions check in service helper ([@balloob] - [#18596])
-- Add support for HTTPS and basic HTTP authentication for Glances ([@ludeeus] - [#18608]) ([sensor.glances docs])
-- Add support for Panasonic Blu-Ray players ([@u1f35c] - [#18541]) ([media_player.panasonic_bluray docs]) (new-platform)
-- Update locationsharinglib requirement to 3.0.8 ([@pc-coholic] - [#18612]) ([device_tracker docs])
-- Fix mqtt cover inverted ([@pszafer] - [#18456]) ([cover.mqtt docs])
-- Upgrade requests to 2.20.1 ([@fabaff] - [#18615])
-- Use asyncio Lock for fibaro light ([@pbalogh77] - [#18622]) ([light.fibaro docs]) (beta fix)
-- fixed wording that may confuse user ([@eliseomartelli] - [#18628]) (beta fix)
-- Updated webhook_register, version bump pypoint ([@fredrike] - [#18635]) ([point docs]) (beta fix)
-- Fix vol Dict -> dict ([@bramkragten] - [#18637]) ([lovelace docs]) (beta fix)
-- Set correct default offset ([@ludeeus] - [#18678]) (sensor.ruter docs) (beta fix)
-- Add permission checks to Rest API ([@balloob] - [#18639]) ([api docs]) ([http docs]) (beta fix)
-- Fix logbook filtering entities ([@balloob] - [#18721]) ([logbook docs]) (beta fix)
-- Async tests for owntracks device tracker ([@armills] - [#18681]) (beta fix)
-- OwnTracks Config Entry ([@balloob] - [#18759]) ([device_tracker docs]) ([owntracks docs]) (breaking change) (beta fix)
-- Default to on if logged in ([@balloob] - [#18766]) ([cloud docs]) (beta fix)
+- 限制记录器查询以包含最大时限 ([@ehendrix23] - [#18231]) ([sensor.statistics docs])
+- 添加对 Flu Near You 传感器的支持 ([@bachya] - [#18136]) ([sensor.flunearyou docs]) (new-platform)
+- 将 sensor.launch 重命名为 sensor.launch_library ([@ludeeus] - [#18337]) ([sensor.launch_library docs]) (beta fix)
+- Switchmate 库更新 ([@Danielhiversen] - [#18336]) ([switch.switchmate docs])
+- 将 total connect client 升级到 0.22 ([@uchagani] - [#18344]) ([alarm_control_panel.totalconnect docs])
+- 更新 credstash.py ([@iamtpage] - [#18349])
+- 将 HAP-python 更新到 2.4.0 ([@cdce8p] - [#18355]) ([homekit docs])
+- 为 mysensors 添加心跳支持 ([@inetAnt] - [#18359]) ([mysensors docs])
+- 升级 pytest 和 pytest-sugar ([@scop] - [#18338])
+- 将 battery_level 显示为百分比而不是小数 ([@chriskacerguis] - [#18328]) ([wirelesstag docs]) (breaking change)
+- 改进 Tibber 的错误处理 ([@Danielhiversen] - [#18363]) ([tibber docs]) ([sensor.tibber docs])
+- 将 async_upnp_client 升级到 0.13.2 ([@StevenLooman] - [#18377]) ([upnp docs]) ([media_player.dlna_dmr docs])
+- 为辅助元素添加更多类型提示 ([@scop] - [#18350])
+- 在 Alexa Smart Home 响应中返回颜色信息 ([@jackwilsdon] - [#18368]) ([alexa docs])
+- 修复和改进瑞士水文数据组件 ([@Bouni] - [#17166]) ([sensor.swiss_hydrological_data docs])
+- 修复部分花粉传感器名称中的拼写错误 ([@bachya] - [#18382]) ([sensor.pollen docs])
+- Google assistant 启用风扇转速控制 ([@marchingphoenix] - [#18373]) ([google_assistant docs])
+- Discord - 小型 bug 修复 ([@sqldiablo] - [#18385]) ([notify docs])
+- 更新 waze_travel_time.py ([@hmmbob] - [#18399]) ([sensor.waze_travel_time docs])
+- 升级 aioasuswrt ([@kennedyshead] - [#18400]) ([asuswrt docs])
+- 过滤 Coinbase 账户钱包 ([@tjorim] - [#18167]) ([coinbase docs])
+- 将 pynello 更新到 2.0.2 ([@ultrara1n] - [#18402]) ([lock.nello docs])
+- 添加 niko-home-control 支持 ([@legovaer] - [#18019]) ([light.niko_home_control docs]) (new-platform)
+- 添加对键盘按键的支持 ([@gwww] - [#18393]) ([elkm1 docs]) ([sensor.elkm1 docs])
+- 使用现有常量 ([@fabaff] - [#18408]) ([weather.ecobee docs])
+- 将 pytile 升级到 2.0.5 ([@bachya] - [#18395]) ([device_tracker docs])
+- Daikin 修复 ([@fredrike] - [#18415]) ([daikin docs]) ([climate.daikin docs])
+- Sense 不再列出已移除的设备 ([@kbickar] - [#18410]) ([binary_sensor.sense docs])
+- 修复 smhi docstring ([@fabaff] - [#18414]) ([smhi docs]) ([weather.smhi docs])
+- tibber 传感器的平均价格 ([@Danielhiversen] - [#18426]) ([sensor.tibber docs])
+- 升级 aioasuswrt ([@kennedyshead] - [#18427]) ([asuswrt docs])
+- 修复返回正确 docker 版本的问题。([@ludeeus] - [#18439]) ([sensor.version docs])
+- 更新 Magicseaweed 传感器 ([@jcconnell] - [#18446]) ([sensor.magicseaweed docs])
+- 升级 elkm1_lib 版本 ([@gwww] - [#18450]) ([elkm1 docs])
+- 添加对 Philips Zhirui 筒灯的支持 ([@syssi] - [#18455]) ([light.xiaomi_miio docs])
+- 在 HASS 启动时初始化统计传感器 ([@ehendrix23] - [#18236]) ([sensor.statistics docs])
+- 修复上次 pydaikin 版本升级的问题 ([@fredrike] - [#18438])
+- 重新添加 climate.velbus（[@Cereal2nd] - [#18434]）（[velbus docs]）（[climate.velbus docs]）（新平台）
+- 按预期将 mikrotik 方法设置设为可选（[@WoLpH] - [#18454]）（[device_tracker docs]）
+- 改进对第一代 mill 加热器的支持（[@Danielhiversen] - [#18423]）（[climate.mill docs]）
+- 初步支持 Fibaro HomeCenter 集线器（[@pbalogh77] - [#17891]）（[fibaro docs]）（[binary_sensor.fibaro docs]）（新平台）
+- 添加 Rainmachine 配置条目（[@bachya] - [#18419]）（[rainmachine docs]）（[binary_sensor.rainmachine docs]）（[sensor.rainmachine docs]）（[switch.rainmachine docs]）
+- AirVisual：根据空气污染等级的数值显示图标（[@leppa] - [#18482]）（[sensor.airvisual docs]）
+- 将 Rainmachine 添加到设备注册表（[@bachya] - [#18452]）（[rainmachine docs]）（[binary_sensor.rainmachine docs]）（[sensor.rainmachine docs]）（[switch.rainmachine docs]）
+- 修复不支持新命令的接收器的缺陷（[@leothlon] - [#18478]）（[media_player.onkyo docs]）
+- Alexa v3 中 additionalApplianceDetails 的名称变更（[@pc-coholic] - [#18485]）（[alexa docs]）
+- 为 HomeKit 添加 safe_mode（[@cdce8p] - [#18356]）（[homekit docs]）
+- 更新 HAP-python 至 2.4.1（[@cdce8p] - [#18417]）（[homekit docs]）
+- 将 youtube_dl 升级到 2018.11.07（[@fabaff] - [#18507]）（[media_extractor docs]）
+- 将 numpy 升级到 1.15.4（[@fabaff] - [#18506]）（[binary_sensor.trend docs]）（[image_processing.opencv docs]）（[image_processing.tensorflow docs]）（[sensor.pollen docs]）
+- 将 sphinx-autodoc-typehints 升级到 1.5.0（[@fabaff] - [#18505]）
+- 将 sqlalchemy 升级到 1.2.14（[@fabaff] - [#18504]）（[sensor.sql docs]）
+- 禁用 systemair-savecair（[@balloob] - [#18483]）
+- 修复 sky_hub 架构以符合文档（[@eliseomartelli] - [#18509]）（[device_tracker docs]）
+- 改进 Tibber 传感器的实时用电量（[@Danielhiversen] - [#18517]）（[tibber docs]）
+- 移除 RainMachine 时清理遗留的 dispatcher 处理器（[@bachya] - [#18488]）（[rainmachine docs]）（[binary_sensor.rainmachine docs]）（[sensor.rainmachine docs]）（[switch.rainmachine docs]）
+- 改进对不可用 Sonos 扬声器的处理（[@amelchio] - [#18534]）（[sonos docs]）（[media_player.sonos docs]）
+- 将 ruamel.yaml 升级到 0.15.78（[@fabaff] - [#18508]）（[media_extractor docs]）
+- Mill 库（[@Danielhiversen] - [#18529]）（[climate.mill docs]）
+- 升级 pytest 和 pytest-cov（[@scop] - [#18542]）
+- 将 MyQ 平台改为异步（[@bachya] - [#18489]）（[cover.myq docs]）
+- 将 vsure 升级到 1.5.2（[@persandstrom] - [#18557]）（[verisure docs]）
+- 允许卸载 LIFX 配置条目（[@amelchio] - [#18535]）（[lifx docs]）（[light.lifx docs]）
+- 重新添加 season 属性（[@sdelliot] - [#18523]）（[sensor.pollen docs]）
+- 为 Fire TV 启用原生支持 + ADB 认证（[@JeffLIrion] - [#17767]）（[media_player.firetv docs]）（破坏性变更）
+- 修复与主题前缀相关的小问题（[@emontnemery] - [#18512]）（[mqtt docs]）
+- 避免 entity_platform.async_add_entities() 中的竞态（[@emontnemery] - [#18445]）
+- 日志簿提速（[@jaxer] - [#18376]）（破坏性变更）
+- 在脚本中记录 delay 和 wait_template 步骤（[@pnbruckner] - [#18448]）
+- 移除客户端的 turn_on 和 turn_off 功能（[@ehendrix23] - [#18234]）（[media_player.directv docs]）
+- 添加对会话的支持（[@ehendrix23] - [#18518]）（[august docs]）
+- 修正缓存的过期设备追踪器处理（[@arigilder] - [#18572]）（[device_tracker docs]）
+- 模板二进制传感器不再跟踪所有状态变更（[@amelchio] - [#18573]）（[binary_sensor.template docs]）（破坏性变更）
+- 支持 Point 组件（[@fredrike] - [#17466]）（[point docs]）（[binary_sensor.point docs]）（[sensor.point docs]）（新平台）
+- 修复 epson 状态不更新的问题（[@bw3] - [#18357]）（[media_player.epson docs]）
+- 将 pyhomematic 更新到 0.1.52 并为灯光添加新功能（[@danielperna84] - [#18499]）（[homematic docs]）（[light.homematic docs]）
+- Darksky：公开第 0 天预报中缺失的状况（[@leppa] - [#18312]）（[sensor.darksky docs]）（破坏性变更）
+- 如果发现信息发生变更，则重新配置 MQTT 二进制传感器组件（[@emontnemery] - [#18169]）（[mqtt docs]）（[binary_sensor.mqtt docs]）
+- 添加 mikrotik SSL 支持（[@soosp] - [#17898]）（[device_tracker docs]）
+- 修复 MQTT async_added_to_hass（[@balloob] - [#18575]）（[alarm_control_panel.manual_mqtt docs]）（[camera.mqtt docs]）
+- 为所有 xiaomi_aqara 事件添加前缀（[@syssi] - [#17354]）（[binary_sensor.xiaomi_aqara docs]）（破坏性变更）
+- 将 ghlocalapi 升级到 0.1.0（[@eliseomartelli] - [#18584]）（[device_tracker docs]）
+- 为所有 Wink 设备添加唯一 ID。（[@w1ll1am23] - [#18589]）（[wink docs]）
+- 添加 light switch 平台（[@frenck] - [#18562]）（[light.switch docs]）（新平台）
+- 将 Python-Nest 升级到 4.0.5（[@balloob] - [#18580]）（[nest docs]）（[climate.nest docs]）
+- 为购物清单添加 websocket 调用（[@iantrich] - [#18392]）（[shopping_list docs]）
+- 还原破坏 UI 的更改（[@dapowers87] - [#18495]）
+- Hass.io 配置检查（[@pvizeli] - [#18576]）（[hassio docs]）
+- 添加对 Daikin BRP069B41 的支持（[@fredrike] - [#18564]）（[daikin docs]）（[climate.daikin docs]）
+- Z-Wave 锁配置条目支持（[@cgarwood] - [#18209]）（[lock docs]）（[zwave docs]）（[lock.zwave docs]）
+- 改进 Mill 加热器的可用性（[@Danielhiversen] - [#18597]）（[climate.mill docs]）
+- 将 Z-Wave 测试的 asyncio/yield from 更新为 async/await（[@cgarwood] - [#18599]）
+- 为 Google 解锁添加云端偏好设置（[@balloob] - [#18600]）（[cloud docs]）（新平台）
+- 使用 play_media 而非 select_source 切换频道（[@ehendrix23] - [#18474]）（[media_player.directv docs]）（破坏性变更）
+- Fibaro 组件（[@pbalogh77] - [#18487]）（[fibaro docs]）（[cover.fibaro docs]）（[light.fibaro docs]）（[sensor.fibaro docs]）（[switch.fibaro docs]）（新平台）
+- 将 blinkpy 升级到 0.10.3（修复 #18341）（[@fronzbot] - [#18603]）（[blink docs]）
+- 在服务辅助工具中添加权限检查（[@balloob] - [#18596]）
+- 为 Glances 添加 HTTPS 和基本 HTTP 认证支持（[@ludeeus] - [#18608]）（[sensor.glances docs]）
+- 添加对 Panasonic 蓝光播放器的支持（[@u1f35c] - [#18541]）（[media_player.panasonic_bluray docs]）（新平台）
+- 将 locationsharinglib 依赖更新到 3.0.8（[@pc-coholic] - [#18612]）（[device_tracker docs]）
+- 修复 mqtt 窗帘反向问题（[@pszafer] - [#18456]）（[cover.mqtt docs]）
+- 将 requests 升级到 2.20.1（[@fabaff] - [#18615]）
+- 为 fibaro 灯光使用 asyncio Lock（[@pbalogh77] - [#18622]）（[light.fibaro docs]）（beta 修复）
+- 修复可能让用户困惑的措辞（[@eliseomartelli] - [#18628]）（beta 修复）
+- 更新 webhook_register，pypoint 版本提升（[@fredrike] - [#18635]）（[point docs]）（beta 修复）
+- 修复 vol Dict -> dict（[@bramkragten] - [#18637]）（[lovelace docs]）（beta 修复）
+- 设置正确的默认偏移量（[@ludeeus] - [#18678]）（sensor.ruter docs）（beta 修复）
+- 为 REST API 添加权限检查（[@balloob] - [#18639]）（[api docs]）（[http docs]）（beta 修复）
+- 修复日志簿过滤实体的问题（[@balloob] - [#18721]）（[logbook docs]）（beta 修复）
+- owntracks 设备追踪器的异步测试（[@armills] - [#18681]）（beta 修复）
+- OwnTracks 配置条目（[@balloob] - [#18759]）（[device_tracker docs]）（[owntracks docs]）（破坏性变更）（beta 修复）
+- 已登录时默认为开启（[@balloob] - [#18766]）（[cloud docs]）（beta 修复）
 
 [#16916]: https://github.com/home-assistant/home-assistant/pull/16916
 [#16989]: https://github.com/home-assistant/home-assistant/pull/16989

@@ -12,143 +12,142 @@ categories:
 - Core
 og_image: /images/blog/2019-09-0.99/components.png
 ---
-
 <a href='/integrations/#version/0.99'><img src='/images/blog/2019-09-0.99/components.png' style='border: 0;box-shadow: none;'></a>
 
-[Happy 6th birthday to us!](/blog/2019/09/17/happy-birthday/) Yep, it's been 6 years since the first commit, 6 years since we started our quest for a local and privacy foucsed home automation hub. And I think that we're doing a pretty ok job 😏
+[祝我们 6 岁生日快乐！](/blog/2019/09/17/happy-birthday/) 是的，距离第一次提交已经过去 6 年了，我们追寻本地化、注重隐私的家庭自动化中心也已经 6 年了。我觉得我们做得还挺不错的 😏
 
-It’s time for Home Assistant release 99. And this release is adding a bunch of new great features all over the place.
+Home Assistant 0.99 版本发布时间到了。这个版本在各处都添加了许多出色的新功能。
 
-## Welcome Bram!
+## 欢迎 Bram！
 
-[Nabu Casa](https://www.nabucasa.com/) has hired [Bram Kragten][@bramkragten]. Bram has been active in the Home Assistant community for a while and is one of the driving forces behind the Lovelace UI. He will work on the Home Assistant frontend full-time. He will focus on making it easier to manage your Home Assistant installation, make sure all of the frontend is translatable and drive our efforts on making the frontend accessible for visually impaired people.
+[Nabu Casa](https://www.nabucasa.com/) 聘用了 [Bram Kragten][@bramkragten]。Bram 在 Home Assistant 社区中活跃已久，是 Lovelace UI 背后的推动者之一。他将全职从事 Home Assistant 前端开发。他将专注于让 Home Assistant 安装的管理更加容易，确保整个前端都可翻译，并推动我们让前端对视障人士更易访问的努力。
 
-This is possible thanks to all the people who subscribe to Home Assistant Link (formerly known as Home Assistant Cloud) ❤️
+这要感谢所有订阅 Home Assistant Link（前身为 Home Assistant Cloud）的用户 ❤️
 
-## Device Automations
+## 设备自动化
 
-We took a step back, looked at Home Assistant, and thought about how we could make it easier for users to create automations. We realized that there was room for improvement. We identified the following issues:
+我们退后一步，审视 Home Assistant，思考如何让用户更轻松地创建自动化。我们意识到还有改进的空间。我们确定了以下问题：
 
-- To write automations, users need to learn Home Assistant concepts like events, entities and services.
-- It's difficult to discover what can be automated. For example, if you’re automating a long press on the "turn on" button on a Zigbee remote, you need to know to listen to the event “zha_event” and match against the Zigbee device identifier of your remote and the long press type.
+- 要编写自动化，用户需要学习 Home Assistant 的概念，比如事件、实体和服务。
+- 很难发现哪些东西可以被自动化。例如，如果你想自动化 Zigbee 遥控器上"打开"按钮的长按操作，你需要知道监听"zha_event"事件，并匹配遥控器的 Zigbee 设备标识符和长按类型。
 
-So we put our inventor hat on and have come up with a solution that allows users to create automations in the concepts that they already know: devices. Now when a user starts configuring an automation trigger, it can pick device automation as a new type.
+于是我们戴上发明家的帽子，想出了一个解决方案，让用户能够用他们已经熟悉的概念——设备——来创建自动化。现在，当用户开始配置自动化触发器时，可以选择设备自动化作为一种新类型。
 
 <p class='img'>
 <img src='/images/blog/2019-09-0.99/device-automation-trigger.png' alt="Screenshot of defining a device trigger.">
-Screenshot of defining a device trigger in the UI.
+在 UI 中定义设备触发器的截图。
 </p>
 
-The user starts by picking one of their devices that is integrated into Home Assistant. A second dropdown will now appear that contains all the possible triggers for this device. This list is populated based on the integrations that are linked to this device (ie. Hue & Light).
+用户首先从已集成到 Home Assistant 的设备中选择一个。此时会出现第二个下拉菜单，其中包含该设备所有可能的触发器。这个列表是根据与该设备关联的集成（例如 Hue 和 Light）生成的。
 
-Device automations are available for triggers, conditions and actions. Today’s release supports lights, switches and Deconz. More to come in future releases as integration developers adopt it.
+设备自动化可用于触发器、条件和动作。本次发布支持灯、开关和 Deconz。随着集成开发者的采用，未来版本中会有更多支持。
 
-Big thanks to [@emontnemery] for driving this effort. He added initial support for device automations as a YAML-only feature in Home Assistant 0.97 and has worked hard to extend it in this release with UI support and support for conditions, actions and more integrations. Also a big thanks to [@kane610] who added added support for device automations to Deconz which helped squash bugs and improve the design.
+非常感谢 [@emontnemery] 推动这项工作。他在 Home Assistant 0.97 中以仅 YAML 的方式添加了对设备自动化的初始支持，并在本版本中努力扩展了它，增加了 UI 支持、条件、动作以及更多集成的支持。同样非常感谢 [@kane610]，他为 Deconz 添加了设备自动化支持，帮助消灭了 bug 并改进了设计。
 
-## Frontend
+## 前端
 
-There is a lot to talk here. Buckle up.
+这里有很多要说的。系好安全带。
 
-[@thomasloven] has built a brand new round slider from scratch for use in Home Assistant. It is using modern technologies to create a great experience. This component was so useful standalone that he has decided to release it as [a standalone web component](https://github.com/thomasloven/round-slider/) that anyone can use in their websites.
+[@thomasloven] 从零开始为 Home Assistant 打造了一个全新的圆形滑块。它使用现代技术来创造出色的体验。这个组件本身就非常实用，因此他决定将其作为[一个独立的 Web 组件](https://github.com/thomasloven/round-slider/)发布，任何人都可以在自己的网站中使用。
 
 <p class='img'>
 <img src='/images/blog/2019-09-0.99/round-slider.png' alt="Screenshot of a light card showing a round slider.">
 </p>
 
-Shout out to [@iantrich] who has been on fire in recent weeks squashing a ton of bugs and adding some nice features to improve the Lovelace experience. And a shout out to [@SeanPM5] who has been bringing UX bugs and improvements to our attention. Our frontend team is seriously awesome.
+向 [@iantrich] 致敬，他最近几周火力全开，消灭了大量 bug 并添加了一些不错的功能来改善 Lovelace 体验。还要向 [@SeanPM5] 致敬，他一直为我们指出 UX 方面的 bug 和改进建议。我们的前端团队真是太棒了。
 
-Unused entities has been moved into the configure UI section and completely revamped by [@bramkragten]. It's now a table, you can see a lot more info, you can sort it. If you are using Lovelace storage mode, you can select entities and add them to your UI directly from that screen.
+未使用的实体已被移入配置 UI 部分，并由 [@bramkragten] 彻底重构。它现在是一个表格，你可以看到更多信息，还可以排序。如果你使用 Lovelace 存储模式，你可以选择实体并直接从该页面将它们添加到你的 UI 中。
 
 <p class='img'>
 <img src='/images/blog/2019-09-0.99/unused-entities.png' alt="Screenshot of the new unused entities page.">
-Screenshot of the new unused entities page.
+新的未使用实体页面的截图。
 </p>
 
-Now that we have a data table component, Bram also went ahead and used it in a new devices page. This page, still experimental, will allow users to see a list of all their devices and sort them by manufacturer, area or battery %. The goal is to create a one stop shop for device management.
+既然我们有了数据表格组件，Bram 也在新的设备页面中使用了它。这个页面仍处于实验阶段，将允许用户查看所有设备的列表，并按制造商、区域或电池百分比排序。目标是打造一个设备管理的一站式中心。
 
 <p class='img'>
 <img src='/images/blog/2019-09-0.99/devices.png' alt="Screenshot of the new devices page.">
-Screenshot of the new devices page.
+新的设备页面的截图。
 </p>
 
-And there is a ton more, here are some of the other highlights:
+还有更多内容，以下是一些其他亮点：
 
-- Allow subscribing to an MQTT topic inside the MQTT dev tools [@bramkragten]
-- Option to display last changed in glance-card [@iantrich]
-- Add image option to glance card entities [@iantrich]
-- Allow controlling timer entities from the more info dialog [@iantrich]
-- Fill example data in dev tools [@bramkragten]
-- Stop effect in more-info-light [@iantrich]
-- Add vibration on mobile when controlling entities [@bramkragten]
-- Update Home Assistant logs when activating the info developer tool tab [@bramkragten]
+- 允许在 MQTT 开发工具中订阅 MQTT 主题 [@bramkragten]
+- 在 glance-card 中显示最后更改时间的选项 [@iantrich]
+- 为 glance card 实体添加图片选项 [@iantrich]
+- 允许从更多信息对话框控制计时器实体 [@iantrich]
+- 在开发工具中填充示例数据 [@bramkragten]
+- 在 more-info-light 中停止效果 [@iantrich]
+- 在移动设备上控制实体时添加振动 [@bramkragten]
+- 激活信息开发工具标签页时更新 Home Assistant 日志 [@bramkragten]
 
 [@thomasloven]: https://github.com/thomasloven
 [@iantrich]: https://github.com/iantrich
 [@emontomery]: https://github.com/emontomery
 [@seanpm5]: https://github.com/SeanPM5
 
-## Launch Home Assistant Cast from Python
+## 从 Python 启动 Home Assistant Cast
 
-Home Assistant now supports opening [Home Assistant Cast](/blog/2019/08/06/home-assistant-cast/) from the backend. It is available as the service `cast.show_lovelace_view`. This allows you to open a view on your Chromecast as part of an automation. For example, show the frontdoor and who is home when your doorbell rings.
+Home Assistant 现在支持从后端打开 [Home Assistant Cast](/blog/2019/08/06/home-assistant-cast/)。它以服务 `cast.show_lovelace_view` 的形式提供。这允许你在自动化中作为一部分在 Chromecast 上打开一个视图。例如，当门铃响起时，显示前门画面以及谁在家。
 
 <div class="videoWrapper">
   <iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/4KMJDOWa_ao" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 </div>
 
-Note that Home Assistant Cast requires your Home Assistant installation to be accessible via `https://`. If you're using Home Assistant Link, you don't need to do anything. Otherwise you must make sure that you have configured the `base_url` for [the `http` integration](/integrations/http/).
+请注意，Home Assistant Cast 要求你的 Home Assistant 安装可以通过 `https://`. If you're using Home Assistant Link, you don't need to do anything. Otherwise you must make sure that you have configured the `base_url` for [the `http` 集成](/integrations/http/)。
 
 ## Hass.io
 
-Hass.io is now able to work with your secrets stored in Home Assistant. So now you are able to use `!secret my_value` inside add-on options like you can do inside `configuration.yaml`. For more info about how to define secrets, [check the docs](/docs/configuration/secrets/).
+Hass.io 现在能够使用你存储在 Home Assistant 中的密钥。所以现在你可以在附加组件选项中使用 `!secret my_value`，就像在 `configuration.yaml` 中那样。有关如何定义密钥的更多信息，[请查看文档](/docs/configuration/secrets/)。
 
-We have published a release candidate of HassOS that is compatible with the new Raspberry Pi 4. [Download it here](https://github.com/home-assistant/hassos/releases/tag/3.5).
+我们已发布了与新 Raspberry Pi 4 兼容的 HassOS 候选版本。[在此下载](https://github.com/home-assistant/hassos/releases/tag/3.5)。
 
-## In other news
+## 其他新闻
 
-Home Assistant had a booth this year at the [CEDIA home tech trade show](https://www.cediaexpo.com/). We spend a lot of time talking to manufacturers about local APIs, official integrations and better support for open source systems.
+Home Assistant 今年在 [CEDIA 家庭科技贸易展](https://www.cediaexpo.com/)上设有一个展位。我们花了很多时间与制造商讨论本地 API、官方集成以及对开源系统更好的支持。
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Hanging out at <a href="https://twitter.com/CEDIAExpo?ref_src=twsrc%5Etfw">@CEDIAExpo</a> in innovation alley <a href="https://t.co/9SnUXo11oA">pic.twitter.com/9SnUXo11oA</a></p>&mdash; Home Assistant (@home_assistant) <a href="https://twitter.com/home_assistant/status/1172559987979292673?ref_src=twsrc%5Etfw">September 13, 2019</a></blockquote>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">在 <a href="https://twitter.com/CEDIAExpo?ref_src=twsrc%5Etfw">@CEDIAExpo</a> 的创新大道上闲逛 <a href="https://t.co/9SnUXo11oA">pic.twitter.com/9SnUXo11oA</a></p>&mdash; Home Assistant (@home_assistant) <a href="https://twitter.com/home_assistant/status/1172559987979292673?ref_src=twsrc%5Etfw">September 13, 2019</a></blockquote>
 
-We also had some great drinks in the evenings with companies that integrate with Home Assistant. In this picture [Konnected.io](/integrations/konnected) and Senic.
+我们还在晚上与集成 Home Assistant 的公司一起喝了几杯。照片中是 [Konnected.io](/integrations/konnected) 和 Senic。
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Beers after CEDIA with <a href="https://twitter.com/balloob?ref_src=twsrc%5Etfw">@balloob</a> from Home Assistant and teams from Senic and Neeo. <a href="https://t.co/c6Ag4DeEtU">pic.twitter.com/c6Ag4DeEtU</a></p>&mdash; Konnected.io (@Konnected_io) <a href="https://twitter.com/Konnected_io/status/1172689994059661318?ref_src=twsrc%5Etfw">September 14, 2019</a>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">CEDIA 之后与 Home Assistant 的 <a href="https://twitter.com/balloob?ref_src=twsrc%5Etfw">@balloob</a> 以及 Senic 和 Neeo 团队一起喝啤酒。 <a href="https://t.co/c6Ag4DeEtU">pic.twitter.com/c6Ag4DeEtU</a></p>&mdash; Konnected.io (@Konnected_io) <a href="https://twitter.com/Konnected_io/status/1172689994059661318?ref_src=twsrc%5Etfw">September 14, 2019</a>
 </blockquote>
 
-[@timmo] has released version 2.0 of his Home Panel. This is an alternative user interface for Home Assistant.
+[@timmo] 发布了他的 Home Panel 2.0 版本。这是 Home Assistant 的一个替代用户界面。
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">It&#39;s finally here. 🎉<br><br>Home Panel v2.0.0 is now released and has been completely rewritten in <a href="https://twitter.com/hashtag/React?src=hash&amp;ref_src=twsrc%5Etfw">#React</a> with <a href="https://twitter.com/hashtag/TypeScript?src=hash&amp;ref_src=twsrc%5Etfw">#TypeScript</a><br><br>⚠️Please read the release notes before upgrading as are backward-incompatible changes to know about before upgrading!<a href="https://t.co/NMDQu4zZW8">https://t.co/NMDQu4zZW8</a><a href="https://twitter.com/hashtag/HomePanel?src=hash&amp;ref_src=twsrc%5Etfw">#HomePanel</a> <a href="https://twitter.com/hashtag/HomeAssistant?src=hash&amp;ref_src=twsrc%5Etfw">#HomeAssistant</a> <a href="https://t.co/ucA1HxwurB">pic.twitter.com/ucA1HxwurB</a></p>&mdash; Timmo (@timmo001) <a href="https://twitter.com/timmo001/status/1172958335982850052?ref_src=twsrc%5Etfw">September 14, 2019</a>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">它终于来了。 🎉<br><br>Home Panel v2.0.0 现已发布，并已使用 <a href="https://twitter.com/hashtag/React?src=hash&amp;ref_src=twsrc%5Etfw">#React</a> 和 <a href="https://twitter.com/hashtag/TypeScript?src=hash&amp;ref_src=twsrc%5Etfw">#TypeScript</a> 完全重写<br><br>⚠️升级前请阅读发布说明，因为有一些不向后兼容的更改需要了解！<a href="https://t.co/NMDQu4zZW8">https://t.co/NMDQu4zZW8</a><a href="https://twitter.com/hashtag/HomePanel?src=hash&amp;ref_src=twsrc%5Etfw">#HomePanel</a> <a href="https://twitter.com/hashtag/HomeAssistant?src=hash&amp;ref_src=twsrc%5Etfw">#HomeAssistant</a> <a href="https://t.co/ucA1HxwurB">pic.twitter.com/ucA1HxwurB</a></p>&mdash; Timmo (@timmo001) <a href="https://twitter.com/timmo001/status/1172958335982850052?ref_src=twsrc%5Etfw">September 14, 2019</a>
 </blockquote>
 
 [@cogneato]: https://github.com/cogneato
 [@timmo]: https://github.com/timmo001
 
-## New Integrations
+## 新集成
 
-- Add Withings support ([@vangorra] - [#25154]) ([withings docs]) (new-integration)
-- Add NWS weather ([@MatthewFlamm] - [#23647]) ([nws docs]) (new-integration)
-- Add BeeWi SmartClim BLE sensors ([@alemuro] - [#26174]) ([beewi_smartclim docs]) (new-integration)
-- Add support Slide cover ([@ualex73] - [#25913]) ([slide docs]) (new-integration)
-- Add atome sensor platform ([@BaQs] - [#26197]) ([atome docs]) (new-integration)
-- Add Viessmann ViCare Climate platform ([@oischinger] - [#26151]) ([vicare docs]) (new-integration)
-- Add new integration for Jandy iAqualink pool control ([@flz] - [#26034]) ([iaqualink docs]) (new-integration)
-- Add vivotek camera component ([@HarlemSquirrel] - [#26071]) ([vivotek docs]) (new-integration)
-- Add growatt server integration ([@indykoning] - [#25635]) ([growatt_server docs]) (new-integration)
-- Add Obihai integration ([@dshokouhi] - [#26537]) ([obihai docs]) (new-integration)
+- 添加 Withings 支持（[@vangorra] - [#25154]）（[withings docs]）（新集成）
+- 添加 NWS 天气（[@MatthewFlamm] - [#23647]）（[nws docs]）（新集成）
+- 添加 BeeWi SmartClim BLE 传感器（[@alemuro] - [#26174]）（[beewi_smartclim docs]）（新集成）
+- 添加 Slide 窗帘支持（[@ualex73] - [#25913]）（[slide docs]）（新集成）
+- 添加 atome 传感器平台（[@BaQs] - [#26197]）（[atome docs]）（新集成）
+- 添加 Viessmann ViCare 温控平台（[@oischinger] - [#26151]）（[vicare docs]）（新集成）
+- 为 Jandy iAqualink 泳池控制添加新集成（[@flz] - [#26034]）（[iaqualink docs]）（新集成）
+- 添加 vivotek 摄像头组件（[@HarlemSquirrel] - [#26071]）（[vivotek docs]）（新集成）
+- 添加 growatt server 集成（[@indykoning] - [#25635]）（[growatt_server docs]）（新集成）
+- 添加 Obihai 集成（[@dshokouhi] - [#26537]）（[obihai docs]）（新集成）
 
-## New Platforms
+## 新平台
 
-- Add support for Supla switches ([@Rocik] - [#26188]) ([supla docs]) (new-platform)
-- GeoNet NZ Quakes Sensor ([@exxamalte] - [#26078]) ([geonetnz_quakes docs]) (new-platform)
-- Jewish calendar binary sensor ([@tsvi] - [#26200]) ([jewish_calendar docs]) (breaking change) (new-platform)
-- Add light platform to iaqualink integration ([@flz] - [#26484]) ([iaqualink docs]) (new-platform)
-- Add sensor platform to iaqualink component ([@flz] - [#26544]) ([iaqualink docs]) (new-platform)
-- Add switch platform to iaqualink integration ([@flz] - [#26545]) ([iaqualink docs]) (new-platform)
+- 添加 Supla 开关支持（[@Rocik] - [#26188]）（[supla docs]）（新平台）
+- GeoNet NZ 地震传感器（[@exxamalte] - [#26078]）（[geonetnz_quakes docs]）（新平台）
+- 犹太历二进制传感器（[@tsvi] - [#26200]）（[jewish_calendar docs]）（重大变更）（新平台）
+- 为 iaqualink 集成添加灯平台（[@flz] - [#26484]）（[iaqualink docs]）（新平台）
+- 为 iaqualink 组件添加传感器平台（[@flz] - [#26544]）（[iaqualink docs]）（新平台）
+- 为 iaqualink 集成添加开关平台（[@flz] - [#26545]）（[iaqualink docs]）（新平台）
 
-## Release 0.99.1 - September 19
+## 0.99.1 版本 - 9 月 19 日
 
-- Encode prometheus metric names per the prom spec ([@growse] - [#26639]) ([prometheus docs])
-- Bump TRADFRI ([@balloob] - [#26731]) ([tradfri docs])
-- Bump pyobihai to fix issue with user account ([@dshokouhi] - [#26736]) ([obihai docs])
+- 按照 prom 规范对 prometheus 指标名称进行编码（[@growse] - [#26639]）（[prometheus docs]）
+- 升级 TRADFRI（[@balloob] - [#26731]）（[tradfri docs]）
+- 升级 pyobihai 以修复用户账户问题（[@dshokouhi] - [#26736]）（[obihai docs]）
 
 [#26639]: https://github.com/home-assistant/home-assistant/pull/26639
 [#26731]: https://github.com/home-assistant/home-assistant/pull/26731
@@ -160,19 +159,19 @@ We also had some great drinks in the evenings with companies that integrate with
 [prometheus docs]: /integrations/prometheus/
 [tradfri docs]: /integrations/tradfri/
 
-## Release 0.99.2 - September 19
+## 0.99.2 版本 - 9 月 19 日
 
-Forgot to include frontend update 99.1.
+忘记包含前端更新 99.1。
 
-- fix continue integration flow ([#3766](https://github.com/home-assistant/home-assistant-polymer/pull/3766)) [@bramkragten]
-- Show toast on success save entity settings ([#3763](https://github.com/home-assistant/home-assistant-polymer/pull/3763)) [@bramkragten]
-- Align behaviour state badge ([#3767](https://github.com/home-assistant/home-assistant-polymer/pull/3767)) [@bramkragten]
+- 修复继续集成流程（[#3766](https://github.com/home-assistant/home-assistant-polymer/pull/3766)）[@bramkragten]
+- 成功保存实体设置时显示提示（[#3763](https://github.com/home-assistant/home-assistant-polymer/pull/3763)）[@bramkragten]
+- 对齐状态徽章的行为（[#3767](https://github.com/home-assistant/home-assistant-polymer/pull/3767)）[@bramkragten]
 
-## Release 0.99.3 - September 25
+## 0.99.3 版本 - 9 月 25 日
 
-- Bump zigpy-zigate to 0.3.1 ([@doudz] - [#26600]) ([zha docs])
-- HM-CC-TC was not recognized ([@MajestyIV] - [#26623]) ([homematic docs])
-- Bring back babel for ES5 builds @bramkragten
+- 将 zigpy-zigate 升级到 0.3.1（[@doudz] - [#26600]）（[zha docs]）
+- HM-CC-TC 未被识别（[@MajestyIV] - [#26623]）（[homematic docs]）
+- 为 ES5 构建重新引入 babel @bramkragten
 
 [#26600]: https://github.com/home-assistant/home-assistant/pull/26600
 [#26623]: https://github.com/home-assistant/home-assistant/pull/26623
@@ -181,19 +180,19 @@ Forgot to include frontend update 99.1.
 [homematic docs]: /integrations/homematic/
 [zha docs]: /integrations/zha/
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- **Unifi** - Removes support of directly configuring the UniFi platform for device trackers. Use `unifi:` instead. Extra configuration through config entry options from the GUI (see release notes 0.98 for example) and through unifi configuration in configuration.yaml will continue to work.- ([@Kane610] - [#26587]) ([unifi docs])
+- **Unifi** - 移除了直接为设备追踪器配置 UniFi 平台的支持。请改用 `unifi:`。通过 GUI 的配置项选项进行的额外配置（示例见 0.98 发布说明）以及通过 configuration.yaml 中的 unifi 配置将继续有效。- （[@Kane610] - [#26587]）（[unifi docs]）
 
   ```yaml
   # This will no longer work
@@ -206,13 +205,13 @@ Experiencing issues introduced by this release? Please report them in our [issue
 
 - **Plex**
 
-  - Configuration is moved from the media_player and sensor platforms to the plex component. Existing configurations will need to be updated. The `remove_unavailable_clients` and `client_remove_interval` options for media_player entities have been removed as the functionality has limited value now that the entity registry exists. - ([@jjlawren] - [#26488]) ([discovery docs]) ([plex docs])
-  - Logins using a username/password/servername are no longer supported on the Plex sensor platform. This functionality will be partially restored in followup PRs which add a configuration flow and external authentication. - ([@jjlawren] - [#26444]) ([plex docs])
-  - Remove default host for Plex config. - ([@jjlawren] - [#26583]) ([plex docs])
-    - Removes default value of host config parameter.
-    - Requires one of host or token in the configuration.
+  - 配置已从 media_player 和传感器平台移至 plex 组件。现有配置需要更新。media_player 实体的 `remove_unavailable_clients` 和 `client_remove_interval` 选项已被移除，因为现在有了实体注册表，该功能的价值有限。- （[@jjlawren] - [#26488]）（[discovery docs]）（[plex docs]）
+  - Plex 传感器平台不再支持使用用户名/密码/服务器名登录。此功能将在后续添加配置流程和外部认证的 PR 中部分恢复。- （[@jjlawren] - [#26444]）（[plex docs]）
+  - 移除 Plex 配置的默认主机。- （[@jjlawren] - [#26583]）（[plex docs]）
+    - 移除 host 配置参数的默认值。
+    - 配置中需要 host 或 token 之一。
 
-  New example configuration entry:
+  新的配置示例：
 
   ```yaml
   plex:
@@ -222,21 +221,21 @@ Experiencing issues introduced by this release? Please report them in our [issue
       use_episode_art: false
   ```
 
-- **PiHole** - This change requires existing configurations for the `pi_hole` integration to be moved from sensor platform key to a `pi_hole` top level key. This allows services, switches, and possibly other entities to be added to the integration in a future pull request. - ([@johnluetke] - [#25837]) ([pi_hole docs])
+- **PiHole** - 此变更要求将 `pi_hole` 集成的现有配置从传感器平台键移至 `pi_hole` 顶层键。这允许在未来的 PR 中向该集成添加服务、开关以及其他可能的实体。- （[@johnluetke] - [#25837]）（[pi_hole docs]）
 
-  - `monitored_conditions` is removed
-  - `pi_hole` configuration block defines host, port, location and ssl options
+  - `monitored_conditions` 已被移除
+  - `pi_hole` 配置块定义 host、port、location 和 ssl 选项
 
-  New example configuration entry:
+  新的配置示例：
 
   ```yaml
   pi_hole:
     host: pi.hole
   ```
 
-- **Jewish calendar** - This platform has been moved to an integration. Automations based on `sensor.issur_melacha_in_effect` comparison to `True/False` need to be updated to use `binary_sensor.issur_melacha_in_effect` on and off states. - ([@tsvi] - [#26200]) ([jewish_calendar docs])
+- **Jewish calendar** - 此平台已移至集成。基于 `sensor.issur_melacha_in_effect` 与 `True/False` 比较的自动化需要更新为使用 `binary_sensor.issur_melacha_in_effect` 的 on 和 off 状态。- （[@tsvi] - [#26200]）（[jewish_calendar docs]）
 
-  New example configuration entry:
+  新的配置示例：
 
   ```yaml
   jewish_calender:
@@ -244,7 +243,7 @@ Experiencing issues introduced by this release? Please report them in our [issue
     diaspora: False
   ```
 
-- **Homematic IP** - Unify device_state_attributes handling for Homematic IP Cloud. The naming of entity attributes has been corrected (missing underscore) to follow the standards:
+- **Homematic IP** - 统一 Homematic IP Cloud 的 device_state_attributes 处理。实体属性的命名已修正（补上缺失的下划线）以符合标准：
 
   - moisture detected --> moisture_detected
   - motion detected --> motion_detected
@@ -254,11 +253,11 @@ Experiencing issues introduced by this release? Please report them in our [issue
   - water level detected --> water_level_detected
   - window state --> window_state
 
-  ([@SukramJ] - [#26449]) ([homematicip_cloud docs])
+  （[@SukramJ] - [#26449]）（[homematicip_cloud docs]）
 
-- **Linky** - This platform has been moved to an integration. - ([@Quentame] - [#26076])
+- **Linky** - 此平台已移至集成。- （[@Quentame] - [#26076]）
 
-  New example configuration entry:
+  新的配置示例：
 
   ```yaml
   linky:
@@ -266,209 +265,208 @@ Experiencing issues introduced by this release? Please report them in our [issue
       password: password
   ```
 
-- **Radiotherm** - Update climate attributes. Automations may break if the user is checking against the previous "mode" or "fan" attributes or previous mode or fan attribute values. - ([@dieselrabbit] - [#26465]) ([radiotherm docs])
+- **Radiotherm** - 更新温控属性。如果用户在检查旧的"mode"或"fan"属性或旧的 mode 或 fan 属性值，自动化可能会失效。- （[@dieselrabbit] - [#26465]）（[radiotherm docs]）
 
-  - The old "mode" attribute is now supported via "hvac_action" attribute.
-  - The old "fan" attribute now called "fan_action" to follow "hvac_action" .
+  - 旧的"mode"属性现在通过"hvac_action"属性支持。
+  - 旧的"fan"属性现在称为"fan_action"，以与"hvac_action"保持一致。
 
-- **SolarEdge** - Monitored conditions are no longer supported. - ([@Cereal2nd] - [#26282]) ([solaredge docs])
+- **SolarEdge** - 不再支持受监控条件。- （[@Cereal2nd] - [#26282]）（[solaredge docs]）
 
-- **SMA** - Removes deprecated SMA config - ([@balloob] - [#26306]) ([sma docs])
+- **SMA** - 移除已弃用的 SMA 配置 - （[@balloob] - [#26306]）（[sma docs]）
 
-## Beta Fixes
+## 测试版修复
 
-- Fix CCM messages ([@gerard33] - [#26589]) ([bmw_connected_drive docs]) (beta fix)
-- Update PyChromecast ([@balloob] - [#26594]) ([cast docs]) (beta fix)
-- Use Nabu Casa url if no https url set ([@balloob] - [#26682]) ([cast docs]) (beta fix)
-- Updated frontend to 20190917.0 ([@bramkragten] - [#26686]) ([frontend docs]) (beta fix)
-- Fix Nuki issues ([@pvizeli] - [#26689]) ([nuki docs]) (breaking change) (beta fix)
-- Bump connect-box library to fix logging ([@pvizeli] - [#26690]) ([upc_connect docs]) (beta fix)
-- Updated frontend to 20190917.1 ([@bramkragten] - [#26691]) ([frontend docs]) (beta fix)
-- Rename MockToggleDevice to MockToggleEntity ([@emontnemery] - [#26644]) (beta fix)
-- Fix translation, adjust trigger names ([@emontnemery] - [#26635]) ([device_automation docs]) ([light docs]) ([switch docs]) (beta fix)
-- Fix cert expiry config flow check and update ([@Cereal2nd] - [#26638]) ([cert_expiry docs]) (beta fix)
-- Fix release access for bram ([@pvizeli] - [#26693]) (beta fix)
-- Updated frontend to 20190917.2 ([@bramkragten] - [#26696]) ([frontend docs]) (beta fix)
-- Verify withings config ([@balloob] - [#26698]) ([withings docs]) (beta fix)
-- Updated frontend to 20190918.0 ([@bramkragten] - [#26704]) ([frontend docs]) (beta fix)
-- Fix yeelight inheritance order ([@zewelor] - [#26706]) ([yeelight docs]) (beta fix)
+- 修复 CCM 消息（[@gerard33] - [#26589]）（[bmw_connected_drive docs]）（测试版修复）
+- 更新 PyChromecast（[@balloob] - [#26594]）（[cast docs]）（测试版修复）
+- 未设置 https URL 时使用 Nabu Casa URL（[@balloob] - [#26682]）（[cast docs]）（测试版修复）
+- 前端更新至 20190917.0（[@bramkragten] - [#26686]）（[frontend docs]）（测试版修复）
+- 修复 Nuki 问题（[@pvizeli] - [#26689]）（[nuki docs]）（重大变更）（测试版修复）
+- 升级 connect-box 库以修复日志问题（[@pvizeli] - [#26690]）（[upc_connect docs]）（测试版修复）
+- 前端更新至 20190917.1（[@bramkragten] - [#26691]）（[frontend docs]）（测试版修复）
+- 将 MockToggleDevice 重命名为 MockToggleEntity（[@emontnemery] - [#26644]）（测试版修复）
+- 修复翻译，调整触发器名称（[@emontnemery] - [#26635]）（[device_automation docs]）（[light docs]）（[switch docs]）（测试版修复）
+- 修复证书过期配置流程检查和更新（[@Cereal2nd] - [#26638]）（[cert_expiry docs]）（测试版修复）
+- 修复 bram 的发布权限（[@pvizeli] - [#26693]）（测试版修复）
+- 前端更新至 20190917.2（[@bramkragten] - [#26696]）（[frontend docs]）（测试版修复）
+- 验证 withings 配置（[@balloob] - [#26698]）（[withings docs]）（测试版修复）
+- 前端更新至 20190918.0（[@bramkragten] - [#26704]）（[frontend docs]）（测试版修复）
+- 修复 yeelight 继承顺序（[@zewelor] - [#26706]）（[yeelight docs]）（测试版修复）
 
-## All changes
-
-- Update azure-pipelines-release.yml for Azure Pipelines ([@pvizeli] - [#26128])
-- Add myself as codeowner to HmIP Cloud ([@SukramJ] - [#26140]) ([homematicip_cloud docs])
-- DuckDNS setup backoff ([@kellerza] - [#25899]) ([duckdns docs])
-- Venstar: define success for all branches of set_temperature() ([@iamtpage] - [#26148]) ([venstar docs])
-- Add NWS weather ([@MatthewFlamm] - [#23647]) ([nws docs]) (new-integration)
-- Use literal string interpolation in core (f-strings) ([@frenck] - [#26166])
-- Allow bumping version for nightly builds ([@balloob] - [#26167])
-- Update ambiclimate library ([@Danielhiversen] - [#26182]) ([ambiclimate docs])
-- Refactor open garage ([@Danielhiversen] - [#26179]) ([opengarage docs])
-- Speed up history `get_states` ([@bramkragten] - [#23881]) ([history docs])
-- Huawei LTE misc improvements ([@scop] - [#26203]) ([huawei_lte docs])
-- Nightly builds ([@pvizeli] - [#26204])
-- Add web socket API command to get a single ZHA device ([@dmulcahey] - [#26196]) ([zha docs])
-- Update sensor.py ([@newbee112] - [#26218]) ([glances docs])
-- Support formatting and scaling with ZHA Metering cluster ([@presslab-us] - [#26201]) ([zha docs])
-- Fix flaky updater tests ([@andrewsayre] - [#26221])
-- Remove throttle from update ([@michaeldavie] - [#26216]) ([environment_canada docs])
-- Bump dependency to add PLAY_STATE_STOPPED ([@schmittx] - [#26239]) ([apple_tv docs])
-- Cleanup strings ([@andrewsayre] - [#26243]) ([smartthings docs])
-- Fix WWLLN entity management ([@exxamalte] - [#26250])
-- Enable cert_expiry config entries ([@Cereal2nd] - [#25624]) ([cert_expiry docs])
-- Velbus config entries remove decorator ([@Cereal2nd] - [#26256]) ([velbus docs])
-- Bump androidtv to 0.0.25 and add tests ([@JeffLIrion] - [#26202]) ([androidtv docs])
-- Add two new methods to the OpenUV component that consume only a singl… ([@StephenWetzel] - [#26207]) ([openuv docs])
-- Clean up HEOS strings ([@andrewsayre] - [#26242]) ([heos docs])
-- Fix deConz thermostat integration ([@5mauggy] - [#26267]) ([deconz docs])
-- Remove deprecated SMA config ([@balloob] - [#26306]) ([sma docs]) (breaking change)
-- Add HEAD and PUT support to webhooks ([@balloob] - [#26299]) ([webhook docs])
-- Add support for Homekit accessory battery sensors ([@Jc2k] - [#26210]) ([homekit_controller docs])
-- Add Withings support ([@vangorra] - [#25154]) ([withings docs]) (new-integration)
-- Add precision argument to the Range Filter ([@dgomes] - [#25874]) ([filter docs])
-- Fetch Onkyo current radio preset ([@pszafer] - [#26211]) ([onkyo docs])
-- UniFi - use entity registry disabled_by to control available entities ([@Kane610] - [#26141]) ([unifi docs])
-- Fix onvif camera setup error ([@sanyatuning] - [#24585]) ([onvif docs])
-- Upgrade youtube_dl to 2019.09.01 ([@BKPepe] - [#26330]) ([media_extractor docs])
-- Add a keypress service for AlarmDecoder ([@jkeljo] - [#26100]) ([alarmdecoder docs])
-- Add support for Supla switches ([@Rocik] - [#26188]) ([supla docs]) (new-platform)
-- Change evohome to asyncio client ([@zxdavb] - [#26042]) ([evohome docs])
-- Upgrade sqlalchemy to 1.3.8 ([@BKPepe] - [#26331]) ([recorder docs]) ([sql docs])
-- Migrate Axis, deCONZ and UniFi to use config entry subclass ([@Kane610] - [#26173]) ([axis docs]) ([deconz docs]) ([unifi docs])
-- Upgrade tibber library ([@Danielhiversen] - [#26332]) ([tibber docs])
-- Inverted rflink cover ([@fmartens] - [#26038]) ([rflink docs])
-- UniFi - Simplify getting controller from config entry ([@Kane610] - [#26335]) ([unifi docs])
-- Add BeeWi SmartClim BLE sensors ([@alemuro] - [#26174]) ([beewi_smartclim docs]) (new-integration)
-- New template sensor attributes ([@gadgetchnnel] - [#26127]) ([template docs])
-- Add improvements of device_automation from frontend PR 3514 ([@emontnemery] - [#26295]) ([automation docs]) ([device_automation docs]) ([light docs])
-- added missing bluepy dependency for miflora ([@ChristianKuehnel] - [#26297]) ([miflora docs])
-- USGS Earthquakes icon for geolocation entities ([@exxamalte] - [#26353]) ([usgs_earthquakes_feed docs])
-- Test with 3.6.1 in Travis ([@scop] - [#26347])
-- Push to version 0.7.10 of denonavr ([@scarface-4711] - [#26362]) ([denonavr docs])
-- Bump androidtv to 0.0.26 and update tests ([@JeffLIrion] - [#26340])
-- Update google_maps dependency and improve error message ([@costastf] - [#26361]) ([google_maps docs])
-- Update zigpy_zigate to 0.2.0 ([@doudz] - [#26327]) ([zha docs])
-- Allow passing dictionaries to async_register_entity_service ([@balloob] - [#26370]) ([light docs]) ([switch docs])
-- Support new climate arch for zhong_hong ([@crhan] - [#26309]) ([zhong_hong docs])
-- Correct file permissions, removing executable bits ([@frenck] - [#26376])
-- Use literal string interpolation in integrations A (f-strings) ([@frenck] - [#26377])
-- Remove solaredge_local duplicate code ([@ThaStealth] - [#25941]) ([solaredge_local docs])
-- Use literal string interpolation in integrations B-D (f-strings) ([@frenck] - [#26378])
-- Use literal string interpolation in integrations E-G (f-strings) ([@frenck] - [#26379])
-- GeoNet NZ Quakes Sensor ([@exxamalte] - [#26078]) ([geonetnz_quakes docs]) (new-platform)
-- Use literal string interpolation in integrations H-J (f-strings) ([@frenck] - [#26380])
-- Removes executable but from hassfest codeowners ([@frenck] - [#26381])
-- Add support Slide cover ([@ualex73] - [#25913]) ([slide docs]) (new-integration)
-- Use literal string interpolation in integrations N-Q (f-strings) ([@frenck] - [#26391])
-- Update OpenCV 4.1.1 / Numpy 1.17.1 ([@pvizeli] - [#26387]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
-- Use literal string interpolation in integrations T-W (f-strings) ([@frenck] - [#26394])
-- Use literal string interpolation in integrations K-M (f-strings) ([@frenck] - [#26389])
-- Use literal string interpolation in integrations R-S (f-strings) ([@frenck] - [#26392])
-- Use literal string interpolation in integrations X-Z (f-strings) ([@frenck] - [#26395])
-- Fixes invalid JSON files and whitespace corrections in YAML files ([@frenck] - [#26396]) ([ihc docs]) ([point docs]) ([solax docs])
-- Refactor pihole integration ([@johnluetke] - [#25837]) ([pi_hole docs]) (breaking change)
-- Change xiaomi camera conf_host to template ([@vaidyasr] - [#25799]) ([xiaomi docs])
-- Fix Emulated Hue AttributeError: 'NoneType' object has no attribute '… ([@croghostrider] - [#26018]) ([emulated_hue docs])
-- Allow passing None as input_text config ([@balloob] - [#26409]) ([input_text docs])
-- IGN Sismologia icon for geolocation entities ([@exxamalte] - [#26408]) ([ign_sismologia docs])
-- Migrate legacy typehints in core to PEP-526 ([@frenck] - [#26403]) ([device_tracker docs])
-- Add X10 devices as ISY994 switches ([@taylorsilva] - [#26342]) ([isy994 docs])
-- Add config flow to linky ([@Quentame] - [#26076]) (breaking change)
-- Correct file permissions in slide integration ([@frenck] - [#26390]) ([slide docs])
-- Use literal string interpolation in honeywell ([@zxdavb] - [#26386]) ([honeywell docs])
-- Initial commit ([@zxdavb] - [#26385]) ([geniushub docs])
-- Initial commit ([@zxdavb] - [#26383]) ([evohome docs])
-- NSW Rural Fire Service icon for geolocation entities ([@exxamalte] - [#26416]) ([nsw_rural_fire_service_feed docs])
-- Add prettier to vscode ([@pvizeli] - [#26417])
-- Updated frontend to 20190904.0 ([@bramkragten] - [#26421]) ([frontend docs])
-- Add device to mqtt camera ([@zewelor] - [#26238]) ([mqtt docs])
-- Entity registry doesn't overwrite with None ([@Swamp-Ig] - [#24275])
-- Replaces IOError by OSError ([@frenck] - [#26428])
-- Add atome sensor platform ([@BaQs] - [#26197]) ([atome docs]) (new-integration)
-- Cleanup Dockerfile.dev ([@pvizeli] - [#26451])
-- Add device automation condition ([@emontnemery] - [#26313]) ([automation docs]) ([device_automation docs]) ([light docs])
-- Queensland Bushfire Alert icon for geolocation entities ([@exxamalte] - [#26439]) ([qld_bushfire docs])
-- Standardize Plex server connections ([@jjlawren] - [#26444]) ([plex docs]) (breaking change)
-- Add plex server config options to media_player platform ([@jjlawren] - [#26458]) ([plex docs])
-- Add device automation action ([@emontnemery] - [#26455]) ([device_automation docs]) ([light docs])
-- deCONZ - use entity registry disabled_by to control available entities ([@Kane610] - [#26219]) ([deconz docs])
-- Add person to device_sun_light_trigger ([@kellerza] - [#25877]) ([device_sun_light_trigger docs])
-- Change darksky icon for clear night ([@Mariusthvdb] - [#26452]) ([darksky docs])
-- Jewish calendar binary sensor ([@tsvi] - [#26200]) ([jewish_calendar docs]) (breaking change) (new-platform)
-- bump geniushub client ([@zxdavb] - [#26476]) ([geniushub docs])
-- Unify device_state_attributes handling for Homematic IP Cloud ([@SukramJ] - [#26449]) ([homematicip_cloud docs]) (breaking change)
-- Add yeelight nightlight support via separate light entity ([@zewelor] - [#26224]) ([yeelight docs])
-- Add set scene service calls to yeelight ([@zewelor] - [#26255]) ([yeelight docs])
-- Add device_info to Linky integration ([@Quentame] - [#26477])
-- Update radiotherm climate attributes ([@dieselrabbit] - [#26465]) ([radiotherm docs]) (breaking change)
-- Add Viessmann ViCare Climate platform ([@oischinger] - [#26151]) ([vicare docs]) (new-integration)
-- Add new integration for Jandy iAqualink pool control ([@flz] - [#26034]) ([iaqualink docs]) (new-integration)
-- Add protocol and model as an optional restriction for tellstick sensors ([@brange] - [#26026]) ([tellstick docs])
-- Fix KNX light tunable white rounding error ([@farmio] - [#26364]) ([knx docs])
-- Bump aiowwlln to 2.0.1 ([@bachya] - [#26486])
-- Vicare: Avoid invalid temperature values ([@oischinger] - [#26485]) ([vicare docs])
-- Use PEP 526 type annotations, add some type hints ([@scop] - [#26464])
-- Restructure Z-Wave Climate ([@Santobert] - [#25724]) ([zwave docs])
-- fix cluster configuration ([@dmulcahey] - [#26494]) ([zha docs])
-- Bump androidtv to 0.0.27 ([@JeffLIrion] - [#26497]) ([androidtv docs])
-- Device automations: Rename name to entity_name in translations ([@emontnemery] - [#26491]) ([light docs])
-- Bump ZHA dependencies. ([@Adminiuga] - [#26504]) ([zha docs])
-- Bump geniushubclient ([@zxdavb] - [#26519]) ([geniushub docs])
-- Update to async_upnp_client==0.14.11 ([@StevenLooman] - [#26515]) ([dlna_dmr docs]) ([upnp docs])
-- Updated frontend to 20190908.0 ([@bramkragten] - [#26524]) ([frontend docs])
-- Add vivotek camera component ([@HarlemSquirrel] - [#26071]) ([vivotek docs]) (new-integration)
-- Enable SolarEdge config entries ([@Cereal2nd] - [#26282]) ([solaredge docs]) (breaking change)
-- use newly added is_server for cluster reporting ([@dmulcahey] - [#26533]) ([zha docs])
-- Add device automation support to switch entities ([@emontnemery] - [#26466]) ([device_automation docs]) ([light docs]) ([switch docs])
-- Remove device from device action schema ([@emontnemery] - [#26536]) ([device_automation docs])
-- Move iaqualink update from climate to component ([@flz] - [#26505]) ([iaqualink docs])
-- Do not complain about automatic generated files ([@balloob] - [#26540])
-- Fix Tuya Light without brightness ([@tyjtyj] - [#26534]) ([tuya docs])
-- Add Delta Counter of HmIP-SPDR to Homematic IP Cloud ([@SukramJ] - [#26538]) ([homematicip_cloud docs])
-- Add light platform to iaqualink integration ([@flz] - [#26484]) ([iaqualink docs]) (new-platform)
-- Move config and connections to Plex component ([@jjlawren] - [#26488]) ([discovery docs]) ([plex docs]) (breaking change)
-- Fix radiotherm local time ([@tsvi] - [#26526]) ([radiotherm docs])
-- Add more attributes to vicare climate entity ([@oischinger] - [#26521]) ([vicare docs])
-- Add growatt server integration ([@indykoning] - [#25635]) ([growatt_server docs]) (new-integration)
-- Add zwave application version ([@lifeisafractal] - [#26205]) ([zwave docs])
-- Remove unnecessary force_refresh=True, clarify system behavior ([@flz] - [#26543]) ([iaqualink docs])
-- Add Météo France icons + device_class ([@Quentame] - [#26441]) ([meteo_france docs])
-- Bump geniushub-client to 0.6.13 ([@zxdavb] - [#26554]) ([geniushub docs])
-- Add sensor platform to iaqualink component ([@flz] - [#26544]) ([iaqualink docs]) (new-platform)
-- Refactor Cast ([@balloob] - [#26550]) ([cast docs])
-- fix events for smartthings acceleration cluster ([@dmulcahey] - [#26557]) ([zha docs])
-- osram cluster ([@dmulcahey] - [#26555]) ([zha docs])
-- Nuki less strict ([@pvizeli] - [#26542]) ([nuki docs])
-- deCONZ device automations ([@Kane610] - [#26366]) ([deconz docs])
-- Improve startup of devcontainer ([@pvizeli] - [#26572])
-- Cleanup stale script stuff ([@pvizeli] - [#26573])
-- Bump UPC connect / fix auth issue ([@pvizeli] - [#26570]) ([upc_connect docs])
-- bump dependencies ([@dmulcahey] - [#26576]) ([zha docs])
-- Updated frontend to 20190911.0 ([@bramkragten] - [#26578]) ([frontend docs])
-- Make uk_transport sensor timezone/DST aware ([@tsvi] - [#26577]) ([uk_transport docs])
-- Fix GTFS sensor wrong timezone ([@tsvi] - [#26580]) ([gtfs docs])
-- Add switch platform to iaqualink integration ([@flz] - [#26545]) ([iaqualink docs]) (new-platform)
-- Add Obihai integration ([@dshokouhi] - [#26537]) ([obihai docs]) (new-integration)
-- Remove default host for Plex config ([@jjlawren] - [#26583]) ([plex docs]) (breaking change)
+## 所有变更
+- 更新 Azure Pipelines 的 azure-pipelines-release.yml ([@pvizeli] - [#26128])
+- 将自己添加为 HmIP Cloud 的代码所有者 ([@SukramJ] - [#26140]) ([homematicip_cloud docs])
+- DuckDNS 设置退避机制 ([@kellerza] - [#25899]) ([duckdns docs])
+- Venstar：为 set_temperature() 的所有分支定义成功状态 ([@iamtpage] - [#26148]) ([venstar docs])
+- 添加 NWS 天气 ([@MatthewFlamm] - [#23647]) ([nws docs]) (new-integration)
+- 在核心中使用字面量字符串插值（f-strings） ([@frenck] - [#26166])
+- 允许为夜间构建提升版本号 ([@balloob] - [#26167])
+- 更新 ambiclimate 库 ([@Danielhiversen] - [#26182]) ([ambiclimate docs])
+- 重构 open garage ([@Danielhiversen] - [#26179]) ([opengarage docs])
+- 加快历史记录 `get_states` ([@bramkragten] - [#23881]) ([history docs])
+- Huawei LTE 杂项改进 ([@scop] - [#26203]) ([huawei_lte docs])
+- 夜间构建 ([@pvizeli] - [#26204])
+- 添加获取单个 ZHA 设备的 web socket API 命令 ([@dmulcahey] - [#26196]) ([zha docs])
+- 更新 sensor.py ([@newbee112] - [#26218]) ([glances docs])
+- 支持 ZHA 计量集群的格式化和缩放 ([@presslab-us] - [#26201]) ([zha docs])
+- 修复不稳定的更新器测试 ([@andrewsayre] - [#26221])
+- 从更新中移除节流 ([@michaeldavie] - [#26216]) ([environment_canada docs])
+- 升级依赖以添加 PLAY_STATE_STOPPED ([@schmittx] - [#26239]) ([apple_tv docs])
+- 清理字符串 ([@andrewsayre] - [#26243]) ([smartthings docs])
+- 修复 WWLLN 实体管理 ([@exxamalte] - [#26250])
+- 启用 cert_expiry 配置项 ([@Cereal2nd] - [#25624]) ([cert_expiry docs])
+- Velbus 配置项移除装饰器 ([@Cereal2nd] - [#26256]) ([velbus docs])
+- 将 androidtv 升级到 0.0.25 并添加测试 ([@JeffLIrion] - [#26202]) ([androidtv docs])
+- 为 OpenUV 组件添加两个仅消耗单个…的新方法 ([@StephenWetzel] - [#26207]) ([openuv docs])
+- 清理 HEOS 字符串 ([@andrewsayre] - [#26242]) ([heos docs])
+- 修复 deConz 温控器集成 ([@5mauggy] - [#26267]) ([deconz docs])
+- 移除已弃用的 SMA 配置 ([@balloob] - [#26306]) ([sma docs]) (breaking change)
+- 为 webhook 添加 HEAD 和 PUT 支持 ([@balloob] - [#26299]) ([webhook docs])
+- 添加对 Homekit 配件电池传感器的支持 ([@Jc2k] - [#26210]) ([homekit_controller docs])
+- 添加 Withings 支持 ([@vangorra] - [#25154]) ([withings docs]) (new-integration)
+- 为范围过滤器添加精度参数 ([@dgomes] - [#25874]) ([filter docs])
+- 获取 Onkyo 当前电台预设 ([@pszafer] - [#26211]) ([onkyo docs])
+- UniFi - 使用实体注册表的 disabled_by 控制可用实体 ([@Kane610] - [#26141]) ([unifi docs])
+- 修复 onvif 摄像头设置错误 ([@sanyatuning] - [#24585]) ([onvif docs])
+- 将 youtube_dl 升级到 2019.09.01 ([@BKPepe] - [#26330]) ([media_extractor docs])
+- 为 AlarmDecoder 添加按键服务 ([@jkeljo] - [#26100]) ([alarmdecoder docs])
+- 添加对 Supla 开关的支持 ([@Rocik] - [#26188]) ([supla docs]) (new-platform)
+- 将 evohome 更改为 asyncio 客户端 ([@zxdavb] - [#26042]) ([evohome docs])
+- 将 sqlalchemy 升级到 1.3.8 ([@BKPepe] - [#26331]) ([recorder docs]) ([sql docs])
+- 将 Axis、deCONZ 和 UniFi 迁移为使用配置项子类 ([@Kane610] - [#26173]) ([axis docs]) ([deconz docs]) ([unifi docs])
+- 升级 tibber 库 ([@Danielhiversen] - [#26332]) ([tibber docs])
+- 反转 rflink 窗帘 ([@fmartens] - [#26038]) ([rflink docs])
+- UniFi - 简化从配置项获取控制器 ([@Kane610] - [#26335]) ([unifi docs])
+- 添加 BeeWi SmartClim BLE 传感器 ([@alemuro] - [#26174]) ([beewi_smartclim docs]) (new-integration)
+- 新的模板传感器属性 ([@gadgetchnnel] - [#26127]) ([template docs])
+- 添加来自前端 PR 3514 的 device_automation 改进 ([@emontnemery] - [#26295]) ([automation docs]) ([device_automation docs]) ([light docs])
+- 为 miflora 添加缺失的 bluepy 依赖 ([@ChristianKuehnel] - [#26297]) ([miflora docs])
+- 为地理位置实体添加 USGS Earthquakes 图标 ([@exxamalte] - [#26353]) ([usgs_earthquakes_feed docs])
+- 在 Travis 中使用 3.6.1 进行测试 ([@scop] - [#26347])
+- 推送 denonavr 0.7.10 版本 ([@scarface-4711] - [#26362]) ([denonavr docs])
+- 将 androidtv 升级到 0.0.26 并更新测试 ([@JeffLIrion] - [#26340])
+- 更新 google_maps 依赖并改进错误消息 ([@costastf] - [#26361]) ([google_maps docs])
+- 将 zigpy_zigate 更新到 0.2.0 ([@doudz] - [#26327]) ([zha docs])
+- 允许向 async_register_entity_service 传递字典 ([@balloob] - [#26370]) ([light docs]) ([switch docs])
+- 为 zhong_hong 支持新的气候架构 ([@crhan] - [#26309]) ([zhong_hong docs])
+- 修正文件权限，移除可执行位 ([@frenck] - [#26376])
+- 在集成 A 中使用字面量字符串插值（f-strings） ([@frenck] - [#26377])
+- 移除 solaredge_local 重复代码 ([@ThaStealth] - [#25941]) ([solaredge_local docs])
+- 在集成 B-D 中使用字面量字符串插值（f-strings） ([@frenck] - [#26378])
+- 在集成 E-G 中使用字面量字符串插值（f-strings） ([@frenck] - [#26379])
+- GeoNet NZ Quakes 传感器 ([@exxamalte] - [#26078]) ([geonetnz_quakes docs]) (new-platform)
+- 在集成 H-J 中使用字面量字符串插值（f-strings） ([@frenck] - [#26380])
+- 从 hassfest codeowners 中移除可执行位 ([@frenck] - [#26381])
+- 添加对 Slide 窗帘的支持 ([@ualex73] - [#25913]) ([slide docs]) (new-integration)
+- 在集成 N-Q 中使用字面量字符串插值（f-strings） ([@frenck] - [#26391])
+- 更新 OpenCV 4.1.1 / Numpy 1.17.1 ([@pvizeli] - [#26387]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
+- 在集成 T-W 中使用字面量字符串插值（f-strings） ([@frenck] - [#26394])
+- 在集成 K-M 中使用字面量字符串插值（f-strings） ([@frenck] - [#26389])
+- 在集成 R-S 中使用字面量字符串插值（f-strings） ([@frenck] - [#26392])
+- 在集成 X-Z 中使用字面量字符串插值（f-strings） ([@frenck] - [#26395])
+- 修复无效的 JSON 文件及 YAML 文件中的空白修正 ([@frenck] - [#26396]) ([ihc docs]) ([point docs]) ([solax docs])
+- 重构 pihole 集成 ([@johnluetke] - [#25837]) ([pi_hole docs]) (breaking change)
+- 将小米摄像头 conf_host 更改为模板 ([@vaidyasr] - [#25799]) ([xiaomi docs])
+- 修复 Emulated Hue AttributeError: 'NoneType' object has no attribute '… ([@croghostrider] - [#26018]) ([emulated_hue docs])
+- 允许将 None 作为 input_text 配置传入 ([@balloob] - [#26409]) ([input_text docs])
+- 为地理位置实体添加 IGN Sismologia 图标 ([@exxamalte] - [#26408]) ([ign_sismologia docs])
+- 将核心中的旧式类型注解迁移到 PEP-526 ([@frenck] - [#26403]) ([device_tracker docs])
+- 将 X10 设备添加为 ISY994 开关 ([@taylorsilva] - [#26342]) ([isy994 docs])
+- 为 linky 添加配置流程 ([@Quentame] - [#26076]) (breaking change)
+- 修正 slide 集成中的文件权限 ([@frenck] - [#26390]) ([slide docs])
+- 在 honeywell 中使用字面量字符串插值 ([@zxdavb] - [#26386]) ([honeywell docs])
+- 初始提交 ([@zxdavb] - [#26385]) ([geniushub docs])
+- 初始提交 ([@zxdavb] - [#26383]) ([evohome docs])
+- 为地理位置实体添加 NSW Rural Fire Service 图标 ([@exxamalte] - [#26416]) ([nsw_rural_fire_service_feed docs])
+- 为 vscode 添加 prettier ([@pvizeli] - [#26417])
+- 将前端更新到 20190904.0 ([@bramkragten] - [#26421]) ([frontend docs])
+- 为 mqtt 摄像头添加设备 ([@zewelor] - [#26238]) ([mqtt docs])
+- 实体注册表不再用 None 覆盖 ([@Swamp-Ig] - [#24275])
+- 将 IOError 替换为 OSError ([@frenck] - [#26428])
+- 添加 atome 传感器平台 ([@BaQs] - [#26197]) ([atome docs]) (new-integration)
+- 清理 Dockerfile.dev ([@pvizeli] - [#26451])
+- 添加设备自动化条件 ([@emontnemery] - [#26313]) ([automation docs]) ([device_automation docs]) ([light docs])
+- 为地理位置实体添加 Queensland Bushfire Alert 图标 ([@exxamalte] - [#26439]) ([qld_bushfire docs])
+- 标准化 Plex 服务器连接 ([@jjlawren] - [#26444]) ([plex docs]) (breaking change)
+- 为 media_player 平台添加 Plex 服务器配置选项 ([@jjlawren] - [#26458]) ([plex docs])
+- 添加设备自动化动作 ([@emontnemery] - [#26455]) ([device_automation docs]) ([light docs])
+- deCONZ - 使用实体注册表的 disabled_by 控制可用实体 ([@Kane610] - [#26219]) ([deconz docs])
+- 为 device_sun_light_trigger 添加人员 ([@kellerza] - [#25877]) ([device_sun_light_trigger docs])
+- 更改晴朗夜晚的 darksky 图标 ([@Mariusthvdb] - [#26452]) ([darksky docs])
+- 犹太历二进制传感器 ([@tsvi] - [#26200]) ([jewish_calendar docs]) (breaking change) (new-platform)
+- 升级 geniushub 客户端 ([@zxdavb] - [#26476]) ([geniushub docs])
+- 统一 Homematic IP Cloud 的 device_state_attributes 处理 ([@SukramJ] - [#26449]) ([homematicip_cloud docs]) (breaking change)
+- 通过单独的灯光实体为 yeelight 添加小夜灯支持 ([@zewelor] - [#26224]) ([yeelight docs])
+- 为 yeelight 添加设置场景服务调用 ([@zewelor] - [#26255]) ([yeelight docs])
+- 为 Linky 集成添加 device_info ([@Quentame] - [#26477])
+- 更新 radiotherm 气候属性 ([@dieselrabbit] - [#26465]) ([radiotherm docs]) (breaking change)
+- 添加 Viessmann ViCare 气候平台 ([@oischinger] - [#26151]) ([vicare docs]) (new-integration)
+- 为 Jandy iAqualink 泳池控制添加新集成 ([@flz] - [#26034]) ([iaqualink docs]) (new-integration)
+- 添加协议和型号作为 tellstick 传感器的可选限制条件 ([@brange] - [#26026]) ([tellstick docs])
+- 修复 KNX 灯光可调白光的舍入误差 ([@farmio] - [#26364]) ([knx docs])
+- 将 aiowwlln 升级到 2.0.1 ([@bachya] - [#26486])
+- Vicare：避免无效的温度值 ([@oischinger] - [#26485]) ([vicare docs])
+- 使用 PEP 526 类型注解，添加一些类型提示 ([@scop] - [#26464])
+- 重构 Z-Wave 气候 ([@Santobert] - [#25724]) ([zwave docs])
+- 修复集群配置 ([@dmulcahey] - [#26494]) ([zha docs])
+- 将 androidtv 升级到 0.0.27 ([@JeffLIrion] - [#26497]) ([androidtv docs])
+- 设备自动化：在翻译中将 name 重命名为 entity_name ([@emontnemery] - [#26491]) ([light docs])
+- 升级 ZHA 依赖。 ([@Adminiuga] - [#26504]) ([zha docs])
+- 升级 geniushubclient ([@zxdavb] - [#26519]) ([geniushub docs])
+- 更新到 async_upnp_client==0.14.11 ([@StevenLooman] - [#26515]) ([dlna_dmr docs]) ([upnp docs])
+- 将前端更新到 20190908.0 ([@bramkragten] - [#26524]) ([frontend docs])
+- 添加 vivotek 摄像头组件 ([@HarlemSquirrel] - [#26071]) ([vivotek docs]) (new-integration)
+- 启用 SolarEdge 配置项 ([@Cereal2nd] - [#26282]) ([solaredge docs]) (breaking change)
+- 使用新添加的 is_server 进行集群报告 ([@dmulcahey] - [#26533]) ([zha docs])
+- 为开关实体添加设备自动化支持 ([@emontnemery] - [#26466]) ([device_automation docs]) ([light docs]) ([switch docs])
+- 从设备动作模式中移除 device ([@emontnemery] - [#26536]) ([device_automation docs])
+- 将 iaqualink 更新从气候移至组件 ([@flz] - [#26505]) ([iaqualink docs])
+- 不再对自动生成的文件报错 ([@balloob] - [#26540])
+- 修复没有亮度的 Tuya 灯光 ([@tyjtyj] - [#26534]) ([tuya docs])
+- 为 Homematic IP Cloud 添加 HmIP-SPDR 的增量计数器 ([@SukramJ] - [#26538]) ([homematicip_cloud docs])
+- 为 iaqualink 集成添加灯光平台 ([@flz] - [#26484]) ([iaqualink docs]) (new-platform)
+- 将配置和连接移至 Plex 组件 ([@jjlawren] - [#26488]) ([discovery docs]) ([plex docs]) (breaking change)
+- 修复 radiotherm 本地时间 ([@tsvi] - [#26526]) ([radiotherm docs])
+- 为 vicare 气候实体添加更多属性 ([@oischinger] - [#26521]) ([vicare docs])
+- 添加 growatt server 集成 ([@indykoning] - [#25635]) ([growatt_server docs]) (new-integration)
+- 添加 zwave 应用版本 ([@lifeisafractal] - [#26205]) ([zwave docs])
+- 移除不必要的 force_refresh=True，澄清系统行为 ([@flz] - [#26543]) ([iaqualink docs])
+- 为 Météo France 添加图标 + device_class ([@Quentame] - [#26441]) ([meteo_france docs])
+- 将 geniushub-client 升级到 0.6.13 ([@zxdavb] - [#26554]) ([geniushub docs])
+- 为 iaqualink 组件添加传感器平台 ([@flz] - [#26544]) ([iaqualink docs]) (new-platform)
+- 重构 Cast ([@balloob] - [#26550]) ([cast docs])
+- 修复 smartthings 加速度集群的事件 ([@dmulcahey] - [#26557]) ([zha docs])
+- osram 集群 ([@dmulcahey] - [#26555]) ([zha docs])
+- Nuki 放宽限制 ([@pvizeli] - [#26542]) ([nuki docs])
+- deCONZ 设备自动化 ([@Kane610] - [#26366]) ([deconz docs])
+- 改进 devcontainer 的启动 ([@pvizeli] - [#26572])
+- 清理过时的脚本内容 ([@pvizeli] - [#26573])
+- 升级 UPC connect / 修复认证问题 ([@pvizeli] - [#26570]) ([upc_connect docs])
+- 升级依赖 ([@dmulcahey] - [#26576]) ([zha docs])
+- 将前端更新到 20190911.0 ([@bramkragten] - [#26578]) ([frontend docs])
+- 使 uk_transport 传感器支持时区/夏令时 ([@tsvi] - [#26577]) ([uk_transport docs])
+- 修复 GTFS 传感器时区错误 ([@tsvi] - [#26580]) ([gtfs docs])
+- 为 iaqualink 集成添加开关平台 ([@flz] - [#26545]) ([iaqualink docs]) (new-platform)
+- 添加 Obihai 集成 ([@dshokouhi] - [#26537]) ([obihai docs]) (new-integration)
+- 移除 Plex 配置的默认主机 ([@jjlawren] - [#26583]) ([plex docs]) (breaking change)
 - Home Assistant Cast ([@balloob] - [#26566]) ([cast docs])
-- Deprecate Python 3.6.0 ([@pvizeli] - [#26575])
-- Check if git is dirty before committing ([@balloob] - [#26588])
-- Remove support of UniFi device tracker configuration import ([@Kane610] - [#26587]) ([unifi docs]) (breaking change)
-- Fix CCM messages ([@gerard33] - [#26589]) ([bmw_connected_drive docs]) (beta fix)
-- Update PyChromecast ([@balloob] - [#26594]) ([cast docs]) (beta fix)
-- Use Nabu Casa url if no https url set ([@balloob] - [#26682]) ([cast docs]) (beta fix)
-- Updated frontend to 20190917.0 ([@bramkragten] - [#26686]) ([frontend docs]) (beta fix)
-- Fix Nuki issues ([@pvizeli] - [#26689]) ([nuki docs]) (breaking change) (beta fix)
-- Bump connect-box library to fix logging ([@pvizeli] - [#26690]) ([upc_connect docs]) (beta fix)
-- Updated frontend to 20190917.1 ([@bramkragten] - [#26691]) ([frontend docs]) (beta fix)
-- Rename MockToggleDevice to MockToggleEntity ([@emontnemery] - [#26644]) (beta fix)
-- Fix translation, adjust trigger names ([@emontnemery] - [#26635]) ([device_automation docs]) ([light docs]) ([switch docs]) (beta fix)
-- Fix cert expiry config flow check and update ([@Cereal2nd] - [#26638]) ([cert_expiry docs]) (beta fix)
-- Fix release access for bram ([@pvizeli] - [#26693]) (beta fix)
-- Updated frontend to 20190917.2 ([@bramkragten] - [#26696]) ([frontend docs]) (beta fix)
-- Verify withings config ([@balloob] - [#26698]) ([withings docs]) (beta fix)
-- Updated frontend to 20190918.0 ([@bramkragten] - [#26704]) ([frontend docs]) (beta fix)
-- Fix yeelight inheritance order ([@zewelor] - [#26706]) ([yeelight docs]) (beta fix)
+- 弃用 Python 3.6.0 ([@pvizeli] - [#26575])
+- 在提交前检查 git 是否有未提交的更改 ([@balloob] - [#26588])
+- 移除对 UniFi 设备追踪器配置导入的支持 ([@Kane610] - [#26587]) ([unifi docs]) (breaking change)
+- 修复 CCM 消息 ([@gerard33] - [#26589]) ([bmw_connected_drive docs]) (beta fix)
+- 更新 PyChromecast ([@balloob] - [#26594]) ([cast docs]) (beta fix)
+- 在未设置 https url 时使用 Nabu Casa url ([@balloob] - [#26682]) ([cast docs]) (beta fix)
+- 将前端更新到 20190917.0 ([@bramkragten] - [#26686]) ([frontend docs]) (beta fix)
+- 修复 Nuki 问题 ([@pvizeli] - [#26689]) ([nuki docs]) (breaking change) (beta fix)
+- 升级 connect-box 库以修复日志问题 ([@pvizeli] - [#26690]) ([upc_connect docs]) (beta fix)
+- 将前端更新到 20190917.1 ([@bramkragten] - [#26691]) ([frontend docs]) (beta fix)
+- 将 MockToggleDevice 重命名为 MockToggleEntity ([@emontnemery] - [#26644]) (beta fix)
+- 修复翻译，调整触发器名称 ([@emontnemery] - [#26635]) ([device_automation docs]) ([light docs]) ([switch docs]) (beta fix)
+- 修复证书过期配置流程检查和更新 ([@Cereal2nd] - [#26638]) ([cert_expiry docs]) (beta fix)
+- 修复 bram 的发布访问权限 ([@pvizeli] - [#26693]) (beta fix)
+- 将前端更新到 20190917.2 ([@bramkragten] - [#26696]) ([frontend docs]) (beta fix)
+- 验证 withings 配置 ([@balloob] - [#26698]) ([withings docs]) (beta fix)
+- 将前端更新到 20190918.0 ([@bramkragten] - [#26704]) ([frontend docs]) (beta fix)
+- 修复 yeelight 继承顺序 ([@zewelor] - [#26706]) ([yeelight docs]) (beta fix)
 
 [#23647]: https://github.com/home-assistant/home-assistant/pull/23647
 [#23881]: https://github.com/home-assistant/home-assistant/pull/23881

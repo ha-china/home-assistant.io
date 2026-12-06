@@ -1,6 +1,6 @@
 ---
-title: "0.59: Order pizza, Entity Picker, Color Wheel"
-description: "If you don't want to create items on our shopping list with HTTP requests, just order pizza!"
+title: "0.59：订购披萨、实体选择器、色轮"
+description: "如果您不想通过 HTTP 请求在购物清单中添加条目，那就直接订购披萨吧！"
 date: 2017-12-03 02:00:00
 date_formatted: "December 3, 2017"
 author: Fabian Affolter
@@ -13,171 +13,171 @@ og_image: /images/blog/2017-12-0.59/components.png
 
 <a href='/integrations/#version/0.59'><img src='/images/blog/2017-12-0.59/components.png' style='border: 0;box-shadow: none;'></a>
 
-We are proud to announce the availability of Home Assistant 0.59. To keep you in the loop: This is the second last release in 2017. We have stuck to our bi-weekly release cycle for another year but we decided that we will take a little break between Christmas and New Year.
+我们很自豪地宣布 Home Assistant 0.59 正式发布。让您了解一下近况：这是 2017 年倒数第二次发布。我们已经坚持双周发布周期又一年了，但我们决定在圣诞节和新年之间稍作休息。
 
-## Dominos Pizza platform
-With the Dominos Pizza integration made by [@craigjmidwinter] your home is now taking care that you don't  starve. In combination with a [Skybell](/integrations/skybell/) or a [DoorBird](/integrations/doorbird/) you will know exactly when the pizza is in front of your door.
+## Dominos Pizza 平台
+有了 [@craigjmidwinter] 制作的 Dominos Pizza 集成，您的家现在可以确保您不会挨饿了。结合 [Skybell](/integrations/skybell/) 或 [DoorBird](/integrations/doorbird/)，您将准确知道披萨什么时候送到您家门口。
 
-## Color picker
-[@NovapaX] created a new color picker. While dragging the color badge with your finger, a badge will appear above your finger so you can see the current color.
-
-<p class='img'>
-    <img src='/images/blog/2017-12-0.59/color-wheel.png' alt='Screenshot of the color wheel.'>
-    Screenshot of the color wheel.
-</p>
-
-## Shopping list tweaks
-[@balloob] has refreshed the shopping list UI to make it more usable. It's now possible to add items by typing, instead of just voice. Also editing has been made easier.
-
-## Entity picker
-[@balloob] improved the way if you want to pick an entity. In the automation editor, the script editor and the service section of the Developer Tools it's much easier to identify the right one! The automation editor will only suggest relevant entities.
+## 颜色选择器
+[@NovapaX] 创建了一个新的颜色选择器。当您用手指拖动颜色标记时，手指上方会出现一个标记，让您可以看到当前的颜色。
 
 <p class='img'>
-    <img src='/images/blog/2017-12-0.59/picker.png' alt='Screenshot of the Entity Picker.'>
-    Screenshot of the of the Entity Picker.
+    <img src='/images/blog/2017-12-0.59/color-wheel.png' alt='色轮的截图。'>
+    色轮的截图。
 </p>
 
-## Hass.io Add-ons
-If you follow our [twitter feed](https://twitter.com/home_assistant) then you may already know that [@frenck](https://github.com/frenck) spent some time to bring new stuff to the [Community Hass.io Add-ons repository](https://github.com/hassio-addons/repository).
+## 购物清单改进
+[@balloob] 刷新了购物清单的用户界面，使其更易于使用。现在可以通过输入来添加条目，而不仅仅是语音。编辑也变得更加简单。
+
+## 实体选择器
+[@balloob] 改进了选择实体（entity）的方式。在自动化编辑器、脚本编辑器以及开发者工具的服务部分中，识别正确的实体会容易得多！自动化编辑器只会建议相关的实体。
+
+<p class='img'>
+    <img src='/images/blog/2017-12-0.59/picker.png' alt='实体选择器的截图。'>
+    实体选择器的截图。
+</p>
+
+## Hass.io 附加组件
+如果您关注我们的 [Twitter 动态](https://twitter.com/home_assistant)，那么您可能已经知道 [@frenck](https://github.com/frenck) 花了一些时间为 [Community Hass.io Add-ons 仓库](https://github.com/hassio-addons/repository)带来了新东西。
 
 - [Cloud9 IDE](https://github.com/hassio-addons/addon-ide)
-- [Terminal support](https://github.com/hassio-addons/addon-terminal)
-- New release of the [Tor add-on](https://github.com/hassio-addons/addon-tor)
+- [终端支持](https://github.com/hassio-addons/addon-terminal)
+- [Tor 附加组件](https://github.com/hassio-addons/addon-tor)的新版本
 
-## New Platforms
+## 新平台
 
-- Support for Unifi direct access device tracker (No unifi controller software) ([@w1ll1am23] - [#10097]) ([device_tracker.unifi_direct docs]) (new-platform)
-- Tahoma platform for Somfy Covers and Sensors ([@philklei] - [#10652]) ([tahoma docs]) ([cover.tahoma docs]) ([sensor.tahoma docs]) (new-platform)
-- New Hive Component / Platforms ([@Rendili] - [#9804]) ([hive docs]) ([climate.hive docs]) ([light.hive docs]) ([sensor.hive docs]) ([switch.hive docs]) (new-platform)
-- Add Dominos Pizza platform ([@craigjmidwinter] - [#10379]) ([dominos docs]) (new-platform)
-- Add tts.baidu platform ([@zhujisheng] - [#10724]) ([tts.baidu docs]) (new-platform)
-- Create ecobee weather platform ([@PhracturedBlue] - [#10869]) ([ecobee docs]) ([weather.ecobee docs]) (new-platform)
+- 支持通过 Unifi 直接访问的设备追踪器（无需 unifi 控制器软件）([@w1ll1am23] - [#10097]) ([device_tracker.unifi_direct docs]) (new-platform)
+- 用于 Somfy 窗帘和传感器的 Tahoma 平台 ([@philklei] - [#10652]) ([tahoma docs]) ([cover.tahoma docs]) ([sensor.tahoma docs]) (new-platform)
+- 新的 Hive 组件/平台 ([@Rendili] - [#9804]) ([hive docs]) ([climate.hive docs]) ([light.hive docs]) ([sensor.hive docs]) ([switch.hive docs]) (new-platform)
+- 添加 Dominos Pizza 平台 ([@craigjmidwinter] - [#10379]) ([dominos docs]) (new-platform)
+- 添加 tts.baidu 平台 ([@zhujisheng] - [#10724]) ([tts.baidu docs]) (new-platform)
+- 创建 ecobee 天气平台 ([@PhracturedBlue] - [#10869]) ([ecobee docs]) ([weather.ecobee docs]) (new-platform)
 
-## Release 0.59.1 - December 4
+## 0.59.1 版本 - 12 月 4 日
 
-- Fix Notifications for Android TV ([@danielperna84] - [#10798]) ([notify.nfandroidtv docs])
-- fix iOS component config generation ([@wrboyce] - [#10923])
-- Fix color wheel in group more info dialogs ([@NovapaX] - [#10934])
-- Dominos no order fix ([@craigjmidwinter] - [#10935]) ([dominos docs])
+- 修复 Android TV 的通知 ([@danielperna84] - [#10798]) ([notify.nfandroidtv docs])
+- 修复 iOS 组件配置生成 ([@wrboyce] - [#10923])
+- 修复分组更多信息对话框中的色轮 ([@NovapaX] - [#10934])
+- Dominos 无订单修复 ([@craigjmidwinter] - [#10935]) ([dominos docs])
 
-## Release 0.59.2 - December 6
+## 0.59.2 版本 - 12 月 6 日
 
-- Require FF43 for latest js ([@andrey-git] - [#10941])
-- Fix linksys_ap.py by inheriting DeviceScanner ([@mateuszdrab] - [#10947])
-- Upgrade tellduslive library version (closes https://github.com/home-assistant/home-assistant/issues/10922) ([@molobrakos] - [#10950]) ([tellduslive docs])
-- Allow chime to work for wink siren/chime ([@w1ll1am23] - [#10961]) ([wink docs])
-- Reload closest store on api menu request ([@craigjmidwinter] - [#10962]) ([dominos docs])
-- Revert pychromecast update ([@balloob] - [#10989]) ([media_player.cast docs])
+- 最新 js 需要 FF43 ([@andrey-git] - [#10941])
+- 通过继承 DeviceScanner 修复 linksys_ap.py ([@mateuszdrab] - [#10947])
+- 升级 tellduslive 库版本（关闭 https://github.com/home-assistant/home-assistant/issues/10922）([@molobrakos] - [#10950]) ([tellduslive docs])
+- 允许 chime 用于 wink 警笛/门铃 ([@w1ll1am23] - [#10961]) ([wink docs])
+- 在 api 菜单请求时重新加载最近的门店 ([@craigjmidwinter] - [#10962]) ([dominos docs])
+- 回滚 pychromecast 更新 ([@balloob] - [#10989]) ([media_player.cast docs])
 
-## If you need help...
+## 如果您需要帮助...
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+...请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议您使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- Added cycles config option to LaMetric notifications ([@frittes] - [#10656]) ([notify.lametric docs]) (breaking change)
-- Fix name collision when using multiple Hue bridges ([@zBart] - [#10486]) ([light.hue docs]) (breaking change)
-- Single LEDs in Blinkt support ([@matemaciek] - [#10581]) ([light.blinkt docs]) (breaking change)
-- Tellduslive update with support for auto config and Local api ([@fredrike] - [#10435]) ([tellduslive docs]) (breaking change)
-- Add useragent-based detection of JS version ([@andrey-git] - [#10776]) (breaking change)
+- 为 LaMetric 通知添加了 cycles 配置选项 ([@frittes] - [#10656]) ([notify.lametric docs]) (breaking change)
+- 修复使用多个 Hue 网桥时的名称冲突 ([@zBart] - [#10486]) ([light.hue docs]) (breaking change)
+- Blinkt 支持单个 LED ([@matemaciek] - [#10581]) ([light.blinkt docs]) (breaking change)
+- Tellduslive 更新，支持自动配置和本地 API ([@fredrike] - [#10435]) ([tellduslive docs]) (breaking change)
+- 添加基于 useragent 的 JS 版本检测 ([@andrey-git] - [#10776]) (breaking change)
 
-## All changes
+## 全部变更
 
-- Added unit_of_measurement to Currencylayer ([@arsaboo] - [#10598]) ([sensor.currencylayer docs])
-- Change generic thermostat - any toggle device as heater switch ([@milanvo] - [#10597]) ([climate.generic_thermostat docs])
-- Add hddtemp sensor device even if unreachable. ([@cgtobi] - [#10623]) ([sensor.hddtemp docs])
-- Restore target temperature for generic thermostat ([@tinloaf] - [#10635]) ([climate.generic_thermostat docs])
-- Update lnetatmo ([@gieljnssns] - [#10631]) ([netatmo docs])
-- Support for Unifi direct access device tracker (No unifi controller software) ([@w1ll1am23] - [#10097]) ([device_tracker.unifi_direct docs]) (new-platform)
-- Add Facebook Notification tests ([@broox] - [#10642])
-- Change some warnings to info ([@cgarwood] - [#10386]) ([emulated_hue docs])
-- Added cycles config option to LaMetric notifications ([@frittes] - [#10656]) ([notify.lametric docs]) (breaking change)
-- Netatmo httperror403 fix ([@gieljnssns] - [#10659]) ([netatmo docs])
-- Bump dev to 0.59.0.dev0 ([@fabaff] - [#10675])
-- Include unit_of_measurement as InfluxDb field ([@PeteBa] - [#9790]) ([influxdb docs])
-- Tahoma platform for Somfy Covers and Sensors ([@philklei] - [#10652]) ([tahoma docs]) ([cover.tahoma docs]) ([sensor.tahoma docs]) (new-platform)
-- Populate measurement state field for HA states like home/not_home ([@PeteBa] - [#9833]) ([influxdb docs])
-- Reorganize lint travis builds ([@balloob] - [#10670])
-- Refactored to new global json saving and loading ([@mnigbur] - [#10677])
-- Convert configurator to use markdown ([@balloob] - [#10668]) ([configurator docs]) ([light.hue docs])
-- index.html improvements ([@balloob] - [#10696])
-- Add Arm Custom Bypass to alarm_control_panel ([@uchagani] - [#10697]) ([alarm_control_panel docs])
-- Fix conversation ([@balloob] - [#10686]) ([conversation docs])
-- Shopping list: add item HTTP API ([@balloob] - [#10674]) ([shopping_list docs])
-- Add presence device_class ([@arsaboo] - [#10705]) ([binary_sensor docs])
-- python-miio version bumped for improved device support. ([@syssi] - [#10720]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
-- Adding Queue count sensor ([@bigwoof] - [#10723]) ([sensor.sabnzbd docs])
-- Bump pychromecast to 1.0.2 ([@OttoWinter] - [#10728]) ([media_player.cast docs])
-- Fix unit conversion for Sensibo A/C units ([@bryanyork] - [#10692]) ([climate.sensibo docs])
-- Optimised images. Saved 80 KB out of 656 KB. 12.3% overall (up to 32.1% per file) ([@grischard] - [#10735])
-- Add transmission rate ([@svenstaro] - [#10740]) ([sensor.fritzbox_netmonitor docs])
-- Update pytradfri to 4.1.0 ([@lwis] - [#10521]) ([tradfri docs]) ([light.tradfri docs])
-- Use new DoorBirdPy (v0.1.0) ([@Klikini] - [#10734]) ([doorbird docs])
-- Add fan and reduce I/O calls in radiotherm ([@TD22057] - [#10437]) ([climate.radiotherm docs])
-- New Hive Component / Platforms ([@Rendili] - [#9804]) ([hive docs]) ([climate.hive docs]) ([light.hive docs]) ([sensor.hive docs]) ([switch.hive docs]) (new-platform)
-- Temporarily fix yahoo weather API issue and add unit test. ([@cgtobi] - [#10737])
-- Google assistant climate mode fix ([@braddparker] - [#10726]) ([google_assistant.smart_home docs])
-- Protect sensitive information for Amcrest cameras ([@tchellomello] - [#10569]) ([amcrest docs]) ([camera.amcrest docs]) ([sensor.amcrest docs])
-- InfluxDB send retry after IOError ([@janLo] - [#10263]) ([influxdb docs])
-- Add Dominos Pizza platform ([@craigjmidwinter] - [#10379]) ([dominos docs]) (new-platform)
-- Fix name collision when using multiple Hue bridges ([@zBart] - [#10486]) ([light.hue docs]) (breaking change)
-- Make shell_command async ([@n8henrie] - [#10741]) ([shell_command docs])
-- Update CODEOWNERS with hive Component / Platforms ([@Rendili] - [#10775])
-- Bump total-connect-client version ([@uchagani] - [#10769]) ([alarm_control_panel.totalconnect docs])
-- Fix scene description formatting. ([@balloob] - [#10785])
-- Fixes #10773: Demo Alarm Broken ([@uchagani] - [#10777]) ([alarm_control_panel.demo docs])
-- Load Ring camera only with Ring Protect plan activated ([@tchellomello] - [#10739]) ([ring docs]) ([camera.ring docs])
-- system_log improvements ([@andrey-git] - [#10709]) ([system_log docs])
-- Fix WUnderground error handling, rework entity methods ([@milanvo] - [#10295]) ([sensor.wunderground docs])
-- Add away_mode_name to arlo alarm control panel ([@bcl1713] - [#10796]) ([alarm_control_panel.arlo docs])
-- Add missing docstring ([@fabaff] - [#10812]) ([notify.pushbullet docs])
-- Cloud cognito switch ([@balloob] - [#10823]) ([cloud docs])
-- Added sensor types from telldus server src ([@rasmusbe] - [#10787]) ([sensor.tellduslive docs])
-- Add tts.baidu platform ([@zhujisheng] - [#10724]) ([tts.baidu docs]) (new-platform)
-- make RGB values consistent as int. fixes #10766 ([@perosb] - [#10782])
-- Single LEDs in Blinkt support ([@matemaciek] - [#10581]) ([light.blinkt docs]) (breaking change)
-- Add debug ([@dgomes] - [#10828]) ([sensor.serial docs])
-- Fix "recently pair device" ([@stephenyeargin] - [#10832])
-- Fixed Yeelight's color temperature conversion to RGB ([@chocomega] - [#10831]) ([light.yeelight docs])
-- Fix for Sensibo with missing temperature ([@andrey-git] - [#10801]) ([climate.sensibo docs])
-- upgrade somecomfort to 0.5.0 ([@dferrante] - [#10834]) ([climate.honeywell docs])
-- Add support for logarithm in templates ([@odinuge] - [#10824])
-- Changing handling for google_assistant groups to treat them as lights. ([@snowzach] - [#10111])
-- Tellduslive update with support for auto config and Local api ([@fredrike] - [#10435]) ([tellduslive docs]) (breaking change)
-- KNX: Added config option for broadcasting current time to KNX bus. ([@Julius2342] - [#10654]) ([knx docs])
-- Ecobee set humidity level ([@cbulock] - [#10780]) ([ecobee docs]) ([climate.ecobee docs])
-- Add device class for low battery ([@schmittx] - [#10829]) ([binary_sensor docs])
-- Tellduslive: Use magic constants for battery level. Also, the previous formula for battery level was wrong. ([@molobrakos] - [#10788]) ([tellduslive docs])
-- Add useragent-based detection of JS version ([@andrey-git] - [#10776]) (breaking change)
-- add support for multiple execution per execute request ([@perosb] - [#10844]) ([google_assistant.http docs])
-- Upgrade HomeMatic, add devices ([@danielperna84] - [#10845]) ([homematic docs]) ([binary_sensor.homematic docs]) ([sensor.homematic docs])
-- Climate component: add supported_features ([@tinloaf] - [#10658]) ([climate docs]) ([climate.generic_thermostat docs]) ([climate.mqtt docs])
-- Upgrade mutagen to 1.39 ([@fabaff] - [#10851]) ([tts docs])
-- Updated codeowner for Tile device tracker ([@bachya] - [#10861])
-- Revert "KNX: Added config option for broadcasting current time to KNX bus. (#10654)" ([@Julius2342] - [#10874]) ([knx docs])
-- Upgrade distro to 1.1.0 ([@fabaff] - [#10850]) ([updater docs])
-- Bugfix trigger state with multible entities ([@pvizeli] - [#10857]) ([automation.state docs])
-- tellstick fix DEPENDENCIES and update tellcore-net ([@pvizeli] - [#10859]) ([tellstick docs]) ([sensor.tellstick docs])
-- Upgrade aiohttp to 2.3.5 ([@fabaff] - [#10889])
-- Upgrade fastdotcom to 0.0.3 ([@fabaff] - [#10886]) ([sensor.fastdotcom docs])
-- Upgrade schiene to 0.19 ([@fabaff] - [#10887]) ([sensor.deutsche_bahn docs])
-- Xiaomi Vacuum: remove deprecated calls ([@rytilahti] - [#10839]) ([vacuum.xiaomi_miio docs])
-- Create ecobee weather platform ([@PhracturedBlue] - [#10869]) ([ecobee docs]) ([weather.ecobee docs]) (new-platform)
-- Microsoft Text-to-speech: Fixing missing en-gb support bug ([@jeroenterheerdt] - [#10429]) ([tts.microsoft docs])
-- Upgrade youtube_dl to 2017.11.26 ([@fabaff] - [#10890]) ([media_extractor docs])
-- Upgrade yarl to 0.15.0 ([@fabaff] - [#10888])
-- Fix tests ([@pvizeli] - [#10891])
-- Refactored WHOIS sensor to resolve assumed key errors ([@GenericStudent] - [#10662]) ([sensor.whois docs])
-- Serve latest extra_html in dev mode ([@andrey-git] - [#10863])
-- Reload groups after saving a change via config API ([@andrey-git] - [#10877]) ([config.group docs])
-- Fix issues from review of ecobee weather component ([@PhracturedBlue] - [#10903]) ([weather.ecobee docs])
-- Bugfix #10902 ([@turbokongen] - [#10904]) ([zwave docs])
+- 为 Currencylayer 添加 unit_of_measurement ([@arsaboo] - [#10598]) ([sensor.currencylayer docs])
+- 更改通用恒温器 - 任何可切换设备均可作为加热开关 ([@milanvo] - [#10597]) ([climate.generic_thermostat docs])
+- 即使无法访问也添加 hddtemp 传感器设备 ([@cgtobi] - [#10623]) ([sensor.hddtemp docs])
+- 为通用恒温器恢复目标温度 ([@tinloaf] - [#10635]) ([climate.generic_thermostat docs])
+- 更新 lnetatmo ([@gieljnssns] - [#10631]) ([netatmo docs])
+- 支持通过 Unifi 直接访问的设备追踪器（无需 unifi 控制器软件）([@w1ll1am23] - [#10097]) ([device_tracker.unifi_direct docs]) (new-platform)
+- 添加 Facebook 通知测试 ([@broox] - [#10642])
+- 将一些警告改为信息 ([@cgarwood] - [#10386]) ([emulated_hue docs])
+- 为 LaMetric 通知添加了 cycles 配置选项 ([@frittes] - [#10656]) ([notify.lametric docs]) (breaking change)
+- Netatmo httperror403 修复 ([@gieljnssns] - [#10659]) ([netatmo docs])
+- 将 dev 版本提升至 0.59.0.dev0 ([@fabaff] - [#10675])
+- 将 unit_of_measurement 作为 InfluxDb 字段包含 ([@PeteBa] - [#9790]) ([influxdb docs])
+- 用于 Somfy 窗帘和传感器的 Tahoma 平台 ([@philklei] - [#10652]) ([tahoma docs]) ([cover.tahoma docs]) ([sensor.tahoma docs]) (new-platform)
+- 为 home/not_home 等 HA 状态填充 measurement 状态字段 ([@PeteBa] - [#9833]) ([influxdb docs])
+- 重组 lint travis 构建 ([@balloob] - [#10670])
+- 重构为新的全局 json 保存和加载 ([@mnigbur] - [#10677])
+- 将 configurator 转换为使用 markdown ([@balloob] - [#10668]) ([configurator docs]) ([light.hue docs])
+- index.html 改进 ([@balloob] - [#10696])
+- 为 alarm_control_panel 添加 Arm Custom Bypass ([@uchagani] - [#10697]) ([alarm_control_panel docs])
+- 修复 conversation ([@balloob] - [#10686]) ([conversation docs])
+- 购物清单：添加条目 HTTP API ([@balloob] - [#10674]) ([shopping_list docs])
+- 添加 presence device_class ([@arsaboo] - [#10705]) ([binary_sensor docs])
+- 提升 python-miio 版本以改进设备支持 ([@syssi] - [#10720]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
+- 添加队列计数传感器 ([@bigwoof] - [#10723]) ([sensor.sabnzbd docs])
+- 将 pychromecast 提升至 1.0.2 ([@OttoWinter] - [#10728]) ([media_player.cast docs])
+- 修复 Sensibo 空调设备的单位转换 ([@bryanyork] - [#10692]) ([climate.sensibo docs])
+- 优化图片。从 656 KB 中节省了 80 KB。总体节省 12.3%（单个文件最高达 32.1%）([@grischard] - [#10735])
+- 添加传输速率 ([@svenstaro] - [#10740]) ([sensor.fritzbox_netmonitor docs])
+- 将 pytradfri 更新至 4.1.0 ([@lwis] - [#10521]) ([tradfri docs]) ([light.tradfri docs])
+- 使用新的 DoorBirdPy (v0.1.0) ([@Klikini] - [#10734]) ([doorbird docs])
+- 在 radiotherm 中添加风扇并减少 I/O 调用 ([@TD22057] - [#10437]) ([climate.radiotherm docs])
+- 新的 Hive 组件/平台 ([@Rendili] - [#9804]) ([hive docs]) ([climate.hive docs]) ([light.hive docs]) ([sensor.hive docs]) ([switch.hive docs]) (new-platform)
+- 临时修复 yahoo 天气 API 问题并添加单元测试 ([@cgtobi] - [#10737])
+- Google 助手气候模式修复 ([@braddparker] - [#10726]) ([google_assistant.smart_home docs])
+- 保护 Amcrest 摄像头的敏感信息 ([@tchellomello] - [#10569]) ([amcrest docs]) ([camera.amcrest docs]) ([sensor.amcrest docs])
+- InfluxDB 在 IOError 后重试发送 ([@janLo] - [#10263]) ([influxdb docs])
+- 添加 Dominos Pizza 平台 ([@craigjmidwinter] - [#10379]) ([dominos docs]) (new-platform)
+- 修复使用多个 Hue 网桥时的名称冲突 ([@zBart] - [#10486]) ([light.hue docs]) (breaking change)
+- 使 shell_command 异步化 ([@n8henrie] - [#10741]) ([shell_command docs])
+- 使用 hive 组件/平台更新 CODEOWNERS ([@Rendili] - [#10775])
+- 提升 total-connect-client 版本 ([@uchagani] - [#10769]) ([alarm_control_panel.totalconnect docs])
+- 修复场景描述格式 ([@balloob] - [#10785])
+- 修复 #10773：演示报警损坏 ([@uchagani] - [#10777]) ([alarm_control_panel.demo docs])
+- 仅在激活 Ring Protect 计划时加载 Ring 摄像头 ([@tchellomello] - [#10739]) ([ring docs]) ([camera.ring docs])
+- system_log 改进 ([@andrey-git] - [#10709]) ([system_log docs])
+- 修复 WUnderground 错误处理，重构实体方法 ([@milanvo] - [#10295]) ([sensor.wunderground docs])
+- 为 arlo 报警控制面板添加 away_mode_name ([@bcl1713] - [#10796]) ([alarm_control_panel.arlo docs])
+- 添加缺失的 docstring ([@fabaff] - [#10812]) ([notify.pushbullet docs])
+- Cloud cognito 切换 ([@balloob] - [#10823]) ([cloud docs])
+- 添加来自 telldus 服务器源码的传感器类型 ([@rasmusbe] - [#10787]) ([sensor.tellduslive docs])
+- 添加 tts.baidu 平台 ([@zhujisheng] - [#10724]) ([tts.baidu docs]) (new-platform)
+- 使 RGB 值统一为 int。修复 #10766 ([@perosb] - [#10782])
+- Blinkt 支持单个 LED ([@matemaciek] - [#10581]) ([light.blinkt docs]) (breaking change)
+- 添加调试 ([@dgomes] - [#10828]) ([sensor.serial docs])
+- 修复"最近配对的设备" ([@stephenyeargin] - [#10832])
+- 修复 Yeelight 色温到 RGB 的转换 ([@chocomega] - [#10831]) ([light.yeelight docs])
+- 修复缺少温度的 Sensibo ([@andrey-git] - [#10801]) ([climate.sensibo docs])
+- 将 somecomfort 升级至 0.5.0 ([@dferrante] - [#10834]) ([climate.honeywell docs])
+- 在模板中添加对数支持 ([@odinuge] - [#10824])
+- 更改 google_assistant 分组的处理方式，将其视为灯 ([@snowzach] - [#10111])
+- Tellduslive 更新，支持自动配置和本地 API ([@fredrike] - [#10435]) ([tellduslive docs]) (breaking change)
+- KNX：添加向 KNX 总线广播当前时间的配置选项 ([@Julius2342] - [#10654]) ([knx docs])
+- Ecobee 设置湿度水平 ([@cbulock] - [#10780]) ([ecobee docs]) ([climate.ecobee docs])
+- 添加低电量的设备类别 ([@schmittx] - [#10829]) ([binary_sensor docs])
+- Tellduslive：为电池电量使用魔法常量。此外，之前的电池电量计算公式是错误的 ([@molobrakos] - [#10788]) ([tellduslive docs])
+- 添加基于 useragent 的 JS 版本检测 ([@andrey-git] - [#10776]) (breaking change)
+- 添加对每次 execute 请求多次执行的支持 ([@perosb] - [#10844]) ([google_assistant.http docs])
+- 升级 HomeMatic，添加设备 ([@danielperna84] - [#10845]) ([homematic docs]) ([binary_sensor.homematic docs]) ([sensor.homematic docs])
+- Climate 组件：添加 supported_features ([@tinloaf] - [#10658]) ([climate docs]) ([climate.generic_thermostat docs]) ([climate.mqtt docs])
+- 将 mutagen 升级至 1.39 ([@fabaff] - [#10851]) ([tts docs])
+- 更新 Tile 设备追踪器的代码负责人 ([@bachya] - [#10861])
+- 回滚"KNX：添加向 KNX 总线广播当前时间的配置选项 (#10654)" ([@Julius2342] - [#10874]) ([knx docs])
+- 将 distro 升级至 1.1.0 ([@fabaff] - [#10850]) ([updater docs])
+- 修复多个实体触发状态的 bug ([@pvizeli] - [#10857]) ([automation.state docs])
+- tellstick 修复 DEPENDENCIES 并更新 tellcore-net ([@pvizeli] - [#10859]) ([tellstick docs]) ([sensor.tellstick docs])
+- 将 aiohttp 升级至 2.3.5 ([@fabaff] - [#10889])
+- 将 fastdotcom 升级至 0.0.3 ([@fabaff] - [#10886]) ([sensor.fastdotcom docs])
+- 将 schiene 升级至 0.19 ([@fabaff] - [#10887]) ([sensor.deutsche_bahn docs])
+- Xiaomi 扫地机器人：移除已弃用的调用 ([@rytilahti] - [#10839]) ([vacuum.xiaomi_miio docs])
+- 创建 ecobee 天气平台 ([@PhracturedBlue] - [#10869]) ([ecobee docs]) ([weather.ecobee docs]) (new-platform)
+- Microsoft 文字转语音：修复缺少 en-gb 支持的 bug ([@jeroenterheerdt] - [#10429]) ([tts.microsoft docs])
+- 将 youtube_dl 升级至 2017.11.26 ([@fabaff] - [#10890]) ([media_extractor docs])
+- 将 yarl 升级至 0.15.0 ([@fabaff] - [#10888])
+- 修复测试 ([@pvizeli] - [#10891])
+- 重构 WHOIS 传感器以解决假定的键错误 ([@GenericStudent] - [#10662]) ([sensor.whois docs])
+- 在开发模式下提供最新的 extra_html ([@andrey-git] - [#10863])
+- 通过配置 API 保存更改后重新加载分组 ([@andrey-git] - [#10877]) ([config.group docs])
+- 修复 ecobee 天气组件审查中发现的问题 ([@PhracturedBlue] - [#10903]) ([weather.ecobee docs])
+- 修复 bug #10902 ([@turbokongen] - [#10904]) ([zwave docs])
 
 [#10097]: https://github.com/home-assistant/home-assistant/pull/10097
 [#10111]: https://github.com/home-assistant/home-assistant/pull/10111

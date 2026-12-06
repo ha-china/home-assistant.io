@@ -2,714 +2,713 @@
 title: Full Changelog for Home Assistant Core 2022.10
 description: Detailed changelog for the Home Assistant Core 2022.10 release
 ---
+以下是 Home Assistant Core 2022.10 版本中包含的所有变更。
 
-These are all the changes included in the Home Assistant Core 2022.10 release.
+如需更易读的摘要，请参阅：
+[本版本的发布说明博客](/blog/2022/10/05/release-202210/)。
 
-For a summary in a more readable format:
-[Release notes blog for this release](/blog/2022/10/05/release-202210/).
+## 完整变更日志
 
-## Full Changelog
-
-- Convert life360 to aiohttp ([@pnbruckner] - [#77508]) ([life360 docs])
-- Adjust temperature_unit in hisense_aehw4a1 ([@epenet] - [#77585]) ([hisense_aehw4a1 docs])
-- Adjust temperature_unit in heatmiser ([@epenet] - [#77584]) ([heatmiser docs])
-- Improve entity type hints [j-k] ([@epenet] - [#77594])
-- Improve type hints in home_connect ([@epenet] - [#77587]) ([home_connect docs])
-- Improve type hints in heatmiser ([@epenet] - [#77592]) ([heatmiser docs])
-- Improve type hints in hive ([@epenet] - [#77586]) ([hive docs])
-- Adjust Available in hisense_aehw4a1 ([@epenet] - [#77590]) ([hisense_aehw4a1 docs])
-- Implement reauth flow for volvooncall ([@y34hbuddy] - [#77328]) ([volvooncall docs])
+- 将 life360 转换为 aiohttp ([@pnbruckner] - [#77508]) ([life360 docs])
+- 调整 hisense_aehw4a1 中的 temperature_unit ([@epenet] - [#77585]) ([hisense_aehw4a1 docs])
+- 调整 heatmiser 中的 temperature_unit ([@epenet] - [#77584]) ([heatmiser docs])
+- 改进实体类型提示 [j-k] ([@epenet] - [#77594])
+- 改进 home_connect 中的类型提示 ([@epenet] - [#77587]) ([home_connect docs])
+- 改进 heatmiser 中的类型提示 ([@epenet] - [#77592]) ([heatmiser docs])
+- 改进 hive 中的类型提示 ([@epenet] - [#77586]) ([hive docs])
+- 调整 hisense_aehw4a1 中的 Available ([@epenet] - [#77590]) ([hisense_aehw4a1 docs])
+- 为 volvooncall 实现重新认证流程 ([@y34hbuddy] - [#77328]) ([volvooncall docs])
 - 2022.10.0.dev0 ([@balloob] - [#77635])
-- Adjust notify type hints in mysensors ([@epenet] - [#77647]) ([mysensors docs])
-- Bump ci env HA_SHORT_VERSION ([@MartinHjelmare] - [#77644])
-- Improve entity type hints [l] ([@epenet] - [#77655])
-- Add device class moisture ([@Ernst79] - [#77666]) ([sensor docs])
-- Fix demo external energy statistics ([@emontnemery] - [#77665]) ([demo docs])
-- Migrate ZHA lighting to use newer zigpy ZCL request syntax ([@puddly] - [#77676]) ([zha docs])
-- Cleanup IPMA code ([@dgomes] - [#77674]) ([ipma docs])
-- Time range should be treated as open ended ([@amitfin] - [#77660]) ([schedule docs])
-- Tweak schedule test ([@emontnemery] - [#77696]) ([schedule docs])
-- Improve some device registry tests ([@emontnemery] - [#77659])
-- Remove area_id from entity_registry.async_get_or_create ([@emontnemery] - [#77700])
-- Remove unnecessary use of dunder methods from entity registry ([@emontnemery] - [#77716])
-- Remove useless device_registry test ([@emontnemery] - [#77714])
-- Add Nobø Ecohub integration ([@oyvindwe] - [#50913]) ([nobo_hub docs]) (new-integration)
-- Simplify device registry ([@emontnemery] - [#77715])
-- Add mixin class CollectionEntity for the collection helper ([@emontnemery] - [#77703])
-- Use hass.config_entries.async_setup in mqtt test ([@jbouwh] - [#77750]) ([mqtt docs])
-- Enhance operating time sensor in Overkiz integration ([@iMicknl] - [#76688]) ([overkiz docs])
-- Address late review in Overkiz (add duration device class) ([@iMicknl] - [#77778]) ([overkiz docs])
-- Add goToAlias button (my position) to Overkiz integration ([@iMicknl] - [#76694]) ([overkiz docs])
-- Add support for AtlanticHeatRecoveryVentilation to Overkiz integration ([@iMicknl] - [#74015]) ([overkiz docs])
-- Add Boost/Away mode duration to Overkiz integration ([@iMicknl] - [#76690]) ([overkiz docs])
-- Expose battery and rssi sensors in Melnor Bluetooth integration ([@vanstinator] - [#77576]) ([melnor docs]) (new-platform)
-- Mill 3. gen add support for PRECISION_HALVES ([@LaStrada] - [#73592]) ([mill docs])
-- Sensibo clean code ([@gjohansson-ST] - [#74437]) ([sensibo docs])
-- Improve type hints in kodi media player ([@epenet] - [#77653]) ([kodi docs])
-- Improve type hints in file and huawei_lte notify ([@epenet] - [#77648]) ([huawei_lte docs]) ([file docs])
-- Improve type hints in lastfm sensor ([@epenet] - [#77657]) ([lastfm docs])
-- Add set_hev_cycle_state service to LIFX integration ([@Djelibeybi] - [#77546]) ([lifx docs])
-- Add support for subscribing to config entry changes ([@bdraco] - [#77803]) ([config docs])
-- Improve type hints in kulersky light ([@epenet] - [#77652]) ([kulersky docs])
-- Remove CalendarEventDevice which was deprecated in 2022.5 ([@allenporter] - [#77809]) ([calendar docs]) ([demo docs]) (breaking-change)
-- Adjust type hint in mediaroom ([@epenet] - [#77817]) ([mediaroom docs])
-- Adjust type hint in meteoalarm ([@epenet] - [#77818]) ([meteoalarm docs])
-- Bump fritzconnection from 1.8.0 to 1.10.1 ([@mib1185] - [#77751]) ([fritz docs]) ([fritzbox_callmonitor docs]) (dependency)
-- Improve entity type hints [m] ([@epenet] - [#77816])
-- Remove auto lowercasing from async_track_entity_registry_updated_event ([@bdraco] - [#77740])
-- Improve entity type hints [n] ([@epenet] - [#77824])
-- Add reauth flow to fibaro ([@rappenze] - [#74300]) ([fibaro docs])
-- Address late review on kulersky light ([@epenet] - [#77838]) ([kulersky docs])
-- Remove google calendar configuration.yaml deprecated in 2022.6 ([@allenporter] - [#77814]) ([google docs]) (breaking-change)
-- Use attributes in nightscout ([@epenet] - [#77825]) ([nightscout docs])
-- Move Melnor Bluetooth switches to sub-services off the main device ([@vanstinator] - [#77842]) ([melnor docs])
-- Use fragmented mp4 in stream recorder ([@uvjustin] - [#77822]) ([stream docs])
-- Add orientation transforms to stream ([@uvjustin] - [#77439]) ([stream docs])
-- Improve entity type hints [q] ([@epenet] - [#77875]) ([qnap docs]) ([qbittorrent docs])
-- Improve entity type hints [r] ([@epenet] - [#77874])
-- Improve entity type hints [p] ([@epenet] - [#77871])
-- Add has_entity_name for kraken ([@eifinger] - [#77841]) ([kraken docs])
-- Improve type hint in onvif ([@epenet] - [#77833]) ([onvif docs])
-- Improve type hint in opensky ([@epenet] - [#77829]) ([opensky docs])
-- Improve entity type hints [o] ([@epenet] - [#77826])
-- Add state class total increasing to Tasmota energy today sensor ([@ollo69] - [#77140]) ([tasmota docs])
-- Add notify get_service to pylint checks ([@epenet] - [#77643])
-- Add BaseNotificationService to pylint checks ([@epenet] - [#77663])
-- Cleanup camera after late PR review ([@uvjustin] - [#77880]) ([camera docs])
-- Improve entity type hints [s] (part 1/2) ([@epenet] - [#77881])
-- Improve entity type hints [t] ([@epenet] - [#77883])
-- Improve entity type hints [s] (part 2/2) ([@epenet] - [#77882])
-- Improve entity type hints [u] ([@epenet] - [#77884]) ([unifi docs]) ([universal docs]) ([uvc docs]) ([ue_smart_radio docs])
-- Improve entity type hints [v] ([@epenet] - [#77885])
-- Improve entity type hints [w] ([@epenet] - [#77886])
-- Improve entity type hints [x] ([@epenet] - [#77887]) ([xiaomi_aqara docs]) ([xs1 docs]) ([xiaomi_miio docs]) ([xiaomi_tv docs]) ([xbox_live docs]) ([xbox docs])
-- Improve entity type hints [y] ([@epenet] - [#77888]) ([yeelight docs]) ([yamaha_musiccast docs]) ([yamaha docs]) ([yolink docs])
-- Improve entity type hints [z] ([@epenet] - [#77890]) ([zabbix docs]) ([zoneminder docs]) ([zha docs]) ([ziggo_mediabox_xl docs]) ([zhong_hong docs]) ([zamg docs]) ([zwave_me docs])
-- Add comment to life360 device tracker ([@epenet] - [#77879]) ([life360 docs])
-- Use _attr_force_update in tellstick ([@epenet] - [#77899]) ([tellstick docs])
-- Use attributes in rflink binary sensor ([@epenet] - [#77901]) ([rflink docs])
-- Introduce new StrEnums in media player ([@epenet] - [#77872]) ([media_player docs]) (deprecation)
-- Use attributes in hvv_departures ([@epenet] - [#77588]) ([hvv_departures docs])
-- Improve type hints in lw12wifi light ([@epenet] - [#77656]) ([lw12wifi docs])
-- Add protocol type for legacy notify platforms ([@cdce8p] - [#77894]) ([notify docs])
-- Drop unused property from zha ([@epenet] - [#77897]) ([zha docs])
-- Use _attr_force_update in tasmota ([@epenet] - [#77900]) ([tasmota docs])
-- Add sensors for Tuya "tdq" category switches ([@engrbm87] - [#77581]) ([tuya docs])
-- Fix shopping_list service calls not notifying event bus ([@lscheibel] - [#77794]) ([shopping_list docs])
-- Mill gen 3 cloud, support precision halves for gen 3 heaters ([@LaStrada] - [#77932]) ([mill docs]) (dependency)
-- Use attributes in rest base entity ([@epenet] - [#77903]) ([rest docs])
-- Adjust pylint checks for notify get_service ([@epenet] - [#77606])
-- Bump pyTibber to 0.25.2 ([@Danielhiversen] - [#77919]) ([tibber docs]) (dependency)
-- Adjust get_scanner pylint checks ([@epenet] - [#77944])
-- Bump aiopvapi to 2.0.1 ([@kingy444] - [#77949]) ([hunterdouglas_powerview docs])
-- Update surepy to 0.8.0 ([@cdce8p] - [#77948]) ([surepetcare docs]) (dependency)
-- Refactor distance, speed and volume utils ([@epenet] - [#77952])
-- Add initial implementation of tilt_ble integration ([@apt-itude] - [#77633]) ([tilt_ble docs]) (new-integration)
-- Introduce new MediaPlayerState StrEnum ([@epenet] - [#77941]) (deprecation)
-- Use _attr_force_update in mqtt ([@epenet] - [#77902]) ([mqtt docs])
-- Add pylint directory to black pre-commit ([@epenet] - [#78011])
-- Adjust alexa imports ([@epenet] - [#78013]) ([alexa docs])
-- Import climate constants from root [m-z] ([@epenet] - [#78020])
-- Improve type hints in apple_tv media player ([@epenet] - [#77940]) ([apple_tv docs])
-- Use new media player enums [a-d] ([@epenet] - [#77939])
-- Remove use of deprecated SUPPORT_* constants from MQTT light ([@emontnemery] - [#77828]) ([mqtt docs]) ([light docs])
-- Remove use of deprecated SUPPORT_* constants from Template light ([@emontnemery] - [#77836]) ([template docs])
-- Import climate constants from root [a-l] ([@epenet] - [#78021])
-- Use platform constants from root ([@epenet] - [#78032])
-- Improve type hints in demo and dependencies ([@epenet] - [#78022]) ([image_processing docs]) ([demo docs]) ([mailbox docs]) ([openalpr_local docs])
-- Deprecate history integration's statistics API ([@emontnemery] - [#78056]) ([recorder docs]) ([history docs])
-- Use new media player enums [i-l] ([@epenet] - [#78054]) ([lg_netcast docs]) ([lg_soundbar docs]) ([kef docs]) ([itunes docs]) ([lookin docs]) ([kaleidescape docs])
-- Use new media player enums [e-h] ([@epenet] - [#78049]) ([hdmi_cec docs]) ([enigma2 docs]) ([horizon docs]) ([epson docs]) ([gstreamer docs]) ([heos docs]) ([harman_kardon_avr docs]) ([fully_kiosk docs])
-- Use new media player enums [m-o] ([@epenet] - [#78057]) ([onkyo docs]) ([openhome docs]) ([mpd docs]) ([nad docs]) ([monoprice docs])
-- Use new media player enums [p] ([@epenet] - [#78058]) ([ps4 docs]) ([plex docs]) ([panasonic_viera docs]) ([pioneer docs]) ([philips_js docs]) ([pjlink docs]) ([panasonic_bluray docs]) ([pandora docs])
-- Use new media player enums [r] ([@epenet] - [#78062]) ([roku docs]) ([russound_rio docs]) ([russound_rnet docs]) ([roon docs])
-- Use new media player enums [s] ([@epenet] - [#78064]) ([sisyphus docs]) ([sonos docs]) ([spotify docs]) ([samsungtv docs]) ([squeezebox docs]) ([songpal docs]) ([slimproto docs])
-- Use new media player enums [u-w] ([@epenet] - [#78067])
-- Use new media player enums [x-z] ([@epenet] - [#78068]) ([yamaha_musiccast docs]) ([yamaha docs]) ([xiaomi_tv docs]) ([ziggo_mediabox_xl docs]) ([xbox docs])
-- Add iBeacon start byte to allowed Apple Bluetooth advertisements ([@apt-itude] - [#78088]) ([bluetooth docs])
-- Fix DB migration to schema version 29 ([@emontnemery] - [#78037]) ([recorder docs])
-- Use new enums in cast ([@epenet] - [#77946]) ([cast docs]) ([lovelace docs]) ([plex docs])
-- Use new constants in dlna_dmr media player ([@epenet] - [#78045]) ([dlna_dmr docs])
-- Deprecate SUPPORT_* constants for color_mode ([@epenet] - [#69269])
-- Support unique_id for Universal Media Player ([@holysoles] - [#77461]) ([universal docs]) (noteworthy)
-- Escape media_content_id in media player proxy ([@uvjustin] - [#77811]) ([media_player docs])
-- Use new media player enums in mediaroom ([@epenet] - [#78108]) ([mediaroom docs])
-- Expose climate constants at the top level ([@epenet] - [#78018]) ([climate docs])
-- Additional cleanup for Sensibo ([@gjohansson-ST] - [#78144]) ([sensibo docs])
-- Add zwave_js speed configuration for Leviton ZW4SF fans ([@mkowalchuk] - [#60677]) ([zwave_js docs]) (breaking-change)
-- Start logbook stream faster ([@bdraco] - [#77921]) ([logbook docs])
-- Add BTHome binary sensors ([@Ernst79] - [#78151]) ([bthome docs]) (new-platform)
-- Use new media player enums in esphome ([@epenet] - [#78099]) ([esphome docs])
-- Use new media player enums in frontier_silicon ([@epenet] - [#78101]) ([frontier_silicon docs]) (breaking-change)
-- Use new media player enums in group ([@epenet] - [#78104]) ([group docs])
-- Use new media player enums in kodi ([@epenet] - [#78106]) ([kodi docs])
-- Use new media player enums in snapcast ([@epenet] - [#78109]) ([snapcast docs])
-- Use new media player enums in soundtouch ([@epenet] - [#78110]) ([soundtouch docs])
-- Use new media player enums in universal ([@epenet] - [#78112]) ([universal docs])
-- Import climate constants from root [a-l] ([@epenet] - [#78177])
-- Import climate constants from root [m-z] ([@epenet] - [#78178])
-- Expose logbook constants at the top level ([@epenet] - [#78184]) ([logbook docs])
-- Use alphabetical order for platforms in pylint plugin ([@epenet] - [#78126])
-- Use new media player enums in emby ([@epenet] - [#78098]) ([emby docs])
-- Use new media player enums in demo ([@epenet] - [#78114]) ([demo docs])
-- Add is_host_valid util ([@Drafteed] - [#76589]) ([braviatv docs]) ([dunehd docs]) ([brother docs]) ([vilfo docs])
-- Import automation constants from root ([@epenet] - [#78238]) ([analytics docs])
-- Switch to new entity naming schema across zwave_js ([@raman325] - [#77434]) ([zwave_js docs])
-- Remove unused mypy ignore statements ([@epenet] - [#78292])
-- Add extra precision to ADC voltage (from 1 decimal to 2 decimals) ([@alakdae] - [#77889]) ([shelly docs])
-- Add ZigStar ZeroConf ([@mercenaruss] - [#78237]) ([zha docs])
-- Import logbook constants from root ([@epenet] - [#78236]) ([automation docs]) ([script docs]) ([mobile_app docs]) ([homeassistant docs])
-- Import trace constants from root ([@epenet] - [#78243]) ([automation docs]) ([script docs])
-- Import notify constants from root ([@epenet] - [#78244]) ([simplepush docs]) ([aws docs])
-- Expose and use lovelace constants from root ([@epenet] - [#78246]) ([websocket_api docs]) ([lovelace docs])
-- Import stt constants from root ([@epenet] - [#78247]) ([demo docs]) ([cloud docs])
-- Import number constants from root ([@epenet] - [#78248]) ([juicenet docs]) ([homekit_controller docs]) ([xiaomi_miio docs]) ([template docs])
-- Expose websocket_api constants in root ([@epenet] - [#78249]) ([websocket_api docs])
-- Import update constants from root ([@epenet] - [#78251]) ([demo docs]) ([zwave_js docs])
-- Expose device_automation constants in root ([@epenet] - [#78266]) ([device_automation docs])
-- Expose http constants in root ([@epenet] - [#78267]) ([http docs])
-- Expose constants in device_tracker root ([@epenet] - [#78240]) ([device_tracker docs])
-- Expose media-source constants in root ([@epenet] - [#78268]) ([media_source docs])
-- Expose modbus constants in root ([@epenet] - [#78269]) ([modbus docs])
-- Import constants from root ([@epenet] - [#78271])
-- Add STT checks to pylint plugin ([@epenet] - [#78284])
-- Use new media player enums ([@epenet] - [#78264])
-- Improve sun typing ([@epenet] - [#78298]) ([sun docs])
-- Add type hints to TTS provider ([@epenet] - [#78285]) ([tts docs])
-- Improve media-player typing ([@epenet] - [#78300]) ([media_player docs])
-- Adjust components to use relative imports ([@epenet] - [#78279]) ([recorder docs]) ([insteon docs]) ([zwave_js docs]) ([overkiz docs])
-- Improve zone typing ([@epenet] - [#78294]) ([zone docs])
-- Import http constants from root ([@epenet] - [#78274]) ([onboarding docs])
-- Import media source constants from root ([@epenet] - [#78275]) ([system_bridge docs])
-- Import modbus constants from root ([@epenet] - [#78273]) ([stiebel_eltron docs]) ([flexit docs])
-- Import device automation constants from root ([@epenet] - [#78272]) ([binary_sensor docs])
-- Rename zwave_js trigger helper to avoid confusion ([@cdce8p] - [#78331]) ([zwave_js docs])
-- Import device tracker constants from root ([@epenet] - [#78242])
-- Import websocket api constants from root ([@epenet] - [#78250]) ([media_player docs]) ([recorder docs]) ([config docs]) ([zwave_js docs])
-- Drop old migration code from entity registry ([@emontnemery] - [#78278])
-- Add SwitchBee Integration ([@jafar-atili] - [#70201]) ([switchbee docs]) (new-integration)
-- Update solax to 0.3.0 ([@squishykid] - [#78219]) ([solax docs]) (dependency)
-- Expose humidifier constants at the top level ([@epenet] - [#78033]) ([humidifier docs])
-- Use new media player enums in forked_daapd ([@epenet] - [#78100]) ([forked_daapd docs])
-- Bump mill-local to 0.2.0 ([@Danielhiversen] - [#78302]) ([mill docs]) (dependency)
-- Import network constants from root ([@epenet] - [#78342]) ([nmap_tracker docs])
-- Import humidifier constants from root ([@epenet] - [#78343]) ([ecobee docs]) ([homekit_controller docs]) ([generic_hygrostat docs])
-- Prevent use of deprecated media-player constants ([@epenet] - [#77937])
-- Bump home-assistant/builder from 2022.07.0 to 2022.09.0 ([@dependabot[bot]] - [#78103]) (dependency)
-- Improve type hints in image-processing ([@epenet] - [#78351]) ([image_processing docs])
-- Improve type hints in trace ([@epenet] - [#78366]) ([trace docs])
-- Fix Sensibo Pure sensitivity sensor text ([@gjohansson-ST] - [#78313]) ([sensibo docs])
-- Bump pylutron-caseta to 0.15.1 ([@bdraco] - [#78209]) ([lutron_caseta docs]) (dependency)
-- Expose SOURCE_CLOUD in google-assistant root ([@epenet] - [#78394]) ([google_assistant docs])
-- Bump aioecowitt 2022.09.2 ([@pvizeli] - [#78287]) ([ecowitt docs])
-- Improve type hints in geo-location ([@epenet] - [#78352]) ([geo_location docs])
-- Improve type hints in mailbox ([@epenet] - [#78353]) ([asterisk_mbox docs]) ([mailbox docs])
-- Use media player enums in dlna_dms ([@epenet] - [#78393]) ([dlna_dms docs])
-- Fix race in logbook websocket test ([@bdraco] - [#78390]) ([logbook docs])
-- Improve type hints in integration ([@epenet] - [#78345]) ([integration docs])
-- Improve type hints in script helpers ([@epenet] - [#78364])
-- Adjust pylint plugin for relative imports ([@epenet] - [#78277])
-- Import constants from component root ([@epenet] - [#78395]) ([alexa docs]) ([cloud docs]) ([google_assistant docs])
-- Bump fritzconnection to 1.10.3 ([@chemelli74] - [#77847]) ([fritz docs]) ([fritzbox_callmonitor docs]) (dependency)
-- Remove Ambee integration ([@frenck] - [#78427]) ([ambee docs]) (breaking-change)
-- Fix image-processing type hint ([@epenet] - [#78426]) ([image_processing docs]) ([demo docs])
-- Improve type hints in weather ([@epenet] - [#78346]) ([weather docs])
-- Improve type hints in scene ([@epenet] - [#78347]) ([scene docs])
-- Improve type hints in proximity ([@epenet] - [#78348]) ([proximity docs])
-- Improve type hints in group ([@epenet] - [#78350]) ([group docs])
-- Refactor forked_daapd to use _async_announce ([@epenet] - [#78446]) ([forked_daapd docs])
-- Binary sensor description for BTHome ([@Ernst79] - [#78408]) ([bthome docs])
-- Use async_timeout in forked_daapd ([@epenet] - [#78451]) ([forked_daapd docs])
-- Sort coveragerc ([@epenet] - [#78447])
-- Replace asyncio.wait_for with async_timeout in baf ([@bdraco] - [#78445]) ([baf docs])
-- Improve type hints in automation ([@epenet] - [#78368]) ([automation docs])
-- Add demo to strict-typing ([@epenet] - [#77596]) ([demo docs])
-- Sort constants in forked_daapd ([@uvjustin] - [#78455]) ([forked_daapd docs])
-- Make LimitedSizeDict a generic ([@epenet] - [#78440]) ([trace docs])
-- Improve type hints in light ([@epenet] - [#78349]) ([light docs])
-- Force root import of const from other components ([@epenet] - [#78014])
-- Rework Z-Wave.Me switch multilevel devices to also use light entity ([@PoltoS] - [#77969]) ([zwave_me docs])
-- Cleanup async_announce in forked_daapd ([@uvjustin] - [#78457]) ([forked_daapd docs])
-- Bump openevsewifi to 1.1.2 ([@cdce8p] - [#78460]) ([openevse docs]) (dependency)
-- Move Trace classes to separate module ([@epenet] - [#78433]) ([trace docs])
-- Pass tasks instead of coros to asyncio.wait in forked_daapd ([@uvjustin] - [#78462]) ([forked_daapd docs])
-- Support AMD SoC CPU temperature ([@agners] - [#78472]) ([systemmonitor docs])
-- Fix device_class in demo ([@epenet] - [#78463]) ([demo docs]) ([google_assistant docs])
-- Make EntityComponent generic ([@epenet] - [#78473])
-- Add Google Sheets integration ([@tkdrob] - [#77853]) ([google_drive docs]) (new-integration)
-- Improve MQTT debug log of retained messages ([@emontnemery] - [#78453]) ([mqtt docs])
-- Remove U.S. Citizenship and Immigration Services (USCIS) integration ([@frenck] - [#78432]) ([uscis docs]) (breaking-change)
-- Bump aioswitcher to 3.0.0 ([@thecode] - [#78471]) ([switcher_kis docs]) (dependency)
-- Catch up with statistics after DB migration is done ([@emontnemery] - [#78469]) ([recorder docs])
-- Deduplicate some code in scripts and automations ([@emontnemery] - [#78443]) ([automation docs]) ([script docs])
-- Allow setting number selector step size to 'any' ([@emontnemery] - [#78265]) ([threshold docs])
-- Use asyncio in XiaomiAqara instead of threading ([@starkillerOG] - [#74979]) ([xiaomi_aqara docs]) (dependency)
-- Add infrared brightness select entity for LIFX Night Vision bulbs ([@Djelibeybi] - [#77943]) ([lifx docs])
-- Add device class TV to AndroidTV ([@ollo69] - [#78487]) ([androidtv docs])
-- Update sentry-sdk to 1.9.8 ([@frenck] - [#78496]) ([sentry docs]) (dependency)
-- Update pipdeptree to 2.3.1 ([@frenck] - [#78497]) (dependency)
-- Bump ultraheat-api to 0.4.3 ([@vpathuis] - [#78295]) ([landisgyr_heat_meter docs]) (dependency)
-- Bump aioftp to 0.21.3 ([@fmarani] - [#78257]) ([yi docs]) (dependency)
-- Move mypy override for device_registry ([@epenet] - [#78493])
-- Use new media player enums in bluesound ([@epenet] - [#78096]) ([bluesound docs]) (breaking-change)
-- Use reload helper to reload rest component ([@emontnemery] - [#78491]) ([rest docs])
-- Enable disallow-any-generics in update ([@epenet] - [#78501]) ([update docs])
-- Make use of generic EntityComponent ([@epenet] - [#78492]) ([camera docs]) ([group docs]) ([automation docs]) ([remote docs]) ([person docs])
-- Update pyotp to 2.7.0 ([@frenck] - [#78500]) ([otp docs]) (dependency)
-- Update pytest to 7.1.3 ([@frenck] - [#78503]) (dependency)
-- Sort strict-typing alphabetically ([@epenet] - [#78506])
-- Update sqlalchemy to 1.4.41 ([@frenck] - [#78507]) ([recorder docs]) ([sql docs]) (dependency)
-- Enable disallow-any-generics in number ([@epenet] - [#78502]) ([number docs])
-- Use new media player enums in homekit_controller ([@epenet] - [#78105]) ([homekit_controller docs]) (breaking-change)
-- Avoid mutating globals in nina tests ([@emontnemery] - [#78513]) ([nina docs])
-- Sort some code in the search integration ([@emontnemery] - [#78519]) ([search docs])
-- Update black to 22.8.0 ([@frenck] - [#78509]) (dependency)
-- Adjust MEDIA_CLASS_MAP in dlna-dms ([@epenet] - [#78458]) ([dlna_dms docs])
-- Bump awesomeversion from 22.8.0 to 22.9.0 ([@ludeeus] - [#78525]) (dependency)
-- Use self._attr_state in vlc_telnet media player ([@epenet] - [#78517]) ([vlc_telnet docs])
-- Update requests_mock to 1.10.0 ([@frenck] - [#78510])
-- Use self._attr_state in demo media player ([@epenet] - [#78520]) ([demo docs])
-- Enable disallow-any-generics in light ([@epenet] - [#78499]) ([light docs])
-- Add version to templates ([@ludeeus] - [#78484]) (noteworthy)
-- Bump pyfritzhome to 0.6.7 ([@mib1185] - [#78324]) ([fritzbox docs]) (dependency)
-- Remove some low level calls from Fritz ([@chemelli74] - [#77848]) ([fritz docs])
-- Cleanup self._attr_state in samsungtv media player ([@epenet] - [#78518]) ([samsungtv docs])
-- Enforce MediaPlayerState in hdmi_cec media player ([@epenet] - [#78522]) ([hdmi_cec docs])
-- Improve type hints in trace ([@epenet] - [#78441]) ([trace docs])
-- Display statistics in the source's unit ([@emontnemery] - [#78031]) ([recorder docs]) ([demo docs]) ([sensor docs]) ([tibber docs])
-- crownstone-sse: bump to 2.0.4 ([@RicArch97] - [#78538]) ([crownstone docs]) (dependency)
-- Make async_extract_entities generic ([@epenet] - [#78490])
-- Bump life360 package to 5.1.1 ([@pnbruckner] - [#78550]) ([life360 docs])
-- Update LaMetric config entry using DHCP discovery data ([@frenck] - [#78527]) ([lametric docs])
-- Remove name key from config flow in Mikrotik ([@engrbm87] - [#78571]) ([mikrotik docs])
-- Reduce overhead to update passive bluetooth devices ([@bdraco] - [#78545]) ([bluetooth docs]) ([yalexs_ble docs]) (breaking-change)
-- Update pyupgrade to v2.38.0 ([@frenck] - [#78573]) (dependency)
-- Improve notify typing ([@MartinHjelmare] - [#78575]) ([notify docs])
-- Address late review of SwitchBee ([@jafar-atili] - [#78412]) ([switchbee docs])
-- Fix kira remote implementation ([@epenet] - [#77878]) ([kira docs])
-- Address late review of SwitchBee ([@jafar-atili] - [#78585]) ([switchbee docs])
-- Use commands enum in LG Netcast ([@hurzelchen] - [#78584]) ([lg_netcast docs])
-- Use vol.Coerce for notify SourceType enum ([@cdce8p] - [#77930]) ([device_tracker docs])
-- Update Awair config entry on discovery ([@frenck] - [#78521]) ([awair docs])
-- Bump pylitterbot to 2022.9.3 ([@natekspencer] - [#78590]) ([litterrobot docs]) (dependency)
-- Use attributes in demo media-player ([@epenet] - [#78461]) ([demo docs])
-- Add Airly gas sensors ([@KloudJack] - [#77908]) ([airly docs])
-- Replace SimpliSafe `clear_notifications` service with a button ([@bachya] - [#75283]) ([simplisafe docs]) (deprecation)
-- Correct unit for here_travel_time distance sensor ([@eifinger] - [#78303]) ([here_travel_time docs])
-- Switch emulated_hue to use async_timeout instead of asyncio.wait_for ([@bdraco] - [#78608]) ([emulated_hue docs])
-- Switch yeelight to use async_timeout instead of asyncio.wait_for ([@bdraco] - [#78606]) ([yeelight docs])
-- Ensure bluetooth callbacks are only fired when advertisement data changes ([@bdraco] - [#78609]) ([bluetooth docs])
-- Handle connection issues with Traccar ([@ludeeus] - [#78624]) ([traccar docs])
-- Change litterrobot integration to cloud_push ([@natekspencer] - [#77741]) ([litterrobot docs])
-- Add litter level sensor for Litter-Robot 4 ([@natekspencer] - [#78602]) ([litterrobot docs])
-- Automatically set up Awair during onboarding ([@frenck] - [#78632]) ([awair docs])
-- Improve light typing ([@cdce8p] - [#78641]) ([light docs])
-- Make use of generic EntityComponent (part 2) ([@epenet] - [#78494])
-- Bump smhi-pkg to 1.0.16 ([@gjohansson-ST] - [#78639]) ([smhi docs]) (dependency)
-- Switch recorder to use async_timeout instead of asyncio.wait_for ([@bdraco] - [#78607]) ([recorder docs])
-- Fix rachio not being able to be ignored ([@bdraco] - [#78636]) ([rachio docs])
-- Add additional status sensor state strings for Litter-Robot 4 ([@natekspencer] - [#78652]) ([litterrobot docs])
-- Fix lutron_caseta get_triggers() raising error for non-button devices (caseta and ra3/hwqsx) ([@danaues] - [#78397]) ([lutron_caseta docs])
-- Enable disallow-any-generics in media-player ([@epenet] - [#78498]) ([media_player docs])
-- Replace Guardian `disable_ap` and `enable_ap` services with a switch ([@bachya] - [#75034]) ([guardian docs]) (deprecation)
-- Restore history from bluetooth stack at startup ([@bdraco] - [#78612]) ([bluetooth docs])
-- Remove deprecated Guardian services (scheduled for 2022.10.0) ([@bachya] - [#78663]) ([guardian docs]) (breaking-change)
-- Bump melnor-bluetooth to v0.0.20 ([@vanstinator] - [#78642]) ([melnor docs]) (dependency)
-- Allow multiple instances of OpenUV via the `homeassistant.update_entity` service ([@bachya] - [#76878]) ([openuv docs]) (deprecation)
-- Improve media_player typing ([@cdce8p] - [#78666]) ([media_player docs])
-- Remove low level call from fritzbox_callmonitor ([@cdce8p] - [#78668]) ([fritzbox_callmonitor docs])
-- Remove deprecated update binary sensor from Supervisor ([@ludeeus] - [#78664]) ([hassio docs]) (breaking-change)
-- Limit Github event subscription if polling is disabled ([@ludeeus] - [#78662]) ([github docs])
-- Add missing typing met config flow ([@gjohansson-ST] - [#78645]) ([met docs])
-- Cache template regex compiles ([@bdraco] - [#78529])
-- Revert unintended OpenUV unique ID change ([@bachya] - [#78691]) ([openuv docs])
-- Warn user if Tasmota devices are configured with invalid MQTT topics ([@emontnemery] - [#77640]) ([tasmota docs])
-- Address code review from litterrobot PR ([@natekspencer] - [#78699]) ([litterrobot docs])
-- Make Guardian Repairs strings more consistent (and instructive) ([@bachya] - [#78694]) ([guardian docs])
-- Create repair issue if zwave-js-server is too old ([@raman325] - [#78670]) ([zwave_js docs])
-- Code Quality Improvements for Advantage Air ([@Bre77] - [#77695]) ([advantage_air docs])
-- Fix Vallox extract and supply fan speed measurement units ([@viiru-] - [#77692]) ([vallox docs])
-- Seperate timeout errors in rest requests ([@ludeeus] - [#78710]) ([rest docs])
-- Add state_class to Waze travel time for statistics support ([@oradsa] - [#77386]) ([waze_travel_time docs])
-- Bump `brother` backend library ([@bieniu] - [#78072]) ([brother docs]) (dependency)
-- Add GALA currency to Coinbase ([@TomBrien] - [#78708]) ([coinbase docs])
-- Add tests for switchbot sensor platform ([@bdraco] - [#78611]) ([switchbot docs])
-- Add tests for LitterRobot sensors ([@tkdrob] - [#78638]) ([litterrobot docs])
-- Apply hass-relative-import to tests (d-h) ([@epenet] - [#78730])
-- Apply hass-relative-import to tests (i-r) ([@epenet] - [#78732])
-- Apply hass-relative-import to tests (a-c) ([@epenet] - [#78728])
-- Apply hass-relative-import to tests (s-z) ([@epenet] - [#78733])
-- Adjust homekit-controller test imports ([@epenet] - [#78731]) ([homekit_controller docs])
-- Improve sonos typing ([@cdce8p] - [#78661]) ([sonos docs])
-- Use attributes in kef media player ([@epenet] - [#77650]) ([kef docs])
-- Fix litterrobot tests ([@epenet] - [#78741]) ([litterrobot docs])
-- Add LaMetric integration init tests ([@frenck] - [#78679]) ([lametric docs])
-- Apply hass-relative-import to recorder tests ([@epenet] - [#78734]) ([recorder docs])
-- Apply hass-relative-import to bluetooth tests ([@epenet] - [#78736]) ([bluetooth docs])
-- Improve type hints in keenetic_ndms2 ([@epenet] - [#77649]) ([keenetic_ndms2 docs])
-- Update psutil to 5.9.2 ([@tjorim] - [#78745]) ([systemmonitor docs])
-- Adjust relative-import plugin for tests ([@epenet] - [#78742])
-- Bump pyoverkiz to 1.5.3 in Overkiz integration ([@iMicknl] - [#78743]) ([overkiz docs]) (dependency)
-- Add support for controlling manual watering time on Melnor Bluetooth devices ([@vanstinator] - [#78653]) ([melnor docs])
-- Adjust pylint plugin for tests directory ([@epenet] - [#78727])
-- Adjust root-import in tomorrowio tests ([@epenet] - [#78763]) ([tomorrowio docs])
-- Use attributes in zoneminder ([@epenet] - [#77895]) ([zoneminder docs])
-- Use correct constant in anthemav tests ([@epenet] - [#78759]) ([anthemav docs])
-- Use DOMAIN constant in plex ([@epenet] - [#78764]) ([sonos docs]) ([plex docs])
-- Adjust root-import in tests ([@epenet] - [#78761])
-- Fix Airly CO sensor unit ([@KloudJack] - [#78649]) ([airly docs])
-- Adjust root-import in alexa tests ([@epenet] - [#78766]) ([alexa docs])
-- Adjust root-import in google-assistant tests ([@epenet] - [#78768]) ([google_assistant docs])
-- Adjust root-import in nest tests ([@epenet] - [#78769]) ([nest docs])
-- Adjust root-import in motioneye tests ([@epenet] - [#78770]) ([motioneye docs])
-- Adjust root-import in netatmo tests ([@epenet] - [#78771]) ([netatmo docs])
-- Add unit constant for revolutions per minute ([@epenet] - [#78752]) ([comfoconnect docs]) ([xiaomi_miio docs])
-- Adjust root-import in demo humidifier tests ([@epenet] - [#78772]) ([demo docs])
-- Migrate Trafikverket Train to new entity naming style ([@gjohansson-ST] - [#75208]) ([trafikverket_train docs])
-- Add support for imperial units of measure in volvooncall ([@y34hbuddy] - [#77669]) ([volvooncall docs]) (dependency)
-- Bumped AIOAladdinConnect 0.1.46 ([@mkmer] - [#78767]) ([aladdin_connect docs]) (dependency)
-- Bump pylitterbot to 2022.9.5 ([@natekspencer] - [#78785]) ([litterrobot docs]) (dependency)
-- Add unique_id to ohmconnect ([@magic7s] - [#78479]) ([ohmconnect docs]) (noteworthy)
-- Teach sqlite3 about HAFakeDatetime ([@emontnemery] - [#78756])
-- Use black to format hassfest generated files ([@emontnemery] - [#78794])
-- Prevent tilt_ble from matching generic ibeacons ([@bdraco] - [#78722]) ([tilt_ble docs])
-- Change bluetooth source to be the address of the adapter on Linux ([@bdraco] - [#78795]) ([bluetooth docs]) (breaking-change)
-- Fix failing bluetooth tests ([@bdraco] - [#78757]) ([bluetooth docs])
-- Create an issue when Bluetooth is active on old HAOS ([@bdraco] - [#78430]) ([bluetooth docs])
-- Add iBeacon Tracker integration ([@bdraco] - [#78671]) ([ibeacon docs]) (new-integration)
-- Bump codecov/codecov-action from 3.1.0 to 3.1.1 ([@dependabot[bot]] - [#78812]) (dependency)
-- Cleanup DeviceClass and StateClass in tests ([@epenet] - [#78811])
-- Cleanup EntityCategory in tests ([@epenet] - [#78808]) ([zha docs]) ([hue docs])
-- Cleanup SourceType in tests ([@epenet] - [#78809]) ([device_tracker docs]) ([zha docs]) ([person docs]) ([dhcp docs]) ([mazda docs])
-- Add query data to google assistant diagnostic ([@elupus] - [#78828]) ([google_assistant docs])
-- Add Lidarr integration ([@tkdrob] - [#66438]) ([lidarr docs]) (new-integration)
-- Cleanup MediaClass and MediaType in tests ([@epenet] - [#78817])
-- Cleanup ColorMode in tests ([@epenet] - [#78807]) ([abode docs]) ([hue docs]) ([homekit docs])
-- Add MqttData helper to mqtt ([@epenet] - [#78825]) ([mqtt docs])
-- Update PyJWT to 2.5.0 ([@frenck] - [#78776]) (dependency)
-- Move constants in kostal_plenticore ([@epenet] - [#78837]) ([kostal_plenticore docs])
-- Cleanup HVACAction and HVACMode in tests ([@epenet] - [#78813])
-- Fix Sonos cover art when browsing albums ([@skrobul] - [#75105]) ([sonos docs])
-- Allow selecting display unit when fetching statistics ([@emontnemery] - [#78578]) ([recorder docs]) ([sensor docs]) (noteworthy)
-- Add deconz current hvac operation to thermostate based on "state" ([@EmJay276] - [#59989]) ([deconz docs])
-- Cleanup FlowResultType in tests ([@epenet] - [#78810]) ([simplisafe docs]) ([pushover docs]) ([escea docs]) ([landisgyr_heat_meter docs])
-- Cleanup EntityFeature in tests ([@epenet] - [#78859])
-- Change minimal brightness value for hue.activate_scene service to 1 ([@Midbin] - [#78154]) ([hue docs])
-- Use SensorEntityDescription in kostal plenticore ([@epenet] - [#78842]) ([kostal_plenticore docs])
-- Improve code readability in iBeacon integration ([@bdraco] - [#78844]) ([ibeacon docs])
-- Bump pySwitchbot to 0.19.11 ([@bdraco] - [#78857]) ([switchbot docs])
-- Remove deprecated Flu Near You integration ([@bachya] - [#78700]) ([flunearyou docs]) (breaking-change)
-- Use SwitchEntityDescription in kostal plenticore ([@epenet] - [#78841]) ([kostal_plenticore docs])
-- Use SelectEntityDescription in kostal plenticore ([@epenet] - [#78840]) ([kostal_plenticore docs])
-- Remove leftover debug print from Melnor ([@frenck] - [#78870]) ([melnor docs])
-- Adjust Plenticore switch initialisation ([@epenet] - [#78871]) ([kostal_plenticore docs])
-- Adjust Plenticore select initialisation ([@epenet] - [#78873]) ([kostal_plenticore docs])
-- Adjust Plenticore sensor initialisation ([@epenet] - [#78869]) ([kostal_plenticore docs])
-- Use m3 as intermediate unit for volume conversions ([@epenet] - [#78861])
-- Fix typo in tuya select ([@epenet] - [#78881]) ([tuya docs])
-- Cleanup properties in Plenticore sensor ([@epenet] - [#78879]) ([kostal_plenticore docs])
-- Cleanup Plenticore switch entity ([@epenet] - [#78878]) ([kostal_plenticore docs])
-- Add LaMetric button tests ([@frenck] - [#78754]) ([lametric docs])
-- Update yarl to 1.8.1 ([@frenck] - [#78866]) (dependency)
-- Cleanup Plenticore select entity ([@epenet] - [#78877]) ([kostal_plenticore docs])
-- Add new power utility ([@epenet] - [#78867]) ([recorder docs]) ([sensor docs])
-- Add support for Kegtron Smart (Beer) Keg Monitor BLE devices ([@Ernst79] - [#78709]) ([kegtron docs]) (new-integration)
-- Validate units when importing statistics ([@emontnemery] - [#78891]) ([recorder docs]) ([demo docs]) ([energy docs])
-- Cleanup root component imports in tests ([@epenet] - [#78893])
-- Add new energy utility ([@epenet] - [#78883]) ([recorder docs]) ([sensor docs])
-- Bump unifi-discovery to 1.1.7 ([@bdraco] - [#78898]) ([unifiprotect docs]) (dependency)
-- Bump pylutron_caseta to 0.15.2 ([@bdraco] - [#78900]) ([lutron_caseta docs])
-- Support announce and enqueue in forked-daapd ([@uvjustin] - [#77744]) ([forked_daapd docs])
-- Add Keymitt BLE integration ([@spycle] - [#76575]) ([microbot_push docs]) (new-integration)
-- Prompt user to remove application credentials when deleting config entries ([@allenporter] - [#74825]) ([application_credentials docs])
-- Bump pytomorrowio to 0.3.5 ([@raman325] - [#78914]) ([tomorrowio docs]) (dependency)
-- Introduce UnitConverter protocol ([@epenet] - [#78888]) ([recorder docs]) ([sensor docs]) ([number docs])
-- Support for nibe heat pumps with local access ([@elupus] - [#78542]) ([nibe_local docs]) (new-integration)
-- Add NORMALISED_UNIT to UnitConverter ([@epenet] - [#78920]) ([recorder docs]) ([sensor docs])
-- Add debug logging to tomorrowio and mask API key ([@raman325] - [#78915]) ([tomorrowio docs])
-- Bump actions/stale from 5 to 6.0.0 ([@dependabot[bot]] - [#78922]) (dependency)
-- Nibe Heat Pump after merge fixups ([@elupus] - [#78931]) ([nibe_heatpump docs])
-- Convert UnitConverter protocol to a class ([@epenet] - [#78934]) ([recorder docs]) ([sensor docs]) ([number docs])
-- Add Button platform to switchbee integration ([@jafar-atili] - [#78386]) ([switchbee docs]) (new-platform)
-- Move energy and power utilites to unit_conversion ([@epenet] - [#78950]) ([recorder docs]) ([sensor docs])
-- Move pressure utility to unit_conversion ([@epenet] - [#78953]) ([recorder docs]) ([sensor docs])
-- Move volume utility to unit_conversion ([@epenet] - [#78955]) ([recorder docs]) ([sensor docs])
-- Add binary sensor platform to Nibe Heatpump ([@elupus] - [#78927]) ([nibe_heatpump docs]) (new-platform)
-- Move temperature utility to unit_conversion ([@epenet] - [#78960]) ([recorder docs]) ([sensor docs])
-- Rename property in Plugwise EntityDescription ([@epenet] - [#78935]) ([plugwise docs])
-- Make _is_valid_unit private in unit system ([@epenet] - [#78924])
-- Replace RainMachine freeze protection temperature sensor with a select ([@bachya] - [#76484]) ([rainmachine docs]) (deprecation)
-- Bump pylitterbot to 2022.9.6 ([@natekspencer] - [#78970]) ([litterrobot docs]) (dependency)
-- Minor tweaks of hassfest and loader.py ([@emontnemery] - [#78929])
-- Simplify energy settings ([@emontnemery] - [#78947]) ([energy docs])
-- Radarr Config Flow ([@tkdrob] - [#78965]) ([radarr docs]) (breaking-change) (config-flow)
-- Remove min rssi setting from iBeacon ([@bdraco] - [#78843]) ([ibeacon docs])
-- Fix flapping bluetooth scanner test ([@bdraco] - [#78961]) ([bluetooth docs])
-- Retire climacell entirely ([@raman325] - [#78901]) ([climacell docs]) ([tomorrowio docs]) (breaking-change)
-- Move distance and speed util to unit_conversion ([@epenet] - [#78967])
-- Adjust normalization routines in recorder statistics ([@epenet] - [#78966]) ([recorder docs])
-- Add PSK auth and SSDP discovery to Bravia TV ([@Drafteed] - [#77772]) ([braviatv docs])
-- Add Button platform to Bravia TV ([@Drafteed] - [#78093]) ([braviatv docs]) (noteworthy)
-- Correct ssdp generation for bravia ([@elupus] - [#79002])
-- Test sum AND mean in recorder tests ([@epenet] - [#78998]) ([recorder docs])
-- Enable strict typing for rfxtrx ([@elupus] - [#74927]) ([rfxtrx docs])
-- Avoid creating iBeacon trackers when the device has no name ([@bdraco] - [#78983]) ([ibeacon docs])
-- Enable Thread transport in homekit_controller ([@Jc2k] - [#78994]) ([homekit_controller docs]) (noteworthy)
-- Increase code coverage for migrated utilities ([@epenet] - [#78990])
-- Use unit_conversion in components ([@epenet] - [#78991]) ([google_assistant docs]) ([weather docs]) ([homekit docs]) ([smhi docs]) ([template docs])
-- Use device class duration for relevant Xiaomi Miio sensors ([@starkillerOG] - [#78974]) ([xiaomi_miio docs])
-- Remove unused custom data in Google Assistant ([@balloob] - [#79003]) ([google_assistant docs])
-- Move MQTT debug_info to dataclass ([@jbouwh] - [#78788]) ([mqtt docs])
-- Bump `regenmaschine` to 2022.09.2 ([@bachya] - [#79010]) ([rainmachine docs]) (dependency)
-- Add base entity to switchbee ([@epenet] - [#78987]) ([switchbee docs])
-- Replace two RainMachine binary sensors with config switches ([@bachya] - [#76478]) ([rainmachine docs]) (deprecation)
-- Handle iBeacons that broadcast multiple different uuids ([@bdraco] - [#79011]) ([ibeacon docs]) (dependency)
-- Update to bleak 0.18.0 ([@bdraco] - [#79008]) ([bluetooth docs])
-- Clean up Speech-to-text integration and add tests ([@balloob] - [#79012]) ([stt docs])
-- Bump shelly backend library to version 2.0.2 ([@bieniu] - [#79026]) ([shelly docs]) (dependency)
-- Bump dbus-fast to 1.9.0 ([@bdraco] - [#79024]) ([bluetooth docs]) (dependency)
-- Bump bluetooth dependencies ([@bdraco] - [#79035]) ([bluetooth docs])
-- Add reauth flow to Shelly integration ([@bieniu] - [#78786]) ([shelly docs])
-- Fix a bug where SMS will not be sent as GSM-alphabet ([@ocalvo] - [#78800]) ([sms docs])
-- Stop ignoring test coverage in zwave_js ([@raman325] - [#79049]) ([zwave_js docs])
-- Add diagnostic sensor to Radarr ([@tkdrob] - [#79044]) ([radarr docs])
-- Bump aiounifi to v35 ([@Kane610] - [#79040]) ([unifi docs])
-- Bump cryptography to 38 ([@balloob] - [#79067])
-- Fix Radarr import ([@tkdrob] - [#79037]) ([radarr docs])
-- Add binary sensor to Radarr ([@tkdrob] - [#79043]) ([radarr docs]) (new-platform)
-- Handle battery services that only report low battery in HomeKit Controller ([@bdraco] - [#79072]) ([homekit_controller docs])
-- Migrate Radarr to new entity naming style ([@tkdrob] - [#79042]) ([radarr docs])
-- Change Skybell color mode to RGB ([@tkdrob] - [#78078]) ([skybell docs])
-- Add support for newer Magic Home sockets ([@bdraco] - [#79074]) ([flux_led docs])
-- TTS Cleanup and expose get audio ([@balloob] - [#79065]) ([tts docs]) ([media_source docs])
-- Add nibe heat pump select entities ([@elupus] - [#78942]) ([nibe_heatpump docs])
-- Bump dbus-fast to 1.14.0 ([@bdraco] - [#79063]) ([bluetooth docs]) (dependency)
-- Finish migration of recorder to unit conversion ([@epenet] - [#78985]) ([sensor docs])
-- Add RSSI sensor to HomeKit Controller ([@bdraco] - [#78906]) ([homekit_controller docs])
-- More details about SMS modem ([@PaulAnnekov] - [#75694]) ([sms docs])
-- Netatmo refactor to use pyatmo 7.0.1 (#73482) ([@cgtobi] - [#78523]) ([netatmo docs])
-- Migrate Overkiz to new entity naming style ([@iMicknl] - [#76687]) ([overkiz docs])
-- Remove unnecessary boolean checks for callables ([@cdce8p] - [#78819]) ([kostal_plenticore docs]) ([goodwe docs])
-- Fix Bayesian sensor to use negative observations ([@HarvsG] - [#67631]) ([bayesian docs]) (breaking-change)
-- Add missing doc strings and requirements in Google Sheets ([@tkdrob] - [#78616]) ([google_sheets docs])
-- Migrate attributes to sensors in Litter-Robot ([@tkdrob] - [#78580]) ([litterrobot docs]) (deprecation)
-- Add range to min_max ([@jsherman256] - [#78282]) ([min_max docs]) (noteworthy)
-- Add config flow and MQTT autodiscover to dsmr_reader integration ([@Glodenox] - [#71617]) ([dsmr_reader docs]) (config-flow)
-- IntelliFire Fan Support ([@jeeftor] - [#74181]) ([intellifire docs]) (new-platform) (noteworthy)
-- Netgear add router switches ([@starkillerOG] - [#72171]) ([netgear docs]) (dependency) (noteworthy)
-- Fix mqtt tests ([@bdraco] - [#79079]) ([mqtt docs])
-- Enable the move firmware effect on multizone lights ([@Djelibeybi] - [#78918]) ([lifx docs])
-- Bump aiohomekit to 2.0.1 ([@bdraco] - [#79080]) ([homekit_controller docs]) (dependency)
-- Adjust switch as X to inherit entity category ([@frenck] - [#79081]) ([switch_as_x docs])
-- Add nibe heat pump number entities ([@elupus] - [#78941]) ([nibe_heatpump docs])
-- Bump ha-av to v10.0.0.b5 ([@uvjustin] - [#78977]) ([stream docs]) ([generic docs]) (dependency)
-- Fix name truncation and unusual entity names for LaCrosse View ([@IceBotYT] - [#78254]) ([lacrosse_view docs])
-- Update aioecowitt to 2022.09.3 ([@pvizeli] - [#79087]) ([ecowitt docs])
-- Add nibe heat pump switch entities ([@elupus] - [#78943]) ([nibe_heatpump docs]) (new-platform)
-- Allow multiple entries in Tautulli ([@tkdrob] - [#74406]) ([tautulli docs])
-- Improve performance of Bluetooth device fallback ([@bdraco] - [#79078]) ([esphome docs]) ([bluetooth docs]) (dependency)
-- Bump plugwise to v0.21.3, add related new features ([@bouwew] - [#76610]) ([plugwise docs])
-- Start deprecation yaml moon ([@gjohansson-ST] - [#77780]) ([moon docs]) (deprecation)
-- Start deprecation yaml season ([@gjohansson-ST] - [#77781]) ([season docs]) (deprecation)
-- Start deprecation yaml uptime ([@gjohansson-ST] - [#77782]) ([uptime docs]) (deprecation)
-- Support VLC 4 pause ([@MartinHjelmare] - [#77302]) ([vlc_telnet docs])
-- Remove deprecated YAML import for here_travel_time ([@eifinger] - [#77959]) ([here_travel_time docs]) (breaking-change)
-- Remove unused alexa code ([@cdce8p] - [#79100]) ([alexa docs])
-- Bump bleak-retry-connector to 2.1.3 ([@bdraco] - [#79105]) ([bluetooth docs]) (dependency)
-- Bump dbus-fast to 0.15.1 ([@bdraco] - [#79111]) ([bluetooth docs]) (dependency)
-- Update mypy to 0.981 ([@cdce8p] - [#79115]) ([recorder docs]) ([esphome docs]) ([norway_air docs]) ([plex docs]) ([izone docs]) (dependency)
-- Remove unused icloud code ([@cdce8p] - [#79116]) ([icloud docs])
-- Update xknx to 1.1.0 - Routing flow control ([@farmio] - [#79118]) ([knx docs]) (dependency)
-- Remove issue from Radarr ([@tkdrob] - [#79127]) ([radarr docs])
-- Fix rfxtrx typing ([@cdce8p] - [#79125]) ([rfxtrx docs])
-- Add image_processing device_class StrEnum ([@cdce8p] - [#79124]) ([image_processing docs]) ([openalpr_local docs]) ([seven_segments docs])
-- Use explicit return value in frontend ([@cdce8p] - [#79122]) ([frontend docs])
-- Add browse media to forked-daapd ([@uvjustin] - [#79009]) ([forked_daapd docs]) (noteworthy)
-- Make VALID_UNITS a set ([@epenet] - [#79104])
-- Listen to out of band coil updates in Nibe Heat Pumps ([@elupus] - [#78976]) ([nibe_heatpump docs])
-- Add unique id to entity reg list response ([@bramkragten] - [#78945]) ([config docs])
-- Remove parametrization in recorder websocket api tests ([@epenet] - [#78864]) ([recorder docs])
-- Microsoft TTS: Add support for gender and type ([@khenderick] - [#78848]) ([microsoft docs])
-- Support converting statistics to another unit ([@emontnemery] - [#79117]) ([recorder docs])
-- Add serial_number to device registry entries ([@emontnemery] - [#77713]) ([config docs])
-- Drop some unused constants from recorder ([@emontnemery] - [#79138]) ([recorder docs])
-- Indicate in statistics issues when units can be converted ([@emontnemery] - [#79121]) ([sensor docs])
-- Goodwe reset to 0 at midnight ([@starkillerOG] - [#76793]) ([goodwe docs])
-- Add unique ID to dsmr_reader sensors ([@Glodenox] - [#79101]) ([dsmr_reader docs])
-- Add distance to SensorDeviceClass ([@epenet] - [#77951]) ([recorder docs]) ([sensor docs])
-- Revert "Add serial_number to device registry entries" ([@emontnemery] - [#79139]) ([config docs])
-- Fix recorder fixtures ([@emontnemery] - [#79147])
-- Correct typing of async_track_state_change ([@emontnemery] - [#79150])
-- Add speed to SensorDeviceClass ([@epenet] - [#77953]) ([recorder docs]) ([sensor docs])
-- Fix Withings authentication to leverage default redirect URI ([@frenck] - [#79158]) ([withings docs])
-- Add volume to SensorDeviceClass ([@epenet] - [#77960]) ([recorder docs]) ([sensor docs])
-- Add new distance device class to iBeacons ([@bdraco] - [#79162]) ([ibeacon docs])
-- Break out esphome domain data ([@bdraco] - [#79134]) ([esphome docs])
-- Ensure bleak_retry_connector uses HaBleakClientWrapper ([@bdraco] - [#79132]) ([bluetooth docs])
-- Cleanup add browse media forked daapd #79009 ([@uvjustin] - [#79157]) ([forked_daapd docs])
-- Add spotify support to forked-daapd ([@uvjustin] - [#79136]) ([forked_daapd docs]) (noteworthy)
-- Keep storing statistics for sensors which change device class ([@emontnemery] - [#79155]) ([sensor docs])
-- New ZONNSMART TRVs ([@javicalle] - [#79169]) ([zha docs])
-- Bump ZHA quirks lib ([@dmulcahey] - [#79175]) ([zha docs]) (dependency)
-- Bump dbus-fast to 0.17.0 ([@bdraco] - [#79177]) ([bluetooth docs]) (dependency)
-- Update pySwitchbot for newer firmwares ([@bdraco] - [#79174]) ([switchbot docs]) (dependency)
-- Fix bluetooth active update coordinator not returning on failure ([@bdraco] - [#79167]) ([bluetooth docs])
-- Fix EZVIZ spelling case ([@scop] - [#79164]) ([ezviz docs])
-- Bump ibeacon-ble to 0.7.1 ([@bdraco] - [#79182]) ([ibeacon docs])
-- Bump aiopyarr to 22.9.0 ([@tkdrob] - [#79173]) ([sonarr docs]) ([radarr docs]) ([lidarr docs]) (dependency)
-- Landis+Gyr Heat Meter: add heat previous year GJ as diagnostic ([@vpathuis] - [#78690]) ([landisgyr_heat_meter docs])
-- Avoid multiline lambdas in Fritz!Smarthome sensors ([@mib1185] - [#78524]) ([fritzbox docs])
-- Improve check of new_entity_id in entity_registry.async_update_entity ([@emontnemery] - [#78276]) ([config docs])
-- Refactor Trend to use `async_setup_platform` ([@boswelja] - [#78216]) ([trend docs])
-- SQL fix entry options save ([@gjohansson-ST] - [#78145]) ([sql docs])
-- Refactor apcupsd to use config flow ([@yuxincs] - [#64809]) ([apcupsd docs]) (config-flow) (deprecation)
-- Bump switchbot to fix assertion error on processing humidifer data ([@bdraco] - [#79180]) ([switchbot docs])
-- Update roomba config flow description ([@JQWeb] - [#77974]) ([roomba docs])
-- Remove type ignore from bluetooth ([@cdce8p] - [#79146]) ([bluetooth docs])
-- Fix overriding a script's entity_id ([@emontnemery] - [#78765]) ([script docs])
-- Bump holidays to 0.16 ([@TomBrien] - [#78832]) ([workday docs]) (breaking-change) (dependency)
-- Allow controlling PrusaLink print jobs ([@balloob] - [#78720]) ([prusalink docs]) (noteworthy)
-- Use new DISTANCE and VOLUME device classes in Renault ([@epenet] - [#77488]) ([renault docs])
-- Remove argument validation in Unit Converter ([@epenet] - [#79107])
-- Add new weight device class ([@epenet] - [#79185]) ([recorder docs]) ([sensor docs])
-- Allow fetching automation config ([@balloob] - [#79130]) ([automation docs])
-- Add typing hints to mikrotik tests ([@engrbm87] - [#79144]) ([mikrotik docs])
-- Add missing quality scales for internal integrations ([@rytilahti] - [#76499])
-- Cleanup unit conversion ([@epenet] - [#79197]) ([recorder docs]) ([sensor docs])
-- Bump pyswitchbee to 1.5.3 ([@jafar-atili] - [#78583])
-- Allow fetching script config ([@balloob] - [#79131]) ([script docs])
-- Improve Life360 address attribute ([@pnbruckner] - [#76269]) ([life360 docs])
-- Move MQTT discovery hass.data globals to dataclass ([@jbouwh] - [#78706]) ([mqtt docs]) ([mqtt_room docs])
-- Add additional integration_type options for integration manifests ([@emontnemery] - [#79193]) ([air_quality docs]) ([analytics docs])
-- Fix spelling in switchbee ([@jafar-atili] - [#79195]) ([switchbee docs])
-- Add long term stats support to Withings sensors ([@ColinRobbins] - [#74829]) ([withings docs])
-- Use unit_conversion in unit_system utility ([@epenet] - [#79004])
-- Add daily energy consumption sensor for melcloud ([@vilppuvuorinen] - [#78682]) ([melcloud docs])
-- Bump pybravia to 0.2.3 ([@bieniu] - [#79200]) ([braviatv docs]) (dependency)
-- Adjust docstring for SensorDeviceClass.WEIGHT ([@epenet] - [#79201]) ([sensor docs])
-- Use unit_conversion in components ([@epenet] - [#79204])
-- Add light platform for switchbee integration ([@jafar-atili] - [#78382]) ([switchbee docs]) (new-platform)
-- Migrate MetOffice to new entity naming style ([@avee87] - [#74978]) ([metoffice docs])
-- Add missing error catch in Shelly reauth flow ([@bieniu] - [#79205]) ([shelly docs])
-- Make script entities register their own service ([@emontnemery] - [#79202]) ([script docs])
-- Add support for integrations v2 ([@emontnemery] - [#78801]) ([config docs])
-- Refactor duplicate code in switchbee ([@jafar-atili] - [#79209]) ([switchbee docs])
-- Rename Google Calendars to Google Calendar ([@allenporter] - [#79210]) ([google docs])
-- Update frontend to 20220928.0 ([@bramkragten] - [#79217]) ([frontend docs])
-- Shelly migrate to update entity ([@starkillerOG] - [#78305]) ([shelly docs]) (noteworthy)
-- Update iBeacon UUID Major and Minor format for compatibility ([@dshokouhi] - [#79220]) ([ibeacon docs])
-- Deprecate conversion utilities ([@epenet] - [#78957]) (deprecation)
-- Add ESPHome BleakClient ([@bdraco] - [#78911]) ([esphome docs]) ([bluetooth docs]) (noteworthy)
-- Add configuration entities and device actions for Inovelli Blue Series switch to ZHA ([@dmulcahey] - [#79106]) ([zha docs])
-- Bump pyswitchbee to 1.5.5 ([@jafar-atili] - [#79206]) ([switchbee docs]) (dependency)
-- Resolve traceback error when using variables in template triggers ([@ehendrix23] - [#77287]) ([template docs]) (beta fix)
-- Allow entries with same user_key for Pushover ([@engrbm87] - [#77904]) ([pushover docs]) (beta fix)
-- Bump zwave-js-server-python to 0.42.0 ([@raman325] - [#79020]) ([zwave_js docs]) (breaking-change) (beta fix) (dependency)
-- Add to issue registry if user has mirrored entries for breaking in #67631 ([@HarvsG] - [#79208]) ([bayesian docs]) (beta fix)
-- Bump yalexs to 1.2.4 ([@bdraco] - [#79222]) ([august docs]) (beta fix) (dependency)
-- Finish Google brand ([@balloob] - [#79225]) ([nest docs]) (beta fix)
-- Add fritz brand ([@balloob] - [#79226]) (beta fix)
-- Add Apple brand ([@balloob] - [#79227]) (beta fix)
-- Add Denon brand ([@balloob] - [#79230]) (beta fix)
-- Add Cast + Chat to Google brand ([@balloob] - [#79231]) (beta fix)
-- Add ubiquiti brand ([@balloob] - [#79232]) ([unifi_direct docs]) ([unifiled docs]) (beta fix)
-- Update huisbaasje-client 0.1.0 to energyflip-client 0.2.0 ([@dennisschroer] - [#79233]) ([huisbaasje docs]) (beta fix)
-- Add Leviton brand ([@balloob] - [#79244]) ([zwave_js docs]) (beta fix)
-- Add DialogFlow to Google brand ([@balloob] - [#79245]) (beta fix)
-- Wait for disconnect when we are out of connection ble slots in esphome ([@bdraco] - [#79246]) ([esphome docs]) (beta fix)
-- Use SensorDeviceClass.VOLUME in components ([@epenet] - [#79253]) ([flo docs]) (beta fix)
-- Use SensorDeviceClass.SPEED in rfxtrx ([@epenet] - [#79261]) ([rfxtrx docs]) (beta fix)
-- Use SensorDeviceClass.SPEED in components ([@epenet] - [#79262]) ([netatmo docs]) (beta fix)
-- Use SensorDeviceClass.SPEED in metoffice ([@epenet] - [#79263]) ([metoffice docs]) (beta fix)
-- Use SensorDeviceClass.WEIGHT in components ([@epenet] - [#79277]) ([mysensors docs]) ([litterrobot docs]) ([bthome docs]) (beta fix)
-- Use SensorDeviceClass.DISTANCE in components ([@epenet] - [#79285]) ([mysensors docs]) ([environment_canada docs]) ([opengarage docs]) ([metoffice docs]) ([buienradar docs]) ([starline docs]) ([wallbox docs]) (beta fix)
-- Check if `new_version` is not empty string in Shelly update platform ([@bieniu] - [#79300]) ([shelly docs]) (beta fix)
-- Add repair for missing Bayesian `prob_given_false` ([@HarvsG] - [#79303]) ([bayesian docs]) (beta fix)
-- Use correct exception type for RainMachine select API error ([@bachya] - [#79309]) ([rainmachine docs]) (beta fix)
-- Don't create Repairs issue on RainMachine entity replacement ([@bachya] - [#79310]) ([rainmachine docs]) (beta fix)
-- Don't create Repairs issue on Guardian entity replacement ([@bachya] - [#79311]) ([guardian docs]) (beta fix)
-- Update frontend to 20220929.0 ([@bramkragten] - [#79317]) ([frontend docs]) (beta fix)
-- Store alternative domain for Zeroconf homekit discovery ([@balloob] - [#79240]) ([zeroconf docs]) (beta fix)
-- Mask spotify content in owntone library ([@uvjustin] - [#79247]) ([forked_daapd docs]) (beta fix)
-- Improve naming of units used in statistics ([@emontnemery] - [#79276]) ([recorder docs]) ([demo docs]) ([sensor docs]) (beta fix)
-- Unregister Google sheets services during unload ([@tkdrob] - [#79314]) ([google_sheets docs]) (beta fix)
-- Handle short local names from esphome proxies ([@bdraco] - [#79321]) ([esphome docs]) (beta fix)
-- Use SensorDeviceClass.VOLUME in HomeWizard ([@DCSBL] - [#79323]) ([homewizard docs]) (beta fix)
-- Switch to using new esphome bluetooth_proxy_version field ([@bdraco] - [#79331]) ([esphome docs]) (beta fix)
-- Remove iBeacon devices that rotate their major,minor and mac ([@bdraco] - [#79338]) ([ibeacon docs]) (beta fix)
-- Bump govee-ble to 0.19.1 to handle another H5181 ([@bdraco] - [#79340]) ([govee_ble docs]) (beta fix) (dependency)
-- Add Third Reality to Zigbee Iot standards ([@zsarnett] - [#79341]) (beta fix)
-- Adjust icons with new device classes ([@epenet] - [#79348]) ([mysensors docs]) ([litterrobot docs]) ([homewizard docs]) (beta fix)
-- Make temperature conversions private ([@epenet] - [#79349]) ([prometheus docs]) ([mold_indicator docs]) ([openweathermap docs]) (beta fix)
-- Realign util constants with 2022.9.7 ([@epenet] - [#79357]) (beta fix)
-- Fjaraskupan stop on 0 percentage ([@elupus] - [#79367]) ([fjaraskupan docs]) (beta fix)
-- Make Shelly update sensors disabled by default ([@thecode] - [#79376]) ([shelly docs]) (beta fix)
-- Address Google Sheets PR feedback ([@allenporter] - [#78889]) ([google_sheets docs]) (beta fix)
-- Powerview bump aiopvapi to 2.0.2 ([@kingy444] - [#79274]) ([hunterdouglas_powerview docs]) (beta fix)
-- Enable delete device support for iBeacon ([@bdraco] - [#79339]) ([ibeacon docs]) (beta fix)
-- Fix _attr_name issue in Yale Smart Alarm ([@gjohansson-ST] - [#79378]) ([yale_smart_alarm docs]) (beta fix)
-- Improve robustness of linking homekit yaml to config entries ([@bdraco] - [#79386]) ([homekit docs]) (beta fix)
-- Ensure bluetooth disconnect callback fires if esphome config entry is reloaded ([@bdraco] - [#79389]) ([esphome docs]) (beta fix)
-- Fix onvif snapshot fallback ([@uvjustin] - [#79394]) ([onvif docs]) (beta fix)
-- Do not use AQI device class for CAQI sensor in Airly integration ([@bieniu] - [#79402]) ([airly docs]) (beta fix)
-- Fix unifiprotect test failing CI ([@thecode] - [#79406]) ([unifiprotect docs]) (beta fix)
-- Fix low speed cover in Overkiz integration ([@iMicknl] - [#79416]) ([overkiz docs]) (beta fix)
-- Bump aiowebostv to 0.2.1 ([@thecode] - [#79423]) ([webostv docs]) (beta fix) (dependency)
-- vicare: Don't create unsupportedd button entites ([@oischinger] - [#79425]) ([vicare docs]) (beta fix)
-- Fix mqtt reconnect fail when token expired ([@matrixd2] - [#79428]) ([yolink docs]) (beta fix) (dependency)
-- Fix checking of upgrade API availability during setup of Synology DSM integration ([@mib1185] - [#79435]) ([synology_dsm docs]) (beta fix)
-- Fix Netatmo scope issue with HA cloud ([@cgtobi] - [#79437]) ([netatmo docs]) (beta fix)
-- Bump dbus-fast to 1.18.0 ([@bdraco] - [#79440]) ([bluetooth docs]) (beta fix)
-- Bump bluetooth-adapters to 0.5.3 ([@bdraco] - [#79442]) ([bluetooth docs]) (beta fix) (dependency)
-- Bump ibeacon-ble to 0.7.3 ([@bdraco] - [#79443]) ([ibeacon docs]) (beta fix) (dependency)
-- Fix overkiz entity name ([@nyroDev] - [#79229]) ([overkiz docs]) (beta fix)
-- Remove state_unit_of_measurement from metadata DB table ([@emontnemery] - [#79370]) ([recorder docs]) ([demo docs]) ([sensor docs]) ([tibber docs]) ([energy docs]) (beta fix)
-- Update nest climate to avoid duplicate set mode commands ([@allenporter] - [#79445]) ([nest docs]) (beta fix)
-- Skip parsing Flume sensors without location ([@hungnguyenm] - [#79456]) ([flume docs]) (beta fix)
-- Add EVOLVEO Heat M30v2 TRV ([@zbeky] - [#79462]) ([zha docs]) (beta fix)
-- Bump dbus-fast to 1.20.0 ([@bdraco] - [#79465]) ([bluetooth docs]) (beta fix) (dependency)
-- Remove unnecessary config entity from ZHA ([@dmulcahey] - [#79472]) ([zha docs]) (beta fix)
-- Fix LaCrosse View not updating ([@IceBotYT] - [#79474]) ([lacrosse_view docs]) (beta fix)
-- Fix empty default ZHA configuration ([@TheJulianJES] - [#79475]) ([zha docs]) (beta fix)
-- Fix missing string message in UniFi ([@Kane610] - [#79487]) ([unifi docs]) (beta fix)
-- Update frontend to 20221002.0 ([@bramkragten] - [#79491]) ([frontend docs]) (beta fix)
-- Set Synology DSM update entity to unavailable in case no data from api gathered ([@mib1185] - [#79508]) ([synology_dsm docs]) (beta fix)
-- Remove deprecated update binary sensor from Synology DSM ([@mib1185] - [#79509]) ([synology_dsm docs]) (breaking-change) (beta fix)
-- Bump bluetooth dependencies ([@bdraco] - [#79514]) ([bluetooth docs]) (beta fix) (dependency)
-- Bump aioesphomeapi to 11.1.0 ([@jesserockz] - [#79515]) ([esphome docs]) (beta fix) (dependency)
-- Add option to set a stun server for RTSPtoWebRTC ([@allenporter] - [#72574]) ([rtsp_to_webrtc docs]) (beta fix)
-- Improve device_automation trigger validation ([@veleek] - [#75044]) ([device_automation docs]) (beta fix)
-- Bumb velbusaio to 2022.10.1 ([@Cereal2nd] - [#79471]) ([velbus docs]) (beta fix)
-- Align temperature conversion with other converters ([@epenet] - [#79521]) ([alexa docs]) (beta fix)
-- Bump dbus-fast to 1.22.0 ([@bdraco] - [#79527]) (beta fix)
-- Bump velbusaio to 2022.10.2 ([@Cereal2nd] - [#79537]) ([velbus docs]) (beta fix) (dependency)
-- Update frontend to 20221003.0 ([@bramkragten] - [#79551]) ([frontend docs]) (beta fix)
-- Fix preserving long term statistics when entity_id is changed ([@emontnemery] - [#79556]) ([recorder docs]) (beta fix)
-- Remove call to deprecated bleak register_detection_callback ([@bdraco] - [#79558]) ([bluetooth docs]) (beta fix)
-- Remove repairs issue per PR review request ([@natekspencer] - [#79561]) ([litterrobot docs]) (beta fix)
-- Netatmo bump pyatmo to 7.1.0 ([@cgtobi] - [#79562]) ([netatmo docs]) (beta fix)
-- Bump ZHA dependencies ([@puddly] - [#79565]) ([zha docs]) (beta fix) (dependency)
-- Bump zwave_js lib to 0.43.0 and fix multi-file firmware updates ([@raman325] - [#79342]) ([zwave_js docs]) (breaking-change) (beta fix)
-- Address late review of ViCare ([@oischinger] - [#79458]) ([vicare docs]) (beta fix)
-- Bump dbus-fast to 1.23.0 ([@bdraco] - [#79570]) ([bluetooth docs]) (beta fix) (dependency)
-- Set zwave_js climate entity target temp attributes based on current mode ([@kpine] - [#79575]) ([zwave_js docs]) (beta fix)
-- Collect all brands ([@frenck] - [#79579]) (beta fix)
-- Add docstring to US volume constants ([@epenet] - [#79582]) (beta fix)
-- Set system & entity integration types ([@frenck] - [#79593]) (beta fix)
-- Add a couple more brands ([@balloob] - [#79600]) (beta fix)
-- Update frontend to 20221004.0 ([@bramkragten] - [#79602]) ([frontend docs]) (beta fix)
-- Netatmo add supported brands ([@cgtobi] - [#79563]) ([netatmo docs]) (beta fix)
-- Add supported brands for switchbee ([@jafar-atili] - [#79595]) ([switchbee docs]) (beta fix)
-- Bump dbus-fast to 1.24.0 ([@bdraco] - [#79608]) ([bluetooth docs]) (beta fix) (dependency)
-- Handle state is None in InfluxDB ([@mdegat01] - [#79609]) ([influxdb docs]) (beta fix)
-- Supervisor update entity auto update from api ([@mdegat01] - [#79611]) ([hassio docs]) (beta fix)
-- Bump UniFi dependency to v37 ([@Kane610] - [#79617]) ([unifi docs]) (beta fix) (dependency)
-- Bump ZHA dependencies ([@puddly] - [#79623]) (beta fix) (dependency)
-- Allow picking multiple entity targets for zwave_js.refresh_value service ([@kpine] - [#79634]) ([zwave_js docs]) (beta fix)
-- Fix search throwing on templated services ([@emontnemery] - [#79637]) ([search docs]) (beta fix)
-- Enhanced switchbee device naming ([@jafar-atili] - [#79641]) ([switchbee docs]) (beta fix)
-- Normalize to kWh when handling WS energy/fossil_energy_consumption ([@emontnemery] - [#79649]) ([energy docs]) (beta fix)
-- Update frontend to 20221005.0 ([@bramkragten] - [#79656]) ([frontend docs]) (beta fix)
+- 调整 mysensors 中的 notify 类型提示 ([@epenet] - [#77647]) ([mysensors docs])
+- 升级 ci 环境的 HA_SHORT_VERSION ([@MartinHjelmare] - [#77644])
+- 改进实体类型提示 [l] ([@epenet] - [#77655])
+- 添加 device class moisture ([@Ernst79] - [#77666]) ([sensor docs])
+- 修复 demo 外部能源统计 ([@emontnemery] - [#77665]) ([demo docs])
+- 将 ZHA 灯光迁移至较新的 zigpy ZCL 请求语法 ([@puddly] - [#77676]) ([zha docs])
+- 清理 IPMA 代码 ([@dgomes] - [#77674]) ([ipma docs])
+- 时间范围应视为开放式 ([@amitfin] - [#77660]) ([schedule docs])
+- 微调 schedule 测试 ([@emontnemery] - [#77696]) ([schedule docs])
+- 改进一些设备注册表测试 ([@emontnemery] - [#77659])
+- 从 entity_registry.async_get_or_create 中移除 area_id ([@emontnemery] - [#77700])
+- 从实体注册表中移除不必要的双下划线方法使用 ([@emontnemery] - [#77716])
+- 移除无用的 device_registry 测试 ([@emontnemery] - [#77714])
+- 添加 Nobø Ecohub 集成 ([@oyvindwe] - [#50913]) ([nobo_hub docs]) (new-integration)
+- 简化设备注册表 ([@emontnemery] - [#77715])
+- 为集合辅助元素添加 mixin 类 CollectionEntity ([@emontnemery] - [#77703])
+- 在 mqtt 测试中使用 hass.config_entries.async_setup ([@jbouwh] - [#77750]) ([mqtt docs])
+- 增强 Overkiz 集成中的运行时间传感器 ([@iMicknl] - [#76688]) ([overkiz docs])
+- 处理 Overkiz 的后期评审意见（添加 duration 设备类别）([@iMicknl] - [#77778]) ([overkiz docs])
+- 为 Overkiz 集成添加 goToAlias 按钮（我的位置）([@iMicknl] - [#76694]) ([overkiz docs])
+- 为 Overkiz 集成添加对 AtlanticHeatRecoveryVentilation 的支持 ([@iMicknl] - [#74015]) ([overkiz docs])
+- 为 Overkiz 集成添加 Boost/Away 模式持续时间 ([@iMicknl] - [#76690]) ([overkiz docs])
+- 在 Melnor Bluetooth 集成中公开电池和 rssi 传感器 ([@vanstinator] - [#77576]) ([melnor docs]) (new-platform)
+- Mill 3 代添加对 PRECISION_HALVES 的支持 ([@LaStrada] - [#73592]) ([mill docs])
+- Sensibo 代码清理 ([@gjohansson-ST] - [#74437]) ([sensibo docs])
+- 改进 kodi 媒体播放器中的类型提示 ([@epenet] - [#77653]) ([kodi docs])
+- 改进 file 和 huawei_lte notify 中的类型提示 ([@epenet] - [#77648]) ([huawei_lte docs]) ([file docs])
+- 改进 lastfm 传感器中的类型提示 ([@epenet] - [#77657]) ([lastfm docs])
+- 为 LIFX 集成添加 set_hev_cycle_state 服务 ([@Djelibeybi] - [#77546]) ([lifx docs])
+- 添加对订阅配置条目变更的支持 ([@bdraco] - [#77803]) ([config docs])
+- 改进 kulersky 灯光中的类型提示 ([@epenet] - [#77652]) ([kulersky docs])
+- 移除在 2022.5 中已弃用的 CalendarEventDevice ([@allenporter] - [#77809]) ([calendar docs]) ([demo docs]) (breaking-change)
+- 调整 mediaroom 中的类型提示 ([@epenet] - [#77817]) ([mediaroom docs])
+- 调整 meteoalarm 中的类型提示 ([@epenet] - [#77818]) ([meteoalarm docs])
+- 将 fritzconnection 从 1.8.0 升级到 1.10.1 ([@mib1185] - [#77751]) ([fritz docs]) ([fritzbox_callmonitor docs]) (dependency)
+- 改进实体类型提示 [m] ([@epenet] - [#77816])
+- 从 async_track_entity_registry_updated_event 中移除自动小写转换 ([@bdraco] - [#77740])
+- 改进实体类型提示 [n] ([@epenet] - [#77824])
+- 为 fibaro 添加重新认证流程 ([@rappenze] - [#74300]) ([fibaro docs])
+- 处理 kulersky 灯光的后期评审意见 ([@epenet] - [#77838]) ([kulersky docs])
+- 移除在 2022.6 中已弃用的 google calendar configuration.yaml ([@allenporter] - [#77814]) ([google docs]) (breaking-change)
+- 在 nightscout 中使用属性 ([@epenet] - [#77825]) ([nightscout docs])
+- 将 Melnor Bluetooth 开关移至主设备的子服务 ([@vanstinator] - [#77842]) ([melnor docs])
+- 在 stream 录制中使用分片 mp4 ([@uvjustin] - [#77822]) ([stream docs])
+- 为 stream 添加方向变换 ([@uvjustin] - [#77439]) ([stream docs])
+- 改进实体类型提示 [q] ([@epenet] - [#77875]) ([qnap docs]) ([qbittorrent docs])
+- 改进实体类型提示 [r] ([@epenet] - [#77874])
+- 改进实体类型提示 [p] ([@epenet] - [#77871])
+- 为 kraken 添加 has_entity_name ([@eifinger] - [#77841]) ([kraken docs])
+- 改进 onvif 中的类型提示 ([@epenet] - [#77833]) ([onvif docs])
+- 改进 opensky 中的类型提示 ([@epenet] - [#77829]) ([opensky docs])
+- 改进实体类型提示 [o] ([@epenet] - [#77826])
+- 为 Tasmota 今日能耗传感器添加 state class total increasing ([@ollo69] - [#77140]) ([tasmota docs])
+- 将 notify get_service 加入 pylint 检查 ([@epenet] - [#77643])
+- 将 BaseNotificationService 加入 pylint 检查 ([@epenet] - [#77663])
+- 根据 PR 后期评审意见清理 camera ([@uvjustin] - [#77880]) ([camera docs])
+- 改进实体类型提示 [s]（第 1/2 部分）([@epenet] - [#77881])
+- 改进实体类型提示 [t] ([@epenet] - [#77883])
+- 改进实体类型提示 [s]（第 2/2 部分）([@epenet] - [#77882])
+- 改进实体类型提示 [u] ([@epenet] - [#77884]) ([unifi docs]) ([universal docs]) ([uvc docs]) ([ue_smart_radio docs])
+- 改进实体类型提示 [v] ([@epenet] - [#77885])
+- 改进实体类型提示 [w] ([@epenet] - [#77886])
+- 改进实体类型提示 [x] ([@epenet] - [#77887]) ([xiaomi_aqara docs]) ([xs1 docs]) ([xiaomi_miio docs]) ([xiaomi_tv docs]) ([xbox_live docs]) ([xbox docs])
+- 改进实体类型提示 [y] ([@epenet] - [#77888]) ([yeelight docs]) ([yamaha_musiccast docs]) ([yamaha docs]) ([yolink docs])
+- 改进实体类型提示 [z] ([@epenet] - [#77890]) ([zabbix docs]) ([zoneminder docs]) ([zha docs]) ([ziggo_mediabox_xl docs]) ([zhong_hong docs]) ([zamg docs]) ([zwave_me docs])
+- 为 life360 设备追踪器添加注释 ([@epenet] - [#77879]) ([life360 docs])
+- 在 tellstick 中使用 _attr_force_update ([@epenet] - [#77899]) ([tellstick docs])
+- 在 rflink 二进制传感器中使用属性 ([@epenet] - [#77901]) ([rflink docs])
+- 在媒体播放器中引入新的 StrEnums ([@epenet] - [#77872]) ([media_player docs]) (deprecation)
+- 在 hvv_departures 中使用属性 ([@epenet] - [#77588]) ([hvv_departures docs])
+- 改进 lw12wifi 灯光中的类型提示 ([@epenet] - [#77656]) ([lw12wifi docs])
+- 为旧版 notify 平台添加协议类型 ([@cdce8p] - [#77894]) ([notify docs])
+- 从 zha 中移除未使用的属性 ([@epenet] - [#77897]) ([zha docs])
+- 在 tasmota 中使用 _attr_force_update ([@epenet] - [#77900]) ([tasmota docs])
+- 为 Tuya "tdq" 类别开关添加传感器 ([@engrbm87] - [#77581]) ([tuya docs])
+- 修复 shopping_list 服务调用不通知事件总线的问题 ([@lscheibel] - [#77794]) ([shopping_list docs])
+- Mill 3 代云端，支持 3 代加热器的半度精度 ([@LaStrada] - [#77932]) ([mill docs]) (dependency)
+- 在 rest 基础实体中使用属性 ([@epenet] - [#77903]) ([rest docs])
+- 调整 notify get_service 的 pylint 检查 ([@epenet] - [#77606])
+- 将 pyTibber 升级到 0.25.2 ([@Danielhiversen] - [#77919]) ([tibber docs]) (dependency)
+- 调整 get_scanner 的 pylint 检查 ([@epenet] - [#77944])
+- 将 aiopvapi 升级到 2.0.1 ([@kingy444] - [#77949]) ([hunterdouglas_powerview docs])
+- 将 surepy 更新到 0.8.0 ([@cdce8p] - [#77948]) ([surepetcare docs]) (dependency)
+- 重构距离、速度和体积工具函数 ([@epenet] - [#77952])
+- 添加 tilt_ble 集成的初始实现 ([@apt-itude] - [#77633]) ([tilt_ble docs]) (new-integration)
+- 引入新的 MediaPlayerState StrEnum ([@epenet] - [#77941]) (deprecation)
+- 在 mqtt 中使用 _attr_force_update ([@epenet] - [#77902]) ([mqtt docs])
+- 将 pylint 目录加入 black pre-commit ([@epenet] - [#78011])
+- 调整 alexa 导入 ([@epenet] - [#78013]) ([alexa docs])
+- 从根目录导入 climate 常量 [m-z] ([@epenet] - [#78020])
+- 改进 apple_tv 媒体播放器中的类型提示 ([@epenet] - [#77940]) ([apple_tv docs])
+- 使用新的媒体播放器枚举 [a-d] ([@epenet] - [#77939])
+- 从 MQTT 灯光中移除已弃用的 SUPPORT_* 常量使用 ([@emontnemery] - [#77828]) ([mqtt docs]) ([light docs])
+- 从 Template 灯光中移除已弃用的 SUPPORT_* 常量使用 ([@emontnemery] - [#77836]) ([template docs])
+- 从根目录导入 climate 常量 [a-l] ([@epenet] - [#78021])
+- 使用根目录的平台常量 ([@epenet] - [#78032])
+- 改进 demo 及其依赖项中的类型提示 ([@epenet] - [#78022]) ([image_processing docs]) ([demo docs]) ([mailbox docs]) ([openalpr_local docs])
+- 弃用 history 集成的统计 API ([@emontnemery] - [#78056]) ([recorder docs]) ([history docs])
+- 使用新的媒体播放器枚举 [i-l] ([@epenet] - [#78054]) ([lg_netcast docs]) ([lg_soundbar docs]) ([kef docs]) ([itunes docs]) ([lookin docs]) ([kaleidescape docs])
+- 使用新的媒体播放器枚举 [e-h] ([@epenet] - [#78049]) ([hdmi_cec docs]) ([enigma2 docs]) ([horizon docs]) ([epson docs]) ([gstreamer docs]) ([heos docs]) ([harman_kardon_avr docs]) ([fully_kiosk docs])
+- 使用新的媒体播放器枚举 [m-o] ([@epenet] - [#78057]) ([onkyo docs]) ([openhome docs]) ([mpd docs]) ([nad docs]) ([monoprice docs])
+- 使用新的媒体播放器枚举 [p] ([@epenet] - [#78058]) ([ps4 docs]) ([plex docs]) ([panasonic_viera docs]) ([pioneer docs]) ([philips_js docs]) ([pjlink docs]) ([panasonic_bluray docs]) ([pandora docs])
+- 使用新的媒体播放器枚举 [r] ([@epenet] - [#78062]) ([roku docs]) ([russound_rio docs]) ([russound_rnet docs]) ([roon docs])
+- 使用新的媒体播放器枚举 [s] ([@epenet] - [#78064]) ([sisyphus docs]) ([sonos docs]) ([spotify docs]) ([samsungtv docs]) ([squeezebox docs]) ([songpal docs]) ([slimproto docs])
+- 使用新的媒体播放器枚举 [u-w] ([@epenet] - [#78067])
+- 使用新的媒体播放器枚举 [x-z] ([@epenet] - [#78068]) ([yamaha_musiccast docs]) ([yamaha docs]) ([xiaomi_tv docs]) ([ziggo_mediabox_xl docs]) ([xbox docs])
+- 将 iBeacon 起始字节加入允许的 Apple 蓝牙广播 ([@apt-itude] - [#78088]) ([bluetooth docs])
+- 修复迁移到架构版本 29 的数据库迁移 ([@emontnemery] - [#78037]) ([recorder docs])
+- 在 cast 中使用新枚举 ([@epenet] - [#77946]) ([cast docs]) ([lovelace docs]) ([plex docs])
+- 在 dlna_dmr 媒体播放器中使用新常量 ([@epenet] - [#78045]) ([dlna_dmr docs])
+- 弃用用于 color_mode 的 SUPPORT_* 常量 ([@epenet] - [#69269])
+- 为通用媒体播放器支持 unique_id ([@holysoles] - [#77461]) ([universal docs]) (noteworthy)
+- 在媒体播放器代理中转义 media_content_id ([@uvjustin] - [#77811]) ([media_player docs])
+- 在 mediaroom 中使用新的媒体播放器枚举 ([@epenet] - [#78108]) ([mediaroom docs])
+- 在顶层公开 climate 常量 ([@epenet] - [#78018]) ([climate docs])
+- 对 Sensibo 进行额外清理 ([@gjohansson-ST] - [#78144]) ([sensibo docs])
+- 为 Leviton ZW4SF 风扇添加 zwave_js 速度配置 ([@mkowalchuk] - [#60677]) ([zwave_js docs]) (breaking-change)
+- 加快 logbook 流的启动速度 ([@bdraco] - [#77921]) ([logbook docs])
+- 添加 BTHome 二进制传感器 ([@Ernst79] - [#78151]) ([bthome docs]) (new-platform)
+- 在 esphome 中使用新的媒体播放器枚举 ([@epenet] - [#78099]) ([esphome docs])
+- 在 frontier_silicon 中使用新的媒体播放器枚举 ([@epenet] - [#78101]) ([frontier_silicon docs]) (breaking-change)
+- 在 group 中使用新的媒体播放器枚举 ([@epenet] - [#78104]) ([group docs])
+- 在 kodi 中使用新的媒体播放器枚举 ([@epenet] - [#78106]) ([kodi docs])
+- 在 snapcast 中使用新的媒体播放器枚举 ([@epenet] - [#78109]) ([snapcast docs])
+- 在 soundtouch 中使用新的媒体播放器枚举 ([@epenet] - [#78110]) ([soundtouch docs])
+- 在 universal 中使用新的媒体播放器枚举 ([@epenet] - [#78112]) ([universal docs])
+- 从根目录导入 climate 常量 [a-l] ([@epenet] - [#78177])
+- 从根目录导入 climate 常量 [m-z] ([@epenet] - [#78178])
+- 在顶层公开 logbook 常量 ([@epenet] - [#78184]) ([logbook docs])
+- 在 pylint 插件中按字母顺序排列平台 ([@epenet] - [#78126])
+- 在 emby 中使用新的媒体播放器枚举 ([@epenet] - [#78098]) ([emby docs])
+- 在 demo 中使用新的媒体播放器枚举 ([@epenet] - [#78114]) ([demo docs])
+- 添加 is_host_valid 工具函数 ([@Drafteed] - [#76589]) ([braviatv docs]) ([dunehd docs]) ([brother docs]) ([vilfo docs])
+- 从根目录导入 automation 常量 ([@epenet] - [#78238]) ([analytics docs])
+- 在 zwave_js 中全面切换到新的实体命名模式 ([@raman325] - [#77434]) ([zwave_js docs])
+- 移除未使用的 mypy ignore 语句 ([@epenet] - [#78292])
+- 为 ADC 电压增加额外精度（从 1 位小数到 2 位小数）([@alakdae] - [#77889]) ([shelly docs])
+- 添加 ZigStar ZeroConf ([@mercenaruss] - [#78237]) ([zha docs])
+- 从根目录导入 logbook 常量 ([@epenet] - [#78236]) ([automation docs]) ([script docs]) ([mobile_app docs]) ([homeassistant docs])
+- 从根目录导入 trace 常量 ([@epenet] - [#78243]) ([automation docs]) ([script docs])
+- 从根目录导入 notify 常量 ([@epenet] - [#78244]) ([simplepush docs]) ([aws docs])
+- 从根目录公开并使用 lovelace 常量 ([@epenet] - [#78246]) ([websocket_api docs]) ([lovelace docs])
+- 从根目录导入 stt 常量 ([@epenet] - [#78247]) ([demo docs]) ([cloud docs])
+- 从根目录导入 number 常量 ([@epenet] - [#78248]) ([juicenet docs]) ([homekit_controller docs]) ([xiaomi_miio docs]) ([template docs])
+- 在根目录公开 websocket_api 常量 ([@epenet] - [#78249]) ([websocket_api docs])
+- 从根目录导入 update 常量 ([@epenet] - [#78251]) ([demo docs]) ([zwave_js docs])
+- 在根目录公开 device_automation 常量 ([@epenet] - [#78266]) ([device_automation docs])
+- 在根目录公开 http 常量 ([@epenet] - [#78267]) ([http docs])
+- 在 device_tracker 根目录公开常量 ([@epenet] - [#78240]) ([device_tracker docs])
+- 在根目录公开 media-source 常量 ([@epenet] - [#78268]) ([media_source docs])
+- 在根目录公开 modbus 常量 ([@epenet] - [#78269]) ([modbus docs])
+- 从根目录导入常量 ([@epenet] - [#78271])
+- 将 STT 检查加入 pylint 插件 ([@epenet] - [#78284])
+- 使用新的媒体播放器枚举 ([@epenet] - [#78264])
+- 改进 sun 的类型标注 ([@epenet] - [#78298]) ([sun docs])
+- 为 TTS 提供程序添加类型提示 ([@epenet] - [#78285]) ([tts docs])
+- 改进媒体播放器的类型标注 ([@epenet] - [#78300]) ([media_player docs])
+- 调整组件以使用相对导入 ([@epenet] - [#78279]) ([recorder docs]) ([insteon docs]) ([zwave_js docs]) ([overkiz docs])
+- 改进 zone 的类型标注 ([@epenet] - [#78294]) ([zone docs])
+- 从根目录导入 http 常量 ([@epenet] - [#78274]) ([onboarding docs])
+- 从根目录导入媒体源常量 ([@epenet] - [#78275]) ([system_bridge docs])
+- 从根目录导入 modbus 常量 ([@epenet] - [#78273]) ([stiebel_eltron docs]) ([flexit docs])
+- 从根目录导入设备自动化常量 ([@epenet] - [#78272]) ([binary_sensor docs])
+- 重命名 zwave_js 触发器辅助函数以避免混淆 ([@cdce8p] - [#78331]) ([zwave_js docs])
+- 从根目录导入设备追踪器常量 ([@epenet] - [#78242])
+- 从根目录导入 websocket api 常量 ([@epenet] - [#78250]) ([media_player docs]) ([recorder docs]) ([config docs]) ([zwave_js docs])
+- 从实体注册表中移除旧的迁移代码 ([@emontnemery] - [#78278])
+- 添加 SwitchBee 集成 ([@jafar-atili] - [#70201]) ([switchbee docs]) (new-integration)
+- 将 solax 更新到 0.3.0 ([@squishykid] - [#78219]) ([solax docs]) (dependency)
+- 在顶层公开 humidifier 常量 ([@epenet] - [#78033]) ([humidifier docs])
+- 在 forked_daapd 中使用新的媒体播放器枚举 ([@epenet] - [#78100]) ([forked_daapd docs])
+- 将 mill-local 升级到 0.2.0 ([@Danielhiversen] - [#78302]) ([mill docs]) (dependency)
+- 从根目录导入 network 常量 ([@epenet] - [#78342]) ([nmap_tracker docs])
+- 从根目录导入 humidifier 常量 ([@epenet] - [#78343]) ([ecobee docs]) ([homekit_controller docs]) ([generic_hygrostat docs])
+- 防止使用已弃用的媒体播放器常量 ([@epenet] - [#77937])
+- 将 home-assistant/builder 从 2022.07.0 升级到 2022.09.0 ([@dependabot[bot]] - [#78103]) (dependency)
+- 改进 image-processing 中的类型提示 ([@epenet] - [#78351]) ([image_processing docs])
+- 改进 trace 中的类型提示 ([@epenet] - [#78366]) ([trace docs])
+- 修复 Sensibo Pure 灵敏度传感器的文本 ([@gjohansson-ST] - [#78313]) ([sensibo docs])
+- 将 pylutron-caseta 升级到 0.15.1 ([@bdraco] - [#78209]) ([lutron_caseta docs]) (dependency)
+- 在 google-assistant 根目录公开 SOURCE_CLOUD ([@epenet] - [#78394]) ([google_assistant docs])
+- 将 aioecowitt 升级到 2022.09.2 ([@pvizeli] - [#78287]) ([ecowitt docs])
+- 改进 geo-location 中的类型提示 ([@epenet] - [#78352]) ([geo_location docs])
+- 改进 mailbox 中的类型提示 ([@epenet] - [#78353]) ([asterisk_mbox docs]) ([mailbox docs])
+- 在 dlna_dms 中使用媒体播放器枚举 ([@epenet] - [#78393]) ([dlna_dms docs])
+- 修复 logbook websocket 测试中的竞态条件 ([@bdraco] - [#78390]) ([logbook docs])
+- 改进 integration 中的类型提示 ([@epenet] - [#78345]) ([integration docs])
+- 改进脚本辅助函数中的类型提示 ([@epenet] - [#78364])
+- 调整 pylint 插件以支持相对导入 ([@epenet] - [#78277])
+- 从组件根目录导入常量 ([@epenet] - [#78395]) ([alexa docs]) ([cloud docs]) ([google_assistant docs])
+- 将 fritzconnection 升级到 1.10.3 ([@chemelli74] - [#77847]) ([fritz docs]) ([fritzbox_callmonitor docs]) (dependency)
+- 移除 Ambee 集成 ([@frenck] - [#78427]) ([ambee docs]) (breaking-change)
+- 修复 image-processing 类型提示 ([@epenet] - [#78426]) ([image_processing docs]) ([demo docs])
+- 改进 weather 中的类型提示 ([@epenet] - [#78346]) ([weather docs])
+- 改进 scene 中的类型提示 ([@epenet] - [#78347]) ([scene docs])
+- 改进 proximity 中的类型提示 ([@epenet] - [#78348]) ([proximity docs])
+- 改进 group 中的类型提示 ([@epenet] - [#78350]) ([group docs])
+- 重构 forked_daapd 以使用 _async_announce ([@epenet] - [#78446]) ([forked_daapd docs])
+- 为 BTHome 添加二进制传感器描述 ([@Ernst79] - [#78408]) ([bthome docs])
+- 在 forked_daapd 中使用 async_timeout ([@epenet] - [#78451]) ([forked_daapd docs])
+- 排序 coveragerc ([@epenet] - [#78447])
+- 在 baf 中用 async_timeout 替换 asyncio.wait_for ([@bdraco] - [#78445]) ([baf docs])
+- 改进 automation 中的类型提示 ([@epenet] - [#78368]) ([automation docs])
+- 将 demo 加入 strict-typing ([@epenet] - [#77596]) ([demo docs])
+- 排序 forked_daapd 中的常量 ([@uvjustin] - [#78455]) ([forked_daapd docs])
+- 将 LimitedSizeDict 改为泛型 ([@epenet] - [#78440]) ([trace docs])
+- 改进 light 中的类型提示 ([@epenet] - [#78349]) ([light docs])
+- 强制从其他组件的根目录导入 const ([@epenet] - [#78014])
+- 重构 Z-Wave.Me 多级开关设备，使其同时使用灯光实体 ([@PoltoS] - [#77969]) ([zwave_me docs])
+- 清理 forked_daapd 中的 async_announce ([@uvjustin] - [#78457]) ([forked_daapd docs])
+- 将 openevsewifi 升级到 1.1.2 ([@cdce8p] - [#78460]) ([openevse docs]) (dependency)
+- 将 Trace 类移至独立模块 ([@epenet] - [#78433]) ([trace docs])
+- 在 forked_daapd 中向 asyncio.wait 传递任务而非协程 ([@uvjustin] - [#78462]) ([forked_daapd docs])
+- 支持 AMD SoC CPU 温度 ([@agners] - [#78472]) ([systemmonitor docs])
+- 修复 demo 中的 device_class ([@epenet] - [#78463]) ([demo docs]) ([google_assistant docs])
+- 使 EntityComponent 成为泛型 ([@epenet] - [#78473])
+- 添加 Google Sheets 集成 ([@tkdrob] - [#77853]) ([google_drive docs]) (new-integration)
+- 改进保留消息的 MQTT 调试日志 ([@emontnemery] - [#78453]) ([mqtt docs])
+- 移除 U.S. Citizenship and Immigration Services (USCIS) 集成 ([@frenck] - [#78432]) ([uscis docs]) (breaking-change)
+- 将 aioswitcher 升级到 3.0.0 ([@thecode] - [#78471]) ([switcher_kis docs]) (dependency)
+- 在数据库迁移完成后补齐统计数据 ([@emontnemery] - [#78469]) ([recorder docs])
+- 去重脚本和自动化中的一些代码 ([@emontnemery] - [#78443]) ([automation docs]) ([script docs])
+- 允许将数字选择器的步长设置为 'any' ([@emontnemery] - [#78265]) ([threshold docs])
+- 在 XiaomiAqara 中使用 asyncio 而非线程 ([@starkillerOG] - [#74979]) ([xiaomi_aqara docs]) (dependency)
+- 为 LIFX Night Vision 灯泡添加红外亮度选择实体 ([@Djelibeybi] - [#77943]) ([lifx docs])
+- 为 AndroidTV 添加 device class TV ([@ollo69] - [#78487]) ([androidtv docs])
+- 将 sentry-sdk 更新到 1.9.8 ([@frenck] - [#78496]) ([sentry docs]) (dependency)
+- 将 pipdeptree 更新到 2.3.1 ([@frenck] - [#78497]) (dependency)
+- 将 ultraheat-api 升级到 0.4.3 ([@vpathuis] - [#78295]) ([landisgyr_heat_meter docs]) (dependency)
+- 将 aioftp 升级到 0.21.3 ([@fmarani] - [#78257]) ([yi docs]) (dependency)
+- 移动 device_registry 的 mypy override ([@epenet] - [#78493])
+- 在 bluesound 中使用新的媒体播放器枚举 ([@epenet] - [#78096]) ([bluesound docs]) (breaking-change)
+- 使用重载辅助函数重载 rest 组件 ([@emontnemery] - [#78491]) ([rest docs])
+- 在 update 中启用 disallow-any-generics ([@epenet] - [#78501]) ([update docs])
+- 使用泛型 EntityComponent ([@epenet] - [#78492]) ([camera docs]) ([group docs]) ([automation docs]) ([remote docs]) ([person docs])
+- 将 pyotp 更新到 2.7.0 ([@frenck] - [#78500]) ([otp docs]) (dependency)
+- 将 pytest 更新到 7.1.3 ([@frenck] - [#78503]) (dependency)
+- 按字母顺序排序 strict-typing ([@epenet] - [#78506])
+- 将 sqlalchemy 更新到 1.4.41 ([@frenck] - [#78507]) ([recorder docs]) ([sql docs]) (dependency)
+- 在 number 中启用 disallow-any-generics ([@epenet] - [#78502]) ([number docs])
+- 在 homekit_controller 中使用新的媒体播放器枚举 ([@epenet] - [#78105]) ([homekit_controller docs]) (breaking-change)
+- 避免 nina 测试中修改全局变量 ([@emontnemery] - [#78513]) ([nina docs])
+- 排序 search 集成中的一些代码 ([@emontnemery] - [#78519]) ([search docs])
+- 将 black 更新到 22.8.0 ([@frenck] - [#78509]) (dependency)
+- 调整 dlna-dms 中的 MEDIA_CLASS_MAP ([@epenet] - [#78458]) ([dlna_dms docs])
+- 将 awesomeversion 从 22.8.0 升级到 22.9.0 ([@ludeeus] - [#78525]) (dependency)
+- 在 vlc_telnet 媒体播放器中使用 self._attr_state ([@epenet] - [#78517]) ([vlc_telnet docs])
+- 将 requests_mock 更新到 1.10.0 ([@frenck] - [#78510])
+- 在 demo 媒体播放器中使用 self._attr_state ([@epenet] - [#78520]) ([demo docs])
+- 在 light 中启用 disallow-any-generics ([@epenet] - [#78499]) ([light docs])
+- 为模板添加版本 ([@ludeeus] - [#78484]) (noteworthy)
+- 将 pyfritzhome 升级到 0.6.7 ([@mib1185] - [#78324]) ([fritzbox docs]) (dependency)
+- 从 Fritz 中移除一些底层调用 ([@chemelli74] - [#77848]) ([fritz docs])
+- 清理 samsungtv 媒体播放器中的 self._attr_state ([@epenet] - [#78518]) ([samsungtv docs])
+- 在 hdmi_cec 媒体播放器中强制使用 MediaPlayerState ([@epenet] - [#78522]) ([hdmi_cec docs])
+- 改进 trace 中的类型提示 ([@epenet] - [#78441]) ([trace docs])
+- 以源单位显示统计数据 ([@emontnemery] - [#78031]) ([recorder docs]) ([demo docs]) ([sensor docs]) ([tibber docs])
+- crownstone-sse：升级到 2.0.4 ([@RicArch97] - [#78538]) ([crownstone docs]) (dependency)
+- 使 async_extract_entities 成为泛型 ([@epenet] - [#78490])
+- 将 life360 包升级到 5.1.1 ([@pnbruckner] - [#78550]) ([life360 docs])
+- 使用 DHCP 发现数据更新 LaMetric 配置条目（[@frenck] - [#78527]）（[lametric docs]）
+- 从 Mikrotik 的配置流程中移除 name 键（[@engrbm87] - [#78571]）（[mikrotik docs]）
+- 降低更新被动蓝牙设备的开销（[@bdraco] - [#78545]）（[bluetooth docs]）（[yalexs_ble docs]）（breaking-change）
+- 将 pyupgrade 更新至 v2.38.0（[@frenck] - [#78573]）（dependency）
+- 改进 notify 的类型注解（[@MartinHjelmare] - [#78575]）（[notify docs]）
+- 处理 SwitchBee 的后期代码审查意见（[@jafar-atili] - [#78412]）（[switchbee docs]）
+- 修复 kira 遥控器实现（[@epenet] - [#77878]）（[kira docs]）
+- 处理 SwitchBee 的后期代码审查意见（[@jafar-atili] - [#78585]）（[switchbee docs]）
+- 在 LG Netcast 中使用命令枚举（[@hurzelchen] - [#78584]）（[lg_netcast docs]）
+- 为 notify 的 SourceType 枚举使用 vol.Coerce（[@cdce8p] - [#77930]）（[device_tracker docs]）
+- 在发现时更新 Awair 配置条目（[@frenck] - [#78521]）（[awair docs]）
+- 将 pylitterbot 升级至 2022.9.3（[@natekspencer] - [#78590]）（[litterrobot docs]）（dependency）
+- 在 demo 媒体播放器中使用属性（[@epenet] - [#78461]）（[demo docs]）
+- 添加 Airly 气体传感器（[@KloudJack] - [#77908]）（[airly docs]）
+- 将 SimpliSafe 的 `clear_notifications` 服务替换为按钮（[@bachya] - [#75283]）（[simplisafe docs]）（deprecation）
+- 修正 here_travel_time 距离传感器的单位（[@eifinger] - [#78303]）（[here_travel_time docs]）
+- 将 emulated_hue 改为使用 async_timeout 而非 asyncio.wait_for（[@bdraco] - [#78608]）（[emulated_hue docs]）
+- 将 yeelight 改为使用 async_timeout 而非 asyncio.wait_for（[@bdraco] - [#78606]）（[yeelight docs]）
+- 确保蓝牙回调仅在广播数据变化时触发（[@bdraco] - [#78609]）（[bluetooth docs]）
+- 处理与 Traccar 的连接问题（[@ludeeus] - [#78624]）（[traccar docs]）
+- 将 litterrobot 集成改为 cloud_push（[@natekspencer] - [#77741]）（[litterrobot docs]）
+- 为 Litter-Robot 4 添加猫砂余量传感器（[@natekspencer] - [#78602]）（[litterrobot docs]）
+- 在引导设置期间自动设置 Awair（[@frenck] - [#78632]）（[awair docs]）
+- 改进 light 的类型注解（[@cdce8p] - [#78641]）（[light docs]）
+- 使用通用 EntityComponent（第 2 部分）（[@epenet] - [#78494]）
+- 将 smhi-pkg 升级至 1.0.16（[@gjohansson-ST] - [#78639]）（[smhi docs]）（dependency）
+- 将 recorder 改为使用 async_timeout 而非 asyncio.wait_for（[@bdraco] - [#78607]）（[recorder docs]）
+- 修复 rachio 无法被忽略的问题（[@bdraco] - [#78636]）（[rachio docs]）
+- 为 Litter-Robot 4 添加更多状态传感器状态字符串（[@natekspencer] - [#78652]）（[litterrobot docs]）
+- 修复 lutron_caseta 的 get_triggers() 对非按钮设备（caseta 和 ra3/hwqsx）抛出错误的问题（[@danaues] - [#78397]）（[lutron_caseta docs]）
+- 在 media-player 中启用 disallow-any-generics（[@epenet] - [#78498]）（[media_player docs]）
+- 将 Guardian 的 `disable_ap` 和 `enable_ap` 服务替换为开关（[@bachya] - [#75034]）（[guardian docs]）（deprecation）
+- 在启动时从蓝牙协议栈恢复历史记录（[@bdraco] - [#78612]）（[bluetooth docs]）
+- 移除已弃用的 Guardian 服务（计划于 2022.10.0 移除）（[@bachya] - [#78663]）（[guardian docs]）（breaking-change）
+- 将 melnor-bluetooth 升级至 v0.0.20（[@vanstinator] - [#78642]）（[melnor docs]）（dependency）
+- 允许通过 `homeassistant.update_entity` 服务运行多个 OpenUV 实例（[@bachya] - [#76878]）（[openuv docs]）（deprecation）
+- 改进 media_player 的类型注解（[@cdce8p] - [#78666]）（[media_player docs]）
+- 从 fritzbox_callmonitor 中移除低层调用（[@cdce8p] - [#78668]）（[fritzbox_callmonitor docs]）
+- 从 Supervisor 中移除已弃用的更新二进制传感器（[@ludeeus] - [#78664]）（[hassio docs]）（breaking-change）
+- 在禁用轮询时限制 Github 事件订阅（[@ludeeus] - [#78662]）（[github docs]）
+- 补充 met 配置流程中缺失的类型注解（[@gjohansson-ST] - [#78645]）（[met docs]）
+- 缓存模板正则表达式的编译结果（[@bdraco] - [#78529]）
+- 撤销 OpenUV 唯一 ID 的意外更改（[@bachya] - [#78691]）（[openuv docs]）
+- 当 Tasmota 设备配置了无效 MQTT 主题时向用户发出警告（[@emontnemery] - [#77640]）（[tasmota docs]）
+- 处理 litterrobot PR 的代码审查意见（[@natekspencer] - [#78699]）（[litterrobot docs]）
+- 使 Guardian 修复（Repairs）字符串更加一致（且更具指导性）（[@bachya] - [#78694]）（[guardian docs]）
+- 当 zwave-js-server 版本过旧时创建修复问题（[@raman325] - [#78670]）（[zwave_js docs]）
+- Advantage Air 的代码质量改进（[@Bre77] - [#77695]）（[advantage_air docs]）
+- 修正 Vallox 排气和送风风扇速度的测量单位（[@viiru-] - [#77692]）（[vallox docs]）
+- 在 rest 请求中区分超时错误（[@ludeeus] - [#78710]）（[rest docs]）
+- 为 Waze 行程时间添加 state_class 以支持统计功能（[@oradsa] - [#77386]）（[waze_travel_time docs]）
+- 升级 `brother` 后端库（[@bieniu] - [#78072]）（[brother docs]）（dependency）
+- 为 Coinbase 添加 GALA 货币（[@TomBrien] - [#78708]）（[coinbase docs]）
+- 为 switchbot 传感器平台添加测试（[@bdraco] - [#78611]）（[switchbot docs]）
+- 为 LitterRobot 传感器添加测试（[@tkdrob] - [#78638]）（[litterrobot docs]）
+- 对测试应用 hass-relative-import（d-h）（[@epenet] - [#78730]）
+- 对测试应用 hass-relative-import（i-r）（[@epenet] - [#78732]）
+- 对测试应用 hass-relative-import（a-c）（[@epenet] - [#78728]）
+- 对测试应用 hass-relative-import（s-z）（[@epenet] - [#78733]）
+- 调整 homekit-controller 测试导入（[@epenet] - [#78731]）（[homekit_controller docs]）
+- 改进 sonos 的类型注解（[@cdce8p] - [#78661]）（[sonos docs]）
+- 在 kef 媒体播放器中使用属性（[@epenet] - [#77650]）（[kef docs]）
+- 修复 litterrobot 测试（[@epenet] - [#78741]）（[litterrobot docs]）
+- 添加 LaMetric 集成初始化测试（[@frenck] - [#78679]）（[lametric docs]）
+- 对 recorder 测试应用 hass-relative-import（[@epenet] - [#78734]）（[recorder docs]）
+- 对 bluetooth 测试应用 hass-relative-import（[@epenet] - [#78736]）（[bluetooth docs]）
+- 改进 keenetic_ndms2 中的类型提示（[@epenet] - [#77649]）（[keenetic_ndms2 docs]）
+- 将 psutil 更新至 5.9.2（[@tjorim] - [#78745]）（[systemmonitor docs]）
+- 调整测试的 relative-import 插件（[@epenet] - [#78742]）
+- 在 Overkiz 集成中将 pyoverkiz 升级至 1.5.3（[@iMicknl] - [#78743]）（[overkiz docs]）（dependency）
+- 添加对 Melnor 蓝牙设备手动浇水时间控制的支持（[@vanstinator] - [#78653]）（[melnor docs]）
+- 调整测试目录的 pylint 插件（[@epenet] - [#78727]）
+- 调整 tomorrowio 测试中的根导入（[@epenet] - [#78763]）（[tomorrowio docs]）
+- 在 zoneminder 中使用属性（[@epenet] - [#77895]）（[zoneminder docs]）
+- 在 anthemav 测试中使用正确的常量（[@epenet] - [#78759]）（[anthemav docs]）
+- 在 plex 中使用 DOMAIN 常量（[@epenet] - [#78764]）（[sonos docs]）（[plex docs]）
+- 调整测试中的根导入（[@epenet] - [#78761]）
+- 修复 Airly CO 传感器单位（[@KloudJack] - [#78649]）（[airly docs]）
+- 调整 alexa 测试中的根导入（[@epenet] - [#78766]）（[alexa docs]）
+- 调整 google-assistant 测试中的根导入（[@epenet] - [#78768]）（[google_assistant docs]）
+- 调整 nest 测试中的根导入（[@epenet] - [#78769]）（[nest docs]）
+- 调整 motioneye 测试中的根导入（[@epenet] - [#78770]）（[motioneye docs]）
+- 调整 netatmo 测试中的根导入（[@epenet] - [#78771]）（[netatmo docs]）
+- 添加每分钟转数（revolutions per minute）的单位常量（[@epenet] - [#78752]）（[comfoconnect docs]）（[xiaomi_miio docs]）
+- 调整 demo 加湿器测试中的根导入（[@epenet] - [#78772]）（[demo docs]）
+- 将 Trafikverket Train 迁移到新的实体命名风格（[@gjohansson-ST] - [#75208]）（[trafikverket_train docs]）
+- 在 volvooncall 中添加对英制单位的支持（[@y34hbuddy] - [#77669]）（[volvooncall docs]）（dependency）
+- 升级 AIOAladdinConnect 至 0.1.46（[@mkmer] - [#78767]）（[aladdin_connect docs]）（dependency）
+- 将 pylitterbot 升级至 2022.9.5（[@natekspencer] - [#78785]）（[litterrobot docs]）（dependency）
+- 为 ohmconnect 添加 unique_id（[@magic7s] - [#78479]）（[ohmconnect docs]）（noteworthy）
+- 让 sqlite3 认识 HAFakeDatetime（[@emontnemery] - [#78756]）
+- 使用 black 格式化 hassfest 生成的文件（[@emontnemery] - [#78794]）
+- 防止 tilt_ble 匹配通用 ibeacon（[@bdraco] - [#78722]）（[tilt_ble docs]）
+- 在 Linux 上将蓝牙源更改为适配器的地址（[@bdraco] - [#78795]）（[bluetooth docs]）（breaking-change）
+- 修复失败的蓝牙测试（[@bdraco] - [#78757]）（[bluetooth docs]）
+- 当旧版 HAOS 上蓝牙处于活动状态时创建问题（[@bdraco] - [#78430]）（[bluetooth docs]）
+- 添加 iBeacon Tracker 集成（[@bdraco] - [#78671]）（[ibeacon docs]）（new-integration）
+- 将 codecov/codecov-action 从 3.1.0 升级至 3.1.1（[@dependabot[bot]] - [#78812]）（dependency）
+- 清理测试中的 DeviceClass 和 StateClass（[@epenet] - [#78811]）
+- 清理测试中的 EntityCategory（[@epenet] - [#78808]）（[zha docs]）（[hue docs]）
+- 清理测试中的 SourceType（[@epenet] - [#78809]）（[device_tracker docs]）（[zha docs]）（[person docs]）（[dhcp docs]）（[mazda docs]）
+- 为 google assistant 诊断添加查询数据（[@elupus] - [#78828]）（[google_assistant docs]）
+- 添加 Lidarr 集成（[@tkdrob] - [#66438]）（[lidarr docs]）（new-integration）
+- 清理测试中的 MediaClass 和 MediaType（[@epenet] - [#78817]）
+- 清理测试中的 ColorMode（[@epenet] - [#78807]）（[abode docs]）（[hue docs]）（[homekit docs]）
+- 为 mqtt 添加 MqttData 辅助元素（[@epenet] - [#78825]）（[mqtt docs]）
+- 将 PyJWT 更新至 2.5.0（[@frenck] - [#78776]）（dependency）
+- 移动 kostal_plenticore 中的常量（[@epenet] - [#78837]）（[kostal_plenticore docs]）
+- 清理测试中的 HVACAction 和 HVACMode（[@epenet] - [#78813]）
+- 修复浏览专辑时 Sonos 封面图片的问题（[@skrobul] - [#75105]）（[sonos docs]）
+- 允许在获取统计数据时选择显示单位（[@emontnemery] - [#78578]）（[recorder docs]）（[sensor docs]）（noteworthy）
+- 基于"state"为 deconz 恒温器添加当前 HVAC 操作（[@EmJay276] - [#59989]）（[deconz docs]）
+- 清理测试中的 FlowResultType（[@epenet] - [#78810]）（[simplisafe docs]）（[pushover docs]）（[escea docs]）（[landisgyr_heat_meter docs]）
+- 清理测试中的 EntityFeature（[@epenet] - [#78859]）
+- 将 hue.activate_scene 服务的最小亮度值更改为 1（[@Midbin] - [#78154]）（[hue docs]）
+- 在 kostal plenticore 中使用 SensorEntityDescription（[@epenet] - [#78842]）（[kostal_plenticore docs]）
+- 提高 iBeacon 集成的代码可读性（[@bdraco] - [#78844]）（[ibeacon docs]）
+- 将 pySwitchbot 升级至 0.19.11（[@bdraco] - [#78857]）（[switchbot docs]）
+- 移除已弃用的 Flu Near You 集成（[@bachya] - [#78700]）（[flunearyou docs]）（breaking-change）
+- 在 kostal plenticore 中使用 SwitchEntityDescription（[@epenet] - [#78841]）（[kostal_plenticore docs]）
+- 在 kostal plenticore 中使用 SelectEntityDescription（[@epenet] - [#78840]）（[kostal_plenticore docs]）
+- 移除 Melnor 中遗留的调试打印（[@frenck] - [#78870]）（[melnor docs]）
+- 调整 Plenticore 开关的初始化（[@epenet] - [#78871]）（[kostal_plenticore docs]）
+- 调整 Plenticore 选择实体的初始化（[@epenet] - [#78873]）（[kostal_plenticore docs]）
+- 调整 Plenticore 传感器的初始化（[@epenet] - [#78869]）（[kostal_plenticore docs]）
+- 使用立方米（m3）作为体积转换的中间单位（[@epenet] - [#78861]）
+- 修复 tuya select 中的拼写错误（[@epenet] - [#78881]）（[tuya docs]）
+- 清理 Plenticore 传感器中的属性（[@epenet] - [#78879]）（[kostal_plenticore docs]）
+- 清理 Plenticore 开关实体（[@epenet] - [#78878]）（[kostal_plenticore docs]）
+- 添加 LaMetric 按钮测试（[@frenck] - [#78754]）（[lametric docs]）
+- 将 yarl 更新至 1.8.1（[@frenck] - [#78866]）（dependency）
+- 清理 Plenticore 选择实体（[@epenet] - [#78877]）（[kostal_plenticore docs]）
+- 添加新的功率（power）工具（[@epenet] - [#78867]）（[recorder docs]）（[sensor docs]）
+- 添加对 Kegtron Smart（啤酒）桶监控 BLE 设备的支持（[@Ernst79] - [#78709]）（[kegtron docs]）（new-integration）
+- 导入统计数据时验证单位（[@emontnemery] - [#78891]）（[recorder docs]）（[demo docs]）（[energy docs]）
+- 清理测试中的根组件导入（[@epenet] - [#78893]）
+- 添加新的能量（energy）工具（[@epenet] - [#78883]）（[recorder docs]）（[sensor docs]）
+- 将 unifi-discovery 升级至 1.1.7（[@bdraco] - [#78898]）（[unifiprotect docs]）（dependency）
+- 将 pylutron_caseta 升级至 0.15.2（[@bdraco] - [#78900]）（[lutron_caseta docs]）
+- 在 forked-daapd 中支持 announce 和 enqueue（[@uvjustin] - [#77744]）（[forked_daapd docs]）
+- 添加 Keymitt BLE 集成（[@spycle] - [#76575]）（[microbot_push docs]）（new-integration）
+- 删除配置条目时提示用户移除应用凭据（[@allenporter] - [#74825]）（[application_credentials docs]）
+- 将 pytomorrowio 升级至 0.3.5（[@raman325] - [#78914]）（[tomorrowio docs]）（dependency）
+- 引入 UnitConverter 协议（[@epenet] - [#78888]）（[recorder docs]）（[sensor docs]）（[number docs]）
+- 支持通过本地访问连接 Nibe 热泵（[@elupus] - [#78542]）（[nibe_local docs]）（new-integration）
+- 为 UnitConverter 添加 NORMALISED_UNIT（[@epenet] - [#78920]）（[recorder docs]）（[sensor docs]）
+- 为 tomorrowio 添加调试日志并屏蔽 API 密钥（[@raman325] - [#78915]）（[tomorrowio docs]）
+- 将 actions/stale 从 5 升级至 6.0.0（[@dependabot[bot]] - [#78922]）（dependency）
+- Nibe Heat Pump 合并后的修复（[@elupus] - [#78931]）（[nibe_heatpump docs]）
+- 将 UnitConverter 协议转换为类（[@epenet] - [#78934]）（[recorder docs]）（[sensor docs]）（[number docs]）
+- 为 switchbee 集成添加按钮平台（[@jafar-atili] - [#78386]）（[switchbee docs]）（new-platform）
+- 将能量和功率工具移至 unit_conversion（[@epenet] - [#78950]）（[recorder docs]）（[sensor docs]）
+- 将气压工具移至 unit_conversion（[@epenet] - [#78953]）（[recorder docs]）（[sensor docs]）
+- 将体积工具移至 unit_conversion（[@epenet] - [#78955]）（[recorder docs]）（[sensor docs]）
+- 为 Nibe 热泵添加二进制传感器平台（[@elupus] - [#78927]）（[nibe_heatpump docs]）（new-platform）
+- 将温度工具移至 unit_conversion（[@epenet] - [#78960]）（[recorder docs]）（[sensor docs]）
+- 重命名 Plugwise EntityDescription 中的属性（[@epenet] - [#78935]）（[plugwise docs]）
+- 将单位系统中的 _is_valid_unit 设为私有（[@epenet] - [#78924]）
+- 将 RainMachine 防冻保护温度传感器替换为选择实体（[@bachya] - [#76484]）（[rainmachine docs]）（deprecation）
+- 将 pylitterbot 升级至 2022.9.6（[@natekspencer] - [#78970]）（[litterrobot docs]）（dependency）
+- 对 hassfest 和 loader.py 进行微调（[@emontnemery] - [#78929]）
+- 简化能量设置（[@emontnemery] - [#78947]）（[energy docs]）
+- Radarr 配置流程（[@tkdrob] - [#78965]）（[radarr docs]）（breaking-change）（config-flow）
+- 从 iBeacon 中移除最小 RSSI 设置（[@bdraco] - [#78843]）（[ibeacon docs]）
+- 修复不稳定的蓝牙扫描器测试（[@bdraco] - [#78961]）（[bluetooth docs]）
+- 完全退役 climacell（[@raman325] - [#78901]）（[climacell docs]）（[tomorrowio docs]）（breaking-change）
+- 将距离和速度工具移至 unit_conversion（[@epenet] - [#78967]）
+- 调整 recorder 统计数据中的归一化例程（[@epenet] - [#78966]）（[recorder docs]）
+- 为 Bravia TV 添加 PSK 认证和 SSDP 发现（[@Drafteed] - [#77772]）（[braviatv docs]）
+- 为 Bravia TV 添加按钮平台（[@Drafteed] - [#78093]）（[braviatv docs]）（noteworthy）
+- 修正 bravia 的 SSDP 生成（[@elupus] - [#79002]）
+- 在 recorder 测试中测试 sum 和 mean（[@epenet] - [#78998]）（[recorder docs]）
+- 为 rfxtrx 启用严格类型检查（[@elupus] - [#74927]）（[rfxtrx docs]）
+- 避免在设备没有名称时创建 iBeacon 追踪器（[@bdraco] - [#78983]）（[ibeacon docs]）
+- 在 homekit_controller 中启用 Thread 传输（[@Jc2k] - [#78994]）（[homekit_controller docs]）（noteworthy）
+- 提高已迁移工具的代码覆盖率（[@epenet] - [#78990]）
+- 在组件中使用 unit_conversion（[@epenet] - [#78991]）（[google_assistant docs]）（[weather docs]）（[homekit docs]）（[smhi docs]）（[template docs]）
+- 为相关 Xiaomi Miio 传感器使用 duration 设备类别（[@starkillerOG] - [#78974]）（[xiaomi_miio docs]）
+- 移除 Google Assistant 中未使用的自定义数据（[@balloob] - [#79003]）（[google_assistant docs]）
+- 将 MQTT debug_info 移至 dataclass（[@jbouwh] - [#78788]）（[mqtt docs]）
+- 将 `regenmaschine` 升级至 2022.09.2（[@bachya] - [#79010]）（[rainmachine docs]）（dependency）
+- 为 switchbee 添加基础实体（[@epenet] - [#78987]）（[switchbee docs]）
+- 将两个 RainMachine 二进制传感器替换为配置开关（[@bachya] - [#76478]）（[rainmachine docs]）（deprecation）
+- 处理广播多个不同 uuid 的 iBeacon（[@bdraco] - [#79011]）（[ibeacon docs]）（dependency）
+- 更新至 bleak 0.18.0（[@bdraco] - [#79008]）（[bluetooth docs]）
+- 清理语音转文字（Speech-to-text）集成并添加测试（[@balloob] - [#79012]）（[stt docs]）
+- 将 shelly 后端库升级至 2.0.2 版本（[@bieniu] - [#79026]）（[shelly docs]）（dependency）
+- 将 dbus-fast 升级至 1.9.0（[@bdraco] - [#79024]）（[bluetooth docs]）（dependency）
+- 升级蓝牙依赖项（[@bdraco] - [#79035]）（[bluetooth docs]）
+- 为 Shelly 集成添加重新认证流程（[@bieniu] - [#78786]）（[shelly docs]）
+- 修复 SMS 无法以 GSM 字母表发送的错误（[@ocalvo] - [#78800]）（[sms docs]）
+- 停止忽略 zwave_js 的测试覆盖率（[@raman325] - [#79049]）（[zwave_js docs]）
+- 为 Radarr 添加诊断传感器（[@tkdrob] - [#79044]）（[radarr docs]）
+- 将 aiounifi 升级至 v35（[@Kane610] - [#79040]）（[unifi docs]）
+- 将 cryptography 升级至 38（[@balloob] - [#79067]）
+- 修复 Radarr 导入（[@tkdrob] - [#79037]）（[radarr docs]）
+- 为 Radarr 添加二进制传感器（[@tkdrob] - [#79043]）（[radarr docs]）（new-platform）
+- 在 HomeKit Controller 中处理仅报告低电量的电池服务（[@bdraco] - [#79072]）（[homekit_controller docs]）
+- 将 Radarr 迁移到新的实体命名风格（[@tkdrob] - [#79042]）（[radarr docs]）
+- 将 Skybell 颜色模式更改为 RGB（[@tkdrob] - [#78078]）（[skybell docs]）
+- 添加对新款 Magic Home 插座的支持（[@bdraco] - [#79074]）（[flux_led docs]）
+- TTS 清理并公开获取音频（[@balloob] - [#79065]）（[tts docs]）（[media_source docs]）
+- 为 Nibe 热泵添加选择实体（[@elupus] - [#78942]）（[nibe_heatpump docs]）
+- 将 dbus-fast 升级至 1.14.0（[@bdraco] - [#79063]）（[bluetooth docs]）（dependency）
+- 完成 recorder 向单位转换的迁移（[@epenet] - [#78985]）（[sensor docs]）
+- 为 HomeKit Controller 添加 RSSI 传感器（[@bdraco] - [#78906]）（[homekit_controller docs]）
+- 提供关于 SMS 调制解调器的更多细节（[@PaulAnnekov] - [#75694]）（[sms docs]）
+- Netatmo 重构以使用 pyatmo 7.0.1（#73482）（[@cgtobi] - [#78523]）（[netatmo docs]）
+- 将 Overkiz 迁移到新的实体命名风格（[@iMicknl] - [#76687]）（[overkiz docs]）
+- 移除对可调用对象不必要的布尔检查（[@cdce8p] - [#78819]）（[kostal_plenticore docs]）（[goodwe docs]）
+- 修复贝叶斯传感器以使用负观测值（[@HarvsG] - [#67631]）（[bayesian docs]）（breaking-change）
+- 补充 Google Sheets 中缺失的文档字符串和依赖要求（[@tkdrob] - [#78616]）（[google_sheets docs]）
+- 在 Litter-Robot 中将属性迁移为传感器（[@tkdrob] - [#78580]）（[litterrobot docs]）（deprecation）
+- 为 min_max 添加 range（[@jsherman256] - [#78282]）（[min_max docs]）（noteworthy）
+- 为 dsmr_reader 集成添加配置流程和 MQTT 自动发现（[@Glodenox] - [#71617]）（[dsmr_reader docs]）（config-flow）
+- IntelliFire 风扇支持（[@jeeftor] - [#74181]）（[intellifire docs]）（new-platform）（noteworthy）
+- Netgear 添加路由器开关（[@starkillerOG] - [#72171]）（[netgear docs]）（dependency）（noteworthy）
+- 修复 mqtt 测试（[@bdraco] - [#79079]）（[mqtt docs]）
+- 在多区域灯上启用 move firmware 效果（[@Djelibeybi] - [#78918]）（[lifx docs]）
+- 将 aiohomekit 升级至 2.0.1（[@bdraco] - [#79080]）（[homekit_controller docs]）（dependency）
+- 调整 switch as X 以继承实体类别（[@frenck] - [#79081]）（[switch_as_x docs]）
+- 为 Nibe 热泵添加数字（number）实体（[@elupus] - [#78941]）（[nibe_heatpump docs]）
+- 将 ha-av 升级至 v10.0.0.b5（[@uvjustin] - [#78977]）（[stream docs]）（[generic docs]）（dependency）
+- 修复 LaCrosse View 的名称截断和异常实体名称问题（[@IceBotYT] - [#78254]）（[lacrosse_view docs]）
+- 将 aioecowitt 更新至 2022.09.3（[@pvizeli] - [#79087]）（[ecowitt docs]）
+- 为 Nibe 热泵添加开关实体（[@elupus] - [#78943]）（[nibe_heatpump docs]）（new-platform）
+- 允许 Tautulli 使用多个条目（[@tkdrob] - [#74406]）（[tautulli docs]）
+- 提升蓝牙设备回退的性能（[@bdraco] - [#79078]）（[esphome docs]）（[bluetooth docs]）（dependency）
+- 将 plugwise 升级至 v0.21.3，并添加相关新功能（[@bouwew] - [#76610]）（[plugwise docs]）
+- 开始弃用 moon 的 YAML 配置（[@gjohansson-ST] - [#77780]）（[moon docs]）（deprecation）
+- 开始弃用 season 的 YAML 配置（[@gjohansson-ST] - [#77781]）（[season docs]）（deprecation）
+- 开始弃用 uptime 的 YAML 配置（[@gjohansson-ST] - [#77782]）（[uptime docs]）（deprecation）
+- 支持 VLC 4 的暂停（[@MartinHjelmare] - [#77302]）（[vlc_telnet docs]）
+- 移除 here_travel_time 已弃用的 YAML 导入（[@eifinger] - [#77959]）（[here_travel_time docs]）（breaking-change）
+- 移除未使用的 alexa 代码（[@cdce8p] - [#79100]）（[alexa docs]）
+- 将 bleak-retry-connector 升级至 2.1.3（[@bdraco] - [#79105]）（[bluetooth docs]）（dependency）
+- 将 dbus-fast 升级至 0.15.1（[@bdraco] - [#79111]）（[bluetooth docs]）（dependency）
+- 将 mypy 更新至 0.981（[@cdce8p] - [#79115]）（[recorder docs]）（[esphome docs]）（[norway_air docs]）（[plex docs]）（[izone docs]）（dependency）
+- 移除未使用的 icloud 代码（[@cdce8p] - [#79116]）（[icloud docs]）
+- 将 xknx 更新至 1.1.0 - 路由流控制（[@farmio] - [#79118]）（[knx docs]）（dependency）
+- 从 Radarr 中移除问题（[@tkdrob] - [#79127]）（[radarr docs]）
+- 修复 rfxtrx 类型注解（[@cdce8p] - [#79125]）（[rfxtrx docs]）
+- 添加 image_processing 设备类别 StrEnum（[@cdce8p] - [#79124]）（[image_processing docs]）（[openalpr_local docs]）（[seven_segments docs]）
+- 在 frontend 中使用显式返回值（[@cdce8p] - [#79122]）（[frontend docs]）
+- 为 forked-daapd 添加浏览媒体功能（[@uvjustin] - [#79009]）（[forked_daapd docs]）（noteworthy）
+- 将 VALID_UNITS 改为集合（[@epenet] - [#79104]）
+- 在 Nibe 热泵中监听带外线圈更新（[@elupus] - [#78976]）（[nibe_heatpump docs]）
+- 为实体注册表列表响应添加唯一 ID（[@bramkragten] - [#78945]）（[config docs]）
+- 移除 recorder websocket API 测试中的参数化（[@epenet] - [#78864]）（[recorder docs]）
+- Microsoft TTS：添加对性别和语音类型的支持（[@khenderick] - [#78848]）（[microsoft docs]）
+- 支持将统计数据转换为其他单位（[@emontnemery] - [#79117]）（[recorder docs]）
+- 为设备注册表条目添加 serial_number（[@emontnemery] - [#77713]）（[config docs]）
+- 从 recorder 中删除一些未使用的常量（[@emontnemery] - [#79138]）（[recorder docs]）
+- 在统计问题中指示单位是否可以转换（[@emontnemery] - [#79121]）（[sensor docs]）
+- Goodwe 在午夜重置为 0（[@starkillerOG] - [#76793]）（[goodwe docs]）
+- 为 dsmr_reader 传感器添加唯一 ID（[@Glodenox] - [#79101]）（[dsmr_reader docs]）
+- 为 SensorDeviceClass 添加距离（distance）（[@epenet] - [#77951]）（[recorder docs]）（[sensor docs]）
+- 撤销"为设备注册表条目添加 serial_number"（[@emontnemery] - [#79139]）（[config docs]）
+- 修复 recorder 测试夹具（[@emontnemery] - [#79147]）
+- 修正 async_track_state_change 的类型注解（[@emontnemery] - [#79150]）
+- 为 SensorDeviceClass 添加速度（speed）（[@epenet] - [#77953]）（[recorder docs]）（[sensor docs]）
+- 修复 Withings 认证以使用默认重定向 URI（[@frenck] - [#79158]）（[withings docs]）
+- 为 SensorDeviceClass 添加体积（volume）（[@epenet] - [#77960]）（[recorder docs]）（[sensor docs]）
+- 为 iBeacon 添加新的距离设备类别（[@bdraco] - [#79162]）（[ibeacon docs]）
+- 拆分 esphome 域数据（[@bdraco] - [#79134]）（[esphome docs]）
+- 确保 bleak_retry_connector 使用 HaBleakClientWrapper（[@bdraco] - [#79132]）（[bluetooth docs]）
+- 清理 add browse media forked daapd #79009（[@uvjustin] - [#79157]）（[forked_daapd docs]）
+- 为 forked-daapd 添加 Spotify 支持（[@uvjustin] - [#79136]）（[forked_daapd docs]）（ noteworthy）
+- 为更改设备类别的传感器继续保存统计数据（[@emontnemery] - [#79155]）（[sensor docs]）
+- 新增 ZONNSMART TRV（[@javicalle] - [#79169]）（[zha docs]）
+- 升级 ZHA quirks 库（[@dmulcahey] - [#79175]）（[zha docs]）（依赖）
+- 将 dbus-fast 升级到 0.17.0（[@bdraco] - [#79177]）（[bluetooth docs]）（依赖）
+- 更新 pySwitchbot 以支持更新的固件（[@bdraco] - [#79174]）（[switchbot docs]）（依赖）
+- 修复蓝牙主动更新协调器在失败时不返回的问题（[@bdraco] - [#79167]）（[bluetooth docs]）
+- 修复 EZVIZ 拼写大小写（[@scop] - [#79164]）（[ezviz docs]）
+- 将 ibeacon-ble 升级到 0.7.1（[@bdraco] - [#79182]）（[ibeacon docs]）
+- 将 aiopyarr 升级到 22.9.0（[@tkdrob] - [#79173]）（[sonarr docs]）（[radarr docs]）（[lidarr docs]）（依赖）
+- Landis+Gyr Heat Meter：添加去年热量 GJ 作为诊断（[@vpathuis] - [#78690]）（[landisgyr_heat_meter docs]）
+- 避免 Fritz!Smarthome 传感器中的多行 lambda（[@mib1185] - [#78524]）（[fritzbox docs]）
+- 改进 entity_registry.async_update_entity 中 new_entity_id 的检查（[@emontnemery] - [#78276]）（[config docs]）
+- 重构 Trend 以使用 `async_setup_platform`（[@boswelja] - [#78216]）（[trend docs]）
+- SQL 修复条目选项保存（[@gjohansson-ST] - [#78145]）（[sql docs]）
+- 重构 apcupsd 以使用配置流程（[@yuxincs] - [#64809]）（[apcupsd docs]）（config-flow）（弃用）
+- 升级 switchbot 以修复处理加湿器数据时的断言错误（[@bdraco] - [#79180]）（[switchbot docs]）
+- 更新 roomba 配置流程描述（[@JQWeb] - [#77974]）（[roomba docs]）
+- 从 bluetooth 中移除 type ignore（[@cdce8p] - [#79146]）（[bluetooth docs]）
+- 修复覆盖脚本 entity_id 的问题（[@emontnemery] - [#78765]）（[script docs]）
+- 将 holidays 升级到 0.16（[@TomBrien] - [#78832]）（[workday docs]）（破坏性变更）（依赖）
+- 允许控制 PrusaLink 打印任务（[@balloob] - [#78720]）（[prusalink docs]）（ noteworthy）
+- 在 Renault 中使用新的 DISTANCE 和 VOLUME 设备类别（[@epenet] - [#77488]）（[renault docs]）
+- 移除单位转换器中的参数验证（[@epenet] - [#79107]）
+- 添加新的重量设备类别（[@epenet] - [#79185]）（[recorder docs]）（[sensor docs]）
+- 允许获取自动化配置（[@balloob] - [#79130]）（[automation docs]）
+- 为 mikrotik 测试添加类型提示（[@engrbm87] - [#79144]）（[mikrotik docs]）
+- 为内部集成添加缺失的质量等级（[@rytilahti] - [#76499]）
+- 清理单位转换（[@epenet] - [#79197]）（[recorder docs]）（[sensor docs]）
+- 将 pyswitchbee 升级到 1.5.3（[@jafar-atili] - [#78583]）
+- 允许获取脚本配置（[@balloob] - [#79131]）（[script docs]）
+- 改进 Life360 地址属性（[@pnbruckner] - [#76269]）（[life360 docs]）
+- 将 MQTT 发现 hass.data 全局变量移至 dataclass（[@jbouwh] - [#78706]）（[mqtt docs]）（[mqtt_room docs]）
+- 为集成清单添加额外的 integration_type 选项（[@emontnemery] - [#79193]）（[air_quality docs]）（[analytics docs]）
+- 修复 switchbee 中的拼写（[@jafar-atili] - [#79195]）（[switchbee docs]）
+- 为 Withings 传感器添加长期统计支持（[@ColinRobbins] - [#74829]）（[withings docs]）
+- 在 unit_system 工具中使用 unit_conversion（[@epenet] - [#79004]）
+- 为 melcloud 添加每日能耗传感器（[@vilppuvuorinen] - [#78682]）（[melcloud docs]）
+- 将 pybravia 升级到 0.2.3（[@bieniu] - [#79200]）（[braviatv docs]）（依赖）
+- 调整 SensorDeviceClass.WEIGHT 的文档字符串（[@epenet] - [#79201]）（[sensor docs]）
+- 在组件中使用 unit_conversion（[@epenet] - [#79204]）
+- 为 switchbee 集成添加灯平台（[@jafar-atili] - [#78382]）（[switchbee docs]）（new-platform）
+- 将 MetOffice 迁移到新的实体命名风格（[@avee87] - [#74978]）（[metoffice docs]）
+- 在 Shelly 重新认证流程中添加缺失的错误捕获（[@bieniu] - [#79205]）（[shelly docs]）
+- 让脚本实体注册自己的服务（[@emontnemery] - [#79202]）（[script docs]）
+- 添加对集成 v2 的支持（[@emontnemery] - [#78801]）（[config docs]）
+- 重构 switchbee 中的重复代码（[@jafar-atili] - [#79209]）（[switchbee docs]）
+- 将 Google Calendars 重命名为 Google Calendar（[@allenporter] - [#79210]）（[google docs]）
+- 将前端更新到 20220928.0（[@bramkragten] - [#79217]）（[frontend docs]）
+- Shelly 迁移到更新实体（[@starkillerOG] - [#78305]）（[shelly docs]）（ noteworthy）
+- 更新 iBeacon UUID Major 和 Minor 格式以提升兼容性（[@dshokouhi] - [#79220]）（[ibeacon docs]）
+- 弃用转换工具（[@epenet] - [#78957]）（弃用）
+- 添加 ESPHome BleakClient（[@bdraco] - [#78911]）（[esphome docs]）（[bluetooth docs]）（ noteworthy）
+- 为 ZHA 添加 Inovelli Blue Series 开关的配置实体和设备动作（[@dmulcahey] - [#79106]）（[zha docs]）
+- 将 pyswitchbee 升级到 1.5.5（[@jafar-atili] - [#79206]）（[switchbee docs]）（依赖）
+- 解决在模板触发器中使用变量时的回溯错误（[@ehendrix23] - [#77287]）（[template docs]）（beta 修复）
+- 允许 Pushover 使用相同 user_key 的条目（[@engrbm87] - [#77904]）（[pushover docs]）（beta 修复）
+- 将 zwave-js-server-python 升级到 0.42.0（[@raman325] - [#79020]）（[zwave_js docs]）（破坏性变更）（beta 修复）（依赖）
+- 如果用户存在 #67631 破坏性变更的镜像条目，则添加到问题注册表（[@HarvsG] - [#79208]）（[bayesian docs]）（beta 修复）
+- 将 yalexs 升级到 1.2.4（[@bdraco] - [#79222]）（[august docs]）（beta 修复）（依赖）
+- 完成 Google 品牌（[@balloob] - [#79225]）（[nest docs]）（beta 修复）
+- 添加 fritz 品牌（[@balloob] - [#79226]）（beta 修复）
+- 添加 Apple 品牌（[@balloob] - [#79227]）（beta 修复）
+- 添加 Denon 品牌（[@balloob] - [#79230]）（beta 修复）
+- 为 Google 品牌添加 Cast + Chat（[@balloob] - [#79231]）（beta 修复）
+- 添加 ubiquiti 品牌（[@balloob] - [#79232]）（[unifi_direct docs]）（[unifiled docs]）（beta 修复）
+- 将 huisbaasje-client 0.1.0 更新为 energyflip-client 0.2.0（[@dennisschroer] - [#79233]）（[huisbaasje docs]）（beta 修复）
+- 添加 Leviton 品牌（[@balloob] - [#79244]）（[zwave_js docs]）（beta 修复）
+- 为 Google 品牌添加 DialogFlow（[@balloob] - [#79245]）（beta 修复）
+- 在 esphome 中，当蓝牙连接槽位用尽时等待断开连接（[@bdraco] - [#79246]）（[esphome docs]）（beta 修复）
+- 在组件中使用 SensorDeviceClass.VOLUME（[@epenet] - [#79253]）（[flo docs]）（beta 修复）
+- 在 rfxtrx 中使用 SensorDeviceClass.SPEED（[@epenet] - [#79261]）（[rfxtrx docs]）（beta 修复）
+- 在组件中使用 SensorDeviceClass.SPEED（[@epenet] - [#79262]）（[netatmo docs]）（beta 修复）
+- 在 metoffice 中使用 SensorDeviceClass.SPEED（[@epenet] - [#79263]）（[metoffice docs]）（beta 修复）
+- 在组件中使用 SensorDeviceClass.WEIGHT（[@epenet] - [#79277]）（[mysensors docs]）（[litterrobot docs]）（[bthome docs]）（beta 修复）
+- 在组件中使用 SensorDeviceClass.DISTANCE（[@epenet] - [#79285]）（[mysensors docs]）（[environment_canada docs]）（[opengarage docs]）（[metoffice docs]）（[buienradar docs]）（[starline docs]）（[wallbox docs]）（beta 修复）
+- 在 Shelly 更新平台中检查 `new_version` 是否为空字符串（[@bieniu] - [#79300]）（[shelly docs]）（beta 修复）
+- 为缺失的 Bayesian `prob_given_false` 添加修复（[@HarvsG] - [#79303]）（[bayesian docs]）（beta 修复）
+- 为 RainMachine select API 错误使用正确的异常类型（[@bachya] - [#79309]）（[rainmachine docs]）（beta 修复）
+- 在 RainMachine 实体替换时不创建修复问题（[@bachya] - [#79310]）（[rainmachine docs]）（beta 修复）
+- 在 Guardian 实体替换时不创建修复问题（[@bachya] - [#79311]）（[guardian docs]）（beta 修复）
+- 将前端更新到 20220929.0（[@bramkragten] - [#79317]）（[frontend docs]）（beta 修复）
+- 为 Zeroconf homekit 发现存储备用域名（[@balloob] - [#79240]）（[zeroconf docs]）（beta 修复）
+- 在 owntone 库中屏蔽 Spotify 内容（[@uvjustin] - [#79247]）（[forked_daapd docs]）（beta 修复）
+- 改进统计中使用的单位命名（[@emontnemery] - [#79276]）（[recorder docs]）（[demo docs]）（[sensor docs]）（beta 修复）
+- 在卸载时注销 Google sheets 服务（[@tkdrob] - [#79314]）（[google_sheets docs]）（beta 修复）
+- 处理来自 esphome 代理的短本地名称（[@bdraco] - [#79321]）（[esphome docs]）（beta 修复）
+- 在 HomeWizard 中使用 SensorDeviceClass.VOLUME（[@DCSBL] - [#79323]）（[homewizard docs]）（beta 修复）
+- 切换为使用新的 esphome bluetooth_proxy_version 字段（[@bdraco] - [#79331]）（[esphome docs]）（beta 修复）
+- 移除轮换其 major、minor 和 mac 的 iBeacon 设备（[@bdraco] - [#79338]）（[ibeacon docs]）（beta 修复）
+- 将 govee-ble 升级到 0.19.1 以支持另一款 H5181（[@bdraco] - [#79340]）（[govee_ble docs]）（beta 修复）（依赖）
+- 将 Third Reality 添加到 Zigbee Iot 标准（[@zsarnett] - [#79341]）（beta 修复）
+- 根据新设备类别调整图标（[@epenet] - [#79348]）（[mysensors docs]）（[litterrobot docs]）（[homewizard docs]）（beta 修复）
+- 将温度转换设为私有（[@epenet] - [#79349]）（[prometheus docs]）（[mold_indicator docs]）（[openweathermap docs]）（beta 修复）
+- 将 util 常量与 2022.9.7 重新对齐（[@epenet] - [#79357]）（beta 修复）
+- Fjaraskupan 在 0 百分比时停止（[@elupus] - [#79367]）（[fjaraskupan docs]）（beta 修复）
+- 将 Shelly 更新传感器默认设为禁用（[@thecode] - [#79376]）（[shelly docs]）（beta 修复）
+- 处理 Google Sheets PR 反馈（[@allenporter] - [#78889]）（[google_sheets docs]）（beta 修复）
+- Powerview 将 aiopvapi 升级到 2.0.2（[@kingy444] - [#79274]）（[hunterdouglas_powerview docs]）（beta 修复）
+- 为 iBeacon 启用删除设备支持（[@bdraco] - [#79339]）（[ibeacon docs]）（beta 修复）
+- 修复 Yale Smart Alarm 中的 _attr_name 问题（[@gjohansson-ST] - [#79378]）（[yale_smart_alarm docs]）（beta 修复）
+- 提高将 homekit yaml 链接到配置条目的健壮性（[@bdraco] - [#79386]）（[homekit docs]）（beta 修复）
+- 确保 esphome 配置条目重新加载时蓝牙断开连接回调被触发（[@bdraco] - [#79389]）（[esphome docs]）（beta 修复）
+- 修复 onvif 快照回退（[@uvjustin] - [#79394]）（[onvif docs]）（beta 修复）
+- 在 Airly 集成中不为 CAQI 传感器使用 AQI 设备类别（[@bieniu] - [#79402]）（[airly docs]）（beta 修复）
+- 修复 unifiprotect 测试导致 CI 失败的问题（[@thecode] - [#79406]）（[unifiprotect docs]）（beta 修复）
+- 修复 Overkiz 集成中的低速卷帘（[@iMicknl] - [#79416]）（[overkiz docs]）（beta 修复）
+- 将 aiowebostv 升级到 0.2.1（[@thecode] - [#79423]）（[webostv docs]）（beta 修复）（依赖）
+- vicare：不创建不受支持的按钮实体（[@oischinger] - [#79425]）（[vicare docs]）（beta 修复）
+- 修复令牌过期时 mqtt 重连失败的问题（[@matrixd2] - [#79428]）（[yolink docs]）（beta 修复）（依赖）
+- 修复 Synology DSM 集成设置期间对升级 API 可用性的检查（[@mib1185] - [#79435]）（[synology_dsm docs]）（beta 修复）
+- 修复 Netatmo 与 HA cloud 的作用域问题（[@cgtobi] - [#79437]）（[netatmo docs]）（beta 修复）
+- 将 dbus-fast 升级到 1.18.0（[@bdraco] - [#79440]）（[bluetooth docs]）（beta 修复）
+- 将 bluetooth-adapters 升级到 0.5.3（[@bdraco] - [#79442]）（[bluetooth docs]）（beta 修复）（依赖）
+- 将 ibeacon-ble 升级到 0.7.3（[@bdraco] - [#79443]）（[ibeacon docs]）（beta 修复）（依赖）
+- 修复 overkiz 实体名称（[@nyroDev] - [#79229]）（[overkiz docs]）（beta 修复）
+- 从元数据数据库表中移除 state_unit_of_measurement（[@emontnemery] - [#79370]）（[recorder docs]）（[demo docs]）（[sensor docs]）（[tibber docs]）（[energy docs]）（beta 修复）
+- 更新 nest 空调以避免重复的设置模式命令（[@allenporter] - [#79445]）（[nest docs]）（beta 修复）
+- 跳过解析没有位置的 Flume 传感器（[@hungnguyenm] - [#79456]）（[flume docs]）（beta 修复）
+- 添加 EVOLVEO Heat M30v2 TRV（[@zbeky] - [#79462]）（[zha docs]）（beta 修复）
+- 将 dbus-fast 升级到 1.20.0（[@bdraco] - [#79465]）（[bluetooth docs]）（beta 修复）（依赖）
+- 从 ZHA 中移除不必要的配置实体（[@dmulcahey] - [#79472]）（[zha docs]）（beta 修复）
+- 修复 LaCrosse View 不更新的问题（[@IceBotYT] - [#79474]）（[lacrosse_view docs]）（beta 修复）
+- 修复 ZHA 默认配置为空的问题（[@TheJulianJES] - [#79475]）（[zha docs]）（beta 修复）
+- 修复 UniFi 中缺失的字符串消息（[@Kane610] - [#79487]）（[unifi docs]）（beta 修复）
+- 将前端更新到 20221002.0（[@bramkragten] - [#79491]）（[frontend docs]）（beta 修复）
+- 在未从 API 获取到数据时将 Synology DSM 更新实体设为不可用（[@mib1185] - [#79508]）（[synology_dsm docs]）（beta 修复）
+- 从 Synology DSM 中移除已弃用的更新二进制传感器（[@mib1185] - [#79509]）（[synology_dsm docs]）（破坏性变更）（beta 修复）
+- 升级蓝牙依赖（[@bdraco] - [#79514]）（[bluetooth docs]）（beta 修复）（依赖）
+- 将 aioesphomeapi 升级到 11.1.0（[@jesserockz] - [#79515]）（[esphome docs]）（beta 修复）（依赖）
+- 为 RTSPtoWebRTC 添加设置 stun 服务器的选项（[@allenporter] - [#72574]）（[rtsp_to_webrtc docs]）（beta 修复）
+- 改进 device_automation 触发器验证（[@veleek] - [#75044]）（[device_automation docs]）（beta 修复）
+- 将 velbusaio 升级到 2022.10.1（[@Cereal2nd] - [#79471]）（[velbus docs]）（beta 修复）
+- 使温度转换与其他转换器保持一致（[@epenet] - [#79521]）（[alexa docs]）（beta 修复）
+- 将 dbus-fast 升级到 1.22.0（[@bdraco] - [#79527]）（beta 修复）
+- 将 velbusaio 升级到 2022.10.2（[@Cereal2nd] - [#79537]）（[velbus docs]）（beta 修复）（依赖）
+- 将前端更新到 20221003.0（[@bramkragten] - [#79551]）（[frontend docs]）（beta 修复）
+- 修复 entity_id 更改时保留长期统计的问题（[@emontnemery] - [#79556]）（[recorder docs]）（beta 修复）
+- 移除对已弃用的 bleak register_detection_callback 的调用（[@bdraco] - [#79558]）（[bluetooth docs]）（beta 修复）
+- 根据 PR 审查请求移除修复问题（[@natekspencer] - [#79561]）（[litterrobot docs]）（beta 修复）
+- Netatmo 将 pyatmo 升级到 7.1.0（[@cgtobi] - [#79562]）（[netatmo docs]）（beta 修复）
+- 升级 ZHA 依赖（[@puddly] - [#79565]）（[zha docs]）（beta 修复）（依赖）
+- 将 zwave_js 库升级到 0.43.0 并修复多文件固件更新（[@raman325] - [#79342]）（[zwave_js docs]）（破坏性变更）（beta 修复）
+- 处理 ViCare 的后期审查意见（[@oischinger] - [#79458]）（[vicare docs]）（beta 修复）
+- 将 dbus-fast 升级到 1.23.0（[@bdraco] - [#79570]）（[bluetooth docs]）（beta 修复）（依赖）
+- 根据当前模式设置 zwave_js 空调实体的目标温度属性（[@kpine] - [#79575]）（[zwave_js docs]）（beta 修复）
+- 收集所有品牌（[@frenck] - [#79579]）（beta 修复）
+- 为美制体积常量添加文档字符串（[@epenet] - [#79582]）（beta 修复）
+- 设置系统和实体集成类型（[@frenck] - [#79593]）（beta 修复）
+- 再添加几个品牌（[@balloob] - [#79600]）（beta 修复）
+- 将前端更新到 20221004.0（[@bramkragten] - [#79602]）（[frontend docs]）（beta 修复）
+- Netatmo 添加受支持的品牌（[@cgtobi] - [#79563]）（[netatmo docs]）（beta 修复）
+- 为 switchbee 添加受支持的品牌（[@jafar-atili] - [#79595]）（[switchbee docs]）（beta 修复）
+- 将 dbus-fast 升级到 1.24.0（[@bdraco] - [#79608]）（[bluetooth docs]）（beta 修复）（依赖）
+- 在 InfluxDB 中处理状态为 None 的情况（[@mdegat01] - [#79609]）（[influxdb docs]）（beta 修复）
+- Supervisor 更新实体从 API 自动更新（[@mdegat01] - [#79611]）（[hassio docs]）（beta 修复）
+- 将 UniFi 依赖升级到 v37（[@Kane610] - [#79617]）（[unifi docs]）（beta 修复）（依赖）
+- 升级 ZHA 依赖（[@puddly] - [#79623]）（beta 修复）（依赖）
+- 允许为 zwave_js.refresh_value 服务选择多个实体目标（[@kpine] - [#79634]）（[zwave_js docs]）（beta 修复）
+- 修复搜索在模板化服务上抛出异常的问题（[@emontnemery] - [#79637]）（[search docs]）（beta 修复）
+- 增强 switchbee 设备命名（[@jafar-atili] - [#79641]）（[switchbee docs]）（beta 修复）
+- 处理 WS energy/fossil_energy_consumption 时归一化为 kWh（[@emontnemery] - [#79649]）（[energy docs]）（beta 修复）
+- 将前端更新到 20221005.0（[@bramkragten] - [#79656]）（[frontend docs]）（beta 修复）
 
 [#50913]: https://github.com/home-assistant/core/pull/50913
 [#59989]: https://github.com/home-assistant/core/pull/59989

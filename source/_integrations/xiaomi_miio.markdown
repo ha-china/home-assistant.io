@@ -1,262 +1,262 @@
 ---
-description: Instructions on how to integrate Xiaomi devices using the Xiaomi Home integration within Home Assistant.
+description: 有关如何在 Home Assistant 中使用 Xiaomi Home 集成接入小米设备的说明。
 ha_release: 0.51
 ha_domain: xiaomi_miio
 ---
 
-The **Xiaomi Home** {% term integration %} supports the following devices:
+**Xiaomi Home** {% term integration %} 集成支持以下设备：
 
-- [Xiaomi Gateway](#xiaomi-gateway)
-- [Xiaomi device tracker](#xiaomi-device-tracker)
-- [Xiaomi Air Purifier, Air Humidifier and Standing Fan](#xiaomi-air-purifier-air-humidifier-and-standing-fan)
-- [Xiaomi Air Quality Monitor](#xiaomi-air-quality-monitor)
-- [Xiaomi IR Remote](#xiaomi-ir-remote)
-- [Xiaomi Mi Robot Vacuum](#xiaomi-mi-robot-vacuum)
-- [Xiaomi Philips Light](#xiaomi-philips-light)
-- [Xiaomi Smart Wi-Fi Socket and Smart Power Strip](#xiaomi-smart-wi-fi-socket-and-smart-power-strip)
+- [小米网关](#xiaomi-gateway)
+- [小米设备追踪器](#xiaomi-device-tracker)
+- [小米空气净化器、加湿器和落地扇](#xiaomi-air-purifier-air-humidifier-and-standing-fan)
+- [小米空气质量监测仪](#xiaomi-air-quality-monitor)
+- [小米红外遥控器](#xiaomi-ir-remote)
+- [小米米家扫地机器人](#xiaomi-mi-robot-vacuum)
+- [小米飞利浦灯具](#xiaomi-philips-light)
+- [小米智能 Wi-Fi 插座和智能插线板](#xiaomi-smart-wi-fi-socket-and-smart-power-strip)
 
-## Prerequisites
+## 前提条件
 
-Most Xiaomi Home devices are configured using the Home Assistant UI.
-The [Xiaomi device tracker](#xiaomi-device-tracker) and [Xiaomi IR Remote](#xiaomi-ir-remote) require manual YAML configuration.
+大多数 Xiaomi Home 设备通过 Home Assistant 用户界面进行配置。
+[小米设备追踪器](#xiaomi-device-tracker)和[小米红外遥控器](#xiaomi-ir-remote)需要手动进行 YAML 配置。
 
-Before you add a device to Home Assistant:
+在将设备添加到 Home Assistant 之前：
 
-1. Install the Xiaomi Home app and sign in to your account.
-2. Add the device to the Xiaomi Home app.
-3. Use the Xiaomi Home app instead of a vendor-specific app, such as the Roborock app.
+1. 安装 Xiaomi Home 应用并登录您的账户。
+2. 将设备添加到 Xiaomi Home 应用中。
+3. 使用 Xiaomi Home 应用，而不是厂商专属应用（例如 Roborock 应用）。
 
 {% note %}
-Xiaomi Home devices might not be discovered across subnets or VLANs.
-For network requirements and possible solutions, see the [python-miio troubleshooting guide](https://python-miio.readthedocs.io/en/latest/troubleshooting.html#discover-devices-across-subnets).
+Xiaomi Home 设备可能无法跨子网或 VLAN 被发现。
+有关网络要求和可能的解决方案，请参阅 [python-miio 故障排除指南](https://python-miio.readthedocs.io/en/latest/troubleshooting.html#discover-devices-across-subnets)。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-During setup, enter your Xiaomi Home account credentials and select the server region you use in the Xiaomi Home app.
-Home Assistant retrieves your device's connection information and API token, then connects to the device over your local network.
+在设置过程中，输入您的 Xiaomi Home 账户凭据，并选择您在 Xiaomi Home 应用中使用的服务器区域。
+Home Assistant 会获取设备的连接信息和 API 令牌，然后通过本地网络连接到设备。
 
-If you cannot use your Xiaomi Home account, select **Configure manually (not recommended)**.
-You need the device's IP address and 32-character API token.
-For instructions on finding the API token, refer to [Retrieving the access token](#retrieving-the-access-token).
+如果您无法使用 Xiaomi Home 账户，请选择**手动配置（不推荐）**。
+您需要设备的 IP 地址和 32 位字符的 API 令牌。
+有关查找 API 令牌的说明，请参阅[获取访问令牌](#retrieving-the-access-token)。
 
 {% configuration_basic %}
 Username:
-  description: The email address or username for your Xiaomi Home account.
+  description: 您的 Xiaomi Home 账户的电子邮件地址或用户名。
 Password:
-  description: The password for your Xiaomi Home account.
+  description: 您的 Xiaomi Home 账户的密码。
 Server region:
-  description: The server region you use in the Xiaomi Home app. For a list of regions, refer to the [country server list](https://www.openhab.org/addons/bindings/miio/#country-servers).
+  description: 您在 Xiaomi Home 应用中使用的服务器区域。区域列表请参阅[国家服务器列表](https://www.openhab.org/addons/bindings/miio/#country-servers)。
 Configure manually (not recommended):
-  description: Turn this on to set up a device using its IP address and API token instead of your Xiaomi Home account.
+  description: 打开此选项，使用设备的 IP 地址和 API 令牌（而不是您的 Xiaomi Home 账户）来设置设备。
 IP address:
-  description: The IP address of the device. You only need it when you set up a device manually and Home Assistant has not discovered it.
+  description: 设备的 IP 地址。仅在手动设置设备且 Home Assistant 尚未发现该设备时才需要。
 API token:
-  description: The 32-character API token for the device.
+  description: 设备的 32 位字符 API 令牌。
 {% endconfiguration_basic %}
 
-## Troubleshooting
+## 故障排除
 
 {% details "Devices on different subnets are not discovered" %}
 
-### Symptom: The device is not discovered
+### 症状：设备未被发现
 
-Your Xiaomi Home device is not discovered when it is on a different subnet or VLAN from Home Assistant.
+当您的 Xiaomi Home 设备与 Home Assistant 位于不同子网或 VLAN 时，无法被发现。
 
-#### Description
+#### 描述
 
-Xiaomi Home devices might not communicate across subnets or VLANs.
+Xiaomi Home 设备可能无法跨子网或 VLAN 进行通信。
 
-#### Resolution
+#### 解决方法
 
-For network requirements and possible solutions, see the [python-miio troubleshooting guide](https://python-miio.readthedocs.io/en/latest/troubleshooting.html#discover-devices-across-subnets).
+有关网络要求和可能的解决方案，请参阅 [python-miio 故障排除指南](https://python-miio.readthedocs.io/en/latest/troubleshooting.html#discover-devices-across-subnets)。
 
 {% enddetails %}
 
 {% details "Roborock vacuum is not detected" %}
 
-### Symptom: The vacuum is not discovered
+### 症状：扫地机器人未被检测到
 
-Your Roborock vacuum is not discovered by the Xiaomi Home integration.
+Xiaomi Home 集成无法发现您的 Roborock 扫地机器人。
 
-#### Description
+#### 描述
 
-The Xiaomi Home integration requires the vacuum to be connected to the Xiaomi Home app, not the Roborock app.
+Xiaomi Home 集成要求扫地机器人连接到 Xiaomi Home 应用，而不是 Roborock 应用。
 
-#### Resolution
+#### 解决方法
 
-Connect the vacuum to the Xiaomi Home app.
-For more information, see the [python-miio troubleshooting guide](https://python-miio.readthedocs.io/en/latest/troubleshooting.html#roborock-vacuum-not-detected).
+将扫地机器人连接到 Xiaomi Home 应用。
+更多信息请参阅 [python-miio 故障排除指南](https://python-miio.readthedocs.io/en/latest/troubleshooting.html#roborock-vacuum-not-detected)。
 
 {% enddetails %}
 
 {% details "Connection is intermittent" %}
 
-### Symptom: The device is intermittently unavailable
+### 症状：设备间歇性不可用
 
-The device periodically stops responding in Home Assistant.
+设备在 Home Assistant 中会周期性地停止响应。
 
-#### Description
+#### 描述
 
-Blocking network access can cause the device to stop responding until its internal watchdog restarts its software.
+网络访问被阻断可能导致设备停止响应，直到其内部看门狗重启其软件。
 
-#### Resolution
+#### 解决方法
 
-If you block the vacuum's internet access, configure your firewall to reject connections (`REJECT`) instead of silently dropping them (`DROP`).
-For more information, see the [python-miio troubleshooting guide](https://python-miio.readthedocs.io/en/latest/troubleshooting.html#intermittent-connection-issues-timeouts-xiaomi-vacuum).
+如果您阻断了扫地机器人的互联网访问，请将防火墙配置为拒绝连接（`REJECT`），而不是静默丢弃（`DROP`）。
+更多信息请参阅 [python-miio 故障排除指南](https://python-miio.readthedocs.io/en/latest/troubleshooting.html#intermittent-connection-issues-timeouts-xiaomi-vacuum)。
 
 {% enddetails %}
 
-## Xiaomi Gateway
+## 小米网关
 
-The Xiaomi Home {% term integration %} allows you to control the gateway and its connected subdevices.
+Xiaomi Home {% term integration %} 集成允许您控制网关及其连接的子设备。
 
-### Supported Xiaomi gateway models
+### 支持的小米网关型号
 
-| Gateway            | Model                       | Zigbee ID             | Home Assistant support |
+| 网关               | 型号                        | Zigbee ID             | Home Assistant 支持      |
 | ------------------ | --------------------------- | --------------------- | ---------------------- |
-| European version   | `ZHWG11LM-763`, `DGNWQ05LM` | `lumi.gateway.mieu01` | Supported with Xiaomi Home credentials |
-| Aqara AC Companion | `KTBL11LM`                  | `lumi.acpartner.v3`   | Supported              |
-| Aqara hub          | `ZHWG11LM`                  | `lumi.gateway.aqhm01` | Supported              |
-| Chinese version    | `DGNWG02LM`                 | `lumi.gateway.v3`     | Supported              |
-| Mijia Zigbee 3.0   | `ZNDMWG03LM`                | `lumi.gateway.mgl03`  | Supported              |
-| Aqara AC Companion | `KTBL01LM`                  | `lumi.acpartner.v1`   | Not tested             |
-| Mi AC Companion    | `KTBL02LM`                  | `lumi.acpartner.v2`   | Not tested             |
+| 欧洲版             | `ZHWG11LM-763`, `DGNWQ05LM` | `lumi.gateway.mieu01` | 使用 Xiaomi Home 凭据支持 |
+| Aqara 空调伴侣     | `KTBL11LM`                  | `lumi.acpartner.v3`   | 支持                   |
+| Aqara 网关         | `ZHWG11LM`                  | `lumi.gateway.aqhm01` | 支持                   |
+| 中国版             | `DGNWG02LM`                 | `lumi.gateway.v3`     | 支持                   |
+| Mijia Zigbee 3.0   | `ZNDMWG03LM`                | `lumi.gateway.mgl03`  | 支持                   |
+| Aqara 空调伴侣     | `KTBL01LM`                  | `lumi.acpartner.v1`   | 未测试                 |
+| Mi 空调伴侣        | `KTBL02LM`                  | `lumi.acpartner.v2`   | 未测试                 |
 
-### Retrieving connected subdevices through Xiaomi Home
+### 通过 Xiaomi Home 获取已连接的子设备
 
-Some gateways, such as `lumi.gateway.mieu01`, cannot retrieve connected subdevices locally.
-To add their subdevices, use the Xiaomi Home service.
+某些网关（例如 `lumi.gateway.mieu01`）无法在本地获取已连接的子设备。
+要添加其子设备，请使用 Xiaomi Home 服务。
 
-1. During setup, provide your Xiaomi Home account credentials.
-2. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-3. Select **Xiaomi Home**, then select the cogwheel {% icon "mdi:cog-outline" %} (**Configure**) next to your gateway.
-4. Turn on **Use Xiaomi Home service to get connected subdevices**, then select **Submit**.
+1. 在设置过程中，提供您的 Xiaomi Home 账户凭据。
+2. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+3. 选择 **Xiaomi Home**，然后选择网关旁边的齿轮图标 {% icon "mdi:cog-outline" %}（**配置**）。
+4. 打开**使用 Xiaomi Home 服务获取已连接的子设备**，然后选择**提交**。
 
-Home Assistant retrieves the subdevices from Xiaomi Home, then controls them and receives their status updates over your local network.
-If credentials are required but have not been provided, Home Assistant starts a reauthentication flow.
+Home Assistant 会从 Xiaomi Home 获取子设备，然后通过本地网络控制它们并接收其状态更新。
+如果需要凭据但尚未提供，Home Assistant 将启动重新认证流程。
 
-### Gateway features
+### 网关功能
 
-- **Alarm**: Arms or disarms the gateway alarm, and shows whether it is armed away, disarmed, or arming.
-- **Light**: Turns the gateway light on or off, and sets its brightness and color.
-- **Illuminance**: Shows the illuminance measured by the gateway, in lux.
+- **警报**：布防或撤防网关警报，并显示其处于离家布防、已撤防还是布防中状态。
+- **灯**：打开或关闭网关灯，并设置其亮度和颜色。
+- **照度**：显示网关测量的照度，单位为勒克斯（lux）。
 
-### Supported subdevices
+### 支持的子设备
 
-Home Assistant supports these subdevices:
+Home Assistant 支持以下子设备：
 
-- **Weather sensor (WSDCGQ01LM)**
-  - Zigbee ID: `lumi.sensor_ht`
-  - Features: Temperature and humidity sensors
-- **Weather sensor (WSDCGQ11LM)**
-  - Zigbee ID: `lumi.weather.v1`
-  - Features: Temperature, humidity, and pressure sensors
-- **Wall switch single (QBKG11LM)**
-  - Zigbee ID: `lumi.ctrl_ln1`
-  - Features: On/off and toggle control, and a load power sensor
-- **Wall switch single (QBKG11LM)**
-  - Zigbee ID: `lumi.ctrl_ln1.aq1`
-  - Features: On/off and toggle control, and a load power sensor
-- **Wall switch no neutral (QBKG04LM)**
-  - Zigbee ID: `lumi.ctrl_neutral1.v1`
-  - Features: On/off and toggle control
-- **Wall switch double (QBKG12LM)**
-  - Zigbee ID: `lumi.ctrl_ln2`
-  - Features: On/off and toggle control, and a load power sensor
-- **Wall switch double (QBKG12LM)**
-  - Zigbee ID: `lumi.ctrl_ln2.aq1`
-  - Features: On/off and toggle control, and a load power sensor
-- **Wall switch double no neutral (QBKG03LM)**
-  - Zigbee ID: `lumi.ctrl_neutral2`
-  - Features: On/off and toggle control
-- **D1 wall switch triple (QBKG26LM)**
-  - Zigbee ID: `lumi.switch.n3acn3`
-  - Features: On/off and toggle control, and a load power sensor
-- **D1 wall switch triple no neutral (QBKG25LM)**
-  - Zigbee ID: `lumi.switch.l3acn3`
-  - Features: On/off and toggle control, and a load power sensor
-- **Wall outlet (QBCZ11LM)**
-  - Zigbee ID: `lumi.ctrl_86plug.v1`
-  - Features: On/off and toggle control
-- **Wall outlet (QBCZ11LM)**
-  - Zigbee ID: `lumi.ctrl_86plug.aq1`
-  - Features: On/off and toggle control, and a load power sensor
-- **Plug (ZNCZ02LM)**
-  - Zigbee ID: `lumi.plug`
-  - Features: On/off and toggle control, and a load power sensor
-- **Relay (LLKZMK11LM)**
-  - Zigbee ID: `lumi.relay.c2acn01`
-  - Features: On/off and toggle control, and a load power sensor
-- **Smart bulb E27 (ZNLDP12LM)**
-  - Zigbee ID: `lumi.light.aqcn02`
-  - Features: On/off, brightness, and color temperature control
-- **IKEA smart bulb E27 white (LED1545G12)**
-  - Zigbee ID: `ikea.light.led1545g12`
-  - Features: On/off, brightness, and color temperature control
-- **IKEA smart bulb E27 white (LED1546G12)**
-  - Zigbee ID: `ikea.light.led1546g12`
-  - Features: On/off, brightness, and color temperature control
-- **IKEA smart bulb E12 white (LED1536G5)**
-  - Zigbee ID: `ikea.light.led1536g5`
-  - Features: On/off, brightness, and color temperature control
-- **IKEA smart bulb GU10 white (LED1537R6)**
-  - Zigbee ID: `ikea.light.led1537r6`
-  - Features: On/off, brightness, and color temperature control
-- **IKEA smart bulb E27 white (LED1623G12)**
-  - Zigbee ID: `ikea.light.led1623g12`
-  - Features: On/off, brightness, and color temperature control
-- **IKEA smart bulb GU10 white (LED1650R5)**
-  - Zigbee ID: `ikea.light.led1650r5`
-  - Features: On/off, brightness, and color temperature control
-- **IKEA smart bulb E12 white (LED1649C5)**
-  - Zigbee ID: `ikea.light.led1649c5`
-  - Features: On/off, brightness, and color temperature control
+- **温湿度传感器（WSDCGQ01LM）**
+  - Zigbee ID：`lumi.sensor_ht`
+  - 功能：温度和湿度传感器
+- **温湿度传感器（WSDCGQ11LM）**
+  - Zigbee ID：`lumi.weather.v1`
+  - 功能：温度、湿度和气压传感器
+- **单键墙壁开关（QBKG11LM）**
+  - Zigbee ID：`lumi.ctrl_ln1`
+  - 功能：开/关和切换控制，以及负载功率传感器
+- **单键墙壁开关（QBKG11LM）**
+  - Zigbee ID：`lumi.ctrl_ln1.aq1`
+  - 功能：开/关和切换控制，以及负载功率传感器
+- **单键零火墙壁开关（QBKG04LM）**
+  - Zigbee ID：`lumi.ctrl_neutral1.v1`
+  - 功能：开/关和切换控制
+- **双键墙壁开关（QBKG12LM）**
+  - Zigbee ID：`lumi.ctrl_ln2`
+  - 功能：开/关和切换控制，以及负载功率传感器
+- **双键墙壁开关（QBKG12LM）**
+  - Zigbee ID：`lumi.ctrl_ln2.aq1`
+  - 功能：开/关和切换控制，以及负载功率传感器
+- **双键零火墙壁开关（QBKG03LM）**
+  - Zigbee ID：`lumi.ctrl_neutral2`
+  - 功能：开/关和切换控制
+- **D1 三键墙壁开关（QBKG26LM）**
+  - Zigbee ID：`lumi.switch.n3acn3`
+  - 功能：开/关和切换控制，以及负载功率传感器
+- **D1 三键零火墙壁开关（QBKG25LM）**
+  - Zigbee ID：`lumi.switch.l3acn3`
+  - 功能：开/关和切换控制，以及负载功率传感器
+- **墙壁插座（QBCZ11LM）**
+  - Zigbee ID：`lumi.ctrl_86plug.v1`
+  - 功能：开/关和切换控制
+- **墙壁插座（QBCZ11LM）**
+  - Zigbee ID：`lumi.ctrl_86plug.aq1`
+  - 功能：开/关和切换控制，以及负载功率传感器
+- **插头（ZNCZ02LM）**
+  - Zigbee ID：`lumi.plug`
+  - 功能：开/关和切换控制，以及负载功率传感器
+- **继电器（LLKZMK11LM）**
+  - Zigbee ID：`lumi.relay.c2acn01`
+  - 功能：开/关和切换控制，以及负载功率传感器
+- **智能 E27 灯泡（ZNLDP12LM）**
+  - Zigbee ID：`lumi.light.aqcn02`
+  - 功能：开/关、亮度和色温控制
+- **IKEA 智能 E27 白光灯泡（LED1545G12）**
+  - Zigbee ID：`ikea.light.led1545g12`
+  - 功能：开/关、亮度和色温控制
+- **IKEA 智能 E27 白光灯泡（LED1546G12）**
+  - Zigbee ID：`ikea.light.led1546g12`
+  - 功能：开/关、亮度和色温控制
+- **IKEA 智能 E12 白光灯泡（LED1536G5）**
+  - Zigbee ID：`ikea.light.led1536g5`
+  - 功能：开/关、亮度和色温控制
+- **IKEA 智能 GU10 白光灯泡（LED1537R6）**
+  - Zigbee ID：`ikea.light.led1537r6`
+  - 功能：开/关、亮度和色温控制
+- **IKEA 智能 E27 白光灯泡（LED1623G12）**
+  - Zigbee ID：`ikea.light.led1623g12`
+  - 功能：开/关、亮度和色温控制
+- **IKEA 智能 GU10 白光灯泡（LED1650R5）**
+  - Zigbee ID：`ikea.light.led1650r5`
+  - 功能：开/关、亮度和色温控制
+- **IKEA 智能 E12 白光灯泡（LED1649C5）**
+  - Zigbee ID：`ikea.light.led1649c5`
+  - 功能：开/关、亮度和色温控制
 
-### Recognized but unsupported subdevices
+### 可识别但不支持的子设备
 
-Home Assistant recognizes these subdevices but does not create entities for them.
+Home Assistant 可以识别这些子设备，但不会为它们创建实体。
 
-Each item lists the device name, model number, and Zigbee ID.
+每项列出了设备名称、型号和 Zigbee ID。
 
-- **Button** (WXKG01LM): `lumi.sensor_switch`
-- **Button** (WXKG11LM 2015): `lumi.sensor_switch.aq2`
-- **Button** (WXKG12LM): `lumi.sensor_switch.aq3`
-- **Button** (WXKG11LM 2018): `lumi.remote.b1acn01`
-- **Cube** (MFKZQ01LM): `lumi.sensor_cube.v1`
-- **Cube** (MFKZQ01LM): `lumi.sensor_cube.aqgl01`
-- **Motion sensor** (RTCGQ01LM): `lumi.sensor_motion`
-- **Motion sensor** (RTCGQ11LM): `lumi.sensor_motion.aq2`
-- **Door sensor** (MCCGQ01LM): `lumi.sensor_magnet`
-- **Door sensor** (MCCGQ11LM): `lumi.sensor_magnet.aq2`
-- **Vibration sensor** (DJT11LM): `lumi.vibration.aq1`
-- **Honeywell smoke detector** (JTYJ-GD-01LM/BW): `lumi.sensor_smoke`
-- **Honeywell natural gas detector** (JTQJ-BF-01LM/BW): `lumi.sensor_natgas`
-- **Water leak sensor** (SJCGQ11LM): `lumi.sensor_wleak.aq1`
-- **Remote switch single** (WXKG03LM 2016): `lumi.sensor_86sw1.v1`
-- **Remote switch single** (WXKG03LM 2018): `lumi.remote.b186acn01`
-- **D1 remote switch single** (WXKG06LM): `lumi.remote.b186acn02`
-- **Remote switch double** (WXKG02LM 2016): `lumi.sensor_86sw2.v1`
-- **Remote switch double** (WXKG02LM 2018): `lumi.remote.b286acn01`
-- **D1 remote switch double** (WXKG07LM): `lumi.remote.b286acn02`
-- **Curtain** (ZNCLDJ11LM): `lumi.curtain`
-- **Curtain** (ZNGZDJ11LM): `lumi.curtain.aq2`
-- **Curtain B1** (ZNCLDJ12LM): `lumi.curtain.hagl04`
-- **Door lock S1** (ZNMS11LM): `lumi.lock.aq1`
-- **Door lock S2** (ZNMS12LM): `lumi.lock.acn02`
-- **Door lock S2 pro** (ZNMS13LM): `lumi.lock.acn03`
-- **Vima cylinder lock** (A6121): `lumi.lock.v1`
-- **Thermostat S2** (KTWKQ03ES): `lumi.airrtc.tcpecn02`
+- **按钮**（WXKG01LM）：`lumi.sensor_switch`
+- **按钮**（WXKG11LM 2015）：`lumi.sensor_switch.aq2`
+- **按钮**（WXKG12LM）：`lumi.sensor_switch.aq3`
+- **按钮**（WXKG11LM 2018）：`lumi.remote.b1acn01`
+- **魔方**（MFKZQ01LM）：`lumi.sensor_cube.v1`
+- **魔方**（MFKZQ01LM）：`lumi.sensor_cube.aqgl01`
+- **人体传感器**（RTCGQ01LM）：`lumi.sensor_motion`
+- **人体传感器**（RTCGQ11LM）：`lumi.sensor_motion.aq2`
+- **门窗传感器**（MCCGQ01LM）：`lumi.sensor_magnet`
+- **门窗传感器**（MCCGQ11LM）：`lumi.sensor_magnet.aq2`
+- **振动传感器**（DJT11LM）：`lumi.vibration.aq1`
+- **Honeywell 烟雾报警器**（JTYJ-GD-01LM/BW）：`lumi.sensor_smoke`
+- **Honeywell 天然气报警器**（JTQJ-BF-01LM/BW）：`lumi.sensor_natgas`
+- **水浸传感器**（SJCGQ11LM）：`lumi.sensor_wleak.aq1`
+- **无线单键开关**（WXKG03LM 2016）：`lumi.sensor_86sw1.v1`
+- **无线单键开关**（WXKG03LM 2018）：`lumi.remote.b186acn01`
+- **D1 无线单键开关**（WXKG06LM）：`lumi.remote.b186acn02`
+- **无线双键开关**（WXKG02LM 2016）：`lumi.sensor_86sw2.v1`
+- **无线双键开关**（WXKG02LM 2018）：`lumi.remote.b286acn01`
+- **D1 无线双键开关**（WXKG07LM）：`lumi.remote.b286acn02`
+- **窗帘**（ZNCLDJ11LM）：`lumi.curtain`
+- **窗帘**（ZNGZDJ11LM）：`lumi.curtain.aq2`
+- **窗帘 B1**（ZNCLDJ12LM）：`lumi.curtain.hagl04`
+- **门锁 S1**（ZNMS11LM）：`lumi.lock.aq1`
+- **门锁 S2**（ZNMS12LM）：`lumi.lock.acn02`
+- **门锁 S2 pro**（ZNMS13LM）：`lumi.lock.acn03`
+- **Vima 转锁**（A6121）：`lumi.lock.v1`
+- **温控器 S2**（KTWKQ03ES）：`lumi.airrtc.tcpecn02`
 
-## Xiaomi device tracker
+## 小米设备追踪器
 
-The Xiaomi Mi Wi-Fi Repeater 2 device tracker requires manual YAML configuration.
-It reports the Wi-Fi clients associated with the repeater.
+小米 Mi Wi-Fi 中继器 2 设备追踪器需要手动进行 YAML 配置。
+它会报告与中继器关联的 Wi-Fi 客户端。
 
-### Configure the device tracker
+### 配置设备追踪器
 
-To configure the device tracker, add its IP address and access token to your {% term "`configuration.yaml`" %} file.
-For instructions on finding the access token, refer to [Retrieving the access token](#retrieving-the-access-token).
+要配置设备追踪器，请将其 IP 地址和访问令牌添加到您的 {% term "`configuration.yaml`" %} 文件中。
+有关查找访问令牌的说明，请参阅[获取访问令牌](#retrieving-the-access-token)。
 
 ```yaml
 device_tracker:
@@ -267,81 +267,80 @@ device_tracker:
 
 {% configuration %}
 host:
-  description: The IP address of your Xiaomi device.
+  description: 您的小米设备的 IP 地址。
   required: true
   type: string
 token:
-  description: The access token of your Xiaomi Mi Wi-Fi Repeater 2.
+  description: 您的小米 Mi Wi-Fi 中继器 2 的访问令牌。
   required: true
   type: string
 {% endconfiguration %}
 
-## Xiaomi Air Purifier, Air Humidifier and Standing Fan
+## 小米空气净化器、加湿器和落地扇
 
-The Air Purifiers, Air Humidifiers and Standing Fans use multiple platforms to allow you to set the control modes and settings of the device.
+空气净化器、加湿器和落地扇使用多个平台，让您能够设置设备的控制模式和参数。
 
-### Supported device models
+### 支持的设备型号
 
-The following list shows each device name and model ID.
+以下列表显示了每个设备的名称和型号 ID。
 
-- **Air Purifier**: `zhimi.airpurifier.v1`
-- **Air Purifier 2** (FJY4006CN): `zhimi.airpurifier.v2`
-- **Air Purifier V3**: `zhimi.airpurifier.v3`
-- **Air Purifier V5**: `zhimi.airpurifier.v5`
-- **Air Purifier Pro**: `zhimi.airpurifier.v6`
-- **Air Purifier Pro V7**: `zhimi.airpurifier.v7`
-- **Air Purifier 2 (mini)**: `zhimi.airpurifier.m1`
-- **Air Purifier (mini)**: `zhimi.airpurifier.m2`
-- **Air Purifier MA1**: `zhimi.airpurifier.ma1`
-- **Air Purifier MA2**: `zhimi.airpurifier.ma2`
-- **Air Purifier 2S**: `zhimi.airpurifier.mc1`
-- **Air Purifier Super**: `zhimi.airpurifier.sa1`
-- **Air Purifier Super 2**: `zhimi.airpurifier.sa2`
-- **Air Purifier 3 (2019) (AC-M6-SC)**: `zhimi.airpurifier.ma4`
-- **Air Purifier 3H (2019)**: `zhimi.airpurifier.mb3`
-- **Air Purifier Pro H**: `zhimi.airpurifier.va1`
-- **Air Purifier Pro H EU**: `zhimi.airpurifier.vb2`
-- **Air Purifier 3C**: `zhimi.airpurifier.mb4`
-- **Air Purifier 3C**: `zhimi.airp.mb4a`
-- **Air Purifier ZA1**: `zhimi.airpurifier.za1`
-- **Air Purifier 4 (AC-M16-SC)**: `zhimi.airp.mb5`
-- **Air Purifier 4 PRO (AC-M15-SC)**: `zhimi.airp.vb4`
-- **Air Fresh A1 (MJXFJ-150-A1)**: `dmaker.airfresh.a1`
-- **Air Fresh VA2**: `zhimi.airfresh.va2`
-- **Air Fresh VA4**: `zhimi.airfresh.va4`
-- **Air Fresh T2017 (MJXFJ-300-G1)**: `dmaker.airfresh.t2017`
-- **Air Humidifier**: `zhimi.humidifier.v1`
-- **Air Humidifier CA1**: `zhimi.humidifier.ca1`
-- **Air Humidifier CA4**: `zhimi.humidifier.ca4`
-- **Air Humidifier CB1**: `zhimi.humidifier.cb1`
-- **Air Humidifier JSQ**: `deerma.humidifier.jsq`
-- **Air Humidifier JSQ1**: `deerma.humidifier.jsq1`
-- **Air Humidifier MJJSQ**: `deerma.humidifier.mjjsq`
-- **Standing Fan 1X**: `dmaker.fan.p5`
-- **Inverter Pedestal Fan**: `zhimi.fan.za1`
-- **Standing Fan 2**: `zhimi.fan.za3`
-- **Standing Fan 2S**: `zhimi.fan.za4`
-- **Standing Fan**: `zhimi.fan.sa1`
-- **DC Pedestal Fan**: `zhimi.fan.v2`
-- **DC Pedestal Fan**: `zhimi.fan.v3`
-- **Standing Fan 1C**: `dmaker.fan.1c`
-- **Tower Fan**: `dmaker.fan.p9`
-- **Standing Fan 2**: `dmaker.fan.p10`
-- **Standing Fan Pro**: `dmaker.fan.p11`
-- **Standing Fan 2**: `dmaker.fan.p18`
-- **Standing Fan 2 Pro**: `dmaker.fan.p33`
-- **Standing Fan 3**: `zhimi.fan.za5`
+- **空气净化器**：`zhimi.airpurifier.v1`
+- **空气净化器 2**（FJY4006CN）：`zhimi.airpurifier.v2`
+- **空气净化器 V3**：`zhimi.airpurifier.v3`
+- **空气净化器 V5**：`zhimi.airpurifier.v5`
+- **空气净化器 Pro**：`zhimi.airpurifier.v6`
+- **空气净化器 Pro V7**：`zhimi.airpurifier.v7`
+- **空气净化器 2（mini）**：`zhimi.airpurifier.m1`
+- **空气净化器（mini）**：`zhimi.airpurifier.m2`
+- **空气净化器 MA1**：`zhimi.airpurifier.ma1`
+- **空气净化器 MA2**：`zhimi.airpurifier.ma2`
+- **空气净化器 2S**：`zhimi.airpurifier.mc1`
+- **空气净化器 Super**：`zhimi.airpurifier.sa1`
+- **空气净化器 Super 2**：`zhimi.airpurifier.sa2`
+- **空气净化器 3（2019）（AC-M6-SC）**：`zhimi.airpurifier.ma4`
+- **空气净化器 3H（2019）**：`zhimi.airpurifier.mb3`
+- **空气净化器 Pro H**：`zhimi.airpurifier.va1`
+- **空气净化器 Pro H 欧洲版**：`zhimi.airpurifier.vb2`
+- **空气净化器 3C**：`zhimi.airpurifier.mb4`
+- **空气净化器 3C**：`zhimi.airp.mb4a`
+- **空气净化器 ZA1**：`zhimi.airpurifier.za1`
+- **空气净化器 4（AC-M16-SC）**：`zhimi.airp.mb5`
+- **空气净化器 4 PRO（AC-M15-SC）**：`zhimi.airp.vb4`
+- **新风机 A1（MJXFJ-150-A1）**：`dmaker.airfresh.a1`
+- **新风机 VA2**：`zhimi.airfresh.va2`
+- **新风机 VA4**：`zhimi.airfresh.va4`
+- **新风机 T2017（MJXFJ-300-G1）**：`dmaker.airfresh.t2017`
+- **加湿器**：`zhimi.humidifier.v1`
+- **加湿器 CA1**：`zhimi.humidifier.ca1`
+- **加湿器 CA4**：`zhimi.humidifier.ca4`
+- **加湿器 CB1**：`zhimi.humidifier.cb1`
+- **加湿器 JSQ**：`deerma.humidifier.jsq`
+- **加湿器 JSQ1**：`deerma.humidifier.jsq1`
+- **加湿器 MJJSQ**：`deerma.humidifier.mjjsq`
+- **落地扇 1X**：`dmaker.fan.p5`
+- **变频落地扇**：`zhimi.fan.za1`
+- **落地扇 2**：`zhimi.fan.za3`
+- **落地扇 2S**：`zhimi.fan.za4`
+- **落地扇**：`zhimi.fan.sa1`
+- **直流落地扇**：`zhimi.fan.v2`
+- **直流落地扇**：`zhimi.fan.v3`
+- **落地扇 1C**：`dmaker.fan.1c`
+- **塔扇**：`dmaker.fan.p9`
+- **落地扇 2**：`dmaker.fan.p10`
+- **落地扇 Pro**：`dmaker.fan.p11`
+- **落地扇 2**：`dmaker.fan.p18`
+- **落地扇 2 Pro**：`dmaker.fan.p33`
+- **落地扇 3**：`zhimi.fan.za5`
 
-Depending on the model, air purifiers that don't have their own section on this page can provide the following controls and entities.
+根据型号不同，本页中没有单独章节介绍的空气净化器可以提供以下控制和实体。
 
-### Controls
+### 控制项
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）、最爱（Favorite）或待机（Idle）。
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, Favorite, or Idle.
+### 属性
 
-### Attributes
-
-In addition to the standard fan attributes, the fan entity shows these attributes.
+除了标准风扇属性外，风扇实体还显示以下属性。
 
 - `extra_features`
 - `turbo_mode_supported`
@@ -351,40 +350,40 @@ In addition to the standard fan attributes, the fan entity shows these attribute
 - `use_time`
 - `sleep_mode`
 
-### Number entities
+### 数字实体（number）
 
-- **Favorite level**: Sets the fan level used in Favorite mode.
+- **最爱等级**：设置最爱（Favorite）模式下使用的风扇等级。
 
-### Sensor entities
+### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Purify volume**: Shows the total volume of purified air, in cubic meters. Disabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **净化量**：显示净化空气的总体积（立方米）。默认禁用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备总使用时长。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-### Switch entities
+### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **Learn mode**: Turns learn mode on or off.
-- **LED**: Turns the LED on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **学习模式**：打开或关闭学习模式。
+- **LED**：打开或关闭 LED。
 
 ### Air Purifier Pro
 
-Supported model ID: `zhimi.airpurifier.v6`.
+支持的型号 ID：`zhimi.airpurifier.v6`。
 
-#### Controls
+#### 控制项
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, or Favorite.
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）或最爱（Favorite）。
 
-#### Attributes
+#### 属性
 
-In addition to the standard fan attributes, the fan entity shows these attributes.
+除了标准风扇属性外，风扇实体还显示以下属性。
 
 - `extra_features`
 - `turbo_mode_supported`
@@ -393,82 +392,82 @@ In addition to the standard fan attributes, the fan entity shows these attribute
 - `sleep_time`
 - `sleep_mode_learn_count`
 
-#### Number entities
+#### 数字实体（number）
 
-- **Favorite level**: Sets the fan level used in Favorite mode.
-- **Volume**: Sets the device volume.
+- **最爱等级**：设置最爱（Favorite）模式下使用的风扇等级。
+- **音量**：设置设备音量。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Illuminance**: Shows the measured light level. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Purify volume**: Shows the total volume of purified air, in cubic meters. Disabled by default.
-- **Second motor speed**: Shows the current speed of the second motor, in rpm. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **照度**：显示测得的光照强度。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **净化量**：显示净化空气的总体积（立方米）。默认禁用。
+- **第二电机转速**：显示第二电机的当前转速（rpm）。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备总使用时长。默认禁用。
 
-#### Switch entities
+#### 开关实体
 
-- **Child lock**: Turns the child lock on or off.
-- **Learn mode**: Turns learn mode on or off.
-- **LED**: Turns the LED on or off.
+- **童锁**：打开或关闭童锁。
+- **学习模式**：打开或关闭学习模式。
+- **LED**：打开或关闭 LED。
 
 ### Air Purifier Pro V7
 
-Supported model ID: `zhimi.airpurifier.v7`.
+支持的型号 ID：`zhimi.airpurifier.v7`。
 
-#### Controls
+#### 控制项
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, or Favorite.
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）或最爱（Favorite）。
 
-#### Attributes
+#### 属性
 
-In addition to the standard fan attributes, the fan entity shows these attributes.
+除了标准风扇属性外，风扇实体还显示以下属性。
 
 - `extra_features`
 - `turbo_mode_supported`
 - `button_pressed`
 
-#### Number entities
+#### 数字实体（number）
 
-- **Favorite level**: Sets the fan level used in Favorite mode.
-- **Volume**: Sets the device volume.
+- **最爱等级**：设置最爱（Favorite）模式下使用的风扇等级。
+- **音量**：设置设备音量。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Illuminance**: Shows the measured light level. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Second motor speed**: Shows the current speed of the second motor, in rpm. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **照度**：显示测得的光照强度。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **第二电机转速**：显示第二电机的当前转速（rpm）。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备总使用时长。默认禁用。
 
-#### Switch entities
+#### 开关实体
 
-- **Child lock**: Turns the child lock on or off.
-- **Learn mode**: Turns learn mode on or off.
-- **LED**: Turns the LED on or off.
+- **童锁**：打开或关闭童锁。
+- **学习模式**：打开或关闭学习模式。
+- **LED**：打开或关闭 LED。
 
 ### Air Purifier MA2
 
-Supported model ID: `zhimi.airpurifier.ma2`.
+支持的型号 ID：`zhimi.airpurifier.ma2`。
 
-#### Controls
+#### 控制项
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, Favorite, or Idle.
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）、最爱（Favorite）或待机（Idle）。
 
-#### Attributes
+#### 属性
 
-In addition to the standard fan attributes, the fan entity shows these attributes.
+除了标准风扇属性外，风扇实体还显示以下属性。
 
 - `extra_features`
 - `turbo_mode_supported`
@@ -478,227 +477,227 @@ In addition to the standard fan attributes, the fan entity shows these attribute
 - `use_time`
 - `sleep_mode`
 
-#### Number entities
+#### 数字实体（number）
 
-- **Favorite level**: Sets the fan level used in Favorite mode.
+- **最爱等级**：设置最爱（Favorite）模式下使用的风扇等级。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Illuminance**: Shows the light level measured on top of the device. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **照度**：显示设备顶部测得的光照强度。默认启用。
+- **使用时长**：显示设备总使用时长。默认禁用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **Learn mode**: Turns learn mode on or off.
-- **LED**: Turns the LED on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **学习模式**：打开或关闭学习模式。
+- **LED**：打开或关闭 LED。
 
 ### Air Purifier 2S
 
-Supported model ID: `zhimi.airpurifier.mc1`.
+支持的型号 ID：`zhimi.airpurifier.mc1`。
 
-#### Controls
+#### 控制项
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, or Favorite.
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）或最爱（Favorite）。
 
-#### Attributes
+#### 属性
 
-In addition to the standard fan attributes, the fan entity shows these attributes.
+除了标准风扇属性外，风扇实体还显示以下属性。
 
 - `extra_features`
 - `turbo_mode_supported`
 - `button_pressed`
 
-#### Number entities
+#### 数字实体（number）
 
-- **Favorite level**: Sets the fan level used in Favorite mode.
+- **最爱等级**：设置最爱（Favorite）模式下使用的风扇等级。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备总使用时长。默认禁用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **Learn mode**: Turns learn mode on or off.
-- **LED**: Turns the LED on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **学习模式**：打开或关闭学习模式。
+- **LED**：打开或关闭 LED。
 
-### Air Purifier 3 and 3H (2019)
+### Air Purifier 3 和 3H（2019）
 
-Supported model IDs:
+支持的型号 ID：
 
 - `zhimi.airpurifier.ma4`
 - `zhimi.airpurifier.mb3`
 
-These models use the newer MiOT communication protocol.
+这些型号使用较新的 MiOT 通信协议。
 
-#### Controls
+#### 控制项
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, Favorite, or Fan.
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）、最爱（Favorite）或风扇（Fan）。
 
-#### Attributes
+#### 属性
 
-In addition to the standard fan attributes, the fan entity shows the `use_time` attribute.
+除了标准风扇属性外，风扇实体还显示 `use_time` 属性。
 
-#### Number entities
+#### 数字实体（number）
 
-- **Fan level**: Sets the fan level used in Fan mode, from 1 to 3.
-- **Favorite level**: Sets the fan level used in Favorite mode.
+- **风扇等级**：设置风扇（Fan）模式下使用的风扇等级，范围为 1 到 3。
+- **最爱等级**：设置最爱（Favorite）模式下使用的风扇等级。
 
-#### Select entities
+#### 选择实体（select）
 
-- **LED brightness**: Sets the brightness of the LEDs: Bright, Dim, or Off.
+- **LED 亮度**：设置 LED 的亮度：明亮（Bright）、昏暗（Dim）或关闭（Off）。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Purify volume**: Shows the total volume of purified air, in cubic meters. Disabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **净化量**：显示净化空气的总体积（立方米）。默认禁用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备总使用时长。默认禁用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
 
-### Air Purifier Pro H and Pro H EU
+### Air Purifier Pro H 和 Pro H EU
 
-Supported model IDs:
+支持的型号 ID：
 
 - `zhimi.airpurifier.va1`
 - `zhimi.airpurifier.vb2`
 
-#### Controls
+#### 控制项
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, Favorite, or Fan.
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）、最爱（Favorite）或风扇（Fan）。
 
-#### Attributes
+#### 属性
 
-In addition to the standard fan attributes, the fan entity shows the `use_time` attribute.
+除了标准风扇属性外，风扇实体还显示 `use_time` 属性。
 
-#### Number entities
+#### 数字实体（number）
 
-- **Fan level**: Sets the fan level used in Fan mode, from 1 to 3.
-- **Favorite level**: Sets the fan level used in Favorite mode.
+- **风扇等级**：设置风扇（Fan）模式下使用的风扇等级，范围为 1 到 3。
+- **最爱等级**：设置最爱（Favorite）模式下使用的风扇等级。
 
-#### Select entities
+#### 选择实体（select）
 
-- **LED brightness**: Sets the brightness of the LEDs: Bright, Dim, or Off.
+- **LED 亮度**：设置 LED 的亮度：明亮（Bright）、昏暗（Dim）或关闭（Off）。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Purify volume**: Shows the total volume of purified air, in cubic meters. Disabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **净化量**：显示净化空气的总体积（立方米）。默认禁用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备总使用时长。默认禁用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
 
 ### Air Purifier 3C
 
-Supported model IDs:
+支持的型号 ID：
 
 - `zhimi.airpurifier.mb4`
 - `zhimi.airp.mb4a`
 
-#### Controls
+#### 控制项
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, or Favorite.
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）或最爱（Favorite）。
 
-#### Number entities
+#### 数字实体（number）
 
-- **Favorite motor speed**: Sets the motor speed used in Favorite mode, in rpm.
-- **LED brightness**: Sets the brightness of the display.
+- **最爱电机转速**：设置最爱（Favorite）模式下使用的电机转速（rpm）。
+- **LED 亮度**：设置显示屏的亮度。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
 
 ### Air Purifier ZA1
 
-Supported model ID: `zhimi.airpurifier.za1`.
+支持的型号 ID：`zhimi.airpurifier.za1`。
 
-#### Controls
+#### 控制项
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, or Favorite.
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）或最爱（Favorite）。
 
-#### Attributes
+#### 属性
 
-In addition to the standard fan attributes, the fan entity shows the `use_time` attribute.
+除了标准风扇属性外，风扇实体还显示 `use_time` 属性。
 
-#### Number entities
+#### 数字实体（number）
 
-- **Favorite level**: Sets the fan level used in Favorite mode.
+- **最爱等级**：设置最爱（Favorite）模式下使用的风扇等级。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **TVOC**: Shows the measured concentration of total volatile organic compounds (TVOC). Enabled by default.
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **TVOC**：显示测得的总挥发性有机化合物（TVOC）浓度。默认启用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
 
-#### Select entities
+#### 选择实体（select）
 
-- **LED brightness**: Sets the brightness of the display: Bright, Dim, or Off.
+- **LED 亮度**：设置显示屏的亮度：明亮（Bright）、昏暗（Dim）或关闭（Off）。
 
 ### Air Purifier V3
 
-Supported model ID: `zhimi.airpurifier.v3`.
+支持的型号 ID：`zhimi.airpurifier.v3`。
 
-#### Controls
+#### 控制项
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, Favorite, Idle, Medium, High, or Strong.
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）、最爱（Favorite）、待机（Idle）、中速（Medium）、高速（High）或强力（Strong）。
 
-#### Attributes
+#### 属性
 
-In addition to the standard fan attributes, the fan entity shows these attributes.
+除了标准风扇属性外，风扇实体还显示以下属性。
 
 - `sleep_time`
 - `sleep_mode_learn_count`
@@ -706,489 +705,488 @@ In addition to the standard fan attributes, the fan entity shows these attribute
 - `use_time`
 - `button_pressed`
 
-#### Sensor entities
+#### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Illuminance**: Shows the measured light level. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Purify volume**: Shows the total volume of purified air, in cubic meters. Disabled by default.
-- **Second motor speed**: Shows the current speed of the second motor, in rpm. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **照度**：显示测得的光照强度。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **净化量**：显示净化空气的总体积（立方米）。默认禁用。
+- **第二电机转速**：显示第二电机的当前转速（rpm）。默认启用。
+- **使用时长**：显示设备总使用时长。默认禁用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **LED**: Turns the LED on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **LED**：打开或关闭 LED。
 
-### Air Purifier 4 and 4 Pro
+### Air Purifier 4 和 4 Pro
 
-Supported model IDs:
+支持的型号 ID：
 
 - `zhimi.airp.mb5`
 - `zhimi.airp.vb4`
 
-These models use the newer MiOT communication protocol.
+这些型号使用较新的 MiOT 通信协议。
 
-#### Controls
+#### 控制项
 
-- Turn the air purifier on or off.
-- Select a preset mode: Auto, Silent, Favorite, or Fan.
+- 打开或关闭空气净化器。
+- 选择预设模式：自动（Auto）、静音（Silent）、最爱（Favorite）或风扇（Fan）。
 
-#### Attributes
+#### 属性
 
-In addition to the standard fan attributes, the fan entity shows the `use_time` attribute.
+除了标准风扇属性外，风扇实体还显示 `use_time` 属性。
 
-#### Number entities
+#### 数字实体（number）
 
-- **Fan level**: Sets the fan level used in Fan mode, from 1 to 3.
-- **Favorite level**: Sets the fan level used in Favorite mode.
+- **风扇等级**：设置风扇（Fan）模式下使用的风扇等级，范围为 1 到 3。
+- **最爱等级**：设置最爱（Favorite）模式下使用的风扇等级。
 
-#### Select entities
+#### 选择实体（select）
 
-- **LED brightness**: Sets the brightness of the display: Bright, Dim, or Off.
+- **LED 亮度**：设置显示屏的亮度：明亮（Bright）、昏暗（Dim）或关闭（Off）。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter lifetime remaining**: Shows the remaining filter life, in days. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **PM10**: Shows the measured PM10 concentration. Available on the Air Purifier 4 Pro only. Enabled by default.
-- **Purify volume**: Shows the total volume of purified air, in cubic meters. Disabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
+- **滤芯剩余寿命**：以百分比显示滤芯剩余寿命。默认启用。
+- **滤芯剩余使用天数**：以天数显示滤芯剩余寿命。默认启用。
+- **滤芯使用时长**：显示滤芯已使用的时长（小时）。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **电机转速**：显示当前电机转速（rpm）。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **PM10**：显示测得的 PM10 浓度。仅在 Air Purifier 4 Pro 上可用。默认启用。
+- **净化量**：显示净化空气的总体积（立方米）。默认禁用。
+- **温度**：显示测得的温度。默认启用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **Ionizer**: Turns the negative ion generator on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **负离子发生器**：打开或关闭负离子发生器。
 
 ### Air Fresh A1
+支持的型号 ID：`dmaker.airfresh.a1`。
 
-Supported model ID: `dmaker.airfresh.a1`.
+#### 控制项
 
-#### Controls
+- 打开或关闭设备。
+- 选择预设模式：自动、睡眠或收藏。
 
-- Turn the device on or off.
-- Select a preset mode: Auto, Sleep, or Favorite.
+#### 二进制传感器实体
 
-#### Binary sensor entities
+- **辅助加热状态**：显示加热器当前是否开启。
 
-- **Auxiliary heat status**: Shows whether the heater is currently on.
+#### 按钮实体
 
-#### Button entities
+- **重置滤尘器**：重置滤尘器的剩余寿命和使用时长。
 
-- **Reset dust filter**: Resets the remaining life and usage of the dust filter.
+#### 传感器实体
 
-#### Sensor entities
+- **二氧化碳**：显示测得的二氧化碳浓度，单位为 ppm。默认启用。
+- **滤尘器剩余寿命**：以百分比显示滤尘器的剩余寿命。默认启用。
+- **滤尘器剩余寿命天数**：以天数显示滤尘器的剩余寿命。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **温度**：显示测得的室外温度。默认启用。
+- **控制转速**：显示当前电机转速，单位为 rpm。默认启用。
+- **收藏模式转速**：显示收藏模式下使用的电机转速，单位为 rpm。默认启用。
 
-- **Carbon dioxide**: Shows the measured carbon dioxide concentration, in ppm. Enabled by default.
-- **Dust filter life remaining**: Shows the remaining dust filter life, as a percentage. Enabled by default.
-- **Dust filter lifetime remaining days**: Shows the remaining dust filter life, in days. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Temperature**: Shows the measured outdoor temperature. Enabled by default.
-- **Control speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **Favorite speed**: Shows the motor speed used in Favorite mode, in rpm. Enabled by default.
+#### 开关实体
 
-#### Switch entities
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **显示屏**：打开或关闭显示屏。
+- **辅助加热**：打开或关闭加热器。
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **Display**: Turns the display on or off.
-- **Auxiliary heat**: Turns the heater on or off.
+### 新风机 VA2
 
-### Air Fresh VA2
+支持的型号 ID：`zhimi.airfresh.va2`。
 
-Supported model ID: `zhimi.airfresh.va2`.
+#### 控制项
 
-#### Controls
+- 打开或关闭设备。
+- 选择预设模式：自动或间歇。
+- 设置风扇转速。
 
-- Turn the device on or off.
-- Select a preset mode: Auto or Interval.
-- Set the fan speed.
+#### 属性
 
-#### Attributes
-
-In addition to the standard fan attributes, the fan entity shows these attributes.
-
-- `use_time`
-- `extra_features`
-
-#### Sensor entities
-
-- **Carbon dioxide**: Shows the measured carbon dioxide concentration, in ppm. Enabled by default.
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
-
-#### Select entities
-
-- **LED brightness**: Sets the brightness of the LEDs: Bright, Dim, or Off.
-
-#### Switch entities
-
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **LED**: Turns the LED on or off.
-
-### Air Fresh VA4
-
-Supported model ID: `zhimi.airfresh.va4`.
-
-#### Controls
-
-- Turn the device on or off.
-- Select a preset mode: Auto or Interval.
-- Set the fan speed.
-
-#### Attributes
-
-In addition to the standard fan attributes, the fan entity shows these attributes.
+除了标准风扇属性外，风扇实体还显示以下属性。
 
 - `use_time`
 - `extra_features`
 
-#### Sensor entities
+#### 传感器实体
 
-- **Carbon dioxide**: Shows the measured carbon dioxide concentration, in ppm. Enabled by default.
-- **Filter life remaining**: Shows the remaining filter life, as a percentage. Enabled by default.
-- **Filter use**: Shows how long the filter has been in use, in hours. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
+- **二氧化碳**：显示测得的二氧化碳浓度，单位为 ppm。默认启用。
+- **滤网剩余寿命**：以百分比显示滤网的剩余寿命。默认启用。
+- **滤网使用时长**：显示滤网已使用的时长，单位为小时。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备的总使用时长。默认禁用。
 
-#### Select entities
+#### 选择实体
 
-- **LED brightness**: Sets the brightness of the LEDs: Bright, Dim, or Off.
+- **LED 亮度**：设置 LED 的亮度：明亮、暗淡或关闭。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **LED**: Turns the LED on or off.
-- **Auxiliary heat**: Turns the heater on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **LED**：打开或关闭 LED。
 
-### Air Fresh T2017
+### 新风机 VA4
 
-Supported model ID: `dmaker.airfresh.t2017`.
+支持的型号 ID：`zhimi.airfresh.va4`。
 
-#### Controls
+#### 控制项
 
-- Turn the device on or off.
-- Select a preset mode: Auto, Sleep, or Favorite.
+- 打开或关闭设备。
+- 选择预设模式：自动或间歇。
+- 设置风扇转速。
 
-#### Binary sensor entities
+#### 属性
 
-- **Auxiliary heat status**: Shows whether the heater is currently on.
+除了标准风扇属性外，风扇实体还显示以下属性。
 
-#### Button entities
+- `use_time`
+- `extra_features`
 
-- **Reset dust filter**: Resets the remaining life and usage of the dust filter.
-- **Reset upper filter**: Resets the remaining life and usage of the upper filter.
+#### 传感器实体
 
-#### Select entities
+- **二氧化碳**：显示测得的二氧化碳浓度，单位为 ppm。默认启用。
+- **滤网剩余寿命**：以百分比显示滤网的剩余寿命。默认启用。
+- **滤网使用时长**：显示滤网已使用的时长，单位为小时。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备的总使用时长。默认禁用。
 
-- **Auxiliary heat level**: Sets the heater level: Low, Medium, or High.
-- **Display orientation**: Sets the orientation of the display: Forward, Left, or Right.
+#### 选择实体
 
-#### Sensor entities
+- **LED 亮度**：设置 LED 的亮度：明亮、暗淡或关闭。
 
-- **Carbon dioxide**: Shows the measured carbon dioxide concentration, in ppm. Enabled by default.
-- **Dust filter life remaining**: Shows the remaining dust filter life, as a percentage. Enabled by default.
-- **Dust filter lifetime remaining days**: Shows the remaining dust filter life, in days. Enabled by default.
-- **Upper filter life remaining**: Shows the remaining upper filter life, as a percentage. Enabled by default.
-- **Upper filter lifetime remaining days**: Shows the remaining upper filter life, in days. Enabled by default.
-- **PM2.5**: Shows the measured PM2.5 concentration. Enabled by default.
-- **Temperature**: Shows the measured outdoor temperature. Enabled by default.
-- **Control speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **Favorite speed**: Shows the motor speed used in Favorite mode, in rpm. Enabled by default.
+#### 开关实体
 
-#### Switch entities
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **LED**：打开或关闭 LED。
+- **辅助加热**：打开或关闭加热器。
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **Display**: Turns the display on or off.
-- **Auxiliary heat**: Turns the heater on or off.
+### 新风机 T2017
 
-### Air Humidifier
+支持的型号 ID：`dmaker.airfresh.t2017`。
 
-Supported model ID: `zhimi.humidifier.v1`.
+#### 控制项
 
-#### Controls
+- 打开或关闭设备。
+- 选择预设模式：自动、睡眠或收藏。
 
-- Turn the humidifier on or off.
-- Select a mode: Silent, Medium, High, or Strong.
-- Set the target humidity from 30% to 80%, in steps of 10%.
+#### 二进制传感器实体
 
-#### Binary sensor entities
+- **辅助加热状态**：显示加热器当前是否开启。
 
-- **Water tank**: Shows whether the water tank is attached.
+#### 按钮实体
 
-#### Select entities
+- **重置滤尘器**：重置滤尘器的剩余寿命和使用时长。
+- **重置上部滤网**：重置上部滤网的剩余寿命和使用时长。
 
-- **LED brightness**: Sets the brightness of the LEDs: Bright, Dim, or Off.
+#### 选择实体
 
-#### Sensor entities
+- **辅助加热档位**：设置加热器档位：低、中或高。
+- **显示屏方向**：设置显示屏的方向：正向、向左或向右。
 
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
-- **Water level**: Shows the water level in the tank, as a percentage. Enabled by default.
+#### 传感器实体
 
-#### Switch entities
+- **二氧化碳**：显示测得的二氧化碳浓度，单位为 ppm。默认启用。
+- **滤尘器剩余寿命**：以百分比显示滤尘器的剩余寿命。默认启用。
+- **滤尘器剩余寿命天数**：以天数显示滤尘器的剩余寿命。默认启用。
+- **上部滤网剩余寿命**：以百分比显示上部滤网的剩余寿命。默认启用。
+- **上部滤网剩余寿命天数**：以天数显示上部滤网的剩余寿命。默认启用。
+- **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
+- **温度**：显示测得的室外温度。默认启用。
+- **控制转速**：显示当前电机转速，单位为 rpm。默认启用。
+- **收藏模式转速**：显示收藏模式下使用的电机转速，单位为 rpm。默认启用。
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
+#### 开关实体
 
-### Air Humidifier CA1
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **显示屏**：打开或关闭显示屏。
+- **辅助加热**：打开或关闭加热器。
 
-Supported model ID: `zhimi.humidifier.ca1`.
+### 加湿器
 
-#### Controls
+支持的型号 ID：`zhimi.humidifier.v1`。
 
-- Turn the humidifier on or off.
-- Select a mode: Silent, Medium, High, or Auto.
-- Set the target humidity from 30% to 80%, in steps of 10%.
+#### 控制项
 
-#### Binary sensor entities
+- 打开或关闭加湿器。
+- 选择模式：静音、中速、高速或强力。
+- 以 10% 为步长，在 30% 到 80% 之间设置目标湿度。
 
-- **Water tank**: Shows whether the water tank is attached.
+#### 二进制传感器实体
 
-#### Select entities
+- **水箱**：显示水箱是否已安装。
 
-- **LED brightness**: Sets the brightness of the LEDs: Bright, Dim, or Off.
+#### 选择实体
 
-#### Sensor entities
+- **LED 亮度**：设置 LED 的亮度：明亮、暗淡或关闭。
 
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
-- **Water level**: Shows the water level in the tank, as a percentage. Enabled by default.
+#### 传感器实体
 
-#### Switch entities
+- **湿度**：显示测得的湿度。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备的总使用时长。默认禁用。
+- **水位**：以百分比显示水箱中的水位。默认启用。
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **Dry mode**: Turns dry mode on or off.
+#### 开关实体
 
-### Air Humidifier CA4
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
 
-Supported model ID: `zhimi.humidifier.ca4`.
+### 加湿器 CA1
 
-#### Controls
+支持的型号 ID：`zhimi.humidifier.ca1`。
 
-- Turn the humidifier on or off.
-- Select a mode: Auto, Low, Mid, or High.
-- Set the target humidity from 30% to 80%.
+#### 控制项
 
-#### Binary sensor entities
+- 打开或关闭加湿器。
+- 选择模式：静音、中速、高速或自动。
+- 以 10% 为步长，在 30% 到 80% 之间设置目标湿度。
 
-- **Water tank**: Shows whether the water tank is attached.
+#### 二进制传感器实体
 
-#### Number entities
+- **水箱**：显示水箱是否已安装。
 
-- **Motor speed**: Sets the motor speed, in rpm.
+#### 选择实体
 
-#### Select entities
+- **LED 亮度**：设置 LED 的亮度：明亮、暗淡或关闭。
 
-- **LED brightness**: Sets the brightness of the LEDs: Bright, Dim, or Off.
+#### 传感器实体
 
-#### Sensor entities
+- **湿度**：显示测得的湿度。默认启用。
+- **电机转速**：显示当前电机转速，单位为 rpm。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备的总使用时长。默认禁用。
+- **水位**：以百分比显示水箱中的水位。默认启用。
 
-- **Actual speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
-- **Water level**: Shows the water level in the tank, as a percentage. Enabled by default.
+#### 开关实体
 
-#### Switch entities
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **干燥模式**：打开或关闭干燥模式。
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **Clean mode**: Turns clean mode on or off.
-- **Dry mode**: Turns dry mode on or off.
+### 加湿器 CA4
+
+支持的型号 ID：`zhimi.humidifier.ca4`。
+
+#### 控制项
+
+- 打开或关闭加湿器。
+- 选择模式：自动、低、中或高。
+- 在 30% 到 80% 之间设置目标湿度。
+
+#### 二进制传感器实体
+
+- **水箱**：显示水箱是否已安装。
+
+#### 数字实体
+
+- **电机转速**：设置电机转速，单位为 rpm。
+
+#### 选择实体
+
+- **LED 亮度**：设置 LED 的亮度：明亮、暗淡或关闭。
+
+#### 传感器实体
+
+- **实际转速**：显示当前电机转速，单位为 rpm。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备的总使用时长。默认禁用。
+- **水位**：以百分比显示水箱中的水位。默认启用。
+
+#### 开关实体
+
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **清洁模式**：打开或关闭清洁模式。
+- **干燥模式**：打开或关闭干燥模式。
 
 {% note %}
-You can only change **Clean mode** and **Motor speed** while the humidifier is on.
+只有在加湿器开启时才能更改**清洁模式**和**电机转速**。
 {% endnote %}
 
-### Air Humidifier CB1
+### 加湿器 CB1
 
-Supported model ID: `zhimi.humidifier.cb1`.
+支持的型号 ID：`zhimi.humidifier.cb1`。
 
-#### Controls
+#### 控制项
 
-- Turn the humidifier on or off.
-- Select a mode: Silent, Medium, High, or Auto.
-- Set the target humidity from 30% to 80%, in steps of 10%.
+- 打开或关闭加湿器。
+- 选择模式：静音、中速、高速或自动。
+- 以 10% 为步长，在 30% 到 80% 之间设置目标湿度。
 
-#### Binary sensor entities
+#### 二进制传感器实体
 
-- **Water tank**: Shows whether the water tank is attached.
+- **水箱**：显示水箱是否已安装。
 
-#### Select entities
+#### 选择实体
 
-- **LED brightness**: Sets the brightness of the LEDs: Bright, Dim, or Off.
+- **LED 亮度**：设置 LED 的亮度：明亮、暗淡或关闭。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Motor speed**: Shows the current motor speed, in rpm. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
-- **Use time**: Shows the total device usage time. Disabled by default.
-- **Water level**: Shows the water level in the tank, as a percentage. Enabled by default.
+- **湿度**：显示测得的湿度。默认启用。
+- **电机转速**：显示当前电机转速，单位为 rpm。默认启用。
+- **温度**：显示测得的温度。默认启用。
+- **使用时长**：显示设备的总使用时长。默认禁用。
+- **水位**：以百分比显示水箱中的水位。默认启用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **Dry mode**: Turns dry mode on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **干燥模式**：打开或关闭干燥模式。
 
-### Air Humidifier JSQ, JSQ1, and MJJSQ
+### 加湿器 JSQ、JSQ1 和 MJJSQ
 
-Supported model IDs:
+支持的型号 ID：
 
 - `deerma.humidifier.jsq`
 - `deerma.humidifier.jsq1`
 - `deerma.humidifier.mjjsq`
 
-#### Controls
+#### 控制项
 
-- Turn the humidifier on or off.
-- Select a mode: Low, Medium, High, or Humidity.
-- Set the target humidity from 30% to 80%.
+- 打开或关闭加湿器。
+- 选择模式：低、中、高或湿度。
+- 在 30% 到 80% 之间设置目标湿度。
 
-#### Binary sensor entities
+#### 二进制传感器实体
 
-- **Water tank**: Shows whether the water tank is attached.
-- **Water tank empty**: Shows whether the water tank is empty.
+- **水箱**：显示水箱是否已安装。
+- **水箱缺水**：显示水箱是否已空。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
+- **湿度**：显示测得的湿度。默认启用。
+- **温度**：显示测得的温度。默认启用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **LED**: Turns the LED on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **LED**：打开或关闭 LED。
 
-### Standing Fan 1X
+### 落地扇 1X
 
-Supported model ID: `dmaker.fan.p5`.
+支持的型号 ID：`dmaker.fan.p5`。
 
-#### Controls
+#### 控制项
 
-- Turn the fan on or off.
-- Select a preset mode: Normal or Nature.
-- Turn oscillation on or off.
+- 打开或关闭风扇。
+- 选择预设模式：正常或自然风。
+- 打开或关闭摆头。
 
-#### Number entities
+#### 数字实体
 
-- **Delay off countdown**: Sets a timer, in minutes, after which the fan turns off.
-- **Oscillation angle**: Sets the oscillation angle, in degrees.
+- **定时关闭倒计时**：设置一个以分钟为单位的定时器，到时后风扇将关闭。
+- **摆头角度**：设置摆头角度，单位为度。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **LED**: Turns the LED on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **LED**：打开或关闭 LED。
 
-### Standing Fan
+### 落地扇
 
-Supported model IDs:
+支持的型号 ID：
 
 - `zhimi.fan.za1`
 - `zhimi.fan.za3`
 - `zhimi.fan.za4`
 - `zhimi.fan.sa1`
 
-#### Controls
+#### 控制项
 
-- Turn the fan on or off.
-- Select a preset mode: Normal or Nature.
-- Turn oscillation on or off.
+- 打开或关闭风扇。
+- 选择预设模式：正常或自然风。
+- 打开或关闭摆头。
 
-#### Number entities
+#### 数字实体
 
-- **Delay off countdown**: Sets a timer, in minutes, after which the fan turns off.
-- **Oscillation angle**: Sets the oscillation angle, in degrees.
+- **定时关闭倒计时**：设置一个以分钟为单位的定时器，到时后风扇将关闭。
+- **摆头角度**：设置摆头角度，单位为度。
 
-#### Select entities
+#### 选择实体
 
-- **LED brightness**: Sets the brightness of the LEDs: Bright, Dim, or Off.
+- **LED 亮度**：设置 LED 的亮度：明亮、暗淡或关闭。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
 
-### DC Pedestal Fan
+### 直流落地扇
 
-Supported model IDs:
+支持的型号 ID：
 
 - `zhimi.fan.v2`
 - `zhimi.fan.v3`
 
-#### Controls
+#### 控制项
 
-- Turn the fan on or off.
-- Select a preset mode: Normal or Nature.
-- Turn oscillation on or off.
+- 打开或关闭风扇。
+- 选择预设模式：正常或自然风。
+- 打开或关闭摆头。
 
-#### Number entities
+#### 数字实体
 
-- **Delay off countdown**: Sets a timer, in minutes, after which the fan turns off.
-- **Oscillation angle**: Sets the oscillation angle, in degrees.
+- **定时关闭倒计时**：设置一个以分钟为单位的定时器，到时后风扇将关闭。
+- **摆头角度**：设置摆头角度，单位为度。
 
-#### Select entities
+#### 选择实体
 
-- **LED brightness**: Sets the brightness of the LEDs: Bright, Dim, or Off.
+- **LED 亮度**：设置 LED 的亮度：明亮、暗淡或关闭。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Battery**: Shows the battery level, as a percentage. Enabled by default.
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
+- **电池**：以百分比显示电池电量。默认启用。
+- **湿度**：显示测得的湿度。默认启用。
+- **温度**：显示测得的温度。默认启用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
 
-### Standing Fan 1C
+### 落地扇 1C
 
-Supported model ID: `dmaker.fan.1c`.
+支持的型号 ID：`dmaker.fan.1c`。
 
-#### Controls
+#### 控制项
 
-- Turn the fan on or off.
-- Select a preset mode: Normal or Nature.
-- Turn oscillation on or off.
+- 打开或关闭风扇。
+- 选择预设模式：正常或自然风。
+- 打开或关闭摆头。
 
-#### Number entities
+#### 数字实体
 
-- **Delay off countdown**: Sets a timer, in minutes, after which the fan turns off.
+- **定时关闭倒计时**：设置一个以分钟为单位的定时器，到时后风扇将关闭。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **LED**: Turns the LED on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **LED**：打开或关闭 LED。
 
-### Tower Fan/Standing Fan 2/Standing Fan 2 Pro/Standing Fan Pro
+### 塔扇/落地扇 2/落地扇 2 Pro/落地扇 Pro
 
-Supported model IDs:
+支持的型号 ID：
 
 - `dmaker.fan.p9`
 - `dmaker.fan.p10`
@@ -1196,78 +1194,77 @@ Supported model IDs:
 - `dmaker.fan.p18`
 - `dmaker.fan.p33`
 
-#### Controls
+#### 控制项
 
-- Turn the fan on or off.
-- Select a preset mode: Normal or Nature.
-- Turn oscillation on or off.
+- 打开或关闭风扇。
+- 选择预设模式：正常或自然风。
+- 打开或关闭摆头。
 
-#### Number entities
+#### 数字实体
 
-- **Delay off countdown**: Sets a timer, in minutes, after which the fan turns off.
-- **Oscillation angle**: Sets the oscillation angle, in degrees.
+- **定时关闭倒计时**：设置一个以分钟为单位的定时器，到时后风扇将关闭。
+- **摆头角度**：设置摆头角度，单位为度。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **LED**: Turns the LED on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **LED**：打开或关闭 LED。
 
-### Standing Fan 3
+### 落地扇 3
 
-Supported model ID: `zhimi.fan.za5`.
+支持的型号 ID：`zhimi.fan.za5`。
 
-#### Controls
+#### 控制项
 
-- Turn the fan on or off.
-- Select a preset mode: Normal or Nature.
-- Turn oscillation on or off.
+- 打开或关闭风扇。
+- 选择预设模式：正常或自然风。
+- 打开或关闭摆头。
 
-#### Binary sensor entities
+#### 二进制传感器实体
 
-- **Power supply**: Shows whether the power supply is connected.
+- **电源**：显示电源是否已连接。
 
-#### Number entities
+#### 数字实体
 
-- **Delay off countdown**: Sets a timer, in minutes, after which the fan turns off.
-- **LED brightness**: Sets the brightness of the LEDs.
-- **Oscillation angle**: Sets the oscillation angle, in degrees.
+- **定时关闭倒计时**：设置一个以分钟为单位的定时器，到时后风扇将关闭。
+- **LED 亮度**：设置 LED 的亮度。
+- **摆头角度**：设置摆头角度，单位为度。
 
-#### Sensor entities
+#### 传感器实体
 
-- **Humidity**: Shows the measured humidity. Enabled by default.
-- **Temperature**: Shows the measured temperature. Enabled by default.
+- **湿度**：显示测得的湿度。默认启用。
+- **温度**：显示测得的温度。默认启用。
 
-#### Switch entities
+#### 开关实体
 
-- **Buzzer**: Turns the buzzer on or off.
-- **Child lock**: Turns the child lock on or off.
-- **Ionizer**: Turns the ionizer on or off.
+- **蜂鸣器**：打开或关闭蜂鸣器。
+- **童锁**：打开或关闭童锁。
+- **负离子发生器**：打开或关闭负离子发生器。
 
-### Actions
+### 动作
 
-These devices support the standard [humidifier](/integrations/humidifier/) and [fan](/integrations/fan/) actions, such as `humidifier.set_humidity`, `humidifier.set_mode`, `fan.set_percentage`, and `fan.set_preset_mode`. To act on a specific device, target its entity.
+这些设备支持标准的[加湿器](/integrations/humidifier/)和[风扇](/integrations/fan/)动作，例如 `humidifier.set_humidity`、`humidifier.set_mode`、`fan.set_percentage` 和 `fan.set_preset_mode`。要对特定设备执行操作，请将其实体作为目标。
 
-The integration also adds Xiaomi-specific actions for air purifiers, such as **Fan reset filter** and **Fan set extra features**. For the full list, see [Actions](#list-of-actions).
+该集成还为空气净化器添加了小米专属动作，例如**风扇重置滤网**和**风扇设置额外功能**。完整列表请参见[动作](#list-of-actions)。
 
-## Xiaomi Air Quality Monitor
+## 小米空气质量检测仪
+Home Assistant 会显示您的小米（Xiaomi Mi）空气质量监测仪（PM2.5）所测量的空气质量。
 
-Home Assistant shows the air quality measured by your Xiaomi Mi Air Quality Monitor (PM2.5).
+- **空气质量**：显示空气质量指数（AQI）。
+  其属性显示电源状态、充电状态、电池电量、时钟显示、夜间模式及其时间表，以及传感器状态。
 
-- **Air quality**: Shows the air quality index (AQI).
-  Its attributes show the power state, charging state, battery level, display clock, night mode and its schedule, and sensor state.
+根据型号不同，单独的空气质量实体还会提供 PM2.5、PM10、二氧化碳、二氧化碳当量、总挥发性有机化合物（TVOC）、温度和湿度的读数。
 
-Depending on the model, a separate air quality entity also provides readings for PM2.5, PM10, carbon dioxide, carbon dioxide equivalent, total volatile organic compounds (TVOC), temperature, and humidity.
+## 小米红外遥控器
 
-## Xiaomi IR Remote
+小米红外遥控器（`ChuangmiIr`）需要手动进行 YAML 配置。
+它可以让您向其他设备发送红外命令。
 
-The Xiaomi IR Remote (`ChuangmiIr`) requires manual YAML configuration.
-It lets you send infrared commands to other devices.
+### 配置遥控器
 
-### Configure the remote
-
-To configure the remote, add its IP address and access token to your {% term "`configuration.yaml`" %} file.
-For instructions on finding the access token, refer to [Retrieving the access token](#retrieving-the-access-token).
+要配置遥控器，请将其 IP 地址和访问令牌添加到您的 {% term "`configuration.yaml`" %} 文件中。
+有关查找访问令牌的说明，请参阅[获取访问令牌](#retrieving-the-access-token)。
 
 ```yaml
 remote:
@@ -1278,41 +1275,41 @@ remote:
 
 {% configuration %}
 host:
-  description: The IP address of your remote.
+  description: 遥控器的 IP 地址。
   required: true
   type: string
 token:
-  description: The access token of your remote.
+  description: 遥控器的访问令牌。
   required: true
   type: string
 name:
-  description: The name of your remote.
+  description: 遥控器的名称。
   required: false
   type: string
 slot:
-  description: The slot used to store learned commands.
+  description: 用于存储已学习命令的插槽。
   required: false
   type: integer
   default: 1
 timeout:
-  description: The time in seconds to wait while learning a command.
+  description: 学习命令时等待的时间（秒）。
   required: false
   type: integer
   default: 10
 commands:
-  description: A list of commands
+  description: 命令列表
   required: false
   type: map
   keys:
     command:
-      description: A list of commands in the [raw](#raw-commands) or [Pronto hex](#pronto-hex-codes) format.
+      description: [raw](#raw-commands) 或 [Pronto hex](#pronto-hex-codes) 格式的命令列表。
       required: true
       type: list
 {% endconfiguration %}
 
-### Create reusable commands
+### 创建可复用的命令
 
-Define named commands when you want to reuse them in scripts or dashboard controls.
+当您想在脚本或仪表盘控件中复用命令时，可以定义命名命令。
 
 ```yaml
 remote:
@@ -1332,9 +1329,9 @@ remote:
           - pronto:pronto_hex:[optional_repeat]
 ```
 
-### Send commands from a dashboard
+### 从仪表盘发送命令
 
-You can add a named command to a dashboard as an entity button.
+您可以将命名命令作为实体按钮添加到仪表盘中。
 
 ```yaml
 type: entity-button
@@ -1354,7 +1351,7 @@ icon: "mdi:radiator"
 name: Activate Towel Heater
 ```
 
-You can also use named commands in a script.
+您也可以在脚本中使用命名命令。
 
 {% example %}
 script: |
@@ -1377,68 +1374,68 @@ script: |
               - "read_bad_poem"
 {% endexample %}
 
-### Command formats
+### 命令格式
 
-The Xiaomi IR Remote supports raw and Pronto hex command formats.
+小米红外遥控器支持 raw 和 Pronto hex 命令格式。
 
-#### Raw commands
+#### Raw 命令
 
-A raw command is learned with the [Remote learn command](/actions/xiaomi_miio.remote_learn_command/) action.
+raw 命令通过[遥控器学习命令](/actions/xiaomi_miio.remote_learn_command/)动作进行学习。
 
-The following is an example raw command:
+以下是一个 raw 命令示例：
 
 ```bash
 raw:Z6UFANEAAAAjAQAAAwkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQIAE=
 ```
 
-You can add the frequency as the last parameter:
+您可以将频率作为最后一个参数添加：
 
 ```bash
 raw:Z6UFANEAAAAjAQAAAwkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQIAE=:38400
 ```
 
-#### Pronto hex codes
+#### Pronto hex 码
 
-A Pronto hex code is often supplied by the device manufacturer.
+Pronto hex 码通常由设备制造商提供。
 
-The following is an example Pronto hex command:
+以下是一个 Pronto hex 命令示例：
 
 ```bash
 pronto:0000 006C 0022 0002 015B 00AD 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0041 0016 0041 0016 0041 0016 0041 0016 0041 0016 0041 0016 0041 0016 0016 0016 0016 0016 0041 0016 0016 0016 0041 0016 0016 0016 0016 0016 0016 0016 0016 0016 0041 0016 0016 0016 0041 0016 0016 0016 0041 0016 0041 0016 0041 0016 0041 0016 0623 015B 0057 0016 0E6E
 ```
 
-You can add the number of repeats as the last parameter when required by the device:
+当设备需要时，您可以将重复次数作为最后一个参数添加：
 
 ```bash
 pronto:0000 006C 0022 0002 015B 00AD 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0016 0041 0016 0041 0016 0041 0016 0041 0016 0041 0016 0041 0016 0041 0016 0016 0016 0016 0016 0041 0016 0016 0016 0041 0016 0016 0016 0016 0016 0016 0016 0016 0016 0041 0016 0016 0016 0041 0016 0016 0016 0041 0016 0041 0016 0041 0016 0041 0016 0623 015B 0057 0016 0E6E:2
 ```
 
-The following Xiaomi IR Remote models are identified by their model IDs:
+以下小米红外遥控器型号可通过其型号 ID 识别：
 
 - `chuangmi.ir.v2`
 - `chuangmi.remote.h102a03`
 - `chuangmi.remote.v2`
 - `chuangmi.remote.h102c01`
 
-Pronto hex codes work only with `chuangmi.ir.v2`.
+Pronto hex 码仅适用于 `chuangmi.ir.v2`。
 
-### Available actions
+### 可用动作
 
-The Xiaomi IR Remote registers a generic `remote.send_command` action, along with Xiaomi-specific actions for learning commands and controlling the remote's LED.
+小米红外遥控器注册了一个通用的 `remote.send_command` 动作，以及用于学习命令和控制遥控器 LED 的小米专属动作。
 
 #### `remote.send_command`
 
-Use this action to send a named command or a command in one of the [supported formats](#command-formats).
+使用此动作发送命名命令或[支持的格式](#command-formats)之一的命令。
 
-To learn a new command, use the **Remote learn command** action. After learning, the base64 string is shown as a notification in Overview, where you can copy it. Commands learned to the same slot can still be sent using [`remote.send_command`](/actions/remote.send_command/) even if they are overwritten.
+要学习新命令，请使用**遥控器学习命令**动作。学习完成后，base64 字符串会作为通知显示在“概览”中，您可以在那里复制它。学习到同一插槽的命令即使被覆盖，仍然可以使用 [`remote.send_command`](/actions/remote.send_command/) 发送。
 
-For the full list of actions this integration adds, see [Actions](#list-of-actions).
+有关此集成添加的动作的完整列表，请参阅[动作](#list-of-actions)。
 
-## Xiaomi Mi Robot Vacuum
+## 小米扫地机器人
 
-The Xiaomi Home integration lets you control your [Xiaomi Mi Robot Vacuum](https://www.mi.com/roomrobot/).
+小米 Home 集成可让您控制您的[小米扫地机器人](https://www.mi.com/roomrobot/)。
 
-The vacuum supports these actions:
+该扫地机器人支持以下动作：
 
 - `start`
 - `pause`
@@ -1447,62 +1444,62 @@ The vacuum supports these actions:
 - `locate`
 - `clean_spot`
 - `set_fan_speed`
-  Fan speeds: `Silent`, `Standard`, `Medium`, `Turbo` and `Gentle` (exclusively for mopping).
+  风速：`Silent`、`Standard`、`Medium`、`Turbo` 和 `Gentle`（仅适用于拖地模式）。
 - `xiaomi_clean_zone`
 - `xiaomi_clean_segment`
 - `xiaomi_goto`
-- `remote_control_*` (of your robot)
+- `remote_control_*`（控制您的机器人）
 
-### Actions
+### 动作
 
-In addition to all of the actions provided by the [vacuum](/integrations/vacuum/) integration (`start`, `pause`, `stop`, `return_to_base`, `locate`, `set_fan_speed`, and `send_command`), this integration adds Xiaomi-specific actions to clean zones and segments, send the robot to a coordinate, and remote control the robot. For the full list, see [Actions](#list-of-actions).
+除了 [vacuum](/integrations/vacuum/) 集成提供的所有动作（`start`、`pause`、`stop`、`return_to_base`、`locate`、`set_fan_speed` 和 `send_command`）之外，此集成还添加了小米专属动作，用于清理区域和分区、将机器人发送到指定坐标以及远程控制机器人。完整列表请参阅[动作](#list-of-actions)。
 
-### Button entities
+### 按钮实体
 
-- **Reset main brush**: Resets the remaining life of the main brush.
-- **Reset side brush**: Resets the remaining life of the side brush.
-- **Reset filter**: Resets the remaining life of the filter.
-- **Reset sensor dirty**: Resets the remaining time until the sensors need cleaning.
+- **重置主刷**：重置主刷的剩余寿命。
+- **重置边刷**：重置边刷的剩余寿命。
+- **重置滤网**：重置滤网的剩余寿命。
+- **重置传感器脏污**：重置传感器需要清洁前的剩余时间。
 
-### Sensor entities
+### 传感器实体
 
-- **Battery**: Shows the battery level, in percent. Enabled by default.
-- **Current clean area**: Shows the area cleaned during the current cleaning run, in square meters. When the vacuum is not cleaning, shows the same value as **Last clean area**. Enabled by default.
-- **Current clean duration**: Shows the duration of the current cleaning run. When the vacuum is not cleaning, shows the same value as **Last clean duration**. Enabled by default.
-- **DnD start**: Shows when the next Do Not Disturb period starts. Disabled by default.
-- **DnD end**: Shows when the current or next Do Not Disturb period ends. Disabled by default.
-- **Filter remaining**: Shows the remaining filter life. Enabled by default.
-- **Last clean area**: Shows the area cleaned during the last cleaning run, in square meters. Enabled by default.
-- **Last clean duration**: Shows the duration of the last cleaning run. Enabled by default.
-- **Last clean end**: Shows when the last cleaning run ended. Enabled by default.
-- **Last clean start**: Shows when the last cleaning run started. Enabled by default.
-- **Main brush remaining**: Shows the remaining main brush life. Enabled by default.
-- **Side brush remaining**: Shows the remaining side brush life. Enabled by default.
-- **Sensor dirty remaining**: Shows the remaining time until the sensors need cleaning. Enabled by default.
-- **Total clean area**: Shows the total area cleaned, in square meters. Disabled by default.
-- **Total clean count**: Shows the total number of cleaning runs. Disabled by default.
-- **Total duration**: Shows the total cleaning time. Disabled by default.
-- **Total dust collection count**: Shows the total number of dust collections. Disabled by default.
+- **电池**：以百分比显示电池电量。默认启用。
+- **当前清扫面积**：显示当前清扫运行中已清扫的面积，单位为平方米。当扫地机器人未在清扫时，显示与**上次清扫面积**相同的值。默认启用。
+- **当前清扫时长**：显示当前清扫运行的时长。当扫地机器人未在清扫时，显示与**上次清扫时长**相同的值。默认启用。
+- **勿扰开始**：显示下一个勿扰时段的开始时间。默认禁用。
+- **勿扰结束**：显示当前或下一个勿扰时段的结束时间。默认禁用。
+- **滤网剩余**：显示滤网的剩余寿命。默认启用。
+- **上次清扫面积**：显示上次清扫运行中已清扫的面积，单位为平方米。默认启用。
+- **上次清扫时长**：显示上次清扫运行的时长。默认启用。
+- **上次清扫结束**：显示上次清扫运行的结束时间。默认启用。
+- **上次清扫开始**：显示上次清扫运行的开始时间。默认启用。
+- **主刷剩余**：显示主刷的剩余寿命。默认启用。
+- **边刷剩余**：显示边刷的剩余寿命。默认启用。
+- **传感器脏污剩余**：显示传感器需要清洁前的剩余时间。默认启用。
+- **总清扫面积**：显示已清扫的总面积，单位为平方米。默认禁用。
+- **总清扫次数**：显示清扫运行的总次数。默认禁用。
+- **总时长**：显示总清扫时间。默认禁用。
+- **总集尘次数**：显示集尘的总次数。默认禁用。
 
-### Binary sensor entities
+### 二进制传感器实体
 
-Binary sensor entities are only available for vacuums with a mop.
+二进制传感器实体仅适用于带拖地功能的扫地机器人。
 
-- **Water box attached**: Shows whether the water box is attached. Enabled by default.
-  On models with a separate mop, an additional **Mop attached** entity shows whether the mop is attached.
-- **Water shortage**: Shows whether the water box is low on water. Enabled by default.
+- **水箱已安装**：显示水箱是否已安装。默认启用。
+  在带独立拖布的型号上，额外的**拖布已安装**实体会显示拖布是否已安装。
+- **缺水**：显示水箱是否缺水。默认启用。
 
-### Attributes
+### 属性
 
-In addition to the standard [vacuum](/integrations/vacuum/) attributes, the vacuum entity shows these attributes:
+除了标准的 [vacuum](/integrations/vacuum/) 属性之外，扫地机器人实体还显示以下属性：
 
-- `status`: The current status reported by the vacuum.
-- `error`: The current error, if the vacuum reports one.
-- `timers`: The cleaning timers set on the vacuum, if any.
+- `status`：扫地机器人报告的当前状态。
+- `error`：当前错误（如果扫地机器人报告了错误）。
+- `timers`：扫地机器人上设置的清扫定时器（如果有）。
 
-### Cleaning a specific room
+### 清扫特定房间
 
-Use [`vacuum.send_command`](/integrations/vacuum/) to clean a specific room:
+使用 [`vacuum.send_command`](/integrations/vacuum/) 清扫特定房间：
 
 {% example %}
 script: |
@@ -1519,16 +1516,16 @@ script: |
               - 18
 {% endexample %}
 
-The `params` value specifies a room number.
-To clean multiple rooms, provide a list of room numbers, such as 17 and 18.
-For instructions on finding valid room numbers and the rooms they map to, refer to [Retrieving room numbers](#retrieving-room-numbers).
+`params` 值指定房间编号。
+要清扫多个房间，请提供房间编号列表，例如 17 和 18。
+有关查找有效房间编号及其对应房间的说明，请参阅[获取房间编号](#retrieving-room-numbers)。
 
-### Resetting maintenance hours
+### 重置维护时长
 
-The vacuum entity stores the remaining time before its brushes, filter, and sensors need maintenance in the `main_brush_left`, `side_brush_left`, `filter_left`, and `sensor_dirty_left` attributes.
-The values are measured in hours.
-After cleaning or replacing a part, use [`vacuum.send_command`](/integrations/vacuum/) to reset its maintenance hours.
-This example resets the main brush:
+扫地机器人实体将主刷、边刷、滤网和传感器需要维护前的剩余时间存储在 `main_brush_left`、`side_brush_left`、`filter_left` 和 `sensor_dirty_left` 属性中。
+这些值以小时为单位。
+在清洁或更换部件后，使用 [`vacuum.send_command`](/integrations/vacuum/) 重置其维护时长。
+此示例重置主刷：
 
 {% example %}
 script: |
@@ -1545,30 +1542,30 @@ script: |
               - "main_brush_work_time"
 {% endexample %}
 
-The `reset_consumable` command supports these `params` values:
+`reset_consumable` 命令支持以下 `params` 值：
 
 - `main_brush_work_time`
 - `side_brush_work_time`
 - `filter_work_time`
 - `sensor_dirty_time`
 
-### Retrieve zone cleaning coordinates
+### 获取区域清扫坐标
 
-#### Using FloleVac (Android)
+#### 使用 FloleVac（Android）
 
-1. Download [FloleVac](https://play.google.com/store/apps/details?id=de.flole.xiaomi).
-2. Sign in with your Xiaomi Home account.
-3. Open the map while connected to the same network as your vacuum.
-4. Select **Zone cleanup**, then draw a box around the area you want to clean.
-5. Press and hold **Cleanup** to copy the zone coordinates to your clipboard.
+1. 下载 [FloleVac](https://play.google.com/store/apps/details?id=de.flole.xiaomi)。
+2. 使用您的小米 Home 账户登录。
+3. 在与扫地机器人连接到同一网络的情况下打开地图。
+4. 选择**区域清扫**，然后在要清扫的区域周围画一个框。
+5. 长按**清扫**将区域坐标复制到剪贴板。
 
-#### Using RoboRock Control Center (requires Valetudo firmware)
+#### 使用 RoboRock Control Center（需要 Valetudo 固件）
 
-[RoboRock Control Center](https://github.com/LazyT/rrcc) supports rooted and non-rooted vacuums and can work locally without the cloud.
-If you install [Valetudo](https://github.com/Hypfer/Valetudo) firmware on a rooted vacuum, you can connect to it with SSH and enable MQTT and map functions.
+[RoboRock Control Center](https://github.com/LazyT/rrcc) 支持 root 和未 root 的扫地机器人，并且可以在没有云端的情况下本地工作。
+如果您在已 root 的扫地机器人上安装 [Valetudo](https://github.com/Hypfer/Valetudo) 固件，则可以通过 SSH 连接到它并启用 MQTT 和地图功能。
 
-Use the map editor to find the coordinates for zone cleaning.
-This example cleans a zone:
+使用地图编辑器查找区域清扫的坐标。
+此示例清扫一个区域：
 
 {% example %}
 script: |
@@ -1589,94 +1586,94 @@ script: |
                 - 1
 {% endexample %}
 
-### Retrieving room numbers
+### 获取房间编号
 
-Use the Miio command-line tool to retrieve room numbers:
+使用 Miio 命令行工具获取房间编号：
 
 ```bash
 miiocli roborockvacuum --ip <ip of the vacuum> --token <your vacuum token> get_room_mapping
 ```
 
-The command returns room numbers and their user-defined names as `(number, name)` pairs.
-You can also test the `clean_segment` action with a number to identify the room it cleans.
+该命令以 `(number, name)` 对的形式返回房间编号及其用户定义的名称。
+您也可以使用编号测试 `clean_segment` 动作，以识别它清扫的房间。
 
-The vacuum appears to use numbers 1 through 15 for its initial room segmentation.
-Numbers 16 and above appear to be rooms created by manual edits.
+扫地机器人似乎使用编号 1 到 15 进行初始房间分区。
+编号 16 及以上似乎是手动编辑创建的房间。
 
-## Xiaomi Philips Light
+## 小米飞利浦灯具
 
-The Xiaomi Home light platform allows you to control the state of your Xiaomi Philips LED Ball Lamp, Xiaomi Philips Zhirui LED Bulb E14 Candle Lamp, Xiaomi Philips Zhirui Downlight, Xiaomi Philips LED Ceiling Lamp, Xiaomi Philips Eyecare Lamp 2, Xiaomi Philips Moonlight Bedside Lamp and Philips Zhirui Desk Lamp.
+小米 Home 灯光平台允许您控制小米飞利浦 LED 球泡灯、小米飞利浦智睿 LED E14 蜡烛灯泡、小米飞利浦智睿筒灯、小米飞利浦 LED 吸顶灯、小米飞利浦护眼灯 2、小米飞利浦月光床头灯和飞利浦智睿台灯的状态。
 
-### Features
+### 功能
 
-#### Philips LED Ball Lamp, Philips Zhirui LED Candle Lamp and Philips Zhirui Downlight
+#### 飞利浦 LED 球泡灯、飞利浦智睿 LED 蜡烛灯和飞利浦智睿筒灯
 
-Supported model IDs:
+支持的型号 ID：
 
 - `philips.light.bulb`
 - `philips.light.candle`
 - `philips.light.candle2`
 - `philips.light.downlight`
 
-##### Controls
+##### 控制项
 
-- Turn the light on or off.
-- Set the brightness.
-- Set the color temperature from about 3000 K to 5700 K.
-- Select a fixed scene: 1, 2, 3, or 4.
-- Turn the light off after a delay, in seconds.
+- 打开或关闭灯光。
+- 设置亮度。
+- 设置色温，范围约为 3000 K 到 5700 K。
+- 选择固定场景：1、2、3 或 4。
+- 延迟一段时间（秒）后关闭灯光。
 
-##### Attributes
+##### 属性
 
-In addition to the standard light attributes, the light entity shows these attributes.
+除了标准的灯光属性之外，灯光实体还显示以下属性。
 
 - `scene`
 - `delayed_turn_off`
 
-#### Philips LED Ceiling Lamp
+#### 飞利浦 LED 吸顶灯
 
-Supported model IDs:
+支持的型号 ID：
 
 - `philips.light.ceiling`
 - `philips.light.zyceiling`
 
-##### Controls
+##### 控制项
 
-- Turn the light on or off.
-- Set the brightness.
-- Set the color temperature from about 2700 K to 5700 K.
-- Select a fixed scene: 1, 2, 3, or 4.
-- Turn the light off after a delay, in seconds.
+- 打开或关闭灯光。
+- 设置亮度。
+- 设置色温，范围约为 2700 K 到 5700 K。
+- 选择固定场景：1、2、3 或 4。
+- 延迟一段时间（秒）后关闭灯光。
 
-##### Attributes
+##### 属性
 
-In addition to the standard light attributes, the light entity shows these attributes.
+除了标准的灯光属性之外，灯光实体还显示以下属性。
 
 - `scene`
 - `delayed_turn_off`
 - `night_light_mode`
 - `automatic_color_temperature`
 
-#### Philips Eyecare Smart Lamp 2
+#### 飞利浦智睿护眼灯 2
 
-Supported model ID: `philips.light.sread1`.
+支持的型号 ID：`philips.light.sread1`。
 
-This lamp has two light entities: the eyecare light and the ambient light.
+此灯有两个灯光实体：护眼灯和氛围灯。
 
-##### Controls
+##### 控制项
 
-- Turn the eyecare light on or off.
-- Turn the ambient light on or off.
-- Set the brightness of each light.
-- Select a fixed scene: 1, 2, 3, or 4.
-- Turn night light mode on or off.
-- Turn the eyecare light off after a delay, in seconds.
-- Turn the eye fatigue reminder on or off.
-- Turn eyecare mode on or off.
+- 打开或关闭护眼灯。
+- 打开或关闭氛围灯。
+- 设置每个灯的亮度。
+- 选择固定场景：1、2、3 或 4。
+- 打开或关闭夜灯模式。
+- 延迟一段时间（秒）后关闭护眼灯。
+- 打开或关闭眼疲劳提醒。
+- 打开或关闭护眼模式。
 
-##### Attributes
+##### 属性
 
-In addition to the standard light attributes, the eyecare light entity shows these attributes.
+除了标准的灯光属性之外，护眼灯实体还显示以下属性。
 
 - `scene`
 - `delayed_turn_off`
@@ -1684,42 +1681,42 @@ In addition to the standard light attributes, the eyecare light entity shows the
 - `reminder`
 - `eyecare_mode`
 
-#### Philips Zhirui Desk Lamp
+#### 飞利浦智睿台灯
 
-Supported model IDs:
+支持的型号 ID：
 
 - `philips.light.mono1`
 - `philips.light.hbulb`
 
-##### Controls
+##### 控制项
 
-- Turn the light on or off.
-- Set the brightness.
-- Select a fixed scene: 1, 2, 3, or 4.
-- Turn the light off after a delay, in seconds.
+- 打开或关闭灯光。
+- 设置亮度。
+- 选择固定场景：1、2、3 或 4。
+- 延迟一段时间（秒）后关闭灯光。
 
-##### Attributes
+##### 属性
 
-In addition to the standard light attributes, the light entity shows these attributes.
+除了标准的灯光属性之外，灯光实体还显示以下属性。
 
 - `scene`
 - `delayed_turn_off`
 
-#### Philips Moonlight Bedside Lamp
+#### 飞利浦月光床头灯
 
-Supported model ID: `philips.light.moonlight`.
+支持的型号 ID：`philips.light.moonlight`。
 
-##### Controls
+##### 控制项
 
-- Turn the light on or off.
-- Set the brightness.
-- Set the color.
-- Set the color temperature from about 1700 K to 6500 K.
-- Select a fixed scene: 1, 2, 3, 4, 5, or 6.
+- 打开或关闭灯光。
+- 设置亮度。
+- 设置颜色。
+- 设置色温，范围约为 1700 K 到 6500 K。
+- 选择固定场景：1、2、3、4、5 或 6。
 
-##### Attributes
+##### 属性
 
-In addition to the standard light attributes, the light entity shows these attributes.
+除了标准的灯光属性之外，灯光实体还显示以下属性。
 
 - `scene`
 - `sleep_assistant`
@@ -1728,19 +1725,18 @@ In addition to the standard light attributes, the light entity shows these attri
 - `band_sleep`
 - `band`
 
-### Actions
+### 动作
 
-This integration adds actions to set a fixed scene, schedule a delayed turn off, and, on the Philips Eyecare Smart Lamp 2, toggle the reminder, night light, and eyecare modes. For the full list, see [Actions](#list-of-actions).
+此集成添加了设置固定场景、安排延迟关灯的动作，以及在飞利浦智睿护眼灯 2 上切换提醒、夜灯和护眼模式的动作。完整列表请参阅[动作](#list-of-actions)。
 
-## Xiaomi Smart Wi-Fi Socket and Smart Power Strip
+## 小米智能 Wi-Fi 插座和智能插线板
+小米家庭（Xiaomi Home）开关平台可让您控制小米智能 Wi-Fi 插座、小米智能插线板和小米创米插头 V1。
 
-The Xiaomi Home switch platform lets you control your Xiaomi Smart Wi-Fi Socket, Xiaomi Smart Power Strip, and Xiaomi Chuangmi Plug V1.
+### 功能
 
-### Features
+#### 小米智能 Wi-Fi 插座
 
-#### Xiaomi Smart Wi-Fi Socket
-
-Supported model IDs:
+支持的型号 ID：
 
 - `chuangmi.plug.m1`
 - `chuangmi.plug.m3`
@@ -1748,183 +1744,183 @@ Supported model IDs:
 - `chuangmi.plug.hmi205`
 - `chuangmi.plug.hmi206`
 
-##### Controls
+##### 控制
 
-- Turn the socket on or off.
+- 打开或关闭插座。
 
-##### Attributes
+##### 属性
 
-In addition to the standard switch attributes, the switch entity shows these attributes.
+除了标准开关属性之外，该开关实体还会显示以下属性。
 
 - `model`
 - `temperature`
 
-#### Xiaomi Chuangmi Plug V1
+#### 小米创米插头 V1
 
-Supported model IDs:
+支持的型号 ID：
 
 - `chuangmi.plug.v1`
 - `chuangmi.plug.v3`
 - `chuangmi.plug.hmi208`
 
-##### Controls
+##### 控制
 
-- Turn the plug on or off.
-- Turn the USB port on or off.
+- 打开或关闭插头。
+- 打开或关闭 USB 端口。
 
-##### Attributes
+##### 属性
 
-In addition to the standard switch attributes, the switch entities show these attributes.
+除了标准开关属性之外，这些开关实体还会显示以下属性。
 
 - `model`
 - `temperature`
 
-#### Xiaomi Smart Power Strip
+#### 小米智能插线板
 
-Supported model IDs:
+支持的型号 ID：
 
 - `qmi.powerstrip.v1`
 - `zimi.powerstrip.v2`
 
-##### Controls
+##### 控制
 
-- Turn the power strip on or off.
-- Turn the Wi-Fi LED on or off.
-- Set the power price, from 0 to 999.
-- Set the power mode to Green or Normal. Only available on the `qmi.powerstrip.v1`.
+- 打开或关闭插线板。
+- 打开或关闭 Wi-Fi 指示灯。
+- 设置电价，范围为 0 到 999。
+- 将电源模式设置为绿色（Green）或普通（Normal）。仅在 `qmi.powerstrip.v1` 上可用。
 
-##### Attributes
+##### 属性
 
-In addition to the standard switch attributes, the switch entity shows these attributes.
+除了标准开关属性之外，该开关实体还会显示以下属性。
 
 - `model`
 - `temperature`
 - `load_power`
 
-On the `qmi.powerstrip.v1`, it also shows the `power_mode` attribute.
+在 `qmi.powerstrip.v1` 上，它还会显示 `power_mode` 属性。
 
-#### Xiaomi Air Conditioning Companion V3
+#### 小米空调伴侣 V3
 
-Supported model ID: `lumi.acpartner.v3`.
-You cannot control the socket on `lumi.acpartner.v1` and `lumi.acpartner.v2`.
+支持的型号 ID：`lumi.acpartner.v3`。
+您无法控制 `lumi.acpartner.v1` 和 `lumi.acpartner.v2` 上的插座。
 
-##### Controls
+##### 控制
 
-- Turn the socket on or off.
+- 打开或关闭插座。
 
-##### Attributes
+##### 属性
 
-In addition to the standard switch attributes, the switch entity shows these attributes.
+除了标准开关属性之外，该开关实体还会显示以下属性。
 
 - `model`
 - `load_power`
 
-### Actions
+### 动作
 
-This integration adds actions to toggle the Wi-Fi LED and, on supported power strips, set the power mode and power price. For the full list, see [Actions](#list-of-actions).
+此集成添加了用于切换 Wi-Fi 指示灯的动作，并在支持的插线板上设置电源模式和电价。完整列表请参见[动作](#list-of-actions)。
 
 {% include integrations/actions.md %}
 
-## Retrieving the access token
+## 获取访问令牌
 
-Only retrieve an access token if you are setting up a device manually or configuring a Xiaomi Mi Wi-Fi Repeater 2 or Xiaomi IR Remote in {% term "`configuration.yaml`" %}.
-For other devices, sign in to your Xiaomi Home account during setup so Home Assistant can retrieve the token automatically.
+只有在手动设置设备，或在 {% term "`configuration.yaml`" %} 中配置小米 Mi Wi-Fi 中继器 2 或小米红外遥控器时，才需要获取访问令牌（access token）。
+对于其他设备，请在设置过程中登录您的小米家庭账户，以便 Home Assistant 自动获取令牌。
 
 ### Xiaomi Cloud Tokens Extractor
 
-The community-maintained [Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) can retrieve tokens for devices connected to your Xiaomi account.
-The project provides a Windows executable and Python source code for other platforms.
-To run the source code:
+由社区维护的 [Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) 可以检索连接到您小米账户的设备的令牌。
+该项目为 Windows 提供可执行文件，并为其他平台提供 Python 源代码。
+要运行源代码：
 
-1. Install the requirements:
+1. 安装依赖项：
 
 ```bash
 pip3 install pycryptodome pybase64 requests
 ```
 
-2. Run the script:
+2. 运行脚本：
 
 ```bash
 python3 token_extractor.py
 ```
 
-3. Enter the email address or username, password, and region for your Xiaomi account.
-4. The script lists the devices connected to the account with their IP addresses and access tokens.
+3. 输入您小米账户的电子邮件地址或用户名、密码以及所在区域。
+4. 脚本会列出连接到该账户的设备及其 IP 地址和访问令牌。
 
-### Retrieving a gateway access token using Xiaomi Home
+### 使用小米家庭获取网关访问令牌
 
-1. Install the Xiaomi Home app and sign in to your account.
-2. Set the region to **Chinese mainland**.
-3. Select your gateway, then select the three dots menu {% icon "mdi:dots-vertical" %}.
-4. Select **About**.
-5. Repeatedly select the version number at the bottom of the page to enable developer mode.
-6. On Android, select **Hub info**, then find the `token` value in the JSON text.
-   On iOS, select the fourth option from the top.
-
-{% note %}
-If you need tokens for multiple devices, the Xiaomi Home app might show a token that does not work with a device.
-Use the [Xiaomi Cloud Tokens Extractor](#xiaomi-cloud-tokens-extractor) instead.
-{% endnote %}
-
-### Retrieving an access token with the Get Mi Home Devices Token app
-
-On Windows or macOS, you can use [Get MiHome devices token](https://github.com/Maxmudjon/Get_MiHome_devices_token/releases) to retrieve an access token.
-Download the file for your operating system, enter your sign-in details, and follow the app's instructions.
-
-### Other ways to retrieve an access token
+1. 安装小米家庭（Xiaomi Home）应用并登录您的账户。
+2. 将区域设置为**中国大陆**。
+3. 选择您的网关，然后选择三点菜单 {% icon "mdi:dots-vertical" %}。
+4. 选择**关于**。
+5. 反复点击页面底部的版本号以启用开发者模式。
+6. 在 Android 上，选择**Hub info**，然后在 JSON 文本中找到 `token` 值。
+   在 iOS 上，选择从上往下第四个选项。
 
 {% note %}
-
-These methods rely on old Mi Home app versions and have not been verified with current versions.
-Try the [Xiaomi Cloud Tokens Extractor](#xiaomi-cloud-tokens-extractor) first.
-
-Use these methods only if the token extractor is not suitable for your device.
-
-After you reset the Wi-Fi settings of a Xiaomi robot vacuum, it generates a new access token.
-
-These methods require the Xiaomi Home app, not the Roborock app.
-
-The access token contains 32 hexadecimal characters.
-
+如果您需要多个设备的令牌，小米家庭应用可能会显示一个对该设备无效的令牌。
+请改用 [Xiaomi Cloud Tokens Extractor](#xiaomi-cloud-tokens-extractor)。
 {% endnote %}
 
-#### Android (not rooted)
+### 使用 Get Mi Home Devices Token 应用获取访问令牌
+
+在 Windows 或 macOS 上，您可以使用 [Get MiHome devices token](https://github.com/Maxmudjon/Get_MiHome_devices_token/releases) 来获取访问令牌。
+下载适用于您操作系统的文件，输入您的登录信息，然后按照应用的说明操作。
+
+### 其他获取访问令牌的方法
 
 {% note %}
-This method uses Mi Home version `5.4.49`, which was last verified in December 2019.
+
+这些方法依赖于旧版本的米家（Mi Home）应用，尚未在当前版本上验证。
+请先尝试 [Xiaomi Cloud Tokens Extractor](#xiaomi-cloud-tokens-extractor)。
+
+仅当令牌提取器不适用于您的设备时，才使用这些方法。
+
+重置小米扫地机器人的 Wi-Fi 设置后，它会生成一个新的访问令牌。
+
+这些方法需要使用小米家庭应用，而不是 Roborock 应用。
+
+访问令牌包含 32 个十六进制字符。
+
 {% endnote %}
 
-1. Set up your vacuum in the current version of the Xiaomi Home app.
-2. If the vacuum is already set up, reset its Wi-Fi settings to generate a new access token.
-3. Install Mi Home version `5.4.49` and locate a text file in the `Smarthome/logs` folder.
-4. Search the files for `token` to find the 32-character access token.
+#### Android（未 root）
 
-#### Linux and rooted Android
+{% note %}
+此方法使用米家 `5.4.49` 版本，最后一次验证是在 2019 年 12 月。
+{% endnote %}
 
-1. Set up your vacuum in the current version of the Xiaomi Home app.
-2. Assign the vacuum a static IP address in your router.
-3. Install Mi Home version `5.4.54` on your rooted Android device and sign in.
-   You cannot install two Mi Home versions at the same time.
-4. Use the same server region that you used to set up the vacuum.
-5. Connect to the device with `adb shell` and become root.
-6. Run `grep -R '"token"' /data/data/com.xiaomi.smarthome` to find the access token.
+1. 在当前版本的小米家庭应用中设置您的扫地机器人。
+2. 如果扫地机器人已经设置过，请重置其 Wi-Fi 设置以生成新的访问令牌。
+3. 安装米家 `5.4.49` 版本，并在 `Smarthome/logs` 文件夹中找到一个文本文件。
+4. 在文件中搜索 `token`，以找到 32 个字符的访问令牌。
+
+#### Linux 和已 root 的 Android
+
+1. 在当前版本的小米家庭应用中设置您的扫地机器人。
+2. 在路由器中为扫地机器人分配一个静态 IP 地址。
+3. 在已 root 的 Android 设备上安装米家 `5.4.54` 版本并登录。
+   您无法同时安装两个米家版本。
+4. 使用与设置扫地机器人时相同的服务器区域。
+5. 使用 `adb shell` 连接到设备并获取 root 权限。
+6. 运行 `grep -R '"token"' /data/data/com.xiaomi.smarthome` 以查找访问令牌。
 
 #### iOS
 
-1. Set up the vacuum in the Xiaomi Home app.
-   Select the region used to set up the vacuum, as product names vary by region.
-2. Create an unencrypted backup of your iPhone using iTunes.
-   On macOS 10.15 and later, use Finder instead.
-3. Install [iBackup Viewer](https://www.imactools.com/iphonebackupviewer/), open it, and open your backup.
-4. Open the "Raw Data" module.
-5. Navigate to `com.xiaomi.mihome`.
-6. Search for a file named like `123456789_mihome.sqlite`.
-   Do not use `_mihome.sqlite`.
-   The file is usually in the `Documents` folder.
-7. Save the file to your computer.
-8. Install [DB Browser for SQLite](https://sqlitebrowser.org/), open it, then open the `.sqlite` file.
-9. Select the **Execute SQL** tab.
-10. Run the query for your device type:
+1. 在小米家庭应用中设置扫地机器人。
+   选择设置扫地机器人时所用的区域，因为产品名称因区域而异。
+2. 使用 iTunes 创建 iPhone 的未加密备份。
+   在 macOS 10.15 及更高版本上，请改用访达（Finder）。
+3. 安装 [iBackup Viewer](https://www.imactools.com/iphonebackupviewer/)，打开它并打开您的备份。
+4. 打开“Raw Data”模块。
+5. 导航到 `com.xiaomi.mihome`。
+6. 搜索名为类似 `123456789_mihome.sqlite` 的文件。
+   不要使用 `_mihome.sqlite`。
+   该文件通常位于 `Documents` 文件夹中。
+7. 将该文件保存到您的电脑上。
+8. 安装 [DB Browser for SQLite](https://sqlitebrowser.org/)，打开它，然后打开该 `.sqlite` 文件。
+9. 选择 **Execute SQL** 选项卡。
+10. 针对您的设备类型运行查询：
 
     ```sql
     -- Retrieve the token for a vacuum
@@ -1937,41 +1933,41 @@ This method uses Mi Home version `5.4.49`, which was last verified in December 2
     SELECT ZTOKEN FROM ZDEVICE WHERE ZMODEL LIKE "%plug%"
     ```
 
-11. Copy the returned 96-digit hexadecimal string.
-12. Run this command in a terminal:
+11. 复制返回的 96 位十六进制字符串。
+12. 在终端中运行以下命令：
 
     ```bash
     echo '0: <YOUR HEXADECIMAL STRING>' | xxd -r -p | openssl enc -d -aes-128-ecb -nopad -nosalt -K 00000000000000000000000000000000
     ```
 
-13. Use the resulting 32-character string as the access token.
+13. 将生成的 32 个字符的字符串用作访问令牌。
 
 #### Bluestacks
 
-1. Set up the vacuum in the Xiaomi Home app, using the region selected when you set up the vacuum.
-2. Install [BlueStacks](https://www.bluestacks.com).
-3. Install [Mi Home version 5.4.49](https://www.apkmirror.com/apk/xiaomi-inc/mihome/mihome-5-4-49-release/) in BlueStacks and sign in to synchronize your devices.
-4. In the **More Apps** menu, open **File Manager**.
-5. Select **Explore**, then navigate to `sdcard/SmartHome/logs/plug_DeviceManager`.
-6. Select **Export to Windows**, then export one or more files to your local disk.
-7. Search the exported files for `"token":"<yourTokenHere>"`.
+1. 在小米家庭应用中设置扫地机器人，使用设置扫地机器人时所选择的区域。
+2. 安装 [BlueStacks](https://www.bluestacks.com)。
+3. 在 BlueStacks 中安装 [米家 5.4.49 版本](https://www.apkmirror.com/apk/xiaomi-inc/mihome/mihome-5-4-49-release/) 并登录以同步您的设备。
+4. 在**More Apps**菜单中，打开**File Manager**。
+5. 选择**Explore**，然后导航到 `sdcard/SmartHome/logs/plug_DeviceManager`。
+6. 选择**Export to Windows**，然后将一个或多个文件导出到本地磁盘。
+7. 在导出的文件中搜索 `"token":"<yourTokenHere>"`。
 
-#### Miio command line tool
+#### Miio 命令行工具
 
-Use Miio before connecting the vacuum to the Xiaomi Home app.
-If the vacuum is already paired, remove it from the app and join the ad hoc Wi-Fi network created by the vacuum.
-Otherwise, the command might return `???` instead of the access token.
+在将扫地机器人连接到小米家庭应用之前使用 Miio。
+如果扫地机器人已经配对，请将其从应用中移除，并加入扫地机器人创建的 ad hoc Wi-Fi 网络。
+否则，该命令可能会返回 `???` 而不是访问令牌。
 
-To discover devices on the current network, run:
+要发现当前网络上的设备，请运行：
 
 ```bash
 npx miio discover
 ```
 
-The command lists devices connected to the same network as your computer.
-Allow a few minutes for all devices to respond.
+该命令会列出与您的计算机连接到同一网络的设备。
+请等待几分钟，让所有设备响应。
 
-The command displays each device in this format:
+该命令以以下格式显示每个设备：
 
 ```text
 Device ID: 48765421
@@ -1981,9 +1977,9 @@ Token: token-as-hex-here via auto-token
 Support: At least basic
 ```
 
-The output includes:
+输出包括：
 
-- `Device ID`: The unique identifier of the device. It does not change if you reset the device.
-- `Model ID`: The model ID, when it can be identified.
-- `Address`: The device's IP address.
-- `Token`: The access token, or `???` if the command cannot determine it automatically.
+- `Device ID`：设备的唯一标识符。重置设备后它不会改变。
+- `Model ID`：型号 ID（如果可以识别）。
+- `Address`：设备的 IP 地址。
+- `Token`：访问令牌，如果命令无法自动确定，则为 `???`。

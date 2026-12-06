@@ -1,79 +1,79 @@
 ---
-description: Instructions on how to integrate a LG webOS TV within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 LG webOS 电视的说明。
 ha_release: 0.18
 ha_domain: webostv
 ---
 
-The **LG webOS TV** {% term integration %} allows you to control a [LG](https://www.lg.com/) webOS TV.
+**LG webOS TV** {% term integration %} 集成允许您控制 [LG](https://www.lg.com/) webOS 电视。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Media player](/integrations/media_player/)
-- [Notifications](/integrations/notify/)
-- [Switch](/integrations/switch/)
+- [媒体播放器](/integrations/media_player/)
+- [通知](/integrations/notify/)
+- [开关](/integrations/switch/)
 
-To begin with enable *LG Connect Apps* feature in *Network* settings of the TV.
+首先，请在电视的 *网络* 设置中启用 *LG Connect Apps* 功能。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The Hostname or IP address of your TV. You can find it in your router."
+    description: "电视的主机名或 IP 地址。您可以在路由器中找到它。"
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options:
+该集成提供以下配置选项：
 
 {% configuration_basic %}
 Sources:
-  description: It is possible to select which sources will be available to the media player. When the TV is powered on press the **CONFIGURE** button in the {% term integration %} card and select the sources to enable. If you don't select any source the media player will offer all of the sources of the TV.
+  description: 可以选择哪些信号源可供媒体播放器使用。当电视开机后，点击 {% term integration %} 卡片中的 **CONFIGURE** 按钮，并选择要启用的信号源。如果您未选择任何信号源，媒体播放器将提供电视的所有信号源。
 {% endconfiguration_basic %}
 
-## Supported devices
+## 支持的设备
 
-LG webOS TV devices running webOS 2.0 and above.
+运行 webOS 2.0 及以上版本的 LG webOS TV 设备。
 
-## Supported functionality
+## 支持的功能
 
-The **LG webOS TV** integration provides the following entities.
+**LG webOS TV** 集成提供以下实体。
 
-### Media players
+### 媒体播放器
 
 - **TV media player**
-  - **Description**: Controls your TV. Use it to turn the TV off, change the volume, switch the source or channel, and control playback.
-  - **Remarks**: This entity takes the name of your TV.
+  - **描述**：控制您的电视。使用它可以关闭电视、调节音量、切换信号源或频道，以及控制播放。
+  - **备注**：此实体使用您电视的名称。
 
-### Switches
+### 开关
 
-- **Screen** (disabled by default)
-  - **Description**: Turns off the TV screen while the TV keeps running, so you can keep listening to the sound. Turn the switch back on to show the picture again. You have to [enable this entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) before you can use it.
-  - **Remarks**: This entity is unavailable when the TV is off, even if the TV media player remains available (for example, because you use the [**TV turn on requested**](/triggers/webostv.turn_on/) trigger). Not all TVs support turning the screen on or off. If your TV doesn't support it, you'll see an error the first time you use the switch, and the entity becomes unavailable from then on.
+- **Screen**（默认禁用）
+  - **描述**：在电视保持运行的情况下关闭电视屏幕，这样您可以继续收听声音。重新打开该开关即可再次显示画面。您必须先[启用此实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才能使用它。
+  - **备注**：当电视关闭时，此实体不可用，即使电视媒体播放器仍然可用（例如，因为您使用了 [**TV turn on requested**](/triggers/webostv.turn_on/) 触发器）。并非所有电视都支持打开或关闭屏幕。如果您的电视不支持，第一次使用该开关时会看到错误，此后该实体将变为不可用。
 
 {% include integrations/triggers.md %}
 
-### Turning on the TV from Home Assistant
+### 从 Home Assistant 打开电视
 
-To turn on your TV from Home Assistant, you need to create an automation using the [TV turn on requested](/triggers/webostv.turn_on/) trigger. Without this automation, the TV appears as unavailable when it is off.
+要从 Home Assistant 打开电视，您需要使用 [TV turn on requested](/triggers/webostv.turn_on/) 触发器创建一个自动化。如果没有此自动化，电视在关闭时会显示为不可用。
 
-If you want to use an automation to turn on an LG webOS TV, install an {% term integration %} such as [HDMI-CEC](/integrations/hdmi_cec/) or [Wake-on-LAN](/integrations/wake_on_lan/). They provide an action that can power on the TV.
+如果您想使用自动化来打开 LG webOS 电视，请安装一个 {% term integration %}，例如 [HDMI-CEC](/integrations/hdmi_cec/) 或 [Wake-on-LAN](/integrations/wake_on_lan/)。它们提供了可以为电视开机的动作。
 
-A common setup for webOS 3.0 and higher is to use Wake-on-LAN. For this to work, your TV should be connected to your network through Ethernet instead of wireless, and you should enable **LG Connect Apps** in the TV network settings, or **Mobile App** in the general settings on older models. The exact setting name can vary by model and webOS version.
+对于 webOS 3.0 及更高版本，常见的设置是使用 Wake-on-LAN。为此，您的电视应通过以太网而非无线方式连接到网络，并且您应在电视网络设置中启用 **LG Connect Apps**，或在旧型号的常规设置中启用 **Mobile App**。确切的设置名称可能因型号和 webOS 版本而异。
 
 {% important %}
-This usually only works if the TV is connected to the same network. Routing the Wake-on-LAN packet to a different subnet requires special configuration on your router or may not be possible.
+这通常仅在电视连接到同一网络时才有效。将 Wake-on-LAN 数据包路由到不同的子网需要在路由器上进行特殊配置，或者可能无法实现。
 {% endimportant %}
 
 {% include integrations/actions.md %}
 
-## Notifications
+## 通知
 
-The `notify` platform allows you to send notifications to an LG webOS TV. Each TV gets its own action, named after the TV, such as `notify.livingroom_tv`. The action name selects which TV receives the notification, so you don't target an entity. You can override the icon for individual notifications by providing a path to an alternative icon image.
+`notify` 平台允许您向 LG webOS 电视发送通知。每台电视都有自己的动作，以电视命名，例如 `notify.livingroom_tv`。动作名称决定哪台电视接收通知，因此您无需指定实体。您可以通过提供替代图标图片的路径来覆盖单个通知的图标。
 
-This notification action takes the following options:
+此通知动作接受以下选项：
 
-- `message`: The message to display on the TV.
-- `icon`: An optional icon to show with the notification. In YAML, pass it inside the nested `data:` block, as shown in the example below.
+- `message`：要在电视上显示的消息。
+- `icon`：随通知一起显示的可选图标。在 YAML 中，将其传入嵌套的 `data:` 块中，如下例所示。
 
 ```yaml
 automation:
@@ -91,29 +91,29 @@ automation:
 ```
 
 {% important %}
-The icon has to be a local file accessible by Home Assistant, not a web URL. The icon does not need to be accessible by the TV. The integration sends the icon to the TV encoded inside the notification message.
+图标必须是 Home Assistant 可以访问的本地文件，而不是网络 URL。图标不需要电视可以访问。集成会将图标编码在通知消息中发送给电视。
 {% endimportant %}
 
-## Data updates
+## 数据更新
 
-LG webOS TV devices are automatically pushing data to Home Assistant.
+LG webOS TV 设备会自动向 Home Assistant 推送数据。
 
-## Switching source with automation
+## 通过自动化切换信号源
 
-Imagine you want your LG TV to automatically switch to a specific source when it turns on. Below is a simple automation example that launches `YouTube` after the TV is switched on.
-It leverages `select_source` action from the [Media player](/integrations/media_player/) integration to launch a specific app installed on your LG TV.
+假设您希望 LG 电视在开机时自动切换到特定信号源。下面是一个简单的自动化示例，它在电视开机后启动 `YouTube`。
+它利用 [媒体播放器](/integrations/media_player/) 集成的 `select_source` 动作来启动安装在 LG 电视上的特定应用。
 
-To find available sources for your TV
+要查找电视可用的信号源
 
-1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
-2. Find your TV's media_player entity.
-3. Look for the `source_list` attribute which contains all available sources.
+1. 前往 {% my tools_states title="**Settings** > **Tools** > **States**" %}。
+2. 找到您电视的 media_player 实体。
+3. 查找包含所有可用信号源的 `source_list` 属性。
 
 {% tip %}
-Source list example: `source_list: ARD Mediathek, Apps, HDMI 1, Home Dashboard, JBL Bar 1300, Media Player, Netflix, Prime Video, Public Value, Spotify - Music and Podcasts, Timer, Web Browser, YouTube, ZDFmediathek`
+信号源列表示例：`source_list: ARD Mediathek, Apps, HDMI 1, Home Dashboard, JBL Bar 1300, Media Player, Netflix, Prime Video, Public Value, Spotify - Music and Podcasts, Timer, Web Browser, YouTube, ZDFmediathek`
 {% endtip %}
 
-The automation can be created entirely through the Home Assistant UI. When setting it up, you'll only need to manually enter the source name (for example, "YouTube") in the action configuration. Below is the YAML code generated as a result:
+自动化可以完全通过 Home Assistant 用户界面创建。在设置时，您只需在动作配置中手动输入信号源名称（例如 "YouTube"）。以下是生成的 YAML 代码：
 
 ```yml
 alias: Switch TV source to YouTube by Default
@@ -135,13 +135,13 @@ actions:
 mode: single
 ```
 
-## Change channel through play_media action
+## 通过 play_media 动作切换频道
 
-The `play_media` action can be used in a script to switch to the specified TV channel. It selects the best matching channel according to the `media_content_id` parameter:
+`play_media` 动作可以在脚本中使用，以切换到指定的电视频道。它会根据 `media_content_id` 参数选择最匹配的频道：
 
- 1. Channel number *(for example, '1' or '6')*
- 2. Exact channel name *(for example, 'France 2' or 'CNN')*
- 3. Substring in channel name *(for example, 'BFM' in 'BFM TV')*
+ 1. 频道号 *（例如 '1' 或 '6'）*
+ 2. 确切的频道名称 *（例如 'France 2' 或 'CNN'）*
+ 3. 频道名称中的子字符串 *（例如 'BFM TV' 中的 'BFM'）*
 
 ```yaml
 # Example action entry in script to switch to channel number 1
@@ -161,36 +161,36 @@ data:
   media_content_type: "channel"
 ```
 
-## Next/Previous buttons
+## 下一个/上一个按钮
 
-The behavior of the next and previous buttons is different depending on the active source:
+下一个和上一个按钮的行为因当前活动的信号源而异：
 
-- if the source is 'LiveTV' (television): next/previous buttons act as channel up/down
-- otherwise: next/previous buttons act as next/previous track
+- 如果信号源为 'LiveTV'（电视）：下一个/上一个按钮用作频道上/下切换
+- 否则：下一个/上一个按钮用作下一个/上一个曲目
 
-## Troubleshooting
+## 故障排除
 
-### Device is not automatically detected
+### 设备未被自动检测到
 
-This integration uses the [SSDP](/integrations/ssdp) integration, which must be enabled for device discovery to work.
+此集成使用 [SSDP](/integrations/ssdp) 集成，必须启用它才能进行设备发现。
 
-### [WakeOnLan](/integrations/wake_on_lan/) does not work
+### [WakeOnLan](/integrations/wake_on_lan/) 不起作用
 
-On newer models (2025+), WakeOnLan may need to be enabled in the TV settings by going to **Settings** > **Support** > **IP control settings** > **Wake on LAN**.
-For other models (2017+) the same settings is under **Settings** > **General** > **Mobile TV On** > **Turn On Via WiFi**, see [these instructions](https://support.quanticapps.com/hc/en-us/articles/115005985729-How-to-turn-on-my-LG-Smart-TV-using-the-App-WebOS-).
+在较新型号（2025 年及以后）上，可能需要在电视设置中启用 WakeOnLan，路径为 **Settings** > **Support** > **IP control settings** > **Wake on LAN**。
+对于其他型号（2017 年及以后），相同的设置位于 **Settings** > **General** > **Mobile TV On** > **Turn On Via WiFi**，请参阅[这些说明](https://support.quanticapps.com/hc/en-us/articles/115005985729-How-to-turn-on-my-LG-Smart-TV-using-the-App-WebOS-)。
 
-### Pairing fails when trying to add the TV
+### 尝试添加电视时配对失败
 
-Make sure to enable *LG Connect Apps* feature in *Network* settings of the TV.
+请确保在电视的 *网络* 设置中启用 *LG Connect Apps* 功能。
 
-## Known limitations
+## 已知限制
 
-- If Home Assistant and your TV are not on the same network, you need to create a firewall rule, which allows a connection on ports 3000 & 3001 with the TCP protocol from Home Assistant to your TV.
-- Most newer TV firmware does not allow passing the `icon` parameter to the `notify` command, the TV will ignore the icon and only display the message.
-- On some TV firmware versions, passing the `icon` parameter to the `notify` command can prevent the notification from being shown.
+- 如果 Home Assistant 和您的电视不在同一网络中，您需要创建一条防火墙规则，允许使用 TCP 协议通过 3000 和 3001 端口从 Home Assistant 连接到您的电视。
+- 大多数较新的电视固件不允许向 `notify` 命令传递 `icon` 参数，电视将忽略图标，仅显示消息。
+- 在某些电视固件版本上，向 `notify` 命令传递 `icon` 参数可能会导致通知无法显示。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to add Tides information to Home Assistant.
+description: 如何将潮汐信息添加到 Home Assistant 的说明。
 ha_release: 0.52
 ha_domain: worldtidesinfo
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **World Tides** {% term integration %} uses details from [World Tides](https://www.worldtides.info/) to provide information about the prediction for the tides for any location in the world.
+**World Tides** {% term integration %} 使用来自 [World Tides](https://www.worldtides.info/) 的详细信息，为世界上任何地点提供潮汐预测信息。
 
-## Setup
+## 设置
 
-Get your API key from your account at [https://www.worldtides.info/](https://www.worldtides.info/).
+在 [https://www.worldtides.info/](https://www.worldtides.info/) 上从您的账户获取 API 密钥。
 
-## Configuration
+## 配置
 
-To use this {% term integration %}, add the following to your {% term "`configuration.yaml`" %} file.
+要使用此 {% term integration %}，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -27,22 +27,22 @@ sensor:
 
 {% configuration %}
 api_key:
-  description: Your API key.
+  description: 您的 API 密钥。
   required: true
   type: string
 name:
-  description: Name to use in the frontend.
+  description: 在前端中使用的名称。
   required: false
   type: string
   default: WorldTidesInfo
 latitude:
-  description: Latitude of the location to display the tides.
+  description: 要显示潮汐的位置的纬度。
   required: false
   type: float
-  default: "The latitude in your `configuration.yaml` file."
+  default: "您的 `configuration.yaml` 文件中的纬度。"
 longitude:
-  description: Longitude of the location to display the tides.
+  description: 要显示潮汐的位置的经度。
   required: false
   type: float
-  default: "The longitude in your `configuration.yaml` file."
+  default: "您的 `configuration.yaml` 文件中的经度。"
 {% endconfiguration %}

@@ -2,656 +2,653 @@
 title: Full Changelog for Home Assistant Core 2023.5
 description: Detailed changelog for the Home Assistant Core 2023.5 release
 ---
+以下是 Home Assistant Core 2023.5 版本中包含的所有更改。
 
-These are all the changes included in the Home Assistant Core 2023.5 release.
+如需更易读的摘要，请参阅：
+[本版本的发布说明博客](/blog/2023/05/03/release-20235/)。
 
-For a summary in a more readable format:
-[Release notes blog for this release](/blog/2023/05/03/release-20235/).
+## 完整变更日志
 
-## Full Changelog
-
-- Add config flow to qBittorrent ([@chrisx8] - [#82560])
-- Bump version to 2023.5.0dev0 ([@frenck] - [#90477])
-- Move ProxmoxEntity to entity.py ([@dougiteixeira] - [#90480])
-- Remove callback decorators where unneeded ([@raman325] - [#90478])
-- Add config-flow to Snapcast ([@luar123] - [#80288])
-- Add reauth to frontier_silicon config flow ([@wlcrs] - [#90443])
-- Add dimmable lights support to niko home control ([@jellenijhof12] - [#90141])
-- Add Landis+Gyr MWh-readings from ultraheat-api ([@vpathuis] - [#89937])
-- Add new control4 helper function ([@nalin29] - [#90234])
-- Make hassfest.dependencies faster with multiprocessing ([@akx] - [#81486])
-- Rename hassfest \_validate_dependencies_exist ([@emontnemery] - [#90503])
-- Add preferred wind speed unit to unit systems ([@emontnemery] - [#90504])
-- Use metric units internally in Accuweather integration ([@bieniu] - [#90444])
-- Add EV charging remote services for BMW/Mini ([@rikroe] - [#88759])
-- Avoid creating a task on callback in owntracks when using mqtt ([@bdraco] - [#90548])
-- Avoid more task creation in the discovery helper ([@bdraco] - [#90552])
-- Move icon constants to entity attributes ([@epenet] - [#90518])
-- Bump PyVicare to 2.25.0 ([@oischinger] - [#90536])
-- Update ruff to v0.0.260 ([@frenck] - [#90566])
-- Add CI timeout to codecov job ([@frenck] - [#90572])
-- Update black to 23.3.0 ([@frenck] - [#90569])
-- Use more meaningful states for snapcast groups and clients ([@luar123] - [#77449])
-- Update sentry-sdk to 1.18.0 ([@frenck] - [#90571])
-- Update orjson to 3.8.9 ([@frenck] - [#90570])
-- Add attachments to simplepush ([@tymm] - [#81033])
-- Ensure numeric sensors have a valid value ([@epenet] - [#85605])
-- Move attribution constants to entity attributes ([@epenet] - [#90519])
-- Use `get_ha_sensor_data` method to update glances sensors ([@engrbm87] - [#83983])
-- Refactor vicare config_flow tests ([@oischinger] - [#90568])
-- Remove unnecessary calls to `async_update_entry` from `async_migrate_entry` ([@emontnemery] - [#90575])
-- Remove some dead code from google_assistant ([@emontnemery] - [#90581])
-- Drop **eq** dunder method from Entity ([@emontnemery] - [#90585])
-- Add ComponentProtocol to improve type checking ([@epenet] - [#90586])
-- Remove xbox_live integration ([@MartinHjelmare] - [#90592])
-- TTS: allow resolving engine and test supported options ([@balloob] - [#90539])
-- Conversation: allow getting agent info ([@balloob] - [#90540])
-- Voice Assistant: improve error handling ([@balloob] - [#90541])
-- Speed up entity filter when there are many glob matchers ([@bdraco] - [#90615])
-- Use webrcvad to detect silence in pipelines ([@synesthesiam] - [#90610])
-- Bump securetar to 2023.3.0 ([@bdraco] - [#90612])
-- Adjust context id variable names in the logbook processor to improve readability ([@bdraco] - [#90617])
-- Use async_timeout instead of asyncio.wait_for ([@starkillerOG] - [#90496])
-- Speed up backups ([@bdraco] - [#90613])
-- Cleanup some duplicate code in recorder statistics ([@bdraco] - [#90549])
-- Fix voice assistant error variable ([@balloob] - [#90658])
-- Rename Android TV to Android Debug Bridge ([@tronikos] - [#90657])
-- Reolink late review comments ([@starkillerOG] - [#90668])
-- Deprecate imap_content_sensor ([@jbouwh] - [#90429])
-- Upgrade dwd_weather_warnings dependency dwdwfsapi to 1.0.6 ([@andarotajo] - [#90683])
-- Add support for Supla garage doors ([@alh84001] - [#90593])
-- Add DHCP discovery to Obihai ([@ejpenney] - [#88984])
-- Add sort list service to Shopping List ([@mib1185] - [#90671])
-- Make service field filter parameters exclusive ([@emontnemery] - [#90728])
-- Remove the LIFX sensor update coordinator ([@Djelibeybi] - [#90740])
-- Run pipeline from audio stream function ([@balloob] - [#90748])
-- Add myself to rest code owners ([@epenet] - [#90770])
-- Add `ms` to units comment for duration sensor device class ([@raman325] - [#90757])
-- Use slots for discovery dataclasses ([@bdraco] - [#90751])
-- Bump sqlalchemy to 2.0.8 ([@bdraco] - [#90756])
-- Preliminary support for Matter cover ([@hidaris] - [#90262])
-- Add core as codeowner for stt integration ([@MartinHjelmare] - [#90777])
-- Use domain constants in rest tests ([@epenet] - [#90765])
-- Rename renault coordinator and base entity ([@epenet] - [#90760])
-- Move legacy stt ([@MartinHjelmare] - [#90776])
-- Prevent legacy device tracker from creating hundreds of executor jobs ([@bdraco] - [#90690])
-- Extract Supla base entity into its own file ([@alh84001] - [#90781])
-- Run prettier on matter fixture ([@emontnemery] - [#90784])
-- Remove legacy services from lock/services.yaml ([@emontnemery] - [#90779])
-- Fix glob expansion for partial prettier run ([@emontnemery] - [#90787])
-- Rework MQTT config merging and adding defaults ([@jbouwh] - [#90529])
-- Bump locationsharinglib to 5.0.0 ([@GuyKh] - [#90790])
-- Remove getattr for Landis+Gyr Heat Meter ([@vpathuis] - [#90637])
-- Update to goodwe v0.2.31 ([@mletenay] - [#90808])
-- Remove myself from vicare codeowners ([@oischinger] - [#90755])
-- Add names to common helper tasks ([@bdraco] - [#90803])
-- Move dwd_weather_warnings constants to separate file ([@andarotajo] - [#90810])
-- Improve type hints in calendar trigger tests ([@epenet] - [#90827])
-- Fix lingering timers in image processing tests ([@epenet] - [#90829])
-- Fix lingering timers in mailbox tests ([@epenet] - [#90830])
-- Improve the HomeKit (de)humidifier min/max humidity handling ([@stackia] - [#90854])
-- Use built-in percentage unit for ISY994 relative humidity ([@shbatm] - [#90863])
-- Fix lingering timers in sensor tests ([@epenet] - [#90856])
-- Allow import of deprecated audioop module ([@emontnemery] - [#90869])
-- Use send_json_auto_id in voice_assistant tests ([@emontnemery] - [#90857])
-- Fix lingering timers in calendar tests ([@epenet] - [#90845])
-- Switch to fnv-hash-fast from fnvhash ([@bdraco] - [#90761])
-- Android TV Remote integration ([@tronikos] - [#89935])
-- Add device name fallback if no hostname in PrusaLink ([@piitaya] - [#90831])
-- Fix lingering timer in device_tracker ([@epenet] - [#90824])
-- Bump xiaomi-ble to 0.17.0 ([@Ernst79] - [#90806])
-- Move enum mapper to own file to prevent circular dependency ([@jesserockz] - [#90890])
-- Move local calendar diagnostics to pytest.mark.freezetime ([@allenporter] - [#90886])
-- Revert "Move local calendar diagnostics to pytest.mark.freezetime" ([@bdraco] - [#90899])
-- Add entity name translations to CO2signal ([@mib1185] - [#90877])
-- Drop unused logger argument for StorageCollection() ([@emontnemery] - [#90913])
-- Rewrite mailbox tests ([@epenet] - [#90906])
-- Remove the coronavirus integration ([@emontnemery] - [#90934])
-- Allow storing other items than untyped `dict` in `StorageCollection` ([@emontnemery] - [#90932])
-- Allow TTS requests to resolve in the background ([@balloob] - [#90944])
-- Update mypy to 1.2.0 ([@cdce8p] - [#90947])
-- Add a pipeline store to voice_assistant ([@emontnemery] - [#90844])
-- Refactor handling of exposed entities for cloud Alexa and Google ([@emontnemery] - [#89877])
-- Add mysql 8.0.32 to the CI ([@bdraco] - [#90898])
-- Bump androidtvremote2 to 0.0.5 ([@tronikos] - [#90922])
-- Improve proxmoxve generic typing ([@cdce8p] - [#90948])
-- Fix lingering timer in cloud ([@epenet] - [#90822])
-- Move plant const to separate file ([@joostlek] - [#91008])
-- Disable lazy discover in xiaomi_miio ([@mrwogu] - [#82601])
-- Filtered values are no longer rounded if values are not changed/calculated ([@dgomes] - [#76164])
-- Android TV Remote: Bump androidtvremote2==0.0.7 ([@tronikos] - [#91001])
-- Handle all three operating modes in Advantage Air climate ([@Bre77] - [#91107])
-- Require a list of entity ids when fetching history ([@bdraco] - [#90992])
-- Switch back to using call_later for the slow entity update warning ([@bdraco] - [#91067])
-- Clarify HomeKit include behavior in the config flow ([@bdraco] - [#91106])
-- Reduce bond fallback polling interval when BPUP is alive ([@bdraco] - [#90871])
-- Convert tasmota discovery callback function to a normal function ([@bdraco] - [#90865])
-- Add names to homekit tasks to better track startup problems ([@bdraco] - [#90802])
-- Reduce creation of MQTT related discovery tasks ([@bdraco] - [#90801])
-- Bump transmission-rpc to 4.1.5 ([@Mic92] - [#91088])
-- Bump homematicip to 1.0.14 ([@hahn-th] - [#91140])
-- Bump Advantage Air to 0.4.2 ([@Bre77] - [#91144])
-- Bump sqlalchemy to 2.0.9 ([@bdraco] - [#91151])
-- Reduce space to store state_attributes and event_data for new MariaDB/MySQL databases ([@bdraco] - [#91150])
-- Reduce overhead of legacy database columns on new installs ([@bdraco] - [#90246])
-- Bump orjson to 3.8.10 ([@bdraco] - [#91132])
-- Voice Assistant: Require sample rate as input ([@balloob] - [#91182])
-- Fix flaky filesize tests ([@epenet] - [#91200])
-- Use tmp_path in recorder tests ([@epenet] - [#91202])
-- Remove incorrect constant usage in test ([@epenet] - [#91198])
-- Remove myself as a codeowner of the LIFX integration ([@Djelibeybi] - [#91143])
-- Fix UniFi client tracker host_name missing ([@Kane610] - [#91188])
-- Bump aioswitcher to 3.3.0 ([@regevbr] - [#91215])
-- Update spotipy to 2.23.0 ([@frenck] - [#91217])
-- Update Pillow to 9.5.0 ([@frenck] - [#91218])
-- Cleanup mqtt CONFIG_SCHEMA_ENTRY ([@jbouwh] - [#90791])
-- Make dataclasses in HA core slotted ([@rlippmann] - [#91208])
-- Voip integration ([@synesthesiam] - [#90945])
-- Fix config entry unload in withings tests ([@epenet] - [#91210])
-- Ensure entry is unloaded in azure event hub tests ([@epenet] - [#91224])
-- Avoid multiple round trips to the database for history API calls ([@bdraco] - [#91193])
-- Call sqlite pragma optimize during periodic cleanup task ([@bdraco] - [#91245])
-- Allow UI configuration of entities exposed to voice_assistant ([@emontnemery] - [#91233])
-- Catch ssl errors in rest ([@mib1185] - [#91074])
-- Add a name to the background service call tasks ([@bdraco] - [#91252])
-- Suppress CancelledError in zwave-js unload ([@epenet] - [#91222])
-- Use tmp_path in tests ([@epenet] - [#91203])
-- Use RestoreSensor in derivative ([@gjohansson-ST] - [#91071])
-- Rename MQTT entry mock and cleanup ([@jbouwh] - [#91223])
-- Run `socket.gethostbyname` in executor in Obihai and Sonos ([@farmio] - [#91190])
-- Update zwave-me-ws version to 0.4.2 ([@lawfulchaos] - [#91068])
-- Add config flow to Brottsplatskartan ([@gjohansson-ST] - [#70233])
-- Bump codecov/codecov-action from 3.1.1 to 3.1.2 (@dependabot - [#91258])
-- Bump hass-nabucasa from 0.63.1 to 0.64.1 ([@ludeeus] - [#91271])
-- Fix Lutron keypad led state always off at startup ([@mikeknoop] - [#91149])
-- Add platform state tests for vesync integration ([@chuckdeal97] - [#90466])
-- Allow multiple instances for OpenAI ([@balloob] - [#90609])
-- Allow None device_class and UOM for mqtt entities ([@jbouwh] - [#91240])
-- Add tests to honeywell ([@mkmer] - [#87209])
-- Preserves config flow information in case of error for SQL ([@dougiteixeira] - [#91142])
-- Support unknown state, position or tilt for template cover ([@jbouwh] - [#91172])
-- Add h264_v4l2m2m codec and profiles to HomeKit cameras ([@shmuelzon] - [#91246])
-- Clean up srp_energy ([@briglx] - [#86822])
-- Make hass test fixture async ([@epenet] - [#91264])
-- Update typing on recorder pool for sqlalchemy 2.0 ([@bdraco] - [#91244])
-- Add pretty printing, key sorting, and better performance to to_json in Jinja ([@depoll] - [#91253])
-- Add certificate status for cloud remote ([@ludeeus] - [#91277])
-- Dockerdev: Improve docker caching layers ([@oliv3r] - [#85186])
-- Update sentry-sdk to 1.19.1 ([@frenck] - [#91310])
-- Update coverage to 7.2.3 ([@frenck] - [#91309])
-- Fix combined translation in Pi-hole strings ([@frenck] - [#91305])
-- Raise HomeAssistant error on failed Spotify service calls ([@frenck] - [#91299])
-- Update debugpy to 1.6.7 ([@frenck] - [#91267])
-- Make auth test fixtures async ([@epenet] - [#91263])
-- Add language util ([@synesthesiam] - [#91290])
-- Add VoIP entities ([@balloob] - [#91320])
-- Pipelines to default to Home Assistant agent ([@balloob] - [#91321])
-- Bump httpx to 0.24.0 and httpcore to 0.17.0 ([@bdraco] - [#91308])
-- Adjust shutdown registration in EntityComponent ([@epenet] - [#90938])
-- Use async_write_ha_state in generic hygrostat ([@frenck] - [#91331])
-- Use async_write_ha_state in tests ([@frenck] - [#91333])
-- Fix race condition in deconz ([@epenet] - [#91328])
-- Fix lingering timers in tts ([@epenet] - [#90834])
-- Move picnic sensor definitions ([@joostlek] - [#91367])
-- Fail CI on lingering timers (part 2) ([@epenet] - [#89976])
-- Avoid task creation when calling schedule_update_ha_state without force update ([@frenck] - [#91352])
-- Warn for unneeded use of async_update_ha_state ([@frenck] - [#91372])
-- Add stt entity ([@MartinHjelmare] - [#91230])
-- Add entity name translations to Picnic ([@joostlek] - [#91362])
-- Add ability to auto-cancel track_time_interval ([@epenet] - [#91381])
-- Bump actions/checkout from 3.5.0 to 3.5.2 (@dependabot - [#91373])
-- Fix incorrect warn of async_update_ha_state use ([@frenck] - [#91387])
-- Rename voice_assistant to assist_pipeline ([@emontnemery] - [#91371])
-- Improve performance of sums in the energy dashboard ([@bdraco] - [#91342])
-- Fix lingering timers in flux_led ([@epenet] - [#91379])
-- ESPHome voice assistant ([@jesserockz] - [#90691])
-- Fix lingering timers in analytics ([@epenet] - [#91363])
-- Fix lingering timer in EntityRegistryDisabledHandler ([@epenet] - [#91376])
-- Support Sonos announcements using websockets ([@jjlawren] - [#91145])
-- Do not allow mqtt lights to set brightness to zero ([@jbouwh] - [#91296])
-- Rename Particulate matter sensors to PM ([@frenck] - [#91384])
-- Allow GET in webhook triggers ([@swiergot] - [#56446])
-- Add webhook trigger allowed_methods/local_only options ([@esev] - [#66494])
-- Bump accuweather to version 0.5.1 ([@bieniu] - [#91412])
-- Remove duplicate webhook test ([@epenet] - [#91420])
-- Delete obsolete lines and add some missing type hints in OpenTherm Gateway integration ([@PatrickGlesner] - [#90530])
-- Add slots to dataclasses in default_config ([@rlippmann] - [#91410])
-- History API entity_id validation ([@flip-dots] - [#90067])
-- Bump yalexs to 1.3.0 ([@bdraco] - [#91431])
-- Add ability to shutdown a Debouncer ([@epenet] - [#91439])
-- Improve performance of tracking time changes ([@bdraco] - [#91433])
-- Use fast path for track_time_change that fires every second ([@bdraco] - [#91432])
-- Ensure recorder always attempts clean shutdown if recorder thread raises ([@bdraco] - [#91261])
-- Remove combined translations in integrations ([@epenet] - [#91337])
-- Update screenshot of featured integrations ([@joostlek] - [#91345])
-- Support marking an assist pipeline as preferred ([@emontnemery] - [#91418])
-- Improve async_track_point_in_time ([@epenet] - [#91451])
-- Improve tests subscribe connection for mqtt status ([@jbouwh] - [#91463])
-- Add option to select list of accepted ssl ciphers in httpx client ([@mib1185] - [#91389])
-- Add ssl_cipher_list option to rest ([@mib1185] - [#91078])
-- Fix error for when column does not exist in query to SQL ([@dougiteixeira] - [#91166])
-- Fix lingering timer in samsungtv ([@epenet] - [#91450])
-- Bump nextdns to version 1.4.0 ([@bieniu] - [#91490])
-- Remove `ozone` state attribute and `ozone` sensors from Accuweather ([@bieniu] - [#91492])
-- Streamline todoist test fixtures ([@allenporter] - [#91405])
-- Fix lingering timer in buienradar ([@epenet] - [#91378])
-- Automatically retry lost/timed out LIFX requests ([@bdraco] - [#91157])
-- Update pytest to 7.3.1 ([@frenck] - [#91497])
-- Expose ping drop rate Starlink sensor ([@boswelja] - [#91444])
-- Continue recording events until final write ([@bdraco] - [#91260])
-- Add dhcp ip update support to onvif ([@bdraco] - [#91474])
-- Bump aioruuvigateway to 0.1.0 ([@bdraco] - [#91512])
-- Bump TP-Link Omada API to enforce minimum controller version ([@MarkGodwin] - [#91498])
-- Bump bluetooth-data-tools to 0.4.0 ([@bdraco] - [#91442])
-- Use bluetooth data tools for address conversion in esphome ([@bdraco] - [#91443])
-- Add MyPlace support to Advantage Air ([@Bre77] - [#91108])
-- Add Synology Photos support ([@lodesmets] - [#86894])
-- Bump Advantage Air to 0.4.4 ([@Bre77] - [#91147])
-- Add a data model to Advantage Air ([@Bre77] - [#91519])
-- VoIP: Add is active call binary sensor ([@balloob] - [#91486])
-- Add RAPT Bluetooth integration ([@sairon] - [#87872])
-- Remove deprecated set_doorbell_message UniFi Protect service ([@AngellusMortis] - [#91523])
-- ESPHome: Use existing property with generated signal string ([@jesserockz] - [#91525])
-- Prevent combined translations in strings.json ([@epenet] - [#91334])
-- Handle invalidated Plex token ([@jjlawren] - [#91438])
-- Update pyfibaro to 0.7.0 ([@rappenze] - [#91510])
-- Default homekit to listening on all interfaces to match Home Assistant behavior ([@bdraco] - [#91520])
-- Add monessen virtual integration for Intellifire ([@jeeftor] - [#89315])
-- Build protobuf upb wheels ([@bdraco] - [#90812])
-- Enable strict typing of assist_pipeline ([@emontnemery] - [#91529])
-- Fix lingering timer in alert integration ([@epenet] - [#91452])
-- Fix lingering timers in sia tests ([@epenet] - [#91407])
-- Change entity category of IR light setting from control to config ([@krazos] - [#91382])
-- Add core as codeowner to tts ([@MartinHjelmare] - [#91539])
-- Fix incorrect regex in translation script ([@epenet] - [#91536])
-- Update pip constraint to allow for pip 23.1 ([@frenck] - [#91535])
-- SQL strings update db_url ([@gjohansson-ST] - [#91537])
-- Add more rule parsers to onvif ([@bdraco] - [#91533])
-- Update Todoist all day event handling following best practices ([@allenporter] - [#90491])
-- Update cryptography to 40.0.2 ([@frenck] - [#91528])
-- Allow config entries unload action to be coroutine ([@epenet] - [#91531])
-- Don't reload integration for AuthError in Honeywell ([@mkmer] - [#91228])
-- Remove PipelineEvent.as_dict ([@emontnemery] - [#91546])
-- Make it non-optional to implement supported_languages in tts.Provider ([@emontnemery] - [#91347])
-- Add WS API for debugging previous assist_pipeline runs ([@emontnemery] - [#91541])
-- Move legacy tts ([@MartinHjelmare] - [#91538])
-- Allow picking a pipeline for voip devices ([@balloob] - [#91524])
-- Create base TriggerEntity ([@gjohansson-ST] - [#91128])
-- Make tts/stt/conversation optional on pipeline ([@bramkragten] - [#91555])
-- Add WS API to `stt` ([@emontnemery] - [#91329])
-- Bump intents dependency ([@synesthesiam] - [#91556])
-- Add WS API to tts ([@emontnemery] - [#91330])
-- Make Debouncer shutdown async ([@epenet] - [#91542])
-- Fix history stats query using incorrect microseconds ([@bdraco] - [#91250])
-- Remove previously deprecated ISY994 services ([@shbatm] - [#91569])
-- Fix pipeline select ([@bramkragten] - [#91570])
-- Remove duplicate code in update coordinator ([@epenet] - [#91573])
-- ESPHome binary sensor representing assist pipeline running ([@jesserockz] - [#91406])
-- Remove previously deprecated ISY994 YAML support ([@shbatm] - [#91575])
-- ESPHome select for assist pipeline selection ([@jesserockz] - [#91526])
-- VoIP audio queue ([@synesthesiam] - [#91577])
-- Use language util in stt/tts ([@synesthesiam] - [#91521])
-- Use cache to lookup event type ids in logbook ([@bdraco] - [#91576])
-- EasyEnergy: Add two additional sensors to help pick the best hours ([@sstriker] - [#90543])
-- Dynamically size recorder max backlog based on available memory ([@bdraco] - [#90894])
-- Cleanup MQTT platform set up and discovery start ([@jbouwh] - [#91007])
-- Bump hass-nabucasa to 0.65.0 ([@balloob] - [#91565])
-- Improve comment in conversation ([@emontnemery] - [#91595])
-- Remove check on remove deprecated call back for mqtt subscribe ([@jbouwh] - [#91464])
-- Add timestamp to pipeline runs ([@emontnemery] - [#91599])
-- Use the preferred assist pipeline if none was specified ([@emontnemery] - [#91611])
-- Drop language parameter from async_get_pipeline ([@emontnemery] - [#91612])
-- Add ability to shutdown update coordinator ([@epenet] - [#91456])
-- Remove webhook translation file ([@epenet] - [#91616])
-- Add property `supported_languages` to `AbstractConversationAgent` ([@emontnemery] - [#91588])
-- Support both stt entity and legacy providers ([@synesthesiam] - [#91633])
-- Make repairs out of select supervisor issues ([@mdegat01] - [#90893])
-- Add config flow to Workday ([@gjohansson-ST] - [#72558])
-- Add wyoming integration with stt ([@synesthesiam] - [#91579])
-- Add async_get_supported_voices to tts.Provider ([@emontnemery] - [#91649])
-- Refactor LastFM to use shorthand attributes ([@joostlek] - [#91606])
-- Move Steam Entity to separate file ([@joostlek] - [#91630])
-- Make context a mandatory parameter for async_pipeline_from_audio_stream ([@emontnemery] - [#91658])
-- Refactor ZHA ([@dmulcahey] - [#91476])
-- Refactor conversation agent WS API for listing agents ([@emontnemery] - [#91590])
-- Adjust typing of AbstractConversationAgent.supported_languages ([@emontnemery] - [#91648])
-- Add assist_pipeline to default_config ([@emontnemery] - [#91651])
-- Cleanup device handles on ZHA controller shutdown ([@epenet] - [#91591])
-- Add test for WS conversation/agent/info ([@emontnemery] - [#91652])
-- Add test coverage for bluetooth devices being rediscoverable after they go unavailable ([@bdraco] - [#91645])
-- Update bluetooth debug logging for newer bleak ([@bdraco] - [#91643])
-- Add test case for matching the shelly button ([@bdraco] - [#91642])
-- Allow complex schemas for validating WS commands ([@emontnemery] - [#91655])
-- Fix lingering timer in SinopeTechnologiesThermostat ([@epenet] - [#91681])
-- Fix lingering timer in ZHA light transition ([@epenet] - [#91683])
-- Fix lingering timer in ZHA debouncers ([@epenet] - [#91685])
-- Fix lingering timer in ZHA tests ([@epenet] - [#91688])
-- Fix lingering timer in unifiprotect discovery ([@epenet] - [#91695])
-- Fix lingering timer in ZHA cluster tests ([@epenet] - [#91693])
-- Detect eero brand for Thread ([@balloob] - [#91699])
-- Fix from feedback on supervisor issues to repairs ([@mdegat01] - [#91680])
-- Remove legacy context lookup implementation from logbook ([@bdraco] - [#91710])
-- Make sure MQTT client is available when starting depending platforms ([@jbouwh] - [#91164])
-- Update Home Assistant base image to 2023.04.0 ([@frenck] - [#91720])
-- Fix lingering timers in bluetooth (part 2) ([@epenet] - [#91674])
-- Add missing callback decorator on StorageCollectionWebsocket.ws_list_item ([@emontnemery] - [#91727])
-- Add WS API for listing languages supported by a full assist pipeline ([@emontnemery] - [#91669])
-- Include matching languages in WS tts/engine/list ([@emontnemery] - [#91732])
-- Include matching languages in WS stt/engine/list ([@emontnemery] - [#91731])
-- Include matching languages in WS conversation/agent/list ([@emontnemery] - [#91730])
-- Test specifying pipeline in calls to async_pipeline_from_audio_stream ([@emontnemery] - [#91739])
-- Rename HomeKit to HomeKit Bridge ([@frenck] - [#91741])
-- Add WS command for getting an assist pipeline ([@emontnemery] - [#91725])
-- Add new Roborock Integration ([@Lash-L] - [#89456])
-- Add additional parameters to assist pipelines ([@emontnemery] - [#91619])
-- Fix lingering timers in bluetooth (part 1) ([@epenet] - [#91673])
-- Fix assist_pipeline tests ([@emontnemery] - [#91757])
-- Add pjlink const ([@HarlemSquirrel] - [#91749])
-- Prefer country over language family + MATCH_ALL ([@synesthesiam] - [#91753])
-- Add Supervisor add-on discovery to Wyoming integration ([@frenck] - [#91761])
-- Fix wallbox tests ([@epenet] - [#91752])
-- Update URLs forwarding to HA blog posts ([@DutchDeffy] - [#91698])
-- Fix lingering timer in hassio ([@epenet] - [#91702])
-- Fix lingering timer in netatmo ([@epenet] - [#91728])
-- Bump asyncsleepiq lib to 1.3.3 ([@kbickar] - [#91772])
-- VoIP listening tone and "not configured" message ([@synesthesiam] - [#91762])
-- Bump recommended esphome version to 2023.4.0 for bluetooth ([@bdraco] - [#91509])
-- Bump aioesphomeapi to 13.7.1 ([@bdraco] - [#91783])
-- Add tts entity ([@MartinHjelmare] - [#91692])
-- Bump arcam-fmj to 1.3.0 ([@kernelpanic85] - [#91747])
-- Update ruff to v0.0.262 ([@frenck] - [#91767])
-- Update sentry-sdk to 1.20.0 ([@frenck] - [#91771])
-- Load quirks in ZHA unit tests ([@puddly] - [#91779])
-- Bump dbus-fast to 1.85.0 ([@bdraco] - [#91784])
-- Ensure dependencies are awaited correctly when setting up integrations ([@jbouwh] - [#91454])
-- Let MQTT availability for `snips` be managed by dependencies ([@jbouwh] - [#91790])
-- Build wheels for CPython ABI cp311 ([@frenck] - [#91736])
-- Shutdown coordinator on entry unload ([@epenet] - [#91748])
-- Remove libexecinfo-dev package from Wheels jobs ([@frenck] - [#91798])
-- Bump actions/setup-python from 4.5.0 to 4.6.0 (@dependabot - [#91792])
-- Bump codecov/codecov-action from 3.1.2 to 3.1.3 (@dependabot - [#91791])
-- Update pysiaalarm to 3.1.0 ([@eavanvalkenburg] - [#91500])
-- Bump openwrt-luci-rpc version to 1.1.16 ([@mzdrale] - [#91358])
-- Fix lingering timer in discovery ([@epenet] - [#91804])
-- Update psutil to 5.9.5 ([@frenck] - [#91807])
-- Update opencv-python-headless to 4.7.0.72 ([@frenck] - [#91802])
-- Use Selectors for waze_travel_time flows ([@eifinger] - [#91778])
-- Fix lingering timer in usb ([@epenet] - [#91800])
-- Fix lingering timer in todoist ([@epenet] - [#91808])
-- Fix lingering timer in tplink ([@epenet] - [#91806])
-- Fix lingering timer in traccar ([@epenet] - [#91812])
-- Fix lingering timer in smartthings tests ([@epenet] - [#91697])
-- Bump pyeconet to 0.1.20 ([@CodingSquirrel] - [#90950])
-- Add type hints to broadlink device/heartbeat ([@epenet] - [#91737])
-- Clean up gateway logic from Plugwise ([@frenck] - [#91769])
-- Follow up on comments on changes bootstrap tests ([@jbouwh] - [#91803])
-- Bump `aionotion` to 2023.04.2 to address imminent API change ([@bachya] - [#91786])
-- Add name to tts voices ([@emontnemery] - [#91814])
-- Speed up LazyEventPartialState for logbook ([@bdraco] - [#91840])
-- Speed up sql queries where ORM rows are not needed ([@bdraco] - [#91839])
-- Bump sense_energy to 0.11.2 ([@bdraco] - [#91836])
-- Remove unreachable code in mqtt integration discovery ([@jbouwh] - [#91796])
-- Bump plugwise to v0.31.0 ([@bouwew] - [#91831])
-- Improve comment on patching the \_import method in test bootstrap dependencies test ([@jbouwh] - [#91848])
-- Speed up processing binary columns on SQLite/MariaDB/MySQL ([@bdraco] - [#91818])
-- Add tests mqtt light with single supported color_mode ([@jbouwh] - [#91811])
-- Reolink doorbell extend features ([@starkillerOG] - [#90469])
-- Add a negative cache to the recorder event type manager ([@bdraco] - [#91770])
-- Reduce number of columns when selecting attributes for history ([@bdraco] - [#91717])
-- Reduce number of columns selected for logbook ([@bdraco] - [#91718])
-- Add more PrusaLink sensors ([@5n8ke] - [#80424])
-- Update YARL to 1.9.1 ([@frenck] - [#91852])
-- CI: Add automatic retries to codecov upload action ([@frenck] - [#91857])
-- Add air quality sensors to Accuweather integration ([@bieniu] - [#91516])
-- Refactor SnapshotAssertion is SFR Box ([@epenet] - [#90775])
-- Use SnapshotAssertion in 1-wire tests ([@epenet] - [#90782])
-- Several changes to Wheels building for the cp311 ABI ([@frenck] - [#91850])
-- Add webhook support to onvif ([@bdraco] - [#91485])
-- Bump whirlpool-sixth-sense to 0.18.3 ([@mkmer] - [#91859])
-- Substate will never be None when subscribing mqtt topics ([@jbouwh] - [#91856])
-- Bump tplink-omada-client to 1.2.4 ([@MarkGodwin] - [#91853])
-- Add new parental control switches for NextDNS ([@bieniu] - [#91507])
-- Updated list of supported voices in Watson TTS integration ([@rutkai] - [#91458])
-- Update xknx to 2.9.0 ([@farmio] - [#91282])
-- Conversation list command to support match-all languages agents ([@balloob] - [#91844])
-- Bump pyunifiprotect to 4.8.2 ([@AngellusMortis] - [#91861])
-- Update Egardia to support more devices ([@tristangrichard] - [#91430])
-- Add device_trackers attribute to person entities ([@depoll] - [#91312])
-- Create repair issue if Sonos subscriptions fail ([@jjlawren] - [#87437])
-- Add diagnostics to PI-Hole ([@mib1185] - [#91383])
-- Wheels: Don't build azure-servicebus on cp311 ([@frenck] - [#91862])
-- CI: Cancel concurrent Wheel jobs ([@frenck] - [#91867])
-- Add events to BTHome ([@Ernst79] - [#91691])
-- Correct unit of measurement for Synology DSM sensors ([@mib1185] - [#90633])
-- Fix lingering timer in wiz ([@epenet] - [#91745])
-- Fix lingering timer in yeelight SSDP discovery ([@epenet] - [#91694])
-- Add entity name translations to Supervisor ([@mib1185] - [#90937])
-- Ensure config entries are unloaded in tests ([@epenet] - [#90850])
-- Add missing ViCare diagnostics tests ([@epenet] - [#90821])
-- Wheels: Don't build beacontools on cp311 ([@frenck] - [#91868])
-- Bump locationsharinglib to 5.0.1 ([@cirrusblau] - [#91259])
-- Wheels: Don't build opencv-python-headless on cp311 ([@frenck] - [#91872])
-- Skip adding WeMo device on failure ([@esev] - [#91621])
-- Add Anova integration ([@Lash-L] - [#86254])
-- Revert "Update opencv-python-headless to 4.7.0.72" ([@frenck] - [#91871])
-- Mark onvif events as stale when the subscription renewal fails ([@bdraco] - [#91567])
-- Add run-name for workflow_dispatch runs [ci] ([@cdce8p] - [#91873])
-- Raise an exception when trying to save camera snapshots to a not allowed path ([@bdraco] - [#91869])
-- Handle 404 for media/ptz/image onvif services to allow setup to proceed ([@bdraco] - [#91875])
-- Add balance entity for Sonos speakers ([@pyos] - [#85205])
-- Ensure onvif retries setup if camera fails to respond correctly ([@bdraco] - [#91866])
-- Add entity name translations to KNX system sensors ([@farmio] - [#91396])
-- Use configured voice in TTS output for assist pipeline ([@balloob] - [#91878])
-- Rename raw audio files to .pcm ([@synesthesiam] - [#91879])
-- Ensure .pcm binary files do not have line endings changed ([@synesthesiam] - [#91881])
-- Add a VoIP user ([@balloob] - [#91884])
-- Improve notion generic typing ([@cdce8p] - [#91883])
-- Bump ulid-transform to 0.7.0 ([@bdraco] - [#91888])
-- Update pylint to 2.17.2 ([@cdce8p] - [#91894])
-- HA deconz: Add support for Tuya Smart Air Housekeeper 6in1 Air Quality Monitor ([@m4k2k] - [#87866])
-- Wheels: Disable Pandas for Python 3.11 on armhf ([@frenck] - [#91898])
-- Assist pipeline to use configured values ([@balloob] - [#91901])
-- Wyoming tts ([@synesthesiam] - [#91712])
-- Add NUT device actions ([@pestevez] - [#80986])
-- Wheels: Fix typo in env_canada dep for armhf ([@frenck] - [#91918])
-- Bump zeroconf to 0.58.0 ([@bdraco] - [#91917])
-- Suppress events for tns1:MediaControl/VideoEncoderConfiguration with onvif ([@bdraco] - [#91916])
-- Fix migration with negative event type cache ([@bdraco] - [#91910])
-- Avoid creating onvif switches on unsupported devices ([@bdraco] - [#91907])
-- Remove duplicate name from Wyoming TTS entity ([@balloob] - [#91930])
-- Add processing tone ([@synesthesiam] - [#91931])
-- Cleanup onvif topic before lookup ([@bdraco] - [#91914])
-- Remove deprecated async_get_registry ([@bdraco] - [#91928])
-- Allow entity names for STT entities ([@balloob] - [#91932])
-- Remove deprecated async_setup_platforms ([@bdraco] - [#91929])
-- Add MQTT fan direction support ([@rubenbe] - [#91700])
-- Remove unneeded pygatt package from machine builds ([@frenck] - [#91940])
-- Bump Pylast to 5.1.0 ([@joostlek] - [#91909])
-- Don't resolve default stt engine in assist pipelines ([@emontnemery] - [#91936])
-- Ensure onvif can still be unloaded if camera fails to unsubscribe ([@bdraco] - [#91887])
-- Add guards to onvif for when the PullPoint to Webhook url changes ([@bdraco] - [#91886])
-- Add fallback to device zone time or no timezone to onvif when setting time fails ([@bdraco] - [#91882])
-- Don't resolve default tts engine in assist pipelines ([@emontnemery] - [#91943])
-- Improve error reporting in onvif in config flow ([@bdraco] - [#91876])
-- Add rule parser for onvif LineDetector and CountAggregation ([@bdraco] - [#91885])
-- Add cipher list option to IMAP config flow ([@jbouwh] - [#91896])
-- Cleanup unreachable code where device_entry will never be None on an update event ([@jbouwh] - [#91855])
-- Add Vacuum test for Roborock ([@Lash-L] - [#91870])
-- Fix zh Hant/Hans ([@synesthesiam] - [#91390])
-- Suppress pylint error related to audioop deprecation ([@emontnemery] - [#91950])
-- Correct entity categories in AVM FRITZ!SmartHome ([@mib1185] - [#91073])
-- Fix typo in powerwall strings ([@bdraco] - [#91956])
-- Elmax -Handle 422 busy error with a retry approach ([@albertogeniola] - [#91926])
-- Dependency upgrade to forecast-solar 3.0.0 ([@koleo9am] - [#91951])
-- Wait for TTS before restarting pipeline ([@synesthesiam] - [#91962])
-- Create a default assist pipeline on start ([@emontnemery] - [#91947])
-- Use order in preferred regions list ([@synesthesiam] - [#91959])
-- Bump yalexs to 1.3.2 ([@bdraco] - [#91963])
-- Add mopping abilities to Roborock ([@Lash-L] - [#91766])
-- Bump aiounifi to v47 ([@Kane610] - [#91966])
-- Bump home-assistant-bluetooth to 1.10.0 ([@bdraco] - [#91977])
-- Ensure logbook still responds if describe event throws ([@bdraco] - [#91961])
-- Play pre-recorded message if pipeline is misconfigured ([@synesthesiam] - [#91985])
-- Bump ZHA dependencies ([@puddly] - [#91969])
-- Include UUID in hassio discovery data ([@emontnemery] - [#91970])
-- Follow the unavailability of the source sensor ([@dgomes] - [#91975])
-- Remove unused attributes in EDL21 integration ([@StephanU] - [#91922])
-- Move TriggerBaseEntity into helpers ([@gjohansson-ST] - [#91945])
-- Support for multiple contracts in Prosegur ([@dgomes] - [#89097])
-- Elmax/sensors improvements ([@albertogeniola] - [#74323])
-- Bump sqlalchemy to 2.0.10 ([@bdraco] - [#91982])
-- Bump asyncsleepiq lib to 1.3.4 ([@ClayBenson94] - [#91860])
-- Remove fuzzy language matching from stt and tts ([@emontnemery] - [#92002])
-- Add check on disarm code for Alarm Control Panel - Elmax ([@albertogeniola] - [#91158])
-- Fix cloud connected signal only firing once ([@emontnemery] - [#92009])
-- Tweak a couple of `stt` and `tts` related asserts ([@emontnemery] - [#92012])
-- Add reauth to onvif ([@bdraco] - [#91957])
-- Update tibber lib to 0.27.1 ([@Danielhiversen] - [#92016])
-- Bump hass-nabucasa from 0.65.0 to 0.66.1 ([@ludeeus] - [#92020])
-- Fix timezone issue ([@vingerha] - [#92005])
-- Use addon uuid as wyoming config entry unique id ([@emontnemery] - [#92008])
-- Fix comment typos ([@davet2001] - [#92021])
-- Bump zwave-js-server-python to 0.48.0 ([@raman325] - [#91989])
-- Fall back to domain for conversation agents without title ([@emontnemery] - [#92014])
-- Enable open,close,stop device actions for all covers ([@mvdwetering] - [#92006])
-- Do not reload Shelly TRV config entry ([@bieniu] - [#92000])
-- Clean up tts fixtures ([@MartinHjelmare] - [#92025])
-- Only expose MQTT advanced settings in advanced mode ([@jbouwh] - [#91996])
-- Add note for using xfail on test for mqtt_statestream ([@jbouwh] - [#91999])
-- Add camera platform to Freebox ([@nachonam] - [#88104])
-- Invert ISY994 dusk/dawn sensors to match expected state ([@shbatm] - [#92035])
-- ISY994 remove value when calling open cover with no position ([@shbatm] - [#92036])
-- Clean up default ZHA entity names ([@puddly] - [#91841])
-- Bump yalexs-ble to 2.1.16 ([@bdraco] - [#92034])
-- Automaticially create an assist pipeline using cloud stt + tts ([@emontnemery] - [#91991])
-- Add button entities to manually idle zwave notification values ([@raman325] - [#91446])
-- Allow numbers in TTS engine part of cache key ([@synesthesiam] - [#92031])
-- Time out TTS based on audio length ([@synesthesiam] - [#92032])
-- Bump aioesphomeapi to 13.7.2 ([@bdraco] - [#92027])
-- Bump zeroconf to 0.58.2 ([@bdraco] - [#92049])
-- Allow UniFi control PoE passthrough properly ([@Kane610] - [#92028])
-- Set forecast-solar energy sensor's units of measurement to Wh ([@koleo9am] - [#92022])
-- Only check support_entry_unload/support_remove_from_device once ([@bdraco] - [#92041])
-- Bump hass-nabucasa from 0.66.1 to 0.66.2 ([@ludeeus] - [#92054])
-- Small cleanups to bluetooth internals ([@bdraco] - [#92045])
-- Remove cloud assist pipeline setup from cloud client ([@emontnemery] - [#92056])
-- Make assist_pipeline an after dependency of cloud ([@emontnemery] - [#92057])
-- Fix typo in Nextcloud YAML deprecation message ([@farmio] - [#92060])
-- Fix tts add-on discovery for Wyoming ([@frenck] - [#92064])
-- Tweak response of /api/cloud/login ([@emontnemery] - [#92058])
-- Fail TTS tests if default TTS cache dir exists ([@emontnemery] - [#92023])
-- Add today's remaining production estimate ([@koleo9am] - [#91965])
-- Add LED settings support to Home Assistant Yellow ([@emontnemery] - [#86451])
-- Add codeowner for imap integration ([@jbouwh] - [#92067])
-- Add assist pipeline and language selectors ([@bramkragten] - [#92030])
-- Ensure lutron_caseta logbook platform does not raise when integration is not loaded ([@bdraco] - [#91978])
-- Retry creating esphome update entities later if dashboard is unavailable ([@bdraco] - [#92042])
-- Teach switch_as_x about exposed entities ([@emontnemery] - [#92059])
-- Ensure device_automation can handle RequirementsNotFound ([@bdraco] - [#92037])
-- Fix large imap_content event warning by truncating the email text body to 2 KiB ([@jbouwh] - [#92066])
-- Revert "Fail TTS tests if default TTS cache dir exists (#92023)" ([@frenck] - [#92079])
-- Update frontend to 20230426.0 ([@bramkragten] - [#92074])
-- Fix Matter cover deviceclass and inverted position ([@marcelveldt] - [#92063])
-- Allow the ZHA default light transition time to be configured as a float ([@puddly] - [#92075])
-- Add a warning step to ZHA's config flow to advise against some radios ([@puddly] - [#92078])
-- Remove bridged matter devices when matter bridge is removed ([@ArturoGuerra] - [#91995])
-- Set pipeline_id from pipeline select ([@jesserockz] - [#92085])
-- ESPHome voice assistant: Version 2 - Stream raw tts audio back to device for playback ([@jesserockz] - [#92052])
-- Bump intents to 2023.4.26 ([@synesthesiam] - [#92070])
-- Add a channel changing API to ZHA ([@puddly] - [#92076])
-- Remove name attribute from transmission services manifest ([@avee87] - [#92083])
-- Update YARL to 1.9.2 ([@frenck] - [#92086])
-- Fix reconfigure by SSDP or Zeroconf discovery in Synology DSM ([@mib1185] - [#92088])
-- Fix capitalization names Assist entities ([@balloob] - [#92098])
-- Use pipeline ID in event ([@balloob] - [#92100])
-- Fix vizio integration_type ([@raman325] - [#92103])
-- Avoid exposing unsupported entities to Google Assistant ([@emontnemery] - [#92105])
-- Avoid exposing unsupported entities to Alexa ([@emontnemery] - [#92107])
-- Fix frontier_silicon not retrying setup and missing strings ([@wlcrs] - [#92111])
-- Add WS command cloud/alexa/entities/get ([@emontnemery] - [#92121])
-- Update frontend to 20230427.0 ([@piitaya] - [#92123])
-- Bump sqlalchemy to 2.0.11 to fix a critical regression with postgresql ([@bdraco] - [#92126])
-- Add add-on discovery URL and title to Wyoming integration ([@frenck] - [#92129])
-- Bump roborock to 0.8.1 for beta fixes ([@Lash-L] - [#92131])
-- Fix options flow Workday ([@gjohansson-ST] - [#92140])
-- Fix ZHA startup failure with the Konke button ([@puddly] - [#92144])
-- Ensure purge can cleanup old format detached states in the database ([@bdraco] - [#92145])
-- Fix ignored apple tvs being scanned over and over ([@bdraco] - [#92150])
-- Bump Roborock to 0.8.3 ([@Lash-L] - [#92151])
-- Properly resolve `media_source` URLs for Sonos announcements ([@jjlawren] - [#92154])
-- Keep expose setting in sync for assist ([@emontnemery] - [#92158])
-- Bump pyvizio to 0.1.61 ([@raman325] - [#92161])
-- Upgrade lakeside to 0.13 ([@nkgilley] - [#92173])
-- Fix ZHA device triggers ([@dmulcahey] - [#92186])
-- Fix mqtt subscribe debouncer initial delay too long when birth message is disabled ([@jbouwh] - [#92188])
-- Update frontend to 20230428.0 ([@piitaya] - [#92190])
-- Add missing PRESET_MODE feature to BAF fans ([@jfroy] - [#92200])
-- Fix missing preset_mode feature in bond fans ([@bdraco] - [#92202])
-- Move BMW Target SoC to number platform ([@rikroe] - [#91081])
-- Revert "Add silent option for DynamicShutter (ogp:Shutter) in Overkiz" ([@iMicknl] - [#91354])
-- Turn AVM FRITZ!Box Tools call deflection switches into coordinator entities ([@mib1185] - [#91913])
-- Fix solaredge-local protobuf exception ([@rajeevan] - [#92090])
-- Fix Insteon scenes with disabled entities ([@teharris1] - [#92137])
-- Bump `sonos-websocket` to 0.1.0 ([@jjlawren] - [#92209])
-- Bump env_canada to 0.5.34 ([@michaeldavie] - [#92216])
-- Add more detail to invalid rrule calendar error message ([@allenporter] - [#92222])
-- Fix history YAML deprecation ([@frenck] - [#92238])
-- Fix unknown/unavailable source sensor in Filter entities ([@frenck] - [#92241])
-- Bump plugwise to v0.31.1 ([@bouwew] - [#92249])
-- Bump pyunifiprotect to 4.8.3 ([@bdraco] - [#92251])
-- Pin `pyasn1` and `pysnmplib` since `pyasn1` 0.5.0 has backward-incompatible changes and `pysnmp-pyasn1` and `pyasn1` are both using the `pyasn1` namespace ([@bdraco] - [#92254])
-- Handle onvif errors when detail is returned as bytes ([@bdraco] - [#92259])
-- Add VoIP error tone ([@synesthesiam] - [#92260])
-- Fix Google Mail Sensor key error ([@tkdrob] - [#92262])
-- Fix MQTT certificate files setup ([@jbouwh] - [#92266])
-- Fix call deflection update in Fritz!Tools ([@mib1185] - [#92267])
-- Auto repair incorrect collation on MySQL schema ([@bdraco] - [#92270])
-- Handle AttributeError from wrong port in ONVIF config flow ([@bdraco] - [#92272])
-- Fix august lock state when API reports locking and locked with the same timestamp ([@bdraco] - [#92276])
-- Bump pynina to 0.3.0 ([@DeerMaximum] - [#92286])
-- Add missing fstrings in Local Calendar ([@tkdrob] - [#92288])
-- Prevent pysnmp from being installed as it does not work with newer python ([@bdraco] - [#92292])
-- Bump beacontools to fix conflict with construct<2.10 and >=2.8.16 ([@bdraco] - [#92293])
-- Bump bleak to 0.20.2 ([@bdraco] - [#92294])
-- Ensure onvif webhook can be registered ([@bdraco] - [#92295])
-- Fix mqtt not available when starting snips ([@jbouwh] - [#92296])
-- Allow configuring SIP port in VoIP ([@synesthesiam] - [#92210])
-- Reduce size of migration transactions to accommodate slow/busy systems ([@bdraco] - [#92312])
-- Retry onvif setup when it is unexpectedly cancelled ([@bdraco] - [#92313])
-- Bump sqlalchemy to 2.0.12 ([@bdraco] - [#92315])
-- Fix db_url issue in SQL ([@gjohansson-ST] - [#92324])
-- Add voip configuration url ([@balloob] - [#92326])
-- Don't poll ZHA electrical measurement sensors unnecessarily ([@dmulcahey] - [#92330])
-- Avoid starting ONVIF PullPoint if the camera reports its unsupported ([@bdraco] - [#92333])
-- Bump voip-utils to 0.0.6 ([@synesthesiam] - [#92334])
-- Update frontend to 20230501.0 ([@bramkragten] - [#92339])
-- Increase default timeout in sense ([@jpettitt] - [#90556])
-- Bump ulid-transform to 0.7.2 ([@bdraco] - [#92344])
-- Clean up zwave_js.cover ([@raman325] - [#92353])
-- Start onvif events later ([@bdraco] - [#92354])
-- Allow exposing entities not in the entity registry to assistants ([@emontnemery] - [#92363])
-- Update frontend to 20230502.0 ([@bramkragten] - [#92373])
-- Fix deserialize bug + add test coverage ([@balloob] - [#92382])
-- Bump pybravia to 0.3.3 ([@Drafteed] - [#92378])
-- Add ZHA binding for window coverings ([@repaxan] - [#92387])
-- Improve exposed entities tests ([@emontnemery] - [#92389])
-- Don't use storage collection helper in ExposedEntities ([@emontnemery] - [#92396])
-- Allow exposing any entity to the default conversation agent ([@emontnemery] - [#92398])
-- Bump ZHA quirks ([@dmulcahey] - [#92400])
-- Update frontend to 20230503.0 ([@bramkragten] - [#92402])
-- Allow setting google disable 2fa flag on any entity ([@emontnemery] - [#92403])
-- Handle webhook URL rejection in onvif ([@bdraco] - [#92405])
-- Include all entities in cloud lists ([@emontnemery] - [#92406])
-- Use exposed_entities API in cloud tests ([@emontnemery] - [#92408])
-- Update cloud WS API for getting entity ([@emontnemery] - [#92409])
-- Update frontend to 20230503.1 ([@bramkragten] - [#92410])
-- Bump bluetooth-auto-recovery to 1.1.1 ([@bdraco] - [#92412])
-- Migrate cloud settings for all Alexa entities ([@emontnemery] - [#92413])
-- Skip unexposed entities in intent handlers ([@synesthesiam] - [#92415])
-- Migrate cloud settings for all Google entities ([@emontnemery] - [#92416])
-- Pass OPUS payload ID through VoIP ([@synesthesiam] - [#92421])
-- Bump voip-utils to 0.0.7 ([@synesthesiam] - [#92372])
-
+- 为 qBittorrent 添加配置流程（[@chrisx8] - [#82560]）
+- 将版本提升至 2023.5.0dev0（[@frenck] - [#90477]）
+- 将 ProxmoxEntity 移至 entity.py（[@dougiteixeira] - [#90480]）
+- 移除不必要的回调装饰器（[@raman325] - [#90478]）
+- 为 Snapcast 添加配置流程（[@luar123] - [#80288]）
+- 为 frontier_silicon 配置流程添加重新认证（[@wlcrs] - [#90443]）
+- 为 niko home control 添加可调光灯具支持（[@jellenijhof12] - [#90141]）
+- 通过 ultraheat-api 添加 Landis+Gyr MWh 读数（[@vpathuis] - [#89937]）
+- 添加新的 control4 辅助函数（[@nalin29] - [#90234]）
+- 使用多进程加快 hassfest.dependencies 的速度（[@akx] - [#81486]）
+- 重命名 hassfest \_validate_dependencies_exist（[@emontnemery] - [#90503]）
+- 为单位系统添加首选风速单位（[@emontnemery] - [#90504]）
+- 在 Accuweather 集成内部使用公制单位（[@bieniu] - [#90444]）
+- 为 BMW/Mini 添加电动车充电远程服务（[@rikroe] - [#88759]）
+- 避免在 owntracks 使用 mqtt 时在回调中创建任务（[@bdraco] - [#90548]）
+- 避免在发现辅助函数中创建更多任务（[@bdraco] - [#90552]）
+- 将图标常量移至实体属性（[@epenet] - [#90518]）
+- 将 PyVicare 提升至 2.25.0（[@oischinger] - [#90536]）
+- 将 ruff 更新至 v0.0.260（[@frenck] - [#90566]）
+- 为 codecov 任务添加 CI 超时（[@frenck] - [#90572]）
+- 将 black 更新至 23.3.0（[@frenck] - [#90569]）
+- 为 snapcast 分组和客户端使用更有意义的状态（[@luar123] - [#77449]）
+- 将 sentry-sdk 更新至 1.18.0（[@frenck] - [#90571]）
+- 将 orjson 更新至 3.8.9（[@frenck] - [#90570]）
+- 为 simplepush 添加附件（[@tymm] - [#81033]）
+- 确保数值传感器具有有效值（[@epenet] - [#85605]）
+- 将归因常量移至实体属性（[@epenet] - [#90519]）
+- 使用 `get_ha_sensor_data` 方法更新 glances 传感器（[@engrbm87] - [#83983]）
+- 重构 vicare 配置流程测试（[@oischinger] - [#90568]）
+- 从 `async_migrate_entry` 中移除对 `async_update_entry` 的不必要调用（[@emontnemery] - [#90575]）
+- 从 google_assistant 中移除一些无用代码（[@emontnemery] - [#90581]）
+- 从实体中移除 **eq** 双下划线方法（[@emontnemery] - [#90585]）
+- 添加 ComponentProtocol 以改进类型检查（[@epenet] - [#90586]）
+- 移除 xbox_live 集成（[@MartinHjelmare] - [#90592]）
+- TTS：允许解析引擎并测试支持的选项（[@balloob] - [#90539]）
+- 对话：允许获取代理信息（[@balloob] - [#90540]）
+- 语音助手：改进错误处理（[@balloob] - [#90541]）
+- 在存在大量 glob 匹配器时加快实体过滤速度（[@bdraco] - [#90615]）
+- 使用 webrtcvad 在管道中检测静音（[@synesthesiam] - [#90610]）
+- 将 securetar 提升至 2023.3.0（[@bdraco] - [#90612]）
+- 调整日志簿处理器中的上下文 ID 变量名以提高可读性（[@bdraco] - [#90617]）
+- 使用 async_timeout 替代 asyncio.wait_for（[@starkillerOG] - [#90496]）
+- 加快备份速度（[@bdraco] - [#90613]）
+- 清理记录器统计中的一些重复代码（[@bdraco] - [#90549]）
+- 修复语音助手错误变量（[@balloob] - [#90658]）
+- 将 Android TV 重命名为 Android Debug Bridge（[@tronikos] - [#90657]）
+- Reolink 后期评审意见（[@starkillerOG] - [#90668]）
+- 弃用 imap_content 传感器（[@jbouwh] - [#90429]）
+- 将 dwd_weather_warnings 依赖 dwdwfsapi 升级至 1.0.6（[@andarotajo] - [#90683]）
+- 添加对 Supla 车库门的支持（[@alh84001] - [#90593]）
+- 为 Obihai 添加 DHCP 发现（[@ejpenney] - [#88984]）
+- 为购物清单添加排序列表服务（[@mib1185] - [#90671]）
+- 使服务字段过滤参数互斥（[@emontnemery] - [#90728]）
+- 移除 LIFX 传感器更新协调器（[@Djelibeybi] - [#90740]）
+- 从音频流函数运行管道（[@balloob] - [#90748]）
+- 将自己添加为 rest 的代码所有者（[@epenet] - [#90770]）
+- 为持续时间传感器设备类添加 `ms` 单位注释（[@raman325] - [#90757]）
+- 为发现数据类使用 slots（[@bdraco] - [#90751]）
+- 将 sqlalchemy 提升至 2.0.8（[@bdraco] - [#90756]）
+- 初步支持 Matter 窗帘（[@hidaris] - [#90262]）
+- 添加 core 作为 stt 集成的代码所有者（[@MartinHjelmare] - [#90777]）
+- 在 rest 测试中使用域常量（[@epenet] - [#90765]）
+- 重命名 renault 协调器和基础实体（[@epenet] - [#90760]）
+- 迁移旧版 stt（[@MartinHjelmare] - [#90776]）
+- 防止旧版设备追踪器创建数百个执行器任务（[@bdraco] - [#90690]）
+- 将 Supla 基础实体提取到独立文件（[@alh84001] - [#90781]）
+- 对 matter 固定装置运行 prettier（[@emontnemery] - [#90784]）
+- 从 lock/services.yaml 中移除旧版服务（[@emontnemery] - [#90779]）
+- 修复部分 prettier 运行的 glob 展开（[@emontnemery] - [#90787]）
+- 重构 MQTT 配置合并及默认值添加（[@jbouwh] - [#90529]）
+- 将 locationsharinglib 提升至 5.0.0（[@GuyKh] - [#90790]）
+- 移除 Landis+Gyr 热量表中的 getattr（[@vpathuis] - [#90637]）
+- 更新至 goodwe v0.2.31（[@mletenay] - [#90808]）
+- 将自己从 vicare 代码所有者中移除（[@oischinger] - [#90755]）
+- 为常见辅助任务添加名称（[@bdraco] - [#90803]）
+- 将 dwd_weather_warnings 常量移至独立文件（[@andarotajo] - [#90810]）
+- 改进日历触发器测试中的类型提示（[@epenet] - [#90827]）
+- 修复图像处理测试中残留的定时器（[@epenet] - [#90829]）
+- 修复邮箱测试中残留的定时器（[@epenet] - [#90830]）
+- 改进 HomeKit（除）加湿器的最小/最大湿度处理（[@stackia] - [#90854]）
+- 为 ISY994 相对湿度使用内置百分比单位（[@shbatm] - [#90863]）
+- 修复传感器测试中残留的定时器（[@epenet] - [#90856]）
+- 允许导入已弃用的 audioop 模块（[@emontnemery] - [#90869]）
+- 在 voice_assistant 测试中使用 send_json_auto_id（[@emontnemery] - [#90857]）
+- 修复日历测试中残留的定时器（[@epenet] - [#90845]）
+- 从 fnvhash 切换到 fnv-hash-fast（[@bdraco] - [#90761]）
+- Android TV Remote 集成（[@tronikos] - [#89935]）
+- 在 PrusaLink 中无主机名时添加设备名称回退（[@piitaya] - [#90831]）
+- 修复 device_tracker 中残留的定时器（[@epenet] - [#90824]）
+- 将 xiaomi-ble 提升至 0.17.0（[@Ernst79] - [#90806]）
+- 将枚举映射器移至独立文件以避免循环依赖（[@jesserockz] - [#90890]）
+- 将本地日历诊断移至 pytest.mark.freezetime（[@allenporter] - [#90886]）
+- 回退"将本地日历诊断移至 pytest.mark.freezetime"（[@bdraco] - [#90899]）
+- 为 CO2signal 添加实体名称翻译（[@mib1185] - [#90877]）
+- 移除 StorageCollection() 中未使用的 logger 参数（[@emontnemery] - [#90913]）
+- 重写邮箱测试（[@epenet] - [#90906]）
+- 移除 coronavirus 集成（[@emontnemery] - [#90934]）
+- 允许在 `StorageCollection` 中存储非无类型 `dict` 的其他项目（[@emontnemery] - [#90932]）
+- 允许 TTS 请求在后台解析（[@balloob] - [#90944]）
+- 将 mypy 更新至 1.2.0（[@cdce8p] - [#90947]）
+- 为 voice_assistant 添加管道存储（[@emontnemery] - [#90844]）
+- 重构云 Alexa 和 Google 的公开实体处理（[@emontnemery] - [#89877]）
+- 在 CI 中添加 mysql 8.0.32（[@bdraco] - [#90898]）
+- 将 androidtvremote2 提升至 0.0.5（[@tronikos] - [#90922]）
+- 改进 proxmoxve 泛型类型（[@cdce8p] - [#90948]）
+- 修复云中残留的定时器（[@epenet] - [#90822]）
+- 将 plant 常量移至独立文件（[@joostlek] - [#91008]）
+- 在 xiaomi_miio 中禁用延迟发现（[@mrwogu] - [#82601]）
+- 当值未更改/未计算时，过滤后的值不再四舍五入（[@dgomes] - [#76164]）
+- Android TV Remote：将 androidtvremote2 提升至 0.0.7（[@tronikos] - [#91001]）
+- 在 Advantage Air 空调中处理所有三种运行模式（[@Bre77] - [#91107]）
+- 获取历史记录时要求提供实体 ID 列表（[@bdraco] - [#90992]）
+- 慢速实体更新警告改回使用 call_later（[@bdraco] - [#91067]）
+- 在配置流程中澄清 HomeKit 包含行为（[@bdraco] - [#91106]）
+- 当 BPUP 存活时缩短 bond 回退轮询间隔（[@bdraco] - [#90871]）
+- 将 tasmota 发现回调函数转换为普通函数（[@bdraco] - [#90865]）
+- 为 homekit 任务添加名称以更好地追踪启动问题（[@bdraco] - [#90802]）
+- 减少 MQTT 相关发现任务的创建（[@bdraco] - [#90801]）
+- 将 transmission-rpc 提升至 4.1.5（[@Mic92] - [#91088]）
+- 将 homematicip 提升至 1.0.14（[@hahn-th] - [#91140]）
+- 将 Advantage Air 提升至 0.4.2（[@Bre77] - [#91144]）
+- 将 sqlalchemy 提升至 2.0.9（[@bdraco] - [#91151]）
+- 为新的 MariaDB/MySQL 数据库减少存储 state_attributes 和 event_data 的空间（[@bdraco] - [#91150]）
+- 在新安装中减少旧版数据库列的开销（[@bdraco] - [#90246]）
+- 将 orjson 提升至 3.8.10（[@bdraco] - [#91132]）
+- 语音助手：要求采样率作为输入（[@balloob] - [#91182]）
+- 修复不稳定的 filesize 测试（[@epenet] - [#91200]）
+- 在记录器测试中使用 tmp_path（[@epenet] - [#91202]）
+- 移除测试中不正确的常量使用（[@epenet] - [#91198]）
+- 将自己从 LIFX 集成代码所有者中移除（[@Djelibeybi] - [#91143]）
+- 修复 UniFi 客户端追踪器 host_name 缺失问题（[@Kane610] - [#91188]）
+- 将 aioswitcher 提升至 3.3.0（[@regevbr] - [#91215]）
+- 将 spotipy 更新至 2.23.0（[@frenck] - [#91217]）
+- 将 Pillow 更新至 9.5.0（[@frenck] - [#91218]）
+- 清理 mqtt CONFIG_SCHEMA_ENTRY（[@jbouwh] - [#90791]）
+- 使 HA 核心中的数据类使用 slots（[@rlippmann] - [#91208]）
+- Voip 集成（[@synesthesiam] - [#90945]）
+- 修复 withings 测试中的配置条目卸载（[@epenet] - [#91210]）
+- 确保 azure event hub 测试中条目已卸载（[@epenet] - [#91224]）
+- 避免历史 API 调用多次往返数据库（[@bdraco] - [#91193]）
+- 在周期性清理任务中调用 sqlite pragma optimize（[@bdraco] - [#91245]）
+- 允许通过 UI 配置公开给 voice_assistant 的实体（[@emontnemery] - [#91233]）
+- 在 rest 中捕获 ssl 错误（[@mib1185] - [#91074]）
+- 为后台服务调用任务添加名称（[@bdraco] - [#91252]）
+- 在 zwave-js 卸载时抑制 CancelledError（[@epenet] - [#91222]）
+- 在测试中使用 tmp_path（[@epenet] - [#91203]）
+- 在 derivative 中使用 RestoreSensor（[@gjohansson-ST] - [#91071]）
+- 重命名 MQTT 条目模拟并进行清理（[@jbouwh] - [#91223]）
+- 在 Obihai 和 Sonos 中于执行器中运行 `socket.gethostbyname`（[@farmio] - [#91190]）
+- 将 zwave-me-ws 版本更新至 0.4.2（[@lawfulchaos] - [#91068]）
+- 为 Brottsplatskartan 添加配置流程（[@gjohansson-ST] - [#70233]）
+- 将 codecov/codecov-action 从 3.1.1 提升至 3.1.2（@dependabot - [#91258]）
+- 将 hass-nabucasa 从 0.63.1 提升至 0.64.1（[@ludeeus] - [#91271]）
+- 修复 Lutron 键盘 LED 状态在启动时始终为关闭的问题（[@mikeknoop] - [#91149]）
+- 为 vesync 集成添加平台状态测试（[@chuckdeal97] - [#90466]）
+- 允许 OpenAI 多实例（[@balloob] - [#90609]）
+- 允许 mqtt 实体使用 None 设备类和 UOM（[@jbouwh] - [#91240]）
+- 为 honeywell 添加测试（[@mkmer] - [#87209]）
+- SQL 出错时保留配置流程信息（[@dougiteixeira] - [#91142]）
+- 支持模板窗帘的未知状态、位置或倾斜角度（[@jbouwh] - [#91172]）
+- 为 HomeKit 摄像头添加 h264_v4l2m2m 编解码器和配置文件（[@shmuelzon] - [#91246]）
+- 清理 srp_energy（[@briglx] - [#86822]）
+- 使 hass 测试固定装置异步化（[@epenet] - [#91264]）
+- 为 sqlalchemy 2.0 更新记录器连接池的类型标注（[@bdraco] - [#91244]）
+- 为 Jinja 中的 to_json 添加美化打印、键排序和更好的性能（[@depoll] - [#91253]）
+- 为云远程添加证书状态（[@ludeeus] - [#91277]）
+- Dockerdev：改进 docker 缓存层（[@oliv3r] - [#85186]）
+- 将 sentry-sdk 更新至 1.19.1（[@frenck] - [#91310]）
+- 将 coverage 更新至 7.2.3（[@frenck] - [#91309]）
+- 修复 Pi-hole 字符串中的组合翻译（[@frenck] - [#91305]）
+- Spotify 服务调用失败时抛出 HomeAssistant 错误（[@frenck] - [#91299]）
+- 将 debugpy 更新至 1.6.7（[@frenck] - [#91267]）
+- 使认证测试固定装置异步化（[@epenet] - [#91263]）
+- 添加语言工具（[@synesthesiam] - [#91290]）
+- 添加 VoIP 实体（[@balloob] - [#91320]）
+- 管道默认使用 Home Assistant 代理（[@balloob] - [#91321]）
+- 将 httpx 提升至 0.24.0，httpcore 提升至 0.17.0（[@bdraco] - [#91308]）
+- 调整 EntityComponent 中的关闭注册（[@epenet] - [#90938]）
+- 在通用恒湿器中使用 async_write_ha_state（[@frenck] - [#91331]）
+- 在测试中使用 async_write_ha_state（[@frenck] - [#91333]）
+- 修复 deconz 中的竞态条件（[@epenet] - [#91328]）
+- 修复 tts 中残留的定时器（[@epenet] - [#90834]）
+- 移动 picnic 传感器定义（[@joostlek] - [#91367]）
+- 在 CI 中对残留定时器报错（第 2 部分）（[@epenet] - [#89976]）
+- 调用 schedule_update_ha_state 且不强制更新时避免创建任务（[@frenck] - [#91352]）
+- 对不必要使用 async_update_ha_state 发出警告（[@frenck] - [#91372]）
+- 添加 stt 实体（[@MartinHjelmare] - [#91230]）
+- 为 Picnic 添加实体名称翻译（[@joostlek] - [#91362]）
+- 添加自动取消 track_time_interval 的能力（[@epenet] - [#91381]）
+- 将 actions/checkout 从 3.5.0 提升至 3.5.2（@dependabot - [#91373]）
+- 修复 async_update_ha_state 使用的错误警告（[@frenck] - [#91387]）
+- 将 voice_assistant 重命名为 assist_pipeline（[@emontnemery] - [#91371]）
+- 提升能源仪表盘求和的性能（[@bdraco] - [#91342]）
+- 修复 flux_led 中残留的定时器（[@epenet] - [#91379]）
+- ESPHome 语音助手（[@jesserockz] - [#90691]）
+- 修复 analytics 中残留的定时器（[@epenet] - [#91363]）
+- 修复 EntityRegistryDisabledHandler 中残留的定时器（[@epenet] - [#91376]）
+- 支持通过 websocket 使用 Sonos 通知（[@jjlawren] - [#91145]）
+- 不允许 mqtt 灯具将亮度设置为零（[@jbouwh] - [#91296]）
+- 将颗粒物传感器重命名为 PM（[@frenck] - [#91384]）
+- 允许在 webhook 触发器中使用 GET（[@swiergot] - [#56446]）
+- 添加 webhook 触发器 allowed_methods/local_only 选项（[@esev] - [#66494]）
+- 将 accuweather 提升至 0.5.1（[@bieniu] - [#91412]）
+- 移除重复的 webhook 测试（[@epenet] - [#91420]）
+- 在 OpenTherm Gateway 集成中删除过时行并添加一些缺失的类型提示（[@PatrickGlesner] - [#90530]）
+- 为 default_config 中的数据类添加 slots（[@rlippmann] - [#91410]）
+- 历史 API entity_id 验证（[@flip-dots] - [#90067]）
+- 将 yalexs 提升至 1.3.0（[@bdraco] - [#91431]）
+- 添加关闭 Debouncer 的能力（[@epenet] - [#91439]）
+- 提升时间变化追踪的性能（[@bdraco] - [#91433]）
+- 为每秒触发的 track_time_change 使用快速路径（[@bdraco] - [#91432]）
+- 确保记录器线程抛出异常时始终尝试干净关闭（[@bdraco] - [#91261]）
+- 移除集成中的组合翻译（[@epenet] - [#91337]）
+- 更新精选集成截图（[@joostlek] - [#91345]）
+- 支持将 assist 管道标记为首选（[@emontnemery] - [#91418]）
+- 改进 async_track_point_in_time（[@epenet] - [#91451]）
+- 改进 mqtt 状态订阅连接的测试（[@jbouwh] - [#91463]）
+- 为 httpx 客户端添加选择可接受 ssl 加密套件列表的选项（[@mib1185] - [#91389]）
+- 为 rest 添加 ssl_cipher_list 选项（[@mib1185] - [#91078]）
+- 修复 SQL 查询中列不存在时的错误（[@dougiteixeira] - [#91166]）
+- 修复 samsungtv 中残留的定时器（[@epenet] - [#91450]）
+- 将 nextdns 提升至 1.4.0（[@bieniu] - [#91490]）
+- 从 Accuweather 中移除 `ozone` 状态属性和 `ozone` 传感器（[@bieniu] - [#91492]）
+- 精简 todoist 测试固定装置（[@allenporter] - [#91405]）
+- 修复 buienradar 中残留的定时器（[@epenet] - [#91378]）
+- 自动重试丢失/超时的 LIFX 请求（[@bdraco] - [#91157]）
+- 公开 Starlink 丢包率传感器（[@boswelja] - [#91444]）
+- 持续记录事件直至最终写入（[@bdraco] - [#91260]）
+- 为 onvif 添加 dhcp IP 更新支持（[@bdraco] - [#91474]）
+- 将 aioruuvigateway 提升至 0.1.0（[@bdraco] - [#91512]）
+- 提升 TP-Link Omada API 以强制最低控制器版本（[@MarkGodwin] - [#91498]）
+- 将 bluetooth-data-tools 提升至 0.4.0（[@bdraco] - [#91442]）
+- 在 esphome 中使用 bluetooth data tools 进行地址转换（[@bdraco] - [#91443]）
+- 为 Advantage Air 添加 MyPlace 支持（[@Bre77] - [#91108]）
+- 添加 Synology Photos 支持（[@lodesmets] - [#86894]）
+- 将 Advantage Air 提升至 0.4.4（[@Bre77] - [#91147]）
+- 为 Advantage Air 添加数据模型（[@Bre77] - [#91519]）
+- VoIP：添加通话中二进制传感器（[@balloob] - [#91486]）
+- 添加 RAPT Bluetooth 集成（[@sairon] - [#87872]）
+- 移除已弃用的 UniFi Protect set_doorbell_message 服务（[@AngellusMortis] - [#91523]）
+- ESPHome：使用现有属性与生成的信号字符串（[@jesserockz] - [#91525]）
+- 防止 strings.json 中出现组合翻译（[@epenet] - [#91334]）
+- 处理失效的 Plex 令牌（[@jjlawren] - [#91438]）
+- 将 pyfibaro 更新至 0.7.0（[@rappenze] - [#91510]）
+- homekit 默认监听所有接口以匹配 Home Assistant 行为（[@bdraco] - [#91520]）
+- 为 Intellifire 添加 monessen 虚拟集成（[@jeeftor] - [#89315]）
+- 构建 protobuf upb 轮子（[@bdraco] - [#90812]）
+- 为 assist_pipeline 启用严格类型检查（[@emontnemery] - [#91529]）
+- 修复 alert 集成中残留的定时器（[@epenet] - [#91452]）
+- 修复 sia 测试中残留的定时器（[@epenet] - [#91407]）
+- 将红外灯设置的实体类别从 control 改为 config（[@krazos] - [#91382]）
+- 添加 core 作为 tts 的代码所有者（[@MartinHjelmare] - [#91539]）
+- 修复翻译脚本中错误的正则表达式（[@epenet] - [#91536]）
+- 更新 pip 约束以允许 pip 23.1（[@frenck] - [#91535]）
+- SQL 字符串更新 db_url（[@gjohansson-ST] - [#91537]）
+- 为 onvif 添加更多规则解析器（[@bdraco] - [#91533]）
+- 按照最佳实践更新 Todoist 全天事件处理（[@allenporter] - [#90491]）
+- 将 cryptography 更新至 40.0.2（[@frenck] - [#91528]）
+- 允许配置条目卸载动作为协程（[@epenet] - [#91531]）
+- Honeywell 中 AuthError 时不重新加载集成（[@mkmer] - [#91228]）
+- 移除 PipelineEvent.as_dict（[@emontnemery] - [#91546]）
+- 使 tts.Provider 中实现 supported_languages 成为必选项（[@emontnemery] - [#91347]）
+- 添加用于调试先前 assist_pipeline 运行的 WS API（[@emontnemery] - [#91541]）
+- 迁移旧版 tts（[@MartinHjelmare] - [#91538]）
+- 允许为 VoIP 设备选择管道（[@balloob] - [#91524]）
+- 创建基础 TriggerEntity（[@gjohansson-ST] - [#91128]）
+- 使 tts/stt/conversation 在管道中可选（[@bramkragten] - [#91555]）
+- 添加 `stt` 的 WS API（[@emontnemery] - [#91329]）
+- 提升 intents 依赖（[@synesthesiam] - [#91556]）
+- 为 tts 添加 WS API（[@emontnemery] - [#91330]）
+- 使 Debouncer 关闭异步化（[@epenet] - [#91542]）
+- 修复历史统计查询使用错误微秒的问题（[@bdraco] - [#91250]）
+- 移除先前已弃用的 ISY994 服务（[@shbatm] - [#91569]）
+- 修复管道选择（[@bramkragten] - [#91570]）
+- 移除更新协调器中的重复代码（[@epenet] - [#91573]）
+- ESPHome 二进制传感器表示 assist 管道正在运行（[@jesserockz] - [#91406]）
+- 移除先前已弃用的 ISY994 YAML 支持（[@shbatm] - [#91575]）
+- ESPHome 选择器用于 assist 管道选择（[@jesserockz] - [#91526]）
+- VoIP 音频队列（[@synesthesiam] - [#91577]）
+- 在 stt/tts 中使用语言工具（[@synesthesiam] - [#91521]）
+- 在日志簿中使用缓存查找事件类型 ID（[@bdraco] - [#91576]）
+- EasyEnergy：添加两个额外传感器以帮助选择最佳时段（[@sstriker] - [#90543]）
+- 根据可用内存动态调整记录器最大积压大小（[@bdraco] - [#90894]）
+- 清理 MQTT 平台设置和发现启动（[@jbouwh] - [#91007]）
+- 将 hass-nabucasa 提升至 0.65.0（[@balloob] - [#91565]）
+- 改进对话中的注释（[@emontnemery] - [#91595]）
+- 移除对 mqtt 订阅已弃用回调移除的检查（[@jbouwh] - [#91464]）
+- 为管道运行添加时间戳（[@emontnemery] - [#91599]）
+- 未指定时使用首选 assist 管道（[@emontnemery] - [#91611]）
+- 从 async_get_pipeline 中移除语言参数（[@emontnemery] - [#91612]）
+- 添加关闭更新协调器的能力（[@epenet] - [#91456]）
+- 移除 webhook 翻译文件（[@epenet] - [#91616]）
+- 为 `AbstractConversationAgent` 添加 `supported_languages` 属性（[@emontnemery] - [#91588]）
+- 同时支持 stt 实体和旧版提供程序（[@synesthesiam] - [#91633]）
+- 根据 Supervisor 问题生成修复建议（[@mdegat01] - [#90893]）
+- 为 Workday 添加配置流程（[@gjohansson-ST] - [#72558]）
+- 添加带 stt 的 wyoming 集成（[@synesthesiam] - [#91579]）
+- 为 tts.Provider 添加 async_get_supported_voices（[@emontnemery] - [#91649]）
+- 重构 LastFM 以使用简写属性（[@joostlek] - [#91606]）
+- 将 Steam 实体移至独立文件（[@joostlek] - [#91630]）
+- 使 context 成为 async_pipeline_from_audio_stream 的必选参数（[@emontnemery] - [#91658]）
+- 重构 ZHA（[@dmulcahey] - [#91476]）
+- 重构用于列出代理的对话代理 WS API（[@emontnemery] - [#91590]）
+- 调整 AbstractConversationAgent.supported_languages 的类型标注（[@emontnemery] - [#91648]）
+- 将 assist_pipeline 添加到 default_config（[@emontnemery] - [#91651]）
+- 在 ZHA 控制器关闭时清理设备句柄（[@epenet] - [#91591]）
+- 为 WS conversation/agent/info 添加测试（[@emontnemery] - [#91652]）
+- 为蓝牙设备不可用后可重新发现添加测试覆盖（[@bdraco] - [#91645]）
+- 为较新的 bleak 更新蓝牙调试日志（[@bdraco] - [#91643]）
+- 添加匹配 shelly 按钮的测试用例（[@bdraco] - [#91642]）
+- 允许使用复杂模式验证 WS 命令（[@emontnemery] - [#91655]）
+- 修复 SinopeTechnologiesThermostat 中残留的定时器（[@epenet] - [#91681]）
+- 修复 ZHA 灯光过渡中残留的定时器（[@epenet] - [#91683]）
+- 修复 ZHA 防抖器中残留的定时器（[@epenet] - [#91685]）
+- 修复 ZHA 测试中残留的定时器（[@epenet] - [#91688]）
+- 修复 unifiprotect 发现中残留的定时器（[@epenet] - [#91695]）
+- 修复 ZHA 集群测试中残留的定时器（[@epenet] - [#91693]）
+- 为 Thread 检测 eero 品牌（[@balloob] - [#91699]）
+- 根据对 Supervisor 问题的反馈修复修复建议（[@mdegat01] - [#91680]）
+- 从日志簿中移除旧版上下文查找实现（[@bdraco] - [#91710]）
+- 确保启动依赖平台时 MQTT 客户端可用（[@jbouwh] - [#91164]）
+- 将 Home Assistant 基础镜像更新至 2023.04.0（[@frenck] - [#91720]）
+- 修复蓝牙中残留的定时器（第 2 部分）（[@epenet] - [#91674]）
+- 为 StorageCollectionWebsocket.ws_list_item 添加缺失的回调装饰器（[@emontnemery] - [#91727]）
+- 添加用于列出完整 assist 管道所支持语言的 WS API（[@emontnemery] - [#91669]）
+- 在 WS tts/engine/list 中包含匹配的语言（[@emontnemery] - [#91732]）
+- 在 WS stt/engine/list 中包含匹配的语言（[@emontnemery] - [#91731]）
+- 在 WS conversation/agent/list 中包含匹配的语言（[@emontnemery] - [#91730]）
+- 测试在 async_pipeline_from_audio_stream 调用中指定管道（[@emontnemery] - [#91739]）
+- 将 HomeKit 重命名为 HomeKit Bridge（[@frenck] - [#91741]）
+- 添加获取 assist 管道的 WS 命令（[@emontnemery] - [#91725]）
+- 添加新的 Roborock 集成（[@Lash-L] - [#89456]）
+- 为 assist 管道添加额外参数（[@emontnemery] - [#91619]）
+- 修复蓝牙中残留的定时器（第 1 部分）（[@epenet] - [#91673]）
+- 修复 assist_pipeline 测试（[@emontnemery] - [#91757]）
+- 添加 pjlink 常量（[@HarlemSquirrel] - [#91749]）
+- 优先选择国家而非语言族 + MATCH_ALL（[@synesthesiam] - [#91753]）
+- 为 Wyoming 集成添加 Supervisor 附加组件发现（[@frenck] - [#91761]）
+- 修复 wallbox 测试（[@epenet] - [#91752]）
+- 更新转发至 HA 博客文章的 URL（[@DutchDeffy] - [#91698]）
+- 修复 hassio 中残留的计时器（[@epenet] - [#91702]）
+- 修复 netatmo 中残留的计时器（[@epenet] - [#91728]）
+- 将 asyncsleepiq 库升级至 1.3.3（[@kbickar] - [#91772]）
+- VoIP 监听提示音和"未配置"消息（[@synesthesiam] - [#91762]）
+- 为支持蓝牙将推荐的 esphome 版本升级至 2023.4.0（[@bdraco] - [#91509]）
+- 将 aioesphomeapi 升级至 13.7.1（[@bdraco] - [#91783]）
+- 添加 tts 实体（[@MartinHjelmare] - [#91692]）
+- 将 arcam-fmj 升级至 1.3.0（[@kernelpanic85] - [#91747]）
+- 将 ruff 更新至 v0.0.262（[@frenck] - [#91767]）
+- 将 sentry-sdk 更新至 1.20.0（[@frenck] - [#91771]）
+- 在 ZHA 单元测试中加载 quirks（[@puddly] - [#91779]）
+- 将 dbus-fast 升级至 1.85.0（[@bdraco] - [#91784]）
+- 确保设置集成时正确等待依赖项（[@jbouwh] - [#91454]）
+- 让 `snips` 的 MQTT 可用性由依赖项管理（[@jbouwh] - [#91790]）
+- 为 CPython ABI cp311 构建 wheel（[@frenck] - [#91736]）
+- 在配置条目卸载时关闭协调器（[@epenet] - [#91748]）
+- 从 Wheels 任务中移除 libexecinfo-dev 包（[@frenck] - [#91798]）
+- 将 actions/setup-python 从 4.5.0 升级至 4.6.0（@dependabot - [#91792]）
+- 将 codecov/codecov-action 从 3.1.2 升级至 3.1.3（@dependabot - [#91791]）
+- 将 pysiaalarm 更新至 3.1.0（[@eavanvalkenburg] - [#91500]）
+- 将 openwrt-luci-rpc 版本升级至 1.1.16（[@mzdrale] - [#91358]）
+- 修复 discovery 中残留的计时器（[@epenet] - [#91804]）
+- 将 psutil 更新至 5.9.5（[@frenck] - [#91807]）
+- 将 opencv-python-headless 更新至 4.7.0.72（[@frenck] - [#91802]）
+- 为 waze_travel_time 流程使用选择器（[@eifinger] - [#91778]）
+- 修复 usb 中残留的计时器（[@epenet] - [#91800]）
+- 修复 todoist 中残留的计时器（[@epenet] - [#91808]）
+- 修复 tplink 中残留的计时器（[@epenet] - [#91806]）
+- 修复 traccar 中残留的计时器（[@epenet] - [#91812]）
+- 修复 smartthings 测试中残留的计时器（[@epenet] - [#91697]）
+- 将 pyeconet 升级至 0.1.20（[@CodingSquirrel] - [#90950]）
+- 为 broadlink 设备/心跳添加类型提示（[@epenet] - [#91737]）
+- 清理 Plugwise 中的网关逻辑（[@frenck] - [#91769]）
+- 跟进关于引导测试更改的评论（[@jbouwh] - [#91803]）
+- 将 `aionotion` 升级至 2023.04.2 以应对即将到来的 API 变更（[@bachya] - [#91786]）
+- 为 tts 语音添加名称（[@emontnemery] - [#91814]）
+- 为日志簿加速 LazyEventPartialState（[@bdraco] - [#91840]）
+- 在不需要 ORM 行时加速 SQL 查询（[@bdraco] - [#91839]）
+- 将 sense_energy 升级至 0.11.2（[@bdraco] - [#91836]）
+- 移除 mqtt 集成发现中不可达的代码（[@jbouwh] - [#91796]）
+- 将 plugwise 升级至 v0.31.0（[@bouwew] - [#91831]）
+- 改进测试引导依赖项测试中关于修补 \_import 方法的注释（[@jbouwh] - [#91848]）
+- 加速 SQLite/MariaDB/MySQL 上二进制列的处理（[@bdraco] - [#91818]）
+- 添加使用单一支持 color_mode 的 mqtt 灯测试（[@jbouwh] - [#91811]）
+- Reolink 门铃扩展功能（[@starkillerOG] - [#90469]）
+- 为记录器事件类型管理器添加负缓存（[@bdraco] - [#91770]）
+- 为历史记录选择属性时减少列数（[@bdraco] - [#91717]）
+- 为日志簿减少选择的列数（[@bdraco] - [#91718]）
+- 添加更多 PrusaLink 传感器（[@5n8ke] - [#80424]）
+- 将 YARL 更新至 1.9.1（[@frenck] - [#91852]）
+- CI：为 codecov 上传操作添加自动重试（[@frenck] - [#91857]）
+- 为 Accuweather 集成添加空气质量传感器（[@bieniu] - [#91516]）
+- 在 SFR Box 中重构 SnapshotAssertion（[@epenet] - [#90775]）
+- 在 1-wire 测试中使用 SnapshotAssertion（[@epenet] - [#90782]）
+- 针对 cp311 ABI 的若干 Wheels 构建更改（[@frenck] - [#91850]）
+- 为 onvif 添加 webhook 支持（[@bdraco] - [#91485]）
+- 将 whirlpool-sixth-sense 升级至 0.18.3（[@mkmer] - [#91859]）
+- 订阅 mqtt 主题时子状态永远不会为 None（[@jbouwh] - [#91856]）
+- 将 tplink-omada-client 升级至 1.2.4（[@MarkGodwin] - [#91853]）
+- 为 NextDNS 添加新的家长控制开关（[@bieniu] - [#91507]）
+- 更新 Watson TTS 集成中支持的语音列表（[@rutkai] - [#91458]）
+- 将 xknx 更新至 2.9.0（[@farmio] - [#91282]）
+- 对话列表命令支持匹配所有语言的代理（[@balloob] - [#91844]）
+- 将 pyunifiprotect 升级至 4.8.2（[@AngellusMortis] - [#91861]）
+- 更新 Egardia 以支持更多设备（[@tristangrichard] - [#91430]）
+- 为人员实体添加 device_trackers 属性（[@depoll] - [#91312]）
+- 在 Sonos 订阅失败时创建修复问题（[@jjlawren] - [#87437]）
+- 为 PI-Hole 添加诊断功能（[@mib1185] - [#91383]）
+- Wheels：不在 cp311 上构建 azure-servicebus（[@frenck] - [#91862]）
+- CI：取消并发的 Wheel 任务（[@frenck] - [#91867]）
+- 为 BTHome 添加事件（[@Ernst79] - [#91691]）
+- 修正 Synology DSM 传感器的测量单位（[@mib1185] - [#90633]）
+- 修复 wiz 中残留的计时器（[@epenet] - [#91745]）
+- 修复 yeelight SSDP 发现中残留的计时器（[@epenet] - [#91694]）
+- 为 Supervisor 添加实体名称翻译（[@mib1185] - [#90937]）
+- 确保测试中配置条目被卸载（[@epenet] - [#90850]）
+- 添加缺失的 ViCare 诊断测试（[@epenet] - [#90821]）
+- Wheels：不在 cp311 上构建 beacontools（[@frenck] - [#91868]）
+- 将 locationsharinglib 升级至 5.0.1（[@cirrusblau] - [#91259]）
+- Wheels：不在 cp311 上构建 opencv-python-headless（[@frenck] - [#91872]）
+- 在失败时跳过添加 WeMo 设备（[@esev] - [#91621]）
+- 添加 Anova 集成（[@Lash-L] - [#86254]）
+- 回滚"将 opencv-python-headless 更新至 4.7.0.72"（[@frenck] - [#91871]）
+- 当订阅续订失败时将 onvif 事件标记为过期（[@bdraco] - [#91567]）
+- 为 workflow_dispatch 运行添加 run-name [ci]（[@cdce8p] - [#91873]）
+- 在尝试将摄像头快照保存到不允许的路径时抛出异常（[@bdraco] - [#91869]）
+- 为 media/ptz/image onvif 服务处理 404 以允许继续设置（[@bdraco] - [#91875]）
+- 为 Sonos 扬声器添加平衡实体（[@pyos] - [#85205]）
+- 确保 onvif 在摄像头未正确响应时重试设置（[@bdraco] - [#91866]）
+- 为 KNX 系统传感器添加实体名称翻译（[@farmio] - [#91396]）
+- 在 assist 管道的 TTS 输出中使用配置的语音（[@balloob] - [#91878]）
+- 将原始音频文件重命名为 .pcm（[@synesthesiam] - [#91879]）
+- 确保 .pcm 二进制文件的换行符不被更改（[@synesthesiam] - [#91881]）
+- 添加 VoIP 用户（[@balloob] - [#91884]）
+- 改进 notion 的泛型类型（[@cdce8p] - [#91883]）
+- 将 ulid-transform 升级至 0.7.0（[@bdraco] - [#91888]）
+- 将 pylint 更新至 2.17.2（[@cdce8p] - [#91894]）
+- HA deconz：添加对 Tuya Smart Air Housekeeper 6in1 空气质量监测仪的支持（[@m4k2k] - [#87866]）
+- Wheels：在 armhf 上为 Python 3.11 禁用 Pandas（[@frenck] - [#91898]）
+- Assist 管道使用配置的值（[@balloob] - [#91901]）
+- Wyoming tts（[@synesthesiam] - [#91712]）
+- 添加 NUT 设备动作（[@pestevez] - [#80986]）
+- Wheels：修复 armhf 上 env_canada 依赖的拼写错误（[@frenck] - [#91918]）
+- 将 zeroconf 升级至 0.58.0（[@bdraco] - [#91917]）
+- 使用 onvif 抑制 tns1:MediaControl/VideoEncoderConfiguration 的事件（[@bdraco] - [#91916]）
+- 修复负事件类型缓存的迁移问题（[@bdraco] - [#91910]）
+- 避免在不支持的设备上创建 onvif 开关（[@bdraco] - [#91907]）
+- 从 Wyoming TTS 实体中移除重复的名称（[@balloob] - [#91930]）
+- 添加处理提示音（[@synesthesiam] - [#91931]）
+- 在查找前清理 onvif 主题（[@bdraco] - [#91914]）
+- 移除已弃用的 async_get_registry（[@bdraco] - [#91928]）
+- 允许为 STT 实体设置实体名称（[@balloob] - [#91932]）
+- 移除已弃用的 async_setup_platforms（[@bdraco] - [#91929]）
+- 添加 MQTT 风扇方向支持（[@rubenbe] - [#91700]）
+- 从机器构建中移除不需要的 pygatt 包（[@frenck] - [#91940]）
+- 将 Pylast 升级至 5.1.0（[@joostlek] - [#91909]）
+- 不在 assist 管道中解析默认 stt 引擎（[@emontnemery] - [#91936]）
+- 确保 onvif 在摄像头取消订阅失败时仍可被卸载（[@bdraco] - [#91887]）
+- 为 onvif 添加 PullPoint 到 Webhook URL 变化时的保护（[@bdraco] - [#91886]）
+- 当 onvif 设置时间失败时回退到设备地理位置区域时间或无时区（[@bdraco] - [#91882]）
+- 不在 assist 管道中解析默认 tts 引擎（[@emontnemery] - [#91943]）
+- 改进 onvif 配置流程中的错误报告（[@bdraco] - [#91876]）
+- 为 onvif LineDetector 和 CountAggregation 添加规则解析器（[@bdraco] - [#91885]）
+- 为 IMAP 配置流程添加密码套件列表选项（[@jbouwh] - [#91896]）
+- 清理更新事件中 device_entry 永远不会为 None 的不可达代码（[@jbouwh] - [#91855]）
+- 为 Roborock 添加吸尘器测试（[@Lash-L] - [#91870]）
+- 修复 zh Hant/Hans（[@synesthesiam] - [#91390]）
+- 抑制与 audioop 弃用相关的 pylint 错误（[@emontnemery] - [#91950]）
+- 修正 AVM FRITZ!SmartHome 中的实体类别（[@mib1185] - [#91073]）
+- 修复 powerwall 字符串中的拼写错误（[@bdraco] - [#91956]）
+- Elmax - 使用重试方式处理 422 忙碌错误（[@albertogeniola] - [#91926]）
+- 依赖项升级至 forecast-solar 3.0.0（[@koleo9am] - [#91951]）
+- 在重启管道前等待 TTS 完成（[@synesthesiam] - [#91962]）
+- 在启动时创建默认 assist 管道（[@emontnemery] - [#91947]）
+- 使用首选区域列表中的顺序（[@synesthesiam] - [#91959]）
+- 将 yalexs 升级至 1.3.2（[@bdraco] - [#91963]）
+- 为 Roborock 添加拖地功能（[@Lash-L] - [#91766]）
+- 将 aiounifi 升级至 v47（[@Kane610] - [#91966]）
+- 将 home-assistant-bluetooth 升级至 1.10.0（[@bdraco] - [#91977]）
+- 确保 describe 事件抛出异常时日志簿仍能响应（[@bdraco] - [#91961]）
+- 在管道配置错误时播放预录消息（[@synesthesiam] - [#91985]）
+- 升级 ZHA 依赖项（[@puddly] - [#91969]）
+- 在 hassio 发现数据中包含 UUID（[@emontnemery] - [#91970]）
+- 跟随源传感器的不可用状态（[@dgomes] - [#91975]）
+- 移除 EDL21 集成中未使用的属性（[@StephanU] - [#91922]）
+- 将 TriggerBaseEntity 移入 helpers（[@gjohansson-ST] - [#91945]）
+- 支持 Prosegur 中的多个合同（[@dgomes] - [#89097]）
+- Elmax/传感器改进（[@albertogeniola] - [#74323]）
+- 将 sqlalchemy 升级至 2.0.10（[@bdraco] - [#91982]）
+- 将 asyncsleepiq 库升级至 1.3.4（[@ClayBenson94] - [#91860]）
+- 从 stt 和 tts 中移除模糊语言匹配（[@emontnemery] - [#92002]）
+- 为警报控制面板 - Elmax 添加撤防码检查（[@albertogeniola] - [#91158]）
+- 修复云连接信号只触发一次的问题（[@emontnemery] - [#92009]）
+- 调整几个与 `stt` 和 `tts` 相关的断言（[@emontnemery] - [#92012]）
+- 为 onvif 添加重新认证（[@bdraco] - [#91957]）
+- 将 tibber 库更新至 0.27.1（[@Danielhiversen] - [#92016]）
+- 将 hass-nabucasa 从 0.65.0 升级至 0.66.1（[@ludeeus] - [#92020]）
+- 修复时区问题（[@vingerha] - [#92005]）
+- 使用附加组件 uuid 作为 wyoming 配置条目的唯一 ID（[@emontnemery] - [#92008]）
+- 修复注释中的拼写错误（[@davet2001] - [#92021]）
+- 将 zwave-js-server-python 升级至 0.48.0（[@raman325] - [#91989]）
+- 对于没有标题的对话代理回退使用域名（[@emontnemery] - [#92014]）
+- 为所有窗帘启用打开、关闭、停止设备动作（[@mvdwetering] - [#92006]）
+- 不重新加载 Shelly TRV 配置条目（[@bieniu] - [#92000]）
+- 清理 tts 测试夹具（[@MartinHjelmare] - [#92025]）
+- 仅在高级模式下显示 MQTT 高级设置（[@jbouwh] - [#91996]）
+- 为 mqtt_statestream 的测试添加关于使用 xfail 的说明（[@jbouwh] - [#91999]）
+- 为 Freebox 添加摄像头平台（[@nachonam] - [#88104]）
+- 反转 ISY994 黄昏/黎明传感器以匹配预期状态（[@shbatm] - [#92035]）
+- ISY994 在无位置调用打开窗帘时移除值（[@shbatm] - [#92036]）
+- 清理默认 ZHA 实体名称（[@puddly] - [#91841]）
+- 将 yalexs-ble 升级至 2.1.16（[@bdraco] - [#92034]）
+- 使用云端 stt + tts 自动创建 assist 管道（[@emontnemery] - [#91991]）
+- 添加按钮实体以手动将 zwave 通知值置为空闲（[@raman325] - [#91446]）
+- 允许在 TTS 引擎部分的缓存键中使用数字（[@synesthesiam] - [#92031]）
+- 根据音频长度设置 TTS 超时（[@synesthesiam] - [#92032]）
+- 将 aioesphomeapi 升级至 13.7.2（[@bdraco] - [#92027]）
+- 将 zeroconf 升级至 0.58.2（[@bdraco] - [#92049]）
+- 正确允许 UniFi 控制 PoE 直通（[@Kane610] - [#92028]）
+- 将 forecast-solar 能量传感器的测量单位设置为 Wh（[@koleo9am] - [#92022]）
+- 仅检查一次 support_entry_unload/support_remove_from_device（[@bdraco] - [#92041]）
+- 将 hass-nabucasa 从 0.66.1 升级至 0.66.2（[@ludeeus] - [#92054]）
+- 对蓝牙内部进行小幅清理（[@bdraco] - [#92045]）
+- 从云客户端中移除云 assist 管道设置（[@emontnemery] - [#92056]）
+- 将 assist_pipeline 设为 cloud 的 after 依赖（[@emontnemery] - [#92057]）
+- 修复 Nextcloud YAML 弃用消息中的拼写错误（[@farmio] - [#92060]）
+- 修复 Wyoming 的 tts 附加组件发现（[@frenck] - [#92064]）
+- 调整 /api/cloud/login 的响应（[@emontnemery] - [#92058]）
+- 如果默认 TTS 缓存目录存在则使 TTS 测试失败（[@emontnemery] - [#92023]）
+- 添加今日剩余发电量估算（[@koleo9am] - [#91965]）
+- 为 Home Assistant Yellow 添加 LED 设置支持（[@emontnemery] - [#86451]）
+- 为 imap 集成添加代码所有者（[@jbouwh] - [#92067]）
+- 添加 assist 管道和语言选择器（[@bramkragten] - [#92030]）
+- 确保 lutron_caseta 日志簿平台在集成未加载时不抛出异常（[@bdraco] - [#91978]）
+- 如果仪表盘不可用则稍后重试创建 esphome 更新实体（[@bdraco] - [#92042]）
+- 让 switch_as_x 了解公开的实体（[@emontnemery] - [#92059]）
+- 确保 device_automation 可以处理 RequirementsNotFound（[@bdraco] - [#92037]）
+- 通过将邮件文本正文截断至 2 KiB 修复大型 imap_content 事件警告（[@jbouwh] - [#92066]）
+- 回滚"如果默认 TTS 缓存目录存在则使 TTS 测试失败（#92023）"（[@frenck] - [#92079]）
+- 将前端更新至 20230426.0（[@bramkragten] - [#92074]）
+- 修复 Matter 窗帘设备类别和反转位置（[@marcelveldt] - [#92063]）
+- 允许将 ZHA 默认灯光过渡时间配置为浮点数（[@puddly] - [#92075]）
+- 在 ZHA 的配置流程中添加警告步骤，建议不要使用某些无线电设备（[@puddly] - [#92078]）
+- 在移除 matter 桥接器时移除桥接的 matter 设备（[@ArturoGuerra] - [#91995]）
+- 从管道选择器设置 pipeline_id（[@jesserockz] - [#92085]）
+- ESPHome 语音助手：版本 2 - 将原始 tts 音频流回设备进行播放（[@jesserockz] - [#92052]）
+- 将 intents 升级至 2023.4.26（[@synesthesiam] - [#92070]）
+- 为 ZHA 添加信道更改 API（[@puddly] - [#92076]）
+- 从 transmission 服务清单中移除 name 属性（[@avee87] - [#92083]）
+- 将 YARL 更新至 1.9.2（[@frenck] - [#92086]）
+- 修复 Synology DSM 中通过 SSDP 或 Zeroconf 发现的重新配置（[@mib1185] - [#92088]）
+- 修复 Assist 实体名称的大小写（[@balloob] - [#92098]）
+- 在事件中使用管道 ID（[@balloob] - [#92100]）
+- 修复 vizio 的 integration_type（[@raman325] - [#92103]）
+- 避免向 Google Assistant 公开不支持的实体（[@emontnemery] - [#92105]）
+- 避免向 Alexa 公开不支持的实体（[@emontnemery] - [#92107]）
+- 修复 frontier_silicon 不重试设置且缺少字符串的问题（[@wlcrs] - [#92111]）
+- 添加 WS 命令 cloud/alexa/entities/get（[@emontnemery] - [#92121]）
+- 将前端更新至 20230427.0（[@piitaya] - [#92123]）
+- 将 sqlalchemy 升级至 2.0.11 以修复 postgresql 的一个严重回归（[@bdraco] - [#92126]）
+- 为 Wyoming 集成添加附加组件发现 URL 和标题（[@frenck] - [#92129]）
+- 将 roborock 升级至 0.8.1 以修复测试版问题（[@Lash-L] - [#92131]）
+- 修复 Workday 的选项流程（[@gjohansson-ST] - [#92140]）
+- 修复使用 Konke 按钮时 ZHA 启动失败的问题（[@puddly] - [#92144]）
+- 确保清除操作可以清理数据库中旧格式的分离状态（[@bdraco] - [#92145]）
+- 修复被忽略的 Apple TV 被反复扫描的问题（[@bdraco] - [#92150]）
+- 将 Roborock 升级至 0.8.3（[@Lash-L] - [#92151]）
+- 正确解析 Sonos 广播的 `media_source` URL（[@jjlawren] - [#92154]）
+- 保持 assist 的公开设置同步（[@emontnemery] - [#92158]）
+- 将 pyvizio 升级至 0.1.61（[@raman325] - [#92161]）
+- 将 lakeside 升级至 0.13（[@nkgilley] - [#92173]）
+- 修复 ZHA 设备触发器（[@dmulcahey] - [#92186]）
+- 修复禁用出生消息时 mqtt 订阅防抖器初始延迟过长的问题（[@jbouwh] - [#92188]）
+- 将前端更新至 20230428.0（[@piitaya] - [#92190]）
+- 为 BAF 风扇添加缺失的 PRESET_MODE 功能（[@jfroy] - [#92200]）
+- 修复 bond 风扇中缺失的 preset_mode 功能（[@bdraco] - [#92202]）
+- 将 BMW 目标 SoC 移至 number 平台（[@rikroe] - [#91081]）
+- 回滚"在 Overkiz 中为 DynamicShutter（ogp:Shutter）添加静音选项"（[@iMicknl] - [#91354]）
+- 将 AVM FRITZ!Box Tools 的呼叫转移开关转换为协调器实体（[@mib1185] - [#91913]）
+- 修复 solaredge-local 的 protobuf 异常（[@rajeevan] - [#92090]）
+- 修复包含已禁用实体的 Insteon 场景（[@teharris1] - [#92137]）
+- 将 `sonos-websocket` 升级至 0.1.0（[@jjlawren] - [#92209]）
+- 将 env_canada 升级至 0.5.34（[@michaeldavie] - [#92216]）
+- 为无效 rrule 日历错误消息添加更多细节（[@allenporter] - [#92222]）
+- 修复 history YAML 弃用问题（[@frenck] - [#92238]）
+- 修复 Filter 实体中未知/不可用的源传感器（[@frenck] - [#92241]）
+- 将 plugwise 升级至 v0.31.1（[@bouwew] - [#92249]）
+- 将 pyunifiprotect 升级至 4.8.3（[@bdraco] - [#92251]）
+- 固定 `pyasn1` 和 `pysnmplib`，因为 `pyasn1` 0.5.0 包含向后不兼容的更改，且 `pysnmp-pyasn1` 和 `pyasn1` 都使用 `pyasn1` 命名空间（[@bdraco] - [#92254]）
+- 当 detail 以字节形式返回时处理 onvif 错误（[@bdraco] - [#92259]）
+- 添加 VoIP 错误提示音（[@synesthesiam] - [#92260]）
+- 修复 Google Mail 传感器的键错误（[@tkdrob] - [#92262]）
+- 修复 MQTT 证书文件设置（[@jbouwh] - [#92266]）
+- 修复 Fritz!Tools 中的呼叫转移更新（[@mib1185] - [#92267]）
+- 自动修复 MySQL 架构中不正确的排序规则（[@bdraco] - [#92270]）
+- 在 ONVIF 配置流程中处理由错误端口引起的 AttributeError（[@bdraco] - [#92272]）
+- 修复当 API 报告 locking 和 locked 具有相同时间戳时的 august 锁状态（[@bdraco] - [#92276]）
+- 将 pynina 升级至 0.3.0（[@DeerMaximum] - [#92286]）
+- 在本地日历中添加缺失的 fstring（[@tkdrob] - [#92288]）
+- 阻止安装 pysnmp，因为它不适用于较新的 Python（[@bdraco] - [#92292]）
+- 升级 beacontools 以修复与 construct<2.10 和 >=2.8.16 的冲突（[@bdraco] - [#92293]）
+- 将 bleak 升级至 0.20.2（[@bdraco] - [#92294]）
+- 确保 onvif webhook 可以被注册（[@bdraco] - [#92295]）
+- 修复启动 snips 时 mqtt 不可用的问题（[@jbouwh] - [#92296]）
+- 允许在 VoIP 中配置 SIP 端口（[@synesthesiam] - [#92210]）
+- 减小迁移事务的大小以适应缓慢/繁忙的系统（[@bdraco] - [#92312]）
+- 在 onvif 设置被意外取消时重试（[@bdraco] - [#92313]）
+- 将 sqlalchemy 升级至 2.0.12（[@bdraco] - [#92315]）
+- 修复 SQL 中 db_url 的问题（[@gjohansson-ST] - [#92324]）
+- 添加 voip 配置 URL（[@balloob] - [#92326]）
+- 避免不必要地轮询 ZHA 电气测量传感器（[@dmulcahey] - [#92330]）
+- 如果摄像头报告不支持则避免启动 ONVIF PullPoint（[@bdraco] - [#92333]）
+- 将 voip-utils 升级至 0.0.6（[@synesthesiam] - [#92334]）
+- 将前端更新至 20230501.0（[@bramkragten] - [#92339]）
+- 增加 sense 中的默认超时（[@jpettitt] - [#90556]）
+- 将 ulid-transform 升级至 0.7.2（[@bdraco] - [#92344]）
+- 清理 zwave_js.cover（[@raman325] - [#92353]）
+- 更晚启动 onvif 事件（[@bdraco] - [#92354]）
+- 允许向助手公开不在实体注册表中的实体（[@emontnemery] - [#92363]）
+- 将前端更新至 20230502.0（[@bramkragten] - [#92373]）
+- 修复反序列化错误并添加测试覆盖（[@balloob] - [#92382]）
+- 将 pybravia 升级至 0.3.3（[@Drafteed] - [#92378]）
+- 为 ZHA 添加窗帘绑定（[@repaxan] - [#92387]）
+- 改进公开实体测试（[@emontnemery] - [#92389]）
+- 在 ExposedEntities 中不使用存储集合辅助元素（[@emontnemery] - [#92396]）
+- 允许向默认对话代理公开任何实体（[@emontnemery] - [#92398]）
+- 升级 ZHA quirks（[@dmulcahey] - [#92400]）
+- 将前端更新至 20230503.0（[@bramkragten] - [#92402]）
+- 允许在任何实体上设置 google 禁用 2fa 标志（[@emontnemery] - [#92403]）
+- 在 onvif 中处理 webhook URL 被拒绝的情况（[@bdraco] - [#92405]）
+- 在云列表中包含所有实体（[@emontnemery] - [#92406]）
+- 在云测试中使用 exposed_entities API（[@emontnemery] - [#92408]）
+- 更新用于获取实体的云 WS API（[@emontnemery] - [#92409]）
+- 将前端更新至 20230503.1（[@bramkragten] - [#92410]）
+- 将 bluetooth-auto-recovery 升级至 1.1.1（[@bdraco] - [#92412]）
+- 为所有 Alexa 实体迁移云设置（[@emontnemery] - [#92413]）
+- 在意图处理器中跳过未公开的实体（[@synesthesiam] - [#92415]）
+- 为所有 Google 实体迁移云设置（[@emontnemery] - [#92416]）
+- 通过 VoIP 传递 OPUS 载荷 ID（[@synesthesiam] - [#92421]）
+- 将 voip-utils 升级至 0.0.7（[@synesthesiam] - [#92372]）
 [#56446]: https://github.com/home-assistant/core/pull/56446
 [#66494]: https://github.com/home-assistant/core/pull/66494
 [#70233]: https://github.com/home-assistant/core/pull/70233

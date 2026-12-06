@@ -12,27 +12,19 @@ categories:
 - Core
 og_image: /images/blog/2022-05/social.png
 ---
-
 <a href='/integrations/#version/2022.5'><img src='/images/blog/2022-05/social.png' style='border: 0;box-shadow: none;'></a>
 
-Home Assistant Core 2022.5!
+Home Assistant Core 2022.5！
 
-And, as often said: "All things seem possible in May!". Well, possibilities
-we have for you this last month of spring.
+正如人们常说的："五月里，一切皆有可能！"。在这个春季的最后一个月，我们为您带来了诸多可能。
 
-The most visible thing this release is the next iteration of the settings menu,
-of which the result, to me personally, makes tons of sense. It took me a bit
-to get used to, but honestly I like it! 🤩
+本次发布最显眼的变化是设置菜单的下一次迭代，其结果（就我个人而言）非常合理。我花了一点时间才适应，但说实话，我很喜欢！🤩
 
-Meanwhile, at [Nabu Casa], they released annual subscriptions for Home Assistant
-Link (formerly known as Home Assistant Cloud) worldwide (except for Canada, the UK, and the EU, they will follow soon with
-local currency support).
+与此同时，[Nabu Casa] 在全球范围内（加拿大、英国和欧盟除外，这些地区将很快跟进支持当地货币）为 Home Assistant Link（前身为 Home Assistant Cloud）发布了年度订阅。
 
-I'm also very excited to present you with a whole lot of new powerful
-automations and scripts features! Some for the UI, but there are some real
-game changers in there that our YAML community will love! 🤖
+我还非常高兴地向大家展示大量全新的强大自动化和脚本功能！其中一些面向 UI，但也有一些真正的游戏规则改变者，我们的 YAML 社区一定会喜欢！🤖
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
@@ -40,112 +32,89 @@ Enjoy the release!
 
 <!--more-->
 
-- [Reorganized settings menu](#reorganized-settings-menu)
-- [Find entities even quicker than before](#find-entities-even-quicker-than-before)
-- [New automation & script features](#new-automation--script-features)
+- [重新组织的设置菜单](#reorganized-settings-menu)
+- [比以往更快地查找实体](#find-entities-even-quicker-than-before)
+- [全新的自动化与脚本功能](#new-automation--script-features)
   - [If-then](#if-then)
-  - [Calendar trigger](#calendar-trigger)
+  - [日历触发器](#calendar-trigger)
   - [For each](#for-each)
-  - [Disable any trigger, condition, or action](#disable-any-trigger-condition-or-action)
-  - [Continue on error](#continue-on-error)
-  - [Stopping a script or automation](#stopping-a-script-or-automation)
-  - [Parallelizing actions](#parallelizing-actions)
-  - [Using a single state trigger for multiple entities](#using-a-single-state-trigger-for-multiple-entities)
-  - [Trigger on not matching to/from states](#trigger-on-not-matching-tofrom-states)
-  - [Shorthand notation for logical conditions](#shorthand-notation-for-logical-conditions)
-- [Gauge card segment colors](#gauge-card-segment-colors)
-- [Database optimizations](#database-optimizations)
-- [Update entity updates](#update-entity-updates)
-- [Insteon control panel](#insteon-control-panel)
-- [Template selector](#template-selector)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New Integrations](#new-integrations)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2022.5.1 - May 5](#release-202251---may-5)
-- [Release 2022.5.2 - May 6](#release-202252---may-6)
-- [Release 2022.5.3 - May 8](#release-202253---may-8)
-- [Release 2022.5.4 - May 12](#release-202254---may-12)
-- [Release 2022.5.5 - May 18](#release-202255---may-18)
-- [Need help? Join the community!](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+  - [禁用任意触发器、条件或动作](#disable-any-trigger-condition-or-action)
+  - [出错时继续](#continue-on-error)
+  - [停止脚本或自动化](#stopping-a-script-or-automation)
+  - [并行运行动作](#parallelizing-actions)
+  - [为多个实体使用单个状态触发器](#using-a-single-state-trigger-for-multiple-entities)
+  - [在不匹配 to/from 状态时触发](#trigger-on-not-matching-tofrom-states)
+  - [逻辑条件的简写表示法](#shorthand-notation-for-logical-conditions)
+- [仪表盘卡片分段颜色](#gauge-card-segment-colors)
+- [数据库优化](#database-optimizations)
+- [更新实体的更新](#update-entity-updates)
+- [Insteon 控制面板](#insteon-control-panel)
+- [模板选择器](#template-selector)
+- [其他值得注意的变化](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [现已可通过 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2022.5.1 版本 - 5 月 5 日](#release-202251---may-5)
+- [2022.5.2 版本 - 5 月 6 日](#release-202252---may-6)
+- [2022.5.3 版本 - 5 月 8 日](#release-202253---may-8)
+- [2022.5.4 版本 - 5 月 12 日](#release-202254---may-12)
+- [2022.5.5 版本 - 5 月 18 日](#release-202255---may-18)
+- [需要帮助？加入社区！](#need-help-join-the-community)
+- [向后不兼容的变化](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变化](#all-changes)
 
 
-## Reorganized settings menu
+## 重新组织的设置菜单
 
-A couple of releases ago, we started reorganizing the configuration menu, and
-this release is bringing the next big step in that reorganization.
+在之前的几个版本中，我们开始重新组织配置菜单，而本次发布带来了这次重组的下一个重大步骤。
 
-The goal is to have everything in a single logical place, and after user tests
-and many discussions in frontend and UX channels, this is what the menu
-now looks like:
+我们的目标是让所有内容都处于一个合乎逻辑的位置。经过用户测试以及在前端和 UX 频道中的多次讨论，菜单现在变成了这个样子：
 
 <img class="no-shadow" src='/images/blog/2022-05/configuration-menu.png' alt='Screenshot showing the new configuration menu structure'>
 
-Most notably, it's been renamed from "Configuration" to "Settings", and we have a
-brand new "System" submenu (shown on the right in the above screenshot).
+最显著的是，它已从"配置"更名为"设置"，并且我们有一个全新的"系统"子菜单（见上方截图右侧）。
 
-Are you running Home Assistant OS? The Supervisor has been fully merged into
-the settings menu to provide a seamless/unified experience. It removes
-weirdness like having a network section in one menu and the Supervisor section.
+您在运行 Home Assistant OS 吗？Supervisor 已完全合并到设置菜单中，以提供无缝/统一的体验。这消除了诸如在一个菜单中有网络部分而在另一个菜单中有 Supervisor 部分之类的奇怪现象。
 
-Blueprints moved to the automations & scenes section, and by popular request:
-Helpers have moved to the devices & services page.
+蓝图已移至自动化与场景部分，并且应大众要求：辅助元素已移至设备与服务页面。
 
-YAML configuration tools have a new home in the developer tools, a more
-logical place for YAML configuration checks and reloading.
+YAML 配置工具在开发者工具中有了新家，对于 YAML 配置检查和重载来说，这是一个更合乎逻辑的位置。
 
-You might notice some of the new menu items are fairly empty. For those menus,
-like "Storage" and "Hardware", we have more content planned soon!
+您可能会注意到一些新的菜单项相当空。对于这些菜单，例如"存储"和"硬件"，我们计划很快添加更多内容！
 
-Just to be sure, we have added a list of changes to the backward-incompatible changes section;
-please check those out in case you are missing something.
+为了保险起见，我们在向后不兼容的变化部分中添加了一份变更列表；如果您发现缺少了什么，请查看该部分。
 
-## Find entities even quicker than before
+## 比以往更快地查找实体
 
-Looking to access that one entity quickly? But it isn't on your dashboard?
+想要快速访问某个实体？但它不在您的仪表盘上？
 
-The [Quick Bar](/docs/tools/quick-bar/) helps with that; just press `e` anywhere
-you are in Home Assistant. This release adds a quick search button to the
-dashboards as well, so you can look up and access any entity you need,
-even when it is not on your current dashboard.
+[快速栏](/docs/tools/quick-bar/)可以帮到您；在 Home Assistant 的任何位置，只需按下 `e` 即可。本次发布还在仪表盘上添加了一个快速搜索按钮，因此您可以查找并访问所需的任何实体，即使它不在您当前的仪表盘上。
 
 <img class="no-shadow" src='/images/blog/2022-05/entity-finder.png' alt='Screenshot showing the new quick search button'>
 
-To conserve space, the search is not shown on mobile devices; but is available
-via the overflow menu (the three dots in the top right).
+为了节省空间，搜索功能不会显示在移动设备上；但可以通过溢出菜单（右上角的三个点）使用。
 
-## New automation & script features
+## 全新的自动化与脚本功能
 
-This release is packed with new automation & script features! Some have been
-added to the UI, and others are advanced features that are only available when
-using YAML.
+本次发布充满了全新的自动化与脚本功能！其中一些已添加到 UI 中，另一些则是仅在使用 YAML 时可用的高级功能。
 
-One thing almost all these changes have in common: They have been requested
-and voted for by the community in our [Feature Requests] forum.
+几乎所有这些变化都有一个共同点：它们都是由社区在我们的[功能请求]论坛中提出并投票支持的。
 
 [Feature Requests]: https://community.home-assistant.io/c/feature-requests/13
 
 ### If-then
 
-When we introduced the [Choose action](/docs/scripts/#choose-a-group-of-actions),
-our goal was to provide a structure that allowed for other action sequences
-selectively based on conditions.
+当我们推出[选择动作](/docs/scripts/#choose-a-group-of-actions)时，我们的目标是提供一种结构，允许根据条件有选择地执行其他动作序列。
 
-While this structure is very flexible and extensive, there was still a desire
-for an if-then(-else) structure that is small, simple, compact, and clean.
-This release brings you just that.
+虽然这种结构非常灵活且功能丰富，但人们仍然希望有一个小巧、简单、紧凑且干净的 if-then(-else) 结构。本次发布正好为您带来了这一点。
 
-The new if-then action is available via YAML and via the UI using automations
-and scripts editors.
+新的 if-then 动作可通过 YAML 使用，也可通过使用自动化和脚本编辑器的 UI 使用。
 
 <img class="no-shadow" src='/images/blog/2022-05/if-then.png' alt='Screenshot showing If-then'>
 
 {% details "If-then example in YAML" %}
 
-If YAML automations are more your thing, this is how you can use the new
-if-then action in your automations and scripts.
+如果您更喜欢 YAML 自动化，以下是在自动化和脚本中使用新 if-then 动作的方法。
 
 ```yaml
 actions:
@@ -166,8 +135,7 @@ actions:
           message: "Skipped cleaning, someone is home!"
 ```
 
-Note that that `if` also supports a shorthand condition template (if that
-is more your style), for example:
+请注意，`if` 还支持简写条件模板（如果这更符合您的风格），例如：
 
 {% raw %}
 
@@ -185,28 +153,22 @@ actions:
 
 {% enddetails %}
 
-[More information can be found in the scripts documentation](/docs/scripts/#if-then).
+[更多信息可在脚本文档中找到](/docs/scripts/#if-then)。
 
-### Calendar trigger
+### 日历触发器
 
-[@allenporter] gave the [Calendar] integration (and the [Google Calendars]
-integration) lots of love. In the process, a new Calendar trigger was added,
-which is available for use in your automations.
+[@allenporter] 对[日历]集成（以及 [Google 日历]集成）进行了大量改进。在此过程中，添加了一个新的日历触发器，可在您的自动化中使用。
 
 <p class='img'>
 <img class="no-shadow" src='/images/blog/2022-05/calendar-trigger.png' alt='Screenshot showing the new calendar trigger in the UI'>
-The new calendar trigger is available in the automation editor.
+新的日历触发器现已在自动化编辑器中可用。
 </p>
 
-This brand new trigger is slightly more flexible than the (previously only
-other option) state trigger. It is available for automations in YAML as well,
-and the trigger provides [lots of trigger variables](/docs/automation/trigger-data/#calendar-triggers)
-you can use in your templates.
+这个全新的触发器比（之前唯一的其他选项）状态触发器稍微灵活一些。它也可用于 YAML 编写的自动化，并且该触发器提供了[大量触发器变量](/docs/automation/trigger-data/#calendar-triggers)，您可以在模板中使用。
 
 {% details "Calendar trigger example in YAML" %}
 
-The calendar trigger is, of course, also available in YAML. This automation
-example shows the use of the trigger and some of the variables it provides.
+日历触发器当然也可在 YAML 中使用。这个自动化示例展示了该触发器的用法及其提供的一些变量。
 
 {% raw %}
 
@@ -228,7 +190,7 @@ automation:
 
 {% enddetails %}
 
-[More information can be found in the Calendar integration documentation](/integrations/calendar/#automation).
+[更多信息可在日历集成文档中找到](/integrations/calendar/#automation)。
 
 [@allenporter]: https://github.com/allenporter
 [Calendar]: /integrations/calendar/
@@ -236,16 +198,11 @@ automation:
 
 ### For each
 
-We had several options available to repeat a [group of actions]. For example,
-repeating based on a count, while a condition passes, or until a condition
-passes.
+我们有多种选项可用于重复执行[一组动作]。例如，基于次数重复、在条件满足期间重复，或直到条件满足为止重复。
 
-These are very powerful, but repeating a sequence for each item in a list
-was also requested and voted for. This release adds: For each.
+这些功能非常强大，但社区也提出并投票支持了针对列表中每一项重复执行序列的需求。本次发布新增了：For each。
 
-This is an advanced feature and is only available for use in automations written
-manually in YAML. Here is an example that sends out two notifications in
-different languages:
+这是一项高级功能，仅适用于以 YAML 手动编写的自动化。以下是一个以不同语言发送两条通知的示例：
 
 {% raw %}
 
@@ -265,40 +222,27 @@ repeat:
 
 {% endraw %}
 
-Each item in the list will be run against a sequence of actions, and the item
-is available as a variable you can use in your templates. The items you can
-provide to `for_each` can be mappings, lists of just strings, and even complex
-templates that provide a list as a result.
+列表中的每一项都将针对一个动作序列运行，并且该项作为一个变量提供，您可以在模板中使用。您可以提供给 `for_each` 的项可以是映射、仅包含字符串的列表，甚至是能返回列表结果的复杂模板。
 
-[More information can be found in the scripts documentation](/docs/scripts/#for-each).
+[更多信息可在脚本文档中找到](/docs/scripts/#for-each)。
 
 [group of actions]: /docs/scripts/#repeat-a-group-of-actions
 
-### Disable any trigger, condition, or action
+### 禁用任意触发器、条件或动作
 
-Sometimes, you may want to disable a specific trigger, action, or condition,
-whether this is for testing, a temporary workaround, or any other reason.
+有时，您可能想要禁用特定的触发器、动作或条件，无论是为了测试、临时变通方案还是任何其他原因。
 
-In YAML, you'd comment out parts of your automation, but if you wanted
-to do that in the UI, the only option you have is to delete it from the
-automation or script.
+在 YAML 中，您可以注释掉自动化的一部分，但如果您想在 UI 中做到这一点，唯一的选项就是从自动化或脚本中删除它。
 
-In this release, we added support for disabling a trigger, action, or condition;
-without the need for removing it or commenting it out! A disabled trigger
-won't fire, a disabled condition always passes, and a disabled action is
-skipped.
+在本次发布中，我们添加了对禁用触发器、动作或条件的支持；无需删除它或将其注释掉！禁用的触发器不会触发，禁用的条件始终通过，禁用的动作会被跳过。
 
 <img class="no-shadow" src='/images/blog/2022-05/disabled-condition.png' alt='Screenshot showing a disabled condition in a UI automation'>
 
 {% details "Disabled example in YAML" %}
 
-If YAML automations are more your thing, this disabled feature is still
-helpful. While, of course, you can still comment parts out easily; using
-this feature will make disabled parts still show up in automation and
-script debug traces.
+如果您更喜欢 YAML 自动化，这个禁用功能仍然很有用。当然，您仍然可以轻松地注释掉部分内容；但使用此功能将使被禁用的部分仍然显示在自动化和脚本的调试跟踪中。
 
-Every trigger, condition, and action now has an `enabled` parameter. Which
-you can set to `false` to disable that section. For example:
+现在每个触发器、条件和动作都有一个 `enabled` 参数。您可以将其设置为 `false` 以禁用该部分。例如：
 
 ```yaml
 # Example automation with a disabled trigger
@@ -317,27 +261,21 @@ automation:
 
 {% enddetails %}
 
-More information can be found in the disabled [Triggers], [Conditions],
-and [Actions] documentation.
+更多信息可在[触发器]、[条件]和[动作]的禁用文档中找到。
 
 [Actions]: /docs/scripts/#disabling-an-action
 [Conditions]: /docs/scripts/conditions#disabling-a-condition
 [Triggers]: /docs/automation/trigger/#disabling-a-trigger
 
-### Continue on error
+### 出错时继续
 
-An automation runs a sequence of actions. One of the questions we
-often see/read/get is: "If one of the actions fails, why does the whole
-automation stop?"
+自动化会运行动作序列。我们经常看到/读到/收到的一个问题是："如果其中一个动作失败了，为什么整个自动化会停止？"
 
-Good question! To answer this, we have added: Continue on error.
+好问题！为了解决这个问题，我们添加了：出错时继续。
 
-It allows specific steps in an automation or script sequence to fail
-without interrupting the rest of the sequence.
+它允许自动化或脚本序列中的特定步骤失败，而不会中断序列的其余部分。
 
-This advanced feature is currently only available for automations and scripts
-written in YAML. The following example shows an automation action that will
-always run the second action, even if the first action fails with an error:
+这项高级功能目前仅适用于以 YAML 编写的自动化和脚本。以下示例展示了一个自动化动作，即使第一个动作因错误而失败，它也始终会运行第二个动作：
 
 ```yaml
 action:
@@ -354,24 +292,21 @@ action:
       message: "I'm fine..."
 ```
 
-[More information can be found in the scripts documentation](/docs/scripts/#continuing-on-error).
+[更多信息可在脚本文档中找到](/docs/scripts/#continuing-on-error)。
 
-### Stopping a script or automation
+### 停止脚本或自动化
 
-You can now stop a script or automation halfway using the Stop action.
-Combined with the previously mentioned new If-then action, this can be used
-to stop an automation or script conditionally.
+您现在可以使用停止动作在中途停止脚本或自动化。结合前面提到的新 If-then 动作，这可用于有条件地停止自动化或脚本。
 
-For example, this can be helpful if you want just part of an automation to
-run when you are home and run it at full when you are away.
+例如，如果您希望自动化的一部分仅在您在家时运行，而在您外出时完整运行，这会很有帮助。
 
-This feature is available both via the UI and YAML.
+此功能可通过 UI 和 YAML 使用。
 
 <img class="no-shadow" src='/images/blog/2022-05/stop-action.png' alt='Screenshot showing the new stop action'>
 
 {% details "Stop example in YAML" %}
 
-When writing YAML automations or scripts, this is how the Stop action looks:
+在编写 YAML 自动化或脚本时，停止动作如下所示：
 
 ```yaml
 action:
@@ -382,20 +317,15 @@ action:
 
 {% enddetails %}
 
-[More information can be found in the scripts documentation](/docs/scripts/#stopping-a-script-sequence)
+[更多信息可在脚本文档中找到](/docs/scripts/#stopping-a-script-sequence)
 
-### Parallelizing actions
+### 并行运行动作
 
-This release introduces a highly advanced feature that provides a way to
-parallelize actions.
+本次发布引入了一项非常高级的功能，提供了一种并行运行动作的方法。
 
-By default, all actions in Home Assistant run sequentially. This means the
-next action is only started after the current action has been completed.
+默认情况下，Home Assistant 中的所有动作都是按顺序运行的。这意味着下一个动作只有在当前动作完成后才会开始。
 
-Running in serial is not always needed, for example, if the sequence of actions
-doesn’t rely on each other and order doesn’t matter. For those cases, the
-parallel action can be used to run the actions in the sequence in parallel,
-meaning all the actions are started simultaneously.
+串行运行并不总是必要的，例如，当动作序列彼此不依赖且顺序无关紧要时。对于这些情况，可以使用并行动作来并行运行序列中的动作，即所有动作同时启动。
 
 ```yaml
 automation:
@@ -413,31 +343,21 @@ automation:
               message: "These messages are sent at the same time!"
 ```
 
-This feature is partly available via the UI; however, as said: This is quite
-a powerful and advanced feature, and it comes with caveats. Be sure to check
-out the [script documentation on parallelizing actions](/docs/scripts/#parallelizing-actions)
-before deciding to use it.
+此功能部分可通过 UI 使用；然而，如前所述：这是一项相当强大且高级的功能，并带有一些注意事项。在决定使用它之前，请务必查看[关于并行运行动作的脚本文档](/docs/scripts/#parallelizing-actions)。
 
-### Using a single state trigger for multiple entities
+### 为多个实体使用单个状态触发器
 
-If you write automations in YAML, you are probably already aware of the
-ability to trigger on multiple entities in a single trigger; it has been
-around for quite some time.
+如果您使用 YAML 编写自动化，您可能已经知道在单个触发器中针对多个实体进行触发的功能；这个功能已经存在相当长一段时间了。
 
-And now also available in the UI. A small addition that might help you cut
-down the length of your UI-managed automations.
+现在它也可在 UI 中使用。这个小改进可以帮助您缩短 UI 管理的自动化的长度。
 
 <img class="no-shadow" src='/images/blog/2022-05/trigger-multiple-entities.png' alt='Screenshot showing multiple entites in a single trigger from the UI.'>
 
-### Trigger on not matching to/from states
+### 在不匹配 to/from 状态时触发
 
-This is a YAML only feature we have added to the state triggers: Triggering
-on not matching to/from states. Yes, you read that correctly. When it **not**
-matches it triggers.
+这是我们为状态触发器添加的一项仅限 YAML 的功能：在不匹配 to/from 状态时触发。是的，您没有看错。当**不**匹配时它会触发。
 
-Instead of `from`, you can now use `not_from` and instead of `to`, you can now
-use `not_to`. This example trigger will only trigger if the state was previously
-not "unavailable" or "unknown":
+您现在可以使用 `not_from` 代替 `from`，使用 `not_to` 代替 `to`。以下示例触发器只会在之前的状态不是"不可用"或"未知"时触发：
 
 ```yaml
 trigger:
@@ -449,15 +369,13 @@ trigger:
     to: "on"
 ```
 
-[More information can be found on the state condition documentation](/docs/scripts/conditions#state-condition).
+[更多信息可在状态条件文档中找到](/docs/scripts/conditions#state-condition)。
 
-### Shorthand notation for logical conditions
+### 逻辑条件的简写表示法
 
-A neat little YAML feature [@thomasloven] added can make your YAML-based
-automations and scripts looks significantly cleaner.
+[@thomasloven] 添加的一个精巧的 YAML 小功能可以让您基于 YAML 的自动化和脚本看起来更加整洁。
 
-Logical conditions (also known as `and`, `or`, `not`) now have a shorthand
-notation. Some example pseudo code to show them all:
+逻辑条件（也称为 `and`、`or`、`not`）现在有了简写表示法。以下是一些展示它们的示例伪代码：
 
 ```yaml
 or:
@@ -469,80 +387,60 @@ or:
     - <condition>
 ```
 
-In the above `<condition>`, of course, needs to be replaced with an actual
-condition, but the short new syntax of `or`, `and`, and `not` is clearly visible.
+在上面的 `<condition>` 中，当然需要替换为实际的条件，但 `or`、`and` 和 `not` 的新简写语法清晰可见。
 
-[More information can be found on the condition documentation](/docs/scripts/conditions#logical-conditions).
+[更多信息可在条件文档中找到](/docs/scripts/conditions#logical-conditions)。
 
 [@thomasloven]: https://github.com/thomasloven
 
-## Gauge card segment colors
+## 仪表盘卡片分段颜色
 
-An excellent addition by [@Netzwerkfehler] is the ability to freely define the
-number of segments, and their colors, of the gauge card!
+[@Netzwerkfehler] 带来的一项出色改进是能够自由定义仪表盘卡片的分段数量及其颜色！
 
 <p class='img'>
 <img src='/images/dashboards/gauge_segments.png' alt='Screenshot of the gauge card with multiple colored segments.'>
-Screenshot of the gauge card with multiple colored segments.
+具有多个彩色分段的仪表盘卡片截图。
 </p>
 
-Helpful if you'd like to define upper and lower sensor
-limits on your gauge, as shown in the example above. The configuration example
-used for the above screenshot can be found in the [Gauge Card documentation].
+如果您想在仪表盘上定义传感器的上限和下限，这会很有用，如上面的示例所示。用于上述截图的配置示例可在[仪表盘卡片文档]中找到。
 
 [@Netzwerkfehler]: https://github.com/Netzwerkfehler
 [Gauge Card documentation]: /dashboards/gauge/#examples
 
-## Database optimizations
+## 数据库优化
 
-The last release focused on reducing the size of the database and optimizing
-the writing of data to the database.
+上一个版本的重点是减小数据库的大小并优化数据写入数据库的方式。
 
-While there are some additional optimizations in this release to further reduce
-the amount of data that needs to be written, in this release, we focused on how
-often data is read from the database and optimizing its scale for larger setups.
+虽然本次发布中有一些额外的优化以进一步减少需要写入的数据量，但在本次发布中，我们重点关注了从数据库读取数据的频率，并针对更大规模的部署优化其扩展性。
 
-This release is for you if you have many sensors generating statistics, as
-compiling statistics now takes 30-100x less time.
+如果您有许多生成统计数据的传感器，那么本次发布就是为您准备的，因为编译统计数据现在所需的时间减少了 30-100 倍。
 
-Are you using the [History Stats] integration? The number of database queries
-needed for most sensors with a fixed start time is 99% less.
+您在使用[历史统计]集成吗？对于大多数具有固定开始时间的传感器，所需的数据库查询次数减少了 99%。
 
-We have made additional improvements to the history APIs to speed up retrieving
-from the database, reducing API response times by 15-35% on average.
+我们还对历史 API 进行了额外改进，以加快从数据库检索的速度，平均将 API 响应时间缩短了 15-35%。
 
-Finally, we have reduced the memory used during database migrations to smooth
-future migrations and are now automatically repacking your database once a
-month to keep things tidy.
+最后，我们减少了数据库迁移期间使用的内存，以使未来的迁移更加顺畅，并且现在每月自动重新打包您的数据库以保持整洁。
 
 [History Stats]: /integrations/history_stats
 
-## Update entity updates
+## 更新实体的更新
 
-In the [previous release, we introduced update entities][update-entities].
-It was a well-received concept, and we added a couple of improvements to it.
+在[上一个版本中，我们引入了更新实体][update-entities]。这个概念广受好评，我们又为其添加了一些改进。
 
-Almost all feedback we got involved "Skipping an update"-related functionality.
-Can I unskip an update? How to see which updates I have skipped?
+我们收到的几乎所有反馈都涉及"跳过更新"相关的功能。我可以取消跳过某个更新吗？如何查看我跳过了哪些更新？
 
-To help with these, we added a dedicated settings menu for updates. It provides
-an overview of all pending updates and provides the ability to view updates
-you have previously skipped.
+为了解决这些问题，我们为更新添加了一个专用的设置菜单。它提供了所有待处理更新的概览，并提供了查看您之前跳过的更新的功能。
 
 <img class="no-shadow" src='/images/blog/2022-05/settings-updates.png' alt='Screenshot showing the new updates page in the settings menu'>
 
-Skipped updates can now be "unskipped" again too! This works in the same way
-as skipping an update but can also be done in automations using this new
-{% my developer_call_service service="service" %}.
+被跳过的更新现在也可以"取消跳过"了！其工作方式与跳过更新相同，也可以在自动化中使用这个新的 {% my developer_call_service service="service" %} 来完成。
 
-Two new integrations have implemented update entities this release:
+本次发布有两个新集成实现了更新实体：
 
-- [Sensibo], done by [@gjohansson-ST]
-- [AVM FRITZ!Box Tools], done by [@Mask3007]
+- [Sensibo]，由 [@gjohansson-ST] 完成
+- [AVM FRITZ!Box Tools]，由 [@Mask3007] 完成
 
-And finally, if you'd like to receive update notifications: The
-["Update notifications" Blueprint][update-notify] by [@mdegat01] has been
-getting quite some attention in the community this month!
+最后，如果您想接收更新通知：[@mdegat01] 的["更新通知"蓝图][update-notify]本月在社区中获得了相当多的关注！
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [@Mask3007]: https://github.com/Mask3007
@@ -552,89 +450,64 @@ getting quite some attention in the community this month!
 [update-entities]: /blog/2022/04/06/release-20224/#introducing-update-entities
 [update-notify]: https://community.home-assistant.io/t/update-notifications-core-os-addons-hacs-etc/409161
 
-## Insteon control panel
+## Insteon 控制面板
+如果您错过了这个消息：美国智能家居公司 Insteon 停业并关闭了其云服务。
 
-In case you have missed it, the US smart home company Insteon went out of
-business and shut down its cloud services.
+[在我们专门的博客文章中了解更多信息][insteon-blog]。
 
-[Read more about it in our dedicated blog post][insteon-blog].
+由于 Home Assistant 可以在本地与 Insteon 协同工作，我们看到了不少新用户加入我们的社区；所以：
 
-As Home Assistant works with Insteon locally, we have seen quite a few new
-users joining our community; so:
-
-👋 Hello, dear Insteon user. We have a new control panel for you!
+👋 你好，亲爱的 Insteon 用户。我们为你准备了一个新的控制面板！
 
 <p class='img'>
 <img class="no-shadow" src='/images/blog/2022-05/insteon-panel.png' alt='Screenshot showing the new Insteon control panel'>
-The new Insteon control panel allows you to manage your Insteon devices.
+新的 Insteon 控制面板允许你管理你的 Insteon 设备。
 </p>
 
-This new control panel allows you to manage your Insteon device from
-Home Assistant directly, just like you would have done previously with
-the Insteon application.
+这个新的控制面板让你可以直接从 Home Assistant 管理 Insteon 设备，就像你之前使用 Insteon 应用程序那样。
 
-Thanks for you hard work on this [Tom Harris]!
+感谢 [Tom Harris] 在这方面的辛勤工作！
 
 [Tom Harris]: https://github.com/teharris1
 [insteon-blog]: /blog/2022/04/19/for-insteon-users/
 
-## Template selector
+## 模板选择器
 
-A new [selector] is added: The [Template selector].
+新增了一个[选择器]：[模板选择器]。
 
-This new selector can be used in, for example, Blueprints, scripts fields, or
-in a (custom) integration. It provides a nice code editor with Jinja syntax
-highlighting and entity auto-completion.
+这个新选择器可以用在例如蓝图、脚本字段，或（自定义）集成中。它提供了一个漂亮的代码编辑器，支持 Jinja 语法高亮和实体自动补全。
 
-We have deployed it in the automations and scripts editor too! So, you
-now get this editor when editing your template conditions or wait for template
-actions in the UI.
+我们也在自动化和脚本编辑器中部署了它！所以，现在当你在 UI 中编辑模板条件或等待模板动作时，就会使用这个编辑器。
 
 <img class="no-shadow" src='/images/blog/2022-05/template-editor.png' alt='Screenshot showing the template editor'>
 
 [selector]: /docs/blueprint/selectors/
 [Template selector]: /docs/blueprint/selectors/#template-selector
 
-## Other noteworthy changes
+## 其他值得关注的变更
 
-There is much more juice in this release; here are some of the other
-noteworthy changes this release:
+这个版本还有更多精彩内容；以下是本次发布中其他一些值得关注的变更：
 
-- Every script now automatically gets a unique ID, which means you can edit
-  their name, icon and assign them to areas straight from the UI!
-  Thanks, [@frenck]!
-- If you run the Z-Wave JS server manually in, for example, a Docker container,
-  it will now be automatically discovered on your network. Thanks [@raman325]!
-- Template entities now have a `this` variable available, which is a reference
-  to the state of the template entity itself. Awesome work [@akloeckner] and
-  [@emontnemery]!
-- Running Home Assistant Core or Container? [@frenck] added the
-  {% my developer_call_service service="backup.create" %} service to the
-  [backup] integration allowing you to create an automation to create backups
-  on a schedule.
-- [@sisimomo] added Markdown support to Blueprint input descriptions, allowing
-  you to add links to, for example, documentation in your Blueprints.
-- The [Shelly] integration now supports authentication for the second generation
-  devices, thanks [@thecode]!
-- [State conditions] with multiple entities can now also match if any of the
-  entities match the condition (instead of all), thanks [@frenck]!
-- [Sonos] now has a favorites sensor so that you can access and use your
-  favorites in your automations, scripts, and templates. Thanks [@jjlawren]!
-- [@dmulcahey] added support for configuring the power-on state of devices
-  that have this configuration option to [ZHA]. Nice!
-- Sensors now have a new device class available: "duration". Thanks, [@bdraco]!
-- The output of [Media Selector] can now be directly used with play media
-  service calls in your Blueprints. Awesome, [@emontnemery]!
-- [@raman325] added frontend support for Sirens, so you can actually turn one
-  on from the UI. 🚨 Alarming news [@raman325]!
-- [@frenck] added a persons attribute to zones, which indicates who is
-  currently in a zone.
-- When customizing the device class / "Show as" of an entity in the UI, you can
-  now set it to nothing/empty as well. Thanks, [@zsarnett]!
-- [@rdfurman] Added support to the [Honeywell] Total Connect Comfort (US)
-  integration for outdoor sensors. Awesome!
-- [Philips TV] now provides a switch to turn on/off the "Ambilight+Hue" syncing
-  (if your TV model supports that). Thanks, [@bramstroker]!
+- 现在每个脚本都会自动获得一个唯一 ID，这意味着你可以直接在 UI 中编辑它们的名称、图标并将它们分配到区域！
+  谢谢，[@frenck]！
+- 如果你在例如 Docker 容器中手动运行 Z-Wave JS 服务器，现在它会在你的网络上被自动发现。谢谢 [@raman325]！
+- 模板实体现在有一个 `this` 变量可用，它是对模板实体自身状态的引用。出色的 [@akloeckner] 和
+  [@emontnemery]！
+- 在运行 Home Assistant Core 或 Container？[@frenck] 为
+  [backup] 集成添加了 {% my developer_call_service service="backup.create" %} 服务，
+  让你可以创建自动化来按计划创建备份。
+- [@sisimomo] 为蓝图输入描述添加了 Markdown 支持，让你可以在蓝图中添加例如指向文档的链接。
+- [Shelly] 集成现在支持第二代设备的身份验证，谢谢 [@thecode]！
+- 包含多个实体的[状态条件]现在也可以在任一实体满足条件时匹配（而不是全部），谢谢 [@frenck]！
+- [Sonos] 现在有一个收藏夹传感器，让你可以在自动化、脚本和模板中访问和使用你的收藏。谢谢 [@jjlawren]！
+- [@dmulcahey] 为 [ZHA] 添加了对具有此配置选项的设备配置通电状态的支持。不错！
+- 传感器现在有一个新的设备类别可用："duration"。谢谢，[@bdraco]！
+- [媒体选择器]的输出现在可以直接用于蓝图中的播放媒体服务调用。太棒了，[@emontnemery]！
+- [@raman325] 为警报器添加了前端支持，所以你现在可以真正从 UI 中开启一个。🚨 惊人的消息 [@raman325]！
+- [@frenck] 为地理位置区域添加了 persons 属性，用于指示当前谁在该区域内。
+- 在 UI 中自定义实体的设备类别 / "显示为"时，现在也可以将其设置为无/空。谢谢，[@zsarnett]！
+- [@rdfurman] 为 [Honeywell] Total Connect Comfort (US) 集成添加了室外传感器支持。太棒了！
+- [Philips TV] 现在提供了一个开关来开启/关闭 "Ambilight+Hue" 同步（如果你的电视型号支持）。谢谢，[@bramstroker]！
 
 [@akloeckner]: https://github.com/akloeckner
 [@bdraco]: https://github.com/bdraco
@@ -657,15 +530,15 @@ noteworthy changes this release:
 [State conditions]: /docs/scripts/conditions#state-condition
 [ZHA]: /integrations/zha
 
-## New Integrations
+## 新集成
 
-We welcome the following new integrations this release:
+我们欢迎本次发布中的以下新集成：
 
-- [Meater], added by[@Sotolotl]
-- [QNAP QSW], added by [@Noltari]
-- [SENZ], added by [@milanmeu]
-- [SlimProto (Squeezebox Players)], added by [@marcelveldt]
-- [Trafikverket Ferry], added by [@gjohansson-ST]
+- [Meater]，由 [@Sotolotl] 添加
+- [QNAP QSW]，由 [@Noltari] 添加
+- [SENZ]，由 [@milanmeu] 添加
+- [SlimProto (Squeezebox Players)]，由 [@marcelveldt] 添加
+- [Trafikverket Ferry]，由 [@gjohansson-ST] 添加
 
 [@marcelveldt]: https://github.com/marcelveldt
 [@milanmeu]: https://github.com/milanmeu
@@ -679,14 +552,14 @@ We welcome the following new integrations this release:
 [Trafikverket Ferry]: /integrations/trafikverket_ferry
 
 
-## Integrations now available to set up from the UI
+## 现在可以通过 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- [SABnzbd], done by [@shaiu]
-- [SQL], done by [@gjohansson-ST]
-- [Steam], done by [@tkdrob]
-- [Tautulli], done by [@tkdrob]
+- [SABnzbd]，由 [@shaiu] 完成
+- [SQL]，由 [@gjohansson-ST] 完成
+- [Steam]，由 [@tkdrob] 完成
+- [Tautulli]，由 [@tkdrob] 完成
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [@shaiu]: https://github.com/shaiu
@@ -696,22 +569,22 @@ The following integrations are now available via the Home Assistant UI:
 [Steam]: /integrations/steam_online
 [Tautulli]: /integrations/tautulli
 
-## Release 2022.5.1 - May 5
+## Release 2022.5.1 - 5月5日
 
-- fix reading of battery messages ([@2Fake] - [#70659]) ([devolo_home_control docs])
-- Only test for EncryptedBridge in Samsung J/H models ([@epenet] - [#71291]) ([samsungtv docs])
-- Ensure rachio retries setup later when cloud service is broken ([@bdraco] - [#71300]) ([rachio docs])
-- Fix lutron caseta occupancy sensors ([@bdraco] - [#71309]) ([lutron_caseta docs])
-- Update aioairzone to v0.4.3 ([@Noltari] - [#71312]) ([airzone docs])
-- Fix apple tv warning ([@balloob] - [#71321]) ([apple_tv docs])
-- Fix Meater ([@emontnemery] - [#71324]) ([meater docs])
-- Bump numpy to 1.21.6 ([@pvizeli] - [#71325]) ([opencv docs]) ([tensorflow docs]) ([trend docs]) ([iqvia docs]) ([compensation docs])
-- Only lookup unknown Google Cast models once ([@emontnemery] - [#71348]) ([cast docs])
-- Bump library version ([@bieniu] - [#71349]) ([nam docs])
-- Ignore loading system entity category ([@balloob] - [#71361])
-- Fix importing blueprints ([@balloob] - [#71365]) ([blueprint docs])
-- Add unique ids to sensors ([@shaiu] - [#71367]) ([sabnzbd docs])
-- Bump pychromecast to 12.1.1 ([@balloob] - [#71377]) ([cast docs])
+- 修复读取电池消息的问题（[@2Fake] - [#70659]）（[devolo_home_control docs]）
+- 仅在 Samsung J/H 型号中测试 EncryptedBridge（[@epenet] - [#71291]）（[samsungtv docs]）
+- 确保在云服务中断时 rachio 稍后重试设置（[@bdraco] - [#71300]）（[rachio docs]）
+- 修复 lutron caseta 占用传感器（[@bdraco] - [#71309]）（[lutron_caseta docs]）
+- 将 aioairzone 更新到 v0.4.3（[@Noltari] - [#71312]）（[airzone docs]）
+- 修复 apple tv 警告（[@balloob] - [#71321]）（[apple_tv docs]）
+- 修复 Meater（[@emontnemery] - [#71324]）（[meater docs]）
+- 将 numpy 升级到 1.21.6（[@pvizeli] - [#71325]）（[opencv docs]）（[tensorflow docs]）（[trend docs]）（[iqvia docs]）（[compensation docs]）
+- 仅对未知的 Google Cast 型号查询一次（[@emontnemery] - [#71348]）（[cast docs]）
+- 升级库版本（[@bieniu] - [#71349]）（[nam docs]）
+- 忽略加载系统实体类别（[@balloob] - [#71361]）
+- 修复导入蓝图的问题（[@balloob] - [#71365]）（[blueprint docs]）
+- 为传感器添加唯一 ID（[@shaiu] - [#71367]）（[sabnzbd docs]）
+- 将 pychromecast 升级到 12.1.1（[@balloob] - [#71377]）（[cast docs]）
 
 [#70659]: https://github.com/home-assistant/core/pull/70659
 [#71291]: https://github.com/home-assistant/core/pull/71291
@@ -753,12 +626,12 @@ The following integrations are now available via the Home Assistant UI:
 [tensorflow docs]: /integrations/tensorflow/
 [trend docs]: /integrations/trend/
 
-## Release 2022.5.2 - May 6
+## Release 2022.5.2 - 5月6日
 
-- Upgrade glances_api to 0.3.5 ([@difelice] - [#71243]) ([glances docs])
-- Fix Canary camera stream blocking call ([@0bmay] - [#71369]) ([canary docs])
-- Update Zigpy attribute cache for switch devices that do not report state ([@dmulcahey] - [#71417]) ([zha docs])
-- Stringify enums in selectors ([@balloob] - [#71441]) ([blueprint docs])
+- 将 glances_api 升级到 0.3.5（[@difelice] - [#71243]）（[glances docs]）
+- 修复 Canary 摄像头流的阻塞调用（[@0bmay] - [#71369]）（[canary docs]）
+- 为不报告状态的开关设备更新 Zigpy 属性缓存（[@dmulcahey] - [#71417]）（[zha docs]）
+- 在选择器中将枚举字符串化（[@balloob] - [#71441]）（[blueprint docs]）
 
 [#71243]: https://github.com/home-assistant/core/pull/71243
 [#71369]: https://github.com/home-assistant/core/pull/71369
@@ -773,20 +646,20 @@ The following integrations are now available via the Home Assistant UI:
 [glances docs]: /integrations/glances/
 [zha docs]: /integrations/zha/
 
-## Release 2022.5.3 - May 8
+## Release 2022.5.3 - 5月8日
 
-- Move flexit climate to HVAC action ([@balloob] - [#71443]) ([flexit docs])
-- Fix display of multiline queries in sql config flow ([@bdraco] - [#71450]) ([sql docs])
-- Ensure sql sensors keep working after using the options flow ([@bdraco] - [#71453]) ([sql docs])
-- Fix rgb conversion in fibaro light ([@rappenze] - [#71476]) ([fibaro docs])
-- Revert usage of Fibaro Client V5 as it has too many errors ([@rappenze] - [#71477]) ([fibaro docs])
-- Update py-canary to 0.5.2 ([@0bmay] - [#71489]) ([canary docs])
-- bump total_connect_client to 2022.5 ([@austinmroczek] - [#71493]) ([totalconnect docs])
-- Add timeout ([@bieniu] - [#71499]) ([brother docs])
-- Add Ukraine Alarm integration ([@PaulAnnekov] - [#71501]) ([ukraine_alarm docs]) (new-integration)
-- fix speed sensor wrong number ([@shaiu] - [#71502]) ([sabnzbd docs])
-- Bump frontend to 20220504.1 ([@balloob] - [#71504]) ([frontend docs])
-- Fix other enums in helpers ([@balloob] - [#71505])
+- 将 flexit 空调移至 HVAC 动作（[@balloob] - [#71443]）（[flexit docs]）
+- 修复 sql 配置流程中多行查询的显示（[@bdraco] - [#71450]）（[sql docs]）
+- 确保使用选项流程后 sql 传感器继续工作（[@bdraco] - [#71453]）（[sql docs]）
+- 修复 fibaro 灯中的 RGB 转换（[@rappenze] - [#71476]）（[fibaro docs]）
+- 回退 Fibaro Client V5 的使用，因为其错误太多（[@rappenze] - [#71477]）（[fibaro docs]）
+- 将 py-canary 更新到 0.5.2（[@0bmay] - [#71489]）（[canary docs]）
+- 将 total_connect_client 升级到 2022.5（[@austinmroczek] - [#71493]）（[totalconnect docs]）
+- 添加超时（[@bieniu] - [#71499]）（[brother docs]）
+- 添加 Ukraine Alarm 集成（[@PaulAnnekov] - [#71501]）（[ukraine_alarm docs]）（new-integration）
+- 修复速度传感器数字错误的问题（[@shaiu] - [#71502]）（[sabnzbd docs]）
+- 将前端升级到 20220504.1（[@balloob] - [#71504]）（[frontend docs]）
+- 修复辅助元素中的其他枚举（[@balloob] - [#71505]）
 
 [#71443]: https://github.com/home-assistant/core/pull/71443
 [#71450]: https://github.com/home-assistant/core/pull/71450
@@ -818,26 +691,26 @@ The following integrations are now available via the Home Assistant UI:
 [totalconnect docs]: /integrations/totalconnect/
 [ukraine_alarm docs]: /integrations/ukraine_alarm/
 
-## Release 2022.5.4 - May 12
+## Release 2022.5.4 - 5月12日
 
-- Fix timezone issue on onvif integration ([@marvinroger] - [#70473]) ([onvif docs])
-- Fix Insteon issue with dimmer default on level ([@teharris1] - [#71426]) ([insteon docs])
-- Migrate sabnzbd sensors unique ids ([@shaiu] - [#71455]) ([sabnzbd docs])
-- Bump simplisafe-python to 2022.05.1 ([@bachya] - [#71545]) ([simplisafe docs])
-- Fix SABnzbd config check ([@shaiu] - [#71549]) ([sabnzbd docs])
-- Fix typer/click incompatibilty for unifiprotect ([@AngellusMortis] - [#71555]) ([unifiprotect docs])
-- Improve Google Cast detection of HLS playlists ([@emontnemery] - [#71564]) ([cast docs])
-- Correct device class for meater cook sensors ([@emontnemery] - [#71565]) ([meater docs])
-- Bump pychromecast to 12.1.2 ([@emontnemery] - [#71567]) ([cast docs])
-- Bump logi_circle to 0.2.3 ([@evanjd] - [#71578]) ([logi_circle docs])
-- Bump nam backend library to version 1.2.4 ([@bieniu] - [#71584]) ([nam docs])
-- Bump pydeconz to v92 ([@Kane610] - [#71613]) ([deconz docs])
-- Fix wrong brightness level change visible in UI ([@rappenze] - [#71655]) ([fibaro docs])
-- Prevent history_stats from rejecting states when microseconds differ ([@bdraco] - [#71704]) ([history_stats docs])
-- Fix zwave_js device automation bug ([@raman325] - [#71715]) ([zwave_js docs])
-- Fix merge conflict with master to dev in sabnzbd (CI fix) ([@bdraco] - [#71605]) ([sabnzbd docs])
-- Add use_wallclock_as_timestamps option to generic ([@uvjustin] - [#71245]) ([generic docs])
-- Changed API for Ukraine Alarm ([@PaulAnnekov] - [#71754]) ([ukraine_alarm docs])
+- 修复 onvif 集成的时区问题（[@marvinroger] - [#70473]）（[onvif docs]）
+- 修复 Insteon 调光器默认开启级别的问题（[@teharris1] - [#71426]）（[insteon docs]）
+- 迁移 sabnzbd 传感器的唯一 ID（[@shaiu] - [#71455]）（[sabnzbd docs]）
+- 将 simplisafe-python 升级到 2022.05.1（[@bachya] - [#71545]）（[simplisafe docs]）
+- 修复 SABnzbd 配置检查（[@shaiu] - [#71549]）（[sabnzbd docs]）
+- 修复 unifiprotect 的 typer/click 不兼容问题（[@AngellusMortis] - [#71555]）（[unifiprotect docs]）
+- 改进 Google Cast 对 HLS 播放列表的检测（[@emontnemery] - [#71564]）（[cast docs]）
+- 更正 meater 烹饪传感器的设备类别（[@emontnemery] - [#71565]）（[meater docs]）
+- 将 pychromecast 升级到 12.1.2（[@emontnemery] - [#71567]）（[cast docs]）
+- 将 logi_circle 升级到 0.2.3（[@evanjd] - [#71578]）（[logi_circle docs]）
+- 将 nam 后端库升级到 1.2.4 版本（[@bieniu] - [#71584]）（[nam docs]）
+- 将 pydeconz 升级到 v92（[@Kane610] - [#71613]）（[deconz docs]）
+- 修复 UI 中可见的错误亮度级别变化（[@rappenze] - [#71655]）（[fibaro docs]）
+- 防止 history_stats 在微秒不同时拒绝状态（[@bdraco] - [#71704]）（[history_stats docs]）
+- 修复 zwave_js 设备自动化错误（[@raman325] - [#71715]）（[zwave_js docs]）
+- 修复 sabnzbd 中 master 到 dev 的合并冲突（CI 修复）（[@bdraco] - [#71605]）（[sabnzbd docs]）
+- 为 generic 添加 use_wallclock_as_timestamps 选项（[@uvjustin] - [#71245]）（[generic docs]）
+- 更改 Ukraine Alarm 的 API（[@PaulAnnekov] - [#71754]）（[ukraine_alarm docs]）
 
 [#70473]: https://github.com/home-assistant/core/pull/70473
 [#71245]: https://github.com/home-assistant/core/pull/71245
@@ -887,22 +760,22 @@ The following integrations are now available via the Home Assistant UI:
 [unifiprotect docs]: /integrations/unifiprotect/
 [zwave_js docs]: /integrations/zwave_js/
 
-## Release 2022.5.5 - May 18
+## Release 2022.5.5 - 5月18日
 
-- Refresh camera stream source of Synology DSM connected cameras ([@mib1185] - [#70938])
-- Warn user if "model" key is missing from Shelly firmware ([@chemelli74] - [#71612]) ([shelly docs])
-- Remove LIFX bulb discovery from the inflight list if it fails to connect ([@Djelibeybi] - [#71673]) ([lifx docs])
-- Limit parallel requests in fibaro light ([@rappenze] - [#71762]) ([fibaro docs])
-- Fix VeSync air_quality fan attribute ([@jetpacktuxedo] - [#71771]) ([vesync docs])
-- Fix handling package detection for latest UniFi Protect beta ([@AngellusMortis] - [#71821]) ([unifiprotect docs])
-- Add missing Shelly Cover sensors bugfix ([@RadekHvizdos] - [#71831]) ([shelly docs])
-- Revert changing `pysnmp` to `pysnmplib` ([@bieniu] - [#71901]) ([snmp docs]) ([brother docs])
-- Suppress Upnp error in SamsungTV resubscribe ([@epenet] - [#71925]) ([samsungtv docs])
-- Properly handle Shelly gen2 device disconnect ([@chemelli74] - [#71937]) ([shelly docs])
-- Include initial state in history_stats count ([@bdraco] - [#71952]) ([history_stats docs])
-- Fix filesize doing IO in event loop ([@thecode] - [#72038]) ([filesize docs])
-- Ignore UpnpXmlContentError in SamsungTV ([@epenet] - [#72056]) ([samsungtv docs])
-- Cleanup unused import in SamsungTV ([@epenet] - [#72102]) ([samsungtv docs])
+- 刷新 Synology DSM 连接摄像头的视频流源（[@mib1185] - [#70938]）
+- 当 Shelly 固件缺少 "model" 键时警告用户（[@chemelli74] - [#71612]）（[shelly docs]）
+- 如果 LIFX 灯泡连接失败，将其从进行中的列表中移除（[@Djelibeybi] - [#71673]）（[lifx docs]）
+- 限制 fibaro 灯中的并行请求（[@rappenze] - [#71762]）（[fibaro docs]）
+- 修复 VeSync air_quality 风扇属性（[@jetpacktuxedo] - [#71771]）（[vesync docs]）
+- 修复最新 UniFi Protect 测试版的包检测处理（[@AngellusMortis] - [#71821]）（[unifiprotect docs]）
+- 添加缺失的 Shelly 窗帘传感器错误修复（[@RadekHvizdos] - [#71831]）（[shelly docs]）
+- 回退将 `pysnmp` 更改为 `pysnmplib` 的操作（[@bieniu] - [#71901]）（[snmp docs]）（[brother docs]）
+- 在 SamsungTV 重新订阅时抑制 Upnp 错误（[@epenet] - [#71925]）（[samsungtv docs]）
+- 正确处理 Shelly 第二代设备的断开连接（[@chemelli74] - [#71937]）（[shelly docs]）
+- 在 history_stats 计数中包含初始状态（[@bdraco] - [#71952]）（[history_stats docs]）
+- 修复 filesize 在事件循环中进行 IO 的问题（[@thecode] - [#72038]）（[filesize docs]）
+- 在 SamsungTV 中忽略 UpnpXmlContentError（[@epenet] - [#72056]）（[samsungtv docs]）
+- 清理 SamsungTV 中未使用的导入（[@epenet] - [#72102]）（[samsungtv docs]）
 
 [#70938]: https://github.com/home-assistant/core/pull/70938
 [#71612]: https://github.com/home-assistant/core/pull/71612
@@ -940,72 +813,51 @@ The following integrations are now available via the Home Assistant UI:
 [unifiprotect docs]: /integrations/unifiprotect/
 [vesync docs]: /integrations/vesync/
 
-## Need help? Join the community!
+## 需要帮助？加入社区！
 
-Home Assistant has a great community of users who are all more than willing
-to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be
-at, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个好去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues),
-to get it fixed! Or, check [our help page](/help) for guidance for more
-places you can go.
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
 
-Are you more into email? [Sign-up for our Building the Open Home Newsletter](/newsletter)
-to get the latest news about features, things happening in our community and
-other news about building an Open Home; straight into your inbox.
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到你的收件箱。
 
-## Backward-incompatible changes
-
-Below is a listing of the breaking change for this release, per subject or
-integration. Click on one of those to read more about the breaking change
-for that specific item.
+## 重大向后不兼容变更
+以下是本次发布的重大变更列表，按主题或集成分类。点击其中一项可阅读有关该特定项目重大变更的更多信息。
 
 {% details "Configuration Menu" %}
 
-This release contains several changes to the configuration menu. These are the
-most important changes.
+本次发布对配置菜单进行了多项更改。以下是最重要的更改。
 
-- The `Configuration` menu has been renamed to `Settings`.
-- `Helpers` moved to `Devices & services`.
-- `Blueprints` moved to `Automations & Scenes`.
-- `Areas` is now grouped with `Zones.
-- Dashboard `Resources` moved to overflow menu*.
-- A brand new `System` menu housing all system-related settings:
+- `Configuration` 菜单已重命名为 `Settings`。
+- `Helpers` 移动到了 `Devices & services`。
+- `Blueprints` 移动到了 `Automations & Scenes`。
+- `Areas` 现在与 `Zones 分组在一起。
+- 仪表盘 `Resources` 移动到了溢出菜单*。
+- 全新的 `System` 菜单，包含所有与系统相关的设置：
 
-  - The `Restart` button is available in the `System` menu.
-  - New `Updates` menu, which also now provides the ability to join or leave
-    the beta channel from the overflow menu*.
-  - All logs moved to `Logs` (Supervisor, audio, etc).
-  - `Backups` moved from the Supervisor/Main menu to here.
-  - `Network` now has all network related settings previously in the General
-    settings and Supervisor.
-  - `Storage` provides information about used space, eMMC Lifetime, and also
-    provides the `Move datadisk` feature in the overflow menu*.
-  - `Hardware` now has the `Reboot` and `Restart Host` controls,
-    `Available Hardware` is available in the overflow menu*.
-  - `System Health` moved to its own menu item in the system menu.
-  - Processor and memory usage was moved into the new `System Health` menu.
-  - The integration list with timings, previously shown in the `About` menu, is
-    moved into the new `System Health` menu.
+  - `Restart` 按钮可在 `System` 菜单中使用。
+  - 新的 `Updates` 菜单，现在还可以通过溢出菜单*加入或退出 beta 频道。
+  - 所有日志移至 `Logs`（Supervisor、音频等）。
+  - `Backups` 从 Supervisor/主菜单移动到了这里。
+  - `Network` 现在包含之前位于常规设置和 Supervisor 中的所有网络相关设置。
+  - `Storage` 提供已用空间、eMMC 寿命等信息，并在溢出菜单*中提供 `Move datadisk` 功能。
+  - `Hardware` 现在包含 `Reboot` 和 `Restart Host` 控件，`Available Hardware` 可在溢出菜单*中使用。
+  - `System Health` 移动到了系统菜单中它自己的菜单项。
+  - 处理器和内存使用情况被移动到了新的 `System Health` 菜单。
+  - 之前显示在 `About` 菜单中的带计时的集成列表，被移动到了新的 `System Health` 菜单。
 
-Additionally, the developers tools has a brand new `YAML` tab, which contains
-the buttons and tools to reload and check your YAML configuration. This was
-previously known as "Server Controls", but now moved to the developer tools.
+此外，开发者工具拥有一个全新的 `YAML` 标签页，其中包含用于重新加载和检查 YAML 配置的按钮和工具。它之前被称为"服务器控制"，现在已移动到开发者工具中。
 
-\* The overflow menu is the menu you see when you click on the three vertical
-   dots in the top right of your screen.
+\* 溢出菜单是指您点击屏幕右上角三个垂直点时看到的菜单。
 
 {% enddetails %}
 
 {% details "Temperature conversion" %}
 
-Sensors reporting a temperature but not setting device class to temperature will
-no longer have their values automatically converted.
-For sensors that are manually configured, users need to set the device class.
-If the integration providing the sensor does not support setting device class,
-the sensor's state can be filtered through a template sensor.
+报告温度但未将设备类设置为 temperature 的传感器，其数值将不再被自动转换。
+对于手动配置的传感器，用户需要设置设备类。如果提供该传感器的集成不支持设置设备类，可以通过模板传感器对传感器的状态进行过滤。
 
 ([@emontnemery] - [#69069])
 
@@ -1016,14 +868,11 @@ the sensor's state can be filtered through a template sensor.
 
 {% details "AVM FRITZ!Box Call Monitor" %}
 
-The previously deprecated YAML configuration of the AVM FRITZ!Box Call Monitor
-integration has been removed.
+AVM FRITZ!Box 呼叫监控集成中先前已弃用的 YAML 配置已被移除。
 
-AVM FRITZ!Box Call Monitor is now configured via the UI, any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+AVM FRITZ!Box 呼叫监控现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@cdce8p] - [#70829]) ([documentation](/integrations/fritzbox_callmonitor))
+([@cdce8p] - [#70829]) ([文档](/integrations/fritzbox_callmonitor))
 
 [@cdce8p]: https://github.com/cdce8p
 [#70829]: https://github.com/home-assistant/core/pull/70829
@@ -1032,13 +881,11 @@ removed from your YAML configuration files.
 
 {% details "AVM FRITZ!Box Tools" %}
 
-The binary sensor entity showing that an update is available for the FRITZ!Box
-firmware has been deprecated and will be removed in Home Assistant 2022.7.
+显示 FRITZ!Box 固件有可用更新的二进制传感器实体已被弃用，并将在 Home Assistant 2022.7 中移除。
 
-The AVM FRITZ!Box Tools integration now provides an `update` entity as a
-replacement.
+AVM FRITZ!Box Tools 集成现在提供一个 `update` 实体作为替代。
 
-([@Mask3007] - [#70096]) ([documentation](/integrations/fritz))
+([@Mask3007] - [#70096]) ([文档](/integrations/fritz))
 
 [@Mask3007]: https://github.com/Mask3007
 [#70096]: https://github.com/home-assistant/core/pull/70096
@@ -1047,21 +894,19 @@ replacement.
 
 {% details "BMW Connected Drive" %}
 
-All `bmw_connected_drive.*` services are removed (deprecated since 2022.2).
-Please use the new button entities with the `button.press` service instead.
+所有 `bmw_connected_drive.*` 服务已被移除（自 2022.2 起弃用）。
+请改用带有 `button.press` 服务的新按钮实体。
 
-([@rikroe] - [#69808]) ([documentation](/integrations/bmw_connected_drive))
+([@rikroe] - [#69808]) ([文档](/integrations/bmw_connected_drive))
 
 [@rikroe]: https://github.com/rikroe
 [#69808]: https://github.com/home-assistant/core/pull/69808
 
 ---
 
-The `button.<your_vehicle_refresh` entity is deprecated and will be removed in
-a future version. Please use the `homeassistant.update_entity` service with
-any BMW entity to force-refresh all platforms from the BMW API.
+`button.<your_vehicle_refresh` 实体已被弃用，并将在未来版本中移除。请对任意 BMW 实体使用 `homeassistant.update_entity` 服务，以从 BMW API 强制刷新所有平台。
 
-([@rikroe] - [#67003]) ([documentation](/integrations/bmw_connected_drive))
+([@rikroe] - [#67003]) ([文档](/integrations/bmw_connected_drive))
 
 [@rikroe]: https://github.com/rikroe
 [#67003]: https://github.com/home-assistant/core/pull/67003
@@ -1070,22 +915,18 @@ any BMW entity to force-refresh all platforms from the BMW API.
 
 {% details "deCONZ" %}
 
-Migrating deCONZ Siren entities from switch platform to siren platform has
-been removed. This only affects users upgrading from before 2021.10 to 2022.5
-or later. At most, this causes lingering unavailable switch entities; which
-can be manually removed.
+将 deCONZ 警笛实体从 switch 平台迁移到 siren 平台的功能已被移除。这仅影响从 2021.10 之前升级到 2022.5 或更高版本的用户。最多只会导致残留不可用的 switch 实体，可以手动移除。
 
-([@Kane610] - [#70600]) ([documentation](/integrations/deconz))
+([@Kane610] - [#70600]) ([文档](/integrations/deconz))
 
 [@Kane610]: https://github.com/Kane610
 [#70600]: https://github.com/home-assistant/core/pull/70600
 
 ---
 
-Migrated deCONZ light entities of type "On/Off Output" to switch
-from light platform as they are binary devices (only on/off).
+deCONZ 中类型为"On/Off Output"的灯实体已从 light 平台迁移到 switch 平台，因为它们是二进制设备（仅有开/关）。
 
-([@Kane610] - [#70598]) ([documentation](/integrations/deconz))
+([@Kane610] - [#70598]) ([文档](/integrations/deconz))
 
 [@Kane610]: https://github.com/Kane610
 [#70598]: https://github.com/home-assistant/core/pull/70598
@@ -1094,10 +935,9 @@ from light platform as they are binary devices (only on/off).
 
 {% details "Energy" %}
 
-The internal cost and compensation sensor entities, used by the energy
-dashboard of Home Assistant, are now hidden by default.
+Home Assistant 能源仪表盘所使用的内部成本和补偿传感器实体现在默认隐藏。
 
-([@frenck] - [#70378]) ([documentation](/integrations/energy))
+([@frenck] - [#70378]) ([文档](/integrations/energy))
 
 [@frenck]: https://github.com/frenck
 [#70378]: https://github.com/home-assistant/core/pull/70378
@@ -1106,10 +946,9 @@ dashboard of Home Assistant, are now hidden by default.
 
 {% details "Fibaro" %}
 
-Fibaro lights no longer support deprecated `white_value`,
-use `rgbw_color` instead.
+Fibaro 灯不再支持已弃用的 `white_value`，请改用 `rgbw_color`。
 
-([@rappenze] - [#69189]) ([documentation](/integrations/fibaro))
+([@rappenze] - [#69189]) ([文档](/integrations/fibaro))
 
 [@rappenze]: https://github.com/rappenze
 [#69189]: https://github.com/home-assistant/core/pull/69189
@@ -1118,14 +957,11 @@ use `rgbw_color` instead.
 
 {% details "Flick Electric" %}
 
-Units changed from `cents` to `¢/kWh`. This more accurately represents the type
-of value, and makes the sensor work when used in the Energy dashboards.
+单位从 `cents` 更改为 `¢/kWh`。这更准确地表示了数值的类型，并使该传感器能够在能源仪表盘中使用。
 
-If you relied on this unit of measurement format in your automations, scripts,
-or have been recording it in an external time metrics database, you may need
-to adapt to this change.
+如果您的自动化、脚本依赖此测量单位格式，或者已将其记录在外部时间序列数据库中，您可能需要适应此更改。
 
-([@ZephireNZ] - [#69396]) ([documentation](/integrations/flick_electric))
+([@ZephireNZ] - [#69396]) ([文档](/integrations/flick_electric))
 
 [@ZephireNZ]: https://github.com/ZephireNZ
 [#69396]: https://github.com/home-assistant/core/pull/69396
@@ -1134,12 +970,11 @@ to adapt to this change.
 
 {% details "History Stats" %}
 
-The pretty formatted value attribute has been removed in favor of using the
-new duration state class, which is formatted by the frontend.
+美观格式化的值属性已被移除，取而代之的是使用新的 duration 状态类，其格式由前端处理。
 
-This change significantly reduces the number of rows stored in the database.
+此更改显著减少了数据库中存储的行数。
 
-([@bdraco] - [#70720]) ([documentation](/integrations/history_stats))
+([@bdraco] - [#70720]) ([文档](/integrations/history_stats))
 
 [@bdraco]: https://github.com/bdraco
 [#70720]: https://github.com/home-assistant/core/pull/70720
@@ -1148,11 +983,9 @@ This change significantly reduces the number of rows stored in the database.
 
 {% details "HomeKit" %}
 
-The device class `carbon_dioxide` is no longer admitted as a `binary_sensor`
-device class; as it is not a valid device class for a binary sensor. If you have
-overridden the device class with customize you need to adjust your configuration.
+设备类 `carbon_dioxide` 不再被允许作为 `binary_sensor` 的设备类，因为它不是二进制传感器的有效设备类。如果您通过 customize 覆盖了设备类，则需要调整您的配置。
 
-([@epenet] - [#69239]) ([documentation](/integrations/homekit))
+([@epenet] - [#69239]) ([文档](/integrations/homekit))
 
 [@epenet]: https://github.com/epenet
 [#69239]: https://github.com/home-assistant/core/pull/69239
@@ -1161,17 +994,13 @@ overridden the device class with customize you need to adjust your configuration
 
 {% details "IKEA TRÅDFRI" %}
 
-The native IKEA TRÅDFRI groups are now removed. We propose using
-[light groups](/integrations/group/) instead.
+IKEA TRÅDFRI 的原生分组现已被移除。我们建议改用[灯组](/integrations/group/)。
 
-Additionally, the previously deprecated YAML configuration of the IKEA TRÅDFRI
-integration has been removed.
+此外，IKEA TRÅDFRI 集成中先前已弃用的 YAML 配置已被移除。
 
-IKEA TRÅDFRI is now configured via the UI, any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+IKEA TRÅDFRI 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@ggravlingen] - [#68033]) ([documentation](/integrations/tradfri))
+([@ggravlingen] - [#68033]) ([文档](/integrations/tradfri))
 
 [@ggravlingen]: https://github.com/ggravlingen
 [#68033]: https://github.com/home-assistant/core/pull/68033
@@ -1180,11 +1009,9 @@ removed from your YAML configuration files.
 
 {% details "Integration - Riemann sum integral" %}
 
-The Integration sensor `unit` configuration parameter was deprecated in
-Home Assistant Core release 2021.10 and is now removed as it did not
-take `unit_prefix` and `unit_time` into account.
+Integration 传感器的 `unit` 配置参数在 Home Assistant Core 2021.10 版本中已被弃用，现已被移除，因为它没有考虑 `unit_prefix` 和 `unit_time`。
 
-Example:
+示例：
 
 ```yaml
 sensor:
@@ -1197,13 +1024,9 @@ sensor:
     round: 2
 ```
 
-The configuration in the example would cause the source sensor's unit
-(e.g., `W`) to be overruled and the integration sensor's `unit_of_measurement`
-would be set to `MWs` (MegaWatt-Second) even though the integral calculation
-was performed with `k` (kilo) and `h` (hour), i.e., the value of the integration
-sensor is in `kWh`, not `MWs`.
+示例中的配置会导致源传感器的单位（例如 `W`）被覆盖，Integration 传感器的 `unit_of_measurement` 会被设置为 `MWs`（兆瓦秒），即使积分计算是使用 `k`（千）和 `h`（小时）进行的，也就是说，Integration 传感器的值单位是 `kWh`，而不是 `MWs`。
 
-([@dgomes] - [#69157]) ([documentation](/integrations/integration))
+([@dgomes] - [#69157]) ([文档](/integrations/integration))
 
 [@dgomes]: https://github.com/dgomes
 [#69157]: https://github.com/home-assistant/core/pull/69157
@@ -1212,13 +1035,11 @@ sensor is in `kWh`, not `MWs`.
 
 {% details "LIFX" %}
 
-The LIFX integration changed the network adapters used to discover LIFX devices.
-Instead of enabling all adapters on which LIFX devices appear, it now only
-uses the adapter(s) enabled in Home Assistant.
+LIFX 集成更改了用于发现 LIFX 设备的网络适配器。它不再启用 LIFX 设备出现的所有适配器，而是仅使用在 Home Assistant 中启用的适配器。
 
-This makes the discovery of LIFX faster and more reliable.
+这使得 LIFX 的发现更快、更可靠。
 
-([@Djelibeybi] - [#70458]) ([documentation](/integrations/lifx))
+([@Djelibeybi] - [#70458]) ([文档](/integrations/lifx))
 
 [@Djelibeybi]: https://github.com/Djelibeybi
 [#70458]: https://github.com/home-assistant/core/pull/70458
@@ -1227,11 +1048,11 @@ This makes the discovery of LIFX faster and more reliable.
 
 {% details "Media Player" %}
 
-Media Player now supports a new state, `buffering`. Integrations supporting this state previously reported `playing` but may now report `buffering`. This may also introduce new state transitions between the two states during playback.
+媒体播放器现在支持一个新状态 `buffering`。支持此状态的集成之前报告 `playing`，但现在可能报告 `buffering`。这也可能在播放期间引入这两种状态之间的新状态转换。
 
-In order to maintain previous behavior, replace usage of `playing` with both the `buffering` and `playing` states, and consider how to handle transitions between the two.
+为了保持之前的行为，请将 `playing` 的使用替换为 `buffering` 和 `playing` 两种状态，并考虑如何处理两者之间的转换。
 
-([@emontnemery] - [#70863]) ([documentation](/integrations/media_player))
+([@emontnemery] - [#70863]) ([文档](/integrations/media_player))
 
 [@emontnemery]: [https://github.com/emontnemery]
 [#70863]: https://github.com/home-assistant/core/pull/70863
@@ -1240,13 +1061,11 @@ In order to maintain previous behavior, replace usage of `playing` with both the
 
 {% details "Media Source" %}
 
-Filenames and directories starting with a `.` will no longer appear in the
-Media Browser.
+以 `.` 开头的文件名和目录将不再出现在媒体浏览器中。
 
-If the file or directory name starts with a `.`, it means they are marked
-hidden; thus, the media browser will now respect that.
+如果文件或目录名称以 `.` 开头，则表示它们被标记为隐藏；因此，媒体浏览器现在将遵循这一点。
 
-([@DDanii] - [#69820]) ([documentation](/integrations/media_source))
+([@DDanii] - [#69820]) ([文档](/integrations/media_source))
 
 [@DDanii]: https://github.com/DDanii
 [#69820]: https://github.com/home-assistant/core/pull/69820
@@ -1255,25 +1074,19 @@ hidden; thus, the media browser will now respect that.
 
 {% details "Min/Max" %}
 
-`min_max` sensors generated a significant amount of database rows because they
-included all attributes regardless of the configured type. For active sensors,
-these attributes added up to multiple megabytes per day for each sensor.
-[Reference issue report](https://github.com/home-assistant/core/issues/56987#issuecomment-1100575672).
+`min_max` 传感器生成了大量数据库行，因为无论配置的类型如何，它们都包含所有属性。对于活跃传感器，这些属性每天为每个传感器累计多达数兆字节。[参考问题报告](https://github.com/home-assistant/core/issues/56987#issuecomment-1100575672)。
 
-`min_max` sensors now only set attributes based on the configured type of sensor
-as below:
+`min_max` 传感器现在仅根据配置的传感器类型设置属性，如下所示：
 
-- `min`: `min_entity_id`
-- `max`: `max_entity_id`
-- `last`: `last_entity_id`
+- `min`：`min_entity_id`
+- `max`：`max_entity_id`
+- `last`：`last_entity_id`
 
-The following attributes are no longer present: `min`, `max`, `mean`, `median`,
-`last`, `count_sensors`
+以下属性不再存在：`min`、`max`、`mean`、`median`、`last`、`count_sensors`
 
-If access to the data previously provided by the attributes is needed,
-create a separate `min_max` sensor for that required type instead.
+如果需要访问之前由这些属性提供的数据，请为所需的类型创建一个单独的 `min_max` 传感器。
 
-([@bdraco] - [#70142]) ([documentation](/integrations/min_max))
+([@bdraco] - [#70142]) ([文档](/integrations/min_max))
 
 [@bdraco]: https://github.com/bdraco
 [#70142]: https://github.com/home-assistant/core/pull/70142
@@ -1282,14 +1095,11 @@ create a separate `min_max` sensor for that required type instead.
 
 {% details "MJPEG IP Camera" %}
 
-The previously deprecated YAML configuration of the MJPEG IP Camera
-integration has been removed.
+MJPEG IP 摄像头集成中先前已弃用的 YAML 配置已被移除。
 
-MJPEG IP Camera is now configured via the UI, any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+MJPEG IP 摄像头现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#68033]) ([documentation](/integrations/mjpeg))
+([@frenck] - [#68033]) ([文档](/integrations/mjpeg))
 
 [@frenck]: https://github.com/frenck
 [#68980]: https://github.com/home-assistant/core/pull/68980
@@ -1298,14 +1108,11 @@ removed from your YAML configuration files.
 
 {% details "ONVIF" %}
 
-The previously deprecated YAML configuration of the ONVIF
-integration has been removed.
+ONVIF 集成中先前已弃用的 YAML 配置已被移除。
 
-ONVIF is now configured via the UI, any existing YAML
-configuration has been imported in previous releases and can now be safely
-removed from your YAML configuration files.
+ONVIF 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@hunterjm] - [#70395]) ([documentation](/integrations/onvif))
+([@hunterjm] - [#70395]) ([文档](/integrations/onvif))
 
 [@hunterjm]: https://github.com/hunterjm
 [#70395]: https://github.com/home-assistant/core/pull/70395
@@ -1314,13 +1121,11 @@ removed from your YAML configuration files.
 
 {% details "Pentair ScreenLogic" %}
 
-The original `orp_supply_level` and `ph_supply_level` sensors will become
-unavailable. Two new sensors will be automatically created, but the originals
-will have to be removed and the new ones manually renamed to match the originals.
+原始的 `orp_supply_level` 和 `ph_supply_level` 传感器将变为不可用。系统会自动创建两个新传感器，但必须移除原始传感器，并手动重命名新传感器以匹配原始传感器。
 
-This should only affect those with IntelliChem.
+这应该只影响使用 IntelliChem 的用户。
 
-([@dieselrabbit] - [#69937]) ([documentation](/integrations/screenlogic))
+([@dieselrabbit] - [#69937]) ([文档](/integrations/screenlogic))
 
 [@dieselrabbit]: https://github.com/dieselrabbit
 [#69937]: https://github.com/home-assistant/core/pull/69937
@@ -1329,10 +1134,9 @@ This should only affect those with IntelliChem.
 
 {% details "Phone Modem" %}
 
-The previously deprecated `modem_callerid.reject_call` service has now been
-removed. A button entity has previously been made available as a replacement.
+先前已弃用的 `modem_callerid.reject_call` 服务现已被移除。之前已提供一个按钮实体作为替代。
 
-([@frenck] - [#69019]) ([documentation](/integrations/modem_callerid))
+([@frenck] - [#69019]) ([文档](/integrations/modem_callerid))
 
 [@frenck]: https://github.com/frenck
 [#69019]: https://github.com/home-assistant/core/pull/69019
@@ -1341,11 +1145,9 @@ removed. A button entity has previously been made available as a replacement.
 
 {% details "Radarr" %}
 
-The previously deprecated "Wanted" sensor in the Radarr integration has been
-removed. If you have this sensor still configured in your YAML configuration,
-you should remove it before updating.
+Radarr 集成中先前已弃用的"Wanted"传感器已被移除。如果您的 YAML 配置中仍配置了此传感器，您应在更新之前将其移除。
 
-([@tkdrob] - [#69500]) ([documentation](/integrations/radarr))
+([@tkdrob] - [#69500]) ([文档](/integrations/radarr))
 
 [@tkdrob]: https://github.com/tkdrob
 [#69500]: https://github.com/home-assistant/core/pull/69500
@@ -1354,22 +1156,18 @@ you should remove it before updating.
 
 {% details "RainMachine" %}
 
-RainMachine zone switches no longer have the `time_remaining` attribute;
-instead, each zone now has a separate sensor entity (device class of `timestamp`,
-entity category of `diagnostic`) that shows the datetime at which the zone will
-finish (or last finished if the zone isn't running).
+RainMachine 地理位置区域开关不再具有 `time_remaining` 属性；相反，每个区域现在都有一个单独的传感器实体（设备类为 `timestamp`，实体类别为 `diagnostic`），显示该区域将完成（或上次完成，如果该区域未在运行）的日期时间。
 
-([@bachya] - [#69206]) ([documentation](/integrations/rainmachine))
+([@bachya] - [#69206]) ([文档](/integrations/rainmachine))
 
 [@bachya]: https://github.com/bachya
 [#69206]: https://github.com/home-assistant/core/pull/69206
 
 ---
 
-RainMachine switch attributes that are `floats` are now rounded to two decimals
-of precision.
+RainMachine 开关中属于 `floats` 的属性现在四舍五入到两位小数精度。
 
-([@bachya] - [#70006]) ([documentation](/integrations/rainmachine))
+([@bachya] - [#70006]) ([文档](/integrations/rainmachine))
 
 [@bachya]: https://github.com/bachya
 [#70006]: https://github.com/home-assistant/core/pull/70006
@@ -1378,52 +1176,45 @@ of precision.
 
 {% details "Recorder" %}
 
-Home Assistant will now automatically repack your database once a month, on
-the second Sunday of the month.
+Home Assistant 现在将每月自动重新打包您的数据库一次，时间为每月的第二个星期日。
 
-Repacking allows shrinking the database in file size, resulting in smaller
-backups. It also frees up the space that has been freed up by the database
-optimizations made in 2022.4.
+重新打包可以缩小数据库的文件大小，从而产生更小的备份。它还释放了 2022.4 中数据库优化所释放的空间。
 
-Some notes:
+一些说明：
 
-- It is only done once a month to minimize I/O.
-- The second Sunday was chosen as it would be out of sync with Home Assistant
-  releases.
-- This automatic repacking can be disabled by setting `auto_repack` to `false`
-  in the recorder configuration.
+- 每月仅执行一次，以尽量减少 I/O。
+- 选择第二个星期日是为了避免与 Home Assistant 的发布时间重合。
+- 可以通过在 recorder 配置中将 `auto_repack` 设置为 `false` 来禁用此自动重新打包。
 
-([@bdraco] - [#69314]) ([documentation](/integrations/recorder))
+([@bdraco] - [#69314]) ([文档](/integrations/recorder))
 
 [@bdraco]: https://github.com/bdraco
 [#69314]: https://github.com/home-assistant/core/pull/69314
 
 ---
 
-It's no longer possible to configure the recorder to use an in-memory database.
+不再可能将 recorder 配置为使用内存数据库。
 
-([@emontnemery] - [#69616]) ([documentation](/integrations/recorder))
+([@emontnemery] - [#69616]) ([文档](/integrations/recorder))
 
 [@emontnemery]: https://github.com/emontnemery
 [#69616]: https://github.com/home-assistant/core/pull/69616
 
 ---
 
-Integrations and platforms can provide hints to the recorder to exclude specific
-entity state attributes from being recorded.
+集成和平台可以向 recorder 提供提示，以将特定实体的状态属性排除在记录之外。
 
-This excludes attributes that hold little to no historical value or are a
-static value. This significantly reduces the amount of data stored.
+这会排除那些几乎没有历史价值或为静态值的属性。这显著减少了存储的数据量。
 
-The following attributes are no longer recorded:
+以下属性不再被记录：
 
-- Automation: `current`, `id`, `last_action`, `last_triggered`, `max` and  `mode`.
-- Input Boolean: `editable`.
-- Input Button: `editable`.
-- Input Datetime: `editable`, `has_date`, and `has_datetime`.
-- Input Number: `editable`, `max`, `min`, `mode`, and `step`.
-- Input Text: `editable`, `max`, `min`, `mode`, and `pattern`.
-- Input Select: `editable`.
+- 自动化：`current`、`id`、`last_action`、`last_triggered`、`max` 和 `mode`。
+- Input Boolean：`editable`。
+- Input Button：`editable`。
+- Input Datetime：`editable`、`has_date` 和 `has_datetime`。
+- Input Number：`editable`、`max`、`min`、`mode` 和 `step`。
+- Input Text：`editable`、`max`、`min`、`mode` 和 `pattern`。
+- Input Select：`editable`。
 
 ([@bdraco] - [#70168] [#70223])
 
@@ -1443,15 +1234,11 @@ The following attributes are no longer recorded:
 
 {% details "SABnzbd" %}
 
-The SABnzbd integration migrated to configuration
-via the UI. Configuring SABnzbd via YAML configuration
-has been deprecated and will be removed in a future Home Assistant release.
+SABnzbd 集成已迁移为通过 UI 进行配置。通过 YAML 配置 SABnzbd 已被弃用，并将在未来的 Home Assistant 版本中移除。
 
-Your existing YAML configuration is automatically imported on upgrade to this
-release; and thus can be safely removed from your YAML configuration
-after upgrading.
+您现有的 YAML 配置将在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-([@shaiu] - [#68138]) ([documentation](/integrations/sabnzbd))
+([@shaiu] - [#68138]) ([文档](/integrations/sabnzbd))
 
 [@shaiu]: https://github.com/shaiu
 [#68138]: https://github.com/home-assistant/core/pull/68138
@@ -1460,10 +1247,9 @@ after upgrading.
 
 {% details "Sensibo" %}
 
-The binary sensor for the update available has been removed.
-Use the new `update` entities to monitor available updates instead.
+用于显示有可用更新的二进制传感器已被移除。请改用新的 `update` 实体来监控可用更新。
 
-([@gjohansson-ST] - [#70180]) ([documentation](/integrations/sensibo))
+([@gjohansson-ST] - [#70180]) ([文档](/integrations/sensibo))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#70180]: https://github.com/home-assistant/core/pull/70180
@@ -1472,10 +1258,9 @@ Use the new `update` entities to monitor available updates instead.
 
 {% details "Sonos" %}
 
-The `sonos_group` attribute on Sonos media players has been renamed
-to `group_members` to align with other integrations.
+Sonos 媒体播放器上的 `sonos_group` 属性已重命名为 `group_members`，以与其他集成保持一致。
 
-([@jjlawren] - [#70924]) ([documentation](/integrations/sonos))
+([@jjlawren] - [#70924]) ([文档](/integrations/sonos))
 
 [@jjlawren]: https://github.com/jjlawren
 [#70924]: https://github.com/home-assistant/core/pull/70924
@@ -1484,15 +1269,11 @@ to `group_members` to align with other integrations.
 
 {% details "SQL" %}
 
-The SQL integration migrated to configuration
-via the UI. Configuring SQL via YAML configuration
-has been deprecated and will be removed in a future Home Assistant release.
+SQL 集成已迁移为通过 UI 进行配置。通过 YAML 配置 SQL 已被弃用，并将在未来的 Home Assistant 版本中移除。
 
-Your existing YAML configuration is automatically imported on upgrade to this
-release; and thus can be safely removed from your YAML configuration
-after upgrading.
+您现有的 YAML 配置将在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-([@gjohansson-ST] - [#68700]) ([documentation](/integrations/sql))
+([@gjohansson-ST] - [#68700]) ([文档](/integrations/sql))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#68700]: https://github.com/home-assistant/core/pull/68700
@@ -1501,20 +1282,13 @@ after upgrading.
 
 {% details "Steam" %}
 
-The Steam integration migrated to configuration
-via the UI. Configuring Steam via YAML configuration
-has been deprecated and will be removed in a future Home Assistant release.
+Steam 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Steam 已被弃用，并将在未来的 Home Assistant 版本中移除。
 
-Your existing YAML configuration is automatically imported on upgrade to this
-release; and thus can be safely removed from your YAML configuration
-after upgrading.
+您现有的 YAML 配置将在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-The first account listed in the YAML configuration will be considered as your
-Steam ID as there is no way to identify your Steam ID from your API key. You
-can put your Steam ID as the first entry in accounts before updating, or set up
-the integration from scratch.
+YAML 配置中列出的第一个账户将被视为您的 Steam ID，因为无法从您的 API 密钥识别您的 Steam ID。您可以在更新之前将您的 Steam ID 作为账户中的第一个条目，或者从头开始设置集成。
 
-([@tkdrob] - [#67261]) ([documentation](/integrations/steam_online))
+([@tkdrob] - [#67261]) ([文档](/integrations/steam_online))
 
 [@tkdrob]: https://github.com/tkdrob
 [#67261]: https://github.com/home-assistant/core/pull/67261
@@ -1523,10 +1297,9 @@ the integration from scratch.
 
 {% details "Synology DSM" %}
 
-The naming of entities and devices has been aligned, so that the device name
-is now part of the entity name.
+实体和设备的命名已对齐，设备名称现在是实体名称的一部分。
 
-([@mib1185] - [#69754]) ([documentation](/integrations/synology_dsm))
+([@mib1185] - [#69754]) ([文档](/integrations/synology_dsm))
 
 [@mib1185]: https://github.com/mib1185
 [#69754]: https://github.com/home-assistant/core/pull/69754
@@ -1535,15 +1308,11 @@ is now part of the entity name.
 
 {% details "Tautulli" %}
 
-The Tautulli integration migrated to configuration
-via the UI. Configuring Tautulli via YAML configuration
-has been deprecated and will be removed in a future Home Assistant release.
+Tautulli 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Tautulli 已被弃用，并将在未来的 Home Assistant 版本中移除。
 
-Your existing YAML configuration is automatically imported on upgrade to this
-release; and thus can be safely removed from your YAML configuration
-after upgrading.
+您现有的 YAML 配置将在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-([@tkdrob] - [#57450]) ([documentation](/integrations/tautulli))
+([@tkdrob] - [#57450]) ([文档](/integrations/tautulli))
 
 [@tkdrob]: https://github.com/tkdrob
 [#57450]: https://github.com/home-assistant/core/pull/57450
@@ -1552,10 +1321,9 @@ after upgrading.
 
 {% details "Templates" %}
 
-Trigger-based template sensors are now initialized to the last known state at
-Home Assistant startup, instead of to "unknown".
+基于触发器的模板传感器现在在 Home Assistant 启动时初始化为最后已知的状态，而不是"unknown"。
 
-([@emontnemery] - [#69344]) ([documentation](/integrations/template))
+([@emontnemery] - [#69344]) ([文档](/integrations/template))
 
 [@emontnemery]: https://github.com/emontnemery
 [#69344]: https://github.com/home-assistant/core/pull/69344
@@ -1564,10 +1332,9 @@ Home Assistant startup, instead of to "unknown".
 
 {% details "text-to-speech (TTS)" %}
 
-The TTS `base_url` option is deprecated. Please, configure internal/external
-URL instead.
+TTS 的 `base_url` 选项已被弃用。请改为配置内部/外部 URL。
 
-([@balloob] - [#70382]) ([documentation](/integrations/tts))
+([@balloob] - [#70382]) ([文档](/integrations/tts))
 
 [@balloob]: https://github.com/balloob
 [#70382]: https://github.com/home-assistant/core/pull/70382
@@ -1576,14 +1343,11 @@ URL instead.
 
 {% details "UPnP/IGD" %}
 
-The UPnP/IGD integration options have been removed. This includes the
-ability to configure a custom update/scan interval.
+UPnP/IGD 集成的选项已被移除。这包括配置自定义更新/扫描间隔的功能。
 
-As an alternative, the more generic and more flexible
-`homeassistant.update_entity` service can be used to create an automation that
-updates the entities on your desired intervals or schedule.
+作为替代，可以使用更通用、更灵活的 `homeassistant.update_entity` 服务来创建自动化，按您期望的间隔或计划更新实体。
 
-([@StevenLooman] - [#69134]) ([documentation](/integrations/upnp))
+([@StevenLooman] - [#69134]) ([文档](/integrations/upnp))
 
 [@StevenLooman]: https://github.com/StevenLooman
 [#69134]: https://github.com/home-assistant/core/pull/69134
@@ -1592,14 +1356,11 @@ updates the entities on your desired intervals or schedule.
 
 {% details "Vera" %}
 
-Vera power meter sensor is now using the (correct) symbol `W` for watt instead
-of `watts`.
+Vera 功率计传感器现在使用（正确的）符号 `W` 表示瓦特，而不是 `watts`。
 
-If you relied on this unit of measurement format in your automations, scripts,
-or have been recording it in an external time metrics database, you may need
-to adapt to this change.
+如果您的自动化、脚本依赖此测量单位格式，或者已将其记录在外部时间序列数据库中，您可能需要适应此更改。
 
-([@emontnemery] - [#69285]) ([documentation](/integrations/vera))
+([@emontnemery] - [#69285]) ([文档](/integrations/vera))
 
 [@emontnemery]: https://github.com/emontnemery
 [#69285]: https://github.com/home-assistant/core/pull/69285
@@ -1608,15 +1369,14 @@ to adapt to this change.
 
 {% details "Z-Wave JS" %}
 
-With this release, you will need to update your zwave-js-server instance.
+在此版本中，您需要更新您的 zwave-js-server 实例。
 
-- If you use the zwave_js add-on, you need to have at least version `0.1.56`.
-- If you use the Z-Wave JS 2 MQTT add-on, you need to have at least version `0.38.0`.
-- If you use the zwavejs2mqtt Docker container, you need to have at least version `6.7.0`.
-- If you run your own Docker container, or some other installation method,
-  you will need to update your zwave-js-server instance to at least `1.16.0`.
+- 如果您使用 zwave_js 附加组件，您需要至少 `0.1.56` 版本。
+- 如果您使用 Z-Wave JS 2 MQTT 附加组件，您需要至少 `0.38.0` 版本。
+- 如果您使用 zwavejs2mqtt Docker 容器，您需要至少 `6.7.0` 版本。
+- 如果您运行自己的 Docker 容器或其他安装方式，您需要将您的 zwave-js-server 实例更新到至少 `1.16.0`。
 
-([@raman325] - [#70464]) ([documentation](/integrations/zwave_js))
+([@raman325] - [#70464]) ([文档](/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#70464]: https://github.com/home-assistant/core/pull/70464
@@ -1625,38 +1385,32 @@ With this release, you will need to update your zwave-js-server instance.
 
 {% details "Zengge" %}
 
-Zengge lights no longer support `white_value`, please use `white` instead.
+Zengge 灯不再支持 `white_value`，请改用 `white`。
 
-([@emontnemery] - [#55260]) ([documentation](/integrations/zengge))
+([@emontnemery] - [#55260]) ([文档](/integrations/zengge))
 
 [@emontnemery]: https://github.com/emontnemery
 [#55260]: https://github.com/home-assistant/core/pull/55260
 
 {% enddetails %}
 
-If you are a custom integration developer and want to learn about breaking
-changes and new features available for your integration: Be sure to follow our
-[developer blog][devblog]. The following are the most notable for this release:
+如果您是自定义集成开发者，并且想了解适用于您的集成的重大变更和新功能：请务必关注我们的[开发者博客][devblog]。以下是本次发布中最值得注意的内容：
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-- [Calendar Data Model improvements and deprecations](https://developers.home-assistant.io/blog/2022/04/18/calendar-data-model)
-- [Deprecating all SUPPORT_* constants](https://developers.home-assistant.io/blog/2022/04/02/support-constants-deprecation)
-- [Local OAuth2 Updates](https://developers.home-assistant.io/blog/2022/04/16/local-oauth2)
-- [Saying goodbye to the time_changed event](https://developers.home-assistant.io/blog/2022/04/20/saying-goodbye-to-event_time_changed)
-- [Constant deprecations for 2022.5](https://developers.home-assistant.io/blog/2022/05/03/constants-deprecations/)
+- [日历数据模型的改进与弃用](https://developers.home-assistant.io/blog/2022/04/18/calendar-data-model)
+- [弃用所有 SUPPORT_* 常量](https://developers.home-assistant.io/blog/2022/04/02/support-constants-deprecation)
+- [本地 OAuth2 更新](https://developers.home-assistant.io/blog/2022/04/16/local-oauth2)
+- [告别 time_changed 事件](https://developers.home-assistant.io/blog/2022/04/20/saying-goodbye-to-event_time_changed)
+- [2022.5 的常量弃用](https://developers.home-assistant.io/blog/2022/05/03/constants-deprecations/)
 
-## Farewell to the following
+## 告别以下内容
+以下集成自本版本起也不再可用：
 
-The following integrations are also no longer available as of this release:
-
-- **Arlo** has been removed. It was in a broken state for a long time caused
-  by authentication changes upstream. ([@anaisbetts] - [#70330])
-- **Digital Loggers** has been removed. It relied on web scraping, which is
-  [not allowed][ADR-0004] for a Home Assistant Core integration.
+- **Arlo** 已被移除。由于上游身份验证的变更，它长期处于损坏状态。([@anaisbetts] - [#70330])
+- **Digital Loggers** 已被移除。它依赖于网页抓取，而这对 Home Assistant Core 集成来说是[不允许的][ADR-0004]。
   ([@tkdrob] - [#69939])
-- **Updater** was previously deprecated and has been removed. Use the [Version]
-  and [Analytics] integrations as a replacement.
+- **Updater** 此前已被弃用，现已被移除。请使用 [Version] 和 [Analytics] 集成作为替代。
   ([@frenck] - [#68981])
 
 [@anaisbetts]: https://github.com/anaisbetts
@@ -1669,7 +1423,6 @@ The following integrations are also no longer available as of this release:
 [Analytics]: /integrations/analytics
 [Version]: /integrations/version
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of
-all changes made here: [Full changelog for Home Assistant Core 2022.5](/changelogs/core-2022.5)
+当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2022.5 完整更新日志](/changelogs/core-2022.5)

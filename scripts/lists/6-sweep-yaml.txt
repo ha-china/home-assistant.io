@@ -1,0 +1,6 @@
+source/_data/action_domains.yml
+source/_data/building_block_categories.yml
+source/_data/condition_domains.yml
+source/_data/people.yml
+source/_data/social_media.yml
+source/_data/trigger_domains.yml

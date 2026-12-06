@@ -8,38 +8,30 @@ author_twitter: frenck
 categories: Community
 og_image: /images/blog/2020-12-01-community-highlights/social.png
 ---
+Home Assistant 社区精选第 7 期！我们的社区里出现了一些有趣的东西，我们认为值得分享。
 
-The 7th edition of the Home Assistant Community Highlights! Some interesting
-things popped up around our community, we thought was worth sharing.
+Troy Hunt 已经跳进了我们这个精彩的世界，并在一系列博客文章中分享了他的历程。其中有一些不错的 DIY 示例：如何安装壁挂平板电脑，以及如何用牙刷布防警报！
 
-Troy Hunt has jumped into our wonderful world and shared his journey
-in a blog post series. Some nice examples on a DIY solution for mounting a
-wall tablet and how to arm your alarm with a toothbrush!
+## Troy Hunt 用 Home Assistant 解密 IoT
 
-## Troy Hunt is unraveling IoT using Home Assistant
+如果你以前从未听说过 Troy Hunt，他是一位网络安全专家，最广为人知的是创建了 ["Have I Been Pwned"][hibp]（[Home Assistant 集成](/integrations/haveibeenpwned/)）。
 
-If you have never heard of Troy Hunt before, he is a web security specialist
-and mostly known for creating ["Have I Been Pwned"][hibp] ([Home Assistant integration](/integrations/haveibeenpwned/)).
-
-Troy has been diving into the world of IoT and started automating his home,
-using... Home Assistant!
+Troy 一直在深入探索 IoT 世界，并开始自动化他的家，使用的是……Home Assistant！
 
 <blockquote>
     <p>I'm massively impressed with HA and nothing else I've seen along my IoT journey comes even close to comparing. If you're going to do IoT in any meaningful way, you start with HA.</p>
     <b class=source>Troy Hunt</b>
 </blockquote>
 
-In 5 blogs, he writes about his journey in the big
-world of IoT:
+在 5 篇博客中，他写下了自己在广阔 IoT 世界中的历程：
 
-- [Part 1: It's a Mess... But Then There's Home Assistant][p1]
-- [Part 2: IP Addresses, Network, Zigbee, Custom Firmware and Soldering][p2]
-- [Part 3: Security][p3]
-- [Part 4: Making it All Work for Humans][p4]
-- [Part 5: Practical Use Case Videos][p5]
+- [第 1 部分：一团糟……但还有 Home Assistant][p1]
+- [第 2 部分：IP 地址、网络、Zigbee、自定义固件和焊接][p2]
+- [第 3 部分：安全][p3]
+- [第 4 部分：让它为人类服务][p4]
+- [第 5 部分：实用用例视频][p5]
 
-The 5th part Troy made 11! short and quick videos, showing actual use cases in
-his home. Really cool and inspiring!
+在第 5 部分中，Troy 制作了 11 个！简短快速的视频，展示了他家中的实际用例。非常酷且鼓舞人心！
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/videoseries?list=PL7LAAxaabizMcH3kueW9Ub0oif0FngweI" frameborder="0" allowfullscreen></iframe>
@@ -52,78 +44,66 @@ his home. Really cool and inspiring!
 [p4]: https://www.troyhunt.com/iot-unravelled-part-4-making-it-all-work-for-humans/
 [p5]: https://www.troyhunt.com/iot-unravelled-part-5-practical-use-case-videos/
 
-## Framing a wall-mounted tablet
+## 为壁挂平板电脑装上相框
 
-If you are a bit like me, you probably want to wall mount a tablet someday
-(or you already have it of course 🥴). Doing that in a nice, elegant and pretty
-way is often the hard part. Especially if you only have brick walls (like me),
-which makes it hard to hide cable or recess the tablet.
+如果你有点像我，你可能总有一天想把平板电脑壁挂起来（当然，也许你已经这么做了 🥴）。要以美观、优雅、漂亮的方式做到这一点往往是难点。尤其是如果你只有砖墙（像我一样），就很难隐藏线缆或将平板电脑嵌入墙内。
 
-Next I came across 2 posts on on the [Home Assistant subreddit][reddit], which,
-if you haven't done already, should totally join.
+接下来，我在 [Home Assistant subreddit][reddit] 上看到了 2 个帖子——如果你还没加入，强烈建议你加入。
 
-This one popped up, made by ialex87, which uses a
-[3D printed frame from Thingiverse][stl] to which he glued a wooden frame
-to make it look like a photo frame.
+第一个帖子由 ialex87 发布，他使用 [Thingiverse 上的 3D 打印相框][stl]，并在上面粘了一个木框，使其看起来像一个相框。
 
 <blockquote class="reddit-card" data-card-created="1606506563">
 <a href="https://www.reddit.com/r/homeassistant/comments/joncw6/nothing_much_but_my_honest_work/">Nothing much, but my honest work!</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a>
 </blockquote>
 
-Next, Invinciberry shared his version:
+接着，Invinciberry 分享了他的版本：
 
 <blockquote class="reddit-card" data-card-created="1606506801">
 <a href="https://www.reddit.com/r/homeassistant/comments/jw6g9m/now_lets_wall_mount_this_thing/">Now let's wall mount this thing.</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a>
 </blockquote>
 <script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
-Both look very slick! Thanks for sharing!
+两者看起来都非常精致！感谢分享！
 
 [stl]: https://www.thingiverse.com/thing:2853298
 
-## Arm your alarm by brushing your teeth...
+## 刷牙时布防警报……
 
-Automatically arm your alarm, when Home Assistant detects you are
-using your toothbrush... Why? Because we can! 😎
+当 Home Assistant 检测到你正在使用牙刷时，自动布防警报……为什么？因为我们能做到！😎
 
 <blockquote class="twitter-tweet">
-<p lang="en" dir="ltr">Have you ever seen a house alarm system controlled by a toothbrush? Here our <a href="https://twitter.com/VanderbiltInd?ref_src=twsrc%5Etfw">@VanderbiltInd</a> alarm is integrated into <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> . Our toothbrush is ble enabled, it’s state is read by an ESP32 chip and sent into <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> <a href="https://t.co/T9XGi1Zjmb">pic.twitter.com/T9XGi1Zjmb</a></p>&mdash; Ian (@imduffy15) <a href="https://twitter.com/imduffy15/status/1329569523855478784?ref_src=twsrc%5Etfw">November 19, 2020</a>
+<p lang="en" dir="ltr">Have you ever seen a house alarm system controlled by a toothbrush? Here our <a href="https://twitter.com/VanderbiltInd?ref_src=twsrc%5Etfw">@VanderbiltInd</a> alarm is integrated into <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> . Our toothbrush is ble enabled, it's state is read by an ESP32 chip and sent into <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> <a href="https://t.co/T9XGi1Zjmb">pic.twitter.com/T9XGi1Zjmb</a></p>&mdash; Ian (@imduffy15) <a href="https://twitter.com/imduffy15/status/1329569523855478784?ref_src=twsrc%5Etfw">November 19, 2020</a>
 </blockquote>
 
-## Home Assistant Conference
+## Home Assistant 大会
 
-This isn't a highlight yet, but without a doubt, it is definitely is going to
-become one of the highlights of this year: The Home Assistant Conference.
+这还算不上精选，但毫无疑问，它肯定会成为今年的亮点之一：Home Assistant 大会。
 
-Sunday, 13 December, we'll be looking back at last year; but more importantly,
-lots of great talks are planned by speakers from our community about all
-different kinds of subjects:
+12 月 13 日星期日，我们将回顾过去的一年；更重要的是，来自我们社区的演讲者计划了众多精彩的演讲，涵盖各种不同的主题：
 
 <a href="/conference"><img src='/images/conference/schedule.png' alt='Home Assistant Conference Schedule' class='no-shadow'></a>
 
-Above all, some new and exciting stuff is going to be announced as well! So,
-ensure you don't miss it.
+最重要的是，还将宣布一些新的、令人兴奋的内容！所以，千万别错过。
 
 <a class="btn" href="https://hopin.to/events/home-assistant-conference">Get your $1 ticket</a>
 
-Or, check the [Home Assistant Conference page](/conference) for other ways on
-how to watch.
+或者，查看 [Home Assistant 大会页面](/conference)了解其他观看方式。
 
-## Got a tip for the next edition?
+## 有下一期的建议吗？
 
-Have you seen (or made) something awesome, interesting, unique, amazing, inspirational, unusual or funny, using Home Assistant?
+你是否见过（或制作过）使用 Home Assistant 实现的令人惊叹、有趣、独特、精彩、鼓舞人心、不寻常或搞笑的东西？
 
-[Click here to send us your Community Highlight suggestion](/suggest-community-highlight).
+[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
 
-Also, don't forget to share your creations with us via Social Media:
+另外，别忘了通过社交媒体与我们分享你的作品：
 
-- Twitter it! Be sure to mention [@home_assistant][twitter]
-- Share it on our [Facebook group][facebook-group]
-- Post it to our [subreddit][reddit]
-- Tag [@homeassistant][instagram] on Instagram
-- Or via chat, drop us a line in the [#lounge at Discord][chat]
+- 在 Twitter 上发布！记得提及 [@home_assistant][twitter]
+- 在我们的 [Facebook 群组][facebook-group]中分享
+- 发布到我们的 [subreddit][reddit]
+- 在 Instagram 上标记 [@homeassistant][instagram]
+- 或者通过聊天，在 Discord 的 [#lounge][chat] 中给我们留言
 
-See you next edition!
+下期再见！
 
 [chat]: https://www.home-assistant.io/join-chat
 [facebook-group]: https://www.facebook.com/groups/HomeAssistant/

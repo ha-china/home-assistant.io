@@ -6,33 +6,25 @@
 <section id="map">
     <div class="container">
         <div class="header">
-            <h3 class="h3">{% if has_meetups %}Find a meetup near you{% else %}Host an event in your area{% endif %}</h3>
+            <h3 class="h3">{% if has_meetups %}查找您附近的聚会{% else %}在您所在地区举办活动{% endif %}</h3>
             {% if has_meetups %}
-            <p class="intro">Home Assistant meetups are great for getting to know your local community members and learning
-                from each other – but what about people who use other projects from the Open Home Foundation, like ESPHome
-                and Music Assistant? That's where Community Day comes in! This year, for the first time we're bringing the
-                whole Open Home Foundation community together on Saturday, November 7. Hosts are setting up meetups in
-                cities around the world where everyone's invited, whatever project you're into.</p>
-            <p class="intro">Our interactive map helps you sort what's what: use the filter to see all events, only Home
-                Assistant meetups, or only Community Day events. Then select a marker to see the details and register on
-                Luma.</p>
+            <p class="intro">Home Assistant 聚会非常适合结识当地社区成员并互相学习——但那些使用 Open Home Foundation 其他项目（例如 ESPHome 和 Music Assistant）的用户怎么办呢？这正是 Community Day 的用武之地！今年，我们将首次在 11 月 7 日星期六把整个 Open Home Foundation 社区聚集在一起。组织者正在世界各地的城市筹备聚会，无论您喜欢哪个项目，都欢迎所有人参加。</p>
+            <p class="intro">我们的交互式地图可以帮助您一目了然地了解各类活动：使用筛选器可以查看所有活动、仅 Home Assistant 聚会，或仅 Community Day 活动。然后选择一个标记即可查看详情并在 Luma 上报名。</p>
             {% else %}
-            <p class="intro">There are no upcoming meetups on the calendar right now. Host one yourself and bring the
-                community together in your city, either as a regular Home Assistant meetup or as part of Community Day 2026
-                on Saturday, November 7.</p>
+            <p class="intro">目前日历上暂无即将举行的聚会。您可以自己举办一场，让社区在您的城市相聚，既可以作为常规的 Home Assistant 聚会，也可以作为 11 月 7 日星期六 Community Day 2026 的一部分。</p>
             {% endif %}
         </div>
 
         {% if has_meetups %}
         <fieldset class="map-filter" data-map-filter>
-            <legend>Show on the map</legend>
+            <legend>在地图上显示</legend>
             <label class="map-filter-option">
                 <input type="radio" name="map-filter" value="all" checked />
-                <span class="map-filter-pill">All events</span>
+                <span class="map-filter-pill">所有活动</span>
             </label>
             <label class="map-filter-option">
                 <input type="radio" name="map-filter" value="home-assistant-meetups" />
-                <span class="map-filter-pill"><span class="map-filter-dot home-assistant-meetups"></span>Home Assistant meetups</span>
+                <span class="map-filter-pill"><span class="map-filter-dot home-assistant-meetups"></span>Home Assistant 聚会</span>
             </label>
             <label class="map-filter-option">
                 <input type="radio" name="map-filter" value="ohf-community-day" />
@@ -40,7 +32,7 @@
             </label>
         </fieldset>
 
-        <div id="meetup-map" class="map is-loading" role="region" aria-label="Map of Home Assistant community meetups and Community Day events"></div>
+        <div id="meetup-map" class="map is-loading" role="region" aria-label="Home Assistant 社区聚会和 Community Day 活动地图"></div>
         <script type="application/json" id="meetup-map-events">{{ meetups | jsonify | replace: "<", "\u003c" }}</script>
         {% endif %}
 
@@ -51,7 +43,7 @@
                         <use href="#luma" />
                     </svg>
                 </div>
-                {% if has_meetups %}Home Assistant meetups on Luma{% else %}Host a Home Assistant meetup{% endif %}
+                {% if has_meetups %}Luma 上的 Home Assistant 聚会{% else %}举办 Home Assistant 聚会{% endif %}
             </a>
             <a href="https://luma.com/communityday2026" class="button secondary" target="_blank" rel="noopener">
                 <div class="icon">
@@ -59,7 +51,7 @@
                         <use href="#community-day" />
                     </svg>
                 </div>
-                {% if has_meetups %}Community Day 2026 on Luma{% else %}Host a Community Day meetup{% endif %}
+                {% if has_meetups %}Luma 上的 Community Day 2026{% else %}举办 Community Day 聚会{% endif %}
             </a>
         </div>
     </div>

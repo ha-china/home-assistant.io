@@ -1,56 +1,56 @@
 ---
-description: Instructions on how to integrate Zinvolt batteries with Home Assistant.
+description: 将 Zinvolt 电池与 Home Assistant 集成的说明。
 ha_release: 2026.3
 ha_domain: zinvolt
 ---
 
-The **Zinvolt** {% term integration %} allows you to monitor your [Zinvolt](https://zinvolt.com/) batteries in Home Assistant.
+**Zinvolt** {% term integration %} 允许您在 Home Assistant 中监控您的 [Zinvolt](https://zinvolt.com/) 电池。
 
-## Prerequisites
+## 前提条件
 
-- A migrated Zinvolt account
+- 一个已迁移的 Zinvolt 账户
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-    description: "The email of your Zinvolt account"
+    description: "您的 Zinvolt 账户的电子邮箱"
 Password:
-    description: "The password of your Zinvolt account"
+    description: "您的 Zinvolt 账户的密码"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **Zinvolt** integration provides the following entities.
+**Zinvolt** 集成提供以下实体。
 
-#### Binary sensors
+#### 二进制传感器
 
-- **Connected to grid**: Whether the battery is connected to the grid.
+- **已连接电网**：电池是否已连接到电网。
 
-#### Numbers
+#### 数字（number）
 
-- **Minimum charge level**: The minimum charge level of the battery in percentage.
-- **Maximum charge level**: The maximum charge level of the battery in percentage.
-- **Standby time**: The time in minutes that the battery remains inactive before it is automatically turned off.
-- **Maximum output**: The maximum output of the battery in watts.
-- **Maximum charge power**: The maximum charge power of the battery in watts.
+- **最低充电电量**：电池的最低充电电量（百分比）。
+- **最高充电电量**：电池的最高充电电量（百分比）。
+- **待机时间**：电池在自动关机前保持不活动的时间（分钟）。
+- **最大输出**：电池的最大输出功率（瓦）。
+- **最大充电功率**：电池的最大充电功率（瓦）。
 
-#### Select
+#### 选择（select）
 
-- **Mode**: The current mode of the battery.
+- **模式**：电池的当前模式。
 
-#### Sensors
+#### 传感器
 
-- **State of charge**: The current state of charge of the battery in percentage.
+- **充电状态**：电池当前的充电状态（百分比）。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Zinvolt servers every 30 seconds to update sensor data.
+该集成每 30 秒{% term polling 轮询 %}一次 Zinvolt 服务器以更新传感器数据。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -10,114 +10,74 @@ comments: true
 categories: Release-Notes
 og_image: /images/blog/2020-12-13-os5/social.png
 ---
-
 <img src='/images/blog/2020-12-13-os5/social.png' style='border: 0;box-shadow: none;'>
 
-Today we also release Home Assistant OS 5.8, the first stable version of the 5.x
-release series.
+今天我们还发布了 Home Assistant OS 5.8，这是 5.x 发布系列的第一个稳定版本。
 
-**Highlights**:
+**亮点**：
 
-- Improved Multicast Name Resolution on OS level
-- External Data Disk Feature
-- Improved Reliability against Container corruption
+- 改进了操作系统级别的多播名称解析
+- 外部数据磁盘功能
+- 提高了针对容器损坏的可靠性
 
-- New support: Raspberry Pi 4 – 8GB
-- New support: ASUS Tinker Board S
-- New support: ODROID-C4
-- Improved: OVA Virtual image includes more drivers
+- 新支持：Raspberry Pi 4 – 8GB
+- 新支持：ASUS Tinker Board S
+- 新支持：ODROID-C4
+- 改进：OVA 虚拟镜像包含更多驱动程序
 
-## Table of contents
+## 目录
 
-- [Table of contents](#table-of-contents)
-- [Operating System Changes](#operating-system-changes)
-  - [Multicast Name Resolution](#multicast-name-resolution)
-  - [External Data Disk](#external-data-disk)
-  - [Improved Reliability](#improved-reliability)
-  - [Under the Hood](#under-the-hood)
-- [Board Support](#board-support)
+- [目录](#table-of-contents)
+- [操作系统变更](#operating-system-changes)
+  - [多播名称解析](#multicast-name-resolution)
+  - [外部数据磁盘](#external-data-disk)
+- [提高的可靠性](#improved-reliability)
+  - [底层变更](#under-the-hood)
+- [开发板支持](#board-support)
   - [Raspberry Pi](#raspberry-pi)
   - [ODROID](#odroid)
   - [Open Virtualization Appliance/Intel NUC](#open-virtualization-appliance-intel-nuc)
-  - [New Board Support](#new-board-suport)
-- [Other Changes](#other-changes)
+  - [新开发板支持](#new-board-suport)
+- [其他变更](#other-changes)
 
-## Operating System Changes
+## 操作系统变更
 
-### Multicast Name Resolution
+### 多播名称解析
 
-Release 5 uses systemd-resolved to provide DNS services on the operating system
-level and acts as a multicast name resolution responder. Besides, mDNS
-systemd-resolved also supports the LLMNR hostname resolution protocol. In
-practice, this makes discovering a new installation of Home Assistant OS working
-in most situations, either using `http://homeassistant.local:8123` or
-`http://homeassistant:8123`.
+5 版本使用 systemd-resolved 在操作系统级别提供 DNS 服务，并充当多播名称解析响应器。除了 mDNS 之外，systemd-resolved 还支持 LLMNR 主机名解析协议。在实践中，这使得在大多数情况下都能发现新安装的 Home Assistant OS，无论是使用 `http://homeassistant.local:8123` 还是 `http://homeassistant:8123`.
 
-### External Data Disk
+### 外部数据磁盘
 
-In release 4 we introduced external data disk support. The command `datactl`
-allows moving the main data partition to any disk connected to the system. The
-boot partition and main operating system partitions stay on the boot medium
-(typically the SD card). Using this approach is more reliable than booting the
-system from USB. Booting from USB requires several parts of the software stack
-to rediscover the external storage. In release 5 we made the external data disk
-feature more robust and the initial moving process much faster. We plan to
-improve that feature even more and are happy to get your feedback!
+在 4 版本中我们引入了外部数据磁盘支持。命令 `datactl` 允许将主数据分区移动到连接到系统的任何磁盘上。引导分区和主操作系统分区仍保留在引导介质（通常是 SD 卡）上。这种方法比从 USB 引导系统更可靠。从 USB 引导需要软件堆栈的多个部分重新发现外部存储。在 5 版本中，我们使外部数据磁盘功能更加健壮，初始移动过程也快了很多。我们计划进一步改进该功能，并期待您的反馈！
 
-### Improved Reliability
+### 提高的可靠性
 
-The main system service to start Home Assistant Supervisor is now more reliable.
-Home Assistant OS is now able to detect a corrupted supervisor container in most
-situations and automatically downloads a new version of it. File system checks
-have also been expanded to the boot partition, which makes sure that all file
-systems are being checked now.
+用于启动 Home Assistant Supervisor 的主系统服务现在更加可靠。Home Assistant OS 现在能够在大多数情况下检测到损坏的 supervisor 容器，并自动下载新版本。文件系统检查也已扩展到引导分区，确保现在所有文件系统都会被检查。
 
-### Under the Hood
+### 底层变更
 
-Under the hood, we updated to Buildroot 2020.11, which brings tons of new software
-versions  along with bug and security fixes. Some key components which received
-an update were systemd 246 and AppArmor version 3.0.
+在底层，我们更新到了 Buildroot 2020.11，它带来了大量新的软件版本以及错误和安全修复。一些获得更新的关键组件包括 systemd 246 和 AppArmor 3.0 版本。
 
-## Board Support
+## 开发板支持
 
 ### Raspberry Pi
 
-All Raspberry Pi versions now use Linux Kernel 5.4, just like Raspberry Pi OS.
-With the move to U-Boot 2020.10, we are now also supporting Raspberry Pi with 8GB
-of memory. With the new kernel and U-Boot Home Assistant OS can now also run on
-the Compute Module 4 as well as the Pi 400 (the keyboard). A keyboard is
-probably not the ideal form factor for a headless system such as Home Assistant
-OS, but it comes with good cooling, which makes it not the worst choice :-). We
-recently tested the 64-bit variant of Home Assistant OS much more and feel
-comfortable to recommend the 64-bit version for Raspberry Pi 4.
+所有 Raspberry Pi 版本现在都使用 Linux Kernel 5.4，与 Raspberry Pi OS 相同。随着迁移到 U-Boot 2020.10，我们现在也支持配备 8GB 内存的 Raspberry Pi。借助新内核和 U-Boot，Home Assistant OS 现在还可以在 Compute Module 4 以及 Pi 400（键盘电脑）上运行。对于像 Home Assistant OS 这样的无头系统来说，键盘可能不是理想的形态，但它自带良好的散热，所以也不算最差的选择 :-）。我们最近对 64 位版本的 Home Assistant OS 进行了更多测试，可以放心地为 Raspberry Pi 4 推荐 64 位版本。
 
 ### ODROID
 
-The ODROID platforms now use Linux 5.9, which brings improved support for all
-ODROID platforms such as the ODROID N2(+). For the N2(+) the Real-Time Clock is
-now supported as well.
+ODROID 平台现在使用 Linux 5.9，为所有 ODROID 平台（如 ODROID N2(+)）带来了改进的支持。对于 N2(+)，现在还支持实时时钟。
 
 ### Open Virtualization Appliance/Intel NUC
 
-The x86 platforms (Intel NUC, OVA - Open Virtualization Appliance) now use
-Linux 5.9. The kernel for OVA images has new drivers enabled for Intel Network
-devices with Virtual Function, PCIe passthrough for Hyper-V, or support for
-Audio (HDA audio devices).
+x86 平台（Intel NUC、OVA - Open Virtualization Appliance）现在使用 Linux 5.9。OVA 镜像的内核启用了新驱动程序，支持带虚拟功能的 Intel 网络设备、Hyper-V 的 PCIe 直通，以及音频支持（HDA 音频设备）。
 
-### New Board Support
+### 新开发板支持
 
-Besides the ASUS Tinker Board, we now also support the Tinker Board S, a variant
-with fast on-board eMMC storage. Thanks to [@ubergeek801] we now also have support
-for ODROID-C4, a cost-effective alternative to Raspberry Pi in a similar form
-factor.
+除了 ASUS Tinker Board 之外，我们现在还支持 Tinker Board S，这是配备高速板载 eMMC 存储的变体。感谢 [@ubergeek801]，我们现在还支持 ODROID-C4，这是一种与 Raspberry Pi 形态相似且更具性价比的替代方案。
 
-## Other Changes
+## 其他变更
 
-The build pipeline is now using GitHub Actions and we compress the images using
-the xz compression algorithm instead of gz. The flashing process will stay the
-same: Etcher supports flashing from gz as well as xz.
+构建流水线现在使用 GitHub Actions，并且我们使用 xz 压缩算法而不是 gz 来压缩镜像。烧录过程保持不变：Etcher 支持从 gz 和 xz 进行烧录。
 
-This is all I can think of for now. The release 5.8 will be on the stable
-channel today, so watch out for the update notification in the Supervisor
-section. Images are available in the release section over on
-[GitHub](https://github.com/home-assistant/operating-system/releases).
+目前我能想到的就是这些。5.8 版本将于今天发布到稳定通道，请留意 Supervisor 部分的更新通知。镜像可在 [GitHub](https://github.com/home-assistant/operating-system/releases) 上的发布部分获取。

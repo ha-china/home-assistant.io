@@ -10,46 +10,45 @@ categories:
 - Core
 og_image: /images/blog/2018-11-release-82/lovelace-edit.png
 ---
+又到了发布新版本的时候。由于本次发布包含了 HacktoberFest 的尾声，所以又塞满了各种内容。希望你喜欢这些内容。
 
-It's time for another great release. As this includes the tail-end of HacktoberFest, it's packed again with stuff. Hope you like stuff.
+我要向所有帮助编写文档的人致意。自 HacktoberFest 开始以来，我们已经合并了 [953 个 PR](https://github.com/home-assistant/home-assistant.io/pulls?utf8=%E2%9C%93&q=is%3Apr+is%3Aopen+closed%3A%3E2018-10-01)，953 个！特别感谢 [@klaasnicolaas]，他将 240 个页面转换成了新的配置格式。太厉害了。
 
-I want to do a shout out to all the people who help with the documentation. Since the beginning of HacktoberFest, we've seen [953 PRs](https://github.com/home-assistant/home-assistant.io/pulls?utf8=%E2%9C%93&q=is%3Apr+is%3Aopen+closed%3A%3E2018-10-01) get merged, 953! Especially thanks to [@klaasnicolaas] who has converted 240 pages to the new configuration format. DAAAAANG.
+我们还带来了一些很酷的新功能。第一个是，得益于 [@hunterjm] 的辛勤工作，你现在可以使用 TensorFlow（一个机器学习框架）来检测摄像头画面中的物体。更多信息请查看[文档][image_processing.tensorflow docs]。
 
-We also got some cool new features. The first one being that you can now use TensorFlow, a machine learning framework, to detect objects on your cameras thanks to the hard work by [@hunterjm]. Check out [the docs][image_processing.tensorflow docs] for more info.
+接下来，[@rohankapoorcom] 一直在努力将更多集成转换为 Webhook 格式。这样可以方便地通过 UI 进行设置，并生成难以猜测的 URL。本次发布包括 Mailgun、Twilio 和 DialogFlow。
 
-Next up is that [@rohankapoorcom] has been working hard on converting more integrations to the Webhook format. This allows for easy setting up via the UI and generates difficult to guess urls. This release includes Mailgun, Twilio and DialogFlow.
-
-The frontend team has been [BUSY](https://github.com/home-assistant/home-assistant-polymer/pull/1974). We're prepping Lovelace for general release and slowly all pieces are coming together. This release introduces an experimental, alpha, ultra-raw, (enough warnings already?) UI editor for Lovelace cards. It requires that your card has an ID but then, it just works. Including a live preview of the config you're editing.
+前端团队一直很[BUSY](https://github.com/home-assistant/home-assistant-polymer/pull/1974)。我们正在为 Lovelace 的正式发布做准备，各个部分正逐渐整合到位。本次发布引入了一个实验性的、alpha 阶段的、极其原始的（警告已经够多了吧？）Lovelace 卡片 UI 编辑器。它要求你的卡片有一个 ID，但只要满足这一点，它就能正常工作，还包括你所编辑配置的实时预览。
 
 <p class='img'>
   <img src='/images/blog/2018-11-release-82/lovelace-edit.png' alt='Screenshot of editing a Lovelace card'>
-  Screenshot of editing a Lovelace card.
+  编辑 Lovelace 卡片的截图。
 </p>
 
-Also frontend related, in version 0.81 we removed all config splitting functions for ui-lovelace.yaml, we are happy to report that we managed to add back support for `!secret` and `!include`. The rest of the config splitting commands you are used to in `configuration.yaml` will not be available for Lovelace. Mind that you can not edit content in `!include` from the UI, and `!secret` cannot be used in the UI or preview at the moment.
+另外，与前端相关的是，在 0.81 版本中我们移除了 ui-lovelace.yaml 的所有配置拆分功能，我们很高兴地宣布，我们已成功恢复了对 `!secret` 和 `!include` 的支持。你在 `configuration.yaml` 中习惯使用的其余配置拆分命令将不适用于 Lovelace。请注意，你无法从 UI 编辑 `!include` 中的内容，而且 `!secret` 目前无法在 UI 或预览中使用。
 
-And we have one more thing… we have soft-forked Open Z-Wave and have added support for the barrier command class! This means that now you will be able to control your garage doors from Z-Wave without compiling Open Z-Wave yourself. We'll continue to monitor what other features we can add to our fork while remaining close to the OZW project.
+我们还有一件事……我们软分叉（soft-fork）了 Open Z-Wave，并添加了对 barrier 命令类的支持！这意味着你现在无需自行编译 Open Z-Wave，就可以通过 Z-Wave 控制你的车库门。我们会在保持与 OZW 项目紧密同步的同时，继续关注还能为我们的分叉添加哪些其他功能。
 
-## New Platforms
+## 新平台
 
-- Add device tracking for the BT Smart Hub router ([@jxwolstenholme] - [#17158]) ([device_tracker docs]) (new-platform)
-- Météo-france sensor : current weather and 1 hour rain forecast ([@victorcerutti] - [#17773]) ([sensor.meteo_france docs]) (new-platform)
-- Support for WeMo Humidifier ([@sqldiablo] - [#17996]) ([wemo docs]) ([fan.wemo docs]) (new-platform)
-- Add a component for GreenEye Monitor ([@jkeljo] - [#16378]) ([greeneye_monitor docs]) (new-platform)
-- TensorFlow image_processing component ([@hunterjm] - [#17795]) ([image_processing.tensorflow docs]) (new-platform)
+- 为 BT Smart Hub 路由器添加设备追踪（[@jxwolstenholme] - [#17158]）（[device_tracker docs]）（new-platform）
+- Météo-france 传感器：当前天气和 1 小时降雨预报（[@victorcerutti] - [#17773]）（[sensor.meteo_france docs]）（new-platform）
+- 支持 WeMo 加湿器（[@sqldiablo] - [#17996]）（[wemo docs]）（[fan.wemo docs]）（new-platform）
+- 为 GreenEye Monitor 添加组件（[@jkeljo] - [#16378]）（[greeneye_monitor docs]）（new-platform）
+- TensorFlow image_processing 组件（[@hunterjm] - [#17795]）（[image_processing.tensorflow docs]）（new-platform）
 
-## Release 0.82.1 - November 15
+## Release 0.82.1 - 11 月 15 日
 
-- catch key error when saving image ([@hunterjm] - [#18365]) ([image_processing.tensorflow docs])
-- Fix hangouts notify ([@MartinHjelmare] - [#18372]) ([notify docs])
-- Fix including from sub dir ([@bramkragten] - [#18378])
-- Fix default value for optional Sense configuration parameter ([@claytonjn] - [#18379]) ([sense docs])
-- cancel off_delay action ([@dgomes] - [#18389]) ([binary_sensor.mqtt docs])
-- Changed checking of cover state closed from 0 to closed_position variable. ([@pszafer] - [#18407]) ([cover.mqtt docs])
-- updated pydaikin version ([@fredrike] - [#18413]) ([daikin docs]) ([climate.daikin docs])
-- edp_redy: increase UPDATE_INTERVAL ([@abmantis] - [#18429])
-- Update pyozw to 0.1.1 ([@pvizeli] - [#18436]) ([zwave docs])
-- Fix AsusWRT ([@kennedyshead] - [#18400])
+- 保存图像时捕获键错误（[@hunterjm] - [#18365]）（[image_processing.tensorflow docs]）
+- 修复 hangouts 通知（[@MartinHjelmare] - [#18372]）（[notify docs]）
+- 修复从子目录包含的问题（[@bramkragten] - [#18378]）
+- 修复 Sense 可选配置参数的默认值（[@claytonjn] - [#18379]）（[sense docs]）
+- 取消 off_delay 动作（[@dgomes] - [#18389]）（[binary_sensor.mqtt docs]）
+- 将 cover 关闭状态的检查从 0 改为 closed_position 变量。（[@pszafer] - [#18407]）（[cover.mqtt docs]）
+- 更新 pydaikin 版本（[@fredrike] - [#18413]）（[daikin docs]）（[climate.daikin docs]）
+- edp_redy：增大 UPDATE_INTERVAL（[@abmantis] - [#18429]）
+- 将 pyozw 更新到 0.1.1（[@pvizeli] - [#18436]）（[zwave docs]）
+- 修复 AsusWRT（[@kennedyshead] - [#18400]）
 
 [#18365]: https://github.com/home-assistant/home-assistant/pull/18365
 [#18372]: https://github.com/home-assistant/home-assistant/pull/18372
@@ -79,228 +78,227 @@ And we have one more thing… we have soft-forked Open Z-Wave and have added sup
 [sense docs]: /integrations/sense/
 [zwave docs]: /integrations/zwave/
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- Migrate Mailgun to use the webhook component ([@rohankapoorcom] - [#17464]) ([ifttt docs]) ([mailgun docs]) ([notify docs]) ([automation.webhook docs]) (breaking change)
-- Migrate twilio webhooks to the webhook component ([@rohankapoorcom] - [#17715]) ([twilio docs]) (breaking change)
-- Fix Vera climate component to use correct states ([@sqldiablo] - [#17892]) ([climate.vera docs]) (breaking change)
-- Migrate dialogflow over to the new webhook component ([@rohankapoorcom] - [#17804]) ([dialogflow docs]) ([http docs]) (breaking change)
-- Update to DoorBirdPy v2 (again) ([@Klikini] - [#14933]) ([doorbird docs]) ([switch.doorbird docs]) (breaking change)
-- Add binary sensors for sense energy monitor ([@kbickar] - [#17645]) ([sensor.sense docs]) (breaking change)
-- Update Pollen.com to use numpy for trend analysis ([@bachya] - [#18107]) ([sensor.pollen docs]) (breaking change)
-- Remove config (breaking change) ([@jjlawren] - [#18153]) ([ffmpeg docs]) (breaking change) (beta fix)
+- 将 Mailgun 迁移为使用 webhook 组件（[@rohankapoorcom] - [#17464]）（[ifttt docs]）（[mailgun docs]）（[notify docs]）（[automation.webhook docs]）（breaking change）
+- 将 twilio webhooks 迁移到 webhook 组件（[@rohankapoorcom] - [#17715]）（[twilio docs]）（breaking change）
+- 修复 Vera 温控组件以使用正确的状态（[@sqldiablo] - [#17892]）（[climate.vera docs]）（breaking change）
+- 将 dialogflow 迁移到新的 webhook 组件（[@rohankapoorcom] - [#17804]）（[dialogflow docs]）（[http docs]）（breaking change）
+- 更新到 DoorBirdPy v2（再次）（[@Klikini] - [#14933]）（[doorbird docs]）（[switch.doorbird docs]）（breaking change）
+- 为 sense 能源监视器添加二进制传感器（[@kbickar] - [#17645]）（[sensor.sense docs]）（breaking change）
+- 更新 Pollen.com 以使用 numpy 进行趋势分析（[@bachya] - [#18107]）（[sensor.pollen docs]）（breaking change）
+- 移除配置（breaking change）（[@jjlawren] - [#18153]）（[ffmpeg docs]）（breaking change）（beta fix）
 
-## Beta Fixes
+## Beta 修复
 
-- SMA: Optional import in schema & backoff fix ([@kellerza] - [#18099]) (beta fix)
-- Remove config (breaking change) ([@jjlawren] - [#18153]) ([ffmpeg docs]) (breaking change) (beta fix)
-- Handle TensorFlow like OpenCV ([@pvizeli] - [#18185]) ([image_processing.tensorflow docs]) (beta fix)
-- Add support for TensorFlow in official docker ([@pvizeli] - [#18191]) (beta fix)
-- Cloud conf ([@balloob] - [#18216]) ([cloud docs]) (beta fix)
-- Check if os has chown ([@bramkragten] - [#18229]) (beta fix)
-- Update pynetgear to 0.5.1 ([@Arkkimaagi] - [#18238]) ([device_tracker docs]) (beta fix)
-- Migrate python-openzwave to homeassistant-pyozw ([@pvizeli] - [#18268]) (beta fix)
-- SMA Guard against older pysma ([@kellerza] - [#18278]) ([sensor.sma docs]) (beta fix)
-- Bump pyotgw to 0.3b1 ([@mvn23] - [#18286]) ([opentherm_gw docs]) (beta fix)
-- Fix log error message ([@pvizeli] - [#18305]) ([hassio docs]) (beta fix)
-- Bump pyhaversion to 2.0.2 ([@ludeeus] - [#18318]) ([sensor.version docs]) (beta fix)
-- Fix xiaomi binary_sensor warning ([@Danielhiversen] - [#18280]) ([binary_sensor.xiaomi_aqara docs]) (beta fix)
-- Remove Velbus climate platform ([@balloob] - [#18319]) ([velbus docs]) (beta fix)
-- fix last device ignored ([@abmantis] - [#18329]) ([device_tracker docs]) (beta fix)
+- SMA：schema 中的可选导入及退避修复（[@kellerza] - [#18099]）（beta fix）
+- 移除配置（breaking change）（[@jjlawren] - [#18153]）（[ffmpeg docs]）（breaking change）（beta fix）
+- 像 OpenCV 一样处理 TensorFlow（[@pvizeli] - [#18185]）（[image_processing.tensorflow docs]）（beta fix）
+- 在官方 docker 中添加对 TensorFlow 的支持（[@pvizeli] - [#18191]）（beta fix）
+- Cloud conf（[@balloob] - [#18216]）（[cloud docs]）（beta fix）
+- 检查 os 是否具有 chown（[@bramkragten] - [#18229]）（beta fix）
+- 将 pynetgear 更新到 0.5.1（[@Arkkimaagi] - [#18238]）（[device_tracker docs]）（beta fix）
+- 将 python-openzwave 迁移到 homeassistant-pyozw（[@pvizeli] - [#18268]）（beta fix）
+- SMA 防御较旧版本的 pysma（[@kellerza] - [#18278]）（[sensor.sma docs]）（beta fix）
+- 将 pyotgw 升级到 0.3b1（[@mvn23] - [#18286]）（[opentherm_gw docs]）（beta fix）
+- 修复日志错误消息（[@pvizeli] - [#18305]）（[hassio docs]）（beta fix）
+- 将 pyhaversion 升级到 2.0.2（[@ludeeus] - [#18318]）（[sensor.version docs]）（beta fix）
+- 修复小米 binary_sensor 警告（[@Danielhiversen] - [#18280]）（[binary_sensor.xiaomi_aqara docs]）（beta fix）
+- 移除 Velbus 温控平台（[@balloob] - [#18319]）（[velbus docs]）（beta fix）
+- 修复最后一个设备被忽略的问题（[@abmantis] - [#18329]）（[device_tracker docs]）（beta fix）
 
-## All changes
+## 全部变更
 
-- Mill, support more heater types ([@Danielhiversen] - [#17676]) ([climate.mill docs])
-- Add missing hangouts data/image to notify service ([@quazzie] - [#17576]) ([notify docs])
-- Fix Mexican Spanish identifier ([@manuel-jrs] - [#17674]) ([tts docs])
-- Add readthedoc.yml file to specify the version of python to run during documentation building. ([@tmonck] - [#17642])
-- All supported domains should be exposed by default ([@doudz] - [#17579]) ([google_assistant docs])
-- Updated simplisafe-python to 3.1.13 ([@bachya] - [#17696]) ([simplisafe docs])
-- Upgrade Sphinx to 1.8.1 ([@fabaff] - [#17701])
-- Away mode temperature fix for generic thermostat ([@estevez-dev] - [#17641]) ([climate.generic_thermostat docs])
-- Async version for asuswrt ([@kennedyshead] - [#17692]) ([device_tracker docs])
-- Migrate Mailgun to use the webhook component ([@rohankapoorcom] - [#17464]) ([ifttt docs]) ([mailgun docs]) ([notify docs]) ([automation.webhook docs]) (breaking change)
-- Only strip from the bluetooth name if it isn't None ([@d0ugal] - [#17719]) ([device_tracker docs])
-- Just use debug instead of error if the binary_sensor does not get data ([@kennedyshead] - [#17720]) ([openuv docs])
-- clean up clicksend ([@Danielhiversen] - [#17723]) ([notify docs])
-- Set available property ([@ehendrix23] - [#17706]) ([august docs]) ([binary_sensor.august docs]) ([lock.august docs])
-- Removes re-init ([@kennedyshead] - [#17724]) ([device_tracker docs])
-- Don't call off_delay_listener if not needed ([@foxel] - [#17712]) ([binary_sensor.mqtt docs])
-- Rename readthedocs file ([@fabaff] - [#17718])
-- Add device tracking for the BT Smart Hub router ([@jxwolstenholme] - [#17158]) ([device_tracker docs]) (new-platform)
-- Upgrade pytest to 3.9.2 ([@scop] - [#17736])
-- Upgrade mypy to 0.641 ([@scop] - [#17734])
-- IGD review fixes ([@StevenLooman] - [#17400]) ([upnp docs])
-- Pytest tests ([@balloob] - [#17750])
-- Remove webhook_id from yaml config for mailgun ([@rohankapoorcom] - [#17732]) ([mailgun docs])
-- Update zha __init__.py to reflect new Zigbee name stylization by the Zigbee Alliance ([@Hedda] - [#17751]) ([zha docs])
-- Clean up clicksend_tts ([@Danielhiversen] - [#17749]) ([notify docs])
-- Convert auth websocket commands to use async_response decorator ([@balloob] - [#17755]) ([auth docs])
-- Update name (fixes #17752) ([@fabaff] - [#17756]) ([zigbee docs]) ([binary_sensor.zha docs]) ([binary_sensor.zigbee docs]) ([switch.xiaomi_aqara docs]) ([switch.zigbee docs])
-- Async tests for MQTT lock ([@kennedyshead] - [#17763])
-- Async MQTT sensor room ([@kennedyshead] - [#17765])
-- Add Mexican Spanish language ([@manuel-jrs] - [#17735]) ([tts docs])
-- Add wind gust (fixes #17766) ([@fabaff] - [#17774]) ([sensor.darksky docs])
-- Remove username from log entry ([@fabaff] - [#17777]) ([vacuum.roomba docs])
-- Migrate twilio webhooks to the webhook component ([@rohankapoorcom] - [#17715]) ([twilio docs]) (breaking change)
-- Testing async in MQTT_json lights ([@kennedyshead] - [#17768])
-- This makes mqtt_template tests async ([@kennedyshead] - [#17784])
-- Restore manual alarm-control-panel state using async_get_last_state ([@liaanvdm] - [#17521]) ([alarm_control_panel.manual docs])
-- typo ([@janvanhelvoort] - [#17787]) ([zwave docs])
-- Fix device reg considered changed ([@balloob] - [#17764])
-- Allow creating signed urls ([@balloob] - [#17759]) ([auth docs]) ([http docs])
-- Add contact sensors to alexa smart home ([@abmantis] - [#17704]) ([alexa docs])
-- Upgrade flake8 to 3.6.0 ([@scop] - [#17770])
-- Install face_recognition on Docker build ([@lights0123] - [#17502])
-- Delete sensor.yahoo_finance ([@rohankapoorcom] - [#17805])
-- deCONZ: configure service can now use 'field' as a subpath together with 'entity' ([@lbschenkel] - [#17722]) ([deconz docs])
-- Bumped NDMS2 client to 0.0.5 to fix unicode characters support ([@foxel] - [#17803]) ([device_tracker docs])
-- Upgrade numpy to 1.15.3 ([@fabaff] - [#17796]) ([binary_sensor.trend docs]) ([image_processing.opencv docs])
-- MQTT Vacuum now passes error messages. ([@jeroenterheerdt] - [#17685]) ([vacuum.mqtt docs])
-- Convert automation tests to async ([@balloob] - [#17794])
-- Lovelace ws: add move command ([@bramkragten] - [#17806]) ([lovelace docs])
-- Convert MQTT Light tests to async ([@balloob] - [#17754])
-- Bumping aioasuswrt version ([@kennedyshead] - [#17814]) ([device_tracker docs])
-- Minor changes ([@fabaff] - [#17812]) ([switch.dlink docs])
-- Add snow to Openweathermap precipitation forecast ([@sgttrs] - [#17551]) ([weather.openweathermap docs])
-- Add delete command ([@bramkragten] - [#17816]) ([lovelace docs])
-- Raise PlatformNotReady for RMVtransport if API not available ([@cgtobi] - [#17635]) ([sensor.rmvtransport docs])
-- Added vacuum dock and pause/unpause traits ([@mariuszluciow] - [#17657]) ([google_assistant docs])
-- Minor changes to the config validation ([@fabaff] - [#17808]) ([sensor.sma docs])
-- Alexa motion sensor ([@abmantis] - [#17798]) ([alexa docs])
-- Mill device state attributes ([@Danielhiversen] - [#17834]) ([climate.mill docs])
-- Fix Alexa unsupported operation_mode off ([@rwagoner] - [#17844]) ([alexa docs])
-- adding myself as yessssms codeowner ([@flowolf] - [#17862])
-- Switch to using Client from twilio.rest rather than the deleted TwilioRestClient ([@rohankapoorcom] - [#17883]) ([twilio docs])
-- Fix Vera climate component to use correct states ([@sqldiablo] - [#17892]) ([climate.vera docs]) (breaking change)
-- Add myself to CODEOWNERS for Yeelight Sunflower light platform ([@lindsaymarkward] - [#17896])
-- Fix logi_circle sensor update method naming ([@evanjd] - [#17909]) ([sensor.logi_circle docs])
-- Fix RFLink issue #17875 ([@emontnemery] - [#17889]) ([rflink docs])
-- Corrected fan device type in google assistant to fan ([@mariuszluciow] - [#17792]) ([google_assistant docs])
-- Migrate dialogflow over to the new webhook component ([@rohankapoorcom] - [#17804]) ([dialogflow docs]) ([http docs]) (breaking change)
-- Fixes Telegram webhooks ([@luca-angemi] - [#17554]) ([telegram_bot docs])
-- Start type annotating/testing helpers ([@scop] - [#17858])
-- updated version of xknx ([@Julius2342] - [#17912]) ([knx docs])
-- Updated Brunt code owner ([@eavanvalkenburg] - [#17854])
-- Monitor all sensor types by default to rtorrent ([@terorie] - [#17894]) ([sensor.rtorrent docs])
-- Merge conflicting changes ([@kennedyshead] - [#17761])
-- Axis - prepare for config entry ([@Kane610] - [#17566]) ([axis docs]) ([binary_sensor.axis docs])
-- Upgrade pytest to 3.9.3 ([@scop] - [#17921])
-- Extract entity ids from all templates ([@amelchio] - [#17902]) ([binary_sensor.template docs])
-- Make light.yeelight stop doing IO when accessing properties ([@rohankapoorcom] - [#17917]) ([light.yeelight docs])
-- Fixes for upnp-component/#17753 and missing hass-data when only setup from config entry ([@StevenLooman] - [#17868]) ([upnp docs]) ([media_player.dlna_dmr docs])
-- Fix for verify_ssl in the pi_hole sensor. ([@ludeeus] - [#17910]) ([sensor.pi_hole docs])
-- Permissions improv ([@balloob] - [#17811])
-- Fix incorrect chevy discovery ([@balloob] - [#17942]) ([mychevy docs])
-- Fix venv check ([@balloob] - [#17939]) ([updater docs])
-- Disable upnp from being discovered ([@balloob] - [#17937])
-- Added codeowner for bt_smarthub ([@jxwolstenholme] - [#17947])
-- Fixed copy-paste errors ([@mariuszluciow] - [#17948])
-- Fix spelling error in log output ([@bitglue] - [#17963])
-- Fix operation mode for Alexa thermostat ([@balloob] - [#17972]) ([alexa docs])
-- Change source, add attributes, and improve state of DirecTV ([@ehendrix23] - [#17536]) ([media_player.directv docs])
-- Update Alexa tests to async syntax ([@bitglue] - [#17965])
-- Météo-france sensor : current weather and 1 hour rain forecast ([@victorcerutti] - [#17773]) ([sensor.meteo_france docs]) (new-platform)
-- Updated ring_doorbell dependency to 0.2.2 ([@evanjd] - [#17945]) ([ring docs])
-- Update Avi-On to work with latest API ([@antsar] - [#17780]) ([light.avion docs])
-- Mill service ([@Danielhiversen] - [#17971]) ([climate.mill docs])
-- Refactor Alexa API, fix thermostats ([@bitglue] - [#17969]) ([alexa docs])
-- Upgrade aiofreepybox ([@stilllman] - [#17989]) ([device_tracker docs])
-- Reverse out change #14234 BOM Weather throttle fix ([@nickw444] - [#17468])
-- RFC: Static templates match no entities, not all ([@amelchio] - [#17991])
-- Switch mailgun webhooks to the new Mailgun webhook api ([@rohankapoorcom] - [#17919]) ([mailgun docs])
-- Change hebrew date at sunset ([@tsvi] - [#17449]) ([sensor.jewish_calendar docs])
-- Import homeassistant domain instead of hardcoding it ([@scop] - [#17985]) ([websocket_api docs])
-- Allow jinja namespace command to work. ([@NeilCrosby] - [#18011])
-- Support for WeMo Humidifier ([@sqldiablo] - [#17996]) ([wemo docs]) ([fan.wemo docs]) (new-platform)
-- Fix Bloomsky api call ([@dshokouhi] - [#18016]) ([bloomsky docs])
-- Async version of melissa ([@kennedyshead] - [#17721])
-- Upgrade to asuswrt 1.1.1 to better handle mac addresses with letters in them ([@halkeye] - [#18030]) ([device_tracker docs])
-- Add SMA sensor SSL verification option ([@PhilRW] - [#18033]) ([sensor.sma docs])
-- Use const.SUN_EVENT_* more ([@scop] - [#18039]) ([device_sun_light_trigger docs]) ([sun docs]) ([sensor.jewish_calendar docs]) ([switch.flux docs])
-- Bumping aioasuswrt to 1.1.2 ([@kennedyshead] - [#18042]) ([device_tracker docs])
-- Add services.yaml entry for new WeMo Humidifier platform service ([@sqldiablo] - [#18032])
-- Add opentherm_gw services ([@mvn23] - [#17762]) ([opentherm_gw docs])
-- Extract ruamel.yaml to util with secrets, lovelace ws decorators ([@bramkragten] - [#17958]) ([lovelace docs])
-- Report correct thermostat mode to Alexa ([@bitglue] - [#18053]) ([alexa docs])
-- Update SMA sensor to pysma 0.2.2 ([@kellerza] - [#17988]) ([sensor.sma docs])
-- Mill, support opeation mode ([@Danielhiversen] - [#18059]) ([climate.mill docs])
-- deCONZ - retry if setup fails ([@Kane610] - [#17772]) ([deconz docs]) ([binary_sensor.deconz docs]) ([cover.deconz docs]) ([light.deconz docs]) ([scene.deconz docs]) ([sensor.deconz docs]) ([switch.deconz docs])
-- Add functionality to the version sensor ([@ludeeus] - [#18067]) ([sensor.version docs])
-- remove schedule_update_ha_state from mill ([@Danielhiversen] - [#18080]) ([climate.mill docs])
-- Fix camera mjpeg stream handling ([@awarecan] - [#18076]) ([camera docs]) ([camera.amcrest docs]) ([camera.arlo docs]) ([camera.canary docs]) ([camera.mjpeg docs]) ([camera.onvif docs]) ([camera.ring docs]) ([camera.synology docs]) ([camera.xiaomi docs]) ([camera.yi docs])
-- Change test to parametrized test using pytest ([@tsvi] - [#18047])
-- Add view commands to Lovelace ([@bramkragten] - [#18063]) ([lovelace docs])
-- Add message template support for alert component ([@thoscut] - [#17516]) ([alert docs])
-- Added identifier and name to connect/disconnect events ([@jaredquinn] - [#18078]) ([keyboard_remote docs])
-- Fix in Daikin.py for set swing_mode and speed ([@MatteGary] - [#18013]) ([climate.daikin docs])
-- Allow different types to match in pilight ([@akloeckner] - [#17922]) ([binary_sensor.pilight docs])
-- Add a component for GreenEye Monitor ([@jkeljo] - [#16378]) ([greeneye_monitor docs]) (new-platform)
-- HomematicIP_Cloud fix test ([@mxworm] - [#17376]) ([homematicip_cloud docs])
-- Upgrade locationsharinglib to 3.0.7 ([@fabaff] - [#18083]) ([device_tracker docs])
-- Upgrade sqlalchemy to 1.2.13 ([@fabaff] - [#18084]) ([sensor.sql docs])
-- Upgrade youtube_dl to 2018.10.29 ([@fabaff] - [#18085]) ([media_extractor docs])
-- Pass though file_url from extended data attrs ([@cmsimike] - [#17801]) ([notify docs])
-- Upgrade psutil to 5.4.8 ([@fabaff] - [#18086]) ([sensor.systemmonitor docs])
-- sensor/wunderground add device_class ([@simonvanderveldt] - [#18072]) ([sensor.wunderground docs])
-- Upgrade restrictedpython to 4.0b6 ([@fabaff] - [#18087]) ([python_script docs])
-- Upgrade georss_client to 0.4 ([@exxamalte] - [#18088]) ([geo_location docs])
-- Catch KeyError if data is not available (fixes #18082) ([@fabaff] - [#18089]) ([sensor.openweathermap docs])
-- Bump python-miio version ([@syssi] - [#18095]) ([device_tracker docs]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([remote.xiaomi_miio docs]) ([sensor.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
-- Update Pollen.com sensor platform to include asthma info ([@bachya] - [#18024]) ([sensor.pollen docs])
-- Use a fixture for dialogflow calls in unit tests ([@rohankapoorcom] - [#17999])
-- Don't try to re-add existing Z-Wave entities ([@cgarwood] - [#17995]) ([zwave docs])
-- Always save current position if payload is numeric value ([@pszafer] - [#16148]) ([cover.mqtt docs])
-- Darksky: Fetch summary for daily forecasts ([@leppa] - [#18031]) ([sensor.darksky docs])
-- Update to DoorBirdPy v2 (again) ([@Klikini] - [#14933]) ([doorbird docs]) ([switch.doorbird docs]) (breaking change)
-- Ignore min_cycle_duration when manually controlling the thermostat. ([@aronsky] - [#16128]) ([climate.generic_thermostat docs])
-- Add surround programs to zone 2+ ([@Petro31] - [#17445]) ([media_player.yamaha docs])
-- Removed assumptions about provided upnp data ([@WoLpH] - [#17604]) ([upnp docs])
-- Add binary sensors for sense energy monitor ([@kbickar] - [#17645]) ([sensor.sense docs]) (breaking change)
-- Use ssdp udn uuid as Samsung TV unique id ([@scop] - [#18022]) ([media_player.samsungtv docs])
-- Allow MS face detection to handle updating entities when no face is detected ([@NeilCrosby] - [#17593]) ([image_processing.microsoft_face_detect docs]) ([image_processing.microsoft_face_identify docs])
-- Added service select_video_output and video_out attribute ([@leothlon] - [#18081]) ([media_player.onkyo docs])
-- Darksky: Round all temperatures to 1 decimal place ([@leppa] - [#18119]) ([sensor.darksky docs])
-- Convert nsw rural fire tests to async ([@armills] - [#18112])
-- Adding climate.velbus support ([@Cereal2nd] - [#18100]) ([velbus docs])
-- Changed from pifacecommon 4.1.2 to 4.2.2 to make the piface digital i/o boards work on rpi like 3 ([@vacumet] - [#18101]) ([rpi_pfio docs])
-- Update Pollen.com to use numpy for trend analysis ([@bachya] - [#18107]) ([sensor.pollen docs]) (breaking change)
-- Exposes initial attribute on the entity. ([@ludeeus] - [#18123]) ([input_number docs])
-- Async generic thermostat tests ([@armills] - [#18111])
-- Update fan/demo tests to async ([@armills] - [#18109])
-- Don't create a switch for POE device if said device is Cloud key ([@Kane610] - [#18117]) ([switch.unifi docs])
-- TensorFlow image_processing component ([@hunterjm] - [#17795]) ([image_processing.tensorflow docs]) (new-platform)
-- Fix DTE Energy Bridge V2 scaling issue. (#18124) ([@mtl010957] - [#18129]) ([sensor.dte_energy_bridge docs])
-- Add optional ttl config to route53 component ([@pascal-de-ladurantaye] - [#18135]) ([route53 docs])
-- Allow disabling WeMo Discovery ([@sqldiablo] - [#18079]) ([wemo docs])
-- Fix typos and update docstrings ([@fabaff] - [#18137]) ([lovelace docs])
-- Fix hassio command timeout ([@alex9446] - [#17567]) ([hassio docs])
-- SMA: Optional import in schema & backoff fix ([@kellerza] - [#18099]) (beta fix)
-- Remove config (breaking change) ([@jjlawren] - [#18153]) ([ffmpeg docs]) (breaking change) (beta fix)
-- Handle TensorFlow like OpenCV ([@pvizeli] - [#18185]) ([image_processing.tensorflow docs]) (beta fix)
-- Add support for TensorFlow in official docker ([@pvizeli] - [#18191]) (beta fix)
-- Cloud conf ([@balloob] - [#18216]) ([cloud docs]) (beta fix)
-- Check if os has chown ([@bramkragten] - [#18229]) (beta fix)
-- Update pynetgear to 0.5.1 ([@Arkkimaagi] - [#18238]) ([device_tracker docs]) (beta fix)
-- Migrate python-openzwave to homeassistant-pyozw ([@pvizeli] - [#18268]) (beta fix)
-- SMA Guard against older pysma ([@kellerza] - [#18278]) ([sensor.sma docs]) (beta fix)
-- Bump pyotgw to 0.3b1 ([@mvn23] - [#18286]) ([opentherm_gw docs]) (beta fix)
-- Fix log error message ([@pvizeli] - [#18305]) ([hassio docs]) (beta fix)
-- Bump pyhaversion to 2.0.2 ([@ludeeus] - [#18318]) ([sensor.version docs]) (beta fix)
-- Fix xiaomi binary_sensor warning ([@Danielhiversen] - [#18280]) ([binary_sensor.xiaomi_aqara docs]) (beta fix)
-- Remove Velbus climate platform ([@balloob] - [#18319]) ([velbus docs]) (beta fix)
-- fix last device ignored ([@abmantis] - [#18329]) ([device_tracker docs]) (beta fix)
-
+- Mill，支持更多加热器类型（[@Danielhiversen] - [#17676]）（[climate.mill docs]）
+- 为 notify 服务添加缺失的 hangouts 数据/图像（[@quazzie] - [#17576]）（[notify docs]）
+- 修复墨西哥西班牙语标识符（[@manuel-jrs] - [#17674]）（[tts docs]）
+- 添加 readthedoc.yml 文件以指定文档构建期间运行的 Python 版本。（[@tmonck] - [#17642]）
+- 所有支持的域都应默认暴露（[@doudz] - [#17579]）（[google_assistant docs]）
+- 将 simplisafe-python 更新到 3.1.13（[@bachya] - [#17696]）（[simplisafe docs]）
+- 将 Sphinx 升级到 1.8.1（[@fabaff] - [#17701]）
+- 修复通用温控器的离家模式温度（[@estevez-dev] - [#17641]）（[climate.generic_thermostat docs]）
+- asuswrt 的异步版本（[@kennedyshead] - [#17692]）（[device_tracker docs]）
+- 将 Mailgun 迁移为使用 webhook 组件（[@rohankapoorcom] - [#17464]）（[ifttt docs]）（[mailgun docs]）（[notify docs]）（[automation.webhook docs]）（breaking change）
+- 仅在蓝牙名称不为 None 时才对其进行去除处理（[@d0ugal] - [#17719]）（[device_tracker docs]）
+- 如果 binary_sensor 未获取到数据，则使用 debug 而非 error（[@kennedyshead] - [#17720]）（[openuv docs]）
+- 清理 clicksend（[@Danielhiversen] - [#17723]）（[notify docs]）
+- 设置 available 属性（[@ehendrix23] - [#17706]）（[august docs]）（[binary_sensor.august docs]）（[lock.august docs]）
+- 移除重新初始化（[@kennedyshead] - [#17724]）（[device_tracker docs]）
+- 不在不需要时调用 off_delay_listener（[@foxel] - [#17712]）（[binary_sensor.mqtt docs]）
+- 重命名 readthedocs 文件（[@fabaff] - [#17718]）
+- 为 BT Smart Hub 路由器添加设备追踪（[@jxwolstenholme] - [#17158]）（[device_tracker docs]）（new-platform）
+- 将 pytest 升级到 3.9.2（[@scop] - [#17736]）
+- 将 mypy 升级到 0.641（[@scop] - [#17734]）
+- IGD 审查修复（[@StevenLooman] - [#17400]）（[upnp docs]）
+- Pytest 测试（[@balloob] - [#17750]）
+- 从 mailgun 的 yaml 配置中移除 webhook_id（[@rohankapoorcom] - [#17732]）（[mailgun docs]）
+- 更新 zha __init__.py 以反映 Zigbee 联盟新的 Zigbee 命名风格（[@Hedda] - [#17751]）（[zha docs]）
+- 清理 clicksend_tts（[@Danielhiversen] - [#17749]）（[notify docs]）
+- 将 auth websocket 命令转换为使用 async_response 装饰器（[@balloob] - [#17755]）（[auth docs]）
+- 更新名称（修复 #17752）（[@fabaff] - [#17756]）（[zigbee docs]）（[binary_sensor.zha docs]）（[binary_sensor.zigbee docs]）（[switch.xiaomi_aqara docs]）（[switch.zigbee docs]）
+- MQTT 锁的异步测试（[@kennedyshead] - [#17763]）
+- 异步 MQTT 传感器 room（[@kennedyshead] - [#17765]）
+- 添加墨西哥西班牙语（[@manuel-jrs] - [#17735]）（[tts docs]）
+- 添加阵风（修复 #17766）（[@fabaff] - [#17774]）（[sensor.darksky docs]）
+- 从日志条目中移除用户名（[@fabaff] - [#17777]）（[vacuum.roomba docs]）
+- 将 twilio webhooks 迁移到 webhook 组件（[@rohankapoorcom] - [#17715]）（[twilio docs]）（breaking change）
+- 在 MQTT_json 灯中进行异步测试（[@kennedyshead] - [#17768]）
+- 这使 mqtt_template 测试变为异步（[@kennedyshead] - [#17784]）
+- 使用 async_get_last_state 恢复手动 alarm-control-panel 状态（[@liaanvdm] - [#17521]）（[alarm_control_panel.manual docs]）
+- 修复拼写错误（[@janvanhelvoort] - [#17787]）（[zwave docs]）
+- 修复设备注册表被误认为已更改的问题（[@balloob] - [#17764]）
+- 允许创建签名 URL（[@balloob] - [#17759]）（[auth docs]）（[http docs]）
+- 向 alexa 智能家居添加接触传感器（[@abmantis] - [#17704]）（[alexa docs]）
+- 将 flake8 升级到 3.6.0（[@scop] - [#17770]）
+- 在 Docker 构建中安装 face_recognition（[@lights0123] - [#17502]）
+- 删除 sensor.yahoo_finance（[@rohankapoorcom] - [#17805]）
+- deCONZ：configure 服务现在可以将 'field' 与 'entity' 一起用作子路径（[@lbschenkel] - [#17722]）（[deconz docs]）
+- 将 NDMS2 客户端升级到 0.0.5 以修复 unicode 字符支持（[@foxel] - [#17803]）（[device_tracker docs]）
+- 将 numpy 升级到 1.15.3（[@fabaff] - [#17796]）（[binary_sensor.trend docs]）（[image_processing.opencv docs]）
+- MQTT 吸尘器现在会传递错误消息。（[@jeroenterheerdt] - [#17685]）（[vacuum.mqtt docs]）
+- 将自动化测试转换为异步（[@balloob] - [#17794]）
+- Lovelace ws：添加 move 命令（[@bramkragten] - [#17806]）（[lovelace docs]）
+- 将 MQTT 灯测试转换为异步（[@balloob] - [#17754]）
+- 升级 aioasuswrt 版本（[@kennedyshead] - [#17814]）（[device_tracker docs]）
+- 微小更改（[@fabaff] - [#17812]）（[switch.dlink docs]）
+- 为 Openweathermap 降水预报添加雪（[@sgttrs] - [#17551]）（[weather.openweathermap docs]）
+- 添加 delete 命令（[@bramkragten] - [#17816]）（[lovelace docs]）
+- 当 API 不可用时，RMVtransport 抛出 PlatformNotReady（[@cgtobi] - [#17635]）（[sensor.rmvtransport docs]）
+- 添加吸尘器 dock 和暂停/取消暂停 trait（[@mariuszluciow] - [#17657]）（[google_assistant docs]）
+- 对配置验证的微小更改（[@fabaff] - [#17808]）（[sensor.sma docs]）
+- Alexa 运动传感器（[@abmantis] - [#17798]）（[alexa docs]）
+- Mill 设备状态属性（[@Danielhiversen] - [#17834]）（[climate.mill docs]）
+- 修复 Alexa 不支持的 operation_mode off（[@rwagoner] - [#17844]）（[alexa docs]）
+- 将我自己添加为 yessssms 的代码所有者（[@flowolf] - [#17862]）
+- 切换为使用 twilio.rest 中的 Client，而不是已删除的 TwilioRestClient（[@rohankapoorcom] - [#17883]）（[twilio docs]）
+- 修复 Vera 温控组件以使用正确的状态（[@sqldiablo] - [#17892]）（[climate.vera docs]）（breaking change）
+- 将我自己添加到 Yeelight Sunflower 灯平台的 CODEOWNERS 中（[@lindsaymarkward] - [#17896]）
+- 修复 logi_circle 传感器更新方法的命名（[@evanjd] - [#17909]）（[sensor.logi_circle docs]）
+- 修复 RFLink 问题 #17875（[@emontnemery] - [#17889]）（[rflink docs]）
+- 将 google assistant 中的风扇设备类型更正为 fan（[@mariuszluciow] - [#17792]）（[google_assistant docs]）
+- 将 dialogflow 迁移到新的 webhook 组件（[@rohankapoorcom] - [#17804]）（[dialogflow docs]）（[http docs]）（breaking change）
+- 修复 Telegram webhooks（[@luca-angemi] - [#17554]）（[telegram_bot docs]）
+- 开始为辅助元素添加类型注解/测试（[@scop] - [#17858]）
+- 更新 xknx 版本（[@Julius2342] - [#17912]）（[knx docs]）
+- 更新 Brunt 代码所有者（[@eavanvalkenburg] - [#17854]）
+- rtorrent 默认监视所有传感器类型（[@terorie] - [#17894]）（[sensor.rtorrent docs]）
+- 合并冲突的更改（[@kennedyshead] - [#17761]）
+- Axis - 为配置条目做准备（[@Kane610] - [#17566]）（[axis docs]）（[binary_sensor.axis docs]）
+- 将 pytest 升级到 3.9.3（[@scop] - [#17921]）
+- 从所有模板中提取实体 ID（[@amelchio] - [#17902]）（[binary_sensor.template docs]）
+- 让 light.yeelight 在访问属性时不再执行 IO（[@rohankapoorcom] - [#17917]）（[light.yeelight docs]）
+- 修复 upnp-component/#17753 以及仅从配置条目设置时缺失 hass-data 的问题（[@StevenLooman] - [#17868]）（[upnp docs]）（[media_player.dlna_dmr docs]）
+- 修复 pi_hole 传感器中的 verify_ssl。（[@ludeeus] - [#17910]）（[sensor.pi_hole docs]）
+- 权限改进（[@balloob] - [#17811]）
+- 修复错误的 chevy 发现（[@balloob] - [#17942]）（[mychevy docs]）
+- 修复 venv 检查（[@balloob] - [#17939]）（[updater docs]）
+- 禁止发现 upnp（[@balloob] - [#17937]）
+- 为 bt_smarthub 添加代码所有者（[@jxwolstenholme] - [#17947]）
+- 修复复制粘贴错误（[@mariuszluciow] - [#17948]）
+- 修复日志输出中的拼写错误（[@bitglue] - [#17963]）
+- 修复 Alexa 温控器的运行模式（[@balloob] - [#17972]）（[alexa docs]）
+- 更改来源、添加属性并改进 DirecTV 的状态（[@ehendrix23] - [#17536]）（[media_player.directv docs]）
+- 将 Alexa 测试更新为异步语法（[@bitglue] - [#17965]）
+- Météo-france 传感器：当前天气和 1 小时降雨预报（[@victorcerutti] - [#17773]）（[sensor.meteo_france docs]）（new-platform）
+- 将 ring_doorbell 依赖更新到 0.2.2（[@evanjd] - [#17945]）（[ring docs]）
+- 更新 Avi-On 以兼容最新 API（[@antsar] - [#17780]）（[light.avion docs]）
+- Mill 服务（[@Danielhiversen] - [#17971]）（[climate.mill docs]）
+- 重构 Alexa API，修复温控器（[@bitglue] - [#17969]）（[alexa docs]）
+- 升级 aiofreepybox（[@stilllman] - [#17989]）（[device_tracker docs]）
+- 回退 #14234 BOM 天气节流修复（[@nickw444] - [#17468]）
+- RFC：静态模板不匹配任何实体，而不是匹配所有实体（[@amelchio] - [#17991]）
+- 将 mailgun webhooks 切换到新的 Mailgun webhook API（[@rohankapoorcom] - [#17919]）（[mailgun docs]）
+- 在日落时更改希伯来历日期（[@tsvi] - [#17449]）（[sensor.jewish_calendar docs]）
+- 导入 homeassistant 域而不是硬编码它（[@scop] - [#17985]）（[websocket_api docs]）
+- 允许 jinja namespace 命令正常工作。（[@NeilCrosby] - [#18011]）
+- 支持 WeMo 加湿器（[@sqldiablo] - [#17996]）（[wemo docs]）（[fan.wemo docs]）（new-platform）
+- 修复 Bloomsky API 调用（[@dshokouhi] - [#18016]）（[bloomsky docs]）
+- melissa 的异步版本（[@kennedyshead] - [#17721]）
+- 升级到 asuswrt 1.1.1，以更好地处理含有字母的 MAC 地址（[@halkeye] - [#18030]）（[device_tracker docs]）
+- 为 SMA 传感器添加 SSL 验证选项（[@PhilRW] - [#18033]）（[sensor.sma docs]）
+- 更多地使用 const.SUN_EVENT_*（[@scop] - [#18039]）（[device_sun_light_trigger docs]）（[sun docs]）（[sensor.jewish_calendar docs]）（[switch.flux docs]）
+- 将 aioasuswrt 升级到 1.1.2（[@kennedyshead] - [#18042]）（[device_tracker docs]）
+- 为新的 WeMo 加湿器平台服务添加 services.yaml 条目（[@sqldiablo] - [#18032]）
+- 添加 opentherm_gw 服务（[@mvn23] - [#17762]）（[opentherm_gw docs]）
+- 将 ruamel.yaml 提取到带有 secrets 的 util 中，以及 lovelace ws 装饰器（[@bramkragten] - [#17958]）（[lovelace docs]）
+- 向 Alexa 报告正确的温控器模式（[@bitglue] - [#18053]）（[alexa docs]）
+- 将 SMA 传感器更新到 pysma 0.2.2（[@kellerza] - [#17988]）（[sensor.sma docs]）
+- Mill，支持运行模式（[@Danielhiversen] - [#18059]）（[climate.mill docs]）
+- deCONZ - 设置失败时重试（[@Kane610] - [#17772]）（[deconz docs]）（[binary_sensor.deconz docs]）（[cover.deconz docs]）（[light.deconz docs]）（[scene.deconz docs]）（[sensor.deconz docs]）（[switch.deconz docs]）
+- 为 version 传感器添加功能（[@ludeeus] - [#18067]）（[sensor.version docs]）
+- 从 mill 中移除 schedule_update_ha_state（[@Danielhiversen] - [#18080]）（[climate.mill docs]）
+- 修复摄像头 mjpeg 流处理（[@awarecan] - [#18076]）（[camera docs]）（[camera.amcrest docs]）（[camera.arlo docs]）（[camera.canary docs]）（[camera.mjpeg docs]）（[camera.onvif docs]）（[camera.ring docs]）（[camera.synology docs]）（[camera.xiaomi docs]）（[camera.yi docs]）
+- 将测试改为使用 pytest 的参数化测试（[@tsvi] - [#18047]）
+- 为 Lovelace 添加视图命令（[@bramkragten] - [#18063]）（[lovelace docs]）
+- 为 alert 组件添加消息模板支持（[@thoscut] - [#17516]）（[alert docs]）
+- 在连接/断开事件中添加标识符和名称（[@jaredquinn] - [#18078]）（[keyboard_remote docs]）
+- 修复 Daikin.py 中设置 swing_mode 和速度的问题（[@MatteGary] - [#18013]）（[climate.daikin docs]）
+- 允许在 pilight 中匹配不同类型（[@akloeckner] - [#17922]）（[binary_sensor.pilight docs]）
+- 为 GreenEye Monitor 添加组件（[@jkeljo] - [#16378]）（[greeneye_monitor docs]）（new-platform）
+- HomematicIP_Cloud 修复测试（[@mxworm] - [#17376]）（[homematicip_cloud docs]）
+- 将 locationsharinglib 升级到 3.0.7（[@fabaff] - [#18083]）（[device_tracker docs]）
+- 将 sqlalchemy 升级到 1.2.13（[@fabaff] - [#18084]）（[sensor.sql docs]）
+- 将 youtube_dl 升级到 2018.10.29（[@fabaff] - [#18085]）（[media_extractor docs]）
+- 从扩展数据属性中传递 file_url（[@cmsimike] - [#17801]）（[notify docs]）
+- 将 psutil 升级到 5.4.8（[@fabaff] - [#18086]）（[sensor.systemmonitor docs]）
+- sensor/wunderground 添加 device_class（[@simonvanderveldt] - [#18072]）（[sensor.wunderground docs]）
+- 将 restrictedpython 升级到 4.0b6（[@fabaff] - [#18087]）（[python_script docs]）
+- 将 georss_client 升级到 0.4（[@exxamalte] - [#18088]）（[geo_location docs]）
+- 在数据不可用时捕获 KeyError（修复 #18082）（[@fabaff] - [#18089]）（[sensor.openweathermap docs]）
+- 升级 python-miio 版本（[@syssi] - [#18095]）（[device_tracker docs]）（[fan.xiaomi_miio docs]）（[light.xiaomi_miio docs]）（[remote.xiaomi_miio docs]）（[sensor.xiaomi_miio docs]）（[switch.xiaomi_miio docs]）（[vacuum.xiaomi_miio docs]）
+- 更新 Pollen.com 传感器平台以包含哮喘信息（[@bachya] - [#18024]）（[sensor.pollen docs]）
+- 在单元测试中使用 fixture 进行 dialogflow 调用（[@rohankapoorcom] - [#17999]）
+- 不要尝试重新添加已存在的 Z-Wave 实体（[@cgarwood] - [#17995]）（[zwave docs]）
+- 当负载为数值时始终保存当前位置（[@pszafer] - [#16148]）（[cover.mqtt docs]）
+- Darksky：获取每日预报的摘要（[@leppa] - [#18031]）（[sensor.darksky docs]）
+- 更新到 DoorBirdPy v2（再次）（[@Klikini] - [#14933]）（[doorbird docs]）（[switch.doorbird docs]）（breaking change）
+- 手动控制温控器时忽略 min_cycle_duration。（[@aronsky] - [#16128]）（[climate.generic_thermostat docs]）
+- 为区域 2+ 添加环绕声程序（[@Petro31] - [#17445]）（[media_player.yamaha docs]）
+- 移除对所提供 upnp 数据的假设（[@WoLpH] - [#17604]）（[upnp docs]）
+- 为 sense 能源监视器添加二进制传感器（[@kbickar] - [#17645]）（[sensor.sense docs]）（breaking change）
+- 使用 ssdp udn uuid 作为 Samsung TV 的唯一 ID（[@scop] - [#18022]）（[media_player.samsungtv docs]）
+- 允许 MS 人脸检测在未检测到人脸时处理实体更新（[@NeilCrosby] - [#17593]）（[image_processing.microsoft_face_detect docs]）（[image_processing.microsoft_face_identify docs]）
+- 添加 select_video_output 服务和 video_out 属性（[@leothlon] - [#18081]）（[media_player.onkyo docs]）
+- Darksky：将所有温度四舍五入到 1 位小数（[@leppa] - [#18119]）（[sensor.darksky docs]）
+- 将 nsw rural fire 测试转换为异步（[@armills] - [#18112]）
+- 添加 climate.velbus 支持（[@Cereal2nd] - [#18100]）（[velbus docs]）
+- 从 pifacecommon 4.1.2 更改为 4.2.2，使 piface 数字 i/o 板能在 rpi 3 等设备上工作（[@vacumet] - [#18101]）（[rpi_pfio docs]）
+- 更新 Pollen.com 以使用 numpy 进行趋势分析（[@bachya] - [#18107]）（[sensor.pollen docs]）（breaking change）
+- 在实体上暴露 initial 属性。（[@ludeeus] - [#18123]）（[input_number docs]）
+- 异步通用温控器测试（[@armills] - [#18111]）
+- 将 fan/demo 测试更新为异步（[@armills] - [#18109]）
+- 如果 POE 设备是 Cloud key，则不为其创建开关（[@Kane610] - [#18117]）（[switch.unifi docs]）
+- TensorFlow image_processing 组件（[@hunterjm] - [#17795]）（[image_processing.tensorflow docs]）（new-platform）
+- 修复 DTE Energy Bridge V2 的缩放问题。（#18124）（[@mtl010957] - [#18129]）（[sensor.dte_energy_bridge docs]）
+- 为 route53 组件添加可选的 ttl 配置（[@pascal-de-ladurantaye] - [#18135]）（[route53 docs]）
+- 允许禁用 WeMo 发现（[@sqldiablo] - [#18079]）（[wemo docs]）
+- 修复拼写错误并更新文档字符串（[@fabaff] - [#18137]）（[lovelace docs]）
+- 修复 hassio 命令超时（[@alex9446] - [#17567]）（[hassio docs]）
+- SMA：schema 中的可选导入及退避修复（[@kellerza] - [#18099]）（beta fix）
+- 移除配置（breaking change）（[@jjlawren] - [#18153]）（[ffmpeg docs]）（breaking change）（beta fix）
+- 像 OpenCV 一样处理 TensorFlow（[@pvizeli] - [#18185]）（[image_processing.tensorflow docs]）（beta fix）
+- 在官方 docker 中添加对 TensorFlow 的支持（[@pvizeli] - [#18191]）（beta fix）
+- Cloud conf（[@balloob] - [#18216]）（[cloud docs]）（beta fix）
+- 检查 os 是否具有 chown（[@bramkragten] - [#18229]）（beta fix）
+- 将 pynetgear 更新到 0.5.1（[@Arkkimaagi] - [#18238]）（[device_tracker docs]）（beta fix）
+- 将 python-openzwave 迁移到 homeassistant-pyozw（[@pvizeli] - [#18268]）（beta fix）
+- SMA 防御较旧版本的 pysma（[@kellerza] - [#18278]）（[sensor.sma docs]）（beta fix）
+- 将 pyotgw 升级到 0.3b1（[@mvn23] - [#18286]）（[opentherm_gw docs]）（beta fix）
+- 修复日志错误消息（[@pvizeli] - [#18305]）（[hassio docs]）（beta fix）
+- 将 pyhaversion 升级到 2.0.2（[@ludeeus] - [#18318]）（[sensor.version docs]）（beta fix）
+- 修复小米 binary_sensor 警告（[@Danielhiversen] - [#18280]）（[binary_sensor.xiaomi_aqara docs]）（beta fix）
+- 移除 Velbus 温控平台（[@balloob] - [#18319]）（[velbus docs]）（beta fix）
+- 修复最后一个设备被忽略的问题（[@abmantis] - [#18329]）（[device_tracker docs]）（beta fix）
 [#14933]: https://github.com/home-assistant/home-assistant/pull/14933
 [#16128]: https://github.com/home-assistant/home-assistant/pull/16128
 [#16148]: https://github.com/home-assistant/home-assistant/pull/16148

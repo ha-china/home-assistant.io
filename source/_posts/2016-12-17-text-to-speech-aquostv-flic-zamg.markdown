@@ -1,6 +1,6 @@
 ---
-title: "0.35: Text-to-speech, VLC, Flic, netdata"
-description: "Home Assistant learned to speak, VLC and AquosTV mediaplayer, Netdata, ZMAG, Flic, and Broadlink"
+title: "0.35：文本转语音、VLC、Flic、netdata"
+description: "Home Assistant 学会了说话，VLC 和 AquosTV 媒体播放器、Netdata、ZMAG、Flic 以及 Broadlink"
 date: 2016-12-17 08:04:05 +0000
 date_formatted: "December 17, 2016"
 author: Fabian Affolter et al.
@@ -11,87 +11,87 @@ categories:
 og_image: /images/blog/2016-12-0.35/social.png
 ---
 
-5000 stars on GitHub, 2000 people in our [chatroom][discord] and over a million monthly page views. I don't think we could wish for a better place to be at the end of 2016. Feels like an early Christmas present! Our early one for you is 0.35. It's not a single thing inside a nice wrapping, more like several little gifts inside the 0.35 box.
+GitHub 上 5000 颗星，我们的[聊天室][discord]里有 2000 人，每月页面浏览量超过一百万。我想在 2016 年底，我们不可能期望有比这更好的成绩了。感觉就像提前收到了圣诞礼物！而给你们的礼物就是 0.35。它不是包装精美的一件东西，更像是 0.35 盒子里的几份小礼物。
 
-This will be the last release of 2016 as our developers are taking a well deserved break. We will be back in 2017!
+这将是 2016 年的最后一个版本，因为我们的开发者们要享受一个当之无愧的假期。我们 2017 年再见！
 
-## Text-to-speech
-With the addition of a [text-to-speech][tts] component by [@pvizeli] we have been able to bring Home Assistant to a whole new level. The text-to-speech component will take in any text and will play it on a media player that supports to play media. We have tested this on Sonos, Chromecast, and Google Home.
+## 文本转语音
+随着 [@pvizeli] 添加了[文本转语音（text-to-speech）][tts]组件，我们得以将 Home Assistant 带到一个全新的高度。文本转语音组件可以接收任意文本，并在支持播放媒体的媒体播放器上播放。我们已经在 Sonos、Chromecast 和 Google Home 上进行了测试。
 
 [https://www.youtube.com/watch?v=Ke0QuoJ4tRM](https://www.youtube.com/watch?v=Ke0QuoJ4tRM)
 
-## Call for help with HASSbian (our Raspberry Pi image)
-In an effort to make Home Assistant, we're planning to extend the things that people can do out of the box with HASSbian, our Raspberry Pi image. As you might know, the image is currently maintained by [@Landrash]. However he also spends a lot of time on improving the docs and helping out with a ton of other things.
+## 请求帮助完善 HASSbian（我们的 Raspberry Pi 镜像）
+为了完善 Home Assistant，我们计划扩展 HASSbian（我们的 Raspberry Pi 镜像）开箱即用的功能。你可能知道，该镜像目前由 [@Landrash] 维护。然而，他还花费了大量时间改进文档，并协助处理许多其他事务。
 
-So if you know your Linux-foo and would love to contribute to open source, join the [developer chat][discord-devs] and take a stab at one of [our open issues](https://github.com/home-assistant/pi-gen/issues).
+所以，如果你精通 Linux 并且乐于为开源做贡献，请加入[开发者聊天室][discord-devs]，尝试解决[我们的一个开放问题](https://github.com/home-assistant/pi-gen/issues)。
 
-## VLC media player, Broadlink, and GPSLogger
-Let you control [VLC media player][vlc-media] and  play sound on connected speakers.
+## VLC 媒体播放器、Broadlink 和 GPSLogger
+让你可以控制 [VLC 媒体播放器][vlc-media]，并在已连接的音箱上播放声音。
 
-This Broadlink [switch][bl-switch] platform allow to you control Broadlink RM2 Pro and RM mini IR+RF devices. This Broadlink [sensor][bl-sensor] platform adds support for Broadlink RM2 and A1 Devices.
+这个 Broadlink [开关][bl-switch]平台让你可以控制 Broadlink RM2 Pro 和 RM mini 红外+射频设备。这个 Broadlink [传感器][bl-sensor]平台增加了对 Broadlink RM2 和 A1 设备的支持。
 
-The [GPSLogger](/integrations/gpslogger) now also supports attributes as the speed, direction, altitude, provider, and activity.
+[GPSLogger](/integrations/gpslogger) 现在还支持速度、方向、海拔、提供商和活动等属性。
 
-## All changes
-- Media player: Support for Sharp [AquaosTV][aquostv] ([@titilambert])
-- Media player: [VLC][vlc-media] support ([@Danielhiversen])
-- Switch: Digital Loggers relay([@dethpickle])
-- Sensor: Support for [Netdata][netdata] ([@fabaff], [@ezar])
-- Sensor: Support weather conditions from Austrian [ZAMG][zamg] ([@mjl])
-- Verisure: Add Verisure smartcam capture service ([@turbokongen])
-- Binary sensor: [Flic][flic] button support added ([@soldag])
-- Sensor: Support for [Sense HAT][sensehat] ([@farminf])
-- Binary sensor: [Hikvision][hikvision] binary sensor support ([@mezz64])
-- [Text-to-speech][tts] support ([@pvizeli])
-- Sensor: Support for Broadlink [sensors][bl-sensor] ([@Danielhiversen])
-- Switch: Broadlink [switches][bl-switch] supported now ([@Danielhiversen])
+## 全部变更
+- 媒体播放器：支持 Sharp [AquaosTV][aquostv]（[@titilambert]）
+- 媒体播放器：[VLC][vlc-media] 支持（[@Danielhiversen]）
+- 开关：Digital Loggers 继电器（[@dethpickle]）
+- 传感器：支持 [Netdata][netdata]（[@fabaff]、[@ezar]）
+- 传感器：支持来自奥地利 [ZAMG][zamg] 的天气状况（[@mjl]）
+- Verisure：添加 Verisure 智能摄像头截图服务（[@turbokongen]）
+- 二进制传感器：添加 [Flic][flic] 按钮支持（[@soldag]）
+- 传感器：支持 [Sense HAT][sensehat]（[@farminf]）
+- 二进制传感器：[Hikvision][hikvision] 二进制传感器支持（[@mezz64]）
+- [文本转语音][tts]支持（[@pvizeli]）
+- 传感器：支持 Broadlink [传感器][bl-sensor]（[@Danielhiversen]）
+- 开关：现已支持 Broadlink [开关][bl-switch]（[@Danielhiversen]）
 
-- Media player: Add `source_list` to universal media player ([@danieljkemp])
-- Binary Sensor: Support improvement for Wink ([@w1ll1am23])
-- Sensor: More features for DSMR ([@aequitas])
-- Automation: Parse payload as JSON ([@balloob])
-- Mediap player - Cast: New progress indicator ([@balloob])
-- Device tracker: New attributes ([@balloob], [@Danielhiversen])
-- Binary sensor - netatmo: Add support for tags ([@jabesq])
-- Climate: Add `away_mode` for RadioThermostat ([@trisk])
-- Device tracker - nmap: Make scan option configurable ([@Danielhiversen])
-- Climate - Ecobee: Add SmartAway option ([@devdelay])
-- Light - Hue: Add support for Hue LightGroups ([@michaelarnauts])
-- Media player - Emby: New support for trailer and media position ([@mezz64])
-- Camera - Amcrest: Support for resolution ([@tchellomello])
-- Media player - Kodi: Authentification fixed and fan art ([@balloob], [@joopert])
-- Minor and not so minor features and bug fixes by [@pvizeli], [@jminn], [@magicus], [@teodoc], [@fabaff], [@technicalpickles], [@balloob], [@lukas-hetzenecker], [@rubund], [@dasos], [@trisk], [@armills], [@auduny], [@lwis], [@nkgilley], [@janLo], [@keatontaylor], [@stefan-jonasson], [@Jypy], [@jawilson], [@DavidLP], [@molobrakos], [@jabesq], [@joerocklin], [@kellerza], [@kirichkov], [@r-jordan] and [@danielperna84].
+- 媒体播放器：为通用媒体播放器添加 `source_list`（[@danieljkemp]）
+- 二进制传感器：改进对 Wink 的支持（[@w1ll1am23]）
+- 传感器：为 DSMR 添加更多功能（[@aequitas]）
+- 自动化：将载荷解析为 JSON（[@balloob]）
+- 媒体播放器 - Cast：新的进度指示器（[@balloob]）
+- 设备追踪器：新属性（[@balloob]、[@Danielhiversen]）
+- 二进制传感器 - netatmo：添加对标签的支持（[@jabesq]）
+- 温控：为 RadioThermostat 添加 `away_mode`（[@trisk]）
+- 设备追踪器 - nmap：使扫描选项可配置（[@Danielhiversen]）
+- 温控 - Ecobee：添加 SmartAway 选项（[@devdelay]）
+- 灯 - Hue：添加对 Hue LightGroups 的支持（[@michaelarnauts]）
+- 媒体播放器 - Emby：新增对预告片和媒体位置的支持（[@mezz64]）
+- 摄像头 - Amcrest：支持分辨率（[@tchellomello]）
+- 媒体播放器 - Kodi：修复身份验证问题并添加背景图（[@balloob]、[@joopert]）
+- 次要及不那么次要的功能和错误修复来自 [@pvizeli]、[@jminn]、[@magicus]、[@teodoc]、[@fabaff]、[@technicalpickles]、[@balloob]、[@lukas-hetzenecker]、[@rubund]、[@dasos]、[@trisk]、[@armills]、[@auduny]、[@lwis]、[@nkgilley]、[@janLo]、[@keatontaylor]、[@stefan-jonasson]、[@Jypy]、[@jawilson]、[@DavidLP]、[@molobrakos]、[@jabesq]、[@joerocklin]、[@kellerza]、[@kirichkov]、[@r-jordan] 和 [@danielperna84]。
 
-### Release 0.35.1 - December 18
+### 0.35.1 版本 - 12 月 18 日
 
-Some issues have been reported with TTS that will be addressed by 0.35.1. The TTS component had issues linking the media player to the right media file if you were using Docker or SSL certificates. This can be fixed by exposing to your HTTP config what URL you use for hosting Home Assistant:
+我们收到了一些关于 TTS 的问题报告，这些问题将在 0.35.1 中得到解决。如果你使用 Docker 或 SSL 证书，TTS 组件在将媒体播放器与正确的媒体文件关联时会出问题。可以通过在 HTTP 配置中公开你用于托管 Home Assistant 的 URL 来解决：
 
 ```yaml
 http:
   base_url: example.duckdns.org
 ```
 
- - Fix exit hanging on OS X with async logging ([@balloob])
- - Fix text-to-speech clearing cache ([@pvizeli])
- - Allow setting a base API url in HTTP component ([@balloob])
- - Fix occasional errors in automation ([@pvizeli])
+ - 修复 OS X 上异步日志导致退出挂起的问题（[@balloob]）
+ - 修复文本转语音清除缓存的问题（[@pvizeli]）
+ - 允许在 HTTP 组件中设置基础 API URL（[@balloob]）
+ - 修复自动化中的偶发错误（[@pvizeli]）
 
-### Release 0.35.2 - December 19
+### 0.35.2 版本 - 12 月 19 日
 
- - When base url specified, do not combine it with `server_port` ([@balloob])
+ - 指定基础 URL 时，不再将其与 `server_port` 组合（[@balloob]）
 
-### Release 0.35.3 - December 23
+### 0.35.3 版本 - 12 月 23 日
 
- - Fix issue with voicerrs and post api ([@pvizeli])
- - Fix async component update on service calls ([@pvizeli])
- - Fix async log handle do not close ([@pvizeli])
- - Fix nest component with various KeyError exceptions ([@technicalpickles])
+ - 修复 voicerrs 和 post api 的问题（[@pvizeli]）
+ - 修复服务调用时异步组件更新的问题（[@pvizeli]）
+ - 修复异步日志句柄未关闭的问题（[@pvizeli]）
+ - 修复 nest 组件的各种 KeyError 异常（[@technicalpickles]）
 
-###  If you need help...
-...don't hesitate to use our [Forum](https://community.home-assistant.io/) or join us for a little [chat][discord]. The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+###  如果你需要帮助...
+...请随时使用我们的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天室][discord]聊一聊。发布说明已启用评论功能，但更建议你使用上述沟通渠道。谢谢。
 
-###  Reporting Issues
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+###  报告问题
+遇到了此版本引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 
 [@r-jordan]: https://github.com/r-jordan

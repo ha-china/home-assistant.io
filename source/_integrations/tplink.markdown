@@ -1,21 +1,21 @@
 ---
-description: Instructions on integrating TP-Link Smart Home Devices to Home Assistant.
+description: 将 TP-Link 智能家居设备集成到 Home Assistant 的说明。
 ha_release: 0.89
 ha_domain: tplink
 ---
 
-The **TP-Link Smart Home** {% term integration %} allows you to control your [TP-Link Kasa Smart Home Devices](https://www.kasasmart.com/) and [TP-Link Tapo Devices](https://www.tapo.com/) such as cameras, doorbells, chimes, lights, plugs, wall switches, robot vacuums, hubs, and hub-attached devices.
+**TP-Link Smart Home** {% term integration %} 集成允许您控制 [TP-Link Kasa 智能家居设备](https://www.kasasmart.com/) 和 [TP-Link Tapo 设备](https://www.tapo.com/)，例如摄像头、门铃、门铃提示器、灯具、插座、墙壁开关、扫地机器人、集线器以及连接到集线器的设备。
 
-## How you can use this integration
+## 您可以用此集成做什么
 
-The TP-Link integration lets you do many things, such as switching devices on and off based on schedules or events, monitoring energy usage in the Home Assistant dashboards, viewing live camera feeds, and controlling device configurations manually or via automations.
+TP-Link 集成让您可以做很多事情，例如根据日程或事件开关设备、在 Home Assistant 仪表盘中监控能耗、查看摄像头实时画面，以及手动或通过自动化控制设备配置。
 
-## Prerequisites
+## 前提条件
 
-You need to provision your newly purchased device to connect to your network before it can be added via the integration. This can be done either by using [kasa command-line tool](https://python-kasa.readthedocs.io/en/latest/cli.html#provisioning) or by adding it to the official Kasa or Tapo app before trying to add them to Home Assistant. Some apps for TP-Link's other products, such as the Deco app, also allow you to add Kasa and Tapo devices. Since these devices use the same TP-Link Cloud Account for authorization, they work with this integration as well.
+您需要先对新购买的设备进行配置，使其连接到您的网络，然后才能通过集成添加。这可以通过 [kasa 命令行工具](https://python-kasa.readthedocs.io/en/latest/cli.html#provisioning) 完成，或者在尝试将其添加到 Home Assistant 之前，先将其添加到官方 Kasa 或 Tapo 应用中。TP-Link 其他产品的一些应用（例如 Deco 应用）也允许添加 Kasa 和 Tapo 设备。由于这些设备使用同一个 TP-Link 云账户进行授权，因此它们也可以与此集成配合使用。
 
-If your device is a newer Kasa or Tapo device it will require your TP-Link cloud username and password to authenticate for local access.
-If you have an older device that does not currently require authentication, you may consider disabling automatic firmware updates to keep it that way.
+如果您的设备是较新的 Kasa 或 Tapo 设备，则需要您的 TP-Link 云用户名和密码来进行本地访问认证。
+如果您的设备是较旧的、目前无需认证的设备，您可以考虑禁用自动固件更新以保持这种状态。
 
 {% include integrations/config_flow.md %}
 
@@ -23,194 +23,194 @@ If you have an older device that does not currently require authentication, you 
 
 Host:
   description: |
-    Hostname or IP address of your TP-Link device.
+    TP-Link 设备的主机名或 IP 地址。
 Username:
   description: |
-    Your TP-Link cloud username which is your *case-sensitive* email address. Required for Tapo and newer Kasa devices.
+    您的 TP-Link 云用户名，即您的*区分大小写*的电子邮件地址。Tapo 和较新的 Kasa 设备需要此项。
 Password:
   description: |
-    Your TP-Link cloud password. Required for Tapo and newer Kasa devices.
+    您的 TP-Link 云密码。Tapo 和较新的 Kasa 设备需要此项。
 Live view:
   description: |
-    Checkbox to enable live view will create the live view camera entity for Tapo cameras. Requires your camera account credentials which you set up from the Tapo app under **Device Settings** > **Advanced Settings** > **Camera Account**.
+    勾选启用实时画面后，将为 Tapo 摄像头创建实时画面摄像头实体。需要您在 Tapo 应用的 **设备设置** > **高级设置** > **摄像头账户** 中设置的摄像头账户凭据。
 Camera account username:
   description: |
-    Your camera account username as configured in the Tapo app.
+    您在 Tapo 应用中配置的摄像头账户用户名。
 Camera account password:
   description: |
-    Your camera account password configured for the device in the Tapo app.
+    您在 Tapo 应用中为该设备配置的摄像头账户密码。
 
 {% endconfiguration_basic %}
 
-## Supported Devices
+## 支持的设备
 
-See [Supported Devices in python-kasa](https://python-kasa.readthedocs.io/en/stable/SUPPORTED.html) for an up to date list that includes hardware and firmware versions.
+有关包括硬件和固件版本在内的最新列表，请参阅 [python-kasa 支持的设备](https://python-kasa.readthedocs.io/en/stable/SUPPORTED.html)。
 
-Devices not listed below may work but if you encounter issues submit a bug report to [python-kasa](https://github.com/python-kasa/python-kasa).
+未列在下面的设备可能也能工作，但如果遇到问题，请向 [python-kasa](https://github.com/python-kasa/python-kasa) 提交错误报告。
 
 {% note %}
-The hub attached Tapo buttons S200B and S200D, which do not currently support alerting when the button is pressed.
+连接到集线器的 Tapo 按钮 S200B 和 S200D 目前不支持按钮按下时的警报功能。
 {% endnote %}
 
 {% note %}
-Some firmware versions require explicit activation of third-party integrations before they allow access from Home Assistant. See [Third-party compatibility](#third-party-compatibility).
+某些固件版本需要先明确启用第三方集成，才允许从 Home Assistant 访问。请参阅[第三方兼容性](#third-party-compatibility)。
 {% endnote %}
 
-### Supported Kasa devices
+### 支持的 Kasa 设备
 
-- **Plugs**: EP10, EP25[^2], HS100[^2], HS103, HS105, HS110, KP100, KP105, KP115, KP125, KP125M[^1], KP401
-- **Power Strips**: EP40, EP40M[^1], HS107, HS300, KP200, KP303, KP400
-- **Wall Switches**: ES20M, HS200[^2], HS210, HS220[^2], KP405, KS200, KS200M, KS205[^1], KS220, KS220M, KS225[^1], KS230, KS240[^1]
-- **Bulbs**: KL110, KL110B, KL120, KL125, KL130, KL135, KL50, KL60, LB100, LB110, LB130
-- **Light Strips**: KL400L10, KL400L5, KL420L5, KL430
-- **Hubs**: KH100[^1]
-- **Hub-Connected Devices[^3]**: KE100[^1], KE110[^1]
+- **插座**：EP10、EP25[^2]、HS100[^2]、HS103、HS105、HS110、KP100、KP105、KP115、KP125、KP125M[^1]、KP401
+- **插线板**：EP40、EP40M[^1]、HS107、HS300、KP200、KP303、KP400
+- **墙壁开关**：ES20M、HS200[^2]、HS210、HS220[^2]、KP405、KS200、KS200M、KS205[^1]、KS220、KS220M、KS225[^1]、KS230、KS240[^1]
+- **灯泡**：KL110、KL110B、KL120、KL125、KL130、KL135、KL50、KL60、LB100、LB110、LB130
+- **灯带**：KL400L10、KL400L5、KL420L5、KL430
+- **集线器**：KH100[^1]
+- **连接到集线器的设备[^3]**：KE100[^1]、KE110[^1]
 
-### Supported Tapo devices
+### 支持的 Tapo 设备
 
-Tapo devices require authentication.
+Tapo 设备需要认证。
 
-- **Plugs**: P100, P105, P110, P110M, P115, P116M, P125M, P135, TP10, TP15
-- **Power Strips**: P210M, P300, P304M, P306, P316M, TP25
-- **Wall Switches**: S210, S220, S500, S500D, S505, S505D, S515D, TS15
-- **Bulbs**: L430C, L430P, L510B, L510E, L530B, L530E, L530EA, L535E, L630
-- **Light Strips**: L900-10, L900-5, L920-5, L930-5
-- **Cameras**: C100, C101, C110, C120, C200, C210, C220, C225, C325WB, C460, C520WS, C720, TC40, TC65, TC70
-- **Doorbells and chimes**: D100C, D130, D230, TD21
-- **Vacuums**: RV20 Max Plus, RV30 Max
-- **Hubs**: H100, H200
-- **Hub-Connected Devices[^3]**: S200B, S200D, T100, T110, T300, T310, T315
+- **插座**：P100、P105、P110、P110M、P115、P116M、P125M、P135、TP10、TP15
+- **插线板**：P210M、P300、P304M、P306、P316M、TP25
+- **墙壁开关**：S210、S220、S500、S500D、S505、S505D、S515D、TS15
+- **灯泡**：L430C、L430P、L510B、L510E、L530B、L530E、L530EA、L535E、L630
+- **灯带**：L900-10、L900-5、L920-5、L930-5
+- **摄像头**：C100、C101、C110、C120、C200、C210、C220、C225、C325WB、C460、C520WS、C720、TC40、TC65、TC70
+- **门铃和门铃提示器**：D100C、D130、D230、TD21
+- **扫地机器人**：RV20 Max Plus、RV30 Max
+- **集线器**：H100、H200
+- **连接到集线器的设备[^3]**：S200B、S200D、T100、T110、T300、T310、T315
 
-[^1]: Model requires authentication
-[^2]: Newer versions require authentication
-[^3]: Devices may work across TAPO/KASA branded hubs
-
-
-## Supported functionality
-
-### Cameras, doorbells and chimes
-
-Only Tapo cameras, doorbells, and chimes are currently supported.
-In order for live view to work on devices that support it, you will need to enable your camera account in the Tapo App under **Device Settings** > **Advanced Settings** > **Camera Account**.
-If you do not want to do this, keep **Live view** unchecked when adding the device. This can be changed at a later date using the `reconfigure` option on the integration entry.
-
-Depending on the supported features of the camera, you can control various settings such as privacy mode, pan/tilt, and motion detection alerts.
-
-### Lights
-
-Light entities are added for bulbs, light strips, and dimmer switches. 
-Depending on the supported features of the device, the integration will allow changing brightness, color, color temperature, and light effects.
-
-If light effects are supported by a device, they can be selected from the bottom of the light card.
-Light presets are also supported and can be set via the config preset drop down on the device page.
-
-Depending on the supported features of the device you can control various other configuration settings such as on/off transitions and auto-on/off.
-
-### Plugs and switches
-
-Switch entities are added for plugs, simple wall switches and power strips. In addition to turning devices on and off, you can control the various configuration options that the device supports, such as auto-on/off and automatic firmware updates.
-
-### Robot vacuums
-
-Vacuum entities are added for robot vacuums. In addition to starting and pausing devices, you can call them home, locate them, and control the various configuration options such as fan speed.
-
-### Energy monitoring
-
-If a device supports energy monitoring sensors will be created for consumption metrics which can be fed into the Home Assistant energy dashboard.
-
-### Hub-attached devices
-
-Various hub attached devices are supported such as those providing climate control, motion detection, humidity monitoring and water leak detection.
+[^1]: 该型号需要认证
+[^2]: 较新版本需要认证
+[^3]: 设备可能可在 TAPO/KASA 品牌的集线器之间使用
 
 
-## Data updates
+## 支持的功能
 
-Devices are polled for data updates every 5 seconds. When you make changes through Home Assistant (e.g., switching a device on), the device's state is updated immediately rather than waiting for the next poll.
-The integration connects locally to the devices without going via the TP-Link cloud. This is different from the native Tapo and Kasa apps which will connect to the devices via the TP-Link cloud if the device has access to the internet.
+### 摄像头、门铃和门铃提示器
 
-## Known limitations
+目前仅支持 Tapo 摄像头、门铃和门铃提示器。
+为了在支持实时画面的设备上使用实时画面，您需要在 Tapo 应用的 **设备设置** > **高级设置** > **摄像头账户** 中启用您的摄像头账户。
+如果您不想这样做，请在添加设备时保持 **实时画面** 未勾选。之后可以使用集成条目上的 `reconfigure` 选项进行更改。
 
-### Third-party compatibility
+根据摄像头支持的功能，您可以控制各种设置，例如隐私模式、平移/俯仰以及移动侦测警报。
 
-Some firmware versions require explicit activation of third-party integrations before they allow access from Home Assistant. This can affect devices across the Tapo and Kasa product lines, including some cameras, hubs, and plugs.
+### 灯具
 
-If you encounter authentication or communication issues, ensure that **Third-Party Compatibility** is enabled in the official vendor app. The option can be found under **Tapo Lab** > **Third-Party Compatibility** in the native Tapo app or **Settings** > **Third-Party Compatibility** in the Kasa app, depending on the device you are integrating.
+灯泡、灯带和调光开关会添加灯光实体。
+根据设备支持的功能，集成将允许更改亮度、颜色、色温和灯光效果。
 
-Alternatively, you can factory reset and then prevent the device from accessing the internet.
+如果设备支持灯光效果，可以从灯光卡片底部选择。
+还支持灯光预设，可以通过设备页面上的配置预设下拉菜单进行设置。
 
-### Subnets and discovery
+根据设备支持的功能，您还可以控制各种其他配置设置，例如开/关过渡和自动开/关。
 
-If devices are on a different subnet to Home Assistant, automatic discovery will not work.
-In this instance it is recommended to add devices by IP address and configure them with static IP addresses to prevent issues when IP addresses change.
+### 插座和开关
 
-### Buttons
+插座、简易墙壁开关和插线板会添加开关实体。除了开关设备之外，您还可以控制设备支持的各种配置选项，例如自动开/关和自动固件更新。
 
-The hub-attached Tapo buttons S200B and S200D, do not currently support alerting when the button is pressed.
+### 扫地机器人
 
-### Hub-attached cameras
+扫地机器人会添加吸尘器实体。除了启动和暂停设备之外，您还可以让它们返回充电座、定位它们，以及控制各种配置选项，例如风速。
 
-Hub attached cameras will be supported in the future. Due to battery considerations they do not support live view.
+### 能耗监控
 
-### No light effects on kasa bulbs
+如果设备支持能耗监控，将会为其能耗指标创建传感器，这些数据可以输入到 Home Assistant 能源仪表盘中。
 
-Light effects are currently not supported on Kasa bulbs.
+### 连接到集线器的设备
 
-### Kasa power strips
+支持各种连接到集线器的设备，例如提供温控、移动侦测、湿度监控和漏水检测的设备。
 
-Due to limitations of the devices, the energy monitoring state of Kasa power strip child plugs is only updated every 60 seconds.
 
-If required, you can manually trigger an update via **Settings** > **Tools** > **Actions** > **Home Assistant Core Integration: Update entity** passing a list of the child entities.
+## 数据更新
 
-## Troubleshooting
+设备每 5 秒轮询一次数据更新。当您通过 Home Assistant 进行更改（例如打开设备）时，设备的状态会立即更新，而无需等待下一次轮询。
+该集成在本地连接设备，无需经过 TP-Link 云。这与原生的 Tapo 和 Kasa 应用不同，后者在设备可以访问互联网时会通过 TP-Link 云连接设备。
 
-### Device connections
+## 已知限制
 
-- Take note of the known limitation for subnets above.
-- Ensure that your username is your TP-Link cloud username, which is your *case-sensitive* email address.
-- If you encounter authentication or communication errors, check the [Third-party compatibility](#third-party-compatibility) limitation above.
-- Disable or remove any custom integrations that interact with TPLink devices supported by this integration.
-- Ensure stable network connectivity between Home Assistant and the device.
-- Unplug existing TP-Link/Tapo devices on your network before onboarding a new device. The TP-Link Simple Setup (TSS) protocol, which shares credentials from existing devices, can break authentication. If issues persist, factory reset the new device and re-add it without other TP-Link devices active.
-- Check the [reported connection solutions](#reported-connection-solutions) section below.
-- Check the [supported device list](#supported-devices) to see if the device is tested to work with the integration. 
-- Try running the [kasa tool](https://github.com/python-kasa/python-kasa) to connect to the device. An easy way to do this is to [install uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uvx --from python-kasa kasa --username <tplink cloud username> --password <tplink cloud password>`
-- Raise a support issue. See the [section below](#raising-support-issues) for guidelines.
+### 第三方兼容性
 
-#### Reported connection solutions
+某些固件版本需要先明确启用第三方集成，才允许从 Home Assistant 访问。这可能影响 Tapo 和 Kasa 产品线中的设备，包括某些摄像头、集线器和插座。
 
-These are some of the solutions that Home Assistant users have reported as solving their device connection issues:
+如果您遇到认证或通信问题，请确保在官方厂商应用中启用了 **第三方兼容性**。根据您要集成的设备，该选项可以在原生 Tapo 应用的 **Tapo Lab** > **第三方兼容性** 下，或 Kasa 应用的 **设置** > **第三方兼容性** 下找到。
 
-- Make the first letter of your TP-Link cloud username email upper-case. This could be because it was automatically capitalized when first entered into the Tapo app.
-- Remove the device from the Tapo app and re-add by searching for the correct model (that is, do not use auto-discovery)
-- Log out of the Tapo and Kasa apps, factory reset the device, log back in to the Tapo app, then re-add the device to the Tapo app.
-- Specifically for cameras, disable and re-enable the **Settings** > **Advanced Settings** > **Camera account** options in the Tapo app.
-- Specifically for cameras, reset the **Settings** > **Advanced Settings** > **Camera account** credentials in the Tapo app.
+或者，您可以恢复出厂设置，然后阻止设备访问互联网。
 
-### Unavailable entities
+### 子网和发现
 
-Some entities might be showing as Unavailable if they have been removed from the integration.
+如果设备与 Home Assistant 位于不同的子网，自动发现将无法工作。
+在这种情况下，建议通过 IP 地址添加设备，并将其配置为静态 IP 地址，以防止 IP 地址变化时出现问题。
 
-#### Total consumption sensor
+### 按钮
 
-This entity is only reported by older kasa devices.
-Currently, Tapo devices and newer Kasa devices do not report total consumption, although briefly during 2024.6, they incorrectly reported today's consumption as "total consumption." You can safely delete this entity if it is reported as unavailable on a newer Kasa or Tapo device.
+连接到集线器的 Tapo 按钮 S200B 和 S200D 目前不支持按钮按下时的警报功能。
 
-#### Update available sensor
+### 连接到集线器的摄像头
 
-This entity has been removed from the integration due to stability issues, calling the TPLink cloud API to check for updates. It will be replaced in a future release with a new Update entity, but if you have an Unavailable entity ID starting with `binary_sensor.` and ending with `update`, you can safely delete it.
+连接到集线器的摄像头将在未来得到支持。出于电池方面的考虑，它们不支持实时画面。
 
-### Raising support issues
+### Kasa 灯泡不支持灯光效果
 
-For the maintainers of the TP-Link integration to be able to properly assist with a support issue, please follow these guidelines:
+Kasa 灯泡目前不支持灯光效果。
 
-- Raise an issue with [Home Assistant Core](https://github.com/home-assistant/core/issues).
-- Fill in as many of the fields in the issue template as you can.
-- If applicable, list all steps taken from the [Troubleshooting device connections](#device-connections) section above.
-- Upload [debug logs](#enable-debug-logging) that run from Home Assistant first starting up, until the error is encountered.
+### Kasa 插线板
 
-### Enable debug logging
+由于设备的限制，Kasa 插线板子插座的能耗监控状态每 60 秒才更新一次。
 
-To capture debug logs from Home Assistant first starting up, update [`configuration.yaml`](/docs/configuration/) to look like this:
+如有需要，您可以通过 **设置** > **工具** > **动作** > **Home Assistant Core Integration: Update entity** 手动触发更新，并传入子实体列表。
+
+## 故障排除
+
+### 设备连接
+
+- 注意上面关于子网的已知限制。
+- 确保您的用户名是您的 TP-Link 云用户名，即您*区分大小写*的电子邮件地址。
+- 如果遇到认证或通信错误，请检查上面的[第三方兼容性](#third-party-compatibility)限制。
+- 禁用或移除任何与此集成支持的 TPLink 设备交互的自定义集成。
+- 确保 Home Assistant 与设备之间的网络连接稳定。
+- 在添加新设备之前，请先拔掉网络中现有的 TP-Link/Tapo 设备。TP-Link Simple Setup（TSS）协议会从现有设备共享凭据，可能会破坏认证。如果问题仍然存在，请将新设备恢复出厂设置，并在没有其他 TP-Link 设备处于活动状态的情况下重新添加。
+- 查看下面的[已报告的连接解决方案](#reported-connection-solutions)部分。
+- 查看[支持的设备列表](#supported-devices)，确认该设备是否经过测试可以与此集成配合使用。
+- 尝试运行 [kasa 工具](https://github.com/python-kasa/python-kasa)连接设备。一种简单的方法是[安装 uv](https://docs.astral.sh/uv/getting-started/installation/) 并运行 `uvx --from python-kasa kasa --username <tplink cloud username> --password <tplink cloud password>`
+- 提交支持问题。请参阅[下面的部分](#raising-support-issues)了解指南。
+
+#### 已报告的连接解决方案
+
+以下是 Home Assistant 用户报告的解决设备连接问题的一些方法：
+
+- 将您的 TP-Link 云用户名电子邮件的首字母改为大写。这可能是因为首次输入到 Tapo 应用时被自动大写了。
+- 从 Tapo 应用中移除设备，然后通过搜索正确的型号重新添加（即不要使用自动发现）
+- 退出 Tapo 和 Kasa 应用，将设备恢复出厂设置，重新登录 Tapo 应用，然后将设备重新添加到 Tapo 应用。
+- 针对摄像头，在 Tapo 应用中禁用并重新启用 **设置** > **高级设置** > **摄像头账户** 选项。
+- 针对摄像头，在 Tapo 应用中重置 **设置** > **高级设置** > **摄像头账户** 凭据。
+
+### 不可用的实体
+
+某些实体如果已从集成中移除，可能会显示为不可用。
+
+#### 总能耗传感器
+
+此实体仅由较旧的 kasa 设备报告。
+目前，Tapo 设备和较新的 Kasa 设备不报告总能耗，不过在 2024.6 版本期间曾短暂地错误地将当日能耗报告为“总能耗”。如果此实体在较新的 Kasa 或 Tapo 设备上显示为不可用，您可以放心地删除它。
+
+#### 有可用更新传感器
+
+由于稳定性问题，此实体已从集成中移除，因为它会调用 TPLink 云 API 检查更新。它将在未来的版本中被新的更新实体取代，但如果您有一个以 `binary_sensor.` 开头、以 `update` 结尾的不可用实体 ID，您可以放心地删除它。
+
+### 提交支持问题
+
+为了使 TP-Link 集成的维护者能够妥善协助解决支持问题，请遵循以下指南：
+
+- 向 [Home Assistant Core](https://github.com/home-assistant/core/issues) 提交问题。
+- 尽可能填写问题模板中的所有字段。
+- 如果适用，列出从上面的[设备连接故障排除](#device-connections)部分采取的所有步骤。
+- 上传从 Home Assistant 首次启动到遇到错误期间的[调试日志](#enable-debug-logging)。
+
+### 启用调试日志
+
+要捕获 Home Assistant 首次启动时的调试日志，请更新 [`configuration.yaml`](/docs/configuration/) 使其如下所示：
 
 ```yaml
 logger:
@@ -220,23 +220,23 @@ logger:
     kasa: debug
 ```
 
-Then restart Home Assistant, trigger the error, and download the logs from **Settings** > **System** > **Logs** > **Download logs**
+然后重启 Home Assistant，触发错误，并从 **设置** > **系统** > **日志** > **下载日志** 下载日志。
 
 {% note %}
-Remember to disable debug logging after troubleshooting to prevent excessive log growth and performance impact.
+请记住在故障排除后禁用调试日志，以防止日志过度增长和影响性能。
 {% endnote %}
 
-## Examples
+## 示例
 
-### Automation ideas 
+### 自动化创意
 
-- Turn on lights when it gets dark and turn them off again with a voice command.
-- Turn off privacy mode and turn on motion detection for internal cameras when you leave home (with geofencing) and toggle back when you get home.
+- 天黑时打开灯光，并通过语音命令再次关闭。
+- 当您离开家时（通过地理围栏），关闭内部摄像头的隐私模式并开启移动侦测，回家时再切换回来。
 
 {% include integrations/actions.md %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

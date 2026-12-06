@@ -1,97 +1,97 @@
 ---
-description: Check whether today, or a day you choose, is a workday, based on your workdays and the public holidays of your country.
+description: 根据您的工作日和所在国家的公共假期，检查今天或您选择的某一天是否为工作日。
 ha_release: 0.41
 ha_domain: workday
 ---
 
-The **Workday** {% term integration %} indicates whether a day is a workday or not. By default, it checks today. With the **Offset** option, it can check a later or earlier day instead, such as tomorrow.
+**Workday** {% term integration %} 用于指示某一天是否为工作日。默认情况下，它检查今天。通过**偏移量（Offset）**选项，它可以改为检查更晚或更早的一天，例如明天。
 
-It allows specifying which days of the week will count as workdays and also uses the Python module [holidays library](https://pypi.org/project/holidays/) to incorporate information about region-specific public holidays.
+它允许指定一周中的哪些天算作工作日，并使用 Python 模块 [holidays 库](https://pypi.org/project/holidays/)来纳入特定地区的公共假期信息。
 
-This can be used to make daily automations that act differently on workdays than non-workdays. For example, you could make your bedroom lights turn on (gently) at 7 in the morning if it is a workday but wait until 11 if it is a non-working day.
+这可用于创建在工作日和非工作日执行不同操作的每日自动化。例如，如果是工作日，您可以让卧室灯在早上 7 点（柔和地）亮起，而如果是非工作日则等到 11 点。
 
-The `workday` {% term integration %} also provides a {% term calendar %} entity that may be used to see upcoming workdays.
+`workday` {% term integration %} 还提供了一个 {% term calendar %} 实体，可用于查看即将到来的工作日。
 
-## Setup
+## 配置
 
-Check the [country list](https://github.com/vacanza/holidays#available-countries) for available subdivisions (such as provinces, states and territories) for each country.
+请查看[国家列表](https://github.com/vacanza/holidays#available-countries)，了解每个国家可用的次级区划（subdivision，例如省、州和地区）。
 
 {% include integrations/config_flow.md %}
 
-The **Custom holidays** and **Country settings** sections are collapsed. Select a section to open it. The **Country settings** section is only shown when the selected country has settings.
+**自定义假期**和**国家设置**部分是折叠的。选择一个部分将其展开。仅当所选国家有设置时，才会显示**国家设置**部分。
 
 {% configuration_basic %}
 Country:
-  description: The country whose public holidays you want to use. Leave it empty to start with an empty set of holidays.
+  description: 您想使用其公共假期的国家。留空则以空的假期集合开始。
 Days to include:
-  description: The weekdays that are workdays. By default, Monday to Friday.
+  description: 算作工作日的星期几。默认为周一至周五。
 Days to exclude:
-  description: The days that are not workdays. By default, Saturday, Sunday, and **Holidays**. Note below the important information regarding the **Holidays** keyword.
+  description: 不算作工作日的日子。默认为周六、周日和**假期（Holidays）**。请参阅下方关于**假期（Holidays）**关键字的重要信息。
 Offset:
-  description: The number of days to shift the day that is checked. The default `0` checks today. Enter `1` to check whether tomorrow is a workday, for example, for an evening automation that prepares for the next day. You can enter a value from -10 to 10.
+  description: 偏移被检查日期的天数。默认值 `0` 检查今天。输入 `1` 可检查明天是否为工作日，例如用于为第二天做准备的晚间自动化。您可以输入 -10 到 10 之间的值。
 Add holidays:
-  description: Enter dates formatted as `YYYY-MM-DD` or a date range formatted as `YYYY-MM-DD,YYYY-MM-DD` to add them as holidays. Available under **Custom holidays**.
+  description: 输入格式为 `YYYY-MM-DD` 的日期或格式为 `YYYY-MM-DD,YYYY-MM-DD` 的日期范围，将其添加为假期。位于**自定义假期**下。
 Remove holidays:
-  description: Enter dates formatted as `YYYY-MM-DD`, a date range formatted as `YYYY-MM-DD,YYYY-MM-DD`, or part of a holiday name (for example, `christmas` finds `Christmas Day`) to remove them from the list of holidays. Available under **Custom holidays**.
+  description: 输入格式为 `YYYY-MM-DD` 的日期、格式为 `YYYY-MM-DD,YYYY-MM-DD` 的日期范围，或假期名称的一部分（例如，`christmas` 可匹配 `Christmas Day`），将其从假期列表中移除。位于**自定义假期**下。
 Language for named holidays:
-  description: The language of the holiday names. It's used to match names you enter in **Remove holidays** (under **Custom holidays**). Available under **Country settings**.
+  description: 假期名称的语言。用于匹配您在**移除假期**（位于**自定义假期**下）中输入的名称。位于**国家设置**下。
 Subdivision of country:
-  description: The subdivision of the chosen country, if any or wanted. Available under **Country settings**.
+  description: 所选国家的次级区划（如有或需要）。位于**国家设置**下。
   required: false
 Additional category as holiday:
-  description: Additional holiday categories to include. Check the supported categories for each country in the [holidays library webpage](https://pypi.org/project/holidays/). Available under **Country settings**.
+  description: 要包含的其他假期类别。请在 [holidays 库网页](https://pypi.org/project/holidays/)上查看每个国家支持的类别。位于**国家设置**下。
 Include Sundays as holidays:
-  description: Adds all Sundays to the holidays of the country. Only shown for countries that support it, such as Sweden and Norway. By default, off. Available under **Country settings**.
+  description: 将所有周日添加到该国家的假期中。仅对支持该功能的国家显示，例如瑞典和挪威。默认关闭。位于**国家设置**下。
 Mark estimated Islamic holidays:
-  description: Adds "estimated" to the name of Islamic holidays that have an estimated date. Only shown for countries that support it. The default depends on the country. Available under **Country settings**.
+  description: 在日期为估算值的伊斯兰假期名称中添加“estimated”（估算）。仅对支持该功能的国家显示。默认值取决于国家。位于**国家设置**下。
 Mark estimated Hindu holidays:
-  description: Adds "estimated" to the name of Hindu holidays that have an estimated date. Only shown for countries that support it, such as Bhutan. By default, on. Available under **Country settings**.
+  description: 在日期为估算值的印度教假期名称中添加“estimated”（估算）。仅对支持该功能的国家显示，例如不丹。默认开启。位于**国家设置**下。
 {% endconfiguration_basic %}
 
 {% important %}
-The **Holidays** keyword represents the list of holidays imported from the holidays library and the holidays added in the **Add holidays** configuration option. When you select **Holidays** in the configuration option **Days to exclude**, the days that are in the holidays list are excluded from the workdays list. This means that if a holiday falls on a weekday defined as workday, that day does not count as workday (the workday sensor will have the **Off** state).
+**假期（Holidays）**关键字代表从 holidays 库导入的假期列表，以及在**添加假期**配置选项中添加的假期。当您在配置选项**要排除的日子**中选择**假期（Holidays）**时，假期列表中的日子将从工作日列表中排除。这意味着如果某个假期落在定义为工作日的星期几上，那一天就不算作工作日（工作日传感器的状态将为**关闭（Off）**）。
 {% endimportant %}
 
 {% include integrations/option_flow.md %}
 
-The options are the same as the ones you set during setup, except **Country**, which you can't change. To use a different country, add another Workday entry. After you change the options, the integration reloads.
+这些选项与您在配置期间设置的选项相同，只是**国家**无法更改。要使用其他国家，请添加另一个 Workday 条目。更改选项后，集成会重新加载。
 
-## Entities
+## 实体
 
-The Workday integration provides the following entities.
+Workday 集成提供以下实体。
 
-### Binary sensor
+### 二进制传感器
 
-The binary sensor is **On** when the checked day is a workday, and **Off** when it's not. The checked day is today, shifted by the number of days you set in **Offset**. The sensor updates at midnight.
+当被检查的日子是工作日时，二进制传感器为**开启（On）**，否则为**关闭（Off）**。被检查的日子是今天加上您在**偏移量**中设置的天数。该传感器在午夜更新。
 
-The binary sensor has the following attributes:
+二进制传感器具有以下属性：
 
-- `workdays`: The weekdays you set in **Days to include**.
-- `excludes`: The days you set in **Days to exclude**.
-- `days_offset`: The number of days you set in **Offset**.
+- `workdays`：您在**要包含的日子**中设置的星期几。
+- `excludes`：您在**要排除的日子**中设置的日子。
+- `days_offset`：您在**偏移量**中设置的天数。
 
-### Calendar
+### 日历
 
-The calendar shows each workday of this year and next year as an all-day event. Like the binary sensor, it takes **Offset** into account: with an **Offset** of `1`, an event on a day means that the next day is a workday.
+日历将今年和明年的每个工作日显示为全天事件。与二进制传感器一样，它会考虑**偏移量**：当**偏移量**为 `1` 时，某一天的事件表示下一天是工作日。
 
 {% include integrations/actions.md %}
 
-## Workday automation examples
+## Workday 自动化示例
 
-### Automation: turn on the heater on workdays
+### 自动化：在工作日打开加热器
 
-This automation turns on the heater at 08:00, but only on workdays.
+此自动化在 08:00 打开加热器，但仅在工作日。
 
-- **Trigger**: Time: 08:00
-- **Condition**: State
-  - **Entity**: Workday sensor
-  - **State**: On
-- **Action**: Turn on switch
-  - **Target**: Heater
+- **触发器**：时间：08:00
+- **条件**：状态
+  - **实体**：Workday 传感器
+  - **状态**：On
+- **动作**：打开开关
+  - **目标**：加热器
 
 {% details "YAML example for turning on the heater on workdays" %}
 
-In this example, the binary sensor is `binary_sensor.workday_sensor_us`. The entity ID of your sensor depends on the name of your Workday entry.
+在此示例中，二进制传感器为 `binary_sensor.workday_sensor_us`。您的传感器的实体 ID 取决于您的 Workday 条目的名称。
 
 {% example %}
 automation: |
@@ -111,20 +111,20 @@ automation: |
 
 {% enddetails %}
 
-## Data fetching and limitations
+## 数据获取与限制
 
-Data is loaded completely offline from the [holidays library](https://pypi.org/project/holidays/) and there is no data fetching.
+数据完全从 [holidays 库](https://pypi.org/project/holidays/)离线加载，没有任何数据获取操作。
 
-Newly created holidays or other configuration options are completely based on the releases of the [holidays library](https://pypi.org/project/holidays/).
+新创建的假期或其他配置选项完全基于 [holidays 库](https://pypi.org/project/holidays/)的发布版本。
 
-## Troubleshooting
+## 故障排除
 
-The integration completely relies on the information provided by the [holidays library](https://pypi.org/project/holidays/).
+该集成完全依赖于 [holidays 库](https://pypi.org/project/holidays/)提供的信息。
 
-Check the [holidays repository](https://github.com/vacanza/python-holidays) if you are missing a certain holiday.
-Some holidays in your country may not be actual official holidays and are therefore set in a special category that needs to be selected.
-Missing holidays or incorrect days need to be raised directly in the [holidays repository](https://github.com/vacanza/python-holidays).
+如果您缺少某个假期，请查看 [holidays 仓库](https://github.com/vacanza/python-holidays)。
+您所在国家的某些假期可能并非实际的官方假期，因此被归入需要单独选择的特殊类别。
+缺失的假期或不正确的日期需要直接在 [holidays 仓库](https://github.com/vacanza/python-holidays)中提出。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

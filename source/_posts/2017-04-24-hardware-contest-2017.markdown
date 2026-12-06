@@ -1,6 +1,6 @@
 ---
-title: "Hardware Contest 2017"
-description: "Voting period for Hardware Contest 2017 started"
+title: "2017 年硬件竞赛"
+description: "2017 年硬件竞赛的投票期已开始"
 date: 2017-04-24 06:00:00 +0000
 date_formatted: "April 24, 2017"
 author: Fabian Affolter
@@ -9,19 +9,18 @@ categories: Community
 og_image: /images/default-social.png
 ---
 
-We have four submissions for our [Hardware Contest 2017][hardware].
+我们的 [2017 年硬件竞赛][hardware] 收到了四个参赛作品。
 
-- Part of IoT-course
-- Automating a nursing home!
-- Dedicated hardware for coding, testing, building, and contributing to Home Assistant
-- HassIO - Home Assistant hub for dummies
+- IoT 课程的一部分
+- 养老院的自动化！
+- 用于编写、测试、构建以及为 Home Assistant 做贡献的专用硬件
+- HassIO - 面向小白的 Home Assistant 中枢
 
-The voting is now open. To keep things simple are we using the voting feature of the [forum]. Vote for your choices.
+投票现已开始。为了简单起见，我们使用[论坛][forum]的投票功能。请为你心仪的选择投票。
 
-End of the voting period: April, 30 2017 - 23.59 UTC
+投票截止时间：2017 年 4 月 30 日 - 23.59 UTC
 
 [hardware]: /blog/2017/04/01/thomas-krenn-award/
 [award]: https://www.thomas-krenn.com/de/tkmag/allgemein/zammad-home-assistant-und-freifunk-das-sind-die-gewinner-des-thomas-krenn-awards-2017/
 [forum]: https://community.home-assistant.io/t/hardware-contest-2017/42546
 [twitter]: https://twitter.com/home_assistant
-

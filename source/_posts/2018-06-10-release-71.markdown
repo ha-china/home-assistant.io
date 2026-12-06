@@ -10,170 +10,169 @@ categories:
 - Core
 og_image: /images/blog/2018-06-0.71/components.png
 ---
-
 <a href='/integrations/#version/0.71'><img src='/images/blog/2018-06-0.71/components.png' style='border: 0;box-shadow: none;'></a>
 
-0.71 has arrived. My favorite feature in this release is the conversion of the Nest component from cloud poll to cloud push. Sure, it's still through the cloud but changes are now made available in Home Assistant as soon as they happen. Thanks [@awarecan]!
+0.71 已经发布。本次发布中我最喜欢的功能是将 Nest 组件从云端轮询改为云端推送。当然，它仍然通过云端，但变化现在会在发生时立即同步到 Home Assistant。感谢 [@awarecan]！
 
-We've continued the frontend tweaks after the major overhaul in the last release. We've had some issues with the Hass.io panel on both Firefox and Safari. They have been addressed and all browsers should hopefully work again.
+在上一次发布的大规模改版之后，我们继续对前端进行了微调。Hass.io 面板在 Firefox 和 Safari 上存在一些问题。这些问题已经解决，希望所有浏览器都能正常工作了。
 
-On the frontend side, custom panels have gotten some new tricks, including support for building panels using React. So if you're a developer, [check it out](https://developers.home-assistant.io/blog/2018/06/01/071-custom-panels.html). And thanks to [@c727] a lot more strings can now be translated. More info on how to help with translating the frontend can be found [here](https://developers.home-assistant.io/docs/en/internationalization_translation.html).
+在前端方面，自定义面板获得了一些新技巧，包括支持使用 React 构建面板。如果你是开发者，[请查看](https://developers.home-assistant.io/blog/2018/06/01/071-custom-panels.html)。感谢 [@c727]，现在有更多字符串可以翻译了。关于如何帮助翻译前端的更多信息，请见[这里](https://developers.home-assistant.io/docs/en/internationalization_translation.html)。
 
-HomeKit support also keeps growing. This release includes support for media players, automations and outlets thanks to [@schmittx].
+HomeKit 支持也在持续增长。感谢 [@schmittx]，本次发布增加了对媒体播放器、自动化和插座的支持。
 
-And in case you missed it, [@OttoWinter] has created [esphomeyaml], which allows you to program and deploy ESP chips throughout your house by using a Home Assistant inspired `configuration.yaml`. [Check it out](/blog/2018/06/05/esphomelib/).
+如果你错过了，[@OttoWinter] 创建了 [esphomeyaml]，它允许你使用一个受 Home Assistant 启发的 `configuration.yaml` 来为全屋的 ESP 芯片编程和部署。[请查看](/blog/2018/06/05/esphomelib/)。
 
-Have a good weekend everyone!
+祝大家周末愉快！
 
-## New Platforms
+## 新平台
 
-- Lagute LW-12 Wifi LED control ([@jaypikay] - [#13307]) ([light.lw12wifi docs]) (new-platform)
-- Add Xiaomi Aqara Lock support ([@SchumyHao] - [#14419]) ([xiaomi_aqara docs]) ([lock.xiaomi_aqara docs]) (new-platform)
-- Add Iperf3 client sensor ([@tchellomello] - [#14213]) ([sensor.iperf3 docs]) (new-platform)
-- Add homematicip cloud climate platform ([@mxworm] - [#14388]) ([homematicip_cloud docs]) ([climate.homematicip_cloud docs]) (new-platform)
-- Add Hydrawise component ([@ptcryan] - [#14055]) ([hydrawise docs]) ([binary_sensor.hydrawise docs]) ([sensor.hydrawise docs]) ([switch.hydrawise docs]) (new-platform)
-- Adding ryobi garage door opener ([@guillaume1410] - [#14618]) (cover.ryobi_gdo docs) (new-platform)
-- Add sensors and services to RainMachine ([@bachya] - [#14326]) ([rainmachine docs]) ([binary_sensor.rainmachine docs]) ([sensor.rainmachine docs]) ([switch.rainmachine docs]) (new-platform)
-- Add Flock notification platform ([@fabaff] - [#14533]) ([notify docs]) (new-platform)
+- Lagute LW-12 Wifi LED 控制 ([@jaypikay] - [#13307]) ([light.lw12wifi docs]) (new-platform)
+- 添加 Xiaomi Aqara 锁支持 ([@SchumyHao] - [#14419]) ([xiaomi_aqara docs]) ([lock.xiaomi_aqara docs]) (new-platform)
+- 添加 Iperf3 客户端传感器 ([@tchellomello] - [#14213]) ([sensor.iperf3 docs]) (new-platform)
+- 添加 homematicip cloud 气候平台 ([@mxworm] - [#14388]) ([homematicip_cloud docs]) ([climate.homematicip_cloud docs]) (new-platform)
+- 添加 Hydrawise 组件 ([@ptcryan] - [#14055]) ([hydrawise docs]) ([binary_sensor.hydrawise docs]) ([sensor.hydrawise docs]) ([switch.hydrawise docs]) (new-platform)
+- 添加 ryobi 车库门开启器 ([@guillaume1410] - [#14618]) (cover.ryobi_gdo docs) (new-platform)
+- 为 RainMachine 添加传感器和服务 ([@bachya] - [#14326]) ([rainmachine docs]) ([binary_sensor.rainmachine docs]) ([sensor.rainmachine docs]) ([switch.rainmachine docs]) (new-platform)
+- 添加 Flock 通知平台 ([@fabaff] - [#14533]) ([notify docs]) (new-platform)
 
-## New Features
+## 新功能
 
-- Add HomeKit support for media players ([@schmittx] - [#14446]) ([homekit docs]) (new-feature)
-- Add HomeKit support for automations ([@schmittx] - [#14595]) ([homekit docs]) (new-feature)
-- Extend package support ([@cdce8p] - [#14611]) (new-feature)
-- Change nest to cloud push ([@awarecan] - [#14656]) ([nest docs]) ([binary_sensor.nest docs]) ([climate.nest docs]) ([sensor.nest docs]) (new-feature)
-- Add support for outlets in HomeKit ([@schmittx] - [#14628]) ([homekit docs]) (new-feature)
+- 为媒体播放器添加 HomeKit 支持 ([@schmittx] - [#14446]) ([homekit docs]) (new-feature)
+- 为自动化添加 HomeKit 支持 ([@schmittx] - [#14595]) ([homekit docs]) (new-feature)
+- 扩展包支持 ([@cdce8p] - [#14611]) (new-feature)
+- 将 nest 改为云端推送 ([@awarecan] - [#14656]) ([nest docs]) ([binary_sensor.nest docs]) ([climate.nest docs]) ([sensor.nest docs]) (new-feature)
+- 在 HomeKit 中添加对插座的支持 ([@schmittx] - [#14628]) ([homekit docs]) (new-feature)
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- BOM sensor: `'Wind Direction kt'` to `'Wind Speed kt'` (fixes #14535) ([@fabaff] - [#14541]) (breaking change)
-- Removed attribute current_time from Raincloudy sensors to avoid being triggered by recorder component ([@tchellomello] - [#14584]) ([raincloud docs]) ([switch.raincloud docs]) (breaking change)
-- Remove Notify My Android component as it shut down on May 24 ([@cgarwood] - [#14594]) ([notify docs]) (breaking change)
-- CoinMarketCap sensor: It is no longer possible to query a ticker by the name of the currency (i.e., bitcoin). The API instead uses IDs (integers) for these tickers (i.e., bitcoin -> 1). Rounding of decimals is now configurable, because it made no sense to round to 2 decimals if display_currency was set to BTC, some values showed up as 0.00. (#14437) ([@kotlarz] - [#14604]) ([sensor.coinmarketcap docs]) (breaking change)
-- Give unknown zwave nodes a better name and don't add them to entity registry ([@andrey-git] - [#14353]) ([zwave docs]) (breaking change)
-- The `netdata` sensor was re-worked to support all available details from [Netdata](https://my-netdata.io/). This requires you to adjust the your existing configuration if you use the `netdata` sensor.
+- BOM 传感器：`'Wind Direction kt'` 改为 `'Wind Speed kt'`（修复 #14535）([@fabaff] - [#14541]) (breaking change)
+- 从 Raincloudy 传感器中移除 current_time 属性，以避免被 recorder 组件触发 ([@tchellomello] - [#14584]) ([raincloud docs]) ([switch.raincloud docs]) (breaking change)
+- 移除 Notify My Android 组件，因其已于 5 月 24 日停止服务 ([@cgarwood] - [#14594]) ([notify docs]) (breaking change)
+- CoinMarketCap 传感器：不再可以通过货币名称（例如 bitcoin）查询行情。API 改为使用 ID（整数）来查询这些行情（例如 bitcoin -> 1）。小数舍入现在可配置，因为当 display_currency 设置为 BTC 时，舍入到两位小数毫无意义，某些值会显示为 0.00。(#14437) ([@kotlarz] - [#14604]) ([sensor.coinmarketcap docs]) (breaking change)
+- 为未知的 zwave 节点提供更好的名称，并且不将它们添加到实体注册表中 ([@andrey-git] - [#14353]) ([zwave docs]) (breaking change)
+- `netdata` 传感器经过重构，以支持来自 [Netdata](https://my-netdata.io/) 的所有可用详细信息。如果你使用 `netdata` 传感器，则需要调整现有配置。
  ([@fabaff] - [#14613]) ([sensor.netdata docs]) (breaking change)
-- Disallow automation.trigger without entity_id. Triggering all automations at once is most likely a user mistake but if it is really needed, one can use `entity_id: group.all_automations`. ([@amelchio] - [#14724]) ([automation docs]) (breaking change)
+- 不允许在没有 entity_id 的情况下使用 automation.trigger。一次性触发所有自动化很可能是用户的误操作，但如果确实需要，可以使用 `entity_id: group.all_automations`。([@amelchio] - [#14724]) ([automation docs]) (breaking change)
 
-## Beta Fixes
+## 测试版修复
 
-- Use hass iconset ([@balloob] - [#14185]) ([config docs]) ([frontend docs]) ([hassio docs]) ([history docs]) ([logbook docs]) (beta fix)
-- Zone - Hass configuration name is optional ([@Kane610] - [#14449]) ([zone docs]) (beta fix)
+- 使用 hass 图标集 ([@balloob] - [#14185]) ([config docs]) ([frontend docs]) ([hassio docs]) ([history docs]) ([logbook docs]) (beta fix)
+- Zone - Hass 配置名称变为可选 ([@Kane610] - [#14449]) ([zone docs]) (beta fix)
 
-## All changes
+## 全部变更
 
-- Upgrade aiohttp to 3.2.1 ([@fabaff] - [#14517])
-- Upgrade youtube_dl to 2018.05.18 ([@fabaff] - [#14519]) ([media_extractor docs])
-- Upgrade keyring to 12.2.1 ([@fabaff] - [#14521])
-- Upgrade restrictedpython to 4.0b4 ([@fabaff] - [#14537]) ([python_script docs])
-- Bump pyvera version (improve stability of poll loop). ([@pavoni] - [#14540]) ([vera docs])
-- Fix sensor name (fixes #14535) ([@fabaff] - [#14541]) (breaking change)
-- Add support to ignore a xiaomi aqara gateway ([@ileler] - [#14428]) ([xiaomi_aqara docs])
-- Pushed to version 0.7.2 of denonavr ([@scarface-4711] - [#14551]) ([media_player.denonavr docs])
-- Add auto discovery for nanoleaf aurora lights ([@Oro] - [#14301]) ([light.nanoleaf_aurora docs])
-- zha: Don't poll switch devices ([@dmulcahey] - [#14560]) ([binary_sensor.zha docs])
-- zha: Add metering sensor ([@dmulcahey] - [#14562]) ([zha docs]) ([sensor.zha docs])
-- zha: Set default binary_sensor state to false ([@damarco] - [#14553]) ([binary_sensor.zha docs])
-- Add IlluminanceMeasurementSensor to ZHA ([@dmulcahey] - [#14563]) ([zha docs]) ([sensor.zha docs])
-- zha: Bump to zigpy-xbee 0.1.1 ([@rcloran] - [#14566]) ([zha docs])
-- Update pyhomematic to 0.1.43 ([@danielperna84] - [#14583]) ([homematic docs])
-- Removed attribute current_time from Raincloudy sensors to avoid being triggered by recorder component ([@tchellomello] - [#14584]) ([raincloud docs]) ([switch.raincloud docs]) (breaking change)
-- Lagute LW-12 Wifi LED control ([@jaypikay] - [#13307]) ([light.lw12wifi docs]) (new-platform)
-- Add new transmission sensor types ([@fabaff] - [#14530]) ([sensor.transmission docs])
-- Add Xiaomi Aqara Lock support ([@SchumyHao] - [#14419]) ([xiaomi_aqara docs]) ([lock.xiaomi_aqara docs]) (new-platform)
-- Upgrade TwitterAPI to 2.5.3 ([@fabaff] - [#14596]) ([notify docs])
-- Remove nma component ([@cgarwood] - [#14594]) ([notify docs]) (breaking change)
-- Add Nest away binary sensor and eta sensor ([@awarecan] - [#14406])
-- Adds a device class of 'garage' to MyQ covers ([@bachya] - [#14602]) ([cover.myq docs])
-- Add Iperf3 client sensor ([@tchellomello] - [#14213]) ([sensor.iperf3 docs]) (new-platform)
-- Upgrade linode-api to 4.1.9b1 (#13863) ([@robertbeal] - [#14610]) ([linode docs])
-- Update pyrainbird ([@Klathmon] - [#14617]) ([rainbird docs])
-- Add support container status for Glances on RPi3 ([@bastshoes] - [#14529]) ([sensor.glances docs])
-- Adding illumination sensor ([@nklever] - [#14615]) ([sensor.onewire docs])
-- Add HomeKit support for media players ([@schmittx] - [#14446]) ([homekit docs]) (new-feature)
-- Add HomeKit support for automations ([@schmittx] - [#14595]) ([homekit docs]) (new-feature)
-- Add configurable decimal rounding of display value for CoinMarketCap sensor and upgrade to 5.0.3 (#14437) ([@kotlarz] - [#14604]) ([sensor.coinmarketcap docs]) (breaking change)
-- Extend package support ([@cdce8p] - [#14611]) (new-feature)
-- Added option to connect via SSL for OpenWRT(luci) device tracker ([@lorenzschmid] - [#14627]) ([device_tracker docs])
-- Added UDP and parallel streams support to Iperf3 ([@tchellomello] - [#14629]) ([sensor.iperf3 docs])
-- Add services for adding and removing items to shopping list ([@mammuth] - [#14574]) ([shopping_list docs])
-- Add homematicip cloud climate platform ([@mxworm] - [#14388]) ([homematicip_cloud docs]) ([climate.homematicip_cloud docs]) (new-platform)
-- Upgrade speedtest-cli to 2.0.2 ([@fabaff] - [#14633]) ([sensor.speedtest docs])
-- Add Hydrawise component ([@ptcryan] - [#14055]) ([hydrawise docs]) ([binary_sensor.hydrawise docs]) ([sensor.hydrawise docs]) ([switch.hydrawise docs]) (new-platform)
-- Adding ryobi garage door opener ([@guillaume1410] - [#14618]) (cover.ryobi_gdo docs) (new-platform)
-- Add electrical measurement sensor to ZHA ([@dmulcahey] - [#14561]) ([zha docs]) ([sensor.zha docs])
-- Upgrade luftdaten to 0.2.0 ([@fabaff] - [#14620]) ([sensor.luftdaten docs])
-- Upgrade python-nest to 4.0.0 ([@awarecan] - [#14638]) ([nest docs])
-- Upgrade gitterpy to 0.1.7 ([@fabaff] - [#14643]) ([sensor.gitter docs])
-- Upgrade TwitterAPI to 2.5.4 ([@fabaff] - [#14639]) ([notify docs])
-- Use constants ([@fabaff] - [#14647]) ([api docs])
-- Upgrade locationsharinglib to 2.0.7 ([@fabaff] - [#14640]) ([device_tracker docs])
-- Upgrade youtube_dl to 2018.05.26 ([@fabaff] - [#14654]) ([media_extractor docs])
-- Upgrade python_opendata_transport to 0.1.0 ([@fabaff] - [#14652]) ([sensor.swiss_public_transport docs])
-- Remove docker prereqs scripts that only install a package. Add informational message for this. ([@michaelarnauts] - [#14661])
-- Reduce log churn from Envisalink binary sensors ([@koreth] - [#14659]) ([binary_sensor.envisalink docs])
-- Force update ZHA electrical sensor ([@dmulcahey] - [#14649]) ([sensor.zha docs])
-- Improve Homekit media_player options ([@cdce8p] - [#14637]) ([homekit docs])
-- zha/light: Properly parse currentX and currentY on async_update() ([@Adminiuga] - [#14605]) ([light.zha docs])
-- Add tv channel and volume level for philips js API 5 ([@treehoof] - [#14276]) ([media_player.philips_js docs])
-- Give unknown zwave nodes a better name ([@andrey-git] - [#14353]) ([zwave docs]) (breaking change)
-- Add pin pad to alarm panel ([@raccettura] - [#14178]) ([alarm_control_panel.manual docs])
-- Update mfi.py ([@Bakkoda] - [#14667]) ([sensor.mfi docs])
-- Increase Eufy's requirement on lakeside ([@mjg59] - [#14671]) ([eufy docs])
-- Allow hassio frontend development ([@balloob] - [#14675]) ([hassio docs])
-- zha: fix temperature rounding for ZHA temperature sensors. ([@Adminiuga] - [#14669]) ([sensor.zha docs])
-- Allow user-defined sensors ([@fabaff] - [#14613]) ([sensor.netdata docs]) (breaking change)
-- deCONZ - Option to load or not to load clip sensors on start ([@Kane610] - [#14480]) ([binary_sensor.deconz docs]) ([sensor.deconz docs])
-- Add asyncio support for Ebox ([@titilambert] - [#14183])
-- Add sensors and services to RainMachine ([@bachya] - [#14326]) ([rainmachine docs]) ([binary_sensor.rainmachine docs]) ([sensor.rainmachine docs]) ([switch.rainmachine docs]) (new-platform)
-- Update HAP-python to 2.2.2 ([@cdce8p] - [#14674]) ([homekit docs])
-- Fix deprecated code ([@balloob] - [#14681]) ([cloud docs])
-- Homekit Bugfixes ([@cdce8p] - [#14689]) ([homekit docs])
-- Netatmo Sensor: Implement device_class ([@heinemml] - [#14634]) ([sensor.netatmo docs])
-- Change ACP code_format to None|"Number"|"Any" ([@c727] - [#14686])
-- Fixes (and stabilizes) some incorrect zone codes in RainMachine ([@bachya] - [#14719]) ([switch.rainmachine docs])
-- Add Flock notification platform ([@fabaff] - [#14533]) ([notify docs]) (new-platform)
-- Revert "Remove simplepush.io ([@balloob] - [#14358]) ([notify docs]) (breaking change)
-- Add device_descriptor and device_name to keyboard event ([@glenn20] - [#14642]) ([keyboard_remote docs])
-- Upgrade shodan to 1.8.0 ([@fabaff] - [#14717]) ([sensor.shodan docs])
-- Homekit Thermostat: Better support for temperature ranges ([@roiff] - [#14679]) ([homekit docs])
-- Custom panel ([@balloob] - [#14708]) ([panel_custom docs])
-- Disallow automation.trigger without entity_id ([@amelchio] - [#14724]) ([automation docs]) (breaking change)
-- Change nest to cloud push ([@awarecan] - [#14656]) ([nest docs]) ([binary_sensor.nest docs]) ([climate.nest docs]) ([sensor.nest docs]) (new-feature)
-- Add support for outlets in HomeKit ([@schmittx] - [#14628]) ([homekit docs]) (new-feature)
-- Add battery attribute to Sensibo ([@michaeldavie] - [#14735]) ([climate.sensibo docs])
-- Update syntax ([@fabaff] - [#14742]) ([counter docs])
-- Upgrade blockchain to 1.4.4 ([@fabaff] - [#14738]) ([sensor.bitcoin docs])
-- Added option to block Osram Lightify individual lights in the same way that groups can be ([@austinlg96] - [#14470]) ([light.osramlightify docs])
-- Upgrade directpy to 0.5 ([@Bahnburner] - [#14750]) ([media_player.directv docs])
-- Update syntax of platform random ([@fabaff] - [#14767]) ([binary_sensor.random docs]) ([sensor.random docs])
-- Update postnl api to 1.0.2 ([@iMicknl] - [#14769])
-- Remove swagger file ([@fabaff] - [#14762])
-- Update syntax ([@fabaff] - [#14771]) ([sensor.version docs])
-- Update syntax ([@fabaff] - [#14768]) ([sensor.worldclock docs])
-- Update syntax ([@fabaff] - [#14770]) ([sensor.uptime docs])
-- Upgrade Sphinx to 1.7.5 ([@fabaff] - [#14764])
-- Upgrade youtube_dl to 2018.06.02 ([@fabaff] - [#14763]) ([media_extractor docs])
-- Upgrade sqlalchemy to 1.2.8 ([@fabaff] - [#14765])
-- Upgrade shodan to 1.8.1 ([@fabaff] - [#14760]) ([sensor.shodan docs])
-- Update syntax ([@fabaff] - [#14772]) ([sensor.simulated docs])
-- Assign device class to nest sensors ([@awarecan] - [#14746]) ([nest docs]) ([binary_sensor.nest docs]) ([sensor.nest docs])
-- Ignore the mistaken long_click event of the 86sw (Closes: #14694) ([@syssi] - [#14785]) ([binary_sensor.xiaomi_aqara docs])
-- Update total-connect-client to 0.18 for Honeywell Lynx Touch-Wifi support ([@jwood55812] - [#14778]) ([alarm_control_panel.totalconnect docs])
-- Add Kodi OnResume event ([@quthla] - [#14790]) ([media_player.kodi docs])
-- Fix media_title empty when title is empty but label is set ([@quthla] - [#14791]) ([media_player.kodi docs])
-- Add homematicip_cloud illuminance sensor ([@mxworm] - [#14720]) ([sensor.homematicip_cloud docs])
-- Use hass iconset ([@balloob] - [#14185]) ([config docs]) ([frontend docs]) ([hassio docs]) ([history docs]) ([logbook docs]) (beta fix)
-- Zone - Hass configuration name is optional ([@Kane610] - [#14449]) ([zone docs]) (beta fix)
+- 将 aiohttp 升级到 3.2.1 ([@fabaff] - [#14517])
+- 将 youtube_dl 升级到 2018.05.18 ([@fabaff] - [#14519]) ([media_extractor docs])
+- 将 keyring 升级到 12.2.1 ([@fabaff] - [#14521])
+- 将 restrictedpython 升级到 4.0b4 ([@fabaff] - [#14537]) ([python_script docs])
+- 提升 pyvera 版本（提高轮询循环的稳定性）。([@pavoni] - [#14540]) ([vera docs])
+- 修复传感器名称（修复 #14535）([@fabaff] - [#14541]) (breaking change)
+- 添加忽略 Xiaomi Aqara 网关的支持 ([@ileler] - [#14428]) ([xiaomi_aqara docs])
+- 推送 denonavr 到 0.7.2 版本 ([@scarface-4711] - [#14551]) ([media_player.denonavr docs])
+- 为 nanoleaf aurora 灯添加自动发现 ([@Oro] - [#14301]) ([light.nanoleaf_aurora docs])
+- zha：不轮询开关设备 ([@dmulcahey] - [#14560]) ([binary_sensor.zha docs])
+- zha：添加计量传感器 ([@dmulcahey] - [#14562]) ([zha docs]) ([sensor.zha docs])
+- zha：将二进制传感器的默认状态设为 false ([@damarco] - [#14553]) ([binary_sensor.zha docs])
+- 向 ZHA 添加 IlluminanceMeasurementSensor ([@dmulcahey] - [#14563]) ([zha docs]) ([sensor.zha docs])
+- zha：升级到 zigpy-xbee 0.1.1 ([@rcloran] - [#14566]) ([zha docs])
+- 将 pyhomematic 更新到 0.1.43 ([@danielperna84] - [#14583]) ([homematic docs])
+- 从 Raincloudy 传感器中移除 current_time 属性，以避免被 recorder 组件触发 ([@tchellomello] - [#14584]) ([raincloud docs]) ([switch.raincloud docs]) (breaking change)
+- Lagute LW-12 Wifi LED 控制 ([@jaypikay] - [#13307]) ([light.lw12wifi docs]) (new-platform)
+- 添加新的 transmission 传感器类型 ([@fabaff] - [#14530]) ([sensor.transmission docs])
+- 添加 Xiaomi Aqara 锁支持 ([@SchumyHao] - [#14419]) ([xiaomi_aqara docs]) ([lock.xiaomi_aqara docs]) (new-platform)
+- 将 TwitterAPI 升级到 2.5.3 ([@fabaff] - [#14596]) ([notify docs])
+- 移除 nma 组件 ([@cgarwood] - [#14594]) ([notify docs]) (breaking change)
+- 添加 Nest 离家二进制传感器和 eta 传感器 ([@awarecan] - [#14406])
+- 为 MyQ 卷帘添加 'garage' 设备类别 ([@bachya] - [#14602]) ([cover.myq docs])
+- 添加 Iperf3 客户端传感器 ([@tchellomello] - [#14213]) ([sensor.iperf3 docs]) (new-platform)
+- 将 linode-api 升级到 4.1.9b1 (#13863) ([@robertbeal] - [#14610]) ([linode docs])
+- 更新 pyrainbird ([@Klathmon] - [#14617]) ([rainbird docs])
+- 为 RPi3 上的 Glances 添加容器状态支持 ([@bastshoes] - [#14529]) ([sensor.glances docs])
+- 添加照度传感器 ([@nklever] - [#14615]) ([sensor.onewire docs])
+- 为媒体播放器添加 HomeKit 支持 ([@schmittx] - [#14446]) ([homekit docs]) (new-feature)
+- 为自动化添加 HomeKit 支持 ([@schmittx] - [#14595]) ([homekit docs]) (new-feature)
+- 为 CoinMarketCap 传感器添加可配置的显示值小数舍入，并升级到 5.0.3 (#14437) ([@kotlarz] - [#14604]) ([sensor.coinmarketcap docs]) (breaking change)
+- 扩展包支持 ([@cdce8p] - [#14611]) (new-feature)
+- 为 OpenWRT(luci) 设备跟踪器添加通过 SSL 连接的选项 ([@lorenzschmid] - [#14627]) ([device_tracker docs])
+- 为 Iperf3 添加 UDP 和并行流支持 ([@tchellomello] - [#14629]) ([sensor.iperf3 docs])
+- 添加向购物清单添加和移除条目的服务 ([@mammuth] - [#14574]) ([shopping_list docs])
+- 添加 homematicip cloud 气候平台 ([@mxworm] - [#14388]) ([homematicip_cloud docs]) ([climate.homematicip_cloud docs]) (new-platform)
+- 将 speedtest-cli 升级到 2.0.2 ([@fabaff] - [#14633]) ([sensor.speedtest docs])
+- 添加 Hydrawise 组件 ([@ptcryan] - [#14055]) ([hydrawise docs]) ([binary_sensor.hydrawise docs]) ([sensor.hydrawise docs]) ([switch.hydrawise docs]) (new-platform)
+- 添加 ryobi 车库门开启器 ([@guillaume1410] - [#14618]) (cover.ryobi_gdo docs) (new-platform)
+- 向 ZHA 添加电气测量传感器 ([@dmulcahey] - [#14561]) ([zha docs]) ([sensor.zha docs])
+- 将 luftdaten 升级到 0.2.0 ([@fabaff] - [#14620]) ([sensor.luftdaten docs])
+- 将 python-nest 升级到 4.0.0 ([@awarecan] - [#14638]) ([nest docs])
+- 将 gitterpy 升级到 0.1.7 ([@fabaff] - [#14643]) ([sensor.gitter docs])
+- 将 TwitterAPI 升级到 2.5.4 ([@fabaff] - [#14639]) ([notify docs])
+- 使用常量 ([@fabaff] - [#14647]) ([api docs])
+- 将 locationsharinglib 升级到 2.0.7 ([@fabaff] - [#14640]) ([device_tracker docs])
+- 将 youtube_dl 升级到 2018.05.26 ([@fabaff] - [#14654]) ([media_extractor docs])
+- 将 python_opendata_transport 升级到 0.1.0 ([@fabaff] - [#14652]) ([sensor.swiss_public_transport docs])
+- 移除仅安装一个软件包的 docker 前置脚本。为此添加了提示信息。([@michaelarnauts] - [#14661])
+- 减少 Envisalink 二进制传感器的日志刷屏 ([@koreth] - [#14659]) ([binary_sensor.envisalink docs])
+- 强制更新 ZHA 电气传感器 ([@dmulcahey] - [#14649]) ([sensor.zha docs])
+- 改进 Homekit 媒体播放器选项 ([@cdce8p] - [#14637]) ([homekit docs])
+- zha/light：在 async_update() 中正确解析 currentX 和 currentY ([@Adminiuga] - [#14605]) ([light.zha docs])
+- 为 philips js API 5 添加电视频道和音量级别 ([@treehoof] - [#14276]) ([media_player.philips_js docs])
+- 为未知的 zwave 节点提供更好的名称 ([@andrey-git] - [#14353]) ([zwave docs]) (breaking change)
+- 为报警面板添加密码键盘 ([@raccettura] - [#14178]) ([alarm_control_panel.manual docs])
+- 更新 mfi.py ([@Bakkoda] - [#14667]) ([sensor.mfi docs])
+- 提高 Eufy 对 lakeside 的依赖要求 ([@mjg59] - [#14671]) ([eufy docs])
+- 允许 hassio 前端开发 ([@balloob] - [#14675]) ([hassio docs])
+- zha：修复 ZHA 温度传感器的温度舍入问题。([@Adminiuga] - [#14669]) ([sensor.zha docs])
+- 允许用户自定义传感器 ([@fabaff] - [#14613]) ([sensor.netdata docs]) (breaking change)
+- deCONZ - 启动时是否加载 clip 传感器的选项 ([@Kane610] - [#14480]) ([binary_sensor.deconz docs]) ([sensor.deconz docs])
+- 为 Ebox 添加 asyncio 支持 ([@titilambert] - [#14183])
+- 为 RainMachine 添加传感器和服务 ([@bachya] - [#14326]) ([rainmachine docs]) ([binary_sensor.rainmachine docs]) ([sensor.rainmachine docs]) ([switch.rainmachine docs]) (new-platform)
+- 将 HAP-python 更新到 2.2.2 ([@cdce8p] - [#14674]) ([homekit docs])
+- 修复已弃用的代码 ([@balloob] - [#14681]) ([cloud docs])
+- Homekit 错误修复 ([@cdce8p] - [#14689]) ([homekit docs])
+- Netatmo 传感器：实现 device_class ([@heinemml] - [#14634]) ([sensor.netatmo docs])
+- 将 ACP code_format 改为 None|"Number"|"Any" ([@c727] - [#14686])
+- 修复（并稳定）RainMachine 中一些不正确的区域代码 ([@bachya] - [#14719]) ([switch.rainmachine docs])
+- 添加 Flock 通知平台 ([@fabaff] - [#14533]) ([notify docs]) (new-platform)
+- 回退"移除 simplepush.io ([@balloob] - [#14358]) ([notify docs]) (breaking change)
+- 为键盘事件添加 device_descriptor 和 device_name ([@glenn20] - [#14642]) ([keyboard_remote docs])
+- 将 shodan 升级到 1.8.0 ([@fabaff] - [#14717]) ([sensor.shodan docs])
+- Homekit 恒温器：更好地支持温度范围 ([@roiff] - [#14679]) ([homekit docs])
+- 自定义面板 ([@balloob] - [#14708]) ([panel_custom docs])
+- 不允许在没有 entity_id 的情况下使用 automation.trigger ([@amelchio] - [#14724]) ([automation docs]) (breaking change)
+- 将 nest 改为云端推送 ([@awarecan] - [#14656]) ([nest docs]) ([binary_sensor.nest docs]) ([climate.nest docs]) ([sensor.nest docs]) (new-feature)
+- 在 HomeKit 中添加对插座的支持 ([@schmittx] - [#14628]) ([homekit docs]) (new-feature)
+- 为 Sensibo 添加电池属性 ([@michaeldavie] - [#14735]) ([climate.sensibo docs])
+- 更新语法 ([@fabaff] - [#14742]) ([counter docs])
+- 将 blockchain 升级到 1.4.4 ([@fabaff] - [#14738]) ([sensor.bitcoin docs])
+- 添加了以与组相同的方式屏蔽 Osram Lightify 单个灯的选项 ([@austinlg96] - [#14470]) ([light.osramlightify docs])
+- 将 directpy 升级到 0.5 ([@Bahnburner] - [#14750]) ([media_player.directv docs])
+- 更新 random 平台的语法 ([@fabaff] - [#14767]) ([binary_sensor.random docs]) ([sensor.random docs])
+- 将 postnl api 更新到 1.0.2 ([@iMicknl] - [#14769])
+- 移除 swagger 文件 ([@fabaff] - [#14762])
+- 更新语法 ([@fabaff] - [#14771]) ([sensor.version docs])
+- 更新语法 ([@fabaff] - [#14768]) ([sensor.worldclock docs])
+- 更新语法 ([@fabaff] - [#14770]) ([sensor.uptime docs])
+- 将 Sphinx 升级到 1.7.5 ([@fabaff] - [#14764])
+- 将 youtube_dl 升级到 2018.06.02 ([@fabaff] - [#14763]) ([media_extractor docs])
+- 将 sqlalchemy 升级到 1.2.8 ([@fabaff] - [#14765])
+- 将 shodan 升级到 1.8.1 ([@fabaff] - [#14760]) ([sensor.shodan docs])
+- 更新语法 ([@fabaff] - [#14772]) ([sensor.simulated docs])
+- 为 nest 传感器分配设备类别 ([@awarecan] - [#14746]) ([nest docs]) ([binary_sensor.nest docs]) ([sensor.nest docs])
+- 忽略 86sw 的误触 long_click 事件（关闭：#14694）([@syssi] - [#14785]) ([binary_sensor.xiaomi_aqara docs])
+- 将 total-connect-client 更新到 0.18 以支持 Honeywell Lynx Touch-Wifi ([@jwood55812] - [#14778]) ([alarm_control_panel.totalconnect docs])
+- 添加 Kodi OnResume 事件 ([@quthla] - [#14790]) ([media_player.kodi docs])
+- 修复当标题为空但标签已设置时 media_title 为空的问题 ([@quthla] - [#14791]) ([media_player.kodi docs])
+- 添加 homematicip_cloud 照度传感器 ([@mxworm] - [#14720]) ([sensor.homematicip_cloud docs])
+- 使用 hass 图标集 ([@balloob] - [#14185]) ([config docs]) ([frontend docs]) ([hassio docs]) ([history docs]) ([logbook docs]) (beta fix)
+- Zone - Hass 配置名称变为可选 ([@Kane610] - [#14449]) ([zone docs]) (beta fix)
 
 [#13307]: https://github.com/home-assistant/home-assistant/pull/13307
 [#14055]: https://github.com/home-assistant/home-assistant/pull/14055

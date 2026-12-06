@@ -8,72 +8,71 @@ author_twitter: pvizeli
 categories: Announcements
 og_image: /images/blog/2019-04-hassio-ingress/blogpost.png
 ---
-
-Today we are proud to introduce a new feature for Hass.io called Ingress. Ingress allows Hass.io add-ons to seamlessly integrate their user interface with Home Assistant. Home Assistant will take care of the authentication and the secure connection, so users can start using the add-on directly, without any configuration necessary by the users. It just works. Even with Nabu Casa’s Home Assistant Link (formerly known as Home Assistant Cloud) Remote UI!
+今天，我们非常自豪地推出 Hass.io 的一项新功能：Ingress。Ingress 允许 Hass.io 附加组件将其用户界面与 Home Assistant 无缝集成。Home Assistant 将负责身份验证和安全连接，因此用户可以直接开始使用附加组件，无需进行任何配置。它开箱即用。即使使用 Nabu Casa 的 Home Assistant Link（前身为 Home Assistant Cloud）远程 UI 也是如此！
 
 <p class='img'>
 <img src='/images/blog/2019-04-hassio-ingress/ingress-demo.gif' alt='Ingress demo on Hass.io'>
-Demo with an add-on on Ingress.
+在 Ingress 上使用附加组件的演示。
 </p>
 
-## Add-ons that already support Ingress
+## 已支持 Ingress 的附加组件
 
-Some add-ons already have been upgraded to support the new Ingress feature. Here are a couple of add-ons that support Ingress and are available on the add-on store right now:
+一些附加组件已经升级以支持新的 Ingress 功能。以下是一些支持 Ingress 并且现在就可以在附加组件商店中获取的附加组件：
 
-Core add-ons:
+核心附加组件：
 - [Configurator](/addons/configurator/)
 - [deCONZ](https://github.com/home-assistant/hassio-addons/tree/master/deconz#readme)
 
-Community add-ons:
+社区附加组件：
 - [Node-RED](https://github.com/hassio-addons/addon-node-red#readme)
 - [Visual Studio Code](https://github.com/hassio-addons/addon-vscode#readme)
 - [InfluxDB](https://github.com/hassio-addons/addon-influxdb#readme)
 - [SSH & Web Terminal](https://github.com/hassio-addons/addon-ssh#readme)
 - [AdGuard Home](https://github.com/hassio-addons/addon-adguard-home#readme)
 
-You can recognize add-ons that support the Ingress feature by the Ingress icon on the add-on information tab:
+您可以通过附加组件信息选项卡上的 Ingress 图标来识别支持 Ingress 功能的附加组件：
 
 <p class='img'>
 <img src='/images/blog/2019-04-hassio-ingress/ingress_sign.png' alt='Add-on view with Ingress support'>
-Screenshot of an Add-on view with ingress support.
+支持 Ingress 的附加组件视图截图。
 </p>
 
-Please note, that in order to upgrade or install these Ingress enabled add-ons, you need to be running Home Assistant 0.91.3.
+请注意，要升级或安装这些启用了 Ingress 的附加组件，您需要运行 Home Assistant 0.91.3。
 
-## What’s next
+## 接下来
 
-Releasing the Ingress feature is just a start. It allows us to make even better integrations in the future. For the upcoming Home Assistant 0.92 release, we will be adding support to add links to your add-ons to the Home Assistant sidebar via a toggle on the add-on details page. The link will open the add-on Ingress interface, embedding the add-on in the Home Assistant UI. This will make it look and feel like a single system.
+发布 Ingress 功能只是一个开始。它让我们能够在未来实现更好的集成。在即将发布的 Home Assistant 0.92 中，我们将添加一项支持：通过附加组件详情页面上的开关，将指向您附加组件的链接添加到 Home Assistant 侧边栏。该链接将打开附加组件的 Ingress 界面，将附加组件嵌入 Home Assistant UI 中。这将使其在外观和体验上都像一个单一的系统。
 
-## Other new things
+## 其他新变化
 
-While adding Ingress support, we have tweaked and polished some other things in the Hass.io user interface:
+在添加 Ingress 支持的过程中，我们还对 Hass.io 用户界面中的其他一些内容进行了调整和打磨：
 
-- Network ports in the add-on view now have a description, so you know what they are being used for.
-- Reloading the add-on store will now show a spinner to indicate that reloading is being done.
+- 附加组件视图中的网络端口现在带有描述，让您了解它们的用途。
+- 重新加载附加组件商店时，现在会显示加载动画，以指示正在重新加载。
 
-## For add-on developers
+## 面向附加组件开发者
 
-Ingress is added as an additional feature that add-on authors can choose to support starting today, granted that the application in the add-on supports it. The old approach of exposing add-ons on different ports will remain available. It will be up to add-on authors to choose what to support, including an option to support both.
+从今天起，Ingress 作为一项附加功能加入，附加组件作者可以选择支持它，前提是附加组件中的应用程序支持该功能。在不同端口上暴露附加组件的旧方式仍将可用。支持哪种方式由附加组件作者自行决定，也可以选择同时支持两者。
 
-If an add-on is going to support both, you should not have the add-on exposed on a port enabled by default. Instead, allow users to enable the port access by assigning a port number in the “Network” section of the add-on configuration panel.
+如果附加组件要同时支持两者，则不应默认启用通过端口暴露附加组件。相反，应允许用户通过在附加组件配置面板的"网络"部分中指定端口号来启用端口访问。
 
-Are you an add-on developer looking to support Ingress on your add-on? [Check the developer documentation][dev-docs].
+您是想要在附加组件中支持 Ingress 的附加组件开发者吗？[请查阅开发者文档][dev-docs]。
 
-## FAQ & Known Issues
+## 常见问题与已知问题
 
-Hass.io Ingress is a new and complex technology. Without a doubt, now that everybody starts using it, we will discover new issues. Here are some frequently asked questions and some currently known issues with the Ingress feature.
+Hass.io Ingress 是一项全新且复杂的技术。毫无疑问，随着大家开始使用它，我们会发现新的问题。以下是一些常见问题，以及 Ingress 功能目前的一些已知问题。
 
-- **After upgrading the add-on, I’m unable to access it directly.**<br>
-Direct access to the add-on might now be disabled by default by the add-on developer. If the add-on supports running Ingress + direct access, you can re-enable direct access by setting a port number in the “Network” section of the add-on configuration.
+- **升级附加组件后，我无法直接访问它。**<br>
+对附加组件的直接访问现在可能已被附加组件开发者默认禁用。如果附加组件支持同时运行 Ingress 和直接访问，您可以通过在附加组件配置的"网络"部分中设置端口号来重新启用直接访问。
 
-- **After upgrading the add-on, my `panel_iframe` doesn’t work anymore.**<br>
-This is related to the question above. Once you enable direct access again, your iFrame panel will start working again. Until the automated panel integration lands in 0.92, you can also manually add a panel that points at Ingress.
+- **升级附加组件后，我的 `panel_iframe` 无法正常工作了。**<br>
+这与上面的问题有关。一旦您重新启用直接访问，您的 iFrame 面板就会恢复正常。在 0.92 中自动面板集成落地之前，您也可以手动添加一个指向 Ingress 的面板。
 
-- **I cannot upgrade my add-on: “This update is no longer compatible with your system.”**<br>
-Please update your Home Assistant installation to 0.91.3 or higher.
+- **我无法升级我的附加组件："此更新与您的系统不再兼容。"**<br>
+请将您的 Home Assistant 安装更新到 0.91.3 或更高版本。
 
-- **I cannot access the add-on via Ingress using the Tor Browser or Firefox.**<br>
-We found a last minute issue impacting Firefox based browsers (including the Tor Browser). There are some issues accessing add-ons that use WebSockets. We have identified the issue and expect it to be solved with the release of Home Assistant 0.91.4.
+- **我无法使用 Tor Browser 或 Firefox 通过 Ingress 访问附加组件。**<br>
+我们在最后一刻发现了一个影响基于 Firefox 的浏览器（包括 Tor Browser）的问题。访问使用 WebSockets 的附加组件时存在一些问题。我们已经确定了该问题，预计它将随 Home Assistant 0.91.4 的发布得到解决。
 
 
 [Configurator]: /addons/configurator/

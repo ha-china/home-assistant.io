@@ -1,20 +1,20 @@
 ---
-description: Detect a wake word in streaming audio.
+description: 在流式音频中检测唤醒词。
 ha_release: '2023.9'
 ha_domain: wake_word
 ---
 
-A wake-word-detection {% term entity %} allows other {% term integrations %} or applications to detect wake words in streaming audio.
+唤醒词检测（wake-word-detection）{% term entity %} 允许其他 {% term integrations %} 或应用程序在流式音频中检测唤醒词。
 
-The wake-word-detection entities cannot be implemented manually, but can be provided by integrations such as [Wyoming](/integrations/wyoming). The API in [Assist Pipelines](https://contributors.home-assistant.io/core/internals/assist-pipelines/) enables wake-word-detection as part of [Assist](/voice_control/).
+唤醒词检测实体无法手动创建，但可以由诸如 [Wyoming](/integrations/wyoming) 之类的集成提供。[Assist Pipelines](https://contributors.home-assistant.io/core/internals/assist-pipelines/) 中的 API 使唤醒词检测成为 [Assist](/voice_control/) 的一部分。
 
 {% include integrations/building_block_integration.md %}
 
-## Wake word detection states
+## 唤醒词检测状态
 
-The {% term state %} of a wake word detection {% term entity %} is a timestamp showing the date and time when the wake word was last detected. Home Assistant stores the timestamp in UTC, for example, `2026-01-01T12:00:00.123456+00:00`. The Home Assistant interface shows it in your local date and time format.
+唤醒词检测 {% term entity %} 的 {% term state %} 是一个时间戳，显示上次检测到唤醒词的日期和时间。Home Assistant 以 UTC 格式存储该时间戳，例如 `2026-01-01T12:00:00.123456+00:00`。Home Assistant 界面会以您本地的日期和时间格式显示它。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，该实体还可以具有以下状态。每一项都显示界面标签，后跟存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。

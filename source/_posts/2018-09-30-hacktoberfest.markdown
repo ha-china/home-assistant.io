@@ -8,76 +8,74 @@ author_twitter: fabaff
 categories: Community
 og_image: /images/blog/2018-09-hacktoberfest/hacktoberfest-2018.png
 ---
+十月将迎来 [Hacktoberfest](https://hacktoberfest.digitalocean.com/)。为了庆祝和支持开源，[DigitalOcean](https://www.digitalocean.com/)、[Twilio](https://www.twilio.com/) 和 [GitHub](https://github.com/) 将再次组织这一活动。Home Assistant 将像过去两年一样参与其中。
 
-In October there will the [Hacktoberfest](https://hacktoberfest.digitalocean.com/). To celebrate and support Open Source, [DigitalOcean](https://www.digitalocean.com/), [Twilio](https://www.twilio.com/) and [GitHub](https://github.com/) are again organizing this event. Home Assistant will be part of it like in the last two years.
-
-We would like to focus on those repositories. Browse through the bugs and fix one. This will get you started with contributing to an Open Source project in an easy way:
+我们希望重点关注以下这些代码仓库。浏览其中的 bug 并修复一个。这将让你以简单的方式开始为开源项目做贡献：
 
 - [Home Assistant Frontend](https://github.com/home-assistant/home-assistant-polymer)
 - [Hass.io](https://github.com/home-assistant/hassio)
 - [HassOS](https://github.com/home-assistant/hassos)
 - [Hass.io CLI](https://github.com/home-assistant/hassio-cli)
 
-We collected a bunch of entry-level bugs, features and documentation enhancements for two other repositories. Please stick to the open issues for now. We will add more during October:
+我们还为另外两个代码仓库收集了一批入门级的 bug、功能特性和文档改进。目前请先专注于已打开的 issue。我们会在十月期间添加更多：
 
 - [Home Assistant Easyfix collection](https://github.com/home-assistant/home-assistant/projects/2)
 - [Home Assistant Documentation Easyfix collection](https://github.com/home-assistant/home-assistant.io/projects/2)
 
-If you submit five (5) Pull Requests during October, you will have earned yourself a limited edition Hacktoberfest T-shirt and a place on our credits list if you submit your Pull Requests for Home Assistant! Don’t worry you will be listed there no matter how many Pull Requests you've made.
+如果你在十月期间提交了五（5）个 Pull Request，你将为自己赢得一件限量版 Hacktoberfest T 恤；而如果你是为 Home Assistant 提交的 Pull Request，还能在我们的致谢名单上赢得一席之地！别担心，无论你提交了多少个 Pull Request，都会被列在那里。
 
-**We want to focus on new contributors and people who want to get started on working on an Open Source project.**
+**我们希望重点关注新的贡献者，以及想要开始参与开源项目的人。**
 
-Are you ready? [Sign up for Hacktoberfest](https://hacktoberfest.digitalocean.com/profile)!
+准备好了吗？[报名参加 Hacktoberfest](https://hacktoberfest.digitalocean.com/profile)！
 
 <!--more-->
 
-## Details
+## 详情
 
-Hacktoberfest will create a lot of work for us. In 2017 we processed 625 Pull Requests in our three main repositories and some more for other parts of Home Assistant during October. We still only have limited resources and for this edition of Hackoberfest we decided to set some rules. These rules will help us and keep your frustration level to a minimum.
+Hacktoberfest 会给我们带来大量工作。2017 年十月，我们在三个主要代码仓库中处理了 625 个 Pull Request，还为 Home Assistant 的其他部分处理了一些。我们的资源仍然有限，因此在本届 Hacktoberfest 中，我们决定制定一些规则。这些规则将对我们有所帮助，并将你的挫败感降到最低。
 
-### General
+### 通用规则
 
-- Fill out the Pull Request template (if there is any).
-- Check our code (lint and unit tests) before you submit your Pull Request.
-- Keep your Pull requests small. One change per Pull request is faster to review than 19 changes across different files and features.
-- Pull Requests which are not passing the CI usually get less or no attention.
-- There is no guarantee that your Pull Request is processed during October. Sorry.
-- We reserve the right to close Pull Requests with missing parts (see the Checklist in the Pull Request template), insufficient data or no response after they were submitted. The Pull Requests can always be re-opened later when you are ready or all elements are in place.
+- 填写 Pull Request 模板（如果有的话）。
+- 在提交 Pull Request 之前，先通过我们的代码检查（lint 和单元测试）。
+- 保持你的 Pull Request 小巧。每个 Pull Request 只包含一个改动，会比横跨不同文件和功能的 19 个改动审查起来更快。
+- 未通过 CI 的 Pull Request 通常得到的关注较少，甚至没有。
+- 无法保证你的 Pull Request 会在十月期间得到处理。抱歉。
+- 我们保留关闭以下 Pull Request 的权利：缺少必要部分（参见 Pull Request 模板中的检查清单）、数据不足，或提交后没有回应。这些 Pull Request 之后随时可以在你准备好或所有要素齐备时重新打开。
 
 ### Home Assistant Frontend
 
-- Take a look at the [Polymer documentation](https://www.polymer-project.org/).
-- Read the [Home Assistant Frontend documentation](https://developers.home-assistant.io/docs/frontend).
+- 看一看 [Polymer 文档](https://www.polymer-project.org/)。
+- 阅读 [Home Assistant Frontend 文档](https://developers.home-assistant.io/docs/frontend)。
 
 ### Home Assistant
 
-- Get familiar with our [Style Guidelines](https://developers.home-assistant.io/docs/development_guidelines) and the existing code.
-- Go through the [Developer documentation](https://developers.home-assistant.io).
-- Don’t forget the documentation. Changes often require an update of the documentation. Also, new integrations. You know how it works, but the users don’t.
-- [Architectural changes](https://github.com/home-assistant/architecture) need to be discussed before a change is proposed. Also, keep in mind that those kinds of Pull Request may not be reviewed during October.
-- If you update a dependency, then you need to make sure that it will work. This means, provide the configuration sample and other details (used devices, firmware version, etc.).
+- 熟悉我们的[风格指南](https://developers.home-assistant.io/docs/development_guidelines)和现有代码。
+- 通读[开发者文档](https://developers.home-assistant.io)。
+- 别忘了文档。改动通常需要同步更新文档，新的集成也是如此。你知道它是如何工作的，但用户不知道。
+- [架构改动](https://github.com/home-assistant/architecture)需要在提出改动之前进行讨论。另外请记住，这类 Pull Request 在十月期间可能不会得到审查。
+- 如果你更新了依赖，那么你需要确保它能正常工作。这意味着要提供配置示例和其他细节（所用设备、固件版本等）。
 
 ### Home Assistant Documentation
 
-- Make yourself familiar with [Markdown](https://www.markdownguide.org/cheat-sheet).
-- Understand our [Standards and Guidelines](https://developers.home-assistant.io/docs/documenting/standards).
-- For small changes like typos and clarifications, use the GitHub editor functionality. 
-- For more significant changes, we highly recommended that you set up an environment to build the documentation locally before opening a Pull Request.
-- Keep an eye on the branches. `current` is for changes on the existing documentation, `next` for new features or integrations that will be available with the next release.
+- 熟悉一下 [Markdown](https://www.markdownguide.org/cheat-sheet)。
+- 理解我们的[标准与指南](https://developers.home-assistant.io/docs/documenting/standards)。
+- 对于拼写错误和说明澄清之类的小改动，请使用 GitHub 编辑器功能。
+- 对于更重大的改动，我们强烈建议你在发起 Pull Request 之前，先搭建一个在本地构建文档的环境。
+- 留意分支。`current` 用于对现有文档的更改，`next` 用于将随下一个版本发布的新功能或集成。
 
-## Improve our dependencies
+## 改进我们的依赖
 
-Hacktoberfest is not only about Pull Requests for us, it’s also about the whole ecosystem. Home Assistant depends on a lot of Python modules and you can help Home Assistant indirectly if you make other code more robust, migrate it to asyncio, make it work with Python 3.7, etc.
+对我们来说，Hacktoberfest 不仅仅是关于 Pull Request，还关乎整个生态系统。Home Assistant 依赖大量 Python 模块，如果你能让其他代码更健壮、将其迁移到 asyncio、使其兼容 Python 3.7 等，就可以间接帮助 Home Assistant。
 
-Talk to the owner or the maintainer of the code to make your contributions count for Hacktoberfest.
+与代码的所有者或维护者沟通，让你的贡献计入 Hacktoberfest。
 
-## Help us with the workload
+## 帮助我们分担工作量
 
-It would also be a huge help if you review other Pull Requests. This means that there is a bigger chance that your Pull Request will be handled in a timely manner or that others are. We already have a backlog of Pull Requests in most repositories.
+如果你能审查其他人的 Pull Request，也会是巨大的帮助。这意味着你的 Pull Request（或其他人的 Pull Request）更有可能得到及时处理。我们在大多数代码仓库中已经有积压的 Pull Request。
 
-If you think that you are not enough qualified to do it, don’t worry, there are people around who can and will assist you. There is nothing wrong to go for the low hanging fruits first, comment on the most obvious issues and take a deep-dive after that. Multiple eyes always see more than one pair.
+如果你觉得自己不够资格做这件事，别担心，周围有人能够并且愿意协助你。先从容易入手的部分做起没有任何问题：先评论最明显的问题，之后再深入研究。多双眼睛总能比一双看到更多。
 
-## Not a coder? Not a problem!
+## 不会写代码？没问题！
 
-Also, feel free to [report bugs](https://github.com/home-assistant/home-assistant/issues/new/choose), give us feedback about your user experience, tell the community about your [super cool setup](https://community.home-assistant.io/c/projects), create a [super awesome frontend](https://community.home-assistant.io/c/projects/frontend) with [Lovelace](/lovelace) or help other users in the [forum](https://community.home-assistant.io/).
-
+此外，也欢迎[报告 bug](https://github.com/home-assistant/home-assistant/issues/new/choose)、向我们反馈你的使用体验、与社区分享你的[超酷配置](https://community.home-assistant.io/c/projects)、用 [Lovelace](/lovelace) 创建一个[超棒的前端](https://community.home-assistant.io/c/projects/frontend)，或者在[论坛](https://community.home-assistant.io/)中帮助其他用户。

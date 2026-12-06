@@ -22,10 +22,10 @@
 <div class="wth-prs" data-wth-prs>
   <div class="wth-prs-head">
     <div class="wth-prs-intro">
-      <h3>Fixes people are shipping right now</h3>
-      <p>{{ wth_stats.open }} being worked on, {{ wth_stats.merged }} shipped since {{ wth_stats.since | date: "%B %Y" }}. <a href="{{ wth_stats.url }}" target="_blank" rel="noopener">See them all on GitHub</a></p>
+      <h3>大家正在推出的修复</h3>
+      <p>{{ wth_stats.open }} 个正在处理中，{{ wth_stats.merged }} 个自 {{ wth_stats.since | date: "%B %Y" }} 起已发布。 <a href="{{ wth_stats.url }}" target="_blank" rel="noopener">在 GitHub 上查看全部</a></p>
     </div>
-    <button type="button" class="wth-prs-toggle" data-wth-prs-toggle aria-label="Pause" hidden>
+    <button type="button" class="wth-prs-toggle" data-wth-prs-toggle aria-label="暂停" hidden>
       <span class="wth-prs-pause" aria-hidden="true">{% icon "mdi:pause" %}</span>
       <span class="wth-prs-play" aria-hidden="true">{% icon "mdi:play" %}</span>
     </button>

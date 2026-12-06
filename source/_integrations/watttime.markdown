@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to set up the WattTime integration within Home Assistant.
+description: 在 Home Assistant 中设置 WattTime 集成的说明。
 ha_release: '2021.10'
 ha_domain: watttime
 ---
 
-The **WattTime** {% term integration %} allows users to get real-time emissions data for a latitude/longitude from [WattTime](https://www.watttime.org).
+**WattTime** {% term integration %} 允许用户从 [WattTime](https://www.watttime.org) 获取某个经纬度的实时排放数据。
 
-## Registering an account
+## 注册账户
 
-You need a WattTime account before you can set up this integration. Registration is done [via the WattTime API](https://docs.watttime.org/). The simplest way to register is by using cURL on the command line:
+在设置此集成之前，您需要一个 WattTime 账户。注册通过 [WattTime API](https://docs.watttime.org/) 完成。最简单的注册方式是在命令行中使用 cURL：
 
 ```bash
 curl -X "POST" "https://api.watttime.org/register" \
@@ -21,19 +21,19 @@ curl -X "POST" "https://api.watttime.org/register" \
      }'
 ```
 
-The `org` value can be anything you like. It does not need to represent a real organization.
+`org` 的值可以是任意内容，无需代表真实的组织。
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
 {% note %}
-The sensors available to you will depend on the type of WattTime subscription you have. You can reach out to WattTime to upgrade your subscription via [their website](https://www.watttime.org/contact/).
+可用的传感器取决于您拥有的 WattTime 订阅类型。您可以通过[他们的网站](https://www.watttime.org/contact/)联系 WattTime 升级您的订阅。
 {% endnote %}
 
-| Name                                  | Subscription Level | Meaning                                                                                                     |
+| 名称                                  | 订阅级别 | 含义                                                                                                     |
 | ------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Marginal Operating Emissions Rate     | Pro                | The currently measured amount of lbs of CO2 per MWh                                                         |
-| Relative Marginal Emissions Intensity | All                | A percentage between the lowest (cleanest) and highest (highest) MOER values observed in the past two weeks |
+| Marginal Operating Emissions Rate     | Pro                | 当前测得的每兆瓦时（MWh）二氧化碳磅数                                                         |
+| Relative Marginal Emissions Intensity | All                | 过去两周内观测到的最低（最清洁）与最高 MOER 值之间的百分比 |
 
-You can learn more about the data that WattTime collects in the [WattTime API documentation](https://docs.watttime.org/) and on the [WattTime solutions page](https://watttime.org/solutions/load-shifting/).
+您可以在 [WattTime API 文档](https://docs.watttime.org/)和 [WattTime 解决方案页面](https://watttime.org/solutions/load-shifting/)上了解更多关于 WattTime 收集的数据的信息。

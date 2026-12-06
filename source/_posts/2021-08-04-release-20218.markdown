@@ -12,313 +12,236 @@ categories:
 - Core
 og_image: /images/blog/2021-08/social.png
 ---
-
 <a href='/integrations/#version/2021.8'><img src='/images/blog/2021-08/social.png' style='border: 0;box-shadow: none;'></a>
 
-Happy August! ☀️
+八月快乐！☀️
 
-Home Assistant Core 2021.8 is here, and this is the release I have been looking
-forward to for months! There is so much exciting new stuff in here: I don't
-know where to start.
+Home Assistant Core 2021.8 来了，这是我期待了几个月的一个版本！里面有很多令人兴奋的新内容：我都不知道从哪里开始说起了。
 
-The most exciting part is the new main focus that is added to Home Assistant:
+最令人兴奋的部分是 Home Assistant 新增的主要关注点：
 
-**Home Energy management.**
+**家庭能源管理。**
 
-A massive deal for a lot of people, no matter if you are doing it for
-environmental reasons or simply to save a buck or two (or both 😬). Knowing
-that moving forward, it will be an additional focus, I think, is amazing.
+对很多人来说这是一件大事，无论你是出于环保原因，还是仅仅为了省点钱（或者两者兼而有之 😬）。我认为，知道它今后将成为一个额外的关注点，真是太棒了。
 
-But besides the Energy management stuff, I'm also excited about the side effects
-of it. A lot of things created for Energy, are also re-usable for other things!
-That is how we roll, right?
+除了能源管理的内容之外，我也对它带来的副作用感到兴奋。为能源功能创建的很多东西，同样可以复用于其他用途！我们就是这么做的，对吧？
 
-We get long-term statistics, new super nice and fast graphs, and a new
-layout option for Lovelace. All the building blocks are available for
-customization and re-use. I am looking forward to seeing how they are going
-to be put to use.
+我们获得了长期统计数据、全新且非常漂亮、快速的图表，以及 Lovelace 的新布局选项。所有这些构建模块都可以用于自定义和复用。我期待看到它们将如何被使用。
 
-Anyways, enjoy the release! And don't forget the drop by
-[the release party on YouTube](https://www.youtube.com/watch?v=VLiqDkam33k)
-later today (9:00 PM CET).
+总之，尽情享受这个版本吧！别忘了今天晚些时候（欧洲中部时间 21:00）来参加 [YouTube 上的发布派对](https://www.youtube.com/watch?v=VLiqDkam33k)。
 
 ../Frenck
 
-- [Matthias de Baat joins Nabu Casa](#matthias-de-baat-joins-nabu-casa)
-- [Home Energy Management!](#home-energy-management)
-- [Long term statistics](#long-term-statistics)
-- [Sidebar view](#sidebar-view)
-- [Gauge card now has needle mode](#gauge-card-now-has-needle-mode)
-- [Currency core setting](#currency-core-setting)
-- [Siren](#siren)
-- [Locking, Unlocking and Jammed](#locking-unlocking-and-jammed)
-- [Scripts/Automations/Templates](#scriptsautomationstemplates)
+- [Matthias de Baat 加入 Nabu Casa](#matthias-de-baat-joins-nabu-casa)
+- [家庭能源管理！](#home-energy-management)
+- [长期统计数据](#long-term-statistics)
+- [侧边栏视图](#sidebar-view)
+- [仪表盘卡片新增指针模式](#gauge-card-now-has-needle-mode)
+- [货币核心设置](#currency-core-setting)
+- [警报器](#siren)
+- [上锁、解锁和卡住](#locking-unlocking-and-jammed)
+- [脚本/自动化/模板](#scriptsautomationstemplates)
   - [This](#this)
-  - [Device template functions](#device-template-functions)
-- [Other noteworthy changes](#other-noteworthy-changes)
-- [New Integrations](#new-integrations)
-- [New Platforms](#new-platforms)
-- [Integrations now available to set up from the UI](#integrations-now-available-to-set-up-from-the-ui)
-- [Release 2021.8.1 - August 4](#release-202181---august-4)
-- [Release 2021.8.2 - August 5](#release-202182---august-5)
-- [Release 2021.8.3 - August 6](#release-202183---august-6)
-- [Release 2021.8.4 - August 8](#release-202184---august-8)
-- [Release 2021.8.5 - August 9](#release-202185---august-9)
-- [Release 2021.8.6 - August 10](#release-202186---august-10)
-- [Release 2021.8.7 - August 15](#release-202187---august-15)
-- [Release 2021.8.8 - August 18](#release-202188---august-18)
-- [If you need help...](#if-you-need-help)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [Farewell to the following](#farewell-to-the-following)
-- [All changes](#all-changes)
+  - [设备模板函数](#device-template-functions)
+- [其他值得注意的变更](#other-noteworthy-changes)
+- [新集成](#new-integrations)
+- [新平台](#new-platforms)
+- [现在可以从 UI 设置的集成](#integrations-now-available-to-set-up-from-the-ui)
+- [2021.8.1 版本 - 8 月 4 日](#release-202181---august-4)
+- [2021.8.2 版本 - 8 月 5 日](#release-202182---august-5)
+- [2021.8.3 版本 - 8 月 6 日](#release-202183---august-6)
+- [2021.8.4 版本 - 8 月 8 日](#release-202184---august-8)
+- [2021.8.5 版本 - 8 月 9 日](#release-202185---august-9)
+- [2021.8.6 版本 - 8 月 10 日](#release-202186---august-10)
+- [2021.8.7 版本 - 8 月 15 日](#release-202187---august-15)
+- [2021.8.8 版本 - 8 月 18 日](#release-202188---august-18)
+- [如果你需要帮助……](#if-you-need-help)
+- [不向后兼容的变更](#backward-incompatible-changes)
+- [告别以下内容](#farewell-to-the-following)
+- [所有变更](#all-changes)
 
-## Matthias de Baat joins Nabu Casa
+## Matthias de Baat 加入 Nabu Casa
 
-Let start by announcing that [Matthias de Baat](https://twitter.com/matthiasdebaat)
-is joining the team at [Nabu Casa](https://nabucasa.com/) to work on
-Home Assistant as a UX-designer.
+首先宣布，[Matthias de Baat](https://twitter.com/matthiasdebaat) 将以 UX 设计师的身份加入 [Nabu Casa](https://nabucasa.com/) 团队，参与 Home Assistant 的开发工作。
 
-UX stands for "User Experience", which is Matthias' area of expertise and what
-he will be working on improving. His goal is to make Home Assistant easier to
-use and accessible for everyone. He will be setting up design processes and
-tooling, doing user research and making designs.
+UX 代表"用户体验"，这是 Matthias 的专业领域，也是他将致力于改进的方向。他的目标是让 Home Assistant 更易于使用，让每个人都能轻松上手。他将建立设计流程和工具，开展用户研究并制作设计。
 
-If you are interested in joining the Home Assistant user research group, you
-can show your interest by filling in this [Google Form](https://forms.gle/5NSabxHJ3qkp7Vke9)
-that Matthias has prepared.
+如果你有兴趣加入 Home Assistant 用户研究小组，可以通过填写 Matthias 准备的这份 [Google 表单](https://forms.gle/5NSabxHJ3qkp7Vke9)来表达你的兴趣。
 
-Welcome Matthias! Excited to have you on board!
+欢迎你，Matthias！很高兴你能加入！
 
-But wait! There is more!
+等等！还有更多！
 
-[Otto Winter][@ottowinter], the founder of [ESPHome](https://esphome.io/), will
-be joining Nabu Casa during his summer break as well! Welcome Otto! This summer
-is going to be fantastic!
+[ESPHome](https://esphome.io/) 的创始人 [Otto Winter][@ottowinter] 也将在他的暑假期间加入 Nabu Casa！欢迎你，Otto！这个夏天将会非常精彩！
 
-## Home Energy Management!
+## 家庭能源管理！
 
-This feature is a big thing; A start of something new. Home Assistant is going
-to provide you insight into your energy usage.
+这个功能意义重大；这是一个新事物的开端。Home Assistant 将让你深入了解自己的能源使用情况。
 
-But this needs more than just a paragraph in the release notes, this needs
-its own blog! So, at this point, stop reading the release notes (momentarily)
-and read the blog Paulus has written about this:
+但这需要的不仅仅是发布说明中的一段话，它需要一篇专门的博客！所以，此刻请（暂时）停止阅读发布说明，去阅读 Paulus 就此撰写的博客：
 
-[Read the blog about the new Home Energy Management features of Home Assistant](/blog/2021/08/04/home-energy-management/)
+[阅读关于 Home Assistant 全新家庭能源管理功能的博客](/blog/2021/08/04/home-energy-management/)
 
-## Long term statistics
+## 长期统计数据
 
-Storing sensor data for a more extended period using the recorder, can make your
-database grow pretty fast (especially if you have sensors that update a lot!).
+使用记录器（recorder）长时间存储传感器数据，会让你的数据库增长得非常快（尤其是当你的传感器更新频繁时！）。
 
-In the previous releases, we've worked towards improving this situation and
-laid down the groundwork for tracking statistics in the database;
-We are making it widely available this release!
+在之前的版本中，我们一直在努力改善这种情况，并为在数据库中跟踪统计数据打下了基础；在这个版本中，我们将使其广泛可用！
 
-Integrations can now hint Home Assistant about the type of value the sensor
-represents, allowing us to process and store that data in a more efficient way.
-Every hour, we calculate things like mean, min/max values, or the difference
-created that hour and store just that result in our long-term statistics.
+集成现在可以向 Home Assistant 提示传感器所代表的数值类型，使我们能够以更高效的方式处理和存储这些数据。每小时，我们会计算诸如平均值、最小值/最大值，或该小时内产生的差值，并仅将该结果存储到我们的长期统计数据中。
 
-These statistics is what partly powers the new Energy dashboard, however,
-they can be used for anything else: Introducing the Lovelace [statistics graph card](/dashboards/statistics-graph/).
+这些统计数据是新能源仪表盘的部分支撑，但它们也可以用于其他任何用途：隆重推出 Lovelace [统计图表卡片](/dashboards/statistics-graph/)。
 
 <p class='img'>
 <img src='/images/blog/2021-08/statistics-graph.png' alt='Screenshot of the new Lovelace statistics graph card'>
-Screenshot of the new Lovelace statistics graph card.
+全新 Lovelace 统计图表卡片的截图。
 </p>
 
-This card can make beautiful graphs, allowing you to make graphs for any of
-your stored long-term statistical data. It can render as a line or bar chart.
-Bars are suited for `metered` entities that have a summed value. Lines are
-perfect to display the `mean`, `min` and `max` of the entity.
+这张卡片可以制作漂亮的图表，让你能够为任何存储的长期统计数据制作图表。它可以渲染为折线图或柱状图。柱状图适合具有累加值的 `metered` 实体。折线图则非常适合展示实体的 `mean`、`min` 和 `max`。
 
-The support for long-term statistics is limited at this moment. We are
-expecting to open it up for more measurements in the upcoming releases while
-more integrations are adding support for these new measurement types.
+目前对长期统计数据的支持还比较有限。我们预计在接下来的版本中将其开放给更多的测量类型，同时会有更多集成添加对这些新测量类型的支持。
 
-## Sidebar view
+## 侧边栏视图
 
-The default layout you see in Lovelace (which we generally all use), is called
-the "masonry" layout. We also have a panel view/layout that stretches a single
-card to the whole view. This release brings in a brand new view layout: Sidebar.
+你在 Lovelace 中看到的默认布局（我们通常都在用的）叫做"masonry"布局。我们还有一个面板视图/布局，可以将单个卡片拉伸至整个视图。这个版本带来了一个全新的视图布局：侧边栏（Sidebar）。
 
-This new sidebar view has two columns, a wide one and a small one on the right.
-It is perfect for displaying larger cards like graphs (like that nice new
-statistics graph card), or maps. While having some additional smaller cards
-with information on the side.
+这个新的侧边栏视图有两列，一列较宽，右侧一列较窄。它非常适合展示较大的卡片，比如图表（比如那张漂亮的新统计图表卡片）或地图，同时可以在旁边放置一些额外的较小信息卡片。
 
-The new Energy dashboard uses this new view layout, but of course, made
-available for use in other Lovelace dashboards as well.
+新的能源仪表盘就使用了这个新的视图布局，当然，它也可以在其他 Lovelace 仪表盘中使用。
 
 <p class='img'>
 <img src='/images/blog/2021-08/sidebar-view.png' alt='Screenshot of new Lovelace sidebar view layout'>
-Screenshot of new Lovelace sidebar view layout.
+全新 Lovelace 侧边栏视图布局的截图。
 </p>
 
-## Gauge card now has needle mode
+## 仪表盘卡片新增指针模式
 
-A nice little addition to the Lovelace gauge card: Needle mode!
+Lovelace 仪表盘卡片的一个不错的小更新：指针模式！
 
-Instead of showing a value and filling it partially, in needle mode, it will
-show the full gauge but point out the value with a needle. And, if you add
-severity to your gauge card configuration, it will always be shown.
+在指针模式下，不再显示数值并部分填充，而是显示完整的仪表盘，并用指针指出数值。而且，如果你在仪表盘卡片配置中添加了严重程度（severity），它将始终显示。
 
 <p class='img'>
 <img src='/images/blog/2021-08/gauge-needle.png' alt='Screenshot of the Gauge card in needle mode with severity configured'>
-Screenshot of the Gauge card in needle mode with severity configured.
+配置了严重程度的指针模式仪表盘卡片截图。
 </p>
 
-These settings are available straight from the Lovelace UI editor; More
-information and examples can be found in the [Gauge card documentation](/dashboards/gauge/).
+这些设置可以直接在 Lovelace UI 编辑器中使用；更多信息 and 示例请参阅[仪表盘卡片文档](/dashboards/gauge/)。
 
-## Currency core setting
+## 货币核心设置
 
-To support the display of financial values, we've added a new setting to Home
-Assistant that allows you to define the currency Home Assistant should use
-in cases it relies on your input.
+为了支持金融数值的显示，我们在 Home Assistant 中添加了一个新设置，允许你定义 Home Assistant 在依赖你输入的情况下应使用的货币。
 
-You can find this new currency setting in the general settings of Home Assistant.
+你可以在 Home Assistant 的常规设置中找到这个新的货币设置。
 
 {% my general badge %}
 
-This setting is used for the cost calculation of the new energy features.
+此设置用于新能源功能的成本计算。
 
-## Siren
+## 警报器
 
-The last release, we introduced the [`select` entity](/blog/2021/07/07/release-20217/#new-entity-select),
-this release, we introduce the `siren` entity! 🚨
+上个版本我们介绍了 [`select` 实体](/blog/2021/07/07/release-20217/#new-entity-select)，这个版本我们推出 `siren` 实体！🚨
 
-Thanks to [@raman325] for adding this noisemaker to the family! He also
-implemented the first integration to add support for Sirens: the Z-Wave JS
-integration. So, if you have a Z-Wave enabled Siren, you can now control it.
+感谢 [@raman325] 将这个发声器加入大家庭！他还实现了第一个支持警报器的集成：Z-Wave JS 集成。所以，如果你有一个支持 Z-Wave 的警报器，现在就可以控制它了。
 
-## Locking, Unlocking and Jammed
+## 上锁、解锁和卡住
 
-Locks in Home Assistant can be a little bit smarter as of today, thanks
-to [@bdraco]. Besides the locked & unlocked states, support for locking,
-unlocking and jammed has been added.
+从今天起，得益于 [@bdraco]，Home Assistant 中的锁可以更智能一些了。除了已上锁和已解锁状态之外，还新增了对上锁中、解锁中和卡住状态的支持。
 
-Support for these new states has been added to the August, HomeKit Controller
-and template integrations. Additionally, HomeKit, Alexa and Google Assistant
-have been made compatible and aware for these states as well.
+August、HomeKit Controller 和模板集成已添加对这些新状态的支持。此外，HomeKit、Alexa 和 Google Assistant 也已兼容并感知这些状态。
 
-## Scripts/Automations/Templates
+## 脚本/自动化/模板
 
-Some new features landed for script, automations and templates this release.
+这个版本为脚本、自动化和模板带来了一些新功能。
 
 ### This
 
-When an automation or script is triggered to run, a new variable is available:
-`this`. This variable contains the [state object](/docs/configuration/state_object/)
-of the automation or script running and allows you to access information about
-the automation directly. Thanks, [@r-t-s]!
+当自动化或脚本被触发运行时，会有一个新变量可用：`this`。这个变量包含正在运行的自动化或脚本的[状态对象](/docs/configuration/state_object/)，让你可以直接访问有关该自动化的信息。感谢 [@r-t-s]！
 
-### Device template functions
+### 设备模板函数
 
-If you like to write YAML automations manually, are using templates, and require
-device IDs or device information, than you know those IDs are hard to find and
-the device information is not available at all.
+如果你喜欢手动编写 YAML 自动化、使用模板，并且需要设备 ID 或设备信息，那么你一定知道这些 ID 很难找到，而设备信息则完全无法获取。
 
-[@raman325] added some new template functions that can be helpful when working
-with devices.
+[@raman325] 添加了一些在处理设备时非常有用的新模板函数。
 
-- `device_entities(device_id)` returns a list of entities associated
-  with a given device ID (can also be used as a filter).
-- `device_attr(device_or_entity_id, attr_name)` returns the value of `attr_name`
-  for the given device ID or entity ID.
-- `is_device_attr(device_or_entity_id, attr_name, attr_value)` returns whether
-  the value of `attr_name` for the given device ID or entity ID matches `attr_value`.
-- `device_id(entity_id)` returns the device ID for a given entity ID
-  (can also be used as a filter).
+- `device_entities(device_id)` 返回与给定设备 ID 关联的实体列表（也可以用作过滤器）。
+- `device_attr(device_or_entity_id, attr_name)` 返回给定设备 ID 或实体 ID 的 `attr_name` 值。
+- `is_device_attr(device_or_entity_id, attr_name, attr_value)` 返回给定设备 ID 或实体 ID 的 `attr_name` 值是否与 `attr_value` 匹配。
+- `device_id(entity_id)` 返回给定实体 ID 的设备 ID（也可以用作过滤器）。
 
-Thanks for these powerful new features!
+感谢这些强大的新功能！
 
-## Other noteworthy changes
+## 其他值得注意的变更
 
-There is much more juice in this release; here are some of the other
-noteworthy changes this release:
+这个版本还有很多精彩内容；以下是本版本中其他一些值得注意的变更：
 
-- Thanks to [@firstof9], Z-Wave JS now has support for transitions with lights!
-- More Z-Wave JS improvements by [@raman325]. He added support for device
-  triggers and conditions. Thanks!
-- You can now assign a unique ID to light, cover and media player groups,
-  allowing you to manage them from the Home Assistant frontend and assign
-  them to an area!
-- The motionEye integration now has support for motion detection, thanks [@dermotduffy]
-- ZHA can now work with Formaldehyde and VOC level sensors, thanks [@Adminiuga]
-- [@posixx] added a new feature for integration that provide alarm panels;
-  those integrations can now update to support Vacation mode!
-- Rainbird now has a service to change the rain delay, thanks [@Kr0llx]!
-- If you are using BMW Connected Drive, [@EddyK69] added a lot of trip sensors.
-- Sonos snapshots now behave, are more robust and work as expected. Additionally,
-  support for controlling crossfade has been added, thanks [@jjlawren]!
-- WLED now supports controlling the new playlists features introduced in WLED 0.13.
-- [@farmio] added support for KNX lights that use HS-colors, thanks!
-- And [@joncar] added support for transitions to LiteJet lights, awesome!
-- If you have MFA on your Tesla account, thanks to [@BreakingBread0],
-  the integration now supports that.
-- When using the Netatmo integration, you can now control the schedule it
-  should be using with a select entity. Thanks, [@cgtobi]!
-- [@janiversen] added more data types to modus and added array write to
-  the turn on/off capabilities of Modbus switches, fans and lights.
-- Advantage Air now has temperature sensors for each zone, thanks [@Bre77]!
-- Gree Climate now has switches to support more modes, thanks to [@cmroche]!
-- You can now remove holidays from the workday sensor by name instead of
-  date. This is useful for holidays they don't have a fixed date each year.
-  Thanks [@matthewgottlieb]!
-- HomeKit will not auto-recreated TVs when sources are out of sync. One thinsg
-  less to worry about, thanks [@bdraco]
-- [@jbouwh] has drastically reworked and extended the Humidifier support for
-  the Xiaomi Miio integration. Amazing job!
+- 感谢 [@firstof9]，Z-Wave JS 现在支持灯光的过渡效果了！
+- [@raman325] 带来了更多 Z-Wave JS 改进。他添加了对设备触发器和条件的支持。谢谢！
+- 你现在可以为灯光、窗帘和媒体播放器分组分配唯一 ID，从而可以在 Home Assistant 前端管理它们，并将它们分配到某个区域！
+- motionEye 集成现在支持移动侦测了，感谢 [@dermotduffy]
+- ZHA 现在可以与甲醛和 VOC 水平传感器配合使用了，感谢 [@Adminiuga]
+- [@posixx] 为提供警报面板的集成添加了新功能；这些集成现在可以更新以支持度假模式！
+- Rainbird 现在有一个可以更改降雨延迟的服务了，感谢 [@Kr0llx]！
+- 如果你使用 BMW Connected Drive，[@EddyK69] 添加了很多行程传感器。
+- Sonos 快照现在表现正常、更加健壮并按预期工作。此外，还添加了对交叉淡入淡出控制的支持，感谢 [@jjlawren]！
+- WLED 现在支持控制 WLED 0.13 中引入的新播放列表功能。
+- [@farmio] 添加了对使用 HS 颜色的 KNX 灯光的支持，谢谢！
+- [@joncar] 为 LiteJet 灯光添加了过渡效果支持，太棒了！
+- 如果你的 Tesla 账户启用了 MFA，得益于 [@BreakingBread0]，该集成现在已支持。
+- 使用 Netatmo 集成时，你现在可以通过一个 select 实体来控制它应使用的日程。感谢 [@cgtobi]！
+- [@janiversen] 为 modus 添加了更多数据类型，并为 Modbus 开关、风扇和灯光的开启/关闭功能添加了数组写入。
+- Advantage Air 现在为每个区域都提供了温度传感器，感谢 [@Bre77]！
+- Gree Climate 现在有了支持更多模式的开关，感谢 [@cmroche]！
+- 你现在可以按名称而不是日期从工作日传感器中移除节假日。这对于没有固定日期的节假日非常有用。感谢 [@matthewgottlieb]！
+- 当源不同步时，HomeKit 将不再自动重新创建电视。少了一件需要担心的事，感谢 [@bdraco]
+- [@jbouwh] 大幅重构并扩展了 Xiaomi Miio 集成的加湿器支持。干得漂亮！
 
-## New Integrations
+## 新集成
 
-We welcome the following new integrations this release:
+我们欢迎本版本中以下新集成的加入：
 
-- [Adax][adax docs], added by [@Danielhiversen]
-- [Energy][energy docs], added by the Home Assistant Core team
-- [Flipr][flipr docs], added by [@cnico]
-- [Generic Hygrostat][generic_hygrostat docs], added by [@Shulyaka]
-- [Prosegur][prosegur docs], added by [@dgomes]
-- [Siren][siren docs], added by [@raman325]
-- [YouLess][youless docs], added by [@gjong]
-- [Renault][renault docs], added by [@epenet]
+- [Adax][adax docs]，由 [@Danielhiversen] 添加
+- [Energy][energy docs]，由 Home Assistant Core 团队添加
+- [Flipr][flipr docs]，由 [@cnico] 添加
+- [Generic Hygrostat][generic_hygrostat docs]，由 [@Shulyaka] 添加
+- [Prosegur][prosegur docs]，由 [@dgomes] 添加
+- [Siren][siren docs]，由 [@raman325] 添加
+- [YouLess][youless docs]，由 [@gjong] 添加
+- [Renault][renault docs]，由 [@epenet] 添加
 
-## New Platforms
+## 新平台
 
-The following integration got support for a new platform:
+以下集成获得了对新平台的支持：
 
-- [Belkin WeMo][wemo docs] added sensors for energy usage. Added by [@esev]
-- [Freedompro][freedompro docs] now supports binary sensors, sensors, switches, locks, covers, climate and fans! Added by [@stefano055415]
-- [GIOŚ][gios docs] now has sensors for replacing the air quality platform, added by [@bieniu]
-- [Goal Zero Yeti][goalzero docs], added sensors that provide a lot of information, added by [@tkdrob]
-- [Itho Daalderop Spider][spider docs], added sensors for energy usages. Added by [@peternijssen]
-- [Mill][mill docs], added support for sensors for its energy consumption, added by [@Danielhiversen]
-- [motionEye][motioneye docs] now exposes switches, added by [@dermotduffy]
-- [TP-Link Kasa Smart][tplink docs] added sensors for energy usage. Added by [@mib1185]
-- [Velux][velux docs] now supports lights, added by [@bramstroker]
-- [Z-Wave JS][zwave_js docs] now supports sirens, added by [@raman325]
+- [Belkin WeMo][wemo docs] 添加了能源使用传感器。由 [@esev] 添加
+- [Freedompro][freedompro docs] 现在支持二进制传感器、传感器、开关、锁、窗帘、空调和风扇！由 [@stefano055415] 添加
+- [GIOŚ][gios docs] 现在有了用于替代空气质量平台的传感器，由 [@bieniu] 添加
+- [Goal Zero Yeti][goalzero docs] 添加了提供大量信息的传感器，由 [@tkdrob] 添加
+- [Itho Daalderop Spider][spider docs] 添加了能源使用传感器。由 [@peternijssen] 添加
+- [Mill][mill docs] 添加了对其能耗传感器的支持，由 [@Danielhiversen] 添加
+- [motionEye][motioneye docs] 现在公开了开关，由 [@dermotduffy] 添加
+- [TP-Link Kasa Smart][tplink docs] 添加了能源使用传感器。由 [@mib1185] 添加
+- [Velux][velux docs] 现在支持灯光，由 [@bramstroker] 添加
+- [Z-Wave JS][zwave_js docs] 现在支持警报器，由 [@raman325] 添加
 
-## Integrations now available to set up from the UI
+## 现在可以从 UI 设置的集成
 
-The following integrations are now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 进行设置：
 
-- [CO2 Signal][co2signal docs], done by [@Danielhiversen]
-- [Honeywell Total Connect Comfort (US)][honeywell docs], done by [@rdfurman]
-- [Notifications for Android TV / Fire TV][nfandroidtv docs], done by [@tkdrob]
-- [Switcher][switcher_kis docs], done by [@thecode]
-- [Yale Smart Living][yale_smart_alarm docs], done by [@gjohansson-ST]
+- [CO2 Signal][co2signal docs]，由 [@Danielhiversen] 完成
+- [Honeywell Total Connect Comfort (US)][honeywell docs]，由 [@rdfurman] 完成
+- [Notifications for Android TV / Fire TV][nfandroidtv docs]，由 [@tkdrob] 完成
+- [Switcher][switcher_kis docs]，由 [@thecode] 完成
+- [Yale Smart Living][yale_smart_alarm docs]，由 [@gjohansson-ST] 完成
 
-## Release 2021.8.1 - August 4
+## 2021.8.1 版本 - 8 月 4 日
 
-- Fix Panasonic Viera TV going unavailable when turned off ([@Hyralex] - [#53788]) ([panasonic_viera docs])
-- Add temporary fix to modbus to solve upstream problem ([@janiversen] - [#53857]) ([modbus docs])
-- Fix attr_unit_of_measurement in update of apcupsd entity ([@mib1185] - [#53947]) ([apcupsd docs])
-- Fix coordinator not defined in yale_smart_alarm ([@gjohansson-ST] - [#53973]) ([yale_smart_alarm docs])
-- Fix divider for Fritz sensors ([@chemelli74] - [#53980]) ([fritz docs])
-- Fix empty sonos_group entity attribute on startup ([@jjlawren] - [#53985]) ([sonos docs])
-- Update frontend to 20210804.0 ([@bramkragten] - [#53997]) ([frontend docs])
+- 修复 Panasonic Viera 电视关闭后变为不可用的问题 ([@Hyralex] - [#53788]) ([panasonic_viera docs])
+- 为 modbus 添加临时修复以解决上游问题 ([@janiversen] - [#53857]) ([modbus docs])
+- 修复 apcupsd 实体更新中的 attr_unit_of_measurement ([@mib1185] - [#53947]) ([apcupsd docs])
+- 修复 yale_smart_alarm 中未定义 coordinator 的问题 ([@gjohansson-ST] - [#53973]) ([yale_smart_alarm docs])
+- 修复 Fritz 传感器的分隔符 ([@chemelli74] - [#53980]) ([fritz docs])
+- 修复启动时 sonos_group 实体属性为空的问题 ([@jjlawren] - [#53985]) ([sonos docs])
+- 将前端更新至 20210804.0 ([@bramkragten] - [#53997]) ([frontend docs])
 
 [#53788]: https://github.com/home-assistant/core/pull/53788
 [#53857]: https://github.com/home-assistant/core/pull/53857
@@ -342,17 +265,17 @@ The following integrations are now available via the Home Assistant UI:
 [sonos docs]: /integrations/sonos/
 [yale_smart_alarm docs]: /integrations/yale_smart_alarm/
 
-## Release 2021.8.2 - August 5
+## 2021.8.2 版本 - 8 月 5 日
 
-- Bump pylitterbot to 2021.8.0 ([@natekspencer] - [#54000]) ([litterrobot docs])
-- Add missing device class to SAJ energy sensors ([@frenck] - [#54048]) ([saj docs])
-- Handle empty software version when setting up HomeKit ([@bdraco] - [#54068]) ([homekit docs])
-- Bump up ZHA dependencies ([@puddly] - [#54079]) ([zha docs])
-- Packages to support config platforms ([@balloob] - [#54085]) ([automation docs]) ([script docs]) ([template docs])
-- Fix Shelly last_reset ([@thecode] - [#54101]) ([shelly docs])
-- Two fixes ([@chemelli74] - [#54102]) ([fritz docs])
-- Increase time before scene and script HomeKit entities are reset ([@bdraco] - [#54105]) ([homekit docs])
-- Bump zeroconf to 0.33.3 ([@bdraco] - [#54108]) ([zeroconf docs])
+- 将 pylitterbot 升级至 2021.8.0 ([@natekspencer] - [#54000]) ([litterrobot docs])
+- 为 SAJ 能源传感器添加缺失的设备类别 ([@frenck] - [#54048]) ([saj docs])
+- 设置 HomeKit 时处理空的软件版本 ([@bdraco] - [#54068]) ([homekit docs])
+- 升级 ZHA 依赖 ([@puddly] - [#54079]) ([zha docs])
+- 添加支持配置平台的包 ([@balloob] - [#54085]) ([automation docs]) ([script docs]) ([template docs])
+- 修复 Shelly last_reset ([@thecode] - [#54101]) ([shelly docs])
+- 两项修复 ([@chemelli74] - [#54102]) ([fritz docs])
+- 延长场景和脚本 HomeKit 实体重置前的时间 ([@bdraco] - [#54105]) ([homekit docs])
+- 将 zeroconf 升级至 0.33.3 ([@bdraco] - [#54108]) ([zeroconf docs])
 
 [#54000]: https://github.com/home-assistant/core/pull/54000
 [#54048]: https://github.com/home-assistant/core/pull/54048
@@ -381,13 +304,12 @@ The following integrations are now available via the Home Assistant UI:
 [zeroconf docs]: /integrations/zeroconf/
 [zha docs]: /integrations/zha/
 
-## Release 2021.8.3 - August 6
-
-- Gracefully handle additional GSM errors ([@ocalvo] - [#54114]) ([sms docs])
-- Handle software version being None when setting up HomeKit accessories ([@nzapponi] - [#54130]) ([homekit docs])
-- Fix sensor PLATFORM_SCHEMA for ebox and enphase_envoy ([@mib1185] - [#54142]) ([enphase_envoy docs])
-- Fetch interface index from network integration instead of socket.if_nametoindex in zeroconf ([@bdraco] - [#54152]) ([zeroconf docs]) ([network docs])
-- Bump zeroconf to 0.33.4 to ensure zeroconf can startup when ipv6 is disabled ([@bdraco] - [#54165]) ([zeroconf docs])
+## 2021.8.3 版本 - 8 月 6 日
+- 优雅地处理额外的 GSM 错误（[@ocalvo] - [#54114]）（[sms docs]）
+- 在设置 HomeKit 配件时处理软件版本为 None 的情况（[@nzapponi] - [#54130]）（[homekit docs]）
+- 修复 ebox 和 enphase_envoy 的传感器 PLATFORM_SCHEMA（[@mib1185] - [#54142]）（[enphase_envoy docs]）
+- 在 zeroconf 中改为从 network 集成获取接口索引，而不是使用 socket.if_nametoindex（[@bdraco] - [#54152]）（[zeroconf docs]）（[network docs]）
+- 将 zeroconf 升级到 0.33.4，以确保在禁用 IPv6 时 zeroconf 能够启动（[@bdraco] - [#54165]）（[zeroconf docs]）
 
 [#54114]: https://github.com/home-assistant/core/pull/54114
 [#54130]: https://github.com/home-assistant/core/pull/54130
@@ -404,17 +326,17 @@ The following integrations are now available via the Home Assistant UI:
 [sms docs]: /integrations/sms/
 [zeroconf docs]: /integrations/zeroconf/
 
-## Release 2021.8.4 - August 8
+## 2021.8.4 版本 - 8 月 8 日
 
-- Add missing `motor_speed` sensor for Xiaomi Miio humidifier CA1 and CB1 ([@bieniu] - [#54202])
-- Fix update entity prior to adding ([@Trinnik] - [#54015]) ([aladdin_connect docs])
-- Fix androidtv media_image_hash ([@tkdrob] - [#54188]) ([androidtv docs])
-- Solve missing automatic update of struct configuration in modbus ([@janiversen] - [#54193]) ([modbus docs])
-- Update const.py ([@Mk4242] - [#54195]) ([ebusd docs])
-- Add parameter to delay sending of requests in modbus ([@janiversen] - [#54203]) ([modbus docs])
-- Bugfix: Bring back unique IDs for ADS covers after #52488 ([@carstenschroeder] - [#54212]) ([ads docs])
-- Don't block motionEye setup on NoURLAvailableError ([@dermotduffy] - [#54225]) ([motioneye docs])
-- Pin google-cloud-pubsub to an older version ([@allenporter] - [#54239])
+- 为 Xiaomi Miio 加湿器 CA1 和 CB1 添加缺失的 `motor_speed` 传感器（[@bieniu] - [#54202]）
+- 修复在添加之前更新实体的问题（[@Trinnik] - [#54015]）（[aladdin_connect docs]）
+- 修复 androidtv 的 media_image_hash（[@tkdrob] - [#54188]）（[androidtv docs]）
+- 解决 modbus 中 struct 配置缺少自动更新的问题（[@janiversen] - [#54193]）（[modbus docs]）
+- 更新 const.py（[@Mk4242] - [#54195]）（[ebusd docs]）
+- 添加参数以延迟 modbus 中请求的发送（[@janiversen] - [#54203]）（[modbus docs]）
+- Bugfix：在 #52488 之后恢复 ADS 窗帘的唯一 ID（[@carstenschroeder] - [#54212]）（[ads docs]）
+- 不让 motionEye 的设置因 NoURLAvailableError 而阻塞（[@dermotduffy] - [#54225]）（[motioneye docs]）
+- 将 google-cloud-pubsub 固定到较旧的版本（[@allenporter] - [#54239]）
 
 [#54015]: https://github.com/home-assistant/core/pull/54015
 [#54188]: https://github.com/home-assistant/core/pull/54188
@@ -440,29 +362,29 @@ The following integrations are now available via the Home Assistant UI:
 [modbus docs]: https://www.home-assistant.io/integrations/modbus/
 [motioneye docs]: https://www.home-assistant.io/integrations/motioneye/
 
-## Release 2021.8.5 - August 9
+## 2021.8.5 版本 - 8 月 9 日
 
-- Fix camera state and attributes for agent_dvr ([@tkdrob] - [#54049]) ([agent_dvr docs])
-- Force an attempted subscribe on speaker reboot ([@geuben] - [#54100]) ([sonos docs])
-- Fix login to BMW services for rest_of_world and north_america ([@rikroe] - [#54261]) ([bmw_connected_drive docs])
-- Always set interfaces explicitly when IPv6 is present ([@bdraco] - [#54268]) ([zeroconf docs])
-- Fix atom integration for long term statistics ([@ZeGuigui] - [#54285]) ([atome docs])
-- Use correct state attribute for alarmdecoder binary sensor ([@tkdrob] - [#54286]) ([alarmdecoder docs])
-- Bump soco to 0.23.3 ([@jjlawren] - [#54288]) ([sonos docs])
-- Fix ondilo_ico name attribute ([@cdce8p] - [#54290]) ([ondilo_ico docs])
-- Bump zeroconf to 0.34.3 ([@bdraco] - [#54294]) ([zeroconf docs])
-- Ensure hunterdouglas_powerview model type is a string ([@bdraco] - [#54299]) ([hunterdouglas_powerview docs])
-- Remove zwave_js transition on individual color channels ([@firstof9] - [#54303]) ([zwave_js docs])
-- Restores unit_of_measurement ([@dgomes] - [#54335]) ([integration docs])
-- Fix xiaomi air fresh fan preset modes ([@jbouwh] - [#54342]) ([xiaomi_miio docs])
-- Update frontend to 20210809.0 ([@bramkragten] - [#54350]) ([frontend docs])
-- Fix Xiaomi-miio turn fan on with speed, percentage or preset ([@jbouwh] - [#54353]) ([xiaomi_miio docs])
-- Fix aqualogic state attribute update ([@dailow] - [#54354]) ([aqualogic docs])
-- Cast SimpliSafe version number as a string in device info ([@bachya] - [#54356]) ([simplisafe docs])
-- Do not process forwarded for headers for cloud requests ([@balloob] - [#54364]) ([http docs]) ([cloud docs])
-- Revert "Use entity class attributes for Bluesound (#53033)" ([@balloob] - [#54365]) ([bluesound docs])
-- Update Climacell rate limit ([@raman325] - [#54373]) ([climacell docs])
-- Fix race condition in Advantage Air ([@Bre77] - [#53439]) ([advantage_air docs])
+- 修复 agent_dvr 的摄像头状态和属性（[@tkdrob] - [#54049]）（[agent_dvr docs]）
+- 在音箱重启时强制尝试订阅（[@geuben] - [#54100]）（[sonos docs]）
+- 修复 rest_of_world 和 north_america 登录 BMW 服务的问题（[@rikroe] - [#54261]）（[bmw_connected_drive docs]）
+- 当存在 IPv6 时始终显式设置接口（[@bdraco] - [#54268]）（[zeroconf docs]）
+- 修复 atom 集成的长期统计信息（[@ZeGuigui] - [#54285]）（[atome docs]）
+- 为 alarmdecoder 二进制传感器使用正确的状态属性（[@tkdrob] - [#54286]）（[alarmdecoder docs]）
+- 将 soco 升级到 0.23.3（[@jjlawren] - [#54288]）（[sonos docs]）
+- 修复 ondilo_ico 的名称属性（[@cdce8p] - [#54290]）（[ondilo_ico docs]）
+- 将 zeroconf 升级到 0.34.3（[@bdraco] - [#54294]）（[zeroconf docs]）
+- 确保 hunterdouglas_powerview 的型号类型为字符串（[@bdraco] - [#54299]）（[hunterdouglas_powerview docs]）
+- 移除 zwave_js 在单个颜色通道上的过渡（[@firstof9] - [#54303]）（[zwave_js docs]）
+- 恢复 unit_of_measurement（[@dgomes] - [#54335]）（[integration docs]）
+- 修复小米新风风扇的预设模式（[@jbouwh] - [#54342]）（[xiaomi_miio docs]）
+- 将前端更新到 20210809.0（[@bramkragten] - [#54350]）（[frontend docs]）
+- 修复 Xiaomi-miio 以速度、百分比或预设模式打开风扇的问题（[@jbouwh] - [#54353]）（[xiaomi_miio docs]）
+- 修复 aqualogic 状态属性更新（[@dailow] - [#54354]）（[aqualogic docs]）
+- 在设备信息中将 SimpliSafe 版本号转换为字符串（[@bachya] - [#54356]）（[simplisafe docs]）
+- 不为云端请求处理 forwarded for 头（[@balloob] - [#54364]）（[http docs]）（[cloud docs]）
+- 回退"为 Bluesound 使用实体类属性（#53033）"（[@balloob] - [#54365]）（[bluesound docs]）
+- 更新 Climacell 速率限制（[@raman325] - [#54373]）（[climacell docs]）
+- 修复 Advantage Air 中的竞态条件（[@Bre77] - [#53439]）（[advantage_air docs]）
 
 [#53439]: https://github.com/home-assistant/core/pull/53439
 [#54049]: https://github.com/home-assistant/core/pull/54049
@@ -521,13 +443,13 @@ The following integrations are now available via the Home Assistant UI:
 [zeroconf docs]: /integrations/zeroconf/
 [zwave_js docs]: /integrations/zwave_js/
 
-## Release 2021.8.6 - August 10
+## 2021.8.6 版本 - 8 月 10 日
 
-- Handle CO2Signal response value being None ([@balloob] - [#54377]) ([co2signal docs])
-- Fix Canary sensor state ([@ludeeus] - [#54380]) ([canary docs])
-- Re-add Tibber notify service name ([@Danielhiversen] - [#54401]) ([tibber docs])
-- Bump hass_nabucasa to 0.46.0 ([@balloob] - [#54421]) ([cloud docs])
-- Bump pyopenuv to 2.1.0 ([@bachya] - [#54436]) ([openuv docs])
+- 处理 CO2Signal 响应值为 None 的情况（[@balloob] - [#54377]）（[co2signal docs]）
+- 修复 Canary 传感器状态（[@ludeeus] - [#54380]）（[canary docs]）
+- 重新添加 Tibber 通知服务名称（[@Danielhiversen] - [#54401]）（[tibber docs]）
+- 将 hass_nabucasa 升级到 0.46.0（[@balloob] - [#54421]）（[cloud docs]）
+- 将 pyopenuv 升级到 2.1.0（[@bachya] - [#54436]）（[openuv docs]）
 
 [#54377]: https://github.com/home-assistant/core/pull/54377
 [#54380]: https://github.com/home-assistant/core/pull/54380
@@ -544,26 +466,26 @@ The following integrations are now available via the Home Assistant UI:
 [openuv docs]: /integrations/openuv/
 [tibber docs]: /integrations/tibber/
 
-## Release 2021.8.7 - August 15
+## 2021.8.7 版本 - 8 月 15 日
 
-- Use pycarwings2 2.11 ([@filcole] - [#54424]) ([nissan_leaf docs])
-- Fix Huawei LTE entity state updating ([@scop] - [#54447]) ([huawei_lte docs])
-- Strip attributes whitespace in universal media_player ([@0xFelix] - [#54451]) ([universal docs])
-- Bump notifications-android-tv to 0.1.3 ([@tkdrob] - [#54462]) ([nfandroidtv docs])
-- Updates to bump MyQ to 3.1.2 ([@ehendrix23] - [#54488]) ([myq docs])
-- Add missing PRESSURE_BAR conversion ([@Danielhiversen] - [#54497])
-- Treat temporary errors as warnings for Tesla ([@alandtse] - [#54515]) ([tesla docs])
-- Fix attributes not showing after using entity class attributes ([@gerard33] - [#54558]) ([bmw_connected_drive docs])
-- Upgrade qnapstats library to 0.4.0 ([@colinodell] - [#54571]) ([qnap docs])
-- Fix bug in ambiclimate ([@Danielhiversen] - [#54579]) ([ambiclimate docs])
-- Fix Tibber last reset ([@Danielhiversen] - [#54582]) ([tibber docs])
-- Adax, update requirements ([@Danielhiversen] - [#54587]) ([adax docs])
-- Clamp color temperature to supported range in ESPHome light ([@oxan] - [#54595]) ([esphome docs])
-- Bump zeroconf to 0.35.0 ([@bdraco] - [#54604]) ([zeroconf docs])
-- Bump py-synologydsm-api to 1.0.4 ([@mib1185] - [#54610]) ([synology_dsm docs])
-- Guard partial upgrade ([@balloob] - [#54617]) ([http docs])
-- Solve switch/verify register type convert problem in modbus ([@janiversen] - [#54645]) ([modbus docs])
-- Send color_brightness to ESPHome devices on 1.20 (pre-color_mode) ([@jesserockz] - [#54670]) ([esphome docs])
+- 使用 pycarwings2 2.11（[@filcole] - [#54424]）（[nissan_leaf docs]）
+- 修复 Huawei LTE 实体状态更新（[@scop] - [#54447]）（[huawei_lte docs]）
+- 在 universal media_player 中去除属性中的空白字符（[@0xFelix] - [#54451]）（[universal docs]）
+- 将 notifications-android-tv 升级到 0.1.3（[@tkdrob] - [#54462]）（[nfandroidtv docs]）
+- 更新以将 MyQ 升级到 3.1.2（[@ehendrix23] - [#54488]）（[myq docs]）
+- 添加缺失的 PRESSURE_BAR 转换（[@Danielhiversen] - [#54497]）
+- 将 Tesla 的临时错误视为警告（[@alandtse] - [#54515]）（[tesla docs]）
+- 修复使用实体类属性后属性不显示的问题（[@gerard33] - [#54558]）（[bmw_connected_drive docs]）
+- 将 qnapstats 库升级到 0.4.0（[@colinodell] - [#54571]）（[qnap docs]）
+- 修复 ambiclimate 中的 bug（[@Danielhiversen] - [#54579]）（[ambiclimate docs]）
+- 修复 Tibber 的上次重置（[@Danielhiversen] - [#54582]）（[tibber docs]）
+- Adax，更新依赖要求（[@Danielhiversen] - [#54587]）（[adax docs]）
+- 在 ESPHome 灯光中将色温限制在支持的范围内（[@oxan] - [#54595]）（[esphome docs]）
+- 将 zeroconf 升级到 0.35.0（[@bdraco] - [#54604]）（[zeroconf docs]）
+- 将 py-synologydsm-api 升级到 1.0.4（[@mib1185] - [#54610]）（[synology_dsm docs]）
+- 防护部分升级（[@balloob] - [#54617]）（[http docs]）
+- 解决 modbus 中开关/验证寄存器类型转换的问题（[@janiversen] - [#54645]）（[modbus docs]）
+- 向运行 1.20（color_mode 之前）的 ESPHome 设备发送 color_brightness（[@jesserockz] - [#54670]）（[esphome docs]）
 
 [#54424]: https://github.com/home-assistant/core/pull/54424
 [#54447]: https://github.com/home-assistant/core/pull/54447
@@ -615,14 +537,14 @@ The following integrations are now available via the Home Assistant UI:
 [universal docs]: /integrations/universal/
 [zeroconf docs]: /integrations/zeroconf/
 
-## Release 2021.8.8 - August 18
+## 2021.8.8 版本 - 8 月 18 日
 
-- Fix TPLink emeter reset not updating ([@TomBrien] - [#54848]) ([tplink docs])
-- Fix tplink doing I/O in event loop and optimize ([@rytilahti] - [#54570]) ([tplink docs])
-- Fix 'in' comparisons vesync light ([@cdce8p] - [#54614]) ([vesync docs])
-- Update PyMetEireann to 2021.8.0 ([@DylanGore] - [#54693]) ([met_eireann docs])
-- Fix BMW remote services in rest_of_world & north_america ([@rikroe] - [#54726]) ([bmw_connected_drive docs])
-- Fix HomeKit cover creation with tilt position, open/close, no set position ([@bdraco] - [#54727]) ([homekit docs])
+- 修复 TPLink emeter 重置不更新的问题（[@TomBrien] - [#54848]）（[tplink docs]）
+- 修复 tplink 在事件循环中进行 I/O 并进行优化（[@rytilahti] - [#54570]）（[tplink docs]）
+- 修复 vesync 灯光中 'in' 比较的问题（[@cdce8p] - [#54614]）（[vesync docs]）
+- 将 PyMetEireann 更新到 2021.8.0（[@DylanGore] - [#54693]）（[met_eireann docs]）
+- 修复 rest_of_world 和 north_america 的 BMW 远程服务（[@rikroe] - [#54726]）（[bmw_connected_drive docs]）
+- 修复带倾斜位置、打开/关闭、无设置位置的 HomeKit 窗帘创建（[@bdraco] - [#54727]）（[homekit docs]）
 
 [#54570]: https://github.com/home-assistant/core/pull/54570
 [#54614]: https://github.com/home-assistant/core/pull/54614
@@ -642,47 +564,41 @@ The following integrations are now available via the Home Assistant UI:
 [tplink docs]: /integrations/tplink/
 [vesync docs]: /integrations/vesync/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/core/issues). Make sure to fill in all fields of the issue template.
+遇到了此版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-Below is a listing of the breaking change for this release, per subject or
-integration. Click on one of those to read more about the breaking change
-for that specific item.
+以下是此版本中按主题或集成列出的破坏性变更。点击其中一项可阅读有关该特定项目破坏性变更的更多信息。
 
 {% details "Abode" %}
 
-The previously deprecated YAML configuration of the Abode integration has been removed.
+Abode 集成中先前已弃用的 YAML 配置已被移除。
 
-Abode is now configured via the UI, any existing YAML configuration has been imported
-in previous releases and can now be safely removed from your YAML configuration files.
+Abode 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#52357]) ([abode docs])
+（[@frenck] - [#52357]）（[abode docs]）
 
 {% enddetails %}
 
 {% details "AirVisual" %}
 
-The Air Quality platform has been marked as deprecated, therefore the
-`air_quality` entity has been removed and replaced with `sensor` entities.
+空气质量平台已被标记为弃用，因此 `air_quality` 实体已被移除，并替换为 `sensor` 实体。
 
-If you used the `air_quality` entity in your automations, scripts or Lovelace
-dashboards, you'll need to update your configuration to match this change.
+如果您在自动化、脚本或 Lovelace 仪表盘中使用了 `air_quality` 实体，则需要更新您的配置以匹配此变更。
 
-([@bachya] - [#52349]) ([airvisual docs])
+（[@bachya] - [#52349]）（[airvisual docs]）
 
 ----
 
-States for the "Pollutant Level" and "Main Pollutant" entities have changed;
-automations that depended on the old states will need to be updated.
+"污染物级别"和"主要污染物"实体的状态已更改；依赖旧状态的自动化将需要更新。
 
-Pollutant Level:
+污染物级别：
 
 - `Good -> good`
 - `Moderate -> moderate`
@@ -691,7 +607,7 @@ Pollutant Level:
 - `Very unhealthy -> very_unhealthy`
 - `Hazardous -> hazardous`
 
-Pollutant Label:
+污染物标签：
 
 - `Carbon Monoxide -> co`
 - `Nitrogen Dioxide -> n2`
@@ -700,60 +616,53 @@ Pollutant Label:
 - `PM2.5 -> p2`
 - `Sulfur Dioxide -> s2`
 
-([@bachya] - [#53133]) ([airvisual docs])
+（[@bachya] - [#53133]）（[airvisual docs]）
 
 {% enddetails %}
 
 {% details "Ambient Weather Station" %}
 
-The previously deprecated YAML configuration of the Ambient Weather Station integration has been removed.
+Ambient Weather Station 集成中先前已弃用的 YAML 配置已被移除。
 
-Ambient Weather Station is now configured via the UI, any existing YAML configuration has been imported
-in previous releases and can now be safely removed from your YAML configuration files.
+Ambient Weather Station 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@bachya] - [#52459]) ([ambient_station docs])
+（[@bachya] - [#52459]）（[ambient_station docs]）
 
 {% enddetails %}
 
 {% details "AVM FRITZ!Box Net Monitor / AVM FRITZ!Box Tools" %}
 
-In order to optimize device load and avoid exhausting available connections,
-`fritz_netmonitor` has been merged into `fritz`.
+为了优化设备负载并避免耗尽可用连接，`fritz_netmonitor` 已合并到 `fritz` 中。
 
-Please remove your YAML existing configuration and configure the new integration.
+请移除您现有的 YAML 配置，并配置新的集成。
 
-([@chemelli74] - [#52264]) ([fritz docs])
+（[@chemelli74] - [#52264]）（[fritz docs]）
 
 ----
 
-The profile switches introduced in the previous release have been removed as
-they where incompatible with the Home Assistant architectural design rules.
+上一版本中引入的配置文件开关已被移除，因为它们与 Home Assistant 的架构设计规则不兼容。
 
-Instead, you can now block every device connected individually.
+取而代之的是，您现在可以单独阻止每个已连接的设备。
 
-([@AaronDavidSchneider] - [#52721]) ([fritz docs])
+（[@AaronDavidSchneider] - [#52721]）（[fritz docs]）
 
 {% enddetails %}
 
 {% details "AVM FRITZ!SmartHome" %}
 
-The power and energy attributes from switch entities have been removed and
-replaced by sensors.
+开关实体中的功率和能耗属性已被移除，并由传感器取代。
 
-If you relied on these attributes in your automations, scripts or Lovelace
-dashboards, you'll need to update your configuration to match this change.
+如果您在自动化、脚本或 Lovelace 仪表盘中依赖这些属性，则需要更新您的配置以匹配此变更。
 
-([@mib1185] - [#52562]) ([fritzbox docs])
+（[@mib1185] - [#52562]）（[fritzbox docs]）
 
 {% enddetails %}
 
 {% details "Bosch BME280" %}
 
-The YAML configuration for this integration has changed. Instead of a sensor
-config with platform section, an integration configuration section under the
-integration domain key should be used.
+此集成的 YAML 配置已更改。不再使用带有 platform 部分的传感器配置，而应使用集成域名键下的集成配置部分。
 
-Before:
+之前：
 
 ```yaml
 sensor:
@@ -761,269 +670,224 @@ sensor:
     name: "Stary_Oskol"
 ```
 
-After:
+之后：
 
 ```yaml
 bme280:
   - name: "Stary_Oskol"
 ```
 
-([@Kuzj] - [#48775]) ([bme280 docs])
+（[@Kuzj] - [#48775]）（[bme280 docs]）
 
 {% enddetails %}
 
 {% details "Broadlink" %}
 
-The power and energy attributes from switch entities have been removed and
-replaced by sensors.
+开关实体中的功率和能耗属性已被移除，并由传感器取代。
 
-If you relied on these attributes in your automations, scripts or Lovelace
-dashboards, you'll need to update your configuration to match this change.
+如果您在自动化、脚本或 Lovelace 仪表盘中依赖这些属性，则需要更新您的配置以匹配此变更。
 
-([@Danielhiversen] - [#53342]) ([broadlink docs])
+（[@Danielhiversen] - [#53342]）（[broadlink docs]）
 
 {% enddetails %}
 
 {% details "Buienradar" %}
 
-The previously deprecated YAML configuration of the Buienradar integration has been removed.
+Buienradar 集成中先前已弃用的 YAML 配置已被移除。
 
-Buienradar is now configured via the UI, any existing YAML configuration has been imported
-in previous releases and can now be safely removed from your YAML configuration files.
+Buienradar 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#52939]) ([buienradar docs])
+（[@frenck] - [#52939]）（[buienradar docs]）
 
 {% enddetails %}
 
 {% details "CO2 Signal" %}
 
-The CO2 Signal integration migrated to configuration via the UI. Configuring
-CO2 Signal via YAML configuration has been deprecated and will be removed in a
-future Home Assistant release.
+CO2 Signal 集成已迁移为通过 UI 进行配置。通过 YAML 配置 CO2 Signal 已被弃用，并将在未来的 Home Assistant 版本中移除。
 
-Your existing YAML configuration is automatically imported on upgrade to this release;
-and thus can be safely removed from your YAML configuration after upgrading.
+您现有的 YAML 配置将在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-([@Danielhiversen] - [#53193]) ([co2signal docs])
+（[@Danielhiversen] - [#53193]）（[co2signal docs]）
 
 {% enddetails %}
 
 {% details "Demo" %}
 
-Demo switch entity no longer reports `current_power_w` and `today_energy_kwh` attributes.
+演示开关实体不再报告 `current_power_w` 和 `today_energy_kwh` 属性。
 
-([@thecode] - [#52424]) ([demo docs])
+（[@thecode] - [#52424]）（[demo docs]）
 
 {% enddetails %}
 
 {% details "devolo Home Control" %}
 
-The consumptions attributes from the switch entities have been removed and
-replaced by sensors.
+开关实体中的消耗属性已被移除，并由传感器取代。
 
-If you relied on these attributes in your automations, scripts or Lovelace
-dashboards, you'll need to update your configuration to match this change.
+如果您在自动化、脚本或 Lovelace 仪表盘中依赖这些属性，则需要更新您的配置以匹配此变更。
 
-([@Shutgun] - [#53335]) ([devolo_home_control docs])
+（[@Shutgun] - [#53335]）（[devolo_home_control docs]）
 
 {% enddetails %}
 
 {% details "GIOŚ" %}
 
-The Air Quality platform has been marked as deprecated, therefore the
-`air_quality` entity has been removed and replaced with `sensor` entities.
+空气质量平台已被标记为弃用，因此 `air_quality` 实体已被移除，并替换为 `sensor` 实体。
 
-If you used the `air_quality` entity in your automations, scripts or Lovelace
-dashboards, you'll need to update your configuration to match this change.
+如果您在自动化、脚本或 Lovelace 仪表盘中使用了 `air_quality` 实体，则需要更新您的配置以匹配此变更。
 
-([@bieniu] - [#52295]) ([gios docs])
+（[@bieniu] - [#52295]）（[gios docs]）
 
 {% enddetails %}
 
 {% details "Google Assistant" %}
 
-Home Assistant will no longer expose the legacy fan speeds to Google Assistant.
+Home Assistant 将不再向 Google Assistant 公开旧版风扇速度。
 
-If you use fans with with Google Assistant, you'll need to resync your device.
-Ask you Google device to `Sync my device` or trigger an update via
-the `google_assistant.request_sync` service.
+如果您在 Google Assistant 中使用风扇，则需要重新同步您的设备。请让您的 Google 设备 `Sync my device`，或通过 `google_assistant.request_sync` 服务触发更新。
 
-([@elupus] - [#53105]) ([google_assistant docs])
+（[@elupus] - [#53105]）（[google_assistant docs]）
 
 {% enddetails %}
 
 {% details "HomeKit" %}
 
-Previously the on/off switches provided to HomeKit by scripts, would enable or
-disable a script. This likely was not what is expected as
-`Hey Siri turn on "script"` would appear to do nothing.
+以前，由脚本提供给 HomeKit 的开/关开关会启用或禁用脚本。这可能不是预期的效果，因为 `Hey Siri turn on "script"` 看起来什么也不做。
 
-Pressing a script switch in HomeKit now runs the script instead.
+现在在 HomeKit 中按下脚本开关将运行该脚本。
 
-([@bdraco] - [#53106]) ([homekit docs])
+（[@bdraco] - [#53106]）（[homekit docs]）
 
 {% enddetails %}
 
 {% details "HomeKit Controller" %}
 
-HomeKit Controller was using the wrong ID to track some sensors.
-The following are affected:
+HomeKit Controller 之前使用错误的 ID 来跟踪某些传感器。以下内容受到影响：
 
-- Koogeek or Eve power sensors (added in [Jan 2021](https://github.com/home-assistant/core/pull/44013))
-- The temperature sensor added alongside homekit climate devices (added in [Jul 2021](https://github.com/home-assistant/core/pull/52194), the climate entity itself is not affected)
+- Koogeek 或 Eve 功率传感器（添加于 [2021 年 1 月](https://github.com/home-assistant/core/pull/44013)）
+- 与 homekit 空调设备一起添加的温度传感器（添加于 [2021 年 7 月](https://github.com/home-assistant/core/pull/52194)，空调实体本身不受影响）
 
-If you have one of these you may need to remove a stale entity registry entry
-and you may need to fix the names of these entities as customizations may be lost.
+如果您拥有其中之一，您可能需要移除过时的实体注册表条目，并且可能需要修复这些实体的名称，因为自定义设置可能会丢失。
 
-([@Jc2k] - [#53848]) ([homekit_controller docs])
+（[@Jc2k] - [#53848]）（[homekit_controller docs]）
 
 ----
 
-If you have a power sensor for a Eve Energy or Koogeek P1EU/SW2, the units for
-that sensor has changed from `watts` to `W` to properly follow
-Home Assistant standards.
+如果您拥有 Eve Energy 或 Koogeek P1EU/SW2 的功率传感器，该传感器的单位已从 `watts` 更改为 `W`，以正确遵循 Home Assistant 的标准。
 
-([@Jc2k] - [#53877]) ([homekit_controller docs])
+（[@Jc2k] - [#53877]）（[homekit_controller docs]）
 
 {% enddetails %}
 
 {% details "Honeywell Total Connect Comfort (US)" %}
 
-The Honeywell integration migrated to configuration via the UI. Configuring
-Honeywell via YAML configuration has been deprecated and will be removed in a
-future Home Assistant release.
+Honeywell 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Honeywell 已被弃用，并将在未来的 Home Assistant 版本中移除。
 
-Your existing YAML configuration is automatically imported on upgrade to this release;
-and thus can be safely removed from your YAML configuration after upgrading.
+您现有的 YAML 配置将在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-([@rdfurman] - [#50731]) ([honeywell docs])
+（[@rdfurman] - [#50731]）（[honeywell docs]）
 
 {% enddetails %}
 
 {% details "Huawei LTE" %}
 
-Routers currently in unauthenticated mode need to be provided credentials for
-duration of one successful startup in order to retrieve a unique id from the API.
-Unauthenticated mode can then be enabled for subsequent starts in integration options.
+当前处于未认证模式的路由器需要提供凭据并成功启动一次，以便从 API 获取唯一 ID。之后可以在集成选项中为后续启动启用未认证模式。
 
-([@scop] - [#49878]) ([huawei_lte docs])
+（[@scop] - [#49878]）（[huawei_lte docs]）
 
 {% enddetails %}
 
 {% details "Itho Daalderop Spider" %}
 
-The power and energy attributes from switch entities have been removed and
-replaced by sensors.
+开关实体中的功率和能耗属性已被移除，并由传感器取代。
 
-If you relied on these attributes in your automations, scripts or Lovelace
-dashboards, you'll need to update your configuration to match this change.
+如果您在自动化、脚本或 Lovelace 仪表盘中依赖这些属性，则需要更新您的配置以匹配此变更。
 
-([@peternijssen] - [#53397]) ([spider docs])
+（[@peternijssen] - [#53397]）（[spider docs]）
 
 {% enddetails %}
 
 {% details "Jewish Calendar" %}
 
-The Jewish Calendar integration returned a datetime format that wasn't properly
-formatted according to ISO standards. This has been adjusted.
+Jewish Calendar 集成返回的日期时间格式不符合 ISO 标准。此问题已调整。
 
-If you rely on manually parsing of dates that are returned from this integration,
-you might need to adjust your templates to incorporate this change.
+如果您依赖手动解析此集成返回的日期，则可能需要调整您的模板以适应此变更。
 
-([@frenck] - [#52722]) ([jewish_calendar docs])
+（[@frenck] - [#52722]）（[jewish_calendar docs]）
 
 {% enddetails %}
 
 {% details "Lyft" %}
 
-The Lyft integration has been deprecated and is pending removal in
-Home Assistant Core 2021.10.0. It is considered impossible to obtain API keys
-to be able to use this integration.
+Lyft 集成已被弃用，并将在 Home Assistant Core 2021.10.0 中移除。由于无法获取 API 密钥，此集成被认为已无法使用。
 
-([@frenck] - [#53005]) ([lyft docs])
+（[@frenck] - [#53005]）（[lyft docs]）
 
 {% enddetails %}
 
 {% details "Mill" %}
 
-The `consumption_today` and `consumption_total` from the climate entity have
-been removed and replace by sensors.
+空调实体中的 `consumption_today` 和 `consumption_total` 已被移除，并由传感器取代。
 
-If you relied on these attributes in your automations, scripts or Lovelace
-dashboards, you'll need to update your configuration to match this change.
+如果您在自动化、脚本或 Lovelace 仪表盘中依赖这些属性，则需要更新您的配置以匹配此变更。
 
-([@Danielhiversen] - [#52311]) ([mill docs])
+（[@Danielhiversen] - [#52311]）（[mill docs]）
 
 {% enddetails %}
 
 {% details "Modbus" %}
 
-All entities are set to unavailable during loading of modbus integration and
-remain so until data is received. Entities with `scan_interval` = 0
-(entities without polling) are always available, to allow service calls.
+在加载 modbus 集成期间，所有实体都会被设置为不可用，并在收到数据之前保持不可用。`scan_interval` = 0 的实体（无轮询的实体）始终可用，以允许服务调用。
 
-The old configuration style with setting `scan_interval`: 9999 will cause the
-entity to be unavailable for 9999 seconds.
+使用设置 `scan_interval`: 9999 的旧配置样式将导致实体在 9999 秒内不可用。
 
-([@janiversen] - [#53155]) ([modbus docs])
+（[@janiversen] - [#53155]）（[modbus docs]）
 
 {% enddetails %}
 
 {% details "MySensors" %}
 
-The power and energy attributes from switch entities have been removed.
+开关实体中的功率和能耗属性已被移除。
 
-If you relied on these switch attributes in your automations, scripts or Lovelace
-dashboards, you'll need to update your configuration to match this change.
+如果您在自动化、脚本或 Lovelace 仪表盘中依赖这些开关属性，则需要更新您的配置以匹配此变更。
 
-This measurement (`S_POWER`, `V_WATT`) will still be reported as previously
-by the power sensor entity.
+此测量值（`S_POWER`、`V_WATT`）仍将像以前一样由功率传感器实体报告。
 
-([@MartinHjelmare] - [#53566]) ([mysensors docs])
+（[@MartinHjelmare] - [#53566]）（[mysensors docs]）
 
 {% enddetails %}
 
 {% details "Prometheus" %}
 
-This includes a few changes to the names of the exported Prometheus metrics,
-which now better align with Prometheus [naming guidelines](https://github.com/home-assistant/core/tree/dev/homeassistant/components/prometheus#metric-naming-guidelines):
+这包括对导出的 Prometheus 指标名称的一些更改，这些名称现在更好地符合 Prometheus 的[命名指南](https://github.com/home-assistant/core/tree/dev/homeassistant/components/prometheus#metric-naming-guidelines)：
 
-- Default value for the `namespace` configuration variable is now `homeassistant`,
-  and all metric names now have a default `homeassistant_` prefix.
-- Some metrics have been renamed:
-  - `light_state` renamed to `light_brightness_percent`.
-  - `temperature_c` renamed to `climate_target_temperature_celsius`.
-  - `current_temperature_c` renamed to `climate_current_temperature_celsius`.
-  - Sensor metrics now have a `sensor_` name prefix.
-  - Temperature sensor metrics now have a `_celsius` unit suffix (as opposed to just `_c`).
+- `namespace` 配置变量的默认值现在为 `homeassistant`，并且所有指标名称现在都有一个默认的 `homeassistant_` 前缀。
+- 一些指标已被重命名：
+  - `light_state` 重命名为 `light_brightness_percent`。
+  - `temperature_c` 重命名为 `climate_target_temperature_celsius`。
+  - `current_temperature_c` 重命名为 `climate_current_temperature_celsius`。
+  - 传感器指标现在有一个 `sensor_` 名称前缀。
+  - 温度传感器指标现在有一个 `_celsius` 单位后缀（而不仅仅是 `_c`）。
 
-Note, that users that don't currently explicitly set the `namespace` variable
-will see names changed for all exported metrics. If keeping existing metric
-names is important to you, you can adjust your Home Assistant and Prometheus
-configuration as described below.
+请注意，当前未显式设置 `namespace` 变量的用户将看到所有导出指标的名称发生变化。如果保持现有指标名称对您很重要，您可以按照下述说明调整您的 Home Assistant 和 Prometheus 配置。
 
-To keep metrics exported without the `homeassistant_` prefix, explicitly set an
-empty namespace in Home Assistant configuration:
+要保留不带 `homeassistant_` 前缀导出的指标，请在 Home Assistant 配置中显式设置一个空的命名空间：
 
 ```yaml
 prometheus:
   namespace: ""
 ```
 
-To revert the other metric name changes, you can use [metric_relabel_configs](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#metric_relabel_configs)
-in your Prometheus configuration file to rename the metrics after scraping.
-[This set of relabeling rules](https://gist.github.com/knyar/c3a58f8be92a2b7afadba5c16bbfc28f)
-is a good starting point, but please note that if you set a non-empty `namespace`
-in Home Assistant you will need to adjust these rules accordingly.
-
+要恢复其他指标名称的更改，您可以在 Prometheus 配置文件中使用 [metric_relabel_configs](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#metric_relabel_configs)，在抓取后重命名指标。
+[这组重标记规则](https://gist.github.com/knyar/c3a58f8be92a2b7afadba5c16bbfc28f)
+是一个很好的起点，但请注意，如果您在 Home Assistant 中设置了非空的 `namespace`，则需要相应地调整这些规则。
 ([@knyar] - [#50156]) ([prometheus docs])
 
 {% enddetails %}
 
 {% details "Rituals Perfume Genie" %}
 
-The previously deprecated fan speed and room size attributes have been removed.
-They have now have got their own entities.
+之前已弃用的风扇速度和房间大小属性已被移除。
+它们现在拥有了自己的实体。
 
 ([@milanmeu] - [#53611]) ([rituals_perfume_genie docs])
 
@@ -1031,10 +895,10 @@ They have now have got their own entities.
 
 {% details "Synology DSM" %}
 
-The previously deprecated YAML configuration of the Synology DSM integration has been removed.
+Synology DSM 集成中之前已弃用的 YAML 配置已被移除。
 
-Synology DSM is now configured via the UI, any existing YAML configuration has been imported
-in previous releases and can now be safely removed from your YAML configuration files.
+Synology DSM 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，
+现在可以安全地从您的 YAML 配置文件中删除。
 
 ([@mib1185] - [#53197]) ([synology_dsm docs])
 
@@ -1042,10 +906,10 @@ in previous releases and can now be safely removed from your YAML configuration 
 
 {% details "Tibber" %}
 
-The previously deprecated YAML configuration of the Tibber integration has been removed.
+Tibber 集成中之前已弃用的 YAML 配置已被移除。
 
-Tibber is now configured via the UI, any existing YAML configuration has been imported
-in previous releases and can now be safely removed from your YAML configuration files.
+Tibber 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，
+现在可以安全地从您的 YAML 配置文件中删除。
 
 ([@Danielhiversen] - [#53235]) ([tibber docs])
 
@@ -1053,12 +917,10 @@ in previous releases and can now be safely removed from your YAML configuration 
 
 {% details "TP-Link Kasa Smart" %}
 
-The power and energy attributes from switch entities have been removed and
-replaced by sensors. This applies to all five extra attributes about energy
-(_`current_power_w`, `total_energy_kwh`, `today_energy_kwh`, `voltage`, `current_a`_).
+开关实体的功率和能耗属性已被移除，并由传感器取代。这适用于所有五个关于能耗的额外属性
+（_`current_power_w`、`total_energy_kwh`、`today_energy_kwh`、`voltage`、`current_a`_）。
 
-If you relied on these attributes in your automations, scripts or Lovelace
-dashboards, you'll need to update your configuration to match this change.
+如果您在自动化、脚本或 Lovelace 仪表盘中依赖这些属性，则需要更新您的配置以适应此更改。
 
 ([@mib1185] - [#53596]) ([tplink docs])
 
@@ -1066,10 +928,10 @@ dashboards, you'll need to update your configuration to match this change.
 
 {% details "VeSync" %}
 
-The previously deprecated YAML configuration of the VeSync integration has been removed.
+VeSync 集成中之前已弃用的 YAML 配置已被移除。
 
-VeSync is now configured via the UI, any existing YAML configuration has been imported
-in previous releases and can now be safely removed from your YAML configuration files.
+VeSync 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，
+现在可以安全地从您的 YAML 配置文件中删除。
 
 ([@frenck] - [#52358]) ([vesync docs])
 
@@ -1077,19 +939,17 @@ in previous releases and can now be safely removed from your YAML configuration 
 
 {% details "Viessmann ViCare" %}
 
-Viessmann introduced a new API to control their devices. The original
-(inofficial API) was shut down which rendered the Home Assistant integration
-useless. This breaking change restores the integrations functionality
+Viessmann 推出了一个新的 API 来控制其设备。原来的（非官方 API）已被关闭，
+导致 Home Assistant 集成无法使用。此破坏性更改恢复了该集成的功能。
 
-This involves adding a new `client_id` parameter. It must be set with an API
-key from the Viessmann developer portal.
+这涉及添加一个新的 `client_id` 参数。必须使用来自 Viessmann 开发者门户的 API 密钥进行设置。
 
-Please register and create your private API key.
-Follow these steps to create your API key:
+请注册并创建您的私有 API 密钥。
+按照以下步骤创建您的 API 密钥：
 
-1. Register and login in the [Viessmann Developer Portal](https://developer.viessmann.com).
-2. In the menu navigate to API Keys.
-3. Create a new OAuth client using following data:
+1. 在 [Viessmann Developer Portal](https://developer.viessmann.com) 注册并登录。
+2. 在菜单中导航到 API Keys。
+3. 使用以下数据创建一个新的 OAuth 客户端：
 
   ```txt
   Name: PyViCare
@@ -1097,7 +957,7 @@ Follow these steps to create your API key:
   Redirect URIs: vicare://oauth-callback/everest
   ```
 
-4. Copy the Client ID to the configuration, e.g. `client_id="XXXXXXXXXXXXXX"`
+4. 将 Client ID 复制到配置中，例如 `client_id="XXXXXXXXXXXXXX"`
 
   ```yaml
   vicare:
@@ -1106,9 +966,8 @@ Follow these steps to create your API key:
     client_id: VICARE_CLIENT_ID
   ```
 
-Please not that not all previous properties are available in the new API.
-Missing properties were removed and might be added later if they are
-available again.
+请注意，并非所有之前的属性在新 API 中都可用。
+缺失的属性已被移除，如果它们再次可用，可能会在以后添加。
 
 ([@oischinger] - [#53281]) ([vicare docs])
 
@@ -1116,19 +975,16 @@ available again.
 
 {% details "WLED" %}
 
-The `wled.preset` service has been deprecated. In the previous Home Assistant
-release, support for an `select` entity that provides access to presets
-has been added, use that entity in your automations and scripts instead.
+`wled.preset` 服务已被弃用。在上一个 Home Assistant 版本中，
+已添加了对提供预设访问的 `select` 实体的支持，请在您的自动化和脚本中改用该实体。
 
 ([@frenck] - [#53383]) ([wled docs])
 
 ----
 
-The `playlist` attribute from the WLED light entities has been removed and
-replaced by a playlist `select` entity instead of the attribute.
+WLED 灯实体中的 `playlist` 属性已被移除，并由播放列表 `select` 实体取代该属性。
 
-If you relied on the attribute in your automation or scripts, you need to
-adjust those to use the new entity instead.
+如果您在自动化或脚本中依赖该属性，则需要调整它们以使用新实体。
 
 ([@frenck] - [#53381]) ([wled docs])
 
@@ -1136,23 +992,19 @@ adjust those to use the new entity instead.
 
 {% details "Xiaomi Miio" %}
 
-Existing Xiaomi Mi automations using the platform specific services for
-humidifiers will have a breaking change. You need to change their automation
-to use new services. Existing fan entities will be automatically replaced with
-new humidity entities.
+使用加湿器平台特定服务的现有 Xiaomi Mi 自动化将会有破坏性更改。您需要将其自动化
+更改为使用新服务。现有的风扇实体将自动替换为新的湿度实体。
 
-The entity name is migrated from the fan entity name. The fan entity_id will
-change because the platform will change.
+实体名称从风扇实体名称迁移。由于平台会改变，风扇的 entity_id 也会改变。
 
-For the related entities the old fan entity name will be prepended to the new
-entities.
+对于相关实体，旧的风扇实体名称将作为前缀添加到新实体上。
 
-Example:
+示例：
 
-Entity with `entity_id` "fan.my_device" and `name` "My humidifier" will migrate
-to an entity with `entity_id` "humidifier.my_humidifier" and name "My humidifier".
+`entity_id` 为 "fan.my_device"、`name` 为 "My humidifier" 的实体将迁移为
+`entity_id` 为 "humidifier.my_humidifier"、名称为 "My humidifier" 的实体。
 
-A sensor for `humidity` will have a name like "My humidifier Humidity".
+`humidity` 的传感器名称将类似于 "My humidifier Humidity"。
 
 ([@jbouwh] - [#52366]) ([xiaomi_miio docs])
 
@@ -1160,12 +1012,11 @@ A sensor for `humidity` will have a name like "My humidifier Humidity".
 
 {% details "Yale Smart Living" %}
 
-The CYale Smart Living integration migrated to configuration via the UI. Configuring
-Yale Smart Living via YAML configuration has been deprecated and will be removed in a
-future Home Assistant release.
+Yale Smart Living 集成已迁移为通过 UI 进行配置。通过 YAML 配置
+Yale Smart Living 已被弃用，并将在未来的 Home Assistant 版本中被移除。
 
-Your existing YAML configuration is automatically imported on upgrade to this release;
-and thus can be safely removed from your YAML configuration after upgrading.
+您现有的 YAML 配置将在升级到此版本时自动导入；
+因此在升级后可以安全地从您的 YAML 配置中删除。
 
 ([@gjohansson-ST] - [#50850]) ([yale_smart_alarm docs])
 
@@ -1173,687 +1024,685 @@ and thus can be safely removed from your YAML configuration after upgrading.
 
 {% details "Z-Wave JS" %}
 
-Z-Wave JS entities will now be in an `unavailable` state when the parent node
-is considered dead by Z-Wave JS. This may impact existing automations because
-Home Assistant will block service calls to unavailable entities.
+当父节点被 Z-Wave JS 视为已失效时，Z-Wave JS 实体现在将处于 `unavailable` 状态。
+这可能会影响现有的自动化，因为 Home Assistant 将阻止对不可用实体的服务调用。
 
-A node can potentially be revived by sending a ping to it, therefore you can
-use the new node status sensor (disabled by default) to track node status and
-use the `zwave_js.ping_node` service to try to revive the node.
+节点可以通过向其发送 ping 来尝试恢复，因此您可以使用新的节点状态传感器（默认禁用）
+来跟踪节点状态，并使用 `zwave_js.ping_node` 服务尝试恢复节点。
 
-The node status sensor will always be available even when the node is dead.
+即使节点已失效，节点状态传感器也将始终可用。
 
 ([@raman325] - [#48017]) ([zwave_js docs])
 
 {% enddetails %}
 
-## Farewell to the following
+## 告别以下集成
 
-The following integrations are no longer available as of this release:
+以下集成自本版本起不再可用：
 
-- **Weather Underground** has been unavailable and in a non-working state and
-  has therefore been removed. ([@frenck] - [#52999])
-- **Garmin Connect** has been removed. Due to API changes, it stopped working
-  and cannot function without violating Home Assistant design rules. Garmin
-  will not allow open source projects to their official APIs.
+- **Weather Underground** 已不可用且处于无法工作的状态，
+  因此已被移除。([@frenck] - [#52999])
+- **Garmin Connect** 已被移除。由于 API 更改，它已停止工作，
+  并且在不违反 Home Assistant 设计规则的情况下无法运行。Garmin
+  不允许开源项目访问其官方 API。
   ([@cyberjunky] - [#52808]) ([garmin_connect docs])
 
-## All changes
+## 所有变更
 
 {% details "Click to see all changes!" %}
 
-- Bump version to 2021.8.0dev0 ([@frenck] - [#52346])
-- Use attrs instead of property for Jewish Calendar ([@yuvalabou] - [#52333]) ([jewish_calendar docs])
-- Remove deprecated YAML configuration from Abode ([@frenck] - [#52357]) ([abode docs]) (breaking-change)
-- Remove deprecated YAML configuration from VeSync ([@frenck] - [#52358]) ([vesync docs]) (breaking-change)
-- Remove redundant property definitions in Ambient PWS ([@bachya] - [#52350]) ([ambient_station docs])
-- Remove redundant property definitions in IQVIA ([@bachya] - [#52378]) ([iqvia docs])
-- Remove redundant property definitions in Flu Near You ([@bachya] - [#52377])
-- Add motion detection support to motionEye ([@dermotduffy] - [#49665]) ([motioneye docs])
-- Remove redundant property definitions in Notion ([@bachya] - [#52367]) ([notion docs])
-- Bump pyfritzhome to 6.2.0 ([@flabbamann] - [#52345]) ([fritzbox docs])
-- Demo: Explicitly return None when no extra state attribute set ([@frenck] - [#52390]) ([demo docs])
-- Add support for Formaldehyde and VOC level sensors ([@Adminiuga] - [#52232]) ([zha docs])
-- Allow combining value_template and position_template for template cover ([@emontnemery] - [#52383]) ([template docs])
-- Vacation Mode on Alarm Panels ([@posixx] - [#45980]) ([alarm_control_panel docs])
-- Use attributes instead of properties for uptime ([@yuvalabou] - [#52398]) ([uptime docs])
-- Remove redundant property definitions in Guardian ([@bachya] - [#52361]) ([guardian docs])
-- Remove redundant property definitions in OpenUV ([@bachya] - [#52379]) ([openuv docs])
-- Clean up netatmo sensor data processing ([@cgtobi] - [#52403]) ([netatmo docs])
-- Add rainbird set_rain_delay service ([@Kr0llx] - [#52369]) ([rainbird docs])
-- Remove boilerplate code in favour of attributes in Netatmo integration ([@cgtobi] - [#52395]) ([netatmo docs])
-- Enable basic type checking for Tasmota ([@emontnemery] - [#52435]) ([tasmota docs])
-- Add sensor platform to goalzero ([@tkdrob] - [#49835]) ([goalzero docs]) (new-platform)
-- Demo: remove deprecated switch entity properties ([@thecode] - [#52424]) ([demo docs]) (breaking-change)
-- Remove redundant property definitions in ReCollect Waste ([@bachya] - [#52368]) ([recollect_waste docs])
-- Add static typing to devolo_home_control ([@Shutgun] - [#52396]) ([devolo_home_control docs])
-- Replace custom listener with helper in ReCollect Waste ([@bachya] - [#52445]) ([recollect_waste docs])
-- Merge fritzbox_netmonitor integration into fritz ([@chemelli74] - [#52264]) ([fritz docs]) ([fritzbox_netmonitor docs]) (breaking-change)
-- Improve typing in Sony Bravia TV integration ([@bieniu] - [#52438]) ([braviatv docs])
-- Enable basic type checking for climate ([@emontnemery] - [#52470]) ([climate docs])
-- Enable basic type checking for gogogate2 ([@emontnemery] - [#52467]) ([gogogate2 docs])
-- Enable basic type checking for trace ([@emontnemery] - [#52468])
-- Replace custom listener with helper in SimpliSafe ([@bachya] - [#52457]) ([simplisafe docs])
-- Remove redundant property definitions in SimpliSafe ([@bachya] - [#52458]) ([simplisafe docs])
-- Remove redundant property definitions in RainMachine ([@bachya] - [#52456]) ([rainmachine docs])
-- Remove redundant property definitions in Tile ([@bachya] - [#52448]) ([tile docs])
-- Enable basic type checking for script ([@emontnemery] - [#52476])
-- Deprecate YAML config for Ambient PWs (2021.9.0 removal) ([@bachya] - [#52459]) ([ambient_station docs]) (breaking-change)
-- Mark entities for dead zwave_js nodes as unavailable ([@raman325] - [#48017]) ([zwave_js docs]) (breaking-change)
-- Update devolo-home-control-api ([@Shutgun] - [#52497]) ([devolo_home_control docs])
-- Add basic typing to ezviz camera platform ([@RenierM26] - [#52492]) ([ezviz docs])
-- Use entity class attributes for airnow ([@tkdrob] - [#52502]) ([airnow docs])
-- Migrate GIOS air_quality platform to sensor ([@bieniu] - [#52295]) ([gios docs]) (breaking-change) (new-platform)
-- Migrate AirVisual `air_quality` platform to `sensor` platform ([@bachya] - [#52349]) ([airvisual docs]) (breaking-change)
-- Use entity class attributes for ambiclimate ([@tkdrob] - [#52521]) ([ambiclimate docs])
-- Use entity class attributes for aemet ([@tkdrob] - [#52499]) ([aemet docs])
-- Use entity class attributes for alpha_vantage ([@tkdrob] - [#52520]) ([alpha_vantage docs])
-- Use entity class attributes for alert ([@tkdrob] - [#52518]) ([alert docs])
-- Add type checking and entity attributes for Fast.com ([@yuvalabou] - [#52524]) ([fastdotcom docs])
-- Enable basic typing for roku ([@ctalkington] - [#52478]) ([roku docs])
-- Use entity class attributes for abode ([@tkdrob] - [#52427]) ([abode docs])
-- Enable basic type checking for mqtt ([@emontnemery] - [#52463]) ([mqtt docs])
-- Use entity class attributes for aftership ([@tkdrob] - [#52500]) ([aftership docs])
-- Fix CI failing due to Shell Command exception ([@thecode] - [#52483]) ([shell_command docs])
-- Rename goalzero sensor ([@tkdrob] - [#52452]) ([goalzero docs])
-- Enable basic type checking for Google cast ([@emontnemery] - [#52434]) ([cast docs])
-- Enable basic type checking for the homeassistant component ([@emontnemery] - [#52464]) ([homeassistant docs])
-- Use entity class attributes for accuweather ([@tkdrob] - [#52431]) ([accuweather docs])
-- Add type annotations and shorten sensor names on ezviz sensor platforms ([@RenierM26] - [#52475]) ([ezviz docs])
-- Fully type Tag component ([@yuvalabou] - [#52540]) ([tag docs])
-- Use entity class attributes for ads ([@tkdrob] - [#52488]) ([ads docs])
-- Use dataclasses in netatmo data handler ([@cgtobi] - [#52537]) ([netatmo docs])
-- Disable flaky shell_command test ([@thecode] - [#52564]) ([shell_command docs])
-- Use entity class attributes for aladdin_connect ([@tkdrob] - [#52516]) ([aladdin_connect docs])
-- Add type hints to LCN ([@alengwenus] - [#52509]) ([lcn docs])
-- Bump gios to version 1.0.2 ([@bieniu] - [#52576]) ([gios docs])
+- 将版本提升至 2021.8.0dev0 ([@frenck] - [#52346])
+- 犹太历使用 attrs 代替 property ([@yuvalabou] - [#52333]) ([jewish_calendar docs])
+- 从 Abode 中移除已弃用的 YAML 配置 ([@frenck] - [#52357]) ([abode docs]) (breaking-change)
+- 从 VeSync 中移除已弃用的 YAML 配置 ([@frenck] - [#52358]) ([vesync docs]) (breaking-change)
+- 移除 Ambient PWS 中多余的 property 定义 ([@bachya] - [#52350]) ([ambient_station docs])
+- 移除 IQVIA 中多余的 property 定义 ([@bachya] - [#52378]) ([iqvia docs])
+- 移除 Flu Near You 中多余的 property 定义 ([@bachya] - [#52377])
+- 为 motionEye 添加运动检测支持 ([@dermotduffy] - [#49665]) ([motioneye docs])
+- 移除 Notion 中多余的 property 定义 ([@bachya] - [#52367]) ([notion docs])
+- 将 pyfritzhome 提升至 6.2.0 ([@flabbamann] - [#52345]) ([fritzbox docs])
+- 演示：未设置额外状态属性时显式返回 None ([@frenck] - [#52390]) ([demo docs])
+- 为 ZHA 添加甲醛和 VOC 水平传感器支持 ([@Adminiuga] - [#52232]) ([zha docs])
+- 允许模板卷帘组合使用 value_template 和 position_template ([@emontnemery] - [#52383]) ([template docs])
+- 报警面板的度假模式 ([@posixx] - [#45980]) ([alarm_control_panel docs])
+- 运行时间使用属性代替 property ([@yuvalabou] - [#52398]) ([uptime docs])
+- 移除 Guardian 中多余的 property 定义 ([@bachya] - [#52361]) ([guardian docs])
+- 移除 OpenUV 中多余的 property 定义 ([@bachya] - [#52379]) ([openuv docs])
+- 清理 netatmo 传感器数据处理 ([@cgtobi] - [#52403]) ([netatmo docs])
+- 添加 rainbird set_rain_delay 服务 ([@Kr0llx] - [#52369]) ([rainbird docs])
+- Netatmo 集成中移除样板代码，改用属性 ([@cgtobi] - [#52395]) ([netatmo docs])
+- 为 Tasmota 启用基本类型检查 ([@emontnemery] - [#52435]) ([tasmota docs])
+- 为 goalzero 添加传感器平台 ([@tkdrob] - [#49835]) ([goalzero docs]) (new-platform)
+- 演示：移除已弃用的开关实体属性 ([@thecode] - [#52424]) ([demo docs]) (breaking-change)
+- 移除 ReCollect Waste 中多余的 property 定义 ([@bachya] - [#52368]) ([recollect_waste docs])
+- 为 devolo_home_control 添加静态类型 ([@Shutgun] - [#52396]) ([devolo_home_control docs])
+- 在 ReCollect Waste 中用辅助元素替换自定义监听器 ([@bachya] - [#52445]) ([recollect_waste docs])
+- 将 fritzbox_netmonitor 集成合并到 fritz ([@chemelli74] - [#52264]) ([fritz docs]) ([fritzbox_netmonitor docs]) (breaking-change)
+- 改进 Sony Bravia TV 集成的类型 ([@bieniu] - [#52438]) ([braviatv docs])
+- 为 climate 启用基本类型检查 ([@emontnemery] - [#52470]) ([climate docs])
+- 为 gogogate2 启用基本类型检查 ([@emontnemery] - [#52467]) ([gogogate2 docs])
+- 为 trace 启用基本类型检查 ([@emontnemery] - [#52468])
+- 在 SimpliSafe 中用辅助元素替换自定义监听器 ([@bachya] - [#52457]) ([simplisafe docs])
+- 移除 SimpliSafe 中多余的 property 定义 ([@bachya] - [#52458]) ([simplisafe docs])
+- 移除 RainMachine 中多余的 property 定义 ([@bachya] - [#52456]) ([rainmachine docs])
+- 移除 Tile 中多余的 property 定义 ([@bachya] - [#52448]) ([tile docs])
+- 为 script 启用基本类型检查 ([@emontnemery] - [#52476])
+- 弃用 Ambient PWS 的 YAML 配置（2021.9.0 移除）([@bachya] - [#52459]) ([ambient_station docs]) (breaking-change)
+- 将失效的 zwave_js 节点的实体标记为不可用 ([@raman325] - [#48017]) ([zwave_js docs]) (breaking-change)
+- 更新 devolo-home-control-api ([@Shutgun] - [#52497]) ([devolo_home_control docs])
+- 为 ezviz 摄像头平台添加基本类型 ([@RenierM26] - [#52492]) ([ezviz docs])
+- airnow 使用实体类属性 ([@tkdrob] - [#52502]) ([airnow docs])
+- 将 GIOS 空气质量平台迁移为传感器 ([@bieniu] - [#52295]) ([gios docs]) (breaking-change) (new-platform)
+- 将 AirVisual `air_quality` 平台迁移为 `sensor` 平台 ([@bachya] - [#52349]) ([airvisual docs]) (breaking-change)
+- ambiclimate 使用实体类属性 ([@tkdrob] - [#52521]) ([ambiclimate docs])
+- aemet 使用实体类属性 ([@tkdrob] - [#52499]) ([aemet docs])
+- alpha_vantage 使用实体类属性 ([@tkdrob] - [#52520]) ([alpha_vantage docs])
+- alert 使用实体类属性 ([@tkdrob] - [#52518]) ([alert docs])
+- 为 Fast.com 添加类型检查和实体属性 ([@yuvalabou] - [#52524]) ([fastdotcom docs])
+- 为 roku 启用基本类型 ([@ctalkington] - [#52478]) ([roku docs])
+- abode 使用实体类属性 ([@tkdrob] - [#52427]) ([abode docs])
+- 为 mqtt 启用基本类型检查 ([@emontnemery] - [#52463]) ([mqtt docs])
+- aftership 使用实体类属性 ([@tkdrob] - [#52500]) ([aftership docs])
+- 修复因 Shell Command 异常导致 CI 失败的问题 ([@thecode] - [#52483]) ([shell_command docs])
+- 重命名 goalzero 传感器 ([@tkdrob] - [#52452]) ([goalzero docs])
+- 为 Google cast 启用基本类型检查 ([@emontnemery] - [#52434]) ([cast docs])
+- 为 homeassistant 组件启用基本类型检查 ([@emontnemery] - [#52464]) ([homeassistant docs])
+- accuweather 使用实体类属性 ([@tkdrob] - [#52431]) ([accuweather docs])
+- 为 ezviz 传感器平台添加类型注解并缩短传感器名称 ([@RenierM26] - [#52475]) ([ezviz docs])
+- 完全类型化 Tag 组件 ([@yuvalabou] - [#52540]) ([tag docs])
+- ads 使用实体类属性 ([@tkdrob] - [#52488]) ([ads docs])
+- 在 netatmo 数据处理器中使用 dataclass ([@cgtobi] - [#52537]) ([netatmo docs])
+- 禁用不稳定的 shell_command 测试 ([@thecode] - [#52564]) ([shell_command docs])
+- aladdin_connect 使用实体类属性 ([@tkdrob] - [#52516]) ([aladdin_connect docs])
+- 为 LCN 添加类型提示 ([@alengwenus] - [#52509]) ([lcn docs])
+- 将 gios 提升至 1.0.2 版本 ([@bieniu] - [#52576]) ([gios docs])
 - Wheels v2021.07.0 ([@pvizeli] - [#52580])
-- Minor improvements of util.percentage typing ([@emontnemery] - [#52581])
-- Improve config entry title for GIOS integration ([@bieniu] - [#52583]) ([gios docs])
-- Minor improvements of MQTT typing ([@emontnemery] - [#52578]) ([mqtt docs]) ([mysensors docs])
-- Add type annotations to init and coordinator. Minor cleanups. ([@RenierM26] - [#52506]) ([ezviz docs])
-- Enable strict typing for Fritz ([@chemelli74] - [#50668]) ([fritz docs])
-- Clean up alarmdecoder ([@tkdrob] - [#52517]) ([alarmdecoder docs])
-- Bump hatasmota to 0.2.20 ([@emontnemery] - [#52591]) ([tasmota docs])
-- Add home-assistant/core as codeowner for the template integration ([@emontnemery] - [#52592]) ([template docs])
-- Use HA location name as `name` in GIOS integration ([@bieniu] - [#52585]) ([gios docs])
-- Upgrade numpy to 1.21.0 ([@frenck] - [#52586]) ([compensation docs]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
-- Enable basic type checking for fan ([@emontnemery] - [#52471]) ([fan docs])
-- Remove unnecessary async_setup method for Guardian ([@bachya] - [#52597]) ([guardian docs])
-- Add type annotations to Ambient PWS ([@bachya] - [#52596]) ([ambient_station docs])
-- Python 3.9.6 / Base image 2021.07.0 ([@pvizeli] - [#52605])
-- Bump opencv to 4.5.2.54 ([@pvizeli] - [#52630]) ([opencv docs])
-- Fix Waze Travel Time tests ([@thecode] - [#52663]) ([waze_travel_time docs])
-- Refactor decompression timestamp validation logic in stream component ([@allenporter] - [#52462]) ([stream docs])
-- Add missing type annotations to Guardian ([@bachya] - [#52598]) ([guardian docs])
-- Add missing type annotations to Notion ([@bachya] - [#52599]) ([notion docs])
-- Add missing type annotations to ReCollect Waste ([@bachya] - [#52600]) ([recollect_waste docs])
-- Use entity class attributes for anel_pwrctrl ([@tkdrob] - [#52594]) ([anel_pwrctrl docs])
-- Use entity class attributes for avion ([@tkdrob] - [#52696]) ([avion docs])
-- Use entity class attributes for aurora_abb_power ([@tkdrob] - [#52692]) ([aurora_abb_powerone docs])
-- Use class properties in netatmo ([@cgtobi] - [#52705]) ([netatmo docs])
-- Use entity class attributes for Aten pe ([@tkdrob] - [#52687]) ([aten_pe docs])
-- Hint for str type instead of explicitly casting to str ([@alengwenus] - [#52712]) ([lcn docs])
-- Use entity class attributes for anthemav ([@tkdrob] - [#52602]) ([anthemav docs])
-- Use entity class attributes for apcupsd ([@tkdrob] - [#52662]) ([apcupsd docs])
-- Upgrade Fronius dependency to 0.5.3 ([@nielstron] - [#52737]) ([fronius docs])
-- Use entity class attributes for aurora ([@tkdrob] - [#52690]) ([aurora docs])
-- Add device info to Freedompro ([@stefano055415] - [#52715]) ([freedompro docs])
-- Add transition support to zwave_js lights ([@firstof9] - [#52160]) ([zwave_js docs])
-- Fix pylint issue with stream component c-extension ([@cdce8p] - [#52847]) ([stream docs])
-- Rename preview task to run ([@balloob] - [#52857])
-- Use entity class attributes for bbb_gpio ([@tkdrob] - [#52837]) ([bbb_gpio docs])
-- Use entity class attributes for bayesian ([@tkdrob] - [#52831]) ([bayesian docs])
-- Use entity class attributes for Beewi smartclim ([@tkdrob] - [#52839]) ([beewi_smartclim docs])
-- Use entity class attributes for azure_devops ([@tkdrob] - [#52698]) ([azure_devops docs])
-- Use entity class attributes for arlo ([@tkdrob] - [#52681]) ([arlo docs])
-- Add AllTrips sensors for BMW Connected Drive ([@EddyK69] - [#50420]) ([bmw_connected_drive docs])
-- Add siren platform ([@raman325] - [#48309]) ([demo docs]) ([siren docs]) (new-integration)
-- Add device classes to homematicip_cloud cover ([@LeszekSwirski] - [#52793]) ([homematicip_cloud docs])
-- Initial support for zwave_js device conditions ([@raman325] - [#52003]) ([zwave_js docs])
-- Implement stable unique id for Huawei LTE, requires credentials on setup ([@scop] - [#49878]) ([huawei_lte docs]) (breaking-change)
-- Add more data_types to modbus ([@janiversen] - [#52423]) ([modbus docs])
-- Fix Soundbar exclusion from SamsungTV ([@chemelli74] - [#51023]) ([samsungtv docs])
-- Use entity class attributes for Blinksticklight ([@tkdrob] - [#52892]) ([blinksticklight docs])
-- Use entity class attributes for Bh1750 ([@tkdrob] - [#52886]) ([bh1750 docs])
-- Import Protocol from typing ([@cdce8p] - [#52848])
-- Use entity class attributes for Bizkaibus ([@tkdrob] - [#52888]) ([bizkaibus docs])
-- Bump dessant/lock-threads from 2.0.3 to 2.1.1 (@dependabot - [#52899])
-- Use entity class attributes for Bitcoin ([@tkdrob] - [#52887]) ([bitcoin docs])
-- Improve testing of option flow in Coinbase ([@TomBrien] - [#52870]) ([coinbase docs])
-- Add some type hints for webhook component ([@cgtobi] - [#52895]) ([webhook docs])
-- Improve typing of Tasmota (2/3) ([@emontnemery] - [#52747]) ([tasmota docs])
-- Use entity class attributes for apple_tv ([@tkdrob] - [#52664]) ([apple_tv docs])
-- Set device_class on temperature sensors R-Z ([@emontnemery] - [#52920])
-- Improve typing of Tasmota (3/3) ([@emontnemery] - [#52748]) ([tasmota docs])
-- Upgrade sentry-sdk to 1.3.0 ([@frenck] - [#52926]) ([sentry docs])
-- Correct Wrong "raise" in modbus validators. ([@janiversen] - [#52924]) ([modbus docs])
-- Improve typing of Tasmota (1/3) ([@emontnemery] - [#52746]) ([mqtt docs]) ([tasmota docs])
-- Add array write to turn_on/off in modbus switch/fan/light ([@janiversen] - [#52582]) ([modbus docs])
-- Set device_class on temperature sensors F-K ([@emontnemery] - [#52918]) ([foobot docs]) ([fritzbox docs]) ([glances docs]) ([hddtemp docs]) ([ihc docs]) ([juicenet docs]) ([kaiterra docs])
-- Use properties instead of raw data in the rituals integration ([@milanmeu] - [#52587]) ([rituals_perfume_genie docs])
-- Set device_class on temperature sensors L-Q ([@emontnemery] - [#52919]) ([lacrosse docs]) ([luftdaten docs]) ([mfi docs]) ([mysensors docs]) ([notion docs]) ([openevse docs]) ([qnap docs])
-- Poll Nissan servers for battery updates ([@bwduncan] - [#44826]) ([nissan_leaf docs])
-- Set device_class on temperature sensors A-E ([@emontnemery] - [#49524])
-- Use entity class attributes for bbox ([@tkdrob] - [#52838]) ([bbox docs])
-- Use entity class attributes for Blockchain ([@tkdrob] - [#52894]) ([blockchain docs])
-- Use entity class attributes for Blebox ([@tkdrob] - [#52890]) ([blebox docs])
-- ESPHome enable static type checking ([@OttoWinter] - [#52348]) ([esphome docs])
-- Use entity class attributes for Plex ([@jjlawren] - [#52617]) ([plex docs])
-- String formatting cleanups ([@scop] - [#52937])
-- Use entity class attributes for aqualogic ([@tkdrob] - [#52668]) ([aqualogic docs])
-- Add schedule selector for Netatmo ([@cgtobi] - [#52909]) ([netatmo docs])
-- Fix siren turn on parameter filtering ([@raman325] - [#52947]) ([siren docs])
-- Handle FailedCommand exceptions in zwave_js WS API ([@raman325] - [#52461]) ([zwave_js docs])
-- Change behavior of Z-Wave JS services ([@raman325] - [#52941]) ([zwave_js docs])
-- Minor test coverage improvement of mfi and zwave sensors ([@emontnemery] - [#52935]) ([mfi docs]) ([zwave docs])
-- Add switch support to Freedompro ([@stefano055415] - [#52727]) ([freedompro docs]) (new-integration) (new-platform)
-- Expose async_get_source_ip in the network integration ([@bdraco] - [#52901]) ([network docs])
-- Switch to using entry.async_on_remove ([@raman325] - [#52952]) ([zwave_js docs])
-- Return empty when listing statistic_ids for unsupported statistic ([@emontnemery] - [#52954]) ([history docs]) ([recorder docs])
-- Fix modbus climate precision configuration variable ([@Kirchoff] - [#52651]) ([modbus docs])
-- Validate tone is valid when processing siren.turn_on service call ([@raman325] - [#52953]) ([demo docs]) ([siren docs])
-- Improve docstring for async_get_device_class_lookup ([@emontnemery] - [#52921])
-- Add generic hygrostat integration ([@Shulyaka] - [#36759]) ([generic_hygrostat docs]) (new-integration)
-- Add sensor support to Freedompro ([@stefano055415] - [#52726]) ([freedompro docs]) (new-integration) (new-platform)
-- Set device_class on additional temperature sensors ([@emontnemery] - [#52960]) ([dht docs]) ([ecobee docs]) ([htu21d docs]) ([mhz19 docs]) ([mysensors docs]) ([temper docs]) ([thermoworks_smoke docs]) ([waterfurnace docs])
-- Use entity class attributes for automation ([@tkdrob] - [#52694]) ([automation docs])
-- Add binary_sensor support to Freedompro ([@stefano055415] - [#52717]) ([freedompro docs]) (new-integration) (new-platform)
-- Fix flume converagerc ([@tkdrob] - [#52975])
-- Set device class for climacell temperature sensors ([@emontnemery] - [#52965]) ([climacell docs])
-- Additional fixes for siren platform ([@raman325] - [#52971]) ([siren docs])
-- Use entity class attributes for aquostv ([@tkdrob] - [#52670]) ([aquostv docs])
-- Use entity class attributes for Blackbird ([@tkdrob] - [#52889]) ([blackbird docs])
-- Add missing device classes for climacell sensors ([@raman325] - [#52979]) ([climacell docs])
-- Enable basic type checking for recorder ([@emontnemery] - [#52440]) ([recorder docs])
-- Use entity class attributes for august ([@tkdrob] - [#52744]) ([august docs])
-- Make zwave_js value updated event logic more performant ([@raman325] - [#52997]) ([zwave_js docs])
-- Remove flume for allowed ignore coverage violations ([@frenck] - [#53001])
-- Remove defunct Weather Underground integration ([@frenck] - [#52999]) ([wunderground docs]) (breaking-change)
-- Update homekit to use network integration ([@bdraco] - [#52946]) ([homekit docs]) ([network docs])
-- Include future statistics in history/list_statistic_ids ([@emontnemery] - [#52942]) ([history docs]) ([recorder docs]) ([sensor docs])
-- Deprecate Lyft integration ([@frenck] - [#53005]) ([lyft docs]) (breaking-change)
-- Update statistics meta data on entity_id change ([@emontnemery] - [#52755]) ([recorder docs])
-- Add support for Z-Wave JS siren ([@raman325] - [#52948]) ([zwave_js docs])
-- Add missing test coverage for sirens ([@raman325] - [#53014]) ([siren docs])
-- Add zwave_js device triggers ([@raman325] - [#51968]) ([zwave_js docs])
+- util.percentage 类型的小改进 ([@emontnemery] - [#52581])
+- 改进 GIOS 集成的配置条目标题 ([@bieniu] - [#52583]) ([gios docs])
+- MQTT 类型的小改进 ([@emontnemery] - [#52578]) ([mqtt docs]) ([mysensors docs])
+- 为 init 和 coordinator 添加类型注解。小幅清理。([@RenierM26] - [#52506]) ([ezviz docs])
+- 为 Fritz 启用严格类型 ([@chemelli74] - [#50668]) ([fritz docs])
+- 清理 alarmdecoder ([@tkdrob] - [#52517]) ([alarmdecoder docs])
+- 将 hatasmota 提升至 0.2.20 ([@emontnemery] - [#52591]) ([tasmota docs])
+- 添加 home-assistant/core 作为 template 集成的代码所有者 ([@emontnemery] - [#52592]) ([template docs])
+- 在 GIOS 集成中使用 HA 位置名称作为 `name` ([@bieniu] - [#52585]) ([gios docs])
+- 将 numpy 升级到 1.21.0 ([@frenck] - [#52586]) ([compensation docs]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
+- 为 fan 启用基本类型检查 ([@emontnemery] - [#52471]) ([fan docs])
+- 移除 Guardian 不必要的 async_setup 方法 ([@bachya] - [#52597]) ([guardian docs])
+- 为 Ambient PWS 添加类型注解 ([@bachya] - [#52596]) ([ambient_station docs])
+- Python 3.9.6 / 基础镜像 2021.07.0 ([@pvizeli] - [#52605])
+- 将 opencv 提升至 4.5.2.54 ([@pvizeli] - [#52630]) ([opencv docs])
+- 修复 Waze Travel Time 测试 ([@thecode] - [#52663]) ([waze_travel_time docs])
+- 重构 stream 组件中解压缩时间戳验证逻辑 ([@allenporter] - [#52462]) ([stream docs])
+- 为 Guardian 添加缺失的类型注解 ([@bachya] - [#52598]) ([guardian docs])
+- 为 Notion 添加缺失的类型注解 ([@bachya] - [#52599]) ([notion docs])
+- 为 ReCollect Waste 添加缺失的类型注解 ([@bachya] - [#52600]) ([recollect_waste docs])
+- anel_pwrctrl 使用实体类属性 ([@tkdrob] - [#52594]) ([anel_pwrctrl docs])
+- avion 使用实体类属性 ([@tkdrob] - [#52696]) ([avion docs])
+- aurora_abb_power 使用实体类属性 ([@tkdrob] - [#52692]) ([aurora_abb_powerone docs])
+- 在 netatmo 中使用类属性 ([@cgtobi] - [#52705]) ([netatmo docs])
+- Aten pe 使用实体类属性 ([@tkdrob] - [#52687]) ([aten_pe docs])
+- 提示 str 类型而不是显式转换为 str ([@alengwenus] - [#52712]) ([lcn docs])
+- anthemav 使用实体类属性 ([@tkdrob] - [#52602]) ([anthemav docs])
+- apcupsd 使用实体类属性 ([@tkdrob] - [#52662]) ([apcupsd docs])
+- 将 Fronius 依赖升级到 0.5.3 ([@nielstron] - [#52737]) ([fronius docs])
+- aurora 使用实体类属性 ([@tkdrob] - [#52690]) ([aurora docs])
+- 为 Freedompro 添加设备信息 ([@stefano055415] - [#52715]) ([freedompro docs])
+- 为 zwave_js 灯添加过渡支持 ([@firstof9] - [#52160]) ([zwave_js docs])
+- 修复 stream 组件 c 扩展的 pylint 问题 ([@cdce8p] - [#52847]) ([stream docs])
+- 将预览任务重命名为 run ([@balloob] - [#52857])
+- bbb_gpio 使用实体类属性 ([@tkdrob] - [#52837]) ([bbb_gpio docs])
+- bayesian 使用实体类属性 ([@tkdrob] - [#52831]) ([bayesian docs])
+- Beewi smartclim 使用实体类属性 ([@tkdrob] - [#52839]) ([beewi_smartclim docs])
+- azure_devops 使用实体类属性 ([@tkdrob] - [#52698]) ([azure_devops docs])
+- arlo 使用实体类属性 ([@tkdrob] - [#52681]) ([arlo docs])
+- 为 BMW Connected Drive 添加 AllTrips 传感器 ([@EddyK69] - [#50420]) ([bmw_connected_drive docs])
+- 添加警报器平台 ([@raman325] - [#48309]) ([demo docs]) ([siren docs]) (new-integration)
+- 为 homematicip_cloud 卷帘添加设备类别 ([@LeszekSwirski] - [#52793]) ([homematicip_cloud docs])
+- 初步支持 zwave_js 设备条件 ([@raman325] - [#52003]) ([zwave_js docs])
+- 为 Huawei LTE 实现稳定的唯一 ID，设置时需要凭据 ([@scop] - [#49878]) ([huawei_lte docs]) (breaking-change)
+- 为 modbus 添加更多 data_types ([@janiversen] - [#52423]) ([modbus docs])
+- 修复 SamsungTV 排除 Soundbar 的问题 ([@chemelli74] - [#51023]) ([samsungtv docs])
+- Blinksticklight 使用实体类属性 ([@tkdrob] - [#52892]) ([blinksticklight docs])
+- Bh1750 使用实体类属性 ([@tkdrob] - [#52886]) ([bh1750 docs])
+- 从 typing 导入 Protocol ([@cdce8p] - [#52848])
+- Bizkaibus 使用实体类属性 ([@tkdrob] - [#52888]) ([bizkaibus docs])
+- 将 dessant/lock-threads 从 2.0.3 提升至 2.1.1 (@dependabot - [#52899])
+- Bitcoin 使用实体类属性 ([@tkdrob] - [#52887]) ([bitcoin docs])
+- 改进 Coinbase 选项流程的测试 ([@TomBrien] - [#52870]) ([coinbase docs])
+- 为 webhook 组件添加一些类型提示 ([@cgtobi] - [#52895]) ([webhook docs])
+- 改进 Tasmota 的类型（2/3）([@emontnemery] - [#52747]) ([tasmota docs])
+- apple_tv 使用实体类属性 ([@tkdrob] - [#52664]) ([apple_tv docs])
+- 为温度传感器 R-Z 设置 device_class ([@emontnemery] - [#52920])
+- 改进 Tasmota 的类型（3/3）([@emontnemery] - [#52748]) ([tasmota docs])
+- 将 sentry-sdk 升级到 1.3.0 ([@frenck] - [#52926]) ([sentry docs])
+- 修正 modbus 验证器中错误的 "raise"。([@janiversen] - [#52924]) ([modbus docs])
+- 改进 Tasmota 的类型（1/3）([@emontnemery] - [#52746]) ([mqtt docs]) ([tasmota docs])
+- 在 modbus 开关/风扇/灯的 turn_on/off 中添加数组写入 ([@janiversen] - [#52582]) ([modbus docs])
+- 为温度传感器 F-K 设置 device_class ([@emontnemery] - [#52918]) ([foobot docs]) ([fritzbox docs]) ([glances docs]) ([hddtemp docs]) ([ihc docs]) ([juicenet docs]) ([kaiterra docs])
+- 在 rituals 集成中使用 property 代替原始数据 ([@milanmeu] - [#52587]) ([rituals_perfume_genie docs])
+- 为温度传感器 L-Q 设置 device_class ([@emontnemery] - [#52919]) ([lacrosse docs]) ([luftdaten docs]) ([mfi docs]) ([mysensors docs]) ([notion docs]) ([openevse docs]) ([qnap docs])
+- 轮询 Nissan 服务器以获取电池更新 ([@bwduncan] - [#44826]) ([nissan_leaf docs])
+- 为温度传感器 A-E 设置 device_class ([@emontnemery] - [#49524])
+- bbox 使用实体类属性 ([@tkdrob] - [#52838]) ([bbox docs])
+- Blockchain 使用实体类属性 ([@tkdrob] - [#52894]) ([blockchain docs])
+- Blebox 使用实体类属性 ([@tkdrob] - [#52890]) ([blebox docs])
+- ESPHome 启用静态类型检查 ([@OttoWinter] - [#52348]) ([esphome docs])
+- Plex 使用实体类属性 ([@jjlawren] - [#52617]) ([plex docs])
+- 字符串格式化清理 ([@scop] - [#52937])
+- aqualogic 使用实体类属性 ([@tkdrob] - [#52668]) ([aqualogic docs])
+- 为 Netatmo 添加日程选择器 ([@cgtobi] - [#52909]) ([netatmo docs])
+- 修复警报器开启参数过滤 ([@raman325] - [#52947]) ([siren docs])
+- 在 zwave_js WS API 中处理 FailedCommand 异常 ([@raman325] - [#52461]) ([zwave_js docs])
+- 更改 Z-Wave JS 服务的行为 ([@raman325] - [#52941]) ([zwave_js docs])
+- mfi 和 zwave 传感器测试覆盖率的小改进 ([@emontnemery] - [#52935]) ([mfi docs]) ([zwave docs])
+- 为 Freedompro 添加开关支持 ([@stefano055415] - [#52727]) ([freedompro docs]) (new-integration) (new-platform)
+- 在 network 集成中公开 async_get_source_ip ([@bdraco] - [#52901]) ([network docs])
+- 切换为使用 entry.async_on_remove ([@raman325] - [#52952]) ([zwave_js docs])
+- 列出不支持统计的 statistic_ids 时返回空 ([@emontnemery] - [#52954]) ([history docs]) ([recorder docs])
+- 修复 modbus climate 精度配置变量 ([@Kirchoff] - [#52651]) ([modbus docs])
+- 处理 siren.turn_on 服务调用时验证音调是否有效 ([@raman325] - [#52953]) ([demo docs]) ([siren docs])
+- 改进 async_get_device_class_lookup 的文档字符串 ([@emontnemery] - [#52921])
+- 添加通用恒湿器集成 ([@Shulyaka] - [#36759]) ([generic_hygrostat docs]) (new-integration)
+- 为 Freedompro 添加传感器支持 ([@stefano055415] - [#52726]) ([freedompro docs]) (new-integration) (new-platform)
+- 为更多温度传感器设置 device_class ([@emontnemery] - [#52960]) ([dht docs]) ([ecobee docs]) ([htu21d docs]) ([mhz19 docs]) ([mysensors docs]) ([temper docs]) ([thermoworks_smoke docs]) ([waterfurnace docs])
+- automation 使用实体类属性 ([@tkdrob] - [#52694]) ([automation docs])
+- 为 Freedompro 添加二进制传感器支持 ([@stefano055415] - [#52717]) ([freedompro docs]) (new-integration) (new-platform)
+- 修复 flume converagerc ([@tkdrob] - [#52975])
+- 为 climacell 温度传感器设置设备类别 ([@emontnemery] - [#52965]) ([climacell docs])
+- 警报器平台的额外修复 ([@raman325] - [#52971]) ([siren docs])
+- aquostv 使用实体类属性 ([@tkdrob] - [#52670]) ([aquostv docs])
+- Blackbird 使用实体类属性 ([@tkdrob] - [#52889]) ([blackbird docs])
+- 为 climacell 传感器添加缺失的设备类别 ([@raman325] - [#52979]) ([climacell docs])
+- 为 recorder 启用基本类型检查 ([@emontnemery] - [#52440]) ([recorder docs])
+- august 使用实体类属性 ([@tkdrob] - [#52744]) ([august docs])
+- 使 zwave_js 值更新事件逻辑更高效 ([@raman325] - [#52997]) ([zwave_js docs])
+- 移除 flume 允许忽略覆盖率违规的设置 ([@frenck] - [#53001])
+- 移除已失效的 Weather Underground 集成 ([@frenck] - [#52999]) ([wunderground docs]) (breaking-change)
+- 更新 homekit 以使用 network 集成 ([@bdraco] - [#52946]) ([homekit docs]) ([network docs])
+- 在 history/list_statistic_ids 中包含未来统计数据 ([@emontnemery] - [#52942]) ([history docs]) ([recorder docs]) ([sensor docs])
+- 弃用 Lyft 集成 ([@frenck] - [#53005]) ([lyft docs]) (breaking-change)
+- 在 entity_id 更改时更新统计元数据 ([@emontnemery] - [#52755]) ([recorder docs])
+- 添加对 Z-Wave JS 警报器的支持 ([@raman325] - [#52948]) ([zwave_js docs])
+- 为警报器添加缺失的测试覆盖率 ([@raman325] - [#53014]) ([siren docs])
+- 添加 zwave_js 设备触发器 ([@raman325] - [#51968]) ([zwave_js docs])
 - Pylint 2.9.3 ([@Danielhiversen] - [#52972])
-- Use entity class attributes for Co2signal ([@Danielhiversen] - [#53032]) ([co2signal docs])
-- Support user-defined base currency for Coinbase exchange rate sensors ([@TomBrien] - [#52879]) ([coinbase docs])
-- Remove deprecated YAML configuration from Buienradar ([@frenck] - [#52939]) ([buienradar docs]) (breaking-change)
-- Bump actions/stale from 3.0.19 to 4 (@dependabot - [#53042])
-- Clean up freedompro ([@tkdrob] - [#52992]) ([freedompro docs])
-- Add lock support Freedompro ([@stefano055415] - [#52725]) ([freedompro docs]) (new-integration) (new-platform)
-- Use entity class attributes for bme680 ([@tkdrob] - [#53037]) ([bme680 docs])
-- Use entity class attributes for arcam_fmj ([@tkdrob] - [#52675]) ([arcam_fmj docs])
-- Add MQTT humidifier platform integration ([@jbouwh] - [#52828]) ([humidifier docs]) ([mqtt docs]) (new-integration)
-- Use entity class attributes for Bmp280 ([@tkdrob] - [#53036]) ([bmp280 docs])
-- Handle missing peername ([@ludeeus] - [#53052]) ([hassio docs])
-- Use entity class attributes for agent_dvr ([@tkdrob] - [#52501]) ([agent_dvr docs])
-- Use entity class attributes for Bloomsky ([@tkdrob] - [#53030]) ([bloomsky docs])
-- Use entity class attributes for androidtv ([@tkdrob] - [#52531]) ([androidtv docs])
-- Generate const files for config flow scaffolds ([@balloob] - [#53064])
-- Fix google test coverage ([@tkdrob] - [#53060])
-- Use Utility Meter configured name as friendly name ([@rklomp] - [#53051]) ([utility_meter docs])
-- Rewrite mocking in devolo Home Control tests ([@Shutgun] - [#53011]) ([devolo_home_control docs])
-- Update name from "generic" to "generic camera" ([@hmmbob] - [#53080]) ([generic docs])
-- Add cover support to Freedompro ([@stefano055415] - [#52723]) ([freedompro docs]) (new-integration) (new-platform)
-- Revert "Fix google test coverage (#53060)" ([@tkdrob] - [#53085])
-- Replace fritz profile switches by per device parental control switches ([@AaronDavidSchneider] - [#52721]) ([fritz docs]) (breaking-change)
-- Add fan support to Freedompro ([@stefano055415] - [#52724]) ([freedompro docs]) (new-integration) (new-platform)
-- Add On/Off as target values for zwave_js cover stop action ([@p4p3r] - [#52881]) ([zwave_js docs])
-- Update Plugwise Config Flow ([@bouwew] - [#47563]) ([plugwise docs])
-- Fix units for Fritz network sensors ([@chemelli74] - [#53026]) ([fritz docs])
-- Use entity class attributes for Bond ([@tkdrob] - [#53055]) ([bond docs])
-- Log source of discovery in Sonos ([@jjlawren] - [#53101]) ([sonos docs])
-- Replace local Barrier CC constants with library enums ([@kpine] - [#53109]) ([zwave_js docs])
-- Bump library version for Advantage Air ([@Bre77] - [#52813]) ([advantage_air docs])
-- Add more Gree switches ([@cmroche] - [#49629]) ([gree docs])
-- Add new unit types for better type checking ([@cdce8p] - [#53124]) ([climate docs]) ([devolo_home_control docs]) ([esphome docs]) ([fritzbox docs]) ([lcn docs]) ([mysensors docs]) ([zwave_js docs])
-- Improve error message when HomeKit does not support an entity ([@bdraco] - [#53129]) ([homekit docs])
-- Bump greeclimate to 0.11.8 ([@cmroche] - [#53148]) ([gree docs])
-- Fix home_connect test coverage ([@tkdrob] - [#53086])
-- Fix home plus control coverage ([@tkdrob] - [#53087])
-- Use entity class attributes for bosch_shc ([@tkdrob] - [#53057]) ([bosch_shc docs])
-- Add support for tilt only covers to HomeKit ([@bdraco] - [#53130]) ([homekit docs])
-- Use entity class attributes for arwn ([@tkdrob] - [#52683]) ([arwn docs])
-- Use entity class attributes for Blink ([@tkdrob] - [#52891]) ([blink docs])
-- Use entity class attributes for blinkt ([@tkdrob] - [#52893]) ([blinkt docs])
-- Update pylutron-caseta to 0.11.0 ([@defunctzombie] - [#53160]) ([lutron_caseta docs])
-- Fix hisense_aehw4a1 test exclusion ([@tkdrob] - [#53084])
-- Add _attr_state_class ([@Bre77] - [#52815]) ([advantage_air docs])
-- Show the name of the domain in HomeKit when selecting to include ([@bdraco] - [#53169]) ([homekit docs])
-- Please mypy. ([@janiversen] - [#53142]) ([alarmdecoder docs])
-- Bump zeroconf to 0.33.0 ([@bdraco] - [#53174]) ([zeroconf docs])
-- Upgrade pyupgrade to 2.21.2, apply its changes ([@scop] - [#52987])
-- Bump google-nest-sdm to 0.3.0 ([@allenporter] - [#53172]) ([nest docs])
-- Add CO2 and efficiency sensors to Vallox ([@viiru-] - [#48923]) ([vallox docs])
-- Run pyupgrade on homekit config_flow ([@bdraco] - [#53180]) ([homekit docs])
-- Cleanup redundant coveragerc entries ([@tkdrob] - [#53171])
-- Execute scripts from HomeKit ([@bdraco] - [#53106]) ([homekit docs]) (breaking-change)
-- Bump zeroconf to 0.33.1 ([@bdraco] - [#53179]) ([zeroconf docs])
-- Activate mypy for eafm ([@janiversen] - [#53184])
-- Correct typing in control4 and activate mypy ([@janiversen] - [#53156]) ([control4 docs])
-- Add Switcher config flow discovery support ([@thecode] - [#52316]) ([switcher_kis docs])
-- Add sound pressure unit constants (dB + dBa) ([@cdce8p] - [#53159]) ([awair docs]) ([demo docs]) ([isy994 docs]) ([mysensors docs]) ([netatmo docs]) ([point docs])
-- Add pylint CodeStyle extension ([@cdce8p] - [#53147])
-- Bugfix current temperature in gree climate ([@cmroche] - [#53149]) ([gree docs])
-- Correct typing in azure_devops and activate mypy ([@janiversen] - [#53152]) ([azure_devops docs])
-- Use entity class attributes for avea ([@tkdrob] - [#52695]) ([avea docs])
-- Activate mypy in aurora ([@janiversen] - [#53150]) ([aurora docs])
-- Modify AirVisual states to be translatable ([@bachya] - [#53133]) ([airvisual docs]) (breaking-change)
-- Use entity class attributes for Citybikes ([@tkdrob] - [#53167]) ([citybikes docs])
-- Upgrade black to 21.7b0 ([@frenck] - [#53192])
-- Remove I/O in Plex tests ([@jjlawren] - [#53196]) ([plex docs])
-- Upgrade numpy to 1.21.1 ([@frenck] - [#53194]) ([compensation docs]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
-- Upgrade holidays to 0.11.2 ([@frenck] - [#53191]) ([workday docs])
-- Correct typing in bsblan and activate mypy ([@janiversen] - [#53153]) ([bsblan docs])
-- Remove yaml support from Synology DSM ([@mib1185] - [#53197]) ([synology_dsm docs]) (breaking-change)
-- Use entity class attributes for bme280 ([@tkdrob] - [#53035]) ([bme280 docs])
-- Use entity class attributes for buienradar ([@tkdrob] - [#53166]) ([buienradar docs])
-- Add honeywell config flow ([@rdfurman] - [#50731]) ([honeywell docs]) (breaking-change)
-- Fix issues after pylint update ([@cdce8p] - [#53205]) ([xiaomi_miio docs])
-- Switch to dataclass from dictionary for climacell sensor definitions ([@raman325] - [#53168]) ([climacell docs])
-- Co2signal configflow ([@Danielhiversen] - [#53193]) ([co2signal docs]) (breaking-change)
-- Refactor KNX tests ([@farmio] - [#53183]) ([knx docs])
-- Small log addition for samsungtv ([@chemelli74] - [#53206]) ([samsungtv docs])
-- Remove duplicate functions in modbus climate/sensor. ([@janiversen] - [#53141]) ([modbus docs])
-- Upgrade modbus to quality level "silver". ([@janiversen] - [#53186]) ([modbus docs])
-- mypy cleanup for homeassistant.components.nest ([@allenporter] - [#53214]) ([nest docs])
-- Increase interval to stop Connection reset by peer ([@aav7fl] - [#53202]) ([mutesync docs])
-- Mark ZHA Light methods as a callbacks ([@Adminiuga] - [#53170]) ([zha docs])
-- Bump codecov/codecov-action from 1.5.2 to 2.0.1 (@dependabot - [#53216])
-- Correct typing and activate mypy. ([@janiversen] - [#53217]) ([huisbaasje docs])
-- Add support for options in zwave_js.set_value service ([@raman325] - [#53212]) ([zwave_js docs])
-- Use entity class attributes for acer_projector ([@tkdrob] - [#52432]) ([acer_projector docs])
-- Update python-typing-update to v0.3.5 ([@cdce8p] - [#53223])
-- Use entity class attributes for Brottsplatskartan ([@tkdrob] - [#53163]) ([brottsplatskartan docs])
-- Tibber, accumulated reward ([@Danielhiversen] - [#53195]) ([tibber docs])
-- Review comments on earlier merge. ([@janiversen] - [#53221]) ([azure_devops docs]) ([insteon docs])
-- Add unique ID support to light, cover and media player groups ([@frenck] - [#53225]) ([group docs])
-- Revert new unit types ([@cdce8p] - [#53226])
-- Use entity class attributes for Brunt ([@tkdrob] - [#53164]) ([brunt docs])
-- Add new electrical unit constants (mV + mA) ([@cdce8p] - [#53158])
-- Correct typing in Insteon and activate mypy ([@janiversen] - [#53222]) ([insteon docs])
-- Address style issues in nest typing ([@allenporter] - [#53236]) ([nest docs])
-- Address late review of Co2 signal ([@Danielhiversen] - [#53232]) ([co2signal docs])
-- Tibber use dataclass ([@Danielhiversen] - [#53233]) ([tibber docs])
-- Update lock entity to support locking, unlocking, jammed ([@bdraco] - [#51455]) ([lock docs])
-- Add typing in dynalite and activate mypy ([@janiversen] - [#53238]) ([dynalite docs])
-- Add friendly name to Fritz profile switches ([@chemelli74] - [#53190]) ([fritz docs])
-- Add last reset and state class to rainforest eagle ([@balloob] - [#52951]) ([rainforest_eagle docs])
-- Address late review of Ambiclimate, code clean up ([@Danielhiversen] - [#53231]) ([ambiclimate docs])
-- Fix typing for climacell dataclass ([@raman325] - [#53240]) ([climacell docs])
-- Rename and reorganize electric unit constants ([@cdce8p] - [#53243]) (breaking-change)
-- Tibber, remove yaml support ([@Danielhiversen] - [#53235]) ([tibber docs]) (breaking-change)
-- Use unit constants ([@cdce8p] - [#53244]) ([fritz docs]) ([powerwall docs])
-- Melcloud use NamedTuple ([@Danielhiversen] - [#53234]) ([melcloud docs])
-- Correct set_temperature in modbus climate ([@janiversen] - [#52923]) ([modbus docs])
-- Cleanup regroup handling in Sonos ([@jjlawren] - [#53241]) ([sonos docs])
-- Fix alert infinite loop on repeat interval of 0 ([@PeteRager] - [#52628]) ([alert docs])
-- Update requirement of homematicip_cloud component to v1.0.1 ([@web-dc] - [#51407]) ([homematicip_cloud docs])
-- Fix modbus setting string as temperature in climate platform ([@frenck] - [#53249]) ([modbus docs])
-- Add extra state attributes to goalzero ([@tkdrob] - [#52932]) ([goalzero docs])
-- Update BlinkStick to 1.2.0 ([@jtitley] - [#52244]) ([blinksticklight docs])
-- Type _attr_extra_state_attributes as a MutableMapping ([@bachya] - [#52616])
-- Advantage Air add zone temperature sensors ([@Bre77] - [#51941]) ([advantage_air docs])
-- Avoid supplemental discovery of ignored upnp entry ([@StevenLooman] - [#53250]) ([upnp docs])
-- Bump pylitterbot to 2021.7.2 ([@natekspencer] - [#53254]) ([litterrobot docs])
-- Ensure Ambient PWS is strictly typed ([@bachya] - [#53251])
-- Correct typing in edl21 and activate mypy. ([@janiversen] - [#53188]) ([edl21 docs])
-- Update alexa lock to support locking, unlocking, jammed ([@bdraco] - [#52841]) ([alexa docs])
-- Recreate HomeKit accessories when calling the reset_accessory service ([@bdraco] - [#53199]) ([homekit docs])
-- Auto recreate HomeKit TVs when the sources are out of sync ([@bdraco] - [#53208]) ([homekit docs])
-- Bump httpx to 0.18.2 ([@bdraco] - [#53257])
-- Update august to support locking, unlocking, jammed ([@bdraco] - [#52814]) ([august docs])
-- Update google assistant locks to support locking, unlocking, jammed ([@bdraco] - [#52820]) ([google_assistant docs])
-- Update template lock to support locking, unlocking, jammed ([@bdraco] - [#52817]) ([template docs])
-- Update homekit controller lock to support locking, unlocking, jammed ([@bdraco] - [#52821]) ([homekit_controller docs])
-- Update homekit lock to support locking, unlocking, jammed ([@bdraco] - [#52819]) ([homekit docs])
-- Drop support for fan speeds and support reverse ([@elupus] - [#53105]) ([google_assistant docs]) (breaking-change)
-- Make additional input for zwave_js device triggers optional ([@raman325] - [#53134]) ([zwave_js docs])
-- Convert Mill consumption attributes to sensors ([@Danielhiversen] - [#52311]) ([mill docs]) (breaking-change) (new-platform)
-- Set modbus entity to non-available unless scan_interval=0 ([@janiversen] - [#53155]) ([modbus docs]) (breaking-change)
-- Calculate count automatically in modbus platforms ([@janiversen] - [#53116]) ([modbus docs])
-- Netatmo, use nameclass ([@Danielhiversen] - [#53247]) ([netatmo docs])
-- Code quality improvements for goalzero ([@tkdrob] - [#53260]) ([goalzero docs])
-- Fix lint on dev ([@balloob] - [#53265]) ([mill docs])
-- Tibber, use nameclass ([@Danielhiversen] - [#53242]) ([tibber docs])
-- Fix MQTT to allow setting an unknown Select state ([@frenck] - [#53227]) ([mqtt docs])
-- Allow for alternative external Growatt servers ([@muppet3000] - [#53102]) ([growatt_server docs])
-- Adax heaters ([@Danielhiversen] - [#50998]) ([adax docs]) (new-integration)
-- Use entity class attributes for arduino ([@tkdrob] - [#52677]) ([arduino docs])
-- Use entity class attributes for atag ([@tkdrob] - [#52686]) ([atag docs])
-- Add config flow to nfandroidtv ([@tkdrob] - [#51280]) ([nfandroidtv docs])
-- Use entity class attributes for airvisual ([@tkdrob] - [#52503]) ([airvisual docs])
-- Use entity class attributes for Bmw connected drive ([@tkdrob] - [#53054]) ([bmw_connected_drive docs])
-- Use entity class attributes for arest ([@tkdrob] - [#52678]) ([arest docs])
-- Use entity class attributes for Broadlink ([@tkdrob] - [#53058]) ([broadlink docs])
-- Add reauth flow to Synology DSM ([@mib1185] - [#53204]) ([synology_dsm docs])
-- Improve typing in Shelly integration ([@bieniu] - [#52544]) ([shelly docs])
-- Fix incorrect unit ([@cdce8p] - [#53274]) ([fritz docs])
-- Fix similar network names for Fritz ([@chemelli74] - [#53278]) ([fritz docs])
-- Use entity class attributes for Bsblan ([@tkdrob] - [#53165]) ([bsblan docs])
-- Convert skybell to use NamedTuple ([@janiversen] - [#53269]) ([skybell docs])
-- Convert ebox to use NamedTuple ([@janiversen] - [#53272]) ([ebox docs])
-- Add new unit constants ([@cdce8p] - [#53258]) ([ambient_station docs]) ([arwn docs]) ([huawei_lte docs])
-- Refactor goalzero ([@tkdrob] - [#53282]) ([goalzero docs])
-- Flipr integration ([@cnico] - [#46582]) ([flipr docs]) (new-integration)
-- Add missing type annotations to Airvisual ([@bachya] - [#52615]) ([airvisual docs])
-- Add refresh after turning switch on or off and type annotations to ezviz ([@RenierM26] - [#52469]) ([ezviz docs])
-- Upgrade PyNaCl to 1.4.0 ([@frenck] - [#53287]) ([mobile_app docs]) ([owntracks docs])
-- Use None instead of STATE_UNKNOWN in template lock ([@bdraco] - [#53286]) ([template docs])
-- Add type annotations for Netatmo ([@cgtobi] - [#52811]) ([netatmo docs])
-- Add WS API to access solar forecast data ([@balloob] - [#53264]) ([forecast_solar docs])
-- Test KNX switch ([@farmio] - [#53289]) ([knx docs])
-- Migrate forecast solar to v2 ([@balloob] - [#53259]) ([forecast_solar docs])
-- Avoid dataclass incompat with mock spec ([@balloob] - [#53298]) ([forecast_solar docs])
-- Use NamedTuple - nws ([@cdce8p] - [#53293]) ([nws docs])
-- Use NamedTuple - metoffice ([@cdce8p] - [#53294]) ([metoffice docs])
-- Use NamedTuple - glances ([@cdce8p] - [#53297]) ([glances docs])
-- Use NamedTuple - ondilo_ico ([@cdce8p] - [#53296]) ([ondilo_ico docs])
-- Use NamedTuple - epsonworkforce ([@cdce8p] - [#53295]) ([epsonworkforce docs])
-- Ensure Guardian is strictly typed ([@bachya] - [#53253]) ([guardian docs])
-- Bump zwave-js-server-python to 0.28.0 ([@raman325] - [#53302]) ([zwave_js docs])
-- Block title in strings.json unless internal or allowed ([@balloob] - [#53304])
-- Add support for updating the ISY ip address from discovery ([@bdraco] - [#53290]) ([isy994 docs])
-- Use entity class attributes for Bluesound ([@tkdrob] - [#53033]) ([bluesound docs])
-- Disable speeds for first gen Xiaomi_miio air purifiers ([@jbouwh] - [#52772]) ([xiaomi_miio docs])
-- Use NamedTuple - brother ([@cdce8p] - [#53330]) ([brother docs])
-- Speedtestdotnet code cleanup and type hints ([@engrbm87] - [#52533]) ([speedtestdotnet docs])
-- Use NamedTuple - rova ([@cdce8p] - [#53292]) ([rova docs])
-- Add a homekit.unpair service to forcefully remove pairings ([@bdraco] - [#53303]) ([homekit docs])
-- Remove energy attributes from switch platform in devolo Home Control ([@Shutgun] - [#53335]) ([devolo_home_control docs]) (breaking-change)
-- Switch wirelesstag to use cloud push ([@sergeymaysak] - [#50984]) ([wirelesstag docs])
-- Add Automate Pulse Hub v2 support ([@sillyfrog] - [#39501]) ([automate docs]) (new-integration)
-- Use entity class attributes for caldav ([@tkdrob] - [#53332]) ([caldav docs])
-- Use NamedTuple - rainbird ([@cdce8p] - [#53329]) ([rainbird docs])
-- Upgrade wled to 0.7.3 ([@frenck] - [#53340]) ([wled docs])
-- Fritzbox enable temp sensor ([@mib1185] - [#52558]) ([fritzbox docs])
-- Add state class and last reset to consumption sensor in devolo Home Control ([@Shutgun] - [#53337]) ([devolo_home_control docs])
-- Fix for issue #53031 ([@MrHarcombe] - [#53343]) ([metoffice docs])
-- Making Pytest default for VS code ([@chemelli74] - [#53203])
-- Handle more Sonos snapshot restore scenarios ([@jjlawren] - [#53277]) ([sonos docs]) (breaking-change)
-- Bump aionotion to 3.0.2 ([@bachya] - [#53354]) ([notion docs])
-- Create APIs for Insteon panel ([@teharris1] - [#49785]) ([insteon docs]) (new-integration)
-- Replace util.get_local_ip in favor of components.network.async_get_source_ip() - part 1 ([@chemelli74] - [#52980]) (breaking-change)
-- Do not automatically add title to strings.json ([@balloob] - [#53350])
-- Update to PyVicare 1.0 ([@oischinger] - [#53281]) ([vicare docs]) (breaking-change)
-- Use entity class attributes for canary ([@tkdrob] - [#53333]) ([canary docs])
-- Store JSON in database in compact format ([@frenck] - [#53364]) ([recorder docs])
-- Bump HAP-python to 3.5.2 ([@bdraco] - [#53362]) ([homekit docs])
-- Move Sonos to upstream SoCo ([@amelchio] - [#53351]) ([sonos docs])
-- Use entity class attributes for Cert expiry ([@tkdrob] - [#53363]) ([cert_expiry docs])
-- Add motionEye switches ([@dermotduffy] - [#52491]) ([motioneye docs]) (new-platform)
-- Move Fritzbox power, energy and temperature switch attributes to sensors ([@mib1185] - [#52562]) ([fritzbox docs]) (breaking-change)
-- Upgrade wled to 0.8.0 ([@frenck] - [#53376]) ([wled docs])
-- Send initial status in zwave_js WS API cmds to subscribe to updates ([@raman325] - [#53386]) ([zwave_js docs])
-- Add new input to zwave_js.multicast_set_value service ([@raman325] - [#53369]) ([zwave_js docs])
-- Support group events for AC switches and binary sensors. Fixes #53065. ([@bnordli] - [#53384]) ([rfxtrx docs])
-- Upgrade debugpy to 1.4.0 ([@frenck] - [#53284]) ([debugpy docs])
-- Add support for power data from Koogeek SW2 via homekit_controller ([@Jc2k] - [#53378]) ([homekit_controller docs])
-- Enforce strict typing for Notion ([@bachya] - [#53355]) ([notion docs])
-- Convert CO2Signal to data update coordinator and add fossil fuel percentage ([@balloob] - [#53370]) ([co2signal docs])
-- Use class attributes in devolo Home Control ([@Shutgun] - [#53360]) ([devolo_home_control docs])
-- Handle homekit accessories where the pairing flag is wrong ([@Jc2k] - [#53385]) ([homekit_controller docs])
-- Use entity class attributes for asuswrt ([@tkdrob] - [#52685]) ([asuswrt docs])
-- Fix motionEye switch refresh bug ([@dermotduffy] - [#53413]) ([motioneye docs])
-- Add missing string interpolation ([@samueltardieu] - [#53422]) ([zha docs])
-- Add transition to LiteJet ([@joncar] - [#47657])
-- Use entity class attributes for advantage_air ([@tkdrob] - [#52498]) ([advantage_air docs])
-- Test KNX services ([@farmio] - [#53367]) ([knx docs])
-- Ensure PyPI packages can still be installed on high latency connections ([@bdraco] - [#53365])
-- Update Plugwise config_flow once more ([@bouwew] - [#53423]) ([plugwise docs])
-- Bump to py-synologydsm-api 1.0.3 ([@mib1185] - [#53402]) ([synology_dsm docs])
-- Enforce strict typing for OpenUV ([@bachya] - [#53409]) ([openuv docs])
-- Test KNX select ([@farmio] - [#53371]) ([knx docs])
-- Upgrade open-garage to 0.1.5 ([@davidjb] - [#53412]) ([opengarage docs])
-- Add support for Velux light devices ([@bramstroker] - [#49338]) ([velux docs]) (new-platform)
-- Ensure HomeKit accessories are started again after reset ([@bdraco] - [#53372]) ([homekit docs])
-- Add yale_smart_alarm config flow and coordinator ([@gjohansson-ST] - [#50850]) ([yale_smart_alarm docs]) (breaking-change)
-- Bump yalesmartalarmclient to 0.3.4 ([@gjohansson-ST] - [#53431]) ([yale_smart_alarm docs])
-- Add myself to webOS TV codeowners ([@thecode] - [#53428]) ([webostv docs])
-- Use entity class attributes for climacell ([@tkdrob] - [#53444]) ([climacell docs])
-- Fix System Bridge unique key for filesystem sensors ([@timmo001] - [#53446]) ([system_bridge docs])
-- Address late review of Adax ([@Danielhiversen] - [#53456]) ([adax docs])
-- Fix wan/device uptime and add state_class to counters for Fritz ([@chemelli74] - [#52574]) ([fritz docs])
-- Pass clientsession. ([@dermotduffy] - [#53455]) ([motioneye docs])
-- Bump aioambient to 1.2.4 ([@timmo001] - [#53467]) ([ambient_station docs])
-- Bugfix package 0.3.4 ([@gjohansson-ST] - [#53470]) ([yale_smart_alarm docs])
-- Codereview fixes. ([@dermotduffy] - [#53452]) ([motioneye docs])
-- Feature/google calendar read only support ([@BottlecapDave] - [#52790]) ([google docs])
-- Late review comment in edl21 ([@janiversen] - [#53464]) ([edl21 docs])
-- Bump up ZHA dependencies ([@Adminiuga] - [#53472]) ([zha docs])
-- Fix flakey august pubnub test ([@bdraco] - [#53474]) ([august docs])
-- Reduce repetitive noise in Sonos debug logs ([@jjlawren] - [#53352]) ([sonos docs])
-- Bump codecov/codecov-action from 2.0.1 to 2.0.2 (@dependabot - [#53487])
-- Allow zeroconf name change if there is another Home Assistant running on the local network ([@bdraco] - [#53476]) ([zeroconf docs])
-- Deprecate wled.preset service ([@frenck] - [#53383]) ([wled docs]) (breaking-change)
-- Add WLED playlist support ([@frenck] - [#53381]) ([wled docs]) (breaking-change)
-- Add state class measurement to sensors where suitable for Synology DSM ([@mib1185] - [#53468]) ([synology_dsm docs])
-- Update pyupgrade to v2.23.0 ([@cdce8p] - [#53495])
-- Reduce min scan interval to 10s for InfluxDB ([@broadcasttechie] - [#53276]) ([influxdb docs])
-- Address late review of homekit_controller ([@Jc2k] - [#53492]) ([homekit_controller docs])
-- Update pylint to 2.9.5 ([@cdce8p] - [#53496])
-- Add MAC to SamsungTV when missing ([@chemelli74] - [#53479]) ([samsungtv docs])
-- Increase pool max size for urllib3 in Fritz integration ([@chemelli74] - [#53461]) ([fritz docs])
-- Broadlink, remove attr_current_power_w and add sensor ([@Danielhiversen] - [#53342]) ([broadlink docs]) (breaking-change)
-- Support controlling Flowerbud spray level via homekit_controller ([@Jc2k] - [#53493]) ([homekit_controller docs])
-- Support energy/power sensors in the WeMo component ([@esev] - [#53419]) ([wemo docs]) (new-platform)
-- Add zwave_js WS API commands to get statistics ([@raman325] - [#53393]) ([zwave_js docs])
-- Add energy integration ([@bramkragten] - [#52001]) ([default_config docs]) ([energy docs]) ([history docs]) ([websocket_api docs]) (new-integration)
-- Mark energy integration as internal ([@frenck] - [#53513]) ([energy docs])
-- Add country code to co2signal state attributes ([@balloob] - [#53512]) ([co2signal docs])
-- Bump motioneye-client version to v0.3.11 ([@dermotduffy] - [#53504]) ([motioneye docs])
-- Musiccast grouping fixes ([@micha91] - [#52339]) ([yamaha_musiccast docs])
-- Rename Prometheus metrics to conform with naming guidelines ([@knyar] - [#50156]) ([prometheus docs]) (breaking-change)
-- Change integration modbus to use _attr variables ([@janiversen] - [#53511]) ([modbus docs])
-- Use entity class attributes for cloud ([@tkdrob] - [#53445]) ([cloud docs])
-- Add crossfade control support to Sonos ([@jjlawren] - [#53228]) ([sonos docs])
-- Add SensorEntityDescription class ([@frenck] - [#53357]) ([ambee docs]) ([sensor docs])
-- Make sure that vocolinc flowerbud humidity sensor is exposed (via homekit_controller) ([@Jc2k] - [#53518]) ([homekit_controller docs])
-- xknx 0.18.9 ([@farmio] - [#53519]) ([knx docs])
-- Fix typo in codeowners ([@oxan] - [#53520]) ([coronavirus docs]) ([energy docs])
-- Update frontend to 20210726.0 ([@bramkragten] - [#53522]) ([frontend docs])
-- Add description classes to entity components ([@frenck] - [#53521])
-- Address late review comments on Netatmo ([@cgtobi] - [#53524]) ([netatmo docs])
-- Fix Rituals Perfume Genie sensors icons ([@milanmeu] - [#53517]) ([rituals_perfume_genie docs])
-- Upgrade pyrituals to 0.0.6 ([@milanmeu] - [#53527]) ([rituals_perfume_genie docs])
-- Adjust typing of _attr_extra_state_attributes ([@frenck] - [#53529]) ([airvisual docs]) ([guardian docs]) ([netatmo docs]) ([openuv docs]) ([sia docs])
-- Increase static type coverage for nest integration ([@allenporter] - [#53475]) ([nest docs])
-- Use EntityDescription - nws ([@cdce8p] - [#53523]) ([nws docs])
-- Add MFA Capability to Tesla Integration ([@BreakingBread0] - [#53245]) ([tesla docs])
-- Ensure Jewish Calendar returns an iso formatted timestamp ([@frenck] - [#52722]) ([jewish_calendar docs]) (breaking-change)
-- Clean wemo sensor attributes ([@esev] - [#53532]) ([wemo docs])
-- Update nexia to 0.9.11 ([@mdz] - [#53534]) ([nexia docs])
-- Enforce strict typing for Flu Near You ([@bachya] - [#53407]) ([flunearyou docs])
-- Enforce strict typing for RainMachine ([@bachya] - [#53414]) ([rainmachine docs])
-- Add select entities to ESPHome ([@jesserockz] - [#53526]) ([esphome docs])
-- Enable strict typing for Rituals Perfume Genie ([@milanmeu] - [#53543]) ([rituals_perfume_genie docs])
-- Enforce strict typing for Tile ([@bachya] - [#53410]) ([tile docs])
-- Use SensorEntityDescription for wemo ([@esev] - [#53537]) ([wemo docs])
-- Use SensorEntityDescription in Airly integration ([@bieniu] - [#53540]) ([airly docs])
-- Use SensorEntityDescription in Nettigo Air Monitor ([@bieniu] - [#53539]) ([nam docs])
-- Replace HomeAssistantType with HomeAssistant ([@milanmeu] - [#53545]) ([hyperion docs]) ([lcn docs]) ([meteoclimatic docs]) ([modern_forms docs]) ([philips_js docs]) ([siren docs]) ([yamaha_musiccast docs])
-- Remove incorrect use of ConfigType in config flows ([@milanmeu] - [#53544])
-- UniFi lies about the client being noted, using the real note instead if it exists ([@Kane610] - [#53542]) ([unifi docs])
-- Update spider integration to support HEM ([@peternijssen] - [#53397]) ([spider docs]) (breaking-change) (new-platform)
-- Replace ServiceCallType with ServiceCall in lcn services ([@milanmeu] - [#53547]) ([lcn docs])
-- Use entity descriptions classes in DSMR ([@frenck] - [#53549]) ([dsmr docs])
-- Upgrade Rituals Perfume Genie to quality level "silver" ([@milanmeu] - [#53550]) ([rituals_perfume_genie docs])
-- Use EntityDescription - metoffice ([@cdce8p] - [#53555]) ([metoffice docs])
-- Ignore Sonos Boost devices during discovery v2 ([@jjlawren] - [#53358]) ([sonos docs])
-- Use EntityDescription - glances ([@cdce8p] - [#53559]) ([glances docs])
-- Use SensorEntityDescription in Brother integration ([@bieniu] - [#53558]) ([brother docs])
-- Add initial version for the YouLess integration ([@gjong] - [#41942]) ([youless docs]) (new-integration)
-- Use EntityDescription - epsonworkforce ([@cdce8p] - [#53556]) ([epsonworkforce docs])
-- Use entity descriptions classes in Forecast.Solar ([@frenck] - [#53553]) ([forecast_solar docs])
-- Refactor the logic for peeking into the start of the stream ([@allenporter] - [#52699]) ([stream docs])
-- Use EntityDescription - rainbird ([@cdce8p] - [#53560]) ([rainbird docs])
-- Bump matrix-client to 0.4.0 ([@johansmitsnl] - [#53508]) ([matrix docs])
-- Use EntityDescription - ebox ([@cdce8p] - [#53565]) ([ebox docs])
-- Split color temp and color into separate HomeKit services when a light supports both ([@bdraco] - [#53471]) ([homekit docs])
-- Bump `gios` library to version 2.0 ([@bieniu] - [#53557]) ([gios docs])
-- Use EntityDescription - rova ([@cdce8p] - [#53531]) ([rova docs])
-- Fix various zeroconf IPv6 compatibility issues ([@vfreex] - [#53505]) ([network docs]) ([zeroconf docs])
-- KNX: Support for HS-color lights ([@farmio] - [#53538]) ([knx docs])
-- Add more mysensors sensor attributes ([@MartinHjelmare] - [#53566]) ([mysensors docs]) (breaking-change)
-- Use EntityDescription - skybell ([@cdce8p] - [#53564]) ([skybell docs])
-- Use entity class attributes for Cast ([@tkdrob] - [#53348]) ([cast docs])
-- Use EntityDescription - tibber ([@cdce8p] - [#53569]) ([tibber docs])
-- Use entity class attributes for clementine ([@tkdrob] - [#53405]) ([clementine docs])
-- Allow removing workday holidays by name ([@matthewgottlieb] - [#52700]) ([workday docs])
-- Move the coordinator logic to the BroadlinkEntity class ([@felipediel] - [#53571]) ([broadlink docs])
-- Bump yalexs to 1.1.13 to fix august doorsense offline at startup ([@bdraco] - [#53574]) ([august docs])
-- Replace util.get_local_ip in favor of components.network.async_get_source_ip() - part 3 ([@chemelli74] - [#53424]) ([emulated_roku docs]) (breaking-change)
-- Bump pyairvisual to 5.0.9 ([@bachya] - [#53578]) ([airvisual docs])
-- Remove garmin_connect integration ([@cyberjunky] - [#52808]) ([garmin_connect docs]) (breaking-change)
-- Create stats for all sensors that have % unit and are measurement ([@balloob] - [#53576]) ([sensor docs])
-- Enforce strict typing for SimpliSafe ([@bachya] - [#53417]) ([simplisafe docs])
-- Add Prosegur Alarms ([@dgomes] - [#44679]) ([prosegur docs]) (new-integration)
-- Refactor bme280, add SPI support ([@Kuzj] - [#48775]) ([bme280 docs]) (breaking-change)
-- Rename snapshot -> backup ([@ludeeus] - [#51629]) ([hassio docs]) (breaking-change)
-- Use EntityDescription - ondilo_ico ([@cdce8p] - [#53579]) ([ondilo_ico docs])
-- Use EntityDescription - dwd_weather_warnings ([@cdce8p] - [#53580]) ([dwd_weather_warnings docs])
-- Use EntityDescription - climacell ([@cdce8p] - [#53573]) ([climacell docs])
-- Use EntityDescription - melcloud ([@cdce8p] - [#53572]) ([melcloud docs])
-- Add DeviceRegistry template functions ([@raman325] - [#53131])
-- Bump frontend to 20210727.0 ([@balloob] - [#53591]) ([frontend docs])
-- Add statistics support for SMA energy sensors ([@bramkragten] - [#53589]) ([sma docs])
-- Add currency to location data ([@ludeeus] - [#53575]) ([config docs]) ([ps4 docs])
-- Fix mypy type for timestamp validator ([@allenporter] - [#53598]) ([stream docs])
-- Use EntityDescription - netatmo ([@cdce8p] - [#53568]) ([netatmo docs])
-- Use SensorEntityDescription in GIOS integration ([@bieniu] - [#53581]) ([gios docs])
-- Bump plexapi to 4.7.0 ([@jjlawren] - [#53597]) ([plex docs])
-- Improve CO2Signal error handling ([@balloob] - [#53602]) ([co2signal docs])
-- Enforce strict typing for ReCollect Waste ([@bachya] - [#53356]) ([recollect_waste docs])
-- Add currency core configuration ([@frenck] - [#53541]) ([api docs]) ([config docs])
-- Use the new EntityDescription for motionEye switches ([@dermotduffy] - [#53536]) ([motioneye docs])
-- Add this variable for use by automation and script templates ([@r-t-s] - [#52774]) ([automation docs]) ([script docs])
-- Enable strict static type checking for nest integration ([@allenporter] - [#53535]) ([nest docs])
-- Skip 'None' values when restoring climate scenes ([@allenporter] - [#53484]) ([climate docs])
-- Fix missing encoding with open() ([@cdce8p] - [#53593])
-- Combine some stream test mocks ([@allenporter] - [#53600]) ([stream docs])
-- Use SensorEntityDescription in AccuWeather integration ([@bieniu] - [#53604]) ([accuweather docs])
-- Pin pandas to 1.3.0 ([@pvizeli] - [#53607])
-- Xiaomi_Miio Humidifier rework ([@jbouwh] - [#52366]) ([xiaomi_miio docs]) (breaking-change)
-- Remove unnecessary `init_integration()` call in NAM tests ([@bieniu] - [#53609]) ([nam docs])
-- Add mixin classes for required keys in EntityDescription ([@cdce8p] - [#53610]) ([climacell docs]) ([melcloud docs]) ([netatmo docs])
-- Remove Rituals DiffuserSwitch extra_state_attributes ([@milanmeu] - [#53611]) ([rituals_perfume_genie docs]) (breaking-change)
-- Clean device initialization log for Xiaomi Miio humidifiers ([@bieniu] - [#53612]) ([xiaomi_miio docs])
-- Auto reset on value going back to 0 in ESPHome ([@jesserockz] - [#53592]) ([esphome docs])
-- Add Khadas VIM3 ([@agners] - [#53616])
-- Bump zeroconf to 0.33.2 ([@bdraco] - [#53625]) ([zeroconf docs])
-- Remove currency from energy, use core config ([@bramkragten] - [#53615]) ([energy docs])
-- Fix broadlink creating duplicate unique IDs (2) ([@felipediel] - [#53622]) ([broadlink docs])
-- Add deCONZ support for Legrand Self-e ZGP switches ([@fredericseiler] - [#53008]) ([deconz docs])
-- Upgrade ns-api to 3.0.5 ([@Danielhiversen] - [#53620]) ([nederlandse_spoorwegen docs])
-- Remove CONNECTION_CLASS from Yale Smart Alarm ConfigFlow ([@milanmeu] - [#53629]) ([yale_smart_alarm docs])
-- Test KNX events ([@farmio] - [#53433]) ([knx docs])
-- Fix Yale Smart Alarm strings ([@milanmeu] - [#53627]) ([yale_smart_alarm docs])
-- Include advertise_addr in Sonos logs when used ([@jjlawren] - [#53617]) ([sonos docs])
-- Add climate support to Freedompro ([@stefano055415] - [#52720]) ([freedompro docs]) (new-integration) (new-platform)
-- Use entity class attributes for cmus ([@tkdrob] - [#53458]) ([cmus docs])
-- Bump frontend to 20210728.0 ([@balloob] - [#53634]) ([frontend docs])
-- Only declare powerwall login failure after 5 attempts ([@bdraco] - [#53635]) ([powerwall docs])
-- Add CameraEntityDescription to camera integration ([@janiversen] - [#53636]) ([camera docs])
-- Fix missing supported_features when only custom presets for ESPHome ([@OttoWinter] - [#53632]) ([esphome docs])
-- Tado, setup to return False and not ConfigEntryNotReady on RuntimeError ([@milanmeu] - [#53637]) ([tado docs])
-- Add renault integration ([@epenet] - [#39605]) ([renault docs]) (new-integration)
-- Add zwave_js.reset_meter service ([@raman325] - [#53390]) ([zwave_js docs]) (beta fix)
-- Fix invalid homekit state when arming ([@bdraco] - [#53646]) ([homekit docs]) (beta fix)
-- Add last reset to enphase sensors ([@balloob] - [#53653]) ([enphase_envoy docs]) (beta fix)
-- Add last reset to Shelly ([@balloob] - [#53654]) ([shelly docs]) (beta fix)
-- Bump aiolip to 1.1.6 to fix timeout with ident ([@bdraco] - [#53660]) ([lutron_caseta docs]) (beta fix)
-- Add device class energy and last reset to sense ([@bdraco] - [#53667]) ([sense docs]) (beta fix)
-- Allow uploading large snapshots ([@sabeechen] - [#53528]) ([hassio docs]) (beta fix)
-- Move TP-Link power and energy switch attributes to sensors ([@mib1185] - [#53596]) ([tplink docs]) (breaking-change) (beta fix) (new-platform)
-- Add enabled attribute to zwave_js discovery model ([@raman325] - [#53645]) ([zwave_js docs]) (beta fix)
-- Prosegur code quality improvements ([@dgomes] - [#53647]) ([prosegur docs]) (beta fix)
-- Fix unhandled exception with Guardian paired sensor coordinators ([@bachya] - [#53663]) ([guardian docs]) (beta fix)
-- Add energy support for zwave_js meter CC entities ([@raman325] - [#53665]) ([zwave_js docs]) (beta fix)
-- Skip each ssdp listener that fails to bind ([@bdraco] - [#53670]) ([ssdp docs]) (beta fix)
-- pyWeMo version bump (0.6.6) ([@esev] - [#53671]) ([wemo docs]) (beta fix)
-- Bump nest to version 0.3.5 ([@allenporter] - [#53672]) ([nest docs]) (beta fix)
-- Fix `last_reset_topic` config replaces `state_topic` for sensor platform ([@bieniu] - [#53677]) ([mqtt docs]) (beta fix)
-- Only disable a device if all associated config entries are disabled ([@Kane610] - [#53681]) (beta fix)
-- Bump bimmer_connected to 0.7.16 to fix parking light issue ([@gerard33] - [#53687]) ([bmw_connected_drive docs]) (beta fix)
-- Fix problem with telegram_bot ([@Andrew55529] - [#53690]) ([telegram_bot docs]) (beta fix)
-- Surepetcare, bug fix ([@Danielhiversen] - [#53695]) ([surepetcare docs]) (beta fix)
-- Energy round ([@Danielhiversen] - [#53696]) ([energy docs]) (beta fix)
-- Integration. Add device class, last_reset, state_class ([@Danielhiversen] - [#53698]) ([integration docs]) (beta fix)
-- Revert "Add Automate Pulse Hub v2 support (#39501)" ([@MartinHjelmare] - [#53704]) ([automate docs]) (beta fix)
-- Set state class measurement also for Total Energy for AVM Fritz!Smarthome devices ([@mib1185] - [#53707]) ([fritzbox docs]) (beta fix)
-- Add last reset to Shelly's energy entities ([@chemelli74] - [#53710]) ([shelly docs]) (beta fix)
-- Add state class support to DSMR Reader ([@frenck] - [#53715]) ([dsmr_reader docs]) (beta fix) (new-integration)
-- Fix zwave_js meter sensor state class ([@MartinHjelmare] - [#53716]) ([zwave_js docs]) (beta fix)
-- Bump frontend to 20210729.0 ([@balloob] - [#53717]) ([frontend docs]) (beta fix)
-- Fix SolarEdge statistics; missing device_class ([@frenck] - [#53720]) ([solaredge docs]) (beta fix)
-- Fix DSMR reconnecting loop without timeout ([@frenck] - [#53722]) ([dsmr docs]) (beta fix)
-- Fix zwave_js current and voltage meter sensor device class ([@MartinHjelmare] - [#53723]) ([zwave_js docs]) (beta fix)
-- Fix effect selector of light.turn_on service ([@frenck] - [#53726]) ([light docs]) (beta fix)
-- Revert "Allow uploading large snapshots (#53528)" ([@balloob] - [#53729]) ([hassio docs]) (beta fix)
-- Bump pyatv to 0.8.2 ([@ryanjohnsontv] - [#53659]) (beta fix)
-- Extract smartthings switch energy attributes into sensors ([@mib1185] - [#53719]) ([smartthings docs]) (beta fix)
-- Add energy device class to deCONZ consumption sensors ([@Kane610] - [#53731]) (beta fix)
-- Bump up ZHA dependencies ([@Adminiuga] - [#53732]) ([zha docs]) (beta fix)
-- Fix exception handling in DataUpdateCoordinator in TP-Link ([@mib1185] - [#53734]) ([tplink docs]) (beta fix)
-- Only allow one Mazda vehicle status request at a time ([@bdr99] - [#53736]) ([mazda docs]) (beta fix)
-- Apply left suggestions #53596 for TP-Link ([@mib1185] - [#53737]) ([tplink docs]) (beta fix)
-- Fix Xiaomi humidifier name migration ([@jbouwh] - [#53738]) ([xiaomi_miio docs]) (beta fix)
-- Fix Xiaomi-miio switch platform setup ([@jbouwh] - [#53739]) ([xiaomi_miio docs]) (beta fix)
-- Add energy attributes to Fronius ([@balloob] - [#53741]) ([fronius docs]) (beta fix)
-- Fix non monotonic dts error in stream ([@uvjustin] - [#53712]) ([stream docs]) (beta fix)
-- Cost sensor handle consumption sensor in Wh ([@balloob] - [#53746]) ([energy docs]) (beta fix)
-- Revert "Rename snapshot -> backup" ([@ludeeus] - [#53751]) ([hassio docs]) ([zwave_js docs]) (beta fix)
-- Bump HAP-python to 3.6.0 ([@bdraco] - [#53754]) ([homekit docs]) (beta fix)
-- Fix Xiaomi Miio humidifier mode change ([@bieniu] - [#53757]) ([xiaomi_miio docs]) (beta fix)
-- Fix Xiaomi-miio humidifier write the state back when turning on or off ([@jbouwh] - [#53771]) ([xiaomi_miio docs]) (beta fix)
-- Fix parsing of non-string values in Slack data ([@bachya] - [#53775]) ([slack docs]) (beta fix)
-- Update frontend to 20210730.0 ([@bramkragten] - [#53778]) ([frontend docs]) (beta fix)
-- Bump Hue and only fire events for button presses ([@balloob] - [#53781]) ([hue docs]) (beta fix)
-- Do not block setup of TP-Link when device unreachable ([@mib1185] - [#53770]) ([tplink docs]) (beta fix)
-- Fix name migration of the Xiaomi Miio humidifier ([@bieniu] - [#53790]) ([xiaomi_miio docs]) (beta fix)
-- Fix onkyo UnboundLocalError ([@andreasbrett] - [#53793]) ([onkyo docs]) (beta fix)
-- Remove `led` from Xiaomi Miio humidifier features ([@bieniu] - [#53796]) ([xiaomi_miio docs]) (beta fix)
-- ForecastSolar - power production now w not k w ([@B-Hartley] - [#53797]) ([forecast_solar docs]) (beta fix)
-- Clean Xiaomi Miio humidifier services ([@bieniu] - [#53806]) ([xiaomi_miio docs]) (beta fix)
-- Fix file path error in nfandroidtv ([@tkdrob] - [#53814]) ([nfandroidtv docs]) (beta fix)
-- Update frontend to 20210801.0 ([@bramkragten] - [#53841]) ([frontend docs]) (beta fix)
-- Add energy consumption sensors to smartthings devices ([@firstof9] - [#53759]) ([smartthings docs]) (beta fix)
-- Fix error in homekit_controller causing some entities to get an incorrect unique id ([@Jc2k] - [#53848]) ([homekit_controller docs]) (breaking-change) (beta fix)
-- Fix Radiothermostat hold value updates ([@vinnyfuria] - [#53656]) ([radiotherm docs]) (beta fix)
-- Fix missing default reconnect interval in dsmr ([@Emilv2] - [#53760]) ([dsmr docs]) (beta fix)
-- Fix entry setup for Broadlink SP4 sensors ([@felipediel] - [#53765]) ([broadlink docs]) (beta fix)
-- Bump pysma to 0.6.5 ([@rklomp] - [#53792]) ([sma docs]) (beta fix)
-- Fix TP-Link smart strip devices ([@mib1185] - [#53799]) ([tplink docs]) (beta fix)
-- Add STATE_CLASS_MEASUREMENT to Tibber ([@Danielhiversen] - [#53802]) ([tibber docs]) (beta fix)
-- Fix crash when AVM FRITZ!SmartHome devices are unreachable ([@mib1185] - [#53809]) ([fritzbox docs]) (beta fix)
-- Add base energy analytics ([@ludeeus] - [#53855]) ([analytics docs]) (beta fix)
-- Allow combinations write_coil/read_coils and write_coils/read_coil for modbus switch ([@janiversen] - [#53856]) ([modbus docs]) (beta fix)
-- Add RPi.GPIO dependency to rpi_rf integration ([@frenck] - [#53858]) ([rpi_rf docs]) (beta fix)
-- Fix cloud accountlinking replacing token data ([@frenck] - [#53865]) ([cloud docs]) (beta fix)
-- Add measurement state class to ZHA power devices ([@frenck] - [#53866]) ([zha docs]) (beta fix)
-- Fix growat server config entry missing URL key ([@frenck] - [#53867]) ([growatt_server docs]) (beta fix)
-- Fix issue when data is None ([@ludeeus] - [#53875]) ([energy docs]) (beta fix)
-- Bump frontend to 20210802.0 ([@balloob] - [#53876]) ([frontend docs]) (beta fix)
-- Fix watts unit for homekit_controller power sensors ([@Jc2k] - [#53877]) ([homekit_controller docs]) (breaking-change) (beta fix)
-- ESPHome implement light color modes ([@OttoWinter] - [#53854]) ([esphome docs]) (beta fix)
-- Bump aiohue to 2.6.1 ([@balloob] - [#53887]) ([hue docs]) (beta fix)
-- Handle powerConsumption reports with null value ([@firstof9] - [#53888]) ([smartthings docs]) (beta fix)
-- Only show a SimpliSafe code entry when one exists ([@bachya] - [#53894]) ([simplisafe docs]) (beta fix)
-- Bump frontend to 20210803.0 ([@balloob] - [#53897]) ([frontend docs]) (beta fix)
-- Add user to homeassistant system health ([@ludeeus] - [#53902]) ([homeassistant docs]) (beta fix)
-- Bump aioesphomeapi to 6.0.1 ([@jesserockz] - [#53905]) ([esphome docs]) (beta fix)
-- Bump pyroon to 0.0.38 ([@pavoni] - [#53906]) ([roon docs]) (beta fix)
-- Use `SelectEntityDescription` for Xiaomi Miio integration ([@bieniu] - [#53907]) (beta fix)
-- Handle scenario where SimpliSafe code is falsey ([@bachya] - [#53912]) ([simplisafe docs]) (beta fix)
-- Enforce maximum length for HomeKit characteristics ([@bdraco] - [#53913]) ([homekit docs]) (beta fix)
-- Handle Shelly get name on uninitialized device ([@balloob] - [#53917]) ([shelly docs]) (beta fix)
-- Limit API usage for Uptime Robot ([@ludeeus] - [#53918]) ([uptimerobot docs]) (beta fix)
-- Limit zwave_js meter sensor last reset ([@MartinHjelmare] - [#53921]) ([zwave_js docs]) (beta fix)
-- Update frontend to 20210803.2 ([@bramkragten] - [#53923]) ([frontend docs]) (beta fix)
-- Address review comments for 53918 ([@ludeeus] - [#53927]) ([uptimerobot docs]) (beta fix)
+- Co2signal 使用实体类属性 ([@Danielhiversen] - [#53032]) ([co2signal docs])
+- 支持 Coinbase 汇率传感器的用户自定义基础货币 ([@TomBrien] - [#52879]) ([coinbase docs])
+- 从 Buienradar 中移除已弃用的 YAML 配置 ([@frenck] - [#52939]) ([buienradar docs]) (breaking-change)
+- 将 actions/stale 从 3.0.19 提升至 4 (@dependabot - [#53042])
+- 清理 freedompro ([@tkdrob] - [#52992]) ([freedompro docs])
+- 为 Freedompro 添加锁支持 ([@stefano055415] - [#52725]) ([freedompro docs]) (new-integration) (new-platform)
+- bme680 使用实体类属性 ([@tkdrob] - [#53037]) ([bme680 docs])
+- arcam_fmj 使用实体类属性 ([@tkdrob] - [#52675]) ([arcam_fmj docs])
+- 添加 MQTT 加湿器平台集成 ([@jbouwh] - [#52828]) ([humidifier docs]) ([mqtt docs]) (new-integration)
+- Bmp280 使用实体类属性 ([@tkdrob] - [#53036]) ([bmp280 docs])
+- 处理缺失的 peername ([@ludeeus] - [#53052]) ([hassio docs])
+- agent_dvr 使用实体类属性 ([@tkdrob] - [#52501]) ([agent_dvr docs])
+- Bloomsky 使用实体类属性 ([@tkdrob] - [#53030]) ([bloomsky docs])
+- androidtv 使用实体类属性 ([@tkdrob] - [#52531]) ([androidtv docs])
+- 为配置流程脚手架生成 const 文件 ([@balloob] - [#53064])
+- 修复 google 测试覆盖率 ([@tkdrob] - [#53060])
+- 使用 Utility Meter 配置的名称作为友好名称 ([@rklomp] - [#53051]) ([utility_meter docs])
+- 重写 devolo Home Control 测试中的 mocking ([@Shutgun] - [#53011]) ([devolo_home_control docs])
+- 将名称从 "generic" 更新为 "generic camera" ([@hmmbob] - [#53080]) ([generic docs])
+- 为 Freedompro 添加卷帘支持 ([@stefano055415] - [#52723]) ([freedompro docs]) (new-integration) (new-platform)
+- 还原 "修复 google 测试覆盖率 (#53060)" ([@tkdrob] - [#53085])
+- 将 fritz 配置文件开关替换为按设备的家长控制开关（[@AaronDavidSchneider] - [#52721]）([fritz docs])（breaking-change）
+- 为 Freedompro 添加风扇支持（[@stefano055415] - [#52724]）([freedompro docs])（new-integration）（new-platform）
+- 为 zwave_js 卷帘停止动作添加开/关作为目标值（[@p4p3r] - [#52881]）([zwave_js docs])
+- 更新 Plugwise 配置流程（[@bouwew] - [#47563]）([plugwise docs])
+- 修复 Fritz 网络传感器的单位（[@chemelli74] - [#53026]）([fritz docs])
+- 为 Bond 使用实体类属性（[@tkdrob] - [#53055]）([bond docs])
+- 在 Sonos 中记录发现的来源（[@jjlawren] - [#53101]）([sonos docs])
+- 用库中的枚举替换本地 Barrier CC 常量（[@kpine] - [#53109]）([zwave_js docs])
+- 升级 Advantage Air 的库版本（[@Bre77] - [#52813]）([advantage_air docs])
+- 添加更多 Gree 开关（[@cmroche] - [#49629]）([gree docs])
+- 添加新的单位类型以改进类型检查（[@cdce8p] - [#53124]）([climate docs]) ([devolo_home_control docs]) ([esphome docs]) ([fritzbox docs]) ([lcn docs]) ([mysensors docs]) ([zwave_js docs])
+- 改进 HomeKit 不支持某实体时的错误消息（[@bdraco] - [#53129]）([homekit docs])
+- 将 greeclimate 升级到 0.11.8（[@cmroche] - [#53148]）([gree docs])
+- 修复 home_connect 测试覆盖率（[@tkdrob] - [#53086]）
+- 修复 home plus control 覆盖率（[@tkdrob] - [#53087]）
+- 为 bosch_shc 使用实体类属性（[@tkdrob] - [#53057]）([bosch_shc docs])
+- 为 HomeKit 添加仅倾斜卷帘的支持（[@bdraco] - [#53130]）([homekit docs])
+- 为 arwn 使用实体类属性（[@tkdrob] - [#52683]）([arwn docs])
+- 为 Blink 使用实体类属性（[@tkdrob] - [#52891]）([blink docs])
+- 为 blinkt 使用实体类属性（[@tkdrob] - [#52893]）([blinkt docs])
+- 将 pylutron-caseta 更新到 0.11.0（[@defunctzombie] - [#53160]）([lutron_caseta docs])
+- 修复 hisense_aehw4a1 测试排除（[@tkdrob] - [#53084]）
+- 添加 _attr_state_class（[@Bre77] - [#52815]）([advantage_air docs])
+- 在 HomeKit 中选择包含时显示域的名称（[@bdraco] - [#53169]）([homekit docs])
+- 让 mypy 满意。（[@janiversen] - [#53142]）([alarmdecoder docs])
+- 将 zeroconf 升级到 0.33.0（[@bdraco] - [#53174]）([zeroconf docs])
+- 升级 pyupgrade 到 2.21.2，并应用其更改（[@scop] - [#52987]）
+- 将 google-nest-sdm 升级到 0.3.0（[@allenporter] - [#53172]）([nest docs])
+- 为 Vallox 添加 CO2 和效率传感器（[@viiru-] - [#48923]）([vallox docs])
+- 对 homekit config_flow 运行 pyupgrade（[@bdraco] - [#53180]）([homekit docs])
+- 清理冗余的 coveragerc 条目（[@tkdrob] - [#53171]）
+- 支持从 HomeKit 执行脚本（[@bdraco] - [#53106]）([homekit docs])（breaking-change）
+- 将 zeroconf 升级到 0.33.1（[@bdraco] - [#53179]）([zeroconf docs])
+- 为 eafm 启用 mypy（[@janiversen] - [#53184]）
+- 修正 control4 的类型标注并启用 mypy（[@janiversen] - [#53156]）([control4 docs])
+- 为 Switcher 添加配置流程发现支持（[@thecode] - [#52316]）([switcher_kis docs])
+- 添加声压单位常量（dB + dBa）（[@cdce8p] - [#53159]）([awair docs]) ([demo docs]) ([isy994 docs]) ([mysensors docs]) ([netatmo docs]) ([point docs])
+- 添加 pylint CodeStyle 扩展（[@cdce8p] - [#53147]）
+- 修复 gree 气候中当前温度的 bug（[@cmroche] - [#53149]）([gree docs])
+- 修正 azure_devops 的类型标注并启用 mypy（[@janiversen] - [#53152]）([azure_devops docs])
+- 为 avea 使用实体类属性（[@tkdrob] - [#52695]）([avea docs])
+- 在 aurora 中启用 mypy（[@janiversen] - [#53150]）([aurora docs])
+- 修改 AirVisual 状态使其可翻译（[@bachya] - [#53133]）([airvisual docs])（breaking-change）
+- 为 Citybikes 使用实体类属性（[@tkdrob] - [#53167]）([citybikes docs])
+- 升级 black 到 21.7b0（[@frenck] - [#53192]）
+- 移除 Plex 测试中的 I/O（[@jjlawren] - [#53196]）([plex docs])
+- 升级 numpy 到 1.21.1（[@frenck] - [#53194]）([compensation docs]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
+- 升级 holidays 到 0.11.2（[@frenck] - [#53191]）([workday docs])
+- 修正 bsblan 的类型标注并启用 mypy（[@janiversen] - [#53153]）([bsblan docs])
+- 从 Synology DSM 中移除 YAML 支持（[@mib1185] - [#53197]）([synology_dsm docs])（breaking-change）
+- 为 bme280 使用实体类属性（[@tkdrob] - [#53035]）([bme280 docs])
+- 为 buienradar 使用实体类属性（[@tkdrob] - [#53166]）([buienradar docs])
+- 为 honeywell 添加配置流程（[@rdfurman] - [#50731]）([honeywell docs])（breaking-change）
+- 修复 pylint 更新后的问题（[@cdce8p] - [#53205]）([xiaomi_miio docs])
+- 将 climacell 传感器定义从字典改为数据类（[@raman325] - [#53168]）([climacell docs])
+- Co2signal 配置流程（[@Danielhiversen] - [#53193]）([co2signal docs])（breaking-change）
+- 重构 KNX 测试（[@farmio] - [#53183]）([knx docs])
+- 为 samsungtv 添加少量日志（[@chemelli74] - [#53206]）([samsungtv docs])
+- 移除 modbus 气候/传感器中的重复函数。（[@janiversen] - [#53141]）([modbus docs])
+- 将 modbus 升级到"银牌"质量级别。（[@janiversen] - [#53186]）([modbus docs])
+- 为 homeassistant.components.nest 进行 mypy 清理（[@allenporter] - [#53214]）([nest docs])
+- 增大间隔以避免 Connection reset by peer（[@aav7fl] - [#53202]）([mutesync docs])
+- 将 ZHA 灯光方法标记为回调（[@Adminiuga] - [#53170]）([zha docs])
+- 将 codecov/codecov-action 从 1.5.2 升级到 2.0.1（@dependabot - [#53216]）
+- 修正 huisbaasje 的类型标注并启用 mypy。（[@janiversen] - [#53217]）([huisbaasje docs])
+- 为 zwave_js.set_value 服务添加选项支持（[@raman325] - [#53212]）([zwave_js docs])
+- 为 acer_projector 使用实体类属性（[@tkdrob] - [#52432]）([acer_projector docs])
+- 将 python-typing-update 更新到 v0.3.5（[@cdce8p] - [#53223]）
+- 为 Brottsplatskartan 使用实体类属性（[@tkdrob] - [#53163]）([brottsplatskartan docs])
+- Tibber，累计奖励（[@Danielhiversen] - [#53195]）([tibber docs])
+- 对之前合并的评审意见进行处理。（[@janiversen] - [#53221]）([azure_devops docs]) ([insteon docs])
+- 为灯光、卷帘和媒体播放器分组添加唯一 ID 支持（[@frenck] - [#53225]）([group docs])
+- 回退新的单位类型（[@cdce8p] - [#53226]）
+- 为 Brunt 使用实体类属性（[@tkdrob] - [#53164]）([brunt docs])
+- 添加新的电气单位常量（mV + mA）（[@cdce8p] - [#53158]）
+- 修正 Insteon 的类型标注并启用 mypy（[@janiversen] - [#53222]）([insteon docs])
+- 处理 nest 类型标注中的风格问题（[@allenporter] - [#53236]）([nest docs])
+- 处理 Co2 signal 的后期评审（[@Danielhiversen] - [#53232]）([co2signal docs])
+- Tibber 使用数据类（[@Danielhiversen] - [#53233]）([tibber docs])
+- 更新锁实体以支持上锁、解锁、卡住（[@bdraco] - [#51455]）([lock docs])
+- 为 dynalite 添加类型标注并启用 mypy（[@janiversen] - [#53238]）([dynalite docs])
+- 为 Fritz 配置文件开关添加友好名称（[@chemelli74] - [#53190]）([fritz docs])
+- 为 rainforest eagle 添加 last reset 和 state class（[@balloob] - [#52951]）([rainforest_eagle docs])
+- 处理 Ambiclimate 的后期评审，代码清理（[@Danielhiversen] - [#53231]）([ambiclimate docs])
+- 修复 climacell 数据类的类型标注（[@raman325] - [#53240]）([climacell docs])
+- 重命名并重组电气单位常量（[@cdce8p] - [#53243]）（breaking-change）
+- Tibber，移除 YAML 支持（[@Danielhiversen] - [#53235]）([tibber docs])（breaking-change）
+- 使用单位常量（[@cdce8p] - [#53244]）([fritz docs]) ([powerwall docs])
+- Melcloud 使用 NamedTuple（[@Danielhiversen] - [#53234]）([melcloud docs])
+- 修正 modbus 气候中的 set_temperature（[@janiversen] - [#52923]）([modbus docs])
+- 清理 Sonos 中的重新分组处理（[@jjlawren] - [#53241]）([sonos docs])
+- 修复 alert 在重复间隔为 0 时的无限循环（[@PeteRager] - [#52628]）([alert docs])
+- 将 homematicip_cloud 组件的依赖更新到 v1.0.1（[@web-dc] - [#51407]）([homematicip_cloud docs])
+- 修复 modbus 气候平台中将字符串设置为温度的问题（[@frenck] - [#53249]）([modbus docs])
+- 为 goalzero 添加额外的状态属性（[@tkdrob] - [#52932]）([goalzero docs])
+- 将 BlinkStick 更新到 1.2.0（[@jtitley] - [#52244]）([blinksticklight docs])
+- 将 _attr_extra_state_attributes 的类型标注为 MutableMapping（[@bachya] - [#52616]）
+- Advantage Air 添加区域温度传感器（[@Bre77] - [#51941]）([advantage_air docs])
+- 避免对已忽略的 upnp 条目进行补充发现（[@StevenLooman] - [#53250]）([upnp docs])
+- 将 pylitterbot 升级到 2021.7.2（[@natekspencer] - [#53254]）([litterrobot docs])
+- 确保 Ambient PWS 严格类型化（[@bachya] - [#53251]）
+- 修正 edl21 的类型标注并启用 mypy。（[@janiversen] - [#53188]）([edl21 docs])
+- 更新 alexa 锁以支持上锁、解锁、卡住（[@bdraco] - [#52841]）([alexa docs])
+- 调用 reset_accessory 服务时重新创建 HomeKit 配件（[@bdraco] - [#53199]）([homekit docs])
+- 当源不同步时自动重新创建 HomeKit 电视（[@bdraco] - [#53208]）([homekit docs])
+- 将 httpx 升级到 0.18.2（[@bdraco] - [#53257]）
+- 更新 august 以支持上锁、解锁、卡住（[@bdraco] - [#52814]）([august docs])
+- 更新 Google 助手锁以支持上锁、解锁、卡住（[@bdraco] - [#52820]）([google_assistant docs])
+- 更新模板锁以支持上锁、解锁、卡住（[@bdraco] - [#52817]）([template docs])
+- 更新 homekit controller 锁以支持上锁、解锁、卡住（[@bdraco] - [#52821]）([homekit_controller docs])
+- 更新 homekit 锁以支持上锁、解锁、卡住（[@bdraco] - [#52819]）([homekit docs])
+- 移除对风扇转速的支持并支持反向（[@elupus] - [#53105]）([google_assistant docs])（breaking-change）
+- 将 zwave_js 设备触发器的额外输入设为可选（[@raman325] - [#53134]）([zwave_js docs])
+- 将 Mill 的能耗属性转换为传感器（[@Danielhiversen] - [#52311]）([mill docs])（breaking-change）（new-platform）
+- 将 modbus 实体设为不可用，除非 scan_interval=0（[@janiversen] - [#53155]）([modbus docs])（breaking-change）
+- 在 modbus 平台中自动计算 count（[@janiversen] - [#53116]）([modbus docs])
+- Netatmo，使用 nameclass（[@Danielhiversen] - [#53247]）([netatmo docs])
+- goalzero 的代码质量改进（[@tkdrob] - [#53260]）([goalzero docs])
+- 修复 dev 分支上的 lint（[@balloob] - [#53265]）([mill docs])
+- Tibber，使用 nameclass（[@Danielhiversen] - [#53242]）([tibber docs])
+- 修复 MQTT 以允许设置未知的 Select 状态（[@frenck] - [#53227]）([mqtt docs])
+- 允许使用替代的外部 Growatt 服务器（[@muppet3000] - [#53102]）([growatt_server docs])
+- Adax 加热器（[@Danielhiversen] - [#50998]）([adax docs])（new-integration）
+- 为 arduino 使用实体类属性（[@tkdrob] - [#52677]）([arduino docs])
+- 为 atag 使用实体类属性（[@tkdrob] - [#52686]）([atag docs])
+- 为 nfandroidtv 添加配置流程（[@tkdrob] - [#51280]）([nfandroidtv docs])
+- 为 airvisual 使用实体类属性（[@tkdrob] - [#52503]）([airvisual docs])
+- 为 Bmw connected drive 使用实体类属性（[@tkdrob] - [#53054]）([bmw_connected_drive docs])
+- 为 arest 使用实体类属性（[@tkdrob] - [#52678]）([arest docs])
+- 为 Broadlink 使用实体类属性（[@tkdrob] - [#53058]）([broadlink docs])
+- 为 Synology DSM 添加重新认证流程（[@mib1185] - [#53204]）([synology_dsm docs])
+- 改进 Shelly 集成中的类型标注（[@bieniu] - [#52544]）([shelly docs])
+- 修复错误的单位（[@cdce8p] - [#53274]）([fritz docs])
+- 修复 Fritz 相似的网络名称（[@chemelli74] - [#53278]）([fritz docs])
+- 为 Bsblan 使用实体类属性（[@tkdrob] - [#53165]）([bsblan docs])
+- 将 skybell 转换为使用 NamedTuple（[@janiversen] - [#53269]）([skybell docs])
+- 将 ebox 转换为使用 NamedTuple（[@janiversen] - [#53272]）([ebox docs])
+- 添加新的单位常量（[@cdce8p] - [#53258]）([ambient_station docs]) ([arwn docs]) ([huawei_lte docs])
+- 重构 goalzero（[@tkdrob] - [#53282]）([goalzero docs])
+- Flipr 集成（[@cnico] - [#46582]）([flipr docs])（new-integration）
+- 为 Airvisual 添加缺失的类型标注（[@bachya] - [#52615]）([airvisual docs])
+- 为 ezviz 添加开关打开或关闭后的刷新以及类型标注（[@RenierM26] - [#52469]）([ezviz docs])
+- 升级 PyNaCl 到 1.4.0（[@frenck] - [#53287]）([mobile_app docs]) ([owntracks docs])
+- 在模板锁中使用 None 而不是 STATE_UNKNOWN（[@bdraco] - [#53286]）([template docs])
+- 为 Netatmo 添加类型标注（[@cgtobi] - [#52811]）([netatmo docs])
+- 添加 WS API 以访问太阳能预测数据（[@balloob] - [#53264]）([forecast_solar docs])
+- 测试 KNX 开关（[@farmio] - [#53289]）([knx docs])
+- 将 forecast solar 迁移到 v2（[@balloob] - [#53259]）([forecast_solar docs])
+- 避免 dataclass 与 mock spec 不兼容（[@balloob] - [#53298]）([forecast_solar docs])
+- 使用 NamedTuple - nws（[@cdce8p] - [#53293]）([nws docs])
+- 使用 NamedTuple - metoffice（[@cdce8p] - [#53294]）([metoffice docs])
+- 使用 NamedTuple - glances（[@cdce8p] - [#53297]）([glances docs])
+- 使用 NamedTuple - ondilo_ico（[@cdce8p] - [#53296]）([ondilo_ico docs])
+- 使用 NamedTuple - epsonworkforce（[@cdce8p] - [#53295]）([epsonworkforce docs])
+- 确保 Guardian 严格类型化（[@bachya] - [#53253]）([guardian docs])
+- 将 zwave-js-server-python 升级到 0.28.0（[@raman325] - [#53302]）([zwave_js docs])
+- 除非为内部或已允许，否则在 strings.json 中阻止 title（[@balloob] - [#53304]）
+- 添加从发现中更新 ISY IP 地址的支持（[@bdraco] - [#53290]）([isy994 docs])
+- 为 Bluesound 使用实体类属性（[@tkdrob] - [#53033]）([bluesound docs])
+- 为第一代 Xiaomi_miio 空气净化器禁用风速（[@jbouwh] - [#52772]）([xiaomi_miio docs])
+- 使用 NamedTuple - brother（[@cdce8p] - [#53330]）([brother docs])
+- Speedtestdotnet 代码清理和类型提示（[@engrbm87] - [#52533]）([speedtestdotnet docs])
+- 使用 NamedTuple - rova（[@cdce8p] - [#53292]）([rova docs])
+- 添加 homekit.unpair 服务以强制移除配对（[@bdraco] - [#53303]）([homekit docs])
+- 从 devolo Home Control 的开关平台中移除能耗属性（[@Shutgun] - [#53335]）([devolo_home_control docs])（breaking-change）
+- 将 wirelesstag 切换为使用云端推送（[@sergeymaysak] - [#50984]）([wirelesstag docs])
+- 添加 Automate Pulse Hub v2 支持（[@sillyfrog] - [#39501]）([automate docs])（new-integration）
+- 为 caldav 使用实体类属性（[@tkdrob] - [#53332]）([caldav docs])
+- 使用 NamedTuple - rainbird（[@cdce8p] - [#53329]）([rainbird docs])
+- 升级 wled 到 0.7.3（[@frenck] - [#53340]）([wled docs])
+- Fritzbox 启用温度传感器（[@mib1185] - [#52558]）([fritzbox docs])
+- 为 devolo Home Control 的能耗传感器添加 state class 和 last reset（[@Shutgun] - [#53337]）([devolo_home_control docs])
+- 修复 issue #53031（[@MrHarcombe] - [#53343]）([metoffice docs])
+- 将 Pytest 设为 VS code 的默认设置（[@chemelli74] - [#53203]）
+- 处理更多 Sonos 快照恢复场景（[@jjlawren] - [#53277]）([sonos docs])（breaking-change）
+- 将 aionotion 升级到 3.0.2（[@bachya] - [#53354]）([notion docs])
+- 为 Insteon 面板创建 API（[@teharris1] - [#49785]）([insteon docs])（new-integration）
+- 用 components.network.async_get_source_ip() 替换 util.get_local_ip - 第 1 部分（[@chemelli74] - [#52980]）（breaking-change）
+- 不再自动向 strings.json 添加 title（[@balloob] - [#53350]）
+- 更新到 PyVicare 1.0（[@oischinger] - [#53281]）([vicare docs])（breaking-change）
+- 为 canary 使用实体类属性（[@tkdrob] - [#53333]）([canary docs])
+- 以紧凑格式在数据库中存储 JSON（[@frenck] - [#53364]）([recorder docs])
+- 将 HAP-python 升级到 3.5.2（[@bdraco] - [#53362]）([homekit docs])
+- 将 Sonos 迁移到上游 SoCo（[@amelchio] - [#53351]）([sonos docs])
+- 为 Cert expiry 使用实体类属性（[@tkdrob] - [#53363]）([cert_expiry docs])
+- 添加 motionEye 开关（[@dermotduffy] - [#52491]）([motioneye docs])（new-platform）
+- 将 Fritzbox 的功率、能耗和温度开关属性移至传感器（[@mib1185] - [#52562]）([fritzbox docs])（breaking-change）
+- 升级 wled 到 0.8.0（[@frenck] - [#53376]）([wled docs])
+- 在 zwave_js WS API 订阅更新的命令中发送初始状态（[@raman325] - [#53386]）([zwave_js docs])
+- 为 zwave_js.multicast_set_value 服务添加新输入（[@raman325] - [#53369]）([zwave_js docs])
+- 支持 AC 开关和二进制传感器的分组事件。修复 #53065。（[@bnordli] - [#53384]）([rfxtrx docs])
+- 升级 debugpy 到 1.4.0（[@frenck] - [#53284]）([debugpy docs])
+- 通过 homekit_controller 添加对 Koogeek SW2 功率数据的支持（[@Jc2k] - [#53378]）([homekit_controller docs])
+- 为 Notion 强制执行严格类型（[@bachya] - [#53355]）([notion docs])
+- 将 CO2Signal 转换为数据更新协调器并添加化石燃料百分比（[@balloob] - [#53370]）([co2signal docs])
+- 在 devolo Home Control 中使用类属性（[@Shutgun] - [#53360]）([devolo_home_control docs])
+- 处理配对标志错误的 homekit 配件（[@Jc2k] - [#53385]）([homekit_controller docs])
+- 为 asuswrt 使用实体类属性（[@tkdrob] - [#52685]）([asuswrt docs])
+- 修复 motionEye 开关刷新 bug（[@dermotduffy] - [#53413]）([motioneye docs])
+- 添加缺失的字符串插值（[@samueltardieu] - [#53422]）([zha docs])
+- 为 LiteJet 添加过渡（[@joncar] - [#47657]）
+- 为 advantage_air 使用实体类属性（[@tkdrob] - [#52498]）([advantage_air docs])
+- 测试 KNX 服务（[@farmio] - [#53367]）([knx docs])
+- 确保在高延迟连接上仍可安装 PyPI 包（[@bdraco] - [#53365]）
+- 再次更新 Plugwise config_flow（[@bouwew] - [#53423]）([plugwise docs])
+- 升级到 py-synologydsm-api 1.0.3（[@mib1185] - [#53402]）([synology_dsm docs])
+- 为 OpenUV 强制执行严格类型（[@bachya] - [#53409]）([openuv docs])
+- 测试 KNX select（[@farmio] - [#53371]）([knx docs])
+- 升级 open-garage 到 0.1.5（[@davidjb] - [#53412]）([opengarage docs])
+- 添加对 Velux 灯光设备的支持（[@bramstroker] - [#49338]）([velux docs])（new-platform）
+- 确保 HomeKit 配件在重置后重新启动（[@bdraco] - [#53372]）([homekit docs])
+- 添加 yale_smart_alarm 配置流程和协调器（[@gjohansson-ST] - [#50850]）([yale_smart_alarm docs])（breaking-change）
+- 将 yalesmartalarmclient 升级到 0.3.4（[@gjohansson-ST] - [#53431]）([yale_smart_alarm docs])
+- 将我自己添加到 webOS TV 的代码所有者中（[@thecode] - [#53428]）([webostv docs])
+- 为 climacell 使用实体类属性（[@tkdrob] - [#53444]）([climacell docs])
+- 修复 System Bridge 文件系统传感器的唯一键（[@timmo001] - [#53446]）([system_bridge docs])
+- 处理 Adax 的后期评审（[@Danielhiversen] - [#53456]）([adax docs])
+- 修复 Fritz 的 wan/device 运行时间并为计数器添加 state_class（[@chemelli74] - [#52574]）([fritz docs])
+- 传递 clientsession。（[@dermotduffy] - [#53455]）([motioneye docs])
+- 将 aioambient 升级到 1.2.4（[@timmo001] - [#53467]）([ambient_station docs])
+- 修复包 0.3.4 的 bug（[@gjohansson-ST] - [#53470]）([yale_smart_alarm docs])
+- 代码评审修复。（[@dermotduffy] - [#53452]）([motioneye docs])
+- 功能/Google 日历只读支持（[@BottlecapDave] - [#52790]）([google docs])
+- 处理 edl21 中的后期评审意见（[@janiversen] - [#53464]）([edl21 docs])
+- 升级 ZHA 依赖（[@Adminiuga] - [#53472]）([zha docs])
+- 修复不稳定的 august pubnub 测试（[@bdraco] - [#53474]）([august docs])
+- 减少 Sonos 调试日志中的重复噪音（[@jjlawren] - [#53352]）([sonos docs])
+- 将 codecov/codecov-action 从 2.0.1 升级到 2.0.2（@dependabot - [#53487]）
+- 当本地网络上有另一个 Home Assistant 运行时，允许 zeroconf 名称更改（[@bdraco] - [#53476]）([zeroconf docs])
+- 弃用 wled.preset 服务（[@frenck] - [#53383]）([wled docs])（breaking-change）
+- 添加 WLED 播放列表支持（[@frenck] - [#53381]）([wled docs])（breaking-change）
+- 为 Synology DSM 中合适的传感器添加 state class measurement（[@mib1185] - [#53468]）([synology_dsm docs])
+- 将 pyupgrade 更新到 v2.23.0（[@cdce8p] - [#53495]）
+- 将 InfluxDB 的最小扫描间隔降低到 10 秒（[@broadcasttechie] - [#53276]）([influxdb docs])
+- 处理 homekit_controller 的后期评审（[@Jc2k] - [#53492]）([homekit_controller docs])
+- 将 pylint 更新到 2.9.5（[@cdce8p] - [#53496]）
+- 在 SamsungTV 缺失时添加 MAC（[@chemelli74] - [#53479]）([samsungtv docs])
+- 增大 Fritz 集成中 urllib3 的连接池最大大小（[@chemelli74] - [#53461]）([fritz docs])
+- Broadlink，移除 attr_current_power_w 并添加传感器（[@Danielhiversen] - [#53342]）([broadlink docs])（breaking-change）
+- 通过 homekit_controller 支持控制 Flowerbud 喷雾级别（[@Jc2k] - [#53493]）([homekit_controller docs])
+- 在 WeMo 组件中支持能耗/功率传感器（[@esev] - [#53419]）([wemo docs])（new-platform）
+- 添加用于获取统计数据的 zwave_js WS API 命令（[@raman325] - [#53393]）([zwave_js docs])
+- 添加能源集成（[@bramkragten] - [#52001]）([default_config docs]) ([energy docs]) ([history docs]) ([websocket_api docs])（new-integration）
+- 将能源集成标记为内部（[@frenck] - [#53513]）([energy docs])
+- 在 co2signal 状态属性中添加国家代码（[@balloob] - [#53512]）([co2signal docs])
+- 将 motioneye-client 版本升级到 v0.3.11（[@dermotduffy] - [#53504]）([motioneye docs])
+- Musiccast 分组修复（[@micha91] - [#52339]）([yamaha_musiccast docs])
+- 重命名 Prometheus 指标以符合命名准则（[@knyar] - [#50156]）([prometheus docs])（breaking-change）
+- 将 modbus 集成改为使用 _attr 变量（[@janiversen] - [#53511]）([modbus docs])
+- 为 cloud 使用实体类属性（[@tkdrob] - [#53445]）([cloud docs])
+- 为 Sonos 添加淡入淡出控制支持（[@jjlawren] - [#53228]）([sonos docs])
+- 添加 SensorEntityDescription 类（[@frenck] - [#53357]）([ambee docs]) ([sensor docs])
+- 确保 vocolinc flowerbud 湿度传感器被暴露（通过 homekit_controller）（[@Jc2k] - [#53518]）([homekit_controller docs])
+- xknx 0.18.9（[@farmio] - [#53519]）([knx docs])
+- 修复 codeowners 中的拼写错误（[@oxan] - [#53520]）([coronavirus docs]) ([energy docs])
+- 将前端更新到 20210726.0（[@bramkragten] - [#53522]）([frontend docs])
+- 为实体组件添加描述类（[@frenck] - [#53521]）
+- 处理 Netatmo 的后期评审意见（[@cgtobi] - [#53524]）([netatmo docs])
+- 修复 Rituals Perfume Genie 传感器图标（[@milanmeu] - [#53517]）([rituals_perfume_genie docs])
+- 升级 pyrituals 到 0.0.6（[@milanmeu] - [#53527]）([rituals_perfume_genie docs])
+- 调整 _attr_extra_state_attributes 的类型（[@frenck] - [#53529]）([airvisual docs]) ([guardian docs]) ([netatmo docs]) ([openuv docs]) ([sia docs])
+- 提高 nest 集成的静态类型覆盖率（[@allenporter] - [#53475]）([nest docs])
+- 使用 EntityDescription - nws（[@cdce8p] - [#53523]）([nws docs])
+- 为 Tesla 集成添加 MFA 能力（[@BreakingBread0] - [#53245]）([tesla docs])
+- 确保 Jewish Calendar 返回 ISO 格式的时间戳（[@frenck] - [#52722]）([jewish_calendar docs])（breaking-change）
+- 清理 wemo 传感器属性（[@esev] - [#53532]）([wemo docs])
+- 将 nexia 更新到 0.9.11（[@mdz] - [#53534]）([nexia docs])
+- 为 Flu Near You 强制执行严格类型（[@bachya] - [#53407]）([flunearyou docs])
+- 为 RainMachine 强制执行严格类型（[@bachya] - [#53414]）([rainmachine docs])
+- 为 ESPHome 添加 select 实体（[@jesserockz] - [#53526]）([esphome docs])
+- 为 Rituals Perfume Genie 启用严格类型（[@milanmeu] - [#53543]）([rituals_perfume_genie docs])
+- 为 Tile 强制执行严格类型（[@bachya] - [#53410]）([tile docs])
+- 为 wemo 使用 SensorEntityDescription（[@esev] - [#53537]）([wemo docs])
+- 在 Airly 集成中使用 SensorEntityDescription（[@bieniu] - [#53540]）（[airly docs]）
+- 在 Nettigo Air Monitor 中使用 SensorEntityDescription（[@bieniu] - [#53539]）（[nam docs]）
+- 将 HomeAssistantType 替换为 HomeAssistant（[@milanmeu] - [#53545]）（[hyperion docs]）（[lcn docs]）（[meteoclimatic docs]）（[modern_forms docs]）（[philips_js docs]）（[siren docs]）（[yamaha_musiccast docs]）
+- 移除配置流程中对 ConfigType 的错误使用（[@milanmeu] - [#53544]）
+- UniFi 谎报客户端已被记录，改为使用真实备注（如果存在）（[@Kane610] - [#53542]）（[unifi docs]）
+- 更新 spider 集成以支持 HEM（[@peternijssen] - [#53397]）（[spider docs]）（breaking-change）（new-platform）
+- 在 lcn 服务中将 ServiceCallType 替换为 ServiceCall（[@milanmeu] - [#53547]）（[lcn docs]）
+- 在 DSMR 中使用实体描述类（[@frenck] - [#53549]）（[dsmr docs]）
+- 将 Rituals Perfume Genie 升级到"silver"质量级别（[@milanmeu] - [#53550]）（[rituals_perfume_genie docs]）
+- 使用 EntityDescription - metoffice（[@cdce8p] - [#53555]）（[metoffice docs]）
+- 在发现 v2 期间忽略 Sonos Boost 设备（[@jjlawren] - [#53358]）（[sonos docs]）
+- 使用 EntityDescription - glances（[@cdce8p] - [#53559]）（[glances docs]）
+- 在 Brother 集成中使用 SensorEntityDescription（[@bieniu] - [#53558]）（[brother docs]）
+- 添加 YouLess 集成的初始版本（[@gjong] - [#41942]）（[youless docs]）（new-integration）
+- 使用 EntityDescription - epsonworkforce（[@cdce8p] - [#53556]）（[epsonworkforce docs]）
+- 在 Forecast.Solar 中使用实体描述类（[@frenck] - [#53553]）（[forecast_solar docs]）
+- 重构窥视流起始部分的逻辑（[@allenporter] - [#52699]）（[stream docs]）
+- 使用 EntityDescription - rainbird（[@cdce8p] - [#53560]）（[rainbird docs]）
+- 将 matrix-client 升级到 0.4.0（[@johansmitsnl] - [#53508]）（[matrix docs]）
+- 使用 EntityDescription - ebox（[@cdce8p] - [#53565]）（[ebox docs]）
+- 当灯同时支持两者时，将色温和颜色拆分为单独的 HomeKit 服务（[@bdraco] - [#53471]）（[homekit docs]）
+- 将 `gios` 库升级到 2.0 版本（[@bieniu] - [#53557]）（[gios docs]）
+- 使用 EntityDescription - rova（[@cdce8p] - [#53531]）（[rova docs]）
+- 修复多个 zeroconf IPv6 兼容性问题（[@vfreex] - [#53505]）（[network docs]）（[zeroconf docs]）
+- KNX：支持 HS 颜色灯（[@farmio] - [#53538]）（[knx docs]）
+- 添加更多 mysensors 传感器属性（[@MartinHjelmare] - [#53566]）（[mysensors docs]）（breaking-change）
+- 使用 EntityDescription - skybell（[@cdce8p] - [#53564]）（[skybell docs]）
+- 为 Cast 使用实体类属性（[@tkdrob] - [#53348]）（[cast docs]）
+- 使用 EntityDescription - tibber（[@cdce8p] - [#53569]）（[tibber docs]）
+- 为 clementine 使用实体类属性（[@tkdrob] - [#53405]）（[clementine docs]）
+- 允许按名称移除工作日假期（[@matthewgottlieb] - [#52700]）（[workday docs]）
+- 将协调器逻辑移至 BroadlinkEntity 类（[@felipediel] - [#53571]）（[broadlink docs]）
+- 将 yalexs 升级到 1.1.13，修复 august doorsense 启动时离线的问题（[@bdraco] - [#53574]）（[august docs]）
+- 将 util.get_local_ip 替换为 components.network.async_get_source_ip() - 第 3 部分（[@chemelli74] - [#53424]）（[emulated_roku docs]）（breaking-change）
+- 将 pyairvisual 升级到 5.0.9（[@bachya] - [#53578]）（[airvisual docs]）
+- 移除 garmin_connect 集成（[@cyberjunky] - [#52808]）（[garmin_connect docs]）（breaking-change）
+- 为所有单位为 % 且为测量值的传感器创建统计（[@balloob] - [#53576]）（[sensor docs]）
+- 为 SimpliSafe 强制执行严格类型检查（[@bachya] - [#53417]）（[simplisafe docs]）
+- 添加 Prosegur 报警（[@dgomes] - [#44679]）（[prosegur docs]）（new-integration）
+- 重构 bme280，添加 SPI 支持（[@Kuzj] - [#48775]）（[bme280 docs]）（breaking-change）
+- 将 snapshot 重命名为 backup（[@ludeeus] - [#51629]）（[hassio docs]）（breaking-change）
+- 使用 EntityDescription - ondilo_ico（[@cdce8p] - [#53579]）（[ondilo_ico docs]）
+- 使用 EntityDescription - dwd_weather_warnings（[@cdce8p] - [#53580]）（[dwd_weather_warnings docs]）
+- 使用 EntityDescription - climacell（[@cdce8p] - [#53573]）（[climacell docs]）
+- 使用 EntityDescription - melcloud（[@cdce8p] - [#53572]）（[melcloud docs]）
+- 添加 DeviceRegistry 模板函数（[@raman325] - [#53131]）
+- 将前端升级到 20210727.0（[@balloob] - [#53591]）（[frontend docs]）
+- 为 SMA 能量传感器添加统计支持（[@bramkragten] - [#53589]）（[sma docs]）
+- 为位置数据添加货币（[@ludeeus] - [#53575]）（[config docs]）（[ps4 docs]）
+- 修复时间戳验证器的 mypy 类型（[@allenporter] - [#53598]）（[stream docs]）
+- 使用 EntityDescription - netatmo（[@cdce8p] - [#53568]）（[netatmo docs]）
+- 在 GIOS 集成中使用 SensorEntityDescription（[@bieniu] - [#53581]）（[gios docs]）
+- 将 plexapi 升级到 4.7.0（[@jjlawren] - [#53597]）（[plex docs]）
+- 改进 CO2Signal 错误处理（[@balloob] - [#53602]）（[co2signal docs]）
+- 为 ReCollect Waste 强制执行严格类型检查（[@bachya] - [#53356]）（[recollect_waste docs]）
+- 添加货币核心配置（[@frenck] - [#53541]）（[api docs]）（[config docs]）
+- 为 motionEye 开关使用新的 EntityDescription（[@dermotduffy] - [#53536]）（[motioneye docs]）
+- 添加 this 变量供自动化和脚本模板使用（[@r-t-s] - [#52774]）（[automation docs]）（[script docs]）
+- 为 nest 集成启用严格静态类型检查（[@allenporter] - [#53535]）（[nest docs]）
+- 恢复气候场景时跳过"None"值（[@allenporter] - [#53484]）（[climate docs]）
+- 修复 open() 缺少编码的问题（[@cdce8p] - [#53593]）
+- 合并部分流测试 mock（[@allenporter] - [#53600]）（[stream docs]）
+- 在 AccuWeather 集成中使用 SensorEntityDescription（[@bieniu] - [#53604]）（[accuweather docs]）
+- 将 pandas 固定在 1.3.0（[@pvizeli] - [#53607]）
+- Xiaomi_Miio 加湿器重构（[@jbouwh] - [#52366]）（[xiaomi_miio docs]）（breaking-change）
+- 移除 NAM 测试中不必要的 `init_integration()` 调用（[@bieniu] - [#53609]）（[nam docs]）
+- 为 EntityDescription 中的必需键添加 mixin 类（[@cdce8p] - [#53610]）（[climacell docs]）（[melcloud docs]）（[netatmo docs]）
+- 移除 Rituals DiffuserSwitch 的 extra_state_attributes（[@milanmeu] - [#53611]）（[rituals_perfume_genie docs]）（breaking-change）
+- 清理 Xiaomi Miio 加湿器的设备初始化日志（[@bieniu] - [#53612]）（[xiaomi_miio docs]）
+- ESPHome 中数值回到 0 时自动重置（[@jesserockz] - [#53592]）（[esphome docs]）
+- 添加 Khadas VIM3（[@agners] - [#53616]）
+- 将 zeroconf 升级到 0.33.2（[@bdraco] - [#53625]）（[zeroconf docs]）
+- 从能量面板中移除货币，改用核心配置（[@bramkragten] - [#53615]）（[energy docs]）
+- 修复 broadlink 创建重复唯一 ID 的问题（2）（[@felipediel] - [#53622]）（[broadlink docs]）
+- 为 deCONZ 添加对 Legrand Self-e ZGP 开关的支持（[@fredericseiler] - [#53008]）（[deconz docs]）
+- 将 ns-api 升级到 3.0.5（[@Danielhiversen] - [#53620]）（[nederlandse_spoorwegen docs]）
+- 从 Yale Smart Alarm ConfigFlow 中移除 CONNECTION_CLASS（[@milanmeu] - [#53629]）（[yale_smart_alarm docs]）
+- 测试 KNX 事件（[@farmio] - [#53433]）（[knx docs]）
+- 修复 Yale Smart Alarm 字符串（[@milanmeu] - [#53627]）（[yale_smart_alarm docs]）
+- 在使用时将 advertise_addr 包含在 Sonos 日志中（[@jjlawren] - [#53617]）（[sonos docs]）
+- 为 Freedompro 添加气候支持（[@stefano055415] - [#52720]）（[freedompro docs]）（new-integration）（new-platform）
+- 为 cmus 使用实体类属性（[@tkdrob] - [#53458]）（[cmus docs]）
+- 将前端升级到 20210728.0（[@balloob] - [#53634]）（[frontend docs]）
+- 仅在 5 次尝试后才声明 powerwall 登录失败（[@bdraco] - [#53635]）（[powerwall docs]）
+- 为 camera 集成添加 CameraEntityDescription（[@janiversen] - [#53636]）（[camera docs]）
+- 修复 ESPHome 仅有自定义预设时缺少 supported_features 的问题（[@OttoWinter] - [#53632]）（[esphome docs]）
+- Tado，遇到 RuntimeError 时设置返回 False 而不是 ConfigEntryNotReady（[@milanmeu] - [#53637]）（[tado docs]）
+- 添加 renault 集成（[@epenet] - [#39605]）（[renault docs]）（new-integration）
+- 添加 zwave_js.reset_meter 服务（[@raman325] - [#53390]）（[zwave_js docs]）（beta fix）
+- 修复布防时无效的 homekit 状态（[@bdraco] - [#53646]）（[homekit docs]）（beta fix）
+- 为 enphase 传感器添加上次重置（[@balloob] - [#53653]）（[enphase_envoy docs]）（beta fix）
+- 为 Shelly 添加上次重置（[@balloob] - [#53654]）（[shelly docs]）（beta fix）
+- 将 aiolip 升级到 1.1.6，修复 ident 超时问题（[@bdraco] - [#53660]）（[lutron_caseta docs]）（beta fix）
+- 为 sense 添加能量设备类和上次重置（[@bdraco] - [#53667]）（[sense docs]）（beta fix）
+- 允许上传大型快照（[@sabeechen] - [#53528]）（[hassio docs]）（beta fix）
+- 将 TP-Link 功率和能量开关属性移至传感器（[@mib1185] - [#53596]）（[tplink docs]）（breaking-change）（beta fix）（new-platform）
+- 为 zwave_js 发现模型添加 enabled 属性（[@raman325] - [#53645]）（[zwave_js docs]）（beta fix）
+- Prosegur 代码质量改进（[@dgomes] - [#53647]）（[prosegur docs]）（beta fix）
+- 修复 Guardian 配对传感器协调器未处理的异常（[@bachya] - [#53663]）（[guardian docs]）（beta fix）
+- 为 zwave_js meter CC 实体添加能量支持（[@raman325] - [#53665]）（[zwave_js docs]）（beta fix）
+- 跳过每个绑定失败的 ssdp 监听器（[@bdraco] - [#53670]）（[ssdp docs]）（beta fix）
+- pyWeMo 版本升级（0.6.6）（[@esev] - [#53671]）（[wemo docs]）（beta fix）
+- 将 nest 升级到 0.3.5 版本（[@allenporter] - [#53672]）（[nest docs]）（beta fix）
+- 修复 `last_reset_topic` 配置替换传感器平台的 `state_topic`（[@bieniu] - [#53677]）（[mqtt docs]）（beta fix）
+- 仅在所有关联的配置条目都被禁用时才禁用设备（[@Kane610] - [#53681]）（beta fix）
+- 将 bimmer_connected 升级到 0.7.16，修复驻车灯问题（[@gerard33] - [#53687]）（[bmw_connected_drive docs]）（beta fix）
+- 修复 telegram_bot 的问题（[@Andrew55529] - [#53690]）（[telegram_bot docs]）（beta fix）
+- Surepetcare，错误修复（[@Danielhiversen] - [#53695]）（[surepetcare docs]）（beta fix）
+- 能量取整（[@Danielhiversen] - [#53696]）（[energy docs]）（beta fix）
+- Integration。添加 device_class、last_reset、state_class（[@Danielhiversen] - [#53698]）（[integration docs]）（beta fix）
+- 回退"添加 Automate Pulse Hub v2 支持（#39501）"（[@MartinHjelmare] - [#53704]）（[automate docs]）（beta fix）
+- 为 AVM Fritz!Smarthome 设备的总能量也设置 state class measurement（[@mib1185] - [#53707]）（[fritzbox docs]）（beta fix）
+- 为 Shelly 的能量实体添加上次重置（[@chemelli74] - [#53710]）（[shelly docs]）（beta fix）
+- 为 DSMR Reader 添加 state class 支持（[@frenck] - [#53715]）（[dsmr_reader docs]）（beta fix）（new-integration）
+- 修复 zwave_js meter 传感器的 state class（[@MartinHjelmare] - [#53716]）（[zwave_js docs]）（beta fix）
+- 将前端升级到 20210729.0（[@balloob] - [#53717]）（[frontend docs]）（beta fix）
+- 修复 SolarEdge 统计；缺少 device_class（[@frenck] - [#53720]）（[solaredge docs]）（beta fix）
+- 修复 DSMR 无超时的重连循环（[@frenck] - [#53722]）（[dsmr docs]）（beta fix）
+- 修复 zwave_js 电流和电压 meter 传感器的设备类（[@MartinHjelmare] - [#53723]）（[zwave_js docs]）（beta fix）
+- 修复 light.turn_on 服务的效果选择器（[@frenck] - [#53726]）（[light docs]）（beta fix）
+- 回退"允许上传大型快照（#53528）"（[@balloob] - [#53729]）（[hassio docs]）（beta fix）
+- 将 pyatv 升级到 0.8.2（[@ryanjohnsontv] - [#53659]）（beta fix）
+- 将 smartthings 开关能量属性提取到传感器中（[@mib1185] - [#53719]）（[smartthings docs]）（beta fix）
+- 为 deCONZ 消耗传感器添加能量设备类（[@Kane610] - [#53731]）（beta fix）
+- 升级 ZHA 依赖（[@Adminiuga] - [#53732]）（[zha docs]）（beta fix）
+- 修复 TP-Link 中 DataUpdateCoordinator 的异常处理（[@mib1185] - [#53734]）（[tplink docs]）（beta fix）
+- 一次只允许一个 Mazda 车辆状态请求（[@bdr99] - [#53736]）（[mazda docs]）（beta fix）
+- 为 TP-Link 应用左侧建议 #53596（[@mib1185] - [#53737]）（[tplink docs]）（beta fix）
+- 修复 Xiaomi 加湿器名称迁移（[@jbouwh] - [#53738]）（[xiaomi_miio docs]）（beta fix）
+- 修复 Xiaomi-miio 开关平台设置（[@jbouwh] - [#53739]）（[xiaomi_miio docs]）（beta fix）
+- 为 Fronius 添加能量属性（[@balloob] - [#53741]）（[fronius docs]）（beta fix）
+- 修复流中非单调 dts 错误（[@uvjustin] - [#53712]）（[stream docs]）（beta fix）
+- 成本传感器处理以 Wh 为单位的消耗传感器（[@balloob] - [#53746]）（[energy docs]）（beta fix）
+- 回退"将 snapshot 重命名为 backup"（[@ludeeus] - [#53751]）（[hassio docs]）（[zwave_js docs]）（beta fix）
+- 将 HAP-python 升级到 3.6.0（[@bdraco] - [#53754]）（[homekit docs]）（beta fix）
+- 修复 Xiaomi Miio 加湿器模式切换（[@bieniu] - [#53757]）（[xiaomi_miio docs]）（beta fix）
+- 修复 Xiaomi-miio 加湿器在开启或关闭时回写状态（[@jbouwh] - [#53771]）（[xiaomi_miio docs]）（beta fix）
+- 修复解析 Slack 数据中非字符串值的问题（[@bachya] - [#53775]）（[slack docs]）（beta fix）
+- 将前端更新到 20210730.0（[@bramkragten] - [#53778]）（[frontend docs]）（beta fix）
+- 升级 Hue 并仅为按钮按下触发事件（[@balloob] - [#53781]）（[hue docs]）（beta fix）
+- 设备不可达时不阻塞 TP-Link 的设置（[@mib1185] - [#53770]）（[tplink docs]）（beta fix）
+- 修复 Xiaomi Miio 加湿器的名称迁移（[@bieniu] - [#53790]）（[xiaomi_miio docs]）（beta fix）
+- 修复 onkyo 的 UnboundLocalError（[@andreasbrett] - [#53793]）（[onkyo docs]）（beta fix）
+- 从 Xiaomi Miio 加湿器功能中移除 `led`（[@bieniu] - [#53796]）（[xiaomi_miio docs]）（beta fix）
+- ForecastSolar - 功率产量现在用 w 而不是 kW（[@B-Hartley] - [#53797]）（[forecast_solar docs]）（beta fix）
+- 清理 Xiaomi Miio 加湿器服务（[@bieniu] - [#53806]）（[xiaomi_miio docs]）（beta fix）
+- 修复 nfandroidtv 中的文件路径错误（[@tkdrob] - [#53814]）（[nfandroidtv docs]）（beta fix）
+- 将前端更新到 20210801.0（[@bramkragten] - [#53841]）（[frontend docs]）（beta fix）
+- 为 smartthings 设备添加能量消耗传感器（[@firstof9] - [#53759]）（[smartthings docs]）（beta fix）
+- 修复 homekit_controller 中导致某些实体获得错误唯一 ID 的错误（[@Jc2k] - [#53848]）（[homekit_controller docs]）（breaking-change）（beta fix）
+- 修复 Radiothermostat 保持值更新（[@vinnyfuria] - [#53656]）（[radiotherm docs]）（beta fix）
+- 修复 dsmr 中缺少默认重连间隔的问题（[@Emilv2] - [#53760]）（[dsmr docs]）（beta fix）
+- 修复 Broadlink SP4 传感器的条目设置（[@felipediel] - [#53765]）（[broadlink docs]）（beta fix）
+- 将 pysma 升级到 0.6.5（[@rklomp] - [#53792]）（[sma docs]）（beta fix）
+- 修复 TP-Link 智能排插设备（[@mib1185] - [#53799]）（[tplink docs]）（beta fix）
+- 为 Tibber 添加 STATE_CLASS_MEASUREMENT（[@Danielhiversen] - [#53802]）（[tibber docs]）（beta fix）
+- 修复 AVM FRITZ!SmartHome 设备不可达时的崩溃（[@mib1185] - [#53809]）（[fritzbox docs]）（beta fix）
+- 添加基础能量分析（[@ludeeus] - [#53855]）（[analytics docs]）（beta fix）
+- 允许 modbus 开关组合使用 write_coil/read_coils 和 write_coils/read_coil（[@janiversen] - [#53856]）（[modbus docs]）（beta fix）
+- 为 rpi_rf 集成添加 RPi.GPIO 依赖（[@frenck] - [#53858]）（[rpi_rf docs]）（beta fix）
+- 修复云账户链接替换令牌数据的问题（[@frenck] - [#53865]）（[cloud docs]）（beta fix）
+- 为 ZHA 功率设备添加 measurement 状态类（[@frenck] - [#53866]）（[zha docs]）（beta fix）
+- 修复 growat 服务器配置条目缺少 URL 键的问题（[@frenck] - [#53867]）（[growatt_server docs]）（beta fix）
+- 修复数据为 None 时的问题（[@ludeeus] - [#53875]）（[energy docs]）（beta fix）
+- 将前端升级到 20210802.0（[@balloob] - [#53876]）（[frontend docs]）（beta fix）
+- 修复 homekit_controller 功率传感器的瓦特单位（[@Jc2k] - [#53877]）（[homekit_controller docs]）（breaking-change）（beta fix）
+- ESPHome 实现灯光颜色模式（[@OttoWinter] - [#53854]）（[esphome docs]）（beta fix）
+- 将 aiohue 升级到 2.6.1（[@balloob] - [#53887]）（[hue docs]）（beta fix）
+- 处理值为 null 的 powerConsumption 报告（[@firstof9] - [#53888]）（[smartthings docs]）（beta fix）
+- 仅在存在时才显示 SimpliSafe 代码输入（[@bachya] - [#53894]）（[simplisafe docs]）（beta fix）
+- 将前端升级到 20210803.0（[@balloob] - [#53897]）（[frontend docs]）（beta fix）
+- 在 homeassistant 系统健康中添加用户（[@ludeeus] - [#53902]）（[homeassistant docs]）（beta fix）
+- 将 aioesphomeapi 升级到 6.0.1（[@jesserockz] - [#53905]）（[esphome docs]）（beta fix）
+- 将 pyroon 升级到 0.0.38（[@pavoni] - [#53906]）（[roon docs]）（beta fix）
+- 为 Xiaomi Miio 集成使用 `SelectEntityDescription`（[@bieniu] - [#53907]）（beta fix）
+- 处理 SimpliSafe 代码为假值的场景（[@bachya] - [#53912]）（[simplisafe docs]）（beta fix）
+- 为 HomeKit 特征强制执行最大长度（[@bdraco] - [#53913]）（[homekit docs]）（beta fix）
+- 处理未初始化设备上 Shelly 获取名称的操作（[@balloob] - [#53917]）（[shelly docs]）（beta fix）
+- 限制 Uptime Robot 的 API 使用（[@ludeeus] - [#53918]）（[uptimerobot docs]）（beta fix）
+- 限制 zwave_js meter 传感器的上次重置（[@MartinHjelmare] - [#53921]）（[zwave_js docs]）（beta fix）
+- 将前端更新到 20210803.2（[@bramkragten] - [#53923]）（[frontend docs]）（beta fix）
+- 处理 53918 的评审意见（[@ludeeus] - [#53927]）（[uptimerobot docs]）（beta fix）
 
 {% enddetails %}
 

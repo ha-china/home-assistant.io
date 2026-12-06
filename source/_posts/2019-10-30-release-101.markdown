@@ -12,104 +12,103 @@ categories:
 - Core
 og_image: /images/blog/2019-10-0.101/components.png
 ---
-
 <a href='/integrations/#version/0.101'><img src='/images/blog/2019-10-0.101/components.png' style='border: 0;box-shadow: none;'></a>
 
 ## Hacktoberfest
 
-It is almost the end of Hacktoberfest, and boy, it was a good one. We had a total of 1318 PRs merged in the last month. And most of them are in this release!
+Hacktoberfest 即将结束，而且这次活动非常成功。上个月我们共合并了 1318 个 PR。其中大部分都包含在本次发布中！
 
-We had:
-154 authors on home-assistant
-184 authors on home-assistant.io
-30 authors on home-assistant-polymer
+我们有：
+home-assistant 上的 154 位作者
+home-assistant.io 上的 184 位作者
+home-assistant-polymer 上的 30 位作者
 
-A lot of thanks to all the contributors!
+非常感谢所有贡献者！
 
-## API Password and trusted networks
+## API 密码与受信任网络
 
-It is no longer possible to make authenticated requests using trusted networks or by appending `?api_password=X` to the URL. You will now first need to get an authentication token and use that token to make requests.
+现在已无法再通过受信任网络或在 URL 后附加 `?api_password=X` 来进行经过身份验证的请求。你现在需要先获取一个身份验证令牌，然后使用该令牌来发起请求。
 
-These features were deprecated in Home Assistant 0.90 and 0.91 (released around April 2019). It was initially planned to be dropped in Home Assistant 0.96 (released July 17, 2019).
+这些功能在 Home Assistant 0.90 和 0.91（2019 年 4 月左右发布）中已被弃用。原计划在 Home Assistant 0.96（2019 年 7 月 17 日发布）中移除。
 
-The support of configuring the auth providers for API Password and Trusted Networks via the HTTP configuration is also removed. It now needs to be configured in the auth provider section ([docs](https://www.home-assistant.io/docs/authentication/providers/)).
+通过 HTTP 配置来配置 API 密码和受信任网络的身份验证提供程序的支持也已被移除。现在需要在身份验证提供程序部分进行配置（[文档](https://www.home-assistant.io/docs/authentication/providers/)）。
 
-Direct authentication meant that you could make an authenticated request without a bearer token by making the request from a trusted network or appending `?api_password=X` to the URL.
+直接身份验证意味着你可以从受信任网络发起请求，或在 URL 后附加 `?api_password=X`，从而无需持有者令牌即可进行经过身份验证的请求。
 
-These features are still available as authentication providers ([docs](https://www.home-assistant.io/docs/authentication/providers/)).
+这些功能仍然可以作为身份验证提供程序使用（[文档](https://www.home-assistant.io/docs/authentication/providers/)）。
 
-You can use Long-Lived Access Tokens that can be created in the fronted on your profile page. These tokens will not expire and can be added in the header of the request. See the developer documentation for more info.
+你可以使用长期访问令牌，它可以在前端个人资料页面中创建。这些令牌不会过期，可以添加到请求的头部。更多信息请参阅开发者文档。
 
 <p class='img'>
 <img src='/images/blog/2019-10-0.101/long-lived-access-tokens.png' alt='Screenshot of the Long-Lived Access Tokens interface in the profile page.'></a>
-Screenshot of the Long-Lived Access Tokens interface in the profile page.
+个人资料页面中长期访问令牌界面的截图。
 </p>
 
-Or you can use a webhook-based-integration. A webhook is a unique hard to guess URL that can be used to send data to Home Assistant. Requests made to webhooks do not need authentication.
-Your webhook should be available from the internet, if you have a cloud subscription, the cloud will take care if this. You can find the cloud webhook URLs on your cloud configuration page.
+或者你可以使用基于 webhook 的集成。Webhook 是一个唯一且难以猜测的 URL，可用于向 Home Assistant 发送数据。对 webhook 的请求无需身份验证。
+你的 webhook 应该可以从互联网访问；如果你有云订阅，云服务会处理好这一点。你可以在云配置页面找到云 webhook 的 URL。
 
 ## Hassbian
 
-As you may have already read, we'll be sunsetting Hassbian.
+正如你可能已经读到的，我们将逐步停止 Hassbian。
 
-Hassbian was a superset of Raspbian optimized for Home Assistant. With limited time from the developers and easier alternatives as [Hass.io](https://www.home-assistant.io/hassio/) it is time to sunset Hassbian.
+Hassbian 是一个为 Home Assistant 优化的 Raspbian 超集。由于开发者的时间有限，而且有了像 [Hass.io](https://www.home-assistant.io/hassio/) 这样更简单的替代方案，是时候让 Hassbian 退役了。
 
-A big thank you to all those who worked on Hassbian - specifically [@landrash](https://github.com/landrash), who was the primary driver of this for so long, and [@ludeeus](https://github.com/ludeeus).
+非常感谢所有为 Hassbian 做出贡献的人——特别是长期作为主要推动者的 [@landrash](https://github.com/landrash)，以及 [@ludeeus](https://github.com/ludeeus)。
 
-For more info, read the [blogpost](https://www.home-assistant.io/blog/2019/10/26/rip-hassbian/)
+更多信息请阅读[博客文章](https://www.home-assistant.io/blog/2019/10/26/rip-hassbian/)
 
-## Device automations
+## 设备自动化
 
-This release includes improved support for alarms, covers, locks and sensors.
-A “for” option was added in release 0.100 which allows you to specify triggers for when a certain device has been in a certain state for a period of time, in this release we added support for it in the automation editor.
+本次发布改进了对警报器、卷帘、锁和传感器的支持。
+0.100 版本中添加了"for"选项，允许你为设备在某个状态下持续一段时间的情况指定触发器，本次发布我们在自动化编辑器中添加了对它的支持。
 
 <p class='img'>
 <img src='/images/blog/2019-10-0.101/device_automation_duration.png' alt='Screenshot of a device trigger with duration.'></a>
-Screenshot of a device trigger with duration.
+带持续时间的设备触发器截图。
 </p>
 
-## Frontend
+## 前端
 
-A lot has happened on the frontend; we had a ton of Hacktoberfest PRs that added localization to the frontend and made our user experience better.
-A special shout out to [@springstan](https://github.com/springstan) who did a lot of localization work, we now have the biggest part of our UI translatable!
+前端发生了许多变化；我们收到了大量 Hacktoberfest 的 PR，为前端添加了本地化支持，并改善了用户体验。
+特别感谢 [@springstan](https://github.com/springstan)，她做了大量本地化工作，现在我们 UI 的绝大部分都可以翻译了！
 
-Thanks a lot to all the contributors!
+非常感谢所有贡献者！
 
-We now have our own confirmation dialogs thanks to [@timmo001](https://github.com/timmo001)! No more ugly browser modals.
+感谢 [@timmo001](https://github.com/timmo001)，我们现在有了自己的确认对话框！再也不用难看的浏览器弹窗了。
 
 <p class='img'>
 <img src='/images/blog/2019-10-0.101/confirm_dialog.png' alt='Screenshot of a confirm dialog when restarting Home Assistant.'></a>
-Screenshot of a confirm dialog when restarting Home Assistant.
+重启 Home Assistant 时确认对话框的截图。
 </p>
 
-In the last release, we changed all the JSON inputs to YAML inputs, this release we add a code editor to all the YAML and Jinja2 inputs. This makes it a lot easier to read and write YAML.
+在上一个版本中，我们将所有 JSON 输入改为了 YAML 输入；本次发布我们为所有 YAML 和 Jinja2 输入添加了代码编辑器。这使得阅读和编写 YAML 变得容易得多。
 
 <p class='img'>
 <img src='/images/blog/2019-10-0.101/yaml_editor.png' alt='Screenshot of the service dev tools with YAML editor.'></a>
-Screenshot of the service dev tools with YAML editor.
+带 YAML 编辑器的服务开发工具截图。
 </p>
 
-The entity registry is now also migrated to a datatable so you can easily search and sort your entities so it is easier to find the one you are looking for.
+实体注册表现在也迁移到了数据表格，你可以轻松搜索和排序实体，更容易找到你要找的那个。
 
 <p class='img'>
 <img src='/images/blog/2019-10-0.101/entity_registry_data_table.png' alt='Screenshot of the entity registry data table.'></a>
-Screenshot of the entity registry data table.
+实体注册表数据表格的截图。
 </p>
 
-We improved the device picker in automations, you can now search them and see in what area the device is.
+我们改进了自动化中的设备选择器，现在你可以搜索设备并查看设备所在的区域。
 
 <p class='img'>
 <img src='/images/blog/2019-10-0.101/device_automation_device_picker.png' alt='Screenshot of the device picker.'></a>
-Screenshot of the device picker.
+设备选择器的截图。
 </p>
 
-[mdonoughe](https://github.com/mdonoughe) added support the activate scene action in the automation editor.
+[mdonoughe](https://github.com/mdonoughe) 在自动化编辑器中添加了对激活场景动作的支持。
 
 ## Lovelace
 
-Check the [Lovelace changelog](https://www.home-assistant.io/lovelace/changelog/) for all changes.
+所有变更请查看 [Lovelace 更新日志](https://www.home-assistant.io/lovelace/changelog/)。
 
-## In other news
+## 其他新闻
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Proud to announce that the Visual Studio Code add-on for <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> reached v1.0.0! 🎉<br><br>This version ships the second generation code-server, VSCode 1.39, HA extension 1.3, updates MDI ext and adds a rainbow indent function ❤️<br><br>Oh, and it is FAST 🚀 <a href="https://t.co/eBe8CirZ4B">pic.twitter.com/eBe8CirZ4B</a></p>&mdash; Franck Nijhof (@Frenck) <a href="https://twitter.com/Frenck/status/1188044714571907072?ref_src=twsrc%5Etfw">October 26, 2019</a></blockquote>
 
@@ -122,32 +121,32 @@ Check the [Lovelace changelog](https://www.home-assistant.io/lovelace/changelog/
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">🎉Restriction Card for <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> released 🎉<br>Client-side security for your Lovelace cards<br>* Options to hide/block/lock/password-protect/confirm interactions with cards<br>* Set conditions for when to apply<br>* Set exemptions based on users<a href="https://t.co/psiVBf9U7N">https://t.co/psiVBf9U7N</a></p>&mdash; Ian Richardson (@iantrich) <a href="https://twitter.com/iantrich/status/1184849711527874561?ref_src=twsrc%5Etfw">October 17, 2019</a>
 </blockquote>
 
-## New Integrations
+## 新集成
 
-- Add Airly integration ([@bieniu] - [#26375]) ([airly docs]) (new-integration)
-- Add Apprise notification integration ([@caronc] - [#26868]) ([apprise docs]) (new-integration)
-- New sensor platform integration for Orange and Rockland Utility smart energy meter ([@bvlaicu] - [#27571]) ([oru docs]) (new-integration)
-- Add sinch integration (notify component) ([@bendikrb] - [#26502]) ([sinch docs]) (new-integration)
-- Add Solar-Log platform ([@Ernst79] - [#27036]) ([solarlog docs]) (new-integration)
-- New platform for Microsoft Teams ([@peroyvind] - [#27981]) ([msteams docs]) (new-integration)
+- 添加 Airly 集成（[@bieniu] - [#26375]）（[airly docs]）（new-integration）
+- 添加 Apprise 通知集成（[@caronc] - [#26868]）（[apprise docs]）（new-integration）
+- 为 Orange and Rockland Utility 智能电表添加新的传感器平台集成（[@bvlaicu] - [#27571]）（[oru docs]）（new-integration）
+- 添加 sinch 集成（notify 组件）（[@bendikrb] - [#26502]）（[sinch docs]）（new-integration）
+- 添加 Solar-Log 平台（[@Ernst79] - [#27036]）（[solarlog docs]）（new-integration）
+- 为 Microsoft Teams 添加新平台（[@peroyvind] - [#27981]）（[msteams docs]）（new-integration）
 
-## New Platforms
+## 新平台
 
-- UniFi - Bandwidth sensors ([@Kane610] - [#27229]) ([unifi docs]) (breaking change) (new-platform)
-- Neato battery sensor ([@dshokouhi] - [#27286]) ([neato docs]) (new-platform)
-- Add sensor platform to Airly integration ([@bieniu] - [#27717]) ([airly docs]) (new-platform)
-- Move imports in mqtt component ([@exxamalte] - [#27835]) ([mqtt docs]) (new-platform)
+- UniFi - 带宽传感器（[@Kane610] - [#27229]）（[unifi docs]）（breaking change）（new-platform）
+- Neato 电池传感器（[@dshokouhi] - [#27286]）（[neato docs]）（new-platform）
+- 为 Airly 集成添加传感器平台（[@bieniu] - [#27717]）（[airly docs]）（new-platform）
+- 移动 mqtt 组件中的导入（[@exxamalte] - [#27835]）（[mqtt docs]）（new-platform）
 
-## Release 0.101.1 - October 31
+## Release 0.101.1 - 10 月 31 日
 
-- Bump songpal to fix a regression ([@rytilahti] - [#28115]) ([songpal docs])
-- Bump pymyq to 2.0.1 ([@bachya] - [#28348]) ([myq docs])
-- Bump pysaj to v0.0.13 (fix for sensor date) ([@fredericvl] - [#28351]) ([saj docs])
-- Bump env_canada to fixed 0.0.29 version ([@shmick] - [#28360]) ([environment_canada docs])
-- Fix Airly asyncio timeout error ([@bieniu] - [#28387]) ([airly docs])
-- Fix hdate spamming homeassistant log ([@tsvi] - [#28392]) ([jewish_calendar docs])
-- Fix check config ([@balloob] - [#28393])
-- Check for import errors before validating config ([@balloob] - [#28395])
+- 升级 songpal 以修复一个回归问题（[@rytilahti] - [#28115]）（[songpal docs]）
+- 将 pymyq 升级到 2.0.1（[@bachya] - [#28348]）（[myq docs]）
+- 将 pysaj 升级到 v0.0.13（修复传感器日期问题）（[@fredericvl] - [#28351]）（[saj docs]）
+- 将 env_canada 固定到 0.0.29 版本（[@shmick] - [#28360]）（[environment_canada docs]）
+- 修复 Airly asyncio 超时错误（[@bieniu] - [#28387]）（[airly docs]）
+- 修复 hdate 刷屏 homeassistant 日志的问题（[@tsvi] - [#28392]）（[jewish_calendar docs]）
+- 修复配置检查（[@balloob] - [#28393]）
+- 在验证配置之前检查导入错误（[@balloob] - [#28395]）
 
 [#28115]: https://github.com/home-assistant/home-assistant/pull/28115
 [#28348]: https://github.com/home-assistant/home-assistant/pull/28348
@@ -171,13 +170,13 @@ Check the [Lovelace changelog](https://www.home-assistant.io/lovelace/changelog/
 [saj docs]: /integrations/saj/
 [songpal docs]: /integrations/songpal/
 
-## Release 0.101.2 - November 1
+## Release 0.101.2 - 11 月 1 日
 
-- Prevent TypeError when KNX RGB(W) light value contains None ([@phispi] - [#28358]) ([knx docs])
-- Change Abode cache file path, add cache path to config flow ([@MisterWil] - [#28389]) ([abode docs])
-- SNMP switch fix integer support ([@rfpronk] - [#28425]) ([snmp docs])
-- Use server-specific unique_ids for Plex media_players ([@jjlawren] - [#28447]) ([plex docs])
-- Also install after_deps ([@balloob] - [#28453])
+- 防止 KNX RGB(W) 灯光值包含 None 时出现 TypeError（[@phispi] - [#28358]）（[knx docs]）
+- 更改 Abode 缓存文件路径，在配置流程中添加缓存路径（[@MisterWil] - [#28389]）（[abode docs]）
+- SNMP 开关修复整数支持（[@rfpronk] - [#28425]）（[snmp docs]）
+- 为 Plex media_players 使用服务器特定的 unique_ids（[@jjlawren] - [#28447]）（[plex docs]）
+- 同时安装 after_deps（[@balloob] - [#28453]）
 
 [#28358]: https://github.com/home-assistant/home-assistant/pull/28358
 [#28389]: https://github.com/home-assistant/home-assistant/pull/28389
@@ -194,11 +193,11 @@ Check the [Lovelace changelog](https://www.home-assistant.io/lovelace/changelog/
 [plex docs]: /integrations/plex/
 [snmp docs]: /integrations/snmp/
 
-## Release 0.101.3 - November 5
+## Release 0.101.3 - 11 月 5 日
 
-- Fix missing import ([@timmccor] - [#28460]) ([sonos docs])
-- Fix Airly if more than one config entry ([@bieniu] - [#28498]) ([airly docs])
-- Add deprecated attributes to light.reproduce_state ([@Santobert] - [#28557]) ([light docs])
+- 修复缺失的导入（[@timmccor] - [#28460]）（[sonos docs]）
+- 修复存在多个配置条目时的 Airly 问题（[@bieniu] - [#28498]）（[airly docs]）
+- 为 light.reproduce_state 添加已弃用的属性（[@Santobert] - [#28557]）（[light docs]）
 
 [#28460]: https://github.com/home-assistant/home-assistant/pull/28460
 [#28498]: https://github.com/home-assistant/home-assistant/pull/28498
@@ -210,51 +209,51 @@ Check the [Lovelace changelog](https://www.home-assistant.io/lovelace/changelog/
 [light docs]: /integrations/light/
 [sonos docs]: /integrations/sonos/
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到本次发布引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- __Removed__ - The following integrations have been removed:
-  - __Direct authentication via trusted networks or API password__ - It is no longer possible to make authenticated requests using trusted networks or by appending ?api_password=X to the URL. You will now first need to get an authentication token and use that token to make requests. Auth providers for trusted networks and API passwords are still available. - ([@balloob] - [#27656]) ([auth docs]) ([http docs]) ([websocket_api docs])
+- __已移除__ - 以下集成已被移除：
+  - __通过受信任网络或 API 密码的直接身份验证__ - 现在已无法再通过受信任网络或在 URL 后附加 ?api_password=X 来进行经过身份验证的请求。你现在需要先获取一个身份验证令牌，然后使用该令牌来发起请求。受信任网络和 API 密码的身份验证提供程序仍然可用。-（[@balloob] - [#27656]）（[auth docs]）（[http docs]）（[websocket_api docs]）
 
-  - __Stride__ - The Stride notification integration was discontinued in February 2019 due to a take over by Slack. - ([@hmmbob] - [#27934])
-  - __Hipchat__ - The Hipchat notification integration was discontinued in February 2019, also due to a take over by Slack. - ([@fabaff] - [#27399])
-- __Deprecated__ - Python 3.6 support is deprecated (to be removed completely by December 2019), as version 3.8.0 is now out -  ([@scop] - [#27680])
-- __Scene__ - Scenes have to be configured more strictly from now on. Each entity must be configured with a valid state. Furthermore, the attributes that can be used must be `device state attributes`. This means that they should be listed under _developer-tools -> states_. - ([scene docs])
-- __Ecobee__ - Adds `turn_on` method to ecobee climate platform. Previously, calling `climate.turn_on` would cause the ecobee thermostat to turn on in heat mode, regardless of the mode when the thermostat was turned off. Now, the thermostat will turn on to the last "active" HVAC mode (i.e., "heat", "cool", or "auto") (or, if the thermostat was "off" when Home Assistant started, to "auto"). - ([@marthoc] - [#27103]) ([ecobee docs])
- - __Genius Hub__ - This addresses an issue that requires the `unique_id` of **climate** and **water_heater** entities to be changed. After upgrading HA with this change, users will have stale entities in the entity registry that they may wish to clear out. -  ([@zxdavb] - [#27916]) ([geniushub docs])
-- __Abode__ - The configuration variables were removed: `name`, `exclude` and `lights`, which were all previously optional. Existing users of the abode integration that use these configuration variables will have to remove them from the `configuration.yaml` file. Entities that users wish to disable can be done from the Entity Registry in the Configuration UI. - ([@shred86] - [#26699]) ([abode docs])
-- __AdGuard Home__ - The AdGuard Home integration has been made compatible with AdGuard Home v0.99.0. However, support for lower versions is now limited. Upgrading to AdGuard Home v0.99.0 or newer is advised. - ([@frenck] - [#27926]) ([adguard docs])
-- __UniFi__ - Previously, UniFi POE control switches had attributes showing network usage for receiving and transmitting data of that entity. This has been replaced with separate sensors, a pair per network client; one for received data and one for transmitted data. The default configuration is to keep this disabled so, if you want to use this, either enable select entities in the entity registry or go to your UniFi Integration options and enable it for all clients (see HASS 0.98 blog post for guidance). - ([@Kane610] - [#27229]) ([unifi docs])
-- __IKEA Tradfri__ - The Tradfri sensors (e.g., button remotes and motion detectors) are now being represented as battery entities and will no longer have remaining battery power represented as an attribute. Use the sensors state instead to monitor the remaining battery power. -  ([@ggravlingen] - [#27245]) ([tradfri docs])
+  - __Stride__ - 由于被 Slack 收购，Stride 通知集成已于 2019 年 2 月停止服务。-（[@hmmbob] - [#27934]）
+  - __Hipchat__ - 同样由于被 Slack 收购，Hipchat 通知集成已于 2019 年 2 月停止服务。-（[@fabaff] - [#27399]）
+- __已弃用__ - Python 3.6 支持已被弃用（将于 2019 年 12 月前完全移除），因为 3.8.0 版本现已发布 -（[@scop] - [#27680]）
+- __场景__ - 从现在起，场景的配置必须更加严格。每个实体都必须配置一个有效的状态。此外，可以使用的属性必须是 `device state attributes`。这意味着它们应该列在_开发者工具 -> 状态_下。-（[scene docs]）
+- __Ecobee__ - 为 ecobee 气候平台添加了 `turn_on` 方法。此前，调用 `climate.turn_on` 会导致 ecobee 温控器以制热模式开启，而不管温控器关闭时处于什么模式。现在，温控器将以上一次"活动"的 HVAC 模式（即"制热"、"制冷"或"自动"）开启（或者，如果 Home Assistant 启动时温控器处于"关闭"状态，则以"自动"模式开启）。-（[@marthoc] - [#27103]）（[ecobee docs]）
+ - __Genius Hub__ - 此变更要求更改 **climate** 和 **water_heater** 实体的 `unique_id`。在升级包含此变更的 HA 后，用户在实体注册表中可能会有过时的实体，可能需要清理。-（[@zxdavb] - [#27916]）（[geniushub docs]）
+- __Abode__ - 移除了配置变量：`name`、`exclude` 和 `lights`，它们此前都是可选的。使用这些配置变量的 abode 集成现有用户必须从 `configuration.yaml` 文件中移除它们。用户希望禁用的实体可以在配置界面的实体注册表中完成。-（[@shred86] - [#26699]）（[abode docs]）
+- __AdGuard Home__ - AdGuard Home 集成已兼容 AdGuard Home v0.99.0。但是，对更低版本的支持现在受到限制。建议升级到 AdGuard Home v0.99.0 或更新版本。-（[@frenck] - [#27926]）（[adguard docs]）
+- __UniFi__ - 此前，UniFi POE 控制开关具有显示该实体接收和发送数据网络使用情况的属性。这已被独立的传感器取代，每个网络客户端一对；一个用于接收数据，一个用于发送数据。默认配置是保持禁用，因此如果你想使用此功能，可以在实体注册表中启用选定的实体，或者前往你的 UniFi 集成选项并为所有客户端启用它（参见 HASS 0.98 博客文章了解指导）。-（[@Kane610] - [#27229]）（[unifi docs]）
+- __IKEA Tradfri__ - Tradfri 传感器（例如按钮遥控器和运动探测器）现在以电池实体的形式呈现，不再以属性的形式显示剩余电量。请改用传感器的状态来监控剩余电量。-（[@ggravlingen] - [#27245]）（[tradfri docs]）
 
-- __Jewish Calendar__
-  - The output of the timestamp sensors have been streamlined, so they're easier to use in automations. All the timestamp sensors will return UTC time in ISO 8601 format.
-Attributes have been added to get a UNIX timestamp. -  ([@tsvi] - [#26940]) ([jewish_calendar docs])
-  - The holiday type sensor has been removed and added as an attribute to the holiday sensor.
-The **holiday name** sensor has been renamed to **holiday**. ([@tsvi] - [#27654]) ([jewish_calendar docs]) (breaking change)
-- __Onkyo__ - Added `max_receiver_volume`, which sets the maximum volume of the receiver - this will default to 80, which worked with older Onkyo models. See documentation for details on how to find your receivers' max volume.
+- __犹太历__
+  - 时间戳传感器的输出已进行精简，以便在自动化中更易于使用。所有时间戳传感器都将返回 ISO 8601 格式的 UTC 时间。
+  添加了用于获取 UNIX 时间戳的属性。-（[@tsvi] - [#26940]）（[jewish_calendar docs]）
+  - 节日类型传感器已被移除，并作为属性添加到节日传感器中。
+  **节日名称**传感器已重命名为**节日**。（[@tsvi] - [#27654]）（[jewish_calendar docs]）（breaking change）
+- __Onkyo__ - 添加了 `max_receiver_volume`，用于设置接收器的最大音量——默认值为 80，这适用于较旧的 Onkyo 型号。有关如何查找接收器最大音量的详细信息，请参阅文档。
 
-  The max_volume is now a percentage instead of a number from 0 to 80. If you have a `max_volume` setting of 80, you will need to change this to 100, if you have it as 40 you will need to change this to 50. To work out the new max volume setting use this formula: `( / 80) * 100` - ([@foxy82] - [#27218]) ([onkyo docs])
+  max_volume 现在是百分比，而不是 0 到 80 之间的数字。如果你的 `max_volume` 设置为 80，则需要将其更改为 100；如果设置为 40，则需要更改为 50。要计算新的最大音量设置，请使用以下公式：`( / 80) * 100` -（[@foxy82] - [#27218]）（[onkyo docs]）
 
-- __MQTT__ - Allow MQTT JSON light floating-point transition. The MQTT light with JSON schema will now send a float instead of an int with the `transition` key. In this way, transitions shorter than 1s can be used (0.5 seconds, for instance) if the MQTT light supports it. Lights that are based on the "ArduinoJson" module should not experience problems due to the change from int to float (the float value will be truncated to an int). - ([@starkillerOG] - [#27253]) ([mqtt docs])
+- __MQTT__ - 允许 MQTT JSON 灯光浮点过渡。使用 JSON 模式的 MQTT 灯光现在将通过 `transition` 键发送浮点数而不是整数。这样，如果 MQTT 灯光支持，就可以使用短于 1 秒的过渡（例如 0.5 秒）。基于"ArduinoJson"模块的灯光不应因从整数到浮点数的变更而出现问题（浮点值将被截断为整数）。-（[@starkillerOG] - [#27253]）（[mqtt docs]）
 
-- __Somfy__ - Users that have already created their app in the Sofy developer console will need to update the redirect URI to be able to authorize a new account. You need to change the redirect URI for your app on `https://developers.somfy.com` to `/auth/external/callback` instead of `/auth/somfy/callback`. - ([@balloob] - [#27727]) ([somfy docs])
+- __Somfy__ - 已经在 Somfy 开发者控制台创建过应用的用户需要更新重定向 URI 才能授权新账户。你需要将应用的重定向 URI 从 `https://developers.somfy.com` to `/auth/external/callback` instead of `/auth/somfy/callback`。-（[@balloob] - [#27727]）（[somfy docs]）
 
 
-- __Glances__ - Glances is now its own integration and configured through config flow. Configured sensors with platform type glances should be edited as shown below. - @engrbm87] - [#27221]) ([glances docs]) (breaking change)
+- __Glances__ - Glances 现在是一个独立的集成，通过配置流程进行配置。以 glances 平台类型配置的传感器应按如下所示进行编辑。- @engrbm87] - [#27221]）（[glances docs]）（breaking change）
 
-  Example configuration YAML:
+  YAML 配置示例：
 
-    Before:
+    之前：
     ```yaml
     sensors:
       - platform: glances
@@ -262,579 +261,577 @@ The **holiday name** sensor has been renamed to **holiday**. ([@tsvi] - [#27654]
         resources:
           - 'cpu_use_percent'
     ```
-    After:
+    之后：
     ```yaml
     glances:
       - host: 192.168.1.1
     ```
 
-- __Tesla__ - Tesla `entity_id` and `unique_id` have changed. This is necessary so that multi-vehicle households have a way to distinguish vehicles by basing the name off the name in the app. Users should remove old tesla entries from the entity registry after the upgrade and update automations where tesla entity_ids are used. - ([@alandtse] - [#27957]) ([tesla docs])
-- __Roku__ - Roku TVs will now report "standby" instead of "off" when they are turned off. Roku TVs can be turned on directly to a source by selecting from the source list. When a `media_player` returns `STATE_OFF it` loses access to the source list. By returning `STATE_STANDBY` instead, the state is more accurately reflected and the `source_list` attribute is now accessible when the TV screen is off. - ([@Villhellm] - [#28148]) ([roku docs])
+- __Tesla__ - Tesla `entity_id` 和 `unique_id` 已更改。这是必要的，以便多车辆家庭能够根据应用中的名称来区分车辆。用户应在升级后从实体注册表中移除旧的 tesla 条目，并更新使用 tesla entity_ids 的自动化。-（[@alandtse] - [#27957]）（[tesla docs]）
+- __Roku__ - Roku 电视关闭时现在将报告"standby"而不是"off"。Roku 电视可以通过从源列表中选择直接开启到某个源。当 `media_player` 返回 `STATE_OFF it` 时会失去对源列表的访问。改为返回 `STATE_STANDBY` 后，状态可以更准确地反映，并且 `source_list` 属性在电视屏幕关闭时也可访问。-（[@Villhellm] - [#28148]）（[roku docs]）
 
-## All changes
-
-- Add unique_id to cert_expiry ([@jjlawren] - [#27140]) ([cert_expiry docs])
-- Improve device tracker tests ([@Kane610] - [#27159])
-- Add PowerLevelController for fan to alexa ([@ochlocracy] - [#27158]) ([alexa docs])
-- update broadlink library ([@Danielhiversen] - [#27157]) ([broadlink docs])
-- Adds fields to light.toggle service description ([@frenck] - [#27155])
-- Add support for `for` to binary_sensor, light and switch device conditions ([@emontnemery] - [#27153]) ([binary_sensor docs]) ([device_automation docs]) ([light docs]) ([switch docs])
-- Unload cert_expiry config entries ([@jjlawren] - [#27150]) ([cert_expiry docs])
-- Envisalink startup reconnect ([@Cinntax] - [#27063]) ([envisalink docs])
-- Fix homekit temperaturesensor round ([@gonzalezcalleja] - [#27047]) ([homekit docs])
-- Support zone expanders in alarmdecoder ([@hugheaves] - [#27167]) ([alarmdecoder docs])
-- Handle all single zone thermostats ([@zxdavb] - [#27168]) ([evohome docs])
-- Add device registry support to ecobee integration ([@marthoc] - [#27109]) ([ecobee docs])
-- WAQI add unique ID and availability ([@dshokouhi] - [#27086]) ([waqi docs])
-- Add Airly integration ([@bieniu] - [#26375]) ([airly docs]) (new-integration)
-- Add SecurityPanelController for alarm_control_panel to alexa ([@ochlocracy] - [#27081]) ([alexa docs])
-- Add examples to lights service ([@Santobert] - [#27192])
-- Improve evohome debug logging ([@zxdavb] - [#27178]) ([evohome docs])
-- Add device condition support to sensor entities ([@emontnemery] - [#27163]) ([sensor docs])
-- Fix template fan turn_on action ([@sermayoral] - [#27181]) ([template docs])
-- Fix tests running in hass.io image ([@balloob] - [#27169])
-- lock open service data ([@Santobert] - [#27204])
-- Add acceleration sensor to Homematic IP Cloud ([@SukramJ] - [#27199]) ([homematicip_cloud docs])
-- lock_reproduce_state ([@Santobert] - [#27203]) ([lock docs])
-- switch reproduce state ([@Santobert] - [#27202]) ([switch docs])
-- Add turn_on method to ecobee climate platform ([@marthoc] - [#27103]) ([ecobee docs]) (breaking change)
-- Add opentherm_gw config flow ([@mvn23] - [#27148]) ([opentherm_gw docs])
-- Add doods contains flags on areas to allow specifying overlap ([@snowzach] - [#27035]) ([doods docs])
-- Guard against network errors for Dark Sky ([@space-pope] - [#27141]) ([darksky docs])
-- Adds guards for missing information in call stack frames ([@frenck] - [#27217])
-- Add hive trv support ([@MagicalTrev89] - [#27033]) ([hive docs])
-- UniFi - Improve switch tests ([@Kane610] - [#27200])
-- Require Python >= 3.6.1 ([@scop] - [#27226])
-- automation_reproduce_state ([@Santobert] - [#27222]) ([automation docs])
-- Add set_location service doc ([@oncleben31] - [#27216])
-- fan_reproduce_state ([@Santobert] - [#27227]) ([fan docs])
-- Add improved scene support to the light integration ([@Santobert] - [#27182]) ([light docs])
-- Improve influxdb error handling ([@definitio] - [#27225]) ([influxdb docs])
-- Refactor Tradfri switch device ([@ggravlingen] - [#26864]) ([tradfri docs])
-- Add initial state to Flux Switch ([@Santobert] - [#27089]) ([flux docs])
-- Repair SolarEdge_local inverter fahrenheit temperature ([@scheric] - [#27096]) ([solaredge_local docs])
-- add script shortcut for activating scenes ([@mdonoughe] - [#27223])
-- Bump python-miio version to 0.4.6 ([@syssi] - [#27231]) ([xiaomi_miio docs])
-- Add Xiaomi Air Humidifier CB1 (zhimi.humidifier.cb1) support ([@syssi] - [#27232]) ([xiaomi_miio docs])
-- Add io:SomfyBasicContactIOSystemSensor to TaHoma component ([@jensihnow] - [#27234]) ([tahoma docs])
-- Add basic test support to Homematic IP Cloud ([@SukramJ] - [#27228]) ([homematicip_cloud docs])
-- Neato config flow ([@Santobert] - [#26579]) ([neato docs])
-- PS4 bump to renamed dependency ([@ktnrg45] - [#27144]) ([ps4 docs])
-- UniFi - Bandwidth sensors ([@Kane610] - [#27229]) ([unifi docs]) (breaking change) (new-platform)
-- Switch on/off all lights, and wait for the result ([@mjrider] - [#27078]) ([light docs])
-- Refactor IKEA Tradfri, part 2 ([@ggravlingen] - [#27245]) ([tradfri docs]) (breaking change)
-- Bump pybotvac and use new exceptions ([@Santobert] - [#27249]) ([neato docs])
-- Add 'flash_length' to esphome light async_turn_off ([@CQoute] - [#27214]) ([esphome docs])
-- Add missing documentation for some Hassio services ([@oncleben31] - [#27215])
-- Validate generated condition ([@emontnemery] - [#27263]) ([binary_sensor docs]) ([device_automation docs]) ([light docs]) ([sensor docs]) ([switch docs])
-- Add attributes to neato integration ([@Santobert] - [#27260]) ([neato docs])
-- Add PTZ support to Foscam camera component ([@skgsergio] - [#27238]) ([foscam docs])
-- Note snake_case state attribute name convention in entity docs ([@scop] - [#27287])
-- Upgrade pylint ([@scop] - [#27279])
-- fixed minor typo in docs/source/api/helpers.rst ([@bhageena] - [#27282])
-- FIX: Typo ([@SoldierCorp] - [#27267])
-- Refactor tradfri light ([@ggravlingen] - [#27259]) ([tradfri docs])
-- Neato battery sensor ([@dshokouhi] - [#27286]) ([neato docs]) (new-platform)
-- Neato clean up ([@Santobert] - [#27294]) ([neato docs])
-- UniFi - Improve controller tests ([@Kane610] - [#27261]) ([unifi docs])
-- Validate generated device triggers ([@emontnemery] - [#27264]) ([binary_sensor docs]) ([deconz docs]) ([device_automation docs]) ([sensor docs]) ([zha docs])
-- Fix device condition scaffold ([@emontnemery] - [#27300])
-- Making withings logs less noisy. ([@vangorra] - [#27311]) ([withings docs])
-- Do not fail smtp notify service on connection error ([@bbrendon] - [#27240]) ([smtp docs])
-- move import to top-level ([@exxamalte] - [#27314]) ([transport_nsw docs])
-- Move imports in geo_rss_events component ([@exxamalte] - [#27313]) ([geo_rss_events docs])
-- move import to top-level ([@exxamalte] - [#27320]) ([feedreader docs])
-- Upgrade certifi to >=2019.9.11 ([@fabaff] - [#27323])
-- Align user name vs username ([@ottersen] - [#27328]) ([transmission docs])
-- Upgrade beautifulsoup4 to 4.8.1 ([@fabaff] - [#27325]) ([scrape docs])
-- Upgrade sqlalchemy to 1.3.9 ([@fabaff] - [#27322]) ([recorder docs]) ([sql docs])
-- Fix Logi Circle cameras not responding to turn on/off commands ([@evanjd] - [#27317]) ([logi_circle docs])
-- Add scene.apply service ([@balloob] - [#27298])
-- Improve Neato login process ([@Santobert] - [#27327]) ([neato docs])
-- Validate generated device actions ([@emontnemery] - [#27262]) ([device_automation docs]) ([zha docs])
-- Cleanup handling of attributes for HomematicIP Cloud ([@SukramJ] - [#27331]) ([homematicip_cloud docs])
-- Include unit_of_measurement in sensor device trigger capabilities ([@emontnemery] - [#27265]) ([sensor docs])
-- Improve UniFi config flow tests and add options flow test ([@Kane610] - [#27340]) ([unifi docs])
-- Run mypy in pre-commit ([@scop] - [#27339])
-- move import to top-level ([@exxamalte] - [#27348]) ([workday docs])
-- Move imports in caldav component ([@exxamalte] - [#27349]) ([caldav docs])
-- Add documentation for logger.set_level service ([@oncleben31] - [#27211])
-- Support async validation of device trigger ([@emontnemery] - [#27333]) ([automation docs]) ([deconz docs]) ([zha docs])
-- deCONZ - Update discovery address ([@Kane610] - [#27365]) ([deconz docs])
-- Refactor Tradfri constants ([@ggravlingen] - [#27334]) ([tradfri docs])
-- Install requirements for all deps with tests ([@balloob] - [#27362]) ([epsonworkforce docs]) ([ign_sismologia docs]) ([supla docs])
-- Migrate Neato to use top-level imports ([@Santobert] - [#27363]) ([neato docs])
-- Fix ecobee weather platform ([@marthoc] - [#27369]) ([ecobee docs])
-- Move imports in vlc component ([@mnigbur] - [#27361]) ([vlc docs])
-- Move imports in season component ([@Quentame] - [#27358]) ([season docs])
-- Move imports in nissan_leaf component ([@Quentame] - [#27359]) ([nissan_leaf docs])
-- Move imports in netatmo component ([@Quentame] - [#27360]) ([netatmo docs])
-- move import to top-level ([@exxamalte] - [#27353]) ([onkyo docs])
-- move import to top-level ([@exxamalte] - [#27352]) ([systemmonitor docs])
-- Allow Google Assistant relative volume control ([@RyanEwen] - [#26585]) ([google_assistant docs])
-- Remove hipchat ([@fabaff] - [#27399]) (breaking change)
-- Move imports in waze_travel_time component ([@eifinger] - [#27384]) ([waze_travel_time docs])
-- Move imports in wemo component ([@Quentame] - [#27393]) ([wemo docs])
-- Move imports in wink component ([@Quentame] - [#27392]) ([wink docs])
-- Move imports in wunderlist component ([@Quentame] - [#27391])
-- Move imports in xmpp component ([@Quentame] - [#27390]) ([xmpp docs])
-- Move imports in yamaha + yamaha_musiccast component ([@Quentame] - [#27389]) ([yamaha docs]) ([yamaha_musiccast docs])
-- Move imports in zengge component ([@Quentame] - [#27387]) ([zengge docs])
-- Move imports in zestimate component ([@Quentame] - [#27386]) ([zestimate docs])
-- Move imports in zigbee component ([@Quentame] - [#27383]) ([zigbee docs])
-- Move imports in yr component ([@Quentame] - [#27382])
-- Move imports in google_travel_time component ([@eifinger] - [#27381]) ([google_travel_time docs])
-- Move imports in github component ([@mnigbur] - [#27406]) ([github docs])
-- Move imports in eufy component ([@mnigbur] - [#27405]) ([eufy docs])
-- Move imports in apple_tv component ([@Quentame] - [#27356]) ([apple_tv docs])
-- Remove hydroquebec integration (ADR-0004) ([@frenck] - [#27407])
-- Standardize times in time sensors Jewish calendar ([@tsvi] - [#26940]) ([jewish_calendar docs]) (breaking change)
-- Revert "Allow Google Assistant relative volume control (#26585)" ([@balloob] - [#27416]) ([google_assistant docs])
-- Bump aiohttp to 3.6.2 ([@frenck] - [#27409])
-- Bump sqlalchemy to 1.3.10 ([@frenck] - [#27408]) ([recorder docs]) ([sql docs])
-- move songpal imports to top ([@rytilahti] - [#27402]) ([songpal docs])
-- Bump python-slugify to 3.0.6 ([@quthla] - [#27430])
-- Refactor home --> hap for Homematic IP Cloud ([@SukramJ] - [#27368]) ([homematicip_cloud docs])
-- Move Arduino imports ([@tulindo] - [#27438]) ([arduino docs])
-- Update upstream ([@cgtobi] - [#27440]) ([rmvtransport docs])
-- Move imports in waterfurnace component ([@Quentame] - [#27449]) ([waterfurnace docs])
-- Bump pyhik to 0.2.4 ([@mezz64] - [#27523]) ([hikvision docs])
-- moved imports to top level ([@Bouni] - [#27511]) ([browser docs])
-- Move imports in updater component ([@Quentame] - [#27485]) ([updater docs])
-- Move imports in rmvtransport ([@cgtobi] - [#27420]) ([rmvtransport docs])
-- SNMP Switch payloads are not guaranteed to be integers ([@cyberjacob] - [#27422]) ([snmp docs])
-- Move trend imports to top level ([@thaohtp] - [#27507]) ([trend docs])
-- Move imports in waqi component ([@Quentame] - [#27450]) ([waqi docs])
-- Move imports in acer_projector component ([@Bouni] - [#27456]) ([acer_projector docs])
-- Move imports in vizio component ([@Quentame] - [#27452]) ([vizio docs])
-- Bump pygatt to 4.0.5 ([@foreign-sub] - [#27526]) ([bluetooth_le_tracker docs]) ([skybeacon docs])
-- Fix typing for device condition scaffold ([@emontnemery] - [#27487])
-- Move imports in upcloud component to top-level ([@thaohtp] - [#27514]) ([upcloud docs])
-- Refactor Tradfri cover ([@ggravlingen] - [#27413]) ([tradfri docs])
-- Add improved scene support to input number integration ([@abstrakct] - [#27530]) ([input_number docs])
-- Move imports in http component ([@Quentame] - [#27474]) ([http docs])
-- Handle empty service in script action gracefully ([@emontnemery] - [#27467])
-- moved imports to top level ([@Bouni] - [#27494]) ([auth docs])
-- Move imports in rfxtrx component ([@javicalle] - [#27549]) ([rfxtrx docs])
-- fill services.yaml for downloader ([@Mofeywalker] - [#27553])
-- Add test to Homematic IP Cloud weather ([@SukramJ] - [#27536])
-- Add test to Homematic IP Cloud alarm control panel ([@SukramJ] - [#27534])
-- Add test to Homematic IP Cloud cover ([@SukramJ] - [#27535])
-- Add test to Homematic IP Cloud sensor ([@SukramJ] - [#27533])
-- moved imports to top level ([@Bouni] - [#27512]) ([bt_home_hub_5 docs])
-- Add test to Homematic IP Cloud climate ([@SukramJ] - [#27472]) ([homematicip_cloud docs])
-- moved imports to top level ([@Bouni] - [#27508]) ([broadlink docs])
-- moved imports to top level ([@Bouni] - [#27509]) ([brottsplatskartan docs])
-- Move imports in startca to top-level ([@thaohtp] - [#27510]) ([startca docs])
-- moved imports to top level ([@Bouni] - [#27503]) ([bluetooth_le_tracker docs])
-- moved imports to top level ([@Bouni] - [#27501]) ([bh1750 docs])
-- moved imports to top level ([@Bouni] - [#27498]) ([axis docs])
-- Update blink version to 0.14.2 ([@fronzbot] - [#27555]) ([blink docs])
-- moved imports to top level ([@Bouni] - [#27500]) ([bbox docs])
-- Move imports in aruba component to top-level ([@thaohtp] - [#27497]) ([aruba docs])
-- moved imports to top level ([@Bouni] - [#27496]) ([aws docs])
-- moved imports to top level ([@Bouni] - [#27495])
-- Add device condition support to the lock integration ([@emontnemery] - [#27488]) ([lock docs])
-- moved imports to top level ([@Bouni] - [#27483]) ([aquostv docs])
-- Move imports in uscis component ([@Quentame] - [#27481]) ([uscis docs])
-- Move imports in vasttrafik component ([@Quentame] - [#27480]) ([vasttrafik docs])
-- Move imports in venstar component ([@Quentame] - [#27478]) ([venstar docs])
-- Move imports in verisure component ([@Quentame] - [#27476]) ([verisure docs])
-- Move imports in vera component ([@Quentame] - [#27477]) ([vera docs])
-- Fix update after network error ([@bieniu] - [#27444]) ([airly docs])
-- Move AmazonPolly imports ([@tulindo] - [#27443]) ([amazon_polly docs])
-- Change persistent notification about dev-info panel ([@fredrike] - [#27441]) ([hassio docs]) ([homeassistant docs])
-- Bump pysyncthru to 0.5.0 ([@foreign-sub] - [#27439]) ([syncthru docs])
-- Bump RtmAPI to 0.7.2 ([@quthla] - [#27433]) ([remember_the_milk docs])
-- Move imports in watson_iot component ([@Quentame] - [#27448]) ([watson_iot docs])
-- moved imports to top level ([@Bouni] - [#27454]) ([abode docs])
-- Bump PyGithub to 1.43.8 ([@quthla] - [#27432]) ([github docs])
-- Move imports in w800rf32 component ([@Quentame] - [#27451]) ([w800rf32 docs])
-- moved imports to top level ([@Bouni] - [#27458]) ([ads docs])
-- Move imports in dht component ([@doudz] - [#27459]) ([dht docs])
-- Move Epson imports ([@tulindo] - [#27457]) ([epson docs])
-- moved imports to top level ([@Bouni] - [#27468]) ([anthemav docs])
-- moved imports to top level ([@Bouni] - [#27469]) ([aprs docs])
-- Move imports for pushbullet component ([@doudz] - [#27460]) ([pushbullet docs])
-- Add test to Homematic IP Cloud switch ([@SukramJ] - [#27532])
-- add device conditions for platform cover ([@Mofeywalker] - [#27544]) ([cover docs])
-- Add strings for device automations to scaffold ([@balloob] - [#27556])
-- Move imports in tts component ([@Michsior14] - [#27565]) ([tts docs])
-- Filled services.yaml for browser integration ([@springstan] - [#27563])
-- Filled services.yaml for logbook integration ([@springstan] - [#27560])
-- Move imports in tikteck component ([@Michsior14] - [#27568]) ([tikteck docs])
-- Fix pioneer volume when using onkyo component ([@foxy82] - [#27218]) ([onkyo docs]) (breaking change)
-- Upgrade alpha_vantage to 2.1.1 ([@fabaff] - [#27580]) ([alpha_vantage docs])
-- Move imports in thermoworks_smoke component ([@Michsior14] - [#27586]) ([thermoworks_smoke docs])
-- Upgrade pillow to 6.2.0 ([@fabaff] - [#27581]) ([image_processing docs]) ([proxy docs]) ([qrcode docs])
-- Move import in deutsche_bahn integration ([@springstan] - [#27579]) ([deutsche_bahn docs])
-- Move imports in thingspeak component ([@Michsior14] - [#27585]) ([thingspeak docs])
-- Move imports in tplink_lte component ([@Michsior14] - [#27583]) ([tplink_lte docs])
-- Move imports in bme280 component ([@Bouni] - [#27505]) ([bme280 docs])
-- Move imports in tplink component ([@Michsior14] - [#27567]) ([tplink docs])
-- Add abode config entries and device registry ([@shred86] - [#26699]) ([abode docs]) (breaking change)
-- Allow MQTT json light floating point transition ([@starkillerOG] - [#27253]) ([mqtt docs]) (breaking change)
-- Move imports in rflink component ([@javicalle] - [#27367]) ([rflink docs])
-- move imports in tibber component ([@Michsior14] - [#27584]) ([tibber docs])
-- Upgrade to flake8-docstrings 1.5.0, pytest 5.2.1, and pytest-cov 2.8.1 ([@scop] - [#27588])
-- Upgrade Mastodon.py to 1.5.0 ([@fabaff] - [#27598]) ([mastodon docs])
-- Move imports in syslog ([@Michsior14] - [#27602]) ([syslog docs])
-- add content for services.yaml in component media_extractor ([@Mofeywalker] - [#27608])
-- move imports in ted5000 component ([@Michsior14] - [#27601]) ([ted5000 docs])
-- move imports in tellstick component ([@Michsior14] - [#27600]) ([tellstick docs])
-- Move top level imports ([@ggravlingen] - [#27597]) ([tradfri docs])
-- Improve neato tests ([@Santobert] - [#27578]) ([neato docs])
-- Refactor Tradfri base class ([@ggravlingen] - [#27589]) ([tradfri docs])
-- Google Assistant Local SDK ([@balloob] - [#27428]) ([cloud docs]) ([google_assistant docs]) ([http docs]) ([webhook docs]) ([zeroconf docs])
-- Update pyhomematic to 0.1.61 ([@danielperna84] - [#27620]) ([homematic docs])
-- fix: exception after kaiterra api call timeout ([@Michsior14] - [#27622]) ([kaiterra docs])
-- Issue #27288 Moving imports to top for tesla component ([@stevendlander] - [#27618]) ([tesla docs])
-- add content for services.yaml for ccomponent stream ([@Mofeywalker] - [#27610])
-- Update yandex transport after api change ([@rishatik92] - [#27591]) ([yandex_transport docs])
-- Issue #27288 Move imports to top for FFMPEG ([@stevendlander] - [#27613]) ([ffmpeg docs])
-- move imports to top-level ([@exxamalte] - [#27630]) ([pushover docs])
-- move imports in synology_srm component ([@Michsior14] - [#27603]) ([synology_srm docs])
-- moved imports to top level ([@Bouni] - [#27632]) ([bt_smarthub docs])
-- moved imports to top level ([@Bouni] - [#27634]) ([cisco_ios docs])
-- Move imports in darksky component ([@exxamalte] - [#27633]) ([darksky docs])
-- Fix temperature and heating mode ([@crazyfx1] - [#27604]) ([vicare docs])
-- moved imports to top level ([@Bouni] - [#27640]) ([co2signal docs])
-- ESPHome Fix intermediary state published ([@OttoWinter] - [#27638]) ([esphome docs])
-- moved imports to top level ([@Bouni] - [#27641]) ([config docs])
-- Fix html5 notification documentation url ([@delphiki] - [#27636]) ([html5 docs])
-- Apply isort on rfxtrx classes ([@javicalle] - [#27615]) ([rfxtrx docs])
-- Fix ESPHome climate preset mode refactor ([@OttoWinter] - [#27637]) ([esphome docs])
-- Refactor imports for tensorflow ([@stevendlander] - [#27617]) ([tensorflow docs])
-- Move imports in bluesound component ([@Bouni] - [#27502]) ([bluesound docs])
-- Fix ZHA regressions caused by "Support async validation of device trigger" ([@emontnemery] - [#27401]) ([automation docs]) ([deconz docs]) ([zha docs])
-- move imports in squeezebox component ([@Michsior14] - [#27650]) ([squeezebox docs])
-- Typing misc fixes ([@scop] - [#27543]) ([binary_sensor docs]) ([device_automation docs]) ([light docs]) ([sensor docs]) ([switch docs])
-- Updated frontend to 20191014.0 ([@bramkragten] - [#27661]) ([frontend docs])
-- Move imports in panasonic_viera component ([@javicalle] - [#27665]) ([panasonic_viera docs])
-- Improve discovery title ([@Kane610] - [#27664]) ([deconz docs])
-- Move imports in panasonic_bluray component ([@javicalle] - [#27658]) ([panasonic_bluray docs])
-- Update Unlock directive for Alexa LockController ([@ochlocracy] - [#27653]) ([alexa docs])
-- move imports in statsd component ([@Michsior14] - [#27649]) ([statsd docs])
-- Move imports in steam_online component ([@Michsior14] - [#27648]) ([steam_online docs])
-- move imports in stream component ([@Michsior14] - [#27647]) ([stream docs])
-- Move imports in switchmate component ([@Michsior14] - [#27646]) ([switchmate docs])
-- Remove direct authentication via trusted networks or API password ([@balloob] - [#27656]) ([auth docs]) ([http docs]) ([websocket_api docs]) (breaking change)
-- Add Apprise notification integration ([@caronc] - [#26868]) ([apprise docs]) (new-integration)
-- Deprecate Python 3.6 support, 3.8.0 is out ([@scop] - [#27680]) (breaking change)
-- moved imports to top level ([@Bouni] - [#27682]) ([discord docs])
-- moved imports to top level ([@Bouni] - [#27678]) ([digitalloggers docs])
-- moved imports to top level ([@Bouni] - [#27675]) ([denonavr docs])
-- moved imports to top level ([@Bouni] - [#27677]) ([digital_ocean docs])
-- Handle marker attrs that may not exist ([@bwarden] - [#27519]) ([cups docs])
-- Improve code coverage for HomematicIP Cloud ([@SukramJ] - [#27606]) ([homematicip_cloud docs])
-- Move imports in decora component ([@Bouni] - [#27645]) ([decora docs])
-- moved imports to top level ([@Bouni] - [#27683]) ([dlib_face_detect docs])
-- Move imports in yeelight + yeelightsunflower component ([@Quentame] - [#27388]) ([yeelight docs]) ([yeelightsunflower docs])
-- Move imports in bme680 component ([@Bouni] - [#27506]) ([bme680 docs])
-- Fix missing strings in soma config flow ([@ratsept] - [#27689]) ([soma docs])
-- moved imports to top level ([@Bouni] - [#27695]) ([dnsip docs])
-- Add battery status in owntracks ([@luca-angemi] - [#27686]) ([owntracks docs])
-- moved imports to top level ([@Bouni] - [#27693]) ([dlib_face_identify docs])
-- Update fritzconnection requirement to 0.8.4 ([@AaronDavidSchneider] - [#27698]) ([fritz docs]) ([fritzbox_netmonitor docs])
-- Moved imports to top-level in spotify integration ([@springstan] - [#27703]) ([spotify docs])
-- moved imports to top level ([@Bouni] - [#27679]) ([discogs docs])
-- Bump PyMata to 2.20 ([@quthla] - [#27431]) ([arduino docs])
-- Add improved scene support to input_text ([@abstrakct] - [#27687]) ([input_text docs])
-- Fix config imports ([@balloob] - [#27669]) ([config docs])
-- Add improved scene support for input_select ([@abstrakct] - [#27697]) ([input_select docs])
-- move imports in sony_projector component ([@Michsior14] - [#27718]) ([sony_projector docs])
-- move imports in speedtestdotnet component ([@Michsior14] - [#27716]) ([speedtestdotnet docs])
-- move imports in spotcrime component ([@Michsior14] - [#27715]) ([spotcrime docs])
-- Moved imports to top-level in fritzbox_callmonitor component ([@springstan] - [#27705]) ([fritzbox_callmonitor docs])
-- moved imports to top level ([@Bouni] - [#27696]) ([dovado docs])
-- New sensor platform integration for Orange and Rockland Utility smart energy meter ([@bvlaicu] - [#27571]) ([oru docs]) (new-integration)
-- Move imports in device_tracker component ([@Bouni] - [#27676]) ([device_tracker docs])
-- Add evohome high_precision temperatures ([@zxdavb] - [#27513]) ([evohome docs])
-- Move imports in Kodi component ([@tulindo] - [#27728]) ([kodi docs])
-- Add sensor platform to Airly integration ([@bieniu] - [#27717]) ([airly docs]) (new-platform)
-- Bump pyatmo version to 2.3.2 ([@cgtobi] - [#27731]) ([netatmo docs])
-- New cache on Azure ([@pvizeli] - [#27739])
-- Add cache for mypy ([@pvizeli] - [#27745])
-- Bump ndms2-client to 0.0.10 ([@foxel] - [#27734]) ([keenetic_ndms2 docs])
-- Upgrade youtube_dl to 2019.10.16 ([@BKPepe] - [#27737]) ([media_extractor docs])
-- Axis - Improve discovery title by adding placeholder support ([@Kane610] - [#27663]) ([axis docs])
-- Add device action support to the alarm_control_panel integration ([@emontnemery] - [#27616]) ([alarm_control_panel docs]) ([device_automation docs])
-- Move imports in slack and socialblade ([@springstan] - [#27747]) ([samsungtv docs]) ([slack docs]) ([socialblade docs])
-- Run mypy in pre-commit without args to match CI ([@scop] - [#27741])
-- Fix On/Off for melissa ([@kennedyshead] - [#27733]) ([melissa docs])
-- Forget auth token when going offline so we can reconnect ([@antlarr] - [#26630]) ([amcrest docs])
-- bump rpi.gpio to 0.7.0 ([@Misiu] - [#27753]) ([mcp23017 docs]) ([rpi_gpio docs])
-- Move imports in rpi_gpio ([@Misiu] - [#27752]) ([rpi_gpio docs])
-- Move imports in ifttt component ([@Quentame] - [#27792]) ([ifttt docs])
-- Move imports in keyboard component ([@Quentame] - [#27791]) ([keyboard docs])
-- Move imports in linux_battery component ([@Quentame] - [#27789]) ([linux_battery docs])
-- Move imports in ampio component ([@Bouni] - [#27788]) ([ampio docs])
-- Move imports in liveboxplaytv component ([@Quentame] - [#27790])
-- Move imports in amcrest component ([@Bouni] - [#27787]) ([amcrest docs])
-- Move imports in imap + imap_email_content component ([@Quentame] - [#27793]) ([imap docs]) ([imap_email_content docs])
-- Move imports in netgear_lte component ([@Quentame] - [#27777]) ([netgear_lte docs])
-- Move imports in nest component ([@Quentame] - [#27778]) ([nest docs])
-- moved imports to top level ([@Bouni] - [#27781]) ([airvisual docs])
-- Move imports in netgear component ([@Quentame] - [#27776]) ([netgear docs])
-- moved imports to top level ([@Bouni] - [#27784])
-- Generate ADB key for Android TV integration ([@JeffLIrion] - [#27344]) ([androidtv docs])
-- moved imports to top level ([@Bouni] - [#27782]) ([aladdin_connect docs])
-- Move imports in android_ip_webcam component ([@Bouni] - [#27797]) ([android_ip_webcam docs])
-- Add on_off_inverted to KNX climate ([@tombbo] - [#25900]) ([knx docs])
-- Move imports in html5 component ([@Quentame] - [#27473]) ([html5 docs])
-- Move imports in mqtt component ([@exxamalte] - [#27835]) ([mqtt docs]) (new-platform)
-- Move imports in august component ([@Bouni] - [#27810]) ([august docs])
-- Move imports in asterisk_mbox component ([@Bouni] - [#27807]) ([asterisk_mbox docs])
-- Move imports in arlo component ([@Bouni] - [#27806]) ([arlo docs])
-- Move imports in aqualogic component ([@Bouni] - [#27805]) ([aqualogic docs])
-- Move imports in apcupsd component ([@Bouni] - [#27803]) ([apcupsd docs])
-- Move imports in awair component ([@Bouni] - [#27811]) ([awair docs])
-- Move imports in baidu component ([@Bouni] - [#27812]) ([baidu docs])
-- Move imports in gitlab_ci component ([@Quentame] - [#27827]) ([gitlab_ci docs])
-- Move imports in google component ([@Quentame] - [#27826]) ([google docs])
-- Mypy setup fixes ([@scop] - [#27825])
-- Move imports in flic component ([@Quentame] - [#27821]) ([flic docs])
-- Move imports in fitbit component ([@Quentame] - [#27820]) ([fitbit docs])
-- Move imports in flux_led component ([@Quentame] - [#27822]) ([flux_led docs])
-- Move imports in fritz + fritzbox_netmonitor component ([@Quentame] - [#27823]) ([fritz docs])
-- Move imports in MCP23017 component ([@Misiu] - [#27769]) ([mcp23017 docs])
-- Move imports in anel_pwrctrl component ([@Bouni] - [#27798]) ([anel_pwrctrl docs])
-- Move imports in bbb_gpio component ([@Bouni] - [#27813]) ([bbb_gpio docs])
-- Move imports in bitcoin component ([@Bouni] - [#27814]) ([bitcoin docs])
-- bump client ([@zxdavb] - [#27799]) ([geniushub docs])
-- Move imports in telegram_bot component ([@Quentame] - [#27785]) ([telegram_bot docs])
-- Add device action support to the lock integration ([@emontnemery] - [#27499]) ([lock docs])
-- Add grid sensors to SolarEdge_local ([@scheric] - [#27247]) ([solaredge_local docs])
-- Unload linky config entry ([@Quentame] - [#27831])
-- Fix attribution ([@bieniu] - [#27815]) ([airly docs])
-- Added handling for connection errors in state update, added available property ([@ratsept] - [#27794]) ([soma docs])
-- Add device_info to HomematicIP climate and acp ([@SukramJ] - [#27771]) ([homematicip_cloud docs])
-- Add opentherm_gw options flow. ([@mvn23] - [#27316]) ([opentherm_gw docs])
-- Add ability for MQTT device tracker to map non-default topic payloads to zones/states ([@raman325] - [#27143]) ([mqtt docs])
-- Move holiday info into a single sensor with multiple attributess ([@tsvi] - [#27654]) ([jewish_calendar docs]) (breaking change)
-- Add sinch integration (notify component) ([@bendikrb] - [#26502]) ([sinch docs]) (new-integration)
-- Add service description for route53 integration ([@tefinger] - [#27774])
-- Move imports in openweathermap component ([@Quentame] - [#27779]) ([openweathermap docs])
-- Move imports in apns component ([@Bouni] - [#27804]) ([apns docs])
-- Move imports in yweather ([@Misiu] - [#27842])
-- Move imports in brunt component ([@Bouni] - [#27856]) ([brunt docs])
-- Move imports in blockchain component ([@Bouni] - [#27852]) ([blockchain docs])
-- Move blackbird imports ([@Bouni] - [#27849]) ([blackbird docs])
-- cryptography + numpy for python 3.8 ([@pvizeli] - [#27861]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
-- Move imports in bom component ([@Bouni] - [#27854])
-- Move imports in bmw_connected_drive component ([@Bouni] - [#27853]) ([bmw_connected_drive docs])
-- Move imports in blink component ([@Bouni] - [#27850]) ([blink docs])
-- Move imports in blinksticklight component ([@Bouni] - [#27851]) ([blinksticklight docs])
-- Move imports in recorder component ([@exxamalte] - [#27859]) ([recorder docs])
-- Refactor the conversation integration ([@balloob] - [#27839]) ([conversation docs]) ([shopping_list docs])
-- Use pre-commit in CI and tox ([@scop] - [#27743])
-- Introduce new OAuth2 config flow helper ([@balloob] - [#27727]) ([somfy docs]) (breaking change)
-- Move imports in fritzbox, fritz device tracker, fritzdect, fritzbox netmonitor ([@springstan] - [#27746]) ([fritz docs]) ([fritzbox docs]) ([fritzbox_netmonitor docs])
-- Move imports in cppm_tracker component ([@Bouni] - [#27889]) ([cppm_tracker docs])
-- Move imports in concord232 component ([@Bouni] - [#27887]) ([concord232 docs])
-- Move imports in comfoconnect component ([@Bouni] - [#27886]) ([comfoconnect docs])
-- Move imports in coinmarketcap component ([@Bouni] - [#27885]) ([coinmarketcap docs])
-- Move imports in coinbase component ([@Bouni] - [#27884]) ([coinbase docs])
-- Move imports in ciscospark component ([@Bouni] - [#27879])
-- Move imports in cisco_webex_teams component ([@Bouni] - [#27878]) ([cisco_webex_teams docs])
-- Move imports in cmus component ([@Bouni] - [#27883]) ([cmus docs])
-- Move imports in cloud component ([@Bouni] - [#27881]) ([cloud docs])
-- Add remove function to hue sensors ([@bramkragten] - [#27652]) ([hue docs])
-- Move imports to top for hikvisioncam ([@briglx] - [#27895]) ([hikvisioncam docs])
-- Move imports in coolmaster component ([@Bouni] - [#27888]) ([coolmaster docs])
-- Move imports in cisco_mobility_express component ([@Bouni] - [#27877]) ([cisco_mobility_express docs])
-- Move imports in cast component ([@Bouni] - [#27875]) ([cast docs])
-- Move imports in canary component ([@Bouni] - [#27874]) ([canary docs])
-- Move imports in buienradar component ([@Bouni] - [#27873]) ([buienradar docs])
-- Move imports in channels component ([@Bouni] - [#27876]) ([channels docs])
-- Move imports for nilu component ([@hfurubotten] - [#27896]) ([nilu docs])
-- Guard cloud check ([@balloob] - [#27901]) ([owntracks docs]) ([smartthings docs])
-- Bump keyring to 19.2.0 ([@foreign-sub] - [#27899])
-- Better header check for OAuth2 helper ([@balloob] - [#27897])
-- Vacuum reproduce state ([@Santobert] - [#27868]) ([vacuum docs])
-- Azure pytest parallel ([@pvizeli] - [#27864])
-- Move import for htu21d component ([@briglx] - [#27908]) ([htu21d docs])
-- Move imports for hp_ilo components ([@briglx] - [#27906]) ([hp_ilo docs])
-- Fix flaky integration test ([@balloob] - [#27905])
-- Move imports in harmony component ([@briglx] - [#27904]) ([harmony docs])
-- Move imports to top for harman_kardon_avr ([@briglx] - [#27903]) ([harman_kardon_avr docs])
-- Dont create coroutine until acting on it ([@balloob] - [#27907]) ([google_assistant docs])
-- Report state ([@elupus] - [#27759]) ([google_assistant docs])
-- Upgrade pylint to 2.4.3 and astroid to 2.3.2 ([@scop] - [#27912])
-- Run pylint parallel ([@pvizeli] - [#27919])
-- Split homematic color and effect support ([@guillempages] - [#27299]) ([homematic docs])
-- Add climate profiles to Homematic IP Cloud ([@SukramJ] - [#27772]) ([homematicip_cloud docs])
-- Move imports in luftdaten component ([@Quentame] - [#27929]) ([luftdaten docs])
-- Bump version of homematicip to 0.10.13 ([@SukramJ] - [#27928]) ([homematicip_cloud docs])
-- Added night arm mode support to Envisalink component ([@gdrapp] - [#27087]) ([envisalink docs])
-- Move imports in cpuspeed component ([@Bouni] - [#27890]) ([cpuspeed docs])
-- Remove helper imports relying on installed requirements ([@balloob] - [#27898])
-- Upgrade mypy to 0.740 ([@scop] - [#27913]) ([cover docs]) ([group docs]) ([sun docs]) ([switch docs]) ([websocket_api docs]) ([zone docs])
-- Add improved scene support to the cover integration ([@Santobert] - [#27914]) ([cover docs])
-- Bump abodepy version ([@shred86] - [#27931]) ([abode docs])
-- Add support for AdGuard Home v0.99.0 ([@frenck] - [#27926]) ([adguard docs]) (breaking change)
-- remove duplicate unique_id, add unique_id for issues ([@zxdavb] - [#27916]) ([geniushub docs]) (breaking change)
-- Remove stride ([@hmmbob] - [#27934]) (breaking change)
-- Import shuffle ([@balloob] - [#27935]) ([http docs]) ([persistent_notification docs]) ([stream docs])
-- Update pysonos to 0.0.24 ([@timmccor] - [#27937]) ([sonos docs])
-- Bump pybotvac ([@Santobert] - [#27933]) ([neato docs])
-- Central update for Plex platforms ([@jjlawren] - [#27764]) ([plex docs])
-- move imports in sonos component ([@Michsior14] - [#27938]) ([sonos docs])
-- Move imports in smappee component ([@Michsior14] - [#27943]) ([smappee docs])
-- move imports in snapcast component ([@Michsior14] - [#27940]) ([snapcast docs])
-- Move imports in snmp component ([@Michsior14] - [#27939]) ([snmp docs])
-- Fix whois error, check expiration_date for list and pick first ([@cyberjacob] - [#27930]) ([whois docs])
-- Move imports in sql component ([@Michsior14] - [#27713]) ([sql docs])
-- move imports in smarthab component ([@Michsior14] - [#27942]) ([smarthab docs])
-- Fixing config_entries.async_forward_entry_unload calls (step 1) ([@Quentame] - [#27857]) ([cert_expiry docs]) ([locative docs]) ([luftdaten docs]) ([withings docs])
-- move imports in sma component ([@Michsior14] - [#27945]) ([sma docs])
-- Remove tplink device tracker ([@rytilahti] - [#27936]) ([tplink docs])
-- Add option to disable HTTPS verification in Luci component ([@mzdrale] - [#27946]) ([luci docs])
-- bugfix evohome and bump client ([@zxdavb] - [#27968]) ([evohome docs])
-- Move imports in dte_energy_bridge component ([@djpremier] - [#27975]) ([dte_energy_bridge docs])
-- Move imports in crimereports component ([@djpremier] - [#27973]) ([crimereports docs])
-- move imports in serial component ([@zxdavb] - [#27971]) ([serial docs])
-- Move imports in onvif component ([@djpremier] - [#27969]) ([onvif docs])
-- Move imports in dweet component ([@djpremier] - [#27976]) ([dweet docs])
-- Refactor entity_ids, tweak names and consolidate classes ([@zxdavb] - [#27921]) ([incomfort docs])
-- Move imports for ebusd component ([@djpremier] - [#27979]) ([ebusd docs])
-- isort the geniushub code ([@zxdavb] - [#27978]) ([geniushub docs])
-- isort the evohome code ([@zxdavb] - [#27977]) ([evohome docs])
-- Move imports in futurenow component ([@djpremier] - [#27991]) ([futurenow docs])
-- Move imports in frontier_silicon component ([@djpremier] - [#27990]) ([frontier_silicon docs])
-- Move imports in gc100 component ([@djpremier] - [#27993]) ([gc100 docs])
-- Move imports in gntp component ([@djpremier] - [#27994]) ([gntp docs])
-- Move imports in goalfeed component ([@djpremier] - [#27995]) ([goalfeed docs])
-- Move imports in everlights component ([@djpremier] - [#27983]) ([everlights docs])
-- Move imports in elkm1 component ([@djpremier] - [#27982]) ([elkm1 docs])
-- Move imports in osramlightify component ([@javicalle] - [#27985]) ([osramlightify docs])
-- Move imports in eliqonline component ([@djpremier] - [#27980]) ([eliqonline docs])
-- Move imports in frontend component ([@djpremier] - [#27988]) ([frontend docs])
-- Move imports in message_bird component ([@djpremier] - [#28022]) ([message_bird docs])
-- Move imports in mopar component ([@djpremier] - [#28028])
-- Move imports in mvglive component ([@djpremier] - [#28031]) ([mvglive docs])
-- Move imports in mpd component ([@djpremier] - [#28030]) ([mpd docs])
-- Move imports in namecheapdns component ([@djpremier] - [#28034]) ([namecheapdns docs])
-- Move imports in neurio_energy component ([@djpremier] - [#28035]) ([neurio_energy docs])
-- Move imports in openevse component ([@djpremier] - [#28043]) ([openevse docs])
-- Move imports in magicseaweed component ([@djpremier] - [#28020]) ([magicseaweed docs])
-- Move imports in lw12wifi component ([@djpremier] - [#28019]) ([lw12wifi docs])
-- Move imports in logbook component ([@djpremier] - [#28016]) ([logbook docs])
-- Move imports in lirc component ([@djpremier] - [#28015]) ([lirc docs])
-- Move imports in linode component ([@djpremier] - [#28014]) ([linode docs])
-- Move imports in oasa_telematics component ([@djpremier] - [#28039]) ([oasa_telematics docs])
-- Move imports in iss component ([@djpremier] - [#28003]) ([iss docs])
-- Move imports in iperf3 component ([@djpremier] - [#28002]) ([iperf3 docs])
-- Move imports in pandora component ([@djpremier] - [#28045]) ([pandora docs])
-- Move imports in otp component ([@djpremier] - [#28044]) ([otp docs])
-- Move imports in ohmconnect component ([@djpremier] - [#28041]) ([ohmconnect docs])
-- Move imports in norway_air component ([@djpremier] - [#28037]) ([norway_air docs])
-- Move imports in niko_home_control component ([@djpremier] - [#28036]) ([niko_home_control docs])
-- Move imports in mythicbeastsdns component ([@djpremier] - [#28033]) ([mythicbeastsdns docs])
-- Move imports in mychevy component ([@djpremier] - [#28032]) ([mychevy docs])
-- Move imports in mobile_app component ([@djpremier] - [#28027]) ([mobile_app docs])
-- Add Vivotek camera component code owner ([@HarlemSquirrel] - [#28024]) ([vivotek docs])
-- Move imports in metoffice component ([@djpremier] - [#28023]) ([metoffice docs])
-- Move imports in lupusec component ([@djpremier] - [#28018]) ([lupusec docs])
-- Move imports in loopenergy component ([@djpremier] - [#28017]) ([loopenergy docs])
-- Move imports in lifx_legacy component ([@djpremier] - [#28013]) ([lifx_legacy docs])
-- Move imports in lifx component ([@djpremier] - [#28012]) ([lifx docs])
-- Move imports in lg_soundbar component ([@djpremier] - [#28011]) ([lg_soundbar docs])
-- Glances config flow ([@engrbm87] - [#27221]) ([glances docs]) (breaking change)
-- Move imports in konnected component ([@djpremier] - [#28009]) ([konnected docs])
-- Move imports in juicenet component ([@djpremier] - [#28006]) ([juicenet docs])
-- Move imports in insteon component ([@djpremier] - [#28001]) ([insteon docs])
-- Move imports in greenwave component ([@djpremier] - [#27998]) ([greenwave docs])
-- Move imports in kira component ([@djpremier] - [#28007]) ([kira docs])
-- Move imports in itach component ([@djpremier] - [#28005]) ([itach docs])
-- Move imports in gpsd component ([@djpremier] - [#27997]) ([gpsd docs])
-- Make dispatch signals unique per server ([@jjlawren] - [#28029]) ([plex docs])
-- Bump teslajsonpy and add update switch ([@alandtse] - [#27957]) ([tesla docs]) (breaking change)
-- rest_command component should support PATCH method ([@pho3nixf1re] - [#27989]) ([rest_command docs])
-- Upgrade discord.py to 1.2.4 ([@fabaff] - [#28054]) ([discord docs])
-- Fix buienradar component and add smoke tests ([@ties] - [#27965]) ([buienradar docs])
-- Code cleanup for orangepi_gpio ([@pascallj] - [#27958]) ([orangepi_gpio docs])
-- Not slugify cert_expiry name ([@Quentame] - [#28055]) ([cert_expiry docs])
-- Add hvac_action to geniushub ([@zxdavb] - [#28056]) ([geniushub docs])
-- Add ESPHome sensor force_update option ([@OttoWinter] - [#28059]) ([esphome docs])
-- Helpers type hint additions and improvements ([@scop] - [#27986])
-- Include subscriber information when MQTT message can't be decoded ([@emontnemery] - [#28062]) ([mqtt docs])
-- Leverage zigpy for IEEE address conversions ([@Adminiuga] - [#27972]) ([zha docs])
-- Refactor Tradfri light group ([@ggravlingen] - [#27714]) ([tradfri docs])
-- Fix mypy missing from dev install script ([@OttoWinter] - [#28060])
-- Upgrade youtube_dl to version 2019.10.22 ([@BKPepe] - [#28070]) ([media_extractor docs])
-- Move imports in piglow component ([@djpremier] - [#28046]) ([piglow docs])
-- Counter configure with value ([@Santobert] - [#28066]) ([counter docs])
-- Fix Plex test timeouts ([@jjlawren] - [#28077])
-- Move remaining of ZHA imports to top level. ([@Adminiuga] - [#28071]) ([zha docs])
-- Move imports in shodan component ([@djpremier] - [#28098]) ([shodan docs])
-- Move imports in skybeacon component ([@djpremier] - [#28099]) ([skybeacon docs])
-- Move imports in shiftr component ([@djpremier] - [#28097]) ([shiftr docs])
-- Move imports in seven_segments component ([@djpremier] - [#28096]) ([seven_segments docs])
-- Move imports in sesame component ([@djpremier] - [#28095]) ([sesame docs])
-- Move imports in rpi_pfio component ([@djpremier] - [#28094]) ([rpi_pfio docs])
-- Move imports in repetier component ([@djpremier] - [#28093]) ([repetier docs])
-- Move imports in remember_the_milk component ([@djpremier] - [#28092]) ([remember_the_milk docs])
-- Move imports in rejseplanen component ([@djpremier] - [#28091]) ([rejseplanen docs])
-- Move imports in recollect_waste component ([@djpremier] - [#28089]) ([recollect_waste docs])
-- Move imports in prometheus component ([@djpremier] - [#28086]) ([prometheus docs])
-- Move imports in proliphix component ([@djpremier] - [#28085]) ([proliphix docs])
-- Move imports in pocketcasts component ([@djpremier] - [#28084]) ([pocketcasts docs])
-- Move imports in opencv component ([@djpremier] - [#28042]) ([opencv docs])
-- Move imports in mitemp_bt component ([@djpremier] - [#28026]) ([mitemp_bt docs])
-- Move imports in miflora component ([@djpremier] - [#28025]) ([miflora docs])
-- Move imports in lastfm component ([@djpremier] - [#28010]) ([lastfm docs])
-- Move imports in knx component ([@djpremier] - [#28008]) ([knx docs])
-- Move imports in gtfs component ([@djpremier] - [#27999]) ([gtfs docs])
-- Move imports in ptvsd component ([@djpremier] - [#28087])
-- Move imports in isy994 component ([@djpremier] - [#28004]) ([isy994 docs])
-- Support to use Whatsapp numbers (fixes ##28065) ([@fabaff] - [#28078]) ([twilio docs]) ([twilio_call docs]) ([twilio_sms docs])
-- Add modelnumber for ecobee4 ([@marthoc] - [#28107]) ([ecobee docs])
-- Add support for more Orange Pi devices ([@pascallj] - [#28109]) ([orangepi_gpio docs])
-- Add improved scene support to the counter integration ([@Santobert] - [#28103]) ([counter docs])
-- Add support SQL VACUUM for PostgeSQL ([@bastshoes] - [#28106]) ([recorder docs])
-- Move imports in dsmr component ([@djpremier] - [#27974]) ([dsmr docs])
-- Minor tweaks for sensor device automations ([@emontnemery] - [#27829]) ([sensor docs])
-- Fix test coverage, reverting top level import ptvsd ([@frenck] - [#28118])
-- Implement ToggleController, RangeController, and ModeController in alexa ([@ochlocracy] - [#27302]) ([alexa docs])
-- Add option to specify mDNS advertised IP address for HomeKit Bridge ([@mback2k] - [#26791]) ([homekit docs])
-- Support custom source type for MQTT device tracker ([@raman325] - [#27838]) ([mqtt docs])
-- Add support for resource_template for rest sensor ([@fredrike] - [#27869]) ([rest docs])
-- Support SmartStrip type devices (HS300, HS107) in tplink component ([@mattkasa] - [#26220]) ([tplink docs])
-- Add template filters to convert objects to and from JSON strings ([@SteveDinn] - [#27909])
-- Move imports in hue component ([@javicalle] - [#28121]) ([hue docs])
-- Add improved scene support to the input_datetime integration ([@Santobert] - [#28105]) ([input_datetime docs])
-- Fix #28104 - CalDav support for floating datetimes ([@lukas-hetzenecker] - [#28123]) ([caldav docs])
-- Fix service descriptions ([@schmittx] - [#28122])
-- Timer reproduce state ([@Santobert] - [#28117]) ([timer docs])
-- Fix bootstrap dev dependencies message ([@scop] - [#28114])
-- Move imports in wake_on_lan component ([@djpremier] - [#28100]) ([wake_on_lan docs])
-- Open Hardware Monitor Sensor reconnect ([@Anonym-tsk] - [#28052]) ([openhardwaremonitor docs])
-- Squeezebox LMS reconnect ([@Anonym-tsk] - [#27378]) ([squeezebox docs])
-- Move imports in melissa component ([@djpremier] - [#28021]) ([melissa docs])
-- Add Solar-Log platform ([@Ernst79] - [#27036]) ([solarlog docs]) (new-integration)
-- Save client identifier from Plex auth for future use ([@jjlawren] - [#27951]) ([plex docs])
-- Additional SSL validation checks for cert_expiry ([@jjlawren] - [#28047]) ([cert_expiry docs])
-- New platform for Microsoft Teams ([@peroyvind] - [#27981]) ([msteams docs]) (new-integration)
-- Fix issues with new tile 2020 devices ([@rolfberkenbosch] - [#28133]) ([tile docs])
-- Add Alexa.ChannelController functions for media players ([@Dilbert66] - [#27671]) ([alexa docs])
-- Move imports in nuheat component ([@djpremier] - [#28038]) ([nuheat docs])
-- Move imports in raspihats component ([@djpremier] - [#28088]) ([raspihats docs])
-- Round system monitor load averages to 2 decimal digits ([@scop] - [#27558]) ([systemmonitor docs])
-- Cleanup typing and asserts for HomematicIP Cloud ([@SukramJ] - [#28144]) ([homematicip_cloud docs])
-- Avoid query operations on a pjlink powered off projector ([@mflage] - [#28132]) ([pjlink docs])
-- Fix Lutron Pico ([@JonGilmore] - [#27059]) ([lutron docs])
-- Support for additional Abode timeline events ([@libots] - [#28124]) ([abode docs])
-- Fix supported_features in mqtt cover ([@Tofandel] - [#28120]) ([mqtt docs])
-- Downgrade aioHTTP 3.6.2 to 3.6.1 ([@pvizeli] - [#28143])
-- Rebase Implement Alexa.DoorbellEventSource Interface Controller ([@ochlocracy] - [#27726]) ([alexa docs])
-- Add support for SAJ inverters connected via WiFi ([@fredericvl] - [#27742]) ([saj docs])
-- Config entry and device for Coolmaster integration ([@OnFreund] - [#27925]) ([coolmaster docs])
-- changed STATE_OFF to STATE_STANDBY ([@Villhellm] - [#28148]) ([roku docs]) (breaking change)
-- Allow multiple Transmission clients and add unique_id to entities ([@engrbm87] - [#28136]) ([transmission docs])
-- Parallelize pylint everywhere ([@scop] - [#28149])
-- Updated frontend to 20191023.0 ([@bramkragten] - [#28150]) ([frontend docs])
-
+## 所有变更
+- 为 cert_expiry 添加 unique_id（[@jjlawren] - [#27140]）（[cert_expiry docs]）
+- 改进设备追踪器测试（[@Kane610] - [#27159]）
+- 为 alexa 的风扇添加 PowerLevelController（[@ochlocracy] - [#27158]）（[alexa docs]）
+- 更新 broadlink 库（[@Danielhiversen] - [#27157]）（[broadlink docs]）
+- 为 light.toggle 服务描述添加字段（[@frenck] - [#27155]）
+- 为 binary_sensor、light 和 switch 的设备条件添加对 `for` 的支持（[@emontnemery] - [#27153]）（[binary_sensor docs]）（[device_automation docs]）（[light docs]）（[switch docs]）
+- 卸载 cert_expiry 配置条目（[@jjlawren] - [#27150]）（[cert_expiry docs]）
+- Envisalink 启动时重新连接（[@Cinntax] - [#27063]）（[envisalink docs]）
+- 修复 homekit 温度传感器的四舍五入问题（[@gonzalezcalleja] - [#27047]）（[homekit docs]）
+- 在 alarmdecoder 中支持防区扩展器（[@hugheaves] - [#27167]）（[alarmdecoder docs]）
+- 处理所有单防区恒温器（[@zxdavb] - [#27168]）（[evohome docs]）
+- 为 ecobee 集成添加设备注册表支持（[@marthoc] - [#27109]）（[ecobee docs]）
+- WAQI 添加唯一 ID 和可用性（[@dshokouhi] - [#27086]）（[waqi docs]）
+- 添加 Airly 集成（[@bieniu] - [#26375]）（[airly docs]）（new-integration）
+- 为 alexa 的 alarm_control_panel 添加 SecurityPanelController（[@ochlocracy] - [#27081]）（[alexa docs]）
+- 为灯光服务添加示例（[@Santobert] - [#27192]）
+- 改进 evohome 调试日志（[@zxdavb] - [#27178]）（[evohome docs]）
+- 为传感器实体添加设备条件支持（[@emontnemery] - [#27163]）（[sensor docs]）
+- 修复模板风扇的 turn_on 动作（[@sermayoral] - [#27181]）（[template docs]）
+- 修复在 hass.io 镜像中运行的测试（[@balloob] - [#27169]）
+- lock open 服务数据（[@Santobert] - [#27204]）
+- 为 Homematic IP Cloud 添加加速度传感器（[@SukramJ] - [#27199]）（[homematicip_cloud docs]）
+- lock_reproduce_state（[@Santobert] - [#27203]）（[lock docs]）
+- switch 状态重现（[@Santobert] - [#27202]）（[switch docs]）
+- 为 ecobee 气候平台添加 turn_on 方法（[@marthoc] - [#27103]）（[ecobee docs]）（breaking change）
+- 添加 opentherm_gw 配置流程（[@mvn23] - [#27148]）（[opentherm_gw docs]）
+- 为 doods 添加区域包含标志以允许指定重叠（[@snowzach] - [#27035]）（[doods docs]）
+- 为 Dark Sky 防范网络错误（[@space-pope] - [#27141]）（[darksky docs]）
+- 为调用栈帧中缺失的信息添加防护（[@frenck] - [#27217]）
+- 添加 hive TRV 支持（[@MagicalTrev89] - [#27033]）（[hive docs]）
+- UniFi - 改进交换机测试（[@Kane610] - [#27200]）
+- 要求 Python >= 3.6.1（[@scop] - [#27226]）
+- automation_reproduce_state（[@Santobert] - [#27222]）（[automation docs]）
+- 添加 set_location 服务文档（[@oncleben31] - [#27216]）
+- fan_reproduce_state（[@Santobert] - [#27227]）（[fan docs]）
+- 为 light 集成添加改进的场景支持（[@Santobert] - [#27182]）（[light docs]）
+- 改进 influxdb 错误处理（[@definitio] - [#27225]）（[influxdb docs]）
+- 重构 Tradfri 开关设备（[@ggravlingen] - [#26864]）（[tradfri docs]）
+- 为 Flux Switch 添加初始状态（[@Santobert] - [#27089]）（[flux docs]）
+- 修复 SolarEdge_local 逆变器的华氏温度（[@scheric] - [#27096]）（[solaredge_local docs]）
+- 添加激活场景的脚本快捷方式（[@mdonoughe] - [#27223]）
+- 将 python-miio 版本升级至 0.4.6（[@syssi] - [#27231]）（[xiaomi_miio docs]）
+- 添加小米空气加湿器 CB1（zhimi.humidifier.cb1）支持（[@syssi] - [#27232]）（[xiaomi_miio docs]）
+- 将 io:SomfyBasicContactIOSystemSensor 添加到 TaHoma 组件（[@jensihnow] - [#27234]）（[tahoma docs]）
+- 为 Homematic IP Cloud 添加基础测试支持（[@SukramJ] - [#27228]）（[homematicip_cloud docs]）
+- Neato 配置流程（[@Santobert] - [#26579]）（[neato docs]）
+- PS4 升级到已重命名的依赖（[@ktnrg45] - [#27144]）（[ps4 docs]）
+- UniFi - 带宽传感器（[@Kane610] - [#27229]）（[unifi docs]）（breaking change）（new-platform）
+- 打开/关闭所有灯光，并等待结果（[@mjrider] - [#27078]）（[light docs]）
+- 重构 IKEA Tradfri，第二部分（[@ggravlingen] - [#27245]）（[tradfri docs]）（breaking change）
+- 升级 pybotvac 并使用新的异常（[@Santobert] - [#27249]）（[neato docs]）
+- 为 esphome 灯光的 async_turn_off 添加 'flash_length'（[@CQoute] - [#27214]）（[esphome docs]）
+- 为部分 Hassio 服务补充缺失的文档（[@oncleben31] - [#27215]）
+- 校验生成的条件（[@emontnemery] - [#27263]）（[binary_sensor docs]）（[device_automation docs]）（[light docs]）（[sensor docs]）（[switch docs]）
+- 为 neato 集成添加属性（[@Santobert] - [#27260]）（[neato docs]）
+- 为 Foscam 摄像头组件添加 PTZ 支持（[@skgsergio] - [#27238]）（[foscam docs]）
+- 在实体文档中说明 snake_case 状态属性命名约定（[@scop] - [#27287]）
+- 升级 pylint（[@scop] - [#27279]）
+- 修复 docs/source/api/helpers.rst 中的小拼写错误（[@bhageena] - [#27282]）
+- 修复：拼写错误（[@SoldierCorp] - [#27267]）
+- 重构 tradfri 灯光（[@ggravlingen] - [#27259]）（[tradfri docs]）
+- Neato 电池传感器（[@dshokouhi] - [#27286]）（[neato docs]）（new-platform）
+- Neato 清理（[@Santobert] - [#27294]）（[neato docs]）
+- UniFi - 改进控制器测试（[@Kane610] - [#27261]）（[unifi docs]）
+- 校验生成的设备触发器（[@emontnemery] - [#27264]）（[binary_sensor docs]）（[deconz docs]）（[device_automation docs]）（[sensor docs]）（[zha docs]）
+- 修复设备条件脚手架（[@emontnemery] - [#27300]）
+- 降低 withings 日志的噪音（[@vangorra] - [#27311]）（[withings docs]）
+- 连接错误时不要使 smtp 通知服务失败（[@bbrendon] - [#27240]）（[smtp docs]）
+- 将 import 移至顶层（[@exxamalte] - [#27314]）（[transport_nsw docs]）
+- 移动 geo_rss_events 组件中的 import（[@exxamalte] - [#27313]）（[geo_rss_events docs]）
+- 将 import 移至顶层（[@exxamalte] - [#27320]）（[feedreader docs]）
+- 将 certifi 升级至 >=2019.9.11（[@fabaff] - [#27323]）
+- 统一 user name 与 username（[@ottersen] - [#27328]）（[transmission docs]）
+- 将 beautifulsoup4 升级至 4.8.1（[@fabaff] - [#27325]）（[scrape docs]）
+- 将 sqlalchemy 升级至 1.3.9（[@fabaff] - [#27322]）（[recorder docs]）（[sql docs]）
+- 修复 Logi Circle 摄像头不响应打开/关闭命令的问题（[@evanjd] - [#27317]）（[logi_circle docs]）
+- 添加 scene.apply 服务（[@balloob] - [#27298]）
+- 改进 Neato 登录流程（[@Santobert] - [#27327]）（[neato docs]）
+- 校验生成的设备动作（[@emontnemery] - [#27262]）（[device_automation docs]）（[zha docs]）
+- 清理 HomematicIP Cloud 的属性处理（[@SukramJ] - [#27331]）（[homematicip_cloud docs]）
+- 在传感器设备触发器能力中包含 unit_of_measurement（[@emontnemery] - [#27265]）（[sensor docs]）
+- 改进 UniFi 配置流程测试并添加选项流程测试（[@Kane610] - [#27340]）（[unifi docs]）
+- 在 pre-commit 中运行 mypy（[@scop] - [#27339]）
+- 将 import 移至顶层（[@exxamalte] - [#27348]）（[workday docs]）
+- 移动 caldav 组件中的 import（[@exxamalte] - [#27349]）（[caldav docs]）
+- 为 logger.set_level 服务添加文档（[@oncleben31] - [#27211]）
+- 支持设备触发器的异步校验（[@emontnemery] - [#27333]）（[automation docs]）（[deconz docs]）（[zha docs]）
+- deCONZ - 更新发现地址（[@Kane610] - [#27365]）（[deconz docs]）
+- 重构 Tradfri 常量（[@ggravlingen] - [#27334]）（[tradfri docs]）
+- 为所有带测试的依赖安装 requirements（[@balloob] - [#27362]）（[epsonworkforce docs]）（[ign_sismologia docs]）（[supla docs]）
+- 将 Neato 迁移为使用顶层 import（[@Santobert] - [#27363]）（[neato docs]）
+- 修复 ecobee 天气平台（[@marthoc] - [#27369]）（[ecobee docs]）
+- 移动 vlc 组件中的 import（[@mnigbur] - [#27361]）（[vlc docs]）
+- 移动 season 组件中的 import（[@Quentame] - [#27358]）（[season docs]）
+- 移动 nissan_leaf 组件中的 import（[@Quentame] - [#27359]）（[nissan_leaf docs]）
+- 移动 netatmo 组件中的 import（[@Quentame] - [#27360]）（[netatmo docs]）
+- 将 import 移至顶层（[@exxamalte] - [#27353]）（[onkyo docs]）
+- 将 import 移至顶层（[@exxamalte] - [#27352]）（[systemmonitor docs]）
+- 允许 Google Assistant 相对音量控制（[@RyanEwen] - [#26585]）（[google_assistant docs]）
+- 移除 hipchat（[@fabaff] - [#27399]）（breaking change）
+- 移动 waze_travel_time 组件中的 import（[@eifinger] - [#27384]）（[waze_travel_time docs]）
+- 移动 wemo 组件中的 import（[@Quentame] - [#27393]）（[wemo docs]）
+- 移动 wink 组件中的 import（[@Quentame] - [#27392]）（[wink docs]）
+- 移动 wunderlist 组件中的 import（[@Quentame] - [#27391]）
+- 移动 xmpp 组件中的 import（[@Quentame] - [#27390]）（[xmpp docs]）
+- 移动 yamaha + yamaha_musiccast 组件中的 import（[@Quentame] - [#27389]）（[yamaha docs]）（[yamaha_musiccast docs]）
+- 移动 zengge 组件中的 import（[@Quentame] - [#27387]）（[zengge docs]）
+- 移动 zestimate 组件中的 import（[@Quentame] - [#27386]）（[zestimate docs]）
+- 移动 zigbee 组件中的 import（[@Quentame] - [#27383]）（[zigbee docs]）
+- 移动 yr 组件中的 import（[@Quentame] - [#27382]）
+- 移动 google_travel_time 组件中的 import（[@eifinger] - [#27381]）（[google_travel_time docs]）
+- 移动 github 组件中的 import（[@mnigbur] - [#27406]）（[github docs]）
+- 移动 eufy 组件中的 import（[@mnigbur] - [#27405]）（[eufy docs]）
+- 移动 apple_tv 组件中的 import（[@Quentame] - [#27356]）（[apple_tv docs]）
+- 移除 hydroquebec 集成（ADR-0004）（[@frenck] - [#27407]）
+- 标准化犹太历时间传感器中的时间（[@tsvi] - [#26940]）（[jewish_calendar docs]）（breaking change）
+- 回退"允许 Google Assistant 相对音量控制（#26585）"（[@balloob] - [#27416]）（[google_assistant docs]）
+- 将 aiohttp 升级至 3.6.2（[@frenck] - [#27409]）
+- 将 sqlalchemy 升级至 1.3.10（[@frenck] - [#27408]）（[recorder docs]）（[sql docs]）
+- 将 songpal import 移至顶部（[@rytilahti] - [#27402]）（[songpal docs]）
+- 将 python-slugify 升级至 3.0.6（[@quthla] - [#27430]）
+- 为 Homematic IP Cloud 重构 home --> hap（[@SukramJ] - [#27368]）（[homematicip_cloud docs]）
+- 移动 Arduino import（[@tulindo] - [#27438]）（[arduino docs]）
+- 更新上游（[@cgtobi] - [#27440]）（[rmvtransport docs]）
+- 移动 waterfurnace 组件中的 import（[@Quentame] - [#27449]）（[waterfurnace docs]）
+- 将 pyhik 升级至 0.2.4（[@mezz64] - [#27523]）（[hikvision docs]）
+- 将 import 移至顶层（[@Bouni] - [#27511]）（[browser docs]）
+- 移动 updater 组件中的 import（[@Quentame] - [#27485]）（[updater docs]）
+- 移动 rmvtransport 中的 import（[@cgtobi] - [#27420]）（[rmvtransport docs]）
+- SNMP 开关的负载不保证为整数（[@cyberjacob] - [#27422]）（[snmp docs]）
+- 将 trend import 移至顶层（[@thaohtp] - [#27507]）（[trend docs]）
+- 移动 waqi 组件中的 import（[@Quentame] - [#27450]）（[waqi docs]）
+- 移动 acer_projector 组件中的 import（[@Bouni] - [#27456]）（[acer_projector docs]）
+- 移动 vizio 组件中的 import（[@Quentame] - [#27452]）（[vizio docs]）
+- 将 pygatt 升级至 4.0.5（[@foreign-sub] - [#27526]）（[bluetooth_le_tracker docs]）（[skybeacon docs]）
+- 修复设备条件脚手架的类型标注（[@emontnemery] - [#27487]）
+- 将 upcloud 组件中的 import 移至顶层（[@thaohtp] - [#27514]）（[upcloud docs]）
+- 重构 Tradfri 窗帘（[@ggravlingen] - [#27413]）（[tradfri docs]）
+- 为 input number 集成添加改进的场景支持（[@abstrakct] - [#27530]）（[input_number docs]）
+- 移动 http 组件中的 import（[@Quentame] - [#27474]）（[http docs]）
+- 优雅地处理脚本动作中的空服务（[@emontnemery] - [#27467]）
+- 将 import 移至顶层（[@Bouni] - [#27494]）（[auth docs]）
+- 移动 rfxtrx 组件中的 import（[@javicalle] - [#27549]）（[rfxtrx docs]）
+- 为 downloader 填充 services.yaml（[@Mofeywalker] - [#27553]）
+- 为 Homematic IP Cloud 天气添加测试（[@SukramJ] - [#27536]）
+- 为 Homematic IP Cloud 防盗报警面板添加测试（[@SukramJ] - [#27534]）
+- 为 Homematic IP Cloud 窗帘添加测试（[@SukramJ] - [#27535]）
+- 为 Homematic IP Cloud 传感器添加测试（[@SukramJ] - [#27533]）
+- 将 import 移至顶层（[@Bouni] - [#27512]）（[bt_home_hub_5 docs]）
+- 为 Homematic IP Cloud 气候添加测试（[@SukramJ] - [#27472]）（[homematicip_cloud docs]）
+- 将 import 移至顶层（[@Bouni] - [#27508]）（[broadlink docs]）
+- 将 import 移至顶层（[@Bouni] - [#27509]）（[brottsplatskartan docs]）
+- 将 startca 中的 import 移至顶层（[@thaohtp] - [#27510]）（[startca docs]）
+- 将 import 移至顶层（[@Bouni] - [#27503]）（[bluetooth_le_tracker docs]）
+- 将 import 移至顶层（[@Bouni] - [#27501]）（[bh1750 docs]）
+- 将 import 移至顶层（[@Bouni] - [#27498]）（[axis docs]）
+- 将 blink 版本更新至 0.14.2（[@fronzbot] - [#27555]）（[blink docs]）
+- 将 import 移至顶层（[@Bouni] - [#27500]）（[bbox docs]）
+- 将 aruba 组件中的 import 移至顶层（[@thaohtp] - [#27497]）（[aruba docs]）
+- 将 import 移至顶层（[@Bouni] - [#27496]）（[aws docs]）
+- 将 import 移至顶层（[@Bouni] - [#27495]）
+- 为 lock 集成添加设备条件支持（[@emontnemery] - [#27488]）（[lock docs]）
+- 将 import 移至顶层（[@Bouni] - [#27483]）（[aquostv docs]）
+- 移动 uscis 组件中的 import（[@Quentame] - [#27481]）（[uscis docs]）
+- 移动 vasttrafik 组件中的 import（[@Quentame] - [#27480]）（[vasttrafik docs]）
+- 移动 venstar 组件中的 import（[@Quentame] - [#27478]）（[venstar docs]）
+- 移动 verisure 组件中的 import（[@Quentame] - [#27476]）（[verisure docs]）
+- 移动 vera 组件中的 import（[@Quentame] - [#27477]）（[vera docs]）
+- 修复网络错误后的更新（[@bieniu] - [#27444]）（[airly docs]）
+- 移动 AmazonPolly import（[@tulindo] - [#27443]）（[amazon_polly docs]）
+- 更改关于 dev-info 面板的持久通知（[@fredrike] - [#27441]）（[hassio docs]）（[homeassistant docs]）
+- 将 pysyncthru 升级至 0.5.0（[@foreign-sub] - [#27439]）（[syncthru docs]）
+- 将 RtmAPI 升级至 0.7.2（[@quthla] - [#27433]）（[remember_the_milk docs]）
+- 移动 watson_iot 组件中的 import（[@Quentame] - [#27448]）（[watson_iot docs]）
+- 将 import 移至顶层（[@Bouni] - [#27454]）（[abode docs]）
+- 将 PyGithub 升级至 1.43.8（[@quthla] - [#27432]）（[github docs]）
+- 移动 w800rf32 组件中的 import（[@Quentame] - [#27451]）（[w800rf32 docs]）
+- 将 import 移至顶层（[@Bouni] - [#27458]）（[ads docs]）
+- 移动 dht 组件中的 import（[@doudz] - [#27459]）（[dht docs]）
+- 移动 Epson import（[@tulindo] - [#27457]）（[epson docs]）
+- 将 import 移至顶层（[@Bouni] - [#27468]）（[anthemav docs]）
+- 将 import 移至顶层（[@Bouni] - [#27469]）（[aprs docs]）
+- 移动 pushbullet 组件的 import（[@doudz] - [#27460]）（[pushbullet docs]）
+- 为 Homematic IP Cloud 开关添加测试（[@SukramJ] - [#27532]）
+- 为 cover 平台添加设备条件（[@Mofeywalker] - [#27544]）（[cover docs]）
+- 为脚手架添加设备自动化字符串（[@balloob] - [#27556]）
+- 移动 tts 组件中的 import（[@Michsior14] - [#27565]）（[tts docs]）
+- 为 browser 集成填充 services.yaml（[@springstan] - [#27563]）
+- 为 logbook 集成填充 services.yaml（[@springstan] - [#27560]）
+- 移动 tikteck 组件中的 import（[@Michsior14] - [#27568]）（[tikteck docs]）
+- 修复使用 onkyo 组件时 pioneer 的音量问题（[@foxy82] - [#27218]）（[onkyo docs]）（breaking change）
+- 将 alpha_vantage 升级至 2.1.1（[@fabaff] - [#27580]）（[alpha_vantage docs]）
+- 移动 thermoworks_smoke 组件中的 import（[@Michsior14] - [#27586]）（[thermoworks_smoke docs]）
+- 将 pillow 升级至 6.2.0（[@fabaff] - [#27581]）（[image_processing docs]）（[proxy docs]）（[qrcode docs]）
+- 移动 deutsche_bahn 集成中的 import（[@springstan] - [#27579]）（[deutsche_bahn docs]）
+- 移动 thingspeak 组件中的 import（[@Michsior14] - [#27585]）（[thingspeak docs]）
+- 移动 tplink_lte 组件中的 import（[@Michsior14] - [#27583]）（[tplink_lte docs]）
+- 移动 bme280 组件中的 import（[@Bouni] - [#27505]）（[bme280 docs]）
+- 移动 tplink 组件中的 import（[@Michsior14] - [#27567]）（[tplink docs]）
+- 为 abode 添加配置条目和设备注册表（[@shred86] - [#26699]）（[abode docs]）（breaking change）
+- 允许 MQTT json 灯光浮点数过渡（[@starkillerOG] - [#27253]）（[mqtt docs]）（breaking change）
+- 移动 rflink 组件中的 import（[@javicalle] - [#27367]）（[rflink docs]）
+- 移动 tibber 组件中的 import（[@Michsior14] - [#27584]）（[tibber docs]）
+- 升级至 flake8-docstrings 1.5.0、pytest 5.2.1 和 pytest-cov 2.8.1（[@scop] - [#27588]）
+- 将 Mastodon.py 升级至 1.5.0（[@fabaff] - [#27598]）（[mastodon docs]）
+- 移动 syslog 中的 import（[@Michsior14] - [#27602]）（[syslog docs]）
+- 为 media_extractor 组件的 services.yaml 添加内容（[@Mofeywalker] - [#27608]）
+- 移动 ted5000 组件中的 import（[@Michsior14] - [#27601]）（[ted5000 docs]）
+- 移动 tellstick 组件中的 import（[@Michsior14] - [#27600]）（[tellstick docs]）
+- 移动顶层 import（[@ggravlingen] - [#27597]）（[tradfri docs]）
+- 改进 neato 测试（[@Santobert] - [#27578]）（[neato docs]）
+- 重构 Tradfri 基类（[@ggravlingen] - [#27589]）（[tradfri docs]）
+- Google Assistant 本地 SDK（[@balloob] - [#27428]）（[cloud docs]）（[google_assistant docs]）（[http docs]）（[webhook docs]）（[zeroconf docs]）
+- 将 pyhomematic 更新至 0.1.61（[@danielperna84] - [#27620]）（[homematic docs]）
+- 修复：kaiterra API 调用超时后的异常（[@Michsior14] - [#27622]）（[kaiterra docs]）
+- Issue #27288 将 tesla 组件的 import 移至顶部（[@stevendlander] - [#27618]）（[tesla docs]）
+- 为 stream 组件的 services.yaml 添加内容（[@Mofeywalker] - [#27610]）
+- 在 API 变更后更新 yandex transport（[@rishatik92] - [#27591]）（[yandex_transport docs]）
+- Issue #27288 将 FFMPEG 的 import 移至顶部（[@stevendlander] - [#27613]）（[ffmpeg docs]）
+- 将 import 移至顶层（[@exxamalte] - [#27630]）（[pushover docs]）
+- 移动 synology_srm 组件中的 import（[@Michsior14] - [#27603]）（[synology_srm docs]）
+- 将 import 移至顶层（[@Bouni] - [#27632]）（[bt_smarthub docs]）
+- 将 import 移至顶层（[@Bouni] - [#27634]）（[cisco_ios docs]）
+- 移动 darksky 组件中的 import（[@exxamalte] - [#27633]）（[darksky docs]）
+- 修复温度和供暖模式（[@crazyfx1] - [#27604]）（[vicare docs]）
+- 将 import 移至顶层（[@Bouni] - [#27640]）（[co2signal docs]）
+- ESPHome 修复发布的中间状态（[@OttoWinter] - [#27638]）（[esphome docs]）
+- 将 import 移至顶层（[@Bouni] - [#27641]）（[config docs]）
+- 修复 html5 通知文档 URL（[@delphiki] - [#27636]）（[html5 docs]）
+- 对 rfxtrx 类应用 isort（[@javicalle] - [#27615]）（[rfxtrx docs]）
+- 修复 ESPHome 气候预设模式重构（[@OttoWinter] - [#27637]）（[esphome docs]）
+- 重构 tensorflow 的 import（[@stevendlander] - [#27617]）（[tensorflow docs]）
+- 移动 bluesound 组件中的 import（[@Bouni] - [#27502]）（[bluesound docs]）
+- 修复"支持设备触发器的异步校验"导致的 ZHA 回归（[@emontnemery] - [#27401]）（[automation docs]）（[deconz docs]）（[zha docs]）
+- 移动 squeezebox 组件中的 import（[@Michsior14] - [#27650]）（[squeezebox docs]）
+- 类型标注杂项修复（[@scop] - [#27543]）（[binary_sensor docs]）（[device_automation docs]）（[light docs]）（[sensor docs]）（[switch docs]）
+- 将前端更新至 20191014.0（[@bramkragten] - [#27661]）（[frontend docs]）
+- 移动 panasonic_viera 组件中的 import（[@javicalle] - [#27665]）（[panasonic_viera docs]）
+- 改进发现标题（[@Kane610] - [#27664]）（[deconz docs]）
+- 移动 panasonic_bluray 组件中的 import（[@javicalle] - [#27658]）（[panasonic_bluray docs]）
+- 更新 Alexa LockController 的解锁指令（[@ochlocracy] - [#27653]）（[alexa docs]）
+- 移动 statsd 组件中的 import（[@Michsior14] - [#27649]）（[statsd docs]）
+- 移动 steam_online 组件中的 import（[@Michsior14] - [#27648]）（[steam_online docs]）
+- 移动 stream 组件中的 import（[@Michsior14] - [#27647]）（[stream docs]）
+- 移动 switchmate 组件中的 import（[@Michsior14] - [#27646]）（[switchmate docs]）
+- 移除通过受信任网络或 API 密码的直接认证（[@balloob] - [#27656]）（[auth docs]）（[http docs]）（[websocket_api docs]）（breaking change）
+- 添加 Apprise 通知集成（[@caronc] - [#26868]）（[apprise docs]）（new-integration）
+- 弃用 Python 3.6 支持，3.8.0 已发布（[@scop] - [#27680]）（breaking change）
+- 将 import 移至顶层（[@Bouni] - [#27682]）（[discord docs]）
+- 将 import 移至顶层（[@Bouni] - [#27678]）（[digitalloggers docs]）
+- 将 import 移至顶层（[@Bouni] - [#27675]）（[denonavr docs]）
+- 将 import 移至顶层（[@Bouni] - [#27677]）（[digital_ocean docs]）
+- 处理可能不存在的标记属性（[@bwarden] - [#27519]）（[cups docs]）
+- 改进 HomematicIP Cloud 的代码覆盖率（[@SukramJ] - [#27606]）（[homematicip_cloud docs]）
+- 移动 decora 组件中的 import（[@Bouni] - [#27645]）（[decora docs]）
+- 将 import 移至顶层（[@Bouni] - [#27683]）（[dlib_face_detect docs]）
+- 移动 yeelight + yeelightsunflower 组件中的 import（[@Quentame] - [#27388]）（[yeelight docs]）（[yeelightsunflower docs]）
+- 移动 bme680 组件中的 import（[@Bouni] - [#27506]）（[bme680 docs]）
+- 修复 soma 配置流程中缺失的字符串（[@ratsept] - [#27689]）（[soma docs]）
+- 将 import 移至顶层（[@Bouni] - [#27695]）（[dnsip docs]）
+- 在 owntracks 中添加电池状态（[@luca-angemi] - [#27686]）（[owntracks docs]）
+- 将 import 移至顶层（[@Bouni] - [#27693]）（[dlib_face_identify docs]）
+- 将 fritzconnection 依赖更新至 0.8.4（[@AaronDavidSchneider] - [#27698]）（[fritz docs]）（[fritzbox_netmonitor docs]）
+- 将 spotify 集成中的 import 移至顶层（[@springstan] - [#27703]）（[spotify docs]）
+- 将 import 移至顶层（[@Bouni] - [#27679]）（[discogs docs]）
+- 将 PyMata 升级至 2.20（[@quthla] - [#27431]）（[arduino docs]）
+- 为 input_text 添加改进的场景支持（[@abstrakct] - [#27687]）（[input_text docs]）
+- 修复配置 import（[@balloob] - [#27669]）（[config docs]）
+- 为 input_select 添加改进的场景支持（[@abstrakct] - [#27697]）（[input_select docs]）
+- 移动 sony_projector 组件中的 import（[@Michsior14] - [#27718]）（[sony_projector docs]）
+- 移动 speedtestdotnet 组件中的 import（[@Michsior14] - [#27716]）（[speedtestdotnet docs]）
+- 移动 spotcrime 组件中的 import（[@Michsior14] - [#27715]）（[spotcrime docs]）
+- 将 fritzbox_callmonitor 组件中的 import 移至顶层（[@springstan] - [#27705]）（[fritzbox_callmonitor docs]）
+- 将 import 移至顶层（[@Bouni] - [#27696]）（[dovado docs]）
+- 用于 Orange and Rockland Utility 智能电表的新传感器平台集成（[@bvlaicu] - [#27571]）（[oru docs]）（new-integration）
+- 移动 device_tracker 组件中的 import（[@Bouni] - [#27676]）（[device_tracker docs]）
+- 添加 evohome high_precision 温度（[@zxdavb] - [#27513]）（[evohome docs]）
+- 移动 Kodi 组件中的 import（[@tulindo] - [#27728]）（[kodi docs]）
+- 为 Airly 集成添加传感器平台（[@bieniu] - [#27717]）（[airly docs]）（new-platform）
+- 将 pyatmo 版本升级至 2.3.2（[@cgtobi] - [#27731]）（[netatmo docs]）
+- Azure 上的新缓存（[@pvizeli] - [#27739]）
+- 为 mypy 添加缓存（[@pvizeli] - [#27745]）
+- 将 ndms2-client 升级至 0.0.10（[@foxel] - [#27734]）（[keenetic_ndms2 docs]）
+- 将 youtube_dl 升级至 2019.10.16（[@BKPepe] - [#27737]）（[media_extractor docs]）
+- Axis - 通过添加占位符支持改进发现标题（[@Kane610] - [#27663]）（[axis docs]）
+- 为 alarm_control_panel 集成添加设备动作支持（[@emontnemery] - [#27616]）（[alarm_control_panel docs]）（[device_automation docs]）
+- 移动 slack 和 socialblade 中的 import（[@springstan] - [#27747]）（[samsungtv docs]）（[slack docs]）（[socialblade docs]）
+- 在 pre-commit 中不带参数运行 mypy 以与 CI 一致（[@scop] - [#27741]）
+- 修复 melissa 的开/关（[@kennedyshead] - [#27733]）（[melissa docs]）
+- 离线时忘记认证令牌以便重新连接（[@antlarr] - [#26630]）（[amcrest docs]）
+- 将 rpi.gpio 升级到 0.7.0（[@Misiu] - [#27753]）（[mcp23017 docs]）（[rpi_gpio docs]）
+- 移动 rpi_gpio 中的导入（[@Misiu] - [#27752]）（[rpi_gpio docs]）
+- 移动 ifttt 组件中的导入（[@Quentame] - [#27792]）（[ifttt docs]）
+- 移动 keyboard 组件中的导入（[@Quentame] - [#27791]）（[keyboard docs]）
+- 移动 linux_battery 组件中的导入（[@Quentame] - [#27789]）（[linux_battery docs]）
+- 移动 ampio 组件中的导入（[@Bouni] - [#27788]）（[ampio docs]）
+- 移动 liveboxplaytv 组件中的导入（[@Quentame] - [#27790]）
+- 移动 amcrest 组件中的导入（[@Bouni] - [#27787]）（[amcrest docs]）
+- 移动 imap + imap_email_content 组件中的导入（[@Quentame] - [#27793]）（[imap docs]）（[imap_email_content docs]）
+- 移动 netgear_lte 组件中的导入（[@Quentame] - [#27777]）（[netgear_lte docs]）
+- 移动 nest 组件中的导入（[@Quentame] - [#27778]）（[nest docs]）
+- 将导入移至顶层（[@Bouni] - [#27781]）（[airvisual docs]）
+- 移动 netgear 组件中的导入（[@Quentame] - [#27776]）（[netgear docs]）
+- 将导入移至顶层（[@Bouni] - [#27784]）
+- 为 Android TV 集成生成 ADB 密钥（[@JeffLIrion] - [#27344]）（[androidtv docs]）
+- 将导入移至顶层（[@Bouni] - [#27782]）（[aladdin_connect docs]）
+- 移动 android_ip_webcam 组件中的导入（[@Bouni] - [#27797]）（[android_ip_webcam docs]）
+- 为 KNX 空调添加 on_off_inverted（[@tombbo] - [#25900]）（[knx docs]）
+- 移动 html5 组件中的导入（[@Quentame] - [#27473]）（[html5 docs]）
+- 移动 mqtt 组件中的导入（[@exxamalte] - [#27835]）（[mqtt docs]）（new-platform）
+- 移动 august 组件中的导入（[@Bouni] - [#27810]）（[august docs]）
+- 移动 asterisk_mbox 组件中的导入（[@Bouni] - [#27807]）（[asterisk_mbox docs]）
+- 移动 arlo 组件中的导入（[@Bouni] - [#27806]）（[arlo docs]）
+- 移动 aqualogic 组件中的导入（[@Bouni] - [#27805]）（[aqualogic docs]）
+- 移动 apcupsd 组件中的导入（[@Bouni] - [#27803]）（[apcupsd docs]）
+- 移动 awair 组件中的导入（[@Bouni] - [#27811]）（[awair docs]）
+- 移动 baidu 组件中的导入（[@Bouni] - [#27812]）（[baidu docs]）
+- 移动 gitlab_ci 组件中的导入（[@Quentame] - [#27827]）（[gitlab_ci docs]）
+- 移动 google 组件中的导入（[@Quentame] - [#27826]）（[google docs]）
+- 修复 Mypy 设置（[@scop] - [#27825]）
+- 移动 flic 组件中的导入（[@Quentame] - [#27821]）（[flic docs]）
+- 移动 fitbit 组件中的导入（[@Quentame] - [#27820]）（[fitbit docs]）
+- 移动 flux_led 组件中的导入（[@Quentame] - [#27822]）（[flux_led docs]）
+- 移动 fritz + fritzbox_netmonitor 组件中的导入（[@Quentame] - [#27823]）（[fritz docs]）
+- 移动 MCP23017 组件中的导入（[@Misiu] - [#27769]）（[mcp23017 docs]）
+- 移动 anel_pwrctrl 组件中的导入（[@Bouni] - [#27798]）（[anel_pwrctrl docs]）
+- 移动 bbb_gpio 组件中的导入（[@Bouni] - [#27813]）（[bbb_gpio docs]）
+- 移动 bitcoin 组件中的导入（[@Bouni] - [#27814]）（[bitcoin docs]）
+- 升级客户端（[@zxdavb] - [#27799]）（[geniushub docs]）
+- 移动 telegram_bot 组件中的导入（[@Quentame] - [#27785]）（[telegram_bot docs]）
+- 为锁集成添加设备动作支持（[@emontnemery] - [#27499]）（[lock docs]）
+- 为 SolarEdge_local 添加电网传感器（[@scheric] - [#27247]）（[solaredge_local docs]）
+- 卸载 linky 配置条目（[@Quentame] - [#27831]）
+- 修复数据来源标注（[@bieniu] - [#27815]）（[airly docs]）
+- 在状态更新中添加对连接错误的处理，添加 available 属性（[@ratsept] - [#27794]）（[soma docs]）
+- 为 HomematicIP 空调和 acp 添加 device_info（[@SukramJ] - [#27771]）（[homematicip_cloud docs]）
+- 添加 opentherm_gw 选项流程。（[@mvn23] - [#27316]）（[opentherm_gw docs]）
+- 为 MQTT 设备追踪器添加将非默认主题负载映射到地理位置区域/状态的功能（[@raman325] - [#27143]）（[mqtt docs]）
+- 将节日信息合并到带有多个属性的单一传感器中（[@tsvi] - [#27654]）（[jewish_calendar docs]）（breaking change）
+- 添加 sinch 集成（notify 组件）（[@bendikrb] - [#26502]）（[sinch docs]）（new-integration）
+- 为 route53 集成添加服务描述（[@tefinger] - [#27774]）
+- 移动 openweathermap 组件中的导入（[@Quentame] - [#27779]）（[openweathermap docs]）
+- 移动 apns 组件中的导入（[@Bouni] - [#27804]）（[apns docs]）
+- 移动 yweather 中的导入（[@Misiu] - [#27842]）
+- 移动 brunt 组件中的导入（[@Bouni] - [#27856]）（[brunt docs]）
+- 移动 blockchain 组件中的导入（[@Bouni] - [#27852]）（[blockchain docs]）
+- 移动 blackbird 导入（[@Bouni] - [#27849]）（[blackbird docs]）
+- 为 Python 3.8 添加 cryptography + numpy（[@pvizeli] - [#27861]）（[iqvia docs]）（[opencv docs]）（[tensorflow docs]）（[trend docs]）
+- 移动 bom 组件中的导入（[@Bouni] - [#27854]）
+- 移动 bmw_connected_drive 组件中的导入（[@Bouni] - [#27853]）（[bmw_connected_drive docs]）
+- 移动 blink 组件中的导入（[@Bouni] - [#27850]）（[blink docs]）
+- 移动 blinksticklight 组件中的导入（[@Bouni] - [#27851]）（[blinksticklight docs]）
+- 移动 recorder 组件中的导入（[@exxamalte] - [#27859]）（[recorder docs]）
+- 重构 conversation 集成（[@balloob] - [#27839]）（[conversation docs]）（[shopping_list docs]）
+- 在 CI 和 tox 中使用 pre-commit（[@scop] - [#27743]）
+- 引入新的 OAuth2 配置流程辅助工具（[@balloob] - [#27727]）（[somfy docs]）（breaking change）
+- 移动 fritz、fritz 设备追踪器、fritzdect、fritzbox netmonitor 中的导入（[@springstan] - [#27746]）（[fritz docs]）（[fritzbox docs]）（[fritzbox_netmonitor docs]）
+- 移动 cppm_tracker 组件中的导入（[@Bouni] - [#27889]）（[cppm_tracker docs]）
+- 移动 concord232 组件中的导入（[@Bouni] - [#27887]）（[concord232 docs]）
+- 移动 comfoconnect 组件中的导入（[@Bouni] - [#27886]）（[comfoconnect docs]）
+- 移动 coinmarketcap 组件中的导入（[@Bouni] - [#27885]）（[coinmarketcap docs]）
+- 移动 coinbase 组件中的导入（[@Bouni] - [#27884]）（[coinbase docs]）
+- 移动 ciscospark 组件中的导入（[@Bouni] - [#27879]）
+- 移动 cisco_webex_teams 组件中的导入（[@Bouni] - [#27878]）（[cisco_webex_teams docs]）
+- 移动 cmus 组件中的导入（[@Bouni] - [#27883]）（[cmus docs]）
+- 移动 cloud 组件中的导入（[@Bouni] - [#27881]）（[cloud docs]）
+- 为 Hue 传感器添加移除功能（[@bramkragten] - [#27652]）（[hue docs]）
+- 将 hikvisioncam 的导入移至顶层（[@briglx] - [#27895]）（[hikvisioncam docs]）
+- 移动 coolmaster 组件中的导入（[@Bouni] - [#27888]）（[coolmaster docs]）
+- 移动 cisco_mobility_express 组件中的导入（[@Bouni] - [#27877]）（[cisco_mobility_express docs]）
+- 移动 cast 组件中的导入（[@Bouni] - [#27875]）（[cast docs]）
+- 移动 canary 组件中的导入（[@Bouni] - [#27874]）（[canary docs]）
+- 移动 buienradar 组件中的导入（[@Bouni] - [#27873]）（[buienradar docs]）
+- 移动 channels 组件中的导入（[@Bouni] - [#27876]）（[channels docs]）
+- 移动 nilu 组件中的导入（[@hfurubotten] - [#27896]）（[nilu docs]）
+- 为云端检查添加保护（[@balloob] - [#27901]）（[owntracks docs]）（[smartthings docs]）
+- 将 keyring 升级到 19.2.0（[@foreign-sub] - [#27899]）
+- 改进 OAuth2 辅助工具的头部检查（[@balloob] - [#27897]）
+- 吸尘器状态重现（[@Santobert] - [#27868]）（[vacuum docs]）
+- Azure pytest 并行化（[@pvizeli] - [#27864]）
+- 移动 htu21d 组件的导入（[@briglx] - [#27908]）（[htu21d docs]）
+- 移动 hp_ilo 组件的导入（[@briglx] - [#27906]）（[hp_ilo docs]）
+- 修复不稳定的集成测试（[@balloob] - [#27905]）
+- 移动 harmony 组件中的导入（[@briglx] - [#27904]）（[harmony docs]）
+- 将 harman_kardon_avr 的导入移至顶层（[@briglx] - [#27903]）（[harman_kardon_avr docs]）
+- 在操作协程之前才创建它（[@balloob] - [#27907]）（[google_assistant docs]）
+- 报告状态（[@elupus] - [#27759]）（[google_assistant docs]）
+- 将 pylint 升级到 2.4.3，astroid 升级到 2.3.2（[@scop] - [#27912]）
+- 并行运行 pylint（[@pvizeli] - [#27919]）
+- 拆分 Homematic 的颜色和效果支持（[@guillempages] - [#27299]）（[homematic docs]）
+- 为 Homematic IP Cloud 添加空调配置文件（[@SukramJ] - [#27772]）（[homematicip_cloud docs]）
+- 移动 luftdaten 组件中的导入（[@Quentame] - [#27929]）（[luftdaten docs]）
+- 将 homematicip 版本升级到 0.10.13（[@SukramJ] - [#27928]）（[homematicip_cloud docs]）
+- 为 Envisalink 组件添加夜间布防模式支持（[@gdrapp] - [#27087]）（[envisalink docs]）
+- 移动 cpuspeed 组件中的导入（[@Bouni] - [#27890]）（[cpuspeed docs]）
+- 移除依赖已安装依赖包的辅助工具导入（[@balloob] - [#27898]）
+- 将 mypy 升级到 0.740（[@scop] - [#27913]）（[cover docs]）（[group docs]）（[sun docs]）（[switch docs]）（[websocket_api docs]）（[zone docs]）
+- 为窗帘（cover）集成添加改进的场景支持（[@Santobert] - [#27914]）（[cover docs]）
+- 升级 abodepy 版本（[@shred86] - [#27931]）（[abode docs]）
+- 添加对 AdGuard Home v0.99.0 的支持（[@frenck] - [#27926]）（[adguard docs]）（breaking change）
+- 移除重复的 unique_id，为 issues 添加 unique_id（[@zxdavb] - [#27916]）（[geniushub docs]）（breaking change）
+- 移除 stride（[@hmmbob] - [#27934]）（breaking change）
+- 导入 shuffle（[@balloob] - [#27935]）（[http docs]）（[persistent_notification docs]）（[stream docs]）
+- 将 pysonos 更新到 0.0.24（[@timmccor] - [#27937]）（[sonos docs]）
+- 升级 pybotvac（[@Santobert] - [#27933]）（[neato docs]）
+- Plex 平台的集中更新（[@jjlawren] - [#27764]）（[plex docs]）
+- 移动 sonos 组件中的导入（[@Michsior14] - [#27938]）（[sonos docs]）
+- 移动 smappee 组件中的导入（[@Michsior14] - [#27943]）（[smappee docs]）
+- 移动 snapcast 组件中的导入（[@Michsior14] - [#27940]）（[snapcast docs]）
+- 移动 snmp 组件中的导入（[@Michsior14] - [#27939]）（[snmp docs]）
+- 修复 whois 错误，检查 expiration_date 是否为列表并取第一个值（[@cyberjacob] - [#27930]）（[whois docs]）
+- 移动 sql 组件中的导入（[@Michsior14] - [#27713]）（[sql docs]）
+- 移动 smarthab 组件中的导入（[@Michsior14] - [#27942]）（[smarthab docs]）
+- 修复 config_entries.async_forward_entry_unload 调用（第 1 步）（[@Quentame] - [#27857]）（[cert_expiry docs]）（[locative docs]）（[luftdaten docs]）（[withings docs]）
+- 移动 sma 组件中的导入（[@Michsior14] - [#27945]）（[sma docs]）
+- 移除 tplink 设备追踪器（[@rytilahti] - [#27936]）（[tplink docs]）
+- 在 Luci 组件中添加禁用 HTTPS 验证的选项（[@mzdrale] - [#27946]）（[luci docs]）
+- 修复 evohome 缺陷并升级客户端（[@zxdavb] - [#27968]）（[evohome docs]）
+- 移动 dte_energy_bridge 组件中的导入（[@djpremier] - [#27975]）（[dte_energy_bridge docs]）
+- 移动 crimereports 组件中的导入（[@djpremier] - [#27973]）（[crimereports docs]）
+- 移动 serial 组件中的导入（[@zxdavb] - [#27971]）（[serial docs]）
+- 移动 onvif 组件中的导入（[@djpremier] - [#27969]）（[onvif docs]）
+- 移动 dweet 组件中的导入（[@djpremier] - [#27976]）（[dweet docs]）
+- 重构 entity_ids、调整名称并合并类（[@zxdavb] - [#27921]）（[incomfort docs]）
+- 移动 ebusd 组件的导入（[@djpremier] - [#27979]）（[ebusd docs]）
+- 对 geniushub 代码进行 isort（[@zxdavb] - [#27978]）（[geniushub docs]）
+- 对 evohome 代码进行 isort（[@zxdavb] - [#27977]）（[evohome docs]）
+- 移动 futurenow 组件中的导入（[@djpremier] - [#27991]）（[futurenow docs]）
+- 移动 frontier_silicon 组件中的导入（[@djpremier] - [#27990]）（[frontier_silicon docs]）
+- 移动 gc100 组件中的导入（[@djpremier] - [#27993]）（[gc100 docs]）
+- 移动 gntp 组件中的导入（[@djpremier] - [#27994]）（[gntp docs]）
+- 移动 goalfeed 组件中的导入（[@djpremier] - [#27995]）（[goalfeed docs]）
+- 移动 everlights 组件中的导入（[@djpremier] - [#27983]）（[everlights docs]）
+- 移动 elkm1 组件中的导入（[@djpremier] - [#27982]）（[elkm1 docs]）
+- 移动 osramlightify 组件中的导入（[@javicalle] - [#27985]）（[osramlightify docs]）
+- 移动 eliqonline 组件中的导入（[@djpremier] - [#27980]）（[eliqonline docs]）
+- 移动 frontend 组件中的导入（[@djpremier] - [#27988]）（[frontend docs]）
+- 移动 message_bird 组件中的导入（[@djpremier] - [#28022]）（[message_bird docs]）
+- 移动 mopar 组件中的导入（[@djpremier] - [#28028]）
+- 移动 mvglive 组件中的导入（[@djpremier] - [#28031]）（[mvglive docs]）
+- 移动 mpd 组件中的导入（[@djpremier] - [#28030]）（[mpd docs]）
+- 移动 namecheapdns 组件中的导入（[@djpremier] - [#28034]）（[namecheapdns docs]）
+- 移动 neurio_energy 组件中的导入（[@djpremier] - [#28035]）（[neurio_energy docs]）
+- 移动 openevse 组件中的导入（[@djpremier] - [#28043]）（[openevse docs]）
+- 移动 magicseaweed 组件中的导入（[@djpremier] - [#28020]）（[magicseaweed docs]）
+- 移动 lw12wifi 组件中的导入（[@djpremier] - [#28019]）（[lw12wifi docs]）
+- 移动 logbook 组件中的导入（[@djpremier] - [#28016]）（[logbook docs]）
+- 移动 lirc 组件中的导入（[@djpremier] - [#28015]）（[lirc docs]）
+- 移动 linode 组件中的导入（[@djpremier] - [#28014]）（[linode docs]）
+- 移动 oasa_telematics 组件中的导入（[@djpremier] - [#28039]）（[oasa_telematics docs]）
+- 移动 iss 组件中的导入（[@djpremier] - [#28003]）（[iss docs]）
+- 移动 iperf3 组件中的导入（[@djpremier] - [#28002]）（[iperf3 docs]）
+- 移动 pandora 组件中的导入（[@djpremier] - [#28045]）（[pandora docs]）
+- 移动 otp 组件中的导入（[@djpremier] - [#28044]）（[otp docs]）
+- 移动 ohmconnect 组件中的导入（[@djpremier] - [#28041]）（[ohmconnect docs]）
+- 移动 norway_air 组件中的导入（[@djpremier] - [#28037]）（[norway_air docs]）
+- 移动 niko_home_control 组件中的导入（[@djpremier] - [#28036]）（[niko_home_control docs]）
+- 移动 mythicbeastsdns 组件中的导入（[@djpremier] - [#28033]）（[mythicbeastsdns docs]）
+- 移动 mychevy 组件中的导入（[@djpremier] - [#28032]）（[mychevy docs]）
+- 移动 mobile_app 组件中的导入（[@djpremier] - [#28027]）（[mobile_app docs]）
+- 添加 Vivotek 摄像头组件代码所有者（[@HarlemSquirrel] - [#28024]）（[vivotek docs]）
+- 移动 metoffice 组件中的导入（[@djpremier] - [#28023]）（[metoffice docs]）
+- 移动 lupusec 组件中的导入（[@djpremier] - [#28018]）（[lupusec docs]）
+- 移动 loopenergy 组件中的导入（[@djpremier] - [#28017]）（[loopenergy docs]）
+- 移动 lifx_legacy 组件中的导入（[@djpremier] - [#28013]）（[lifx_legacy docs]）
+- 移动 lifx 组件中的导入（[@djpremier] - [#28012]）（[lifx docs]）
+- 移动 lg_soundbar 组件中的导入（[@djpremier] - [#28011]）（[lg_soundbar docs]）
+- Glances 配置流程（[@engrbm87] - [#27221]）（[glances docs]）（breaking change）
+- 移动 konnected 组件中的导入（[@djpremier] - [#28009]）（[konnected docs]）
+- 移动 juicenet 组件中的导入（[@djpremier] - [#28006]）（[juicenet docs]）
+- 移动 insteon 组件中的导入（[@djpremier] - [#28001]）（[insteon docs]）
+- 移动 greenwave 组件中的导入（[@djpremier] - [#27998]）（[greenwave docs]）
+- 移动 kira 组件中的导入（[@djpremier] - [#28007]）（[kira docs]）
+- 移动 itach 组件中的导入（[@djpremier] - [#28005]）（[itach docs]）
+- 移动 gpsd 组件中的导入（[@djpremier] - [#27997]）（[gpsd docs]）
+- 使每个服务器的分发信号唯一（[@jjlawren] - [#28029]）（[plex docs]）
+- 升级 teslajsonpy 并添加更新开关（[@alandtse] - [#27957]）（[tesla docs]）（breaking change）
+- rest_command 组件应支持 PATCH 方法（[@pho3nixf1re] - [#27989]）（[rest_command docs]）
+- 将 discord.py 升级到 1.2.4（[@fabaff] - [#28054]）（[discord docs]）
+- 修复 buienradar 组件并添加冒烟测试（[@ties] - [#27965]）（[buienradar docs]）
+- 清理 orangepi_gpio 代码（[@pascallj] - [#27958]）（[orangepi_gpio docs]）
+- 不对 cert_expiry 名称进行 slugify（[@Quentame] - [#28055]）（[cert_expiry docs]）
+- 为 geniushub 添加 hvac_action（[@zxdavb] - [#28056]）（[geniushub docs]）
+- 添加 ESPHome 传感器 force_update 选项（[@OttoWinter] - [#28059]）（[esphome docs]）
+- 辅助工具类型提示的添加与改进（[@scop] - [#27986]）
+- 当 MQTT 消息无法解码时包含订阅者信息（[@emontnemery] - [#28062]）（[mqtt docs]）
+- 利用 zigpy 进行 IEEE 地址转换（[@Adminiuga] - [#27972]）（[zha docs]）
+- 重构 Tradfri 灯组（[@ggravlingen] - [#27714]）（[tradfri docs]）
+- 修复开发环境安装脚本中缺失的 mypy（[@OttoWinter] - [#28060]）
+- 将 youtube_dl 升级到 2019.10.22 版本（[@BKPepe] - [#28070]）（[media_extractor docs]）
+- 移动 piglow 组件中的导入（[@djpremier] - [#28046]）（[piglow docs]）
+- 计数器带值配置（[@Santobert] - [#28066]）（[counter docs]）
+- 修复 Plex 测试超时（[@jjlawren] - [#28077]）
+- 将 ZHA 其余的导入移至顶层。（[@Adminiuga] - [#28071]）（[zha docs]）
+- 移动 shodan 组件中的导入（[@djpremier] - [#28098]）（[shodan docs]）
+- 移动 skybeacon 组件中的导入（[@djpremier] - [#28099]）（[skybeacon docs]）
+- 移动 shiftr 组件中的导入（[@djpremier] - [#28097]）（[shiftr docs]）
+- 移动 seven_segments 组件中的导入（[@djpremier] - [#28096]）（[seven_segments docs]）
+- 移动 sesame 组件中的导入（[@djpremier] - [#28095]）（[sesame docs]）
+- 移动 rpi_pfio 组件中的导入（[@djpremier] - [#28094]）（[rpi_pfio docs]）
+- 移动 repetier 组件中的导入（[@djpremier] - [#28093]）（[repetier docs]）
+- 移动 remember_the_milk 组件中的导入（[@djpremier] - [#28092]）（[remember_the_milk docs]）
+- 移动 rejseplanen 组件中的导入（[@djpremier] - [#28091]）（[rejseplanen docs]）
+- 移动 recollect_waste 组件中的导入（[@djpremier] - [#28089]）（[recollect_waste docs]）
+- 移动 prometheus 组件中的导入（[@djpremier] - [#28086]）（[prometheus docs]）
+- 移动 proliphix 组件中的导入（[@djpremier] - [#28085]）（[proliphix docs]）
+- 移动 pocketcasts 组件中的导入（[@djpremier] - [#28084]）（[pocketcasts docs]）
+- 移动 opencv 组件中的导入（[@djpremier] - [#28042]）（[opencv docs]）
+- 移动 mitemp_bt 组件中的导入（[@djpremier] - [#28026]）（[mitemp_bt docs]）
+- 移动 miflora 组件中的导入（[@djpremier] - [#28025]）（[miflora docs]）
+- 移动 lastfm 组件中的导入（[@djpremier] - [#28010]）（[lastfm docs]）
+- 移动 knx 组件中的导入（[@djpremier] - [#28008]）（[knx docs]）
+- 移动 gtfs 组件中的导入（[@djpremier] - [#27999]）（[gtfs docs]）
+- 移动 ptvsd 组件中的导入（[@djpremier] - [#28087]）
+- 移动 isy994 组件中的导入（[@djpremier] - [#28004]）（[isy994 docs]）
+- 支持使用 Whatsapp 号码（修复 ##28065）（[@fabaff] - [#28078]）（[twilio docs]）（[twilio_call docs]）（[twilio_sms docs]）
+- 为 ecobee4 添加型号编号（[@marthoc] - [#28107]）（[ecobee docs]）
+- 添加对更多 Orange Pi 设备的支持（[@pascallj] - [#28109]）（[orangepi_gpio docs]）
+- 为计数器集成添加改进的场景支持（[@Santobert] - [#28103]）（[counter docs]）
+- 为 PostgreSQL 添加 SQL VACUUM 支持（[@bastshoes] - [#28106]）（[recorder docs]）
+- 移动 dsmr 组件中的导入（[@djpremier] - [#27974]）（[dsmr docs]）
+- 传感器设备自动化的细微调整（[@emontnemery] - [#27829]）（[sensor docs]）
+- 修复测试覆盖率，回退 ptvsd 的顶层导入（[@frenck] - [#28118]）
+- 在 alexa 中实现 ToggleController、RangeController 和 ModeController（[@ochlocracy] - [#27302]）（[alexa docs]）
+- 为 HomeKit Bridge 添加指定 mDNS 广播 IP 地址的选项（[@mback2k] - [#26791]）（[homekit docs]）
+- 为 MQTT 设备追踪器支持自定义来源类型（[@raman325] - [#27838]）（[mqtt docs]）
+- 为 rest 传感器添加 resource_template 支持（[@fredrike] - [#27869]）（[rest docs]）
+- 在 tplink 组件中支持 SmartStrip 类型设备（HS300、HS107）（[@mattkasa] - [#26220]）（[tplink docs]）
+- 添加在对象与 JSON 字符串之间相互转换的模板过滤器（[@SteveDinn] - [#27909]）
+- 移动 hue 组件中的导入（[@javicalle] - [#28121]）（[hue docs]）
+- 为 input_datetime 集成添加改进的场景支持（[@Santobert] - [#28105]）（[input_datetime docs]）
+- 修复 #28104 - CalDav 对无时区日期时间的支持（[@lukas-hetzenecker] - [#28123]）（[caldav docs]）
+- 修复服务描述（[@schmittx] - [#28122]）
+- 定时器状态重现（[@Santobert] - [#28117]）（[timer docs]）
+- 修复引导开发依赖消息（[@scop] - [#28114]）
+- 移动 wake_on_lan 组件中的导入（[@djpremier] - [#28100]）（[wake_on_lan docs]）
+- Open Hardware Monitor 传感器重连（[@Anonym-tsk] - [#28052]）（[openhardwaremonitor docs]）
+- Squeezebox LMS 重连（[@Anonym-tsk] - [#27378]）（[squeezebox docs]）
+- 移动 melissa 组件中的导入（[@djpremier] - [#28021]）（[melissa docs]）
+- 添加 Solar-Log 平台（[@Ernst79] - [#27036]）（[solarlog docs]）（new-integration）
+- 保存来自 Plex 认证的客户端标识符以备后用（[@jjlawren] - [#27951]）（[plex docs]）
+- 为 cert_expiry 添加额外的 SSL 验证检查（[@jjlawren] - [#28047]）（[cert_expiry docs]）
+- Microsoft Teams 的新平台（[@peroyvind] - [#27981]）（[msteams docs]）（new-integration）
+- 修复新版 Tile 2020 设备的问题（[@rolfberkenbosch] - [#28133]）（[tile docs]）
+- 为媒体播放器添加 Alexa.ChannelController 功能（[@Dilbert66] - [#27671]）（[alexa docs]）
+- 移动 nuheat 组件中的导入（[@djpremier] - [#28038]）（[nuheat docs]）
+- 移动 raspihats 组件中的导入（[@djpremier] - [#28088]）（[raspihats docs]）
+- 将系统监控负载平均值四舍五入到小数点后 2 位（[@scop] - [#27558]）（[systemmonitor docs]）
+- 清理 HomematicIP Cloud 的类型标注和断言（[@SukramJ] - [#28144]）（[homematicip_cloud docs]）
+- 避免对已关机的 pjlink 投影仪执行查询操作（[@mflage] - [#28132]）（[pjlink docs]）
+- 修复 Lutron Pico（[@JonGilmore] - [#27059]）（[lutron docs]）
+- 支持更多 Abode 时间线事件（[@libots] - [#28124]）（[abode docs]）
+- 修复 mqtt 窗帘中的 supported_features（[@Tofandel] - [#28120]）（[mqtt docs]）
+- 将 aioHTTP 从 3.6.2 降级到 3.6.1（[@pvizeli] - [#28143]）
+- 变基实现 Alexa.DoorbellEventSource 接口控制器（[@ochlocracy] - [#27726]）（[alexa docs]）
+- 添加对通过 WiFi 连接的 SAJ 逆变器的支持（[@fredericvl] - [#27742]）（[saj docs]）
+- Coolmaster 集成的配置条目和设备（[@OnFreund] - [#27925]）（[coolmaster docs]）
+- 将 STATE_OFF 更改为 STATE_STANDBY（[@Villhellm] - [#28148]）（[roku docs]）（breaking change）
+- 允许多个 Transmission 客户端并为实体添加 unique_id（[@engrbm87] - [#28136]）（[transmission docs]）
+- 在所有地方并行化 pylint（[@scop] - [#28149]）
+- 将前端更新到 20191023.0（[@bramkragten] - [#28150]）（[frontend docs]）
 [#25900]: https://github.com/home-assistant/home-assistant/pull/25900
 [#26220]: https://github.com/home-assistant/home-assistant/pull/26220
 [#26375]: https://github.com/home-assistant/home-assistant/pull/26375

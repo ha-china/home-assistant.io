@@ -1,6 +1,6 @@
 ---
-title: "Serial analog sensor"
-description: "Using a Digispark with Home Assistant."
+title: "串口模拟传感器"
+description: "在 Home Assistant 中使用 Digispark。"
 date: 2017-10-23 08:00:00 +0200
 date_formatted: "October 23, 2017"
 author: Fabian Affolter
@@ -9,34 +9,34 @@ og_image: /images/blog/2017-10-analog-sensor/analog-sensor.png
 ---
 
 
-This blog post is about building a super simple analog sensor for Home Assistant. The physical sensor will send the data over its virtual serial port as it will be connected over USB. The concept is similar to the [TEMPer USB](/integrations/temper) devices. The attatched sensor type to the microcontroller can be any kind of sensor which gives you an analog signal from brightness over soil moisture to temperature.
+这篇博文介绍如何为 Home Assistant 构建一个超级简单的模拟传感器。物理传感器将通过其虚拟串口发送数据，因为它将通过 USB 连接。这个概念类似于 [TEMPer USB](/integrations/temper) 设备。连接到微控制器上的传感器可以是任何输出模拟信号的传感器，从亮度到土壤湿度再到温度都可以。
 
-The microcontroller will only transfer the voltage of an analog input pin which will be between 0 and 1024. Home Assistant will use the new [`serial`](/integrations/serial) sensor platform to read the data and perform actions to convert the raw reading into a real measurement. This means that you don't have to adjust the code of your microcontroller if you change the attached sensor type.
+微控制器只会传输模拟输入引脚的电压值，该值介于 0 到 1024 之间。Home Assistant 将使用新的 [`serial`](/integrations/serial) 传感器平台来读取数据，并执行操作将原始读数转换为真实的测量值。这意味着，如果您更换了所连接的传感器类型，无需调整微控制器的代码。
 
 <p class='img'>
   <img src='/images/blog/2017-10-analog-sensor/analog-sensor.png' />
-  The assembled sensor
+  组装好的传感器
 </p>
 
 <!--more-->
 
-All parts needed in this how-to can be bought for less than 2 Euro or 2 USD from China. I'm going to use the following items which were already available in my craft crate:
+本教程所需的所有零件从中国购买不到 2 欧元或 2 美元。我将使用以下物品，它们在我的工具箱里已经备有：
 
-- [Digispark USB Development Board](http://digistump.com/category/1)
-- Temperature sensor [TMP36](http://www.analog.com/media/en/technical-documentation/data-sheets/TMP35_36_37.pdf) (or any other sensor that gives you an analog signal)
-- Cables (if you don't want to connect the sensor directly to the board)
+- [Digispark USB 开发板](http://digistump.com/category/1)
+- 温度传感器 [TMP36](http://www.analog.com/media/en/technical-documentation/data-sheets/TMP35_36_37.pdf)（或任何其他输出模拟信号的传感器）
+- 连接线（如果您不想将传感器直接连接到开发板上）
 
-The cabling is easy.
+接线很简单。
 
-| Sensor | Digispark |
+| 传感器 | Digispark |
 |--------|-----------|
 | GND    | GND       |
 | VCC    | 5V        |
 | VOUT   | P4        |
 
-There are other boards with the same size available. Like those with the far more powerful Mega32U4 chip. However, it would work with boards from the Arduino family as well if you adjust the code provided below.
+还有其他相同尺寸的开发板可供选择，比如搭载性能强大得多的 Mega32U4 芯片的开发板。不过，只要调整下面提供的代码，它同样适用于 Arduino 系列的开发板。
 
-The sketch is pretty simple. We are going to send the readings to a virtual [serial output](https://digistump.com/wiki/digispark/tutorials/digicdc) every 5 seconds. No logic needed. A little plus is that the onboard LED is blinking as an indicator that the board is working. [Upload](https://digistump.com/wiki/digispark) the code to your Digispark board. Keep in mind that the upload process is different than with Arduino or ESP8266 boards.
+这个草图（sketch）非常简单。我们将每 5 秒向虚拟[串口输出](https://digistump.com/wiki/digispark/tutorials/digicdc)发送一次读数。不需要任何逻辑。一个小小的加分项是，板载 LED 会闪烁，作为开发板正常工作的指示。将代码[上传](https://digistump.com/wiki/digispark)到您的 Digispark 开发板。请记住，上传过程与 Arduino 或 ESP8266 开发板不同。
 
 ```cpp
 #include <DigiCDC.h>
@@ -63,9 +63,9 @@ void loop() {
 }
 ```
 
-To make it work with other boards simply use [`Serial.begin(115200);`](https://www.arduino.cc/en/Reference/Serial) and [`Serial.println(reading);`](https://www.arduino.cc/en/Serial/Println).
+要让它适用于其他开发板，只需使用 [`Serial.begin(115200);`](https://www.arduino.cc/en/Reference/Serial) 和 [`Serial.println(reading);`](https://www.arduino.cc/en/Serial/Println)。
 
-If you connect with a tool like `minicom` to your system's serial port `/dev/ttyACM0`, then you will get the data. To use the sensor with Home Assistant the [`serial`](/integrations/serial) sensor platform needs to be set up. 
+如果您使用 `minicom` 之类的工具连接到系统的串口 `/dev/ttyACM0`，就能获取到数据。要在 Home Assistant 中使用该传感器，需要设置 [`serial`](/integrations/serial) 传感器平台。
 
 ```yaml
 sensor:
@@ -73,7 +73,7 @@ sensor:
     port: /dev/ttyACM0
 ```
 
-The physical sensor reads the current voltage of the pin. A [template sensor](/integrations/template) takes the reading and converts it into a measurement. The data sheet of the sensor unit usually contains details about the involved calculations. 
+物理传感器读取引脚的当前电压。[模板传感器（template sensor）](/integrations/template)获取该读数并将其转换为测量值。传感器单元的数据手册中通常包含相关计算的详细信息。
 
 {% raw %}
 ```yaml
@@ -86,6 +86,4 @@ The physical sensor reads the current voltage of the pin. A [template sensor](/i
 ```
 {% endraw %}
 
-Hide the serial sensor if you don't want to see the raw data in the frontend and you are done. The whole setup with a Digispark is not very reliable because there is no hardware USB support. As a showcase and if you don't build your automation rules around it does the sensor what it should for a very small price. 
-
-
+如果您不想在前端看到原始数据，可以将串口传感器隐藏起来，这样就大功告成了。使用 Digispark 的整套方案并不十分可靠，因为它没有硬件 USB 支持。作为演示用途，只要您的自动化规则不依赖它，这个传感器就能以极小的成本完成它该做的工作。

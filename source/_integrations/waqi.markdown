@@ -1,27 +1,27 @@
 ---
-description: Instructions on how to set up World Air Quality Index sensor in Home Assistant.
+description: 在 Home Assistant 中设置世界空气质量指数（World Air Quality Index）传感器的说明。
 ha_release: 0.34
 ha_domain: waqi
 ---
 
-The **World Air Quality Index (WAQI)** {% term integration %} will query [World Air Quality Index](https://aqicn.org/city/beijing/) service to check AQI value for a specific set of locations. The resulting indexes will be added to the Home Assistant as sensor outputs.
+**世界空气质量指数（WAQI）**{% term integration %}将查询[世界空气质量指数](https://aqicn.org/city/beijing/)服务，以检查一组特定地点的 AQI 值。生成的指数将作为传感器输出添加到 Home Assistant 中。
 
-## Setup
+## 设置
 
-This sensor requires an API token. Please obtain one at [AQICN API token](https://aqicn.org/data-platform/token/#/).
+此传感器需要 API 令牌。请在 [AQICN API 令牌](https://aqicn.org/data-platform/token/#/)获取。
 
 {% include integrations/config_flow.md %}
 
-The value reported is an overall AQ index for the location. The values of the index can be interpreted as following:
+报告的数值是该地点的整体空气质量指数。该指数的数值可解释如下：
 
-| AQI       |               Status               | Description                                                                                                                                                                   |
+| AQI       |               状态               | 描述                                                                                                                                                                   |
 |-----------|:----------------------------------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 0 - 50    |              **Good**              | Air quality is considered satisfactory, and air pollution poses little or no risk                                                                                             |
-| 51 - 100  |            **Moderate**            | Air quality is acceptable; however, for some pollutants there may be a moderate health concern for a very small number of people who are unusually sensitive to air pollution |
-| 101 - 150 | **Unhealthy for Sensitive Groups** | Members of sensitive groups may experience health effects. The general public is not likely to be affected                                                                    |
-| 151 - 200 |           **Unhealthy**            | Everyone may begin to experience health effects; members of sensitive groups may experience more serious health effects                                                       |
-| 201 - 300 |         **Very unhealthy**         | Health warnings of emergency conditions. The entire population is more likely to be affected                                                                                  |
-| 301+      |           **Hazardous**            | Health alert: everyone may experience more serious health effects                                                                                                
+| 0 - 50    |              **优**              | 空气质量被认为令人满意，空气污染几乎不构成风险或没有风险                                                                                             |
+| 51 - 100  |            **良**            | 空气质量可以接受；然而，对于极少数对空气污染异常敏感的人群，某些污染物可能会带来中等程度的健康隐患 |
+| 101 - 150 | **对敏感人群不健康** | 敏感群体的成员可能会出现健康影响。一般公众不太可能受到影响                                                                    |
+| 151 - 200 |           **不健康**            | 所有人都可能开始出现健康影响；敏感群体的成员可能会出现更严重的健康影响                                                       |
+| 201 - 300 |         **非常不健康**         | 紧急状况的健康警告。全体人群都更有可能受到影响                                                                                  |
+| 301+      |           **危险**            | 健康警报：所有人都可能出现更严重的健康影响                                                                                                
 
 
-Further information about AQI can be found [on the EPA's AirNOW website](https://www.airnow.gov/aqi/aqi-basics/).
+有关 AQI 的更多信息，请参阅 [EPA 的 AirNOW 网站](https://www.airnow.gov/aqi/aqi-basics/)。

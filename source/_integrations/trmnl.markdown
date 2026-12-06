@@ -1,59 +1,59 @@
 ---
-description: Instructions on how to integrate TRMNL with Home Assistant.
+description: 如何将 TRMNL 集成到 Home Assistant 的说明。
 ha_release: 2026.4
 ha_domain: trmnl
 ---
 
-The **TRMNL** {% term integration %} allows you to monitor your [TRMNL](https://usetrmnl.com/) e-paper (e-ink) displays in Home Assistant. TRMNL devices are low-power e-ink displays that show content such as calendars, weather, and custom dashboards at a glance.
+**TRMNL** {% term integration %} 允许您在 Home Assistant 中监控您的 [TRMNL](https://usetrmnl.com/) 电子纸（e-ink）显示屏。TRMNL 设备是低功耗的电子墨水屏，可以一目了然地显示日历、天气和自定义仪表盘等内容。
 
-With this integration, you can track the battery level of your TRMNL devices and automate your home around them. For example, you could get a notification when the battery is running low, or align the sleep schedule of your display with your own.
+通过此集成，您可以跟踪 TRMNL 设备的电池电量，并围绕它们实现家庭自动化。例如，您可以在电池电量不足时收到通知，或者让显示屏的休眠计划与您自己的作息保持一致。
 
-## Supported devices
+## 支持的设备
 
-The following TRMNL hardware devices are supported:
+支持以下 TRMNL 硬件设备：
 
 - TRMNL (OG)
 - TRMNL (X)
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you need a TRMNL developer license.
+要使用此集成，您需要一个 TRMNL 开发者许可证。
 
-1. Open [your TRMNL account settings](https://trmnl.com/account).
-2. Copy your API key. It starts with `user_`.
+1. 打开[您的 TRMNL 账户设置](https://trmnl.com/account)。
+2. 复制您的 API 密钥。它以 `user_` 开头。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-    description: "The API key for your TRMNL account."
+    description: "您的 TRMNL 账户的 API 密钥。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **TRMNL** integration provides the following entities for each TRMNL device on your account.
+**TRMNL** 集成为您账户中的每台 TRMNL 设备提供以下实体（entity）。
 
-### Sensors
+### 传感器
 
-- **Battery**: The current battery level of the device, in percent.
-- **Battery voltage**: The current battery voltage of the device, in volts (V). This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-- **Signal strength**: The raw Wi-Fi received signal strength indicator (RSSI) of the device, in dBm. This entity is disabled by default.
-- **Wi-Fi strength**: The Wi-Fi connection quality of the device, shown as a percentage derived from the RSSI value. This entity is disabled by default.
+- **Battery**：设备的当前电池电量，以百分比表示。
+- **Battery voltage**：设备的当前电池电压，以伏特（V）为单位。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Signal strength**：设备的原始 Wi-Fi 接收信号强度指示（RSSI），以 dBm 为单位。此实体默认禁用。
+- **Wi-Fi strength**：设备的 Wi-Fi 连接质量，以根据 RSSI 值计算出的百分比显示。此实体默认禁用。
 
-### Switches
+### 开关
 
-- **Sleep mode**: Enables or disables the sleep schedule on the device. When enabled, the device will sleep between the **Sleep start time** and **Sleep end time**.
+- **Sleep mode**：启用或禁用设备上的休眠计划。启用后，设备将在 **Sleep start time** 和 **Sleep end time** 之间休眠。
 
-### Time
+### 时间
 
-- **Sleep start time**: The time at which the device enters sleep mode.
-- **Sleep end time**: The time at which the device wakes up from sleep mode.
+- **Sleep start time**：设备进入休眠模式的时间。
+- **Sleep end time**：设备从休眠模式唤醒的时间。
 
-## Examples
+## 示例
 
-### Send a notification when the battery is low
+### 电池电量不足时发送通知
 
-This automation sends a notification to your phone when the battery level of your TRMNL device drops below 20%.
+当您的 TRMNL 设备电池电量低于 20% 时，此自动化会向您的手机发送通知。
 
 {% details "Example YAML configuration" %}
 
@@ -77,34 +77,34 @@ actions:
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the TRMNL API every hour to update the device and entity states, including sensor readings and the **Sleep mode** switch.
+该集成每小时{% term polling 轮询 %}一次 TRMNL API，以更新设备和实体状态，包括传感器读数和 **Sleep mode** 开关。
 
-## Known limitations
+## 已知限制
 
-- The integration does not support sending custom content to the display. It only allows you to monitor the device status and control the sleep schedule.
+- 该集成不支持向显示屏发送自定义内容。它仅允许您监控设备状态和控制休眠计划。
 
-## Troubleshooting
+## 故障排除
 
-### Setup fails with an authentication error
+### 设置时出现身份验证错误而失败
 
-#### Symptom: "Invalid authentication"
+#### 症状："Invalid authentication"
 
-When adding the integration, the setup fails with an authentication error.
+添加集成时，设置因身份验证错误而失败。
 
-##### Description
+##### 描述
 
-This most commonly happens when the wrong API key is used. The integration requires your _account_ API key (which starts with `user_`), not the device-level token that is shown in the individual device settings.
+这种情况最常见的原因是使用了错误的 API 密钥。该集成需要您的_账户_ API 密钥（以 `user_` 开头），而不是在单个设备设置中显示的设备级令牌。
 
-##### Resolution
+##### 解决方法
 
-1. Open [your TRMNL account settings](https://trmnl.com/account).
-2. Copy the API key shown there. Make sure it starts with `user_`.
-3. Re-enter this key in the integration setup.
+1. 打开[您的 TRMNL 账户设置](https://trmnl.com/account)。
+2. 复制其中显示的 API 密钥。确保它以 `user_` 开头。
+3. 在集成设置中重新输入此密钥。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

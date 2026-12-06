@@ -3,85 +3,84 @@ description: Instructions on how to integrate Fully Kiosk Browser with Home Assi
 ha_release: 2022.9
 ha_domain: fully_kiosk
 ---
+[Fully Kiosk Browser](https://www.fully-kiosk.com) 是一款适用于 Android 设备的强大 Kiosk 浏览器。它提供了多种用于监控和控制 Android 设备的功能。此集成让您能够在 Home Assistant 中控制您的设备并查看其状态。
 
-[Fully Kiosk Browser](https://www.fully-kiosk.com) is a powerful kiosk browser for Android devices. It provides several features for monitoring and controlling your Android device. This integration gives you access to control your device and view the status in Home Assistant.
+## 要求
 
-## Requirements
+此集成要求在 Fully Kiosk Browser 应用中启用 Fully Remote Admin 功能。该功能需要付费的 Fully Plus 许可证。您可以免费试用，但 Fully Kiosk Browser 会在您的设备上显示水印。
 
-This integration requires the Fully Remote Admin feature to be enabled in the Fully Kiosk Browser app. This feature requires the paid Fully Plus license. You can test it out for free, but Fully Kiosk Browser will display a watermark on your device.
-
-You will need the IP address of your device, and the Fully Remote Admin password you set in the Fully Kiosk Browser app.
+您需要设备的 IP 地址，以及在 Fully Kiosk Browser 应用中设置的 Fully Remote Admin 密码。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-Host:
-  description: The IP address or hostname of your device.
-Password:
-  description: The Fully Remote Admin password from the Fully Kiosk Browser app.
-Uses an SSL certificate:
-  description: Whether Fully Kiosk Browser is configured to use an SSL certificate for connections.
-Verify SSL certificate:
-  description: Whether to verify the SSL certificate when connecting to Fully Kiosk Browser. This should be off for self-signed certificates.
+主机：
+  description: 设备的 IP 地址或主机名。
+密码：
+  description: 来自 Fully Kiosk Browser 应用的 Fully Remote Admin 密码。
+使用 SSL 证书：
+  description: Fully Kiosk Browser 是否配置为使用 SSL 证书进行连接。
+验证 SSL 证书：
+  description: 连接到 Fully Kiosk Browser 时是否验证 SSL 证书。对于自签名证书，此项应关闭。
 {% endconfiguration_basic %}
 
-## Capabilities
+## 功能
 
-The following is available as sensors:
+以下内容以传感器形式提供：
 
-- Device plugged in
-- Kiosk mode enabled/disabled
-- Battery level
-- Current page
-- Current foreground app
-- Device storage space available
-- Device RAM available
+- 设备已插入
+- Kiosk 模式启用/禁用
+- 电池电量
+- 当前页面
+- 当前前台应用
+- 设备可用存储空间
+- 设备可用 RAM
 
-The following controls are available:
+以下控件可用：
 
-- Bring Fully Kiosk to the foreground
-- Send Fully Kiosk to the background
-- Load the start URL
-- Restart the Fully Kiosk Browser app
-- Reboot your device (requires root)
-- Maintenance mode on/off
-- Lock/unlock kiosk mode
-- Motion detection on/off
-- Screensaver on/off
-- Screensaver timer
-- Screensaver brightness
-- Screen on/off
-- Screen off timer
-- Screen brightness
-- Play and stop media files
-- Set device volume
-- Clear Fully Kiosk Browser cache
+- 将 Fully Kiosk 调至前台
+- 将 Fully Kiosk 调至后台
+- 加载起始 URL
+- 重启 Fully Kiosk Browser 应用
+- 重启您的设备（需要 root 权限）
+- 维护模式开/关
+- 锁定/解锁 Kiosk 模式
+- 运动检测开/关
+- 屏幕保护程序开/关
+- 屏幕保护程序计时器
+- 屏幕保护程序亮度
+- 屏幕开/关
+- 屏幕关闭计时器
+- 屏幕亮度
+- 播放和停止媒体文件
+- 设置设备音量
+- 清除 Fully Kiosk Browser 缓存
 
-The following is available as camera entity:
+以下内容以摄像头实体形式提供：
 
-- Camera (the camera only works in Fully Kiosk if the **Motion detection** is set to **On**).
+- 摄像头（仅当**运动检测**设置为**开启**时，Fully Kiosk 中的摄像头才起作用）。
 
-The following is available as image entity:
+以下内容以图像实体形式提供：
 
-- Screenshot
+- 截图
 
-The following notify entities that can be passed to `notify.send_message` action are available:
+以下通知实体可用，可传递给 `notify.send_message` 动作：
 
-- Text-to-speech
-- Overlay message
+- 文本转语音
+- 覆盖消息
 
 {% note %}
-The Fully Kiosk Browser app does not provide feedback on the device volume or media playback status, so we are unable to display the current volume level or playback status.
+Fully Kiosk Browser 应用不提供有关设备音量或媒体播放状态的反馈，因此我们无法显示当前音量级别或播放状态。
 {% endnote %}
 
 {% include integrations/actions.md %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} each Fully Kiosk Browser device every 30 seconds.
+此集成每 30 秒对每台 Fully Kiosk Browser 设备 {% term polling polls %} 一次。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

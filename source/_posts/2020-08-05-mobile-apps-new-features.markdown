@@ -11,32 +11,31 @@ author_twitter: tbrien88
 categories: Release-Notes
 og_image: /images/blog/2020-08-05-mobile-apps-new-features/Companion-new-upcoming.png
 ---
+大家好，距离上次向大家介绍 Home Assistant Android 和 iOS 伴侣应用的众多精彩功能已经有一段时间了，现在正好来弥补一下，因为有许多令人兴奋的更新。不过在开始之前，iOS 用户请花点时间阅读[这篇博客文章](/blog/2020/07/28/ios-app-migration)，其中包含关于即将到来的一项小改动的重要信息。
 
-Hi, it's been a while since we let you know about all the great things you can do with the Home Assistant Companion Apps for Android and iOS, so let's rectify that now as there are so many exciting updates. Before we get started on that though, iOS users should take a moment to read [this blog post](/blog/2020/07/28/ios-app-migration) which has some important information about a small change coming up.
+## 关于隐私的说明
 
-## A note on privacy
+目前我们使用 Google 的 Firebase 通知服务向您的设备发送通知，同时也用于跟踪崩溃。我们这样做是因为简单：由于 iOS 上通知的工作方式，我们不能使用任意服务器来发送通知，实际上可选的范围相当窄。使用 Firebase 让我们得以保持低成本，Nabu Casa 随后承担了这些费用，因此人们可以免费使用它。然而，许多人对此感到不安，更希望使用不依赖 Google 服务器的应用。我们听到了大家的声音，正在积极考虑迁移到其他服务提供商。虽然这项工作尚未完成，但我们想告诉大家，这正在积极开发中，希望很快就会有更多消息。
 
-Currently we use Google's Firebase notification service for sending notifications to your device and also for tracking crashes. We did this because of simplicity, due to how notifications work on iOS we can't use just any server to send notifications, in fact there is a pretty narrow choice. Using Firebase allowed us to keep costs low, which Nabu Casa then covered so people are able to use it at no cost. However, many people were uncomfortable about this and would prefer an app that did not rely on Google's servers. Well we hear you and we are actively looking at moving to other providers. While we have not completed this work yet, we just wanted to let you know it is something that is being actively developed and hopefully we will have more news very soon.
+## Android 精简版应用
 
-## Android minimal app
+与此相关，我们很高兴地宣布，现在提供一种安装 Android 应用精简版的方式，完全不依赖 Google。这个版本的应用没有位置跟踪或通知功能。我们希望通过提供这个版本，能吸引更多开发者有兴趣为整个应用做出贡献。从 2.1.0 版本开始，您可以在 GitHub 上的[发布](https://github.com/home-assistant/android/releases)页面找到 APK。
 
-On a related note, we are delighted to say we now offer a way to install a minimal version of the Android app that is completely free of any reliance on Google. This version of the app does not have location tracking or notifications. We hope that by providing this version of the app more developers will be excited about contributing to the app in general. You can find the APK on the [release](https://github.com/home-assistant/android/releases) page up on GitHub starting from version 2.1.0.
+## 新功能（大致）
 
-## What's New(ish)
-
-The short answer is lots! The Android and iOS apps are developed by separate teams so while the features are similar, they are not identical and do not follow a common road map. Android changes are up next, [click here to jump to the iOS update](#ios)
+简短的回答是：很多！Android 和 iOS 应用由不同的团队开发，因此虽然功能相似，但并不完全相同，也不遵循共同的路线图。接下来是 Android 的变化，[点击这里跳转到 iOS 的更新](#ios)。
 
 ### Android
 
-#### Notification Improvements
+#### 通知改进
 
-Throughout the past few releases Android notifications were greatly improved with new features and fixes.
+在过去的几个版本中，Android 通知通过新功能和修复得到了极大改进。
 
-Starting in 1.8.0 we enhanced our image notifications to allow for not only a relative path (i.e. storing in your [`www`](/integrations/http#hosting-files) folder) but you can also request a snapshot using the [Camera Proxy API](https://developers.home-assistant.io/docs/api/rest/#get-apicamera_proxycameraentity_id). All authentication is handled via the app so you don't need to worry about it. You can also use [click action](https://companion.home-assistant.io/docs/notifications/notifications-basic/#notification-click-actio) and [actionable notifications](https://companion.home-assistant.io/docs/notifications/actionable-notifications#building-automations-for-notification-actions) to navigate to a specific lovelace view.
+从 1.8.0 开始，我们增强了图片通知，不仅支持相对路径（即存储在您的 [`www`](/integrations/http#hosting-files) 文件夹中），还可以使用 [Camera Proxy API](https://developers.home-assistant.io/docs/api/rest/#get-apicamera_proxycameraentity_id) 请求快照。所有身份验证都由应用处理，因此您无需担心。您还可以使用 [click action](https://companion.home-assistant.io/docs/notifications/notifications-basic/#notification-click-actio) 和 [actionable notifications](https://companion.home-assistant.io/docs/notifications/actionable-notifications#building-automations-for-notification-actions) 导航到特定的 lovelace 视图。
 
-From 1.9.0 you can now create and remove [notification channels](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-channels) on the fly. This is helpful so you can create channels that can override your do not disturb settings, specifically for notifications like the alarm while notifications for your laundry can continue to let you be undisturbed.
+从 1.9.0 开始，您现在可以即时创建和删除[通知渠道](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-channels)。这很有用，您可以创建能够覆盖勿扰设置的渠道，专门用于闹钟等通知，而洗衣完成的通知则可以继续不打扰您。
 
-In 1.10.0 we further enhanced our notifications to allow for many new options. Users can now change the [LED Color](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-led-color), [vibration pattern](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-vibration-pattern) and [importance](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-channel-importance) of a message. These options can also be used with a channel to help set defaults to allow you to further distinguish between notifications. You can now [group](https://companion.home-assistant.io/docs/notifications/notifications-basic#thread-id-grouping-notifications) your notifications to help declutter the notification pull down. [Persistent notifications](https://companion.home-assistant.io/docs/notifications/notifications-basic#persistent-notification) were also introduced so you can't simply swipe away those important notifications, you can pair this with the [`sticky`](https://companion.home-assistant.io/docs/notifications/notifications-basic#sticky-notification) property so the notification does not disappear. The `message` now allows for [HTML formatting](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-message-html-formatting) so you can highlight the important parts. Users can also supply an [icon](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-icon) much like they can with an image.  For the unimportant notifications you can set a [timeout](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-timeout) so after x amount of seconds the notification is automatically dismissed.
+在 1.10.0 中，我们进一步增强了通知，增加了许多新选项。用户现在可以更改消息的 [LED 颜色](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-led-color)、[振动模式](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-vibration-pattern)和[重要性](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-channel-importance)。这些选项也可以与渠道一起使用，帮助设置默认值，让您进一步区分通知。您现在可以[分组](https://companion.home-assistant.io/docs/notifications/notifications-basic#thread-id-grouping-notifications)通知，帮助整理下拉通知栏。我们还引入了[持久通知](https://companion.home-assistant.io/docs/notifications/notifications-basic#persistent-notification)，这样重要的通知就不能简单地一划而过，您可以将其与 [`sticky`](https://companion.home-assistant.io/docs/notifications/notifications-basic#sticky-notification) 属性配合使用，使通知不会消失。`message` 现在支持 [HTML 格式](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-message-html-formatting)，因此您可以突出显示重要部分。用户还可以像图片一样提供[图标](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-icon)。对于不重要的通知，您可以设置[超时](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-timeout)，在 x 秒后通知会自动消失。
 
 ```yaml
 automation:
@@ -64,80 +63,80 @@ automation:
 ```
 
 
-In the above automation example a new channel with the name `Alarm` will be created with a default setting for vibration, LED and importance. This notification will also be persistent and part of a group and tag along with an icon amongst other changes.
+在上面的自动化示例中，将创建一个名为 `Alarm` 的新渠道，其中包含振动、LED 和重要性的默认设置。此通知还将是持久的，并作为带有标签的分组的一部分，同时带有图标以及其他更改。
 
 
-#### Sensors
+#### 传感器
 
-Starting with 1.8.0 we have introduced a new [Geocoded sensor](https://companion.home-assistant.io/docs/core/sensors#geocoded-location-sensor) that helps translate your GPS location to an actual street address.
+从 1.8.0 开始，我们引入了新的[地理编码传感器](https://companion.home-assistant.io/docs/core/sensors#geocoded-location-sensor)，帮助将您的 GPS 位置转换为实际的街道地址。
 
 <p class='img'>
 <img src='/images/blog/2020-08-05-mobile-apps-new-features/geocoded_sensor.png' alt='Screenshot of the Geocoded Sensor'></a>
-Screenshot of the Geocoded Sensor.
+地理编码传感器的截图。
 </p>
 
-The battery level sensor was split in 1.9.0 to include a [battery state sensor](https://companion.home-assistant.io/docs/core/sensors#battery-sensors) so you can see when your device is actively `charging`, `not_charging`, `discharging` and `full`. You can also distinguish whether it's `wireless`, `ac` or `usb`. The state now updates immediately upon being plugged in and unplugged to allow for quicker automations.
+电池电量传感器在 1.9.0 中被拆分，新增了[电池状态传感器](https://companion.home-assistant.io/docs/core/sensors#battery-sensors)，让您可以看到设备何时正在 `charging`、`not_charging`、`discharging` 和 `full`。您还可以区分它是 `wireless`、`ac` 还是 `usb`。现在，插入和拔出电源时状态会立即更新，从而实现更快速的自动化。
 
 
-#### Biometrics
+#### 生物识别
 
-Biometrics were introduced in 1.9.0 to allow the user to lock down the app when they are not using it. Upon launching the app you will see a lockscreen like below requesting for either your fingerprint or face to unlock the app. You can set this feature up by visiting the App Configuration screen inside the app.
+生物识别功能在 1.9.0 中引入，允许用户在不使用应用时锁定应用。启动应用时，您会看到如下所示的锁屏，要求使用指纹或面部来解锁应用。您可以通过访问应用内的应用配置界面来设置此功能。
 
 <p class='img'>
 <img src='/images/blog/2020-08-05-mobile-apps-new-features/biometric_unlock.png' alt='Screenshot of Biometric Unlock'></a>
-Screenshot of Biometric Unlock.
+生物识别解锁的截图。
 </p>
 
 
-#### Additional Improvements
+#### 其他改进
 
-We have also been hard at working making improvements in other areas of the app:
+我们还一直在努力改进应用的其他方面：
 
-- There are now 2 [widgets](https://companion.home-assistant.io/docs/integrations/android-widgets) that you can set up, with Entity State being the latest addition. The Entity State widget will display the state and any attribute of the selected entity. It will update once every 30 minutes or when tapped. The Service Call widget was also enhanced to allow you to select from a list of valid and available services along with the ability to add additional data fields that the service may require.
-- In App Configuration the Home Network WiFi SSID option now allows the user to select multiple SSIDs.
-- A Cookie Manager was added to our WebView that will allow you to save cookies from sites that you may use in the [webpage card](/dashboards/iframe/).
-- More descriptive SSL error messages were added to help users resolve local issues they may encounter while setting up the app.
-- Device ID is now sent with the event data for actionable notifications.
+- 现在有 2 种[小组件](https://companion.home-assistant.io/docs/integrations/android-widgets)可供设置，实体状态是最新添加的。实体状态小组件将显示所选实体的状态和任意属性。它每 30 分钟更新一次，或在点击时更新。服务调用小组件也得到了增强，允许您从有效且可用的服务列表中进行选择，并可以添加该服务可能需要的额外数据字段。
+- 在应用配置中，家庭网络 WiFi SSID 选项现在允许用户选择多个 SSID。
+- 我们在 WebView 中添加了 Cookie 管理器，允许您保存在[网页卡片](/dashboards/iframe/)中可能使用的网站的 Cookie。
+- 添加了更具描述性的 SSL 错误消息，帮助用户解决设置应用时可能遇到的本地问题。
+- 设备 ID 现在会随可操作通知的事件数据一起发送。
 
 ### iOS
 
-Firstly, we should say a hello to Zac ([@zacwest](https://github.com/zacwest)) who has joined the iOS team and contributed a huge amount of code in the last couple of months. In fact, Zac has rewritten much of the underlying code of the app in that time, so while it may look much the same, behind the scenes it's almost a new app! Some features that are now in the iOS app are:
+首先，我们要向 Zac（[@zacwest](https://github.com/zacwest)）问好，他加入了 iOS 团队，并在过去几个月中贡献了大量代码。事实上，Zac 在此期间重写了应用的许多底层代码，因此虽然外观看起来几乎一样，但幕后几乎是一个全新的应用！iOS 应用中现在包含的一些功能有：
 
-#### Stability
+#### 稳定性
 
-Making the app reliable and eliminating bugs was a big focus. You won’t have to pull-to-refresh as often, sensors update more reliably, and editing things like actions and notifications won’t accidentally delete them.
+让应用可靠并消除错误是一个重点。您不必再频繁下拉刷新，传感器更新更可靠，编辑动作和通知等内容也不会意外删除它们。
 
-Whether it is to turn on the lights when you get home at night, or send a someone a notification that you're leaving work and how long the journey should take, we know that this is what a lot of people use the app for the most and we also know the performance has not been 100 % and that changes in recent versions of iOS seem to have made this work. There have been a huge number of changes to work around these issues (unfortunately Apple's CoreLocation framework is something of a black box), we now sanity check the location data before sending it to Home Assistant, checking if the accuracy is acceptable or if an update from a minute ago has better accuracy. We also try and get a new update when accuracy is bad. While we still use significant location changes (such as changing cell tower) to wake the app up from the background, we now automatically discard the data they provide and attempt to get a higher accuracy GPS location.
+无论是晚上回家时开灯，还是向某人发送您下班离开以及行程需要多长时间的通知，我们知道这是许多人最常使用应用的方式，我们也知道性能并非 100%，而且最近 iOS 版本的变化似乎影响了这一点。为了解决这些问题，我们进行了大量更改（不幸的是，Apple 的 CoreLocation 框架有点像个黑盒子），我们现在在将位置数据发送到 Home Assistant 之前进行合理性检查，检查精度是否可接受，或者一分钟前的更新是否具有更好的精度。当精度不佳时，我们也会尝试获取新的更新。虽然我们仍然使用重大位置变化（例如切换基站）来将应用从后台唤醒，但我们现在会自动丢弃它们提供的数据，并尝试获取精度更高的 GPS 位置。
 
-#### Empowering Notifications
+#### 更强大的通知
 
-Notifications are some of the more powerful ways you can interact with the app, and they are now even more powerful. [Camera notifications](https://companion.home-assistant.io/docs/notifications/dynamic-content) will now stream via HTTP Live Streaming (HLS) instead of the older MJPEG standard when you have the `stream` integration enabled, giving you a more live experience; camera notifications also show up in the right aspect ratio; you can add per-action URLs that should be launched for each action of a notification; relative URLs (like `/lovelace-tacos/0`) will now open within the app without kicking you out to Safari.
+通知是与应用交互的更强大的方式之一，现在它们变得更加强大。当您启用了 `stream` 集成时，[摄像头通知](https://companion.home-assistant.io/docs/notifications/dynamic-content)现在将通过 HTTP Live Streaming（HLS）而不是较旧的 MJPEG 标准进行流式传输，为您提供更实时的体验；摄像头通知还会以正确的宽高比显示；您可以为通知的每个动作添加应启动的 URL；相对 URL（如 `/lovelace-tacos/0`）现在将在应用内打开，而不会把您踢到 Safari。
 
 <p class='img'>
 <img src='/images/blog/2020-08-05-mobile-apps-new-features/ios-notification-examples.png' alt='Screenshot of new notification example triggers and service calls'></a>
-Screenshot of example triggers and service calls for notifications.
+通知的示例触发器和服务调用的截图。
 </p>
 
-#### More frequent sensor updates while using the app
+#### 使用应用时更频繁的传感器更新
 
-A lot of people have asked for the sensors to be updated more frequently. The problem we have is while the app is in the background it is asleep as part of iOS's efforts to preserve battery. However, while you're using the app it should be able to send data frequently. You can now set a desired frequency of sensor updates while you have the app open. This can be as slow as every hour or as fast as every 20 seconds! Hopefully this will be a huge improvement for people using iPads as wall-mounted kiosks.
+许多人要求更频繁地更新传感器。我们的问题是，当应用在后台时，作为 iOS 节省电池工作的一部分，它处于休眠状态。但是，当您正在使用应用时，它应该能够频繁发送数据。您现在可以在打开应用时设置所需的传感器更新频率。可以慢到每小时一次，也可以快到每 20 秒一次！希望这对使用 iPad 作为壁挂式信息亭的人来说是一个巨大的改进。
 
-#### No more duplicate integrations
+#### 不再有重复的集成
 
-Previously when you removed and reinstalled the app you would get a new `..._2` integration in Home Assistant along with a new set of sensors like `sensor.freds_iphone_2`. This was a pain! Especially for our amazing beta testers who often went through the app's onboarding process several times in a day to check for bugs (THANK YOU!). Now the app registers its unique ID with Home Assistant, this means in most cases when you reinstall or reset up the app it should just pick and use the old integration and entities.
+以前，当您删除并重新安装应用时，您会在 Home Assistant 中得到一个新的 `..._2` 集成，以及一组新的传感器，如 `sensor.freds_iphone_2`。这很麻烦！尤其是对我们出色的 beta 测试人员来说，他们经常在一天内多次经历应用的引导流程以检查错误（谢谢你们！）。现在，应用会向 Home Assistant 注册其唯一 ID，这意味着在大多数情况下，当您重新安装或重新设置应用时，它应该会直接选择并使用旧的集成和实体。
 
-#### Usability
+#### 易用性
 
-Another avenue of improvement is making things a bit easier. You’ll now find example triggers and service calls when configuring notification categories and actions within the app; theme color choices should always come through; you can adjust things like the zoom factor of the pages or how often sensors update if the app remains open; and more! You will definitely want to dig into the [releases](https://github.com/home-assistant/iOS/releases) or play around in the app’s settings.
+另一个改进方向是让事情变得更容易一些。您现在可以在应用内配置通知类别和动作时看到示例触发器和服务调用；主题颜色选择应该始终能够生效；您可以调整页面的缩放比例，或在应用保持打开时传感器更新的频率等等！您一定想深入了解[发布说明](https://github.com/home-assistant/iOS/releases)，或者在应用的设置中探索一番。
 
-#### A look ahead at iOS 14
+#### 展望 iOS 14
 
-Coming to iOS 14 is Widgets, and no doubt there’s some huge potential here. A good analogy for what they can do is to think of them as Apple Watch complications; relatively static displays that can be updated with a multitude of data. One thing we’d love is to get an idea of the information and displays you’re interested in seeing here as Widgets get built out over the next few months. Please let us know any ideas you have on [this thread](https://community.home-assistant.io/t/what-kind-of-ios-14-big-sur-widgets-would-you-like-to-see).
+iOS 14 将带来小组件，毫无疑问这里有巨大的潜力。一个很好的类比是把它们想象成 Apple Watch 的表盘复杂功能；相对静态的显示，可以用多种数据进行更新。随着小组件在未来几个月的开发，我们很希望了解您有兴趣在这里看到哪些信息和显示内容。请在[这个帖子](https://community.home-assistant.io/t/what-kind-of-ios-14-big-sur-widgets-would-you-like-to-see)中告诉我们您的任何想法。
 
-iOS 14 is also introducing [Local Push Connectivity](https://developer.apple.com/documentation/networkextension/local_push_connectivity), which adds support for push notifications on your local network that do not require a trip to the cloud. This, like Critical Alerts, requires explicit approval from Apple, but we’re hopeful about improving the experience with your boats and RVs!
+iOS 14 还引入了[本地推送连接](https://developer.apple.com/documentation/networkextension/local_push_connectivity)，它增加了对本地网络上推送通知的支持，无需经过云端。与严重警报一样，这需要 Apple 的明确批准，但我们对于改善您的船只和房车使用体验充满希望！
 
-## That's it, almost
+## 就到这里，差不多
 
-Wow, thanks for reading all the way down here! Everything you've read about wouldn't be possible without a very dedicated team of volunteers. In addition to the highlights above, we’ve also fixed a good amount of bugs and made other improvements across the board. Thanks goes to [JBassett](https://github.com/JBassett), [KBerstene](https://github.com/KBerstene), [chriss158](https://github.com/chriss158), [timmmeeeh](https://github.com/timmmeeeh), [timmoo001](https://github.com/timmoo001), [craftykoala](https://github.com/craftykoala), [jeroenseegers](https://github.com/jeroenseegers), [yoxjames](https://github.com/yoxjames), and [neopilou](https://github.com/neopilou) on the Android side and [robbiet480](https://www.github.com/robbiet480) and [zacwest](https://www.github.com/zacwest) on iOS.
+哇，感谢您一路读到这里！您所读到的一切，如果没有一个非常敬业的志愿者团队是不可能实现的。除了上面的亮点之外，我们还修复了大量错误，并在各个方面进行了其他改进。感谢 Android 方面的 [JBassett](https://github.com/JBassett)、[KBerstene](https://github.com/KBerstene)、[chriss158](https://github.com/chriss158)、[timmmeeeh](https://github.com/timmmeeeh)、[timmoo001](https://github.com/timmoo001)、[craftykoala](https://github.com/craftykoala)、[jeroenseegers](https://github.com/jeroenseegers)、[yoxjames](https://github.com/yoxjames) 和 [neopilou](https://github.com/neopilou)，以及 iOS 方面的 [robbiet480](https://www.github.com/robbiet480) 和 [zacwest](https://www.github.com/zacwest)。
 
-Two last things, firstly a reminder that you can find our complete docs for the apps on [their own site](https://companion.home-assistant.io). Secondly, as you're the kind of person that reads whole blog posts (well done again!) you might be the perfect beta tester for our apps, if you think you could help out, you can sign up for the Android app [here](https://play.google.com/apps/testing/io.homeassistant.companion.android) or the iOS app [here](https://companion.home-assistant.io/app/ios/beta).
+最后两件事：首先提醒您，您可以在[它们的专属网站](https://companion.home-assistant.io)上找到我们应用的完整文档。其次，既然您是那种会读完整篇博客文章的人（再次干得漂亮！），您可能正是我们应用的完美 beta 测试人员，如果您认为自己可以帮忙，可以在[这里](https://play.google.com/apps/testing/io.homeassistant.companion.android)注册 Android 应用，或在[这里](https://companion.home-assistant.io/app/ios/beta)注册 iOS 应用。

@@ -10,166 +10,165 @@ categories:
 - Core
 og_image: /images/blog/2018-08-0.75/components.png
 ---
-
 <a href='/integrations/#version/0.75'><img src='/images/blog/2018-08-0.75/components.png' style='border: 0;box-shadow: none;'></a>
 
-And just like that, it's August. Time is flying by. People all over the world have been busy to create this release for you. This release again a ton of cool new stuff.
+转眼间，八月已经到来。时间飞逝。世界各地的人们都在为这个版本忙碌着。这个版本又带来了大量酷炫的新功能。
 
-First, let's talk entity IDs. Entity IDs are how we identify entities in automations and scripts. They start with the domain and end with an object id, for example: `light.kitchen`. Or, if you're unlucky `light.node_2_2_abc`. With this release, it will now be possible to manage entity IDs of entities via the UI! Just as with changing the name, it requires that the integration is able to supply a unique ID for each entity.
+首先，让我们谈谈实体 ID。实体 ID 是我们在自动化和脚本中标识实体的方式。它们以域名开头，以对象 ID 结尾，例如：`light.kitchen`。或者，如果不走运的话，会是 `light.node_2_2_abc`。在这个版本中，现在可以通过 UI 管理实体的实体 ID 了！就像更改名称一样，这要求集成能够为每个实体提供唯一 ID。
 
 <p class='img'>
 <img src='/images/blog/2018-08-0.75/change-entity.png' alt='Screenshot of the user interface to change entity identifiers.'>
-Screenshot of the new user interface to change entity IDs.
+用于更改实体 ID 的新用户界面截图。
 </p>
 
-This release also includes a bunch more Tuya integrations thanks to [@huangyupeng]. And thanks to [@peternijssen] we're now also able to talk with Spider thermostats and plugs.
+感谢 [@huangyupeng]，这个版本还包含了更多 Tuya 集成。感谢 [@peternijssen]，我们现在还能与 Spider 恒温器和智能插头通信了。
 
-## New Platforms
+## 新平台
 
-- Add Tuya climate platform ([@huangyupeng] - [#15500]) ([tuya docs]) ([climate.tuya docs]) (new-platform)
-- Add Tuya fan support ([@huangyupeng] - [#15525]) ([tuya docs]) ([fan.tuya docs]) (new-platform)
-- Add Tuya cover and scene platform ([@huangyupeng] - [#15587]) ([tuya docs]) ([cover.tuya docs]) ([scene.tuya docs]) (new-platform)
-- Add support for Tahoma Smoke Sensor ([@fucm] - [#15441]) ([tahoma docs]) ([binary_sensor.tahoma docs]) (new-platform)
-- Add Brunt Cover Device ([@eavanvalkenburg] - [#15653]) ([cover.brunt docs]) (new-platform)
-- Add spider thermostat ([@peternijssen] - [#15499]) ([climate.spider docs]) (new-platform)
-- Add spider power plug component ([@peternijssen] - [#15682]) ([spider docs]) ([switch.spider docs]) (new-platform)
-- Add support for P5 FutureNow light platform ([@juhaniemi] - [#15662]) ([light.futurenow docs]) (new-platform)
-- Add Magicseaweed API support ([@jcconnell] - [#15132]) ([sensor.magicseaweed docs]) (new-platform)
-- Add a component for Sisyphus Kinetic Art Tables ([@jkeljo] - [#14472]) ([sisyphus docs]) ([light.sisyphus docs]) ([media_player.sisyphus docs]) (new-platform)
-- Add Genie Aladdin Connect cover component ([@shoejosh] - [#15699]) ([cover.aladdin_connect docs]) (new-platform)
+- 添加 Tuya 气候平台（[@huangyupeng] - [#15500]）（[tuya docs]）（[climate.tuya docs]）（new-platform）
+- 添加 Tuya 风扇支持（[@huangyupeng] - [#15525]）（[tuya docs]）（[fan.tuya docs]）（new-platform）
+- 添加 Tuya 窗帘和场景平台（[@huangyupeng] - [#15587]）（[tuya docs]）（[cover.tuya docs]）（[scene.tuya docs]）（new-platform）
+- 添加对 Tahoma 烟雾传感器的支持（[@fucm] - [#15441]）（[tahoma docs]）（[binary_sensor.tahoma docs]）（new-platform）
+- 添加 Brunt 窗帘设备（[@eavanvalkenburg] - [#15653]）（[cover.brunt docs]）（new-platform）
+- 添加 Spider 恒温器（[@peternijssen] - [#15499]）（[climate.spider docs]）（new-platform）
+- 添加 Spider 电源插头组件（[@peternijssen] - [#15682]）（[spider docs]）（[switch.spider docs]）（new-platform）
+- 添加对 P5 FutureNow 灯光平台的支持（[@juhaniemi] - [#15662]）（[light.futurenow docs]）（new-platform）
+- 添加 Magicseaweed API 支持（[@jcconnell] - [#15132]）（[sensor.magicseaweed docs]）（new-platform）
+- 添加 Sisyphus 动态艺术桌组件（[@jkeljo] - [#14472]）（[sisyphus docs]）（[light.sisyphus docs]）（[media_player.sisyphus docs]）（new-platform）
+- 添加 Genie Aladdin Connect 窗帘组件（[@shoejosh] - [#15699]）（[cover.aladdin_connect docs]）（new-platform）
 
-## Release 0.75.1 - August 4
+## 0.75.1 版本 - 8 月 4 日
 
-- Upgrade Adafruit-DHT to 1.3.3 ([@superpuffin] - [#15706]) ([sensor.dht docs])
-- Fix rfxtrx device id matching ([@Danielhiversen] - [#15819]) ([rfxtrx docs])
-- Fix custom panel and Hass.io panel ([@balloob])
+- 将 Adafruit-DHT 升级到 1.3.3（[@superpuffin] - [#15706]）（[sensor.dht docs]）
+- 修复 rfxtrx 设备 ID 匹配问题（[@Danielhiversen] - [#15819]）（[rfxtrx docs]）
+- 修复自定义面板和 Hass.io 面板（[@balloob]）
 
-## Release 0.75.2 - August 6
+## 0.75.2 版本 - 8 月 6 日
 
-- Upgrade voluptuous to 0.11.5 ([@fabaff] - [#15830])
-- Fix envisalink reconnect ([@Cinntax] - [#15832]) ([envisalink docs])
+- 将 voluptuous 升级到 0.11.5（[@fabaff] - [#15830]）
+- 修复 envisalink 重连问题（[@Cinntax] - [#15832]）（[envisalink docs]）
 
-## Release 0.75.3 - August 9
+## 0.75.3 版本 - 8 月 9 日
 
-- Fix downgrade hassio cannot get refresh_token issue ([@awarecan] - [#15874]) ([hassio docs])
+- 修复降级 hassio 后无法获取 refresh_token 的问题（[@awarecan] - [#15874]）（[hassio docs]）
 
 [#15874]: https://github.com/home-assistant/home-assistant/pull/15874
 [@awarecan]: https://github.com/awarecan
 [hassio docs]: /integrations/hassio/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议您使用上述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了此版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- Moon sensor states are now lowercase with underscores instead of spaces, allowing it to be translated in the frontend. ([@pvizeli] - [#15498]) ([sensor.moon docs]) (breaking change)
-- Insteon Mini-Remote now emit events instead of show as a binary sensor ([@teharris1] - [#15523]) ([insteon_plm docs]) ([binary_sensor.insteon_plm docs]) ([switch.insteon_plm docs]) (breaking change)
-- Simplisafe to use new API: co, fire, flood, and last_event are no longer part of the SimpliSafe alarm object in the new API and are not available in this upgrade, making this a breaking change for anyone using those. They will be added back in some fashion at a later date (probably exposed as individual sensors) ([@w1ll1am23] - [#15542]) ([alarm_control_panel.simplisafe docs]) (breaking change)
-- Smappee: The updated library shows the temperature as degrees Celsius instead of centi degrees Celsius. ([@visibilityspots] - [#15636]) ([smappee docs]) (breaking change)
+- 月亮相传感器的状态现在为小写并使用下划线代替空格，以便在前端中进行翻译。（[@pvizeli] - [#15498]）（[sensor.moon docs]）（breaking change）
+- Insteon Mini-Remote 现在发出事件，而不是显示为二进制传感器（[@teharris1] - [#15523]）（[insteon_plm docs]）（[binary_sensor.insteon_plm docs]）（[switch.insteon_plm docs]）（breaking change）
+- Simplisafe 使用新 API：在新 API 中，co、fire、flood 和 last_event 不再是 SimpliSafe 报警对象的一部分，在此升级中不可用，这对使用这些功能的用户来说是一个破坏性变更。它们将在以后的某个日期以某种方式重新添加（可能会作为独立的传感器公开）（[@w1ll1am23] - [#15542]）（[alarm_control_panel.simplisafe docs]）（breaking change）
+- Smappee：更新后的库将温度显示为摄氏度，而不是百分之一摄氏度。（[@visibilityspots] - [#15636]）（[smappee docs]）（breaking change）
 
-## Beta Fixes
+## 测试版修复
 
-- Fix Min/Max Kelvin color temp attribute for Google ([@bryanyork] - [#15697]) ([google_assistant docs]) (beta fix)
-- Only report color temp when in the correct color mode ([@Kane610] - [#15791]) ([light.deconz docs]) (beta fix)
-- Allow Nest to setup without configuration.yaml entry ([@balloob] - [#15797]) ([nest docs]) (beta fix)
+- 修复 Google 的最小/最大开尔文色温属性（[@bryanyork] - [#15697]）（[google_assistant docs]）（beta fix）
+- 仅在正确的颜色模式下报告色温（[@Kane610] - [#15791]）（[light.deconz docs]）（beta fix）
+- 允许 Nest 在没有 configuration.yaml 条目的情况下进行设置（[@balloob] - [#15797]）（[nest docs]）（beta fix）
 
-## All changes
+## 所有变更
 
-- Delay setup of waze travel time component ([@squirtbrnr] - [#15455]) ([sensor.waze_travel_time docs])
-- Bump pyarlo==0.2.0, fixes #15486 ([@lukiffer] - [#15503]) ([arlo docs])
-- Pylint 2 fixes ([@scop] - [#15487])
-- Add Tuya climate platform ([@huangyupeng] - [#15500]) ([tuya docs]) ([climate.tuya docs]) (new-platform)
-- Support latest tplink Archer D9 Firmware version / Device Scanner ([@JackNova] - [#15356]) ([device_tracker docs])
-- Customizable command timeout ([@mu4yu3] - [#15442]) ([sensor.command_line docs])
-- Add check_untyped_defs ([@andrey-git] - [#15510])
-- Remove some unused imports ([@scop] - [#15529])
-- Moon translate ([@pvizeli] - [#15498]) ([sensor.moon docs]) (breaking change)
-- More pylint 2 fixes ([@scop] - [#15516])
-- Make sure that only pypi dependencies are used ([@andrey-git] - [#15490])
-- RFC: Only use supported light properties ([@amelchio] - [#15484]) ([light docs]) ([light.mqtt docs])
-- Cleanup of HomematicIP Cloud code ([@mxworm] - [#15475]) ([homematicip_cloud docs])
-- Implement locate service for neato ([@dshokouhi] - [#15467]) ([neato docs]) ([vacuum.neato docs])
-- Make RS room thermostat discoverable ([@turbokongen] - [#15451]) ([zwave docs])
-- Add support for Tahoma Smoke Sensor ([@fucm] - [#15441]) ([tahoma docs]) ([binary_sensor.tahoma docs]) (new-platform)
-- Mini-Remote events ([@teharris1] - [#15523]) ([insteon_plm docs]) ([binary_sensor.insteon_plm docs]) ([switch.insteon_plm docs]) (breaking change)
-- Update pyatmo ([@gieljnssns] - [#15540]) ([netatmo docs])
-- Update reading when device is added ([@quthla] - [#15548]) ([sensor.bme280 docs])
-- Update config entry id in entity registry ([@balloob] - [#15531])
-- Upgrade to simplisafe-python v2 to use new SimpliSafe API ([@w1ll1am23] - [#15542]) ([alarm_control_panel.simplisafe docs]) (breaking change)
-- More pylint 2 fixes ([@scop] - [#15565])
-- Add Tuya fan support ([@huangyupeng] - [#15525]) ([tuya docs]) ([fan.tuya docs]) (new-platform)
-- fix aiohttp InvalidURL exception when fetching media player image ([@azogue] - [#15572]) ([media_player docs])
-- Allow MQTT Switch to have an optional state configuration ([@PrimusNZ] - [#15430]) ([switch.mqtt docs])
-- Add unique_id to netgear_lte sensors ([@amelchio] - [#15584]) ([netgear_lte docs]) ([sensor.netgear_lte docs])
-- Add relay addr & chan config to alarmdecoder zones ([@digiblur] - [#15242]) ([alarmdecoder docs]) ([binary_sensor.alarmdecoder docs])
-- Update pyhomematic, fixes #15054, #15190 ([@danielperna84] - [#15603]) ([homematic docs])
-- Throttle unavailability warnings for tplink light/switch ([@amelchio] - [#15591]) ([light.tplink docs]) ([switch.tplink docs])
-- Remove entity picture of Tuya entity ([@balloob] - [#15611]) ([tuya docs])
-- Upgrade mypy to 0.620 ([@scop] - [#15612])
-- Pylint cleanups ([@scop] - [#15626])
-- Add typing to homeassistant/*.py and homeassistant/util/ ([@andrey-git] - [#15569]) ([rachio docs])
-- Refresh Sonos source list on changes ([@amelchio] - [#15605]) ([media_player.sonos docs])
-- The tense is wrong ([@sherazlodhi] - [#15614])
-- Suppress error between 00:00 and 01:00 ([@starkillerOG] - [#15555]) ([sensor.buienradar docs])
-- Use async_create_task ([@balloob] - [#15633])
-- Allow system users to refresh tokens ([@balloob] - [#15574]) ([auth docs])
-- WIP: Hass.io sent token to supervisor ([@balloob] - [#15536]) ([hassio docs])
-- Fix aiohttp connection reset errors ([@pvizeli] - [#15577])
-- Add ability to set Zwave protection commandclass ([@turbokongen] - [#15390]) ([config docs])
-- Update Neato library to allow for dynamic endpoints ([@dshokouhi] - [#15639]) ([neato docs])
-- Fix typo `asayn_init` instead of `async_init` ([@wingy3181] - [#15645]) ([device_tracker.tile docs])
-- Add ipban for failed login attempt in new login flow ([@awarecan] - [#15551]) ([auth docs])
-- Add Tuya cover and scene platform ([@huangyupeng] - [#15587]) ([tuya docs]) ([cover.tuya docs]) ([scene.tuya docs]) (new-platform)
-- Update smappy library version ([@visibilityspots] - [#15636]) ([smappee docs]) (breaking change)
-- Allow changing entity ID ([@balloob] - [#15637])
-- Downgrade netatmo warning log to info ([@glpatcern] - [#15652]) ([sensor.netatmo docs])
-- Add turn_on/off service to camera ([@awarecan] - [#15051]) ([camera docs])
-- Allow defining default turn-on values for lights in the profiles file. ([@kalimaul] - [#15493]) ([light docs])
-- Added user credentials to current_user ws endpoint. ([@jeradM] - [#15558]) ([auth docs])
-- Import collections abstract base classes from collections.abc ([@scop] - [#15649]) ([google_assistant docs]) ([notify docs])
-- Auth typing improvements ([@scop] - [#15640])
-- Add spider thermostat ([@peternijssen] - [#15499]) ([climate.spider docs]) (new-platform)
-- Add Brunt Cover Device ([@eavanvalkenburg] - [#15653]) ([cover.brunt docs]) (new-platform)
-- Pylint 2 useless-return fixes ([@scop] - [#15677]) ([cloud docs]) ([mailgun docs]) ([notify docs]) ([climate.heatmiser docs]) ([fan.comfoconnect docs]) ([sensor.fritzbox_callmonitor docs]) ([sensor.modem_callerid docs])
-- Allow Nest Cam turn on/off ([@awarecan] - [#15681]) ([camera.nest docs])
-- Upgrade pylint to 2.0.1 ([@scop] - [#15683]) ([apple_tv docs]) ([light docs]) ([calendar.todoist docs]) ([media_player.bluesound docs]) ([media_player.pandora docs]) ([sensor.citybikes docs]) ([sensor.nzbget docs]) ([sensor.pyload docs])
-- Fixes a bug with showing a subset of Pollen index conditions ([@bachya] - [#15694]) ([sensor.pollen docs])
-- Add spider power plug component ([@peternijssen] - [#15682]) ([spider docs]) ([switch.spider docs]) (new-platform)
-- Add support for P5 FutureNow light platform ([@juhaniemi] - [#15662]) ([light.futurenow docs]) (new-platform)
-- Only log change to use access token warning once ([@awarecan] - [#15690]) ([http docs])
-- Add support for alarm_control_panel to MQTT Discovery. ([@rorr73] - [#15689]) ([mqtt docs]) ([alarm_control_panel.mqtt docs])
-- Add Magicseaweed API support ([@jcconnell] - [#15132]) ([sensor.magicseaweed docs]) (new-platform)
-- Upgrade pyvera to 0.2.44 ([@alanfischer] - [#15708]) ([vera docs])
-- Remove IHC XML Element from discovery data ([@dingusdk] - [#15719]) ([ihc docs]) ([binary_sensor.ihc docs]) ([light.ihc docs]) ([sensor.ihc docs]) ([switch.ihc docs])
-- Context ([@balloob] - [#15674]) ([api docs]) ([http docs]) ([light docs]) ([switch docs]) ([websocket_api docs])
-- Break up components/auth ([@awarecan] - [#15713]) ([auth docs])
-- Add a component for Sisyphus Kinetic Art Tables ([@jkeljo] - [#14472]) ([sisyphus docs]) ([light.sisyphus docs]) ([media_player.sisyphus docs]) (new-platform)
-- Command Line Sensor - json_attributes ([@alexhardwicke] - [#15679]) ([sensor.command_line docs])
-- Upgrade youtube_dl to 2018.07.21 ([@fabaff] - [#15718]) ([media_extractor docs])
-- Upgrade numpy to 1.15.0 ([@fabaff] - [#15722]) ([binary_sensor.trend docs]) ([image_processing.opencv docs])
-- Upgrade spiderpy to 1.2.0 ([@peternijssen] - [#15729]) ([spider docs])
-- Upgrade beautifulsoup4 to 4.6.1 ([@fabaff] - [#15727]) ([device_tracker docs]) ([sensor.geizhals docs]) ([sensor.scrape docs])
-- Upgrade mutagen to 1.41.0 ([@fabaff] - [#15739]) ([tts docs])
-- Upgrade sqlalchemy to 1.2.10 ([@fabaff] - [#15737]) ([sensor.sql docs])
-- Upgrade voluptuous to 0.11.3 ([@fabaff] - [#15735])
-- Upgrade youtube_dl to 2018.07.29 ([@fabaff] - [#15734]) ([media_extractor docs])
-- Upgrade pyowm to 2.9.0 ([@fabaff] - [#15736]) ([sensor.openweathermap docs]) ([weather.openweathermap docs])
-- Various updates ([@fabaff] - [#15738]) ([camera.proxy docs])
-- Denonavr version push to 0.7.5 ([@starkillerOG] - [#15743]) ([media_player.denonavr docs])
-- Make FutureNow light remember last brightness when turning on ([@juhaniemi] - [#15733]) ([light.futurenow docs])
-- Add Genie Aladdin Connect cover component ([@shoejosh] - [#15699]) ([cover.aladdin_connect docs]) (new-platform)
-- Add mvglive option to store multiple departures in attributes ([@DavidMStraub] - [#15454]) ([sensor.mvglive docs])
-- Add other wemo motion sensor identifier ([@danielfaulknor] - [#15627]) ([wemo docs])
-- Remove self type hints ([@awarecan] - [#15732]) ([fan docs]) ([climate.honeywell docs]) ([fan.dyson docs]) ([fan.insteon_local docs]) ([fan.template docs]) ([fan.wink docs]) ([fan.zha docs])
-- Fix Min/Max Kelvin color temp attribute for Google ([@bryanyork] - [#15697]) ([google_assistant docs]) (beta fix)
-- Only report color temp when in the correct color mode ([@Kane610] - [#15791]) ([light.deconz docs]) (beta fix)
-- Return True from Nest setup ([@balloob] - [#15797]) ([nest docs]) (beta fix)
+- 延迟 waze travel time 组件的设置（[@squirtbrnr] - [#15455]）（[sensor.waze_travel_time docs]）
+- 将 pyarlo 升级到 0.2.0，修复 #15486（[@lukiffer] - [#15503]）（[arlo docs]）
+- Pylint 2 修复（[@scop] - [#15487]）
+- 添加 Tuya 气候平台（[@huangyupeng] - [#15500]）（[tuya docs]）（[climate.tuya docs]）（new-platform）
+- 支持最新的 tplink Archer D9 固件版本 / 设备扫描器（[@JackNova] - [#15356]）（[device_tracker docs]）
+- 可自定义的命令超时（[@mu4yu3] - [#15442]）（[sensor.command_line docs]）
+- 添加 check_untyped_defs（[@andrey-git] - [#15510]）
+- 移除一些未使用的导入（[@scop] - [#15529]）
+- 月亮翻译（[@pvizeli] - [#15498]）（[sensor.moon docs]）（breaking change）
+- 更多 pylint 2 修复（[@scop] - [#15516]）
+- 确保仅使用 pypi 依赖（[@andrey-git] - [#15490]）
+- RFC：仅使用受支持的灯光属性（[@amelchio] - [#15484]）（[light docs]）（[light.mqtt docs]）
+- 清理 HomematicIP Cloud 代码（[@mxworm] - [#15475]）（[homematicip_cloud docs]）
+- 为 neato 实现 locate 服务（[@dshokouhi] - [#15467]）（[neato docs]）（[vacuum.neato docs]）
+- 使 RS 房间恒温器可被发现（[@turbokongen] - [#15451]）（[zwave docs]）
+- 添加对 Tahoma 烟雾传感器的支持（[@fucm] - [#15441]）（[tahoma docs]）（[binary_sensor.tahoma docs]）（new-platform）
+- Mini-Remote 事件（[@teharris1] - [#15523]）（[insteon_plm docs]）（[binary_sensor.insteon_plm docs]）（[switch.insteon_plm docs]）（breaking change）
+- 更新 pyatmo（[@gieljnssns] - [#15540]）（[netatmo docs]）
+- 添加设备时更新读数（[@quthla] - [#15548]）（[sensor.bme280 docs]）
+- 在实体注册表中更新配置条目 ID（[@balloob] - [#15531]）
+- 升级到 simplisafe-python v2 以使用新的 SimpliSafe API（[@w1ll1am23] - [#15542]）（[alarm_control_panel.simplisafe docs]）（breaking change）
+- 更多 pylint 2 修复（[@scop] - [#15565]）
+- 添加 Tuya 风扇支持（[@huangyupeng] - [#15525]）（[tuya docs]）（[fan.tuya docs]）（new-platform）
+- 修复获取媒体播放器图像时的 aiohttp InvalidURL 异常（[@azogue] - [#15572]）（[media_player docs]）
+- 允许 MQTT 开关具有可选的状态配置（[@PrimusNZ] - [#15430]）（[switch.mqtt docs]）
+- 为 netgear_lte 传感器添加 unique_id（[@amelchio] - [#15584]）（[netgear_lte docs]）（[sensor.netgear_lte docs]）
+- 为 alarmdecoder 区域添加中继地址和通道配置（[@digiblur] - [#15242]）（[alarmdecoder docs]）（[binary_sensor.alarmdecoder docs]）
+- 更新 pyhomematic，修复 #15054、#15190（[@danielperna84] - [#15603]）（[homematic docs]）
+- 对 tplink 灯光/开关的不可用警告进行节流（[@amelchio] - [#15591]）（[light.tplink docs]）（[switch.tplink docs]）
+- 移除 Tuya 实体的实体图片（[@balloob] - [#15611]）（[tuya docs]）
+- 将 mypy 升级到 0.620（[@scop] - [#15612]）
+- Pylint 清理（[@scop] - [#15626]）
+- 为 homeassistant/*.py 和 homeassistant/util/ 添加类型注解（[@andrey-git] - [#15569]）（[rachio docs]）
+- 在变更时刷新 Sonos 源列表（[@amelchio] - [#15605]）（[media_player.sonos docs]）
+- 时态有误（[@sherazlodhi] - [#15614]）
+- 抑制 00:00 到 01:00 之间的错误（[@starkillerOG] - [#15555]）（[sensor.buienradar docs]）
+- 使用 async_create_task（[@balloob] - [#15633]）
+- 允许系统用户刷新令牌（[@balloob] - [#15574]）（[auth docs]）
+- WIP：Hass.io 向 Supervisor 发送令牌（[@balloob] - [#15536]）（[hassio docs]）
+- 修复 aiohttp 连接重置错误（[@pvizeli] - [#15577]）
+- 添加设置 Zwave 保护命令类的功能（[@turbokongen] - [#15390]）（[config docs]）
+- 更新 Neato 库以支持动态端点（[@dshokouhi] - [#15639]）（[neato docs]）
+- 修复拼写错误 `asayn_init`，应为 `async_init`（[@wingy3181] - [#15645]）（[device_tracker.tile docs]）
+- 在新登录流程中为失败的登录尝试添加 ipban（[@awarecan] - [#15551]）（[auth docs]）
+- 添加 Tuya 窗帘和场景平台（[@huangyupeng] - [#15587]）（[tuya docs]）（[cover.tuya docs]）（[scene.tuya docs]）（new-platform）
+- 更新 smappy 库版本（[@visibilityspots] - [#15636]）（[smappee docs]）（breaking change）
+- 允许更改实体 ID（[@balloob] - [#15637]）
+- 将 netatmo 警告日志降级为信息级别（[@glpatcern] - [#15652]）（[sensor.netatmo docs]）
+- 为摄像头添加 turn_on/off 服务（[@awarecan] - [#15051]）（[camera docs]）
+- 允许在配置文件中为灯光定义默认开启值。（[@kalimaul] - [#15493]）（[light docs]）
+- 在 current_user ws 端点中添加了用户凭据。（[@jeradM] - [#15558]）（[auth docs]）
+- 从 collections.abc 导入 collections 抽象基类（[@scop] - [#15649]）（[google_assistant docs]）（[notify docs]）
+- 认证类型注解改进（[@scop] - [#15640]）
+- 添加 Spider 恒温器（[@peternijssen] - [#15499]）（[climate.spider docs]）（new-platform）
+- 添加 Brunt 窗帘设备（[@eavanvalkenburg] - [#15653]）（[cover.brunt docs]）（new-platform）
+- Pylint 2 无用返回值修复（[@scop] - [#15677]）（[cloud docs]）（[mailgun docs]）（[notify docs]）（[climate.heatmiser docs]）（[fan.comfoconnect docs]）（[sensor.fritzbox_callmonitor docs]）（[sensor.modem_callerid docs]）
+- 允许 Nest Cam 开启/关闭（[@awarecan] - [#15681]）（[camera.nest docs]）
+- 将 pylint 升级到 2.0.1（[@scop] - [#15683]）（[apple_tv docs]）（[light docs]）（[calendar.todoist docs]）（[media_player.bluesound docs]）（[media_player.pandora docs]）（[sensor.citybikes docs]）（[sensor.nzbget docs]）（[sensor.pyload docs]）
+- 修复显示花粉指数条件子集时的错误（[@bachya] - [#15694]）（[sensor.pollen docs]）
+- 添加 Spider 电源插头组件（[@peternijssen] - [#15682]）（[spider docs]）（[switch.spider docs]）（new-platform）
+- 添加对 P5 FutureNow 灯光平台的支持（[@juhaniemi] - [#15662]）（[light.futurenow docs]）（new-platform）
+- 仅记录一次使用访问令牌警告的变更（[@awarecan] - [#15690]）（[http docs]）
+- 为 MQTT 发现添加对 alarm_control_panel 的支持。（[@rorr73] - [#15689]）（[mqtt docs]）（[alarm_control_panel.mqtt docs]）
+- 添加 Magicseaweed API 支持（[@jcconnell] - [#15132]）（[sensor.magicseaweed docs]）（new-platform）
+- 将 pyvera 升级到 0.2.44（[@alanfischer] - [#15708]）（[vera docs]）
+- 从发现数据中移除 IHC XML 元素（[@dingusdk] - [#15719]）（[ihc docs]）（[binary_sensor.ihc docs]）（[light.ihc docs]）（[sensor.ihc docs]）（[switch.ihc docs]）
+- Context（[@balloob] - [#15674]）（[api docs]）（[http docs]）（[light docs]）（[switch docs]）（[websocket_api docs]）
+- 拆分 components/auth（[@awarecan] - [#15713]）（[auth docs]）
+- 添加 Sisyphus 动态艺术桌组件（[@jkeljo] - [#14472]）（[sisyphus docs]）（[light.sisyphus docs]）（[media_player.sisyphus docs]）（new-platform）
+- 命令行传感器 - json_attributes（[@alexhardwicke] - [#15679]）（[sensor.command_line docs]）
+- 将 youtube_dl 升级到 2018.07.21（[@fabaff] - [#15718]）（[media_extractor docs]）
+- 将 numpy 升级到 1.15.0（[@fabaff] - [#15722]）（[binary_sensor.trend docs]）（[image_processing.opencv docs]）
+- 将 spiderpy 升级到 1.2.0（[@peternijssen] - [#15729]）（[spider docs]）
+- 将 beautifulsoup4 升级到 4.6.1（[@fabaff] - [#15727]）（[device_tracker docs]）（[sensor.geizhals docs]）（[sensor.scrape docs]）
+- 将 mutagen 升级到 1.41.0（[@fabaff] - [#15739]）（[tts docs]）
+- 将 sqlalchemy 升级到 1.2.10（[@fabaff] - [#15737]）（[sensor.sql docs]）
+- 将 voluptuous 升级到 0.11.3（[@fabaff] - [#15735]）
+- 将 youtube_dl 升级到 2018.07.29（[@fabaff] - [#15734]）（[media_extractor docs]）
+- 将 pyowm 升级到 2.9.0（[@fabaff] - [#15736]）（[sensor.openweathermap docs]）（[weather.openweathermap docs]）
+- 多项更新（[@fabaff] - [#15738]）（[camera.proxy docs]）
+- 将 Denonavr 版本提升到 0.7.5（[@starkillerOG] - [#15743]）（[media_player.denonavr docs]）
+- 使 FutureNow 灯光在开启时记住上次亮度（[@juhaniemi] - [#15733]）（[light.futurenow docs]）
+- 添加 Genie Aladdin Connect 窗帘组件（[@shoejosh] - [#15699]）（[cover.aladdin_connect docs]）（new-platform）
+- 为 mvglive 添加在属性中存储多个出发信息的选项（[@DavidMStraub] - [#15454]）（[sensor.mvglive docs]）
+- 添加其他 wemo 运动传感器标识符（[@danielfaulknor] - [#15627]）（[wemo docs]）
+- 移除 self 类型提示（[@awarecan] - [#15732]）（[fan docs]）（[climate.honeywell docs]）（[fan.dyson docs]）（[fan.insteon_local docs]）（[fan.template docs]）（[fan.wink docs]）（[fan.zha docs]）
+- 修复 Google 的最小/最大开尔文色温属性（[@bryanyork] - [#15697]）（[google_assistant docs]）（beta fix）
+- 仅在正确的颜色模式下报告色温（[@Kane610] - [#15791]）（[light.deconz docs]）（beta fix）
+- 从 Nest 设置中返回 True（[@balloob] - [#15797]）（[nest docs]）（beta fix）
 
 [#14472]: https://github.com/home-assistant/home-assistant/pull/14472
 [#15051]: https://github.com/home-assistant/home-assistant/pull/15051

@@ -8,75 +8,47 @@ author_twitter: frenck
 categories: Community
 og_image: /images/blog/2020-10-01-hacktoberfest-2020/social.png
 ---
-
 <img src='/images/blog/2020-10-01-hacktoberfest-2020/social.png' class='no-shadow'>
 
-October has started, which means: [Hacktoberfest][hacktoberfest]!
+十月已经开始，这意味着：[Hacktoberfest][hacktoberfest] 来了！
 
-Hacktoberfest is a worldwide, month-long celebration of open source. An event
-open to everyone. Whether you’re a developer, student learning to code,
-documenter, designer, you can help drive the growth of open source projects,
-like Home Assistant.
+Hacktoberfest 是一项为期一个月的全球开源庆祝活动，面向所有人开放。无论你是开发者、正在学习编程的学生、文档撰写者还是设计师，你都可以帮助推动像 Home Assistant 这样的开源项目的发展。
 
-By participating in Hacktoberfest, and by contributing four GitHub pull
-requests, you will earn either a free t-shirt or, new this year, have a
-tree planted. All backgrounds and skill levels are encouraged to complete the
-Hacktoberfest challenge.
+参与 Hacktoberfest 并提交四个 GitHub 拉取请求，你将获得一件免费 T 恤，或者——今年新增的选项——种下一棵树。我们鼓励各种背景和技能水平的人完成 Hacktoberfest 挑战。
 
-Just like all other years, Home Assistant participates in Hacktoberfest.
+和往年一样，Home Assistant 也参与 Hacktoberfest。
 
-## What to work on?
+## 可以做些什么？
 
-So, you’ve decided to earn yourself that free Hacktoberfest t-shirt? Great!
-We've collected a bunch of tasks/suggestions/bugs that we'd love to get
-some help on. You can find those by filtering/searching for issues with
-the [`hacktoberfest` label][all].
+那么，你决定为自己赢得那件免费的 Hacktoberfest T 恤了吗？太好了！我们整理了许多任务/建议/缺陷，非常希望得到大家的帮助。你可以通过筛选/搜索带有 [`hacktoberfest` 标签][all] 的议题来找到它们。
 
-- **[Core Hacktoberfest issues][core]**
+- **[Core 的 Hacktoberfest 议题][core]**
   
-  For example, help us migrate
-  [unittest tests to pytest style test][testcase] functions or lend a hand with
-  using as many references as possible
-  in the [configuration flow translations][translations].
+  例如，帮助我们[将 unittest 测试迁移到 pytest 风格的测试][testcase]函数，或者在[配置流程翻译][translations]中尽可能多地使用引用。
 
-- **[Frontend Hacktoberfest issues][frontend]**
+- **[Frontend 的 Hacktoberfest 议题][frontend]**
   
-  We could use some help with [moving all `paper-dialogs` to `ha-dialogs`][paper].
+  我们需要一些帮助来[将所有 `paper-dialogs` 迁移到 `ha-dialogs`][paper]。
 
-- **[Documentation Hacktoberfest issues][docs]**
+- **[Documentation 的 Hacktoberfest 议题][docs]**
 
-  [Find and fix broken links][links] on our website or help to complete the
-  addition of the [right IoT Class to every integration][class].
+  [查找并修复我们网站上的失效链接][links]，或者帮助完成[为每个集成添加正确的 IoT Class][class]。
 
-Or view all our Hacktoberfest issues across [all Home Assistant projects][all].
+或者查看[所有 Home Assistant 项目][all]中的全部 Hacktoberfest 议题。
 
-Additionally, we recently held the [month of "What the heck?!"][wth-blog]. During
-this month a lot of suggestions and annoyances got reported by our community.
-While, those topic may not be approved as a change yet, it might be a great
-source of inspiration to contribute something the community wants. Check out
-the [WTH community forum posts][wth].
+此外，我们最近举办了["What the heck?!"月][wth-blog]。在这个月里，我们的社区报告了大量建议和不满。虽然这些议题可能尚未被批准为变更，但它们可能是贡献社区所需功能的绝佳灵感来源。请查看 [WTH 社区论坛帖子][wth]。
 
-## But, I'm not a developer?!
+## 但是，我不是开发者？！
 
-If you are not a developer, new to git, GitHub or open source in general,
-documentation can be a great way to get started. A relatively easy way to
-contribute, is by reviewing the documentation of integrations you use or are
-familiar with, checking if everything is still up to date and is free of
-spelling/grammar mistakes.
+如果你不是开发者，或者对 git、GitHub 和开源整体来说还是新手，撰写文档是一个很好的入门方式。一种相对简单的贡献方式，是审阅你正在使用或熟悉的集成的文档，检查内容是否仍然是最新的，以及是否存在拼写/语法错误。
 
-Every single documentation page on our website has a "Edit this page on GitHub",
-on the top right corner. Using that link, you can change the text on that page
-and provide a suggestion for improvement.
+我们网站上的每一个文档页面右上角都有一个"Edit this page on GitHub"链接。通过该链接，你可以修改该页面上的文本并提出改进建议。
 
-On our Community forum, there is a good, step-by-step, guide on how this works:
-[Editing the Documentation and Creating a Pull Request on GitHub][docs-how-to].
+在我们的社区论坛上，有一份很好的分步指南介绍其工作原理：[在 GitHub 上编辑文档并创建拉取请求][docs-how-to]。
 
-So, what are you waiting for? Sign-up on the [Hacktoberfest][hacktoberfest]
-website and start hacking! If you have any questions, please, drop by on our
-[Discord chat server](/join-chat). We have dedicated developer channels and
-are happy to assist you.
+那么，你还在等什么？在 [Hacktoberfest][hacktoberfest] 网站上注册并开始动手吧！如果你有任何问题，欢迎来我们的 [Discord 聊天服务器](/join-chat)。我们设有专门的开发者频道，并乐于为你提供帮助。
 
-Happy Hacktoberfest 🎉
+Hacktoberfest 快乐 🎉
 
 [all]: https://github.com/search?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Ahacktoberfest+org%3Ahome-assistant
 [brands]: https://github.com/home-assistant/brands/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3Ahacktoberfest

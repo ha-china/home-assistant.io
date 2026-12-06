@@ -1,6 +1,6 @@
 ---
-title: Voice support
-description: Test the next generation of voice in Home Assistant.
+title: 语音支持
+description: 测试 Home Assistant 中的下一代语音功能。
 ha_release: '2026.12'
 ha_domain: voice_support
 related:
@@ -10,49 +10,49 @@ related:
     title: Assist
 ---
 
-The **Voice support** {% term integration %} lets you test the next generation of voice in Home Assistant.
+**语音支持**（Voice support）{% term integration %} 集成让您可以测试 Home Assistant 中的下一代语音功能。
 
-It connects Home Assistant to the **Voice Support** app, which gives a second opinion on what your voice satellites hear:
+它将 Home Assistant 连接到 **Voice Support** 应用，该应用会对您的语音卫星设备听到的内容提供第二重判断：
 
-- **Wake word verification**: Your satellite detects its wake word on the device itself. That check has to be quick, so it is a little eager. When a satellite wakes up, Home Assistant sends the audio to the app, which checks it with a much larger model. If it was not really the wake word, for example when the television said something that sounded like "Okay Nabu", the command is dropped and nothing happens.
-- **No pause after the wake word**: You can say the wake word and your command in one go, for example "Okay Nabu, turn on the lights". Without next-generation voice, your satellite plays a wake sound, and you wait for it before you speak. With next-generation voice turned on, there is no wake sound.
-- **End of command detection**: The app also listens for when you stop talking. It is better at hearing quiet voices and children, so your commands are cut off less often.
+- **唤醒词验证**：您的卫星设备在设备本身上检测唤醒词。这一检测必须快速完成，所以它有点过于敏感。当卫星设备被唤醒时，Home Assistant 会将音频发送给该应用，由它使用一个大得多的模型进行校验。如果实际上并不是唤醒词，例如电视说出了听起来像 "Okay Nabu" 的话，该命令就会被丢弃，什么也不会发生。
+- **唤醒词后无需停顿**：您可以将唤醒词和命令连在一起说，例如 "Okay Nabu, turn on the lights"。在没有下一代语音的情况下，您的卫星设备会播放唤醒提示音，您需要等它播放完再说话。开启下一代语音后，则没有唤醒提示音。
+- **命令结束检测**：该应用还会监听您何时停止说话。它更擅长听清较小的声音和儿童的声音，因此您的命令被截断的情况会更少。
 
-Next-generation voice is a preview feature in [Home Assistant Labs](/integrations/labs/). It is still in development and may change.
+下一代语音是 [Home Assistant Labs](/integrations/labs/) 中的预览功能。它仍在开发中，可能会有所变化。
 
-## Prerequisites
+## 前提条件
 
-- A voice satellite that sends Home Assistant the audio from just before it woke up. The [Home Assistant Voice Preview Edition](/voice-pe/) needs the beta firmware for this. Refer to [Installing the beta firmware](#installing-the-beta-firmware-on-the-voice-preview-edition).
-- Wake words the app can verify. It currently verifies **Okay Nabu**, **Hey Jarvis**, and **Hey Mycroft**. Every wake word that is active on the satellite must be one of these. If a satellite also has another wake word active, for example a custom one, Home Assistant verifies none of its wake words.
+- 一个会向 Home Assistant 发送其被唤醒前那一段音频的语音卫星设备。[Home Assistant Voice Preview Edition](/voice-pe/) 需要为此安装 beta 固件。请参阅[在 Voice Preview Edition 上安装 beta 固件](#installing-the-beta-firmware-on-the-voice-preview-edition)。
+- 该应用可以验证的唤醒词。它目前可以验证 **Okay Nabu**、**Hey Jarvis** 和 **Hey Mycroft**。卫星设备上启用的每个唤醒词都必须是其中之一。如果卫星设备还启用了其他唤醒词，例如自定义唤醒词，Home Assistant 将不会验证它的任何唤醒词。
 
-Satellites and wake words that are not supported keep working exactly as they do today, without the second opinion.
+不受支持的卫星设备和唤醒词将继续完全按照今天的方式工作，没有第二重判断。
 
-### Installing the beta firmware on the Voice Preview Edition
+### 在 Voice Preview Edition 上安装 beta 固件
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and open the device page of your Voice Preview Edition.
-2. Under **Configuration**, enable the **Beta firmware** switch. It is disabled by default. Refer to [enabling an entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-   - You can recognize the switch by its test tube icon {% icon "mdi:test-tube" %}.
-3. Turn on the **Beta firmware** switch.
-   - Result: After a moment, the firmware update entity of the device offers the beta firmware.
-4. Under **Configuration**, select the firmware update entity.
-   - This entity doesn't have a name of its own, so it is listed with the name of your device. Its state is **Up-to-date** or **Update available**.
-5. Select **Update**.
+1. 前往 {% my integrations title="**设置** > **设备与服务**" %}，打开您的 Voice Preview Edition 的设备页面。
+2. 在**配置**下，启用 **Beta 固件**开关。它默认是禁用的。请参阅[启用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+   - 您可以通过它的试管图标 {% icon "mdi:test-tube" %} 识别该开关。
+3. 打开 **Beta 固件**开关。
+   - 结果：稍等片刻后，该设备的固件更新实体将提供 beta 固件。
+4. 在**配置**下，选择该固件更新实体。
+   - 这个实体没有自己的名称，因此它会以您的设备名称列出。其状态为**已是最新**或**有可用更新**。
+5. 选择**更新**。
 
-## Turning on next-generation voice
+## 开启下一代语音
 
-1. Go to {% my labs title="**Settings** > **System** > **Labs**" %}.
-2. Turn on **Next-generation voice**.
+1. 前往 {% my labs title="**设置** > **系统** > **Labs**" %}。
+2. 打开**下一代语音**。
 
-What happens next depends on how you run Home Assistant:
+接下来会发生什么取决于您运行 Home Assistant 的方式：
 
-- **Home Assistant OS**: Home Assistant installs and starts the Voice Support app and sets up the integration for you. There is nothing else to do.
-- **Home Assistant Container**: You need to run the Voice Support app yourself. Follow the steps in [Running the app in a container](#running-the-app-in-a-container).
+- **Home Assistant OS**：Home Assistant 会为您安装并启动 Voice Support 应用，并设置好集成。无需其他操作。
+- **Home Assistant Container**：您需要自己运行 Voice Support 应用。请按照[在容器中运行应用](#running-the-app-in-a-container)中的步骤操作。
 
-The first time it starts, the app downloads a speech model of about 174&nbsp;MB. Until the download has finished, wake words are checked without it.
+应用首次启动时，会下载一个约 174&nbsp;MB 的语音模型。在下载完成之前，唤醒词的检查将在没有该模型的情况下进行。
 
-## Running the app in a container
+## 在容器中运行应用
 
-If you run Home Assistant in a container, Home Assistant can't install apps for you. Run the standalone image of the app instead, on the same machine or on another one on your network.
+如果您在容器中运行 Home Assistant，Home Assistant 无法为您安装应用。请改为在同一台机器或网络中的另一台机器上运行该应用的独立镜像。
 
 ### Docker Compose
 
@@ -78,59 +78,59 @@ docker run -d \
   ghcr.io/ohf-voice/app-voice-support-standalone:latest
 ```
 
-The app listens on port `10900`. The `/data` volume keeps the downloaded speech model, so it is not downloaded again when the container is recreated.
+该应用监听端口 `10900`。`/data` 卷用于保存已下载的语音模型，这样在容器重建时就不会重新下载。
 
-Home Assistant and the app talk over unencrypted HTTP, and that traffic includes the audio from your satellites' microphones. Run the app on a trusted network, and do not expose port `10900` to the internet.
+Home Assistant 与该应用之间通过未加密的 HTTP 通信，这些流量包含来自您卫星设备麦克风的音频。请在可信的网络上运行该应用，并且不要将端口 `10900` 暴露到互联网上。
 
-With host networking, the app announces itself on your network and Home Assistant discovers it. If you cannot use host networking, publish the port instead with `-p 10900:10900` (or `ports: ["10900:10900"]` in Docker Compose) and add the integration manually.
+使用主机网络时，该应用会在您的网络上自我宣告，Home Assistant 会发现它。如果您无法使用主机网络，请改用 `-p 10900:10900`（或在 Docker Compose 中使用 `ports: ["10900:10900"]`）发布端口，并手动添加集成。
 
-### Connecting Home Assistant to the app
+### 将 Home Assistant 连接到应用
 
-Turn on **Next-generation voice** in Labs first. Until you do, Home Assistant ignores the app. If the app was already running before you turned on the feature, restart Home Assistant or add the integration manually.
+请先在 Labs 中开启**下一代语音**。在此之前，Home Assistant 会忽略该应用。如果您在开启该功能之前应用已经在运行，请重启 Home Assistant 或手动添加集成。
 
-You can connect Home Assistant to one Voice Support app. If Home Assistant discovered the app, it shows up under {% my integrations title="**Settings** > **Devices & services**" %}. Select **Add** to set it up. Otherwise, add the integration manually:
+您可以将 Home Assistant 连接到一个 Voice Support 应用。如果 Home Assistant 发现了该应用，它会显示在 {% my integrations title="**设置** > **设备与服务**" %} 下。选择**添加**来进行设置。否则，请手动添加集成：
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: The hostname or IP address of the machine running the Voice Support app.
+  description: 运行 Voice Support 应用的机器的主机名或 IP 地址。
 Port:
-  description: The port the Voice Support app listens on. The default is `10900`.
+  description: Voice Support 应用监听的端口。默认为 `10900`。
 {% endconfiguration_basic %}
 
-Keep the app up to date. If Home Assistant and the app use different protocol versions, the integration doesn't connect and asks you to update the app or Home Assistant. On Home Assistant OS, Home Assistant keeps the app it installed up to date for you.
+请保持应用为最新版本。如果 Home Assistant 和该应用使用的协议版本不同，集成将无法连接，并会要求您更新应用或 Home Assistant。在 Home Assistant OS 上，Home Assistant 会自动保持其安装的应用为最新版本。
 
-## If the app is stopped
+## 如果应用已停止
 
-Nothing stops working. Wake words are accepted without the second opinion, and Home Assistant detects the end of your command itself. This is how your satellites behave without the app.
+一切都不会停止工作。唤醒词将在没有第二重判断的情况下被接受，Home Assistant 会自行检测您命令的结束。这就是没有该应用时您的卫星设备的行为方式。
 
-## Turning off next-generation voice
+## 关闭下一代语音
 
-Turn off **Next-generation voice** in {% my labs title="**Settings** > **System** > **Labs**" %}.
+在 {% my labs title="**设置** > **系统** > **Labs**" %} 中关闭**下一代语音**。
 
-On Home Assistant OS, Home Assistant automatically removes the integration and uninstalls the Voice Support app it installed. It makes a backup of the app first.
+在 Home Assistant OS 上，Home Assistant 会自动移除集成并卸载它所安装的 Voice Support 应用。它会先为该应用创建备份。
 
-If you installed the app yourself, or run it in a container, Home Assistant leaves it in place. Remove the integration, and uninstall the app or stop its container yourself.
+如果您自己安装了该应用，或在容器中运行它，Home Assistant 会将其保留在原处。请自行移除集成，并卸载该应用或停止其容器。
 
-## Troubleshooting
+## 故障排除
 
-### The Voice Support app could not be set up
+### 无法设置 Voice Support 应用
 
-On Home Assistant OS, Home Assistant creates a repair issue when it cannot install or start the app. Check the app in {% my supervisor_store title="**Settings** > **Apps** > **Install app**" %}, then restart Home Assistant to try again.
+在 Home Assistant OS 上，当 Home Assistant 无法安装或启动该应用时，会创建一个修复问题。请在 {% my supervisor_store title="**设置** > **应用** > **安装应用**" %} 中检查该应用，然后重启 Home Assistant 再试一次。
 
-### Home Assistant cannot connect to the app
+### Home Assistant 无法连接到应用
 
-- Check that the app's container is running and that its logs show no errors.
-- Check that Home Assistant can reach the app on port `10900`, for example with `curl http://HOST:10900/info`.
-- If you published the port instead of using host networking, enter the IP address of the machine running the container, not the container's name.
+- 检查应用的容器是否正在运行，以及其日志中是否没有错误。
+- 检查 Home Assistant 是否可以通过端口 `10900` 访问该应用，例如使用 `curl http://HOST:10900/info`。
+- 如果您发布端口而不是使用主机网络，请输入运行该容器的机器的 IP 地址，而不是容器的名称。
 
-## Removing the integration
+## 移除集成
 
-Turn off **Next-generation voice** first, as described in [Turning off next-generation voice](#turning-off-next-generation-voice). On Home Assistant OS, that already removes the integration. If you remove the integration while the feature is still on, Home Assistant OS sets it up again the next time Home Assistant starts.
+请先按照[关闭下一代语音](#turning-off-next-generation-voice)中的说明关闭**下一代语音**。在 Home Assistant OS 上，这已经会移除集成。如果您在该功能仍然开启时移除集成，Home Assistant OS 会在下次 Home Assistant 启动时重新设置它。
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-On Home Assistant OS, if Home Assistant installed the Voice Support app, removing the integration also backs up and uninstalls the app.
+在 Home Assistant OS 上，如果是 Home Assistant 安装的 Voice Support 应用，移除集成时也会备份并卸载该应用。

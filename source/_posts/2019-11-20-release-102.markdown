@@ -12,62 +12,61 @@ categories:
 - Core
 og_image: /images/blog/2019-11-0.102/components.png
 ---
+Home Assistant 0.102 来了！这一版发布过程颇为波折，因为我们上周举办了年度 State of the Union 活动，占用了大量本应用于发布工作的精力。这并不意味着我们没有什么可分享的内容，只是发布说明可能没那么精致。
 
-Home Assistant 0.102 is here ! It's been quite the trip as we hosted our annual State of the Union last week, which took a lot of energy away from our release. This doesn't mean that we don't have anything to share, just that the notes might be a little less polished.
+首先，我们在阿姆斯特丹的 ING 办公室举办了 State of the Union 活动！非常精彩。你可以在 [YouTube](https://youtu.be/tc17q1Zn0Xs?t=434) 上观看回放，或者留意即将发布的博客文章，其中会总结所有公告。
 
-First, we had our State of the Union at the ING office in Amsterdam! It was great. You can watch it back [on YouTube](https://youtu.be/tc17q1Zn0Xs?t=434) or keep an eye out for the blog post coming soon that will summarize all the announcements.
+那么，有什么新内容呢？很多。
 
-Alright, so what's new? A lot.
+## Android 应用发布！
 
-## Android App released!
+在 State of the Union 活动上，我们宣布发布了官方 [Home Assistant Android 应用](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android)的首个版本。它仍在开发中，但基础版本已经可以使用了。
 
-At the State of the Union we announced that we have released the initial version of the official [Home Assistant Android app](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android). It's still a work in progress, but the basic version already works.
-
-It's been developed by [@CedrickFlocon](https://github.com/CedrickFlocon) and the source is [available on GitHub](https://github.com/home-assistant/home-assistant-android/). We've already seen some other developers step in, so that's great! Keep it coming.
+该应用由 [@CedrickFlocon](https://github.com/CedrickFlocon) 开发，源代码[已在 GitHub 上开放](https://github.com/home-assistant/home-assistant-android/)。我们已经看到一些其他开发者加入进来，这太棒了！欢迎继续参与。
 
 <!--more-->
 
-## Private Voice Assistant
+## 私有语音助手
 
-We teamed up with Stanford to tightly integrate their open, privacy-preserving virtual assistant Almond into Home Assistant. For more information, see the [separate blog post](/blog/2019/11/20/privacy-focused-voice-assistant/).
+我们与斯坦福大学合作，将他们开放且注重隐私保护的虚拟助手 Almond 深度集成到 Home Assistant 中。更多信息请参阅[单独的博客文章](/blog/2019/11/20/privacy-focused-voice-assistant/)。
 
-## Account Linking
+## 账户关联
 
-Some companies only allow us to integrate with their products via cloud APIs. These cloud APIs often use [the OAuth2 specification](https://tools.ietf.org/html/rfc6749) to link accounts. The problem with this specification is that it cannot properly handle non-public or decentralized installations.
+有些公司只允许我们通过云端 API 与他们的产品集成。这些云端 API 通常使用 [OAuth2 规范](https://tools.ietf.org/html/rfc6749)来关联账户。这个规范的问题在于，它无法正确处理非公开或去中心化的安装。
 
-So if you were to link an integration via OAuth2 before today, you would have to sign up for a developer account, configure Home Assistant and expose your instance publicly before you got to the part where you can link your account. That's not good!
+因此，如果你在今天之前通过 OAuth2 关联某个集成，你必须先注册开发者账户、配置 Home Assistant 并将你的实例公开暴露，然后才能进行账户关联。这可不太好！
 
-Home Assistant Link (formerly known as Home Assistant Cloud) is introducing a new account linking service that will be freely available for everyone – no cloud account required. With this service, Home Assistant controls the developer account, and users will just need to link their accounts.
+Home Assistant Link（前身为 Home Assistant Cloud）推出了全新的账户关联服务，所有人都可以免费使用——无需云账户。通过这项服务，Home Assistant 负责管理开发者账户，用户只需关联自己的账户即可。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/y0SECWUVR-M" frameborder="0" allowfullscreen></iframe>
 </div>
 
-The first integration to use this new service is [Somfy][somfy docs]. Manual installation is also still possible. This integration is built on top of our [new OAuth2 framework](https://developers.home-assistant.io/docs/en/config_entries_config_flow_handler.html#configuration-via-oauth2). We expect more integration developers to migrate OAuth2 integrations in the future.
+首个使用这项新服务的集成是 [Somfy][somfy docs]。手动安装也仍然可行。该集成构建在我们的[新 OAuth2 框架](https://developers.home-assistant.io/docs/en/config_entries_config_flow_handler.html#configuration-via-oauth2)之上。我们预计未来会有更多集成开发者迁移到 OAuth2 集成。
 
-## Create automations with natural language
+## 用自然语言创建自动化
 
-As an experimental feature, we have added a new way to create automations. With the help of Almond, we can transform natural language into Home Assistant automations.
+作为一项实验性功能，我们添加了一种创建自动化的新方式。借助 Almond，我们可以将自然语言转换为 Home Assistant 自动化。
 
 <p class='img'>
 <img src='/images/blog/2019-11-0.102/thingtalk-automation.png' alt='Screenshot of the create automation dialog.'></a>
-Screenshot of the create automation dialog.
+创建自动化对话框的截图。
 </p>
 
-When you click the **+** in the automation editor to add a new automation, you will see a new dialog where you can enter what you want your automation to do in natural language. Like: `Turn on the lights when I come home`. We will try to convert this into an automation. We will check if you need to specify devices or persons for this automation and ask you for them. You can then check the generated automation in the editor and save it.
+当你在自动化编辑器中点击 **+** 添加新自动化时，会看到一个新对话框，你可以在其中用自然语言输入你希望自动化执行的操作。例如：`Turn on the lights when I come home`。我们会尝试将其转换为自动化。我们会检查你是否需要为该自动化指定设备或人员，并向你询问。然后你可以在编辑器中检查生成的自动化并保存。
 
-Be advised that not all devices are supported yet, and that Almond needs more training for better responses. Check the Almond part for how you can help make Almond better.
+请注意，目前并非所有设备都受支持，而且 Almond 需要更多训练才能提供更好的响应。请查看 Almond 部分，了解你如何帮助改进 Almond。
 
-## Scene editor
+## 场景编辑器
 
 <p class='img'>
 <img src='/images/docs/scenes/editor.png' alt='Screenshot of the scene editor.'></a>
-Screenshot of the scene editor.
+场景编辑器的截图。
 </p>
 
-We're also introducing a [scene editor](/docs/scene/editor/). With the scene editor you can easily store the states of devices in a scene. You simply select the devices (and/or entities if you are in advanced mode) you want to include in your scene and set the states to how you would like them when the scene activates.
+我们还推出了[场景编辑器](/docs/scene/editor/)。借助场景编辑器，你可以轻松地将设备的状态保存到场景中。你只需选择要包含在场景中的设备（如果处于高级模式，还可以选择实体），并将状态设置为你希望场景激活时的样子。
 
-To use the scene editor your scene config should be in the file `scenes.yaml` in your config directory and included in `configuration.yaml`. Every scene should have a unique id for the editor to work.
+要使用场景编辑器，你的场景配置应位于配置目录中的 `scenes.yaml` 文件内，并包含在 `configuration.yaml` 中。每个场景都必须有唯一的 id，编辑器才能正常工作。
 
 ```yaml
 # scenes.yaml
@@ -81,34 +80,34 @@ To use the scene editor your scene config should be in the file `scenes.yaml` in
       brightness: 200
 ```
 
-Then update your `configuration.yaml` to look like this:
+然后更新你的 `configuration.yaml`，使其如下所示：
 
 ```yaml
 # Configuration.yaml example
 scene: !include scenes.yaml
 ```
 
-## In other news
+## 其他消息
 
-Andrew learned Swift and created a new mini-app for Mac:
+Andrew 学习了 Swift，并为 Mac 创建了一个新的迷你应用：
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Using my new found Swift skills I created a tiny Mac menu bar app to control switches on <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> <a href="https://t.co/N7wl2gXd2O">https://t.co/N7wl2gXd2O</a><br>Saves me reaching behind the printer for the awkward power button.<br>Consider it alpha, I&#39;ve got a lot to learn on both swift and HA! <a href="https://t.co/o6Wm7Le5nm">pic.twitter.com/o6Wm7Le5nm</a></p>&mdash; Andrew Jackson (@AndrewCodeChimp) <a href="https://twitter.com/AndrewCodeChimp/status/1196377630070755328?ref_src=twsrc%5Etfw">November 18, 2019</a>
 </blockquote>
 
-Our Android app is not the only new app on the block. [@tuanha2000vn](https://github.com/tuanha2000vn) has released [Hasskit](https://github.com/tuanha2000vn/hasskit/), a new app built with Flutter that can be used on both Android and iOS.
+我们的 Android 应用并不是唯一的新应用。[@tuanha2000vn](https://github.com/tuanha2000vn) 发布了 [Hasskit](https://github.com/tuanha2000vn/hasskit/)，这是一款使用 Flutter 构建的新应用，可同时用于 Android 和 iOS。
 
-And finally, Brad posted a video on [Reddit](https://www.reddit.com/r/homeassistant/comments/dz1qsi/picture_elements_are_so_fun_i_made_a_bad_video/) showing his amazing usage of picture elements in Lovelace. Check it out:
+最后，Brad 在 [Reddit](https://www.reddit.com/r/homeassistant/comments/dz1qsi/picture_elements_are_so_fun_i_made_a_bad_video/) 上发布了一段视频，展示了他对 Lovelace 中图片元素的精彩运用。快去看看吧：
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SqIMUSegjrs" frameborder="0" allowfullscreen></iframe>
 </div>
 
-Users of Xiaomi Vacuum cleaners can now use this great custom Lovelace card:
+小米扫地机器人的用户现在可以使用这款出色的自定义 Lovelace 卡片了：
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Wow 😲<br><br>This custom card for Xiaomi vacuum cleaners allows you to exactly tell what part of the house your vacuum cleaner has to clean 👏<a href="https://t.co/NJtrRLKvDZ">https://t.co/NJtrRLKvDZ</a> <a href="https://t.co/iNOOwt5Wxd">pic.twitter.com/iNOOwt5Wxd</a></p>&mdash; Home Assistant (@home_assistant) <a href="https://twitter.com/home_assistant/status/1192889842440507392?ref_src=twsrc%5Etfw">November 8, 2019</a>
 </blockquote>
 
-## New Integrations
+## 新集成
 
 - Add Unifi Led ([@florisvdk] - [#27475]) ([unifiled docs]) (new-integration)
 - Almond integration ([@balloob] - [#28282]) ([almond docs]) (new-integration)
@@ -117,7 +116,7 @@ Users of Xiaomi Vacuum cleaners can now use this great custom Lovelace card:
 - Add azure servicebus notify service ([@hfurubotten] - [#27566]) ([azure_service_bus docs]) (new-integration)
 - Add pcal9535a integration ([@Shulyaka] - [#26563]) ([pcal9535a docs]) (new-integration)
 
-## New Platforms
+## 新平台
 
 - Add Huawei LTE mobile data switch support ([@scop] - [#28188]) ([huawei_lte docs]) (new-platform)
 - Add support for Xiaomi Air Quality Monitor (cgllc.airmonitor.b1) ([@fwestenberg] - [#27735]) ([xiaomi_miio docs]) (new-platform)
@@ -126,19 +125,19 @@ Users of Xiaomi Vacuum cleaners can now use this great custom Lovelace card:
 - Add override switch for juicenet ([@jesserockz] - [#28049]) ([juicenet docs]) (new-platform)
 - Add SST/TTS support over NC ([@pvizeli] - [#28527]) ([cloud docs]) ([stt docs]) (new-platform)
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- **Huawei LTE** - Configuration has been consolidated below `huawei_lte`. Device tracker no longer uses known_devices.yaml but entity registry. - ([@scop] - [#26675]) ([huawei_lte docs])
+- **Huawei LTE** - 配置已整合到 `huawei_lte` 之下。设备跟踪器不再使用 known_devices.yaml，而是使用实体注册表。- ([@scop] - [#26675]) ([huawei_lte docs])
 
-  Example configuration yaml:
+  配置 yaml 示例：
 
   ```yaml
   huawei_lte:
@@ -147,24 +146,24 @@ Experiencing issues introduced by this release? Please report them in our [issue
       password: something
   ```
 
-- **Ikea Tradfri** - This removes the battery sensor that was created for the signal repeater. The sensor would never have a state, and after some inspection, it does not look like that device present any valuable metrics. - ([@ludeeus] - [#28181]) ([tradfri docs])
+- **Ikea Tradfri** - 此变更移除了为信号中继器创建的电池传感器。该传感器永远不会有状态，经过一些检查后，该设备似乎也不提供任何有价值的指标。- ([@ludeeus] - [#28181]) ([tradfri docs])
 
-- **UPNP/IGD** - All UPNP/IGD sensors are now in one device. You have to remove and re-add the integration to get rid of the previous devices. ([@escoand] - [#27517]) ([upnp docs])
+- **UPNP/IGD** - 所有 UPNP/IGD 传感器现在合并到一个设备中。你必须移除并重新添加该集成，才能清除之前的设备。([@escoand] - [#27517]) ([upnp docs])
 
-- **PS4** - State `off` is now State `standby`. Affects user defined scripts, automations, etc. ([@ktnrg45] - [#28261]) ([ps4 docs])
+- **PS4** - 状态 `off` 现在改为状态 `standby`。这会影响用户定义的脚本、自动化等。([@ktnrg45] - [#28261]) ([ps4 docs])
 
-- **SSDP** - `ssdp` in manifest.json has changed; it is now a list of dicts, and as we now match using the UPnP device description fields directly, `device_type` has to be renamed to `deviceType`. No included integrations use it at the moment, nor are they broken by this change. If any custom integrations are using it, they need to adjust accordingly. ([@scop] - [#28285]) ([ssdp docs])
+- **SSDP** - manifest.json 中的 `ssdp` 已更改；它现在是一个字典列表，并且由于我们现在直接使用 UPnP 设备描述字段进行匹配，`device_type` 必须重命名为 `deviceType`。目前没有内置集成使用它，也没有集成因此变更而损坏。如果有任何自定义集成正在使用它，则需要相应地进行调整。([@scop] - [#28285]) ([ssdp docs])
 
-- **HomematicIP Cloud** - The attribute naming between Homematic IP `HmIP-BSM` (light) and `HmIP-FSM/HmIP-PSM` (switch) was different and in case of light not correct. The attributes for `HmIP-BSM` have been renamed:
+- **HomematicIP Cloud** - Homematic IP `HmIP-BSM`（灯）和 `HmIP-FSM/HmIP-PSM`（开关）之间的属性命名不一致，而且灯的属性命名不正确。`HmIP-BSM` 的属性已重命名：
 
   - energy_counter_kwh --> today_energy_kwh
   - power_consumption --> current_power_w
 
-  Please check your automations, scripts, scenes, etc., if you are using the old attributes in templates, and replace them with the new ones. - ([@SukramJ] - [#28271]) ([homematicip_cloud docs])
+  如果你在模板中使用了旧属性，请检查你的自动化、脚本、场景等，并将其替换为新属性。- ([@SukramJ] - [#28271]) ([homematicip_cloud docs])
 
-- **Plugwise** - Detection of a legacy Anna (firmware 1.8.x) is no longer automatic: owners of a legacy Anna have to provide info in configuration.yaml, the last line. This change was needed to be able to fix issue #26520. - ([@bouwew] - [#28237]) ([plugwise docs])
+- **Plugwise** - 不再自动检测旧版 Anna（固件 1.8.x）：旧版 Anna 的所有者必须在 configuration.yaml 的最后一行提供信息。此变更是修复 issue #26520 所必需的。- ([@bouwew] - [#28237]) ([plugwise docs])
 
-  Example configuration yaml:
+  配置 yaml 示例：
 
   ```yaml
   climate:
@@ -175,20 +174,20 @@ Experiencing issues introduced by this release? Please report them in our [issue
       legacy_anna: true
   ```
 
-- **Android TV** - The `source` and `sources_list` attributes for Fire TV devices will use friendly app names instead of app IDs (e.g., "Netflix" instead of "com.netflix.ninja"). If you are using these attributes in automations, sensors, etc., you will need to update them.
+- **Android TV** - Fire TV 设备的 `source` 和 `sources_list` 属性将使用友好的应用名称而不是应用 ID（例如，"Netflix" 而不是 "com.netflix.ninja"）。如果你在自动化、传感器等中使用这些属性，则需要更新它们。
 
-  - If you are currently checking that the `source` attribute of a Fire TV device is a particular app ID, you have two options:
-    - Check the `app_id` attribute instead
-    - Replace that app ID with the friendly name for the app.
-  - If you are currently checking the `sources_list` attribute, then you will need to check for friendly app names instead of app IDs.
+  - 如果你当前在检查 Fire TV 设备的 `source` 属性是否为某个特定的应用 ID，你有两个选择：
+    - 改为检查 `app_id` 属性
+    - 将该应用 ID 替换为应用的友好名称。
+  - 如果你当前在检查 `sources_list` 属性，则需要改为检查友好的应用名称而不是应用 ID。
 
-  You can still use app IDs for the media_player.select_source service. - ([@JeffLIrion] - [#28417]) ([androidtv docs])
+  你仍然可以在 media_player.select_source 服务中使用应用 ID。- ([@JeffLIrion] - [#28417]) ([androidtv docs])
 
-- **Homekit** - Thermostats supported by the Homekit Controller component were reporting "off" for the running status when the HVAC was powered on but not actively heating or cooling. This `hvac_action` attribute will now properly return "idle" instead of off. Any logic that tests for the `hvac_action` condition of `off` will need to change to `idle`. There is no change to any other states. - ([@GaryOkie] - [#28625]) ([homekit_controller docs])
+- **Homekit** - 当 HVAC 已通电但未主动制热或制冷时，Homekit Controller 组件支持的恒温器在运行状态上会报告 "off"。此 `hvac_action` 属性现在将正确返回 "idle" 而不是 off。任何测试 `hvac_action` 条件是否为 `off` 的逻辑都需要更改为 `idle`。其他状态没有变化。- ([@GaryOkie] - [#28625]) ([homekit_controller docs])
 
-- **OpenALPR local** - The "alp_bin" option has been corrected to "alpr_bin" as is outlined in the documentation. Users should check their config and update if necessary. ([@HexF] - [#28746]) ([openalpr_local docs])
+- **OpenALPR local** - "alp_bin" 选项已按照文档中的说明更正为 "alpr_bin"。用户应检查其配置并在必要时更新。([@HexF] - [#28746]) ([openalpr_local docs])
 
-## Beta Fixes
+## Beta 修复
 
 - Bump ZHA quirks to 0.0.28 ([@dmulcahey] - [#28750]) ([zha docs]) (beta fix)
 - Updated frontend to 20191114.0 ([@bramkragten] - [#28768]) ([frontend docs]) (beta fix)
@@ -262,7 +261,7 @@ Experiencing issues introduced by this release? Please report them in our [issue
 [netatmo docs]: /integrations/netatmo/
 [plex docs]: /integrations/plex/
 
-## All changes
+## 所有变更
 
 - Cover all possible values for venstar operation_mode ([@iamtpage] - [#27949]) ([venstar docs])
 - Add onvif local datetime support ([@djpremier] - [#26656]) ([onvif docs])
@@ -382,124 +381,124 @@ Experiencing issues introduced by this release? Please report them in our [issue
 - Align attribute naming between light and switch for HomematicIP Cloud ([@SukramJ] - [#28271]) ([homematicip_cloud docs]) (breaking change)
 - Enable transition time for HmIP-BSL - HomematicIP Cloud ([@SukramJ] - [#28201]) ([homematicip_cloud docs])
 - Speech to Text component ([@pvizeli] - [#28434]) ([demo docs]) ([stt docs]) (new-integration)
-- Add switches (on/off zones) to geniushub ([@castaway] - [#28182]) ([geniushub docs]) (new-platform)
-- Cleanup Device Registry on Z-Wave Node Removal ([@cgarwood] - [#28240]) ([zwave docs])
-- Support Huawei LTE SSDP discovery ([@scop] - [#28214]) ([huawei_lte docs])
-- Fire an event when nzbget download completes ([@chriscla] - [#27763]) ([nzbget docs])
-- Add heating_type for ViCare integration ([@crazyfx1] - [#27296]) ([vicare docs])
-- Bump version for asuswrt to 1.1.22 ([@kennedyshead] - [#28322]) ([asuswrt docs])
-- Add config endpoint for scene ([@bramkragten] - [#28429]) ([config docs]) ([homeassistant docs]) (new-platform)
-- Update ephember library version ([@ttroy50] - [#28507]) ([ephember docs])
-- Checking state before actually sending a new state change. Some projectors return ERR if you try to turn off a projector that's already off. ([@mflage] - [#28529]) ([pjlink docs])
-- rate is a separate word ([@balloob] - [#28535]) ([demo docs]) ([stt docs])
-- Update Plugwise ([@bouwew] - [#28237]) ([plugwise docs]) (breaking change)
-- Improve scene.create service ([@Santobert] - [#28533]) ([homeassistant docs])
-- Reduce test requirements duplication, sync flake8 and related ([@scop] - [#28538])
-- Avoid drawing image_processing font text inside the bow line ([@snowzach] - [#27796]) ([image_processing docs])
-- Add override switch for juicenet ([@jesserockz] - [#28049]) ([juicenet docs]) (new-platform)
-- Move imports in samsungtv component ([@Quentame] - [#27775]) ([samsungtv docs])
-- Try fix tests ([@pvizeli] - [#28470])
-- Add additional support over NC ([@pvizeli] - [#28527]) ([cloud docs]) ([stt docs]) (new-platform)
-- Bump pytile and re-order imports ([@bachya] - [#28570]) ([tile docs])
-- Update nextbus stop tag to accept strings ([@Grodesh] - [#27765]) ([nextbus docs])
-- Bump adb-shell to 0.0.8 ([@JeffLIrion] - [#28582])
-- Fix Doods error when detection labels are specified in list form ([@snowzach] - [#28574]) ([doods docs])
-- Upgrade youtube_dl to 2019.11.05 ([@BKPepe] - [#28578]) ([media_extractor docs])
-- Reset states when connection to MPC-HC is lost ([@temeteke] - [#27541]) ([mpchc docs])
-- Add mqtt temp_low/high_template in SCHEMA_BASE ([@kevinkk525] - [#28257]) ([mqtt docs])
-- Add Netatmo camera services ([@ssenart] - [#27970]) ([netatmo docs])
-- Fix token sent to Almond Web ([@balloob] - [#28584]) ([almond docs])
-- Update to latest Somfy changes ([@balloob] - [#28207]) ([somfy docs])
-- Always run flake8 through pre-commit, and with doctests ([@scop] - [#28490])
-- Handle exceptions from PyViCare library ([@oischinger] - [#28536]) ([vicare docs])
-- Add WLED integration ([@frenck] - [#28542]) ([wled docs]) (new-integration)
-- update to latest integration library version ([@exxamalte] - [#28597]) ([geonetnz_quakes docs])
-- Upgrade greeneye_monitor to 1.0.1 ([@jkeljo] - [#28600]) ([greeneye_monitor docs])
-- Add device actions to vacuum ([@balloob] - [#28554]) ([device_automation docs]) ([vacuum docs])
-- Add device action to fan ([@balloob] - [#28550]) ([device_automation docs]) ([fan docs])
-- Add lock device triggers ([@balloob] - [#28547]) ([device_automation docs]) ([lock docs])
-- Add fan device trigger ([@balloob] - [#28545]) ([device_automation docs]) ([fan docs])
-- Fix simple typo: unhasable -> unhashable ([@timgates42] - [#28605])
-- Add device triggers to vacuum ([@balloob] - [#28548]) ([automation docs]) ([device_automation docs]) ([vacuum docs])
-- Fix demo TTS ([@bramkragten] - [#28608]) ([demo docs])
-- Add climate device actions ([@balloob] - [#28552]) ([climate docs]) ([device_automation docs])
-- Add azure servicebus notify service ([@hfurubotten] - [#27566]) ([azure_service_bus docs]) (new-integration)
-- Add climate device triggers ([@balloob] - [#28544]) ([automation docs]) ([climate docs]) ([device_automation docs]) ([homekit docs])
-- Add fan device condition ([@balloob] - [#28549]) ([device_automation docs]) ([fan docs])
-- Add vacuum device conditions ([@balloob] - [#28551]) ([device_automation docs]) ([vacuum docs])
-- Add cool mode to HomematicIP climate ([@SukramJ] - [#28525]) ([homematicip_cloud docs])
-- Add device conditions to climate ([@balloob] - [#28553]) ([device_automation docs])
-- Add support for conversation ID ([@balloob] - [#28620]) ([almond docs]) ([conversation docs])
-- Match ALARM in NUT UPS status message ([@bwarden] - [#28591]) ([nut docs])
-- Use friendly app names for Fire TV sources ([@JeffLIrion] - [#28417]) ([androidtv docs]) (breaking change)
-- Add Huawei LTE device registry support ([@scop] - [#28594]) ([huawei_lte docs])
-- Fix generic_thermostat too_hot/too_cold ([@akasma74] - [#27860]) ([generic_thermostat docs])
-- Add switch platform to WLED integration ([@frenck] - [#28606]) ([wled docs]) (new-platform)
-- Add TT WS API ([@balloob] - [#28599]) ([cloud docs]) ([websocket_api docs])
-- Add turn_on/off to tfiac ([@fredrike] - [#27712]) ([tfiac docs])
-- Fix issue with multiple Netatmo home coach devices ([@cgtobi] - [#28407]) ([netatmo docs])
-- Add attribution and onboarding commands to conversation and Almond ([@bramkragten] - [#28621]) ([almond docs]) ([conversation docs])
-- Updated frontend to 20191108.0 ([@bramkragten] - [#28638]) ([frontend docs])
-- Bump ZHA quirks version ([@dmulcahey] - [#28636]) ([zha docs])
-- Move imports in xiaomi_miio ([@Misiu] - [#27773]) ([xiaomi_miio docs])
-- Added support for multiple SAJ solar inverters ([@fredericvl] - [#28612]) ([saj docs])
-- Add support for Heat Mode detection for ecobee Heat Pumps ([@arigit] - [#28273]) ([ecobee docs])
-- Fix unhandled exception when Swisscom Internet Box is not responsive ([@LeoCal] - [#28618]) ([swisscom docs])
-- Add pcal9535a integration ([@Shulyaka] - [#26563]) ([pcal9535a docs]) (new-integration)
-- Add bluesound speaker group attribute ([@bluestripe] - [#28142]) ([bluesound docs])
-- Fix xiaomi vacuum tests ([@MartinHjelmare] - [#28658])
-- Add sensor platform to WLED integration ([@frenck] - [#28632]) ([wled docs]) (new-platform)
-- Upgrade bimmer_connected to 0.6.2 ([@gerard33] - [#28651]) ([bmw_connected_drive docs])
-- verisure autolock service ([@persandstrom] - [#27366]) ([verisure docs])
-- Skip updating idle Plex clients ([@jjlawren] - [#28664]) ([plex docs])
-- Hue: store current sensor entities by bridge ([@bramkragten] - [#28679]) ([hue docs])
-- #28645: Bump up zm-py to 0.4.0 ([@rohankapoorcom] - [#28681]) ([zoneminder docs])
-- Add codeowner for lutron integration ([@JonGilmore] - [#28682]) ([lutron docs])
-- Add xiaomi_miio chuangmi.plug.hmi206 ([@rytilahti] - [#28688]) ([xiaomi_miio docs])
-- Add Lutron hybrid keypad raise/lower buttons ([@kevineriklee] - [#28674]) ([lutron docs])
-- Allow icons to be masked ([@bramkragten] - [#28692]) ([frontend docs])
-- fix typo in comments ([@basnijholt] - [#28694])
-- Add config flow tests for OwnTracks ([@Quentame] - [#28644]) ([owntracks docs])
-- Update Homekit climate.py to remap current mode ([@GaryOkie] - [#28625]) ([homekit_controller docs]) (breaking change)
-- Bump up ZHA dependencies. ([@Adminiuga] - [#28711]) ([zha docs])
-- Ensure SimpliSafe alarm control panels can return from being offline ([@bachya] - [#28710]) ([simplisafe docs])
-- Bump plexapi to 3.3.0 ([@jjlawren] - [#28709]) ([plex docs])
-- Update binary_sensor.py ([@effelle] - [#28707]) ([mqtt docs])
-- Allow preset boost for Homematic IP Cloud power switches ([@SukramJ] - [#28713]) ([homematicip_cloud docs])
-- Upgrade discogs_client to 2.2.2 ([@fabaff] - [#28723]) ([discogs docs])
-- Fix Here Travel Time unable to find entity on startup ([@eifinger] - [#27237]) ([here_travel_time docs])
-- Use library method for season number ([@jjlawren] - [#28708]) ([plex docs])
-- Remove choice word when Almond has choices ([@balloob] - [#28725]) ([almond docs])
-- ESPHome fix missing state in certain circumstances ([@OttoWinter] - [#28729]) ([esphome docs])
-- Set up Almond Web to connect to HA ([@balloob] - [#28603]) ([almond docs])
-- version bump pypoint ([@fredrike] - [#28737]) ([point docs])
-- Upgrade async_upnp_client==0.14.12 ([@StevenLooman] - [#28733]) ([dlna_dmr docs]) ([upnp docs])
-- Add device classes to weather sensors. ([@davet2001] - [#28512])
-- Upgrade psutil to 5.6.5 ([@fabaff] - [#28717]) ([systemmonitor docs])
-- Travis and tox config improvements ([@scop] - [#28667])
-- Correct openalpr_local config option name ([@HexF] - [#28746]) ([openalpr_local docs]) (breaking change)
-- Bump ZHA quirks to 0.0.28 ([@dmulcahey] - [#28750]) ([zha docs]) (beta fix)
-- Updated frontend to 20191114.0 ([@bramkragten] - [#28768]) ([frontend docs]) (beta fix)
-- Fix account link version check ([@balloob] - [#28770]) ([cloud docs]) (beta fix)
-- Fix amazon dependency conflicts ([@bbrendon] - [#28217]) ([amazon_polly docs]) ([aws docs]) (beta fix)
-- Change unique id for SAJ sensor based on device SN ([@fredericvl] - [#28663]) ([saj docs]) (breaking change) (beta fix)
-- Fix changing venstar operation_mode ([@iamtpage] - [#28754]) ([venstar docs]) (beta fix)
-- Fix Repetier integration entity indexing ([@MTrab] - [#28766]) ([repetier docs]) (beta fix)
-- Fix HomematicIP Cloud Alarm Control Panel support for basic mode ([@SukramJ] - [#28778]) ([homematicip_cloud docs]) (beta fix)
-- Fix Swisscom empty response received ([@LeoCal] - [#28782]) ([swisscom docs]) (beta fix)
-- Fix broken postnl sensor ([@peternijssen] - [#28794]) (beta fix)
-- Updated frontend to 20191115.0 ([@bramkragten] - [#28797]) ([frontend docs]) (beta fix)
-- Fix Comfoconnect errors during startup ([@michaelarnauts] - [#28802]) ([comfoconnect docs]) (beta fix)
-- Fix miio air quality sensor ([@valkjsaaa] - [#28828]) ([xiaomi_miio docs]) (beta fix)
-- Update pyatmo to 3.0.1 ([@cgtobi] - [#28829]) ([netatmo docs]) (beta fix)
-- Updated frontend to 20191118.0 ([@bramkragten] - [#28852]) ([frontend docs]) (beta fix)
-- Fix documentation URL in failed platform config check ([@frenck] - [#28814]) (beta fix)
-- Fix Synology camera whitelist ([@h4de5] - [#28822]) ([synology docs]) (beta fix)
-- Fix setting colors while reproducing a lights state ([@Santobert] - [#28871]) ([light docs]) (beta fix)
-- Updated frontend to 20191119.0 ([@bramkragten] - [#28875]) ([frontend docs]) (beta fix)
-- Updated frontend to 20191119.1 ([@bramkragten] - [#28881]) ([frontend docs]) (beta fix)
-- Updated frontend to 20191119.2 ([@bramkragten] - [#28896]) ([frontend docs]) (beta fix)
-- Fix Almond onboarding url when using cloud ([@bramkragten] - [#28908]) ([almond docs]) (beta fix)
+- 为 geniushub 添加开关（开/关地理位置区域）（[@castaway] - [#28182]）（[geniushub docs]）（新平台）
+- 在移除 Z-Wave 节点时清理设备注册表（[@cgarwood] - [#28240]）（[zwave docs]）
+- 支持 Huawei LTE SSDP 发现（[@scop] - [#28214]）（[huawei_lte docs]）
+- 当 nzbget 下载完成时触发事件（[@chriscla] - [#27763]）（[nzbget docs]）
+- 为 ViCare 集成添加 heating_type（[@crazyfx1] - [#27296]）（[vicare docs]）
+- 将 asuswrt 版本升级到 1.1.22（[@kennedyshead] - [#28322]）（[asuswrt docs]）
+- 为场景添加配置端点（[@bramkragten] - [#28429]）（[config docs]）（[homeassistant docs]）（新平台）
+- 更新 ephember 库版本（[@ttroy50] - [#28507]）（[ephember docs]）
+- 在实际发送新的状态更改之前先检查状态。某些投影仪在您尝试关闭已经关闭的投影仪时会返回 ERR。（[@mflage] - [#28529]）（[pjlink docs]）
+- rate 是一个单独的词（[@balloob] - [#28535]）（[demo docs]）（[stt docs]）
+- 更新 Plugwise（[@bouwew] - [#28237]）（[plugwise docs]）（重大变更）
+- 改进 scene.create 服务（[@Santobert] - [#28533]）（[homeassistant docs]）
+- 减少测试需求的重复，同步 flake8 及相关配置（[@scop] - [#28538]）
+- 避免在弓形线内绘制 image_processing 字体文本（[@snowzach] - [#27796]）（[image_processing docs]）
+- 为 juicenet 添加覆盖开关（[@jesserockz] - [#28049]）（[juicenet docs]）（新平台）
+- 移动 samsungtv 组件中的导入（[@Quentame] - [#27775]）（[samsungtv docs]）
+- 尝试修复测试（[@pvizeli] - [#28470]）
+- 通过 NC 添加额外支持（[@pvizeli] - [#28527]）（[cloud docs]）（[stt docs]）（新平台）
+- 升级 pytile 并重新排序导入（[@bachya] - [#28570]）（[tile docs]）
+- 更新 nextbus 站点标签以接受字符串（[@Grodesh] - [#27765]）（[nextbus docs]）
+- 将 adb-shell 升级到 0.0.8（[@JeffLIrion] - [#28582]）
+- 修复以列表形式指定检测标签时 Doods 的错误（[@snowzach] - [#28574]）（[doods docs]）
+- 将 youtube_dl 升级到 2019.11.05（[@BKPepe] - [#28578]）（[media_extractor docs]）
+- 当与 MPC-HC 的连接丢失时重置状态（[@temeteke] - [#27541]）（[mpchc docs]）
+- 在 SCHEMA_BASE 中添加 mqtt temp_low/high_template（[@kevinkk525] - [#28257]）（[mqtt docs]）
+- 添加 Netatmo 摄像头服务（[@ssenart] - [#27970]）（[netatmo docs]）
+- 修复发送到 Almond Web 的令牌（[@balloob] - [#28584]）（[almond docs]）
+- 更新至最新的 Somfy 变更（[@balloob] - [#28207]）（[somfy docs]）
+- 始终通过 pre-commit 运行 flake8，并带有 doctests（[@scop] - [#28490]）
+- 处理来自 PyViCare 库的异常（[@oischinger] - [#28536]）（[vicare docs]）
+- 添加 WLED 集成（[@frenck] - [#28542]）（[wled docs]）（新集成）
+- 更新至最新的集成库版本（[@exxamalte] - [#28597]）（[geonetnz_quakes docs]）
+- 将 greeneye_monitor 升级到 1.0.1（[@jkeljo] - [#28600]）（[greeneye_monitor docs]）
+- 为吸尘器添加设备动作（[@balloob] - [#28554]）（[device_automation docs]）（[vacuum docs]）
+- 为风扇添加设备动作（[@balloob] - [#28550]）（[device_automation docs]）（[fan docs]）
+- 添加锁设备触发器（[@balloob] - [#28547]）（[device_automation docs]）（[lock docs]）
+- 添加风扇设备触发器（[@balloob] - [#28545]）（[device_automation docs]）（[fan docs]）
+- 修复简单的拼写错误：unhasable -> unhashable（[@timgates42] - [#28605]）
+- 为吸尘器添加设备触发器（[@balloob] - [#28548]）（[automation docs]）（[device_automation docs]）（[vacuum docs]）
+- 修复演示 TTS（[@bramkragten] - [#28608]）（[demo docs]）
+- 添加空调设备动作（[@balloob] - [#28552]）（[climate docs]）（[device_automation docs]）
+- 添加 Azure 服务总线通知服务（[@hfurubotten] - [#27566]）（[azure_service_bus docs]）（新集成）
+- 添加空调设备触发器（[@balloob] - [#28544]）（[automation docs]）（[climate docs]）（[device_automation docs]）（[homekit docs]）
+- 添加风扇设备条件（[@balloob] - [#28549]）（[device_automation docs]）（[fan docs]）
+- 添加吸尘器设备条件（[@balloob] - [#28551]）（[device_automation docs]）（[vacuum docs]）
+- 为 HomematicIP 空调添加制冷模式（[@SukramJ] - [#28525]）（[homematicip_cloud docs]）
+- 为空调添加设备条件（[@balloob] - [#28553]）（[device_automation docs]）
+- 添加对会话 ID 的支持（[@balloob] - [#28620]）（[almond docs]）（[conversation docs]）
+- 在 NUT UPS 状态消息中匹配 ALARM（[@bwarden] - [#28591]）（[nut docs]）
+- 为 Fire TV 源使用友好的应用名称（[@JeffLIrion] - [#28417]）（[androidtv docs]）（重大变更）
+- 添加 Huawei LTE 设备注册表支持（[@scop] - [#28594]）（[huawei_lte docs]）
+- 修复 generic_thermostat 的 too_hot/too_cold（[@akasma74] - [#27860]）（[generic_thermostat docs]）
+- 为 WLED 集成添加开关平台（[@frenck] - [#28606]）（[wled docs]）（新平台）
+- 添加 TT WebSocket API（[@balloob] - [#28599]）（[cloud docs]）（[websocket_api docs]）
+- 为 tfiac 添加 turn_on/off（[@fredrike] - [#27712]）（[tfiac docs]）
+- 修复多个 Netatmo home coach 设备的问题（[@cgtobi] - [#28407]）（[netatmo docs]）
+- 为 conversation 和 Almond 添加归属信息和入门命令（[@bramkragten] - [#28621]）（[almond docs]）（[conversation docs]）
+- 将前端更新到 20191108.0（[@bramkragten] - [#28638]）（[frontend docs]）
+- 升级 ZHA quirks 版本（[@dmulcahey] - [#28636]）（[zha docs]）
+- 移动 xiaomi_miio 中的导入（[@Misiu] - [#27773]）（[xiaomi_miio docs]）
+- 添加对多个 SAJ 太阳能逆变器的支持（[@fredericvl] - [#28612]）（[saj docs]）
+- 为 ecobee 热泵添加制热模式检测支持（[@arigit] - [#28273]）（[ecobee docs]）
+- 修复 Swisscom Internet Box 无响应时未处理的异常（[@LeoCal] - [#28618]）（[swisscom docs]）
+- 添加 pcal9535a 集成（[@Shulyaka] - [#26563]）（[pcal9535a docs]）（新集成）
+- 添加 bluesound 扬声器组属性（[@bluestripe] - [#28142]）（[bluesound docs]）
+- 修复小米吸尘器测试（[@MartinHjelmare] - [#28658]）
+- 为 WLED 集成添加传感器平台（[@frenck] - [#28632]）（[wled docs]）（新平台）
+- 将 bimmer_connected 升级到 0.6.2（[@gerard33] - [#28651]）（[bmw_connected_drive docs]）
+- verisure 自动上锁服务（[@persandstrom] - [#27366]）（[verisure docs]）
+- 跳过更新空闲的 Plex 客户端（[@jjlawren] - [#28664]）（[plex docs]）
+- Hue：按网桥存储当前传感器实体（[@bramkragten] - [#28679]）（[hue docs]）
+- #28645：将 zm-py 升级到 0.4.0（[@rohankapoorcom] - [#28681]）（[zoneminder docs]）
+- 为 lutron 集成添加代码所有者（[@JonGilmore] - [#28682]）（[lutron docs]）
+- 添加 xiaomi_miio chuangmi.plug.hmi206（[@rytilahti] - [#28688]）（[xiaomi_miio docs]）
+- 添加 Lutron 混合键盘升起/降低按钮（[@kevineriklee] - [#28674]）（[lutron docs]）
+- 允许图标被遮罩（[@bramkragten] - [#28692]）（[frontend docs]）
+- 修复注释中的拼写错误（[@basnijholt] - [#28694]）
+- 为 OwnTracks 添加配置流程测试（[@Quentame] - [#28644]）（[owntracks docs]）
+- 更新 Homekit climate.py 以重新映射当前模式（[@GaryOkie] - [#28625]）（[homekit_controller docs]）（重大变更）
+- 升级 ZHA 依赖项。（[@Adminiuga] - [#28711]）（[zha docs]）
+- 确保 SimpliSafe 报警控制面板可以从离线状态恢复（[@bachya] - [#28710]）（[simplisafe docs]）
+- 将 plexapi 升级到 3.3.0（[@jjlawren] - [#28709]）（[plex docs]）
+- 更新 binary_sensor.py（[@effelle] - [#28707]）（[mqtt docs]）
+- 允许 Homematic IP Cloud 电源开关使用预设加速模式（[@SukramJ] - [#28713]）（[homematicip_cloud docs]）
+- 将 discogs_client 升级到 2.2.2（[@fabaff] - [#28723]）（[discogs docs]）
+- 修复 Here Travel Time 在启动时无法找到实体的问题（[@eifinger] - [#27237]）（[here_travel_time docs]）
+- 使用库方法获取季数（[@jjlawren] - [#28708]）（[plex docs]）
+- 当 Almond 有选项时移除选择词（[@balloob] - [#28725]）（[almond docs]）
+- ESPHome 修复某些情况下缺失的状态（[@OttoWinter] - [#28729]）（[esphome docs]）
+- 设置 Almond Web 以连接到 HA（[@balloob] - [#28603]）（[almond docs]）
+- 版本升级 pypoint（[@fredrike] - [#28737]）（[point docs]）
+- 升级 async_upnp_client==0.14.12（[@StevenLooman] - [#28733]）（[dlna_dmr docs]）（[upnp docs]）
+- 为天气传感器添加设备类别。（[@davet2001] - [#28512]）
+- 将 psutil 升级到 5.6.5（[@fabaff] - [#28717]）（[systemmonitor docs]）
+- Travis 和 tox 配置改进（[@scop] - [#28667]）
+- 更正 openalpr_local 配置选项名称（[@HexF] - [#28746]）（[openalpr_local docs]）（重大变更）
+- 将 ZHA quirks 升级到 0.0.28（[@dmulcahey] - [#28750]）（[zha docs]）（测试版修复）
+- 将前端更新到 20191114.0（[@bramkragten] - [#28768]）（[frontend docs]）（测试版修复）
+- 修复账户链接版本检查（[@balloob] - [#28770]）（[cloud docs]）（测试版修复）
+- 修复 Amazon 依赖冲突（[@bbrendon] - [#28217]）（[amazon_polly docs]）（[aws docs]）（测试版修复）
+- 基于设备 SN 更改 SAJ 传感器的唯一 ID（[@fredericvl] - [#28663]）（[saj docs]）（重大变更）（测试版修复）
+- 修复更改 venstar operation_mode 的问题（[@iamtpage] - [#28754]）（[venstar docs]）（测试版修复）
+- 修复 Repetier 集成实体索引（[@MTrab] - [#28766]）（[repetier docs]）（测试版修复）
+- 修复 HomematicIP Cloud 报警控制面板对基本模式的支持（[@SukramJ] - [#28778]）（[homematicip_cloud docs]）（测试版修复）
+- 修复 Swisscom 收到空响应的问题（[@LeoCal] - [#28782]）（[swisscom docs]）（测试版修复）
+- 修复损坏的 postnl 传感器（[@peternijssen] - [#28794]）（测试版修复）
+- 将前端更新到 20191115.0（[@bramkragten] - [#28797]）（[frontend docs]）（测试版修复）
+- 修复 Comfoconnect 启动期间的错误（[@michaelarnauts] - [#28802]）（[comfoconnect docs]）（测试版修复）
+- 修复 miio 空气质量传感器（[@valkjsaaa] - [#28828]）（[xiaomi_miio docs]）（测试版修复）
+- 将 pyatmo 更新到 3.0.1（[@cgtobi] - [#28829]）（[netatmo docs]）（测试版修复）
+- 将前端更新到 20191118.0（[@bramkragten] - [#28852]）（[frontend docs]）（测试版修复）
+- 修复平台配置检查失败时的文档 URL（[@frenck] - [#28814]）（测试版修复）
+- 修复 Synology 摄像头白名单（[@h4de5] - [#28822]）（[synology docs]）（测试版修复）
+- 修复在重现灯光状态时设置颜色的问题（[@Santobert] - [#28871]）（[light docs]）（测试版修复）
+- 将前端更新到 20191119.0（[@bramkragten] - [#28875]）（[frontend docs]）（测试版修复）
+- 将前端更新到 20191119.1（[@bramkragten] - [#28881]）（[frontend docs]）（测试版修复）
+- 将前端更新到 20191119.2（[@bramkragten] - [#28896]）（[frontend docs]）（测试版修复）
+- 修复使用云时 Almond 入门 URL 的问题（[@bramkragten] - [#28908]）（[almond docs]）（测试版修复）
 
 [#26563]: https://github.com/home-assistant/home-assistant/pull/26563
 [#26656]: https://github.com/home-assistant/home-assistant/pull/26656

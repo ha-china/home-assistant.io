@@ -12,64 +12,40 @@ categories:
 - Core
 og_image: /images/blog/2019-12-0.103/components.png
 ---
-
 <a href='/integrations/#version/0.103'><img src='/images/blog/2019-12-0.103/components.png' style='border: 0;box-shadow: none;'></a>
 
-Here it is! Home Assistant 0.103 is released, which is the last major release
-for this year. For the final stretch of this year, we've focussed on
-cleaning things up. This release contains many things that were still
-in progress (e.g., due to Hacktoberfest), lots of bugfixes; mainly
-things that help to improve the stability and experience of Home Assistant.
+它来了！Home Assistant 0.103 发布了，这是今年的最后一个大版本。在今年的最后阶段，我们专注于清理工作。这个版本包含了许多仍在进行中的内容（例如，由于 Hacktoberfest），以及大量的错误修复；主要是帮助提升 Home Assistant 稳定性和使用体验的内容。
 
-We wish you happy holidays! As always, we skip a release cycle at the end
-of the year, making this the final, major release of 2019. This gives all of
-us time to enjoy the holidays with our families as well.
-The first release of 2020, will be on 15 January.
+祝大家节日快乐！一如既往，我们在年末会跳过一个发布周期，因此这是 2019 年的最后一个大版本。这让我们所有人都有时间与家人共度假期。
+2020 年的第一个版本将于 1 月 15 日发布。
 
-Furthermore, we'd like to take the opportunity to thank all of our contributors,
-no matter how small or big the contribution; code, documentation,
-issue reporting, beta testing, supporters in our
-[forum](https://community.home-assistant.io) and [chat](/join-chat).
-We salute and thank you and wish you the best for the new decade,
-as we are entering 2020! ❤️
+此外，我们想借此机会感谢所有的贡献者，无论贡献大小；无论是代码、文档、问题报告、测试，还是我们[论坛](https://community.home-assistant.io)和[聊天](/join-chat)中的支持者。
+我们向你们致敬并表示感谢，祝愿你们在新的一年里一切顺利，我们即将迈入 2020 年！❤️
 
-Cheers!
+干杯！
 
-## Service's have been moved to their respective integration namespaces
+## 服务已迁移至各自集成的命名空间
 
-For 0.103, an extensive cleanup has been taken place around the names of the
-services. We realize this affects many users; therefore, we made sure all these
-changes are in this release.
-This change was driven by [@raman325], who did an excellent job of completing
-this in time for 0.103.
+在 0.103 中，我们对服务名称进行了大规模清理。我们意识到这会影响许多用户；因此，我们确保所有这些更改都包含在这个版本中。
+这一更改由 [@raman325] 推动，他出色地赶在 0.103 之前完成了这项工作。
 
-We used to have services that were placed inside other domains,
-which wasn't always the case, and therefore inconsistent.
-So, for example, the service to add an item to Todoist was actually a service
-call under the `calendar` domain: `calendar.todoist_new_task`.
+过去，有些服务被放在其他域中，这并不总是如此，因此造成了不一致。
+例如，向 Todoist 添加项目的服务实际上是 `calendar` 域下的一个服务调用：`calendar.todoist_new_task`。
 
-This release, all services that were not placed correctly, are moved into their
-respective integration domain. So, for the above example of
-`calendar.todoist_new_task`, has been renamed to `todoist.new_task`.
+在这个版本中，所有放置位置不正确的服务都被移到了各自集成的域中。因此，上面 `calendar.todoist_new_task` 的例子已被重命名为 `todoist.new_task`。
 
-We hope this brings a more streamlined experience to the use of services,
-for now, and in the future. For a complete list of old vs. new service names,
-a table as been added to the release notes, [below](#updated-service-names).
+我们希望这能为服务的使用带来更流畅的体验，无论是现在还是将来。有关新旧服务名称的完整列表，发布说明中[下方](#updated-service-names)添加了一个表格。
 
-## Moving imports of Python packages
+## 迁移 Python 包的导入
 
-Internally, Home Assistant uses a lot of Python packages, that our integrations
-are using. In the past weeks, the locations where all those imports take
-place, was changed. This does not directly resonate with your system
-and is mainly an internal cleanup.
+在内部，Home Assistant 使用了大量 Python 包，我们的集成也在使用它们。在过去几周里，所有这些导入发生的位置发生了变化。这不会直接影响你的系统，主要是内部清理。
 
-A big shout out to the following contributors that together are responsible
-for making **hundreds** of contributions the past weeks to help us out:
+特别感谢以下贡献者，他们在过去几周共同完成了**数百**次贡献来帮助我们：
 
 [@Bouni], [@briglx], [@djpremier], [@exxamalte], [@javicalle], [@Michsior14],
 [@Misiu], [@mnigbur], [@Quentame], [@springstan], [@thaohtp], [@tulindo]
 
-Thank you so much!
+非常感谢！
 
 [@briglx]: https://github.com/briglx
 [@djpremier]: https://github.com/djpremier
@@ -78,70 +54,60 @@ Thank you so much!
 [@mnigbur]: https://github.com/mnigbur
 [@thaohtp]: https://github.com/thaohtp
 
-## Python 3.6 support is deprecated
+## Python 3.6 支持已被弃用
 
-Since version 0.101, support for Python 3.6 has been deprecated. We are
-currently working on Python 3.8 support, which is expected soon.
+自 0.101 版本以来，对 Python 3.6 的支持已被弃用。我们目前正在开发 Python 3.8 支持，预计很快就会推出。
 
-Therefore, this release marks the last release, which supports Python 3.6.
+因此，这个版本是最后一个支持 Python 3.6 的版本。
 
-If you haven't upgraded your system to Python 3.7 yet, it is recommended to
-do so, to ensure you can keep using Home Assistant in the future.
+如果你还没有将系统升级到 Python 3.7，建议尽快升级，以确保将来能够继续使用 Home Assistant。
 
-If you are using Docker or Hass.io, you don't have to worry about this, since
-we provide a matching and working Python version for you.
+如果你使用的是 Docker 或 Hass.io，则无需担心这一点，因为我们为你提供了匹配且可正常工作的 Python 版本。
 
-## Frenck Joins Nabu Casa
+## Frenck 加入 Nabu Casa
 
-As announced during the [State of the Union 2019](https://www.home-assistant.io/blog/2019/11/22/state-of-the-union/),
-Frenck has joined Nabu Casa.
+正如在 [State of the Union 2019](https://www.home-assistant.io/blog/2019/11/22/state-of-the-union/) 中宣布的那样，Frenck 已加入 Nabu Casa。
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Today marks the first day of my full time open-source adventure! 🥳 Heading into my office this morning, full of energy and lots thankfulness for this opportunity! I feel blessed to be able to work on <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> for <a href="https://twitter.com/NabuCasa?ref_src=twsrc%5Etfw">@NabuCasa</a> 🙏 <a href="https://t.co/mjkMYeCNaz">pic.twitter.com/mjkMYeCNaz</a></p>&mdash; Franck Nijhof (@Frenck) <a href="https://twitter.com/Frenck/status/1201411126224998400?ref_src=twsrc%5Etfw">December 2, 2019</a>
 </blockquote>
 
-## Frontend
+## 前端
 
-We gave some love and attention to the automation editor,
-fixing some bugs and adding some useful features.
+我们为自动化编辑器投入了一些关爱和关注，修复了一些错误并添加了一些实用的功能。
 
-### Natural language improvements
+### 自然语言改进
 
-We add area support for automations that you create with natural language,
-and we try to pick the right area or device for you if you mentioned the name.
+我们为使用自然语言创建的自动化添加了区域支持，并且当你提到名称时，我们会尝试为你选择正确的区域或设备。
 
-So you can now say: "Turn the lights on in the living room", and it adds all
-the light devices of your living room to the automation.
-By clicking `Choose individual devices`, you can add or remove devices.
+所以你现在可以说："打开客厅的灯"，它会把客厅所有的灯具设备添加到自动化中。
+点击 `Choose individual devices`，你可以添加或移除设备。
 
 <p class='img'>
 <img src='/images/blog/2019-12-0.103/natural-language-area.png' alt='Screenshot of the result of the above query'></a>
-Screenshot of the result of the above query.
+上述查询结果的截图。
 </p>
 
-### YAML support
+### YAML 支持
 
-You can now edit every individual trigger, condition or action as YAML.
-This makes it possible even to do very complicated automations in the
-automation editor and allows you to copy parts of your automation quickly.
+你现在可以将每个单独的触发器、条件或动作编辑为 YAML。
+这使得即使在自动化编辑器中也能创建非常复杂的自动化，并允许你快速复制自动化的一部分。
 
 <p class='img'>
 <img src='/images/blog/2019-12-0.103/automation-yaml.png' alt='Screenshot of the automation YAML editor'></a>
-Screenshot of the automation YAML editor.
+自动化 YAML 编辑器的截图。
 </p>
 
-### Rearrange actions
+### 重新排列动作
 
-We also added the ability to rearrange your actions, so you don't have to start
-all over when you want to add a delay between 2 service calls.
-Talking about the service call action, that has now an entity picker
-to help you search for the right one.
+我们还添加了重新排列动作的功能，这样当你想在 2 个服务调用之间添加延迟时，就不必从头开始。
+说到服务调用动作，它现在有一个实体选择器，帮助你搜索正确的实体。
 
 <p class='img'>
 <img src='/images/blog/2019-12-0.103/automation-actions.png' alt='Screenshot of automation actions'></a>
-Screenshot of automation actions.
+自动化动作的截图。
 </p>
 
-## In other news
+## 其他新闻
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Looking for a present for the holidays? T-shirts with our rainbow logo are now available in our online store. 🌈<br><br>EU: <a href="https://t.co/KiTDuOFgG2">https://t.co/KiTDuOFgG2</a><br>US: <a href="https://t.co/OdtILXBoDh">https://t.co/OdtILXBoDh</a> <a href="https://t.co/BG5mDWhwYN">pic.twitter.com/BG5mDWhwYN</a></p>&mdash; Home Assistant (@home_assistant) <a href="https://twitter.com/home_assistant/status/1202652848703574018?ref_src=twsrc%5Etfw">December 5, 2019</a>
 </blockquote>
@@ -152,9 +118,9 @@ Screenshot of automation actions.
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Home Assistant: Controlling Addressable LEDs like any other light! (WLED integration) <a href="https://t.co/bJJMkZbdn9">https://t.co/bJJMkZbdn9</a> <a href="https://twitter.com/home_assistant?ref_src=twsrc%5Etfw">@home_assistant</a> <a href="https://twitter.com/Frenck?ref_src=twsrc%5Etfw">@Frenck</a> <a href="https://twitter.com/hashtag/homeassistant?src=hash&amp;ref_src=twsrc%5Etfw">#homeassistant</a> <a href="https://twitter.com/hashtag/wled?src=hash&amp;ref_src=twsrc%5Etfw">#wled</a> <a href="https://twitter.com/hashtag/ws2812b?src=hash&amp;ref_src=twsrc%5Etfw">#ws2812b</a> <a href="https://twitter.com/hashtag/tutorial?src=hash&amp;ref_src=twsrc%5Etfw">#tutorial</a> <a href="https://twitter.com/hashtag/howto?src=hash&amp;ref_src=twsrc%5Etfw">#howto</a></p>&mdash; Intermit.Tech (@IntermitTech) <a href="https://twitter.com/IntermitTech/status/1198936195948011521?ref_src=twsrc%5Etfw">November 25, 2019</a>
 </blockquote>
 
-## New Integrations
+## 新集成
 
-The following integrations are added in this release:
+此版本添加了以下集成：
 
 - Add support for Hisense AEH-W4A1 wifi module (AC remote control) ([@bannhead] - [#28641]) ([hisense_aehw4a1 docs]) (new-integration)
 - GeoNet NZ Volcanic Alert Level sensor ([@exxamalte] - [#26901]) ([geonetnz_volcano docs]) (new-integration)
@@ -166,9 +132,9 @@ The following integrations are added in this release:
 - Dsmr reader ([@depl0y] - [#28701]) ([dsmr_reader docs]) ([fleetgo docs]) ([openhardwaremonitor docs]) (new-integration)
 - Add ATEN PE component for ATEN eco PDUs ([@mtdcr] - [#27960]) ([aten_pe docs]) (new-integration)
 
-## New Platforms
+## 新平台
 
-The following platforms have been added to existing integrations:
+以下平台已添加到现有集成中：
 
 - Add support for SimpliSafe locks ([@bachya] - [#28672]) ([simplisafe docs]) (new-platform)
 - Add fan support to lutron_caseta ([@djj211] - [#29033]) ([lutron_caseta docs]) (new-platform)
@@ -176,16 +142,16 @@ The following platforms have been added to existing integrations:
 - Add Huawei LTE binary sensor support, mobile connection sensor ([@scop] - [#28226]) ([huawei_lte docs]) (new-platform)
 - Broadlink remote ([@felipediel] - [#26528]) ([broadlink docs]) (new-platform)
 
-## Backward-incompatible changes
+## 不向后兼容的更改
 
-If you are an existing user, make sure to read the this section **before** upgrading,
-this helps you understand the changes and avoids having issues during an upgrade.
+如果你是现有用户，请确保在升级**之前**阅读本节，
+这有助于你了解这些更改，并避免在升级过程中出现问题。
 
-### Updated Service Names
+### 更新的服务名称
 
-All services for use in Home Assistant are moved to their integration naming space.
+Home Assistant 中使用的所有服务都已迁移到其集成的命名空间。
 
-**The list below shows service calls and platforms which have been moved to their own integrations** - [@raman325]
+**下面的列表显示了已迁移到各自集成的服务调用和平台** - [@raman325]
 
 - **Local File**: `camera.local_file_update_file_path` -> `local_file.update_file_path` ([#28890])
 - **Elk-M1 Controller**: `alarm_control_panel.elkm1_*` -> `elkm1.*` ([#29128])
@@ -208,7 +174,7 @@ All services for use in Home Assistant are moved to their integration naming spa
 - **Blackbird**: `media_player.blackbird_set_all_zones` -> `blackbird.set_all_zones` ([#29112])
 - **Bluesound**: `media_player.bluesound_*` -> `bluesound.*` ([#29111])
 - **Channels**: `media_player.channels_*` -> `channels.*` ([#29139])
-- **Epson**: `media_player.epson_select_cmode` -> `epson.select_cmode` ([#29113])
+- **Epson**: `media_player.epson_select_cmode` -> `epson.select_cmode` ([#29113])
 - **Monoprice**: `media_player.monoprice_*` -> `monoprice.*` ([#29099])
 - **Songpal**: `media_player.songpal_set_sound_setting` -> `songpal.set_sound_setting` ([#29143])
 - **Soundtouch**: `media_player.soundtouch_*` -> `soundtouch.*` ([#29140])
@@ -217,20 +183,20 @@ All services for use in Home Assistant are moved to their integration naming spa
 - **Xiaomi Miio**: `*.xiaomi_*` -> `xiaomi_miio.*` ([#29134])
 - **Yamaha**: `media_player.yamaha_*` -> `yamaha.*` ([#29142])
 
-### Other backward-incompatible changes
+### 其他不向后兼容的更改
 
-- **Mobile App** - Loading the Mobile App no longer causes the Cloud integration to be loaded. If you relied on this, add `cloud:` to your configuration.yaml. - ([@balloob] - [#29373]) ([mobile_app docs])
-- **Samsung TV** - The behavior for next and previous track commands for Samsung TVs has changed. Before the change, the Samsung TV integration reacted to the two above commands sending the KEY_FF and KEY_REWIND commands. While watching TV programs, those two commands do nothing. After the change, the entity sends the KEY_CHUP and KEY_CHDOWN commands instead, thus allowing the user to change the channel using the media player standard Lovelace interface. The user doesn't need to change anything in the configuration. - ([@tulindo] - [#28213]) ([samsungtv docs])
-- **Wake on LAN** - The configuration key `mac_address:` was renamed to `mac:` to be in sync with the service. ([@fabaff] - [#28830]) ([wake_on_lan docs])
-- **PulseAudio Loopback Switch** - The default port was incorrectly set to 4712, however, the official documentation states that the default port is 4713. Therefore, the port has been changed and all previously configured switches now need to listen to port 4713. - ([@springstan] - [#28857]) ([pulseaudio_loopback docs])
-- **Z-Wave** - This changes the primary command class for z-wave thermostats in discovery schemas from `COMMAND_CLASS_THERMOSTAT_SETPOINT` to `COMMAND_CLASS_THERMOSTAT_MODE`. This will cause a typical dual setpoint thermostat to be correctly represented as a single entity. - ([@oandrew] - [#27040]) ([zwave docs])
-- **Transmission** - Added host field to `add_torrent` service in order to support multiple Transmission instances. ([@engrbm87] - [#28653]) ([transmission docs])
-- **Opentherm Gateway** - Adds device support. This change breaks enabled `sensor` and `binary_sensor` entities, which are now disabled by default and can be re-enabled through the Devices panel. It also breaks `entity_id` of the climate entity in some configurations. The `entity_id` is now based on the `gateway_id` rather than the configured `name` to guarantee uniqueness. - ([@mvn23] - [#28722]) ([opentherm_gw docs])
-- **Intent** - If you use the built-in intents for shopping list, cover or light, you need to add `intent:` to your `configuration.yaml`. - ([@balloob] - [#29280]) ([conversation docs]) ([cover docs]) ([light docs]) ([shopping_list docs])
-- **Emulated Hue** - As previous `entityid` were not Hue compliant, `emulated_hue_ids.json` will need to be cleared out and devices re-discovered and configured in Alexa / Google Home. This is a necessary growing pain to move the integration forward in a Hue-compliant fashion. - ([@NobleKangaroo] - [#28317]) ([emulated_hue docs])
-- **Miflora** - Values for an unresponsive device aren't reported any more as if they were valid, so it's possible to send an alert. - ([@ferbar] - [#29276]) ([miflora docs])
+- **Mobile App** - 加载 Mobile App 不再导致 Cloud 集成被加载。如果你依赖此行为，请在你的 configuration.yaml 中添加 `cloud:`。 - ([@balloob] - [#29373]) ([mobile_app docs])
+- **Samsung TV** - Samsung 电视的下一首和上一曲命令的行为已更改。在更改之前，Samsung TV 集成对上述两个命令的反应是发送 KEY_FF 和 KEY_REWIND 命令。在观看电视节目时，这两个命令不起作用。更改之后，实体改为发送 KEY_CHUP 和 KEY_CHDOWN 命令，从而允许用户使用媒体播放器标准的 Lovelace 界面切换频道。用户无需在配置中更改任何内容。 - ([@tulindo] - [#28213]) ([samsungtv docs])
+- **Wake on LAN** - 配置键 `mac_address:` 已重命名为 `mac:`，以与服务保持一致。([@fabaff] - [#28830]) ([wake_on_lan docs])
+- **PulseAudio Loopback Switch** - 默认端口被错误地设置为 4712，然而官方文档指出默认端口是 4713。因此，端口已更改，所有先前配置的开关现在需要监听端口 4713。 - ([@springstan] - [#28857]) ([pulseaudio_loopback docs])
+- **Z-Wave** - 这将发现模式中 z-wave 温控器的主命令类从 `COMMAND_CLASS_THERMOSTAT_SETPOINT` 更改为 `COMMAND_CLASS_THERMOSTAT_MODE`。这将使典型的双设定点温控器被正确地表示为单个实体。 - ([@oandrew] - [#27040]) ([zwave docs])
+- **Transmission** - 在 `add_torrent` 服务中添加了 host 字段，以支持多个 Transmission 实例。([@engrbm87] - [#28653]) ([transmission docs])
+- **Opentherm Gateway** - 添加设备支持。此更改会破坏已启用的 `sensor` 和 `binary_sensor` 实体，它们现在默认被禁用，可以通过设备面板重新启用。在某些配置中，它还会破坏气候实体的 `entity_id`。`entity_id` 现在基于 `gateway_id` 而不是配置的 `name`，以保证唯一性。 - ([@mvn23] - [#28722]) ([opentherm_gw docs])
+- **Intent** - 如果你使用购物清单、窗帘或灯的内置意图，你需要在 `configuration.yaml` 中添加 `intent:`。 - ([@balloob] - [#29280]) ([conversation docs]) ([cover docs]) ([light docs]) ([shopping_list docs])
+- **Emulated Hue** - 由于之前的 `entityid` 不符合 Hue 规范，`emulated_hue_ids.json` 需要被清除，并在 Alexa / Google Home 中重新发现和配置设备。这是以符合 Hue 规范的方式推进该集成的必要成长之痛。 - ([@NobleKangaroo] - [#28317]) ([emulated_hue docs])
+- **Miflora** - 无响应设备的值不再被当作有效值上报，因此可以发送警报。 - ([@ferbar] - [#29276]) ([miflora docs])
 
-  Example configuration YAML:
+  配置 YAML 示例：
 
   ```yaml
   - id: plant_unreachable
@@ -243,8 +209,8 @@ All services for use in Home Assistant are moved to their integration naming spa
     action:
   ```
 
-- **Entity ID** - It is no longer possible to target all entities by not passing both `entity_id` and `area_id` to your service data. This feature was previously deprecated and has been printing warnings. The correct way to target all entities is to set `entity_id: all` - ([@balloob] - [#29178])
-- **Heatmiser Thermostat** - The Heatmiser integration has been updated to the latest version of the heatmiserV3 library, meaning less code inside HA, and more leverage on the library. The current version of the Heatmiser integration went out of date with the introduction of voluptuous. This has now been fixed, but it breaks the old config syntax slightly. See the updated docs for the new config format. - ([@andylockran] - [#29006]) ([heatmiser docs])
+- **Entity ID** - 不再可能通过在服务数据中不传递 `entity_id` 和 `area_id` 来定位所有实体。此功能之前已被弃用并一直在打印警告。定位所有实体的正确方法是设置 `entity_id: all` - ([@balloob] - [#29178])
+- **Heatmiser Thermostat** - Heatmiser 集成已更新到最新版本的 heatmiserV3 库，这意味着 HA 内部的代码更少，更多地利用该库。当前版本的 Heatmiser 集成在引入 voluptuous 后已经过时。现在这个问题已经修复，但它稍微破坏了旧的配置语法。请参阅更新后的文档以了解新的配置格式。 - ([@andylockran] - [#29006]) ([heatmiser docs])
 
 ## Release 0.103.1 - December 18
 
@@ -283,17 +249,16 @@ All services for use in Home Assistant are moved to their integration naming spa
 [zwave docs]: /integrations/zwave/
 
 ## Release 0.103.2 - December 19
-
-- Fix dependency installation recursinog ([@balloob])
+- 修复依赖安装递归问题 ([@balloob])
 
 ## Release 0.103.3 - December 20
 
-- Fix update port and api key on deconz discovery config entry u… ([@frenck] - [#30088]) ([deconz docs])
-- Patch rachio ([@omriasta] - [#30031]) ([rachio docs])
-- Fix failure in transform method ([@depl0y] - [#30023]) ([dsmr_reader docs])
-- Fix homekit handling of 0 light brightness and fan speed ([@fuzzie360] - [#29962]) ([homekit docs])
-- Bump starlingbank to 3.2 ([@springstan] - [#30098]) ([starlingbank docs])
-- Bump ring to 0.2.5 ([@balloob] - [#30103]) ([ring docs])
+- 修复 deconz 发现配置条目中更新端口和 API 密钥的问题… ([@frenck] - [#30088]) ([deconz docs])
+- 修补 rachio ([@omriasta] - [#30031]) ([rachio docs])
+- 修复 transform 方法中的错误 ([@depl0y] - [#30023]) ([dsmr_reader docs])
+- 修复 homekit 对灯光亮度为 0 和风扇速度的处理 ([@fuzzie360] - [#29962]) ([homekit docs])
+- 将 starlingbank 升级到 3.2 ([@springstan] - [#30098]) ([starlingbank docs])
+- 将 ring 升级到 0.2.5 ([@balloob] - [#30103]) ([ring docs])
 
 [#29962]: https://github.com/home-assistant/home-assistant/pull/29962
 [#30023]: https://github.com/home-assistant/home-assistant/pull/30023
@@ -316,10 +281,10 @@ All services for use in Home Assistant are moved to their integration naming spa
 
 ## Release 0.103.4 - December 22
 
-- Remove requirement from entity integration ([@balloob] - [#30113]) ([doods docs]) ([image_processing docs]) ([seven_segments docs]) ([tensorflow docs])
-- Move imports into setup function in homekit **init**.py ([@springstan] - [#30137]) ([homekit docs])
-- Fix deconz SSDP updating Hassio discovery ([@frenck] - [#30153]) ([deconz docs])
-- Allow battery value of 0 as well as make sure to not create a battery tracker if one already exist ([@Kane610] - [#30155]) ([deconz docs])
+- 移除实体集成中的必要条件 ([@balloob] - [#30113]) ([doods docs]) ([image_processing docs]) ([seven_segments docs]) ([tensorflow docs])
+- 将 homekit **init**.py 中的导入移至 setup 函数 ([@springstan] - [#30137]) ([homekit docs])
+- 修复 deconz SSDP 更新 Hassio 发现的问题 ([@frenck] - [#30153]) ([deconz docs])
+- 允许电池值为 0，并确保在已存在电池跟踪器时不重复创建 ([@Kane610] - [#30155]) ([deconz docs])
 
 [#30113]: https://github.com/home-assistant/home-assistant/pull/30113
 [#30137]: https://github.com/home-assistant/home-assistant/pull/30137
@@ -338,7 +303,7 @@ All services for use in Home Assistant are moved to their integration naming spa
 
 ## Release 0.103.5 - December 28
 
-- Bump ring to 0.2.8 to fix Oauth issues ([@tchellomello] - [#30245]) ([ring docs])
+- 将 ring 升级到 0.2.8 以修复 Oauth 问题 ([@tchellomello] - [#30245]) ([ring docs])
 
 [#30245]: https://github.com/home-assistant/home-assistant/pull/30245
 [@tchellomello]: https://github.com/tchellomello
@@ -346,10 +311,10 @@ All services for use in Home Assistant are moved to their integration naming spa
 
 ## Release 0.103.6 - January 6
 
-- Handle wired bug on restart ([@Kane610] - [#30276]) ([unifi docs])
-- Bump pysmartthings 0.7.0 ([@andrewsayre] - [#30302]) ([smartthings docs])
-- Bump env_canada to 0.0.31 ([@michaeldavie] - [#30409]) ([environment_canada docs])
-- Fix google sync ([@balloob] - [#30524]) ([cloud docs]) ([google_assistant docs])
+- 处理重启时的有线连接错误 ([@Kane610] - [#30276]) ([unifi docs])
+- 将 pysmartthings 升级到 0.7.0 ([@andrewsayre] - [#30302]) ([smartthings docs])
+- 将 env_canada 升级到 0.0.31 ([@michaeldavie] - [#30409]) ([environment_canada docs])
+- 修复 google 同步 ([@balloob] - [#30524]) ([cloud docs]) ([google_assistant docs])
 
 [#30276]: https://github.com/home-assistant/home-assistant/pull/30276
 [#30302]: https://github.com/home-assistant/home-assistant/pull/30302
@@ -365,513 +330,512 @@ All services for use in Home Assistant are moved to their integration naming spa
 [smartthings docs]: /integrations/smartthings/
 [unifi docs]: /integrations/unifi/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了此版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Beta Fixes
+## Beta 版修复
 
-- Delay Plex websocket connection to avoid race ([@jjlawren] - [#28934]) ([plex docs]) (beta fix)
-- Limit available heat/cool modes for HomeKit thermostats ([@neffs] - [#28586]) ([homekit docs]) (beta fix)
-- Increase somfy SCAN_INTERVAL ([@tetienne] - [#29524]) ([somfy docs]) (beta fix)
-- Bump georss_generic_client to 0.3 ([@exxamalte] - [#29532]) ([geo_rss_events docs]) (beta fix)
-- Huawei LTE device tracker fixes ([@scop] - [#29551]) ([huawei_lte docs]) (beta fix)
-- Change source of device_info ([@Santobert] - [#29570]) ([neato docs]) (beta fix)
-- Only update disabled_by when enabled default and entity enabled states differ ([@Kane610] - [#29643]) ([unifi docs]) (beta fix)
-- Fix unit_of_measurement for Starline temperature sensors ([@Anonym-tsk] - [#29740]) ([starline docs]) (beta fix)
-- HomeAssistant-pyozw 0.1.7 ([@pvizeli] - [#29743]) ([zwave docs]) (beta fix)
-- Updated frontend to 20191204.1 ([@bramkragten] - [#29787]) ([frontend docs]) (beta fix)
-- Bump Roku to 4.0.0 ([@bwarden] - [#29809]) ([roku docs]) (beta fix)
-- Add user-agent to fix dwd_weather_warnings setup error ([@springstan] - [#29596]) ([dwd_weather_warnings docs]) (beta fix)
-- Add more logging to help future debug situations ([@Kane610] - [#29800]) ([unifi docs]) (beta fix)
-- UniFi - honor detection time when UniFi wire bug happens ([@Kane610] - [#29820]) ([unifi docs]) (beta fix)
-- UniFi - Handle disabled switches ([@Kane610] - [#29824]) ([unifi docs]) (beta fix)
-- Remove uvloop event policy ([@pvizeli] - [#29835]) (beta fix)
+- 延迟 Plex websocket 连接以避免竞态 ([@jjlawren] - [#28934]) ([plex docs])（beta 修复）
+- 限制 HomeKit 温控器可用的制热/制冷模式 ([@neffs] - [#28586]) ([homekit docs])（beta 修复）
+- 增加 somfy 的 SCAN_INTERVAL ([@tetienne] - [#29524]) ([somfy docs])（beta 修复）
+- 将 georss_generic_client 升级到 0.3 ([@exxamalte] - [#29532]) ([geo_rss_events docs])（beta 修复）
+- Huawei LTE 设备跟踪器修复 ([@scop] - [#29551]) ([huawei_lte docs])（beta 修复）
+- 更改 device_info 的来源 ([@Santobert] - [#29570]) ([neato docs])（beta 修复）
+- 仅当默认启用状态与实体启用状态不同时才更新 disabled_by ([@Kane610] - [#29643]) ([unifi docs])（beta 修复）
+- 修复 Starline 温度传感器的 unit_of_measurement ([@Anonym-tsk] - [#29740]) ([starline docs])（beta 修复）
+- HomeAssistant-pyozw 0.1.7 ([@pvizeli] - [#29743]) ([zwave docs])（beta 修复）
+- 前端更新至 20191204.1 ([@bramkragten] - [#29787]) ([frontend docs])（beta 修复）
+- 将 Roku 升级到 4.0.0 ([@bwarden] - [#29809]) ([roku docs])（beta 修复）
+- 添加 user-agent 以修复 dwd_weather_warnings 的设置错误 ([@springstan] - [#29596]) ([dwd_weather_warnings docs])（beta 修复）
+- 添加更多日志以帮助未来的调试 ([@Kane610] - [#29800]) ([unifi docs])（beta 修复）
+- UniFi - 在发生 UniFi 有线连接错误时遵循检测时间 ([@Kane610] - [#29820]) ([unifi docs])（beta 修复）
+- UniFi - 处理已禁用的交换机 ([@Kane610] - [#29824]) ([unifi docs])（beta 修复）
+- 移除 uvloop 事件策略 ([@pvizeli] - [#29835])（beta 修复）
 
-## All changes
+## 所有变更
 
-- Add verisure ethernet status ([@thomasgermain] - [#28656]) ([verisure docs])
-- Bump pyotgw to 0.5b1 ([@mvn23] - [#28751]) ([opentherm_gw docs])
-- Add config entry and device support to Demo ([@bramkragten] - [#28702]) ([demo docs])
-- Add support for SimpliSafe locks ([@bachya] - [#28672]) ([simplisafe docs]) (new-platform)
-- Add small speed improvement when unloading Ambient PWS ([@bachya] - [#28756]) ([ambient_station docs])
-- Add small speed improvement when unloading Notion ([@bachya] - [#28757]) ([notion docs])
-- Add small speed improvement when unloading OpenUV ([@bachya] - [#28758]) ([openuv docs])
-- Add small speed improvement when unloading RainMachine ([@bachya] - [#28759]) ([rainmachine docs])
-- Upgrade ephem to 3.7.7.0 ([@fabaff] - [#28715]) ([season docs])
-- Added plus sign to safe characters in urllib.parse.quote method ([@springstan] - [#28763]) ([squeezebox docs])
-- DECONZ - Add device trigger support for aqara 86sw2 switches to Deconz ([@bramkragten] - [#28767]) ([deconz docs])
-- Bump pytest to 5.2.3 ([@cgtobi] - [#28785])
-- Convert Tesla to Async ([@alandtse] - [#28748]) ([tesla docs])
-- bump home mitemp_bt to 0.0.3. It has an important bugfix for reading … ([@herrlado] - [#28765]) ([mitemp_bt docs])
-- Change keys for Samsung TV next and prev track command ([@tulindo] - [#28213]) ([samsungtv docs]) (breaking change)
-- Add support for Hisense AEH-W4A1 wifi module (AC remote control) ([@bannhead] - [#28641]) ([hisense_aehw4a1 docs]) (new-integration)
-- Upgrade sqlalchemy to 1.3.11 ([@fabaff] - [#28721]) ([recorder docs]) ([sql docs])
-- Bump pyHik library to 0.2.5 for id, tamper fixes ([@mezz64] - [#28807]) ([hikvision docs])
-- Upgrade pylint, tweak config ([@scop] - [#28798])
-- Lint exclusions ([@scop] - [#28655])
-- Add ombi password authentication option ([@larssont] - [#28742]) ([ombi docs])
-- Move imports in braviatv component ([@Bouni] - [#27855]) ([braviatv docs]) ([braviatv docs]) ([braviatv docs])
-- Truncate sensor state values ([@michaeldavie] - [#28788]) ([environment_canada docs])
-- Upgrade alpha_vantage to 2.1.2 ([@fabaff] - [#28810]) ([alpha_vantage docs])
-- Upgrade shodan to 1.19.1 ([@fabaff] - [#28809]) ([shodan docs])
-- Improve coverage of input_datetime/reproduce_state ([@Santobert] - [#28272]) ([input_datetime docs])
-- Bump androidtv to 0.0.34 ([@JeffLIrion] - [#28816]) ([androidtv docs])
-- Add broadcast_address for wake-on-lan ([@uSpike] - [#28793]) ([panasonic_viera docs])
-- Add broadcast address for WOL and samsungtv ([@JayNewstrom] - [#28819]) ([samsungtv docs])
-- Align naming ([@fabaff] - [#28830]) ([wake_on_lan docs]) (breaking change)
-- Esphome climate features ([@glmnet] - [#28786]) ([esphome docs])
-- Implement more Comfoconnect sensors ([@michaelarnauts] - [#28817]) ([comfoconnect docs])
-- Add bandit, use to catch known vulnerable XML parsing ([@scop] - [#28341])
-- Make intents end Snips session without speech ([@Romkabouter] - [#28820]) ([snips docs])
-- Update Vivotek camera integration ([@HarlemSquirrel] - [#28841]) ([vivotek docs])
-- Move imports in owntracks component ([@Quentame] - [#27780]) ([owntracks docs])
-- Update roomba integration ([@freekode] - [#28560]) ([roomba docs])
-- GeoNet NZ Volcanic Alert Level sensor ([@exxamalte] - [#26901]) ([geonetnz_volcano docs]) (new-integration)
-- Add component VersaSense ([@flamm3blemuff1n] - [#24619]) ([versasense docs]) (new-integration)
-- Bump pyps4-2ndscreen to 1.0.3 ([@ktnrg45] - [#28874]) ([ps4 docs])
-- Pulseaudio: Changed default port from 4712 to 4713 ([@springstan] - [#28857]) ([pulseaudio_loopback docs]) (breaking change)
-- Add state dependent icons to moon sensor ([@Mariusthvdb] - [#28743]) ([moon docs])
-- Move import to top for alarmdecoder ([@frenck] - [#28862]) ([alarmdecoder docs])
-- Move import to top for aftership ([@frenck] - [#28860]) ([aftership docs])
-- Move imports to top for serial_pm ([@frenck] - [#28861]) ([serial_pm docs])
-- Downgrade duplicate YAML key log to warning ([@frenck] - [#28851])
-- Mark entity abc ([@balloob] - [#28869]) ([climate docs])
-- Add @rohankapoorcom to CODEOWNERS for speedtestdotnet and fastdotcom ([@rohankapoorcom] - [#28879]) ([fastdotcom docs]) ([speedtestdotnet docs])
-- Add HTTP view to conversation to handle intents via JSON POST ([@synesthesiam] - [#28818]) ([conversation docs])
-- Add ZHA service to issue group commands ([@abmantis] - [#28823]) ([zha docs])
-- Bump pytest to 5.3.0 ([@frenck] - [#28883])
-- Allow connection to rfxtrx using tcp ([@foxy82] - [#28297]) ([rfxtrx docs])
-- Update services.yaml for Roku component ([@raman325] - [#28887])
-- Command arguments for issue_zigbee_cluster_commands. ([@Adminiuga] - [#28885]) ([zha docs])
-- Update services.yaml for cloudflare component ([@raman325] - [#28888])
-- update services.yaml for keyboard component ([@raman325] - [#28889])
-- bump herepy to 0.6.3.3 ([@eifinger] - [#28907]) ([here_travel_time docs])
-- Update **init**.py ([@SNoof85] - [#28911]) ([freebox docs])
-- Delay Plex websocket connection to avoid race ([@jjlawren] - [#28934]) ([plex docs]) (beta fix)
-- Bump verisure to vsure 1.5.4 and jsonpath 0.82 ([@persandstrom] - [#28933]) ([verisure docs])
-- Add device trigger support for Aqara WXKG11LM 2016 switch to Deconz ([@kurniawan77] - [#28946]) ([deconz docs])
-- fix typo for mediumvioletred ([@awkwardDuck] - [#28941])
-- Add round to half template method ([@tofuSCHNITZEL] - [#28948])
-- Fix return values of preset_mode(s) properties ([@akasma74] - [#27751]) ([generic_thermostat docs])
-- Creating a scene by snapshotting entities ([@Santobert] - [#28939]) ([homeassistant docs])
-- Add Proxmox VE integration ([@K4ds3] - [#27315]) ([proxmoxve docs]) (new-integration)
-- Add flume support ([@ChrisMandich] - [#27235]) ([flume docs]) (new-integration)
-- Rename rest_command request to response, add exc_info for exceptions ([@Misiu] - [#28521]) ([rest_command docs])
-- Upgrade youtube_dl to 2019.11.22 ([@BKPepe] - [#28964]) ([media_extractor docs])
-- Bumped pypca to 0.0.7 ([@majuss] - [#28976]) ([elv docs])
-- Catch Zeroconf exception ([@fabaff] - [#28728]) ([zeroconf docs])
-- Update pyjuicenet dependency ([@jesserockz] - [#28958]) ([juicenet docs])
-- Upgrade mutagen to 1.43.0 ([@fabaff] - [#28984]) ([tts docs])
-- Bumped keenetic NDMS2 client version to 0.0.11 ([@foxel] - [#28990]) ([keenetic_ndms2 docs])
-- Upgrade zeroconf to 0.24.0 ([@fabaff] - [#28986]) ([zeroconf docs])
-- Upgrade shodan to 1.20.0 ([@fabaff] - [#28983]) ([shodan docs])
-- Ensure wheel package is present when running Pylint ([@frenck] - [#29012])
-- Move imports to top for volkszaehler ([@springstan] - [#29025]) ([volkszaehler docs])
-- Made spotify playlist name validation less strict ([@springstan] - [#28684]) ([spotify docs])
-- Move imports to the top for Tado. ([@michaelarnauts] - [#29016]) ([tado docs])
-- Add an early start sensor for heating zones ([@andersonshatch] - [#28732]) ([tado docs])
-- Fix #27028 ([@pschmitt] - [#29042]) ([roomba docs])
-- Move philips_js imports at top-level ([@Quentame] - [#29003]) ([philips_js docs])
-- Move imports to top for watson_tts ([@springstan] - [#29023]) ([watson_tts docs])
-- Move imports to top for todoist ([@springstan] - [#29022]) ([todoist docs])
-- Move imports to top for geizhals ([@springstan] - [#29021]) ([geizhals docs])
-- Upgrade discord.py to 1.2.5 ([@fabaff] - [#28998]) ([discord docs])
-- Catch samsungtv websocket exceptions ([@escoand] - [#28849]) ([samsungtv docs])
-- Move imports to top for discovery ([@springstan] - [#29020]) ([discovery docs])
-- Report device unavailable state through Emulated Hue ([@challs] - [#29029]) ([emulated_hue docs])
-- Use TADO_MODE for temperature overrides in tado climate component. ([@michaelarnauts] - [#29014]) ([tado docs])
-- Move edimax imports at top-level ([@Quentame] - [#29053]) ([edimax docs])
-- Move vizio imports at top-level ([@Quentame] - [#29046]) ([vizio docs])
-- Move dyson imports at top-level ([@Quentame] - [#29047]) ([dyson docs])
-- Added error checking ([@kuchel77] - [#29041]) ([synologydsm docs])
-- Move ebox imports at top-level ([@Quentame] - [#29048]) ([ebox docs])
-- Move ecoal_boiler imports at top-level ([@Quentame] - [#29049]) ([ecoal_boiler docs])
-- Move imports to top for ffmpeg_motion and ffmpeg_noise ([@springstan] - [#29026]) ([ffmpeg_motion docs]) ([ffmpeg_noise docs])
-- Move fibaro imports at top-level ([@Quentame] - [#28995]) ([fibaro docs])
-- Add climate hvac_action for ESPHome ([@OttoWinter] - [#28993]) ([esphome docs])
-- Code maintenance for HomematicIP Cloud ([@SukramJ] - [#28980]) ([homematicip_cloud docs])
-- Fix typo in scaffold generator script ([@cgtobi] - [#29058])
-- Move hdmi_cec imports at top-level ([@Quentame] - [#29056]) ([hdmi_cec docs])
-- Handle offline state of SAJ inverters (fixes #29007) ([@fredericvl] - [#29009]) ([saj docs])
-- Bump numpy 1.17.4 / opencv 4.1.2 for Python 3.8 ([@pvizeli] - [#29061]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
-- Drop < 0.97 Huawei LTE sensor unique id migration workaround ([@scop] - [#29060]) ([huawei_lte docs])
-- Move econet imports at top-level ([@Quentame] - [#29050]) ([econet docs])
-- track Raspberry Pi 4 image in the version integration ([@basnijholt] - [#29059]) ([version docs])
-- Fix climate device actions ([@SukramJ] - [#28660]) ([climate docs])
-- Bumped lupupy to version 0.0.18 ([@majuss] - [#28989]) ([lupusec docs])
-- Move yi imports at top-level ([@Quentame] - [#29001]) ([yi docs])
-- Nilu integration code owner ([@hfurubotten] - [#29081]) ([nilu docs])
-- Entur public transport code owner ([@hfurubotten] - [#29080]) ([entur_public_transport docs])
-- Move eddystone_temperature imports at top-level ([@Quentame] - [#29052]) ([eddystone_temperature docs])
-- Support default display category based one switch device_class. ([@ochlocracy] - [#28221]) ([alexa docs])
-- Add Alexa.ModeController to cover entities, adds open/close utterances! ([@ochlocracy] - [#28309]) ([alexa docs])
-- Fix opentherm_gw config flow migration ([@mvn23] - [#28474]) ([opentherm_gw docs])
-- Add valid inputs to alexa InputController ([@ochlocracy] - [#28483]) ([alexa docs])
-- Move epsonworkforce imports at top-level ([@Quentame] - [#29086]) ([epsonworkforce docs])
-- Move velux imports at top-level ([@Quentame] - [#29085]) ([velux docs])
-- Move upnp imports at top-level ([@Quentame] - [#29083]) ([upnp docs])
-- Move dlna_dmr imports at top-level ([@Quentame] - [#29082]) ([dlna_dmr docs])
-- Move imports to top for xfinity ([@springstan] - [#29077])
-- Move imports to top for xeoma ([@springstan] - [#29076]) ([xeoma docs])
-- Move imports to top for version ([@springstan] - [#29075]) ([version docs])
-- Move imports to top for yale_smart_alarm ([@springstan] - [#29074]) ([yale_smart_alarm docs])
-- Move imports to top for xiaomi_tv ([@springstan] - [#29073]) ([xiaomi_tv docs])
-- Add supported_features to Alarm Control Panel to limit device_actions ([@SukramJ] - [#29065])
-- Move hangouts imports at top-level ([@Quentame] - [#29055]) ([hangouts docs])
-- Add SSL configuration ([@USA-RedDragon] - [#29038]) ([opengarage docs])
-- Refactor template components to extract common routines ([@grillp] - [#27064]) ([template docs])
-- Improve z-wave thermostat support ([@oandrew] - [#27040]) ([zwave docs]) (breaking change)
-- Fix Onvif setup error: premature end of connection on GetStreamURI ([@olijouve] - [#26781]) ([onvif docs])
-- Move esphome imports at top-level ([@Quentame] - [#29064]) ([esphome docs])
-- Cast the volume_level of a universal media_player to a float ([@michaelarnauts] - [#29045]) ([universal docs])
-- Move imports to top for ecovacs ([@springstan] - [#29017]) ([ecovacs docs])
-- Allow templates in rest_command headers ([@PedroLamas] - [#26099]) ([rest_command docs])
-- Fixed CONFIG_SCHEMA and getting data from the config ([@springstan] - [#28985]) ([dovado docs])
-- Allow to change MQTT climate hold mode ([@krasnoukhov] - [#28988]) ([mqtt docs])
-- Add scale and offset to temperature values to Modbus Climate ([@adamchengtkc] - [#27045]) ([modbus docs])
-- Add uptime and number of reboot for bbox sensor ([@Mryck] - [#28880]) ([bbox docs])
-- google_assistant: support for humidity sensors ([@Shulyaka] - [#28695]) ([google_assistant docs])
-- If volume disabled do not enable support ([@bazwilliams] - [#28635]) ([openhome docs])
-- Lint config cleanups ([@scop] - [#28864])
-- Simplify getting alias from tplink smartplug.context ([@basnijholt] - [#28696]) ([tplink docs])
-- Explicitly include "Alexa" Interface in discovery response ([@ochlocracy] - [#28218]) ([alexa docs])
-- Fix digest auth rest sensors ([@timmccor] - [#28153]) ([rest docs])
-- Make conversation and intent context aware ([@balloob] - [#28965]) ([almond docs]) ([conversation docs]) ([http docs]) ([intent_script docs]) ([light docs])
-- Fix empty data attribute in sinch service call ([@bendikrb] - [#28253]) ([sinch docs])
-- Fix Alexa tests ([@pvizeli] - [#29100])
-- Fix HomeKit linked battery sensor crash ([@adrum] - [#28974]) ([homekit docs])
-- Move icloud imports at top-level ([@Quentame] - [#29089]) ([icloud docs])
-- Move ee_brightbox imports at top-level ([@Quentame] - [#29054]) ([ee_brightbox docs])
-- Update WazeRouteCalculator, add config options, fix subscription ([@hmmbob] - [#27963]) ([waze_travel_time docs])
-- Add serial to caseta devices ([@mdonoughe] - [#28886]) ([lutron_caseta docs])
-- Add host field to add_torrent service ([@engrbm87] - [#28653]) ([transmission docs]) (breaking change)
-- Update service domain for local_file from 'camera' to 'local_file' ([@raman325] - [#28890]) ([local_file docs]) (breaking change)
-- Move imports to top for webostv ([@springstan] - [#29102]) ([webostv docs])
-- Add hvac_action to HomematicIP Cloud Climate ([@SukramJ] - [#28859]) ([homematicip_cloud docs])
-- move service constants to const.py, move custom services to monoprice domain ([@raman325] - [#29099]) ([monoprice docs]) (breaking change)
-- Move imports to top for uptimerobot ([@springstan] - [#29103]) ([uptimerobot docs])
-- Move imports to top for twilio_call ([@springstan] - [#29104]) ([twilio_call docs])
-- Move imports to top for ubee ([@springstan] - [#29105])
-- Move flexit imports at top-level ([@Quentame] - [#29097]) ([flexit docs])
-- Move flunearyou imports at top-level ([@Quentame] - [#29096]) ([flunearyou docs])
-- Move folder_watcher imports at top-level ([@Quentame] - [#29095]) ([folder_watcher docs])
-- Move foobot imports at top-level ([@Quentame] - [#29094]) ([foobot docs])
-- Move fortigate imports at top-level ([@Quentame] - [#29093])
-- Move free_mobile imports at top-level ([@Quentame] - [#29092]) ([free_mobile docs])
-- Move dominos imports at top-level ([@Quentame] - [#29090]) ([dominos docs])
-- Move imports to top for uvc ([@springstan] - [#29072]) ([uvc docs])
-- Move imports to top for travisci ([@springstan] - [#29107]) ([travisci docs])
-- Move imports to top for unifi_direct ([@springstan] - [#29106]) ([unifi_direct docs])
-- Move imports to top for trackr ([@springstan] - [#29109]) ([trackr docs])
-- Move imports to top for thinkingcleaner ([@springstan] - [#29110]) ([thinkingcleaner docs])
-- Move imports to top for trafikverket_weatherstation ([@springstan] - [#29108]) ([trafikverket_weatherstation docs])
-- Add new properties and services for V3 SimpliSafe systems ([@bachya] - [#28997]) ([simplisafe docs])
-- Fix Vicare imports ([@rappenze] - [#29071]) ([vicare docs])
-- Update service domain for bluesound from 'media_player' to 'bluesound' ([@raman325] - [#29111]) ([bluesound docs]) (breaking change)
-- Update service domain for blackbird from 'media_player' to 'blackbird' ([@raman325] - [#29112]) ([blackbird docs]) (breaking change)
-- Update service domain for epson from 'media_player' to 'epson' ([@raman325] - [#29113]) ([epson docs]) (breaking change)
-- StarLine integration ([@Anonym-tsk] - [#27197]) ([starline docs]) (new-integration)
-- Fix all entities triggering all observations in bayesian sensor ([@sophof] - [#28979]) ([bayesian docs])
-- Add Post Processing Jobs to NZBGet component ([@alex3305] - [#29027]) ([nzbget docs])
-- Update roomba bin state checking ([@freekode] - [#29030]) ([roomba docs])
-- Remove the alarm_control_panel CODEOWNER ([@colinodell] - [#29114])
-- Update list of supported countries for Workday Sensor ([@springstan] - [#29000]) ([workday docs])
-- Allow rest sensor list responses ([@gjbadros] - [#28835]) ([rest docs])
-- Move request sync logic into GoogleConfig ([@elupus] - [#28227]) ([cloud docs]) ([google_assistant docs])
-- Move imports to top for tank_utility ([@springstan] - [#29119]) ([tank_utility docs])
-- Move imports to top for temper ([@springstan] - [#29118]) ([temper docs])
-- Move imports to top for touchline ([@springstan] - [#29117]) ([touchline docs])
-- Move imports to top for traccar ([@springstan] - [#29116]) ([traccar docs])
-- UpCloud updates ([@scop] - [#28646]) ([upcloud docs])
-- Upgrade huawei-lte-api to 1.4.4 ([@scop] - [#29130]) ([huawei_lte docs])
-- bumped supported apprise version to 0.8.2 ([@caronc] - [#29125]) ([apprise docs])
-- move html5 service to html5 domain ([@raman325] - [#29145]) ([html5 docs]) (breaking change)
-- move nuki service to nuki domain services.yaml and remove missing service ([@raman325] - [#29138])
-- Update service domain for elkm1 from 'alarm_control_panel' to 'elkm1' ([@raman325] - [#29128]) ([elkm1 docs]) (breaking change)
-- move neato service to neato domain ([@raman325] - [#29148]) ([neato docs]) (breaking change)
-- move icloud services to icloud domain ([@raman325] - [#29144]) ([icloud docs]) (breaking change)
-- move econet services to econet domain ([@raman325] - [#29149]) ([econet docs]) (breaking change)
-- move songpal service to songpal domain ([@raman325] - [#29143]) ([songpal docs]) (breaking change)
-- move facebox service to facebox domain ([@raman325] - [#29151]) ([facebox docs]) (breaking change)
-- move wink service definitions from lock to wink domain ([@raman325] - [#29137]) ([wink docs]) (breaking change)
-- Update service domain for lifx from 'light' to 'lifx' ([@raman325] - [#29136]) ([lifx docs]) (breaking change)
-- move service constants to const.py and move channels services to channels domain ([@raman325] - [#29139]) ([channels docs]) (breaking change)
-- Add intent integration to expose intent handle API ([@balloob] - [#29124]) ([conversation docs]) (new-integration)
-- Update service domain for todoist from 'calendar' to 'todoist' ([@raman325] - [#29131]) ([todoist docs]) (breaking change)
-- update envisalink service domain ([@raman325] - [#29126]) ([envisalink docs]) (breaking change)
-- Update service domain for mysensors from 'switch' to 'mysensor… ([@raman325] - [#29147]) ([mysensors docs])
-- Remove ios warning for no devices subscribed to ios.notify ([@TomBrien] - [#29153]) ([ios docs])
-- Add "gentle" mode for Xiaomi Roborock vacuum ([@abmantis] - [#29004]) ([xiaomi_miio docs])
-- Update service domain for mill from 'climate' to 'mill' ([@raman325] - [#29132]) ([mill docs]) (breaking change)
-- move squeezebox service to squeezebox domain ([@raman325] - [#29141]) ([squeezebox docs]) (breaking change)
-- Add opentherm_gw device support ([@mvn23] - [#28722]) ([opentherm_gw docs]) (breaking change)
-- Update services.yaml for nuheat ([@raman325] - [#29133]) ([nuheat docs])
-- move yamaha service to yamaha domain ([@raman325] - [#29142]) ([yamaha docs]) (breaking change)
-- Update service domain for harmony from 'remote' to 'harmony' ([@raman325] - [#29146]) ([harmony docs])
-- add services.yaml description for matrix service ([@raman325] - [#29159])
-- Update service domain for ifttt from 'alarm_control_panel' to 'ifttt' ([@raman325] - [#29129]) ([ifttt docs]) (breaking change)
-- Use roku.poweron method for media_player.turn_on ([@bwarden] - [#29123]) ([roku docs])
-- Return Jewish Calendar holiday type id support ([@tsvi] - [#29168]) ([jewish_calendar docs])
-- move import to top and add service definition for pilight ([@raman325] - [#29163]) ([pilight docs])
-- Reduce connection timeout to avoid config flow timeouts ([@jjlawren] - [#29172]) ([plex docs])
-- Handle case when device can be None ([@Kane610] - [#29171]) ([deconz docs])
-- Change apns service domain and remove unused variable ([@raman325] - [#29165]) ([apns docs]) (breaking change)
-- Update bluetooth_tracker service name and domain from 'device_tracker' to 'bluetooth_tracker' ([@raman325] - [#29161]) ([bluetooth_tracker docs]) (breaking change)
-- add services.yaml description for service ([@raman325] - [#29160])
-- move soundtouch services to soundtouch domain ([@raman325] - [#29140]) ([soundtouch docs]) (breaking change)
-- move wemo services to wemo domain ([@raman325] - [#29135]) ([wemo docs]) (breaking change)
-- Update service domain for alarmdecoder from 'alarm_control_panel' to 'alarmdecoder' ([@raman325] - [#29127]) ([alarmdecoder docs]) (breaking change)
-- Add fan support to lutron_caseta ([@djj211] - [#29033]) ([lutron_caseta docs]) (new-platform)
-- Fix mobile app device identifiers ([@balloob] - [#29173]) ([mobile_app docs])
-- update demo service domain and service description ([@raman325] - [#29164]) ([demo docs]) (breaking change)
-- Move GoogleConfig initialization into setup of component ([@elupus] - [#29170]) ([google_assistant docs])
-- Bump plexwebsocket to 0.0.6 ([@jjlawren] - [#29175]) ([plex docs])
-- Add support for Somfy Camera Shutter ([@tetienne] - [#29057]) ([somfy docs]) (new-platform)
-- Only create cloud user if cloud in use ([@balloob] - [#29150]) ([cloud docs])
-- Dsmr reader ([@depl0y] - [#28701]) ([dsmr_reader docs]) ([fleetgo docs]) ([openhardwaremonitor docs]) (new-integration)
-- Resolve hosts for fritzbox_callmonitor ([@guillempages] - [#28761]) ([fritzbox_callmonitor docs])
-- Upgrade psutil to 5.6.6 ([@fabaff] - [#29192]) ([systemmonitor docs])
-- Move imports to top for usgs_earthquakes_feed ([@springstan] - [#29202]) ([usgs_earthquakes_feed docs])
-- Move imports to top for syncthru ([@springstan] - [#29206]) ([syncthru docs])
-- Move imports to top for tapsaff ([@springstan] - [#29205]) ([tapsaff docs])
-- Move imports to top for tautulli ([@springstan] - [#29204]) ([tautulli docs])
-- Move imports to top for tof ([@springstan] - [#29203]) ([tof docs])
-- Move imports to top for volvooncall ([@springstan] - [#29201]) ([volvooncall docs])
-- Move imports to top for vultr ([@springstan] - [#29200]) ([vultr docs])
-- Upgrade youtube_dl to 2019.11.28 ([@fabaff] - [#29199]) ([media_extractor docs])
-- Move imports to top for wirelesstag ([@springstan] - [#29198]) ([wirelesstag docs])
-- Move imports to top for zabbix ([@springstan] - [#29195]) ([zabbix docs])
-- Move imports to top for zhong_hong ([@springstan] - [#29194]) ([zhong_hong docs])
-- Move imports to top for ziggo_mediabox_xl ([@springstan] - [#29193]) ([ziggo_mediabox_xl docs])
-- Handle None when trucating long Environment Canada state values ([@michaeldavie] - [#29208]) ([environment_canada docs])
-- Move imports to top for xiaomi_aqara ([@springstan] - [#29196]) ([xiaomi_aqara docs])
-- Move imports to top for xiaomi ([@springstan] - [#29197]) ([xiaomi docs])
-- Migrate NSW Rural Fire Service integration to async library ([@exxamalte] - [#29181]) ([nsw_rural_fire_service_feed docs])
-- Fix somfy switch inherit from SwitchDevice instead of ToggleEntity ([@tetienne] - [#29182]) ([somfy docs])
-- Allow controlling Tado Hot Water Devices with temperature control ([@springstan] - [#29191]) ([tado docs])
-- Allow turning off a tado water heater ([@michaelarnauts] - [#29221]) ([tado docs])
-- Move imports to top for switchbot ([@springstan] - [#29229]) ([switchbot docs])
-- Move imports to top for starlingbank ([@springstan] - [#29233]) ([starlingbank docs])
-- Move imports to top for tahoma ([@springstan] - [#29232]) ([tahoma docs])
-- Move imports to top for synologdsm ([@springstan] - [#29231]) ([synologydsm docs])
-- Move imports to top for synology ([@springstan] - [#29230]) ([synology docs])
-- Move imports to top for supla ([@springstan] - [#29226]) ([supla docs])
-- Move imports to top for streamlabswater ([@springstan] - [#29225]) ([streamlabswater docs])
-- Move imports to top for stiebel_eltron ([@springstan] - [#29224]) ([stiebel_eltron docs])
-- Move imports to top for swiss_hydrological_data ([@springstan] - [#29227]) ([swiss_hydrological_data docs])
-- Move imports to top for swiss_public_transport ([@springstan] - [#29228]) ([swiss_public_transport docs])
-- Address DSMR Reader review notes ([@depl0y] - [#29209]) ([dsmr_reader docs])
-- Move imports to top for simplisafe ([@springstan] - [#29262]) ([simplisafe docs])
-- Move imports to top for route53 ([@springstan] - [#29273]) ([route53 docs])
-- Move imports to top for roomba ([@springstan] - [#29272]) ([roomba docs])
-- Move imports to top for rpi_rf ([@springstan] - [#29271]) ([rpi_rf docs])
-- Move imports to top for rova ([@springstan] - [#29269]) ([rova docs])
-- Move imports to top for russound_rnet ([@springstan] - [#29268]) ([russound_rnet docs])
-- Move imports to top for russound_rio ([@springstan] - [#29267]) ([russound_rio docs])
-- Move imports to top for rpi_gpio_pwm ([@springstan] - [#29270]) ([rpi_gpio_pwm docs])
-- Move imports to top for sabnzbd ([@springstan] - [#29266]) ([sabnzbd docs])
-- Move imports to top for satel_integra ([@springstan] - [#29263]) ([satel_integra docs])
-- Move imports to top for simplepush ([@springstan] - [#29261]) ([simplepush docs])
-- Move imports to top for sht31 ([@springstan] - [#29260]) ([sht31 docs])
-- Move imports to top for sensehat ([@springstan] - [#29259]) ([sensehat docs])
-- Move imports to top for tradfri ([@springstan] - [#29247]) ([tradfri docs])
-- Move imports to top for spider ([@springstan] - [#29249]) ([spider docs])
-- Move imports to top for sochain ([@springstan] - [#29250]) ([sochain docs])
-- Move imports to top for smarty ([@springstan] - [#29251]) ([smarty docs])
-- Move imports to top for sisyphus ([@springstan] - [#29252]) ([sisyphus docs])
-- Move imports to top for scsgate ([@springstan] - [#29257]) ([scsgate docs])
-- Neato reduce API calls ([@Santobert] - [#29156]) ([neato docs])
-- Fix Espalexa being detected as Hue Bridge ([@frenck] - [#29237]) ([hue docs])
-- Add device trigger for alarm_control_panel ([@springstan] - [#29068]) ([alarm_control_panel docs])
-- Fix Hue linking with non ASCII chars in location ([@bramkragten] - [#29213]) ([hue docs])
-- Move imports to top for sense ([@springstan] - [#29258]) ([sense docs])
-- Stop Plex config flow imports where more user input needed ([@jjlawren] - [#29241]) ([plex docs])
-- Add Huawei LTE binary sensor support, mobile connection sensor ([@scop] - [#28226]) ([huawei_lte docs]) (new-platform)
-- Move imports to top for roku ([@springstan] - [#29289]) ([roku docs])
-- Move imports to top for raincloud ([@springstan] - [#29283]) ([raincloud docs])
-- Move imports to top for rocketchat ([@springstan] - [#29288]) ([rocketchat docs])
-- Upgrade Tibber library ([@Danielhiversen] - [#29290]) ([tibber docs])
-- Move imports to top for ripple ([@springstan] - [#29287]) ([ripple docs])
-- Move imports to top for remote_rpi_gpio ([@springstan] - [#29286]) ([remote_rpi_gpio docs])
-- Move imports to top for recswitch ([@springstan] - [#29285]) ([recswitch docs])
-- Move imports to top for raspyrfm ([@springstan] - [#29284]) ([raspyrfm docs])
-- Add ATEN PE component for ATEN eco PDUs ([@mtdcr] - [#27960]) ([aten_pe docs]) (new-integration)
-- Upgrade mypy to 0.750 ([@scop] - [#29294])
-- Move imports to top for seventeentrack ([@springstan] - [#29264]) ([seventeentrack docs])
-- Improve naming and attrs of hostnameless Huawei LTE device tracker entities ([@scop] - [#29281]) ([huawei_lte docs])
-- Limit parallel requests to Philips Hue ([@bramkragten] - [#29189]) ([hue docs])
-- Move intent registration to own integration ([@balloob] - [#29280]) ([conversation docs]) ([cover docs]) ([light docs]) ([shopping_list docs]) (breaking change)
-- Overhaul Emulated Hue ([@NobleKangaroo] - [#28317]) ([emulated_hue docs]) (breaking change)
-- Add name option to season sensor ([@springstan] - [#29302]) ([season docs])
-- Add capability-attributes ([@balloob] - [#29306]) ([light docs])
-- Clear miflora sensor state on exception ([@ferbar] - [#29276]) ([miflora docs]) (breaking change)
-- Inline MQTT paho imports ([@balloob] - [#29177]) ([mqtt docs])
-- Update service domains for xiaomi_miio from base domains to xiaomi_miio domain ([@raman325] - [#29134]) ([xiaomi_miio docs]) (breaking change)
-- Add Emulated Hue code owner ([@NobleKangaroo] - [#29319]) ([emulated_hue docs])
-- Broadlink remote ([@felipediel] - [#26528]) ([broadlink docs]) (new-platform)
-- Move imports to top for python_script ([@springstan] - [#29331]) ([python_script docs])
-- Move imports to top for postnl ([@springstan] - [#29330])
-- Move imports to top for prezzibenzina ([@springstan] - [#29329])
-- Move imports to top for quantum_gateway ([@springstan] - [#29327]) ([quantum_gateway docs])
-- Move imports to top for qnap ([@springstan] - [#29326]) ([qnap docs])
-- Move imports to top for qbittorrent ([@springstan] - [#29325]) ([qbittorrent docs])
-- Move imports to top for plum_lightpad ([@springstan] - [#29324]) ([plum_lightpad docs])
-- Move imports to top for rachio ([@springstan] - [#29323]) ([rachio docs])
-- Improve Alexa interface selection for binary sensors ([@abmantis] - [#29120]) ([alexa docs])
-- Add alexa check for "name" channelMetadata attribute ([@Dilbert66] - [#29279]) ([alexa docs])
-- Move imports to top for qwikswitch ([@springstan] - [#29328]) ([qwikswitch docs])
-- Move imports to top for radarr ([@springstan] - [#29322]) ([radarr docs])
-- Improve WLED white value support for RGBW strips ([@frenck] - [#29312]) ([wled docs])
-- delete incorrect "mdi:brightness-3" ([@Mariusthvdb] - [#29309]) ([moon docs])
-- Do not select all entities when omitting entity ID in service call ([@balloob] - [#29178]) (breaking change)
-- Update heatmiserv3 integration ([@andylockran] - [#29006]) ([heatmiser docs]) (breaking change)
-- Google assistant storage of connected agents ([@elupus] - [#29158]) ([cloud docs]) ([google_assistant docs])
-- Report unavailable entities to google ([@elupus] - [#28501]) ([google_assistant docs])
-- Add initial test suite for arcam_fmj integration ([@elupus] - [#29335])
-- Fix uvloop warning ([@pvizeli] - [#29341]) ([stream docs])
-- Move imports to top for pushetta ([@springstan] - [#29332])
-- Move imports to top for pencom ([@springstan] - [#29348]) ([pencom docs])
-- Include telegram_bot message id for all messages ([@luca-angemi] - [#29315]) ([telegram_bot docs])
-- Ignore state of climate entities in prometheus ([@springstan] - [#29346]) ([prometheus docs])
-- Move imports to top for owlet ([@springstan] - [#29352])
-- Rendering complex template objects to leave non-template values alone ([@balloob] - [#29353])
-- Move imports to top for opple ([@springstan] - [#29372]) ([opple docs])
-- Move imports to top for orvibo ([@springstan] - [#29371]) ([orvibo docs])
-- Move imports to top for nut ([@springstan] - [#29368]) ([nut docs])
-- Move imports to top for mycroft ([@springstan] - [#29355]) ([mycroft docs])
-- Upgrade enturclient to 0.2.1 ([@hfurubotten] - [#29375]) ([entur_public_transport docs])
-- Remove cloud dependency from mobile_app ([@balloob] - [#29373]) ([mobile_app docs]) (breaking change)
-- Move imports to top for opensensemap ([@springstan] - [#29370]) ([opensensemap docs])
-- Move imports to top for mystrom ([@springstan] - [#29356]) ([mystrom docs])
-- Move imports to top for nello ([@springstan] - [#29361]) ([nello docs]) ([nello docs])
-- Move imports to top for nederlandse_spoorwegen ([@springstan] - [#29360]) ([nederlandse_spoorwegen docs])
-- Move imports to top for nanoleaf ([@springstan] - [#29359]) ([nanoleaf docs])
-- Move imports to top for nad ([@springstan] - [#29358]) ([nad docs])
-- Move imports to top for n26 ([@springstan] - [#29357]) ([n26 docs])
-- Move imports to top for netdata ([@springstan] - [#29362]) ([netdata docs])
-- Move imports to top for netio ([@springstan] - [#29363]) ([netio docs])
-- Move imports to top for nmap_tracker ([@springstan] - [#29364]) ([nmap_tracker docs])
-- Move imports to top for nmbs ([@springstan] - [#29365]) ([nmbs docs])
-- Move imports to top for noaa_tides ([@springstan] - [#29366]) ([noaa_tides docs])
-- Move imports to top for nuimo_controller ([@springstan] - [#29367])
-- Move imports to top for openhome ([@springstan] - [#29369]) ([openhome docs])
-- Allow negative altitude in location updates ([@balloob] - [#29381]) ([mobile_app docs])
-- Move imports to top for lametric ([@springstan] - [#29406]) ([lametric docs])
-- Move imports to top for lacrosse ([@springstan] - [#29405]) ([lacrosse docs])
-- Move imports to top for kwb ([@springstan] - [#29404]) ([kwb docs])
-- Move imports to top for kiwi ([@springstan] - [#29403]) ([kiwi docs])
-- Move imports to top for iota ([@springstan] - [#29399]) ([iota docs])
-- Move imports to top for lauch_library ([@springstan] - [#29383]) ([launch_library docs])
-- Move imports to top for lg_netcast ([@springstan] - [#29384]) ([lg_netcast docs])
-- Move imports to top for lightwave ([@springstan] - [#29385]) ([lightwave docs])
-- Move imports to top for limitlessled ([@springstan] - [#29386]) ([limitlessled docs])
-- Move imports to top for london_underground ([@springstan] - [#29387]) ([london_underground docs])
-- Move imports to top for luci ([@springstan] - [#29388]) ([luci docs])
-- Move imports to top for lutron ([@springstan] - [#29389]) ([lutron docs])
-- Move imports to top for lutron_caseta ([@springstan] - [#29390]) ([lutron_caseta docs])
-- Move imports to top for lyft ([@springstan] - [#29391]) ([lyft docs])
-- Move imports to top for matrix ([@springstan] - [#29392]) ([matrix docs])
-- Move imports to top for maxcube ([@springstan] - [#29393]) ([maxcube docs])
-- Move imports to top for meteo_france ([@springstan] - [#29394]) ([meteo_france docs]) ([meteoalarm docs])
-- Move imports to top for microsoft ([@springstan] - [#29395]) ([microsoft docs])
-- Move imports to top for modem_callerid ([@springstan] - [#29396]) ([modem_callerid docs])
-- Move imports to top for keenetic-ndms2 ([@springstan] - [#29400]) ([keenetic_ndms2 docs])
-- Move imports to top for irish_rail_transport ([@springstan] - [#29401]) ([irish_rail_transport docs])
-- Move imports to top for joaoapps_join ([@springstan] - [#29402]) ([joaoapps_join docs])
-- Upgrade psutil to 5.6.7 ([@fabaff] - [#29407]) ([systemmonitor docs])
-- Move imports to top for iglo ([@springstan] - [#29424]) ([iglo docs])
-- Move imports to top for idteck_prox ([@springstan] - [#29423]) ([idteck_prox docs])
-- Move imports to top for gogogate2 ([@springstan] - [#29411]) ([gogogate2 docs])
-- Move imports to top for hydrawise ([@springstan] - [#29421]) ([hydrawise docs])
-- Move imports to top for ihc ([@springstan] - [#29425]) ([ihc docs])
-- Move imports to top for ialarm ([@springstan] - [#29422])
-- Move imports to top for gitter ([@springstan] - [#29412]) ([gitter docs])
-- Move imports to top for homeworks ([@springstan] - [#29418]) ([homeworks docs])
-- Move imports to top for gpmdp ([@springstan] - [#29413]) ([gpmdp docs])
-- Move imports to top for greeneye_monitor ([@springstan] - [#29414]) ([greeneye_monitor docs])
-- Move imports to top for gstreamer ([@springstan] - [#29415]) ([gstreamer docs])
-- Move imports to top for habitica ([@springstan] - [#29416]) ([habitica docs])
-- Move imports to top for hikvision ([@springstan] - [#29417]) ([hikvision docs])
-- Move imports to top for horizon ([@springstan] - [#29419]) ([horizon docs])
-- Move imports to top for hunterdouglas_powerview ([@springstan] - [#29420]) ([hunterdouglas_powerview docs])
-- Move imports to top for gearbest ([@springstan] - [#29432])
-- Move imports to top for fleetgo ([@springstan] - [#29431]) ([fleetgo docs])
-- Move imports to top for fints ([@springstan] - [#29429]) ([fints docs])
-- Move imports to top for fastdotcom ([@springstan] - [#29428]) ([fastdotcom docs])
-- Move imports to top for familyhub ([@springstan] - [#29427]) ([familyhub docs])
-- Move imports to top for etherscan ([@springstan] - [#29426]) ([etherscan docs])
-- Move imports to top for fixer ([@springstan] - [#29430]) ([fixer docs])
-- Move imports to top for danfoss_air ([@springstan] - [#29435]) ([danfoss_air docs])
-- Updated frontend to 20191204.0 ([@bramkragten] - [#29461]) ([frontend docs])
-- Move imports to top for litejet ([@springstan] - [#29481]) ([litejet docs])
-- Move imports to top for tuya ([@springstan] - [#29467]) ([tuya docs])
-- Move imports to top for zoneminder ([@springstan] - [#29468]) ([zoneminder docs])
-- Move imports to top for point ([@springstan] - [#29470]) ([point docs])
-- Move imports to top for ps4 ([@springstan] - [#29471]) ([ps4 docs])
-- Move imports to top for rainmachine ([@springstan] - [#29472]) ([rainmachine docs])
-- Move imports to top for random ([@springstan] - [#29473]) ([random docs])
-- Move imports to top for ring ([@springstan] - [#29474]) ([ring docs])
-- Move imports to top for skybell ([@springstan] - [#29475]) ([skybell docs])
-- Move imports to top for mhz19 ([@springstan] - [#29478]) ([mhz19 docs])
-- Move imports to top for mfi ([@springstan] - [#29479]) ([mfi docs])
-- Move imports to top for mailgun ([@springstan] - [#29480]) ([mailgun docs])
-- Move imports to top for logi_circle ([@springstan] - [#29482]) ([logi_circle docs])
-- Move imports to top for hlk_sw16 ([@springstan] - [#29483]) ([hlk_sw16 docs])
-- Move imports to top for history ([@springstan] - [#29484]) ([history docs])
-- Move imports to top for geo_json_events ([@springstan] - [#29486]) ([geo_json_events docs])
-- Move imports to top for emulated_hue ([@springstan] - [#29488]) ([emulated_roku docs])
-- Move imports to top for deconz ([@springstan] - [#29489]) ([deconz docs])
-- Move imports to top for daikin ([@springstan] - [#29490]) ([daikin docs])
-- Move imports to top for somfy_mylink ([@springstan] - [#29464]) ([somfy_mylink docs])
-- Move imports to top for solaredge ([@springstan] - [#29463]) ([solaredge docs])
-- Move imports to top for entur_public_transport ([@springstan] - [#29459]) ([entur_public_transport docs])
-- Move imports to top for environment_canada ([@springstan] - [#29458]) ([environment_canada docs])
-- Move imports to top for sonarr ([@springstan] - [#29462]) ([sonarr docs])
-- Fix setup of Huawei LTE for which we can't get a MAC address ([@scop] - [#29455]) ([huawei_lte docs])
-- Move imports to top for emby ([@springstan] - [#29453]) ([emby docs])
-- Move imports to top for eq3btsmart ([@springstan] - [#29456]) ([eq3btsmart docs])
-- Move imports to top for enigma2 ([@springstan] - [#29452]) ([enigma2 docs])
-- Move imports to top for enocean ([@springstan] - [#29451]) ([enocean docs])
-- Move imports to top for envisalink ([@springstan] - [#29457]) ([envisalink docs])
-- Move imports to top for enphase_envoy ([@springstan] - [#29450]) ([enphase_envoy docs])
-- Move imports to top for egardia ([@springstan] - [#29448]) ([egardia docs])
-- Move imports to top for eight_sleep ([@springstan] - [#29447]) ([eight_sleep docs])
-- Update eternalegypt to 0.0.11 ([@amelchio] - [#29446]) ([netgear_lte docs])
-- Move imports to top for duke_energy ([@springstan] - [#29445])
-- Move imports to top for dunehd ([@springstan] - [#29444]) ([dunehd docs])
-- Move imports to top for dlink ([@springstan] - [#29443]) ([dlink docs])
-- Move imports to top for doorbird ([@springstan] - [#29442]) ([doorbird docs])
-- Move imports to top for directv ([@springstan] - [#29441]) ([directv docs]) ([directv docs])
-- Move imports to top for datadog ([@springstan] - [#29440]) ([datadog docs])
-- Move imports to top for deluge ([@springstan] - [#29438]) ([deluge docs])
-- Move imports to top for clementine ([@springstan] - [#29437]) ([clementine docs])
-- Move imports to top for asuswrt ([@springstan] - [#29436]) ([asuswrt docs])
-- Move imports to top for canary ([@springstan] - [#29449]) ([canary docs])
-- Switch iperf3 to generate a new client every time it runs a test ([@rohankapoorcom] - [#29495]) ([iperf3 docs])
-- Update pyhomematic ([@danielperna84] - [#29477]) ([homematic docs])
-- Limit available heat/cool modes for HomeKit thermostats ([@neffs] - [#28586]) ([homekit docs]) (beta fix)
-- Increase somfy SCAN_INTERVAL ([@tetienne] - [#29524]) ([somfy docs]) (beta fix)
-- Bump georss_generic_client to 0.3 ([@exxamalte] - [#29532]) ([geo_rss_events docs]) (beta fix)
-- Huawei LTE device tracker fixes ([@scop] - [#29551]) ([huawei_lte docs]) (beta fix)
-- Change source of device_info ([@Santobert] - [#29570]) ([neato docs]) (beta fix)
-- Only update disabled_by when enabled default and entity enabled states differ ([@Kane610] - [#29643]) ([unifi docs]) (beta fix)
-- Fix unit_of_measurement for Starline temperature sensors ([@Anonym-tsk] - [#29740]) ([starline docs]) (beta fix)
-- HomeAssistant-pyozw 0.1.7 ([@pvizeli] - [#29743]) ([zwave docs]) (beta fix)
-- Updated frontend to 20191204.1 ([@bramkragten] - [#29787]) ([frontend docs]) (beta fix)
-- Bump Roku to 4.0.0 ([@bwarden] - [#29809]) ([roku docs]) (beta fix)
-- Add user-agent to fix dwd_weather_warnings setup error ([@springstan] - [#29596]) ([dwd_weather_warnings docs]) (beta fix)
-- Add more logging to help future debug situations ([@Kane610] - [#29800]) ([unifi docs]) (beta fix)
-- UniFi - honor detection time when UniFi wire bug happens ([@Kane610] - [#29820]) ([unifi docs]) (beta fix)
-- UniFi - Handle disabled switches ([@Kane610] - [#29824]) ([unifi docs]) (beta fix)
-- Remove uvloop event policy ([@pvizeli] - [#29835]) (beta fix)
-
+- 添加 verisure 以太网状态 ([@thomasgermain] - [#28656]) ([verisure docs])
+- 将 pyotgw 升级到 0.5b1 ([@mvn23] - [#28751]) ([opentherm_gw docs])
+- 为 Demo 添加配置条目和设备支持 ([@bramkragten] - [#28702]) ([demo docs])
+- 添加对 SimpliSafe 锁的支持 ([@bachya] - [#28672]) ([simplisafe docs])（新平台）
+- 卸载 Ambient PWS 时的小幅速度提升 ([@bachya] - [#28756]) ([ambient_station docs])
+- 卸载 Notion 时的小幅速度提升 ([@bachya] - [#28757]) ([notion docs])
+- 卸载 OpenUV 时的小幅速度提升 ([@bachya] - [#28758]) ([openuv docs])
+- 卸载 RainMachine 时的小幅速度提升 ([@bachya] - [#28759]) ([rainmachine docs])
+- 将 ephem 升级到 3.7.7.0 ([@fabaff] - [#28715]) ([season docs])
+- 在 urllib.parse.quote 方法中将加号添加到安全字符 ([@springstan] - [#28763]) ([squeezebox docs])
+- DECONZ - 为 Deconz 添加对 aqara 86sw2 开关的设备触发器支持 ([@bramkragten] - [#28767]) ([deconz docs])
+- 将 pytest 升级到 5.2.3 ([@cgtobi] - [#28785])
+- 将 Tesla 转换为异步 ([@alandtse] - [#28748]) ([tesla docs])
+- 将 home mitemp_bt 升级到 0.0.3。它包含一个重要的读取错误修复… ([@herrlado] - [#28765]) ([mitemp_bt docs])
+- 更改 Samsung TV 上一曲和下一曲命令的键 ([@tulindo] - [#28213]) ([samsungtv docs])（重大变更）
+- 添加对 Hisense AEH-W4A1 WiFi 模块（空调遥控）的支持 ([@bannhead] - [#28641]) ([hisense_aehw4a1 docs])（新集成）
+- 将 sqlalchemy 升级到 1.3.11 ([@fabaff] - [#28721]) ([recorder docs]) ([sql docs])
+- 将 pyHik 库升级到 0.2.5 以修复 id 和防拆问题 ([@mezz64] - [#28807]) ([hikvision docs])
+- 升级 pylint，调整配置 ([@scop] - [#28798])
+- Lint 排除项 ([@scop] - [#28655])
+- 添加 ombi 密码认证选项 ([@larssont] - [#28742]) ([ombi docs])
+- 移动 braviatv 组件中的导入 ([@Bouni] - [#27855]) ([braviatv docs]) ([braviatv docs]) ([braviatv docs])
+- 截断传感器状态值 ([@michaeldavie] - [#28788]) ([environment_canada docs])
+- 将 alpha_vantage 升级到 2.1.2 ([@fabaff] - [#28810]) ([alpha_vantage docs])
+- 将 shodan 升级到 1.19.1 ([@fabaff] - [#28809]) ([shodan docs])
+- 改进 input_datetime/reproduce_state 的覆盖率 ([@Santobert] - [#28272]) ([input_datetime docs])
+- 将 androidtv 升级到 0.0.34 ([@JeffLIrion] - [#28816]) ([androidtv docs])
+- 为 wake-on-lan 添加 broadcast_address ([@uSpike] - [#28793]) ([panasonic_viera docs])
+- 为 WOL 和 samsungtv 添加广播地址 ([@JayNewstrom] - [#28819]) ([samsungtv docs])
+- 统一命名 ([@fabaff] - [#28830]) ([wake_on_lan docs])（重大变更）
+- ESPHome 气候功能 ([@glmnet] - [#28786]) ([esphome docs])
+- 实现更多 Comfoconnect 传感器 ([@michaelarnauts] - [#28817]) ([comfoconnect docs])
+- 添加 bandit，用于捕获已知的易受攻击的 XML 解析 ([@scop] - [#28341])
+- 使 intents 在无语音的情况下结束 Snips 会话 ([@Romkabouter] - [#28820]) ([snips docs])
+- 更新 Vivotek 摄像头集成 ([@HarlemSquirrel] - [#28841]) ([vivotek docs])
+- 移动 owntracks 组件中的导入 ([@Quentame] - [#27780]) ([owntracks docs])
+- 更新 roomba 集成 ([@freekode] - [#28560]) ([roomba docs])
+- GeoNet 新西兰火山警报级别传感器 ([@exxamalte] - [#26901]) ([geonetnz_volcano docs])（新集成）
+- 添加 VersaSense 组件 ([@flamm3blemuff1n] - [#24619]) ([versasense docs])（新集成）
+- 将 pyps4-2ndscreen 升级到 1.0.3 ([@ktnrg45] - [#28874]) ([ps4 docs])
+- Pulseaudio：默认端口从 4712 更改为 4713 ([@springstan] - [#28857]) ([pulseaudio_loopback docs])（重大变更）
+- 为月亮传感器添加基于状态的图标 ([@Mariusthvdb] - [#28743]) ([moon docs])
+- 将 alarmdecoder 的导入移至顶部 ([@frenck] - [#28862]) ([alarmdecoder docs])
+- 将 aftership 的导入移至顶部 ([@frenck] - [#28860]) ([aftership docs])
+- 将 serial_pm 的导入移至顶部 ([@frenck] - [#28861]) ([serial_pm docs])
+- 将重复 YAML 键的日志降级为警告 ([@frenck] - [#28851])
+- 将实体标记为抽象类 ([@balloob] - [#28869]) ([climate docs])
+- 将 @rohankapoorcom 添加为 speedtestdotnet 和 fastdotcom 的 CODEOWNERS ([@rohankapoorcom] - [#28879]) ([fastdotcom docs]) ([speedtestdotnet docs])
+- 为 conversation 添加 HTTP 视图，以通过 JSON POST 处理意图 ([@synesthesiam] - [#28818]) ([conversation docs])
+- 添加 ZHA 服务以发送组命令 ([@abmantis] - [#28823]) ([zha docs])
+- 将 pytest 升级到 5.3.0 ([@frenck] - [#28883])
+- 允许通过 tcp 连接 rfxtrx ([@foxy82] - [#28297]) ([rfxtrx docs])
+- 更新 Roku 组件的 services.yaml ([@raman325] - [#28887])
+- issue_zigbee_cluster_commands 的命令参数。([@Adminiuga] - [#28885]) ([zha docs])
+- 更新 cloudflare 组件的 services.yaml ([@raman325] - [#28888])
+- 更新 keyboard 组件的 services.yaml ([@raman325] - [#28889])
+- 将 herepy 升级到 0.6.3.3 ([@eifinger] - [#28907]) ([here_travel_time docs])
+- 更新 **init**.py ([@SNoof85] - [#28911]) ([freebox docs])
+- 延迟 Plex websocket 连接以避免竞态 ([@jjlawren] - [#28934]) ([plex docs])（beta 修复）
+- 将 verisure 升级到 vsure 1.5.4 和 jsonpath 0.82 ([@persandstrom] - [#28933]) ([verisure docs])
+- 为 Deconz 添加对 Aqara WXKG11LM 2016 开关的设备触发器支持 ([@kurniawan77] - [#28946]) ([deconz docs])
+- 修复 mediumvioletred 的拼写错误 ([@awkwardDuck] - [#28941])
+- 添加四舍五入到 0.5 的模板方法 ([@tofuSCHNITZEL] - [#28948])
+- 修复 preset_mode(s) 属性的返回值 ([@akasma74] - [#27751]) ([generic_thermostat docs])
+- 通过对实体快照创建场景 ([@Santobert] - [#28939]) ([homeassistant docs])
+- 添加 Proxmox VE 集成 ([@K4ds3] - [#27315]) ([proxmoxve docs])（新集成）
+- 添加 flume 支持 ([@ChrisMandich] - [#27235]) ([flume docs])（新集成）
+- 将 rest_command 的 request 重命名为 response，为异常添加 exc_info ([@Misiu] - [#28521]) ([rest_command docs])
+- 将 youtube_dl 升级到 2019.11.22 ([@BKPepe] - [#28964]) ([media_extractor docs])
+- 将 pypca 升级到 0.0.7 ([@majuss] - [#28976]) ([elv docs])
+- 捕获 Zeroconf 异常 ([@fabaff] - [#28728]) ([zeroconf docs])
+- 更新 pyjuicenet 依赖 ([@jesserockz] - [#28958]) ([juicenet docs])
+- 将 mutagen 升级到 1.43.0 ([@fabaff] - [#28984]) ([tts docs])
+- 将 keenetic NDMS2 客户端版本升级到 0.0.11 ([@foxel] - [#28990]) ([keenetic_ndms2 docs])
+- 将 zeroconf 升级到 0.24.0 ([@fabaff] - [#28986]) ([zeroconf docs])
+- 将 shodan 升级到 1.20.0 ([@fabaff] - [#28983]) ([shodan docs])
+- 确保运行 Pylint 时存在 wheel 包 ([@frenck] - [#29012])
+- 将 volkszaehler 的导入移至顶部 ([@springstan] - [#29025]) ([volkszaehler docs])
+- 放宽 Spotify 播放列表名称验证 ([@springstan] - [#28684]) ([spotify docs])
+- 将 Tado 的导入移至顶部。([@michaelarnauts] - [#29016]) ([tado docs])
+- 为供暖区域添加提前启动传感器 ([@andersonshatch] - [#28732]) ([tado docs])
+- 修复 #27028 ([@pschmitt] - [#29042]) ([roomba docs])
+- 将 philips_js 的导入移至顶层 ([@Quentame] - [#29003]) ([philips_js docs])
+- 将 watson_tts 的导入移至顶部 ([@springstan] - [#29023]) ([watson_tts docs])
+- 将 todoist 的导入移至顶部 ([@springstan] - [#29022]) ([todoist docs])
+- 将 geizhals 的导入移至顶部 ([@springstan] - [#29021]) ([geizhals docs])
+- 将 discord.py 升级到 1.2.5 ([@fabaff] - [#28998]) ([discord docs])
+- 捕获 samsungtv websocket 异常 ([@escoand] - [#28849]) ([samsungtv docs])
+- 将 discovery 的导入移至顶部 ([@springstan] - [#29020]) ([discovery docs])
+- 通过 Emulated Hue 报告设备不可用状态 ([@challs] - [#29029]) ([emulated_hue docs])
+- 在 tado 气候组件中使用 TADO_MODE 进行温度覆盖。([@michaelarnauts] - [#29014]) ([tado docs])
+- 将 edimax 的导入移至顶层 ([@Quentame] - [#29053]) ([edimax docs])
+- 将 vizio 的导入移至顶层 ([@Quentame] - [#29046]) ([vizio docs])
+- 将 dyson 的导入移至顶层 ([@Quentame] - [#29047]) ([dyson docs])
+- 添加错误检查 ([@kuchel77] - [#29041]) ([synologydsm docs])
+- 将 ebox 的导入移至顶层 ([@Quentame] - [#29048]) ([ebox docs])
+- 将 ecoal_boiler 的导入移至顶层 ([@Quentame] - [#29049]) ([ecoal_boiler docs])
+- 将 ffmpeg_motion 和 ffmpeg_noise 的导入移至顶部 ([@springstan] - [#29026]) ([ffmpeg_motion docs]) ([ffmpeg_noise docs])
+- 将 fibaro 的导入移至顶层 ([@Quentame] - [#28995]) ([fibaro docs])
+- 为 ESPHome 添加 climate hvac_action ([@OttoWinter] - [#28993]) ([esphome docs])
+- HomematicIP Cloud 代码维护 ([@SukramJ] - [#28980]) ([homematicip_cloud docs])
+- 修复脚手架生成脚本中的拼写错误 ([@cgtobi] - [#29058])
+- 将 hdmi_cec 的导入移至顶层 ([@Quentame] - [#29056]) ([hdmi_cec docs])
+- 处理 SAJ 逆变器的离线状态（修复 #29007）([@fredericvl] - [#29009]) ([saj docs])
+- 为 Python 3.8 将 numpy 升级到 1.17.4 / opencv 升级到 4.1.2 ([@pvizeli] - [#29061]) ([iqvia docs]) ([opencv docs]) ([tensorflow docs]) ([trend docs])
+- 移除 < 0.97 的 Huawei LTE 传感器唯一 ID 迁移变通方案 ([@scop] - [#29060]) ([huawei_lte docs])
+- 将 econet 的导入移至顶层 ([@Quentame] - [#29050]) ([econet docs])
+- 在 version 集成中跟踪 Raspberry Pi 4 镜像 ([@basnijholt] - [#29059]) ([version docs])
+- 修复气候设备动作 ([@SukramJ] - [#28660]) ([climate docs])
+- 将 lupupy 升级到 0.0.18 ([@majuss] - [#28989]) ([lupusec docs])
+- 将 yi 的导入移至顶层 ([@Quentame] - [#29001]) ([yi docs])
+- Nilu 集成代码所有者 ([@hfurubotten] - [#29081]) ([nilu docs])
+- Entur 公共交通代码所有者 ([@hfurubotten] - [#29080]) ([entur_public_transport docs])
+- 将 eddystone_temperature 的导入移至顶层 ([@Quentame] - [#29052]) ([eddystone_temperature docs])
+- 基于开关 device_class 支持默认显示类别。([@ochlocracy] - [#28221]) ([alexa docs])
+- 为窗帘实体添加 Alexa.ModeController，新增打开/关闭语音指令！([@ochlocracy] - [#28309]) ([alexa docs])
+- 修复 opentherm_gw 配置流程迁移 ([@mvn23] - [#28474]) ([opentherm_gw docs])
+- 为 alexa InputController 添加有效输入 ([@ochlocracy] - [#28483]) ([alexa docs])
+- 将 epsonworkforce 的导入移至顶层 ([@Quentame] - [#29086]) ([epsonworkforce docs])
+- 将 velux 的导入移至顶层 ([@Quentame] - [#29085]) ([velux docs])
+- 将 upnp 的导入移至顶层 ([@Quentame] - [#29083]) ([upnp docs])
+- 将 dlna_dmr 的导入移至顶层 ([@Quentame] - [#29082]) ([dlna_dmr docs])
+- 将 xfinity 的导入移至顶部 ([@springstan] - [#29077])
+- 将 xeoma 的导入移至顶部 ([@springstan] - [#29076]) ([xeoma docs])
+- 将 version 的导入移至顶部 ([@springstan] - [#29075]) ([version docs])
+- 将 yale_smart_alarm 的导入移至顶部 ([@springstan] - [#29074]) ([yale_smart_alarm docs])
+- 将 xiaomi_tv 的导入移至顶部 ([@springstan] - [#29073]) ([xiaomi_tv docs])
+- 为警报控制面板添加 supported_features 以限制 device_actions ([@SukramJ] - [#29065])
+- 将 hangouts 的导入移至顶层 ([@Quentame] - [#29055]) ([hangouts docs])
+- 添加 SSL 配置 ([@USA-RedDragon] - [#29038]) ([opengarage docs])
+- 重构模板组件以提取公共例程 ([@grillp] - [#27064]) ([template docs])
+- 改进 Z-Wave 温控器支持 ([@oandrew] - [#27040]) ([zwave docs])（重大变更）
+- 修复 Onvif 设置错误：GetStreamURI 上连接过早结束 ([@olijouve] - [#26781]) ([onvif docs])
+- 将 esphome 的导入移至顶层 ([@Quentame] - [#29064]) ([esphome docs])
+- 将通用 media_player 的 volume_level 转换为浮点数 ([@michaelarnauts] - [#29045]) ([universal docs])
+- 将 ecovacs 的导入移至顶部 ([@springstan] - [#29017]) ([ecovacs docs])
+- 允许在 rest_command 头部使用模板 ([@PedroLamas] - [#26099]) ([rest_command docs])
+- 修复 CONFIG_SCHEMA 以及从配置中获取数据 ([@springstan] - [#28985]) ([dovado docs])
+- 允许更改 MQTT 气候的保持模式 ([@krasnoukhov] - [#28988]) ([mqtt docs])
+- 为 Modbus Climate 的温度值添加比例和偏移 ([@adamchengtkc] - [#27045]) ([modbus docs])
+- 为 bbox 传感器添加运行时间和重启次数 ([@Mryck] - [#28880]) ([bbox docs])
+- google_assistant：支持湿度传感器 ([@Shulyaka] - [#28695]) ([google_assistant docs])
+- 如果音量已禁用则不启用支持 ([@bazwilliams] - [#28635]) ([openhome docs])
+- 清理 Lint 配置 ([@scop] - [#28864])
+- 简化从 tplink smartplug.context 获取别名 ([@basnijholt] - [#28696]) ([tplink docs])
+- 在发现响应中显式包含"Alexa"接口 ([@ochlocracy] - [#28218]) ([alexa docs])
+- 修复摘要认证 rest 传感器 ([@timmccor] - [#28153]) ([rest docs])
+- 使 conversation 和 intent 具备上下文感知能力 ([@balloob] - [#28965]) ([almond docs]) ([conversation docs]) ([http docs]) ([intent_script docs]) ([light docs])
+- 修复 sinch 服务调用中空的 data 属性 ([@bendikrb] - [#28253]) ([sinch docs])
+- 修复 Alexa 测试 ([@pvizeli] - [#29100])
+- 修复 HomeKit 关联电池传感器崩溃问题 ([@adrum] - [#28974]) ([homekit docs])
+- 将 icloud 的导入移至顶层 ([@Quentame] - [#29089]) ([icloud docs])
+- 将 ee_brightbox 的导入移至顶层 ([@Quentame] - [#29054]) ([ee_brightbox docs])
+- 更新 WazeRouteCalculator，添加配置选项，修复订阅 ([@hmmbob] - [#27963]) ([waze_travel_time docs])
+- 为 caseta 设备添加序列号 ([@mdonoughe] - [#28886]) ([lutron_caseta docs])
+- 为 add_torrent 服务添加 host 字段 ([@engrbm87] - [#28653]) ([transmission docs])（重大变更）
+- 将 local_file 的服务域从'camera'更新为'local_file' ([@raman325] - [#28890]) ([local_file docs])（重大变更）
+- 将 webostv 的导入移至顶部 ([@springstan] - [#29102]) ([webostv docs])
+- 为 HomematicIP Cloud Climate 添加 hvac_action ([@SukramJ] - [#28859]) ([homematicip_cloud docs])
+- 将服务常量移至 const.py，将自定义服务移至 monoprice 域 ([@raman325] - [#29099]) ([monoprice docs])（重大变更）
+- 将 uptimerobot 的导入移至顶部 ([@springstan] - [#29103]) ([uptimerobot docs])
+- 将 twilio_call 的导入移至顶部 ([@springstan] - [#29104]) ([twilio_call docs])
+- 将 ubee 的导入移至顶部 ([@springstan] - [#29105])
+- 将 flexit 的导入移至顶层 ([@Quentame] - [#29097]) ([flexit docs])
+- 将 flunearyou 的导入移至顶层 ([@Quentame] - [#29096]) ([flunearyou docs])
+- 将 folder_watcher 的导入移至顶层 ([@Quentame] - [#29095]) ([folder_watcher docs])
+- 将 foobot 的导入移至顶层 ([@Quentame] - [#29094]) ([foobot docs])
+- 将 fortigate 的导入移至顶层 ([@Quentame] - [#29093])
+- 将 free_mobile 的导入移至顶层 ([@Quentame] - [#29092]) ([free_mobile docs])
+- 将 dominos 的导入移至顶层 ([@Quentame] - [#29090]) ([dominos docs])
+- 将 uvc 的导入移至顶部 ([@springstan] - [#29072]) ([uvc docs])
+- 将 travisci 的导入移至顶部 ([@springstan] - [#29107]) ([travisci docs])
+- 将 unifi_direct 的导入移至顶部 ([@springstan] - [#29106]) ([unifi_direct docs])
+- 将 trackr 的导入移至顶部 ([@springstan] - [#29109]) ([trackr docs])
+- 将 thinkingcleaner 的导入移至顶部 ([@springstan] - [#29110]) ([thinkingcleaner docs])
+- 将 trafikverket_weatherstation 的导入移至顶部 ([@springstan] - [#29108]) ([trafikverket_weatherstation docs])
+- 为 V3 SimpliSafe 系统添加新属性和服务 ([@bachya] - [#28997]) ([simplisafe docs])
+- 修复 Vicare 导入 ([@rappenze] - [#29071]) ([vicare docs])
+- 将 bluesound 的服务域从'media_player'更新为'bluesound' ([@raman325] - [#29111]) ([bluesound docs])（重大变更）
+- 将 blackbird 的服务域从'media_player'更新为'blackbird' ([@raman325] - [#29112]) ([blackbird docs])（重大变更）
+- 将 epson 的服务域从'media_player'更新为'epson' ([@raman325] - [#29113]) ([epson docs])（重大变更）
+- StarLine 集成 ([@Anonym-tsk] - [#27197]) ([starline docs])（新集成）
+- 修复贝叶斯传感器中所有实体触发所有观测的问题 ([@sophof] - [#28979]) ([bayesian docs])
+- 为 NZBGet 组件添加后处理任务 ([@alex3305] - [#29027]) ([nzbget docs])
+- 更新 roomba 垃圾桶状态检查 ([@freekode] - [#29030]) ([roomba docs])
+- 移除 alarm_control_panel 的 CODEOWNER ([@colinodell] - [#29114])
+- 更新 Workday 传感器支持的国家列表 ([@springstan] - [#29000]) ([workday docs])
+- 允许 rest 传感器列表响应 ([@gjbadros] - [#28835]) ([rest docs])
+- 将请求同步逻辑移入 GoogleConfig ([@elupus] - [#28227]) ([cloud docs]) ([google_assistant docs])
+- 将 tank_utility 的导入移至顶部 ([@springstan] - [#29119]) ([tank_utility docs])
+- 将 temper 的导入移至顶部 ([@springstan] - [#29118]) ([temper docs])
+- 将 touchline 的导入移至顶部 ([@springstan] - [#29117]) ([touchline docs])
+- 将 traccar 的导入移至顶部 ([@springstan] - [#29116]) ([traccar docs])
+- UpCloud 更新 ([@scop] - [#28646]) ([upcloud docs])
+- 将 huawei-lte-api 升级到 1.4.4 ([@scop] - [#29130]) ([huawei_lte docs])
+- 将支持的 apprise 版本升级到 0.8.2 ([@caronc] - [#29125]) ([apprise docs])
+- 将 html5 服务移至 html5 域 ([@raman325] - [#29145]) ([html5 docs])（重大变更）
+- 将 nuki 服务移至 nuki 域的 services.yaml 并移除缺失的服务 ([@raman325] - [#29138])
+- 将 elkm1 的服务域从'alarm_control_panel'更新为'elkm1' ([@raman325] - [#29128]) ([elkm1 docs])（重大变更）
+- 将 neato 服务移至 neato 域 ([@raman325] - [#29148]) ([neato docs])（重大变更）
+- 将 icloud 服务移至 icloud 域 ([@raman325] - [#29144]) ([icloud docs])（重大变更）
+- 将 econet 服务移至 econet 域 ([@raman325] - [#29149]) ([econet docs])（重大变更）
+- 将 songpal 服务移至 songpal 域 ([@raman325] - [#29143]) ([songpal docs])（重大变更）
+- 将 facebox 服务移至 facebox 域 ([@raman325] - [#29151]) ([facebox docs])（重大变更）
+- 将 wink 服务定义从 lock 移至 wink 域 ([@raman325] - [#29137]) ([wink docs])（重大变更）
+- 将 lifx 的服务域从'light'更新为'lifx' ([@raman325] - [#29136]) ([lifx docs])（重大变更）
+- 将服务常量移至 const.py，将频道服务移至 channels 域 ([@raman325] - [#29139]) ([channels docs])（重大变更）
+- 添加 intent 集成以暴露意图处理 API ([@balloob] - [#29124]) ([conversation docs])（新集成）
+- 将 todoist 的服务域从'calendar'更新为'todoist' ([@raman325] - [#29131]) ([todoist docs])（重大变更）
+- 更新 envisalink 服务域 ([@raman325] - [#29126]) ([envisalink docs])（重大变更）
+- 将 mysensors 的服务域从'switch'更新为'mysensor… ([@raman325] - [#29147]) ([mysensors docs])
+- 移除没有设备订阅 ios.notify 的 iOS 警告 ([@TomBrien] - [#29153]) ([ios docs])
+- 为小米 Roborock 扫地机器人添加"轻柔"模式 ([@abmantis] - [#29004]) ([xiaomi_miio docs])
+- 将 mill 的服务域从'climate'更新为'mill' ([@raman325] - [#29132]) ([mill docs])（重大变更）
+- 将 squeezebox 服务移至 squeezebox 域 ([@raman325] - [#29141]) ([squeezebox docs])（重大变更）
+- 添加 opentherm_gw 设备支持 ([@mvn23] - [#28722]) ([opentherm_gw docs])（重大变更）
+- 更新 nuheat 的 services.yaml ([@raman325] - [#29133]) ([nuheat docs])
+- 将 yamaha 服务移至 yamaha 域 ([@raman325] - [#29142]) ([yamaha docs])（重大变更）
+- 将 harmony 的服务域从 'remote' 更新为 'harmony' ([@raman325] - [#29146]) ([harmony docs])
+- 为 matrix 服务添加 services.yaml 描述 ([@raman325] - [#29159])
+- 将 ifttt 的服务域从 'alarm_control_panel' 更新为 'ifttt' ([@raman325] - [#29129]) ([ifttt docs])（重大变更）
+- 为 media_player.turn_on 使用 roku.poweron 方法 ([@bwarden] - [#29123]) ([roku docs])
+- 恢复犹太历节日类型 id 支持 ([@tsvi] - [#29168]) ([jewish_calendar docs])
+- 将 import 移至顶部并为 pilight 添加服务定义 ([@raman325] - [#29163]) ([pilight docs])
+- 缩短连接超时以避免配置流程超时 ([@jjlawren] - [#29172]) ([plex docs])
+- 处理设备可能为 None 的情况 ([@Kane610] - [#29171]) ([deconz docs])
+- 更改 apns 服务域并移除未使用的变量 ([@raman325] - [#29165]) ([apns docs])（重大变更）
+- 将 bluetooth_tracker 的服务名称和域从 'device_tracker' 更新为 'bluetooth_tracker' ([@raman325] - [#29161]) ([bluetooth_tracker docs])（重大变更）
+- 为服务添加 services.yaml 描述 ([@raman325] - [#29160])
+- 将 soundtouch 服务移至 soundtouch 域 ([@raman325] - [#29140]) ([soundtouch docs])（重大变更）
+- 将 wemo 服务移至 wemo 域 ([@raman325] - [#29135]) ([wemo docs])（重大变更）
+- 将 alarmdecoder 的服务域从 'alarm_control_panel' 更新为 'alarmdecoder' ([@raman325] - [#29127]) ([alarmdecoder docs])（重大变更）
+- 为 lutron_caseta 添加风扇支持 ([@djj211] - [#29033]) ([lutron_caseta docs])（新平台）
+- 修复 mobile app 设备标识符 ([@balloob] - [#29173]) ([mobile_app docs])
+- 更新 demo 服务域和服务描述 ([@raman325] - [#29164]) ([demo docs])（重大变更）
+- 将 GoogleConfig 初始化移至组件的设置中 ([@elupus] - [#29170]) ([google_assistant docs])
+- 将 plexwebsocket 升级到 0.0.6 ([@jjlawren] - [#29175]) ([plex docs])
+- 添加对 Somfy 窗帘电机的支持 ([@tetienne] - [#29057]) ([somfy docs])（新平台）
+- 仅在正在使用云时才创建云用户 ([@balloob] - [#29150]) ([cloud docs])
+- Dsmr reader ([@depl0y] - [#28701]) ([dsmr_reader docs]) ([fleetgo docs]) ([openhardwaremonitor docs])（新集成）
+- 为 fritzbox_callmonitor 解析主机名 ([@guillempages] - [#28761]) ([fritzbox_callmonitor docs])
+- 将 psutil 升级到 5.6.6 ([@fabaff] - [#29192]) ([systemmonitor docs])
+- 将 usgs_earthquakes_feed 的 import 移至顶部 ([@springstan] - [#29202]) ([usgs_earthquakes_feed docs])
+- 将 syncthru 的 import 移至顶部 ([@springstan] - [#29206]) ([syncthru docs])
+- 将 tapsaff 的 import 移至顶部 ([@springstan] - [#29205]) ([tapsaff docs])
+- 将 tautulli 的 import 移至顶部 ([@springstan] - [#29204]) ([tautulli docs])
+- 将 tof 的 import 移至顶部 ([@springstan] - [#29203]) ([tof docs])
+- 将 volvooncall 的 import 移至顶部 ([@springstan] - [#29201]) ([volvooncall docs])
+- 将 vultr 的 import 移至顶部 ([@springstan] - [#29200]) ([vultr docs])
+- 将 youtube_dl 升级到 2019.11.28 ([@fabaff] - [#29199]) ([media_extractor docs])
+- 将 wirelesstag 的 import 移至顶部 ([@springstan] - [#29198]) ([wirelesstag docs])
+- 将 zabbix 的 import 移至顶部 ([@springstan] - [#29195]) ([zabbix docs])
+- 将 zhong_hong 的 import 移至顶部 ([@springstan] - [#29194]) ([zhong_hong docs])
+- 将 ziggo_mediabox_xl 的 import 移至顶部 ([@springstan] - [#29193]) ([ziggo_mediabox_xl docs])
+- 处理 Environment Canada 长状态值截断时的 None ([@michaeldavie] - [#29208]) ([environment_canada docs])
+- 将 xiaomi_aqara 的 import 移至顶部 ([@springstan] - [#29196]) ([xiaomi_aqara docs])
+- 将 xiaomi 的 import 移至顶部 ([@springstan] - [#29197]) ([xiaomi docs])
+- 将 NSW Rural Fire Service 集成迁移到异步库 ([@exxamalte] - [#29181]) ([nsw_rural_fire_service_feed docs])
+- 修复 somfy 开关，使其继承 SwitchDevice 而非 ToggleEntity ([@tetienne] - [#29182]) ([somfy docs])
+- 允许通过温度控制 Tado 热水设备 ([@springstan] - [#29191]) ([tado docs])
+- 允许关闭 tado 热水器 ([@michaelarnauts] - [#29221]) ([tado docs])
+- 将 switchbot 的 import 移至顶部 ([@springstan] - [#29229]) ([switchbot docs])
+- 将 starlingbank 的 import 移至顶部 ([@springstan] - [#29233]) ([starlingbank docs])
+- 将 tahoma 的 import 移至顶部 ([@springstan] - [#29232]) ([tahoma docs])
+- 将 synologdsm 的 import 移至顶部 ([@springstan] - [#29231]) ([synologydsm docs])
+- 将 synology 的 import 移至顶部 ([@springstan] - [#29230]) ([synology docs])
+- 将 supla 的 import 移至顶部 ([@springstan] - [#29226]) ([supla docs])
+- 将 streamlabswater 的 import 移至顶部 ([@springstan] - [#29225]) ([streamlabswater docs])
+- 将 stiebel_eltron 的 import 移至顶部 ([@springstan] - [#29224]) ([stiebel_eltron docs])
+- 将 swiss_hydrological_data 的 import 移至顶部 ([@springstan] - [#29227]) ([swiss_hydrological_data docs])
+- 将 swiss_public_transport 的 import 移至顶部 ([@springstan] - [#29228]) ([swiss_public_transport docs])
+- 处理 DSMR Reader 的评审意见 ([@depl0y] - [#29209]) ([dsmr_reader docs])
+- 将 simplisafe 的 import 移至顶部 ([@springstan] - [#29262]) ([simplisafe docs])
+- 将 route53 的 import 移至顶部 ([@springstan] - [#29273]) ([route53 docs])
+- 将 roomba 的 import 移至顶部 ([@springstan] - [#29272]) ([roomba docs])
+- 将 rpi_rf 的 import 移至顶部 ([@springstan] - [#29271]) ([rpi_rf docs])
+- 将 rova 的 import 移至顶部 ([@springstan] - [#29269]) ([rova docs])
+- 将 russound_rnet 的 import 移至顶部 ([@springstan] - [#29268]) ([russound_rnet docs])
+- 将 russound_rio 的 import 移至顶部 ([@springstan] - [#29267]) ([russound_rio docs])
+- 将 rpi_gpio_pwm 的 import 移至顶部 ([@springstan] - [#29270]) ([rpi_gpio_pwm docs])
+- 将 sabnzbd 的 import 移至顶部 ([@springstan] - [#29266]) ([sabnzbd docs])
+- 将 satel_integra 的 import 移至顶部 ([@springstan] - [#29263]) ([satel_integra docs])
+- 将 simplepush 的 import 移至顶部 ([@springstan] - [#29261]) ([simplepush docs])
+- 将 sht31 的 import 移至顶部 ([@springstan] - [#29260]) ([sht31 docs])
+- 将 sensehat 的 import 移至顶部 ([@springstan] - [#29259]) ([sensehat docs])
+- 将 tradfri 的 import 移至顶部 ([@springstan] - [#29247]) ([tradfri docs])
+- 将 spider 的 import 移至顶部 ([@springstan] - [#29249]) ([spider docs])
+- 将 sochain 的 import 移至顶部 ([@springstan] - [#29250]) ([sochain docs])
+- 将 smarty 的 import 移至顶部 ([@springstan] - [#29251]) ([smarty docs])
+- 将 sisyphus 的 import 移至顶部 ([@springstan] - [#29252]) ([sisyphus docs])
+- 将 scsgate 的 import 移至顶部 ([@springstan] - [#29257]) ([scsgate docs])
+- Neato 减少 API 调用 ([@Santobert] - [#29156]) ([neato docs])
+- 修复 Espalexa 被识别为 Hue Bridge 的问题 ([@frenck] - [#29237]) ([hue docs])
+- 为 alarm_control_panel 添加设备触发器 ([@springstan] - [#29068]) ([alarm_control_panel docs])
+- 修复位置中包含非 ASCII 字符时 Hue 的连接问题 ([@bramkragten] - [#29213]) ([hue docs])
+- 将 sense 的 import 移至顶部 ([@springstan] - [#29258]) ([sense docs])
+- 在需要更多用户输入时停止 Plex 配置流程的 import ([@jjlawren] - [#29241]) ([plex docs])
+- 为 Huawei LTE 添加二进制传感器支持和移动连接传感器 ([@scop] - [#28226]) ([huawei_lte docs])（新平台）
+- 将 roku 的 import 移至顶部 ([@springstan] - [#29289]) ([roku docs])
+- 将 raincloud 的 import 移至顶部 ([@springstan] - [#29283]) ([raincloud docs])
+- 将 rocketchat 的 import 移至顶部 ([@springstan] - [#29288]) ([rocketchat docs])
+- 升级 Tibber 库 ([@Danielhiversen] - [#29290]) ([tibber docs])
+- 将 ripple 的 import 移至顶部 ([@springstan] - [#29287]) ([ripple docs])
+- 将 remote_rpi_gpio 的 import 移至顶部 ([@springstan] - [#29286]) ([remote_rpi_gpio docs])
+- 将 recswitch 的 import 移至顶部 ([@springstan] - [#29285]) ([recswitch docs])
+- 将 raspyrfm 的 import 移至顶部 ([@springstan] - [#29284]) ([raspyrfm docs])
+- 为 ATEN 环保 PDU 添加 ATEN PE 组件 ([@mtdcr] - [#27960]) ([aten_pe docs])（新集成）
+- 将 mypy 升级到 0.750 ([@scop] - [#29294])
+- 将 seventeentrack 的 import 移至顶部 ([@springstan] - [#29264]) ([seventeentrack docs])
+- 改进无主机名 Huawei LTE 设备追踪器实体的命名和属性 ([@scop] - [#29281]) ([huawei_lte docs])
+- 限制对 Philips Hue 的并行请求数量 ([@bramkragten] - [#29189]) ([hue docs])
+- 将意图注册移至独立的集成 ([@balloob] - [#29280]) ([conversation docs]) ([cover docs]) ([light docs]) ([shopping_list docs])（重大变更）
+- 全面改造 Emulated Hue ([@NobleKangaroo] - [#28317]) ([emulated_hue docs])（重大变更）
+- 为季节传感器添加 name 选项 ([@springstan] - [#29302]) ([season docs])
+- 添加能力属性（capability-attributes）([@balloob] - [#29306]) ([light docs])
+- 在异常时清除 miflora 传感器状态 ([@ferbar] - [#29276]) ([miflora docs])（重大变更）
+- 内联 MQTT paho 的 import ([@balloob] - [#29177]) ([mqtt docs])
+- 将 xiaomi_miio 的服务域从基础域更新为 xiaomi_miio 域 ([@raman325] - [#29134]) ([xiaomi_miio docs])（重大变更）
+- 添加 Emulated Hue 代码所有者 ([@NobleKangaroo] - [#29319]) ([emulated_hue docs])
+- Broadlink 遥控器 ([@felipediel] - [#26528]) ([broadlink docs])（新平台）
+- 将 python_script 的 import 移至顶部 ([@springstan] - [#29331]) ([python_script docs])
+- 将 postnl 的 import 移至顶部 ([@springstan] - [#29330])
+- 将 prezzibenzina 的 import 移至顶部 ([@springstan] - [#29329])
+- 将 quantum_gateway 的 import 移至顶部 ([@springstan] - [#29327]) ([quantum_gateway docs])
+- 将 qnap 的 import 移至顶部 ([@springstan] - [#29326]) ([qnap docs])
+- 将 qbittorrent 的 import 移至顶部 ([@springstan] - [#29325]) ([qbittorrent docs])
+- 将 plum_lightpad 的 import 移至顶部 ([@springstan] - [#29324]) ([plum_lightpad docs])
+- 将 rachio 的 import 移至顶部 ([@springstan] - [#29323]) ([rachio docs])
+- 改进二进制传感器的 Alexa 接口选择 ([@abmantis] - [#29120]) ([alexa docs])
+- 为 Alexa 添加对 "name" channelMetadata 属性的检查 ([@Dilbert66] - [#29279]) ([alexa docs])
+- 将 qwikswitch 的 import 移至顶部 ([@springstan] - [#29328]) ([qwikswitch docs])
+- 将 radarr 的 import 移至顶部 ([@springstan] - [#29322]) ([radarr docs])
+- 改进 WLED 对 RGBW 灯带的白色值支持 ([@frenck] - [#29312]) ([wled docs])
+- 删除错误的 "mdi:brightness-3" ([@Mariusthvdb] - [#29309]) ([moon docs])
+- 在服务调用中省略实体 ID 时不再选中所有实体 ([@balloob] - [#29178])（重大变更）
+- 更新 heatmiserv3 集成 ([@andylockran] - [#29006]) ([heatmiser docs])（重大变更）
+- Google 助手存储已连接的代理 ([@elupus] - [#29158]) ([cloud docs]) ([google_assistant docs])
+- 向 Google 报告不可用的实体 ([@elupus] - [#28501]) ([google_assistant docs])
+- 为 arcam_fmj 集成添加初始测试套件 ([@elupus] - [#29335])
+- 修复 uvloop 警告 ([@pvizeli] - [#29341]) ([stream docs])
+- 将 pushetta 的 import 移至顶部 ([@springstan] - [#29332])
+- 将 pencom 的 import 移至顶部 ([@springstan] - [#29348]) ([pencom docs])
+- 为所有 telegram_bot 消息包含消息 id ([@luca-angemi] - [#29315]) ([telegram_bot docs])
+- 在 prometheus 中忽略温控实体的状态 ([@springstan] - [#29346]) ([prometheus docs])
+- 将 owlet 的 import 移至顶部 ([@springstan] - [#29352])
+- 渲染复杂模板对象时保持非模板值不变 ([@balloob] - [#29353])
+- 将 opple 的 import 移至顶部 ([@springstan] - [#29372]) ([opple docs])
+- 将 orvibo 的 import 移至顶部 ([@springstan] - [#29371]) ([orvibo docs])
+- 将 nut 的 import 移至顶部 ([@springstan] - [#29368]) ([nut docs])
+- 将 mycroft 的 import 移至顶部 ([@springstan] - [#29355]) ([mycroft docs])
+- 将 enturclient 升级到 0.2.1 ([@hfurubotten] - [#29375]) ([entur_public_transport docs])
+- 移除 mobile_app 对云的依赖 ([@balloob] - [#29373]) ([mobile_app docs])（重大变更）
+- 将 opensensemap 的 import 移至顶部 ([@springstan] - [#29370]) ([opensensemap docs])
+- 将 mystrom 的 import 移至顶部 ([@springstan] - [#29356]) ([mystrom docs])
+- 将 nello 的 import 移至顶部 ([@springstan] - [#29361]) ([nello docs]) ([nello docs])
+- 将 nederlandse_spoorwegen 的 import 移至顶部 ([@springstan] - [#29360]) ([nederlandse_spoorwegen docs])
+- 将 nanoleaf 的 import 移至顶部 ([@springstan] - [#29359]) ([nanoleaf docs])
+- 将 nad 的 import 移至顶部 ([@springstan] - [#29358]) ([nad docs])
+- 将 n26 的 import 移至顶部 ([@springstan] - [#29357]) ([n26 docs])
+- 将 netdata 的 import 移至顶部 ([@springstan] - [#29362]) ([netdata docs])
+- 将 netio 的 import 移至顶部 ([@springstan] - [#29363]) ([netio docs])
+- 将 nmap_tracker 的 import 移至顶部 ([@springstan] - [#29364]) ([nmap_tracker docs])
+- 将 nmbs 的 import 移至顶部 ([@springstan] - [#29365]) ([nmbs docs])
+- 将 noaa_tides 的 import 移至顶部 ([@springstan] - [#29366]) ([noaa_tides docs])
+- 将 nuimo_controller 的 import 移至顶部 ([@springstan] - [#29367])
+- 将 openhome 的 import 移至顶部 ([@springstan] - [#29369]) ([openhome docs])
+- 允许位置更新中的负海拔值 ([@balloob] - [#29381]) ([mobile_app docs])
+- 将 lametric 的 import 移至顶部 ([@springstan] - [#29406]) ([lametric docs])
+- 将 lacrosse 的 import 移至顶部 ([@springstan] - [#29405]) ([lacrosse docs])
+- 将 kwb 的 import 移至顶部 ([@springstan] - [#29404]) ([kwb docs])
+- 将 kiwi 的 import 移至顶部 ([@springstan] - [#29403]) ([kiwi docs])
+- 将 iota 的 import 移至顶部 ([@springstan] - [#29399]) ([iota docs])
+- 将 lauch_library 的 import 移至顶部 ([@springstan] - [#29383]) ([launch_library docs])
+- 将 lg_netcast 的 import 移至顶部 ([@springstan] - [#29384]) ([lg_netcast docs])
+- 将 lightwave 的 import 移至顶部 ([@springstan] - [#29385]) ([lightwave docs])
+- 将 limitlessled 的 import 移至顶部 ([@springstan] - [#29386]) ([limitlessled docs])
+- 将 london_underground 的 import 移至顶部 ([@springstan] - [#29387]) ([london_underground docs])
+- 将 luci 的 import 移至顶部 ([@springstan] - [#29388]) ([luci docs])
+- 将 lutron 的 import 移至顶部 ([@springstan] - [#29389]) ([lutron docs])
+- 将 lutron_caseta 的 import 移至顶部 ([@springstan] - [#29390]) ([lutron_caseta docs])
+- 将 lyft 的 import 移至顶部 ([@springstan] - [#29391]) ([lyft docs])
+- 将 matrix 的 import 移至顶部 ([@springstan] - [#29392]) ([matrix docs])
+- 将 maxcube 的 import 移至顶部 ([@springstan] - [#29393]) ([maxcube docs])
+- 将 meteo_france 的 import 移至顶部 ([@springstan] - [#29394]) ([meteo_france docs]) ([meteoalarm docs])
+- 将 microsoft 的 import 移至顶部 ([@springstan] - [#29395]) ([microsoft docs])
+- 将 modem_callerid 的 import 移至顶部 ([@springstan] - [#29396]) ([modem_callerid docs])
+- 将 keenetic-ndms2 的 import 移至顶部 ([@springstan] - [#29400]) ([keenetic_ndms2 docs])
+- 将 irish_rail_transport 的 import 移至顶部 ([@springstan] - [#29401]) ([irish_rail_transport docs])
+- 将 joaoapps_join 的 import 移至顶部 ([@springstan] - [#29402]) ([joaoapps_join docs])
+- 将 psutil 升级到 5.6.7 ([@fabaff] - [#29407]) ([systemmonitor docs])
+- 将 iglo 的 import 移至顶部 ([@springstan] - [#29424]) ([iglo docs])
+- 将 idteck_prox 的 import 移至顶部 ([@springstan] - [#29423]) ([idteck_prox docs])
+- 将 gogogate2 的 import 移至顶部 ([@springstan] - [#29411]) ([gogogate2 docs])
+- 将 hydrawise 的 import 移至顶部 ([@springstan] - [#29421]) ([hydrawise docs])
+- 将 ihc 的 import 移至顶部 ([@springstan] - [#29425]) ([ihc docs])
+- 将 ialarm 的 import 移至顶部 ([@springstan] - [#29422])
+- 将 gitter 的 import 移至顶部 ([@springstan] - [#29412]) ([gitter docs])
+- 将 homeworks 的 import 移至顶部 ([@springstan] - [#29418]) ([homeworks docs])
+- 将 gpmdp 的 import 移至顶部 ([@springstan] - [#29413]) ([gpmdp docs])
+- 将 greeneye_monitor 的 import 移至顶部 ([@springstan] - [#29414]) ([greeneye_monitor docs])
+- 将 gstreamer 的 import 移至顶部 ([@springstan] - [#29415]) ([gstreamer docs])
+- 将 habitica 的 import 移至顶部 ([@springstan] - [#29416]) ([habitica docs])
+- 将 hikvision 的 import 移至顶部 ([@springstan] - [#29417]) ([hikvision docs])
+- 将 horizon 的 import 移至顶部 ([@springstan] - [#29419]) ([horizon docs])
+- 将 hunterdouglas_powerview 的 import 移至顶部 ([@springstan] - [#29420]) ([hunterdouglas_powerview docs])
+- 将 gearbest 的 import 移至顶部 ([@springstan] - [#29432])
+- 将 fleetgo 的 import 移至顶部 ([@springstan] - [#29431]) ([fleetgo docs])
+- 将 fints 的 import 移至顶部 ([@springstan] - [#29429]) ([fints docs])
+- 将 fastdotcom 的 import 移至顶部 ([@springstan] - [#29428]) ([fastdotcom docs])
+- 将 familyhub 的 import 移至顶部 ([@springstan] - [#29427]) ([familyhub docs])
+- 将 etherscan 的 import 移至顶部 ([@springstan] - [#29426]) ([etherscan docs])
+- 将 fixer 的 import 移至顶部 ([@springstan] - [#29430]) ([fixer docs])
+- 将 danfoss_air 的 import 移至顶部 ([@springstan] - [#29435]) ([danfoss_air docs])
+- 将前端更新到 20191204.0 ([@bramkragten] - [#29461]) ([frontend docs])
+- 将 litejet 的 import 移至顶部 ([@springstan] - [#29481]) ([litejet docs])
+- 将 tuya 的 import 移至顶部 ([@springstan] - [#29467]) ([tuya docs])
+- 将 zoneminder 的 import 移至顶部 ([@springstan] - [#29468]) ([zoneminder docs])
+- 将 point 的 import 移至顶部 ([@springstan] - [#29470]) ([point docs])
+- 将 ps4 的 import 移至顶部 ([@springstan] - [#29471]) ([ps4 docs])
+- 将 rainmachine 的 import 移至顶部 ([@springstan] - [#29472]) ([rainmachine docs])
+- 将 random 的 import 移至顶部 ([@springstan] - [#29473]) ([random docs])
+- 将 ring 的 import 移至顶部 ([@springstan] - [#29474]) ([ring docs])
+- 将 skybell 的 import 移至顶部 ([@springstan] - [#29475]) ([skybell docs])
+- 将 mhz19 的 import 移至顶部 ([@springstan] - [#29478]) ([mhz19 docs])
+- 将 mfi 的 import 移至顶部 ([@springstan] - [#29479]) ([mfi docs])
+- 将 mailgun 的 import 移至顶部 ([@springstan] - [#29480]) ([mailgun docs])
+- 将 logi_circle 的 import 移至顶部 ([@springstan] - [#29482]) ([logi_circle docs])
+- 将 hlk_sw16 的 import 移至顶部 ([@springstan] - [#29483]) ([hlk_sw16 docs])
+- 将 history 的 import 移至顶部 ([@springstan] - [#29484]) ([history docs])
+- 将 geo_json_events 的 import 移至顶部 ([@springstan] - [#29486]) ([geo_json_events docs])
+- 将 emulated_hue 的 import 移至顶部 ([@springstan] - [#29488]) ([emulated_roku docs])
+- 将 deconz 的 import 移至顶部 ([@springstan] - [#29489]) ([deconz docs])
+- 将 daikin 的 import 移至顶部 ([@springstan] - [#29490]) ([daikin docs])
+- 将 somfy_mylink 的 import 移至顶部 ([@springstan] - [#29464]) ([somfy_mylink docs])
+- 将 solaredge 的 import 移至顶部 ([@springstan] - [#29463]) ([solaredge docs])
+- 将 entur_public_transport 的 import 移至顶部 ([@springstan] - [#29459]) ([entur_public_transport docs])
+- 将 environment_canada 的 import 移至顶部 ([@springstan] - [#29458]) ([environment_canada docs])
+- 将 sonarr 的 import 移至顶部 ([@springstan] - [#29462]) ([sonarr docs])
+- 修复无法获取 MAC 地址的 Huawei LTE 的设置问题 ([@scop] - [#29455]) ([huawei_lte docs])
+- 将 emby 的 import 移至顶部 ([@springstan] - [#29453]) ([emby docs])
+- 将 eq3btsmart 的 import 移至顶部 ([@springstan] - [#29456]) ([eq3btsmart docs])
+- 将 enigma2 的 import 移至顶部 ([@springstan] - [#29452]) ([enigma2 docs])
+- 将 enocean 的 import 移至顶部 ([@springstan] - [#29451]) ([enocean docs])
+- 将 envisalink 的 import 移至顶部 ([@springstan] - [#29457]) ([envisalink docs])
+- 将 enphase_envoy 的 import 移至顶部 ([@springstan] - [#29450]) ([enphase_envoy docs])
+- 将 egardia 的 import 移至顶部 ([@springstan] - [#29448]) ([egardia docs])
+- 将 eight_sleep 的 import 移至顶部 ([@springstan] - [#29447]) ([eight_sleep docs])
+- 将 eternalegypt 更新到 0.0.11 ([@amelchio] - [#29446]) ([netgear_lte docs])
+- 将 duke_energy 的 import 移至顶部 ([@springstan] - [#29445])
+- 将 dunehd 的 import 移至顶部 ([@springstan] - [#29444]) ([dunehd docs])
+- 将 dlink 的 import 移至顶部 ([@springstan] - [#29443]) ([dlink docs])
+- 将 doorbird 的 import 移至顶部 ([@springstan] - [#29442]) ([doorbird docs])
+- 将 directv 的 import 移至顶部 ([@springstan] - [#29441]) ([directv docs]) ([directv docs])
+- 将 datadog 的 import 移至顶部 ([@springstan] - [#29440]) ([datadog docs])
+- 将 deluge 的 import 移至顶部 ([@springstan] - [#29438]) ([deluge docs])
+- 将 clementine 的 import 移至顶部 ([@springstan] - [#29437]) ([clementine docs])
+- 将 asuswrt 的 import 移至顶部 ([@springstan] - [#29436]) ([asuswrt docs])
+- 将 canary 的 import 移至顶部 ([@springstan] - [#29449]) ([canary docs])
+- 将 iperf3 改为每次运行测试时生成新的客户端 ([@rohankapoorcom] - [#29495]) ([iperf3 docs])
+- 更新 pyhomematic ([@danielperna84] - [#29477]) ([homematic docs])
+- 限制 HomeKit 温控器可用的制热/制冷模式 ([@neffs] - [#28586]) ([homekit docs])（测试版修复）
+- 增加 somfy 的 SCAN_INTERVAL ([@tetienne] - [#29524]) ([somfy docs])（测试版修复）
+- 将 georss_generic_client 升级到 0.3 ([@exxamalte] - [#29532]) ([geo_rss_events docs])（测试版修复）
+- Huawei LTE 设备追踪器修复 ([@scop] - [#29551]) ([huawei_lte docs])（测试版修复）
+- 更改 device_info 的来源 ([@Santobert] - [#29570]) ([neato docs])（测试版修复）
+- 仅在默认启用与实体启用状态不同时才更新 disabled_by ([@Kane610] - [#29643]) ([unifi docs])（测试版修复）
+- 修复 Starline 温度传感器的 unit_of_measurement ([@Anonym-tsk] - [#29740]) ([starline docs])（测试版修复）
+- HomeAssistant-pyozw 0.1.7 ([@pvizeli] - [#29743]) ([zwave docs])（测试版修复）
+- 将前端更新到 20191204.1 ([@bramkragten] - [#29787]) ([frontend docs])（测试版修复）
+- 将 Roku 升级到 4.0.0 ([@bwarden] - [#29809]) ([roku docs])（测试版修复）
+- 添加 user-agent 以修复 dwd_weather_warnings 的设置错误 ([@springstan] - [#29596]) ([dwd_weather_warnings docs])（测试版修复）
+- 添加更多日志以帮助未来的调试 ([@Kane610] - [#29800]) ([unifi docs])（测试版修复）
+- UniFi - 在 UniFi 有线连接出现 bug 时遵循检测时间 ([@Kane610] - [#29820]) ([unifi docs])（测试版修复）
+- UniFi - 处理已禁用的交换机 ([@Kane610] - [#29824]) ([unifi docs])（测试版修复）
+- 移除 uvloop 事件策略 ([@pvizeli] - [#29835])（测试版修复）
 [#24619]: https://github.com/home-assistant/home-assistant/pull/24619
 [#26099]: https://github.com/home-assistant/home-assistant/pull/26099
 [#26528]: https://github.com/home-assistant/home-assistant/pull/26528

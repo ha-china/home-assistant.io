@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate Yamaha Network Receivers into Home Assistant.
+description: 将 Yamaha 网络接收机集成到 Home Assistant 的说明。
 ha_release: 0.16
 ha_domain: yamaha
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Yamaha Network Receivers** {% term integration %} allows you to control [Yamaha Network Receivers](https://usa.yamaha.com/products/audio-visual/av-receivers-amps/rx) from Home Assistant.
+**Yamaha 网络接收机**{% term integration %}集成（integration）允许你从 Home Assistant 控制 [Yamaha 网络接收机](https://usa.yamaha.com/products/audio-visual/av-receivers-amps/rx)。
 
-Supported devices:
+支持的设备：
 
 - [HTR-4065](https://www.yamaha.com/cchtr4065/)
 - [RX-V473](https://ca.yamaha.com/en/products/audio_visual/av_receivers_amps/rx-v473/specs.html)
@@ -19,9 +19,9 @@ Supported devices:
 - [RX-V685](https://ca.yamaha.com/en/products/audio_visual/av_receivers_amps/rx-v685_u/specs.html)
 - [RX-V773](https://ca.yamaha.com/en/products/audio_visual/av_receivers_amps/rx-v773/specs.html)
 - [RX-V3067](https://ca.yamaha.com/en/products/audio_visual/av_receivers_amps/rx-v3067/specs.html)
-- And more
+- 以及更多
 
-To add a Yamaha Network Receiver to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 Yamaha 网络接收机添加到你的安装中，请在你的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -29,48 +29,47 @@ To add a Yamaha Network Receiver to your installation, add the following to your
 media_player:
   - platform: yamaha
 ```
-You **must** enable network standby on your receiver, or else startup of Home Assistant will hang if you
-have your receiver switched off.
+你**必须**在接收机上启用网络待机（network standby）功能，否则如果接收机处于关闭状态，Home Assistant 的启动将会挂起。
 {% configuration %}
 name:
-  description: Name of the device. This overrides the default name (often model number) that is returned by the device.
+  description: 设备名称。此设置会覆盖设备返回的默认名称（通常是型号）。
   required: false
   type: string
 host:
-  description: IP address or hostname of the device.
+  description: 设备的 IP 地址或主机名。
   required: false
   type: string
 source_ignore:
-  description: List of sources to hide in the front-end.
+  description: 要在前端隐藏的音源列表。
   required: false
   type: list
 source_names:
-  description: Mapping of internal AVR source names to custom ones, allowing one to rename e.g., `HDMI1` to `ChromeCast`.
+  description: 将 AVR 内部音源名称映射为自定义名称，例如可将 `HDMI1` 重命名为 `ChromeCast`。
   required: false
   type: list
 zone_ignore:
-  description: List of zones to hide in the front-end.
+  description: 要在前端隐藏的区域列表。
   required: false
   type: list
 zone_names:
-  description: Mapping of zone names to custom ones, allowing one to rename e.g., `Main_Zone` to `Family Room`.
+  description: 将区域名称映射为自定义名称，例如可将 `Main_Zone` 重命名为 `Family Room`。
   required: false
   type: list
 {% endconfiguration %}
 
-### Supported operations
+### 支持的操作
 
-- Media players created by Yamaha support powering on/off, mute,
-  volume control and source selection. Playback controls, for instance
-  play and stop are available for sources that supports it.
-- The `play_media` action is implemented for `NET RADIO` source
-  only. The `media_id` is a `>` separated string of the menu path on
-  the vtuner service. For instance `Bookmarks>Internet>WAMC 90.3 FM`.
-  MusicCast devices use the path `Radio>Favorites>WAMC 90.3 FM`.
+- Yamaha 创建的媒体播放器支持开关机、静音、
+  音量控制和音源选择。对于支持播放控制的音源，
+  还可以使用播放和停止等播放控制功能。
+- `play_media` 动作仅对 `NET RADIO` 音源实现。
+  `media_id` 是一个以 `>` 分隔的字符串，表示 vtuner 服务上的菜单路径。
+  例如 `Bookmarks>Internet>WAMC 90.3 FM`。
+  MusicCast 设备使用路径 `Radio>Favorites>WAMC 90.3 FM`。
 
-### Example configuration
+### 配置示例
 
-A full configuration example will look like the sample below:
+完整的配置示例如下所示：
 ```yaml
 # Example configuration.yaml entry
 media_player:
@@ -88,11 +87,11 @@ media_player:
       Main_Zone: "Family Room"
 ```
 
-### Example `play_media` script
+### `play_media` 脚本示例
 
-The `play_media` function can be used in scripts easily to build media
-player presets. When done in scripts, the sequence will also allow you
-to set volume per source.
+`play_media` 功能可以轻松地在脚本中使用，以构建媒体
+播放器预设。在脚本中使用时，该序列还允许你
+为每个音源设置音量。
 
 ```yaml
 # Example play_media script

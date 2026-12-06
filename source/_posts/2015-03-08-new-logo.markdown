@@ -1,6 +1,6 @@
 ---
-title: "New logo for Home Assistant"
-description: "A new logo has arrived for Home Assistant"
+title: "Home Assistant 的新标志"
+description: "Home Assistant 迎来了新标志"
 date: 2015-03-08 22:16:10 0000
 date_formatted: March 8, 2015
 author: Paulus Schoutsen
@@ -8,11 +8,11 @@ author_twitter: balloob
 categories: Organization
 ---
 
-It is well known that you are either a good programmer or a good designer. It's rare you'll meet someone that is both. That's why it wasn't surprising to anyone that the logo that I made was mediocre &mdash; at best. Luckily, [Jeremy Geltman](http://jeremygeltman.com/) has come to the rescue and contributed a brand new logo for Home Assistant.
+众所周知，你要么是一名优秀的程序员，要么是一名优秀的设计师。很少能遇到两者兼备的人。所以，当我制作的标志充其量只能算平庸时，没有人感到意外。幸运的是，[Jeremy Geltman](http://jeremygeltman.com/) 出手相助，为 Home Assistant 贡献了一个全新的标志。
 
-The new logo follows Googles material design spec. It uses the blue color that Home Assistant uses in the interface and it comes in two versions: a high detailed version (for homescreen icon etc) and a simple version (for favicon etc).
+新标志遵循 Google 的 Material Design 规范。它采用了 Home Assistant 在界面中使用的蓝色，并有两个版本：高细节版本（用于主屏幕图标等）和简洁版本（用于 favicon 等）。
 
 <p class='img'>
 <img src='/images/blog/ha-logo-history.png' />
-The old logo, the new detailed logo and the new simple logo.
+旧标志、新的细节版标志和新的简洁版标志。
 </p>

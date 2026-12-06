@@ -10,182 +10,181 @@ categories:
 - Core
 og_image: /images/blog/2018-07-0.74/paulus_guido.jpg
 ---
-
 <a href='/integrations/#version/0.74'><img src='/images/blog/2018-07-0.74/components.png' style='border: 0;box-shadow: none;'></a>
 
-It's time for Home Assistant 0.74! 🎉
+Home Assistant 0.74 发布时间到！🎉
 
-This week we heard that Guido van Rossum, the founder of Python, is taking a permanent vacation as the leader of Python after being at the helm for almost 30 years. Guido has not been directly involved with Home Assistant. However he created Python and was part of the team that built asyncio, technologies that power the foundation of Home Assistant and what makes us so fast and robust. Under Guido's guidance, the Python community has grown out to be very friendly and open. A great inspiration for us and other tech communities out there. Thanks for all you have done Guido!
+本周我们得知，Python 之父 Guido van Rossum 在掌舵近 30 年后，将永久卸任 Python 领导者的职务。Guido 并未直接参与 Home Assistant 的开发，但他创造了 Python，并且是构建 asyncio 团队的一员——这些技术构成了 Home Assistant 的基础，也是我们如此快速和稳健的原因。在 Guido 的引领下，Python 社区成长为非常友好和开放的社区，这对我们以及其他技术社区都是巨大的激励。感谢你所做的一切，Guido！
 
 <p class='img'>
 <img src='/images/blog/2018-07-0.74/paulus_guido.jpg' alt='Photo of Paulus, founder of Home Assistant, and Guido, founder of Python.'>
-Paulus &amp; Guido at PyCon US 2018
+Paulus 与 Guido 在 PyCon US 2018
 </p>
 
-All right, back to Home Assistant. The last release introduced a tech preview of the new user system. The initial preview still required creating users via the command line. In the last two weeks, we've worked hard on adding support for an onboarding wizard and a user management interface. A walkthrough of the new features can be found below. Thanks to [@awarecan] and [@jeradM] for all their work!
+好了，回到 Home Assistant。上个版本引入了新用户系统的技术预览版。最初的预览版仍需要通过命令行创建用户。在过去两周里，我们努力添加了对引导设置向导和用户管理界面的支持。新功能的演示见下文。感谢 [@awarecan] 和 [@jeradM] 的辛勤工作！
 
-To try it out today, [read these instructions](https://developers.home-assistant.io/blog/2018/07/02/trying-new-auth.html). The user system is still in tech preview. We've moved fast to get where we are today. The next step is that we need to take a step back and look at the system as a whole to make sure it's robust and ready for prime time.
+想要今天就来试用，请[阅读这些说明](https://developers.home-assistant.io/blog/2018/07/02/trying-new-auth.html)。用户系统仍处于技术预览阶段。我们快速推进才有了今天的成果。下一步是退一步，从整体上审视这个系统，确保它足够稳健、可以正式投入使用。
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/x0VzrizyEmM" frameborder="0" allowfullscreen></iframe>
 </div>
 
-We keep seeing [great examples](https://twitter.com/home_assistant/status/1019579208622845953) of UIs built with Lovelace. Follow us on social media ([FB](https://www.facebook.com/homeassistantio/), [Twitter](https://twitter.com/home_assistant)) where we will keep sharing great examples.
+我们不断看到[用 Lovelace 构建的精彩界面示例](https://twitter.com/home_assistant/status/1019579208622845953)。请在社交媒体上关注我们（[FB](https://www.facebook.com/homeassistantio/)、[Twitter](https://twitter.com/home_assistant)），我们会持续分享优秀示例。
 
-To help our development and design teams, we've also introduced a [Lovelace card gallery](https://www.awesome-ha.com/).
+为了帮助我们的开发和设计团队，我们还推出了一个 [Lovelace 卡片画廊](https://www.awesome-ha.com/)。
 
-Thanks to [@c727], [@jeradM] and [@ciotlosm] for leading this effort ❤️
+感谢 [@c727]、[@jeradM] 和 [@ciotlosm] 带领这项工作 ❤️
 
-I'm happy to announce that this release introduces support for Tuya thanks to [@huangyupeng]. Tuya produces cheap cloud-enabled devices that are sold under a wide variety of brand names across the globe, and now they work with Home Assistant too!
+我很高兴地宣布，得益于 [@huangyupeng]，本版本新增了对 Tuya 的支持。Tuya 生产廉价的云端设备，以各种品牌名称在全球销售，现在它们也能与 Home Assistant 一起使用了！
 
-## New Platforms
+## 新平台
 
-- Add Tuya component and switch support ([@huangyupeng] - [#15399]) ([tuya docs]) ([switch.tuya docs]) (new-platform)
-- Add Tuya light platform ([@huangyupeng] - [#15444]) ([tuya docs]) ([light.tuya docs]) (new-platform)
-- Added support for Duke Energy smart meters ([@w1ll1am23] - [#15165]) (new-platform)
-- Added Push Camera ([@dgomes] - [#15151]) ([camera.push docs]) (new-platform)
-- Add Cloudflare DNS component. ([@ludeeus] - [#15388]) ([cloudflare docs]) (new-platform)
-- Add HomematicIP alarm control panel ([@mxworm] - [#15342]) ([alarm_control_panel docs]) ([homematicip_cloud docs]) ([alarm_control_panel.homematicip_cloud docs]) (new-platform)
+- 新增 Tuya 组件和开关支持（[@huangyupeng] - [#15399]）（[tuya docs]）（[switch.tuya docs]）（new-platform）
+- 新增 Tuya 灯光平台（[@huangyupeng] - [#15444]）（[tuya docs]）（[light.tuya docs]）（new-platform）
+- 新增对 Duke Energy 智能电表的支持（[@w1ll1am23] - [#15165]）（new-platform）
+- 新增 Push 摄像头（[@dgomes] - [#15151]）（[camera.push docs]）（new-platform）
+- 新增 Cloudflare DNS 组件。（[@ludeeus] - [#15388]）（[cloudflare docs]）（new-platform）
+- 新增 HomematicIP 报警控制面板（[@mxworm] - [#15342]）（[alarm_control_panel docs]）（[homematicip_cloud docs]）（[alarm_control_panel.homematicip_cloud docs]）（new-platform）
 
-## Release 0.74.1 - July 24
+## 0.74.1 版本 - 7 月 24 日
 
-- Bugfix HomeKit name and serial_number ([@cdce8p] - [#15600]) ([homekit docs])
-- Use case insensitive comparison for Sonos model check ([@amelchio] - [#15604]) ([media_player.sonos docs])
-- Frontend component should auto load auth coomponent ([@awarecan] - [#15606]) ([frontend docs])
-- Cast/Sonos: create config entry if manually configured ([@balloob] - [#15630]) ([cast docs]) ([sonos docs])
+- 修复 HomeKit 名称和 serial_number（[@cdce8p] - [#15600]）（[homekit docs]）
+- Sonos 型号检查改用不区分大小写的比较（[@amelchio] - [#15604]）（[media_player.sonos docs]）
+- 前端组件应自动加载 auth 组件（[@awarecan] - [#15606]）（[frontend docs]）
+- Cast/Sonos：手动配置时创建配置条目（[@balloob] - [#15630]）（[cast docs]）（[sonos docs]）
 
-## If you need help...
+## 如果需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议使用上述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到本版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请务必填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- Fixer.io has changed their API and now requires an API key. (fixes #14911) ([@fabaff] - [#15279]) ([sensor.fixer docs]) (breaking change)
-- Add support to use HTTPS URLs to SynologyDSM and make it the default ([@tchellomello] - [#15270]) ([sensor.synologydsm docs]) (breaking change)
-- HomeKit Controller: Ignore discovering the HomeKit component and HomeKit devices which offer native local API ([@mjg59] - [#15316]) ([homekit_controller docs]) (breaking change)
-- LimitlessLED will no longer report `hs_color`/`rgb_color` and `color_temp` simultaneously. ([@amelchio] - [#15298]) ([light.limitlessled docs]) (breaking change)
-- IP Ban: Reset failed login attempts counter when login success ([@awarecan] - [#15564]) ([http docs]) ([websocket_api docs]) (breaking change) (beta fix)
+- Fixer.io 更改了其 API，现在需要 API 密钥。（修复 #14911）（[@fabaff] - [#15279]）（[sensor.fixer docs]）（breaking change）
+- 为 SynologyDSM 添加 HTTPS URL 支持并将其设为默认（[@tchellomello] - [#15270]）（[sensor.synologydsm docs]）（breaking change）
+- HomeKit Controller：忽略发现 HomeKit 组件以及提供原生本地 API 的 HomeKit 设备（[@mjg59] - [#15316]）（[homekit_controller docs]）（breaking change）
+- LimitlessLED 不再同时报告 `hs_color`/`rgb_color` 和 `color_temp`。（[@amelchio] - [#15298]）（[light.limitlessled docs]）（breaking change）
+- IP 封禁：登录成功时重置失败登录尝试计数器（[@awarecan] - [#15564]）（[http docs]）（[websocket_api docs]）（breaking change）（beta fix）
 
-## Beta Fixes
+## Beta 修复
 
-- Add current user WS command ([@balloob] - [#15485]) ([auth docs]) ([frontend docs]) (beta fix)
-- Add onboarding support ([@balloob] - [#15492]) ([frontend docs]) ([onboarding docs]) (beta fix)
-- Update HomeKit module code ([@mjg59] - [#15502]) ([homekit_controller docs]) (beta fix)
-- Disallow use insecure_example auth provider in configuration.yml ([@awarecan] - [#15504]) (beta fix)
-- Added WS endpoint for changing homeassistant password. ([@jeradM] - [#15527]) ([config docs]) (beta fix)
-- Don't be so strict client-side ([@balloob] - [#15546]) (beta fix)
-- Decouple emulated hue from http server ([@balloob] - [#15530]) ([emulated_hue docs]) (beta fix)
-- Allow CORS requests to token endpoint ([@balloob] - [#15519]) ([auth docs]) ([http docs]) (beta fix)
-- Upgrade pymysensors to 0.16.0 ([@MartinHjelmare] - [#15554]) ([mysensors docs]) (beta fix)
-- Allow auth providers to influence is_active ([@balloob] - [#15557]) (beta fix)
-- Remove relative time from state machine ([@balloob] - [#15560]) ([sensor.netatmo docs]) (beta fix)
-- Reset failed login attempts counter when login success ([@awarecan] - [#15564]) ([http docs]) ([websocket_api docs]) (breaking change) (beta fix)
+- 新增当前用户 WS 命令（[@balloob] - [#15485]）（[auth docs]）（[frontend docs]）（beta fix）
+- 新增引导设置支持（[@balloob] - [#15492]）（[frontend docs]）（[onboarding docs]）（beta fix）
+- 更新 HomeKit 模块代码（[@mjg59] - [#15502]）（[homekit_controller docs]）（beta fix）
+- 禁止在 configuration.yml 中使用 insecure_example 认证提供程序（[@awarecan] - [#15504]）（beta fix）
+- 新增用于更改 homeassistant 密码的 WS 端点。（[@jeradM] - [#15527]）（[config docs]）（beta fix）
+- 客户端不再那么严格（[@balloob] - [#15546]）（beta fix）
+- 将 emulated hue 与 http 服务器解耦（[@balloob] - [#15530]）（[emulated_hue docs]）（beta fix）
+- 允许向令牌端点发送 CORS 请求（[@balloob] - [#15519]）（[auth docs]）（[http docs]）（beta fix）
+- 将 pymysensors 升级到 0.16.0（[@MartinHjelmare] - [#15554]）（[mysensors docs]）（beta fix）
+- 允许认证提供程序影响 is_active（[@balloob] - [#15557]）（beta fix）
+- 从状态机中移除相对时间（[@balloob] - [#15560]）（[sensor.netatmo docs]）（beta fix）
+- 登录成功时重置失败登录尝试计数器（[@awarecan] - [#15564]）（[http docs]）（[websocket_api docs]）（breaking change）（beta fix）
 
-## All changes
+## 全部变更
 
-- deconz: fix light.turn_off with transition ([@lbschenkel] - [#15222]) ([light.deconz docs])
-- Add new RTS device ([@pepeEL] - [#15116]) ([tahoma docs])
-- Add additional parameters to NUT UPS sensor ([@carlchan] - [#15066]) ([sensor.nut docs])
-- Fix typos ([@fabaff] - [#15233]) ([watson_iot docs])
-- Use async syntax for cover platforms ([@cdce8p] - [#15230]) ([cover.lutron_caseta docs]) ([cover.mqtt docs]) ([cover.rflink docs]) ([cover.template docs]) ([cover.wink docs])
-- Upgrade pytest to 3.6.2 ([@scop] - [#15241])
-- Add precipitations to Openweathermap daily forecast mode ([@sgttrs] - [#15240]) ([weather.openweathermap docs])
-- deconz: proper fix light.turn_off with transition ([@lbschenkel] - [#15227]) ([light.deconz docs])
-- allow extra slot values in intents ([@dthulke] - [#15246])
-- Lint cleanups ([@scop] - [#15243]) ([google_assistant docs]) ([sensor.tibber docs])
-- Upgrade sqlalchemy to 1.2.9 ([@fabaff] - [#15250]) ([sensor.sql docs])
-- Upgrade WazeRouteCalculator to 0.6 ([@fabaff] - [#15251]) ([sensor.waze_travel_time docs])
-- Fix typo in Docker files ([@SConaway] - [#15256])
-- Switch to own packaged version of pylgnetcast ([@andrey-git] - [#15042]) ([media_player.lg_netcast docs])
-- Added setting cover tilt position in scene ([@kstaniek] - [#15255])
-- Pass tox posargs to pylint ([@scop] - [#15226])
-- Fix Roomba exception ([@arbreng] - [#15262]) ([vacuum.roomba docs])
-- Added support for Duke Energy smart meters ([@w1ll1am23] - [#15165]) (new-platform)
-- Update image_processing async ([@dgomes] - [#15082]) ([image_processing docs])
-- Fix python-miio 0.4 compatibility of the xiaomi miio device tracker ([@serhtt] - [#15244]) ([device_tracker docs])
-- Upgrade keyring to 13.1.0 ([@fabaff] - [#15268])
-- deCONZ - new sensor attribute 'on' and new sensor GenericFlag ([@Kane610] - [#15247]) ([deconz docs]) ([binary_sensor.deconz docs]) ([sensor.deconz docs])
-- expose climate current temperature in prometeus metrics ([@stenius] - [#15232]) ([prometheus docs])
-- New device to support option MY in somfy ([@pepeEL] - [#15272]) ([cover.tahoma docs])
-- Add isort configuration ([@fabaff] - [#15278])
-- Add support for new API (fixes #14911) ([@fabaff] - [#15279]) ([sensor.fixer docs]) (breaking change)
-- Switch to own packaged version of suds-passworddigest ([@andrey-git] - [#15261]) ([camera.onvif docs])
-- Added Push Camera ([@dgomes] - [#15151]) ([camera.push docs]) (new-platform)
-- Added support to HTTPS URLs on SynologyDSM ([@tchellomello] - [#15270]) ([sensor.synologydsm docs]) (breaking change)
-- Add system generated users ([@balloob] - [#15291]) ([auth docs])
-- Add additional sensors for Arlo Baby camera ([@lukiffer] - [#15074]) ([sensor.arlo docs])
-- Add HomematicIP Cloud Config Flow and Entries loading ([@mxworm] - [#14861]) ([homematicip_cloud docs])
-- Upgrade youtube_dl to 2018.07.04 ([@fabaff] - [#15323]) ([media_extractor docs])
-- Upgrade keyring to 13.2.0 ([@fabaff] - [#15322])
-- Upgrade pytest to 3.6.3 ([@scop] - [#15332])
-- Add original message as dialogflow_query parameter ([@quazzie] - [#15304]) ([dialogflow docs])
-- Add python 3.7 to travis and tox ([@andrey-git] - [#14523])
-- Frontend: Allow overriding default url when added to home screen ([@sjabby] - [#15368]) ([frontend docs])
-- Add HomematicIP Cloud light power consumption and energie attributes ([@mxworm] - [#15343]) ([light.homematicip_cloud docs])
-- fix camera.push API overwrite ([@dgomes] - [#15334]) ([camera.push docs])
-- Add support for multi-channel enocean switches (D2-01-12 profile) ([@NoUsername] - [#14548]) ([enocean docs]) ([switch.enocean docs])
-- Add sound mode support ([@starkillerOG] - [#14910]) ([media_player.denonavr docs])
-- Fixed issue 15340. alexa/smart_home module can now skip properties that aren't supported in the current state, eg lowerSetpoint in Heat mode or targetSetpoint in Eco mode for Nest devices. ([@iliketoprogram14] - [#15352]) ([alexa docs])
-- Efergy ([@fabaff] - [#15380]) ([sensor.efergy docs])
-- Use IndieAuth for client ID ([@balloob] - [#15369]) ([auth docs]) ([frontend docs])
-- Add httplib2 to h.c.google requirements ([@scop] - [#15385]) ([calendar.google docs])
-- Remove some unneeded pylint import-error disables ([@scop] - [#15386]) ([device_tracker docs]) ([eufy docs]) ([light.eufy docs]) ([switch.eufy docs])
-- Update ha-philipsjs to 0.0.5 ([@danielperna84] - [#15378]) ([media_player.philips_js docs])
-- Add new voices to Amazon Polly ([@hanzoh] - [#15320]) ([tts docs])
-- Add Cloudflare DNS component. ([@ludeeus] - [#15388]) ([cloudflare docs]) (new-platform)
-- Add Facebox teach service ([@robmarkcole] - [#14998]) ([image_processing.facebox docs])
-- Expire auth code after 10 minutes ([@balloob] - [#15381]) ([auth docs])
-- Improve NetAtmo sensors update logic ([@glpatcern] - [#14866]) ([sensor.netatmo docs])
-- removed unused return ([@ludeeus] - [#15402]) ([cloudflare docs])
-- Fix confused brightness of xiaomi_aqara gateway light ([@amelchio] - [#15314]) ([light.xiaomi_aqara docs])
-- Fix liveboxplaytv empty channel list ([@pschmitt] - [#15404])
-- Fix credentials lookup ([@balloob] - [#15409])
-- Change Ring binary_sensor frequency polling to avoid rate limit exceeded errors ([@tchellomello] - [#15414]) ([binary_sensor.ring docs])
-- Add Tuya component and switch support ([@huangyupeng] - [#15399]) ([tuya docs]) ([switch.tuya docs]) (new-platform)
-- Fix HomeMatic variables ([@danielperna84] - [#15417]) ([homematic docs])
-- Ignore some HomeKit devices ([@mjg59] - [#15316]) ([homekit_controller docs]) (breaking change)
-- Make LimitlessLED color/temperature attributes mutually exclusive ([@amelchio] - [#15298]) ([light.limitlessled docs]) (breaking change)
-- Add HomematicIP alarm control panel ([@mxworm] - [#15342]) ([alarm_control_panel docs]) ([homematicip_cloud docs]) ([alarm_control_panel.homematicip_cloud docs]) (new-platform)
-- Include request.path in legacy api password warning message ([@awarecan] - [#15438]) ([http docs])
-- Add python 3.8-dev to travis and tox ([@andrey-git] - [#15347])
-- Reorg auth ([@balloob] - [#15443])
-- Make typing checks more strict ([@andrey-git] - [#14429])
-- upgrade-mypy ([@scop] - [#14904])
-- Fix comment formatting ([@balloob] - [#15447]) ([device_tracker docs])
-- User management ([@balloob] - [#15420]) ([auth docs]) ([config docs]) ([http docs]) ([websocket_api docs])
-- More typing ([@andrey-git] - [#15449])
-- Catch the ValueError if the bulb was in the wrong mode ([@fabaff] - [#15434]) ([light.mystrom docs])
-- Upgrade keyring to 13.2.1 ([@fabaff] - [#15453])
-- Fix formatting pylint comments in test ([@balloob] - [#15450])
-- Add HomematicIP Cloud dimmer light device ([@mxworm] - [#15456]) ([light.homematicip_cloud docs])
-- Fix ZWave RGBW lights not producing color without explicit white_value ([@jantman] - [#15412]) ([light.zwave docs])
-- Add IPPassageSensor (HmIP-SPDR) ([@danielperna84] - [#15458]) ([homematic docs])
-- Implement is_on ([@teharris1] - [#15459]) ([switch.insteon_plm docs])
-- Remove unnecessary executable permissions ([@scop] - [#15469]) ([fritzbox docs]) ([climate.fritzbox docs]) ([cover.group docs]) ([sensor.wirelesstag docs]) ([switch.amcrest docs]) ([switch.fritzbox docs])
-- Add Tuya light platform ([@huangyupeng] - [#15444]) ([tuya docs]) ([light.tuya docs]) (new-platform)
-- Update homematicip_cloud with enum states ([@mxworm] - [#15460]) ([homematicip_cloud docs]) ([binary_sensor.homematicip_cloud docs]) ([light.homematicip_cloud docs]) ([sensor.homematicip_cloud docs])
-- Add user via cmd line creates owner ([@balloob] - [#15470]) ([auth docs]) ([http docs])
-- Switch to own packaged version of pygtfs ([@andrey-git] - [#15040]) ([sensor.gtfs docs])
-- Aware comments ([@balloob] - [#15480]) ([auth docs])
-- Fix flux_led turning on with color or effect ([@amelchio] - [#15472]) ([light.flux_led docs])
-- Update limitlessled to 1.1.2 ([@amelchio] - [#15481]) ([light.limitlessled docs])
-- Add current user WS command ([@balloob] - [#15485]) ([auth docs]) ([frontend docs]) (beta fix)
-- Add onboarding support ([@balloob] - [#15492]) ([frontend docs]) ([onboarding docs]) (beta fix)
-- Update HomeKit module code ([@mjg59] - [#15502]) ([homekit_controller docs]) (beta fix)
-- Disallow use insecure_example auth provider in configuration.yml ([@awarecan] - [#15504]) (beta fix)
-- Added WS endpoint for changing homeassistant password. ([@jeradM] - [#15527]) ([config docs]) (beta fix)
-- Don't be so strict client-side ([@balloob] - [#15546]) (beta fix)
-- Decouple emulated hue from http server ([@balloob] - [#15530]) ([emulated_hue docs]) (beta fix)
-- Allow CORS requests to token endpoint ([@balloob] - [#15519]) ([auth docs]) ([http docs]) (beta fix)
-- Upgrade pymysensors to 0.16.0 ([@MartinHjelmare] - [#15554]) ([mysensors docs]) (beta fix)
-- Allow auth providers to influence is_active ([@balloob] - [#15557]) (beta fix)
-- Remove relative time from state machine ([@balloob] - [#15560]) ([sensor.netatmo docs]) (beta fix)
-- Reset failed login attempts counter when login success ([@awarecan] - [#15564]) ([http docs]) ([websocket_api docs]) (breaking change) (beta fix)
+- deconz：修复带过渡效果的 light.turn_off（[@lbschenkel] - [#15222]）（[light.deconz docs]）
+- 新增 RTS 设备（[@pepeEL] - [#15116]）（[tahoma docs]）
+- 为 NUT UPS 传感器添加额外参数（[@carlchan] - [#15066]）（[sensor.nut docs]）
+- 修复拼写错误（[@fabaff] - [#15233]）（[watson_iot docs]）
+- 窗帘平台改用 async 语法（[@cdce8p] - [#15230]）（[cover.lutron_caseta docs]）（[cover.mqtt docs]）（[cover.rflink docs]）（[cover.template docs]）（[cover.wink docs]）
+- 将 pytest 升级到 3.6.2（[@scop] - [#15241]）
+- 为 Openweathermap 每日预报模式添加降水量（[@sgttrs] - [#15240]）（[weather.openweathermap docs]）
+- deconz：正确修复带过渡效果的 light.turn_off（[@lbschenkel] - [#15227]）（[light.deconz docs]）
+- 允许意图中的额外槽位值（[@dthulke] - [#15246]）
+- Lint 清理（[@scop] - [#15243]）（[google_assistant docs]）（[sensor.tibber docs]）
+- 将 sqlalchemy 升级到 1.2.9（[@fabaff] - [#15250]）（[sensor.sql docs]）
+- 将 WazeRouteCalculator 升级到 0.6（[@fabaff] - [#15251]）（[sensor.waze_travel_time docs]）
+- 修复 Docker 文件中的拼写错误（[@SConaway] - [#15256]）
+- 改用自行打包的 pylgnetcast 版本（[@andrey-git] - [#15042]）（[media_player.lg_netcast docs]）
+- 新增在场景中设置窗帘倾斜位置的功能（[@kstaniek] - [#15255]）
+- 将 tox posargs 传递给 pylint（[@scop] - [#15226]）
+- 修复 Roomba 异常（[@arbreng] - [#15262]）（[vacuum.roomba docs]）
+- 新增对 Duke Energy 智能电表的支持（[@w1ll1am23] - [#15165]）（new-platform）
+- 更新 image_processing 为 async（[@dgomes] - [#15082]）（[image_processing docs]）
+- 修复 xiaomi miio 设备追踪器与 python-miio 0.4 的兼容性（[@serhtt] - [#15244]）（[device_tracker docs]）
+- 将 keyring 升级到 13.1.0（[@fabaff] - [#15268]）
+- deCONZ - 新增传感器属性 'on' 和新传感器 GenericFlag（[@Kane610] - [#15247]）（[deconz docs]）（[binary_sensor.deconz docs]）（[sensor.deconz docs]）
+- 在 prometheus 指标中暴露空调当前温度（[@stenius] - [#15232]）（[prometheus docs]）
+- 新增支持 somfy 的 MY 选项的设备（[@pepeEL] - [#15272]）（[cover.tahoma docs]）
+- 添加 isort 配置（[@fabaff] - [#15278]）
+- 新增对新 API 的支持（修复 #14911）（[@fabaff] - [#15279]）（[sensor.fixer docs]）（breaking change）
+- 改用自行打包的 suds-passworddigest 版本（[@andrey-git] - [#15261]）（[camera.onvif docs]）
+- 新增 Push 摄像头（[@dgomes] - [#15151]）（[camera.push docs]）（new-platform）
+- 为 SynologyDSM 添加 HTTPS URL 支持（[@tchellomello] - [#15270]）（[sensor.synologydsm docs]）（breaking change）
+- 添加系统生成的用户（[@balloob] - [#15291]）（[auth docs]）
+- 为 Arlo Baby 摄像头添加额外传感器（[@lukiffer] - [#15074]）（[sensor.arlo docs]）
+- 新增 HomematicIP Cloud 配置流程和条目加载（[@mxworm] - [#14861]）（[homematicip_cloud docs]）
+- 将 youtube_dl 升级到 2018.07.04（[@fabaff] - [#15323]）（[media_extractor docs]）
+- 将 keyring 升级到 13.2.0（[@fabaff] - [#15322]）
+- 将 pytest 升级到 3.6.3（[@scop] - [#15332]）
+- 将原始消息添加为 dialogflow_query 参数（[@quazzie] - [#15304]）（[dialogflow docs]）
+- 在 travis 和 tox 中添加 Python 3.7（[@andrey-git] - [#14523]）
+- 前端：允许在添加到主屏幕时覆盖默认 URL（[@sjabby] - [#15368]）（[frontend docs]）
+- 为 HomematicIP Cloud 灯光添加功耗和电量属性（[@mxworm] - [#15343]）（[light.homematicip_cloud docs]）
+- 修复 camera.push API 覆盖问题（[@dgomes] - [#15334]）（[camera.push docs]）
+- 新增对多通道 enocean 开关的支持（D2-01-12 配置文件）（[@NoUsername] - [#14548]）（[enocean docs]）（[switch.enocean docs]）
+- 新增声音模式支持（[@starkillerOG] - [#14910]）（[media_player.denonavr docs]）
+- 修复问题 15340。alexa/smart_home 模块现在可以跳过当前状态不支持的属性，例如 Nest 设备在制热模式下的 lowerSetpoint 或 Eco 模式下的 targetSetpoint。（[@iliketoprogram14] - [#15352]）（[alexa docs]）
+- Efergy（[@fabaff] - [#15380]）（[sensor.efergy docs]）
+- 使用 IndieAuth 作为客户端 ID（[@balloob] - [#15369]）（[auth docs]）（[frontend docs]）
+- 将 httplib2 添加到 h.c.google 依赖中（[@scop] - [#15385]）（[calendar.google docs]）
+- 移除一些不必要的 pylint import-error 禁用（[@scop] - [#15386]）（[device_tracker docs]）（[eufy docs]）（[light.eufy docs]）（[switch.eufy docs]）
+- 将 ha-philipsjs 更新到 0.0.5（[@danielperna84] - [#15378]）（[media_player.philips_js docs]）
+- 为 Amazon Polly 添加新语音（[@hanzoh] - [#15320]）（[tts docs]）
+- 新增 Cloudflare DNS 组件。（[@ludeeus] - [#15388]）（[cloudflare docs]）（new-platform）
+- 新增 Facebox teach 服务（[@robmarkcole] - [#14998]）（[image_processing.facebox docs]）
+- 认证码 10 分钟后过期（[@balloob] - [#15381]）（[auth docs]）
+- 改进 NetAtmo 传感器更新逻辑（[@glpatcern] - [#14866]）（[sensor.netatmo docs]）
+- 移除未使用的返回值（[@ludeeus] - [#15402]）（[cloudflare docs]）
+- 修复 xiaomi_aqara 网关灯光亮度混乱的问题（[@amelchio] - [#15314]）（[light.xiaomi_aqara docs]）
+- 修复 liveboxplaytv 频道列表为空的问题（[@pschmitt] - [#15404]）
+- 修复凭据查找（[@balloob] - [#15409]）
+- 更改 Ring binary_sensor 的轮询频率以避免超出速率限制的错误（[@tchellomello] - [#15414]）（[binary_sensor.ring docs]）
+- 新增 Tuya 组件和开关支持（[@huangyupeng] - [#15399]）（[tuya docs]）（[switch.tuya docs]）（new-platform）
+- 修复 HomeMatic 变量（[@danielperna84] - [#15417]）（[homematic docs]）
+- 忽略部分 HomeKit 设备（[@mjg59] - [#15316]）（[homekit_controller docs]）（breaking change）
+- 使 LimitlessLED 的颜色/温度属性互斥（[@amelchio] - [#15298]）（[light.limitlessled docs]）（breaking change）
+- 新增 HomematicIP 报警控制面板（[@mxworm] - [#15342]）（[alarm_control_panel docs]）（[homematicip_cloud docs]）（[alarm_control_panel.homematicip_cloud docs]）（new-platform）
+- 在旧版 API 密码警告消息中包含 request.path（[@awarecan] - [#15438]）（[http docs]）
+- 在 travis 和 tox 中添加 python 3.8-dev（[@andrey-git] - [#15347]）
+- 重组 auth（[@balloob] - [#15443]）
+- 使类型检查更严格（[@andrey-git] - [#14429]）
+- upgrade-mypy（[@scop] - [#14904]）
+- 修复注释格式（[@balloob] - [#15447]）（[device_tracker docs]）
+- 用户管理（[@balloob] - [#15420]）（[auth docs]）（[config docs]）（[http docs]）（[websocket_api docs]）
+- 更多类型标注（[@andrey-git] - [#15449]）
+- 捕获灯泡处于错误模式时的 ValueError（[@fabaff] - [#15434]）（[light.mystrom docs]）
+- 将 keyring 升级到 13.2.1（[@fabaff] - [#15453]）
+- 修复测试中 pylint 注释的格式（[@balloob] - [#15450]）
+- 新增 HomematicIP Cloud 调光灯光设备（[@mxworm] - [#15456]）（[light.homematicip_cloud docs]）
+- 修复 ZWave RGBW 灯在未显式指定 white_value 时无法产生颜色的问题（[@jantman] - [#15412]）（[light.zwave docs]）
+- 新增 IPPassageSensor（HmIP-SPDR）（[@danielperna84] - [#15458]）（[homematic docs]）
+- 实现 is_on（[@teharris1] - [#15459]）（[switch.insteon_plm docs]）
+- 移除不必要的可执行权限（[@scop] - [#15469]）（[fritzbox docs]）（[climate.fritzbox docs]）（[cover.group docs]）（[sensor.wirelesstag docs]）（[switch.amcrest docs]）（[switch.fritzbox docs]）
+- 新增 Tuya 灯光平台（[@huangyupeng] - [#15444]）（[tuya docs]）（[light.tuya docs]）（new-platform）
+- 使用枚举状态更新 homematicip_cloud（[@mxworm] - [#15460]）（[homematicip_cloud docs]）（[binary_sensor.homematicip_cloud docs]）（[light.homematicip_cloud docs]）（[sensor.homematicip_cloud docs]）
+- 通过命令行添加用户时创建所有者（[@balloob] - [#15470]）（[auth docs]）（[http docs]）
+- 改用自行打包的 pygtfs 版本（[@andrey-git] - [#15040]）（[sensor.gtfs docs]）
+- Aware 注释（[@balloob] - [#15480]）（[auth docs]）
+- 修复 flux_led 以颜色或效果开启的问题（[@amelchio] - [#15472]）（[light.flux_led docs]）
+- 将 limitlessled 更新到 1.1.2（[@amelchio] - [#15481]）（[light.limitlessled docs]）
+- 新增当前用户 WS 命令（[@balloob] - [#15485]）（[auth docs]）（[frontend docs]）（beta fix）
+- 新增引导设置支持（[@balloob] - [#15492]）（[frontend docs]）（[onboarding docs]）（beta fix）
+- 更新 HomeKit 模块代码（[@mjg59] - [#15502]）（[homekit_controller docs]）（beta fix）
+- 禁止在 configuration.yml 中使用 insecure_example 认证提供程序（[@awarecan] - [#15504]）（beta fix）
+- 新增用于更改 homeassistant 密码的 WS 端点。（[@jeradM] - [#15527]）（[config docs]）（beta fix）
+- 客户端不再那么严格（[@balloob] - [#15546]）（beta fix）
+- 将 emulated hue 与 http 服务器解耦（[@balloob] - [#15530]）（[emulated_hue docs]）（beta fix）
+- 允许向令牌端点发送 CORS 请求（[@balloob] - [#15519]）（[auth docs]）（[http docs]）（beta fix）
+- 将 pymysensors 升级到 0.16.0（[@MartinHjelmare] - [#15554]）（[mysensors docs]）（beta fix）
+- 允许认证提供程序影响 is_active（[@balloob] - [#15557]）（beta fix）
+- 从状态机中移除相对时间（[@balloob] - [#15560]）（[sensor.netatmo docs]）（beta fix）
+- 登录成功时重置失败登录尝试计数器（[@awarecan] - [#15564]）（[http docs]）（[websocket_api docs]）（breaking change）（beta fix）
 
 [#14429]: https://github.com/home-assistant/home-assistant/pull/14429
 [#14523]: https://github.com/home-assistant/home-assistant/pull/14523

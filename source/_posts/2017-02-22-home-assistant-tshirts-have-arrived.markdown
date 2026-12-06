@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant t-shirts have arrived!"
-description: "You asked and asked and we finally caved: Home Assistant t-shirts are here!"
+title: "Home Assistant T恤到货啦！"
+description: "你们一再要求，我们终于妥协了：Home Assistant T恤来了！"
 date: 2017-02-22 00:04:05 +0000
 date_formatted: "February 22, 2017"
 author: Paulus Schoutsen
@@ -11,42 +11,42 @@ og_image: /images/blog/2017-02-shirts/social.png
 
 <p class='img'>
   <img src='/images/blog/2017-02-shirts/beard.png' />
-  Cool dude with beard and tattoo wearing [the new blue Home Assistant shirt][blue-us].
+  留着胡须和纹身的酷家伙穿着[新款蓝色 Home Assistant T恤][blue-us]。
 </p>
 
-What time is it? Yep, t-shirt time. Today we're launching the first two Home Assistant designs. We have a blue t-shirt as pictured above and a design for on black/gray shirts as pictured below.
+现在是什么时间？没错，是T恤时间。今天我们发布了前两款 Home Assistant 设计。我们有一件如上图所示的蓝色T恤，以及一款适合黑色/灰色T恤的设计，如下图所示。
 
-[Visit the Home Assistant store](https://home-assistant-store.creator-spring.com/)
+[访问 Home Assistant 商店](https://home-assistant-store.creator-spring.com/)
 
 <p class='img'>
   <img src='/images/blog/2017-02-shirts/family.png' />
-  Family of 4 on a bench wearing the new black Home Assistant shirt.
+  一家四口坐在长椅上，穿着新款黑色 Home Assistant T恤。
 </p>
 
-We are using [Teespring.com][ts] to manage all the sales, production and distribution of the shirts. It's also how we got all these amazing stockphotos.
+我们使用 [Teespring.com][ts] 来管理T恤的所有销售、生产和配送。我们那些精彩的库存照片也是来自那里。
 
-More photos after the click.
+点击后查看更多照片。
 <!--more-->
 
 <p class='img'>
   <img src='/images/blog/2017-02-shirts/pull-finger.png' />
-  Moment suprême of a solo pull-my-finger joke while wearing the new blue Home Assistant shirt.
+  穿着新款蓝色 Home Assistant T恤，独自上演"拉我手指"玩笑的巅峰时刻。
 </p>
 <p class='img'>
   <img src='/images/blog/2017-02-shirts/group.png' />
-   Two men carrying two women and the new blue Home Assistant shirt.
+   两名男子背着两名女子和新款蓝色 Home Assistant T恤。
 </p>
 <p class='img'>
   <img src='/images/blog/2017-02-shirts/lollipop.png' />
-  Cute girl with gigantic lollipop rocking the new black Home Assistant shirt.
+  拿着巨大棒棒糖的可爱女孩，穿着新款黑色 Home Assistant T恤，帅气十足。
 </p>
 <p class='img'>
   <img src='/images/blog/2017-02-shirts/shout.png' />
-  Frustrated user wearing the new blue Home Assistant shirt.
+  穿着新款蓝色 Home Assistant T恤的沮丧用户。
 </p>
 <p class='img'>
   <img src='/images/blog/2017-02-shirts/kids.png' />
-  Cool kid listening to music + sidekick. Both wearing the new blue Home Assistant shirt.
+  听音乐的酷小孩 + 小跟班。两人都穿着新款蓝色 Home Assistant T恤。
 </p>
 
 [blue-us]: https://home-assistant-store.creator-spring.com/listing/home-assistant-shirt

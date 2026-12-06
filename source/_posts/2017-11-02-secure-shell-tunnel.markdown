@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant and SSH"
-description: "Accessing Home Assistant through a secure shell tunnel."
+title: "Home Assistant 与 SSH"
+description: "通过安全 shell 隧道访问 Home Assistant。"
 date: 2017-11-02 10:00:00 +0200
 date_formatted: "November 02, 2017"
 author: Fabian Affolter
@@ -9,21 +9,21 @@ categories: How-To
 og_image: /images/blog/2017-11-ssh/social.png
 ---
 
-Most system engineers are very familiar with [SSH (Secure shell)](https://en.wikipedia.org/wiki/Secure_Shell). This tool which contains a server part and a client part is used to access a remote system in a secure way. It can also help you if your are running Home Assistant but don't want to expose it to the public. On a Linux system SSH is often available by default. If you are using a Windows installation additional steps are required which are not covered here.
+大多数系统工程师都非常熟悉 [SSH（Secure shell，安全 shell）](https://en.wikipedia.org/wiki/Secure_Shell)。这个包含服务器端和客户端部分的工具用于以安全的方式访问远程系统。如果您正在运行 Home Assistant 但不想将其暴露给公众，它也能帮到您。在 Linux 系统上，SSH 通常默认可用。如果您使用的是 Windows 安装，则需要一些额外的步骤，此处不作介绍。
 
-In this blog post we are going to use the tunneling option of SSH to create a secure connection and forward the Home Assistant frontend to a local system.
+在这篇博文中，我们将使用 SSH 的隧道功能来创建一个安全连接，并将 Home Assistant 前端转发到本地系统。
 
 <!--more-->
 
-The involved parties are:
+涉及的各方包括：
 
-- **Remote system**: Where Home Assistant is running, usually in your home network.
-- **Local system**: Where you want to see the frontend.
+- **远程系统**：运行 Home Assistant 的地方，通常在您的家庭网络中。
+- **本地系统**：您希望查看前端的地方。
 
-The prerequirements are that you need to allow the forwarding of port 22 from your router to the system where Home Assistant is running in your network. It might also be needed that you enable the SSH daemon by `$ sudo systemctl start sshd` on the remote system and to adjust the host firewall. If you are running [Hass.io](/hassio/) then enable the [SSH Server add-on](/addons/ssh/). You must also have a public IP address or hostname which can be provided by dynamic DNS (e.g., [NO-IP](https://www.noip.com/) or [DuckDNS](https://www.duckdns.org/)).
-On your local system you need only a SSH client and you need to be in a network where SSH is allowed.
+前提条件是您需要允许将 22 端口从路由器转发到网络中运行 Home Assistant 的系统。可能还需要在远程系统上通过 `$ sudo systemctl start sshd` 启用 SSH 守护进程，并调整主机防火墙。如果您正在运行 [Hass.io](/hassio/)，请启用 [SSH Server 加载项](/addons/ssh/)。您还必须拥有一个公共 IP 地址或主机名，这可以通过动态 DNS（例如 [NO-IP](https://www.noip.com/) 或 [DuckDNS](https://www.duckdns.org/)）提供。
+在本地系统上，您只需要一个 SSH 客户端，并且需要处于允许 SSH 的网络中。
 
-First let's have a look at the command we are going to use. Use `man ssh` to get more information.
+首先让我们看一下将要使用的命令。使用 `man ssh` 获取更多信息。
 
 ```bash
 $ ssh -L 8000:localhost:8123 user@[IP_ADDRESS_REMOTE]
@@ -36,13 +36,13 @@ $ ssh -L 8000:localhost:8123 user@[IP_ADDRESS_REMOTE]
       |_ We want to do local port forwarding.
 ```
 
-A possible example could look like the command below.
+一个可能的示例如下面的命令所示。
 
 ```bash
 ssh -L 8000:localhost:8123 ha@192.168.0.11
 ```
 
-The first time you establish the connection you need to accept the fingerprint.
+第一次建立连接时，您需要接受指纹。
 
 ```bash
 The authenticity of host '192.168.0.11 (192.168.0.11)' can't be established.
@@ -55,12 +55,12 @@ Last login: Fri Oct 27 17:50:09 2017
 [ha@home-assistant ~]$
 ```
 
-Now you are able to use your frontend on your local system: `http://localhost:8000`
+现在您可以在本地系统上使用您的前端了：`http://localhost:8000`
 
-Things to keep in mind:
+需要记住的事项：
 
-- You need a public IP address or hostname (Dynamic DNS will work) if you want to use it from the internet.
-- You need to setup port forwarding on your router.
-- Don't allow `root` to use SSH. Set `PermitRootLogin no` on the remote system.
-- Your local port must be above 1024. Only `root` is allowed to forward privileged ports which are below 1024.
-- Use [SSH keys for authentication](http://docs.fedoraproject.org//en-US/Fedora/14/html/Deployment_Guide/s2-ssh-configuration-keypairs.html) instead of passwords to avoid bruteforce attacks.
+- 如果您想从互联网上使用它，您需要一个公共 IP 地址或主机名（动态 DNS 即可）。
+- 您需要在路由器上设置端口转发。
+- 不要允许 `root` 使用 SSH。在远程系统上设置 `PermitRootLogin no`。
+- 您的本地端口必须高于 1024。只有 `root` 才允许转发低于 1024 的特权端口。
+- 使用 [SSH 密钥进行身份验证](http://docs.fedoraproject.org//en-US/Fedora/14/html/Deployment_Guide/s2-ssh-configuration-keypairs.html)而不是密码，以避免暴力破解攻击。

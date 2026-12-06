@@ -4,17 +4,17 @@ ha_release: '2023.5'
 ha_domain: voip
 ---
 
-The **VoIP** {% term integration %} enables users to talk to [Assist](/voice_control/) using an analog phone and a VoIP adapter. Currently, the system works with the [Grandstream HT801](https://www.amazon.com/dp/B06XW1BQHC). See [the tutorial](/voice_control/worlds-most-private-voice-assistant) for detailed instructions.
+**VoIP** {% term integration %} 集成（integration）让用户可以通过模拟电话和 VoIP 适配器与 [Assist](/voice_control/) 对话。目前，该系统支持 [Grandstream HT801](https://www.amazon.com/dp/B06XW1BQHC)。详细说明请参阅[该教程](/voice_control/worlds-most-private-voice-assistant)。
 
-As an alternative, the [Grandstream HT802](https://www.amazon.com/Grandstream-GS-HT802-Analog-Telephone-Adapter/dp/B01JH7MYKA/) can be used, which is basically the same as the previously mentioned HT801, but has two phone ports, of which Home Assistant currently support using only one of them.
+作为替代方案，可以使用 [Grandstream HT802](https://www.amazon.com/Grandstream-GS-HT802-Analog-Telephone-Adapter/dp/B01JH7MYKA/)，它与前面提到的 HT801 基本相同，但有两个电话端口，Home Assistant 目前仅支持使用其中一个端口。
 
-Also, the Grandstream HT812 has been reported to work. Home Assistant supports using only one of the two phone ports.
+此外，据反馈 Grandstream HT812 也可以正常工作。Home Assistant 仅支持使用两个电话端口中的一个。
 
-If you are running Home Assistant on a machine with other VoIP software, you can configure the port the **VoIP** {%term integration %} listens on in the configuration. For outgoing calls, you can specify a **SIP user** value that will be sent to the phone in the **From** header, if required.
+如果您在运行其他 VoIP 软件的机器上运行 Home Assistant，可以在配置中设置 **VoIP** {%term integration %} 集成监听的端口。对于呼出电话，如有需要，您可以指定一个 **SIP user** 值，该值将通过 **From** 头部发送到电话。
 
 <p class='img'>
   <img src="/images/integrations/voip/voip_adapter.png" />
-  Connecting a phone to Home Assistant requires an adapter.
+  将电话连接到 Home Assistant 需要一个适配器。
 </p>
 
 {% include integrations/config_flow.md %}

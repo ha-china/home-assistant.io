@@ -1,6 +1,6 @@
 ---
-title: "Thank You"
-description: "Thanks to all our contributors, dependencies and companies that help make Home Assistant awesome."
+title: "感谢"
+description: "感谢所有为 Home Assistant 的出色做出贡献的贡献者、依赖库和公司。"
 date: 2016-12-19 21:04:05 UTC
 date_formatted: "December 19, 2016"
 author: Paulus Schoutsen
@@ -9,21 +9,21 @@ categories: Community
 og_image:
 ---
 
-A year ago [Home Assistant 0.10][0.10] landed. Last weekend we released 0.35. Doing 25 releases in a year is a big accomplishment by the community and each release has moved us forwards leaps and bounds. In this year alone we have seen 2800 pull requests on the main repo alone, that's more than 7 a day!
+一年前，[Home Assistant 0.10][0.10] 发布了。上周末我们发布了 0.35。一年内完成 25 个版本发布是社区的一项重大成就，每个版本都让我们向前迈出了一大步。仅今年一年，仅在主仓库中我们就收到了 2800 个 pull request，平均每天超过 7 个！
 
-One of the things that Jon Walker, the founder of the company I work for ([AppFolio]), has taught me is that the biggest advantage that you can create for yourself compared to your competitors is to release more often. Every time you release you are able to get the new features into the hands of the users and developers. The faster people start using it, the faster you get feedback on the good and bad parts and thus the faster can you evolve.
+我所工作的公司（[AppFolio]）的创始人 Jon Walker 教会我的一件事是：与竞争对手相比，你能为自己创造的最大优势就是更频繁地发布。每次发布，你都能把新功能交到用户和开发者手中。人们越快开始使用它，你就能越快得到关于好与坏之处的反馈，从而越快地演进。
 
-That's why I structured Home Assistant around a two week release cycle. It makes sure that features get out fast and it also forces us to not accumulate a backlog of things to document or test properly. Every two weeks we can start fresh. This makes it easy for new people to start contributing because it's clear when things go out and people are not afraid to miss a release.
+这就是为什么我将 Home Assistant 围绕两周的发布周期来构建。这确保了功能能够快速推出，也迫使我们不会积压大量待文档化或待充分测试的内容。每两周我们都可以重新开始。这让新人更容易开始贡献，因为发布时间清晰明确，人们也不必担心错过某个版本。
 
-However, being on a two week release cycle also means that the community has to rally each two weeks to make sure everything is ready to go. A lot of people are involved in making sure that all pieces are in place, to all of those: thank you! Thank you for all the time and effort you put in to make Home Assistant the best home automation software out there.
+然而，采用两周的发布周期也意味着社区每两周都要齐心协力，确保一切准备就绪。许多人参与其中，确保所有环节都到位，向他们所有人说一声：谢谢！感谢你们为让 Home Assistant 成为最出色的家庭自动化软件所付出的时间和努力。
 
-Another big thanks goes out to the developers of the Python language and all the open source libraries and tools that Home Assistant depends on. Making quality software is not a small feat and all of you can be proud of yourself.
+另一个大大的感谢要送给 Python 语言的开发者，以及 Home Assistant 所依赖的所有开源库和工具。打造高质量的软件绝非易事，你们每个人都值得为自己感到骄傲。
 
-Also a big thanks for the companies that offer their services for free to open source projects. Without these we would not be able to operate at our speed or scale. Thanks [GitHub], [TravisCI], [CloudFlare] and [Discourse]!
+同样要大力感谢那些为开源项目免费提供服务的公司。没有它们，我们无法以现在的速度和规模运转。感谢 [GitHub]、[TravisCI]、[CloudFlare] 和 [Discourse]！
 
-And finally thank you community for being so helpful and awesome 🙇.
+最后，感谢社区一直以来的热心帮助和出色表现 🙇。
 
-We're taking a well deserved break and we will be back again in 2017 with more awesomeness. Happy holidays!
+我们将好好休息一下，2017 年会带着更多精彩回归。节日快乐！
 
 – Paulus
 

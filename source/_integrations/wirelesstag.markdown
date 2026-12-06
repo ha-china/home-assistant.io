@@ -1,23 +1,23 @@
 ---
-description: Instructions on how to integrate your Wireless Tags sensors within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Wireless Tags 传感器的说明。
 ha_release: 0.68
 ha_domain: wirelesstag
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Wireless Sensor Tags** {% term integration %} allows you to integrate your [wirelesstag.net](https://wirelesstag.net/) sensors tags in Home Assistant.
+**Wireless Sensor Tags** {% term integration %} 集成允许您将 [wirelesstag.net](https://wirelesstag.net/) 的传感器标签集成到 Home Assistant 中。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Sensor](#sensor)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [传感器](#sensor)
+- [开关](#switch)
 
-## Configuration
+## 配置
 
-To enable tags set up with your [wirelesstag.net](https://wirelesstag.net/) account, add the following to your {% term "`configuration.yaml`" %} file.
+要启用通过您的 [wirelesstag.net](https://wirelesstag.net/) 账户设置的标签，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -29,18 +29,18 @@ wirelesstag:
 
 {% configuration %}
 username:
-  description: Username for your wirelesstag.net account.
+  description: 您的 wirelesstag.net 账户用户名。
   required: true
   type: string
 password:
-  description: Password for your wirelesstag.net account.
+  description: 您的 wirelesstag.net 账户密码。
   required: true
   type: string
 {% endconfiguration %}
 
-## Binary sensor
+## 二进制传感器
 
-To enable the binary sensor platform for your tags, set up with your [wirelesstag.net](https://wirelesstag.net/) account. Add the following to your {% term "`configuration.yaml`" %} file:
+要为您的标签启用二进制传感器（binary sensor）平台，请先通过您的 [wirelesstag.net](https://wirelesstag.net/) 账户完成设置。将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -54,35 +54,35 @@ binary_sensor:
 
 {% configuration %}
 monitored_conditions:
-  description: The conditions types to monitor.
+  description: 要监控的条件类型。
   required: true
   type: list
   keys:
     presence:
-      description: On means in range, Off means out of range.
+      description: 开表示在范围内，关表示超出范围。
     motion:
-      description: On when a movement was detected, Off when clear.
+      description: 检测到移动时为开，无移动时为关。
     door:
-      description: On when a door is open, Off when the door is closed.
+      description: 门打开时为开，门关闭时为关。
     cold:
-      description: On means temperature become too cold, Off means normal.
+      description: 开表示温度变得过冷，关表示正常。
     heat:
-      description: On means hot, Off means normal.
+      description: 开表示过热，关表示正常。
     dry:
-      description: On means too dry (humidity), Off means normal.
+      description: 开表示过于干燥（湿度），关表示正常。
     wet:
-      description: On means too wet (humidity), Off means normal.
+      description: 开表示过于潮湿（湿度），关表示正常。
     light:
-      description: On means light detected, Off means no light.
+      description: 开表示检测到光线，关表示无光线。
     moisture:
-      description: On means moisture detected (wet), Off means no moisture (dry).
+      description: 开表示检测到水分（潮湿），关表示无水分（干燥）。
     battery:
-      description: On means tag battery is low, Off means normal.
+      description: 开表示标签电池电量低，关表示正常。
 {% endconfiguration %}
 
-## Sensor
+## 传感器
 
-To enable the sensor platform for your tags, set up with your [wirelesstag.net](https://wirelesstag.net/) account. Add the following to your {% term "`configuration.yaml`" %} file:
+要为您的标签启用传感器（sensor）平台，请先通过您的 [wirelesstag.net](https://wirelesstag.net/) 账户完成设置。将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -95,25 +95,25 @@ sensor:
 
 {% configuration %}
 monitored_conditions:
-  description: The metrics types to monitor.
+  description: 要监控的指标类型。
   required: true
   type: list
   keys:
     temperature:
-      description: Value is in Celsius or Fahrenheit (according to your settings at Tag Manager).
+      description: 数值单位为摄氏度或华氏度（取决于您在 Tag Manager 中的设置）。
     humidity:
-      description: "Humidity level in %."
+      description: "湿度水平，以 % 表示。"
     moisture:
-      description: "Water level/soil moisture in % (applicable for Water Tag only)."
+      description: "水位/土壤湿度，以 % 表示（仅适用于 Water Tag）。"
     light:
-      description: Brightness in lux (if supported by tag).
+      description: 亮度，以勒克斯（lux）为单位（如果标签支持）。
     ambient_temperature:
-      description: If your device is Outdoor Probe with ambient temperature - use this sensor.
+      description: 如果您的设备是带有环境温度功能的外置探头（Outdoor Probe），请使用此传感器。
 {% endconfiguration %}
 
-## Switch
+## 开关
 
-To enable the switch platform for your tags, set up with your [wirelesstag.net](https://wirelesstag.net/) account. Add the following to your {% term "`configuration.yaml`" %} file:
+要为您的标签启用开关（switch）平台，请先通过您的 [wirelesstag.net](https://wirelesstag.net/) 账户完成设置。将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -126,21 +126,21 @@ switch:
 
 {% configuration %}
 monitored_conditions:
-  description: The metrics types to control.
+  description: 要控制的指标类型。
   required: true
   type: list
   keys:
     temperature:
-      description: Control arm/disarm temperature monitoring.
+      description: 控制温度监控的布防/撤防。
     humidity:
-      description: Control arm/disarm humidity monitoring.
+      description: 控制湿度监控的布防/撤防。
     motion:
-      description: Control arm/disarm motion and door open/close events monitoring.
+      description: 控制移动以及门开/关事件监控的布防/撤防。
     light:
-      description: Control monitoring of light changes.
+      description: 控制光线变化监控。
     moisture:
-      description: Control monitoring of water level/soil moisture for water sensor.
+      description: 控制水传感器的水位/土壤湿度监控。
 {% endconfiguration %}
 
-Arm/Disarm of motion switch is required to receive motion and door binary sensors events.
-Others are only needed if you want to receive push notifications from tags on a specific range of changes in temperature, humidity, light or moisture.
+必须对移动开关进行布防/撤防，才能接收移动和门二进制传感器的事件。
+只有当您希望在温度、湿度、光线或水分发生特定范围变化时接收标签的推送通知时，才需要配置其他选项。

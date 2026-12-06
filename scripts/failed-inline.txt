@@ -1,3 +1,17 @@
 source/blueprints/blog/2023-08/cast_dall_e.yaml
 source/_data/glossary.yml
 source/_data/glossary.yml
+source/_faq/how-long-to-set-up.markdown
+source/_faq/how-long-to-set-up.markdown
+source/_dashboards/todo-list.markdown
+source/_faq/how-long-to-set-up.markdown
+source/_dashboards/todo-list.markdown
+source/_faq/connection-error.markdown
+source/_docs/configuration/splitting_configuration.markdown
+source/_faq/connection-error.markdown
+source/_actions/alarm_control_panel.alarm_arm_away.markdown
+source/_integrations/fully_kiosk.markdown
+source/_docs/configuration/splitting_configuration.markdown
+source/_docs/configuration/splitting_configuration.markdown
+source/_docs/configuration/splitting_configuration.markdown
+source/_dashboards/todo-list.markdown

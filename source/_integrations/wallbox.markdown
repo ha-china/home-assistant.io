@@ -1,97 +1,97 @@
 ---
-description: Instructions on how to integrate sensors Wallbox EV chargers to Home Assistant
+description: 将 Wallbox 电动汽车充电桩的传感器集成到 Home Assistant 的说明
 ha_release: 2021.6
 ha_domain: wallbox
 ---
 
-The **Wallbox** {% term integration %} pulls data from the [MyWallbox Portal](https://my.wallbox.com) for your Wallbox charging station. 
-Use this integration to monitor the charging of your car by the **Wallbox** charger and modify settings such as **Charging Power**, **Energy Price**, **Solar Charging** and **Pause/Resume**. The energy usage collected by this integration can be used in the [Energy dashboard](/home-energy-management).
+**Wallbox** {% term integration %} 会从 [MyWallbox Portal](https://my.wallbox.com) 拉取您的 Wallbox 充电站的数据。
+使用此集成可以通过 **Wallbox** 充电桩监控汽车的充电情况，并修改 **充电功率**、**电价**、**太阳能充电** 和 **暂停/恢复** 等设置。此集成收集的用电量数据可用于 [能源仪表盘](/home-energy-management)。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Station Serial Number:
-  description: "The Serial number of your charger. You can find it in the Wallbox App or on the Wallbox Portal."
+  description: "充电桩的序列号。您可以在 Wallbox App 或 Wallbox Portal 中找到它。"
 Username:
-  description: "This integration only supports a regular / email login, Apple or Google accounts are not supported."
+  description: "此集成仅支持常规/电子邮件登录，不支持 Apple 或 Google 账户。"
 {% endconfiguration_basic %}
 
-## Sensors
+## 传感器
 
-The {% term integration %} adds the following sensors:
+该 {% term integration %} 会添加以下传感器：
 
-- Added energy (kWh)
-- Added green energy (kWh)
-- Added grid energy (kWh)
-- Added range (km)
-- Charging power (kW)
-- Charging speed
-- Charging time
-- Cost ([default currency])
-- Current mode
-- Depot price ([default currency]/kWh)
-- Energy price ([default currency]/kWh)
-- Max available power (A)
-- State of charge (%)
-- Status description
-- Max charging current (A)
-- Max ICP current (A)
+- 已充电量（kWh）
+- 已充绿色能源（kWh）
+- 已充电网电量（kWh）
+- 已增加续航（km）
+- 充电功率（kW）
+- 充电速度
+- 充电时间
+- 费用（[default currency]）
+- 当前模式
+- 电站价格（[default currency]/kWh）
+- 电价（[default currency]/kWh）
+- 最大可用功率（A）
+- 电池电量（%）
+- 状态描述
+- 最大充电电流（A）
+- 最大 ICP 电流（A）
 
-## Number
+## 数字（Number）
 
-The {% term integration %} adds the following number entities:
+该 {% term integration %} 会添加以下数字实体：
 
-- Max charging current (A)
-- Max ICP current; this is the maximum current available for load balancing (A)
-- Energy price ([default currency]/kWh)
+- 最大充电电流（A）
+- 最大 ICP 电流；这是可用于负载均衡的最大电流（A）
+- 电价（[default currency]/kWh）
 
-The number {% term entity %} is only loaded if the supplied username has sufficient rights to change the Max. Charging Current.
+仅当所提供的用户名具有修改最大充电电流的足够权限时，才会加载该数字 {% term entity %}。
 
-## Lock
+## 锁（Lock）
 
-The {% term integration %} adds a lock {% term entity %}, allowing you to lock the charger. This only works with a user with admin rights.
+该 {% term integration %} 会添加一个锁 {% term entity %}，允许您锁定充电桩。此功能仅对具有管理员权限的用户有效。
 
-## Select
+## 选择（Select）
 
-The {% term integration %} adds a select {% term entity %} to control solar charging options, allowing you to choose between **Eco mode**, **Full solar**, or **Disable solar charging**.
+该 {% term integration %} 会添加一个选择 {% term entity %} 来控制太阳能充电选项，允许您在 **Eco 模式**、**完全太阳能** 或 **禁用太阳能充电** 之间进行选择。
 
-## Switch
+## 开关（Switch）
 
-The {% term integration %} adds a switch {% term entity %}, allowing you to pause/resume the charging process.
+该 {% term integration %} 会添加一个开关 {% term entity %}，允许您暂停/恢复充电过程。
 
-## Button
+## 按钮（Button）
 
-The {% term integration %} adds a **Resume schedule** button {% term entity %}. Pressing it resumes the charger's programmed schedule and EcoSmart mode after a manual stop, mirroring the **Resume schedule** action available in the Wallbox mobile app.
+该 {% term integration %} 会添加一个 **恢复计划** 按钮 {% term entity %}。按下它可以恢复充电桩的预设计划和 EcoSmart 模式（在手动停止之后），其功能与 Wallbox 移动应用中的 **恢复计划** 操作相同。
 
-This action requires a user with admin rights. If the configured user lacks them, pressing the button fails with an error and a repair issue is raised. See [Insufficient Rights](#insufficient-rights) for details.
+此操作需要具有管理员权限的用户。如果配置的用户缺少该权限，按下按钮将失败并报错，同时会产生一个修复问题。详情请参阅 [权限不足](#insufficient-rights)。
 
-## Data updates
+## 数据更新
 
-Data is refreshed once every 90 seconds for owners of 1 charger, this rate is multiplied by the amount of chargers for owners of multiple Wallboxes. Note that this update interval has been chosen in conjunction with Wallbox to prevent overloading their infrastructure. Altering this refresh rate is not recommended.
+对于拥有 1 个充电桩的用户，数据每 90 秒刷新一次；对于拥有多个 Wallbox 的用户，此刷新间隔会乘以充电桩的数量。请注意，此更新间隔是与 Wallbox 协商确定的，以避免使其基础设施过载。不建议更改此刷新频率。
 
-## Troubleshooting
-
-
-### Setup errors
-
-- You can only use a regular login with this integration. 
-- Google or Apple logins are not supported. 
-- You can find the serial number of your charger in the Wallbox app or on the Wallbox Portal under the Chargers section.
-
-### Connection failures
-
-Users often report issues with the Wi-Fi reception of their charger; use a wired connection if possible. Also verify that the charger is communicating with the Wallbox Portal.
+## 故障排除
 
 
-### Insufficient Rights
+### 设置错误
 
-This integrations needs admin credentials to function properly. Please assign the user appropriate permissions in the Wallbox portal.
+- 此集成只能使用常规登录方式。
+- 不支持 Google 或 Apple 登录。
+- 您可以在 Wallbox App 或 Wallbox Portal 的充电桩（Chargers）部分找到充电桩的序列号。
+
+### 连接失败
+
+用户经常反映其充电桩的 Wi-Fi 接收存在问题；如有可能，请使用有线连接。同时请确认充电桩正在与 Wallbox Portal 通信。
 
 
-### Other issues
+### 权限不足
 
-Always first check whether the data is being received by the Wallbox Portal as this integration uses the same API. Many problems are related to the connectivity of the charger.
+此集成需要管理员凭据才能正常运行。请在 Wallbox 门户中为该用户分配适当的权限。
 
-## Removing the integration
+
+### 其他问题
+
+请务必首先检查 Wallbox Portal 是否正在接收数据，因为此集成使用相同的 API。许多问题都与充电桩的连接性有关。
+
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

@@ -4,9 +4,8 @@
 <script src="{{ '/javascripts/image-lightbox.js' | cache_buster }}" type="text/javascript" defer></script>
 {% if content contains "dashboard-demo-template" %}
 {%- comment -%}
-  The live card demos, see source/_includes/dashboard/demo.html. The version
-  of the release in the address keeps one cached copy of the demo per
-  release.
+  实时卡片演示，参见 source/_includes/dashboard/demo.html。地址中的发布
+  版本会为每个发布保留一份演示的缓存副本。
 {%- endcomment %}
 <script type="module" src="https://demo.home-assistant.io/embed.js?v={{ site.current_major_version }}.{{ site.current_minor_version }}.{{ site.current_patch_version }}"></script>
 <script src="{{ '/javascripts/dashboard-demo.js' | cache_buster }}" type="text/javascript" defer></script>

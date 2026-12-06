@@ -1,5 +1,5 @@
 ---
-title: "Classifying the Internet of Things"
+title: "物联网的分类"
 description: ""
 date: 2016-02-12 22:31:00 UTC
 date_formatted: "February 12, 2016"
@@ -9,157 +9,157 @@ categories: Internet-of-Things
 og_image: /images/blog/2016-02-classifying-internet-of-things/social.png
 ---
 
-The core of home automation is knowing what’s going on. The faster we know about a state change, the better we can serve the user. If you want to have your lights to turn on when you arrive at home, it doesn’t help if it only knows about it after you’ve already opened the door and manually (!!) turned on the lights.
+家庭自动化的核心是了解正在发生的事情。我们越快得知状态变化，就能越好地为用户服务。如果你希望到家时灯自动打开，而系统只在你已经打开门并手动（！！）打开灯之后才得知你到家了，那可就没什么用了。
 
-Each smart device consists of the ‘normal’ device and the piece that makes it ‘smart’: the connectivity. The connectivity part of a device can consists of either control, state or both.
+每个智能设备都由"普通"设备和使其"智能"的部分组成：即连接性。设备的连接部分可以由控制、状态或两者共同构成。
 
-State describes what a device is up to right now. For example, a light can be on with a red color and a medium brightness.
+状态描述设备当前正在做什么。例如，一盏灯可以处于打开状态，颜色为红色，亮度为中等。
 
-Control is about controlling the smart device by sending commands via an API. These commands can vary from configuring how a device works to mimicking how a user would interact with a device. A media player can allow skipping to the next track and a sensor could allow to configure its sensitivity or polling interval.
+控制是指通过 API 发送命令来控制智能设备。这些命令的范围可以从配置设备的工作方式，到模拟用户与设备的交互方式。媒体播放器可以允许跳到下一曲目，传感器可以允许配置其灵敏度或轮询间隔。
 
-The Home Assistant APIs are setup to be as convenient as possible. However, a network is always as weak as it’s weakest link. In our case these are the integrations. Take for example controlling a light that does not report state. The only state Home Assistant can report on after sending a command is the assumed state: what do we expect the state of the light to be if the command worked.
+Home Assistant 的 API 被设计得尽可能方便。然而，网络的强度取决于其最薄弱的环节。在我们的例子中，这些薄弱环节就是集成（integration）。以控制一盏不报告状态的灯为例。在发送命令后，Home Assistant 能报告的唯一状态就是假定状态：如果命令生效，我们预期灯的状态是什么。
 
-We want our users to get the best home automation experience out there and this starts with making sure they have devices that work well with Home Assistant. That’s why we will start applying the following classifiers to our integrations:
+我们希望用户获得最好的家庭自动化体验，而这首先要确保他们拥有与 Home Assistant 配合良好的设备。这就是为什么我们将开始对集成应用以下分类：
 
 <a name='classifiers'>
 <table>
   <tr>
-    <th colspan='2'>Classifier</th>
-    <th>Description</th>
+    <th colspan='2'>分类</th>
+    <th>描述</th>
   </tr>
   <tr>
     <td><iconify-icon icon="mdi:circle-half-full"></iconify-icon></td>
-    <td style='white-space: nowrap;'>Assumed State</td>
+    <td style='white-space: nowrap;'>假定状态</td>
     <td>
-      We are unable to get the state of the device. Best we can do is to assume the state based on our last command.
+      我们无法获取设备的状态。我们最多只能根据上一条命令来假定其状态。
     </td>
   </tr>
 
   <tr>
     <td><iconify-icon icon="mdi:cloud-upload"></iconify-icon></td>
-    <td>Cloud Polling</td>
+    <td>云端轮询</td>
     <td>
-      Integration of this device happens via the cloud and requires an active internet connection. Polling the state means that an update might be noticed later.
+      该设备的集成通过云端进行，需要有效的互联网连接。轮询状态意味着更新可能会稍后才会被注意到。
     </td>
   </tr>
 
   <tr>
     <td><iconify-icon icon="mdi:cloud-download"></iconify-icon></td>
-    <td>Cloud Push</td>
+    <td>云端推送</td>
     <td>
-      Integration of this device happens via the cloud and requires an active internet connection. Home Assistant will be notified as soon as a new state is available.
+      该设备的集成通过云端进行，需要有效的互联网连接。一旦有新状态可用，Home Assistant 就会收到通知。
     </td>
   </tr>
 
   <tr>
     <td><iconify-icon icon="mdi:download-network-outline"></iconify-icon></td>
-    <td>Local Polling</td>
+    <td>本地轮询</td>
     <td>
-      Offers direct communication with device. Polling the state means that an update might be noticed later.
+      提供与设备的直接通信。轮询状态意味着更新可能会稍后才会被注意到。
     </td>
   </tr>
 
   <tr>
     <td><iconify-icon icon="mdi:upload-network-outline"></iconify-icon></td>
-    <td>Local Push</td>
+    <td>本地推送</td>
     <td>
-      Offers direct communication with device. Home Assistant will be notified as soon as a new state is available.
+      提供与设备的直接通信。一旦有新状态可用，Home Assistant 就会收到通知。
     </td>
   </tr>
 </table>
 
-The background to how we got to these classifiers can be read after the break.
+关于我们如何得出这些分类的背景介绍，可以在正文之后阅读。
 <!--more-->
 
-## State
+## 状态
 
-How state is communicated can be broken down into 5 categories. They are not mutually exclusive - a device state can be available both via the cloud and local connectivity.
+状态如何传递可以分为 5 类。它们并不互斥——设备状态可以同时通过云端和本地连接获得。
 
-### No state available
-These are devices that do not have the capabilities to make their state available. They only allow to be controlled. For example, devices with infrared remote controls like TVs and ACs. You can press the turn on button on the remote but can only assume that your command was received and executed successfully. The device might not be powered or something is blocking the infrared receiver.
+### 无可用状态
+这些设备不具备使其状态可用的能力。它们只允许被控制。例如，带有红外遥控器的设备，如电视和空调。你可以按下遥控器上的打开按钮，但只能假定你的命令已被接收并成功执行。设备可能没有通电，或者有什么东西挡住了红外接收器。
 
-Home automation will have to approach such devices based on the assumption that it’s commands are received correctly: using optimistic updates. This means that after sending a command it will update the state of the device as if the command was received successfully.
+家庭自动化将不得不基于命令被正确接收的假设来处理这类设备：使用乐观更新。这意味着在发送命令后，它会更新设备的状态，就像命令已被成功接收一样。
 
-Advantages:
+优点：
 
- - None
+ - 无
 
-Disadvantages:
+缺点：
 
- - Home automation will assume the wrong state if the command is not received correctly or if the device is controlled in any other way outside of the home automation system.
+ - 如果命令未被正确接收，或者设备在家庭自动化系统之外以任何其他方式被控制，家庭自动化将假定错误的状态。
 
-### Polling the cloud
-These are devices that will only report their state to their own cloud backend. The cloud backend will allow reading the state but will not notify when a new state has arrived. This requires the home automation to check frequently if the state has been updated.
+### 轮询云端
+这些设备只会将其状态报告给它们自己的云端后端。云端后端允许读取状态，但不会在新状态到达时发出通知。这要求家庭自动化频繁检查状态是否已更新。
 
-Advantages:
+优点：
 
- - Able to control devices while at home or away.
- - Cloud has access to more computing power to mine the device data to suggest optimizations to the user.
+ - 无论在家还是外出，都能控制设备。
+ - 云端拥有更多计算能力，可以挖掘设备数据，为用户提出优化建议。
 
-Disadvantages:
+缺点：
 
- - It doesn’t work if the internet is down or the company stops support.
- - You are no longer in control about who has access to your data.
+ - 如果互联网中断或公司停止支持，它就无法工作。
+ - 你不再能控制谁有权访问你的数据。
 
-### Cloud pushing new state
-All off the previous section applies to this one. On top of that the cloud will now notify the home automation when a new state has arrived. This means that as soon as the cloud knows, the home automation knows.
+### 云端推送新状态
+上一节的所有内容都适用于这一类。除此之外，云端现在会在新状态到达时通知家庭自动化。这意味着云端一知道，家庭自动化就知道了。
 
-Advantages:
+优点：
 
- - New state known as soon as available in the cloud.
+ - 新状态一旦在云端可用即被知晓。
 
-### Polling the local device
-These devices will offer an API that is locally accessible. The home automation will have to frequently check if the state has been updated.
+### 轮询本地设备
+这些设备会提供可在本地访问的 API。家庭自动化将不得不频繁检查状态是否已更新。
 
-Advantages:
+优点：
 
- - Does not depend on the internet.
+ - 不依赖互联网。
 
-Disadvantages:
+缺点：
 
- - To be pollable, a device needs to be always online which requires the device to be connected to a power source.
+ - 要能被轮询，设备需要始终在线，这要求设备连接到电源。
 
-### Local device pushing new state
-The best of the best. These devices will send out a notice when they get to a new state. These devices usually use a home automation protocol to pass it’s message to a hub that will do the heavy lifting of managing and notifying subscribers
+### 本地设备推送新状态
+最好的中的最好。这些设备在进入新状态时会发出通知。这些设备通常使用家庭自动化协议将其消息传递给集线器（hub），由集线器完成管理和通知订阅者的繁重工作。
 
-Advantages:
+优点：
 
- - Near instant delivery of new states.
- - Able to get a long battery life by going into deep sleep between state updates.
+ - 新状态近乎即时送达。
+ - 通过在状态更新之间进入深度睡眠，可以获得较长的电池续航。
 
-Disadvantages:
+缺点：
 
- - If it does not also support polling, home automation will not be made aware of the state after booting up until it changes.
- - If using deep sleep and Wi-Fi, it will suffer a delay when waking up because connecting to WiFi and receiving an IP takes time.
+ - 如果它不同时支持轮询，家庭自动化在启动后将无法得知状态，直到状态发生变化。
+ - 如果使用深度睡眠和 Wi-Fi，唤醒时会有延迟，因为连接 WiFi 并获取 IP 需要时间。
 
 
-## Control
+## 控制
 
-Controlling a device can, just like state, be done through cloud and/or local connectivity. But the more important part of control is knowing if your command was a success and the new state of the device.
+与状态一样，控制设备也可以通过云端和/或本地连接进行。但控制中更重要的部分是知道你的命令是否成功，以及设备的新状态。
 
-### No control available
-These devices are not able to be controlled. They will only offer state.
+### 无可用控制
+这些设备无法被控制。它们只提供状态。
 
-### Poll State after sending command
-These devices will require the state to be polled after sending a command to see if a command was successful.
+### 发送命令后轮询状态
+这些设备需要在发送命令后轮询状态，以确认命令是否成功。
 
-Advantages:
+优点：
 
- - The state will be known right after the command was issued.
+ - 命令发出后很快就能知道状态。
 
-Disadvantages:
+缺点：
 
- - It can take time before the state gets updated. How often do we poll and how long do we wait till we consider the command failed? Also, a state may change because of other factors. Difficult to determine if the updated state is because of our command.
+ - 状态更新可能需要时间。我们多久轮询一次，等待多久才认为命令失败？此外，状态也可能因其他因素而改变。很难确定更新后的状态是否由我们的命令导致。
 
-### Device pushes state update
-These devices will not return a new state as a result of the command but instead will push a new state right away. The downside of this approach is that we have to assume that a state update coming in within a certain period of time after a command is related to the command.
+### 设备推送状态更新
+这些设备不会因命令而返回新状态，而是立即推送一个新状态。这种方法的缺点是，我们必须假定在命令发出后一定时间内收到的状态更新与该命令相关。
 
-### Command returns new state
-The very best. These devices will answer the command with the new state after executing the command.
+### 命令返回新状态
+最好的中的最好。这些设备会在执行命令后以新状态作为对命令的应答。
 
-## Classifying Home Assistant
-Home Assistant tries to offer the best experience possible via its APIs. There are different ways of interacting with Home Assistant but all are local.
+## Home Assistant 的分类
+Home Assistant 试图通过其 API 提供尽可能好的体验。与 Home Assistant 交互有多种方式，但所有方式都是本地的。
 
- - State polling is available via the REST API
- - There is a stream API that will push new states as soon as they arrive to subscribers. This is how the frontend is able to always stay in sync.
- - Calling a service on Home Assistant will return all states that changed while the service was executing. This sadly does not always include the new state of devices that push their new state, as they might arrive after the service has finished.
+ - 状态轮询可通过 REST API 获得
+ - 有一个流式 API，一旦新状态到达就会推送给订阅者。这就是前端能够始终保持同步的方式。
+ - 在 Home Assistant 上调用服务时，会返回服务执行期间发生变化的所有状态。遗憾的是，这并不总是包括那些推送新状态的设备的新状态，因为它们可能在服务完成后才到达。

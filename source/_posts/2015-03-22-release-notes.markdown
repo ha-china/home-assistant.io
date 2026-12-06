@@ -1,6 +1,6 @@
 ---
-title: "Release notes for March 22, 2015"
-description: "New support added for SabNZBD, Pushover, scenes and scripts."
+title: "2015 年 3 月 22 日发布说明"
+description: "新增对 SabNZBD、Pushover、场景和脚本的支持。"
 date: 2015-03-22 0:21 -0800
 date_formatted: "March 22, 2015"
 author: Paulus Schoutsen
@@ -9,10 +9,10 @@ categories:
 - Release-Notes
 - Core
 ---
-A new version of Home Assistant has just been pushed out. It contains bugfixes contributed by [jamespcole](https://github.com/jamespcole), [andythigpen](https://github.com/andythigpen), [trainman419](https://github.com/trainman419) and [me](https://github.com/balloob). It also adds a bunch of great new features:
+Home Assistant 的新版本刚刚发布。它包含了由 [jamespcole](https://github.com/jamespcole)、[andythigpen](https://github.com/andythigpen)、[trainman419](https://github.com/trainman419) 和 [我](https://github.com/balloob) 贡献的错误修复。它还添加了一系列出色的新功能：
 
-__Script__
-Andythigpen has contributed a script component. This allows users to create a sequence of service calls and delays. Scripts can be started using the service `script/turn_on` and interrupted using the service `script/turn_off`. A separate page has been added to the frontend to see the status of your scripts.
+__脚本（Script）__
+Andythigpen 贡献了一个脚本组件。这允许用户创建一系列服务调用和延迟。脚本可以使用服务 `script/turn_on` 启动，并使用服务 `script/turn_off` 中断。前端新增了一个单独的页面，用于查看脚本的状态。
 
 ```yaml
 # Example configuration.yaml entry
@@ -36,8 +36,8 @@ script:
 
 <!--more-->
 
-__Scene__
-I (Paulus) have contributed a scene component. A user can create scenes that capture the states you want certain entities to be. For example a scene can contain that light A should be turned on and light B should be bright red. Deactivating a scene will restore the previous state from before the scene was activated. Just like scripts, scenes have their own separate page to see which scenes are on.
+__场景（Scene）__
+我（Paulus）贡献了一个场景组件。用户可以创建场景，捕获你希望某些实体处于的状态。例如，一个场景可以包含灯 A 应被打开，灯 B 应为亮红色。停用场景将恢复场景激活之前的先前状态。与脚本一样，场景有自己单独的页面，用于查看哪些场景处于开启状态。
 
 ```yaml
 # Example configuration.yaml entry
@@ -53,7 +53,7 @@ scene:
 
 <a name='sabnzbd'></a>
 __SABnzbd__
-<img src='/images/supported_brands/sabnzbd.png' style='border:none; box-shadow: none; float: right;' height='50' /> James Cole has contributed support to integrate SABnzbd. This will allow you to monitor your downloads from within Home Assistant and setup automation based on the information.
+<img src='/images/supported_brands/sabnzbd.png' style='border:none; box-shadow: none; float: right;' height='50' /> James Cole 贡献了对集成 SABnzbd 的支持。这将允许你在 Home Assistant 中监控下载，并基于这些信息设置自动化。
 
 ```yaml
 # Example configuration.yaml entry
@@ -74,7 +74,7 @@ sensor:
 
 <a name='pushover'></a>
 __PushOver__
-<img src='/images/supported_brands/pushover.png' style='border:none; box-shadow: none; float: right;' height='50' /> James Cole has also contributed support for <a href='https://pushover.net/'>the PushOver service</a> as a platform for the notify component. This allows components to send messages to the user using PushOver.
+<img src='/images/supported_brands/pushover.png' style='border:none; box-shadow: none; float: right;' height='50' /> James Cole 还贡献了对 <a href='https://pushover.net/'>PushOver 服务</a> 的支持，作为通知组件的平台。这允许组件使用 PushOver 向用户发送消息。
 
 ```yaml
 # Example configuration.yaml entry

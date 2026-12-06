@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to set up Yandex SpeechKit TTS with Home Assistant.
+description: 如何在 Home Assistant 中设置 Yandex SpeechKit TTS 的说明。
 ha_release: 0.36
 ha_domain: yandextts
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Yandex TTS** {% term integration %} uses [Yandex SpeechKit](https://tech.yandex.com/speechkit/) text-to-speech engine to read a text with natural sounding voices.
+**Yandex TTS** {% term integration %} 集成使用 [Yandex SpeechKit](https://tech.yandex.com/speechkit/) 文本转语音引擎，以自然的声音朗读文本。
 
 {% important %}
-This integration is working only with old API keys. For the new API keys, this integration cannot be used.
+此集成仅适用于旧的 API 密钥。对于新的 API 密钥，无法使用此集成。
 {% endimportant %}
 
-## Configuration
+## 配置
 
-To enable text-to-speech with Yandex SpeechKit, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用 Yandex SpeechKit 的文本转语音功能，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -27,41 +27,41 @@ tts:
 
 {% configuration %}
 api_key:
-  description: The API Key for use this service.
+  description: 使用此服务所需的 API 密钥。
   required: true
   type: string
 language:
-  description: "The language to use. Supported languages are `en-US`, `ru-RU`, `uk-UK` and `tr-TR`."
+  description: "要使用的语言。支持的语言有 `en-US`、`ru-RU`、`uk-UK` 和 `tr-TR`。"
   required: false
   type: string
   default: "`en-US`"
 codec:
-  description: "The audio codec. Supported codecs are `mp3`, `wav` and `opus`."
+  description: "音频编解码器。支持的编解码器有 `mp3`、`wav` 和 `opus`。"
   required: false
   type: string
   default: "`mp3`"
 voice:
-  description: "The speaker voice. Supported female voices are `jane`, `oksana`, `alyss`, `omazh`, `silaerkan`, `nastya`, `sasha`, `tanya`, `tatyana_abramova`, `voicesearch`, and `zombie`. Male voices are `zahar`, `ermil`, `levitan`, `ermilov`, `kolya`, `kostya`, `nick`, `erkanyavas`, `zhenya`, `anton_samokhvalov`, `ermil_with_tuning`, `robot`, `dude`, and `smoky`."
+  description: "说话人声音。支持的女性声音有 `jane`、`oksana`、`alyss`、`omazh`、`silaerkan`、`nastya`、`sasha`、`tanya`、`tatyana_abramova`、`voicesearch` 和 `zombie`。男性声音有 `zahar`、`ermil`、`levitan`、`ermilov`、`kolya`、`kostya`、`nick`、`erkanyavas`、`zhenya`、`anton_samokhvalov`、`ermil_with_tuning`、`robot`、`dude` 和 `smoky`。"
   required: false
   type: string
   default: "`zahar`"
 emotion:
-  description: "The speaker emotional intonation. Supported emotions are `good` (friendly), `evil` (angry) and `neutral`"
+  description: "说话人的情感语调。支持的情感有 `good`（友好）、`evil`（愤怒）和 `neutral`（中性）"
   required: false
   type: string
   default: "`neutral`"
 speed:
-  description: The speech speed. Highest speed is `3` and lowest `0,1`
+  description: 语音速度。最高速度为 `3`，最低为 `0,1`
   required: false
   type: float
   default: "`1`"
 {% endconfiguration %}
 
-Please check the [API documentation](https://tech.yandex.com/speechkit/cloud/doc/guide/concepts/tts-http-request-docpage/) for details. It seems that the English version of documentation is outdated. You could request an API key [by email](https://tech.yandex.com/speechkit/cloud/) or [online](https://developer.tech.yandex.ru/).
+详情请查阅 [API 文档](https://tech.yandex.com/speechkit/cloud/doc/guide/concepts/tts-http-request-docpage/)。英文版文档似乎已过时。您可以[通过电子邮件](https://tech.yandex.com/speechkit/cloud/)或[在线](https://developer.tech.yandex.ru/)申请 API 密钥。
 
-## Full configuration example
+## 完整配置示例
 
-The configuration sample below shows how an entry can look like:
+下面的配置示例展示了一个条目的样子：
 
 ```yaml
 # Example configuration.yaml entry

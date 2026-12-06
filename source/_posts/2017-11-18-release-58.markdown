@@ -1,6 +1,6 @@
 ---
-title: "0.58: More translations, faster frontend, system log"
-description: "We now have 445 translators helping out and the frontend is receiving some polishing."
+title: "0.58：更多翻译、更快的前端、系统日志"
+description: "我们现在有 445 名翻译者提供帮助，前端也正在进行一些打磨。"
 date: 2017-11-18 04:00:00
 date_formatted: "November 18, 2017"
 author: Paulus Schoutsen
@@ -14,24 +14,24 @@ og_image: /images/blog/2017-11-0.58/components.png
 <a href='/integrations/#version/0.58'><img src='/images/blog/2017-11-0.58/components.png' style='border: 0;box-shadow: none;'></a>
 
 {% note %}
-The Hass.io release of 0.58 will be delayed by a couple of days because Pascal is moving this weekend.
+0.58 的 Hass.io 版本将推迟几天发布，因为 Pascal 这个周末要搬家。
 {% endnote %}
 
-## Translation update
+## 翻译更新
 
-Translations are up and running in full speed. Shortly after the last release we got our translation pipeline figured out. [@armills] and [@c727] are doing an amazing job managing this project. We've doubled the number of supported languages to 42 and the amount of keys to translate went from 8 to 130. Our translators are on top of their game and 79% is already translated.
+翻译工作已经全面高速运转。在上一个版本发布后不久，我们理顺了翻译流程。[@armills] 和 [@c727] 在管理这个项目方面做得非常出色。我们将支持的语言数量翻倍至 42 种，需要翻译的键值数量从 8 个增加到 130 个。我们的翻译者们状态极佳，已经完成了 79% 的翻译。
 
-Talking about our translators, we now have 445 people with an account to help with translations. Not bad for 3 weeks!
+说到翻译者，我们现在有 445 人拥有账户来协助翻译。对于仅仅 3 周来说，这成绩不错！
 
-And because more translations is more better, [@robbiet480] has added the iOS app to Lokalise, our translation management platform. The iOS app is currently supported in 7 different languages.
+而且因为翻译越多越好，[@robbiet480] 已将 iOS 应用添加到我们的翻译管理平台 Lokalise。iOS 应用目前支持 7 种不同的语言。
 
-[Learn more about how to help with translations](/blog/2017/11/06/frontend-translations/)
+[了解如何帮助翻译](/blog/2017/11/06/frontend-translations/)
 
-## Frontend improvements continue
+## 前端改进继续
 
-Thanks to [@Andrey-git] we now are able to serve the frontend in modern JavaScript. Leveraging modern JavaScript makes the frontend faster to load and run. For now it's opt-in but we're looking into making it opt-out in the future. The ES5 version of the frontend will remain available for older devices.
+感谢 [@Andrey-git]，我们现在能够以现代 JavaScript 提供前端服务。利用现代 JavaScript 使前端加载和运行更快。目前这是可选加入（opt-in）的，但我们正在考虑将来将其改为可选退出（opt-out）。前端的 ES5 版本仍将保留，供较旧的设备使用。
 
-To try it once, add `?latest` to your Home Assistant bookmark. To make it the default on your installation, update your config to look like this:
+要尝试一次，请在你的 Home Assistant 书签中添加 `?latest`。要将其设为你安装实例的默认行为，请将配置更新为如下所示：
 
 ```yaml
 frontend:
@@ -39,168 +39,168 @@ frontend:
 ```
 
 {% important %}
-For Custom UI users: your custom UI will need to be updated before it can work with the new version of the frontend.
+对于 Custom UI 用户：你的自定义 UI 需要先更新，才能与新版本的前端配合使用。
 {% endimportant %}
 
-### System log enhanced
+### 系统日志增强
 
-Our about screen that shows the error logs has gained a nice upgrade by [@postlund]. Now the 50 latest exceptions will be displayed with the option to get more information.
+我们显示错误日志的"关于"屏幕由 [@postlund] 进行了一次漂亮的升级。现在会显示最近的 50 条异常，并可选择获取更多信息。
 
 <p class='img'>
     <img src='/images/blog/2017-11-0.58/system_log.png' alt='Screenshot of the about screen showing the system log.'>
-    Screenshot of the about screen showing the system log.
+    显示系统日志的"关于"屏幕截图。
 </p>
 
-## New Platforms
+## 新平台
 
-- pyLoad download sensor ([@iMarkus] - [#10089]) ([sensor.pyload docs]) (new-platform)
-- Add LaCrosse sensor platform ([@hthiery] - [#10195]) ([sensor.lacrosse docs]) (new-platform)
-- Refactor Neato botvac components as a vacuum ([@jabesq] - [#9946]) ([neato docs]) ([sensor.neato docs]) ([switch.neato docs]) ([vacuum.neato docs]) (breaking change) (new-platform)
-- Add platform and sensors for Vultr VPS ([@GenericStudent] - [#9928]) ([vultr docs]) ([binary_sensor.vultr docs]) ([sensor.vultr docs]) (new-platform)
-- Adds support for Tile® Bluetooth trackers ([@bachya] - [#10478]) ([device_tracker.tile docs]) (new-platform)
-- Support presence detection using Hitron Coda router ([@arilotter] - [#9682]) ([device_tracker.hitron_coda docs]) (new-platform)
-- Add basic backend support for a system log ([@postlund] - [#10492]) ([system_log docs]) (new-platform)
-- New sensor viaggiatreno. ([@fabfurnari] - [#10522]) ([sensor.viaggiatreno docs]) (new-platform)
+- pyLoad 下载传感器（[@iMarkus] - [#10089]）（[sensor.pyload docs]）（new-platform）
+- 添加 LaCrosse 传感器平台（[@hthiery] - [#10195]）（[sensor.lacrosse docs]）（new-platform）
+- 将 Neato botvac 组件重构为吸尘器（[@jabesq] - [#9946]）（[neato docs]）（[sensor.neato docs]）（[switch.neato docs]）（[vacuum.neato docs]）（breaking change）（new-platform）
+- 为 Vultr VPS 添加平台和传感器（[@GenericStudent] - [#9928]）（[vultr docs]）（[binary_sensor.vultr docs]）（[sensor.vultr docs]）（new-platform）
+- 添加对 Tile® 蓝牙追踪器的支持（[@bachya] - [#10478]）（[device_tracker.tile docs]）（new-platform）
+- 支持使用 Hitron Coda 路由器进行在线检测（[@arilotter] - [#9682]）（[device_tracker.hitron_coda docs]）（new-platform）
+- 为系统日志添加基本的后端支持（[@postlund] - [#10492]）（[system_log docs]）（new-platform）
+- 新传感器 viaggiatreno。（[@fabfurnari] - [#10522]）（[sensor.viaggiatreno docs]）（new-platform）
 
-## Release 0.58.1 - November 21
+## 0.58.1 版本 - 11 月 21 日
 
-- Fix yweather ([@tinloaf] - [#10661])
-- Properly initialize Harmony remote ([@amelchio] - [#10665]) ([remote.harmony docs])
-- Handle the new version of HydroQuebec website ([@titilambert] - [#10682])
-- Fix for time_date sensor ([@etsinko] - [#10694]) ([sensor.time_date docs])
-- Frontend fixes ([@andrey-git] [@armills] [@balloob])
+- 修复 yweather（[@tinloaf] - [#10661]）
+- 正确初始化 Harmony 遥控器（[@amelchio] - [#10665]）（[remote.harmony docs]）
+- 处理 HydroQuebec 网站的新版本（[@titilambert] - [#10682]）
+- 修复 time_date 传感器（[@etsinko] - [#10694]）（[sensor.time_date docs]）
+- 前端修复（[@andrey-git] [@armills] [@balloob]）
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了此版本引入的问题？请在我们的[问题追踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
- - `hass.states.is_state_attr(entity_id, attribute, value)` has been removed. The template version still exists. Unused method parameter `wait` has been removed from `hass.bus.async_fire` ([@balloob] - [#10305]) (breaking change)
-- Refactor Neato botvac components as a vacuum ([@jabesq] - [#9946]) ([neato docs])  ([switch.neato docs]) ([vacuum.neato docs]) (breaking change) (new-platform)
-- Lutron released a firmware updated for the Caseta system which removed our ability to connect to and control the bridge device over SSH, breaking compatibility with pylutron_caseta and Home Assistant. Component has been updated to work again, please see the docs on how to set it up. ([@mdonoughe] - [#10286]) ([lutron_caseta docs]) (breaking change)
+ - `hass.states.is_state_attr(entity_id, attribute, value)` 已被移除。模板版本仍然存在。未使用的方法参数 `wait` 已从 `hass.bus.async_fire` 中移除（[@balloob] - [#10305]）（breaking change）
+- 将 Neato botvac 组件重构为吸尘器（[@jabesq] - [#9946]）（[neato docs]）（[switch.neato docs]）（[vacuum.neato docs]）（breaking change）（new-platform）
+- Lutron 为 Caseta 系统发布了固件更新，移除了我们通过 SSH 连接和控制桥接设备的能力，破坏了与 pylutron_caseta 和 Home Assistant 的兼容性。该组件已更新并恢复正常工作，请参阅文档了解如何设置。（[@mdonoughe] - [#10286]）（[lutron_caseta docs]）（breaking change）
 
-## All changes
+## 全部变更
 
-- Bump python-miio for improved device support ([@syssi] - [#10294]) ([light.xiaomi_miio docs]) ([switch.xiaomi_miio docs])
-- pyLoad download sensor ([@iMarkus] - [#10089]) ([sensor.pyload docs]) (new-platform)
-- Add LaCrosse sensor platform ([@hthiery] - [#10195]) ([sensor.lacrosse docs]) (new-platform)
-- Clean up core ([@balloob] - [#10305]) (breaking change)
-- Refactor Neato botvac components as a vacuum ([@jabesq] - [#9946]) ([neato docs]) ([sensor.neato docs]) ([switch.neato docs]) ([vacuum.neato docs]) (breaking change) (new-platform)
-- Move constants to setup.py ([@fabaff] - [#10312]) ([no_ip docs])
-- Add option to overwrite file to the downloader component ([@arsaboo] - [#10298]) ([downloader docs])
-- Use constants for HTTP headers ([@fabaff] - [#10313]) ([binary_sensor.aurora docs]) ([device_tracker.tplink docs]) ([device_tracker.upc_connect docs]) ([media_player.bluesound docs]) ([sensor.haveibeenpwned docs]) ([sensor.zamg docs]) ([telegram_bot.polling docs])
-- fix a import in test causing vs code to fail to discover ([@perosb] - [#10358])
-- Upgrade sqlalchemy to 1.1.15 ([@fabaff] - [#10330])
-- Move counter component ([@fabaff] - [#10332]) ([counter docs])
-- Add platform and sensors for Vultr VPS ([@GenericStudent] - [#9928]) ([vultr docs]) ([binary_sensor.vultr docs]) ([sensor.vultr docs]) (new-platform)
-- Add heal_node and test_node services. ([@turbokongen] - [#10369]) ([zwave docs])
-- Addition of new binary sensor class 'plug' ([@echox] - [#10336]) ([binary_sensor docs])
-- Upgrae simplepush to 1.1.4 ([@fabaff] - [#10365]) ([notify.simplepush docs])
-- Update aiohttp to 2.3.1 ([@pvizeli] - [#10139])
-- Device model identification of the Xiaomi Philips Ceiling Lamp fixed. ([@syssi] - [#10401]) ([light.xiaomi_miio docs])
-- Zwave save cache to file now. ([@turbokongen] - [#10381])
-- Bump to 0.12.2 to fix urllib3 dependency ([@MisterWil] - [#10420]) ([abode docs])
-- Remove extra info from zwave entity states ([@armills] - [#10413]) ([zwave docs])
-- Fixes issue #10425 ([@robmarkcole] - [#10426]) ([sensor.london_air docs])
-- Add baudrate option to Serial sensor ([@dgomes] - [#10439]) ([sensor.serial docs]) (breaking change)
-- Remove model info from state ([@balloob] - [#10399]) ([light.tradfri docs])
-- update tibber library ([@danielhiversen] - [#10460]) ([sensor.tibber docs])
-- update pywebpush==1.3.0 ([@perosb] - [#10374]) ([notify.html5 docs])
-- Fix slow WOL switch test ([@balloob] - [#10455])
-- Fix recorder stop on SQLite vacuuming error ([@milanvo] - [#10405])
-- Add include/exclude filter to mqtt_statestream ([@mw-white] - [#10354]) ([mqtt_statestream docs])
-- Upgrade to 0.1.2 ([@TopdRob] - [#10348]) ([notify.free_mobile docs])
-- Upgrade pyatv to 0.3.6 ([@TopdRob] - [#10349]) ([apple_tv docs])
-- Remove useless temp converting ([@pvizeli] - [#10465]) ([climate.homematic docs])
-- Upgrade apns2 to 0.3.0 ([@TopdRob] - [#10347]) ([notify.apns docs])
-- Improvement of KNX climate component ([@Julius2342] - [#10388]) ([knx docs]) ([climate.knx docs])
-- Updated gc100 package requirement to 1.0.3a ([@davegravy] - [#10484]) ([gc100 docs])
-- Remove lag from Harmony remote platform ([@amelchio] - [#10218]) ([remote docs]) ([remote.harmony docs])
-- Improve error handling. ([@cgtobi] - [#10482]) ([influxdb docs])
-- Upgrade psutil to 5.4.1 ([@fabaff] - [#10490]) ([sensor.systemmonitor docs])
-- Upgrade youtube_dl to 2017.11.06 ([@fabaff] - [#10491]) ([media_extractor docs])
-- Fix for telegram polling. (added pausing when error occurs) ([@sander76] - [#10214]) ([telegram_bot.polling docs])
-- add JSON processing capabilities to sensor_serial ([@dgomes] - [#10476]) ([sensor.serial docs])
-- upgrade to new pylutron_caseta with TLS ([@mdonoughe] - [#10286]) ([lutron_caseta docs]) (breaking change)
-- Bump dev to 0.58.0.dev0 ([@fabaff] - [#10510])
-- OwnTracks Message Handling ([@ehagan] - [#10489]) ([device_tracker.owntracks docs])
-- Add support for Alexa intent slot synonyms. ([@kmdm] - [#10469])
-- Introduce media progress for Yamaha Musiccast devices ([@jalmeroth] - [#10256]) ([media_player.yamaha_musiccast docs])
-- Add an option to serve ES6 JS to clients ([@andrey-git] - [#10474])
-- Adapt to new yarl API ([@tinloaf] - [#10527]) ([tts.google docs])
-- Update nederlandse_spoorwegen.py to include platform information ([@hmmbob] - [#10494]) ([sensor.nederlandse_spoorwegen docs])
-- Pin yarl ([@tinloaf] - [#10528])
-- Support configuration of region (no service url necessary ([@molobrakos] - [#10513]) ([volvooncall docs])
-- Fix import in tests ([@andrey-git] - [#10525])
-- Update axis.py ([@Kane610] - [#10412]) ([axis docs])
-- Add attribute to show who last un/set alarm (SPC) ([@mbrrg] - [#9906]) ([spc docs]) ([alarm_control_panel.spc docs]) ([binary_sensor.spc docs])
-- Fixed Wink Quirky Aros bugs. ([@w1ll1am23] - [#10533]) ([climate.wink docs])
-- Adds support for Tile® Bluetooth trackers ([@bachya] - [#10478]) ([device_tracker.tile docs]) (new-platform)
-- telegram_bot: Support for sending videos ([@vickyg3] - [#10470]) ([telegram_bot docs]) ([notify.telegram docs])
-- Pre-construct frontend index.html ([@balloob] - [#10520])
-- notify.html5: use new json save and load functions ([@perosb] - [#10416]) ([notify.html5 docs])
-- Change to device state attributes ([@dgomes] - [#10536]) ([sensor.serial docs])
-- Google Assistant request sync service ([@r4nd0mbr1ck] - [#10165])
-- Optimize concurrent access to media player image cache ([@amelchio] - [#10345]) ([media_player docs])
-- webostv: set current source correctly ([@KapJI] - [#10548]) ([media_player.webostv docs])
-- Upgrade pysnmp to 4.4.2 ([@fabaff] - [#10539]) ([device_tracker.snmp docs]) ([sensor.snmp docs]) ([switch.snmp docs])
-- Fix and clean lametric ([@MartinHjelmare] - [#10391]) ([lametric docs]) ([notify.lametric docs])
-- Support presence detection using Hitron Coda router ([@arilotter] - [#9682]) ([device_tracker.hitron_coda docs]) (new-platform)
-- Better support for int types ([@ziotibia81] - [#10409]) ([sensor.modbus docs])
-- Don't use the 'id' field since it can be autogenerated (fixes #10551). ([@kmdm] - [#10554])
-- pad packets to multiple of 4 characters ([@SteveEdson] - [#10560]) ([switch.broadlink docs])
-- Move temperature display helper from components to helpers ([@fabaff] - [#10555]) ([climate docs]) ([weather docs]) ([climate.eq3btsmart docs])
-- webostv: Reduce default timeout to prevent log spamming ([@abmantis] - [#10564]) ([media_player.webostv docs])
-- Fix lametric sound ([@MartinHjelmare] - [#10562]) ([lametric docs]) ([notify.lametric docs])
-- Use a template for the Universal media player state ([@azogue] - [#10395]) ([media_player.universal docs])
-- Verisure: Added option to set installation giid ([@abjorshammar] - [#10504]) ([verisure docs])
-- Bump ring_doorbell to 0.1.7 ([@tchellomello] - [#10566]) ([ring docs])
-- Add code to enable discovery for mqtt cover ([@marthoc] - [#10580]) ([cover.mqtt docs])
-- Google Assistant for climate entities: Support QUERY and respect system-wide unit_system setting. ([@emosenkis] - [#10346])
-- turn service call handler into coroutine ([@NovapaX] - [#10576]) ([configurator docs])
-- Add basic backend support for a system log ([@postlund] - [#10492]) ([system_log docs]) (new-platform)
-- Tradfri unique identities ([@NovapaX] - [#10414]) ([tradfri docs])
-- Add panel build type ([@balloob] - [#10589])
-- Cloud updates ([@balloob] - [#10567])
-- Upgrade youtube_dl to 2017.11.15 ([@fabaff] - [#10592]) ([media_extractor docs])
-- Fix Yahoo Weather icons over SSL ([@OnFreund] - [#10602])
-- Arlo - Fixes for updated library ([@jwillaz] - [#9892]) ([arlo docs]) ([camera.arlo docs]) ([sensor.arlo docs])
-- Do not add panel from system_log ([@postlund] - [#10600]) ([system_log docs])
-- Fix ValueError exception ([@ziotibia81] - [#10596]) ([sensor.modbus docs])
-- Fix Hikvision (motion) switch bug ([@arsaboo] - [#10608]) ([switch.hikvisioncam docs])
-- Allow unicode when dumping yaml ([@andrey-git] - [#10607])
-- Support script execution for Alexa ([@micbase] - [#10517])
-- bump client version ([@craigjmidwinter] - [#10610]) ([alarm_control_panel.totalconnect docs])
-- New sensor viaggiatreno. ([@fabfurnari] - [#10522]) ([sensor.viaggiatreno docs]) (new-platform)
-- Modbus switch register support ([@ziotibia81] - [#10563]) ([switch.modbus docs])
-- Upgrade mypy to 0.550 ([@fabaff] - [#10591])
-- Small fix to be able to use mac and vendor in "device_tracker_new_device" event. ([@Boltgolt] - [#10537]) ([device_tracker docs])
-- add support for color temperature and color to Google Assistant ([@perosb] - [#10039])
-- Cleanup old stale restore feature ([@pvizeli] - [#10593]) ([light docs])
-- Correct input_datetime initial value parsing ([@colindunn] - [#10417]) ([input_datetime docs])
-- Change generic thermostat to control heating on mode change Off -> Auto ([@milanvo] - [#10601]) ([climate.generic_thermostat docs])
-- Improve WUnderground config validation ([@milanvo] - [#10573]) ([sensor.wunderground docs])
-- update hbmqtt to 0.9.1 ([@masarliev] - [#10611])
-- Allow to pass YandexTTS options via service call ([@andrey-git] - [#10578]) ([tts docs]) ([tts.yandextts docs])
-- Snapcast: bump version and enable reconnect. ([@janLo] - [#10626]) ([media_player.snapcast docs])
-- Fix async missing decorators ([@armills] - [#10628])
-- Alexa slot synonym fix ([@devspacenine] - [#10614])
-- Adjust logging in downloader component ([@amelchio] - [#10622]) ([downloader docs])
-- Added sorted() to python_script ([@etsinko] - [#10621]) ([python_script docs])
-- Add loglinefetch for frontend API call ([@turbokongen] - [#10579])
-- Fixes AirVisual bug regarding incorrect location data ([@bachya] - [#10054]) ([sensor.airvisual docs])
-- Make MQTT reconnection logic more resilient and fix race condition ([@cezarsa] - [#10133]) ([mqtt docs])
-- Alexa improvements ([@robbiet480] - [#10632])
-- Print entity type in "too slow" warnings ([@andrey-git] - [#10641])
-- Bump pyatv to 0.3.8 ([@postlund] - [#10643]) ([apple_tv docs])
-- Implement entity and domain exclude/include for Alexa ([@robbiet480] - [#10647])
+- 升级 python-miio 以改进设备支持（[@syssi] - [#10294]）（[light.xiaomi_miio docs]）（[switch.xiaomi_miio docs]）
+- pyLoad 下载传感器（[@iMarkus] - [#10089]）（[sensor.pyload docs]）（new-platform）
+- 添加 LaCrosse 传感器平台（[@hthiery] - [#10195]）（[sensor.lacrosse docs]）（new-platform）
+- 清理核心（[@balloob] - [#10305]）（breaking change）
+- 将 Neato botvac 组件重构为吸尘器（[@jabesq] - [#9946]）（[neato docs]）（[sensor.neato docs]）（[switch.neato docs]）（[vacuum.neato docs]）（breaking change）（new-platform）
+- 将常量移至 setup.py（[@fabaff] - [#10312]）（[no_ip docs]）
+- 为 downloader 组件添加覆盖文件的选项（[@arsaboo] - [#10298]）（[downloader docs]）
+- 对 HTTP 头使用常量（[@fabaff] - [#10313]）（[binary_sensor.aurora docs]）（[device_tracker.tplink docs]）（[device_tracker.upc_connect docs]）（[media_player.bluesound docs]）（[sensor.haveibeenpwned docs]）（[sensor.zamg docs]）（[telegram_bot.polling docs]）
+- 修复测试中的一个导入问题，该问题导致 vs code 无法发现（[@perosb] - [#10358]）
+- 将 sqlalchemy 升级到 1.1.15（[@fabaff] - [#10330]）
+- 移动 counter 组件（[@fabaff] - [#10332]）（[counter docs]）
+- 为 Vultr VPS 添加平台和传感器（[@GenericStudent] - [#9928]）（[vultr docs]）（[binary_sensor.vultr docs]）（[sensor.vultr docs]）（new-platform）
+- 添加 heal_node 和 test_node 服务。（[@turbokongen] - [#10369]）（[zwave docs]）
+- 新增二进制传感器类 'plug'（[@echox] - [#10336]）（[binary_sensor docs]）
+- 将 simplepush 升级到 1.1.4（[@fabaff] - [#10365]）（[notify.simplepush docs]）
+- 将 aiohttp 更新到 2.3.1（[@pvizeli] - [#10139]）
+- 修复小米飞利浦吸顶灯的设备型号识别。（[@syssi] - [#10401]）（[light.xiaomi_miio docs]）
+- Zwave 现在将缓存保存到文件。（[@turbokongen] - [#10381]）
+- 升级到 0.12.2 以修复 urllib3 依赖（[@MisterWil] - [#10420]）（[abode docs]）
+- 从 zwave 实体状态中移除额外信息（[@armills] - [#10413]）（[zwave docs]）
+- 修复问题 #10425（[@robmarkcole] - [#10426]）（[sensor.london_air docs]）
+- 为串口传感器添加波特率选项（[@dgomes] - [#10439]）（[sensor.serial docs]）（breaking change）
+- 从状态中移除型号信息（[@balloob] - [#10399]）（[light.tradfri docs]）
+- 更新 tibber 库（[@danielhiversen] - [#10460]）（[sensor.tibber docs]）
+- 更新 pywebpush==1.3.0（[@perosb] - [#10374]）（[notify.html5 docs]）
+- 修复缓慢的 WOL 开关测试（[@balloob] - [#10455]）
+- 修复 SQLite 清理（vacuuming）错误时记录器停止的问题（[@milanvo] - [#10405]）
+- 为 mqtt_statestream 添加包含/排除过滤器（[@mw-white] - [#10354]）（[mqtt_statestream docs]）
+- 升级到 0.1.2（[@TopdRob] - [#10348]）（[notify.free_mobile docs]）
+- 将 pyatv 升级到 0.3.6（[@TopdRob] - [#10349]）（[apple_tv docs]）
+- 移除无用的温度转换（[@pvizeli] - [#10465]）（[climate.homematic docs]）
+- 将 apns2 升级到 0.3.0（[@TopdRob] - [#10347]）（[notify.apns docs]）
+- 改进 KNX 温控组件（[@Julius2342] - [#10388]）（[knx docs]）（[climate.knx docs]）
+- 将 gc100 包依赖更新到 1.0.3a（[@davegravy] - [#10484]）（[gc100 docs]）
+- 移除 Harmony 遥控器平台的延迟（[@amelchio] - [#10218]）（[remote docs]）（[remote.harmony docs]）
+- 改进错误处理。（[@cgtobi] - [#10482]）（[influxdb docs]）
+- 将 psutil 升级到 5.4.1（[@fabaff] - [#10490]）（[sensor.systemmonitor docs]）
+- 将 youtube_dl 升级到 2017.11.06（[@fabaff] - [#10491]）（[media_extractor docs]）
+- 修复 telegram 轮询。（在发生错误时添加暂停）（[@sander76] - [#10214]）（[telegram_bot.polling docs]）
+- 为 sensor_serial 添加 JSON 处理能力（[@dgomes] - [#10476]）（[sensor.serial docs]）
+- 升级到支持 TLS 的新版 pylutron_caseta（[@mdonoughe] - [#10286]）（[lutron_caseta docs]）（breaking change）
+- 将 dev 版本提升到 0.58.0.dev0（[@fabaff] - [#10510]）
+- OwnTracks 消息处理（[@ehagan] - [#10489]）（[device_tracker.owntracks docs]）
+- 添加对 Alexa 意图槽位同义词的支持。（[@kmdm] - [#10469]）
+- 为 Yamaha Musiccast 设备引入媒体播放进度（[@jalmeroth] - [#10256]）（[media_player.yamaha_musiccast docs]）
+- 添加向客户端提供 ES6 JS 的选项（[@andrey-git] - [#10474]）
+- 适配新的 yarl API（[@tinloaf] - [#10527]）（[tts.google docs]）
+- 更新 nederlandse_spoorwegen.py 以包含平台信息（[@hmmbob] - [#10494]）（[sensor.nederlandse_spoorwegen docs]）
+- 固定 yarl 版本（[@tinloaf] - [#10528]）
+- 支持配置区域（无需服务 URL）（[@molobrakos] - [#10513]）（[volvooncall docs]）
+- 修复测试中的导入（[@andrey-git] - [#10525]）
+- 更新 axis.py（[@Kane610] - [#10412]）（[axis docs]）
+- 添加显示最后设置/取消警报者（SPC）的属性（[@mbrrg] - [#9906]）（[spc docs]）（[alarm_control_panel.spc docs]）（[binary_sensor.spc docs]）
+- 修复 Wink Quirky Aros 的 bug。（[@w1ll1am23] - [#10533]）（[climate.wink docs]）
+- 添加对 Tile® 蓝牙追踪器的支持（[@bachya] - [#10478]）（[device_tracker.tile docs]）（new-platform）
+- telegram_bot：支持发送视频（[@vickyg3] - [#10470]）（[telegram_bot docs]）（[notify.telegram docs]）
+- 预构建前端 index.html（[@balloob] - [#10520]）
+- notify.html5：使用新的 JSON 保存和加载函数（[@perosb] - [#10416]）（[notify.html5 docs]）
+- 更改设备状态属性（[@dgomes] - [#10536]）（[sensor.serial docs]）
+- Google Assistant 请求同步服务（[@r4nd0mbr1ck] - [#10165]）
+- 优化对媒体播放器图像缓存的并发访问（[@amelchio] - [#10345]）（[media_player docs]）
+- webostv：正确设置当前信号源（[@KapJI] - [#10548]）（[media_player.webostv docs]）
+- 将 pysnmp 升级到 4.4.2（[@fabaff] - [#10539]）（[device_tracker.snmp docs]）（[sensor.snmp docs]）（[switch.snmp docs]）
+- 修复并清理 lametric（[@MartinHjelmare] - [#10391]）（[lametric docs]）（[notify.lametric docs]）
+- 支持使用 Hitron Coda 路由器进行在线检测（[@arilotter] - [#9682]）（[device_tracker.hitron_coda docs]）（new-platform）
+- 更好地支持 int 类型（[@ziotibia81] - [#10409]）（[sensor.modbus docs]）
+- 不要使用 'id' 字段，因为它可以自动生成（修复 #10551）。（[@kmdm] - [#10554]）
+- 将数据包填充为 4 个字符的倍数（[@SteveEdson] - [#10560]）（[switch.broadlink docs]）
+- 将温度显示辅助功能从组件移至 helpers（[@fabaff] - [#10555]）（[climate docs]）（[weather docs]）（[climate.eq3btsmart docs]）
+- webostv：降低默认超时以防止日志刷屏（[@abmantis] - [#10564]）（[media_player.webostv docs]）
+- 修复 lametric 声音（[@MartinHjelmare] - [#10562]）（[lametric docs]）（[notify.lametric docs]）
+- 为通用媒体播放器状态使用模板（[@azogue] - [#10395]）（[media_player.universal docs]）
+- Verisure：添加设置安装 giid 的选项（[@abjorshammar] - [#10504]）（[verisure docs]）
+- 将 ring_doorbell 升级到 0.1.7（[@tchellomello] - [#10566]）（[ring docs]）
+- 添加为 mqtt 窗帘启用发现的代码（[@marthoc] - [#10580]）（[cover.mqtt docs]）
+- 面向温控实体的 Google Assistant：支持 QUERY 并遵循系统级的 unit_system 设置。（[@emosenkis] - [#10346]）
+- 将服务调用处理程序转换为协程（[@NovapaX] - [#10576]）（[configurator docs]）
+- 为系统日志添加基本的后端支持（[@postlund] - [#10492]）（[system_log docs]）（new-platform）
+- Tradfri 唯一标识（[@NovapaX] - [#10414]）（[tradfri docs]）
+- 添加面板构建类型（[@balloob] - [#10589]）
+- Cloud 更新（[@balloob] - [#10567]）
+- 将 youtube_dl 升级到 2017.11.15（[@fabaff] - [#10592]）（[media_extractor docs]）
+- 修复 SSL 下 Yahoo Weather 图标的问题（[@OnFreund] - [#10602]）
+- Arlo - 修复更新后的库（[@jwillaz] - [#9892]）（[arlo docs]）（[camera.arlo docs]）（[sensor.arlo docs]）
+- 不从 system_log 添加面板（[@postlund] - [#10600]）（[system_log docs]）
+- 修复 ValueError 异常（[@ziotibia81] - [#10596]）（[sensor.modbus docs]）
+- 修复 Hikvision（移动侦测）开关 bug（[@arsaboo] - [#10608]）（[switch.hikvisioncam docs]）
+- 导出 yaml 时允许 unicode（[@andrey-git] - [#10607]）
+- 支持 Alexa 执行脚本（[@micbase] - [#10517]）
+- 提升客户端版本（[@craigjmidwinter] - [#10610]）（[alarm_control_panel.totalconnect docs]）
+- 新传感器 viaggiatreno。（[@fabfurnari] - [#10522]）（[sensor.viaggiatreno docs]）（new-platform）
+- Modbus 开关寄存器支持（[@ziotibia81] - [#10563]）（[switch.modbus docs]）
+- 将 mypy 升级到 0.550（[@fabaff] - [#10591]）
+- 小修复，以便能在 "device_tracker_new_device" 事件中使用 mac 和 vendor。（[@Boltgolt] - [#10537]）（[device_tracker docs]）
+- 为 Google Assistant 添加色温和颜色支持（[@perosb] - [#10039]）
+- 清理旧的过期恢复功能（[@pvizeli] - [#10593]）（[light docs]）
+- 修正 input_datetime 初始值解析（[@colindunn] - [#10417]）（[input_datetime docs]）
+- 更改通用温控器，使其在模式从 Off 切换到 Auto 时控制供暖（[@milanvo] - [#10601]）（[climate.generic_thermostat docs]）
+- 改进 WUnderground 配置验证（[@milanvo] - [#10573]）（[sensor.wunderground docs]）
+- 将 hbmqtt 更新到 0.9.1（[@masarliev] - [#10611]）
+- 允许通过服务调用传递 YandexTTS 选项（[@andrey-git] - [#10578]）（[tts docs]）（[tts.yandextts docs]）
+- Snapcast：升级版本并启用重连。（[@janLo] - [#10626]）（[media_player.snapcast docs]）
+- 修复 async 缺失的装饰器（[@armills] - [#10628]）
+- Alexa 槽位同义词修复（[@devspacenine] - [#10614]）
+- 调整 downloader 组件中的日志记录（[@amelchio] - [#10622]）（[downloader docs]）
+- 为 python_script 添加 sorted()（[@etsinko] - [#10621]）（[python_script docs]）
+- 为前端 API 调用添加 loglinefetch（[@turbokongen] - [#10579]）
+- 修复 AirVisual 中位置数据不正确的 bug（[@bachya] - [#10054]）（[sensor.airvisual docs]）
+- 使 MQTT 重连逻辑更健壮并修复竞态条件（[@cezarsa] - [#10133]）（[mqtt docs]）
+- Alexa 改进（[@robbiet480] - [#10632]）
+- 在"过慢"警告中打印实体类型（[@andrey-git] - [#10641]）
+- 将 pyatv 升级到 0.3.8（[@postlund] - [#10643]）（[apple_tv docs]）
+- 为 Alexa 实现实体和域的排除/包含（[@robbiet480] - [#10647]）
 
 [#10039]: https://github.com/home-assistant/home-assistant/pull/10039
 [#10054]: https://github.com/home-assistant/home-assistant/pull/10054

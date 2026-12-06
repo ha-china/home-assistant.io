@@ -10,135 +10,121 @@ comments: true
 categories: Release-Notes
 og_image: /images/blog/2021-06-11-os6/social.png
 ---
-
 <a href='https://github.com/home-assistant/operating-system/releases/tag/6.0'>
 <img title='Home Assistant OS Release 6' alt='Home Assistant OS Release 6 Logo'
      src='/images/blog/2021-06-11-os6/social.png' style='border: 0;box-shadow: none;'>
 </a>
 
-Home Assistant OS 6.0 stable is available now!
+Home Assistant OS 6.0 稳定版现已发布！
 
-**Highlights**:
+**亮点**：
 
-- OS Agent for better OS integration with Supervisor
-- Support for additional Wi-Fi and Bluetooth devices
-- Smaller virtual machine disk images
+- OS Agent，实现操作系统与 Supervisor 更好的集成
+- 支持更多 Wi-Fi 和蓝牙设备
+- 更小的虚拟机磁盘镜像
 
-- Improved: Generic x86-64 system support
+- 改进：通用 x86-64 系统支持
 
-## Table of contents
+## 目录
 
-- [Operating System Changes](#operating-system-changes)
+- [操作系统变更](#operating-system-changes)
   - [OS Agent](#os-agent)
-  - [Under the Hood](#under-the-hood)
-- [Device Support](#device-support)
+  - [底层变更](#under-the-hood)
+- [设备支持](#device-support)
   - [Raspberry Pi](#raspberry-pi)
-  - [Generic x86-64](#generic-x86-64)
+  - [通用 x86-64](#generic-x86-64)
   - [Open Virtualization Appliance](#open-virtualization-appliance)
-  - [Additional Wi-Fi and Bluetooth device support](#additional-wifi-and-bluetooth-device-support)
-  - [Homematic IP Support](#homematic-ip-support)
-  - [Google Coral PCIe AI Accelerator Support](#google-coral-pcie-ai-accelerator-support)
-- [Other Changes](#other-changes)
+  - [更多 Wi-Fi 和蓝牙设备支持](#additional-wifi-and-bluetooth-device-support)
+  - [Homematic IP 支持](#homematic-ip-support)
+  - [Google Coral PCIe AI 加速器支持](#google-coral-pcie-ai-accelerator-support)
+- [其他变更](#other-changes)
 
-## Operating System Changes
+## 操作系统变更
 
 ### OS Agent
 
-Operating System release 6 comes with a new, Go written daemon called OS Agent.
-This allows the Supervisor to access more aspects of the OS. One such aspect is
-to move the data to an external data disk or wipe data to start over without
-reinstalling. Note however that at this point, the required logic in the
-Supervisor and Frontend is still being developed.
+操作系统第 6 版带来了一个全新的、用 Go 编写的守护进程，名为 OS Agent。
+这使得 Supervisor 能够访问操作系统的更多方面。其中一个方面是
+将数据迁移到外部数据磁盘，或者清除数据以便无需重新安装即可重新开始。不过请注意，目前
+Supervisor 和前端中所需的逻辑仍在开发中。
 
-### Under the Hood
+### 底层变更
 
-Under the hood, the OS was updated to the latest upstream Linux 5.10 kernel
-as well as Buildroot 2021.02.1. The latest Buildroot release brings tons of
-new software versions along with bug and security fixes. Some key components
-which received an update were systemd 247 and the Docker Container Engine
-20.10.6.
+在底层，操作系统已更新至最新的上游 Linux 5.10 内核
+以及 Buildroot 2021.02.1。最新的 Buildroot 版本带来了大量
+新软件版本以及错误和安全修复。一些获得更新的关键组件
+包括 systemd 247 和 Docker 容器引擎
+20.10.6。
 
-### Other Changes
+### 其他变更
 
-- The short name of the OS used throughout the software stack was renamed to
-  "haos". From a users perspective not much changes, but it leads to new file
-  names.
-- The Home Assistant CLI is now started on tty1 instead of the login prompt. The
-  HA CLI banner shows the IP and other device information without the need
-  to attach a keyboard to login.
-- The default shell of the root user is now the Busybox ash. This allows to use
-  scp and similar tools using SSH.
-- The system start is now delayed until the system time has been synchronized
-  with an NTP server. This avoids connection issues to SSL/TLS enabled servers
-  when the system time is off. In practice, the delay should only be a few
-  seconds. The system proceeds with startup after 90s in case the NTP server was
-  not reachable (e.g. if no Internet connectivity is available).
+- 操作系统在整个软件栈中使用的短名称已更名为
+  "haos"。从用户角度来看变化不大，但会导致新的文件
+  名称。
+- Home Assistant CLI 现在在 tty1 上启动，而不是登录提示符。HA CLI 横幅会显示 IP 和其他设备信息，无需
+  连接键盘登录。
+- root 用户的默认 shell 现在是 Busybox ash。这使得可以通过 SSH 使用
+  scp 及类似工具。
+- 系统启动现在会延迟，直到系统时间已与 NTP 服务器同步。这避免了在系统时间不准时与启用 SSL/TLS 的服务器之间的连接问题。实际上，延迟应该只有几
+  秒钟。如果 NTP 服务器不可达（例如没有互联网连接），系统将在 90 秒后继续启动。
 
-## Device Support
+## 设备支持
 
 ### Raspberry Pi
 
-All Raspberry Pi versions were updated to use the Linux Kernel 5.10 from the
-Raspberry Pi team, just like Raspberry Pi OS. The latest Bluetooth firmware for
-CYW43455 (Raspberry Pi 3 B+/4) with security fixes is now part of the Raspberry
-Pi images.
+所有 Raspberry Pi 版本都已更新为使用来自 Raspberry Pi 团队的 Linux 内核 5.10，与 Raspberry Pi OS 相同。包含安全修复的
+CYW43455（Raspberry Pi 3 B+/4）最新蓝牙固件现已包含在 Raspberry
+Pi 镜像中。
 
-### Generic x86-64
+### 通用 x86-64
 
-In Home Assistant OS 6 the board/image "Intel NUC" was renamed to "Generic
-x86-64". Existing "Intel NUC" installation will automatically migrate to the
-"Generic x86-64" image on update.
+在 Home Assistant OS 6 中，板型/镜像"Intel NUC"已更名为"通用
+x86-64"。现有的"Intel NUC"安装将在更新时自动迁移到
+"通用 x86-64"镜像。
 
-Already with OS 5 the "Intel NUC" image was usable for most UEFI capable x86-64
-systems. With the rename that fact is emphasized. Home Assistant OS is open
-to changes to add drivers to extend support for other x86-64 platforms. However,
-keep in mind that we don't have access to all x86-64 hardware, so support for
-devices is on a best effort basis.
+早在 OS 5 时，"Intel NUC"镜像就已可用于大多数支持 UEFI 的 x86-64
+系统。此次更名正是为了强调这一事实。Home Assistant OS 欢迎通过添加驱动程序来扩展对其他 x86-64 平台的支持。不过，
+请记住我们无法接触到所有 x86-64 硬件，因此对
+设备的支持是尽力而为的。
 
-Other Changes:
+其他变更：
 
-- The Intel IGC network driver supports Intel network cards such as I225-LM/I225-V
-  used on some newer Intel NUC devices.
+- Intel IGC 网络驱动程序支持 Intel 网卡，例如某些较新 Intel NUC 设备上使用的 I225-LM/I225-V。
 
-- With Home Assistant OS 6 the latest version of the Barebox bootloader 2021.05.0
-  which fixes boot from hard disks larger than 2TB.
+- Home Assistant OS 6 包含最新版本的 Barebox 引导加载程序 2021.05.0，
+  它修复了从大于 2TB 的硬盘启动的问题。
 
-- The ACPI kernel driver for Thinkpad devices is enabled.
+- Thinkpad 设备的 ACPI 内核驱动程序已启用。
 
 ### Open Virtualization Appliance
 
-The virtual disk images are now built from a sparse file as source, which leads
-to smaller effective disk image sizes. Disk images are now also distributed in
-the more common zip file format (except the qcow2 images which are mostly used on
-Linux, they continue to be in the xz compression format).
+虚拟磁盘镜像现在从稀疏文件构建，从而
+使实际磁盘镜像体积更小。磁盘镜像现在也以更常见的 zip 文件格式分发（qcow2 镜像除外，它们主要在
+Linux 上使用，仍采用 xz 压缩格式）。
 
-By default, the image now has a serial console enabled which is useful to access
-Home Assistant OS on headless host systems.
+默认情况下，该镜像现在启用了串行控制台，这对于在无头主机系统上访问
+Home Assistant OS 非常有用。
 
-### Additional Wi-Fi and Bluetooth Device Support
+### 更多 Wi-Fi 和蓝牙设备支持
 
-Ralink rt27xx/rt28xx/rt30xx, as well as Realtek 87xx/88xx devices, are now
-supported on boards that don't have onboard Wi-Fi/Bluetooth. This is also
-true for the OVA image for virtualized environments (when using hardware
-passthrough functionality). For the OVA image, also Intel firmwares are now
-part of the image so that Intel Wi-Fi/Bluetooth devices can be used in
-passthrough mode as well.
+Ralink rt27xx/rt28xx/rt30xx 以及 Realtek 87xx/88xx 设备，现在
+在没有板载 Wi-Fi/蓝牙的板型上受支持。对于用于虚拟化环境的 OVA 镜像（使用硬件
+直通功能时）也是如此。对于 OVA 镜像，Intel 固件现在也包含在镜像中，因此 Intel Wi-Fi/蓝牙设备也可以在
+直通模式下使用。
 
-### Homematic IP Support
+### Homematic IP 支持
 
-[@jens-maus] contributed OS support for Homematic/Homematic IP dual-stack support
-for RPI-RF-MOD or HM-MOD-RPI-PCB devices. This together with the
-[RaspberryMatic CCU Add-On](https://github.com/jens-maus/RaspberryMatic/wiki/Installation-HomeAssistant)
-offers the full functionality of RaspberryMatic embedded in Home Assistant.
+[@jens-maus] 为 RPI-RF-MOD 或 HM-MOD-RPI-PCB 设备贡献了 Homematic/Homematic IP 双栈支持的操作系统支持。结合
+[RaspberryMatic CCU 附加组件](https://github.com/jens-maus/RaspberryMatic/wiki/Installation-HomeAssistant)，
+可以在 Home Assistant 中提供 RaspberryMatic 的完整功能。
 
-### Google Coral PCIe AI Accelerator Support
+### Google Coral PCIe AI 加速器支持
 
-[@ryddler] enabled the driver for Google Coral PCIe TPU devices. This allows to
-use Google Coral Mini PCIe Accelerator or M.2 Accelerator on all boards
-supporting PCIe.
+[@ryddler] 启用了 Google Coral PCIe TPU 设备的驱动程序。这使得可以在所有支持 PCIe 的板型上使用
+Google Coral Mini PCIe 加速器或 M.2 加速器。
 
 
-That's all Folks! Now go out and update!
+就这些了，各位！快去更新吧！
 
 [@jens-maus]: https://github.com/jens-maus
 [@ryddler]: https://github.com/ryddler

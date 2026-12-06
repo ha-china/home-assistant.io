@@ -10,85 +10,84 @@ categories:
 - Core
 og_image: /images/blog/2019-06-release-94/google-ui.png
 ---
-
 <a href='/integrations/#version/0.94'><img src='/images/blog/2019-06-release-94/components.png' style='border: 0;box-shadow: none;'></a>
 
-It is time for the 0.94 release and there is some seriously good stuff in this release. We're working hard on polishing everything and getting ready for the big Home Assistant 1.0 release. And we're getting closer. So close actually, that this is the first release that can be installed and configured without touching a text editor! Onboard, configure integrations, manage automations and scripts all from the UI.
+0.94 版本发布的时间到了，这个版本包含了一些非常棒的内容。我们正在努力打磨一切，为 Home Assistant 1.0 的重大发布做好准备。而且我们越来越接近了。事实上已经非常接近，这是第一个无需触碰文本编辑器即可安装和配置的版本！引导设置、配置集成、管理自动化和脚本，全部都可以在 UI 中完成。
 
 <div class="videoWrapper">
   <iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/mTFX-_jB2xw" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 </div>
 
-This milestone has been achieved thanks to the hard work by [@emontnemery] who contributed the ability to store the core config in storage: name, location, unit system, time zone. We still allow users to store their core configuration in `configuration.yaml`, which will take precedent when defined. This means that it is a non-breaking change. Core config is now set during onboarding and can be edited in the general page of the config panel.
+这一里程碑的实现要归功于 [@emontnemery] 的辛勤工作，他贡献了将核心配置存储到存储中的功能：名称、位置、单位系统、时区。我们仍然允许用户将核心配置存储在 `configuration.yaml` 中，如果定义了该文件，它将具有优先权。这意味着这是一个非破坏性变更。核心配置现在在引导设置过程中进行设置，并可以在配置面板的常规页面中进行编辑。
 
-Another cool new feature is the total revamp of how you manage which entities are exposed to Google Assistant via Home Assistant Link (formerly known as Home Assistant Cloud). From the cloud UI you can now click "Manage Entities" and you are brought to the Google Assistant entity manager. From here you can enable which entities are exposed and, if you deem appropriate, choose to disable the two factor authentication on your garage door (the asking for a pin).
+另一个很酷的新功能是全面改版了如何管理哪些实体通过 Home Assistant Link（以前称为 Home Assistant Cloud）暴露给 Google Assistant。现在，您可以在云 UI 中点击"管理实体"，即可进入 Google Assistant 实体管理器。在这里，您可以启用要暴露的实体，并且如果您认为合适，可以选择关闭车库门的二次验证（即要求输入 PIN 码）。
 
 <p class='img'>
 <img src='/images/blog/2019-06-release-94/google-ui.png' alt='Screenshot of the new user interface to manage which entities are exposed to Google Assistant.'>
-Screenshot of the new user interface to manage which entities are exposed to Google Assistant.
+用于管理哪些实体暴露给 Google Assistant 的新用户界面截图。
 </p>
 
 <!--more-->
 
-## Discovery
+## 发现
 
-Discovery has been modernized thanks to [@Kane610] and with the input from [@Jc2k]. Each integration is now able to specify how they can be discovered in their manifest, and the new `zeroconf` and `ssdp` integrations will do the rest. The new discovery is non-obtrusive: no devices are set up without approval by the user. Instead, you will need to approve each discovered integration. You can find them in the discovered section of the integrations page in the config. Only a handful of integrations have been migrated to the new approach in this release: Hue, LIFX, Deconz, Trådfri, Axis, ESPHome, HomeKit Controller.
+得益于 [@Kane610] 以及 [@Jc2k] 的意见，发现功能已经现代化。现在每个集成都可以在其清单中指定如何被发现，新的 `zeroconf` 和 `ssdp` 集成会完成其余工作。新的发现机制是无干扰的：未经用户批准，不会设置任何设备。相反，您需要批准每个被发现的集成。您可以在配置中集成页面的"已发现"部分找到它们。本版本中只有少数集成迁移到了新方式：Hue、LIFX、Deconz、Trådfri、Axis、ESPHome、HomeKit Controller。
 
-The new discovery is now part of the default config. If you are not using the default config, add `ssdp:` and `zeroconf:` to your configuration.yaml.
+新的发现功能现在是默认配置的一部分。如果您没有使用默认配置，请将 `ssdp:` 和 `zeroconf:` 添加到您的 configuration.yaml 中。
 
-## Deprecating Python 3.5 support
+## 弃用 Python 3.5 支持
 
-This release has deprecated support for the almost 4 year old version 3.5 of Python. The first Home Assistant release after August 1 will drop support. This is part of our newly adopted [Python support approach](https://github.com/home-assistant/architecture/blob/master/adr/0002-minimum-supported-python-version.md).
+本版本弃用了对已有近 4 年历史的 Python 3.5 版本的支持。8 月 1 日之后的第一个 Home Assistant 版本将放弃支持。这是我们新采用的 [Python 支持方案](https://github.com/home-assistant/architecture/blob/master/adr/0002-minimum-supported-python-version.md)的一部分。
 
-This will only impact you if you are running a custom installation of Home Assistant. This will not impact anyone using Hass.io or Docker. If you are using hassbian, you can upgrade Python by following [these instructions](https://github.com/home-assistant/hassbian-scripts/blob/dev/docs/suites/python.md).
+这只会影响您自行安装 Home Assistant 的情况。使用 Hass.io 或 Docker 的用户不受影响。如果您使用 hassbian，可以按照[这些说明](https://github.com/home-assistant/hassbian-scripts/blob/dev/docs/suites/python.md)升级 Python。
 
-## Modernizing the device tracker
+## 设备追踪器现代化
 
-This release also introduces a long overdue overhaul of how the device tracker works. We are introducing this overhaul piece by piece, focusing first on device tracker platforms that push their updates to Home Assistant: mobile app, OwnTracks, GeoFency, GPSLogger and Locative.
+本版本还引入了对设备追踪器工作方式的长期期待的全面改造。我们将逐步引入这一改造，首先关注那些将更新推送到 Home Assistant 的设备追踪器平台：mobile app、OwnTracks、GeoFency、GPSLogger 和 Locative。
 
-These integrations will no longer use `known_devices.yaml` but instead use entities, like all other integrations in Home Assistant. You can change the name and entity ID via the UI. It is no longer posible to merge the devices with other device tracker entities, this includes using the `see` service. This was flaky at best. You should now use the new person integration for this.
+这些集成将不再使用 `known_devices.yaml`，而是像 Home Assistant 中的所有其他集成一样使用实体。您可以通过 UI 更改名称和实体 ID。不再可能将设备与其他设备追踪器实体合并，包括使用 `see` 服务。这种方式充其量是不稳定的。您现在应该使用新的人员集成来实现此目的。
 
-## Improved hass.io builds
+## 改进的 hass.io 构建
 
-We have been working hard on improving Hass.io builds. It's our goal to make the update process faster and more predictable. A build can now be online in as little as 30 minutes after a new release has been tagged. This is thanks to a new wheel-based infrastructure build by [@pvizeli] with input from [@frenck]. With Python wheels, we will build all the requirements of integrations ahead of time, and so a new version of Home Assistant is now just putting pieces together.
+我们一直在努力改进 Hass.io 构建。我们的目标是让更新过程更快、更可预测。现在，新版本打上标签后，构建最快可以在 30 分钟内上线。这要归功于 [@pvizeli] 在 [@frenck] 的建议下构建的新的基于 wheel 的基础设施。借助 Python wheel，我们会提前构建集成的所有依赖项，因此新版本的 Home Assistant 现在只是将各个部分拼装在一起。
 
-Because of this, we changed how packages are installed when running Home Assistant inside a Docker container. It will now install the packages into the Python environment inside the container, instead of storing them in the `config/deps` folder, which lived outside the container.
+因此，我们更改了在 Docker 容器中运行 Home Assistant 时安装软件包的方式。现在它将软件包安装到容器内的 Python 环境中，而不是存储在容器外的 `config/deps` 文件夹中。
 
-**Note:** Because of the new way packages are installed, Home Assistant on Hass.io will take longer to start the first time it is launched after an upgrade. Don't worry and let it finish! We are working on making this process faster in the future.
+**注意：**由于软件包安装方式的变化，Hass.io 上的 Home Assistant 在升级后首次启动时将需要更长的启动时间。请耐心等待它完成！我们正在努力让这一过程在未来变得更快。
 
-**Note 2:** If you are using Hass.io or a dockerized version of Home Assistant, this release will one time clear the `deps` folder in your config folder.
+**注意 2：**如果您使用 Hass.io 或 Docker 化版本的 Home Assistant，本版本将一次性清除您配置文件夹中的 `deps` 文件夹。
 
 [@frenck]: https://github.com/frenck
 
-## New Integrations
+## 新集成
 
-- Adding Watson TTS (IBM Cloud) ([@rutkai] - [#23299]) ([watson_tts docs]) (new-integration)
-- MCP23017 ([@jardiamj] - [#23127]) ([mcp23017 docs]) (new-integration)
-- Solax Inverter Sensor Component ([@squishykid] - [#22579]) ([solax docs]) (new-integration)
-- Add Remote RPi Component ([@jgriff2] - [#23518]) ([remote_rpi_gpio docs]) (new-integration)
-- Azure Event Hub history component ([@eavanvalkenburg] - [#23878]) ([azure_event_hub docs]) (new-integration)
-- Add SSDP integration ([@balloob] - [#24090]) ([default_config docs]) ([discovery docs]) ([hue docs]) ([ssdp docs]) ([zeroconf docs]) (new-integration)
-- Add Repetier-Server Component ([@MTrab] - [#21658]) ([repetier docs]) (new-integration)
+- 添加 Watson TTS（IBM Cloud）（[@rutkai] - [#23299]）（[watson_tts docs]）（new-integration）
+- MCP23017（[@jardiamj] - [#23127]）（[mcp23017 docs]）（new-integration）
+- Solax 逆变器传感器组件（[@squishykid] - [#22579]）（[solax docs]）（new-integration）
+- 添加远程 RPi 组件（[@jgriff2] - [#23518]）（[remote_rpi_gpio docs]）（new-integration）
+- Azure Event Hub 历史记录组件（[@eavanvalkenburg] - [#23878]）（[azure_event_hub docs]）（new-integration）
+- 添加 SSDP 集成（[@balloob] - [#24090]）（[default_config docs]）（[discovery docs]）（[hue docs]）（[ssdp docs]）（[zeroconf docs]）（new-integration）
+- 添加 Repetier-Server 组件（[@MTrab] - [#21658]）（[repetier docs]）（new-integration）
 
-## New Platforms
+## 新平台
 
-- Add LCN climate platform ([@alengwenus] - [#22542]) ([lcn docs]) (new-platform)
-- Add incomfort climate and bump client ([@zxdavb] - [#23830]) ([incomfort docs]) (new-platform)
-- Add new SmartHab light and cover platform ([@outadoc] - [#21225]) ([smarthab docs]) (new-platform)
-- Add geniushub sensor and binary_sensor ([@zxdavb] - [#23811]) ([geniushub docs]) (new-platform)
-- Mobile app to use device tracker config entry ([@balloob] - [#24238]) ([mobile_app docs]) (beta fix) (new-platform)
+- 添加 LCN 气候平台（[@alengwenus] - [#22542]）（[lcn docs]）（new-platform）
+- 添加 incomfort 气候并升级客户端（[@zxdavb] - [#23830]）（[incomfort docs]）（new-platform）
+- 添加新的 SmartHab 灯和窗帘平台（[@outadoc] - [#21225]）（[smarthab docs]）（new-platform）
+- 添加 geniushub 传感器和二进制传感器（[@zxdavb] - [#23811]）（[geniushub docs]）（new-platform）
+- Mobile app 使用设备追踪器配置条目（[@balloob] - [#24238]）（[mobile_app docs]）（beta fix）（new-platform）
 
-## Release 0.94.1 - June 7
+## 0.94.1 版本 - 6 月 7 日
 
-- Add a discovery config flow to Wemo ([@balloob] - [#24208]) ([discovery docs]) ([wemo docs])
-- Initiate websession inside event loop ([@balloob] - [#24331]) ([tado docs])
-- Bump dependency ([@Kane610] - [#24376]) ([axis docs])
-- Updated pubnubsub-handler to 1.0.7 to fix crash on slow startup ([@w1ll1am23] - [#24388]) ([wink docs])
-- Fix automation failing to restore state ([@balloob] - [#24390]) ([automation docs])
-- Add more HomeKit models for discovery ([@balloob] - [#24391]) ([homekit_controller docs]) ([hue docs]) ([tradfri docs]) ([wemo docs])
-- Check cloud trusted proxies ([@balloob] - [#24395]) ([cloud docs]) ([http docs])
-- Fix for sun issues ([@Swamp-Ig] - [#24309]) ([sun docs])
-- deCONZ - properly identify configured bridge ([@Kane610] - [#24378]) ([deconz docs])
+- 为 Wemo 添加发现配置流程（[@balloob] - [#24208]）（[discovery docs]）（[wemo docs]）
+- 在事件循环内初始化 websession（[@balloob] - [#24331]）（[tado docs]）
+- 升级依赖（[@Kane610] - [#24376]）（[axis docs]）
+- 将 pubnubsub-handler 更新到 1.0.7 以修复启动缓慢时的崩溃（[@w1ll1am23] - [#24388]）（[wink docs]）
+- 修复自动化无法恢复状态的问题（[@balloob] - [#24390]）（[automation docs]）
+- 添加更多 HomeKit 型号用于发现（[@balloob] - [#24391]）（[homekit_controller docs]）（[hue docs]）（[tradfri docs]）（[wemo docs]）
+- 检查云信任的代理（[@balloob] - [#24395]）（[cloud docs]）（[http docs]）
+- 修复太阳相关问题（[@Swamp-Ig] - [#24309]）（[sun docs]）
+- deCONZ - 正确识别已配置的网桥（[@Kane610] - [#24378]）（[deconz docs]）
 
 [#24208]: https://github.com/home-assistant/home-assistant/pull/24208
 [#24309]: https://github.com/home-assistant/home-assistant/pull/24309
@@ -117,14 +116,14 @@ Because of this, we changed how packages are installed when running Home Assista
 [wemo docs]: /integrations/wemo/
 [wink docs]: /integrations/wink/
 
-## Release 0.94.2 - June 11
+## 0.94.2 版本 - 6 月 11 日
 
-- Load the SSDP component only when it's needed ([@aerialls] - [#24420]) ([deconz docs]) ([hue docs])
-- Axis discovery MAC filter ([@Kane610] - [#24442]) ([axis docs])
-- Remember gpslogger entities across restarts (fixes #24432) ([@andkit] - [#24444]) ([gpslogger docs])
-- Update Hass.io when core config is updated ([@balloob] - [#24461]) ([hassio docs])
-- Sun listener to adapt to core config updates ([@balloob] - [#24464])
-- Update home zone when core config updated ([@balloob] - [#24237]) ([config docs]) ([zone docs])
+- 仅在需要时加载 SSDP 组件（[@aerialls] - [#24420]）（[deconz docs]）（[hue docs]）
+- Axis 发现 MAC 过滤器（[@Kane610] - [#24442]）（[axis docs]）
+- 跨重启记住 gpslogger 实体（修复 #24432）（[@andkit] - [#24444]）（[gpslogger docs]）
+- 核心配置更新时更新 Hass.io（[@balloob] - [#24461]）（[hassio docs]）
+- 太阳监听器适应核心配置更新（[@balloob] - [#24464]）
+- 核心配置更新时更新家庭地理位置区域（[@balloob] - [#24237]）（[config docs]）（[zone docs]）
 
 [#24237]: https://github.com/home-assistant/home-assistant/pull/24237
 [#24420]: https://github.com/home-assistant/home-assistant/pull/24420
@@ -144,11 +143,11 @@ Because of this, we changed how packages are installed when running Home Assista
 [hue docs]: /integrations/hue/
 [zone docs]: /integrations/zone/
 
-## Release 0.94.3 - June 12
+## 0.94.3 版本 - 6 月 12 日
 
-- Fix errors when renewing remote UI certs ([@balloob] - [#24481]) ([cloud docs])
-- Watson TTS: Fix missing comma preventing other voices ([@aidbish] - [#24487]) ([watson_tts docs])
-- Fix owntracks source_type for location messages with default trigger ([@pnbruckner] - [#24503]) ([owntracks docs])
+- 修复续订远程 UI 证书时的错误（[@balloob] - [#24481]）（[cloud docs]）
+- Watson TTS：修复缺失的逗号导致无法使用其他语音的问题（[@aidbish] - [#24487]）（[watson_tts docs]）
+- 修复使用默认触发器的位置消息的 owntracks source_type（[@pnbruckner] - [#24503]）（[owntracks docs]）
 
 [#24481]: https://github.com/home-assistant/home-assistant/pull/24481
 [#24487]: https://github.com/home-assistant/home-assistant/pull/24487
@@ -160,11 +159,11 @@ Because of this, we changed how packages are installed when running Home Assista
 [owntracks docs]: /integrations/owntracks/
 [watson_tts docs]: /integrations/watson_tts/
 
-## Release 0.94.4 - June 19
+## 0.94.4 版本 - 6 月 19 日
 
-- Fixing tplink issues with offline devices during setup ([@vangorra] - [#23668]) ([tplink docs])
-- Fix zeroconf migration messing up ESPHome discovery ([@OttoWinter] - [#24578]) ([esphome docs])
-- Fixed issue #24335 ([@Swamp-Ig] - [#24612]) ([sun docs])
+- 修复 tplink 在设置过程中离线设备的问题（[@vangorra] - [#23668]）（[tplink docs]）
+- 修复 zeroconf 迁移破坏 ESPHome 发现的问题（[@OttoWinter] - [#24578]）（[esphome docs]）
+- 修复问题 #24335（[@Swamp-Ig] - [#24612]）（[sun docs]）
 
 [#23668]: https://github.com/home-assistant/home-assistant/pull/23668
 [#24578]: https://github.com/home-assistant/home-assistant/pull/24578
@@ -176,20 +175,20 @@ Because of this, we changed how packages are installed when running Home Assista
 [sun docs]: /integrations/sun/
 [tplink docs]: /integrations/tplink/
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论，但更建议您使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到本版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- __Sun__ - Inspired by a [reddit](https://www.reddit.com/r/homeassistant/comments/bm62hl/sunsun_chatty_sensor_psa/) report, the sun.sun sensor has been tuned so that it doesn't update nearly as frequently. Previously the sun.sun sensor was updating every 30 seconds, day and night. Now it updates dependent on the solar elevation. This could possibly be a breaking change for some users as it updates less frequently. ([@Swamp-Ig] - [#23832]) ([sun docs])
-- __Doorbird__ -_Refactored_- This change cleans up the code for the component quite a bit. Schedule manipulation has been removed and HTTP views have been consolidated. The configuration changes should result in an overall easier experience for setting up a Doorbird in HA and allow for new Doorbird events to be utilized without having to update the component as often. No changes for switches or camera integrations of this component. ([@oblogic7] - [#23892]) ([doorbird docs])
+- __Sun__ - 受一份 [reddit](https://www.reddit.com/r/homeassistant/comments/bm62hl/sunsun_chatty_sensor_psa/) 报告的启发，sun.sun 传感器经过调整，不再如此频繁地更新。以前 sun.sun 传感器无论白天黑夜每 30 秒更新一次。现在它根据太阳高度角进行更新。由于更新频率降低，这对某些用户来说可能是破坏性变更。（[@Swamp-Ig] - [#23832]）（[sun docs]）
+- __Doorbird__ -_重构_- 此变更对组件代码进行了大量清理。移除了计划任务操作，并整合了 HTTP 视图。配置变更应使在 HA 中设置 Doorbird 的整体体验更简单，并允许使用新的 Doorbird 事件而无需频繁更新组件。此组件的开关或摄像头集成没有变更。（[@oblogic7] - [#23892]）（[doorbird docs]）
 
-   Example configuration:
+   配置示例：
    ```yaml
    doorbird:
      devices:
@@ -207,224 +206,223 @@ Experiencing issues introduced by this release? Please report them in our [issue
     ```
 
  - __Plex__
-   - Configuration option `include_non_clients` has been removed. The component was unnecessarily complicated with separate update methods for Plex devices and Plex sessions. This change always updates all known Plex clients regardless of type. The previous design also had issues where the Plex sessions are never polled if there are no Plex clients connected at startup and only 'session' client types connect after that point. This leads to a failure to discover new devices. This is a breaking change if the config option `include_non_clients` is being used since it has been removed. ([@jjlawren] - [#24038]) ([plex docs])
+   - 配置选项 `include_non_clients` 已被移除。该组件之前对 Plex 设备和 Plex 会话使用单独的更新方法，过于复杂。此变更后，无论类型如何，始终更新所有已知的 Plex 客户端。之前的设计还存在一个问题：如果启动时没有 Plex 客户端连接，而之后只有"session"类型的客户端连接，Plex 会话将永远不会被轮询。这会导致无法发现新设备。如果您正在使用配置选项 `include_non_clients`，由于它已被移除，这是一个破坏性变更。（[@jjlawren] - [#24038]）（[plex docs]）
 
-   - Configuration options use_custom_entity_ids and entity_namespace have been removed. This change will prepend the display name (and therefore the default entity_id) of each newly created entity with 'Plex' for easy identification. Users may customize each display name and entity_id as desired via the Entity Registry. Entities created before this PR will not be affected as the unique_id remains the same. ([@jjlawren] - [#24072]) ([plex docs])
+   - 配置选项 use_custom_entity_ids 和 entity_namespace 已被移除。此变更将为每个新创建的实体的显示名称（因此也是默认的 entity_id）添加"Plex"前缀，以便于识别。用户可以通过实体注册表按需自定义每个显示名称和 entity_id。在此 PR 之前创建的实体不受影响，因为 unique_id 保持不变。（[@jjlawren] - [#24072]）（[plex docs]）
 
-- __Verisure__ - Base entity_id of alarm_control_panel on alias of installation set by giid rather than first installation. This is a breaking change as it will change entity_id of alarm_control_panel in cases where a user is configuring an installation using giid that is not the first installation. ([@tkjacobsen] - [#23606]) ([verisure docs])
-- __Zestimate__ - Changed name property to return Zestimate and the property address. This will make it easier to distinguish multiple Zestimate sensor entities in the UI and is a breaking change as it will change entity_id of Zestimate sensors. If you have automations relying on your Zestimate sensor(s) you may need to revisit them to fix the ID's to the new ones. Also, you may need to update your Zestimate sensor(s) in your Lovelace UI. ([@dreed47] - [#23770]) ([zestimate docs])
+- __Verisure__ - 报警控制面板的基础 entity_id 基于由 giid 设置的安装别名，而不是第一个安装。这是一个破坏性变更，因为当用户使用 giid 配置的安装不是第一个安装时，它会改变报警控制面板的 entity_id。（[@tkjacobsen] - [#23606]）（[verisure docs]）
+- __Zestimate__ - 更改了 name 属性以返回 Zestimate 和房产地址。这将使在 UI 中区分多个 Zestimate 传感器实体更加容易，并且由于它会改变 Zestimate 传感器的 entity_id，因此是一个破坏性变更。如果您的自动化依赖于 Zestimate 传感器，您可能需要重新检查它们，将 ID 修正为新的 ID。此外，您可能需要在 Lovelace UI 中更新您的 Zestimate 传感器。（[@dreed47] - [#23770]）（[zestimate docs]）
 
-- __Python__ - _Deprecation_ - Python 3.5.3 support will be removed in the first release after August 1, 2019. This release will print a warning if a soon to be unsupported Python version is used. A notification will be present if Home Assistant is run under 3.6.0. ([@balloob] - [#24177])
-- __Async__ - _Developers only_ - `hass.components.frontend.async_register_built_in_panel` is no longer an async function. This allows removing panels form the frontend on the fly, and fires and event when panels are added/removed so the frontend knows when to reload. ([@balloob] - [#24184])
-- __TP-Link__ - _Distress Signal_ - Add a deprecation warning for tplink device_tracker ([@rytilahti] - [#24236]) ([tplink docs])
+- __Python__ - _弃用_ - Python 3.5.3 支持将在 2019 年 8 月 1 日之后的第一个版本中移除。如果使用了即将不受支持的 Python 版本，本版本将打印警告。如果 Home Assistant 在 3.6.0 下运行，将显示通知。（[@balloob] - [#24177]）
+- __Async__ - _仅限开发者_ - `hass.components.frontend.async_register_built_in_panel` 不再是异步函数。这允许在前端动态移除面板，并在添加/移除面板时触发事件，以便前端知道何时重新加载。（[@balloob] - [#24184]）
+- __TP-Link__ - _求救信号_ - 为 tplink 设备追踪器添加弃用警告（[@rytilahti] - [#24236]）（[tplink docs]）
 
-## Beta Fixes
+## Beta 修复
 
-- Dynamic panels ([@balloob] - [#24184]) (breaking change) (beta fix)
-- Fix ESPHome discovered when already exists ([@OttoWinter] - [#24187]) ([esphome docs]) (beta fix)
-- homekit_controller no longer logs with transient network errors causing crypto failures as it will auto recover ([@Jc2k] - [#24193]) ([homekit_controller docs]) (beta fix)
-- Update hass-nabucasa ([@balloob] - [#24197]) ([cloud docs]) (beta fix)
-- Bump oauthlib version ([@therve] - [#24111]) ([fitbit docs]) (beta fix)
-- Allow discovery flows to be discovered via zeroconf/ssdp ([@balloob] - [#24199]) (beta fix)
-- Instantiate lock inside event loop ([@balloob] - [#24203]) (beta fix)
-- Improve error handling ([@balloob] - [#24204]) ([ssdp docs]) (beta fix)
-- Axis - Handle Vapix error messages ([@Kane610] - [#24215]) ([axis docs]) (beta fix)
-- Don't follow redirect on ingress itself ([@pvizeli] - [#24218]) ([hassio docs]) (beta fix)
-- Use resource for index routing. ([@balloob] - [#24223]) ([frontend docs]) (beta fix)
-- Add manifest support for homekit discovery ([@balloob] - [#24225]) ([lifx docs]) ([zeroconf docs]) (beta fix)
-- Log HomeKit model ([@balloob] - [#24229]) ([homekit_controller docs]) (beta fix)
-- Don't allow more than one config flow per discovered Axis device ([@Kane610] - [#24230]) ([axis docs]) (beta fix)
-- Add GPSLogger device_info and unique_id ([@balloob] - [#24231]) ([gpslogger docs]) (beta fix)
-- GeoFency unique ID and device info ([@balloob] - [#24232]) ([geofency docs]) (beta fix)
-- add a deprecation warning for tplink device_tracker ([@rytilahti] - [#24236]) ([tplink docs]) (breaking change) (beta fix)
-- Mobile app to use device tracker config entry ([@balloob] - [#24238]) ([mobile_app docs]) (beta fix) (new-platform)
-- Do not use the cache dir for PIP installs ([@balloob] - [#24233]) (beta fix)
-- Add restore state to OwnTracks device tracker ([@balloob] - [#24256]) ([owntracks docs]) (beta fix)
-- Mobile app device tracker to restore state ([@balloob] - [#24266]) ([mobile_app docs]) (beta fix)
-- Add restore state to Geofency ([@balloob] - [#24268]) ([geofency docs]) (beta fix)
-- deCONZ migrate to SSDP discovery ([@Kane610] - [#24252]) ([deconz docs]) ([hue docs]) ([ssdp docs]) (beta fix)
-- Add temperature sensor support to google smarthome thermostat device ([@piitaya] - [#24264]) ([google_assistant docs]) (beta fix)
-- Bump aioesphomeapi to 2.1.0 ([@OttoWinter] - [#24278]) ([esphome docs]) (beta fix)
-- Fix cors on the index view ([@balloob] - [#24283]) ([http docs]) (beta fix)
-- Remove deps folder in config when on Docker ([@balloob] - [#24284]) (beta fix)
-- Guard against bad states in Mobile App/OwnTracks ([@balloob] - [#24292]) ([mobile_app docs]) ([owntracks docs]) (beta fix)
-- Create progress file for pip installs ([@pvizeli] - [#24297]) (beta fix)
-- Run SSDP discovery in parallel ([@balloob] - [#24299]) ([ssdp docs]) (beta fix)
-- Upgrade Zeroconf to 0.23 ([@balloob] - [#24300]) ([zeroconf docs]) (beta fix)
-- address is deprecated in favor of addresses ([@Kane610] - [#24302]) ([zeroconf docs]) (beta fix)
-- Fix OwnTracks race condition ([@balloob] - [#24303]) ([owntracks docs]) (beta fix)
+- 动态面板（[@balloob] - [#24184]）（breaking change）（beta fix）
+- 修复 ESPHome 已存在时仍被发现的问题（[@OttoWinter] - [#24187]）（[esphome docs]）（beta fix）
+- homekit_controller 不再因瞬态网络错误导致加密失败而记录日志，因为它会自动恢复（[@Jc2k] - [#24193]）（[homekit_controller docs]）（beta fix）
+- 更新 hass-nabucasa（[@balloob] - [#24197]）（[cloud docs]）（beta fix）
+- 升级 oauthlib 版本（[@therve] - [#24111]）（[fitbit docs]）（beta fix）
+- 允许通过 zeroconf/ssdp 发现发现流程（[@balloob] - [#24199]）（beta fix）
+- 在事件循环内实例化锁（[@balloob] - [#24203]）（beta fix）
+- 改进错误处理（[@balloob] - [#24204]）（[ssdp docs]）（beta fix）
+- Axis - 处理 Vapix 错误消息（[@Kane610] - [#24215]）（[axis docs]）（beta fix）
+- 不在 ingress 本身上跟随重定向（[@pvizeli] - [#24218]）（[hassio docs]）（beta fix）
+- 使用资源进行索引路由。（[@balloob] - [#24223]）（[frontend docs]）（beta fix）
+- 为 homekit 发现添加清单支持（[@balloob] - [#24225]）（[lifx docs]）（[zeroconf docs]）（beta fix）
+- 记录 HomeKit 型号（[@balloob] - [#24229]）（[homekit_controller docs]）（beta fix）
+- 不允许每个被发现的 Axis 设备有多个配置流程（[@Kane610] - [#24230]）（[axis docs]）（beta fix）
+- 为 GPSLogger 添加 device_info 和 unique_id（[@balloob] - [#24231]）（[gpslogger docs]）（beta fix）
+- GeoFency 唯一 ID 和设备信息（[@balloob] - [#24232]）（[geofency docs]）（beta fix）
+- 为 tplink 设备追踪器添加弃用警告（[@rytilahti] - [#24236]）（[tplink docs]）（breaking change）（beta fix）
+- Mobile app 使用设备追踪器配置条目（[@balloob] - [#24238]）（[mobile_app docs]）（beta fix）（new-platform）
+- PIP 安装不使用缓存目录（[@balloob] - [#24233]）（beta fix）
+- 为 OwnTracks 设备追踪器添加状态恢复（[@balloob] - [#24256]）（[owntracks docs]）（beta fix）
+- Mobile app 设备追踪器恢复状态（[@balloob] - [#24266]）（[mobile_app docs]）（beta fix）
+- 为 Geofency 添加状态恢复（[@balloob] - [#24268]）（[geofency docs]）（beta fix）
+- deCONZ 迁移到 SSDP 发现（[@Kane610] - [#24252]）（[deconz docs]）（[hue docs]）（[ssdp docs]）（beta fix）
+- 为 google smarthome 恒温器设备添加温度传感器支持（[@piitaya] - [#24264]）（[google_assistant docs]）（beta fix）
+- 将 aioesphomeapi 升级到 2.1.0（[@OttoWinter] - [#24278]）（[esphome docs]）（beta fix）
+- 修复索引视图上的 cors（[@balloob] - [#24283]）（[http docs]）（beta fix）
+- 在 Docker 上时移除配置中的 deps 文件夹（[@balloob] - [#24284]）（beta fix）
+- 防范 Mobile App/OwnTracks 中的错误状态（[@balloob] - [#24292]）（[mobile_app docs]）（[owntracks docs]）（beta fix）
+- 为 pip 安装创建进度文件（[@pvizeli] - [#24297]）（beta fix）
+- 并行运行 SSDP 发现（[@balloob] - [#24299]）（[ssdp docs]）（beta fix）
+- 将 Zeroconf 升级到 0.23（[@balloob] - [#24300]）（[zeroconf docs]）（beta fix）
+- address 已弃用，改用 addresses（[@Kane610] - [#24302]）（[zeroconf docs]）（beta fix）
+- 修复 OwnTracks 竞态条件（[@balloob] - [#24303]）（[owntracks docs]）（beta fix）
 
-## All changes
-
-- Add Presence Detector Indoor to Homematic IP ([@SukramJ] - [#23755]) ([homematicip_cloud docs])
-- Split up yaml loaders into multiple files ([@ties] - [#23774])
-- Add config entry for IQVIA ([@bachya] - [#23765]) ([iqvia docs])
-- Add stepped volume to demo ([@elupus] - [#23759]) ([demo docs])
-- Add battery binary sensor to homematic ([@sander76] - [#23067]) ([homematic docs])
-- fix two times creating JWT headers. ([@pszafer] - [#23777]) ([html5 docs])
-- Bumped keenetic NDMS2 client version ([@foxel] - [#23786]) ([keenetic_ndms2 docs])
-- Add support for an external step in config flow ([@balloob] - [#23782])
-- Centralize geniushub updates ([@zxdavb] - [#23764]) ([geniushub docs])
-- Move tests to right folder ([@balloob] - [#23790])
-- Add LCN climate platform ([@alengwenus] - [#22542]) ([lcn docs]) (new-platform)
-- Bump venstarcolortouch to v0.7 ([@stbenjam] - [#23806]) ([venstar docs])
-- Upgrade youtube_dl to 2019.05.11 ([@fabaff] - [#23808]) ([media_extractor docs])
-- Bump pyotgw to 0.4b4, fix Opentherm Gateway name in manifest.json ([@mvn23] - [#23810]) ([opentherm_gw docs])
-- Fix patching right import ([@balloob] - [#23816])
-- Add incomfort climate and bump client ([@zxdavb] - [#23830]) ([incomfort docs]) (new-platform)
-- Make broadlink switch restore its state ([@akloeckner] - [#23829]) ([broadlink docs])
-- Catch import error when processing config ([@balloob] - [#23833])
-- Remove badges from README [skipci] ([@balloob] - [#23815])
-- HomeKit Controller: Adopt config entries for pairing with homekit accessories ([@Jc2k] - [#23825]) ([discovery docs]) ([homekit_controller docs])
-- Automatically generate config flow list ([@balloob] - [#23802])
-- Add new SmartHab light and cover platform ([@outadoc] - [#21225]) ([smarthab docs]) (new-platform)
-- Daikin adaptions for AirBase units ([@fredrike] - [#23734]) ([daikin docs])
-- Fix for battery device: new_device referenced before assignment. ([@sander76] - [#23793]) ([homematic docs])
-- Better handle large amounts of data being sent over WS ([@balloob] - [#23842]) ([camera docs]) ([lovelace docs]) ([media_player docs]) ([websocket_api docs])
-- Zeroconf - replace library ([@Kane610] - [#23835]) ([zeroconf docs])
-- WS: Improve service calling errors ([@balloob] - [#23840]) ([script docs]) ([websocket_api docs])
-- Allow deletion of automations and scripts ([@balloob] - [#23845]) ([config docs])
-- Use Cloudhooks for OwnTracks ([@balloob] - [#23847]) ([owntracks docs])
-- Fix aiohttp response serialize ([@balloob] - [#23858]) ([cloud docs])
-- Add geniushub sensor and binary_sensor ([@zxdavb] - [#23811]) ([geniushub docs]) (new-platform)
-- Quiet the chatty sun.sun ([@Swamp-Ig] - [#23832]) ([sun docs]) (breaking change)
-- Take code owner for sun.sun ([@Swamp-Ig] - [#23877]) ([sun docs])
-- Fix homekit test assert no messages ([@scop] - [#23856])
-- Restructure device tracker ([@balloob] - [#23862]) ([device_tracker docs])
-- Update Pynetgear to v0.6.1 ([@starkillerOG] - [#23886]) ([netgear docs])
-- Fix ecobee 3 homekit pairing ([@Jc2k] - [#23882]) ([homekit_controller docs])
-- Enable Homematic IP cloud climate device with HeatingThermostat only ([@SukramJ] - [#23776]) ([homematicip_cloud docs])
-- Load HA core config from storage ([@emontnemery] - [#23872])
-- Netatmo, handle offline device ([@Danielhiversen] - [#23907]) ([netatmo docs])
-- [WIP] Simplify zeroconf ([@robbiet480] - [#23890]) ([zeroconf docs])
-- Version bump insteonplm to 0.15.4 ([@nugget] - [#23918])
-- Fix bug when IQVIA API fails to return data ([@bachya] - [#23916]) ([iqvia docs])
-- Fix icons for homekit_controller sensors ([@Jc2k] - [#23921]) ([homekit_controller docs])
-- Fix additional IQVIA data bug ([@bachya] - [#23931]) ([iqvia docs])
-- Have homekit_controller use device registry ([@Jc2k] - [#23874]) ([homekit_controller docs])
-- Fix for non existing Daikin zones ([@fredrike] - [#23792]) ([daikin docs])
-- Fix fan rates for Daikin ([@fredrike] - [#23860]) ([daikin docs])
-- Added support for sensor other than temperature and humidity ([@Bouni] - [#23863]) ([spaceapi docs])
-- Add unit of measurement to Tautulli sensor ([@SiliconAvatar] - [#23873]) ([tautulli docs])
-- Update requests to 2.22.0 ([@BKPepe] - [#23958])
-- show battery level also when vacuum has no map support ([@adrianschroeter] - [#23947]) ([neato docs])
-- Upate xiaomi voltage parser, fix #23898 ([@Danielhiversen] - [#23962]) ([xiaomi_aqara docs])
-- Doorbird Refactor ([@oblogic7] - [#23892]) ([doorbird docs]) (breaking change)
-- Update russound_rio dependency to version 0.1.7 ([@wickerwaka] - [#23973]) ([russound_rio docs])
-- Adding Watson TTS (IBM Cloud) ([@rutkai] - [#23299]) ([watson_tts docs]) (new-integration)
-- Entity Cleanup on Z-Wave node removal ([@cgarwood] - [#23633]) ([zwave docs])
-- Use the timezone defined in Home Assistant when making the API call ([@ludeeus] - [#23284]) ([vasttrafik docs])
-- Updated non-blocking timout to 10 seconds for fixing timeout issues. ([@TomerFi] - [#23930]) ([switcher_kis docs])
-- Delete devices / entities when we remove a config entry. ([@Swamp-Ig] - [#23983])
-- Better handle file not found when loading YAML ([@balloob] - [#23908]) ([apns docs]) ([http docs])
-- daikin version bump ([@fredrike] - [#23991]) ([daikin docs])
-- Bump loopenergy library version - catches runtime exception. ([@pavoni] - [#23989]) ([loopenergy docs])
-- Update owner frontend integrations [skip ci] ([@balloob] - [#24001]) ([frontend docs]) ([lovelace docs]) ([panel_custom docs]) ([panel_iframe docs])
-- Axis IO-port support ([@Kane610] - [#23312]) ([axis docs])
-- Fire event when core config is updated ([@emontnemery] - [#23922])
-- Update CODEOWNERS ([@emontnemery] - [#24015])
-- Add websocket API for updating core config ([@emontnemery] - [#24009]) ([config docs])
-- Add geniushub sensors for issues ([@zxdavb] - [#23976]) ([geniushub docs])
-- Fix iterating over NoneType exception ([@iamtpage] - [#23648]) ([darksky docs])
-- bump geniushub-client to 0.4.9 ([@zxdavb] - [#24022]) ([geniushub docs])
-- Zeroconf discovery for config entries ([@Kane610] - [#23919]) ([axis docs]) ([zeroconf docs])
-- Improve yeelight imports ([@zewelor] - [#24020]) ([yeelight docs])
-- Downgrade Hue warning ([@balloob] - [#24033]) ([hue docs])
-- Ambiclimate test, mock ([@Danielhiversen] - [#24034])
-- Upgrade Mastodon.py to 1.4.2 ([@fabaff] - [#24004]) ([mastodon docs])
-- Require core config detection to be triggerd manually ([@balloob] - [#24019]) ([config docs]) ([onboarding docs])
-- Don't pass in loop ([@balloob] - [#23984])
-- Update ambiclimate library ([@Danielhiversen] - [#24049]) ([ambiclimate docs])
-- ESPHome component to use zeroconf discovery ([@Kane610] - [#24043]) ([esphome docs])
-- Add support for available property for broadlink ([@Danielhiversen] - [#23981]) ([broadlink docs])
-- Always update all Plex client types ([@jjlawren] - [#24038]) ([plex docs]) (breaking change)
-- Convert stream source to method ([@balloob] - [#23905])
-- Fix entity id naming when not using first install ([@tkjacobsen] - [#23606]) ([verisure docs]) (breaking change)
-- Daikin airbase beta fixes ([@fredrike] - [#24050]) ([daikin docs])
-- Better logging of method used for ADB connection ([@JeffLIrion] - [#24037]) ([androidtv docs])
-- Fix zeroconf sorting ([@balloob] - [#24068])
-- Rfxtrx, add data types ([@Danielhiversen] - [#24066]) ([rfxtrx docs])
-- Update the name of Zestimate sensors ([@dreed47] - [#23770]) ([zestimate docs]) (breaking change)
-- Added possibility to define the data type of Homematic ([@p0l0] - [#24078]) ([homematic docs])
-- Add 'adb_response' attribute to Android TV / Fire TV ([@JeffLIrion] - [#23960]) ([androidtv docs])
-- Adjust logging ([@elupus] - [#24082])
-- Fix Hue bridge timeout ([@terual] - [#24084]) ([hue docs])
-- MCP23017 ([@jardiamj] - [#23127]) ([mcp23017 docs]) (new-integration)
-- Remove device tracker unnecessary separate except clause ([@elupus] - [#24081]) ([device_tracker docs])
-- Refactoring of LCN component ([@alengwenus] - [#23824]) ([lcn docs])
-- Update code owner for Xiaomi TV ([@simse] - [#24102]) ([xiaomi_tv docs])
-- Issue #23514 - fix invalid hue response ([@techfreek] - [#23909]) ([emulated_hue docs])
-- Config entry device tracker ([@balloob] - [#24040]) ([device_tracker docs]) ([geofency docs]) ([gpslogger docs]) ([icloud docs]) ([locative docs]) ([owntracks docs]) ([zone docs])
-- Solax Inverter Sensor Component ([@squishykid] - [#22579]) ([solax docs]) (new-integration)
-- Set assumed_state property to True. ([@jardiamj] - [#24118]) ([mcp23017 docs])
-- Remove custom entity_id naming ([@jjlawren] - [#24072]) ([plex docs]) (breaking change)
-- Move imports to top ([@andrewsayre] - [#24108]) ([heos docs])
-- Use name in ESPHome discovery title ([@OttoWinter] - [#24100])
-- Add Remote RPi Component ([@jgriff2] - [#23518]) ([remote_rpi_gpio docs]) (new-integration)
-- Azure Event Hub history component ([@eavanvalkenburg] - [#23878]) ([azure_event_hub docs]) (new-integration)
-- geniushub: fix sensor battery level, and bump client ([@zxdavb] - [#24123]) ([geniushub docs])
-- Use importlib metadata to check installed packages ([@balloob] - [#24114])
-- Avoid useless Sonos state updates ([@amelchio] - [#24135]) ([sonos docs])
-- Add SSDP integration ([@balloob] - [#24090]) ([default_config docs]) ([discovery docs]) ([hue docs]) ([ssdp docs]) ([zeroconf docs]) (new-integration)
-- Lovelace: Fire event on save ([@bramkragten] - [#24104]) ([lovelace docs])
-- Use central polling to update entities ([@jjlawren] - [#24059]) ([plex docs])
-- Library refactorization of deCONZ ([@Kane610] - [#23725]) ([deconz docs])
-- Retrieve wire and wireless devices with the SRM device tracker ([@aerialls] - [#24117]) ([synology_srm docs])
-- bump dependency envoy_reader to 0.4 ([@jesserizzo] - [#24145]) ([enphase_envoy docs])
-- Debug log when polling ZHA light. ([@Adminiuga] - [#24167]) ([zha docs])
-- Upgrade huawei-lte-api to 1.2.0 ([@chmielowiec] - [#24165]) ([huawei_lte docs])
-- Use device name for device_tracker entry ([@robbiet480] - [#24155]) ([mobile_app docs])
-- Use global imports for ESPHome ([@OttoWinter] - [#24158]) ([esphome docs])
-- Add Repetier-Server Component ([@MTrab] - [#21658]) ([repetier docs]) (new-integration)
-- Cloud: Websocket API to manage Google assistant entity config ([@balloob] - [#24153]) ([cloud docs]) ([google_assistant docs])
-- Fix calling notify.notify with mobile_app targets in play. Fixes #24064 ([@robbiet480] - [#24156]) ([mobile_app docs])
-- Remove unused Sonos turn on/off methods ([@amelchio] - [#24174]) ([sonos docs])
-- Reinstate passing loop to DSMR ([@balloob] - [#24127]) ([dsmr docs])
-- Trådfri component to use new zeroconf discovery ([@Kane610] - [#24041]) ([discovery docs]) ([tradfri docs])
-- Move Homekit controller component to user zeroconf discovery ([@Kane610] - [#24042]) ([discovery docs]) ([homekit_controller docs])
-- Revert Zeroconf back to previously used library ([@Kane610] - [#24139]) ([zeroconf docs])
-- Deprecate Python 3.5.3 ([@balloob] - [#24177]) (breaking change)
-- Keep integrations in discovery ([@Kane610] - [#24179]) ([discovery docs])
-- Avoid slow updates with unavailable Sonos devices ([@amelchio] - [#24180]) ([sonos docs])
-- Support Hass.io wheels / docker env ([@pvizeli] - [#24175])
-- Remove discovery from initial config ([@balloob] - [#24183])
-- Fix duplicated discovered homekit devices ([@Jc2k] - [#24178]) ([homekit_controller docs])
-- Add service calls for LCN component ([@alengwenus] - [#24105]) ([lcn docs])
-- Update azure-pipelines.yml for check version ([@pvizeli] - [#24194])
-- Dynamic panels ([@balloob] - [#24184]) (breaking change) (beta fix)
-- Fix ESPHome discovered when already exists ([@OttoWinter] - [#24187]) ([esphome docs]) (beta fix)
-- homekit_controller no longer logs with transient network errors causing crypto failures as it will auto recover ([@Jc2k] - [#24193]) ([homekit_controller docs]) (beta fix)
-- Update hass-nabucasa ([@balloob] - [#24197]) ([cloud docs]) (beta fix)
-- Fix ESPHome config flow with invalid config entry ([@OttoWinter] - [#24213]) ([esphome docs])
-- Bump oauthlib version ([@therve] - [#24111]) ([fitbit docs]) (beta fix)
-- Allow discovery flows to be discovered via zeroconf/ssdp ([@balloob] - [#24199]) (beta fix)
-- Instantiate lock inside event loop ([@balloob] - [#24203]) (beta fix)
-- Improve error handling ([@balloob] - [#24204]) ([ssdp docs]) (beta fix)
-- Axis - Handle Vapix error messages ([@Kane610] - [#24215]) ([axis docs]) (beta fix)
-- Don't follow redirect on ingress itself ([@pvizeli] - [#24218]) ([hassio docs]) (beta fix)
-- Use resource for index routing. ([@balloob] - [#24223]) ([frontend docs]) (beta fix)
-- Add manifest support for homekit discovery ([@balloob] - [#24225]) ([lifx docs]) ([zeroconf docs]) (beta fix)
-- Log HomeKit model ([@balloob] - [#24229]) ([homekit_controller docs]) (beta fix)
-- Don't allow more than one config flow per discovered Axis device ([@Kane610] - [#24230]) ([axis docs]) (beta fix)
-- Add GPSLogger device_info and unique_id ([@balloob] - [#24231]) ([gpslogger docs]) (beta fix)
-- GeoFency unique ID and device info ([@balloob] - [#24232]) ([geofency docs]) (beta fix)
-- add a deprecation warning for tplink device_tracker ([@rytilahti] - [#24236]) ([tplink docs]) (breaking change) (beta fix)
-- Mobile app to use device tracker config entry ([@balloob] - [#24238]) ([mobile_app docs]) (beta fix) (new-platform)
-- Do not use the cache dir for PIP installs ([@balloob] - [#24233]) (beta fix)
-- Add restore state to OwnTracks device tracker ([@balloob] - [#24256]) ([owntracks docs]) (beta fix)
-- Mobile app device tracker to restore state ([@balloob] - [#24266]) ([mobile_app docs]) (beta fix)
-- Add restore state to Geofency ([@balloob] - [#24268]) ([geofency docs]) (beta fix)
-- deCONZ migrate to SSDP discovery ([@Kane610] - [#24252]) ([deconz docs]) ([hue docs]) ([ssdp docs]) (beta fix)
-- Add temperature sensor support to google smarthome thermostat device ([@piitaya] - [#24264]) ([google_assistant docs]) (beta fix)
-- Bump aioesphomeapi to 2.1.0 ([@OttoWinter] - [#24278]) ([esphome docs]) (beta fix)
-- Fix cors on the index view ([@balloob] - [#24283]) ([http docs]) (beta fix)
-- Remove deps folder in config when on Docker ([@balloob] - [#24284]) (beta fix)
-- Guard against bad states in Mobile App/OwnTracks ([@balloob] - [#24292]) ([mobile_app docs]) ([owntracks docs]) (beta fix)
-- Create progress file for pip installs ([@pvizeli] - [#24297]) (beta fix)
-- Run SSDP discovery in parallel ([@balloob] - [#24299]) ([ssdp docs]) (beta fix)
-- Upgrade Zeroconf to 0.23 ([@balloob] - [#24300]) ([zeroconf docs]) (beta fix)
-- address is deprecated in favor of addresses ([@Kane610] - [#24302]) ([zeroconf docs]) (beta fix)
-- Fix OwnTracks race condition ([@balloob] - [#24303]) ([owntracks docs]) (beta fix)
+## 所有变更
+- 为 Homematic IP 添加室内存在检测器（[@SukramJ] - [#23755]）（[homematicip_cloud docs]）
+- 将 YAML 加载器拆分为多个文件（[@ties] - [#23774]）
+- 为 IQVIA 添加配置条目（[@bachya] - [#23765]）（[iqvia docs]）
+- 为演示添加步进音量（[@elupus] - [#23759]）（[demo docs]）
+- 为 homematic 添加电池二进制传感器（[@sander76] - [#23067]）（[homematic docs]）
+- 修复重复创建 JWT 头部的问题。（[@pszafer] - [#23777]）（[html5 docs]）
+- 升级 keenetic NDMS2 客户端版本（[@foxel] - [#23786]）（[keenetic_ndms2 docs]）
+- 在配置流程中支持外部步骤（[@balloob] - [#23782]）
+- 集中处理 geniushub 更新（[@zxdavb] - [#23764]）（[geniushub docs]）
+- 将测试移至正确的文件夹（[@balloob] - [#23790]）
+- 添加 LCN 气候平台（[@alengwenus] - [#22542]）（[lcn docs]）（新平台）
+- 将 venstarcolortouch 升级到 v0.7（[@stbenjam] - [#23806]）（[venstar docs]）
+- 将 youtube_dl 升级到 2019.05.11（[@fabaff] - [#23808]）（[media_extractor docs]）
+- 将 pyotgw 升级到 0.4b4，修复 manifest.json 中 Opentherm Gateway 的名称（[@mvn23] - [#23810]）（[opentherm_gw docs]）
+- 修复补丁导入路径（[@balloob] - [#23816]）
+- 添加 incomfort 气候平台并升级客户端（[@zxdavb] - [#23830]）（[incomfort docs]）（新平台）
+- 让 broadlink 开关恢复其状态（[@akloeckner] - [#23829]）（[broadlink docs]）
+- 处理配置时捕获导入错误（[@balloob] - [#23833]）
+- 从 README 中移除徽章 [skipci]（[@balloob] - [#23815]）
+- HomeKit Controller：为与 HomeKit 配件配对采用配置条目（[@Jc2k] - [#23825]）（[discovery docs]）（[homekit_controller docs]）
+- 自动生成配置流程列表（[@balloob] - [#23802]）
+- 添加新的 SmartHab 灯光和卷帘平台（[@outadoc] - [#21225]）（[smarthab docs]）（新平台）
+- Daikin 对 AirBase 设备的适配（[@fredrike] - [#23734]）（[daikin docs]）
+- 修复电池设备问题：new_device 在赋值前被引用。（[@sander76] - [#23793]）（[homematic docs]）
+- 更好地处理通过 WebSocket 发送的大量数据（[@balloob] - [#23842]）（[camera docs]）（[lovelace docs]）（[media_player docs]）（[websocket_api docs]）
+- Zeroconf - 替换库（[@Kane610] - [#23835]）（[zeroconf docs]）
+- WebSocket：改进服务调用错误提示（[@balloob] - [#23840]）（[script docs]）（[websocket_api docs]）
+- 允许删除自动化和脚本（[@balloob] - [#23845]）（[config docs]）
+- 为 OwnTracks 使用 Cloudhooks（[@balloob] - [#23847]）（[owntracks docs]）
+- 修复 aiohttp 响应序列化（[@balloob] - [#23858]）（[cloud docs]）
+- 添加 geniushub 传感器和二进制传感器（[@zxdavb] - [#23811]）（[geniushub docs]）（新平台）
+- 降低 sun.sun 的频繁更新（[@Swamp-Ig] - [#23832]）（[sun docs]）（破坏性变更）
+- 接管 sun.sun 的代码维护（[@Swamp-Ig] - [#23877]）（[sun docs]）
+- 修复 homekit 测试断言无消息（[@scop] - [#23856]）
+- 重构设备跟踪器（[@balloob] - [#23862]）（[device_tracker docs]）
+- 将 Pynetgear 更新到 v0.6.1（[@starkillerOG] - [#23886]）（[netgear docs]）
+- 修复 ecobee 3 的 homekit 配对（[@Jc2k] - [#23882]）（[homekit_controller docs]）
+- 启用仅带 HeatingThermostat 的 Homematic IP 云气候设备（[@SukramJ] - [#23776]）（[homematicip_cloud docs]）
+- 从存储加载 HA 核心配置（[@emontnemery] - [#23872]）
+- Netatmo，处理离线设备（[@Danielhiversen] - [#23907]）（[netatmo docs]）
+- [WIP] 简化 zeroconf（[@robbiet480] - [#23890]）（[zeroconf docs]）
+- 将 insteonplm 版本升级到 0.15.4（[@nugget] - [#23918]）
+- 修复 IQVIA API 无法返回数据时的错误（[@bachya] - [#23916]）（[iqvia docs]）
+- 修复 homekit_controller 传感器的图标（[@Jc2k] - [#23921]）（[homekit_controller docs]）
+- 修复 IQVIA 的其他数据错误（[@bachya] - [#23931]）（[iqvia docs]）
+- 让 homekit_controller 使用设备注册表（[@Jc2k] - [#23874]）（[homekit_controller docs]）
+- 修复不存在的 Daikin 区域（[@fredrike] - [#23792]）（[daikin docs]）
+- 修复 Daikin 的风速设置（[@fredrike] - [#23860]）（[daikin docs]）
+- 添加对温度和湿度以外传感器的支持（[@Bouni] - [#23863]）（[spaceapi docs]）
+- 为 Tautulli 传感器添加计量单位（[@SiliconAvatar] - [#23873]）（[tautulli docs]）
+- 将 requests 更新到 2.22.0（[@BKPepe] - [#23958]）
+- 在扫地机器人不支持地图时也显示电池电量（[@adrianschroeter] - [#23947]）（[neato docs]）
+- 更新小米电压解析器，修复 #23898（[@Danielhiversen] - [#23962]）（[xiaomi_aqara docs]）
+- Doorbird 重构（[@oblogic7] - [#23892]）（[doorbird docs]）（破坏性变更）
+- 将 russound_rio 依赖更新到 0.1.7 版本（[@wickerwaka] - [#23973]）（[russound_rio docs]）
+- 添加 Watson TTS（IBM Cloud）（[@rutkai] - [#23299]）（[watson_tts docs]）（新集成）
+- Z-Wave 节点移除时的实体清理（[@cgarwood] - [#23633]）（[zwave docs]）
+- 进行 API 调用时使用 Home Assistant 中定义的时区（[@ludeeus] - [#23284]）（[vasttrafik docs]）
+- 将非阻塞超时更新为 10 秒以修复超时问题。（[@TomerFi] - [#23930]）（[switcher_kis docs]）
+- 移除配置条目时删除设备/实体。（[@Swamp-Ig] - [#23983]）
+- 更好地处理加载 YAML 时文件未找到的情况（[@balloob] - [#23908]）（[apns docs]）（[http docs]）
+- daikin 版本升级（[@fredrike] - [#23991]）（[daikin docs]）
+- 升级 loopenergy 库版本 - 捕获运行时异常。（[@pavoni] - [#23989]）（[loopenergy docs]）
+- 更新前端集成的所有者 [skip ci]（[@balloob] - [#24001]）（[frontend docs]）（[lovelace docs]）（[panel_custom docs]）（[panel_iframe docs]）
+- Axis IO 端口支持（[@Kane610] - [#23312]）（[axis docs]）
+- 核心配置更新时触发事件（[@emontnemery] - [#23922]）
+- 更新 CODEOWNERS（[@emontnemery] - [#24015]）
+- 添加用于更新核心配置的 WebSocket API（[@emontnemery] - [#24009]）（[config docs]）
+- 添加用于问题报告的 geniushub 传感器（[@zxdavb] - [#23976]）（[geniushub docs]）
+- 修复遍历 NoneType 的异常（[@iamtpage] - [#23648]）（[darksky docs]）
+- 将 geniushub-client 升级到 0.4.9（[@zxdavb] - [#24022]）（[geniushub docs]）
+- 配置条目的 Zeroconf 发现（[@Kane610] - [#23919]）（[axis docs]）（[zeroconf docs]）
+- 改进 yeelight 导入（[@zewelor] - [#24020]）（[yeelight docs]）
+- 降低 Hue 警告级别（[@balloob] - [#24033]）（[hue docs]）
+- Ambiclimate 测试，模拟（[@Danielhiversen] - [#24034]）
+- 将 Mastodon.py 升级到 1.4.2（[@fabaff] - [#24004]）（[mastodon docs]）
+- 要求手动触发核心配置检测（[@balloob] - [#24019]）（[config docs]）（[onboarding docs]）
+- 不传入 loop（[@balloob] - [#23984]）
+- 更新 ambiclimate 库（[@Danielhiversen] - [#24049]）（[ambiclimate docs]）
+- ESPHome 组件使用 zeroconf 发现（[@Kane610] - [#24043]）（[esphome docs]）
+- 为 broadlink 添加对可用性属性的支持（[@Danielhiversen] - [#23981]）（[broadlink docs]）
+- 始终更新所有 Plex 客户端类型（[@jjlawren] - [#24038]）（[plex docs]）（破坏性变更）
+- 将流媒体源转换为方法（[@balloob] - [#23905]）
+- 修复非首次安装时的实体 ID 命名（[@tkjacobsen] - [#23606]）（[verisure docs]）（破坏性变更）
+- Daikin airbase 测试版修复（[@fredrike] - [#24050]）（[daikin docs]）
+- 更好地记录 ADB 连接所用的方法（[@JeffLIrion] - [#24037]）（[androidtv docs]）
+- 修复 zeroconf 排序（[@balloob] - [#24068]）
+- Rfxtrx，添加数据类型（[@Danielhiversen] - [#24066]）（[rfxtrx docs]）
+- 更新 Zestimate 传感器的名称（[@dreed47] - [#23770]）（[zestimate docs]）（破坏性变更）
+- 添加定义 Homematic 数据类型的可能性（[@p0l0] - [#24078]）（[homematic docs]）
+- 为 Android TV / Fire TV 添加 'adb_response' 属性（[@JeffLIrion] - [#23960]）（[androidtv docs]）
+- 调整日志记录（[@elupus] - [#24082]）
+- 修复 Hue 桥接器超时（[@terual] - [#24084]）（[hue docs]）
+- MCP23017（[@jardiamj] - [#23127]）（[mcp23017 docs]）（新集成）
+- 移除设备跟踪器中不必要的独立 except 子句（[@elupus] - [#24081]）（[device_tracker docs]）
+- 重构 LCN 组件（[@alengwenus] - [#23824]）（[lcn docs]）
+- 更新小米电视的代码维护者（[@simse] - [#24102]）（[xiaomi_tv docs]）
+- Issue #23514 - 修复无效的 Hue 响应（[@techfreek] - [#23909]）（[emulated_hue docs]）
+- 配置条目设备跟踪器（[@balloob] - [#24040]）（[device_tracker docs]）（[geofency docs]）（[gpslogger docs]）（[icloud docs]）（[locative docs]）（[owntracks docs]）（[zone docs]）
+- Solax 逆变器传感器组件（[@squishykid] - [#22579]）（[solax docs]）（新集成）
+- 将 assumed_state 属性设置为 True。（[@jardiamj] - [#24118]）（[mcp23017 docs]）
+- 移除自定义实体 ID 命名（[@jjlawren] - [#24072]）（[plex docs]）（破坏性变更）
+- 将导入移至顶部（[@andrewsayre] - [#24108]）（[heos docs]）
+- 在 ESPHome 发现标题中使用名称（[@OttoWinter] - [#24100]）
+- 添加远程 RPi 组件（[@jgriff2] - [#23518]）（[remote_rpi_gpio docs]）（新集成）
+- Azure Event Hub 历史组件（[@eavanvalkenburg] - [#23878]）（[azure_event_hub docs]）（新集成）
+- geniushub：修复传感器电池电量，并升级客户端（[@zxdavb] - [#24123]）（[geniushub docs]）
+- 使用 importlib metadata 检查已安装的包（[@balloob] - [#24114]）
+- 避免无用的 Sonos 状态更新（[@amelchio] - [#24135]）（[sonos docs]）
+- 添加 SSDP 集成（[@balloob] - [#24090]）（[default_config docs]）（[discovery docs]）（[hue docs]）（[ssdp docs]）（[zeroconf docs]）（新集成）
+- Lovelace：保存时触发事件（[@bramkragten] - [#24104]）（[lovelace docs]）
+- 使用集中轮询来更新实体（[@jjlawren] - [#24059]）（[plex docs]）
+- deCONZ 库重构（[@Kane610] - [#23725]）（[deconz docs]）
+- 使用 SRM 设备跟踪器检索有线和无线设备（[@aerialls] - [#24117]）（[synology_srm docs]）
+- 将依赖 envoy_reader 升级到 0.4（[@jesserizzo] - [#24145]）（[enphase_envoy docs]）
+- 轮询 ZHA 灯光时的调试日志。（[@Adminiuga] - [#24167]）（[zha docs]）
+- 将 huawei-lte-api 升级到 1.2.0（[@chmielowiec] - [#24165]）（[huawei_lte docs]）
+- 为 device_tracker 条目使用设备名称（[@robbiet480] - [#24155]）（[mobile_app docs]）
+- 为 ESPHome 使用全局导入（[@OttoWinter] - [#24158]）（[esphome docs]）
+- 添加 Repetier-Server 组件（[@MTrab] - [#21658]）（[repetier docs]）（新集成）
+- Cloud：用于管理 Google 助手实体配置的 WebSocket API（[@balloob] - [#24153]）（[cloud docs]）（[google_assistant docs]）
+- 修复在 play 中使用 mobile_app 目标调用 notify.notify 的问题。修复 #24064（[@robbiet480] - [#24156]）（[mobile_app docs]）
+- 移除未使用的 Sonos 开/关方法（[@amelchio] - [#24174]）（[sonos docs]）
+- 恢复向 DSMR 传递 loop（[@balloob] - [#24127]）（[dsmr docs]）
+- Trådfri 组件使用新的 zeroconf 发现（[@Kane610] - [#24041]）（[discovery docs]）（[tradfri docs]）
+- 将 Homekit controller 组件迁移为使用 zeroconf 发现（[@Kane610] - [#24042]）（[discovery docs]）（[homekit_controller docs]）
+- 将 Zeroconf 回退到之前使用的库（[@Kane610] - [#24139]）（[zeroconf docs]）
+- 弃用 Python 3.5.3（[@balloob] - [#24177]）（破坏性变更）
+- 在发现中保留集成（[@Kane610] - [#24179]）（[discovery docs]）
+- 避免不可用的 Sonos 设备导致的缓慢更新（[@amelchio] - [#24180]）（[sonos docs]）
+- 支持 Hass.io wheels / docker 环境（[@pvizeli] - [#24175]）
+- 从初始配置中移除 discovery（[@balloob] - [#24183]）
+- 修复重复发现的 homekit 设备（[@Jc2k] - [#24178]）（[homekit_controller docs]）
+- 为 LCN 组件添加服务调用（[@alengwenus] - [#24105]）（[lcn docs]）
+- 更新 azure-pipelines.yml 以检查版本（[@pvizeli] - [#24194]）
+- 动态面板（[@balloob] - [#24184]）（破坏性变更）（测试版修复）
+- 修复 ESPHome 已存在时的发现（[@OttoWinter] - [#24187]）（[esphome docs]）（测试版修复）
+- homekit_controller 不再因瞬时网络错误导致加密失败而记录日志，因为它会自动恢复（[@Jc2k] - [#24193]）（[homekit_controller docs]）（测试版修复）
+- 更新 hass-nabucasa（[@balloob] - [#24197]）（[cloud docs]）（测试版修复）
+- 修复配置条目无效时的 ESPHome 配置流程（[@OttoWinter] - [#24213]）（[esphome docs]）
+- 升级 oauthlib 版本（[@therve] - [#24111]）（[fitbit docs]）（测试版修复）
+- 允许通过 zeroconf/ssdp 发现发现流程（[@balloob] - [#24199]）（测试版修复）
+- 在事件循环内实例化锁（[@balloob] - [#24203]）（测试版修复）
+- 改进错误处理（[@balloob] - [#24204]）（[ssdp docs]）（测试版修复）
+- Axis - 处理 Vapix 错误消息（[@Kane610] - [#24215]）（[axis docs]）（测试版修复）
+- ingress 本身不跟随重定向（[@pvizeli] - [#24218]）（[hassio docs]）（测试版修复）
+- 使用资源进行索引路由。（[@balloob] - [#24223]）（[frontend docs]）（测试版修复）
+- 为清单添加 homekit 发现支持（[@balloob] - [#24225]）（[lifx docs]）（[zeroconf docs]）（测试版修复）
+- 记录 HomeKit 型号（[@balloob] - [#24229]）（[homekit_controller docs]）（测试版修复）
+- 不允许每个已发现的 Axis 设备有多个配置流程（[@Kane610] - [#24230]）（[axis docs]）（测试版修复）
+- 为 GPSLogger 添加 device_info 和 unique_id（[@balloob] - [#24231]）（[gpslogger docs]）（测试版修复）
+- GeoFency 唯一 ID 和设备信息（[@balloob] - [#24232]）（[geofency docs]）（测试版修复）
+- 为 tplink 设备跟踪器添加弃用警告（[@rytilahti] - [#24236]）（[tplink docs]）（破坏性变更）（测试版修复）
+- 移动应用使用设备跟踪器配置条目（[@balloob] - [#24238]）（[mobile_app docs]）（测试版修复）（新平台）
+- PIP 安装不使用缓存目录（[@balloob] - [#24233]）（测试版修复）
+- 为 OwnTracks 设备跟踪器添加状态恢复（[@balloob] - [#24256]）（[owntracks docs]）（测试版修复）
+- 移动应用设备跟踪器恢复状态（[@balloob] - [#24266]）（[mobile_app docs]）（测试版修复）
+- 为 Geofency 添加状态恢复（[@balloob] - [#24268]）（[geofency docs]）（测试版修复）
+- deCONZ 迁移到 SSDP 发现（[@Kane610] - [#24252]）（[deconz docs]）（[hue docs]）（[ssdp docs]）（测试版修复）
+- 为 Google 智能家居温控器设备添加温度传感器支持（[@piitaya] - [#24264]）（[google_assistant docs]）（测试版修复）
+- 将 aioesphomeapi 升级到 2.1.0（[@OttoWinter] - [#24278]）（[esphome docs]）（测试版修复）
+- 修复索引视图的 CORS（[@balloob] - [#24283]）（[http docs]）（测试版修复）
+- 在 Docker 上时移除配置中的 deps 文件夹（[@balloob] - [#24284]）（测试版修复）
+- 防范 Mobile App/OwnTracks 中的错误状态（[@balloob] - [#24292]）（[mobile_app docs]）（[owntracks docs]）（测试版修复）
+- 为 pip 安装创建进度文件（[@pvizeli] - [#24297]）（测试版修复）
+- 并行运行 SSDP 发现（[@balloob] - [#24299]）（[ssdp docs]）（测试版修复）
+- 将 Zeroconf 升级到 0.23（[@balloob] - [#24300]）（[zeroconf docs]）（测试版修复）
+- address 已被弃用，改用 addresses（[@Kane610] - [#24302]）（[zeroconf docs]）（测试版修复）
+- 修复 OwnTracks 竞态条件（[@balloob] - [#24303]）（[owntracks docs]）（测试版修复）
 
 [#21225]: https://github.com/home-assistant/home-assistant/pull/21225
 [#21658]: https://github.com/home-assistant/home-assistant/pull/21658

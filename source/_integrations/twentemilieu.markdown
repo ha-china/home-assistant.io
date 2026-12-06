@@ -1,60 +1,60 @@
 ---
-description: Instructions on how to integrate Twente Milieu with Home Assistant.
+description: 将 Twente Milieu 集成到 Home Assistant 的说明。
 ha_release: 0.97
 ha_domain: twentemilieu
 ---
 
-The **Twente Milieu** {% term integration %} enables you to monitor the upcoming waste collection schedules provided by [Twente Milieu](https://www.twentemilieu.nl/), a waste collection company serving municipalities in the Twente region of the Netherlands, including Enschede, Hengelo, Almelo, Borne, Hof van Twente, Oldenzaal, and Losser. This integration helps you stay informed about the next pickup dates for different types of waste (like organic, paper, plastic, and non-recyclable), ensuring you never miss a collection day.
+**Twente Milieu** {% term integration %} 集成让您可以监控由 [Twente Milieu](https://www.twentemilieu.nl/) 提供的即将到来的垃圾收集计划。Twente Milieu 是一家服务于荷兰特文特（Twente）地区各城市的垃圾收集公司，包括恩斯赫德（Enschede）、亨格洛（Hengelo）、阿尔梅洛（Almelo）、博尔讷（Borne）、霍夫范特文特（Hof van Twente）、奥尔登扎尔（Oldenzaal）和洛塞尔（Losser）。此集成帮助您随时了解不同类型垃圾（如有机垃圾、纸张、塑料和不可回收垃圾）的下一次收集日期，确保您不会错过任何收集日。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Postal code:
-  description: The postal code of the address, for example "7500AA".
+  description: 地址的邮政编码，例如 "7500AA"。
 House number:
-  description: The house number of the address.
+  description: 地址的门牌号。
 House letter/additional:
-  description: The house letter or additional information of the address, if applicable.
+  description: 地址的门牌字母或附加信息（如适用）。
 {% endconfiguration_basic %}
 
-## Use cases
+## 使用场景
 
-With the Twente Milieu integration, you can:
+通过 Twente Milieu 集成，您可以：
 
-- Monitor upcoming waste collection dates for different waste types
-- Create automations to remind you to put out your waste bins before collection day
-- View all your upcoming waste pickups in the calendar dashboard
-- See at a glance when your next waste collection is due
+- 监控不同垃圾类型即将到来的收集日期
+- 创建自动化，在收集日前提醒您把垃圾桶放出去
+- 在日历仪表盘中查看所有即将到来的垃圾收集
+- 一目了然地查看下一次垃圾收集的时间
 
-## Supported functionality
+## 支持的功能
 
-### Calendar
+### 日历
 
-The integration provides a {% term calendar %} entity that displays all upcoming waste collection dates from Twente Milieu. You can view this calendar in your {% my calendar title="Calendar dashboard" %}.
+该集成提供一个 {% term calendar %} 实体（entity），显示 Twente Milieu 所有即将到来的垃圾收集日期。您可以在 {% my calendar title="Calendar dashboard" %} 中查看此日历。
 
-### Sensors
+### 传感器
 
-This integration creates a sensor for the next collection date of each waste type:
+此集成为每种垃圾类型的下一次收集日期创建一个传感器：
 
-- **Organic waste pickup**: The next collection date for organic waste.
-- **Packages waste pickup**: The next collection date for packaging waste, such as plastic, metal, and drink cartons.
-- **Paper waste pickup**: The next collection date for paper and cardboard.
-- **Non-recyclable waste pickup**: The next collection date for non-recyclable waste.
-- **Christmas tree pickup**: The next collection date for Christmas trees, which only has a date during the seasonal collection period.
+- **有机垃圾收集**：有机垃圾的下一次收集日期。
+- **包装垃圾收集**：包装垃圾（如塑料、金属和饮料纸盒）的下一次收集日期。
+- **纸张垃圾收集**：纸张和纸板的下一次收集日期。
+- **不可回收垃圾收集**：不可回收垃圾的下一次收集日期。
+- **圣诞树收集**：圣诞树的下一次收集日期，仅在季节性收集期间才有日期。
 
-Each sensor shows the next scheduled date for its waste type, so you know when to put out which bin.
+每个传感器显示其对应垃圾类型的下一次计划收集日期，让您知道何时该放出哪个垃圾桶。
 
-## Data updates
+## 数据更新
 
-The integration updates its information by {% term polling %} the Twente Milieu service every hour. This ensures your waste collection schedule in Home Assistant stays current.
+该集成每小时通过 {% term polling %} Twente Milieu 服务来更新其信息。这确保您在 Home Assistant 中的垃圾收集计划保持最新。
 
-## Examples
+## 示例
 
-Below are practical examples of how you can use the Twente Milieu integration in your automations.
+以下是在自动化中使用 Twente Milieu 集成的实用示例。
 
-### Send notification the evening before the garbage pickup day
+### 在垃圾收集日前一晚发送通知
 
-This example sends a notification to your mobile device the evening before collection day, ensuring you remember to put out the correct bin.
+此示例在收集日前一晚向您的移动设备发送通知，确保您记得放出正确的垃圾桶。
 
 ```yaml
 automation:
@@ -77,9 +77,9 @@ automation:
             day. Don't forget to put out the bin!
 ```
 
-### Send notification at the end of day to bring in the empty bin
+### 在当天结束时发送通知以收回空垃圾桶
 
-This example sends a notification to remind you to bring the empty bin back in after collection.
+此示例发送通知，提醒您在收集完成后将空垃圾桶收回。
 
 ```yaml
 automation:
@@ -102,16 +102,16 @@ automation:
             bring in your empty bin!
 ```
 
-## Known limitations
+## 已知限制
 
-- Home Assistant currently doesn't support translating calendar items. Therefore, waste collection events in the calendar will always be displayed in English, regardless of your language settings.
+- Home Assistant 目前不支持翻译日历条目。因此，无论您的语言设置如何，日历中的垃圾收集事件将始终以英文显示。
 
-## Troubleshooting
+## 故障排除
 
-There are no commonly known issues with this integration.
+此集成没有常见的已知问题。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No additional steps are required.
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,40 +1,40 @@
 ---
-description: Instructions on how to integrate Vodafone Station routers into Home Assistant.
+description: 将 Vodafone Station 路由器集成到 Home Assistant 的说明。
 ha_release: 2023.9
 ha_domain: vodafone_station
 ---
 
-The **Vodafone Station** {% term integration %} allows you to control your [Vodafone Station](https://www.vodafone.it/privati/area-supporto/assistenza-dispositivi/vodafone-station.html) based router.
+**Vodafone Station** {% term integration %} 集成允许你控制基于 [Vodafone Station](https://www.vodafone.it/privati/area-supporto/assistenza-dispositivi/vodafone-station.html) 的路由器。
 
-The integration provides information about your internet connection and the connected devices.
+该集成提供有关你的互联网连接和已连接设备的信息。
 
-## Supported devices
+## 支持的设备
 
-The integration supports models from the following brands: Sercomm, Technicolor, UltraHub.
+该集成支持以下品牌的产品：Sercomm、Technicolor、UltraHub。
 
-### Tested models
+### 已测试的型号
 
-This {% term integration %} was tested against the following models:
+此 {% term integration %} 集成已在以下型号上测试：
 
-Homeware (custom OpenWrt):
+Homeware（定制 OpenWrt）：
 
-- Vodafone Ultra Hub Pro II (DGM4980VDF) - United Kingdom
-- Vodafone Vox30 WiFi Hub (THG3000) - United Kingdom
+- Vodafone Ultra Hub Pro II (DGM4980VDF) - 英国
+- Vodafone Vox30 WiFi Hub (THG3000) - 英国
 
-Sercomm:
+Sercomm：
 
-- Vodafone Power Station (SHG3000) - Italy
-- Vodafone Power Station WiFi 6 (SHG3060) - Italy
-- Vodafone WiFi 6 Station (RHG3006) - Italy
-- Vodafone Gigabox (SHG3000) - Ireland (supplied by [Vodafone Ireland](https://deviceguides.vodafone.ie/vodafone/gigabox-windows-10/))
-- Vodafone H300S - Greece
+- Vodafone Power Station (SHG3000) - 意大利
+- Vodafone Power Station WiFi 6 (SHG3060) - 意大利
+- Vodafone WiFi 6 Station (RHG3006) - 意大利
+- Vodafone Gigabox (SHG3000) - 爱尔兰（由 [Vodafone Ireland](https://deviceguides.vodafone.ie/vodafone/gigabox-windows-10/) 提供）
+- Vodafone H300S - 希腊
 
-Technicolor:
+Technicolor：
 
-- Vodafone Power Station (THG3000) - Germany
-- Vodafone WiFi 6 Station (CGA6444VF) - Germany
+- Vodafone Power Station (THG3000) - 德国
+- Vodafone WiFi 6 Station (CGA6444VF) - 德国
 
-UltraHub:
+UltraHub：
 
 - Vodafone Ultra Hub 7 Fibre - FG4278VF
 
@@ -42,33 +42,33 @@ UltraHub:
 
 {% configuration_basic %}
   host:
-    description: The IP address of the Vodafone Station router.
+    description: Vodafone Station 路由器的 IP 地址。
   username:
-    description: The username of the Vodafone Station router.
+    description: Vodafone Station 路由器的用户名。
   password:
-    description: The password of the Vodafone Station router.
+    description: Vodafone Station 路由器的密码。
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
   consider home:
-    description: Number of seconds that must elapse before considering a disconnected device "not at home".
+    description: 在将已断开连接的设备视为“不在家”之前需要经过的秒数。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-There is support for the following platform types within Home Assistant:
+Home Assistant 中支持以下平台类型：
 
-- **Button** - restart router, dsl/fiber/internet key connections.
-- **Device tracker** - presence detection by looking at connected devices.
-- **Image** - generate QR code for Guest Wi-Fi.
-- **Sensor** - external IP address, uptime, firmware, resources and network monitors.
-- **Switch** - enable/disable main and guest Wi-Fi.
+- **按钮（Button）** - 重启路由器、DSL/光纤/上网卡连接。
+- **设备追踪器（Device tracker）** - 通过查看已连接的设备进行在场检测。
+- **图像（Image）** - 为访客 Wi-Fi 生成二维码。
+- **传感器（Sensor）** - 外部 IP 地址、运行时间、固件、资源和网络监控。
+- **开关（Switch）** - 启用/禁用主 Wi-Fi 和访客 Wi-Fi。
 
-## Examples
+## 示例
 
-### Automation: reconnect / get new IP every night
+### 自动化：每晚重新连接 / 获取新 IP
 
 ```yaml
 automation:
@@ -82,7 +82,7 @@ automation:
         entity_id: button.vodafone_station_xxxx_reconnect_fiber
 ```
 
-### Automation: notify connected device not home
+### 自动化：通知已连接设备不在家
 
 ```yaml
 automation:
@@ -99,7 +99,7 @@ automation:
         message: "TV lost network connection"
 ```
 
-### Automation: notify router CPU usage too high
+### 自动化：通知路由器 CPU 使用率过高
 
 ```yaml
 automation:
@@ -116,34 +116,34 @@ automation:
         message: "Router CPU above 80%."
 ```
 
-## Data updates
+## 数据更新
 
-This integration {% term polling polls %} data from the device every 30 seconds by default.
+此集成默认每 30 秒从设备{% term polling 轮询 %}一次数据。
 
-## Additional info
+## 其他信息
 
-### Device tracker
+### 设备追踪器
 
-**Note**: If you don't want to automatically track newly detected devices, disable the {% term integration %} system option `Enable new added entities`.
+**注意**：如果你不想自动追踪新检测到的设备，请禁用 {% term integration %} 集成系统选项 `Enable new added entities`。
 
-## Troubleshooting
+## 故障排除
 
-### Can’t set up the device
+### 无法设置设备
 
-#### Symptom: "User already logged-in"
+#### 症状：“User already logged-in”
 
-When trying to set up the integration, the form shows the message "User already logged-in".
+在尝试设置集成时，表单显示消息“User already logged-in”。
 
-##### Description
+##### 描述
 
-This means that there is already a logged session to the Vodafone Station router.
+这意味着已经存在一个登录到 Vodafone Station 路由器的会话。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, log out from all active sessions, or, if the session was abruptly closed, wait for the router timeout (usually 60 seconds).
+要解决此问题，请从所有活动会话中注销，或者，如果会话被突然关闭，请等待路由器超时（通常为 60 秒）。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

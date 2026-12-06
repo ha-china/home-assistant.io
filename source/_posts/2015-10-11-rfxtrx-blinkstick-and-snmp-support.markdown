@@ -1,8 +1,8 @@
 ---
-title: "0.7.5: Blinkstick, SNMP, Telegram"
-description: "Home Assistant 0.7.5 has been released with support for RFXtrx, Blinkstick, SNMP and Telegram."
+title: "0.7.5：Blinkstick、SNMP、Telegram"
+description: "Home Assistant 0.7.5 已发布，新增对 RFXtrx、Blinkstick、SNMP 和 Telegram 的支持。"
 date: 2015-10-11 10:10:00 -0700
-date_formatted: "October 11, 2015"
+date_formatted: "2015年10月11日"
 author: Paulus Schoutsen
 author_twitter: balloob
 categories:
@@ -10,19 +10,19 @@ categories:
 - Core
 ---
 
-We discovered two issues annoying enough to warrant the release of 0.7.5:
+我们发现两个足够烦人的问题，因此值得发布 0.7.5：
 
-- Home Assistant package did not include the CloudMQTT certificate.
-- A bug in the core caused issues when some platforms are loaded twice.
+- Home Assistant 软件包未包含 CloudMQTT 证书。
+- 核心中的一个缺陷会在某些平台被加载两次时引发问题。
 
-This release also includes some new platforms (because they keep coming!):
+本次发布还包含一些新平台（因为它们源源不断地出现！）：
 
 <img src='/images/supported_brands/blinkstick.png' style='border:none; box-shadow: none; float: right;' height='50' /><img src='https://brands.home-assistant.io/rfxtrx/logo.png' style='border:none; box-shadow: none; float: right; clear: right;' height='50' /><img src='/images/supported_brands/telegram.png' style='border:none; box-shadow: none; float: right; clear: right;' height='50' />
 
- - Light: [blinkstick platform](/integrations/blinksticklight) added ([@alanbowman](https://github.com/alanbowman))
- - Device Tracker: [SNMP platform](/integrations/snmp) added ([@tomduijf](https://github.com/tomduijf))
- - Light: [rfxtrx platform](/integrations/rfxtrx#lights) added ([@badele](https://github.com/badele))
- - Switch: [rfxtrx platform](/integrations/rfxtrx#switches) added ([@badele](https://github.com/badele))
- - Notify: [telegram platform](/integrations/telegram) added ([@fabaff](https://github.com/fabaff))
+ - 灯光：新增 [blinkstick 平台](/integrations/blinksticklight)（[@alanbowman](https://github.com/alanbowman)）
+ - 设备追踪器：新增 [SNMP 平台](/integrations/snmp)（[@tomduijf](https://github.com/tomduijf)）
+ - 灯光：新增 [rfxtrx 平台](/integrations/rfxtrx#lights)（[@badele](https://github.com/badele)）
+ - 开关：新增 [rfxtrx 平台](/integrations/rfxtrx#switches)（[@badele](https://github.com/badele)）
+ - 通知：新增 [telegram 平台](/integrations/telegram)（[@fabaff](https://github.com/fabaff)）
 
-Also, the media player was extended by [@maddox](https://github.com/maddox) to support the play media command. This has been implemented for the [iTunes platform](/integrations/itunes).
+此外，[@maddox](https://github.com/maddox) 扩展了媒体播放器，使其支持播放媒体命令。该功能已在 [iTunes 平台](/integrations/itunes)中实现。

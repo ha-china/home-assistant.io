@@ -8,92 +8,90 @@ author: Daniel Shokouhi
 categories: Release-Notes
 og_image: /images/blog/2022-02-android/Companion.png
 ---
+![Companion 截图](/images/blog/2022-02-android/Companion.png)
 
+大家好！又到了 Android 新版本发布的时候，我们非常高兴能推出这个版本。本次更新为应用的所有版本带来了大量改动，包括 Wear OS 和 Quest 设备。
 
-![Screenshot of Companion](/images/blog/2022-02-android/Companion.png)
+## 不向后兼容的更改
 
-Hey Everyone! It's time for the next Android release and we are really excited to get this one out. Lots of changes for all versions of the app, including Wear OS and Quest devices.
+本月是一个相当大的版本，包含许多改动。其中一些改动在您更新应用后就会立刻显现，所以我们先来介绍这些。
 
-## Backward-incompatible changes
+### 本地推送通知
 
-We have a pretty big release this month with a lot of changes going on. Some of these changes are noticeable as soon as you update the app, so let's cover those first.
-
-### Local Push Notifications
-
-The first major change that we want to cover is for [Local Push Notifications]. Before this release, all notifications were routed via Google. Now notifications can be delivered directly from your Home Assistant server if you have remote access set up. These notifications do not count towards the rate limit and are shown on the device immediately, every time.
+我们要介绍的第一项重大改动是[本地推送通知]。在此版本之前，所有通知都通过 Google 路由。现在，如果您设置了远程访问，通知可以直接从您的 Home Assistant 服务器发送。这些通知不计入速率限制，并且每次都会立即显示在设备上。
 
 <!--more-->
 
-So what's the breaking change? The app needs to establish and maintain a constant connection to your Home Assistant server with WebSockets. In order to do this, we have to create a persistent notification and this can be upsetting to some users.
+那么破坏性的改动是什么呢？应用需要通过 WebSocket 与您的 Home Assistant 服务器建立并保持持续连接。为此，我们必须创建一个常驻通知，这可能会让一些用户感到不适。
 
-A persistent notification lets Android know the app has important ongoing tasks where we do not want the background process stopped. The purpose of this notification is identical to our Sensor Worker, which allows the app to continue sending sensor updates while in the background. Just like Sensor Worker, our WebSockets notification also has its own notification channel to allow you to customize the appearance. You are free to minimize (or silence) this notification to hide the icon from appearing in your status bar.
+常驻通知让 Android 知道应用有重要的持续运行任务，我们不希望后台进程被停止。这个通知的用途与我们的 Sensor Worker 完全相同，后者允许应用在后台继续发送传感器更新。与 Sensor Worker 一样，我们的 WebSocket 通知也有自己的通知渠道，让您可以自定义其外观。您可以随意最小化（或静音）此通知，以隐藏状态栏中的图标。
 
-You may also decide to turn off the channel. While there is nothing preventing you from turning it off, if you run into connection issues you will be asked to turn the channel back on.
+您也可以决定关闭该渠道。虽然没有任何东西阻止您关闭它，但如果您遇到连接问题，系统会要求您重新开启该渠道。
 
-![Screenshot of websocket settings](/images/blog/2022-02-android/websocket_setting.png)
+![WebSocket 设置截图](/images/blog/2022-02-android/websocket_setting.png)
 
-The persistent notification will contain an actionable button taking you directly to the settings page. From here you can adjust the persistent connection behavior and modify the notification channel. The persistent notification will only be present when an active connection to your server is being maintained.
+常驻通知将包含一个可操作的按钮，可直接带您进入设置页面。在这里您可以调整持久连接的行为并修改通知渠道。只有在与服务器保持活动连接时，常驻通知才会存在。
 
-If you are on the [minimal version] of the app will have the default persistent connection set to "Always" as this is the only way the app can receive notifications from your server. If not, you will have the default setting "Never", where the app will continue to receive notifications from Firebase. If you are on the minimal version you will need to be on Home Assistant Core 2022.2 or later in order to use this feature.
+如果您使用的是应用的[精简版]，默认持久连接将设置为"始终"，因为这是应用从服务器接收通知的唯一方式。否则，默认设置为"从不"，应用将继续从 Firebase 接收通知。如果您使用的是精简版，则需要 Home Assistant Core 2022.2 或更高版本才能使用此功能。
 
-We have seen varying reports from users who either do not notice much of a change in terms of battery usage while others have noticed a big difference. Please feel free to adjust the settings based on your usage and desire for the feature. Some of us developers have opted to keep the option set to "Always" and do not notice much of a change in battery usage. Personally, I keep mine on "Always" and I have not had to change my daily charging habits to enjoy this feature, your experience may be different.
+我们收到了用户的不同反馈：有些人没有注意到电池使用方面有太大变化，而另一些人则注意到了明显的差异。请根据您的使用情况和对该功能的需求自由调整设置。我们的一些开发者选择将选项保持为"始终"，并且没有注意到电池使用有太大变化。就我个人而言，我将其保持为"始终"，并且无需改变我的日常充电习惯就能享受此功能，您的体验可能会有所不同。
 
-A big thank you to [JBassett] for kicking off this feature and working hard to solve all the reported beta issues! Thank you to [jpelgrom], [SkechyWolf] and [dshokouhi] for helping out in finalizing the user experience.
+非常感谢 [JBassett] 发起这项功能，并努力解决所有报告的测试版问题！感谢 [jpelgrom]、[SkechyWolf] 和 [dshokouhi] 帮助完善用户体验。
 
-### Sensor Changes
+### 传感器更改
 
-The remaining backward-incompatible changes in this release are related to 2 sensors offered by all versions of the app.
+此版本中其余不向后兼容的更改与应用所有版本提供的 2 个传感器有关。
 
--  [Do Not Disturb Sensor] - No longer available on devices running Android 5 or lower. This sensor, which was previously offered to all supported Android versions, has been updated to use the official Android API instead of the undocumented one. The Android API is only available on devices running Android 6+. Older devices will no longer see this sensor in the Manage Sensors screen.
--  [Last Used App Sensor] - This sensor previously reported its state as the application label. We realized that this is not always unique, multiple apps can have the exact same name. The state has changed to report the package id which is guaranteed to be unique. The application name is now available as an attribute.
+-  [勿扰传感器] - 在运行 Android 5 或更低版本的设备上不再可用。该传感器此前提供给所有受支持的 Android 版本，现已更新为使用官方 Android API 而非未公开的 API。该 Android API 仅在运行 Android 6+ 的设备上可用。较旧的设备将不再在"管理传感器"界面中看到此传感器。
+-  [最近使用的应用传感器] - 此传感器之前以应用标签作为其状态。我们意识到这并不总是唯一的，多个应用可能具有完全相同的名称。状态已更改为报告保证唯一的包 ID。应用名称现在作为属性提供。
 
-## In-App Changelog
+## 应用内更新日志
 
-This next feature of the release is also going to be immediately noticeable upon updating as all users will be presented with a changelog once they open the app after an update. This changelog will only be shown after the app has received an update. Some users may only see this once a month while others may see it weekly based on the beta release schedule. The changelog is also accessible under Companion App.
+此版本的下一个功能在更新后也会立刻显现，因为所有用户在更新后打开应用时都会看到更新日志。此更新日志仅在应用收到更新后显示。根据测试版发布计划，有些用户可能每月只看到一次，而另一些用户可能每周都会看到。更新日志也可以在 Companion App 下访问。
 
-![Screenshot of changelog](/images/blog/2022-02-android/changelog.png)
+![更新日志截图](/images/blog/2022-02-android/changelog.png)
 
-The changelog prompt will be maintained by contributors of the app as we do not think it will be user friendly to show GitHub commit messages. This allows us to highlight the above backward-incompatible changes to all users so they no longer have surprises going forward. Thank you to [dshokouhi] for adding this feature.
+更新日志提示将由应用的贡献者维护，因为我们认为显示 GitHub 提交信息对用户并不友好。这使我们能够向所有用户突出上述不向后兼容的更改，让他们今后不再遇到意外。感谢 [dshokouhi] 添加此功能。
 
-## Wear OS Updates
+## Wear OS 更新
 
-The Wear OS app continues to grow with more features each release and this month we have some welcomed additions!
+Wear OS 应用在每个版本中都在不断增长更多功能，本月我们带来了一些受欢迎的新增内容！
 
--  Breaking Change: The Wear OS app has a breaking change this release to hide non-primary entities from the home screen. The entities will still be accessible if you add them as a [favorite] and also under the "All entities" screen. This change was done to match the behavior of the autogenerated dashboard of the Home Assistant frontend, thank you [jpelgrom].
--  A new tile was added by [leroyboerefijn] that allows you to render any template in the tile. You will need to use the phone app to setup the template tile as the Wear OS keyboard is missing some important keys that are required for templates. You can also set the refresh interval for the tile in settings as well.
+-  破坏性更改：本版本中 Wear OS 应用有一项破坏性更改，即从主屏幕隐藏非主要实体。如果您将它们添加为[收藏]，这些实体仍然可以访问，也可以在"所有实体"界面中找到。此更改是为了与 Home Assistant 前端自动生成的仪表盘的行为保持一致，感谢 [jpelgrom]。
+-  [leroyboerefijn] 添加了一个新的磁贴，允许您在磁贴中渲染任何模板。您需要使用手机应用来设置模板磁贴，因为 Wear OS 键盘缺少模板所需的一些重要按键。您还可以在设置中设置磁贴的刷新间隔。
 
-![Screenshot of template tile](/images/blog/2022-02-android/template_tile.png)
+![模板磁贴截图](/images/blog/2022-02-android/template_tile.png)
 
--  Multi-Factor Authentication is now supported when logging into the watch, thank you [jpelgrom]
--  Areas were added to allow you to view entities by the selected area, thank you [jpelgrom]
--  The shortcuts tile got an enhancement to show the entity friendly name around the icon. If you do not change your entity icons to custom ones you will want to enable this feature. Look in the settings screen to enable this feature, thank you [leroyboerefijn].
--  A new "Sign in on phone" button was added to the Wear OS login screen so you no longer have to enter those long passwords on a small screen. Thank you [jpelgrom]
+-  登录手表时现在支持多因素认证，感谢 [jpelgrom]
+-  添加了区域功能，允许您按所选区域查看实体，感谢 [jpelgrom]
+-  快捷方式磁贴得到了增强，可以在图标周围显示实体的友好名称。如果您没有将实体图标更改为自定义图标，您会想要启用此功能。请在设置界面中查找并启用此功能，感谢 [leroyboerefijn]。
+-  Wear OS 登录界面添加了一个新的"在手机上登录"按钮，这样您就不必在小屏幕上输入那些冗长的密码了。感谢 [jpelgrom]
 
-![Screenshot of sign in on phone](/images/blog/2022-02-android/sign_in_on_phone.png)
+![在手机上登录截图](/images/blog/2022-02-android/sign_in_on_phone.png)
 
--  `button`, `cover`, `fan` and `input_button` domains have been added to the Wear OS app by [jpelgrom]
+-  [jpelgrom] 为 Wear OS 应用添加了 `button`、`cover`、`fan` 和 `input_button` 域
 
-## Other Changes
+## 其他更改
 
--  A new [In Use sensor] for Quest devices was added by [SkechyWolf]. This new sensor turns on only when the headset is worn by the user. It is a bit more precise than using the interactive sensor, which was previously mentioned for this use case.
--  [Device controls] were updated to add support for `button` and `input_button` domains. The `climate` domain was enhanced for supported HVAC modes and proper temperature increments. The More Info pop-up, when a tile is long pressed, is now more reliable. Thanks for these improvements [jpelgrom].
--  [dshokouhi] and [jpelgrom] worked together to remove additional Google Service dependencies from the minimal version
--  A new settings page was added by [dshokouhi] to allow users to easily find Notification Channel settings for the app
--  The Manage Widgets page was updated by [dshokouhi] and [jpelgrom] to have a new design based on Jetpack Compose. It is also now possible to add widgets from the settings page to your home screen, if the device supports it.
+-  [SkechyWolf] 为 Quest 设备添加了一个新的[使用中传感器]。这个新传感器仅在用户佩戴头显时才会开启。它比之前针对此用例提到的交互式传感器更精确一些。
+-  [设备控制]已更新，添加了对 `button` 和 `input_button` 域的支持。`climate` 域针对支持的 HVAC 模式和正确的温度增量进行了增强。长按磁贴时弹出的"更多信息"弹窗现在更加可靠。感谢 [jpelgrom] 的这些改进。
+-  [dshokouhi] 和 [jpelgrom] 合作从精简版中移除了更多 Google 服务依赖
+-  [dshokouhi] 添加了一个新的设置页面，让用户可以轻松找到应用的通知渠道设置
+-  [dshokouhi] 和 [jpelgrom] 更新了"管理小组件"页面，采用了基于 Jetpack Compose 的新设计。现在，如果设备支持，还可以从设置页面将小组件添加到主屏幕。
 
-![Screenshot of adding widgets](/images/blog/2022-02-android/add_widget.png)
+![添加小组件截图](/images/blog/2022-02-android/add_widget.png)
 
--  A notification command to [update sensors] was added by [dshokouhi]
--  The Manage Shortcuts and Manage Tiles pages had design updates based on Jetpack Compose by [dshokouhi]
--  Notification commands for `command_activity` and `command_broadcast_intent` were updated for more types of intent extras by [moritzgloeckl]
--  The [WiFi state sensor] now receives instant updates on devices that did not have instant updates before, thank you [dshokouhi]
--  [JBassett] has now made it possible to update the Google Play Store listing directly from GitHub
--  Downloading is now supported in the Home Assistant Frontend, thank you [jpelgrom]
--  `button` and `input_button` domain support was added to [quick settings] by [jpelgrom]
+-  [dshokouhi] 添加了一个用于[更新传感器]的通知命令
+-  [dshokouhi] 基于 Jetpack Compose 对"管理快捷方式"和"管理磁贴"页面进行了设计更新
+-  [moritzgloeckl] 更新了 `command_activity` 和 `command_broadcast_intent` 的通知命令，以支持更多类型的 intent extras
+-  [WiFi 状态传感器]现在可以在之前没有即时更新的设备上接收即时更新，感谢 [dshokouhi]
+-  [JBassett] 现在可以直接从 GitHub 更新 Google Play 商店列表
+-  Home Assistant 前端现在支持下载，感谢 [jpelgrom]
+-  [jpelgrom] 为[快速设置]添加了 `button` 和 `input_button` 域支持
 
-Special thank you to all other contributors who have helped in bug fixing and other various under the hood improvements to the code base. Thank you [NotWoods], [joostlek] and [chriss158]. As always please remember to add your feature requests and bugs to GitHub.
+特别感谢所有其他为修复错误以及对代码库进行各种底层改进做出贡献的人。感谢 [NotWoods]、[joostlek] 和 [chriss158]。一如既往，请记得在 GitHub 上提交您的功能请求和错误报告。
 
-## Changelog
+## 更新日志
 
 - 2022.2.0 - https://github.com/home-assistant/android/releases/tag/2022.2.0
 - 2022.2.1 - https://github.com/home-assistant/android/releases/tag/2022.2.1

@@ -11,40 +11,39 @@ categories:
 - Announcements
 og_image: /images/integrations/insteon/insteon-products.jpg
 ---
+_美国智能家居公司 Insteon 突然停止运营并关闭了其云服务。虽然 Insteon 产品可以在本地通信，但其应用和语音助手集成却不能。没有这些，用户将无法控制和配置他们的集线器，自动化也无法运行。_
 
-_The US smart home company Insteon abruptly went dark and turned off its cloud. While Insteon products talk locally, the app and voice assistant integrations do not. Without this, users are not able to control and configure their hub and automations don't run._
+如果您是受影响的 Insteon 用户之一，这篇文章就是为您准备的。
 
-If you're one of the impacted Insteon users, this post is for you.
+好消息是，Home Assistant 可以通过 Insteon 集线器或调制解调器与您的 Insteon 设备通信。您可以像往常一样配对新设备并设置链接。
 
-The good news is that Home Assistant is able to talk to your Insteon devices via the Insteon hub or modem. You will be able to pair new devices and set up links as you're used to.
-
-The other good news is that Home Assistant works 100% local. There is no cloud necessary for any part of it to function and no one can remotely shut it down.
+另一个好消息是，Home Assistant 100% 本地运行。它的任何功能都不需要云服务，也没有人可以远程关闭它。
 
 <p class='img'>
 <img src='/images/integrations/insteon/insteon-products.jpg' alt='Overview of supported Insteon modems & hubs'>
-Overview of supported Insteon modems & hubs
+支持的 Insteon 调制解调器和集线器概览
 </p>
 
-There are many different ways to run Home Assistant. The easiest and best way is to [buy a dedicated device to run Home Assistant](/blog/2022/04/16/device-to-run-home-assistant/). Alternatively, if you have a server at home and are familiar with the technology, you can try our [virtual machine](/installation/alternative#install-home-assistant-operating-system) or [Docker container](/installation/alternative#install-home-assistant-container) installations.
+运行 Home Assistant 有很多不同的方式。最简单且最佳的方式是[购买一台专用设备来运行 Home Assistant](/blog/2022/04/16/device-to-run-home-assistant/)。或者，如果您家里有服务器并且熟悉相关技术，可以尝试我们的[虚拟机](/installation/alternative#install-home-assistant-operating-system)或 [Docker 容器](/installation/alternative#install-home-assistant-container)安装方式。
 
-Once you have Home Assistant up and running, see [the documentation](https://www.home-assistant.io/integrations/insteon/) for the Insteon integration on how to set it up. It works with the [2413U] USB and [2412S] RS242 flavors of PLM and the [2448A7] USB stick. It has also been tested to work with the [2242] and [2245] Hubs.
+当您把 Home Assistant 运行起来之后，请参阅 Insteon 集成的[文档](https://www.home-assistant.io/integrations/insteon/)了解如何进行设置。它支持 [2413U] USB 和 [2412S] RS242 两种型号的 PLM，以及 [2448A7] USB 适配器。它还经过测试，可与 [2242] 和 [2245] 集线器配合使用。
 
-[Tom Harris](https://github.com/teharris1) leads the development of the Insteon integration in Home Assistant and he is putting the final touches on a new Insteon page for the Home Assistant interface. This page makes it easier to manage your Insteon network, just like you would have done via the Insteon application. It's expected to be available in 1-2 weeks.
+[Tom Harris](https://github.com/teharris1) 负责 Home Assistant 中 Insteon 集成的开发工作，他正在为 Home Assistant 界面的全新 Insteon 页面做最后的完善。这个页面让您可以像通过 Insteon 应用那样，更轻松地管理您的 Insteon 网络。预计将在 1-2 周内可用。
 
 <p class='img'>
 <img src='/images/blog/2022-04-for-insteon-users/insteon-panel-1.jpg' alt='Screenshot of the upcoming Insteon page'>
-Screenshot of the upcoming Insteon page
+即将推出的 Insteon 页面截图
 </p>
 
-Home Assistant is an open and friendly community which is happy to help new users. Join us on [Discord chat](/join-chat/) or on [our forums](https://www.home-assistant.io/join-chat/) if you get stuck.
+Home Assistant 是一个开放而友好的社区，乐于帮助新用户。如果遇到问题，欢迎加入 [Discord 聊天室](/join-chat/)或[我们的论坛](https://www.home-assistant.io/join-chat/)。
 
-If you're looking to connect with other Insteon users, we recommend the [/r/Insteon community on Reddit](https://www.reddit.com/r/insteon/).
+如果您想与其他 Insteon 用户交流，我们推荐 [Reddit 上的 /r/Insteon 社区](https://www.reddit.com/r/insteon/)。
 
-To stay up to date on the latest releases of Home Assistant, follow us in [Twitter](https://twitter.com/home_assistant), [Facebook](https://www.facebook.com/homeassistantio) or [subscribe to our newsletter](/newsletter/).
+要了解 Home Assistant 最新版本的动态，请在 [Twitter](https://twitter.com/home_assistant)、[Facebook](https://www.facebook.com/homeassistantio) 上关注我们，或[订阅我们的新闻通讯](/newsletter/)。
 
 <p class='img'>
 <img src='/images/blog/2022-04-for-insteon-users/insteon-panel-2.jpg' alt='Another screenshot of the upcoming Insteon page'>
-Another screenshot of the upcoming Insteon page
+即将推出的 Insteon 页面的另一张截图
 </p>
 
 [2413U]: https://www.insteon.com/powerlinc-modem-usb

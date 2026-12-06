@@ -8,57 +8,56 @@ author_twitter: pvizeli
 categories: Announcements
 og_image: /images/blog/2019-12-hassos-release-3/blogpost.png
 ---
+虽然比原定时间表稍晚一些，但我们很高兴地宣布，Hass.io 操作系统第 3 版：HassOS 已经发布。正好赶上圣诞节！
 
-A bit behind the original timeline, but we happy to announce, we've released version 3 of Hass.io Operating System: HassOS. Just in time for Christmas!
+TL;DR; 变更内容简要总结：
 
-TL;DR; A quick summary of the changes:
-
-- Official RPi4 support
+- 官方支持 RPi4
 - Linux LT 4.19
 - Buildroot LT 2019
-- USB-boot capabilities for the RPi3
-- SMS integrations with USB/GSM modem
-- Qemu Agent support
-- Optimized kernel for virtual appliances
-- Improved automatic disk expansion
-- Initial foundation for offloading the data partition
+- RPi3 的 USB 启动功能
+- 通过 USB/GSM 调制解调器实现 SMS 集成
+- Qemu Agent 支持
+- 针对虚拟设备优化了内核
+- 改进了自动磁盘扩展
+- 为数据分区卸载打下初步基础
 
 ## Raspberry Pi
 
-We now officially support the Raspberry Pi 4 on this stable version of HassOS! The Raspberry Pi 4 is a great and powerful device to get you started on Hass.io and Home Assistant.
+我们现在在这个 HassOS 稳定版本中正式支持 Raspberry Pi 4！Raspberry Pi 4 是一款出色且强大的设备，可以帮助您开始使用 Hass.io 和 Home Assistant。
 
-[@rbray89](https://github.com/rbray89) worked hard on this release to add the very often requested USB boot support! Please note, this is currently limited to RPi3 devices. Carefully read how the USB boot [works](https://github.com/home-assistant/hassos/blob/rel-3/Documentation/boards/raspberrypi.md#usb-boot) and be aware of the limited [supported hardware](https://community.home-assistant.io/t/hass-io-transfer-from-sd-card-to-ssd-or-usb/97452/19).
+[@rbray89](https://github.com/rbray89) 在这个版本中努力工作，添加了呼声很高的 USB 启动支持！请注意，目前仅限于 RPi3 设备。请仔细阅读 USB 启动的[工作原理](https://github.com/home-assistant/hassos/blob/rel-3/Documentation/boards/raspberrypi.md#usb-boot)，并了解[支持的硬件](https://community.home-assistant.io/t/hass-io-transfer-from-sd-card-to-ssd-or-usb/97452/19)有限。
 
-## Hypervisors / Running HassOS on a Virtual Machine
+## 虚拟机管理程序 / 在虚拟机上运行 HassOS
 
-The HassOS image for virtual appliances did get some useful updates as well. We have optimized the Linux kernel to support more virtual hardware.
+用于虚拟设备的 HassOS 镜像也得到了一些有用的更新。我们优化了 Linux 内核，以支持更多虚拟硬件。
 
-We have now included the QEMU Agent in HassOS. So if you are running on a Hypervisor that is QEMU based (e.g., Proxmox or Libvirt), you now have a lot more information in your Hypervisor control panel, proper shutdown support and improved support for backing up/snapshotting your virtual machine.
+我们现在已在 HassOS 中包含了 QEMU Agent。因此，如果您运行在基于 QEMU 的虚拟机管理程序上（例如 Proxmox 或 Libvirt），您现在可以在虚拟机管理程序控制面板中看到更多信息，支持正常关机，并改进了虚拟机备份/快照的支持。
 
-Finally, the automated disk expansion got some updates. So if you need more disk space in your virtual appliance, add it in your Hypervisor and HassOS automatically pick it up at the next boot.
+最后，自动磁盘扩展也得到了一些更新。因此，如果您的虚拟设备需要更多磁盘空间，只需在虚拟机管理程序中添加，HassOS 会在下次启动时自动识别。
 
-We want to emphasize that running Hass.io as a virtual machine is the **only** supported method to run Hass.io on a virtualized system. We've lately seen some funky tutorials on how to run Hass.io inside a container like Docker or LXC, which we **DO NOT** recommend, you will end up having issues.
+我们要强调的是，以虚拟机方式运行 Hass.io 是在虚拟化系统上运行 Hass.io 的**唯一**受支持方法。我们最近看到一些关于如何在 Docker 或 LXC 等容器中运行 Hass.io 的奇怪教程，我们**不**推荐这样做，您最终会遇到问题。
 
-## How to update to HassOS 3
+## 如何更新到 HassOS 3
 
-If you are already running HassOS, you have the full flavor of Hass.io, and thus, all the comfort it has to offer, making this upgrade a breeze!
+如果您已经在运行 HassOS，那么您就拥有完整的 Hass.io 体验，以及它所提供的所有便利，这次升级将轻而易举！
 
-To update via the user interface, go to the Home Assistant frontend, click on **Hass.io** in the sidebar to go into the Hass.io panel. Next, click on the System tab and press the **UPDATE** button in the "Host system" panel. In case the update isn't showing up yet, push the **RELOAD** button on the "Hass.io supervisor" box first, which makes your system look for updates instantly.
+要通过用户界面更新，请前往 Home Assistant 前端，点击侧边栏中的 **Hass.io** 进入 Hass.io 面板。接下来，点击 System 选项卡，然后在"Host system"面板中按下 **UPDATE** 按钮。如果更新尚未显示，请先点击"Hass.io supervisor"框上的 **RELOAD** 按钮，这会让您的系统立即查找更新。
 
-Another option is to use our powerful CLI, that is shipped with the SSH add-on. Run the following command to trigger the upgrade: `hassio os update --version 3.7`.
+另一种选择是使用我们强大的 CLI，它随 SSH 附加组件一起提供。运行以下命令来触发升级：`hassio os update --version 3.7`。
 
-## Update 2019-12-18
+## 2019-12-18 更新
 
-After some confusion about the statement of supporting virtual environments and running Hass.io on top of a custom Linux; so let's clarify it.
+关于支持虚拟环境以及在自定义 Linux 上运行 Hass.io 的声明引起了一些困惑；让我们来澄清一下。
 
-The supported ways to run Hass.io are [documented here](/installation/)
+运行 Hass.io 的受支持方式[在此处记录](/installation/)
 
-This also includes running Hass.io on Linux using the [Generic Linux](https://github.com/home-assistant/hassio-installer) installer, which is a supported method.
+这也包括使用 [Generic Linux](https://github.com/home-assistant/hassio-installer) 安装程序在 Linux 上运行 Hass.io，这是一种受支持的方法。
 
-Hass.io runs partly on your local machine, but for most parts inside multiple containers. All installation types we list, respect this.
+Hass.io 部分运行在您的本地机器上，但大部分运行在多个容器中。我们列出的所有安装类型都遵循这一点。
 
-If you run VMWare, ProxMox or other virtualization environments, you can use the HassOS OVA/VMDK to run a virtual machine with. Or, if you like to use a Ubuntu VM, that will work with the supported generic Linux installer.
+如果您运行 VMWare、ProxMox 或其他虚拟化环境，可以使用 HassOS OVA/VMDK 来运行虚拟机。或者，如果您想使用 Ubuntu 虚拟机，也可以使用受支持的 generic Linux 安装程序。
 
-We **DO NOT** support any kind of LXC hacks like listed here: <https://github.com/whiskerz007/proxmox_hassio_lxc>. These setups try to put everything inside a **single** container, [which will cause you issues](https://community.home-assistant.io/t/hassio-installation-on-lxd-lxc-container-ubuntu-18-04/151543/2). Hass.io is not designed to run fully inside a containerized system, like LXC.
+我们**不**支持任何形式的 LXC 变通方法，例如此处列出的：<https://github.com/whiskerz007/proxmox_hassio_lxc>。这些设置试图将所有内容放入**单个**容器中，[这会给您带来问题](https://community.home-assistant.io/t/hassio-installation-on-lxd-lxc-container-ubuntu-18-04/151543/2)。Hass.io 并非设计为完全运行在像 LXC 这样的容器化系统中。
 
-We hope this clarifies our earlier statement.
+我们希望这能澄清我们之前的声明。

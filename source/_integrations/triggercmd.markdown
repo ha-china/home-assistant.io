@@ -1,24 +1,24 @@
 ---
-description: How to integrate TRIGGERcmd with Home Assistant.
+description: 如何将 TRIGGERcmd 与 Home Assistant 集成。
 ha_release: '2024.10'
 ha_domain: triggercmd
 ---
 
-The **TRIGGERcmd** {% term integration %} allows you to run commands on computers via [TRIGGERcmd](https://triggercmd.com/) with Home Assistant.
+**TRIGGERcmd** {% term integration %} 允许您通过 Home Assistant 在计算机上运行 [TRIGGERcmd](https://triggercmd.com/) 命令。
 
 
-## Prerequisites
+## 前提条件
 
-To use TRIGGERcmd, you need the following:
+要使用 TRIGGERcmd，您需要以下内容：
 
-- A [TRIGGERcmd account](https://www.triggercmd.com/user/auth/signup)
-- A computer with the TRIGGERcmd agent running on it
-- For instructions on installing and using TRIGGERcmd itself, refer to the [TRIGGERcmd Quick Start Guide](https://docs.triggercmd.com/#/./QuickStart).
-- After adding the TRIGGERcmd integration, you will be prompted for your **user token**. This can be found at the bottom of your TRIGGERcmd profile page or the instructions page.
+- 一个 [TRIGGERcmd 账户](https://www.triggercmd.com/user/auth/signup)
+- 一台运行着 TRIGGERcmd 代理程序的计算机
+- 有关安装和使用 TRIGGERcmd 本身的说明，请参阅 [TRIGGERcmd 快速入门指南](https://docs.triggercmd.com/#/./QuickStart)。
+- 添加 TRIGGERcmd 集成后，系统会提示您输入 **user token**（用户令牌）。您可以在 TRIGGERcmd 个人资料页面或说明页面的底部找到它。
 {% include integrations/config_flow.md %}
 
-## Using TRIGGERcmd with Home Assistant
+## 在 Home Assistant 中使用 TRIGGERcmd
 
-All of your TRIGGERcmd commands should show up as **switch** devices. You can change the rooms of your devices, or select **Finish** to leave them without rooms.
+您的所有 TRIGGERcmd 命令都应显示为 **switch**（开关）设备。您可以更改设备的房间，或者选择 **Finish**（完成）以将其保留为无房间状态。
 
-Using the switch will trigger the respective command. If you have **Allow parameters** enabled, your command will run with an "on" or "off" parameter, depending on whether you flip the switch in Home Assistant on or off.
+使用该开关将触发相应的命令。如果您启用了 **Allow parameters**（允许参数），则命令将带有 "on" 或 "off" 参数运行，具体取决于您在 Home Assistant 中将开关打开还是关闭。

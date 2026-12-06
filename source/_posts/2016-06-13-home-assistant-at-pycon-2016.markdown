@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant at PyCon 2016"
-description: "A wrap up of what our developers were up to during PyCon 2016."
+title: "Home Assistant 在 PyCon 2016"
+description: "回顾我们的开发者在 PyCon 2016 期间的活动。"
 date: 2016-06-13 01:06:00 +0000
 date_formatted: "June 13, 2016"
 author: Paulus Schoutsen
@@ -9,38 +9,38 @@ categories: Video
 og_image: /images/blog/2016-06-pycon/crew.jpg
 ---
 
-It's been already almost two weeks ago that a few of the Home Assistant developers headed towards Portland for [PyCon 2016] - the conference about everything Python. We were there to learn all the nifty tricks to make our code better but most of all, to talk Home Automation.
+距离几位 Home Assistant 开发者前往波特兰参加 [PyCon 2016]——这个关于 Python 一切的会议——已经快两周了。我们去那里是为了学习各种让代码更棒的巧妙技巧，但最重要的是，聊聊家庭自动化。
 
 <p class='img'>
   <img src='/images/blog/2016-06-pycon/crew.jpg' alt='Home Assistant developers' />
-  Couple of Home Assistant devs. Left to right: [Paulus (@balloob)], [Alex (@infamy)], [Ryan (@rmkraus)].
+  几位 Home Assistant 开发者。从左到右：[Paulus (@balloob)]、[Alex (@infamy)]、[Ryan (@rmkraus)]。
 </p>
 
-On Monday I (Paulus) gave a presentation about Home Assistant to an audience of over 400 people! It was a bit scary at first but after a couple of minutes it went all great including some great questions afterwards. Slides can be found [here][slides] and the talk is embedded right below:
+周一，我（Paulus）向超过 400 名观众做了一场关于 Home Assistant 的演讲！一开始有点紧张，但几分钟后一切都很顺利，之后还收到了一些很棒的问题。幻灯片可以在[这里][slides]找到，演讲视频就嵌在下面：
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/UhccJacWhdM" frameborder="0" allowfullscreen></iframe>
 </div>
 
-One of the things that really impressed me was the amount of people that approached us to tell how they love Home Assistant, how it has replaced their previous solution, how they enjoyed contributing to Home Assistant and how helpful our community is. It makes me proud of Home Assistant and especially our community.
+真正让我印象深刻的是，有很多人主动过来告诉我们他们多么喜欢 Home Assistant，它如何取代了他们之前的方案，他们多么享受为 Home Assistant 做贡献，以及我们的社区多么乐于助人。这让我为 Home Assistant、尤其是我们的社区感到自豪。
 
 <!--more-->
-PyCon has a few great concepts that I haven't seen at other conferences: open spaces and sprints. Open spaces give anyone the opportunity to get a room and host a session for an hour to talk about any topic. Sprints happen after the conference part of PyCon is over. For four days there are rooms available for participants to get together and hack on their favorite open source projects.
+PyCon 有几个我在其他会议上从未见过的很棒的概念：开放空间（open spaces）和冲刺（sprints）。开放空间让任何人都有机会预订一个房间，主持一小时的会议来讨论任何话题。冲刺则在 PyCon 会议部分结束后举行。在四天时间里，有房间供参与者聚在一起，为他们喜爱的开源项目进行开发。
 
-My talk had limited time for Q&A so open spaces offered a great opportunity to get all pending questions answered and connect with the commmunity. There was more interest after the first day so we ended up hosting another open space on the second day.
+我的演讲留给问答的时间有限，所以开放空间提供了一个绝佳的机会来解答所有悬而未决的问题，并与社区建立联系。第一天之后有更多人感兴趣，所以我们在第二天又主持了一场开放空间。
 
 <blockquote markdown="0" class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr"><a href="https://twitter.com/anschoen">@anschoen</a> <a href="https://twitter.com/home_assistant">@home_assistant</a> I&#39;m located in Detroit. I could facilitate a workshop. What are we talking (group, potential dates, etc)?</p>&mdash; Jonathan Baginski (@patchedsoul) <a href="https://twitter.com/jbags81/status/739057625636167680">June 4, 2016</a></blockquote>
 
-We've had such positive reception on our open spaces that [Jonathan Baginski][@patchedsoul] decided to repeat it online. We will be hosting a free online webinar [Home Assistant Support 101 - Getting around in Home Assistant][webinar] later this month. Make sure to RSVP.
+我们的开放空间反响如此热烈，以至于 [Jonathan Baginski][@patchedsoul] 决定在线上重现它。本月晚些时候，我们将主持一场免费的在线研讨会 [Home Assistant Support 101 - Getting around in Home Assistant][webinar]。请务必报名参加。
 
-After the conference part of PyCon was over we spent one extra day to host a Home Assistant sprint. This allowed us to help people get started with hacking on Home Assistant which lead to some great contributions.
+在 PyCon 会议部分结束后，我们多花了一天时间来举办 Home Assistant 冲刺活动。这让我们得以帮助人们入门 Home Assistant 的开发，并促成了一些很棒的贡献。
 
 <p class='img'>
   <img src='/images/blog/2016-06-pycon/sprint.jpg' alt='Home Assistant sprint group photo' />
-  Home Assistant sprint group photo.
+  Home Assistant 冲刺活动合影。
 </p>
 
-I've had a really great time at PyCon. It was awesome to meet everyone in person and I hope to see many of you next year!
+我在 PyCon 度过了一段非常美好的时光。能和大家当面见面真是太棒了，希望明年能见到你们中的许多人！
 
 [PyCon 2016]: https://us.pycon.org/2016/
 [Paulus (@balloob)]: https://github.com/balloob/

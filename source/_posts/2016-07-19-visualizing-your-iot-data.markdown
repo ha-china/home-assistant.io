@@ -1,6 +1,6 @@
 ---
-title: "Visualize your IoT data"
-description: "Export, process, and visualize your Home Assistant data."
+title: "可视化你的 IoT 数据"
+description: "导出、处理并可视化你的 Home Assistant 数据。"
 date: 2016-07-19 16:00:00 +0000
 date_formatted: "July 19, 2016"
 author: Fabian Affolter
@@ -11,19 +11,19 @@ og_image: /images/blog/2016-07-reporting/libreoffice-graph.png
 
 <img src='/images/blog/2016-07-reporting/mpl-sensor.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
 
-The [history component](/integrations/history/) is tracking everything that is going on within Home Assistant. This means that you have access to all stored information about your home. Our history is not a full-fledged graphical processing and visualization component as you may know from systems and network monitoring tools. The current limitation is that you only can select a day for a visual output of your information and not a period. Also, there is no possibility to drill down on a specific entity.
+[history 组件](/integrations/history/)会跟踪 Home Assistant 中发生的一切。这意味着你可以访问所有已存储的关于你家的信息。我们的历史记录并不像你在系统和网络监控工具中见到的那样，是一个功能完备的图形化处理和可视化组件。目前的限制是，你只能选择某一天来可视化输出你的信息，而不能选择一个时间段。此外，也无法深入查看某个特定实体。
 
-This blog post will show you ways to export data for reporting, visualization, or further analysis of automation rules.
+这篇博文将向你展示一些导出数据的方法，用于报告、可视化或对自动化规则进行进一步分析。
 
 <!--more-->
 
-In this blog post I use the temperature of the [Aare](https://en.wikipedia.org/wiki/Aare) river close to where I live as a show case. The temperatures were recorded with the [Swiss Hydrological Data sensor](/integrations/swiss_hydrological_data) and the name of the sensor is `sensor.aare`.
+在这篇博文中，我以我家附近的[Aare](https://en.wikipedia.org/wiki/Aare)河的水温作为示例。这些温度是通过[Swiss Hydrological Data 传感器](/integrations/swiss_hydrological_data)记录的，传感器的名称是 `sensor.aare`。
 
-The database is stored at `<path to config dir>/.homeassistant/home-assistant_v2.db` as [SQLite database](https://www.sqlite.org/index.html). In all examples we are going to use the path: `/home/ha/.homeassistant/home-assistant_v2.db`
+数据库以[SQLite 数据库](https://www.sqlite.org/index.html)的形式存储在 `<path to config dir>/.homeassistant/home-assistant_v2.db`。在所有示例中，我们将使用路径：`/home/ha/.homeassistant/home-assistant_v2.db`
 
-If you are just curious what's stored in your database then you can use the `sqlite3` command-line tool or a graphical one like [DB Browser for SQLite](https://sqlitebrowser.org/).
+如果你只是好奇数据库里存储了什么，可以使用 `sqlite3` 命令行工具，或者像[DB Browser for SQLite](https://sqlitebrowser.org/)这样的图形化工具。
 
-The table that is holding the states is called `states`. The `events` tables is responsible for storing the events which occurred. So, we will first check how many entries there are in the `states` table. `sqlite3` needs to know where the databases is located. To work with your database make sure that Home Assistant is not running or create a copy of the existing database. It's recommended to work with a copy.
+存储状态的表名为 `states`。`events` 表负责存储发生的事件。因此，我们先查看 `states` 表中有多少条记录。`sqlite3` 需要知道数据库的位置。要操作你的数据库，请确保 Home Assistant 没有在运行，或者创建现有数据库的副本。建议使用副本来操作。
 
 ```bash
 $ sqlite3 /home/ha/.homeassistant/home-assistant_v2.db
@@ -32,7 +32,7 @@ sqlite> SELECT count(*) FROM states;
 24659
 ```
 
-Let's have a look at a sample [SQL](https://en.wikipedia.org/wiki/SQL) query. This query will show all states in a period for the sensor `sensor.aare`.
+让我们看一个[SQL](https://en.wikipedia.org/wiki/SQL)查询示例。这个查询将显示传感器 `sensor.aare` 在某个时间段内的所有状态。
 
 ```sql
 SELECT state, last_changed FROM states
@@ -43,36 +43,36 @@ SELECT state, last_changed FROM states
     '2016-07-05 00:00:00.000000' AND '2016-07-07 00:00:00.000000';
 ```
 
-The SQL statement can be formed that it fits exactly what you need. This means that you can process the data in any way you want for further use. Often it makes sense to eliminate certain entries like `Unknown` or peaks.
+SQL 语句可以按照你的确切需求来编写。这意味着你可以以任何想要的方式处理数据以供进一步使用。通常，剔除某些条目（如 `Unknown` 或异常峰值）会很有意义。
 
-If the above query is executed in DB Browser for SQLite you would be able to save the sensor's graph as png.
+如果上述查询在 DB Browser for SQLite 中执行，你就可以将传感器的图表保存为 png 文件。
 
 <p class='img'>
   <img src='/images/blog/2016-07-reporting/db-browser.png' />
-  Visualization with DB Browser for SQLite
+  使用 DB Browser for SQLite 进行可视化
 </p>
 
-You may ask: Why not do this with LibreOffice Calc or another spreadsheet application? As most spreadsheet applications are not able to work directly with SQLite database we are going to export the data from the database to [CSV](https://en.wikipedia.org/wiki/Comma-separated_values).
+你可能会问：为什么不使用 LibreOffice Calc 或其他电子表格应用来做这件事呢？由于大多数电子表格应用无法直接操作 SQLite 数据库，我们将把数据从数据库导出为[CSV](https://en.wikipedia.org/wiki/Comma-separated_values)。
 
 ```bash
 sqlite3 -header -csv /home/ha/.homeassistant/home-assistant_v2.db "SELECT last_changed, state FROM states WHERE entity_id = 'sensor.aare' AND last_changed BETWEEN '2016-07-05 00:00:00.000000' AND '2016-07-07 00:00:00.000000';" > sensor.csv
 ```
 
-The ordering for the `SELECT` was changed to get the time stamps first and then the state. Now we can import the CSV file into the application of your choice, here it's LibreOffice Calc.
+`SELECT` 的排序被修改为先获取时间戳，再获取状态。现在我们可以将 CSV 文件导入到你选择的应用中，这里使用的是 LibreOffice Calc。
 
 <p class='img'>
   <img src='/images/blog/2016-07-reporting/libreoffice-import.png' />
-  Import of the CSV file
+  导入 CSV 文件
 </p>
 
-After the import a graph can be created over the existing data.
+导入之后，就可以基于现有数据创建图表了。
 
 <p class='img'>
   <img src='/images/blog/2016-07-reporting/libreoffice-graph.png' />
-  Graph in LibreOffice
+  LibreOffice 中的图表
 </p>
 
-You can also use [matplotlib](https://matplotlib.org/) to generate graphs as an alternative to a spreadsheet application. This is a powerful Python 2D plotting library. With the built-in support for SQLite in Python it will only take a couple lines of code to visualize your data.
+你也可以使用[matplotlib](https://matplotlib.org/)来生成图表，作为电子表格应用的替代方案。这是一个功能强大的 Python 2D 绘图库。借助 Python 内置的 SQLite 支持，只需几行代码即可将你的数据可视化。
 
 ```python
 import sqlite3
@@ -101,11 +101,11 @@ plt.xlabel('Time line')
 plt.savefig('sensor.png')
 ```
 
-Creating a connection to the database and executing a query is similar to the ways already seen. The return values from the query are split into two lists. The time stamps must be converted in an value which is accepted by matplotlib and then the graph is generated and saved as image.
+创建数据库连接并执行查询与前面看到的方法类似。查询的返回值被拆分为两个列表。时间戳必须转换为 matplotlib 可接受的值，然后生成图表并保存为图片。
 
 <p class='img'>
   <img src='/images/blog/2016-07-reporting/mpl-sensor.png' />
-  Sensor graph generated by matplotlib
+  由 matplotlib 生成的传感器图表
 </p>
 
-Most of the graphs are pretty ugly. So, further beautification will be needed. If you have created a nice report including some amazing graphs then the Home Assistant community would be grateful for sharing them in our [forum](https://community.home-assistant.io/).
+大多数图表都相当难看，因此还需要进一步美化。如果你制作了一份包含精美图表的漂亮报告，那么 Home Assistant 社区将非常感谢你在我们的[论坛](https://community.home-assistant.io/)中分享它们。

@@ -12,178 +12,143 @@ categories:
 - Core
 og_image: /images/blog/2020-01-0.104/components.png
 ---
-
 <a href='/integrations/#version/0.104'><img src='/images/blog/2020-01-0.104/components.png' style='border: 0;box-shadow: none;'></a>
 
-The first release of the new decade! Happy New Year!
+新十年的第一个版本！新年快乐！
 
-We are starting this new year with a packed release! So let us dive in!
+我们以一个内容丰富的版本开启新的一年！让我们开始吧！
 
-- [Improved entity handling on startup](/blog/2020/01/15/release-104/#improved-entity-handling-on-startup)
-- [Ignore discovered devices & services](/blog/2020/01/15/release-104/#ignore-discovered-devices--services)
-- [Reload all the input things & bye generated groups](/blog/2020/01/15/release-104/#reload-all-the-input-things--bye-generated-groups)
-- [Add a device to Lovelace](/blog/2020/01/15/release-104/#add-a-device-to-lovelace)
-- [Multi-select entity management](/blog/2020/01/15/release-104/#multi-select-entity-management)
-- [ZHA configuration panel improvements](/blog/2020/01/15/release-104/#zha-configuration-panel-improvements)
-- [Removing your Lovelace configuration](/blog/2020/01/15/release-104/#removing-your-lovelace-configuration)
-- [In other news](/blog/2020/01/15/release-104/#in-other-news)
-- [New Integrations](/blog/2020/01/15/release-104/#new-integrations)
-- [New Platforms](/blog/2020/01/15/release-104/#new-platforms)
-- [Backward-incompatible changes](/blog/2020/01/15/release-104/#backward-incompatible-changes)
-- [Beta Fixes](/blog/2020/01/15/release-104/#beta-fixes)
-- [All changes](/blog/2020/01/15/release-104/#all-changes)
+- [改进了启动时的实体处理](/blog/2020/01/15/release-104/#improved-entity-handling-on-startup)
+- [忽略已发现的设备与服务](/blog/2020/01/15/release-104/#ignore-discovered-devices--services)
+- [重新加载所有 input 辅助元素，告别自动生成的分组](/blog/2020/01/15/release-104/#reload-all-the-input-things--bye-generated-groups)
+- [将设备添加到 Lovelace](/blog/2020/01/15/release-104/#add-a-device-to-lovelace)
+- [多选实体管理](/blog/2020/01/15/release-104/#multi-select-entity-management)
+- [ZHA 配置面板改进](/blog/2020/01/15/release-104/#zha-configuration-panel-improvements)
+- [移除你的 Lovelace 配置](/blog/2020/01/15/release-104/#removing-your-lovelace-configuration)
+- [其他消息](/blog/2020/01/15/release-104/#in-other-news)
+- [新集成](/blog/2020/01/15/release-104/#new-integrations)
+- [新平台](/blog/2020/01/15/release-104/#new-platforms)
+- [向后不兼容的变更](/blog/2020/01/15/release-104/#backward-incompatible-changes)
+- [Beta 修复](/blog/2020/01/15/release-104/#beta-fixes)
+- [所有变更](/blog/2020/01/15/release-104/#all-changes)
 
-## Improved entity handling on startup
+## 改进了启动时的实体处理
 
-We are now restoring all entities, stored in the registry,
-on Home Assistant startup.
+我们现在会在 Home Assistant 启动时恢复存储在注册表中的所有实体。
 
-During the startup of Home Assistant, all your configured integrations are
-loaded. Each of those integrations results in one or more devices
-and entities. However, there was a catch!
+在 Home Assistant 启动期间，你配置的所有集成都会被加载。每个集成会产生一个或多个设备和实体。然而，这里有一个问题！
 
-The loading of some integrations could take a while, which caused some entities
-not to be available immediately. Sometimes, this affected multiple things, like
-missing devices in HomeKit/Google/Alexa or those big red boxes in our Lovelace
-UI. We are sure, at some point, we've all experienced that.
+某些集成的加载可能需要一段时间，这导致一些实体无法立即可用。有时，这会影响多个方面，比如 HomeKit/Google/Alexa 中缺失设备，或者 Lovelace 界面中那些大大的红色方框。我们确信，我们都曾在某个时刻经历过这种情况。
 
-As of this release, all these entities, if registered in our entity registry,
-will be restored as "unavailable". That allows other parts of our system to use
-them immediately, solving a lot of common issues during startup.
+从本版本开始，所有这些实体（如果已注册到我们的实体注册表中）都将以"不可用"状态恢复。这使得系统的其他部分可以立即使用它们，解决了启动期间的许多常见问题。
 
-These restored entities can be differentiated from normal "unavailable" entities
-by an additional state attribute added to those entities: "restored".
+这些恢复的实体可以通过一个额外的状态属性与普通的"不可用"实体区分开来："restored"。
 
 <p class='img'>
 <img src='/images/blog/2020-01-0.104/remove-entity.png' alt='Screenshot of a removing an unavailable entity'></a>
-Screenshot of a removing an unavailable entity.
+移除不可用实体的截图。
 </p>
 
-As a result, entities will no longer "disappear", so restored and unavailable
-entities are removable, as shown in the screenshot above. Please note that,
-if an integration provides an unavailable entity, the providing integration
-needs to be removed first, or else, those entities can not be deleted.
+因此，实体将不再"消失"，恢复的和不可用的实体都是可移除的，如上面的截图所示。请注意，如果某个集成提供了一个不可用的实体，则需要先移除提供该实体的集成，否则这些实体无法被删除。
 
-## Ignore discovered devices & services
+## 忽略已发现的设备与服务
 
-Got that one device that gets discovered over and over again?
+有那种被一遍又一遍重复发现的设备吗？
 
-It is now possible to ignore a specific discovered device with a single click!
+现在只需单击一下，就可以忽略特定的已发现设备！
 
 <p class='img'>
 <img src='/images/blog/2020-01-0.104/ignore-discovery.png' alt='Screenshot of a discovered Hue bridge'></a>
-Screenshot of a discovered Hue bridge.
+已发现的 Hue 桥接器的截图。
 </p>
 
-It requires the integration to be updated to support this. For this release,
-the Hue, Axis, deCONZ, WLED and HomeKit integrations are updated to support
-this new feature.
+这需要集成更新以支持此功能。在本版本中，Hue、Axis、deCONZ、WLED 和 HomeKit 集成已更新以支持这一新功能。
 
-## Reload all the input things & bye generated groups
+## 重新加载所有 input 辅助元素，告别自动生成的分组
 
-All [`input_*` integrations](/integrations/#search/input) now have a `reload`
-service to reload your YAML configuration for these integrations, without
-the need to restart Home Assistant.
+所有 [`input_*` 集成](/integrations/#search/input)现在都有一个 `reload` 服务，可以重新加载这些集成的 YAML 配置，而无需重启 Home Assistant。
 
-Furthermore, time to say bye-bye, to all generated entity groups
-(`group.all_*`). Chances are, you have never heard of those because they were
-hidden. However, if you rely on those groups for your automations, you
-need to adjust those automations.
-Check out the [backward-incompatible changes section](#backward-incompatible-changes) for more information.
+此外，是时候向所有自动生成的实体分组(`group.all_*`)说再见了。你可能从未听说过它们，因为它们是隐藏的。但是，如果你的自动化依赖于这些分组，则需要调整这些自动化。
+更多信息请查看[向后不兼容的变更部分](#backward-incompatible-changes)。
 
-## Add a device to Lovelace
+## 将设备添加到 Lovelace
 
-We added a button to the device page to add all entities of a device to Lovelace
-in a blip! Home Assistant suggests cards based on the type of entities the
-device provides so that you can add them to a view of your choice instantly.
+我们在设备页面添加了一个按钮，可以瞬间将设备的所有实体添加到 Lovelace！Home Assistant 会根据设备提供的实体类型建议卡片，让你可以立即将它们添加到所选的视图中。
 
-If you are using Lovelace in YAML mode, you still can use this new feature. The
-generated YAML can be copied and pasted into your configuration file.
+如果你以 YAML 模式使用 Lovelace，你仍然可以使用这个新功能。生成的 YAML 可以复制并粘贴到你的配置文件中。
 
 <p class='img'>
 <img src='/images/blog/2020-01-0.104/add-device-lovelace.png' alt='Screenshot of a card suggestion for a light device'></a>
-Screenshot of a card suggestion for a light device.
+灯具设备的卡片建议截图。
 </p>
 
-This same functionality is also added to the unused entities page of Lovelace.
+同样的功能也添加到了 Lovelace 的未使用实体页面。
 
-## Multi-select entity management
+## 多选实体管理
 
-Entity management has never been easier; It now allows for changing multiple
-entities at once. Select multiple entities and remove, enable or disable them
-with one click.
+实体管理从未如此简单；它现在允许一次更改多个实体。选择多个实体，然后一键移除、启用或禁用它们。
 
 <p class='img'>
 <img src='/images/blog/2020-01-0.104/entities-multi-select.png' alt='Screenshot of the entities configuration page with multi selection'></a>
-Screenshot of the entities configuration page with multi selection.
+支持多选的实体配置页面截图。
 </p>
 
-## ZHA configuration panel improvements
+## ZHA 配置面板改进
 
-[@dmulcahey][@dmulcahey] did a lot of work on the ZHA config panel this release.
+[@dmulcahey][@dmulcahey] 在本版本中对 ZHA 配置面板做了大量工作。
 
-The navigation for the ZHA configuration panel has been redesigned to provide
-a better user experience on mobile and desktop.
+ZHA 配置面板的导航经过重新设计，在移动端和桌面上都能提供更好的用户体验。
 
-As part of the redesign, full Zigbee group management has been added, allowing
-you to create and manage Zigbee groups right from the UI.
+作为重新设计的一部分，添加了完整的 Zigbee 分组管理功能，让你可以直接在界面中创建和管理 Zigbee 分组。
 
 <p class='img'>
 <img src='/images/blog/2020-01-0.104/zha-config-panel.png' alt='Screenshot of the ZHA configuration panel'></a>
-Screenshot of the ZHA configuration panel.
+ZHA 配置面板的截图。
 </p>
 
-In a future releases, the ability to bind devices directly to groups,
-will be added as well.
+在未来的版本中，还将添加将设备直接绑定到分组的功能。
 
-## Removing your Lovelace configuration
+## 移除你的 Lovelace 配置
 
-Want to start your Lovelace configuration from scratch? Or go back to the
-automatically generated Lovelace interface?
+想从头开始你的 Lovelace 配置？或者想回到自动生成的 Lovelace 界面？
 
-Now you can by clearing the Lovelace configuration in the raw configuration
-editor and saving it.
+现在你可以通过在原始配置编辑器中清空 Lovelace 配置并保存来实现。
 
 <p class='img'>
 <img src='/images/blog/2020-01-0.104/remove-lovelace-config.png' alt='Screenshot of the remove Lovelace confirmation dialog'></a>
-Screenshot of the remove Lovelace confirmation dialog.
+移除 Lovelace 确认对话框的截图。
 </p>
 
-## In other news
+## 其他消息
 
-### Meanwhile, HassOS 3.8 got released!
+### 与此同时，HassOS 3.8 发布了！
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">HassOS Release-3 build 8 (Stable) released today. Changelog: <a href="https://t.co/kXOXNPldJF">https://t.co/kXOXNPldJF</a> - Next we start the first 4.0 Beta builds include the N2 support and Linux LT 5.4</p>&mdash; Pascal Vizeli (@pvizeli) <a href="https://twitter.com/pvizeli/status/1216668319396368384?ref_src=twsrc%5Etfw">January 13, 2020</a>
 </blockquote>
 
-Besides the release of HassOS 3.8, the first beta version of HassOS 4.0 is
-now available as well. This beta release adds support for
-[Hardkernel's ODROID-N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram/)!
+除了 HassOS 3.8 的发布之外，HassOS 4.0 的第一个 beta 版本现在也可用了。这个 beta 版本增加了对 [Hardkernel 的 ODROID-N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram/) 的支持！
 
-The [ODROID-N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram/)
-is a great and powerful alternative for the Raspberry Pi.
+[ODROID-N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram/)
+是 Raspberry Pi 的一个出色且强大的替代品。
 
-### Custom now playing poster Lovelace card
+### 自定义正在播放海报 Lovelace 卡片
 
-Brad Crc made this [impressive demo](https://www.reddit.com/r/homeassistant/comments/e7wo0j/floor_plan_how_to_show_currently_playing_media/)
-of setting up a custom now playing poster card in Lovelace floor plans.
-This allows you to show currently playing media in your floor plan!
+Brad Crc 制作了一个[令人印象深刻的演示](https://www.reddit.com/r/homeassistant/comments/e7wo0j/floor_plan_how_to_show_currently_playing_media/)，展示了如何在 Lovelace 平面图中设置自定义的正在播放海报卡片。这让你可以在平面图中显示当前正在播放的媒体！
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1ZU4WMgwU6s" frameborder="0" allowfullscreen></iframe>
 </div>
 
-### Bas showing his Lovelace theme on his setup
+### Bas 在他的设备上展示他的 Lovelace 主题
 
-Bas Nijholt kept seeing his own theme popping up on Reddit, so he decided it was
-time for him to show off his Lovelace dashboard, featuring this lovely theme.
+Bas Nijholt 不断在 Reddit 上看到自己的主题出现，所以他决定是时候展示他的 Lovelace 仪表盘了，其中就包含这个漂亮的主题。
 
 <blockquote class="reddit-card"><a href="https://www.reddit.com/r/homeassistant/comments/enpeik/i_keep_seeing_my_own_theme_on_reddit_so_now_its/">I keep seeing my own theme on Reddit, so now it's my turn! [OC]</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
 <script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
-His theme is [publicly available on GitHub](https://github.com/basnijholt/lovelace-ios-dark-mode-theme/) and so is [his config](https://github.com/basnijholt/home-assistant-config).
+他的主题[在 GitHub 上公开可用](https://github.com/basnijholt/lovelace-ios-dark-mode-theme/)，[他的配置](https://github.com/basnijholt/home-assistant-config)也是如此。
 
-## New Integrations
+## 新集成
 
 - Add Elgato Key Light integration ([@frenck] - [#29592]) ([elgato docs]) (new-integration)
 - Add IntesisHome Climate Platform ([@jnimmo] - [#25364]) ([intesishome docs]) (new-integration)
@@ -198,7 +163,7 @@ His theme is [publicly available on GitHub](https://github.com/basnijholt/lovela
 - Add TMB sensor ([@alemuro] - [#27964]) ([tmb docs]) (new-integration)
 - Add Stookalert integration ([@fwestenberg] - [#30306]) ([stookalert docs]) (new-integration)
 
-## New Platforms
+## 新平台
 
 - Add battery sensor to iCloud ([@Quentame] - [#29818]) ([icloud docs]) (new-platform)
 - Add light support to Velbus integration ([@brefra] - [#30323]) ([velbus docs]) (new-platform)
@@ -206,18 +171,18 @@ His theme is [publicly available on GitHub](https://github.com/basnijholt/lovela
 - Add support for homekit air quality sensors ([@Jc2k] - [#30510]) ([homekit_controller docs]) (new-platform)
 - Add pilight dimmer as light component ([@Trekky12] - [#30107]) ([pilight docs]) (new-platform)
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant).
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或者加入我们的[聊天](https://discord.gg/home-assistant)。
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues).
-Make sure to fill in all fields of the issue template, that is helping us a lot!
+遇到了本版本引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。
+请确保填写问题模板中的所有字段，这对我们帮助很大！
 
 <!--more-->
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- __Default groups__ - Entity integrations will no longer automatically maintain the hidden groups with all of their entities. The following groups are no longer automatically created and maintained:
+- __默认分组__ - 实体集成将不再自动维护包含其所有实体的隐藏分组。以下分组不再自动创建和维护：
 
   - `group.all_automations`
   - `group.all_covers`
@@ -233,29 +198,29 @@ Make sure to fill in all fields of the issue template, that is helping us a lot!
   - `group.calendar`
   - `group.remember_the_milk_accounts`
 
-  The automation and script configuration panels are updated to show and manage all automations/scripts. If you want to show cards in your Lovelace UI with all entities for a single domain, use the auto-entities card. If you want to target all entities in a service call, use `all` as value for `entity_id`.
+  自动化和脚本配置面板已更新，可以显示和管理所有自动化/脚本。如果你想在 Lovelace 界面中显示包含某个域所有实体的卡片，请使用 auto-entities 卡片。如果你想在服务调用中定位所有实体，请使用 `all` 作为 `entity_id` 的值。
 
   ([@balloob] - [#23789]) ([automation docs]) ([calendar docs]) ([cover docs]) ([device_tracker docs]) ([fan docs]) ([light docs]) ([lock docs]) ([plant  docs]) ([remember_the_milk docs]) ([remote docs]) ([script docs]) ([switch docs]) ([vacuum docs]).
 
-- __Hue__ - Hue will no longer import existing authentication from disk. It has not written this authentication to disk since March 2018. The config option has been deprecated and will be removed in 0.106. ([@balloob] - [#30000]) ([hue docs])
+- __Hue__ - Hue 将不再从磁盘导入现有的身份验证。自 2018 年 3 月以来，它就没有将此身份验证写入磁盘了。该配置选项已被弃用，并将在 0.106 中移除。([@balloob] - [#30000]) ([hue docs])
 
-- __deCONZ__ - Due to changes to configuration handling, deCONZ groups will be assigned new identifiers in Home Assistant. As a result, deCONZ groups will be duplicated. Remove any group devices from the registry prior to upgrading or alternatively delete the obsolete entries after the upgrade to eliminate the duplicates. ([#30875]) ([deconz docs])
+- __deCONZ__ - 由于配置处理的变更，deCONZ 分组将在 Home Assistant 中被分配新的标识符。因此，deCONZ 分组将会重复。请在升级前从注册表中移除所有分组设备，或者在升级后删除过时的条目以消除重复。([#30875]) ([deconz docs])
 
-- __UPnP__ - UPnP/IGD units of measurement have been aligned with other integrations and common uses, they're now kB and kB/s instead of kbyte and kbyte/sec respectively. - ([@scop] - [#29552]) ([upnp docs])
+- __UPnP__ - UPnP/IGD 的计量单位已与其他集成和常见用法保持一致，现在分别是 kB 和 kB/s，而不是 kbyte 和 kbyte/sec。 - ([@scop] - [#29552]) ([upnp docs])
 
-- __Worx Landroid__ - The `worxlandroid` sensor has been changed to not return the hardcoded state values `manual-stop`, `charging`, `charging-complete`, `going-home`, `mowing`, instead use the states given from the Landroid to Home Assistant.
+- __Worx Landroid__ - `worxlandroid` 传感器已更改为不再返回硬编码的状态值 `manual-stop`、`charging`、`charging-complete`、`going-home`、`mowing`，而是使用 Landroid 提供给 Home Assistant 的状态。
 
-  This includes the state `idle`, which means that something is broken with the mower. You can use this as a notification to check the physical state of the mower.
+  其中包括状态 `idle`，这意味着割草机出了问题。你可以将其用作检查割草机物理状态的通知。
 
-  You need to update any automations that depend on the state of the sensor.
+  你需要更新任何依赖该传感器状态的自动化。
 
   ([@geraldhansen] - [#27453]) ([worxlandroid docs])
 
-- __Apple iCloud__ - The iCloud component is no longer part of the device tracker platform and is now an integration, which is configurable via the UI. The iCloud cookie folder moved from `[HA_dir]/icloud` to `[HA_dir]/.storage/icloud`.- ([@Quentame] - [#28968]) ([icloud docs])
+- __Apple iCloud__ - iCloud 组件不再是设备追踪平台的一部分，现在是一个集成，可以通过界面进行配置。iCloud cookie 文件夹已从 `[HA_dir]/icloud` 移至 `[HA_dir]/.storage/icloud`。- ([@Quentame] - [#28968]) ([icloud docs])
 
-- __Pi-hole__ - The default value for `host` is removed, and now must be specified manually. - ([@johnluetke] - [#27569]) ([pi_hole docs])
+- __Pi-hole__ - `host` 的默认值已被移除，现在必须手动指定。 - ([@johnluetke] - [#27569]) ([pi_hole docs])
 
-    Example configuration:
+    配置示例：
 
   ```yaml
   pi_hole:
@@ -264,9 +229,9 @@ Make sure to fill in all fields of the issue template, that is helping us a lot!
     - host: backup.pi.hole
   ```
 
-- __HERE Travel Time__ - HERE has deprecated the usage of `app_code` and new users can only generate an `api_key`. If you are already using HERE Travel Time, you have to follow the [migration guide](https://developer.here.com/documentation/authentication/dev_guide/topics/api-key-credentials.html) to retrieve the, now required, `api_key`. - ([@eifinger] - [#29966]) ([here_travel_time docs])
+- __HERE Travel Time__ - HERE 已弃用 `app_code` 的使用，新用户只能生成 `api_key`。如果你已经在使用 HERE Travel Time，你必须按照[迁移指南](https://developer.here.com/documentation/authentication/dev_guide/topics/api-key-credentials.html)获取现在必需的 `api_key`。 - ([@eifinger] - [#29966]) ([here_travel_time docs])
 
-    Example configuration:
+    配置示例：
 
   ```yaml
   sensor:
@@ -278,14 +243,14 @@ Make sure to fill in all fields of the issue template, that is helping us a lot!
       destination_longitude: "9.335892"
   ```
 
-- __ZHA__ - The default divisor for `active_power` has changed. Now, multiplier and divisor both default to 1 if the device does not support these attributes or when getting those attributes from the device fails. - ([@Adminiuga] - [#30130]) ([zha docs])
+- __ZHA__ - `active_power` 的默认除数已更改。现在，如果设备不支持这些属性，或者从设备获取这些属性失败，乘数和除数都默认为 1。 - ([@Adminiuga] - [#30130]) ([zha docs])
 
-- __Keba__ - The unique_ids of the entities have changed and are now more future proof. The default `name` and `entity_id` of the entities have also changed. You need to clear stale entries from the entity registry and update concerned automations and scripts. - ([@dannerph] - [#30125]) ([keba docs])
+- __Keba__ - 实体的 unique_id 已更改，现在更具前瞻性。实体的默认 `name` 和 `entity_id` 也已更改。你需要从实体注册表中清除过时的条目，并更新相关的自动化和脚本。 - ([@dannerph] - [#30125]) ([keba docs])
 
-- __Tesla__ - Config flow has been added for Tesla. Device tracker entity names have changed due to this. They now follow the naming convention of the rest of the Tesla entities. The `id` device tracker entity attribute was also removed because it is a duplicate of `trackr_id`. - ([@alandtse] - [#28744]) ([tesla docs])
-- __Huawei LTE__ - The Huawei LTE notify service name is now configurable. The default name for the Huawei LTE notify service has changed to `notify.huawei_lte` to avoid conflicts with other notify services. An option to provide a name for the service has also been added. - ([@scop] - [#30208]) ([huawei_lte docs])
+- __Tesla__ - Tesla 已添加配置流。因此，设备追踪实体名称已更改。它们现在遵循其余 Tesla 实体的命名约定。`id` 设备追踪实体属性也已被移除，因为它是 `trackr_id` 的重复。 - ([@alandtse] - [#28744]) ([tesla docs])
+- __Huawei LTE__ - Huawei LTE 通知服务名称现在可配置。Huawei LTE 通知服务的默认名称已更改为 `notify.huawei_lte`，以避免与其他通知服务冲突。还添加了为服务提供名称的选项。 - ([@scop] - [#30208]) ([huawei_lte docs])
 
-   Example configuration:
+   配置示例：
 
    ```yaml
    huawei_lte:
@@ -295,25 +260,25 @@ Make sure to fill in all fields of the issue template, that is helping us a lot!
          name: sms
    ```
 
-- __Amcrest__ *(Removed)* - Amcrest sensors and switches that were deprecated in previous releases have now been removed. - ([@pnbruckner] - [#30308]) ([amcrest docs])
+- __Amcrest__ *（已移除）* - 在之前版本中已弃用的 Amcrest 传感器和开关现已被移除。 - ([@pnbruckner] - [#30308]) ([amcrest docs])
 
-   Example configuration:
+   配置示例：
 
    ```yaml
    amcrest:
    - ...
      sensors:
-       # This sensor type is no longer supported and must be removed.
+       # 此传感器类型不再受支持，必须移除。
        - motion_detector
-     # All switch types are no longer supported and must be removed.
+     # 所有开关类型不再受支持，必须移除。
      switches:
        - motion_detection
        - motion_recording
    ```
 
-- __MQTT__ - Added separate command and state topics for the MQTT lock. Two new properties are introduced with `state_locked` (default: LOCKED) and `state_unlocked` (default: UNLOCKED). If you are using the same topic as `state_topic` as for the `command_topic` you can reestablish the old behavior by setting `state_locked` to *LOCK* and `state_unlocked` to *UNLOCK*. Effectively, this change allows you to distinguish commands and states in two topics with different values. - ([@tuxbox] - [#29808]) ([mqtt docs])
+- __MQTT__ - 为 MQTT 锁添加了独立的命令主题和状态主题。引入了两个新属性 `state_locked`（默认：LOCKED）和 `state_unlocked`（默认：UNLOCKED）。如果你将 `state_topic` 使用与 `command_topic` 相同的主题，可以通过将 `state_locked` 设置为 *LOCK* 并将 `state_unlocked` 设置为 *UNLOCK* 来恢复旧行为。实际上，此更改允许你在两个具有不同值的主题中区分命令和状态。 - ([@tuxbox] - [#29808]) ([mqtt docs])
 
-   Example configuration:
+   配置示例：
 
    ```yaml
    lock:
@@ -325,9 +290,9 @@ Make sure to fill in all fields of the issue template, that is helping us a lot!
        state_unlocked: "unlocked"
    ```
 
-- __LG webOS Smart TV__ - The component setup now uses the `webostv` domain instead of `media_player`. The host configuration option is now required and the timeout and filename options have been removed. The state handling for webOStv has also been cleaned up. An entity will have `on` when the tv is on instead of `playing` or `paused` as was previously the case. You need to update automations that depend on the entity state. - ([@bendavid] - [#29296] [#30416]) ([webostv docs])
+- __LG webOS Smart TV__ - 组件设置现在使用 `webostv` 域而不是 `media_player`。主机配置选项现在是必需的，超时和文件名选项已被移除。webOStv 的状态处理也进行了清理。当电视开启时，实体将具有 `on`，而不是之前的 `playing` 或 `paused`。你需要更新依赖实体状态的自动化。 - ([@bendavid] - [#29296] [#30416]) ([webostv docs])
 
-     Example configuration:
+     配置示例：
 
      ```yaml
      webostv:
@@ -341,21 +306,21 @@ Make sure to fill in all fields of the issue template, that is helping us a lot!
          standby_connection: true
      ```
 
-- __Axis__ - Axis integration will no longer accept manual configuration of devices, all configuration of the Axis integration will now be handled from the integrations panel. - ([@Kane610] - [#30365]) ([axis docs])
+- __Axis__ - Axis 集成将不再接受设备的手动配置，Axis 集成的所有配置现在都将从集成面板中处理。 - ([@Kane610] - [#30365]) ([axis docs])
 
-  TL;DR This will no longer work:
+  简而言之，以下配置将不再起作用：
 
   ```yaml
   axis:
   ```
 
-- __WLED__ - Improved WLED pure white support for RGBW LED strips. When using WLED with RGBW strips, setting the color in Home Assistant to white, will turn off the RGB LEDs of the strip and use the W channel only. - ([@frenck] - [#30477]) ([wled docs])
+- __WLED__ - 改进了 WLED 对 RGBW LED 灯带的纯白支持。当 WLED 与 RGBW 灯带一起使用时，在 Home Assistant 中将颜色设置为白色，将关闭灯带的 RGB LED，并仅使用 W 通道。 - ([@frenck] - [#30477]) ([wled docs])
 
-- __Timer__ - Fire restarted event on restarting an active timer. This can break automations that should trigger on every timer start event. - ([@mnigbur] - [#30475]) ([timer docs])
+- __Timer__ - 在重启活动计时器时触发 restarted 事件。这可能会破坏应在每次计时器启动事件时触发的自动化。 - ([@mnigbur] - [#30475]) ([timer docs])
 
-- __Vizio__ - Removed `suppress_warning` from configuration options for Vizio integration. The `pyvizio` package now suppresses insecure HTTPS request warnings in a way that doesn't affect global requests from other integrations or Home Assistant itself. There is no need to globally suppress insecure warnings now. - ([@raman325] - [#30536]) ([vizio docs])
+- __Vizio__ - 从 Vizio 集成的配置选项中移除了 `suppress_warning`。`pyvizio` 包现在以一种不影响其他集成或 Home Assistant 本身的全局请求的方式抑制不安全的 HTTPS 请求警告。现在无需全局抑制不安全警告。 - ([@raman325] - [#30536]) ([vizio docs])
 
-  Example configuration:
+  配置示例：
 
   ```yaml
   media_player:
@@ -365,65 +330,64 @@ Make sure to fill in all fields of the issue template, that is helping us a lot!
       device_class: tv
   ```
 
-- __RFXtrx__ - Bump pyRFXtrx to 0.25. This update switches the commands for `open` and `close` for RFXtrx covers of the "Rollertrol" type, as they were switched (clicking open resulted in closing of the cover and vice versa). Existing automations should be updated. - ([@Ernst79] - [#30566]) ([rfxtrx docs])
+- __RFXtrx__ - 将 pyRFXtrx 升级到 0.25。此更新切换了 "Rollertrol" 类型 RFXtrx 窗帘的 `open` 和 `close` 命令，因为它们之前是反的（点击打开导致窗帘关闭，反之亦然）。现有的自动化应进行更新。 - ([@Ernst79] - [#30566]) ([rfxtrx docs])
 
-- __Ring__ - Ring is now configurable via a config entry. This means it will no longer store the username and password and you're able to configure accounts that use 2FA. It's no longer possible to set scan interval, monitored conditions or FFmpeg arguments. The defaults are used. - ([@balloob] - [#30564]) ([ring docs])
+- __Ring__ - Ring 现在可以通过配置条目进行配置。这意味着它将不再存储用户名和密码，并且你可以配置使用双因素认证（2FA）的账户。不再可以设置扫描间隔、监控条件或 FFmpeg 参数。将使用默认值。 - ([@balloob] - [#30564]) ([ring docs])
 
-- __Binary Sensor (Locks)__ - Updated ON/OFF condition and triggers to match the documentation and UI. This change inverts the logic of automations relating to binary sensor with the `lock` device class, but only for automations triggering on the lock state (rather than triggering a lock/unlock action).
+- __Binary Sensor（锁）__ - 更新了 ON/OFF 条件和触发器，以匹配文档和界面。此更改反转了与 `lock` 设备类别相关的二进制传感器自动化的逻辑，但仅适用于在锁状态上触发（而不是触发锁定/解锁动作）的自动化。
 
-  If you already created automations, you will need to check those, as they probably need to be inverted. The text displayed in the trigger or condition dropdowns in Lovelace will now be correct.
+  如果你已经创建了自动化，你需要检查它们，因为它们可能需要反转。Lovelace 中触发器或条件下拉菜单中显示的文本现在将是正确的。
 
-  One possible scenario is if you have set an automation using the state of one lock to trigger an action on other lock(s). This change would cause the action to trigger on `locking` if it was previously triggering on `unlocking`. - ([@davet2001] - [#30663]) ([binary_sensor docs])
+  一种可能的情况是，你设置了一个自动化，使用一把锁的状态来触发其他锁上的动作。此更改会导致该动作在 `locking` 时触发，而之前是在 `unlocking` 时触发。 - ([@davet2001] - [#30663]) ([binary_sensor docs])
 
-- __Google Assistant__ - The `api_key` for manual installs is now deprecated and will be removed in 0.105.  To correct this you will need to remove `api_key` from the `configuration.yaml` and switch to using `service_account` instead. - ([@elupus] - [#30402]) ([google_assistant docs])
+- __Google Assistant__ - 手动安装的 `api_key` 现已被弃用，并将在 0.105 中移除。要纠正此问题，你需要从 `configuration.yaml` 中移除 `api_key`，并改用 `service_account`。 - ([@elupus] - [#30402]) ([google_assistant docs])
 
-## Beta Fixes
-
-- Fix upnp raw sensor state formatting when None ([@pnbruckner] - [#30444]) ([upnp docs]) (beta fix)
-- Implement capability attributes ([@balloob] - [#30545]) ([fan docs]) ([media_player docs]) ([vacuum docs]) ([water_heater docs]) (beta fix)
-- Add Ring config flow ([@balloob] - [#30564]) ([ring docs]) (breaking change) (beta fix)
-- Fix problem with restoring POE control ([@Kane610] - [#30597]) ([unifi docs]) (beta fix)
-- Set body size for Proxy / streams to 16mb ([@pvizeli] - [#30608]) ([http docs]) (beta fix)
-- Bump Adafruit_BBIO to 1.1.1 ([@springstan] - [#30630]) ([bbb_gpio docs]) (beta fix)
-- Do not save last_seen if older than prev_seen ([@pnbruckner] - [#30647]) ([life360 docs]) (beta fix)
-- Fix HomeKit with entity registry restoration where supported_features is a non-None falsey ([@Jc2k] - [#30657]) ([homekit docs]) (beta fix)
-- Fix ZHA temperature sensor restoration ([@Adminiuga] - [#30661]) ([zha docs]) (beta fix)
-- Update ON/OFF condition and triggers to match documentation and UI, issue #30462 ([@davet2001] - [#30663]) ([binary_sensor docs]) (breaking change) (beta fix)
-- Upgrade Ring to new version ([@balloob] - [#30666]) ([ring docs]) (beta fix)
-- Fix Error with HomematicIP Cloud Cover ([@SukramJ] - [#30667]) ([homematicip_cloud docs]) (beta fix)
-- Ring OTP improvement ([@balloob] - [#30688]) ([ring docs]) (beta fix)
-- Log error when integration is missing platform setup ([@balloob] - [#30690]) (beta fix)
-- Fix update person validation ([@balloob] - [#30691]) ([person docs]) (beta fix)
-- Fix discovery for oauth2 flow implementations ([@frenck] - [#30700]) (beta fix)
-- Revert "Forget auth token when going offline so we can reconnect (#26630)" ([@pnbruckner] - [#30705]) ([amcrest docs]) (beta fix)
-- Fix Ring wifi sensors ([@balloob] - [#30735]) ([ring docs]) (beta fix)
-- update aiopylgtv to 0.2.5 ([@bendavid] - [#30702]) ([webostv docs]) (beta fix)
-- update aiopylgtv to 0.2.6 ([@bendavid] - [#30739]) ([webostv docs]) (beta fix)
-- Bump ZHA quirks to 0.0.31 ([@dmulcahey] - [#30740]) ([zha docs]) (beta fix)
-- Update Ring to 0.6.0 ([@balloob] - [#30748]) ([ring docs]) (beta fix)
-- Set default locale for cloud Alexa config ([@balloob] - [#30749]) ([alexa docs]) ([cloud docs]) (beta fix)
-- Bump teslajsonpy to 0.2.3 ([@alandtse] - [#30750]) ([tesla docs]) (beta fix)
-- Update pyhomematic to 0.1.63 ([@danielperna84] - [#30594]) ([homematic docs]) (beta fix)
-- Refactor HomeMatic / Fix issue with 0.104/dev ([@pvizeli] - [#30752]) ([homematic docs]) (beta fix)
-- bump aiokef to 0.2.5 which uses locks ([@basnijholt] - [#30753]) ([kef docs]) (beta fix)
-- Fix HomeKit behavior with lights supporting color and temperature ([@frenck] - [#30756]) ([homekit docs]) (beta fix)
-- Revert #29701 ([@pvizeli] - [#30766]) ([zwave docs]) (beta fix)
-- Refactor Ring data handling ([@balloob] - [#30777]) ([ring docs]) (beta fix)
-- Restore unit_of_measurement from entity registry ([@Jc2k] - [#30780]) (beta fix)
+## Beta 修复
+- 修复 upnp 原始传感器状态在 None 时的格式化问题 ([@pnbruckner] - [#30444]) ([upnp docs])（beta 修复）
+- 实现能力属性（capability attributes）([@balloob] - [#30545]) ([fan docs]) ([media_player docs]) ([vacuum docs]) ([water_heater docs])（beta 修复）
+- 为 Ring 添加配置流程 ([@balloob] - [#30564]) ([ring docs])（破坏性变更）（beta 修复）
+- 修复恢复 POE 控制的问题 ([@Kane610] - [#30597]) ([unifi docs])（beta 修复）
+- 将 Proxy / streams 的请求体大小设置为 16mb ([@pvizeli] - [#30608]) ([http docs])（beta 修复）
+- 将 Adafruit_BBIO 升级到 1.1.1 ([@springstan] - [#30630]) ([bbb_gpio docs])（beta 修复）
+- 当 last_seen 早于 prev_seen 时不保存 ([@pnbruckner] - [#30647]) ([life360 docs])（beta 修复）
+- 修复 HomeKit 中实体注册表恢复时 supported_features 为非 None 假值的问题 ([@Jc2k] - [#30657]) ([homekit docs])（beta 修复）
+- 修复 ZHA 温度传感器的恢复 ([@Adminiuga] - [#30661]) ([zha docs])（beta 修复）
+- 更新 ON/OFF 条件与触发器以匹配文档和 UI，issue #30462 ([@davet2001] - [#30663]) ([binary_sensor docs])（破坏性变更）（beta 修复）
+- 将 Ring 升级到新版本 ([@balloob] - [#30666]) ([ring docs])（beta 修复）
+- 修复 HomematicIP Cloud 窗帘的错误 ([@SukramJ] - [#30667]) ([homematicip_cloud docs])（beta 修复）
+- 改进 Ring OTP ([@balloob] - [#30688]) ([ring docs])（beta 修复）
+- 当集成缺少平台设置时记录错误 ([@balloob] - [#30690])（beta 修复）
+- 修复更新人员的验证 ([@balloob] - [#30691]) ([person docs])（beta 修复）
+- 修复 oauth2 流程实现的发现功能 ([@frenck] - [#30700])（beta 修复）
+- 回退"离线时忘记认证令牌以便重新连接（#26630）" ([@pnbruckner] - [#30705]) ([amcrest docs])（beta 修复）
+- 修复 Ring wifi 传感器 ([@balloob] - [#30735]) ([ring docs])（beta 修复）
+- 将 aiopylgtv 更新到 0.2.5 ([@bendavid] - [#30702]) ([webostv docs])（beta 修复）
+- 将 aiopylgtv 更新到 0.2.6 ([@bendavid] - [#30739]) ([webostv docs])（beta 修复）
+- 将 ZHA quirks 升级到 0.0.31 ([@dmulcahey] - [#30740]) ([zha docs])（beta 修复）
+- 将 Ring 更新到 0.6.0 ([@balloob] - [#30748]) ([ring docs])（beta 修复）
+- 为 cloud Alexa 配置设置默认区域设置 ([@balloob] - [#30749]) ([alexa docs]) ([cloud docs])（beta 修复）
+- 将 teslajsonpy 升级到 0.2.3 ([@alandtse] - [#30750]) ([tesla docs])（beta 修复）
+- 将 pyhomematic 更新到 0.1.63 ([@danielperna84] - [#30594]) ([homematic docs])（beta 修复）
+- 重构 HomeMatic / 修复 0.104/dev 的问题 ([@pvizeli] - [#30752]) ([homematic docs])（beta 修复）
+- 将 aiokef 升级到 0.2.5，其使用了锁 ([@basnijholt] - [#30753]) ([kef docs])（beta 修复）
+- 修复 HomeKit 对同时支持颜色和色温的灯的行为 ([@frenck] - [#30756]) ([homekit docs])（beta 修复）
+- 回退 #29701 ([@pvizeli] - [#30766]) ([zwave docs])（beta 修复）
+- 重构 Ring 数据处理 ([@balloob] - [#30777]) ([ring docs])（beta 修复）
+- 从实体注册表恢复 unit_of_measurement ([@Jc2k] - [#30780])（beta 修复）
 
 ## Release 0.104.1 - January 16
 
 - 0.104.0 ([@frenck] - [#30803])
-- Update emulated_roku to 0.1.9 ([@jdeluyck] - [#30791]) ([emulated_roku docs])
-- update to aiopylgtv 0.2.7 ([@bendavid] - [#30797]) ([webostv docs])
-- Fix setup error of Mikrotik ([@springstan] - [#30810]) ([mikrotik docs])
-- Handle no host info in ignored config entries ([@balloob] - [#30822]) ([hue docs])
-- Fix mpd time issue ([@pvizeli] - [#30825]) ([mpd docs])
-- Fix play_media in webostv ([@bendavid] - [#30828]) ([webostv docs])
-- Fix iCloud when no family members (issue #30829) ([@Quentame] - [#30836]) ([icloud docs])
-- Reinstate and deprecate filename option for hue config ([@balloob] - [#30846]) ([hue docs])
-- Fixes issue about messages not being reset after sending it to microsoft teams. ([@peroyvind] - [#30849]) ([msteams docs])
-- Fix sensor type creation with multiple Ambient weather stations ([@bachya] - [#30850]) ([ambient_station docs])
+- 将 emulated_roku 更新到 0.1.9 ([@jdeluyck] - [#30791]) ([emulated_roku docs])
+- 更新到 aiopylgtv 0.2.7 ([@bendavid] - [#30797]) ([webostv docs])
+- 修复 Mikrotik 的设置错误 ([@springstan] - [#30810]) ([mikrotik docs])
+- 处理被忽略的配置条目中没有主机信息的情况 ([@balloob] - [#30822]) ([hue docs])
+- 修复 mpd 时间问题 ([@pvizeli] - [#30825]) ([mpd docs])
+- 修复 webostv 中的 play_media ([@bendavid] - [#30828]) ([webostv docs])
+- 修复没有家庭成员时的 iCloud（issue #30829）([@Quentame] - [#30836]) ([icloud docs])
+- 恢复并弃用 hue 配置中的 filename 选项 ([@balloob] - [#30846]) ([hue docs])
+- 修复发送到 Microsoft Teams 后消息未重置的问题。([@peroyvind] - [#30849]) ([msteams docs])
+- 修复使用多个 Ambient 气象站时传感器类型创建的问题 ([@bachya] - [#30850]) ([ambient_station docs])
 
 [#30791]: https://github.com/home-assistant/home-assistant/pull/30791
 [#30797]: https://github.com/home-assistant/home-assistant/pull/30797
@@ -457,14 +421,14 @@ Make sure to fill in all fields of the issue template, that is helping us a lot!
 ## Release 0.104.2 - January 17
 
 - 0.104.0 ([@frenck] - [#30803])
-- add multistate back ([@dmulcahey] - [#30889]) ([zha docs])
-- Fix missing switch groups of HomematicIP Cloud ([@SukramJ] - [#30903]) ([homematicip_cloud docs])
-- Fix issue with group unique id when normalising bridge id ([@Kane610] - [#30904]) ([deconz docs])
-- Fix Alexa semantics for covers with tilt support. ([@ochlocracy] - [#30911]) ([alexa docs])
-- camera endpoint likes to timeout, catch it. ([@balloob] - [#30919]) ([ring docs])
-- Fix service device refresh calling state update ([@Kane610] - [#30920]) ([deconz docs])
-- Updated frontend to 20200108.2 ([@bramkragten] - [#30921]) ([frontend docs])
-- Fix hue accepting filename ([@balloob] - [#30924]) ([hue docs])
+- 恢复多状态（multistate）([@dmulcahey] - [#30889]) ([zha docs])
+- 修复 HomematicIP Cloud 缺失的开关分组 ([@SukramJ] - [#30903]) ([homematicip_cloud docs])
+- 修复规范化网桥 ID 时分组唯一 ID 的问题 ([@Kane610] - [#30904]) ([deconz docs])
+- 修复支持倾斜的窗帘的 Alexa 语义。([@ochlocracy] - [#30911]) ([alexa docs])
+- camera 端点容易超时，捕获该异常。([@balloob] - [#30919]) ([ring docs])
+- 修复服务设备刷新调用状态更新的问题 ([@Kane610] - [#30920]) ([deconz docs])
+- 将前端更新到 20200108.2 ([@bramkragten] - [#30921]) ([frontend docs])
+- 修复 hue 接受 filename 的问题 ([@balloob] - [#30924]) ([hue docs])
 
 [#30803]: https://github.com/home-assistant/home-assistant/pull/30803
 [#30889]: https://github.com/home-assistant/home-assistant/pull/30889
@@ -492,11 +456,11 @@ Make sure to fill in all fields of the issue template, that is helping us a lot!
 
 ## Release 0.104.3 - January 21
 
-- Catch all Ring timeout errors ([@balloob] - [#30960]) ([ring docs])
-- Update emulated_roku to 0.2.0 ([@jdeluyck] - [#30974]) ([emulated_roku docs])
-- Ring camera fix ([@steve-gombos] - [#30975]) ([ring docs])
-- Fix capability_attributes when supported_features is None ([@JeffLIrion] - [#30993]) ([water_heater docs])
-- Fix deCONZ update entry from Hassio discovery ([@frenck] - [#31015]) ([deconz docs])
+- 捕获所有 Ring 超时错误 ([@balloob] - [#30960]) ([ring docs])
+- 将 emulated_roku 更新到 0.2.0 ([@jdeluyck] - [#30974]) ([emulated_roku docs])
+- Ring 摄像头修复 ([@steve-gombos] - [#30975]) ([ring docs])
+- 修复 supported_features 为 None 时的 capability_attributes ([@JeffLIrion] - [#30993]) ([water_heater docs])
+- 修复从 Hassio 发现更新 deCONZ 条目的问题 ([@frenck] - [#31015]) ([deconz docs])
 
 [#30960]: https://github.com/home-assistant/home-assistant/pull/30960
 [#30974]: https://github.com/home-assistant/home-assistant/pull/30974
@@ -515,600 +479,600 @@ Make sure to fill in all fields of the issue template, that is helping us a lot!
 
 ## All changes
 
-- Move imports to top for decora_wifi ([@springstan] - [#29439]) ([decora_wifi docs])
-- Make hassfest stricter ([@balloob] - [#29494])
-- Move imports to top for ambient_station ([@springstan] - [#29497]) ([ambient_station docs])
-- Move imports to top for google_pubsub ([@springstan] - [#29498]) ([google_pubsub docs])
-- Move imports to top for hue ([@springstan] - [#29501]) ([hue docs])
-- Move imports to top for google_translate ([@springstan] - [#29499]) ([google_translate docs])
-- Move imports to top for http ([@springstan] - [#29500]) ([http docs])
-- Move imports to top for system_log ([@springstan] - [#29465]) ([system_log docs])
-- Move imports to top for group ([@springstan] - [#29485]) ([group docs])
-- Move imports to top for frontend ([@springstan] - [#29487]) ([frontend docs])
-- Move imports to top for ipma ([@springstan] - [#29507]) ([ipma docs])
-- Move imports to top for mediaroom ([@springstan] - [#29509]) ([mediaroom docs])
-- Move imports to top for islamic_prayer_times ([@springstan] - [#29506]) ([islamic_prayer_times docs])
-- Move imports to top for mobile_app ([@springstan] - [#29511]) ([mobile_app docs])
-- Move imports to top for meteoalarm ([@springstan] - [#29510]) ([meteoalarm docs])
-- Move imports to top for statistics ([@springstan] - [#29223]) ([statistics docs])
-- Move imports to top for monoprice ([@springstan] - [#29516]) ([monoprice docs])
-- Move imports to top for mysensors ([@springstan] - [#29517]) ([mysensors docs])
-- Move imports to top for ign_sismologia ([@springstan] - [#29523]) ([ign_sismologia docs])
-- Move imports to top for nextbus ([@springstan] - [#29520]) ([nextbus docs])
-- Move imports to top for switcher_kis ([@springstan] - [#29530]) ([switcher_kis docs])
-- Add full state view for emulated_hue (apps using emulated_hue, 'sleep cycle' and 'sleep as android') ([@orrpan] - [#26650]) ([emulated_hue docs])
-- Move imports to top for mochad ([@springstan] - [#29514]) ([mochad docs])
-- Add input_boolean reload service ([@Adminiuga] - [#29379]) ([input_boolean docs])
-- Move imports to top for izone ([@springstan] - [#29508]) ([izone docs])
-- Move imports to top for modbus ([@springstan] - [#29515]) ([modbus docs])
-- Bump pytest to 5.3.1 ([@frenck] - [#29535])
-- Move imports to top for nx584 ([@springstan] - [#29537]) ([nx584 docs])
-- Move imports to top for pjlink ([@springstan] - [#29540]) ([pjlink docs])
-- Move imports to top for smhi ([@springstan] - [#29545]) ([smhi docs])
-- Move imports to top for sleepiq ([@springstan] - [#29544]) ([sleepiq docs])
-- Move imports to top for toon ([@springstan] - [#29553]) ([toon docs])
-- Move imports to top for influxdb ([@springstan] - [#29513]) ([influxdb docs])
-- Move imports to top for heatmiser ([@springstan] - [#29562]) ([heatmiser docs])
-- Move imports to top for plant ([@springstan] - [#29543]) ([plant docs])
-- Move imports to top for spc ([@springstan] - [#29547]) ([spc docs])
-- Bump lightwave to 0.17 ([@shortbloke] - [#29566]) ([lightwave docs])
-- Add service to set netatmo home heating schedule ([@1v0dev] - [#29244]) ([netatmo docs])
-- Move imports to top for homematic ([@springstan] - [#29558]) ([homematic docs])
-- Use "kB" and "s" as UPnP/IGD units ([@scop] - [#29552]) ([upnp docs]) (breaking change)
-- Upgrade certifi to >=2019.11.28 ([@fabaff] - [#29571])
-- Move imports to top for notion ([@springstan] - [#29539]) ([notion docs])
-- Move imports to top for soundtouch ([@springstan] - [#29546]) ([soundtouch docs])
-- Treat BaseException as over-general ([@scop] - [#29573]) ([whois docs])
-- Move imports to top for zha ([@springstan] - [#29555]) ([zha docs])
-- Move imports to top for openuv ([@springstan] - [#29541]) ([openuv docs])
-- Move imports to top for onboarding ([@springstan] - [#29542]) ([onboarding docs])
-- Update Travis dist to bionic ([@scop] - [#29575])
-- Upgrade pyyaml to 5.2.0 ([@fabaff] - [#29586])
-- Add service to reboot the Freebox ([@SNoof85] - [#29525]) ([freebox docs])
-- Improve Tahoma Velux support ([@butako] - [#27920]) ([tahoma docs])
-- Register automation.reload service as an admin service. ([@Adminiuga] - [#29582]) ([automation docs])
-- Add input_datetime reload service. ([@Adminiuga] - [#29581]) ([input_datetime docs])
-- Add input_number.reload admin service. ([@Adminiuga] - [#29584]) ([input_number docs])
-- change icon for partly-cloudy-night ([@Mariusthvdb] - [#29601]) ([darksky docs])
-- Add additional Magic Cube Model ([@SukramJ] - [#29598]) ([deconz docs])
-- Add Elgato Key Light integration ([@frenck] - [#29592]) ([elgato docs]) (new-integration)
-- Move imports to top for google_assistant ([@springstan] - [#29561]) ([google_assistant docs])
-- Move imports to top for tellduslive ([@springstan] - [#29550]) ([tellduslive docs])
-- Move imports to top for stream ([@springstan] - [#29548]) ([stream docs])
-- Add quarterly cycle for utility_meter component ([@aamcrae] - [#29534]) ([utility_meter docs])
-- bump freebox api version ([@SNoof85] - [#29527]) ([freebox docs])
-- Move imports to top for websocket_api ([@springstan] - [#29556]) ([websocket_api docs])
-- Move imports to top for fido ([@springstan] - [#29557]) ([fido docs])
-- Add Huawei LTE reboot and clear traffic statistics services ([@scop] - [#29594]) ([huawei_lte docs])
-- sort imports according to PEP8 for airly ([@basnijholt] - [#29615]) ([airly docs])
-- sort imports according to PEP8 for alarm_control_panel ([@basnijholt] - [#29616]) ([alarm_control_panel docs])
-- sort imports according to PEP8 for air_quality ([@basnijholt] - [#29614]) ([air_quality docs])
-- sort imports according to PEP8 for ads ([@basnijholt] - [#29613]) ([ads docs])
-- sort imports according to PEP8 for abode ([@basnijholt] - [#29610]) ([abode docs])
-- sort imports according to PEP8 for actiontec ([@basnijholt] - [#29612]) ([actiontec docs])
-- sort imports according to PEP8 for acer_projector ([@basnijholt] - [#29611]) ([acer_projector docs])
-- sort imports according to PEP8 for components ([@basnijholt] - [#29609])
-- sort imports according to PEP8 for yweather ([@basnijholt] - [#29608])
-- Upgrade keyring to 19.3.0 and keyrings.alt to 3.2.0 ([@fabaff] - [#29607])
-- sort imports according to PEP8 for auth ([@basnijholt] - [#29619]) ([auth docs])
-- sort imports according to PEP8 for alexa ([@basnijholt] - [#29618]) ([alexa docs])
-- sort imports according to PEP8 for buienradar ([@basnijholt] - [#29623]) ([buienradar docs])
-- Add IntesisHome Climate Platform ([@jnimmo] - [#25364]) ([intesishome docs]) (new-integration)
-- Don't escape command parameters ([@Hypfer] - [#29504]) ([squeezebox docs])
-- Fix file permission ([@fabaff] - [#29635]) ([dsmr_reader docs]) ([here_travel_time docs]) ([tahoma docs])
-- sort imports according to PEP8 for axis ([@basnijholt] - [#29621]) ([axis docs])
-- sort imports according to PEP8 for hassio ([@basnijholt] - [#29634]) ([hassio docs])
-- Pass in parameters explicitly to DeconzSession ([@Kane610] - [#29617]) ([deconz docs])
-- use isort to sort imports according to PEP8 for fan ([@basnijholt] - [#29632]) ([fan docs])
-- use isort to sort imports according to PEP8 for automation ([@basnijholt] - [#29620]) ([automation docs])
-- use isort to sort imports according to PEP8 for cast ([@basnijholt] - [#29624]) ([cast docs])
-- use isort to sort imports according to PEP8 for binary_sensor ([@basnijholt] - [#29622]) ([binary_sensor docs])
-- Move imports to top for homekit_controller ([@springstan] - [#29564])
-- use isort to sort imports according to PEP8 for climate ([@basnijholt] - [#29625]) ([climate docs])
-- use isort to sort imports according to PEP8 for command_line ([@basnijholt] - [#29627]) ([command_line docs])
-- use isort to sort imports according to PEP8 for config ([@basnijholt] - [#29628]) ([config docs])
-- use isort to sort imports according to PEP8 for cover ([@basnijholt] - [#29629]) ([cover docs])
-- use isort to sort imports according to PEP8 for demo ([@basnijholt] - [#29630]) ([demo docs])
-- use isort to sort imports according to PEP8 for cloud ([@basnijholt] - [#29626]) ([cloud docs])
-- use isort to sort imports according to PEP8 for ecobee ([@basnijholt] - [#29631]) ([ecobee docs])
-- Sort imports according to PEP8 for homekit_controller ([@basnijholt] - [#29646]) ([homekit_controller docs])
-- use isort to sort imports according to PEP8 for mqtt ([@basnijholt] - [#29649]) ([mqtt docs])
-- use isort to sort imports according to PEP8 for light ([@basnijholt] - [#29648]) ([light docs]) ([mqtt docs])
-- Sort imports according to PEP8 for homekit ([@basnijholt] - [#29645]) ([homekit docs])
-- use isort to sort imports according to PEP8 for vacuum ([@basnijholt] - [#29650]) ([mqtt docs]) ([vacuum docs])
-- Fix file permission ([@fabaff] - [#29660]) ([intesishome docs])
-- Sort imports according to PEP8 for recorder ([@basnijholt] - [#29652]) ([recorder docs])
-- Sort imports according to PEP8 for switch ([@basnijholt] - [#29654]) ([switch docs])
-- Sort imports according to PEP8 for template ([@basnijholt] - [#29655]) ([template docs])
-- Sort imports according to PEP8 for hive ([@basnijholt] - [#29669]) ([hive docs])
-- Sort imports according to PEP8 for starline ([@basnijholt] - [#29653]) ([starline docs])
-- Change state values for Worx Landroid sensor ([@geraldhansen] - [#27453]) ([worxlandroid docs]) (breaking change)
-- Sort imports according to PEP8 for plex ([@basnijholt] - [#29708]) ([plex docs])
-- Sort imports according to PEP8 for cert_expiry ([@basnijholt] - [#29705]) ([cert_expiry docs])
-- Sort imports according to PEP8 for geonetnz_volcano ([@basnijholt] - [#29716]) ([geonetnz_volcano docs])
-- Sort imports according to PEP8 for eufy ([@basnijholt] - [#29715]) ([eufy docs])
-- Sort imports according to PEP8 for dialogflow ([@basnijholt] - [#29714]) ([dialogflow docs])
-- Sort imports according to PEP8 for kodi ([@basnijholt] - [#29721]) ([kodi docs])
-- Add tests for vera component ([@vangorra] - [#28340]) ([vera docs])
-- Add Signal Messenger integration ([@bbernhard] - [#28537]) ([signalmessenger docs]) (new-integration)
-- Protect Doorbird platform from failing when individual doorbird fails ([@gjbadros] - [#29374]) ([doorbird docs])
-- Sort imports according to PEP8 for velbus ([@basnijholt] - [#29676]) ([velbus docs])
-- Proactively report Alexa Endpoint Health properties ([@clapbr] - [#29736]) ([alexa docs])
-- Sort imports according to PEP8 for pi_hole ([@basnijholt] - [#29726]) ([pi_hole docs])
-- use isort to sort imports according to PEP8 for homeassistant ([@basnijholt] - [#29718]) ([homeassistant docs])
-- use isort to sort imports according to PEP8 for zone ([@basnijholt] - [#29712]) ([zone docs])
-- use isort to sort imports according to PEP8 for group ([@basnijholt] - [#29713])
-- Sort imports according to PEP8 for neato ([@basnijholt] - [#29724]) ([neato docs])
-- Sort imports according to PEP8 for input_text ([@basnijholt] - [#29719]) ([input_text docs])
-- Sort imports according to PEP8 for linky ([@basnijholt] - [#29722])
-- Sort imports according to PEP8 for minio ([@basnijholt] - [#29723]) ([minio docs])
-- Sort imports according to PEP8 for netgear_lte ([@basnijholt] - [#29725]) ([netgear_lte docs])
-- Sort imports according to PEP8 for iqvia ([@basnijholt] - [#29720]) ([iqvia docs])
-- Sort imports according to PEP8 for gpslogger ([@basnijholt] - [#29717]) ([gpslogger docs])
-- Sort imports according to PEP8 for soma ([@basnijholt] - [#29709]) ([soma docs])
-- Sort imports according to PEP8 for verisure ([@basnijholt] - [#29711]) ([verisure docs])
-- Sort imports according to PEP8 for darksky ([@basnijholt] - [#29706]) ([darksky docs])
-- Sort imports according to PEP8 for aws ([@basnijholt] - [#29704]) ([aws docs])
-- Sort imports according to PEP8 for device_automation ([@basnijholt] - [#29707]) ([device_automation docs])
-- Sort imports according to PEP8 for arest ([@basnijholt] - [#29703]) ([arest docs])
-- Sort imports according to PEP8 for arduino ([@basnijholt] - [#29702]) ([arduino docs])
-- Sort imports according to PEP8 for almond ([@basnijholt] - [#29688]) ([almond docs])
-- Sort imports according to PEP8 for geonetnz_quakes ([@basnijholt] - [#29668]) ([geonetnz_quakes docs])
-- Move imports to top for nsw_fuel_station ([@springstan] - [#29538]) ([nsw_fuel_station docs])
-- Sort imports according to PEP8 for jewish_calendar ([@basnijholt] - [#29697]) ([jewish_calendar docs])
-- Sort imports according to PEP8 for opentherm_gw ([@basnijholt] - [#29671]) ([opentherm_gw docs])
-- Sort imports according to PEP8 for xiaomi_miio ([@basnijholt] - [#29677]) ([xiaomi_miio docs])
-- Sort imports according to PEP8 for met ([@basnijholt] - [#29699]) ([met docs])
-- Sort imports according to PEP8 for locative ([@basnijholt] - [#29698]) ([locative docs])
-- Sort imports according to PEP8 for file ([@basnijholt] - [#29694]) ([file docs])
-- Sort imports according to PEP8 for ifttt ([@basnijholt] - [#29696]) ([ifttt docs])
-- Sort imports according to PEP8 for geofency ([@basnijholt] - [#29695]) ([geofency docs])
-- Sort imports according to PEP8 for counter ([@basnijholt] - [#29692]) ([counter docs])
-- Sort imports according to PEP8 for ffmpeg ([@basnijholt] - [#29693]) ([ffmpeg docs])
-- use isort to sort imports according to PEP8 for broadlink ([@basnijholt] - [#29690]) ([broadlink docs])
-- Sort imports according to PEP8 for ambiclimate ([@basnijholt] - [#29689]) ([ambiclimate docs])
-- Sort imports according to PEP8 for camera ([@basnijholt] - [#29691]) ([camera docs])
-- use isort to sort imports according to PEP8 for netatmo ([@basnijholt] - [#29682]) ([netatmo docs])
-- Sort imports according to PEP8 for specific_devices ([@basnijholt] - [#29687])
-- Sort imports according to PEP8 for wemo ([@basnijholt] - [#29685]) ([wemo docs])
-- Sort imports according to PEP8 for utility_meter ([@basnijholt] - [#29710]) ([utility_meter docs])
-- Sort imports according to PEP8 for vesync ([@basnijholt] - [#29684]) ([vesync docs])
-- Sort imports according to PEP8 for iaqualink ([@basnijholt] - [#29681]) ([iaqualink docs])
-- Sort imports according to PEP8 for sensor ([@basnijholt] - [#29683]) ([sensor docs])
-- Sort imports according to PEP8 for ring ([@basnijholt] - [#29680])
-- Sort imports according to PEP8 for http ([@basnijholt] - [#29679])
-- Sort imports according to PEP8 for dyson ([@basnijholt] - [#29678])
-- Sort imports according to PEP8 for somfy ([@basnijholt] - [#29675]) ([somfy docs])
-- Sort imports according to PEP8 for nest ([@basnijholt] - [#29670]) ([nest docs])
-- Sort imports according to PEP8 for rest ([@basnijholt] - [#29674]) ([rest docs])
-- Sort imports according to PEP8 for pilight ([@basnijholt] - [#29673]) ([pilight docs])
-- Sort imports according to PEP8 for owntracks ([@basnijholt] - [#29672]) ([owntracks docs])
-- Sort imports according to PEP8 for emulated_hue ([@basnijholt] - [#29667]) ([emulated_hue docs])
-- Sort imports according to PEP8 for device_tracker ([@basnijholt] - [#29666]) ([device_tracker docs])
-- Sort imports according to PEP8 for media_player ([@basnijholt] - [#29665]) ([media_player docs])
-- sort imports according to PEP8 for lock ([@basnijholt] - [#29663]) ([lock docs])
-- Sort imports according to PEP8 for unifi ([@basnijholt] - [#29656]) ([unifi docs])
-- Sort imports according to PEP8 for deconz ([@basnijholt] - [#29659])
-- Sort imports according to PEP8 for zwave ([@basnijholt] - [#29658]) ([zwave docs])
-- Sort imports according to PEP8 for websocket_api ([@basnijholt] - [#29657]) ([websocket_api docs])
-- Sort imports according to PEP8 for pushbullet ([@basnijholt] - [#29748]) ([pushbullet docs])
-- Sort imports according to PEP8 for versasense ([@basnijholt] - [#29753]) ([versasense docs])
-- Sort imports according to PEP8 for remote ([@basnijholt] - [#29749]) ([remote docs])
-- Sort imports according to PEP8 for yeelight ([@basnijholt] - [#29755]) ([yeelight docs])
-- Sort imports according to PEP8 for solarlog ([@basnijholt] - [#29752]) ([solarlog docs])
-- Sort imports according to PEP8 for scene ([@basnijholt] - [#29750]) ([scene docs])
-- Sort imports according to PEP8 for vicare ([@basnijholt] - [#29754]) ([vicare docs])
-- Sort imports according to PEP8 for plaato ([@basnijholt] - [#29747]) ([plaato docs])
-- Sort imports according to PEP8 for shopping_list ([@basnijholt] - [#29751]) ([shopping_list docs])
-- Sort imports according to PEP8 for emulated_roku ([@basnijholt] - [#29756])
-- Sort imports according to PEP8 for sleepiq ([@basnijholt] - [#29759])
-- Sort imports according to PEP8 for mobile_app ([@basnijholt] - [#29758])
-- Sort imports according to PEP8 for hue ([@basnijholt] - [#29757])
-- Sort imports according to PEP8 for vultr ([@basnijholt] - [#29760])
-- Remove Tahoma component #29744 ([@tetienne] - [#29745]) ([tahoma docs]) (breaking change)
-- Sort imports according to PEP8 for components starting with "B" ([@basnijholt] - [#29762])
-- Sort imports according to PEP8 for components starting with "A" ([@basnijholt] - [#29761])
-- Sort imports according to PEP8 for components starting with "E" ([@basnijholt] - [#29765])
-- Sort imports according to PEP8 for components starting with "F" ([@basnijholt] - [#29766])
-- Sort imports according to PEP8 for components starting with "G" ([@basnijholt] - [#29767])
-- Sort imports according to PEP8 for components starting with "H" ([@basnijholt] - [#29768])
-- use isort to sort imports for components starting with 'm' ([@basnijholt] - [#29772])
-- Sort imports according to PEP8 for components starting with "I" ([@basnijholt] - [#29769])
-- Sort imports according to PEP8 for components starting with "L" ([@basnijholt] - [#29771])
-- Sort imports according to PEP8 for components starting with "K" ([@basnijholt] - [#29770]) ([kankun docs]) ([keba docs]) ([keyboard_remote docs])
-- Sort imports according to PEP8 for components starting with "O" ([@basnijholt] - [#29774])
-- Sort imports according to PEP8 for components starting with "P" ([@basnijholt] - [#29775])
-- Sort imports according to PEP8 for components starting with "S" ([@basnijholt] - [#29777])
-- Sort imports according to PEP8 for components starting with "R" ([@basnijholt] - [#29776])
-- Sort imports according to PEP8 for components starting with "T" ([@basnijholt] - [#29778])
-- Sort imports according to PEP8 for components starting with "V" ([@basnijholt] - [#29780])
-- Sort imports according to PEP8 for components starting with "N" ([@basnijholt] - [#29773])
-- Sort imports according to PEP8 for components starting with "W" ([@basnijholt] - [#29781])
-- Sort imports according to PEP8 for components starting with "Q" ([@basnijholt] - [#29785])
-- Sort imports according to PEP8 for components starting with "Y" ([@basnijholt] - [#29783]) ([yale_smart_alarm docs]) ([yamaha docs]) ([yamaha_musiccast docs]) ([yandex_transport docs]) ([yeelightsunflower docs])
-- Sort imports according to PEP8 for components starting with "X" ([@basnijholt] - [#29782]) ([x10 docs]) ([xbox_live docs]) ([xeoma docs]) ([xiaomi_tv docs]) ([xmpp docs]) ([xs1 docs])
-- Move imports to top for homekit ([@springstan] - [#29560]) ([homekit docs])
-- Cleanup removed component ([@pvizeli] - [#29788])
-- Sort imports according to PEP8 for 'script' folder ([@basnijholt] - [#29790])
-- use isort to sort imports for "setup.py" ([@basnijholt] - [#29792])
-- Sort imports according to PEP8 for 'homeassistant' folder ([@basnijholt] - [#29789])
-- Sort imports according to PEP8 for 'tests' ([@basnijholt] - [#29791])
-- Add config flow to iCloud ([@Quentame] - [#28968]) ([icloud docs]) (breaking change)
-- Sort imports according to PEP8 for components starting with "D" ([@basnijholt] - [#29764])
-- Move imports to top for ness_alarm ([@springstan] - [#29518]) ([ness_alarm docs])
-- Sort imports according to PEP8 for components starting with "Z" ([@basnijholt] - [#29784]) ([zamg docs]) ([zengge docs]) ([zeroconf docs]) ([zestimate docs]) ([zha docs]) ([zigbee docs])
-- Sort imports according to PEP8 for components starting with "C" ([@basnijholt] - [#29763])
-- Fix 'pytest.register_assert_rewrite("tests.common")' warning ([@basnijholt] - [#29797])
-- Sort imports according to PEP8 for huawei_lte ([@basnijholt] - [#29664]) ([huawei_lte docs])
-- Sort imports according to PEP8 for components starting with "U" ([@basnijholt] - [#29779]) ([ue_smart_radio docs]) ([uk_transport docs]) ([universal docs]) ([updater docs]) ([uscis docs])
-- Fix build, invalid JSON file in icloud component ([@frenck] - [#29798]) ([icloud docs])
-- Sort imports according to PEP8 for google_assistant ([@basnijholt] - [#29633]) ([google_assistant docs])
-- Add ZHA group API ([@dmulcahey] - [#29641]) ([zha docs])
-- Add input_text reload service. ([@Adminiuga] - [#29644]) ([input_text docs])
-- Add input_select reload service. ([@Adminiuga] - [#29647]) ([input_select docs])
-- Add JSON files validation to hassfest ([@frenck] - [#29799])
-- Fix zha circular import ([@Adminiuga] - [#29802])
-- Nextbus: Sort results for upcoming times ([@ViViDboarder] - [#29811]) ([nextbus docs])
-- Adjusts repository README ([@frenck] - [#29805])
-- Install discovery requirements if used ([@balloob] - [#29795]) ([deconz docs]) ([hue docs])
-- Fix isort on a small set of misc files ([@frenck] - [#29803]) ([xiaomi_miio docs])
-- Fix tank utility token ([@proferabg] - [#29801]) ([tank_utility docs])
-- Re-authorize Huawei LTE on login required error ([@scop] - [#29597]) ([huawei_lte docs])
-- Fix withings wrong sleep state entry ([@vangorra] - [#29651]) ([withings docs])
-- Fix input_text initialization with empty config. ([@Adminiuga] - [#29829]) ([input_text docs])
-- Upgrade pydocstyle to 5.0.1 ([@scop] - [#29830])
-- Sort imports for requirements.py and its test using isort ([@basnijholt] - [#29836])
-- Fix Soma integration connection issue ([@ratsept] - [#27692]) ([soma docs])
-- Update rfxtrx component so it can be run as a custom_component ([@foxy82] - [#29638]) ([rfxtrx docs])
-- Revert Tahoma removal ([@balloob] - [#29840]) ([tahoma docs]) (new-integration)
-- Use Bionic's ffmpeg on Travis, jonathonf/ffmpeg-4 is N/A at the moment ([@scop] - [#29860])
-- Fix package import sort on dwd_weather_warnings ([@frenck] - [#29874]) ([dwd_weather_warnings docs])
-- Sort import for tests/components/feedreader/test_init.py ([@basnijholt] - [#29878])
-- Add isort to CI and pre-commit ([@basnijholt] - [#29739])
-- Remove no longer needed auth.util, use secrets instead ([@scop] - [#29861])
-- Revert "Sort import for tests/components/feedreader/test_init.… ([@Adminiuga] - [#29882])
-- Log ZHA bind/unbind operations status ([@Adminiuga] - [#29842]) ([zha docs])
-- (Re)Add support for multiple Pi-Holes ([@johnluetke] - [#27569]) ([pi_hole docs]) (breaking change)
-- ISY994 Node Filter Update ([@randellhodges] - [#28155]) ([isy994 docs])
-- Defer log formatting. ([@Adminiuga] - [#29888]) ([zha docs])
-- Bump python-miio version to 0.4.8 ([@syssi] - [#29890]) ([xiaomi_miio docs])
-- `genericpath` is an internal Python module and shouldn't be imported according to core Python devs. (see [this](https://bugs.python.org/msg358136) comment) ([@basnijholt] - [#29903])
-- Make Python deprecation notice easier to maintain ([@scop] - [#29900])
-- Upgrade Sphinx to 2.2.2 and sphinx-autodoc-typehintsi to 1.10.3 ([@fabaff] - [#29906])
-- Fix incorrect file format yr test fixure ([@frenck] - [#29910])
-- Fixes invalid JSON syntax in devcontainer ([@frenck] - [#29911])
-- Add integration platform helper ([@balloob] - [#29914])
-- Update Tahoma component's tahoma-api requirement's version ([@DjMoren] - [#29918]) ([tahoma docs])
-- Implement Alexa.EventDetectionSensor for Alexa ([@ochlocracy] - [#28276]) ([alexa docs])
-- Update androidtv version to improve source selection support ([@raman325] - [#29579]) ([androidtv docs])
-- Add battery sensor to iCloud ([@Quentame] - [#29818]) ([icloud docs]) (new-platform)
-- bump venstar 0.12 ([@tyler-public] - [#29954])
-- Bump adb-shell to 0.1.0 and androidtv to 0.0.36 ([@JeffLIrion] - [#29938]) ([androidtv docs])
-- Start of using hass state for tests rather than direct object ([@elupus] - [#29377])
-- isort fix on test_media_player ([@caronc] - [#29965])
-- Upgrade keyring to 20.0.0 and keyrings.alt to 3.4.0 ([@fabaff] - [#29960])
-- Fix example value for Todoist service ([@boralyl] - [#29953])
-- Remove deprecated rflink configs ([@scop] - [#29972]) ([rflink docs])
-- Drop Python 3.6 support ([@scop] - [#29978])
-- Support case of unknown/unavailable temperature/humidity ([@elupus] - [#29959]) ([google_assistant docs])
-- Migrate to api_key ([@eifinger] - [#29966]) ([here_travel_time docs]) (breaking change)
-- Remove 'SUPPORT_PLAY_MEDIA' from Volumio ([@JeffLIrion] - [#29969]) ([volumio docs])
-- Make hassfest import detection better ([@balloob] - [#29932]) ([filter docs]) ([history docs])
-- Fixed "condtion_type" to "condition_type" ([@rsnodgrass] - [#29984]) ([fan docs])
-- Fix condition typo ([@balloob] - [#29989]) ([climate docs]) ([device_tracker docs]) ([fan docs]) ([vacuum docs])
-- Don't use the locals parameter on exec. ([@lddubeau] - [#29979]) ([python_script docs])
-- Update binary_sensor.py ([@Emacee] - [#29977]) ([bmw_connected_drive docs])
-- Bump shodan to 1.21.0 ([@frenck] - [#29991]) ([shodan docs])
-- Bump pytest to 5.3.2 ([@frenck] - [#29990])
-- Add check-json to CI and Pre-commit ([@frenck] - [#29912])
-- Add unique ID to config entries ([@balloob] - [#29806])
-- Show current effect in yeelight device ([@zewelor] - [#28975]) ([yeelight docs])
-- Convert Hue to use unique ID ([@balloob] - [#30000]) ([hue docs])
-- Fix modbus service description ([@vzahradnik] - [#30005])
-- Fix persistent setup error notification content ([@frenck] - [#29995])
-- Make tplink light more responsive ([@vangorra] - [#28652]) ([tplink docs])
-- Z-Wave: Fibaro FGR*-222: Add venetian blind support ([@andre-richter] - [#29701]) ([zwave docs])
-- Upgrade matrix-client to 0.3.2 ([@fabaff] - [#30027]) ([matrix docs])
-- Upgrade zeroconf to 0.24.1 ([@fabaff] - [#30028]) ([zeroconf docs])
-- Update Envoy sensor to configure credentials and grab Inverter Date from updated API ([@gtdiehl] - [#28837]) ([enphase_envoy docs])
-- Add option to ignore flows ([@balloob] - [#30008]) ([config docs]) ([hue docs])
-- changed Venstar component temperature to half degree accuracy ([@erikkastelec] - [#30034]) ([venstar docs])
-- Add timer reload service. ([@Adminiuga] - [#30015]) ([timer docs])
-- Guard against future unknown SimpliSafe entity types ([@bachya] - [#30059]) ([simplisafe docs])
-- Set unique id on homekit_controller config entries ([@Jc2k] - [#30035]) ([homekit_controller docs])
-- Remove stream from camera after deps ([@balloob] - [#30057]) ([camera docs])
-- Add unit_of_measurement to various Transmission sensors ([@yegle] - [#30037]) ([transmission docs])
-- Refactor Alexa capabilityResources object into class, Implement Alexa semantics object ([@ochlocracy] - [#29917]) ([alexa docs])
-- Make Hassfest stricter pt 2 ([@balloob] - [#30068]) ([modbus docs]) ([mqtt docs]) ([tuya docs]) ([zamg docs])
-- Init entities as unavailable when offline ([@bieniu] - [#29738]) ([airly docs])
-- Make name of nmbs live sensor customizable via unique_id ([@springstan] - [#29662]) ([nmbs docs])
-- Include all SSDP data in discovery info ([@scop] - [#28197]) ([ssdp docs])
-- Rework tado component ([@michaelarnauts] - [#29246]) ([tado docs])
-- Add an open window sensor for heating zones ([@gppanayotov] - [#30090]) ([tado docs])
-- Explicitly include Alexa interface for image_processing entities. ([@ochlocracy] - [#30101]) ([alexa docs])
-- Don't error on removal of an ignored homekit_controller config entry ([@Jc2k] - [#30083]) ([homekit_controller docs])
-- add --show-diff-on-failure to pre-commit ([@basnijholt] - [#30097])
-- Upgrade mypy to 0.761 ([@scop] - [#30104])
-- Helpers type hint improvements ([@scop] - [#30106])
-- Add device class attribute to modbus sensors ([@vzahradnik] - [#30030]) ([modbus docs])
-- Upgrade python-velbus ([@Cereal2nd] - [#30110]) ([velbus docs])
-- Add a config entry mechanism to rediscover a discovery that was ignored ([@Jc2k] - [#30099]) ([homekit_controller docs])
-- Implement ZHA entity classes registry ([@Adminiuga] - [#30108]) ([zha docs])
-- Clean up mobile app webhooks ([@balloob] - [#30123]) ([http docs]) ([mobile_app docs])
-- Refactor ZHA electrical measurement sensor. ([@Adminiuga] - [#30130]) ([zha docs]) (breaking change)
-- Cleanup ZHAEntity class ([@Adminiuga] - [#30131]) ([zha docs])
-- Upgrade zeroconf to 0.24.2 ([@fabaff] - [#30140]) ([zeroconf docs])
-- Refactor ZHA binary_sensor ([@Adminiuga] - [#30138]) ([zha docs])
-- Update Integration of Keba charging station ([@dannerph] - [#30125]) ([keba docs]) (breaking change)
-- More helpers type improvements ([@scop] - [#30145])
-- Bump sqlalchemy to 1.3.12 ([@frenck] - [#30142]) ([recorder docs]) ([sql docs])
-- Clean up scaffold ([@cgtobi] - [#30135])
-- ZHA binary_sensor cleanup. ([@Adminiuga] - [#30149]) ([zha docs])
-- Add support for input_number entities in Alexa integration ([@ochlocracy] - [#30139]) ([alexa docs])
-- Add icon to Plex sensor ([@Quentame] - [#30172]) ([plex docs])
-- Add cast to state of Dyson Air Quality Sensor ([@springstan] - [#30100]) ([dyson docs])
-- Add icons to Freebox sensors ([@Quentame] - [#30132]) ([freebox docs])
-- Upgrade envoy_reader to 0.11.0 ([@gtdiehl] - [#30179]) ([enphase_envoy docs])
-- Updated formatting of total_blocks value ([@P-Verbrugge] - [#30170]) ([bitcoin docs])
-- New date_time_utc display option added to the time_date sensor platform ([@heckler] - [#30158]) ([time_date docs])
-- Enable config flow for Tesla ([@alandtse] - [#28744]) ([tesla docs]) (breaking change)
-- Protect against bad data stored in ZHA ([@dmulcahey] - [#30183]) ([zha docs])
-- Upgrade zeroconf to 0.24.3 ([@fabaff] - [#30187]) ([zeroconf docs])
-- Fix AdGuard Home safe search sensor name ([@Quentame] - [#30171]) ([adguard docs])
-- Add onewire devices and owserver remote host support ([@garbled1] - [#29948]) ([onewire docs])
-- Bump importlib-metadata to 1.3.0 ([@springstan] - [#30196])
-- Bump datapoint to 0.9.5 ([@springstan] - [#30185]) ([metoffice docs])
-- Implement EqualizerController in Alexa for media_player. ([@ochlocracy] - [#30159]) ([alexa docs])
-- Upgrade youtube_dl to 2019.12.25 ([@BKPepe] - [#30203]) ([media_extractor docs])
-- Pull track position from MPD status ([@ndonegan] - [#28579]) ([mpd docs])
-- Add support for enocean window handle FA 10 00 (Hoppe) ([@rhadamantys] - [#29968]) ([enocean docs])
-- Update Vivotek camera component ([@HarlemSquirrel] - [#30191]) ([vivotek docs])
-- Make Huawei LTE notify service name configurable ([@scop] - [#30208]) ([huawei_lte docs]) (breaking change)
-- Add Huawei LTE integration suspend and resume services ([@scop] - [#30207]) ([huawei_lte docs])
-- Bump teslajsonpy to 0.2.1 ([@alandtse] - [#30217]) ([tesla docs])
-- bump tuyaha 0.0.5 ([@PaulAnnekov] - [#30213]) ([tuya docs])
-- Fix handling of symlinked device descriptors in keyboard_remote and move remaining sync io to executor thread pool ([@bendavid] - [#30206]) ([keyboard_remote docs])
-- Bump ZHA dependencies ([@dmulcahey] - [#30228]) ([zha docs])
-- Bump shodan to 1.21.1 ([@frenck] - [#30234]) ([shodan docs])
-- DECONZ - Added support for Aqara single switch WXKG03LM ([@Kerwood] - [#30240]) ([deconz docs])
-- Bump python-qbittorrent to 0.4.1 ([@springstan] - [#30239]) ([qbittorrent docs])
-- Fix Huawei LTE error message on service call without URL and routers ([@scop] - [#30250]) ([huawei_lte docs])
-- Bump dependency for HomematicIp cloud ([@SukramJ] - [#30237]) ([homematicip_cloud docs])
-- Bump libpurecool to 0.6.0 ([@xlfe] - [#30247])
-- Huawei LTE: Fix YAML options overriding ones set from GUI ([@scop] - [#30249]) ([huawei_lte docs])
-- Add HmIP-MOD_TM to HomematicIP Cloud ([@SukramJ] - [#30255]) ([homematicip_cloud docs])
-- Note Huawei LTE notify service change requires restart ([@scop] - [#30223]) ([huawei_lte docs])
-- Bump python-velbus library to 2.0.32 to fix problems with the glaspanels ([@Cereal2nd] - [#30257]) ([velbus docs])
-- Whitelist Android/iOS auth callbacks ([@balloob] - [#30082]) ([auth docs])
-- Fixing timezone issue which caused wrong selection of data to be used. ([@vangorra] - [#30011]) ([withings docs])
-- Refactor ZHA channel logging ([@Adminiuga] - [#30259]) ([zha docs])
-- Fix ble_tracker randomly pygatt thrown error ([@liollury] - [#28671]) ([bluetooth_le_tracker docs])
-- Fix creating smappee sensors when remote is not active ([@mockersf] - [#30270]) ([smappee docs])
-- Upgrade rflink to 0.0.50, ignore_devices now supports * and ? anywhere ([@scop] - [#30268]) ([rflink docs])
-- Accept homekit_controller pairing codes both with and without dashes ([@Jc2k] - [#30273]) ([homekit_controller docs])
-- Add homekit_controller service.sensor.smoke ([@Jc2k] - [#30269]) ([homekit_controller docs])
-- Upgrade beautifulsoup4 to 4.8.2 ([@fabaff] - [#30274]) ([scrape docs])
-- Add custom validator for countries ([@fabaff] - [#30280]) ([workday docs])
-- Change default icons for Tesla components ([@alandtse] - [#30288]) ([tesla docs])
-- Contributing: Add note about feature suggestions and bug tracking ([@andygrunwald] - [#30225])
-- Bump ihcsdk to 2.4.0 ([@taisholland] - [#30279]) ([ihc docs])
-- Ignore google_maps updates when last_seen goes backwards ([@pnbruckner] - [#30178]) ([google_maps docs])
-- Add GIOS integration ([@bieniu] - [#28719]) ([gios docs]) (new-integration)
-- Store capabilities and supported features in entity registry, restore registered entities on startup ([@balloob] - [#30094])
-- Fix Withings leaking time zone change into other tests ([@frenck] - [#30320])
-- Add local_ip component ([@issacg] - [#29973]) ([localip docs]) (new-integration)
-- Update liveboxplay and pyteleloisirs ([@pschmitt] - [#30093])
-- Add homematic host port config for HMIP-only CCUs ([@sbyx] - [#30077]) ([homematic docs])
-- Bump dependency for HomematicIP Cloud ([@SukramJ] - [#30319]) ([homematicip_cloud docs])
-- Add support for Somfy RTS power socket and Somfy io Temperature sensor ([@rhadamantys] - [#30053]) ([tahoma docs])
-- Reduce solaredge logging severity ([@sdwilsh] - [#30305]) ([solaredge docs])
-- Remove Amcrest deprecated sensors and switches ([@pnbruckner] - [#30308]) ([amcrest docs]) (breaking change)
-- Add support for Velux garage doors ([@cwildt] - [#30214]) ([velux docs])
-- Add separate command and state topics for mqtt lock ([@tuxbox] - [#29808]) ([mqtt docs]) (breaking change)
-- Upgrade Sphinx to 2.3.1 ([@fabaff] - [#30310])
-- Add light support to Velbus integration ([@brefra] - [#30323]) ([velbus docs]) (new-platform)
-- Fix luftdaten integration by adding a sensor for pressure at sealevel ([@Lars-P] - [#30317]) ([luftdaten docs])
-- Simplify Tesla icon get code ([@alandtse] - [#30301]) ([tesla docs])
-- Make the rest of ZHA platforms to use ZHA class registry ([@Adminiuga] - [#30261]) ([zha docs])
-- Improve Withings tests in different time zone ([@frenck] - [#30326])
-- Migrate dsmr tests from coroutine to async/await ([@frenck] - [#30333])
-- Migrate wunderground tests from coroutine to async/await ([@frenck] - [#30330])
-- Bump pyps4-2ndscreen to 1.0.4 ([@frenck] - [#30327]) ([ps4 docs])
-- Bump alarmdecoder to 1.13.9 ([@springstan] - [#30303]) ([alarmdecoder docs])
-- Migrate python_script tests from coroutine to async/await ([@frenck] - [#30335])
-- Migrate api tests from coroutine to async/await ([@frenck] - [#30338])
-- Migrate alexa tests from coroutine to async/await ([@frenck] - [#30332])
-- Migrate xiaomi_miio tests from coroutine to async/await ([@frenck] - [#30329])
-- Migrate emulated_hue tests from coroutine to async/await ([@frenck] - [#30331])
-- Migrate webostv to new library and make integration async with callback state updates ([@bendavid] - [#29296]) ([webostv docs]) (breaking change)
-- Migrate input_* tests from coroutine to async/await ([@frenck] - [#30336])
-- Remove use of bin_type in Tesla component ([@alandtse] - [#30315]) ([tesla docs])
-- Upgrade youtube_dl to version 2020.01.01 ([@BKPepe] - [#30341]) ([media_extractor docs])
-- Upgrade zeroconf to 0.24.4 ([@fabaff] - [#30347]) ([zeroconf docs])
-- Migrate startca tests from coroutine to async/await ([@frenck] - [#30354])
-- Migrate teksavvy tests from coroutine to async/await ([@frenck] - [#30353])
-- Migrate timer tests from coroutine to async/await ([@frenck] - [#30352])
-- Migrate yr tests from coroutine to async/await ([@frenck] - [#30351])
-- Fix media_player example for select_source service ([@JeffLIrion] - [#30358])
-- Upgrade python_opendata_transport to 0.2.1 ([@fabaff] - [#30348]) ([swiss_public_transport docs])
-- Fix HVAC mode for Tesla ([@alandtse] - [#30287]) ([tesla docs])
-- Add attributes to fritz device_tracker ([@AaronDavidSchneider] - [#30350]) ([fritz docs])
-- Migrate mailbox tests from coroutine to async/await ([@frenck] - [#30361])
-- Migrate hassio tests from coroutine to async/await ([@frenck] - [#30363])
-- Migrate websocket_api tests from coroutine to async/await ([@frenck] - [#30364])
-- Migrate config tests from coroutine to async/await ([@frenck] - [#30366])
-- Migrate counter tests from coroutine to async/await ([@frenck] - [#30368])
-- Migrate owntracks tests from coroutine to async/await ([@frenck] - [#30369])
-- Migrate no_ip tests from coroutine to async/await ([@frenck] - [#30370])
-- Migrate camera tests from coroutine to async/await ([@frenck] - [#30372])
-- Migrate cast tests from coroutine to async/await ([@frenck] - [#30374])
-- Migrate ffmpeg tests from coroutine to async/await ([@frenck] - [#30375])
-- Migrate discovery tests from coroutine to async/await ([@frenck] - [#30376])
-- Migrate google_* tests from coroutine to async/await ([@frenck] - [#30377])
-- Add charging rate sensor to Tesla ([@alandtse] - [#30286]) ([tesla docs])
-- Restore state for Rfxtrx devices ([@Ernst79] - [#30309]) ([rfxtrx docs])
-- Remove unnessecary rfxtrx light property def ([@Ernst79] - [#30397]) ([rfxtrx docs])
-- Remove unnecessary string literal concatenations ([@scop] - [#30360])
-- Bump pre-commit to 1.21.0 ([@frenck] - [#30406])
-- fix issuecomment-570284682 ([@AaronDavidSchneider] - [#30405]) ([fritz docs])
-- Migrate local_file tests from coroutine to async/await ([@frenck] - [#30392])
-- Migrate fido tests from coroutine to async/await ([@frenck] - [#30391])
-- Migrate freedns tests from coroutine to async/await ([@frenck] - [#30390])
-- Migrate group tests from coroutine to async/await ([@frenck] - [#30389])
-- Migrate generic tests from coroutine to async/await ([@frenck] - [#30388])
-- Migrate media_player tests from coroutine to async/await ([@frenck] - [#30387])
-- Migrate frontend tests from coroutine to async/await ([@frenck] - [#30386])
-- Bump miflora and bluepy ([@springstan] - [#30411]) ([decora docs]) ([miflora docs])
-- Add generic command functionality to denonavr ([@bendavid] - [#29295]) ([denonavr docs])
-- Add generic command/button functionality to webostv ([@bendavid] - [#30379]) ([webostv docs])
-- Axis - Improve tests ([@Kane610] - [#30415])
-- Cleanup of state handling in webostv ([@bendavid] - [#30416]) ([webostv docs]) (breaking change)
-- Remove ZHA establish device mappings function ([@dmulcahey] - [#30423]) ([zha docs])
-- Implemented media_play & media_pause / push to version 0.7.11 of denonavr ([@scarface-4711] - [#30421]) ([denonavr docs])
-- Add RTSP stream support for UVC (Unifi Video Client) integration ([@ochlocracy] - [#30297]) ([uvc docs])
-- Fix set tilt position ([@tetienne] - [#30428]) ([somfy docs])
-- Fix number of times seen in debug message ([@scop] - [#30429]) ([bluetooth_le_tracker docs])
-- Use config entry unique id for deCONZ ([@Kane610] - [#30122]) ([deconz docs])
-- Rework FlowManager to use inheritance ([@Jc2k] - [#30133]) ([auth docs]) ([config docs])
-- convert to integer if rounding precision is zero ([@agners] - [#30226]) ([filter docs])
-- Don't allow badly formed upnp devices to kill auto discovery ([@imduffy15] - [#30342]) ([deconz docs]) ([hue docs])
-- Mark API key as deprecated ([@elupus] - [#30402]) ([google_assistant docs])
-- Axis - Improve tests based on feedback ([@Kane610] - [#30430])
-- Update HomeKit position state characteristic for covers ([@neffs] - [#27867]) ([homekit docs])
-- Handle telegram event commands with args ([@sergioisidoro] - [#30254]) ([telegram_bot docs])
-- Various string cleanups ([@scop] - [#30435])
-- Add KEF speakers integration ([@basnijholt] - [#28959]) ([kef docs]) (new-integration)
-- WIP deCONZ - Support Fyrtur/Kadrilj battery sensors ([@Kane610] - [#30403]) ([deconz docs])
-- isort homekit ([@Jc2k] - [#30437]) ([homekit docs])
-- Don't expose flows that aren't initialised. ([@Jc2k] - [#30432])
-- Check status field for UPS online binary sensor ([@andersonshatch] - [#30144]) ([apcupsd docs])
-- deCONZ - Improve tests based on Martins feedback in Axis integration ([@Kane610] - [#30438])
-- Bump ring to 0.2.9 ([@tchellomello] - [#30439]) ([ring docs])
-- Improve tests based on Martins feedback from Axis improve tests ([@Kane610] - [#30442])
-- Defer homekit_controller initial poll after all entities are created ([@Jc2k] - [#30355]) ([homekit_controller docs])
-- Implement supported locales for Alexa capabilities ([@ochlocracy] - [#30285]) ([alexa docs])
-- Axis - Remove manual configuration and legacy config file import ([@Kane610] - [#30365]) ([axis docs]) (breaking change)
-- Add Sentry component ([@dcramer] - [#30422]) ([sentry docs]) (new-integration)
-- Extract Collection helper from Person integration ([@balloob] - [#30313]) ([person docs]) ([websocket_api docs])
-- Fix async call inside sync context ([@brefra] - [#30458]) ([velbus docs])
-- Fix counter with empty config ([@pnbruckner] - [#30454]) ([counter docs])
-- Allow all sources and sound modes to be selected in google assistant ([@elupus] - [#30418]) ([google_assistant docs])
-- Make Axis integration use config entry unique id ([@Kane610] - [#30461]) ([axis docs])
-- Only return remote UI url if remote UI enabled ([@balloob] - [#30453]) ([cloud docs])
-- Allow adding unique device ID to mobile app registration ([@balloob] - [#30457]) ([mobile_app docs])
-- Bump elgato to 0.2.0 ([@frenck] - [#30485]) ([elgato docs])
-- Fix WLED light transition ([@frenck] - [#30490]) ([wled docs])
-- Add unique ID to elgato config entries ([@frenck] - [#30486]) ([elgato docs])
-- Bump adguardhome to 0.4.0 ([@frenck] - [#30483]) ([adguard docs])
-- Add unique ID to WLED config entries ([@frenck] - [#30480]) ([wled docs])
-- Improve WLED pure white support for RGBW ([@frenck] - [#30477]) ([wled docs]) (breaking change)
-- Bump wled to 0.2.1 ([@frenck] - [#30474]) ([wled docs])
-- Bump twentemilieu to 0.2.0 ([@frenck] - [#30471]) ([twentemilieu docs])
-- deCONZ - Allow manual configuration to update existing configuration ([@Kane610] - [#30469]) ([deconz docs])
-- Add Zigbee group binding to ZHA ([@dmulcahey] - [#30433]) ([zha docs])
-- Fix timer with empty config ([@pnbruckner] - [#30463]) ([timer docs])
-- Mobile App add device tracker to person registering app ([@balloob] - [#30460]) ([mobile_app docs]) ([person docs])
-- Axis - Allow manual configuration to update existing configuration ([@Kane610] - [#30467]) ([axis docs])
-- Add person reload service ([@balloob] - [#30493]) ([person docs])
-- Add unique id property for Vizio devices so they get added to entity registry ([@raman325] - [#30497]) ([vizio docs])
-- Restore state helper to work with entity registry restoration ([@balloob] - [#30451])
-- Be consistent with Home Assistant and Hass.io spelling ([@scop] - [#30500])
-- Migrate automatic tests from coroutine to async/await ([@frenck] - [#30371])
-- Remove double person data validation ([@balloob] - [#30501]) ([person docs])
-- Add support for v1 and v2 HomeKit fans. ([@Jc2k] - [#30503]) ([homekit_controller docs]) (new-platform)
-- Preserve new BLE tracker item name if seen before adding discovery ([@scop] - [#30318]) ([bluetooth_le_tracker docs])
-- Migrate collection of component tests from coroutine to async/await ([@frenck] - [#30504])
-- Add LED control of push buttons and bump velbus-library ([@brefra] - [#30445]) ([velbus docs])
-- Bump teslajsonpy to 0.2.2 ([@alandtse] - [#30512]) ([tesla docs])
-- deCONZ - Rotation support for Xiaomi magic cube ([@FrengerH] - [#30472]) ([deconz docs])
-- Spell Zigbee consistently, with lowercase "b" ([@scop] - [#30440]) ([emulated_hue docs]) ([zigbee docs])
-- Add HmIP-PMFS and HmIP-WHS2 to HomematicIP Cloud ([@SukramJ] - [#30325]) ([homematicip_cloud docs])
-- Add surepetcare component ([@benleb] - [#24426]) ([surepetcare docs]) (new-integration)
-- Add support for homekit air quality sensors ([@Jc2k] - [#30510]) ([homekit_controller docs]) (new-platform)
-- Set required_features field when registering fan services ([@Jc2k] - [#30516]) ([fan docs]) ([homekit_controller docs])
-- Add Brother Printer integration ([@bieniu] - [#30359]) ([brother docs]) (new-integration)
-- Format all manifests with prettier ([@frenck] - [#30521])
-- Fix AVM FRITZ!DECT switch total consumption ([@Alexxander0] - [#30478])
-- Register 'androidtv.download' and 'androidtv.upload' services ([@JeffLIrion] - [#30086]) ([androidtv docs])
-- Allow specific status codes while notifying mobile_app devices ([@rccoleman] - [#30496]) ([mobile_app docs])
-- Correct integration names in manifests (A-B) ([@frenck] - [#30527])
-- Fire restarted event on restarting active timer ([@mnigbur] - [#30475]) ([timer docs]) (breaking change)
-- Bump synologydsm to 0.3.0 ([@Quentame] - [#30529]) ([synologydsm docs])
-- Add pilight dimmer as light component ([@Trekky12] - [#30107]) ([pilight docs]) (new-platform)
-- Add "autobypass" option when arming AlarmDecoder integration ([@lexam79] - [#30002]) ([alarmdecoder docs])
-- Update vizio component to prepare for config flow and zeroconf support ([@raman325] - [#30522]) ([vizio docs])
-- Correct names in manifests (C-L) ([@frenck] - [#30532])
-- Use collection helpers for input_boolean ([@Adminiuga] - [#30514]) ([input_boolean docs])
-- Add venstar PIN to config and client initialization ([@csfreak] - [#30300]) ([venstar docs])
-- Swiss Transport Data: Save delay on sensor ([@colinfrei] - [#30526]) ([swiss_public_transport docs])
-- Update manifest.json: Typo fixed ([@casperklein] - [#30542]) ([default_config docs])
-- Upgrade to use new version of HASS-nabucasa ([@balloob] - [#30506]) ([cloud docs])
-- Correct names in manifests (M-P) ([@frenck] - [#30541])
-- Bump adb-shell to 0.1.1 and androidtv to 0.0.38 ([@JeffLIrion] - [#30539]) ([androidtv docs])
-- Catch UnicodeDecodeError exceptions in 'androidtv.adb_command' service ([@JeffLIrion] - [#30538]) ([androidtv docs])
-- Remove `suppress_warning` from config options for vizio component ([@raman325] - [#30536]) ([vizio docs]) (breaking change)
-- Use capability attributes in climate ([@balloob] - [#30544]) ([climate docs])
-- Correct names in manifests (Q-S) ([@frenck] - [#30543])
-- Update featured integrations screenshot in README ([@springstan] - [#30134])
-- Correct names in manifests (T-Z) ([@frenck] - [#30546])
-- Add TMB sensor ([@alemuro] - [#27964]) ([tmb docs]) (new-integration)
-- Add reset_energy_counter service to Homematic IP Cloud ([@SukramJ] - [#30256]) ([homematicip_cloud docs])
-- Add Integration Quality Scale to manifest ([@frenck] - [#30547])
-- Ease code before adding color and temperature to light template ([@tetienne] - [#30455]) ([template docs])
-- Entity Component to no longer generate automatic groups ([@balloob] - [#23789]) ([automation docs]) ([calendar docs]) ([cover docs]) ([device_tracker docs]) ([fan docs]) ([light docs]) ([lock docs]) ([plant docs]) ([remember_the_milk docs]) ([remote docs]) ([script docs]) ([switch docs]) ([vacuum docs]) (breaking change)
-- Fix incorrect Rainmachine dict lookups ([@bachya] - [#30550]) ([rainmachine docs])
-- Fix missing strings for deconz magic cube rotation support ([@FrengerH] - [#30552]) ([deconz docs])
-- Fix hue flashing innr lights ([@InuSasha] - [#29828]) ([hue docs])
-- Migrate Integration Quality Scale from docs to manifest: internal ([@frenck] - [#30551])
-- Updated frontend to 20200107.0 ([@bramkragten] - [#30561]) ([frontend docs])
-- Add command to delete lovelace config ([@bramkragten] - [#30558]) ([lovelace docs])
-- Add android repo to issue template ([@dshokouhi] - [#30571])
-- Bump pyRFXtrx to 0.25 ([@Ernst79] - [#30566]) ([rfxtrx docs]) (breaking change)
-- deCONZ - Make sensors sorted on creation for deterministic order ([@Kane610] - [#30569]) ([deconz docs])
-- deCONZ - Fix device automations ([@Kane610] - [#30577]) ([deconz docs])
-- Trigger automation without skipping condition ([@Santobert] - [#28484]) ([automation docs])
-- Use more consts for person implementation ([@Adminiuga] - [#30553]) ([person docs])
-- Migrate Integration Quality Scale from docs to manifest ([@frenck] - [#30579])
-- Add missing string for already_configured in Brother integration ([@bieniu] - [#30584]) ([brother docs])
-- Bump adguardhome to 0.4.1 ([@frenck] - [#30586]) ([adguard docs])
-- Add missing string for already_configured in GIOS integration ([@bieniu] - [#30590]) ([gios docs])
-- evohome: allow two round thermostats per gateway ([@zxdavb] - [#30589]) ([evohome docs])
-- Updated frontend to 20200108.0 ([@bramkragten] - [#30591]) ([frontend docs])
-- Fix WLED transition time unit ([@frenck] - [#30583]) ([wled docs])
-- Add Stookalert integration ([@fwestenberg] - [#30306]) ([stookalert docs]) (new-integration)
-- The MFI Dimmer Switch model is missing from the list, causing the mfi Wall switches not to be recognized. ([@mohmacht] - [#30572]) ([mfi docs])
-- Add last_online and level attribute to steam online ([@mfaraco] - [#30321]) ([steam_online docs])
-- Fix upnp raw sensor state formatting when None ([@pnbruckner] - [#30444]) ([upnp docs]) (beta fix)
-- Implement capability attributes ([@balloob] - [#30545]) ([fan docs]) ([media_player docs]) ([vacuum docs]) ([water_heater docs]) (beta fix)
-- Add Ring config flow ([@balloob] - [#30564]) ([ring docs]) (breaking change) (beta fix)
-- Fix problem with restoring POE control ([@Kane610] - [#30597]) ([unifi docs]) (beta fix)
-- Set body size for Proxy / streams to 16mb ([@pvizeli] - [#30608]) ([http docs]) (beta fix)
-- Bump Adafruit_BBIO to 1.1.1 ([@springstan] - [#30630]) ([bbb_gpio docs]) (beta fix)
-- Do not save last_seen if older than prev_seen ([@pnbruckner] - [#30647]) ([life360 docs]) (beta fix)
-- Fix HomeKit with entity registry restoration where supported_features is a non-None falsey ([@Jc2k] - [#30657]) ([homekit docs]) (beta fix)
-- Fix ZHA temperature sensor restoration ([@Adminiuga] - [#30661]) ([zha docs]) (beta fix)
-- Update ON/OFF condition and triggers to match documentation and UI, issue #30462 ([@davet2001] - [#30663]) ([binary_sensor docs]) (breaking change) (beta fix)
-- Upgrade Ring to new version ([@balloob] - [#30666]) ([ring docs]) (beta fix)
-- Fix Error with HomematicIP Cloud Cover ([@SukramJ] - [#30667]) ([homematicip_cloud docs]) (beta fix)
-- Ring OTP improvement ([@balloob] - [#30688]) ([ring docs]) (beta fix)
-- Log error when integration is missing platform setup ([@balloob] - [#30690]) (beta fix)
-- Fix update person validation ([@balloob] - [#30691]) ([person docs]) (beta fix)
-- Fix discovery for oauth2 flow implementations ([@frenck] - [#30700]) (beta fix)
-- Revert "Forget auth token when going offline so we can reconnect (#26630)" ([@pnbruckner] - [#30705]) ([amcrest docs]) (beta fix)
-- Fix Ring wifi sensors ([@balloob] - [#30735]) ([ring docs]) (beta fix)
-- update aiopylgtv to 0.2.5 ([@bendavid] - [#30702]) ([webostv docs]) (beta fix)
-- update aiopylgtv to 0.2.6 ([@bendavid] - [#30739]) ([webostv docs]) (beta fix)
-- Bump ZHA quirks to 0.0.31 ([@dmulcahey] - [#30740]) ([zha docs]) (beta fix)
-- Update Ring to 0.6.0 ([@balloob] - [#30748]) ([ring docs]) (beta fix)
-- Set default locale for cloud Alexa config ([@balloob] - [#30749]) ([alexa docs]) ([cloud docs]) (beta fix)
-- Bump teslajsonpy to 0.2.3 ([@alandtse] - [#30750]) ([tesla docs]) (beta fix)
-- Update pyhomematic to 0.1.63 ([@danielperna84] - [#30594]) ([homematic docs]) (beta fix)
-- Refactor HomeMatic / Fix issue with 0.104/dev ([@pvizeli] - [#30752]) ([homematic docs]) (beta fix)
-- bump aiokef to 0.2.5 which uses locks ([@basnijholt] - [#30753]) ([kef docs]) (beta fix)
-- Fix HomeKit behavior with lights supporting color and temperature ([@frenck] - [#30756]) ([homekit docs]) (beta fix)
-- Revert #29701 ([@pvizeli] - [#30766]) ([zwave docs]) (beta fix)
-- Refactor Ring data handling ([@balloob] - [#30777]) ([ring docs]) (beta fix)
-- Restore unit_of_measurement from entity registry ([@Jc2k] - [#30780]) (beta fix)
+- 将 decora_wifi 的导入移至顶部 ([@springstan] - [#29439]) ([decora_wifi docs])
+- 使 hassfest 更严格 ([@balloob] - [#29494])
+- 将 ambient_station 的导入移至顶部 ([@springstan] - [#29497]) ([ambient_station docs])
+- 将 google_pubsub 的导入移至顶部 ([@springstan] - [#29498]) ([google_pubsub docs])
+- 将 hue 的导入移至顶部 ([@springstan] - [#29501]) ([hue docs])
+- 将 google_translate 的导入移至顶部 ([@springstan] - [#29499]) ([google_translate docs])
+- 将 http 的导入移至顶部 ([@springstan] - [#29500]) ([http docs])
+- 将 system_log 的导入移至顶部 ([@springstan] - [#29465]) ([system_log docs])
+- 将 group 的导入移至顶部 ([@springstan] - [#29485]) ([group docs])
+- 将 frontend 的导入移至顶部 ([@springstan] - [#29487]) ([frontend docs])
+- 将 ipma 的导入移至顶部 ([@springstan] - [#29507]) ([ipma docs])
+- 将 mediaroom 的导入移至顶部 ([@springstan] - [#29509]) ([mediaroom docs])
+- 将 islamic_prayer_times 的导入移至顶部 ([@springstan] - [#29506]) ([islamic_prayer_times docs])
+- 将 mobile_app 的导入移至顶部 ([@springstan] - [#29511]) ([mobile_app docs])
+- 将 meteoalarm 的导入移至顶部 ([@springstan] - [#29510]) ([meteoalarm docs])
+- 将 statistics 的导入移至顶部 ([@springstan] - [#29223]) ([statistics docs])
+- 将 monoprice 的导入移至顶部 ([@springstan] - [#29516]) ([monoprice docs])
+- 将 mysensors 的导入移至顶部 ([@springstan] - [#29517]) ([mysensors docs])
+- 将 ign_sismologia 的导入移至顶部 ([@springstan] - [#29523]) ([ign_sismologia docs])
+- 将 nextbus 的导入移至顶部 ([@springstan] - [#29520]) ([nextbus docs])
+- 将 switcher_kis 的导入移至顶部 ([@springstan] - [#29530]) ([switcher_kis docs])
+- 为 emulated_hue 添加完整状态视图（使用 emulated_hue 的应用，如 'sleep cycle' 和 'sleep as android'）([@orrpan] - [#26650]) ([emulated_hue docs])
+- 将 mochad 的导入移至顶部 ([@springstan] - [#29514]) ([mochad docs])
+- 为 input_boolean 添加重载服务 ([@Adminiuga] - [#29379]) ([input_boolean docs])
+- 将 izone 的导入移至顶部 ([@springstan] - [#29508]) ([izone docs])
+- 将 modbus 的导入移至顶部 ([@springstan] - [#29515]) ([modbus docs])
+- 将 pytest 升级到 5.3.1 ([@frenck] - [#29535])
+- 将 nx584 的导入移至顶部 ([@springstan] - [#29537]) ([nx584 docs])
+- 将 pjlink 的导入移至顶部 ([@springstan] - [#29540]) ([pjlink docs])
+- 将 smhi 的导入移至顶部 ([@springstan] - [#29545]) ([smhi docs])
+- 将 sleepiq 的导入移至顶部 ([@springstan] - [#29544]) ([sleepiq docs])
+- 将 toon 的导入移至顶部 ([@springstan] - [#29553]) ([toon docs])
+- 将 influxdb 的导入移至顶部 ([@springstan] - [#29513]) ([influxdb docs])
+- 将 heatmiser 的导入移至顶部 ([@springstan] - [#29562]) ([heatmiser docs])
+- 将 plant 的导入移至顶部 ([@springstan] - [#29543]) ([plant docs])
+- 将 spc 的导入移至顶部 ([@springstan] - [#29547]) ([spc docs])
+- 将 lightwave 升级到 0.17 ([@shortbloke] - [#29566]) ([lightwave docs])
+- 添加设置 netatmo 家庭供暖计划的服务 ([@1v0dev] - [#29244]) ([netatmo docs])
+- 将 homematic 的导入移至顶部 ([@springstan] - [#29558]) ([homematic docs])
+- 使用 "kB" 和 "s" 作为 UPnP/IGD 的单位 ([@scop] - [#29552]) ([upnp docs])（破坏性变更）
+- 将 certifi 升级到 >=2019.11.28 ([@fabaff] - [#29571])
+- 将 notion 的导入移至顶部 ([@springstan] - [#29539]) ([notion docs])
+- 将 soundtouch 的导入移至顶部 ([@springstan] - [#29546]) ([soundtouch docs])
+- 将 BaseException 视为过于宽泛 ([@scop] - [#29573]) ([whois docs])
+- 将 zha 的导入移至顶部 ([@springstan] - [#29555]) ([zha docs])
+- 将 openuv 的导入移至顶部 ([@springstan] - [#29541]) ([openuv docs])
+- 将 onboarding 的导入移至顶部 ([@springstan] - [#29542]) ([onboarding docs])
+- 将 Travis dist 更新为 bionic ([@scop] - [#29575])
+- 将 pyyaml 升级到 5.2.0 ([@fabaff] - [#29586])
+- 添加重启 Freebox 的服务 ([@SNoof85] - [#29525]) ([freebox docs])
+- 改进 Tahoma Velux 支持 ([@butako] - [#27920]) ([tahoma docs])
+- 将 automation.reload 服务注册为管理员服务。([@Adminiuga] - [#29582]) ([automation docs])
+- 添加 input_datetime 重载服务。([@Adminiuga] - [#29581]) ([input_datetime docs])
+- 添加 input_number.reload 管理员服务。([@Adminiuga] - [#29584]) ([input_number docs])
+- 更改 partly-cloudy-night 的图标 ([@Mariusthvdb] - [#29601]) ([darksky docs])
+- 添加额外的魔方（Magic Cube）型号 ([@SukramJ] - [#29598]) ([deconz docs])
+- 添加 Elgato Key Light 集成 ([@frenck] - [#29592]) ([elgato docs])（新集成）
+- 将 google_assistant 的导入移至顶部 ([@springstan] - [#29561]) ([google_assistant docs])
+- 将 tellduslive 的导入移至顶部 ([@springstan] - [#29550]) ([tellduslive docs])
+- 将 stream 的导入移至顶部 ([@springstan] - [#29548]) ([stream docs])
+- 为 utility_meter 组件添加季度周期 ([@aamcrae] - [#29534]) ([utility_meter docs])
+- 提升 freebox API 版本 ([@SNoof85] - [#29527]) ([freebox docs])
+- 将 websocket_api 的导入移至顶部 ([@springstan] - [#29556]) ([websocket_api docs])
+- 将 fido 的导入移至顶部 ([@springstan] - [#29557]) ([fido docs])
+- 添加 Huawei LTE 重启和清除流量统计服务 ([@scop] - [#29594]) ([huawei_lte docs])
+- 按 PEP8 为 airly 排序导入 ([@basnijholt] - [#29615]) ([airly docs])
+- 按 PEP8 为 alarm_control_panel 排序导入 ([@basnijholt] - [#29616]) ([alarm_control_panel docs])
+- 按 PEP8 为 air_quality 排序导入 ([@basnijholt] - [#29614]) ([air_quality docs])
+- 按 PEP8 为 ads 排序导入 ([@basnijholt] - [#29613]) ([ads docs])
+- 按 PEP8 为 abode 排序导入 ([@basnijholt] - [#29610]) ([abode docs])
+- 按 PEP8 为 actiontec 排序导入 ([@basnijholt] - [#29612]) ([actiontec docs])
+- 按 PEP8 为 acer_projector 排序导入 ([@basnijholt] - [#29611]) ([acer_projector docs])
+- 按 PEP8 为 components 排序导入 ([@basnijholt] - [#29609])
+- 按 PEP8 为 yweather 排序导入 ([@basnijholt] - [#29608])
+- 将 keyring 升级到 19.3.0，keyrings.alt 升级到 3.2.0 ([@fabaff] - [#29607])
+- 按 PEP8 为 auth 排序导入 ([@basnijholt] - [#29619]) ([auth docs])
+- 按 PEP8 为 alexa 排序导入 ([@basnijholt] - [#29618]) ([alexa docs])
+- 按 PEP8 为 buienradar 排序导入 ([@basnijholt] - [#29623]) ([buienradar docs])
+- 添加 IntesisHome 空调平台 ([@jnimmo] - [#25364]) ([intesishome docs])（新集成）
+- 不转义命令参数 ([@Hypfer] - [#29504]) ([squeezebox docs])
+- 修复文件权限 ([@fabaff] - [#29635]) ([dsmr_reader docs]) ([here_travel_time docs]) ([tahoma docs])
+- 按 PEP8 为 axis 排序导入 ([@basnijholt] - [#29621]) ([axis docs])
+- 按 PEP8 为 hassio 排序导入 ([@basnijholt] - [#29634]) ([hassio docs])
+- 显式向 DeconzSession 传入参数 ([@Kane610] - [#29617]) ([deconz docs])
+- 使用 isort 按 PEP8 为 fan 排序导入 ([@basnijholt] - [#29632]) ([fan docs])
+- 使用 isort 按 PEP8 为 automation 排序导入 ([@basnijholt] - [#29620]) ([automation docs])
+- 使用 isort 按 PEP8 为 cast 排序导入 ([@basnijholt] - [#29624]) ([cast docs])
+- 使用 isort 按 PEP8 为 binary_sensor 排序导入 ([@basnijholt] - [#29622]) ([binary_sensor docs])
+- 将 homekit_controller 的导入移至顶部 ([@springstan] - [#29564])
+- 使用 isort 按 PEP8 为 climate 排序导入 ([@basnijholt] - [#29625]) ([climate docs])
+- 使用 isort 按 PEP8 为 command_line 排序导入 ([@basnijholt] - [#29627]) ([command_line docs])
+- 使用 isort 按 PEP8 为 config 排序导入 ([@basnijholt] - [#29628]) ([config docs])
+- 使用 isort 按 PEP8 为 cover 排序导入 ([@basnijholt] - [#29629]) ([cover docs])
+- 使用 isort 按 PEP8 为 demo 排序导入 ([@basnijholt] - [#29630]) ([demo docs])
+- 使用 isort 按 PEP8 为 cloud 排序导入 ([@basnijholt] - [#29626]) ([cloud docs])
+- 使用 isort 按 PEP8 为 ecobee 排序导入 ([@basnijholt] - [#29631]) ([ecobee docs])
+- 按 PEP8 为 homekit_controller 排序导入 ([@basnijholt] - [#29646]) ([homekit_controller docs])
+- 使用 isort 按 PEP8 为 mqtt 排序导入 ([@basnijholt] - [#29649]) ([mqtt docs])
+- 使用 isort 按 PEP8 为 light 排序导入 ([@basnijholt] - [#29648]) ([light docs]) ([mqtt docs])
+- 按 PEP8 为 homekit 排序导入 ([@basnijholt] - [#29645]) ([homekit docs])
+- 使用 isort 按 PEP8 为 vacuum 排序导入 ([@basnijholt] - [#29650]) ([mqtt docs]) ([vacuum docs])
+- 修复文件权限 ([@fabaff] - [#29660]) ([intesishome docs])
+- 按 PEP8 为 recorder 排序导入 ([@basnijholt] - [#29652]) ([recorder docs])
+- 按 PEP8 为 switch 排序导入 ([@basnijholt] - [#29654]) ([switch docs])
+- 按 PEP8 为 template 排序导入 ([@basnijholt] - [#29655]) ([template docs])
+- 按 PEP8 为 hive 排序导入 ([@basnijholt] - [#29669]) ([hive docs])
+- 按 PEP8 为 starline 排序导入 ([@basnijholt] - [#29653]) ([starline docs])
+- 更改 Worx Landroid 传感器的状态值 ([@geraldhansen] - [#27453]) ([worxlandroid docs])（破坏性变更）
+- 按 PEP8 为 plex 排序导入 ([@basnijholt] - [#29708]) ([plex docs])
+- 按 PEP8 为 cert_expiry 排序导入 ([@basnijholt] - [#29705]) ([cert_expiry docs])
+- 按 PEP8 为 geonetnz_volcano 排序导入 ([@basnijholt] - [#29716]) ([geonetnz_volcano docs])
+- 按 PEP8 为 eufy 排序导入 ([@basnijholt] - [#29715]) ([eufy docs])
+- 按 PEP8 为 dialogflow 排序导入 ([@basnijholt] - [#29714]) ([dialogflow docs])
+- 按 PEP8 为 kodi 排序导入 ([@basnijholt] - [#29721]) ([kodi docs])
+- 为 vera 组件添加测试 ([@vangorra] - [#28340]) ([vera docs])
+- 添加 Signal Messenger 集成 ([@bbernhard] - [#28537]) ([signalmessenger docs])（新集成）
+- 防止 Doorbird 平台在单个 doorbird 失败时整体失败 ([@gjbadros] - [#29374]) ([doorbird docs])
+- 按 PEP8 为 velbus 排序导入 ([@basnijholt] - [#29676]) ([velbus docs])
+- 主动报告 Alexa Endpoint Health 属性 ([@clapbr] - [#29736]) ([alexa docs])
+- 按 PEP8 为 pi_hole 排序导入 ([@basnijholt] - [#29726]) ([pi_hole docs])
+- 使用 isort 按 PEP8 为 homeassistant 排序导入 ([@basnijholt] - [#29718]) ([homeassistant docs])
+- 使用 isort 按 PEP8 为 zone 排序导入 ([@basnijholt] - [#29712]) ([zone docs])
+- 使用 isort 按 PEP8 为 group 排序导入 ([@basnijholt] - [#29713])
+- 按 PEP8 为 neato 排序导入 ([@basnijholt] - [#29724]) ([neato docs])
+- 按 PEP8 为 input_text 排序导入 ([@basnijholt] - [#29719]) ([input_text docs])
+- 按 PEP8 为 linky 排序导入 ([@basnijholt] - [#29722])
+- 按 PEP8 为 minio 排序导入 ([@basnijholt] - [#29723]) ([minio docs])
+- 按 PEP8 为 netgear_lte 排序导入 ([@basnijholt] - [#29725]) ([netgear_lte docs])
+- 按 PEP8 为 iqvia 排序导入 ([@basnijholt] - [#29720]) ([iqvia docs])
+- 按 PEP8 为 gpslogger 排序导入 ([@basnijholt] - [#29717]) ([gpslogger docs])
+- 按 PEP8 为 soma 排序导入 ([@basnijholt] - [#29709]) ([soma docs])
+- 按 PEP8 为 verisure 排序导入 ([@basnijholt] - [#29711]) ([verisure docs])
+- 按 PEP8 为 darksky 排序导入 ([@basnijholt] - [#29706]) ([darksky docs])
+- 按 PEP8 为 aws 排序导入 ([@basnijholt] - [#29704]) ([aws docs])
+- 按 PEP8 为 device_automation 排序导入 ([@basnijholt] - [#29707]) ([device_automation docs])
+- 按 PEP8 为 arest 排序导入 ([@basnijholt] - [#29703]) ([arest docs])
+- 按 PEP8 为 arduino 排序导入 ([@basnijholt] - [#29702]) ([arduino docs])
+- 按 PEP8 为 almond 排序导入 ([@basnijholt] - [#29688]) ([almond docs])
+- 按 PEP8 为 geonetnz_quakes 排序导入 ([@basnijholt] - [#29668]) ([geonetnz_quakes docs])
+- 将 nsw_fuel_station 的导入移至顶部 ([@springstan] - [#29538]) ([nsw_fuel_station docs])
+- 按 PEP8 为 jewish_calendar 排序导入 ([@basnijholt] - [#29697]) ([jewish_calendar docs])
+- 按 PEP8 为 opentherm_gw 排序导入 ([@basnijholt] - [#29671]) ([opentherm_gw docs])
+- 按 PEP8 为 xiaomi_miio 排序导入 ([@basnijholt] - [#29677]) ([xiaomi_miio docs])
+- 按 PEP8 为 met 排序导入 ([@basnijholt] - [#29699]) ([met docs])
+- 按 PEP8 为 locative 排序导入 ([@basnijholt] - [#29698]) ([locative docs])
+- 按 PEP8 为 file 排序导入 ([@basnijholt] - [#29694]) ([file docs])
+- 按 PEP8 为 ifttt 排序导入 ([@basnijholt] - [#29696]) ([ifttt docs])
+- 按 PEP8 为 geofency 排序导入 ([@basnijholt] - [#29695]) ([geofency docs])
+- 按 PEP8 为 counter 排序导入 ([@basnijholt] - [#29692]) ([counter docs])
+- 按 PEP8 为 ffmpeg 排序导入 ([@basnijholt] - [#29693]) ([ffmpeg docs])
+- 使用 isort 按 PEP8 为 broadlink 排序导入 ([@basnijholt] - [#29690]) ([broadlink docs])
+- 按 PEP8 为 ambiclimate 排序导入 ([@basnijholt] - [#29689]) ([ambiclimate docs])
+- 按 PEP8 为 camera 排序导入 ([@basnijholt] - [#29691]) ([camera docs])
+- 使用 isort 按 PEP8 为 netatmo 排序导入 ([@basnijholt] - [#29682]) ([netatmo docs])
+- 按 PEP8 为 specific_devices 排序导入 ([@basnijholt] - [#29687])
+- 按 PEP8 为 wemo 排序导入 ([@basnijholt] - [#29685]) ([wemo docs])
+- 按 PEP8 为 utility_meter 排序导入 ([@basnijholt] - [#29710]) ([utility_meter docs])
+- 按 PEP8 为 vesync 排序导入 ([@basnijholt] - [#29684]) ([vesync docs])
+- 按 PEP8 为 iaqualink 排序导入 ([@basnijholt] - [#29681]) ([iaqualink docs])
+- 按 PEP8 为 sensor 排序导入 ([@basnijholt] - [#29683]) ([sensor docs])
+- 按 PEP8 为 ring 排序导入 ([@basnijholt] - [#29680])
+- 按 PEP8 为 http 排序导入 ([@basnijholt] - [#29679])
+- 按 PEP8 为 dyson 排序导入 ([@basnijholt] - [#29678])
+- 按 PEP8 为 somfy 排序导入 ([@basnijholt] - [#29675]) ([somfy docs])
+- 按 PEP8 为 nest 排序导入 ([@basnijholt] - [#29670]) ([nest docs])
+- 按 PEP8 为 rest 排序导入 ([@basnijholt] - [#29674]) ([rest docs])
+- 按 PEP8 为 pilight 排序导入 ([@basnijholt] - [#29673]) ([pilight docs])
+- 按 PEP8 为 owntracks 排序导入 ([@basnijholt] - [#29672]) ([owntracks docs])
+- 按 PEP8 为 emulated_hue 排序导入 ([@basnijholt] - [#29667]) ([emulated_hue docs])
+- 按 PEP8 为 device_tracker 排序导入 ([@basnijholt] - [#29666]) ([device_tracker docs])
+- 按 PEP8 为 media_player 排序导入 ([@basnijholt] - [#29665]) ([media_player docs])
+- 按 PEP8 为 lock 排序导入 ([@basnijholt] - [#29663]) ([lock docs])
+- 按 PEP8 为 unifi 排序导入 ([@basnijholt] - [#29656]) ([unifi docs])
+- 按 PEP8 为 deconz 排序导入 ([@basnijholt] - [#29659])
+- 按 PEP8 为 zwave 排序导入 ([@basnijholt] - [#29658]) ([zwave docs])
+- 按 PEP8 为 websocket_api 排序导入 ([@basnijholt] - [#29657]) ([websocket_api docs])
+- 按 PEP8 为 pushbullet 排序导入 ([@basnijholt] - [#29748]) ([pushbullet docs])
+- 按 PEP8 为 versasense 排序导入 ([@basnijholt] - [#29753]) ([versasense docs])
+- 按 PEP8 为 remote 排序导入 ([@basnijholt] - [#29749]) ([remote docs])
+- 按 PEP8 为 yeelight 排序导入 ([@basnijholt] - [#29755]) ([yeelight docs])
+- 按 PEP8 为 solarlog 排序导入 ([@basnijholt] - [#29752]) ([solarlog docs])
+- 按 PEP8 为 scene 排序导入 ([@basnijholt] - [#29750]) ([scene docs])
+- 按 PEP8 为 vicare 排序导入 ([@basnijholt] - [#29754]) ([vicare docs])
+- 按 PEP8 为 plaato 排序导入 ([@basnijholt] - [#29747]) ([plaato docs])
+- 按 PEP8 为 shopping_list 排序导入 ([@basnijholt] - [#29751]) ([shopping_list docs])
+- 按 PEP8 为 emulated_roku 排序导入 ([@basnijholt] - [#29756])
+- 按 PEP8 为 sleepiq 排序导入 ([@basnijholt] - [#29759])
+- 按 PEP8 为 mobile_app 排序导入 ([@basnijholt] - [#29758])
+- 按 PEP8 为 hue 排序导入 ([@basnijholt] - [#29757])
+- 按 PEP8 为 vultr 排序导入 ([@basnijholt] - [#29760])
+- 移除 Tahoma 组件 #29744 ([@tetienne] - [#29745]) ([tahoma docs])（破坏性变更）
+- 按 PEP8 为以 "B" 开头的组件排序导入 ([@basnijholt] - [#29762])
+- 按 PEP8 为以 "A" 开头的组件排序导入 ([@basnijholt] - [#29761])
+- 按 PEP8 为以 "E" 开头的组件排序导入 ([@basnijholt] - [#29765])
+- 按 PEP8 为以 "F" 开头的组件排序导入 ([@basnijholt] - [#29766])
+- 按 PEP8 为以 "G" 开头的组件排序导入 ([@basnijholt] - [#29767])
+- 按 PEP8 为以 "H" 开头的组件排序导入 ([@basnijholt] - [#29768])
+- 使用 isort 对以 'm' 开头的组件进行导入排序（[@basnijholt] - [#29772]）
+- 按照 PEP8 对以 "I" 开头的组件进行导入排序（[@basnijholt] - [#29769]）
+- 按照 PEP8 对以 "L" 开头的组件进行导入排序（[@basnijholt] - [#29771]）
+- 按照 PEP8 对以 "K" 开头的组件进行导入排序（[@basnijholt] - [#29770]）（[kankun docs]）（[keba docs]）（[keyboard_remote docs]）
+- 按照 PEP8 对以 "O" 开头的组件进行导入排序（[@basnijholt] - [#29774]）
+- 按照 PEP8 对以 "P" 开头的组件进行导入排序（[@basnijholt] - [#29775]）
+- 按照 PEP8 对以 "S" 开头的组件进行导入排序（[@basnijholt] - [#29777]）
+- 按照 PEP8 对以 "R" 开头的组件进行导入排序（[@basnijholt] - [#29776]）
+- 按照 PEP8 对以 "T" 开头的组件进行导入排序（[@basnijholt] - [#29778]）
+- 按照 PEP8 对以 "V" 开头的组件进行导入排序（[@basnijholt] - [#29780]）
+- 按照 PEP8 对以 "N" 开头的组件进行导入排序（[@basnijholt] - [#29773]）
+- 按照 PEP8 对以 "W" 开头的组件进行导入排序（[@basnijholt] - [#29781]）
+- 按照 PEP8 对以 "Q" 开头的组件进行导入排序（[@basnijholt] - [#29785]）
+- 按照 PEP8 对以 "Y" 开头的组件进行导入排序（[@basnijholt] - [#29783]）（[yale_smart_alarm docs]）（[yamaha docs]）（[yamaha_musiccast docs]）（[yandex_transport docs]）（[yeelightsunflower docs]）
+- 按照 PEP8 对以 "X" 开头的组件进行导入排序（[@basnijholt] - [#29782]）（[x10 docs]）（[xbox_live docs]）（[xeoma docs]）（[xiaomi_tv docs]）（[xmpp docs]）（[xs1 docs]）
+- 将 homekit 的导入移至文件顶部（[@springstan] - [#29560]）（[homekit docs]）
+- 清理已移除的组件（[@pvizeli] - [#29788]）
+- 按照 PEP8 对 'script' 文件夹进行导入排序（[@basnijholt] - [#29790]）
+- 使用 isort 对 "setup.py" 进行导入排序（[@basnijholt] - [#29792]）
+- 按照 PEP8 对 'homeassistant' 文件夹进行导入排序（[@basnijholt] - [#29789]）
+- 按照 PEP8 对 'tests' 进行导入排序（[@basnijholt] - [#29791]）
+- 为 iCloud 添加配置流程（[@Quentame] - [#28968]）（[icloud docs]）（重大变更）
+- 按照 PEP8 对以 "D" 开头的组件进行导入排序（[@basnijholt] - [#29764]）
+- 将 ness_alarm 的导入移至文件顶部（[@springstan] - [#29518]）（[ness_alarm docs]）
+- 按照 PEP8 对以 "Z" 开头的组件进行导入排序（[@basnijholt] - [#29784]）（[zamg docs]）（[zengge docs]）（[zeroconf docs]）（[zestimate docs]）（[zha docs]）（[zigbee docs]）
+- 按照 PEP8 对以 "C" 开头的组件进行导入排序（[@basnijholt] - [#29763]）
+- 修复 'pytest.register_assert_rewrite("tests.common")' 警告（[@basnijholt] - [#29797]）
+- 按照 PEP8 对 huawei_lte 进行导入排序（[@basnijholt] - [#29664]）（[huawei_lte docs]）
+- 按照 PEP8 对以 "U" 开头的组件进行导入排序（[@basnijholt] - [#29779]）（[ue_smart_radio docs]）（[uk_transport docs]）（[universal docs]）（[updater docs]）（[uscis docs]）
+- 修复构建问题，icloud 组件中存在无效的 JSON 文件（[@frenck] - [#29798]）（[icloud docs]）
+- 按照 PEP8 对 google_assistant 进行导入排序（[@basnijholt] - [#29633]）（[google_assistant docs]）
+- 添加 ZHA 分组 API（[@dmulcahey] - [#29641]）（[zha docs]）
+- 添加 input_text 重载服务。（[@Adminiuga] - [#29644]）（[input_text docs]）
+- 添加 input_select 重载服务。（[@Adminiuga] - [#29647]）（[input_select docs]）
+- 为 hassfest 添加 JSON 文件验证（[@frenck] - [#29799]）
+- 修复 zha 循环导入（[@Adminiuga] - [#29802]）
+- Nextbus：对即将到站的时间结果进行排序（[@ViViDboarder] - [#29811]）（[nextbus docs]）
+- 调整仓库 README（[@frenck] - [#29805]）
+- 在使用时安装 discovery 的依赖（[@balloob] - [#29795]）（[deconz docs]）（[hue docs]）
+- 修复少量杂项文件的 isort（[@frenck] - [#29803]）（[xiaomi_miio docs]）
+- 修复 tank utility 令牌（[@proferabg] - [#29801]）（[tank_utility docs]）
+- 在出现需要登录的错误时重新授权 Huawei LTE（[@scop] - [#29597]）（[huawei_lte docs]）
+- 修复 withings 错误的睡眠状态条目（[@vangorra] - [#29651]）（[withings docs]）
+- 修复空配置下 input_text 的初始化。（[@Adminiuga] - [#29829]）（[input_text docs]）
+- 将 pydocstyle 升级到 5.0.1（[@scop] - [#29830]）
+- 使用 isort 对 requirements.py 及其测试进行导入排序（[@basnijholt] - [#29836]）
+- 修复 Soma 集成连接问题（[@ratsept] - [#27692]）（[soma docs]）
+- 更新 rfxtrx 组件，使其可以作为自定义组件运行（[@foxy82] - [#29638]）（[rfxtrx docs]）
+- 撤销 Tahoma 的移除（[@balloob] - [#29840]）（[tahoma docs]）（新集成）
+- 在 Travis 上使用 Bionic 的 ffmpeg，jonathonf/ffmpeg-4 目前不可用（[@scop] - [#29860]）
+- 修复 dwd_weather_warnings 上的包导入排序（[@frenck] - [#29874]）（[dwd_weather_warnings docs]）
+- 对 tests/components/feedreader/test_init.py 进行导入排序（[@basnijholt] - [#29878]）
+- 将 isort 添加到 CI 和 pre-commit（[@basnijholt] - [#29739]）
+- 移除不再需要的 auth.util，改用 secrets（[@scop] - [#29861]）
+- 撤销 "对 tests/components/feedreader/test_init.… 的导入排序"（[@Adminiuga] - [#29882]）
+- 记录 ZHA 绑定/解绑操作的状态（[@Adminiuga] - [#29842]）（[zha docs]）
+- （重新）添加对多个 Pi-Hole 的支持（[@johnluetke] - [#27569]）（[pi_hole docs]）（重大变更）
+- ISY994 节点过滤器更新（[@randellhodges] - [#28155]）（[isy994 docs]）
+- 延迟日志格式化。（[@Adminiuga] - [#29888]）（[zha docs]）
+- 将 python-miio 版本升级到 0.4.8（[@syssi] - [#29890]）（[xiaomi_miio docs]）
+- `genericpath` 是一个内部 Python 模块，根据 Python 核心开发者的说法不应被导入。（参见[此](https://bugs.python.org/msg358136)评论）（[@basnijholt] - [#29903]）
+- 使 Python 弃用通知更易于维护（[@scop] - [#29900]）
+- 将 Sphinx 升级到 2.2.2，将 sphinx-autodoc-typehintsi 升级到 1.10.3（[@fabaff] - [#29906]）
+- 修复 yr 测试样例中错误的文件格式（[@frenck] - [#29910]）
+- 修复 devcontainer 中无效的 JSON 语法（[@frenck] - [#29911]）
+- 添加集成平台辅助方法（[@balloob] - [#29914]）
+- 更新 Tahoma 组件的 tahoma-api 依赖版本（[@DjMoren] - [#29918]）（[tahoma docs]）
+- 为 Alexa 实现 Alexa.EventDetectionSensor（[@ochlocracy] - [#28276]）（[alexa docs]）
+- 更新 androidtv 版本以改进信号源选择支持（[@raman325] - [#29579]）（[androidtv docs]）
+- 为 iCloud 添加电池传感器（[@Quentame] - [#29818]）（[icloud docs]）（新平台）
+- 将 venstar 升级到 0.12（[@tyler-public] - [#29954]）
+- 将 adb-shell 升级到 0.1.0，将 androidtv 升级到 0.0.36（[@JeffLIrion] - [#29938]）（[androidtv docs]）
+- 开始在测试中使用 hass 状态而非直接对象（[@elupus] - [#29377]）
+- 修复 test_media_player 的 isort（[@caronc] - [#29965]）
+- 将 keyring 升级到 20.0.0，将 keyrings.alt 升级到 3.4.0（[@fabaff] - [#29960]）
+- 修复 Todoist 服务的示例值（[@boralyl] - [#29953]）
+- 移除已弃用的 rflink 配置（[@scop] - [#29972]）（[rflink docs]）
+- 停止支持 Python 3.6（[@scop] - [#29978]）
+- 支持未知/不可用的温度/湿度的情况（[@elupus] - [#29959]）（[google_assistant docs]）
+- 迁移到 api_key（[@eifinger] - [#29966]）（[here_travel_time docs]）（重大变更）
+- 从 Volumio 中移除 'SUPPORT_PLAY_MEDIA'（[@JeffLIrion] - [#29969]）（[volumio docs]）
+- 改进 hassfest 的导入检测（[@balloob] - [#29932]）（[filter docs]）（[history docs]）
+- 将 "condtion_type" 修正为 "condition_type"（[@rsnodgrass] - [#29984]）（[fan docs]）
+- 修复 condition 拼写错误（[@balloob] - [#29989]）（[climate docs]）（[device_tracker docs]）（[fan docs]）（[vacuum docs]）
+- 不要在 exec 中使用 locals 参数。（[@lddubeau] - [#29979]）（[python_script docs]）
+- 更新 binary_sensor.py（[@Emacee] - [#29977]）（[bmw_connected_drive docs]）
+- 将 shodan 升级到 1.21.0（[@frenck] - [#29991]）（[shodan docs]）
+- 将 pytest 升级到 5.3.2（[@frenck] - [#29990]）
+- 将 check-json 添加到 CI 和 Pre-commit（[@frenck] - [#29912]）
+- 为配置条目添加唯一 ID（[@balloob] - [#29806]）
+- 在 yeelight 设备中显示当前效果（[@zewelor] - [#28975]）（[yeelight docs]）
+- 将 Hue 转换为使用唯一 ID（[@balloob] - [#30000]）（[hue docs]）
+- 修复 modbus 服务描述（[@vzahradnik] - [#30005]）
+- 修复持久化设置错误通知的内容（[@frenck] - [#29995]）
+- 让 tplink 灯光响应更迅速（[@vangorra] - [#28652]）（[tplink docs]）
+- Z-Wave：Fibaro FGR*-222：添加百叶窗支持（[@andre-richter] - [#29701]）（[zwave docs]）
+- 将 matrix-client 升级到 0.3.2（[@fabaff] - [#30027]）（[matrix docs]）
+- 将 zeroconf 升级到 0.24.1（[@fabaff] - [#30028]）（[zeroconf docs]）
+- 更新 Envoy 传感器以配置凭据，并从更新的 API 获取逆变器数据（[@gtdiehl] - [#28837]）（[enphase_envoy docs]）
+- 添加忽略流程的选项（[@balloob] - [#30008]）（[config docs]）（[hue docs]）
+- 将 Venstar 组件的温度精度改为半度（[@erikkastelec] - [#30034]）（[venstar docs]）
+- 添加 timer 重载服务。（[@Adminiuga] - [#30015]）（[timer docs]）
+- 防范未来可能出现的未知 SimpliSafe 实体类型（[@bachya] - [#30059]）（[simplisafe docs]）
+- 为 homekit_controller 配置条目设置唯一 ID（[@Jc2k] - [#30035]）（[homekit_controller docs]）
+- 在依赖安装后从摄像头中移除 stream（[@balloob] - [#30057]）（[camera docs]）
+- 为多个 Transmission 传感器添加 unit_of_measurement（[@yegle] - [#30037]）（[transmission docs]）
+- 将 Alexa capabilityResources 对象重构为类，实现 Alexa semantics 对象（[@ochlocracy] - [#29917]）（[alexa docs]）
+- 让 Hassfest 更严格，第 2 部分（[@balloob] - [#30068]）（[modbus docs]）（[mqtt docs]）（[tuya docs]）（[zamg docs]）
+- 在离线时将实体初始化为不可用状态（[@bieniu] - [#29738]）（[airly docs]）
+- 通过 unique_id 使 nmbs 实时传感器的名称可自定义（[@springstan] - [#29662]）（[nmbs docs]）
+- 在发现信息中包含所有 SSDP 数据（[@scop] - [#28197]）（[ssdp docs]）
+- 重构 tado 组件（[@michaelarnauts] - [#29246]）（[tado docs]）
+- 为供暖区域添加开窗传感器（[@gppanayotov] - [#30090]）（[tado docs]）
+- 为 image_processing 实体显式包含 Alexa 接口。（[@ochlocracy] - [#30101]）（[alexa docs]）
+- 移除被忽略的 homekit_controller 配置条目时不再报错（[@Jc2k] - [#30083]）（[homekit_controller docs]）
+- 为 pre-commit 添加 --show-diff-on-failure（[@basnijholt] - [#30097]）
+- 将 mypy 升级到 0.761（[@scop] - [#30104]）
+- 改进辅助元素类型提示（[@scop] - [#30106]）
+- 为 modbus 传感器添加 device class 属性（[@vzahradnik] - [#30030]）（[modbus docs]）
+- 升级 python-velbus（[@Cereal2nd] - [#30110]）（[velbus docs]）
+- 添加配置条目机制，以重新发现曾被忽略的发现结果（[@Jc2k] - [#30099]）（[homekit_controller docs]）
+- 实现 ZHA 实体类注册表（[@Adminiuga] - [#30108]）（[zha docs]）
+- 清理移动应用 webhook（[@balloob] - [#30123]）（[http docs]）（[mobile_app docs]）
+- 重构 ZHA 电气测量传感器。（[@Adminiuga] - [#30130]）（[zha docs]）（重大变更）
+- 清理 ZHAEntity 类（[@Adminiuga] - [#30131]）（[zha docs]）
+- 将 zeroconf 升级到 0.24.2（[@fabaff] - [#30140]）（[zeroconf docs]）
+- 重构 ZHA binary_sensor（[@Adminiuga] - [#30138]）（[zha docs]）
+- 更新 Keba 充电桩的集成（[@dannerph] - [#30125]）（[keba docs]）（重大变更）
+- 更多辅助元素类型改进（[@scop] - [#30145]）
+- 将 sqlalchemy 升级到 1.3.12（[@frenck] - [#30142]）（[recorder docs]）（[sql docs]）
+- 清理 scaffold（[@cgtobi] - [#30135]）
+- ZHA binary_sensor 清理。（[@Adminiuga] - [#30149]）（[zha docs]）
+- 在 Alexa 集成中添加对 input_number 实体的支持（[@ochlocracy] - [#30139]）（[alexa docs]）
+- 为 Plex 传感器添加图标（[@Quentame] - [#30172]）（[plex docs]）
+- 为 Dyson 空气质量传感器的状态添加单位（[@springstan] - [#30100]）（[dyson docs]）
+- 为 Freebox 传感器添加图标（[@Quentame] - [#30132]）（[freebox docs]）
+- 将 envoy_reader 升级到 0.11.0（[@gtdiehl] - [#30179]）（[enphase_envoy docs]）
+- 更新 total_blocks 值的格式（[@P-Verbrugge] - [#30170]）（[bitcoin docs]）
+- 为 time_date 传感器平台添加新的 date_time_utc 显示选项（[@heckler] - [#30158]）（[time_date docs]）
+- 为 Tesla 启用配置流程（[@alandtse] - [#28744]）（[tesla docs]）（重大变更）
+- 防范 ZHA 中存储的坏数据（[@dmulcahey] - [#30183]）（[zha docs]）
+- 将 zeroconf 升级到 0.24.3（[@fabaff] - [#30187]）（[zeroconf docs]）
+- 修复 AdGuard Home 安全搜索传感器的名称（[@Quentame] - [#30171]）（[adguard docs]）
+- 添加 onewire 设备和 owserver 远程主机支持（[@garbled1] - [#29948]）（[onewire docs]）
+- 将 importlib-metadata 升级到 1.3.0（[@springstan] - [#30196]）
+- 将 datapoint 升级到 0.9.5（[@springstan] - [#30185]）（[metoffice docs]）
+- 在 Alexa 中为 media_player 实现 EqualizerController。（[@ochlocracy] - [#30159]）（[alexa docs]）
+- 将 youtube_dl 升级到 2019.12.25（[@BKPepe] - [#30203]）（[media_extractor docs]）
+- 从 MPD 状态中获取曲目播放位置（[@ndonegan] - [#28579]）（[mpd docs]）
+- 添加对 enocean 窗户把手 FA 10 00（Hoppe）的支持（[@rhadamantys] - [#29968]）（[enocean docs]）
+- 更新 Vivotek 摄像头组件（[@HarlemSquirrel] - [#30191]）（[vivotek docs]）
+- 使 Huawei LTE 通知服务名称可配置（[@scop] - [#30208]）（[huawei_lte docs]）（重大变更）
+- 添加 Huawei LTE 集成的暂停和恢复服务（[@scop] - [#30207]）（[huawei_lte docs]）
+- 将 teslajsonpy 升级到 0.2.1（[@alandtse] - [#30217]）（[tesla docs]）
+- 将 tuyaha 升级到 0.0.5（[@PaulAnnekov] - [#30213]）（[tuya docs]）
+- 修复 keyboard_remote 中对符号链接设备描述符的处理，并将剩余的同步 IO 移至执行器线程池（[@bendavid] - [#30206]）（[keyboard_remote docs]）
+- 升级 ZHA 依赖（[@dmulcahey] - [#30228]）（[zha docs]）
+- 将 shodan 升级到 1.21.1（[@frenck] - [#30234]）（[shodan docs]）
+- DECONZ - 添加对 Aqara 单键开关 WXKG03LM 的支持（[@Kerwood] - [#30240]）（[deconz docs]）
+- 将 python-qbittorrent 升级到 0.4.1（[@springstan] - [#30239]）（[qbittorrent docs]）
+- 修复 Huawei LTE 在没有 URL 和路由器的服务调用时的错误消息（[@scop] - [#30250]）（[huawei_lte docs]）
+- 升级 HomematicIP cloud 的依赖（[@SukramJ] - [#30237]）（[homematicip_cloud docs]）
+- 将 libpurecool 升级到 0.6.0（[@xlfe] - [#30247]）
+- Huawei LTE：修复 YAML 选项覆盖 GUI 中设置的选项（[@scop] - [#30249]）（[huawei_lte docs]）
+- 将 HmIP-MOD_TM 添加到 HomematicIP Cloud（[@SukramJ] - [#30255]）（[homematicip_cloud docs]）
+- 注明 Huawei LTE 通知服务的变更需要重启（[@scop] - [#30223]）（[huawei_lte docs]）
+- 将 python-velbus 库升级到 2.0.32，以修复玻璃面板的问题（[@Cereal2nd] - [#30257]）（[velbus docs]）
+- 将 Android/iOS 认证回调加入白名单（[@balloob] - [#30082]）（[auth docs]）
+- 修复导致使用错误数据的时区问题。（[@vangorra] - [#30011]）（[withings docs]）
+- 重构 ZHA 通道日志记录（[@Adminiuga] - [#30259]）（[zha docs]）
+- 修复 ble_tracker 随机出现 pygatt 抛出的错误（[@liollury] - [#28671]）（[bluetooth_le_tracker docs]）
+- 修复在远程未激活时创建 smappee 传感器的问题（[@mockersf] - [#30270]）（[smappee docs]）
+- 将 rflink 升级到 0.0.50，ignore_devices 现在支持在任意位置使用 * 和 ?（[@scop] - [#30268]）（[rflink docs]）
+- 接受带或不带连字符的 homekit_controller 配对码（[@Jc2k] - [#30273]）（[homekit_controller docs]）
+- 添加 homekit_controller service.sensor.smoke（[@Jc2k] - [#30269]）（[homekit_controller docs]）
+- 将 beautifulsoup4 升级到 4.8.2（[@fabaff] - [#30274]）（[scrape docs]）
+- 为国家/地区添加自定义验证器（[@fabaff] - [#30280]）（[workday docs]）
+- 更改 Tesla 组件的默认图标（[@alandtse] - [#30288]）（[tesla docs]）
+- 贡献指南：添加关于功能建议和缺陷跟踪的说明（[@andygrunwald] - [#30225]）
+- 将 ihcsdk 升级到 2.4.0（[@taisholland] - [#30279]）（[ihc docs]）
+- 当 last_seen 时间倒退时忽略 google_maps 更新（[@pnbruckner] - [#30178]）（[google_maps docs]）
+- 添加 GIOS 集成（[@bieniu] - [#28719]）（[gios docs]）（新集成）
+- 在实体注册表中存储能力和受支持的功能，并在启动时恢复已注册的实体（[@balloob] - [#30094]）
+- 修复 Withings 将时区变更泄漏到其他测试的问题（[@frenck] - [#30320]）
+- 添加 local_ip 组件（[@issacg] - [#29973]）（[localip docs]）（新集成）
+- 更新 liveboxplay 和 pyteleloisirs（[@pschmitt] - [#30093]）
+- 为仅支持 HMIP 的 CCU 添加 homematic 主机端口配置（[@sbyx] - [#30077]）（[homematic docs]）
+- 升级 HomematicIP Cloud 的依赖（[@SukramJ] - [#30319]）（[homematicip_cloud docs]）
+- 添加对 Somfy RTS 电源插座和 Somfy io 温度传感器的支持（[@rhadamantys] - [#30053]）（[tahoma docs]）
+- 降低 solaredge 的日志严重级别（[@sdwilsh] - [#30305]）（[solaredge docs]）
+- 移除 Amcrest 已弃用的传感器和开关（[@pnbruckner] - [#30308]）（[amcrest docs]）（重大变更）
+- 添加对 Velux 车库门的支持（[@cwildt] - [#30214]）（[velux docs]）
+- 为 mqtt 锁添加独立的命令主题和状态主题（[@tuxbox] - [#29808]）（[mqtt docs]）（重大变更）
+- 将 Sphinx 升级到 2.3.1（[@fabaff] - [#30310]）
+- 为 Velbus 集成添加灯光支持（[@brefra] - [#30323]）（[velbus docs]）（新平台）
+- 通过添加海平面气压传感器修复 luftdaten 集成（[@Lars-P] - [#30317]）（[luftdaten docs]）
+- 简化 Tesla 图标获取代码（[@alandtse] - [#30301]）（[tesla docs]）
+- 让其余的 ZHA 平台使用 ZHA 类注册表（[@Adminiuga] - [#30261]）（[zha docs]）
+- 改进不同时区下的 Withings 测试（[@frenck] - [#30326]）
+- 将 dsmr 测试从协程迁移到 async/await（[@frenck] - [#30333]）
+- 将 wunderground 测试从协程迁移到 async/await（[@frenck] - [#30330]）
+- 将 pyps4-2ndscreen 升级到 1.0.4（[@frenck] - [#30327]）（[ps4 docs]）
+- 将 alarmdecoder 升级到 1.13.9（[@springstan] - [#30303]）（[alarmdecoder docs]）
+- 将 python_script 测试从协程迁移到 async/await（[@frenck] - [#30335]）
+- 将 api 测试从协程迁移到 async/await（[@frenck] - [#30338]）
+- 将 alexa 测试从协程迁移到 async/await（[@frenck] - [#30332]）
+- 将 xiaomi_miio 测试从协程迁移到 async/await（[@frenck] - [#30329]）
+- 将 emulated_hue 测试从协程迁移到 async/await（[@frenck] - [#30331]）
+- 将 webostv 迁移到新库，并使集成通过回调进行异步状态更新（[@bendavid] - [#29296]）（[webostv docs]）（重大变更）
+- 将 input_* 测试从协程迁移到 async/await（[@frenck] - [#30336]）
+- 移除 Tesla 组件中 bin_type 的使用（[@alandtse] - [#30315]）（[tesla docs]）
+- 将 youtube_dl 升级到 2020.01.01 版本（[@BKPepe] - [#30341]）（[media_extractor docs]）
+- 将 zeroconf 升级到 0.24.4（[@fabaff] - [#30347]）（[zeroconf docs]）
+- 将 startca 测试从协程迁移到 async/await（[@frenck] - [#30354]）
+- 将 teksavvy 测试从协程迁移到 async/await（[@frenck] - [#30353]）
+- 将 timer 测试从协程迁移到 async/await（[@frenck] - [#30352]）
+- 将 yr 测试从协程迁移到 async/await（[@frenck] - [#30351]）
+- 修复 select_source 服务的 media_player 示例（[@JeffLIrion] - [#30358]）
+- 将 python_opendata_transport 升级到 0.2.1（[@fabaff] - [#30348]）（[swiss_public_transport docs]）
+- 修复 Tesla 的 HVAC 模式（[@alandtse] - [#30287]）（[tesla docs]）
+- 为 fritz 设备追踪器添加属性（[@AaronDavidSchneider] - [#30350]）（[fritz docs]）
+- 将 mailbox 测试从协程迁移到 async/await（[@frenck] - [#30361]）
+- 将 hassio 测试从协程迁移到 async/await（[@frenck] - [#30363]）
+- 将 websocket_api 测试从协程迁移到 async/await（[@frenck] - [#30364]）
+- 将 config 测试从协程迁移到 async/await（[@frenck] - [#30366]）
+- 将 counter 测试从协程迁移到 async/await（[@frenck] - [#30368]）
+- 将 owntracks 测试从协程迁移到 async/await（[@frenck] - [#30369]）
+- 将 no_ip 测试从协程迁移到 async/await（[@frenck] - [#30370]）
+- 将 camera 测试从协程迁移到 async/await（[@frenck] - [#30372]）
+- 将 cast 测试从协程迁移到 async/await（[@frenck] - [#30374]）
+- 将 ffmpeg 测试从协程迁移到 async/await（[@frenck] - [#30375]）
+- 将 discovery 测试从协程迁移到 async/await（[@frenck] - [#30376]）
+- 将 google_* 测试从协程迁移到 async/await（[@frenck] - [#30377]）
+- 为 Tesla 添加充电速率传感器（[@alandtse] - [#30286]）（[tesla docs]）
+- 恢复 Rfxtrx 设备的状态（[@Ernst79] - [#30309]）（[rfxtrx docs]）
+- 移除不必要的 rfxtrx 灯光属性定义（[@Ernst79] - [#30397]）（[rfxtrx docs]）
+- 移除不必要的字符串字面量拼接（[@scop] - [#30360]）
+- 将 pre-commit 升级到 1.21.0（[@frenck] - [#30406]）
+- 修复 issuecomment-570284682（[@AaronDavidSchneider] - [#30405]）（[fritz docs]）
+- 将 local_file 测试从协程迁移到 async/await（[@frenck] - [#30392]）
+- 将 fido 测试从协程迁移到 async/await（[@frenck] - [#30391]）
+- 将 freedns 测试从协程迁移到 async/await（[@frenck] - [#30390]）
+- 将 group 测试从协程迁移到 async/await（[@frenck] - [#30389]）
+- 将 generic 测试从协程迁移到 async/await（[@frenck] - [#30388]）
+- 将 media_player 测试从协程迁移到 async/await（[@frenck] - [#30387]）
+- 将 frontend 测试从协程迁移到 async/await（[@frenck] - [#30386]）
+- 升级 miflora 和 bluepy（[@springstan] - [#30411]）（[decora docs]）（[miflora docs]）
+- 为 denonavr 添加通用命令功能（[@bendavid] - [#29295]）（[denonavr docs]）
+- 为 webostv 添加通用命令/按钮功能（[@bendavid] - [#30379]）（[webostv docs]）
+- Axis - 改进测试（[@Kane610] - [#30415]）
+- 清理 webostv 中的状态处理（[@bendavid] - [#30416]）（[webostv docs]）（重大变更）
+- 移除 ZHA 建立设备映射的函数（[@dmulcahey] - [#30423]）（[zha docs]）
+- 实现 media_play 和 media_pause，并将 denonavr 推送到 0.7.11 版本（[@scarface-4711] - [#30421]）（[denonavr docs]）
+- 为 UVC（Unifi Video Client）集成添加 RTSP 流支持（[@ochlocracy] - [#30297]）（[uvc docs]）
+- 修复设置倾斜位置（[@tetienne] - [#30428]）（[somfy docs]）
+- 修复调试消息中看到次数的数值（[@scop] - [#30429]）（[bluetooth_le_tracker docs]）
+- 为 deCONZ 使用配置条目唯一 ID（[@Kane610] - [#30122]）（[deconz docs]）
+- 重构 FlowManager 以使用继承（[@Jc2k] - [#30133]）（[auth docs]）（[config docs]）
+- 当舍入精度为零时转换为整数（[@agners] - [#30226]）（[filter docs]）
+- 不允许格式错误的 upnp 设备破坏自动发现（[@imduffy15] - [#30342]）（[deconz docs]）（[hue docs]）
+- 将 API 密钥标记为已弃用（[@elupus] - [#30402]）（[google_assistant docs]）
+- Axis - 根据反馈改进测试（[@Kane610] - [#30430]）
+- 更新 HomeKit 中窗帘的位置状态特征（[@neffs] - [#27867]）（[homekit docs]）
+- 处理带参数的 telegram 事件命令（[@sergioisidoro] - [#30254]）（[telegram_bot docs]）
+- 多项字符串清理（[@scop] - [#30435]）
+- 添加 KEF 音箱集成（[@basnijholt] - [#28959]）（[kef docs]）（新集成）
+- WIP deCONZ - 支持 Fyrtur/Kadrilj 电池传感器（[@Kane610] - [#30403]）（[deconz docs]）
+- isort homekit（[@Jc2k] - [#30437]）（[homekit docs]）
+- 不暴露未初始化的流程。（[@Jc2k] - [#30432]）
+- 检查 UPS 在线二进制传感器的状态字段（[@andersonshatch] - [#30144]）（[apcupsd docs]）
+- deCONZ - 根据 Martin 在 Axis 集成中的反馈改进测试（[@Kane610] - [#30438]）
+- 将 ring 升级到 0.2.9（[@tchellomello] - [#30439]）（[ring docs]）
+- 根据 Martin 来自 Axis 改进测试的反馈改进测试（[@Kane610] - [#30442]）
+- 在所有实体创建完成后再进行 homekit_controller 的初始轮询（[@Jc2k] - [#30355]）（[homekit_controller docs]）
+- 为 Alexa 功能实现受支持的区域设置（[@ochlocracy] - [#30285]）（[alexa docs]）
+- Axis - 移除手动配置和旧版配置文件导入（[@Kane610] - [#30365]）（[axis docs]）（重大变更）
+- 添加 Sentry 组件（[@dcramer] - [#30422]）（[sentry docs]）（新集成）
+- 从 Person 集成中提取 Collection 辅助元素（[@balloob] - [#30313]）（[person docs]）（[websocket_api docs]）
+- 修复在同步上下文中的异步调用（[@brefra] - [#30458]）（[velbus docs]）
+- 修复空配置的计数器（[@pnbruckner] - [#30454]）（[counter docs]）
+- 允许在 Google 助理中选择所有音源和声音模式（[@elupus] - [#30418]）（[google_assistant docs]）
+- 使 Axis 集成使用配置条目的唯一 ID（[@Kane610] - [#30461]）（[axis docs]）
+- 仅在启用远程 UI 时返回远程 UI 地址（[@balloob] - [#30453]）（[cloud docs]）
+- 允许在移动应用注册中添加唯一设备 ID（[@balloob] - [#30457]）（[mobile_app docs]）
+- 将 elgato 升级到 0.2.0（[@frenck] - [#30485]）（[elgato docs]）
+- 修复 WLED 灯光过渡（[@frenck] - [#30490]）（[wled docs]）
+- 为 elgato 配置条目添加唯一 ID（[@frenck] - [#30486]）（[elgato docs]）
+- 将 adguardhome 升级到 0.4.0（[@frenck] - [#30483]）（[adguard docs]）
+- 为 WLED 配置条目添加唯一 ID（[@frenck] - [#30480]）（[wled docs]）
+- 改进 WLED 对 RGBW 的纯白支持（[@frenck] - [#30477]）（[wled docs]）（重大变更）
+- 将 wled 升级到 0.2.1（[@frenck] - [#30474]）（[wled docs]）
+- 将 twentemilieu 升级到 0.2.0（[@frenck] - [#30471]）（[twentemilieu docs]）
+- deCONZ - 允许通过手动配置更新现有配置（[@Kane610] - [#30469]）（[deconz docs]）
+- 为 ZHA 添加 Zigbee 组绑定（[@dmulcahey] - [#30433]）（[zha docs]）
+- 修复空配置的计时器（[@pnbruckner] - [#30463]）（[timer docs]）
+- 移动应用：为注册应用的用户添加设备追踪器（[@balloob] - [#30460]）（[mobile_app docs]）（[person docs]）
+- Axis - 允许通过手动配置更新现有配置（[@Kane610] - [#30467]）（[axis docs]）
+- 添加 person 重载服务（[@balloob] - [#30493]）（[person docs]）
+- 为 Vizio 设备添加唯一 ID 属性，使其被添加到实体注册表中（[@raman325] - [#30497]）（[vizio docs]）
+- 恢复状态辅助元素以支持实体注册表的恢复功能（[@balloob] - [#30451]）
+- 与 Home Assistant 和 Hass.io 的拼写保持一致（[@scop] - [#30500]）
+- 将自动化测试从 coroutine 迁移到 async/await（[@frenck] - [#30371]）
+- 移除重复的 person 数据验证（[@balloob] - [#30501]）（[person docs]）
+- 添加对 v1 和 v2 HomeKit 风扇的支持。（[@Jc2k] - [#30503]）（[homekit_controller docs]）（新平台）
+- 在添加发现之前，如果之前见过则保留新的 BLE 追踪器条目名称（[@scop] - [#30318]）（[bluetooth_le_tracker docs]）
+- 将组件测试集合从 coroutine 迁移到 async/await（[@frenck] - [#30504]）
+- 添加按钮的 LED 控制并升级 velbus-library（[@brefra] - [#30445]）（[velbus docs]）
+- 将 teslajsonpy 升级到 0.2.2（[@alandtse] - [#30512]）（[tesla docs]）
+- deCONZ - 支持小米魔方旋转（[@FrengerH] - [#30472]）（[deconz docs]）
+- 统一 Zigbee 的拼写，"b" 使用小写（[@scop] - [#30440]）（[emulated_hue docs]）（[zigbee docs]）
+- 将 HmIP-PMFS 和 HmIP-WHS2 添加到 HomematicIP Cloud（[@SukramJ] - [#30325]）（[homematicip_cloud docs]）
+- 添加 surepetcare 组件（[@benleb] - [#24426]）（[surepetcare docs]）（新集成）
+- 添加对 HomeKit 空气质量传感器的支持（[@Jc2k] - [#30510]）（[homekit_controller docs]）（新平台）
+- 注册风扇服务时设置 required_features 字段（[@Jc2k] - [#30516]）（[fan docs]）（[homekit_controller docs]）
+- 添加 Brother 打印机集成（[@bieniu] - [#30359]）（[brother docs]）（新集成）
+- 使用 prettier 格式化所有清单文件（[@frenck] - [#30521]）
+- 修复 AVM FRITZ!DECT 开关总耗电量（[@Alexxander0] - [#30478]）
+- 注册 'androidtv.download' 和 'androidtv.upload' 服务（[@JeffLIrion] - [#30086]）（[androidtv docs]）
+- 通知 mobile_app 设备时允许特定的状态码（[@rccoleman] - [#30496]）（[mobile_app docs]）
+- 修正清单文件中的集成名称（A-B）（[@frenck] - [#30527]）
+- 重启活动计时器时触发 restarted 事件（[@mnigbur] - [#30475]）（[timer docs]）（重大变更）
+- 将 synologydsm 升级到 0.3.0（[@Quentame] - [#30529]）（[synologydsm docs]）
+- 将 pilight 调光器添加为灯光组件（[@Trekky12] - [#30107]）（[pilight docs]）（新平台）
+- 为 AlarmDecoder 集成布防时添加 "autobypass" 选项（[@lexam79] - [#30002]）（[alarmdecoder docs]）
+- 更新 vizio 组件，为配置流程和 zeroconf 支持做准备（[@raman325] - [#30522]）（[vizio docs]）
+- 修正清单文件中的名称（C-L）（[@frenck] - [#30532]）
+- 为 input_boolean 使用集合辅助元素（[@Adminiuga] - [#30514]）（[input_boolean docs]）
+- 将 venstar PIN 添加到配置和客户端初始化中（[@csfreak] - [#30300]）（[venstar docs]）
+- 瑞士公共交通数据：在传感器上保存延迟（[@colinfrei] - [#30526]）（[swiss_public_transport docs]）
+- 更新 manifest.json：修复拼写错误（[@casperklein] - [#30542]）（[default_config docs]）
+- 升级以使用新版本的 HASS-nabucasa（[@balloob] - [#30506]）（[cloud docs]）
+- 修正清单文件中的名称（M-P）（[@frenck] - [#30541]）
+- 将 adb-shell 升级到 0.1.1，androidtv 升级到 0.0.38（[@JeffLIrion] - [#30539]）（[androidtv docs]）
+- 在 'androidtv.adb_command' 服务中捕获 UnicodeDecodeError 异常（[@JeffLIrion] - [#30538]）（[androidtv docs]）
+- 从 vizio 组件的配置选项中移除 `suppress_warning`（[@raman325] - [#30536]）（[vizio docs]）（重大变更）
+- 在 climate 中使用能力属性（[@balloob] - [#30544]）（[climate docs]）
+- 修正清单文件中的名称（Q-S）（[@frenck] - [#30543]）
+- 更新 README 中的精选集成截图（[@springstan] - [#30134]）
+- 修正清单文件中的名称（T-Z）（[@frenck] - [#30546]）
+- 添加 TMB 传感器（[@alemuro] - [#27964]）（[tmb docs]）（新集成）
+- 为 Homematic IP Cloud 添加 reset_energy_counter 服务（[@SukramJ] - [#30256]）（[homematicip_cloud docs]）
+- 在清单文件中添加集成质量等级（[@frenck] - [#30547]）
+- 在向灯光模板添加颜色和温度之前简化代码（[@tetienne] - [#30455]）（[template docs]）
+- 实体组件不再生成自动分组（[@balloob] - [#23789]）（[automation docs]）（[calendar docs]）（[cover docs]）（[device_tracker docs]）（[fan docs]）（[light docs]）（[lock docs]）（[plant docs]）（[remember_the_milk docs]）（[remote docs]）（[script docs]）（[switch docs]）（[vacuum docs]）（重大变更）
+- 修复 Rainmachine 错误的字典查找（[@bachya] - [#30550]）（[rainmachine docs]）
+- 修复 deconz 魔方旋转支持缺失的字符串（[@FrengerH] - [#30552]）（[deconz docs]）
+- 修复 Hue 灯光闪烁问题（InnR 灯）（[@InuSasha] - [#29828]）（[hue docs]）
+- 将集成质量等级从文档迁移到清单文件：internal（[@frenck] - [#30551]）
+- 前端更新到 20200107.0（[@bramkragten] - [#30561]）（[frontend docs]）
+- 添加删除 lovelace 配置的命令（[@bramkragten] - [#30558]）（[lovelace docs]）
+- 在 issue 模板中添加 Android 仓库（[@dshokouhi] - [#30571]）
+- 将 pyRFXtrx 升级到 0.25（[@Ernst79] - [#30566]）（[rfxtrx docs]）（重大变更）
+- deCONZ - 创建时对传感器进行排序以确保顺序确定（[@Kane610] - [#30569]）（[deconz docs]）
+- deCONZ - 修复设备自动化（[@Kane610] - [#30577]）（[deconz docs]）
+- 触发自动化时不跳过条件（[@Santobert] - [#28484]）（[automation docs]）
+- 在 person 实现中使用更多常量（[@Adminiuga] - [#30553]）（[person docs]）
+- 将集成质量等级从文档迁移到清单文件（[@frenck] - [#30579]）
+- 为 Brother 集成添加缺失的 already_configured 字符串（[@bieniu] - [#30584]）（[brother docs]）
+- 将 adguardhome 升级到 0.4.1（[@frenck] - [#30586]）（[adguard docs]）
+- 为 GIOS 集成添加缺失的 already_configured 字符串（[@bieniu] - [#30590]）（[gios docs]）
+- evohome：允许每个网关连接两个圆形温控器（[@zxdavb] - [#30589]）（[evohome docs]）
+- 前端更新到 20200108.0（[@bramkragten] - [#30591]）（[frontend docs]）
+- 修复 WLED 过渡时间单位（[@frenck] - [#30583]）（[wled docs]）
+- 添加 Stookalert 集成（[@fwestenberg] - [#30306]）（[stookalert docs]）（新集成）
+- MFI 调光开关型号在列表中缺失，导致 mfi 墙壁开关无法被识别。（[@mohmacht] - [#30572]）（[mfi docs]）
+- 为 steam online 添加 last_online 和 level 属性（[@mfaraco] - [#30321]）（[steam_online docs]）
+- 修复 upnp 原始传感器状态为 None 时的格式化问题（[@pnbruckner] - [#30444]）（[upnp docs]）（beta 修复）
+- 实现能力属性（[@balloob] - [#30545]）（[fan docs]）（[media_player docs]）（[vacuum docs]）（[water_heater docs]）（beta 修复）
+- 添加 Ring 配置流程（[@balloob] - [#30564]）（[ring docs]）（重大变更）（beta 修复）
+- 修复恢复 POE 控制的问题（[@Kane610] - [#30597]）（[unifi docs]）（beta 修复）
+- 将代理/流媒体的请求体大小设置为 16mb（[@pvizeli] - [#30608]）（[http docs]）（beta 修复）
+- 将 Adafruit_BBIO 升级到 1.1.1（[@springstan] - [#30630]）（[bbb_gpio docs]）（beta 修复）
+- 如果时间早于 prev_seen 则不保存 last_seen（[@pnbruckner] - [#30647]）（[life360 docs]）（beta 修复）
+- 修复 supported_features 为非 None 假值时 HomeKit 的实体注册表恢复问题（[@Jc2k] - [#30657]）（[homekit docs]）（beta 修复）
+- 修复 ZHA 温度传感器恢复（[@Adminiuga] - [#30661]）（[zha docs]）（beta 修复）
+- 更新开/关条件和触发器以匹配文档和 UI，issue #30462（[@davet2001] - [#30663]）（[binary_sensor docs]）（重大变更）（beta 修复）
+- 将 Ring 升级到新版本（[@balloob] - [#30666]）（[ring docs]）（beta 修复）
+- 修复 HomematicIP Cloud 窗帘的错误（[@SukramJ] - [#30667]）（[homematicip_cloud docs]）（beta 修复）
+- 改进 Ring OTP（[@balloob] - [#30688]）（[ring docs]）（beta 修复）
+- 当集成缺少平台设置时记录错误（[@balloob] - [#30690]）（beta 修复）
+- 修复更新 person 的验证（[@balloob] - [#30691]）（[person docs]）（beta 修复）
+- 修复 oauth2 流程实现的发现功能（[@frenck] - [#30700]）（beta 修复）
+- 回退"离线时忘记认证令牌以便重新连接（#26630）"（[@pnbruckner] - [#30705]）（[amcrest docs]）（beta 修复）
+- 修复 Ring WiFi 传感器（[@balloob] - [#30735]）（[ring docs]）（beta 修复）
+- 将 aiopylgtv 更新到 0.2.5（[@bendavid] - [#30702]）（[webostv docs]）（beta 修复）
+- 将 aiopylgtv 更新到 0.2.6（[@bendavid] - [#30739]）（[webostv docs]）（beta 修复）
+- 将 ZHA quirks 升级到 0.0.31（[@dmulcahey] - [#30740]）（[zha docs]）（beta 修复）
+- 将 Ring 更新到 0.6.0（[@balloob] - [#30748]）（[ring docs]）（beta 修复）
+- 为云端 Alexa 配置设置默认区域设置（[@balloob] - [#30749]）（[alexa docs]）（[cloud docs]）（beta 修复）
+- 将 teslajsonpy 升级到 0.2.3（[@alandtse] - [#30750]）（[tesla docs]）（beta 修复）
+- 将 pyhomematic 更新到 0.1.63（[@danielperna84] - [#30594]）（[homematic docs]）（beta 修复）
+- 重构 HomeMatic / 修复 0.104/dev 的问题（[@pvizeli] - [#30752]）（[homematic docs]）（beta 修复）
+- 将 aiokef 升级到 0.2.5，使用锁（[@basnijholt] - [#30753]）（[kef docs]）（beta 修复）
+- 修复支持颜色和温度的灯光在 HomeKit 中的行为（[@frenck] - [#30756]）（[homekit docs]）（beta 修复）
+- 回退 #29701（[@pvizeli] - [#30766]）（[zwave docs]）（beta 修复）
+- 重构 Ring 数据处理（[@balloob] - [#30777]）（[ring docs]）（beta 修复）
+- 从实体注册表恢复 unit_of_measurement（[@Jc2k] - [#30780]）（beta 修复）
 
 [#23789]: https://github.com/home-assistant/home-assistant/pull/23789
 [#24426]: https://github.com/home-assistant/home-assistant/pull/24426

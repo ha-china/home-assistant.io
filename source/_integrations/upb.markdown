@@ -1,77 +1,74 @@
 ---
-description: Instructions on how to set up Universal Powerline Bus integration.
+description: 设置 Universal Powerline Bus 集成的说明。
 ha_release: '0.110'
 ha_domain: upb
 ---
 
-The **Universal Powerline Bus (UPB)** {% term integration %} allows Home Assistant to connect to a Universal Powerline Bus Powerline Interface Module (UPB PIM) to get status and control UPB devices and UPB links. The UPB PIM may be connected either to a serial port or over TCP. The integration implements the following platforms:
+**Universal Powerline Bus (UPB)** {% term integration %}（集成）允许 Home Assistant 连接到 Universal Powerline Bus 电力线接口模块（UPB PIM），以获取 UPB 设备和 UPB 链路的状态并进行控制。UPB PIM 可以通过串口或 TCP 连接。该集成实现了以下平台：
 
-- Light
-- Scene
+- 灯光
+- 场景
 
-## Prerequisites
+## 前提条件
 
-The UPB integration requires that an export from the `UPStart` UPB configuration program. To create an export, in `UPStart`, click the UPB button in the top left and select **Export to File**. This will create a file with the `.upe` extension. The file must be placed in the configuration directory of your Home Assistant installation.
+UPB 集成需要从 `UPStart` UPB 配置程序导出文件。要创建导出文件，请在 `UPStart` 中点击左上角的 UPB 按钮，然后选择 **Export to File**。这将创建一个扩展名为 `.upe` 的文件。该文件必须放置在 Home Assistant 安装的配置目录中。
 
 {% include integrations/config_flow.md %}
 
-## Device configuration
+## 设备配置
 
-Using UPStart, configure each UPB dimmer-switch to report its state when it is manually operated. If you omit this step, manual changes to a dimmer-switch's state (on/off/brightness) will *not* be reported to Home Assistant.
+使用 UPStart，将每个 UPB 调光开关配置为在手动操作时报告其状态。如果省略此步骤，手动更改调光开关的状态（开/关/亮度）将*不会*报告给 Home Assistant。
 
-## Events
+## 事件
 
-An event is generated whenever a UPB Link is:
+每当 UPB 链路发生以下情况时，都会生成一个事件：
 
-- activated
-- deactivated
-- goes to a new level
-- fade is started
-- fade is stopped
-- blink is started
+- 被激活
+- 被停用
+- 变更到新级别
+- 渐变开始
+- 渐变停止
+- 闪烁开始
 
-The event is `upb.scene_changed`.
+该事件为 `upb.scene_changed`。
 
-The `event_data` contains the following:
+`event_data` 包含以下内容：
 
-- `command`: One of `activated`, `blink`, `deactivated`, `fade_started`,
-  `fade_stopped`, or `goto`.
-- `address`: The address of the link reporting the event. The `address`
-  is comprised of the UPB network number and the UPB Link number.
-  For example for UPB Network number 42 and UPB Link number 24 the
-  `address` would be 42_24.
-- `brightness_pct`: The brightness level as a percentage. `brightness_pct` is
-  reported as -1 if the brightness is a default level of brightness is not
-  applicable to the link change.
-- `rate`: The rate for link to transition to the new level. `rate` is
-  -1 for the default transition rate.
+- `command`：`activated`、`blink`、`deactivated`、`fade_started`、
+  `fade_stopped` 或 `goto` 之一。
+- `address`：报告事件的链路地址。`address`
+  由 UPB 网络号和 UPB 链路号组成。
+  例如，对于 UPB 网络号 42 和 UPB 链路号 24，
+  `address` 将为 42_24。
+- `brightness_pct`：以百分比表示的亮度级别。如果亮度为默认级别或不适用于该链路变更，则 `brightness_pct` 报告为 -1。
+- `rate`：链路过渡到新级别的速率。默认过渡速率时 `rate` 为 -1。
 
 {% include integrations/actions.md %}
 
-Besides these actions, UPB lights and scenes also support the standard actions provided by the Home Assistant [Light](/integrations/light/) and [Scene](/integrations/scene/) integrations.
+除了这些动作之外，UPB 灯光和场景还支持 Home Assistant [Light](/integrations/light/) 和 [Scene](/integrations/scene/) 集成提供的标准动作。
 
-## Rate transition time
+## 速率过渡时间
 
-Both the standard actions and the UPB actions that take a `transition` or a `rate` for changing brightness levels use a time in seconds. The UPB system only offers a discrete set of transition times, so the requested time is rounded to the closest supported value, based on the list below. This rounding does not apply to blink rates, only to brightness transition times.
+所有接受 `transition` 或 `rate` 参数以更改亮度级别的标准动作和 UPB 动作都使用以秒为单位的时间。UPB 系统仅提供一组离散的过渡时间，因此请求的时间会根据下面的列表四舍五入到最接近的支持值。此舍入不适用于闪烁速率，仅适用于亮度过渡时间。
 
-- Up to 0.4 seconds: 0 seconds
-- 0.4 up to 1.2 seconds: 0.8 seconds
-- 1.2 up to 2.45 seconds: 1.6 seconds
-- 2.45 up to 4.15 seconds: 3.3 seconds
-- 4.15 up to 5.8 seconds: 5 seconds
-- 5.8 up to 8.3 seconds: 6.6 seconds
-- 8.3 up to 15 seconds: 10 seconds
-- 15 up to 25 seconds: 20 seconds
-- 25 up to 45 seconds: 30 seconds
-- 45 up to 90 seconds: 60 seconds
-- 1.5 up to 3.5 minutes: 2 minutes
-- 3.5 up to 7.5 minutes: 5 minutes
-- 7.5 up to 12.5 minutes: 10 minutes
-- 12.5 up to 22.5 minutes: 15 minutes
-- 22.5 up to 45 minutes: 30 minutes
-- 45 minutes or more: 1 hour
+- 最多 0.4 秒：0 秒
+- 0.4 至 1.2 秒：0.8 秒
+- 1.2 至 2.45 秒：1.6 秒
+- 2.45 至 4.15 秒：3.3 秒
+- 4.15 至 5.8 秒：5 秒
+- 5.8 至 8.3 秒：6.6 秒
+- 8.3 至 15 秒：10 秒
+- 15 至 25 秒：20 秒
+- 25 至 45 秒：30 秒
+- 45 至 90 秒：60 秒
+- 1.5 至 3.5 分钟：2 分钟
+- 3.5 至 7.5 分钟：5 分钟
+- 7.5 至 12.5 分钟：10 分钟
+- 12.5 至 22.5 分钟：15 分钟
+- 22.5 至 45 分钟：30 分钟
+- 45 分钟或更长：1 小时
 
-## Examples
+## 示例
 
 ```yaml
 #automation:
@@ -128,14 +125,14 @@ kitchen_fade_on:
         rate: 10
 ```
 
-## Notes
+## 注意事项
 
-- A UPB device does not always report its current state. For example, if you call `upb.light_fade_start` and then, a few seconds later, call `upb.light_fade_stop`, the selected UPB device will not report its new brightness level. However, if you then call `homeassistant.update_entity` it will make the UPB device report its current state to Home Assistant.
-- Alterations to your UPB configuration with UpStart must be re-exported. The exported UPE file must have the same filename in the Home Assistant `config` directory.
+- UPB 设备并不总是报告其当前状态。例如，如果您调用 `upb.light_fade_start`，然后在几秒钟后调用 `upb.light_fade_stop`，所选的 UPB 设备将不会报告其新的亮度级别。但是，如果您随后调用 `homeassistant.update_entity`，它将使 UPB 设备向 Home Assistant 报告其当前状态。
+- 使用 UpStart 对 UPB 配置所做的更改必须重新导出。导出的 UPE 文件在 Home Assistant `config` 目录中必须具有相同的文件名。
 
-## Debugging
+## 调试
 
-Debug logs are often required to solve an issue. To enable UPB debug logs add the following to your {% term "`configuration.yaml`" %} file in your Home Assistant `config` directory:
+调试日志通常是解决问题所必需的。要启用 UPB 调试日志，请在 Home Assistant `config` 目录中的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 logger:
@@ -144,4 +141,4 @@ logger:
     homeassistant.components.upb: debug
 ```
 
-After updating your configuration file, restart Home Assistant. The debug logs will be in the file `homeassistant.log` in the `config` directory.
+更新配置文件后，重启 Home Assistant。调试日志将位于 `config` 目录中的 `homeassistant.log` 文件中。

@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Ultraloq Z-Wave series devices using the Z-Wave integration
+description: 通过 Z-Wave 集成连接并控制您的 Ultraloq Z-Wave 系列设备
 ha_release: '2022.11'
 ha_categories:
   - security_safety.locks_access
@@ -8,16 +8,16 @@ works_with:
   - zwave
 ---
 
-Ultraloq smart locks allow users to enter their homes without a key. The lock can be controlled remotely using the Ultraloq app or by using Home Assistant. U-tec, their parent company, is a member of the Works with Home Assistant partner program. This means they are committed to making sure the Ultraloq Z-Wave products are up-to-date and ready to use with Home Assistant.
+Ultraloq 智能门锁让用户无需钥匙即可进入家中。门锁可以通过 Ultraloq 应用或 Home Assistant 进行远程控制。其母公司 U-tec 是 Works with Home Assistant 合作伙伴计划的成员。这意味着他们致力于确保 Ultraloq Z-Wave 产品保持最新状态，并可与 Home Assistant 配合使用。
 
-Ultraloq Z-Wave Series smart locks work locally and integrate seamlessly with the **Z-Wave** {% term integration %} in Home Assistant (Z-Wave stick required).
+Ultraloq Z-Wave 系列智能门锁可在本地运行，并与 Home Assistant 中的 **Z-Wave** {% term integration %}（集成）无缝集成（需要 Z-Wave 适配器）。
 
-To add Ultraloq Z-Wave products, pair them as Z-Wave devices:
+要添加 Ultraloq Z-Wave 产品，请将其作为 Z-Wave 设备进行配对：
 
 {% my add_zwave_device badge domain=page.ha_domain %}
 
-[Learn more about Z-Wave in Home Assistant.](/integrations/zwave_js/)
+[了解更多关于 Home Assistant 中 Z-Wave 的信息。](/integrations/zwave_js/)
 
-## Works with Home Assistant certified devices
+## Works with Home Assistant 认证设备
 
 {% include integrations/device_list.html brand="ultraloq" %}

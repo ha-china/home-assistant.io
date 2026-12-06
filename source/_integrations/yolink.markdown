@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to integrate YoLink Devices into Home Assistant.
+description: 将 YoLink 设备集成到 Home Assistant 的说明。
 ha_release: 2022.6
 ha_domain: yolink
 ---
 
-Integrates [YoLink](https://www.yosmart.com/) Devices into Home Assistant.
+将 [YoLink](https://www.yosmart.com/) 设备集成到 Home Assistant。
 
 {% include integrations/config_flow.md %}
 
-{% details "Using custom application credentials" %}
-Home Assistant will use account linking provided by Nabu Casa for authenticating with YoLink, this service is provided for free and does not require a Nabu Casa subscription. The steps below are thus not required.
-If you want to use separate credentials, please contact <service@yosmart.com> to obtain a `client_id` and `client_secret`. Then you can add your credentials via application credentials. Settings > Devices & services > click the menu (three dots at the top right of the screen) and then **Application Credentials**. Enter your credentials in the pop-up window.
+{% details "使用自定义应用凭据" %}
+Home Assistant 将使用 Nabu Casa 提供的账号关联功能与 YoLink 进行身份验证，该服务免费提供，且不需要 Nabu Casa 订阅。因此不需要执行以下步骤。
+如果您想使用单独的凭据，请联系 <service@yosmart.com> 获取 `client_id` 和 `client_secret`。然后您可以通过应用凭据添加您的凭据。设置 > 设备与服务 > 点击菜单（屏幕右上角的三个点），然后选择**应用凭据**。在弹出的窗口中输入您的凭据。
 {% enddetails %}
 
-## Supported device list
+## 支持的设备列表
 
-The integration is tested and verified for the following devices from YoLink:
+该集成已针对以下 YoLink 设备进行测试和验证：
 
 - YS1604-UC (SpeakerHub)
 - YS3604-UC (YoLink KeyFob)
@@ -81,8 +81,8 @@ The integration is tested and verified for the following devices from YoLink:
 
 {% include integrations/actions.md %}
 
-## Community notes
+## 社区说明
 
-1. The integration connects to the YoLink cloud MQTT server on port 8003 to receive device updates. This is an outbound connection, so you don’t need to open or forward any ports. If your firewall blocks outbound traffic from Home Assistant, allow outbound connections on port 8003.
-2. If you use a network proxy, such as a VPN, the integration may not be able to update the device status. Turn off the VPN.
-3. Please do not use UAC as credentials for the Home Assistant YoLink integration.
+1. 该集成通过 8003 端口连接到 YoLink 云端 MQTT 服务器以接收设备更新。这是一个出站连接，因此您无需打开或转发任何端口。如果您的防火墙阻止了来自 Home Assistant 的出站流量，请允许在 8003 端口上进行出站连接。
+2. 如果您使用网络代理（例如 VPN），该集成可能无法更新设备状态。请关闭 VPN。
+3. 请不要使用 UAC 作为 Home Assistant YoLink 集成的凭据。

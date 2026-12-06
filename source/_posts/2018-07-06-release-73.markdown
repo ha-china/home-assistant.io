@@ -10,135 +10,134 @@ categories:
 - Core
 og_image: /images/blog/2018-07-0.73/lovelace-elements.png
 ---
+今天我们发布了 Home Assistant 0.73。首先，谈谈安全性。Home Assistant 拥有强大的能力。它可以控制你家里的所有设备，并了解你的动向。因此，保障它的安全非常重要。将你的实例不加防护地直接连接到互联网，并指望没人会发现它，这是绝对错误的。所有计算机上的所有端口都会被恶意行为者定期扫描。请仔细阅读[我们的安全指南](/docs/configuration/securing/)并遵照执行。
 
-Today we're releasing Home Assistant 0.73. First, let's talk security. Home Assistant has a lot of power. It can control all devices in your house and know what you're up to. That's why securing it is very important. It's absolutely wrong to connect your instance unsecured to the internet and hope no one will find it. All ports on all computers are regularly scanned by bad actors. Please read [our guidelines thoroughly](/docs/configuration/securing/) and follow them.
+与此同时，我们也在努力开发新的身份验证系统。本版本包含一个预览版，更多信息请见[我们的开发者博客](https://developers.home-assistant.io/blog/2018/07/02/trying-new-auth.html)。
 
-In the meanwhile, we're also working hard on the new authentication system. A preview version is included in this release, more info on [our developer blog](https://developers.home-assistant.io/blog/2018/07/02/trying-new-auth.html).
+本次发布还对新的 Lovelace UI 做了大量改进。是的，它仍然是实验性的，但是天哪，它已经如此出色，你或许应该直接上手试一试。感谢所有参与其中的开发者：[@c727]、[@ciotlosm] 和 [@jeradM]。
 
-This release also includes a TON of love for the new Lovelace UI. Yes, it's still experimental but daaang, it's already so awesome that you should probably just go ahead and try it out. Thanks to all the devs who have jumped on this: [@c727], [@ciotlosm] and [@jeradM].
-
-We don't have time to go through all the changes in this release, but [@ciotlosm] has been keeping a very detailed changelog. I'll just leave this screenshot by [@arsaboo] of the new picture-elements card and [the Lovelace configuration](https://github.com/arsaboo/homeassistant-config/blob/master/ui-lovelace.yaml#L15-L158):
+我们没有时间逐一介绍本次发布的所有变更，但 [@ciotlosm] 一直在维护一份非常详细的更新日志。这里只放一张 [@arsaboo] 提供的新 picture-elements 卡片及[其 Lovelace 配置](https://github.com/arsaboo/homeassistant-config/blob/master/ui-lovelace.yaml#L15-L158)的截图：
 
 <p class='img'>
 <img src='/images/blog/2018-07-0.73/lovelace-elements.png' alt='Screenshot of a floorplan with sensor info and light/camera controls overlayed.'>
-The new picture elements card.
+新的 picture elements 卡片。
 </p>
 
-And last but not least, [@Klikini] has upgraded Rachio support from cloud polling to cloud push! Now you'll be able to get instantly notified of changes to your sprinklers. NICE!
+最后同样重要的是，[@Klikini] 将 Rachio 的支持从云端轮询升级为云端推送！现在你可以即时收到洒水器状态变化的通知。太棒了！
 
-## New Platforms
+## 新平台
 
-- Support for Homekit Controller climate devices ([@armills] - [#15057]) ([homekit_controller docs]) ([climate.homekit_controller docs]) ([light.homekit_controller docs]) ([switch.homekit_controller docs]) (new-platform)
-- Rachio webhooks ([@Klikini] - [#15111]) ([rachio docs]) ([binary_sensor.rachio docs]) ([switch.rachio docs]) (beta fix) (new-platform)
+- 支持 Homekit Controller 空调设备（[@armills] - [#15057]）（[homekit_controller docs]）（[climate.homekit_controller docs]）（[light.homekit_controller docs]）（[switch.homekit_controller docs]）（new-platform）
+- Rachio webhooks（[@Klikini] - [#15111]）（[rachio docs]）（[binary_sensor.rachio docs]）（[switch.rachio docs]）（beta fix）（new-platform）
 
-## If you need help...
+## 如果你需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议你使用前述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-- The `pi_hole` sensor is now limited to `ads_blocked_today` by default and will no longer show all available data. Use [`monitored_conditions`](/integrations/pi_hole#monitored_conditions) to list the sensors you want. ([@fabaff] - [#15014]) ([sensor.pi_hole docs]) (breaking change)
-- Update PostNL unit of measure to `packages` to align with UPS ([@keesschollaart81] - [#15023]) (breaking change)
-- Various attributes have been relocated to sensors that make more sense; additionally, some names are corrected. More info in [#14963] ([@bachya] - [#14963]) ([sensor.pollen docs]) (breaking change)
-- The filter option for prometheus was aligned with other components ([@alexbarcelo] - [#13738]) ([prometheus docs]) (breaking change)
-- Change some operation_modes for Z-Wave climate devices to comply with Home Assistant standards and compatibility with Google Home, Alexa and HomeKit. ([@cdce8p] - [#15162]) ([climate.zwave docs]) (breaking change)
-- HTTP component: Anyone who has enabled `use_x_forwarded_for` will need to explicitly whitelist their proxy/proxies using the new `trusted_proxies` setting. ([@colinodell] - [#15204]) ([emulated_hue docs]) ([http docs]) (breaking change)
-- Stop supporting deprecated TLS ciphers ([@hmmbob] - [#15217]) ([http docs]) (breaking change)
-- LIFX will no longer report `hs_color`/`rgb_color` and `color_temp` simultaneously. ([@amelchio] - [#15234]) ([light.lifx docs]) (breaking change) (beta fix)
+- `pi_hole` 传感器现在默认限制为 `ads_blocked_today`，不再显示所有可用数据。请使用 [`monitored_conditions`](/integrations/pi_hole#monitored_conditions) 列出你想要的传感器。（[@fabaff] - [#15014]）（[sensor.pi_hole docs]）（breaking change）
+- 将 PostNL 的计量单位更新为 `packages`，以与 UPS 保持一致（[@keesschollaart81] - [#15023]）（breaking change）
+- 多个属性已被移至更合理的传感器中；此外，一些名称也得到了修正。更多信息见 [#14963]（[@bachya] - [#14963]）（[sensor.pollen docs]）（breaking change）
+- prometheus 的过滤选项已与其他组件保持一致（[@alexbarcelo] - [#13738]）（[prometheus docs]）（breaking change）
+- 更改了 Z-Wave 空调设备的一些 operation_modes，以符合 Home Assistant 标准，并与 Google Home、Alexa 和 HomeKit 兼容。（[@cdce8p] - [#15162]）（[climate.zwave docs]）（breaking change）
+- HTTP 组件：任何启用了 `use_x_forwarded_for` 的用户都需要使用新的 `trusted_proxies` 设置显式将其代理加入白名单。（[@colinodell] - [#15204]）（[emulated_hue docs]）（[http docs]）（breaking change）
+- 停止支持已弃用的 TLS 加密套件（[@hmmbob] - [#15217]）（[http docs]）（breaking change）
+- LIFX 将不再同时报告 `hs_color`/`rgb_color` 和 `color_temp`。（[@amelchio] - [#15234]）（[light.lifx docs]）（breaking change）（beta fix）
 
-## Beta Fixes
+## Beta 修复
 
-- Rachio webhooks ([@Klikini] - [#15111]) ([rachio docs]) ([binary_sensor.rachio docs]) ([switch.rachio docs]) (beta fix) (new-platform)
-- Only create front-end client_id once ([@awarecan] - [#15214]) ([frontend docs]) (beta fix)
-- Make LIFX color/temperature attributes mutually exclusive ([@amelchio] - [#15234]) ([light.lifx docs]) (beta fix)
-- Fix an issue when user's nest developer account don't have permission ([@awarecan] - [#15237]) ([binary_sensor.nest docs]) (beta fix)
-- Revert some changes to setup.py ([@cdce8p] - [#15248]) (beta fix)
+- Rachio webhooks（[@Klikini] - [#15111]）（[rachio docs]）（[binary_sensor.rachio docs]）（[switch.rachio docs]）（beta fix）（new-platform）
+- 仅创建一次前端 client_id（[@awarecan] - [#15214]）（[frontend docs]）（beta fix）
+- 使 LIFX 的颜色/色温属性互斥（[@amelchio] - [#15234]）（[light.lifx docs]）（beta fix）
+- 修复用户的 nest 开发者账户没有权限时的问题（[@awarecan] - [#15237]）（[binary_sensor.nest docs]）（beta fix）
+- 还原对 setup.py 的一些更改（[@cdce8p] - [#15248]）（beta fix）
 
-## All changes
+## 所有变更
 
-- Add entity support to Waze Travel Time ([@Petro31] - [#14934]) ([sensor.waze_travel_time docs])
-- Switch to own packaged version of anel_pwrctrl ([@andrey-git] - [#15011]) ([switch.anel_pwrctrl docs])
-- Switch to own packaged version of braviarc ([@andrey-git] - [#15009]) ([media_player.braviatv docs])
-- HomeKit style clean up ([@schmittx] - [#14793]) ([homekit docs])
-- Upgrade netdisco to 1.5.0 ([@fabaff] - [#15016])
-- Update to hole to 0.3.0 ([@fabaff] - [#15014]) ([sensor.pi_hole docs]) (breaking change)
-- Upgrade numpy to 1.14.5 ([@fabaff] - [#15015]) ([binary_sensor.trend docs]) ([image_processing.opencv docs])
-- Upgrade youtube_dl to 2018.06.14 ([@fabaff] - [#15013]) ([media_extractor docs])
-- Switch nuimo to a hopefully working pypi version ([@andrey-git] - [#15006])
-- Remove typing ([@fabaff] - [#15018])
-- Add support for Homekit battery service ([@schmittx] - [#14288]) ([homekit docs])
-- Update PostNL unit of measure to align with UPS ([@keesschollaart81] - [#15023]) (breaking change)
-- Expose Wemo component availability to Home Assistant ([@gstorer] - [#14995]) ([light.wemo docs])
-- Improve volume support for Vizio Smartcast ([@JeffLIrion] - [#14981]) ([media_player.vizio docs])
-- Upgrade requests to 2.19.1 ([@fabaff] - [#15019])
-- Show running apps as sources for Fire TV ([@JeffLIrion] - [#15033]) ([media_player.firetv docs])
-- Patch save_json ([@Hate-Usernames] - [#15046])
-- Update loopenergy link to docs ([@fabaff] - [#15050]) ([sensor.loopenergy docs])
-- Switch upstream adafruit package ([@andrey-git] - [#15038]) ([sensor.dht docs])
-- Switch to own packaged version of pyflic ([@andrey-git] - [#15041]) ([binary_sensor.flic docs])
-- Update condition.py ([@raoulteeuwen] - [#15021])
-- Update pywemo to version 0.4.28. ([@gstorer] - [#15052]) ([wemo docs])
-- Upgrade pyarlo to 0.1.8 to support Arlo Baby monitor ([@tchellomello] - [#15060]) ([arlo docs])
-- Upgraded librouteros since it has support for authenticatoin in new RouterOS. ([@dejx] - [#15056]) ([device_tracker docs])
-- Python wink update ([@w1ll1am23] - [#15048]) ([wink docs]) ([cover.wink docs])
-- Fix tplink max/min kelvin for temperature adjustment ([@titilambert] - [#15020]) ([light.tplink docs])
-- Update pyhomematic to 0.1.44 ([@danielperna84] - [#15069]) ([homematic docs])
-- Homematic: Add optional port for resolvenames via JSON ([@hanzoh] - [#15029]) ([homematic docs])
-- Add script to run monkeytype typing on test suite ([@MartinHjelmare] - [#14440])
-- Switch to pypi version of pybotvac ([@andrey-git] - [#15115]) ([neato docs])
-- Added attribute attribution to Digital Ocean component ([@tchellomello] - [#15114]) ([digital_ocean docs]) ([binary_sensor.digital_ocean docs]) ([switch.digital_ocean docs])
-- Make Pollen.com platform async ([@bachya] - [#14963]) ([sensor.pollen docs]) (breaking change)
-- deCONZ small improvements ([@Kane610] - [#15128]) ([deconz docs]) ([light.deconz docs])
-- Bump insteonplm version to 0.11.2 ([@teharris1] - [#15133]) ([insteon_plm docs])
-- Reorganize mysensors ([@MartinHjelmare] - [#15123])
-- MQTT Alarm Control Panel: add retain option for publishing for cases... ([@b3nj1] - [#15134]) ([alarm_control_panel.mqtt docs])
-- Add discovery support to mqtt climate component. ([@dreizehnelf] - [#15085]) ([mqtt docs]) ([climate.mqtt docs])
-- Support for Homekit Controller climate devices ([@armills] - [#15057]) ([homekit_controller docs]) ([climate.homekit_controller docs]) ([light.homekit_controller docs]) ([switch.homekit_controller docs]) (new-platform)
-- PyPi: Fix description and setup.cfg ([@cdce8p] - [#15107])
-- Add language to dark sky weather component ([@pvizeli] - [#15130]) ([weather.darksky docs])
-- Add storage helper and migrate config entries ([@balloob] - [#15045]) ([sensor.fitbit docs])
-- Fix pylintrc section order and option placements ([@scop] - [#15120])
-- Fix #14919. Should throw exception when camera stream closed by frontend ([@awarecan] - [#15028]) ([camera docs]) ([camera.proxy docs])
-- Revert "Add language to dark sky weather component" ([@pvizeli] - [#15142]) ([weather.darksky docs])
-- Lint cleanup ([@scop] - [#15103])
-- Update aiofreepybox to fix HTTPS connection issues ([@stilllman] - [#15104]) ([device_tracker docs])
-- Fix mysensors climate supported features ([@MartinHjelmare] - [#15110]) ([climate.mysensors docs])
-- Update xiaomi.py ([@vaidyasr] - [#15136]) ([camera.xiaomi docs])
-- Return None to indicate no config found ([@balloob] - [#15147])
-- Add channel changing support to SamsungTV component ([@mlebrun] - [#14451]) ([media_player.samsungtv docs])
-- Add SSL peer certificate support to HTTP server ([@kepten] - [#15043]) ([emulated_hue docs]) ([http docs])
-- Address inconsistent behavior on flux_led component ([@oblogic7] - [#14713]) ([light.flux_led docs])
-- Upgrade youtube_dl to 2018.06.25 ([@fabaff] - [#15168]) ([media_extractor docs])
-- Upgrade keyring to 13.0.0 ([@fabaff] - [#15167])
-- Upgrade sendgrid to 5.4.1 ([@fabaff] - [#15166]) ([notify docs])
-- Add Mini remote support to insteon_plm ([@teharris1] - [#15152]) ([insteon_plm docs])
-- Warn when using custom components ([@balloob] - [#15172])
-- Philips Hue Scene Activation: Simplified scene lookup logic, improved error handling ([@MizterB] - [#15175]) ([hue docs])
-- Finalize BotVac D7 Support And Further Reduce Cloud Calls ([@dshokouhi] - [#15161]) ([neato docs]) ([camera.neato docs]) ([switch.neato docs]) ([vacuum.neato docs])
-- DarkSky weather / Fix states ([@pvizeli] - [#15174]) ([weather.darksky docs])
-- Only use the X-Forwarded-For header if connection is from a trusted network ([@colinodell] - [#15182]) ([http docs])
-- Adding 'namespace' for prometheus metrics ([@alexbarcelo] - [#13738]) ([prometheus docs]) (breaking change)
-- Storage auth ([@balloob] - [#15192])
-- Make sure we check access token expiration ([@balloob] - [#15207]) ([frontend docs])
-- Migrate Home Assistant auth provider to use storage helper ([@balloob] - [#15200])
-- Fix zwave climate operation mode mappings ([@cdce8p] - [#15162]) ([climate.zwave docs]) (breaking change)
-- Fixed Indentation error ([@vaidyasr] - [#15210]) ([camera.xiaomi docs])
-- X-Forwarded-For improvements and bug fixes ([@colinodell] - [#15204]) ([emulated_hue docs]) ([http docs]) (breaking change)
-- Stop supporting deprecated TLS ciphers ([@hmmbob] - [#15217]) ([http docs]) (breaking change)
-- Update eternalegypt ([@amelchio] - [#15180]) ([netgear_lte docs]) ([notify docs])
-- Update python-wink to 1.9.1 ([@vickyg3] - [#15215]) ([wink docs])
-- Fix 'AirQualityMonitorStatus' object has no attribute ‘time_state’ ([@syssi] - [#15216]) ([sensor.xiaomi_miio docs])
-- Use cached states for neato when possible ([@dshokouhi] - [#15218]) ([switch.neato docs]) ([vacuum.neato docs])
-- Rachio webhooks ([@Klikini] - [#15111]) ([rachio docs]) ([binary_sensor.rachio docs]) ([switch.rachio docs]) (beta fix) (new-platform)
-- Only create front-end client_id once ([@awarecan] - [#15214]) ([frontend docs]) (beta fix)
-- Make LIFX color/temperature attributes mutually exclusive ([@amelchio] - [#15234]) ([light.lifx docs]) (beta fix)
-- Fix an issue when user's nest developer account don't have permission ([@awarecan] - [#15237]) ([binary_sensor.nest docs]) (beta fix)
-- Revert some changes to setup.py ([@cdce8p] - [#15248]) (beta fix)
+- 为 Waze Travel Time 添加实体支持（[@Petro31] - [#14934]）（[sensor.waze_travel_time docs]）
+- 切换到自行打包的 anel_pwrctrl 版本（[@andrey-git] - [#15011]）（[switch.anel_pwrctrl docs]）
+- 切换到自行打包的 braviarc 版本（[@andrey-git] - [#15009]）（[media_player.braviatv docs]）
+- HomeKit 风格清理（[@schmittx] - [#14793]）（[homekit docs]）
+- 将 netdisco 升级到 1.5.0（[@fabaff] - [#15016]）
+- 将 hole 更新到 0.3.0（[@fabaff] - [#15014]）（[sensor.pi_hole docs]）（breaking change）
+- 将 numpy 升级到 1.14.5（[@fabaff] - [#15015]）（[binary_sensor.trend docs]）（[image_processing.opencv docs]）
+- 将 youtube_dl 升级到 2018.06.14（[@fabaff] - [#15013]）（[media_extractor docs]）
+- 将 nuimo 切换到希望可用的 pypi 版本（[@andrey-git] - [#15006]）
+- 移除 typing（[@fabaff] - [#15018]）
+- 添加对 Homekit 电池服务的支持（[@schmittx] - [#14288]）（[homekit docs]）
+- 更新 PostNL 计量单位以与 UPS 保持一致（[@keesschollaart81] - [#15023]）（breaking change）
+- 向 Home Assistant 公开 Wemo 组件的可用性（[@gstorer] - [#14995]）（[light.wemo docs]）
+- 改进 Vizio Smartcast 的音量支持（[@JeffLIrion] - [#14981]）（[media_player.vizio docs]）
+- 将 requests 升级到 2.19.1（[@fabaff] - [#15019]）
+- 将正在运行的应用显示为 Fire TV 的源（[@JeffLIrion] - [#15033]）（[media_player.firetv docs]）
+- 修补 save_json（[@Hate-Usernames] - [#15046]）
+- 将 loopenergy 链接更新到文档（[@fabaff] - [#15050]）（[sensor.loopenergy docs]）
+- 切换上游 adafruit 包（[@andrey-git] - [#15038]）（[sensor.dht docs]）
+- 切换到自行打包的 pyflic 版本（[@andrey-git] - [#15041]）（[binary_sensor.flic docs]）
+- 更新 condition.py（[@raoulteeuwen] - [#15021]）
+- 将 pywemo 更新到 0.4.28 版本。（[@gstorer] - [#15052]）（[wemo docs]）
+- 将 pyarlo 升级到 0.1.8 以支持 Arlo Baby 监视器（[@tchellomello] - [#15060]）（[arlo docs]）
+- 升级 librouteros，因为它支持新版 RouterOS 的身份验证。（[@dejx] - [#15056]）（[device_tracker docs]）
+- Python wink 更新（[@w1ll1am23] - [#15048]）（[wink docs]）（[cover.wink docs]）
+- 修复 tplink 用于温度调节的最大/最小开尔文值（[@titilambert] - [#15020]）（[light.tplink docs]）
+- 将 pyhomematic 更新到 0.1.44（[@danielperna84] - [#15069]）（[homematic docs]）
+- Homematic：为通过 JSON 解析 resolvenames 添加可选端口（[@hanzoh] - [#15029]）（[homematic docs]）
+- 添加在测试套件上运行 monkeytype 类型检查的脚本（[@MartinHjelmare] - [#14440]）
+- 切换到 pypi 版本的 pybotvac（[@andrey-git] - [#15115]）（[neato docs]）
+- 为 Digital Ocean 组件添加属性归属（[@tchellomello] - [#15114]）（[digital_ocean docs]）（[binary_sensor.digital_ocean docs]）（[switch.digital_ocean docs]）
+- 使 Pollen.com 平台异步化（[@bachya] - [#14963]）（[sensor.pollen docs]）（breaking change）
+- deCONZ 小幅改进（[@Kane610] - [#15128]）（[deconz docs]）（[light.deconz docs]）
+- 将 insteonplm 版本提升到 0.11.2（[@teharris1] - [#15133]）（[insteon_plm docs]）
+- 重组 mysensors（[@MartinHjelmare] - [#15123]）
+- MQTT 防盗报警控制面板：为发布添加 retain 选项，用于……的情况（[@b3nj1] - [#15134]）（[alarm_control_panel.mqtt docs]）
+- 为 mqtt 空调组件添加发现支持。（[@dreizehnelf] - [#15085]）（[mqtt docs]）（[climate.mqtt docs]）
+- 支持 Homekit Controller 空调设备（[@armills] - [#15057]）（[homekit_controller docs]）（[climate.homekit_controller docs]）（[light.homekit_controller docs]）（[switch.homekit_controller docs]）（new-platform）
+- PyPi：修复描述和 setup.cfg（[@cdce8p] - [#15107]）
+- 为 dark sky 天气组件添加语言选项（[@pvizeli] - [#15130]）（[weather.darksky docs]）
+- 添加存储辅助功能并迁移配置条目（[@balloob] - [#15045]）（[sensor.fitbit docs]）
+- 修复 pylintrc 节的顺序和选项位置（[@scop] - [#15120]）
+- 修复 #14919。当前端关闭摄像头流时应抛出异常（[@awarecan] - [#15028]）（[camera docs]）（[camera.proxy docs]）
+- 还原"为 dark sky 天气组件添加语言选项"（[@pvizeli] - [#15142]）（[weather.darksky docs]）
+- Lint 清理（[@scop] - [#15103]）
+- 更新 aiofreepybox 以修复 HTTPS 连接问题（[@stilllman] - [#15104]）（[device_tracker docs]）
+- 修复 mysensors 空调支持的功能特性（[@MartinHjelmare] - [#15110]）（[climate.mysensors docs]）
+- 更新 xiaomi.py（[@vaidyasr] - [#15136]）（[camera.xiaomi docs]）
+- 返回 None 表示未找到配置（[@balloob] - [#15147]）
+- 为 SamsungTV 组件添加换台支持（[@mlebrun] - [#14451]）（[media_player.samsungtv docs]）
+- 为 HTTP 服务器添加 SSL 对等证书支持（[@kepten] - [#15043]）（[emulated_hue docs]）（[http docs]）
+- 解决 flux_led 组件行为不一致的问题（[@oblogic7] - [#14713]）（[light.flux_led docs]）
+- 将 youtube_dl 升级到 2018.06.25（[@fabaff] - [#15168]）（[media_extractor docs]）
+- 将 keyring 升级到 13.0.0（[@fabaff] - [#15167]）
+- 将 sendgrid 升级到 5.4.1（[@fabaff] - [#15166]）（[notify docs]）
+- 为 insteon_plm 添加 Mini 遥控器支持（[@teharris1] - [#15152]）（[insteon_plm docs]）
+- 使用自定义组件时发出警告（[@balloob] - [#15172]）
+- Philips Hue 场景激活：简化场景查找逻辑，改进错误处理（[@MizterB] - [#15175]）（[hue docs]）
+- 完成 BotVac D7 支持并进一步减少云端调用（[@dshokouhi] - [#15161]）（[neato docs]）（[camera.neato docs]）（[switch.neato docs]）（[vacuum.neato docs]）
+- DarkSky 天气 / 修复状态（[@pvizeli] - [#15174]）（[weather.darksky docs]）
+- 仅当连接来自受信任网络时才使用 X-Forwarded-For 头（[@colinodell] - [#15182]）（[http docs]）
+- 为 prometheus 指标添加"namespace"（[@alexbarcelo] - [#13738]）（[prometheus docs]）（breaking change）
+- 存储身份验证（[@balloob] - [#15192]）
+- 确保检查访问令牌的过期时间（[@balloob] - [#15207]）（[frontend docs]）
+- 迁移 Home Assistant 身份验证提供程序以使用存储辅助功能（[@balloob] - [#15200]）
+- 修复 zwave 空调运行模式映射（[@cdce8p] - [#15162]）（[climate.zwave docs]）（breaking change）
+- 修复缩进错误（[@vaidyasr] - [#15210]）（[camera.xiaomi docs]）
+- X-Forwarded-For 改进和错误修复（[@colinodell] - [#15204]）（[emulated_hue docs]）（[http docs]）（breaking change）
+- 停止支持已弃用的 TLS 加密套件（[@hmmbob] - [#15217]）（[http docs]）（breaking change）
+- 更新 eternalegypt（[@amelchio] - [#15180]）（[netgear_lte docs]）（[notify docs]）
+- 将 python-wink 更新到 1.9.1（[@vickyg3] - [#15215]）（[wink docs]）
+- 修复"AirQualityMonitorStatus"对象没有"time_state"属性的问题（[@syssi] - [#15216]）（[sensor.xiaomi_miio docs]）
+- 尽可能为 neato 使用缓存的状态（[@dshokouhi] - [#15218]）（[switch.neato docs]）（[vacuum.neato docs]）
+- Rachio webhooks（[@Klikini] - [#15111]）（[rachio docs]）（[binary_sensor.rachio docs]）（[switch.rachio docs]）（beta fix）（new-platform）
+- 仅创建一次前端 client_id（[@awarecan] - [#15214]）（[frontend docs]）（beta fix）
+- 使 LIFX 的颜色/色温属性互斥（[@amelchio] - [#15234]）（[light.lifx docs]）（beta fix）
+- 修复用户的 nest 开发者账户没有权限时的问题（[@awarecan] - [#15237]）（[binary_sensor.nest docs]）（beta fix）
+- 还原对 setup.py 的一些更改（[@cdce8p] - [#15248]）（beta fix）
 
 [#13738]: https://github.com/home-assistant/home-assistant/pull/13738
 [#14288]: https://github.com/home-assistant/home-assistant/pull/14288

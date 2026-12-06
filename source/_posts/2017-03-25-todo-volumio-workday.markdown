@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant 0.41: Tado, Volumio, Workday, improved Plex"
-description: "Improved Pley media player, filtering components overview, Tado and Volumio platform"
+title: "Home Assistant 0.41：Tado、Volumio、Workday、改进的 Plex"
+description: "改进的 Plex 媒体播放器、带过滤功能的组件概览、Tado 和 Volumio 平台"
 date: 2017-03-25 08:04:05 +0000
 date_formatted: "March 25, 2017"
 author: Fabian Affolter
@@ -11,170 +11,170 @@ categories:
 og_image: /images/blog/2017-03-0.41/social.png
 ---
 
-Welcome to 0.41. There was a lot going on in the last two weeks. Not only from the code side but also from the social one of Home Assistant. [Paulus][@balloob] did an [interview] with [OpenSourceCraft], [Fabian][@fabaff] did a [workshop] at the [Chemnitzer Linux Tage][clt], and we are now an award-winning Open source project (I will cover that in a separate blog post).
+欢迎来到 0.41。过去两周发生了很多事情，不仅在代码方面，在 Home Assistant 的社区方面也是如此。[Paulus][@balloob] 接受了 [OpenSourceCraft] 的[采访][interview]，[Fabian][@fabaff] 在 [Chemnitzer Linux Tage][clt] 上举办了一场[工作坊][workshop]，而且我们现在成为了一个获奖的开源项目（我会在另一篇博客文章中介绍这一点）。
 
 ## Plex
-[@JesseWebDotCom] made massive changes to the [Plex][plex] media player platform. From better metadata support over new configuration options to improved controls and non-controllable clients.
+[@JesseWebDotCom] 对 [Plex][plex] 媒体播放器平台进行了大量修改，包括更好的元数据支持、新的配置选项、改进的控制功能以及对不可控制客户端的支持。
 
-## Component overview
-The [Components][components] overview is now powered by search/filtering feature. This will make it faster to get the component/platform you are looking for more quickly. Thanks again, [@bdurrer] for this.
+## 组件概览
+[组件][components]概览现在支持搜索/过滤功能。这可以让您更快地找到所需的组件/平台。再次感谢 [@bdurrer]。
 
-## Changelog
-The new format of the changelog which was introduced with 0.40 will provide a link to the related pull request. We are not covering everything in our release notes but we think that this addition will make it easier to find details about the change.
+## 更新日志
+0.40 引入的新版更新日志格式会提供指向相关 pull request 的链接。我们的发布说明不会涵盖所有内容，但我们认为这一改进会让查找变更细节变得更加容易。
 
-## New platforms/components
+## 新平台/组件
 
-- Support for [Tado][tado] climate devices ([@wmalgadey])
-- [Volumio][volumio] media player added ([@jslove])
-- [Workday][workday] sensor ([@BastianPoe])
+- 支持 [Tado][tado] 气候设备（[@wmalgadey]）
+- 新增 [Volumio][volumio] 媒体播放器（[@jslove]）
+- [Workday][workday] 传感器（[@BastianPoe]）
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- The [Kodi notifier][kodi] platform was migrated to async and the configuration synced with the Kodi media player platform ([#6497]).
-- For the [Music Player Daemon][mpd] (MPD) platform was `location` replaced with `name` ([#6553]).
-- Event decorators were removed ([#6634]).
-- The [Emby mediaplayer][emby] platform was changed to avoid name clashes ([#6664]).
-- In a lot of places were the power and energy units update. This change mostly affects the `switch` platforms ([#6212]).
-- If set to `auto` then the [MQTT][mqtt] implementation will use the bundled certificates automatically ([#6707]).
-- Autodiscovery of [Android IP Webcam][android] was removed ([#6528]).
-- The frontend is now using [Shadow DOM][shadow] and this could break your custom panels ([#228](https://github.com/home-assistant/home-assistant-polymer/issues/228)).
+- [Kodi 通知][kodi]平台已迁移为异步，并且其配置与 Kodi 媒体播放器平台保持同步（[#6497]）。
+- [Music Player Daemon][mpd]（MPD）平台中，`location` 被替换为 `name`（[#6553]）。
+- 移除了事件装饰器（[#6634]）。
+- 更改了 [Emby 媒体播放器][emby]平台以避免名称冲突（[#6664]）。
+- 许多地方的功率和能量单位已更新。此变更主要影响 `switch` 平台（[#6212]）。
+- 如果设置为 `auto`，[MQTT][mqtt] 实现将自动使用内置的证书（[#6707]）。
+- 移除了 [Android IP Webcam][android] 的自动发现（[#6528]）。
+- 前端现在使用 [Shadow DOM][shadow]，这可能会破坏您的自定义面板（[#228](https://github.com/home-assistant/home-assistant-polymer/issues/228)）。
 
-## If you need help...
-...don't hesitate to use our very active [forums][forum] or join us for a little [chat][discord]. The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+## 如果您需要帮助...
+...请随时使用我们非常活跃的[论坛][forum]，或加入我们的[聊天][discord]。发布说明已启用评论功能，但更建议您使用上述沟通渠道。谢谢。
 
-## Reporting Issues
-Experiencing issues introduced by this release? Please report them in our [issue tracker][issue]. Make sure to fill in all fields of the issue template.
+## 报告问题
+遇到了此版本引入的问题？请在我们的[问题跟踪器][issue]中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
-## All changes
+## 所有变更
 
-- Bugfix android camera autodiscovery settings ([@pvizeli] - [#6510])
-- Insteon lib ([@craigjmidwinter] - [#6505])
-- Update to Pyunifi2.0 ([@finish06] - [#6490])
-- Insteon lib ([@craigjmidwinter] - [#6505])
-- Don't allow sending to invalid iOS targets ([@robbiet480] - [#6115])
-- Bugfix rpi_rf cleanup ([@pvizeli] - [#6513])
-- Include LICENSE.md in tarball ([@bachp] - [#6514])
-- Android webcam better error handling / pump library 0.4 ([@pvizeli] - [#6518])
-- Fix mysensors gateway windows setup ([@MartinHjelmare] - [#6500])
-- Update frontend ([@balloob])
-- Remove mint finance sensor ([@balloob] - [#6522])
-- Append vera device id to entity id - but not name. ([@pavoni] - [#6523])
-- Force update support for MQTT sensor ([@vrnagy] - [#6492])
-- Wink scene(shortcut) support ([@w1ll1am23] - [#6147])
-- Add type configuration in history_stats ([@bokub] - [#6430])
-- Discovery is a dict rather than an array. ([@pavoni] - [#6525])
-- Fix colortemp conversion for osramlightify ([@amelchio] - [#6516])
-- Update Kodi notifier to async ([@armills] - [#6497]) (Breaking Change)
-- Fix mysensors gateway windows setup ([@MartinHjelmare] - [#6500])
-- Fix colortemp conversion for osramlightify ([@amelchio] - [#6516])
-- Remove mint finance sensor ([@balloob] - [#6522])
-- Append vera device id to entity id - but not name. ([@pavoni] - [#6523])
-- Discovery is a dict rather than an array. ([@pavoni] - [#6525])
-- Version bump to 0.41.0.dev0 ([@lwis])
-- Simplify Android IP webcam discovery ([@balloob] - [#6528])
-- Fix gen_requirements_all.py script for Windows. ([@siebert] - [#6547])
-- Fix wake_on_lan ping with None as host ([@iamtpage] - [#6532])
-- Be able to select mqtt:tls_version for Python ([@dennisdegreef] - [#6442])
-- ZWave binary sensor tests ([@armills] - [#6555])
-- Refactor zwave discovery to entity schema ([@armills] - [#6445])
-- Revert "Refactor zwave discovery to entity schema (#6445)" ([@balloob] - [#6564])
-- Upgraded blinkpy version, increased Throttle time for camera ([@fronzbot] - [#6561])
-- Don't start the push updater if the Apple TV is 'off' ([@jnewland] - [#6552])
-- Bump voc version (fixes heater bug) ([@molobrakos])
-- Remove dispatcher camera ([@pvizeli] - [#6579])
-- Fix for the case of zwave value used in several devices. ([@andrey-git] - [#6577])
-- Fix hydroquebec ([@titilambert] - [#6574])
-- Upgrade async_timeout to 1.2.0 ([@fabaff] - [#6590])
-- Upgrade pyasn1 to 0.2.3 ([@fabaff] - [#6588])
-- Upgrade sqlalchemy to 1.1.6 ([@fabaff] - [#6591])
-- Upgrade psutil to 5.2.0 ([@fabaff] - [#6585])
-- Upgrade Sphinx to 1.5.3 ([@fabaff] - [#6587])
-- Update pyecobee version to 0.0.7 ([@dale3h] - [#6593])
-- Update SMA solar sensor to work with the new add_devices callback ([@kellerza] - [#6602])
-- Fix link ([@fabaff] - [#6612])
-- Upgrade py-cpuinfo to 0.2.7 ([@fabaff] - [#6610])
-- Upgrade googlemaps to 2.4.6 ([@fabaff] - [#6611])
-- Error handling when connection refused ([@molobrakos] - [#6614])
-- Prevent entities running multiple updates simultaneously ([@pvizeli] - [#6511])
-- Add configurable timeout option to notify/smtp ([@hawk259] - [#6609])
-- Define db for SHOW DIAGNOSTICS query since some users will not have a… ([@tflack] - [#6566])
-- Cover myq fix update pymyq ([@arraylabs] - [#6595])
-- Update mpd.py ([@yeralin] - [#6553]) (Breaking Change)
-- Upgrade to dsmr_parser 0.8, supporting protocol 3 and 5. ([@aequitas] - [#6600])
-- Add "Refactor zwave discovery to entity schema" ([@balloob] - [#6565])
-- Tests for ZWave climate ([@armills] - [#6629])
-- Correctly flag Kodi media types ([@armills] - [#6628])
-- Use sqlite's WAL mode to avoid `database is locked` errors ([@n8henrie] - [#6519])
-- Remove event decorators ([@balloob] - [#6634]) (Breaking Change)
-- Deprecate event forwarding ([@balloob])
-- Upgrade aiohttp to 1.3.4 ([@pvizeli] - [#6643])
-- Kodi extra attributes for tvshow and music media ([@mvillarejo] - [#6622])
-- Add ZWave cover tests ([@armills] - [#6648])
-- Kodi: Fix episode media type classification ([@armills] - [#6645])
-- Move LIFX to aiolifx for driving the bulbs ([@amelchio] - [#6584])
-- Fix #6534 ([@deisi] - [#6598])
-- self.loop.create_task -> self.add_job ([@balloob] - [#6632])
-- Bugfix RFLINK remove group ([@pvizeli] - [#6580])
-- Version bump to 0.40.1 ([@balloob])
-- Fix wake_on_lan ping with None as host ([@iamtpage] - [#6532])
-- Don't start the push updater if the Apple TV is 'off' ([@jnewland] - [#6552])
-- Fix for the case of zwave value used in several devices. ([@andrey-git] - [#6577])
-- Fix hydroquebec ([@titilambert] - [#6574])
-- Update pyecobee version to 0.0.7 ([@dale3h] - [#6593])
-- Update SMA solar sensor to work with the new add_devices callback ([@kellerza] - [#6602])
-- Since knx_2_float can't handle 0, bypass converting 0 value from knx to float ([@goofz] - [#6626])
-- Bugfix RFLINK remove group ([@pvizeli] - [#6580])
-- Added workday sensor ([@BastianPoe] - [#6599])
-- Add test for Z-wave switch ([@turbokongen] - [#6619])
-- Upgrade python-digitalocean to 1.11 ([@fabaff] - [#6653])
-- Add Zwave sensors test ([@turbokongen] - [#6640])
-- round output values ([@joe248] - [#6657])
-- Support for non-clients, NVidia shield, dynamic grouping, extra metad ([@JesseWebDotCom] - [#6054])
-- Upgrade astral to 1.4 ([@fabaff] - [#6332])
-- Upgrade aiohttp to 1.3.5 ([@fabaff] - [#6660])
-- Check if droplet exists ([@fabaff] - [#6663])
-- Corrected help text for refresh_node ([@sebk-666] - [#6659])
-- Add configurable timeout option to camera.synology ([@hawk259] - [#6655])
-- Pump Android ip webcam to 0.6 ([@pvizeli] - [#6665])
-- add latitude and longitude configuration to darksky sensor ([@RickyTaterSalad] - [#6191])
-- Refactor Neurio to add Daily Power Sensor ([@mezz64] - [#6662])
-- Added support for multiple efergy sensors in the same household. ([@miniconfig] - [#6630])
-- Add new media_player platform: Volumio Media Player ([@jslove] - [#6556])
-- Phone book lookup support for Fritz!Box call monitor ([@DavidMStraub] - [#6474])
-- Update Emby component to async ([@mezz64] - [#6664])
-- Fix hass script execution on Windows (#4977). ([@matrixx567] - [#6601])
-- Fixed Show All Controls feature ([@JesseWebDotCom])
-- Update Torque component to match recent API. ([@tylercrumpton] - [#6671])
-- Rflink: added support for lights with toggle type ([@martinfrancois] - [#6521])
-- Upgrade distro to 1.0.3 ([@fabaff] - [#6693])
-- Fix longitude ([@mezz64] - [#6697])
-- Bump PyChromecast to 0.8.1 ([@balloob] - [#6702])
-- Kodi use websocket loop task created by library ([@armills] - [#6703])
-- Fix Kodi when websocket is disabled ([@armills] - [#6706])
-- Revise power and energy units and property names. ([@pavoni] - [#6212]) (Breaking Change)
-- automatically use bundled certificate it set to auto ([@printzlau] - [#6707]) (Breaking Change)
-- Update frontend ([@balloob])
-- Add zwave light tests ([@armills] - [#6710])
-- restore_state: do not crash if domain not defined ([@balloob] - [#6714])
-- Fix for issue: luci returns 403 invalid token when rebooted #6715 ([@fbradyirl] - [#6717])
-- Don't warn if octoprint completion is null ([@jawilson] - [#6719])
-- ZWave Sensor tests ([@armills] - [#6721])
-- ZWave switch tests ([@armills] - [#6722])
-- Update frontend ([@balloob])
-- Fix LIFX unregister races ([@amelchio] - [#6723])
-- Do not log warning on rest_command if no error ([@balloob] - [#6713])
-- camera.zoneminder: Show recording state ([@mnoorenberghe] - [#6686])
-- ZWave Lock Tests ([@armills] - [#6730])
-- Tado climate device ([@wmalgadey] - [#6572])
-- Version bump to 0.40.2 ([@balloob])
-- Bump PyChromecast to 0.8.1 ([@balloob] - [#6702])
-- Constrain core dependencies to core versions ([@balloob] - [#6738])
-- Update constraints ([@balloob])
-- Adds Support for Lutron Caseta devices. ([@gurumitts] - [#6631])
-- Add sensor for Lyft time and price (based on Uber sensor) ([@drkp] - [#6711])
-- Add zwave per-node entity. ([@andrey-git] - [#6690])
-- Version bump to 0.41 ([@balloob])
+- 修复 Android 摄像头自动发现设置的 bug（[@pvizeli] - [#6510]）
+- Insteon 库（[@craigjmidwinter] - [#6505]）
+- 更新到 Pyunifi 2.0（[@finish06] - [#6490]）
+- Insteon 库（[@craigjmidwinter] - [#6505]）
+- 不允许向无效的 iOS 目标发送（[@robbiet480] - [#6115]）
+- 修复 rpi_rf 清理的 bug（[@pvizeli] - [#6513]）
+- 将 LICENSE.md 包含在 tarball 中（[@bachp] - [#6514]）
+- Android 摄像头更好的错误处理 / 升级库至 0.4（[@pvizeli] - [#6518]）
+- 修复 mysensors 网关在 Windows 上的安装（[@MartinHjelmare] - [#6500]）
+- 更新前端（[@balloob]）
+- 移除 mint 财务传感器（[@balloob] - [#6522]）
+- 将 Vera 设备 ID 附加到实体 ID——但不附加到名称（[@pavoni] - [#6523]）
+- 为 MQTT 传感器支持强制更新（[@vrnagy] - [#6492]）
+- Wink 场景（快捷方式）支持（[@w1ll1am23] - [#6147]）
+- 在 history_stats 中添加类型配置（[@bokub] - [#6430]）
+- Discovery 使用字典而非数组（[@pavoni] - [#6525]）
+- 修复 osramlightify 的色温转换（[@amelchio] - [#6516]）
+- 将 Kodi 通知更新为异步（[@armills] - [#6497]）（不向后兼容的变更）
+- 修复 mysensors 网关在 Windows 上的安装（[@MartinHjelmare] - [#6500]）
+- 修复 osramlightify 的色温转换（[@amelchio] - [#6516]）
+- 移除 mint 财务传感器（[@balloob] - [#6522]）
+- 将 Vera 设备 ID 附加到实体 ID——但不附加到名称（[@pavoni] - [#6523]）
+- Discovery 使用字典而非数组（[@pavoni] - [#6525]）
+- 版本号提升至 0.41.0.dev0（[@lwis]）
+- 简化 Android IP 摄像头发现（[@balloob] - [#6528]）
+- 修复 Windows 上的 gen_requirements_all.py 脚本（[@siebert] - [#6547]）
+- 修复 host 为 None 时 wake_on_lan 的 ping（[@iamtpage] - [#6532]）
+- 可在 Python 中选择 mqtt:tls_version（[@dennisdegreef] - [#6442]）
+- ZWave 二进制传感器测试（[@armills] - [#6555]）
+- 将 zwave 发现重构为实体模式（[@armills] - [#6445]）
+- 回退"将 zwave 发现重构为实体模式 (#6445)"（[@balloob] - [#6564]）
+- 升级 blinkpy 版本，增加摄像头节流时间（[@fronzbot] - [#6561]）
+- 如果 Apple TV 处于"关闭"状态则不启动推送更新器（[@jnewland] - [#6552]）
+- 提升 voc 版本（修复加热器 bug）（[@molobrakos]）
+- 移除 dispatcher 摄像头（[@pvizeli] - [#6579]）
+- 修复 zwave 值被多个设备使用的情况（[@andrey-git] - [#6577]）
+- 修复 hydroquebec（[@titilambert] - [#6574]）
+- 升级 async_timeout 至 1.2.0（[@fabaff] - [#6590]）
+- 升级 pyasn1 至 0.2.3（[@fabaff] - [#6588]）
+- 升级 sqlalchemy 至 1.1.6（[@fabaff] - [#6591]）
+- 升级 psutil 至 5.2.0（[@fabaff] - [#6585]）
+- 升级 Sphinx 至 1.5.3（[@fabaff] - [#6587]）
+- 将 pyecobee 版本更新至 0.0.7（[@dale3h] - [#6593]）
+- 更新 SMA 太阳能传感器以适配新的 add_devices 回调（[@kellerza] - [#6602]）
+- 修复链接（[@fabaff] - [#6612]）
+- 升级 py-cpuinfo 至 0.2.7（[@fabaff] - [#6610]）
+- 升级 googlemaps 至 2.4.6（[@fabaff] - [#6611]）
+- 连接被拒绝时的错误处理（[@molobrakos] - [#6614]）
+- 防止实体同时运行多个更新（[@pvizeli] - [#6511]）
+- 为 notify/smtp 添加可配置的超时选项（[@hawk259] - [#6609]）
+- 为 SHOW DIAGNOSTICS 查询定义数据库，因为有些用户没有…（[@tflack] - [#6566]）
+- 修复 myq 卷帘更新，升级 pymyq（[@arraylabs] - [#6595]）
+- 更新 mpd.py（[@yeralin] - [#6553]）（不向后兼容的变更）
+- 升级至 dsmr_parser 0.8，支持协议 3 和 5（[@aequitas] - [#6600]）
+- 添加"将 zwave 发现重构为实体模式"（[@balloob] - [#6565]）
+- ZWave 气候测试（[@armills] - [#6629]）
+- 正确标记 Kodi 媒体类型（[@armills] - [#6628]）
+- 使用 sqlite 的 WAL 模式以避免 `database is locked` 错误（[@n8henrie] - [#6519]）
+- 移除事件装饰器（[@balloob] - [#6634]）（不向后兼容的变更）
+- 弃用事件转发（[@balloob]）
+- 升级 aiohttp 至 1.3.4（[@pvizeli] - [#6643]）
+- Kodi 为电视节目和音乐媒体添加额外属性（[@mvillarejo] - [#6622]）
+- 添加 ZWave 卷帘测试（[@armills] - [#6648]）
+- Kodi：修复剧集媒体类型分类（[@armills] - [#6645]）
+- 将 LIFX 迁移到 aiolifx 以驱动灯泡（[@amelchio] - [#6584]）
+- 修复 #6534（[@deisi] - [#6598]）
+- self.loop.create_task -> self.add_job（[@balloob] - [#6632]）
+- 修复 RFLINK 移除分组的 bug（[@pvizeli] - [#6580]）
+- 版本号提升至 0.40.1（[@balloob]）
+- 修复 host 为 None 时 wake_on_lan 的 ping（[@iamtpage] - [#6532]）
+- 如果 Apple TV 处于"关闭"状态则不启动推送更新器（[@jnewland] - [#6552]）
+- 修复 zwave 值被多个设备使用的情况（[@andrey-git] - [#6577]）
+- 修复 hydroquebec（[@titilambert] - [#6574]）
+- 将 pyecobee 版本更新至 0.0.7（[@dale3h] - [#6593]）
+- 更新 SMA 太阳能传感器以适配新的 add_devices 回调（[@kellerza] - [#6602]）
+- 由于 knx_2_float 无法处理 0，跳过将 knx 的 0 值转换为 float（[@goofz] - [#6626]）
+- 修复 RFLINK 移除分组的 bug（[@pvizeli] - [#6580]）
+- 添加工作日传感器（[@BastianPoe] - [#6599]）
+- 为 Z-wave 开关添加测试（[@turbokongen] - [#6619]）
+- 升级 python-digitalocean 至 1.11（[@fabaff] - [#6653]）
+- 添加 Zwave 传感器测试（[@turbokongen] - [#6640]）
+- 对输出值进行四舍五入（[@joe248] - [#6657]）
+- 支持非客户端、NVidia Shield、动态分组、额外元数据（[@JesseWebDotCom] - [#6054]）
+- 升级 astral 至 1.4（[@fabaff] - [#6332]）
+- 升级 aiohttp 至 1.3.5（[@fabaff] - [#6660]）
+- 检查 droplet 是否存在（[@fabaff] - [#6663]）
+- 修正 refresh_node 的帮助文本（[@sebk-666] - [#6659]）
+- 为 camera.synology 添加可配置的超时选项（[@hawk259] - [#6655]）
+- 将 Android IP 摄像头库升级至 0.6（[@pvizeli] - [#6665]）
+- 为 darksky 传感器添加纬度和经度配置（[@RickyTaterSalad] - [#6191]）
+- 重构 Neurio 以添加每日电量传感器（[@mezz64] - [#6662]）
+- 添加对同一家庭中多个 efergy 传感器的支持（[@miniconfig] - [#6630]）
+- 添加新的 media_player 平台：Volumio 媒体播放器（[@jslove] - [#6556]）
+- 为 Fritz!Box 通话监控添加电话簿查询支持（[@DavidMStraub] - [#6474]）
+- 将 Emby 组件更新为异步（[@mezz64] - [#6664]）
+- 修复 Windows 上 hass 脚本的执行（#4977）（[@matrixx567] - [#6601]）
+- 修复"显示所有控件"功能（[@JesseWebDotCom]）
+- 更新 Torque 组件以匹配最新的 API（[@tylercrumpton] - [#6671]）
+- Rflink：添加对切换类型灯的支持（[@martinfrancois] - [#6521]）
+- 升级 distro 至 1.0.3（[@fabaff] - [#6693]）
+- 修复经度（[@mezz64] - [#6697]）
+- 将 PyChromecast 提升至 0.8.1（[@balloob] - [#6702]）
+- Kodi 使用库创建的 websocket 循环任务（[@armills] - [#6703]）
+- 修复禁用 websocket 时的 Kodi（[@armills] - [#6706]）
+- 修订功率和能量单位及属性名称（[@pavoni] - [#6212]）（不向后兼容的变更）
+- 设置为 auto 时自动使用内置证书（[@printzlau] - [#6707]）（不向后兼容的变更）
+- 更新前端（[@balloob]）
+- 添加 zwave 灯测试（[@armills] - [#6710]）
+- restore_state：如果域未定义则不崩溃（[@balloob] - [#6714]）
+- 修复问题：luci 重启后返回 403 无效令牌 #6715（[@fbradyirl] - [#6717]）
+- octoprint 完成度为 null 时不发出警告（[@jawilson] - [#6719]）
+- ZWave 传感器测试（[@armills] - [#6721]）
+- ZWave 开关测试（[@armills] - [#6722]）
+- 更新前端（[@balloob]）
+- 修复 LIFX 注销竞争问题（[@amelchio] - [#6723]）
+- rest_command 无错误时不记录警告（[@balloob] - [#6713]）
+- camera.zoneminder：显示录制状态（[@mnoorenberghe] - [#6686]）
+- ZWave 锁测试（[@armills] - [#6730]）
+- Tado 气候设备（[@wmalgadey] - [#6572]）
+- 版本号提升至 0.40.2（[@balloob]）
+- 将 PyChromecast 提升至 0.8.1（[@balloob] - [#6702]）
+- 将核心依赖约束到核心版本（[@balloob] - [#6738]）
+- 更新约束（[@balloob]）
+- 添加对 Lutron Caseta 设备的支持（[@gurumitts] - [#6631]）
+- 添加 Lyft 时间和价格传感器（基于 Uber 传感器）（[@drkp] - [#6711]）
+- 添加 zwave 每节点实体（[@andrey-git] - [#6690]）
+- 版本号提升至 0.41（[@balloob]）
 
 [#6054]: https://github.com/home-assistant/home-assistant/pull/6054
 [#6115]: https://github.com/home-assistant/home-assistant/pull/6115

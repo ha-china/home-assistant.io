@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant Demo"
-description: "Showing a demo of Home Assistant to an audience."
+title: "Home Assistant 演示"
+description: "向观众展示 Home Assistant 的演示。"
 date: 2017-10-28 10:00:00 +0200
 date_formatted: "October 28, 2017"
 author: Fabian Affolter
@@ -9,26 +9,26 @@ categories: How-To
 og_image: /images/blog/2017-10-interactive-demo/demo-random.png
 ---
 
-If you are planning to host a Home Assistant meetup or doing a talk, then you probably want to show Home Assistant to an audience. You could use a Wireless router, bulbs, switches, and a single board computer to do a realistic demo. For a workshop, this is what I usually do because I think that working with physical hardware is more fun for the participants. The issue is that you need time to set up, power and space. For a talk or in a location, where you only have a beamer and a table or a lectern, the physical hardware approach is not very convenient.
+如果您计划举办 Home Assistant 聚会或进行演讲，那么您可能想向观众展示 Home Assistant。您可以使用无线路由器、灯泡、开关和单板计算机来进行一个逼真的演示。对于工作坊，我通常就是这样做的，因为我认为使用实体硬件对参与者来说更有趣。问题是您需要时间来搭建，还需要电源和空间。对于演讲，或者在只有投影仪和桌子或讲台的场所，使用实体硬件的方式并不太方便。
 
-The simplest way to show Home Assistant to others is the online demo at [/demo/](/demo/)
+向他人展示 Home Assistant 最简单的方式是访问 [/demo/](/demo/) 的在线演示。
 
 <p class='img'>
   <img src='/images/blog/2017-10-interactive-demo/online-demo.png' />
-  Home Assistant's online demo
+  Home Assistant 的在线演示
 </p>
 
 <!--more-->
 
-## `--demo-mode` and Demo platform
+## `--demo-mode` 与 Demo 平台
 
-To be safe for your talk, you don't want to depend on an internet connection. The demo mode `--demo-mode` allows you to run a demo locally including the latest features. Make sure that you have a backup of your configuration.
+为了确保演讲顺利进行，您不会希望依赖互联网连接。演示模式 `--demo-mode` 允许您在本地运行演示，包括最新的功能。请确保您已备份配置。
 
 ```bash
 hass --demo-mode
 ```
 
-If you already have a `configuration.yaml` file in place then you will get a combination of your setup with all available  [`demo`](/integrations/demo/) platforms. This can be overwhelming for the audience. The suggestion is that you tailor the demo to your needs by only showing a few selected platforms. For example:
+如果您已经有一个 `configuration.yaml` 文件，那么您将获得您的设置与所有可用的 [`demo`](/integrations/demo/) 平台的组合。这对观众来说可能过于繁杂。建议您根据自己的需求定制演示，只展示少数几个选定的平台。例如：
 
 ```yaml
 sensor:
@@ -41,14 +41,14 @@ switch:
 
 <p class='img'>
   <img src='/images/blog/2017-10-interactive-demo/demo-platforms.png' />
-  Home Assistant's demo platforms
+  Home Assistant 的 demo 平台
 </p>
 
-## `random` platforms
+## `random` 平台
 
-Till now the frontend is static. Nothing is changing over time. Starting with 0.57 we ship a [`random` binary sensor](/integrations/random/#binary-sensor) platform in addition to the already available [`random` sensor](/integrations/random#sensor).
+到目前为止，前端是静态的，不会随时间发生任何变化。从 0.57 开始，除了已有的 [`random` 传感器](/integrations/random#sensor) 之外，我们还提供了一个 [`random` 二进制传感器](/integrations/random/#binary-sensor) 平台。
 
-By adding those platform to your `configuration.yaml` file, your demo will become more interactive.
+将这些平台添加到您的 `configuration.yaml` 文件中，您的演示将变得更具交互性。
 
 ```yaml
 sensor:
@@ -65,10 +65,10 @@ binary_sensor:
 
 <p class='img'>
   <img src='/images/blog/2017-10-interactive-demo/demo-random.png' />
-  Demo with `random` platforms
+  使用 `random` 平台的演示
 </p>
 
-The `random` and the `demo` platforms can, of course, be used together. With a little work and some of the [`template`](/integrations/#search/template) platforms or the [`input_*`](/integrations/#search/input) components it would even be possible to simulate a complete apartment or a house. For a hint check the sample below:
+`random` 和 `demo` 平台当然可以一起使用。只需稍加工作，再配合一些 [`template`](/integrations/#search/template) 平台或 [`input_*`](/integrations/#search/input) 组件，甚至可以模拟一个完整的公寓或房屋。请查看下面的示例以获取提示：
 
 {% raw %}
 
@@ -89,7 +89,7 @@ binary_sensor:
 
 ## MQTT Discovery
 
-This is a section for advanced users as it will require to run a separate script. Instead of adding `demo` platforms to the configuration this setup make use of [MQTT discovery](/docs/mqtt/discovery/). Simply add MQTT to your `configuration.yaml` file with `discovery:`
+这一部分面向高级用户，因为它需要运行一个单独的脚本。这种设置不是在配置中添加 `demo` 平台，而是利用 [MQTT discovery](/docs/mqtt/discovery/)。只需在您的 `configuration.yaml` 文件中添加 MQTT 并加上 `discovery:`：
 
 ```yaml
 mqtt:
@@ -97,13 +97,13 @@ mqtt:
   discovery: true
 ```
 
-Download the [sample script](https://github.com/home-assistant/home-assistant-dev-helper/blob/master/ha-mqtt-demo.py). It depends on [paho-mqtt](https://pypi.python.org/pypi/paho-mqtt). If you run the script inside your [Home Assistant's virtual environment](/docs/installation/virtualenv/) then you are good to go as the dependency should be present if you have used MQTT before. Otherwise, install it with `$ pip3 install paho-mqtt`.
+下载[示例脚本](https://github.com/home-assistant/home-assistant-dev-helper/blob/master/ha-mqtt-demo.py)。它依赖于 [paho-mqtt](https://pypi.python.org/pypi/paho-mqtt)。如果您在 [Home Assistant 的虚拟环境](/docs/installation/virtualenv/) 中运行该脚本，那么就可以直接使用，因为如果您之前使用过 MQTT，该依赖项应该已经存在。否则，请使用 `$ pip3 install paho-mqtt` 安装它。
 
 ```bash
 (ha)[ha-demo]$ python3 ha-mqtt-demo.py
 Demo is running... -> CTRL + C to shutdown
 ```
 
-It will create sensors, a light, and a switch and update the states as long the script is running. It possible to stop and restart script without losing the entities.
+它会创建传感器、一个灯和一个开关，并在脚本运行期间更新它们的状态。可以停止并重新启动脚本，而不会丢失实体。
 
-Some users share their slides and other documents in [our assets repository](https://github.com/home-assistant/home-assistant-assets). Also, take a look at that repository if you need a logo for your slides.
+一些用户在[我们的资源仓库](https://github.com/home-assistant/home-assistant-assets)中分享了他们的幻灯片和其他文档。如果您需要用于幻灯片的徽标，也可以查看该仓库。

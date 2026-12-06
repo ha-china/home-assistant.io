@@ -1,6 +1,6 @@
 ---
-title: "0.55: Tibber, DuckDNS, The Things Network, Owntrack"
-description: "Support for Tibber and the Things Network a long with new Owntracks and DuckDNS features"
+title: "0.55：Tibber、DuckDNS、The Things Network、Owntracks"
+description: "支持 Tibber 和 The Things Network，并带来新的 Owntracks 和 DuckDNS 功能"
 date: 2017-10-07 10:00:00
 date_formatted: "October 7, 2017"
 author: Fabian Affolter
@@ -13,158 +13,158 @@ og_image: /images/blog/2017-10-0.55/components.png
 
 <a href='/integrations/#version/0.55'><img src='/images/blog/2017-10-0.55/components.png' style='border: 0;box-shadow: none;'></a>
 
-Beside the improved Wink support which was contributed by [@w1ll1am23], ships this release a wide variety of new components and platforms. The `input_slider` components has received a makeover by [@BioSehnsucht] and is now [`input_number`][input_number docs]. [@tinloaf] added a feature that allows you to enter dates: [`input_datetime`][input_datetime docs]. Both will help you to improve your automation rules.
+除了由 [@w1ll1am23] 贡献的改进后的 Wink 支持之外，本次发布还带来了大量新的组件和平台。`input_slider` 组件经 [@BioSehnsucht] 改造后更名为 [`input_number`][input_number docs]。[@tinloaf] 添加了一项允许输入日期的功能：[`input_datetime`][input_datetime docs]。这两项功能都将帮助您改进自动化规则。
 
 ## DuckDNS
-Using Home Assistant with [DuckDNS](http://www.duckdns.org) for Dynamic DNS (DDNS or DynDNS) is an [old story](/blog/2015/12/13/setup-encryption-using-lets-encrypt/). DuckDNS  is also integrated in [Hass.io](/addons/duckdns/). 0.55 ships a component for non Hass.io users to get a similar feature.
+使用 [DuckDNS](http://www.duckdns.org) 为 Home Assistant 提供动态 DNS（DDNS 或 DynDNS）支持是一个[老话题](/blog/2015/12/13/setup-encryption-using-lets-encrypt/)了。DuckDNS 也已集成到 [Hass.io](/addons/duckdns/) 中。0.55 为非 Hass.io 用户提供了一个组件，以获得类似的功能。
 
 ## Recorder
-The purging of data was [improved][recorder docs]. With `purge_interval` you can schedule regular purges of older events and states. In combination you can specify with `purge_keep_days` the amount of days you want to keep. The new service `recorder.purge` allows you to handle this task when needed.
+数据清理功能已[得到改进][recorder docs]。通过 `purge_interval`，您可以定期安排清理旧的事件和状态。同时，您还可以通过 `purge_keep_days` 指定要保留的天数。新的服务 `recorder.purge` 允许您在需要时执行此任务。
 
 ## Owntracks
-[Owntracks](http://owntracks.org/) is an easy way to track your devices. For some times we have the device tracker which depends on [MQTT][device_tracker.owntracks docs] but thanks to a new feature in Owntracks we can now offer support for HTTP. The [new platform][device_tracker.owntracks_http docs] doesn't require a MQTT broker but sends messages directly as HTTP requests to Home Assistant.
+[Owntracks](http://owntracks.org/) 是一种简单的设备追踪方式。此前我们已有依赖 [MQTT][device_tracker.owntracks docs] 的设备追踪器，但得益于 Owntracks 的一项新功能，我们现在可以提供 HTTP 支持。[新平台][device_tracker.owntracks_http docs] 不需要 MQTT 代理（broker），而是直接以 HTTP 请求的形式向 Home Assistant 发送消息。
 
 ## Tibber
-This release introduces a new sensor: [Tibber][sensor.tibber docs]. The sensor provides the current electricity price if you are a [Tibber](https://tibber.com/) customer. This will allow you to make automation for turning off the heater when the electricity price is high or only charge your electric car when the prices are low. We further plan to add support for showing future electricity prices and historic electricity consumption data. Tibber is currently only available in Norway and Sweden
+本次发布引入了一个新的传感器：[Tibber][sensor.tibber docs]。如果您是 [Tibber](https://tibber.com/) 的客户，该传感器可以提供当前的电价。这使您可以实现诸如电价高时关闭加热器、或只在电价低时为电动汽车充电等自动化。我们还计划进一步添加对未来电价和历史用电量数据的支持。Tibber 目前仅在挪威和瑞典可用。
 
 ## The Things Network
-[The Things Network](https://www.thethingsnetwork.org/) (TTN) is a [LoRaWAN](https://www.thethingsnetwork.org/wiki/LoRaWAN/Home) based network especially designed for IoT devices. With this [integration][thethingsnetwork docs] one can observe the state of devices which are out of range of the local WiFi network as long as they are connected to a TTN gateway.
+[The Things Network](https://www.thethingsnetwork.org/)（TTN）是一个基于 [LoRaWAN](https://www.thethingsnetwork.org/wiki/LoRaWAN/Home) 的网络，专为物联网设备设计。通过这个[集成][thethingsnetwork docs]，只要设备连接到 TTN 网关，即使它们超出了本地 WiFi 网络的范围，也可以观察其状态。
 
-## New Platforms
+## 新平台
 
-- GeoRSS sensor ([@exxamalte] - [#9331]) ([sensor.geo_rss_events docs]) (new-platform)
-- Add DuckDNS component ([@balloob] - [#9556]) ([duckdns docs]) (new-platform)
-- Add OwnTracks over HTTP ([@balloob] - [#9582]) ([http docs]) ([device_tracker.owntracks docs]) ([device_tracker.owntracks_http docs]) (new-platform)
-- Add an input_datetime ([@tinloaf] - [#9313]) ([input_datetime docs]) (new-platform)
-- Cover component for RFlink ([@passie] - [#9432]) ([rflink docs]) ([cover.rflink docs]) (new-platform)
-- Introducing support to Melnor RainCloud sprinkler systems ([@tchellomello] - [#9287]) ([raincloud docs]) ([binary_sensor.raincloud docs]) ([sensor.raincloud docs]) ([switch.raincloud docs]) (new-platform)
-- MQTT climate platform [continuation of #8750] ([@tinloaf] - [#9589]) ([climate.mqtt docs]) (new-platform)
-- Add Tibber sensor ([@danielhiversen] - [#9661]) ([sensor.tibber docs]) (new-platform)
-- Updating clicksendaudio component based on feedback ([@jeroenterheerdt] - [#9692]) ([notify.clicksendaudio docs]) (new-platform)
-- Support for The Things Network ([@fabaff] - [#9627]) ([thethingsnetwork docs]) ([sensor.thethingsnetwork docs]) (new-platform)
+- GeoRSS 传感器（[@exxamalte] - [#9331]）（[sensor.geo_rss_events docs]）（new-platform）
+- 添加 DuckDNS 组件（[@balloob] - [#9556]）（[duckdns docs]）（new-platform）
+- 添加基于 HTTP 的 OwnTracks（[@balloob] - [#9582]）（[http docs]）（[device_tracker.owntracks docs]）（[device_tracker.owntracks_http docs]）（new-platform）
+- 添加 input_datetime（[@tinloaf] - [#9313]）（[input_datetime docs]）（new-platform）
+- RFlink 的窗帘（cover）组件（[@passie] - [#9432]）（[rflink docs]）（[cover.rflink docs]）（new-platform）
+- 引入对 Melnor RainCloud 洒水系统的支持（[@tchellomello] - [#9287]）（[raincloud docs]）（[binary_sensor.raincloud docs]）（[sensor.raincloud docs]）（[switch.raincloud docs]）（new-platform）
+- MQTT 空调（climate）平台 [#8750 的延续]（[@tinloaf] - [#9589]）（[climate.mqtt docs]）（new-platform）
+- 添加 Tibber 传感器（[@danielhiversen] - [#9661]）（[sensor.tibber docs]）（new-platform）
+- 根据反馈更新 clicksendaudio 组件（[@jeroenterheerdt] - [#9692]）（[notify.clicksendaudio docs]）（new-platform）
+- 支持 The Things Network（[@fabaff] - [#9627]）（[thethingsnetwork docs]）（[sensor.thethingsnetwork docs]）（new-platform）
 
-## 0.55.1 - October 15
+## 0.55.1 - 10 月 15 日
 
-- Fix for TypeError in synology camera ([@snjoetw] - [#9754]) ([camera.synology docs])
-- missing is_closed ( rflink cover fix ) ([@passie] - [#9776]) ([cover.rflink docs])
-- [light.tradfri] Fix transition time ([@lwis] - [#9785]) ([light.tradfri docs])
-- OwnTracks: Fix handler is None checking ([@balloob] - [#9794]) ([device_tracker.owntracks docs])
-- Changed yaml.load into yaml.safe_load ([@GenericStudent] - [#9841]) ([google docs])
-- Bugfix/9811 jinja autoescape ([@GenericStudent] - [#9842])
-- Livebox Play TV bug: fix #9839 ([@pschmitt] - [#9880])
+- 修复 synology 摄像头中的 TypeError（[@snjoetw] - [#9754]）（[camera.synology docs]）
+- 缺失 is_closed（rflink 窗帘修复）（[@passie] - [#9776]）（[cover.rflink docs]）
+- [light.tradfri] 修复过渡时间（[@lwis] - [#9785]）（[light.tradfri docs]）
+- OwnTracks：修复 handler 为 None 的检查（[@balloob] - [#9794]）（[device_tracker.owntracks docs]）
+- 将 yaml.load 改为 yaml.safe_load（[@GenericStudent] - [#9841]）（[google docs]）
+- Bugfix/9811 jinja autoescape（[@GenericStudent] - [#9842]）
+- Livebox Play TV bug：修复 #9839（[@pschmitt] - [#9880]）
 
-## If you need help...
-...don't hesitate to use our very active [forums][forum] or join us for a little [chat][discord]. The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+## 如果您需要帮助...
+...请随时使用我们非常活跃的[论坛][forum]，或加入我们的[聊天][discord]。发布说明已启用评论，但更建议您使用前述沟通渠道。谢谢。
 
-## Reporting Issues
-Experiencing issues introduced by this release? Please report them in our [issue tracker][issue]. Make sure to fill in all fields of the issue template.
+## 报告问题
+遇到了本次发布引入的问题？请在我们的[问题追踪器][issue]中报告。请确保填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- history_graph component: If your component used `history.get_significant_states` function then you need to adjust the string `entity_id` parameter has been changed to a list of strings `entity_ids` parameter. ([@andrey-git] - [#9472]) (breaking change)
-- UPNP component: The `external_port` configuration option was removed. ([@balloob] - [#9560]) ([upnp docs]) (breaking change)
-- New Wink services: pair new device, rename, delete and add new lock key code. All device attributes that are multi-words are now separated by  "_" and no longer " ". ([@w1ll1am23] - [#9303]) ([wink docs]) ([binary_sensor.wink docs]) ([lock.wink docs]) (breaking change)
-- TP-Link Switch: Attribute names now uses underscores and unnecessary capitalization was removed. ([@djchen] - [#9607]) ([switch.tplink docs]) (breaking change)
-- Renamed `input_slider` to `input_number` which has now a numeric text box option. ([@BioSehnsucht] - [#9494]) ([demo docs]) ([input_number docs]) (breaking change)
-- Recorder: Add new purge service and interval. The recorder component no longer accepts a `purge_days` parameter. If you are using `purge_days` you must use `purge_interval` and `purge_keep_days`. ([@milanvo] - [#9523]) ([recorder docs]) (breaking change)
-- OpenCV image processing: Typo in classifier was fixed. ([@arsaboo] - [#9697]) ([image_processing.opencv docs]) (breaking change)
-- Tradfri Lights: Async support with resource observation. ([@lwis] - [#7815]) ([tradfri docs]) ([light.tradfri docs]) (breaking change)
+- history_graph 组件：如果您的组件使用了 `history.get_significant_states` 函数，则需要调整：字符串类型的 `entity_id` 参数已更改为字符串列表类型的 `entity_ids` 参数。（[@andrey-git] - [#9472]）（breaking change）
+- UPNP 组件：移除了 `external_port` 配置选项。（[@balloob] - [#9560]）（[upnp docs]）（breaking change）
+- 新的 Wink 服务：配对新设备、重命名、删除以及添加新的锁键盘码。所有多单词的设备属性现在以 "_" 分隔，不再使用 " "。（[@w1ll1am23] - [#9303]）（[wink docs]）（[binary_sensor.wink docs]）（[lock.wink docs]）（breaking change）
+- TP-Link 开关：属性名称现在使用下划线，并移除了不必要的大写。（[@djchen] - [#9607]）（[switch.tplink docs]）（breaking change）
+- 将 `input_slider` 重命名为 `input_number`，后者现在具有数字文本框选项。（[@BioSehnsucht] - [#9494]）（[demo docs]）（[input_number docs]）（breaking change）
+- Recorder：添加新的清理服务和间隔。recorder 组件不再接受 `purge_days` 参数。如果您正在使用 `purge_days`，则必须改用 `purge_interval` 和 `purge_keep_days`。（[@milanvo] - [#9523]）（[recorder docs]）（breaking change）
+- OpenCV 图像处理：修复了分类器中的拼写错误。（[@arsaboo] - [#9697]）（[image_processing.opencv docs]）（breaking change）
+- Tradfri 灯：支持异步及资源观察。（[@lwis] - [#7815]）（[tradfri docs]）（[light.tradfri docs]）（breaking change）
 
-## All changes
+## 全部变更
 
-- flux led lib 0.20 ([@danielhiversen] - [#9533]) ([light.flux_led docs])
-- Update AbodePy to 0.11.8 ([@MisterWil] - [#9537]) ([abode docs])
-- Bump python_openzwave to 0.4.0.35 ([@arsaboo] - [#9542]) ([zwave docs])
-- update usps ([@happyleavesaoc] - [#9540])
-- Bugfix Homematic hub object ([@pvizeli] - [#9544]) ([homematic docs])
-- Fix a bunch of typos ([@mika] - [#9545])
-- Catch no longer existing process in systemmonitor ([@Tommatheussen] - [#9535]) ([sensor.systemmonitor docs])
-- Upgrade pyasn1 to 0.3.6 ([@fabaff] - [#9548])
-- Add history_graph component ([@andrey-git] - [#9472]) (breaking change)
-- GeoRSS sensor ([@exxamalte] - [#9331]) ([sensor.geo_rss_events docs]) (new-platform)
-- Fixed bug with all switch devices being excluded ([@MisterWil] - [#9555]) ([switch.abode docs])
-- fix usps? ([@happyleavesaoc] - [#9557])
-- Added support for ARM_NIGHT for manual_mqtt alarm ([@snjoetw] - [#9358]) ([alarm_control_panel.manual_mqtt docs])
-- Various AirVisual bugfixes ([@bachya] - [#9554]) ([sensor.airvisual docs])
-- Updated Arlo cameras with new attributes ([@bachya] - [#9565]) ([arlo docs]) ([camera.arlo docs])
-- Allow specifying multiple ports for UPNP component ([@balloob] - [#9560]) ([upnp docs]) (breaking change)
-- Update yeelight to 0.3.3. ([@pfalcon] - [#9561]) ([light.yeelight docs])
-- Add test cases and fix for device_defaults fire_event option. ([@aequitas] - [#9567]) ([light.rflink docs]) ([switch.rflink docs])
-- Use simplepush module, enable event, and allow encrypted communication ([@fabaff] - [#9568]) ([notify.simplepush docs])
-- Add DuckDNS component ([@balloob] - [#9556]) ([duckdns docs]) (new-platform)
-- Clean up OwnTracks ([@balloob] - [#9569]) ([device_tracker.owntracks docs])
-- MQTT Cover: Add availability topic and configurable payloads ([@marthoc] - [#9445]) ([cover.mqtt docs])
-- Upgrade dsmr_parser to 0.11 ([@fabaff] - [#9576]) ([sensor.dsmr docs])
-- Added new statistic attributes ([@sti0] - [#9433]) ([vacuum.xiaomi docs])
-- Upgrade youtube_dl to 2017.9.24 ([@fabaff] - [#9575]) ([media_extractor docs])
-- Upgrade lyft_rides to 0.2 ([@enriquegh] - [#9578]) ([sensor.lyft docs])
-- Increase Comed timeout since it sometimes takes a long time for the API to respond ([@joe248] - [#9536]) ([sensor.comed_hourly_pricing docs])
-- Allow customizable turn on action for LG WebOS tv ([@cmsimike] - [#9206]) ([media_player.webostv docs]) (breaking change)
-- IMAP Unread sensor updated for async and push ([@amelchio] - [#9562]) ([sensor.imap docs])
-- Replace emulated_hue: with emulated_hue_hidden: for consistency. ([@rbflurry] - [#9382]) ([emulated_hue docs])
-- Upgrade Sphinx to 1.6.4 ([@fabaff] - [#9584])
-- Bump pyatv to 0.3.5 ([@postlund] - [#9586]) ([apple_tv docs]) ([media_player.apple_tv docs])
-- New Wink services. pair new device, rename, and delete, add new lock key code. Add water heater support ([@w1ll1am23] - [#9303]) ([wink docs]) ([binary_sensor.wink docs]) ([lock.wink docs]) (breaking change)
-- Fixes UPS MyChoice exception ([@bachya] - [#9587])
-- FedEx: Adds "packages" as a unit ([@bachya] - [#9588])
-- Cleanup entity & remove warning ([@pvizeli] - [#9606])
-- Add OwnTracks over HTTP ([@balloob] - [#9582]) ([http docs]) ([device_tracker.owntracks docs]) ([device_tracker.owntracks_http docs]) (new-platform)
-- upgrade python-ecobee-api ([@nkgilley] - [#9612]) ([ecobee docs])
-- Change TP-Link Switch power statistics attribute names ([@djchen] - [#9607]) ([switch.tplink docs]) (breaking change)
-- Migrate Alexa smart home to registry ([@balloob] - [#9616]) ([alexa.smart_home docs])
-- Add an input_datetime ([@tinloaf] - [#9313]) ([input_datetime docs]) (new-platform)
-- Cover component for RFlink ([@passie] - [#9432]) ([rflink docs]) ([cover.rflink docs]) (new-platform)
-- Introducing support to Melnor RainCloud sprinkler systems ([@tchellomello] - [#9287]) ([raincloud docs]) ([binary_sensor.raincloud docs]) ([sensor.raincloud docs]) ([switch.raincloud docs]) (new-platform)
-- Rewrite synology camera by using py-synology package ([@snjoetw] - [#9583]) ([camera.synology docs])
-- yeelight: allow turn_off transitions, fixes #9602 ([@rytilahti] - [#9605]) ([light.yeelight docs])
-- Move 'voltage' to const ([@fabaff] - [#9621]) ([sensor.pvoutput docs]) ([switch.tplink docs])
-- Yamaha MusicCast: check known_hosts ([@jalmeroth] - [#9580]) ([media_player.yamaha_musiccast docs])
-- Fixed away_mode for Ecobee thermostat. ([@etsinko] - [#9559]) ([climate.ecobee docs])
-- Switched VeraSensor to use category ids ([@alanfischer] - [#9624]) ([sensor.vera docs])
-- splunk: Handle datetime objects in event payload ([@philk] - [#9628]) ([splunk docs])
-- MQTT climate platform [continuation of #8750] ([@tinloaf] - [#9589]) ([climate.mqtt docs]) (new-platform)
-- wunderground: fix supported language codes #9631 ([@szogi] - [#9633]) ([sensor.wunderground docs])
-- add myself to codeowners ([@rytilahti] - [#9642])
-- raspihats: unmet dependency fix ([@szogi] - [#9638]) ([raspihats docs])
-- Fixes broken source links in API docs ([@David-Byrne] - [#9636])
-- Move group services into their own YAML ([@balloob] - [#9597]) ([group docs])
-- Facebook Messenger notify component: add support for sending messages to specific page user IDs ([@mweimerskirch] - [#9643]) ([notify.facebook docs])
-- arlo: Add battery level sensor ([@vickyg3] - [#9637]) ([sensor.arlo docs])
-- Add hysteresis attribute to threshold binary sensor ([@hotplot] - [#9596]) ([binary_sensor.threshold docs])
-- Upgrade numpy to 1.13.3 ([@fabaff] - [#9646]) ([image_processing.opencv docs])
-- Upgrade youtube_dl to 2017.10.01 ([@fabaff] - [#9647]) ([media_extractor docs])
-- Upgrade discord.py to 0.16.12 ([@fabaff] - [#9648]) ([notify.discord docs])
-- Upgrade netdisco to 1.2.2 ([@fabaff] - [#9649])
-- Upgrade influxdb to 4.1.1 ([@fabaff] - [#9652]) ([influxdb docs])
-- Upgrade googlemaps to 2.5.1 ([@fabaff] - [#9653]) ([sensor.google_travel_time docs])
-- mqtt_statestream: Add options to publish attributes/timestamps ([@mw-white] - [#9645]) ([mqtt_statestream docs])
-- Fixed bugs related to exception handling in pythonegardia. Updating package requirement accordingly ([@jeroenterheerdt] - [#9663]) ([alarm_control_panel.egardia docs])
-- Update google-api-python-client to 1.6.4 ([@arsaboo] - [#9658]) ([google docs])
-- Bump abode to 0.11.9 ([@MisterWil] - [#9660]) ([abode docs])
-- Unit tests to improve core coverage ([@armills] - [#9659])
-- Upgrade pyitachip2ir to 0.0.7 ([@alanfischer] - [#9669]) ([remote.itach docs])
-- Fix typo in cancel_command description ([@FletcherAU] - [#9671])
-- Rename input_slider to input_number and add numeric text box option ([@BioSehnsucht] - [#9494]) ([demo docs]) ([input_number docs]) (breaking change)
-- Properly handle an invalid end_time ([@alanfischer] - [#9675]) ([history docs])
-- Support new feature to push API data to hassio ([@pvizeli] - [#9679]) ([hassio docs])
-- Adding ignore capability to Egardia component ([@jeroenterheerdt] - [#9676]) ([alarm_control_panel.egardia docs])
-- Fix Google Calendar/oauth2client warning ([@mbrrg] - [#9677]) ([google docs])
-- Implement DSMR5 support. ([@aequitas] - [#9686]) ([sensor.dsmr docs])
-- Add Tibber sensor ([@danielhiversen] - [#9661]) ([sensor.tibber docs]) (new-platform)
-- Add recorder purge service, rework purge timer ([@milanvo] - [#9523]) (breaking change)
-- Fix restore state by filter out null value row from DB query ([@milanvo] - [#9690]) ([history docs])
-- Updating clicksendaudio component based on feedback ([@jeroenterheerdt] - [#9692]) ([notify.clicksendaudio docs]) (new-platform)
-- Refactoring of onewire sensor component ([@bestlibre] - [#9691]) ([sensor.onewire docs])
-- HassIO replace config changes ([@pvizeli] - [#9695]) ([hassio docs])
-- Fixed typo in opencv ([@arsaboo] - [#9697]) ([image_processing.opencv docs]) (breaking change)
-- [light.tradfri] async support with resource observation. ([@lwis] - [#7815]) ([tradfri docs]) ([light.tradfri docs]) (breaking change)
-- Create secrets file in default config ([@balloob] - [#9685])
-- Support for The Things Network ([@fabaff] - [#9627]) ([thethingsnetwork docs]) ([sensor.thethingsnetwork docs]) (new-platform)
-- Deprecate Python 3.4 support ([@balloob] - [#9684])
-- Fix coap commit ([@balloob] - [#9712])
-- [light.tradfri] Clone all of aiocoap to ensure pinned commit will be present ([@lwis] - [#9713])
+- flux led 库 0.20（[@danielhiversen] - [#9533]）（[light.flux_led docs]）
+- 将 AbodePy 更新至 0.11.8（[@MisterWil] - [#9537]）（[abode docs]）
+- 将 python_openzwave 升级至 0.4.0.35（[@arsaboo] - [#9542]）（[zwave docs]）
+- 更新 usps（[@happyleavesaoc] - [#9540]）
+- 修复 Homematic hub 对象的 bug（[@pvizeli] - [#9544]）（[homematic docs]）
+- 修复一批拼写错误（[@mika] - [#9545]）
+- 在 systemmonitor 中捕获已不存在的进程（[@Tommatheussen] - [#9535]）（[sensor.systemmonitor docs]）
+- 将 pyasn1 升级至 0.3.6（[@fabaff] - [#9548]）
+- 添加 history_graph 组件（[@andrey-git] - [#9472]）（breaking change）
+- GeoRSS 传感器（[@exxamalte] - [#9331]）（[sensor.geo_rss_events docs]）（new-platform）
+- 修复所有开关设备都被排除的 bug（[@MisterWil] - [#9555]）（[switch.abode docs]）
+- 修复 usps？（[@happyleavesaoc] - [#9557]）
+- 为 manual_mqtt 报警面板添加对 ARM_NIGHT 的支持（[@snjoetw] - [#9358]）（[alarm_control_panel.manual_mqtt docs]）
+- 多项 AirVisual bug 修复（[@bachya] - [#9554]）（[sensor.airvisual docs]）
+- 为 Arlo 摄像头更新新属性（[@bachya] - [#9565]）（[arlo docs]）（[camera.arlo docs]）
+- 允许为 UPNP 组件指定多个端口（[@balloob] - [#9560]）（[upnp docs]）（breaking change）
+- 将 yeelight 更新至 0.3.3。（[@pfalcon] - [#9561]）（[light.yeelight docs]）
+- 添加测试用例并修复 device_defaults 的 fire_event 选项。（[@aequitas] - [#9567]）（[light.rflink docs]）（[switch.rflink docs]）
+- 使用 simplepush 模块，启用事件，并允许加密通信（[@fabaff] - [#9568]）（[notify.simplepush docs]）
+- 添加 DuckDNS 组件（[@balloob] - [#9556]）（[duckdns docs]）（new-platform）
+- 清理 OwnTracks（[@balloob] - [#9569]）（[device_tracker.owntracks docs]）
+- MQTT 窗帘：添加可用性主题和可配置的载荷（[@marthoc] - [#9445]）（[cover.mqtt docs]）
+- 将 dsmr_parser 升级至 0.11（[@fabaff] - [#9576]）（[sensor.dsmr docs]）
+- 添加新的统计属性（[@sti0] - [#9433]）（[vacuum.xiaomi docs]）
+- 将 youtube_dl 升级至 2017.9.24（[@fabaff] - [#9575]）（[media_extractor docs]）
+- 将 lyft_rides 升级至 0.2（[@enriquegh] - [#9578]）（[sensor.lyft docs]）
+- 增加 Comed 超时时间，因为 API 有时需要很长时间才能响应（[@joe248] - [#9536]）（[sensor.comed_hourly_pricing docs]）
+- 允许为 LG WebOS 电视自定义打开动作（[@cmsimike] - [#9206]）（[media_player.webostv docs]）（breaking change）
+- IMAP 未读邮件传感器更新为支持异步和推送（[@amelchio] - [#9562]）（[sensor.imap docs]）
+- 将 emulated_hue: 替换为 emulated_hue_hidden: 以保持一致性。（[@rbflurry] - [#9382]）（[emulated_hue docs]）
+- 将 Sphinx 升级至 1.6.4（[@fabaff] - [#9584]）
+- 将 pyatv 升级至 0.3.5（[@postlund] - [#9586]）（[apple_tv docs]）（[media_player.apple_tv docs]）
+- 新的 Wink 服务：配对新设备、重命名、删除，以及添加新的锁键盘码。添加热水器支持（[@w1ll1am23] - [#9303]）（[wink docs]）（[binary_sensor.wink docs]）（[lock.wink docs]）（breaking change）
+- 修复 UPS MyChoice 异常（[@bachya] - [#9587]）
+- FedEx：添加 "packages" 作为单位（[@bachya] - [#9588]）
+- 清理实体并移除警告（[@pvizeli] - [#9606]）
+- 添加基于 HTTP 的 OwnTracks（[@balloob] - [#9582]）（[http docs]）（[device_tracker.owntracks docs]）（[device_tracker.owntracks_http docs]）（new-platform）
+- 升级 python-ecobee-api（[@nkgilley] - [#9612]）（[ecobee docs]）
+- 更改 TP-Link 开关功率统计属性的名称（[@djchen] - [#9607]）（[switch.tplink docs]）（breaking change）
+- 将 Alexa 智能家居迁移至注册表（registry）（[@balloob] - [#9616]）（[alexa.smart_home docs]）
+- 添加 input_datetime（[@tinloaf] - [#9313]）（[input_datetime docs]）（new-platform）
+- RFlink 的窗帘（cover）组件（[@passie] - [#9432]）（[rflink docs]）（[cover.rflink docs]）（new-platform）
+- 引入对 Melnor RainCloud 洒水系统的支持（[@tchellomello] - [#9287]）（[raincloud docs]）（[binary_sensor.raincloud docs]）（[sensor.raincloud docs]）（[switch.raincloud docs]）（new-platform）
+- 使用 py-synology 包重写 synology 摄像头（[@snjoetw] - [#9583]）（[camera.synology docs]）
+- yeelight：允许 turn_off 过渡，修复 #9602（[@rytilahti] - [#9605]）（[light.yeelight docs]）
+- 将 'voltage' 移至常量（[@fabaff] - [#9621]）（[sensor.pvoutput docs]）（[switch.tplink docs]）
+- Yamaha MusicCast：检查 known_hosts（[@jalmeroth] - [#9580]）（[media_player.yamaha_musiccast docs]）
+- 修复 Ecobee 恒温器的离家模式（away_mode）。（[@etsinko] - [#9559]）（[climate.ecobee docs]）
+- 将 VeraSensor 改为使用类别 ID（[@alanfischer] - [#9624]）（[sensor.vera docs]）
+- splunk：处理事件载荷中的 datetime 对象（[@philk] - [#9628]）（[splunk docs]）
+- MQTT 空调（climate）平台 [#8750 的延续]（[@tinloaf] - [#9589]）（[climate.mqtt docs]）（new-platform）
+- wunderground：修复支持的语言代码 #9631（[@szogi] - [#9633]）（[sensor.wunderground docs]）
+- 将我自己添加到 codeowners（[@rytilahti] - [#9642]）
+- raspihats：修复未满足的依赖（[@szogi] - [#9638]）（[raspihats docs]）
+- 修复 API 文档中损坏的源码链接（[@David-Byrne] - [#9636]）
+- 将分组服务移至独立的 YAML（[@balloob] - [#9597]）（[group docs]）
+- Facebook Messenger 通知组件：添加向特定页面用户 ID 发送消息的支持（[@mweimerskirch] - [#9643]）（[notify.facebook docs]）
+- arlo：添加电池电量传感器（[@vickyg3] - [#9637]）（[sensor.arlo docs]）
+- 为阈值二进制传感器添加迟滞（hysteresis）属性（[@hotplot] - [#9596]）（[binary_sensor.threshold docs]）
+- 将 numpy 升级至 1.13.3（[@fabaff] - [#9646]）（[image_processing.opencv docs]）
+- 将 youtube_dl 升级至 2017.10.01（[@fabaff] - [#9647]）（[media_extractor docs]）
+- 将 discord.py 升级至 0.16.12（[@fabaff] - [#9648]）（[notify.discord docs]）
+- 将 netdisco 升级至 1.2.2（[@fabaff] - [#9649]）
+- 将 influxdb 升级至 4.1.1（[@fabaff] - [#9652]）（[influxdb docs]）
+- 将 googlemaps 升级至 2.5.1（[@fabaff] - [#9653]）（[sensor.google_travel_time docs]）
+- mqtt_statestream：添加发布属性/时间戳的选项（[@mw-white] - [#9645]）（[mqtt_statestream docs]）
+- 修复 pythonegardia 中与异常处理相关的 bug，并相应更新包依赖（[@jeroenterheerdt] - [#9663]）（[alarm_control_panel.egardia docs]）
+- 将 google-api-python-client 更新至 1.6.4（[@arsaboo] - [#9658]）（[google docs]）
+- 将 abode 升级至 0.11.9（[@MisterWil] - [#9660]）（[abode docs]）
+- 单元测试以提升核心覆盖率（[@armills] - [#9659]）
+- 将 pyitachip2ir 升级至 0.0.7（[@alanfischer] - [#9669]）（[remote.itach docs]）
+- 修复 cancel_command 描述中的拼写错误（[@FletcherAU] - [#9671]）
+- 将 input_slider 重命名为 input_number 并添加数字文本框选项（[@BioSehnsucht] - [#9494]）（[demo docs]）（[input_number docs]）（breaking change）
+- 正确处理无效的 end_time（[@alanfischer] - [#9675]）（[history docs]）
+- 支持将 API 数据推送到 hassio 的新功能（[@pvizeli] - [#9679]）（[hassio docs]）
+- 为 Egardia 组件添加忽略功能（[@jeroenterheerdt] - [#9676]）（[alarm_control_panel.egardia docs]）
+- 修复 Google Calendar/oauth2client 警告（[@mbrrg] - [#9677]）（[google docs]）
+- 实现 DSMR5 支持。（[@aequitas] - [#9686]）（[sensor.dsmr docs]）
+- 添加 Tibber 传感器（[@danielhiversen] - [#9661]）（[sensor.tibber docs]）（new-platform）
+- 添加 recorder 清理服务，重构清理计时器（[@milanvo] - [#9523]）（breaking change）
+- 通过从数据库查询中过滤掉空值行来修复状态恢复（[@milanvo] - [#9690]）（[history docs]）
+- 根据反馈更新 clicksendaudio 组件（[@jeroenterheerdt] - [#9692]）（[notify.clicksendaudio docs]）（new-platform）
+- 重构 onewire 传感器组件（[@bestlibre] - [#9691]）（[sensor.onewire docs]）
+- HassIO 替换配置的变更（[@pvizeli] - [#9695]）（[hassio docs]）
+- 修复 opencv 中的拼写错误（[@arsaboo] - [#9697]）（[image_processing.opencv docs]）（breaking change）
+- [light.tradfri] 支持异步及资源观察。（[@lwis] - [#7815]）（[tradfri docs]）（[light.tradfri docs]）（breaking change）
+- 在默认配置中创建 secrets 文件（[@balloob] - [#9685]）
+- 支持 The Things Network（[@fabaff] - [#9627]）（[thethingsnetwork docs]）（[sensor.thethingsnetwork docs]）（new-platform）
+- 弃用 Python 3.4 支持（[@balloob] - [#9684]）
+- 修复 coap 提交（[@balloob] - [#9712]）
+- [light.tradfri] 克隆整个 aiocoap 以确保固定的提交存在（[@lwis] - [#9713]）
 
 [#7815]: https://github.com/home-assistant/home-assistant/pull/7815
 [#9206]: https://github.com/home-assistant/home-assistant/pull/9206

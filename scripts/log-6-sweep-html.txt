@@ -1,0 +1,7 @@
+5/5 file(s) still to translate (rest already Chinese or missing)
+translated: source/connectzbt1/index.html (239s, 15.0/h, 1/5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/static/mdi-demo.html, attempt 1/5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/static/mdi-demo.html, attempt 2/5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/static/mdi-demo.html, attempt 3/5)
+translated: source/green/index.html (793s, 7.0/h, 2/5)
+Command failed: curl -sS -N --max-time 900 --keepalive-time 25 http://172.16.1.126:18080/v1/chat/completions -H Authorization: Bearer sk-56affc002dd495192473ead9451ba59cff18f7c8572b8fca9d4a3e657ec26822 -H Content-Type: application/json -d @C:\Users\djhui\AppData\Local\Temp\tr-req-5f294770efca.json - (source/voice-pe/index.html, attempt 1/5)

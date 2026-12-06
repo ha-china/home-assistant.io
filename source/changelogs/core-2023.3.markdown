@@ -2,822 +2,821 @@
 title: Full Changelog for Home Assistant Core 2023.3
 description: Detailed changelog for the Home Assistant Core 2023.3 release
 ---
+以下是 Home Assistant Core 2023.3 版本中包含的所有更改。
 
-These are all the changes included in the Home Assistant Core 2023.3 release.
+如需更易读的摘要格式，请参阅：
+[本版本的发布说明博客](/blog/2023/03/01/release-20233/)。
 
-For a summary in a more readable format:
-[Release notes blog for this release](/blog/2023/03/01/release-20233/).
+## 完整变更日志
 
-## Full Changelog
-
-- Bump version to 2023.3.0dev0 ([@frenck] - [#86632])
-- Assert Axis config entry state not hass.data ([@Kane610] - [#86648])
-- Update scaffold scripts to use async_forward_entry_setups ([@bdraco] - [#86647])
-- Code styling tweaks to Nexia tests ([@frenck] - [#86660])
-- Code styling tweaks to the tests - Part 2 ([@frenck] - [#86662])
-- Remove unneeded use of keys() in ZHA ([@frenck] - [#86668])
-- Add recorder platform to required test category ([@frenck] - [#86704])
-- Add hints to get_service in rest ([@epenet] - [#86703])
-- Add hints to get_service in syslog ([@epenet] - [#86701])
-- Add hints to get_service in joaoapps join ([@epenet] - [#86699])
-- Add hints to get_service in kodi ([@epenet] - [#86698])
-- Add DeviceInfo to Honeywell ([@mkmer] - [#86179])
-- Improve Axis config flow tests ([@Kane610] - [#86644])
-- Use mypy caching [ci] ([@cdce8p] - [#86715])
-- Improve notify type hints ([@epenet] - [#86685])
-- Bump aiolivisi to 0.0.15 ([@StefanIacobLivisi] - [#86721])
-- Remove `pragma: no cover` when not raising ([@epenet] - [#86706])
-- Replace assert False by raising an error ([@frenck] - [#86686])
-- Add hints to get_service in tplink-lte ([@epenet] - [#86702])
-- Add hints to get_service in netgear-lte ([@epenet] - [#86700])
-- Add hints to get_service in integrations (2/2) ([@epenet] - [#86693])
-- Add hints to get_service in integrations (1/2) ([@epenet] - [#86692])
-- Update ruff to v0.0.235 ([@frenck] - [#86719])
-- Add hints to get_service in azure service bus ([@epenet] - [#86694])
-- Enable Ruff PT001 ([@frenck] - [#86730])
-- Improve nuki typing ([@cdce8p] - [#86736])
-- Google Assistant SDK: Test unload when enable_conversation_agent ([@tronikos] - [#86707])
-- Improve `bosch_shc` config_flow typing ([@cdce8p] - [#86739])
-- Enable Ruff SIM105 ([@frenck] - [#86759])
-- Bump aio_georss_gdacs to 0.8 ([@exxamalte] - [#86761])
-- Enable Ruff PT013 ([@frenck] - [#86757])
-- Shelly code quality ([@thecode] - [#86733])
-- Add ability for pytest to run only on changed tests in codebase ([@frenck] - [#86776])
-- Migrates tests to use MediaPlayerEntityFeature enum ([@frenck] - [#86779])
-- Migrates tests to use UnitOfSpeed enum ([@frenck] - [#86777])
-- Enable Ruff PT015 ([@frenck] - [#86775])
-- Enable Ruff SIM117 ([@frenck] - [#86783])
-- Re-enable Ruff UP024 ([@frenck] - [#86784])
-- Remove deprecated unit system properties ([@epenet] - [#86643])
-- Migrates tests to use UnitOfPressure enum ([@frenck] - [#86785])
-- Adjusts imports in tests to match our relative import rules ([@frenck] - [#86788])
-- Enable Ruff SIM401 ([@frenck] - [#86790])
-- Enable Ruff PT022 ([@frenck] - [#86792])
-- Separate Shelly tests parameters in parametrize ([@thecode] - [#86778])
-- Enable Ruff PLC0414 ([@frenck] - [#86799])
-- Enable Ruff PT021 ([@frenck] - [#86801])
-- Bump tibdex/github-app-token from 1.7.0 to 1.8.0 (@dependabot - [#86767])
-- Drop py39 from black target-version ([@scop] - [#86814])
-- Handle state unknown if last state is missing in Shelly ([@thecode] - [#86813])
-- Add D-link tests ([@tkdrob] - [#86825])
-- Add state class to nest legacy sensors ([@luca-angemi] - [#86810])
-- Bump ismartgate to 5.0.0 ([@bdraco] - [#86830])
-- Fix nest climate set temperature error message string ([@allenporter] - [#86852])
-- Nest improve error message on climate actions ([@PeteRager] - [#86853])
-- Correct stale doc string for MQTT tag platform ([@jbouwh] - [#86862])
-- Support `native_precision` in Airly integration ([@bieniu] - [#86843])
-- Add integration_type to geo_json_events ([@exxamalte] - [#86878])
-- Bump pytautulli from 21.11.0 to 23.1.1 ([@ludeeus] - [#86891])
-- Revert "Mark repo as safe directory to git config (#83755)" ([@ludeeus] - [#86888])
-- Use python defaults for comparing State, LazyState, and Event objects ([@bdraco] - [#86856])
-- Improve logging and handling when websocket gets behind ([@bdraco] - [#86854])
-- Bump aio_geojson_generic_client to 0.3 ([@exxamalte] - [#86918])
-- Update ruff to v0.0.237 ([@frenck] - [#86932])
-- Adjust D-Link entity naming ([@tkdrob] - [#86906])
-- Revert "Adjust D-Link entity naming" ([@frenck] - [#86936])
-- Enable Ruff SIM300 ([@frenck] - [#86793])
-- Small improvement to Withings tests ([@frenck] - [#86937])
-- Use device class ENUM for Accuweather pressure tendency sensor ([@bieniu] - [#86887])
-- Add Autofocus, IR lamp, and Wiper switches in ONVIF ([@partofthething] - [#84317])
-- Use `native_precision` instead of `round` in Accuweather ([@bieniu] - [#86869])
-- Add type hints to http client fixtures ([@epenet] - [#86795])
-- Enable Ruff TRY004 ([@frenck] - [#86811])
-- Add configuration options to OpenAI integration ([@bendews] - [#86768])
-- Use more human-readable sensor names in Airly ([@bieniu] - [#86893])
-- Update actions/cache to v3.2.4 ([@cdce8p] - [#86943])
-- Avoid Nest climate set_temperature eating error ([@PeteRager] - [#86920])
-- Add Shelly Gen2 update entity for sleeping devices ([@thecode] - [#86837])
-- Remove some dead code from recorder ([@emontnemery] - [#86697])
-- Bump zwave-js-server-python to 0.45.0 ([@raman325] - [#86771])
-- Set synesthesiam as codeowner of conversation ([@synesthesiam] - [#86958])
-- Nest - Climate shorten line to be less than 88 chars ([@PeteRager] - [#86989])
-- Add support for Hue Smart Scenes (Natural Lights) ([@marcelveldt] - [#85517])
-- Add synesthesiam as a codeowner on intent ([@synesthesiam] - [#86998])
-- Cleanup code for parsing yaml MQTT config ([@jbouwh] - [#86944])
-- Fix tests typing helper ([@epenet] - [#86956])
-- Don't run tests if ruff fails ([@epenet] - [#87003])
-- Fix typo in EnOcean ([@nightscape] - [#86868])
-- Rympro integration code fixes ([@OnFreund] - [#86734])
-- Separate the yolink garage door device from the door sensor ([@matrixd2] - [#84561])
-- Update AEMET-OpenData to v0.2.2 ([@Noltari] - [#87017])
-- Fix assert order in intent tests ([@synesthesiam] - [#87036])
-- Google Assistant SDK: platinum quality scale ([@tronikos] - [#86876])
-- Improve typing in unifi services ([@epenet] - [#87072])
-- Improve typing in philips_js coordinator ([@epenet] - [#87075])
-- Improve typing in plex services ([@epenet] - [#87078])
-- Type fixes for alexa entities ([@epenet] - [#87077])
-- Add enum util ([@epenet] - [#87082])
-- Improve typing in nest legacy platforms ([@epenet] - [#87071])
-- Proper handling of authentication errors in AVM Fritz!Tools ([@mib1185] - [#79434])
-- Improve Z-Wave.Me integration description ([@PoltoS] - [#87088])
-- Add numeric_state_expected property to Sensor class ([@jbouwh] - [#87013])
-- Fix a few cartesian products in recorder tests ([@bdraco] - [#87106])
-- Add unit conversion to Power sensors ([@epenet] - [#87136])
-- Ensure sensor and recorder converters align ([@epenet] - [#87138])
-- Update zwave-me-ws version to 0.3.1 ([@lawfulchaos] - [#87145])
-- Use try_parse_enum in integrations ([@epenet] - [#87085])
-- Update pylint to 2.16.0 ([@cdce8p] - [#87083])
-- Add author metadata for blueprints ([@piitaya] - [#87070])
-- Update black to 23.1.0 ([@frenck] - [#87188])
-- Prevent overly large attributes from being stored in the database ([@bdraco] - [#87105])
-- Cleanup coordinator in motion blinds ([@epenet] - [#87185])
-- Address late review on readability sensor code ([@jbouwh] - [#87111])
-- Adjust IoT Class of Reolink to local push ([@frenck] - [#87206])
-- Use template selector for prompt template in OpenAI ([@frenck] - [#87205])
-- Improve type hints in onvif ([@epenet] - [#87184])
-- Improve type hints in template ([@epenet] - [#87172])
-- Add ability to generate development translations for all integrations ([@frenck] - [#87197])
-- Add modbus min/max values ([@GrahamJB1] - [#86131])
-- Adjust hass_client type hint in integration tests ([@epenet] - [#86954])
-- Improve typing in ihc util ([@epenet] - [#87069])
-- Improve typing in ping binary sensor ([@epenet] - [#87073])
-- Improve typing in plaato ([@epenet] - [#87074])
-- Improve typing in script integration ([@epenet] - [#87076])
-- Improve type hints in Xiaomi Miio ([@epenet] - [#87167])
-- Improve type hints in whirlpool ([@epenet] - [#87169])
-- Improve type hints in transmission ([@epenet] - [#87171])
-- Improve type hints in saj ([@epenet] - [#87183])
-- Reolink simplify ([@starkillerOG] - [#87224])
-- Fix an extra quote typo in the percentage util ([@Crisicus] - [#87161])
-- Reduce required permissions for fritzbox_callmonitor ([@cdce8p] - [#87089])
-- Add Bosch SHC sensor state class ([@tuct] - [#86823])
-- Use SensorStateClass enum in sensor ([@emontnemery] - [#87066])
-- Fix schema typing on async_register_entity_service ([@frenck] - [#87250])
-- Fix `can not` typo ([@epenet] - [#87254])
-- Add type hints to configurator request_config ([@epenet] - [#87287])
-- Fix monetary state class in tibber ([@basbruss] - [#87274])
-- Ignore TAI8570 errors in onewire ([@epenet] - [#87154])
-- Sync input_select & select ([@frenck] - [#87255])
-- Add thread dataset store ([@emontnemery] - [#87187])
-- Improve type hints in homematicip_cloud ([@epenet] - [#87269])
-- Improve type hints in duckdns ([@epenet] - [#87270])
-- Add configurator to strict typing ([@epenet] - [#87279])
-- Add icons for prusalink sensors and buttons ([@piitaya] - [#87256])
-- Improve type hints in evohome ([@epenet] - [#87266])
-- Re-enabled Ruff E713 ([@frenck] - [#87301])
-- Optionally update sensor units when unit system is changed ([@emontnemery] - [#83851])
-- Re-enable Ruff D418 ([@epenet] - [#87302])
-- Improve type hints in google assistant ([@epenet] - [#87273])
-- Fix UoM and device_class in Trafikverket Weather ([@gjohansson-ST] - [#87308])
-- Improve type hints in edl21 ([@epenet] - [#87267])
-- Improve type hints in melcloud ([@epenet] - [#87264])
-- Fix geniushub type hint ([@epenet] - [#87258])
-- Improve type hints in cloud ([@epenet] - [#87263])
-- Add thread WS API ([@emontnemery] - [#87307])
-- Fix missing property in bosch_shc ([@epenet] - [#87260])
-- Bump UPB integration library to 0.5.3 ([@gwww] - [#86740])
-- Add type hints for MQTT common helper and fixtures ([@jbouwh] - [#87065])
-- Reolink add number platform ([@starkillerOG] - [#87217])
-- Add easyEnergy integration ([@klaasnicolaas] - [#86266])
-- Download/Update translations on build ([@frenck] - [#87289])
-- Bump azure-eventhub to 5.11.1 ([@eavanvalkenburg] - [#87175])
-- Update pip constraint to 23.1 ([@cdce8p] - [#87331])
-- Add WS commands thread/list_datasets, thread/get_dataset_tlv ([@emontnemery] - [#87333])
-- Rename zwave_js ws API command ([@raman325] - [#87336])
-- Update coverage to 7.1.0 ([@frenck] - [#87328])
-- Update whois to 0.9.27 ([@frenck] - [#87305])
-- Add Shelly Pro 3EM energy sensors ([@thecode] - [#86476])
-- Late review on added type hint MQTT fixture ([@jbouwh] - [#87342])
-- Enable Ruff D212 ([@frenck] - [#87347])
-- Collection of code styling tweaks ([@frenck] - [#87344])
-- Remove use of Number DEVICE_CLASSES_SCHEMA from MQTT ([@frenck] - [#87345])
-- Add support for multiple conversation agents ([@balloob] - [#87337])
-- Tiny cleanup in Number base entity ([@frenck] - [#87339])
-- Bump zwave-js-server-python to 0.45.1 ([@raman325] - [#87309])
-- Store preferred dataset separately in thread dataset store ([@emontnemery] - [#87378])
-- Fix typing issue in easyEnergy ([@frenck] - [#87371])
-- Fix accidentally introduced breaking change in number entity ([@frenck] - [#87383])
-- Collection of code styling tweaks ([@frenck] - [#87381])
-- Ensure hass is typed ([@epenet] - [#87068])
-- Update Ruff to 0.0.241 ([@akx] - [#87386])
-- Move sensor rounding to frontend ([@emontnemery] - [#87330])
-- Ensure recorder api aligns with sensor converters ([@epenet] - [#87257])
-- Add repeat options to tplink sequence effect service ([@wparker42] - [#86040])
-- Refactor onewire options flow ([@epenet] - [#87162])
-- Simplify zwave_js code ([@raman325] - [#87235])
-- Add Z-Wave.Me cover stop command ([@PoltoS] - [#87428])
-- Use official unit of measure for Lux in wiffi component ([@mampfes] - [#87377])
-- Add log for successful update in no ip ([@camsaway] - [#87441])
-- Refactor async_call_later to improve performance and reduce conversion loss ([@krahabb] - [#87117])
-- Use pybalboa 1.0.0 ([@natekspencer] - [#87214])
-- Update elgato to 4.0.1 ([@frenck] - [#87479])
-- Add RF region property to zwave_js/network_status cmd ([@raman325] - [#87236])
-- Refactor tradfri switch tests ([@MartinHjelmare] - [#86816])
-- Coordinator refactor in Elgato ([@frenck] - [#87490])
-- Fix emulated hue SO_REUSEPORT when creating the upnp socket for proper sharing ([@spatula75] - [#86916])
-- Update xknx to 2.4.0 - Support KNX Data Secure ([@farmio] - [#87502])
-- Adjust matter test exception argument ([@MartinHjelmare] - [#87282])
-- Use suggested_display_precision for AsusWrt sensors ([@ollo69] - [#87396])
-- Add init return type to integrations ([@epenet] - [#87523])
-- Cleanup not used schema validator for MQTT vacuum ([@jbouwh] - [#87462])
-- Correct type hints mqtt_client_mock and move new generator type ([@jbouwh] - [#87527])
-- Remove translations from Core ([@frenck] - [#87543])
-- Ensure __init__ return type is None ([@epenet] - [#87521])
-- Xiaomi 2S air purifier mode selection support ([@kirill578] - [#86649])
-- TP-Link Omada integration ([@MarkGodwin] - [#81223])
-- Bump greeclimate to 1.4.1 ([@cmroche] - [#87513])
-- Fix notify targets for bmw_connected_drive ([@rikroe] - [#87503])
-- Remove use of HomeAssistantType ([@epenet] - [#87525])
-- Velbus raise PlatformNotReady exception ([@Cereal2nd] - [#87526])
-- Fix pypi package translations + add translation build artifacts ([@frenck] - [#87548])
-- Bump velbus-aio to 2023.2.0 ([@Cereal2nd] - [#87562])
-- Use correct state in Entity repr and output similar value to State class ([@balloob] - [#87519])
-- Comment lack of rounding in AlexaTemperatureSensor ([@emontnemery] - [#87561])
-- Update example data to define `in` as a dictionary ([@mehuman] - [#87557])
-- Remove default:0 from duration for timer.start service ([@karwosts] - [#87553])
-- Pin platformdirs to resolve dependency conflict ([@cdce8p] - [#87589])
-- Add Matter to supported standards for brands ([@balloob] - [#87564])
-- Update mypy to 1.0.0 ([@cdce8p] - [#87586])
-- Support local push updates for most ScreenLogic entities ([@dieselrabbit] - [#87438])
-- Enable `local_partial_types` for strict typing [mypy] ([@cdce8p] - [#86409])
-- Add Self typing (2) [mypy 1.0] ([@cdce8p] - [#87599])
-- Add Self typing (1) [mypy 1.0] ([@cdce8p] - [#87598])
-- Add Self typing (3) [mypy 1.0] ([@cdce8p] - [#87600])
-- Add Self typing (4) [mypy 1.0] ([@cdce8p] - [#87601])
-- Add `suggested_display_precision` config option for MQTT sensor ([@jbouwh] - [#87129])
-- Refactor NAM sensor platform ([@bieniu] - [#87048])
-- Check return and mqtt fixtures typing in tests ([@epenet] - [#87607])
-- Add return type to async tests without arguments ([@epenet] - [#87612])
-- Enable error-code `truthy-iterable` [mypy 1.0] ([@cdce8p] - [#87596])
-- Fix handling `None` or empty value for numeric MQTT sensor ([@jbouwh] - [#87004])
-- Add caplog to known fixtures in pylint plugin ([@epenet] - [#87617])
-- Cleanup `value_template` config parameter from MQTT basic light ([@jbouwh] - [#87466])
-- Fix namespace issue in pylint plugin ([@epenet] - [#87627])
-- Update unit system unit conversions ([@emontnemery] - [#87621])
-- Enable error-code `redundant-self` [mypy 1.0] ([@cdce8p] - [#87602])
-- Add return type to tests without arguments ([@epenet] - [#87613])
-- Remove unused function in slack tests ([@epenet] - [#87618])
-- Cleanup remains of legacy validation MQTT light ([@jbouwh] - [#87467])
-- Add ecobee ventilator ([@marcolivierarsenault] - [#83645])
-- Add typing to tests with single hass argument ([@epenet] - [#87631])
-- Add rest to strict-typing ([@epenet] - [#86149])
-- Show diff on ruff failure [ci] ([@cdce8p] - [#87635])
-- Add __init__ return type to integrations ([@epenet] - [#87637])
-- Add ParamSpec TypeAliases [mypy 1.0] ([@cdce8p] - [#87597])
-- Rename fixture function in stt tests ([@epenet] - [#87630])
-- Add CI job which runs recorder tests on PostgreSQL ([@emontnemery] - [#80614])
-- Add lru cache to loading fixtures in tests ([@frenck] - [#87634])
-- Add return type to json_loads ([@epenet] - [#85672])
-- Align postgresql with mariadb in CI ([@epenet] - [#87646])
-- Tweak Elgato tests ([@frenck] - [#87629])
-- Add color support to matter lights ([@ArturoGuerra] - [#87366])
-- Use library data to map state class for ScreenLogic ([@dieselrabbit] - [#87649])
-- Mark ESPHome update entity unavailable when device is offline ([@frenck] - [#87576])
-- Add myself as codeowner for emulated_hue ([@Tho85] - [#87659])
-- Fix incorrect unique_id for BLE HomeKit devices ([@Jc2k] - [#87550])
-- Add typing to tests with single hass argument (2) ([@epenet] - [#87675])
-- Replace global test markers with fixtures in Synology DSM tests ([@frenck] - [#87678])
-- Add battery sensor to Elgato ([@frenck] - [#87680])
-- Enable Ruff PT002, PT003 ([@frenck] - [#87686])
-- Add more fixtures to pylint plugin ([@epenet] - [#87685])
-- Replace global test markers with fixtures in Devolo home control tests ([@frenck] - [#87676])
-- Update unit system unit conversions ([@emontnemery] - [#87632])
-- Add entity descriptions in Elgato buttons ([@frenck] - [#87656])
-- Add type hints on common MQTT tests ([@jbouwh] - [#87299])
-- Add studio mode switch to Elgato ([@frenck] - [#87691])
-- Remove sneaked in translation from TP-Link Omada ([@frenck] - [#87695])
-- Add type hints to integration tests (a) ([@epenet] - [#87684])
-- Add type hints to integration tests (d-e) ([@epenet] - [#87699])
-- Add type hints to integration tests (f-g) ([@epenet] - [#87700])
-- Include entity options in RegistryEntry.as_partial_dict ([@emontnemery] - [#87539])
-- Upgrade SQLAlchemy to 2.0.2 ([@emontnemery] - [#86436])
-- Add common area, device, entity and issue registry test fixtures ([@frenck] - [#87694])
-- Add type hints to integration tests (m-p) ([@epenet] - [#87705])
-- Add type hints to integration tests (q-s) ([@epenet] - [#87706])
-- Add hass and `None` return type on MQTT platform tests ([@jbouwh] - [#87713])
-- Add type hints to integration tests (b-c) ([@epenet] - [#87698])
-- Add type hints to integration tests (h-i) ([@epenet] - [#87703])
-- Refactor tradfri cover tests ([@MartinHjelmare] - [#87710])
-- Add type hints to integration tests (j-m) ([@epenet] - [#87704])
-- Add type hints to integration tests (t-z) ([@epenet] - [#87707])
-- Create or import thread active dataset when setting up OTBR ([@emontnemery] - [#87186])
-- Sort manifests 11 ([@emontnemery] - [#87032])
-- Sort manifests 8 ([@emontnemery] - [#87029])
-- Sort manifests 2 ([@emontnemery] - [#87023])
-- Sort manifests 3 ([@emontnemery] - [#87024])
-- Sort manifests 9 ([@emontnemery] - [#87030])
-- Sort manifests 4 ([@emontnemery] - [#87025])
-- Clean up unnecessary registry mocks from Core tests ([@frenck] - [#87726])
-- Sort manifests 1 ([@emontnemery] - [#87022])
-- Sort manifests 7 ([@emontnemery] - [#87028])
-- Sort manifests 5 ([@emontnemery] - [#87026])
-- Sort manifests 6 ([@emontnemery] - [#87027])
-- Sort manifests 10 ([@emontnemery] - [#87031])
-- Add type hints for MQTT discovery tests ([@jbouwh] - [#87425])
-- Enforce sorting of manifests ([@emontnemery] - [#87020])
-- Use matrix for db recorder tests ([@epenet] - [#87640])
-- Remove platformdirs constraint ([@cdce8p] - [#87735])
-- Bump aiolifx to 0.8.8 ([@Djelibeybi] - [#87729])
-- Add more type hints to conftest ([@epenet] - [#87737])
-- Revert "Bump aiolifx to 0.8.8" ([@bdraco] - [#87740])
-- Fix matter color temperature light ([@ArturoGuerra] - [#87677])
-- Clean up unnecessary registry mocks from helpers ([@frenck] - [#87734])
-- Clean up unnecessary registry mocks from mqtt tests ([@frenck] - [#87728])
-- Clean up unnecessary registry mocks from scaffolding templates ([@frenck] - [#87732])
-- Stub I/O when loading registries in tests ([@balloob] - [#87744])
-- Improve migration tests to use MariaDB / PostgreSQL database ([@emontnemery] - [#87753])
-- Improve recorder tests to use MariaDB / PostgreSQL ([@emontnemery] - [#87756])
-- Add more type hints to conftest ([@epenet] - [#87755])
-- Add reolink https webhook warning ([@starkillerOG] - [#87332])
-- Apply MQTT fixture types on platform tests ([@jbouwh] - [#87722])
-- Turn back off test_shutdown_before_startup_finishes test on MySQL ([@bdraco] - [#87761])
-- Trigger full CI on recorder test changes ([@frenck] - [#87764])
-- Clean up unnecessary registry mocks from integration tests ([@frenck] - [#87763])
-- Refactor onewire options flow tests ([@epenet] - [#87711])
-- Apply registry type hints on mqtt platform tests ([@epenet] - [#87758])
-- Allow pytest to start before black finishes ([@epenet] - [#87770])
-- Add type hints to diagnostics test helper ([@epenet] - [#85494])
-- Bump lupupy to 0.2.8 ([@majuss] - [#87754])
-- Round value in state_with_unit template function ([@emontnemery] - [#87619])
-- Enable pydantic mypy plugin ([@cdce8p] - [#87415])
-- Enable Ruff ICN001 ([@frenck] - [#87775])
-- Skip db locking test with postgresql/MySQL ([@bdraco] - [#87760])
-- Add missed type hints on MQTT platform tests ([@jbouwh] - [#87781])
-- Disable test_migration_in_progress on MySQL ([@bdraco] - [#87765])
-- Disable test_entity_ids on MariaDB ([@bdraco] - [#87766])
-- Change name to entity_id for lock validation error message ([@gjohansson-ST] - [#87574])
-- Add type hints to integration tests (part 1) ([@epenet] - [#87777])
-- Add type hints tests MQTT config_flow ([@jbouwh] - [#87783])
-- Bump renault-api to 0.1.12 ([@epenet] - [#87773])
-- Improve coverage MQTT device_trigger ([@jbouwh] - [#87408])
-- Terminate stale MySQL connections at the end of test runs ([@bdraco] - [#87794])
-- Always use UTC time for the MariaDB/MySQL session ([@bdraco] - [#87583])
-- Really ensure recorder test fixture is setup before hass fixture ([@emontnemery] - [#87796])
-- Fix circular import loop in homeassistant/helpers/entity.py ([@emontnemery] - [#87780])
-- Migrate statistics to use timestamp columns ([@bdraco] - [#87321])
-- Move EntityCategory to homeassistant.const ([@emontnemery] - [#87792])
-- Bump motionblinds to 0.6.16 ([@starkillerOG] - [#87782])
-- Add reauthentication support to Yale Access Bluetooth ([@bdraco] - [#87719])
-- Ensure MySQL tests cleanup connections and raise an exception if they do not ([@bdraco] - [#87767])
-- Give users a hint that their bluetooth adapter has been ignored ([@bdraco] - [#87727])
-- Optimize fetching weekly/monthly/yearly statistics ([@bdraco] - [#87747])
-- Add HassGetState intent for queries ([@synesthesiam] - [#87808])
-- Add `has_firmware_update_cc` bool to zwave_js/node_status cmd ([@raman325] - [#87310])
-- Reorganize manifest scaffold ([@Lash-L] - [#87819])
-- Bump actions/cache from 3.2.4 to 3.2.5 (@dependabot - [#87825])
-- Fix Fully Kiosk Browser merging entities when MAC empty ([@mheath] - [#87743])
-- Improve recorder type hints in tests ([@epenet] - [#87826])
-- Add type hints to requests_mock ([@epenet] - [#87757])
-- Add type hints to integration tests (part 3) ([@epenet] - [#87844])
-- Add type hints to integration tests (part 2) ([@epenet] - [#87789])
-- Add MockHAClientWebSocket test helper ([@epenet] - [#87832])
-- Optimize fetching statistics by avoiding timestamp conversions ([@bdraco] - [#87845])
-- Add type hints to MQTT init tests ([@jbouwh] - [#87402])
-- Add missed type hint on MQTT device tracker test ([@jbouwh] - [#87847])
-- Add support for Govee H5198 ([@Ernst79] - [#87864])
-- Add type hints to integration tests (part 4) ([@epenet] - [#87848])
-- Delete empty typescript file in repository root ([@ludeeus] - [#87873])
-- Add more type hints to conftest.py ([@epenet] - [#87842])
-- Optimize fetching statistics by avoiding recalculating time boundaries ([@bdraco] - [#87859])
-- Replace fiblary3 with pyfibaro library ([@rappenze] - [#83500])
-- Bump sqlalchemy to 2.0.3 ([@bdraco] - [#87913])
-- Reduce overhead to see if an entity is recorded ([@bdraco] - [#87912])
-- Optimize _sorted_statistics_to_dict to avoid checking which types each loop ([@bdraco] - [#87901])
-- Cache try_parse_enum ([@bdraco] - [#87911])
-- Add support for dormakaba dKey locks ([@emontnemery] - [#87501])
-- Fix typo in requires-python hassfest error message ([@dtrodrigues] - [#87896])
-- Bump reolink-aio to 0.4.1 ([@starkillerOG] - [#87933])
-- Bump py-dormakaba-dkey to 1.0.2 ([@emontnemery] - [#87935])
-- Speed up selecting which statistics to compile ([@bdraco] - [#87938])
-- Bump incomfort client library to 0.5.0 ([@zxdavb] - [#87877])
-- Improve Google Calendar config flow error message when API disabled ([@allenporter] - [#87889])
-- Speed up loops with jinja templates ([@bdraco] - [#87945])
-- Bump gridnet to v4.2.0 ([@klaasnicolaas] - [#87903])
-- Enable strict typing for the dormakaba_dkey integration ([@emontnemery] - [#87934])
-- Add type hints to integration tests (part 5) ([@epenet] - [#87850])
-- Small code improvements fibaro integration ([@rappenze] - [#87949])
-- Small cleanups to template helper ([@bdraco] - [#87944])
-- Update growatt_server owners ([@muppet3000] - [#87804])
-- Speed up template lru_caches ([@bdraco] - [#87942])
-- Bump pymodbus to v3.1.3 ([@janiversen] - [#87841])
-- Bump wiffi to 1.1.2 ([@mampfes] - [#87798])
-- Make mqtt discovery use callback functions ([@bdraco] - [#87883])
-- Make mqtt websocket subscribe use callback functions ([@bdraco] - [#87885])
-- Fix kegtron state class for volume sensors ([@Ernst79] - [#87950])
-- Optimize mqtt matchers ([@bdraco] - [#87853])
-- Avoid creating a task when waiting for the MQTT mid ([@bdraco] - [#87887])
-- Improve MQTT `Callable` type hints ([@jbouwh] - [#87838])
-- Use PidfdChildWatcher by default when available ([@bdraco] - [#87951])
-- Bump bthome-ble to 2.5.2 ([@Ernst79] - [#87862])
-- Netgear allow to remove old devices ([@starkillerOG] - [#87849])
-- Complete partly implemented type hints for `dict` on MQTT platforms ([@jbouwh] - [#87839])
-- Remove deprecated fibaro yaml config ([@rappenze] - [#87939])
-- The recorder/statistic(s)_during_period websocket API now require the statistic_id(s) field ([@bdraco] - [#87937])
-- Bump zwave-js-server-python to 0.45.2 ([@raman325] - [#87822])
-- Rework user_input check in config flow scaffold ([@Lash-L] - [#87820])
-- Change name to entity_id update platform error messages ([@gjohansson-ST] - [#87960])
-- Bump pydaikin 2.9.0 ([@racsa1] - [#87067])
-- Change name to entity_id Number platform error messages ([@gjohansson-ST] - [#87961])
-- Change name to entity_id Select platform error messages ([@gjohansson-ST] - [#87962])
-- Add recorder engine name and version to analytics ([@ludeeus] - [#87784])
-- Add type hints to integration tests (part 6) ([@epenet] - [#87979])
-- Add type hints to integration tests (part 7) ([@epenet] - [#87980])
-- Fix sensor unit conversion ([@emontnemery] - [#87978])
-- Add type hints to integration tests (part 10) ([@epenet] - [#87985])
-- Add dormakaba_dkey battery sensor ([@emontnemery] - [#87975])
-- Add type hints to integration tests (part 8) ([@epenet] - [#87982])
-- Reolink late review comments ([@starkillerOG] - [#87991])
-- Add more entities for Elgato Key Light Mini ([@frenck] - [#87793])
-- Add type hints to integration tests (part 9) ([@epenet] - [#87983])
-- Add homeassistant.reload_all service ([@frenck] - [#87769])
-- Change geniushub codeowner ([@zxdavb] - [#87918])
-- Correct typing on hass_storage fixure ([@jbouwh] - [#87986])
-- Update pytest-asyncio to 0.20.3 ([@frenck] - [#87995])
-- Add support for 4 MPTT inverter ([@mletenay] - [#86901])
-- Change name to entity_id Text platform error messages ([@gjohansson-ST] - [#87963])
-- Add type hints to integration tests (part 12) ([@epenet] - [#87997])
-- Adjust suggested_display_precision according to unit conversion ([@emontnemery] - [#87614])
-- Add type hints to integration tests (part 11) ([@epenet] - [#87996])
-- Make all history stats tests async ([@balloob] - [#87973])
-- Add type hints to integration tests (part 13) ([@epenet] - [#87998])
-- Add mariadb 10.6.10 to database tests ([@epenet] - [#87989])
-- Avoid subprocess memory copy when c library supports posix_spawn ([@bdraco] - [#87958])
-- Refactor tradfri fan tests ([@MartinHjelmare] - [#87999])
-- Refactor tradfri diagnostics tests ([@MartinHjelmare] - [#88017])
-- Bump aiohttp to 3.8.4 ([@bdraco] - [#88032])
-- Increase test scope of MariaDB + PostgreSQL tests ([@emontnemery] - [#87019])
-- Add mjpeg camera stream_source ([@shmuelzon] - [#86908])
-- Add mariadb 10.3.32 to database tests ([@epenet] - [#87741])
-- Add support for telnet connections for Denonavr integration ([@dcmeglio] - [#85980])
-- Fix new stats rows creating data in the old created column ([@bdraco] - [#88013])
-- Restore original aiohttp cancelation behavior ([@bdraco] - [#88046])
-- Keep task references while running ([@balloob] - [#87970])
-- Bump zeroconf to 0.47.3 ([@bdraco] - [#88045])
-- Bump dbus-fast to 1.84.1 ([@bdraco] - [#88042])
-- Bump home-assistant-bluetooth to 1.9.3 ([@bdraco] - [#88051])
-- Add dormakaba_dkey door and dead bolt binary sensors ([@emontnemery] - [#87990])
-- Cleanup renault services ([@epenet] - [#88064])
-- Update xknx to 2.5.0 ([@farmio] - [#88069])
-- Refactor tradfri sensor tests ([@MartinHjelmare] - [#88026])
-- Add a calendar entity to Ridwell ([@bachya] - [#86117])
-- Fix Tibber stats ([@Danielhiversen] - [#88025])
-- Change DeviceAutomationDetails to use a dataclass for py3.11 ([@bdraco] - [#88087])
-- Fix group integration with py3.11 ([@bdraco] - [#88089])
-- Fix apple tv untracked task ([@MartinHjelmare] - [#88102])
-- Shorten tplink update cycle ([@rytilahti] - [#87399])
-- Fix unifiprotect with python 3.11 ([@bdraco] - [#88101])
-- Fix sleepiq with python 3.11 ([@bdraco] - [#88098])
-- Fix invalid spec in mqtt tests for py3.11 ([@bdraco] - [#88092])
-- Prefer effect over other light settings for tplink ([@rytilahti] - [#85642])
-- Fix forked_daapd integration with py3.11 ([@bdraco] - [#88091])
-- Fix hassio integration with py3.11 ([@bdraco] - [#88090])
-- Fix cloud integration with py3.11 ([@bdraco] - [#88088])
-- Fix rmvtransport integration with py3.11 ([@bdraco] - [#88094])
-- Add strict typing to yalexs_ble ([@bdraco] - [#88086])
-- Revert "Add a calendar entity to Ridwell (#86117)" ([@bachya] - [#88106])
-- Bump pydeconz to v107 ([@Kane610] - [#88114])
-- Fix august untracked task ([@MartinHjelmare] - [#88107])
-- Fix zwave_me tests with python 3.11 ([@bdraco] - [#88122])
-- Fix vera tests with python3.11 ([@bdraco] - [#88124])
-- Fix wemo tests with py3.11 ([@bdraco] - [#88123])
-- Graphite flaky test fix ([@balloob] - [#88115])
-- Fix apprise tests for python 3.11 ([@bdraco] - [#88126])
-- Fix twentemilieu diagnostics with python 3.11 ([@bdraco] - [#88121])
-- Bump arcam dependency to 1.2.1 ([@elupus] - [#88125])
-- Fix race on check MQTT subscriptions ([@jbouwh] - [#88117])
-- Replace Fitbit weight SensorStateClass measurement with total ([@sw-carlos-cristobal] - [#88118])
-- Fix exception ordering in yeelight for python 3.11 ([@bdraco] - [#88134])
-- Bump pyunifiprotect to 4.7.0 for python 3.11 ([@bdraco] - [#88130])
-- Fix enum try_parse test for python3.11 ([@bdraco] - [#88131])
-- Move denonavr state update callbacks to async_added_to_hass ([@dcmeglio] - [#88147])
-- Fix typo in OpenAI prompt ([@bdr99] - [#88137])
-- Bump docker base to 2023.02.0 ([@bdraco] - [#88084])
-- Fix doc string in mqtt test ([@jbouwh] - [#88138])
-- Add type hints to integration tests (part 15) ([@epenet] - [#88006])
-- Add support for `triple_push` event for Shelly gen2 devices ([@bieniu] - [#88081])
-- Do not reload Shelly TRV entry when not needed ([@bieniu] - [#88037])
-- Add type hints to integration tests (part 14) ([@epenet] - [#88005])
-- Fix incorrect reference to json WriteError ([@epenet] - [#88161])
-- Add note on always subscribing to the MQTT broker when topics are shared ([@jbouwh] - [#88159])
-- Add type hints to integration tests (part 16) ([@epenet] - [#88008])
-- Support Fully Kiosk Browser device discovery via MQTT ([@mheath] - [#88109])
-- Add type hints to integration tests (part 17) ([@epenet] - [#88163])
-- Enable Ruff SIM118 ([@frenck] - [#87772])
-- Fix mobile app regression accepting sensor states ([@epenet] - [#88164])
-- Fix netatmo with python 3.11 ([@bdraco] - [#88093])
-- Enable Ruff PT006 ([@frenck] - [#88165])
-- Remove invalid pragma: no cover ([@epenet] - [#88173])
-- Enable Ruff SIM201 ([@frenck] - [#88171])
-- Expose DEVICE_CLASS_STATE_CLASSES sensor constant ([@epenet] - [#88172])
-- Adjust imports in rflink test_init ([@epenet] - [#88177])
-- Add WS command for discovering Thread routers ([@emontnemery] - [#88021])
-- Enable Ruff SIM212 ([@frenck] - [#88181])
-- Add type hints to integration tests (part 20) ([@epenet] - [#88179])
-- Remove uamqp version constrain ([@frenck] - [#88176])
-- Do not round Huawei LTE LTE frequency values ([@scop] - [#88127])
-- Add postgresql 12.14 to database tests ([@epenet] - [#88071])
-- Fix otbr tests ([@emontnemery] - [#88184])
-- Disable profiler.memory service with python 3.11 ([@bdraco] - [#88136])
-- Allow resetting MQTT climate attributes and ignore empty values ([@jbouwh] - [#87936])
-- Increase database test timeout ([@bdraco] - [#88187])
-- Support HomeKit Controller Thread Provisioning ([@Jc2k] - [#87809])
-- Add type hints to integration tests (part 19) ([@epenet] - [#88178])
-- Account for changed python3.11 enum.IntFlag 0 behavior in zha ([@bdraco] - [#88144])
-- Add WS command thread/delete_dataset ([@emontnemery] - [#88077])
-- Fix aprs tests with python 3.11 ([@bdraco] - [#88189])
-- Let black infer target-version ([@scop] - [#88199])
-- Constrain uamqp for Python 3.10 only ([@frenck] - [#88198])
-- Update Ruff to v0.0.247 ([@frenck] - [#88210])
-- Bump voluptuous-serialize to 2.6.0 ([@eifinger] - [#88211])
-- Update pyfibaro to version 0.6.8 ([@rappenze] - [#88203])
-- Fix allowing identical flows to be created before startup ([@bdraco] - [#88213])
-- Refactor zeroconf task handling ([@bdraco] - [#88204])
-- Fix capitalization of OwnTone integration ([@bdr99] - [#88219])
-- Add type hints to integration tests (part 21) ([@epenet] - [#88233])
-- Update typing-extensions to 4.5.0 ([@frenck] - [#88236])
-- Inverse json import logic ([@epenet] - [#88099])
-- Drop unnecessary copy from entitydescription.name to _attr_name ([@emontnemery] - [#88251])
-- Update pydantic to 1.10.5 ([@cdce8p] - [#88250])
-- Add type hints to integration tests (part 22) ([@epenet] - [#88234])
-- Bump vulcan-api to 2.3.0 for python 3.11 ([@bdraco] - [#88254])
-- Bump python-matter-server to 2.1.1 ([@marcelveldt] - [#88258])
-- Fix restore of MQTT subscriptions from reload ([@bdraco] - [#88220])
-- Fix default value for departure time in google_travel_time ([@eifinger] - [#88255])
-- Speed up formatting statistics data ([@bdraco] - [#88228])
-- Add python 3.11 to the CI ([@bdraco] - [#88038])
-- Replace deprecated SSLContext constant PROTOCOL_TLS in mqtt ([@jbouwh] - [#88214])
-- Stop processing when we hit bad encryption in mobile app ([@balloob] - [#88150])
-- Add JSON support to load_fixture ([@epenet] - [#88076])
-- Bump aiosomecomfort to 0.0.8 ([@mkmer] - [#88195])
-- Speed up compiling hourly statistics ([@bdraco] - [#88225])
-- Use blocking in intent service calls and verify results ([@synesthesiam] - [#88035])
-- Refactor json tests to align with new code ([@epenet] - [#88247])
-- Switch yalexs_ble to use no_devices_found ([@bdraco] - [#88267])
-- Switch switchbot to use no_devices_found ([@bdraco] - [#88268])
-- Switch led_ble to use no_devices_found ([@bdraco] - [#88269])
-- Switch keymitt_ble to use no_devices_found ([@bdraco] - [#88271])
-- Switch ld2410_ble to use no_devices_found ([@bdraco] - [#88270])
-- Add support for background tasks in HA ([@balloob] - [#88265])
-- Implement Switchbot Blind Tilt ([@jesserockz] - [#86591])
-- Fix dangling task for unifiprotect ([@balloob] - [#88300])
-- Fix dangling task for zha ([@balloob] - [#88302])
-- Fix dangling task for sonos ([@balloob] - [#88298])
-- Fix dangling task for homekit ([@balloob] - [#88289])
-- Cleanup stale recorder code ([@bdraco] - [#88275])
-- Fix handling of dns resolution failure during sense setup ([@bdraco] - [#88279])
-- Fix dangling task for elkm1 ([@balloob] - [#88286])
-- Fix dangling task for homeassistant integration ([@balloob] - [#88288])
-- Fix dangling task for google ([@balloob] - [#88287])
-- Bump ha-ffmpeg to 3.1.0 ([@bdraco] - [#88304])
-- Fix sleepiq test to not contact the API ([@emontnemery] - [#88315])
-- Adjust async_setup_entry in config_flow scaffold ([@epenet] - [#88319])
-- Fix incorrect condition for atmospheric_pressure ([@epenet] - [#88320])
-- Fix recorder platform tests ([@emontnemery] - [#88330])
-- Fix dangling task for wiz ([@balloob] - [#88301])
-- Add type hints to integration tests (part 24) ([@epenet] - [#88307])
-- Add type hints to integration tests (part 23) ([@epenet] - [#88235])
-- Fix dangling task for roon ([@balloob] - [#88291])
-- Bump xiaomi-ble to 0.16.4 ([@Ernst79] - [#88333])
-- Add type hints to integration tests (part 25) ([@epenet] - [#88308])
-- Add additional characteristics for Airversa Homekit Air Purifiers ([@dcmeglio] - [#85660])
-- Fix dangling task for cast ([@balloob] - [#88285])
-- Add type hints to integration tests (part 18) ([@epenet] - [#88174])
-- Add type hints to integration tests (recorder) ([@epenet] - [#88313])
-- Add type hints to integration tests (zha) ([@epenet] - [#88309])
-- Detect when battery-powered Sonos devices are turned off ([@jjlawren] - [#87606])
-- Adjust json imports in tests ([@epenet] - [#88248])
-- Cleanup august binary sensors ([@bdraco] - [#88332])
-- Remove conditional test of self.hass from tplink_omada switch ([@emontnemery] - [#88325])
-- Fail tests which cause an SQLAlchemy warning ([@emontnemery] - [#88327])
-- Add background tasks to config entries ([@balloob] - [#88335])
-- Update pyfido to 2.1.2 ([@frenck] - [#88343])
-- Fix dangling task for crownstone ([@balloob] - [#88292])
-- Fix dangling task for mysensors ([@balloob] - [#88290])
-- Fix dangling task for insteon ([@balloob] - [#88293])
-- Fix dangling task for smart_meter_texas ([@balloob] - [#88297])
-- Fix dangling task for sense ([@balloob] - [#88296])
-- Fix dangling task for plum_lightpad ([@balloob] - [#88295])
-- Fix dangling task for squeezebox ([@balloob] - [#88299])
-- Fix dangling task for livisi ([@balloob] - [#88294])
-- Fix dangling task for bluetooth_le_tracker ([@balloob] - [#88284])
-- Dismiss discoveries when the underlying device disappears ([@bdraco] - [#88340])
-- Only expose default cloud domains in Assist default agent ([@synesthesiam] - [#88274])
-- Add support for snapshot testing ([@frenck] - [#88323])
-- Do not try to run DB jobs if there are no target groups ([@ludeeus] - [#88352])
-- Use ubuntu-20.04 for Ruff lint job ([@ludeeus] - [#88355])
-- Hold strong references to tasks in WLED ([@frenck] - [#88257])
-- Change core return code processing ([@modrisb] - [#88326])
-- Enable Ruff B007 ([@frenck] - [#88356])
-- Fix danglin task for util.timeout ([@balloob] - [#88366])
-- Sync pytest job needs [ci] ([@cdce8p] - [#88363])
-- Ensure doorbird always prefers internal url ([@bdraco] - [#88369])
-- Update mypy to 1.0.1 ([@cdce8p] - [#88361])
-- Make recorder platform attribute exclude integration aware ([@bdraco] - [#88357])
-- Make use of new background task in arcam_fmj ([@elupus] - [#88351])
-- Speed up formatting history data ([@bdraco] - [#88230])
-- Allow user FKB config flow to take precendence ([@mheath] - [#88281])
-- Handle key change in Yale Access Bluetooth after first connect ([@bdraco] - [#88282])
-- Code quality/test improvement to available attributes of LiteJet ([@joncar] - [#86683])
-- Change state class of weight sensors from total to measurement ([@emontnemery] - [#88314])
-- Bump devolo_plc_api to 1.2.0 ([@Shutgun] - [#88348])
-- Fix goodwe text(enum) sensors device class ([@mletenay] - [#87914])
-- Use entity_sources to determine integration in recorder platforms ([@emontnemery] - [#88382])
-- Enable Ruff B014 ([@frenck] - [#88377])
-- Fix snapshots testing repr 0 value IntFlags ([@frenck] - [#88379])
-- Add type hints to integration tests (zwave_js) ([@epenet] - [#88311])
-- Insteon scenes ([@teharris1] - [#87803])
-- Update use of sqlalchemy with_variant ([@emontnemery] - [#88395])
-- Drop sqlachemy_utils workaround ([@emontnemery] - [#88393])
-- Only build the recorder SupportedDialect enum once ([@bdraco] - [#88402])
-- Use a single session to compile statistics ([@bdraco] - [#88405])
-- Enable Ruff RUF006; Hard reference to asyncio.create_task return value ([@frenck] - [#88216])
-- Update python-kasa to 0.5.1 ([@rytilahti] - [#88416])
-- Update rokuecp to 0.17.1 ([@ctalkington] - [#88425])
-- Update keymitt dependency ([@spycle] - [#88430])
-- Adjust recorder LRU cache to align with the number of entities ([@bdraco] - [#88350])
-- Add uchardet-dev to Wheels build deps ([@frenck] - [#88449])
-- Update pipdeptree to 2.5.0 ([@frenck] - [#88390])
-- Bump motionblinds to 0.6.17 ([@starkillerOG] - [#88450])
-- Cleanup mypy ignore list feature ([@KapJI] - [#88451])
-- Make the recorder LRU adjustment threadsafe ([@bdraco] - [#88443])
-- Refactor Elgato tests ([@frenck] - [#88376])
-- Fix incorrect created and created_ts columns in statistics database schema ([@bdraco] - [#88462])
-- Fix most recent states query not using the index for group by ([@bdraco] - [#88461])
-- Fix statistics_at_time query not using index ([@bdraco] - [#88460])
-- Fix using MariaDB slow range select workaround with Postgresql ([@bdraco] - [#88459])
-- Refactor EnergyZero tests ([@frenck] - [#88458])
-- Refactor Whois tests ([@frenck] - [#88456])
-- Cleanup use of test fixtures in LaMetric tests ([@frenck] - [#88453])
-- Load pending state attributes and event data ids at startup ([@bdraco] - [#88444])
-- Improve conversation typing ([@cdce8p] - [#88440])
-- Disable vulcan ([@balloob] - [#88466])
-- Fix Vulcan break CI ([@balloob] - [#88469])
-- Add missing device class triggers ([@epenet] - [#88316])
-- Move connect method into a task ([@janiversen] - [#88452])
-- Remove Audio Content Restrictions From vlc_telnet ([@alanedwardes] - [#86821])
-- Add more tests for APC UPS Daemon integration ([@yuxincs] - [#85967])
-- ESPHome: Add additional field for current temperature precision ([@jesserockz] - [#88464])
-- Bump lupupy to 0.3.0 ([@majuss] - [#88473])
-- Add type hints to core tests ([@epenet] - [#88478])
-- Add type hints to integration tests ([@epenet] - [#88476])
-- Bump zeversolar to 0.3.1 ([@kvanzuijlen] - [#88386])
-- Cleanups in WLED tests ([@frenck] - [#88480])
-- Update CI runner to ubuntu-22.04 ([@cdce8p] - [#88420])
-- Exclude event_id and event_score from being recorded in unifiprotect ([@bdraco] - [#88387])
-- Upload KNX Keyfile from Config/Options Flow directly ([@farmio] - [#88097])
-- Ensure new MariaDB/MySQL tables are created using the InnoDB engine ([@bdraco] - [#88468])
-- Allow parameterizing YAML config in tests ([@jbouwh] - [#87981])
-- Use `suggested_display_precision` instead of rounding in Shelly sensor platform ([@bieniu] - [#87084])
-- Load custom sentences for language variations (en-us, etc.) ([@synesthesiam] - [#88498])
-- Avoid asking recorder platforms for list_statistic_ids when already complete ([@bdraco] - [#88495])
-- Update HomeKit VOC mappings ([@emanuelst] - [#87663])
-- Support templating for in state conditions ([@emontnemery] - [#88411])
-- Improve performance of websocket_api dispatch ([@bdraco] - [#88496])
-- Allow translation for data entry submit button ([@bramkragten] - [#88499])
-- Add `state_class = MEASUREMENT` to Derivative sensor ([@carlos-sarmiento] - [#88408])
-- Remove previously deprecated Detected Object from unifiprotect ([@bdraco] - [#85656])
-- Invert trigger._PLATFORM_ALIASES ([@emontnemery] - [#88503])
-- Only do unit conversion of `met` elevation when set in config entry ([@chrisx8] - [#88491])
-- Increase the maximum value for the transition parameter in the service hue.activate_scene ([@vedard] - [#88414])
-- Bump Axis to v47 (catch lingering tasks) ([@Kane610] - [#88508])
-- Bump pySwitchbot to 0.37.3 ([@bdraco] - [#88512])
-- Bump yalexs-ble to 2.0.2 ([@bdraco] - [#88513])
-- Disable circuits set as 'Don't Show' in ScreenLogic by default ([@dieselrabbit] - [#88518])
-- Bump pydeconz to v108 (catch lingering tasks) ([@Kane610] - [#88510])
-- Support Ecobee climate Aux Heat on/off ([@Lash-L] - [#86100])
-- Bump zwave-js-server-python to 0.46.0 ([@raman325] - [#88520])
-- Extract goodwe data update coordinator to a separate module ([@mletenay] - [#88396])
-- Default `hass_config` to contain an empty config ([@jbouwh] - [#88515])
-- Add type hints to integration tests (part 2) ([@epenet] - [#88493])
-- Add type hints to core tests (part 2) ([@epenet] - [#88492])
-- Bump pyairnow to 1.2.1 ([@asymworks] - [#88516])
-- Remove tibber monthly cost state class ([@MartinHjelmare] - [#88542])
-- Improve pjlink reliability ([@JorgenEvens] - [#80745])
-- Activate thread integration if thread border routers are present ([@Jc2k] - [#88551])
-- Update actions/cache to 3.2.6 ([@cdce8p] - [#88537])
-- Add esphome climate quiet fan mode ([@MichaelMure] - [#74303])
-- Bump nextdns to version 1.3.0 ([@bieniu] - [#88555])
-- Use device-native kelvins for tplink color temperature ([@rytilahti] - [#85646])
-- Add WS command config/entity_registry/list_for_display ([@emontnemery] - [#87787])
-- Only build the field_map once in recorder history ([@bdraco] - [#88529])
-- Restore vulcan integration ([@bdraco] - [#88556])
-- Add missing kelvin attributes to light recorder platform ([@bdraco] - [#88561])
-- Bump pyRFXtrx to 0.30.1 ([@rhpijnacker] - [#88538])
-- Remove deprecated callback support for MQTT subscribe ([@jbouwh] - [#88543])
-- Update entity registry snapshot serializer ([@frenck] - [#88566])
-- Fix logbook test that failed to exclude EVENT_HOMEASSISTANT_FINAL_WRITE ([@bdraco] - [#88568])
-- Constrain faust-cchardet to first version that builds wheels successfully ([@bdraco] - [#88563])
-- Bump hatasmota to 0.6.4 ([@emontnemery] - [#88565])
-- Fix stray prints seen inbetween tests ([@emontnemery] - [#88570])
-- Bump `nettigo-air-monitor` to version 2.1.0 ([@bieniu] - [#88569])
-- Bump sqlalchemy to 2.0.4 ([@bdraco] - [#88574])
-- Switch shell_command to use async_timeout instead of asyncio.wait_for ([@bdraco] - [#88573])
-- Replace fire_coroutine_threadsafe with asyncio.run_coroutine_threadsafe ([@bdraco] - [#88572])
-- Update async_matching_config_entries to use async_get_integrations ([@bdraco] - [#88527])
-- Speed up loading non-english language translations ([@bdraco] - [#88553])
-- Update homekit to use async_get_integrations ([@bdraco] - [#88550])
-- Add typed helpers and improve type hints in util/json ([@epenet] - [#88534])
-- Add options flow for met ([@chrisx8] - [#88525])
-- Clean up tradfri import flow ([@MartinHjelmare] - [#88588])
-- Improve trigger platform typing ([@emontnemery] - [#88511])
-- Improve type hint in zwave_js trigger ([@epenet] - [#88597])
-- Use load_json_object in tellduslive ([@epenet] - [#88591])
-- Use load_json_object in nanoleaf ([@epenet] - [#88592])
-- Use load_json_object in ps4 ([@epenet] - [#88590])
-- Use load_json_object in matrix ([@epenet] - [#88587])
-- Improve type hint in homeassistant trigger ([@epenet] - [#88596])
-- Use load_json_object in html5 ([@epenet] - [#88586])
-- Use load_json_object in ecobee ([@epenet] - [#88584])
-- Bump Insteon dependencies ([@teharris1] - [#88514])
-- Add ZHA "consumer connected" binary sensor for Xiaomi EU plugs ([@TheJulianJES] - [#88194])
-- Add clarifying comment about unit of elevation ([@emontnemery] - [#88489])
-- Fix 500 error when getting calendar events ([@albinmedoc] - [#88276])
-- Fix cover template: optimistic mode is ignored ([@ylemoigne] - [#87925])
-- Add Reolink update entity ([@starkillerOG] - [#87865])
-- Bump intents package version; hassil==1.0.5; home-assistant-intents==2023.2.22 ([@synesthesiam] - [#88605])
-- Bump reolink-aio to 0.5.0 ([@starkillerOG] - [#88594])
-- Set default for `hass_config_yaml` fixture to "" ([@jbouwh] - [#88608])
-- Diagnostics report for Thread networks ([@Jc2k] - [#88541])
-- Add new zwave_js WS command to parse DSK from QR code ([@raman325] - [#87237])
-- Update zwave_js FirmwareUploadView to support controller updates ([@raman325] - [#87239])
-- Add dsk option to zwave_js/add_node WS command ([@raman325] - [#87823])
-- Always include platform in `config/entity_registry/list_for_display` ([@emontnemery] - [#88601])
-- Bump Freebox to 1.1.0 ([@Quentame] - [#88609])
-- Add controller support to `zwave_js/subscribe_firmware_update_status` ([@raman325] - [#87348])
-- Update frontend to 20230222.0 ([@bramkragten] - [#88615])
-- Add devices to LiteJet ([@joncar] - [#88406])
-- Bump Météo-France to 1.2.0 ([@Quentame] - [#88617])
-- Bump python-matter-server to 3.0.0 ([@marcelveldt] - [#88607])
-- Bump ZHA quirks to 0.0.93 ([@dmulcahey] - [#88621])
-- Bump brother to 2.2.0 ([@bieniu] - [#88618])
-- Fix handling of HomeKit sources with unsafe characters ([@bdraco] - [#88280])
-- Disable the ZHA bellows UART thread when connecting to a TCP coordinator ([@puddly] - [#88202])
-- Add support for firmware target in zwave_js FirmwareUploadView ([@raman325] - [#88523])
-- Bump python-otbr-api to 1.0.4 ([@emontnemery] - [#88613])
-- Error checking for OTBR ([@balloob] - [#88620])
-- Bump reolink-aio to 0.5.1 and check if update supported ([@starkillerOG] - [#88641])
-- Fix untrapped exceptions during Yale Access Bluetooth first setup ([@bdraco] - [#88642])
-- Fix local calendar issue with events created with fixed UTC offsets ([@allenporter] - [#88650])
-- Add missing async_setup_entry mock in openuv ([@epenet] - [#88661])
-- Fix support for Bridge(d) and composed devices in Matter ([@marcelveldt] - [#88662])
-- Update frontend to 20230223.0 ([@bramkragten] - [#88677])
-- Name the Yellow-internal radio and multi-PAN addon as ZHA serial ports ([@puddly] - [#88208])
-- Bump mopeka_iot_ble to 0.4.1 ([@bdraco] - [#88680])
-- Make a copy of matching states so translated state names can be used ([@synesthesiam] - [#88683])
-- Bump aioesphomeapi to 13.4.1 ([@bdraco] - [#88703])
-- Fix migration failing when existing data has duplicates ([@bdraco] - [#88712])
-- Fix timeout in purpleapi test ([@bdraco] - [#88715])
-- Reduce overhead to save json data to postgresql ([@bdraco] - [#88717])
-- Update frontend to 20230224.0 ([@bramkragten] - [#88721])
-- Fix matter light color capabilities bit map ([@ArturoGuerra] - [#88693])
-- Update aioqsw v0.3.2 ([@Noltari] - [#88695])
-- Fix log message in recorder on total_increasing reset ([@avee87] - [#88710])
-- Bump total_connect_client to v2023.2 ([@austinmroczek] - [#88729])
-- Add missing reauth strings to Honeywell ([@mkmer] - [#88733])
-- Log futures that are blocking shutdown stages ([@bdraco] - [#88736])
-- Make hass.async_stop an untracked task ([@bdraco] - [#88738])
-- Prevent new discovery flows from being created when stopping ([@bdraco] - [#88743])
-- Remove homeassistant_hardware after dependency from zha ([@ludeeus] - [#88751])
-- Restore previous behavior of only waiting for new tasks at shutdown ([@bdraco] - [#88740])
-- Fix checking if a package is installed on py3.11 ([@bdraco] - [#88768])
-- Update nibe library to 2.0.0 ([@elupus] - [#88769])
-- Check circular dependencies ([@balloob] - [#88778])
-- Simplify reolink update unique_id ([@starkillerOG] - [#88794])
-- Do not block on reolink firmware check fail ([@starkillerOG] - [#88797])
-- Bump yalexs-ble to 2.0.4 ([@bdraco] - [#88798])
-- Fix unifiprotect discovery running at shutdown ([@bdraco] - [#88802])
-- Fix lock services not removing entity fields ([@bdraco] - [#88805])
-- Fix flux_led discovery running at shutdown ([@bdraco] - [#88817])
-- Prevent integrations from retrying setup once shutdown has started ([@bdraco] - [#88818])
-- Avoid starting a bluetooth poll when Home Assistant is stopping ([@bdraco] - [#88819])
-- Correct Plugwise gas_consumed_interval sensor ([@bouwew] - [#87449])
-- Catch CancelledError when setting up components ([@emontnemery] - [#88635])
-- Bump aiosomecomfort to 0.0.10 ([@mkmer] - [#88766])
-- Upgrade caldav to 1.1.3 ([@stickpin] - [#88681])
-- Upgrade caldav to 1.2.0 ([@stickpin] - [#88791])
-- Bump ZHA dependencies ([@puddly] - [#88799])
-- Bump env_canada to 0.5.29 ([@michaeldavie] - [#88821])
-- Fix sensor unit conversion bug ([@emontnemery] - [#88825])
-- Add thread user flow ([@emontnemery] - [#88842])
-- Bump odp-amsterdam to v5.1.0 ([@klaasnicolaas] - [#88847])
-- Update frontend to 20230227.0 ([@piitaya] - [#88857])
-- Update xknx to 2.6.0 ([@farmio] - [#88864])
-- Add confirm step to thread zeroconf flow ([@emontnemery] - [#88869])
-- Add WS API for creating a Thread network ([@emontnemery] - [#88830])
-- Create repairs issue if Thread network is insecure ([@emontnemery] - [#88888])
-- Only allow channel 15 during configuration of OTBR ([@emontnemery] - [#88874])
-- Add virtual integration for HELTUN ([@b-uwe] - [#88892])
-- Fix removal of non device-bound resources in Hue ([@marcelveldt] - [#88897])
-- Fix string for OTBR config flow abort ([@bramkragten] - [#88902])
-- Do not create Area for Hue zones ([@marcelveldt] - [#88904])
-- Bump aiohue library to version 4.6.2 ([@marcelveldt] - [#88907])
-- Reset state of template cover on error ([@emontnemery] - [#88915])
-- Small improvements to middleware filter ([@frenck] - [#88921])
-- Fix Dormakaba dKey binary sensor ([@emontnemery] - [#88922])
-- Introduce a UUID configuration option for API token ([@VolkerStolz] - [#88765])
-- Bump py-dormakaba-dkey to 1.0.3 ([@emontnemery] - [#88924])
-- Bump pyinsteon to 1.3.3 ([@teharris1] - [#88925])
-- Bump auroranoaa to 0.0.3 ([@djtimca] - [#88927])
-- Update Tado services.yaml defaults ([@PatrickGlesner] - [#88929])
-- Update intent sentences package ([@synesthesiam] - [#88933])
-- Fix Google Assistant temperature attribute ([@FredericGuardia] - [#85921])
-- Fix geniushub heating hvac action ([@RogerSelwyn] - [#87531])
-- Fix todoist filtering custom projects by labels ([@boralyl] - [#87904])
-- Motion Blinds DHCP restrict ([@starkillerOG] - [#88919])
-- Revert "Add `state_class = MEASUREMENT` to Derivative sensor (#88408)" ([@emontnemery] - [#88952])
-- Bump Aiosomecomfort to 0.0.11 ([@mkmer] - [#88970])
-- Update frontend to 20230301.0 ([@bramkragten] - [#88975])
-- Add Home Assistant with space as brand ([@agners] - [#88976])
+- 将版本提升至 2023.3.0dev0（[@frenck] - [#86632]）
+- 断言 Axis 配置条目状态而非 hass.data（[@Kane610] - [#86648]）
+- 更新脚手架脚本以使用 async_forward_entry_setups（[@bdraco] - [#86647]）
+- Nexia 测试的代码风格微调（[@frenck] - [#86660]）
+- 测试的代码风格微调 - 第 2 部分（[@frenck] - [#86662]）
+- 移除 ZHA 中不必要的 keys() 使用（[@frenck] - [#86668]）
+- 将 recorder 平台添加到必需的测试类别（[@frenck] - [#86704]）
+- 为 rest 中的 get_service 添加提示（[@epenet] - [#86703]）
+- 为 syslog 中的 get_service 添加提示（[@epenet] - [#86701]）
+- 为 joaoapps join 中的 get_service 添加提示（[@epenet] - [#86699]）
+- 为 kodi 中的 get_service 添加提示（[@epenet] - [#86698]）
+- 为 Honeywell 添加 DeviceInfo（[@mkmer] - [#86179]）
+- 改进 Axis 配置流程测试（[@Kane610] - [#86644]）
+- 使用 mypy 缓存 [ci]（[@cdce8p] - [#86715]）
+- 改进 notify 类型提示（[@epenet] - [#86685]）
+- 将 aiolivisi 提升至 0.0.15（[@StefanIacobLivisi] - [#86721]）
+- 在不抛出异常时移除 `pragma: no cover`（[@epenet] - [#86706]）
+- 用抛出异常替代 assert False（[@frenck] - [#86686]）
+- 为 tplink-lte 中的 get_service 添加提示（[@epenet] - [#86702]）
+- 为 netgear-lte 中的 get_service 添加提示（[@epenet] - [#86700]）
+- 为集成中的 get_service 添加提示（2/2）（[@epenet] - [#86693]）
+- 为集成中的 get_service 添加提示（1/2）（[@epenet] - [#86692]）
+- 将 ruff 更新至 v0.0.235（[@frenck] - [#86719]）
+- 为 azure service bus 中的 get_service 添加提示（[@epenet] - [#86694]）
+- 启用 Ruff PT001（[@frenck] - [#86730]）
+- 改进 nuki 类型标注（[@cdce8p] - [#86736]）
+- Google Assistant SDK：测试 enable_conversation_agent 时的卸载（[@tronikos] - [#86707]）
+- 改进 `bosch_shc` config_flow 类型标注（[@cdce8p] - [#86739]）
+- 启用 Ruff SIM105（[@frenck] - [#86759]）
+- 将 aio_georss_gdacs 提升至 0.8（[@exxamalte] - [#86761]）
+- 启用 Ruff PT013（[@frenck] - [#86757]）
+- Shelly 代码质量改进（[@thecode] - [#86733]）
+- 添加 pytest 仅在代码库中已更改的测试上运行的功能（[@frenck] - [#86776]）
+- 将测试迁移为使用 MediaPlayerEntityFeature 枚举（[@frenck] - [#86779]）
+- 将测试迁移为使用 UnitOfSpeed 枚举（[@frenck] - [#86777]）
+- 启用 Ruff PT015（[@frenck] - [#86775]）
+- 启用 Ruff SIM117（[@frenck] - [#86783]）
+- 重新启用 Ruff UP024（[@frenck] - [#86784]）
+- 移除已弃用的单位系统属性（[@epenet] - [#86643]）
+- 将测试迁移为使用 UnitOfPressure 枚举（[@frenck] - [#86785]）
+- 调整测试中的导入以符合我们的相对导入规则（[@frenck] - [#86788]）
+- 启用 Ruff SIM401（[@frenck] - [#86790]）
+- 启用 Ruff PT022（[@frenck] - [#86792]）
+- 在 parametrize 中分离 Shelly 测试参数（[@thecode] - [#86778]）
+- 启用 Ruff PLC0414（[@frenck] - [#86799]）
+- 启用 Ruff PT021（[@frenck] - [#86801]）
+- 将 tibdex/github-app-token 从 1.7.0 提升至 1.8.0（@dependabot - [#86767]）
+- 从 black target-version 中移除 py39（[@scop] - [#86814]）
+- 在 Shelly 中处理最后状态缺失时的未知状态（[@thecode] - [#86813]）
+- 添加 D-link 测试（[@tkdrob] - [#86825]）
+- 为 nest 旧版传感器添加状态类别（[@luca-angemi] - [#86810]）
+- 将 ismartgate 提升至 5.0.0（[@bdraco] - [#86830]）
+- 修复 nest 气候设置温度错误消息字符串（[@allenporter] - [#86852]）
+- Nest 改进气候操作的错误消息（[@PeteRager] - [#86853]）
+- 修正 MQTT 标签平台过时的文档字符串（[@jbouwh] - [#86862]）
+- 在 Airly 集成中支持 `native_precision`（[@bieniu] - [#86843]）
+- 为 geo_json_events 添加 integration_type（[@exxamalte] - [#86878]）
+- 将 pytautulli 从 21.11.0 提升至 23.1.1（[@ludeeus] - [#86891]）
+- 还原"将仓库标记为 git config 的安全目录（#83755）"（[@ludeeus] - [#86888]）
+- 使用 Python 默认方式比较 State、LazyState 和 Event 对象（[@bdraco] - [#86856]）
+- 改进 websocket 落后时的日志记录和处理（[@bdraco] - [#86854]）
+- 将 aio_geojson_generic_client 提升至 0.3（[@exxamalte] - [#86918]）
+- 将 ruff 更新至 v0.0.237（[@frenck] - [#86932]）
+- 调整 D-Link 实体命名（[@tkdrob] - [#86906]）
+- 还原"调整 D-Link 实体命名"（[@frenck] - [#86936]）
+- 启用 Ruff SIM300（[@frenck] - [#86793]）
+- 对 Withings 测试的小改进（[@frenck] - [#86937]）
+- 为 Accuweather 气压趋势传感器使用设备类别 ENUM（[@bieniu] - [#86887]）
+- 在 ONVIF 中添加自动对焦、红外灯和雨刷开关（[@partofthething] - [#84317]）
+- 在 Accuweather 中使用 `native_precision` 替代 `round`（[@bieniu] - [#86869]）
+- 为 http 客户端测试夹具添加类型提示（[@epenet] - [#86795]）
+- 启用 Ruff TRY004（[@frenck] - [#86811]）
+- 为 OpenAI 集成添加配置选项（[@bendews] - [#86768]）
+- 在 Airly 中使用更易读的传感器名称（[@bieniu] - [#86893]）
+- 将 actions/cache 更新至 v3.2.4（[@cdce8p] - [#86943]）
+- 避免 Nest 气候 set_temperature 吞掉错误（[@PeteRager] - [#86920]）
+- 为 Shelly Gen2 睡眠设备添加更新实体（[@thecode] - [#86837]）
+- 从 recorder 中移除一些死代码（[@emontnemery] - [#86697]）
+- 将 zwave-js-server-python 提升至 0.45.0（[@raman325] - [#86771]）
+- 将 synesthesiam 设为 conversation 的代码所有者（[@synesthesiam] - [#86958]）
+- Nest - Climate 缩短行长度至 88 字符以内（[@PeteRager] - [#86989]）
+- 添加对 Hue 智能场景（自然光）的支持（[@marcelveldt] - [#85517]）
+- 添加 synesthesiam 作为 intent 的代码所有者（[@synesthesiam] - [#86998]）
+- 清理解析 yaml MQTT 配置的代码（[@jbouwh] - [#86944]）
+- 修复测试类型辅助工具（[@epenet] - [#86956]）
+- 如果 ruff 失败则不运行测试（[@epenet] - [#87003]）
+- 修复 EnOcean 中的拼写错误（[@nightscape] - [#86868]）
+- Rympro 集成代码修复（[@OnFreund] - [#86734]）
+- 将 yolink 车库门设备与门磁传感器分离（[@matrixd2] - [#84561]）
+- 将 AEMET-OpenData 更新至 v0.2.2（[@Noltari] - [#87017]）
+- 修复 intent 测试中的断言顺序（[@synesthesiam] - [#87036]）
+- Google Assistant SDK：白金质量等级（[@tronikos] - [#86876]）
+- 改进 unifi 服务中的类型标注（[@epenet] - [#87072]）
+- 改进 philips_js 协调器中的类型标注（[@epenet] - [#87075]）
+- 改进 plex 服务中的类型标注（[@epenet] - [#87078]）
+- alexa 实体的类型修复（[@epenet] - [#87077]）
+- 添加枚举工具（[@epenet] - [#87082]）
+- 改进 nest 旧版平台中的类型标注（[@epenet] - [#87071]）
+- 在 AVM Fritz!Tools 中正确处理身份验证错误（[@mib1185] - [#79434]）
+- 改进 Z-Wave.Me 集成描述（[@PoltoS] - [#87088]）
+- 为 Sensor 类添加 numeric_state_expected 属性（[@jbouwh] - [#87013]）
+- 修复 recorder 测试中的几个笛卡尔积问题（[@bdraco] - [#87106]）
+- 为功率传感器添加单位转换（[@epenet] - [#87136]）
+- 确保传感器和 recorder 转换器保持一致（[@epenet] - [#87138]）
+- 将 zwave-me-ws 版本更新至 0.3.1（[@lawfulchaos] - [#87145]）
+- 在集成中使用 try_parse_enum（[@epenet] - [#87085]）
+- 将 pylint 更新至 2.16.0（[@cdce8p] - [#87083]）
+- 为蓝图添加作者元数据（[@piitaya] - [#87070]）
+- 将 black 更新至 23.1.0（[@frenck] - [#87188]）
+- 防止过大的属性被存储到数据库中（[@bdraco] - [#87105]）
+- 清理 motion blinds 中的协调器（[@epenet] - [#87185]）
+- 处理对可读性传感器代码的后期评审意见（[@jbouwh] - [#87111]）
+- 将 Reolink 的 IoT 类别调整为本地推送（[@frenck] - [#87206]）
+- 在 OpenAI 中为提示模板使用模板选择器（[@frenck] - [#87205]）
+- 改进 onvif 中的类型提示（[@epenet] - [#87184]）
+- 改进 template 中的类型提示（[@epenet] - [#87172]）
+- 添加为所有集成生成开发翻译的功能（[@frenck] - [#87197]）
+- 添加 modbus 最小/最大值（[@GrahamJB1] - [#86131]）
+- 调整集成测试中的 hass_client 类型提示（[@epenet] - [#86954]）
+- 改进 ihc util 中的类型标注（[@epenet] - [#87069]）
+- 改进 ping 二进制传感器中的类型标注（[@epenet] - [#87073]）
+- 改进 plaato 中的类型标注（[@epenet] - [#87074]）
+- 改进 script 集成中的类型标注（[@epenet] - [#87076]）
+- 改进 Xiaomi Miio 中的类型提示（[@epenet] - [#87167]）
+- 改进 whirlpool 中的类型提示（[@epenet] - [#87169]）
+- 改进 transmission 中的类型提示（[@epenet] - [#87171]）
+- 改进 saj 中的类型提示（[@epenet] - [#87183]）
+- Reolink 简化（[@starkillerOG] - [#87224]）
+- 修复百分比工具中多余的引号拼写错误（[@Crisicus] - [#87161]）
+- 降低 fritzbox_callmonitor 所需的权限（[@cdce8p] - [#87089]）
+- 添加 Bosch SHC 传感器状态类别（[@tuct] - [#86823]）
+- 在 sensor 中使用 SensorStateClass 枚举（[@emontnemery] - [#87066]）
+- 修复 async_register_entity_service 的模式类型标注（[@frenck] - [#87250]）
+- 修复 `can not` 拼写错误（[@epenet] - [#87254]）
+- 为 configurator request_config 添加类型提示（[@epenet] - [#87287]）
+- 修复 tibber 中的货币状态类别（[@basbruss] - [#87274]）
+- 在 onewire 中忽略 TAI8570 错误（[@epenet] - [#87154]）
+- 同步 input_select 与 select（[@frenck] - [#87255]）
+- 添加 Thread 数据集存储（[@emontnemery] - [#87187]）
+- 改进 homematicip_cloud 中的类型提示（[@epenet] - [#87269]）
+- 改进 duckdns 中的类型提示（[@epenet] - [#87270]）
+- 将 configurator 添加到严格类型检查（[@epenet] - [#87279]）
+- 为 prusalink 传感器和按钮添加图标（[@piitaya] - [#87256]）
+- 改进 evohome 中的类型提示（[@epenet] - [#87266]）
+- 重新启用 Ruff E713（[@frenck] - [#87301]）
+- 在单位系统更改时可选地更新传感器单位（[@emontnemery] - [#83851]）
+- 重新启用 Ruff D418（[@epenet] - [#87302]）
+- 改进 google assistant 中的类型提示（[@epenet] - [#87273]）
+- 修复 Trafikverket Weather 中的计量单位和设备类别（[@gjohansson-ST] - [#87308]）
+- 改进 edl21 中的类型提示（[@epenet] - [#87267]）
+- 改进 melcloud 中的类型提示（[@epenet] - [#87264]）
+- 修复 geniushub 类型提示（[@epenet] - [#87258]）
+- 改进 cloud 中的类型提示（[@epenet] - [#87263]）
+- 添加 Thread WS API（[@emontnemery] - [#87307]）
+- 修复 bosch_shc 中缺失的属性（[@epenet] - [#87260]）
+- 将 UPB 集成库提升至 0.5.3（[@gwww] - [#86740]）
+- 为 MQTT 通用辅助工具和测试夹具添加类型提示（[@jbouwh] - [#87065]）
+- Reolink 添加 number 平台（[@starkillerOG] - [#87217]）
+- 添加 easyEnergy 集成（[@klaasnicolaas] - [#86266]）
+- 在构建时下载/更新翻译（[@frenck] - [#87289]）
+- 将 azure-eventhub 提升至 5.11.1（[@eavanvalkenburg] - [#87175]）
+- 将 pip 约束更新至 23.1（[@cdce8p] - [#87331]）
+- 添加 WS 命令 thread/list_datasets、thread/get_dataset_tlv（[@emontnemery] - [#87333]）
+- 重命名 zwave_js WS API 命令（[@raman325] - [#87336]）
+- 将 coverage 更新至 7.1.0（[@frenck] - [#87328]）
+- 将 whois 更新至 0.9.27（[@frenck] - [#87305]）
+- 添加 Shelly Pro 3EM 能源传感器（[@thecode] - [#86476]）
+- 对新增 MQTT 测试夹具类型提示的后期评审（[@jbouwh] - [#87342]）
+- 启用 Ruff D212（[@frenck] - [#87347]）
+- 代码风格微调合集（[@frenck] - [#87344]）
+- 从 MQTT 中移除 Number DEVICE_CLASSES_SCHEMA 的使用（[@frenck] - [#87345]）
+- 添加对多个对话代理的支持（[@balloob] - [#87337]）
+- Number 基础实体的小清理（[@frenck] - [#87339]）
+- 将 zwave-js-server-python 提升至 0.45.1（[@raman325] - [#87309]）
+- 在 Thread 数据集存储中单独存储首选数据集（[@emontnemery] - [#87378]）
+- 修复 easyEnergy 中的类型问题（[@frenck] - [#87371]）
+- 修复 number 实体中意外引入的破坏性更改（[@frenck] - [#87383]）
+- 代码风格微调合集（[@frenck] - [#87381]）
+- 确保 hass 已被类型标注（[@epenet] - [#87068]）
+- 将 Ruff 更新至 0.0.241（[@akx] - [#87386]）
+- 将传感器取整移至前端（[@emontnemery] - [#87330]）
+- 确保 recorder API 与传感器转换器保持一致（[@epenet] - [#87257]）
+- 为 tplink 序列效果服务添加重复选项（[@wparker42] - [#86040]）
+- 重构 onewire 选项流程（[@epenet] - [#87162]）
+- 简化 zwave_js 代码（[@raman325] - [#87235]）
+- 添加 Z-Wave.Me 卷帘停止命令（[@PoltoS] - [#87428]）
+- 在 wiffi 组件中使用官方的照度计量单位（[@mampfes] - [#87377]）
+- 在 no ip 中添加更新成功的日志（[@camsaway] - [#87441]）
+- 重构 async_call_later 以提升性能并减少转换损耗（[@krahabb] - [#87117]）
+- 使用 pybalboa 1.0.0（[@natekspencer] - [#87214]）
+- 将 elgato 更新至 4.0.1（[@frenck] - [#87479]）
+- 为 zwave_js/network_status 命令添加 RF 区域属性（[@raman325] - [#87236]）
+- 重构 tradfri 开关测试（[@MartinHjelmare] - [#86816]）
+- Elgato 中的协调器重构（[@frenck] - [#87490]）
+- 修复 emulated hue 在创建 upnp 套接字时的 SO_REUSEPORT 以实现正确共享（[@spatula75] - [#86916]）
+- 将 xknx 更新至 2.4.0 - 支持 KNX Data Secure（[@farmio] - [#87502]）
+- 调整 matter 测试异常参数（[@MartinHjelmare] - [#87282]）
+- 为 AsusWrt 传感器使用 suggested_display_precision（[@ollo69] - [#87396]）
+- 为集成添加 init 返回类型（[@epenet] - [#87523]）
+- 清理 MQTT 吸尘器中未使用的模式验证器（[@jbouwh] - [#87462]）
+- 修正 mqtt_client_mock 的类型提示并移动新的生成器类型（[@jbouwh] - [#87527]）
+- 从 Core 中移除翻译（[@frenck] - [#87543]）
+- 确保 __init__ 返回类型为 None（[@epenet] - [#87521]）
+- Xiaomi 2S 空气净化器模式选择支持（[@kirill578] - [#86649]）
+- TP-Link Omada 集成（[@MarkGodwin] - [#81223]）
+- 将 greeclimate 提升至 1.4.1（[@cmroche] - [#87513]）
+- 修复 bmw_connected_drive 的通知目标（[@rikroe] - [#87503]）
+- 移除 HomeAssistantType 的使用（[@epenet] - [#87525]）
+- Velbus 抛出 PlatformNotReady 异常（[@Cereal2nd] - [#87526]）
+- 修复 pypi 包翻译 + 添加翻译构建产物（[@frenck] - [#87548]）
+- 将 velbus-aio 提升至 2023.2.0（[@Cereal2nd] - [#87562]）
+- 在 Entity repr 中使用正确的状态并输出与 State 类相似的值（[@balloob] - [#87519]）
+- 注释说明 AlexaTemperatureSensor 中缺少取整（[@emontnemery] - [#87561]）
+- 更新示例数据以将 `in` 定义为字典（[@mehuman] - [#87557]）
+- 从 timer.start 服务的 duration 中移除 default:0（[@karwosts] - [#87553]）
+- 固定 platformdirs 版本以解决依赖冲突（[@cdce8p] - [#87589]）
+- 将 Matter 添加到品牌支持的标准中（[@balloob] - [#87564]）
+- 将 mypy 更新至 1.0.0（[@cdce8p] - [#87586]）
+- 为大多数 ScreenLogic 实体支持本地推送更新（[@dieselrabbit] - [#87438]）
+- 为严格类型检查启用 `local_partial_types` [mypy]（[@cdce8p] - [#86409]）
+- 添加 Self 类型标注（2）[mypy 1.0]（[@cdce8p] - [#87599]）
+- 添加 Self 类型标注（1）[mypy 1.0]（[@cdce8p] - [#87598]）
+- 添加 Self 类型标注（3）[mypy 1.0]（[@cdce8p] - [#87600]）
+- 添加 Self 类型标注（4）[mypy 1.0]（[@cdce8p] - [#87601]）
+- 为 MQTT 传感器添加 `suggested_display_precision` 配置选项（[@jbouwh] - [#87129]）
+- 重构 NAM 传感器平台（[@bieniu] - [#87048]）
+- 检查测试中的返回值和 mqtt 测试夹具类型标注（[@epenet] - [#87607]）
+- 为无参数的异步测试添加返回类型（[@epenet] - [#87612]）
+- 启用错误代码 `truthy-iterable` [mypy 1.0]（[@cdce8p] - [#87596]）
+- 修复数字 MQTT 传感器对 `None` 或空值的处理（[@jbouwh] - [#87004]）
+- 将 caplog 添加到 pylint 插件的已知测试夹具中（[@epenet] - [#87617]）
+- 从 MQTT 基础灯中清理 `value_template` 配置参数（[@jbouwh] - [#87466]）
+- 修复 pylint 插件中的命名空间问题（[@epenet] - [#87627]）
+- 更新单位系统的单位转换（[@emontnemery] - [#87621]）
+- 启用错误代码 `redundant-self` [mypy 1.0]（[@cdce8p] - [#87602]）
+- 为无参数的测试添加返回类型（[@epenet] - [#87613]）
+- 移除 slack 测试中未使用的函数（[@epenet] - [#87618]）
+- 清理 MQTT 灯旧版验证的残留（[@jbouwh] - [#87467]）
+- 添加 ecobee 新风机（[@marcolivierarsenault] - [#83645]）
+- 为带有单个 hass 参数的测试添加类型标注（[@epenet] - [#87631]）
+- 将 rest 添加到严格类型检查（[@epenet] - [#86149]）
+- 在 ruff 失败时显示差异 [ci]（[@cdce8p] - [#87635]）
+- 为集成添加 __init__ 返回类型（[@epenet] - [#87637]）
+- 添加 ParamSpec 类型别名 [mypy 1.0]（[@cdce8p] - [#87597]）
+- 重命名 stt 测试中的测试夹具函数（[@epenet] - [#87630]）
+- 添加在 PostgreSQL 上运行 recorder 测试的 CI 任务（[@emontnemery] - [#80614]）
+- 为测试中加载测试夹具添加 lru 缓存（[@frenck] - [#87634]）
+- 为 json_loads 添加返回类型（[@epenet] - [#85672]）
+- 在 CI 中使 postgresql 与 mariadb 保持一致（[@epenet] - [#87646]）
+- 微调 Elgato 测试（[@frenck] - [#87629]）
+- 为 matter 灯添加颜色支持（[@ArturoGuerra] - [#87366]）
+- 使用库数据为 ScreenLogic 映射状态类别（[@dieselrabbit] - [#87649]）
+- 当设备离线时将 ESPHome 更新实体标记为不可用（[@frenck] - [#87576]）
+- 将我自己添加为 emulated_hue 的代码所有者（[@Tho85] - [#87659]）
+- 修复 BLE HomeKit 设备不正确的 unique_id（[@Jc2k] - [#87550]）
+- 为带有单个 hass 参数的测试添加类型标注（2）（[@epenet] - [#87675]）
+- 在 Synology DSM 测试中用测试夹具替代全局测试标记（[@frenck] - [#87678]）
+- 为 Elgato 添加电池传感器（[@frenck] - [#87680]）
+- 启用 Ruff PT002、PT003（[@frenck] - [#87686]）
+- 向 pylint 插件添加更多测试夹具（[@epenet] - [#87685]）
+- 在 Devolo home control 测试中用测试夹具替代全局测试标记（[@frenck] - [#87676]）
+- 更新单位系统的单位转换（[@emontnemery] - [#87632]）
+- 在 Elgato 按钮中添加实体描述（[@frenck] - [#87656]）
+- 为常见 MQTT 测试添加类型提示（[@jbouwh] - [#87299]）
+- 为 Elgato 添加演播室模式开关（[@frenck] - [#87691]）
+- 移除 TP-Link Omada 中混入的翻译（[@frenck] - [#87695]）
+- 为集成测试添加类型提示（a）（[@epenet] - [#87684]）
+- 为集成测试添加类型提示（d-e）（[@epenet] - [#87699]）
+- 为集成测试添加类型提示（f-g）（[@epenet] - [#87700]）
+- 在 RegistryEntry.as_partial_dict 中包含实体选项（[@emontnemery] - [#87539]）
+- 将 SQLAlchemy 升级至 2.0.2（[@emontnemery] - [#86436]）
+- 添加通用的区域、设备、实体和问题注册表测试夹具（[@frenck] - [#87694]）
+- 为集成测试添加类型提示（m-p）（[@epenet] - [#87705]）
+- 为集成测试添加类型提示（q-s）（[@epenet] - [#87706]）
+- 在 MQTT 平台测试中为 hass 和 `None` 添加返回类型（[@jbouwh] - [#87713]）
+- 为集成测试添加类型提示（b-c）（[@epenet] - [#87698]）
+- 为集成测试添加类型提示（h-i）（[@epenet] - [#87703]）
+- 重构 tradfri 卷帘测试（[@MartinHjelmare] - [#87710]）
+- 为集成测试添加类型提示（j-m）（[@epenet] - [#87704]）
+- 为集成测试添加类型提示（t-z）（[@epenet] - [#87707]）
+- 在设置 OTBR 时创建或导入 Thread 活动数据集（[@emontnemery] - [#87186]）
+- 排序清单文件 11（[@emontnemery] - [#87032]）
+- 排序清单文件 8（[@emontnemery] - [#87029]）
+- 排序清单文件 2（[@emontnemery] - [#87023]）
+- 排序清单文件 3（[@emontnemery] - [#87024]）
+- 排序清单文件 9（[@emontnemery] - [#87030]）
+- 排序清单文件 4（[@emontnemery] - [#87025]）
+- 从 Core 测试中清理不必要的注册表模拟（[@frenck] - [#87726]）
+- 排序清单文件 1（[@emontnemery] - [#87022]）
+- 排序清单文件 7（[@emontnemery] - [#87028]）
+- 排序清单文件 5（[@emontnemery] - [#87026]）
+- 排序清单文件 6（[@emontnemery] - [#87027]）
+- 排序清单文件 10（[@emontnemery] - [#87031]）
+- 为 MQTT 发现测试添加类型提示（[@jbouwh] - [#87425]）
+- 强制清单文件排序（[@emontnemery] - [#87020]）
+- 在数据库 recorder 测试中使用矩阵（[@epenet] - [#87640]）
+- 移除 platformdirs 约束（[@cdce8p] - [#87735]）
+- 将 aiolifx 提升至 0.8.8（[@Djelibeybi] - [#87729]）
+- 向 conftest 添加更多类型提示（[@epenet] - [#87737]）
+- 还原"将 aiolifx 提升至 0.8.8"（[@bdraco] - [#87740]）
+- 修复 matter 色温灯（[@ArturoGuerra] - [#87677]）
+- 从辅助工具中清理不必要的注册表模拟（[@frenck] - [#87734]）
+- 从 mqtt 测试中清理不必要的注册表模拟（[@frenck] - [#87728]）
+- 从脚手架模板中清理不必要的注册表模拟（[@frenck] - [#87732]）
+- 在测试中加载注册表时对 I/O 进行存根（[@balloob] - [#87744]）
+- 改进迁移测试以使用 MariaDB / PostgreSQL 数据库（[@emontnemery] - [#87753]）
+- 改进 recorder 测试以使用 MariaDB / PostgreSQL（[@emontnemery] - [#87756]）
+- 向 conftest 添加更多类型提示（[@epenet] - [#87755]）
+- 添加 reolink https webhook 警告（[@starkillerOG] - [#87332]）
+- 在平台测试中应用 MQTT 测试夹具类型（[@jbouwh] - [#87722]）
+- 在 MySQL 上重新关闭 test_shutdown_before_startup_finishes 测试（[@bdraco] - [#87761]）
+- 在 recorder 测试更改时触发完整 CI（[@frenck] - [#87764]）
+- 从集成测试中清理不必要的注册表模拟（[@frenck] - [#87763]）
+- 重构 onewire 选项流程测试（[@epenet] - [#87711]）
+- 在 mqtt 平台测试中应用注册表类型提示（[@epenet] - [#87758]）
+- 允许 pytest 在 black 完成之前启动（[@epenet] - [#87770]）
+- 为诊断测试辅助工具添加类型提示（[@epenet] - [#85494]）
+- 将 lupupy 提升至 0.2.8（[@majuss] - [#87754]）
+- 在 state_with_unit 模板函数中对值进行取整（[@emontnemery] - [#87619]）
+- 启用 pydantic mypy 插件（[@cdce8p] - [#87415]）
+- 启用 Ruff ICN001（[@frenck] - [#87775]）
+- 在 postgresql/MySQL 上跳过数据库锁定测试（[@bdraco] - [#87760]）
+- 在 MQTT 平台测试中添加遗漏的类型提示（[@jbouwh] - [#87781]）
+- 在 MySQL 上禁用 test_migration_in_progress（[@bdraco] - [#87765]）
+- 在 MariaDB 上禁用 test_entity_ids（[@bdraco] - [#87766]）
+- 将锁验证错误消息中的名称更改为 entity_id（[@gjohansson-ST] - [#87574]）
+- 为集成测试添加类型提示（第 1 部分）（[@epenet] - [#87777]）
+- 为 MQTT config_flow 测试添加类型提示（[@jbouwh] - [#87783]）
+- 将 renault-api 提升至 0.1.12（[@epenet] - [#87773]）
+- 改进 MQTT device_trigger 的测试覆盖率（[@jbouwh] - [#87408]）
+- 在测试运行结束时终止过期的 MySQL 连接（[@bdraco] - [#87794]）
+- 始终为 MariaDB/MySQL 会话使用 UTC 时间（[@bdraco] - [#87583]）
+- 确保在 hass 测试夹具之前真正设置好 recorder 测试夹具（[@emontnemery] - [#87796]）
+- 修复 homeassistant/helpers/entity.py 中的循环导入问题（[@emontnemery] - [#87780]）
+- 将统计信息迁移为使用时间戳列（[@bdraco] - [#87321]）
+- 将 EntityCategory 移至 homeassistant.const（[@emontnemery] - [#87792]）
+- 将 motionblinds 提升至 0.6.16（[@starkillerOG] - [#87782]）
+- 为 Yale Access Bluetooth 添加重新身份验证支持（[@bdraco] - [#87719]）
+- 确保 MySQL 测试清理连接，否则抛出异常（[@bdraco] - [#87767]）
+- 向用户提示其蓝牙适配器已被忽略（[@bdraco] - [#87727]）
+- 优化每周/每月/每年统计信息的获取（[@bdraco] - [#87747]）
+- 为查询添加 HassGetState 意图（[@synesthesiam] - [#87808]）
+- 为 zwave_js/node_status 命令添加 `has_firmware_update_cc` 布尔值（[@raman325] - [#87310]）
+- 重组清单脚手架（[@Lash-L] - [#87819]）
+- 将 actions/cache 从 3.2.4 提升至 3.2.5（@dependabot - [#87825]）
+- 修复 Fully Kiosk Browser 在 MAC 为空时合并实体的问题（[@mheath] - [#87743]）
+- 改进测试中的 recorder 类型提示（[@epenet] - [#87826]）
+- 为 requests_mock 添加类型提示（[@epenet] - [#87757]）
+- 为集成测试添加类型提示（第 3 部分）（[@epenet] - [#87844]）
+- 为集成测试添加类型提示（第 2 部分）（[@epenet] - [#87789]）
+- 添加 MockHAClientWebSocket 测试辅助工具（[@epenet] - [#87832]）
+- 通过避免时间戳转换优化统计信息的获取（[@bdraco] - [#87845]）
+- 为 MQTT init 测试添加类型提示（[@jbouwh] - [#87402]）
+- 在 MQTT 设备跟踪器测试中添加遗漏的类型提示（[@jbouwh] - [#87847]）
+- 添加对 Govee H5198 的支持（[@Ernst79] - [#87864]）
+- 为集成测试添加类型提示（第 4 部分）（[@epenet] - [#87848]）
+- 删除仓库根目录中的空 typescript 文件（[@ludeeus] - [#87873]）
+- 向 conftest.py 添加更多类型提示（[@epenet] - [#87842]）
+- 通过避免重新计算时间边界来优化统计信息获取（[@bdraco] - [#87859]）
+- 用 pyfibaro 库替换 fiblary3（[@rappenze] - [#83500]）
+- 将 sqlalchemy 升级到 2.0.3（[@bdraco] - [#87913]）
+- 减少判断实体是否被记录的开销（[@bdraco] - [#87912]）
+- 优化 _sorted_statistics_to_dict，避免每轮循环都检查类型（[@bdraco] - [#87901]）
+- 缓存 try_parse_enum（[@bdraco] - [#87911]）
+- 添加对 dormakaba dKey 锁的支持（[@emontnemery] - [#87501]）
+- 修复 requires-python hassfest 错误消息中的拼写错误（[@dtrodrigues] - [#87896]）
+- 将 reolink-aio 升级到 0.4.1（[@starkillerOG] - [#87933]）
+- 将 py-dormakaba-dkey 升级到 1.0.2（[@emontnemery] - [#87935]）
+- 加快选择要编译的统计信息的速度（[@bdraco] - [#87938]）
+- 将 incomfort 客户端库升级到 0.5.0（[@zxdavb] - [#87877]）
+- 改进 API 禁用时 Google Calendar 配置流程的错误消息（[@allenporter] - [#87889]）
+- 使用 jinja 模板加速循环（[@bdraco] - [#87945]）
+- 将 gridnet 升级到 v4.2.0（[@klaasnicolaas] - [#87903]）
+- 为 dormakaba_dkey 集成启用严格类型检查（[@emontnemery] - [#87934]）
+- 为集成测试添加类型提示（第 5 部分）（[@epenet] - [#87850]）
+- fibaro 集成的小幅代码改进（[@rappenze] - [#87949]）
+- 模板辅助元素的小幅清理（[@bdraco] - [#87944]）
+- 更新 growatt_server 所有者（[@muppet3000] - [#87804]）
+- 加速模板 lru_caches（[@bdraco] - [#87942]）
+- 将 pymodbus 升级到 v3.1.3（[@janiversen] - [#87841]）
+- 将 wiffi 升级到 1.1.2（[@mampfes] - [#87798]）
+- 让 MQTT 发现使用回调函数（[@bdraco] - [#87883]）
+- 让 MQTT websocket 订阅使用回调函数（[@bdraco] - [#87885]）
+- 修复 kegtron 体积传感器的状态类（[@Ernst79] - [#87950]）
+- 优化 MQTT 匹配器（[@bdraco] - [#87853]）
+- 等待 MQTT mid 时避免创建任务（[@bdraco] - [#87887]）
+- 改进 MQTT `Callable` 的类型提示（[@jbouwh] - [#87838]）
+- 在可用时默认使用 PidfdChildWatcher（[@bdraco] - [#87951]）
+- 将 bthome-ble 升级到 2.5.2（[@Ernst79] - [#87862]）
+- Netgear 允许移除旧设备（[@starkillerOG] - [#87849]）
+- 补全 MQTT 平台上 `dict` 部分实现的类型提示（[@jbouwh] - [#87839]）
+- 移除已弃用的 fibaro yaml 配置（[@rappenze] - [#87939]）
+- recorder/statistic(s)_during_period websocket API 现在需要 statistic_id(s) 字段（[@bdraco] - [#87937]）
+- 将 zwave-js-server-python 升级到 0.45.2（[@raman325] - [#87822]）
+- 重构配置流程脚手架中的 user_input 检查（[@Lash-L] - [#87820]）
+- 将平台错误消息中的名称改为 entity_id 更新（[@gjohansson-ST] - [#87960]）
+- 将 pydaikin 升级到 2.9.0（[@racsa1] - [#87067]）
+- 将 Number 平台错误消息中的名称改为 entity_id（[@gjohansson-ST] - [#87961]）
+- 将 Select 平台错误消息中的名称改为 entity_id（[@gjohansson-ST] - [#87962]）
+- 将记录器引擎名称和版本添加到分析数据中（[@ludeeus] - [#87784]）
+- 为集成测试添加类型提示（第 6 部分）（[@epenet] - [#87979]）
+- 为集成测试添加类型提示（第 7 部分）（[@epenet] - [#87980]）
+- 修复传感器单位转换（[@emontnemery] - [#87978]）
+- 为集成测试添加类型提示（第 10 部分）（[@epenet] - [#87985]）
+- 添加 dormakaba_dkey 电池传感器（[@emontnemery] - [#87975]）
+- 为集成测试添加类型提示（第 8 部分）（[@epenet] - [#87982]）
+- Reolink 后期审查意见（[@starkillerOG] - [#87991]）
+- 为 Elgato Key Light Mini 添加更多实体（[@frenck] - [#87793]）
+- 为集成测试添加类型提示（第 9 部分）（[@epenet] - [#87983]）
+- 添加 homeassistant.reload_all 服务（[@frenck] - [#87769]）
+- 更改 geniushub 代码所有者（[@zxdavb] - [#87918]）
+- 修正 hass_storage fixture 的类型（[@jbouwh] - [#87986]）
+- 将 pytest-asyncio 更新到 0.20.3（[@frenck] - [#87995]）
+- 添加对 4 路 MPTT 逆变器的支持（[@mletenay] - [#86901]）
+- 将 Text 平台错误消息中的名称改为 entity_id（[@gjohansson-ST] - [#87963]）
+- 为集成测试添加类型提示（第 12 部分）（[@epenet] - [#87997]）
+- 根据单位转换调整 suggested_display_precision（[@emontnemery] - [#87614]）
+- 为集成测试添加类型提示（第 11 部分）（[@epenet] - [#87996]）
+- 将所有历史统计测试改为异步（[@balloob] - [#87973]）
+- 为集成测试添加类型提示（第 13 部分）（[@epenet] - [#87998]）
+- 将 mariadb 10.6.10 添加到数据库测试中（[@epenet] - [#87989]）
+- 当 C 库支持 posix_spawn 时避免子进程内存拷贝（[@bdraco] - [#87958]）
+- 重构 tradfri 风扇测试（[@MartinHjelmare] - [#87999]）
+- 重构 tradfri 诊断测试（[@MartinHjelmare] - [#88017]）
+- 将 aiohttp 升级到 3.8.4（[@bdraco] - [#88032]）
+- 扩大 MariaDB + PostgreSQL 测试的测试范围（[@emontnemery] - [#87019]）
+- 添加 mjpeg 摄像头 stream_source（[@shmuelzon] - [#86908]）
+- 将 mariadb 10.3.32 添加到数据库测试中（[@epenet] - [#87741]）
+- 为 Denonavr 集成添加 telnet 连接支持（[@dcmeglio] - [#85980]）
+- 修复新统计行在旧 created 列中创建数据的问题（[@bdraco] - [#88013]）
+- 恢复 aiohttp 原始的取消行为（[@bdraco] - [#88046]）
+- 在运行期间保持任务引用（[@balloob] - [#87970]）
+- 将 zeroconf 升级到 0.47.3（[@bdraco] - [#88045]）
+- 将 dbus-fast 升级到 1.84.1（[@bdraco] - [#88042]）
+- 将 home-assistant-bluetooth 升级到 1.9.3（[@bdraco] - [#88051]）
+- 添加 dormakaba_dkey 门和门栓二进制传感器（[@emontnemery] - [#87990]）
+- 清理 renault 服务（[@epenet] - [#88064]）
+- 将 xknx 更新到 2.5.0（[@farmio] - [#88069]）
+- 重构 tradfri 传感器测试（[@MartinHjelmare] - [#88026]）
+- 为 Ridwell 添加日历实体（[@bachya] - [#86117]）
+- 修复 Tibber 统计信息（[@Danielhiversen] - [#88025]）
+- 将 DeviceAutomationDetails 改为使用 dataclass 以支持 py3.11（[@bdraco] - [#88087]）
+- 修复 group 集成与 py3.11 的兼容性（[@bdraco] - [#88089]）
+- 修复 apple tv 未跟踪的任务（[@MartinHjelmare] - [#88102]）
+- 缩短 tplink 更新周期（[@rytilahti] - [#87399]）
+- 修复 unifiprotect 与 python 3.11 的兼容性（[@bdraco] - [#88101]）
+- 修复 sleepiq 与 python 3.11 的兼容性（[@bdraco] - [#88098]）
+- 修复 mqtt 测试中 py3.11 的无效 spec（[@bdraco] - [#88092]）
+- 对 tplink 优先使用效果而非其他灯光设置（[@rytilahti] - [#85642]）
+- 修复 forked_daapd 集成与 py3.11 的兼容性（[@bdraco] - [#88091]）
+- 修复 hassio 集成与 py3.11 的兼容性（[@bdraco] - [#88090]）
+- 修复 cloud 集成与 py3.11 的兼容性（[@bdraco] - [#88088]）
+- 修复 rmvtransport 集成与 py3.11 的兼容性（[@bdraco] - [#88094]）
+- 为 yalexs_ble 添加严格类型检查（[@bdraco] - [#88086]）
+- 回退"为 Ridwell 添加日历实体（#86117）"（[@bachya] - [#88106]）
+- 将 pydeconz 升级到 v107（[@Kane610] - [#88114]）
+- 修复 august 未跟踪的任务（[@MartinHjelmare] - [#88107]）
+- 修复 zwave_me 测试与 python 3.11 的兼容性（[@bdraco] - [#88122]）
+- 修复 vera 测试与 python3.11 的兼容性（[@bdraco] - [#88124]）
+- 修复 wemo 测试与 py3.11 的兼容性（[@bdraco] - [#88123]）
+- 修复 Graphite 不稳定测试（[@balloob] - [#88115]）
+- 修复 apprise 测试与 python 3.11 的兼容性（[@bdraco] - [#88126]）
+- 修复 twentemilieu 诊断与 python 3.11 的兼容性（[@bdraco] - [#88121]）
+- 将 arcam 依赖升级到 1.2.1（[@elupus] - [#88125]）
+- 修复检查 MQTT 订阅时的竞态问题（[@jbouwh] - [#88117]）
+- 将 Fitbit 体重传感器的 SensorStateClass 从 measurement 改为 total（[@sw-carlos-cristobal] - [#88118]）
+- 修复 yeelight 在 python 3.11 中的异常顺序（[@bdraco] - [#88134]）
+- 为 python 3.11 将 pyunifiprotect 升级到 4.7.0（[@bdraco] - [#88130]）
+- 修复 python3.11 的 enum try_parse 测试（[@bdraco] - [#88131]）
+- 将 denonavr 状态更新回调移至 async_added_to_hass（[@dcmeglio] - [#88147]）
+- 修复 OpenAI 提示中的拼写错误（[@bdr99] - [#88137]）
+- 将 docker 基础镜像升级到 2023.02.0（[@bdraco] - [#88084]）
+- 修复 mqtt 测试中的文档字符串（[@jbouwh] - [#88138]）
+- 为集成测试添加类型提示（第 15 部分）（[@epenet] - [#88006]）
+- 为 Shelly gen2 设备添加对 `triple_push` 事件的支持（[@bieniu] - [#88081]）
+- 不在不需要时重新加载 Shelly TRV 条目（[@bieniu] - [#88037]）
+- 为集成测试添加类型提示（第 14 部分）（[@epenet] - [#88005]）
+- 修复对 json WriteError 的错误引用（[@epenet] - [#88161]）
+- 添加关于共享主题时始终订阅 MQTT 代理的说明（[@jbouwh] - [#88159]）
+- 为集成测试添加类型提示（第 16 部分）（[@epenet] - [#88008]）
+- 支持通过 MQTT 发现 Fully Kiosk Browser 设备（[@mheath] - [#88109]）
+- 为集成测试添加类型提示（第 17 部分）（[@epenet] - [#88163]）
+- 启用 Ruff SIM118（[@frenck] - [#87772]）
+- 修复移动应用接受传感器状态的回归问题（[@epenet] - [#88164]）
+- 修复 netatmo 与 python 3.11 的兼容性（[@bdraco] - [#88093]）
+- 启用 Ruff PT006（[@frenck] - [#88165]）
+- 移除无效的 pragma: no cover（[@epenet] - [#88173]）
+- 启用 Ruff SIM201（[@frenck] - [#88171]）
+- 公开 DEVICE_CLASS_STATE_CLASSES 传感器常量（[@epenet] - [#88172]）
+- 调整 rflink test_init 中的导入（[@epenet] - [#88177]）
+- 添加用于发现 Thread 路由器的 WS 命令（[@emontnemery] - [#88021]）
+- 启用 Ruff SIM212（[@frenck] - [#88181]）
+- 为集成测试添加类型提示（第 20 部分）（[@epenet] - [#88179]）
+- 移除 uamqp 版本限制（[@frenck] - [#88176]）
+- 不对 Huawei LTE 频率值进行四舍五入（[@scop] - [#88127]）
+- 将 postgresql 12.14 添加到数据库测试中（[@epenet] - [#88071]）
+- 修复 otbr 测试（[@emontnemery] - [#88184]）
+- 在 python 3.11 中禁用 profiler.memory 服务（[@bdraco] - [#88136]）
+- 允许重置 MQTT 空调属性并忽略空值（[@jbouwh] - [#87936]）
+- 增加数据库测试超时时间（[@bdraco] - [#88187]）
+- 支持 HomeKit Controller Thread 配置（[@Jc2k] - [#87809]）
+- 为集成测试添加类型提示（第 19 部分）（[@epenet] - [#88178]）
+- 在 zha 中考虑 python3.11 enum.IntFlag 0 行为的变化（[@bdraco] - [#88144]）
+- 添加 WS 命令 thread/delete_dataset（[@emontnemery] - [#88077]）
+- 修复 aprs 测试与 python 3.11 的兼容性（[@bdraco] - [#88189]）
+- 让 black 推断 target-version（[@scop] - [#88199]）
+- 仅对 Python 3.10 限制 uamqp（[@frenck] - [#88198]）
+- 将 Ruff 更新到 v0.0.247（[@frenck] - [#88210]）
+- 将 voluptuous-serialize 升级到 2.6.0（[@eifinger] - [#88211]）
+- 将 pyfibaro 更新到 0.6.8 版本（[@rappenze] - [#88203]）
+- 修复允许在启动前创建相同流程的问题（[@bdraco] - [#88213]）
+- 重构 zeroconf 任务处理（[@bdraco] - [#88204]）
+- 修正 OwnTone 集成的大小写（[@bdr99] - [#88219]）
+- 为集成测试添加类型提示（第 21 部分）（[@epenet] - [#88233]）
+- 将 typing-extensions 更新到 4.5.0（[@frenck] - [#88236]）
+- 反转 json 导入逻辑（[@epenet] - [#88099]）
+- 移除从 entitydescription.name 到 _attr_name 的不必要复制（[@emontnemery] - [#88251]）
+- 将 pydantic 更新到 1.10.5（[@cdce8p] - [#88250]）
+- 为集成测试添加类型提示（第 22 部分）（[@epenet] - [#88234]）
+- 为 python 3.11 将 vulcan-api 升级到 2.3.0（[@bdraco] - [#88254]）
+- 将 python-matter-server 升级到 2.1.1（[@marcelveldt] - [#88258]）
+- 修复从重载恢复 MQTT 订阅的问题（[@bdraco] - [#88220]）
+- 修复 google_travel_time 中出发时间的默认值（[@eifinger] - [#88255]）
+- 加快统计数据的格式化速度（[@bdraco] - [#88228]）
+- 将 python 3.11 添加到 CI（[@bdraco] - [#88038]）
+- 在 mqtt 中替换已弃用的 SSLContext 常量 PROTOCOL_TLS（[@jbouwh] - [#88214]）
+- 在移动应用中遇到错误加密时停止处理（[@balloob] - [#88150]）
+- 为 load_fixture 添加 JSON 支持（[@epenet] - [#88076]）
+- 将 aiosomecomfort 升级到 0.0.8（[@mkmer] - [#88195]）
+- 加快编译小时统计信息的速度（[@bdraco] - [#88225]）
+- 在意图服务调用中使用阻塞并验证结果（[@synesthesiam] - [#88035]）
+- 重构 json 测试以与新代码保持一致（[@epenet] - [#88247]）
+- 将 yalexs_ble 切换为使用 no_devices_found（[@bdraco] - [#88267]）
+- 将 switchbot 切换为使用 no_devices_found（[@bdraco] - [#88268]）
+- 将 led_ble 切换为使用 no_devices_found（[@bdraco] - [#88269]）
+- 将 keymitt_ble 切换为使用 no_devices_found（[@bdraco] - [#88271]）
+- 将 ld2410_ble 切换为使用 no_devices_found（[@bdraco] - [#88270]）
+- 在 HA 中添加对后台任务的支持（[@balloob] - [#88265]）
+- 实现 Switchbot 窗帘倾斜电机（[@jesserockz] - [#86591]）
+- 修复 unifiprotect 的悬空任务（[@balloob] - [#88300]）
+- 修复 zha 的悬空任务（[@balloob] - [#88302]）
+- 修复 sonos 的悬空任务（[@balloob] - [#88298]）
+- 修复 homekit 的悬空任务（[@balloob] - [#88289]）
+- 清理记录器中的过时代码（[@bdraco] - [#88275]）
+- 修复 sense 设置期间 DNS 解析失败的处理（[@bdraco] - [#88279]）
+- 修复 elkm1 的悬空任务（[@balloob] - [#88286]）
+- 修复 homeassistant 集成的悬空任务（[@balloob] - [#88288]）
+- 修复 google 的悬空任务（[@balloob] - [#88287]）
+- 将 ha-ffmpeg 升级到 3.1.0（[@bdraco] - [#88304]）
+- 修复 sleepiq 测试使其不联系 API（[@emontnemery] - [#88315]）
+- 调整配置流程脚手架中的 async_setup_entry（[@epenet] - [#88319]）
+- 修复 atmospheric_pressure 的错误条件（[@epenet] - [#88320]）
+- 修复记录器平台测试（[@emontnemery] - [#88330]）
+- 修复 wiz 的悬空任务（[@balloob] - [#88301]）
+- 为集成测试添加类型提示（第 24 部分）（[@epenet] - [#88307]）
+- 为集成测试添加类型提示（第 23 部分）（[@epenet] - [#88235]）
+- 修复 roon 的悬空任务（[@balloob] - [#88291]）
+- 将 xiaomi-ble 升级到 0.16.4（[@Ernst79] - [#88333]）
+- 为集成测试添加类型提示（第 25 部分）（[@epenet] - [#88308]）
+- 为 Airversa Homekit 空气净化器添加更多特征（[@dcmeglio] - [#85660]）
+- 修复 cast 的悬空任务（[@balloob] - [#88285]）
+- 为集成测试添加类型提示（第 18 部分）（[@epenet] - [#88174]）
+- 为集成测试添加类型提示（recorder）（[@epenet] - [#88313]）
+- 为集成测试添加类型提示（zha）（[@epenet] - [#88309]）
+- 检测电池供电的 Sonos 设备何时被关闭（[@jjlawren] - [#87606]）
+- 调整测试中的 json 导入（[@epenet] - [#88248]）
+- 清理 august 二进制传感器（[@bdraco] - [#88332]）
+- 从 tplink_omada 开关中移除 self.hass 的条件测试（[@emontnemery] - [#88325]）
+- 使引发 SQLAlchemy 警告的测试失败（[@emontnemery] - [#88327]）
+- 为配置条目添加后台任务（[@balloob] - [#88335]）
+- 将 pyfido 更新到 2.1.2（[@frenck] - [#88343]）
+- 修复 crownstone 的悬空任务（[@balloob] - [#88292]）
+- 修复 mysensors 的悬空任务（[@balloob] - [#88290]）
+- 修复 insteon 的悬空任务（[@balloob] - [#88293]）
+- 修复 smart_meter_texas 的悬空任务（[@balloob] - [#88297]）
+- 修复 sense 的悬空任务（[@balloob] - [#88296]）
+- 修复 plum_lightpad 的悬空任务（[@balloob] - [#88295]）
+- 修复 squeezebox 的悬空任务（[@balloob] - [#88299]）
+- 修复 livisi 的悬空任务（[@balloob] - [#88294]）
+- 修复 bluetooth_le_tracker 的悬空任务（[@balloob] - [#88284]）
+- 当底层设备消失时取消发现（[@bdraco] - [#88340]）
+- 仅在 Assist 默认代理中公开默认的云端域（[@synesthesiam] - [#88274]）
+- 添加对快照测试的支持（[@frenck] - [#88323]）
+- 如果没有目标组则不尝试运行数据库任务（[@ludeeus] - [#88352]）
+- 为 Ruff lint 任务使用 ubuntu-20.04（[@ludeeus] - [#88355]）
+- 在 WLED 中保持对任务的强引用（[@frenck] - [#88257]）
+- 更改核心返回码处理（[@modrisb] - [#88326]）
+- 启用 Ruff B007（[@frenck] - [#88356]）
+- 修复 util.timeout 的悬空任务（[@balloob] - [#88366]）
+- 同步 pytest 任务需要 [ci]（[@cdce8p] - [#88363]）
+- 确保 doorbird 始终优先使用内部 URL（[@bdraco] - [#88369]）
+- 将 mypy 更新到 1.0.1（[@cdce8p] - [#88361]）
+- 让记录器平台属性排除功能感知集成（[@bdraco] - [#88357]）
+- 在 arcam_fmj 中使用新的后台任务（[@elupus] - [#88351]）
+- 加快历史数据的格式化速度（[@bdraco] - [#88230]）
+- 允许用户 FKB 配置流程优先（[@mheath] - [#88281]）
+- 处理 Yale Access Bluetooth 首次连接后的密钥变更（[@bdraco] - [#88282]）
+- 改进 LiteJet 可用属性的代码质量/测试（[@joncar] - [#86683]）
+- 将体重传感器的状态类从 total 改为 measurement（[@emontnemery] - [#88314]）
+- 将 devolo_plc_api 升级到 1.2.0（[@Shutgun] - [#88348]）
+- 修复 goodwe text(enum) 传感器的设备类（[@mletenay] - [#87914]）
+- 使用 entity_sources 在记录器平台中确定集成（[@emontnemery] - [#88382]）
+- 启用 Ruff B014（[@frenck] - [#88377]）
+- 修复快照测试中 repr 值为 0 的 IntFlags（[@frenck] - [#88379]）
+- 为集成测试添加类型提示（zwave_js）（[@epenet] - [#88311]）
+- Insteon 场景（[@teharris1] - [#87803]）
+- 更新 sqlalchemy with_variant 的使用（[@emontnemery] - [#88395]）
+- 移除 sqlachemy_utils 变通方案（[@emontnemery] - [#88393]）
+- 仅构建一次记录器 SupportedDialect 枚举（[@bdraco] - [#88402]）
+- 使用单个会话编译统计信息（[@bdraco] - [#88405]）
+- 启用 Ruff RUF006；对 asyncio.create_task 返回值保持硬引用（[@frenck] - [#88216]）
+- 将 python-kasa 更新到 0.5.1（[@rytilahti] - [#88416]）
+- 将 rokuecp 更新到 0.17.1（[@ctalkington] - [#88425]）
+- 更新 keymitt 依赖（[@spycle] - [#88430]）
+- 调整记录器 LRU 缓存以与实体数量保持一致（[@bdraco] - [#88350]）
+- 将 uchardet-dev 添加到 Wheels 构建依赖中（[@frenck] - [#88449]）
+- 将 pipdeptree 更新到 2.5.0（[@frenck] - [#88390]）
+- 将 motionblinds 升级到 0.6.17（[@starkillerOG] - [#88450]）
+- 清理 mypy 忽略列表功能（[@KapJI] - [#88451]）
+- 使记录器 LRU 调整线程安全（[@bdraco] - [#88443]）
+- 重构 Elgato 测试（[@frenck] - [#88376]）
+- 修复统计数据库架构中错误的 created 和 created_ts 列（[@bdraco] - [#88462]）
+- 修复最近状态查询在 group by 时未使用索引的问题（[@bdraco] - [#88461]）
+- 修复 statistics_at_time 查询未使用索引的问题（[@bdraco] - [#88460]）
+- 修复在 Postgresql 中使用 MariaDB 慢速范围选择变通方案的问题（[@bdraco] - [#88459]）
+- 重构 EnergyZero 测试（[@frenck] - [#88458]）
+- 重构 Whois 测试（[@frenck] - [#88456]）
+- 清理 LaMetric 测试中测试 fixture 的使用（[@frenck] - [#88453]）
+- 在启动时加载待处理的状态属性和事件数据 ID（[@bdraco] - [#88444]）
+- 改进 conversation 的类型（[@cdce8p] - [#88440]）
+- 禁用 vulcan（[@balloob] - [#88466]）
+- 修复 Vulcan 破坏 CI 的问题（[@balloob] - [#88469]）
+- 添加缺失的设备类触发器（[@epenet] - [#88316]）
+- 将连接方法移入任务中（[@janiversen] - [#88452]）
+- 移除 vlc_telnet 的音频内容限制（[@alanedwardes] - [#86821]）
+- 为 APC UPS Daemon 集成添加更多测试（[@yuxincs] - [#85967]）
+- ESPHome：为当前温度精度添加额外字段（[@jesserockz] - [#88464]）
+- 将 lupupy 升级到 0.3.0（[@majuss] - [#88473]）
+- 为核心测试添加类型提示（[@epenet] - [#88478]）
+- 为集成测试添加类型提示（[@epenet] - [#88476]）
+- 将 zeversolar 升级到 0.3.1（[@kvanzuijlen] - [#88386]）
+- 清理 WLED 测试（[@frenck] - [#88480]）
+- 将 CI 运行器更新到 ubuntu-22.04（[@cdce8p] - [#88420]）
+- 在 unifiprotect 中排除 event_id 和 event_score 不被记录（[@bdraco] - [#88387]）
+- 直接从配置/选项流程上传 KNX 密钥文件（[@farmio] - [#88097]）
+- 确保新的 MariaDB/MySQL 表使用 InnoDB 引擎创建（[@bdraco] - [#88468]）
+- 允许在测试中参数化 YAML 配置（[@jbouwh] - [#87981]）
+- 在 Shelly 传感器平台中使用 `suggested_display_precision` 而不是四舍五入（[@bieniu] - [#87084]）
+- 为语言变体（en-us 等）加载自定义句子（[@synesthesiam] - [#88498]）
+- 当列表已完整时避免向记录器平台请求 list_statistic_ids（[@bdraco] - [#88495]）
+- 更新 Homekit VOC 映射（[@emanuelst] - [#87663]）
+- 支持 in state 条件的模板化（[@emontnemery] - [#88411]）
+- 提高 websocket_api 分发的性能（[@bdraco] - [#88496]）
+- 允许为数据条目提交按钮进行翻译（[@bramkragten] - [#88499]）
+- 为微分传感器添加 `state_class = MEASUREMENT`（[@carlos-sarmiento] - [#88408]）
+- 从 unifiprotect 中移除先前已弃用的检测到的物体（[@bdraco] - [#85656]）
+- 反转 trigger._PLATFORM_ALIASES（[@emontnemery] - [#88503]）
+- 仅当在配置条目中设置时才对 `met` 海拔进行单位转换（[@chrisx8] - [#88491]）
+- 增加 hue.activate_scene 服务中 transition 参数的最大值（[@vedard] - [#88414]）
+- 将 Axis 升级到 v47（捕获残留任务）（[@Kane610] - [#88508]）
+- 将 pySwitchbot 升级到 0.37.3（[@bdraco] - [#88512]）
+- 将 yalexs-ble 升级到 2.0.2（[@bdraco] - [#88513]）
+- 默认禁用 ScreenLogic 中设置为"不显示"的回路（[@dieselrabbit] - [#88518]）
+- 将 pydeconz 升级到 v108（捕获残留任务）（[@Kane610] - [#88510]）
+- 支持 Ecobee 空调辅助加热的开启/关闭（[@Lash-L] - [#86100]）
+- 将 zwave-js-server-python 升级到 0.46.0（[@raman325] - [#88520]）
+- 将 goodwe 数据更新协调器提取到单独的模块中（[@mletenay] - [#88396]）
+- 默认让 `hass_config` 包含空配置（[@jbouwh] - [#88515]）
+- 为集成测试添加类型提示（第 2 部分）（[@epenet] - [#88493]）
+- 为核心测试添加类型提示（第 2 部分）（[@epenet] - [#88492]）
+- 将 pyairnow 升级到 1.2.1（[@asymworks] - [#88516]）
+- 移除 tibber 月度费用的状态类（[@MartinHjelmare] - [#88542]）
+- 提高 pjlink 的可靠性（[@JorgenEvens] - [#80745]）
+- 当存在 Thread 边界路由器时激活 Thread 集成（[@Jc2k] - [#88551]）
+- 将 actions/cache 更新到 3.2.6（[@cdce8p] - [#88537]）
+- 添加 esphome 空调安静风扇模式（[@MichaelMure] - [#74303]）
+- 将 nextdns 升级到 1.3.0 版本（[@bieniu] - [#88555]）
+- 为 tplink 色温使用设备原生的开尔文值（[@rytilahti] - [#85646]）
+- 添加 WS 命令 config/entity_registry/list_for_display（[@emontnemery] - [#87787]）
+- 在记录器历史中仅构建一次 field_map（[@bdraco] - [#88529]）
+- 恢复 vulcan 集成（[@bdraco] - [#88556]）
+- 为灯光记录器平台添加缺失的开尔文属性（[@bdraco] - [#88561]）
+- 将 pyRFXtrx 升级到 0.30.1（[@rhpijnacker] - [#88538]）
+- 移除已弃用的 MQTT 订阅回调支持（[@jbouwh] - [#88543]）
+- 更新实体注册表快照序列化器（[@frenck] - [#88566]）
+- 修复未能排除 EVENT_HOMEASSISTANT_FINAL_WRITE 的日志簿测试（[@bdraco] - [#88568]）
+- 将 faust-cchardet 限制为第一个能成功构建 wheel 的版本（[@bdraco] - [#88563]）
+- 将 hatasmota 升级到 0.6.4（[@emontnemery] - [#88565]）
+- 修复测试之间出现的杂散打印（[@emontnemery] - [#88570]）
+- 将 `nettigo-air-monitor` 升级到 2.1.0 版本（[@bieniu] - [#88569]）
+- 将 sqlalchemy 升级到 2.0.4（[@bdraco] - [#88574]）
+- 将 shell_command 切换为使用 async_timeout 而不是 asyncio.wait_for（[@bdraco] - [#88573]）
+- 将 fire_coroutine_threadsafe 替换为 asyncio.run_coroutine_threadsafe（[@bdraco] - [#88572]）
+- 更新 async_matching_config_entries 以使用 async_get_integrations（[@bdraco] - [#88527]）
+- 加快加载非英语语言翻译的速度（[@bdraco] - [#88553]）
+- 更新 homekit 以使用 async_get_integrations（[@bdraco] - [#88550]）
+- 在 util/json 中添加带类型的辅助元素并改进类型提示（[@epenet] - [#88534]）
+- 为 met 添加选项流程（[@chrisx8] - [#88525]）
+- 清理 tradfri 导入流程（[@MartinHjelmare] - [#88588]）
+- 改进触发器平台的类型（[@emontnemery] - [#88511]）
+- 改进 zwave_js 触发器中的类型提示（[@epenet] - [#88597]）
+- 在 tellduslive 中使用 load_json_object（[@epenet] - [#88591]）
+- 在 nanoleaf 中使用 load_json_object（[@epenet] - [#88592]）
+- 在 ps4 中使用 load_json_object（[@epenet] - [#88590]）
+- 在 matrix 中使用 load_json_object（[@epenet] - [#88587]）
+- 改进 homeassistant 触发器中的类型提示（[@epenet] - [#88596]）
+- 在 html5 中使用 load_json_object（[@epenet] - [#88586]）
+- 在 ecobee 中使用 load_json_object（[@epenet] - [#88584]）
+- 升级 Insteon 依赖（[@teharris1] - [#88514]）
+- 为 ZHA 添加小米欧版插座的"消费者已连接"二进制传感器（[@TheJulianJES] - [#88194]）
+- 添加关于海拔单位说明的注释（[@emontnemery] - [#88489]）
+- 修复获取日历事件时的 500 错误（[@albinmedoc] - [#88276]）
+- 修复 cover 模板：忽略乐观模式（[@ylemoigne] - [#87925]）
+- 添加 Reolink 更新实体（[@starkillerOG] - [#87865]）
+- 升级 intents 包版本；hassil==1.0.5；home-assistant-intents==2023.2.22（[@synesthesiam] - [#88605]）
+- 将 reolink-aio 升级到 0.5.0（[@starkillerOG] - [#88594]）
+- 将 `hass_config_yaml` fixture 的默认值设置为 ""（[@jbouwh] - [#88608]）
+- 为 Thread 网络添加诊断报告（[@Jc2k] - [#88541]）
+- 添加新的 zwave_js WS 命令以从二维码解析 DSK（[@raman325] - [#87237]）
+- 更新 zwave_js FirmwareUploadView 以支持控制器更新（[@raman325] - [#87239]）
+- 为 zwave_js/add_node WS 命令添加 dsk 选项（[@raman325] - [#87823]）
+- 始终在 `config/entity_registry/list_for_display` 中包含 platform（[@emontnemery] - [#88601]）
+- 将 Freebox 升级到 1.1.0（[@Quentame] - [#88609]）
+- 为 `zwave_js/subscribe_firmware_update_status` 添加控制器支持（[@raman325] - [#87348]）
+- 将前端更新到 20230222.0（[@bramkragten] - [#88615]）
+- 为 LiteJet 添加设备（[@joncar] - [#88406]）
+- 将 Météo-France 升级到 1.2.0（[@Quentame] - [#88617]）
+- 将 python-matter-server 升级到 3.0.0（[@marcelveldt] - [#88607]）
+- 将 ZHA quirks 升级到 0.0.93（[@dmulcahey] - [#88621]）
+- 将 brother 升级到 2.2.0（[@bieniu] - [#88618]）
+- 修复包含不安全字符的 HomeKit 来源的处理（[@bdraco] - [#88280]）
+- 在连接 TCP 协调器时禁用 ZHA bellows UART 线程（[@puddly] - [#88202]）
+- 在 zwave_js FirmwareUploadView 中添加对固件目标的支持（[@raman325] - [#88523]）
+- 将 python-otbr-api 升级到 1.0.4（[@emontnemery] - [#88613]）
+- 为 OTBR 添加错误检查（[@balloob] - [#88620]）
+- 将 reolink-aio 升级到 0.5.1 并检查是否支持更新（[@starkillerOG] - [#88641]）
+- 修复 Yale Access Bluetooth 首次设置期间未捕获的异常（[@bdraco] - [#88642]）
+- 修复本地日历中由固定 UTC 偏移量创建的事件的问题（[@allenporter] - [#88650]）
+- 在 openuv 中添加缺失的 async_setup_entry mock（[@epenet] - [#88661]）
+- 修复 Matter 中对桥接（Bridge(d)）和组合设备的支持（[@marcelveldt] - [#88662]）
+- 将前端更新到 20230223.0（[@bramkragten] - [#88677]）
+- 将 Yellow 内部无线电和多 PAN 附加组件命名为 ZHA 串口（[@puddly] - [#88208]）
+- 将 mopeka_iot_ble 升级到 0.4.1（[@bdraco] - [#88680]）
+- 复制匹配的状态，以便可以使用翻译后的状态名称（[@synesthesiam] - [#88683]）
+- 将 aioesphomeapi 升级到 13.4.1（[@bdraco] - [#88703]）
+- 修复现有数据存在重复项时迁移失败的问题（[@bdraco] - [#88712]）
+- 修复 purpleapi 测试中的超时问题（[@bdraco] - [#88715]）
+- 减少将 JSON 数据保存到 postgresql 的开销（[@bdraco] - [#88717]）
+- 将前端更新到 20230224.0（[@bramkragten] - [#88721]）
+- 修复 matter 灯光颜色能力位图（[@ArturoGuerra] - [#88693]）
+- 更新 aioqsw v0.3.2（[@Noltari] - [#88695]）
+- 修复 recorder 中 total_increasing 重置时的日志消息（[@avee87] - [#88710]）
+- 将 total_connect_client 升级到 v2023.2（[@austinmroczek] - [#88729]）
+- 为 Honeywell 添加缺失的重新认证字符串（[@mkmer] - [#88733]）
+- 记录阻塞关闭阶段的 futures（[@bdraco] - [#88736]）
+- 将 hass.async_stop 设为未跟踪的任务（[@bdraco] - [#88738]）
+- 防止在停止时创建新的发现流程（[@bdraco] - [#88743]）
+- 从 zha 中移除 homeassistant_hardware after 依赖（[@ludeeus] - [#88751]）
+- 恢复之前仅在关闭时等待新任务的行为（[@bdraco] - [#88740]）
+- 修复在 py3.11 上检查包是否已安装的问题（[@bdraco] - [#88768]）
+- 将 nibe 库更新到 2.0.0（[@elupus] - [#88769]）
+- 检查循环依赖（[@balloob] - [#88778]）
+- 简化 reolink 更新的 unique_id（[@starkillerOG] - [#88794]）
+- reolink 固件检查失败时不阻塞（[@starkillerOG] - [#88797]）
+- 将 yalexs-ble 升级到 2.0.4（[@bdraco] - [#88798]）
+- 修复 unifiprotect 在关闭时运行发现的问题（[@bdraco] - [#88802]）
+- 修复锁服务未移除实体字段的问题（[@bdraco] - [#88805]）
+- 修复 flux_led 在关闭时运行发现的问题（[@bdraco] - [#88817]）
+- 防止集成在关闭开始后重试设置（[@bdraco] - [#88818]）
+- 避免在 Home Assistant 停止时启动蓝牙轮询（[@bdraco] - [#88819]）
+- 修正 Plugwise gas_consumed_interval 传感器（[@bouwew] - [#87449]）
+- 在设置组件时捕获 CancelledError（[@emontnemery] - [#88635]）
+- 将 aiosomecomfort 升级到 0.0.10（[@mkmer] - [#88766]）
+- 将 caldav 升级到 1.1.3（[@stickpin] - [#88681]）
+- 将 caldav 升级到 1.2.0（[@stickpin] - [#88791]）
+- 升级 ZHA 依赖（[@puddly] - [#88799]）
+- 将 env_canada 升级到 0.5.29（[@michaeldavie] - [#88821]）
+- 修复传感器单位转换错误（[@emontnemery] - [#88825]）
+- 添加 Thread 用户流程（[@emontnemery] - [#88842]）
+- 将 odp-amsterdam 升级到 v5.1.0（[@klaasnicolaas] - [#88847]）
+- 将前端更新到 20230227.0（[@piitaya] - [#88857]）
+- 将 xknx 更新到 2.6.0（[@farmio] - [#88864]）
+- 为 Thread zeroconf 流程添加确认步骤（[@emontnemery] - [#88869]）
+- 添加用于创建 Thread 网络的 WS API（[@emontnemery] - [#88830]）
+- 如果 Thread 网络不安全则创建修复问题（[@emontnemery] - [#88888]）
+- 在配置 OTBR 期间仅允许信道 15（[@emontnemery] - [#88874]）
+- 为 HELTUN 添加虚拟集成（[@b-uwe] - [#88892]）
+- 修复 Hue 中非设备绑定资源的移除（[@marcelveldt] - [#88897]）
+- 修复 OTBR 配置流程中止的字符串（[@bramkragten] - [#88902]）
+- 不为 Hue 分区创建区域（[@marcelveldt] - [#88904]）
+- 将 aiohue 库升级到 4.6.2 版本（[@marcelveldt] - [#88907]）
+- 出错时重置模板窗帘的状态（[@emontnemery] - [#88915]）
+- 对中间件过滤器的小改进（[@frenck] - [#88921]）
+- 修复 Dormakaba dKey 二进制传感器（[@emontnemery] - [#88922]）
+- 为 API 令牌引入 UUID 配置选项（[@VolkerStolz] - [#88765]）
+- 将 py-dormakaba-dkey 升级到 1.0.3（[@emontnemery] - [#88924]）
+- 将 pyinsteon 升级到 1.3.3（[@teharris1] - [#88925]）
+- 将 auroranoaa 升级到 0.0.3（[@djtimca] - [#88927]）
+- 更新 Tado services.yaml 默认值（[@PatrickGlesner] - [#88929]）
+- 更新意图句子包（[@synesthesiam] - [#88933]）
+- 修复 Google Assistant 温度属性（[@FredericGuardia] - [#85921]）
+- 修复 geniushub 供暖 hvac 动作（[@RogerSelwyn] - [#87531]）
+- 修复 todoist 按标签过滤自定义项目（[@boralyl] - [#87904]）
+- Motion Blinds DHCP 限制（[@starkillerOG] - [#88919]）
+- 回退"为导数传感器添加 `state_class = MEASUREMENT`（#88408）"（[@emontnemery] - [#88952]）
+- 将 Aiosomecomfort 升级到 0.0.11（[@mkmer] - [#88970]）
+- 将前端更新到 20230301.0（[@bramkragten] - [#88975]）
+- 添加带空格的 Home Assistant 作为品牌（[@agners] - [#88976]）
 
 [#74303]: https://github.com/home-assistant/core/pull/74303
 [#79434]: https://github.com/home-assistant/core/pull/79434

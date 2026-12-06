@@ -1,62 +1,62 @@
 ---
-description: Instructions on how to use a UniFi AP as a device tracker.
+description: 有关如何使用 UniFi AP 作为设备追踪器的说明。
 ha_release: 0.59
 ha_domain: unifi_direct
 related:
   - docs: /integrations/device_tracker/
-    title: Device tracker
+    title: 设备追踪器
 ---
 
-This {% term integration %} allows you to detect presence by looking at devices connected to a [UniFi AP](https://www.ui.com/products/#unifi). This device tracker differs from [Ubiquiti UniFi](/integrations/unifi) because it doesn't require the UniFi Network application.
+此 {% term integration %} 允许您通过查看连接到 [UniFi AP](https://www.ui.com/products/#unifi) 的设备来检测是否在家。此设备追踪器与 [Ubiquiti UniFi](/integrations/unifi) 不同，因为它不需要 UniFi Network 应用程序。
 
-## Prerequisites
+## 前提条件
 
-To set up the integration, you need the following:
+要设置此集成，您需要以下内容：
 
-- The IP address of your UniFi AP.
-- The SSH device username and password. You can set this in the UniFi Network application under **Device Updates and Settings** > **Device SSH Settings**.
+- 您的 UniFi AP 的 IP 地址。
+- SSH 设备用户名和密码。您可以在 UniFi Network 应用程序中的 **Device Updates and Settings** > **Device SSH Settings** 下进行设置。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address of your UniFi AP."
+  description: "您的 UniFi AP 的 IP 地址。"
 Username:
-  description: "The SSH device username."
+  description: "SSH 设备用户名。"
 Password:
-  description: "The SSH device password."
+  description: "SSH 设备密码。"
 Port:
-  description: "The SSH port of your UniFi AP (default: 22)."
+  description: "您的 UniFi AP 的 SSH 端口（默认：22）。"
 {% endconfiguration_basic %}
 
-## Migrating from YAML configuration
+## 从 YAML 配置迁移
 
-If you previously configured the integration through `configuration.yaml`:
+如果您之前通过 `configuration.yaml` 配置了此集成：
 
-1. Set up the integration through the UI to provide your credentials.
-2. Remove the `unifi_direct` entry under `device_tracker:` from your `configuration.yaml` file.
-3. Restart Home Assistant.
+1. 通过 UI 设置集成以提供您的凭据。
+2. 从您的 `configuration.yaml` 文件中删除 `device_tracker:` 下的 `unifi_direct` 条目。
+3. 重启 Home Assistant。
 
-A repair issue in {% my integrations title="**Settings** > **Devices & services**" %} will guide you through the same steps.
+{% my integrations title="**Settings** > **Devices & services**" %} 中的修复问题将引导您完成相同的步骤。
 
-## Supported functionality
+## 支持的功能
 
-The integration creates a {% term "device tracker" %} entity for each device known to your UniFi AP.
-You can use these entities to track the presence of people in your home. For more information on how to assign tracked devices to people, see the [device tracker integration page](/integrations/device_tracker/).
+此集成会为您的 UniFi AP 已知的每台设备创建一个 {% term "device tracker" %} 实体（entity）。
+您可以使用这些实体来追踪家中人员的在家状态。有关如何将追踪的设备分配给人员的更多信息，请参阅[设备追踪器集成页面](/integrations/device_tracker/)。
 
-## Data updates
+## 数据更新
 
-Home Assistant {% term polling polls %} your UniFi AP every 30 seconds to retrieve the list of connected devices and update their connection status.
+Home Assistant 每 30 秒 {% term polling polls %} 一次您的 UniFi AP，以获取已连接设备的列表并更新它们的连接状态。
 
-## Troubleshooting
+## 故障排除
 
-If the setup fails or the integration stops working, check the following:
+如果设置失败或集成停止工作，请检查以下内容：
 
-- Make sure the IP address of your UniFi AP is correct and reachable from Home Assistant.
-- Make sure the SSH device username and password are correct. The integration signs in to your UniFi AP over SSH to read the list of connected devices, so it needs valid credentials.
+- 确保您的 UniFi AP 的 IP 地址正确，并且可以从 Home Assistant 访问。
+- 确保 SSH 设备用户名和密码正确。此集成通过 SSH 登录到您的 UniFi AP 以读取已连接设备的列表，因此需要有效的凭据。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

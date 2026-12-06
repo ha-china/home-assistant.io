@@ -1,91 +1,91 @@
 ---
-description: Instructions for connecting Victron Energy GX devices to Home Assistant using MQTT
+description: 使用 MQTT 将 Victron Energy GX 设备连接到 Home Assistant 的说明
 ha_release: '2026.5'
 ha_domain: victron_gx
 related:
   - url: https://www.victronenergy.com/communication-centres/cerbo-gx
-    title: Cerbo GX communication centre
+    title: Cerbo GX 通信中心
   - url: https://github.com/tomer-w/victron_mqtt
-    title: Victron MQTT Python library
+    title: Victron MQTT Python 库
   - url: https://tomer-w.github.io/victron_mqtt/
-    title: Supported entities documentation
+    title: 支持的实体文档
 ---
 
-The **Victron GX Integration** integration connects to [Victron Energy](https://www.victronenergy.com/) GX devices using MQTT, providing real-time monitoring and control of your Victron system, including inverters, solar chargers, battery systems, grid meters, and <abbr title="electric vehicle">EV</abbr> chargers.
+**Victron GX 集成**通过 MQTT 连接到 [Victron Energy](https://www.victronenergy.com/) GX 设备，为您的 Victron 系统提供实时监控和控制，包括逆变器、太阳能充电器、电池系统、电网电表和 <abbr title="electric vehicle">EV</abbr>（电动汽车）充电器。
 
-## Supported devices
+## 支持的设备
 
-This integration supports Victron Energy devices that run Venus OS and have MQTT enabled, including:
+此集成支持运行 Venus OS 并启用了 MQTT 的 Victron Energy 设备，包括：
 
 - Cerbo GX
 - Venus GX
 - Color Control GX
-- MultiPlus inverters
-- Quattro inverters
-- Solar charge controllers
-- Battery monitors
-- <abbr title="electric vehicle">EV</abbr> charging stations
+- MultiPlus 逆变器
+- Quattro 逆变器
+- 太阳能充电控制器
+- 电池监视器
+- <abbr title="electric vehicle">EV</abbr>（电动汽车）充电站
 
-## Prerequisites
+## 前提条件
 
-- A Victron Energy GX device running Venus OS with MQTT enabled.
-- Network connectivity between your Home Assistant instance and the Victron device.
-- For secured installations without token pairing support: the MQTT password you configured on your Victron device.
+- 一台运行 Venus OS 并启用了 MQTT 的 Victron Energy GX 设备。
+- 您的 Home Assistant 实例与 Victron 设备之间的网络连接。
+- 对于不支持令牌配对的安全安装：您在 Victron 设备上配置的 MQTT 密码。
 
 {% include integrations/config_flow.md %}
 
-When Home Assistant discovers your Victron GX device, it first tries to connect using TLS on port `8883`. If TLS is unavailable, it tries an unencrypted connection on port `1883`.
+当 Home Assistant 发现您的 Victron GX 设备时，它首先尝试通过端口 `8883` 使用 TLS 连接。如果 TLS 不可用，它会尝试通过端口 `1883` 进行未加密连接。
 
-If authentication is required and your device supports MQTT token pairing, Home Assistant prompts you to enable pairing mode:
+如果需要身份验证且您的设备支持 MQTT 令牌配对，Home Assistant 会提示您启用配对模式：
 
-1. Enable pairing mode using one of these methods:
-  - On the GX device, go to **Settings** > **Integrations** > **MQTT Devices** > **Pairing mode**.
-  - On a GX device without a built-in screen, quickly press the built-in button twice.
-2. In Home Assistant, select **Submit** within 120 seconds.
+1. 使用以下任一方法启用配对模式：
+  - 在 GX 设备上，前往 **Settings**（设置）> **Integrations**（集成）> **MQTT Devices**（MQTT 设备）> **Pairing mode**（配对模式）。
+  - 在没有内置屏幕的 GX 设备上，快速按两次内置按钮。
+2. 在 Home Assistant 中，于 120 秒内选择 **Submit**（提交）。
 
-Home Assistant requests and stores the token credentials automatically. If your device does not support token pairing, enter the password configured on the GX device when prompted.
+Home Assistant 会自动请求并存储令牌凭据。如果您的设备不支持令牌配对，请在提示时输入在 GX 设备上配置的密码。
 
-When setting up the integration manually, you need to provide connection details based on your Victron device's security profile.
+手动设置集成时，您需要根据 Victron 设备的安全配置文件提供连接详细信息。
 
-On the Victron device, go to **Settings** > **General** and check the **Local Network Security Profile** setting. This can be **Unsecured**, **Weak**, or **Secured**. If set to **Weak** or **Secured**, you must have specified a password when configuring this option.
+在 Victron 设备上，前往 **Settings**（设置）> **General**（常规），检查 **Local Network Security Profile**（本地网络安全配置文件）设置。它可以是 **Unsecured**（不安全）、**Weak**（弱）或 **Secured**（安全）。如果设置为 **Weak** 或 **Secured**，您在配置此选项时必须已指定密码。
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your Victron device. The default is `venus.local`."
+  description: "您的 Victron 设备的主机名或 IP 地址。默认值为 `venus.local`。"
 Port:
-  description: "The MQTT port number. Use `1883` for unsecured connections or `8883` for secured connections."
+  description: "MQTT 端口号。不安全连接使用 `1883`，安全连接使用 `8883`。"
 Username:
-  description: "Leave blank for unsecured and weak/secured profiles. Only use `root` if Venus OS is rooted with SSH access enabled."
+  description: "对于不安全和弱/安全配置文件，请留空。仅当 Venus OS 已 root 且启用了 SSH 访问时才使用 `root`。"
 Password:
-  description: "Leave blank for unsecured profile. Enter the password you defined when setting the security profile to **Weak** or **Secured**."
+  description: "对于不安全配置文件，请留空。如果将安全配置文件设置为 **Weak** 或 **Secured**，请输入您在设置时定义的密码。"
 SSL:
-  description: "Enable for secured connections (port 8883). Disable for unsecured connections (port 1883)."
+  description: "安全连接（端口 8883）请启用。不安全连接（端口 1883）请禁用。"
 {% endconfiguration_basic %}
 
-### Reauthentication
+### 重新身份验证
 
-If your MQTT password changes or the security profile on your Victron device is updated, Home Assistant prompts you to re-authenticate:
+如果您的 MQTT 密码发生更改，或 Victron 设备上的安全配置文件被更新，Home Assistant 会提示您重新进行身份验证：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and find the **Victron GX** integration. It will show a **Re-authenticate** message.
-2. Select the **Reconfigure** button or the **Re-authenticate** prompt.
-3. Enter your updated **Password**.
-4. Select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，找到 **Victron GX** 集成。它会显示 **Re-authenticate**（重新身份验证）消息。
+2. 选择 **Reconfigure**（重新配置）按钮或 **Re-authenticate**（重新身份验证）提示。
+3. 输入您更新后的 **Password**（密码）。
+4. 选择 **Submit**（提交）。
 
-On success, the integration reloads automatically.
+成功后，集成会自动重新加载。
 
-## Data updates
+## 数据更新
 
-Entities are updated only when new values are received from the device. The integration uses an automatic update cadence chosen by metric type.
+实体仅在从设备接收到新值时才会更新。该集成使用根据指标类型自动选择的更新节奏。
 
-## Reduce Recorder storage
+## 减少 Recorder 存储
 
-The [Recorder integration](/integrations/recorder/) stores state changes in the database, so Victron GX entities can generate a lot of history data.
+[Recorder 集成](/integrations/recorder/)将状态变化存储在数据库中，因此 Victron GX 实体可能会生成大量历史数据。
 
-If you do not need every entity, go to {% my integrations title="**Settings** > **Devices & services** > **Integrations**" %}, select **Victron GX**, select **Entities**, and disable the entities you do not use.
+如果您不需要每个实体，请前往 {% my integrations title="**Settings** > **Devices & services** > **Integrations**" %}，选择 **Victron GX**，选择 **Entities**（实体），然后禁用您不使用的实体。
 
-You can also reduce Recorder data growth by excluding specific high-churn Victron GX entities with [Recorder filters](/integrations/recorder/#configure-filter). If you need to keep more data, set Recorder options like [`commit_interval`](/integrations/recorder/#commit_interval) and [`purge_keep_days`](/integrations/recorder/#purge_keep_days) in your {% term "`configuration.yaml`" %} file to fit your setup.
+您还可以通过使用 [Recorder 过滤器](/integrations/recorder/#configure-filter)排除特定的高频变化的 Victron GX 实体来减少 Recorder 数据的增长。如果您需要保留更多数据，可以在 {% term "`configuration.yaml`" %} 文件中设置 Recorder 选项，例如 [`commit_interval`](/integrations/recorder/#commit_interval) 和 [`purge_keep_days`](/integrations/recorder/#purge_keep_days)，以适合您的设置。
 
-For example, to exclude one Victron GX entity from Recorder:
+例如，要将一个 Victron GX 实体从 Recorder 中排除：
 
 ```yaml
 recorder:
@@ -94,98 +94,98 @@ recorder:
       - sensor.victron_venus_system_heartbeat
 ```
 
-## Supported functionality
+## 支持的功能
 
-The integration automatically discovers and creates entities for all supported Victron devices on your system. The exact entities available depend on your specific Victron hardware configuration.
+该集成会自动发现并为系统上所有受支持的 Victron 设备创建实体。可用的具体实体取决于您的特定 Victron 硬件配置。
 
-### Entities
+### 实体
 
-The **Victron GX** integration provides the following types of entities:
+**Victron GX** 集成提供以下类型的实体：
 
-#### Sensors
+#### 传感器
 
-Read-only sensors for monitoring system metrics, such as:
+用于监控系统指标的只读传感器，例如：
 
-- Battery voltage, current, power, temperature, and state of charge
-- Solar panel voltage, current, power, and daily yield
-- Grid voltage, current, power, and energy consumption
-- Inverter input and output power, frequency, and state
-- <abbr title="electric vehicle">EV</abbr> charger status, power, and session energy
+- 电池电压、电流、功率、温度和充电状态
+- 太阳能电池板电压、电流、功率和每日发电量
+- 电网电压、电流、功率和能耗
+- 逆变器输入和输出功率、频率和状态
+- <abbr title="electric vehicle">EV</abbr>（电动汽车）充电器状态、功率和会话能量
 
-#### Binary sensors
+#### 二进制传感器
 
-Status indicators for various system states, such as:
+各种系统状态的状态指示器，例如：
 
-- Alarms and warnings
-- Connection status
-- Relay states
+- 报警和警告
+- 连接状态
+- 继电器状态
 
-#### Numbers
+#### 数字（number）
 
-Adjustable numeric settings for fine-tuning device parameters, such as:
+用于微调设备参数的可调数值设置，例如：
 
-- Battery charge current limits
-- Grid setpoint for <abbr title="Energy Storage System">ESS</abbr>
-- Minimum state of charge limits
-- <abbr title="electric vehicle">EV</abbr> charger current limits
+- 电池充电电流限制
+- <abbr title="Energy Storage System">ESS</abbr>（储能系统）的电网设定点
+- 最低充电状态限制
+- <abbr title="electric vehicle">EV</abbr>（电动汽车）充电器电流限制
 
-#### Selects
+#### 选择（select）
 
-Configurable options for controlling device behavior, such as:
+用于控制设备行为的可配置选项，例如：
 
-- Inverter mode (on, off, charger only, inverter only)
-- Solar charger mode
-- Relay function configuration
-- <abbr title="electric vehicle">EV</abbr> charger charge mode (auto, manual, or scheduled charge)
-- <abbr title="Energy Storage System">ESS</abbr> mode (optimized with or without phase compensation, or external control)
-- <abbr title="Dynamic Energy Storage System">DESS</abbr> mode (auto/VRM, buy, sell, off, or Node-RED)
-- <abbr title="Energy Storage System">ESS</abbr> schedule charge slot days
+- 逆变器模式（开启、关闭、仅充电器、仅逆变器）
+- 太阳能充电器模式
+- 继电器功能配置
+- <abbr title="electric vehicle">EV</abbr>（电动汽车）充电器充电模式（自动、手动或定时充电）
+- <abbr title="Energy Storage System">ESS</abbr>（储能系统）模式（带或不带相位补偿的优化模式，或外部控制）
+- <abbr title="Dynamic Energy Storage System">DESS</abbr>（动态储能系统）模式（auto/VRM、buy、sell、off 或 Node-RED）
+- <abbr title="Energy Storage System">ESS</abbr>（储能系统）定时充电时段日期
 
-#### Device trackers
+#### 设备跟踪器
 
-GPS-equipped Victron devices (such as those with a built-in or connected GPS module) are exposed as device tracker entities, providing:
+配备 GPS 的 Victron 设备（例如带有内置或连接的 GPS 模块的设备）会作为设备跟踪器实体公开，提供：
 
-- Latitude and longitude
-- Altitude, course, and speed (when available)
+- 纬度和经度
+- 海拔、航向和速度（如果可用）
 
-#### Switches
+#### 开关
 
-Toggle controls for enabling or disabling device functions, such as:
+用于启用或禁用设备功能的切换控件，例如：
 
-- <abbr title="electric vehicle">EV</abbr> charger start/stop
-- Generator auto-start and manual start
-- Generator quiet hours and conditional start triggers (<abbr title="state of charge">SoC</abbr>, temperature, voltage)
-- <abbr title="Energy Storage System">ESS</abbr> disable charge and disable feed-in
-- <abbr title="Energy Storage System">ESS</abbr> battery-only critical loads and schedule charge slot enabled
-- Relay states on GX devices, Multi RS, and solar chargers
-- Digital input inversion and switchable output states
-- PV DC overvoltage feed-in
-- VE.Bus PowerAssist, ignore AC input, and grid lost alarm settings
+- <abbr title="electric vehicle">EV</abbr>（电动汽车）充电器启动/停止
+- 发电机自动启动和手动启动
+- 发电机静音时段和条件启动触发器（<abbr title="state of charge">SoC</abbr>（充电状态）、温度、电压）
+- <abbr title="Energy Storage System">ESS</abbr>（储能系统）禁用充电和禁用馈电
+- <abbr title="Energy Storage System">ESS</abbr>（储能系统）仅电池关键负载和定时充电时段启用
+- GX 设备、Multi RS 和太阳能充电器上的继电器状态
+- 数字输入反转和可切换输出状态
+- PV 直流过压馈电
+- VE.Bus PowerAssist、忽略交流输入和电网失电报警设置
 
-#### Times
+#### 时间
 
-Configurable time-of-day settings, such as:
+可配置的每日时间设置，例如：
 
-- <abbr title="Energy Storage System">ESS</abbr> BatteryLife schedule charge start times
+- <abbr title="Energy Storage System">ESS</abbr>（储能系统）BatteryLife 定时充电开始时间
 
-#### Buttons
+#### 按钮
 
-- **Reboot device**
-  - **Description**: Reboots the GX device.
+- **Reboot device**（重启设备）
+  - **描述**：重启 GX 设备。
 
-#### Updates
+#### 更新
 
-The **Venus OS firmware** update entity shows the installed and available firmware versions for your GX device. When an update is available, you can install it from Home Assistant and monitor the installation progress.
+**Venus OS 固件**更新实体显示您的 GX 设备已安装和可用的固件版本。当有可用更新时，您可以从 Home Assistant 安装它并监控安装进度。
 
-## Known limitations
+## 已知限制
 
-- The integration receives updates through MQTT push, and applies an automatic debounce interval chosen by metric type. This means rapidly changing values may appear with a short delay.
+- 该集成通过 MQTT 推送接收更新，并应用根据指标类型自动选择的去抖动间隔。这意味着快速变化的值可能会出现短暂的延迟。
 
-## Examples
+## 示例
 
-### Send a notification when the battery is low
+### 电池电量低时发送通知
 
-You can use this automation to receive a notification when your battery state of charge drops below a certain threshold. Replace `sensor.battery_soc` with your actual battery charge entity.
+您可以使用此自动化在电池充电状态低于某个阈值时接收通知。将 `sensor.battery_soc` 替换为您实际的电池电量实体。
 
 ```yaml
 automation:
@@ -203,82 +203,82 @@ automation:
             {{ states('sensor.battery_soc') }}%.
 ```
 
-## Troubleshooting
+## 故障排除
 
-### Cannot connect
+### 无法连接
 
-#### Symptom: Connection fails during setup
+#### 症状：设置期间连接失败
 
-#### Description
+#### 描述
 
-The integration cannot establish a connection to your Victron device.
+集成无法建立与您的 Victron 设备的连接。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Verify your Victron device is powered on and connected to your network.
-2. Check that the hostname or IP address is correct.
-3. Ensure that MQTT is enabled on your Victron device.
-4. Test connectivity from Home Assistant by opening a terminal and running:
+1. 确认您的 Victron 设备已开机并连接到您的网络。
+2. 检查主机名或 IP 地址是否正确。
+3. 确保您的 Victron 设备上已启用 MQTT。
+4. 通过打开终端并运行以下命令，从 Home Assistant 测试连接性：
 
    ```bash
    nc -zv <VICTRON_IP> <MQTT_PORT>
    ```
 
-   Replace `<VICTRON_IP>` with your device's IP address and `<MQTT_PORT>` with the MQTT port (usually `1883` or `8883`). If you get a timeout or error, there is a network connectivity issue.
+   将 `<VICTRON_IP>` 替换为您设备的 IP 地址，将 `<MQTT_PORT>` 替换为 MQTT 端口（通常为 `1883` 或 `8883`）。如果出现超时或错误，则说明存在网络连接问题。
 
-5. If Venus OS is rooted (SSH access enabled):
-   - Use port `8883`
-   - Enable SSL
-   - Use username `root`
-   - Use the password you defined to protect the instance
+5. 如果 Venus OS 已 root（启用了 SSH 访问）：
+   - 使用端口 `8883`
+   - 启用 SSL
+   - 使用用户名 `root`
+   - 使用您为保护实例而定义的密码
 
-### Authentication failed
+### 身份验证失败
 
-#### Symptom: Authentication error during setup
+#### 症状：设置期间出现身份验证错误
 
-#### Description
+#### 描述
 
-The credentials provided are incorrect.
+提供的凭据不正确。
 
-#### Resolution
+#### 解决方法
 
-1. Double-check the username and password if authentication is enabled.
-2. These are device credentials configured on the Victron device, not <abbr title="Victron Remote Monitoring">VRM</abbr> portal credentials.
-3. Verify the security profile setting on your Victron device under **Settings** > **General** > **Local Network Security Profile**.
+1. 如果启用了身份验证，请仔细检查用户名和密码。
+2. 这些是在 Victron 设备上配置的设备凭据，而不是 <abbr title="Victron Remote Monitoring">VRM</abbr> 门户凭据。
+3. 在您的 Victron 设备上，检查 **Settings**（设置）> **General**（常规）> **Local Network Security Profile**（本地网络安全配置文件）中的安全配置文件设置。
 
-### Token pairing failed
+### 令牌配对失败
 
-#### Symptom: Pairing fails during setup
+#### 症状：设置期间配对失败
 
-#### Description
+#### 描述
 
-Home Assistant cannot request token credentials from the Victron GX device.
+Home Assistant 无法从 Victron GX 设备请求令牌凭据。
 
-#### Resolution
+#### 解决方法
 
-1. Enable pairing mode on the GX device.
-2. Submit the pairing form in Home Assistant within 120 seconds.
-3. If pairing mode expires, enable it again and retry the form.
+1. 在 GX 设备上启用配对模式。
+2. 在 120 秒内在 Home Assistant 中提交配对表单。
+3. 如果配对模式已过期，请重新启用它并重试表单。
 
-### No sensors appear
+### 没有传感器出现
 
-#### Symptom: Integration sets up but no entities are created
+#### 症状：集成已设置但未创建任何实体
 
-#### Description
+#### 描述
 
-The integration cannot discover or create entities from MQTT topics.
+集成无法从 MQTT 主题发现或创建实体。
 
-#### Resolution
+#### 解决方法
 
-1. Verify that MQTT topics are being published by your Victron device.
-2. Check the Home Assistant logs under **Settings** > **System** > **Logs** for any error messages.
-3. Ensure the MQTT service on the Victron device is running and configured correctly.
-4. Try increasing the **Elevated tracing** option in the integration settings for more detailed logging.
+1. 确认您的 Victron 设备正在发布 MQTT 主题。
+2. 在 **Settings**（设置）> **System**（系统）> **Logs**（日志）下检查 Home Assistant 日志，查看是否有任何错误消息。
+3. 确保 Victron 设备上的 MQTT 服务正在运行且配置正确。
+4. 尝试在集成设置中增加 **Elevated tracing**（增强跟踪）选项以获取更详细的日志。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

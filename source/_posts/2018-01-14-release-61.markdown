@@ -1,6 +1,6 @@
 ---
-title: "0.61: Coinbase, Discogs, iGlo, Sochain"
-description: "New crypto currency sensors and other new stuff including backward-incompatible changes."
+title: "0.61：Coinbase、Discogs、iGlo、Sochain"
+description: "新的加密货币传感器以及其他新内容，包括不向后兼容的变更。"
 date: 2018-01-14 18:00:00
 date_formatted: "January 14, 2018"
 author: Fabian Affolter
@@ -13,21 +13,21 @@ og_image: /images/blog/2018-01-0.61/components.png
 
 <a href='/integrations/#version/0.61'><img src='/images/blog/2018-01-0.61/components.png' style='border: 0;box-shadow: none;'></a>
 
-Almost a 100 contributors to this release 🎉  That's what you get when you skip a release. It's a little late but "Happy New Year" and welcome to 0.61 the first release 2018.
+本次发布有近 100 位贡献者 🎉 这就是跳过一个发布周期所带来的成果。虽然有点晚了，但还是要说一声"新年快乐"，欢迎来到 2018 年的第一个版本 0.61。
 
-This release contain some backward-incompatible changes. Please make sure that you check the section below if you are running into trouble.
+本次发布包含一些不向后兼容的变更。如果您遇到了问题，请务必检查下面的相关章节。
 
-## Assistant configs
+## 助手配置
 
-We made a mistake in the foundation of both the Google Assistant and Alexa integrations: they were storing their config inside customize. This is not the right place and we moved them to be under the components itself. See the backward-incompatible changes section on how to migrate.
+我们在 Google Assistant 和 Alexa 集成（integration）的基础部分犯了一个错误：它们将配置存储在 customize 中。这不是正确的位置，我们已将它们移至组件本身之下。有关如何迁移，请参阅不向后兼容的变更章节。
 
-## Hass.io updates
+## Hass.io 更新
 
-[@pvizeli] has made it easier to create and restore snapshots for Hass.io by calling the new services. This way it will be easy to automate the creation of a snapshot at night. The updater has also been fixed and will now report on new versions of Hass.io that are available.
+[@pvizeli] 通过调用新服务，使创建和恢复 Hass.io 快照变得更加容易。这样就可以轻松地在夜间自动创建快照。更新器也已修复，现在会报告可用的 Hass.io 新版本。
 
-## Improved loading speed
+## 提升加载速度
 
-[@amelchio] has made startup of Home Assistant _even_ faster. All service descriptions are now loaded only when needed by the frontend instead of during startup. This did mean that we had to enforce our service convention. We found a few platforms that didn't follow this and they have been updated:
+[@amelchio] 让 Home Assistant 的启动速度变得_更加_快了。所有服务描述现在只在需要时由前端加载，而不是在启动时加载。这意味着我们必须强制执行我们的服务命名约定。我们发现有几个平台没有遵循这一约定，它们已被更新：
 
 ```text
 todoist.new_task -> calendar.todoist_new_task
@@ -41,58 +41,58 @@ broadlink.learn_command_192_168_0_107 -> switch.broadlink_learn_command_192_168_
 broadlink.send_packet_192_168_0_107 -> switch.broadlink_send_packet_192_168_0_107
 ```
 
-## New Platforms
+## 新平台
 
-- Add Discogs Sensor platform ([@thibmaek] - [#10957]) ([sensor.discogs docs]) (new-platform)
-- Greenwave Reality (TCP Connected) Lighting Component ([@dfiel] - [#11282]) ([light.greenwave docs]) (new-platform)
-- Added rainsensor ([@jbarrancos] - [#11023]) ([rainbird docs]) ([sensor.rainbird docs]) ([switch.rainbird docs]) (new-platform)
-- Sochain cryptocurrency sensor ([@Klathmon] - [#11335]) ([sensor.sochain docs]) (new-platform)
-- Support for EcoNet water heaters ([@w1ll1am23] - [#11260]) ([climate.econet docs]) (new-platform)
-- Add deCONZ component ([@Kane610] - [#10321]) ([deconz docs]) ([binary_sensor.deconz docs]) ([light.deconz docs]) ([sensor.deconz docs]) (new-platform)
-- Added new climate component from Daikin ([@rofrantz] - [#10983]) ([climate.daikin docs]) (new-platform)
-- Add Touchline climate platform ([@abondoe] - [#10547]) ([climate.touchline docs]) (new-platform)
-- Add new iGlo component ([@jesserockz] - [#11171]) ([light.iglo docs]) (new-platform)
-- Add Dark Sky weather component ([@DanNixon] - [#11435]) ([weather.darksky docs]) (new-platform)
-- Coinbase.com sensor platform ([@nkgilley] - [#11036]) ([coinbase docs]) ([sensor.coinbase docs]) (new-platform)
+- 添加 Discogs 传感器平台（[@thibmaek] - [#10957]）（[sensor.discogs docs]）（new-platform）
+- Greenwave Reality (TCP Connected) 灯光组件（[@dfiel] - [#11282]）（[light.greenwave docs]）（new-platform）
+- 添加雨量传感器（[@jbarrancos] - [#11023]）（[rainbird docs]）（[sensor.rainbird docs]）（[switch.rainbird docs]）（new-platform）
+- Sochain 加密货币传感器（[@Klathmon] - [#11335]）（[sensor.sochain docs]）（new-platform）
+- 支持 EcoNet 热水器（[@w1ll1am23] - [#11260]）（[climate.econet docs]）（new-platform）
+- 添加 deCONZ 组件（[@Kane610] - [#10321]）（[deconz docs]）（[binary_sensor.deconz docs]）（[light.deconz docs]）（[sensor.deconz docs]）（new-platform）
+- 添加来自大金（Daikin）的新气候组件（[@rofrantz] - [#10983]）（[climate.daikin docs]）（new-platform）
+- 添加 Touchline 气候平台（[@abondoe] - [#10547]）（[climate.touchline docs]）（new-platform）
+- 添加新的 iGlo 组件（[@jesserockz] - [#11171]）（[light.iglo docs]）（new-platform）
+- 添加 Dark Sky 天气组件（[@DanNixon] - [#11435]）（[weather.darksky docs]）（new-platform）
+- Coinbase.com 传感器平台（[@nkgilley] - [#11036]）（[coinbase docs]）（[sensor.coinbase docs]）（new-platform）
 
-## Release 0.61.1 - January 16
+## 0.61.1 版本 - 1 月 16 日
 
-- Fix zha color probe ([@rcloran] - [#11670]) ([zha docs]) ([light.zha docs])
-- Move several local services to their right domain ([@amelchio] - [#11677]) ([calendar.todoist docs]) ([media_player.snapcast docs]) ([media_player.soundtouch docs]) ([switch.broadlink docs]) ([switch.scsgate docs]) (breaking change)
-- Rfxtrx fix ([@danielhiversen] - [#11678]) ([rfxtrx docs]) ([binary_sensor.rfxtrx docs])
-- History order bugfix and opt-in option ([@rwa] - [#11686]) ([history docs])
-- Fix purge with MariaDB / MySQL ([@tinloaf] - [#11713])
+- 修复 zha 颜色探测（[@rcloran] - [#11670]）（[zha docs]）（[light.zha docs]）
+- 将多个本地服务移至其正确的域（[@amelchio] - [#11677]）（[calendar.todoist docs]）（[media_player.snapcast docs]）（[media_player.soundtouch docs]）（[switch.broadlink docs]）（[switch.scsgate docs]）（breaking change）
+- Rfxtrx 修复（[@danielhiversen] - [#11678]）（[rfxtrx docs]）（[binary_sensor.rfxtrx docs]）
+- 历史记录顺序错误修复及可选启用选项（[@rwa] - [#11686]）（[history docs]）
+- 修复使用 MariaDB / MySQL 时的清除功能（[@tinloaf] - [#11713]）
 
-## If you need help...
+## 如果您需要帮助……
 
-...don't hesitate to use our very active [forums](https://community.home-assistant.io/) or join us for a little [chat](https://discord.gg/home-assistant). The release notes have comments enabled but it's preferred if you use the former communication channels. Thanks.
+……请随时使用我们非常活跃的[论坛](https://community.home-assistant.io/)，或加入我们的[聊天室](https://discord.gg/home-assistant)。发布说明已启用评论功能，但更建议您使用上述沟通渠道。谢谢。
 
-## Reporting Issues
+## 报告问题
 
-Experiencing issues introduced by this release? Please report them in our [issue tracker](https://github.com/home-assistant/home-assistant/issues). Make sure to fill in all fields of the issue template.
+遇到了本次发布引入的问题？请在我们的[问题跟踪器](https://github.com/home-assistant/home-assistant/issues)中报告。请务必填写问题模板中的所有字段。
 
 <!--more-->
 
-## Backward-incompatible changes
+## 不向后兼容的变更
 
-- Extend Threshold binary sensor to support ranges. This means that you can now set `up` and `lower`. ([@DanNixon] - [#11110]) ([binary_sensor.threshold docs]) (breaking change)
-- The Steam game platform contains changes:
-  - `game` attribute no longer set in `device_state_attributes` if no game is currently being played as the string "None" is no longer passed if no current game is being played, instead the `game` attribute is not present.
-  - States now use lower snake case.
-  - The "Play" and "Trade" states has been renamed to "looking_to_play" and "looking_to_trade".
-    ([@frwickst] - [#11182]) ([sensor.steam_online docs]) (breaking change)
-- The [`tile`][device_tracker.tile docs] platform now shows only active Tiles by default; to show all Tiles, including expired/inactive ones, `show_inactive` must be `true`. The following state attributes have been removed: `last_seen` and `last_updated`. ([@bachya] - [#11172]) ([device_tracker.tile docs]) (breaking change)
-- The `hidden_string` feature has been removed from the isy994 component. Previously, this allowed entities to be "hidden" in Home Assistant if a configured string was present in an ISY device's name or folder path. This was removed because hiding devices is now done via the customization feature.
-Note however, that this feature was replaced by a new ignore_string config option, which will now cause Home Assistant to completely ignore devices with the matching string so that they will not be imported as a Home Assistant device at all. This can be helpful if you have nodes in the ISY that aren't useful at all in Hass (IR transmitter nodes are a good example.) ([@OverloadUT] - [#11243]) ([isy994 docs]) ([binary_sensor.isy994 docs]) ([cover.isy994 docs]) ([fan.isy994 docs]) ([light.isy994 docs]) ([lock.isy994 docs]) ([sensor.isy994 docs]) ([switch.isy994 docs]) (breaking change)
-- The [`egardia` alarm panel][alarm_control_panel.egardia docs] platform no longer a need the users to run a separate Egardiaserver component. It can now also run on HASS.io. ([@jeroenterheerdt] - [#11344]) ([alarm_control_panel.egardia docs]) (breaking change)
-- The binary sensor platform of the DoorBird integration has been deleted, so remove DoorBird from your `binary_sensor` configuration. Instead, set the `doorbell_events` option of the `doorbird` component to `true`. The `last_visitor` option has been removed from the camera component, as it is now always added as an entity. ([@Klikini] - [#11193]) ([camera.doorbird docs]) (breaking change)
-- The following attributes of the TP-Link switch and light platform have been renamed:
-  - Light: `current_consumption` -> `current_power_w`, `daily_consumption` -> `daily_energy_kwh` and `monthly_consumption` -> `monthly_energy_kwh`
-  - Switch: `current` -> `current_a`, `current_consumption` -> `current_power_w`, `total_consumption` -> `total_energy_kwh` and `daily_consumption` -> `today_energy_kwh` ([@DanNixon] - [#10979]) ([light.tplink docs]) ([switch.tplink docs]) (breaking change)
-- Move IMAP Email Content body to an attribute ([@notoriousbdg] - [#11096]) ([sensor.imap_email_content docs]) (breaking change)
-- Automations which were using `state` that was returning `target_temperature` of the `netatmo` climate platform needs an update. ([@ciotlosm] - [#11345]) ([climate.netatmo docs]) (breaking change)
-- The default availability payloads for the `MQTT` switch platform have changed from "ON" and "OFF" to "online" and "offline" (in order to match the majority of MQTT platforms that already supported availability reporting). ([@DanNixon] - [#11336]) (breaking change)
-- Customizations for how entities are exposed to Alexa are no longer set via `customize`. Instead they are set via the configuration of the cloud component:
+- 扩展 Threshold 二进制传感器以支持范围。这意味着您现在可以设置 `up` 和 `lower`。（[@DanNixon] - [#11110]）（[binary_sensor.threshold docs]）（breaking change）
+- Steam 游戏平台包含以下变更：
+  - 如果当前没有在玩游戏，`device_state_attributes` 中不再设置 `game` 属性，因为当前没有游戏时不再传递字符串 "None"，而是 `game` 属性不存在。
+  - 状态现在使用小写蛇形命名法（lower snake case）。
+  - "Play" 和 "Trade" 状态已重命名为 "looking_to_play" 和 "looking_to_trade"。
+    （[@frwickst] - [#11182]）（[sensor.steam_online docs]）（breaking change）
+- [`tile`][device_tracker.tile docs] 平台现在默认只显示活动的 Tile；要显示所有 Tile（包括过期/非活动的），必须将 `show_inactive` 设置为 `true`。以下状态属性已被移除：`last_seen` 和 `last_updated`。（[@bachya] - [#11172]）（[device_tracker.tile docs]）（breaking change）
+- `hidden_string` 功能已从 isy994 组件中移除。此前，如果配置的字符串出现在 ISY 设备的名称或文件夹路径中，该功能允许实体在 Home Assistant 中被"隐藏"。移除该功能是因为现在通过自定义（customization）功能来隐藏设备。
+  但请注意，该功能已被新的 ignore_string 配置选项所取代，它现在会让 Home Assistant 完全忽略匹配该字符串的设备，使其根本不会被导入为 Home Assistant 设备。如果 ISY 中有些节点在 Hass 中完全没用，这会很有帮助（红外发射器节点就是一个很好的例子。）（[@OverloadUT] - [#11243]）（[isy994 docs]）（[binary_sensor.isy994 docs]）（[cover.isy994 docs]）（[fan.isy994 docs]）（[light.isy994 docs]）（[lock.isy994 docs]）（[sensor.isy994 docs]）（[switch.isy994 docs]）（breaking change）
+- [`egardia` 报警面板][alarm_control_panel.egardia docs] 平台不再需要用户运行单独的 Egardiaserver 组件。它现在也可以在 HASS.io 上运行。（[@jeroenterheerdt] - [#11344]）（[alarm_control_panel.egardia docs]）（breaking change）
+- DoorBird 集成的二进制传感器平台已被删除，因此请从您的 `binary_sensor` 配置中移除 DoorBird。取而代之的是，将 `doorbird` 组件的 `doorbell_events` 选项设置为 `true`。`last_visitor` 选项已从摄像头组件中移除，因为它现在总是作为实体添加。（[@Klikini] - [#11193]）（[camera.doorbird docs]）（breaking change）
+- TP-Link 开关和灯光平台的以下属性已重命名：
+  - 灯光：`current_consumption` -> `current_power_w`、`daily_consumption` -> `daily_energy_kwh` 以及 `monthly_consumption` -> `monthly_energy_kwh`
+  - 开关：`current` -> `current_a`、`current_consumption` -> `current_power_w`、`total_consumption` -> `total_energy_kwh` 以及 `daily_consumption` -> `today_energy_kwh`（[@DanNixon] - [#10979]）（[light.tplink docs]）（[switch.tplink docs]）（breaking change）
+- 将 IMAP Email Content 正文移至属性中（[@notoriousbdg] - [#11096]）（[sensor.imap_email_content docs]）（breaking change）
+- 使用 `state` 返回 `netatmo` 气候平台 `target_temperature` 的自动化需要更新。（[@ciotlosm] - [#11345]）（[climate.netatmo docs]）（breaking change）
+- `MQTT` 开关平台的默认可用性有效载荷已从 "ON" 和 "OFF" 更改为 "online" 和 "offline"（以便与大多数已支持可用性报告的 MQTT 平台保持一致）。（[@DanNixon] - [#11336]）（breaking change）
+- 实体如何暴露给 Alexa 的自定义设置不再通过 `customize` 设置。而是通过 cloud 组件的配置进行设置：
 
     ```yaml
     cloud:
@@ -103,20 +103,20 @@ Note however, that this feature was replaced by a new ignore_string config optio
             description: "Description for Alexa"
             display_categories: "LIGHT"
     ```
-  ([@balloob] - [#11461]) ([cloud docs]) ([alexa.smart_home docs]) (breaking change)
-- The extension of the `alpha_vantage` requires an update of the configuration as now are exchange data available as well. ([@ChristianKuehnel] - [#11427]) ([sensor.alpha_vantage docs]) (breaking change)
-- The `prometheus` component now supports pushing all sensors and fixes wrong metrics. If may require that you update your configuration. ([@michaelkuty] - [#11159]) ([prometheus docs]) (breaking change)
-- Insteon local devices will now use their address as the `entity_id` and `name`. The friendly name can be customized using the [standard customization configuration](/docs/configuration/customizing-devices/). ([@camrun91] - [#11088]) ([insteon_local docs]) ([fan.insteon_local docs]) ([light.insteon_local docs]) ([switch.insteon_local docs]) (breaking change)
-- Google Assistant is no longer configured via `customize` but instead has its configuration under the `google_assistant` entry in your `configuration.yaml`. The attributes will no longer have to be prefixed with `google_assistant_` either.
+  （[@balloob] - [#11461]）（[cloud docs]）（[alexa.smart_home docs]）（breaking change）
+- `alpha_vantage` 的扩展需要更新配置，因为现在也可以使用汇率数据了。（[@ChristianKuehnel] - [#11427]）（[sensor.alpha_vantage docs]）（breaking change）
+- `prometheus` 组件现在支持推送所有传感器并修复了错误的指标。这可能需要您更新配置。（[@michaelkuty] - [#11159]）（[prometheus docs]）（breaking change）
+- Insteon 本地设备现在将使用其地址作为 `entity_id` 和 `name`。可以使用[标准自定义配置](/docs/configuration/customizing-devices/)来自定义友好名称。（[@camrun91] - [#11088]）（[insteon_local docs]）（[fan.insteon_local docs]）（[light.insteon_local docs]）（[switch.insteon_local docs]）（breaking change）
+- Google Assistant 不再通过 `customize` 配置，而是在 `configuration.yaml` 中的 `google_assistant` 条目下进行配置。属性也不再需要以 `google_assistant_` 为前缀。
 
-    | Old option | New option |
+    | 旧选项 | 新选项 |
     | ---------- | ------------ |
     | google_assistant | expose |
     | aliases | aliases |
     | google_assistant_name | name |
     | google_assistant_type | type |
 
-    Before:
+    之前：
 
     ```yaml
     homeassistant:
@@ -131,7 +131,7 @@ Note however, that this feature was replaced by a new ignore_string config optio
     google_assistant:
     ```
 
-    After:
+    之后：
 
     ```yaml
     google_assistant:
@@ -142,9 +142,9 @@ Note however, that this feature was replaced by a new ignore_string config optio
           name: nice lights
           type: light
     ```
-([@balloob] - [#11499]) ([cloud docs]) ([google_assistant docs]) (breaking change)
-- The `climate.set_aux_heat` service is no longer available for the Sensibo climate platform. Now call `climate.turn_on` or `climate.turn_off`. ([@andrey-git] - [#11579]) ([climate.sensibo docs]) (breaking change)
-- Release 0.61.0 introduced a lazy service loading strategy that relied on all components and platforms following our naming convention. After the release we realized that not all services did, which have been addressed by this fix.  This results in certain services changing names:
+（[@balloob] - [#11499]）（[cloud docs]）（[google_assistant docs]）（breaking change）
+- `climate.set_aux_heat` 服务不再适用于 Sensibo 气候平台。现在请调用 `climate.turn_on` 或 `climate.turn_off`。（[@andrey-git] - [#11579]）（[climate.sensibo docs]）（breaking change）
+- 0.61.0 版本引入了惰性服务加载策略，该策略依赖于所有组件和平台都遵循我们的命名约定。发布后我们意识到并非所有服务都遵循了该约定，此修复已解决了该问题。这导致某些服务更改了名称：
 
    ```yaml
    todoist.new_task -> calendar.todoist_new_task
@@ -157,192 +157,192 @@ Note however, that this feature was replaced by a new ignore_string config optio
    broadlink.learn_command_192_168_0_107 -> switch.broadlink_learn_command_192_168_0_107
    broadlink.send_packet_192_168_0_107 -> switch.broadlink_send_packet_192_168_0_107
    ```
-   ([@amelchio] - [#11677]) ([calendar.todoist docs]) ([media_player.snapcast docs]) ([media_player.soundtouch docs]) ([switch.broadlink docs]) ([switch.scsgate docs]) (breaking change)
+   （[@amelchio] - [#11677]）（[calendar.todoist docs]）（[media_player.snapcast docs]）（[media_player.soundtouch docs]）（[switch.broadlink docs]）（[switch.scsgate docs]）（breaking change）
 
 
-## All changes
+## 所有变更
 
-- Try multiple methods of getting data in asuswrt. ([@PeWu] - [#11140]) ([device_tracker.asuswrt docs])
-- Hydroquebec component use now asyncio ([@titilambert] - [#10795])
-- Hive Component Release Two ([@KJonline] - [#11053]) ([hive docs]) ([climate.hive docs]) ([light.hive docs])
-- Add Discogs Sensor platform ([@thibmaek] - [#10957]) ([sensor.discogs docs]) (new-platform)
-- Fix statistics sensor mean and median when only one sample is available. ([@markferry] - [#11180]) ([sensor.statistics docs])
-- Extend Threshold binary sensor to support ranges ([@DanNixon] - [#11110]) ([binary_sensor.threshold docs]) (breaking change)
-- Bump python-miio version ([@djchen] - [#11232]) ([fan.xiaomi_miio docs]) ([light.xiaomi_miio docs]) ([switch.xiaomi_miio docs]) ([vacuum.xiaomi_miio docs])
-- Backup configuration files before overwriting ([@cgarwood] - [#11216])
-- Upgrade to new miflora version 0.2.0 ([@ChristianKuehnel] - [#11250]) ([sensor.miflora docs])
-- Add workaround for running tox on Windows platforms ([@veleek] - [#11188])
-- added myself to become code owner for miflora and plant ([@ChristianKuehnel] - [#11251])
-- Proper Steam game names and small fixes ([@frwickst] - [#11182]) ([sensor.steam_online docs]) (breaking change)
-- Bugfix: 10509 - http is hard coded in plex sensor ([@ryanm101] - [#11072]) ([sensor.plex docs])
-- Adding MotionIP to BinarySensors for HMIP-SMI ([@schnoetz] - [#11268]) ([homematic docs])
-- Revert "Backup configuration files before overwriting" ([@pvizeli] - [#11269])
-- Functinality to save/restore snapshots for monoprice platform ([@etsinko] - [#10296]) ([media_player.monoprice docs])
-- Change manifest path to /states as this is the path / actually sets. ([@andrey-git] - [#11274])
-- Report Sensibo as off when it is off ([@andrey-git] - [#11281]) ([climate.sensibo docs])
-- Added password for GPS logger endpoint ([@foxel] - [#11245]) ([device_tracker.gpslogger docs])
-- Greenwave Reality (TCP Connected) Lighting Component ([@dfiel] - [#11282]) ([light.greenwave docs]) (new-platform)
-- Adds support for disabled Tiles and automatic session renewal ([@bachya] - [#11172]) ([device_tracker.tile docs]) (breaking change)
-- Plex refactor ([@ryanm101] - [#11235]) ([media_player.plex docs])
-- alexa: Add handling for covers ([@philk] - [#11242]) ([alexa.smart_home docs])
-- Added rainsensor ([@jbarrancos] - [#11023]) ([rainbird docs]) ([sensor.rainbird docs]) ([switch.rainbird docs]) (new-platform)
-- Store raw state of RF sensors from alarmdecoder ([@PhracturedBlue] - [#10841]) ([alarmdecoder docs]) ([binary_sensor.alarmdecoder docs])
-- Add Chime status and control to Alarm Decoder component ([@goyney] - [#11271]) ([alarm_control_panel.alarmdecoder docs])
-- Better error handling ([@rofrantz] - [#11297]) ([sensor.transmission docs]) ([switch.transmission docs])
-- Removed error log used as debug ([@cmsimike] - [#11301]) ([octoprint docs])
-- Huge ISY994 platform cleanup, fixes support for 5.0.10 firmware ([@OverloadUT] - [#11243]) ([isy994 docs]) ([binary_sensor.isy994 docs]) ([cover.isy994 docs]) ([fan.isy994 docs]) ([light.isy994 docs]) ([lock.isy994 docs]) ([sensor.isy994 docs]) ([switch.isy994 docs]) (breaking change)
-- Add heartbeat to websocket connections ([@balloob] - [#11298]) ([cloud.iot docs])
-- Fix typo in bitcoin.py component for mined blocks. ([@awkwardDuck] - [#11318]) ([sensor.bitcoin docs])
-- xiaomi_aqara: Fix covers never being closed ([@cnrd] - [#11319]) ([cover.xiaomi_aqara docs])
-- Fix for track_new_devices BC ([@masarliev] - [#11202]) ([device_tracker docs])
-- Upgrade aiohttp_cors to 0.6.0 ([@fabaff] - [#11310]) ([http docs])
-- Upgrade pysnmp to 4.4.3 ([@fabaff] - [#11317]) ([device_tracker.snmp docs]) ([sensor.snmp docs]) ([switch.snmp docs])
-- Upgrade luftdaten to 0.1.3 ([@fabaff] - [#11316]) ([sensor.luftdaten docs])
-- Upgrade yahooweather to 0.10 ([@fabaff] - [#11309])
-- Upgrade distro to 1.2.0 ([@fabaff] - [#11312]) ([updater docs])
-- Upgrade python-digitalocean to 1.13.2 ([@fabaff] - [#11311]) ([digital_ocean docs])
-- Upgrade youtube_dl to 2017.12.23 ([@fabaff] - [#11308]) ([media_extractor docs])
-- Upgrade alpha_vantage to 1.6.0 ([@fabaff] - [#11307]) ([sensor.alpha_vantage docs])
-- Bugfix for HA Issue 7292, 9412 - switch to gamertag to receive ssl image url ([@ReneNulschDE] - [#11315]) ([sensor.xbox_live docs])
-- closes #11314 by not restricting the voice to anything but a string ([@Human] - [#11326]) ([tts.marytts docs])
-- Additional device classes for binary sensors ([@schmittx] - [#11280]) ([binary_sensor docs])
-- Remove need for separate EgardiaServer setup ([@jeroenterheerdt] - [#11344]) ([alarm_control_panel.egardia docs]) (breaking change)
-- Add default names and validation for TP-Link devices ([@DanNixon] - [#11346]) ([light.tplink docs]) ([switch.tplink docs])
-- Sochain cryptocurrency sensor ([@Klathmon] - [#11335]) ([sensor.sochain docs]) (new-platform)
-- pass stops_at to get_station_by_name ([@ttroy50] - [#11304]) ([sensor.irish_rail_transport docs])
-- Move data instance to setup ([@fabaff] - [#11350]) ([sensor.swiss_public_transport docs])
-- Update modbus.py ([@goldminenine] - [#11238]) ([modbus docs])
-- DoorBird feature update ([@Klikini] - [#11193]) ([camera.doorbird docs]) (breaking change)
-- Upgrade aiohttp to 2.3.7 ([@fabaff] - [#11329])
-- Upgrade fuzzywuzzy to 0.16.0 ([@fabaff] - [#11331]) ([conversation docs])
-- Upgrade pyowm to 2.8.0 ([@fabaff] - [#11332]) ([sensor.openweathermap docs]) ([weather.openweathermap docs])
-- Upgrade sqlalchemy to 1.2.0 ([@fabaff] - [#11333])
-- Upgrade mypy to 0.560 ([@fabaff] - [#11334])
-- Upgrade python-telegram-bot to 9.0.0 ([@fabaff] - [#11341]) ([telegram_bot docs])
-- Upgrade youtube_dl to 2017.12.28 ([@fabaff] - [#11357]) ([media_extractor docs])
-- Correct units used in TP-Link energy monioring ([@DanNixon] - [#10979]) ([light.tplink docs]) ([switch.tplink docs]) (breaking change)
-- Add HTTP endpoint for resending email confirmation ([@balloob] - [#11354]) ([cloud.auth_api docs]) ([cloud.http_api docs])
-- Fix RGB template ordering in MQTT Light ([@DanNixon] - [#11362]) ([light.mqtt docs])
-- Ping device tracker now respects interval_seconds ([@tschmidty69] - [#11348]) ([device_tracker.ping docs])
-- Fido component use now asyncio ([@titilambert] - [#11244]) ([sensor.fido docs])
-- Support for EcoNet water heaters ([@w1ll1am23] - [#11260]) ([climate.econet docs]) (new-platform)
-- Remember the Milk - updating and completing tasks ([@ChristianKuehnel] - [#11069]) ([remember_the_milk docs])
-- Reverts unit conversions in TP-Link bulb ([@DanNixon] - [#11381]) ([light.tplink docs])
-- Clean up Google Assistant ([@balloob] - [#11375]) ([google_assistant docs]) ([google_assistant.http docs]) ([google_assistant.smart_home docs])
-- Adding support for Egardia / Woonveilig version GATE-03 ([@jeroenterheerdt] - [#11397]) ([alarm_control_panel.egardia docs])
-- Add deCONZ component ([@Kane610] - [#10321]) ([deconz docs]) ([binary_sensor.deconz docs]) ([light.deconz docs]) ([sensor.deconz docs]) (new-platform)
-- Fix broken tests ([@balloob] - [#11395])
-- Upgrade pychromecast to 1.0.3 ([@OttoWinter] - [#11410]) ([media_player.cast docs])
-- Bump pywemo to fix request include problems. ([@pavoni] - [#11401]) ([wemo docs])
-- Log exceptions that happen during service call ([@balloob] - [#11394])
-- Move IMAP Email Content body to an attribute ([@notoriousbdg] - [#11096]) ([sensor.imap_email_content docs]) (breaking change)
-- Notify webos timeout error fix ([@masarliev] - [#11027]) ([notify.webostv docs])
-- Removed status block to allow https://github.com/home-assistant/home-assistant-polymer/pull/766 with no impact ([@ciotlosm] - [#11345]) ([climate.netatmo docs]) (breaking change)
-- More support for availability reporting on MQTT components ([@DanNixon] - [#11336]) (breaking change)
-- Do not purge the most recent state for an entity ([@tinloaf] - [#11039])
-- Performance optimization of TP-Link switch ([@amelchio] - [#11416]) ([switch.tplink docs])
-- Fixing OpenWeatherMap Sensor. Current weather is 'unknown' if forecast: false. It was reported as #8640. ([@tomaszduda23] - [#11417]) ([sensor.openweathermap docs])
-- Silence redundant warnings about slow setup ([@amelchio] - [#11352])
-- Account for User-Agent being non-existent, causing a TypeError ([@akatrevorjay] - [#11064])
-- Cloud Updates ([@balloob] - [#11404]) ([cloud docs])
-- Add support for the renaming of Yamaha Receiver Zones via configuration file. Added a test to cover the change, plus previously untested options. ([@dfinlay] - [#11402]) ([media_player.yamaha docs])
-- Plex api update ([@ryanm101] - [#11423]) ([media_player.plex docs]) ([sensor.plex docs])
-- fix: hmip-etrv-2 now working with homeassistant ([@daenny] - [#11175]) ([homematic docs]) ([climate.homematic docs])
-- Fix errors in zigbee push state ([@SteveEasley] - [#11386]) ([zigbee docs])
-- Add on/off supported feature to climate ([@andrey-git] - [#11379]) ([climate docs]) ([climate.demo docs]) ([climate.sensibo docs])
-- Fix CONF_FRIENDLY_NAME ([@cdce8p] - [#11438]) ([cover.template docs]) ([light.template docs])
-- Climate: fix missing "|" ([@andrey-git] - [#11441]) ([climate.demo docs])
-- Google Assistant -> Google Actions ([@balloob] - [#11442]) ([cloud.iot docs])
-- Added new climate component from Daikin ([@rofrantz] - [#10983]) ([climate.daikin docs]) (new-platform)
-- Updated generic thermostat to respect operation_mode and added away mode ([@ciotlosm] - [#11445]) ([climate.generic_thermostat docs])
-- Reconnect to alarmdecoder on disconnect ([@PhracturedBlue] - [#11383]) ([alarmdecoder docs])
-- Set tahoma cover scan interval to 60 seconds ([@thijsdejong] - [#11447]) ([cover.tahoma docs])
-- Add some tests to the cloud component ([@balloob] - [#11460]) ([cloud docs]) ([cloud.iot docs])
-- Input Select - Added service description ([@cdce8p] - [#11456]) ([input_select docs])
-- Input Boolean - Deleted 'DEFAULT_INITIAL' ([@cdce8p] - [#11453]) ([input_boolean docs])
-- Updated gitignore file ([@cdce8p] - [#11452])
-- Update hydroquebec component to use hass httpsession ([@titilambert] - [#11412])
-- Catch everything when calling to OctoPrint API to fix #10557 ([@w1ll1am23] - [#11457]) ([octoprint docs])
-- Update PULL_REQUEST_TEMPLATE.md ([@danielhiversen] - [#11465])
-- Alexa to not use customize for entity config ([@balloob] - [#11461]) ([cloud docs]) ([alexa.smart_home docs]) (breaking change)
-- Don't duplicate html5 registrations ([@Chris-V] - [#11451]) ([notify.html5 docs])
-- AlarmDecoder remove icon function as BinarySensorDevice handles it correctly now ([@hawk259] - [#11467]) ([binary_sensor.alarmdecoder docs])
-- Upgrade psutil to 5.4.3 ([@fabaff] - [#11468]) ([sensor.systemmonitor docs])
-- Upgrade alpha_vantage to 1.8.0 ([@fabaff] - [#11476]) ([sensor.alpha_vantage docs])
-- Fix vultr tests ([@balloob] - [#11477])
-- Upgrade yarl to 0.17.0 ([@fabaff] - [#11478])
-- Add Touchline climate platform ([@abondoe] - [#10547]) ([climate.touchline docs]) (new-platform)
-- Upgrade pysnmp to 4.4.4 ([@fabaff] - [#11485]) ([device_tracker.snmp docs]) ([sensor.snmp docs]) ([switch.snmp docs])
-- Add new iGlo component ([@jesserockz] - [#11171]) ([light.iglo docs]) (new-platform)
-- Add missing configuration variables ([@fabaff] - [#11390]) ([metoffice docs])
-- Clean up Alexa.intent and DialogFlow.intent ([@balloob] - [#11492]) ([alexa.intent docs])
-- Fix time functions would throw errors in python scripts ([@tomwaters] - [#11414]) ([python_script docs])
-- Upgrade pywebpush to 1.5.0 ([@Chris-V] - [#11497]) ([notify.html5 docs])
-- upgrade schiene to 0.20 ([@JulianKahnert] - [#11504]) ([sensor.deutsche_bahn docs])
-- timer: include the remaining time in the state attributes ([@Julio-Guerra] - [#11510]) ([timer docs])
-- More tolerant KNX component if gateway cant be connected ([@Julius2342] - [#11511]) ([knx docs]) ([binary_sensor.knx docs]) ([climate.knx docs]) ([cover.knx docs]) ([light.knx docs]) ([sensor.knx docs]) ([switch.knx docs])
-- Snips (new) added speech response, parse snips/duration ([@tschmidty69] - [#11513]) ([snips docs])
-- Add Dark Sky weather component ([@DanNixon] - [#11435]) ([weather.darksky docs]) (new-platform)
-- Lazy loading of service descriptions ([@amelchio] - [#11479]) ([api docs]) ([websocket_api docs]) ([light.lifx docs])
-- Fix canary flaky test ([@balloob] - [#11519])
-- Address missed review comments for Dark Sky weather ([@DanNixon] - [#11520]) ([weather.darksky docs])
-- New features for Owntracks device_tracker ([@cpcowart] - [#11480]) ([device_tracker.owntracks docs])
-- Reconnect before mochad switch send command ([@aosadchyy] - [#11296]) ([switch.mochad docs])
-- Fix Kodi channels media type ([@florianj1] - [#11505]) ([media_player.kodi docs])
-- Extension sensor alpha_vantage ([@ChristianKuehnel] - [#11427]) ([sensor.alpha_vantage docs]) (breaking change)
-- MQTT json attributes ([@timstanley1985] - [#11439]) ([sensor.mqtt docs])
-- Support pushing all sensors and fix wrong metrics. ([@michaelkuty] - [#11159]) ([prometheus docs]) (breaking change)
-- Add options feature to Baidu TTS. ([@yienxu] - [#11462]) ([tts.baidu docs])
-- Insteon local update ([@camrun91] - [#11088]) ([insteon_local docs]) ([fan.insteon_local docs]) ([light.insteon_local docs]) ([switch.insteon_local docs]) (breaking change)
-- Snips: (fix) support new intentName format ([@tschmidty69] - [#11509]) ([snips docs])
-- Upgrade numpy to 1.14.0 ([@fabaff] - [#11542]) ([binary_sensor.trend docs]) ([image_processing.opencv docs])
-- Upgrade python-etherscan-api to 0.0.2 ([@fabaff] - [#11535]) ([sensor.etherscan docs])
-- Upgrade Sphinx to 1.6.6 ([@fabaff] - [#11534])
-- ZoneMinder event sensor updates ([@swilson] - [#11369]) ([sensor.zoneminder docs])
-- Move Google Assistant entity config out of customize ([@balloob] - [#11499]) ([cloud docs]) ([google_assistant docs]) (breaking change)
-- Upgrade lightify to 1.0.6.1 ([@fabaff] - [#11545]) ([light.osramlightify docs])
-- Improved test runtime ([@cdce8p] - [#11553]) ([binary_sensor.workday docs])
-- Add 2 media_player services and 1 custom service to Squeezebox platform ([@ericpignet] - [#10969]) ([media_player.squeezebox docs])
-- Fix error on entity_config missing ([@philk] - [#11561]) ([google_assistant.http docs])
-- Upgrade keyring to 10.3.2 ([@fabaff] - [#11531])
-- Coinbase.com sensor platform ([@nkgilley] - [#11036]) ([coinbase docs]) ([sensor.coinbase docs]) (new-platform)
-- Try to fix crashes after Hue refactoring ([@andreacampi] - [#11270]) ([light.hue docs])
-- Remove execution file perm ([@balloob] - [#11563])
-- Deprecate explicit entity_id in template platforms ([@amelchio] - [#11123]) ([binary_sensor.template docs]) ([cover.template docs]) ([light.template docs]) ([sensor.template docs]) ([switch.template docs])
-- Test tweaks ([@balloob] - [#11560])
-- Add Velux Windows to Tahoma ([@thijsdejong] - [#11538]) ([tahoma docs]) ([cover.tahoma docs])
-- Extend hass.io services / updater ([@pvizeli] - [#11549]) ([hassio docs])
-- Add sensibo_assume_state service to Sensibo climate ([@andrey-git] - [#11567]) ([climate.sensibo docs])
-- Tracking all groups to allow changing of existing groups ([@randellhodges] - [#11444]) ([group docs])
-- Fix new squeezebox service descriptions for lazy loading ([@amelchio] - [#11574]) ([media_player.squeezebox docs])
-- Mark REST binary_sensor unavailable if request fails ([@DanNixon] - [#11506]) ([binary_sensor.rest docs])
-- Tado improvements - hot water zone sensors and climate precision ([@andersonshatch] - [#11521]) ([climate.tado docs]) ([sensor.tado docs])
-- Make the rpi_rf component thread-safe using an RLock ([@ulido] - [#11487]) ([switch.rpi_rf docs])
-- Update pyhomematic, support new devices ([@danielperna84] - [#11578]) ([homematic docs])
-- Alarmdecoder add validation of the zone types ([@hawk259] - [#11488]) ([alarmdecoder docs])
-- Support OSRAM lights on ZHA ([@armills] - [#11522]) ([light.zha docs])
-- Fix bluetooth tracker source ([@swilson] - [#11469]) ([device_tracker docs]) ([device_tracker.bluetooth_le_tracker docs]) ([device_tracker.bluetooth_tracker docs])
-- Fix for asuswrt, telnet not working and presence-detection for router mode ([@kennedyshead] - [#11422]) ([device_tracker.asuswrt docs])
-- Remove aux_heat support from Sensibo now that UI supports on/off ([@andrey-git] - [#11579]) ([climate.sensibo docs]) (breaking change)
-- Changed device type of media player and cover to switch ([@Laqoore] - [#11483]) ([google_assistant.smart_home docs])
-- Control ordering of display in history component ([@rwa] - [#11340]) ([history docs])
-- Pr/11430 ([@balloob] - [#11587])
-- Cast return values and add unit tests for the yahoo weather component. ([@cgtobi] - [#10699])
-- add velux roller shutter to tahoma ([@thijsdejong] - [#11586]) ([tahoma docs])
-- Added support for enable/disable motion detection ([@abjorshammar] - [#11583]) ([camera.uvc docs])
-- Avoid returning empty media_image_url string ([@JackWindows] - [#11557]) ([media_player.cast docs])
-- Core support for hass.io calls & Bugfix check_config ([@pvizeli] - [#11571]) ([homeassistant docs]) ([hassio docs]) ([updater docs])
-- Fix Tahoma stop command for 2 types of shutters ([@thijsdejong] - [#11588]) ([cover.tahoma docs])
-- Pushbullet email support (fix) ([@tschmidty69] - [#11590]) ([notify.pushbullet docs])
-- Fix state for trigger with forced updates ([@armills] - [#11595]) ([automation.state docs])
-- Snips add say and say_actions services (new) ([@tschmidty69] - [#11596]) ([snips docs])
-- Concord232 alarm arm away fix ([@rwa] - [#11597]) ([alarm_control_panel.concord232 docs]) ([binary_sensor.concord232 docs])
-- Bugfix and cleanup for Rfxtrx ([@danielhiversen] - [#11600])
-- Xiaomi lib upgrade ([@danielhiversen] - [#11603])
-- Upgrade yarl to 0.18.0 ([@fabaff] - [#11609])
-- patch stop command ([@thijsdejong] - [#11612]) ([cover.tahoma docs])
-- Use kelvin/mireds correctly for setting iglo white ([@jesserockz] - [#11622])
-- Update Pyarlo to 0.1.2 ([@arsaboo] - [#11626])
+- 在 asuswrt 中尝试多种获取数据的方法。（[@PeWu] - [#11140]）（[device_tracker.asuswrt docs]）
+- Hydroquebec 组件现在使用 asyncio（[@titilambert] - [#10795]）
+- Hive 组件第二版发布（[@KJonline] - [#11053]）（[hive docs]）（[climate.hive docs]）（[light.hive docs]）
+- 添加 Discogs 传感器平台（[@thibmaek] - [#10957]）（[sensor.discogs docs]）（new-platform）
+- 修复只有一个样本时统计传感器的平均值和中位数。（[@markferry] - [#11180]）（[sensor.statistics docs]）
+- 扩展 Threshold 二进制传感器以支持范围（[@DanNixon] - [#11110]）（[binary_sensor.threshold docs]）（breaking change）
+- 升级 python-miio 版本（[@djchen] - [#11232]）（[fan.xiaomi_miio docs]）（[light.xiaomi_miio docs]）（[switch.xiaomi_miio docs]）（[vacuum.xiaomi_miio docs]）
+- 在覆盖前备份配置文件（[@cgarwood] - [#11216]）
+- 升级到新的 miflora 0.2.0 版本（[@ChristianKuehnel] - [#11250]）（[sensor.miflora docs]）
+- 添加在 Windows 平台上运行 tox 的变通方法（[@veleek] - [#11188]）
+- 将自己添加为 miflora 和 plant 的代码所有者（[@ChristianKuehnel] - [#11251]）
+- 修正 Steam 游戏名称及一些小修复（[@frwickst] - [#11182]）（[sensor.steam_online docs]）（breaking change）
+- Bugfix: 10509 - plex 传感器中 http 被硬编码（[@ryanm101] - [#11072]）（[sensor.plex docs]）
+- 为 HMIP-SMI 的 BinarySensors 添加 MotionIP（[@schnoetz] - [#11268]）（[homematic docs]）
+- 回退"在覆盖前备份配置文件"（[@pvizeli] - [#11269]）
+- 为 monoprice 平台添加保存/恢复快照的功能（[@etsinko] - [#10296]）（[media_player.monoprice docs]）
+- 将 manifest 路径更改为 /states，因为这是 / 实际设置的路径。（[@andrey-git] - [#11274]）
+- 当 Sensibo 处于关闭状态时报告为关闭（[@andrey-git] - [#11281]）（[climate.sensibo docs]）
+- 为 GPS logger 端点添加密码（[@foxel] - [#11245]）（[device_tracker.gpslogger docs]）
+- Greenwave Reality (TCP Connected) 灯光组件（[@dfiel] - [#11282]）（[light.greenwave docs]）（new-platform）
+- 添加对已禁用 Tile 的支持和自动会话续期（[@bachya] - [#11172]）（[device_tracker.tile docs]）（breaking change）
+- Plex 重构（[@ryanm101] - [#11235]）（[media_player.plex docs]）
+- alexa: 添加对窗帘（cover）的处理（[@philk] - [#11242]）（[alexa.smart_home docs]）
+- 添加雨量传感器（[@jbarrancos] - [#11023]）（[rainbird docs]）（[sensor.rainbird docs]）（[switch.rainbird docs]）（new-platform）
+- 存储 alarmdecoder 的 RF 传感器的原始状态（[@PhracturedBlue] - [#10841]）（[alarmdecoder docs]）（[binary_sensor.alarmdecoder docs]）
+- 为 Alarm Decoder 组件添加 Chime 状态和控制（[@goyney] - [#11271]）（[alarm_control_panel.alarmdecoder docs]）
+- 更好的错误处理（[@rofrantz] - [#11297]）（[sensor.transmission docs]）（[switch.transmission docs]）
+- 移除用作调试的错误日志（[@cmsimike] - [#11301]）（[octoprint docs]）
+- 大规模清理 ISY994 平台，修复对 5.0.10 固件的支持（[@OverloadUT] - [#11243]）（[isy994 docs]）（[binary_sensor.isy994 docs]）（[cover.isy994 docs]）（[fan.isy994 docs]）（[light.isy994 docs]）（[lock.isy994 docs]）（[sensor.isy994 docs]）（[switch.isy994 docs]）（breaking change）
+- 为 websocket 连接添加心跳（[@balloob] - [#11298]）（[cloud.iot docs]）
+- 修复 bitcoin.py 组件中已挖掘区块的拼写错误。（[@awkwardDuck] - [#11318]）（[sensor.bitcoin docs]）
+- xiaomi_aqara: 修复窗帘永远无法关闭的问题（[@cnrd] - [#11319]）（[cover.xiaomi_aqara docs]）
+- 修复 track_new_devices 的向后兼容性问题（[@masarliev] - [#11202]）（[device_tracker docs]）
+- 将 aiohttp_cors 升级到 0.6.0（[@fabaff] - [#11310]）（[http docs]）
+- 将 pysnmp 升级到 4.4.3（[@fabaff] - [#11317]）（[device_tracker.snmp docs]）（[sensor.snmp docs]）（[switch.snmp docs]）
+- 将 luftdaten 升级到 0.1.3（[@fabaff] - [#11316]）（[sensor.luftdaten docs]）
+- 将 yahooweather 升级到 0.10（[@fabaff] - [#11309]）
+- 将 distro 升级到 1.2.0（[@fabaff] - [#11312]）（[updater docs]）
+- 将 python-digitalocean 升级到 1.13.2（[@fabaff] - [#11311]）（[digital_ocean docs]）
+- 将 youtube_dl 升级到 2017.12.23（[@fabaff] - [#11308]）（[media_extractor docs]）
+- 将 alpha_vantage 升级到 1.6.0（[@fabaff] - [#11307]）（[sensor.alpha_vantage docs]）
+- 修复 HA Issue 7292、9412 的 bug - 切换到 gamertag 以接收 ssl 图片 url（[@ReneNulschDE] - [#11315]）（[sensor.xbox_live docs]）
+- 通过不将语音限制为字符串以外的任何内容来关闭 #11314（[@Human] - [#11326]）（[tts.marytts docs]）
+- 为二进制传感器添加更多设备类别（[@schmittx] - [#11280]）（[binary_sensor docs]）
+- 移除对单独 EgardiaServer 设置的需求（[@jeroenterheerdt] - [#11344]）（[alarm_control_panel.egardia docs]）（breaking change）
+- 为 TP-Link 设备添加默认名称和验证（[@DanNixon] - [#11346]）（[light.tplink docs]）（[switch.tplink docs]）
+- Sochain 加密货币传感器（[@Klathmon] - [#11335]）（[sensor.sochain docs]）（new-platform）
+- 将 stops_at 传递给 get_station_by_name（[@ttroy50] - [#11304]）（[sensor.irish_rail_transport docs]）
+- 将数据实例移至 setup（[@fabaff] - [#11350]）（[sensor.swiss_public_transport docs]）
+- 更新 modbus.py（[@goldminenine] - [#11238]）（[modbus docs]）
+- DoorBird 功能更新（[@Klikini] - [#11193]）（[camera.doorbird docs]）（breaking change）
+- 将 aiohttp 升级到 2.3.7（[@fabaff] - [#11329]）
+- 将 fuzzywuzzy 升级到 0.16.0（[@fabaff] - [#11331]）（[conversation docs]）
+- 将 pyowm 升级到 2.8.0（[@fabaff] - [#11332]）（[sensor.openweathermap docs]）（[weather.openweathermap docs]）
+- 将 sqlalchemy 升级到 1.2.0（[@fabaff] - [#11333]）
+- 将 mypy 升级到 0.560（[@fabaff] - [#11334]）
+- 将 python-telegram-bot 升级到 9.0.0（[@fabaff] - [#11341]）（[telegram_bot docs]）
+- 将 youtube_dl 升级到 2017.12.28（[@fabaff] - [#11357]）（[media_extractor docs]）
+- 修正 TP-Link 能耗监测中使用的单位（[@DanNixon] - [#10979]）（[light.tplink docs]）（[switch.tplink docs]）（breaking change）
+- 添加用于重新发送电子邮件确认的 HTTP 端点（[@balloob] - [#11354]）（[cloud.auth_api docs]）（[cloud.http_api docs]）
+- 修复 MQTT 灯光中的 RGB 模板顺序（[@DanNixon] - [#11362]）（[light.mqtt docs]）
+- Ping 设备跟踪器现在遵循 interval_seconds（[@tschmidty69] - [#11348]）（[device_tracker.ping docs]）
+- Fido 组件现在使用 asyncio（[@titilambert] - [#11244]）（[sensor.fido docs]）
+- 支持 EcoNet 热水器（[@w1ll1am23] - [#11260]）（[climate.econet docs]）（new-platform）
+- Remember the Milk - 更新和完成任务（[@ChristianKuehnel] - [#11069]）（[remember_the_milk docs]）
+- 回退 TP-Link 灯泡中的单位转换（[@DanNixon] - [#11381]）（[light.tplink docs]）
+- 清理 Google Assistant（[@balloob] - [#11375]）（[google_assistant docs]）（[google_assistant.http docs]）（[google_assistant.smart_home docs]）
+- 添加对 Egardia / Woonveilig GATE-03 版本的支持（[@jeroenterheerdt] - [#11397]）（[alarm_control_panel.egardia docs]）
+- 添加 deCONZ 组件（[@Kane610] - [#10321]）（[deconz docs]）（[binary_sensor.deconz docs]）（[light.deconz docs]）（[sensor.deconz docs]）（new-platform）
+- 修复损坏的测试（[@balloob] - [#11395]）
+- 将 pychromecast 升级到 1.0.3（[@OttoWinter] - [#11410]）（[media_player.cast docs]）
+- 升级 pywemo 以修复请求包含问题。（[@pavoni] - [#11401]）（[wemo docs]）
+- 记录服务调用期间发生的异常（[@balloob] - [#11394]）
+- 将 IMAP Email Content 正文移至属性中（[@notoriousbdg] - [#11096]）（[sensor.imap_email_content docs]）（breaking change）
+- 修复 Notify webos 超时错误（[@masarliev] - [#11027]）（[notify.webostv docs]）
+- 移除状态块，以便 https://github.com/home-assistant/home-assistant-polymer/pull/766 可以无影响地合并（[@ciotlosm] - [#11345]）（[climate.netatmo docs]）（breaking change）
+- 为 MQTT 组件的可用性报告提供更多支持（[@DanNixon] - [#11336]）（breaking change）
+- 不要清除实体的最新状态（[@tinloaf] - [#11039]）
+- TP-Link 开关的性能优化（[@amelchio] - [#11416]）（[switch.tplink docs]）
+- 修复 OpenWeatherMap 传感器。当 forecast: false 时，当前天气显示为 'unknown'。该问题被报告为 #8640。（[@tomaszduda23] - [#11417]）（[sensor.openweathermap docs]）
+- 屏蔽关于设置缓慢的冗余警告（[@amelchio] - [#11352]）
+- 处理 User-Agent 不存在的情况，避免引发 TypeError（[@akatrevorjay] - [#11064]）
+- Cloud 更新（[@balloob] - [#11404]）（[cloud docs]）
+- 添加通过配置文件重命名 Yamaha 功放区域的支持。添加了一个覆盖此变更的测试，以及之前未测试的选项。（[@dfinlay] - [#11402]）（[media_player.yamaha docs]）
+- Plex api 更新（[@ryanm101] - [#11423]）（[media_player.plex docs]）（[sensor.plex docs]）
+- fix: hmip-etrv-2 现在可以与 homeassistant 配合使用（[@daenny] - [#11175]）（[homematic docs]）（[climate.homematic docs]）
+- 修复 zigbee 推送状态中的错误（[@SteveEasley] - [#11386]）（[zigbee docs]）
+- 为气候添加开/关支持特性（[@andrey-git] - [#11379]）（[climate docs]）（[climate.demo docs]）（[climate.sensibo docs]）
+- 修复 CONF_FRIENDLY_NAME（[@cdce8p] - [#11438]）（[cover.template docs]）（[light.template docs]）
+- Climate: 修复缺失的 "|"（[@andrey-git] - [#11441]）（[climate.demo docs]）
+- Google Assistant -> Google Actions（[@balloob] - [#11442]）（[cloud.iot docs]）
+- 添加来自大金（Daikin）的新气候组件（[@rofrantz] - [#10983]）（[climate.daikin docs]）（new-platform）
+- 更新通用恒温器以遵循 operation_mode 并添加离家模式（[@ciotlosm] - [#11445]）（[climate.generic_thermostat docs]）
+- 断开连接后重新连接到 alarmdecoder（[@PhracturedBlue] - [#11383]）（[alarmdecoder docs]）
+- 将 tahoma 窗帘的扫描间隔设置为 60 秒（[@thijsdejong] - [#11447]）（[cover.tahoma docs]）
+- 为 cloud 组件添加一些测试（[@balloob] - [#11460]）（[cloud docs]）（[cloud.iot docs]）
+- Input Select - 添加服务描述（[@cdce8p] - [#11456]）（[input_select docs]）
+- Input Boolean - 删除 'DEFAULT_INITIAL'（[@cdce8p] - [#11453]）（[input_boolean docs]）
+- 更新 gitignore 文件（[@cdce8p] - [#11452]）
+- 更新 hydroquebec 组件以使用 hass httpsession（[@titilambert] - [#11412]）
+- 在调用 OctoPrint API 时捕获所有异常以修复 #10557（[@w1ll1am23] - [#11457]）（[octoprint docs]）
+- 更新 PULL_REQUEST_TEMPLATE.md（[@danielhiversen] - [#11465]）
+- Alexa 不再使用 customize 进行实体配置（[@balloob] - [#11461]）（[cloud docs]）（[alexa.smart_home docs]）（breaking change）
+- 不重复 html5 注册（[@Chris-V] - [#11451]）（[notify.html5 docs]）
+- AlarmDecoder 移除图标函数，因为 BinarySensorDevice 现在可以正确处理它（[@hawk259] - [#11467]）（[binary_sensor.alarmdecoder docs]）
+- 将 psutil 升级到 5.4.3（[@fabaff] - [#11468]）（[sensor.systemmonitor docs]）
+- 将 alpha_vantage 升级到 1.8.0（[@fabaff] - [#11476]）（[sensor.alpha_vantage docs]）
+- 修复 vultr 测试（[@balloob] - [#11477]）
+- 将 yarl 升级到 0.17.0（[@fabaff] - [#11478]）
+- 添加 Touchline 气候平台（[@abondoe] - [#10547]）（[climate.touchline docs]）（new-platform）
+- 将 pysnmp 升级到 4.4.4（[@fabaff] - [#11485]）（[device_tracker.snmp docs]）（[sensor.snmp docs]）（[switch.snmp docs]）
+- 添加新的 iGlo 组件（[@jesserockz] - [#11171]）（[light.iglo docs]）（new-platform）
+- 添加缺失的配置变量（[@fabaff] - [#11390]）（[metoffice docs]）
+- 清理 Alexa.intent 和 DialogFlow.intent（[@balloob] - [#11492]）（[alexa.intent docs]）
+- 修复 Python 脚本中时间函数会抛出错误的问题（[@tomwaters] - [#11414]）（[python_script docs]）
+- 将 pywebpush 升级到 1.5.0（[@Chris-V] - [#11497]）（[notify.html5 docs]）
+- 将 schiene 升级到 0.20（[@JulianKahnert] - [#11504]）（[sensor.deutsche_bahn docs]）
+- timer: 在状态属性中包含剩余时间（[@Julio-Guerra] - [#11510]）（[timer docs]）
+- 使 KNX 组件在无法连接网关时更具容错性（[@Julius2342] - [#11511]）（[knx docs]）（[binary_sensor.knx docs]）（[climate.knx docs]）（[cover.knx docs]）（[light.knx docs]）（[sensor.knx docs]）（[switch.knx docs]）
+- Snips（新）添加语音响应，解析 snips/duration（[@tschmidty69] - [#11513]）（[snips docs]）
+- 添加 Dark Sky 天气组件（[@DanNixon] - [#11435]）（[weather.darksky docs]）（new-platform）
+- 服务描述的惰性加载（[@amelchio] - [#11479]）（[api docs]）（[websocket_api docs]）（[light.lifx docs]）
+- 修复 canary 不稳定的测试（[@balloob] - [#11519]）
+- 处理 Dark Sky 天气中被遗漏的评审意见（[@DanNixon] - [#11520]）（[weather.darksky docs]）
+- Owntracks 设备跟踪器的新功能（[@cpcowart] - [#11480]）（[device_tracker.owntracks docs]）
+- 在 mochad 开关发送命令前重新连接（[@aosadchyy] - [#11296]）（[switch.mochad docs]）
+- 修复 Kodi 频道的媒体类型（[@florianj1] - [#11505]）（[media_player.kodi docs]）
+- 扩展 alpha_vantage 传感器（[@ChristianKuehnel] - [#11427]）（[sensor.alpha_vantage docs]）（重大变更）
+- MQTT json 属性（[@timstanley1985] - [#11439]）（[sensor.mqtt docs]）
+- 支持推送所有传感器并修复错误的指标。（[@michaelkuty] - [#11159]）（[prometheus docs]）（重大变更）
+- 为百度 TTS 添加选项功能。（[@yienxu] - [#11462]）（[tts.baidu docs]）
+- Insteon 本地更新（[@camrun91] - [#11088]）（[insteon_local docs]）（[fan.insteon_local docs]）（[light.insteon_local docs]）（[switch.insteon_local docs]）（重大变更）
+- Snips：（修复）支持新的 intentName 格式（[@tschmidty69] - [#11509]）（[snips docs]）
+- 将 numpy 升级到 1.14.0（[@fabaff] - [#11542]）（[binary_sensor.trend docs]）（[image_processing.opencv docs]）
+- 将 python-etherscan-api 升级到 0.0.2（[@fabaff] - [#11535]）（[sensor.etherscan docs]）
+- 将 Sphinx 升级到 1.6.6（[@fabaff] - [#11534]）
+- ZoneMinder 事件传感器更新（[@swilson] - [#11369]）（[sensor.zoneminder docs]）
+- 将 Google Assistant 实体配置移出 customize（[@balloob] - [#11499]）（[cloud docs]）（[google_assistant docs]）（重大变更）
+- 将 lightify 升级到 1.0.6.1（[@fabaff] - [#11545]）（[light.osramlightify docs]）
+- 改进测试运行时间（[@cdce8p] - [#11553]）（[binary_sensor.workday docs]）
+- 为 Squeezebox 平台添加 2 个 media_player 服务和 1 个自定义服务（[@ericpignet] - [#10969]）（[media_player.squeezebox docs]）
+- 修复 entity_config 缺失时的错误（[@philk] - [#11561]）（[google_assistant.http docs]）
+- 将 keyring 升级到 10.3.2（[@fabaff] - [#11531]）
+- Coinbase.com 传感器平台（[@nkgilley] - [#11036]）（[coinbase docs]）（[sensor.coinbase docs]）（新平台）
+- 尝试修复 Hue 重构后的崩溃问题（[@andreacampi] - [#11270]）（[light.hue docs]）
+- 移除可执行文件权限（[@balloob] - [#11563]）
+- 弃用模板平台中的显式 entity_id（[@amelchio] - [#11123]）（[binary_sensor.template docs]）（[cover.template docs]）（[light.template docs]）（[sensor.template docs]）（[switch.template docs]）
+- 测试微调（[@balloob] - [#11560]）
+- 为 Tahoma 添加 Velux 窗户（[@thijsdejong] - [#11538]）（[tahoma docs]）（[cover.tahoma docs]）
+- 扩展 hass.io 服务 / 更新器（[@pvizeli] - [#11549]）（[hassio docs]）
+- 为 Sensibo 空调添加 sensibo_assume_state 服务（[@andrey-git] - [#11567]）（[climate.sensibo docs]）
+- 跟踪所有分组以允许更改现有分组（[@randellhodges] - [#11444]）（[group docs]）
+- 修复新的 squeezebox 服务描述以支持懒加载（[@amelchio] - [#11574]）（[media_player.squeezebox docs]）
+- 请求失败时将 REST 二进制传感器标记为不可用（[@DanNixon] - [#11506]）（[binary_sensor.rest docs]）
+- Tado 改进 - 热水区域传感器和空调精度（[@andersonshatch] - [#11521]）（[climate.tado docs]）（[sensor.tado docs]）
+- 使用 RLock 使 rpi_rf 组件线程安全（[@ulido] - [#11487]）（[switch.rpi_rf docs]）
+- 更新 pyhomematic，支持新设备（[@danielperna84] - [#11578]）（[homematic docs]）
+- Alarmdecoder 添加对地理区域（zone）类型的验证（[@hawk259] - [#11488]）（[alarmdecoder docs]）
+- 在 ZHA 上支持 OSRAM 灯（[@armills] - [#11522]）（[light.zha docs]）
+- 修复蓝牙追踪器来源（[@swilson] - [#11469]）（[device_tracker docs]）（[device_tracker.bluetooth_le_tracker docs]）（[device_tracker.bluetooth_tracker docs]）
+- 修复 asuswrt 的 telnet 不工作以及路由器模式的设备追踪问题（[@kennedyshead] - [#11422]）（[device_tracker.asuswrt docs]）
+- 从 Sensibo 中移除 aux_heat 支持，因为 UI 现已支持开/关（[@andrey-git] - [#11579]）（[climate.sensibo docs]）（重大变更）
+- 将媒体播放器和窗帘的设备类型更改为开关（[@Laqoore] - [#11483]）（[google_assistant.smart_home docs]）
+- 控制历史组件中的显示顺序（[@rwa] - [#11340]）（[history docs]）
+- Pr/11430（[@balloob] - [#11587]）
+- 为 yahoo 天气组件转换返回值并添加单元测试。（[@cgtobi] - [#10699]）
+- 为 tahoma 添加 velux 卷帘（[@thijsdejong] - [#11586]）（[tahoma docs]）
+- 添加对启用/禁用移动侦测的支持（[@abjorshammar] - [#11583]）（[camera.uvc docs]）
+- 避免返回空的 media_image_url 字符串（[@JackWindows] - [#11557]）（[media_player.cast docs]）
+- 对 hass.io 调用的核心支持 & check_config 错误修复（[@pvizeli] - [#11571]）（[homeassistant docs]）（[hassio docs]）（[updater docs]）
+- 修复 Tahoma 对 2 种窗帘类型的停止命令（[@thijsdejong] - [#11588]）（[cover.tahoma docs]）
+- Pushbullet 邮箱支持（修复）（[@tschmidty69] - [#11590]）（[notify.pushbullet docs]）
+- 修复带强制更新的触发器的状态（[@armills] - [#11595]）（[automation.state docs]）
+- Snips 添加 say 和 say_actions 服务（新增）（[@tschmidty69] - [#11596]）（[snips docs]）
+- Concord232 报警布防离家模式修复（[@rwa] - [#11597]）（[alarm_control_panel.concord232 docs]）（[binary_sensor.concord232 docs]）
+- Rfxtrx 的错误修复和清理（[@danielhiversen] - [#11600]）
+- 小米库升级（[@danielhiversen] - [#11603]）
+- 将 yarl 升级到 0.18.0（[@fabaff] - [#11609]）
+- 修补停止命令（[@thijsdejong] - [#11612]）（[cover.tahoma docs]）
+- 在设置 iglo 白光时正确使用开尔文/mireds（[@jesserockz] - [#11622]）
+- 将 Pyarlo 更新到 0.1.2（[@arsaboo] - [#11626]）
 
 [#10296]: https://github.com/home-assistant/home-assistant/pull/10296
 [#10321]: https://github.com/home-assistant/home-assistant/pull/10321

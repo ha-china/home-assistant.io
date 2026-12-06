@@ -1,14 +1,7 @@
 {% comment %}
-  The closing card's background, exported from Figma as SVG
-  (What The Heck 2026, node 14:37) and cleaned up by hand: each dashed line
-  came out as separate segments and is drawn here as one dashed path, with
-  its short end caps kept apart.
+  结尾卡片的背景，从 Figma 导出为 SVG（What The Heck 2026，节点 14:37），并经手工清理：每条虚线导出时都是分离的线段，这里将其绘制为一条虚线路径，其短端帽则保持分开。
 
-  Lines marked `wth-flow` get a pulse that travels along them as the page
-  scrolls, and lines marked `wth-flow wth-flow--dashed` march their dashes;
-  see source/javascripts/wth/flow-lines.js. The nodes, the card and the end
-  caps stay still. The nodes and the card are marked `wth-flow-shapes`, so
-  the pulses run underneath them.
+  标记为 `wth-flow` 的线条会获得一个随页面滚动而沿线传播的脉冲，而标记为 `wth-flow wth-flow--dashed` 的线条则会让其虚线行进；参见 source/javascripts/wth/flow-lines.js。节点、卡片和端帽保持静止。节点和卡片被标记为 `wth-flow-shapes`，因此脉冲在其下方运行。
 {% endcomment %}
 <div class="wth-cta-bg" data-flow-shown="(min-width: 1024px)" aria-hidden="true">
   <svg class="wth-cta-bg__left" width="277.314" height="418.603" viewBox="0 0 277.314 418.603" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -1,6 +1,6 @@
 ---
-title: "Control My Christmas Tree Stats"
-description: "I used Home Assistant for a publicly controllable Christmas tree and it worked great!"
+title: "控制我的圣诞树数据统计"
+description: "我用 Home Assistant 做了一棵可公开控制的圣诞树，效果非常棒！"
 date: 2017-01-03 18:00:00 +0000
 date_formatted: "January 3, 2017"
 author: Ben
@@ -9,35 +9,35 @@ categories: Community
 og_image: /images/blog/2017-01-bruh-christmas/christmas-tree.gif
 ---
 
-Hello and Happy New Year!
+大家好，新年快乐！
 
-I am not Paulus. My name is Ben. I'm the creator of the [BRUH Automation YouTube channel][bruh]. If you've ever seen any of my videos then you'll know I love home automation and Home Assistant. 
+我不是 Paulus。我叫 Ben，是 [BRUH Automation YouTube 频道][bruh] 的创建者。如果你看过我的任何视频，就会知道我热爱家庭自动化和 Home Assistant。
 
-I wanted to share some exciting stats from one of my latest projects - [Control My Christmas tree!](https://github.com/bruhautomation/BRUH-Christmas-Tree-2016) For this project, I created a Home Assistant instance on a Raspberry Pi 2 that was publicly accessible via DuckDNS. Paulus was great in helping me disable several of the developer services that could have been exploited to disable the Home Assistant instance. 
+我想分享我最近一个项目的一些令人兴奋的数据——[控制我的圣诞树！](https://github.com/bruhautomation/BRUH-Christmas-Tree-2016) 在这个项目中，我在 Raspberry Pi 2 上搭建了一个 Home Assistant 实例，并通过 DuckDNS 公开访问。Paulus 非常热心地帮我禁用了几个可能被利用来关闭 Home Assistant 实例的开发者服务。
 
-I added three devices to the Home Assistant instance - a Wemo Insight, Sonoff Switch (running MQTT firmware), and a DIY MQTT Digital LED strip. After adding a few 3D printed Star War decorations, the tree was ready to go! 
+我向 Home Assistant 实例中添加了三个设备——一个 Wemo Insight、一个 Sonoff 开关（运行 MQTT 固件），以及一个自制的 MQTT 数字 LED 灯带。在添加了一些 3D 打印的星球大战装饰品之后，圣诞树就准备就绪了！
 
 <p class='img'>
   <img src='/images/blog/2017-01-bruh-christmas/christmas-tree.gif'>
-  The Christmas tree in action.
+  运行中的圣诞树。
 </p>
 
 <!--more-->
-During the time by tree was set up, I had 7,366 visitors from 88 countries connect to my Home Assistant instance. This generated an estimated 100,000 clicks on the switches in my Home Assistant instance - thanks in part to some folks who posted up with macros for 6-8 hour stretches. 
+在我的圣诞树搭建期间，来自 88 个国家的 7,366 位访客连接到了我的 Home Assistant 实例。这产生了估计 100,000 次对 Home Assistant 实例中开关的点击——部分要归功于一些连续 6-8 小时使用宏操作的朋友。
 
 <p class='img'>
   <img src='/images/blog/2017-01-bruh-christmas/stats.png'>
-  View counts of the video.
+  视频的观看次数。
 </p>
 
-I'm very excited to report that Home Assistant didn't crash a single time. In fact, it didn't even bog down or need to be restarted. The Wemo Insight and Sonoff relays were incredibly resilient, as well. I only had one Sonoff failure and two Wemo Insight failures both of which were resolved by power cycling them. The digital LED strips also fared pretty well, hanging up only twice, aside from a loose connector.
+让我非常兴奋的是，Home Assistant 一次都没有崩溃。事实上，它甚至没有卡顿，也不需要重启。Wemo Insight 和 Sonoff 继电器也非常可靠。我只遇到了一次 Sonoff 故障和两次 Wemo Insight 故障，都是通过断电重启解决的。数字 LED 灯带的表现也相当不错，除了一个松动的接头外，只卡住了两次。
 
-I would like to send a big thank you to the Home Assistant developers who have worked so hard on making Home Assistant run so well. This project is a testament to your hard work on making Home Assistant one of the best home automation platforms out there. Thank you!
+我要向 Home Assistant 的开发者们致以衷心的感谢，感谢他们为让 Home Assistant 运行得如此出色而付出的辛勤努力。这个项目证明了你们为把 Home Assistant 打造成最优秀的家庭自动化平台之一所付出的努力。谢谢你们！
 
-I’m looking forward to continuing my home automation adventures with Home Assistant and I can't wait for next Christmas with an even bigger and badder tree. :) 
+我期待着继续用 Home Assistant 展开我的家庭自动化之旅，并且迫不及待地想迎接明年圣诞节的更大更酷的圣诞树。:)
 
-Wishing everyone the best in 2017!
+祝大家 2017 年一切顺利！
 
-Cheers! -Ben
+干杯！-Ben
 
 [bruh]: https://www.youtube.com/channel/UCLecVrux63S6aYiErxdiy4w
