@@ -341,7 +341,6 @@ automation:
   他一直是修复 Home Assistant 中各种 RTL（从右到左）问题的人，随着他的回归，本版本又充满了 RTL 的调整！
 
 ## 新集成
-
 本版本新增了三个集成：
 
 - [PoolSense][poolsense docs]，由 [@haemishkyd] 添加
@@ -653,8 +652,7 @@ Fibaro Home Center 中控制光源的开关现在将被正确配置为 Light 实
   </p>
 </details>
 
-## Release 0.113.1 - July 24
-
+## Release 0.113.1 - 7 月 24 日
 - 将 discord.py 更新至 v1.3.4 以适配 API 变更 ([@DubhAd] - [#38060]) ([discord docs])
 - 修复 rfxtrx 集成中创建 PT2262 设备的问题 ([@RobBie1221] - [#38074]) ([rfxtrx docs])
 - 修复 route53 依赖损坏软件包的问题 ([@balloob] - [#38079]) ([route53 docs])
@@ -824,7 +822,6 @@ Fibaro Home Center 中控制光源的开关现在将被正确配置为 Light 实
 [toon docs]: /integrations/toon/
 
 ## All changes
-
 <details>
   <summary>点击查看所有变更！</summary>
 
@@ -1022,7 +1019,7 @@ Fibaro Home Center 中控制光源的开关现在将被正确配置为 Light 实
 - 将 get_age() 中的时间值四舍五入，以更好地近似实际时长（[@GMTA] - [#37125]）（breaking-change）
 - 为 bond 窗帘添加假定状态和本地轮询（[@prystupa] - [#37666]）（[bond docs]）
 - 真正修复 Guardian 实体服务（[@bachya] - [#37700]）（[guardian docs]）
-- 回滚"将 influxdb-client 依赖更新至 1.8.0"（#37396）"（[@mdegat01] - [#37697]）（[influxdb docs]）
+- 回滚"将 influxdb-client 依赖更新至 1.8.0"（#37396）（[@mdegat01] - [#37697]）（[influxdb docs]）
 - 升级 foobot-async（[@balloob] - [#37706]）（[foobot docs]）
 - 重写 rfxtrx 初始化逻辑，移除全局对象（[@elupus] - [#37699]）（[rfxtrx docs]）
 - 将 tuyaha 升级至 0.0.7（[@PaulAnnekov] - [#37709]）（[tuya docs]）

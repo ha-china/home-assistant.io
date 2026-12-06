@@ -229,7 +229,6 @@ Home Assistant Core 2023.10！🎉
 [World Air Quality Index (WAQI)]: /integrations/waqi
 
 ## 2023.10.1 版本 - 10 月 6 日
-
 - 2023.10.0 ([@frenck] - [#101386])
 - 修复 ZHA 设备诊断中未知不支持属性的报错 ([@TheJulianJES] - [#101239])
 - 将 pyyardian 升级到 1.1.1 ([@h3l1o5] - [#101363])
@@ -594,7 +593,7 @@ HomeKit 集成现在支持媒体播放器接收器。HomeKit 期望接收器以�
 
 通过选项界面在 NZBGet 中设置自定义扫描间隔的选项已被移除。更新间隔现在为每 5 秒一次。
 
-如果您想恢复自定义扫描间隔的行为，请参阅[the `homeassistant.update_entity` 服务](/common-tasks/general/#defining-a-custom-polling-interval)。
+如果您想恢复自定义扫描间隔的行为，请参阅[`homeassistant.update_entity` 服务](/common-tasks/general/#defining-a-custom-polling-interval)。
 
 ([@joostlek] - [#98869]) ([文档](/integrations/nzbget))
 
@@ -676,5 +675,4 @@ OpenTherm 网关的一些较旧的二进制传感器和传感器自 2021 年 1 �
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-
 当然，此版本中还有更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.10 的完整变更日志](/changelogs/core-2023.10)

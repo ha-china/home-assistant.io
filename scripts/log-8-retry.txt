@@ -99,3 +99,20 @@ HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":
 HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_dashboards/todo-list.markdown, round 15)
 HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 31)
 HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_dashboards/todo-list.markdown, round 16)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 32)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_dashboards/todo-list.markdown, round 17)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 33)
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项列表卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='S"
+empty content from model (source/_dashboards/todo-list.markdown, round 18)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 34)
+empty content from model (source/_dashboards/todo-list.markdown, round 19)
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项列表卡片允许您添加、编辑、勾选完成和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt="
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_actions/mijn_farmad_apotheek.search_medication.markdown, round 35)
+    2nd attempt: [6,16,5,0,0,4,5]
+round 20 failed (source/_dashboards/todo-list.markdown), retrying

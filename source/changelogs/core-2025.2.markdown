@@ -1356,7 +1356,6 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 - 将 bluetooth-data-tools 更新到 1.23.4（[@cdce8p] - [#137374]）
 - 升级 hassil 和 intents（[@synesthesiam] - [#137440]）
 - 将 dbus-fast 升级到 2.33.0（[@bdraco] - [#137446]）
-
 ## 2025.2.1 版本 - 2 月 7 日
 
 - 修复 hassio 测试使用了错误 fixture 的问题（[@emontnemery] - [#137516]）
@@ -1528,7 +1527,6 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 [@zweckj]: https://github.com/zweckj
 
 ## 2025.2.3 版本 - 2 月 12 日
-
 - 将 hass-nabucasa 从 0.88.1 升级到 0.89.0（[@ludeeus] - [#137321]）
 - 将云备份上传/下载处理程序移至 lib（[@ludeeus] - [#137416]）
 - 上传云备份时处理不可重试的错误（[@ludeeus] - [#137517]）

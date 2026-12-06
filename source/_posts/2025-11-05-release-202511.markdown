@@ -12,54 +12,53 @@ categories:
   - Core
 og_image: /images/blog/2025-11/social.png
 ---
-
 <lite-youtube videoid="aFsINNDTPjU" videotitle="Home Assistant 2025.11 Release Party"></lite-youtube>
 
-Home Assistant 2025.11! 🎉
+Home Assistant 2025.11！🎉
 
-November is here, and we've been hard at work refining some of the main experiences that you interact with every day, and I think you're going to love what we've built.
+十一月来了，我们一直在努力打磨你每天都会接触到的核心体验，我相信你会喜欢我们这次带来的成果。
 
-My personal favorite this release? The brand new target picker. 🎯
+我个人在这个版本中最喜欢的是什么？全新的目标选择器。🎯
 
-It's one of those changes that seems simple on the surface, but makes such a huge difference in how you build automations. You can finally see exactly what you're targeting, with full context about which device an entity belongs to and which area it's in. No more guessing whether you're controlling the right ceiling light when you have three of them!
+这是那种表面上看起来很简单，却能极大改变你构建自动化方式的改动之一。你终于可以清楚地看到自己正在选择的目标，并完整了解某个实体属于哪个设备、位于哪个区域。当你有三盏吸顶灯时，再也不用猜自己控制的是不是正确的那一盏了！
 
-But that's just the beginning. We're continuing with the automation editor improvements, this time with a completely redesigned dialog for adding triggers, conditions, and actions. It's cleaner, easier to read, and sets the foundation for some really exciting stuff coming in future releases. 🤫
+但这只是个开始。我们将继续改进自动化编辑器，这次是重新设计了用于添加触发器、条件和动作的对话框。它更简洁、更易读，并为未来版本中一些真正令人兴奋的功能奠定了基础。🤫
 
-And speaking of making things clearer, you can now control exactly how entity names appear on your dashboard cards. Want to show just the entity name? The device name? The area? Or combine them? Even if you rename things, your dashboards will stay perfectly in sync. No more manual updates needed!
+说到让事情更清晰，你现在可以精确控制实体名称在仪表盘卡片上的显示方式。只想显示实体名称？设备名称？区域？还是将它们组合起来？即使你重命名了内容，你的仪表盘也会保持完美同步。再也不需要手动更新了！
 
-Oh, and energy dashboard fans will appreciate the new pie chart view for device energy, complete with totals displayed in the corner of every energy card. 🥧
+哦，还有，能源仪表盘的粉丝们会喜欢全新的设备能源饼图视图，而且每张能源卡片的角落都会显示总量。🥧
 
-Enjoy the release!
+祝您使用愉快！
 
 ../Frenck
 
-PS: Oh, and pssst... Don't tell anyone 🤫, but there might be something exciting being released on November 19th. [Hit the bell on this announced YouTube stream to not miss it](https://www.youtube.com/watch?v=HSRvso6cbf0). Stay tuned! 😀
+PS：哦，还有，嘘……别告诉任何人 🤫，11 月 19 日可能会发布一些令人兴奋的东西。[点击这个已公布的 YouTube 直播的铃铛，以免错过](https://www.youtube.com/watch?v=HSRvso6cbf0)。敬请期待！😀
 
 <!--more-->
 
-- [A brand new target picker](#a-brand-new-target-picker)
-- [A brand new way to add triggers, conditions, and actions in your automations](#a-brand-new-way-to-add-triggers-conditions-and-actions-in-your-automations)
-- [Naming entities on your dashboard](#naming-entities-on-your-dashboard)
-- [Energy pie](#energy-pie)
-- [Progress for Home Assistant and Add-on updates](#progress-for-home-assistant-and-add-on-updates)
-- [Integrations](#integrations)
-  - [New integrations](#new-integrations)
-  - [Noteworthy improvements to existing integrations](#noteworthy-improvements-to-existing-integrations)
-  - [Now available to set up from the UI](#now-available-to-set-up-from-the-ui)
-  - [Integration quality scale achievements](#integration-quality-scale-achievements)
-  - [Farewell to the following](#farewell-to-the-following)
-- [Other noteworthy changes](#other-noteworthy-changes)
-  - [Improved logging efficiency](#improved-logging-efficiency)
-  - [The new Home Dashboard keeps getting smarter](#the-new-home-dashboard-keeps-getting-smarter)
-- [Patch releases](#patch-releases)
-  - [2025.11.1 - November 7](#2025111---november-7)
-  - [2025.11.2 - November 14](#2025112---november-14)
-  - [2025.11.3 - November 21](#2025113---november-21)
-- [Need help? Join the community](#need-help-join-the-community)
-- [Backward-incompatible changes](#backward-incompatible-changes)
-- [All changes](#all-changes)
+- [全新的目标选择器](#a-brand-new-target-picker)
+- [在自动化中添加触发器、条件和动作的全新方式](#a-brand-new-way-to-add-triggers-conditions-and-actions-in-your-automations)
+- [在仪表盘上命名实体](#naming-entities-on-your-dashboard)
+- [能源饼图](#energy-pie)
+- [Home Assistant 和附加组件更新的进度](#progress-for-home-assistant-and-add-on-updates)
+- [集成](#integrations)
+  - [新增集成](#new-integrations)
+  - [现有集成的显著改进](#noteworthy-improvements-to-existing-integrations)
+  - [现在可以通过 UI 设置](#now-available-to-set-up-from-the-ui)
+  - [集成质量等级成就](#integration-quality-scale-achievements)
+- [告别以下集成](#farewell-to-the-following)
+- [其他显著变化](#other-noteworthy-changes)
+  - [提升日志记录效率](#improved-logging-efficiency)
+  - [新的 Home Dashboard 越来越智能](#the-new-home-dashboard-keeps-getting-smarter)
+- [补丁版本](#patch-releases)
+  - [2025.11.1 - 11 月 7 日](#2025111---november-7)
+  - [2025.11.2 - 11 月 14 日](#2025112---november-14)
+  - [2025.11.3 - 11 月 21 日](#2025113---november-21)
+- [需要帮助？加入社区](#need-help-join-the-community)
+- [向后不兼容的变化](#backward-incompatible-changes)
+- [所有变更](#all-changes)
 
-_A huge thank you to all the contributors who made this release possible! And a special shout-out to [@bramkragten], [@JLo], [@MindFreeze], [@agners], and [@piitaya] who helped write the release notes this release. Also, [@silamon] and [@GemPolisher] for putting effort into tweaking its contents. Thanks to them, these release notes are in great shape. ❤️_
+_非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@bramkragten]、[@JLo]、[@MindFreeze]、[@agners] 和 [@piitaya]，他们帮助撰写了本版本的发布说明。还要感谢 [@silamon] 和 [@GemPolisher] 为调整其内容付出的努力。多亏了他们，这些发布说明才如此出色。❤️_
 
 [@agners]: https://github.com/agners
 [@bramkragten]: https://github.com/bramkragten
@@ -69,96 +68,96 @@ _A huge thank you to all the contributors who made this release possible! And a 
 [@piitaya]: https://github.com/piitaya
 [@silamon]: https://github.com/silamon
 
-## A brand new target picker
+## 全新的目标选择器
 
-Have you ever been building an automation and wondered, "Wait, which ceiling light is this?" when you see three entities all named "Ceiling light"? Or tried to figure out how many lights you're actually controlling when you target an entire floor or area?
+你是否曾在构建自动化时，看到三个都叫"吸顶灯"的实体，然后疑惑："等等，这是哪一盏吸顶灯？"或者，当你选择整个楼层或区域作为目标时，想弄清楚自己实际控制了多少盏灯？
 
-We've all been there. Until now, the target picker didn't show you the full picture. You couldn't see which device an entity belonged to or which area it was assigned to. And when you selected a floor or area as your target, you had no idea how many entities you were actually affecting. This uncertainty meant many of you stuck with targeting individual entities, even though larger targets (like areas and floors) can make your automations much more flexible.
+我们都经历过这种情况。在此之前，目标选择器不会向你展示完整的信息。你无法看到某个实体属于哪个设备，或被分配到了哪个区域。而当你选择楼层或区域作为目标时，你也不知道自己实际影响了多少个实体。这种不确定性让你们中的许多人只能坚持选择单个实体，尽管更大的目标（如区域和楼层）可以让你的自动化更加灵活。
 
-The new target picker changes all that. Now you get full context for everything you're targeting, and you can see exactly how many entities will be affected by your action.
+新的目标选择器改变了这一切。现在，你可以获得所选目标的完整上下文，并且可以准确看到你的动作将影响多少个实体。
 
 <img class="no-shadow" alt="Screenshot of a light action configuration with targets picked." src="/images/blog/2025-11/target-picker.png" />
 
-Want to dig deeper? You can expand any floor, area, or device to see exactly which entities are included and where they're coming from.
+想深入了解？你可以展开任何楼层、区域或设备，准确查看其中包含哪些实体以及它们来自哪里。
 
 <img class="no-shadow" alt="Screenshot of the details of a target." src="/images/blog/2025-11/target-details.png" />
 
-This makes it so much easier to build automations that scale with your home. When you target an area or floor, your automation automatically adapts as you add or remove devices. No more updating your automations every time you add a new light or sensor. Your automations just work, which is exactly how it should be.
+这让构建能够随你的家一起扩展的自动化变得容易得多。当你选择一个区域或楼层作为目标时，你的自动化会随着你添加或移除设备而自动调整。再也不用每次添加新灯或传感器时都更新自动化了。你的自动化就是能直接工作，这正是它应有的样子。
 
-## A brand new way to add triggers, conditions, and actions in your automations
+## 在自动化中添加触发器、条件和动作的全新方式
 
-It's no secret that we're currently working hard on making automations easier to create. After the release of the automation sidebar [two releases ago](/blog/2025/09/03/release-20259/#automation-editor-sidebar), we are now introducing a new dialog to add triggers, conditions, and actions.
+众所周知，我们目前正在努力让自动化更容易创建。在[两个版本前](/blog/2025/09/03/release-20259/#automation-editor-sidebar)发布自动化侧边栏之后，我们现在推出了一个用于添加触发器、条件和动作的新对话框。
 
-The changes are purely cosmetic: the dialog is bigger, so the description of each block is simpler to read, with a two-pane layout to ease both navigation and block selection.
+这些改动纯粹是外观上的：对话框更大了，因此每个构建块的描述更易于阅读，并采用双栏布局，方便导航和选择构建块。
 
 <img class="no-shadow" alt="Screenshot of the new dialog to add an action." src="/images/blog/2025-11/add-automation-dialog.png" />
 
-The building blocks (which are used to perform more complex conditions or sequences of actions, such as repeating actions or branching out your sequence into multiple paths) have been moved into the main dialog on a second tab. There is now a single entry point to add something to an automation instead of two, greatly reducing the number of buttons in complex automations.
+构建块（用于执行更复杂的条件或动作序列，例如重复动作或将序列分支为多条路径）已被移到主对话框的第二个标签页中。现在只需一个入口即可向自动化中添加内容，而不是两个，大大减少了复杂自动化中按钮的数量。
 
 <img class="no-shadow" alt="Screenshot of the new dialog to add a building block to an action." src="/images/blog/2025-11/add-automation-dialog-blocks.png" />
 
-As mentioned above, these changes are purely cosmetic, for now! But this new dialog is the foundation of what’s coming next, and we cannot wait to present that to you once it finally lands.
+如上所述，这些改动目前纯粹是外观上的！但这个新对话框是接下来内容的基础，我们迫不及待地想在它最终落地时呈现给你。
 
-## Naming entities on your dashboard
+## 在仪表盘上命名实体
 
-A few releases ago, we gave the entity picker a big upgrade by adding more context so you could easily see where each entity belongs ([May 2025 release](/blog/2025/05/07/release-20255/#picking-entities)). In this release, we're bringing that same flexibility to your dashboards.
+在几个版本之前，我们通过添加更多上下文对实体选择器进行了重大升级，让你可以轻松看到每个实体属于哪里（[2025 年 5 月版本](/blog/2025/05/07/release-20255/#picking-entities)）。在这个版本中，我们将同样的灵活性带到了你的仪表盘上。
 
-You can now choose how names appear on your cards: show the entity, device, area, floor, or even combine them. This gives you full control over how your dashboards look and feel. For example, in a dedicated section for a specific device, you might choose to display only the entity name to avoid repeating the device name on every card.
+你现在可以选择名称在卡片上的显示方式：显示实体、设备、区域、楼层，甚至将它们组合起来。这让你可以完全控制仪表盘的外观和感觉。例如，在某个特定设备的专属区域中，你可以选择只显示实体名称，以避免在每张卡片上重复设备名称。
 
-Of course, you can still set a custom name if you want complete control over the text shown.
+当然，如果你想完全控制显示的文本，仍然可以设置自定义名称。
 
-And the best part? If you rename an entity or device, your dashboards will automatically stay in sync. No more manual edits needed; everything just updates itself.
+最棒的是什么？如果你重命名了实体或设备，你的仪表盘会自动保持同步。不再需要手动编辑；一切都会自动更新。
 
 <img class="no-shadow" alt="Screenshot of the configuration dialog of a tile card." src="/images/blog/2025-11/card-naming.png" />
 
-## Energy pie
+## 能源饼图
 
-We've added a new layout to the devices energy graph: "pie" 🥧. You can toggle between the regular bar chart and the new pie chart by clicking the icon in the top-right corner.
+我们为设备能源图表添加了一个新布局："饼图" 🥧。你可以通过点击右上角的图标，在常规柱状图和新的饼图之间切换。
 
 <img class="no-shadow" alt="Screenshot showing the devices energy graph in pie layout." src="/images/blog/2025-11/pie-chart.png" />
 
-Doing this made the top-right corner of the other energy cards feel empty, so we used that space to display the total energy for the selected period. For example, if the date picker is set to today, the total solar energy for today will be displayed in the corner of the solar production graph card.
+这样做之后，其他能源卡片的右上角显得有些空旷，所以我们利用这个空间来显示所选时间段的总能源量。例如，如果日期选择器设置为今天，今天的太阳能总发电量将显示在太阳能发电图表卡片的角落。
 
-## Progress for Home Assistant and Add-on updates
+## Home Assistant 和附加组件更新的进度
 
-With this release, you can now track the progress of updates to Home Assistant and Add-ons (managed by the Supervisor)! The progress includes the stages of downloading and unpacking, so the time required will vary based on your internet speed, CPU performance, and system load. As a result, the progress is not reflected as perfectly linear, but it does still provide a good estimate of how far along the update is.
+在这个版本中，你现在可以跟踪 Home Assistant 和附加组件（由 Supervisor 管理）更新的进度！进度包括下载和解压阶段，因此所需时间会因你的网速、CPU 性能和系统负载而异。因此，进度并不是完美的线性反映，但它仍然能很好地估计更新的进展程度。
 
 <img class="no-shadow" alt="Screen recording showing an add-on update with progress reporting." src="/images/blog/2025-11/supervisor-progress-report.gif" />
 
-## Integrations
+## 集成
 
-Thanks to our community for keeping pace with the new {% term integrations %} and improvements to existing ones! You're all awesome. 🥰
+感谢我们的社区不断跟进新的 {% term integrations %} 以及对现有集成的改进！你们都很棒。🥰
 
-### New integrations
+### 新增集成
 
-We welcome the following new integrations in this release:
+我们欢迎此版本中的以下新集成：
 
-- **[Actron Air]**, added by [@kclif9]  
-  The Actron Air integration allows you to control Actron Air air conditioning controllers in Home Assistant.
+- **[Actron Air]**，由 [@kclif9] 添加  
+  Actron Air 集成允许你在 Home Assistant 中控制 Actron Air 空调控制器。
 
-- **[Sunricher DALI]**, added by [@niracler]  
-  Integrate with [Sunricher DALI], a platform for managing and monitoring DALI-based lighting systems.
+- **[Sunricher DALI]**，由 [@niracler] 添加  
+  与 [Sunricher DALI] 集成，这是一个用于管理和监控基于 DALI 的照明系统的平台。
 
-- **[Fing]**, added by [@Lorenzo-Gasparini]  
-  The [Fing] integration provides network scanning, device detection, and presence monitoring capabilities using the Fing platform.
+- **[Fing]**，由 [@Lorenzo-Gasparini] 添加  
+  [Fing] 集成使用 Fing 平台提供网络扫描、设备检测和在线状态监控功能。
 
-- **[Firefly III]**, added by [@erwindouna]  
-  Integrate with the [Firefly III project], a free open source personal finance manager with full transaction management, budgets, categories, and reports.
+- **[Firefly III]**，由 [@erwindouna] 添加  
+  与 [Firefly III 项目] 集成，这是一个免费开源的个人财务管理器，具有完整的交易管理、预算、类别和报告功能。
 
-- **[iNELS]**, added by [@epdevlab]  
-  Integrate with the [iNELS] smart home system to manage lighting, heating, and automation components for enhanced home control.
+- **[iNELS]**，由 [@epdevlab] 添加  
+  与 [iNELS] 智能家居系统集成，管理照明、供暖和自动化组件，增强家庭控制。
 
-- **[Lunatone Gateway]**, added by [@MoonDevLT]  
-  Integrate with [Lunatone Gateway], enabling control and monitoring of DALI lighting systems through Lunatone's DALI gateway interface.
+- **[Lunatone Gateway]**，由 [@MoonDevLT] 添加  
+  与 [Lunatone Gateway] 集成，通过 Lunatone 的 DALI 网关接口实现对 DALI 照明系统的控制和监控。
 
-- **[Meteo.lt]**, added by [@xE1H]  
-  The Meteo.lt integration uses meteorological data from the [Lithuanian Hydrometeorological Service] (LHMT) to provide regional weather forecasts for locations in Lithuania.
+- **[Meteo.lt]**，由 [@xE1H] 添加  
+  Meteo.lt 集成使用来自[立陶宛水文气象局]（LHMT）的气象数据，为立陶宛的地点提供区域天气预报。
 
-- **[Nintendo Parental Controls]**, added by [@pantherale0]  
-  The [Nintendo Parental Controls] integration connects with Nintendo's parental management service, allowing you to monitor and manage device usage and restrictions.
+- **[Nintendo Parental Controls]**，由 [@pantherale0] 添加  
+  [Nintendo Parental Controls] 集成与任天堂的家长管理服务连接，让你可以监控和管理设备的使用与限制。
 
-- **[OpenRGB]**, added by [@felipecrs]  
-  The [OpenRGB] integration allows unified control of RGB lighting across various hardware brands and devices through the OpenRGB project.
+- **[OpenRGB]**，由 [@felipecrs] 添加  
+  [OpenRGB] 集成允许通过 OpenRGB 项目统一控制各种硬件品牌和设备的 RGB 灯光。
 
 [@epdevlab]: https://github.com/epdevlab
 [@erwindouna]: https://github.com/erwindouna
@@ -181,27 +180,27 @@ We welcome the following new integrations in this release:
 [Nintendo Parental Controls]: /integrations/nintendo_parental_controls
 [OpenRGB]: /integrations/openrgb
 
-### Noteworthy improvements to existing integrations
+### 现有集成的显著改进
 
-It's not just new {% term integrations %} that have been added; existing integrations are also being constantly improved. Here are some of the noteworthy changes:
+不仅仅是添加了新的 {% term integrations %}；现有集成也在不断改进。以下是一些值得注意的变化：
 
-- The [SwitchBot] integration now supports garage door openers. Thanks [@zerzhang]!
-- [@tr4nt0r] added support for notifications to the [Habitica] integration. Nice work!
-- The [VegeHub] integration now has support for switches to control actuators. Cool [@Thulrus]!
-- The [Portainer] integration gained support for switches, buttons, and sensors, so you can control and monitor all your containers! Well done [@erwindouna]!
-- The [Volvo] integration can now show the location of your car and has buttons to control it. We got [@thomasddn] to thank for that!
-- [ElevenLabs] can now be used for speech-to-text. Thanks [@ehendrix23]!
-- You can now control the LEDs of supported [UniFi] network devices! Thanks [@Sese-Schneider]!
-- [@barneyonline] added binary sensors to the [Yardian] integration. Nice!
-- You can now set the temperature of your 3D printer's tool and bed with the [OctoPrint] integration. Thanks [@AmadeusW]!
-- The [Niko Home Control] integration now also adds your scenes into Home Assistant! Thanks [@VandeurenGlenn]!
-- Your [Control4] climate devices (for example, thermostats) are now supported in Home Assistant. Thanks [@davidrecordon]!
-- Support for controlling [Growatt] MIN/TLX inverters was added, and you can now enable grid charge! Thanks [@johanzander]!
-- [@hanwg] added event entities to the [Telegram] bot integration. You can use these entities to more easily automate when you get a message, for example! Cool!
-- The [Xbox] integration now has support for images! It shows an image of the game you are currently playing, the avatar, and the Gamerpic for yourself and your friends. Thanks [@tr4nt0r]!
-- [@AndyTempel] added support for solar production forecasting to [Victron Remote Monitoring], so you can now use it in the energy dashboard to see a forecast of how much solar energy you will produce today!
-- The [Shelly] integration now supports climate and valve entities. Thanks [@thecode]!
-- [@starkillerOG] improved the [Reolink] integration; it can now report bicycles and the type of person, vehicle, and animal. So you now know if a man or a woman is detected on your cameras. Great work!
+- [SwitchBot] 集成现在支持车库门 opener。感谢 [@zerzhang]！
+- [@tr4nt0r] 为 [Habitica] 集成添加了通知支持。干得漂亮！
+- [VegeHub] 集成现在支持用开关控制执行器。太酷了，[@Thulrus]！
+- [Portainer] 集成增加了对开关、按钮和传感器的支持，这样你就可以控制和监控你所有的容器了！做得好，[@erwindouna]！
+- [Volvo] 集成现在可以显示你汽车的位置，并带有控制它的按钮。我们要感谢 [@thomasddn]！
+- [ElevenLabs] 现在可以用于语音转文字。感谢 [@ehendrix23]！
+- 你现在可以控制受支持的 [UniFi] 网络设备的 LED 了！感谢 [@Sese-Schneider]！
+- [@barneyonline] 为 [Yardian] 集成添加了二进制传感器。不错！
+- 你现在可以使用 [OctoPrint] 集成设置 3D 打印机喷头和热床的温度。感谢 [@AmadeusW]！
+- [Niko Home Control] 集成现在也会将你的场景添加到 Home Assistant 中！感谢 [@VandeurenGlenn]！
+- 你的 [Control4] 气候设备（例如恒温器）现在在 Home Assistant 中受支持了。感谢 [@davidrecordon]！
+- 添加了对控制 [Growatt] MIN/TLX 逆变器的支持，你现在可以启用电网充电了！感谢 [@johanzander]！
+- [@hanwg] 为 [Telegram] 机器人集成添加了事件实体。例如，你可以使用这些实体更轻松地自动化处理收到消息时的操作！太酷了！
+- [Xbox] 集成现在支持图片！它会显示你当前正在玩的游戏图片、头像，以及你自己和朋友的 Gamerpic。感谢 [@tr4nt0r]！
+- [@AndyTempel] 为 [Victron Remote Monitoring] 添加了太阳能发电预测支持，所以你现在可以在能源仪表盘中使用它，查看你今天将产生多少太阳能的预测！
+- [Shelly] 集成现在支持气候和阀门实体。感谢 [@thecode]！
+- [@starkillerOG] 改进了 [Reolink] 集成；它现在可以报告自行车以及人、车辆和动物的具体类型。所以你现在可以知道你的摄像头上检测到的是男性还是女性。出色的工作！
 
 [SwitchBot]: /integrations/switchbot
 [Habitica]: /integrations/habitica
@@ -235,41 +234,41 @@ It's not just new {% term integrations %} that have been added; existing integra
 [@johanzander]: https://github.com/johanzander
 [@hanwg]: https://github.com/hanwg
 
-### Now available to set up from the UI
+### 现在可以通过 UI 设置
 
-While most {% term integrations %} can be set up directly from the Home Assistant user interface, some were only available using a YAML configuration. We keep moving more integrations to the UI, making them more accessible for everyone to set up and use.
+虽然大多数 {% term integrations %} 可以直接从 Home Assistant 用户界面设置，但有些之前只能通过 YAML 配置使用。我们正在持续将更多集成迁移到 UI，让每个人都能更轻松地设置和使用它们。
 
-The following integration is now available via the Home Assistant UI:
+以下集成现在可以通过 Home Assistant UI 使用：
 
-- **[London Underground]** by [@HarvsG]
+- **[London Underground]**，由 [@HarvsG] 提供
 
 [@HarvsG]: https://github.com/HarvsG
 [London Underground]: /integrations/london_underground
 
-### Integration quality scale achievements
+### 集成质量等级成就
 
-One thing we are incredibly proud of in Home Assistant is our [integration quality scale]. This scale helps us and our contributors to ensure integrations are of high quality, maintainable, and provide the best possible user experience.
+在 Home Assistant 中，让我们无比自豪的一件事就是我们的[集成质量等级]。这个等级帮助我们和贡献者确保集成具有高质量、可维护性，并提供最佳的用户体验。
 
-This release, we celebrate several {% term integrations %} that have improved their quality scale:
+在这个版本中，我们庆祝多个 {% term integrations %} 提升了它们的质量等级：
 
-- **Seven integrations reached platinum** 🏆
-  - [APC UPS Daemon], thanks to [@yuxincs]
-  - [IMGW-PIB], thanks to [@bieniu]
-  - [LG WebOS TV], thanks to [@thecode]
-  - [Mealie], thanks to [@andrew-codechimp]
-  - [NextDNS], thanks to [@bieniu]
-  - [ntfy], thanks to [@tr4nt0r]
-  - [Volvo], thanks to [@thomasddn]
+- **七个集成达到了铂金等级** 🏆
+  - [APC UPS Daemon]，感谢 [@yuxincs]
+  - [IMGW-PIB]，感谢 [@bieniu]
+  - [LG WebOS TV]，感谢 [@thecode]
+  - [Mealie]，感谢 [@andrew-codechimp]
+  - [NextDNS]，感谢 [@bieniu]
+  - [ntfy]，感谢 [@tr4nt0r]
+  - [Volvo]，感谢 [@thomasddn]
 
-- **Four integrations reached silver** 🥈
-  - [1-wire], thanks to [@epenet]
-  - [Ubiquiti airOS], thanks to [@CoMPaTech]
-  - [LetPot], thanks to [@jpelgrom]
-  - [Switcher], thanks to [@thecode]
+- **四个集成达到了白银等级** 🥈
+  - [1-wire]，感谢 [@epenet]
+  - [Ubiquiti airOS]，感谢 [@CoMPaTech]
+  - [LetPot]，感谢 [@jpelgrom]
+  - [Switcher]，感谢 [@thecode]
 
-This is a huge achievement for these integrations and their maintainers. The effort and dedication required to reach these quality levels is significant, as it involves extensive testing, documentation, error handling, and often complete rewrites of parts of the integration.
+对于这些集成及其维护者来说，这是一项巨大的成就。达到这些质量水平需要付出大量的努力和奉献，因为它涉及大量的测试、文档编写、错误处理，并且通常需要对集成的部分内容进行完全重写。
 
-A big thank you to all the contributors involved! 👏
+向所有参与的贡献者致以衷心的感谢！👏
 
 [integration quality scale]: /docs/quality_scale/
 
@@ -294,78 +293,77 @@ A big thank you to all the contributors involved! 👏
 [Switcher]: /integrations/switcher_kis
 [Volvo]: /integrations/volvo
 
-### Farewell to the following
+### 告别以下集成
+自本版本起，以下 {% term integrations %} 不再可用：
 
-The following {% term integrations %} are no longer available as of this release:
+- **Vultr** 已被移除。自其使用的 API v1 于 2023 年 9 月下线以来，该集成一直无法正常工作。
+- **IBM Watson IoT Platform** 已被移除。2020 年 9 月 8 日，IBM 宣布停止对 IBM Watson IoT Platform 的支持，并陆续终止了所有版本，直至 2022 年 9 月 30 日。
+- **Plum Lightpad** 已被移除。其服务器已关闭，导致该集成无法使用。
 
-- **Vultr** has been removed. The integration has not been working since the API v1 that it used was taken offline in September 2023.
-- **IBM Watson IoT Platform** has been removed. On September 8, 2020, IBM announced the withdrawal of its support for the IBM Watson IoT Platform and successively discontinued all versions until September 30, 2022.
-- **Plum Lightpad** has been removed. Their servers have been shut down, which made the integration non-functional.
+## 其他值得关注的变更
 
-## Other noteworthy changes
+本版本还有许多其他改进；以下是一些其他值得关注的变更：
 
-There are many more improvements in this release; here are some of the other noteworthy changes:
-
-- [@thecode] added [group] support for valves, so you can group multiple valves into one.
-- Searching in data tables got a lot better; you can now search over multiple columns at once. Thanks [@wendevlin]!
-- Energy graphs now show the total of the period in the top-right corner. Great addition, [@MindFreeze]!
-- Thanks to [@karwosts], you can now use images from any integration providing images for your dashboard background.
+- [@thecode] 为阀门添加了 [group] 支持，你可以将多个阀门分组为一个。
+- 数据表格中的搜索功能得到了大幅改进；现在你可以同时搜索多个列。感谢 [@wendevlin]！
+- 能源图表现在会在右上角显示该时段的总量。很棒的补充，[@MindFreeze]！
+- 感谢 [@karwosts]，你现在可以使用任何提供图片的集成的图片作为仪表盘背景。
 
 [@karwosts]: https://github.com/karwosts
 [@wendevlin]: https://github.com/wendevlin
 [group]: /integrations/group
 
-### Improved logging efficiency
+### 提升日志记录效率
 
-If you're using the Home Assistant Operating System, we have some great news for you! We've made our logging system way more efficient. 🚀
+如果你正在使用 Home Assistant Operating System，我们有一个好消息要告诉你！我们大幅提升了日志系统的效率。🚀
 
-You might not realize it, but all those Home Assistant logs you can find in **Settings** > **System** > **Logs** were actually being stored on your disk twice. 🙈
+你可能没有意识到，你在 **设置** > **系统** > **日志** 中看到的所有 Home Assistant 日志，实际上在磁盘上被存储了两份。🙈
 
-Home Assistant OS keeps all logs for everything, including Home Assistant itself, in a very efficient way, even across restarts! But on top of that, we were also writing them to a log file in your Home Assistant configuration folder.
+Home Assistant OS 以非常高效的方式保存所有日志，包括 Home Assistant 本身的日志，甚至可以跨重启保留！但除此之外，我们还会将它们写入 Home Assistant 配置文件夹中的一个日志文件。
 
-That's not ideal. It takes twice the disk space, but more importantly, it causes unnecessary wear on your storage medium, which means it will fail sooner. This is especially concerning if you're using an SD card in, for example, a Raspberry Pi.
+这并不理想。它占用两倍的磁盘空间，更重要的是，它会对你的存储介质造成不必要的磨损，这意味着它会更快地损坏。如果你在例如 Raspberry Pi 上使用 SD 卡，这一点尤其令人担忧。
 
-As of this release, we've stopped writing logs to the configuration folder. You can still view and download all logs from the Home Assistant settings page, just like before. We've adapted that page to read the logs from the OS directly instead.
+从本版本开始，我们不再将日志写入配置文件夹。你仍然可以像以前一样，从 Home Assistant 设置页面查看和下载所有日志。我们已对该页面进行了调整，改为直接从操作系统读取日志。
 
 {% tip %}
-Are you more into the command line? No worries, our Home Assistant CLI has you covered. Check it out by running `ha core logs --help` for more information.
+你更喜欢使用命令行？别担心，我们的 Home Assistant CLI 可以满足你的需求。运行 `ha core logs --help` 查看更多信息。
 {% endtip %}
 
-### The new Home Dashboard keeps getting smarter
+### 新的家居仪表盘越来越智能
 
-Following the improvements introduced in the latest releases, this release makes the experience even smoother and more intuitive.
+继最近几个版本引入的改进之后，本版本让体验更加流畅和直观。
 
-We've simplified and reorganized things:
+我们简化并重新组织了一些内容：
 
-- Suggested entities and favorites are now combined into a single, smart section, showing you what's most relevant in one place.
-- Areas are now grouped by floor, making it easier to browse and understand your home's layout at a glance.
-- The Lights, Climate, and Security views have been moved to their own dedicated dashboards, so you can access them directly under **Settings** > **Dashboards**. These dashboards now also include devices that aren't assigned to any specific area, ensuring nothing is overlooked.
+- 建议的实体和收藏现在合并为一个智能板块，在一个地方显示最相关的内容。
+- 区域现在按楼层分组，让你更容易浏览和一目了然地了解家中的布局。
+- 灯光、气候和安全视图已移至各自独立的仪表盘，你可以在 **设置** > **仪表盘** 下直接访问它们。这些仪表盘现在还包括未分配到任何特定区域的设备，确保不会遗漏任何内容。
 
-These improvements bring everything together more naturally, helping your Home Dashboard feel less like a setup and more like a true reflection of your home.
+这些改进让一切更自然地融合在一起，使你的家居仪表盘不再像是一个设置界面，而更像是你家的真实写照。
 
 <img class="no-shadow" alt="New built-in dashboards in dashboards config panel" src="/images/blog/2025-11/config-dashboards.png" />
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2025.11 in November.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release once a week, aiming for Friday.
+我们还将在 11 月为 Home Assistant 2025.11 发布补丁版本。
+这些补丁版本仅包含错误修复。我们的目标是每周发布一个补丁
+版本，通常在周五。
 
-### 2025.11.1 - November 7
+### 2025.11.1 - 11 月 7 日
 
-- Improve scan interval for Airthings Corentium Home 2 ([@LaStrada] - [#155694])
-- Remove `@progress_step` decorator from ZHA and Hardware integration ([@puddly] - [#155867])
-- Fix KNX Climate humidity DPT ([@farmio] - [#155942])
-- Truncate password before sending it to bcrypt ([@cdce8p] - [#155950])
-- Fix for corrupt restored state in miele consumption sensors ([@astrandb] - [#155966])
-- Handle empty fields in SolarEdge config flow ([@tronikos] - [#155978])
-- Fix SolarEdge unload failing when there are no sensors ([@tronikos] - [#155979])
-- Bump aioamazondevices to 8.0.1 ([@chemelli74] - [#155989])
-- Fix Growatt integration authentication error for legacy config entries ([@johanzander] - [#155993])
-- Bump tuya-device-sharing-sdk to 0.2.5 ([@epenet] - [#156014])
-- Bump onedrive-personal-sdk to 0.0.16 ([@zweckj] - [#156021])
-- Fix the exception caused by the missing Foscam integration key ([@Foscam-wangzhengyu] - [#156022])
-- Bump intents to 2025.11.7 ([@synesthesiam] - [#156063])
+- 改进 Airthings Corentium Home 2 的扫描间隔（[@LaStrada] - [#155694]）
+- 从 ZHA 和 Hardware 集成中移除 `@progress_step` 装饰器（[@puddly] - [#155867]）
+- 修复 KNX Climate 湿度 DPT（[@farmio] - [#155942]）
+- 在发送给 bcrypt 之前截断密码（[@cdce8p] - [#155950]）
+- 修复 miele 消耗传感器中恢复状态损坏的问题（[@astrandb] - [#155966]）
+- 处理 SolarEdge 配置流程中的空字段（[@tronikos] - [#155978]）
+- 修复 SolarEdge 在没有传感器时卸载失败的问题（[@tronikos] - [#155979]）
+- 将 aioamazondevices 升级到 8.0.1（[@chemelli74] - [#155989]）
+- 修复 Growatt 集成对旧版配置条目的身份验证错误（[@johanzander] - [#155993]）
+- 将 tuya-device-sharing-sdk 升级到 0.2.5（[@epenet] - [#156014]）
+- 将 onedrive-personal-sdk 升级到 0.0.16（[@zweckj] - [#156021]）
+- 修复由缺失的 Foscam 集成密钥引起的异常（[@Foscam-wangzhengyu] - [#156022]）
+- 将 intents 升级到 2025.11.7（[@synesthesiam] - [#156063]）
 
 [#155440]: https://github.com/home-assistant/core/pull/155440
 [#155694]: https://github.com/home-assistant/core/pull/155694
@@ -395,50 +393,50 @@ release once a week, aiming for Friday.
 [@tronikos]: https://github.com/tronikos
 [@zweckj]: https://github.com/zweckj
 
-### 2025.11.2 - November 14
+### 2025.11.2 - 11 月 14 日
 
-- Bump cronsim to 2.7 ([@dgomes] - [#155648])
-- Avoid firing discovery events when flows immediately create a config entry ([@puddly] - [#155753])
-- Remove arbitrary forecast limit for meteo_lt ([@xE1H] - [#155877])
-- Fix progress step bugs ([@emontnemery] - [#155923])
-- Make sure to clean register callbacks when mobile_app reloads ([@TimoPtr] - [#156028])
-- Bump pyportainer 1.0.13 ([@erwindouna] - [#155783])
-- Bump pyportainter 1.0.14 ([@erwindouna] - [#156072])
-- Log `HomeAssistantError`s in ZHA config flow ([@TheJulianJES] - [#156075])
-- Bump aio-ownet to 0.0.5 ([@jrieger] - [#156157])
-- Fix MFA Notify setup flow schema ([@abmantis] - [#156158])
-- Update xknx to 3.10.1 ([@farmio] - [#156177])
-- Forbid to choose state in Ukraine Alarm integration ([@PaulAnnekov] - [#156183])
-- Fix set_absolute_position angle ([@starkillerOG] - [#156185])
-- Fix config flow reconfigure for Comelit ([@chemelli74] - [#156193])
-- Bump pyvesync to 3.2.1 ([@cdnninja] - [#156195])
-- Fix Climate state reproduction when target temperature is `None` ([@mib1185] - [#156220])
-- Foscam Integration with Legacy Model Compatibility ([@Foscam-wangzhengyu] - [#156226])
-- Bump pypalazzetti lib from 0.1.19 to 0.1.20 ([@dotvav] - [#156249])
-- Bump pySmartThings to 3.3.2 ([@joostlek] - [#156250])
-- Correct migration to recorder schema 51 ([@emontnemery] - [#156267])
-- Improve logging of failing miele action commands ([@astrandb] - [#156275])
-- Ituran: Don't cache properties ([@shmuelzon] - [#156281])
-- tplink: handle repeated, unknown thermostat modes gracefully ([@rytilahti] - [#156310])
-- Check collation of statistics_meta DB table ([@emontnemery] - [#156327])
-- Fix support for Hyperion 2.1.1 ([@antoniocifu] - [#156343])
-- Update pyMill to 0.14.1 ([@Danielhiversen] - [#156396])
-- Prevent sensor updates caused by fluctuating “last seen” timestamps in Xbox integration ([@tr4nt0r] - [#156419])
-- Fix update progress in Teslemetry ([@Bre77] - [#156422])
-- Bump pyvesync to 3.2.2 ([@cdnninja] - [#156423])
-- Fix lamarzocco update status ([@zweckj] - [#156442])
-- Add firmware flashing debug loggers to hardware integrations ([@puddly] - [#156480])
-- URL-encode the RTSP URL in the Foscam integration ([@Foscam-wangzhengyu] - [#156488])
-- Update Home Assistant base image to 2025.11.0 ([@sairon] - [#156517])
-- Bump pySmartThings to 3.3.3 ([@joostlek] - [#156528])
-- Update bsblan to python-bsblan version 3.1.1 ([@liudger] - [#156536])
-- Bump reolink-aio to 0.16.5 ([@starkillerOG] - [#156553])
-- Bump python-open-router to 0.3.3 ([@joostlek] - [#156563])
-- Bump ZHA to 0.0.78 ([@TheJulianJES] - [#155937])
-- Bump ZHA to 0.0.79 ([@TheJulianJES] - [#156571])
-- Fix sfr_box entry reload ([@epenet] - [#156593])
-- Fix model_id in Husqvarna Automower ([@Thomas55555] - [#156608])
-- Add debounce to Alexa Devices coordinator ([@chemelli74] - [#156609])
+- 将 cronsim 升级到 2.7（[@dgomes] - [#155648]）
+- 当流程立即创建配置条目时避免触发发现事件（[@puddly] - [#155753]）
+- 移除 meteo_lt 的任意预报限制（[@xE1H] - [#155877]）
+- 修复进度步骤错误（[@emontnemery] - [#155923]）
+- 确保 mobile_app 重新加载时清理注册回调（[@TimoPtr] - [#156028]）
+- 将 pyportainer 升级到 1.0.13（[@erwindouna] - [#155783]）
+- 将 pyportainter 升级到 1.0.14（[@erwindouna] - [#156072]）
+- 在 ZHA 配置流程中记录 `HomeAssistantError`（[@TheJulianJES] - [#156075]）
+- 将 aio-ownet 升级到 0.0.5（[@jrieger] - [#156157]）
+- 修复 MFA Notify 设置流程架构（[@abmantis] - [#156158]）
+- 将 xknx 更新到 3.10.1（[@farmio] - [#156177]）
+- 禁止在 Ukraine Alarm 集成中选择状态（[@PaulAnnekov] - [#156183]）
+- 修复 set_absolute_position 角度（[@starkillerOG] - [#156185]）
+- 修复 Comelit 的配置流程重新配置（[@chemelli74] - [#156193]）
+- 将 pyvesync 升级到 3.2.1（[@cdnninja] - [#156195]）
+- 修复目标温度为 `None` 时的 Climate 状态重现（[@mib1185] - [#156220]）
+- Foscam 集成兼容旧型号（[@Foscam-wangzhengyu] - [#156226]）
+- 将 pypalazzetti 库从 0.1.19 升级到 0.1.20（[@dotvav] - [#156249]）
+- 将 pySmartThings 升级到 3.3.2（[@joostlek] - [#156250]）
+- 修正到记录器架构 51 的迁移（[@emontnemery] - [#156267]）
+- 改进 miele 操作命令失败的日志记录（[@astrandb] - [#156275]）
+- Ituran：不缓存属性（[@shmuelzon] - [#156281]）
+- tplink：优雅地处理重复的、未知的恒温器模式（[@rytilahti] - [#156310]）
+- 检查 statistics_meta 数据库表的排序规则（[@emontnemery] - [#156327]）
+- 修复对 Hyperion 2.1.1 的支持（[@antoniocifu] - [#156343]）
+- 将 pyMill 更新到 0.14.1（[@Danielhiversen] - [#156396]）
+- 防止 Xbox 集成中波动的"最后可见"时间戳引起的传感器更新（[@tr4nt0r] - [#156419]）
+- 修复 Teslemetry 中的更新进度（[@Bre77] - [#156422]）
+- 将 pyvesync 升级到 3.2.2（[@cdnninja] - [#156423]）
+- 修复 lamarzocco 更新状态（[@zweckj] - [#156442]）
+- 为硬件集成添加固件刷写调试日志记录器（[@puddly] - [#156480]）
+- 在 Foscam 集成中对 RTSP URL 进行 URL 编码（[@Foscam-wangzhengyu] - [#156488]）
+- 将 Home Assistant 基础镜像更新到 2025.11.0（[@sairon] - [#156517]）
+- 将 pySmartThings 升级到 3.3.3（[@joostlek] - [#156528]）
+- 将 bsblan 更新到 python-bsblan 3.1.1 版本（[@liudger] - [#156536]）
+- 将 reolink-aio 升级到 0.16.5（[@starkillerOG] - [#156553]）
+- 将 python-open-router 升级到 0.3.3（[@joostlek] - [#156563]）
+- 将 ZHA 升级到 0.0.78（[@TheJulianJES] - [#155937]）
+- 将 ZHA 升级到 0.0.79（[@TheJulianJES] - [#156571]）
+- 修复 sfr_box 条目重新加载（[@epenet] - [#156593]）
+- 修复 Husqvarna Automower 中的 model_id（[@Thomas55555] - [#156608]）
+- 为 Alexa Devices 协调器添加防抖（[@chemelli74] - [#156609]）
 
 [#155648]: https://github.com/home-assistant/core/pull/155648
 [#155753]: https://github.com/home-assistant/core/pull/155753
@@ -515,34 +513,34 @@ release once a week, aiming for Friday.
 [@xE1H]: https://github.com/xE1H
 [@zweckj]: https://github.com/zweckj
 
-### 2025.11.3 - November 21
+### 2025.11.3 - 11 月 21 日
 
-- Cache token info in Wallbox ([@hesselonline] - [#154147])
-- Bump version of python_awair to 0.2.5 ([@averybiteydinosaur] - [#155798])
-- Fix args passed to check_config script ([@tmonck] - [#155885])
-- update methods to non deprecated methods in vesync ([@cdnninja] - [#155887])
-- Fix wrong BrowseError module in Kode ([@charrus] - [#155971])
-- Bump universal-silabs-flasher to v0.1.0 ([@puddly] - [#156291])
-- Reset state on error during VOIP announcement ([@jaminh] - [#156384])
-- Bump pyiCloud to 2.2.0 ([@PaulCavill] - [#156485])
-- Fix is_matching in samsungtv config flow ([@FredrikM97] - [#156594])
-- Bump async-upnp-client to 0.46.0 ([@edenhaus] - [#156622])
-- Bump tplink-omada-api to 1.5.3 ([@MarkGodwin] - [#156645])
-- Fix missing description placeholders in MQTT subentry flow ([@jbouwh] - [#156684])
-- Fix missing `temperature_delta` device class translations ([@jbouwh] - [#156685])
-- Bump ohmepy and remove advanced_settings_coordinator ([@dan-r] - [#156764])
-- Fix blocking call in cync ([@epenet] - [#156782])
-- Lamarzocco fix websocket reconnect issue ([@zweckj] - [#156786])
-- Fix hvv_departures to pass config_entry explicitly to DataUpdateCoordinator ([@Copilot] - [#156794])
-- Bump aioautomower to 2.7.1 ([@Thomas55555] - [#156826])
-- Bump pySmartThings to 3.3.4 ([@joostlek] - [#156830])
-- Bump universal-silabs-flasher to 0.1.2 ([@puddly] - [#156849])
-- Bump onedrive-personal-sdk to 0.0.17 ([@zweckj] - [#156865])
-- Bump aiounifi to 88 ([@Sese-Schneider] - [#156867])
-- Rework CloudhookURL setup for mobile app ([@TimoPtr] - [#156940])
-- Bump go2rtc to 1.9.12 and go2rtc-client to 0.3.0 ([@edenhaus] - [#156948])
-- Update frontend to 20251105.1 ([@bramkragten] - [#156992])
-- Throttle Decora wifi updates ([@joostlek] - [#156994])
+- 在 Wallbox 中缓存令牌信息（[@hesselonline] - [#154147]）
+- 将 python_awair 版本升级到 0.2.5（[@averybiteydinosaur] - [#155798]）
+- 修复传递给 check_config 脚本的参数（[@tmonck] - [#155885]）
+- 将 vesync 中的方法更新为非弃用的方法（[@cdnninja] - [#155887]）
+- 修复 Kode 中错误的 BrowseError 模块（[@charrus] - [#155971]）
+- 将 universal-silabs-flasher 升级到 v0.1.0（[@puddly] - [#156291]）
+- 在 VOIP 播报期间出错时重置状态（[@jaminh] - [#156384]）
+- 将 pyiCloud 升级到 2.2.0（[@PaulCavill] - [#156485]）
+- 修复 samsungtv 配置流程中的 is_matching（[@FredrikM97] - [#156594]）
+- 将 async-upnp-client 升级到 0.46.0（[@edenhaus] - [#156622]）
+- 将 tplink-omada-api 升级到 1.5.3（[@MarkGodwin] - [#156645]）
+- 修复 MQTT 子条目流程中缺失的描述占位符（[@jbouwh] - [#156684]）
+- 修复缺失的 `temperature_delta` 设备类别翻译（[@jbouwh] - [#156685]）
+- 升级 ohmepy 并移除 advanced_settings_coordinator（[@dan-r] - [#156764]）
+- 修复 cync 中的阻塞调用（[@epenet] - [#156782]）
+- Lamarzocco 修复 websocket 重连问题（[@zweckj] - [#156786]）
+- 修复 hvv_departures 以将 config_entry 显式传递给 DataUpdateCoordinator（[@Copilot] - [#156794]）
+- 将 aioautomower 升级到 2.7.1（[@Thomas55555] - [#156826]）
+- 将 pySmartThings 升级到 3.3.4（[@joostlek] - [#156830]）
+- 将 universal-silabs-flasher 升级到 0.1.2（[@puddly] - [#156849]）
+- 将 onedrive-personal-sdk 升级到 0.0.17（[@zweckj] - [#156865]）
+- 将 aiounifi 升级到 88（[@Sese-Schneider] - [#156867]）
+- 重构移动应用的 CloudhookURL 设置（[@TimoPtr] - [#156940]）
+- 将 go2rtc 升级到 1.9.12，go2rtc-client 升级到 0.3.0（[@edenhaus] - [#156948]）
+- 将前端更新到 20251105.1（[@bramkragten] - [#156992]）
+- 对 Decora wifi 更新进行节流（[@joostlek] - [#156994]）
 
 [#154147]: https://github.com/home-assistant/core/pull/154147
 [#155798]: https://github.com/home-assistant/core/pull/155798
@@ -595,70 +593,70 @@ release once a week, aiming for Friday.
 [@tmonck]: https://github.com/tmonck
 [@zweckj]: https://github.com/zweckj
 
-## Need help? Join the community
+## 需要帮助？加入社区
 
-Home Assistant has a great community of users who are all more than willing to help each other out. So, join us!
+Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-Our very active [Discord chat server](/join-chat) is an excellent place to be, and don't forget to join our amazing [forums](https://community.home-assistant.io/).
+我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-Found a bug or issue? Please report it in our [issue tracker](https://github.com/home-assistant/core/issues) to get it fixed! Or check [our help page](/help) for guidance on more places you can go.
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解你可以前往的更多地方。
 
-Are you more into email? [Sign up for the Open Home Foundation Newsletter](/newsletter) to get the latest on features, things happening in our community, and other projects that support the Open Home straight into your inbox.
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将最新功能、社区动态以及支持 Open Home 的其他项目直接发送到你的收件箱。
 
-## Backward-incompatible changes
+## 向后不兼容的变更
 
-We do our best to avoid making changes to existing functionality that might unexpectedly impact your Home Assistant installation. Unfortunately, sometimes, it is inevitable.
+我们尽力避免对现有功能进行可能意外影响你的 Home Assistant 安装的更改。不幸的是，有时这是不可避免的。
 
-We always make sure to document these changes to make the transition as easy as possible for you. This release has the following backward-incompatible changes:
+我们始终确保记录这些变更，以便让你的过渡尽可能轻松。本版本包含以下向后不兼容的变更：
 
 ---
 
 {% details "Set assumed state to group if at least one child has assumed state" %}
 
-Previously, the group’s assumed state was always false, regardless of the state of its child entities.
+以前，分组的假定状态始终为 false，无论其子实体的状态如何。
 
-This has now changed:
+现在这已经改变：
 
-The group will now have an assumed state of `true` if at least one child entity has an assumed state.
-This makes the group's assumed state reflect the uncertainty of its children more accurately.
-These domains have been added: switch, fan, light, and cover.
+如果至少一个子实体具有假定状态，则该分组现在将具有 `true` 的假定状态。
+这使得分组的假定状态更准确地反映其子实体的不确定性。
+已添加以下域：switch、fan、light 和 cover。
 
-([@piitaya] - [#154163]) ([group docs])
+（[@piitaya] - [#154163]）（[group docs]）
 
 {% enddetails %}
 
 {% details "Asuswrt" %}
 
-The `last_time_reachable` attribute has been removed from the `asuswrt` device tracker.
-Use the `last_changed` attribute instead in your automations.
+`last_time_reachable` 属性已从 `asuswrt` 设备跟踪器中移除。
+请在你的自动化中改用 `last_changed` 属性。
 
-([@ollo69] - [#154219]) ([asuswrt docs])
+（[@ollo69] - [#154219]）（[asuswrt docs]）
 
 {% enddetails %}
 
 {% details "LG webOS TV" %}
 
-The state of LG webOS TV media player entities that do not have an automation trigger to turn on the device will be set to `unavailable` instead of `off`.
+没有用于打开设备的自动化触发器的 LG webOS TV 媒体播放器实体，其状态将被设置为 `unavailable` 而不是 `off`。
 
-([@thecode] - [#155164]) ([webostv docs])
+（[@thecode] - [#155164]）（[webostv docs]）
 
 {% enddetails %}
 
 {% details "Mealie" %}
 
-The `mealie` integration now requires Mealie version 2 or later.
+`mealie` 集成现在要求 Mealie 版本 2 或更高版本。
 
-Mealie version 1 is no longer supported. Version 2 was released in October 2024, so over a year ago. Given the differences between versions 1 and 2, we are no longer able to support or test backward compatibility with version 1.
+不再支持 Mealie 版本 1。版本 2 于 2024 年 10 月发布，也就是一年多以前。鉴于版本 1 和版本 2 之间的差异，我们已无法支持或测试与版本 1 的向后兼容性。
 
-([@andrew-codechimp] - [#153203]) ([mealie docs])
+（[@andrew-codechimp] - [#153203]）（[mealie docs]）
 
 {% enddetails %}
 
 {% details "Motion Blinds" %}
 
-The tilt position of `motion_blinds` devices has been corrected to align with the Home Assistant standards.
-The new tilt position will be: 0 = closed/covering the window opening, 100 = open/letting light through.
-The previous tilt position can be converted to the new tilt position as follows:
+`motion_blinds` 设备的倾斜位置已修正，以符合 Home Assistant 标准。
+新的倾斜位置为：0 = 关闭/遮住窗户开口，100 = 打开/让光线透过。
+之前的倾斜位置可以按如下方式转换为新的倾斜位置：
 
 - `new` = `100 - old`
 - `current_tilt_position` = `100 -> 0`
@@ -669,59 +667,59 @@ The previous tilt position can be converted to the new tilt position as follows:
 - `open_cover_tilt` -> `close_cover_tilt`
 - `close_cover_tilt` -> `open_cover_tilt`
 
-Any automations concerning Motion Blinds devices that use the `current_tilt_position` attribute or use tilt open/close will need to be adjusted.
+任何使用 `current_tilt_position` 属性或使用倾斜打开/关闭的 Motion Blinds 设备相关自动化都需要进行调整。
 
-([@starkillerOG] - [#149777]) ([motion_blinds docs])
+（[@starkillerOG] - [#149777]）（[motion_blinds docs]）
 
 {% enddetails %}
 
 {% details "Mobile app" %}
 
-The `mobile_app` integration, which supports the iPhone and Android companion apps, now handles zone-only updates better. When your companion app sends just the zone name (not the exact coordinates), the device tracker will show the zone's friendly name.
+支持 iPhone 和 Android 伴侣应用的 `mobile_app` 集成现在可以更好地处理仅限地理位置区域的更新。当你的伴侣应用只发送地理位置区域名称（而非精确坐标）时，设备跟踪器将显示该地理位置区域的友好名称。
 
-The `person` entity now shows the zone's friendly name (not its object ID) for custom zones. This might break existing automations that trigger on a person's state.
+对于自定义地理位置区域，`person` 实体现在显示该地理位置区域的友好名称（而非其对象 ID）。这可能会破坏基于人员状态触发的现有自动化。
 
-As an example, if you have a zone named `zone.kids_school` with the friendly name `School`:
+举个例子，如果你有一个名为 `zone.kids_school`、友好名称为 `School` 的地理位置区域：
 
-- **Before** this change, the state of the corresponding `person` and `device_tracker` entities would be `kids_school` when the "Location Sent" in the companion app was set to send "Zone Name Only" and `School` when it was set to "Exact".
-- **After** this change, the state of the corresponding `person` and `device_tracker` entities will be `School` for both the "Location Sent" settings in the companion app.
+- **在此变更之前**，当伴侣应用中的"发送位置"设置为仅发送"地理位置区域名称"时，相应的 `person` 和 `device_tracker` 实体的状态为 `kids_school`；当设置为"精确"时为 `School`。
+- **在此变更之后**，无论伴侣应用中的"发送位置"设置如何，相应的 `person` 和 `device_tracker` 实体的状态都将为 `School`。
 
-([@Ashus] - [#149453]) ([mobile_app docs])
+（[@Ashus] - [#149453]）（[mobile_app docs]）
 
 {% enddetails %}
 
 {% details "Nederlandse Spoorwegen" %}
 
-The Nederlandse Spoorwegen entity is now displayed as a timestamp entity, rather than a string. Please adapt your automations and scripts.
+Nederlandse Spoorwegen 实体现在显示为时间戳实体，而不是字符串。请调整你的自动化和脚本。
 
-([@joostlek] - [#154011]) ([nederlandse_spoorwegen docs])
+（[@joostlek] - [#154011]）（[nederlandse_spoorwegen docs]）
 
 {% enddetails %}
 
 {% details "ONVIF" %}
 
-The `Speed` parameter in the ONVIF `GoToPreset` action is now optional.
+ONVIF `GoToPreset` 动作中的 `Speed` 参数现在是可选的。
 
-The default of `0.5` is no longer set. If you want to restore the previous behavior you have to set `speed` to `0.5` in your action.
+不再设置 `0.5` 的默认值。如果你想恢复以前的行为，你必须在动作中将 `speed` 设置为 `0.5`。
 
-([@carlos-sarmiento] - [#149636]) ([onvif docs])
+（[@carlos-sarmiento] - [#149636]）（[onvif docs]）
 
 {% enddetails %}
 
 {% details "OralB" %}
 
-In the OralB integration, states and attributes have changed.
+在 OralB 集成中，状态和属性已发生变化。
 
-In multiple places, spaces have been replaced with underscores: 
+在多处，空格已被下划线取代：
 
-- Toothbrush state:
+- 电动牙刷状态：
 
   - `flight menu` → `flight_menu`
   - `selection menu` → `selection_menu`
   - `final test` → `final_test`
   - `pcb test` → `pcb_test`
   
-- Brushing mode:
+- 刷牙模式：
 
   - `daily clean` → `daily_clean`
   - `gum care` → `gum_care`
@@ -729,12 +727,12 @@ In multiple places, spaces have been replaced with underscores:
   - `super sensitive` → `super_sensitive`
   - `deep clean` → `deep_clean`
 
-- Pressure:
+- 压力：
 
   - `power button pressed` → `power_button_pressed`
   - `button pressed` → `button_pressed`
 
-- Sector:
+- 区域：
 
   - `no sector` → `no_sector`
   - `sector 1` → `sector_1`
@@ -742,44 +740,44 @@ In multiple places, spaces have been replaced with underscores:
   - `sector 3` → `sector_3`
   - `sector 4` → `sector_4`
 
-Automations should be updated to use the new states and attributes.
+应更新自动化以使用新的状态和属性。
 
-([@tr4nt0r] - [#153605]) ([oralb docs])
+（[@tr4nt0r] - [#153605]）（[oralb docs]）
 
 {% enddetails %}
 
 {% details "Renault" %}
 
-The discovery of Renault functionality was previously based on assumptions that may have created invalid and non-functional entities.
-These will no longer be created.
+以前，Renault 功能的发现基于一些假设，这些假设可能创建了无效且无法使用的实体。
+这些实体将不再被创建。
 
-([@epenet] - [#154137]) ([renault docs])
+（[@epenet] - [#154137]）（[renault docs]）
 
 {% enddetails %}
 
 {% details "Traccar Server" %}
 
-The Traccar integration has been updated to use a more secure API Token for authentication. This is a required, one-time breaking change to align with Traccar's security recommendations and ensure the integration continues to work.
+Traccar 集成已更新为使用更安全的 API 令牌进行身份验证。这是一次必需的、一次性的破坏性变更，以符合 Traccar 的安全建议并确保集成继续正常工作。
 
-This release migrates the integration away from the older username/password method, ensuring continued stability and security for all users while also allowing users with SSO-based setups to use the integration.
+本版本将该集成从旧的用户名/密码方式迁移出来，确保所有用户的持续稳定性和安全性，同时允许使用基于 SSO 设置的用户使用该集成。
 
-When you update Home Assistant, the existing Traccar integration will need to be re-authenticated:
+当你更新 Home Assistant 时，现有的 Traccar 集成将需要重新进行身份验证：
 
-1. Generate an API Token on your Traccar server (you'll find this option in your Traccar server's user settings).
-2. Go to **Settings** > **Devices & services** > **Traccar Server**.
-3. Click "Reconfigure" and enter your new API Token when prompted.
+1. 在你的 Traccar 服务器上生成一个 API 令牌（你可以在 Traccar 服务器的用户设置中找到此选项）。
+2. 前往 **设置** > **设备与服务** > **Traccar Server**。
+3. 点击"重新配置"，并在提示时输入你的新 API 令牌。
 
-Once you've done this, your Traccar devices and entities will work exactly as they did before.
+完成这些操作后，你的 Traccar 设备和实体将像以前一样正常工作。
 
-([@pantherale0] - [#155297]) ([traccar_server docs])
+（[@pantherale0] - [#155297]）（[traccar_server docs]）
 
 {% enddetails %}
 
 {% details "Xbox" %}
 
-The `Account tier` and `Gold tenure` sensors have been retired, as they no longer receive updates following the transition from Xbox Live Gold to Xbox Game Pass. Additionally, the `In party` and `In multiplayer` binary sensors have been removed, since they’ve been non-functional for quite some time.
+`Account tier` 和 `Gold tenure` 传感器已被弃用，因为自 Xbox Live Gold 过渡到 Xbox Game Pass 以来，它们不再接收更新。此外，`In party` 和 `In multiplayer` 二进制传感器已被移除，因为它们已经很长时间无法使用了。
 
-([@tr4nt0r] - [#154891]) ([xbox docs])
+（[@tr4nt0r] - [#154891]）（[xbox docs]）
 
 {% enddetails %}
 
@@ -857,17 +855,16 @@ The `Account tier` and `Gold tenure` sensors have been retired, as they no longe
 [analytics_insights docs]: /integrations/analytics_insights/
 [traccar_server docs]: /integrations/traccar_server/
 [xbox docs]: /integrations/xbox/
+如果您是一名自定义集成开发者，想了解适用于您的集成的变更和新功能，请务必关注我们的[开发者博客][devblog]。以下是本次发布中最值得关注的变更：
 
-If you are a custom integration developer and want to learn about changes and new features available for your integration, be sure to follow our [developer blog][devblog]. The following changes are the most notable for this release:
-
-- [Changes to the recorder statistics API](https://developers.home-assistant.io/blog/2025/10/16/recorder-statistics-api-changes)
-- [Device filter has been removed from target selector](https://developers.home-assistant.io/blog/2025/10/14/device-filter-removed-from-target-selector)
-- [Service translations removed from WebSocket get_services and REST /api/services](https://developers.home-assistant.io/blog/2025/10/24/service-web-api-changes)
-- [TemperatureConverter.convert_interval deprecation](https://developers.home-assistant.io/blog/2025/11/04/convert-interval-deprecation/)
-- [Update coordinator now allows retriggering](https://developers.home-assistant.io/blog/2025/10/05/coordinator-retrigger)
+- [recorder 统计 API 的变更](https://developers.home-assistant.io/blog/2025/10/16/recorder-statistics-api-changes)
+- [目标选择器中已移除设备过滤器](https://developers.home-assistant.io/blog/2025/10/14/device-filter-removed-from-target-selector)
+- [WebSocket get_services 和 REST /api/services 中已移除服务翻译](https://developers.home-assistant.io/blog/2025/10/24/service-web-api-changes)
+- [TemperatureConverter.convert_interval 弃用](https://developers.home-assistant.io/blog/2025/11/04/convert-interval-deprecation/)
+- [更新协调器现在允许重新触发](https://developers.home-assistant.io/blog/2025/10/05/coordinator-retrigger)
 
 [devblog]: https://developers.home-assistant.io/blog/
 
-## All changes
+## 所有变更
 
-Of course, there is a lot more in this release. You can find a list of all changes here: [Full changelog for Home Assistant Core 2025.11](/changelogs/core-2025.11)
+当然，本次发布还包含更多内容。您可以在此处查看所有变更的列表：[Home Assistant Core 2025.11 完整更新日志](/changelogs/core-2025.11)

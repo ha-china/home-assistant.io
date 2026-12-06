@@ -1160,7 +1160,6 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 - 将 onedrive-personal-sdk 升级到 0.0.13（[@zweckj] - [#139846]）
 - 将 intents 升级到 2025.3.5（[@synesthesiam] - [#139851]）
 - 修复 SmartThings 中无已禁用功能的问题（[@joostlek] - [#139860]）
-
 ## 2025.3.1 版本 - 3 月 7 日
 - 检查 SmartThings 空调是否支持需求负载控制（[@Ishima] - [#139616]）
 - 修复 LMS 服务上 Squeezebox 时长传感器实体的测量单位（[@peteS-UK] - [#139861]）
@@ -1241,7 +1240,7 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 [@peteS-UK]: https://github.com/peteS-UK
 [@zxdavb]: https://github.com/zxdavb
 
-## Release 2025.3.2 - March 11
+## 2025.3.2 版本 - 3 月 11 日
 
 - 当 Home Assistant 未运行时不允许创建备份（[@emontnemery] - [#139499]）
 - 将 govee_ble 升级到 0.43.1（[@moosilauke18] - [#139862]）
@@ -1344,8 +1343,7 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 [@tr4nt0r]: https://github.com/tr4nt0r
 [@zxdavb]: https://github.com/zxdavb
 
-## Release 2025.3.3 - March 14
-
+## 2025.3.3 版本 - 3 月 14 日
 - 修复当为空时所有 Roborock 地图被设置为错误地图的缺陷（[@Lash-L] - [#138493]）
 - 将 pysuezV2 升级到 2.0.4（[@jb101010-2] - [#139824]）
 - 将 upb-lib 升级到 0.6.1（[@gwww] - [#140212]）
@@ -1389,7 +1387,7 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 [@joostlek]: https://github.com/joostlek
 [@jpbede]: https://github.com/jpbede
 
-## Release 2025.3.4 - March 21
+## Release 2025.3.4 - 3月21日
 
 - 修复 Home Connect 家电数据的初始获取以处理 API 速率限制错误（[@Diegorro98] - [#139379]）
 - 在 Home Connect 实体获取时处理 API 速率限制错误（[@Diegorro98] - [#139384]）

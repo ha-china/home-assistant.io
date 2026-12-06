@@ -2470,4 +2470,3 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 [@yuxincs]: https://github.com/yuxincs
 [@zerzhang]: https://github.com/zerzhang
 [@zweckj]: https://github.com/zweckj
-        

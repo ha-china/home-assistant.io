@@ -13,7 +13,7 @@ og_image: /images/blog/2023-11-green-release/green-image.jpg
 ---
 我们很高兴地告诉大家，Home Assistant Green 现已在我们全球网络中的大多数分销商处发售。如果您一直在等待离您更近的商店出售 Home Assistant Green，现在就查看我们的分销商列表，找到您附近的分销商：
 
-<a href="/green?order" class="btn">Buy Home Assistant Green</a>
+<a href="/green?order" class="btn">购买 Home Assistant Green</a>
 
 ![Home Assistant Green 的照片](/images/blog/2023-11-green-release/green-image.jpg)
 <!--more-->
