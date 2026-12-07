@@ -22,7 +22,7 @@
  * scripts/failed-<listname>.txt for a later retry run.
  */
 
-import { readFile, writeFile, appendFile, unlink } from "node:fs/promises";
+import { readFile, writeFile, appendFile, unlink, mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { randomBytes } from "node:crypto";
@@ -512,6 +512,13 @@ async function translateFile(path) {
   let mismatch = translated === null || !fingerprintsMatch(structuralFingerprint(fm + translated), fingerprint);
   if (mismatch) {
     console.error(`  fingerprint ${path}\n    source:      ${JSON.stringify(fingerprint)}\n    1st attempt: ${translated === null ? "placeholder lost" : JSON.stringify(structuralFingerprint(fm + translated))}\n    1st head:    ${translated === null ? "" : JSON.stringify(translated.slice(0, 120))}`);
+    if (translated !== null && process.env.DEBUG_DUMP) {
+      const dumpDir = "scripts/debug-dump";
+      await mkdir(dumpDir, { recursive: true });
+      const base = path.split("/").pop().replace(/[^\w.-]/g, "_");
+      await writeFile(`${dumpDir}/${base}.bad.txt`, fm + translated, "utf8").catch(() => {});
+      await writeFile(`${dumpDir}/${base}.src.txt`, original, "utf8").catch(() => {});
+    }
     translated = await attemptTranslate(RETRY_NOTE);
     mismatch = translated === null || !fingerprintsMatch(structuralFingerprint(fm + translated), fingerprint);
     if (mismatch) {
