@@ -8,26 +8,25 @@ since: "2026.11"
 related_actions:
   - mijn_farmad_apotheek.order_medication
 ---
+**搜索药品**动作通过产品名称或 CNK 代码搜索 Farmad 药店的产品目录。它最多返回 25 个产品，包含价格和库存信息，作为[响应数据](/docs/automation/action/#use-templates-to-handle-response-data)供你在自动化或脚本的其余部分使用。例如，你可以在使用[订购药品](/actions/mijn_farmad_apotheek.order_medication/)动作下单之前，先查询产品的 CNK 代码。
 
-The **Search medication** action searches the product catalog of a Farmad pharmacy by product name or CNK code. It returns up to 25 products with price and stock, as [response data](/docs/automation/action/#use-templates-to-handle-response-data) you can use in the rest of your automation or script. For example, you can look up the CNK code of a product before ordering it with the [Order medication](/actions/mijn_farmad_apotheek.order_medication/) action.
-
-This action does not support targets. You select the pharmacy through the **Pharmacy** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。你需要通过**药房**字段选择药房，而不是选择区域、设备、实体或标签。
 
 {% include actions/ui_header.md %}
 
-To search the catalog from an automation or a script:
+要从自动化或脚本中搜索产品目录：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Mijn Farmad Apotheek: Search medication**.
-6. Under **Search term**, enter the product name or CNK code to search for.
-7. Under **Pharmacy**, enter the APB number of the pharmacy to search in, for example `343602`.
-8. In the **Response variable** field, enter a name to store the results in, such as `search_result`. This field is required for this action.
-9. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Mijn Farmad Apotheek: Search medication**。
+6. 在**搜索词**下，输入要搜索的产品名称或 CNK 代码。
+7. 在**药房**下，输入要搜索的药房的 APB 编号，例如 `343602`。
+8. 在**响应变量**字段中，输入一个用于存储结果的名称，例如 `search_result`。此动作必须填写该字段。
+9. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Search term:
@@ -40,7 +39,7 @@ Pharmacy:
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mijn_farmad_apotheek.search_medication`. A basic example looks like this:
+在 YAML 中，此动作称为 `mijn_farmad_apotheek.search_medication`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,11 +50,11 @@ action: |
   response_variable: search_result
 {% endexample %}
 
-This searches for paracetamol at the pharmacy with APB number 343602 and stores the matching products in `search_result`.
+这会在 APB 编号为 343602 的药房搜索对乙酰氨基酚，并将匹配的产品存储在 `search_result` 中。
 
-### Options in YAML
+### YAML 中的选项
 
-YAML sometimes provides additional options for more complex use cases that are not available through the UI.
+YAML 有时会为更复杂的使用场景提供 UI 中不可用的额外选项。
 
 {% options_yaml %}
 query:
@@ -70,21 +69,21 @@ apb:
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns a `products` list with up to 25 products. Each product has these fields:
+此动作返回一个 `products` 列表，最多包含 25 个产品。每个产品具有以下字段：
 
-- `cnk`: The CNK code of the product.
-- `description`: The product name, in Dutch.
-- `brand`: The brand of the product.
-- `package_quantity`: The quantity in the package, such as the number of tablets in a box, or `null` when unknown.
-- `price`: The sales price at the pharmacy, or `null` when unknown.
-- `stock`: The number of items in stock, or `null` when unknown.
-- `is_on_prescription`: Whether the product requires a prescription.
+- `cnk`：产品的 CNK 代码。
+- `description`：产品名称，为荷兰语。
+- `brand`：产品的品牌。
+- `package_quantity`：包装内的数量，例如一盒药片中的片数，未知时为 `null`。
+- `price`：药房的售价，未知时为 `null`。
+- `stock`：库存数量，未知时为 `null`。
+- `is_on_prescription`：该产品是否需要处方。
 
-An example response:
+响应示例：
 
 ```yaml
 products:
@@ -97,27 +96,27 @@ products:
     is_on_prescription: false
 ```
 
-## Good to know
+## 注意事项
 
-- The search matches product names. A full CNK code matches its own product.
-- Product names in the results are in Dutch.
+- 搜索会匹配产品名称。完整的 CNK 代码会匹配其对应的产品。
+- 结果中的产品名称为荷兰语。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: check the price and stock of a product
+### 自动化：检查产品的价格和库存
 
-Each week, this automation looks up a product at your pharmacy and sends the price and the stock of the first match to a phone. When the search returns no product, or when the price or the stock is unknown, the message says so. It uses a schedule {% term helper %}: create the helper with a weekly rule first.
+每周，此自动化会在你的药房查询一个产品，并将第一个匹配结果的价格和库存发送到手机。当搜索没有返回产品，或价格或库存未知时，消息会说明相应情况。它使用一个日程辅助元素 {% term helper %}：请先创建一个带有每周规则的辅助元素。
 
-- **Trigger**: Schedule block started
-  - **Target**: Weekly price check (`schedule.weekly_price_check`)
-- **Action**: Mijn Farmad Apotheek: Search medication
-  - **Search term**: paracetamol 500 mg
-  - **Pharmacy**: 343602
-  - **Response variable**: `search_result`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：日程块已启动
+  - **目标**：每周价格检查(`schedule.weekly_price_check`)
+- **动作**：Mijn Farmad Apotheek: Search medication
+  - **搜索词**：paracetamol 500 mg
+  - **药房**：343602
+  - **响应变量**：`search_result`
+- **动作**：发送通知消息
+  - **目标**：我的设备(`notify.my_device`)
 
 {% details "YAML example for a weekly price and stock notification" %}
 
@@ -153,19 +152,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: get a daily message when a product is in stock
+### 自动化：当产品有货时获取每日消息
 
-Each day, this automation looks up a product at your pharmacy by its CNK code. When the product is in stock, it sends a message to a phone. The message repeats every day while the product stays in stock.
+每天，此自动化会通过 CNK 代码在你的药房查询一个产品。当产品有货时，它会向手机发送一条消息。只要产品持续有货，该消息就会每天重复发送。
 
-- **Trigger**: Time: 09:00
-- **Action**: Mijn Farmad Apotheek: Search medication
-  - **Search term**: 3093242
-  - **Pharmacy**: 343602
-  - **Response variable**: `search_result`
-- **Action**: If-then
-  - **If**: The product has more than zero items in stock
-  - **Then**: Send a notification message
-    - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间：09:00
+- **动作**：Mijn Farmad Apotheek: Search medication
+  - **搜索词**：3093242
+  - **药房**：343602
+  - **响应变量**：`search_result`
+- **动作**：如果-则
+  - **如果**：产品库存数量大于零
+  - **则**：发送通知消息
+    - **目标**：我的设备(`notify.my_device`)
 
 {% details "YAML example for a daily in-stock message" %}
 

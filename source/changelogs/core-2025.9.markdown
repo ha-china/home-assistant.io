@@ -597,7 +597,6 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 - 修复 `growatt_server` 中 "State of charge" 传感器的命名（[@NoRi2909] - [#151619]）
 - 升级 intents（[@synesthesiam] - [#151627]）
 - 将前端更新到 20250903.2（[@bramkragten] - [#151629]）
-
 ## 2025.9.1 版本 - 9 月 5 日
 - 添加对已迁移 Hue 网桥的支持（[@marcelveldt] - [#151411]）
 - 添加缺失的设备触发器持续时间本地化（[@karwosts] - [#151578]）
@@ -770,7 +769,6 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 [@wollew]: https://github.com/wollew
 
 ## 2025.9.3 版本 - 9 月 13 日
-
 - 将 habluetooth 升级到 5.6.4（[@bdraco] - [#152227]）
 
 [#152227]: https://github.com/home-assistant/core/pull/152227

@@ -745,7 +745,6 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 [@tsvi]: https://github.com/tsvi
 
 ## 2025.6.2 版本 - 6 月 23 日
-
 - 从 Rachio 日历事件中移除地址信息（[@brg468] - [#145896]）
 - 将 uiprotect 升级到 7.12.0（[@RaHehl] - [#146337]）
 - 将 uiprotect 升级到 7.13.0（[@RaHehl] - [#146410]）

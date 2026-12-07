@@ -1,3 +1,3 @@
-## Using this action in YAML
+## 在 YAML 中使用此动作
 
-If you work directly in YAML, or you want to know exactly what Home Assistant does under the hood, this section has the technical reference. It lists the field names you use in YAML, their types, and which ones are required. For how an automation or a script is built in YAML, refer to [Automations in YAML](/docs/automation/yaml/) and [Scripts](/docs/script/).
+如果你直接在 YAML 中工作，或者想确切了解 Home Assistant 在底层做了什么，本节提供了技术参考。它列出了你在 YAML 中使用的字段名称、它们的类型，以及哪些是必需的。有关如何在 YAML 中构建自动化或脚本，请参阅 [YAML 中的自动化](/docs/automation/yaml/) 和 [脚本](/docs/script/)。

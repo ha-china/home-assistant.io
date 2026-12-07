@@ -296,7 +296,6 @@ Home Assistant 新增了一个全新的实体类型：阀门！
 [Southwestern Electric Power Company (SWEPCO)]: /integrations/swepco
 
 ## 现已可通过用户界面设置的集成
-
 以下集成现在可以通过 Home Assistant 用户界面进行设置：
 
 - **[Netgear LTE]**，由 [@tkdrob] 完成
@@ -392,7 +391,7 @@ Home Assistant 新增了一个全新的实体类型：阀门！
 [@raman325]: https://github.com/raman325
 [@tronikos]: https://github.com/tronikos
 
-## Release 2024.1.2 - 1月6日
+## 2024.1.2 版本 - 1 月 6 日
 
 - 修复 System Bridge 中播放/暂停功能的支持（[@timmo001] - [#103423]）
 - 修复向 streamlabs water 传递正确的位置 ID（[@joostlek] - [#107291]）
@@ -414,7 +413,7 @@ Home Assistant 新增了一个全新的实体类型：阀门！
 [@thecode]: https://github.com/thecode
 [@timmo001]: https://github.com/timmo001
 
-## Release 2024.1.3 - 1月12日
+## 2024.1.3 版本 - 1 月 12 日
 
 - 为 A. O. Smith 集成添加诊断功能（[@bdr99] - [#106343]）
 - 在 Enphase Envoy 中捕获缺失的逆变器（[@catsmanac] - [#106730]）
@@ -544,7 +543,6 @@ Home Assistant 新增了一个全新的实体类型：阀门！
 [@thecode]: https://github.com/thecode
 [@vexofp]: https://github.com/vexofp
 [@zxdavb]: https://github.com/zxdavb
-
 ## Release 2024.1.4 - 1月19日
 
 - 修复 MatrixBot 未按命令解析房间别名的问题（[@PaarthShah] - [#106347]）

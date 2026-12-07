@@ -1,28 +1,28 @@
-## Install Home Assistant Container
+## 安装 Home Assistant Container
 
 {% if page.installation_type != 'alternative' %}
-These below instructions are for an installation of {% term "Home Assistant Container" %} running in your own container environment, which you manage yourself. Any [OCI](https://opencontainers.org/) compatible runtime can be used, however this guide will focus on installing it with Docker.
+以下说明适用于在您自行管理的容器环境中运行 {% term "Home Assistant Container" %} 的安装方式。任何兼容 [OCI](https://opencontainers.org/) 的运行时都可以使用，但本指南将重点介绍使用 Docker 进行安装。
 
 {% note %}
-This installation type **does not have access to apps**. If you want to use apps, you need to use another installation type. The recommended type is {% term "Home Assistant Operating System" %}. Checkout the [overview table of installation types](/installation/#about-installation-types) to see the differences.
+此安装类型**无法使用应用**。如果您想使用应用，则需要使用其他安装类型。推荐使用 {% term "Home Assistant Operating System" %}。请查看[安装类型概览表](/installation/#about-installation-types)以了解各类型之间的差异。
 {% endnote %}
 
 {% important %}
 
-<b>Prerequisites</b>
-This guide assumes that you already have an operating system setup and a container runtime installed (like Docker).
+<b>前提条件</b>
+本指南假设您已经设置好操作系统并安装了容器运行时（如 Docker）。
 
-If you are using Docker, you need Docker Engine 23.0.0 or later. Docker _Desktop_ will not work; you must use Docker _Engine_.
+如果您使用 Docker，则需要 Docker Engine 23.0.0 或更高版本。Docker _Desktop_ 无法使用；您必须使用 Docker _Engine_。
 
 {% endimportant %}
 
-### Platform installation
+### 平台安装
 
-Installation with Docker is straightforward. Adjust the following command so that:
+使用 Docker 安装非常简单。请调整以下命令，使得：
 
-- `/PATH_TO_YOUR_CONFIG` points at the folder where you want to store your configuration and run it. Make sure that you keep the `:/config` part.
-- `MY_TIME_ZONE` is a [tz database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), like `TZ=America/Los_Angeles`.
-- D-Bus is optional but required if you plan to use the [Bluetooth integration](/integrations/bluetooth).
+- `/PATH_TO_YOUR_CONFIG` 指向您希望存储配置并运行它的文件夹。请确保保留 `:/config` 部分。
+- `MY_TIME_ZONE` 是一个 [tz 数据库名称](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)，例如 `TZ=America/Los_Angeles`。
+- D-Bus 是可选的，但如果您计划使用[蓝牙集成](/integrations/bluetooth)，则是必需的。
 
 {% endif %}
 
@@ -32,17 +32,17 @@ Installation with Docker is straightforward. Adjust the following command so tha
   {% include installation/container/cli.md %}
 {% endif %}
 
-Once the Home Assistant Container is running Home Assistant should be accessible using `http://<host>:8123` (replace <host> with the hostname or IP of the system). You can continue with onboarding.
+Home Assistant Container 运行后，应可通过 `http://<host>:8123` 访问 Home Assistant（将 <host> 替换为系统的主机名或 IP 地址）。您可以继续进行初始设置。
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
-### Restart Home Assistant
+### 重启 Home Assistant
 
-If you change the configuration, you have to restart the server. To do that you have 3 options.
+如果您更改了配置，则必须重启服务器。为此您有 3 种选择。
 
-1. Go to {% my system_dashboard title="**Settings** > **System**" %}. In the top-right corner, select the power {% icon "mdi:power" %} icon, select **Restart Home Assistant**, and then select **Restart**.
-2. Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, select the **Restart Home Assistant** action (`homeassistant.restart`), and then select **Perform action**.
-3. Restart it from a terminal.
+1. 前往 {% my system_dashboard title="**Settings** > **System**" %}。在右上角，选择电源 {% icon "mdi:power" %} 图标，选择**重启 Home Assistant**，然后选择**重启**。
+2. 前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}，选择**重启 Home Assistant** 动作(`homeassistant.restart`)，然后选择**执行动作**。
+3. 从终端重启。
 
 {% tabbed_block %}
 
@@ -62,18 +62,18 @@ If you change the configuration, you have to restart the server. To do that you 
 
 {% endtabbed_block %}
 
-For other ways to apply changes, such as a quick reload without a restart, refer to [Reloading, restarting, rebooting, and shutting down](/common-tasks/general/restarting/#which-option-to-use).
+有关应用更改的其他方式（例如无需重启的快速重载），请参阅[重载、重启、重新启动和关闭](/common-tasks/general/restarting/#which-option-to-use)。
 
-### Allow time for a clean shutdown
+### 留出时间进行正常关闭
 
-When the container is stopped or restarted, Docker sends `SIGTERM` and then forcibly stops the container after a timeout, which is 10 seconds by default. Home Assistant can need longer than that to close its database. If it is stopped before it has finished, the next start logs warnings such as:
+当容器停止或重启时，Docker 会发送 `SIGTERM`，然后在超时后强制停止容器，默认超时为 10 秒。Home Assistant 可能需要更长时间来关闭其数据库。如果它在完成之前被停止，下次启动时会记录如下警告：
 
 ```txt
 Ended unfinished session
 The system could not validate that the sqlite3 database at //config/home-assistant_v2.db was shutdown cleanly
 ```
 
-To give the shutdown more time, increase the timeout:
+要给关闭过程更多时间，请增加超时时间：
 
 {% tabbed_block %}
 
@@ -96,35 +96,35 @@ To give the shutdown more time, increase the timeout:
 
 {% endtabbed_block %}
 
-The timeout is an upper limit, not a delay: Docker continues as soon as Home Assistant has exited.
+超时是一个上限，而不是延迟：一旦 Home Assistant 退出，Docker 就会继续执行。
 
 {% note %}
-This setting is applied when the container is created, so restarting an existing container keeps the timeout it was created with. After changing the value in `compose.yaml`, `docker compose up -d` recreates the container, because its configuration has changed. If the container is not recreated, use `docker compose up -d --force-recreate`. With the Docker CLI, remove the container and run it again with the new option.
+此设置在容器创建时生效，因此重启现有容器会保留其创建时的超时设置。在 `compose.yaml` 中更改该值后，`docker compose up -d` 会重新创建容器，因为其配置已发生更改。如果容器未被重新创建，请使用 `docker compose up -d --force-recreate`。使用 Docker CLI 时，请移除容器并使用新选项重新运行。
 {% endnote %}
 
 ### Docker compose
 
 {% tip %}
-`docker compose` should [already be installed](https://www.docker.com/blog/announcing-compose-v2-general-availability/) on your system. If not, you can [manually](https://docs.docker.com/compose/install/linux/) install it.
+`docker compose` 应该[已经安装](https://www.docker.com/blog/announcing-compose-v2-general-availability/)在您的系统上。如果没有，您可以[手动](https://docs.docker.com/compose/install/linux/)安装。
 {% endtip %}
 
-As the Docker command becomes more complex, switching to `docker compose` can be preferable and support automatically restarting on failure or system restart. Create a `compose.yaml` file:
+随着 Docker 命令变得越来越复杂，切换到 `docker compose` 可能更为合适，并且支持在故障或系统重启时自动重启。创建一个 `compose.yaml` 文件：
 
 {% include installation/container/compose.md %}
 
-Start it by running:
+通过运行以下命令启动：
 
 ```bash
 docker compose up -d
 ```
 
-Once the Home Assistant Container is running, Home Assistant should be accessible using `http://<host>:8123` (replace <host> with the hostname or IP of the system). You can continue with onboarding.
+Home Assistant Container 运行后，应可通过 `http://<host>:8123` 访问 Home Assistant（将 <host> 替换为系统的主机名或 IP 地址）。您可以继续进行初始设置。
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
-### Exposing devices
+### 暴露设备
 
-In order to use Zigbee or other integrations that require access to devices, you need to map the appropriate device into the container. Ensure the user that is running the container has the correct privileges to access the `/dev/tty*` file, then add the device mapping to your container instructions:
+要使用 Zigbee 或其他需要访问设备的集成，您需要将相应的设备映射到容器中。确保运行容器的用户具有访问 `/dev/tty*` 文件的正确权限，然后将设备映射添加到您的容器指令中：
 
 {% tabbed_block %}
 
@@ -148,11 +148,11 @@ In order to use Zigbee or other integrations that require access to devices, you
 
 {% endtabbed_block %}
 
-### Optimizations
+### 优化
 
-The Home Assistant Container is using an alternative memory allocation library [jemalloc](http://jemalloc.net/) for better memory management and Python runtime speedup.
+Home Assistant Container 使用替代的内存分配库 [jemalloc](http://jemalloc.net/)，以实现更好的内存管理和 Python 运行时加速。
 
-As the jemalloc configuration used can cause issues on certain hardware featuring a page size larger than 4K (like some specific ARM64-based SoCs), it can be disabled by passing the environment variable `DISABLE_JEMALLOC` with any value, for example:
+由于所使用的 jemalloc 配置可能会在页大小大于 4K 的某些硬件（如某些特定的基于 ARM64 的 SoC）上引发问题，因此可以通过传入环境变量 `DISABLE_JEMALLOC`（任意值）来禁用它，例如：
 
 {% tabbed_block %}
 
@@ -176,4 +176,4 @@ As the jemalloc configuration used can cause issues on certain hardware featurin
 
 {% endtabbed_block %}
 
-The error message `<jemalloc>: Unsupported system page size` is one known indicator.
+错误消息 `<jemalloc>: Unsupported system page size` 是一个已知的迹象。

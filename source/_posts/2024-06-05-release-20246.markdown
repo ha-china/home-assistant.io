@@ -254,7 +254,6 @@ _照片：[Ian Turnell](https://www.pexels.com/@samandgos/) 的 [Body of Water B
 [Monzo]: /integrations/monzo
 
 ### 现有集成的显著改进
-
 不仅仅是添加了新的 {% term integrations %}；现有集成也在不断改进。以下是对现有集成的一些显著变化：
 
 - 你需要一个能够桥接更远距离（比如数公里）的无线设备吗？[LoRa] 设备可能是个不错的选择。感谢 [@angelnu]，我们现在有了可用的 [The Things Network] 集成。
@@ -372,7 +371,7 @@ _照片：[Ian Turnell](https://www.pexels.com/@samandgos/) 的 [Body of Water B
 
 在几个版本之前，我们引入了登录会话的自动过期功能。如果一个登录会话连续 90 天未被使用，它将过期并被自动清理。
 
-一些用户出于各种原因表示希望禁用此功能。例如，因为有一个不常去的度假 secondary 住宅，或者因为一年只能来几次的亲戚。我们在用户个人资料设置中添加了一个新选项，可以禁用特定登录令牌的过期。
+一些用户出于各种原因表示希望禁用此功能。例如，因为有一处不常去的度假第二居所，或者因为一年只能来几次的亲戚。我们在用户个人资料设置中添加了一个新选项，可以禁用特定登录令牌的过期。
 
 <img class="no-shadow" src='/images/blog/2024-06/disabling-expiration-login-tokens.png' alt='Screenshot showing the option to disable the expiration of tokens in the profile page.'>
 
@@ -475,7 +474,6 @@ Home Assistant 很早就已支持标签。标签功能允许将 NFC 标签或二
 [@thecode]: https://github.com/thecode
 
 ### 2024.6.2 - 6 月 11 日
-
 - 修复 statistic_during_period 错误地将 ST 统计优先于 LT 的问题（[@karwosts] - [#115291]）
 - 将 pyElectra 升级至 1.2.1（[@rubeecube] - [#118958]）
 - 将 gardena 库更新至 1.4.2（[@elupus] - [#119010]）
@@ -893,5 +891,4 @@ WAQI 空气质量传感器的状态属性已被移除。这些属性已被单独
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-
 当然，此版本中还有更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.6 完整变更日志](/changelogs/core-2024.6)

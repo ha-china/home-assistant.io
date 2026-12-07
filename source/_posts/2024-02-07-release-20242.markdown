@@ -312,7 +312,6 @@ Google Generative AI Conversation 集成使用新的 Gemini Pro Vision 模型来
 [utility meter]: /integrations/utility_meter
 
 ## 新集成
-
 我们欢迎本版本中的以下新集成：
 
 - **[AirTouch 5]**，由 [@danzel] 添加<br />
@@ -488,7 +487,6 @@ Google Generative AI Conversation 集成使用新的 Gemini Pro Vision 模型来
 [@zxdavb]: https://github.com/zxdavb
 
 ## 2024.2.2 版本 - 2 月 16 日
-
 - 改进 Roborock 连接的拆除与设置（[@Lash-L] - [#106092]）
 - 修复桥接模式下的 freebox 配对（[@agrenott] - [#106131]）
 - 将 pytechnove 更新至 1.2.2（[@Moustachauve] - [#110074]）
@@ -671,7 +669,6 @@ Google Generative AI Conversation 集成使用新的 Gemini Pro Vision 模型来
 [@wilburCforce]: https://github.com/wilburCforce
 
 ## 2024.2.4 版本 - 2 月 25 日
-
 - 当 device_class 为 None 时返回分组的计量单位（[@PoppyPop] - [#110973]）（[group docs]）
 - 将 roombapy 升级至 1.6.13（[@Orhideous] - [#111187]）（[roomba docs]）
 - 将 orjson 升级至 3.9.15（[@bdraco] - [#111233]）
@@ -1040,7 +1037,6 @@ MQTT `sensor` 或 `binary_sensor` 配置中如果将 `entity_category` 显式设
 为防止电源插排过载，能耗数据现在每 60 秒轮询一次。如果您需要更快地轮询数据，请使用一个调用 `homeassistant.update_entity` 服务的自动化。
 
 ([@bdraco] - [#104208]) ([documentation](/integrations/tplink))
-
 [@bdraco]: https://github.com/bdraco
 [#104208]: https://github.com/home-assistant/core/pull/104208
 

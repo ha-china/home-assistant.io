@@ -1,0 +1,242 @@
+70/70 file(s) still to translate (rest already Chinese or missing)
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+translated: source/_actions/mijn_farmad_apotheek.search_medication.markdown (18s, 199.3/h, 1/70)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得很大。您可以使用 `!include` 指令将其拆分为更小、更聚焦的文件。\n\n{%"
+translated: source/_includes/actions/more_examples.md (3s, 327.8/h, 2/70)
+    2nd attempt: [6,16,5,0,0,4,5]
+round 1 failed (source/_dashboards/todo-list.markdown), retrying
+translated: source/_includes/actions/related.md (4s, 412.0/h, 3/70)
+translated: source/_includes/actions/response.md (3s, 478.3/h, 4/70)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 1 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+translated: source/_includes/actions/stuck.md (4s, 521.7/h, 5/70)
+translated: source/_includes/actions/targets.md (5s, 541.6/h, 6/70)
+translated: source/_includes/actions/yaml_header.md (3s, 577.3/h, 7/70)
+translated: source/_includes/after_footer.html (2s, 622.0/h, 8/70)
+translated: source/_includes/assets/chevron_right.html (2s, 668.6/h, 9/70)
+translated: source/_includes/blog/archive_post.html (4s, 685.8/h, 10/70)
+translated: source/_includes/blog/post/tags.html (4s, 700.6/h, 11/70)
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+translated: source/_includes/common-tasks/beta_version.md (5s, 696.5/h, 12/70)
+    2nd attempt: [6,16,5,0,0,4,5]
+round 2 failed (source/_dashboards/todo-list.markdown), retrying
+translated: source/_includes/common-tasks/commandline.md (8s, 660.6/h, 13/70)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随时间变得很大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{% no"
+translated: source/_includes/common-tasks/configuration_check.md (4s, 667.9/h, 14/70)
+translated: source/_includes/common-tasks/data_disk.md (10s, 627.2/h, 15/70)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 2 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+translated: source/_includes/common-tasks/define_custom_polling.md (4s, 632.8/h, 16/70)
+translated: source/_includes/common-tasks/development_version.md (4s, 637.7/h, 17/70)
+translated: source/_includes/common-tasks/enable_entities.md (3s, 652.3/h, 18/70)
+translated: source/_includes/common-tasks/network_storage.md (21s, 565.9/h, 19/70)
+translated: source/_includes/conditions/targets.md (7s, 559.0/h, 20/70)
+translated: source/_includes/conditions/threshold_value_options_ui.md (9s, 547.0/h, 21/70)
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+translated: source/_includes/conditions/threshold_value_options_yaml.md (9s, 535.7/h, 22/70)
+    2nd attempt: [6,16,5,0,0,4,5]
+round 3 failed (source/_dashboards/todo-list.markdown), retrying
+translated: source/_includes/conditions/threshold_value_steps.md (7s, 534.0/h, 23/70)
+translated: source/_includes/conditions/try_it.md (2s, 547.5/h, 24/70)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得很大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{%"
+translated: source/_includes/conditions/ui_header.md (2s, 560.0/h, 25/70)
+translated: source/_includes/conditions/unavailable_targets.md (4s, 565.4/h, 26/70)
+translated: source/_includes/conditions/yaml_header.md (4s, 573.0/h, 27/70)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 3 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+translated: source/_includes/footer.html (2s, 586.1/h, 28/70)
+translated: source/_includes/getting-started/next_step.html (2s, 598.9/h, 29/70)
+translated: source/_includes/header.html (1s, 612.9/h, 30/70)
+translated: source/_includes/installation/container.md (12s, 590.5/h, 31/70)
+translated: source/_includes/installation/container/compose.md (2s, 603.1/h, 32/70)
+translated: source/_includes/installation/operating_system.md (23s, 554.0/h, 33/70)
+translated: source/_includes/integrations/triggers_conditions_actions.md (2s, 563.7/h, 34/70)
+translated: source/_includes/post/author.html (3s, 570.3/h, 35/70)
+translated: source/_includes/post/categories.html (3s, 577.2/h, 36/70)
+translated: source/_includes/site/head.html (5s, 579.5/h, 37/70)
+translated: source/_includes/site/left_sidebar.html (2s, 589.0/h, 38/70)
+translated: source/_includes/site/plausible.html (2s, 598.3/h, 39/70)
+translated: source/_includes/site/vertical_nav.html (4s, 602.0/h, 40/70)
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+translated: source/_includes/triggers/threshold_changed_options_yaml.md (10s, 591.8/h, 41/70)
+    2nd attempt: [6,16,5,0,0,4,5]
+round 4 failed (source/_dashboards/todo-list.markdown), retrying
+translated: source/_includes/triggers/threshold_changed_steps.md (6s, 590.3/h, 42/70)
+translated: source/_includes/triggers/threshold_crossed_options_ui.md (8s, 586.0/h, 43/70)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间变得很大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{% n"
+translated: source/_includes/triggers/threshold_crossed_options_yaml.md (11s, 573.6/h, 44/70)
+translated: source/_includes/wth/routing-lines.html (8s, 568.2/h, 45/70)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 4 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [12,65,9,6,15,7,4]
+round 1 failed (source/_integrations/signal_messenger.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [12,65,9,6,15,7,4]
+round 2 failed (source/_integrations/signal_messenger.markdown), retrying
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+    2nd attempt: [6,16,5,0,0,4,5]
+round 5 failed (source/_dashboards/todo-list.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间变得非常庞大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{%"
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 5 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+    2nd attempt: [12,65,9,6,15,7,4]
+round 3 failed (source/_integrations/signal_messenger.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+    2nd attempt: [12,65,9,6,15,7,4]
+round 4 failed (source/_integrations/signal_messenger.markdown), retrying
+    2nd attempt: [6,16,5,0,0,4,5]
+round 6 failed (source/_dashboards/todo-list.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间变得很大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{% n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 6 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [12,65,9,6,15,7,4]
+round 5 failed (source/_integrations/signal_messenger.markdown), retrying
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+    2nd attempt: [6,16,5,0,0,4,5]
+round 7 failed (source/_dashboards/todo-list.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间变得很大。您可以使用 `!include` 指令将其拆分为更小、更聚焦的文件。\n\n{% n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 7 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [12,65,9,6,15,7,4]
+round 6 failed (source/_integrations/signal_messenger.markdown), retrying
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+    2nd attempt: [6,16,5,0,0,4,5]
+round 8 failed (source/_dashboards/todo-list.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得很大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{%"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 8 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [12,65,9,6,15,7,4]
+round 7 failed (source/_integrations/signal_messenger.markdown), retrying
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+    2nd attempt: [6,16,5,0,0,4,5]
+round 9 failed (source/_dashboards/todo-list.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得很大。您可以使用 `!include` 指令将其拆分为更小、更聚焦的文件。\n\n{%"
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 9 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+    2nd attempt: [12,65,9,6,15,7,4]
+round 8 failed (source/_integrations/signal_messenger.markdown), retrying
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [6,16,5,0,0,4,5]
+round 10 failed (source/_dashboards/todo-list.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得很大。您可以使用 `!include` 指令将其拆分为更小、更聚焦的文件。\n\n{%"
+    2nd attempt: [12,65,9,6,15,7,4]
+round 9 failed (source/_integrations/signal_messenger.markdown), retrying
+    2nd attempt: [45,83,24,14,0,27,3]
+round 10 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [12,65,9,6,15,7,4]
+round 10 failed (source/_integrations/signal_messenger.markdown), retrying
+  fingerprint source/_dashboards/todo-list.markdown
+    source:      [7,14,5,0,0,4,5]
+    1st attempt: [6,16,5,0,0,4,5]
+    1st head:    "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。\n\n<p class='img'>\n<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Scr"
+    2nd attempt: [6,16,5,0,0,4,5]
+round 11 failed (source/_dashboards/todo-list.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得很大。您可以使用 `!include` 指令将其拆分为更小、更聚焦的文件。\n\n{%"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 11 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"

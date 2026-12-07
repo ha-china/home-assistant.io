@@ -1,17 +1,17 @@
-If you want to define a specific interval at which your device is being polled for data, you can disable the default polling interval and create your own polling automation.
+如果您想定义设备轮询数据的特定时间间隔，可以禁用默认的轮询间隔，并创建自己的轮询自动化。
 
-To turn off the default polling and create your own polling automation, follow these steps:
+要关闭默认轮询并创建自己的轮询自动化，请按照以下步骤操作：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your integration.
-2. On the integration entry, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **System options**.
-3. Turn off **Enable polling for changes**, and then select **Update**.
-   - If Home Assistant asks you to restart, restart it.
-4. Go to {% my automations title="**Settings** > **Automations & scenes**" %}, and select **Create automation** > **Create new automation**.
-5. Add the triggers and conditions for when you want to poll for data.
-6. Select **Add action**, select **By type**, select **Perform action**, and then select **+** next to **Perform action**.
-7. Under **Action**, search for and select the [**Update entity**](/actions/homeassistant.update_entity/) action.
-8. Under **Entities to update**, select the entities you want to poll.
-   - You can only select entities. Areas, devices, and labels aren't supported.
-9. Select **Save**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择您的集成。
+2. 在集成条目上，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**系统选项**。
+3. 关闭**启用变更轮询**，然后选择**更新**。
+   - 如果 Home Assistant 要求您重启，请重启它。
+4. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}，并选择**创建自动化** > **创建新自动化**。
+5. 添加您希望轮询数据时的触发器和条件。
+6. 选择**添加动作**，选择**按类型**，选择**执行动作**，然后选择**执行动作**旁边的 **+**。
+7. 在**动作**下，搜索并选择[**更新实体**](/actions/homeassistant.update_entity/)动作。
+8. 在**要更新的实体**下，选择您想要轮询的实体。
+   - 您只能选择实体。不支持区域、设备和标签。
+9. 选择**保存**。
 
-Many integrations update their data at most once every 10 seconds. If you poll more often, Home Assistant waits until the 10 seconds have passed before it updates the data again.
+许多集成最多每 10 秒更新一次数据。如果您更频繁地轮询，Home Assistant 会等到 10 秒过后才会再次更新数据。

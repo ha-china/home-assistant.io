@@ -251,7 +251,6 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 [Puget Sound Energy (PSE)]: /integrations/pse
 
 ## 现在可以通过 UI 设置的集成
-
 以下集成现在可以通过 Home Assistant UI 使用：
 
 - **[OpenSky]**，由 [@joostlek] 完成
@@ -263,41 +262,41 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 
 ## 2023.8.1 版本 - 8月4日
 
-- Raise PlatformNotReady on initial OwnTone connection failure ([@uvjustin] - [#97257])
-- Add overkiz battery sensor level medium ([@matthieume] - [#97472])
-- Fix ZHA `turn_on` issues with `transition=0`, improve tests ([@TheJulianJES] - [#97539])
-- Bump pyDuotecno to 2023.8.1 ([@Cereal2nd] - [#97583])
-- Bump Cryptography to 41.0.3 for a second security fix ([@blastoise186] - [#97611])
-- Waqi State unknown if value is string ([@joostlek] - [#97617])
-- Bump dbus-fast to 1.90.1 ([@bdraco] - [#97619])
-- Bump python-roborock to 0.31.1 ([@Lash-L] - [#97632])
-- Bump intents to 2023.8.2 ([@synesthesiam] - [#97636])
-- Add device naming to Yeelight ([@joostlek] - [#97639])
-- Fix typo in tplink OUI ([@bdraco] - [#97644])
-- Revert "Add device naming to Yeelight" ([@joostlek] - [#97647])
-- Enable the `PRESET_MODE` `FanEntityFeature` for VeSync air purifiers ([@DuckyCrayfish] - [#97657])
-- Fix tplink child plug state reporting ([@bdraco] - [#97658])
-- Fix date and timestamp device class in Command Line Sensor ([@gjohansson-ST] - [#97663])
-- Bump zeroconf to 0.72.3 ([@bdraco] - [#97668])
-- Bump pyatv to 0.13.3 ([@bdraco] - [#97670])
-- Fix color mode attribute for both official and non-official Hue lights ([@marcelveldt] - [#97683])
-- Fix UniFi image platform not loading when passphrase is missing from WLAN ([@Kane610] - [#97684])
-- Fix Kostal_Plenticore SELECT entities using device_info correctly ([@N3rdix] - [#97690])
-- Fix freebox enumerate raid disks ([@cyr-ius] - [#97696])
-- Fix allow_name_translation logic ([@amitfin] - [#97701])
-- Fix NWS twice_daily forecast day/night detection ([@karwosts] - [#97703])
-- Bump opower to 0.0.19 ([@tronikos] - [#97706])
-- Fix detection of client WAN access rule in AVM Fritz!Box Tools ([@mib1185] - [#97708])
-- Fix unloading KNX integration without sensors ([@farmio] - [#97720])
-- Update zigpy to 0.56.3 ([@cdce8p] - [#97480])
-- Bump zigpy to 0.56.4 ([@TheJulianJES] - [#97722])
-- Fix keymitt_ble RuntimeWarning ([@cdce8p] - [#97729])
-- Bump zeroconf to 0.74.0 ([@bdraco] - [#97745])
-- Avoid calling the http access logging when logging is disabled in emulated_hue ([@bdraco] - [#97750])
-- Bump opower to 0.0.20 ([@tronikos] - [#97752])
-- Bump pyduotecno to 2023.8.3 ([@Cereal2nd] - [#97759])
-- Add has entity name to Solarlog ([@joostlek] - [#97764])
-- Fix WAQI being zero ([@joostlek] - [#97767])
+- 在 OwnTone 初始连接失败时引发 PlatformNotReady（[@uvjustin] - [#97257]）
+- 为 overkiz 电池传感器添加中等电量级别（[@matthieume] - [#97472]）
+- 修复 ZHA `turn_on` 与 `transition=0` 的问题，改进测试（[@TheJulianJES] - [#97539]）
+- pyDuotecno 升级至 2023.8.1（[@Cereal2nd] - [#97583]）
+- Cryptography 升级至 41.0.3，包含第二个安全修复（[@blastoise186] - [#97611]）
+- 当值为字符串时 Waqi 状态为未知（[@joostlek] - [#97617]）
+- dbus-fast 升级至 1.90.1（[@bdraco] - [#97619]）
+- python-roborock 升级至 0.31.1（[@Lash-L] - [#97632]）
+- intents 升级至 2023.8.2（[@synesthesiam] - [#97636]）
+- 为 Yeelight 添加设备命名（[@joostlek] - [#97639]）
+- 修复 tplink OUI 中的拼写错误（[@bdraco] - [#97644]）
+- 回滚"为 Yeelight 添加设备命名"（[@joostlek] - [#97647]）
+- 为 VeSync 空气净化器启用 `PRESET_MODE` `FanEntityFeature`（[@DuckyCrayfish] - [#97657]）
+- 修复 tplink 子插座的状态报告（[@bdraco] - [#97658]）
+- 修复 Command Line 传感器中的日期和时间戳设备类（[@gjohansson-ST] - [#97663]）
+- zeroconf 升级至 0.72.3（[@bdraco] - [#97668]）
+- pyatv 升级至 0.13.3（[@bdraco] - [#97670]）
+- 修复官方与非官方 Hue 灯具的颜色模式属性（[@marcelveldt] - [#97683]）
+- 修复 WLAN 缺少密码短语时 UniFi 图像平台无法加载的问题（[@Kane610] - [#97684]）
+- 修复 Kostal_Plenticore SELECT 实体，使其正确使用 device_info（[@N3rdix] - [#97690]）
+- 修复 freebox 枚举 RAID 磁盘（[@cyr-ius] - [#97696]）
+- 修复 allow_name_translation 逻辑（[@amitfin] - [#97701]）
+- 修复 NWS twice_daily 预报的白天/夜晚检测（[@karwosts] - [#97703]）
+- opower 升级至 0.0.19（[@tronikos] - [#97706]）
+- 修复 AVM Fritz!Box Tools 中客户端 WAN 访问规则的检测（[@mib1185] - [#97708]）
+- 修复卸载没有传感器的 KNX 集成的问题（[@farmio] - [#97720]）
+- zigpy 更新至 0.56.3（[@cdce8p] - [#97480]）
+- zigpy 升级至 0.56.4（[@TheJulianJES] - [#97722]）
+- 修复 keymitt_ble 的 RuntimeWarning（[@cdce8p] - [#97729]）
+- zeroconf 升级至 0.74.0（[@bdraco] - [#97745]）
+- 在 emulated_hue 中，当日志记录被禁用时避免调用 HTTP 访问日志（[@bdraco] - [#97750]）
+- opower 升级至 0.0.20（[@tronikos] - [#97752]）
+- pyduotecno 升级至 2023.8.3（[@Cereal2nd] - [#97759]）
+- 为 Solarlog 添加 has entity name（[@joostlek] - [#97764]）
+- 修复 WAQI 为零的问题（[@joostlek] - [#97767]）
 
 [#97257]: https://github.com/home-assistant/core/pull/97257
 [#97472]: https://github.com/home-assistant/core/pull/97472
@@ -499,7 +498,6 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 [@reedy]: https://github.com/reedy
 [@rikroe]: https://github.com/rikroe
 [@tronikos]: https://github.com/tronikos
-
 ## 2023.8.3 版本 - 8 月 18 日
 
 - 修复 ness 报警的 armed_home 状态显示为 disarmed/armed_away 的问题（[@nickw444] - [#94351]）
@@ -779,7 +777,6 @@ Reason Ventilation 集成的状态值已更改为与其他集成更加一致，�
 - `Level4` -> `level4`
 - `Breeze` -> `breeze`
 - `Holiday` -> `holiday`
-
 请更新您在使用此 Renson 传感器状态的任何自动化。
 
 [@joostlek]: https://github.com/joostlek
@@ -799,7 +796,7 @@ Reason Ventilation 集成的状态值已更改为与其他集成更加一致，�
 ## 告别以下内容
 以下集成自本版本起也不再可用：
 
-- **Discovery** 已被移除。这是旧的旧版发现集成。
+- **Discovery** 已被移除。这是旧的旧版发现集成。  
   更多信息请参阅上文的向后不兼容更改。  
   （[@frenck] - [#96856]）
 - **Mi Flora** 已被移除。该集成早已被 [Xiaomi BLE] 集成取代，且处于无法正常工作的状态。  

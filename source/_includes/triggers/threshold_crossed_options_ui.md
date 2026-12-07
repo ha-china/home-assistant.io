@@ -1,40 +1,39 @@
 {% comment %}
-Reusable "Options in the UI" block for "crossed threshold" entity triggers that
-use the threshold-mapping schema.
+用于使用阈值映射模式的"越过阈值"实体触发器的可复用"UI 中的选项"区块。
 
-Parameters:
-  unit_phrase_ui     Value-entry phrasing. For example: "a fixed percentage (0–100%)".
-  has_unit           Set (to anything) to add a "Unit" row. Requires unit_label,
-                     unit_options_code, and unit_default.
-  unit_label         Unit label. For example: "temperature unit", "energy unit".
-  unit_options_code  Inline code list of allowed units. For example: "`°C` or `°F`".
-  unit_default       Optional. Default unit shown in the UI. For example: "°C".
+参数：
+  unit_phrase_ui     数值输入的措辞。例如："固定百分比（0–100%）"。
+  has_unit           设置（为任意值）以添加"单位"行。需要 unit_label、
+                     unit_options_code 和 unit_default。
+  unit_label         单位标签。例如："温度单位"、"能量单位"。
+  unit_options_code  允许单位的行内代码列表。例如："`°C` 或 `°F`"。
+  unit_default       可选。UI 中显示的默认单位。例如："°C"。
 {% endcomment %}
 {% options_ui %}
-Threshold type:
+阈值类型：
   description: |
-    Controls which threshold crossings fire the trigger:
+    控制哪些越阈情况会触发触发器：
 
-    - **Above** (exclusive): fires when the reading crosses to strictly above the threshold. A reading equal to the threshold does not trigger a crossing.
-    - **Below** (exclusive): fires when the reading crosses to strictly below the threshold. A reading equal to the threshold does not trigger a crossing.
-    - **In range** (inclusive): fires when the reading crosses into the range. A reading equal to either bound is considered inside the range.
-    - **Outside range** (exclusive): fires when the reading crosses out of the range. A reading equal to either bound is still considered inside the range.
+    - **高于**（不含边界）：当读数越过并严格高于阈值时触发。读数等于阈值不会触发越阈。
+    - **低于**（不含边界）：当读数越过并严格低于阈值时触发。读数等于阈值不会触发越阈。
+    - **在范围内**（含边界）：当读数越过进入范围时触发。读数等于任一边界都被视为在范围内。
+    - **在范围外**（不含边界）：当读数越过离开范围时触发。读数等于任一边界仍被视为在范围内。
 
-    For each mode you can enter {{ include.unit_phrase_ui }} or reference a sensor entity or a [number helper](/integrations/input_number/) entity.
+    对于每种模式，你可以输入 {{ include.unit_phrase_ui }}，或引用一个传感器实体或[数字辅助元素](/integrations/input_number/)实体。
 {% if include.has_unit %}
-Unit:
-  description: The {{ include.unit_label }} to use for threshold comparison. Accepts {{ include.unit_options_code }}. Required when using numerical thresholds (not required when using entity references).{% if include.unit_default %} Default is `{{ include.unit_default }}`.{% endif %}
+单位：
+  description: 用于阈值比较的 {{ include.unit_label }}。接受 {{ include.unit_options_code }}。使用数值阈值时必填（使用实体引用时无需填写）。{% if include.unit_default %} 默认值为 `{{ include.unit_default }}`。{% endif %}
 {% endif %}
-Trigger when:
+触发时机：
   description: |
-    When multiple entities are targeted, controls when the trigger fires:
+    当目标为多个实体时，控制触发器何时触发：
 
-    - **Each**: fires every time any targeted entity crosses the threshold.
-    - **First**: fires only on the first crossing.
-    - **All**: fires only after every targeted entity crosses the threshold.
+    - **每个**：任何目标实体越过阈值时都会触发。
+    - **首个**：仅在首次越阈时触发。
+    - **全部**：仅在所有目标实体都越过阈值后触发。
 
-    This corresponds to the `behavior` field in YAML. Default is **Each**.
+    这对应于 YAML 中的 `behavior` 字段。默认值为**每个**。
   required: false
-For at least:
-  description: How long the reading must remain past the threshold before the trigger fires. Useful to avoid triggering on brief fluctuations. For example, set it to `0:05:00` to fire only after the reading has stayed past the threshold for 5 minutes. Default is `0` (fires immediately).
+持续至少：
+  description: 读数在越过阈值后必须保持多久，触发器才会触发。有助于避免因短暂波动而触发。例如，将其设置为 `0:05:00`，则仅在读数越过阈值并保持 5 分钟后才触发。默认值为 `0`（立即触发）。
 {% endoptions_ui %}

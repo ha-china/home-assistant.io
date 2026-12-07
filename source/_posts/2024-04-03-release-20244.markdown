@@ -188,7 +188,6 @@ Home Assistant Core 2024.4！🌱 🌻
 由于这些类别对于每个仪表盘都是唯一的，你可以根据所整理的位置拥有不同的类别集合。这意味着自动化页面上的类别可以与 {% term scene %}、{% term scripts %} 或辅助元素设置页面上的类别不同。
 
 ### 是时候整理你的 Home Assistant 了！
-
 总而言之，一共有 4 种用于整理实体的分类体系。听起来很多，但它们各自都有明确的用途。我们正在用 {% term floors %} 扩展和明确 {% term areas %}，并且我们引入了 {% term labels %} 和 {% term categories %}，让你的 {% term automations %} 和许多其他表格看起来更有条理、更易于管理。
 
 接下来做什么？是时候深入实践了！我们建议你采取以下几个步骤来更好地整理你的 Home Assistant：
@@ -420,28 +419,27 @@ Home Assistant Core 2024.4！🌱 🌻
 [@xeniter]: https://github.com/xeniter
 
 ## Release 2024.4.2 - April 8
-
-- Fix hang in SNMP device_tracker implementation ([@nmaggioni] - [#112815])
-- Fix missing if statement in homematic ([@bbr111] - [#114832])
-- Bump pylitterbot to 2023.4.11 ([@natekspencer] - [#114918])
-- Fix Snapcast Config flow ([@joostlek] - [#114952])
-- Bump axis to v61 ([@Kane610] - [#114964])
-- Filter out fuzzy translations from Lokalise ([@joostlek] - [#114968])
-- Upgrade to pynobo 1.8.1 ([@oyvindwe] - [#114982])
-- Fix dictionary changed size during iteration in prometheus ([@bdraco] - [#115005])
-- Bump `brother` to version 4.1.0 ([@bieniu] - [#115021])
-- Bump yolink-api to 0.4.2 ([@matrixd2] - [#115026])
-- Update xknxproject to 3.7.1 ([@farmio] - [#115053])
-- Fix synology_dsm availablity ([@bdraco] - [#115073])
-- Downgrade hass-nabucasa from 0.80.0 to 0.78.0 ([@ludeeus] - [#115078])
-- Bump velbus-aio to 2024.4.1 ([@Cereal2nd] - [#115109])
-- Terminate scripts with until and while conditions that execute more than 10000 times ([@bdraco] - [#115110])
-- improve handling of incorrect values in fyta integration ([@dontinelli] - [#115134])
-- Bump fyta_cli to 0.3.5 ([@dontinelli] - [#115143])
-- Fix fibaro sensor additional sensor lookup ([@rappenze] - [#115148])
-- Write timer entity state before firing events ([@bdraco] - [#115151])
-- Avoid checking for polling if an entity fails to add ([@bdraco] - [#115159])
-- Only reset requested utility meter with no tariff ([@gibwar] - [#115170])
+- 修复 SNMP device_tracker 实现中的挂起问题 ([@nmaggioni] - [#112815])
+- 修复 homematic 中缺失的 if 语句 ([@bbr111] - [#114832])
+- 将 pylitterbot 升级到 2023.4.11 ([@natekspencer] - [#114918])
+- 修复 Snapcast 配置流程 ([@joostlek] - [#114952])
+- 将 axis 升级到 v61 ([@Kane610] - [#114964])
+- 从 Lokalise 中过滤掉模糊翻译 ([@joostlek] - [#114968])
+- 升级到 pynobo 1.8.1 ([@oyvindwe] - [#114982])
+- 修复 prometheus 中迭代期间字典大小发生变化的问题 ([@bdraco] - [#115005])
+- 将 `brother` 升级到 4.1.0 版本 ([@bieniu] - [#115021])
+- 将 yolink-api 升级到 0.4.2 ([@matrixd2] - [#115026])
+- 将 xknxproject 更新到 3.7.1 ([@farmio] - [#115053])
+- 修复 synology_dsm 的可用性问题 ([@bdraco] - [#115073])
+- 将 hass-nabucasa 从 0.80.0 降级到 0.78.0 ([@ludeeus] - [#115078])
+- 将 velbus-aio 升级到 2024.4.1 ([@Cereal2nd] - [#115109])
+- 终止 until 和 while 条件执行超过 10000 次的脚本 ([@bdraco] - [#115110])
+- 改进 fyta 集成中对不正确值的处理 ([@dontinelli] - [#115134])
+- 将 fyta_cli 升级到 0.3.5 ([@dontinelli] - [#115143])
+- 修复 fibaro 传感器的附加传感器查找 ([@rappenze] - [#115148])
+- 在发出事件之前写入计时器实体状态 ([@bdraco] - [#115151])
+- 如果实体添加失败，则避免检查轮询 ([@bdraco] - [#115159])
+- 仅重置所请求的无费率公用事业仪表 ([@gibwar] - [#115170])
 
 [#112815]: https://github.com/home-assistant/core/pull/112815
 [#114764]: https://github.com/home-assistant/core/pull/114764
@@ -483,29 +481,29 @@ Home Assistant Core 2024.4！🌱 🌻
 [@oyvindwe]: https://github.com/oyvindwe
 [@rappenze]: https://github.com/rappenze
 
-## Release 2024.4.3 - April 12
+## 2024.4.3 版本 - 4 月 12 日
 
-- Bump aiohttp to 3.9.4 ([@bdraco] - [#110730])
-- Add support for adopt data disk repair ([@mdegat01] - [#114891])
-- Improve Risco exception logging ([@OnFreund] - [#115232])
-- Configurable maximum concurrency in Risco local ([@OnFreund] - [#115226])
-- Fix misssing timeout in caldav ([@bdraco] - [#115247])
-- Fix Google Tasks parsing of remove responses ([@allenporter] - [#115258])
-- Bump forecast-solar lib to v3.1.0 ([@klaasnicolaas] - [#115272])
-- Support backup of add-ons with hyphens ([@agners] - [#115274])
-- Bump pymodbus v3.6.7 ([@janiversen] - [#115279])
-- Bump yt-dlp to 2024.04.09 ([@joostlek] - [#115295])
-- Fix Aranet failure when the Bluetooth proxy is not providing a device name ([@thecode] - [#115298])
-- Bump zha-quirks to 0.0.114 ([@TheJulianJES] - [#115299])
-- Ensure automations do not execute from a trigger if they are disabled ([@bdraco] - [#115305])
-- Bump bleak-retry-connector 3.5.0 ([@bdraco] - [#115328])
-- Secure against resetting a non active modbus ([@janiversen] - [#115364])
-- Solve modbus test problem ([@janiversen] - [#115376])
-- Fix deadlock in holidays dynamic loading ([@bdraco] - [#115385])
-- Bump whirlpool-sixth-sense to 0.18.8 ([@NodeJSmith] - [#115393])
-- Fix bug in rainbird switch when turning off a switch that is already off ([@allenporter] - [#115421])
-- Bump pybotvac to 0.0.25 ([@Santobert] - [#115435])
-- Update frontend to 20240404.2 ([@bramkragten] - [#115460])
+- 将 aiohttp 升级到 3.9.4 ([@bdraco] - [#110730])
+- 添加对采用数据磁盘修复的支持 ([@mdegat01] - [#114891])
+- 改进 Risco 异常日志记录 ([@OnFreund] - [#115232])
+- Risco 本地连接中可配置的最大并发数 ([@OnFreund] - [#115226])
+- 修复 caldav 中缺失的超时 ([@bdraco] - [#115247])
+- 修复 Google Tasks 对移除响应的解析 ([@allenporter] - [#115258])
+- 将 forecast-solar 库升级到 v3.1.0 ([@klaasnicolaas] - [#115272])
+- 支持备份带连字符的附加组件 ([@agners] - [#115274])
+- 将 pymodbus 升级到 v3.6.7 ([@janiversen] - [#115279])
+- 将 yt-dlp 升级到 2024.04.09 ([@joostlek] - [#115295])
+- 修复蓝牙代理未提供设备名称时 Aranet 的故障 ([@thecode] - [#115298])
+- 将 zha-quirks 升级到 0.0.114 ([@TheJulianJES] - [#115299])
+- 确保已禁用的自动化不会从触发器执行 ([@bdraco] - [#115305])
+- 将 bleak-retry-connector 升级到 3.5.0 ([@bdraco] - [#115328])
+- 防止重置非活动的 modbus ([@janiversen] - [#115364])
+- 解决 modbus 测试问题 ([@janiversen] - [#115376])
+- 修复 holidays 动态加载中的死锁问题 ([@bdraco] - [#115385])
+- 将 whirlpool-sixth-sense 升级到 0.18.8 ([@NodeJSmith] - [#115393])
+- 修复 rainbird 开关在关闭已处于关闭状态的开关时的错误 ([@allenporter] - [#115421])
+- 将 pybotvac 升级到 0.0.25 ([@Santobert] - [#115435])
+- 将前端更新到 20240404.2 ([@bramkragten] - [#115460])
 
 [#110730]: https://github.com/home-assistant/core/pull/110730
 [#114764]: https://github.com/home-assistant/core/pull/114764
@@ -546,33 +544,33 @@ Home Assistant Core 2024.4！🌱 🌻
 [@mdegat01]: https://github.com/mdegat01
 [@thecode]: https://github.com/thecode
 
-## Release 2024.4.4 - April 23
+## 2024.4.4 版本 - 4 月 23 日
 
-- Bump slixmpp version to 1.8.5 ([@ravermeister] - [#114448])
-- Make Withings recoverable after internet outage ([@joostlek] - [#115124])
-- Fix Hyperion light not updating state ([@avee87] - [#115389])
-- Add scheduled mode to renault charge mode ([@slyoldfox] - [#115427])
-- Bump zeroconf to 0.132.1 ([@bdraco] - [#115501])
-- Bump zeroconf to 0.132.2 ([@bdraco] - [#115505])
-- Update pillow to 10.3.0 ([@cdce8p] - [#115524])
-- Fix race in TimestampDataUpdateCoordinator ([@bdraco] - [#115542])
-- Fix Teslemetry sensor values ([@Bre77] - [#115571])
-- Modbus: Bump pymodbus v3.6.8 ([@janiversen] - [#115574])
-- Fix sensor entity description in Teslemetry ([@Bre77] - [#115614])
-- Bump httpcore to 1.0.5 ([@bdraco] - [#115672])
-- Bump sqlparse to 0.5.0 ([@bdraco] - [#115681])
-- Bump aiohttp to 3.9.5 ([@bdraco] - [#115727])
-- Bump renault-api to 0.2.2 ([@epenet] - [#115738])
-- Fix homeworks import flow ([@emontnemery] - [#115761])
-- Allow [##:##:##] type keypad address in homeworks ([@emontnemery] - [#115762])
-- Add missing media_player features to Samsung TV ([@chemelli74] - [#115788])
-- Bump aiounifi to v75 ([@Kane610] - [#115819])
-- Ensure scripts with timeouts of zero timeout immediately ([@bdraco] - [#115830])
-- Fix KeyError error when fetching sensors (Airthings) ([@LaStrada] - [#115844])
-- Bump plexapi to 4.15.12 ([@jjlawren] - [#115872])
-- Bump ical to 8.0.0 ([@allenporter] - [#115907])
-- Fix geo location attributes of Tankerkoenig sensors ([@mib1185] - [#115914])
-- Use start helper in squeezebox for server discovery ([@rajlaud] - [#115978])
+- 将 slixmpp 版本升级到 1.8.5 ([@ravermeister] - [#114448])
+- 使 Withings 在互联网中断后可恢复 ([@joostlek] - [#115124])
+- 修复 Hyperion 灯光不更新状态的问题 ([@avee87] - [#115389])
+- 为 renault 充电模式添加计划模式 ([@slyoldfox] - [#115427])
+- 将 zeroconf 升级到 0.132.1 ([@bdraco] - [#115501])
+- 将 zeroconf 升级到 0.132.2 ([@bdraco] - [#115505])
+- 将 pillow 更新到 10.3.0 ([@cdce8p] - [#115524])
+- 修复 TimestampDataUpdateCoordinator 中的竞态条件 ([@bdraco] - [#115542])
+- 修复 Teslemetry 传感器数值 ([@Bre77] - [#115571])
+- Modbus：将 pymodbus 升级到 v3.6.8 ([@janiversen] - [#115574])
+- 修复 Teslemetry 中的传感器实体描述 ([@Bre77] - [#115614])
+- 将 httpcore 升级到 1.0.5 ([@bdraco] - [#115672])
+- 将 sqlparse 升级到 0.5.0 ([@bdraco] - [#115681])
+- 将 aiohttp 升级到 3.9.5 ([@bdraco] - [#115727])
+- 将 renault-api 升级到 0.2.2 ([@epenet] - [#115738])
+- 修复 homeworks 导入流程 ([@emontnemery] - [#115761])
+- 在 homeworks 中允许 [##:##:##] 类型的按键面板地址 ([@emontnemery] - [#115762])
+- 为 Samsung TV 添加缺失的 media_player 功能 ([@chemelli74] - [#115788])
+- 将 aiounifi 升级到 v75 ([@Kane610] - [#115819])
+- 确保超时时间为零的脚本立即超时 ([@bdraco] - [#115830])
+- 修复获取传感器时的 KeyError 错误（Airthings）([@LaStrada] - [#115844])
+- 将 plexapi 升级到 4.15.12 ([@jjlawren] - [#115872])
+- 将 ical 升级到 8.0.0 ([@allenporter] - [#115907])
+- 修复 Tankerkoenig 传感器的地理位置属性 ([@mib1185] - [#115914])
+- 在 squeezebox 中使用 start 辅助元素进行服务器发现 ([@rajlaud] - [#115978])
 
 [#114448]: https://github.com/home-assistant/core/pull/114448
 [#114764]: https://github.com/home-assistant/core/pull/114764
@@ -621,7 +619,6 @@ Home Assistant Core 2024.4！🌱 🌻
 [@rajlaud]: https://github.com/rajlaud
 [@ravermeister]: https://github.com/ravermeister
 [@slyoldfox]: https://github.com/slyoldfox
-
 ## 需要帮助？加入社区！
 Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 

@@ -825,7 +825,6 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 [@tl-sl]: https://github.com/tl-sl
 [@zerzhang]: https://github.com/zerzhang
 [@zweckj]: https://github.com/zweckj
-
 ## Release 2025.7.3 - 7月18日
 
 - 处理 homematicip_cloud 中 websocket 重连后的连接问题（[@hahn-th] - [#147731]）

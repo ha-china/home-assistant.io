@@ -1,36 +1,33 @@
 {% comment %}
-Reusable "To use ... in an automation" steps for entity conditions that test a
-reading against the threshold-mapping schema (above/below/in range/outside
-range). Used by humidity.is_value; reusable by climate.is_target_humidity,
-light.is_brightness, counter.is_value, and similar.
+可复用的"在自动化中使用……"步骤，用于将读数与阈值映射模式（高于/低于/范围内/范围外）进行比较的实体条件。由 humidity.is_value 使用；可被 climate.is_target_humidity、light.is_brightness、counter.is_value 等复用。
 
-Parameters:
-  title         UI display name. For example: "Relative humidity".
-  sensor        Sensor noun. For example: "humidity sensor".
-  areas         Example areas. For example: "bedroom or bathroom".
-  value_long    Number-entry phrasing. For example: "a fixed percentage directly, for example `65` for 65%".
-  has_unit      Set (to anything) to add a "Unit" step. Requires unit_label and unit_options.
-  unit_label    Unit label. For example: "temperature unit", "energy unit".
-  unit_options  Bare list of allowed units for prose. For example: "°C or °F".
+参数：
+  title         UI 显示名称。例如："相对湿度"。
+  sensor        传感器名词。例如："湿度传感器"。
+  areas         示例区域。例如："卧室或浴室"。
+  value_long    数字输入的表述。例如："直接输入固定百分比，例如 `65` 表示 65%"。
+  has_unit      设置（为任意值）以添加"单位"步骤。需要 unit_label 和 unit_options。
+  unit_label    单位标签。例如："温度单位"、"能量单位"。
+  unit_options  用于行文的允许单位的简单列表。例如："°C 或 °F"。
 {% endcomment %}
-To use **{{ include.title }}** in an automation:
+要在自动化中使用 {{ include.title }}：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **And if** section, select **Add condition**.
-4. Select what you want to check. Under **By target** (see [Targets](#targets)), pick the area your {{ include.sensor }} is in (like your {{ include.areas }}). You can also select a device, a specific entity, or a label.
-5. From the conditions shown for that target, select **{{ include.title }}**.
-6. Under **Threshold type**, set the level the condition checks against:
-   1. Pick whether the reading must be **Above**, **Below**, **In range**, or **Outside range** of the threshold.
-   2. Select **Number** or **Entity**:
-      - **Number**: Enter {{ include.value_long }}. For **In range** or **Outside range**, enter both a lower and upper bound.
-      - **Entity**: Use a sensor entity or a [number helper](/integrations/input_number/) entity as the threshold:
-        - Number helper: You can adjust the threshold value without editing the automation. The sensor reading is compared against the number helper's current value.
-        - Sensor: Its current reading becomes the threshold and updates automatically as the sensor changes.
-        - For **In range** or **Outside range**, you need two entities: one for the lower bound and one for the upper bound (for example, two separate number helpers).
-        - If you don't have a number helper, you can create one by selecting **Create a new number helper**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择 **创建自动化** > **创建新自动化**。
+3. 在 **并且如果** 部分，选择 **添加条件**。
+4. 选择要检查的内容。在 **按目标** 下（参见[目标](#targets)），选择您的 {{ include.sensor }} 所在的区域（例如您的 {{ include.areas }}）。您也可以选择设备、特定实体或标签。
+5. 在为该目标显示的条件中，选择 {{ include.title }}。
+6. 在 **阈值类型** 下，设置条件所比较的级别：
+   1. 选择读数必须 **高于**、**低于**、**在范围内** 还是 **在范围外** 阈值。
+   2. 选择 **数字** 或 **实体**：
+      - **数字**：输入 {{ include.value_long }}。对于 **在范围内** 或 **在范围外**，需同时输入下限和上限。
+      - **实体**：使用传感器实体或[数字辅助元素](/integrations/input_number/)实体作为阈值：
+        - 数字辅助元素：您无需编辑自动化即可调整阈值。传感器读数会与数字辅助元素的当前值进行比较。
+        - 传感器：其当前读数即为阈值，并随传感器变化自动更新。
+        - 对于 **在范围内** 或 **在范围外**，您需要两个实体：一个用于下限，一个用于上限（例如两个独立的数字辅助元素）。
+        - 如果您没有数字辅助元素，可以通过选择 **创建新的数字辅助元素** 来创建一个。
 {%- if include.has_unit %}
-7. Under **Unit**, select the {{ include.unit_label }} ({{ include.unit_options }}) to use for the threshold comparison.
+7. 在 **单位** 下，选择用于阈值比较的 {{ include.unit_label }}({{ include.unit_options }})。
 {%- endif %}
-8. Under **Condition passes if** (see [Behavior](#behavior-with-multiple-targets)), pick **Any** or **All**.
-9. Select **Save**.
+8. 在 **条件满足条件** 下（参见[行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
+9. 选择 **保存**。

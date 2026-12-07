@@ -1,32 +1,32 @@
-### Running a development version
+### 运行开发版本
 
-If you want to stay on the bleeding-edge Home Assistant Core development branch, you can upgrade to `dev`.
+如果你想始终使用最前沿的 Home Assistant Core 开发分支，可以升级到 `dev`。
 
 {% caution %}
-The `dev` branch is likely to be unstable. Potential consequences include loss of data and instance corruption.
+`dev` 分支很可能不稳定。潜在后果包括数据丢失和实例损坏。
 {% endcaution %}
 
 {% if page.installation == "os" %}
 
-1. Join the dev channel.
+1. 加入 dev 频道。
 
     ```bash
     ha supervisor options --channel dev
     ```
 
-2. Reload the {% term "Home Assistant Supervisor" %}.
+2. 重新加载 {% term "Home Assistant Supervisor" %}。
 
     ```bash
     ha supervisor reload
     ```
 
-3. Update {% term "Home Assistant Core" %} to the latest dev version.
+3. 将 {% term "Home Assistant Core" %} 更新到最新的 dev 版本。
 
     ```bash
     ha core update --backup
     ```
 
-    _The_ `--backup` _flag here ensures that you have a partial backup of your current setup in case you need to downgrade._
+    _这里的_ `--backup` _参数可确保你对当前设置进行部分备份，以备需要降级时使用。_
 
 {% elsif page.installation == "container" %}
 
@@ -34,6 +34,6 @@ The `dev` branch is likely to be unstable. Potential consequences include loss o
 docker pull {{ site.installation.container }}:dev
 ```
 
-**[You then need to recreate the container with the new image.](/installation/linux#install-home-assistant-container)**
+**[然后你需要使用新镜像重新创建容器。](/installation/linux#install-home-assistant-container)**
 
 {% endif %}

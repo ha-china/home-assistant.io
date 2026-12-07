@@ -1,47 +1,47 @@
-### Running a beta version
+### 运行测试版
 
-If you would like to test next release before anyone else, you can install the beta version.
+如果您想在其他人之前测试下一个版本，可以安装测试版。
 
 {% if page.installation == "os" %}
 
 {% tabbed_block %}
 
-- title: From the UI
+- title: 从 UI 操作
   content: |
 
-    1. In Home Assistant, go to {% my updates title="**System** > **Updates**" %}.
-    2. In the top-right corner, select the three dots {% icon "mdi:dots-vertical" %} menu.
-    3. Select **Join beta**.
-    4. Go to the {% my configuration title="**Configuration**" %} panel.
-    5. Install the update that is presented to you.
-       - Troubleshooting: If you do not see that notification:
-         - In the top right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Check for updates**.
-         - Go to {% my updates title="**System** > **Updates**" %}.
-           - Select the update notification.
-           - Select the cogwheel {% icon "mdi:cog-outline" %}, then set **Visible** to active.
+    1. 在 Home Assistant 中，前往 {% my updates title="**System** > **Updates**" %}。
+    2. 在右上角，选择三个点 {% icon "mdi:dots-vertical" %} 菜单。
+    3. 选择 **Join beta**。
+    4. 前往 {% my configuration title="**Configuration**" %} 面板。
+    5. 安装向您显示的更新。
+       - 故障排除：如果您没有看到该通知：
+         - 在右上角，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Check for updates**。
+         - 前往 {% my updates title="**System** > **Updates**" %}。
+           - 选择更新通知。
+           - 选择齿轮图标 {% icon "mdi:cog-outline" %}，然后将 **Visible** 设置为启用。
 
-- title: From the CLI
+- title: 从 CLI 操作
   content: |
 
-    1. Join the beta channel.
+    1. 加入测试版通道。
 
         ```bash
         ha supervisor options --channel beta
         ```
 
-    2. Reload Home Assistant Supervisor.
+    2. 重新加载 Home Assistant Supervisor。
 
         ```bash
         ha supervisor reload
         ```
 
-    3. Update Home Assistant Core to the latest beta version.
+    3. 将 Home Assistant Core 更新到最新的测试版。
 
         ```bash
         ha core update --backup
         ```
 
-        _The_ `--backup` _flag here ensures that you have a partial backup of your current setup in case you need to downgrade._
+        _这里的_ `--backup` _参数可确保您当前设置有一个部分备份，以备需要降级时使用。_
 
 {% endtabbed_block %}
 
@@ -51,7 +51,7 @@ If you would like to test next release before anyone else, you can install the b
 docker pull {{ site.installation.container }}:beta
 ```
 
-**[You then need to recreate the container with the new image.](/installation/linux#install-home-assistant-container)**
+**[然后您需要使用新镜像重新创建容器。](/installation/linux#install-home-assistant-container)**
 
 
 {% endif %}

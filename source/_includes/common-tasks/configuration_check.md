@@ -1,19 +1,19 @@
-## Configuration check
+## 配置检查
 
 {% if page.installation == "os" %}
 
-After changing configuration or automation files, check if the configuration is valid before restarting Home Assistant Core.
+在更改配置或自动化文件后，请在重启 Home Assistant Core 之前检查配置是否有效。
 
-### Running a configuration check from the UI
+### 从 UI 运行配置检查
 
-1. Go to {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %} and in the **Check and restart** section, select the **Check configuration** button.
-   - This is to make sure there are no syntax errors before restarting Home Assistant.
-   - It checks for valid {% term YAML %} and valid config structures.
-2. If you need to do a more comprehensive configuration check, [run the check from the CLI](#running-a-configuration-check-from-the-cli).
+1. 前往 {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %}，在 **Check and restart** 部分中，选择 **Check configuration** 按钮。
+   - 这是为了确保在重启 Home Assistant 之前没有语法错误。
+   - 它会检查 {% term YAML %} 是否有效以及配置结构是否有效。
+2. 如果需要进行更全面的配置检查，请[从 CLI 运行检查](#running-a-configuration-check-from-the-cli)。
 
-### Running a configuration check from the CLI
+### 从 CLI 运行配置检查
 
-Use the following command to check if the configuration is valid. The command line configuration check validates the {% term YAML %} files and checks for valid config structures, as well as some other elements.
+使用以下命令检查配置是否有效。命令行配置检查会验证 {% term YAML %} 文件，检查配置结构是否有效，以及其他一些元素。
 
 ```bash
 ha core check
@@ -21,35 +21,35 @@ ha core check
 
 {% elsif page.installation == "container" %}
 
-After changing configuration files, check if the configuration is valid before restarting Home Assistant Core.
+在更改配置文件后，请在重启 Home Assistant Core 之前检查配置是否有效。
 
-_If your container name is something other than `homeassistant`, change that part in the examples below._
+_如果你的容器名称不是 `homeassistant`，请修改下面示例中的相应部分。_
 
-Run the full check:
+运行完整检查：
 
 ```bash
 docker exec homeassistant python -m homeassistant --script check_config --config /config
 ```
 
-Listing all loaded files:
+列出所有已加载的文件：
 
 ```bash
 docker exec homeassistant python -m homeassistant --script check_config --files
 ```
 
-Viewing an integration’s configuration ([`light`](/integrations/light) in this example):
+查看某个集成的配置（此示例中为 [`light`](/integrations/light)）：
 
 ```bash
 docker exec homeassistant python -m homeassistant --script check_config --info light
 ```
 
-Or all integrations’ configuration
+或查看所有集成的配置
 
 ```bash
 docker exec homeassistant python -m homeassistant --script check_config --info all
 ```
 
-You can get help from the command line using:
+你可以通过命令行获取帮助：
 
 ```bash
 docker exec homeassistant python -m homeassistant --script check_config --help

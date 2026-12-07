@@ -250,7 +250,6 @@ Home Assistant 2023.11！🎃
 [ZHA]: /integrations/zha
 
 ## 新增集成
-
 我们欢迎本版本中以下新增的集成：
 
 - **[Google Tasks]**，由 [@allenporter] 添加<br />
@@ -454,7 +453,6 @@ Home Assistant 2023.11！🎃
 [@suaveolent]: https://github.com/suaveolent
 
 ## 2023.11.3 版本 - 11 月 22 日
-
 - 将 accuweather 升级到 2.0.1 版本（[@bieniu] - [#103532]）
 - 移除 rainbird 的 yaml 配置测试 fixture（[@allenporter] - [#103607]）
 - 锁定 Withings 令牌刷新（[@joostlek] - [#103688]）
@@ -743,7 +741,6 @@ WAQI 空气质量传感器的状态属性已被移至独立的传感器。先前
 
 [@raman325]: https://github.com/raman325
 [#102790]: https://github.com/home-assistant/core/pull/102790
-
 ---
 
 基本命令类（Basic Command Class）值之前作为 `number` 实体暴露，并且默认禁用。它们现在作为 `light` 实体暴露，并且默认启用。

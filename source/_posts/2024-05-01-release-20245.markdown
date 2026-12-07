@@ -235,7 +235,6 @@ Home Assistant Core 2024.5！🎉
 [Sanix]: /integrations/sanix
 
 ## 现在可以从 UI 设置的集成
-
 以下 {% term integrations %} 现在可以通过 Home Assistant UI 使用：
 
 - **[Enigma2 (OpenWebif)]**，由 [@autinerd] 完成
@@ -432,7 +431,6 @@ Home Assistant Core 2024.5！🎉
 [@tr4nt0r]: https://github.com/tr4nt0r
 
 ## 2024.5.4 版本 - 5 月 17 日
-
 - 修复 Fully Kiosk 设置配置服务（[@amura11] - [#112840]）
 - 当 TCP 断开时将 Duotecno 实体标记为不可用（[@Cereal2nd] - [#114325]）
 - 在 husqvarna automower 中捕获认证异常（[@Thomas55555] - [#115365]）
@@ -732,7 +730,6 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 ---
 
 以下属性已从 Traccar server 集成提供的 `device_tracker` 实体中移除：
-
 - `motion`
 - `status`
 

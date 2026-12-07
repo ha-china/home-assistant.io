@@ -1177,7 +1177,6 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 - 将前端更新到 20250507.0 ([@bramkragten] - [#144398])
 - 为模板辅助元素添加更多缺失的 device_class 翻译 ([@MindFreeze] - [#144399])
 - 将 intents 升级到 2025.5.7 ([@synesthesiam] - [#144404])
-
 ## 2025.5.1 版本 - 5 月 9 日
 - 修复 Z-Wave 恢复 nvm 命令以等待驱动就绪（[@MartinHjelmare] - [#144413]）
 - 修复 homekit 空气净化器温度传感器的单位转换（[@tamwahba] - [#144435]）
@@ -1365,7 +1364,6 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 [@zweckj]: https://github.com/zweckj
 
 ## 2025.5.3 版本 - 5 月 23 日
-
 - Netatmo：在计划更新时不失败（[@wuede] - [#142933]）
 - 修复 QNAP 加载失败（[@disforw] - [#144675]）
 - 允许以只读权限发送图片（matrix 通知）（[@TheOneValen] - [#144819]）

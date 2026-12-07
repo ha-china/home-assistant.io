@@ -1,6 +1,6 @@
-## Home Assistant via the command line
+## 通过命令行使用 Home Assistant
 
-On the command line of the [SSH app](/common-tasks/os/#installing-and-using-the-ssh-app), you can use the `ha` command to retrieve logs, check the details of connected hardware, and more.
+在 [SSH 应用](/common-tasks/os/#installing-and-using-the-ssh-app) 的命令行中，你可以使用 `ha` 命令来获取日志、查看已连接硬件的详细信息等。
 
 ### Home Assistant
 
@@ -27,31 +27,31 @@ ha supervisor reload
 ha supervisor update
 ```
 
-### Host
+### 主机
 
 ```bash
 ha host reboot
 ha host shutdown
 ```
 
-### Hardware
+### 硬件
 
 ```bash
 ha hardware info
 ha hardware audio
 ```
 
-### Usage examples
+### 使用示例
 
-To update Home Assistant to a specific version, use the command:
+要将 Home Assistant 更新到特定版本，请使用以下命令：
 
 ```bash
 ha core update --version x.y.z
 ```
 
-Replace `x.y.z` with the version you want, for example `--version {{current_version}}`.
+将 `x.y.z` 替换为你想要的版本，例如 `--version {{current_version}}`。
 
-You can get a better description of the CLI capabilities by typing `ha help`:
+你可以输入 `ha help` 来更好地了解 CLI 的功能：
 
 ```txt
 The Home Assistant CLI is a small and simple command line utility that allows
@@ -103,28 +103,28 @@ Use "ha [command] --help" for more information about a command.
 
 {% if page.installation == "os" %}
 
-### Console access
+### 控制台访问
 
-You can also access the {% term "Home Assistant Operating System" %} via a directly connected keyboard and monitor, the console.
+你也可以通过直接连接的键盘和显示器（即控制台）访问 {% term "Home Assistant Operating System" %}。
 
-#### Wiping the data disk from the command line
+#### 从命令行清除数据盘
 
-In {% term "Home Assistant Operating System" %}, the `ha os datadisk wipe` command wipes the data disk. The command deletes all user data as well as Home Assistant Core, Supervisor, and any installed apps.
+在 {% term "Home Assistant Operating System" %} 中，`ha os datadisk wipe` 命令会清除数据盘。该命令会删除所有用户数据以及 Home Assistant Core、Supervisor 和所有已安装的应用。
 
-The command `ha os datadisk wipe` marks the data partition (either internal on the eMMC or the SD card, or on an external attached data disk) as to be cleared on the next reboot. The command automatically reboots the system. Upon reboot, the data is cleared. Then the system continues to boot and reinstalls the latest version of all Home Assistant components.
+命令 `ha os datadisk wipe` 会将数据分区（无论是 eMMC 内部分区、SD 卡，还是外接的数据盘）标记为在下次重启时清除。该命令会自动重启系统。重启后，数据将被清除。随后系统继续启动，并重新安装所有 Home Assistant 组件的最新版本。
 
-The `ha os datadisk wipe` command can only be run from the local terminal. Connect a display and keyboard and use the terminal.
+`ha os datadisk wipe` 命令只能在本地终端中运行。请连接显示器和键盘并使用终端。
 
-Some systems have a reset button that clears the data disk. Whether you can use it depends on your system:
+某些系统配有可清除数据盘的重置按钮。能否使用该按钮取决于你的系统：
 
-- If you have a Home Assistant Yellow with a Raspberry Pi Compute Module 5, use the command line steps described above.
-- If you have a Home Assistant Yellow with a Raspberry Pi Compute Module 4, there is a red hardware button to wipe the data disk. Follow the procedure on [resetting the Home Assistant Yellow](https://support.nabucasa.com/hc/articles/25463622043165).
-- If you have a Home Assistant Green, there is a black hardware button to wipe the data disk. Follow the procedure on [resetting the Home Assistant Green](https://support.nabucasa.com/hc/en-us/articles/25161225495837).
+- 如果你的 Home Assistant Yellow 搭载 Raspberry Pi Compute Module 5，请使用上述命令行步骤。
+- 如果你的 Home Assistant Yellow 搭载 Raspberry Pi Compute Module 4，则有一个用于清除数据盘的红色硬件按钮。请按照[重置 Home Assistant Yellow](https://support.nabucasa.com/hc/articles/25463622043165) 中的步骤操作。
+- 如果你的 Home Assistant Green，则有一个用于清除数据盘的黑色硬件按钮。请按照[重置 Home Assistant Green](https://support.nabucasa.com/hc/en-us/articles/25161225495837) 中的步骤操作。
 
-#### Listing all users from the command line
+#### 从命令行列出所有用户
 
-In {% term "Home Assistant Operating System" %}, the `ha auth list` command lists all users that are registered on your Home Assistant.
+在 {% term "Home Assistant Operating System" %} 中，`ha auth list` 命令会列出你的 Home Assistant 中注册的所有用户。
 
-The `ha auth list` command can only be run from the local terminal. Connect a display and keyboard and use the terminal.
+`ha auth list` 命令只能在本地终端中运行。请连接显示器和键盘并使用终端。
 
 {% endif %}

@@ -1,30 +1,29 @@
 {% comment %}
-Reusable "Options in the UI" block for entity conditions that test a reading
-against the threshold-mapping schema.
+用于针对阈值映射架构测试读数的实体条件的可复用"UI 中的选项"区块。
 
-Parameters:
-  value_short        Number-entry phrasing. For example: "a fixed percentage (0–100)".
-  has_unit           Set (to anything) to add a "Unit" row. Requires unit_label,
-                     unit_options_code, and unit_default.
-  unit_label         Unit label. For example: "temperature unit", "energy unit".
-  unit_options_code  Inline code list of allowed units. For example: "`°C` or `°F`".
-  unit_default       Optional. Default unit shown in the UI. For example: "°C"
+参数：
+  value_short        数字输入的表述。例如："固定百分比（0–100）"。
+  has_unit           设置（为任意值）以添加"单位"行。需要 unit_label、
+                     unit_options_code 和 unit_default。
+  unit_label         单位标签。例如："温度单位"、"能量单位"。
+  unit_options_code  允许单位的内联代码列表。例如："`°C` 或 `°F`"。
+  unit_default       可选。UI 中显示的默认单位。例如："°C"
 {% endcomment %}
 {% options_ui %}
-Threshold type:
+阈值类型：
   description: |
-    The threshold the entity's reading is compared against. **Above** and **Below** are exclusive: a reading equal to the threshold does not pass. **In range** includes both bounds: a reading equal to either bound passes. **Outside range** excludes both bounds: a reading equal to either bound does not pass. Choose **Number** to enter {{ include.value_short }}, or **Entity** to use a sensor or number helper as a dynamic threshold.
+    实体读数与之比较的阈值。**高于**和**低于**是互斥的：读数等于阈值时不通过。**在范围内**包含两个边界：读数等于任一边界即通过。**在范围外**排除两个边界：读数等于任一边界时不通过。选择**数字**以输入 {{ include.value_short }}，或选择**实体**以使用传感器或数字辅助元素作为动态阈值。
 {% if include.has_unit %}
-Unit:
-  description: The {{ include.unit_label }} to use for threshold comparison. Accepts {{ include.unit_options_code }}. Required when using numerical thresholds (not required when using entity references).
+单位：
+  description: 用于阈值比较的 {{ include.unit_label }}。接受 {{ include.unit_options_code }}。使用数字阈值时必填（使用实体引用时无需填写）。
 {%- if include.unit_default %}
   default: {{ include.unit_default }}
 {%- endif %}
 {% endif %}
-Condition passes if:
+条件通过条件：
   description: |
-    When multiple entities are targeted, controls how results combine:
+    当目标为多个实体时，控制结果的组合方式：
 
-    - **Any**: The condition passes if at least one targeted entity meets the threshold (default).
-    - **All**: The condition passes only when every targeted entity meets the threshold.
+    - **任意**：只要至少一个目标实体满足阈值，条件即通过（默认）。
+    - **全部**：只有所有目标实体都满足阈值时，条件才通过。
 {% endoptions_ui %}

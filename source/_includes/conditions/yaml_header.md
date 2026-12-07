@@ -1,7 +1,7 @@
-## Using this condition in YAML
+## 在 YAML 中使用此条件
 
-If you work directly in YAML, or you want to know exactly what Home Assistant does under the hood, this section has the technical reference. It lists the field names you use in YAML, their types, and which ones are required. For how an automation is built in YAML, refer to [Automations in YAML](/docs/automation/yaml/).
+如果你直接使用 YAML，或者想确切了解 Home Assistant 在底层做了什么，本节提供了技术参考。它列出了你在 YAML 中使用的字段名称、它们的类型，以及哪些是必填项。关于如何在 YAML 中构建自动化，请参阅 [Automations in YAML](/docs/automation/yaml/)。
 {%- if page.condition contains "." %}
 
-In YAML, put the settings that are specific to this condition under `options`. Keep `target`, if the condition uses one, and general settings such as `alias` and `enabled` at the top level, next to `condition`.
+在 YAML 中，将此条件特有的设置放在 `options` 下。如果条件使用了 `target`，请保留它，而 `alias` 和 `enabled` 等通用设置则放在顶层，与 `condition` 并列。
 {%- endif %}

@@ -1,35 +1,35 @@
-## Using external data disk
+## 使用外部数据盘
 
-{% term "Home Assistant Operating System" %} supports storing data on a secondary storage medium. For example, this can be a second internal SSD or HDD, or a USB-attached SSD or HDD. This data disk contains not only user data but also most of the Home Assistant software, including {% term "Home Assistant Core" %} and Apps. This means a fast data disk will make the system much faster overall.
+{% term "Home Assistant Operating System" %} 支持将数据存储在辅助存储介质上。例如，可以是第二块内置 SSD 或 HDD，也可以是通过 USB 连接的 SSD 或 HDD。该数据盘不仅包含用户数据，还包含大部分 Home Assistant 软件，包括 {% term "Home Assistant Core" %} 和附加组件。这意味着一块高速的数据盘将使整个系统快得多。
 
-![Graphics showing the architecture of the data disk feature](/images/haos/usb-data-disk.png)
+![展示数据盘功能架构的示意图](/images/haos/usb-data-disk.png)
 
-You can use the data disk feature on an existing installation without losing data. The system moves your existing data to the external data disk automatically. Before you start, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup) that includes everything, and [download it](/common-tasks/general/backups/#downloading-your-local-backups).
+您可以在现有安装上使用数据盘功能而不会丢失数据。系统会自动将现有数据移动到外部数据盘。开始之前，请[创建一个备份](/common-tasks/general/backups/#creating-a-manual-backup)，其中包含所有内容，并[下载该备份](/common-tasks/general/backups/#downloading-your-local-backups)。
 
 {% caution %}
-All data on the target disk will be overwritten!
+目标磁盘上的所有数据都将被覆盖！
 {% endcaution %}
 
 {% important %}
-The storage capacity of the external data disk must be larger than the storage capacity of the existing (boot) disk.
+外部数据盘的存储容量必须大于现有（启动）磁盘的存储容量。
 {% endimportant %}
 
 {% important %}
-If you have been using a data disk previously with {% term "Home Assistant Operating System" %}, you need to use your host computer to delete all partitions *before* using it as a data disk again.
+如果您之前在 {% term "Home Assistant Operating System" %} 中使用过某块数据盘，则需要先使用主机电脑删除其所有分区，*然后*才能再次将其用作数据盘。
 {% endimportant %}
 
-### Using UI to move the data partition
+### 使用 UI 移动数据分区
 
-1. Connect the data disk to your system.
-2. Go to **{% my storage title="Settings > System > Storage" %}** in the UI.
-3. Select **Move data disk**.
-4. Select the data disk from the list of available devices.
-5. Select **Move**.
-   - Depending on the amount of data, this may take a while.
+1. 将数据盘连接到您的系统。
+2. 在 UI 中前往 {% my storage title="Settings > System > Storage" %}。
+3. 选择 **移动数据盘**。
+4. 从可用设备列表中选择该数据盘。
+5. 选择 **移动**。
+   - 根据数据量的大小，这可能需要一段时间。
 
-### Using CLI to move the data partition
+### 使用 CLI 移动数据分区
 
-To see the current data disk use:
+要查看当前的数据盘，请使用：
 
 ```sh
 $ ha os info
@@ -38,58 +38,58 @@ data_disk: /dev/mmcblk1p4
 ...
 ```
 
-To get a list of potential targets which can be used by `datadisk`:
+要获取 `datadisk` 可使用的潜在目标列表：
 
 ```sh
 ha os datadisk list
 ```
 
-To initiate the move to the new data disk use the `move` command:
+要开始移动到新数据盘，请使用 `move` 命令：
 
 ```sh
 ha os datadisk move /dev/sdx
 ```
 
-The system will prepare the data disk and immediately reboot. The reboot will take 10 minutes or more depending on the speed of the new data disk; please be patient!
+系统将准备数据盘并立即重启。重启可能需要 10 分钟或更长时间，具体取决于新数据盘的速度；请耐心等待！
 
 {% warning %}
-Using an USB attached SSD can draw quite some power. For instance on Raspberry Pi 3 the official Raspberry Pi power supply (PSU) only provides 2.5A which can be too tight. Use a more powerful power supply if you experience issues. Alternatively use a powered USB hub. Connect the Hub to one of the USB slots of your Raspberry Pi, and connect the SSD to the Hub. In this setup the power supply of the Hub will power the attached device(s).
+使用 USB 连接的 SSD 可能会消耗相当多的电力。例如，在 Raspberry Pi 3 上，官方 Raspberry Pi 电源（PSU）只能提供 2.5A，这可能过于紧张。如果遇到问题，请使用功率更大的电源。或者使用带供电的 USB 集线器：将集线器连接到 Raspberry Pi 的一个 USB 接口，并将 SSD 连接到集线器。在这种设置下，集线器的电源将为所连接的设备供电。
 {% endwarning %}
 
-### Migrating an external data disk to another system
+### 将外部数据盘迁移到另一个系统
 
-This section shows how to move an external data disk from one system to another.
-This can be an option if the following elements apply to your use case:
+本节介绍如何将外部数据盘从一个系统移动到另一个系统。
+如果以下情况符合您的使用场景，这可能是一个可行的选择：
 
-- You already have a functioning Home Assistant instance (system 1) that is using an external data disk.
-- You have another, new, Home Assistant instance (system 2).
-- You now want to use the data disk of system 1 on system 2 instead.
+- 您已经有一个正在使用外部数据盘的、正常运行的 Home Assistant 实例（系统 1）。
+- 您有另一个新的 Home Assistant 实例（系统 2）。
+- 您现在想在系统 2 上使用系统 1 的数据盘。
 
-The aim is to migrate the data from system 1 to system 2. One way to do this is by [restoring a backup](/common-tasks/general/backups/#restoring-a-backup). The other way is to move the data disk. This can be an interesting option if you have a large amount of data on your external disk or if your external disk has more storage capacity than your new system.
+目标是将数据从系统 1 迁移到系统 2。一种方法是[恢复备份](/common-tasks/general/backups/#restoring-a-backup)。另一种方法是移动数据盘。如果您的外部磁盘上有大量数据，或者您的外部磁盘比新系统拥有更大的存储容量，这可能是一个值得考虑的选项。
 
-#### Prerequisites
+#### 前提条件
 
-- A Home Assistant instance using an external data disk (system 1)
-- A Home Assistant instance to which you want to move the external data disk (system 2)
+- 一个使用外部数据盘的 Home Assistant 实例（系统 1）
+- 一个您想将外部数据盘移动到其上的 Home Assistant 实例（系统 2）
 
-#### To migrate an external data disk to another system
+#### 将外部数据盘迁移到另一个系统
 
-To migrate an external data disk from one system to another, follow these steps:
+要将外部数据盘从一个系统迁移到另一个系统，请按照以下步骤操作：
 
-1. [Create a backup](/common-tasks/general/backups/) of both systems and store these backups on another system (not strictly necessary, but recommended just in case, at least for the important data).
-2. Shut down system 1 and remove the data disk.
-3. Make sure system 2 has Home Assistant OS installed, and Home Assistant is up and running. Home Assistant is using the data disk (partition) on the boot drive, such as the SD card, at this point.
-4. Make sure system 2 has completed the basic [onboarding](/getting-started/onboarding/) steps, including the last steps where devices are discovered automatically.
-5. Plug the external disk into system 2, and go to {% my system_dashboard title="**Settings** > **System**" %}. Then, select the power {% icon "mdi:power" %} icon in the top-right corner, select **More options**, and then select **Reboot system**.
-   Result: A repair issue is displayed **Multiple data disks detected**.
-   - The repair issue comes up because system 2 now sees two file systems with an identical name. During a reboot, there is a name conflict with the existing data disk as it is undefined which file system should be used. This can lead to a random selection of the system you end up with. Hence you must make a decision.
-6. Open the repair issue and choose one of the options:
-   - Select **Use the detected data disk instead of the current system**.
-     - This will override the current file system of system 2 and use your external data disk instead.
-     - You won't have access anymore to the current Home Assistant data. It will be marked as inactive data disk.
-   - If you changed your mind about using the external data disk:
-     - Unplug the external data disk.
-     - If you cannot unplug the external data disk for some reason, select **Mark as inactive data disk (rename file system)**.
-       - This makes sure that there is no name conflict after rebooting.
-       - It also means you cannot use the file system that is stored on your external disk.
-       - You keep using the current file system of system 2.
+1. [为两个系统创建备份](/common-tasks/general/backups/)，并将这些备份存储在另一个系统上（并非严格必要，但为以防万一建议这样做，至少对重要数据而言）。
+2. 关闭系统 1 并取出数据盘。
+3. 确保系统 2 已安装 Home Assistant OS，并且 Home Assistant 已启动并运行。此时 Home Assistant 正在使用启动盘（如 SD 卡）上的数据盘（分区）。
+4. 确保系统 2 已完成基本的[入门引导](/getting-started/onboarding/)步骤，包括自动发现设备的最后几个步骤。
+5. 将外部磁盘插入系统 2，然后前往 {% my system_dashboard title="**Settings** > **System**" %}。接着，选择右上角的电源 {% icon "mdi:power" %} 图标，选择 **更多选项**，然后选择 **重启系统**。
+   结果：将显示一个修复问题 **检测到多个数据盘**。
+   - 出现该修复问题是因为系统 2 现在看到了两个名称相同的文件系统。重启期间，会与现有数据盘发生名称冲突，因为无法确定应使用哪个文件系统。这可能导致系统随机选择其中一个。因此您必须做出决定。
+6. 打开该修复问题并选择以下选项之一：
+   - 选择 **使用检测到的数据盘代替当前系统**。
+     - 这将覆盖系统 2 当前的文件系统，改用您的外部数据盘。
+     - 您将无法再访问当前的 Home Assistant 数据。它将被标记为非活动数据盘。
+   - 如果您改变了使用外部数据盘的想法：
+     - 拔出外部数据盘。
+     - 如果由于某种原因无法拔出外部数据盘，请选择 **标记为非活动数据盘（重命名文件系统）**。
+       - 这可确保重启后不会发生名称冲突。
+       - 这也意味着您无法使用存储在外部磁盘上的文件系统。
+       - 您将继续使用系统 2 当前的文件系统。

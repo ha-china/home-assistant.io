@@ -1,36 +1,36 @@
-## Install Home Assistant Operating System
+## 安装 Home Assistant Operating System
 
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
 {% if site.installation.types[page.installation_type].board %}
 
-Follow this guide if you want to get started with Home Assistant easily or if you have little to no Linux experience.
+如果您想轻松上手 Home Assistant，或者几乎没有 Linux 使用经验，请按照本指南操作。
 
 {% if page.installation_type == 'odroid' %}
 
-## Suggested hardware
+## 建议的硬件
 
-You will need a few things to get started with installing Home Assistant. The links below lead to Ameridroid. If you’re not in the US, you should be able to find these items in web stores in your country.
+开始安装 Home Assistant 之前，您需要准备一些东西。以下链接指向 Ameridroid。如果您不在美国，应该可以在您所在国家的网上商店找到这些物品。
 
-To get started, we suggest the ODROID-N2+, the board that powers our [Home Assistant Blue](/blue/), or the ODROID-M1.
+首先，我们建议使用 ODROID-N2+（即驱动我们的 [Home Assistant Blue](/blue/) 的主板）或 ODROID-M1。
 
-If unavailable, we also recommend the [ODROID-C4](https://ameridroid.com/products/odroid-c4).
+如果无法买到，我们也推荐 [ODROID-C4](https://ameridroid.com/products/odroid-c4)。
 
-Boards:
+主板：
 
-- ODROID-N2+, [2 GB RAM](https://ameridroid.com/products/odroid-n2-plus?variant=40371828719650) or [4 GB RAM](https://ameridroid.com/products/odroid-n2-plus?variant=40371828752418)
+- ODROID-N2+，[2 GB 内存](https://ameridroid.com/products/odroid-n2-plus?variant=40371828719650) 或 [4 GB 内存](https://ameridroid.com/products/odroid-n2-plus?variant=40371828752418)
 - [ODROID-C4](https://ameridroid.com/products/odroid-c4)
 - [ODROID-M1](https://ameridroid.com/products/odroid-M1)
-- ODROID-M1S, [4 GB RAM](https://ameridroid.com/products/odroid-m1s?variant=47425396474135) or [8 GB RAM](https://ameridroid.com/products/odroid-m1s?variant=47425396506903)
+- ODROID-M1S，[4 GB 内存](https://ameridroid.com/products/odroid-m1s?variant=47425396474135) 或 [8 GB 内存](https://ameridroid.com/products/odroid-m1s?variant=47425396506903)
 
-Related components:
+相关组件：
 
-- [Power Supply](https://ameridroid.com/products/12v-2a-power-supply-plug)
-- [CR2032 Coin Cell](https://ameridroid.com/products/rtc-bios-battery)
-- [eMMC Module](https://ameridroid.com/products/emmc-module-n2-linux-red-dot)
-- [Case](https://ameridroid.com/products/odroid-n2-case)
+- [电源](https://ameridroid.com/products/12v-2a-power-supply-plug)
+- [CR2032 纽扣电池](https://ameridroid.com/products/rtc-bios-battery)
+- [eMMC 模块](https://ameridroid.com/products/emmc-module-n2-linux-red-dot)
+- [外壳](https://ameridroid.com/products/odroid-n2-case)
 
-*These are affiliated links. We get commissions for purchases made through links in this post.*
+*这些是联盟推广链接。通过本文中的链接进行的购买，我们会获得佣金。*
 
 {% endif %}
 
@@ -38,142 +38,142 @@ Related components:
 
 {% important %}
 
-<b>Prerequisites</b>
+<b>前提条件</b>
 
-This guide assumes that you have a dedicated {{ site.installation.types[page.installation_type].board }} PC to exclusively run the {% term "Home Assistant Operating System" %}.
+本指南假设您有一台专用的 {{ site.installation.types[page.installation_type].board }} PC，专门用于运行 {% term "Home Assistant Operating System" %}。
 
-- This is typically an Intel or AMD-based system.
-- The system must be 64-bit capable and be able to boot using UEFI.
-  - Most systems produced in the last 10 years support the UEFI boot mode.
-- The boot medium must support 512-byte logical sectors (512n or 512e).
-  - Most drives support this. However, some NVMe SSDs and hard drives use native 4K sectors (4Kn) only. Home Assistant OS cannot boot from these, so avoid them for your boot medium.
+- 这通常是基于 Intel 或 AMD 的系统。
+- 系统必须支持 64 位，并且能够使用 UEFI 启动。
+  - 最近 10 年内生产的大多数系统都支持 UEFI 启动模式。
+- 启动介质必须支持 512 字节逻辑扇区（512n 或 512e）。
+  - 大多数硬盘都支持这一点。然而，一些 NVMe SSD 和硬盘仅使用原生 4K 扇区（4Kn）。Home Assistant OS 无法从这些设备启动，因此请避免将它们用作启动介质。
 
-<b>Summary</b>
+<b>概述</b>
 
-1. First, you will need to configure your {{ site.installation.types[page.installation_type].board }} PC to use UEFI boot mode.
-2. Then, write the {% term "Home Assistant Operating System" %} disk image to your boot medium.
+1. 首先，您需要将 {{ site.installation.types[page.installation_type].board }} PC 配置为使用 UEFI 启动模式。
+2. 然后，将 {% term "Home Assistant Operating System" %} 磁盘镜像写入您的启动介质。
 
-If you only need the image, [download the image][generic-x86-64].
+如果您只需要镜像，请[下载镜像][generic-x86-64]。
 
 {% endimportant %}
 
-## Configure the BIOS on your x86-64 hardware
+## 在 x86-64 硬件上配置 BIOS
 
-To boot Home Assistant OS, the BIOS needs to have UEFI boot mode enabled and Secure Boot disabled. The following screenshots are from a 7th generation Intel NUC system. The BIOS menu will likely look different on your system. However, the options should still be present and named similarly.
+要启动 Home Assistant OS，BIOS 需要启用 UEFI 启动模式并禁用安全启动（Secure Boot）。以下截图来自第七代 Intel NUC 系统。您的系统上的 BIOS 菜单可能看起来不同，但这些选项应该仍然存在，并且名称类似。
 
-1. To enter the BIOS, start up your x86-64 hardware and repeatedly press the `F2` key (on some systems this might be `Del`, `F1` or `F10`).
-![Enter BIOS using F2, Del, F1 or F10 key](/images/installation/intel-nuc-enter-bios.jpg)
+1. 要进入 BIOS，请启动您的 x86-64 硬件，并反复按下 `F2` 键（在某些系统上可能是 `Del`、`F1` 或 `F10`）。
+![使用 F2、Del、F1 或 F10 键进入 BIOS](/images/installation/intel-nuc-enter-bios.jpg)
 
-2. Make sure the UEFI Boot mode is enabled.
-![Enable UEFI Boot mode](/images/installation/intel-nuc-uefi-boot.jpg)
+2. 确保已启用 UEFI 启动模式。
+![启用 UEFI 启动模式](/images/installation/intel-nuc-uefi-boot.jpg)
 
-3. Disable Secure Boot.
-![Disable Secure Boot mode](/images/installation/intel-nuc-disable-secure-boot.jpg)
+3. 禁用安全启动。
+![禁用安全启动模式](/images/installation/intel-nuc-disable-secure-boot.jpg)
 
-4. Save your changes and exit.
+4. 保存更改并退出。
 
-The BIOS configuration is now complete.
+BIOS 配置现已完成。
 
-## Write HAOS onto your x86-64 hardware
+## 将 HAOS 写入您的 x86-64 硬件
 
-Next, you need to write the Home Assistant Operating System image to the *boot medium*, which is the medium your x86-64 hardware will boot from when it is running Home Assistant.
-
-{% note %}
-HAOS has no integrated installer that writes the image automatically. You will write it manually using either the <b>Disks</b> utility from Ubuntu or Balena Etcher.
-{% endnote %}
-
-Typically, an internal medium like S-ATA hard disk, S-ATA SSD, M.2 SSD, or a non-removable eMMC is used for the x86-64 boot medium. Alternatively, an external medium can be used such as a USB SDD, though this is not recommended.
-
-To write the HAOS image to the boot medium on your x86-64 hardware, there are 2 different methods:
-
-  **Method 1 (recommended)**: Boot Ubuntu from a USB flash drive and install the {% term "Home Assistant Operating System" %} from there. It also works on laptops and PCs with internal hard disks.
-
-  **Method 2**: With this method, you write the Home Assistant Operating disk image directly onto a boot medium from your regular computer. The steps are a bit more complex. If you have non-removable internal mediums (for example because you are using a laptop) or do not have the necessary adapter (for example an USB to S-ATA adapter) use method 1 instead.
-
-### Method 1: Installing HAOS via Ubuntu booting from a USB flash drive
-
-#### Required material
-
-- Computer
-- The target x86-64 hardware, on which you want to install the {% term "Home Assistant Operating System" %} (HAOS)
-- USB flash drive (USB thumb drive is sufficient, it should be at least 8&nbsp;GB in size)
-- Internet connection
-
-#### To install HAOS via Ubuntu from a USB flash drive
-
-1. **Notice**: This procedure will write the {% term "Home Assistant Operating System" %} onto your device.
-   - This means you will lose all the data as well as the previously installed operating system.
-   - Back up your data before carrying out this procedure.
-2. Create a *live operating system* on a USB flash drive:
-   - Follow the [Ubuntu Desktop instructions](https://documentation.ubuntu.com/desktop/en/latest/tutorial/try-ubuntu-desktop/) on writing an Ubuntu Desktop iso file onto a USB device.
-3. Insert the USB flash drive into the system on which you want to run Home Assistant.
-   - Boot the live operating system.
-   - You might need to adjust boot order or use F10 (might be a different F-key depending on the BIOS) to select the USB flash drive as boot device.
-4. When prompted, make sure to select **Try Ubuntu**. This runs Ubuntu on the USB flash device.
-   - The system then starts Ubuntu.
-   - Connect your system to your network and make sure it has internet access.
-5. In Ubuntu, open a browser and open the current documentation page, so you can follow the steps.
-   - From there, [download the image][generic-x86-64].
-6. In Ubuntu, in the bottom left corner, select **Show Applications**.
-7. In the applications, search and open **Disks** and start restoring the HAOS image:
-   1. In **Disks**, on the left side, select the internal disk device you want to install HAOS onto.
-   2. On top of the screen, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Restore Disk Image...**.
-      ![Restore disk image: select three dots menu](/images/installation/ubuntu_restore_disk_image.png)
-   3. Select the image you just downloaded.
-      ![Restore disk image: select image](/images/installation/select_haos.png)
-   4. Select **Start Restoring...**.
-      ![Restore disk image: start restoring](/images/installation/start_restoring.png)
-   5. Confirm by selecting **Restore**.
-      ![Restore disk image: select Restore](/images/installation/restore.png)
-      - If you are getting an **Error unmounting filesystem** error message, stating that the **target is busy**:
-      - Most likely, you are running Ubuntu on your internal disk. Instead, you need to run it on your stick.
-        - Go back to step 3 and during start up, make sure you select **Try Ubuntu** (and NOT **Install Ubuntu**).
-      - Another issue may be that live Ubuntu is using the Swap partition of an existing Linux installation.
-        - If you see "Swap" listed as a partition on the drive you're going to install HAOS, just select the Swap partition, then press the stop button to unmount it and try the restore operation again.
-   6. In the partitions overview, you should now see the restore operation in progress.
-      - The Home Assistant Operating System is now being installed on your system.
-        ![Restore disk image: Restoring...](/images/installation/haos_restoring.png)
-8. Once the Home Assistant Operating System is installed, shut down the system.
-   - Once Ubuntu has been shut down, remove the USB flash drive (Ubuntu will inform you when this is the case).
-   - Your Home Assistant server is now set up and you can start using it.
-   - To use it, proceed as described under [start up your generic x86-64](/installation/generic-x86-64#start-up-your-generic-x86-64).
-
-### Method 2: Installing HAOS directly from a boot medium
+接下来，您需要将 Home Assistant Operating System 镜像写入*启动介质*，即您的 x86-64 硬件在运行 Home Assistant 时从中启动的介质。
 
 {% note %}
-Use this method only if Method 1 does not work for you.
+HAOS 没有自动写入镜像的集成安装程序。您需要使用 Ubuntu 的 <b>Disks</b> 工具或 Balena Etcher 手动写入。
 {% endnote %}
 
-#### Required material
+通常，x86-64 启动介质使用内部介质，例如 S-ATA 硬盘、S-ATA SSD、M.2 SSD 或不可移动的 eMMC。也可以使用外部介质，例如 USB SSD，但不推荐这样做。
 
-- Computer
-- The target x86-64 hardware, on which you want to install the {% term "Home Assistant Operating System" %} (HAOS)
-- Boot medium
-- Internet connection
+要将 HAOS 镜像写入 x86-64 硬件上的启动介质，有两种不同的方法：
 
-#### Write the image to your boot medium
+  **方法 1（推荐）**：从 USB 闪存盘启动 Ubuntu，并从那里安装 {% term "Home Assistant Operating System" %}。它也适用于带有内置硬盘的笔记本电脑和 PC。
+
+  **方法 2**：使用此方法，您可以直接从常用计算机将 Home Assistant Operating 磁盘镜像写入启动介质。步骤稍微复杂一些。如果您有不可移动的内部介质（例如您使用的是笔记本电脑），或者没有所需的适配器（例如 USB 转 S-ATA 适配器），请改用方法 1。
+
+### 方法 1：通过从 USB 闪存盘启动的 Ubuntu 安装 HAOS
+
+#### 所需材料
+
+- 计算机
+- 您要安装 {% term "Home Assistant Operating System" %}（HAOS）的目标 x86-64 硬件
+- USB 闪存盘（USB 优盘即可，容量应至少为 8&nbsp;GB）
+- 互联网连接
+
+#### 通过 USB 闪存盘上的 Ubuntu 安装 HAOS
+
+1. **注意**：此过程会将 {% term "Home Assistant Operating System" %} 写入您的设备。
+   - 这意味着您将丢失所有数据以及之前安装的操作系统。
+   - 在执行此过程之前，请备份您的数据。
+2. 在 USB 闪存盘上创建一个*实时操作系统*：
+   - 按照 [Ubuntu Desktop 说明](https://documentation.ubuntu.com/desktop/en/latest/tutorial/try-ubuntu-desktop/)将 Ubuntu Desktop iso 文件写入 USB 设备。
+3. 将 USB 闪存盘插入您要运行 Home Assistant 的系统。
+   - 启动实时操作系统。
+   - 您可能需要调整启动顺序，或使用 F10（取决于 BIOS，可能是不同的 F 键）选择 USB 闪存盘作为启动设备。
+4. 出现提示时，请确保选择 **Try Ubuntu**。这将在 USB 闪存设备上运行 Ubuntu。
+   - 然后系统会启动 Ubuntu。
+   - 将您的系统连接到网络，并确保它可以访问互联网。
+5. 在 Ubuntu 中，打开浏览器并打开当前的文档页面，以便您可以按照步骤操作。
+   - 从那里，[下载镜像][generic-x86-64]。
+6. 在 Ubuntu 中，在左下角选择 **Show Applications**。
+7. 在应用程序中，搜索并打开 **Disks**，然后开始恢复 HAOS 镜像：
+   1. 在 **Disks** 中，在左侧选择您要安装 HAOS 的内部磁盘设备。
+   2. 在屏幕顶部，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Restore Disk Image...**。
+      ![恢复磁盘镜像：选择三个点菜单](/images/installation/ubuntu_restore_disk_image.png)
+   3. 选择您刚下载的镜像。
+      ![恢复磁盘镜像：选择镜像](/images/installation/select_haos.png)
+   4. 选择 **Start Restoring...**。
+      ![恢复磁盘镜像：开始恢复](/images/installation/start_restoring.png)
+   5. 选择 **Restore** 进行确认。
+      ![恢复磁盘镜像：选择 Restore](/images/installation/restore.png)
+      - 如果您收到 **Error unmounting filesystem** 错误消息，指出 **target is busy**：
+      - 很可能您是在内部磁盘上运行 Ubuntu。相反，您需要在优盘上运行它。
+        - 返回步骤 3，并在启动时确保选择 **Try Ubuntu**（而不是 **Install Ubuntu**）。
+      - 另一个问题可能是实时 Ubuntu 正在使用现有 Linux 安装的 Swap 分区。
+        - 如果您在要安装 HAOS 的驱动器上看到"Swap"列为一个分区，只需选择该 Swap 分区，然后按下停止按钮将其卸载，并再次尝试恢复操作。
+   6. 在分区概览中，您现在应该看到恢复操作正在进行中。
+      - Home Assistant Operating System 正在被安装到您的系统上。
+        ![恢复磁盘镜像：正在恢复...](/images/installation/haos_restoring.png)
+8. Home Assistant Operating System 安装完成后，关闭系统。
+   - Ubuntu 关闭后，拔下 USB 闪存盘（Ubuntu 会在此情况发生时通知您）。
+   - 您的 Home Assistant 服务器现已设置完毕，可以开始使用了。
+   - 要使用它，请按照[启动您的通用 x86-64](/installation/generic-x86-64#start-up-your-generic-x86-64) 中的说明进行操作。
+
+### 方法 2：直接从启动介质安装 HAOS
+
+{% note %}
+仅当方法 1 对您不起作用时才使用此方法。
+{% endnote %}
+
+#### 所需材料
+
+- 计算机
+- 您要安装 {% term "Home Assistant Operating System" %}（HAOS）的目标 x86-64 硬件
+- 启动介质
+- 互联网连接
+
+#### 将镜像写入您的启动介质
 
 {% else %}
 
-### Write the image to your boot medium
+### 将镜像写入您的启动介质
 
 {% endif %}
 
-1. **Notice**: This procedure will write the {% term "Home Assistant Operating System" %} onto your device.
-   - This means you will lose all the data as well as the previously installed operating system.
-   - Back up your data before continuing with the next step.
-2. Attach the Home Assistant boot medium ({{site.installation.types[page.installation_type].installation_media}}) to your computer.
+1. **注意**：此过程会将 {% term "Home Assistant Operating System" %} 写入您的设备。
+   - 这意味着您将丢失所有数据以及之前安装的操作系统。
+   - 在继续下一步之前，请备份您的数据。
+2. 将 Home Assistant 启动介质({{site.installation.types[page.installation_type].installation_media}})连接到您的计算机。
     {% if page.installation_type == 'odroid' %}
-      If you are using ODROID-M1, note that booting from NVMe is not supported. If you want to boot from eMMC, [update the firmware](https://github.com/home-assistant/operating-system/blob/dev/Documentation/boards/hardkernel/odroid-m1.md) before installing the image.
+      如果您使用的是 ODROID-M1，请注意不支持从 NVMe 启动。如果您想从 eMMC 启动，请在安装镜像之前[更新固件](https://github.com/home-assistant/operating-system/blob/dev/Documentation/boards/hardkernel/odroid-m1.md)。
 
-      If you are using a [Home Assistant Blue](/blue) or ODROID-N2+, you can [attach your device directly](/installation/odroid#flashing-an-odroid-n2).
+      如果您使用的是 [Home Assistant Blue](/blue) 或 ODROID-N2+，您可以[直接连接您的设备](/installation/odroid#flashing-an-odroid-n2)。
 
-      If you are using an ODROID-M1S, you need to follow this guide to [boot your device into UMS mode](/installation/odroid#flashing-an-odroid-m1s).
+      如果您使用的是 ODROID-M1S，您需要按照此指南[将设备启动到 UMS 模式](/installation/odroid#flashing-an-odroid-m1s)。
     {% endif %}
-3. Download and start <a href="https://www.balena.io/etcher" target="_blank">Balena Etcher</a>. You may need to run it with administrator privileges on Windows.
-4. Download the image to your computer.
-   - Copy the URL for the image.
-   - If there are multiple links below, make sure to select the correct link for your version of {{site.installation.types[page.installation_type].board}}.
+3. 下载并启动 <a href="https://www.balena.io/etcher" target="_blank">Balena Etcher</a>。在 Windows 上，您可能需要以管理员权限运行它。
+4. 将镜像下载到您的计算机。
+   - 复制镜像的 URL。
+   - 如果下方有多个链接，请确保为您的 {{site.installation.types[page.installation_type].board}} 版本选择正确的链接。
     {% if site.installation.types[page.installation_type].variants.size > 1 %}
     {% tabbed_block %}
     {% for variant in site.installation.types[page.installation_type].variants %}
@@ -186,11 +186,11 @@ Use this method only if Method 1 does not work for you.
         ```
 
         {% if variant.key == "odroid-n2" %}
-        [Guide: Flashing ODROID-N2 using OTG-USB](/installation/odroid#flashing-an-odroid-n2)
+        [指南：使用 OTG-USB 刷写 ODROID-N2](/installation/odroid#flashing-an-odroid-n2)
         {% elsif variant.key == "odroid-m1s" %}
-        [Guide: Flashing ODROID-M1S using OTG-USB](/installation/odroid#flashing-an-odroid-m1s)
+        [指南：使用 OTG-USB 刷写 ODROID-M1S](/installation/odroid#flashing-an-odroid-m1s)
         {% elsif variant.key == "rpi4" or variant.key == "rpi3" %}
-          *(64-bit is recommended)*
+          *（推荐 64 位）*
         {% endif %}
 
     {% endfor %}
@@ -204,48 +204,48 @@ Use this method only if Method 1 does not work for you.
 
     {% endif %}
 
-    *Select and copy the URL or use the "copy" button that appears when you hover it.*
-5. Paste the URL into your browser to start the download.
-6. Extract the file you just downloaded.
-7. Select **Flash from file** and select the image you just extracted.
-   - Do not use **Flash from URL**. It does not work on some systems.
-    ![Screenshot of the Etcher software showing flash from URL selected.](/images/installation/etcher1_file.png)
-8. **Select target**.
-    ![Screenshot of the Etcher software showing the select target button highlighted.](/images/installation/etcher3.png)
-9. Select the boot medium ({{site.installation.types[page.installation_type].installation_media}}) you want to use for your installation.
-    ![Screenshot of the Etcher software showing the targets available.](/images/installation/etcher4.png)
-10. Select **Flash!** to start writing the image.
-    - If the operation fails, decompress the .xz file and try again.
-    ![Screenshot of the Etcher software showing the Flash button highlighted.](/images/installation/etcher5.png)
-    - When Balena Etcher has finished writing the image, you will see a confirmation.
-    ![Screenshot of the Etcher software showing that the installation has completed.](/images/installation/etcher6.png)
+    *选择并复制 URL，或使用悬停时出现的"复制"按钮。*
+5. 将 URL 粘贴到浏览器中以开始下载。
+6. 解压您刚下载的文件。
+7. 选择 **Flash from file**，然后选择您刚解压的镜像。
+   - 不要使用 **Flash from URL**。它在某些系统上无法工作。
+    ![Etcher 软件的截图，显示选择了从 URL 刷写。](/images/installation/etcher1_file.png)
+8. **选择目标**。
+    ![Etcher 软件的截图，显示选择目标按钮被高亮。](/images/installation/etcher3.png)
+9. 选择您要用于安装的启动介质({{site.installation.types[page.installation_type].installation_media}})。
+    ![Etcher 软件的截图，显示可用的目标。](/images/installation/etcher4.png)
+10. 选择 **Flash!** 开始写入镜像。
+    - 如果操作失败，请解压 .xz 文件并重试。
+    ![Etcher 软件的截图，显示 Flash 按钮被高亮。](/images/installation/etcher5.png)
+    - 当 Balena Etcher 完成镜像写入后，您会看到一条确认信息。
+    ![Etcher 软件的截图，显示安装已完成。](/images/installation/etcher6.png)
 
-### Start up your {{site.installation.types[page.installation_type].board}}
+### 启动您的 {{site.installation.types[page.installation_type].board}}
 
 {% if page.installation_type == 'generic-x86-64' %}
 
-- If you used method 1 for the installation, make sure the USB flash drive is removed from the system.
+- 如果您使用方法 1 进行安装，请确保已从系统中移除 USB 闪存盘。
 
-- If you used method 2 for the installation, install the boot medium into your x86-64 hardware.
+- 如果您使用方法 2 进行安装，请将启动介质安装到您的 x86-64 硬件中。
 
-1. Plug in an Ethernet cable that is connected to the network and to the internet.
-   - Note: Internet is required because the newly installed Home Assistant OS does not contain all Home Assistant components yet. It downloads the latest version of Home Assistant Core on first start.
-2. Power the system on. If you have a screen connected to the {{site.installation.types[page.installation_type].board}} system, after a minute or so the Home Assistant welcome banner will appear in the console.
+1. 插入连接到网络和互联网的以太网电缆。
+   - 注意：需要互联网，因为新安装的 Home Assistant OS 尚未包含所有 Home Assistant 组件。它会在首次启动时下载最新版本的 Home Assistant Core。
+2. 给系统通电。如果您有屏幕连接到 {{site.installation.types[page.installation_type].board}} 系统，大约一分钟后，Home Assistant 欢迎横幅将出现在控制台中。
 
 {% note %}
 
-If the machine complains about not being able to find a bootable medium, you might need to specify the EFI entry in your BIOS.
-This can be accomplished either by using a live operating system (for example, Ubuntu) and running the following command (replace `<drivename>` with the appropriate drive name assigned by Linux, typically this will be `sda` or `nvme0n1` on NVMe SSDs):
+如果机器提示无法找到可启动介质，您可能需要在 BIOS 中指定 EFI 条目。
+这可以通过使用实时操作系统（例如 Ubuntu）并运行以下命令来完成（将 `<drivename>` 替换为 Linux 分配的相应驱动器名称，在 NVMe SSD 上通常为 `sda` 或 `nvme0n1`）：
 
   ```text
   efibootmgr --create --disk /dev/<drivename> --part 1 --label "HAOS" \
      --loader '\EFI\BOOT\bootx64.efi'
   ```
 
-The efibootmgr command will only work if you booted the live operating system in UEFI mode, so be sure to boot from your USB flash drive in this mode.
-Depending on your privileges on the prompt, you may need to run efibootmgr using sudo.
+efibootmgr 命令仅在您以 UEFI 模式启动实时操作系统时才能工作，因此请确保以这种模式从 USB 闪存盘启动。
+根据您在提示符下的权限，您可能需要使用 sudo 运行 efibootmgr。
 
-Or else, the BIOS might provide you with a tool to add boot options, there you can specify the path to the EFI file:
+或者，BIOS 可能会为您提供添加启动选项的工具，在那里您可以指定 EFI 文件的路径：
 
   ```text
   \EFI\BOOT\bootx64.efi
@@ -255,24 +255,24 @@ Or else, the BIOS might provide you with a tool to add boot options, there you c
 
 {% else %}
 
-1. Insert the boot medium ({{ site.installation.types[page.installation_type].installation_media }}) you just created.
-2. Plug in an Ethernet cable that is connected to the network and to the internet and power the system on.
-   - Note: Internet is required because the newly installed Home Assistant OS does not contain all Home Assistant components yet. It downloads the latest version of Home Assistant Core on first start.
+1. 插入您刚创建的启动介质({{ site.installation.types[page.installation_type].installation_media }})。
+2. 插入连接到网络和互联网的以太网电缆，并给系统通电。
+   - 注意：需要互联网，因为新安装的 Home Assistant OS 尚未包含所有 Home Assistant 组件。它会在首次启动时下载最新版本的 Home Assistant Core。
 
 {% endif %}
 
-3. In the browser of your desktop system, within a few minutes you will be able to reach your new Home Assistant at <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+3. 在您的桌面系统的浏览器中，几分钟后您将能够通过 <a href="http://homeassistant.local" target="_blank">homeassistant.local</a> 访问您的新 Home Assistant。
 
 {% note %}
-If you are running an older Windows version or have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your {{site.installation.types[page.installation_type].board}}’s IP address).
+如果您运行的是较旧版本的 Windows，或者网络配置较为严格，您可能需要通过 <a href="http://homeassistant" target="_blank">homeassistant</a> 或 `http://X.X.X.X` 访问 Home Assistant（将 X.X.X.X 替换为您的 {{site.installation.types[page.installation_type].board}} 的 IP 地址）。
 
-If Home Assistant does not open without a port number, try <a href="http://homeassistant.local:8123" target="_blank">homeassistant.local:8123</a>, <a href="http://homeassistant:8123" target="_blank">homeassistant:8123</a>, or `http://X.X.X.X:8123`.
-If port `80` is already in use, for example, if you use a reverse proxy, Home Assistant uses port `8123`.
+如果 Home Assistant 无法在不带端口号的情况下打开，请尝试 <a href="http://homeassistant.local:8123" target="_blank">homeassistant.local:8123</a>、<a href="http://homeassistant:8123" target="_blank">homeassistant:8123</a> 或 `http://X.X.X.X:8123`.
+如果端口 `80` 已被占用，例如您使用了反向代理，Home Assistant 会使用端口 `8123`。
 {% endnote %}
 
 {% endif %}
 
-With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
+Home Assistant Operating System 已安装并可访问后，您可以继续进行入门设置。
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 

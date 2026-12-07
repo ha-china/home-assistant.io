@@ -272,33 +272,15 @@ translated: source/changelogs/core-2025.2.markdown (1631s, 0.4/h, 5/24)
 empty content from model (source/changelogs/core-2025.4.markdown, round 1)
 empty content from model (source/changelogs/core-2025.6.markdown, round 1)
 empty content from model (source/changelogs/core-2025.5.markdown, round 1)
-, 6/24)
-translated: source/changelogs/core-2025.6.markdown (164s, 21.9/h, 7/24)
-translated: source/changelogs/core-2025.5.markdown (284s, 24.7/h, 8/24)
-translated: source/changelogs/core-2025.7.markdown (165s, 24.6/h, 9/24)
-translated: source/changelogs/core-2025.8.markdown (241s, 25.6/h, 10/24)
-translated: source/changelogs/core-2025.9.markdown (147s, 27.1/h, 11/24)
-translated: source/changelogs/core-2026.1.markdown (219s, 26.6/h, 12/24)
-    part 7/10 lost 1 placeholder(s): ZQ529QZ
-  fingerprint source/changelogs/core-2026.10.markdown
-    source:      [0,42,5,2099,0,0,3]
-    1st attempt: placeholder lost
-    1st head:    
-translated: source/changelogs/core-2026.10.markdown (820s, 20.5/h, 13/24)
-translated: source/changelogs/core-2026.11.markdown (1089s, 18.6/h, 14/24)
-translated: source/changelogs/core-2026.2.markdown (167s, 18.7/h, 15/24)
-translated: source/changelogs/core-2026.12.markdown (842s, 18.4/h, 16/24)
-translated: source/changelogs/core-2026.3.markdown (284s, 19.3/h, 17/24)
-    part 4/6 lost 1 placeholder(s): ZQ537QZ
-  fingerprint source/changelogs/core-2026.4.markdown
-    source:      [0,88,5,1272,0,0,3]
-    1st attempt: placeholder lost
-    1st head:    
-translated: source/changelogs/core-2026.5.markdown (340s, 18.5/h, 18/24)
-translated: source/changelogs/core-2026.4.markdown (482s, 19.0/h, 19/24)
-translated: source/changelogs/core-2026.6.markdown (344s, 18.7/h, 20/24)
-translated: source/changelogs/core-2026.7.markdown (264s, 19.5/h, 21/24)
-translated: source/changelogs/core-2026.9.markdown (324s, 18.9/h, 22/24)
-translated: source/changelogs/index.markdown (2s, 19.7/h, 23/24)
-translated: source/changelogs/core-2026.8.markdown (357s, 20.5/h, 24/24)
-done: 24 translated, 0 failed -> scripts/failed-3-changelogs.txt
+empty content from model (source/changelogs/core-2025.4.markdown, round 2)
+translated: source/changelogs/core-2025.6.markdown (799s, 0.5/h, 6/24)
+empty content from model (source/changelogs/core-2025.4.markdown, round 3)
+translated: source/changelogs/core-2025.7.markdown (1049s, 0.6/h, 7/24)
+translated: source/changelogs/core-2025.5.markdown (1435s, 0.7/h, 8/24)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/changelogs/core-2025.4.markdown, round 4)
+translated: source/changelogs/core-2025.9.markdown (835s, 0.7/h, 9/24)
+translated: source/changelogs/core-2025.8.markdown (1077s, 0.8/h, 10/24)
+Command failed: curl -sS -N --max-time 900 --keepalive-time 25 http://172.16.1.126:18080/v1/chat/completions -H Authorization: Bearer sk-56affc002dd495192473ead9451ba59cff18f7c8572b8fca9d4a3e657ec26822 -H Content-Type: application/json -d @C:\Users\djhui\AppData\Local\Temp\tr-req-62a177b36dc7.json - (source/changelogs/core-2025.4.markdown, round 5)
+Command failed: curl -sS -N --max-time 900 --keepalive-time 25 http://172.16.1.126:18080/v1/chat/completions -H Authorization: Bearer sk-56affc002dd495192473ead9451ba59cff18f7c8572b8fca9d4a3e657ec26822 -H Content-Type: application/json -d @C:\Users\djhui\AppData\Local\Temp\tr-req-b9decb9a1b69.json - (source/changelogs/core-2026.10.markdown, round 1)
+Command failed: curl -sS -N --max-time 900 --keepalive-time 25 http://172.16.1.126:18080/v1/chat/completions -H Authorization: Bearer sk-56affc002dd495192473ead9451ba59cff18f7c8572b8fca9d4a3e657ec26822 -H Content-Type: application/json -d @C:\Users\djhui\AppData\Local\Temp\tr-req-9c54dc9d6945.json - (source/changelogs/core-2026.1.markdown, round 1)
+failed -> scripts/failed-3-changelogs.txt

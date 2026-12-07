@@ -6,14 +6,14 @@
   {% if act %}{% assign has_related = true %}{% endif %}
 {% endfor %}
 {% if has_related %}
-## Related actions
+## 相关动作
 
-Explore related actions:
+探索相关动作：
 
 {% for action_name in page.related_actions %}
   {% assign act = all_actions | where: "action", action_name | first %}
   {% if act %}
-- [{{ act.title }}]({{ act.url }}): {{ act.description }}
+- [{{ act.title }}]({{ act.url }})：{{ act.description }}
   {% endif %}
 {% endfor %}
 {% endif %}

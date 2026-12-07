@@ -1,11 +1,9 @@
 {%- comment -%}
-  The routing lines from the "What the Heck?!" 2026 key visual, used behind
-  the wordmark in the blog header (source/_includes/blog/wth-2026-header.html)
-  and the homepage card (source/_includes/custom/wth-card.html).
-  source/javascripts/wth/hero-background.js sends pulses along the lines
-  marked `wth-flow` as the page scrolls. The gradient IDs must be unique on
-  the page, so include this once per page. Keep blank lines out of this file:
-  the blog header is placed inside Markdown.
+  来自"What the Heck?!" 2026 主视觉的路线线条，用于博客页头
+  （source/_includes/blog/wth-2026-header.html）和主页卡片
+  （source/_includes/custom/wth-card.html）中文字标识的后方。
+  当页面滚动时，source/javascripts/wth/hero-background.js 会沿标记为 `wth-flow` 的线条发送脉冲。渐变 ID 在页面上必须唯一，因此每个页面只包含一次。请勿在此文件中留空行：
+  博客页头被放置在 Markdown 内部。
 {%- endcomment -%}
 <div class="wth-hero-bg" aria-hidden="true">
   <svg viewBox="0 0 1400 600" preserveAspectRatio="xMaxYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -147,7 +145,7 @@
         <stop offset="0.02" stop-color="#16F3BE"/>
         <stop offset="1" stop-color="#29C0D5"/>
       </linearGradient>
-      <!-- The node rings share one gradient, left to right across each ring. -->
+      <!-- 节点圆环共用一个渐变，在每个圆环内从左到右。 -->
       <linearGradient id="wth-hero-node" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0.02" stop-color="#16F3BE"/>
         <stop offset="0.61" stop-color="#0FCCB7"/>
