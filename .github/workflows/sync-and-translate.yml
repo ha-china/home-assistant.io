@@ -83,7 +83,11 @@ jobs:
           else
             LAST=""
           fi
-          GLOBS=('source/*.markdown' 'source/*.md' 'source/**/*.markdown' 'source/**/*.md' 'source/_layouts/*.html' 'source/_includes/*.html' 'source/_includes/**/*.html')
+          # `**` matches zero or more directories, so these globs cover
+          # everything under source/ (posts, integration pages, top-level
+          # landing pages, includes, layouts, ...). The two intentional
+          # English files are filtered out afterwards.
+          GLOBS=('source/**/*.markdown' 'source/**/*.md' 'source/**/*.html')
           if [ -z "$LAST" ]; then
             git ls-files -c -- "${GLOBS[@]}" > /tmp/files.txt
           elif [ "$LAST" = "$UP" ]; then
@@ -92,6 +96,8 @@ jobs:
           else
             git diff --name-only --diff-filter=ACMRT "$LAST" "$UP" -- "${GLOBS[@]}" > /tmp/files.txt
           fi
+          grep -vE '(^|/)googlef4f3693c209fe788\.html$|(^|/)static/mdi-demo\.html$' /tmp/files.txt > /tmp/files-filtered.txt || true
+          mv /tmp/files-filtered.txt /tmp/files.txt
           echo "Files to translate: $(wc -l < /tmp/files.txt)"
           cat /tmp/files.txt
 
@@ -99,6 +105,38 @@ jobs:
         run: node scripts/translate-batch.mjs
         env:
           LIST_FILE: /tmp/files.txt
+
+      # Data YAML (UI labels, blueprint descriptions) needs the YAML
+      # prompt mode; auto-generated metadata JSON is never touched because
+      # the glob does not recurse, and the three convention-kept files are
+      # filtered out.
+      - name: List changed data YAML
+        run: |
+          UP="$UPSTREAM_SHA"
+          if [ -f .github/translation/last-sync-sha.txt ]; then
+            LAST="$(cat .github/translation/last-sync-sha.txt)"
+          else
+            LAST=""
+          fi
+          GLOBS=('source/_data/*.yml' 'source/_data/*.yaml' 'source/blueprints/**/*.yaml' 'source/blueprints/**/*.yml')
+          if [ -z "$LAST" ]; then
+            git ls-files -c -- "${GLOBS[@]}" > /tmp/yaml-files.txt || true
+          elif [ "$LAST" = "$UP" ]; then
+            : > /tmp/yaml-files.txt
+          else
+            git diff --name-only --diff-filter=ACMRT "$LAST" "$UP" -- "${GLOBS[@]}" > /tmp/yaml-files.txt || true
+          fi
+          grep -vE '/(fragment_redirects|people|social_media)\.ya?ml$' /tmp/yaml-files.txt > /tmp/yaml-filtered.txt || true
+          mv /tmp/yaml-filtered.txt /tmp/yaml-files.txt
+          echo "YAML files to translate: $(wc -l < /tmp/yaml-files.txt)"
+          cat /tmp/yaml-files.txt
+
+      - name: Translate data YAML
+        if: ${{ env.UPSTREAM_SHA != '' }}
+        run: node scripts/translate-batch.mjs
+        env:
+          LIST_FILE: /tmp/yaml-files.txt
+          YAML_MODE: "1"
 
       - name: Persist last-sync commit
         run: |
