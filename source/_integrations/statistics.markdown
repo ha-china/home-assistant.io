@@ -3,109 +3,108 @@ description: Instructions on how to integrate statistical sensors into Home Assi
 ha_release: '0.30'
 ha_domain: statistics
 ---
+**Statistics** {% term integration %} 观察源传感器的状态，并提供其近期历史的聚合统计特征。此集成在自动化中非常有用，例如，在浴室的空气湿度在热水淋浴后回落时触发动作，或者当一天内冲泡的咖啡数量过高时触发动作。
 
-The **Statistics** {% term integration %} observes the state of a source sensor and provides aggregated statistical characteristics about its recent past. This integration can be useful in automation, for example, to trigger an action when the air humidity in the bathroom settles after a hot shower or when the number of brewed coffees over a day gets too high.
+此集成不同于 Home Assistant 自动为许多传感器保留的[长期统计](/docs/configuration/long-term-statistics/)。
 
-This integration is different from the [long-term statistics](/docs/configuration/long-term-statistics/) that Home Assistant keeps automatically for many sensors.
+statistics 传感器可以使用数字传感器或 binary_sensor 作为其输入。配置必须包含时间段和/或应考虑的近期状态变化次数。详情请查看下方的配置部分。
 
-The statistics sensor can use either the numeric sensor or binary_sensor as its input. The configuration must include the time period and/or a number of recent state changes that should be considered. Check the configuration section below for details.
+假设 [`recorder`](/integrations/recorder/) 集成正在运行，历史传感器数据会在启动时从数据库中读取，并在平台重启后立即可用。如果 [`recorder`](/integrations/recorder/) 集成*没有*运行，传感器可能需要一些时间才能开始报告数据，因为某些特征计算需要多个源传感器值。
 
-Assuming the [`recorder`](/integrations/recorder/) integration is running, historical sensor data is read from the database on startup and is available immediately after a restart of the platform. If the [`recorder`](/integrations/recorder/) integration is *not* running, it can take some time for the sensor to start reporting data because some characteristics calculations require more than one source sensor value.
+statistics 传感器有一个内部缓冲区，用于存储计算各种函数所需的值（例如，average step）。每当有新值加入缓冲区或有元素被移除时，传感器就会更新。这由源传感器的变化（其实际值可能变化也可能不变）或值过期（在指定了 max age 的情况下）触发。这意味着在值长时间不变的情况下，缓冲区中可能会保存一系列相同的值。
 
-The statistics sensor has an internal buffer that stores the values it needs for the computation of the various functions (for example, average step). The sensor is updated whenever new values are added to the buffer or when elements are removed. This is triggered either by a change of the source sensor (which may or may not change its actual value) or by values expiring (in cases where max age was specified). This means that the buffer can hold a sequence of identical values in cases where values are not changing over time.
-
-When using a time-based buffer (by providing a max-age), it is recommended that the buffer contains at least a decent number of values spanning the full range of time. For sensors that don't change much, this can be achieved by using a template sensor with a time-based trigger as input. If the input values don't cover most of the time range, the computed output values could lead to unexpected results.
-Example: To find out whether a switch was used in the last 5 minutes, "Count on" could be used. However, if there are no frequent readings a single "Off" (maybe only a second ago) in the buffer would produce 0 even though the sensor was "On" for most of the last five minutes.
+使用基于时间的缓冲区（通过提供 max-age）时，建议缓冲区中至少包含覆盖整个时间范围的足够数量的值。对于变化不大的传感器，可以通过使用带基于时间触发器的模板传感器作为输入来实现。如果输入值没有覆盖大部分时间范围，计算出的输出值可能导致意外结果。
+示例：要判断某个开关在过去 5 分钟内是否被使用过，可以使用"Count on"。然而，如果没有频繁的读数，缓冲区中单个"Off"（可能仅在一秒前）就会产生 0，即使传感器在过去五分钟的大部分时间里都是"On"。
 
 {% include integrations/config_flow.md %}
 
-Further information about these configuration options can be found under the [YAML configuration](#yaml-configuration)
+有关这些配置选项的更多信息，请参阅 [YAML 配置](#yaml-configuration)
 
 {% configuration_basic %}
 Name:
-  description: The name the sensor should have.
+  description: 传感器应具有的名称。
 Entity:
-  description: The entity that provides the input. Numeric `sensor` and `binary_sensor` are supported.
+  description: 提供输入的实体。支持数字型 `sensor` 和 `binary_sensor`。
 State_characteristic:
-  description: List of statistical characteristics to choose from.
+  description: 可供选择的统计特征列表。
 Sampling size:
-  description: Maximum number of source sensor measurements stored.
+  description: 存储的源传感器测量值的最大数量。
 Max age:
-  description: Maximum age of source sensor measurements stored.
+  description: 存储的源传感器测量值的最大时长。
 Keep last sample:
-  description: Defines whether the most recent sampled value should be preserved regardless of the "Max age" setting.
+  description: 定义是否应保留最近的采样值，而不受"Max age"设置的影响。
 Percentile:
-  description: Only relevant in combination with the percentile characteristic. Must be a value between 1 and 99.
+  description: 仅在与 percentile 特征结合使用时相关。必须是 1 到 99 之间的值。
 Precision:
-  description: Defines the number of decimal places of the calculated sensor value.
+  description: 定义计算出的传感器值的小数位数。
 {% endconfiguration_basic %}
 
-## Characteristics
+## 特征
 
-The following options for the configuration parameter `state_characteristic` are available as staticical characteristics. Pay close attention to the correct configuration of `sampling_size` and/or `max_age`, as most characteristics are directly influenced by these settings.
+以下选项可用作配置参数 `state_characteristic` 的统计特征。请特别注意 `sampling_size` 和/或 `max_age` 的正确配置，因为大多数特征都直接受这些设置的影响。
 
-### Numeric Source Sensor
+### 数字源传感器
 
-The following are supported for `sensor` source sensors `state_characteristic`:
+以下特征支持用于 `sensor` 源传感器 `state_characteristic`：
 
-| State Characteristic | Description |
+| 状态特征 | 描述 |
 | -------------------- | ----------- |
-| `average_linear` | The average value of stored measurements under consideration of the time distances between them. A linear interpolation is applied per measurement pair. Suited to observe a source sensor with frequent, non-periodic sensor updates and when continuous behavior is represented by the measurements (e.g. your electricity consumption). WARNING: This doesn't compute the exact average over the full interval defined by `max_age`. It will only consider the interval between the first and the last value in the buffer. |
-| `average_step` | The average value of stored measurements under consideration of the time distances between them. LOCF (last observation carried forward weighting) is applied, meaning, that the old value is assumed between two measurements. This is a better fit to how Home Assistant deals with constant values (compared to the linear function) and it is also better fitting to sensors that are switching between stable phases (e.g. a heating level set to either 1, 2 or 3). WARNING: This doesn't compute the exact average over the full interval defined by `max_age`. It will only consider the interval between the first and the last value in the buffer. |
-| `average_timeless` | The average value of stored measurements. This method assumes that all measurements are equally spaced and, therefore, time is ignored and a simple average of values is computed. Equal to `mean`. |
-| `change_sample` | The average change per sample. The difference between the newest and the oldest measurement is divided by the number of in-between measurements (n-1). |
-| `change_second` | The average change per second. The difference between the newest and the oldest measurement is divided by seconds between them. |
-| `change` | The difference between the newest and the oldest measurement. |
-| `count` | The number of stored source sensor readings. This number is limited by `sampling_size` and can be low within the bounds of `max_age`. |
-| `datetime_newest` | The timestamp of the newest measurement. |
-| `datetime_oldest` | The timestamp of the oldest measurement. |
-| `datetime_value_max` | The timestamp of the numerically biggest measurement. |
-| `datetime_value_min` | The timestamp of the numerically smallest measurement. |
-| `distance_95_percent_of_values` | A statistical indicator derived from the standard deviation of an assumed normal distribution. 95% of all stored values fall into a range of returned size. |
-| `distance_99_percent_of_values` | A statistical indicator derived from the standard deviation of an assumed normal distribution. 99% of all stored values fall into a range of returned size. |
-| `distance_absolute` | The difference or "spread" between the extreme values of measurements. Equals `value_max` minus `value_min`. |
-| `mean` | The average value computed for all measurements. Be aware that this does not consider uneven time intervals between measurements. |
-| `mean_circular` | The [circular mean](https://en.wikipedia.org/wiki/Circular_mean) for angular measurements (_e.g._ wind direction). Assumes that measurements are expressed in degrees (_e.g._, 180° or -90°), and outputs the mean in positive degrees (0-360°). |
-| `median` | The [median](https://en.wikipedia.org/wiki/Mode_(statistics)#Comparison_of_mean,_median_and_mode) value computed for all measurements. |
-| `noisiness` | A simplified version of a signal-to-noise ratio. A high value indicates a quickly changing source sensor value, a small value will be seen for a steady source sensor. The absolute change between subsequent source sensor measurement values is summed up and divided by the number of intervals. |
-| `percentile` | [Percentiles](https://en.wikipedia.org/wiki/Percentile) divide the range of a distribution of all considered source sensor measurements into 100 continuous intervals of equal probability. The characteristic calculates the value for which a given percentage of source sensor measurements are smaller in value. The 20th percentile is the value below which 20 percent of the measurements may be found. The additional configuration parameters `percentile` is needed, see below. |
-| `standard_deviation` | The [standard deviation](https://en.wikipedia.org/wiki/Standard_deviation) of an assumed normal distribution from all measurements. |
-| `sum` | The mathematical sum of all source sensor measurement values within the given time and sampling size limits. |
-| `sum_differences` | The mathematical sum of differences between subsequent source sensor measurement values within the given time and sampling size limits. |
-| `sum_differences_nonnegative` | The mathematical sum of non-negative differences between subsequent source sensor measurement values within the given time and sampling size limits. The characteristic assumes that the source sensor value can only increase, but might occasionally be reset to zero. If a value is smaller than the previous value, the function assumes the previous value should have been a zero. |
-| `total` | The mathematical sum of all source sensor measurement values within the given time and sampling size limits. Equal to `sum`. |
-| `value_max` | The largest value among the number of measurements. |
-| `value_min` | The smallest value among the number of measurements. |
-| `variance` | The [variance](https://en.wikipedia.org/wiki/Variance) of an assumed normal distribution from all measurements. |
+| `average_linear` | 在考虑测量值之间时间距离的情况下的存储测量值的平均值。对每对测量值应用线性插值。适用于观察具有频繁、非周期性传感器更新且测量值代表连续行为的源传感器（例如您的用电量）。警告：这不会计算 `max_age` 定义的全部区间内的精确平均值。它只考虑缓冲区中第一个值和最后一个值之间的区间。 |
+| `average_step` | 在考虑测量值之间时间距离的情况下的存储测量值的平均值。应用 LOCF（末次观测结转）加权，即假设两个测量值之间的值为旧值。这更符合 Home Assistant 处理恒定值的方式（与线性函数相比），也更适合在稳定阶段之间切换的传感器（例如加热档位设置为 1、2 或 3）。警告：这不会计算 `max_age` 定义的全部区间内的精确平均值。它只考虑缓冲区中第一个值和最后一个值之间的区间。 |
+| `average_timeless` | 存储测量值的平均值。此方法假设所有测量值都是等间隔的，因此忽略时间，只计算值的简单平均。等同于 `mean`。 |
+| `change_sample` | 每个样本的平均变化量。最新测量值与最旧测量值之间的差值除以中间测量值的数量（n-1）。 |
+| `change_second` | 每秒的平均变化量。最新测量值与最旧测量值之间的差值除以它们之间的秒数。 |
+| `change` | 最新测量值与最旧测量值之间的差值。 |
+| `count` | 存储的源传感器读数的数量。此数量受 `sampling_size` 限制，在 `max_age` 的范围内可能较低。 |
+| `datetime_newest` | 最新测量值的时间戳。 |
+| `datetime_oldest` | 最旧测量值的时间戳。 |
+| `datetime_value_max` | 数值上最大的测量值的时间戳。 |
+| `datetime_value_min` | 数值上最小的测量值的时间戳。 |
+| `distance_95_percent_of_values` | 从假设正态分布的标准差导出的统计指标。95% 的存储值落在返回值大小的范围内。 |
+| `distance_99_percent_of_values` | 从假设正态分布的标准差导出的统计指标。99% 的存储值落在返回值大小的范围内。 |
+| `distance_absolute` | 测量值极值之间的差值或"极差"。等于 `value_max` 减去 `value_min`。 |
+| `mean` | 为所有测量值计算的平均值。请注意，这不考虑测量值之间不均匀的时间间隔。 |
+| `mean_circular` | 角度测量值（例如风向）的[圆均值](https://en.wikipedia.org/wiki/Circular_mean)。假设测量值以度数表示（例如 180° 或 -90°），并以正度数（0-360°）输出均值。 |
+| `median` | 为所有测量值计算的[中位数](https://en.wikipedia.org/wiki/Mode_(statistics)#Comparison_of_mean,_median_and_mode)。 |
+| `noisiness` | 信噪比的简化版本。高值表示源传感器值变化迅速，小值则表示源传感器稳定。后续源传感器测量值之间的绝对变化量被累加并除以区间数量。 |
+| `percentile` | [百分位数](https://en.wikipedia.org/wiki/Percentile)将所有考虑的源传感器测量值分布的范围划分为 100 个等概率的连续区间。该特征计算出一个值，使得给定百分比的源传感器测量值小于该值。第 20 百分位数是指 20% 的测量值低于该值。需要额外的配置参数 `percentile`，见下文。 |
+| `standard_deviation` | 所有测量值的假设正态分布的[标准差](https://en.wikipedia.org/wiki/Standard_deviation)。 |
+| `sum` | 在给定时间和采样数量限制内所有源传感器测量值的数学总和。 |
+| `sum_differences` | 在给定时间和采样数量限制内后续源传感器测量值之间差值的数学总和。 |
+| `sum_differences_nonnegative` | 在给定时间和采样数量限制内后续源传感器测量值之间非负差值的数学总和。该特征假设源传感器值只能增加，但可能偶尔被重置为零。如果某个值小于前一个值，该函数会假设前一个值本应为零。 |
+| `total` | 在给定时间和采样数量限制内所有源传感器测量值的数学总和。等同于 `sum`。 |
+| `value_max` | 测量值中的最大值。 |
+| `value_min` | 测量值中的最小值。 |
+| `variance` | 所有测量值的假设正态分布的[方差](https://en.wikipedia.org/wiki/Variance)。 |
 
-### Binary Source Sensor
+### 二进制源传感器
 
-The following are supported for `binary_sensor` source sensors `state_characteristic`:
+以下特征支持用于 `binary_sensor` 源传感器 `state_characteristic`：
 
-| State Characteristic | Description |
+| 状态特征 | 描述 |
 | -------------------- | ----------- |
-| `average_step` | A percentage of time across all stored measurements, in which the binary source sensor was "On". If over the course of one hour, movement was detected for 6 minutes, the `average_step` is 10%.
-| `average_timeless` | The percentage of stored measurements, for which the binary source sensor was "On". Time in on/off states is ignored. If over the course of one hour, a single movement was detected, the `average_timeless` is 33.3% (assuming the stored measurements "Off", "On", "Off"). Equal to `mean`.
-| `count` | The number of stored source sensor readings.
-| `count_on` | The number of stored source sensor readings with the value "On". Be aware that only value changes are registered by default, except if the source sensor has the property `force_update` set to true.
-| `count_off` | The number of stored source sensor readings with the value "Off". Be aware that only value changes are registered by default, except if the source sensor has the property `force_update` set to true.
-| `datetime_newest` | The timestamp of the newest measurement.
-| `datetime_oldest` | The timestamp of the oldest measurement.
-| `mean` | The percentage of stored measurements, for which the binary source sensor was "On". Time in on/off states is ignored. If over the course of one hour, a single movement was detected, the `average_timeless` is 33.3% (assuming the stored measurements "Off", "On", "Off").
+| `average_step` | 在所有存储的测量值中，二进制源传感器处于"On"状态的时间百分比。如果在一小时内检测到运动的时间为 6 分钟，则 `average_step` 为 10%。
+| `average_timeless` | 存储的测量值中二进制源传感器处于"On"状态的百分比。忽略处于 on/off 状态的时间。如果在一小时内检测到一次运动，则 `average_timeless` 为 33.3%（假设存储的测量值为"Off"、"On"、"Off"）。等同于 `mean`。
+| `count` | 存储的源传感器读数的数量。 |
+| `count_on` | 值为"On"的存储源传感器读数的数量。请注意，默认情况下只记录值的变化，除非源传感器的属性 `force_update` 设置为 true。 |
+| `count_off` | 值为"Off"的存储源传感器读数的数量。请注意，默认情况下只记录值的变化，除非源传感器的属性 `force_update` 设置为 true。 |
+| `datetime_newest` | 最新测量值的时间戳。 |
+| `datetime_oldest` | 最旧测量值的时间戳。 |
+| `mean` | 存储的测量值中二进制源传感器处于"On"状态的百分比。忽略处于 on/off 状态的时间。如果在一小时内检测到一次运动，则 `average_timeless` 为 33.3%（假设存储的测量值为"Off"、"On"、"Off"）。
 
-## Attributes
+## 属性
 
-A statistics sensor presents the following attributes for context about its internal status.
+statistics 传感器提供以下属性，用于说明其内部状态。
 
-| Attribute | Description |
+| 属性 | 描述 |
 | --------- | ----------- |
-| `age_coverage_ratio` | Only when `max_age` is defined. Ratio (0.0-1.0) of the configured age of source sensor measurements considered (time period `max_age`) covered in-between the oldest and newest stored values. A low number can indicate an unwanted mismatch between the configured limits and the source sensor behavior. The value 1.0 represents at least two values covering the full time period. Value 0 is the result of only one measurement considered. The sensor turns `Unknown` if no measurements are stored.
-| `buffer_usage_ratio` | Only when `sampling_size` is defined. Ratio (0.0-1.0) of the configured buffer size used by the stored source sensor measurements. A low number can indicate an unwanted mismatch between the configured limits and the source sensor behavior. The value 1.0 represents a full buffer, value 0 stands for an empty one.
-| `source_value_valid` | True/false indication whether the source sensor supplies valid values to the statistics sensor (judged by the last value received).
+| `age_coverage_ratio` | 仅在定义了 `max_age` 时有效。所考虑的源传感器测量值配置时长（时间段 `max_age`）在存储的最旧值和最新值之间被覆盖的比例（0.0-1.0）。较低的数值可能表示配置的限制与源传感器行为之间存在不期望的不匹配。值 1.0 表示至少有两个值覆盖了整个时间段。值 0 表示只考虑了一个测量值。如果没有存储任何测量值，传感器将变为 `Unknown`。 |
+| `buffer_usage_ratio` | 仅在定义了 `sampling_size` 时有效。存储的源传感器测量值所使用的配置缓冲区大小的比例（0.0-1.0）。较低的数值可能表示配置的限制与源传感器行为之间存在不期望的不匹配。值 1.0 表示缓冲区已满，值 0 表示缓冲区为空。 |
+| `source_value_valid` | 指示源传感器是否向 statistics 传感器提供有效值（根据收到的最后一个值判断）的真/假值。
 
-## YAML configuration
+## YAML 配置
 
-Define a statistics sensor by adding lines similar to the following examples to your `configuration.yaml`:
+通过在 `configuration.yaml` 中添加类似以下示例的行来定义 statistics 传感器：
 
 ```yaml
 sensor:
@@ -133,51 +132,51 @@ sensor:
 
 {% configuration %}
 entity_id:
-  description: The source sensor to observe and compute statistical characteristics for. Only [sensors](/integrations/sensor/) and [binary sensors](/integrations/binary_sensor/) are supported.
+  description: 要观察并为其计算统计特征的源传感器。仅支持[传感器](/integrations/sensor/)和[二进制传感器](/integrations/binary_sensor/)。
   required: true
   type: string
 name:
-  description: Name of the new statistics sensor.
+  description: 新 statistics 传感器的名称。
   required: false
   default: Statistical characteristic
   type: string
 state_characteristic:
-  description: The characteristic that should be used as the state of the statistics sensor (see tables above).
+  description: 应作为 statistics 传感器状态使用的特征（参见上表）。
   required: true
   type: string
 sampling_size:
-  description: Maximum number of source sensor measurements stored. Be sure to choose a reasonably high number or omit if the samples should be driven by `max_age` instead. A statistics sensor requires `sampling_size`, `max_age`, or both to be defined.
+  description: 存储的源传感器测量值的最大数量。请确保选择一个足够大的数值，或者如果样本应由 `max_age` 驱动则省略此项。statistics 传感器需要定义 `sampling_size`、`max_age` 或两者。
   required: false
   type: integer
 max_age:
-  description: Maximum age of source sensor measurements stored. Setting this to a time period will cause older values to be discarded. If omitted, the number of considered source sensor measurements is limited by `sampling_size` only. Set both parameters appropriately to create suited limits for your use case. The sensor value will become `unknown` if the source sensor is not updated within the time period. A statistics sensor requires `sampling_size`, `max_age`, or both to be defined.
+  description: 存储的源传感器测量值的最大时长。将其设置为一段时间将导致较旧的值被丢弃。如果省略，所考虑的源传感器测量值的数量仅受 `sampling_size` 限制。请适当设置这两个参数，以为您的用例创建合适的限制。如果源传感器在该时间段内未更新，传感器值将变为 `unknown`。statistics 传感器需要定义 `sampling_size`、`max_age` 或两者。
   required: false
   type: time
 keep_last_sample:
-  description: Defines whether the most recent sampled value should be preserved regardless of the `max_age` setting. 
+  description: 定义是否应保留最近的采样值，而不受 `max_age` 设置的影响。 
   required: false
   default: false
   type: boolean
 percentile:
-  description: Only relevant in combination with the `percentile` characteristic. Must be a value between 1 and 99. The value defines the percentile value to consider. The 25th percentile is also known as the first quartile, the 50th percentile as the median.
+  description: 仅在与 `percentile` 特征结合使用时相关。必须是 1 到 99 之间的值。该值定义要考虑的百分位数值。第 25 百分位数也称为第一四分位数，第 50 百分位数称为中位数。
   required: false
   default: 50
   type: integer
 precision:
-  description: Defines the number of decimal places of the calculated sensor value.
+  description: 定义计算出的传感器值的小数位数。
   required: false
   default: 2
   type: integer
 unique_id:
-  description: An ID that uniquely identifies the statistics sensor. Set this to a unique value to allow customization through the UI. Change the unique ID after switching the `state_characteristic` of a previously configured sensor, to start with a fresh recorder history.
+  description: 唯一标识 statistics 传感器的 ID。将其设置为唯一值以便通过 UI 进行自定义。在更改先前配置的传感器的 `state_characteristic` 后更改唯一 ID，以便从全新的记录器历史开始。
   required: false
   type: string
 {% endconfiguration %}
 
-### An important note on `max_age` and `sampling_size`
+### 关于 `max_age` 和 `sampling_size` 的重要说明
 
-If both `max_age` and `sampling_size` are given, the considered samples are those within the `max_age` time window but limited to the number of `sampling_size` newest samples. Specify a wide-enough `sampling_size` if using an extended `max_age` (e.g., when looking for `max_age` 1 hour, a sensor that produces one measurement per minute should have at least a `sampling_size` of 60 to use all samples within the `max_age` timeframe.)
+如果同时给出 `max_age` 和 `sampling_size`，则所考虑的样本是 `max_age` 时间窗口内但限于 `sampling_size` 个最新样本的样本。如果使用较大的 `max_age`，请指定足够宽的 `sampling_size`（例如，当查找 `max_age` 为 1 小时时，每分钟产生一个测量值的传感器应具有至少 60 的 `sampling_size`，以使用 `max_age` 时间范围内的所有样本。）
 
-If only `sampling_size` is given there is no time limit. If only `max_age` is given the considered number of samples is unlimited.
+如果只给出 `sampling_size`，则没有时间限制。如果只给出 `max_age`，则所考虑的样本数量不受限制。
 
 {% include integrations/actions.md %}

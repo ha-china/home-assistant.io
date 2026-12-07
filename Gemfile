@@ -29,4 +29,4 @@ install_if -> { RUBY_PLATFORM =~ %r!mingw|mswin|java! } do
 end
 
 # Performance-booster for watching directories on Windows
-gem "wdm", "~> 0.2.0" if Gem.win_platform?
+# wdm 0.2.0 does not compile with modern gcc; not needed for one-shot builds

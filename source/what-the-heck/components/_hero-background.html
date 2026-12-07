@@ -1,13 +1,12 @@
 {% comment %}
-  The hero background from the key visual, exported from Figma as SVG
-  (Social Media Templates, node 1872:506) and cleaned up by hand.
+  从关键视觉导出的首屏背景，以 SVG 格式从 Figma 导出
+  （Social Media Templates，节点 1872:506），并经手工清理。
 
-  Lines marked `wth-flow` get a pulse that travels along them as the page
-  scrolls, and lines marked `wth-flow wth-flow--dashed` march their dashes;
-  see source/javascripts/wth/flow-lines.js. Everything else, the nodes,
-  the cards and the short end caps beside the dashed lines, stays still. The
-  nodes and cards are marked `wth-flow-shapes`, so the pulses run underneath
-  them.
+  标记为 `wth-flow` 的线条会随着页面滚动产生沿线传播的脉冲效果，
+  而标记为 `wth-flow wth-flow--dashed` 的线条则会让虚线流动；
+  参见 source/javascripts/wth/flow-lines.js。其余部分——节点、
+  卡片以及虚线旁的短端帽——保持静止。节点和卡片被标记为
+  `wth-flow-shapes`，因此脉冲会从它们下方经过。
 {% endcomment %}
 <div class="wth-hero-bg" data-flow-shown="(min-width: 768px)" aria-hidden="true">
   <svg viewBox="0 0 1400 600" preserveAspectRatio="xMaxYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">

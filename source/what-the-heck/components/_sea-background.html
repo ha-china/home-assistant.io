@@ -1,15 +1,13 @@
 {% comment %}
-  The pipes behind the sea of WTHs in "What is a WTH", drawn in the hero
-  artwork's style: its gradients, stroke weights, rounded bends and nodes.
-  The four long pipes run at the heights of the lanes the bubbles drift
-  along, set in `#what-is-a-wth .wth-sea-lane` in
-  sass/homeassistant/pages/wth/_sections.scss, so keep the two in step.
+  "什么是 WTH"中众多 WTH 背后的管道，以主视觉插画的风格绘制：包括其渐变、描边粗细、圆角弯折和节点。
+  四条长管道的高度与气泡漂移所在的泳道一致，泳道定义在
+  sass/homeassistant/pages/wth/_sections.scss 的 `#what-is-a-wth .wth-sea-lane` 中，因此两者需保持同步。
 
-  Lines marked `wth-flow` get a pulse as the page scrolls, as in the hero;
-  see source/javascripts/wth/flow-lines.js.
+  标记为 `wth-flow` 的线条会随页面滚动产生脉冲效果，与主视觉一致；
+  参见 source/javascripts/wth/flow-lines.js。
 
-  The pipes also run behind the pull requests in "Fix a WTH". Each sea passes
-  its own `id`, so the gradients are not defined twice on the page.
+  这些管道同样贯穿"修复一个 WTH"中拉取请求的背后。每个海区传入各自的 `id`，
+  以避免渐变在页面上被重复定义。
 {% endcomment %}
 {%- assign sea_id = include.id | default: "wth-sea" -%}
 <div class="wth-sea-bg" data-flow-shown="(min-width: 768px)" aria-hidden="true">
