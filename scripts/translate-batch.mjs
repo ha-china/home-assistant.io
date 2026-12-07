@@ -93,7 +93,7 @@ The text contains protected placeholder tokens shaped like ZQ0QZ, ZQ1QZ, ZQ42QZ.
 Rules:
 1. Translate visible prose only: paragraphs, list items, table cells, heading text, blockquotes.
 2. Keep the Markdown structure identical: same headings in the same order, same list/table/paragraph structure, same blank-line rhythm. Never merge, split, add or drop lines or elements.
-3. A line holding only a token like ZZCODEBLOCK3ZZ represents a whole fenced code block: keep it alone on its own line, in the same position.
+3. A line holding only a token like ZZCODEBLOCK3ZZ represents a whole fenced code block: keep it alone on its own line, in the same position. Never wrap such a token in backticks or bold, never merge it into a paragraph, never put text on that line.
 4. Terminology (use consistently): entity 实体, device 设备, service 服务, state 状态, automation 自动化, script 脚本, scene 场景, area 区域, helper 辅助元素, blueprint 蓝图, dashboard 仪表盘, integration 集成, trigger 触发器, condition 条件, action 动作, add-on 附加组件, zone 地理位置区域. Keep "Supervisor" in English.
 5. Keep brand, product and file names in English: Home Assistant, ESPHome, Zigbee, Z-Wave, Matter, Raspberry Pi, Docker, Python, YAML, ...
 6. Use full-width Chinese punctuation（，。：；）. Never invent, drop, merge or split content.`;
@@ -138,7 +138,14 @@ function extractCodeBlocks(text) {
 }
 
 function restoreCodeBlocks(text, blocks) {
-  return text.replace(/^ZZCODEBLOCK(\d+)ZZ$/gm, (_, n) => blocks[Number(n)] ?? "");
+  // Models sometimes wrap a token line in backticks/bold ("`ZZCODEBLOCK3ZZ`")
+  // or merge it with punctuation; unwrap before restoring so the block is not
+  // silently dropped (a dropped block shifts the whole-file fingerprint).
+  const normalized = text.replace(
+    /^[ \t>*_-]*(`{1,3}|_\*?){0,2}\s*ZZCODEBLOCK(\d+)ZZ\s*(\1|[`_*]{1,3})?[ \t>*_-]*$/gm,
+    "ZZCODEBLOCK$2ZZ",
+  );
+  return normalized.replace(/^ZZCODEBLOCK(\d+)ZZ$/gm, (_, n) => blocks[Number(n)] ?? "");
 }
 
 // ---- placeholder masking: the model never sees structural tokens ----
