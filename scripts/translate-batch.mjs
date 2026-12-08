@@ -197,13 +197,16 @@ function unmaskStructural(text, saved, open, close) {
   // The stashed fragments already carry their own formatting (inline code
   // spans are stashed WITH their backticks), so strip one decoration layer
   // before restoring — otherwise `` `X` `` would restore to double backticks.
-  const core = "ZQ\\s*X?(\\d+)X?\\s*QZ";
-  text = text.replace(new RegExp("`\\s*" + core + "\\s*`", "g"), (m, n) => `ZQ${n}QZ`);
-  text = text.replace(new RegExp("\\*\\*\\s*" + core + "\\s*\\*\\*", "g"), (m, n) => `ZQ${n}QZ`);
-  text = text.replace(new RegExp("【\\s*" + core + "\\s*】", "g"), (m, n) => `ZQ${n}QZ`);
-  text = text.replace(new RegExp("［\\s*" + core + "\\s*］", "g"), (m, n) => `ZQ${n}QZ`);
+  // All patterns are LINE-LOCAL ([ \t]*, never \s*): a cross-line match would
+  // swallow everything between a token and a backtick that happens to sit on
+  // a nearby ``` fence line, deleting fences and their surroundings.
+  const core = "ZQ[ \\t]*X?(\\d+)X?[ \\t]*QZ";
+  text = text.replace(new RegExp("`[ \\t]*" + core + "[ \\t]*`", "g"), (m, n) => `ZQ${n}QZ`);
+  text = text.replace(new RegExp("\\*\\*[ \\t]*" + core + "[ \\t]*\\*\\*", "g"), (m, n) => `ZQ${n}QZ`);
+  text = text.replace(new RegExp("【[ \\t]*" + core + "[ \\t]*】", "g"), (m, n) => `ZQ${n}QZ`);
+  text = text.replace(new RegExp("［[ \\t]*" + core + "[ \\t]*］", "g"), (m, n) => `ZQ${n}QZ`);
   // Full-width parens around a token become ASCII parens (link targets).
-  text = text.replace(/（\s*(ZQX?\d+X?QZ)\s*）/g, "($1)");
+  text = text.replace(/（[ \t]*(ZQX?\d+X?QZ)[ \t]*）/g, "($1)");
   // Canonicalize spacing / X-variant into the exact token form.
   text = text.replace(new RegExp(core, "g"), (m, n) => `${open}${n}${close}`);
   for (let i = saved.length - 1; i >= 0; i--) {
@@ -301,7 +304,11 @@ function stripBlockScalars(text) {
 const fingerprintsMatch = (a, b) =>
   a.every((value, i) => {
     if (YAML_MODE) return i === 0 ? Math.abs(value - b[i]) <= 8 : value === b[i];
-    if (HTML_MODE) return i === 3 ? Math.abs(value - b[i]) <= 8 : value === b[i];
+    // Category 3 counts quoted spans; models flip single→double quotes on
+    // attributes they re-emit, which is semantically inert in HTML. Tag and
+    // Liquid counts (categories 0-2) stay strict, so real structural breaks
+    // are still caught.
+    if (HTML_MODE) return i === 3 ? Math.abs(value - b[i]) <= 20 : value === b[i];
     if (i === 0 || i === 2 || i === 5 || i === 6) return value === b[i];
     return Math.abs(value - b[i]) <= 2;
   });
