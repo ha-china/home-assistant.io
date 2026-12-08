@@ -495,6 +495,13 @@ async function translateFile(path) {
       out.push(part);
     }
     const joined = chunks.length > 1 ? out.join("\n") : out[0];
+    if (process.env.DEBUG_DUMP) {
+      const dumpDir = "scripts/debug-dump";
+      await mkdir(dumpDir, { recursive: true });
+      const base = path.split("/").pop().replace(/[^\w.-]/g, "_");
+      await writeFile(`${dumpDir}/${base}.raw.txt`, joined, "utf8").catch(() => {});
+      await writeFile(`${dumpDir}/${base}.masked.txt`, masked, "utf8").catch(() => {});
+    }
     const restored = HTML_MODE ? joined : restoreCodeBlocks(joined, blocks);
     const un = unmaskStructural(restored, saved, open, close);
     if (un === null) {

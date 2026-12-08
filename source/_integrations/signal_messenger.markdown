@@ -1,28 +1,26 @@
 ---
-description: Instructions on how to integrate Signal Messenger within Home Assistant.
+description: "有关如何将 Signal Messenger 集成到 Home Assistant 的说明。"
 ha_release: 0.104
 ha_domain: signal_messenger
 related:
   - docs: /docs/configuration/
     title: Configuration file
 ---
+**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-api) 将来自 Home Assistant 的通知发送到您的 Android 或 iOS 设备。
 
-The **Signal Messenger** {% term integration %} uses the [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-api) to deliver notifications from Home Assistant to your Android or iOS device.
+## 设置
 
-## Setup
+要求如下：
 
-The requirements are:
+- 您需要设置 Signal Messenger REST API。
+- 您需要一个备用电话号码来注册 Signal Messenger 服务。
 
-- You need to set up the Signal Messenger REST API.
-- You need a spare phone number to register with the Signal Messenger service.
+请按照这些[说明](https://github.com/bbernhard/signal-cli-rest-api/blob/master/doc/HOMEASSISTANT.md)来设置 Signal Messenger REST API。
 
-Please follow those [instructions](https://github.com/bbernhard/signal-cli-rest-api/blob/master/doc/HOMEASSISTANT.md), to set up the Signal Messenger REST API.
+## 配置
 
-## Configuration
-
-To send Signal Messenger notifications with Home Assistant, add the following to your {% term "`configuration.yaml`" %} file.
+要使用 Home Assistant 发送 Signal Messenger 通知，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
-
 ```yaml
 # Example configuration.yaml entry for Signal Messenger 
 notify:
@@ -33,30 +31,29 @@ notify:
     recipients: # one or more default recipients (can be overwritten per message)
       - "RECIPIENT1"
 ```
+电话号码和 Signal Messenger 群组都可以添加到默认的 `recipients` 列表中。
+但是，无法在单个通知器中混合使用电话号码和 Signal Messenger 群组。
+如果您希望在默认的 `recipients` 列表中同时包含单独的电话号码和 Signal Messenger 群组，
+则需要创建单独的通知器。
 
-Both phone numbers and Signal Messenger groups can be added to the default `recipients` list.
-However, it's not possible to mix phone numbers and Signal Messenger groups in a single notifier.
-If you would like to have individual phone numbers and Signal Messenger groups in the default `recipients` list,
-separate notifiers need to be created.
-
-To obtain the Signal Messenger group ids, follow [this guide]( https://github.com/bbernhard/signal-cli-rest-api/blob/master/doc/HOMEASSISTANT.md).
+要获取 Signal Messenger 群组 ID，请参阅[本指南]( https://github.com/bbernhard/signal-cli-rest-api/blob/master/doc/HOMEASSISTANT.md)。
 
 {% configuration %}
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   type: string
   default: notify
 url:
-  description: The URL where the Signal Messenger REST API listens for incoming requests.
+  description: Signal Messenger REST API 监听传入请求的 URL。
   required: true
   type: string
 number:
-  description: The sender number.
+  description: 发送方号码。
   required: true
   type: string
 recipients:
-  description: A list of default recipients (either phone numbers or Signal Messenger group ids). It can be overwritten for individual messages.
+  description: 默认接收者列表（电话号码或 Signal Messenger 群组 ID）。可以为单条消息覆盖此列表。
   required: true
   type: list
   items:
@@ -64,14 +61,13 @@ recipients:
 {% endconfiguration %}
 
 
-## Notification action
+## 通知动作
 
-### Examples
+### 示例
 
-A few examples on how to use this integration to send notifications from automations.
+以下是一些关于如何使用此集成从自动化中发送通知的示例。
 
-#### Text message
-
+#### 文本消息
 ```yaml
 ...
 actions:
@@ -85,19 +81,17 @@ actions:
       data:
         text_mode: styled
 ```
-
-| Attribute | Optional   | Default                                         | Description                                                                                                       |
+| 属性 | 可选   | 默认                                         | 描述                                                                                                       |
 |-----------|------------|-------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| target    | *optional* | as configured via `recipients` for the `notify` | a list of strings, containing either fully qualified phone numbers (including country prefix) or Signal group IDs |
+| target    | *可选* | 通过 `recipients` 为 `notify` 配置的值 | 一个字符串列表，其中包含完整格式的电话号码（包括国家前缀）或 Signal 群组 ID |
 
-| Data Attribute | Optional | Default |Description                                                                                                                                                                                          |
+| 数据属性 | 可选 | 默认 |描述                                                                                                                                                                                          |
 |----------------| -------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `text_mode`    | *optional* | normal | Accepted values are `normal` or `styled`. If set to `styled`, additional text formatting is enabled (*`*italic*`*, **`**bold**`**, and ~~`~strikethrough~`~~). |
+| `text_mode`    | *可选* | normal | 接受的值为 `normal` 或 `styled`。如果设置为 `styled`，将启用额外的文本格式（*`*italic*`*、`**bold**` 和 ~~`~strikethrough~`~~）。 |
 
-#### Text message with an attachment
+#### 带附件的文本消息
 
-This example assumes you have an image stored in the default `www`-folder in Home Assistant Operating System.
-
+此示例假设您已在 Home Assistant Operating System 的默认 `www` 文件夹中存储了一张图片。
 ```yaml
 ...
 actions:
@@ -109,14 +103,11 @@ actions:
           - "/config/www/surveillance_camera.jpg"
         text_mode: styled
 ```
-
-| Data attribute   | Optional | Default |Description                                                                                                                                                                                          |
+| 数据属性   | 可选 | 默认 |描述                                                                                                                                                                                          |
 | ----------- | -------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `attachments` | **required** | -  | List of paths of files to be attached. |
-| `text_mode` | *optional* | normal | Accepted values are `normal` or `styled`. If set to `styled`, additional text formatting is enabled (*`*italic*`*, **`**bold**`**, and ~~`~strikethrough~`~~). |
-
-#### Text message with an attachment from a URL
-
+| `attachments` | **必填** | -  | 要附加的文件路径列表。 |
+| `text_mode` | *可选* | normal | 接受的值为 `normal` 或 `styled`。如果设置为 `styled`，将启用额外的文本格式（*`*italic*`*、`**bold**` 和 ~~`~strikethrough~`~~）。 |
+#### 从 URL 发送带附件的文本消息
 ```yaml
 ...
 actions:
@@ -129,25 +120,23 @@ actions:
           - "http://homeassistant.local/api/frigate/notifications/<event-id>/thumbnail.jpg"
         text_mode: styled
 ```
-
-| Data attribute   | Optional | Default |Description                                                                                                                                                                                          |
+| 数据属性 | 可选 | 默认 | 描述 |
 | ----------- | -------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `urls` | **required** | -  | List of URLs of files to be attached. |
-| `verify_ssl` | *optional* | true  | Accepted values are `true`, `false`. You can set it to `false` to ignore SSL errors. |
-| `text_mode` | *optional* | normal | Accepted values are `normal` or `styled`. If set to `styled`, additional text formatting is enabled (*`*italic*`*, **`**bold**`**, and ~~`~strikethrough~`~~). |
+| `urls` | **必需** | -  | 要附加的文件 URL 列表。 |
+| `verify_ssl` | *可选* | true  | 接受的值为 `true`、`false`。您可以将其设置为 `false` 以忽略 SSL 错误。 |
+| `text_mode` | *可选* | normal | 接受的值为 `normal` 或 `styled`。如果设置为 `styled`，则会启用额外的文本格式（*`*italic*`*、`**bold**` 和 ~~`~strikethrough~`~~）。 |
 
-**Notes:**
+**注意：**
 
-- To attach files from outside of Home Assistant, the URLs must be reachable and added to the [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls) list.
+- 要附加来自 Home Assistant 外部的文件，URL 必须可访问，并已添加到 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls) 列表中。
 
-- There is a 50MB size limit for attachments retrieved via URLs.
+- 通过 URL 获取的附件大小限制为 50MB。
 
-## Sending messages to Signal to trigger events
+## 向 Signal 发送消息以触发事件
 
-You can use the Signal Messenger REST API as a Home Assistant trigger. In this example, we will make a simple chatbot. If you write anything to your Signal account linked to Signal Messenger REST API, the automation gets triggered, with the condition that the number (attribute source) is correct, to take action by sending a Signal notification back with a "Message received!".
+您可以将 Signal Messenger REST API 用作 Home Assistant 触发器。在本例中，我们将制作一个简单的聊天机器人。如果您向与 Signal Messenger REST API 关联的 Signal 账户发送任何内容，自动化就会被触发，条件是号码（属性 source）正确，随后执行动作，回发一条内容为"已收到消息！"的 Signal 通知。
 
-To accomplish this, make sure the addon's `mode` parameter is set to `native` or `normal`, and edit the configuration of Home Assistant, adding a [RESTful resource](/integrations/rest/) as follows:
-
+为此，请确保附加组件的 `mode` 参数设置为 `native` 或 `normal`，然后编辑 Home Assistant 的配置，添加一个 [RESTful 资源](/integrations/rest/)，如下所示：
 ```yaml
 - resource: "http://127.0.0.1:8080/v1/receive/<number>"
   headers:
@@ -158,10 +147,8 @@ To accomplish this, make sure the addon's `mode` parameter is set to `native` or
       json_attributes_path: $[0].envelope
       json_attributes:
         - source #using attributes you can get additional information, in this case, the phone number.
-  ```
-
-You can create an automation as follows:
-
+```
+您可以创建如下自动化：
 ```yaml
 ...
 triggers:
@@ -175,9 +162,7 @@ actions:
     data:
       message: "Message received!"
 ```
-
-**NOTE** If the addon's `mode` parameter is set to `json-rpc`, then you can use [signal-api-receiver](https://github.com/kalbasit/signal-api-receiver) in the configuration of Home Assistant to receive from Signal as follows:
-
+**注意** 如果附加组件的 `mode` 参数设置为 `json-rpc`，那么您可以在 Home Assistant 的配置中使用 [signal-api-receiver](https://github.com/kalbasit/signal-api-receiver) 来接收来自 Signal 的消息，如下所示：
 ```yaml
 - resource: "http://127.0.0.1:8105/receive/pop"
   sensor:
