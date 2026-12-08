@@ -545,6 +545,7 @@ async function runner() {
   while (index < pending.length) {
     const path = pending[index++];
     let ok = false;
+    let deferred = false;
     let round = 0;
     while (!ok) {
       round++;
@@ -559,18 +560,31 @@ async function runner() {
           break;
         }
         // Structure mismatch: translateFile already re-attempted twice
-        // internally. Infinite-retry mode keeps grinding (backoff capped at
-        // 10 min); otherwise leave the file English for a later run.
+        // internally. Non-infinite mode leaves the file English for a later
+        // run after 3 rounds; infinite-retry mode defers the file to the
+        // back of the queue so starved files get airtime instead of
+        // head-of-line blocking — the file comes back when the queue
+        // wraps around, so it is still retried forever.
         if (!INFINITE_RETRY && round >= 3) break;
+        if (INFINITE_RETRY && round >= 3) {
+          deferred = true;
+          break;
+        }
         console.error(`round ${round} failed (${path}), retrying`);
-        await new Promise((r) => setTimeout(r, Math.min(round * 30000, 600000)));
       } catch (error) {
         console.error(`${error.message} (${path}, round ${round})`);
         if (!INFINITE_RETRY && round >= 3) break;
-        await new Promise((r) => setTimeout(r, Math.min(round * 30000, 600000)));
+        if (INFINITE_RETRY && round >= 3) {
+          deferred = true;
+          break;
+        }
       }
+      await new Promise((r) => setTimeout(r, Math.min(round * 30000, 600000)));
     }
-    if (!ok) {
+    if (deferred) {
+      pending.push(path);
+      console.error(`deferred to queue end after ${round} rounds (${path})`);
+    } else if (!ok) {
       failures.push(path);
       await appendFile(FAILED_LOG, `${path}\n`, "utf8").catch(() => {});
     }
