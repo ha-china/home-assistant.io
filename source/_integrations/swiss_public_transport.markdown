@@ -237,7 +237,7 @@ automation: |
 
 ## 数据更新
 
-该集成每 90 秒对您添加的每个连接和每个 stationboard {% term polling 轮询 %} 一次 [Swiss public transport API](https://transport.opendata.ch/)。
+该集成每 90 秒对您添加的每个连接和每个 stationboard {% term polling "polling 轮询" %} 一次 [Swiss public transport API](https://transport.opendata.ch/)。
 
 该 API 对每个客户端的请求数量没有固定限制。
 该服务由许多应用程序共享，因此在繁忙或客户端发送请求过于频繁时，仍可能拒绝请求。

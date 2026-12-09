@@ -93,7 +93,7 @@ WattWächter Gas 或 WattWächter Wasser 会为其介质创建以下传感器：
 
 ## 数据更新
 
-集成每 2 分钟（120 秒）在本地{% term polling 轮询 %}一次您的 WattWächter 设备。每次轮询会获取电表数据、系统信息和固件更新状态。
+集成每 2 分钟（120 秒）在本地{% term polling "polling 轮询" %}一次您的 WattWächter 设备。每次轮询会获取电表数据、系统信息和固件更新状态。
 
 ## 动作
 

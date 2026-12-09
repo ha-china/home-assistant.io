@@ -142,7 +142,7 @@ automation: |
 
 ## 数据更新
 
-**Schlage** 集成每 30 秒{% term polling 轮询 %}一次 Schlage 的云 API 以获取门锁状态。当您从 Home Assistant 锁定或解锁后，它也会立即更新。通过其他方式（如键盘或旋钮）进行的更改可能需要长达 30 秒才会显示。
+**Schlage** 集成每 30 秒{% term polling "polling 轮询" %}一次 Schlage 的云 API 以获取门锁状态。当您从 Home Assistant 锁定或解锁后，它也会立即更新。通过其他方式（如键盘或旋钮）进行的更改可能需要长达 30 秒才会显示。
 
 ## 已知限制
 

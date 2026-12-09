@@ -4,7 +4,7 @@ ha_release: '0.20'
 ha_domain: lastfm
 ---
 
-**Last.fm** {% term integration 集成 %} 让你可以监控 [Last.fm](https://www.last.fm/) 用户的收听活动。它会为你添加的每个用户创建一个传感器，显示他们当前是否正在 scrobbling 以及正在收听什么。
+**Last.fm** {% term integration "integration 集成" %} 让你可以监控 [Last.fm](https://www.last.fm/) 用户的收听活动。它会为你添加的每个用户创建一个传感器，显示他们当前是否正在 scrobbling 以及正在收听什么。
 
 ## 前提条件
 
@@ -67,7 +67,7 @@ Last.fm usernames:
 
 ## 数据更新
 
-该集成每 30 秒向 Last.fm {% term polling 轮询 %} 一次以获取更新的收听数据。
+该集成每 30 秒向 Last.fm {% term polling "polling 轮询" %} 一次以获取更新的收听数据。
 
 ## 故障排除
 

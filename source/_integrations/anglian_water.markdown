@@ -4,7 +4,7 @@ ha_release: 2025.12
 ha_domain: anglian_water
 ---
 
-**Anglian Water** {% term integration 集成 %} 用于与 [Anglian Water](https://www.anglianwater.co.uk) 的智能水表集成。
+**Anglian Water** {% term integration "integration 集成" %} 用于与 [Anglian Water](https://www.anglianwater.co.uk) 的智能水表集成。
 
 ## 支持的设备
 
@@ -63,7 +63,7 @@ Account number:
 
 ## 数据更新
 
-**Anglian Water** 集成默认每 60 分钟从服务{% term polling 轮询 %}一次数据。
+**Anglian Water** 集成默认每 60 分钟从服务{% term polling "polling 轮询" %}一次数据。
 
 ## 已知限制
 

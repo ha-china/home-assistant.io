@@ -4,7 +4,7 @@ ha_release: 2026.4
 ha_domain: autoskope
 ---
 
-**Autoskope** {% term integration 集成 %} 允许您将 [Autoskope](https://autoskope.de) 车辆追踪设备与 Home Assistant 集成。Autoskope 为车辆和其他资产提供 GPS 追踪设备和云服务，提供基于 GPS 的车辆位置追踪。
+**Autoskope** {% term integration "integration 集成" %} 允许您将 [Autoskope](https://autoskope.de) 车辆追踪设备与 Home Assistant 集成。Autoskope 为车辆和其他资产提供 GPS 追踪设备和云服务，提供基于 GPS 的车辆位置追踪。
 
 ## 支持的设备
 
@@ -62,7 +62,7 @@ actions:
 
 ## 数据更新
 
-**Autoskope** 集成每 60 秒{% term polling 轮询 %}一次 Autoskope API，以获取所有已注册车辆的最新位置和状态数据。
+**Autoskope** 集成每 60 秒{% term polling "polling 轮询" %}一次 Autoskope API，以获取所有已注册车辆的最新位置和状态数据。
 
 ## 已知限制
 

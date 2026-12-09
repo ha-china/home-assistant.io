@@ -99,7 +99,7 @@ password:
 
 ## 数据更新
 
-该集成每10分钟{% term polling 轮询 %}一次Rehlko云。
+该集成每10分钟{% term polling "polling 轮询" %}一次Rehlko云。
 
 ## 移除集成
 

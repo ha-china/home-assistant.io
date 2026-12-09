@@ -246,7 +246,7 @@ Password:
 
 ## 数据更新
 
-该集成通过 {% term polling 轮询 %} 方式从设备获取更新。
+该集成通过 {% term polling "polling 轮询" %} 方式从设备获取更新。
 
 - 轮询间隔：30 秒。
 

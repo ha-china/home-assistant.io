@@ -5,7 +5,7 @@ ha_domain: ephember
 ha_config_flow: true
 ---
 
-**EPH Controls** {% term integration 集成 %} 让您可以控制 [EPH Controls](https://emberapp.ephcontrols.com/) 的温控器和热水区域。
+**EPH Controls** {% term integration "integration 集成" %} 让您可以控制 [EPH Controls](https://emberapp.ephcontrols.com/) 的温控器和热水区域。
 
 ## 前提条件
 
@@ -38,7 +38,7 @@ EPH 系统的每个区域都会成为一个气候实体。单个网关最多可�
 
 **EPH Controls** 集成与 EPH Ember 云保持实时连接。在 EMBER 应用、温控器或 Home Assistant 中所做的更改会在几秒钟内显示出来。
 
-该集成还会每 2 分钟{% term polling 轮询 %}一次云端。如果无法建立实时连接或连接中断，轮询可以保持您的实体处于最新状态，但更改可能需要长达 2 分钟才能显示。
+该集成还会每 2 分钟{% term polling "polling 轮询" %}一次云端。如果无法建立实时连接或连接中断，轮询可以保持您的实体处于最新状态，但更改可能需要长达 2 分钟才能显示。
 
 如果轮询无法连接到云端，实体将变为不可用，直到云端再次响应。
 

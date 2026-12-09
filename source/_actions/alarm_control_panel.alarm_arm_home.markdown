@@ -10,7 +10,7 @@ related_actions:
 
 **在家布防警报**（Arm alarm home）动作会以在家模式布防您的警报控制面板。这非常适合您在室内放松但仍希望周界保持警戒的情况。门窗保持监控，而室内运动传感器保持静默，因此您可以自由活动。
 
-此动作适用于 Home Assistant 中任何支持在家模式的警报控制面板{% term 实体 %}。如果警报已处于在家布防模式，调用此动作不会有任何效果。
+此动作适用于 Home Assistant 中任何支持在家模式的警报控制面板{% term entity %}。如果警报已处于在家布防模式，调用此动作不会有任何效果。
 
 {% include actions/ui_header.md %}
 
@@ -71,7 +71,7 @@ code:
 
 ## 了解更多
 
-- **在家布防警报**动作适用于 Home Assistant 中任何支持在家模式的警报控制面板{% term 实体 %}。
+- **在家布防警报**动作适用于 Home Assistant 中任何支持在家模式的警报控制面板{% term entity %}。
 - 在家模式通常监控周界传感器（门窗），同时保持室内运动传感器不活动。这让您可以在室内自由活动而不会触发警报。
 - 是否需要密码取决于您的警报面板及其配置。
 - 离家时若要布防所有地理位置区域，请使用[离家布防警报](/actions/alarm_control_panel.alarm_arm_away/)。若要完全撤防警报，请使用[警报撤防](/actions/alarm_control_panel.alarm_disarm/)。

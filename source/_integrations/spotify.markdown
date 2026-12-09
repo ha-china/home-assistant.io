@@ -4,7 +4,7 @@ ha_release: 0.43
 ha_domain: spotify
 ---
 
-**Spotify** {% term integration 集成 %} 让您可以从 Home Assistant 控制 Spotify 账户的播放，并浏览 [Spotify](https://www.spotify.com/) 媒体库。
+**Spotify** {% term integration "integration 集成" %} 让您可以从 Home Assistant 控制 Spotify 账户的播放，并浏览 [Spotify](https://www.spotify.com/) 媒体库。
 
 ## 前提条件
 
@@ -71,7 +71,7 @@ ha_domain: spotify
 
 ## 数据更新
 
-该集成 {% term polling 轮询 %} 至少每 30 秒一次。
+该集成 {% term polling "polling 轮询" %} 至少每 30 秒一次。
 如果正在播放的曲目将在 30 秒内结束，集成会在曲目结束后再次轮询以更新状态。
 
 ## 使用多个 Spotify 账户

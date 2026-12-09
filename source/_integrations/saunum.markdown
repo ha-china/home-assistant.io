@@ -9,7 +9,7 @@ related:
     title: Saunum Leil 产品页面
 ---
 
-**Saunum** {% term integration 集成 %} 可将您的 [Saunum Leil](https://saunum.com/en/product/control-devices/) 桑拿控制单元与 Home Assistant 集成。[Saunum](https://saunum.com/) 是一家爱沙尼亚公司，致力于打造具有智能功能的先进桑拿加热器和控制系统。
+**Saunum** {% term integration "integration 集成" %} 可将您的 [Saunum Leil](https://saunum.com/en/product/control-devices/) 桑拿控制单元与 Home Assistant 集成。[Saunum](https://saunum.com/) 是一家爱沙尼亚公司，致力于打造具有智能功能的先进桑拿加热器和控制系统。
 
 借助 Leil 控制单元，您可以精确控制温度、定制桑拿体验，并监控桑拿的运行状态。
 
@@ -273,7 +273,7 @@ actions:
 
 ## 数据更新
 
-**Saunum** 集成默认每 1 分钟从控制单元{% term polling 轮询 %}一次数据。
+**Saunum** 集成默认每 1 分钟从控制单元{% term polling "polling 轮询" %}一次数据。
 
 ## 已知限制
 

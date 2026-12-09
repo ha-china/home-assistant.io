@@ -93,7 +93,7 @@ ha_domain: watts
 
 ## 数据更新
 
-Watts Vision + 集成每 30 秒通过 {% term polling 轮询 %} 从云端 API 获取数据。发送命令（温度更改、模式更改或开关操作）后，集成会等待 7 秒再刷新，以便设备处理更改。
+Watts Vision + 集成每 30 秒通过 {% term polling "polling 轮询" %} 从云端 API 获取数据。发送命令（温度更改、模式更改或开关操作）后，集成会等待 7 秒再刷新，以便设备处理更改。
 
 ## 使用场景
 
@@ -192,7 +192,7 @@ actions:
 
 ##### 描述
 
-Home Assistant 集成每 15 分钟通过 {% term polling 轮询 %} 一次新设备，因此可能需要长达 15 分钟才能看到新设备。
+Home Assistant 集成每 15 分钟通过 {% term polling "polling 轮询" %} 一次新设备，因此可能需要长达 15 分钟才能看到新设备。
 
 ##### 解决方法
 

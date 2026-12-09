@@ -102,12 +102,12 @@ automation: |
 
 ## 数据更新
 
-**GIOŚ** 集成每 30 分钟从 GIOŚ 网络服务{% term polling 轮询 %}一次数据。GIOŚ 的服务条款允许每小时下载数据不超过两次，因此无法更改此间隔。
+**GIOŚ** 集成每 30 分钟从 GIOŚ 网络服务{% term polling "polling 轮询" %}一次数据。GIOŚ 的服务条款允许每小时下载数据不超过两次，因此无法更改此间隔。
 
 ## 已知限制
 
 - 传感器的可用性取决于所选的测量站。并非所有测量站都提供所有污染物或指数的数据。
-- GIOŚ 发布新测量数据的频率可能低于每 30 分钟一次，因此连续的{% term polling 轮询 %}可能返回未变化的数据。
+- GIOŚ 发布新测量数据的频率可能低于每 30 分钟一次，因此连续的{% term polling "polling 轮询" %}可能返回未变化的数据。
 
 ## 故障排除
 
@@ -156,7 +156,7 @@ Home Assistant 无法访问 GIOŚ 网络服务，或者该网络服务未为所�
 
 1. 检查 Home Assistant 是否具有可用的互联网连接。
 2. 等待下一次数据更新。集成每 30 分钟自动重试一次，当 GIOŚ 网络服务返回数据时，实体将重新变为可用。
-3. 如果问题仍然存在，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，下载{% term diagnostics 诊断 %}数据，并将两者一并附在您的问题报告中。
+3. 如果问题仍然存在，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，下载{% term diagnostics "diagnostics 诊断" %}数据，并将两者一并附在您的问题报告中。
 
 {% enddetails %}
 

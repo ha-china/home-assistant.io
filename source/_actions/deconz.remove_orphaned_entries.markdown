@@ -8,7 +8,7 @@ related_actions:
   - deconz.device_refresh
 ---
 
-使用此动作清理仍列在 Home Assistant 中但已不再由 deCONZ 提供的设备和{% term 实体 %}。这样可以在您移除硬件后，使您的设备和实体注册表与 deCONZ 保持同步。
+使用此动作清理仍列在 Home Assistant 中但已不再由 deCONZ 提供的设备和{% term entities %}。这样可以在您移除硬件后，使您的设备和实体注册表与 deCONZ 保持同步。
 
 {% important %}
 只有拥有管理员权限的用户才能运行此动作。

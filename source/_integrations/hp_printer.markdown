@@ -189,7 +189,7 @@ automation: |
 
 ## 数据更新
 
-**HP Printer** 集成每分钟{% term polling 轮询 %}一次打印机。
+**HP Printer** 集成每分钟{% term polling "polling 轮询" %}一次打印机。
 
 当打印机关闭或无法访问时，其实体将变为不可用。打印机重新上线后的下一次更新时它们会恢复。
 

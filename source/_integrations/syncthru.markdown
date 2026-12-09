@@ -4,7 +4,7 @@ ha_release: 0.66
 ha_domain: syncthru
 ---
 
-**Samsung SyncThru Printer** {% term integration 集成 %} 允许 Home Assistant 从本地三星打印机读取当前数据。
+**Samsung SyncThru Printer** {% term integration "integration 集成" %} 允许 Home Assistant 从本地三星打印机读取当前数据。
 
 根据设备能力，如果支持，将创建以下独立的传感器：
 
@@ -28,7 +28,7 @@ Name:
 
 ## 数据更新
 
-该集成每 30 秒{% term polling 轮询 %}一次打印机。
+该集成每 30 秒{% term polling "polling 轮询" %}一次打印机。
 
 ## 移除集成
 

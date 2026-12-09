@@ -61,7 +61,7 @@ Password:
 
 ## 数据更新
 
-该集成每 15 秒 {% term polling 轮询 %} 一次 Homevolt 电池。
+该集成每 15 秒 {% term polling "polling 轮询" %} 一次 Homevolt 电池。
 
 ## 故障排除
 

@@ -4,7 +4,7 @@ ha_release: 0.99
 ha_domain: growatt_server
 ---
 
-**Growatt** {% term integration 集成 %} 让您能够从 Growatt 逆变器获取数据，并控制某些逆变器设置。
+**Growatt** {% term integration "integration 集成" %} 让您能够从 Growatt 逆变器获取数据，并控制某些逆变器设置。
 
 配置完成后，该集成会连接到您的 Growatt 账户，并为您的电站和逆变器创建实体（entity），让您可以在 Home Assistant 中监控能源产量并控制设置。您可以在设置过程中选择多个区域服务器端点，以确保您的账户所在位置获得最佳连接。
 
@@ -246,7 +246,7 @@ data:
 
 ## 数据更新
 
-**Growatt** 集成每 5 分钟从 Growatt 云端{% term polling 轮询 %}一次数据。
+**Growatt** 集成每 5 分钟从 Growatt 云端{% term polling "polling 轮询" %}一次数据。
 
 ## 故障排除
 

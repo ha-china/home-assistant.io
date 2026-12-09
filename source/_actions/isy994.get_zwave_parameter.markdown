@@ -58,7 +58,7 @@ parameter:
 
 ## 动作的目标
 
-此动作需要一个目标。目标是动作的作用对象。您可以将动作指向单个{% term 实体 %}、设备、区域、楼层或标签，Home Assistant 会在该目标背后的每个匹配的 ISY 实体上运行动作。该实体必须是 ISY Z-Wave 节点。
+此动作需要一个目标。目标是动作的作用对象。您可以将动作指向单个{% term entity %}、设备、区域、楼层或标签，Home Assistant 会在该目标背后的每个匹配的 ISY 实体上运行动作。该实体必须是 ISY Z-Wave 节点。
 
 - **实体**：一个特定的 ISY Z-Wave 实体，例如 `switch.garage_door`。
 - **设备**：属于某个设备的所有 ISY Z-Wave 实体。

@@ -4,7 +4,7 @@ ha_release: 0.99
 ha_domain: vicare
 ---
 
-**Viessmann ViCare** {% term integration 集成 %} 将 Home Assistant 连接到 [Viessmann](https://www.viessmann-climatesolutions.com) 云，即 ViCare 应用所使用的同一个云。它显示您的设备上报的数值，并让您可以从 Home Assistant 控制供暖、生活热水（<abbr title="domestic hot water">DHW</abbr>）和通风。
+**Viessmann ViCare** {% term integration "integration 集成" %} 将 Home Assistant 连接到 [Viessmann](https://www.viessmann-climatesolutions.com) 云，即 ViCare 应用所使用的同一个云。它显示您的设备上报的数值，并让您可以从 Home Assistant 控制供暖、生活热水（<abbr title="domestic hot water">DHW</abbr>）和通风。
 
 ## 支持的设备
 
@@ -298,7 +298,7 @@ automation: |
 
 ## 数据更新
 
-该集成每 60 秒{% term polling 轮询 %}一次 Viessmann 云。同一网关后面的设备共享一个请求。如果有多个网关，间隔会随网关数量增加，以使总量保持在 API 限制之内：两个网关时每 120 秒一次，三个网关时每 180 秒一次。
+该集成每 60 秒{% term polling "polling 轮询" %}一次 Viessmann 云。同一网关后面的设备共享一个请求。如果有多个网关，间隔会随网关数量增加，以使总量保持在 API 限制之内：两个网关时每 120 秒一次，三个网关时每 180 秒一次。
 
 Viessmann 允许每个 API 客户端在 24 小时内进行 1,450 次 API 调用。轮询占用了其中大部分，而您从 Home Assistant 发送的每个命令也会计入。达到限制后，Viessmann 会阻止后续请求，直到 24 小时窗口结束，在此期间实体将变为不可用。ViCare 应用使用自己的客户端，不计入 Home Assistant 的限制。
 

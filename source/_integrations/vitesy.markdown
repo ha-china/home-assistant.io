@@ -113,7 +113,7 @@ Password:
 
 ## 数据更新
 
-**Vitesy** 集成每 5 分钟对 Vitesy Hub 云服务进行一次 {% term polling 轮询 %}。
+**Vitesy** 集成每 5 分钟对 Vitesy Hub 云服务进行一次 {% term polling "polling 轮询" %}。
 
 ## Vitesy 自动化示例
 

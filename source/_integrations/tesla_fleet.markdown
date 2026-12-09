@@ -104,7 +104,7 @@ ha_domain: tesla_fleet
 
 ## 数据更新
 
-当车辆处于唤醒状态时，该 {% term integration %} 集成会每 10 分钟 {% term polling 轮询 %} 一次每辆车。这一设计旨在让大多数用户保持在 Tesla 每月 $10 的免费额度内，您可以在 [Tesla Developer Dashboard](https://developer.tesla.com/en_US/dashboard) 中监控使用情况。能源产品 API 可免费使用。
+当车辆处于唤醒状态时，该 {% term integration %} 集成会每 10 分钟 {% term polling "polling 轮询" %} 一次每辆车。这一设计旨在让大多数用户保持在 Tesla 每月 $10 的免费额度内，您可以在 [Tesla Developer Dashboard](https://developer.tesla.com/en_US/dashboard) 中监控使用情况。能源产品 API 可免费使用。
 
 如果您需要不同的轮询间隔，可以[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
 
@@ -340,7 +340,7 @@ automation: |
 
 ## 车辆休眠
 
-持续的 API {% term polling 轮询 %} 会阻止大多数 2021 年之前制造的 Model S 和 Model X 车辆进入休眠状态。该 {% term integration %} 集成会在无活动后自动停止 {% term polling 轮询 %} 这些车辆 15 分钟。您可以调用 `homeassistant.update_entity` {% term action %} 动作来强制 {% term polling 轮询 %}，这会重置计时器。
+持续的 API {% term polling "polling 轮询" %} 会阻止大多数 2021 年之前制造的 Model S 和 Model X 车辆进入休眠状态。该 {% term integration %} 集成会在无活动后自动停止 {% term polling "polling 轮询" %} 这些车辆 15 分钟。您可以调用 `homeassistant.update_entity` {% term action %} 动作来强制 {% term polling "polling 轮询" %}，这会重置计时器。
 
 {% note %} 上述范围之外制造的车辆不存在无法休眠的问题。 {% endnote %}
 

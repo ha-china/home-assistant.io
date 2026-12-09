@@ -7,7 +7,7 @@ related:
     title: Rejseplanen Labs
 ---
 
-**Rejseplanen** {% term integration 集成 %} 使用来自 [Rejseplanen](https://www.rejseplanen.dk/) 的时刻表数据，为您提供丹麦公共交通的出行详情。
+**Rejseplanen** {% term integration "integration 集成" %} 使用来自 [Rejseplanen](https://www.rejseplanen.dk/) 的时刻表数据，为您提供丹麦公共交通的出行详情。
 
 设置时，该集成会使用您的 API 密钥连接到 Rejseplanen 云端 API。然后，您可以为每个要监控的站点添加一个设备，每个站点设备都会提供下一班次出发信息的传感器实体。
 
@@ -316,7 +316,7 @@ automation:
 
 ### 自动化：通过按钮按需更新
 
-此示例在您按下仪表盘按钮时刷新班次数据。该按钮是一个输入按钮 {% term helper 辅助元素 %}，您可以在 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 下单独创建。此示例使用实体 ID 为 `input_button.refresh_departures` 的辅助元素。
+此示例在您按下仪表盘按钮时刷新班次数据。该按钮是一个输入按钮 {% term helper "helper 辅助元素" %}，您可以在 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 下单独创建。此示例使用实体 ID 为 `input_button.refresh_departures` 的辅助元素。
 
 - **触发器**：仪表盘按钮被按下
 - **动作**：Home Assistant Core Integration：更新实体
@@ -345,7 +345,7 @@ automation:
 
 ## 数据更新
 
-该集成默认每 5 分钟从 Rejseplanen API {% term polling 轮询 %}一次班次数据。
+该集成默认每 5 分钟从 Rejseplanen API {% term polling "polling 轮询" %}一次班次数据。
 
 如果您想自行管理轮询，例如在一天中的不同时段以不同频率更新传感器，请先关闭自动更新。否则，默认的 5 分钟轮询会与您自己的更新同时继续进行，并消耗更多每月 API 配额：
 

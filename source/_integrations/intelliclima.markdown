@@ -131,7 +131,7 @@ Password:
 
 ## 数据更新
 
-**IntelliClima** 集成使用**云端轮询**来获取设备状态。默认情况下，该集成每 1 分钟{% term polling polls 轮询 %}一次 IntelliClima 云端 API，以获取当前设备状态、传感器读数和配置。
+**IntelliClima** 集成使用**云端轮询**来获取设备状态。默认情况下，该集成每 1 分钟{% term polling "polling polls 轮询" %}一次 IntelliClima 云端 API，以获取当前设备状态、传感器读数和配置。
 
 这意味着：
 - Home Assistant 设备需要有效的互联网连接。

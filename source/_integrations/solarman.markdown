@@ -98,7 +98,7 @@ MR1-D5-W/MR1-D5-WR 提供以下传感器：
 
 ## 数据更新
 
-**Solarman 集成**每 30 秒{% term polling 轮询 %}一次设备数据。
+**Solarman 集成**每 30 秒{% term polling "polling 轮询" %}一次设备数据。
 
 ## 已知限制
 

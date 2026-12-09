@@ -77,7 +77,7 @@ actions:
 
 ## 数据更新
 
-该集成每分钟通过 {% term polling 轮询 %} Tailscale API 获取最新的设备和网络信息。
+该集成每分钟通过 {% term polling "polling 轮询" %} Tailscale API 获取最新的设备和网络信息。
 
 ## 已知限制
 

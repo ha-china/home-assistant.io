@@ -109,7 +109,7 @@ automation: |
 
 ## 数据更新
 
-**ScorpionTrack** 集成每 2 分钟{% term polling 轮询 %}一次 ScorpionTrack，以获取每辆共享车辆的最新位置、速度和点火状态。
+**ScorpionTrack** 集成每 2 分钟{% term polling "polling 轮询" %}一次 ScorpionTrack，以获取每辆共享车辆的最新位置、速度和点火状态。
 
 ## 已知限制
 

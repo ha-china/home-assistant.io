@@ -174,7 +174,7 @@ Serial port:
 
 ## 数据更新
 
-**Teleinfo** 集成每 10 秒从串口 {% term polling 轮询 %} 一次数据。每次轮询会以 1200 波特率（historique 模式）打开串口，读取一个完整的 Teleinfo 帧，并使用 `pyteleinfo` 库解码标签-值对。
+**Teleinfo** 集成每 10 秒从串口 {% term polling "polling 轮询" %} 一次数据。每次轮询会以 1200 波特率（historique 模式）打开串口，读取一个完整的 Teleinfo 帧，并使用 `pyteleinfo` 库解码标签-值对。
 
 如果在 10 秒超时内未收到数据或帧不完整，实体将变为不可用状态，直到下一次成功读取。
 

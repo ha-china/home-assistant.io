@@ -4,7 +4,7 @@ ha_release: '2026.10'
 ha_domain: axle_energy
 ---
 
-**Axle Energy** {% term integration 集成 %} 会显示您的 [Axle Energy](https://www.axle.energy/) 账户的电网事件计划。您可以在自动化中使用事件方向以及开始和结束时间，为导入或导出事件做好准备。
+**Axle Energy** {% term integration "integration 集成" %} 会显示您的 [Axle Energy](https://www.axle.energy/) 账户的电网事件计划。您可以在自动化中使用事件方向以及开始和结束时间，为导入或导出事件做好准备。
 
 ## 前提条件
 
@@ -273,7 +273,7 @@ template: |
 
 ## 数据更新
 
-该集成每 10 分钟{% term polling 轮询 %}一次 Axle。所有实体使用同一次更新。已发布计划和 **Participation**（参与）状态的更改会在下一次成功更新后显示。如果 Axle 未提供您账户的参与状态，**Participation**（参与）会显示未知状态。
+该集成每 10 分钟{% term polling "polling 轮询" %}一次 Axle。所有实体使用同一次更新。已发布计划和 **Participation**（参与）状态的更改会在下一次成功更新后显示。如果 Axle 未提供您账户的参与状态，**Participation**（参与）会显示未知状态。
 
 **Event in progress**（事件进行中）会在计划的开始和结束时间发生变化，无需等待下一次更新或再次向 Axle 发出请求。它使用收到的最新计划，因此已更改或已取消的事件会在下一次成功更新后反映出来。
 

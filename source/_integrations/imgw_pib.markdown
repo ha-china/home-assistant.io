@@ -4,7 +4,7 @@ ha_release: 2024.6
 ha_domain: imgw_pib
 ---
 
-**IMGW-PIB** {% term integration 集成 %} 使用来自[气象与水资源管理研究所 - 国家研究院](https://hydro.imgw.pl)的水文数据，展示波兰河流和水库的信息。
+**IMGW-PIB** {% term integration "integration 集成" %} 使用来自[气象与水资源管理研究所 - 国家研究院](https://hydro.imgw.pl)的水文数据，展示波兰河流和水库的信息。
 
 使用场景：监测水文警报以保护您的家人和财产免受洪水侵害，或跟踪河流水位以长期了解您所在地区的气候变化。
 
@@ -84,7 +84,7 @@ automation: |
 
 ## 数据更新
 
-**IMGW-PIB** 集成默认每 30 分钟从 IMGW-PIB API {% term polling 轮询 %} 一次数据。
+**IMGW-PIB** 集成默认每 30 分钟从 IMGW-PIB API {% term polling "polling 轮询" %} 一次数据。
 
 ## 已知限制
 

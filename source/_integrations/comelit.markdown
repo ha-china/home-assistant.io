@@ -4,7 +4,7 @@ ha_release: '2023.9'
 ha_domain: comelit
 ---
 
-**Comelit SimpleHome** {% term integration 集成 %} 允许您控制您的 [Comelit 智能家居设备](https://comelitgroup.it/installatore/offerta/home-building-automation/)。
+**Comelit SimpleHome** {% term integration "integration 集成" %} 允许您控制您的 [Comelit 智能家居设备](https://comelitgroup.it/installatore/offerta/home-building-automation/)。
 
 该集成提供已连接设备的信息，并支持控制报警系统。
 
@@ -45,7 +45,7 @@ Home Assistant 支持以下设备：
 
 {% configuration_basic %}
 Cover:
-  description: 要设置运行时间的卷帘 {% term entity 实体 %}。
+  description: 要设置运行时间的卷帘 {% term entity "entity 实体" %}。
 Travel time:
   description: 卷帘完全打开或关闭所需的预计时间（以秒为单位）。请输入 1 到 120 秒之间的值。默认为 25 秒。
 {% endconfiguration_basic %}
@@ -92,11 +92,11 @@ automation:
 
 ## 数据更新
 
-此集成默认每 5 秒 {% term polling 轮询 %} 一次设备数据。
+此集成默认每 5 秒 {% term polling "polling 轮询" %} 一次设备数据。
 
 ## 支持的功能
 
-**Comelit SimpleHome** {% term integration 集成 %} 提供以下实体：
+**Comelit SimpleHome** {% term integration "integration 集成" %} 提供以下实体：
 
 ### Comelit Serial Bridge
 

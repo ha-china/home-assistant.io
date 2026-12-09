@@ -47,7 +47,7 @@ Password:
 
 ## 数据更新
 
-该集成每 30 秒{% term polling 轮询 %}一次 Zinvolt 服务器以更新传感器数据。
+该集成每 30 秒{% term polling "polling 轮询" %}一次 Zinvolt 服务器以更新传感器数据。
 
 ## 移除集成
 

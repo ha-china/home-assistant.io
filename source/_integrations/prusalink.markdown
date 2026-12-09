@@ -11,7 +11,7 @@ related:
     title: Prusa MK2.5/MK3 with Raspberry Pi 3/4 的 PrusaLink 安装指南
 ---
 
-**PrusaLink** {% term integration 集成 %} 允许您在 Home Assistant 中监控您的 [Prusa 3D 打印机](https://www.prusa3d.com)及其打印进度。此集成适用于 Prusa MINI/MINI+、Prusa MK3.9/MK4、Prusa XL、Prusa CORE One，以及较旧的基于 Raspberry Pi 的 Prusa MK2.5/MK3。
+**PrusaLink** {% term integration "integration 集成" %} 允许您在 Home Assistant 中监控您的 [Prusa 3D 打印机](https://www.prusa3d.com)及其打印进度。此集成适用于 Prusa MINI/MINI+、Prusa MK3.9/MK4、Prusa XL、Prusa CORE One，以及较旧的基于 Raspberry Pi 的 Prusa MK2.5/MK3。
 
 此集成已更新为使用最新的 v1 API 端点，该端点要求固件版本为 4.7.0 或更高。如果您使用的是 Prusa MINI/MINI+，请确保您的打印机运行固件 5.1.0 或更新版本。此型号无法使用 4.7.x 和 5.0.x 版本的固件。Prusa CORE One 可使用其默认固件。对于 Prusa MK2.5/MK3，此集成要求 PrusaLink 版本为 0.7.2 或更高。
 
@@ -49,7 +49,7 @@ Password:
 
 ## 数据更新
 
-此集成每 30 秒{% term polling 轮询 %}一次打印机。当您按下其某个任务按钮（如暂停或恢复）后，它会在接下来的 30 秒内每 5 秒轮询一次，以便新状态能够快速显示。
+此集成每 30 秒{% term polling "polling 轮询" %}一次打印机。当您按下其某个任务按钮（如暂停或恢复）后，它会在接下来的 30 秒内每 5 秒轮询一次，以便新状态能够快速显示。
 
 ## 移除集成
 

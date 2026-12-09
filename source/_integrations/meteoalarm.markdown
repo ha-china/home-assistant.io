@@ -4,7 +4,7 @@ ha_release: 0.93
 ha_domain: meteoalarm
 ---
 
-**MeteoAlarm** {% term integration 集成 %} 显示欧洲各国气象服务发布在 [MeteoAlarm](https://meteoalarm.org)（EUMETNET）上的天气预警。它会为您选择的区域创建一个二进制传感器。当该区域有当前生效的预警时，传感器处于开启状态，其属性描述最严重的那个预警，例如其级别、类型、标题和说明。您可以用它来接收风暴、暴雨、高温或降雪的通知，或在仪表盘上显示预警。
+**MeteoAlarm** {% term integration "integration 集成" %} 显示欧洲各国气象服务发布在 [MeteoAlarm](https://meteoalarm.org)（EUMETNET）上的天气预警。它会为您选择的区域创建一个二进制传感器。当该区域有当前生效的预警时，传感器处于开启状态，其属性描述最严重的那个预警，例如其级别、类型、标题和说明。您可以用它来接收风暴、暴雨、高温或降雪的通知，或在仪表盘上显示预警。
 
 该集成每 5 分钟获取一次各国的公开 MeteoAlarm 数据源。无需账户或 API 密钥。
 
@@ -83,7 +83,7 @@ attribution: Information provided by MeteoAlarm
 
 ## 数据更新
 
-该集成每 5 分钟{% term polling 轮询 %}一次该国家的 MeteoAlarm 数据源。如果无法访问 MeteoAlarm，错误会被记录一次，传感器将变为不可用，直到下一次成功更新。如果 Home Assistant 启动时无法访问 MeteoAlarm，集成会稍后重试设置。
+该集成每 5 分钟{% term polling "polling 轮询" %}一次该国家的 MeteoAlarm 数据源。如果无法访问 MeteoAlarm，错误会被记录一次，传感器将变为不可用，直到下一次成功更新。如果 Home Assistant 启动时无法访问 MeteoAlarm，集成会稍后重试设置。
 
 ## MeteoAlarm 自动化示例
 

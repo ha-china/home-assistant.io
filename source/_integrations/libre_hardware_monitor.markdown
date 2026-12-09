@@ -4,7 +4,7 @@ ha_release: '2025.10'
 ha_domain: libre_hardware_monitor
 ---
 
-**Libre Hardware Monitor** {% term integration 集成 %} 使用你的 [Libre Hardware Monitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) 安装作为传感器数据来源，以便在 Home Assistant 中显示系统信息。
+**Libre Hardware Monitor** {% term integration "integration 集成" %} 使用你的 [Libre Hardware Monitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) 安装作为传感器数据来源，以便在 Home Assistant 中显示系统信息。
 
 Libre Hardware Monitor 是 Open Hardware Monitor 的一个分支，是一款免费软件，可以监控计算机的温度传感器、风扇转速、电压、负载和时钟频率。
 
@@ -139,7 +139,7 @@ automation: |
 
 ## 数据更新
 
-该集成每 10 秒从 Libre Hardware Monitor {% term polling 轮询 %} 一次数据。
+该集成每 10 秒从 Libre Hardware Monitor {% term polling "polling 轮询" %} 一次数据。
 
 当被监控系统不可达时（例如已关机），其传感器会变为 `unavailable`。一旦系统重新可达，它们会恢复更新。如果你希望在连接丢失时收到通知，可以创建一个在传感器变为 `unavailable` 时触发的自动化。
 

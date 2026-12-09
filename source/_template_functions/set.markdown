@@ -60,7 +60,7 @@ value:
 
 ### 统计唯一值的数量
 
-了解一组{% term 实体 %}中存在多少种不同的状态。
+了解一组{% term entities %}中存在多少种不同的状态。
 
 {% example %}
 template: |

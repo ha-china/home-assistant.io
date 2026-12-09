@@ -245,4 +245,4 @@ automation:
 
 ## 数据更新
 
-该集成每 12 秒{% term polling 轮询 %}一次 BSB-LAN 设备以获取状态和传感器数值，每 5 分钟轮询一次生活热水设置。每个计划在启动时读取一次，并在 Home Assistant 写入该计划后再次读取。
+该集成每 12 秒{% term polling "polling 轮询" %}一次 BSB-LAN 设备以获取状态和传感器数值，每 5 分钟轮询一次生活热水设置。每个计划在启动时读取一次，并在 Home Assistant 写入该计划后再次读取。

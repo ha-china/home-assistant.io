@@ -116,7 +116,7 @@ automation:
 
 ## 数据更新
 
-Home Assistant 每 30 分钟向 Open-Meteo {% term polling 轮询 %} 一次新数据。
+Home Assistant 每 30 分钟向 Open-Meteo {% term polling "polling 轮询" %} 一次新数据。
 
 ## 已知限制
 

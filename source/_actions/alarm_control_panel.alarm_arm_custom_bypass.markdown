@@ -10,7 +10,7 @@ related_actions:
 
 **使用自定义旁路布防警报**（Arm alarm with custom bypass）动作会布防您的警报控制面板，同时允许您旁路特定的地理区域（zone）。可以把它想象成布防整个房子，但让狗门所在的地理区域保持活动状态，以便您的宠物可以自由进出，或者跳过您想保持打开以通风的窗户上的传感器。
 
-此动作适用于 Home Assistant 中任何支持自定义旁路的警报控制面板{% term 实体 %}。如果警报已经使用自定义旁路布防，调用此动作不会有任何效果。
+此动作适用于 Home Assistant 中任何支持自定义旁路的警报控制面板{% term entity %}。如果警报已经使用自定义旁路布防，调用此动作不会有任何效果。
 
 {% include actions/ui_header.md %}
 
@@ -71,7 +71,7 @@ code:
 
 ## 了解更多
 
-- **使用自定义旁路布防警报**动作适用于 Home Assistant 中任何支持自定义旁路的警报控制面板{% term 实体 %}。
+- **使用自定义旁路布防警报**动作适用于 Home Assistant 中任何支持自定义旁路的警报控制面板{% term entity %}。
 - 哪些地理区域被旁路取决于您的警报面板的配置。旁路规则通常在警报面板本身中设置，而不是在 Home Assistant 中。
 - 是否需要密码取决于您的警报面板及其配置。
 - 如需无任何旁路的完整保护，请使用[离家布防警报](/actions/alarm_control_panel.alarm_arm_away/)或[在家布防警报](/actions/alarm_control_panel.alarm_arm_home/)。要解除警报，请使用[解除警报](/actions/alarm_control_panel.alarm_disarm/)。

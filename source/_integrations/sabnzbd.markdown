@@ -205,7 +205,7 @@ entities:
 
 ## 数据更新
 
-SABnzbd 集成默认每 30 秒{% term polling 轮询 %}一次来自 SABnzbd 服务器的数据。这可以近乎实时地更新下载进度、队列状态和系统信息，同时不会给您的 SABnzbd 实例带来过多负载。
+SABnzbd 集成默认每 30 秒{% term polling "polling 轮询" %}一次来自 SABnzbd 服务器的数据。这可以近乎实时地更新下载进度、队列状态和系统信息，同时不会给您的 SABnzbd 实例带来过多负载。
 
 ## 故障排除
 

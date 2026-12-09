@@ -4,7 +4,7 @@ ha_release: 2021.3
 ha_domain: rituals_perfume_genie
 ---
 
-**Rituals Perfume Genie** {% term integration 集成 %} 让您可以从 Home Assistant 控制和监控您的 [Rituals](https://www.rituals.com/) 香薰机。
+**Rituals Perfume Genie** {% term integration "integration 集成" %} 让您可以从 Home Assistant 控制和监控您的 [Rituals](https://www.rituals.com/) 香薰机。
 
 Perfume Genie 是一款智能香薰机。一旦将其连接到您的家庭 Wi-Fi 并关联到您的 Rituals 账户，此集成即可将其接入 Home Assistant。您可以启动和停止香薰、设置扩散量，并随时关注香薰芯和电池状态，而无需打开 Rituals 应用。
 
@@ -96,7 +96,7 @@ automation:
 
 ## 数据更新
 
-Home Assistant 会{% term polling 轮询 %}您的 Rituals 账户以获取更新。Rituals 限制了其服务的使用频率，因此并非所有内容都以相同的频率更新：
+Home Assistant 会{% term polling "polling 轮询" %}您的 Rituals 账户以获取更新。Rituals 限制了其服务的使用频率，因此并非所有内容都以相同的频率更新：
 
 - 香薰机的状态（例如是否开启、香薰用量和房间大小）每 5 分钟更新一次。您账户中的所有香薰机会同时更新。
 - 电池、充电中、香薰和 Wi-Fi 信号传感器每小时更新一次。只有已启用的传感器才会更新，因此禁用不使用的传感器可以节省请求次数。

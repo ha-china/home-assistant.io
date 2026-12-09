@@ -23,7 +23,7 @@ Host:
 
 ## 数据更新
 
-该集成每 30 秒{% term polling 轮询 %}一次 Sky Hub 路由器。
+该集成每 30 秒{% term polling "polling 轮询" %}一次 Sky Hub 路由器。
 
 ## 故障排除
 

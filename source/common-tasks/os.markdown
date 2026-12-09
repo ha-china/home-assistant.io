@@ -31,7 +31,7 @@ related:
 - {% term "Home Assistant Operating System" %}
 - {% term "Home Assistant Supervisor" %}
 - {% term "Home Assistant Core" %}
-- {% term "应用" %}（如果您安装了任何应用）
+- {% term "Apps"  %}（如果您安装了任何应用）
 
 这些组件中的每一个都需要单独更新。
 

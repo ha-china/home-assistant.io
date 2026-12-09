@@ -11,7 +11,7 @@ related:
 
 [Modbus](https://www.modbus.org/) 是一种通信协议，设备使用它来共享数据并接受命令。它起源于工业设备，现在常见于太阳能逆变器、热泵和通风设备等设备中。Modbus 可以通过有线串行连接（通常是 <abbr title="Recommended Standard 485">RS-485</abbr>）或通过网络工作。Home Assistant 可以从这些设备读取数据并控制它们。
 
-您无需单独设置 Modbus。相反，您需要为您的设备添加{% term integration 集成 %}，并输入 Home Assistant 如何访问其 Modbus 接口。要了解您的设备是否有可用的集成，请在 {% my integrations title="**Settings** > **Devices & services**" %} 中添加集成时搜索您设备的品牌。
+您无需单独设置 Modbus。相反，您需要为您的设备添加{% term integration "integration 集成" %}，并输入 Home Assistant 如何访问其 Modbus 接口。要了解您的设备是否有可用的集成，请在 {% my integrations title="**Settings** > **Devices & services**" %} 中添加集成时搜索您设备的品牌。
 
 本页面介绍了连接 Modbus 设备的各种方式，以及如何设置和检查连接。
 

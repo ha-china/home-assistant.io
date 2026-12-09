@@ -168,7 +168,7 @@ actions:
 
 ## 数据更新
 
-Palazzetti 集成每 60 秒 {% term polling 轮询 %} 一次设备以获取新数据。
+Palazzetti 集成每 60 秒 {% term polling "polling 轮询" %} 一次设备以获取新数据。
 
 ## 已知限制
 

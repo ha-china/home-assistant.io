@@ -84,4 +84,4 @@ Maximum concurrent requests in Risco local:
 
 ## 数据更新
 
-通过 Risco Cloud 连接时，该集成每 30 秒{% term polling 轮询 %}一次云端获取报警状态，每 60 秒获取一次事件。本地连接则会在事件发生时从面板接收更新。
+通过 Risco Cloud 连接时，该集成每 30 秒{% term polling "polling 轮询" %}一次云端获取报警状态，每 60 秒获取一次事件。本地连接则会在事件发生时从面板接收更新。

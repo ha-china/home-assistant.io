@@ -4,7 +4,7 @@ ha_release: 2026.4
 ha_domain: lojack
 ---
 
-**LoJack** {% term integration 集成 %} 将 Home Assistant 连接到配备了 [LoJack by Spireon](https://www.spireon.com/lojack/) GPS 追踪硬件的车辆。在您使用 Spireon/LoJack 账户凭据完成身份验证后，该集成会自动发现您账户下注册的每辆车辆，并为每辆车创建一个设备，同时创建一个设备追踪器实体（entity），在地图上显示车辆的当前或最后已知 GPS 位置。
+**LoJack** {% term integration "integration 集成" %} 将 Home Assistant 连接到配备了 [LoJack by Spireon](https://www.spireon.com/lojack/) GPS 追踪硬件的车辆。在您使用 Spireon/LoJack 账户凭据完成身份验证后，该集成会自动发现您账户下注册的每辆车辆，并为每辆车创建一个设备，同时创建一个设备追踪器实体（entity），在地图上显示车辆的当前或最后已知 GPS 位置。
 
 LoJack/Spireon 是一项主要在美国提供的车辆追踪和寻回服务。该硬件通常在购车时由经销商安装。您需要一个有效的 Spireon/LoJack 账户，且账户中至少注册了一辆车辆，才能使用此集成。
 
@@ -88,7 +88,7 @@ Password:
 
 ## 数据更新
 
-**LoJack** 集成默认每 5 分钟从 Spireon 云端 API {% term polling 轮询 %} 一次数据。每次轮询都会获取 Spireon 服务器上缓存的最新车辆数据（位置和遥测数据）。它_不会_命令车辆硬件获取新的 GPS 定位。服务器端缓存会在车辆的 LoJack 硬件定期报告时更新（报告间隔由 LoJack 硬件和固件决定，不可配置）。
+**LoJack** 集成默认每 5 分钟从 Spireon 云端 API {% term polling "polling 轮询" %} 一次数据。每次轮询都会获取 Spireon 服务器上缓存的最新车辆数据（位置和遥测数据）。它_不会_命令车辆硬件获取新的 GPS 定位。服务器端缓存会在车辆的 LoJack 硬件定期报告时更新（报告间隔由 LoJack 硬件和固件决定，不可配置）。
 
 调用 `homeassistant.update_entity` 动作会重新获取已存储在 Spireon 服务器上的最新车辆数据，同时刷新设备追踪器和传感器。这种方式快速且开销小，但只会返回服务器上已有的数据。如果车辆最近没有报告，您将获得过时的数据。当您希望以比每 5 分钟更高的频率检查车辆，或者需要快速、低开销的更新时，可以使用此方法。
 
@@ -117,7 +117,7 @@ automation:
 - 该集成使用云端轮询。没有 webhook 或推送机制，因此位置更新取决于轮询间隔。
 - LoJack 硬件的报告间隔由 LoJack 固件决定，用户或集成均无法配置。
 - LoJack by Spireon 主要在美国提供。国际可用性可能有所不同。
-- 该集成不支持创建或管理 LoJack 地理围栏。请改用 Home Assistant 的 {% term zones 地理位置区域 %} 来实现地理围栏功能。
+- 该集成不支持创建或管理 LoJack 地理围栏。请改用 Home Assistant 的 {% term zones "zones 地理位置区域" %} 来实现地理围栏功能。
 - 该集成不支持远程命令（不支持远程启动、锁定/解锁或类似的车辆命令）。
 - 每个 LoJack/Spireon 账户都需要其自己的配置条目。您无法将多个账户的车辆合并到一个条目中。
 

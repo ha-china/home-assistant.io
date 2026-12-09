@@ -18,7 +18,7 @@ related_functions:
 
 `rejectattr` 过滤器是 [`selectattr`](/template-functions/selectattr/) 的反向操作。它遍历一个对象列表，并移除其中指定属性通过给定测试的条目，只保留未通过测试的条目。
 
-当你想根据属性排除{% term 实体 %}而不是选择它们时，这非常有用。例如，你可能想从列表中移除所有不可用的实体、排除处于关闭状态的实体，或过滤掉具有特定设备类别的传感器。它为编写带有否定条件的 [`selectattr`](/template-functions/selectattr/) 提供了一种更简洁、更易读的替代方案。
+当你想根据属性排除{% term entities %}而不是选择它们时，这非常有用。例如，你可能想从列表中移除所有不可用的实体、排除处于关闭状态的实体，或过滤掉具有特定设备类别的传感器。它为编写带有否定条件的 [`selectattr`](/template-functions/selectattr/) 提供了一种更简洁、更易读的替代方案。
 
 {% include template_functions/usage.md %}
 

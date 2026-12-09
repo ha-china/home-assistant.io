@@ -4,7 +4,7 @@ ha_release: 2025.11
 ha_domain: openrgb
 ---
 
-**OpenRGB** {% term integration 集成 %} 用于集成运行 [OpenRGB](https://openrgb.org/) 的计算机上的 RGB 灯光设备。
+**OpenRGB** {% term integration "integration 集成" %} 用于集成运行 [OpenRGB](https://openrgb.org/) 的计算机上的 RGB 灯光设备。
 OpenRGB 提供了一个统一的界面，用于控制来自不同制造商的各种 RGB 灯光硬件。
 
 ## 前提条件
@@ -46,7 +46,7 @@ OpenRGB 集成提供以下实体：
 
 ## 数据更新
 
-**OpenRGB** 集成 {% term polling 轮询 %} **每 15 秒**从 OpenRGB SDK 服务器获取一次数据。
+**OpenRGB** 集成 {% term polling "polling 轮询" %} **每 15 秒**从 OpenRGB SDK 服务器获取一次数据。
 
 ## 重新配置
 

@@ -11,7 +11,7 @@ related:
     title: 峰值需求事件 – 冬季数据集
 ---
 
-**Hydro-Québec 峰值事件**{% term integration 集成 %}用于跟踪由加拿大魁北克省电力公司 [Hydro-Québec](https://www.hydroquebec.com/) 发布的冬季峰值需求事件（_événements de pointe_）。
+**Hydro-Québec 峰值事件**{% term integration "integration 集成" %}用于跟踪由加拿大魁北克省电力公司 [Hydro-Québec](https://www.hydroquebec.com/) 发布的冬季峰值需求事件（_événements de pointe_）。
 
 峰值事件发生在魁北克的冬季（12 月 1 日至 3 月 31 日）。当寒冷天气导致电力需求升高时，Hydro-Québec 会发布这些事件。参加了峰值节省优惠（例如冬季信用选项或 Rate Flex D）的用户会在这些事件期间减少用电量，作为回报，他们将获得账单抵扣或更低的费率。此集成公开事件时间表，以便您的自动化能够为峰值事件做好准备并作出响应。例如，您可以在事件开始前预热房屋，并在事件进行期间调低恒温器。
 
@@ -56,7 +56,7 @@ Offer:
 
 ## 数据更新
 
-该集成每 15 分钟{% term polling 轮询 %}一次 Hydro-Québec 的开放数据。在两次更新之间，当事件开始或结束时以及午夜时分，实体也会自动刷新，以确保信息保持最新。
+该集成每 15 分钟{% term polling "polling 轮询" %}一次 Hydro-Québec 的开放数据。在两次更新之间，当事件开始或结束时以及午夜时分，实体也会自动刷新，以确保信息保持最新。
 
 ## 已知限制
 

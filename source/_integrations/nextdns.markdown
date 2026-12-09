@@ -393,7 +393,7 @@ automation: |
 
 ## 数据更新
 
-**NextDNS** 集成默认通过{% term polling 轮询 %}从 NextDNS API 获取数据：
+**NextDNS** 集成默认通过{% term polling "polling 轮询" %}从 NextDNS API 获取数据：
 
 - 连接状态：每 5 分钟一次
 - 分析数据：每 10 分钟一次

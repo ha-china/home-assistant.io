@@ -7,7 +7,7 @@ related:
     title: 备份
 ---
 
-本{% term integration 集成 %}允许您使用 [OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) 进行 [Home Assistant 备份](/common-tasks/general/backups/)，以及将通用文件上传到您的 OneDrive。
+本{% term integration "integration 集成" %}允许您使用 [OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) 进行 [Home Assistant 备份](/common-tasks/general/backups/)，以及将通用文件上传到您的 OneDrive。
 
 备份加密默认启用，可以按照[备份文档](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)中的说明将其禁用。
 

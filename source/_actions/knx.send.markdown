@@ -11,7 +11,7 @@ related_actions:
 
 **KNX: 发送到 KNX 总线**动作将数据直接写入一个或多个 KNX 组地址。您可以发送原始负载（payload），也可以让 Home Assistant 使用 KNX 数据点类型（DPT）对值进行编码。
 
-当您想从自动化或脚本中控制 KNX 设备或更新总线上的值，而无需将该设备建模为 Home Assistant 中的单独{% term 实体 %}时，此操作非常有用。
+当您想从自动化或脚本中控制 KNX 设备或更新总线上的值，而无需将该设备建模为 Home Assistant 中的单独{% term entity %}时，此操作非常有用。
 
 {% include actions/ui_header.md %}
 

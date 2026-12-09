@@ -114,7 +114,7 @@ PTDevices 集成提供以下实体（entity）。
 
 ## 数据更新
 
-该集成默认每 60 秒从 PTDevices {% term polling polls 轮询 %} 一次数据。
+该集成默认每 60 秒从 PTDevices {% term polling "polling polls 轮询" %} 一次数据。
 
 ## 已知限制
 

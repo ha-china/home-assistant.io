@@ -108,7 +108,7 @@ Host:
 
 ## 数据更新
 
-**TechnoVE** 集成通过本地网络每 5 秒{% term polling 轮询 %}一次充电桩的数据。这种频繁的轮询间隔可确保状态变化（例如插入或拔出车辆）能及时反映在 Home Assistant 中。
+**TechnoVE** 集成通过本地网络每 5 秒{% term polling "polling 轮询" %}一次充电桩的数据。这种频繁的轮询间隔可确保状态变化（例如插入或拔出车辆）能及时反映在 Home Assistant 中。
 
 ## 示例
 

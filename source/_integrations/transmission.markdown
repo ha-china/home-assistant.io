@@ -172,7 +172,7 @@ type: markdown
 
 ## 数据更新
 
-该集成每 2 分钟{% term polling 轮询 %}一次 Transmission 服务器。
+该集成每 2 分钟{% term polling "polling 轮询" %}一次 Transmission 服务器。
 
 ## 移除集成
 

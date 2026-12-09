@@ -262,7 +262,7 @@ automation: |
 
 ## 数据更新
 
-**Sofar** {% term integration 集成 %} 每 5 秒{% term polling 轮询 %}一次逆变器的实时读数。很少变化的值（例如设备信息和电池配置）则每 60 秒轮询一次，以保持每次轮询的时间较短。BTS 电池塔的电池组每 5 分钟轮询一次，每次轮询一个电池组。
+**Sofar** {% term integration "integration 集成" %} 每 5 秒{% term polling "polling 轮询" %}一次逆变器的实时读数。很少变化的值（例如设备信息和电池配置）则每 60 秒轮询一次，以保持每次轮询的时间较短。BTS 电池塔的电池组每 5 分钟轮询一次，每次轮询一个电池组。
 
 光伏逆变器在没有阳光时会关机，因此其实体在夜间不可用。如果 Home Assistant 在逆变器关机时启动，只要 Modbus TCP 桥接器或串口可达，集成仍会正常加载。其实体将保持不可用状态，直到逆变器再次响应。
 
@@ -317,7 +317,7 @@ automation: |
 
 如果 Home Assistant 在夜间重启后电池传感器缺失，或显示为不再提供，则电池在 Home Assistant 启动时可能正处于放电截止后的休眠状态。电池再次充电后它们会自动恢复，因此请先检查这一点。
 
-如果实体仍然缺失，请下载 {% term diagnostics 诊断 %} 数据并将其附在 issue 报告中。其中列出了逆变器报告支持的寄存器块，可以据此判断该型号确实缺少相应硬件，还是集成读取有误。
+如果实体仍然缺失，请下载 {% term diagnostics "diagnostics 诊断" %} 数据并将其附在 issue 报告中。其中列出了逆变器报告支持的寄存器块，可以据此判断该型号确实缺少相应硬件，还是集成读取有误。
 
 要下载数据，请前往 {% my integrations title="**Settings** > **Devices & services**" %} 并找到 **Sofar** 集成。选择三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **Download diagnostics**。
 

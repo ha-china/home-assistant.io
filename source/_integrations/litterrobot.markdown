@@ -95,7 +95,7 @@ Password:
 
 此集成订阅来自 Feeder-Robot 和 Litter-Robot 设备的更新，以便在新数据可用时立即接收。
 
-此外，此集成每 5 分钟{% term polling 轮询 %}一次以获取更新的设备和宠物数据。
+此外，此集成每 5 分钟{% term polling "polling 轮询" %}一次以获取更新的设备和宠物数据。
 
 ## 示例
 

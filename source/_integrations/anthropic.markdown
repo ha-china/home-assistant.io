@@ -15,11 +15,11 @@ related:
     title: Claude
 ---
 
-**Anthropic** {% term 集成 %} 为 Home Assistant 添加了由 [Anthropic](https://www.anthropic.com) 的 Claude 模型驱动的对话代理和 AI 任务实体。
+**Anthropic** {% term integrations %} 为 Home Assistant 添加了由 [Anthropic](https://www.anthropic.com) 的 Claude 模型驱动的对话代理和 AI 任务实体。
 
 控制 Home Assistant 的方式是让 AI 访问**设备控制**这组工具。您可以在 {% my voice_assistants title="已公开实体页面" %} 中控制它可以访问哪些设备和实体。AI 可以为您提供有关设备的信息并控制它们。
 
-当您通过 {% term 助手 %} 与 Anthropic 对话代理交谈时，Home Assistant 会首先检查您的[句子触发器](/triggers/conversation/)。如果其中之一匹配，则由句子触发器回答，对话代理不会收到该句子。当您直接调用对话代理时（例如使用 `conversation.process` 动作），句子触发器不会运行。当您回答对话代理的后续问题时，句子触发器也不会运行。
+当您通过 {% term assistant %} 与 Anthropic 对话代理交谈时，Home Assistant 会首先检查您的[句子触发器](/triggers/conversation/)。如果其中之一匹配，则由句子触发器回答，对话代理不会收到该句子。当您直接调用对话代理时（例如使用 `conversation.process` 动作），句子触发器不会运行。当您回答对话代理的后续问题时，句子触发器也不会运行。
 
 法律声明：个人和爱好者欢迎使用 Anthropic API [进行个人使用](https://support.anthropic.com/en/articles/8987200-can-i-use-the-claude-api-for-individual-use)，但无论您是个人还是代表公司，API 的使用均受其[商业服务条款](https://www.anthropic.com/legal/commercial-terms)约束。
 

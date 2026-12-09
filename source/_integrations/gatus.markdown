@@ -139,7 +139,7 @@ automation: |
 
 ## 数据更新
 
-该集成每 30 秒{% term polling polls 轮询 %}一次您的 Gatus 实例。
+该集成每 30 秒{% term polling "polling polls 轮询" %}一次您的 Gatus 实例。
 
 ### 定义自定义轮询间隔
 

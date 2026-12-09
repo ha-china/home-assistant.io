@@ -17,7 +17,7 @@ related_functions:
 
 `pack` 模板函数使用 Python struct 格式字符串将值转换为 bytes 对象。这与 Python 的 `struct.pack` 函数相同，允许您按照指定的格式将数字和其他值转换为其二进制表示形式。
 
-此函数主要用于物联网（IoT）和底层设备通信。许多物联网 {% term 设备 %} 使用二进制协议进行通信，您需要以特定的字节格式发送数据。例如，您可能需要将温度值作为大端序 16 位整数发送到蓝牙设备，或者为连接 MQTT 的微控制器打包命令字节序列。格式字符串遵循 [Python struct 模块语法](https://docs.python.org/3/library/struct.html#format-characters)。
+此函数主要用于物联网（IoT）和底层设备通信。许多物联网 {% term devices %} 使用二进制协议进行通信，您需要以特定的字节格式发送数据。例如，您可能需要将温度值作为大端序 16 位整数发送到蓝牙设备，或者为连接 MQTT 的微控制器打包命令字节序列。格式字符串遵循 [Python struct 模块语法](https://docs.python.org/3/library/struct.html#format-characters)。
 
 {% include template_functions/usage.md %}
 

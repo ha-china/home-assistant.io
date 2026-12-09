@@ -77,7 +77,7 @@ Password:
 
 ## 数据更新
 
-**Huum** 集成每 30 秒{% term polling 轮询 %}一次 Huum 云服务以获取状态更新。
+**Huum** 集成每 30 秒{% term polling "polling 轮询" %}一次 Huum 云服务以获取状态更新。
 
 ## 已知限制
 

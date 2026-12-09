@@ -4,9 +4,9 @@ ha_release: 2026.11
 ha_domain: smartyplants
 ---
 
-**SmartyPlants** {% term integration 集成 %} 将您的 SmartyPlants 植物传感器连接到 Home Assistant。每个传感器会测量其所连接植物的土壤湿度、温度、湿度和光照。SmartyPlants 将这些读数与植物的物种信息相结合，生成健康评分和施肥倒计时。
+**SmartyPlants** {% term integration "integration 集成" %} 将您的 SmartyPlants 植物传感器连接到 Home Assistant。每个传感器会测量其所连接植物的土壤湿度、温度、湿度和光照。SmartyPlants 将这些读数与植物的物种信息相结合，生成健康评分和施肥倒计时。
 
-每个传感器都会显示为一个 {% term device 设备 %}，其读数则作为 {% term entities 实体 %}。设备以传感器所连接的植物命名。如果传感器未连接到植物，则使用传感器本身的名称。您可以将它们放在仪表盘上、绘制随时间变化的图表，并构建自动化，例如在土壤干燥时提醒浇水、在传感器电量不足时发出警告，或在光照不足的一天后打开植物生长灯。
+每个传感器都会显示为一个 {% term device "device 设备" %}，其读数则作为 {% term entities "entities 实体" %}。设备以传感器所连接的植物命名。如果传感器未连接到植物，则使用传感器本身的名称。您可以将它们放在仪表盘上、绘制随时间变化的图表，并构建自动化，例如在土壤干燥时提醒浇水、在传感器电量不足时发出警告，或在光照不足的一天后打开植物生长灯。
 
 ## 支持的设备
 
@@ -196,7 +196,7 @@ automation: |
 
 ## 数据更新
 
-该集成每分钟 {% term polling 轮询 %} 一次 SmartyPlants。如果配置了 webhook，读数也会在到达时被推送，轮询则作为后备机制。
+该集成每分钟 {% term polling "polling 轮询" %} 一次 SmartyPlants。如果配置了 webhook，读数也会在到达时被推送，轮询则作为后备机制。
 
 被 SmartyPlants 云端报告为离线的传感器，其读数实体会被标记为不可用，而不是继续显示不再反映植物状况的数值。**Connectivity**（连接状态）和 **Last reported**（最后上报时间）保持可用，因此您仍然可以看到传感器本身的状态。传感器每小时上报一次，因此如果 **Last reported**（最后上报时间）已是数小时前，即使传感器仍显示为已连接，也表明读数已停止到达。
 

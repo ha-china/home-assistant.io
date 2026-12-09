@@ -4,7 +4,7 @@ ha_release: 2026.11
 ha_domain: helty_cloud
 ---
 
-**Helty Flow Cloud** {% term integration 集成 %} 让您可以控制配备了新款控制面板（即通过 Helty Home 应用管理的面板）的 [Helty Flow](https://www.heltyair.com/) 分散式热回收新风设备（也称为 <abbr title="Mechanical ventilation with heat recovery">MVHR</abbr> 设备）。
+**Helty Flow Cloud** {% term integration "integration 集成" %} 让您可以控制配备了新款控制面板（即通过 Helty Home 应用管理的面板）的 [Helty Flow](https://www.heltyair.com/) 分散式热回收新风设备（也称为 <abbr title="Mechanical ventilation with heat recovery">MVHR</abbr> 设备）。
 
 该面板不接受来自本地网络的连接。它会自行打开一条到制造商云端的连接并向其上报数据，这使得云端成为访问该设备的唯一途径。因此，该集成会登录您的 Helty Home 账户并通过它进行操作，需要可用的互联网连接。
 
@@ -109,7 +109,7 @@ automation: |
 
 ## 数据更新
 
-设备的面板会自行向云端上报：每当出现明显变化时上报，此外还会定时上报。Home Assistant {% term polling 轮询 %} 每 5 分钟轮询一次云端并读取其中最新的报告，因此您在面板本身或通过应用所做的更改，会在几分钟内出现，而不是立即出现。
+设备的面板会自行向云端上报：每当出现明显变化时上报，此外还会定时上报。Home Assistant {% term polling "polling 轮询" %} 每 5 分钟轮询一次云端并读取其中最新的报告，因此您在面板本身或通过应用所做的更改，会在几分钟内出现，而不是立即出现。
 
 当您从 Home Assistant 发送命令时，该集成会要求面板随后立即上报，因此新的风速或预设会在几秒钟内显示出来，而无需等到下一次轮询。
 

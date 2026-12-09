@@ -77,7 +77,7 @@ Admin API Key:
 
 ## 数据更新
 
-该集成每 5 分钟{% term polling 轮询 %}一次您的 Ghost 站点以更新传感器数据。
+该集成每 5 分钟{% term polling "polling 轮询" %}一次您的 Ghost 站点以更新传感器数据。
 
 ## 示例
 

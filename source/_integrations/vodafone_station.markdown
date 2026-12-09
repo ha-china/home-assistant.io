@@ -118,7 +118,7 @@ automation:
 
 ## 数据更新
 
-此集成默认每 30 秒从设备{% term polling 轮询 %}一次数据。
+此集成默认每 30 秒从设备{% term polling "polling 轮询" %}一次数据。
 
 ## 其他信息
 

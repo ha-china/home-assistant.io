@@ -4,7 +4,7 @@ ha_release: '2026.10'
 ha_domain: kaco_modbus
 ---
 
-**KACO Modbus** {% term integration 集成 %} 将 Home Assistant 连接到
+**KACO Modbus** {% term integration "integration 集成" %} 将 Home Assistant 连接到
 [KACO new energy](https://kaco-newenergy.com/) 太阳能逆变器，并显示其发电情况。
 逆变器通过您的本地网络直接读取，因此无需云账户或制造商门户。
 
@@ -64,7 +64,7 @@ Modbus unit ID:
 
 ## 数据更新
 
-**KACO Modbus** {% term integration 集成 %} 每 30 秒{% term polling 轮询 %}一次逆变器。
+**KACO Modbus** {% term integration "integration 集成" %} 每 30 秒{% term polling "polling 轮询" %}一次逆变器。
 
 ## 已知限制
 

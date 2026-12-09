@@ -4,7 +4,7 @@ ha_release: 0.104
 ha_domain: brother
 ---
 
-**Brother Printer** {% term integration 集成 %} 允许您从本地 Brother 打印机读取当前数据。
+**Brother Printer** {% term integration "integration 集成" %} 允许您从本地 Brother 打印机读取当前数据。
 
 它提供有关打印机状态、剩余墨粉或墨水量，以及硒鼓和打印机其他部件剩余寿命的信息。该集成会监控每个受支持的部件。
 
@@ -211,7 +211,7 @@ automation: |
 
 ## 数据更新
 
-**Brother Printer** 集成默认每 30 秒从打印机{% term polling 轮询 %}一次数据。
+**Brother Printer** 集成默认每 30 秒从打印机{% term polling "polling 轮询" %}一次数据。
 
 ## 已知限制
 

@@ -8,7 +8,7 @@ related_triggers:
   - alarm_control_panel.disarmed
 ---
 
-**警报离家布防**（Alarm armed away）触发器在警报控制面板{% term 实体 %}切换为离家布防状态后触发。离家模式通常是所有人离开家时设置的全防护模式。使用此触发器来自动执行只应在家完全无人时发生的任务，例如关闭 HVAC 以节省能源、关闭车库门，或启动安防摄像头录制计划。
+**警报离家布防**（Alarm armed away）触发器在警报控制面板{% term entity %}切换为离家布防状态后触发。离家模式通常是所有人离开家时设置的全防护模式。使用此触发器来自动执行只应在家完全无人时发生的任务，例如关闭 HVAC 以节省能源、关闭车库门，或启动安防摄像头录制计划。
 
 {% include triggers/ui_header.md %}
 

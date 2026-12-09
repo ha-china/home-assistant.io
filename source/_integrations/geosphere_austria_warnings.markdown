@@ -4,7 +4,7 @@ ha_release: 2026.8
 ha_domain: geosphere_austria_warnings
 ---
 
-**GeoSphere Austria Warnings** {% term integration 集成 %} 提供由奥地利国家气象服务机构 [GeoSphere Austria](https://www.geosphere.at)（前身为 ZAMG）发布的官方天气预警。
+**GeoSphere Austria Warnings** {% term integration "integration 集成" %} 提供由奥地利国家气象服务机构 [GeoSphere Austria](https://www.geosphere.at)（前身为 ZAMG）发布的官方天气预警。
 
 预警按奥地利市镇发布，涵盖风暴、降雨、降雪、道路结冰、雷暴、高温和严寒事件，严重程度分为黄色、橙色和红色。
 
@@ -31,7 +31,7 @@ Location:
 
 ## 支持的功能
 
-每个条目会添加一个以所监控市镇命名的服务型 {% term device 设备 %}，提供以下 {% term entities 实体 %}。该设备链接到 [warnungen.zamg.at](https://warnungen.zamg.at/)，您可以在那里查询每条预警的详细信息。
+每个条目会添加一个以所监控市镇命名的服务型 {% term device "device 设备" %}，提供以下 {% term entities "entities 实体" %}。该设备链接到 [warnungen.zamg.at](https://warnungen.zamg.at/)，您可以在那里查询每条预警的详细信息。
 
 ### 传感器
 
@@ -160,7 +160,7 @@ automation: |
 
 ## 数据更新
 
-该集成每 5 分钟{% term polling 轮询 %}一次 GeoSphere Austria 预警服务。每次轮询会先检查 GeoSphere Austria 是否发布了新的预警数据，只有在数据发生变化时才下载完整数据。无需身份验证或 API 密钥。
+该集成每 5 分钟{% term polling "polling 轮询" %}一次 GeoSphere Austria 预警服务。每次轮询会先检查 GeoSphere Austria 是否发布了新的预警数据，只有在数据发生变化时才下载完整数据。无需身份验证或 API 密钥。
 
 ## 已知限制
 

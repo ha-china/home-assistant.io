@@ -51,7 +51,7 @@ Port:
 
 ## 数据更新
 
-Tilt Pi 集成每 60 秒{% term polling 轮询 %}一次 Tilt Pi 以获取数据。此间隔目前不可配置。
+Tilt Pi 集成每 60 秒{% term polling "polling 轮询" %}一次 Tilt Pi 以获取数据。此间隔目前不可配置。
 
 ## 支持的设备
 

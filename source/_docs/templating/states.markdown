@@ -18,7 +18,7 @@ related:
     title: 所有实体函数
 ---
 
-Home Assistant 将你家中的一切都作为一组{% term 实体 %}（entities）来进行跟踪。每个实体都有一个**状态**（state，即其当前值），通常还有几个**属性**（attributes，即关于它的额外细节）。当你编写模板时，几乎总是在从一个或多个实体读取状态或属性。
+Home Assistant 将你家中的一切都作为一组{% term entities %}（entities）来进行跟踪。每个实体都有一个**状态**（state，即其当前值），通常还有几个**属性**（attributes，即关于它的额外细节）。当你编写模板时，几乎总是在从一个或多个实体读取状态或属性。
 
 本页介绍如何在模板中获取这些信息。
 
@@ -170,7 +170,7 @@ output: "It is 22.5°C outside."
 
 ## 获取实体列表
 
-`states.domain` 返回该{% term 域 %}（domain，即实体 ID 的第一部分，如 `light.` 或 `sensor.`）中的每个实体。这就是你对实体组进行计数、过滤和遍历的方式。
+`states.domain` 返回该{% term domain %}（domain，即实体 ID 的第一部分，如 `light.` 或 `sensor.`）中的每个实体。这就是你对实体组进行计数、过滤和遍历的方式。
 
 {% example %}
 template: |
@@ -207,11 +207,11 @@ output: |
 
 Home Assistant 提供了一系列函数，用于按你的组织方式查找分组的实体：
 
-- [`area_entities`](/template-functions/area_entities/) 返回某个{% term 区域 %}（area）中的每个实体。
-- [`device_entities`](/template-functions/device_entities/) 返回与某个{% term 设备 %}（device）关联的每个实体。
-- [`label_entities`](/template-functions/label_entities/) 返回带有给定{% term 标签 %}（label）的每个实体。
-- [`floor_entities`](/template-functions/floor_entities/) 返回某个{% term 楼层 %}（floor）上的每个实体。
-- [`integration_entities`](/template-functions/integration_entities/) 返回由给定{% term 集成 %}（integration）创建的每个实体。
+- [`area_entities`](/template-functions/area_entities/) 返回某个{% term area %}（area）中的每个实体。
+- [`device_entities`](/template-functions/device_entities/) 返回与某个{% term device %}（device）关联的每个实体。
+- [`label_entities`](/template-functions/label_entities/) 返回带有给定{% term label %}（label）的每个实体。
+- [`floor_entities`](/template-functions/floor_entities/) 返回某个{% term floor %}（floor）上的每个实体。
+- [`integration_entities`](/template-functions/integration_entities/) 返回由给定{% term integration %}（integration）创建的每个实体。
 
 每个函数都有对应的反向函数（例如，[`area_devices`](/template-functions/area_devices/) 列出某个区域中的设备）。请在参考文档中浏览[区域](/template-functions/areas/)、[设备](/template-functions/devices/)、[楼层](/template-functions/floors/)和[标签](/template-functions/labels/)类别以查看完整集合。
 
@@ -258,7 +258,7 @@ output: "22.5 (the last value, while the outdoor sensor is unavailable)"
 
 ## `trigger` 变量（在自动化中）
 
-当自动化运行时，它会接收一个 `trigger` 变量，其中包含导致其运行的原因的详细信息。具体字段取决于{% term 触发器 %}（trigger）类型；[自动化触发器变量](/docs/automation/trigger-data/)页面列出了所有这些字段。
+当自动化运行时，它会接收一个 `trigger` 变量，其中包含导致其运行的原因的详细信息。具体字段取决于{% term trigger %}（trigger）类型；[自动化触发器变量](/docs/automation/trigger-data/)页面列出了所有这些字段。
 
 {% example %}
 automation: |

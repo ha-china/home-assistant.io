@@ -56,7 +56,7 @@ actions:
 
 ## 数据更新
 
-该集成每 20 分钟{% term polling 轮询 %}一次 Electric Kiwi 以获取您的免费用电时段，每 6 小时获取一次您的账户余额。
+该集成每 20 分钟{% term polling "polling 轮询" %}一次 Electric Kiwi 以获取您的免费用电时段，每 6 小时获取一次您的账户余额。
 
 ## 移除集成
 

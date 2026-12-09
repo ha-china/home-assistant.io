@@ -7,7 +7,7 @@ related:
     title: 调试日志和诊断
 ---
 
-energieleser {% term integration 集成 %} 通过本地 HTTP API 获取 energieleser 设备（如 stromleser.one、gasleser、gasleser.pulse、wasserleser 和 wärmeleser）上报的实时消耗数据。
+energieleser {% term integration "integration 集成" %} 通过本地 HTTP API 获取 energieleser 设备（如 stromleser.one、gasleser、gasleser.pulse、wasserleser 和 wärmeleser）上报的实时消耗数据。
 
 [energieleser](https://energieleser.de/) 是 nineti GmbH 旗下的品牌，这家德国公司提供用于公用事业仪表的智能读取器。
 
@@ -90,7 +90,7 @@ energieleser 集成根据所连接设备的类型，主要提供以下功能。
 
 ## 数据更新
 
-该集成每 10 秒通过本地网络从设备{% term polling 轮询 %}一次数据。
+该集成每 10 秒通过本地网络从设备{% term polling "polling 轮询" %}一次数据。
 
 ## 使用场景
 

@@ -164,7 +164,7 @@ automation: |
 
 ## 数据更新
 
-该集成每 5 分钟向 Trafikverket {% term polling 轮询 %} 一次，以获取新的摄像头信息和最新图片。
+该集成每 5 分钟向 Trafikverket {% term polling "polling 轮询" %} 一次，以获取新的摄像头信息和最新图片。
 
 Trafikverket 摄像头按照自己的时间表拍摄新图片，可能少于每 5 分钟一次。**Photo time** 传感器显示当前图片的拍摄时间。
 

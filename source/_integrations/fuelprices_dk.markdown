@@ -7,7 +7,7 @@ related:
     title: Fuelprices.dk
 ---
 
-**Fuelprices.dk** {% term integration 集成 %} 使用 [Fuelprices.dk API](https://fuelprices.dk) 作为来自丹麦燃油公司的燃油价格数据来源。
+**Fuelprices.dk** {% term integration "integration 集成" %} 使用 [Fuelprices.dk API](https://fuelprices.dk) 作为来自丹麦燃油公司的燃油价格数据来源。
 
 所有加油站数据和价格均由 [Fuelprices.dk](https://fuelprices.dk) 及各燃油公司提供。
 
@@ -52,7 +52,7 @@ Select station:
 
 ## 数据更新
 
-该集成每小时{% term polling 轮询 %}一次 [Fuelprices.dk](https://fuelprices.dk)。
+该集成每小时{% term polling "polling 轮询" %}一次 [Fuelprices.dk](https://fuelprices.dk)。
 
 该集成不会修改数值。Home Assistant 显示的数值与 [Fuelprices.dk](https://fuelprices.dk) 返回的数值完全一致。
 

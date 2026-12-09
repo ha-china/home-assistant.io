@@ -7,7 +7,7 @@ related:
     title: 配置文件
 ---
 
-**STIEBEL ELTRON** {% term integration 集成 %} 让您可以控制 [STIEBEL ELTRON](https://www.stiebel-eltron.com) 的整体通风或热泵设备。
+**STIEBEL ELTRON** {% term integration "integration 集成" %} 让您可以控制 [STIEBEL ELTRON](https://www.stiebel-eltron.com) 的整体通风或热泵设备。
 
 它需要以下组件：
 
@@ -62,7 +62,7 @@ Port:
 
 ## 数据更新
 
-该集成每 30 秒{% term polling 轮询 %}一次 ISG。
+该集成每 30 秒{% term polling "polling 轮询" %}一次 ISG。
 
 ## 移除集成
 

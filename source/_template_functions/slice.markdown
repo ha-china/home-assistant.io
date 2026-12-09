@@ -16,7 +16,7 @@ related_functions:
 
 `slice` 过滤器将一个列表切分为指定数量的、大小大致相等的子列表。如果元素无法整除，靠前的子列表会比靠后的子列表多一个元素。你可以选择提供一个填充值来补齐较短的子列表。
 
-当你需要将元素均匀分配到固定数量的组中时，这非常有用。例如，你可能想将一列{% term 实体 %}拆分为多列以便显示、将任务分配给多个工作进程，或者将一个集合划分为固定数量的页面。请注意，`slice` 与 [`batch`](/template-functions/batch/) 不同：[`batch`](/template-functions/batch/) 创建固定大小的组，而 `slice` 创建固定数量的组。
+当你需要将元素均匀分配到固定数量的组中时，这非常有用。例如，你可能想将一列{% term entities %}拆分为多列以便显示、将任务分配给多个工作进程，或者将一个集合划分为固定数量的页面。请注意，`slice` 与 [`batch`](/template-functions/batch/) 不同：[`batch`](/template-functions/batch/) 创建固定大小的组，而 `slice` 创建固定数量的组。
 
 {% include template_functions/usage.md %}
 

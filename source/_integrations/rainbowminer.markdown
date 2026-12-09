@@ -78,7 +78,7 @@ RainbowMiner 集成提供以下实体。
 
 ## 数据更新
 
-RainbowMiner 集成每 30 秒向 RainbowMiner API 服务器 {% term polling 轮询 %} 一次以获取更新。
+RainbowMiner 集成每 30 秒向 RainbowMiner API 服务器 {% term polling "polling 轮询" %} 一次以获取更新。
 
 ## 移除集成
 

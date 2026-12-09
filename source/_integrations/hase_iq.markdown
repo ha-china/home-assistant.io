@@ -53,7 +53,7 @@ Host:
 
 ## 数据更新
 
-该集成每 30 秒{% term polling 轮询 %}一次柴火炉。
+该集成每 30 秒{% term polling "polling 轮询" %}一次柴火炉。
 
 ## 已知限制
 

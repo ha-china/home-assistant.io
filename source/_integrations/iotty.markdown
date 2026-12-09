@@ -4,7 +4,7 @@ ha_release: '2024.8'
 ha_domain: iotty
 ---
 
-**iotty** {% term integration%} 集成（integration）可让您将 iotty 设备集成到 Home Assistant 中。iotty 产品系列包括用于灯光和大门的智能开关、用于百叶窗和卷帘的智能窗帘开关，以及智能插座。
+**iotty** {% term integration %} 集成（integration）可让您将 iotty 设备集成到 Home Assistant 中。iotty 产品系列包括用于灯光和大门的智能开关、用于百叶窗和卷帘的智能窗帘开关，以及智能插座。
 
 ## 前提条件
 

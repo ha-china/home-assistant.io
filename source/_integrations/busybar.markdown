@@ -16,7 +16,7 @@ ha_platforms:
 ha_integration_type: device
 ---
 
-**BUSY Bar** {% term integration 集成 %} 用于监控您的 [BUSY Bar](https://busy.app) 的电池和 Wi-Fi 连接状态。它通过本地网络直接与该设备通信，无需云账户。
+**BUSY Bar** {% term integration "integration 集成" %} 用于监控您的 [BUSY Bar](https://busy.app) 的电池和 Wi-Fi 连接状态。它通过本地网络直接与该设备通信，无需云账户。
 
 ## 支持的设备
 
@@ -46,7 +46,7 @@ API key:
 
 ## 数据更新
 
-该集成每 30 秒{% term polling 轮询 %}一次设备的状态和 Wi-Fi 连接详情。
+该集成每 30 秒{% term polling "polling 轮询" %}一次设备的状态和 Wi-Fi 连接详情。
 
 ## 已知限制
 

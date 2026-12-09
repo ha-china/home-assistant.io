@@ -143,7 +143,7 @@ automation: |
 
 ## 数据更新
 
-**Nettigo Air Monitor** 集成每 4 分钟从设备{% term polling 轮询 %}一次数据。设备通过您的本地网络进行轮询，不涉及任何云端。
+**Nettigo Air Monitor** 集成每 4 分钟从设备{% term polling "polling 轮询" %}一次数据。设备通过您的本地网络进行轮询，不涉及任何云端。
 
 ## 已知限制
 

@@ -10,7 +10,7 @@ ha_domain: voip
 
 此外，据反馈 Grandstream HT812 也可以正常工作。Home Assistant 仅支持使用两个电话端口中的一个。
 
-如果您在运行其他 VoIP 软件的机器上运行 Home Assistant，可以在配置中设置 **VoIP** {%term integration %} 集成监听的端口。对于呼出电话，如有需要，您可以指定一个 **SIP user** 值，该值将通过 **From** 头部发送到电话。
+如果您在运行其他 VoIP 软件的机器上运行 Home Assistant，可以在配置中设置 **VoIP** {% term integration %} 集成监听的端口。对于呼出电话，如有需要，您可以指定一个 **SIP user** 值，该值将通过 **From** 头部发送到电话。
 
 <p class='img'>
   <img src="/images/integrations/voip/voip_adapter.png" />

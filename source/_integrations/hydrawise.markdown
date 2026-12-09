@@ -128,7 +128,7 @@ automation: |
 
 ## 数据更新
 
-**Hunter Hydrawise** 集成每 5 分钟{% term polling 轮询 %}一次 Hydrawise 云服务以获取控制器和区域的状态，每小时轮询一次用水量。
+**Hunter Hydrawise** 集成每 5 分钟{% term polling "polling 轮询" %}一次 Hydrawise 云服务以获取控制器和区域的状态，每小时轮询一次用水量。
 
 Hydrawise 严格限制其 API 的使用频率。为了不超出这些限制，该集成会将请求分散到可用配额中，并在配额用尽时显示来自较早请求的数据。
 

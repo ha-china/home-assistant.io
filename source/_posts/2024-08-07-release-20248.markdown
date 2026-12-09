@@ -198,7 +198,7 @@ Home Assistant，想知道你有哪些新的实体或设备可用？
 ## 使用 Ollama 通过 AI 控制 Home Assistant
 
 在 2024.6 版本中，我们引入了使用 [OpenAI] 和
-[GoogleAI] {%term integrations %} 来[通过大语言模型控制你的家]
+[GoogleAI] {% term integrations %} 来[通过大语言模型控制你的家]
 （LLM）的功能。你们中的许多人要求它也能与本地托管的 LLM 配合使用。
 
 今天我们很高兴地宣布，Home Assistant 现在也支持

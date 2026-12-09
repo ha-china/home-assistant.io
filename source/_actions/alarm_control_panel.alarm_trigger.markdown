@@ -9,7 +9,7 @@ related_actions:
 
 **触发警报**（Trigger alarm）动作会手动触发您的警报控制面板。这对于测试您的警报设置非常有用，可以确保警笛、通知和自动化都能正确响应。在紧急情况下，您也可以使用它按需发出警报。
 
-此动作适用于 Home Assistant 中任何支持触发的警报控制面板{% term 实体 %}。
+此动作适用于 Home Assistant 中任何支持触发的警报控制面板{% term entity %}。
 
 {% include actions/ui_header.md %}
 
@@ -70,7 +70,7 @@ code:
 
 ## 了解更多
 
-- **触发警报**动作适用于 Home Assistant 中任何支持触发的警报控制面板{% term 实体 %}。
+- **触发警报**动作适用于 Home Assistant 中任何支持触发的警报控制面板{% term entity %}。
 - 触发警报会将其设置为已触发状态，这通常会鸣响警笛并发送通知。在生产环境中使用时请谨慎。
 - 是否需要密码取决于您的警报面板及其配置。
 - 要在触发后使警报静音，请使用[解除警报](/actions/alarm_control_panel.alarm_disarm/)。

@@ -4,7 +4,7 @@ ha_release: 2025.11
 ha_domain: nintendo_parental_controls
 ---
 
-**Nintendo Switch Parental Controls** {% term integration 集成 %} 与 Nintendo Switch Parental Controls 服务集成，让家长能够监控和控制孩子的屏幕使用时间。
+**Nintendo Switch Parental Controls** {% term integration "integration 集成" %} 与 Nintendo Switch Parental Controls 服务集成，让家长能够监控和控制孩子的屏幕使用时间。
 
 ## 支持的设备
 
@@ -89,7 +89,7 @@ Nintendo Switch Parental Controls 移动应用支持的设备均受此集成支�
 
 ## 数据更新
 
-该集成每 60 秒{% term polling 轮询 %}一次 Nintendo 的服务器。
+该集成每 60 秒{% term polling "polling 轮询" %}一次 Nintendo 的服务器。
 
 ## 已知限制
 

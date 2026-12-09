@@ -57,7 +57,7 @@ ha_domain: tessie
 
 ## 数据更新
 
-{% term integration %} 使用 Tessie 的缓存响应每 10 秒{% term polling 轮询 %}一次车辆数据。
+{% term integration %} 使用 Tessie 的缓存响应每 10 秒{% term polling "polling 轮询" %}一次车辆数据。
 
 对于能源站点，实时和站点信息每 30 秒刷新一次，能源历史记录每 60 秒刷新一次。
 

@@ -6,7 +6,7 @@ ha_iot_class: Local Polling
 ha_domain: rest
 ---
 
-**RESTful 传感器**{% term integration 集成 %}会消费由设备、应用程序或 Web 服务的 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 暴露的指定端点。该传感器支持 GET 和 POST 请求。
+**RESTful 传感器**{% term integration "integration 集成" %}会消费由设备、应用程序或 Web 服务的 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 暴露的指定端点。该传感器支持 GET 和 POST 请求。
 
 _提示：_ 如果您想使用相同的端点创建多个 `sensors`，请参考 [RESTful](/integrations/rest) 的配置说明。
 
@@ -172,7 +172,7 @@ $ curl -X GET http://192.168.1.31/temperature/
 
 ## 数据更新
 
-RESTful 传感器默认每 30 秒{% term polling 轮询 %}一次配置的端点。要更改轮询频率，请将 `scan_interval` 选项设置为不同的值（以秒为单位）。
+RESTful 传感器默认每 30 秒{% term polling "polling 轮询" %}一次配置的端点。要更改轮询频率，请将 `scan_interval` 选项设置为不同的值（以秒为单位）。
 
 如果您想手动刷新传感器，例如从自动化（automation）或脚本（script）中，请调用 [`homeassistant.update_entity` 动作](/integrations/homeassistant/#action-update-entity)并将目标设为该传感器。这会在正常轮询计划之外立即触发对端点的请求。
 

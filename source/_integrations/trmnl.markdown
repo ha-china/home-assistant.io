@@ -79,7 +79,7 @@ actions:
 
 ## 数据更新
 
-该集成每小时{% term polling 轮询 %}一次 TRMNL API，以更新设备和实体状态，包括传感器读数和 **Sleep mode** 开关。
+该集成每小时{% term polling "polling 轮询" %}一次 TRMNL API，以更新设备和实体状态，包括传感器读数和 **Sleep mode** 开关。
 
 ## 已知限制
 

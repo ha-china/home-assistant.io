@@ -4,7 +4,7 @@ ha_release: 2026.3
 ha_domain: redgtech
 ---
 
-**Redgtech** {% term integration 集成 %} 将您的 [Redgtech](https://redgtech.com.br/) 智能开关连接到 Home Assistant。Redgtech 是一个巴西智能家居品牌，生产连接云端的开关和继电器。通过此集成，您可以直接从 Home Assistant 控制和监控您的 Redgtech 开关。
+**Redgtech** {% term integration "integration 集成" %} 将您的 [Redgtech](https://redgtech.com.br/) 智能开关连接到 Home Assistant。Redgtech 是一个巴西智能家居品牌，生产连接云端的开关和继电器。通过此集成，您可以直接从 Home Assistant 控制和监控您的 Redgtech 开关。
 
 ## 前提条件
 
@@ -28,7 +28,7 @@ Password:
 
 ## 数据更新
 
-**Redgtech** 集成每 15 秒{% term polling 轮询 %}一次 Redgtech 云端 API 以获取设备状态。该集成会在需要时自动处理令牌续期，因此您无需手动重新进行身份验证。
+**Redgtech** 集成每 15 秒{% term polling "polling 轮询" %}一次 Redgtech 云端 API 以获取设备状态。该集成会在需要时自动处理令牌续期，因此您无需手动重新进行身份验证。
 
 ## 故障排除
 

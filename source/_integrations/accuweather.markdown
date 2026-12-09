@@ -4,7 +4,7 @@ ha_release: 0.114
 ha_domain: accuweather
 ---
 
-**AccuWeather** {% term integration 集成 %} 使用 [AccuWeather](https://accuweather.com/) 网络服务作为您所在位置的天气数据来源。使用此集成需要付费订阅。
+**AccuWeather** {% term integration "integration 集成" %} 使用 [AccuWeather](https://accuweather.com/) 网络服务作为您所在位置的天气数据来源。使用此集成需要付费订阅。
 
 ## 使用场景
 
@@ -229,7 +229,7 @@ automation: |
 
 ## 数据更新
 
-默认情况下，该集成每 10 分钟{% term polling 轮询 %}一次来自 AccuWeather API 的当前天气状况数据，每 6 小时轮询一次每日预报数据，每 30 分钟轮询一次每小时预报数据。
+默认情况下，该集成每 10 分钟{% term polling "polling 轮询" %}一次来自 AccuWeather API 的当前天气状况数据，每 6 小时轮询一次每日预报数据，每 30 分钟轮询一次每小时预报数据。
 
 ## 已知限制
 

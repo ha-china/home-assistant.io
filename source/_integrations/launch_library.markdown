@@ -32,7 +32,7 @@ ha_domain: launch_library
 
 ## 数据更新
 
-该集成每小时 {% term polling 轮询 %} 一次 Launch Library 2 API 以获取最新信息。
+该集成每小时 {% term polling "polling 轮询" %} 一次 Launch Library 2 API 以获取最新信息。
 
 ## 移除集成
 

@@ -56,7 +56,7 @@ Tesla Wall Connector 集成提供传感器和二进制传感器，您可以在�
 
 ## 数据更新
 
-Tesla Wall Connector 集成每 30 秒{% term polling 轮询 %}一次设备。
+Tesla Wall Connector 集成每 30 秒{% term polling "polling 轮询" %}一次设备。
 
 ## 能源仪表盘
 

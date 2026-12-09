@@ -362,7 +362,7 @@ Password:
 
 ## 数据更新
 
-该集成每 60 秒{% term polling 轮询 %}一次 VeSync 云。
+该集成每 60 秒{% term polling "polling 轮询" %}一次 VeSync 云。
 插座的每周、每月和每年能耗数据每 6 小时获取一次，固件信息每 24 小时检查一次。
 
 ## 已知限制

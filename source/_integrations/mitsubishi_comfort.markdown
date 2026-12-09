@@ -4,7 +4,7 @@ ha_release: 2026.6
 ha_domain: mitsubishi_comfort
 ---
 
-**Mitsubishi Comfort** {% term integration 集成 %} 将三菱电机无管道迷你分体式热泵和空调系统连接到 Home Assistant。它通过本地网络与每台室内机直接通信，实现低延迟控制，仅在初始设备发现和凭据获取时使用 Kumo Cloud 账户。
+**Mitsubishi Comfort** {% term integration "integration 集成" %} 将三菱电机无管道迷你分体式热泵和空调系统连接到 Home Assistant。它通过本地网络与每台室内机直接通信，实现低延迟控制，仅在初始设备发现和凭据获取时使用 Kumo Cloud 账户。
 
 此集成支持室内机（完整气候控制）和 Kumo Station 室外机（仅温度监测）。
 
@@ -65,7 +65,7 @@ Kumo Cloud 账户提供设备列表和凭据，但从不提供设备的本地 IP
 
 ## 数据更新
 
-Mitsubishi Comfort 集成每 60 秒{% term polling 轮询 %}一次设备状态。当您发送命令（例如更改模式或调节温度）时，Home Assistant 会立即反映更改，而无需等待下一次轮询。
+Mitsubishi Comfort 集成每 60 秒{% term polling "polling 轮询" %}一次设备状态。当您发送命令（例如更改模式或调节温度）时，Home Assistant 会立即反映更改，而无需等待下一次轮询。
 
 ## 故障排除
 

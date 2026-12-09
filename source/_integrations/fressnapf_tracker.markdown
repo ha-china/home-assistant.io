@@ -4,7 +4,7 @@ ha_release: 2026.1
 ha_domain: fressnapf_tracker
 ---
 
-**Fressnapf Tracker** {% term integration 集成 %} 允许您将 [Fressnapf GPS 追踪器](https://tracker.fressnapf.de/) 集成到 Home Assistant 中。
+**Fressnapf Tracker** {% term integration "integration 集成" %} 允许您将 [Fressnapf GPS 追踪器](https://tracker.fressnapf.de/) 集成到 Home Assistant 中。
 
 您可以使用此集成来追踪您宠物的位置，并在 Home Assistant 中监控它们的活动。
 
@@ -44,7 +44,7 @@ ha_domain: fressnapf_tracker
 
 ## 定义自定义轮询间隔
 
-**Fressnapf Tracker** {% term polling 每 15 分钟 %}从云端轮询一次数据。
+**Fressnapf Tracker** {% term polling "polling 每 15 分钟" %}从云端轮询一次数据。
 
 {% include common-tasks/define_custom_polling.md %}
 

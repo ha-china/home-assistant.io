@@ -190,7 +190,7 @@ automation: |
 
 ## 数据更新
 
-**SFR Box** 集成每分钟{% term polling 轮询 %}一次盒子的数据。
+**SFR Box** 集成每分钟{% term polling "polling 轮询" %}一次盒子的数据。
 
 ## 已知限制
 

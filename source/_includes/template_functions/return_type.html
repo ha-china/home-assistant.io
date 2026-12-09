@@ -1,11 +1,11 @@
-{%- if include.type == "boolean" -%}{% term 布尔值 %}
-{%- elsif include.type == "float" -%}{% term 浮点数 %}
-{%- elsif include.type == "integer" -%}{% term 整数 %}
-{%- elsif include.type == "string" -%}{% term 字符串 %}
-{%- elsif include.type == "list" -%}{% term 列表 %}
-{%- elsif include.type == "iterable" -%}{% term 可迭代对象 %}
-{%- elsif include.type == "datetime" -%}{% term 日期时间 %}
-{%- elsif include.type == "any" -%}{% term 任意 %}
-{%- elsif include.type == "list of strings" -%}{% term 列表 %}，由 {% term 字符串 %} 组成
+{%- if include.type == "boolean" -%}{% term boolean %}
+{%- elsif include.type == "float" -%}{% term float %}
+{%- elsif include.type == "integer" -%}{% term integer %}
+{%- elsif include.type == "string" -%}{% term string %}
+{%- elsif include.type == "list" -%}{% term list %}
+{%- elsif include.type == "iterable" -%}{% term iterable %}
+{%- elsif include.type == "datetime" -%}{% term datetime %}
+{%- elsif include.type == "any" -%}{% term any %}
+{%- elsif include.type == "list of strings" -%}{% term list %}，由 {% term string %} 组成
 {%- else -%}{{ include.type }}
 {%- endif -%}

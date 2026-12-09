@@ -65,7 +65,7 @@ template:
 
 ## 数据更新
 
-该集成每小时{% term polling 轮询 %}一次 Stookwijzer API。**获取预报（Get forecast）**动作在每次运行时都会从 API 获取预报。
+该集成每小时{% term polling "polling 轮询" %}一次 Stookwijzer API。**获取预报（Get forecast）**动作在每次运行时都会从 API 获取预报。
 
 ## 移除集成
 

@@ -114,7 +114,7 @@ template:
 
 ## 数据更新
 
-该集成每小时{% term polling 轮询 %}一次 Green Planet Energy 以获取价格。
+该集成每小时{% term polling "polling 轮询" %}一次 Green Planet Energy 以获取价格。
 
 ## 已知限制
 
