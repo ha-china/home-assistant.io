@@ -1,5 +1,5 @@
 ---
-title: E3/DC
+title: "E3/DC"
 description: 有关如何通过 Modbus TCP 将 E3/DC 家庭电站与 Home Assistant 集成的说明。
 ha_categories:
   - energy.solar_batteries
@@ -17,7 +17,6 @@ ha_platforms:
 ha_quality_scale: bronze
 ha_zeroconf: true
 ---
-
 **E3/DC** {% term integration %} 通过 Modbus TCP 将 Home Assistant 连接到 HagerEnergy 的 E3/DC 家庭电站。它会读取太阳能、电池、家庭、电网和壁挂式充电桩之间的功率流。
 
 ## 使用场景
@@ -29,7 +28,7 @@ ha_zeroconf: true
 
 ## 支持的设备
 
-该集成支持 Modbus 接口使用 E3/DC 协议（“Simple Mode”）的 E3/DC 家庭电站，例如 S10 E、S10 E PRO、S10 X、S20 X PRO 和 E3/DC one，以及运行 Q10 和 P10 固件系列的系统。
+该集成支持 Modbus 接口使用 E3/DC 协议（"Simple Mode"）的 E3/DC 家庭电站，例如 S10 E、S10 E PRO、S10 X、S20 X PRO 和 E3/DC one，以及运行 Q10 和 P10 固件系列的系统。
 
 较新的固件版本会增加寄存器：版本 2025_06 引入的故障安全超时，版本 2025_43 引入的逆变器模式，以及版本 2026_04 引入的电池限制和储能电量。SG Ready 状态随 32 位功率表数值提供。集成会在设置期间检查你的固件提供其中哪些寄存器，并只添加匹配的实体。固件更新后，请重新加载集成。
 
@@ -111,33 +110,33 @@ Home Assistant 可以在多个集成之间共享 Modbus 连接。如果另一个
 
 集成每 5 秒轮询一次电站。
 
-## Examples
+## 示例
 
-### Energy dashboard
+### 能源仪表盘
 
-The power station reports power, but no energy totals. The **Energy** dashboard can create the energy sensors from the power sensors. Those sensors start counting when you create them.
+电站报告功率，但不报告电能总量。**能源**仪表盘可以根据功率传感器创建电能传感器。这些传感器在你创建它们时开始计数。
 
-**PV power** is never negative, so the dashboard can use it directly:
+**光伏功率**从不为负，因此仪表盘可以直接使用它：
 
-1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-2. Under **Solar panels**, select **Add solar production**.
-3. Select **PV power** as the power sensor, and select **Save**.
-4. Select **Create** to create the energy sensor.
+1. 转到 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}。
+2. 在 **太阳能电池板** 下，选择 **添加太阳能发电**。
+3. 选择 **光伏功率** 作为功率传感器，然后选择 **保存**。
+4. 选择 **创建** 以创建电能传感器。
 
-**Grid power** and **Battery power** change sign with the direction of the flow. The dashboard needs one power sensor per direction, so split each of them in two first:
+**电网功率**和**电池功率**会随功率流向改变符号。仪表盘需要每个方向一个功率传感器，因此请先将它们各自拆分为两个：
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper** > **Template** > **Sensor**.
-2. Create one sensor for each template below. Set the unit to **W**, the device class to **Power** and the state class to **Measurement**. Replace the entity IDs with those of your power station.
-   - Grid import: {% raw %}`{{ max(states('sensor.e3_dc_s10_x_grid_power') | float(0), 0) }}`{% endraw %}
-   - Grid export: {% raw %}`{{ max(-(states('sensor.e3_dc_s10_x_grid_power') | float(0)), 0) }}`{% endraw %}
-   - Battery charging: {% raw %}`{{ max(-(states('sensor.e3_dc_s10_x_battery_power') | float(0)), 0) }}`{% endraw %}
-   - Battery discharging: {% raw %}`{{ max(states('sensor.e3_dc_s10_x_battery_power') | float(0), 0) }}`{% endraw %}
-3. In each form, under **Additional options**, set **Availability** to {% raw %}`{{ has_value('sensor.e3_dc_s10_x_grid_power') }}`{% endraw %} for the grid sensors, or to {% raw %}`{{ has_value('sensor.e3_dc_s10_x_battery_power') }}`{% endraw %} for the battery sensors. The sensors are then unavailable while the power station is unreachable. Without this, the energy sensors count that time as 0 W.
-4. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-5. Under **Electricity grid**, select **Add grid connection**. Set **Type of power measurement** to **Two sensors**, select the grid import and export sensors, and select **Save**. Then select **Create** to create the energy sensors.
-6. Under **Home battery storage**, select **Add battery system**. Under **What does your battery measure?**, select **Only total in and out**. Set **Type of power measurement** to **Two sensors**, select the battery discharging and charging sensors, and select **Save**. Then select **Create** to create the energy sensors.
+1. 转到 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}，然后选择 **创建辅助元素** > **模板** > **传感器**。
+2. 为下面的每个模板创建一个传感器。将单位设置为 **W**，设备类别设置为 **功率**，状态类别设置为 **测量**。将实体 ID 替换为你的电站的实体 ID。
+   - 电网取电：{% raw %}`{{ max(states('sensor.e3_dc_s10_x_grid_power') | float(0), 0) }}`{% endraw %}
+   - 电网馈电：{% raw %}`{{ max(-(states('sensor.e3_dc_s10_x_grid_power') | float(0)), 0) }}`{% endraw %}
+   - 电池充电：{% raw %}`{{ max(-(states('sensor.e3_dc_s10_x_battery_power') | float(0)), 0) }}`{% endraw %}
+   - 电池放电：{% raw %}`{{ max(states('sensor.e3_dc_s10_x_battery_power') | float(0), 0) }}`{% endraw %}
+3. 在每个表单中，在 **附加选项** 下，将电网传感器的 **可用性** 设置为 {% raw %}`{{ has_value('sensor.e3_dc_s10_x_grid_power') }}`{% endraw %}，或将电池传感器的 **可用性** 设置为 {% raw %}`{{ has_value('sensor.e3_dc_s10_x_battery_power') }}`{% endraw %}。这样，当电站无法访问时，这些传感器将不可用。否则，电能传感器会将那段时间计为 0 W。
+4. 转到 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}。
+5. 在 **电网** 下，选择 **添加电网连接**。将 **功率测量类型** 设置为 **两个传感器**，选择电网取电和馈电传感器，然后选择 **保存**。然后选择 **创建** 以创建电能传感器。
+6. 在 **家庭电池储能** 下，选择 **添加电池系统**。在 **你的电池测量什么？** 下，选择 **仅总输入和输出**。将 **功率测量类型** 设置为 **两个传感器**，选择电池放电和充电传感器，然后选择 **保存**。然后选择 **创建** 以创建电能传感器。
 
-## Known limitations
+## 已知限制
 
 - 该集成只从电站读取数据。它无法更改电站的设置，也无法控制电池。
 - 电站不报告电能计数器。要跟踪电能，例如在能源仪表盘中，请基于功率传感器创建一个 [Integral](/home-assistant/integrations/integration/) 辅助元素。
@@ -149,9 +148,9 @@ The power station reports power, but no energy totals. The **Energy** dashboard 
 
 {% details "Setup reports that the device is not an E3/DC power station" %}
 
-### 症状：“设备已应答，但它不是处于 E3/DC 协议模式的 E3/DC 电站”
+### 症状："设备已应答，但它不是处于 E3/DC 协议模式的 E3/DC 电站"
 
-添加集成时，表单会显示此错误。已设置的集成会停止，并显示“设备不是处于 E3/DC 协议模式的 E3/DC 电站”。
+添加集成时，表单会显示此错误。已设置的集成会停止，并显示"设备不是处于 E3/DC 协议模式的 E3/DC 电站"。
 
 #### 描述
 
@@ -167,7 +166,7 @@ The power station reports power, but no energy totals. The **Energy** dashboard 
 
 {% details "Setup fails to connect" %}
 
-### 症状：“连接失败”
+### 症状："连接失败"
 
 添加集成时，表单会显示此错误。已设置的集成会持续重试，并且其传感器不可用。
 
@@ -185,7 +184,7 @@ Home Assistant 在输入的主机和端口上未收到电站的应答。
 
 {% details "Setup reports a different serial number" %}
 
-### 症状：“此地址上的设备序列号为 …，而不是 …”
+### 症状："此地址上的设备序列号为 …，而不是 …"
 
 之前正常工作的集成会因该错误而停止。
 

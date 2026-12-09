@@ -3,7 +3,6 @@ description: 有关如何在 Home Assistant 中集成 Foreca 天气预报的说�
 ha_release: '2026.11'
 ha_domain: foreca
 ---
-
 **Foreca** {% term integration %} 使用 [Foreca Weather API](https://business.foreca.com/weather-api) 为全球任意地点提供天气预报。[Foreca](https://business.foreca.com) 是一家独立的天气公司，自 1996 年以来一直为消费者和企业服务提供天气预报。
 
 您可以使用 [Foreca Weather API Freemium](https://business.foreca.com/weather-api/free-weather-api) 订阅免费使用此集成，该订阅严格限于非商业用途。它也适用于 [Foreca 的高级套餐](https://business.foreca.com/weather-api/pricing)，这些套餐允许商业用途，并提供更高的请求限额和更多天气产品。
@@ -18,9 +17,9 @@ ha_domain: foreca
 
 您需要任一订阅提供的 Foreca Weather API 密钥。
 
-1. On the [Foreca Weather API pricing page](https://business.foreca.com/weather-api/pricing#freemium), select **Subscribe** under the subscription that suits you. **Freemium** covers everything this integration does.
-2. Create your account and verify your email address.
-3. On [developer.foreca.com](https://developer.foreca.com), go to **My API** and copy your API key.
+1. 在 [Foreca Weather API 定价页面](https://business.foreca.com/weather-api/pricing#freemium)上，在适合您的订阅下选择 **Subscribe**。**Freemium** 涵盖此集成提供的所有功能。
+2. 创建您的账户并验证您的电子邮箱地址。
+3. 在 [developer.foreca.com](https://developer.foreca.com) 上，前往 **My API** 并复制您的 API 密钥。
 
 {% include integrations/config_flow.md %}
 

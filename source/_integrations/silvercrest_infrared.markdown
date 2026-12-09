@@ -15,10 +15,9 @@ ha_platforms:
   - event
 ha_quality_scale: bronze
 ---
+**SilverCrest 红外** {% term integration %} 让你可以使用之前在 Home Assistant 中配置的任何红外发射器来控制 SilverCrest 红外设备。配合红外接收器，你还可以使用设备的遥控器来触发自动化。[SilverCrest](https://my-silvercrest.com) 是 Lidl 旗下家用电器和消费电子产品的品牌。产品范围包括厨房电器、电子产品以及智能家居设备。
 
-The **SilverCrest Infrared** {% term integration %} lets you control SilverCrest infrared devices with any infrared emitter previously configured in Home Assistant. With an infrared receiver, you can also use the device's remote to trigger automations. [SilverCrest](https://my-silvercrest.com) is a Lidl brand for household appliances and consumer electronics. The product range includes kitchen appliances, electronics, and smart home devices.
-
-由于该集成通过红外通信，它以单向、“发送即忘”的方式工作：命令会发送到设备，但没有反馈通道来确认其当前状态。因此，该集成使用假定状态（assumed state）。
+由于该集成通过红外通信，它以单向、"发送即忘"的方式工作：命令会发送到设备，但没有反馈通道来确认其当前状态。因此，该集成使用假定状态（assumed state）。
 
 ## 集成的使用方式
 

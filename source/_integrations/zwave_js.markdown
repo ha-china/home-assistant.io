@@ -11,7 +11,6 @@ related:
   - docs: /docs/z-wave/controllers/
     title: 其他 Z-Wave 适配器
 ---
-
 **Z-Wave** {% term integration %} 允许您通过 [Z-Wave JS](https://zwave-js.github.io/node-zwave-js/#/) 驱动程序从 Home Assistant 控制 Z-Wave 网络。
 
 本页面介绍 **Z-Wave** 集成。要了解更多关于 Z-Wave 的信息，请参阅 [Z-Wave](/home-assistant/connectivity/z-wave/)。
@@ -449,18 +448,18 @@ Z-Wave 集成提供了几个特殊实体，其中一些可用于每个 Z-Wave �
 
 ## 仅在 UI 中可用的功能
 
-## Child devices
+## 子设备
 
-Some Z-Wave devices with several channels, such as a double wall switch or a power strip, are added with [child devices](/docs/configuration/customizing-entities/#parent-and-child-devices) for their channels.
-This happens when the device configuration in Z-Wave JS describes the channels of the device.
-Depending on that description, each channel gets its own child device, or channels that belong together share one child device, such as the channels of one clamp of an energy meter.
-Not every device with several channels gets child devices. If yours doesn't, all its channels' entities stay on the main device.
+一些具有多个通道的 Z-Wave 设备，例如双联墙壁开关或电源插排，会为其通道添加[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)。
+当 Z-Wave JS 中的设备配置描述了设备的通道时，就会出现这种情况。
+根据该描述，每个通道会获得自己的子设备，或者属于同一组的通道共享一个子设备，例如电能表一个钳位的通道。
+并非每个具有多个通道的设备都会获得子设备。如果您的设备没有，其所有通道的实体都会保留在主设备上。
 
-Home Assistant shows the entities of a child device with the name of the parent device in front.
-To tell the channels apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device), for example to `Lamp`, or [assign it its own area](/docs/organizing/areas/#to-assign-a-device-to-an-area).
-When a child device has its own area, Home Assistant leaves out the name of the parent device.
+Home Assistant 会在子设备的实体名称前显示父设备的名称。
+为了区分各个通道，您可以[重命名子设备](/docs/configuration/customizing-entities/#renaming-a-device)，例如重命名为 `Lamp`，或者[为其分配自己的区域](/docs/organizing/areas/#to-assign-a-device-to-an-area)。
+当子设备拥有自己的区域时，Home Assistant 会省略父设备的名称。
 
-## Features only available from the UI
+## 仅在 UI 中可用的功能
 
 所有这些功能都可以在 Z-Wave 集成配置面板或 Z-Wave 设备的设备面板中访问。
 
@@ -496,7 +495,6 @@ When a child device has its own area, Home Assistant leaves out the name of the 
 - **服务器 URL**：Home Assistant 用于连接到您的 Z-Wave JS 服务器的 WebSocket URL，例如 `ws://homeassistant.local:3000`。当您需要验证或重新配置 Home Assistant 与 Z-Wave JS 服务器之间的连接时，这会很有用。
 
 ### 集成菜单
-
 某些功能可以从集成本身的菜单中访问。由于它们并非 Z-Wave 特有，此处不再详细描述。
 ![Z-Wave 集成配置面板](/home-assistant/images/integrations/z-wave/z-wave-integration-menu.png)
 
@@ -527,7 +525,6 @@ When a child device has its own area, Home Assistant leaves out the name of the 
 有关通知事件数据的说明，请查看 [Z-Wave JS 通知事件文档](https://zwave-js.github.io/node-zwave-js/#/api/node?id=quotnotificationquot)。这些事件以 `zwave_js_notification` 事件类型触发。
 
 通知事件数据可用于触发自动化，既可以在自动化 UI 中，也可以在 YAML 中通过事件平台使用。通过在[工具](/home-assistant/docs/tools/dev-tools/#listening-to-events)中订阅 zwave_js_notification 事件来查看事件的详细信息。
-
 ```yaml
 # Fires whenever the lock is unlocked by the keypad.
 triggers:
@@ -537,11 +534,9 @@ triggers:
       node_id: 14
       event_label: "Keypad unlock operation"
 ```
-
 #### 通知命令类（Notification Command Class）
 
 这些是使用通知命令类的设备触发的通知事件。下面示例中的 `parameters` 属性是可选的，当包含该属性时，属性中的键会因事件而异。
-
 ```json
 {
     "domain": "zwave_js",
@@ -558,13 +553,11 @@ triggers:
     "parameters": {"userId": 1}
 }
 ```
-
 #### 多级开关命令类（Multilevel Switch Command Class）
 
 这些是使用多级开关命令类的设备触发的通知事件。其中包括开始级别变化和停止级别变化的事件。这些事件通常用于像 Aeotec Nano Dimmer 这样带有外部开关的设备，以响应长按按钮。
 
 ##### 开始级别变化
-
 ```json
 {
     "domain": "zwave_js",
@@ -579,9 +572,7 @@ triggers:
     "direction": "up"
 },
 ```
-
 ##### 停止级别变化
-
 ```json
 {
     "domain": "zwave_js",
@@ -596,11 +587,9 @@ triggers:
     "direction": null
 },
 ```
-
 #### 入口控制命令类（Entry Control Command Class）
 
 这些是使用入口控制命令类的设备触发的通知事件。
-
 ```json
 {
     "domain": "zwave_js",
@@ -617,13 +606,11 @@ triggers:
     "event_data": "555"
 }
 ```
-
 ### 场景事件（Value Notification）
 
 值通知用于无状态值，例如 `Central Scenes` 和 `Scene Activation`。这些事件以 `zwave_js_value_notification` 事件类型触发。
 
 值通知示例：
-
 ```json
 {
     "domain": "zwave_js",
@@ -642,7 +629,6 @@ triggers:
     "value_raw": 0
 }
 ```
-
 ### 值更新事件
 
 由于某些设备不遵循 Z-Wave 规范，存在设备发送了值更新但 Home Assistant 中未检测到状态变化的情况。为弥补这一差距，可以监听 `zwave_js_value_updated` 事件，以捕获受影响实体接收到的任何值更新。此事件**按设备和按实体域启用**，并且这些实体的 `assumed_state` 将被设置为 `true`。此更改会影响这些实体的 UI 外观；如果您希望 UI 与未将 `assumed_state` 设置为 `true` 的同类型其他实体一致，可以通过[实体自定义](/home-assistant/integrations/homeassistant/#assumed_state)覆盖该设置。
@@ -654,7 +640,6 @@ triggers:
 | Vision Security | ZL7432 In Wall Dual Relay Switch | `switch`      |
 
 值更新示例：
-
 ```json
 {
     "node_id": 4,
@@ -672,9 +657,7 @@ triggers:
     "value_raw": 0
 }
 ```
-
 当需要获取新状态时，可以使用此事件触发值的刷新。以下是一个自动化示例：
-
 ```yaml
 triggers:
   - trigger: event
@@ -688,7 +671,6 @@ actions:
         - switch.in_wall_dual_relay_switch_2
         - switch.in_wall_dual_relay_switch_3
 ```
-
 <a id="automations"></a>
 <a id="zwave_jsvalue_updated"></a>
 <a id="zwave_jsvalue_updated-trigger"></a>
@@ -809,9 +791,9 @@ _许多_已报告的问题都是由系统 USB 端口引起的射频干扰造成�
 1. 检查硬件：
    - 确保适配器已通电。
    - 确保您使用的线缆支持数据传输，而不仅是供电。
-2. 前往 **{% my integrations title="Settings > Devices & services" %}**。
+2. 前往 {% my integrations title="Settings > Devices & services" %}。
 3. 在右下角，选择
-  **{% my config_flow_start icon domain="zwave_js" %}** 按钮，然后选择 **Z-Wave**。
+  {% my config_flow_start icon domain="zwave_js" %} 按钮，然后选择 **Z-Wave**。
 4. 按照屏幕上的说明完成设置。
 5. 如果仍未被发现，请[检查是否存在干扰](#im-having-a-problem-what-to-do-first)。
 
@@ -904,12 +886,10 @@ Z-Wave 不会定期自动轮询设备。轮询很快会导致网络拥塞，因�
 ## 通过 Z-Wave 进行识别
 
 其他 Z-Wave 设备可以通过发送以下 `Indicator Set` Z-Wave 命令（所有字节均为十六进制）来指示 Home Assistant 实例识别自身：
-
 ```txt
 87010003500308500403500506
             ~~    ~~    ~~
 ```
-
 带有 `~` 下划线的字节也可以是任何其他值。
 
 收到此类命令时，Home Assistant 将在其侧边栏中显示一条通知，说明是哪个节点发送了该命令。
