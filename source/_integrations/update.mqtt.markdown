@@ -41,7 +41,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_topic:
@@ -54,7 +54,7 @@ availability_mode:
    type: string
    default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 command_topic:
@@ -67,7 +67,7 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 device_class:
-  description: 更新的[设备类别（device class）](/integrations/update/#device-class)。`device_class` 可以为 `null`。
+  description: 更新的[设备类别（device class）](/home-assistant/integrations/update/#device-class)。`device_class` 可以为 `null`。
   required: false
   type: device_class
 display_precision:
@@ -76,7 +76,7 @@ display_precision:
   type: integer
   default: 0
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，你无法在自动化或仪表盘中使用它。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，你无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
@@ -94,11 +94,11 @@ entity_picture:
   required: false
   type: string
 icon:
-  description: "实体的[图标](/integrations/homeassistant/#icon)。"
+  description: "实体的[图标](/home-assistant/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上收到的消息中提取 JSON 字典。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上收到的消息中提取 JSON 字典。"
   required: false
   type: template
 json_attributes_topic:
@@ -106,7 +106,7 @@ json_attributes_topic:
   required: false
   type: string
 latest_version_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取最新版本值。如果所有更新状态值都可以从单个 JSON 载荷中提取，请使用带有 `value_template` 的 `state_topic`。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取最新版本值。如果所有更新状态值都可以从单个 JSON 载荷中提取，请使用带有 `value_template` 的 `state_topic`。"
   required: false
   type: template
 latest_version_topic:
@@ -143,7 +143,7 @@ payload_install:
   required: false
   type: string
 platform:
-  description: 必须为 `update`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  description: 必须为 `update`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
@@ -177,7 +177,7 @@ unique_id:
   required: false
   type: string
 value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 `installed_version` 状态值，或将从 `state_topic` 接收的载荷渲染为有效的 JSON 载荷。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取 `installed_version` 状态值，或将从 `state_topic` 接收的载荷渲染为有效的 JSON 载荷。"
   required: false
   type: template
 visible_by_default:

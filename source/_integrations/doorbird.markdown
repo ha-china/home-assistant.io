@@ -102,7 +102,7 @@ Home Assistant 目前支持以下设备类型：
 
 `doorbird` 摄像头平台为来自 DoorBird 设备的实时视频提供一个实体。
 
-支持该功能的型号（例如 D11x 系列）还提供 1080p 的实时视频。这可作为单独的 **Live 1080p** 摄像头实体使用，该实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+支持该功能的型号（例如 D11x 系列）还提供 1080p 的实时视频。这可作为单独的 **Live 1080p** 摄像头实体使用，该实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 最后一次门铃响铃和最后一次运动的静态图像可作为[图像](#image)实体使用。
 

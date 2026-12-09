@@ -5,7 +5,7 @@ domain: foreca
 description: "以 3 小时为间隔获取未来 14 天的 Foreca 预报。"
 ---
 
-**获取 3 小时预报**动作以 3 小时为间隔返回未来 14 天的 Foreca 预报，作为[响应数据](/docs/automation/action/#action-response-data)。[`weather.get_forecasts`](/actions/weather.get_forecasts/) 的逐小时预报仅覆盖 7 天，其每日预报每天只有一条数据。使用此动作可以按一天中的时段进行更远期的规划，例如两周后的周末旅行。
+**获取 3 小时预报**动作以 3 小时为间隔返回未来 14 天的 Foreca 预报，作为[响应数据](/home-assistant/docs/automation/action/#action-response-data)。[`weather.get_forecasts`](/home-assistant/actions/weather.get_forecasts/) 的逐小时预报仅覆盖 7 天，其每日预报每天只有一条数据。使用此动作可以按一天中的时段进行更远期的规划，例如两周后的周末旅行。
 
 {% include actions/ui_header.md %}
 
@@ -44,7 +44,7 @@ action: |
 
 ## 响应数据
 
-此动作返回每个目标天气实体的预报，以其实体 ID 作为键。对于每个实体，响应包含一个 `forecast` 字段，其中是一个包含 112 条数据的列表，对应未来 14 天中每 3 小时的一条数据。数值使用该天气实体的单位。每条数据包含 [`weather.get_forecasts`](/actions/weather.get_forecasts/#response-data) 的逐小时数据字段以及 [`foreca.get_forecasts_extra`](/actions/foreca.get_forecasts_extra/) 的字段。`precipitation` 和 `snow_accumulation` 是以 `datetime` 结束的 3 小时内的总量。
+此动作返回每个目标天气实体的预报，以其实体 ID 作为键。对于每个实体，响应包含一个 `forecast` 字段，其中是一个包含 112 条数据的列表，对应未来 14 天中每 3 小时的一条数据。数值使用该天气实体的单位。每条数据包含 [`weather.get_forecasts`](/home-assistant/actions/weather.get_forecasts/#response-data) 的逐小时数据字段以及 [`foreca.get_forecasts_extra`](/home-assistant/actions/foreca.get_forecasts_extra/) 的字段。`precipitation` 和 `snow_accumulation` 是以 `datetime` 结束的 3 小时内的总量。
 
 一个精简的响应示例如下：
 

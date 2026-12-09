@@ -25,7 +25,7 @@ Home Assistant Link 可让你快速将本地 Home Assistant 与各种云服务�
 
 ## 配置
 
-此 {% term integration %} 默认已启用，除非你已禁用或从配置中移除 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何手动启用此集成：
+此 {% term integration %} 默认已启用，除非你已禁用或从配置中移除 [`default_config:`](/home-assistant/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何手动启用此集成：
 
 ```yaml
 # Example configuration.yaml entry to enable the Home Assistant Link integration

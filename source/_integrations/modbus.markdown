@@ -11,7 +11,7 @@ related:
 
 **Modbus** {% term integration %} 集成将 Home Assistant 连接到具有 Modbus 接口的设备。许多针对这些设备的集成都会使用 Modbus 集成进行连接，因此您通常无需自行设置。
 
-本页面介绍 **Modbus** 集成。要了解更多关于 Modbus 的信息，请参阅 [Modbus](/connectivity/modbus/)。
+本页面介绍 **Modbus** 集成。要了解更多关于 Modbus 的信息，请参阅 [Modbus](/home-assistant/connectivity/modbus/)。
 
 如果没有集成支持您的设备，您仍然可以通过在 YAML 中手动配置 Modbus 寄存器来获取其数据。具体步骤请参阅[在 YAML 中设置 Modbus 集线器](#setting-up-a-modbus-hub-in-yaml)。
 
@@ -28,8 +28,8 @@ related:
 - Home Assistant 可以通过以下方式之一访问设备的 Modbus 接口：
   - 通过网络（Modbus TCP 或 Modbus UDP）：设备，或转换为 Modbus TCP 或 UDP 的 Modbus 网关，位于您的网络中。
   - 通过串行连接（Modbus RTU）：设备的 RS-485 线缆连接到以下设备之一，但不能连接到 ESPHome 串行代理：
-    - 连接到您的 Home Assistant 系统的 [USB 转 RS-485 适配器](/connectivity/serial/#usb-to-serial-adapter)。
-    - 您网络中的[串行设备服务器](/connectivity/serial/#serial-device-server)。
+    - 连接到您的 Home Assistant 系统的 [USB 转 RS-485 适配器](/home-assistant/connectivity/serial/#usb-to-serial-adapter)。
+    - 您网络中的[串行设备服务器](/home-assistant/connectivity/serial/#serial-device-server)。
 
 1. 如有需要，请打开设备的 Modbus 接口。
 2. 在您的 {% term "`configuration.yaml`" %} 文件中，为与设备的连接添加一个 Modbus 集线器。
@@ -40,7 +40,7 @@ related:
 4. 重启 Home Assistant。
    - 结果：您设备的实体将出现在 Home Assistant 中。
 5. 可选：要检查连接，请前往 {% my config_modbus title="**Settings** > **Connectivity** > **Modbus**" %}。
-   - 详情请参阅[查看您的 Modbus 连接](/connectivity/modbus/#viewing-your-modbus-connections)。
+   - 详情请参阅[查看您的 Modbus 连接](/home-assistant/connectivity/modbus/#viewing-your-modbus-connections)。
 
 ## Modbus YAML 参考
 
@@ -48,7 +48,7 @@ related:
 
 ### YAML 中使用的 Modbus 术语
 
-在 YAML 中设置 Modbus 集线器时，您还需要以下术语。有关一般术语（如 Modbus 网关或单元 ID），请参阅 [Modbus 术语](/connectivity/modbus/#modbus-terminology)。
+在 YAML 中设置 Modbus 集线器时，您还需要以下术语。有关一般术语（如 Modbus 网关或单元 ID），请参阅 [Modbus 术语](/home-assistant/connectivity/modbus/#modbus-terminology)。
 
 #### Modbus 集线器
 
@@ -58,10 +58,10 @@ related:
 
 Modbus 集线器的 `type` 设置 Home Assistant 访问设备的方式：
 
-- `tcp`：[Modbus TCP](/connectivity/modbus/#modbus-tcp)，用于具有网络接口的设备，或用于进行转换的 [Modbus 网关](/connectivity/modbus/#modbus-gateway)。
-- `rtuovertcp`：[Modbus RTU over TCP](/connectivity/modbus/#modbus-rtu-over-tcp)，用于[串行设备服务器](/connectivity/modbus/#serial-device-server)，或用于透明模式的 Modbus 网关。
+- `tcp`：[Modbus TCP](/home-assistant/connectivity/modbus/#modbus-tcp)，用于具有网络接口的设备，或用于进行转换的 [Modbus 网关](/home-assistant/connectivity/modbus/#modbus-gateway)。
+- `rtuovertcp`：[Modbus RTU over TCP](/home-assistant/connectivity/modbus/#modbus-rtu-over-tcp)，用于[串行设备服务器](/home-assistant/connectivity/modbus/#serial-device-server)，或用于透明模式的 Modbus 网关。
 - `udp`：[Modbus UDP](#modbus-udp)。
-- `serial`：[Modbus RTU](/connectivity/modbus/#modbus-rtu) 或 [Modbus ASCII](#modbus-ascii)，通过串行端口，例如 [USB 转 RS-485 适配器](/connectivity/modbus/#usb-to-rs-485-adapter)。
+- `serial`：[Modbus RTU](/home-assistant/connectivity/modbus/#modbus-rtu) 或 [Modbus ASCII](#modbus-ascii)，通过串行端口，例如 [USB 转 RS-485 适配器](/home-assistant/connectivity/modbus/#usb-to-rs-485-adapter)。
 
 #### Modbus <abbr title="American Standard Code for Information Interchange">ASCII</abbr>
 
@@ -73,7 +73,7 @@ Modbus 集线器的 `type` 设置 Home Assistant 访问设备的方式：
 
 #### 设备地址
 
-设备的[单元 ID](/connectivity/modbus/#unit-id)，通过每个实体上的 `device_address` 设置。大多数设备使用 `1`。较旧的配置使用 `slave`，其作用相同。
+设备的[单元 ID](/home-assistant/connectivity/modbus/#unit-id)，通过每个实体上的 `device_address` 设置。大多数设备使用 `1`。较旧的配置使用 `slave`，其作用相同。
 
 #### 寄存器
 
@@ -516,7 +516,7 @@ binary_sensors:
   type: map
   keys:
     device_class:
-      description: "用于 UI 的[类型/类别](/integrations/binary_sensor/#device-class)。"
+      description: "用于 UI 的[类型/类别](/home-assistant/integrations/binary_sensor/#device-class)。"
       required: false
       type: string
     input_type:
@@ -1025,7 +1025,7 @@ covers:
   type: map
   keys:
     device_class:
-      description: "卷帘的[类型/类别](/integrations/cover/#device-class)，用于设置前端的图标。"
+      description: "卷帘的[类型/类别](/home-assistant/integrations/cover/#device-class)，用于设置前端的图标。"
       required: false
       type: device_class
       default: None
@@ -1500,7 +1500,7 @@ sensors:
         uint64:
           description: "64 位无符号整数（4 个寄存器保存 1 个值）。"
     device_class:
-      description: "传感器的[类型/类别](/integrations/sensor/#device-class)，用于设置前端的图标。"
+      description: "传感器的[类型/类别](/home-assistant/integrations/sensor/#device-class)，用于设置前端的图标。"
       required: false
       type: device_class
       default: None
@@ -1554,7 +1554,7 @@ sensors:
       required: false
       type: integer
     state_class:
-      description: "传感器的 [state_class](/integrations/sensor/#state-class)。"
+      description: "传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。"
       required: false
       type: string
     structure:
@@ -1577,7 +1577,7 @@ sensors:
         word_byte:
           description: "交换字 ABCD -> DCBA，**对数据类型 `int16`、`uint16` 无效**"
     unit_of_measurement:
-      description: "附加到值的单位。设置 `device_class` 时，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。"
+      description: "附加到值的单位。设置 `device_class` 时，单位必须是[该设备类别所列单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。"
       required: false
       type: string
     unique_id:

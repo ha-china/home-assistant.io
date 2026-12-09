@@ -23,7 +23,7 @@ Type:
 
 在兼容的情况下，**更改开关的设备类型**会显示在实体属性中。实体列表可以在 **{% my entities title="Settings > Devices & services > Entities" %}** 中找到。
 
-![实体属性示例](/images/integrations/switch_as_x/Entities_Properties.png)
+![实体属性示例](/home-assistant/images/integrations/switch_as_x/Entities_Properties.png)
 
 ## 新实体的名称
 
@@ -36,4 +36,4 @@ Type:
 - 将设备重命名为开关所控制的设备，例如 _Lamp XYZ_，并为实体取一个只补充缺失部分的名称，或者不命名。
 - 保留设备名称，并为实体取一个简短的名称来描述所连接的设备，例如 _Lamp_。这样它将显示为 _Plug lamp XYZ Lamp_。
 
-有关名称构建方式的更多信息，请参阅[实体和卡片命名](/dashboards/naming/#default-name)。
+有关名称构建方式的更多信息，请参阅[实体和卡片命名](/home-assistant/dashboards/naming/#default-name)。

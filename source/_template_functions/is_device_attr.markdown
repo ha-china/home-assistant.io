@@ -16,7 +16,7 @@ related_functions:
   - device_entities
 ---
 
-`is_device_attr` 模板函数用于检查 {% term device %} 的特定属性是否与给定的值匹配。它返回 `true` 或 `false`。这是设备层面的 [`is_state_attr`](/template-functions/is_state_attr/) 等价函数，使用的是设备注册表而不是实体状态。
+`is_device_attr` 模板函数用于检查 {% term device %} 的特定属性是否与给定的值匹配。它返回 `true` 或 `false`。这是设备层面的 [`is_state_attr`](/home-assistant/template-functions/is_state_attr/) 等价函数，使用的是设备注册表而不是实体状态。
 
 当你希望根据设备属性在 {% term automations %} 或 {% term templates %} 中做出决策时，这个函数非常有用。例如，你可以检查某个设备是否由特定制造商生产、运行的是否是某个特定的固件版本，或者是否属于某个特定型号。你可以用它根据硬件厂商应用不同的逻辑，或者在设备更新后其软件版本与预期值不匹配时触发警报。
 
@@ -102,7 +102,7 @@ automation: |
 
 ### 检查某个区域内各设备的固件版本
 
-结合 [`area_devices`](/template-functions/area_devices/) 找出某个区域内运行特定固件版本的设备。
+结合 [`area_devices`](/home-assistant/template-functions/area_devices/) 找出某个区域内运行特定固件版本的设备。
 
 {% example %}
 template: |

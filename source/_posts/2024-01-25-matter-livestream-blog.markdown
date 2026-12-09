@@ -11,7 +11,7 @@ og_image: /images/blog/2024-01-matter/matter.png
 ---
 在两周前的 State of Matter 直播中，我们解释了什么是 Matter、它与 Thread 的关系，以及如何将它与您可能已经熟悉的现有协议（如 Zigbee 或 Z-Wave）进行比较。
 
-在这篇博文中，我们为您提炼了直播的精华内容。我们还在相关部分链接到了我们更新的 [Matter](/integrations/matter/) 和 [Thread](/integrations/thread/) 文档。
+在这篇博文中，我们为您提炼了直播的精华内容。我们还在相关部分链接到了我们更新的 [Matter](/home-assistant/integrations/matter/) 和 [Thread](/home-assistant/integrations/thread/) 文档。
 
 您可以在这里观看完整的直播：
 
@@ -25,9 +25,9 @@ og_image: /images/blog/2024-01-matter/matter.png
 
 <lite-youtube videoid="rEugjMk-4II" videoStartAt="213" videotitle="State of Matter"></lite-youtube>
 
-我们相信 Matter：它是开源的，最重要的是，它默认完全本地化。Matter 将使我们能够通过一个标准化的协议控制各种设备，从灯具、扫地机器人到电视，以及许多其他 IP 连接设备。这是朝着更可持续、更省心的智能家居产品迈出的一大步。因此，Nabu Casa 使用从 Home Assistant Link（前身为 Home Assistant Cloud）订阅者那里获得的收入（谢谢大家！）来雇佣致力于实现 Matter 的开发者。我们甚至以参与成员的身份加入了连接标准联盟（CSA）——Matter 标准背后的组织——以便在标准制定过程中占据前排位置，并捍卫[开放之家价值观](/blog/2021/12/23/the-open-home/)。
+我们相信 Matter：它是开源的，最重要的是，它默认完全本地化。Matter 将使我们能够通过一个标准化的协议控制各种设备，从灯具、扫地机器人到电视，以及许多其他 IP 连接设备。这是朝着更可持续、更省心的智能家居产品迈出的一大步。因此，Nabu Casa 使用从 Home Assistant Link（前身为 Home Assistant Cloud）订阅者那里获得的收入（谢谢大家！）来雇佣致力于实现 Matter 的开发者。我们甚至以参与成员的身份加入了连接标准联盟（CSA）——Matter 标准背后的组织——以便在标准制定过程中占据前排位置，并捍卫[开放之家价值观](/home-assistant/blog/2021/12/23/the-open-home/)。
 
-Matter 一年前才刚刚推出，而像 Zigbee 这样的标准已有二十年的历史，因此在设定期望时考虑到这一点很重要。如果您已经在现有的本地标准（如 Zigbee 或 Z-Wave）上投入了大量资金，那么在现阶段，Matter 可能不是您的最佳选择。我们认为没有理由把这些现有的智能家居设备扔掉，尤其是当它们仍然运行良好时——毕竟，可持续性是我们的[开放之家价值观](/blog/2021/12/23/the-open-home/)之一。但如果您是智能家居领域的新手，正在寻找采用本地、无云标准、即使多年后仍能正常工作的设备，那么请关注 Matter。该标准正在快速发展，每年有两次重大更新，发布新的设备类型以及对现有设备的增强功能。
+Matter 一年前才刚刚推出，而像 Zigbee 这样的标准已有二十年的历史，因此在设定期望时考虑到这一点很重要。如果您已经在现有的本地标准（如 Zigbee 或 Z-Wave）上投入了大量资金，那么在现阶段，Matter 可能不是您的最佳选择。我们认为没有理由把这些现有的智能家居设备扔掉，尤其是当它们仍然运行良好时——毕竟，可持续性是我们的[开放之家价值观](/home-assistant/blog/2021/12/23/the-open-home/)之一。但如果您是智能家居领域的新手，正在寻找采用本地、无云标准、即使多年后仍能正常工作的设备，那么请关注 Matter。该标准正在快速发展，每年有两次重大更新，发布新的设备类型以及对现有设备的增强功能。
 
 在这第一年之后，目前 Matter 设备的选择仍然有些有限，但许多公司一直在利用这段时间进行开发，我们预计很快会有更多设备发布。每个月都有越来越多的公司[加入 CSA](https://csa-iot.org/members/) 并采用该标准。我们认为 Matter 将会长期存在，并将被广泛采用。
 
@@ -35,9 +35,9 @@ Matter 一年前才刚刚推出，而像 Zigbee 这样的标准已有二十年�
 
 <lite-youtube videoid="rEugjMk-4II" videoStartAt="525" videotitle="State of Matter"></lite-youtube>
 
-要真正理解我们所说的 Matter 是什么，我们建议您阅读我们[更新的 Matter 文档](/integrations/matter/)，或观看直播中的这一章节。
+要真正理解我们所说的 Matter 是什么，我们建议您阅读我们[更新的 Matter 文档](/home-assistant/integrations/matter/)，或观看直播中的这一章节。
 
-<p><img src='/images/blog/2024-01-matter/matter-diagram.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2024-01-matter/matter-diagram.png' class='no-shadow' /></p>
 
 在这一片段中，我们的产品经理 JLo 使用您在上面看到的图表，以通俗易懂、直观的方式解释了 Matter。看完这个视频后，您就不用再为 Thread、边界路由器、桥接器或其他 Matter 术语而困惑了。
 
@@ -55,7 +55,7 @@ Matter 一年前才刚刚推出，而像 Zigbee 这样的标准已有二十年�
 
 <lite-youtube videoid="rEugjMk-4II" videoStartAt="2652" videotitle="State of Matter"></lite-youtube>
 
-如果您想在 Home Assistant 中开始使用 Matter，阅读[文档](/integrations/matter/)或观看直播中涵盖所有内容的这一章节是非常重要的。
+如果您想在 Home Assistant 中开始使用 Matter，阅读[文档](/home-assistant/integrations/matter/)或观看直播中涵盖所有内容的这一章节是非常重要的。
 
 Matter 有一些您应该了解的注意事项，而且由于我们仍处于 Beta 阶段，并非一切都像我们期望的那样完善。
 
@@ -77,12 +77,12 @@ Google Nest Hub v2、Google Nest Hub Max、Google Nest WiFi Pro
 
 ### 我们的无忧 Matter 体验建议：
 
-- 阅读 Matter 的[文档](/integrations/matter/)。
+- 阅读 Matter 的[文档](/home-assistant/integrations/matter/)。
 - 最容易上手的设备是基于 WiFi 的 Matter 设备和 Matter 桥接器。请注意，许多拥有 Matter 桥接器的品牌在 Home Assistant 中也有出色的原生集成，这些集成可能提供 Matter 标准中尚未提供的功能。
 - 您需要运行 Home Assistant Operating System。不支持其他安装类型。
 - 您需要一个标准（扁平）网络。带有 VLAN、mDNS 响应器等的企业级网络设置会打破 Matter 对网络的预期，不受支持。保持简单，它就能正常工作。
 - 在您的家用路由器和 Home Assistant Operating System 上启用 IPv6。您不需要从互联网服务提供商那里获得 IPv6，因为 Matter 设备是在本地运行的。但您确实需要确保它在您的家庭网络上已启用。
-- 如果您计划使用基于 Thread 的 Matter 设备，您需要在家中拥有一台或多台 [Thread 边界路由器](/integrations/thread/)。Home Assistant 也可以与来自 Google 或 Apple 的第三方 Thread 边界路由器配合使用，而无需将您的设备添加到它们的生态系统中。
+- 如果您计划使用基于 Thread 的 Matter 设备，您需要在家中拥有一台或多台 [Thread 边界路由器](/home-assistant/integrations/thread/)。Home Assistant 也可以与来自 Google 或 Apple 的第三方 Thread 边界路由器配合使用，而无需将您的设备添加到它们的生态系统中。
 - 始终检查设备包装，确保它带有 Matter 标志。Thread 也用于其他标准，因此包装上带有 Thread 标志的设备不一定是 Matter 设备。
 - 请注意，Matter 仍处于早期阶段，因此并非您习惯的每个高级功能目前都已在该标准中实现。
 
@@ -90,7 +90,7 @@ Google Nest Hub v2、Google Nest Hub Max、Google Nest WiFi Pro
 
 ### 支持
 
-如果您遇到问题，请加入我们的 [Discord 服务器](/join-chat/)，我们在那里有一个专门的 Matter 频道。我们的开发人员和许多经验非常丰富的社区成员都在那里活跃，帮助您解决 Matter 设置问题。只有在遇到真正的 bug 时，才请在我们的 GitHub issue 跟踪器上打开一个 issue。
+如果您遇到问题，请加入我们的 [Discord 服务器](/home-assistant/join-chat/)，我们在那里有一个专门的 Matter 频道。我们的开发人员和许多经验非常丰富的社区成员都在那里活跃，帮助您解决 Matter 设置问题。只有在遇到真正的 bug 时，才请在我们的 GitHub issue 跟踪器上打开一个 issue。
 
 ## Home Assistant 中 Matter 的未来
 
@@ -98,7 +98,7 @@ Google Nest Hub v2、Google Nest Hub Max、Google Nest WiFi Pro
 
 在不久的将来，我们将专注于改善引导和管理 Matter 设备的用户体验。尤其是向 Home Assistant 添加新的 Matter 设备应该尽可能轻松无压力。
 
-<p><img src='/images/blog/2024-01-matter/matter-roadmap.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2024-01-matter/matter-roadmap.png' class='no-shadow' /></p>
 
 这是我们目前关注的重点：
 - 将设备从 Home Assistant "共享"到另一个 Matter 控制器的功能。
@@ -134,4 +134,4 @@ Google Nest Hub v2、Google Nest Hub Max、Google Nest WiFi Pro
 
 在实现 Matter 的第一年之后，我们非常高兴技术基础已经处于良好状态。我们现在可以迈出下一步，确保整个 Matter 体验尽可能完美！感谢所有与我们一同走过这段旅程的用户，感谢他们提供了宝贵的反馈和 bug 报告，并分享了他们的经验，让我们知道如何让 Home Assistant 中的 Matter 变得更好。也感谢所有观看直播的观众，以及所有在直播前和直播期间提问的人；你们的意见帮助我们把这些直播做到最好。如果您一路读到了这里——感谢您的阅读！
 
-如果您还有更多问题，或者在 Home Assistant 中使用 Matter 时遇到问题，请加入我们的 [Discord 服务器](/join-chat/)！我们在那里有一个专门的 Matter 频道，我们的开发人员和许多经验丰富的社区成员可以为您提供帮助。
+如果您还有更多问题，或者在 Home Assistant 中使用 Matter 时遇到问题，请加入我们的 [Discord 服务器](/home-assistant/join-chat/)！我们在那里有一个专门的 Matter 频道，我们的开发人员和许多经验丰富的社区成员可以为您提供帮助。

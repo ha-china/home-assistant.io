@@ -10,9 +10,9 @@ related_actions:
 
 使用此动作从 Assist 卫星设备开始一段对话。卫星设备会播报一条消息，然后监听一个或多个语音命令。
 
-卫星设备所配置的[流水线](/voice_control/voice_remote_local_assistant/)必须使用支持对话的[对话代理](/integrations/conversation/)，例如 [OpenAI](/integrations/openai_conversation/) 或 [Google Generative AI](/integrations/google_generative_ai_conversation/)。内置的 Assist 对话代理尚不支持对话。
+卫星设备所配置的[流水线](/home-assistant/voice_control/voice_remote_local_assistant/)必须使用支持对话的[对话代理](/home-assistant/integrations/conversation/)，例如 [OpenAI](/home-assistant/integrations/openai_conversation/) 或 [Google Generative AI](/home-assistant/integrations/google_generative_ai_conversation/)。内置的 Assist 对话代理尚不支持对话。
 
-如果您提供文本，卫星设备会使用其配置的流水线中的[文本转语音](/integrations/tts/)系统将其转换为音频。
+如果您提供文本，卫星设备会使用其配置的流水线中的[文本转语音](/home-assistant/integrations/tts/)系统将其转换为音频。
 
 {% include actions/ui_header.md %}
 

@@ -9,7 +9,7 @@ related_conditions:
   - sun.is_evening_twilight
 ---
 
-**太阳正在下沉**条件在太阳下沉期间通过。这发生在太阳正午到太阳午夜之间的半天，此时太阳的高度角正在降低。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)来计算这一点。
+**太阳正在下沉**条件在太阳下沉期间通过。这发生在太阳正午到太阳午夜之间的半天，此时太阳的高度角正在降低。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)来计算这一点。
 
 使用它可以在不指定具体时间的情况下区分下午、傍晚与上午。例如，只在太阳下沉时运行某个例程，而与季节无关。
 
@@ -37,8 +37,8 @@ condition: |
 ## 了解更多
 
 - 此条件不使用目标。它检查您配置的家庭位置的太阳状态。
-- 下沉涵盖一天中整个下沉的半段，从太阳正午到太阳午夜，包括日落后的时间。它不限于白天。如果您只想要下沉的白天时段，请与[太阳已升起](/conditions/sun.is_up/)结合使用。
-- 对于一天中相反的半段，请使用[太阳正在升起](/conditions/sun.is_ascending/)。
+- 下沉涵盖一天中整个下沉的半段，从太阳正午到太阳午夜，包括日落后的时间。它不限于白天。如果您只想要下沉的白天时段，请与[太阳已升起](/home-assistant/conditions/sun.is_up/)结合使用。
+- 对于一天中相反的半段，请使用[太阳正在升起](/home-assistant/conditions/sun.is_ascending/)。
 
 {% include conditions/try_it.md %}
 

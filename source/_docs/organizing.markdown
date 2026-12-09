@@ -37,7 +37,7 @@ related:
 - 反映您家中的一个物理区域（或房间）。
 - 可以在自动化中使用：允许通过一个动作针对整组设备。例如，关闭客厅的所有灯。
 
-- 区域还可用于自动生成卡片，例如[区域卡片](/dashboards/area/)。
+- 区域还可用于自动生成卡片，例如[区域卡片](/home-assistant/dashboards/area/)。
 
 ## 楼层
 
@@ -46,7 +46,7 @@ related:
 - 可以包含多个区域。
 - 可以在自动化和脚本中作为动作的目标使用。例如，当您上床睡觉时，关闭楼下楼层的所有灯。
 
-<img class="no-shadow" src='/images/organizing/floors.png' alt='Screenshots showing areas settings page, which now also shows the areas grouped by floor.'>
+<img class="no-shadow" src='/home-assistant/images/organizing/floors.png' alt='Screenshots showing areas settings page, which now also shows the areas grouped by floor.'>
 
 ## 标签
 
@@ -54,14 +54,14 @@ related:
 - 可以在自动化和脚本中作为动作的目标使用。
 - 标签还可用于筛选表格中的数据。例如，您可以筛选设备列表，仅显示带有 `heavy energy usage` 标签的设备，或者在没有太多太阳能可用时关闭这些设备。
 
-<img class="no-shadow" src='/images/organizing/labels.png' alt='Screenshots showing the new labels assigned to automations.'>
+<img class="no-shadow" src='/home-assistant/images/organizing/labels.png' alt='Screenshots showing the new labels assigned to automations.'>
 
 ## 类别
 
 - 对表格中的项目进行分组。
 - 类别对于每个表格是唯一的。自动化页面可以拥有与场景、脚本或辅助元素设置页面不同的类别。
 
-<img class="no-shadow" src='/images/organizing/categories.png' alt='Screenshots the new categories. Automations are grouped into their categories, making it easier to get an overview or to filter them.'>
+<img class="no-shadow" src='/home-assistant/images/organizing/categories.png' alt='Screenshots the new categories. Automations are grouped into their categories, making it easier to get an overview or to filter them.'>
 
 ## Group 集成
 

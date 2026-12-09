@@ -10,7 +10,7 @@ related:
     title: Assist 的最佳实践
 ---
 
-Assist 只能看到并控制你向它公开的{% term entities %}。这样，你可以决定哪些设备可以通过语音控制。有一个例外：选择了 **Home Assistant** {% term "AI tools" %}（AI 工具）集合的{% term "conversation agent" %}（对话代理）可以访问所有实体，包括你从未公开过或已停止公开的实体。详情请参阅 [AI 工具集合](/integrations/llm/#sets-of-ai-tools)。
+Assist 只能看到并控制你向它公开的{% term entities %}。这样，你可以决定哪些设备可以通过语音控制。有一个例外：选择了 **Home Assistant** {% term "AI tools" %}（AI 工具）集合的{% term "conversation agent" %}（对话代理）可以访问所有实体，包括你从未公开过或已停止公开的实体。详情请参阅 [AI 工具集合](/home-assistant/integrations/llm/#sets-of-ai-tools)。
 
 ## 自动公开的实体
 
@@ -32,7 +32,7 @@ Home Assistant 从不自动公开其他实体。例如，锁、警报控制面�
 
 ## Alexa 和 Google Home
 
-通过 [Home Assistant Link](/integrations/cloud/)，你还可以使用 Alexa 或 Google Home 控制你的{% term entities %}。它们各自在 **语音助手** 页面上有自己的卡片，以及各自的公开设置。你向它们公开实体的方式与向{% term Assist %}公开相同。
+通过 [Home Assistant Link](/home-assistant/integrations/cloud/)，你还可以使用 Alexa 或 Google Home 控制你的{% term entities %}。它们各自在 **语音助手** 页面上有自己的卡片，以及各自的公开设置。你向它们公开实体的方式与向{% term Assist %}公开相同。
 
 要以这种方式使用 Alexa 或 Google Home，你需要满足以下条件：
 
@@ -42,7 +42,7 @@ Home Assistant 从不自动公开其他实体。例如，锁、警报控制面�
   - 对于 Google Home，需在 Google Home 应用中添加 **Home Assistant Link by Nabu Casa** 服务。步骤请参阅 Home Assistant Link 文档中的 [Google Home](https://support.nabucasa.com/hc/articles/25619376817053)。
 - 在{% my voice_assistants title="**Settings** > **Voice assistants**" %}下的卡片中，Alexa 或 Google Home 已开启。
 
-如果你在没有 Home Assistant Link 的情况下设置 Alexa 或 Google Home，则改为在{% term YAML %}中选择实体。详情请参阅 Alexa 的 [Configure filter](/integrations/alexa.smart_home/#configure-filter) 以及 [Google Home](/integrations/google_assistant/){% term integration %}（集成）。
+如果你在没有 Home Assistant Link 的情况下设置 Alexa 或 Google Home，则改为在{% term YAML %}中选择实体。详情请参阅 Alexa 的 [Configure filter](/home-assistant/integrations/alexa.smart_home/#configure-filter) 以及 [Google Home](/home-assistant/integrations/google_assistant/){% term integration %}（集成）。
 
 ## 向语音助手公开实体
 
@@ -73,12 +73,12 @@ Home Assistant 从不自动公开其他实体。例如，锁、警报控制面�
 
 ### 从实体设置中公开单个实体
 
-当你已经在处理某个{% term entity %}时，可以使用该实体的设置。例如，你刚安装了一盏新的吸顶灯，并从其{% term device %}页面打开了它。你可以直接在那里公开它，而无需前往 **公开** 选项卡。在同一个对话框中，你还可以添加[别名](/voice_control/aliases/)，即语音助手能识别的该实体的其他名称。
+当你已经在处理某个{% term entity %}时，可以使用该实体的设置。例如，你刚安装了一盏新的吸顶灯，并从其{% term device %}页面打开了它。你可以直接在那里公开它，而无需前往 **公开** 选项卡。在同一个对话框中，你还可以添加[别名](/home-assistant/voice_control/aliases/)，即语音助手能识别的该实体的其他名称。
 
 前提条件：
 
 - 一个管理员账户。
-- 该实体具有[唯一 ID](/faq/unique_id/)。没有唯一 ID 的实体没有语音助手设置。要公开它们，请使用[公开选项卡](#exposing-entities-from-the-expose-tab)。
+- 该实体具有[唯一 ID](/home-assistant/faq/unique_id/)。没有唯一 ID 的实体没有语音助手设置。要公开它们，请使用[公开选项卡](#exposing-entities-from-the-expose-tab)。
 - 对于 Alexa 或 Google Home：[Alexa 和 Google Home](#alexa-and-google-home) 中的要求。
 
 从实体设置中公开单个实体：
@@ -112,7 +112,7 @@ Home Assistant 从不自动公开其他实体。例如，锁、警报控制面�
 4. 选择实体。
 5. 选择 **取消公开**，然后在确认对话框中再次选择 **取消公开**。
    - 结果：语音助手不再能使用这些实体。
-   - 选择了 **Home Assistant** {% term "AI tools" %}集合的{% term "conversation agent" %}仍然可以访问它们。详情请参阅 [AI 工具集合](/integrations/llm/#sets-of-ai-tools)。
+   - 选择了 **Home Assistant** {% term "AI tools" %}集合的{% term "conversation agent" %}仍然可以访问它们。详情请参阅 [AI 工具集合](/home-assistant/integrations/llm/#sets-of-ai-tools)。
    - 要取消公开单个实体，你也可以在该实体的设置中关闭该语音助手，如[从实体设置中公开单个实体](#exposing-a-single-entity-from-its-settings)所述。
 
 ## 更改公开新实体设置

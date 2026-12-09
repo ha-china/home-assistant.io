@@ -37,7 +37,7 @@ Marketplace 中的所有内容均由社区而非 Home Assistant 项目制作和�
 
 Marketplace 项目发布在 GitHub 仓库中。仓库是项目在 GitHub 上的源代码位置。
 
-Marketplace 不安装应用（app）。应用作为独立的应用程序在 Home Assistant 旁边运行，您需要从{% term "Home Assistant Operating System" %}的应用商店中安装它们。有关区别，请参阅[应用与集成](/docs/apps-and-integrations/)。
+Marketplace 不安装应用（app）。应用作为独立的应用程序在 Home Assistant 旁边运行，您需要从{% term "Home Assistant Operating System" %}的应用商店中安装它们。有关区别，请参阅[应用与集成](/home-assistant/docs/apps-and-integrations/)。
 
 Marketplace 包含以下内容类型。
 
@@ -60,7 +60,7 @@ Marketplace 包含以下内容类型。
 {% note %}
 Home Assistant 通常会自动加载 Marketplace 主题。这需要在您的 `configuration.yaml` 文件中有以下一行。Home Assistant 在创建该文件时会自动添加它。
 
-如果您删除了这一行，或者您的 Home Assistant 配置是在 Home Assistant 自动添加它之前创建的，请将其添加回去。更多信息，请参阅[定义主题](/integrations/frontend/#defining-themes)：
+如果您删除了这一行，或者您的 Home Assistant 配置是在 Home Assistant 自动添加它之前创建的，请将其添加回去。更多信息，请参阅[定义主题](/home-assistant/integrations/frontend/#defining-themes)：
 
 ```yaml
 frontend:
@@ -116,7 +116,7 @@ Marketplace 打开时显示目录。要查找项目：
 
 ## 保持安装内容为最新
 
-对于每个已安装的仓库，Marketplace 会创建一个[更新实体](/integrations/update/)。当有新版本可用时，它会与 Home Assistant 更新一起显示在{% my updates title="**设置** > **更新**" %}下。在那里，您可以阅读发行说明并安装更新。您也可以使用自动化，在有人接受 Marketplace 警告后安装更新。
+对于每个已安装的仓库，Marketplace 会创建一个[更新实体](/home-assistant/integrations/update/)。当有新版本可用时，它会与 Home Assistant 更新一起显示在{% my updates title="**设置** > **更新**" %}下。在那里，您可以阅读发行说明并安装更新。您也可以使用自动化，在有人接受 Marketplace 警告后安装更新。
 
 Marketplace 每 6 小时检查一次目录中的新版本。如果它无法访问目录或 GitHub（针对您通过链接添加的仓库），受影响的更新实体将不可用，直到 Marketplace 能够再次访问它们。在此期间，已安装的内容仍可正常工作。
 

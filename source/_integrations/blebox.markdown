@@ -544,23 +544,23 @@ Password:
 
 1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}，在右下角选择 **Create automation** 按钮。
 
-   ![Automations page with Create automation button](/images/integrations/blebox/automation_create_button.png)
+   ![Automations page with Create automation button](/home-assistant/images/integrations/blebox/automation_create_button.png)
 2. 选择 **Create new automation**。
 
-   ![Create automation dialog](/images/integrations/blebox/automation_creation.png)
+   ![Create automation dialog](/home-assistant/images/integrations/blebox/automation_creation.png)
 
 3. 选择 **Webhook** 作为触发器类型。记下 webhook ID，稍后会用到。
 
-   ![New automation with webhook trigger](/images/integrations/blebox/webhook_trigger.png)
+   ![New automation with webhook trigger](/home-assistant/images/integrations/blebox/webhook_trigger.png)
 
 4. 在 webhook ID 旁边，选择 {% icon "mdi:cog" %} 齿轮图标，并确保已启用 **GET** 方法。
 
-   ![Webhook settings with GET method enabled](/images/integrations/blebox/webhook_get_method.png)
+   ![Webhook settings with GET method enabled](/home-assistant/images/integrations/blebox/webhook_get_method.png)
 
 5. 通过选择 webhook ID 旁边的复制图标，将 webhook URL 复制到剪贴板。保存以备后用。
 6. 如有需要，添加所需的条件（**And if** 部分）和动作（**Then do** 部分）。
 
-   ![Automation with action configured](/images/integrations/blebox/automation_action.png)
+   ![Automation with action configured](/home-assistant/images/integrations/blebox/automation_action.png)
 
 {% note %}
 webhook ID 稍后在第二阶段会用到，需要输入到 wBox 手机应用中。您可以选择使用更方便的文本值。但请记住，这是您网络中验证 webhook 的唯一凭据。请像对待密码一样对待此 ID。
@@ -570,14 +570,14 @@ webhook ID 稍后在第二阶段会用到，需要输入到 wBox 手机应用中
 
 1. 通过添加类型为 "send URL" 的动作来配置设备。
 
-   ![wBox app Actions screen with Add action button](/images/integrations/blebox/wbox_add_action.jpg)
+   ![wBox app Actions screen with Add action button](/home-assistant/images/integrations/blebox/wbox_add_action.jpg)
 
 2. 输入您在生成 webhook 时复制的 webhook URL。这就是该动作的 URL 地址。
 
-   ![wBox app steps: setting trigger, entering webhook URL, summary, and actions list](/images/integrations/blebox/wbox_webhook_action_steps.jpg)
+   ![wBox app steps: setting trigger, entering webhook URL, summary, and actions list](/home-assistant/images/integrations/blebox/wbox_webhook_action_steps.jpg)
 
 {% note %}
-要使此集成流程正常工作，webhook URL 的主机必须能够在设备网络中被解析并访问。如有疑问，请参阅[使用 webhook 触发器的自动化的一般文档](/triggers/webhook/)。
+要使此集成流程正常工作，webhook URL 的主机必须能够在设备网络中被解析并访问。如有疑问，请参阅[使用 webhook 触发器的自动化的一般文档](/home-assistant/triggers/webhook/)。
 {% endnote %}
 
 ### 配有 actionBox 或 Simon GO Control 中枢的遥控器
@@ -615,17 +615,17 @@ webhook ID 稍后在第二阶段会用到，需要输入到 wBox 手机应用中
 1. 按照 [BleBox 手册页面](https://blebox.eu/en/manuals/)上提供的遥控器配对说明，将遥控器与中枢配对。
 2. 在 wBox 应用中，前往中枢设置并选择 **Remote controls** 选项卡。
 
-   ![wBox app Remote controls tab showing paired remote](/images/integrations/blebox/wbox_remote_controls.jpg)
+   ![wBox app Remote controls tab showing paired remote](/home-assistant/images/integrations/blebox/wbox_remote_controls.jpg)
 
 3. 选择已配对的遥控器，然后选择 **Actions**。
 
-   ![wBox app paired remote detail with Actions option](/images/integrations/blebox/wbox_remote.jpg)
+   ![wBox app paired remote detail with Actions option](/home-assistant/images/integrations/blebox/wbox_remote.jpg)
 
 4. 编辑遥控器动作：
    - 选择遥控器按钮应模拟的触发器，例如“短按”。
    - 选择遥控器按钮应模拟的中枢输入，例如输入 1。
 
-   ![wBox app remote actions editor showing button gesture and input number](/images/integrations/blebox/wbox_remote_actions.jpg)
+   ![wBox app remote actions editor showing button gesture and input number](/home-assistant/images/integrations/blebox/wbox_remote_actions.jpg)
 
 5. 配置完成后，按下遥控器上的按钮会触发中枢，中枢会调用您在[在 Home Assistant 中生成兼容的 webhook](#generating-the-compatible-webhook-in-home-assistant) 部分中设置的 webhook URL。
 

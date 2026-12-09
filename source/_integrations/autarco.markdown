@@ -29,7 +29,7 @@ Password:
 
 ## 支持的功能
 
-Autarco 平台主要提供传感器，您可以在[能量仪表盘](/energy)中使用它们。
+Autarco 平台主要提供传感器，您可以在[能量仪表盘](/home-assistant/energy)中使用它们。
 
 ### 太阳能
 

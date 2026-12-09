@@ -80,7 +80,7 @@ limit:
 ## 温馨提示
 
 - 当您不设置数量限制时，此操作会返回三班发车信息。
-- 此操作仅适用于站点信息板。如需查询两个站点之间的连接，请改用 [Fetch connections](/actions/swiss_public_transport.fetch_connections/)。
+- 此操作仅适用于站点信息板。如需查询两个站点之间的连接，请改用 [Fetch connections](/home-assistant/actions/swiss_public_transport.fetch_connections/)。
 - 如果站点信息板设置了 **Stops at** 站点，且该站点非常繁忙，此操作返回的发车数量可能少于限制值。
 
 {% include actions/try_it.md %}

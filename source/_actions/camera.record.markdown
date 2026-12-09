@@ -80,10 +80,10 @@ lookback:
 ## 温馨提示
 
 - 目标必须是摄像头实体（entity）。
-- 必须已设置 [stream](/integrations/stream/) 集成。
+- 必须已设置 [stream](/home-assistant/integrations/stream/) 集成。
 - **Filename** 中的路径必须位于 Home Assistant 有写入权限的目录内。
 - **Duration** 和 **Lookback** 的值只是建议值。实际时长可能有所变化，但对每个摄像头保持一致，因此请根据您的需求进行调整。
-- 默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/recording.mp4` 或 `/media/recording.mp4` 这样的路径无需额外设置即可使用。若要保存到其他位置（例如 `/tmp`），请将该目录添加到 {% term "`configuration.yaml`" %} 文件中 [`homeassistant:`](/integrations/homeassistant/) 部分的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) 中。
+- 默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/home-assistant/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/recording.mp4` 或 `/media/recording.mp4` 这样的路径无需额外设置即可使用。若要保存到其他位置（例如 `/tmp`），请将该目录添加到 {% term "`configuration.yaml`" %} 文件中 [`homeassistant:`](/home-assistant/integrations/homeassistant/) 部分的 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs) 中。
 
 {% include actions/try_it.md %}
 

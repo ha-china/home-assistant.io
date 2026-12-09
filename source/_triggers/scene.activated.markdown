@@ -46,7 +46,7 @@ trigger: |
 - 此触发器在每次场景被激活时都会响应，包括连续多次激活同一场景的情况。
 - 场景没有 `on` 或 `off` 状态。它的状态是上次被激活的日期和时间。当该时间发生变化时，此触发器会响应，包括新场景的首次激活。
 - 变为 `unavailable` 或 `unknown` 不算作场景激活。
-- 如果你只需要在自动化中激活场景，请改用相关的 [**Activate scene**](/actions/scene.turn_on/) 动作。
+- 如果你只需要在自动化中激活场景，请改用相关的 [**Activate scene**](/home-assistant/actions/scene.turn_on/) 动作。
 
 {% include triggers/try_it.md %}
 

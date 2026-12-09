@@ -61,7 +61,7 @@ rooms:
 
 ## 了解更多
 
-- 每个房间名称的书写方式必须与 Shark Clean 应用中显示的完全一致。要查找 Home Assistant 能识别的名称，请查看您的 Shark 扫地机器人实体的 `Rooms` 属性，例如在[工具](/docs/tools/dev-tools/)中查看。
+- 每个房间名称的书写方式必须与 Shark Clean 应用中显示的完全一致。要查找 Home Assistant 能识别的名称，请查看您的 Shark 扫地机器人实体的 `Rooms` 属性，例如在[工具](/home-assistant/docs/tools/dev-tools/)中查看。
 - 如果您在 UI 中使用区域选择器，请将区域名称的格式设置为与扫地机器人 `Rooms` 属性中的名称一致。
 
 {% include actions/try_it.md %}

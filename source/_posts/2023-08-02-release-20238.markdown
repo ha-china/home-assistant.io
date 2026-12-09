@@ -12,17 +12,17 @@ categories:
   - Core
 og_image: /images/blog/2023-08/social.png
 ---
-<a href='/integrations/#version/2023.8'><img src='/images/blog/2023-08/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.8'><img src='/home-assistant/images/blog/2023-08/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2023.8！🎉
 
-又是一个月，又是一个精彩的 Home Assistant 版本！在[六月](/blog/2023/06/30/release-20236/)和[七月](/blog/2023/06/07/release-20236/)两个内容极其丰富的版本之后，这个版本稍微保守了一些。我们中的许多人正在享受暑假 🏖️。
+又是一个月，又是一个精彩的 Home Assistant 版本！在[六月](/home-assistant/blog/2023/06/30/release-20236/)和[七月](/home-assistant/blog/2023/06/07/release-20236/)两个内容极其丰富的版本之后，这个版本稍微保守了一些。我们中的许多人正在享受暑假 🏖️。
 
 这个版本中的几乎所有功能都绝对令人惊叹，很难选出最喜欢的一个。帮助提升用户体验的重大翻译改进、一个用于捕获遥控器等设备事件的新实体，以及全新的 Assist 功能，再次令人叹为观止！
 
-说到 Assist，你看过[语音之年 - 第三章](/blog/2023/07/20/year-of-the-voice-chapter-3/)的博客吗？或者，看看[YouTube 上的直播回放](https://www.youtube.com/watch?v=sXzItFksYFA)，其中演示了这些新功能。
+说到 Assist，你看过[语音之年 - 第三章](/home-assistant/blog/2023/07/20/year-of-the-voice-chapter-3/)的博客吗？或者，看看[YouTube 上的直播回放](https://www.youtube.com/watch?v=sXzItFksYFA)，其中演示了这些新功能。
 
-这个版本还添加了一些新的集成。最引人注目的是 [Opower](/integrations/opower)！这个集成可以从美国的许多公用事业公司获取能源使用数据。例如，它支持 [PG&E](/integrations/pge)、[ComEd](/integrations/comed)、[BGE](/integrations/bge) 等等！⚡️
+这个版本还添加了一些新的集成。最引人注目的是 [Opower](/home-assistant/integrations/opower)！这个集成可以从美国的许多公用事业公司获取能源使用数据。例如，它支持 [PG&E](/home-assistant/integrations/pge)、[ComEd](/home-assistant/integrations/comed)、[BGE](/home-assistant/integrations/bge) 等等！⚡️
 这对我们所有的美国朋友来说都是非常好的消息！
 
 享受这个版本吧！
@@ -62,7 +62,7 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 
 在这个版本中，这些服务的翻译已被添加，以大幅改善英语不是你主要语言时的体验。例如，当你使用荷兰语（如下方截图所示）时，打开灯的服务现在也会被翻译成荷兰语。
 
-<img class="no-shadow" src='/images/blog/2023-08/translated-services.png' alt='Screenshot showing the Home Assistant interface in the Dutch language, showcasing the translations for service calls.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-08/translated-services.png' alt='Screenshot showing the Home Assistant interface in the Dutch language, showcasing the translations for service calls.'>
 
 向前迈出了一大步！实现这一变更导致翻译数量大幅增加。它们翻倍了！😅
 
@@ -74,15 +74,15 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 
 如果你曾经尝试在 Home Assistant 中处理事件，你可能注意到这并不是一件容易的事。你需要知道事件名称，然后还需要知道随事件发送的数据。不知不觉中，你就会开始摆弄开发者工具来弄清楚发生了什么。
 
-为了让这一切变得更容易，我们在本版本中引入了一种新的实体类型：[事件实体](/integrations/event)。
+为了让这一切变得更容易，我们在本版本中引入了一种新的实体类型：[事件实体](/home-assistant/integrations/event)。
 
 事件实体可以捕获物理世界中的这些事件，并使它们作为实体在 Home Assistant 中可用。以这个 Hue 遥控器为例：
 
-<img class="no-shadow" src='/images/blog/2023-08/events-hue-dimmer-switch.png' alt='Screenshot showing the new event entities provided by a Philips Hue remote.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-08/events-hue-dimmer-switch.png' alt='Screenshot showing the new event entities provided by a Philips Hue remote.'>
 
 事件实体的美妙之处在于，它们可以像 Home Assistant 中的任何其他实体一样使用：它们会显示在 UI 中，可以直接在自动化编辑器中使用，并在日志簿中提供历史信息。
 
-除了 [Matter](/integrations/matter) 之外，[HomeKit 设备](/integrations/homekit_controller)、[MQTT](/integrations/mqtt)和 [Philips Hue](/integrations/hue) 也支持事件实体。我们预计很快会有更多集成支持这种新实体类型。
+除了 [Matter](/home-assistant/integrations/matter) 之外，[HomeKit 设备](/home-assistant/integrations/homekit_controller)、[MQTT](/home-assistant/integrations/mqtt)和 [Philips Hue](/home-assistant/integrations/hue) 也支持事件实体。我们预计很快会有更多集成支持这种新实体类型。
 
 ## 改善 Home Assistant 的初次体验
 
@@ -90,21 +90,21 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 
 为此，我们在入门引导的地图上实现了搜索框。现在你可以轻松搜索你的位置，而不必无休止地在地图上拖动图钉。
 
-<img class="no-shadow" src='/images/blog/2023-08/onboarding-openstreetmap.png' alt='Screenshot showing you can now enter your address to quickly find your location on the map.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-08/onboarding-openstreetmap.png' alt='Screenshot showing you can now enter your address to quickly find your location on the map.'>
 
 这由 [OpenStreetMap](https://www.openstreetmap.org/) 提供支持 ❤️
 
 ## 使用 Assist 将物品添加到你的购物清单
 
-如果你可以让 [Assist] 将物品添加到你的 Home Assistant [购物清单](/integrations/shopping_list)中，会怎么样？嗯，现在可以了！
+如果你可以让 [Assist] 将物品添加到你的 Home Assistant [购物清单](/home-assistant/integrations/shopping_list)中，会怎么样？嗯，现在可以了！
 
 > 把牛奶加到我的购物清单里！
 
-<img class="no-shadow" src='/images/blog/2023-08/assist-shopping-list.png' alt='Screenshot showing asking assist to add milk to the shopping list.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-08/assist-shopping-list.png' alt='Screenshot showing asking assist to add milk to the shopping list.'>
 
 如果你想知道的话，购物清单集成会在你的 Home Assistant 界面中添加一个方便的页面，你家里的每个人都可以向其中添加物品。这是跟踪需要购买物品的好方法，现在你还可以使用 Assist 通过语音向其中添加物品！
 
-<img class="no-shadow" src='/images/blog/2023-08/shopping-list.png' alt='Screenshot showing the shopping list integration in Home Assistant.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-08/shopping-list.png' alt='Screenshot showing the shopping list integration in Home Assistant.'>
 
 要使用此功能，你需要设置购物清单集成，这只需点击下方的 My Home Assistant 按钮即可：
 
@@ -112,13 +112,13 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 
 ## 使用 OpenAI 的 DALL-E 生成图像
 
-在上一个版本中，我们添加了[服务响应数据的能力](/blog/2023/07/05/release-20237/#services-can-now-respond)，现在我们添加了一个服务，允许你使用 [OpenAI 的 DALL-E](https://openai.com/dall-e-2) 生成图像。
+在上一个版本中，我们添加了[服务响应数据的能力](/home-assistant/blog/2023/07/05/release-20237/#services-can-now-respond)，现在我们添加了一个服务，允许你使用 [OpenAI 的 DALL-E](https://openai.com/dall-e-2) 生成图像。
 
-你只需要在你的实例上设置 [OpenAI 对话代理](/integrations/openai_conversation)集成，你就会得到一个新服务：{% my developer_call_service service="openai_conversation.generate_image" %}。
+你只需要在你的实例上设置 [OpenAI 对话代理](/home-assistant/integrations/openai_conversation)集成，你就会得到一个新服务：{% my developer_call_service service="openai_conversation.generate_image" %}。
 
 调用这个服务并描述你希望 AI 生成的图像，它将返回一个图像 URL，你可以在自动化中使用它。
 
-<img class="no-shadow" src='/images/blog/2023-08/openai-generate-image.png' alt='Screenshot showing the new generate image service with DALL-E from OpenAI, asking to generate an image of an astronaut riding a unicorn.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-08/openai-generate-image.png' alt='Screenshot showing the new generate image service with DALL-E from OpenAI, asking to generate an image of an astronaut riding a unicorn.'>
 
 例如，你可以用它生成一张与你家外天气状况相匹配的城市图像，让 AI 生成一张关于最新新闻头条的图像显示在你的仪表盘上，或者生成一张有人在垃圾日倒垃圾的有趣图像。
 
@@ -128,7 +128,7 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 
 ## 句子触发器的通配符支持
 
-[句子触发器](/docs/automation/trigger/#sentence-wildcards)现在支持通配符！这意味着你现在可以部分匹配一个句子，并在动作中使用匹配的部分。这也是上述[购物清单功能](#add-items-to-your-shopping-list-using-assist)的实现方式，它还可以用于许多其他用途。
+[句子触发器](/home-assistant/docs/automation/trigger/#sentence-wildcards)现在支持通配符！这意味着你现在可以部分匹配一个句子，并在动作中使用匹配的部分。这也是上述[购物清单功能](#add-items-to-your-shopping-list-using-assist)的实现方式，它还可以用于许多其他用途。
 
 例如，你可以创建一个句子触发器，当你说话时匹配：
 
@@ -136,11 +136,11 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 
 使用通配符支持，你可以从口述的句子中获取专辑和艺术家名称，并在动作中使用它们。要触发上面的示例句子，你可以在句子触发器中使用以下命令：
 
-<img class="no-shadow" src='/images/blog/2023-08/sentence-trigger-wildcard-music.png' alt='Screenshot showing an automation that uses a sentence trigger that has wildcards in it.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-08/sentence-trigger-wildcard-music.png' alt='Screenshot showing an automation that uses a sentence trigger that has wildcards in it.'>
 
 这将使 `album` 和 `artist` 作为触发器变量可用，你可以在动作中使用它们；例如，开始播放所请求的音乐。
 
-这些通配符非常有趣，开启了很多可能性！[在我们的文档中阅读更多关于句子触发器的内容](/docs/automation/trigger/#sentence-trigger)。
+这些通配符非常有趣，开启了很多可能性！[在我们的文档中阅读更多关于句子触发器的内容](/home-assistant/docs/automation/trigger/#sentence-trigger)。
 
 [JLo] 意识到，他可以使用这些通配符，结合新的[生成图像服务](#generate-an-image-with-openais-dall-e)，让 Home Assistant 生成图像并仅通过语音将其显示在他的支持 Chrome Cast 的设备上！😎 你可以问它：
 
@@ -148,7 +148,7 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 
 他将这些组合成一个自动化蓝图，你可以在自己的 Home Assistant 实例中使用它来做同样的事情：
 
-<img class="no-shadow" src='/images/blog/2023-08/assist-wildcard-dall-e-blueprint.png' alt='Screenshot showing how the blueprint by JLo looks like in Home Assistant.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-08/assist-wildcard-dall-e-blueprint.png' alt='Screenshot showing how the blueprint by JLo looks like in Home Assistant.'>
 
 提供你想要触发的句子以及你想要显示图像的媒体播放器，一切就绪！你可以使用下方的 My Home Assistant 按钮导入他的蓝图：
 
@@ -158,12 +158,12 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 
 ## 条件选择器
 
-一个新的选择器可供使用，例如在蓝图中：[条件选择器](/docs/blueprint/selectors/#condition-selector)。
+一个新的选择器可供使用，例如在蓝图中：[条件选择器](/home-assistant/docs/blueprint/selectors/#condition-selector)。
 
 这个选择器获取并显示自动化编辑器中的条件部分，允许蓝图创建者在他们的蓝图自动化和脚本中使用用户提供的条件。
 
 <p class='img'>
-<img src='/images/blog/2023-08/condition-selector.png'></a>
+<img src='/home-assistant/images/blog/2023-08/condition-selector.png'></a>
 这个蓝图允许使用新的条件选择器设置自定义条件。
 </p>
 
@@ -641,11 +641,11 @@ Home Assistant 中的所有服务现在都可以翻译了！🌎
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他新闻。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他新闻。
 
 ## 不向后兼容的变更
 
@@ -687,7 +687,7 @@ Ecovacs 集成已在底层迁移到新的"StateVacuumEntity"。
 
 吸尘器实体的状态现在不仅报告开启或关闭，而是 `cleaning`、`paused`、`docked`（_隐含表示正在充电_）、`returning`（_返回基座_）、`idle` 和 `error`。此外，动作 `turn_on`（_开始清扫_）和 `turn_off`（_停止清扫并返回基座_）已被三个单独的动作 `start`、`stop` 和 `return_to_base` 取代。
 
-（[@mib1185] - [#95920]）（[文档](/integrations/ecovacs)）
+（[@mib1185] - [#95920]）（[文档](/home-assistant/integrations/ecovacs)）
 
 [@mib1185]: https://github.com/mib1185
 [#95920]: https://github.com/home-assistant/core/pull/95920
@@ -700,7 +700,7 @@ Ecovacs 集成已在底层迁移到新的"StateVacuumEntity"。
 
 此外，提醒一下，旧版 Works With Nest API 将于 2023 年 9 月[关闭](https://developers.nest.com/)。
 
-（[@allenporter] - [#96111]）（[文档](/integrations/nest)）
+（[@allenporter] - [#96111]）（[文档](/home-assistant/integrations/nest)）
 
 [@allenporter]: https://github.com/allenporter
 [#96111]: https://github.com/home-assistant/core/pull/96111
@@ -713,7 +713,7 @@ Ecovacs 集成已在底层迁移到新的"StateVacuumEntity"。
 
 如果不带 `brighness_state_topic` 的 MQTT RGB 灯报告 R、G、B 均为 `0,0,0`，该更新将被忽略。
 
-（[@jbouwh] - [#96286]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#96286]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#96286]: https://github.com/home-assistant/core/pull/96286
@@ -722,7 +722,7 @@ Ecovacs 集成已在底层迁移到新的"StateVacuumEntity"。
 
 MQTT 空调的 `CONF_POWER_STATE_TOPIC` 和 `CONF_POWER_STATE_TEMPLATE` 在 HA Core 2023.2.0 中已被弃用，现已被移除。请从您的配置中移除这些选项。这些选项从未被实现，但如果它们仍存在于您的配置中，将会破坏您的 MQTT 配置。
 
-（[@jbouwh] - [#96771]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#96771]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#96771]: https://github.com/home-assistant/core/pull/96771
@@ -746,7 +746,7 @@ MQTT 实体的命名已更改为与[实体命名指南](https://developers.home-
 - 未命名的 `binary_sensor`、`button`、`event`、`number` 和 `sensor` 实体现在将根据其设备类命名，而不是被命名为"MQTT binary sensor"等。
 - 现在允许将 MQTT 实体的名称设置为 `None`，以将其标记为设备的主要功能。
 
-（[@jbouwh] - [#95159]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#95159]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#95159]: https://github.com/home-assistant/core/pull/95159
@@ -757,7 +757,7 @@ MQTT 实体的命名已更改为与[实体命名指南](https://developers.home-
 
 Dynalite 配置面板此前位于 Home Assistant 侧边栏，现在已迁移。现在可以通过 {% my integrations title="**Settings** > **Device & services**" %} > **Dynalite** > **Configure** 的集成页面访问它。
 
-（[@frenck] - [#95920]）（[文档](/integrations/dynalite)）
+（[@frenck] - [#95920]）（[文档](/home-assistant/integrations/dynalite)）
 
 [@frenck]: https://github.com/frenck
 [#96853]: https://github.com/home-assistant/core/pull/96853
@@ -812,4 +812,4 @@ Reason Ventilation 集成的状态值已更改为与其他集成更加一致，�
 
 ## 所有更改
 
-当然，本版本还包含更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2023.8 完整更新日志](/changelogs/core-2023.8)
+当然，本版本还包含更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2023.8 完整更新日志](/home-assistant/changelogs/core-2023.8)

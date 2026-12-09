@@ -7,7 +7,7 @@ related:
     title: 配置文件
 ---
 
-**Pioneer** {% term integration %} 集成允许你控制 Pioneer 网络接收机。不过，较新的 Pioneer 型号请改用 [Onkyo](/integrations/onkyo) 平台。
+**Pioneer** {% term integration %} 集成允许你控制 Pioneer 网络接收机。不过，较新的 Pioneer 型号请改用 [Onkyo](/home-assistant/integrations/onkyo) 平台。
 
 要将 Pioneer 接收机添加到你的安装中，请在你的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}

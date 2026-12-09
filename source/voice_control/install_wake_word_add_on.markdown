@@ -6,7 +6,7 @@ title: "启用唤醒词"
 
 要在 openWakeWord 中*使用*唤醒词，您需要一个带有麦克风的语音卫星设备（voice satellite）。该卫星设备会采集音频并将其流式传输到 Home Assistant，由 openWakeWord 检测所配置的唤醒词。
 
-一个低成本的选择是 [M5Stack ATOM Echo Development Kit](https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit)。要完成设置，请按照[$13 语音助手 for Home Assistant](/voice_control/thirteen-usd-voice-remote/)操作。如果您想使用连接到 Linux 计算机的麦克风，实验性的 [Linux-Voice-Assistant](https://github.com/OHF-Voice/linux-voice-assistant) 可以将其变成语音卫星设备。在 Home Assistant Operating System 主机上，实验性的 [Assist Satellite app](https://github.com/OHF-Voice/apps/tree/main/assist_satellite) 提供相同的功能。更多信息请参阅[语音卫星设备选项](/voice_control/#expand-and-experiment)。请注意，Home Assistant Voice Preview Edition 目前不支持自定义唤醒词。
+一个低成本的选择是 [M5Stack ATOM Echo Development Kit](https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit)。要完成设置，请按照[$13 语音助手 for Home Assistant](/home-assistant/voice_control/thirteen-usd-voice-remote/)操作。如果您想使用连接到 Linux 计算机的麦克风，实验性的 [Linux-Voice-Assistant](https://github.com/OHF-Voice/linux-voice-assistant) 可以将其变成语音卫星设备。在 Home Assistant Operating System 主机上，实验性的 [Assist Satellite app](https://github.com/OHF-Voice/apps/tree/main/assist_satellite) 提供相同的功能。更多信息请参阅[语音卫星设备选项](/home-assistant/voice_control/#expand-and-experiment)。请注意，Home Assistant Voice Preview Edition 目前不支持自定义唤醒词。
 
 ## 启用唤醒词
 
@@ -18,7 +18,7 @@ title: "启用唤醒词"
 ### 前提条件
 
 - Home Assistant 2023.10 或更高版本，且使用 Home Assistant Operating System 安装
-- [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 或手动配置的[本地 Assist 管道](/voice_control/voice_remote_local_assistant)
+- [Home Assistant Link](/home-assistant/voice_control/voice_remote_cloud_assistant/) 或手动配置的[本地 Assist 管道](/home-assistant/voice_control/voice_remote_local_assistant)
 
 ### 安装 openWakeWord 应用
 
@@ -38,7 +38,7 @@ title: "启用唤醒词"
 3. 为您的助手命名，例如您将要使用的唤醒词。
 4. 选择您用来与 Home Assistant 对话的语言。
    - 如果 **Text-to-speech** 和 **Speech-to-text** 部分没有提供语言选择器，则表示您尚未设置 Assist 管道。
-   - 请设置 [Home Assistant Link](https://www.nabucasa.com) 或手动配置的 [Assist 管道](/voice_control/voice_remote_local_assistant)。
+   - 请设置 [Home Assistant Link](https://www.nabucasa.com) 或手动配置的 [Assist 管道](/home-assistant/voice_control/voice_remote_local_assistant)。
 5. 在 **Text-to-speech** 下，选择您希望 Home Assistant 与您对话时使用的语言和语音。
 6. 要定义唤醒词引擎，请在对话框右上角选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Add streaming wake word**。
    - 故障排除：如果您没有看到三个点 {% icon "mdi:dots-vertical" %} 菜单，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，确保已添加 **Wyoming** 集成的 **openWakeWord** 组件。
@@ -50,20 +50,20 @@ title: "启用唤醒词"
    - 如果您编辑了现有助手，请选择 **Update**。
    - 结果：您现在拥有一个会监听唤醒词的语音助手。
 7. 首次运行时，建议使用 **ok nabu**，以测试设置是否正常。
-   - 完成所有设置后，您可以[创建自己的唤醒词](/voice_control/create_wake_word/)。
+   - 完成所有设置后，您可以[创建自己的唤醒词](/home-assistant/voice_control/create_wake_word/)。
 
 ## 相关主题
 
 ### 关于唤醒词和助手
 
-- [创建您自己的唤醒词](/voice_control/create_wake_word/)
-- [关于唤醒词](/voice_control/about_wake_word/)
-- [使用 Home Assistant Link 创建助手](/voice_control/voice_remote_cloud_assistant/)
-- [创建本地助手](/voice_control/voice_remote_local_assistant)
+- [创建您自己的唤醒词](/home-assistant/voice_control/create_wake_word/)
+- [关于唤醒词](/home-assistant/voice_control/about_wake_word/)
+- [使用 Home Assistant Link 创建助手](/home-assistant/voice_control/voice_remote_cloud_assistant/)
+- [创建本地助手](/home-assistant/voice_control/voice_remote_local_assistant)
 
 ### 使用唤醒词的额外硬件
 
 - [M5Stack ATOM Echo Development Kit](https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit)
-  - [教程：$13 语音助手 for Home Assistant](/voice_control/thirteen-usd-voice-remote/)
+  - [教程：$13 语音助手 for Home Assistant](/home-assistant/voice_control/thirteen-usd-voice-remote/)
 - [ESP32-S3-BOX-3](https://www.aliexpress.us/item/1005005920207976.html)
-  - [教程：ESP32-S3-BOX-3 语音助手](/voice_control/s3_box_voice_assistant/)
+  - [教程：ESP32-S3-BOX-3 语音助手](/home-assistant/voice_control/s3_box_voice_assistant/)

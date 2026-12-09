@@ -33,7 +33,7 @@ alias:
 
 传递给用于激活 Shell 命令的动作的任何动作数据，都会作为变量在模板中可用。
 
-命令的 `stdout` 和 `stderr` 输出都会被捕获，并将通过将[日志级别](/integrations/logger/)设置为 debug 来记录。
+命令的 `stdout` 和 `stderr` 输出都会被捕获，并将通过将[日志级别](/home-assistant/integrations/logger/)设置为 debug 来记录。
 
 {% note %}
 添加或编辑命令后，请重新加载 Shell 命令集成。新命令在重新加载之前不会生效，对现有命令的更改也要等到重新加载之后才会生效。你可以从 {% my tools_yaml title="**设置** > **工具** > **YAML**" %} 重新加载 Shell 命令，或通过执行 `shell_command.reload` 动作来重新加载。
@@ -43,7 +43,7 @@ alias:
 
 在运行 Home Assistant OS（HAOS）时，Shell 命令会以该容器内 root 用户的身份，在 `homeassistant` Docker 容器*内部*执行。此 root 账户与 HAOS 本身的系统 root 并不相同。
 
-`command` 会在[配置目录](/docs/configuration/)内执行，该目录对应容器内的 `/config`。
+`command` 会在[配置目录](/home-assistant/docs/configuration/)内执行，该目录对应容器内的 `/config`。
 
 主要特性：
 
@@ -53,11 +53,11 @@ alias:
 - **可用工具：** 仅限于容器镜像内的工具（例如 `ssh`、`curl` 和 `sh`）。
 - **超时：** 超过 60 秒的命令会被停止。
 
-在单独的 [Home Assistant Container](/installation/linux#install-home-assistant-container) 安装中测试命令，有助于了解有哪些工具和二进制文件可用。不过请记住，对于 Home Assistant OS 用户来说，实际的执行环境始终是受管理的 `homeassistant` 容器。
+在单独的 [Home Assistant Container](/home-assistant/installation/linux#install-home-assistant-container) 安装中测试命令，有助于了解有哪些工具和二进制文件可用。不过请记住，对于 Home Assistant OS 用户来说，实际的执行环境始终是受管理的 `homeassistant` 容器。
 
 ## 响应
 
-Shell 命令会以字典形式提供动作响应，其中包含 `stdout`、`stderr` 和 `returncode`。你可以在自动化中使用 [`response_variable`](/docs/automation/action/#action-response-data) 根据命令结果执行操作。
+Shell 命令会以字典形式提供动作响应，其中包含 `stdout`、`stderr` 和 `returncode`。你可以在自动化中使用 [`response_variable`](/home-assistant/docs/automation/action/#action-response-data) 根据命令结果执行操作。
 
 {% include integrations/actions.md %}
 

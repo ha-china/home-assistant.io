@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作可在一台或多台 motionEye 摄像头上触发静态快照，例如在检测到移动时将图像保存到磁盘。
 
-此动作是 [`motioneye.action`](/actions/motioneye.action/) 动作的便捷快捷方式，其中选择了 `snapshot` 动作。
+此动作是 [`motioneye.action`](/home-assistant/actions/motioneye.action/) 动作的便捷快捷方式，其中选择了 `snapshot` 动作。
 
 {% include actions/ui_header.md %}
 

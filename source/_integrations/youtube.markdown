@@ -23,8 +23,8 @@ api_link: https://console.cloud.google.com/apis/library/youtube.googleapis.com
 要了解如何创建频道，请参阅 [YouTube 文档](https://support.google.com/youtube/answer/1646861)。
 
 您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。
-这些凭据与 [Nest](/integrations/nest)、[Google Mail](/integrations/google_mail) 和 [Google Sheets](/integrations/google_sheets) 所使用的凭据相同。
-它们与 [Google Calendar](/integrations/google) 所使用的凭据不同。
+这些凭据与 [Nest](/home-assistant/integrations/nest)、[Google Mail](/home-assistant/integrations/google_mail) 和 [Google Sheets](/home-assistant/integrations/google_sheets) 所使用的凭据相同。
+它们与 [Google Calendar](/home-assistant/integrations/google) 所使用的凭据不同。
 
 {% include integrations/google_client_secret.md %}
 

@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2024-03/social.png
 ---
-<a href='/integrations/#version/2024.3'><img src='/images/blog/2024-03/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2024.3'><img src='/home-assistant/images/blog/2024-03/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2024.3！🎉
 
@@ -62,15 +62,15 @@ PS：特别感谢 [@bramkragten] 和 [@balloob] 组织并运行了这次 beta �
 ## 全新的实验性区域视图
 
 我们的仪表盘目前有三种视图布局类型：
-[面板](/dashboards/panel/)、[侧边栏](/dashboards/sidebar/)
-和[瀑布流](/dashboards/masonry/)。过去一年里，我们一直在努力研究和构思如何让仪表盘更易于自定义和使用，我们发现目前的布局并不适合这些目的。卡片的拖拽重排无法在瀑布流布局中良好运作。
+[面板](/home-assistant/dashboards/panel/)、[侧边栏](/home-assistant/dashboards/sidebar/)
+和[瀑布流](/home-assistant/dashboards/masonry/)。过去一年里，我们一直在努力研究和构思如何让仪表盘更易于自定义和使用，我们发现目前的布局并不适合这些目的。卡片的拖拽重排无法在瀑布流布局中良好运作。
 
 我们想出了一些解决方案，首先想与大家分享的是一种名为"区域"的新视图布局类型。
 
 Home Assistant 仪表盘功能强大且信息丰富。用户通常会放置数十张卡片，涵盖各种按钮、开关、图表、指示器等。
 
 <p class='img'>
-    <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/sections-section-example.png" alt="Example of a dashboard section"/>
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-section-example.png" alt="Example of a dashboard section"/>
     仪表盘区域示例
 </p>
 
@@ -79,13 +79,13 @@ Home Assistant 仪表盘功能强大且信息丰富。用户通常会放置数�
 通过将区域中的卡片排列在固定列数的网格中，卡片在区域内的相对位置不会受到屏幕尺寸变化的影响，因此对卡片位置的空间记忆得以保留，带来更快、更轻松的体验。
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/sections-example-dashboard.png" alt="A fully populated dashboard in Sections view layout"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-example-dashboard.png" alt="A fully populated dashboard in Sections view layout"/>
     使用区域视图布局的完整仪表盘
 </p>
 
 在新的区域视图类型中，所有卡片都对齐在整齐的网格中，以确保屏幕尺寸变化时卡片位置的一致性和可预测性。我们目前有三张卡片经过改造以适应网格：
-[磁贴](/dashboards/tile/)、[传感器](/dashboards/sensor/)
-和[按钮](/dashboards/button/)卡片。这些卡片会占用网格中合适大小的空间，而其他卡片目前默认会占用区域的整个宽度。此外，我们还调整了"添加卡片"对话框，在使用区域视图类型时默认推荐磁贴卡片。
+[磁贴](/home-assistant/dashboards/tile/)、[传感器](/home-assistant/dashboards/sensor/)
+和[按钮](/home-assistant/dashboards/button/)卡片。这些卡片会占用网格中合适大小的空间，而其他卡片目前默认会占用区域的整个宽度。此外，我们还调整了"添加卡片"对话框，在使用区域视图类型时默认推荐磁贴卡片。
 
 {% warning %}
 新的区域视图是实验性的！请不要在它之上构建您的日常仪表盘！我们提前发布是为了收集您的反馈。
@@ -94,7 +94,7 @@ Home Assistant 仪表盘功能强大且信息丰富。用户通常会放置数�
 要开始使用新的区域视图类型，请在您的仪表盘上创建一个新视图，并选择**区域（实验性）**作为视图类型。
 我们目前还没有迁移您现有仪表盘的选项。
 
-更多信息，请查看我们关于新系列[《经 Home Assistant 认可的仪表盘：第一章》](/blog/2024/03/04/dashboard-chapter-1/)的博客文章。
+更多信息，请查看我们关于新系列[《经 Home Assistant 认可的仪表盘：第一章》](/home-assistant/blog/2024/03/04/dashboard-chapter-1/)的博客文章。
 
 出色的成果！感谢 [Paul](https://github.com/piitaya)、
 [Matthias](https://github.com/matthiasdebaat)
@@ -111,16 +111,16 @@ Home Assistant 仪表盘功能强大且信息丰富。用户通常会放置数�
 当您的仪表盘处于编辑模式时：
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-sections.gif" alt="Rearranging sections with drag-and-drop"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-sections.gif" alt="Rearranging sections with drag-and-drop"/>
     使用拖拽重排区域
 </p>
 
 - 要重排区域，请长按
-  <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/>
+  <img height="28px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/>
   **移动**手柄，然后将光标或手指移动到您想要的位置。其他区域会为所选区域的放置位置让路。
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-cards.gif" alt="Rearranging cards with drag-and-drop"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-cards.gif" alt="Rearranging cards with drag-and-drop"/>
     使用拖拽重排区域
 </p>
 
@@ -160,7 +160,7 @@ Home Assistant 仪表盘功能强大且信息丰富。用户通常会放置数�
 
 使用这个新图表，您现在可以轻松发现哪些设备在哪些时间段消耗了您的能源。
 
-<img class="no-shadow" src='/images/blog/2024-03/individual-devices-usage.png' alt='Screenshot showing the new energy stacked bar graph of individual devices over time.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-03/individual-devices-usage.png' alt='Screenshot showing the new energy stacked bar graph of individual devices over time.'>
 
 例如，在上图中，很容易看出洗碗机是早上的用电高峰的元凶，而烤箱则是晚上的用电高峰的元凶。
 
@@ -168,7 +168,7 @@ Home Assistant 仪表盘功能强大且信息丰富。用户通常会放置数�
 
 ## Assist 的新语句
 
-[Assist](/voice_control/)，我们的私人语音助手，这个月学会了一些新技巧。
+[Assist](/home-assistant/voice_control/)，我们的私人语音助手，这个月学会了一些新技巧。
 
 新增了对阀门的支持。您现在可以让 Assist 调整阀门的位置，或者完全打开或关闭阀门。
 
@@ -178,7 +178,7 @@ Home Assistant 仪表盘功能强大且信息丰富。用户通常会放置数�
 
 我们正在努力扩展用例覆盖范围，以设置多个设备或整个区域的位置，类似于打开和关闭语句所支持的功能。
 
-<img class="no-shadow" src='/images/blog/2024-03/new-assist-commands.png' alt='Screenshot showing a few of the new Assist commands.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-03/new-assist-commands.png' alt='Screenshot showing a few of the new Assist commands.'>
 
 下一个新技巧可以算作一个 bug 修复：直到今天，还无法通过语音启动或停止吸尘器；现在可以了！Assist 知道如何启动吸尘器并让它返回基站。以下是一些示例语句，假设您的吸尘器名为 Dusty：
 
@@ -202,7 +202,7 @@ Home Assistant 仪表盘功能强大且信息丰富。用户通常会放置数�
 
 来自社区的反馈表明，此功能并不总是受欢迎的，因此此版本新增了一个选项来禁用远程界面功能的远程激活。一旦禁用，远程界面功能只能在本地从您的 Home Assistant 实例中启用。
 
-<img class="no-shadow" src='/images/blog/2024-03/home-assistant-cloud-disable-remove-activation.png' alt='Screenshot showing the new advanced option that allows disabling remote activation of the Home Assistant remote UI.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-03/home-assistant-cloud-disable-remove-activation.png' alt='Screenshot showing the new advanced option that allows disabling remote activation of the Home Assistant remote UI.'>
 
 ## 在模板中翻译状态
 
@@ -613,11 +613,11 @@ Home Assistant 仪表盘功能强大且信息丰富。用户通常会放置数�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解可以前往的更多地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解可以前往的更多地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到你的收件箱。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -625,7 +625,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 当前日期的每日数据在中午之后不可用，现在可以了。依赖 `day[0]` 检查次日预报的自动化和脚本将不得不调整为使用 `day[1]`。
 
-（[@Noltari] - [#107795]）（[文档](/integrations/aemet)）
+（[@Noltari] - [#107795]）（[文档](/home-assistant/integrations/aemet)）
 
 [@Noltari]: https://github.com/Noltari
 [#107795]: https://github.com/home-assistant/core/pull/107795
@@ -650,7 +650,7 @@ met.no 集成之前为每个配置的位置创建两个实体：一个提供每�
 
 met.no 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-（[@emontnemery] - [#97023]）（[文档](/integrations/met)）
+（[@emontnemery] - [#97023]）（[文档](/home-assistant/integrations/met)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#97023]: https://github.com/home-assistant/core/pull/97023
@@ -661,7 +661,7 @@ met.no 集成现在只创建一个实体，同时提供每日和每小时天气�
 
 辅助加热（Aux heat）在 Home Assistant Core 2023.9 中已被弃用，现已从 MQTT 空调中移除。
 
-（[@jbouwh] - [#109513]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#109513]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#109513]: https://github.com/home-assistant/core/pull/109513
@@ -683,7 +683,7 @@ met.no 集成现在只创建一个实体，同时提供每日和每小时天气�
 3. 如果条件 1 和 2 均不满足，且以下至少一种模式可用，服务会将模式设置为按指定顺序找到的第一个模式：`heat_cool`、`heat`、`cool`（与上面的条件 2 相比无变化）。
 4. 如果条件 1、2 和 3 均不满足，模式将被设置为找到的第一个受支持的模式（如 `dry` 或 `fan_only`）。
 
-（[@raman325] - [#109187]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#109187]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#109187]: https://github.com/home-assistant/core/pull/109187
@@ -703,4 +703,4 @@ met.no 集成现在只创建一个实体，同时提供每日和每小时天气�
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-当然，本次发布还有更多内容。你可以在这里找到所有更改的列表：[Home Assistant Core 2024.3 完整更新日志](/changelogs/core-2024.3)
+当然，本次发布还有更多内容。你可以在这里找到所有更改的列表：[Home Assistant Core 2024.3 完整更新日志](/home-assistant/changelogs/core-2024.3)

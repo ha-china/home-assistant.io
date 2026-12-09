@@ -13,7 +13,7 @@ description: "读取一个文件并在响应中返回其内容。"
 ### 前提条件
 
 - 您需要管理员权限才能运行此动作。
-- 文件路径必须添加到 {% term "`configuration.yaml`" %} 中的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
+- 文件路径必须添加到 {% term "`configuration.yaml`" %} 中的 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 
 要在自动化或脚本中读取文件：
 

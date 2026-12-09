@@ -71,7 +71,7 @@ filename:
 - 摄像头需要录制到 SD 卡或 NVR/Home Hub，并且您请求的时刻必须存在录像。如果摄像头在该时刻没有录制，动作将失败。
 - 快照取自 **时间戳** 之后 10 秒内的第一帧视频，因此图像可能比您请求的时刻稍晚。
 - 分辨率取决于您所针对的摄像头实体：**Fluent** 摄像头实体提供低分辨率图像，**Clear** 摄像头实体提供高分辨率图像。
-- **文件名** 中的路径必须位于 Home Assistant 有写入权限的目录内。默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/front_door.jpg` 或 `/media/front_door.jpg` 这样的路径无需额外设置即可使用。要保存到其他位置（例如 `/tmp`），请在 {% term "`configuration.yaml`" %} 文件的 [`homeassistant:`](/integrations/homeassistant/) 部分将该目录添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
+- **文件名** 中的路径必须位于 Home Assistant 有写入权限的目录内。默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/home-assistant/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/front_door.jpg` 或 `/media/front_door.jpg` 这样的路径无需额外设置即可使用。要保存到其他位置（例如 `/tmp`），请在 {% term "`configuration.yaml`" %} 文件的 [`homeassistant:`](/home-assistant/integrations/homeassistant/) 部分将该目录添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 - 路径中尚不存在的文件夹会自动为您创建。
 - **时间戳** 以 Home Assistant 的本地时间输入，并自动转换为摄像头的时区。
 

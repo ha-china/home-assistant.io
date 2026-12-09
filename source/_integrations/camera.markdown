@@ -10,12 +10,12 @@ ha_domain: camera
 
 ## 视频流
 
-如果您的摄像头支持，并且已设置[`stream`](/integrations/stream)集成，您将能够在前端以及受支持的媒体播放器上播放摄像头的视频流。
+如果您的摄像头支持，并且已设置[`stream`](/home-assistant/integrations/stream)集成，您将能够在前端以及受支持的媒体播放器上播放摄像头的视频流。
 
 `Preload stream` 选项会在 Home Assistant 启动时开启摄像头画面，并持续保持视频流活跃。这可以降低在前端打开视频流时的延迟，以及使用 `play_stream` 动作或 Google Home 集成时的延迟。不过，它会占用您机器上更多的资源，因此如果您计划使用此功能，建议检查 CPU 使用率。
 
 <p class='img'>
-  <img src='/images/integrations/camera/preload-stream.png' alt='Screenshot showing Preload Stream option in Home Assistant front end.'>
+  <img src='/home-assistant/images/integrations/camera/preload-stream.png' alt='Screenshot showing Preload Stream option in Home Assistant front end.'>
   示例显示摄像头对话框中的 Preload Stream 选项。
 </p>
 
@@ -56,7 +56,7 @@ Home Assistant 可以通过不同方式播放摄像头视频流。它会从最�
 对话框列出了摄像头支持的连接。正在使用的连接显示**使用中**。Home Assistant 正在切换到的连接显示**正在连接**。
 
 - **WebRTC**：延迟最低的实时视频，通常低于一秒。视频从摄像头到您的设备采用最直接的路径，当您不在家时可能需要额外的网络设置。要通过摄像头[通话](#talking-through-a-camera)需要 WebRTC。
-  - 如果您使用 [Home Assistant Link](/integrations/cloud/)，它可以在您不在家时帮助 WebRTC 建立连接。此时 WebRTC 会显示**由 Home Assistant Link 增强**。
+  - 如果您使用 [Home Assistant Link](/home-assistant/integrations/cloud/)，它可以在您不在家时帮助 WebRTC 建立连接。此时 WebRTC 会显示**由 Home Assistant Link 增强**。
 - **HLS**：视频以短片段的形式通过 Home Assistant 发送。它几乎适用于所有网络和设备，但会延迟几秒。在 WebRTC 连接期间或 WebRTC 不可用时使用 HLS。
 - **MJPEG**：一系列静态图片，没有声音。当摄像头没有视频流或其他连接失败时使用 MJPEG。
 
@@ -77,10 +77,10 @@ Home Assistant 可以通过不同方式播放摄像头视频流。它会从最�
 前提条件：
 
 - 摄像头或门铃支持双向音频。
-- 摄像头的集成支持双向音频，例如 [Matter](/integrations/matter/)、[Reolink](/integrations/reolink/) 或 [Ring](/integrations/ring/)。某些集成有额外要求，请查看您的摄像头集成的文档。
+- 摄像头的集成支持双向音频，例如 [Matter](/home-assistant/integrations/matter/)、[Reolink](/home-assistant/integrations/reolink/) 或 [Ring](/home-assistant/integrations/ring/)。某些集成有额外要求，请查看您的摄像头集成的文档。
 - Home Assistant 能够使用 WebRTC 播放摄像头视频流。
 
-  如果摄像头的集成支持 WebRTC（例如 [Matter](/integrations/matter/) 或 [Ring](/integrations/ring/)），或者已设置[`go2rtc`](/integrations/go2rtc/)集成，则属于这种情况。在{% term "Home Assistant Operating System" %}和{% term "Home Assistant Container" %}上，如果您的配置包含[`default_config`](/integrations/default_config/)，则默认会设置 `go2rtc`。如果您看到**开始通话**按钮，则说明已满足此要求。
+  如果摄像头的集成支持 WebRTC（例如 [Matter](/home-assistant/integrations/matter/) 或 [Ring](/home-assistant/integrations/ring/)），或者已设置[`go2rtc`](/home-assistant/integrations/go2rtc/)集成，则属于这种情况。在{% term "Home Assistant Operating System" %}和{% term "Home Assistant Container" %}上，如果您的配置包含[`default_config`](/home-assistant/integrations/default_config/)，则默认会设置 `go2rtc`。如果您看到**开始通话**按钮，则说明已满足此要求。
 - 您通过以下方式之一打开 Home Assistant：
   - 在浏览器或 Home Assistant 应用中，使用 HTTPS 地址。浏览器只允许通过安全连接访问麦克风。
   - 在 iPhone 或 iPad 上的 Home Assistant 应用中，版本为 2026.10.3 或更高。该应用也支持通过 HTTP 进行双向音频。
@@ -135,7 +135,7 @@ entity_id: camera.living_room_camera
 
 1. 确保在{% my labs title="**Settings** > **System** > **Labs**" %}中已启用**双向音频**预览功能。
 2. 查看您的摄像头集成的文档，确认它是否支持双向音频。
-3. 确保 Home Assistant 能够使用 WebRTC 播放摄像头视频流。在{% term "Home Assistant Operating System" %}和{% term "Home Assistant Container" %}上，[go2rtc](/integrations/go2rtc/)集成为您的摄像头提供 WebRTC。如果您的配置包含[`default_config`](/integrations/default_config/)，它会自动设置。
+3. 确保 Home Assistant 能够使用 WebRTC 播放摄像头视频流。在{% term "Home Assistant Operating System" %}和{% term "Home Assistant Container" %}上，[go2rtc](/home-assistant/integrations/go2rtc/)集成为您的摄像头提供 WebRTC。如果您的配置包含[`default_config`](/home-assistant/integrations/default_config/)，它会自动设置。
 
 当所有这些条件都满足时，下次打开摄像头的{% term "more info dialog" %}时，**开始通话**按钮就会出现。
 
@@ -153,7 +153,7 @@ entity_id: camera.living_room_camera
 
 #### 解决方法
 
-- 使用 HTTPS 地址打开 Home Assistant，例如通过 [Home Assistant Link](/link/)。
+- 使用 HTTPS 地址打开 Home Assistant，例如通过 [Home Assistant Link](/home-assistant/link/)。
 - 如果您使用 iPhone 或 iPad，请将 Home Assistant 应用更新到 2026.10.3 或更高版本。此版本支持通过 HTTP 进行双向音频。
 - 如果您使用 Android 设备，请将 Home Assistant 应用更新到 2026.12.1 或更高版本。此版本支持通过 HTTP 进行双向音频。
 
@@ -176,7 +176,7 @@ entity_id: camera.living_room_camera
 要获得 WebRTC 视频流：
 
 1. 关闭实时视频流并重新打开。
-2. 如果消息仍然存在，请前往{% my logs title="**Settings** > **System** > **Logs**" %}，查找来自您的摄像头集成或 [go2rtc](/integrations/go2rtc/)集成的错误。
+2. 如果消息仍然存在，请前往{% my logs title="**Settings** > **System** > **Logs**" %}，查找来自您的摄像头集成或 [go2rtc](/home-assistant/integrations/go2rtc/)集成的错误。
 
 {% enddetails %}
 

@@ -8,7 +8,7 @@ author: Daniel Shokouhi
 categories: Release-Notes
 og_image: /images/blog/2021-12-21-android-december-2021/Companion.png
 ---
-![Android 应用截图](/images/blog/2021-12-21-android-december-2021/Companion.png)
+![Android 应用截图](/home-assistant/images/blog/2021-12-21-android-december-2021/Companion.png)
 
 大家好！2021 年 12 月的 Android 版本发布时间到了。距离上一次 Android 发布已经有一段时间了，因为团队一直忙于开发许多全新且令人兴奋的功能。首先我们想宣布，现在有了 Wear OS 应用，你可以在 Play Store 中与今天的手机应用一同找到它！
 
@@ -18,19 +18,19 @@ og_image: /images/blog/2021-12-21-android-december-2021/Companion.png
 
 过去几个月里，Android 仓库迎来了许多新贡献者，他们带来了非常出色的工作成果。现在 Play Store 中已经发布了 Wear OS Beta 应用！非常感谢 [leroyboerefijn]、[dshokouhi]、[JBassett]、[Kisty]、[apo-mak]、[SkechyWolf] 和 [HunterX86] 的辛勤付出！我们做了大量工作来在手机和手表之间共享代码库，因为我们希望手表也能拥有独立的使用体验，以防你不在手机附近。该应用将在未来几个月内保持 Beta 状态，但我们认为它目前的状态已经可以供大家使用了。我们决定暂时保留 Beta 标签的原因是还有更多工作要做，而且一些正在使用的底层库尚未发布稳定版本。
 
-![手腕上 Wear OS 的截图](/images/blog/2021-12-21-android-december-2021/wear.jpg)
+![手腕上 Wear OS 的截图](/home-assistant/images/blog/2021-12-21-android-december-2021/wear.jpg)
 
 从今天起，你可以直接在手表上登录该应用，也可以打开手机应用，前往"应用配置"，使用新增的 Wear OS 设置部分进行登录！登录后，在我们准备你的实体时会看到一个简短的加载画面。为了避免一些加载延迟，我们提供了"收藏"功能，允许你将最常用的实体添加到应用顶部，以便快速便捷地访问。你可以在手表应用的设置界面中添加/移除这些实体，也可以在手机应用中添加/移除并调整它们的顺序。我们强烈建议设置你的收藏实体，因为它们在加载过程中也可用。
 
 <p class='img'>
-<img src='/images/blog/2021-12-21-android-december-2021/wear_home.png' alt='Screenshot of Wear OS Home Screen'>
+<img src='/home-assistant/images/blog/2021-12-21-android-december-2021/wear_home.png' alt='Screenshot of Wear OS Home Screen'>
 Wear OS 主屏幕截图
 </p>
 
 Wear OS 应用还提供了一个磁贴（tile），让你无需打开应用即可更快地执行或切换设备。你可以在应用的设置部分选择最多 7 个实体进行切换或执行。我们建议使用自定义 MDI 图标来轻松区分你的实体，因为默认图标会让你难以分辨并排放置的两个灯。
 
 <p class='img'>
-<img src='/images/blog/2021-12-21-android-december-2021/wear_tile.png' alt='Screenshot of Wear OS Tile'>
+<img src='/home-assistant/images/blog/2021-12-21-android-december-2021/wear_tile.png' alt='Screenshot of Wear OS Tile'>
 Wear OS 磁贴截图
 </p>
 
@@ -39,7 +39,7 @@ Wear OS 磁贴截图
 需要注意的一点是，为了确保某些功能按预期工作，手机和手表必须保持相同的版本。欢迎[加入 Beta 测试]，通过发现漏洞和提交功能请求来帮助开发！请留意 Wear OS 应用的未来更新！
 
 <p class='img'>
-<img src='/images/blog/2021-12-21-android-december-2021/phone_wear.png' alt='Screenshot of Wear OS Settings in Phone app'>
+<img src='/home-assistant/images/blog/2021-12-21-android-december-2021/phone_wear.png' alt='Screenshot of Wear OS Settings in Phone app'>
 手机应用中 Wear OS 设置的截图
 </p>
 
@@ -48,7 +48,7 @@ Wear OS 磁贴截图
 本次发布中，两个应用都加入了一个非常重大的内部功能，那就是引入了 websockets！Websockets 是 Home Assistant 提供的众多 API 之一。借助这个新 API，应用现在可以做一些很酷的事情，比如注册实体更新以实现即时小组件！之前的版本依赖 Home Assistant REST API 来执行诸如获取实体状态或调用服务之类的操作。现在有了 websockets，应用不再需要按需轮询服务器请求实体更新，而是可以持续接收实体更新流。这使我们能够让你的小组件保持最新的状态或模板，也让我们能够保持 Android 电源菜单的实时更新。Wear OS 应用也从中受益，主屏幕可以实现即时更新。
 
 <p class='img'>
-<img src='/images/blog/2021-12-21-android-december-2021/instant_updates.gif' alt='GIF of instant updates'>
+<img src='/home-assistant/images/blog/2021-12-21-android-december-2021/instant_updates.gif' alt='GIF of instant updates'>
 即时更新的 GIF
 </p>
 
@@ -64,7 +64,7 @@ Wear OS 磁贴截图
 在手机应用中，整个引导流程已用 Compose 重写，包括一个全新的欢迎界面，帮助初次使用的用户了解 Home Assistant 的核心内容。通知历史中的通知详情页面也进行了 Compose 更新。Wear OS 主屏幕实际上也是用 Compose 构建的，包括手机应用中新增的设置界面。
 
 <p class='img'>
-<img src='/images/blog/2021-12-21-android-december-2021/welcome.png' alt='Screenshot of welcome screen'>
+<img src='/home-assistant/images/blog/2021-12-21-android-december-2021/welcome.png' alt='Screenshot of welcome screen'>
 欢迎界面截图
 </p>
 
@@ -83,7 +83,7 @@ Wear OS 磁贴截图
 -  由 [jannis3005] 更新的媒体播放器小组件设计
 
 <p class='img'>
-<img src='/images/blog/2021-12-21-android-december-2021/media_player.png' alt='Screenshot of Media Player Widget'>
+<img src='/home-assistant/images/blog/2021-12-21-android-december-2021/media_player.png' alt='Screenshot of Media Player Widget'>
 媒体播放器小组件截图
 </p>
 

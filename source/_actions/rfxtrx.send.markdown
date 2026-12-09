@@ -53,7 +53,7 @@ event:
 
 ## 了解更多
 
-- 要生成开关和灯具的事件代码，请参阅 RFXCOM RFXtrx 集成页面上的[生成代码](/integrations/rfxtrx/#generate-codes)。
+- 要生成开关和灯具的事件代码，请参阅 RFXCOM RFXtrx 集成页面上的[生成代码](/home-assistant/integrations/rfxtrx/#generate-codes)。
 
 {% include actions/try_it.md %}
 

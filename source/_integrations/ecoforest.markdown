@@ -19,7 +19,7 @@ ha_domain: ecoforest
 - 用户名：使用设备序列号，如图中 1 所示。
 - 密码：使用 Wi-Fi 密码的前 8 个字符，如图中 4 所示。
 
-![Ecoforest Credentials](/images/integrations/ecoforest/credentials.png)
+![Ecoforest Credentials](/home-assistant/images/integrations/ecoforest/credentials.png)
 
 {% include integrations/config_flow.md %}
 

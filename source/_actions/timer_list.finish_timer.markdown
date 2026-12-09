@@ -9,7 +9,7 @@ description: "提前结束一个计时器。"
 
 {% include actions/ui_header.md %}
 
-前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/integrations/timer_list/)。
+前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/home-assistant/integrations/timer_list/)。
 
 1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
 2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
@@ -32,7 +32,7 @@ Timer ID:
 
 使用 `timer_list.finish_timer` 作为 `action` 的值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[Get timers](/actions/timer_list.get_timers/) 返回的 ID。
+将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[Get timers](/home-assistant/actions/timer_list.get_timers/) 返回的 ID。
 
 {% example %}
 action: |
@@ -56,7 +56,7 @@ timer_id:
 
 ## 了解更多
 
-- 此动作会触发 [Timer finished](/triggers/timer_list.timer_finished/)，并将该计时器保留为已完成项。基础集成不提供通知声音。
+- 此动作会触发 [Timer finished](/home-assistant/triggers/timer_list.timer_finished/)，并将该计时器保留为已完成项。基础集成不提供通知声音。
 - 可用的动作取决于提供计时器列表的集成。
 - 计时器 ID 必须存在于每个目标列表中。未知的 ID 会导致错误。已完成或已取消的计时器不会发生变化。
 

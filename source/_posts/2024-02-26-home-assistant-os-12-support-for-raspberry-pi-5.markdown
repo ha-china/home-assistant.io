@@ -11,7 +11,7 @@ og_image: /images/blog/2024-02-haos12/haos12.png
 ---
 **TL;DR：** Home Assistant OS 12 增加了对 Raspberry Pi 5 和 ODROID-M1S 开发板的支持，Linux 内核更新至 6.6。此外，备份速度变得更快，附加组件现在可以标记自己不应被自动更新。
 
-<p><img src='/images/blog/2024-02-haos12/haos12.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2024-02-haos12/haos12.png' class='no-shadow' /></p>
 
 ## Raspberry Pi 5
 
@@ -19,7 +19,7 @@ og_image: /images/blog/2024-02-haos12/haos12.png
 
 与其他 Raspberry Pi 开发板相比，HAOS 不使用 U-Boot 作为额外的引导加载程序，而是利用 Raspberry Pi 内置的"tryboot"功能，在更新失败时自动回退到之前的版本。集成这一新的更新机制需要我们进行更长时间的测试。
 
-在我们的测试中，Raspberry Pi 5 更高的 CPU 主频（最高 2.4GHz）使 Home Assistant 的运行明显比之前的 Raspberry Pi 开发板更加流畅。此外，一块提供 NVMe SSD 支持的 Raspberry Pi HAT 可以让你为 Raspberry Pi 扩展快速、可靠且高性价比的存储。我们建议使用 SD 卡作为启动介质，并使用[数据磁盘功能](/common-tasks/os/#using-external-data-disk)将大部分 Home Assistant 安装内容转移到 NVMe 上。这很容易设置，并能保证可靠的启动。
+在我们的测试中，Raspberry Pi 5 更高的 CPU 主频（最高 2.4GHz）使 Home Assistant 的运行明显比之前的 Raspberry Pi 开发板更加流畅。此外，一块提供 NVMe SSD 支持的 Raspberry Pi HAT 可以让你为 Raspberry Pi 扩展快速、可靠且高性价比的存储。我们建议使用 SD 卡作为启动介质，并使用[数据磁盘功能](/home-assistant/common-tasks/os/#using-external-data-disk)将大部分 Home Assistant 安装内容转移到 NVMe 上。这很容易设置，并能保证可靠的启动。
 
 ## ODROID-M1S
 
@@ -37,7 +37,7 @@ Home Assistant OS 坚持使用 LTS（长期支持）内核，这类内核通常�
 
 Home Assistant Supervisor 和 Core 内置的备份功能已变得快得多。得益于 bdraco 的贡献，备份功能借助一个名为 isal 的库获得了更快的压缩速度，该库为压缩和解压提供了优化的底层函数。更重要的是，备份功能现在避免了中间拷贝，使其在较慢的存储介质上速度提升尤为明显。如果你之前因为备份太慢而使用未压缩备份，那么现在是时候重新尝试压缩备份了！😀
 
-<p><img src='/images/blog/2024-02-haos12/supervisor-backup-speed-improvements.png' class='no-shadow' alt='Comparison of the speed of a 100MB backup on a Home Assistant Yellow, between Supervisor 2023.12.1 and 2024.02.0.' /></p>
+<p><img src='/home-assistant/images/blog/2024-02-haos12/supervisor-backup-speed-improvements.png' class='no-shadow' alt='Comparison of the speed of a 100MB backup on a Home Assistant Yellow, between Supervisor 2023.12.1 and 2024.02.0.' /></p>
 
 Home Assistant OS 用户的备份功能是 Supervisor 的一部分。在过去几周的版本发布中，你应该已经逐步收到了这些改进。在撰写本文时，你的安装应该已经运行在内置所有这些改进的 Home Assistant Supervisor 2024.02.0 上。
 

@@ -31,7 +31,7 @@ ha_bluetooth: true
 
 ## 先决条件
 
-- 运行 Home Assistant 的设备上有一个可用的[蓝牙](/integrations/bluetooth)适配器。
+- 运行 Home Assistant 的设备上有一个可用的[蓝牙](/home-assistant/integrations/bluetooth)适配器。
 - Flic 按钮必须处于配对模式。要进入配对模式，请确保按钮当前未连接到任何设备，然后按住按钮 6 秒；如果按钮是全新的或已恢复出厂设置，则按住 1.5 秒。按钮最多可在配对模式中保持 30 秒。
 
 {% include integrations/config_flow.md %}

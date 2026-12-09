@@ -10,12 +10,12 @@ categories:
 - Core
 og_image: /images/blog/2019-01-release-86/zha.png
 ---
-今天我们发布了 Home Assistant 0.86。哇，这是一个非常棒的版本。第一件令人惊喜的事情是：我们过去 8 个月一直在开发的 Lovelace 用户界面，现在已成为 Home Assistant 的默认界面。我们有很多内容要讲，所以我们专门为 Lovelace 的发布写了一篇[单独的博客文章](/blog/2019/01/23/lovelace-released/)。
+今天我们发布了 Home Assistant 0.86。哇，这是一个非常棒的版本。第一件令人惊喜的事情是：我们过去 8 个月一直在开发的 Lovelace 用户界面，现在已成为 Home Assistant 的默认界面。我们有很多内容要讲，所以我们专门为 Lovelace 的发布写了一篇[单独的博客文章](/home-assistant/blog/2019/01/23/lovelace-released/)。
 
 接下来，我们更新了 [Home Assistant 演示](https://demo.home-assistant.io)。它更流畅、更炫酷，最棒的是：它包含四个功能完整的 Lovelace 用户界面供您把玩！您可以更改状态，或者进入配置模式来添加、编辑或重新组织卡片。我们现在的设置方式是，演示会随 Home Assistant 的最新版本自动更新，因此它将始终展示最新的功能。
 
 <p class='img'>
-  <a href="https://demo.home-assistant.io"><img src='/images/blog/2019-01-release-86/demo.png' alt='Screenshot of the new demo.'></a>
+  <a href="https://demo.home-assistant.io"><img src='/home-assistant/images/blog/2019-01-release-86/demo.png' alt='Screenshot of the new demo.'></a>
   新演示中 Lovelace 的截图。
 </p>
 
@@ -31,7 +31,7 @@ og_image: /images/blog/2019-01-release-86/zha.png
 Zigbee 团队还在为 2019 年规划许多很酷的功能。直接设备绑定（将遥控器直接与灯配对）已在开发中，他们还计划支持群组管理。定向和广播加入也即将到来（我们正在等待新的 Zigpy 版本发布）。对 Zigbee 用户来说是激动人心的时刻！
 
 <p class='img'>
-  <img src='/images/blog/2019-01-release-86/zha.png' alt='Screenshot of the Zigbee management panel.'>
+  <img src='/home-assistant/images/blog/2019-01-release-86/zha.png' alt='Screenshot of the Zigbee management panel.'>
   Zigbee 管理面板的截图。
 </p>
 

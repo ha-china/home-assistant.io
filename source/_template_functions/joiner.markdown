@@ -15,7 +15,7 @@ related_functions:
 
 `joiner` 模板函数会创建一个小型辅助对象，用于在循环中用分隔符连接各项。当你调用 joiner 时，它第一次返回空字符串，之后的每次调用都返回分隔符字符串。这避免了在循环中构建带分隔符的字符串时常见的开头或结尾多出分隔符的问题。
 
-当你需要对各项之间的分隔方式进行更多控制时，这为 [`join`](/template-functions/join/) 过滤器提供了一种替代方案。例如，如果你在循环中有条件地包含某些项，[`join`](/template-functions/join/) 过滤器可能无法正常工作，因为它作用于完整列表。而 `joiner` 只会在实际渲染的项之间输出分隔符。
+当你需要对各项之间的分隔方式进行更多控制时，这为 [`join`](/home-assistant/template-functions/join/) 过滤器提供了一种替代方案。例如，如果你在循环中有条件地包含某些项，[`join`](/home-assistant/template-functions/join/) 过滤器可能无法正常工作，因为它作用于完整列表。而 `joiner` 只会在实际渲染的项之间输出分隔符。
 
 {% include template_functions/usage.md %}
 

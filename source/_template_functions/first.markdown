@@ -47,9 +47,9 @@ value:
 
 ## 值得了解
 
-- 如果序列为空，则结果未定义。它会显示为空，并且模板编辑器会显示警告。如果模板进一步使用该结果，例如在 `(items | first).name` 中，则会报错。如果可能为空，请与 [`| default(value)`](/template-functions/default/) 链式使用。
+- 如果序列为空，则结果未定义。它会显示为空，并且模板编辑器会显示警告。如果模板进一步使用该结果，例如在 `(items | first).name` 中，则会报错。如果可能为空，请与 [`| default(value)`](/home-assistant/template-functions/default/) 链式使用。
 - 适用于任何序列，包括字符串（返回第一个字符）和生成器。
-- `first` 不会排序。它按接收到的顺序返回第一项。例如，[`expand`](/template-functions/expand/) 的结果并未排序，因此如果顺序很重要，请先添加 [`| sort(attribute="entity_id")`](/template-functions/sort/)。
+- `first` 不会排序。它按接收到的顺序返回第一项。例如，[`expand`](/home-assistant/template-functions/expand/) 的结果并未排序，因此如果顺序很重要，请先添加 [`| sort(attribute="entity_id")`](/home-assistant/template-functions/sort/)。
 
 {% include template_functions/try_it.md %}
 

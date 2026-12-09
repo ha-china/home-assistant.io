@@ -17,7 +17,7 @@ related:
     title: 关于蓝图
 ---
 
-**Template**（模板）{% term integration %} 允许创建从其他数据派生其值的实体。这是通过为实体的属性（如名称或状态）指定[模板](/docs/templating/)来实现的。
+**Template**（模板）{% term integration %} 允许创建从其他数据派生其值的实体。这是通过为实体的属性（如名称或状态）指定[模板](/home-assistant/docs/templating/)来实现的。
 
 目前 Home Assistant 支持以下实体类型：
 
@@ -94,11 +94,11 @@ template:
 
 如果您想更好地控制实体何时更新，可以定义触发器。触发器遵循与[自动化中的触发器][trigger-doc]相同的格式，工作方式也完全相同。此功能是基于 webhook 数据创建实体（[示例](#trigger-based-sensor-and-binary-sensor-storing-webhook-information)）或按计划更新实体的绝佳方式。
 
-每当触发器响应时，所有相关实体都会重新渲染，并且可以在模板中访问[触发器数据](/docs/automation/trigger-data/)。
+每当触发器响应时，所有相关实体都会重新渲染，并且可以在模板中访问[触发器数据](/home-assistant/docs/automation/trigger-data/)。
 
-当模板中引用的状态发生变化时，基于触发器的实体不会自动更新。可以通过为您希望触发更新的每个实体定义一个[状态改变触发器](/docs/automation/trigger/#state-trigger)来重新添加此功能。
+当模板中引用的状态发生变化时，基于触发器的实体不会自动更新。可以通过为您希望触发更新的每个实体定义一个[状态改变触发器](/home-assistant/docs/automation/trigger/#state-trigger)来重新添加此功能。
 
-没有 `from`、`to`、`not_from` 或 `not_to` 的**状态改变**触发器也会在仅实体的属性发生变化时触发。要仅在状态本身发生变化时触发，请添加 `to: null`。有关详细信息，请参阅[状态改变触发器](/triggers/state/#good-to-know)。
+没有 `from`、`to`、`not_from` 或 `not_to` 的**状态改变**触发器也会在仅实体的属性发生变化时触发。要仅在状态本身发生变化时触发，请添加 `to: null`。有关详细信息，请参阅[状态改变触发器](/home-assistant/triggers/state/#good-to-know)。
 
 {% important %}
 请小心针对此模板实体本身，或针对其状态或属性由它计算得出的实体的触发器。除非模板在更新后不再变化，否则每次更新都会再次触发该触发器，这种循环可能导致 Home Assistant 无响应。
@@ -127,9 +127,9 @@ template:
 
 #### 触发器变量
 
-某些触发器选项接受模板，例如事件触发器的事件类型。要在这些选项中使用您自己的值，请在 `trigger_variables` 下定义它们。其工作方式与[自动化中的触发器变量](/docs/automation/trigger/#trigger-variables)相同。
+某些触发器选项接受模板，例如事件触发器的事件类型。要在这些选项中使用您自己的值，请在 `trigger_variables` 下定义它们。其工作方式与[自动化中的触发器变量](/home-assistant/docs/automation/trigger/#trigger-variables)相同。
 
-触发器变量使用[受限模板](/docs/templating/limited-templates/)，因此它们无法使用诸如 `states()` 之类的函数。Home Assistant 在配置加载或重新加载时渲染它们一次。如果触发器变量无法渲染，Home Assistant 会记录错误，并且不会为该条目设置触发器。
+触发器变量使用[受限模板](/home-assistant/docs/templating/limited-templates/)，因此它们无法使用诸如 `states()` 之类的函数。Home Assistant 在配置加载或重新加载时渲染它们一次。如果触发器变量无法渲染，Home Assistant 会记录错误，并且不会为该条目设置触发器。
 
 渲染后，触发器变量也可用于 `variables`、`conditions`、`actions` 以及所有实体模板。实体动作（例如开关的 `turn_on` 动作）甚至可以在触发器响应之前使用它们。
 
@@ -159,19 +159,19 @@ template:
 
 {% configuration trigger-based %}
 actions:
-  description: 定义当触发器响应时要运行的动作（仅适用于基于触发器的实体）。可选。动作脚本设置的变量在评估实体模板时可用。这可用于通过动作与任何内容交互，特别是带有[响应数据](/docs/automation/action/#action-response-data)的动作。[参见动作文档](/docs/automation/action)。
+  description: 定义当触发器响应时要运行的动作（仅适用于基于触发器的实体）。可选。动作脚本设置的变量在评估实体模板时可用。这可用于通过动作与任何内容交互，特别是带有[响应数据](/home-assistant/docs/automation/action/#action-response-data)的动作。[参见动作文档](/home-assistant/docs/automation/action)。
   required: false
   type: list
 conditions:
-  description: 定义在触发器响应之后、执行任何动作或执行传感器更新之前必须满足的条件（仅适用于基于触发器的实体）。可选。[参见条件文档](/docs/automation/condition)。
+  description: 定义在触发器响应之后、执行任何动作或执行传感器更新之前必须满足的条件（仅适用于基于触发器的实体）。可选。[参见条件文档](/home-assistant/docs/automation/condition)。
   required: false
   type: list
 triggers:
-  description: 定义一个或多个自动化触发器以更新实体。可选。如果省略，则基于引用的实体进行更新。[参见触发器文档](/docs/automation/trigger)。
+  description: 定义一个或多个自动化触发器以更新实体。可选。如果省略，则基于引用的实体进行更新。[参见触发器文档](/home-assistant/docs/automation/trigger)。
   required: false
   type: list
 trigger_variables:
-  description: 变量定义的键值对，可用于接受模板的触发器选项中（仅适用于基于触发器的实体）。需要 `triggers`。值只能使用[受限模板](/docs/templating/limited-templates/)，并在配置加载或重新加载时渲染。渲染后的值也可用于 `variables`、`conditions`、`actions` 和实体模板。[参见触发器变量](#trigger-variables)。
+  description: 变量定义的键值对，可用于接受模板的触发器选项中（仅适用于基于触发器的实体）。需要 `triggers`。值只能使用[受限模板](/home-assistant/docs/templating/limited-templates/)，并在配置加载或重新加载时渲染。渲染后的值也可用于 `variables`、`conditions`、`actions` 和实体模板。[参见触发器变量](#trigger-variables)。
   required: false
   type: map
   keys:
@@ -223,7 +223,7 @@ template:
     type: template
     default: true
   conditions:
-    description: 定义在执行模板实体更新之前必须满足的条件（仅适用于基于触发器的实体）。可选。[参见条件文档](/docs/automation/condition)。
+    description: 定义在执行模板实体更新之前必须满足的条件（仅适用于基于触发器的实体）。可选。[参见条件文档](/home-assistant/docs/automation/condition)。
     required: false
     type: list
   default_entity_id:
@@ -408,7 +408,7 @@ Name:
 State:
   description: 一个模板，通过判断值为 true 还是 false 来确定传感器的开/关状态。
 Device class:
-  description: 用于选择传感器开/关措辞和图标的[设备类别](/integrations/binary_sensor/#device-class)。
+  description: 用于选择传感器开/关措辞和图标的[设备类别](/home-assistant/integrations/binary_sensor/#device-class)。
 Device:
   description: 要将此辅助元素附加到的现有设备。
 Availability:
@@ -449,7 +449,7 @@ binary_sensor:
       required: false
       type: time
     device_class:
-      description: 设置[设备类别](/integrations/binary_sensor/#device-class)，改变 UI 中显示的设备状态和图标。
+      description: 设置[设备类别](/home-assistant/integrations/binary_sensor/#device-class)，改变 UI 中显示的设备状态和图标。
       required: false
       type: device_class
       default: None
@@ -601,7 +601,7 @@ Name:
 Actions on press:
   description: 按下按钮时运行的一个或多个动作。
 Device class:
-  description: 用于选择按钮措辞和图标的[设备类别](/integrations/button/#device-class)。
+  description: 用于选择按钮措辞和图标的[设备类别](/home-assistant/integrations/button/#device-class)。
 Device:
   description: 要将此辅助元素附加到的现有设备。
 Availability:
@@ -626,7 +626,7 @@ button:
           required: true
           type: template
     device_class:
-      description: 设置[设备类别](/integrations/button/#device-class)，改变 UI 中显示的图标。
+      description: 设置[设备类别](/home-assistant/integrations/button/#device-class)，改变 UI 中显示的图标。
       required: false
       type: device_class
     press:
@@ -952,7 +952,7 @@ Position:
 Actions on set position:
   description: 设置位置时运行的动作。
 Device class:
-  description: 用于选择卷帘状态措辞和图标的[设备类别（device class）](/integrations/cover/#device-class)。
+  description: 用于选择卷帘状态措辞和图标的[设备类别（device class）](/home-assistant/integrations/cover/#device-class)。
 Device:
   description: 要将此辅助元素（helper）附加到的现有设备。
 Availability:
@@ -987,7 +987,7 @@ cover:
       type: template
       default: "[0]"
     device_class:
-      description: 设置[设备类别（device class）](/integrations/cover/#device-class)，更改 UI 中显示的设备状态和图标。
+      description: 设置[设备类别（device class）](/home-assistant/integrations/cover/#device-class)，更改 UI 中显示的设备状态和图标。
       required: false
       type: string
     open_cover:
@@ -1113,13 +1113,13 @@ template:
 
 ### 卷帘倾斜位置
 
-默认情况下，模板卷帘的叶片在倾斜位置 `0` 时关闭，在 `100` 时打开。有些卷帘的工作方式不同。例如，许多百叶窗的叶片在中间打开，在两端关闭。要描述这种情况，请使用 `open_tilt_position` 和 `closed_tilt_positions` 选项。如果您知道叶片的角度，请改用 `tilt_start_angle` 和 `tilt_end_angle`。更多背景信息，请参阅[倾斜位置](/integrations/cover/#tilt-positions)。
+默认情况下，模板卷帘的叶片在倾斜位置 `0` 时关闭，在 `100` 时打开。有些卷帘的工作方式不同。例如，许多百叶窗的叶片在中间打开，在两端关闭。要描述这种情况，请使用 `open_tilt_position` 和 `closed_tilt_positions` 选项。如果您知道叶片的角度，请改用 `tilt_start_angle` 和 `tilt_end_angle`。更多背景信息，请参阅[倾斜位置](/home-assistant/integrations/cover/#tilt-positions)。
 
 这些选项会改变卷帘处理倾斜动作的方式：
 
-- [打开卷帘倾斜](/actions/cover.open_cover_tilt/)将叶片移动到打开的倾斜位置。
-- [关闭卷帘倾斜](/actions/cover.close_cover_tilt/)将叶片移动到关闭的倾斜位置。如果叶片在两端都关闭，卷帘会在与打开位置同一侧的末端关闭它们，与当前倾斜位置同侧。这样，叶片就不会经过打开位置转动。如果当前倾斜位置未知，叶片将在 `0` 处关闭。
-- [切换卷帘倾斜](/actions/cover.toggle_cover_tilt/)和场景也使用这些位置。
+- [打开卷帘倾斜](/home-assistant/actions/cover.open_cover_tilt/)将叶片移动到打开的倾斜位置。
+- [关闭卷帘倾斜](/home-assistant/actions/cover.close_cover_tilt/)将叶片移动到关闭的倾斜位置。如果叶片在两端都关闭，卷帘会在与打开位置同一侧的末端关闭它们，与当前倾斜位置同侧。这样，叶片就不会经过打开位置转动。如果当前倾斜位置未知，叶片将在 `0` 处关闭。
+- [切换卷帘倾斜](/home-assistant/actions/cover.toggle_cover_tilt/)和场景也使用这些位置。
 
 如果这些值不能相互匹配，例如打开位置同时被列为关闭位置，Home Assistant 会记录错误并使用默认的倾斜位置。
 
@@ -1340,7 +1340,7 @@ Last fired event type:
 Event types:
   description: 获取可用事件类型列表的模板。
 Device class:
-  description: 用于选择事件措辞和图标的[设备类别（device class）](/integrations/event/#device-class)。可选 **Button**、**Doorbell** 或 **Motion**。只能在创建辅助元素时设置。
+  description: 用于选择事件措辞和图标的[设备类别（device class）](/home-assistant/integrations/event/#device-class)。可选 **Button**、**Doorbell** 或 **Motion**。只能在创建辅助元素时设置。
 Device:
   description: 要将此辅助元素（helper）附加到的现有设备。
 Availability:
@@ -1364,7 +1364,7 @@ event:
           required: true
           type: template
     device_class:
-      description: 设置[设备类别](/integrations/event/#device-class)，改变在用户界面中显示的设备状态和图标。
+      description: 设置[设备类别](/home-assistant/integrations/event/#device-class)，改变在用户界面中显示的设备状态和图标。
       required: false
       type: string
     event_type:
@@ -1774,7 +1774,7 @@ template:
 
 ### 使用本地托管的图像
 
-您还可以使用托管在 `www` 文件夹中的本地图像（参见[托管文件](/integrations/http/#hosting-files)）。`url` 值必须是完整的 URL（需要以 `http://` 或 `https://` 开头），因此不支持单独使用 `/local/...`。例如，如果您的图像存储在 `/config/www/test.png`，请将 `url` 设置为 `http://homeassistant.local:8123/local/test.png` 或 `http://192.168.1.10:8123/local/test.png`，具体取决于 Home Assistant 的配置方式和本地 IP 地址。
+您还可以使用托管在 `www` 文件夹中的本地图像（参见[托管文件](/home-assistant/integrations/http/#hosting-files)）。`url` 值必须是完整的 URL（需要以 `http://` 或 `https://` 开头），因此不支持单独使用 `/local/...`。例如，如果您的图像存储在 `/config/www/test.png`，请将 `url` 设置为 `http://homeassistant.local:8123/local/test.png` 或 `http://192.168.1.10:8123/local/test.png`，具体取决于 Home Assistant 的配置方式和本地 IP 地址。
 
 ## 灯
 
@@ -2119,7 +2119,7 @@ template:
 
 ### 基于状态的灯光 - 影院音量控制
 
-此示例展示了一个实际上代表家庭影院音量的灯光。此集成让您可以灵活地提供任何您想要发送给接收方的数据，包括您可能需要进行的任何刻度转换；[媒体播放器集成](/integrations/media_player/)需要一个从 `0.0` 到 `1.0` 的浮点百分比值。
+此示例展示了一个实际上代表家庭影院音量的灯光。此集成让您可以灵活地提供任何您想要发送给接收方的数据，包括您可能需要进行的任何刻度转换；[媒体播放器集成](/home-assistant/integrations/media_player/)需要一个从 `0.0` 到 `1.0` 的浮点百分比值。
 
 ```yaml
 # Example configuration.yaml entry
@@ -2394,7 +2394,7 @@ template:
 
 ### 基于状态的锁 - 密码
 
-此示例展示了一个从开关复制数据的锁。它需要一个定义为[密钥](/docs/configuration/secrets)的 PIN 码才能解锁，上锁则无需代码。请注意，代码的实际有效性检查是 `unlock` 动作的一部分，应始终在该动作中或在这些动作调用的脚本中进行。这样，您不仅可以针对静态值进行代码校验，还可以针对动态值进行校验（例如 TOTP）。
+此示例展示了一个从开关复制数据的锁。它需要一个定义为[密钥](/home-assistant/docs/configuration/secrets)的 PIN 码才能解锁，上锁则无需代码。请注意，代码的实际有效性检查是 `unlock` 动作的一部分，应始终在该动作中或在这些动作调用的脚本中进行。这样，您不仅可以针对静态值进行代码校验，还可以针对动态值进行校验（例如 TOTP）。
 
 ```yaml
 template:
@@ -2469,7 +2469,7 @@ Source list:
 Actions on select source:
   description: 选择音源时运行的动作。所选音源可在 `source` 变量中获取。如果设置了此项，则还必须设置 **Source list**。
 Device class:
-  description: "[媒体播放器的类型](/integrations/media_player/#device-class)，例如电视、扬声器、功放或投影仪。只能在创建辅助元素时设置此项。"
+  description: "[媒体播放器的类型](/home-assistant/integrations/media_player/#device-class)，例如电视、扬声器、功放或投影仪。只能在创建辅助元素时设置此项。"
 Device:
   description: 要将此辅助元素附加到的现有设备。
 Availability:
@@ -2509,7 +2509,7 @@ media_player:
       required: false
       type: action
     device_class:
-      description: 设置[设备的类型](/integrations/media_player/#device-class)，从而改变 UI 上显示的设备状态和图标。有效值为 `tv`、`speaker`、`receiver` 和 `projector`。
+      description: 设置[设备的类型](/home-assistant/integrations/media_player/#device-class)，从而改变 UI 上显示的设备状态和图标。有效值为 `tv`、`speaker`、`receiver` 和 `projector`。
       required: false
       type: string
     is_volume_muted:
@@ -2750,7 +2750,7 @@ template:
 Name:
   description: 数字实体的名称。
 Device class:
-  description: 用于选择数字实体的措辞和图标的[设备类别（device class）](/integrations/number/#device-class)。
+  description: 用于选择数字实体的措辞和图标的[设备类别（device class）](/home-assistant/integrations/number/#device-class)。
 State:
   description: 获取数字实体当前值的模板。
 Minimum value:
@@ -2788,7 +2788,7 @@ number:
           required: true
           type: template
     device_class:
-      description: 设置[设备类别](/integrations/number/#device-class)，从而更改 UI 中显示的设备状态和图标。
+      description: 设置[设备类别](/home-assistant/integrations/number/#device-class)，从而更改 UI 中显示的设备状态和图标。
       required: false
       type: device_class
     max:
@@ -2816,7 +2816,7 @@ number:
       type: template
       default: optimistic
     unit_of_measurement:
-      description: 定义数字实体的测量单位（如有）。设置 `device_class` 后，单位必须是[该设备类别所列单位](/integrations/number/#list-of-available-device-classes)之一。
+      description: 定义数字实体的测量单位（如有）。设置 `device_class` 后，单位必须是[该设备类别所列单位](/home-assistant/integrations/number/#list-of-available-device-classes)之一。
       required: false
       type: string
       default: None
@@ -3017,9 +3017,9 @@ State:
 Unit of measurement:
   description: 传感器的测量单位（如有）。
 Device class:
-  description: 用于选择显示格式和图标的[设备类别](/integrations/sensor/#device-class)。
+  description: 用于选择显示格式和图标的[设备类别](/home-assistant/integrations/sensor/#device-class)。
 State class:
-  description: "[状态类别（state class）](/integrations/sensor/#state-class)，用于控制传感器的历史记录是否保存为长期统计数据。"
+  description: "[状态类别（state class）](/home-assistant/integrations/sensor/#state-class)，用于控制传感器的历史记录是否保存为长期统计数据。"
 Device:
   description: 要将此辅助元素附加到的现有设备。
 Availability:
@@ -3044,7 +3044,7 @@ sensor:
           required: true
           type: template
     device_class:
-      description: 设置[设备类别](/integrations/sensor/#device-class)，用于选择 UI 中的显示格式和图标。它不会设置 `unit_of_measurement`。
+      description: 设置[设备类别](/home-assistant/integrations/sensor/#device-class)，用于选择 UI 中的显示格式和图标。它不会设置 `unit_of_measurement`。
       required: false
       type: string
       default: None
@@ -3058,12 +3058,12 @@ sensor:
       required: true
       type: template
     state_class:
-      description: "传感器的[状态类别](/integrations/sensor/#state-class)。这还会根据用户配置文件的数字格式设置来显示值，并影响历史可视化中作为连续值的图形呈现。如果你希望将传感器包含在 {% term "Long-term statistics" %} 中，请包含此键并分配适当的值。"
+      description: "传感器的[状态类别](/home-assistant/integrations/sensor/#state-class)。这还会根据用户配置文件的数字格式设置来显示值，并影响历史可视化中作为连续值的图形呈现。如果你希望将传感器包含在 {% term "Long-term statistics" %} 中，请包含此键并分配适当的值。"
       required: false
       type: string
       default: None
     unit_of_measurement:
-      description: "定义传感器的测量单位（如有）。设置 `device_class` 后，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。这还会根据用户配置文件的数字格式设置来显示值，并影响历史可视化中作为连续值的图形呈现。"
+      description: "定义传感器的测量单位（如有）。设置 `device_class` 后，单位必须是[该设备类别所列单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。这还会根据用户配置文件的数字格式设置来显示值，并影响历史可视化中作为连续值的图形呈现。"
       required: false
       type: string
       default: None
@@ -3119,7 +3119,7 @@ template:
 
 ### 基于状态的传感器 - 修改另一个传感器的输出
 
-如果你不喜欢某个传感器输出的措辞，模板传感器（Template Sensor）也能帮上忙。作为一个简单的例子，让我们重命名 [Sun 集成](/integrations/sun/)的输出：
+如果你不喜欢某个传感器输出的措辞，模板传感器（Template Sensor）也能帮上忙。作为一个简单的例子，让我们重命名 [Sun 集成](/home-assistant/integrations/sun/)的输出：
 
 ```yaml
 template:
@@ -3435,7 +3435,7 @@ Backup:
 Specific version:
   description: 启用或禁用在安装动作 **Actions on install** 中使用特定版本（`specific_version`）。默认为禁用。
 Device class:
-  description: 更新的[设备类别](/integrations/update/#device-class)。
+  description: 更新的[设备类别](/home-assistant/integrations/update/#device-class)。
 Device:
   description: 要将此辅助元素附加到的现有设备。
 Availability:
@@ -3466,7 +3466,7 @@ update:
       required: false
       type: boolean
     device_class:
-      description: 设置更新的[设备类别](/integrations/update/#device-class)。
+      description: 设置更新的[设备类别](/home-assistant/integrations/update/#device-class)。
       required: false
       type: device_class
       default: None
@@ -3693,7 +3693,7 @@ template:
 
 ### 基于状态的吸尘器 - 使用 Harmony Hub 控制吸尘器
 
-此示例展示了如何使用模板吸尘器，通过 [Harmony Hub Remote 集成](/integrations/harmony)来控制红外吸尘器。
+此示例展示了如何使用模板吸尘器，通过 [Harmony Hub Remote 集成](/home-assistant/integrations/harmony)来控制红外吸尘器。
 
 ```yaml
 template:
@@ -3923,7 +3923,7 @@ template:
 Name:
   description: 天气实体的名称。
 Condition:
-  description: 获取当前天气状况的模板。它必须解析为 Home Assistant [可识别的天气状况](/integrations/weather/#condition-mapping)之一，否则状态将变为 `unknown`，并且不会显示在仪表盘上。
+  description: 获取当前天气状况的模板。它必须解析为 Home Assistant [可识别的天气状况](/home-assistant/integrations/weather/#condition-mapping)之一，否则状态将变为 `unknown`，并且不会显示在仪表盘上。
 Humidity:
   description: 获取当前湿度的模板。
 Temperature:
@@ -3931,9 +3931,9 @@ Temperature:
 Temperature unit:
   description: 温度模板输出所使用的单位。可选 **°C**、**°F** 或 **K**。
 Forecast daily:
-  description: 获取[每日预报数据](/integrations/template/#daily-weather-forecast)的模板。
+  description: 获取[每日预报数据](/home-assistant/integrations/template/#daily-weather-forecast)的模板。
 Forecast hourly:
-  description: 获取[每小时预报数据](/integrations/template/#hourly-weather-forecast)的模板。
+  description: 获取[每小时预报数据](/home-assistant/integrations/template/#hourly-weather-forecast)的模板。
 Device:
   description: 要将此辅助元素附加到的现有设备。
 Availability:
@@ -3971,7 +3971,7 @@ weather:
       required: false
       type: template
     condition:
-      description: 当前天气状况。它必须解析为 Home Assistant [可识别的天气状况](/integrations/weather/#condition-mapping)之一。
+      description: 当前天气状况。它必须解析为 Home Assistant [可识别的天气状况](/home-assistant/integrations/weather/#condition-mapping)之一。
       required: true
       type: template
     dew_point:
@@ -4083,11 +4083,11 @@ template:
 
 ### Condition
 
-`condition` *必须*匹配 Home Assistant 定义的状况之一。请参阅[天气状况映射](/integrations/weather/#condition-mapping)。如果不匹配，状态将为 'unknown'，因此无法在仪表盘中使用。
+`condition` *必须*匹配 Home Assistant 定义的状况之一。请参阅[天气状况映射](/home-assistant/integrations/weather/#condition-mapping)。如果不匹配，状态将为 'unknown'，因此无法在仪表盘中使用。
 
 ### 天气预报数据
 
-天气预报选项应返回一个字典列表，其中每个字典包含当前时间范围的[预报信息](/integrations/weather/#action-weatherget_forecasts)。每种预报类型的数据略有不同：`hourly`、`daily` 和 `twice_daily`。
+天气预报选项应返回一个字典列表，其中每个字典包含当前时间范围的[预报信息](/home-assistant/integrations/weather/#action-weatherget_forecasts)。每种预报类型的数据略有不同：`hourly`、`daily` 和 `twice_daily`。
 
 #### 每小时天气预报
 
@@ -4103,7 +4103,7 @@ template:
 
 ### 基于触发器的天气 - 来自响应数据的天气预报
 
-此示例演示了如何使用 `action` 调用[带响应数据的动作](/docs/automation/action/#action-response-data)，并在模板中使用该响应。
+此示例演示了如何使用 `action` 调用[带响应数据的动作](/home-assistant/docs/automation/action/#action-response-data)，并在模板中使用该响应。
 
 ```yaml
 template:
@@ -4190,7 +4190,7 @@ curl --header "Content-Type: application/json" \
 
 ## 模板和动作变量
 
-基于状态和基于触发器的模板实体在其模板和动作中可以使用特殊的模板变量 `this`。`this` 变量是实体的当前[状态对象](/docs/configuration/state_object)，有助于在模板和动作中对实体的状态和属性进行[自引用](#self-referencing)。基于触发器的实体还提供[触发器数据](/docs/automation/trigger-data/)。
+基于状态和基于触发器的模板实体在其模板和动作中可以使用特殊的模板变量 `this`。`this` 变量是实体的当前[状态对象](/home-assistant/docs/configuration/state_object)，有助于在模板和动作中对实体的状态和属性进行[自引用](#self-referencing)。基于触发器的实体还提供[触发器数据](/home-assistant/docs/automation/trigger-data/)。
 
 {% note %}
 使用 `this` 进行自引用时，提供的是在渲染模板以计算新状态之前实体的状态和属性。换句话说，它包含的是先前的状态。
@@ -4234,7 +4234,7 @@ template:
 [定义一个触发器](#trigger-based-template-entities)可以避免速率限制，并更好地控制实体更新。
 {% endtip %}
 
-当 [`states`](/template-functions/states/) 在模板中单独使用以遍历系统上的所有状态时，只要访问了状态的任何部分，每次发生任何状态改变事件时模板都会重新渲染。当仅统计状态数量时，只有在系统中添加或移除状态时模板才会重新渲染。在拥有大量实体或每天有数十万次状态改变事件的繁忙系统上，模板的重新渲染次数可能会超出预期。
+当 [`states`](/home-assistant/template-functions/states/) 在模板中单独使用以遍历系统上的所有状态时，只要访问了状态的任何部分，每次发生任何状态改变事件时模板都会重新渲染。当仅统计状态数量时，只有在系统中添加或移除状态时模板才会重新渲染。在拥有大量实体或每天有数十万次状态改变事件的繁忙系统上，模板的重新渲染次数可能会超出预期。
 
 在下面的示例中，由于我们遍历所有可用实体，重新渲染被限制为每分钟一次：
 
@@ -4282,9 +4282,9 @@ Home Assistant 会跟踪模板中引用的实体，并在其中任一实体改�
 
 ### 启动
 
-如果您使用的平台状态在启动期间可能不可用，模板传感器（Template Sensor）可能会获得 `unknown` 状态。为避免这种情况，请在模板中使用 [`states()`](/template-functions/states/) 函数。例如，您应该将 {% raw %}`{{ states.sensor.moon.state }}`{% endraw %} 替换为以下等效写法，它在实体尚不可用时不会导致错误：{% raw %}`{{ states('sensor.moon') }}` {% endraw %}。在实体存在之前，它会返回 `unknown`。
+如果您使用的平台状态在启动期间可能不可用，模板传感器（Template Sensor）可能会获得 `unknown` 状态。为避免这种情况，请在模板中使用 [`states()`](/home-assistant/template-functions/states/) 函数。例如，您应该将 {% raw %}`{{ states.sensor.moon.state }}`{% endraw %} 替换为以下等效写法，它在实体尚不可用时不会导致错误：{% raw %}`{{ states('sensor.moon') }}` {% endraw %}。在实体存在之前，它会返回 `unknown`。
 
-[`is_state()`](/template-functions/is_state/) 函数也是如此。您应该将 {% raw %}`{{ states.switch.source.state == 'on' }}`{% endraw %} 替换为以下等效写法，它返回 `true` 或 `false` 而不是错误：
+[`is_state()`](/home-assistant/template-functions/is_state/) 函数也是如此。您应该将 {% raw %}`{{ states.switch.source.state == 'on' }}`{% endraw %} 替换为以下等效写法，它返回 `true` 或 `false` 而不是错误：
 
 ```yaml
 {{ is_state('switch.source', 'on') }}

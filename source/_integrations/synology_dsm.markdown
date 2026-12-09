@@ -11,7 +11,7 @@ ha_domain: synology_dsm
 {% warning %}
 此传感器会在您的 Synology NAS 处于休眠模式时将其唤醒。
 
-默认轮询间隔为 15 分钟。如有需要，您也可以[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
+默认轮询间隔为 15 分钟。如有需要，您也可以[定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。
 
 来自 [Surveillance Station](https://www.synology.com/en-us/surveillance) 的摄像头或家庭模式开关将每 30 秒获取一次。如果您不希望 NAS 被如此频繁地获取，请禁用这些实体。
 {% endwarning %}
@@ -46,7 +46,7 @@ ha_domain: synology_dsm
 
 NAS 也可以用作 {% term backup %} 备份位置，而无需将 NAS 作为网络驱动器添加到 Home Assistant（_这需要 DSM 6.0 及更高版本_）。为此，您需要为该用户设置正确的权限（_参见上文[单独的用户配置](#separate-user-configuration)_），之后，您就可以在集成选项中选择共享文件夹并定义一个相对路径作为备份位置（{% my integrations title="**Settings** > **Devices & services**" %} > **Synology DSM** > _选择实例_ > **Configure**）
 
-配置备份位置后，如果您希望自动备份存储在 NAS 上，请[将其启用为自动备份的位置](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)。
+配置备份位置后，如果您希望自动备份存储在 NAS 上，请[将其启用为自动备份的位置](/home-assistant/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)。
 
 {% important %}
 
@@ -94,7 +94,7 @@ NAS 也可以用作 {% term backup %} 备份位置，而无需将 NAS 作为网�
 
 ### 常规传感器
 
-报告 NAS 内部温度和运行时间的实体。运行时间传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+报告 NAS 内部温度和运行时间的实体。运行时间传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ### 磁盘传感器
 
@@ -136,7 +136,7 @@ NAS 也可以用作 {% term backup %} 备份位置，而无需将 NAS 作为网�
 
 关闭 NAS。
 
-要通过自动化或脚本重启或关闭 NAS，请使用[**按下按钮**](/actions/button.press/)动作来定位按钮实体。
+要通过自动化或脚本重启或关闭 NAS，请使用[**按下按钮**](/home-assistant/actions/button.press/)动作来定位按钮实体。
 
 ## 选择器
 
@@ -176,19 +176,19 @@ NAS 也可以用作 {% term backup %} 备份位置，而无需将 NAS 作为网�
 
 ## UPS 支持
 
-此集成不直接支持连接到 NAS 的 UPS 系统，但可以通过 [Network UPS Tools (NUT)](/integrations/nut) 集成来实现。您需要在 NAS 设置中启用 UPS 支持，如 Synology 官方 [UPS](https://kb.synology.com/en-me/DSM/help/DSM/AdminCenter/system_hardware_ups) 文档中所述，然后通过 NUT 集成将 NAS 作为 UPS 服务器进行集成。以下是一个大致的分步指南：
+此集成不直接支持连接到 NAS 的 UPS 系统，但可以通过 [Network UPS Tools (NUT)](/home-assistant/integrations/nut) 集成来实现。您需要在 NAS 设置中启用 UPS 支持，如 Synology 官方 [UPS](https://kb.synology.com/en-me/DSM/help/DSM/AdminCenter/system_hardware_ups) 文档中所述，然后通过 NUT 集成将 NAS 作为 UPS 服务器进行集成。以下是一个大致的分步指南：
 
 1. 在 NAS 设置中的 **Control Panel** > **Hardware & Power** > **UPS** 下激活 **Enable UPS support**。
 2. 激活 **Enable network UPS server**。
 3. 选择 **Permitted Synology NAS Devices** 并添加您的 Home Assistant 实例的 IP 地址。
-4. 设置 [Network UPS Tools (NUT)](/integrations/nut) 集成。
+4. 设置 [Network UPS Tools (NUT)](/home-assistant/integrations/nut) 集成。
    - **Host**：您的 NAS 的 IP 地址或主机名。
    - **Port**：保持默认值（_3493_）。
    - **Username** 和 **Password**：保持为空，因为 NAS 不支持 NUT 服务器的凭据。
 
 ## 故障排除
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，一旦问题再次出现，就停止调试日志（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集了调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，一旦问题再次出现，就停止调试日志（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果您已收集了调试日志和诊断数据，请在问题报告中一并提供。
 
 ### “Transmission failed”错误
 

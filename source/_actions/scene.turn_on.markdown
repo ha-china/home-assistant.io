@@ -73,7 +73,7 @@ transition:
 
 - 只有灯支持过渡，而且灯本身也必须支持过渡。使用过渡时，场景不必只包含灯。
 - 场景状态会显示它上次被激活的时间。这样就可以在 UI 中轻松检查某个场景是否运行过。
-- 要应用一组状态而不先创建场景，请使用[应用场景（Apply scene）](/actions/scene.apply/)。
+- 要应用一组状态而不先创建场景，请使用[应用场景（Apply scene）](/home-assistant/actions/scene.apply/)。
 
 {% include actions/try_it.md %}
 

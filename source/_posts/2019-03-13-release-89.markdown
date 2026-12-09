@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2019-03-release-89/components.png
 ---
-<a href='/integrations/#version/0.89'><img src='/images/blog/2019-03-release-89/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.89'><img src='/home-assistant/images/blog/2019-03-release-89/components.png' style='border: 0;box-shadow: none;'></a>
 
 0.89 版本发布时间到了。这又是一个很棒的新版本，包含一些很酷的新功能、错误修复和改进。第一个很酷的新功能是又有一款汽车被集成到 Home Assistant 中：Nissan Leaf。deConz 和 SmartThings 集成也在持续扩展，以覆盖更多设备。
 

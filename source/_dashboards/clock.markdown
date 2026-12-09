@@ -16,7 +16,7 @@ The Clock card shows the current time as a digital or an analog clock.
 You can choose the size, show the date, and use another time zone, for example to show the time in another city.
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_analog_minute_ticks_border.png' alt='Analog clock with a border, a mark for every minute, and a red seconds hand'>
+<img src='/home-assistant/images/dashboards/clock_card_analog_minute_ticks_border.png' alt='Analog clock with a border, a mark for every minute, and a red seconds hand'>
 For example, an analog clock card. The default style is digital.
 </p>
 
@@ -39,7 +39,7 @@ Display seconds:
 No background:
   description: Removes the background of the card.
 Date:
-  description: "Shows the date with the time. Select a preset, like **Short** or **Long**, or select **Custom** to choose and order the date parts yourself. If you leave it empty, no date is shown. For the presets and parts, refer to [Formatting the date](/dashboards/date/#formatting-the-date) on the Date card page."
+  description: "Shows the date with the time. Select a preset, like **Short** or **Long**, or select **Custom** to choose and order the date parts yourself. If you leave it empty, no date is shown. For the presets and parts, refer to [Formatting the date](/home-assistant/dashboards/date/#formatting-the-date) on the Date card page."
 Time format:
   description: "This setting is only shown for the digital clock. **Use user settings** follows the time format in your user profile. You can also select **Auto (use language setting)**, **Use system locale**, **12 hours (AM/PM)**, or **24 hours**."
 Border:
@@ -100,7 +100,7 @@ no_background:
   required: false
   default: false
 date_format:
-  description: "Shows the date with the time, either as a preset or as a list of date parts. If left empty, no date is shown. For the available presets and parts, refer to [Formatting the date](/dashboards/date/#formatting-the-date) on the Date card page."
+  description: "Shows the date with the time, either as a preset or as a list of date parts. If left empty, no date is shown. For the available presets and parts, refer to [Formatting the date](/home-assistant/dashboards/date/#formatting-the-date) on the Date card page."
   type: [string, list]
   required: false
 time_format:
@@ -163,7 +163,7 @@ type: clock
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_default.png' alt='Small digital clock showing 21:50'>
+<img src='/home-assistant/images/dashboards/clock_card_default.png' alt='Small digital clock showing 21:50'>
 A small digital clock
 </p>
 
@@ -177,7 +177,7 @@ show_seconds: true
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_large.png' alt='Large digital clock showing 09:50 PM with 28 seconds'>
+<img src='/home-assistant/images/dashboards/clock_card_large.png' alt='Large digital clock showing 09:50 PM with 28 seconds'>
 A large digital clock with seconds
 </p>
 
@@ -191,7 +191,7 @@ show_seconds: false
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_medium.png' alt='Medium-sized digital clock showing 09:50 PM'>
+<img src='/home-assistant/images/dashboards/clock_card_medium.png' alt='Medium-sized digital clock showing 09:50 PM'>
 A medium-sized digital clock
 </p>
 
@@ -207,7 +207,7 @@ title: London 💂
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_london.png' alt='Digital clock titled London, showing 21:50 with 28 seconds'>
+<img src='/home-assistant/images/dashboards/clock_card_london.png' alt='Digital clock titled London, showing 21:50 with 28 seconds'>
 A clock in the London time zone
 </p>
 
@@ -223,7 +223,7 @@ title: New York 🦅
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_new_york.png' alt='Digital clock titled New York, showing 04:50 PM with 28 seconds'>
+<img src='/home-assistant/images/dashboards/clock_card_new_york.png' alt='Digital clock titled New York, showing 04:50 PM with 28 seconds'>
 A clock in the New York time zone
 </p>
 
@@ -246,7 +246,7 @@ ticks: hour
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_analog_hour_ticks.png' alt='Analog clock without a border, with a mark for every hour'>
+<img src='/home-assistant/images/dashboards/clock_card_analog_hour_ticks.png' alt='Analog clock without a border, with a mark for every hour'>
 An analog clock with hour marks
 </p>
 
@@ -262,7 +262,7 @@ ticks: minute
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_analog_minute_ticks_border.png' alt='Analog clock with a border, a mark for every minute, and a red seconds hand'>
+<img src='/home-assistant/images/dashboards/clock_card_analog_minute_ticks_border.png' alt='Analog clock with a border, a mark for every minute, and a red seconds hand'>
 An analog clock with minute marks and a seconds hand
 </p>
 
@@ -280,6 +280,6 @@ title: Mountain Time
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_analog_no_ticks_border_title_mountain_time.png' alt='Analog clock titled Mountain Time, with a border, no marks, and a red seconds hand'>
+<img src='/home-assistant/images/dashboards/clock_card_analog_no_ticks_border_title_mountain_time.png' alt='Analog clock titled Mountain Time, with a border, no marks, and a red seconds hand'>
 An analog clock with a title and no marks
 </p>

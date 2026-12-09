@@ -23,7 +23,7 @@ ha_domain: spotify
 
 3. 选择右上角的 [**Create app**](https://developer.spotify.com/dashboard/create) 按钮。
   
-    ![Spotify Developer Dashboard](/images/integrations/spotify/create-spotify-application.png)
+    ![Spotify Developer Dashboard](/home-assistant/images/integrations/spotify/create-spotify-application.png)
 
 4. 输入名称和描述；您可以随意使用任何您喜欢的名称和描述。
 
@@ -33,7 +33,7 @@ ha_domain: spotify
 
     - 请复制并粘贴上面的确切 URL。您**不需要**更改它。
 
-    ![Creating a Spotify Application](/images/integrations/spotify/create-spotify-application.png)
+    ![Creating a Spotify Application](/home-assistant/images/integrations/spotify/create-spotify-application.png)
 
 5. 选择 Web API。
 
@@ -41,17 +41,17 @@ ha_domain: spotify
 
 7. Spotify 现在会显示您刚创建的新应用程序。选择右上角的 **Settings** 按钮进行配置。
 
-   ![Edit the Spotify Application settings](/images/integrations/spotify/edit-settings.png)
+   ![Edit the Spotify Application settings](/home-assistant/images/integrations/spotify/edit-settings.png)
 
 8. 在开始配置 Home Assistant 之前，我们需要获取 Home Assistant 所需的应用程序凭据。
 
    - 选择 **View client secret** 按钮以显示客户端密钥。
 
-   ![Show the client secret of the Spotify Application](/images/integrations/spotify/show-client-secret.png)
+   ![Show the client secret of the Spotify Application](/home-assistant/images/integrations/spotify/show-client-secret.png)
 
 9. _"Client ID"_ 和 _"Client secret"_ 是 Home Assistant 与 Spotify 通信所需的两项信息，也就是我们所说的：应用程序凭据。
 
-   ![Get the application credentials from the Spotify Application](/images/integrations/spotify/application-credentials.png)
+   ![Get the application credentials from the Spotify Application](/home-assistant/images/integrations/spotify/application-credentials.png)
 
    - 在 Home Assistant 中进行 Spotify 集成设置的过程中，您将需要 _"Client ID"_ 和 _"Client secret"_。
 
@@ -59,7 +59,7 @@ ha_domain: spotify
 
 {% details "I have manually disabled My Home Assistant" %}
 
-如果您的安装中没有 [My Home Assistant](/integrations/my)，您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 `<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的 URL 相同。
 
@@ -100,7 +100,7 @@ Spotify API 无法向其尚未知晓的设备发起播放。可用设备的源�
 ## 播放 Spotify 播放列表
 
 您可以使用 `"media_content_type": "playlist"` 向 Spotify 发送播放列表，它是
-[media_player.play_media](/integrations/media_player/#action-play-media) 动作的一部分，例如：
+[media_player.play_media](/home-assistant/integrations/media_player/#action-play-media) 动作的一部分，例如：
 
 ```yaml
 # Example script to play playlist

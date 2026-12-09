@@ -13,7 +13,7 @@ related_actions:
 
 如果将用户索引留空，门锁会自动分配下一个可用的槽位。
 
-您的门锁必须支持 Matter 门锁集群（Door Lock cluster）的用户管理功能，此动作才能正常工作。请使用[获取门锁信息](/actions/matter.get_lock_info/)动作来查看您的门锁支持哪些功能。
+您的门锁必须支持 Matter 门锁集群（Door Lock cluster）的用户管理功能，此动作才能正常工作。请使用[获取门锁信息](/home-assistant/actions/matter.get_lock_info/)动作来查看您的门锁支持哪些功能。
 
 {% include actions/ui_header.md %}
 
@@ -104,7 +104,7 @@ credential_rule:
 
 ## 须知
 
-- 创建用户并不会让他们获得解锁门锁的方式。请使用[设置门锁凭证](/actions/matter.set_lock_credential/)动作添加凭证，例如 PIN 码。
+- 创建用户并不会让他们获得解锁门锁的方式。请使用[设置门锁凭证](/home-assistant/actions/matter.set_lock_credential/)动作添加凭证，例如 PIN 码。
 
 {% include actions/stuck.md %}
 

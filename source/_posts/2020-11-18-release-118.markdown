@@ -12,13 +12,13 @@ categories:
 - Core
 og_image: /images/blog/2020-11-0.118/social.png
 ---
-<a href='/integrations/#version/0.118'><img src='/images/blog/2020-11-0.118/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.118'><img src='/home-assistant/images/blog/2020-11-0.118/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 0.118！
 
 2020 年倒数第二个版本，年末正在慢慢临近。
 
-这也意味着今年我们只剩下一个版本了……我们计划以一场盛大的收官来结束这一年！同时宣布：[Home Assistant Conference](/conference)。我对此真的非常兴奋！今年最后一个大版本将在 12 月 13 日的会议上发布。
+这也意味着今年我们只剩下一个版本了……我们计划以一场盛大的收官来结束这一年！同时宣布：[Home Assistant Conference](/home-assistant/conference)。我对此真的非常兴奋！今年最后一个大版本将在 12 月 13 日的会议上发布。
 
 回到 0.118！这个版本有一些不错的 additions：使用 Quick bar 进行导航（哦，我太喜欢这个功能了）、一些新的 Lovelace 卡片、模板中的原生类型现在成为默认，以及 Nest 温控器回归！🎉
 
@@ -54,7 +54,7 @@ Home Assistant Core 0.118！
 
 ## Home Assistant Conference
 
-激动人心的消息！Home Assistant 今年将举办一场[在线会议](/conference)！
+激动人心的消息！Home Assistant 今年将举办一场[在线会议](/home-assistant/conference)！
 
 这是一个庆祝我们社区、分享想法、历史、创作并庆祝重大里程碑的活动！活动将于 12 月 13 日星期日举行。
 
@@ -68,9 +68,9 @@ Home Assistant Conference 将在 [Hopin](https://hopin.to/events/home-assistant-
 
 会议还将通过 YouTube 免费直播。直播将仅限于主题演讲和"所有人"轨道。您将无法使用聊天功能，也无法体验在线会议的氛围，因此我们建议购买门票！
 
-欲了解最新信息，请查看我们专门的 [Home Assistant Conference](/conference) 页面。
+欲了解最新信息，请查看我们专门的 [Home Assistant Conference](/home-assistant/conference) 页面。
 
-<a href="/conference"><img src='/images/conference/conference-header.png' alt='Home Assistant Conference header' class='no-shadow'></a>
+<a href="/home-assistant/conference"><img src='/home-assistant/images/conference/conference-header.png' alt='Home Assistant Conference header' class='no-shadow'></a>
 
 ### 编辑：我们都讨厌广告！但我们喜欢展示我们的用户！
 
@@ -87,7 +87,7 @@ Home Assistant Conference 将在 [Hopin](https://hopin.to/events/home-assistant-
 网格卡片提供了直接的选项来模拟这些设置，并添加了一个强制每张卡片为正方形的选项。
 
 <p class='img'>
-<img src='/images/blog/2020-11-0.118/grid-card.png' alt='Screenshot of the Grid Card'>
+<img src='/home-assistant/images/blog/2020-11-0.118/grid-card.png' alt='Screenshot of the Grid Card'>
 网格卡片截图。
 </p>
 
@@ -102,7 +102,7 @@ Home Assistant Conference 将在 [Hopin](https://hopin.to/events/home-assistant-
 这个版本增加了通过 Quick Bar 导航 Home Assistant 的支持。您现在可以从任何地方跳转到任何地方。干得漂亮 [@donkawechico]
 
 <p class='img'>
-<img src='/images/blog/2020-11-0.118/quickbar-navigate.png' alt='Screenshot of navigating around using the Quick Bar'>
+<img src='/home-assistant/images/blog/2020-11-0.118/quickbar-navigate.png' alt='Screenshot of navigating around using the Quick Bar'>
 使用 Quick Bar 导航的截图。
 </p>
 
@@ -147,7 +147,7 @@ script:
 此卡片允许您在 Lovelace 仪表盘上显示一个（或多个）实体的日志。如果您想监控例如传感器或摄像头的运动事件，这会非常有用。
 
 <p class='img'>
-<img src='/images/blog/2020-11-0.118/logbook-card.png' alt='Screenshot of the new Logbook Card'>
+<img src='/home-assistant/images/blog/2020-11-0.118/logbook-card.png' alt='Screenshot of the new Logbook Card'>
 新日志簿卡片的截图。
 </p>
 
@@ -160,7 +160,7 @@ Lovelace 中的实体卡片支持自定义卡片的页眉和页脚。这对于�
 到目前为止，您需要一些 YAML 魔法才能实现这一点。感谢 [@zsarnett]，我们现在在 UI 中提供了页眉和页脚编辑器，使这个功能更易于使用。
 
 <p class='img'>
-<img src='/images/blog/2020-11-0.118/header-footer-editor.png' alt='Screenshot of the new Header/Footer editor.'>
+<img src='/home-assistant/images/blog/2020-11-0.118/header-footer-editor.png' alt='Screenshot of the new Header/Footer editor.'>
 新页眉/页脚编辑器的截图。
 </p>
 
@@ -173,7 +173,7 @@ Lovelace 中的实体卡片支持自定义卡片的页眉和页脚。这对于�
 这应该涵盖了我们收到的大多数与网络相关的功能请求。
 
 <p class='img'>
-<img src='/images/blog/2020-11-0.118/supervisor-network.png' alt='New Supervisor Network configuration UI'>
+<img src='/home-assistant/images/blog/2020-11-0.118/supervisor-network.png' alt='New Supervisor Network configuration UI'>
 新的 Supervisor 网络配置 UI
 </p>
 
@@ -349,7 +349,7 @@ Lovelace 中的实体卡片支持自定义卡片的页眉和页脚。这对于�
   <summary><b>PTVSD</b></summary>
   <p>
 
-`ptvsd` 集成已被标记为弃用，并将在 Home Assistant Core 0.120 中移除。功能齐全的替代方案是 [`debugpy`](/integrations/debugpy) 集成，它现在已被视为稳定。
+`ptvsd` 集成已被标记为弃用，并将在 Home Assistant Core 0.120 中移除。功能齐全的替代方案是 [`debugpy`](/home-assistant/integrations/debugpy) 集成，它现在已被视为稳定。
 
 ([@frenck] - [#42351])
 

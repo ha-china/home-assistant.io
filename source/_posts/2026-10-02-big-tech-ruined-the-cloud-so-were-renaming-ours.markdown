@@ -10,13 +10,13 @@ categories:
   - Cloud
 og_image: /images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/art.webp
 ---
-<img src="/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/art.webp" alt="Big Tech ruined the cloud, so we’re renaming ours" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/art.webp" alt="Big Tech ruined the cloud, so we’re renaming ours" style="border: 0;box-shadow: none;">
 
 从不断上涨的订阅价格，到服务中断和数据收集：我们不喜欢云所代表的这一切。因此，我们正在重新定义在线服务应有的样子：私密、可选，并且没有锁定或围墙花园。
 
 <!--more-->
 
-正因如此，今天 Nabu Casa 将 [Home Assistant Cloud](/cloud/) 更名，以更准确地描述这项服务*实际*做的事情，并更好地体现我们的价值观。请允许我们介绍：
+正因如此，今天 Nabu Casa 将 [Home Assistant Cloud](/home-assistant/cloud/) 更名，以更准确地描述这项服务*实际*做的事情，并更好地体现我们的价值观。请允许我们介绍：
 
 <p style="text-align: center; font-size: 1.4em;"><strong>Home Assistant Link</strong></p>
 
@@ -32,7 +32,7 @@ Home Assistant Cloud 的初衷是让更多人更轻松地使用 Home Assistant�
 
 ## 一股清新的空气
 
-<p class="img"><img src="/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/image1.webp" alt="The Nabu Casa logo without the word cloud"/>我们甚至把它从 Nabu Casa 的标志中移除了……我们是不是做得太过了？<span style="font-style: normal;">🤔</span></p>
+<p class="img"><img src="/home-assistant/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/image1.webp" alt="The Nabu Casa logo without the word cloud"/>我们甚至把它从 Nabu Casa 的标志中移除了……我们是不是做得太过了？<span style="font-style: normal;">🤔</span></p>
 
 我们有一项自己和社区都喜爱的服务，但这个名字总觉得不对劲。例如，Home Assistant 创始人、Open Home Foundation 主席 Paulus 有时会在台上说"不要购买依赖云才能工作的产品"，紧接着又不得不解释 Home Assistant Cloud 有所不同，尽管名字如此。这造成了不必要的摩擦。
 
@@ -79,9 +79,9 @@ Home Assistant Cloud 的初衷是让更多人更轻松地使用 Home Assistant�
 
 除了只能在线完成的功能之外，还有一些功能在 Link 的联网服务下运行得更好。例如，在线语音转文字往往比自托管的替代方案更快、支持更多语言、也更可靠。同样，Link 提供了一种在线存储备份的方式，让你的数据始终可以恢复，同时保持私密。此外，如果你在使用某个功能时遇到问题，我们有*真人*可以联系来帮助你。你没听错，是真人。
 
-<p class="img"><img src="/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/image2.webp" alt="The new Nabu Casa account page"/>在我们全新的账户页面上，一切尽收眼底。</p>
+<p class="img"><img src="/home-assistant/images/blog/2026-10-big-tech-ruined-the-cloud-so-were-renaming-ours/image2.webp" alt="The new Nabu Casa account page"/>在我们全新的账户页面上，一切尽收眼底。</p>
 
-我们还在不断[改进这项服务](/blog/2026/09/02/release-20269/#home-assistant-link)，目前正在努力添加新功能。你可能已经注意到全新的、更易用的 <a href="https://account.nabucasa.com/" target="_blank" rel="noopener">账户页面</a>、[语音转文字 Labs 测试](/blog/2026/09/02/release-20269/#test-the-new-voice-processing)，或者 Home Assistant 中带有设置向导的[全新设置页面](/blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore)。你可能不会注意到的是，为了提升远程访问的响应速度而进行的大规模后端更新（我们已迁移到全新的裸机架构，它总是尽力让你连接到最近的服务器，而且*非常快* 🏎️）。最重要的是，这些更新让我们能够添加新的安全功能、账户管理工具等等。
+我们还在不断[改进这项服务](/home-assistant/blog/2026/09/02/release-20269/#home-assistant-link)，目前正在努力添加新功能。你可能已经注意到全新的、更易用的 <a href="https://account.nabucasa.com/" target="_blank" rel="noopener">账户页面</a>、[语音转文字 Labs 测试](/home-assistant/blog/2026/09/02/release-20269/#test-the-new-voice-processing)，或者 Home Assistant 中带有设置向导的[全新设置页面](/home-assistant/blog/2026/08/05/release-20268/#home-assistant-link-now-easier-to-explore)。你可能不会注意到的是，为了提升远程访问的响应速度而进行的大规模后端更新（我们已迁移到全新的裸机架构，它总是尽力让你连接到最近的服务器，而且*非常快* 🏎️）。最重要的是，这些更新让我们能够添加新的安全功能、账户管理工具等等。
 
 ## 名字里有什么？
 

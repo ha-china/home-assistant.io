@@ -15,7 +15,7 @@ Steam 有一个好友列表隐私功能，会干扰轻松添加用于跟踪好�
 {% endimportant %}
 
 <p class='img'>
-  <img src='/images/screenshots/steam_privacy_settings.png' />
+  <img src='/home-assistant/images/screenshots/steam_privacy_settings.png' />
 </p>
 
 ## 设置
@@ -68,7 +68,7 @@ Steam 有一个好友列表隐私功能，会干扰轻松添加用于跟踪好�
 - **应用图标**
   - **描述**：游戏的应用程序图标。
   - **图片尺寸**：32 × 32 像素。
-  - **备注**：该实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **备注**：该实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **头像**
   - **描述**：Steam 用户的个人资料头像。

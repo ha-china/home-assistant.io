@@ -8,7 +8,7 @@ ha_domain: hr_energy_qube
 
 ## 使用场景
 
-- 监控热泵的温度、功率、能耗和性能系数（COP），并将电力消耗添加到[能源仪表盘](/docs/energy/)。
+- 监控热泵的温度、功率、能耗和性能系数（COP），并将电力消耗添加到[能源仪表盘](/home-assistant/docs/energy/)。
 - 利用多余太阳能：当您的太阳能板向电网输出电力时，将智能电网就绪模式切换为 **Plus** 或 **Max**，让热泵将能量以热量形式储存起来。
 - 在电价便宜时加热生活热水，在低动态电价时段提升热水器功率。
 - 通过自动化在夏季和冬季模式之间切换，或在高峰时段封锁热泵，而无需使用热泵面板。
@@ -110,7 +110,7 @@ Home Assistant 会检查新地址是否属于 Qube 热泵，并且当它能够�
 - **Compressor alarm**
   - **Description**: 指示与压缩机相关的报警状态。
 - **Room sensor enabled**
-  - **Description**: 指示室温传感器是否已启用。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **Description**: 指示室温传感器是否已启用。[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **Plant sensor enabled**
   - **Description**: 指示机组温度传感器是否已启用。默认禁用。
 - **Buffer sensor enabled**
@@ -273,7 +273,7 @@ automation: |
 - 智能电网就绪模式。
 - 热泵的软件版本。
 
-主机地址会被脱敏处理。报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/docs/configuration/troubleshooting/#download-diagnostics)。
+主机地址会被脱敏处理。报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)。
 
 ## 已知限制
 

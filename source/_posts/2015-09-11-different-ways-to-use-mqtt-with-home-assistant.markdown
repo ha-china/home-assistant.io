@@ -10,9 +10,9 @@ og_image: /images/blog/2015-09-mqtt/arduino.png
 
 {::options coderay_line_numbers="table" /}
 
-<img src='/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='80' /> [MQTT](https://en.wikipedia.org/wiki/MQTT) 支持最近已被添加到 Home Assistant 中。[MQTT 组件](/integrations/mqtt/)（component）能让你做各种各样的事情。你很可能会用它来与你的设备进行通信。但 Home Assistant 并不关心数据来自哪里，也不局限于真实的硬件，只要支持 MQTT 即可。这意味着无论数据是来自人类、网络服务还是设备，都没有关系。
+<img src='/home-assistant/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='80' /> [MQTT](https://en.wikipedia.org/wiki/MQTT) 支持最近已被添加到 Home Assistant 中。[MQTT 组件](/home-assistant/integrations/mqtt/)（component）能让你做各种各样的事情。你很可能会用它来与你的设备进行通信。但 Home Assistant 并不关心数据来自哪里，也不局限于真实的硬件，只要支持 MQTT 即可。这意味着无论数据是来自人类、网络服务还是设备，都没有关系。
 
-本博客中的[洗衣自动化](/blog/2015/08/26/laundry-automation-with-moteino-mqtt-and-home-assistant/)文章展示了一个很好的例子。
+本博客中的[洗衣自动化](/home-assistant/blog/2015/08/26/laundry-automation-with-moteino-mqtt-and-home-assistant/)文章展示了一个很好的例子。
 
 本文将简要介绍在 Home Assistant 中使用 MQTT 的一些其他可能性。
 
@@ -32,7 +32,7 @@ sensor:
     state_topic: "home-assistant/fabian/mood"
 ```
 
-重启 Home Assistant 后，"Mood"传感器将出现在前端界面中。有关 MQTT 本身和传感器配置的更多详细信息，请参阅 [MQTT 组件](/integrations/mqtt/)或 [MQTT 传感器](/integrations/sensor.mqtt/)文档。
+重启 Home Assistant 后，"Mood"传感器将出现在前端界面中。有关 MQTT 本身和传感器配置的更多详细信息，请参阅 [MQTT 组件](/home-assistant/integrations/mqtt/)或 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/)文档。
 
 现在我们可以设定心情了。这里使用随 `mosquitto` 附带的命令行工具（`mosquitto_pub`）来发送 MQTT 消息。
 
@@ -41,7 +41,7 @@ mosquitto_pub  -h 127.0.0.1 -t "home-assistant/fabian/mood" -m "bad"
 ```
 
 <p class='img'>
-  <img src='/images/blog/2015-09-mqtt/mood.png' />
+  <img src='/home-assistant/images/blog/2015-09-mqtt/mood.png' />
   Mood 传感器
 </p>
 
@@ -94,7 +94,7 @@ while True:
 每 5 秒就会有一条包含新数字的消息发送到代理，并被 Home Assistant 接收。顺便说一句，我现在的心情好多了。
 
 <p class='img'>
-  <img src='/images/blog/2015-09-mqtt/lottery.png' />
+  <img src='/home-assistant/images/blog/2015-09-mqtt/lottery.png' />
   Lottery 传感器
 </p>
 
@@ -105,7 +105,7 @@ while True:
 要开始使用能够发送 MQTT 消息的真实硬件，Arduino 平台是一种廉价的方式。本节使用了一块带有以太网扩展板和光敏电阻的 Arduino UNO。光敏电阻连接到模拟引脚 0（A0），输出范围为 0 到 1024。
 
 <p class='img'>
-  <img src='/images/blog/2015-09-mqtt/arduino-shield.png' />
+  <img src='/home-assistant/images/blog/2015-09-mqtt/arduino-shield.png' />
   带有以太网扩展板和光敏电阻的 Arduino UNO
 </p>
 
@@ -194,7 +194,7 @@ Arduino 将每秒发送一次传感器的数值。要在 Home Assistant 中使�
 重启 Home Assistant 后，你的 Arduino 的数值就可以使用了。
 
 <p class='img'>
-  <img src='/images/blog/2015-09-mqtt/arduino.png' />
+  <img src='/home-assistant/images/blog/2015-09-mqtt/arduino.png' />
   Brightness 传感器
 </p>
 

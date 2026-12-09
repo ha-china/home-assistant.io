@@ -9,11 +9,11 @@ comments: true
 categories: Announcements Roadmap
 og_image: /images/blog/2024-06-roadmap-introduction/art.jpg
 ---
-<p class="img no-shadow"><img src='/images/blog/2024-06-roadmap-introduction/art.jpg' alt='Artwork for the roadmap introduction'/><i>艺术作品：Clelia Rella</i></p>
+<p class="img no-shadow"><img src='/home-assistant/images/blog/2024-06-roadmap-introduction/art.jpg' alt='Artwork for the roadmap introduction'/><i>艺术作品：Clelia Rella</i></p>
 
 在我们的[开放之家现状直播](https://www.youtube.com/watch?v=oa__fLArsFk&t=7649s)中，我们发布了首份路线图，展示了开放之家的未来。
 
-在过去几年里，我们已经开始每年为 Home Assistant 项目设定一个发展方向主题的做法。去年，我们成功举办了[语音之年](/blog/2022/12/20/year-of-voice/)，从零开始构建了我们的语音助手架构。在此之前，我们推出了"[精简体验](/blog/2022/01/19/streamlining-experiences/)"，首次尝试改进用户体验。
+在过去几年里，我们已经开始每年为 Home Assistant 项目设定一个发展方向主题的做法。去年，我们成功举办了[语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)，从零开始构建了我们的语音助手架构。在此之前，我们推出了"[精简体验](/home-assistant/blog/2022/01/19/streamlining-experiences/)"，首次尝试改进用户体验。
 
 拥有一系列良好的目标，能让我们凝聚社区和资源，快速共同构建新项目。在语音之年，我们吸引了新的贡献者，他们是唤醒词和语音技术方面的专家、多种语言的翻译者，以及打造令人惊叹的独一无二语音助手的爱好者。我们希望通过为 Home Assistant 项目的持续发展制定战略和方向来延续这一成功，而产品路线图正是实现这一目标的完美工具。
 
@@ -27,9 +27,9 @@ og_image: /images/blog/2024-06-roadmap-introduction/art.jpg
 
 ## 我在哪里可以找到路线图？
 
-我们的路线图将发布在博客的[路线图分类](/blog/categories/roadmap/)中，这样社区就可以在论坛中轻松提供反馈并讨论我们的方向。
+我们的路线图将发布在博客的[路线图分类](/home-assistant/blog/categories/roadmap/)中，这样社区就可以在论坛中轻松提供反馈并讨论我们的方向。
 
-我们 2024 年年中的首份路线图可以在[这里](/blog/2024/06/12/roadmap-2024h1/)找到。
+我们 2024 年年中的首份路线图可以在[这里](/home-assistant/blog/2024/06/12/roadmap-2024h1/)找到。
 
 ## 什么是路线图？
 
@@ -67,7 +67,7 @@ og_image: /images/blog/2024-06-roadmap-introduction/art.jpg
 
 为了制定 2024 年年中的首份路线图，我们努力了 7 个月，按照以下步骤从零开始构建：
 
-1. **基础**：我们确保[创始人的愿景](/blog/2016/01/19/perfect-home-automation/)——即 Home Assistant 最好能成为什么样子——充分体现在路线图的北极星中。我们还就路线图的目的达成一致。
+1. **基础**：我们确保[创始人的愿景](/home-assistant/blog/2016/01/19/perfect-home-automation/)——即 Home Assistant 最好能成为什么样子——充分体现在路线图的北极星中。我们还就路线图的目的达成一致。
 
 2. **集体反馈**：之后，我们会见了各个产品领域的核心项目维护者，涵盖前端、语音、OS、文档、开放协议、ESPHome 等等。我们收集了数百个他们知道最受用户关注的问题，以及他们对如何解决这些问题的想法。我们还仔细查阅了论坛上以及历届"吐槽月"中的每一个热门功能请求。我们将它们整理成一份庞大的待解决产品问题清单。
 
@@ -85,7 +85,7 @@ og_image: /images/blog/2024-06-roadmap-introduction/art.jpg
 
 - **开发**：如果你是开发人员，当然可以贡献你的代码！
 
-  如果你是我们路线图当前关注领域的专家，请随时通过 [Discord](/join-chat) 直接联系我们。例如，如果我们当前的重点是"开箱即用地提升语音助手能力"，而你是唤醒词或 LLM 专家，那就再合适不过了！请与我们联系，看看你能在哪里提供帮助。
+  如果你是我们路线图当前关注领域的专家，请随时通过 [Discord](/home-assistant/join-chat) 直接联系我们。例如，如果我们当前的重点是"开箱即用地提升语音助手能力"，而你是唤醒词或 LLM 专家，那就再合适不过了！请与我们联系，看看你能在哪里提供帮助。
 
   如果你知道自己想要构建什么，太棒了！请务必查看我们的开发者文档，并了解我们的[审核流程](https://developers.home-assistant.io/docs/review-process)。
 

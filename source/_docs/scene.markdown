@@ -14,7 +14,7 @@ related:
 
 当多个设备需要一起进入特定状态，并且您希望多次使用该状态时，可以使用场景。例如，您可以从仪表盘上的按钮、通过 Assist、或在晚上的自动化中激活同一个场景。
 
-如果这些状态只需要在一个自动化中使用，则不需要保存的场景。[**应用场景**](/actions/scene.apply/)动作会直接设置这些状态。有关在场景、脚本和自动化之间如何选择的帮助，请参阅[该使用哪种工具](/docs/automation/which-tool-to-use/)。
+如果这些状态只需要在一个自动化中使用，则不需要保存的场景。[**应用场景**](/home-assistant/actions/scene.apply/)动作会直接设置这些状态。有关在场景、脚本和自动化之间如何选择的帮助，请参阅[该使用哪种工具](/home-assistant/docs/automation/which-tool-to-use/)。
 
 ## 场景的工作原理
 
@@ -22,9 +22,9 @@ related:
 
 这就是为什么：
 
-- 场景会设置其所有状态，没有等待时间，也没有固定的顺序。如果您需要等待时间或固定顺序，请使用[脚本](/integrations/script/)。
-- 场景总是设置相同的状态。它不会先检查任何条件。如果状态应取决于某些条件，例如是否有人在家，请使用[自动化](/docs/automation/)。
-- 场景没有开或关的状态。要恢复到之前的状态，请激活另一个场景。或者先使用[**创建场景**](/actions/scene.create/)动作保存当前状态，之后再激活该场景。
+- 场景会设置其所有状态，没有等待时间，也没有固定的顺序。如果您需要等待时间或固定顺序，请使用[脚本](/home-assistant/integrations/script/)。
+- 场景总是设置相同的状态。它不会先检查任何条件。如果状态应取决于某些条件，例如是否有人在家，请使用[自动化](/home-assistant/docs/automation/)。
+- 场景没有开或关的状态。要恢复到之前的状态，请激活另一个场景。或者先使用[**创建场景**](/home-assistant/actions/scene.create/)动作保存当前状态，之后再激活该场景。
 
 ## 场景编辑器中的实时编辑和审阅模式
 
@@ -74,11 +74,11 @@ related:
 
 ### 用 YAML 创建场景
 
-您也可以用 YAML 编写场景，例如在您的 {% term "`configuration.yaml`" %} 文件中。有关选项和示例，请参阅[在 YAML 中定义场景](/integrations/scene/#defining-scenes-in-yaml)。
+您也可以用 YAML 编写场景，例如在您的 {% term "`configuration.yaml`" %} 文件中。有关选项和示例，请参阅[在 YAML 中定义场景](/home-assistant/integrations/scene/#defining-scenes-in-yaml)。
 
 ### 从其他集成创建场景
 
-一些集成（例如 [Philips Hue](/integrations/hue/)）提供自己的场景。这些场景的设置位置取决于集成本身，例如 Hue 应用或 KNX 面板。它们在 Home Assistant 中显示为场景实体。有关详细信息，请参阅[来自其他集成的场景](/integrations/scene/#scenes-from-other-integrations)。
+一些集成（例如 [Philips Hue](/home-assistant/integrations/hue/)）提供自己的场景。这些场景的设置位置取决于集成本身，例如 Hue 应用或 KNX 面板。它们在 Home Assistant 中显示为场景实体。有关详细信息，请参阅[来自其他集成的场景](/home-assistant/integrations/scene/#scenes-from-other-integrations)。
 
 ### 从自动化创建临时场景
 
@@ -89,7 +89,7 @@ related:
 3. 为临时场景输入**场景实体 ID**，例如 `before`。
 4. 在**实体快照**下，选择要保存其当前状态的实体。
 5. 添加更改设备的动作。
-6. 要恢复保存的状态，为临时场景添加[**激活场景**](/actions/scene.turn_on/)动作。
+6. 要恢复保存的状态，为临时场景添加[**激活场景**](/home-assistant/actions/scene.turn_on/)动作。
    - 临时场景只有在**创建场景**运行后才存在，因此通常无法在列表中选择它。请改为在该动作上选择**菜单** {% icon "mdi:dots-vertical" %} > **在 YAML 中编辑**，并输入场景的实体 ID：
 
      ```yaml
@@ -100,7 +100,7 @@ related:
 
 7. 选择**保存**。
 
-有关**创建场景**动作的所有选项，请参阅[创建场景](/actions/scene.create/)。
+有关**创建场景**动作的所有选项，请参阅[创建场景](/home-assistant/actions/scene.create/)。
 
 ## 激活场景的方式
 
@@ -112,13 +112,13 @@ related:
   - 打开场景，选择**菜单** {% icon "mdi:dots-vertical" %} > **应用**。
   - **应用**在**实时编辑**模式下或保存场景之前不可用。在**实时编辑**模式下，场景已经应用。
 - 从仪表盘：
-  - 将场景添加到卡片中，例如[实体卡片](/dashboards/entities/)，然后选择**激活**。
+  - 将场景添加到卡片中，例如[实体卡片](/home-assistant/dashboards/entities/)，然后选择**激活**。
 - 通过 Assist：
-  - [将场景暴露给 Assist](/voice_control/voice_remote_expose_devices/)，然后说，例如，“激活电影之夜场景”。
+  - [将场景暴露给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)，然后说，例如，“激活电影之夜场景”。
 - 从自动化或脚本：
-  - 使用[**激活场景**](/actions/scene.turn_on/)动作。
+  - 使用[**激活场景**](/home-assistant/actions/scene.turn_on/)动作。
 
-要在场景被激活时启动自动化，请使用[**场景已激活**](/triggers/scene.activated/)触发器。
+要在场景被激活时启动自动化，请使用[**场景已激活**](/home-assistant/triggers/scene.activated/)触发器。
 
 ## 编辑场景
 
@@ -157,14 +157,14 @@ related:
 5. 要保留更改，请选择**保存**。
    - **重命名**只在编辑器中更改场景。如果您未保存就离开编辑器，它会询问您是否要离开，更改将会丢失。
 
-重命名场景不会更改其实体 ID，例如 `scene.movie_night`。要更改实体 ID，请参阅[更改实体的属性](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)。
+重命名场景不会更改其实体 ID，例如 `scene.movie_night`。要更改实体 ID，请参阅[更改实体的属性](/home-assistant/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)。
 
 ### 无法在场景编辑器中编辑的场景
 
 场景编辑器无法编辑不在 `scenes.yaml` 中或没有 `id` 的场景。根据此类场景的来源，按以下方式更改它：
 
-- 另一个 YAML 文件中的场景：将该场景移动到 `scenes.yaml`，并为其添加 `id`。有关步骤，请参阅[在场景编辑器中编辑 YAML 场景](/integrations/scene/#editing-a-yaml-scene-in-the-scene-editor)。
-- 来自其他集成的场景：在该集成管理其场景的地方更改场景。有关详细信息，请参阅[来自其他集成的场景](/integrations/scene/#scenes-from-other-integrations)。
+- 另一个 YAML 文件中的场景：将该场景移动到 `scenes.yaml`，并为其添加 `id`。有关步骤，请参阅[在场景编辑器中编辑 YAML 场景](/home-assistant/integrations/scene/#editing-a-yaml-scene-in-the-scene-editor)。
+- 来自其他集成的场景：在该集成管理其场景的地方更改场景。有关详细信息，请参阅[来自其他集成的场景](/home-assistant/integrations/scene/#scenes-from-other-integrations)。
 - 来自**创建场景**动作的临时场景：这些无法编辑。要更改其中一个，请使用相同的**场景实体 ID** 再次运行**创建场景**。
 
 ## 删除场景
@@ -181,6 +181,6 @@ related:
 
 您只能删除可以在场景编辑器中编辑的场景。关于哪些场景可以编辑，请参阅[无法在场景编辑器中编辑的场景](#scenes-you-cant-edit-in-the-scene-editor)。要删除其他场景，请使用与其来源相匹配的方法：
 
-- 另一个 YAML 文件中的场景，或 `scenes.yaml` 中没有 `id` 的场景：从其 YAML 文件中移除该场景，然后[重新加载场景](/integrations/scene/#reloading-scenes)。
-- 来自其他集成的场景：在该集成管理其场景的地方删除场景。有关详细信息，请参阅[来自其他集成的场景](/integrations/scene/#scenes-from-other-integrations)。
-- 来自**创建场景**动作的临时场景：使用[**删除场景**](/actions/scene.delete/)动作。
+- 另一个 YAML 文件中的场景，或 `scenes.yaml` 中没有 `id` 的场景：从其 YAML 文件中移除该场景，然后[重新加载场景](/home-assistant/integrations/scene/#reloading-scenes)。
+- 来自其他集成的场景：在该集成管理其场景的地方删除场景。有关详细信息，请参阅[来自其他集成的场景](/home-assistant/integrations/scene/#scenes-from-other-integrations)。
+- 来自**创建场景**动作的临时场景：使用[**删除场景**](/home-assistant/actions/scene.delete/)动作。

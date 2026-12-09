@@ -4,7 +4,7 @@
 以下说明适用于在您自行管理的容器环境中运行 {% term "Home Assistant Container" %} 的安装方式。任何兼容 [OCI](https://opencontainers.org/) 的运行时都可以使用，但本指南将重点介绍使用 Docker 进行安装。
 
 {% note %}
-此安装类型**无法使用应用**。如果您想使用应用，则需要使用其他安装类型。推荐使用 {% term "Home Assistant Operating System" %}。请查看[安装类型概览表](/installation/#about-installation-types)以了解各类型之间的差异。
+此安装类型**无法使用应用**。如果您想使用应用，则需要使用其他安装类型。推荐使用 {% term "Home Assistant Operating System" %}。请查看[安装类型概览表](/home-assistant/installation/#about-installation-types)以了解各类型之间的差异。
 {% endnote %}
 
 {% important %}
@@ -22,7 +22,7 @@
 
 - `/PATH_TO_YOUR_CONFIG` 指向您希望存储配置并运行它的文件夹。请确保保留 `:/config` 部分。
 - `MY_TIME_ZONE` 是一个 [tz 数据库名称](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)，例如 `TZ=America/Los_Angeles`。
-- D-Bus 是可选的，但如果您计划使用[蓝牙集成](/integrations/bluetooth)，则是必需的。
+- D-Bus 是可选的，但如果您计划使用[蓝牙集成](/home-assistant/integrations/bluetooth)，则是必需的。
 
 {% endif %}
 
@@ -62,7 +62,7 @@ Home Assistant Container 运行后，应可通过 `http://<host>:8123` 访问 Ho
 
 {% endtabbed_block %}
 
-有关应用更改的其他方式（例如无需重启的快速重载），请参阅[重载、重启、重新启动和关闭](/common-tasks/general/restarting/#which-option-to-use)。
+有关应用更改的其他方式（例如无需重启的快速重载），请参阅[重载、重启、重新启动和关闭](/home-assistant/common-tasks/general/restarting/#which-option-to-use)。
 
 ### 留出时间进行正常关闭
 

@@ -141,7 +141,7 @@ Use TLS:
 
 ## 基本配置
 
-要使用 KNX 集成提供的各种平台，您需要通过 KNX 面板进行设置，您可以从 **设置** > **连接** > **KNX** 打开该面板，或者将相应的配置 yaml 添加到您的 {% term "`configuration.yaml`" %} 中。如果您希望将 YAML 部分安排在专用文件中，请参阅[拆分配置](/docs/configuration/splitting_configuration/)。
+要使用 KNX 集成提供的各种平台，您需要通过 KNX 面板进行设置，您可以从 **设置** > **连接** > **KNX** 打开该面板，或者将相应的配置 yaml 添加到您的 {% term "`configuration.yaml`" %} 中。如果您希望将 YAML 部分安排在专用文件中，请参阅[拆分配置](/home-assistant/docs/configuration/splitting_configuration/)。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -234,7 +234,7 @@ Data Secure 凭据始终来自 `.knxkeys` 文件。您可以从集成设置中�
 
 如果您使用 KNX IP Secure 隧道或 Data Secure，请从 ETS 导出钥匙串文件，并在 KNX 集成设置中导入。
 
-![在 ETS 6 中设置隧道端点](/images/integrations/knx/knx_ets_tunnel.png)
+![在 ETS 6 中设置隧道端点](/home-assistant/images/integrations/knx/knx_ets_tunnel.png)
 
 {% note %}
 
@@ -251,11 +251,11 @@ ETS 中的第一个隧道端点通常使用 User-ID `2`，第二个使用 `3`，
 2. 用户密码。
 3. 设备认证码（可选）。
 
-![在 ETS 中获取隧道 User-ID 和密码](/images/integrations/knx/knx_ets_tunnel_password.png)
+![在 ETS 中获取隧道 User-ID 和密码](/home-assistant/images/integrations/knx/knx_ets_tunnel_password.png)
 
 以下截图将展示如何在 ETS 中找到设备认证码。
 
-![在 ETS 中获取设备认证码](/images/integrations/knx/knx_ets_authentication_code.png)
+![在 ETS 中获取设备认证码](/home-assistant/images/integrations/knx/knx_ets_authentication_code.png)
 
 {% enddetails %}
 
@@ -271,13 +271,13 @@ ETS 中的第一个隧道端点通常使用 User-ID `2`，第二个使用 `3`，
 这可确保路由器和耦合器保持更新的过滤表，并支持在 Home Assistant 中使用受保护的组地址。
 4. 如果您使用 KNX IP Secure 路由或 Data Secure 组，请从 ETS 导出钥匙串文件，并在 KNX 集成设置中导入。
 
-![在 ETS 6 中设置路由虚拟设备](/images/integrations/knx/knx_ets_dummy.png)
+![在 ETS 6 中设置路由虚拟设备](/home-assistant/images/integrations/knx/knx_ets_dummy.png)
 
 {% details "Manual IP Secure routing credentials" %}
 
 如果您选择手动配置 IP Secure 路由，您将需要骨干密钥（backbone key）。可以在 ETS 的“项目安全”报告中找到它。
 
-![ETS 项目安全报告中的骨干密钥](/images/integrations/knx/knx_ets_backbone_key.png)
+![ETS 项目安全报告中的骨干密钥](/home-assistant/images/integrations/knx/knx_ets_backbone_key.png)
 
 {% enddetails %}
 
@@ -369,7 +369,7 @@ outgoing:
 
 #### 可用的触发器数据
 
-除了[标准自动化触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)之外，`knx.telegram` 触发器平台还有额外的触发器数据可供使用。
+除了[标准自动化触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)之外，`knx.telegram` 触发器平台还有额外的触发器数据可供使用。
 
 - `trigger.destination` 目标组地址
 - `trigger.destination_name` 目标组地址名称
@@ -487,7 +487,7 @@ type:
 
 ## 用于 AI 对话代理的 KNX 工具
 
-KNX 集成注册了一个名为 **KNX** 的 <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr>。它为对话代理提供了一组工具，用于检查您的 KNX 安装、与总线交互以及创建和管理 KNX 实体；通过 [Model Context Protocol](/integrations/mcp_server/)，外部 <abbr title="Model Context Protocol">MCP</abbr> 客户端也可以使用这些工具。
+KNX 集成注册了一个名为 **KNX** 的 <abbr title="Large Language Model">LLM</abbr> <abbr title="application programming interface">API</abbr>。它为对话代理提供了一组工具，用于检查您的 KNX 安装、与总线交互以及创建和管理 KNX 实体；通过 [Model Context Protocol](/home-assistant/integrations/mcp_server/)，外部 <abbr title="Model Context Protocol">MCP</abbr> 客户端也可以使用这些工具。
 
 借助这些工具，代理可以回答诸如“哪个设备向 1/2/3 发送了最后一个 telegram？”、“1.1 线路上连接了什么？”或“4/0/1 上的当前温度是多少？”之类的问题。这些都不需要为相关组地址配置 Home Assistant {% term entity %}。代理还可以为您设置实体，例如“为客厅中的所有调光通道创建灯”。
 
@@ -502,13 +502,13 @@ KNX 集成注册了一个名为 **KNX** 的 <abbr title="Large Language Model">L
 仅在您信任其可以向 KNX 总线写入以及在 Home Assistant 中添加、更改和移除 KNX 实体和设备的代理上启用 KNX API。
 {% endimportant %}
 
-KNX API 默认不使用。请在提供您的对话代理的 {% term integration %} 上选择它，例如 [Anthropic](/integrations/anthropic/)、[Google Generative AI](/integrations/google_generative_ai_conversation/)、[OpenAI](/integrations/openai_conversation/) 或 [Ollama](/integrations/ollama/)：
+KNX API 默认不使用。请在提供您的对话代理的 {% term integration %} 上选择它，例如 [Anthropic](/home-assistant/integrations/anthropic/)、[Google Generative AI](/home-assistant/integrations/google_generative_ai_conversation/)、[OpenAI](/home-assistant/integrations/openai_conversation/) 或 [Ollama](/home-assistant/integrations/ollama/)：
 
 1. 转到 {% my integrations icon title="**Settings** > **Devices & services**" %}。
 2. 选择对话代理集成，然后选择**配置**。
 3. 将 **KNX** 添加到 **AI tools**。
 
-要改为从外部 MCP 客户端使用这些工具，请使用 [Model Context Protocol](/integrations/mcp_server/) 集成。当**Expose all AI tools**开启或在 **AI tools** 中选择了 **KNX** 时，其主 URL 会暴露 **KNX**。您也可以将客户端指向 `/api/mcp/knx`，这需要管理员账户。
+要改为从外部 MCP 客户端使用这些工具，请使用 [Model Context Protocol](/home-assistant/integrations/mcp_server/) 集成。当**Expose all AI tools**开启或在 **AI tools** 中选择了 **KNX** 时，其主 URL 会暴露 **KNX**。您也可以将客户端指向 `/api/mcp/knx`，这需要管理员账户。
 
 ### 可用的工具
 
@@ -563,7 +563,7 @@ KNX API 默认不使用。请在提供您的对话代理的 {% term integration 
 
 ### MCP 客户端的只读访问
 
-当 [Model Context Protocol](/integrations/mcp_server/) 集成中开启了**Read-only**时，其主 URL 只暴露不进行任何更改的工具。
+当 [Model Context Protocol](/home-assistant/integrations/mcp_server/) 集成中开启了**Read-only**时，其主 URL 只暴露不进行任何更改的工具。
 它会排除以下 KNX 工具：
 
 - `read_group_value` 和 `send_group_value_read`，因为它们会向总线发送 telegram
@@ -802,7 +802,7 @@ KNX 二进制传感器平台允许你监控 [KNX](https://www.knx.org/) 二进�
 
 {% note %}
 
-二进制传感器是只读实体。要写入 KNX 总线，请配置 [KNX 开关实体](#switch) 或使用 [`knx.send` 动作](/actions/knx.send/)。
+二进制传感器是只读实体。要写入 KNX 总线，请配置 [KNX 开关实体](#switch) 或使用 [`knx.send` 动作](/home-assistant/actions/knx.send/)。
 
 {% endnote %}
 
@@ -837,7 +837,7 @@ sync_state:
   type: [boolean, string, integer]
   default: true
 device_class:
-  description: 设置[设备的类别](/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
+  description: 设置[设备的类别](/home-assistant/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 reset_after:
@@ -943,7 +943,7 @@ value:
   required: false
   type: [integer, float, string]
 type:
-  description: "[值类型表](/integrations/knx/#value-types)中的一种类型，用于编码所配置的 `value`。"
+  description: "[值类型表](/home-assistant/integrations/knx/#value-types)中的一种类型，用于编码所配置的 `value`。"
   required: false
   type: [string, integer]
 {% endconfiguration %}
@@ -956,7 +956,7 @@ KNX 空调平台用作 KNX 恒温器和房间控制器的接口。
 
 {% details "Configuration of KNX climate entities via YAML" %}
 
-要在你的安装中使用 KNX 恒温器，请将以下行添加到 {% term "`configuration.yaml`" %} 中顶层的 [KNX 集成](/integrations/knx) 配置键：
+要在你的安装中使用 KNX 恒温器，请将以下行添加到 {% term "`configuration.yaml`" %} 中顶层的 [KNX 集成](/home-assistant/integrations/knx) 配置键：
 
 ```yaml
 # Example configuration.yaml entry
@@ -1261,7 +1261,7 @@ KNX 窗帘平台用作 KNX 窗帘的接口。窗帘的中间位置在移动时�
 
 {% details "通过 YAML 配置 KNX 窗帘实体" %}
 
-要在您的安装中使用 KNX 窗帘，请将以下行添加到 {% term "`configuration.yaml`" %} 中顶层的 [KNX 集成](/integrations/knx) 配置键：
+要在您的安装中使用 KNX 窗帘，请将以下行添加到 {% term "`configuration.yaml`" %} 中顶层的 [KNX 集成](/home-assistant/integrations/knx) 配置键：
 
 ```yaml
 # Example configuration.yaml entry
@@ -1342,7 +1342,7 @@ invert_angle:
   default: false
   type: boolean
 device_class:
-  description: 设置[设备的类别](/integrations/cover/#device-class)，改变前端显示的设备状态和图标。
+  description: 设置[设备的类别](/home-assistant/integrations/cover/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 sync_state:
@@ -1483,7 +1483,7 @@ KNX 风扇集成用于控制 KNX 风扇。支持以下控制类型：
 
 {% details "通过 YAML 配置 KNX 风扇实体" %}
 
-要在您的安装中使用 KNX 风扇，请将以下行添加到 {% term "`configuration.yaml`" %} 中顶层的 [KNX 集成](/integrations/knx) 配置键：
+要在您的安装中使用 KNX 风扇，请将以下行添加到 {% term "`configuration.yaml`" %} 中顶层的 [KNX 集成](/home-assistant/integrations/knx) 配置键：
 
 ```yaml
 # Example configuration.yaml entry
@@ -1897,11 +1897,11 @@ mode:
   type: string
   default: auto
 device_class:
-  description: 覆盖 DPT 的默认[设备类别](/integrations/number#device-class)，从而改变前端显示的设备状态和图标。
+  description: 覆盖 DPT 的默认[设备类别](/home-assistant/integrations/number#device-class)，从而改变前端显示的设备状态和图标。
   required: false
   type: string
 unit_of_measurement:
-  description: 覆盖 DPT 的默认原生计量单位。该单位必须是[所选设备类别列出的单位](/integrations/number/#list-of-available-device-classes)之一。
+  description: 覆盖 DPT 的默认原生计量单位。该单位必须是[所选设备类别列出的单位](/home-assistant/integrations/number/#list-of-available-device-classes)之一。
   required: false
   type: string
 sync_state:
@@ -1924,7 +1924,7 @@ sync_state:
 
 KNX 场景平台允许您激活 KNX 场景，并在 KNX 总线上收到相应场景编号时更新场景实体。
 
-要将执行器的当前状态存储到 KNX 场景中，请使用 [`knx.save_scene` 动作](/actions/knx.save_scene/)。
+要将执行器的当前状态存储到 KNX 场景中，请使用 [`knx.save_scene` 动作](/home-assistant/actions/knx.save_scene/)。
 
 场景实体可以在前端的 KNX 面板中创建，也可以通过 YAML 创建。
 
@@ -2044,7 +2044,7 @@ KNX 传感器平台允许您监控 [KNX](https://www.knx.org/) 传感器。
 
 {% note %}
 
-传感器是只读实体。要写入 KNX 总线，请配置 [KNX 数字实体](#number)或使用 [`knx.send` 动作](/actions/knx.send/)。
+传感器是只读实体。要写入 KNX 总线，请配置 [KNX 数字实体](#number)或使用 [`knx.send` 动作](/home-assistant/actions/knx.send/)。
 
 {% endnote %}
 
@@ -2081,7 +2081,7 @@ state_address:
   required: true
   type: [string, list]
 type:
-  description: 必须定义下方[值类型表](/integrations/knx/#value-types)中的一种类型。组地址的 DPT 应与预期的 KNX DPT 匹配，以便正确解析。
+  description: 必须定义下方[值类型表](/home-assistant/integrations/knx/#value-types)中的一种类型。组地址的 DPT 应与预期的 KNX DPT 匹配，以便正确解析。
   required: true
   type: [string, integer]
 sync_state:
@@ -2102,15 +2102,15 @@ always_callback:
   type: boolean
   default: false
 state_class:
-  description: 覆盖 DPT 的默认 [state_class](/integrations/sensor/#state-class)。
+  description: 覆盖 DPT 的默认 [state_class](/home-assistant/integrations/sensor/#state-class)。
   required: false
   type: string
 device_class:
-  description: 覆盖 DPT 的默认[设备类别](/integrations/sensor#device-class)，从而改变前端显示的设备状态和图标。
+  description: 覆盖 DPT 的默认[设备类别](/home-assistant/integrations/sensor#device-class)，从而改变前端显示的设备状态和图标。
   required: false
   type: string
 unit_of_measurement:
-  description: 覆盖 DPT 的默认原生计量单位。该单位必须是[所选设备类别列出的单位](/integrations/sensor/#list-of-available-device-classes)之一。
+  description: 覆盖 DPT 的默认原生计量单位。该单位必须是[所选设备类别列出的单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。
   required: false
   type: string
 {% endconfiguration %}
@@ -2173,7 +2173,7 @@ respond_to_read:
   type: boolean
   default: false
 device_class:
-  description: 设置[设备类别](/integrations/switch/#device-class)，从而改变前端显示的设备状态和图标。
+  description: 设置[设备类别](/home-assistant/integrations/switch/#device-class)，从而改变前端显示的设备状态和图标。
   required: false
   type: string
 sync_state:
@@ -2323,7 +2323,7 @@ KNX 天气平台用作 KNX 气象站的接口。
 
 {% details "通过 YAML 配置 KNX 天气实体" %}
 
-要在您的安装中使用 KNX 气象站，请将以下行添加到 {% term "`configuration.yaml`" %} 中的顶层 [KNX 集成](/integrations/knx) 配置键中：
+要在您的安装中使用 KNX 气象站，请将以下行添加到 {% term "`configuration.yaml`" %} 中的顶层 [KNX 集成](/home-assistant/integrations/knx) 配置键中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -2592,7 +2592,7 @@ sync_state:
 |  29.012 | reactive_energy_8byte         |            8 |    ±9223372036854775807    | VARh           |
 ## 已知限制
 
-- 该集成旨在兼容来自不同制造商和不同年代的多种 KNX 设备。然而，有些设备使用非标准的 <abbr title="data point type">DPT</abbr>（数据点类型），或以专有方式使用报文。在这些情况下，您可能无法直接通过该集成配置 {% term entities %}（实体）。不过，您仍然可以使用 [Template 实体](/integrations/template/) 配合 [KNX 报文触发器](#telegram-trigger) 来解决此问题。
+- 该集成旨在兼容来自不同制造商和不同年代的多种 KNX 设备。然而，有些设备使用非标准的 <abbr title="data point type">DPT</abbr>（数据点类型），或以专有方式使用报文。在这些情况下，您可能无法直接通过该集成配置 {% term entities %}（实体）。不过，您仍然可以使用 [Template 实体](/home-assistant/integrations/template/) 配合 [KNX 报文触发器](#telegram-trigger) 来解决此问题。
 
 - [面向 AI 对话代理的 KNX 工具](#knx-tools-for-ai-conversation-agents) 每次调用最多返回 1000 条记录。代理可以分页浏览其余内容，但需要在单个回答中获取整个项目或完整报文历史的问题可能无法得到完整回答。
 

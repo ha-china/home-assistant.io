@@ -67,7 +67,7 @@ IKEA Trådfri 设备使用开放标准 Zigbee 进行通信。网关既支持 Zig
 遥控器是[家居自动化中非常重要的一个方面][perfect]。灯泡必须始终通电才能工作，因此你需要 Zigbee 开关和遥控器来控制灯光。它们如此便宜，将极大地促进普及。
 
 <p class='img'>
-<img src='/images/blog/2017-04-tradfri/prices.png' />
+<img src='/home-assistant/images/blog/2017-04-tradfri/prices.png' />
 各种调光套装的价格。
 </p>
 
@@ -76,7 +76,7 @@ IKEA Trådfri 设备使用开放标准 Zigbee 进行通信。网关既支持 Zig
 灯具和网关都采用简约设计，能轻松融入你的家中。他们还悄悄加入了一些出色且实用的设计。你可以滑下网关的外盖并将其打开。里面是一个容纳电子元件的小盒子，但主要空间是空的，这样你就可以把网关多余的网络线和 USB 线卷起来藏在里面！
 
 <p class='img'>
-<img src='/images/blog/2017-04-tradfri/gateway.jpg' />
+<img src='/home-assistant/images/blog/2017-04-tradfri/gateway.jpg' />
 不需要的线缆可以藏在网关里。
 </p>
 
@@ -99,7 +99,7 @@ IKEA Trådfri 发布后，我们的社区在 [Patrik] 的带领下迅速组织�
 我们集成的初始版本还不会从网关流式传输事件。我们仍在研究 API 的这一部分。
 
 <p class='img'>
-<img src='/images/blog/2017-04-tradfri/discovery.png' />
+<img src='/home-assistant/images/blog/2017-04-tradfri/discovery.png' />
 自动发现后，Home Assistant 会要求用户完成与网关的配对。
 </p>
 

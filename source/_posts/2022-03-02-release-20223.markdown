@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2022-03/social.png
 ---
-<a href='/integrations/#version/2022.3'><img src='/images/blog/2022-03/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2022.3'><img src='/home-assistant/images/blog/2022-03/social.png' style='border: 0;box-shadow: none;'></a>
 
 你知道吗？1949 年的今天——3 月 2 日——美国康涅狄格州新米尔福德点亮了第一盏自动路灯。七十三年后的今天，我们正在自动化整个家 😎
 
@@ -62,7 +62,7 @@ Home Assistant Core 2022.3！这个版本有着与众不同、焕然一新的"�
 
 我们的通讯不包含任何分析或跟踪。注册入口在下方，我们启用了双重确认（double opt-in），以确保在用户不想要邮件时不会发送任何邮件。
 
-[订阅 Home Assistant 通讯](/newsletter)
+[订阅 Home Assistant 通讯](/home-assistant/newsletter)
 
 [Twitter]: /twitter
 [Discord chat]: /join-chat
@@ -73,7 +73,7 @@ Home Assistant Core 2022.3！这个版本有着与众不同、焕然一新的"�
 
 在创建自动化时选择"播放媒体"动作，选择你想要播放内容的媒体播放器，然后……只需浏览并挑选你想让它播放的媒体即可！完成！🚀
 
-<img class="no-shadow" src='/images/blog/2022-03/media-selector.png' alt='Screenshot showing the new media selector and play media action'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-03/media-selector.png' alt='Screenshot showing the new media selector and play media action'>
 
 你是否曾想在门铃响起时，在电视上播放前门摄像头的画面？现在，通过这次更新，这完全可以实现了。看看这个视频，只需 1.5 分钟即可完成设置。🤯
 
@@ -89,11 +89,11 @@ Home Assistant Core 2022.3！这个版本有着与众不同、焕然一新的"�
 
 你的摄像头！你的 Lovelace 仪表盘！你可以直接选择其中一个摄像头或 Lovelace 仪表盘，并在支持的设备（如 Google Nest Hub 或电视）上"播放"它们。还有文字转语音（TTS）！
 
-<img class="no-shadow" src='/images/blog/2022-03/pick-tts.png' alt='Screenshot showing playing TTS as a media action'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-03/pick-tts.png' alt='Screenshot showing playing TTS as a media action'>
 
 但这还没完；我们还有新的集成会添加新的媒体来源。这个版本新增了 [DLNA Digital Media Server] 和 [Radio Browser] 集成，让你可以在媒体播放器中使用它们的来源。
 
-<img class="no-shadow" src='/images/blog/2022-03/radio-browser.png' alt='Screenshot showing the Radio Browser'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-03/radio-browser.png' alt='Screenshot showing the Radio Browser'>
 
 你可以浏览并收听来自世界各地的三万个电台。更酷的是，借助自动化中新的"播放媒体"动作，你可以直接选择最喜欢的电台，例如在你到家时自动播放！
 
@@ -109,7 +109,7 @@ Home Assistant Core 2022.3！这个版本有着与众不同、焕然一新的"�
 
 这个版本增加了直接从 Home Assistant 前端进行本地媒体管理的初步支持，让你可以直接上传和删除文件。
 
-<img class="no-shadow" src='/images/blog/2022-03/media-management.png' alt='Screenshot showing media management'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-03/media-management.png' alt='Screenshot showing media management'>
 
 ## 界面升级
 
@@ -119,7 +119,7 @@ Home Assistant Core 2022.3！这个版本有着与众不同、焕然一新的"�
 
 升级到 MWC 为我们未来带来了许多新机会，并让 Home Assistant 更具无障碍性，例如在使用屏幕阅读器时。
 
-<img class="no-shadow" src='/images/blog/2022-03/mwc-vs-paper.png' alt='Screenshot showing the styling difference between MWC and paper style'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-03/mwc-vs-paper.png' alt='Screenshot showing the styling difference between MWC and paper style'>
 
 上面的截图左侧是新的 MWC 样式，右侧是较旧 Home Assistant 版本中之前的 paper 样式。样式变更主要影响输入字段的外观和体验。
 
@@ -130,13 +130,13 @@ Home Assistant Core 2022.3！这个版本有着与众不同、焕然一新的"�
 在下面这个小动画中，遥控器被按了几次。自动化编辑器会显示"TRIGGERED"栏。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-03/triggered.gif' alt='Screen recording showing automation triggers triggering showing in the UI'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-03/triggered.gif' alt='Screen recording showing automation triggers triggering showing in the UI'>
 每次触发器被触发时，都会在 UI 中显示出来。
 </p>
 
 此外，你现在还可以单独触发自动化中的每个动作，以测试你创建的动作是否按预期运行：
 
-<img class="no-shadow" src='/images/blog/2022-03/run-action.png' alt='Screenshot showing how to run an individual action from the automation editor'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-03/run-action.png' alt='Screenshot showing how to run an individual action from the automation editor'>
 
 ## 实体 ID 自动补全
 
@@ -146,7 +146,7 @@ Home Assistant Core 2022.3！这个版本有着与众不同、焕然一新的"�
 
 只需开始输入实体 ID，代码编辑器就会尝试建议一个实体 ID，并显示所选实体的当前状态。
 
-<img class="no-shadow" src='/images/blog/2022-03/autocompletion.png' alt='Screenshot showing the code editor with entity ID autocompletion'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-03/autocompletion.png' alt='Screenshot showing the code editor with entity ID autocompletion'>
 
 _主题：[Tim Cowell] 的 [Waves]。_
 
@@ -607,11 +607,11 @@ _主题：[Tim Cowell] 的 [Waves]。_
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-您更喜欢电子邮件？[订阅我们的新闻通讯](/newsletter)，将社区中有关功能和动态的最新消息直接发送到您的收件箱。
+您更喜欢电子邮件？[订阅我们的新闻通讯](/home-assistant/newsletter)，将社区中有关功能和动态的最新消息直接发送到您的收件箱。
 
 <!--more-->
 
@@ -635,7 +635,7 @@ Home Assistant Core 2022.3 的这个版本将是提供这些集成的最后一�
 
 新的 [Z-Wave JS] 将为您提供现代化、功能更丰富、有维护且稳定的 Z-Wave 技术栈。
 
-请参阅我们的文档，了解[从之前的 Z-Wave 实现迁移](/integrations/zwave_js/#migrating-from-previous-z-wave-implementations)的指南。
+请参阅我们的文档，了解[从之前的 Z-Wave 实现迁移](/home-assistant/integrations/zwave_js/#migrating-from-previous-z-wave-implementations)的指南。
 
 [OpenZWave]: /integrations/openzwave
 [Z-Wave JS]: /integrations/zwave_js
@@ -649,7 +649,7 @@ ASUSWRT 集成先前已弃用的 YAML 配置已被移除。
 
 ASUSWRT 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中被导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@ollo69] - [#65904]）（[文档](/integrations/asuswrt)）
+（[@ollo69] - [#65904]）（[文档](/home-assistant/integrations/asuswrt)）
 
 [@ollo69]: https://github.com/ollo69
 [#65904]: https://github.com/home-assistant/core/pull/65904
@@ -662,7 +662,7 @@ AVM FRITZ!Box 呼叫监视器集成此前已迁移为通过 UI 进行配置。�
 
 您现有的 YAML 配置已被自动导入，可以安全地从您的 YAML 配置中移除。
 
-（[@tkdrob] - [#61762]）（[文档](/integrations/fritzbox_callmonitor)）
+（[@tkdrob] - [#61762]）（[文档](/home-assistant/integrations/fritzbox_callmonitor)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#61762]: https://github.com/home-assistant/core/pull/61762
@@ -673,9 +673,9 @@ AVM FRITZ!Box 呼叫监视器集成此前已迁移为通过 UI 进行配置。�
 
 ebusd 集成中监控条件 `WaterPressure` 的一个拼写错误已被修复。它在代码中被错误地命名为"WaterPreasure"。
 
-[文档](/integrations/ebusd/#waterpressure) 中显示的是正确的值。
+[文档](/home-assistant/integrations/ebusd/#waterpressure) 中显示的是正确的值。
 
-（[@nklebedev] - [#66355]）（[文档](/integrations/ebusd)）
+（[@nklebedev] - [#66355]）（[文档](/home-assistant/integrations/ebusd)）
 
 [@nklebedev]: https://github.com/nklebedev
 [#66355]: https://github.com/home-assistant/core/pull/66355
@@ -686,7 +686,7 @@ ebusd 集成中监控条件 `WaterPressure` 的一个拼写错误已被修复。
 
 Elexa Guardian 不再接受服务调用中先前已弃用的 `entity_id` 参数；调用这些服务的自动化和脚本现在需要 `device_id` 参数。
 
-（[@bachya] - [#65484]）（[文档](/integrations/guardian)）
+（[@bachya] - [#65484]）（[文档](/home-assistant/integrations/guardian)）
 
 [@bachya]: https://github.com/bachya
 [#65484]: https://github.com/home-assistant/core/pull/65484
@@ -697,7 +697,7 @@ Elexa Guardian 不再接受服务调用中先前已弃用的 `entity_id` 参数�
 
 `freebox.reboot` 服务现已被弃用，并由专用的重启 `button` 实体取代；请改用该实体来重启 Freebox。
 
-（[@epenet] - [#65501]）（[文档](/integrations/freebox)）
+（[@epenet] - [#65501]）（[文档](/home-assistant/integrations/freebox)）
 
 [@epenet]: https://github.com/epenet
 [#65501]: https://github.com/home-assistant/core/pull/65501
@@ -708,11 +708,11 @@ Elexa Guardian 不再接受服务调用中先前已弃用的 `entity_id` 参数�
 
 IKEA Tradfri 的原生分组现已被弃用，此功能将在未来的版本中从该集成中移除。
 
-Tradfri 分组依赖于向网关频繁发送请求（轮询）来检查分组的状态。持续轮询网关会导致网关不稳定，有时会导致其崩溃并需要重启。我们建议改用[灯光分组](/integrations/light.group/)。
+Tradfri 分组依赖于向网关频繁发送请求（轮询）来检查分组的状态。持续轮询网关会导致网关不稳定，有时会导致其崩溃并需要重启。我们建议改用[灯光分组](/home-assistant/integrations/light.group/)。
 
 通过 YAML 配置 IKEA Tradfri 已被弃用，并将在未来的 Home Assistant 版本中被移除。任何剩余的 YAML 配置早已被自动导入，因此可以安全地从您的 YAML 配置中移除。
 
-（[@ggravlingen] - [#65226]）（[文档](/integrations/tradfri)）
+（[@ggravlingen] - [#65226]）（[文档](/home-assistant/integrations/tradfri)）
 
 [@ggravlingen]: https://github.com/ggravlingen
 [#65226]: https://github.com/home-assistant/core/pull/65226
@@ -725,7 +725,7 @@ Tradfri 分组依赖于向网关频繁发送请求（轮询）来检查分组的
 
 您现有的 YAML 配置将在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-（[@DurgNomis-drol] - [#64987]）（[文档](/integrations/iss)）
+（[@DurgNomis-drol] - [#64987]）（[文档](/home-assistant/integrations/iss)）
 
 [@DurgNomis-drol]: https://github.com/DurgNomis-drol
 [#64987]: https://github.com/home-assistant/core/pull/64987
@@ -738,7 +738,7 @@ MQTT 二进制传感器、灯光、风扇、加湿器和开关现在可以在状
 
 此更改是为了使 MQTT 实体与这些实体在 Home Assistant 其他部分中的行为更加一致。您可能需要调整您的脚本和自动化以适应此更改。
 
-（[@jbouwh] - [#65183] [#65308] [#65301] [#65302] [#65294]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#65183] [#65308] [#65301] [#65302] [#65294]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#65183]: https://github.com/home-assistant/core/pull/65183
@@ -756,7 +756,7 @@ MQTT 二进制传感器、灯光、风扇、加湿器和开关现在可以在状
 - 任何先前导入的配置仍然有效，此 PR 不会移除或修改已导入的配置。
 - 仍然可以通过 YAML 配置 MQTT 实体和高级代理配置，例如 SSL 证书。
 
-（[@emontnemery] - [#66160]）（[文档](/integrations/mqtt)）
+（[@emontnemery] - [#66160]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#66160]: https://github.com/home-assistant/core/pull/66160
@@ -767,7 +767,7 @@ MQTT 恒温器的 `hold` 和 `away` 模式配置设置现已被弃用，并将�
 
 请改用新的 `preset_mode` 配置选项。
 
-（[@jbouwh] - [#66062]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#66062]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#66062]: https://github.com/home-assistant/core/pull/66062
@@ -786,7 +786,7 @@ MQTT 恒温器的 `hold` 和 `away` 模式配置设置现已被弃用，并将�
 
 这些选项可以改为通过 UI 进行配置。
 
-（[@emontnemery] - [#66247]）（[文档](/integrations/mqtt)）
+（[@emontnemery] - [#66247]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#66247]: https://github.com/home-assistant/core/pull/66247
@@ -797,9 +797,9 @@ MQTT 恒温器的 `hold` 和 `away` 模式配置设置现已被弃用，并将�
 
 较旧的 Nest 摄像头不再使用事件的缩略图，而是始终使用实时流。
 
-您应该使用较新的 [Nest 媒体源 API](/integrations/nest/#media-source) 来获取事件的媒体。
+您应该使用较新的 [Nest 媒体源 API](/home-assistant/integrations/nest/#media-source) 来获取事件的媒体。
 
-（[@allenporter] - [#66427]）（[文档](/integrations/nest)）
+（[@allenporter] - [#66427]）（[文档](/home-assistant/integrations/nest)）
 
 [@allenporter]: https://github.com/allenporter
 [#66427]: https://github.com/home-assistant/core/pull/66427
@@ -810,7 +810,7 @@ MQTT 恒温器的 `hold` 和 `away` 模式配置设置现已被弃用，并将�
 
 汉堡和柏林的行政区已被移除。或者，可以使用 `Hamburg, Freie und Hansestadt` 和 `Berlin, Stadt`。
 
-（[@DeerMaximum] - [#65914]）（[文档](/integrations/nina)）
+（[@DeerMaximum] - [#65914]）（[文档](/home-assistant/integrations/nina)）
 
 [@DeerMaximum]: https://github.com/DeerMaximum
 [#65914]: https://github.com/home-assistant/core/pull/65914
@@ -821,7 +821,7 @@ MQTT 恒温器的 `hold` 和 `away` 模式配置设置现已被弃用，并将�
 
 此前，Myfox 摄像头快门被映射为一个（无法正常工作的）`cover` 实体。现在已更改为功能正常的 `switch` 实体。
 
-（[@iMicknl] - [#66088]）（[文档](/integrations/overkiz)）
+（[@iMicknl] - [#66088]）（[文档](/home-assistant/integrations/overkiz)）
 
 [@iMicknl]: https://github.com/iMicknl
 [#66088]: https://github.com/home-assistant/core/pull/66088
@@ -836,7 +836,7 @@ MQTT 恒温器的 `hold` 和 `away` 模式配置设置现已被弃用，并将�
 
 如果您在自动化或脚本中使用了 `reject_call` 服务，则需要将其调整为适应此更改。
 
-（[@tkdrob] - [#66742]）（[文档](/integrations/modem_callerid)）
+（[@tkdrob] - [#66742]）（[文档](/home-assistant/integrations/modem_callerid)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#66742]: https://github.com/home-assistant/core/pull/66742
@@ -849,7 +849,7 @@ MQTT 恒温器的 `hold` 和 `away` 模式配置设置现已被弃用，并将�
 
 如果计划了多个配送，`next_delivery_*` 传感器包含第一个即将到来的配送的信息，而 `last_order_*` 传感器包含最后一个已下单订单的信息。
 
-（[@corneyl] - [#66474]）（[文档](/integrations/picnic)）
+（[@corneyl] - [#66474]）（[文档](/home-assistant/integrations/picnic)）
 
 [@corneyl]: https://github.com/corneyl
 [#66474]: https://github.com/home-assistant/core/pull/6666474062
@@ -862,7 +862,7 @@ MQTT 恒温器的 `hold` 和 `away` 模式配置设置现已被弃用，并将�
 
 不过，如果您仍需要自定义间隔，可以通过禁用该集成的自动更新，并使用自动化在您偏好的间隔上触发并调用 `homeassistant.update_entity` 服务来实现。
 
-（[@frenck] - [#65808]）（[文档](/integrations/plugwise)）
+（[@frenck] - [#65808]）（[文档](/home-assistant/integrations/plugwise)）
 
 [@frenck]: https://github.com/frenck
 [#65808]: https://github.com/home-assistant/core/pull/65808
@@ -871,7 +871,7 @@ MQTT 恒温器的 `hold` 和 `away` 模式配置设置现已被弃用，并将�
 
 Plugwise 用于供暖和制冷的辅助 `sensor` 实体已被移除，并由等效的 `binary_sensor` 实体取代。
 
-（[@frenck] - [#66259]）（[文档](/integrations/plugwise)）
+（[@frenck] - [#66259]）（[文档](/home-assistant/integrations/plugwise)）
 
 [@frenck]: https://github.com/frenck
 [#66259]: https://github.com/home-assistant/core/pull/66259
@@ -884,7 +884,7 @@ Radarr 集成的"Wanted"选项已被移除，因为这是一个无效的端点�
 
 如果您在 YAML 配置中配置了此选项，则需要将其移除。
 
-（[@tkdrob] - [#63818]）（[文档](/integrations/radarr)）
+（[@tkdrob] - [#63818]）（[文档](/home-assistant/integrations/radarr)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#63818]: https://github.com/home-assistant/core/pull/63818
@@ -901,7 +901,7 @@ Radarr 集成的"Wanted"选项已被移除，因为这是一个无效的端点�
 
 您可能需要调整您的自动化或脚本，以考虑这个新的 `unknown` 状态。
 
-（[@epenet] - [#65997]）（[文档](/integrations/renault)）
+（[@epenet] - [#65997]）（[文档](/home-assistant/integrations/renault)）
 
 [@epenet]: https://github.com/epenet
 [#65997]: https://github.com/home-assistant/core/pull/65997
@@ -912,7 +912,7 @@ Radarr 集成的"Wanted"选项已被移除，因为这是一个无效的端点�
 
 可选的电池电压属性已从恒温器实体中移除。如果您在自动化或脚本中使用了此属性，则需要调整它们以处理此更改。
 
-（[@gjohansson-ST] - [#64753]）（[文档](/integrations/sensibo)）
+（[@gjohansson-ST] - [#64753]）（[文档](/home-assistant/integrations/sensibo)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#64753]: https://github.com/home-assistant/core/pull/64753
@@ -923,7 +923,7 @@ Radarr 集成的"Wanted"选项已被移除，因为这是一个无效的端点�
 
 SimpliSafe 不再接受服务调用中先前已弃用的 `system_id` 参数；调用这些服务的自动化和脚本现在需要 `device_id` 参数。
 
-（[@bachya] - [#65483]）（[文档](/integrations/simplisafe)）
+（[@bachya] - [#65483]）（[文档](/home-assistant/integrations/simplisafe)）
 
 [@bachya]: https://github.com/bachya
 [#65483]: https://github.com/home-assistant/core/pull/65483
@@ -936,7 +936,7 @@ Sonarr v2 不再受支持，并且自 2021 年初以来已被其开发者视为�
 
 Wanted 传感器的日期格式属性现在为 ISO 格式，并带有播出时间。
 
-（[@ctalkington] - [#65349]）（[文档](/integrations/sonarr)）
+（[@ctalkington] - [#65349]）（[文档](/home-assistant/integrations/sonarr)）
 
 [@ctalkington]: https://github.com/ctalkington
 [#65349]: https://github.com/home-assistant/core/pull/65349
@@ -947,7 +947,7 @@ Wanted 传感器的日期格式属性现在为 ISO 格式，并带有播出时�
 
 Surveillance Station 的 Home-Mode 开关不再被归类为配置实体，因为它是主要功能的一部分。
 
-（[@mib1185] - [#65949]）（[文档](/integrations/synology_dsm)）
+（[@mib1185] - [#65949]）（[文档](/home-assistant/integrations/synology_dsm)）
 [@mib1185]: https://github.com/mib1185
 [#65949]: https://github.com/home-assistant/core/pull/65949
 
@@ -959,7 +959,7 @@ Surveillance Station 的 Home-Mode 开关不再被归类为配置实体，因为
 
 因此，本版本更新了 Twitch 集成以支持新 API，现在需要 `client_secret` 以及 `client_id`，并且新的 OAuth 令牌需要使用 `user:read:subscriptions` 作用域来签发。
 
-（[@Doridian] - [#67153]）（[文档](/integrations/twitch)）
+（[@Doridian] - [#67153]）（[文档](/home-assistant/integrations/twitch)）
 
 [@Doridian]: https://github.com/Doridian
 [#67153]: https://github.com/home-assistant/core/pull/67153
@@ -970,10 +970,10 @@ Surveillance Station 的 Home-Mode 开关不再被归类为配置实体，因为
 
 Updater 集成已被弃用；其所有功能已由其他集成取代。它不再是 `default_config` 的一部分，如果您在 YAML 配置中直接定义了 `updater` 集成，请将其移除。
 
-- 对于 `binary_sensor.updater` 实体，您可以设置 [Version 集成](/integrations/version/)，并使用"Home Assistant Website"来源来恢复相同的功能。
-- `updater:` 配置项的 `reporting` 和 `include_used_components` 配置选项已在 2021.4 中被弃用。如果您仍想分享这些信息，请使用新的 [Analytics 集成](/integrations/analytics/)。
+- 对于 `binary_sensor.updater` 实体，您可以设置 [Version 集成](/home-assistant/integrations/version/)，并使用"Home Assistant Website"来源来恢复相同的功能。
+- `updater:` 配置项的 `reporting` 和 `include_used_components` 配置选项已在 2021.4 中被弃用。如果您仍想分享这些信息，请使用新的 [Analytics 集成](/home-assistant/integrations/analytics/)。
 
-（[@ludeeus] - [#67038]）（[文档](/integrations/updater)）
+（[@ludeeus] - [#67038]）（[文档](/home-assistant/integrations/updater)）
 
 [@ludeeus]: https://github.com/ludeeus
 [#67038]: https://github.com/home-assistant/core/pull/67038
@@ -984,7 +984,7 @@ Updater 集成已被弃用；其所有功能已由其他集成取代。它不再
 
 之前弃用的 `vallox.set_profile` 服务现已被移除。请使用标准的 `fan.set_preset_mode` 服务作为替代。
 
-（[@andre-richter] - [#66655]）（[文档](/integrations/vallox)）
+（[@andre-richter] - [#66655]）（[文档](/home-assistant/integrations/vallox)）
 
 [@andre-richter]: https://github.com/andre-richter]
 [#66655]: https://github.com/home-assistant/core/pull/66655
@@ -1004,7 +1004,7 @@ Updater 集成已被弃用；其所有功能已由其他集成取代。它不再
 
 您可能需要根据此更改调整您的自动化或脚本。过时的已恢复传感器可以安全移除。
 
-（[@tschnilo] - [#63339]）（[文档](/integrations/vicare)）
+（[@tschnilo] - [#63339]）（[文档](/home-assistant/integrations/vicare)）
 
 [@tschnilo]: https://github.com/tschnilo
 [#63339]: https://github.com/home-assistant/core/pull/63339
@@ -1013,7 +1013,7 @@ Updater 集成已被弃用；其所有功能已由其他集成取代。它不再
 
 {% details "Workday" %}
 
-Workday 现在需要 2 个字符的 [ISO 3166-1] 国家代码，而不是国家名称。州、省和构成国现在必须使用 `province` 设置列出。示例请参阅[文档](/integrations/workday)。
+Workday 现在需要 2 个字符的 [ISO 3166-1] 国家代码，而不是国家名称。州、省和构成国现在必须使用 `province` 设置列出。示例请参阅[文档](/home-assistant/integrations/workday)。
 
 [ISO 3166-1]: https://en.wikipedia.org/wiki/ISO_3166-1
 
@@ -1038,7 +1038,7 @@ Home Assistant 正在努力添加对 Python 3.10 的支持，为了能够升级�
 
 `zwave_js.ping` 服务将在未来的 Home Assistant 版本中被移除。
 
-（[@raman325] - [#66129]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#66129]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#66129]: https://github.com/home-assistant/core/pull/66129
@@ -1052,7 +1052,7 @@ Home Assistant 正在努力添加对 Python 3.10 的支持，为了能够升级�
 - 如果您使用 zwavejs2mqtt Docker 容器，您需要至少 `6.5.2` 版本。
 - 如果您运行自己的 Docker 容器或其他安装方式，您需要将您的 zwave-js-server 实例更新到至少 `1.15.0`。
 
-（[@raman325] - [#66785]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#66785]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#66785]: https://github.com/home-assistant/core/pull/66785
@@ -1061,7 +1061,7 @@ Home Assistant 正在努力添加对 Python 3.10 的支持，为了能够升级�
 
 您的 Z-Wave 控制器将不再获得节点状态传感器。虽然这在技术上是一个破坏性更改，但实际上应该不会造成影响，因为控制器始终处于活动状态。
 
-（[@raman325] - [#67209]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#67209]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#67209]: https://github.com/home-assistant/core/pull/67209
@@ -1178,4 +1178,4 @@ Home Assistant 正在努力添加对 Python 3.10 的支持，为了能够升级�
 
 ## 所有更改
 
-当然，本版本中还有更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2022.3 完整更新日志](/changelogs/core-2022.3)
+当然，本版本中还有更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2022.3 完整更新日志](/home-assistant/changelogs/core-2022.3)

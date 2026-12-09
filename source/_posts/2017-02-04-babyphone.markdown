@@ -24,7 +24,7 @@ og_image: /images/blog/2017-02-babyphone/social.png
 在 0.38 版本中，我们将二进制传感器的平台名称从 `ffmpeg` 改为 `ffmpeg_noise`。同时所有服务（service）都移到了组件中，并从 `binary_sensor.ffmpeg_xy` 重命名为 `ffmpeg.xy`。
 {% endnote %}
 
-在 Raspbian Jessie 上，你可以使用以下命令安装 [FFmpeg](/integrations/ffmpeg) 和 [icecast2](http://icecast.org/) 服务器：
+在 Raspbian Jessie 上，你可以使用以下命令安装 [FFmpeg](/home-assistant/integrations/ffmpeg) 和 [icecast2](http://icecast.org/) 服务器：
 
 ```bash
 sudo echo "deb http://ftp.debian.org/debian jessie-backports main" >> /etc/apt/sources.list

@@ -9,7 +9,7 @@ related_actions:
   - xiaomi_miio.vacuum_remote_control_stop
 ---
 
-**Xiaomi Home: 吸尘器遥控移动**动作可操控小米扫地机器人。首先使用[吸尘器遥控启动](/actions/xiaomi_miio.vacuum_remote_control_start/)动作将吸尘器置于遥控模式，然后调用此动作来设置移动的速度、旋转角度和持续时间。
+**Xiaomi Home: 吸尘器遥控移动**动作可操控小米扫地机器人。首先使用[吸尘器遥控启动](/home-assistant/actions/xiaomi_miio.vacuum_remote_control_start/)动作将吸尘器置于遥控模式，然后调用此动作来设置移动的速度、旋转角度和持续时间。
 
 {% include actions/ui_header.md %}
 

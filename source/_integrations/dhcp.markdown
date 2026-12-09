@@ -8,7 +8,7 @@ ha_domain: dhcp
 
 ## 配置
 
-默认情况下，此{% term integration %}是启用的，除非您已从配置中禁用或移除了 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何在 {% term "`configuration.yaml`" %} 文件中手动启用此集成：
+默认情况下，此{% term integration %}是启用的，除非您已从配置中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何在 {% term "`configuration.yaml`" %} 文件中手动启用此集成：
 
 ```yaml
 # Example configuration.yaml entry

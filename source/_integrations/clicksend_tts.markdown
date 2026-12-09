@@ -50,7 +50,7 @@ voice:
 
 ### 用法
 
-ClickSend 是一个通知平台，因此可以通过调用通知动作来控制它，[具体方法见此处](/integrations/notify/)。它会向你配置为 **recipient** 的 E.164 电话号码发送通知。
+ClickSend 是一个通知平台，因此可以通过调用通知动作来控制它，[具体方法见此处](/home-assistant/integrations/notify/)。它会向你配置为 **recipient** 的 E.164 电话号码发送通知。
 
 ```yaml
 alias: "The sun has set"

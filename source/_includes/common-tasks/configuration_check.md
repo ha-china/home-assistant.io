@@ -37,7 +37,7 @@ docker exec homeassistant python -m homeassistant --script check_config --config
 docker exec homeassistant python -m homeassistant --script check_config --files
 ```
 
-查看某个集成的配置（此示例中为 [`light`](/integrations/light)）：
+查看某个集成的配置（此示例中为 [`light`](/home-assistant/integrations/light)）：
 
 ```bash
 docker exec homeassistant python -m homeassistant --script check_config --info light

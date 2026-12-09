@@ -30,11 +30,11 @@ ha_domain: kaleidescape
 
 ### 媒体播放器
 
-该集成为播放机创建一个[媒体播放器](/integrations/media_player/)实体。它显示正在播放的电影的标题、封面、时长和播放位置。您可以用它来打开和关闭播放机，以及播放、暂停、停止和跳转到下一章或上一章。
+该集成为播放机创建一个[媒体播放器](/home-assistant/integrations/media_player/)实体。它显示正在播放的电影的标题、封面、时长和播放位置。您可以用它来打开和关闭播放机，以及播放、暂停、停止和跳转到下一章或上一章。
 
 ### 遥控器
 
-该集成为播放机创建一个[遥控器](/integrations/remote/)实体。将其与[**发送遥控命令**](/actions/remote.send_command/)动作配合使用，可以发送以下命令。
+该集成为播放机创建一个[遥控器](/home-assistant/integrations/remote/)实体。将其与[**发送遥控命令**](/home-assistant/actions/remote.send_command/)动作配合使用，可以发送以下命令。
 
 导航：
 
@@ -79,7 +79,7 @@ action: |
 
 ### 传感器
 
-该集成创建以下[传感器](/integrations/sensor/)实体。它们默认全部启用。除**媒体位置**（Media location）、**播放状态**（Play status）和**播放速度**（Play speed）外，其余均为诊断实体。
+该集成创建以下[传感器](/home-assistant/integrations/sensor/)实体。它们默认全部启用。除**媒体位置**（Media location）、**播放状态**（Play status）和**播放速度**（Play speed）外，其余均为诊断实体。
 
 - **媒体位置**（Media location）
   - **描述**：当前电影中的位置。

@@ -16,19 +16,19 @@ related:
 
 您无需进行任何设置。Home Assistant 会自动为支持统计数据的传感器创建这两类数据。在本页中，“统计数据”指这两类数据。当仅涉及其中一类时，页面会说明是哪一类。
 
-这两类数据都不同于 [**Statistics**](/integrations/statistics/) 集成。该集成是一个[辅助元素（helper）](/docs/configuration/helpers/)，用于创建新的传感器，例如另一个传感器在过去一小时内的平均值。
+这两类数据都不同于 [**Statistics**](/home-assistant/integrations/statistics/) 集成。该集成是一个[辅助元素（helper）](/home-assistant/docs/configuration/helpers/)，用于创建新的传感器，例如另一个传感器在过去一小时内的平均值。
 
 ## 哪些传感器有统计数据
 
 当满足以下所有条件时，Home Assistant 会为传感器保存统计数据：
 
-- 传感器具有[状态类别（state class）](/integrations/sensor/#state-class)。提供该传感器的集成通常会设置状态类别。
+- 传感器具有[状态类别（state class）](/home-assistant/integrations/sensor/#state-class)。提供该传感器的集成通常会设置状态类别。
 - 传感器的状态是一个数字。
-- 该传感器被记录。如果您[将实体从记录器（recorder）中排除](/integrations/recorder/#configure-filter)，Home Assistant 就不会为它保存统计数据。
+- 该传感器被记录。如果您[将实体从记录器（recorder）中排除](/home-assistant/integrations/recorder/#configure-filter)，Home Assistant 就不会为它保存统计数据。
 
 只有传感器实体会以这种方式获得统计数据。其他实体（如灯或开关）则不会。
 
-要查看传感器是否具有状态类别，请前往 {% my tools_states title="**Settings** > **Tools** > **States**" %}，并查找传感器的 `state_class` 属性。如果您自己创建的传感器（例如[模板传感器（template sensor）](/integrations/template/)）没有状态类别，您可以在其选项中进行设置。
+要查看传感器是否具有状态类别，请前往 {% my tools_states title="**Settings** > **Tools** > **States**" %}，并查找传感器的 `state_class` 属性。如果您自己创建的传感器（例如[模板传感器（template sensor）](/home-assistant/integrations/template/)）没有状态类别，您可以在其选项中进行设置。
 
 ## 关于短期和长期统计数据
 
@@ -36,10 +36,10 @@ related:
 
 - 短期统计数据
   - 每 5 分钟保存一次。
-  - 保留时长与状态历史相同，默认为 10 天。您可以通过[记录器（recorder）](/integrations/recorder/)的 `purge_keep_days` 选项进行更改。
+  - 保留时长与状态历史相同，默认为 10 天。您可以通过[记录器（recorder）](/home-assistant/integrations/recorder/)的 `purge_keep_days` 选项进行更改。
 - 长期统计数据
   - 每小时保存一次，由短期统计数据计算得出。
-  - 永远不会被自动删除。您可以在 [**Statistics** 选项卡](/docs/tools/dev-tools/#deleting-statistics)中自行删除它们。
+  - 永远不会被自动删除。您可以在 [**Statistics** 选项卡](/home-assistant/docs/tools/dev-tools/#deleting-statistics)中自行删除它们。
 
 ## 统计数据包含的内容
 
@@ -73,10 +73,10 @@ related:
 
 Home Assistant 在以下地方使用统计数据：
 
-- [能源仪表盘（Energy dashboard）](/docs/energy/)使用您的电、燃气和水传感器的长期统计数据。对于较短周期（大约一周或更短）的功率图表，它使用短期统计数据。
-- [统计图表卡片（Statistics graph card）](/dashboards/statistics-graph/)显示您所选周期的统计数据。选择 **5 minutes** 时，它显示短期统计数据。选择 **Hour** 或更长时间时，它显示长期统计数据。
-- [统计卡片（Statistic card）](/dashboards/statistic/)显示单个值，例如今天的平均温度。它结合了两类数据，因此周期的起点和终点可以是任意 5 分钟刻度，而不仅限于整点。
-- [历史图表卡片（History graph card）](/dashboards/history-graph/)和 **History** 面板显示状态历史。对于较早的周期，当状态历史已被删除时，它们会改为显示长期统计数据。
+- [能源仪表盘（Energy dashboard）](/home-assistant/docs/energy/)使用您的电、燃气和水传感器的长期统计数据。对于较短周期（大约一周或更短）的功率图表，它使用短期统计数据。
+- [统计图表卡片（Statistics graph card）](/home-assistant/dashboards/statistics-graph/)显示您所选周期的统计数据。选择 **5 minutes** 时，它显示短期统计数据。选择 **Hour** 或更长时间时，它显示长期统计数据。
+- [统计卡片（Statistic card）](/home-assistant/dashboards/statistic/)显示单个值，例如今天的平均温度。它结合了两类数据，因此周期的起点和终点可以是任意 5 分钟刻度，而不仅限于整点。
+- [历史图表卡片（History graph card）](/home-assistant/dashboards/history-graph/)和 **History** 面板显示状态历史。对于较早的周期，当状态历史已被删除时，它们会改为显示长期统计数据。
 
 ## 关于来自集成的长期统计数据
 
@@ -88,16 +88,16 @@ Home Assistant 在以下地方使用统计数据：
 
 - 如果传感器的单位更改为同类别的另一个单位，例如从 W 更改为 kW，统计数据会继续。
   - Home Assistant 会继续以原始单位（在此例中为 W）保存统计数据，并将新值转换为该单位。
-  - [统计图表卡片（Statistics graph card）](/dashboards/statistics-graph/)以传感器当前的单位（在此例中为 kW）显示统计数据。
+  - [统计图表卡片（Statistics graph card）](/home-assistant/dashboards/statistics-graph/)以传感器当前的单位（在此例中为 kW）显示统计数据。
 - 如果单位更改为无法转换的单位，例如从 kWh 更改为 m³，Home Assistant 会停止该传感器的统计数据，直到您修复问题。
 - 如果传感器不再具有状态类别，Home Assistant 会停止其统计数据。
 - 如果状态类别在 **Measurement** 和 **Measurement angle** 之间发生变化，Home Assistant 会停止该传感器的统计数据，因为它计算平均值的方式不同。当状态类别改回原样，或在您删除旧统计数据后，统计数据会继续。
 
-在这些情况下，{% my developer_statistics title="**Settings** > **Tools** > **Statistics**" %} 中会出现一个问题，通常 {% my repairs title="**Settings** > **System** > **Repairs**" %} 中也会出现。有关如何修复，请参阅[修复统计问题](/docs/tools/dev-tools/#fixing-a-statistics-issue)。
+在这些情况下，{% my developer_statistics title="**Settings** > **Tools** > **Statistics**" %} 中会出现一个问题，通常 {% my repairs title="**Settings** > **System** > **Repairs**" %} 中也会出现。有关如何修复，请参阅[修复统计问题](/home-assistant/docs/tools/dev-tools/#fixing-a-statistics-issue)。
 
 ## 小贴士
 
 - 如果您删除了一个传感器，其长期统计数据仍会保留。**Statistics** 选项卡会显示问题“There is no state available for this entity.”，您可以在那里删除这些统计数据。
 - 如果您更改了传感器的实体 ID，其统计数据会移动到新的实体 ID。更改传感器的名称不会影响其统计数据。
-- 如果您之后将某个实体从记录器中排除，其已有的长期统计数据仍会保留。您可以在 [**Statistics** 选项卡](/docs/tools/dev-tools/#deleting-statistics)中删除它们。
-- 要更正错误的值，例如能耗中的异常峰值，请参阅[调整统计数据](/docs/tools/dev-tools/#adjusting-a-statistic)。
+- 如果您之后将某个实体从记录器中排除，其已有的长期统计数据仍会保留。您可以在 [**Statistics** 选项卡](/home-assistant/docs/tools/dev-tools/#deleting-statistics)中删除它们。
+- 要更正错误的值，例如能耗中的异常峰值，请参阅[调整统计数据](/home-assistant/docs/tools/dev-tools/#adjusting-a-statistic)。

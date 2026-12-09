@@ -8,7 +8,7 @@ related_triggers:
   - counter.minimum_reached
 ---
 
-**计数器递减**（Counter decremented）触发器在计数器（counter）{% term helper %} 的值下降任意数量时作出反应。这会在使用 [递减计数器](/actions/counter.decrement/) 动作时发生，也会在 [设置计数器值](/actions/counter.set_value/) 或 [重置计数器](/actions/counter.reset/) 设置了更低的值时发生。
+**计数器递减**（Counter decremented）触发器在计数器（counter）{% term helper %} 的值下降任意数量时作出反应。这会在使用 [递减计数器](/home-assistant/actions/counter.decrement/) 动作时发生，也会在 [设置计数器值](/home-assistant/actions/counter.set_value/) 或 [重置计数器](/home-assistant/actions/counter.reset/) 设置了更低的值时发生。
 
 当你希望自动化在计数下降时作出反应时可以使用它，比如关闭某个设备、发送余额即将不足的警告，或者在用户创建的计数被逐步减回零时作出反应。
 
@@ -50,8 +50,8 @@ trigger: |
 
 - 例如，使用 **设置计数器值** 将计数器从 10 设置为 2，会触发一次。计数器的步长无关紧要。
 - 处于 `unknown` 或 `unavailable` 状态的计数器在重新拥有有效值之前不会触发。
-- 降低数值的重置操作也会触发它。同时，[计数器重置](/triggers/counter.reset/) 也会作出反应，因为无论是什么动作导致的，只要计数器回到初始值它就会作出反应。
-- 若只想在计数器达到其配置的最小值时作出反应，请使用 [计数器达到最小值](/triggers/counter.minimum_reached/)。
+- 降低数值的重置操作也会触发它。同时，[计数器重置](/home-assistant/triggers/counter.reset/) 也会作出反应，因为无论是什么动作导致的，只要计数器回到初始值它就会作出反应。
+- 若只想在计数器达到其配置的最小值时作出反应，请使用 [计数器达到最小值](/home-assistant/triggers/counter.minimum_reached/)。
 
 {% include triggers/try_it.md %}
 

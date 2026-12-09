@@ -99,10 +99,10 @@ og_image: /images/blog/2020-09-0.115/social.png
 
 本次发布包含一系列围绕媒体的激动人心的功能。如果媒体播放器支持，你现在可以浏览播放器的媒体库，并快速切换你正在收听的内容。想开灯又想选音乐时，再也不需要两个应用了。
 
-任何媒体播放器都可以启用这个新功能。本次发布为 [Arcam FMJ](/integrations/arcam_fmj)、[Kodi](/integrations/kodi)、
-[Philips JS](/integrations/philips_js)、[Plex](/integrations/plex)、
-[Roku](/integrations/roku)、[Sonos](/integrations/sonos)
-和 [Spotify](/integrations/spotify) 添加了媒体浏览器支持！
+任何媒体播放器都可以启用这个新功能。本次发布为 [Arcam FMJ](/home-assistant/integrations/arcam_fmj)、[Kodi](/home-assistant/integrations/kodi)、
+[Philips JS](/home-assistant/integrations/philips_js)、[Plex](/home-assistant/integrations/plex)、
+[Roku](/home-assistant/integrations/roku)、[Sonos](/home-assistant/integrations/sonos)
+和 [Spotify](/home-assistant/integrations/spotify) 添加了媒体浏览器支持！
 
 感谢 [@jjlawren] 的初始实现，以及 [@cgtobi]、
 [@ctalkington]、[@martinhjelmare]、[@elupus] 在各个集成和后端完善方面的工作。
@@ -116,7 +116,7 @@ og_image: /images/blog/2020-09-0.115/social.png
 </div>
 
 当 [@hunterjm] 看到新的媒体浏览器时，他有了一个想法：如果用户可以使用媒体浏览器浏览任何集成提供的媒体，并在他们任何一台媒体播放器上播放，会怎样？于是
-[媒体源集成](/integrations/media_source/)诞生了。
+[媒体源集成](/home-assistant/integrations/media_source/)诞生了。
 
 添加的第一个媒体源是允许用户播放本地媒体。本地媒体可以是来自 IP 摄像头的移动侦测事件，也可以是一堆用于 [Home Assistant 标签][tags]的音乐文件。
 
@@ -131,9 +131,9 @@ homeassistant:
     music: /media/music
 ```
 
-媒体源不仅限于本地媒体。任何集成都可以提供其媒体。[@cgtobi] 升级了 [Netatmo 集成](/integrations/netatmo)，它现在会提供其录制的移动事件供播放。
+媒体源不仅限于本地媒体。任何集成都可以提供其媒体。[@cgtobi] 升级了 [Netatmo 集成](/home-assistant/integrations/netatmo)，它现在会提供其录制的移动事件供播放。
 
-想要播放媒体源的媒体播放器集成需要进行更新。在本次发布中，我们更新了 [Chromecast 集成](/integrations/cast/)。如果你点击它的媒体浏览器按钮，就会看到可用的本地媒体源。
+想要播放媒体源的媒体播放器集成需要进行更新。在本次发布中，我们更新了 [Chromecast 集成](/home-assistant/integrations/cast/)。如果你点击它的媒体浏览器按钮，就会看到可用的本地媒体源。
 
 有时候你只是想播放媒体，而不想打开电视。为了覆盖这种情况，[@zsarnett] 在 Home Assistant 界面中添加了一个新的媒体浏览器，可用于播放你的媒体。这样，你就可以快速查看刚刚收到的那个移动事件的内容。
 
@@ -144,7 +144,7 @@ homeassistant:
 ## Home Assistant 标签
 
 <p class='img'>
-<img src='/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg' alt='Photo of the Home Assistant tag reader made by Adonno'>
+<img src='/home-assistant/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg' alt='Photo of the Home Assistant tag reader made by Adonno'>
 由 Adonno 在 MagnusO 的帮助下制作的 Home Assistant 标签读取器。
 </p>
 
@@ -163,7 +163,7 @@ What the heck 中呼声最高的功能之一就是自定义侧边栏：你可能
 现在你可以从侧边栏隐藏面板并重新排列它们，只需拖放即可。
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/sidebar.gif' alt='Screen recording of customizing the sidebar'>
+<img src='/home-assistant/images/blog/2020-09-0.115/sidebar.gif' alt='Screen recording of customizing the sidebar'>
 自定义侧边栏的屏幕录制。
 </p>
 
@@ -194,7 +194,7 @@ What the heck 中呼声最高的功能之一就是自定义侧边栏：你可能
 在历史记录标签页中，你可以找到你熟悉的历史图表，现在还有该特定实体的日志条目列表。
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/more-info.png' alt='Screenshot of the update more info dialogs'>
+<img src='/home-assistant/images/blog/2020-09-0.115/more-info.png' alt='Screenshot of the update more info dialogs'>
 更新后的更多信息对话框，显示两个标签页：详情与历史。
 </p>
 
@@ -207,7 +207,7 @@ What the heck 中呼声最高的功能之一就是自定义侧边栏：你可能
 这解决了又一个 WTH 请求。这对于找出那些"WTH，是谁打开了这个灯？"的情况非常有帮助。
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/logbook.png' alt='Screenshot of the logbook showing the sources of the events.'>
+<img src='/home-assistant/images/blog/2020-09-0.115/logbook.png' alt='Screenshot of the logbook showing the sources of the events.'>
 日志显示是哪个自动化改变了我流媒体灯的状态。
 </p>
 
@@ -250,7 +250,7 @@ automation:
 这个新功能不仅仅面向 YAML 用户；它也被添加到了 UI 中的自动化编辑器里。
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/wait-for-trigger.png' alt='Screenshot of the new wait_for_trigger in the automation editor'>
+<img src='/home-assistant/images/blog/2020-09-0.115/wait-for-trigger.png' alt='Screenshot of the new wait_for_trigger in the automation editor'>
 自动化编辑器也可以使用新的"等待触发器"动作。
 </p>
 
@@ -261,7 +261,7 @@ automation:
 以前你需要为此使用模板：要么通过模板传感器从实体中提取属性，要么编写模板条件。这也是你们很多人把它作为"What the heck?!"条目提出来的原因。你知道吗？你们是对的，这确实很难。
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/attributes.png' alt='Screenshot of using attributes in the automation editor'>
+<img src='/home-assistant/images/blog/2020-09-0.115/attributes.png' alt='Screenshot of using attributes in the automation editor'>
 自动化编辑器现在支持在触发器和条件中使用属性。
 </p>
 
@@ -544,7 +544,7 @@ automation:
 
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/calendar-card.png' alt='Screenshot of the new calendar card'>
+<img src='/home-assistant/images/blog/2020-09-0.115/calendar-card.png' alt='Screenshot of the new calendar card'>
 新日历卡片的截图。
 </p>
 
@@ -557,7 +557,7 @@ automation:
 我们解决了这两个问题。我们会保存你上次使用的模板，并在你访问模板开发者工具时显示它，而不是示例。
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/dev-tools-templates.gif' alt='Screenrecording the live state changes in the template development tools.'>
+<img src='/home-assistant/images/blog/2020-09-0.115/dev-tools-templates.gif' alt='Screenrecording the live state changes in the template development tools.'>
 你在开发者工具中编写的模板现在会实时更新！
 </p>
 
@@ -594,7 +594,7 @@ WTH，我们还需要重启 Home Assistant 才能应用 YAML 配置吗？这是�
 你还可以重新加载通过 UI 设置的集成！当它失去连接或处于其他失败状态时，这会很有用。你可以在集成卡片的溢出菜单中找到重新加载按钮。
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/integrations-reload.png' alt='Screenshot of reloading an UI configured integration.'>
+<img src='/home-assistant/images/blog/2020-09-0.115/integrations-reload.png' alt='Screenshot of reloading an UI configured integration.'>
 UI 配置的集成现在也可以重新加载了！
 </p>
 
@@ -605,7 +605,7 @@ UI 配置的集成现在也可以重新加载了！
 现在，当你作为系统所有者时，可以通过 UI 修改每个用户的密码！
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/change-password.png' alt='Screenshot of change a password of a user account.'>
+<img src='/home-assistant/images/blog/2020-09-0.115/change-password.png' alt='Screenshot of change a password of a user account.'>
 作为所有者，你现在可以修改用户的密码。
 </p>
 
@@ -617,19 +617,19 @@ UI 配置的集成现在也可以重新加载了！
 
 默认的暴露规则也已更新，以暴露最适合语音助手的实体。
 
-<img class='no-shadow' src='/images/blog/2020-09-0.115/cloud-expose-entities.png' alt='Screenshot of expose options on an entity.'>
+<img class='no-shadow' src='/home-assistant/images/blog/2020-09-0.115/cloud-expose-entities.png' alt='Screenshot of expose options on an entity.'>
 
 ## 按实体添加卡片
 
 你是否被 Lovelace 各种不同类型的卡片弄得有些不知所措？现在你只需选择想要用于卡片的实体，Lovelace 就会为你推荐一张卡片。
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/add-card-by-entity-selection.png' alt='Screenshot of add card by entity selection view in Lovelace UI.'>
+<img src='/home-assistant/images/blog/2020-09-0.115/add-card-by-entity-selection.png' alt='Screenshot of add card by entity selection view in Lovelace UI.'>
 选择一个或多个实体来填充卡片。
 </p>
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/add-card-by-entity-confirmation.png' alt='Screenshot of add card by entity confirmation view in Lovelace UI.'>
+<img src='/home-assistant/images/blog/2020-09-0.115/add-card-by-entity-confirmation.png' alt='Screenshot of add card by entity confirmation view in Lovelace UI.'>
 在添加推荐的卡片之前会显示确认对话框。
 </p>
 
@@ -640,7 +640,7 @@ UI 配置的集成现在也可以重新加载了！
 现在，你只需拖动即可在 Lovelace UI 编辑器中对实体进行排序。不再需要一遍又一遍地点击上下按钮，只需将项目向上或向下拖动即可。
 
 <p class='img'>
-<img src='/images/blog/2020-09-0.115/order-entities.gif' alt='Screenrecording of dragging and dropping entities to re-order'>
+<img src='/home-assistant/images/blog/2020-09-0.115/order-entities.gif' alt='Screenrecording of dragging and dropping entities to re-order'>
 按你想要的顺序拖放实体。
 </p>
 
@@ -654,7 +654,7 @@ UI 配置的集成现在也可以重新加载了！
 
 - Slack 通知现在支持动态更改用户名/图标，这是一个很棒的 WTH 建议！感谢 [@bachya] 添加此功能。
 
-- [Met.no](/integrations/met) 现在支持逐小时预报，非常棒，[@bruxy70]！
+- [Met.no](/home-assistant/integrations/met) 现在支持逐小时预报，非常棒，[@bruxy70]！
 
 - MDI 图标已更新至 [5.5.55](https://pictogrammers.com/docs/library/mdi/releases/changelog/#version-5555) 版本，又新增了 100 个可供你使用的图标！
 
@@ -1083,7 +1083,7 @@ MDI 图标已更新至 [5.5.55](https://pictogrammers.com/docs/library/mdi/relea
 
 5.5.55 中有 1 处破坏性变更，如果你使用了图标 `mdi:scooter`，它已被重命名为 `mdi:human-scooter`，你需要调整你的配置。
 
-所有在 [0.113.0](/blog/2020/07/22/release-113/#mdi-icons-updated) 中被弃用的图标
+所有在 [0.113.0](/home-assistant/blog/2020/07/22/release-113/#mdi-icons-updated) 中被弃用的图标
 现在已被移除。在 [5.0.45](https://pictogrammers.com/docs/library/mdi/releases/upgrade/#4995-to-5045) 版本中被重命名或删除的图标
 将不再可用。
 

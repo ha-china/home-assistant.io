@@ -78,7 +78,7 @@ entry_type:
 
 ## 了解更多
 
-- 若要计划特定食谱或膳食备注，请使用 [`mealie.set_mealplan`](/actions/mealie.set_mealplan/) 动作。
+- 若要计划特定食谱或膳食备注，请使用 [`mealie.set_mealplan`](/home-assistant/actions/mealie.set_mealplan/) 动作。
 
 {% include actions/try_it.md %}
 

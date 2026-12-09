@@ -17,12 +17,12 @@ categories:
 这个版本中有两个很酷的功能我想重点介绍。第一个是 Pandora 支持。它基于名为 pianobar 的 CLI 播放器。这意味着运行 Home Assistant 的机器可以连接到音箱，为您的家提供音乐。
 
 <p class='img'>
-<img src='/images/screenshots/pandora_player.png' />
+<img src='/home-assistant/images/screenshots/pandora_player.png' />
 </p>
 
 另一个很酷的新功能是本地文件摄像头。乍一看这似乎非常基础，但它允许您使用喜欢的第三方绘图工具生成图表，并将其显示在 Home Assistant 仪表盘上。我们期待看到您能用它做些什么！
 
-<img src='/images/supported_brands/pandora.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/bt.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
+<img src='/home-assistant/images/supported_brands/pandora.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/bt.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
 - 媒体播放器：现已支持 [Pandora] 媒体播放器（[@partofthething]）
 - 设备追踪器：现已支持 [BT Home Hub 5]（[@lwis]）

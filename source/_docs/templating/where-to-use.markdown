@@ -43,7 +43,7 @@ output: "Goodnight. Closed front door, and 3 lights still on."
 
 ## 自动化条件
 
-[模板条件（Template condition）](/conditions/template/)让自动化根据你能写出的任何测试来决定是否继续执行。模板最终需要得出 `True` 或 `False`，只有答案为 `True` 时自动化才会继续。
+[模板条件（Template condition）](/home-assistant/conditions/template/)让自动化根据你能写出的任何测试来决定是否继续执行。模板最终需要得出 `True` 或 `False`，只有答案为 `True` 时自动化才会继续。
 
 {% example %}
 condition: |
@@ -56,7 +56,7 @@ output: "True (when the outdoor temperature is below 5°C)"
 
 ## 自动化触发器
 
-[模板触发器（template trigger）](/triggers/template/)在模板从假变为真时做出反应。这让你能够对没有任何单一实体能表示的条件做出响应。
+[模板触发器（template trigger）](/home-assistant/triggers/template/)在模板从假变为真时做出反应。这让你能够对没有任何单一实体能表示的条件做出响应。
 
 {% example %}
 trigger: |
@@ -72,11 +72,11 @@ output: "True (fires when the washing machine power drops between 0 and 5 W)"
 
 ## 受限模板
 
-少数字段只接受受限模板，例如 `trigger_variables` 以及触发器和条件的 `enabled` 选项。受限模板无法读取你家的状态或当前时间。关于受限模板可以使用的内容，以及哪些字段使用受限模板，请参阅[受限模板](/docs/templating/limited-templates/)。
+少数字段只接受受限模板，例如 `trigger_variables` 以及触发器和条件的 `enabled` 选项。受限模板无法读取你家的状态或当前时间。关于受限模板可以使用的内容，以及哪些字段使用受限模板，请参阅[受限模板](/home-assistant/docs/templating/limited-templates/)。
 
 ## 模板实体
 
-[Template 集成](/integrations/template/)让你可以创建其值由其他实体计算得出的 {% term entities %}。模板 {% term sensors %}、二进制传感器、开关等完全由模板定义。
+[Template 集成](/home-assistant/integrations/template/)让你可以创建其值由其他实体计算得出的 {% term entities %}。模板 {% term sensors %}、二进制传感器、开关等完全由模板定义。
 
 {% example %}
 automation: |
@@ -90,7 +90,7 @@ output: "5 (the sensor reports the number of lights currently on)"
 
 ## 通知
 
-[notify 动作](/integrations/notify/)接受用于标题、消息以及通常其他字段的模板。这是使用模板最常见的地方之一，因为它能把固定的通知变成个性化的、感知上下文的消息。
+[notify 动作](/home-assistant/integrations/notify/)接受用于标题、消息以及通常其他字段的模板。这是使用模板最常见的地方之一，因为它能把固定的通知变成个性化的、感知上下文的消息。
 
 {% example %}
 action: |
@@ -107,7 +107,7 @@ output: "Front door was opened at 14:32."
 
 ## REST 和命令行传感器
 
-[`rest`](/integrations/rest/) 和 [`command_line`](/integrations/command_line/) 传感器使用模板从它们收到的原始响应中提取值。这就是你把 JSON 回复或命令输出转换成可用的 {% term sensor %} 的方式。
+[`rest`](/home-assistant/integrations/rest/) 和 [`command_line`](/home-assistant/integrations/command_line/) 传感器使用模板从它们收到的原始响应中提取值。这就是你把 JSON 回复或命令输出转换成可用的 {% term sensor %} 的方式。
 
 {% example %}
 automation: |
@@ -122,7 +122,7 @@ output: "72 (extracted from the JSON field current.humidity)"
 
 ## MQTT
 
-[MQTT 集成](/integrations/mqtt/)接受用于主题、载荷和值提取的模板。传入的载荷通常是 JSON，因此模板会提取你需要的字段。
+[MQTT 集成](/home-assistant/integrations/mqtt/)接受用于主题、载荷和值提取的模板。传入的载荷通常是 JSON，因此模板会提取你需要的字段。
 
 {% example %}
 automation: |
@@ -141,7 +141,7 @@ MQTT 使用两种模板。**值模板（value template）**将传入的载荷转
 - `name`：实体的友好名称。
 - `this`：实体自身的状态对象（与你在模板实体中遇到的相同）。
 
-[MQTT 集成文档](/integrations/mqtt/)中列出了每种模板类型适用的位置，以及每个实体上支持模板化的字段的完整列表。
+[MQTT 集成文档](/home-assistant/integrations/mqtt/)中列出了每种模板类型适用的位置，以及每个实体上支持模板化的字段的完整列表。
 
 ## 处理传入数据
 
@@ -235,10 +235,10 @@ output: "Humidity reading: 35%"
 
 大多数仪表盘卡片不渲染模板。有两个地方例外：
 
-- [Markdown 卡片](/dashboards/markdown/)。它的全部内容都是一个模板。
-- [**Template** 可见性条件](/dashboards/conditional/#template)。它根据模板来显示或隐藏卡片或徽章。
+- [Markdown 卡片](/home-assistant/dashboards/markdown/)。它的全部内容都是一个模板。
+- [**Template** 可见性条件](/home-assistant/dashboards/conditional/#template)。它根据模板来显示或隐藏卡片或徽章。
 
-要在任何其他卡片上显示计算出的值，请创建一个[模板传感器](/integrations/template/)，并将该传感器添加到卡片中。
+要在任何其他卡片上显示计算出的值，请创建一个[模板传感器](/home-assistant/integrations/template/)，并将该传感器添加到卡片中。
 
 ## 并非处处可用
 
@@ -248,13 +248,13 @@ output: "Humidity reading: 35%"
 - 实体 ID 和结构性的 {% term YAML %} 键通常不可以。
 - 在仪表盘上，只有 Markdown 卡片和 **Template** 可见性条件会渲染模板。
 
-如果某个模板没有被求值，它很可能位于不支持模板化的字段中。[调试模板](/docs/templating/debugging/)页面有更多提示。
+如果某个模板没有被求值，它很可能位于不支持模板化的字段中。[调试模板](/home-assistant/docs/templating/debugging/)页面有更多提示。
 
 ## 下一步
 
 既然你已经知道模板用在哪里了，接下来学习如何编写它们：
 
-- 从[模板语法](/docs/templating/syntax/)开始，了解基本构建块。
-- 阅读 [YAML 中的模板](/docs/templating/yaml/)，了解让所有人都栽跟头的引号规则。
-- 浏览[常见模板模式](/docs/templating/patterns/)，获取可以直接套用的配方。
-- 当某些东西不工作时，前往[调试模板](/docs/templating/debugging/)。
+- 从[模板语法](/home-assistant/docs/templating/syntax/)开始，了解基本构建块。
+- 阅读 [YAML 中的模板](/home-assistant/docs/templating/yaml/)，了解让所有人都栽跟头的引号规则。
+- 浏览[常见模板模式](/home-assistant/docs/templating/patterns/)，获取可以直接套用的配方。
+- 当某些东西不工作时，前往[调试模板](/home-assistant/docs/templating/debugging/)。

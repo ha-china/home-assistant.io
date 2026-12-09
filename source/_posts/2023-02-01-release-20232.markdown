@@ -12,13 +12,13 @@ categories:
   - Core
 og_image: /images/blog/2023-02/social.png
 ---
-<a href='/integrations/#version/2023.2'><img src='/images/blog/2023-02/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.2'><img src='/home-assistant/images/blog/2023-02/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2023.2！🎉
 
 本次发布涵盖了 2023 年的第一个月的开发成果，为今年余下的时间树立了一个非常高的标杆！😅
 
-毫无疑问，最引人注目的功能与[语音之年的第一章](/blog/2023/01/26/year-of-the-voice-chapter-1/)相关。🎙️
+毫无疑问，最引人注目的功能与[语音之年的第一章](/home-assistant/blog/2023/01/26/year-of-the-voice-chapter-1/)相关。🎙️
 很难在这篇发布博客中把所有内容都总结出来，所以我甚至不打算在这篇引言中尝试，但我的天哪：这些内容太令人兴奋了！😮
 
 我个人在本次发布中最喜欢的：与出色的姊妹项目 [ESPHome](https://esphome.io) 的集成迈出了更紧密的巨大一步。创建和维护您自己的安全 DIY IoT 设备变得容易多了。
@@ -56,13 +56,13 @@ _附：提醒一下，情人节快到了。记得分享爱意！❤️_
 
 ## 见面：Assist！
 
-现在是 [Home Assistant 的语音之年](/blog/2022/12/20/year-of-voice/)，我们的目标是让用户用自己的语言控制 Home Assistant。我们与 Home Assistant 社区一起，一直在努力构建这一功能的基础。
+现在是 [Home Assistant 的语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)，我们的目标是让用户用自己的语言控制 Home Assistant。我们与 Home Assistant 社区一起，一直在努力构建这一功能的基础。
 
 今天，我们想向您介绍：
 
-<img class="no-shadow" src='/images/blog/2023-02/assist.png' alt='Screenshot showing the new assist feature being used to turn on lights'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-02/assist.png' alt='Screenshot showing the new assist feature being used to turn on lights'>
 
-<img src='/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'> Assist
+<img src='/home-assistant/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'> Assist
 允许您使用自然语言来控制 Home Assistant。它由
 [Hassil](https://github.com/home-assistant/hassil) 以及来自
 [Home Assistant Intents](https://ohf-voice.github.io/intents/) 项目的语句（由 112 位贡献者贡献！）提供支持。
@@ -70,12 +70,12 @@ _附：提醒一下，情人节快到了。记得分享爱意！❤️_
 我们相信技术是用来把玩的，项目应该尽快可用。然后我们可以与社区一起迭代和改进。这就是为什么今天，我们提供了一个支持多达 22 种语言的基础体验，这些语言都可以与 Assist 配合使用。
 
 快去试试吧，它默认已启用；只需点击仪表盘右上角的新 Assist 图标
-<img src='/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'>
+<img src='/home-assistant/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'>
 即可开始使用。
 
 哦，我们还发布了一些在此过程中精心准备的有趣内容！
-[阅读更多关于 Assist 的信息](/voice_control/)以及其他已发布的语音功能，请参阅
-[第一章：Assist](/blog/2023/01/26/year-of-the-voice-chapter-1/) 博客文章
+[阅读更多关于 Assist 的信息](/home-assistant/voice_control/)以及其他已发布的语音功能，请参阅
+[第一章：Assist](/home-assistant/blog/2023/01/26/year-of-the-voice-chapter-1/) 博客文章
 和 [YouTube 上的视频演示（包括现场演示）](https://www.youtube.com/live/ixgNT3RETPg)。
 
 <lite-youtube videoid="ixgNT3RETPg" videotitle="Year of the Voice - Chapter 1"></lite-youtube>
@@ -85,7 +85,7 @@ _附：提醒一下，情人节快到了。记得分享爱意！❤️_
 历史卡片现在可以实时更新了！我们现在在状态变化发生时进行流式传输，并实时更新图表 😲
 
 <p class='img'>
-<img src='/images/blog/2023-02/streaming-history-cards.gif' alt='Screenshot showing a history card presenting the power usage of a kitchen coffeemaker, updating live while brewing coffee'></a>
+<img src='/home-assistant/images/blog/2023-02/streaming-history-cards.gif' alt='Screenshot showing a history card presenting the power usage of a kitchen coffeemaker, updating live while brewing coffee'></a>
 这些历史卡片现在显示实时用电量，当时我正在煮一杯咖啡。
 </p>
 
@@ -99,11 +99,11 @@ _附：提醒一下，情人节快到了。记得分享爱意！❤️_
 
 ## 传感器分组
 
-[分组辅助元素](/integrations/group)现在也支持传感器了！传感器组可以组合具有数值状态的实体，例如[传感器](/integrations/sensor)、
-[number](/integrations/number) 和 [number 辅助元素](/integrations/input_number)
+[分组辅助元素](/home-assistant/integrations/group)现在也支持传感器了！传感器组可以组合具有数值状态的实体，例如[传感器](/home-assistant/integrations/sensor)、
+[number](/home-assistant/integrations/number) 和 [number 辅助元素](/home-assistant/integrations/input_number)
 实体。
 
-<img class="no-shadow" src='/images/blog/2023-02/sensor-groups.png' alt='Screenshot showing the process of adding a new sensor group'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-02/sensor-groups.png' alt='Screenshot showing the process of adding a new sensor group'>
 
 {% my config_flow_start badge domain="group" %}
 
@@ -125,14 +125,14 @@ _附：提醒一下，情人节快到了。记得分享爱意！❤️_
 
 但这还不是全部。真正令人惊叹的是，ESPHome 集成现在在使用附加组件时会提供更新实体！
 
-<img class="no-shadow" src='/images/blog/2023-02/esphome-update-entities.png' alt='Screenshots, left one showing pending updates for ESPHome devices. Right one: an ESPHome device installing an update straight from Home Assistant'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-02/esphome-update-entities.png' alt='Screenshots, left one showing pending updates for ESPHome devices. Right one: an ESPHome device installing an update straight from Home Assistant'>
 
 目前，更新实体只会指示设备是否需要更新。
 然而，当 ESPHome 的下一个主要版本（2023.2）发布时，它也将支持更新它们！是的，届时您可以直接从 Home Assistant 更新您的 ESPHome 设备，甚至可以将其自动化！
 
 此外，ESPHome 正在弃用其 API 基于密码的旧身份验证，转而使用更安全的加密密钥。如果您的某个 ESPHome 设备仍在使用纯密码，Home Assistant 将通过在您的 {% my repairs title="Repairs dashboard" %} 中创建一个问题来通知您。
 
-<img class="no-shadow" src='/images/blog/2023-02/esphome-repairs-encryption-key.png' alt='Screenshot showing a raised repair issue for an ESPHome device still using the deprecated API password instead of an API encryption key'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-02/esphome-repairs-encryption-key.png' alt='Screenshot showing a raised repair issue for an ESPHome device still using the deprecated API password instead of an API encryption key'>
 
 我们还为 ESPHome 的下一个版本（2023.2）做好了准备，您可以在其中为 ESPHome 设备添加友好的、更人性化的名称。Home Assistant 将会识别这些名称，让您的 ESPHome 设备开箱即用效果更佳！
 
@@ -142,7 +142,7 @@ _附：提醒一下，情人节快到了。记得分享爱意！❤️_
 
 - 您现在也可以为区域添加别名了！我们新的 Assist 功能利用了这一点。
 - 在 `Wh` 中有一个能量传感器，但您希望它是 `kWh`？您现在可以在实体设置中更改能量传感器的单位。
-- 前端中的每个实体都有自己的颜色，该颜色基于当前实体状态。我们现在[正式添加了支持](/integrations/frontend/#state-color)
+- 前端中的每个实体都有自己的颜色，该颜色基于当前实体状态。我们现在[正式添加了支持](/home-assistant/integrations/frontend/#state-color)
   允许主题自定义这些颜色。
 - 最棒的集成变得更好了。[@Lash-L] 添加了对您的 [Oral-B] 电动牙刷电池状态的支持！
 - 自动化和脚本 UI 现在支持在数值状态条件和触发器中为高于/低于选择其他实体。感谢 [@karwosts]！
@@ -665,11 +665,11 @@ _附：提醒一下，情人节快到了。记得分享爱意！❤️_
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-您更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
+您更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
 
 ## 向后不兼容的变更
 
@@ -705,7 +705,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 已禁用的条件（例如在自动化或脚本中）在 `OR` 条件内将不再始终视为通过/`True`。相反，在这些情况下，条件被禁用时将不再产生任何效果。
 
-（[@karliemeads] - [#79718]）（[documentation](/integrations/automations)）
+（[@karliemeads] - [#79718]）（[documentation](/home-assistant/integrations/automations)）
 
 [@karliemeads]: https://github.com/karliemeads
 [#79718]: https://github.com/home-assistant/core/pull/79718
@@ -716,7 +716,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 对于降水实体，单位已从 `mm` 更改为 `mm/h`（从 `in` 到 `in/h`），因此需要修复长期统计数据的单位。您可以在 `Developer Tools` -> `Stats` 中进行此操作。
 
-（[@bieniu] - [#86088]）（[documentation](/integrations/accuweather)）
+（[@bieniu] - [#86088]）（[documentation](/home-assistant/integrations/accuweather)）
 
 [@bieniu]: https://github.com/bieniu
 [#86088]: https://github.com/home-assistant/core/pull/86088
@@ -729,7 +729,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 如果您在自动化或脚本中使用了这些属性，可能需要调整它们以匹配此变更。
 
-（[@bieniu] - [#85655]）（[documentation](/integrations/airly)）
+（[@bieniu] - [#85655]）（[documentation](/home-assistant/integrations/airly)）
 
 [@bieniu]: https://github.com/bieniu
 [#85655]: https://github.com/home-assistant/core/pull/85655
@@ -742,7 +742,7 @@ Fitbit 传感器实体的状态值将发生变化，移除所有千位分隔符�
 
 如果您在自动化或脚本中使用了这些实体的状态，则需要更新它们以处理新的状态格式。
 
-（[@sw-carlos-cristobal] - [#85251]）（[documentation](/integrations/fitbit)）
+（[@sw-carlos-cristobal] - [#85251]）（[documentation](/home-assistant/integrations/fitbit)）
 
 [@sw-carlos-cristobal]: https://github.com/sw-carlos-cristobal
 [#85251]: https://github.com/home-assistant/core/pull/85251
@@ -755,7 +755,7 @@ Fitbit 传感器实体的状态值将发生变化，移除所有千位分隔符�
 
 为了不超过 Flume 的 API 限制，现在每小时检查一次设备连接，每 5 分钟检查一次通知。
 
-（[@bdraco] - [#86354]）（[documentation](/integrations/flume)）
+（[@bdraco] - [#86354]）（[documentation](/home-assistant/integrations/flume)）
 
 [@bdraco]: https://github.com/bdraco
 [#86354]: https://github.com/home-assistant/core/pull/86354
@@ -768,7 +768,7 @@ Fitbit 传感器实体的状态值将发生变化，移除所有千位分隔符�
 
 此选项曾用于对原始历史面板上的历史记录进行排序，该面板已不再使用。由于它不再具有任何功能，只会降低响应速度，因此已被移除。
 
-（[@bdraco] - [#86365]）（[documentation](/integrations/history)）
+（[@bdraco] - [#86365]）（[documentation](/home-assistant/integrations/history)）
 
 [@bdraco]: https://github.com/bdraco
 [#86365]: https://github.com/home-assistant/core/pull/86365
@@ -783,7 +783,7 @@ IoTAWatt 集成不再提供带有"Accumulated"后缀的传感器。引入累积�
 
 您应该配置[积分器（Integrators）](https://docs.iotawatt.com/en/master/integrators.html)来计算净电量输出和输入。
 
-（[@agners] - [#86611]）（[documentation](/integrations/iotawatt)）
+（[@agners] - [#86611]）（[documentation](/home-assistant/integrations/iotawatt)）
 
 [@agners]: https://github.com/agners
 [#86611]: https://github.com/home-assistant/core/pull/86611
@@ -798,7 +798,7 @@ Matter 集成现在需要运行 `2.0.0` 或更高版本的 Matter Server。
 
 我们不得不更改附加组件中的供应商 ID；因此，所有设备都需要重新配置。
 
-（[@MartinHjelmare] - [#86470]）（[documentation](/integrations/matter)）
+（[@MartinHjelmare] - [#86470]）（[documentation](/home-assistant/integrations/matter)）
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#86470]: https://github.com/home-assistant/core/pull/86470
@@ -814,7 +814,7 @@ Matter 集成现在需要运行 `2.0.0` 或更高版本的 Matter Server。
 
 如果您在自动化、脚本或模板中直接使用了这些状态，则需要调整它们以匹配这些变更。
 
-（[@frenck] - [#85245]）（[documentation](/integrations/nam)）
+（[@frenck] - [#85245]）（[documentation](/home-assistant/integrations/nam)）
 
 [@frenck]: https://github.com/frenck
 [#85245]: https://github.com/home-assistant/core/pull/85245
@@ -825,7 +825,7 @@ Matter 集成现在需要运行 `2.0.0` 或更高版本的 Matter Server。
 
 Pentair ScreenLogic 集成现在可以正确分类所有已知的灯。可能需要移除之前被错误创建为开关实体的灯。
 
-（[@dieselrabbit] - [#86608]）（[documentation](/integrations/screenlogic)）
+（[@dieselrabbit] - [#86608]）（[documentation](/home-assistant/integrations/screenlogic)）
 
 [@dieselrabbit]: https://github.com/dieselrabbit
 [#86608]: https://github.com/home-assistant/core/pull/86608
@@ -838,7 +838,7 @@ Pi-hole 集成先前已弃用的 YAML 配置已被移除。
 
 Pi-hole 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@mib1185] - [#84803]）（[documentation](/integrations/pi_hole)）
+（[@mib1185] - [#84803]）（[documentation](/home-assistant/integrations/pi_hole)）
 
 [@mib1185]: https://github.com/mib1185
 [#84803]: https://github.com/home-assistant/core/pull/84803
@@ -849,7 +849,7 @@ Pi-hole 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前�
 
 如果您在自动化或脚本中使用了该状态属性，则需要调整它们以改用专用传感器。
 
-（[@mib1185] - [#85424]）（[documentation](/integrations/pi_hole)）
+（[@mib1185] - [#85424]）（[documentation](/home-assistant/integrations/pi_hole)）
 
 [@mib1185]: https://github.com/mib1185
 [#85424]: https://github.com/home-assistant/core/pull/85424
@@ -870,7 +870,7 @@ Rainbird 现在通过 UI 进行配置，YAML 中的配置已自动导入。
 
 现有的服务调用 `rainbird.set_rain_delay` 和 Raindelay 传感器已被弃用。任何对 `rainbird.set_rain_delay` 进行服务调用的现有自动化或脚本都需要替换为对 `number.set_value` 的调用。此外，由于现有服务调用之前的行为未定义，现已更新为需要集成条目配置，因此建议直接迁移到新的数字（number）服务调用。
 
-（[@allenporter] - [#85271] [#86208]）（[documentation](/integrations/rainbird)）
+（[@allenporter] - [#85271] [#86208]）（[documentation](/home-assistant/integrations/rainbird)）
 
 [@allenporter]: https://github.com/allenporter
 [#85271]: https://github.com/home-assistant/core/pull/85271
@@ -884,9 +884,9 @@ Rainbird 现在通过 UI 进行配置，YAML 中的配置已自动导入。
 
 由于历史和日志簿集成均支持实时流，从而避免了初始同步后读取数据库的需要，因此不再有需要更低提交间隔的核心功能。
 
-如果某个集成尚未更新为监听事件而不是读取数据库，并且需要更早地读取数据库，可以将 [`commit_interval`](/integrations/recorder/#commit_interval) 调整为更低的值。
+如果某个集成尚未更新为监听事件而不是读取数据库，并且需要更早地读取数据库，可以将 [`commit_interval`](/home-assistant/integrations/recorder/#commit_interval) 调整为更低的值。
 
-（[@bdraco] - [#86115]）（[documentation](/integrations/recorder)）
+（[@bdraco] - [#86115]）（[documentation](/home-assistant/integrations/recorder)）
 
 [@bdraco]: https://github.com/bdraco
 [#86115]: https://github.com/home-assistant/core/pull/86115
@@ -897,7 +897,7 @@ Rainbird 现在通过 UI 进行配置，YAML 中的配置已自动导入。
 之前已弃用的 `renault.charge_start` 服务已被移除。
 请改用专用的开始充电按钮实体来启动充电。
 
-([@epenet] - [#86070]) ([文档](/integrations/renault))
+([@epenet] - [#86070]) ([文档](/home-assistant/integrations/renault))
 
 [@epenet]: https://github.com/epenet
 [#86070]: https://github.com/home-assistant/core/pull/86070
@@ -912,7 +912,7 @@ Sony Bravia TV 媒体播放器不再具有虚假的（假设的）`playing` 或 
 如果您有使用 `playing` 或 `paused` 状态的自动化或脚本，
 请更新它们以兼容此变更。
 
-([@Drafteed] - [#84885]) ([文档](/integrations/braviatv))
+([@Drafteed] - [#84885]) ([文档](/home-assistant/integrations/braviatv))
 
 [@Drafteed]: https://github.com/Drafteed
 [#84885]: https://github.com/home-assistant/core/pull/84885
@@ -928,7 +928,7 @@ Sony Bravia TV 媒体播放器不再具有虚假的（假设的）`playing` 或 
 该集成的选项流程已被移除，因为唯一可配置的设置 `ignored_sources` 已不再相关，
 且与此变更不兼容。
 
-([@Drafteed] - [#85288]) ([文档](/integrations/braviatv))
+([@Drafteed] - [#85288]) ([文档](/home-assistant/integrations/braviatv))
 
 [@Drafteed]: https://github.com/Drafteed
 [#85288]: https://github.com/home-assistant/core/pull/85288
@@ -941,7 +941,7 @@ Sony Bravia TV 媒体播放器不再具有虚假的（假设的）`playing` 或 
 
 西班牙电力小时定价（PVPC）现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@azogue] - [#85614]) ([文档](/integrations/pvpc_hourly_pricing))
+([@azogue] - [#85614]) ([文档](/home-assistant/integrations/pvpc_hourly_pricing))
 
 [@azogue]: https://github.com/azogue
 [#85614]: https://github.com/home-assistant/core/pull/85614
@@ -957,7 +957,7 @@ Tado 的摆动模式已更改。这是为了与其他集成保持一致，从而
 
 如果您在自动化或脚本中使用了这些摆动模式，可能需要针对此变更进行调整。
 
-([@emontnemery] - [#84278]) ([文档](/integrations/tado))
+([@emontnemery] - [#84278]) ([文档](/home-assistant/integrations/tado))
 
 [@emontnemery]: https://github.com/emontnemery
 [#84278]: https://github.com/home-assistant/core/pull/84278
@@ -971,7 +971,7 @@ Twinkly 灯实体的所有额外状态属性已被移除。
 它们主要提供的是关于设备的信息，
 而不是灯本身的实际状态。
 
-([@frenck] - [#84986]) ([文档](/integrations/twinkly))
+([@frenck] - [#84986]) ([文档](/home-assistant/integrations/twinkly))
 
 [@frenck]: https://github.com/frenck
 [#84986]: https://github.com/home-assistant/core/pull/84986
@@ -988,7 +988,7 @@ ISY/IoX 变量已从 `sensor` 实体迁移至 `number` 实体；
 
 请更新任何可能正在使用这些实体或服务的仪表盘、脚本和自动化。
 
-([@shbatm] - [#85511]) ([文档](/integrations/isy994))
+([@shbatm] - [#85511]) ([文档](/home-assistant/integrations/isy994))
 
 [@shbatm]: https://github.com/frenshbatmck
 [#85511]: https://github.com/home-assistant/core/pull/85511
@@ -1001,7 +1001,7 @@ ISY/IoX 变量已从 `sensor` 实体迁移至 `number` 实体；
 
 其他实体之前虽已添加，但并未从 ISY 或终端设备接收到有效状态。这些传感器默认处于禁用状态。
 
-([@shbatm] - [#85744]) ([文档](/integrations/isy994))
+([@shbatm] - [#85744]) ([文档](/home-assistant/integrations/isy994))
 
 [@shbatm]: https://github.com/shbatm
 [#85744]: https://github.com/home-assistant/core/pull/85744
@@ -1014,7 +1014,7 @@ ISY/IoX 变量已从 `sensor` 实体迁移至 `number` 实体；
 
 Uptime 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#86292]) ([文档](/integrations/uptime))
+([@frenck] - [#86292]) ([文档](/home-assistant/integrations/uptime))
 
 [@frenck]: https://github.com/frenck
 [#86292]: https://github.com/home-assistant/core/pull/86292
@@ -1025,7 +1025,7 @@ Uptime 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的
 
 当与接收器发生连接错误时，设备现在将进入不可用状态，直到连接恢复。
 
-([@sredna] - [#85018]) ([文档](/integrations/yamaha))
+([@sredna] - [#85018]) ([文档](/home-assistant/integrations/yamaha))
 
 [@sredna]: https://github.com/sredna
 [#85018]: https://github.com/home-assistant/core/pull/85018
@@ -1045,7 +1045,7 @@ Yamaha MusicCast 区域睡眠 `select` 实体的原始状态/选项值已进行�
 
 如果您在自动化、脚本或模板中直接使用了这些状态/选项，则需要针对这些变更进行调整。
 
-([@frenck] - [#85292]) ([文档](/integrations/yamaha_musiccast))
+([@frenck] - [#85292]) ([文档](/home-assistant/integrations/yamaha_musiccast))
 
 [@frenck]: https://github.com/frenck
 [#85292]: https://github.com/home-assistant/core/pull/85292
@@ -1058,7 +1058,7 @@ Yamaha MusicCast 区域睡眠 `select` 实体的原始状态/选项值已进行�
 
 Zentralanstalt für Meteorologie und Geodynamik（ZAMG）现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@killer0071234] - [#86113]) ([文档](/integrations/zamg))
+([@killer0071234] - [#86113]) ([文档](/home-assistant/integrations/zamg))
 
 [@killer0071234]: https://github.com/killer0071234
 [#86113]: https://github.com/home-assistant/core/pull/86113
@@ -1071,7 +1071,7 @@ Zentralanstalt für Meteorologie und Geodynamik（ZAMG）现在通过 UI 进行�
 
 正常工作的"有功功率"和"累计输送电量"传感器可用于替代旧实体。这些较新的传感器实体还可以在 Home Assistant 能源仪表盘中使用。
 
-([@TheJulianJES] - [#86261]) ([文档](/integrations/zha))
+([@TheJulianJES] - [#86261]) ([文档](/home-assistant/integrations/zha))
 
 [@TheJulianJES]: https://github.com/TheJulianJES
 [#86261]: https://github.com/home-assistant/core/pull/86261
@@ -1097,4 +1097,4 @@ Zentralanstalt für Meteorologie und Geodynamik（ZAMG）现在通过 UI 进行�
 
 ## 所有变更
 
-当然，本次发布还有更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.2 完整更新日志](/changelogs/core-2023.2)
+当然，本次发布还有更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.2 完整更新日志](/home-assistant/changelogs/core-2023.2)

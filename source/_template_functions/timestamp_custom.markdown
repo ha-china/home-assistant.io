@@ -86,9 +86,9 @@ output: "13:50"
 
 ## 需要了解的事项
 
-- 输入必须是 UNIX 时间戳（秒数）。请先通过 [`as_timestamp`](/template-functions/as_timestamp/) 转换 datetime 对象。
+- 输入必须是 UNIX 时间戳（秒数）。请先通过 [`as_timestamp`](/home-assistant/template-functions/as_timestamp/) 转换 datetime 对象。
 - 默认情况下，时间戳会转换为您 Home Assistant 的时区。将 `false` 作为第二个参数传入，则以 UTC 格式化。
-- 输入必须是数字，而不是文本。数字字符串（如 `"1700000000"`) 也会失败。请先使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 转换状态。
+- 输入必须是数字，而不是文本。数字字符串（如 `"1700000000"`) 也会失败。请先使用 [`float`](/home-assistant/template-functions/float/) 或 [`int`](/home-assistant/template-functions/int/) 转换状态。
 - 如果没有 `default`，当输入不是数字时，过滤器会引发错误。提供一个默认值可以避免模板在传感器不可用时出错。
 
 {% include template_functions/try_it.md %}
@@ -97,7 +97,7 @@ output: "13:50"
 
 ### 格式化最后更改时间
 
-使用 [`as_timestamp`](/template-functions/as_timestamp/) 将实体的最后更改时间转换为 UNIX 时间戳，然后进行格式化。
+使用 [`as_timestamp`](/home-assistant/template-functions/as_timestamp/) 将实体的最后更改时间转换为 UNIX 时间戳，然后进行格式化。
 
 {% example %}
 template: |

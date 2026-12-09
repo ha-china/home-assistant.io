@@ -10,10 +10,10 @@ related:
 
 默认情况下，你只能在本地网络中访问你的 Home Assistant，这保证了私密性和安全性。如果你想从家外访问它，例如在上班或度假时控制你的设备，你有几种选择。
 
-对大多数人来说，最简单、最安全的方式是 [Home Assistant Link](/link/)。其他方式在下方列出，供喜欢自己动手设置的用户参考。
+对大多数人来说，最简单、最安全的方式是 [Home Assistant Link](/home-assistant/link/)。其他方式在下方列出，供喜欢自己动手设置的用户参考。
 
 {% tip %}
-在将 Home Assistant 暴露到互联网之前，请先遵循[安全检查清单](/docs/configuration/securing/)。
+在将 Home Assistant 暴露到互联网之前，请先遵循[安全检查清单](/home-assistant/docs/configuration/securing/)。
 {% endtip %}
 
 ## Home Assistant Link
@@ -34,9 +34,9 @@ related:
 
 要信任你的反向代理，请前往 {% my network title="**Settings** > **System** > **Network**" %}。在 **HTTP server** 下，打开 **Trust X-Forwarded-For**，并将代理添加到 **Trusted proxies** 中。
 
-参见 [HTTP 集成文档中的反向代理](/integrations/http/#reverse-proxies)。
+参见 [HTTP 集成文档中的反向代理](/home-assistant/integrations/http/#reverse-proxies)。
 
-如果你的反向代理或 CDN 会缓存响应，请参见[反向代理或 CDN 后面的缓存](/integrations/http/#caching-behind-a-reverse-proxy-or-cdn)。
+如果你的反向代理或 CDN 会缓存响应，请参见[反向代理或 CDN 后面的缓存](/home-assistant/integrations/http/#caching-behind-a-reverse-proxy-or-cdn)。
 
 ## 端口转发
 
@@ -55,7 +55,7 @@ related:
 如果你无法远程访问你的 Home Assistant 安装，请记得检查你的 ISP 是否为你提供了专用 IP，而不是通过 [CG-NAT](https://en.wikipedia.org/wiki/Carrier-grade_NAT) 与其他用户共享的 IP。由于 IPv4 地址短缺，这种情况如今已相当普遍。一些（甚至大多数）ISP 会要求你支付额外费用才能分配到专用的 IPv4 地址。
 
 {% caution %}
-仅仅开放一个端口并不安全。如果你要远程访问 Home Assistant 安装，你绝对应该考虑对流量进行加密。详情请查看[使用 Let's Encrypt 设置加密](/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/)的博客文章，或这篇关于在 Home Assistant 中使用 Let's Encrypt 的[详细指南](https://community.home-assistant.io/t/196970)。
+仅仅开放一个端口并不安全。如果你要远程访问 Home Assistant 安装，你绝对应该考虑对流量进行加密。详情请查看[使用 Let's Encrypt 设置加密](/home-assistant/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/)的博客文章，或这篇关于在 Home Assistant 中使用 Let's Encrypt 的[详细指南](https://community.home-assistant.io/t/196970)。
 {% endcaution %}
 
 ## 将远程 URL 添加到 Home Assistant

@@ -31,7 +31,7 @@ Silicon Labs 和 Z-Wave Alliance 已宣布计划在 2020 年下半年[开放 Z-W
 
 ## 开源 HomeKit 配件开发工具包
 
-作为 Connected Home over IP 公告的一部分，Apple 发布了其配件开发工具包（ADK）的[开源版本](https://github.com/apple/HomeKitADK)。ADK 允许设备被 HomeKit 控制器（如 Home Assistant，当然还有 iOS 设备）控制。该规范早已开放，Home Assistant 通过 [Homekit 集成](/integrations/homekit/)实现了它。开放 ADK 仍然很有帮助，因为它提供了一个参考实现，可以了解该规范应该如何运作。
+作为 Connected Home over IP 公告的一部分，Apple 发布了其配件开发工具包（ADK）的[开源版本](https://github.com/apple/HomeKitADK)。ADK 允许设备被 HomeKit 控制器（如 Home Assistant，当然还有 iOS 设备）控制。该规范早已开放，Home Assistant 通过 [Homekit 集成](/home-assistant/integrations/homekit/)实现了它。开放 ADK 仍然很有帮助，因为它提供了一个参考实现，可以了解该规范应该如何运作。
 
 ## 附赠：deCONZ hass.io 附加组件获得 Ingress 支持
 

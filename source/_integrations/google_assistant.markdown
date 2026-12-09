@@ -9,11 +9,11 @@ ha_domain: google_assistant
 
 **Google Home** {% term integration %} 集成允许您通过手机、平板电脑或 Google Nest 设备上的 Google Home 控制 Home Assistant 设备。
 
-如果您想向 Google Assistant 发送命令以控制 Google Assistant 支持但 Home Assistant 不支持的设备，或者在不中断音乐/视频播放的情况下向 Google Assistant 扬声器和显示屏广播消息，请查看 [Google Assistant SDK](/integrations/google_assistant_sdk) 集成。
+如果您想向 Google Assistant 发送命令以控制 Google Assistant 支持但 Home Assistant 不支持的设备，或者在不中断音乐/视频播放的情况下向 Google Assistant 扬声器和显示屏广播消息，请查看 [Google Assistant SDK](/home-assistant/integrations/google_assistant_sdk) 集成。
 
 ## 通过 Home Assistant Link 自动设置
 
-借助 [Home Assistant Link](/link/)，您只需简单几步点击即可将 Home Assistant 实例连接到 Google Home。使用 Home Assistant Link，您无需处理动态 DNS、SSL 证书或在路由器上开放端口。只需通过用户界面登录，即可建立与云的安全连接。Home Assistant Link 在 30 天免费试用后需要付费订阅。
+借助 [Home Assistant Link](/home-assistant/link/)，您只需简单几步点击即可将 Home Assistant 实例连接到 Google Home。使用 Home Assistant Link，您无需处理动态 DNS、SSL 证书或在路由器上开放端口。只需通过用户界面登录，即可建立与云的安全连接。Home Assistant Link 在 30 天免费试用后需要付费订阅。
 
 Home Assistant Link 用户的文档可在[这里](https://www.nabucasa.com/config/google_assistant/)找到。
 
@@ -23,7 +23,7 @@ Home Assistant Link 用户的文档可在[这里](https://www.nabucasa.com/confi
 
 ### 前提条件
 
-要使用 Google Home，您的 Home Assistant 配置必须[可通过主机名和 SSL 证书从外部访问](/docs/configuration/remote/)。
+要使用 Google Home，您的 Home Assistant 配置必须[可通过主机名和 SSL 证书从外部访问](/home-assistant/docs/configuration/remote/)。
 
 - 如果您尚未进行此配置，请在继续之前完成。
 - 如果您为此进行了 DNS 更改，请确保预留完整的 48 小时让 DNS 更改传播，否则 Google 可能无法访问您的服务器。
@@ -116,7 +116,7 @@ Google Home 设备可以在本地将其命令发送到 Home Assistant，从而�
 - 在本地执行失败时发送命令。
 
 {% important %}
-[HTTP 集成](/integrations/http) **不得**配置为使用带有 [`ssl_certificate` 选项](/integrations/http/#ssl_certificate) 的 SSL 证书。
+[HTTP 集成](/home-assistant/integrations/http) **不得**配置为使用带有 [`ssl_certificate` 选项](/home-assistant/integrations/http/#ssl_certificate) 的 SSL 证书。
 
 这是因为 Google Home 设备将直接连接到您的 Home Assistant 实例的 IP，如果遇到无效的 SSL 证书则会失败。
 
@@ -234,7 +234,7 @@ entity_config:
           type: string
 {% endconfiguration %}
 
-要在不重启 Home Assistant 的情况下应用此配置的更改，请使用 [`google_assistant.reload`](/actions/google_assistant.reload/) 动作。更改 `project_id` 或 `service_account` 仍需要重启。
+要在不重启 Home Assistant 的情况下应用此配置的更改，请使用 [`google_assistant.reload`](/home-assistant/actions/google_assistant.reload/) 动作。更改 `project_id` 或 `service_account` 仍需要重启。
 
 ### 可用域
 
@@ -371,7 +371,7 @@ Home Assistant 中没有电视频道对象。电视频道只能通过数字更�
 
 ### 自动化：Home Assistant 启动后与 Google 同步
 
-当您在 YAML 配置中添加或移除设备时，请使用 [`google_assistant.reload`](/actions/google_assistant.reload/) 动作，它会要求 Google 立即同步。此自动化涵盖重启情况：它在 Home Assistant 启动后要求 Google 同步，以便 Google Home 应用显示您的设备。
+当您在 YAML 配置中添加或移除设备时，请使用 [`google_assistant.reload`](/home-assistant/actions/google_assistant.reload/) 动作，它会要求 Google 立即同步。此自动化涵盖重启情况：它在 Home Assistant 启动后要求 Google 同步，以便 Google Home 应用显示您的设备。
 
 - **触发器**：Home Assistant
   - **事件**：启动

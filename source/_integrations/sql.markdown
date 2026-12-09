@@ -19,7 +19,7 @@ related:
 要配置此传感器，请在您的 {% term "`configuration.yaml`" %} 文件中定义传感器连接变量和查询列表。每个查询都会创建一个传感器。
 
 要启用它，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中。
-修改 {% term "`configuration.yaml`" %} 文件后，[重启 Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。您在 YAML 中设置的传感器会列在 {% my entities title="**Entities**" %} 标签页中。YAML 设置不会在集成页面上为它们添加条目。
+修改 {% term "`configuration.yaml`" %} 文件后，[重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。您在 YAML 中设置的传感器会列在 {% my entities title="**Entities**" %} 标签页中。YAML 设置不会在集成页面上为它们添加条目。
 
 ```yaml
 # Example configuration.yaml
@@ -56,7 +56,7 @@ sql:
   type: map
   keys:
     db_url:
-      description: 指向您数据库的 URL。请参阅[支持的数据库引擎](/integrations/recorder/#custom-database-engines)。
+      description: 指向您数据库的 URL。请参阅[支持的数据库引擎](/home-assistant/integrations/recorder/#custom-database-engines)。
       required: false
       default: "默认使用 recorder 的 `db_url`。"
       type: string
@@ -73,7 +73,7 @@ sql:
       required: true
       type: string
     unit_of_measurement:
-      description: 定义传感器的测量单位（如有）。当设置了 `device_class` 时，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。
+      description: 定义传感器的测量单位（如有）。当设置了 `device_class` 时，单位必须是[该设备类别所列单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。
       required: false
       type: string
     value_template:
@@ -85,11 +85,11 @@ sql:
       required: false
       type: string
     device_class:
-      description: "为此传感器提供[设备类别（device class）](/integrations/sensor#device-class)。"
+      description: "为此传感器提供[设备类别（device class）](/home-assistant/integrations/sensor#device-class)。"
       required: false
       type: string
     state_class:
-      description: "为此传感器提供[状态类别（state class）](/integrations/sensor/#state-class)。"
+      description: "为此传感器提供[状态类别（state class）](/home-assistant/integrations/sensor/#state-class)。"
       required: false
       type: string
     icon:
@@ -123,7 +123,7 @@ sql:
 
 ## 信息
 
-请参阅[支持的数据库引擎](/integrations/recorder/#custom-database-engines)，了解此集成可以连接哪些数据库。
+请参阅[支持的数据库引擎](/home-assistant/integrations/recorder/#custom-database-engines)，了解此集成可以连接哪些数据库。
 
 如果未指定“Database URL”，SQL 集成将连接到 Home Assistant Recorder 数据库。
 

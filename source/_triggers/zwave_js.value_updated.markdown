@@ -117,7 +117,7 @@ to:
 
 ### 可用的触发器数据
 
-除了[标准自动化触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)之外，此触发器还暴露以下模板变量：
+除了[标准自动化触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)之外，此触发器还暴露以下模板变量：
 
 - `trigger.device_id`：设备注册表中设备的设备 ID。
 - `trigger.node_id`：Z-Wave 节点 ID。

@@ -4,7 +4,7 @@ ha_release: 0.98
 ha_domain: plugwise
 ---
 
-[Plugwise](https://www.plugwise.com) 提供智能家居设备，让您可以监控和控制您的气候、能源（包括燃气）消耗以及能源生产。这些能源信息可用于[能源仪表盘](/home-energy-management)。
+[Plugwise](https://www.plugwise.com) 提供智能家居设备，让您可以监控和控制您的气候、能源（包括燃气）消耗以及能源生产。这些能源信息可用于[能源仪表盘](/home-assistant/home-energy-management)。
 
 此集成支持连接到您网络中的一个或多个 Plugwise Gateway。您可以使用浏览器、Plugwise App 或 Home Assistant 连接到这些网关。共有 4 种[受支持](#supported-devices)的网关类型：
 
@@ -89,7 +89,7 @@ Password:
 
 #### 加热器传感器
 
-许多加热器通过 OpenTherm 共享额外信息，例如使用计数器和状态码。并非每个加热器都提供这些信息，因此这些传感器[默认被禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。它们只会在您的加热器报告这些信息时才被创建。您可以在 **OpenTherm** 设备上找到其中大部分传感器。
+许多加热器通过 OpenTherm 共享额外信息，例如使用计数器和状态码。并非每个加热器都提供这些信息，因此这些传感器[默认被禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。它们只会在您的加热器报告这些信息时才被创建。您可以在 **OpenTherm** 设备上找到其中大部分传感器。
 
 - **DHW flow rate**
   - **描述**：当前生活热水流量，单位为升/分钟。
@@ -179,7 +179,7 @@ Password:
 
 ### 气候控制动作
 
-有关如何使用可用动作的信息，请参阅[气候](/integrations/climate#list-of-actions)集成。
+有关如何使用可用动作的信息，请参阅[气候](/home-assistant/integrations/climate#list-of-actions)集成。
 
 所有气候网关可用的动作：`climate.set_temperature`、`climate.set_hvac_mode` 和 `climate.set_preset_mode`。
 
@@ -284,7 +284,7 @@ automation:
 
 #### 基于日历的 Vacation 模式
 
-下面的示例自动化会将您的 Adam 的网关模式更改为 Vacation 模式（并改回），前提是您有一个[日历](/integrations/calendar)集成，并设置了特定的日历用于无人在家时的事件。
+下面的示例自动化会将您的 Adam 的网关模式更改为 Vacation 模式（并改回），前提是您有一个[日历](/home-assistant/integrations/calendar)集成，并设置了特定的日历用于无人在家时的事件。
 
 ```yaml
 automation:

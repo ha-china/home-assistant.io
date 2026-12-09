@@ -24,7 +24,7 @@ related:
 
 ### now() 和 utcnow()
 
-[`now()`](/template-functions/now/) 返回你配置的时区中的当前日期和时间。[`utcnow()`](/template-functions/utcnow/) 返回 UTC 时间。
+[`now()`](/home-assistant/template-functions/now/) 返回你配置的时区中的当前日期和时间。[`utcnow()`](/home-assistant/template-functions/utcnow/) 返回 UTC 时间。
 
 {% example %}
 template: |
@@ -36,12 +36,12 @@ output: |
 {% endexample %}
 
 {% important %}
-使用 `now()`、`utcnow()`、[`today_at`](/template-functions/today_at/)、[`relative_time`](/template-functions/relative_time/)、[`time_since`](/template-functions/time_since/) 或 [`time_until`](/template-functions/time_until/) 的模板会在每分钟开始时更新，即使它们所用的实体没有任何变化。这就是基于时钟的模板保持最新的方式。这适用于 Home Assistant 监视模板变化的场景，例如模板实体、模板触发器和模板编辑器中。动作（action）中的模板只在动作运行时才会运行。如果你需要更频繁地刷新，请改为基于状态变化。
+使用 `now()`、`utcnow()`、[`today_at`](/home-assistant/template-functions/today_at/)、[`relative_time`](/home-assistant/template-functions/relative_time/)、[`time_since`](/home-assistant/template-functions/time_since/) 或 [`time_until`](/home-assistant/template-functions/time_until/) 的模板会在每分钟开始时更新，即使它们所用的实体没有任何变化。这就是基于时钟的模板保持最新的方式。这适用于 Home Assistant 监视模板变化的场景，例如模板实体、模板触发器和模板编辑器中。动作（action）中的模板只在动作运行时才会运行。如果你需要更频繁地刷新，请改为基于状态变化。
 {% endimportant %}
 
 ### today_at
 
-[`today_at`](/template-functions/today_at/) 返回当天的一个特定时间，非常适合用于“是否已过就寝时间？”之类的检查。
+[`today_at`](/home-assistant/template-functions/today_at/) 返回当天的一个特定时间，非常适合用于“是否已过就寝时间？”之类的检查。
 
 {% example %}
 template: |
@@ -119,7 +119,7 @@ output: |
 
 ## 使用 strptime 将文本解析为日期时间
 
-[`strptime`](/template-functions/strptime/) 是 `strftime` 的逆操作。它接收一段文本和一个格式字符串，并返回一个日期时间。
+[`strptime`](/home-assistant/template-functions/strptime/) 是 `strftime` 的逆操作。它接收一段文本和一个格式字符串，并返回一个日期时间。
 
 {% example %}
 template: |
@@ -128,7 +128,7 @@ template: |
 output: "2026-12-25 10:30:00"
 {% endexample %}
 
-完整签名请参阅 [`strptime`](/template-functions/strptime/) 参考文档。
+完整签名请参阅 [`strptime`](/home-assistant/template-functions/strptime/) 参考文档。
 
 ## 在类型之间转换
 
@@ -150,11 +150,11 @@ output: |
   Custom: 14:50 on March 15
 {% endexample %}
 
-请参阅 [`timestamp_local`](/template-functions/timestamp_local/)、[`timestamp_utc`](/template-functions/timestamp_utc/) 和 [`timestamp_custom`](/template-functions/timestamp_custom/)。
+请参阅 [`timestamp_local`](/home-assistant/template-functions/timestamp_local/)、[`timestamp_utc`](/home-assistant/template-functions/timestamp_utc/) 和 [`timestamp_custom`](/home-assistant/template-functions/timestamp_custom/)。
 
 ### 日期时间转换为 UNIX 时间戳
 
-使用 [`as_timestamp`](/template-functions/as_timestamp/)：
+使用 [`as_timestamp`](/home-assistant/template-functions/as_timestamp/)：
 
 {% example %}
 template: "{{ as_timestamp(now()) | int }}"
@@ -163,7 +163,7 @@ output: "1743768600"
 
 ### 文本转换为日期时间
 
-[`as_datetime`](/template-functions/as_datetime/) 是 [`strptime`](/template-functions/strptime/) 的宽容版本，它会自行尝试识别常见格式。
+[`as_datetime`](/home-assistant/template-functions/as_datetime/) 是 [`strptime`](/home-assistant/template-functions/strptime/) 的宽容版本，它会自行尝试识别常见格式。
 
 {% example %}
 template: |
@@ -189,7 +189,7 @@ output: |
   Total minutes: 15
 {% endexample %}
 
-如果需要人类可读的版本，请改用 [`time_since`](/template-functions/time_since/)：
+如果需要人类可读的版本，请改用 [`time_since`](/home-assistant/template-functions/time_since/)：
 
 {% example %}
 template: |
@@ -197,7 +197,7 @@ template: |
 output: "15 minutes ago"
 {% endexample %}
 
-如果你已经有一个 timedelta 对象，并想以可读的格式显示它，请使用 [`timedelta_string`](/template-functions/timedelta_string/)：
+如果你已经有一个 timedelta 对象，并想以可读的格式显示它，请使用 [`timedelta_string`](/home-assistant/template-functions/timedelta_string/)：
 
 {% example %}
 template: |
@@ -221,7 +221,7 @@ output: "True (when the door has been in its state for more than 10 minutes)"
 
 ### 倒计时到未来的日期
 
-[`time_until`](/template-functions/time_until/) 将未来的日期时间转换为人类可读的时长。
+[`time_until`](/home-assistant/template-functions/time_until/) 将未来的日期时间转换为人类可读的时长。
 
 {% example %}
 template: |
@@ -234,18 +234,18 @@ output: "Christmas: 8 months"
 
 Home Assistant 以 UTC 存储状态时间戳（`last_changed`、`last_updated`）。`now()` 返回你配置的时区中的当前时间，而 `utcnow()` 返回 UTC 时间。
 
-如果你需要比较日期时间，要么两者都带时区，要么都不带。带不同时区的日期时间可以直接比较，但将带时区的日期时间与不带时区的日期时间进行比较会导致错误。当文本中不包含时区时，[`as_datetime`](/template-functions/as_datetime/) 返回不带时区的日期时间，[`strptime`](/template-functions/strptime/) 也是如此，除非格式中包含 `%z`。要添加你的时区，请使用 [`as_local`](/template-functions/as_local/)，或者用 [`as_timestamp`](/template-functions/as_timestamp/) 将两侧都转换后比较数值。[`timestamp_local`](/template-functions/timestamp_local/) 和 [`timestamp_utc`](/template-functions/timestamp_utc/) 返回的是文本而非日期时间，因此不适合用于比较。
+如果你需要比较日期时间，要么两者都带时区，要么都不带。带不同时区的日期时间可以直接比较，但将带时区的日期时间与不带时区的日期时间进行比较会导致错误。当文本中不包含时区时，[`as_datetime`](/home-assistant/template-functions/as_datetime/) 返回不带时区的日期时间，[`strptime`](/home-assistant/template-functions/strptime/) 也是如此，除非格式中包含 `%z`。要添加你的时区，请使用 [`as_local`](/home-assistant/template-functions/as_local/)，或者用 [`as_timestamp`](/home-assistant/template-functions/as_timestamp/) 将两侧都转换后比较数值。[`timestamp_local`](/home-assistant/template-functions/timestamp_local/) 和 [`timestamp_utc`](/home-assistant/template-functions/timestamp_utc/) 返回的是文本而非日期时间，因此不适合用于比较。
 
 ## 常见陷阱
 
 - **文本比较与时间比较。** 用 `<` 或 `>` 比较看起来像日期的文本时，是按字母顺序而非时间顺序比较的。请先将两侧转换为日期时间。
-- **[`timestamp_custom`](/template-functions/timestamp_custom/) 不是唯一选择。** 对于日期时间值（如 `now()`），请直接使用 `.strftime(...)`。[`timestamp_custom`](/template-functions/timestamp_custom/) 专门用于 UNIX 时间戳。
+- **[`timestamp_custom`](/home-assistant/template-functions/timestamp_custom/) 不是唯一选择。** 对于日期时间值（如 `now()`），请直接使用 `.strftime(...)`。[`timestamp_custom`](/home-assistant/template-functions/timestamp_custom/) 专门用于 UNIX 时间戳。
 - **六个函数会使模板每分钟更新一次。** 它们是 `now()`、`utcnow()`、`today_at`、`relative_time`、`time_since` 和 `time_until`。例如，`{{ time_since(states.binary_sensor.door.last_changed) }}` 每分钟都会更新，而不仅仅是在门的状态变化时更新。不要将它们用于需要更频繁更新的场景。
 - **相减得到的是 timedelta，而不是秒数。** 当你需要一个数字时，请对结果调用 `.total_seconds()`。
-- **日期运算使用的是时钟时间。** `now() + timedelta(days=1)` 会得到第二天相同的时钟时间，即使夏令时在夜间开始或结束也是如此。那一天有 23 或 25 个小时，而 `timedelta(hours=24)` 会给出相同的结果。要加上精确的小时数，请从 `utcnow()` 开始。两个都来自 `now()` 的日期时间相减同样会忽略这一变化。要获得它们之间的精确时间，请将它们的 [`as_timestamp`](/template-functions/as_timestamp/) 值相减，这样得到的是秒数。
+- **日期运算使用的是时钟时间。** `now() + timedelta(days=1)` 会得到第二天相同的时钟时间，即使夏令时在夜间开始或结束也是如此。那一天有 23 或 25 个小时，而 `timedelta(hours=24)` 会给出相同的结果。要加上精确的小时数，请从 `utcnow()` 开始。两个都来自 `now()` 的日期时间相减同样会忽略这一变化。要获得它们之间的精确时间，请将它们的 [`as_timestamp`](/home-assistant/template-functions/as_timestamp/) 值相减，这样得到的是秒数。
 
 ## 后续步骤
 
-- 在参考文档中查看[日期和时间函数的完整列表](/template-functions/#datetime)。
-- 有关常见的日期/时间配方，请参阅[常见模板模式](/docs/templating/patterns/)。
-- [Python 方法](/docs/templating/python-methods/)页面介绍了 `.strftime()`、`.weekday()` 及类似的日期时间方法。
+- 在参考文档中查看[日期和时间函数的完整列表](/home-assistant/template-functions/#datetime)。
+- 有关常见的日期/时间配方，请参阅[常见模板模式](/home-assistant/docs/templating/patterns/)。
+- [Python 方法](/home-assistant/docs/templating/python-methods/)页面介绍了 `.strftime()`、`.weekday()` 及类似的日期时间方法。

@@ -18,7 +18,7 @@ related_functions:
 
 `device_id` 模板函数返回与某个{% term entity %}实体（entity）ID 或设备名称相关联的{% term device %}设备（device）ID。如果传入实体 ID，它会查找该实体所属的设备。如果传入设备名称，它会搜索名称完全匹配的设备。如果没有找到匹配的设备，则返回 `None`。
 
-这是大多数与设备相关的模板工作的起点。由于许多设备函数都需要设备 ID，你通常会使用 `device_id` 从更易读的信息中获取该 ID。例如，你可能知道恒温器传感器的实体 ID，但需要设备 ID 才能通过 [`device_attr`](/template-functions/device_attr/) 查询制造商或固件版本。或者，你可能想使用 [`device_entities`](/template-functions/device_entities/) 查找与某个特定传感器位于同一设备上的所有实体。
+这是大多数与设备相关的模板工作的起点。由于许多设备函数都需要设备 ID，你通常会使用 `device_id` 从更易读的信息中获取该 ID。例如，你可能知道恒温器传感器的实体 ID，但需要设备 ID 才能通过 [`device_attr`](/home-assistant/template-functions/device_attr/) 查询制造商或固件版本。或者，你可能想使用 [`device_entities`](/home-assistant/template-functions/device_entities/) 查找与某个特定传感器位于同一设备上的所有实体。
 
 {% include template_functions/usage.md %}
 
@@ -94,7 +94,7 @@ output: |
 
 ### 通过实体 ID 获取设备的制造商
 
-将 `device_id` 与 [`device_attr`](/template-functions/device_attr/) 结合使用，从实体 ID 开始查询设备属性。
+将 `device_id` 与 [`device_attr`](/home-assistant/template-functions/device_attr/) 结合使用，从实体 ID 开始查询设备属性。
 
 {% example %}
 template: |

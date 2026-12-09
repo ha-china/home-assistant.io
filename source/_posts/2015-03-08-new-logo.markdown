@@ -13,6 +13,6 @@ categories: Organization
 新标志遵循 Google 的 Material Design 规范。它采用了 Home Assistant 在界面中使用的蓝色，并有两个版本：高细节版本（用于主屏幕图标等）和简洁版本（用于 favicon 等）。
 
 <p class='img'>
-<img src='/images/blog/ha-logo-history.png' />
+<img src='/home-assistant/images/blog/ha-logo-history.png' />
 旧标志、新的细节版标志和新的简洁版标志。
 </p>

@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-08-0.51/components.png
 ---
 
-<a href='/integrations/#version/0.51'><img src='/images/blog/2017-08-0.51/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.51'><img src='/home-assistant/images/blog/2017-08-0.51/components.png' style='border: 0;box-shadow: none;'></a>
 
 {% important %}
 本次发布需要进行一次性的数据库迁移，在大型数据库上可能耗时较长（20 分钟）。在此期间前端将无法使用。迁移进行中时请不要停止 Home Assistant。

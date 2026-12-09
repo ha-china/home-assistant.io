@@ -16,7 +16,7 @@ related_functions:
   - tan
 ---
 
-`atan2` 模板函数返回 y/x 的四象限反正切值，单位为弧度。与只接受单个比值的 [`atan`](/template-functions/atan/) 不同，`atan2` 接受两个独立的值（y 和 x），并能正确确定所有四个象限中的角度。结果的范围为 [-pi, pi]。
+`atan2` 模板函数返回 y/x 的四象限反正切值，单位为弧度。与只接受单个比值的 [`atan`](/home-assistant/template-functions/atan/) 不同，`atan2` 接受两个独立的值（y 和 x），并能正确确定所有四个象限中的角度。结果的范围为 [-pi, pi]。
 
 当您需要根据两个坐标分量计算真实的方位角或方向角时，这非常有用。例如，您可以计算到地图上某一点的角度，或者根据独立的南北向和东西向风速 {% term sensors %} 确定风向。
 
@@ -85,7 +85,7 @@ output: "0"
 ## 注意事项
 
 - 参数顺序是 `y, x`，而不是 `x, y`。将它们互换会使角度反转。
-- 结果以弧度表示，并覆盖所有四个象限，这与 [`atan`](/template-functions/atan/) 不同。
+- 结果以弧度表示，并覆盖所有四个象限，这与 [`atan`](/home-assistant/template-functions/atan/) 不同。
 - 当 `x` 和 `y` 都为零时，结果为 `0.0`。
 
 {% include template_functions/try_it.md %}

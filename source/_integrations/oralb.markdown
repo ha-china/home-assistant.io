@@ -8,7 +8,7 @@ ha_domain: oralb
 
 {% include integrations/config_flow.md %}
 
-启用并正常运行 [蓝牙](/integrations/bluetooth) 集成后，Oral-B 集成会自动发现设备。
+启用并正常运行 [蓝牙](/home-assistant/integrations/bluetooth) 集成后，Oral-B 集成会自动发现设备。
 
 该集成可以发现大多数支持蓝牙的 Oral-B 电动牙刷。未在下方列为受支持的牙刷可能无法被正确识别，或缺少某些模式。
 
@@ -38,5 +38,5 @@ ha_domain: oralb
 - 电池 - 牙刷电池电量百分比。
 
 {% important %}
-电池传感器的更新需要活动的蓝牙连接以及相对较近的距离。如果您使用 <a href="/connectivity/bluetooth/#remote-adapters-bluetooth-proxies" target="_blank">蓝牙代理</a>，请确保其支持活动连接。所有其他传感器均可通过活动或被动连接进行更新。
+电池传感器的更新需要活动的蓝牙连接以及相对较近的距离。如果您使用 <a href="/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies" target="_blank">蓝牙代理</a>，请确保其支持活动连接。所有其他传感器均可通过活动或被动连接进行更新。
 {% endimportant %}

@@ -7,7 +7,7 @@ related:
     title: 备份
 ---
 
-此{% term integration %}允许您使用兼容 [WebDAV](https://en.wikipedia.org/wiki/WebDAV) 的服务器作为 [Home Assistant 备份](/common-tasks/general/backups/)的存储位置。您还可以使用[上传文件](/actions/webdav.upload/)动作将 Home Assistant 中的文件（例如摄像头快照）上传到您的 WebDAV 服务器。
+此{% term integration %}允许您使用兼容 [WebDAV](https://en.wikipedia.org/wiki/WebDAV) 的服务器作为 [Home Assistant 备份](/home-assistant/common-tasks/general/backups/)的存储位置。您还可以使用[上传文件](/home-assistant/actions/webdav.upload/)动作将 Home Assistant 中的文件（例如摄像头快照）上传到您的 WebDAV 服务器。
 
 ## 安装
 

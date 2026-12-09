@@ -210,7 +210,7 @@ Kasa 灯泡目前不支持灯光效果。
 
 ### 启用调试日志
 
-要捕获 Home Assistant 首次启动时的调试日志，请更新 [`configuration.yaml`](/docs/configuration/) 使其如下所示：
+要捕获 Home Assistant 首次启动时的调试日志，请更新 [`configuration.yaml`](/home-assistant/docs/configuration/) 使其如下所示：
 
 ```yaml
 logger:

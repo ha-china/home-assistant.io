@@ -59,9 +59,9 @@ condition: |
 
 {% include conditions/unavailable_targets.md entities="传感器" %}
 - PM10 包含灰尘和花粉等较大的颗粒。如需更精细的读数，请参阅：
-  - [PM1 数值](/conditions/air_quality.is_pm1_value/)
-  - [PM2.5 数值](/conditions/air_quality.is_pm25_value/)
-  - [PM4 数值](/conditions/air_quality.is_pm4_value/)
+  - [PM1 数值](/home-assistant/conditions/air_quality.is_pm1_value/)
+  - [PM2.5 数值](/home-assistant/conditions/air_quality.is_pm25_value/)
+  - [PM4 数值](/home-assistant/conditions/air_quality.is_pm4_value/)
 - 阈值单位为 μg/m³。以其他单位报告 PM10 的传感器永远不会匹配。如果您使用实体作为阈值，它也必须以 μg/m³ 为单位报告。
 
 {% include conditions/try_it.md %}

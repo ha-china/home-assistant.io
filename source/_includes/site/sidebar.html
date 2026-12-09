@@ -41,7 +41,7 @@
         {%- for parent_slug in parent_slugs -%}
           {%- assign category = site.data.integration_categories | where: 'slug', parent_slug | first %}
           <li>
-            <a href='/integrations/category/{{ category.slug }}/'>
+            <a href='/home-assistant/integrations/category/{{ category.slug }}/'>
               <iconify-icon icon='{{ category.icon }}'></iconify-icon>
               <span>{{ category.name }}</span>
             </a>
@@ -59,7 +59,7 @@
               {%- if parts[0] == parent_slug and parts[1] -%}
                 {%- assign subcategory = category.subcategories | where: 'slug', parts[1] | first %}
               <li>
-                <a href='/integrations/category/{{ category.slug }}/{{ subcategory.slug }}/'>
+                <a href='/home-assistant/integrations/category/{{ category.slug }}/{{ subcategory.slug }}/'>
                   <iconify-icon icon='{{ subcategory.icon }}'></iconify-icon>
                   <span>{{ subcategory.name }}</span>
                 </a>

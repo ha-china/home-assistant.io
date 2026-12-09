@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2023-06/social.png
 ---
-<a href='/integrations/#version/2023.6'><img src='/images/blog/2023-06/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.6'><img src='/home-assistant/images/blog/2023-06/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2023.6！🎉
 
@@ -61,7 +61,7 @@ Home Assistant Core 2023.6！🎉
 
 这个期待已久、呼声很高的功能现在在运行 Home Assistant Operating System 时可用。在 {% my storage title="**Settings** > **System** > **Storage**" %} 菜单中，你现在可以找到一整套全新的控制选项来连接你的存储，并使用它，例如，将你的网络共享作为 Home Assistant 中的媒体源。
 
-<img class="no-shadow" src='/images/blog/2023-06/network-storage.png' alt='Screenshot showing two external network storages attached to Home Assistant.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-06/network-storage.png' alt='Screenshot showing two external network storages attached to Home Assistant.'>
 
 更棒的是：你可以将它作为备份的目标，这样当 Home Assistant 为你创建备份时，它会直接将备份存储到你的网络存储上。
 
@@ -75,13 +75,13 @@ Home Assistant Core 2023.6！🎉
 
 这个版本带来了全新的集成仪表盘，解决了许多这些问题，旨在提供更整洁、更一致的体验。
 
-<img class="no-shadow" src='/images/blog/2023-06/integrations-dashboard.png' alt='Screenshot showing the look and feel of the new integrations dashboard.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-06/integrations-dashboard.png' alt='Screenshot showing the look and feel of the new integrations dashboard.'>
 
 基于设备的集成（如 ESPHome）被合并在一起：不再需要滚动。出现故障的集成不再会撑开布局或在重试时让布局"跳动"。自定义集成和依赖云端的集成现在有了更明显的标记。
 
 点击集成卡片上的齿轮图标，将带你进入一个全新的集成页面，显示有关该集成的所有信息：
 
-<img class="no-shadow" src='/images/blog/2023-06/integration-page.png' alt='Screenshot showing an integration page, in this case, the integration page of ESPHome.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-06/integration-page.png' alt='Screenshot showing an integration page, in this case, the integration page of ESPHome.'>
 
 在上面的示例中，ESPHome 集成页面显示了该集成的所有设备。之前挤在集成仪表盘中的所有信息和选项，现在都可以在这里找到。
 
@@ -93,11 +93,11 @@ Home Assistant Core 2023.6！🎉
 
 最近我们在灯光实体对话框中引入了新的控件，这个版本在设计上进行了迭代，添加了当前亮度、新控件，并加入了收藏颜色！🎨
 
-<img class="no-shadow" src='/images/blog/2023-06/light-dialog-favorite-colors.png' alt='Screenshot showing the improved light entity dialog, with the new favorite colors.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-06/light-dialog-favorite-colors.png' alt='Screenshot showing the improved light entity dialog, with the new favorite colors.'>
 
 每盏灯（或灯光组）都有自己的一组颜色。这些颜色可以通过拖放来添加、更改、删除和重新排序。要进入编辑模式，请选择并按住其中一个颜色：
 
-<img class="no-shadow" src='/images/blog/2023-06/edit-favorite-colors.gif' alt='Screen recording demonstrating editing favorite colors.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-06/edit-favorite-colors.gif' alt='Screen recording demonstrating editing favorite colors.'>
 
 ## 实体对话框新增：最后更改时间
 
@@ -105,7 +105,7 @@ Home Assistant Core 2023.6！🎉
 
 不仅如此，[@piitaya] 还添加了一个非常棒的彩蛋！你可以点击它在相对格式和绝对格式之间切换！
 
-<center><img class="no-shadow" src='/images/blog/2023-06/toggle-last-changed.gif' alt='Screen recording demonstrating how to toggle between relative and absolute time.'></center>
+<center><img class="no-shadow" src='/home-assistant/images/blog/2023-06/toggle-last-changed.gif' alt='Screen recording demonstrating how to toggle between relative and absolute time.'></center>
 
 [@piitaya]: https://github.com/piitaya
 
@@ -117,7 +117,7 @@ Home Assistant Core 2023.6！🎉
 
 等等，还有更多相关功能！实体信息对话框中的相关项目也得到了改进。旧的链接列表不见了，现在它以一种现代得多的方式显示实体的所有相关项目：
 
-<img class="no-shadow" src='/images/blog/2023-06/related-information.png' alt='Screenshot of the improved related entity information dialog.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-06/related-information.png' alt='Screenshot of the improved related entity information dialog.'>
 
 注意，它在这里也很好地链接回了新的集成页面！
 
@@ -127,7 +127,7 @@ Home Assistant Core 2023.6！🎉
 
 你现在可以将任意触发器、条件和动作复制并粘贴到自动化的不同位置，甚至可以将其粘贴到一个完全不同的自动化中！
 
-<img class="no-shadow" src='/images/blog/2023-06/cut-copy-past-automations.gif' alt='Screen recording demonstrating cutting & pasting a condition in the automation editor.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-06/cut-copy-past-automations.gif' alt='Screen recording demonstrating cutting & pasting a condition in the automation editor.'>
 
 [@karwosts]: https://github.com/karwosts
 
@@ -179,12 +179,12 @@ Home Assistant 中的 Z-Wave 取得了相当大的进展。
 ## 新实体！日期、时间、日期/时间
 
 我们在这个版本中欢迎三种新的实体类型：
-[`date`](/integrations/date)、[`time`](/integrations/time) 和 [`datetime`](/integrations/datetime)。
+[`date`](/home-assistant/integrations/date)、[`time`](/home-assistant/integrations/time) 和 [`datetime`](/home-assistant/integrations/datetime)。
 
-这些实体允许集成从 UI 提供日期、时间或日期/时间输入控件。它们与 [input datetime](/integrations/input_datetime) 辅助元素非常相似，但可供集成使用。
+这些实体允许集成从 UI 提供日期、时间或日期/时间输入控件。它们与 [input datetime](/home-assistant/integrations/input_datetime) 辅助元素非常相似，但可供集成使用。
 
 <p class='img'>
-<img src='/images/blog/2023-06/new-date-time-entities.png' alt='Screenshot showing the new date & time entities introduced'></a>
+<img src='/home-assistant/images/blog/2023-06/new-date-time-entities.png' alt='Screenshot showing the new date & time entities introduced'></a>
 新的时间、日期和日期/时间实体在仪表盘上的外观。
 </p>
 
@@ -619,11 +619,11 @@ Home Assistant 中的 Z-Wave 取得了相当大的进展。
 ## 需要帮助？加入社区！
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了 bug 或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能的最新消息、社区动态以及其他关于构建开放家庭（Open Home）的新闻。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可在收件箱中直接获取有关功能的最新消息、社区动态以及其他关于构建开放家庭（Open Home）的新闻。
 
 ## 不向后兼容的变更
 
@@ -647,7 +647,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 `sensor.ups_self_test_interval` 传感器现在可以正确地将单位"days"从原始数据中拆分出来。以前，它会将 `7 days` 显示为传感器状态。现在它显示 `7`，单位为"Days"。
 
-（[@yuxincs] - [#93844]）（[documentation](/integrations/apcupsd)）
+（[@yuxincs] - [#93844]）（[documentation](/home-assistant/integrations/apcupsd)）
 
 [@yuxincs]: https://github.com/yuxincs
 [#93844]: https://github.com/home-assistant/core/pull/93844
@@ -662,7 +662,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 计数器的值仍会在 Home Assistant 重启后恢复并保持可用。
 
-（[@frenck] - [#93344]）（[documentation](/integrations/counter)）
+（[@frenck] - [#93344]）（[documentation](/home-assistant/integrations/counter)）
 
 [@frenck]: https://github.com/frenck
 [#93344]: https://github.com/home-assistant/core/pull/93344
@@ -693,7 +693,7 @@ command_line:
 
 注意：虽然这目前还不是一个破坏性变更，但它在我们的 beta 测试期间引发了一些疑问。因此，我们将其作为破坏性变更添加，以提供更多背景信息。
 
-（[@gjohansson-ST] - [#92824]）（[documentation](/integrations/command_line)）
+（[@gjohansson-ST] - [#92824]）（[documentation](/home-assistant/integrations/command_line)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#92824]: https://github.com/home-assistant/core/pull/92824
@@ -706,7 +706,7 @@ D-Link Wi-Fi Smart Plugs 集成中先前已弃用的 YAML 配置已被移除。
 
 D-Link Wi-Fi Smart Plugs 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#92590]）（[documentation](/integrations/dlink)）
+（[@gjohansson-ST] - [#92590]）（[documentation](/home-assistant/integrations/dlink)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#92590]: https://github.com/home-assistant/core/pull/92590
@@ -719,7 +719,7 @@ EDL21 集成中先前已弃用的 YAML 配置已被移除。
 
 EDL21 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#93551]）（[documentation](/integrations/edl21)）
+（[@gjohansson-ST] - [#93551]）（[documentation](/home-assistant/integrations/edl21)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#93551]: https://github.com/home-assistant/core/pull/93551
@@ -730,7 +730,7 @@ EDL21 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的�
 
 提供"有可用升级"信息的二进制传感器已被移除，并由一个新的 `update` 实体取代。如果您在自动化、脚本或仪表盘中使用了该二进制传感器，则需要根据此变更进行调整。
 
-（[@RenierM26] - [#85377]）（[documentation](/integrations/ezviz)）
+（[@RenierM26] - [#85377]）（[documentation](/home-assistant/integrations/ezviz)）
 
 [@RenierM26]: https://github.com/RenierM26
 [#85377]: https://github.com/home-assistant/core/pull/85377
@@ -743,7 +743,7 @@ Frontier Silicon 集成中先前已弃用的 YAML 配置已被移除。
 
 Frontier Silicon 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#93552]）（[documentation](/integrations/frontier_silicon)）
+（[@gjohansson-ST] - [#93552]）（[documentation](/home-assistant/integrations/frontier_silicon)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#93552]: https://github.com/home-assistant/core/pull/93552
@@ -756,7 +756,7 @@ Google Nest 的 YAML 配置已被完全移除。您应确保在升级之前已�
 
 之前被 Google 禁用的 Nest Desktop 或 OOB 身份验证现已被移除。
 
-（[@allenporter] - [#92311]）（[documentation](/integrations/nest)）
+（[@allenporter] - [#92311]）（[documentation](/home-assistant/integrations/nest)）
 
 [@allenporter]: https://github.com/allenporter
 [#92311]: https://github.com/home-assistant/core/pull/92311
@@ -769,7 +769,7 @@ Home Assistant 仍在使用旧版的 Python pip 包解析器，该解析器已�
 
 提供所用库的上游项目在过去至少两年中已被多次通知；遗憾的是，没有任何回应。我们别无选择，只能禁用此集成。
 
-（[@frenck] - [#92124]）（[documentation](/integrations/watson_tts)）
+（[@frenck] - [#92124]）（[documentation](/home-assistant/integrations/watson_tts)）
 
 [@frenck]: https://github.com/frenck
 [#92124]: https://github.com/home-assistant/core/pull/92124
@@ -782,7 +782,7 @@ IHC 手动设置的传感器的默认测量单位已被移除。Home Assistant �
 
 这是一个破坏性修复，因为如果您当前有未设置测量单位的温度传感器，则必须为这些传感器设置单位。
 
-（[@dingusdk] - [#93054]）（[documentation](/integrations/ihc)）
+（[@dingusdk] - [#93054]）（[documentation](/home-assistant/integrations/ihc)）
 
 [@dingusdk]: https://github.com/dingusdk
 [#93054]: https://github.com/home-assistant/core/pull/93054
@@ -795,7 +795,7 @@ LG Netcast 媒体播放器不再具有虚假的（推测的）`playing` 或 `pau
 
 如果您在自动化中使用了 `playing` 或 `paused` 状态，则需要更新它们以匹配此变更。
 
-（[@Drafteed] - [#93543]）（[documentation](/integrations/lg_netcast)）
+（[@Drafteed] - [#93543]）（[documentation](/home-assistant/integrations/lg_netcast)）
 
 [@Drafteed]: https://github.com/Drafteed
 [#93543]: https://github.com/home-assistant/core/pull/93543
@@ -806,7 +806,7 @@ LG Netcast 媒体播放器不再具有虚假的（推测的）`playing` 或 `pau
 
 天气实体提供的天气预报已发生变化。当前一天已被添加到预报中。如果您的自动化或脚本依赖于第一天是明天，则需要对其进行调整。
 
-（[@mmalina] - [#91891]）（[documentation](/integrations/met)）
+（[@mmalina] - [#91891]）（[documentation](/home-assistant/integrations/met)）
 
 [@mmalina]: https://github.com/mmalina
 [#91891]: https://github.com/home-assistant/core/pull/91891
@@ -817,7 +817,7 @@ LG Netcast 媒体播放器不再具有虚假的（推测的）`playing` 或 `pau
 
 仍在使用 `last_reset_topic` 的 MQTT 传感器配置将会失败。该支持在 Home Assistant 2021.11 中已被弃用，现已被移除。用户应改用 ` last_reset_value_template`。
 
-（[@jbouwh] - [#93792]）（[documentation](/integrations/mqtt)）
+（[@jbouwh] - [#93792]）（[documentation](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#93792]: https://github.com/home-assistant/core/pull/93792
@@ -830,7 +830,7 @@ Nextcloud 集成中先前已弃用的 YAML 配置已被移除。
 
 Nextcloud 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#93550]）（[documentation](/integrations/nextcloud)）
+（[@gjohansson-ST] - [#93550]）（[documentation](/home-assistant/integrations/nextcloud)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#93550]: https://github.com/home-assistant/core/pull/93550
@@ -843,7 +843,7 @@ Obihai 集成中先前已弃用的 YAML 配置已被移除。
 
 Obihai 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#93549]）（[documentation](/integrations/obihai)）
+（[@gjohansson-ST] - [#93549]）（[documentation](/home-assistant/integrations/obihai)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#93549]: https://github.com/home-assistant/core/pull/93549
@@ -856,7 +856,7 @@ Obihai 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的
 
 如果您在例如自动化、脚本或模板中使用了这些实体，您将无法再使用它们。
 
-（[@bdraco] - [#92828]）（[documentation](/integrations/persistent_notification)）
+（[@bdraco] - [#92828]）（[documentation](/home-assistant/integrations/persistent_notification)）
 
 [@bdraco]: https://github.com/bdraco
 [#92828]: https://github.com/home-assistant/core/pull/92828
@@ -865,7 +865,7 @@ Obihai 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的
 
 `persistent_notification.mark_read` 服务已被移除。
 
-（[@bdraco] - [#94122]）（[documentation](/integrations/persistent_notification)）
+（[@bdraco] - [#94122]）（[documentation](/home-assistant/integrations/persistent_notification)）
 
 [@bdraco]: https://github.com/bdraco
 [#94122]: https://github.com/home-assistant/core/pull/94122
@@ -878,7 +878,7 @@ Rain Bird 集成中先前已弃用的 YAML 配置已被移除。
 
 Rain Bird 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#92599]）（[documentation](/integrations/rainbird)）
+（[@gjohansson-ST] - [#92599]）（[documentation](/home-assistant/integrations/rainbird)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#92599]: https://github.com/home-assistant/core/pull/92599
@@ -887,7 +887,7 @@ Rain Bird 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前
 
 Rainbird 先前已弃用的 `rainbird.rain_delay` 服务已被移除。请更新任何依赖此服务的自动化或脚本。
 
-（[@gjohansson-ST] - [#92601]）（[documentation](/integrations/rainbird)）
+（[@gjohansson-ST] - [#92601]）（[documentation](/home-assistant/integrations/rainbird)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#92601]: https://github.com/home-assistant/core/pull/92601
@@ -900,7 +900,7 @@ Home Assistant 仍在使用旧版的 Python pip 包解析器，该解析器已�
 
 提供所用库的上游项目在过去至少两年中已被多次通知；遗憾的是，没有任何回应。我们别无选择，只能禁用此集成。
 
-（[@frenck] - [#92124]）（[documentation](/integrations/smarty)）
+（[@frenck] - [#92124]）（[documentation](/home-assistant/integrations/smarty)）
 
 [@frenck]: https://github.com/frenck
 [#92124]: https://github.com/home-assistant/core/pull/92124
@@ -913,7 +913,7 @@ Samsung Smart TV 集成中先前已弃用的 YAML 配置已被移除。
 
 Samsung Smart TV 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@epenet] - [#93392]）（[documentation](/integrations/samsungtv)）
+（[@epenet] - [#93392]）（[documentation](/home-assistant/integrations/samsungtv)）
 
 [@epenet]: https://github.com/epenet
 [#93392]: https://github.com/home-assistant/core/pull/93392
@@ -924,7 +924,7 @@ Samsung Smart TV 现在通过 UI 进行配置。任何现有的 YAML 配置已�
 
 防拆和低电量状态地理区域属性已被移至各自专用的二进制传感器中。如果您在自动化、脚本或仪表盘中使用了这些属性，则需要更新它们以反映此变更。
 
-（[@austinmroczek] - [#73152]）（[documentation](/integrations/totalconnect)）
+（[@austinmroczek] - [#73152]）（[documentation](/home-assistant/integrations/totalconnect)）
 
 [@austinmroczek]: https://github.com/austinmroczek
 [#73152]: https://github.com/home-assistant/core/pull/73152
@@ -935,7 +935,7 @@ Samsung Smart TV 现在通过 UI 进行配置。任何现有的 YAML 配置已�
 
 先前已弃用的 Insteon 设备的 On Level 和 Ramp Rate 传感器实体，以及 ISY 变量传感器，已被移除。请改用专用的 `number` 和 `select` 实体。
 
-（[@shbatm] - [#92255]）（[documentation](/integrations/isy994)）
+（[@shbatm] - [#92255]）（[documentation](/home-assistant/integrations/isy994)）
 
 [@shbatm]: https://github.com/shbatm
 [#92255]: https://github.com/home-assistant/core/pull/92255
@@ -948,7 +948,7 @@ Vallox 集成中先前已弃用的 YAML 配置已被移除。
 
 Vallox 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@slovdahl] - [#91096]）（[documentation](/integrations/vallox)）
+（[@slovdahl] - [#91096]）（[documentation](/home-assistant/integrations/vallox)）
 
 [@slovdahl]: https://github.com/slovdahl
 [#91096]: https://github.com/home-assistant/core/pull/91096
@@ -961,7 +961,7 @@ Indicator CC 的 On/Off 属性不再被发现为实体。
 
 它们之前被发现为传感器实体，这在您想要更改这些值的情况下并不实用，而且您需要同时更改所有三个 On/Off 属性的值才能使其生效，而我们现有的发现模型并不支持这一点。
 
-（[@raman325] - [#90248]）（[documentation](/integrations/zwave_js)）
+（[@raman325] - [#90248]）（[documentation](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#90248]: https://github.com/home-assistant/core/pull/90248
@@ -969,7 +969,7 @@ Indicator CC 的 On/Off 属性不再被发现为实体。
 ---
 
 对于具有 `Entry control` 通用设备类的设备，`Door lock mode` 配置参数不再被创建为 `sensor` 实体，而是将被创建为 `select` 实体。
-([@raman325] - [#92223]) ([documentation](/integrations/zwave_js))
+([@raman325] - [#92223]) ([documentation](/home-assistant/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#92223]: https://github.com/home-assistant/core/pull/92223
@@ -978,7 +978,7 @@ Indicator CC 的 On/Off 属性不再被发现为实体。
 
 Nice IBT4ZWAVE 模块之前被发现为灯，但现在被发现为窗帘。灯实体会永久不可用，可以安全地删除。
 
-([@raman325] - [#93946]) ([documentation](/integrations/zwave_js))
+([@raman325] - [#93946]) ([documentation](/home-assistant/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#93946]: https://github.com/home-assistant/core/pull/93946
@@ -987,7 +987,7 @@ Nice IBT4ZWAVE 模块之前被发现为灯，但现在被发现为窗帘。灯�
 
 如果您已有 zwave_js 窗帘实体，并且您的设备支持 Window Covering CC，您可能会看到新创建的窗帘实体。旧的窗帘实体可以安全删除，但所有自定义设置必须重新应用到新实体上。
 
-([@raman325] - [#93314]) ([documentation](/integrations/zwave_js))
+([@raman325] - [#93314]) ([documentation](/home-assistant/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#93314]: https://github.com/home-assistant/core/pull/93314
@@ -1012,4 +1012,4 @@ Nice IBT4ZWAVE 模块之前被发现为灯，但现在被发现为窗帘。灯�
 
 ## 所有变更
 
-当然，本次发布还有更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2023.6 完整更新日志](/changelogs/core-2023.6)
+当然，本次发布还有更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2023.6 完整更新日志](/home-assistant/changelogs/core-2023.6)

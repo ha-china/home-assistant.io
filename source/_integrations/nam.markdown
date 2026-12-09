@@ -216,7 +216,7 @@ Home Assistant 无法访问设备。设备可能已断电、存在 Wi-Fi 问题�
 1. 检查设备是否已通电并连接到您的网络。
 2. 如果设备的 IP 地址发生了变化，请选择该集成条目的 **Reconfigure（重新配置）** 选项并输入新的主机地址。请输入同一设备的地址。Home Assistant 会拒绝其他 Nettigo Air Monitor 设备的地址。
 3. 等待下一次数据更新。集成每 4 分钟自动重试一次，当设备响应时，实体会重新变为可用。
-4. 如果问题仍然存在，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，下载 {% term diagnostics %} 诊断数据，并将两者一并包含在您的问题报告中。
+4. 如果问题仍然存在，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，下载 {% term diagnostics %} 诊断数据，并将两者一并包含在您的问题报告中。
 
 {% enddetails %}
 

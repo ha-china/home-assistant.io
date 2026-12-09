@@ -314,7 +314,7 @@ Habitica 对第三方应用程序实施每分钟 30 个请求的速率限制，�
 
 Habitica 集成依赖有效的互联网连接来与 **Habitica** 通信。如果遇到问题，请验证您的网络连接是否稳定。此外，Habitica 服务本身可能会出现停机，无论是意外的还是由于计划内的维护。在这充满不确定性和挑战的艰难时刻，当命运考验您的决心时，请从社区维护的 Habitica wiki 上的 [Habitica Outage Instructions](https://habitica.fandom.com/wiki/Outage_Instructions) 寻求指引——这是曾经历过此类考验的冒险者们分享的智慧。
 
-无论如何，在报告问题时，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志记录（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志记录（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 移除集成
 

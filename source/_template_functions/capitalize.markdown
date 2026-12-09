@@ -48,7 +48,7 @@ value:
 ## 须知
 
 - 只有最开头的第一个字符会转换为大写。字符串的其余部分始终转换为小写，即使之前包含大写字母。
-- 多词的值会变成句首大写，而不是标题大写。当你希望每个单词都大写时，请使用 [`title`](/template-functions/title/)。
+- 多词的值会变成句首大写，而不是标题大写。当你希望每个单词都大写时，请使用 [`title`](/home-assistant/template-functions/title/)。
 
 {% include template_functions/try_it.md %}
 

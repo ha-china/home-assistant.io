@@ -9,7 +9,7 @@ related_triggers:
   - sun.elevation_changed
 ---
 
-**太阳正午**（Solar noon）触发器在太阳到达当天天空中的最高点时触发。这是日出与日落之间的天文中点，很少恰好落在时钟上的 12:00。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)计算出确切时间。
+**太阳正午**（Solar noon）触发器在太阳到达当天天空中的最高点时触发。这是日出与日落之间的天文中点，很少恰好落在时钟上的 12:00。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)计算出确切时间。
 
 当太阳最强时，可以用它来执行操作：在正午强光下关闭百叶窗，在太阳能发电峰值时运行高负载设备，或查看朝南的房间。
 
@@ -74,7 +74,7 @@ offset:
 
 - 此触发器不使用目标。它适用于您所配置家庭位置的太阳。
 - 太阳正午是太阳穿过子午线的时刻，而不是时钟上的 12:00。时钟时间在一年中会有漂移，并取决于您在所在时区内的经度。
-- 要在相反的时刻（太阳最低时）执行操作，请使用 [Solar midnight](/triggers/sun.solar_midnight/)。
+- 要在相反的时刻（太阳最低时）执行操作，请使用 [Solar midnight](/home-assistant/triggers/sun.solar_midnight/)。
 
 {% include triggers/try_it.md %}
 

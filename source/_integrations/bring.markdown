@@ -25,7 +25,7 @@ related:
 
 - **自动通知**：当你的清单中添加了必需品，或物品数量达到设定值时，在手机上接收提醒。
 - **基于事件的清单更新**：当家用电器耗材不足（例如洗碗机盐）或需要例行维护（例如洗衣机的筒清洁剂）时，自动将物品添加到购物清单。
-- **语音控制**：使用 Home Assistant 的语音助手 [Assist](/voice_control/) 将物品添加到你的 **Bring!** 购物清单。
+- **语音控制**：使用 Home Assistant 的语音助手 [Assist](/home-assistant/voice_control/) 将物品添加到你的 **Bring!** 购物清单。
 - **地理围栏**：当你靠近特定商店且需要取物品时，根据你的位置接收提醒。
 
 ## 先决条件
@@ -119,7 +119,7 @@ description: "Get notified when it's time to go grocery shopping. A notification
 
 ## 数据更新  
 
-此集成通过每 90 秒 {% term polling %} **Bring!** 服务，或在 Home Assistant 中执行操作（例如添加物品）后立即同步你的清单。如果你希望降低更新频率，也可以定义 **自定义轮询间隔**——有关详细信息，请参阅 [定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
+此集成通过每 90 秒 {% term polling %} **Bring!** 服务，或在 Home Assistant 中执行操作（例如添加物品）后立即同步你的清单。如果你希望降低更新频率，也可以定义 **自定义轮询间隔**——有关详细信息，请参阅 [定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。
 
 ## 已知限制
 
@@ -132,7 +132,7 @@ description: "Get notified when it's time to go grocery shopping. A notification
 
 - 已知 **502 - Bad Gateway** 错误（`aiohttp.client_exceptions.ClientResponseError: 502, message='Bad Gateway'`）偶尔会发生（每天 1–2 次），但通常是暂时的。集成会在 90 秒后自动重试，因此无需采取任何操作。
 
-无论如何，在报告问题时，请启用 [调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现后立即再次停止调试日志记录（*调试日志文件将自动开始下载*）。此外，如果仍然可行，也请下载 [诊断](/integrations/diagnostics) 数据。如果你已收集调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用 [调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现后立即再次停止调试日志记录（*调试日志文件将自动开始下载*）。此外，如果仍然可行，也请下载 [诊断](/home-assistant/integrations/diagnostics) 数据。如果你已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 移除集成
 

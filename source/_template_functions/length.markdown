@@ -18,7 +18,7 @@ related_functions:
 
 `length` 过滤器返回集合中的项数。对于列表，它返回元素的数量。对于字符串，它返回字符的数量。对于字典，它返回键的数量。它也可以通过别名 `count` 使用。
 
-这是处理{% term entity %}集合时最常用的过滤器之一。您会经常用它来统计有多少盏灯处于开启状态、有多少扇门是打开的、有多少个{% term sensors %}超过阈值，或者某个特定区域中有多少个{% term devices %}。它通常出现在过滤器链的末尾，位于 [`select`](/template-functions/select/)、[`selectattr`](/template-functions/selectattr/) 或 [`expand`](/template-functions/expand/) 之后。
+这是处理{% term entity %}集合时最常用的过滤器之一。您会经常用它来统计有多少盏灯处于开启状态、有多少扇门是打开的、有多少个{% term sensors %}超过阈值，或者某个特定区域中有多少个{% term devices %}。它通常出现在过滤器链的末尾，位于 [`select`](/home-assistant/template-functions/select/)、[`selectattr`](/home-assistant/template-functions/selectattr/) 或 [`expand`](/home-assistant/template-functions/expand/) 之后。
 
 {% include template_functions/usage.md %}
 
@@ -60,7 +60,7 @@ output: "3"
 
 ## 注意事项
 
-- 无法直接对生成器进行计数。请先在 [`select`](/template-functions/select/)、[`map`](/template-functions/map/) 或 [`selectattr`](/template-functions/selectattr/) 之后添加 [`| list`](/template-functions/list/)。
+- 无法直接对生成器进行计数。请先在 [`select`](/home-assistant/template-functions/select/)、[`map`](/home-assistant/template-functions/map/) 或 [`selectattr`](/home-assistant/template-functions/selectattr/) 之后添加 [`| list`](/home-assistant/template-functions/list/)。
 - 对于字符串，它统计的是字符数，而不是单词数或字节数。
 
 {% include template_functions/try_it.md %}

@@ -62,7 +62,7 @@ brightness:
 ## 了解更多
 
 - 此动作仅更新跟踪状态。它不会向灯光发送信号，因此灯光保持原样。
-- 亮度范围为 0 到 255，其中 255 为全亮度。若还要纠正灯光的开或关状态，请使用 [Set light power tracked state](/actions/bond.set_light_power_tracked_state/)。
+- 亮度范围为 0 到 255，其中 255 为全亮度。若还要纠正灯光的开或关状态，请使用 [Set light power tracked state](/home-assistant/actions/bond.set_light_power_tracked_state/)。
 
 {% include actions/try_it.md %}
 

@@ -7,7 +7,7 @@ related_actions:
   - teslemetry.dispatch_battery_power
 ---
 
-**Teslemetry: Resume battery operation**（恢复电池运行）动作会在[电池电力调度](/actions/teslemetry.dispatch_battery_power/)的持续时间结束之前将其结束，并让 Powerwall 恢复正常运行。如果能源站点已[配对用于本地控制](/integrations/teslemetry/#local-powerwall-control)，则会首先通过本地网络直接发送到您的 Powerwall，当无法连接到您的 Powerwall 时再通过 Teslemetry 发送。否则，将通过 Teslemetry 发送。
+**Teslemetry: Resume battery operation**（恢复电池运行）动作会在[电池电力调度](/home-assistant/actions/teslemetry.dispatch_battery_power/)的持续时间结束之前将其结束，并让 Powerwall 恢复正常运行。如果能源站点已[配对用于本地控制](/home-assistant/integrations/teslemetry/#local-powerwall-control)，则会首先通过本地网络直接发送到您的 Powerwall，当无法连接到您的 Powerwall 时再通过 Teslemetry 发送。否则，将通过 Teslemetry 发送。
 
 当调度的原因消失时（例如需求响应事件提前结束），可以使用它立即将控制权交还给您的 Powerwall。
 

@@ -15,7 +15,7 @@ CarPlay 支持让 Home Assistant 用户可以轻松访问他们的设备和区�
 
 <lite-youtube videoid="u__oD7OhdJI" videotitle="Carplay is here!"></lite-youtube>
 
-<img src="/images/blog/2024-01-ios-carplay/dxspark.png" style="border:none; box-shadow: none; float: right;" height="50"> 非常感谢 DXspark 帮助我们奠定了 CarPlay 的基础并启动了这个项目。
+<img src="/home-assistant/images/blog/2024-01-ios-carplay/dxspark.png" style="border:none; box-shadow: none; float: right;" height="50"> 非常感谢 DXspark 帮助我们奠定了 CarPlay 的基础并启动了这个项目。
 
 <!--more-->
 
@@ -37,8 +37,8 @@ CarPlay 支持让 Home Assistant 用户可以轻松访问他们的设备和区�
 
 如果你还没有创建过动作，CarPlay 应用可以向你的手机发送通知，引导你开始使用。
 
-![创建你的第一个 CarPlay 动作](/images/blog/2024-01-ios-carplay/firstaction.png)
-![CarPlay 动作](/images/blog/2024-01-ios-carplay/actions.png)
+![创建你的第一个 CarPlay 动作](/home-assistant/images/blog/2024-01-ios-carplay/firstaction.png)
+![CarPlay 动作](/home-assistant/images/blog/2024-01-ios-carplay/actions.png)
 
 ## 控件
 
@@ -57,13 +57,13 @@ CarPlay 支持让 Home Assistant 用户可以轻松访问他们的设备和区�
 对于这些域，你可以切换灯和开关、激活按钮、脚本和场景动作，当然还可以切换你的车库门或大门。
 
 
-![创建你的第一个 CarPlay 动作](/images/blog/2024-01-ios-carplay/controls.png)
+![创建你的第一个 CarPlay 动作](/home-assistant/images/blog/2024-01-ios-carplay/controls.png)
 
 ## 区域
 
 区域标签页允许你根据设备所在区域查找设备和实体。快速滚动浏览某个区域，即可查看当前状态并切换设备。
 
-![CarPlay 区域](/images/blog/2024-01-ios-carplay/areas.png)
+![CarPlay 区域](/home-assistant/images/blog/2024-01-ios-carplay/areas.png)
 
 ## 服务器
 
@@ -71,7 +71,7 @@ CarPlay 支持让 Home Assistant 用户可以轻松访问他们的设备和区�
 
 此功能建立在 Home Assistant iOS 应用多年来一直支持的多服务器功能之上。
 
-![CarPlay 服务器](/images/blog/2024-01-ios-carplay/servers.png)
+![CarPlay 服务器](/home-assistant/images/blog/2024-01-ios-carplay/servers.png)
 
 希望你会喜欢在 CarPlay 上使用 Home Assistant。请告诉我们你还希望在 CarPlay 上看到哪些功能！
 

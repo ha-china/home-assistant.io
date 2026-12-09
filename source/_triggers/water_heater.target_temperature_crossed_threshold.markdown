@@ -8,7 +8,7 @@ related_triggers:
   - water_heater.operation_mode_changed
 ---
 
-当热水器（water heater）{% term entity %}的目标温度越过阈值时，**热水器目标温度越过阈值**触发器会被触发。与[热水器目标温度已更改](/triggers/water_heater.target_temperature_changed/)（它会对任何匹配的落点值作出反应）不同，此触发器仅在设定值越过阈值（进入、离开、高于或低于阈值）的那一刻作出反应。
+当热水器（water heater）{% term entity %}的目标温度越过阈值时，**热水器目标温度越过阈值**触发器会被触发。与[热水器目标温度已更改](/home-assistant/triggers/water_heater.target_temperature_changed/)（它会对任何匹配的落点值作出反应）不同，此触发器仅在设定值越过阈值（进入、离开、高于或低于阈值）的那一刻作出反应。
 
 当您想对"越过"这一动作本身作出反应时可以使用它，例如当目标温度升高超过某个点时打开循环泵。
 
@@ -40,7 +40,7 @@ Threshold type:
     - **在范围内**（含）：当设定值越过进入该范围时触发。设定值等于任一边界时视为在范围内。
     - **在范围外**（不含）：当设定值越过离开该范围时触发。设定值等于任一边界时仍视为在范围内。
 
-    您可以使用固定数字，或选择一个温度传感器、温度数字实体或[数字辅助元素](/integrations/input_number/)作为阈值。
+    您可以使用固定数字，或选择一个温度传感器、温度数字实体或[数字辅助元素](/home-assistant/integrations/input_number/)作为阈值。
 Unit:
   description: 用于阈值比较的温度单位。接受 `°C` 或 `°F`。使用数字阈值时必填（使用实体引用时不需要）。默认为 `°C`。
 Trigger when:
@@ -118,7 +118,7 @@ behavior:
   default: each
 for:
   description: >
-    设定值必须超出阈值多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:10:00` 表示等待 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    设定值必须超出阈值多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:10:00` 表示等待 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -133,7 +133,7 @@ for:
 - 目标热水器实体必须公开目标温度属性。
 - 此触发器监控的是目标温度设定值，而不是当前测量的水温。
 - 它仅在设定值越过阈值边界时触发。当设定值保持在阈值之外时，它不会持续触发。
-- 要对落在范围之上、之下、之内或之外的任何设定值变化作出反应，请使用[热水器目标温度已更改](/triggers/water_heater.target_temperature_changed/)。
+- 要对落在范围之上、之下、之内或之外的任何设定值变化作出反应，请使用[热水器目标温度已更改](/home-assistant/triggers/water_heater.target_temperature_changed/)。
 - 当您使用实体作为阈值时，Home Assistant 会在越过发生时使用该实体的当前值。
 
 {% include triggers/try_it.md %}

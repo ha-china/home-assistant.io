@@ -26,11 +26,11 @@ ha_domain: fujitsu_fglair
 
 此集成支持以下功能（如果设备支持）：
 
-- [`set_hvac_mode`](/integrations/climate/#action-set-hvac-mode)
-- [`target temperature`](/integrations/climate/#action-set-temperature)
-- [`turn on/off`](/integrations/climate/#action-turn-on)
-- [`fan mode`](/integrations/climate/#action-set-fan-mode)
-- [`swing mode`](/integrations/climate/#action-set-swing-mode)
+- [`set_hvac_mode`](/home-assistant/integrations/climate/#action-set-hvac-mode)
+- [`target temperature`](/home-assistant/integrations/climate/#action-set-temperature)
+- [`turn on/off`](/home-assistant/integrations/climate/#action-turn-on)
+- [`fan mode`](/home-assistant/integrations/climate/#action-set-fan-mode)
+- [`swing mode`](/home-assistant/integrations/climate/#action-set-swing-mode)
 
 ## 室外温度
 

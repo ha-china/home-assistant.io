@@ -10,7 +10,7 @@ ha_domain: silla_prism
 
 此集成通过 MQTT 代理（broker）与 Prism 通信；充电桩本身充当 MQTT 客户端。在添加它之前，您需要：
 
-1. 在 Home Assistant 中设置好带有代理的 [MQTT 集成](/integrations/mqtt/)。
+1. 在 Home Assistant 中设置好带有代理的 [MQTT 集成](/home-assistant/integrations/mqtt/)。
 2. 在 Prism 上启用 MQTT，并指向同一个代理。在 **Silla** 应用中设备的 MQTT 设置里进行配置，并记下 **基础主题**（默认值为 `prism`）。
 
 基础主题可以在 Silla 应用中配置，因此不同安装之间可能有所不同。您在那里设置的值必须与 Home Assistant 使用的值一致。

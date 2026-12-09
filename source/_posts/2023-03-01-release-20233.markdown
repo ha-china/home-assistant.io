@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2023-03/social.png
 ---
-<a href='/integrations/#version/2023.3'><img src='/images/blog/2023-03/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.3'><img src='/home-assistant/images/blog/2023-03/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2023.3！🎉
 
@@ -60,7 +60,7 @@ Home Assistant Core 2023.3！🎉
 
 我们想出了一个解决方案，其灵感来自经典的 Windows XP 电脑关机界面。[@matthiasdebaat] 制作了 UX 设计，并由 [@piitaya] 加以实现，希望这能让这一切变得更好、更清晰。
 
-<img class="no-shadow" src='/images/blog/2023-03/restart-home-assistant.png' alt='Screenshot showing the new restart dialog of Home Assistant that provides a guidance on what action to take.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-03/restart-home-assistant.png' alt='Screenshot showing the new restart dialog of Home Assistant that provides a guidance on what action to take.'>
 
 很棒，对吧？🤩 全新的是所显示的第一项："快速重新加载"。快速重新加载会调用你系统中所有支持即时重新加载 YAML 配置的活跃集成 🚀。
 
@@ -76,7 +76,7 @@ Home Assistant Core 2023.3！🎉
 
 本次发布更新了 Assist，使其能够询问家中各种事物的状态。例如：
 
-<img class="no-shadow" src='/images/blog/2023-03/ask-assist-for-states.png' alt='Screenshot showing the assist conversation dialog demonstrating new intents to get the state of things in your home.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-03/ask-assist-for-states.png' alt='Screenshot showing the assist conversation dialog demonstrating new intents to get the state of things in your home.'>
 
 新增了针对三种类型问题的意图：
 
@@ -102,7 +102,7 @@ Home Assistant Core 2023.3！🎉
 
 实体信息对话框（也称为更多信息对话框）在本次发布中获得了一些不错的改进。
 
-<img class="no-shadow" src='/images/blog/2023-03/new-entity-dialog.png' alt='Screenshot showing the new entity information dialogs, highlighting the top bar changes.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-03/new-entity-dialog.png' alt='Screenshot showing the new entity information dialogs, highlighting the top bar changes.'>
 
 "信息"、"历史"、"设置"和"相关"标签页已被移除，这让对话框的外观更加简洁。右上角添加了设置和历史的图标来替代这些标签页。新的三点溢出菜单可以调出相关实体信息，并提供指向提供此实体的设备的设备仪表盘的直接链接。
 
@@ -115,7 +115,7 @@ Home Assistant Core 2023.3！🎉
 
 关于本次发布的更多信息对话框，还有更多可说的。[@matthiasdebaat] 和 [@piitaya] 一直在完善[在 2022 年 State of the Open Home 期间](https://www.youtube.com/live/D936T1Ze8-4?feature=share&t=5193)分享的设计。本次发布带来了对灯、开关和警报器实体对话框的首批全面改版。
 
-<img class="no-shadow" style="padding-right: 24px" src='/images/blog/2023-03/new-light-switch-more-info-dialog.png' alt='Screenshots showing the new entity more-info dialogs for a light, a switch and a switch with an assumed state.'>
+<img class="no-shadow" style="padding-right: 24px" src='/home-assistant/images/blog/2023-03/new-light-switch-more-info-dialog.png' alt='Screenshots showing the new entity more-info dialogs for a light, a switch and a switch with an assumed state.'>
 
 新的对话框美观而简洁。新的滑块和按钮在桌面端和移动端上的表现都极为出色。对于亮度滑块，你可以将其一直拖到底而不会关闭灯，从而可以将灯调暗到最低点。
 
@@ -129,14 +129,14 @@ Home Assistant Core 2023.3！🎉
 
 只需~~创建一个模板传感器~~直接在 UI 中修改即可！
 
-<img class="no-shadow" src='/images/blog/2023-03/entity-precision.png' alt='Screenshot showing you can now set the numerical
+<img class="no-shadow" src='/home-assistant/images/blog/2023-03/entity-precision.png' alt='Screenshot showing you can now set the numerical
 precision of a sensor entity value shown in the UI from the entity settings dialog.'>
 
 感谢 [@emontnemery] 构建了这一功能！
 
 这一功能还扩展到了集成：集成现在可以提供更精确的值，同时建议默认以较低的精度显示。这样，如果你不喜欢默认设置，就可以自行更改。
 
-在编写模板时，你也可以利用已配置的精度，因为 `states()` 函数已进行了扩展，可在这方面提供帮助。更多信息请参阅[模板文档中关于格式化传感器状态的内容](/docs/configuration/templating/#formatting-sensor-states)。
+在编写模板时，你也可以利用已配置的精度，因为 `states()` 函数已进行了扩展，可在这方面提供帮助。更多信息请参阅[模板文档中关于格式化传感器状态的内容](/home-assistant/docs/configuration/templating/#formatting-sensor-states)。
 
 [@emontnemery]: https://github.com/emontnemery
 
@@ -146,7 +146,7 @@ precision of a sensor entity value shown in the UI from the entity settings dial
 
 你现在可以快速找到并选择一个用于自动化的蓝图，或者从头开始创建一个。整体外观和体验更加现代，也更契合我们目前的设计风格。
 
-<img class="no-shadow" src='/images/blog/2023-03/new-automation-dialog.png' alt='Screenshot showing the improved createnew automation dialogs, which allows easily starting a new automation from a blueprint or from scratch.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-03/new-automation-dialog.png' alt='Screenshot showing the improved createnew automation dialogs, which allows easily starting a new automation from a blueprint or from scratch.'>
 
 你可能已经注意到，该对话框现在会显示作者信息。如果你创建蓝图，现在可以为你的蓝图添加[作者信息]，它将显示在此对话框中。
 
@@ -157,22 +157,22 @@ precision of a sensor entity value shown in the UI from the entity settings dial
 
 幕后有许多工作正在进行：为 Home Assistant 添加、扩展和改进 Thread 与 Matter 支持。
 
-几周前，我们发布了[一篇详细介绍我们当前进展的博客文章](/blog/2023/02/08/state-of-matter-and-thread/)。那篇博文中提到的一些功能将于今天正式推出。
+几周前，我们发布了[一篇详细介绍我们当前进展的博客文章](/home-assistant/blog/2023/02/08/state-of-matter-and-thread/)。那篇博文中提到的一些功能将于今天正式推出。
 
-最直观的变化是，[Thread 集成](/integrations/thread)现在会显示在你的设备与服务仪表盘中。Thread 卡片上的"配置"按钮将打开全新的 Thread 面板。
+最直观的变化是，[Thread 集成](/home-assistant/integrations/thread)现在会显示在你的设备与服务仪表盘中。Thread 卡片上的"配置"按钮将打开全新的 Thread 面板。
 
-<img class="no-shadow" src='/images/blog/2023-03/thread-panel.png' alt='Screenshot of the all new Thread panel, giving insight into your Thread network(s).'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-03/thread-panel.png' alt='Screenshot of the all new Thread panel, giving insight into your Thread network(s).'>
 
 Thread 面板让你可以查看自己的 Thread 网络，并提供添加 OpenThread 边界路由器的控件。更重要的是，右上角的三点菜单中新增了下载诊断信息的选项。随着 Thread 开发的持续推进，这将有助于发现、分类和修复问题。
 
 至于 Matter，它现在支持连接 Matter 网桥了！也就是说，你现在可以通过 Matter 连接例如你的 Hue 网桥！
 
 <p class='img'>
-<img src='/images/blog/2023-03/matter-bridges.png' alt='Screenshot showing the Home Assistant Matter integration card, with lots of devices and entities; brought in by Hue bridges.'></a>
+<img src='/home-assistant/images/blog/2023-03/matter-bridges.png' alt='Screenshot showing the Home Assistant Matter integration card, with lots of devices and entities; brought in by Hue bridges.'></a>
 两个通过 Matter 连接的 Philips Hue 网桥，而且速度飞快！
 </p>
 
-不过，如果你想连接你的 Hue 网桥，我们当然推荐使用专用的 [Hue 集成](/integrations/hue)，它能提供更加稳定、功能更丰富的解决方案。尽管如此，支持网桥连接仍是一个巨大的里程碑！
+不过，如果你想连接你的 Hue 网桥，我们当然推荐使用专用的 [Hue 集成](/home-assistant/integrations/hue)，它能提供更加稳定、功能更丰富的解决方案。尽管如此，支持网桥连接仍是一个巨大的里程碑！
 
 添加 Matter 设备的流程现在也更加合理了。只需在设备与服务页面添加新设备即可，就像你向 Home Assistant 添加任何其他设备或集成一样。哦！别忘了 [@ArturoGuerra]，他为 Matter 添加了对彩色灯的支持！谢谢！
 
@@ -602,14 +602,14 @@ Python 3.11 支持来了！🐍
 Home Assistant 拥有一个很棒的用户社区，大家都非常乐于
 互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是个绝佳的去处，
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是个绝佳的去处，
 别忘了加入我们精彩的 [论坛](https://community.home-assistant.io/)。
 
 发现了 bug 或问题？请在我们的 [问题追踪器](https://github.com/home-assistant/core/issues) 中报告，
-以便得到修复！或者，查看 [我们的帮助页面](/help) 获取指引，
+以便得到修复！或者，查看 [我们的帮助页面](/home-assistant/help) 获取指引，
 了解还有哪些地方可以寻求帮助。
 
-更喜欢电子邮件？[订阅我们的 Building the Open Home 新闻通讯](/newsletter)，
+更喜欢电子邮件？[订阅我们的 Building the Open Home 新闻通讯](/home-assistant/newsletter)，
 即可获取有关功能、社区动态以及构建开放之家（Open Home）的其他
 最新消息；直接送达您的收件箱。
 
@@ -636,7 +636,7 @@ Home Assistant 拥有一个很棒的用户社区，大家都非常乐于
 只有包含已暴露实体的区域本身才会被暴露。将来，
 这将可以通过前端进行自定义。
 
-（[@synesthesiam] - [#88274]）（[文档](/integrations/conversation)）
+（[@synesthesiam] - [#88274]）（[文档](/home-assistant/integrations/conversation)）
 
 [@synesthesiam]: https://github.com/synesthesiam
 [#88274]: https://github.com/home-assistant/core/pull/88274
@@ -648,7 +648,7 @@ Home Assistant 拥有一个很棒的用户社区，大家都非常乐于
 大气压力传感器设备触发器的一个 bug 已被修正。
 使用此类设备触发器的自动化将需要调整/重新配置。
 
-（[@epenet] - [#88320]）（[文档](/integrations/sensor)）
+（[@epenet] - [#88320]）（[文档](/home-assistant/integrations/sensor)）
 
 [@epenet]: https://github.com/epenet
 [#87377]: https://github.com/home-assistant/core/pull/88320
@@ -660,7 +660,7 @@ Home Assistant 拥有一个很棒的用户社区，大家都非常乐于
 当设备处于"仅辅助加热"模式时，辅助加热开关现在将显示为
 已启用，而不再仅在设备运行时才显示为已启用。
 
-（[@Lash-L] - [#86100]）（[文档](/integrations/ecobee)）
+（[@Lash-L] - [#86100]）（[文档](/home-assistant/integrations/ecobee)）
 
 [@Lash-L]: https://github.com/Lash-L
 [#86100]: https://github.com/home-assistant/core/pull/86100
@@ -676,7 +676,7 @@ Fibaro 现在通过 UI 进行配置，任何现有的 YAML 配置已在
 之前的版本中导入，现在可以安全地从
 您的 YAML 配置文件中将其移除。
 
-（[@rappenze] - [#87939]）（[文档](/integrations/fibaro)）
+（[@rappenze] - [#87939]）（[文档](/home-assistant/integrations/fibaro)）
 
 [@rappenze]: https://github.com/rappenze
 [#87939]: https://github.com/home-assistant/core/pull/87939
@@ -698,7 +698,7 @@ Fibaro 现在通过 UI 进行配置，任何现有的 YAML 配置已在
 如果您在自动化或脚本中使用了这些选择值，则需要
 调整它们以匹配此变更。
 
-（[@mletenay] - [#86901]）（[文档](/integrations/goodwe)）
+（[@mletenay] - [#86901]）（[文档](/home-assistant/integrations/goodwe)）
 
 [@mletenay]: https://github.com/mletenay
 [#86901]: https://github.com/home-assistant/core/pull/86901
@@ -720,7 +720,7 @@ HomeKit | 之前的 VOC µg/m3 | 新的 VOC µg/m3
 
 参考：[Sensirion_Gas_Sensors_SGP3x_TVOC_Concept.pdf](https://github.com/paulvha/svm30/blob/master/extras/Sensirion_Gas_Sensors_SGP3x_TVOC_Concept.pdf)
 
-（[@emanuelst] - [#87663]）（[文档](/integrations/homekit)）
+（[@emanuelst] - [#87663]）（[文档](/home-assistant/integrations/homekit)）
 
 [@emanuelst]: https://github.com/emanuelst
 [#87663]: https://github.com/home-assistant/core/pull/87663
@@ -736,7 +736,7 @@ HomeKit | 之前的 VOC µg/m3 | 新的 VOC µg/m3
 - 如果您运行自己的 Docker 容器或其他安装方式，
   则需要将您的 `python-matter-server` 实例更新到至少 `3.0.0`。
 
-（[@marcelveldt] - [#88607]）（[文档](/integrations/matter)）
+（[@marcelveldt] - [#88607]）（[文档](/home-assistant/integrations/matter)）
 
 [@marcelveldt]: https://github.com/marcelveldt
 [#88607]: https://github.com/home-assistant/core/pull/88607
@@ -765,7 +765,7 @@ HomeKit | 之前的 VOC µg/m3 | 新的 VOC µg/m3
 - 设置了 `unit_of_measurement`。
 - 设置了 `suggested_display_precision`。
 
-（[@jbouwh] - [#87004]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#87004]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#87004]: https://github.com/home-assistant/core/pull/87004
@@ -775,7 +775,7 @@ HomeKit | 之前的 VOC µg/m3 | 新的 VOC µg/m3
 
 P1 燃气消耗间隔传感器的测量单位已从 `m³` 更改为 `m³/h`。请前往开发者选项 --> 统计，查看在现有安装中处理此更改的选项。
 
-([@bouwew] - [#87449]) ([文档](/integrations/plugwise))
+([@bouwew] - [#87449]) ([文档](/home-assistant/integrations/plugwise))
 
 [@bouwew]: https://github.com/bouwew
 [#87449]: https://github.com/home-assistant/core/pull/87449
@@ -786,7 +786,7 @@ P1 燃气消耗间隔传感器的测量单位已从 `m³` 更改为 `m³/h`。�
 
 使用 Python 3.11 时，`profiler.memory` 服务不可用，原因是该服务所需的一个依赖项与之不兼容。当所使用的 `guppy3` 软件包提供 Python 3.11 兼容性后，该服务将会恢复。
 
-([@bdraco] - [#88136]) ([文档](/integrations/profiler))
+([@bdraco] - [#88136]) ([文档](/home-assistant/integrations/profiler))
 
 [@bdraco]: https://github.com/bdraco
 [#88136]: https://github.com/home-assistant/core/pull/88136
@@ -797,7 +797,7 @@ P1 燃气消耗间隔传感器的测量单位已从 `m³` 更改为 `m³/h`。�
 
 使用 `optimistic: false` 但既未配置 `value_template` 也未配置 `position_template` 的模板窗帘，之前仍会以乐观方式更新状态。该集成现在会遵循值为 false 的 optimistic 设置。如果您想保留之前的行为，必须将 `optimistic` 的值设置为 `true`，或者移除 optimistic 声明。
 
-([@ylemoigne] - [#87925]) ([文档](/integrations/template))
+([@ylemoigne] - [#87925]) ([文档](/home-assistant/integrations/template))
 
 [@ylemoigne]: https://github.com/ylemoigne
 [#87925]: https://github.com/home-assistant/core/pull/87925
@@ -808,7 +808,7 @@ P1 燃气消耗间隔传感器的测量单位已从 `m³` 更改为 `m³/h`。�
 
 测量单位之前被错误地设置为 `mm`，而 API 返回的是 `mm/h`。现在，测量单位和设备类别均已更正。
 
-([@gjohansson-ST] - [#87308]) ([文档](/integrations/trafikverket_weatherstation))
+([@gjohansson-ST] - [#87308]) ([文档](/home-assistant/integrations/trafikverket_weatherstation))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#87308]: https://github.com/home-assistant/core/pull/87308
@@ -821,7 +821,7 @@ P1 燃气消耗间隔传感器的测量单位已从 `m³` 更改为 `m³/h`。�
 
 之前，集成会自动将标签转换为小写，但在 Todoist 中，像 `Test` 和 `test` 这样的标签被视为不同的标签。因此，在您的配置中，标签现在将区分大小写。
 
-([@boralyl] - [#87904]) ([文档](/integrations/todoist))
+([@boralyl] - [#87904]) ([文档](/home-assistant/integrations/todoist))
 
 [@boralyl]: https://github.com/boralyl
 [#87904]: https://github.com/home-assistant/core/pull/87904
@@ -832,7 +832,7 @@ P1 燃气消耗间隔传感器的测量单位已从 `m³` 更改为 `m³/h`。�
 
 `event_id` 和 `event_score` 状态属性现在已排除在数据库记录之外。它们仍可用于自动化和脚本中。
 
-([@bdraco] - [#88387]) ([文档](/integrations/unifiprotect))
+([@bdraco] - [#88387]) ([文档](/home-assistant/integrations/unifiprotect))
 
 [@bdraco]: https://github.com/bdraco
 [#88387]: https://github.com/home-assistant/core/pull/88387
@@ -843,7 +843,7 @@ P1 燃气消耗间隔传感器的测量单位已从 `m³` 更改为 `m³/h`。�
 
 移除该传感器的原因是：如果同时检测到多个物体（这在包裹检测中非常常见），Home Assistant 将无法针对第二个检测到的物体进行自动化。该传感器已从单一的"检测到的物体"传感器拆分为针对每种检测类型的多个二进制传感器。
 
-([@bdraco] - [#85656]) ([文档](/integrations/unifiprotect))
+([@bdraco] - [#85656]) ([文档](/home-assistant/integrations/unifiprotect))
 
 [@bdraco]: https://github.com/bdraco
 [#85656]: https://github.com/home-assistant/core/pull/85656
@@ -854,7 +854,7 @@ P1 燃气消耗间隔传感器的测量单位已从 `m³` 更改为 `m³/h`。�
 
 Wiffi 的照度单位 `lux` 已调整为 Home Assistant 使用的标准单位 `lx`。
 
-([@mampfes] - [#87377]) ([文档](/integrations/wiffi))
+([@mampfes] - [#87377]) ([文档](/home-assistant/integrations/wiffi))
 
 [@mampfes]: https://github.com/mampfes
 [#87377]: https://github.com/home-assistant/core/pull/87377
@@ -870,7 +870,7 @@ Wiffi 的照度单位 `lux` 已调整为 Home Assistant 使用的标准单位 `l
 - 如果您使用 `Z-Wave JS UI` Docker 容器，则至少需要 `8.8.6` 版本。
 - 如果您运行自己的 Docker 容器或采用其他安装方式，则需要将您的 `zwave-js-server` 实例更新到至少 `1.26.0`。
 
-([@raman325] - [#88520]) ([文档](/integrations/zwave_js))
+([@raman325] - [#88520]) ([文档](/home-assistant/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#88520]: https://github.com/home-assistant/core/pull/88520
@@ -892,4 +892,4 @@ Wiffi 的照度单位 `lux` 已调整为 Home Assistant 使用的标准单位 `l
 
 ## 所有更改
 
-当然，此版本中还有更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2023.3 完整更新日志](/changelogs/core-2023.3)
+当然，此版本中还有更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2023.3 完整更新日志](/home-assistant/changelogs/core-2023.3)

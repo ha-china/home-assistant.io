@@ -12,13 +12,13 @@ related:
     title: 仪表盘卡片
 ---
 
-计时器列表卡片显示[计时器列表](/integrations/timer_list/) {% term entity %} 的计时器。每个计时器显示其剩余时间（实时倒计时）和一个进度条。您可以从该卡片启动新的计时器，也可以暂停活动中的计时器、恢复已暂停的计时器、为活动或已暂停的计时器增加时间，以及取消计时器。
+计时器列表卡片显示[计时器列表](/home-assistant/integrations/timer_list/) {% term entity %} 的计时器。每个计时器显示其剩余时间（实时倒计时）和一个进度条。您可以从该卡片启动新的计时器，也可以暂停活动中的计时器、恢复已暂停的计时器、为活动或已暂停的计时器增加时间，以及取消计时器。
 
 计时器列表由另一个 {% term integration %} 提供。如果您没有任何计时器列表实体，该卡片将没有内容可显示。
 
 ## 将计时器列表卡片添加到仪表盘
 
-1. [使用 **Add card** 按钮添加卡片](/dashboards/cards/#adding-cards-to-your-dashboard)。
+1. [使用 **Add card** 按钮添加卡片](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)。
    - 在 **By card** 对话框中，选择 **Timer list** 卡片。
 2. 在 **Entity** 下拉菜单中，选择您要显示的计时器列表。
 3. 可选：输入 **Title** 并选择一个 **Theme**。
@@ -41,7 +41,7 @@ related:
 
 ### 计时器列表对话框
 
-当您在仪表盘的其他位置（例如[实体卡片](/dashboards/entities/)中）选择一个计时器列表实体时，其对话框会显示相同的计时器列表。在该对话框中，**Add timer** 按钮位于列表底部。
+当您在仪表盘的其他位置（例如[实体卡片](/home-assistant/dashboards/entities/)中）选择一个计时器列表实体时，其对话框会显示相同的计时器列表。在该对话框中，**Add timer** 按钮位于列表底部。
 
 ## YAML 配置
 
@@ -64,7 +64,7 @@ title:
   type: string
 theme:
   required: false
-  description: 使用任何已加载的主题来覆盖此卡片当前使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题来覆盖此卡片当前使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 hide_create:
   required: false

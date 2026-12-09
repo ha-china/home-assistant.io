@@ -58,7 +58,7 @@ behavior:
   default: any
 for:
   description: >
-    温控器必须持续加热多长时间后条件才会通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有接受的格式列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    温控器必须持续加热多长时间后条件才会通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有接受的格式列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -70,9 +70,9 @@ for:
 
 ## 须知
 
-- 如果温控器已达到目标温度并处于空闲状态，它可能设置为制热模式但并未主动加热。如果你只关心模式设置，请使用[温控器 HVAC 模式](/conditions/climate.is_hvac_mode/)。
+- 如果温控器已达到目标温度并处于空闲状态，它可能设置为制热模式但并未主动加热。如果你只关心模式设置，请使用[温控器 HVAC 模式](/home-assistant/conditions/climate.is_hvac_mode/)。
 {% include conditions/unavailable_targets.md entities="thermostats" %}
-- 此条件检查温控器的当前动作，而不是其模式。要检查温控器是否只是处于开启状态（任意活动模式）或关闭状态，请使用[温控器已开启](/conditions/climate.is_on/)或[温控器已关闭](/conditions/climate.is_off/)。
+- 此条件检查温控器的当前动作，而不是其模式。要检查温控器是否只是处于开启状态（任意活动模式）或关闭状态，请使用[温控器已开启](/home-assistant/conditions/climate.is_on/)或[温控器已关闭](/home-assistant/conditions/climate.is_off/)。
 
 {% include conditions/try_it.md %}
 

@@ -9,7 +9,7 @@ related_conditions:
   - sun.elevation
 ---
 
-**黄金时刻**（It is golden hour）条件在黄金时刻期间通过，即日出和日落前后太阳位置较低、光线温暖柔和的时段。黄金时刻是太阳高度角介于地平线下 4° 到地平线上 6° 之间的时段。您可以匹配任意黄金时刻，也可以仅限定为早晨或傍晚。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)进行计算。
+**黄金时刻**（It is golden hour）条件在黄金时刻期间通过，即日出和日落前后太阳位置较低、光线温暖柔和的时段。黄金时刻是太阳高度角介于地平线下 4° 到地平线上 6° 之间的时段。您可以匹配任意黄金时刻，也可以仅限定为早晨或傍晚。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)进行计算。
 
 您可以用它来只在温暖低角度的光线持续期间运行自动化，例如设置温馨的场景、将灯光调暗以配合室外氛围，或因低角度阳光而放下百叶窗。
 
@@ -68,8 +68,8 @@ period:
 ## 了解更多
 
 - 此条件不使用目标。它会检查您所配置家庭位置处的太阳状态。
-- 黄金时刻是太阳高度角介于 -4° 和 6° 之间的时段。若要测试太阳高度角略低于此范围（介于 -6° 和 -4° 之间），请使用[蓝色时刻](/conditions/sun.is_blue_hour/)。
-- 早晨的黄金时刻发生在太阳升起时，傍晚的黄金时刻发生在太阳下落时。若要单独区分两者，请使用[太阳正在升起](/conditions/sun.is_ascending/)和[太阳正在下落](/conditions/sun.is_descending/)。
+- 黄金时刻是太阳高度角介于 -4° 和 6° 之间的时段。若要测试太阳高度角略低于此范围（介于 -6° 和 -4° 之间），请使用[蓝色时刻](/home-assistant/conditions/sun.is_blue_hour/)。
+- 早晨的黄金时刻发生在太阳升起时，傍晚的黄金时刻发生在太阳下落时。若要单独区分两者，请使用[太阳正在升起](/home-assistant/conditions/sun.is_ascending/)和[太阳正在下落](/home-assistant/conditions/sun.is_descending/)。
 - 黄金时刻的长度随年份和纬度变化。在极地附近，它可能持续更久，或在某些日子不会出现，此时条件不会通过。
 
 {% include conditions/try_it.md %}

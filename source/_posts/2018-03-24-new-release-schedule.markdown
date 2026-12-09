@@ -13,7 +13,7 @@ og_image: /images/blog/2018-03-release-schedule/social.png
 
 <p class='img'>
 <img
-    src='/images/blog/2018-03-release-schedule/release-schedule-diagram.png'
+    src='/home-assistant/images/blog/2018-03-release-schedule/release-schedule-diagram.png'
     alt='Diagram showing the updates release cycle containing a week extra time before release.'
 >
 新发布计划的示意图
@@ -27,4 +27,4 @@ og_image: /images/blog/2018-03-release-schedule/social.png
 
 测试版的文档可以在 [https://rc.home-assistant.io/](https://rc.home-assistant.io/) 找到。
 
-如果你发现预发布版本的代码或文档有问题，请在[合适的地方](/help/#bugs-feature-requests-and-alike)提交 issue，或者更好的做法是，提交一个 pull request 来修复它。
+如果你发现预发布版本的代码或文档有问题，请在[合适的地方](/home-assistant/help/#bugs-feature-requests-and-alike)提交 issue，或者更好的做法是，提交一个 pull request 来修复它。

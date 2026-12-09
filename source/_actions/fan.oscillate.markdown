@@ -61,7 +61,7 @@ oscillating:
 
 - 此动作仅适用于支持摆动的风扇。
 - 它只更改摆动设置，本身不会开启或关闭风扇。
-- 要启动风扇并设置其他选项，请使用[开启风扇](/actions/fan.turn_on/)。
+- 要启动风扇并设置其他选项，请使用[开启风扇](/home-assistant/actions/fan.turn_on/)。
 
 {% include actions/try_it.md %}
 

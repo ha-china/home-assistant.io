@@ -70,7 +70,7 @@ behavior:
   default: any
 for:
   description: >
-    条件通过前热水器必须保持开启的时长。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示等待 5 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    条件通过前热水器必须保持开启的时长。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示等待 5 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -84,7 +84,7 @@ for:
 
 - 此条件检查热水器是否处于开启状态，无论它使用哪种运行模式。
 {% include conditions/unavailable_targets.md entities="water heaters" %}
-- 要在热水器开启时做出反应，而不是检查其当前状态，请使用[热水器已开启](/triggers/water_heater.turned_on/)触发器。
+- 要在热水器开启时做出反应，而不是检查其当前状态，请使用[热水器已开启](/home-assistant/triggers/water_heater.turned_on/)触发器。
 
 {% include conditions/try_it.md %}
 

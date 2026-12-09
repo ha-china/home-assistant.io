@@ -23,7 +23,7 @@ related:
 - _人员_ 用于在场检测。人员可以被追踪、显示在地图上，并用于在有人到家或离开时做出反应的自动化中。
 - _用户_ 是一个登录账户。它是某人用来登录 Home Assistant、查看自己仪表盘的凭据，并且在拥有相应权限时可以管理系统。
 
-只有当同一个人需要两者时，二者才会关联。您可以通过为某位人员开启 **允许登录** 来将用户关联到该人员。然后您可以创建一个新的用户账户，或者[关联一个尚未与人员关联的现有用户账户](/integrations/person/#linking-an-existing-user-account-to-a-person)。这意味着您可以单独使用其中之一：
+只有当同一个人需要两者时，二者才会关联。您可以通过为某位人员开启 **允许登录** 来将用户关联到该人员。然后您可以创建一个新的用户账户，或者[关联一个尚未与人员关联的现有用户账户](/home-assistant/integrations/person/#linking-an-existing-user-account-to-a-person)。这意味着您可以单独使用其中之一：
 
 - _没有用户的人员_ 无法登录，但仍可被追踪在场状态、显示在地图上，并用于自动化中。这对于家庭成员（例如孩子）很有用：您可以追踪他们的手机，但他们不需要自己的登录账户。
 - _没有人员的用户_ 可以登录，但不会被追踪在场状态，也不会出现在地图上或基于在场的自动化中。这适用于不属于被追踪人员的登录账户，例如：
@@ -31,7 +31,7 @@ related:
   - 用于壁挂式平板电脑或信息亭的仅本地账户。
   - 不需要在场追踪的管理员或访客登录。
 
-要创建未与人员关联的用户，请从 **用户** 标签页而不是 **人员** 中添加。您以后仍然可以[将其关联到某位人员](/integrations/person/#linking-an-existing-user-account-to-a-person)。
+要创建未与人员关联的用户，请从 **用户** 标签页而不是 **人员** 中添加。您以后仍然可以[将其关联到某位人员](/home-assistant/integrations/person/#linking-an-existing-user-account-to-a-person)。
 
 开启了 **仅限本地访问** 的用户只能从您的本地网络登录和连接。这适用于每个此类用户，无论该用户是否与人员关联。从您的网络外部，该用户无法登录或使用 Home Assistant，无论是通过 Home Assistant Link 还是直接的远程访问。这包括手机上的 Home Assistant 应用。
 
@@ -44,7 +44,7 @@ related:
 - 更改用户名。
 - 更改其他用户的密码。
 
-所有者账户无法删除，并且始终是管理员。如果您丢失了所有者的密码，请参阅[丢失所有者密码](/docs/authentication/#lost-owner-password)。
+所有者账户无法删除，并且始终是管理员。如果您丢失了所有者的密码，请参阅[丢失所有者密码](/home-assistant/docs/authentication/#lost-owner-password)。
 
 用户账户有两种访问级别：
 
@@ -68,7 +68,7 @@ related:
 - **外观**：设置您的默认仪表盘并整理您的侧边栏。
 - **本地化**：设置您的语言、时区，以及日期、时间和数字的显示方式。
 - **此浏览器**（在伴侣应用中称为 **此移动应用**）：调整您当前使用设备的设置。
-- **安全**：管理您的登录方式，例如密码、多重身份验证和访问令牌。更多信息请参阅[身份验证](/docs/authentication/)。
+- **安全**：管理您的登录方式，例如密码、多重身份验证和访问令牌。更多信息请参阅[身份验证](/home-assistant/docs/authentication/)。
 
 在个人资料页面上，您还可以[更改您的名字和头像](#changing-your-name-and-picture)，以及退出登录 Home Assistant。
 
@@ -79,7 +79,7 @@ related:
 ### 前提条件
 
 - 要更改您的头像，您的用户必须与在 UI 中创建的人员关联。
-  - 如果没有，请让管理员将您的用户关联到某位人员。具体步骤请参阅[将现有用户账户关联到人员](/integrations/person/#linking-an-existing-user-account-to-a-person)。
+  - 如果没有，请让管理员将您的用户关联到某位人员。具体步骤请参阅[将现有用户账户关联到人员](/home-assistant/integrations/person/#linking-an-existing-user-account-to-a-person)。
 
 ### 更改您的名字和头像
 
@@ -124,7 +124,7 @@ related:
 
 ## 添加人员
 
-要添加新人员并可选择为其创建用户账户，请参阅[向 Home Assistant 添加人员](/integrations/person/#adding-a-person-to-home-assistant)。
+要添加新人员并可选择为其创建用户账户，请参阅[向 Home Assistant 添加人员](/home-assistant/integrations/person/#adding-a-person-to-home-assistant)。
 
 ## 更改其他人员的显示名称
 
@@ -160,9 +160,9 @@ related:
 
 要了解如何编辑密码或多重身份验证等身份验证设置，请参阅以下主题：
 
-- [身份验证](/docs/authentication/)
-- [多重身份验证](/docs/authentication/multi-factor-auth/)
-- [帮助，我被锁在外面了](/docs/locked_out/)
+- [身份验证](/home-assistant/docs/authentication/)
+- [多重身份验证](/home-assistant/docs/authentication/multi-factor-auth/)
+- [帮助，我被锁在外面了](/home-assistant/docs/locked_out/)
 
 ## 删除用户或人员
 

@@ -22,7 +22,7 @@ ha_domain: torque
 在 **Realtime Web Upload** 标题下：
 
 - 勾选 **Upload to web-server**。
-- 在 **Web-server URL** 中输入 `https://HOST/api/torque` 或 `https://@/HOST:PORT/api/torque`，其中 `HOST` 和 `PORT` 是您可从外部访问的 Home Assistant HTTP 主机。要使用 Bearer Token，必须启用 [SSL/TLS](/docs/ecosystem/certificates/)。
+- 在 **Web-server URL** 中输入 `https://HOST/api/torque` 或 `https://@/HOST:PORT/api/torque`，其中 `HOST` 和 `PORT` 是您可从外部访问的 Home Assistant HTTP 主机。要使用 Bearer Token，必须启用 [SSL/TLS](/home-assistant/docs/ecosystem/certificates/)。
 - 启用 **Send HTTPS: Bearer Token**（自 Torque Pro 1.12.46 起可用）
 - 将任意 Home Assistant 用户的长期访问令牌（Long-Lived Access Token）粘贴到 **Set Bearer Token** 字段中。
 - 在 **User Email Address** 中输入一个电子邮件地址（可以是任何您喜欢的非空字符串）。

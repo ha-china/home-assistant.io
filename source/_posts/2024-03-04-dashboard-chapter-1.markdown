@@ -36,7 +36,7 @@ Grace 是我们为一系列构建在 [Lovelace]（我们仪表盘的框架）之
 ## 三种布局的问题
 
 <p class='img'>
-    <img src='/images/blog/2024-03-dashboard-chapter-1/layout-types.png' alt='The three basic view layouts: Panel, Sidebar, and Masonry'>
+    <img src='/home-assistant/images/blog/2024-03-dashboard-chapter-1/layout-types.png' alt='The three basic view layouts: Panel, Sidebar, and Masonry'>
     三种基本视图布局：Panel、Sidebar 和 Masonry
 </p>
 
@@ -45,14 +45,14 @@ Grace 是我们为一系列构建在 [Lovelace]（我们仪表盘的框架）之
 虽然 Masonry 在创建紧凑、节省屏幕空间的仪表盘方面表现出色，但它排列卡片的逻辑对许多用户来说可能并不直观和可预测，这导致创建和自定义卡片布局时的用户体验令人沮丧。而且由于布局逻辑取决于每张卡片的高度，我们仪表盘中可用卡片的高度不一就成了双刃剑：哪怕高度只差 1 个像素，都可能让一张你以为会显示在最左列的卡片被挤到最右边。
 
 <p class='img'>
-    <img src='/images/dashboards/masonry.png' alt='Image showing how masonry arranges cards based on size.'>
+    <img src='/home-assistant/images/dashboards/masonry.png' alt='Image showing how masonry arranges cards based on size.'>
     Masonry 根据尺寸排列卡片。
 </p>
 
 更重要的是，与大多数其他智能家居应用不同，Home Assistant 以提供选择而自豪。就仪表盘视图布局而言，选择意味着仪表盘应该能够在对用户最方便的任何屏幕上显示——无论是手机、平板电脑、大显示器还是其他显示设备。虽然 Masonry 布局很擅长构建整齐的卡片墙，但正如其名字所暗示的，它是一堵不关心砖块如何砌放的卡片墙，因此用户记住的卡片位置肌肉记忆在每次仪表盘显示在另一个屏幕上时都会丢失。
 
 <p class='img'>
-    <img src='/images/blog/2024-03-dashboard-chapter-1/layout-masonry-problem.png' alt='Masonry does not care about where exactly cards are placed when the screen size changes.'>
+    <img src='/home-assistant/images/blog/2024-03-dashboard-chapter-1/layout-masonry-problem.png' alt='Masonry does not care about where exactly cards are placed when the screen size changes.'>
     当屏幕尺寸变化时，Masonry 并不关心卡片的确切位置。
 </p>
 
@@ -70,7 +70,7 @@ Grace 是我们为一系列构建在 [Lovelace]（我们仪表盘的框架）之
 
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/sections-case-studies.png" alt="Case studies of our users' dashboards"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-case-studies.png" alt="Case studies of our users' dashboards"/>
     用户仪表盘的案例研究
 </p>
 
@@ -79,7 +79,7 @@ Grace 是我们为一系列构建在 [Lovelace]（我们仪表盘的框架）之
 Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十张卡片，涵盖各种按钮、开关、图表、指示器等等。通过将卡片分组为"分区"，用户在寻找某张卡片时可以减少需要浏览的项目数量，因为他们可以先查找相关的分组标题，然后缩小范围在该分组中扫描信息。而且通过将分区中的卡片打包进网格卡片，分区内卡片的相对位置不会受到屏幕尺寸变化的影响，因此卡片的空间记忆得以保留，带来更快、更轻松的体验。
 
 <p class='img'>
-    <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/sections-section-example.png" alt="Example of a dashboard section"/>
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-section-example.png" alt="Example of a dashboard section"/>
     仪表盘分区示例
 </p>
 
@@ -92,34 +92,34 @@ Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十�
 {% endwarning %}
 
 <p class='img'>
-    <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/sections-create-new-view.png" alt="The Create New View configuration screen"/>
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-create-new-view.png" alt="The Create New View configuration screen"/>
     创建新视图的配置界面
 </p>
 
 要开始使用全新的 Sections 视图，请在你的仪表盘上创建一个新视图，并选择 **Sections（实验性）** 作为视图类型。我们目前还没有提供迁移现有仪表盘的选项。
 
 {% note %}
-如果你使用的是默认仪表盘，请阅读如何 <a href="/dashboards/#get-started-with-your-own-dashboard">创建新仪表盘</a>。
+如果你使用的是默认仪表盘，请阅读如何 <a href="/home-assistant/dashboards/#get-started-with-your-own-dashboard">创建新仪表盘</a>。
 {% endnote %}
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/sections-blank-sections-view.png" alt="A new dashboard view laid out in Sections"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-blank-sections-view.png" alt="A new dashboard view laid out in Sections"/>
     以 Sections 布局的新仪表盘视图
 </p>
 
 你将看到一个干净的新仪表盘视图，其中已经为你创建了一个分区。
 
 * 要添加新分区，请选择 **创建分区** 按钮。
-  <img height="56px" src="/images/blog/2024-03-dashboard-chapter-1/sections-add-section-button.png" alt="Add Section button"/>
+  <img height="56px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-section-button.png" alt="Add Section button"/>
 
-* 要编辑分区的名称，请选择分区右上角的 <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> **编辑** 按钮。（提示：你可以为分区添加任何描述性文字，包括表情符号！）当分区没有名称时，分区标题将被隐藏。
+* 要编辑分区的名称，请选择分区右上角的 <img height="28px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> **编辑** 按钮。（提示：你可以为分区添加任何描述性文字，包括表情符号！）当分区没有名称时，分区标题将被隐藏。
 
-* 要删除分区，请选择分区右上角的 <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-trash.png" alt="Delete icon"/> **删除** 按钮。系统会要求你确认删除。
+* 要删除分区，请选择分区右上角的 <img height="28px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-trash.png" alt="Delete icon"/> **删除** 按钮。系统会要求你确认删除。
 
 ### 填充内容
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/sections-example-dashboard.png" alt="A fully populated dashboard in Sections view layout"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-example-dashboard.png" alt="A fully populated dashboard in Sections view layout"/>
     以 Sections 视图布局的完整仪表盘
 </p>
 
@@ -133,20 +133,20 @@ Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十�
 
     * **按卡片类型**
         <p class='img'>
-            <img src="/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Card type dialog"/>按卡片类型添加卡片的对话框
+            <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Card type dialog"/>按卡片类型添加卡片的对话框
         </p>
 
         如果你很清楚想为某个实体使用什么卡片，可以在此界面浏览可用卡片列表。对于 Sections 视图，我们推荐 Tile 卡片，它现在被固定在"建议卡片"区域的顶部。
 
     * **按实体**
         <p class='img'>
-            <img src="/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Entity dialog"/>按实体添加卡片的对话框
+            <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png" alt="Add Card by Entity dialog"/>按实体添加卡片的对话框
         </p>
 
         如果你想一次性添加一批实体，请在此列表中选择一个或多个实体。
 
         <p class='img'>
-            <img src="/images/blog/2024-03-dashboard-chapter-1/sections-add-card-suggestions.png" alt="Card suggestions"/>卡片建议
+            <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-card-suggestions.png" alt="Card suggestions"/>卡片建议
         </p>
         Home Assistant 将显示要添加的卡片的预览，它们将作为 Sections 视图的默认形式以 Tile 卡片显示。点击"添加到仪表盘"按钮即可完成操作。
 
@@ -155,7 +155,7 @@ Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十�
 {% details "Using the Add to Dashboard button on device pages" %}
 
 <p class='img'>
-    <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/sections-add-from-device-page.jpg" alt="Add to Dashboard feature on the device page"/>设备页面上的"添加到仪表盘"功能
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-add-from-device-page.jpg" alt="Add to Dashboard feature on the device page"/>设备页面上的"添加到仪表盘"功能
 </p>
 
 另一种添加属于同一设备的一批传感器或控件的便捷方法是从设备页面添加它们。
@@ -173,7 +173,7 @@ Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十�
 全新 Sections 视图的一大优势是，现在构建适配多种屏幕尺寸的仪表盘要容易得多。
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/sections-responsive-design.png" alt="Sections view adapt nicely to different screen sizes."/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/sections-responsive-design.png" alt="Sections view adapt nicely to different screen sizes."/>
     Sections 视图能很好地适应不同的屏幕尺寸。
 </p>
 
@@ -186,14 +186,14 @@ Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十�
 接下来介绍网格系统，它是平面设计原则的堡垒。
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/grid-system-examples.png" alt="Examples of grid systems in use"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system-examples.png" alt="Examples of grid systems in use"/>
     网格系统的应用示例
 </p>
 
 排版网格系统在现代平面设计和印刷出版中有着悠久的历史，始于 20 世纪初欧洲构成主义和几何艺术运动兴起时期，它关注视觉图像背后隐藏的节奏。网格系统易于重复使用，因此非常适合生成无限多的页面，同时还能确保印刷品的审美比例和一致性。它们还为页面带来秩序，帮助用户理解页面上各元素之间的关系，以及一个元素是否从属于另一个元素。
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/grid-system.gif" alt="The Home Assistant dashboard grid system"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system.gif" alt="The Home Assistant dashboard grid system"/>
     Home Assistant 仪表盘网格系统
 </p>
 
@@ -202,7 +202,7 @@ Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十�
 通过引入一套具有规则行高和列宽倍数的卡片网格系统，我们可以帮助用户以可预测的方式更轻松地重新排列卡片，让 Home Assistant 更容易地将仪表盘适配到不同的屏幕尺寸，当然，还能让仪表盘看起来更整洁、更美观。
 
 <p class='img'>
-    <img width="66%" src="/images/blog/2024-03-dashboard-chapter-1/grid-system-available-cards.png" alt="Cards currently optimized for the grid system: Sensor card, Tile card, and Button card"/>
+    <img width="66%" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/grid-system-available-cards.png" alt="Cards currently optimized for the grid system: Sensor card, Tile card, and Button card"/>
     目前已针对网格系统优化的卡片：Sensor 卡片、Tile 卡片和 Button 卡片
 </p>
 
@@ -215,7 +215,7 @@ Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十�
 有了分区和网格系统，我们终于可以实现一种直观的卡片和分区排列方式——通过拖拽操作，卡片如何重排是可预测的，同时通过可视化信息层级而不打乱卡片之间的空间关系，创建一个易于导航和记忆的仪表盘。用户再也不用祈祷并猜测卡片在改变顺序后会落在哪里了！
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-arrangement-methods-comparison.png" alt="Comparison of four card arrangement methods"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-arrangement-methods-comparison.png" alt="Comparison of four card arrangement methods"/>
     四种卡片排列方式的对比
 </p>
 
@@ -226,14 +226,14 @@ Home Assistant 仪表盘功能强大且信息丰富，用户常常放置数十�
 当你的仪表盘处于编辑模式时：
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-sections.gif" alt="Rearranging sections with drag-and-drop"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-sections.gif" alt="Rearranging sections with drag-and-drop"/>
     通过拖拽重新排列分区
 </p>
 
-* 要重新排列分区，只需按住 <img height="28px" src="/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> **移动** 手柄，然后将光标或手指移向你想要的位置。其他分区会为所选分区的落点让出位置。
+* 要重新排列分区，只需按住 <img height="28px" src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/mdi-edit.png" alt="Edit icon"/> **移动** 手柄，然后将光标或手指移向你想要的位置。其他分区会为所选分区的落点让出位置。
 
 <p class='img'>
-    <img src="/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-cards.gif" alt="Rearranging cards with drag-and-drop"/>
+    <img src="/home-assistant/images/blog/2024-03-dashboard-chapter-1/drag-and-drop-cards.gif" alt="Rearranging cards with drag-and-drop"/>
     通过拖拽重新排列分区
 </p>
 

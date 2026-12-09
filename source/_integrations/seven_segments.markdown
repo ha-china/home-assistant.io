@@ -8,7 +8,7 @@ related:
     title: 配置文件
 ---
 
-**七段数码管 OCR** {% term integration %} 允许你通过 Home Assistant 读取物理七段数码管显示屏。使用 [`ssocr`](https://www.unix-ag.uni-kl.de/~auerswal/ssocr/) 提取由[摄像头](/integrations/camera/)观察到的显示屏上显示的值。
+**七段数码管 OCR** {% term integration %} 允许你通过 Home Assistant 读取物理七段数码管显示屏。使用 [`ssocr`](https://www.unix-ag.uni-kl.de/~auerswal/ssocr/) 提取由[摄像头](/home-assistant/integrations/camera/)观察到的显示屏上显示的值。
 
 ## 配置
 
@@ -111,10 +111,10 @@ image_processing:
 ```
 
 <p class='img'>
-  <img src='/images/screenshots/ssocr.png' />
+  <img src='/home-assistant/images/screenshots/ssocr.png' />
 </p>
 
-借助[模板传感器](/integrations/template)，该值可以作为徽章显示。
+借助[模板传感器](/home-assistant/integrations/template)，该值可以作为徽章显示。
 
 ```yaml
 # Example configuration.yaml entry

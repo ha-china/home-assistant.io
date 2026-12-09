@@ -89,7 +89,7 @@ output: "42"
 - 如果不使用 `boolean=true`，默认值只对未定义变量生效。`None`、空字符串和 `0` 会原样通过。
 - `default_value` 的默认值是空字符串，而不是 `None`。
 - `default` 无法保护未定义值上的属性链。例如，如果 `trigger` 未定义，`{{ trigger.to_state.state | default("unknown") }}` 会在 `default` 运行前引发错误。
-- 这不会捕获 `unavailable` 或 `unknown` 实体状态，因为它们是已定义的字符串。对于这些情况，请结合使用 [`has_value`](/template-functions/has_value/) 或 [`float`](/template-functions/float/)。
+- 这不会捕获 `unavailable` 或 `unknown` 实体状态，因为它们是已定义的字符串。对于这些情况，请结合使用 [`has_value`](/home-assistant/template-functions/has_value/) 或 [`float`](/home-assistant/template-functions/float/)。
 
 {% include template_functions/try_it.md %}
 
@@ -125,7 +125,7 @@ output: "comfort"
 
 ### 数值状态的回退值
 
-`states` 始终返回文本，即使实体缺失也是如此。在这种情况下它返回 `unknown`，因此 `default` 没有可替换的内容。为确保计算不会失败，请改用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 的默认参数。
+`states` 始终返回文本，即使实体缺失也是如此。在这种情况下它返回 `unknown`，因此 `default` 没有可替换的内容。为确保计算不会失败，请改用 [`float`](/home-assistant/template-functions/float/) 或 [`int`](/home-assistant/template-functions/int/) 的默认参数。
 
 {% example %}
 template: |

@@ -56,7 +56,7 @@ behavior:
   default: any
 for:
   description: >
-    条件通过之前警报必须处于在家模式布防状态的持续时间。接受诸如 `00:05:00` 表示五分钟的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    条件通过之前警报必须处于在家模式布防状态的持续时间。接受诸如 `00:05:00` 表示五分钟的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,8 +69,8 @@ for:
 ## 须知
 
 {% include conditions/unavailable_targets.md entities="alarm panels" %}
-- 如果你想检查警报是否处于任意模式（不仅是在家）布防，请使用[警报已布防](/conditions/alarm_control_panel.is_armed/)。
-- 要检查相反的状态，请使用[警报已撤防](/conditions/alarm_control_panel.is_disarmed/)。
+- 如果你想检查警报是否处于任意模式（不仅是在家）布防，请使用[警报已布防](/home-assistant/conditions/alarm_control_panel.is_armed/)。
+- 要检查相反的状态，请使用[警报已撤防](/home-assistant/conditions/alarm_control_panel.is_disarmed/)。
 
 {% include conditions/try_it.md %}
 

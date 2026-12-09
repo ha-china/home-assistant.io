@@ -8,7 +8,7 @@ author: Paulus Schoutsen
 categories: Announcements
 og_image: /images/blog/2020-09-14-birthday-week/social.png
 ---
-![庆祝图](/images/blog/2020-09-14-birthday-week/social.png)
+![庆祝图](/home-assistant/images/blog/2020-09-14-birthday-week/social.png)
 
 本周 Home Assistant 迎来了七岁生日，太疯狂了！这一切始于我自动化控制 Hue 灯——在日落时分且家里有人时开灯——而现在我们走到了这里。😎
 

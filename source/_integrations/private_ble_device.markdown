@@ -4,7 +4,7 @@ ha_release: '2023.10'
 ha_domain: private_ble_device
 ---
 
-一些 BLE 设备使用一种称为可解析私有地址（Resolvable Private Addresses）的隐私功能，以防止商家在你外出携带智能设备时追踪你。它不再使用单一的静态地址（该地址可用于追踪你），而是频繁更改其蓝牙地址。如果你已启用并正常运行 [Bluetooth](/integrations/bluetooth)，并且知道设备的身份解析密钥（Identity Resolving Key），就可以将其作为私有 BLE 设备添加到 Home Assistant 中。然后我们就能找出哪些随机 MAC 地址与该 IRK 相关，并对它们进行追踪。
+一些 BLE 设备使用一种称为可解析私有地址（Resolvable Private Addresses）的隐私功能，以防止商家在你外出携带智能设备时追踪你。它不再使用单一的静态地址（该地址可用于追踪你），而是频繁更改其蓝牙地址。如果你已启用并正常运行 [Bluetooth](/home-assistant/integrations/bluetooth)，并且知道设备的身份解析密钥（Identity Resolving Key），就可以将其作为私有 BLE 设备添加到 Home Assistant 中。然后我们就能找出哪些随机 MAC 地址与该 IRK 相关，并对它们进行追踪。
 
 除了告诉你设备在家还是离开之外，它还可以告诉你到最近的蓝牙适配器或代理的估计距离及其信号强度。
 

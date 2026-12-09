@@ -54,7 +54,7 @@ zone:
   required: true
   type: string
 for:
-  description: 该区域必须保持有人多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 该区域必须保持有人多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -65,7 +65,7 @@ for:
 - 当地理区域的状态为数字 `1` 或更高时，该区域被视为有人。
 - 如果地理区域的状态为 `unknown` 或 `unavailable`，Home Assistant 不会将该区域视为有人。
 - 此触发器在地理区域从无人变为有人时触发。当该区域保持有人状态时，不会再次触发。
-- 要在地理区域变为无人时做出反应，请使用[地理区域无人](/triggers/zone.occupancy_cleared/)。
+- 要在地理区域变为无人时做出反应，请使用[地理区域无人](/home-assistant/triggers/zone.occupancy_cleared/)。
 
 {% include triggers/try_it.md %}
 

@@ -121,7 +121,7 @@ Velbus 集成支持以下功能：
 对于每个输入模块，都会创建一个灯实体来控制按键按钮的 LED。您可以打开和关闭 LED 并设置闪烁模式。
 
 {% note %}
-输入模块的按键按钮 LED [默认是禁用的](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。可以在 Web 界面的 **配置** 页面的 **设备** 面板中启用它们。
+输入模块的按键按钮 LED [默认是禁用的](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。可以在 Web 界面的 **配置** 页面的 **设备** 面板中启用它们。
 {% endnote %}
 
 ### 二进制传感器
@@ -290,7 +290,7 @@ homeassistant:
 
 ### 启用调试日志记录
 
-要为 Velbus 集成启用调试日志记录，您可以查看 [Home Assistant 故障排除文档](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) 以获取更多信息。
+要为 Velbus 集成启用调试日志记录，您可以查看 [Home Assistant 故障排除文档](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) 以获取更多信息。
 
 ### 无法连接到 Velbus 接口
 

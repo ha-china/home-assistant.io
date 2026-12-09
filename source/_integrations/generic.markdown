@@ -12,13 +12,13 @@ Home Assistant 将通过其服务器提供图像，使您可以在网络外部�
 
 您必须在 **Still Image URL** 或 **Stream Source URL** 字段中的至少一个输入 URL，其余字段为可选。
 
-URL 字段中允许使用[模板](/docs/templating/)，可用于根据传感器的状态选择不同的图像或对 URL 进行参数化。模板的有效性和网络访问将在配置步骤中进行检查。
+URL 字段中允许使用[模板](/home-assistant/docs/templating/)，可用于根据传感器的状态选择不同的图像或对 URL 进行参数化。模板的有效性和网络访问将在配置步骤中进行检查。
 
 {% configuration_basic %}
 Still Image URL:
-  description: "摄像头提供图像的 URL，例如 `http://192.168.1.21:2112/`。可以是[模板](/docs/templating/)。URL 中允许包含用户名和密码，但如果未提供，则在身份验证期间将使用 `Username` 和 `Password` 设置。必须提供 still_image_url 或 stream_source 中的至少一个。"
+  description: "摄像头提供图像的 URL，例如 `http://192.168.1.21:2112/`。可以是[模板](/home-assistant/docs/templating/)。URL 中允许包含用户名和密码，但如果未提供，则在身份验证期间将使用 `Username` 和 `Password` 设置。必须提供 still_image_url 或 stream_source 中的至少一个。"
 Stream Source:
-  description: "摄像头提供实时视频流的 URL，例如 `rtsp://192.168.1.21:554/`。可以是[模板](/docs/templating/)。URL 中允许包含用户名和密码，但如果未提供，则在身份验证期间将使用 `Username` 和 `Password` 设置。必须提供 still_image_url 或 stream_source 中的至少一个。请注意，没有 still_image_url 的 stream_source 只有在配置了 [stream 集成](/integrations/stream/)的情况下才能使用。"
+  description: "摄像头提供实时视频流的 URL，例如 `rtsp://192.168.1.21:554/`。可以是[模板](/home-assistant/docs/templating/)。URL 中允许包含用户名和密码，但如果未提供，则在身份验证期间将使用 `Username` 和 `Password` 设置。必须提供 still_image_url 或 stream_source 中的至少一个。请注意，没有 still_image_url 的 stream_source 只有在配置了 [stream 集成](/home-assistant/integrations/stream/)的情况下才能使用。"
 Username:
   description: 访问摄像头的用户名。请注意，这同时适用于 still_image_url 和 stream_source。
 Password:
@@ -41,10 +41,10 @@ More options:
 {% endconfiguration_basic %}
 
 <p class='img'>
-  <a href='/examples/google_maps_card/'>
-    <img src='/images/integrations/camera/generic-google-maps.png' alt='Screenshot showing Google Maps integration in Home Assistant front end.'>
+  <a href='/home-assistant/examples/google_maps_card/'>
+    <img src='/home-assistant/images/integrations/camera/generic-google-maps.png' alt='Screenshot showing Google Maps integration in Home Assistant front end.'>
     示例：Generic 摄像头平台指向动态 Google 地图图像。
-  <img src='/images/integrations/camera/generic-google-maps.png' alt='Screenshot showing Google Maps integration in Home Assistant front end.'>
+  <img src='/home-assistant/images/integrations/camera/generic-google-maps.png' alt='Screenshot showing Google Maps integration in Home Assistant front end.'>
   示例：Generic 摄像头平台指向动态 Google 地图图像。
 </p>
 
@@ -72,12 +72,12 @@ More options:
 
 ### 实时视频流
 
-要使用 [stream](/integrations/stream/) 集成访问同时具有快照和实时视频流 URL 的摄像头。
+要使用 [stream](/home-assistant/integrations/stream/) 集成访问同时具有快照和实时视频流 URL 的摄像头。
 
 - Still Image URL: `http://194.218.96.92/jpg/image.jpg`
 - Stream Source: `rtsp://user:pass@194.218.96.92:554`
 
-如果摄像头只有实时视频流 URL 而没有快照 URL，[stream](/integrations/stream/) 集成也可以从实时视频流 URL 生成静态图像。
+如果摄像头只有实时视频流 URL 而没有快照 URL，[stream](/home-assistant/integrations/stream/) 集成也可以从实时视频流 URL 生成静态图像。
 
 - Stream Source: `rtsp://user:pass@194.218.96.92:554`
 

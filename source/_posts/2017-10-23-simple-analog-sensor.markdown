@@ -9,12 +9,12 @@ og_image: /images/blog/2017-10-analog-sensor/analog-sensor.png
 ---
 
 
-这篇博文介绍如何为 Home Assistant 构建一个超级简单的模拟传感器。物理传感器将通过其虚拟串口发送数据，因为它将通过 USB 连接。这个概念类似于 [TEMPer USB](/integrations/temper) 设备。连接到微控制器上的传感器可以是任何输出模拟信号的传感器，从亮度到土壤湿度再到温度都可以。
+这篇博文介绍如何为 Home Assistant 构建一个超级简单的模拟传感器。物理传感器将通过其虚拟串口发送数据，因为它将通过 USB 连接。这个概念类似于 [TEMPer USB](/home-assistant/integrations/temper) 设备。连接到微控制器上的传感器可以是任何输出模拟信号的传感器，从亮度到土壤湿度再到温度都可以。
 
-微控制器只会传输模拟输入引脚的电压值，该值介于 0 到 1024 之间。Home Assistant 将使用新的 [`serial`](/integrations/serial) 传感器平台来读取数据，并执行操作将原始读数转换为真实的测量值。这意味着，如果您更换了所连接的传感器类型，无需调整微控制器的代码。
+微控制器只会传输模拟输入引脚的电压值，该值介于 0 到 1024 之间。Home Assistant 将使用新的 [`serial`](/home-assistant/integrations/serial) 传感器平台来读取数据，并执行操作将原始读数转换为真实的测量值。这意味着，如果您更换了所连接的传感器类型，无需调整微控制器的代码。
 
 <p class='img'>
-  <img src='/images/blog/2017-10-analog-sensor/analog-sensor.png' />
+  <img src='/home-assistant/images/blog/2017-10-analog-sensor/analog-sensor.png' />
   组装好的传感器
 </p>
 
@@ -65,7 +65,7 @@ void loop() {
 
 要让它适用于其他开发板，只需使用 [`Serial.begin(115200);`](https://www.arduino.cc/en/Reference/Serial) 和 [`Serial.println(reading);`](https://www.arduino.cc/en/Serial/Println)。
 
-如果您使用 `minicom` 之类的工具连接到系统的串口 `/dev/ttyACM0`，就能获取到数据。要在 Home Assistant 中使用该传感器，需要设置 [`serial`](/integrations/serial) 传感器平台。
+如果您使用 `minicom` 之类的工具连接到系统的串口 `/dev/ttyACM0`，就能获取到数据。要在 Home Assistant 中使用该传感器，需要设置 [`serial`](/home-assistant/integrations/serial) 传感器平台。
 
 ```yaml
 sensor:
@@ -73,7 +73,7 @@ sensor:
     port: /dev/ttyACM0
 ```
 
-物理传感器读取引脚的当前电压。[模板传感器（template sensor）](/integrations/template)获取该读数并将其转换为测量值。传感器单元的数据手册中通常包含相关计算的详细信息。
+物理传感器读取引脚的当前电压。[模板传感器（template sensor）](/home-assistant/integrations/template)获取该读数并将其转换为测量值。传感器单元的数据手册中通常包含相关计算的详细信息。
 
 {% raw %}
 ```yaml

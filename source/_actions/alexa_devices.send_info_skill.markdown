@@ -65,7 +65,7 @@ info_skill:
 ## 了解更多
 
 - 信息技能涵盖 Alexa 的内置日常回复，例如 `date`、`time`、`weather`、`traffic`、`national_news`、`flash_briefing`、`fun_fact` 和 `tell_joke`。
-- 对于此集合之外的内容，请使用[发送文本命令](/actions/alexa_devices.send_text_command/)动作以文本形式发送请求。
+- 对于此集合之外的内容，请使用[发送文本命令](/home-assistant/actions/alexa_devices.send_text_command/)动作以文本形式发送请求。
 
 {% include actions/try_it.md %}
 

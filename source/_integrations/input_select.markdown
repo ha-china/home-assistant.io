@@ -67,7 +67,7 @@ input_select:
 
 ## 场景
 
-在[场景（Scene）](/integrations/scene/)中指定目标选项非常简单：
+在[场景（Scene）](/home-assistant/integrations/scene/)中指定目标选项非常简单：
 
 ```yaml
 # Example configuration.yaml entry
@@ -77,7 +77,7 @@ scene:
       input_select.who_cooks: Paulus
 ```
 
-选项列表也可以在[场景（Scene）](/integrations/scene)中设置。在这种情况下，你还需要指定新的状态是什么。
+选项列表也可以在[场景（Scene）](/home-assistant/integrations/scene)中设置。在这种情况下，你还需要指定新的状态是什么。
 
 ```yaml
 # Example configuration.yaml entry
@@ -189,7 +189,7 @@ input_select:
 
 #### 说明
 
-下拉列表辅助元素通过 [`default_config:`](/integrations/default_config/) 提供，它默认是你的 {% term "`configuration.yaml`" %} 的一部分。如果你移除了 `default_config:`，该选项将不再可用。
+下拉列表辅助元素通过 [`default_config:`](/home-assistant/integrations/default_config/) 提供，它默认是你的 {% term "`configuration.yaml`" %} 的一部分。如果你移除了 `default_config:`，该选项将不再可用。
 
 #### 解决方法
 

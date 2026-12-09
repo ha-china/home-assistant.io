@@ -15,13 +15,13 @@ Thread 是一种面向物联网（IoT）设备的低功耗网状网络标准。�
 
 Thread 使用与 Zigbee 相同的 <abbr title="radio frequency">RF</abbr>（射频）技术（IEEE 802.15.4），但提供类似 Wi-Fi 的 IP 连接能力。与 Zigbee 不同的是，Thread 本身并不能控制设备：它只是一种通信协议。要控制 Thread 设备，需要一个更高层的协议：{% term Matter %} 或 Apple HomeKit。Thread 设备使用 IPv6 标准在网状网络内部和外部进行通信。
 
-本页面介绍如何识别和添加 Thread 设备，以及可以使用哪些 Thread 边界路由器。要将 Home Assistant 变成 Thread 边界路由器，请参阅 [Thread](/integrations/thread/) {% term integration %}。
+本页面介绍如何识别和添加 Thread 设备，以及可以使用哪些 Thread 边界路由器。要将 Home Assistant 变成 Thread 边界路由器，请参阅 [Thread](/home-assistant/integrations/thread/) {% term integration %}。
 
 ## 基于 Thread 的智能家居设备上的标志
 
 如果你有一款基于 Thread 的消费类设备，通常会在包装上看到 Thread 标志。
 
-<p class='img'><img width="200" src='/images/integrations/thread/thread-requires-border-router.png'></p>
+<p class='img'><img width="200" src='/home-assistant/images/integrations/thread/thread-requires-border-router.png'></p>
 
 "Built on Thread: requires border router"（基于 Thread 构建：需要边界路由器）标志表示 Thread 是该设备唯一支持的网络协议。你无法通过 Wi-Fi 与该设备通信。
 
@@ -33,13 +33,13 @@ Thread 使用与 Zigbee 相同的 <abbr title="radio frequency">RF</abbr>（射�
 
 基于 Thread 的设备如何添加到 Home Assistant，取决于它所使用的家居自动化标准。
 
-1. 如果你在设备包装上看到 {% term Matter %} 标志，请按照[将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant) 的步骤操作。
+1. 如果你在设备包装上看到 {% term Matter %} 标志，请按照[将 Matter 设备添加到 Home Assistant](/home-assistant/integrations/matter/#adding-a-matter-device-to-home-assistant) 的步骤操作。
 
-   <img src="/images/integrations/thread/matter_onpackbadge_logo.png"  width="200">
+   <img src="/home-assistant/images/integrations/thread/matter_onpackbadge_logo.png"  width="200">
 
-2. 如果你在设备包装上看到 Apple HomeKit 标志，请按照[将 HomeKit 设备添加到 Home Assistant](/integrations/homekit_controller/#adding-a-homekit-device-through-thread) 的步骤操作。
+2. 如果你在设备包装上看到 Apple HomeKit 标志，请按照[将 HomeKit 设备添加到 Home Assistant](/home-assistant/integrations/homekit_controller/#adding-a-homekit-device-through-thread) 的步骤操作。
 
-   <img src="/images/integrations/thread/apple-works-with-homekit-logo.png"  width="200">
+   <img src="/home-assistant/images/integrations/thread/apple-works-with-homekit-logo.png"  width="200">
 
 ## 关于 Thread 边界路由器
 
@@ -49,7 +49,7 @@ IoT 设备使用 Thread 边界路由器与网状网络之外的任何支持 IPv6
 
 Thread 边界路由器不控制设备。设备控制由应用层协议（如 Matter 或 Apple HomeKit）处理。
 
-![image](/images/integrations/matter/matter_thread_infographic.png)
+![image](/home-assistant/images/integrations/matter/matter_thread_infographic.png)
 
 图片来自 Thread Group 的 [Thread Smart Home Fact Sheet](https://www.threadgroup.org/support#Resources)。它展示了 {% term Matter %}、{% term Thread %} 和边界路由器的整体格局。除了 Matter，这里也可能是其他协议，例如 HomeKit。
 
@@ -68,14 +68,14 @@ Home Assistant 可以充当 Thread 边界路由器。但它也支持第三方边
 目前，以下 <abbr title="Thread border router">TBR</abbr> 设备已知可与 Home Assistant 配合使用。
 这些边界路由器可能需要 iPhone 或 Android 手机进行初始设置。具体要求取决于你的设备所使用的家居自动化协议（{% term Matter %} 或 Apple HomeKit）。在购买边界路由器之前，请查看相应流程中的前提条件：
 
-- [将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant)
-- [通过 Thread 添加 Apple HomeKit 设备](/integrations/homekit_controller/#adding-a-homekit-device-through-thread)
+- [将 Matter 设备添加到 Home Assistant](/home-assistant/integrations/matter/#adding-a-matter-device-to-home-assistant)
+- [通过 Thread 添加 Apple HomeKit 设备](/home-assistant/integrations/homekit_controller/#adding-a-homekit-device-through-thread)
 
 ### Home Assistant
 
-开箱即用时，Home Assistant Connect&nbsp;ZBT-1、[Connect&nbsp;ZBT-2](/connect/zbt-2/) 和 Yellow 运行的是 Zigbee，而不是 Thread。
+开箱即用时，Home Assistant Connect&nbsp;ZBT-1、[Connect&nbsp;ZBT-2](/home-assistant/connect/zbt-2/) 和 Yellow 运行的是 Zigbee，而不是 Thread。
 
-- 如果你拥有 Home Assistant Yellow、Connect&nbsp;ZBT-1 或 [Connect&nbsp;ZBT-2](/connect/zbt-2/)，你可以使用它们的 Thread 射频。按照以下步骤[将 Home Assistant 变成 Thread 边界路由器](/integrations/thread/#turning-home-assistant-into-a-thread-border-router)。
+- 如果你拥有 Home Assistant Yellow、Connect&nbsp;ZBT-1 或 [Connect&nbsp;ZBT-2](/home-assistant/connect/zbt-2/)，你可以使用它们的 Thread 射频。按照以下步骤[将 Home Assistant 变成 Thread 边界路由器](/home-assistant/integrations/thread/#turning-home-assistant-into-a-thread-border-router)。
 
 ### Google
 

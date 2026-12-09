@@ -23,17 +23,17 @@ _要观看这篇博文的视频演示（包括现场演示），请查看[我们
 
 ## Assist
 
-我们为 Home Assistant 添加了一项新功能：<img src='/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'> Assist。它允许用户使用自然语言来控制 Home Assistant。它由 Hassil 和来自 Home Assistant Intents 项目的句子驱动。
+我们为 Home Assistant 添加了一项新功能：<img src='/home-assistant/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'> Assist。它允许用户使用自然语言来控制 Home Assistant。它由 Hassil 和来自 Home Assistant Intents 项目的句子驱动。
 
 <!--more-->
 
 我们希望 Assist 尽可能让更多人使用。为此，我们让它无需额外硬件即可工作——只需更新到 Home Assistant 2023.2，你就可以开始了！通过智能算法与纯粹蛮力（我们收集了大量句子）的结合，我们已经能够打造出一个适用于大多数常见句子的系统。未来可能会以可选功能的形式支持更强大的、由 AI 驱动的意图识别器。
 
-Assist 在 Home Assistant 2023.2 版本中默认启用。点击仪表盘右上角的新 Assist 图标 <img src='/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'> 即可使用。
+Assist 在 Home Assistant 2023.2 版本中默认启用。点击仪表盘右上角的新 Assist 图标 <img src='/home-assistant/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'> 即可使用。
 
 [Assist 文档。](https://www.home-assistant.io/voice_control/)
 
-<img src="/images/blog/2023-01-26-year-of-the-voice-chapter-1/assist-dialog.png" alt="Screenshot of the Assist dialog" class='no-shadow' />
+<img src="/home-assistant/images/blog/2023-01-26-year-of-the-voice-chapter-1/assist-dialog.png" alt="Screenshot of the Assist dialog" class='no-shadow' />
 
 ## Android Wear 上的 Assist
 
@@ -81,7 +81,7 @@ Home Assistant 2023.2 版本包含两个可供启用的替代 Assist 引擎：Go
 
 <lite-youtube videoid="orgTMVy0TrI" videotitle="Google Assistant on Apple HomePod"></lite-youtube>
 
-OpenAI GPT-3 Assist 引擎将使用 GPT-3（臭名昭著的 ChatGPT 的兄弟）处理你的所有交互。它无法控制你的家，也无法[帮助你实现家居自动化](/blog/2023/01/23/help-others-leave-ai-at-the-dor/)。你问它的任何内容可能正确，也可能不正确。但它可能很有趣！
+OpenAI GPT-3 Assist 引擎将使用 GPT-3（臭名昭著的 ChatGPT 的兄弟）处理你的所有交互。它无法控制你的家，也无法[帮助你实现家居自动化](/home-assistant/blog/2023/01/23/help-others-leave-ai-at-the-dor/)。你问它的任何内容可能正确，也可能不正确。但它可能很有趣！
 
 _在未来的版本中，我们计划支持配置多个 Assist 引擎来处理交互。_
 

@@ -30,15 +30,15 @@ Language:
 
 ## 支持的功能
 
-此集成提供一个天气实体以及[天气预报服务](/integrations/weather/#action-weatherget_forecasts)。
+此集成提供一个天气实体以及[天气预报服务](/home-assistant/integrations/weather/#action-weatherget_forecasts)。
 
 ## 支持的功能
 
-此集成提供一个天气实体以及[天气预报服务](/integrations/weather/#action-weatherget_forecasts)。
+此集成提供一个天气实体以及[天气预报服务](/home-assistant/integrations/weather/#action-weatherget_forecasts)。
 
 ### 传感器
 
-此集成还为您的位置提供以下当前天气传感器。部分传感器[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您可以在设置集成后启用它们。
+此集成还为您的位置提供以下当前天气传感器。部分传感器[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您可以在设置集成后启用它们。
 
 - **温度**：当前室外温度。
 - **大气压**：当前气压。
@@ -81,7 +81,7 @@ Language:
 
 ## IRM KMI 自动化示例
 
-花粉传感器、警告实体以及[雷达预报动作](/actions/irm_kmi.get_forecasts_radar/)让您可以在自动化中对花粉级别、官方天气警告和降雨做出反应。以下是一些帮助您入门的示例。
+花粉传感器、警告实体以及[雷达预报动作](/home-assistant/actions/irm_kmi.get_forecasts_radar/)让您可以在自动化中对花粉级别、官方天气警告和降雨做出反应。以下是一些帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -230,7 +230,7 @@ automation: |
 
 ## 限制
 
-1. 天气数据提供方有时会对同一天使用两种天气状况（见下文）。在这种情况下，此集成只考虑第一种天气状况。<br/> <img src="/images/integrations/irm_kmi/monday.png" height="150" alt="两种天气状况的示例">
+1. 天气数据提供方有时会对同一天使用两种天气状况（见下文）。在这种情况下，此集成只考虑第一种天气状况。<br/> <img src="/home-assistant/images/integrations/irm_kmi/monday.png" height="150" alt="两种天气状况的示例">
 
 2. 不显示 14 天的趋势。
 

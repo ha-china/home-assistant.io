@@ -50,7 +50,7 @@ sensors:
       required: false
       type: string
     device_class:
-      description: 设置[设备类别](/integrations/binary_sensor/#device-class)，更改前端显示的设备状态和图标。
+      description: 设置[设备类别](/home-assistant/integrations/binary_sensor/#device-class)，更改前端显示的设备状态和图标。
       required: false
       type: string
     friendly_name:

@@ -49,7 +49,7 @@ action: |
 
 - 即使不支持其他风扇功能，`fan.toggle` 也可以与风扇实体（entity）配合使用。
 - 由于它会切换当前状态，因此最适合你无需提前知道风扇是开还是关的情况。
-- 如果你需要特定的结果，请使用[打开风扇](/actions/fan.turn_on/)或[关闭风扇](/actions/fan.turn_off/)。
+- 如果你需要特定的结果，请使用[打开风扇](/home-assistant/actions/fan.turn_on/)或[关闭风扇](/home-assistant/actions/fan.turn_off/)。
 
 {% include actions/try_it.md %}
 

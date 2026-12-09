@@ -11,4 +11,4 @@ Home Assistant Supervisor 仅在 Home Assistant OS 上受支持。
 
 您需要使用 Home Assistant OS 重新安装运行 Supervisor 的主机。
 
-最佳做法是先[创建备份](/common-tasks/general/backups/)，然后使用 Home Assistant OS 重新安装您的系统。在 [Home Assistant 的入门引导](/getting-started/onboarding/)过程中，选择**从备份恢复**。
+最佳做法是先[创建备份](/home-assistant/common-tasks/general/backups/)，然后使用 Home Assistant OS 重新安装您的系统。在 [Home Assistant 的入门引导](/home-assistant/getting-started/onboarding/)过程中，选择**从备份恢复**。

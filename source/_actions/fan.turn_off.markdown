@@ -49,7 +49,7 @@ action: |
 
 - 此动作仅适用于支持关闭功能的风扇。
 - 如果风扇已经关闭，此动作不会执行任何操作。
-- 要用一个动作在开和关之间切换，请使用[切换风扇](/actions/fan.toggle/)。
+- 要用一个动作在开和关之间切换，请使用[切换风扇](/home-assistant/actions/fan.toggle/)。
 
 {% include actions/try_it.md %}
 

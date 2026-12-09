@@ -63,7 +63,7 @@ behavior:
 for:
   description: >
     条件通过前卫星必须处于响应状态的持续时间。
-    接受类似 `00:00:30` 的持续时间字符串，表示 30 秒。可用于检测卡在响应状态的卫星。有关所有接受的格式列表，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
+    接受类似 `00:00:30` 的持续时间字符串，表示 30 秒。可用于检测卡在响应状态的卫星。有关所有接受的格式列表，请参阅[自动化与脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -78,7 +78,7 @@ for:
 - 将 **至少持续** 选项设置为长于你预期的最长 TTS 响应的值（例如 `00:00:30`），以检测卡住的卫星。这是一种可靠的方法，可构建自愈自动化：当卫星无法自行恢复时强制重置它。
 - 优先使用本地 TTS 引擎（如 Piper），以尽量降低响应延迟，并消除可能导致卫星卡在此状态的依赖云的故障模式。
 {% include conditions/unavailable_targets.md entities="satellites" %}
-- 要检查其他管线状态，请使用[卫星空闲](/conditions/assist_satellite.is_idle/)、[卫星正在聆听](/conditions/assist_satellite.is_listening/)或[卫星正在处理](/conditions/assist_satellite.is_processing/)。
+- 要检查其他管线状态，请使用[卫星空闲](/home-assistant/conditions/assist_satellite.is_idle/)、[卫星正在聆听](/home-assistant/conditions/assist_satellite.is_listening/)或[卫星正在处理](/home-assistant/conditions/assist_satellite.is_processing/)。
 
 {% include conditions/try_it.md %}
 

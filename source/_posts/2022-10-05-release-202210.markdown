@@ -12,9 +12,9 @@ categories:
 - Core
 og_image: /images/blog/2022-10/social.png
 ---
-<a href='/integrations/#version/2022.10'><img src='/images/blog/2022-10/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2022.10'><img src='/home-assistant/images/blog/2022-10/social.png' style='border: 0;box-shadow: none;'></a>
 
-十月快乐！十月对这个项目来说总是一个特别的月份。这是大家重新开始折腾家庭自动化的月份，是 Hacktoberfest 为项目带来大量新贡献和贡献者的月份（👋 欢迎！），今年还有：["WTH（What the Heck?!）"之月](/blog/2022/09/30/the-month-of-what-the-heck/)。
+十月快乐！十月对这个项目来说总是一个特别的月份。这是大家重新开始折腾家庭自动化的月份，是 Hacktoberfest 为项目带来大量新贡献和贡献者的月份（👋 欢迎！），今年还有：["WTH（What the Heck?!）"之月](/home-assistant/blog/2022/09/30/the-month-of-what-the-heck/)。
 
 WTH 之月已经[看起来非常有希望](https://community.home-assistant.io/c/what-the-heck/56)，许多优秀且有趣的问题、想法和精简建议已被提出。请继续提交这些话题并投票 ❤️。
 
@@ -26,7 +26,7 @@ WTH 之月已经[看起来非常有希望](https://community.home-assistant.io/c
 
 ../Frenck
 
-PS：我注意到 [Home Assistant SkyConnect 现已开放预购](/skyconnect/) 🥳
+PS：我注意到 [Home Assistant SkyConnect 现已开放预购](/home-assistant/skyconnect/) 🥳
 
 <!--more-->
 
@@ -69,7 +69,7 @@ PS：我注意到 [Home Assistant SkyConnect 现已开放预购](/skyconnect/) �
 
 我们很高兴地宣布，[Marcel van der Veldt](https://github.com/marcelveldt) 已加入 [Nabu Casa](https://www.nabucasa.com/)！
 
-Marcel 因其对 [Z-Wave 集成](/integrations/zwave_js)、[Hue 集成](/integrations/hue)的重写、[Music Assistant 自定义集成](https://github.com/music-assistant/hass-music-assistant)以及更多项目的贡献而闻名！
+Marcel 因其对 [Z-Wave 集成](/home-assistant/integrations/zwave_js)、[Hue 集成](/home-assistant/integrations/hue)的重写、[Music Assistant 自定义集成](https://github.com/music-assistant/hass-music-assistant)以及更多项目的贡献而闻名！
 
 Marcel 将致力于 Home Assistant 中的 [Matter](https://csa-iot.org/all-solutions/matter/) 支持。万一您错过了，Matter [现已正式发布](https://twitter.com/balloob/status/1576421490106384385) 🎉。
 
@@ -77,13 +77,13 @@ Marcel 将致力于 Home Assistant 中的 [Matter](https://csa-iot.org/all-solut
 
 ## 主动式蓝牙无处不在
 
-在两个版本之前，我们[推出了蓝牙集成](/blog/2022/08/03/release-20228/#first-class-bluetooth-support)。上一个版本中，我们通过添加对[蓝牙代理](/blog/2022/09/07/release-20229/#bluetooth-everywhere)的支持，让蓝牙覆盖到您家中的每个角落。让我们不止步于此！
+在两个版本之前，我们[推出了蓝牙集成](/home-assistant/blog/2022/08/03/release-20228/#first-class-bluetooth-support)。上一个版本中，我们通过添加对[蓝牙代理](/home-assistant/blog/2022/09/07/release-20229/#bluetooth-everywhere)的支持，让蓝牙覆盖到您家中的每个角落。让我们不止步于此！
 
 在这个版本中，这些代理现在支持主动式蓝牙连接了！🤯
 
 简单解释一下：以前，我们只能通过代理监听蓝牙设备并仅接收数据（被动连接）；现在，我们可以主动与这些设备建立通信并发送数据（主动连接）。这增加了扩展可控制蓝牙设备范围的能力 💙。
 
-<img class="no-shadow" src='/images/blog/2022-09/bluetooth-proxy-overview.png' alt='Picture of a home showing how Bluetooth data is proxied via ESPHome devices to Home Assistant'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-09/bluetooth-proxy-overview.png' alt='Picture of a home showing how Bluetooth data is proxied via ESPHome devices to Home Assistant'><br>
 
 为此，ESPHome 将发布一个额外的版本，添加此功能。我们还更新了[蓝牙代理安装网站](https://esphome.github.io/bluetooth-proxies/)，以支持安装主动连接。
 
@@ -97,17 +97,17 @@ Marcel 将致力于 Home Assistant 中的 [Matter](https://csa-iot.org/all-solut
 
 iBeacons 可以为自动化开辟许多精彩的用例。例如，您可以在汽车上贴一个 iBeacon，这样您就知道车在家。或者，把它放在垃圾桶上，用它来确定在收垃圾的日子里垃圾是否还放在车库里，并发送通知。
 
-[在我们的文档中阅读有关 iBeacons 的更多信息](/integrations/ibeacon)。
+[在我们的文档中阅读有关 iBeacons 的更多信息](/home-assistant/integrations/ibeacon)。
 
 ## 找到合适的集成
 
-最近我们[推出了"受支持的品牌"](/blog/2022/08/03/release-20228/#finding-the-integration-supporting-your-device)，让您可以找到以不同品牌名称提供的集成。现在，我们更进一步，简化添加新设备或服务的体验。
+最近我们[推出了"受支持的品牌"](/home-assistant/blog/2022/08/03/release-20228/#finding-the-integration-supporting-your-device)，让您可以找到以不同品牌名称提供的集成。现在，我们更进一步，简化添加新设备或服务的体验。
 
-对于某些品牌的设备，我们有多个可用的集成。例如，我们有很多"Google"集成。有些品牌提供的设备可以通过 Zigbee 或其配套的集线器工作，这意味着您可以选择集成它们的集线器，或直接通过 Zigbee 使用设备（例如，使用 [ZHA](/integrations/zha)）。
+对于某些品牌的设备，我们有多个可用的集成。例如，我们有很多"Google"集成。有些品牌提供的设备可以通过 Zigbee 或其配套的集线器工作，这意味着您可以选择集成它们的集线器，或直接通过 Zigbee 使用设备（例如，使用 [ZHA](/home-assistant/integrations/zha)）。
 
 为了让可用的选择更加清晰，您现在可以按品牌对集成进行分类。Home Assistant 将显示该特定品牌可用的选项。例如，"Google"品牌：
 
-<img class="no-shadow" src='/images/blog/2022-10/add-integration.png' alt='Screenshots showing adding an integration by the Google brands. Once you select Google, you will be offered all Google integrations'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-10/add-integration.png' alt='Screenshots showing adding an integration by the Google brands. Once you select Google, you will be offered all Google integrations'><br>
 
 这样，您不再需要"摸索"您的设备可以如何集成。我们现在会显示集成是否使用"云端"，让您提前了解。
 
@@ -121,14 +121,14 @@ iBeacons 可以为自动化开辟许多精彩的用例。例如，您可以在�
 
 仪表盘上的每个视图现在都可以被标记为"子视图"：
 
-<img class="no-shadow" src='/images/blog/2022-10/subview-toggle.png' alt='Screenshot showing the new subview toggle in the view options'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-10/subview-toggle.png' alt='Screenshot showing the new subview toggle in the view options'><br>
 
 子视图不会显示在仪表盘的导航栏中，这意味着您只能通过例如按钮上的导航动作来导航到它们。
 
 当您导航到子视图时，子视图本身不会显示仪表盘导航栏。相反，它会显示一个返回按钮，指向您来自的上一个视图。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-10/subview-navigation.gif' alt='Screen recording showing a Kitchen subview in action'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-10/subview-navigation.gif' alt='Screen recording showing a Kitchen subview in action'>
 屏幕录制，展示厨房子视图的实际效果。
 </p>
 
@@ -140,7 +140,7 @@ Home Assistant 中显示的所有对话框都进行了小幅更新。
 
 最显著的是：对话框的边缘现在更圆润，操作按钮的样式和命名也更加一致。这使 Home Assistant 更接近其遵循的 Material Design 第 3 版。
 
-<img class="no-shadow" src='/images/blog/2022-10/new-dialogs.png' alt='Screenshot showing one of the restyled dialogs.'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-10/new-dialogs.png' alt='Screenshot showing one of the restyled dialogs.'><br>
 
 ## 在自动化编辑器中查看 YAML 自动化
 
@@ -150,7 +150,7 @@ Home Assistant 中显示的所有对话框都进行了小幅更新。
 
 这一点已经改进了！您现在可以在 UI 中打开**任何**自动化（或脚本）。这让您可以查看您的自动化，快速了解其工作原理。
 
-<img class="no-shadow" src='/images/blog/2022-10/yaml-automation-editor.png' alt='Screenshot showing an YAML automation as read-only in the automation editor.'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-10/yaml-automation-editor.png' alt='Screenshot showing an YAML automation as read-only in the automation editor.'><br>
 
 此外，作为额外福利，如果您曾考虑将自动化迁移到 UI，您现在可以查看并体验这些自动化在 UI 中的外观/工作方式，只需点击右上角的按钮即可将它们导入 UI。
 
@@ -176,7 +176,7 @@ Home Assistant 中显示的所有对话框都进行了小幅更新。
 
 {% endraw %}
 
-`version()` 在为[更新](/integrations/update)实体构建自动化或蓝图时非常有用。例如，您可以更轻松地决定自动升级，或者在有补丁版本可用时发送更详细的通知消息。
+`version()` 在为[更新](/home-assistant/integrations/update)实体构建自动化或蓝图时非常有用。例如，您可以更轻松地决定自动升级，或者在有补丁版本可用时发送更详细的通知消息。
 
 ## Google Sheets
 
@@ -185,7 +185,7 @@ Home Assistant 中显示的所有对话框都进行了小幅更新。
 通过此集成，您可以通过服务调用向 Google Sheet 文档添加新行，从而从自动化中导出数据，以便进一步处理、可视化或分析。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-10/google-sheets.png' alt='Screenshots exporting energy data to Google Sheets from Home Assistant'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-10/google-sheets.png' alt='Screenshots exporting energy data to Google Sheets from Home Assistant'>
 将您喜欢的任何内容导出到 Google Sheets 中的表格，例如您的能源使用情况。
 </p>
 
@@ -573,11 +573,11 @@ Home Assistant 中显示的所有对话框都进行了小幅更新。
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能动态、社区活动以及其他关于构建开放家庭（Open Home）的新闻直接送达你的收件箱。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将最新功能动态、社区活动以及其他关于构建开放家庭（Open Home）的新闻直接送达你的收件箱。
 
 ## 不向后兼容的变更
 
@@ -649,7 +649,7 @@ binary_sensor:
         to_state: "off" # not recommended
 ```
 
-（[@HarvsG] - [#67631]）（[文档](/integrations/bayesian)）
+（[@HarvsG] - [#67631]）（[文档](/home-assistant/integrations/bayesian)）
 
 [@HarvsG]: https://github.com/HarvsG
 [#67631]: https://github.com/home-assistant/core/pull/67631
@@ -660,7 +660,7 @@ binary_sensor:
 
 当播放器已分组且不是主机时，状态不再报告为"grouped"，而是报告为"idle"。
 
-（[@epenet] - [#78096]）（[文档](/integrations/bluesound)）
+（[@epenet] - [#78096]）（[文档](/home-assistant/integrations/bluesound)）
 
 [@epenet]: https://github.com/epenet
 [#78096]: https://github.com/home-assistant/core/pull/78096
@@ -671,7 +671,7 @@ binary_sensor:
 
 之前已弃用的 `guardian.reboot` 和 `guardian.reset_valve_diagnostics` 服务已被移除，并由 guardian 阀门控制器设备上的按钮实体取代。
 
-（[@bachya] - [#78663]）（[文档](/integrations/guardian)）
+（[@bachya] - [#78663]）（[文档](/home-assistant/integrations/guardian)）
 
 [@bachya]: https://github.com/bachya
 [#78663]: https://github.com/home-assistant/core/pull/78663
@@ -682,7 +682,7 @@ binary_sensor:
 
 当播放器正在加载时，状态不再报告为"opening"，而是报告为"buffering"。
 
-（[@epenet] - [#78101]）（[文档](/integrations/frontier_silicon)）
+（[@epenet] - [#78101]）（[文档](/home-assistant/integrations/frontier_silicon)）
 
 [@epenet]: https://github.com/epenet
 [#78101]: https://github.com/home-assistant/core/pull/78101
@@ -695,7 +695,7 @@ HERE Travel Time 集成之前已弃用的 YAML 配置已被移除。
 
 HERE Travel Time 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@eifinger] - [#77959]）（[文档](/integrations/here_travel_time)）
+（[@eifinger] - [#77959]）（[文档](/home-assistant/integrations/here_travel_time)）
 
 [@eifinger]: https://github.com/eifinger
 [#77959]: https://github.com/home-assistant/core/pull/77959
@@ -708,7 +708,7 @@ HERE Travel Time 现在通过 UI 进行配置，任何现有的 YAML 配置已�
 
 当播放器已激活，但状态与已知状态不匹配时，状态不再报告为"ok"，而是报告为"on"。
 
-（[@epenet] - [#78105]）（[文档](/integrations/homekit_controller)）
+（[@epenet] - [#78105]）（[文档](/home-assistant/integrations/homekit_controller)）
 
 [@epenet]: https://github.com/epenet
 [#78105]: https://github.com/home-assistant/core/pull/78105
@@ -721,7 +721,7 @@ HERE Travel Time 现在通过 UI 进行配置，任何现有的 YAML 配置已�
 
 电影名称不再作为属性包含在 movies 传感器中。Upcoming 已被移除。它正在被现代化，因为日历项本应如此。Diskspace 现在被拆分为不同的传感器，每个文件夹一个。Status 和 commands 已被移除，因为它们似乎对自动化没有实际价值。
 
-（[@tkdrob] - [#78965]）（[文档](/integrations/radarr)）
+（[@tkdrob] - [#78965]）（[文档](/home-assistant/integrations/radarr)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#78965]: https://github.com/home-assistant/core/pull/78965
@@ -730,11 +730,11 @@ HERE Travel Time 现在通过 UI 进行配置，任何现有的 YAML 配置已�
 
 {% details "Supervisor" %}
 
-在 Home Assistant 2022.4 中，用于显示 Supervisor 集成更新的二进制传感器已被弃用，由[更新实体](/integrations/hassio/#update-entities)取代。
+在 Home Assistant 2022.4 中，用于显示 Supervisor 集成更新的二进制传感器已被弃用，由[更新实体](/home-assistant/integrations/hassio/#update-entities)取代。
 
 这些用于显示更新的二进制传感器现已被移除。
 
-（[@ludeeus] - [#60677]）（[文档](/integrations/hassio)）
+（[@ludeeus] - [#60677]）（[文档](/home-assistant/integrations/hassio)）
 
 [@ludeeus]: https://github.com/ludeeus
 [#60677]: https://github.com/home-assistant/core/pull/60677
@@ -747,7 +747,7 @@ HERE Travel Time 现在通过 UI 进行配置，任何现有的 YAML 配置已�
 
 这个用于显示更新的二进制传感器现已被移除。
 
-（[@mib1185] - [#79509]）（[文档](/integrations/synology_dsm)）
+（[@mib1185] - [#79509]）（[文档](/home-assistant/integrations/synology_dsm)）
 
 [@mib1185]: https://github.com/mib1185
 [#79509]: https://github.com/home-assistant/core/pull/79509
@@ -761,7 +761,7 @@ HERE Travel Time 现在通过 UI 进行配置，任何现有的 YAML 配置已�
 - `IsleOfMan` 不再是英国认可的省份，请为 `country` 使用 `IM` 代码。
 - 扩展的葡萄牙节假日集(`PortugalExt`)不再作为单独的国家提供；相反，你应使用国家代码 `PT` 和省份 `Ext`。
 
-（[@TomBrien] - [#78832]）（[文档](/integrations/workday)）
+（[@TomBrien] - [#78832]）（[文档](/home-assistant/integrations/workday)）
 
 [@TomBrien]: https://github.com/TomBrien
 [#78832]: https://github.com/home-assistant/core/pull/78832
@@ -779,7 +779,7 @@ HERE Travel Time 现在通过 UI 进行配置，任何现有的 YAML 配置已�
 - 如果你使用 `Z-Wave JS UI` Docker 容器，你需要至少 8.1.0 版本。
 - 如果你运行自己的 Docker 容器或其他安装方式，你需要将你的 `zwave-js-server` 实例更新到至少 1.24.0。
 
-（[@raman325] - [#79342]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#79342]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#79342]: https://github.com/home-assistant/core/pull/79342
@@ -790,7 +790,7 @@ Leviton ZW4SF 风扇控制器的风扇速度级别现在已正确映射到 Home 
 
 这可能会改变某些百分比下选择的风扇速度。你应该根据需要调整任何针对这些设备的自动化和脚本。
 
-（[@mkowalchuk] - [#60677]）（[文档](/integrations/zwave_js)）
+（[@mkowalchuk] - [#60677]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@mkowalchuk]: https://github.com/mkowalchuk
 [#60677]: https://github.com/home-assistant/core/pull/60677
@@ -813,10 +813,10 @@ Leviton ZW4SF 风扇控制器的风扇速度级别现在已正确映射到 Home 
 以下集成自本版本起也不再可用：
 
 - **Ambee**，因为已无法获取供个人使用的 API 密钥。
-- **Climacell** 已被 [Tomorrow.io](/integrations/tomorrowio) 取代。
+- **Climacell** 已被 [Tomorrow.io](/home-assistant/integrations/tomorrowio) 取代。
 - **Flu Near You**，该资源已不再可用，导致该集成无法继续工作。
 - **U.S. Citizenship and Immigration Services (USCIS)**，该集成依赖于网页抓取，而这已不再被允许。
 
 ## 所有变更
 
-当然，本版本还包含更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2022.10 完整更新日志](/changelogs/core-2022.10)
+当然，本版本还包含更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2022.10 完整更新日志](/home-assistant/changelogs/core-2022.10)

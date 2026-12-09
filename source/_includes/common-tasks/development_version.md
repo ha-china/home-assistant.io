@@ -34,6 +34,6 @@
 docker pull {{ site.installation.container }}:dev
 ```
 
-**[然后你需要使用新镜像重新创建容器。](/installation/linux#install-home-assistant-container)**
+**[然后你需要使用新镜像重新创建容器。](/home-assistant/installation/linux#install-home-assistant-container)**
 
 {% endif %}

@@ -56,7 +56,7 @@ hub:
 
 ## 了解更多
 
-- 要重新启动 hub，请使用 [重新加载](/actions/modbus.reload/) 动作。
+- 要重新启动 hub，请使用 [重新加载](/home-assistant/actions/modbus.reload/) 动作。
 
 {% include actions/try_it.md %}
 

@@ -12,7 +12,7 @@ ha_domain: nws
 
 提供 METAR 站点代码是可选的，如果不提供，将选择距离经纬度最近的站点。如果未提供站点，附近站点的列表将以 `DEBUG` 级别打印到日志中。站点也可以在 [NOAA 网站](https://www.cnrfc.noaa.gov/metar.php)上查找。只有三个字符的代码，例如 `ADW`，应加上字母 K 前缀，即 `KADW`。
 
-配置中的每个条目都会创建一个天气实体。每小时和白天/夜间预报通过 [`weather.get_forecasts` 动作](/integrations/weather#action-weatherget_forecasts)提供。每个预报所提供的时间是该预报的开始时间。配置后还会创建传感器作为已禁用的实体，用户可以启用它们。
+配置中的每个条目都会创建一个天气实体。每小时和白天/夜间预报通过 [`weather.get_forecasts` 动作](/home-assistant/integrations/weather#action-weatherget_forecasts)提供。每个预报所提供的时间是该预报的开始时间。配置后还会创建传感器作为已禁用的实体，用户可以启用它们。
 
 {% include integrations/actions.md %}
 

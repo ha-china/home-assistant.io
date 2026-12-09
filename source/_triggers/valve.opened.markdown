@@ -67,7 +67,7 @@ behavior:
   default: each
 for:
   description: >
-    阀门必须保持打开多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:30` 仅在阀门保持打开 30 秒后触发，这有助于忽略短暂或意外的打开。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    阀门必须保持打开多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:30` 仅在阀门保持打开 30 秒后触发，这有助于忽略短暂或意外的打开。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -79,7 +79,7 @@ for:
 
 ## 了解更多
 
-- 此触发器在阀门达到**打开**状态时做出反应。它不会对阀门仍在移动过程中的过渡状态**正在打开**做出反应。你可以在[阀门状态](/integrations/valve/#valve-states)中查看可用状态。
+- 此触发器在阀门达到**打开**状态时做出反应。它不会对阀门仍在移动过程中的过渡状态**正在打开**做出反应。你可以在[阀门状态](/home-assistant/integrations/valve/#valve-states)中查看可用状态。
 - 报告位置（0 到 100%）的阀门，只要其位置大于 0 即被视为打开。
 - 使用**至少持续**选项可以避免因短暂或意外的打开而产生误报，例如短暂的网络故障导致阀门重新报告其状态。
 - 此触发器适用于 Home Assistant 中的任何阀门实体，包括来自 MQTT、Z-Wave、Zigbee 和 ESPHome 等集成的水阀、燃气阀和气阀。

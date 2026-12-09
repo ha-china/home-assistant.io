@@ -35,10 +35,10 @@ condition: |
 
 ## 了解更多
 
-- 此条件不使用目标。它检查的是月相，而月相在地球上任何地方都相同，因此不依赖于你的[家庭位置](/docs/configuration/basic/)。
-- 月亮从新月渐盈至满月，然后从满月渐亏回到新月。如需相反的判断，请使用[月亮渐亏](/conditions/moon.is_waning/)。
+- 此条件不使用目标。它检查的是月相，而月相在地球上任何地方都相同，因此不依赖于你的[家庭位置](/home-assistant/docs/configuration/basic/)。
+- 月亮从新月渐盈至满月，然后从满月渐亏回到新月。如需相反的判断，请使用[月亮渐亏](/home-assistant/conditions/moon.is_waning/)。
 - 月相基于日期计算，因此每天最多变化一次。
-- 如果要测试某个具体的月相而不是盈亏方向，请使用[月相](/conditions/moon.is_phase/)。
+- 如果要测试某个具体的月相而不是盈亏方向，请使用[月相](/home-assistant/conditions/moon.is_phase/)。
 
 {% include conditions/try_it.md %}
 

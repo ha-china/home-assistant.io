@@ -45,7 +45,7 @@ Host:
 
 ### 灯光
 
-每个 Trimlight Edge Pro 控制器提供一个[灯光](/integrations/light/)实体。
+每个 Trimlight Edge Pro 控制器提供一个[灯光](/home-assistant/integrations/light/)实体。
 
 - **灯光**
   - **描述**：打开或关闭灯光，并设置亮度和静态颜色。该实体默认使用控制器的名称。

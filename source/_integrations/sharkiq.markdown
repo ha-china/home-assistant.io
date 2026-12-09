@@ -10,7 +10,7 @@ ha_domain: sharkiq
 
 {% include integrations/actions.md %}
 
-目前支持的 [Vacuum](/integrations/vacuum/)（吸尘器）动作有：
+目前支持的 [Vacuum](/home-assistant/integrations/vacuum/)（吸尘器）动作有：
 
 - `vacuum.start`
 - `vacuum.pause`

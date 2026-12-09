@@ -64,8 +64,8 @@ entity_id:
 
 ## 了解更多
 
-- 此触发器在 Home Assistant _请求_ 电视开机时触发，而不是在电视报告已开机时触发。若要响应电视实际报告已开机，请改用 [媒体播放器已开启](/triggers/media_player.turned_on/)。
-- 要从此触发器开启电视，请添加一个能够为其供电开机的动作，例如 [Wake-on-LAN](/integrations/wake_on_lan/) 或 [HDMI-CEC](/integrations/hdmi_cec/)。
+- 此触发器在 Home Assistant _请求_ 电视开机时触发，而不是在电视报告已开机时触发。若要响应电视实际报告已开机，请改用 [媒体播放器已开启](/home-assistant/triggers/media_player.turned_on/)。
+- 要从此触发器开启电视，请添加一个能够为其供电开机的动作，例如 [Wake-on-LAN](/home-assistant/integrations/wake_on_lan/) 或 [HDMI-CEC](/home-assistant/integrations/hdmi_cec/)。
 - 对于 Wake-on-LAN，请在电视的 **网络** 设置中启用 **LG Connect Apps**，或在较旧型号的 **常规** 设置中启用 **Mobile App**。具体设置名称因型号和 webOS 版本而异。
 - 当电视通过以太网连接到您的网络时，Wake-on-LAN 效果最佳，并且通常仅在 Home Assistant 与电视处于同一网络时才能工作。
 - 在电视的设备页面上，此触发器显示为 **设备被请求开启**。其工作方式相同。
@@ -76,7 +76,7 @@ entity_id:
 
 ### 自动化：使用 Wake-on-LAN 开启电视
 
-当有内容请求 LG webOS 电视开机时，发送一个 Wake-on-LAN 魔术数据包以通过网络为其开机。使用此示例前，请先设置 [Wake-on-LAN 集成](/integrations/wake_on_lan/)。
+当有内容请求 LG webOS 电视开机时，发送一个 Wake-on-LAN 魔术数据包以通过网络为其开机。使用此示例前，请先设置 [Wake-on-LAN 集成](/home-assistant/integrations/wake_on_lan/)。
 
 - **触发器**：请求打开电视
   - **实体**：客厅 LG 电视（`media_player.lg_webos_tv`）

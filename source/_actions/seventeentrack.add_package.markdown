@@ -78,9 +78,9 @@ package_friendly_name:
 ## 背景知识
 
 - 将此动作与仪表盘 {% term helpers %} 结合使用，可以创建一个自动化，当您在仪表盘中输入新包裹数据时，自动将包裹添加到 17Track：
-  - 为以下每个必填字段创建一个 [input text](/integrations/input_text/) 辅助元素：**Package tracking number to add**、**Package friendly name** 和 **17Track 服务**，然后将它们添加到仪表盘的新卡片中。
+  - 为以下每个必填字段创建一个 [input text](/home-assistant/integrations/input_text/) 辅助元素：**Package tracking number to add**、**Package friendly name** 和 **17Track 服务**，然后将它们添加到仪表盘的新卡片中。
   - 由于 **17Track 服务**（`config_entry_id`）的值一旦设置就不会改变，您可以在辅助元素中预先填写并保持固定。每次添加包裹时，只需填写前两个辅助元素。
-  - 您还可以创建一个 [input button](/integrations/input_button/) 辅助元素，并将其添加为自动化的触发器，具体请参阅[通过在仪表盘辅助元素中输入所有包裹数据来跟踪包裹的自动化示例](/actions/seventeentrack.add_package/#automation-track-a-package-by-entering-all-package-data-in-dashboard-helpers)。
+  - 您还可以创建一个 [input button](/home-assistant/integrations/input_button/) 辅助元素，并将其添加为自动化的触发器，具体请参阅[通过在仪表盘辅助元素中输入所有包裹数据来跟踪包裹的自动化示例](/home-assistant/actions/seventeentrack.add_package/#automation-track-a-package-by-entering-all-package-data-in-dashboard-helpers)。
 
 {% include actions/try_it.md %}
 

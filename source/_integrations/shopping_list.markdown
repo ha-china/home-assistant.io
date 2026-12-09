@@ -9,12 +9,12 @@ During onboarding, Home Assistant sets it up for you.
 The list is a to-do {% term entity %} called **Shopping list**.
 
 You find the list on the **To-do lists** dashboard in the sidebar.
-To show it on another dashboard, add a [To-do list card](/dashboards/todo-list/).
-With [Assist](/voice_control/), you can add items with your voice.
+To show it on another dashboard, add a [To-do list card](/home-assistant/dashboards/todo-list/).
+With [Assist](/home-assistant/voice_control/), you can add items with your voice.
 For example, say "Add eggs to my shopping list."
 
 The Shopping list integration has one list, and you can set it up only once.
-For more lists, add the [Local to-do](/integrations/local_todo/) integration, once for each list.
+For more lists, add the [Local to-do](/home-assistant/integrations/local_todo/) integration, once for each list.
 
 {% include integrations/config_flow.md %}
 

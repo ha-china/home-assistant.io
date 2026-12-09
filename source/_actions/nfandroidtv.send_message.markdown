@@ -157,7 +157,7 @@ action: |
 
 ### 自动化：启动 Final Fantasy XIV 时向电视发送一次性密码
 
-当您在 PlayStation 主机上启动 Final Fantasy XIV 时，自动将来自 [OTP 传感器](/integrations/otp/) 的一次性密码发送到您的电视，无需拿起其他设备即可轻松登录。
+当您在 PlayStation 主机上启动 Final Fantasy XIV 时，自动将来自 [OTP 传感器](/home-assistant/integrations/otp/) 的一次性密码发送到您的电视，无需拿起其他设备即可轻松登录。
 
 - **触发器**：状态改变，媒体标题变为 `FINAL FANTASY XIV Online`
 - **动作**：Notifications for Android TV / Fire TV: Send a notification message

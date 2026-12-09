@@ -95,7 +95,7 @@ ffmpeg_arguments:
 
 ### 图像质量
 
-通过 `ffmpeg_arguments` 配置参数，可以使用 [`ffmpeg` 摄像头](/integrations/camera.ffmpeg/) 支持的任何选项。
+通过 `ffmpeg_arguments` 配置参数，可以使用 [`ffmpeg` 摄像头](/home-assistant/integrations/camera.ffmpeg/) 支持的任何选项。
 
 其中一项特别有用的调整与视频大小有关。由于 Yi 的视频相当大（尤其是在 1080p 摄像头上），以下配置可将它们减小到易于管理的大小：
 
@@ -156,7 +156,7 @@ password:
   type: string
 {% endconfiguration %}
 
-请参阅[设备追踪集成页面](/integrations/device_tracker/)，了解如何配置要追踪的人员。
+请参阅[设备追踪集成页面](/home-assistant/integrations/device_tracker/)，了解如何配置要追踪的人员。
 
 ### 兼容性测试
 

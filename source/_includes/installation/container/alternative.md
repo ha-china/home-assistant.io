@@ -44,7 +44,7 @@
 sudo docker run --restart always -d --name homeassistant -v /PATH_TO_YOUR_CONFIG:/config --device=/PATH_TO_YOUR_USB_STICK -e TZ=Australia/Melbourne --net=host {{ site.installation.container }}:stable
 ```
 
-通过[按照此处的说明操作。](/integrations/zwave_js)完成 Z-Wave 配置的其余部分。
+通过[按照此处的说明操作。](/home-assistant/integrations/zwave_js)完成 Z-Wave 配置的其余部分。
 
 注意：要在 Synology NAS 上的 Docker 中更新您的 Home Assistant，您只需执行以下操作：
 

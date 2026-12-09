@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-05-0.44/components.png
 ---
 
-<a href='/integrations/#version/0.44'><img src='/images/blog/2017-05-0.44/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.44'><img src='/home-assistant/images/blog/2017-05-0.44/components.png' style='border: 0;box-shadow: none;'></a>
 
 本次发布带来了一些非常棒的新集成。其中最重要的是由 [Russell Cloran][@rcloran] 开发的 [原生 Zigbee 集成][zha docs]。这将使 Home Assistant 能够以原生方式控制 Philips Hue 灯光，而无需集线器！（IKEA Tradfri 灯光由于使用了不同的配置文件，暂不支持）
 

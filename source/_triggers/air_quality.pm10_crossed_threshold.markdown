@@ -56,7 +56,7 @@ trigger: |
 
 - 阈值类型决定了方向。选择**高于**（Above）时，浓度超过阈值即触发。选择**低于**（Below）时，浓度低于阈值即触发。
 - WHO 关于 24 小时平均 PM10 暴露的指导值为 45 μg/m³。根据您当地的环境，45 到 100 μg/m³ 之间的阈值是一个合理的起点。
-- 如果您想对浓度的每一次变化都做出反应，可以将此触发器与 [PM10 浓度变化](/triggers/air_quality.pm10_changed/)配合使用。
+- 如果您想对浓度的每一次变化都做出反应，可以将此触发器与 [PM10 浓度变化](/home-assistant/triggers/air_quality.pm10_changed/)配合使用。
 - 阈值单位为 μg/m³。以其他单位报告 PM10 的传感器永远不会匹配。如果您使用实体（entity）作为阈值，它也必须以 μg/m³ 为单位。
 
 {% include triggers/try_it.md %}

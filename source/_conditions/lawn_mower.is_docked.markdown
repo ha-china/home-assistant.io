@@ -56,7 +56,7 @@ behavior:
 for:
   description: >
     条件通过前割草机必须保持停靠的时长。接受时长格式，例如
-    `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
+    `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

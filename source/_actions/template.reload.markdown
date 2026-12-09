@@ -8,7 +8,7 @@ related_actions:
   - homeassistant.reload_custom_templates
 ---
 
-使用此操作可以重新加载你的[模板](/integrations/template/)实体，而无需重启 Home Assistant。在 YAML 中修改模板实体后运行此操作，更改即可立即生效。
+使用此操作可以重新加载你的[模板](/home-assistant/integrations/template/)实体，而无需重启 Home Assistant。在 YAML 中修改模板实体后运行此操作，更改即可立即生效。
 
 在用户界面中创建或编辑的模板辅助元素（helper）会在保存时自动更新，因此这些不需要使用此操作。
 
@@ -50,7 +50,7 @@ action: |
 - 只有管理员才能运行此操作。
 - 如果你的 YAML 配置无法加载，则不会重新加载任何内容，你当前的模板实体将继续正常工作。请查看日志以了解出了什么问题。
 - 重新加载完成后，Home Assistant 会触发 `event_template_reloaded` 事件。
-- 要一步重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
+- 要一步重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

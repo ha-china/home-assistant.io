@@ -48,7 +48,7 @@ value_template: >
 
 ## 数据更新
 
-该集成每 12 小时{% term polling "polling 轮询" %}一次证书。要触发立即检查，请使用 [`homeassistant.update_entity` 动作](/integrations/homeassistant/#action-update-entity)。
+该集成每 12 小时{% term polling "polling 轮询" %}一次证书。要触发立即检查，请使用 [`homeassistant.update_entity` 动作](/home-assistant/integrations/homeassistant/#action-update-entity)。
 
 ## 已知限制
 

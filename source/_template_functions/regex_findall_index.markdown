@@ -15,7 +15,7 @@ related_functions:
   - regex_replace
 ---
 
-`regex_findall_index` 模板过滤器会查找字符串中正则表达式（regex）模式的所有匹配项，并返回指定位置（索引）处的匹配。正则表达式是一种描述你要查找内容的特殊文本模式。此过滤器是使用 [`regex_findall`](/template-functions/regex_findall/) 然后按索引号从列表中选取一个结果的简写方式。
+`regex_findall_index` 模板过滤器会查找字符串中正则表达式（regex）模式的所有匹配项，并返回指定位置（索引）处的匹配。正则表达式是一种描述你要查找内容的特殊文本模式。此过滤器是使用 [`regex_findall`](/home-assistant/template-functions/regex_findall/) 然后按索引号从列表中选取一个结果的简写方式。
 
 当你知道传感器数值或文本包含多个匹配项，但只需要其中一个特定的匹配时，这会很有用。例如，传感器可能报告"23.5C / 45% humidity"，而你只想要第一个数字（温度）或第二个数字（湿度）。索引从 0 开始表示第一个匹配，1 表示第二个，依此类推。
 
@@ -91,7 +91,7 @@ output: |
 ## 需要了解的信息
 
 - 索引从 0 开始表示第一个匹配项。超出范围的索引会引发错误。
-- 返回匹配项的字符串形式。对于数字，请在此之后使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 进行转换。
+- 返回匹配项的字符串形式。对于数字，请在此之后使用 [`float`](/home-assistant/template-functions/float/) 或 [`int`](/home-assistant/template-functions/int/) 进行转换。
 
 {% include template_functions/try_it.md %}
 

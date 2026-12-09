@@ -13,7 +13,7 @@ ha_domain: nmap_tracker
 {% include integrations/config_flow.md %}
 
 一个自定义 Nmap 扫描器的示例：
-![nmap customization example](/images/integrations/nmap/nmap_customization_example.png)
+![nmap customization example](/home-assistant/images/integrations/nmap/nmap_customization_example.png)
 
 {% configuration_basic %}
 Network addresses to scan:
@@ -26,4 +26,4 @@ Raw configurable scan options for Nmap:
   description: Nmap 命令行参数，可用于配置 Nmap 扫描网络的方式。更多详情请参阅 [Nmap 参考指南](https://nmap.org/book/man.html)。
 {% endconfiguration_basic %}
 
-有关如何配置要追踪的人员的说明，请参阅[设备追踪器集成页面](/integrations/device_tracker/)。
+有关如何配置要追踪的人员的说明，请参阅[设备追踪器集成页面](/home-assistant/integrations/device_tracker/)。

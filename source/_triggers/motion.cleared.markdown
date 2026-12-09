@@ -73,7 +73,7 @@ behavior:
   default: each
 for:
   description: |
-    传感器必须保持未检测到运动多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    传感器必须保持未检测到运动多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -88,7 +88,7 @@ for:
 
 - 在过道区域（如走廊或入口）或非常具体的位置（如办公桌）使用单个传感器进行运动检测。
 - 在自动化中添加**至少持续**选项，以避免在有人仍在房间内时过快关闭设备。
-- 要在较大区域内实现可靠的运动检测，可以使用分组的运动传感器和 [input boolean](/integrations/input_boolean/) 辅助元素。
+- 要在较大区域内实现可靠的运动检测，可以使用分组的运动传感器和 [input boolean](/home-assistant/integrations/input_boolean/) 辅助元素。
 
 {% include triggers/try_it.md %}
 

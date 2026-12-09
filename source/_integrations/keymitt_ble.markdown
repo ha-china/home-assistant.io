@@ -8,7 +8,7 @@ ha_domain: keymitt_ble
 
 ## 前提条件
 
-要使用此集成，必须在运行 Home Assistant 的设备上设置好可用的 [Bluetooth](/integrations/bluetooth)。不需要 Naran/Keymitt 网关。
+要使用此集成，必须在运行 Home Assistant 的设备上设置好可用的 [Bluetooth](/home-assistant/integrations/bluetooth)。不需要 Naran/Keymitt 网关。
 
 在添加到 Home Assistant 之前，设备需要处于配对模式。要重置 MicroBot Push，请将其关闭后再打开，并在 LED 呈红色时立即按住推送按钮。大约 5 秒后，LED 会快速闪烁，此时松开按钮。如果配对模式已成功激活，LED 将闪烁蓝光。
 
@@ -26,7 +26,7 @@ ha_domain: keymitt_ble
 
 ## 错误代码和故障排除
 
-一旦 [Bluetooth](/integrations/bluetooth/) 集成启用并正常工作，该集成将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth/) 集成启用并正常工作，该集成将自动发现设备。
 
 由于设备在长时间无活动后会进入深度睡眠，在极端情况下响应时间可能长达一分钟。通常情况下会快得多。
 

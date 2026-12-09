@@ -76,31 +76,31 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@bram
 
 新的目标选择器改变了这一切。现在，你可以获得所选目标的完整上下文，并且可以准确看到你的动作将影响多少个实体。
 
-<img class="no-shadow" alt="Screenshot of a light action configuration with targets picked." src="/images/blog/2025-11/target-picker.png" />
+<img class="no-shadow" alt="Screenshot of a light action configuration with targets picked." src="/home-assistant/images/blog/2025-11/target-picker.png" />
 
 想深入了解？你可以展开任何楼层、区域或设备，准确查看其中包含哪些实体以及它们来自哪里。
 
-<img class="no-shadow" alt="Screenshot of the details of a target." src="/images/blog/2025-11/target-details.png" />
+<img class="no-shadow" alt="Screenshot of the details of a target." src="/home-assistant/images/blog/2025-11/target-details.png" />
 
 这让构建能够随你的家一起扩展的自动化变得容易得多。当你选择一个区域或楼层作为目标时，你的自动化会随着你添加或移除设备而自动调整。再也不用每次添加新灯或传感器时都更新自动化了。你的自动化就是能直接工作，这正是它应有的样子。
 
 ## 在自动化中添加触发器、条件和动作的全新方式
 
-众所周知，我们目前正在努力让自动化更容易创建。在[两个版本前](/blog/2025/09/03/release-20259/#automation-editor-sidebar)发布自动化侧边栏之后，我们现在推出了一个用于添加触发器、条件和动作的新对话框。
+众所周知，我们目前正在努力让自动化更容易创建。在[两个版本前](/home-assistant/blog/2025/09/03/release-20259/#automation-editor-sidebar)发布自动化侧边栏之后，我们现在推出了一个用于添加触发器、条件和动作的新对话框。
 
 这些改动纯粹是外观上的：对话框更大了，因此每个构建块的描述更易于阅读，并采用双栏布局，方便导航和选择构建块。
 
-<img class="no-shadow" alt="Screenshot of the new dialog to add an action." src="/images/blog/2025-11/add-automation-dialog.png" />
+<img class="no-shadow" alt="Screenshot of the new dialog to add an action." src="/home-assistant/images/blog/2025-11/add-automation-dialog.png" />
 
 构建块（用于执行更复杂的条件或动作序列，例如重复动作或将序列分支为多条路径）已被移到主对话框的第二个标签页中。现在只需一个入口即可向自动化中添加内容，而不是两个，大大减少了复杂自动化中按钮的数量。
 
-<img class="no-shadow" alt="Screenshot of the new dialog to add a building block to an action." src="/images/blog/2025-11/add-automation-dialog-blocks.png" />
+<img class="no-shadow" alt="Screenshot of the new dialog to add a building block to an action." src="/home-assistant/images/blog/2025-11/add-automation-dialog-blocks.png" />
 
 如上所述，这些改动目前纯粹是外观上的！但这个新对话框是接下来内容的基础，我们迫不及待地想在它最终落地时呈现给你。
 
 ## 在仪表盘上命名实体
 
-在几个版本之前，我们通过添加更多上下文对实体选择器进行了重大升级，让你可以轻松看到每个实体属于哪里（[2025 年 5 月版本](/blog/2025/05/07/release-20255/#picking-entities)）。在这个版本中，我们将同样的灵活性带到了你的仪表盘上。
+在几个版本之前，我们通过添加更多上下文对实体选择器进行了重大升级，让你可以轻松看到每个实体属于哪里（[2025 年 5 月版本](/home-assistant/blog/2025/05/07/release-20255/#picking-entities)）。在这个版本中，我们将同样的灵活性带到了你的仪表盘上。
 
 你现在可以选择名称在卡片上的显示方式：显示实体、设备、区域、楼层，甚至将它们组合起来。这让你可以完全控制仪表盘的外观和感觉。例如，在某个特定设备的专属区域中，你可以选择只显示实体名称，以避免在每张卡片上重复设备名称。
 
@@ -108,13 +108,13 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@bram
 
 最棒的是什么？如果你重命名了实体或设备，你的仪表盘会自动保持同步。不再需要手动编辑；一切都会自动更新。
 
-<img class="no-shadow" alt="Screenshot of the configuration dialog of a tile card." src="/images/blog/2025-11/card-naming.png" />
+<img class="no-shadow" alt="Screenshot of the configuration dialog of a tile card." src="/home-assistant/images/blog/2025-11/card-naming.png" />
 
 ## 能源饼图
 
 我们为设备能源图表添加了一个新布局："饼图" 🥧。你可以通过点击右上角的图标，在常规柱状图和新的饼图之间切换。
 
-<img class="no-shadow" alt="Screenshot showing the devices energy graph in pie layout." src="/images/blog/2025-11/pie-chart.png" />
+<img class="no-shadow" alt="Screenshot showing the devices energy graph in pie layout." src="/home-assistant/images/blog/2025-11/pie-chart.png" />
 
 这样做之后，其他能源卡片的右上角显得有些空旷，所以我们利用这个空间来显示所选时间段的总能源量。例如，如果日期选择器设置为今天，今天的太阳能总发电量将显示在太阳能发电图表卡片的角落。
 
@@ -122,7 +122,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@bram
 
 在这个版本中，你现在可以跟踪 Home Assistant 和附加组件（由 Supervisor 管理）更新的进度！进度包括下载和解压阶段，因此所需时间会因你的网速、CPU 性能和系统负载而异。因此，进度并不是完美的线性反映，但它仍然能很好地估计更新的进展程度。
 
-<img class="no-shadow" alt="Screen recording showing an add-on update with progress reporting." src="/images/blog/2025-11/supervisor-progress-report.gif" />
+<img class="no-shadow" alt="Screen recording showing an add-on update with progress reporting." src="/home-assistant/images/blog/2025-11/supervisor-progress-report.gif" />
 
 ## 集成
 
@@ -341,7 +341,7 @@ Home Assistant OS 以非常高效的方式保存所有日志，包括 Home Assis
 
 这些改进让一切更自然地融合在一起，使你的家居仪表盘不再像是一个设置界面，而更像是你家的真实写照。
 
-<img class="no-shadow" alt="New built-in dashboards in dashboards config panel" src="/images/blog/2025-11/config-dashboards.png" />
+<img class="no-shadow" alt="New built-in dashboards in dashboards config panel" src="/home-assistant/images/blog/2025-11/config-dashboards.png" />
 
 ## 补丁版本
 
@@ -597,11 +597,11 @@ Home Assistant OS 以非常高效的方式保存所有日志，包括 Home Assis
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解你可以前往的更多地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解你可以前往的更多地方。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将最新功能、社区动态以及支持 Open Home 的其他项目直接发送到你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，将最新功能、社区动态以及支持 Open Home 的其他项目直接发送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -867,4 +867,4 @@ Traccar 集成已更新为使用更安全的 API 令牌进行身份验证。这�
 
 ## 所有变更
 
-当然，本次发布还包含更多内容。您可以在此处查看所有变更的列表：[Home Assistant Core 2025.11 完整更新日志](/changelogs/core-2025.11)
+当然，本次发布还包含更多内容。您可以在此处查看所有变更的列表：[Home Assistant Core 2025.11 完整更新日志](/home-assistant/changelogs/core-2025.11)

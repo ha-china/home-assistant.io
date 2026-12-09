@@ -25,7 +25,7 @@ Verisure 报警控制面板平台允许你控制你的 [Verisure](https://www.ve
 
 前提是你已经按照上面的说明设置好了你的 Verisure 主机。
 
-`changed_by` 属性使你能够在[自动化](/getting-started/automation/)中根据布防/撤防报警的人执行不同的动作。
+`changed_by` 属性使你能够在[自动化](/home-assistant/getting-started/automation/)中根据布防/撤防报警的人执行不同的动作。
 
 ```yaml
 automation:

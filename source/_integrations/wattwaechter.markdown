@@ -8,7 +8,7 @@ ha_domain: wattwaechter
 
 同一集成还支持 **WattWächter Gas** 和 **WattWächter Wasser** 设备，它们可读取机械式燃气表或水表。
 
-使用此集成可以监测您的用电量、上网电量、电压、电流和功率因数，或您的燃气和用水量。收集的数据可用于[能源仪表盘](/home-energy-management)。
+使用此集成可以监测您的用电量、上网电量、电压、电流和功率因数，或您的燃气和用水量。收集的数据可用于[能源仪表盘](/home-assistant/home-energy-management)。
 
 ## 支持的设备
 
@@ -46,8 +46,8 @@ WattWächter Plus 提供基于您的智能电表通过 SML/OBIS 协议上报数�
 ### 功率传感器
 
 - **有功功率（W）**：当前消耗或回馈的功率。负值表示上网（回馈电网）。
-- **有功功率 L1 / L2 / L3（W）**：每相的有功功率。设备会根据电表情况，为每相上报一个数值。它上报该相的净功率（负值表示上网）或仅上报其消耗部分。默认禁用。要启用它，请参阅[禁用或启用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
-- **上网功率 L1 / L2 / L3（W）**：每相的上网功率（适用于单独上报该数据的电表）。默认禁用。要启用它，请参阅[禁用或启用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **有功功率 L1 / L2 / L3（W）**：每相的有功功率。设备会根据电表情况，为每相上报一个数值。它上报该相的净功率（负值表示上网）或仅上报其消耗部分。默认禁用。要启用它，请参阅[禁用或启用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **上网功率 L1 / L2 / L3（W）**：每相的上网功率（适用于单独上报该数据的电表）。默认禁用。要启用它，请参阅[禁用或启用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **消耗功率 / 上网功率（W）**：单独的输入和输出功率读数（适用于将其作为两个寄存器上报的电表）。
 - **绝对功率（W）**：不区分方向的功率（适用于上报无符号数值的电表）。
 - **无功功率 输入 / 输出（var）**：无功功率（如果您的电表有上报）。
@@ -82,7 +82,7 @@ WattWächter Gas 或 WattWächter Wasser 会为其介质创建以下传感器：
 
 ### 诊断传感器
 
-以下传感器以诊断实体类别创建，并且[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
+以下传感器以诊断实体类别创建，并且[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
 
 - **Wi-Fi 信号（dBm）**：设备的无线信号强度。
 - **Wi-Fi SSID**：设备所连接的无线网络名称。
@@ -103,7 +103,7 @@ WattWächter Gas 或 WattWächter Wasser 会为其介质创建以下传感器：
 
 ### 将您的能源数据添加到能源仪表盘
 
-WattWächter 集成提供的能源传感器可用于能源仪表盘。要添加您的数据，请按照[能源仪表盘文档](/home-energy-management)中的步骤操作。
+WattWächter 集成提供的能源传感器可用于能源仪表盘。要添加您的数据，请按照[能源仪表盘文档](/home-assistant/home-energy-management)中的步骤操作。
 
 使用**总用电量**传感器表示电网用电量，使用**总上网电量**传感器表示回馈到电网的电能。对于 WattWächter Gas，请将**燃气用量**传感器添加为燃气消耗。对于 WattWächter Wasser，请将**用水量**传感器添加为用水消耗。
 

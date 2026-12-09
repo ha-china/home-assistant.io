@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2019-06-release-94/google-ui.png
 ---
-<a href='/integrations/#version/0.94'><img src='/images/blog/2019-06-release-94/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.94'><img src='/home-assistant/images/blog/2019-06-release-94/components.png' style='border: 0;box-shadow: none;'></a>
 
 0.94 版本发布的时间到了，这个版本包含了一些非常棒的内容。我们正在努力打磨一切，为 Home Assistant 1.0 的重大发布做好准备。而且我们越来越接近了。事实上已经非常接近，这是第一个无需触碰文本编辑器即可安装和配置的版本！引导设置、配置集成、管理自动化和脚本，全部都可以在 UI 中完成。
 
@@ -23,7 +23,7 @@ og_image: /images/blog/2019-06-release-94/google-ui.png
 另一个很酷的新功能是全面改版了如何管理哪些实体通过 Home Assistant Link（以前称为 Home Assistant Cloud）暴露给 Google Assistant。现在，您可以在云 UI 中点击"管理实体"，即可进入 Google Assistant 实体管理器。在这里，您可以启用要暴露的实体，并且如果您认为合适，可以选择关闭车库门的二次验证（即要求输入 PIN 码）。
 
 <p class='img'>
-<img src='/images/blog/2019-06-release-94/google-ui.png' alt='Screenshot of the new user interface to manage which entities are exposed to Google Assistant.'>
+<img src='/home-assistant/images/blog/2019-06-release-94/google-ui.png' alt='Screenshot of the new user interface to manage which entities are exposed to Google Assistant.'>
 用于管理哪些实体暴露给 Google Assistant 的新用户界面截图。
 </p>
 

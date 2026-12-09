@@ -22,7 +22,7 @@ ha_domain: trafikverket_ferry
 ## 传感器
 
 - 根据所选条件得出的出发日期和时间。
-- 用于跟踪下一次出发之后两个班次的出发传感器（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- 用于跟踪下一次出发之后两个班次的出发传感器（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
 - 出发港。
 - 目的港。
 - 修改时间（此传感器默认停用）。

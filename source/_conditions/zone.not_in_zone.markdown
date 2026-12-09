@@ -68,7 +68,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 目标必须在区域外多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 目标必须在区域外多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -100,7 +100,7 @@ for:
 
 - 此条件使用人员和设备跟踪器实体报告的 `in_zones` 属性。
 {% include conditions/unavailable_targets.md entities="people and device trackers" %}
-- 要检查相反的状态，请使用[在地理位置区域中](/conditions/zone.in_zone/)。
+- 要检查相反的状态，请使用[在地理位置区域中](/home-assistant/conditions/zone.in_zone/)。
 
 {% include conditions/try_it.md %}
 

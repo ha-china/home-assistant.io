@@ -12,13 +12,13 @@ categories:
 - Core
 og_image: /images/blog/2022-04/social.png
 ---
-<a href='/integrations/#version/2022.4'><img src='/images/blog/2022-04/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2022.4'><img src='/home-assistant/images/blog/2022-04/social.png' style='border: 0;box-shadow: none;'></a>
 
 👋 我不知道该从哪里开始介绍这个版本；现在是四月，我可以向你保证：这个版本可不是开玩笑。说真的，它**满载**着各种功能和令人惊叹的新东西 🤯。
 
 本版本的重点是为用户界面添加功能，将以前只有使用 YAML 配置的用户才能体验到的用户体验和功能引入进来，让所有用户都能使用！这是在简化所有用户体验方面迈出的一大步。
 
-这些发布说明已经装不下更多内容了，但还有更多要说的！Zack 和 Paulus 承诺会在[时事通讯](/newsletter)中添加几个精彩的（独家）公告！顺便说一句，时事通讯已更名为：_[Building the Open Home](/newsletter)_。一定要去看看！
+这些发布说明已经装不下更多内容了，但还有更多要说的！Zack 和 Paulus 承诺会在[时事通讯](/home-assistant/newsletter)中添加几个精彩的（独家）公告！顺便说一句，时事通讯已更名为：_[Building the Open Home](/home-assistant/newsletter)_。一定要去看看！
 
 我想邀请你阅读下面这份（很长的）发布说明。我相信里面一定有很多你会喜欢和热爱的内容 ❤️。
 
@@ -74,7 +74,7 @@ og_image: /images/blog/2022-04/social.png
 除了启用/禁用实体之外，现在还可以隐藏它们。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-04/entity-hidden.png' alt='Screenshot showing the new option to hide an entity'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/entity-hidden.png' alt='Screenshot showing the new option to hide an entity'>
 你现在可以在实体设置中将实体标记为隐藏。
 </p>
 
@@ -90,13 +90,13 @@ og_image: /images/blog/2022-04/social.png
 
 使用分组是非常常见的用例，但直到现在，分组仍属于高级用例，只有 YAML 配置才能使用。从今天起，分组在 UI 中可用了！🎉
 
-<img class="no-shadow" src='/images/blog/2022-04/groups.png' alt='Screenshot showing adding groups from the UI'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/groups.png' alt='Screenshot showing adding groups from the UI'>
 
 选择你想要分组的实体类型，然后选择要添加的分组成员：完成！你可以对多种类型的实体进行分组：二进制传感器、卷帘、风扇、灯和媒体播放器；本版本还添加了对锁和开关分组的支持。
 
 还记得上面描述的隐藏实体功能吗？它对于隐藏灯具中的各个灯实体非常有用。因此，当你在 UI 中创建新分组时，可以选择自动隐藏所有分组成员！
 
-<img class="no-shadow" src='/images/blog/2022-04/group-hide-members.png' alt='Screenshot showing how to hide group members'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/group-hide-members.png' alt='Screenshot showing how to hide group members'>
 
 你的分组可以在 {% my helpers title="Configuration > Automations & Scripts > Helpers" %} 下找到，或者，如果你已经更新到此版本，点击下面的 my 按钮立即添加一个新分组：
 
@@ -159,7 +159,7 @@ Switch as X 可以在 {% my helpers title="Configuration > Automations & Scripts
 既然更新现在是实体，其他集成也可以提供它们了！例如，你的 LED 灯条的 WLED 固件更新将会显示出来，并且只需点击一下即可安装。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-04/update-install.gif' alt='Screen recording showing a WLED firmware update can be installed with a click'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/update-install.gif' alt='Screen recording showing a WLED firmware update can be installed with a click'>
 WLED 固件更新现在可以像其他任何更新一样安装。
 </p>
 
@@ -178,7 +178,7 @@ Home Assistant Supervisor（提供 Core、OS 和附加组件更新）、WLED、P
 这一切在本版本中都将改变：为 Home Assistant Core 和 Container 安装类型推出备份集成！
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-04/backups.png' alt='Screenshot showing backup creation in progress on a Home Assistant Core installation type.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/backups.png' alt='Screenshot showing backup creation in progress on a Home Assistant Core installation type.'>
 Home Assistant Core 和 Container 安装现在也可以备份其实例了。
 </p>
 
@@ -193,13 +193,13 @@ Home Assistant Core 和 Container 安装现在也可以备份其实例了。
 在上一个版本中，我们[添加了一个功能][triggered]，用于查看你创建的自动化是否正确触发。在发布派对直播期间，我们收到了提问：_"条件也可以这样做吗？"_；当然可以！
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-04/test-condition.gif' alt='Screen recording showing the new test button that allows you to test the condition'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/test-condition.gif' alt='Screen recording showing the new test button that allows you to test the condition'>
 每个条件现在都有一个小测试按钮，用于测试该条件当前是否通过。
 </p>
 
 此外，"已触发"栏也增加了一个新功能！你可以点击它来查看所有触发器变量数据的原始视图。如果你想使用这些信息创建高级条件或模板，这些数据会很有帮助。
 
-<img class="no-shadow" src='/images/blog/2022-04/triggered-variables.png' alt='Screenshot showing variable trigger data when the triggered notification is clicked'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/triggered-variables.png' alt='Screenshot showing variable trigger data when the triggered notification is clicked'>
 
 [triggered]: /blog/2022/03/02/release-20223/#triggered
 
@@ -209,12 +209,12 @@ Home Assistant Core 和 Container 安装现在也可以备份其实例了。
 
 因此，为了改进这一点，我们改变了这个行为。`zone` 实体的状态现在将显示当前在该地理位置区域中的[人数]；这更有用！此外，这也意味着地理位置区域现在也有历史记录了！
 
-<img class="no-shadow" src='/images/blog/2022-04/zone-state.png' alt='Screenshot showing the new numeric state of our zones'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/zone-state.png' alt='Screenshot showing the new numeric state of our zones'>
 
 这将大大简化自动化和脚本，例如，触发条件为：没人在家、所有人都在家、有人离开了家（或任何其他地理位置区域）。或者将其用作条件，在没人在家时阻止自动化运行。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-04/zone-condition.png' alt='Screenshot showing how to use zone with in a numeric condition'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/zone-condition.png' alt='Screenshot showing how to use zone with in a numeric condition'>
 该条件确保此自动化只会在有人在家时触发。
 </p>
 
@@ -224,7 +224,7 @@ Home Assistant Core 和 Container 安装现在也可以备份其实例了。
 
 有一个传感器以摄氏度测量温度，但你更希望它以华氏度显示？没问题！你现在可以直接从 UI 更改温度和压力传感器的测量单位。
 
-<img class="no-shadow" src='/images/blog/2022-04/adjust-unit-of-measurement.png' alt='Screenshot showing adjusting the unit for measurement for a temperature entity'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/adjust-unit-of-measurement.png' alt='Screenshot showing adjusting the unit for measurement for a temperature entity'>
 
 ## 调整长期统计数据
 
@@ -238,7 +238,7 @@ Home Assistant Core 和 Container 安装现在也可以备份其实例了。
 <svg width="24" height="24" viewBox="0 0 24 24"><path d="M22,13V22H2V19L22,13M21.68,7.06L16.86,4.46L17.7,7.24L7.58,10.24C6.63,8.95 4.82,8.67 3.53,9.62C2.24,10.57 1.96,12.38 2.91,13.67C3.85,14.97 5.67,15.24 6.96,14.29C7.67,13.78 8.1,12.97 8.14,12.09L18.26,9.09L19.1,11.87L21.68,7.06Z" /></svg>
 图标（位于你想要调整的统计信息旁边），按日期和时间搜索不正确的数据点并调整其值。
 
-<img class="no-shadow" src='/images/blog/2022-04/adjust-statistics.png' alt='Screenshot showing adjusting the long-term statistic history value.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04/adjust-statistics.png' alt='Screenshot showing adjusting the long-term statistic history value.'>
 
 {% my developer_statistics badge %}
 
@@ -277,7 +277,7 @@ Home Assistant 前端与其 Core 后端之间的通信层得到了极大改进�
 例如，我们现在有一个位置选择器，可以让你从地图上选取坐标。还有 RGB 颜色和色温选择器、图标、主题、时间、日期、日期时间选择器；实体、设备和区域选择器现在可以配置为接受多个实体、设备或区域！
 
 <p class='img'>
-<img class="no-shadow" src='/images/blueprints/selector-color-rgb.png' alt='Screenshot of the new color selector'>
+<img class="no-shadow" src='/home-assistant/images/blueprints/selector-color-rgb.png' alt='Screenshot of the new color selector'>
 新增的选择器之一：RGB 颜色；它也可以在蓝图中使用！
 </p>
 
@@ -902,11 +902,11 @@ automation:
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[订阅我们的 Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及 Open Home 其他新闻的最新消息。
+你更喜欢电子邮件？[订阅我们的 Open Home Newsletter](/home-assistant/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及 Open Home 其他新闻的最新消息。
 
 <!--more-->
 
@@ -967,7 +967,7 @@ Android TV 集成中先前已弃用的 YAML 配置已被移除。
 
 Android TV 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@tkdrob] - [#68339]）（[文档](/integrations/androidtv)）
+（[@tkdrob] - [#68339]）（[文档](/home-assistant/integrations/androidtv)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#68339]: https://github.com/home-assistant/core/pull/68339
@@ -980,7 +980,7 @@ Apple iCloud 集成中先前已弃用的 YAML 配置已被移除。
 
 Apple iCloud 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@balloob] - [#69006]）（[文档](/integrations/icloud)）
+（[@balloob] - [#69006]）（[文档](/home-assistant/integrations/icloud)）
 
 [@balloob]: https://github.com/balloob
 [#69006]: https://github.com/home-assistant/core/pull/69006
@@ -993,7 +993,7 @@ Awair 集成中先前已弃用的 YAML 配置已被移除。
 
 Awair 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@tkdrob] - [#68572]）（[文档](/integrations/awair)）
+（[@tkdrob] - [#68572]）（[文档](/home-assistant/integrations/awair)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#68572]: https://github.com/home-assistant/core/pull/68572
@@ -1006,7 +1006,7 @@ BMW Connected Drive 集成中先前已弃用的 YAML 配置已被移除。
 
 BMW Connected Drive 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@rikroe] - [#66965]）（[文档](/integrations/bmw_connected_drive)）
+（[@rikroe] - [#66965]）（[文档](/home-assistant/integrations/bmw_connected_drive)）
 
 [@rikroe]: https://github.com/rikroe
 [#66965]: https://github.com/home-assistant/core/pull/66965
@@ -1019,7 +1019,7 @@ Brunt 集成中先前已弃用的 YAML 配置已被移除。
 
 Brunt 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@balloob] - [#69024]）（[文档](/integrations/brunt)）
+（[@balloob] - [#69024]）（[文档](/home-assistant/integrations/brunt)）
 
 [@frenck]: https://github.com/frenck
 [#69024]: https://github.com/home-assistant/core/pull/69024
@@ -1036,7 +1036,7 @@ ClimaCell 作为一家公司已[更名为 Tomorrow.io](https://www.tomorrow.io/b
 
 在未来的版本中，我们将从 `climacell` 集成中移除大部分代码，以便迁移仍能进行，但原始集成将不再可用。
 
-（[@raman325] - [#68156]）（[文档](/integrations/climacell)）
+（[@raman325] - [#68156]）（[文档](/home-assistant/integrations/climacell)）
 
 [@raman325]: https://github.com/raman325
 [#68156]: https://github.com/home-assistant/core/pull/68156
@@ -1049,7 +1049,7 @@ CPU Speed 集成中先前已弃用的 YAML 配置已被移除。
 
 CPU Speed 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@frenck] - [#67166]）（[文档](/integrations/cpuspeed)）
+（[@frenck] - [#67166]）（[文档](/home-assistant/integrations/cpuspeed)）
 
 [@frenck]: https://github.com/frenck
 [#67166]: https://github.com/home-assistant/core/pull/67166
@@ -1062,7 +1062,7 @@ Deluge 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Deluge 已�
 
 你现有的 YAML 配置会在升级到此版本时自动导入；因此升级后可以安全地从你的 YAML 配置中移除。
 
-（[@tkdrob] - [#58789]）（[文档](/integrations/deluge)）
+（[@tkdrob] - [#58789]）（[文档](/home-assistant/integrations/deluge)）
 
 [@rappenze]: https://github.com/tkdrob
 [#65203]: https://github.com/home-assistant/core/pull/58789
@@ -1075,7 +1075,7 @@ Discord 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Discord �
 
 你现有的 YAML 配置会在升级到此版本时自动导入；因此升级后可以安全地从你的 YAML 配置中移除。
 
-（[@tkdrob] - [#61069]）（[文档](/integrations/discord)）
+（[@tkdrob] - [#61069]）（[文档](/home-assistant/integrations/discord)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#61069]: https://github.com/home-assistant/core/pull/61069
@@ -1088,7 +1088,7 @@ DNS IP 集成中先前已弃用的 YAML 配置已被移除。
 
 DNS IP 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@balloob] - [#69007]）（[文档](/integrations/dnsip)）
+（[@balloob] - [#69007]）（[文档](/home-assistant/integrations/dnsip)）
 
 [@balloob]: https://github.com/balloob
 [#69007]: https://github.com/home-assistant/core/pull/69007
@@ -1101,7 +1101,7 @@ Dune HD 集成此前已迁移为通过 UI 进行配置。通过 YAML 配置 Dune
 
 你现有的 YAML 配置已自动导入；因此可以安全地从你的 YAML 配置中移除。
 
-（[@tkdrob] - [#68381]）（[文档](/integrations/dunehd)）
+（[@tkdrob] - [#68381]）（[文档](/home-assistant/integrations/dunehd)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#68381]: https://github.com/home-assistant/core/pull/68381
@@ -1112,7 +1112,7 @@ Dune HD 集成此前已迁移为通过 UI 进行配置。通过 YAML 配置 Dune
 
 `partner` 参数在 2021 年已被弃用，但你的配置中仍可接受它。`partner` 选项现已被移除；请在更新之前从你的 YAML 配置中移除 `partner` 参数。
 
-（[@raman325] - [#68381]）（[文档](/integrations/eight_sleep)）
+（[@raman325] - [#68381]）（[文档](/home-assistant/integrations/eight_sleep)）
 
 [@raman325]: https://github.com/raman325
 [#68495]: https://github.com/home-assistant/core/pull/68495
@@ -1125,7 +1125,7 @@ Enphase Envoy 逆变器的 `last_reported` 属性现在是一个独立的时间�
 
 每个"最后上报"传感器默认处于禁用状态，因为它会产生大量的状态变更和数据库行。每个"最后上报"传感器可以在 UI 中启用。
 
-（[@bdraco] - [#68360]）（[文档](/integrations/enphase_envoy)）
+（[@bdraco] - [#68360]）（[文档](/home-assistant/integrations/enphase_envoy)）
 
 [@bdraco]: https://github.com/bdraco
 [#68360]: https://github.com/home-assistant/core/pull/68360
@@ -1138,7 +1138,7 @@ EZVIZ 集成中先前已弃用的 YAML 配置已被移除。
 
 EZVIZ 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@frenck] - [#69031]）（[文档](/integrations/ezviz)）
+（[@frenck] - [#69031]）（[文档](/home-assistant/integrations/ezviz)）
 
 [@frenck]: https://github.com/frenck
 [#69031]: https://github.com/home-assistant/core/pull/69031
@@ -1151,7 +1151,7 @@ Fibaro 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Fibaro 已�
 
 你现有的 YAML 配置会在升级到此版本时自动导入；因此升级后可以安全地从你的 YAML 配置中移除。
 
-（[@rappenze] - [#65203]）（[文档](/integrations/fibaro)）
+（[@rappenze] - [#65203]）（[文档](/home-assistant/integrations/fibaro)）
 
 [@rappenze]: https://github.com/rappenze
 [#65203]: https://github.com/home-assistant/core/pull/68702
@@ -1164,7 +1164,7 @@ File Size 集成已迁移为通过 UI 进行配置。通过 YAML 配置 File Siz
 
 你现有的 YAML 配置会在升级到此版本时自动导入；因此升级后可以安全地从你的 YAML 配置中移除。
 
-（[@gjohansson-ST] - [#67668]）（[文档](/integrations/filesize)）
+（[@gjohansson-ST] - [#67668]）（[文档](/home-assistant/integrations/filesize)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#67668]: https://github.com/home-assistant/core/pull/67668
@@ -1175,7 +1175,7 @@ File Size 传感器的附加属性已被提取为独立的传感器，这些传�
 
 如果你之前使用了这些属性中的任何一个，你的自动化、脚本等需要更新为使用新的传感器。
 
-（[@gjohansson-ST] - [#67668]）（[文档](/integrations/filesize)）
+（[@gjohansson-ST] - [#67668]）（[文档](/home-assistant/integrations/filesize)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#68702]: https://github.com/home-assistant/core/pull/68702
@@ -1188,7 +1188,7 @@ Fronius 集成中先前已弃用的 YAML 配置已被移除。
 
 Fronius 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@frenck] - [#69032]）（[文档](/integrations/fronius)）
+（[@frenck] - [#69032]）（[文档](/home-assistant/integrations/fronius)）
 
 [@frenck]: https://github.com/frenck
 [#69032]: https://github.com/home-assistant/core/pull/69032
@@ -1203,7 +1203,7 @@ Generic Camera 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Gen
 
 你现有的 YAML 配置会在升级到此版本时自动导入；因此升级后可以安全地从你的 YAML 配置中移除。
 
-（[@davet2001] - [#52360]）（[文档](/integrations/generic)）
+（[@davet2001] - [#52360]）（[文档](/home-assistant/integrations/generic)）
 
 [@davet2001]: https://github.com/davet2001
 [#52360]: https://github.com/home-assistant/core/pull/52360
@@ -1216,7 +1216,7 @@ Huawei LTE 集成中先前已弃用的 YAML 配置已被移除。
 
 Huawei LTE 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@scop] - [#68728]）（[文档](/integrations/huawei_lte)）
+（[@scop] - [#68728]）（[文档](/home-assistant/integrations/huawei_lte)）
 
 [@scop]: https://github.com/scop
 [#68728]: https://github.com/home-assistant/core/pull/68728
@@ -1229,7 +1229,7 @@ Launch Library 集成中先前已弃用的 YAML 配置已被移除。
 
 Launch Library 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@balloob] - [#69008]）（[文档](/integrations/launch_library)）
+（[@balloob] - [#69008]）（[文档](/home-assistant/integrations/launch_library)）
 
 [@balloob]: https://github.com/balloob
 [#69008]: https://github.com/home-assistant/core/pull/69008
@@ -1242,7 +1242,7 @@ LG webOS Smart TV 集成中先前已弃用的 YAML 配置已被移除。
 
 LG webOS Smart TV 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@thecode] - [#69043]）（[文档](/integrations/webostv)）
+（[@thecode] - [#69043]）（[文档](/home-assistant/integrations/webostv)）
 
 [@thecode]: https://github.com/thecode
 [#69043]: https://github.com/home-assistant/core/pull/69043
@@ -1253,7 +1253,7 @@ LG webOS Smart TV 现在通过 UI 进行配置，任何现有的 YAML 配置已�
 
 Mazda 服务 `start_engine`、`stop_engine`、`turn_on_hazard_lights` 和 `turn_off_hazard_lights` 已被弃用，并由按钮实体取代。请改用按钮实体。
 
-（[@bdr99] - [#67597]）（[文档](/integrations/mazda)）
+（[@bdr99] - [#67597]）（[文档](/home-assistant/integrations/mazda)）
 
 [@bdr99]: https://github.com/bdr99
 [#67597]: https://github.com/home-assistant/core/pull/67597
@@ -1262,7 +1262,7 @@ Mazda 服务 `start_engine`、`stop_engine`、`turn_on_hazard_lights` 和 `turn_
 
 Mazda 服务 `start_charging` 和 `stop_charging` 已被弃用，并由一个充电开关实体取代。请改用开关实体。
 
-（[@bdr99] - [#68025]）（[文档](/integrations/mazda)）
+（[@bdr99] - [#68025]）（[文档](/home-assistant/integrations/mazda)）
 
 [@bdr99]: https://github.com/bdr99
 [#68025]: https://github.com/home-assistant/core/pull/68025
@@ -1275,7 +1275,7 @@ Met.no 集成中先前已弃用的 YAML 配置已被移除。
 
 Met.no 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@frenck] - [#69027]）（[文档](/integrations/met)）
+（[@frenck] - [#69027]）（[文档](/home-assistant/integrations/met)）
 
 [@frenck]: https://github.com/frenck
 [#69027]: https://github.com/home-assistant/core/pull/69027
@@ -1288,7 +1288,7 @@ Met.no 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的
 
 先前已弃用的 `data_count` 已被移除。
 
-（[@janiversen] - [#67236]）（[文档](/integrations/modbus)）
+（[@janiversen] - [#67236]）（[文档](/home-assistant/integrations/modbus)）
 [@janiversen]: https://github.com/janiversen
 [#67236]: https://github.com/home-assistant/core/pull/67236
 
@@ -1298,7 +1298,7 @@ Met.no 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的
 
 对于使用非标准寄存器大小的设备，可以使用 "count" 来覆盖默认的寄存器数量。
 
-([@janiversen] - [#67268]) ([文档](/integrations/modbus))
+([@janiversen] - [#67268]) ([文档](/home-assistant/integrations/modbus))
 
 [@janiversen]: https://github.com/janiversen
 [#67268]: https://github.com/home-assistant/core/pull/67268
@@ -1310,7 +1310,7 @@ Met.no 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的
 
 不再支持 `write_registers`、`count=1` 的特殊情况。
 
-([@janiversen] - [#67268]) ([文档](/integrations/modbus))
+([@janiversen] - [#67268]) ([文档](/home-assistant/integrations/modbus))
 
 [@janiversen]: https://github.com/janiversen
 [#68678]: https://github.com/home-assistant/core/pull/68678
@@ -1324,7 +1324,7 @@ MySensors 集成在一年前已迁移为通过 UI 进行配置。
 
 您现有的 YAML 配置早已被自动导入；因此可以安全地从您的 YAML 配置中移除。
 
-([@MartinHjelmare] - [#68504]) ([文档](/integrations/mysensors))
+([@MartinHjelmare] - [#68504]) ([文档](/home-assistant/integrations/mysensors))
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#68504]: https://github.com/home-assistant/core/pull/68504
@@ -1337,7 +1337,7 @@ Nanoleaf 集成之前已弃用的 YAML 配置已被移除。
 
 Nanoleaf 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@balloob] - [#69004]) ([文档](/integrations/nanoleaf))
+([@balloob] - [#69004]) ([文档](/home-assistant/integrations/nanoleaf))
 
 [@balloob]: https://github.com/balloob
 [#69004]: https://github.com/home-assistant/core/pull/69004
@@ -1348,7 +1348,7 @@ Nanoleaf 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前�
 
 旧版 Works with Nest API 的弃用被暂停，直到 SDM API OAuth 注册的问题得到解决（因此这是一项"取消破坏性"的变更）。
 
-([@allenporter] - [#68715]) ([文档](/integrations/nest))
+([@allenporter] - [#68715]) ([文档](/home-assistant/integrations/nest))
 
 [@allenporter]: https://github.com/allenporter
 [#68715]: https://github.com/home-assistant/core/pull/68715
@@ -1362,7 +1362,7 @@ Home Assistant Core 2022.6 中移除。
 
 PI-Hole 集成现在提供 `update` 实体来替代这些已弃用的实体。
 
-([@mib1185] - [#68749]) ([文档](/integrations/pi_hole))
+([@mib1185] - [#68749]) ([文档](/home-assistant/integrations/pi_hole))
 
 [@mib1185]: https://github.com/mib1185
 [#68749]: https://github.com/home-assistant/core/pull/68749
@@ -1375,7 +1375,7 @@ PI-Hole 集成现在提供 `update` 实体来替代这些已弃用的实体。
 
 如果配置了多个 Plex 集成/服务器，使用媒体选择器添加 Plex 媒体项目的自动化和脚本可能需要更新。
 
-([@jjlawren] - [#68321]) ([文档](/integrations/plex))
+([@jjlawren] - [#68321]) ([文档](/home-assistant/integrations/plex))
 
 [@jjlawren]: https://github.com/jjlawren
 [#68321]: https://github.com/home-assistant/core/pull/68321
@@ -1389,7 +1389,7 @@ PI-Hole 集成现在提供 `update` 实体来替代这些已弃用的实体。
 
 本版本引入了 `select` 平台，提供这些属性值以及切换日程的功能。
 
-([@CoMPaTech] - [#68303]) ([文档](/integrations/plugwise))
+([@CoMPaTech] - [#68303]) ([文档](/home-assistant/integrations/plugwise))
 
 [@CoMPaTech]: https://github.com/CoMPaTech
 [#68303]: https://github.com/home-assistant/core/pull/68303
@@ -1403,7 +1403,7 @@ PI-Hole 集成现在提供 `update` 实体来替代这些已弃用的实体。
 
 其他设备使用基于邮政编码的 `outdoor_temperature` 的方式没有变化。
 
-([@CoMPaTech] - [#68303]) ([文档](/integrations/plugwise))
+([@CoMPaTech] - [#68303]) ([文档](/home-assistant/integrations/plugwise))
 
 [@CoMPaTech]: https://github.com/CoMPaTech
 [#68255]: https://github.com/home-assistant/core/pull/68255
@@ -1416,7 +1416,7 @@ PVOutput 集成之前已弃用的 YAML 配置已被移除。
 
 PVOutput 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#67162]) ([文档](/integrations/pvoutput))
+([@frenck] - [#67162]) ([文档](/home-assistant/integrations/pvoutput))
 
 [@frenck]: https://github.com/frenck
 [#67162]: https://github.com/home-assistant/core/pull/67162
@@ -1437,7 +1437,7 @@ PVOutput 传感器中所有之前已弃用的附加传感器属性现已被移�
 
 如果您在自动化或脚本中依赖这些属性，则需要调整它们以改用新的独立传感器。
 
-([@bdraco] - [#68481]) ([文档](/integrations/pvoutput))
+([@bdraco] - [#68481]) ([文档](/home-assistant/integrations/pvoutput))
 
 [@bdraco]: https://github.com/bdraco
 [#68481]: https://github.com/home-assistant/core/pull/68481
@@ -1454,7 +1454,7 @@ PVOutput 传感器中所有之前已弃用的附加传感器属性现已被移�
 
 属性大约占数据库大小的 21%（如果排除统计数据则为 28%）。在几个被分析的生产实例中，属性中有 82-88% 是另一组属性的重复。预计此变更平均可将数据库大小减少约 13-16%。
 
-([@bdraco] - [#68224]) ([文档](/integrations/recorder))
+([@bdraco] - [#68224]) ([文档](/home-assistant/integrations/recorder))
 
 [@bdraco]: https://github.com/bdraco
 [#68224]: https://github.com/home-assistant/core/pull/68224
@@ -1463,7 +1463,7 @@ PVOutput 传感器中所有之前已弃用的附加传感器属性现已被移�
 
 `domain` 列已从 `states` 表中移除。该 domain 可以从 `entity_id` 推导得出。
 
-([@bdraco] - [#68404]) ([文档](/integrations/recorder))
+([@bdraco] - [#68404]) ([文档](/home-assistant/integrations/recorder))
 
 [@bdraco]: https://github.com/bdraco
 [#68404]: https://github.com/home-assistant/core/pull/68404
@@ -1474,7 +1474,7 @@ PVOutput 传感器中所有之前已弃用的附加传感器属性现已被移�
 
 由于历史数据可以从 `astral` 库中推导而无需从数据库获取，因此决定从数据库中移除太阳属性，因为它经常在数据库中生成新的属性行。
 
-([@bdraco] - [#68404]) ([文档](/integrations/recorder))
+([@bdraco] - [#68404]) ([文档](/home-assistant/integrations/recorder))
 
 [@bdraco]: https://github.com/bdraco
 [#68887]: https://github.com/home-assistant/core/pull/68887
@@ -1527,7 +1527,7 @@ PVOutput 传感器中所有之前已弃用的附加传感器属性现已被移�
 
 对设备的信号重复支持已被移除。RFXCOM 会根据协议在内部按需重复数据包。
 
-([@elupus] - [#67675]) ([文档](/integrations/rfxtrx))
+([@elupus] - [#67675]) ([文档](/home-assistant/integrations/rfxtrx))
 
 [@elupus]: https://github.com/elupus
 [#67675]: https://github.com/home-assistant/core/pull/67675
@@ -1538,7 +1538,7 @@ PVOutput 传感器中所有之前已弃用的附加传感器属性现已被移�
 
 带有活动房间传感器（作为主要测量传感器）的 Sensibo Air 设备现在将从房间传感器获取温度和湿度。
 
-([@gjohansson-ST] - [#66949]) ([文档](/integrations/sensibo))
+([@gjohansson-ST] - [#66949]) ([文档](/home-assistant/integrations/sensibo))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#66949]: https://github.com/home-assistant/core/pull/66949
@@ -1549,7 +1549,7 @@ Sensibo 集成之前已弃用的 YAML 配置已被移除。
 
 Sensibo 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#69028]) ([文档](/integrations/sensibo))
+([@frenck] - [#69028]) ([文档](/home-assistant/integrations/sensibo))
 
 [@frenck]: https://github.com/frenck
 [#69028]: https://github.com/home-assistant/core/pull/69028
@@ -1560,7 +1560,7 @@ Sensibo 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前�
 
 Emonitor 的 `avg_power` 和 `max_power` 附加属性已被移除，现在拥有各自的传感器。
 
-([@bdraco] - [#68479]) ([文档](/integrations/emonitor))
+([@bdraco] - [#68479]) ([文档](/home-assistant/integrations/emonitor))
 
 [@bdraco]: https://github.com/bdraco
 [#68479]: https://github.com/home-assistant/core/pull/68479
@@ -1571,7 +1571,7 @@ Emonitor 的 `avg_power` 和 `max_power` 附加属性已被移除，现在拥有
 
 SleepIQ 集成中的睡眠号码软硬度传感器实体已被弃用，并将在未来的版本中移除。现已提供一个数字（number）实体，提供相同的信息，可以用来替代。
 
-([@mfugate1] - [#65841]) ([文档](/integrations/sleepiq))
+([@mfugate1] - [#65841]) ([文档](/home-assistant/integrations/sleepiq))
 
 [@mfugate1]: https://github.com/mfugate1
 [#65841]: https://github.com/home-assistant/core/pull/65841
@@ -1582,7 +1582,7 @@ SleepIQ 集成中的睡眠号码软硬度传感器实体已被弃用，并将在
 
 SoChain 集成已被禁用，其功能依赖于我们无法提供的旧版 Python 包。
 
-([@emontnemery] - [#68856]) ([文档](/integrations/sochain))
+([@emontnemery] - [#68856]) ([文档](/home-assistant/integrations/sochain))
 
 [@emontnemery-ST]: https://github.com/emontnemery
 [#68856]: https://github.com/home-assistant/core/pull/68856
@@ -1595,7 +1595,7 @@ Solax 集成之前已弃用的 YAML 配置已被移除。
 
 Solax 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@balloob] - [#69003]) ([文档](/integrations/solax))
+([@balloob] - [#69003]) ([文档](/home-assistant/integrations/solax))
 
 [@balloob]: https://github.com/balloob
 [#69003]: https://github.com/home-assistant/core/pull/69003
@@ -1612,7 +1612,7 @@ Sonos 设备的"来源"下拉列表中不再包含收藏项。它们已被移至
 
 进行此更改是为了尽量减少对数据库的写入。每次修改收藏项都会为每个 Sonos 设备重写数据库中完整的收藏列表。
 
-([@jjlawren] - [#67931]) ([文档](/integrations/sonos))
+([@jjlawren] - [#67931]) ([文档](/home-assistant/integrations/sonos))
 
 [@jjlawren]: https://github.com/jjlawren
 [#67931]: https://github.com/home-assistant/core/pull/67931
@@ -1625,7 +1625,7 @@ Supervisor 集成中用于显示 Home Assistant OS 和附加组件是否有可�
 
 Supervisor 集成现在提供 `update` 实体来替代这些已弃用的实体。
 
-([@ludeeus] - [#68475]) ([文档](/integrations/hassio))
+([@ludeeus] - [#68475]) ([文档](/home-assistant/integrations/hassio))
 
 [@ludeeus]: https://github.com/ludeeus
 [#68475]: https://github.com/home-assistant/core/pull/68475
@@ -1638,7 +1638,7 @@ SwitchBot 集成之前已弃用的 YAML 配置已被移除。
 
 SwitchBot 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@balloob] - [#69002]) ([文档](/integrations/switchbot))
+([@balloob] - [#69002]) ([文档](/home-assistant/integrations/switchbot))
 
 [@balloob]: https://github.com/balloob
 [#69002]: https://github.com/home-assistant/core/pull/69002
@@ -1652,7 +1652,7 @@ Home Assistant Core 2022.6 中移除。
 
 Synology DSM 集成现在提供一个 `update` 实体来替代这个已弃用的实体。
 
-([@mib1185] - [#68664]) ([文档](/integrations/synology_dsm))
+([@mib1185] - [#68664]) ([文档](/home-assistant/integrations/synology_dsm))
 
 [@mib1185]: https://github.com/mib1185
 [#68664]: https://github.com/home-assistant/core/pull/68664
@@ -1665,7 +1665,7 @@ Tankerkoenig 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Tanke
 
 您现有的 YAML 配置会在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-([@mib1185] - [#68386]) ([文档](/integrations/tankerkoenig))
+([@mib1185] - [#68386]) ([文档](/home-assistant/integrations/tankerkoenig))
 
 [@mib1185]: https://github.com/mib1185
 [#68386]: https://github.com/home-assistant/core/pull/68386
@@ -1676,7 +1676,7 @@ Tankerkoenig 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Tanke
 
 如果您有依赖此属性的自动化或脚本，则需要针对此变更进行调整。
 
-([@mib1185] - [#68925]) ([文档](/integrations/tankerkoenig))
+([@mib1185] - [#68925]) ([文档](/home-assistant/integrations/tankerkoenig))
 
 [@mib1185]: https://github.com/mib1185
 [#68925]: https://github.com/home-assistant/core/pull/68925
@@ -1687,7 +1687,7 @@ Tankerkoenig 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Tanke
 
 带有开启或关闭延迟的模板二进制传感器，以及基于触发器的二进制传感器，现在在 Home Assistant Core 启动时会初始化为上一次的状态，而不是 `unknown`。
 
-([@emontnemery] - [#67546] [#67546]) ([文档](/integrations/template))
+([@emontnemery] - [#67546] [#67546]) ([文档](/home-assistant/integrations/template))
 
 [@emontnemery]: https://github.com/emontnemery
 [#67546]: https://github.com/home-assistant/core/pull/67546
@@ -1701,7 +1701,7 @@ Tankerkoenig 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Tanke
 
 `is_active` 属性已被移除，因为它已经可以从读数中推导得出。由于这些传感器会产生大量的状态变化，新传感器默认未启用。可以在 UI 中启用它们。
 
-([@bdraco] - [#68345]) ([文档](/integrations/powerwall))
+([@bdraco] - [#68345]) ([文档](/home-assistant/integrations/powerwall))
 
 [@bdraco]: https://github.com/bdraco
 [#68345]: https://github.com/home-assistant/core/pull/68345
@@ -1714,7 +1714,7 @@ Trafikverket Train 集成已迁移为通过 UI 进行配置。通过 YAML 配置
 
 您现有的 YAML 配置会在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-([@gjohansson-ST] - [#65182]) ([文档](/integrations/trafikverket_train))
+([@gjohansson-ST] - [#65182]) ([文档](/home-assistant/integrations/trafikverket_train))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#65182]: https://github.com/home-assistant/core/pull/65182
@@ -1727,7 +1727,7 @@ Trafikverket Weather Station 集成之前已弃用的 YAML 配置已被移除。
 
 Trafikverket Weather Station 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@tkdrob] - [#68336]) ([文档](/integrations/trafikverket_weatherstation))
+([@tkdrob] - [#68336]) ([文档](/home-assistant/integrations/trafikverket_weatherstation))
 
 [@tkdrob]: https://github.com/tkdrob
 [#68336]: https://github.com/home-assistant/core/pull/68336
@@ -1739,7 +1739,7 @@ Trafikverket Weather Station 现在通过 UI 进行配置，任何现有的 YAML
 
 任何依赖这些属性的自动化或脚本都必须更新以反映这些变更。
 
-([@gjohansson-ST] - [#65233]) ([文档](/integrations/trafikverket_weatherstation))
+([@gjohansson-ST] - [#65233]) ([文档](/home-assistant/integrations/trafikverket_weatherstation))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#65233]: https://github.com/home-assistant/core/pull/65233
@@ -1750,7 +1750,7 @@ Trafikverket Weather Station 现在通过 UI 进行配置，任何现有的 YAML
 
 Unifi Protect 的最后触发（last tripped）属性现在是独立的时间戳传感器。为了尽量减少状态机和数据库中存储的数据量，这些传感器默认未启用。新传感器可以在 UI 中启用。
 
-([@bdraco] - [#68347]) ([文档](/integrations/awair))
+([@bdraco] - [#68347]) ([文档](/home-assistant/integrations/awair))
 
 [@bdraco]: https://github.com/bdraco
 [#68347]: https://github.com/home-assistant/core/pull/68347
@@ -1759,7 +1759,7 @@ Unifi Protect 的最后触发（last tripped）属性现在是独立的时间戳
 
 UniFi Protect 隐私模式开关现在被标记为配置实体。这意味着这些开关不再自动暴露或显示在自动生成的 Lovelace 仪表盘、Google Assistant、Alexa 或 HomeKit 上。
 
-([@balloob] - [#68954]) ([文档](/integrations/unifiprotect))
+([@balloob] - [#68954]) ([文档](/home-assistant/integrations/unifiprotect))
 
 [@balloob]: https://github.com/balloob
 [#68954]: https://github.com/home-assistant/core/pull/68954
@@ -1775,7 +1775,7 @@ UniFi Protect 隐私模式开关现在被标记为配置实体。这意味着这
 要获取您的 API 密钥，请前往
 UptimeRobot 网站上的 [My Settings](https://uptimerobot.com/dashboard#mySettings)，在页面底部您会找到您的密钥。
 
-([@chemelli74] - [#68224]) ([文档](/integrations/uptimerobot))
+([@chemelli74] - [#68224]) ([文档](/home-assistant/integrations/uptimerobot))
 
 [@chemelli74]: https://github.com/chemelli74
 [#68224]: https://github.com/home-assistant/core/pull/65394
@@ -1803,7 +1803,7 @@ UptimeRobot 网站上的 [My Settings](https://uptimerobot.com/dashboard#mySetti
 - 服务调用 `utility_meter.select_tariff` 将被移除。
 - 服务调用 `utility_meter.next_tariff` 将被移除。
 
-([@dgomes] - [#55690]) ([文档](/integrations/utility_meter))
+([@dgomes] - [#55690]) ([文档](/home-assistant/integrations/utility_meter))
 
 [@dgomes]: https://github.com/dgomes
 [#55690]: https://github.com/home-assistant/core/pull/55690
@@ -1816,7 +1816,7 @@ Version 集成之前已弃用的 YAML 配置已被移除。
 
 Version 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@balloob] - [#69010]) ([文档](/integrations/version))
+([@balloob] - [#69010]) ([文档](/home-assistant/integrations/version))
 
 [@balloob]: https://github.com/balloob
 [#69010]: https://github.com/home-assistant/core/pull/69010
@@ -1829,7 +1829,7 @@ Whois 集成之前已弃用的 YAML 配置已被移除。
 
 Whois 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#67163]) ([文档](/integrations/whois))
+([@frenck] - [#67163]) ([文档](/home-assistant/integrations/whois))
 
 [@frenck]: https://github.com/frenck
 [#67163]: https://github.com/home-assistant/core/pull/67163
@@ -1842,7 +1842,7 @@ WLED 的固件更新 `binary_sensor` 和 `button` 实体已被弃用，并将在
 
 取而代之的是，WLED 集成现在提供一个全新的 `update` 实体，替代这些实体提供的功能（并提供更多功能）。
 
-([@frenck] - [#68454]) ([文档](/integrations/wled))
+([@frenck] - [#68454]) ([文档](/home-assistant/integrations/wled))
 
 [@frenck]: https://github.com/frenck
 [#68454]: https://github.com/home-assistant/core/pull/68454
@@ -1855,7 +1855,7 @@ Yale Smart Alarm 集成之前已弃用的 YAML 配置已被移除。
 
 Yale Smart Alarm 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#69025]) ([文档](/integrations/yale_smart_alarm))
+([@frenck] - [#69025]) ([文档](/home-assistant/integrations/yale_smart_alarm))
 
 [@frenck]: https://github.com/frenck
 [#69025]: https://github.com/home-assistant/core/pull/69025
@@ -1868,7 +1868,7 @@ Yamaha Music Cast 集成之前已弃用的 YAML 配置已被移除。
 
 Yamaha Music Cast 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#69033]) ([文档](/integrations/yamaha_musiccast))
+([@frenck] - [#69033]) ([文档](/home-assistant/integrations/yamaha_musiccast))
 
 [@frenck]: https://github.com/frenck
 [#69033]: https://github.com/home-assistant/core/pull/69033
@@ -1881,7 +1881,7 @@ Yamaha Music Cast 现在通过 UI 进行配置，任何现有的 YAML 配置已�
 
 以前在这些情况下状态默认为 `off`。您可能需要在依赖 Z-Wave JS 警报器实体状态的自动化和脚本中考虑这一点。
 
-([@MartinHjelmare] - [#67172]) ([文档](/integrations/zwave_js))
+([@MartinHjelmare] - [#67172]) ([文档](/home-assistant/integrations/zwave_js))
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#67172]: https://github.com/home-assistant/core/pull/67172
@@ -1890,7 +1890,7 @@ Yamaha Music Cast 现在通过 UI 进行配置，任何现有的 YAML 配置已�
 
 Inovelli LZW36 风扇控制器在特定百分比下的风扇速度选择发生了变化。将百分比设置为 1% 将不再启用"微风"（breeze）模式；该功能改为通过预设（preset）访问。
 
-([@mkowalchuk] - [#60947]) ([文档](/integrations/zwave_js))
+([@mkowalchuk] - [#60947]) ([文档](/home-assistant/integrations/zwave_js))
 
 [@mkowalchuk]: https://github.com/mkowalchuk
 [#60947]: https://github.com/home-assistant/core/pull/60947
@@ -1949,4 +1949,4 @@ Inovelli LZW36 风扇控制器在特定百分比下的风扇速度选择发生�
 
 ## 所有变更
 
-当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2022.4 完整更新日志](/changelogs/core-2022.4)
+当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2022.4 完整更新日志](/home-assistant/changelogs/core-2022.4)

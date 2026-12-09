@@ -17,13 +17,13 @@ api: Google Tasks API
 api_link: https://console.cloud.google.com/apis/library/tasks.googleapis.com
 ---
 
-**Google Tasks** {% term integration %} 允许你将 [Google Tasks](https://support.google.com/tasks/answer/7675772) 连接到 Home Assistant。该集成会为每个任务列表添加一个[待办事项列表实体](/integrations/todo)（to-do list entity），让你可以从**待办事项列表**仪表盘创建、更新或删除列表中的项目。
+**Google Tasks** {% term integration %} 允许你将 [Google Tasks](https://support.google.com/tasks/answer/7675772) 连接到 Home Assistant。该集成会为每个任务列表添加一个[待办事项列表实体](/home-assistant/integrations/todo)（to-do list entity），让你可以从**待办事项列表**仪表盘创建、更新或删除列表中的项目。
 
 你可以在自动化中使用待办事项列表，例如当 Home Assistant 检测到设备电池电量低时添加一个新任务。结合 Home Assistant 语音助手使用时，你可以通过说类似 *Add clean out garage to personal task list* 的话来管理你的 Google Tasks。
 
 ## 前提条件
 
-你需要配置开发者凭据，以允许 Home Assistant 访问你的 Google 账户。这些凭据与 [Nest](/integrations/nest)、[Google Mail](/integrations/google_mail) 以及大多数其他 Google 集成所使用的凭据相同。它们与之前为 [Google 日历](/integrations/google)推荐的 *Device Auth* 凭据不同。
+你需要配置开发者凭据，以允许 Home Assistant 访问你的 Google 账户。这些凭据与 [Nest](/home-assistant/integrations/nest)、[Google Mail](/home-assistant/integrations/google_mail) 以及大多数其他 Google 集成所使用的凭据相同。它们与之前为 [Google 日历](/home-assistant/integrations/google)推荐的 *Device Auth* 凭据不同。
 
 {% include integrations/google_client_secret.md %}
 
@@ -39,7 +39,7 @@ Google Tasks 集成提供以下实体。
 
 #### 待办事项列表
 
-该集成会为每个任务列表创建一个[待办事项列表实体](/integrations/todo)。例如，一个名为 *My Tasks* 的 Google Tasks 列表将拥有一个名为 *My Tasks* 的 Home Assistant 待办事项列表实体。
+该集成会为每个任务列表创建一个[待办事项列表实体](/home-assistant/integrations/todo)。例如，一个名为 *My Tasks* 的 Google Tasks 列表将拥有一个名为 *My Tasks* 的 Home Assistant 待办事项列表实体。
 
 Google Tasks 集成可以创建、更新或删除待办事项列表中的项目。待办事项列表实体支持创建、更新和删除待办事项列表中的项目。待办事项列表项目支持以下字段：
 
@@ -51,7 +51,7 @@ Google Tasks 集成可以创建、更新或删除待办事项列表中的项目�
 
 ## 动作
 
-Google Tasks 集成提供待办事项列表实体支持的所有动作，包括检索、创建、更新和删除待办事项列表项目的动作，以及上述字段。详情请参阅[待办事项列表：动作](/integrations/todo#actions)文档。
+Google Tasks 集成提供待办事项列表实体支持的所有动作，包括检索、创建、更新和删除待办事项列表项目的动作，以及上述字段。详情请参阅[待办事项列表：动作](/home-assistant/integrations/todo#actions)文档。
 
 ## 示例
 
@@ -91,7 +91,7 @@ Google Tasks 集成初始时会获取一次任务列表，并为每个任务列�
 
 要解决此问题：
 
-1. 按照[应用程序凭据](/integrations/application_credentials/#deleting-application-credentials)中的说明删除任何现有的凭据。  
+1. 按照[应用程序凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)中的说明删除任何现有的凭据。  
 1. 按照上面[前提条件](#prerequisites)中的步骤操作。
 1. 按照上面[配置](#configuration)中的步骤操作。
 

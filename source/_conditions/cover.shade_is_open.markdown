@@ -61,7 +61,7 @@ behavior:
 for:
   description: >
     遮阳帘必须保持打开多长时间后条件才会通过。接受诸如
-    `00:05:00`（五分钟）的时长。有关所有可接受的格式，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
+    `00:05:00`（五分钟）的时长。有关所有可接受的格式，请参阅[自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

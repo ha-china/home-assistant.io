@@ -13,7 +13,7 @@ Home Assistant 内置了一个名为 `device_sun_light_trigger` 的{% term integ
 - 当太阳落山后有人回家时，打开灯光
 - 当所有人都离开家时，关闭灯光
 
-此集成需要启用 [sun](/integrations/sun/)、[device_tracker](/integrations/device_tracker/)、[person](/integrations/person/) 和 [light](/integrations/light/) 这些集成。
+此集成需要启用 [sun](/home-assistant/integrations/sun/)、[device_tracker](/home-assistant/integrations/device_tracker/)、[person](/home-assistant/integrations/person/) 和 [light](/home-assistant/integrations/light/) 这些集成。
 
 要启用此集成，请将以下几行添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}

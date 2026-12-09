@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2018-03-0.66/components.png
 ---
-<a href='/integrations/#version/0.66'><img src='/images/blog/2018-03-0.66/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.66'><img src='/home-assistant/images/blog/2018-03-0.66/components.png' style='border: 0;box-shadow: none;'></a>
 
 这是采用新发布周期后的第一个版本。在多出的这一周里，我们共发布了 4 个 beta 版本，总计包含 [26 项修复](https://github.com/home-assistant/home-assistant/milestone/128?closed=1)。所以这应该是有史以来最稳定的版本！
 
@@ -58,7 +58,7 @@ og_image: /images/blog/2018-03-0.66/components.png
 - Spotcrime 传感器：此更新要求传感器必须使用用户提供的 API 密钥作为配置项。默认密钥已从 Spotcrime 包中移除，并且该包也已修改为接受用户提供的 API 密钥。（[@jcconnell] - [#12926]）（[sensor.spotcrime docs]）（breaking change）
 - Smappee 传感器：修复了当前消耗的 SI 单位。总消耗应以 kWh 为单位，而不是 kW。（[@vandenberghev] - [#13190]）（[sensor.smappee docs]）（breaking change）
 - 系统监控传感器：系统监控组件报告的已用和可用交换空间现在以 MiB 而非 GiB 为单位。（[@DanNixon] - [#13148]）（[sensor.systemmonitor docs]）（breaking change）
-- HomeKit：`pincode` 参数已被弃用，因为 `HomeKit` 组件现在会自动生成一个，并在设置过程中以持久通知的形式显示。此外，默认的 `port` 已更改为 `51827`，以避免与 `homebridge` 产生潜在冲突。最后，为了修复一个重大 bug，我们需要更改配件 ID 的生成方式。这意味着所有之前的配件设置都需要重新配置。为避免未来的冲突，强烈建议从 `Home` 应用中移除 `Home Assistant Bridge` 并重新执行设置流程。（[HomeKit Setup](/integrations/homekit/#setup)）（[@cdce8p] - [#12997]）（[homekit docs]）（breaking change）（new-platform）
+- HomeKit：`pincode` 参数已被弃用，因为 `HomeKit` 组件现在会自动生成一个，并在设置过程中以持久通知的形式显示。此外，默认的 `port` 已更改为 `51827`，以避免与 `homebridge` 产生潜在冲突。最后，为了修复一个重大 bug，我们需要更改配件 ID 的生成方式。这意味着所有之前的配件设置都需要重新配置。为避免未来的冲突，强烈建议从 `Home` 应用中移除 `Home Assistant Bridge` 并重新执行设置流程。（[HomeKit Setup](/home-assistant/integrations/homekit/#setup)）（[@cdce8p] - [#12997]）（[homekit docs]）（breaking change）（new-platform）
 - Tibber：Tibber 传感器的名称和实体 ID 现在将与应用中的昵称相同。默认昵称是地址。因此，如果您没有在应用中更改昵称，一切应与之前相同。（[@clementhk] - [#13231]）（[sensor.tibber docs]）（breaking change）
 - Darksky 传感器：根据 dark sky api 文档，修复了 IS 单位下"Precip Intensity"和"Daily Max Precip Intensity"错误的测量单位。（[@cgtobi] - [#13415]）（[sensor.darksky docs]）（breaking change）
 - HomeMatic：锁现在归入锁组件（[@PH89] - [#11980]）（[homematic docs]）（[lock docs]）（[lock.homematic docs]）（breaking change）（new-platform）

@@ -65,7 +65,7 @@ override_metric:
 component_config:
   type: string
   required: false
-  description: 此属性包含特定于集成的覆盖值。格式请参见[在 YAML 中编辑实体设置](/integrations/homeassistant/#editing-entity-settings-in-yaml)。
+  description: 此属性包含特定于集成的覆盖值。格式请参见[在 YAML 中编辑实体设置](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_metric:
       type: string
@@ -74,7 +74,7 @@ component_config:
 component_config_domain:
   type: string
   required: false
-  description: 此属性包含特定于域的集成覆盖值。格式请参见[在 YAML 中编辑实体设置](/integrations/homeassistant/#editing-entity-settings-in-yaml)。
+  description: 此属性包含特定于域的集成覆盖值。格式请参见[在 YAML 中编辑实体设置](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_metric:
       type: string
@@ -83,7 +83,7 @@ component_config_domain:
 component_config_glob:
   type: string
   required: false
-  description: 此属性包含特定于集成的覆盖值。格式请参见[在 YAML 中编辑实体设置](/integrations/homeassistant/#editing-entity-settings-in-yaml)。
+  description: 此属性包含特定于集成的覆盖值。格式请参见[在 YAML 中编辑实体设置](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_metric:
       type: string

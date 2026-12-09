@@ -7,7 +7,7 @@ related_actions:
   - homeassistant.reload_all
 ---
 
-使用此操作可以重新加载您的 [RESTful](/integrations/rest/) 实体，而无需重启 Home Assistant。在修改 YAML 配置中的 `rest` 部分后运行它，以便更改立即生效。
+使用此操作可以重新加载您的 [RESTful](/home-assistant/integrations/rest/) 实体，而无需重启 Home Assistant。在修改 YAML 配置中的 `rest` 部分后运行它，以便更改立即生效。
 
 {% include actions/ui_header.md %}
 
@@ -45,7 +45,7 @@ action: |
 
 - 重新加载会移除您从配置中删除的 RESTful 实体，并添加您新添加的实体。
 - 如果您的 YAML 配置无法加载，则不会重新加载任何内容，您当前的 RESTful 实体将继续正常工作。请查看日志以了解出了什么问题。
-- 要一步重新加载所有内容，请使用 [Reload all Home Assistant configuration](/actions/homeassistant.reload_all/)。
+- 要一步重新加载所有内容，请使用 [Reload all Home Assistant configuration](/home-assistant/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

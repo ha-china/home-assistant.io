@@ -14,7 +14,7 @@ ha_domain: solax
 
 ### 可选的模板传感器
 
-如果您想转换来自多个面板的数值，或查看房屋的总用电量，可以使用[模板平台](/integrations/template)。
+如果您想转换来自多个面板的数值，或查看房屋的总用电量，可以使用[模板平台](/home-assistant/integrations/template)。
 
 ```yaml
 # Example configuration.yaml entry for template platform

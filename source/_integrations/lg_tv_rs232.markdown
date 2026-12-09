@@ -20,7 +20,7 @@ ha_domain: lg_tv_rs232
 
 ## 不支持的设备
 
-- 没有物理 RS-232C 端口的 LG 电视。2018 年起，许多入门级电视取消了串口。对于这些电视，请改用 [LG webOS Smart TV](/integrations/webostv/) 集成。
+- 没有物理 RS-232C 端口的 LG 电视。2018 年起，许多入门级电视取消了串口。对于这些电视，请改用 [LG webOS Smart TV](/home-assistant/integrations/webostv/) 集成。
 
 ## 前提条件
 

@@ -78,7 +78,7 @@ unit_of_measurement:
 
 #### 说明
 
-随机辅助元素通过 [`default_config:`](/integrations/default_config/) 提供，它默认包含在您的 {% term "`configuration.yaml`" %} 中。如果您移除了 `default_config:`，该选项将不再可用。
+随机辅助元素通过 [`default_config:`](/home-assistant/integrations/default_config/) 提供，它默认包含在您的 {% term "`configuration.yaml`" %} 中。如果您移除了 `default_config:`，该选项将不再可用。
 
 #### 解决方法
 

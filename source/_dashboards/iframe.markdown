@@ -12,10 +12,10 @@ related:
 
 网页卡片允许您将喜爱的网页直接嵌入到 Home Assistant 中。您还可以嵌入存储在 `<config-directory>/www` 文件夹中的文件，并使用 `/local/<file>` 来引用它们。
 
-网页卡片用于[网页仪表盘](/dashboards/dashboards/#webpage-dashboard)。
+网页卡片用于[网页仪表盘](/home-assistant/dashboards/dashboards/#webpage-dashboard)。
 
 <p class='img'>
-  <img width="500" src='/images/dashboards/iframe.png' alt='Windy weather radar as Webpage'>
+  <img width="500" src='/home-assistant/images/dashboards/iframe.png' alt='Windy weather radar as Webpage'>
   以网页形式显示的 Windy 天气雷达。
 </p>
 

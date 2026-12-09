@@ -142,7 +142,7 @@ Inverter size (Watt):
 - **Highest power peak time - today**：今天预计最高功率峰值的时间。
 - **Highest power peak time - tomorrow**：明天预计最高功率峰值的时间。
 
-以下传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您想使用它们，请在用户界面中启用：
+以下传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您想使用它们，请在用户界面中启用：
 
 - **Estimated power production - in 1 hour**：一小时后的预计功率产量，单位为瓦特。
 - **Estimated power production - in 12 hours**：十二小时后的预计功率产量，单位为瓦特。
@@ -150,12 +150,12 @@ Inverter size (Watt):
 
 ## 在能源仪表盘中使用预测
 
-如果您在[能源仪表盘](/docs/energy/solar-panels/)中跟踪您的太阳能电池板，可以将它们与 Forecast.Solar 配对。太阳能产量图表随后会显示预测产量以及电池板的实际发电量，让您一目了然地看到当天的实际表现是否符合预测。
+如果您在[能源仪表盘](/home-assistant/docs/energy/solar-panels/)中跟踪您的太阳能电池板，可以将它们与 Forecast.Solar 配对。太阳能产量图表随后会显示预测产量以及电池板的实际发电量，让您一目了然地看到当天的实际表现是否符合预测。
 
 要添加预测：
 
 1. 转到 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}。
-2. 在 **Solar panels** 下，选择您的太阳能产量条目。如果您尚未设置，请先参阅[集成您的太阳能电池板](/docs/energy/solar-panels/)。
+2. 在 **Solar panels** 下，选择您的太阳能产量条目。如果您尚未设置，请先参阅[集成您的太阳能电池板](/home-assistant/docs/energy/solar-panels/)。
 3. 在 **Solar production forecast** 下，选择 **Forecast.Solar**。
 4. 选择 **Save**。
 

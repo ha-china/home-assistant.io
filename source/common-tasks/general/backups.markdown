@@ -28,7 +28,7 @@ related:
 - **本地应用文件夹**包含您自己创建的应用的文件。已安装的应用及其数据在**应用**下备份。
 - **应用**允许您包含所有应用、不包含任何应用，或选择您想要的应用。
 
-某些操作仍使用较旧的术语。完整备份包含所有这些部分，除非您排除了历史记录。部分备份仅包含您选择的部分。例如，请参阅[创建完整备份](/actions/hassio.backup_full/)和[创建部分备份](/actions/hassio.backup_partial/)。
+某些操作仍使用较旧的术语。完整备份包含所有这些部分，除非您排除了历史记录。部分备份仅包含您选择的部分。例如，请参阅[创建完整备份](/home-assistant/actions/hassio.backup_full/)和[创建部分备份](/home-assistant/actions/hassio.backup_partial/)。
 
 在 Home Assistant Container 上，备份包含 Home Assistant 设置，以及（如果您选择的话）历史记录。应用、媒体和共享文件夹以及网络存储仅在 Home Assistant OS 上可用。
 
@@ -48,7 +48,7 @@ related:
 - 在 {% term "Home Assistant Operating System" %} 上，如果您以应用的形式运行该数据库，例如 **MariaDB** 应用，则该数据库会随应用一起备份。请将该应用包含在备份中。
 - 如果数据库运行在另一个系统上，则它永远不会包含在备份中。请单独备份它，例如使用该数据库的备份工具。
 
-有关其他数据库的更多信息，请参阅[自定义数据库引擎](/integrations/recorder/#custom-database-engines)。
+有关其他数据库的更多信息，请参阅[自定义数据库引擎](/home-assistant/integrations/recorder/#custom-database-engines)。
 
 ## 准备备份
 
@@ -57,12 +57,12 @@ related:
 1. 检查您的配置目录中是否包含大型数据库文件：
    - 前往 {% my system_health title="**设置** > **系统** > **修复**" %}。
    - 从三个点 {% icon "mdi:dots-vertical" %} 菜单中选择**系统信息**，在**Recorder**部分下查找**预计数据库大小（MiB）**。
-   - 默认情况下，数据保留 10 天。如果您已将其修改为更长的期限，请查看 [`recorder`](/integrations/recorder/) 集成页面，了解将数据库数据保持在不会引起问题的大小的选项。
+   - 默认情况下，数据保留 10 天。如果您已将其修改为更长的期限，请查看 [`recorder`](/home-assistant/integrations/recorder/) 集成页面，了解将数据库数据保持在不会引起问题的大小的选项。
    - 记下 `purge_keep_days` 选项以及包含和排除选项。
 2. 在 Home Assistant OS 上，要检查您总共使用了多少空间，请前往 {% my system_health title="**设置** > **系统** > **修复**" %}。
    - 从三个点 {% icon "mdi:dots-vertical" %} 菜单中选择**系统信息**，然后在 **Home Assistant Supervisor** > **磁盘使用情况**下查看。
-   - 如果您安装了不再使用的应用，请卸载这些应用。有些应用需要相当多的空间。有关步骤，请参阅[卸载应用](/common-tasks/os/apps/#uninstalling-an-app)。
-3. 如果您想将备份存储在网络存储上，而不仅仅是本地系统上，请按照[添加新网络存储](/common-tasks/os/#add-a-new-network-storage)上的步骤操作，并选择**备份**选项。
+   - 如果您安装了不再使用的应用，请卸载这些应用。有些应用需要相当多的空间。有关步骤，请参阅[卸载应用](/home-assistant/common-tasks/os/apps/#uninstalling-an-app)。
+3. 如果您想将备份存储在网络存储上，而不仅仅是本地系统上，请按照[添加新网络存储](/home-assistant/common-tasks/os/#add-a-new-network-storage)上的步骤操作，并选择**备份**选项。
 
 ## 设置自动备份流程
 
@@ -73,7 +73,7 @@ related:
    - 结果：将打开**加密密钥**步骤。
 3. 在**下载应急工具包**下，选择**下载**，并将文件存储在安全的地方。
    - 您需要应急工具包中的加密密钥来恢复您的备份。
-   - 要了解有关备份加密的更多信息，请参阅[备份应急工具包](/more-info/backup-emergency-kit/)的文档。
+   - 要了解有关备份加密的更多信息，请参阅[备份应急工具包](/home-assistant/more-info/backup-emergency-kit/)的文档。
 4. 选择**下一步**。
 5. 选择如何设置您的自动备份：
    - 要使用推荐的设置，请选择**推荐**。Home Assistant 每天备份除媒体、共享文件夹和本地应用文件夹之外的所有内容，并保留最近 3 个备份。它将备份存储在此系统上，如果您已登录，还会存储在 Home Assistant Link 上。
@@ -106,31 +106,31 @@ related:
 在系统崩溃的情况下，您可能需要备份。如果您只将备份存储在设备本身上，您将无法轻松访问它们。建议在另一个系统上（Home Assistant 之外）保留一份副本，最好还有一份异地副本。
 
 {% note %}
-您可以在[这里](/integrations/#backup)找到提供备份位置的集成概览。
+您可以在[这里](/home-assistant/integrations/#backup)找到提供备份位置的集成概览。
 {% endnote %}
 
 ### 关于 Home Assistant Link 上的备份存储
 
-如果您拥有 Home Assistant Link，您可以在 Home Assistant Link 上存储最大 5&nbsp;GB 的备份。此云存储空间可供所有现有和新的 Home Assistant Link 订阅者使用，无需额外费用。它存储一个备份文件：最后保存到 Home Assistant Link 的备份。这些备份始终是加密的。要恢复加密的备份，您需要存储在[备份应急工具包](/more-info/backup-emergency-kit/)中的加密密钥。
+如果您拥有 Home Assistant Link，您可以在 Home Assistant Link 上存储最大 5&nbsp;GB 的备份。此云存储空间可供所有现有和新的 Home Assistant Link 订阅者使用，无需额外费用。它存储一个备份文件：最后保存到 Home Assistant Link 的备份。这些备份始终是加密的。要恢复加密的备份，您需要存储在[备份应急工具包](/home-assistant/more-info/backup-emergency-kit/)中的加密密钥。
 
 ### 定义自动备份的备份位置
 
 1. 前往 {% my supervisor_backups title="**设置** > **系统** > **备份**" %}，然后在**自动备份**卡片上选择**配置备份设置**。
 2. 在**位置**下，打开您要使用的所有备份位置。
    - 如果您在列表中没有看到 Home Assistant Link，说明您没有[登录](https://www.nabucasa.com/config/)。
-   - 如果您想备份到您的 NAS（例如 [Synology](/integrations/synology_dsm/#backup-location)）或云服务提供商（例如 [Google Drive](/integrations/google_drive/) 或 [Microsoft OneDrive](/integrations/onedrive/)），请查看它们的集成文档，了解设置 Home Assistant 备份的具体说明。
-   - 如果您没有看到您的网络存储或本地磁盘，说明您尚未以**备份**用途添加它。请按照[添加新网络存储](/common-tasks/os/#add-a-new-network-storage)或[添加本地磁盘](/common-tasks/os/#adding-a-local-disk)上的步骤操作，并选择**备份**用途。
+   - 如果您想备份到您的 NAS（例如 [Synology](/home-assistant/integrations/synology_dsm/#backup-location)）或云服务提供商（例如 [Google Drive](/home-assistant/integrations/google_drive/) 或 [Microsoft OneDrive](/home-assistant/integrations/onedrive/)），请查看它们的集成文档，了解设置 Home Assistant 备份的具体说明。
+   - 如果您没有看到您的网络存储或本地磁盘，说明您尚未以**备份**用途添加它。请按照[添加新网络存储](/home-assistant/common-tasks/os/#add-a-new-network-storage)或[添加本地磁盘](/home-assistant/common-tasks/os/#adding-a-local-disk)上的步骤操作，并选择**备份**用途。
 3. 要更改某个位置的加密或保留设置，请选择其旁边的齿轮图标 {% icon "mdi:cog" %}。
    - 在**加密**下，选择**关闭**或**打开**。Home Assistant Link 上的备份始终是加密的。
    - 在**此系统的保留设置**或其他位置的保留设置下，选择**使用全局设置**，或仅为该位置设置保留策略。Home Assistant Link 始终只保留一个备份。
 
 ## 使用备份动作创建备份自动化
 
-如果 UI 中提供的备份自动化设置不符合您的使用场景，您可以使用 [`backup.create_automatic`](/actions/backup.create_automatic/) 动作手动配置您自己的备份自动化。
+如果 UI 中提供的备份自动化设置不符合您的使用场景，您可以使用 [`backup.create_automatic`](/home-assistant/actions/backup.create_automatic/) 动作手动配置您自己的备份自动化。
 
 在您自己的自动化中使用 {% my tools_perform_action service="backup.create_automatic" %} 动作，可以让您按照您喜欢的任何计划创建自动备份，甚至可以在其周围添加条件和动作。例如，您可以创建一个由日历触发、打开您的 NAS、等待其上线，然后触发备份的自动化。
 
-要在自动备份失败时收到通知，请使用[备份集成](/integrations/backup/#event-entity)的事件实体和传感器。
+要在自动备份失败时收到通知，请使用[备份集成](/home-assistant/integrations/backup/#event-entity)的事件实体和传感器。
 
 ## 创建手动备份
 
@@ -167,8 +167,8 @@ related:
 
 在 {% term "Home Assistant Operating System" %} 上，您还可以直接从 `backup` 文件夹复制备份。
 
-1. 如果尚未操作，请使用其中列出的一种方法[配置对 Home Assistant 文件的访问](/common-tasks/os/#configuring-access-to-files)。
-   - 例如，[使用 Samba share 应用](/common-tasks/os/#installing-and-using-the-samba-share-app)。
+1. 如果尚未操作，请使用其中列出的一种方法[配置对 Home Assistant 文件的访问](/home-assistant/common-tasks/os/#configuring-access-to-files)。
+   - 例如，[使用 Samba share 应用](/home-assistant/common-tasks/os/#installing-and-using-the-samba-share-app)。
 2. 在文件资源管理器中，访问 Home Assistant，打开 `backup` 文件夹并将文件复制到您的计算机。
 
 ## 从 Home Assistant Link 下载备份
@@ -192,7 +192,7 @@ related:
 
 在 {% term "Home Assistant Operating System" %} 上，Home Assistant 可以在更新应用之前创建该应用的备份。此应用更新备份包含该应用及其数据，因此您可以在需要时回退到应用的先前版本。
 
-- 应用更新备份存储在默认的本地备份位置。默认是系统本身，除非您添加了用于备份的网络存储或本地磁盘。您添加的第一个具有 **备份** 用途的存储将成为默认位置。详情请参阅[默认本地备份位置](/common-tasks/os/#default-local-backup-location)。
+- 应用更新备份存储在默认的本地备份位置。默认是系统本身，除非您添加了用于备份的网络存储或本地磁盘。您添加的第一个具有 **备份** 用途的存储将成为默认位置。详情请参阅[默认本地备份位置](/home-assistant/common-tasks/os/#default-local-backup-location)。
 - 默认情况下，Home Assistant 为每个应用保留一个应用更新备份，并删除较旧的备份。
 - 自动备份的保留策略不会删除应用更新备份。
 
@@ -247,9 +247,9 @@ Home Assistant 直接从备份进行恢复，而不会先创建临时副本。�
 
 #### 前提条件
 
-- 此步骤假设您已经在目标设备上完成了[安装](/installation/)步骤，并且现在正在查看[引导设置](/getting-started/onboarding/)过程中的欢迎界面。
+- 此步骤假设您已经在目标设备上完成了[安装](/home-assistant/installation/)步骤，并且现在正在查看[引导设置](/home-assistant/getting-started/onboarding/)过程中的欢迎界面。
 - 您创建备份所用设备的登录凭据。
-- 包含解密备份所需密钥的[备份应急工具包](/more-info/backup-emergency-kit/)。
+- 包含解密备份所需密钥的[备份应急工具包](/home-assistant/more-info/backup-emergency-kit/)。
 - 在 {% term "Home Assistant Operating System" %} 上，系统必须满足以下条件，否则恢复不会开始：
   - 已连接到互联网。
   - 上传备份后至少有 2&nbsp;GB 的可用存储空间。
@@ -285,23 +285,23 @@ Home Assistant 直接从备份进行恢复，而不会先创建临时副本。�
 3. 在对话框中，选择您要恢复的所有部分。
       - 您当前的系统将被您选择恢复的部分覆盖。
       - 如果您想恢复包含所有目录和应用的完整配置，请选择所有内容。
-4. 输入存储在创建备份的系统的[备份应急工具包](/more-info/backup-emergency-kit/)中的加密密钥。
-   - 恢复后，新备份将使用保存在已恢复设置中的加密密钥。通常，这就是您输入的密钥。为确保您拥有正确的密钥，请在恢复后重新[下载应急工具包](/more-info/backup-emergency-kit/#storing-the-backup-emergency-kit-somewhere-safe)。
+4. 输入存储在创建备份的系统的[备份应急工具包](/home-assistant/more-info/backup-emergency-kit/)中的加密密钥。
+   - 恢复后，新备份将使用保存在已恢复设置中的加密密钥。通常，这就是您输入的密钥。为确保您拥有正确的密钥，请在恢复后重新[下载应急工具包](/home-assistant/more-info/backup-emergency-kit/#storing-the-backup-emergency-kit-somewhere-safe)。
    - 如果密钥不被接受，请参阅[加密密钥不被接受](#symptom-the-provided-encryption-key-was-incorrect)。
 5. 要开始该过程，请选择 **恢复备份**。
    - 恢复可能需要一段时间，具体取决于数据量。
    - 请不要刷新页面。只需等待。
      - 如果您刷新页面，您将看到“未找到”消息。这是因为系统正在关闭、擦除并从备份重新安装。在此期间，它将无法访问。
-   - 如果您之前的安装直接为 [`http` 集成](/integrations/http) 启用了证书，则恢复完成后，它将不再响应 `http://` 请求。在这种情况下，请改用 `https://`（添加了 `s`）。
+   - 如果您之前的安装直接为 [`http` 集成](/home-assistant/integrations/http) 启用了证书，则恢复完成后，它将不再响应 `http://` 请求。在这种情况下，请改用 `https://`（添加了 `s`）。
 6. 在登录界面，输入您创建备份所用系统的凭据。
    - 登录密码和用户名必须与您创建备份时使用的相同。
    - 您的仪表盘应显示与您创建备份时相同的所有元素。
    - 如果某些设备显示为不可用，您可能需要唤醒电池供电的设备。
-7. 如果您在之前的系统上连接了[网络存储](/common-tasks/os/#network-storage)，请前往 {% my storage title="**设置** > **系统** > **存储**" %}，并检查每个网络存储是否已列出并已连接。
+7. 如果您在之前的系统上连接了[网络存储](/home-assistant/common-tasks/os/#network-storage)，请前往 {% my storage title="**设置** > **系统** > **存储**" %}，并检查每个网络存储是否已列出并已连接。
    - 如果在恢复过程中无法访问某个共享，其设置仍会被恢复。请确保该共享可用。然后，在网络存储旁边，选择重新加载 {% icon "mdi:reload" %} 按钮。
-   - 如果缺少某个网络存储，请重新添加。步骤请参阅[添加新的网络存储](/common-tasks/os/#add-a-new-network-storage)。
+   - 如果缺少某个网络存储，请重新添加。步骤请参阅[添加新的网络存储](/home-assistant/common-tasks/os/#add-a-new-network-storage)。
 8. 如果您有 Zigbee 设备，并且迁移到了内置 Zigbee 无线电的新设备：
-   - 由于这现在是不同的 Zigbee 无线电，您需要[迁移 Zigbee](/integrations/zha/#migrating-to-a-new-zigbee-adapter-inside-zha)。
+   - 由于这现在是不同的 Zigbee 无线电，您需要[迁移 Zigbee](/home-assistant/integrations/zha/#migrating-to-a-new-zigbee-adapter-inside-zha)。
 
 ### 在您当前的系统上恢复备份
 
@@ -332,7 +332,7 @@ Home Assistant 直接从备份进行恢复，而不会先创建临时副本。�
 4. 选择 **恢复**。
    - 结果：将打开 **恢复备份** 对话框。
    - 如果备份使用的加密密钥与此系统上的不同，请输入该密钥。
-   - 如果您恢复 Home Assistant 设置，新备份将使用保存在这些设置中的加密密钥。为确保您拥有正确的密钥，请在恢复后重新[下载应急工具包](/more-info/backup-emergency-kit/#storing-the-backup-emergency-kit-somewhere-safe)。
+   - 如果您恢复 Home Assistant 设置，新备份将使用保存在这些设置中的加密密钥。为确保您拥有正确的密钥，请在恢复后重新[下载应急工具包](/home-assistant/more-info/backup-emergency-kit/#storing-the-backup-emergency-kit-somewhere-safe)。
    - 如果密钥不被接受，请参阅[加密密钥不被接受](#symptom-the-provided-encryption-key-was-incorrect)。
    - 要开始恢复，请选择 **恢复**。
    - 这可能需要一段时间，具体取决于需要压缩或解压缩的数据量。
@@ -370,7 +370,7 @@ Home Assistant 直接从备份进行恢复，而不会先创建临时副本。�
 
 #### 描述
 
-系统无法可靠地读取或写入备份要写入的存储。这可能是 Home Assistant 自身的存储，或者是您用作备份位置的[网络存储](/common-tasks/os/#network-storage)。
+系统无法可靠地读取或写入备份要写入的存储。这可能是 Home Assistant 自身的存储，或者是您用作备份位置的[网络存储](/home-assistant/common-tasks/os/#network-storage)。
 
 如果是 Home Assistant 自身的存储，备份往往是最先失败的操作，因为它要读写大量文件。同样的问题也可能影响 Home Assistant 的其他部分，例如记录历史或保存设置。
 
@@ -397,24 +397,24 @@ Home Assistant 直接从备份进行恢复，而不会先创建临时副本。�
    - 如果您在其他位置没有备份，则无法通过 Home Assistant 获取本地备份。
    - 要将以后的备份也存储到其他位置，请参阅[定义备份位置](#defining-backup-locations)。
 4. 如果您的所有备份都存储在本地，请将最新的一个复制到另一台设备。可使用以下方式之一：
-   - 从备份页面[下载它](#downloading-your-local-backups)。即使 Home Assistant 只能在[恢复模式](/integrations/recovery_mode/)下启动，此方法也有效。
-   - 在 {% term "Home Assistant Operating System" %} 上，如果已安装 [Samba share 应用](/common-tasks/os/#installing-and-using-the-samba-share-app)，可以从 `backup` 文件夹复制它。
+   - 从备份页面[下载它](#downloading-your-local-backups)。即使 Home Assistant 只能在[恢复模式](/home-assistant/integrations/recovery_mode/)下启动，此方法也有效。
+   - 在 {% term "Home Assistant Operating System" %} 上，如果已安装 [Samba share 应用](/home-assistant/common-tasks/os/#installing-and-using-the-samba-share-app)，可以从 `backup` 文件夹复制它。
 5. 如果您无法下载或复制备份，它可能已损坏。请尝试更早的备份。
-6. 确保您拥有要恢复的备份的加密密钥。密钥位于[备份应急工具包](/more-info/backup-emergency-kit/)中。
+6. 确保您拥有要恢复的备份的加密密钥。密钥位于[备份应急工具包](/home-assistant/more-info/backup-emergency-kit/)中。
    - 如果您已没有应急工具包，请立即下载：前往 {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}。在 **Encryption key** 卡片上，在 **Download emergency kit** 旁边选择 **Download**。
    - 此应急工具包包含您当前的密钥。如果您在创建备份之后更改了密钥，则需要更改之前的应急工具包。Home Assistant 已不再保留旧密钥。
    - 当前密钥也存储在受影响的存储上。如果您在保存密钥之前更换了存储，则无法恢复使用该密钥的备份。
 7. 重启系统，然后创建一个新备份。某些错误（如只读文件系统）在重启后可能会消失。
-   - 要重启，请参阅[重启系统](/common-tasks/general/restarting/#rebooting-the-system)。
-   - 如果存储通过 USB 连接（如外置 SSD），请改为[关闭系统](/common-tasks/general/restarting/#shutting-down-the-system)。重新连接线缆，然后再次启动系统。
+   - 要重启，请参阅[重启系统](/home-assistant/common-tasks/general/restarting/#rebooting-the-system)。
+   - 如果存储通过 USB 连接（如外置 SSD），请改为[关闭系统](/home-assistant/common-tasks/general/restarting/#shutting-down-the-system)。重新连接线缆，然后再次启动系统。
    - 如果错误再次出现且存储通过 USB 连接，请尝试更换线缆或适配器。
 8. 在 {% term "Home Assistant Operating System" %} 上，检查存储设备的磨损程度。前往 {% my storage title="**Settings** > **System** > **Storage**" %}。
    - 在 **Disk metrics** 卡片上，**Lifetime** 显示设备预期寿命已使用的比例。设备以估算值的形式报告此数据。
    - 较高的数值可以解释这些错误。较低的数值也不能排除设备故障的可能。
    - **Lifetime** 仅对报告其磨损程度的 NVMe SSD 和 eMMC 存储显示。
-9. 如果错误持续出现，请更换存储设备。然后，在新存储上[安装 Home Assistant](/installation/)，并在[引导设置期间恢复备份](#restoring-a-backup-during-onboarding)。
-   - 如果您在 {% term "Home Assistant Operating System" %} 上更换 SD 卡，也可以将数据迁移到 SSD。具体步骤请参阅[使用外部数据盘](/common-tasks/os/#using-external-data-disk)。
-   - 如果 Home Assistant 还显示修复项 **Unhealthy system - Operating System error: Bad message**，请参阅 [Operating System error: Bad message](/more-info/unhealthy/oserror_bad_message/)。
+9. 如果错误持续出现，请更换存储设备。然后，在新存储上[安装 Home Assistant](/home-assistant/installation/)，并在[引导设置期间恢复备份](#restoring-a-backup-during-onboarding)。
+   - 如果您在 {% term "Home Assistant Operating System" %} 上更换 SD 卡，也可以将数据迁移到 SSD。具体步骤请参阅[使用外部数据盘](/home-assistant/common-tasks/os/#using-external-data-disk)。
+   - 如果 Home Assistant 还显示修复项 **Unhealthy system - Operating System error: Bad message**，请参阅 [Operating System error: Bad message](/home-assistant/more-info/unhealthy/oserror_bad_message/)。
 
 {% enddetails %}
 
@@ -426,13 +426,13 @@ Home Assistant 直接从备份进行恢复，而不会先创建临时副本。�
 
 #### 描述
 
-在 Home Assistant 创建备份之前，[Recorder](/integrations/recorder/) 会停止向其数据库写入，以确保备份中的数据库是完整的。Recorder 会先完成它正在处理的工作。如果这花费的时间超过 30 秒，备份就会失败。
+在 Home Assistant 创建备份之前，[Recorder](/home-assistant/integrations/recorder/) 会停止向其数据库写入，以确保备份中的数据库是完整的。Recorder 会先完成它正在处理的工作。如果这花费的时间超过 30 秒，备份就会失败。
 
 例如，这可能由以下情况之一引起：
 
 - Recorder 正在执行维护。默认情况下，它每晚 04:12 清理旧数据，并在每月的第二个星期日重新打包数据库。
 - 数据库很大，或者 Home Assistant 向其中写入大量数据。
-- 存储速度慢。例如，您使用 U 盘作为[数据盘](/common-tasks/os/#using-external-data-disk)。SSD 要快得多。
+- 存储速度慢。例如，您使用 U 盘作为[数据盘](/home-assistant/common-tasks/os/#using-external-data-disk)。SSD 要快得多。
 
 这只在使用默认的 SQLite 数据库时发生。如果您使用 MariaDB 或 PostgreSQL，Home Assistant 不会锁定数据库，因此不会出现此错误。
 
@@ -615,8 +615,8 @@ Home Assistant 只针对自动备份显示此修复项。在下一次没有错�
    - 如果防火墙或 DNS 过滤器阻止了 `checkonline.home-assistant.io`，请为恢复允许它。
 2. 如果错误与可用空间有关，请释放存储空间。然后，再次启动恢复。
    - 错误会显示有多少可用存储空间，例如 `not enough free space (1.2GB) left on the device`。
-   - 要查看有多少可用存储空间以及是什么占用了它，请参考 [查看可用磁盘空间](/more-info/free-space/#viewing-the-available-disk-space)。
-   - 有关释放存储空间的方法（例如删除过时的备份），请参考 [清理存储空间](/more-info/free-space/)。
+   - 要查看有多少可用存储空间以及是什么占用了它，请参考 [查看可用磁盘空间](/home-assistant/more-info/free-space/#viewing-the-available-disk-space)。
+   - 有关释放存储空间的方法（例如删除过时的备份），请参考 [清理存储空间](/home-assistant/more-info/free-space/)。
    - 已上传的备份也会占用存储空间。在小型存储设备上，一个大型备份可能导致剩余空间不足 2&nbsp;GB。在这种情况下，请使用更大的存储设备。
 3. 如果错误提示系统不健康，请修复错误中列出的每个问题。然后，再次启动恢复。
    - 问题列在短横线之后。例如，`system is not healthy - docker` 列出了问题 `docker`。
@@ -675,7 +675,7 @@ Home Assistant 只针对自动备份显示此修复项。在下一次没有错�
 
 #### 解决方法
 
-1. 检查加密密钥。使用创建该备份的系统的 [备份应急工具包](/more-info/backup-emergency-kit/) 中的密钥。
+1. 检查加密密钥。使用创建该备份的系统的 [备份应急工具包](/home-assistant/more-info/backup-emergency-kit/) 中的密钥。
    - 如果你在创建备份之后更改了加密密钥，请使用旧密钥。
 2. 使用备份的另一个副本。例如，[从 Home Assistant Link 重新下载它](#downloading-a-backup-from-home-assistant-link)，或者使用来自你的网络存储或其他备份位置的副本。
    - 如果你自己复制了该文件，请重新复制一次。然后，检查副本与原始文件大小是否相同。
@@ -697,17 +697,17 @@ Home Assistant 只针对自动备份显示此修复项。在下一次没有错�
 - 你输入的是你要恢复到的系统的密钥，而不是创建备份的系统的密钥。例如，新安装的系统有自己的密钥。
 - 你在创建备份之后更改了加密密钥。备份仍然使用旧密钥。
 - 你在下载应急工具包之后，从另一个备份恢复了 Home Assistant 设置。这也恢复了保存在那些设置中的加密密钥，因此恢复之后创建的备份会使用该密钥。
-- 备份是通过 [**Create a full backup**](/actions/hassio.backup_full/) 或 [**Create a partial backup**](/actions/hassio.backup_partial/) 动作创建的，并且该动作设置了自己的 **Password**。备份随后会使用该密码，而不是应急工具包中的密钥。
+- 备份是通过 [**Create a full backup**](/home-assistant/actions/hassio.backup_full/) 或 [**Create a partial backup**](/home-assistant/actions/hassio.backup_partial/) 动作创建的，并且该动作设置了自己的 **Password**。备份随后会使用该密码，而不是应急工具包中的密钥。
 - 备份已损坏。Home Assistant 无法区分损坏的备份和错误的密钥。
 
 #### 解决方法
 
-1. 找到创建该备份的系统的 [备份应急工具包](/more-info/backup-emergency-kit/)。
+1. 找到创建该备份的系统的 [备份应急工具包](/home-assistant/more-info/backup-emergency-kit/)。
    - 应急工具包是一个文本文件，文件名类似于 `home_assistant_backup_emergency_kit_<date>.txt`。在 `Instance:` 下方显示系统的名称，在 `Date:` 下方显示你下载它的时间。
 2. 如果你在创建备份之后更改了加密密钥，请使用更改之前的应急工具包。当你更改密钥时，Home Assistant 会将其作为 **Download old emergency kit** 提供。
 3. 从应急工具包中复制密钥并粘贴。密钥由七组四个字符组成，用连字符分隔。请包含连字符。
    - 如果备份是由某个动作使用其自己的 **Password** 创建的，请改为输入该密码。它不具有应急工具包密钥的格式。
 4. 如果密钥仍然不被接受，备份可能已损坏。请参考 [备份无法读取](#symptom-a-backup-cant-be-read)。
-5. 如果你不再拥有密钥，请参考 [我丢失了备份加密密钥](/more-info/backup-emergency-kit/#i-lost-my-backup-encryption-key-how-can-i-get-it-back)。
+5. 如果你不再拥有密钥，请参考 [我丢失了备份加密密钥](/home-assistant/more-info/backup-emergency-kit/#i-lost-my-backup-encryption-key-how-can-i-get-it-back)。
 
 {% enddetails %}

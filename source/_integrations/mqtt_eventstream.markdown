@@ -31,7 +31,7 @@ subscribe_topic:
   required: false
   type: string
 ignore_event:
-  description: 不会通过 MQTT 发送的[事件](/docs/configuration/events/)列表。
+  description: 不会通过 MQTT 发送的[事件](/home-assistant/docs/configuration/events/)列表。
   required: false
   type: list
 {% endconfiguration %}

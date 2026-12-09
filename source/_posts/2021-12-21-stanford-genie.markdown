@@ -8,7 +8,7 @@ author_twitter: balloob
 categories: Video
 og_image: /images/blog/2021-12-stanford-genie/social.png
 ---
-上周我们举办了 [State of the Open Home](/state-of-the-open-home/) 活动，其中包含了一场 [Genie](https://genie.stanford.edu) 的演示。
+上周我们举办了 [State of the Open Home](/home-assistant/state-of-the-open-home/) 活动，其中包含了一场 [Genie](https://genie.stanford.edu) 的演示。
 
 Genie 是由 [Stanford OVAL](https://oval.cs.stanford.edu/) 开发的开放、注重隐私的虚拟助手。在那场令人印象深刻的演示中，他们展示了其最新功能。演示分别运行在一台刷入自定义固件的百度音箱和一台 Pi Zero 上。在这两种情况下，它都会连接到作为官方 Home Assistant 附加组件运行的 Genie 服务器来施展魔法。
 
@@ -21,4 +21,4 @@ Genie 是 Almond 项目的后继者。在各种资助和赞助商的帮助下，
 
 如果你最终在家中用上了 Genie，别忘了分享这份热爱，分享你的演示和教程。
 
-![Genie logo](/images/blog/2021-12-stanford-genie/social.png)
+![Genie logo](/home-assistant/images/blog/2021-12-stanford-genie/social.png)

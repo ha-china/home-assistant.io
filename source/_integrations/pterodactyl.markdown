@@ -55,7 +55,7 @@ Account API key:
 - 停止服务器
 - 重启服务器
 
-还提供以下按钮，但[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
+还提供以下按钮，但[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
 
 - 强制停止服务器
 

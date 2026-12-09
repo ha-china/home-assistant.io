@@ -107,7 +107,7 @@ output: "Night mode is active"
 
 ### 与 iif 一起用于显示文本
 
-将 `bool` 与 [`iif`](/template-functions/iif/) 结合使用，将状态转换为便于阅读的标签。
+将 `bool` 与 [`iif`](/home-assistant/template-functions/iif/) 结合使用，将状态转换为便于阅读的标签。
 
 {% example %}
 template: |

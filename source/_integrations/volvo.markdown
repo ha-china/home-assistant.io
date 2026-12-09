@@ -46,7 +46,7 @@ related:
 {% note %}
 Home Assistant 将使用 Nabu Casa 提供的账户关联功能与 Volvo 进行身份验证。此服务**免费提供**，不需要 Nabu Casa 订阅，也是使用此集成的首选方式。
 
-如果您禁用了 [Home Assistant Link 集成](/integrations/cloud/)，请阅读“使用自定义应用程序凭据”部分。
+如果您禁用了 [Home Assistant Link 集成](/home-assistant/integrations/cloud/)，请阅读“使用自定义应用程序凭据”部分。
 {% endnote %}
 
 {% details "Using custom application credentials" icon="mdi:account-key" %}
@@ -64,7 +64,7 @@ Home Assistant 将使用 Nabu Casa 提供的账户关联功能与 Volvo 进行�
    - **Scopes**：确保全部选中（您需要展开各个部分）。
    - **Redirect URI(s)**：添加 `https://my.home-assistant.io/redirect/oauth`。
 3. 点击 **View summary** 并**确认**。
-4. 从确认页面获取 `client id` 和 `client secret`，并**将它们添加**到您的[应用程序凭据](/integrations/application_credentials)中。
+4. 从确认页面获取 `client id` 和 `client secret`，并**将它们添加**到您的[应用程序凭据](/home-assistant/integrations/application_credentials)中。
 
 要使其正常工作，您需要配置 [My Home Assistant](https://my.home-assistant.io/)，使其指向您本地的 Home Assistant 实例。有关此功能的更多信息，请查看 [FAQ](https://my.home-assistant.io/faq/)。
 

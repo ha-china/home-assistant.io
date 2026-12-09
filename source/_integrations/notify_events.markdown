@@ -109,4 +109,4 @@ images 和 files 的每个条目都具有以下属性：
 | `name`                       | 否       | 结果文件名       |
 | `mime_type`                  | 否       | 文件 MIME 类型   |
 
-要有效地使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要有效地使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。

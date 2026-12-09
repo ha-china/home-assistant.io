@@ -46,7 +46,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
@@ -55,7 +55,7 @@ availability_mode:
   type: string
   default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
@@ -73,7 +73,7 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
   required: false
   type: boolean
   default: true
@@ -91,7 +91,7 @@ entity_picture:
   required: false
   type: string
 icon:
-  description: 实体的[图标](/integrations/homeassistant/#icon)。
+  description: 实体的[图标](/home-assistant/integrations/homeassistant/#icon)。
   required: false
   type: icon
 image_encoding:
@@ -103,7 +103,7 @@ image_topic:
   required: exclusive
   type: string
 json_attributes_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上收到的消息中提取 JSON 字典。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上收到的消息中提取 JSON 字典。
   required: false
   type: template
 json_attributes_topic:
@@ -119,7 +119,7 @@ unique_id:
   required: false
   type: string
 url_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `url_topic` 上收到的消息中提取图像 URL。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `url_topic` 上收到的消息中提取图像 URL。
   required: false
   type: template
 url_topic:

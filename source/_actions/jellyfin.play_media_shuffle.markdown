@@ -7,7 +7,7 @@ description: "开始随机播放 Jellyfin 目录，替换当前的播放队列�
 
 使用此动作可以从您的 Jellyfin 媒体库中随机播放一个目录，例如整部剧集、电视节目或某一季。Jellyfin API 支持在开始播放时对目录进行随机排序。这会立即用随机排序后的媒体替换客户端当前的播放队列。
 
-要按顺序播放媒体而不进行随机播放，请改用 [Play media](/actions/media_player.play_media/)。
+要按顺序播放媒体而不进行随机播放，请改用 [Play media](/home-assistant/actions/media_player.play_media/)。
 
 {% include actions/ui_header.md %}
 
@@ -56,7 +56,7 @@ media:
 
 ## 了解更多
 
-- 要查找您想要播放的内容的 `media_content_id`，请使用 [`media_player.browse_media`](/actions/media_player.browse_media/) 和 [`media_player.search_media`](/actions/media_player.search_media/) 动作浏览或搜索您的媒体库。
+- 要查找您想要播放的内容的 `media_content_id`，请使用 [`media_player.browse_media`](/home-assistant/actions/media_player.browse_media/) 和 [`media_player.search_media`](/home-assistant/actions/media_player.search_media/) 动作浏览或搜索您的媒体库。
 - 随机播放适用于目录，例如某部剧集、电视节目或某一季。
 
 {% include actions/targets.md domain="media_player" %}

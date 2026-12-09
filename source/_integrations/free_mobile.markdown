@@ -14,7 +14,7 @@ related:
 在开始之前，您必须在 Free Mobile 账户中启用短信 API 选项（位于“Gérer mon compte -> Mes Options”）。启用此选项后会自动生成一个令牌（token），配置中需要用到它。
 
 <p class='img'>
-<img src='/images/integrations/free_mobile/token.png' />
+<img src='/home-assistant/images/integrations/free_mobile/token.png' />
 </p>
 
 此 API 只发送普通短信，并且只能发送到账户所有者的手机。因此，您只需在负载（payload）中提供一条文本消息即可。

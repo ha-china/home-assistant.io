@@ -7,7 +7,7 @@ related_actions:
   - agent_dvr.start_recording
 ---
 
-使用此动作可以停止之前通过[开始录制](/actions/agent_dvr.start_recording/)动作启动的 Agent DVR 摄像头上的持续录制。
+使用此动作可以停止之前通过[开始录制](/home-assistant/actions/agent_dvr.start_recording/)动作启动的 Agent DVR 摄像头上的持续录制。
 
 {% include actions/ui_header.md %}
 

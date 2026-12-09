@@ -59,9 +59,9 @@ condition: |
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
 - 有关较粗颗粒物的读数，请参阅
-  - [PM2.5 数值](/conditions/air_quality.is_pm25_value/)
-  - [PM4 数值](/conditions/air_quality.is_pm4_value/)
-  - [PM10 数值](/conditions/air_quality.is_pm10_value/)
+  - [PM2.5 数值](/home-assistant/conditions/air_quality.is_pm25_value/)
+  - [PM4 数值](/home-assistant/conditions/air_quality.is_pm4_value/)
+  - [PM10 数值](/home-assistant/conditions/air_quality.is_pm10_value/)
 - 阈值以 μg/m³ 为单位。以其他单位报告 PM1 的传感器永远不会匹配。如果您使用实体作为阈值，它也必须以 μg/m³ 为单位报告。
 
 {% include conditions/try_it.md %}

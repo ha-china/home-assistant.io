@@ -12,14 +12,14 @@ categories:
 - Core
 og_image: /images/blog/2020-07-0.112/social.png
 ---
-<a href='/integrations/#version/0.112'><img src='/images/blog/2020-07-0.112/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.112'><img src='/home-assistant/images/blog/2020-07-0.112/social.png' style='border: 0;box-shadow: none;'></a>
 
 又过去了三个星期！Home Assistant Core 0.112 来了！
 
 到了这个阶段，我几乎觉得我们当前开发的座右铭"让事情更简单"已经被替换成了：**让事情更快！** 🚀
 
 在最近几个版本中，我们进行了大量的性能改进，最显著的是上一个
-[0.111 版本](/blog/2020/06/10/release-111/)中前端启动速度的提升。
+[0.111 版本](/home-assistant/blog/2020/06/10/release-111/)中前端启动速度的提升。
 
 这个版本也不例外，为日志簿和历史记录面板带来了绝对颠覆性的性能改进。说实话，过去因为日志簿太慢，我一直避免使用它。
 
@@ -57,7 +57,7 @@ og_image: /images/blog/2020-07-0.112/social.png
 选择一个开始和结束的日期与时间窗口，它将只显示该时间段的数据。
 
 <p class='img'>
-<img src='/images/blog/2020-07-0.112/datetime-picker.png' alt='Screenshot of the new date/time picker'></a>
+<img src='/home-assistant/images/blog/2020-07-0.112/datetime-picker.png' alt='Screenshot of the new date/time picker'></a>
 新的日期/时间选择器截图。
 </p>
 
@@ -68,7 +68,7 @@ og_image: /images/blog/2020-07-0.112/social.png
 说到日志簿，现在您还可以在日志簿中看到是谁做出的更改！再也不用争论是谁改了温度了！
 
 <p class='img'>
-<img src='/images/blog/2020-07-0.112/logbook-who.png' alt='Screenshot of the logbook showing who made the change'></a>
+<img src='/home-assistant/images/blog/2020-07-0.112/logbook-who.png' alt='Screenshot of the logbook showing who made the change'></a>
 日志簿显示更改者的截图。
 </p>
 
@@ -150,14 +150,14 @@ condition:
 这些面板和工具现在已移至集成页面，直接位于提供它们的集成之中。您可以在集成卡片上的 `Configure` 按钮处找到它们。
 
 <p class='img'>
-<img src='/images/blog/2020-07-0.112/configure-mqtt.png' alt='Screenshot of the MQTT configure button'></a>
+<img src='/home-assistant/images/blog/2020-07-0.112/configure-mqtt.png' alt='Screenshot of the MQTT configure button'></a>
 MQTT 配置按钮的截图。
 </p>
 
 设备专属设置现在可以在设备页面上找到，因此我们现在只需前往一个地方即可获取设备的信息和设置。
 
 <p class='img'>
-<img src='/images/blog/2020-07-0.112/zha-device.png' alt='Screenshot of a ZHA device'></a>
+<img src='/home-assistant/images/blog/2020-07-0.112/zha-device.png' alt='Screenshot of a ZHA device'></a>
 ZHA 设备的截图。
 </p>
 
@@ -170,7 +170,7 @@ ZHA 设备的截图。
 我们已将它们移至配置页面，与服务器管理和常规配置放在一起。
 
 <p class='img'>
-<img src='/images/blog/2020-07-0.112/new-home.png' alt='Screenshot of the new home for logs & information'></a>
+<img src='/home-assistant/images/blog/2020-07-0.112/new-home.png' alt='Screenshot of the new home for logs & information'></a>
 日志和信息新家的截图。
 </p>
 

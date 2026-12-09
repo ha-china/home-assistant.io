@@ -8,11 +8,11 @@ description: "实体筛选卡片允许您定义一个实体列表，仅当它们
 实体筛选卡片允许您定义一个实体列表，仅当它们处于特定状态时才进行跟踪。非常适合显示您忘记关闭的灯，或仅当人们在家时显示人员列表。
 
 <p class='img'>
-<img src='/images/dashboards/entity_filter.png' alt='实体筛选卡片的截图'>
+<img src='/home-assistant/images/dashboards/entity_filter.png' alt='实体筛选卡片的截图'>
 实体筛选卡片的截图。
 </p>
 
-这种类型的卡片也可以与其他支持多个实体的卡片一起使用，例如 [glance](/dashboards/glance/) 或 [picture-glance](/dashboards/picture-glance/)。默认情况下，它使用 [entities](/dashboards/entities/) 卡片模型。
+这种类型的卡片也可以与其他支持多个实体的卡片一起使用，例如 [glance](/home-assistant/dashboards/glance/) 或 [picture-glance](/home-assistant/dashboards/picture-glance/)。默认情况下，它使用 [entities](/home-assistant/dashboards/entities/) 卡片模型。
 
 {% include dashboard/edit_dashboard.md %}
 
@@ -322,7 +322,7 @@ state_filter:
   - "on"
 ```
 
-使用 [glance](/dashboards/glance/) 仅显示在家的人员：
+使用 [glance](/home-assistant/dashboards/glance/) 仅显示在家的人员：
 
 ```yaml
 type: entity-filter
@@ -338,7 +338,7 @@ card:
 ```
 
 <p class='img'>
-  <img src='/images/dashboards/entity_filter_glance.png' alt='实体筛选与 glance 卡片结合使用'>
+  <img src='/home-assistant/images/dashboards/entity_filter_glance.png' alt='实体筛选与 glance 卡片结合使用'>
   实体筛选与 glance 卡片结合使用。
 </p>
 

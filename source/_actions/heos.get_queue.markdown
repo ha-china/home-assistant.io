@@ -9,7 +9,7 @@ related_actions:
   - heos.remove_from_queue
 ---
 
-使用此动作读取 HEOS 媒体播放器的播放队列。它会返回当前排队的项目，你可以用它来查看已排队的曲目，或找到 [移动队列项目](/actions/heos.move_queue_item/) 和 [从队列中移除](/actions/heos.remove_from_queue/) 动作所需的队列 ID。
+使用此动作读取 HEOS 媒体播放器的播放队列。它会返回当前排队的项目，你可以用它来查看已排队的曲目，或找到 [移动队列项目](/home-assistant/actions/heos.move_queue_item/) 和 [从队列中移除](/home-assistant/actions/heos.remove_from_queue/) 动作所需的队列 ID。
 
 {% include actions/ui_header.md %}
 
@@ -80,7 +80,7 @@ media_player.office:
 
 ## 温馨提示
 
-- 先使用此动作找到 `queue_id` 值，然后将它们传递给 [移动队列项目](/actions/heos.move_queue_item/) 或 [从队列中移除](/actions/heos.remove_from_queue/)。
+- 先使用此动作找到 `queue_id` 值，然后将它们传递给 [移动队列项目](/home-assistant/actions/heos.move_queue_item/) 或 [从队列中移除](/home-assistant/actions/heos.remove_from_queue/)。
 
 {% include actions/try_it.md %}
 

@@ -9,9 +9,9 @@ related_actions:
   - sensibo.enable_climate_react
 ---
 
-使用此动作可以了解 Sensibo 气候设备在特定 HVAC 模式下支持哪些设置。[设置完整状态](/actions/sensibo.full_state/)和[启用 Climate React](/actions/sensibo.enable_climate_react/)动作都要求其取值与 Sensibo API 允许的值完全一致，并且这些值区分大小写。请先运行此动作以获取有效选项列表，然后将所需的选项复制到其他动作、自动化或脚本中。
+使用此动作可以了解 Sensibo 气候设备在特定 HVAC 模式下支持哪些设置。[设置完整状态](/home-assistant/actions/sensibo.full_state/)和[启用 Climate React](/home-assistant/actions/sensibo.enable_climate_react/)动作都要求其取值与 Sensibo API 允许的值完全一致，并且这些值区分大小写。请先运行此动作以获取有效选项列表，然后将所需的选项复制到其他动作、自动化或脚本中。
 
-此动作以[响应数据](/docs/automation/action/#action-response-data)的形式返回结果，并且不会对设备进行任何更改。
+此动作以[响应数据](/home-assistant/docs/automation/action/#action-response-data)的形式返回结果，并且不会对设备进行任何更改。
 
 {% include actions/ui_header.md %}
 

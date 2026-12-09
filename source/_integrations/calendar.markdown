@@ -16,11 +16,11 @@ Home Assistant 并非旨在取代功能齐全的个人日历。相反，它与�
 
 根据您的需求，您可以从以下几种方式中选择：
 
-- 使用现有的外部日历：探索内置的[日历集成](/integrations/#calendar)，将 Home Assistant 连接到您偏好的日历平台，并将其事件用于自动化。
+- 使用现有的外部日历：探索内置的[日历集成](/home-assistant/integrations/#calendar)，将 Home Assistant 连接到您偏好的日历平台，并将其事件用于自动化。
 
-- 运行您自己的功能齐全、注重隐私的日历平台：像 [Nextcloud Calendar](https://apps.nextcloud.com/apps/calendar) 或其他[自托管日历平台](https://github.com/awesome-selfhosted/awesome-selfhosted)这样的解决方案提供完整的日历功能，并通过 CalDAV 公开日历。您可以使用 [CalDAV 集成](/integrations/caldav/)将它们与 Home Assistant 集成，同时在 Home Assistant 之外保留完整的日历管理。
+- 运行您自己的功能齐全、注重隐私的日历平台：像 [Nextcloud Calendar](https://apps.nextcloud.com/apps/calendar) 或其他[自托管日历平台](https://github.com/awesome-selfhosted/awesome-selfhosted)这样的解决方案提供完整的日历功能，并通过 CalDAV 公开日历。您可以使用 [CalDAV 集成](/home-assistant/integrations/caldav/)将它们与 Home Assistant 集成，同时在 Home Assistant 之外保留完整的日历管理。
 
-- 使用简单的本地事件存储进行自动化：[本地日历集成（Local Calendar）](/integrations/local_calendar/)提供了一个完全本地的日历，专为自动化工作流程设计。它并不旨在作为通用的个人日历使用。
+- 使用简单的本地事件存储进行自动化：[本地日历集成（Local Calendar）](/home-assistant/integrations/local_calendar/)提供了一个完全本地的日历，专为自动化工作流程设计。它并不旨在作为通用的个人日历使用。
 
 ## 查看和管理日历
 
@@ -34,7 +34,7 @@ Home Assistant 并非旨在取代功能齐全的个人日历。相反，它与�
 
 ## 日历卡片
 
-要在仪表盘上直接显示日历事件，Home Assistant 提供了[日历卡片（calendar card）](/dashboards/calendar/)。该卡片显示来自一个或多个日历实体的即将发生的事件，并提供对您日程安排的快速一览视图。
+要在仪表盘上直接显示日历事件，Home Assistant 提供了[日历卡片（calendar card）](/home-assistant/dashboards/calendar/)。该卡片显示来自一个或多个日历实体的即将发生的事件，并提供对您日程安排的快速一览视图。
 
 ## 日历状态
 
@@ -49,13 +49,13 @@ Home Assistant 并非旨在取代功能齐全的个人日历。相反，它与�
 
 ## 自动化
 
-日历[触发器（Triggers）](/docs/automation/trigger)可基于事件的开始或结束启用{% term automation %}。有关完整详情，请查看[教程：创建您的第一个自动化](/getting-started/automation/)或[自动化（Automation）](/docs/automation/)文档。
+日历[触发器（Triggers）](/home-assistant/docs/automation/trigger)可基于事件的开始或结束启用{% term automation %}。有关完整详情，请查看[教程：创建您的第一个自动化](/home-assistant/getting-started/automation/)或[自动化（Automation）](/home-assistant/docs/automation/)文档。
 
 日历{% term triggers %}是基于日历事件进行自动化的最佳方式。日历{% term entity %}也可以用于基于其状态进行自动化，但这些方式功能有限，且属性仅表示下一个事件。
 
 {% my automations badge %}
 
-![截图 触发器](/images/integrations/calendar/trigger.png)
+![截图 触发器](/home-assistant/images/integrations/calendar/trigger.png)
 
 YAML 中日历{% term trigger %}的示例：
 
@@ -73,7 +73,7 @@ automation:
 
 日历触发器通常不应使用自动化模式 `single`，以确保在多个事件同时开始时触发器能够触发。例如，请改用 `queued` 或 `parallel`。请注意，日历每 15 分钟读取一次。测试时，请确保您规划的事件距离当前时间不少于 15 分钟，否则您的{% term trigger %}可能不会触发。
 
-有关可用于条件或动作的其他触发器数据，请参阅[自动化触发器变量：日历](/docs/automation/trigger-data/#calendar-triggers)。
+有关可用于条件或动作的其他触发器数据，请参阅[自动化触发器变量：日历](/home-assistant/docs/automation/trigger-data/#calendar-triggers)。
 
 ### 自动化方案
 

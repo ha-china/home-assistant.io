@@ -20,7 +20,7 @@ qBittorrent 集成将添加以下传感器：
 - `sensor.qbittorrent_connection_status`：qBittorrent 的连接状态 - `connected`、`firewalled` 或 `disconnected`。
 - `sensor.qbittorrent_upload_speed`：当前总上传速度（kB/s）。
 - `sensor.qbittorrent_download_speed`：当前总下载速度（kB/s）。
-- `sensor.qbittorrent_upload_speed_limit`：当前生效的 qBittorrent 上传速度限制（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
+- `sensor.qbittorrent_upload_speed_limit`：当前生效的 qBittorrent 上传速度限制（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
 - `sensor.qbittorrent_download_speed_limit`：当前生效的 qBittorrent 下载速度限制（默认禁用）。
 - `sensor.qbittorrent_alltime_upload`：累计上传的数据总量。
 - `sensor.qbittorrent_alltime_download`：累计下载的数据总量。

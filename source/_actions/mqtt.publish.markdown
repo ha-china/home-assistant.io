@@ -91,7 +91,7 @@ message_expiry_interval:
 
 ## 值得了解
 
-- 载荷必须是字符串。MQTT 集成支持[模板](/docs/templating/where-to-use/#mqtt)，因此您可以根据实体的状态构建载荷。
+- 载荷必须是字符串。MQTT 集成支持[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，因此您可以根据实体的状态构建载荷。
 - 要发布 JSON，请将其格式化为字符串并进行转义。使用折叠块可以保持其可读性：
 
   ```yaml
@@ -138,7 +138,7 @@ automation: |
 
 ### 发布 MQTT 发现配置
 
-您可以通过发布一条配置消息，使用此操作来设置设备，即 [MQTT 发现](/integrations/mqtt/#mqtt-discovery)。下面的示例设置了一个温度传感器。
+您可以通过发布一条配置消息，使用此操作来设置设备，即 [MQTT 发现](/home-assistant/integrations/mqtt/#mqtt-discovery)。下面的示例设置了一个温度传感器。
 
 {% details "Show example YAML" %}
 

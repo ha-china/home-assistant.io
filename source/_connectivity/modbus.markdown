@@ -31,11 +31,11 @@ Modbus TCP 不会对客户端进行身份验证，也不会加密流量。任何
 
 设备的 <abbr title="Recommended Standard 485">RS-485</abbr> 线缆连接到 Home Assistant 可以访问的串行端口：
 
-- [Home Assistant Connect AUX-2](/connect/aux-2/)，其 USB 端口中插入受支持的 USB 转 RS-485 适配器。该适配器作为串行代理端口与 Home Assistant 共享。
-- 另一个带有 RS-485 端口的[串行代理](/connectivity/serial/#serial-proxies)。
-- 连接到您的 Home Assistant 系统的 [USB 转 RS-485 适配器](/connectivity/serial/#usb-to-serial-adapters)。
+- [Home Assistant Connect AUX-2](/home-assistant/connect/aux-2/)，其 USB 端口中插入受支持的 USB 转 RS-485 适配器。该适配器作为串行代理端口与 Home Assistant 共享。
+- 另一个带有 RS-485 端口的[串行代理](/home-assistant/connectivity/serial/#serial-proxies)。
+- 连接到您的 Home Assistant 系统的 [USB 转 RS-485 适配器](/home-assistant/connectivity/serial/#usb-to-serial-adapters)。
 
-[串行设备服务器](/connectivity/serial/#serial-device-servers) 也可以使用，但不推荐。有关连接串行端口的这些方式的详细信息，请参阅[串行](/connectivity/serial/)。
+[串行设备服务器](/home-assistant/connectivity/serial/#serial-device-servers) 也可以使用，但不推荐。有关连接串行端口的这些方式的详细信息，请参阅[串行](/home-assistant/connectivity/serial/)。
 
 ## 设置使用 Modbus 的设备集成
 
@@ -46,12 +46,12 @@ Modbus TCP 不会对客户端进行身份验证，也不会加密流量。任何
 - Home Assistant 可以通过网络或串行连接访问设备的 Modbus 接口。有关连接方式，请参阅[连接 Modbus 设备的方式](#ways-to-connect-a-modbus-device)。
 
 1. 如有需要，请打开设备的 Modbus 接口。
-   - 许多设备默认关闭 Modbus TCP。设备的文档或应用程序会说明如何打开 Modbus TCP。一些集成页面也描述了相关步骤，例如 [Fronius](/integrations/fronius/#modbus-tcp)。
-2. 为您的设备添加集成，例如 [SolarEdge Modbus](/integrations/solaredge_modbus/) 或 [STIEBEL ELTRON](/integrations/stiebel_eltron/)。
+   - 许多设备默认关闭 Modbus TCP。设备的文档或应用程序会说明如何打开 Modbus TCP。一些集成页面也描述了相关步骤，例如 [Fronius](/home-assistant/integrations/fronius/#modbus-tcp)。
+2. 为您的设备添加集成，例如 [SolarEdge Modbus](/home-assistant/integrations/solaredge_modbus/) 或 [STIEBEL ELTRON](/home-assistant/integrations/stiebel_eltron/)。
    - 要添加集成，请按照集成文档中的步骤操作。
    - 在设置过程中，输入 Home Assistant 如何访问设备：
      - 对于网络连接，输入主机和端口。使用集成文档中的端口。许多设备使用 `502`，但有些设备使用其他端口。
-     - 对于串行连接，选择[串行端口](/connectivity/serial/#serial-port)，并输入[波特率](/connectivity/serial/#baud-rate)。
+     - 对于串行连接，选择[串行端口](/home-assistant/connectivity/serial/#serial-port)，并输入[波特率](/home-assistant/connectivity/serial/#baud-rate)。
        - ESPHome 串行代理共享的端口会列在串行端口中。
        - 对于串行设备服务器，选择**手动输入**并输入其 URL。使用 `socket://` URL 时，波特率不会被传递，因此需要在串行设备服务器本身上设置波特率。
    - 一些集成还会要求输入设备的单元 ID。单元 ID 用于标识 Modbus 连接上的设备。一些集成将其称为**设备 ID**，而设备手册通常使用较旧的术语从站 ID。大多数设备使用 `1`。除非多台设备共享同一连接，否则通常可以保留 `1`。在 YAML 中，它是 `device_address`。
@@ -61,7 +61,7 @@ Modbus TCP 不会对客户端进行身份验证，也不会加密流量。任何
 
 ## 查看您的 Modbus 连接
 
-您可以在 **Modbus** 配置面板中的一个位置查看与 Modbus 设备的连接。该面板列出了您在 YAML 中配置的 Modbus 集线器，以及通过 Modbus 集成连接的集成。例如，[SolarEdge Modbus](/integrations/solaredge_modbus/) 和 [STIEBEL ELTRON](/integrations/stiebel_eltron/) 会被列出。管理自己 Modbus 连接的集成（例如 [Nibe Heat Pump](/integrations/nibe_heatpump/) 和 [NeoPool](/integrations/neopool/)）不会出现在该面板中。
+您可以在 **Modbus** 配置面板中的一个位置查看与 Modbus 设备的连接。该面板列出了您在 YAML 中配置的 Modbus 集线器，以及通过 Modbus 集成连接的集成。例如，[SolarEdge Modbus](/home-assistant/integrations/solaredge_modbus/) 和 [STIEBEL ELTRON](/home-assistant/integrations/stiebel_eltron/) 会被列出。管理自己 Modbus 连接的集成（例如 [Nibe Heat Pump](/home-assistant/integrations/nibe_heatpump/) 和 [NeoPool](/home-assistant/integrations/neopool/)）不会出现在该面板中。
 
 前提条件：
 
@@ -74,7 +74,7 @@ Modbus TCP 不会对客户端进行身份验证，也不会加密流量。任何
    - 要重新加载列表，请选择右上角的**刷新** {% icon "mdi:refresh" %}。
 2. 在 **Connections** 下，您可以看到每个连接对应的一个条目。连接是设备或 Modbus 网关的网络地址，或者是串行端口，例如带有 RS-485 总线的端口。一个连接可以访问多个单元，即其背后的 Modbus 设备。面板中使用相同地址或端口的集成共享一个连接。
 3. 仍在 **Connections** 下，对于每个连接条目，您可以看到：
-   - 网络地址，或串行端口的[设备路径](/connectivity/serial/#device-path)。
+   - 网络地址，或串行端口的[设备路径](/home-assistant/connectivity/serial/#device-path)。
    - 连接类型：**TCP**、**UDP** 或 **Serial**。您在 YAML 中配置的集线器也会被标记为 **Configured in YAML**。这样的集线器保持自己的连接，因此同一设备可能会被列出两次。
    - 连接当前是否处于打开状态：
      - 网络连接显示 **Connected** 或 **Not connected**。串行端口显示 **Open** 或 **Closed**。
@@ -121,15 +121,15 @@ Modbus TCP 不会对客户端进行身份验证，也不会加密流量。任何
 
 #### 串行设备服务器
 
-一种设备或软件（例如 `ser2net` 或 `socat`），它使串行端口可通过您的网络访问，并原样传递数据。对于 Modbus，它的工作方式类似于原样转发数据的网关，具有相同的限制：只有提供串行连接的集成才能使用它。有关详细信息，请参阅串行页面上的[串行设备服务器](/connectivity/serial/#serial-device-server)。
+一种设备或软件（例如 `ser2net` 或 `socat`），它使串行端口可通过您的网络访问，并原样传递数据。对于 Modbus，它的工作方式类似于原样转发数据的网关，具有相同的限制：只有提供串行连接的集成才能使用它。有关详细信息，请参阅串行页面上的[串行设备服务器](/home-assistant/connectivity/serial/#serial-device-server)。
 
 #### USB 转 RS-485 适配器
 
-将 RS-485 总线连接到 Home Assistant 系统 USB 端口的适配器。有关详细信息，请参阅串行页面上的 [USB 转串行适配器](/connectivity/serial/#usb-to-serial-adapter)。
+将 RS-485 总线连接到 Home Assistant 系统 USB 端口的适配器。有关详细信息，请参阅串行页面上的 [USB 转串行适配器](/home-assistant/connectivity/serial/#usb-to-serial-adapter)。
 
 #### ESPHome 串行代理
 
-带有 RS-485 端口的 ESPHome 设备。它使该总线可通过您的网络供 Home Assistant 使用。有关详细信息，请参阅串行页面上的[串行代理](/connectivity/serial/#serial-proxies)。
+带有 RS-485 端口的 ESPHome 设备。它使该总线可通过您的网络供 Home Assistant 使用。有关详细信息，请参阅串行页面上的[串行代理](/home-assistant/connectivity/serial/#serial-proxies)。
 
 ### 连接上的设备
 

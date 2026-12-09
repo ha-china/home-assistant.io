@@ -66,7 +66,7 @@ trigger: |
 
 - 臭氧浓度在温暖、晴朗且少风的日子里最高。监测可以帮助你决定何时关闭窗户并依靠室内过滤。
 - 阈值类型控制哪些变化会触发触发器。使用**高于**（Above）或**低于**（Below）仅在新浓度高于或低于某个值时触发，使用**在范围内**（In range）仅在其处于某个范围内时触发，使用**在范围外**（Outside range）仅在其超出某个范围时触发。使用**任何变化**（Any change）则在每次变化时触发。
-- 若只想在臭氧朝某个方向越过特定浓度时作出反应，请改用[臭氧浓度越过阈值](/triggers/air_quality.ozone_crossed_threshold/)。
+- 若只想在臭氧朝某个方向越过特定浓度时作出反应，请改用[臭氧浓度越过阈值](/home-assistant/triggers/air_quality.ozone_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 

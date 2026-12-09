@@ -151,7 +151,7 @@ ENGIE 是在事后发布峰值的，因此这些传感器是告诉你已经设�
 
 ### EPEX 价格传感器不可用
 
-集成无法获取 EPEX 日前价格，例如启动期间 ENGIE API 无法访问。它会自行重试，因此一旦获取成功，传感器就会恢复。若要立即重试，请对其中一个 EPEX 传感器调用 [Update entity](/actions/homeassistant.update_entity/) 动作。
+集成无法获取 EPEX 日前价格，例如启动期间 ENGIE API 无法访问。它会自行重试，因此一旦获取成功，传感器就会恢复。若要立即重试，请对其中一个 EPEX 传感器调用 [Update entity](/home-assistant/actions/homeassistant.update_entity/) 动作。
 
 ### EPEX 价格传感器没有出现
 

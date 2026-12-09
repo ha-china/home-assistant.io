@@ -22,7 +22,7 @@ ha_domain: rachio
 4. 从打开的对话框中复制 API 密钥。
 
 {% important %}
-为了让 Rachio 的开关和传感器能够更新，您的 Home Assistant 实例必须可以从互联网访问，无论是通过 Home Assistant Link 还是其他方式。更多信息请参阅[远程访问文档](/docs/configuration/remote/)。智能浇水定时器（smart hose timers）使用轮询，不需要设置外部访问。
+为了让 Rachio 的开关和传感器能够更新，您的 Home Assistant 实例必须可以从互联网访问，无论是通过 Home Assistant Link 还是其他方式。更多信息请参阅[远程访问文档](/home-assistant/docs/configuration/remote/)。智能浇水定时器（smart hose timers）使用轮询，不需要设置外部访问。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}

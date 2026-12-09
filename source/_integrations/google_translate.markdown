@@ -9,7 +9,7 @@ ha_domain: google_translate
 {% include integrations/config_flow.md %}
 
 During onboarding, Home Assistant sets up this integration for you, with English (`en`) and the `com` top-level domain.
-To add another language or dialect, [add another service](/common-tasks/general/integrations/#adding-another-instance-of-an-integration).
+To add another language or dialect, [add another service](/home-assistant/common-tasks/general/integrations/#adding-another-instance-of-an-integration).
 You can add one service for each combination of language and top-level domain.
 
 {% details "Supported languages" %}
@@ -108,7 +108,7 @@ You can add one service for each combination of language and top-level domain.
 
 ## 在自动化中使用 Google Translate 文本转语音
 
-To play a message with Google Translate text-to-speech from an automation or a script, use the [**Speak**](/actions/tts.speak/) action and select your Google Translate text-to-speech entity as the target. The entity is named for the language and top-level domain you created it with, for example `tts.google_translate_en_com`. If you set up Google Translate text-to-speech before Home Assistant 2024.9, the entity ID is `tts.google_en_com`.
+To play a message with Google Translate text-to-speech from an automation or a script, use the [**Speak**](/home-assistant/actions/tts.speak/) action and select your Google Translate text-to-speech entity as the target. The entity is named for the language and top-level domain you created it with, for example `tts.google_translate_en_com`. If you set up Google Translate text-to-speech before Home Assistant 2024.9, the entity ID is `tts.google_en_com`.
 
 要在自动化或脚本中使用此动作：
 
@@ -123,6 +123,6 @@ To play a message with Google Translate text-to-speech from an automation or a s
 
 您可以使用 `language` 为特定消息设置语言。您可以使用 `options.tld` 设置 Google Translate 顶级域名，例如英国英语使用 `co.uk`。
 
-如果您在 {% term "configuration.yaml" %} 中设置了旧版 `google_translate` 文本转语音平台，请改用 [**Say a TTS message**](/actions/tts.say/) 动作。除非您在平台配置中设置了自定义 `service_name`，否则旧版动作将注册为 `tts.google_translate_say`。
+如果您在 {% term "configuration.yaml" %} 中设置了旧版 `google_translate` 文本转语音平台，请改用 [**Say a TTS message**](/home-assistant/actions/tts.say/) 动作。除非您在平台配置中设置了自定义 `service_name`，否则旧版动作将注册为 `tts.google_translate_say`。
 
-有关在 Home Assistant 中使用文本转语音的更多信息以及所有可用选项的详细说明，请参阅 [TTS 文档](/integrations/tts/)。
+有关在 Home Assistant 中使用文本转语音的更多信息以及所有可用选项的详细说明，请参阅 [TTS 文档](/home-assistant/integrations/tts/)。

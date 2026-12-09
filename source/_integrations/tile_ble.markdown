@@ -26,11 +26,11 @@ related:
 
 使用场景：在您的钥匙上或包里放一个 Tile，当您没带它们出门时，让 Home Assistant 提醒您。如果在家里找不到它们，可以从 Home Assistant 让 Tile 响铃。
 
-此集成与基于云端的 [Tile](/integrations/tile/) 集成是相互独立的。您可以任选其一使用，也可以两者同时使用。
+此集成与基于云端的 [Tile](/home-assistant/integrations/tile/) 集成是相互独立的。您可以任选其一使用，也可以两者同时使用。
 
 ## 前提条件
 
-1. 使用蓝牙适配器或能够建立主动连接的 [蓝牙代理](/integrations/bluetooth/#remote-adapters-bluetooth-proxies) 设置 [Bluetooth](/integrations/bluetooth/) 集成。
+1. 使用蓝牙适配器或能够建立主动连接的 [蓝牙代理](/home-assistant/integrations/bluetooth/#remote-adapters-bluetooth-proxies) 设置 [Bluetooth](/home-assistant/integrations/bluetooth/) 集成。
 2. 在 Tile 应用中，如果您还没有添加，请将您的 Tile 添加到您的 Tile 账户中。
 3. 确保 Tile 靠近您的蓝牙适配器或代理。
 
@@ -70,7 +70,7 @@ Device:
 
 - **信号强度**
   - **描述**：Home Assistant 当前用于该 Tile 的蓝牙适配器或代理所接收到的 Tile 蓝牙信号强度（单位为 dBm）。数值越接近 0 表示信号越强。这有助于您了解 Tile 的接收效果，例如在决定蓝牙代理的放置位置时。
-  - **备注**：诊断实体，[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **备注**：诊断实体，[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ## Tile BLE 自动化示例
 
@@ -119,8 +119,8 @@ automation: |
 
 ## 已知限制
 
-- Home Assistant 只能看到位于您某个蓝牙适配器或代理蓝牙范围内的 Tile。**Away** 表示 Tile 超出范围，而不是它位于某个特定地点。要在您外出时查看 Tile 的位置，请使用 [Tile](/integrations/tile/) 集成。
-- 设置和让 Tile 响铃需要主动蓝牙连接，并非每个蓝牙适配器或代理都能建立。有关哪些适配器可以建立主动连接，请参阅 [Bluetooth](/integrations/bluetooth/) 集成。
+- Home Assistant 只能看到位于您某个蓝牙适配器或代理蓝牙范围内的 Tile。**Away** 表示 Tile 超出范围，而不是它位于某个特定地点。要在您外出时查看 Tile 的位置，请使用 [Tile](/home-assistant/integrations/tile/) 集成。
+- 设置和让 Tile 响铃需要主动蓝牙连接，并非每个蓝牙适配器或代理都能建立。有关哪些适配器可以建立主动连接，请参阅 [Bluetooth](/home-assistant/integrations/bluetooth/) 集成。
 - 您只能设置位于您自己 Tile 账户中的 Tile。
 - 每个 Tile 都作为独立的集成条目进行设置。
 
@@ -188,7 +188,7 @@ Home Assistant 接收到了 Tile 的广播，但仅通过无法建立主动连�
 
 #### 解决方案
 
-1. 确保您的至少一个蓝牙适配器或代理能够建立主动连接。有关哪些适配器可以建立主动连接，请参阅 [Bluetooth](/integrations/bluetooth/) 集成。
+1. 确保您的至少一个蓝牙适配器或代理能够建立主动连接。有关哪些适配器可以建立主动连接，请参阅 [Bluetooth](/home-assistant/integrations/bluetooth/) 集成。
 2. 将 Tile 移近该适配器或代理，然后重试。
 
 {% enddetails %}

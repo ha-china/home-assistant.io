@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2022-06/social.png
 ---
-<a href='/integrations/#version/2022.6'><img src='/images/blog/2022-06/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2022.6'><img src='/home-assistant/images/blog/2022-06/social.png' style='border: 0;box-shadow: none;'></a>
 
 👋 大家好，Home Assistant Core 2022.6！
 
@@ -20,9 +20,9 @@ og_image: /images/blog/2022-06/social.png
 
 但这还不是六月带来的全部。除了本版本和[发布派对](https://www.youtube.com/watch?v=LVDex3IV44M)之外，我们本月还为您准备了另外两场活动！
 
-6 月 15 日，我们将举办 [Home Assistant 中的 Matter 工作坊](/blog/2022/05/29/matter-in-home-assistant-workshop-announcement/)！
+6 月 15 日，我们将举办 [Home Assistant 中的 Matter 工作坊](/home-assistant/blog/2022/05/29/matter-in-home-assistant-workshop-announcement/)！
 
-工作坊将向您展示我们一直在做的事情，并让您可以通过将自己的第一个 Matter 设备添加到您的实例中来实际测试它！我很期待这个活动；我自己已经订购了[工作坊详情中列出的零件](/blog/2022/05/29/matter-in-home-assistant-workshop-announcement/) 🤗。
+工作坊将向您展示我们一直在做的事情，并让您可以通过将自己的第一个 Matter 设备添加到您的实例中来实际测试它！我很期待这个活动；我自己已经订购了[工作坊详情中列出的零件](/home-assistant/blog/2022/05/29/matter-in-home-assistant-workshop-announcement/) 🤗。
 
 第二天，6 月 16 日，是第二场活动：[让我们大声起来！](https://www.youtube.com/watch?v=SEH-DxOsywg)
 
@@ -71,13 +71,13 @@ og_image: /images/blog/2022-06/social.png
 
 点击 {% my energy title="energy dashboard" %} 右上角的"比较数据"按钮，即可立即将您当前查看的周期与之前的相同周期进行比较。它会以较浅的柱状颜色将上一周期添加到图表中。
 
-<img class="no-shadow" src='/images/blog/2022-06/energy-compare-usage.png' alt='Screenshot showing energy usage being compared from last week with the week before that'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-06/energy-compare-usage.png' alt='Screenshot showing energy usage being compared from last week with the week before that'>
 
 在上面的截图中，我本周的能源使用情况与前一周进行了比较；因为选择了一周作为查看周期。
 
 同样的功能也适用于其他图表；例如，下面的截图显示了今天的太阳能发电量与昨天的比较。
 
-<img class="no-shadow" src='/images/blog/2022-06/energy-compare-solar.png' alt='Screenshot showing solar energy production data compared with the day before'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-06/energy-compare-solar.png' alt='Screenshot showing solar energy production data compared with the day before'>
 
 {% my energy badge %}
 
@@ -90,7 +90,7 @@ og_image: /images/blog/2022-06/social.png
 最重要的是：日志簿现在是实时的！您可以在屏幕上实时看到事件，而日志簿会在事件发生时立即更新！
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-06/live-device-logbook.gif' alt='Screen recording showing a live logbook feed on the device page'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-06/live-device-logbook.gif' alt='Screen recording showing a live logbook feed on the device page'>
 此设备页面上的日志簿，当检测到移动时，日志簿会实时更新。
 </p>
 
@@ -114,7 +114,7 @@ OAuth2 可能相当复杂，因为服务通常会在 OAuth2 规范之上实现�
 
 本版本旨在让这一切变得更简单，并大幅简化这一体验。
 
-<img class="no-shadow" src='/images/blog/2022-06/application-credentials.png' alt='Screenshot showing adding OAuth2 application credentials can now be done via the UI'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-06/application-credentials.png' alt='Screenshot showing adding OAuth2 application credentials can now be done via the UI'>
 
 [@allenporter] 一直忙于添加直接从 UI 管理 OAuth2 应用程序凭据的支持！（见上面的截图。）这消除了编辑 YAML（并重启 Home Assistant）的需要。此外，在设置集成时，UI 现在会引导您完成所有这些步骤。太棒了！
 
@@ -126,11 +126,11 @@ OAuth2 可能相当复杂，因为服务通常会在 OAuth2 规范之上实现�
 
 ## 带偏移量的日历触发器
 
-上个版本中，[我们引入了日历触发器](/blog/2022/05/04/release-20225/)；本版本中，日历触发器扩展了偏移量支持！
+上个版本中，[我们引入了日历触发器](/home-assistant/blog/2022/05/04/release-20225/)；本版本中，日历触发器扩展了偏移量支持！
 
 偏移量在自动化中非常有用，因为它允许您在实际日历事件发生之前发出提醒。例如，在垃圾收集日的前一天晚上触发通知、提前一周的生日提醒，或会议前 15 分钟的提醒。
 
-<img class="no-shadow" src='/images/blog/2022-06/calendar-offset.png' alt='Screenshot showing the calendar trigger using an offset'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-06/calendar-offset.png' alt='Screenshot showing the calendar trigger using an offset'>
 
 {% tip %}
   <b>使用日历触发器来安排您家中的任何事情！</b><br>
@@ -148,13 +148,13 @@ OAuth2 可能相当复杂，因为服务通常会在 OAuth2 规范之上实现�
 
 现在，您可以做到了！
 
-<img class="no-shadow" src='/images/blog/2022-06/scene-editor-individual-entities.png' alt='Screenshot showing the scene editor adding a single entity to the scene'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-06/scene-editor-individual-entities.png' alt='Screenshot showing the scene editor adding a single entity to the scene'>
 
 这是一个虽小但受欢迎的改进，使得可以将单个实体包含到场景中，而无需添加整个设备。当然，如果您愿意，仍然可以添加整个设备。
 
 ## 数据库性能
 
-本版本建立在 [2022.4 的数据库改进](/blog/2022/04/06/release-20224/#database-performance)之上。磁盘写入已减少以延长 SD 卡的使用寿命，并且添加了新的 API，可以更快地将事件/历史数据传送到前端。
+本版本建立在 [2022.4 的数据库改进](/home-assistant/blog/2022/04/06/release-20224/#database-performance)之上。磁盘写入已减少以延长 SD 卡的使用寿命，并且添加了新的 API，可以更快地将事件/历史数据传送到前端。
 
 数据库存储格式得到了进一步优化，在之前版本所获得的基础上，大多数安装的体积额外减少了 25-40%。这是通过更高效地存储事件来实现的。
 
@@ -174,7 +174,7 @@ OAuth2 可能相当复杂，因为服务通常会在 OAuth2 规范之上实现�
 - [模板]实体中的 `this` 变量现在也可用于其动作中！感谢 [@emontnemery]。
 - 大力感谢 [@yosilevy]，她一直在改进 UI 中对 RTL 语言（从右到左）的支持！谢谢！
 - [@balloob] 为 [GStreamer] 和 [VLC 媒体播放器]集成添加了媒体浏览器支持。
-- 由 [@eifinger] 添加的 [`as_timedelta`](/docs/configuration/templating/#time) 模板过滤器/函数，允许您将许多时间字符串（包括 ISO8601）转换为 timedelta 对象。太棒了！
+- 由 [@eifinger] 添加的 [`as_timedelta`](/home-assistant/docs/configuration/templating/#time) 模板过滤器/函数，允许您将许多时间字符串（包括 ISO8601）转换为 timedelta 对象。太棒了！
 - 你们很多人都在要求这个；"YAML"标签页现在是开发者工具中显示的第一个标签页。
 - [@Noltari] 一直在扩展 [QNAP QSW] 集成，添加了对诊断、重启按钮和用于异常检测的二进制传感器的支持。
 - 有 [Ring] 门铃吗？想愚弄家里其他人，让他们以为有人在门口？现在可以了！感谢 [@grablair]，您现在可以触发叮咚声！当然，这对通知很有用 ;)
@@ -635,11 +635,11 @@ OAuth2 可能相当复杂，因为服务通常会在 OAuth2 规范之上实现�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以寻求帮助的地方。
 
-您更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的消息直接送达您的收件箱。
+您更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的消息直接送达您的收件箱。
 
 ## 向后不兼容的变更
 
@@ -669,7 +669,7 @@ mqtt:
       state_topic: "some-state-topic"
 ```
 
-（[@jbouwh] - [#71676] [#72183] [#72281] [#72249] [#72271] [#72167] [#72165] [#72251] [#72279] [#72268] [#72272] [#72273] [#72274] [#72278] [#72270]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#71676] [#72183] [#72281] [#72249] [#72271] [#72167] [#72165] [#72251] [#72279] [#72268] [#72272] [#72273] [#72274] [#72278] [#72270]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#71676]: https://github.com/home-assistant/core/pull/71676
@@ -724,7 +724,7 @@ mqtt:
 
 {% endraw %}
 
-（[@emontnemery] - [#71687]）（[文档](/docs/configuration/templating/#numeric-functions-and-filters)）
+（[@emontnemery] - [#71687]）（[文档](/home-assistant/docs/configuration/templating/#numeric-functions-and-filters)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#71687]: https://github.com/home-assistant/core/pull/71687
@@ -737,7 +737,7 @@ Home Assistant 现在将使用 My Home Assistant 来重定向 OAuth2 回调。
 
 如果您将来需要使用现有的 OAuth2 应用重新进行身份验证，可能需要调整外部应用的配置。请查阅具体集成的文档，了解如何进行配置。
 
-（[@frenck] - [#72449]）（[文档](/integrations/my)）
+（[@frenck] - [#72449]）（[文档](/home-assistant/integrations/my)）
 
 [@frenck]: https://github.com/frenck
 [#72449]: https://github.com/home-assistant/core/pull/72449
@@ -752,7 +752,7 @@ Home Assistant 现在将使用 My Home Assistant 来重定向 OAuth2 回调。
 
 顺便提醒，请确保您也没有设置 `cmd` 或 `entrypoint`。设置这些选项虽然不会造成破坏性影响，但您不应设置它们。
 
-（[@pvizeli] - [#72425]）（[文档](/installation)）
+（[@pvizeli] - [#72425]）（[文档](/home-assistant/installation)）
 
 [@pvizeli]: https://github.com/pvizeli
 [#72425]: https://github.com/home-assistant/core/pull/72425
@@ -767,7 +767,7 @@ Home Assistant 现在将使用 My Home Assistant 来重定向 OAuth2 回调。
 
 ℹ️ 通过 OWServer 使用 1-Wire 仍然受支持！
 
-（[@epenet] - [#71232]）（[文档](/integrations/onewire)）
+（[@epenet] - [#71232]）（[文档](/home-assistant/integrations/onewire)）
 
 [@epenet]: https://github.com/epenet
 [#71232]: https://github.com/home-assistant/core/pull/71232
@@ -780,7 +780,7 @@ Aladdin Connect 集成已迁移为通过用户界面进行配置。通过 YAML �
 
 您现有的 YAML 配置将在升级到此版本时自动导入；因此，升级后可以安全地从 YAML 配置中将其移除。
 
-（[@mkmer] - [#68304]）（[文档](/integrations/aladdin_connect)）
+（[@mkmer] - [#68304]）（[文档](/home-assistant/integrations/aladdin_connect)）
 
 [@mkmer]: https://github.com/mkmer
 [#68304]: https://github.com/home-assistant/core/pull/68304
@@ -796,7 +796,7 @@ Aladdin Connect 集成已迁移为通过用户界面进行配置。通过 YAML �
 - `sensor.<your_vehicle>_charging_level_hv` 更名为 `sensor.<your_vehicle>_remaining_battery_percent`
 - `sensor.<your_vehicle>_fuel_percent` 更名为 `sensor.<your_vehicle>_remaining_fuel_percent`
 
-（[@rikroe] - [#71827]）（[文档](/integrations/bmw_connected_drive)）
+（[@rikroe] - [#71827]）（[文档](/home-assistant/integrations/bmw_connected_drive)）
 
 [@rikroe]: https://github.com/rikroe
 [#71827]: https://github.com/home-assistant/core/pull/71827
@@ -809,7 +809,7 @@ Aladdin Connect 集成已迁移为通过用户界面进行配置。通过 YAML �
 
 Deluge 现在通过用户界面进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中将其移除。
 
-（[@tkdrob] - [#71487]）（[文档](/integrations/deluge)）
+（[@tkdrob] - [#71487]）（[文档](/home-assistant/integrations/deluge)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#71487]: https://github.com/home-assistant/core/pull/71487
@@ -822,7 +822,7 @@ Deluge 现在通过用户界面进行配置，任何现有的 YAML 配置已在�
 
 Discord 现在通过用户界面进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中将其移除。
 
-（[@frenck] - [#71696]）（[文档](/integrations/discord)）
+（[@frenck] - [#71696]）（[文档](/home-assistant/integrations/discord)）
 
 [@frenck]: https://github.com/frenck
 [#71696]: https://github.com/home-assistant/core/pull/71696
@@ -835,7 +835,7 @@ Discord 现在通过用户界面进行配置，任何现有的 YAML 配置已在
 
 DuneHD 现在通过用户界面进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中将其移除。
 
-（[@frenck] - [#71694]）（[文档](/integrations/dunehd)）
+（[@frenck] - [#71694]）（[文档](/home-assistant/integrations/dunehd)）
 
 [@frenck]: https://github.com/frenck
 [#71694]: https://github.com/home-assistant/core/pull/71694
@@ -848,7 +848,7 @@ DuneHD 现在通过用户界面进行配置，任何现有的 YAML 配置已在�
 
 File Size 现在通过用户界面进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中将其移除。
 
-（[@frenck] - [#71692]）（[文档](/integrations/filesize)）
+（[@frenck] - [#71692]）（[文档](/home-assistant/integrations/filesize)）
 
 [@frenck]: https://github.com/frenck
 [#71692]: https://github.com/home-assistant/core/pull/71692
@@ -863,7 +863,7 @@ Google 日历集成的 OAuth 应用凭据配置已迁移为通过用户界面进
 
 所有实体跟踪状态已迁移为使用用户界面和系统选项中的标准 Home Assistant 实体启用/禁用功能。
 
-（[@allenporter] - [#72288]）（[文档](/integrations/google)）
+（[@allenporter] - [#72288]）（[文档](/home-assistant/integrations/google)）
 
 [@allenporter]: https://github.com/allenporter
 [#72288]: https://github.com/home-assistant/core/pull/72288
@@ -872,7 +872,7 @@ Google 日历集成的 OAuth 应用凭据配置已迁移为通过用户界面进
 
 `found_calendar` 服务已从 Google 日历中移除。该服务是集成内部用于创建从 API 中发现的日历的实现细节，现在不再作为服务公开。
 
-（[@allenporter] - [#72260]）（[文档](/integrations/google)）
+（[@allenporter] - [#72260]）（[文档](/home-assistant/integrations/google)）
 
 [@allenporter]: https://github.com/allenporter
 [#72260]: https://github.com/home-assistant/core/pull/72260
@@ -885,7 +885,7 @@ HERE Travel Time 集成已迁移为通过用户界面进行配置。通过 YAML 
 
 您现有的 YAML 配置将在升级到此版本时自动导入；因此，升级后可以安全地从 YAML 配置中将其移除。
 
-（[@eifinger] - [#69212]）（[文档](/integrations/here_travel_time)）
+（[@eifinger] - [#69212]）（[文档](/home-assistant/integrations/here_travel_time)）
 [@eifinger]: https://github.com/eifinger
 [#69212]: https://github.com/home-assistant/core/pull/69212
 
@@ -897,7 +897,7 @@ Home Connect 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进�
 
 你现有的 YAML 配置中的 OAuth 应用程序凭据会在升级到此版本时自动导入；因此升级后可以从 YAML 配置中安全移除。
 
-([@allenporter] - [#71988]) ([文档](/integrations/home_connect))
+([@allenporter] - [#71988]) ([文档](/home-assistant/integrations/home_connect))
 
 [@allenporter]: https://github.com/allenporter
 [#71988]: https://github.com/home-assistant/core/pull/71988
@@ -910,7 +910,7 @@ Honeywell Lyric 集成的 OAuth 应用程序凭据配置已迁移到通过 UI �
 
 你现有的 YAML 配置中的 OAuth 应用程序凭据会在升级到此版本时自动导入；因此升级后可以从 YAML 配置中安全移除。
 
-([@allenporter] - [#72335]) ([文档](/integrations/lyric))
+([@allenporter] - [#72335]) ([文档](/home-assistant/integrations/lyric))
 
 [@allenporter]: https://github.com/allenporter
 [#72335]: https://github.com/home-assistant/core/pull/72335
@@ -923,7 +923,7 @@ Honeywell Lyric 集成的 OAuth 应用程序凭据配置已迁移到通过 UI �
 
 International Space Station (ISS) 现在通过 UI 配置，任何现有 YAML 配置已在之前的版本中导入，现在可以从 YAML 配置文件中安全移除。
 
-([@frenck] - [#71693]) ([文档](/integrations/iss))
+([@frenck] - [#71693]) ([文档](/home-assistant/integrations/iss))
 
 [@frenck]: https://github.com/frenck
 [#71693]: https://github.com/home-assistant/core/pull/71693
@@ -936,7 +936,7 @@ International Space Station (ISS) 现在通过 UI 配置，任何现有 YAML 配
 
 Jandy iAqualink 现在通过 UI 配置，任何现有 YAML 配置已在之前的版本中导入，现在可以从 YAML 配置文件中安全移除。
 
-([@epenet] - [#72404]) ([文档](/integrations/iaqualink))
+([@epenet] - [#72404]) ([文档](/home-assistant/integrations/iaqualink))
 
 [@epenet]: https://github.com/epenet
 [#72404]: https://github.com/home-assistant/core/pull/72404
@@ -963,7 +963,7 @@ knx:
       invert_position: true
 ```
 
-([@farmio] - [#72012]) ([文档](/integrations/knx))
+([@farmio] - [#72012]) ([文档](/home-assistant/integrations/knx))
 
 [@farmio]: https://github.com/farmio
 [#72012]: https://github.com/home-assistant/core/pull/72012
@@ -974,7 +974,7 @@ knx:
 
 当机器人最近未发送更新时，Litter-Robot 吸尘器实体现在会进入不可用状态。
 
-([@natekspencer] - [#70810]) ([文档](/integrations/litterrobot))
+([@natekspencer] - [#70810]) ([文档](/home-assistant/integrations/litterrobot))
 
 [@natekspencer]: https://github.com/natekspencer
 [#70810]: https://github.com/home-assistant/core/pull/70810
@@ -983,7 +983,7 @@ knx:
 
 `clean_cycle_wait_time_minutes`、`status_code` 和 `last_seen` 属性已从吸尘器实体中移除，因为它们现在作为单独实体提供。
 
-([@natekspencer] - [#71760]) ([文档](/integrations/litterrobot))
+([@natekspencer] - [#71760]) ([文档](/home-assistant/integrations/litterrobot))
 
 [@natekspencer]: https://github.com/natekspencer
 [#71760]: https://github.com/home-assistant/core/pull/71760
@@ -996,7 +996,7 @@ knx:
 
 此更改通过始终将它们显示为 `stopped` 和 `started` 来消除这种不一致，这使我们能够简化生成日志簿行的方式。
 
-([@bdraco] - [#71600]) ([文档](/integrations/logbook))
+([@bdraco] - [#71600]) ([文档](/home-assistant/integrations/logbook))
 
 [@bdraco]: https://github.com/bdraco
 [#71600]: https://github.com/home-assistant/core/pull/71600
@@ -1005,7 +1005,7 @@ knx:
 
 日志簿中的实体名称现在始终显示当前名称，而不是重命名后的旧名称。如果实体不再存在，我们现在改为显示原始 entity_id，这与当状态缺失或移除时我们已在前端显示的警告图标一致。
 
-([@bdraco] - [#71895]) ([文档](/integrations/logbook))
+([@bdraco] - [#71895]) ([文档](/home-assistant/integrations/logbook))
 
 [@bdraco]: https://github.com/bdraco
 [#71895]: https://github.com/home-assistant/core/pull/71895
@@ -1018,7 +1018,7 @@ Neato Botvac 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进�
 
 你现有的 YAML 配置中的 OAuth 应用程序凭据会在升级到此版本时自动导入；因此升级后可以从 YAML 配置中安全移除。
 
-([@allenporter] - [#72175]) ([文档](/integrations/neato))
+([@allenporter] - [#72175]) ([文档](/home-assistant/integrations/neato))
 
 [@allenporter]: https://github.com/allenporter
 [#72175]: https://github.com/home-assistant/core/pull/72175
@@ -1031,7 +1031,7 @@ Netatmo 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进行配�
 
 你现有的 YAML 配置中的 OAuth 应用程序凭据会在升级到此版本时自动导入；因此升级后可以从 YAML 配置中安全移除。
 
-([@allenporter] - [#71884]) ([文档](/integrations/netatmo))
+([@allenporter] - [#71884]) ([文档](/home-assistant/integrations/netatmo))
 
 [@allenporter]: https://github.com/allenporter
 [#71884]: https://github.com/home-assistant/core/pull/71884
@@ -1042,7 +1042,7 @@ Netatmo 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进行配�
 
 已从气候实体中移除区域状态属性。区域状态已作为单独传感器提供，并且它会在状态机中产生重复数据。
 
-([@bdraco] - [#72176]) ([文档](/integrations/nexia))
+([@bdraco] - [#72176]) ([文档](/home-assistant/integrations/nexia))
 
 [@bdraco]: https://github.com/bdraco
 [#72176]: https://github.com/home-assistant/core/pull/72176
@@ -1057,7 +1057,7 @@ Netatmo 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进行配�
 
 由于每次任何值发生变化时它们都会占用数据库空间，因此现在已将它们移除。
 
-([@bdraco] - [#71248]) ([文档](/integrations/nexia))
+([@bdraco] - [#71248]) ([文档](/home-assistant/integrations/nexia))
 
 [@bdraco]: https://github.com/bdraco
 [#71248]: https://github.com/home-assistant/core/pull/71248
@@ -1070,7 +1070,7 @@ nVent RAYCHEM SENZ 集成的 OAuth 应用程序凭据配置已迁移到通过 UI
 
 你现有的 YAML 配置中的 OAuth 应用程序凭据会在升级到此版本时自动导入；因此升级后可以从 YAML 配置中安全移除。
 
-([@allenporter] - [#72338]) ([文档](/integrations/senz))
+([@allenporter] - [#72338]) ([文档](/home-assistant/integrations/senz))
 
 [@allenporter]: https://github.com/allenporter
 [#72338]: https://github.com/home-assistant/core/pull/72338
@@ -1085,7 +1085,7 @@ nVent RAYCHEM SENZ 集成的 OAuth 应用程序凭据配置已迁移到通过 UI
 
 这与我们在 2022.4 中对状态属性所做的相同，因为平均可以将事件表的大小减少约 8-14%。
 
-([@bdraco] - [#71135]) ([文档](/integrations/recorder))
+([@bdraco] - [#71135]) ([文档](/home-assistant/integrations/recorder))
 
 [@bdraco]: https://github.com/bdraco
 [#71135]: https://github.com/home-assistant/core/pull/71135
@@ -1098,7 +1098,7 @@ nVent RAYCHEM SENZ 集成的 OAuth 应用程序凭据配置已迁移到通过 UI
 - 重构清除功能，使其无需链接 `state_changed` 事件即可工作。
 - Origin 现在存储为整数。
 
-([@bdraco] - [#71165]) ([文档](/integrations/recorder))
+([@bdraco] - [#71165]) ([文档](/home-assistant/integrations/recorder))
 
 [@bdraco]: https://github.com/bdraco
 [#71165]: https://github.com/home-assistant/core/pull/71165
@@ -1113,7 +1113,7 @@ nVent RAYCHEM SENZ 集成的 OAuth 应用程序凭据配置已迁移到通过 UI
 
 这些属性不提供历史价值，因为它们已包含在 YAML 配置中，只会填充数据库。
 
-([@bdraco] - [#71256]) ([文档](/integrations/recorder))
+([@bdraco] - [#71256]) ([文档](/home-assistant/integrations/recorder))
 
 [@bdraco]: https://github.com/bdraco
 [#71256]: https://github.com/home-assistant/core/pull/71256
@@ -1122,7 +1122,7 @@ nVent RAYCHEM SENZ 集成的 OAuth 应用程序凭据配置已迁移到通过 UI
 
 如果数据库方言不受支持，或者数据库方言受支持但版本过旧，记录器现在会拒绝设置。
 
-([@emontnemery] - [#70888]) ([文档](/integrations/recorder))
+([@emontnemery] - [#70888]) ([文档](/home-assistant/integrations/recorder))
 
 [@emontnemery]: https://github.com/emontnemery
 [#70888]: https://github.com/home-assistant/core/pull/70888
@@ -1142,7 +1142,7 @@ Scrape 集成的性能已通过使用 `lxml` 解析器得到改进。
 例如，在基于 Debian 的 Home Assistant Core 安装中，运行：
 `sudo apt install libxml2`
 
-([@bdraco] - [#71087]) ([文档](/integrations/scrape))
+([@bdraco] - [#71087]) ([文档](/home-assistant/integrations/scrape))
 
 [@bdraco]: https://github.com/bdraco
 [#71087]: https://github.com/home-assistant/core/pull/71087
@@ -1155,7 +1155,7 @@ Slack 集成已迁移到通过 UI 进行配置。通过 YAML 配置 Slack 已被
 
 你现有的 YAML 配置会在升级到此版本时自动导入；因此升级后可以从 YAML 配置中安全移除。
 
-([@tkdrob] - [#69880]) ([文档](/integrations/slack))
+([@tkdrob] - [#69880]) ([文档](/home-assistant/integrations/slack))
 
 [@tkdrob]: https://github.com/tkdrob
 [#69880]: https://github.com/home-assistant/core/pull/69880
@@ -1166,11 +1166,11 @@ Slack 集成已迁移到通过 UI 进行配置。通过 YAML 配置 Slack 已被
 
 Somfy 已用本地 API（我们 Home Assistant 用户绝对喜欢）替换了其 Somfy Open API（基于云）。Somfy 现在决定在 2022 年 6 月 21 日之后关闭其云 API。
 
-请迁移到使用 [Overkiz 集成](/integrations/overkiz) 作为替代。
+请迁移到使用 [Overkiz 集成](/home-assistant/integrations/overkiz) 作为替代。
 
 不幸的是，由于身份验证机制的差异，无法迁移到 Overkiz。
 
-([@iMicknl] - [#71653]) ([文档](/integrations/somfy))
+([@iMicknl] - [#71653]) ([文档](/home-assistant/integrations/somfy))
 
 [@iMicknl]: https://github.com/iMicknl
 [#71653]: https://github.com/home-assistant/core/pull/71653
@@ -1181,7 +1181,7 @@ Somfy 已用本地 API（我们 Home Assistant 用户绝对喜欢）替换了其
 
 `sonos.join` 和 `sonos.unjoin` 服务将在 2022.8 中移除，改用标准的 `media_player.join` 和 `media_player.unjoin` 服务。
 
-([@jjlawren] - [#71226]) ([文档](/integrations/sonos))
+([@jjlawren] - [#71226]) ([文档](/home-assistant/integrations/sonos))
 
 [@jjlawren]: https://github.com/jjlawren
 [#71226]: https://github.com/home-assistant/core/pull/71226
@@ -1194,7 +1194,7 @@ Spotify 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进行配�
 
 你现有的 YAML 配置中的 OAuth 应用程序凭据会在升级到此版本时自动导入；因此升级后可以从 YAML 配置中安全移除。
 
-([@allenporter] - [#71871]) ([文档](/integrations/spotify))
+([@allenporter] - [#71871]) ([文档](/home-assistant/integrations/spotify))
 
 [@allenporter]: https://github.com/allenporter
 [#71871]: https://github.com/home-assistant/core/pull/71871
@@ -1209,7 +1209,7 @@ Squeezebox 播放器同步框架已更新为使用标准的 `media_player.join` 
 
 `sync_group` 状态属性已弃用，改用 `group_members`，也将在两个版本后移除。
 
-([@rajlaud] - [#70962]) ([文档](/integrations/squeezebox))
+([@rajlaud] - [#70962]) ([文档](/home-assistant/integrations/squeezebox))
 
 [@rajlaud]: https://github.com/rajlaud
 [#70962]: https://github.com/home-assistant/core/pull/70962
@@ -1220,7 +1220,7 @@ Squeezebox 播放器同步框架已更新为使用标准的 `media_player.join` 
 
 对 `white_value` 的支持在模板 `light` 中已弃用，并将在 Home Assistant Core 2022.9 中移除。
 
-([@emontnemery] - [#71044]) ([文档](/integrations/template))
+([@emontnemery] - [#71044]) ([文档](/home-assistant/integrations/template))
 
 [@emontnemery]: https://github.com/emontnemery
 [#71044]: https://github.com/home-assistant/core/pull/71044
@@ -1233,7 +1233,7 @@ Squeezebox 播放器同步框架已更新为使用标准的 `media_player.join` 
 
 Trafikverket Train 现在通过 UI 配置，任何现有 YAML 配置已在之前的版本中导入，现在可以从 YAML 配置文件中安全移除。
 
-([@gjohansson-ST] - [#71410]) ([文档](/integrations/trafikverket_train))
+([@gjohansson-ST] - [#71410]) ([文档](/home-assistant/integrations/trafikverket_train))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#71410]: https://github.com/home-assistant/core/pull/71410
@@ -1244,7 +1244,7 @@ Trafikverket Train 现在通过 UI 配置，任何现有 YAML 配置已在之前
 
 每个 Insteon 设备的辅助传感器现在成为其自己的传感器实体，而不是父实体上的属性。这使它们更容易找到，并允许在数据库中对属性去重。
 
-([@bdraco] - [#71254]) ([文档](/integrations/isy994))
+([@bdraco] - [#71254]) ([文档](/home-assistant/integrations/isy994))
 
 [@bdraco]: https://github.com/bdraco
 [#71254]: https://github.com/home-assistant/core/pull/71254
@@ -1257,7 +1257,7 @@ Vera 集成此前已迁移到通过 UI 进行配置。通过 YAML 配置 Vera �
 
 你现有的 YAML 配置已自动导入；因此升级后可以从 YAML 配置中安全移除。
 
-([@epenet] - [#72418]) ([文档](/integrations/vera))
+([@epenet] - [#72418]) ([文档](/home-assistant/integrations/vera))
 
 [@epenet]: https://github.com/epenet
 [#72418]: https://github.com/home-assistant/core/pull/72418
@@ -1270,7 +1270,7 @@ Vera 集成此前已迁移到通过 UI 进行配置。通过 YAML 配置 Vera �
 
 它们也不再在版本集成中可用。请移除这些板卡的版本集成。
 
-([@agners] - [#72085]) ([文档](/integrations/version))
+([@agners] - [#72085]) ([文档](/home-assistant/integrations/version))
 
 [@agners]: https://github.com/agners
 [#72085]: https://github.com/home-assistant/core/pull/72085
@@ -1283,7 +1283,7 @@ Vera 集成此前已迁移到通过 UI 进行配置。通过 YAML 配置 Vera �
 
 Viessmann ViCare 现在通过 UI 配置，任何现有 YAML 配置已在之前的版本中导入，现在可以从 YAML 配置文件中安全移除。
 
-([@epenet] - [#72408]) ([文档](/integrations/vicare))
+([@epenet] - [#72408]) ([文档](/home-assistant/integrations/vicare))
 
 [@epenet]: https://github.com/epenet
 [#72408]: https://github.com/home-assistant/core/pull/72408
@@ -1296,7 +1296,7 @@ Withings 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进行配
 
 你现有的 YAML 配置中的 OAuth 应用程序凭据会在升级到此版本时自动导入；因此升级后可以从 YAML 配置中安全移除。
 
-([@allenporter] - [#71990]) ([文档](/integrations/withings))
+([@allenporter] - [#71990]) ([文档](/home-assistant/integrations/withings))
 
 [@allenporter]: https://github.com/allenporter
 [#71990]: https://github.com/home-assistant/core/pull/71990
@@ -1307,7 +1307,7 @@ Withings 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进行配
 
 之前已弃用的 WLED 更新按钮实体已被移除。请改用新提供的 `update` 实体。
 
-([@frenck] - [#71775]) ([文档](/integrations/wled))
+([@frenck] - [#71775]) ([文档](/home-assistant/integrations/wled))
 
 [@frenck]: https://github.com/frenck
 [#71775]: https://github.com/home-assistant/core/pull/71775
@@ -1320,7 +1320,7 @@ Xbox 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进行配置�
 
 你现有的 YAML 配置中的 OAuth 应用程序凭据会在升级到此版本时自动导入；因此升级后可以从 YAML 配置中安全移除。
 
-([@allenporter] - [#71908]) ([文档](/integrations/xbox))
+([@allenporter] - [#71908]) ([文档](/home-assistant/integrations/xbox))
 
 [@allenporter]: https://github.com/allenporter
 [#71908]: https://github.com/home-assistant/core/pull/71908
@@ -1336,7 +1336,7 @@ Xbox 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进行配置�
 - 如果你使用 zwavejs2mqtt Docker 容器，则至少需要版本 `6.10.0`。
 - 如果你运行自己的 Docker 容器或使用其他安装方式，则需要将你的 zwave-js-server 实例更新到至少 `1.17.0`。
 
-([@raman325] - [#72395]) ([文档](/integrations/zwave_js))
+([@raman325] - [#72395]) ([文档](/home-assistant/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#72395]: https://github.com/home-assistant/core/pull/72395
@@ -1360,4 +1360,4 @@ Xbox 集成的 OAuth 应用程序凭据配置已迁移到通过 UI 进行配置�
 
 ## 所有变更
 
-当然，本版本还包含更多内容。您可以在此处查看所有变更的列表：[Home Assistant Core 2022.6 完整更新日志](/changelogs/core-2022.6)
+当然，本版本还包含更多内容。您可以在此处查看所有变更的列表：[Home Assistant Core 2022.6 完整更新日志](/home-assistant/changelogs/core-2022.6)

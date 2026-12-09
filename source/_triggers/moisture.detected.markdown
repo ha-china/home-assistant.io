@@ -67,7 +67,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 传感器必须持续检测到水汽多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 传感器必须持续检测到水汽多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -81,8 +81,8 @@ for:
 
 - 此触发器适用于具有 **moisture** 设备类别的二进制传感器，例如水漏传感器。
 - 处于 `unknown` 或 `unavailable` 状态的传感器不算作检测到水汽。
-- 若要在漏水消除时做出反应，请使用[水汽消除](/triggers/moisture.cleared/)。
-- 对于基于百分比的水汽传感器（例如土壤湿度探头），请使用[水汽含量变化](/triggers/moisture.changed/)或[水汽含量超过阈值](/triggers/moisture.crossed_threshold/)。
+- 若要在漏水消除时做出反应，请使用[水汽消除](/home-assistant/triggers/moisture.cleared/)。
+- 对于基于百分比的水汽传感器（例如土壤湿度探头），请使用[水汽含量变化](/home-assistant/triggers/moisture.changed/)或[水汽含量超过阈值](/home-assistant/triggers/moisture.crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 

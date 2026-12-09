@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-09-0.54/components.png
 ---
 
-<a href='/integrations/#version/0.54'><img src='/images/blog/2017-09-0.54/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.54'><img src='/home-assistant/images/blog/2017-09-0.54/components.png' style='border: 0;box-shadow: none;'></a>
 
 九月即将结束，这也意味着我们的生日到了！我们正式四岁了，并且随着每个版本的发布变得越来越出色。本次版本同样包含了一些很棒的新功能和大量的错误修复。其中包括 [@fanthos] 提交的一个错误修复，应该能解决某些浏览器中前端的问题。如果你之前在浏览器上遇到过问题，请务必试试这个版本。
 

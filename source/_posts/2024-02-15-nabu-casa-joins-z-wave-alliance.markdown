@@ -11,7 +11,7 @@ og_image: /images/blog/2024-02-zwave/nabucasa-zwa.png
 ---
 TL;DR：得益于 Home Assistant Link（前身为 Home Assistant Cloud）订阅用户的收入支持，我们已加入 Z-Wave Alliance，并将启动 Z-Wave JS 的认证流程。
 
-<p><img src='/images/blog/2024-02-zwave/nabucasa-zwa.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2024-02-zwave/nabucasa-zwa.png' class='no-shadow' /></p>
 
 Z-Wave 是一项自 1999 年就存在的本地智能家居标准。得益于其工作在 sub-GHz 频段，它能够构建一个可靠、可覆盖整栋房屋的网状网络。其可靠性也使它成为 Yale 门锁和 Amazon Ring 等品牌的热门选择。Z-Wave 标准由多家公司组成的联盟在 [Z-Wave Alliance](https://z-wavealliance.org/) 下开发。
 
@@ -27,7 +27,7 @@ Home Assistant 从早期就开始集成 Z-Wave。我们最初依赖 OpenZWave，
 
 ## 开放之家
 
-通过 Home Assistant，我们对智能家居有一个愿景，我们称之为[开放之家（the Open Home）](/blog/2021/12/23/the-open-home/)。它围绕三个核心价值观：隐私、选择和可持续性。任何符合这些价值观的事物都值得被我们的社区采纳。正因如此，我们此前[加入了 Connectivity Standards Alliance（CSA）](/blog/2023/12/04/nabu-casa-at-the-matter-member-meeting/)参与 Matter 和 Zigbee 的开发，如今又加入了 Z-Wave Alliance。
+通过 Home Assistant，我们对智能家居有一个愿景，我们称之为[开放之家（the Open Home）](/home-assistant/blog/2021/12/23/the-open-home/)。它围绕三个核心价值观：隐私、选择和可持续性。任何符合这些价值观的事物都值得被我们的社区采纳。正因如此，我们此前[加入了 Connectivity Standards Alliance（CSA）](/home-assistant/blog/2023/12/04/nabu-casa-at-the-matter-member-meeting/)参与 Matter 和 Zigbee 的开发，如今又加入了 Z-Wave Alliance。
 
 Z-Wave 与这三个价值观相契合：你的数据保留在本地，你可以组合来自任何制造商的 Z-Wave 设备，即使设备背后的公司不复存在，设备仍能继续运行。它是开放之家的一项重要标准。
 

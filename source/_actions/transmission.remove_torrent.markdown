@@ -31,7 +31,7 @@ Transmission entry:
   description: 该种子所属的 Transmission 集成条目。
   required: true
 ID:
-  description: 种子的 ID。您可以通过 [Get torrents](/actions/transmission.get_torrents/) 动作或 `*_torrents` 传感器的 `torrent_info` 属性找到它。
+  description: 种子的 ID。您可以通过 [Get torrents](/home-assistant/actions/transmission.get_torrents/) 动作或 `*_torrents` 传感器的 `torrent_info` 属性找到它。
   required: true
 Delete data:
   description: 是否同时删除已下载的数据。关闭时，仅移除种子，数据仍保留在磁盘上。
@@ -61,7 +61,7 @@ entry_id:
 id:
   description: >
     种子的 ID。您可以通过
-    [Get torrents](/actions/transmission.get_torrents/) 动作或
+    [Get torrents](/home-assistant/actions/transmission.get_torrents/) 动作或
     `*_torrents` 传感器的 `torrent_info` 属性找到它。
   required: true
   type: integer

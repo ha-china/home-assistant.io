@@ -70,7 +70,7 @@ API 访问是免费的。Viessmann 目前不提供付费方案。
 
 **Activate one-time charge** 按钮加热热水一次，也可以在时间表之外进行。根据设备的不同，它会加热到正常温度或 **DHW secondary temperature**。**Deactivate one-time charge** 按钮可停止加热。
 
-如果您的设备有生活热水循环泵，您可以使用 [Get circulation schedule](/actions/vicare.get_circulation_schedule/) 动作读取其每周时间表，并使用 [Set circulation schedule](/actions/vicare.set_circulation_schedule/) 动作进行更改。
+如果您的设备有生活热水循环泵，您可以使用 [Get circulation schedule](/home-assistant/actions/vicare.get_circulation_schedule/) 动作读取其每周时间表，并使用 [Set circulation schedule](/home-assistant/actions/vicare.set_circulation_schedule/) 动作进行更改。
 
 ### 通风
 

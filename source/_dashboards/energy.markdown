@@ -18,18 +18,18 @@ related:
 
 你可以在 {% my config_energy title="能源配置页面" %} 上配置它们。
 
-要在内置的能源仪表盘上显示或隐藏卡片，请参阅[自定义能源仪表盘](/docs/energy/#customizing-the-energy-dashboard)。
+要在内置的能源仪表盘上显示或隐藏卡片，请参阅[自定义能源仪表盘](/home-assistant/docs/energy/#customizing-the-energy-dashboard)。
 
 ## 能源日期选择器
 
 <p class='img'>
-  <img src='/images/dashboards/energy/date-selection.png' alt='能源日期选择卡片的截图'>
+  <img src='/home-assistant/images/dashboards/energy/date-selection.png' alt='能源日期选择卡片的截图'>
   能源日期选择卡片的截图。
 </p>
 
 此卡片允许你选择要显示的数据。在此卡片中更改设置将影响所有其他卡片中的数据。
 可以通过打开日期范围选择器来选择特定日期和范围，并且在查看单日时，显示的日期包含星期几。可以使用菜单中的比较数据选项将当前周期与前一个周期进行比较。
-使用 `show_combine_sources` 时，菜单中还会有一个**合并来源**选项，用于链接到此日期选择器的能源卡片。当能源仪表盘的**电力**、**燃气**和**水**标签页具有两个或更多相同类型的来源时，会为其开启该选项。更多信息请参阅[合并相同类型的来源](/docs/energy/#combining-sources-of-the-same-type)。
+使用 `show_combine_sources` 时，菜单中还会有一个**合并来源**选项，用于链接到此日期选择器的能源卡片。当能源仪表盘的**电力**、**燃气**和**水**标签页具有两个或更多相同类型的来源时，会为其开启该选项。更多信息请参阅[合并相同类型的来源](/home-assistant/docs/energy/#combining-sources-of-the-same-type)。
 
 ### YAML 配置
 
@@ -75,7 +75,7 @@ type: energy-date-selection
 ## 能源比较提醒
 
 <p class='img'>
-  <img src='/images/dashboards/energy/energy-compare.png' alt='能源比较提醒卡片的截图'>
+  <img src='/home-assistant/images/dashboards/energy/energy-compare.png' alt='能源比较提醒卡片的截图'>
   能源比较提醒卡片的截图。
 </p>
 
@@ -107,7 +107,7 @@ type: energy-compare-card
 ## 能源使用图表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/usage-graph.png' alt='能源使用图表卡片的截图'>
+  <img src='/home-assistant/images/dashboards/energy/usage-graph.png' alt='能源使用图表卡片的截图'>
   能源使用图表卡片的截图。
 </p>
 
@@ -159,7 +159,7 @@ type: energy-usage-graph
 ## 太阳能发电图表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/solar-graph.png' alt='太阳能图表卡片的截图'>
+  <img src='/home-assistant/images/dashboards/energy/solar-graph.png' alt='太阳能图表卡片的截图'>
   太阳能发电图表卡片的截图。
 </p>
 
@@ -198,7 +198,7 @@ type: energy-solar-graph
 ## 燃气消耗图表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/gas-graph.png' alt='燃气消耗图表卡片的截图'>
+  <img src='/home-assistant/images/dashboards/energy/gas-graph.png' alt='燃气消耗图表卡片的截图'>
   燃气消耗图表卡片的截图。
 </p>
 
@@ -237,7 +237,7 @@ type: energy-gas-graph
 ## 燃气桑基图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/gas-sankey.png' alt='燃气桑基图卡片的截图'>
+  <img src='/home-assistant/images/dashboards/energy/gas-sankey.png' alt='燃气桑基图卡片的截图'>
   燃气桑基图卡片的截图。
 </p>
 
@@ -305,7 +305,7 @@ layout: horizontal
 ## 燃气流量桑基图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/gas-sankey.png' alt='燃气流量桑基图卡片的截图'>
+  <img src='/home-assistant/images/dashboards/energy/gas-sankey.png' alt='燃气流量桑基图卡片的截图'>
   燃气流量桑基图卡片的截图。
 </p>
 
@@ -375,7 +375,7 @@ layout: horizontal
 ## 用水消耗图表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/water-graph.png' alt='用水消耗图表卡片的截图'>
+  <img src='/home-assistant/images/dashboards/energy/water-graph.png' alt='用水消耗图表卡片的截图'>
   用水消耗图表卡片的截图。
 </p>
 
@@ -413,7 +413,7 @@ type: energy-water-graph
 ## 用水桑基图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/water-sankey.png' alt='Screenshot of the water Sankey graph card'>
+  <img src='/home-assistant/images/dashboards/energy/water-sankey.png' alt='Screenshot of the water Sankey graph card'>
   用水桑基图卡片截图。
 </p>
 
@@ -486,7 +486,7 @@ layout: horizontal
 ## 水流桑基图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/water-sankey.png' alt='Screenshot of the water flow Sankey graph card'>
+  <img src='/home-assistant/images/dashboards/energy/water-sankey.png' alt='Screenshot of the water flow Sankey graph card'>
   水流桑基图卡片截图。
 </p>
 
@@ -559,7 +559,7 @@ layout: horizontal
 ## 能源分布
 
 <p class='img'>
-  <img src='/images/dashboards/energy/distribution.png' alt='Screenshot of the energy distribution card'>
+  <img src='/home-assistant/images/dashboards/energy/distribution.png' alt='Screenshot of the energy distribution card'>
   能源分布卡片截图。
 </p>
 
@@ -567,7 +567,7 @@ layout: horizontal
 
 如果已设置，它还会告诉您从电网获取的能源中有多少 kWh 是在不使用化石燃料的情况下生产的。
 
-如果您有家用电池，该卡片还会显示其能量的来源和去向。如果您的电池具有[每个方向的传感器](/docs/energy/battery/#sensors-for-each-direction)，则这些流动会被测量。否则，卡片会根据电池的总量进行估算。
+如果您有家用电池，该卡片还会显示其能量的来源和去向。如果您的电池具有[每个方向的传感器](/home-assistant/docs/energy/battery/#sensors-for-each-direction)，则这些流动会被测量。否则，卡片会根据电池的总量进行估算。
 
 该卡片不显示电池之间的流动。如果一个电池为另一个电池充电，卡片显示的内容取决于您的电池：
 
@@ -608,7 +608,7 @@ link_dashboard: true
 ## 能源来源表格
 
 <p class='img'>
-  <img src='/images/dashboards/energy/sources-table.png' alt='Screenshot of the energy sources table card'>
+  <img src='/home-assistant/images/dashboards/energy/sources-table.png' alt='Screenshot of the energy sources table card'>
   能源来源表格卡片截图。
 </p>
 
@@ -653,7 +653,7 @@ types:
 ## 电网中和仪表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/grid-neutrality-gauge.png' alt='Screenshot of the grid neutrality gauge card'>
+  <img src='/home-assistant/images/dashboards/energy/grid-neutrality-gauge.png' alt='Screenshot of the grid neutrality gauge card'>
   电网中和仪表卡片截图。
 </p>
 
@@ -668,7 +668,7 @@ type: energy-grid-neutrality-gauge
 ## 电网能源平衡
 
 <p class='img'>
-  <img src='/images/dashboards/energy/grid-balance.png' alt='Screenshot of the grid energy balance card'>
+  <img src='/home-assistant/images/dashboards/energy/grid-balance.png' alt='Screenshot of the grid energy balance card'>
   电网能源平衡卡片截图。
 </p>
 
@@ -683,7 +683,7 @@ type: energy-grid-balance
 ## 太阳能消耗仪表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/solar-consumed-gauge.png' alt='Screenshot of the solar consumed gauge card'>
+  <img src='/home-assistant/images/dashboards/energy/solar-consumed-gauge.png' alt='Screenshot of the solar consumed gauge card'>
   太阳能消耗仪表卡片截图。
 </p>
 
@@ -698,7 +698,7 @@ type: energy-solar-consumed-gauge
 ## 碳消耗仪表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/carbon-consumed-gauge.png' alt='Screenshot of the carbon consumed gauge card'>
+  <img src='/home-assistant/images/dashboards/energy/carbon-consumed-gauge.png' alt='Screenshot of the carbon consumed gauge card'>
   碳消耗仪表卡片截图。
 </p>
 
@@ -713,7 +713,7 @@ type: energy-carbon-consumed-gauge
 ## 自给自足仪表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/self-sufficiency-gauge.png' alt='Screenshot of the self-sufficiency gauge card'>
+  <img src='/home-assistant/images/dashboards/energy/self-sufficiency-gauge.png' alt='Screenshot of the self-sufficiency gauge card'>
   自给自足仪表卡片截图。
 </p>
 
@@ -728,7 +728,7 @@ type: energy-self-sufficiency-gauge
 ## 设备能源图表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/devices-graph.png' alt='Screenshot of the devices energy graph card'>
+  <img src='/home-assistant/images/dashboards/energy/devices-graph.png' alt='Screenshot of the devices energy graph card'>
   设备能源图表卡片截图。
 </p>
 
@@ -779,7 +779,7 @@ max_devices: 5
 ## 详细设备能源图表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/devices-detail-graph.png' alt='Screenshot of the devices energy graph card'>
+  <img src='/home-assistant/images/dashboards/energy/devices-detail-graph.png' alt='Screenshot of the devices energy graph card'>
   详细设备能源图表卡片截图。
 </p>
 
@@ -828,13 +828,13 @@ max_devices: 5
 ## 桑基能量图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/sankey.png' alt='桑基能量图卡片截图'>
+  <img src='/home-assistant/images/dashboards/energy/sankey.png' alt='桑基能量图卡片截图'>
   桑基能量图卡片的截图。
 </p>
 
 桑基能量图显示您家中的能量流动。它从各个能源开始，流向各个用能设备。如果已配置楼层和区域，设备将按楼层和区域分组。合并到**其他**节点中的设备不属于任何楼层或区域。
 
-如果您的电池具有[每个方向的传感器](/docs/energy/battery/#sensors-for-each-direction)，则会测量流入和流出电池的能量。否则，卡片会根据电池的总量估算这些流动。
+如果您的电池具有[每个方向的传感器](/home-assistant/docs/energy/battery/#sensors-for-each-direction)，则会测量流入和流出电池的能量。否则，卡片会根据电池的总量估算这些流动。
 
 图中没有从一个电池到另一个电池的流动。如果一个电池为另一个电池充电，图表显示的内容取决于您的电池：
 
@@ -902,7 +902,7 @@ layout: vertical
 ## 功率桑基图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/sankey.png' alt='功率桑基图卡片截图'>
+  <img src='/home-assistant/images/dashboards/energy/sankey.png' alt='功率桑基图卡片截图'>
   功率桑基图卡片的截图。
 </p>
 
@@ -910,7 +910,7 @@ layout: vertical
 
 它将瞬时功率流动可视化，从能源（如电网、太阳能电池板和电池）流向您家中的用能设备。如果已配置楼层和区域，设备将按楼层和区域分组。合并到**其他**节点中的设备不属于任何楼层或区域。
 
-对于具有[每个方向的传感器](/docs/energy/battery/#sensors-for-each-direction)的电池，卡片会显示电池的[功率传感器](/docs/energy/battery/#power-sensors-for-each-direction)测量的功率。没有功率传感器的方向计为 0 W。对于只有总输入和总输出的电池，卡片会根据电池的净功率估算这些流动。
+对于具有[每个方向的传感器](/home-assistant/docs/energy/battery/#sensors-for-each-direction)的电池，卡片会显示电池的[功率传感器](/home-assistant/docs/energy/battery/#power-sensors-for-each-direction)测量的功率。没有功率传感器的方向计为 0 W。对于只有总输入和总输出的电池，卡片会根据电池的净功率估算这些流动。
 
 图中没有从一个电池到另一个电池的流动。如果一个电池为另一个电池充电，图表显示的内容取决于您的电池：
 
@@ -984,7 +984,7 @@ layout: horizontal
 ## 功率概况图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/power-sources.png' alt='功率概况图卡片截图'>
+  <img src='/home-assistant/images/dashboards/energy/power-sources.png' alt='功率概况图卡片截图'>
   功率概况图卡片的截图。
 </p>
 
@@ -1033,7 +1033,7 @@ type: power-sources-graph
 ## 功率消耗徽章
 
 <p class='img'>
-  <img src='/images/dashboards/energy/power-total-badge.png' alt='功率消耗徽章截图'>
+  <img src='/home-assistant/images/dashboards/energy/power-total-badge.png' alt='功率消耗徽章截图'>
   功率消耗徽章的截图。
 </p>
 
@@ -1062,7 +1062,7 @@ type: power-total
 ## 燃气流速徽章
 
 <p class='img'>
-  <img src='/images/dashboards/energy/gas-total-badge.png' alt='燃气流速徽章截图'>
+  <img src='/home-assistant/images/dashboards/energy/gas-total-badge.png' alt='燃气流速徽章截图'>
   燃气流速徽章的截图。
 </p>
 
@@ -1091,7 +1091,7 @@ type: gas-total
 ## 水流流速徽章
 
 <p class='img'>
-  <img src='/images/dashboards/energy/water-total-badge.png' alt='水流流速徽章截图'>
+  <img src='/home-assistant/images/dashboards/energy/water-total-badge.png' alt='水流流速徽章截图'>
   水流流速徽章的截图。
 </p>
 

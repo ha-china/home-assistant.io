@@ -70,7 +70,7 @@ media_player:
 
 - 要控制特定设备，例如将摄像头画面串流到电视，请在文本命令本身中包含设备的名称（以 Google Assistant 所识别的方式）。**Media player entity** 选项仅用于播放音频回复，不会引导命令。
 - 您可以在同一对话上下文中发送多个命令，这对于需要后续操作的命令很有用，例如解锁需要 PIN 的门或打开需要 PIN 的窗帘。
-- 此动作可以选择返回 Google Assistant 的响应。将它们存储在[响应变量](/docs/automation/action/#action-response-data)中，以便稍后在自动化或脚本中使用。
+- 此动作可以选择返回 Google Assistant 的响应。将它们存储在[响应变量](/home-assistant/docs/automation/action/#action-response-data)中，以便稍后在自动化或脚本中使用。
 
 {% include actions/try_it.md %}
 

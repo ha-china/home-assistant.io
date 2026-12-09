@@ -40,7 +40,7 @@ ha_domain: harmony
 
 ### 动作 `remote.turn_on`
 
-启动一个活动。如果未指定活动，将启动 {% term "`configuration.yaml`" %} 中的默认 `activity`。指定的活动可以是活动名称，也可以是写入 [Home Assistant 配置目录](/docs/configuration/) 的配置文件中的活动 ID。
+启动一个活动。如果未指定活动，将启动 {% term "`configuration.yaml`" %} 中的默认 `activity`。指定的活动可以是活动名称，也可以是写入 [Home Assistant 配置目录](/home-assistant/docs/configuration/) 的配置文件中的活动 ID。
 
 | 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | -------------------------------------- |

@@ -12,7 +12,7 @@ og_image: /images/blog/2023-04-18-os10/social.png
 ---
 <a href='https://github.com/home-assistant/operating-system/releases/tag/10.0'>
 <img title='Home Assistant OS Release 10' alt='Home Assistant OS Release 10 Logo'
-     src='/images/blog/2023-04-18-os10/social.png' style='border: 0;box-shadow: none;'>
+     src='/home-assistant/images/blog/2023-04-18-os10/social.png' style='border: 0;box-shadow: none;'>
 </a>
 <br><br>
 
@@ -43,7 +43,7 @@ Home Assistant OS 10 支持 Hardkernel ODROID-M1 单板计算机！最值得一�
 
 在 [Ameridroid](https://ameridroid.com/products/odroid-m1) 或直接在 [Hardkernel](https://www.hardkernel.com/shop/odroid-m1-with-4gbyte-ram/) 购买 ODROID-M1
 
-<img src='/images/blog/2023-04-18-os10/hardkernel-odroid-m1.jpg' alt='Hardkernel ODROID-M1 single board computer with NVMe SSD plugged in'>
+<img src='/home-assistant/images/blog/2023-04-18-os10/hardkernel-odroid-m1.jpg' alt='Hardkernel ODROID-M1 single board computer with NVMe SSD plugged in'>
 
 ## 改进的数据盘功能
 
@@ -53,7 +53,7 @@ Home Assistant OS 10 支持 Hardkernel ODROID-M1 单板计算机！最值得一�
 
 现在还可以从一个数据盘迁移到另一个数据盘：只需连接另一个磁盘，然后再次进入**移动数据盘**对话框。重启后，数据将被移动，旧的数据盘即可移除。您可以在**设置** > **系统** > **存储**右上角的溢出菜单中找到移动数据盘功能。
 
-<img src='/images/blog/2023-04-18-os10/datadisk-new.png' alt='Screenshot showing the new data disk selection dialog'>
+<img src='/home-assistant/images/blog/2023-04-18-os10/datadisk-new.png' alt='Screenshot showing the new data disk selection dialog'>
 
 ## 高级内存管理
 

@@ -58,7 +58,7 @@ behavior:
   default: each
 for:
   description: >
-    锁必须保持解锁多长时间后触发器才触发。接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    锁必须保持解锁多长时间后触发器才触发。接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -72,7 +72,7 @@ for:
 
 - 触发器仅在锁从已知状态变为解锁状态时触发。如果锁从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
 - 如果您想忽略非常短暂的解锁事件，请使用 **至少持续**（For at least）。
-- 要在门重新上锁时做出反应，请使用[锁已上锁](/triggers/lock.locked/)。
+- 要在门重新上锁时做出反应，请使用[锁已上锁](/home-assistant/triggers/lock.locked/)。
 
 {% include triggers/try_it.md %}
 

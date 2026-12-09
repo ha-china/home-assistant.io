@@ -23,7 +23,7 @@ Radio Browser 不会添加任何 {% term entities %}。相反，它添加了一�
 
 要收听某个电台，请前往**媒体** > **Radio Browser**，然后选择一个电台并选择要发送到的播放器：
 
-![Starting the Radio Browser](/images/integrations/radio_browser/radio_browser.png)
+![Starting the Radio Browser](/home-assistant/images/integrations/radio_browser/radio_browser.png)
 
 打开 Radio Browser 后，您可以通过多种方式查找电台：
 
@@ -55,7 +55,7 @@ data:
   media_content_type: audio/mpeg
 ```
 
-更多选项请参阅[媒体播放器](/integrations/media_player/)文档。
+更多选项请参阅[媒体播放器](/home-assistant/integrations/media_player/)文档。
 
 ## 数据更新
 

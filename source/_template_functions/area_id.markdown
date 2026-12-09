@@ -18,7 +18,7 @@ related_functions:
 
 `area_id` 模板函数返回给定区域名称或别名、{% term entity %} ID 或 {% term device %} ID 的唯一区域 ID。Home Assistant 中的每个 {% term area %} 都有一个内部 ID，即使你重命名该区域，这个 ID 也保持不变，而此函数可以让你查询到它。
 
-当你需要将区域 ID 传递给其他区域函数（例如 [`area_entities`](/template-functions/area_entities/) 或 [`area_devices`](/template-functions/area_devices/)），或者想知道某个特定实体或设备属于哪个区域时，这个函数非常有用。例如，你可以在 {% term automation %} 中使用它来确定是哪个房间触发了运动 {% term sensor %}，然后对该房间中的所有设备执行操作。
+当你需要将区域 ID 传递给其他区域函数（例如 [`area_entities`](/home-assistant/template-functions/area_entities/) 或 [`area_devices`](/home-assistant/template-functions/area_devices/)），或者想知道某个特定实体或设备属于哪个区域时，这个函数非常有用。例如，你可以在 {% term automation %} 中使用它来确定是哪个房间触发了运动 {% term sensor %}，然后对该房间中的所有设备执行操作。
 
 {% include template_functions/usage.md %}
 

@@ -144,7 +144,7 @@ Line:
   - **Description**：站点可用的空闲停车架数量。
 
 - **Capacity**
-  - **Description**：站点的停车架总数。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **Description**：站点的停车架总数。[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **Electrical internal battery bikes**
   - **Description**：站点可用的内置电池电动自行车数量。默认禁用。
@@ -261,11 +261,11 @@ automation: |
 
 - 如果下一班发车显示绿色实时指示器，则数据源中有实时数据，集成应能报告发车信息。
 
-  ![Screenshot of the TCL app showing departures with a green real-time indicator](/images/integrations/data_grand_lyon/tcl_live_data.jpeg)
+  ![Screenshot of the TCL app showing departures with a green real-time indicator](/home-assistant/images/integrations/data_grand_lyon/tcl_live_data.jpeg)
 
 - 如果下一班发车显示为灰色（例如，作为固定时间或显示为 **Terminus de la ligne**），则数据源中很可能没有实时数据。
 
-  ![Screenshot of the TCL app showing departures in gray without real-time data](/images/integrations/data_grand_lyon/tcl_no_live_data.jpeg)
+  ![Screenshot of the TCL app showing departures in gray without real-time data](/home-assistant/images/integrations/data_grand_lyon/tcl_no_live_data.jpeg)
 
 当数据源没有实时数据时，通常稍后会恢复。有时数据在几小时后恢复，有时需要几天。
 

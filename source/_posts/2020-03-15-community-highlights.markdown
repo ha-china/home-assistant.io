@@ -19,7 +19,7 @@ og_image: /images/blog/2020-03-15-community-highlights/social.png
 <p class='img'>
   <a href="https://www.facebook.com/groups/HomeAssistant/permalink/2597624533842234/">
     <img
-      src='/images/blog/2020-03-15-community-highlights/marine-aquariums.png'
+      src='/home-assistant/images/blog/2020-03-15-community-highlights/marine-aquariums.png'
       alt="Kevin's impressive setup for his 7 aquariums"
       style='border: 0;box-shadow: none;'
       />
@@ -27,11 +27,11 @@ og_image: /images/blog/2020-03-15-community-highlights/social.png
   Kevin's impressive setup for his 7 aquariums.
 </p>
 
-Kevin，这些视图可真不少！我相信你会对 Home Assistant Core 0.107 中即将推出的新 Lovelace 功能感到满意。它将帮助你把这一切精简为多个 Lovelace 仪表盘（目前处于[测试阶段，先睹为快？](/blog/2020/03/18/release-107/)）。
+Kevin，这些视图可真不少！我相信你会对 Home Assistant Core 0.107 中即将推出的新 Lovelace 功能感到满意。它将帮助你把这一切精简为多个 Lovelace 仪表盘（目前处于[测试阶段，先睹为快？](/home-assistant/blog/2020/03/18/release-107/)）。
 
 [点击这里查看 Kevin 在我们 Facebook 群组中的帖子。](https://www.facebook.com/groups/HomeAssistant/permalink/2597624533842234/)
 
-_感谢 Walt_H [提交](/suggest-community-highlight)这条内容！👍_
+_感谢 Walt_H [提交](/home-assistant/suggest-community-highlight)这条内容！👍_
 
 ## 实时能耗显示屏幕
 
@@ -41,7 +41,7 @@ _感谢 Walt_H [提交](/suggest-community-highlight)这条内容！👍_
 
 <blockquote class="reddit-card" data-card-created="1584140539"><a href="https://www.reddit.com/r/homeassistant/comments/f78h7n/new_energyconsumption_screen_still_tweaking_it/">New energyconsumption screen, still tweaking it.</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a>
 </blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 你有主动监测自己的用电量吗？你的仪表盘是什么样的？
 
@@ -67,7 +67,7 @@ Consumer Reports Digital Lab 提供带薪的非驻场研究员职位，研究联
 
 你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的作品？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的创作：
 

@@ -8,12 +8,12 @@ ha_category: About Home Assistant
 
 Home Assistant 运行在你家中的自有硬件上，你的数据存储在本地。没有云端 Home Assistant 账户，也没有任何第三方能够访问你的设备或数据。
 
-只要{% term device %}支持，Home Assistant 就会通过你的本地网络直接与它通信，而不是经由厂商的云端。像 [Zigbee](/integrations/zha/)、[Z-Wave](/integrations/zwave_js/)、[Matter](/integrations/matter/)、[Thread](/integrations/thread/) 和 [ESPHome](/integrations/esphome/) 这样的本地协议完全不需要互联网连接。
+只要{% term device %}支持，Home Assistant 就会通过你的本地网络直接与它通信，而不是经由厂商的云端。像 [Zigbee](/home-assistant/integrations/zha/)、[Z-Wave](/home-assistant/integrations/zwave_js/)、[Matter](/home-assistant/integrations/matter/)、[Thread](/home-assistant/integrations/thread/) 和 [ESPHome](/home-assistant/integrations/esphome/) 这样的本地协议完全不需要互联网连接。
 
 可选服务（例如 [Home Assistant Link](https://www.nabucasa.com)）只执行你明确启用的功能，例如远程访问，或将 Home Assistant 连接到 Apple Home、Google Home 和 Amazon Alexa。
 
 了解更多：
 
-- [隐私政策](/privacy/)
+- [隐私政策](/home-assistant/privacy/)
 - [Home Assistant Link](https://www.nabucasa.com)
-- [浏览所有集成](/integrations/)
+- [浏览所有集成](/home-assistant/integrations/)

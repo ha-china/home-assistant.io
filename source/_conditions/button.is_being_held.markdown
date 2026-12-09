@@ -5,7 +5,7 @@ domain: button
 description: "测试一个或多个按钮是否正被按住。"
 ---
 
-**按钮正被按住**条件在按钮被按住时通过。它会检查具有按钮设备类别的事件实体（[event entities](/integrations/event/)），例如遥控器或墙壁开关上的按钮。用它来检查在其他事情发生时某个按钮是否被按住。例如，你可以为按钮赋予第二个功能，使其仅在你按住另一个按钮时运行。
+**按钮正被按住**条件在按钮被按住时通过。它会检查具有按钮设备类别的事件实体（[event entities](/home-assistant/integrations/event/)），例如遥控器或墙壁开关上的按钮。用它来检查在其他事情发生时某个按钮是否被按住。例如，你可以为按钮赋予第二个功能，使其仅在你按住另一个按钮时运行。
 
 从按钮报告**长按开始**（`long_press_start`）事件的那一刻起，直到它报告任何其他事件（例如**长按结束**（`long_press_end`）或集成特有的事件类型）为止，按钮都算作被按住。按住状态也会在开始 30 秒后结束，即使按钮仍被按住。
 
@@ -68,7 +68,7 @@ behavior:
   default: any
 for:
   description: >
-    条件通过前按钮必须已按住的时长。计时从按钮最近一次 `long_press_start` 开始计算，而不是从你按下按钮时算起。必须小于 30 秒。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    条件通过前按钮必须已按住的时长。计时从按钮最近一次 `long_press_start` 开始计算，而不是从你按下按钮时算起。必须小于 30 秒。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -80,13 +80,13 @@ for:
 
 ## 须知
 
-- 此条件仅检查具有按钮设备类别的事件实体。按钮实体（域为 `button`）和[按钮辅助元素](/integrations/input_button/)无法被按住，因此会被跳过。具有其他设备类别的事件实体也会被跳过，即使你直接选中它们也是如此。
-- 按钮必须同时支持**长按开始**和**长按结束**两种[事件类型](/integrations/event/#event-types)。仅在释放时才报告按住状态的按钮，或使用自身事件类型表示按住状态的按钮，始终会被跳过，即使你仍可将它们选为目标。要查看按钮支持哪些事件类型，请为其添加[收到事件](/triggers/event.received/)触发器，并打开**事件类型**列表。
+- 此条件仅检查具有按钮设备类别的事件实体。按钮实体（域为 `button`）和[按钮辅助元素](/home-assistant/integrations/input_button/)无法被按住，因此会被跳过。具有其他设备类别的事件实体也会被跳过，即使你直接选中它们也是如此。
+- 按钮必须同时支持**长按开始**和**长按结束**两种[事件类型](/home-assistant/integrations/event/#event-types)。仅在释放时才报告按住状态的按钮，或使用自身事件类型表示按住状态的按钮，始终会被跳过，即使你仍可将它们选为目标。要查看按钮支持哪些事件类型，请为其添加[收到事件](/home-assistant/triggers/event.received/)触发器，并打开**事件类型**列表。
 {% include conditions/unavailable_targets.md entities="buttons" %}
 - 因上述其他原因被跳过的实体的计数方式相同：如果所有目标实体都被跳过，**全部**通过，**任一**失败。
 - 此条件依赖按钮在释放时进行报告。如果 Home Assistant 错过了释放，例如在你按住按钮期间重启了，条件会持续通过，直到按钮报告下一个事件，最长 30 秒。
 - 在 Home Assistant 重启后，或某个被按住的按钮曾为 `unavailable` 后，**至少持续**和 30 秒限制会从 Home Assistant 重启或按钮恢复的时间开始计算，而不是从按住的开始时间算起。
-- 要在按钮被按住时启动自动化，请使用[按钮被按住](/triggers/button.held/)触发器。要对短按做出反应，请使用[按钮被按下](/triggers/button.pressed/)触发器。
+- 要在按钮被按住时启动自动化，请使用[按钮被按住](/home-assistant/triggers/button.held/)触发器。要对短按做出反应，请使用[按钮被按下](/home-assistant/triggers/button.pressed/)触发器。
 
 {% include conditions/try_it.md %}
 

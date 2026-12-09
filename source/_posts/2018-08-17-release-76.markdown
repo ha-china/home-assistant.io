@@ -16,7 +16,7 @@ og_image: /images/blog/2018-08-0.76/components.png
 
 此版本包含一次数据库迁移，以便我们能够在数据库中存储上下文（context）。这将使我们在未来能够引入归因（attribution）功能。例如，我们将能够说出是哪个用户打开了车库门，或者是哪个自动化在凌晨 3 点触发了派对模式。
 
-<a href='/integrations/#version/0.76'><img src='/images/blog/2018-08-0.76/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.76'><img src='/home-assistant/images/blog/2018-08-0.76/components.png' style='border: 0;box-shadow: none;'></a>
 
 认证系统正在进入候选发布（release candidate）阶段 🎉。如果没有发现重大问题，它将从下一个版本（0.77）开始默认启用，并开启向后兼容模式。如果你想抢先体验，现在就可以轻松启用它：
 

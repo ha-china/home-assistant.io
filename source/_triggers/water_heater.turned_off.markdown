@@ -80,7 +80,7 @@ behavior:
   default: each
 for:
   description: >
-    触发器触发前热水器必须保持关闭状态的时长。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:15:00` 表示等待 15 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    触发器触发前热水器必须保持关闭状态的时长。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:15:00` 表示等待 15 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -94,7 +94,7 @@ for:
 
 - 此触发器在热水器进入关闭状态时触发。除非新状态确实是关闭，否则不会因运行模式更改而触发。
 - `unavailable` 和 `unknown` 不算作此触发器的关闭状态。
-- 要在热水器重新开启时做出反应，请使用[热水器已开启](/triggers/water_heater.turned_on/)。
+- 要在热水器重新开启时做出反应，请使用[热水器已开启](/home-assistant/triggers/water_heater.turned_on/)。
 
 {% include triggers/try_it.md %}
 

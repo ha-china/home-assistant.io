@@ -138,12 +138,12 @@ sensor:
       type: template
       default: true
     unit_of_measurement:
-      description: "定义传感器的测量单位（如果有）。设置 `device_class` 时，单位必须是[该设备类别列出的单位](/integrations/sensor/#list-of-available-device-classes)之一。这还会根据用户配置文件的数字格式设置显示值，并影响历史记录可视化中作为连续值的图形呈现。"
+      description: "定义传感器的测量单位（如果有）。设置 `device_class` 时，单位必须是[该设备类别列出的单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。这还会根据用户配置文件的数字格式设置显示值，并影响历史记录可视化中作为连续值的图形呈现。"
       required: false
       type: string
       default: None
     state_class:
-      description: "传感器的 [state_class](/integrations/sensor/#state-class)。这还会根据用户配置文件的数字格式设置显示值，并影响历史记录可视化中作为连续值的图形呈现。"
+      description: "传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。这还会根据用户配置文件的数字格式设置显示值，并影响历史记录可视化中作为连续值的图形呈现。"
       required: false
       type: string
       default: None
@@ -152,7 +152,7 @@ sensor:
       required: false
       type: template
     device_class:
-      description: 设置[设备类别](/integrations/sensor/#device-class)，更改 UI 上显示的设备状态和图标。它不会设置 `unit_of_measurement`。
+      description: 设置[设备类别](/home-assistant/integrations/sensor/#device-class)，更改 UI 上显示的设备状态和图标。它不会设置 `unit_of_measurement`。
       required: false
       type: device_class
       default: None
@@ -166,7 +166,7 @@ sensor:
 
 ### Home Assistant
 
-当前版本的 Home Assistant 发布在[主页](/)上。
+当前版本的 Home Assistant 发布在[主页](/home-assistant/)上。
 
 ```yaml
 scrape:
@@ -208,7 +208,7 @@ scrape:
 
 ### IFTTT 状态
 
-如果你在自动化中大量使用 [IFTTT](/integrations/ifttt/) Web 服务，并且对 [IFTTT 的状态](https://status.ifttt.com/)感到好奇，那么你可以在前端中显示 IFTTT 的当前状态。
+如果你在自动化中大量使用 [IFTTT](/home-assistant/integrations/ifttt/) Web 服务，并且对 [IFTTT 的状态](https://status.ifttt.com/)感到好奇，那么你可以在前端中显示 IFTTT 的当前状态。
 
 ```yaml
 # Example configuration.yaml entry

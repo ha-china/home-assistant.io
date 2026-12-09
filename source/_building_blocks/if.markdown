@@ -24,7 +24,7 @@ related_building_blocks:
 
 {% options_ui %}
 If:
-  description: 要检查的[条件](/conditions/)。所有条件都必须满足。
+  description: 要检查的[条件](/home-assistant/conditions/)。所有条件都必须满足。
   required: true
 Then:
   description: 在所有条件都满足时要运行的动作。
@@ -76,4 +76,4 @@ else:
 ## 小贴士
 
 - **If** 下的所有条件都必须满足。如果希望在任一条件满足时运行动作，请将它们放在 **Or** 条件中。
-- 你可以在一个 **If-then** 中嵌套另一个 **If-then**。如果你发现自己在 **Else** 下添加了越来越多的 **If-then** 构建块，请改用 [**Choose**](/building-blocks/choose/)。
+- 你可以在一个 **If-then** 中嵌套另一个 **If-then**。如果你发现自己在 **Else** 下添加了越来越多的 **If-then** 构建块，请改用 [**Choose**](/home-assistant/building-blocks/choose/)。

@@ -75,7 +75,7 @@ Verify SSL:
 - **风向**：测得的风向（单位为度）。
 
 - **像素合并模式**（默认禁用）：拍摄时使用的像素合并模式。
-- **摄像头 ID**（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：摄像头的标识符。
+- **摄像头 ID**（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：摄像头的标识符。
 - **CPU 温度**（默认禁用）：服务器主机的 CPU 温度（单位为 °C）。
 - **曝光创建时间**（默认禁用）：创建曝光时的时间戳。
 - **文件名**（默认禁用）：最新拍摄图像的文件名。
@@ -87,7 +87,7 @@ Verify SSL:
 
 ## 媒体源
 
-该集成会将你的 INDI Allsky 摄像头添加到[媒体浏览器](/integrations/media_source/)中，以便你可以在 Home Assistant 中查看其图像并播放其延时视频。要打开它，请在侧边栏中选择 **媒体**，选择 **INDI Allsky**，然后选择你的 INDI Allsky 实例。
+该集成会将你的 INDI Allsky 摄像头添加到[媒体浏览器](/home-assistant/integrations/media_source/)中，以便你可以在 Home Assistant 中查看其图像并播放其延时视频。要打开它，请在侧边栏中选择 **媒体**，选择 **INDI Allsky**，然后选择你的 INDI Allsky 实例。
 
 媒体按三个文件夹组织：
 
@@ -113,7 +113,7 @@ Verify SSL:
 
 ### 下载诊断信息
 
-如果你需要报告问题，可以从 **INDI Allsky** 集成下载[诊断信息](/integrations/diagnostics/)。
+如果你需要报告问题，可以从 **INDI Allsky** 集成下载[诊断信息](/home-assistant/integrations/diagnostics/)。
 
 下载的 JSON 文件包含你的连接状态和最新的协调器数据。主机、用户名和密码等敏感字段会自动脱敏。在分享文件之前，请检查该文件，确认其中不包含任何其他敏感信息。
 

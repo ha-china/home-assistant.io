@@ -7,7 +7,7 @@ related:
     title: 配置文件
 ---
 
-**History stats**（历史统计）{% term integration %} 利用 [`history`](/integrations/history/) 集成的数据，为其他集成或平台提供快速统计信息。
+**History stats**（历史统计）{% term integration %} 利用 [`history`](/home-assistant/integrations/history/) 集成的数据，为其他集成或平台提供快速统计信息。
 
 它可以跟踪某个 {% term entity %} 在自定义时间段内处于特定状态多长时间。
 
@@ -37,7 +37,7 @@ End:
 Duration:
   description: 测量的持续时间。
 State class:
-  description: 传感器的 [state_class](/integrations/sensor/#state-class)。
+  description: 传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。
 Minimum duration of measurement:
   description: 计算时纳入统计的测量最短持续时间（默认为 0，即包含所有测量）。可用于从统计中排除短暂的状态变化。
 {% endconfiguration_basic %}
@@ -73,7 +73,7 @@ state:
   required: true
   type: [list, string]
 name:
-  description: 在前端显示的名称。请注意，Home Assistant 会使用它来生成传感器的 `object_id`，因此建议选择一个唯一的名称，并通过[自定义](/integrations/homeassistant/#friendly_name)或[仪表盘](/dashboards/entities/#name)来更改前端显示的名称。
+  description: 在前端显示的名称。请注意，Home Assistant 会使用它来生成传感器的 `object_id`，因此建议选择一个唯一的名称，并通过[自定义](/home-assistant/integrations/homeassistant/#friendly_name)或[仪表盘](/home-assistant/dashboards/entities/#name)来更改前端显示的名称。
   required: false
   default: unnamed statistics
   type: string
@@ -95,7 +95,7 @@ duration:
   required: false
   type: time
 state_class:
-  description: "传感器的 [state_class](/integrations/sensor/#state-class)。可以是 `null`、`measurement` 或 `total_increasing`（`ratio` 类型不允许使用）。"
+  description: "传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。可以是 `null`、`measurement` 或 `total_increasing`（`ratio` 类型不允许使用）。"
   required: false
   default: measurement
   type: string
@@ -110,7 +110,7 @@ min_state_duration:
 
   您必须在 `start`、`end` 和 `duration` 中**恰好提供 2 个**。
 <br/>
-  您可以使用 [模板扩展](/docs/templating/)（如 `now()` 或 `as_timestamp()`）来处理动态日期，如下面的示例所示。
+  您可以使用 [模板扩展](/home-assistant/docs/templating/)（如 `now()` 或 `as_timestamp()`）来处理动态日期，如下面的示例所示。
 
 {% endnote %}
 
@@ -184,7 +184,7 @@ min_state_duration: "00:02:00"
 ## 示例
 
 {% important %}
-在为 `start`、`end` 或 `duration` 编写模板时，建议使用 [`today_at('HH:MM')`](/docs/templating/dates-and-times/#today_at) 等辅助方法，而不是使用 `now() + timedelta(...)` 结合 `.replace(hour=..., minute=...)` 进行手动日期时间计算。在夏令时开始或结束的日期，替换本地时间的小时字段可能会落入被跳过或重复的小时，从而悄无声息地产生错误的时间戳。`today_at()` 始终返回有效的本地日期时间，是处理本地时间边界的更安全的构建块。更多背景信息，请参阅[模板中的日期和时间](/docs/templating/dates-and-times/)。
+在为 `start`、`end` 或 `duration` 编写模板时，建议使用 [`today_at('HH:MM')`](/home-assistant/docs/templating/dates-and-times/#today_at) 等辅助方法，而不是使用 `now() + timedelta(...)` 结合 `.replace(hour=..., minute=...)` 进行手动日期时间计算。在夏令时开始或结束的日期，替换本地时间的小时字段可能会落入被跳过或重复的小时，从而悄无声息地产生错误的时间戳。`today_at()` 始终返回有效的本地日期时间，是处理本地时间边界的更安全的构建块。更多背景信息，请参阅[模板中的日期和时间](/home-assistant/docs/templating/dates-and-times/)。
 {% endimportant %}
 
 以下是一些您可以使用的时间段示例，以及应在 {% term "`configuration.yaml`" %} 中编写的内容：

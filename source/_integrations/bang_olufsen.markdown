@@ -94,7 +94,7 @@ Device model:
 
 #### Beoremote One
 
-每台通过其配对的 Mozart 设备配对的 Beoremote One 都会创建一个 Home Assistant 设备。会为遥控器上每个兼容的按键创建事件实体。这些事件实体[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+每台通过其配对的 Mozart 设备配对的 Beoremote One 都会创建一个 Home Assistant 设备。会为遥控器上每个兼容的按键创建事件实体。这些事件实体[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 Beoremote One 设备在被检测到时会自动添加。
 
@@ -409,7 +409,7 @@ beolink:
 
 ## 诊断与故障排除
 
-**Bang & Olufsen** 集成支持 [Home Assistant 调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+**Bang & Olufsen** 集成支持 [Home Assistant 调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
 所有接收到的 WebSocket 事件都通过调试日志提供，诊断中提供以下内容：
 
 - 配置条目

@@ -17,7 +17,7 @@ related_functions:
 
 `timedelta` 测试用于检查某个值是否为 timedelta 对象，即一段持续时间，例如 1 小时 30 分钟。对于 timedelta 对象，它返回 `true`；对于其他所有内容，包括像 `"PT10M"` 这样的 ISO 8601 持续时间字符串以及秒数，它都返回 `false`。
 
-当某个值可能是一段持续时间，也可能是其他内容时，这个测试就很有用，例如 [`as_timedelta`](/template-functions/as_timedelta/) 的结果——它对无效输入会返回 `None`。先检查类型可以让你在进行持续时间运算或格式化时避免模板错误。
+当某个值可能是一段持续时间，也可能是其他内容时，这个测试就很有用，例如 [`as_timedelta`](/home-assistant/template-functions/as_timedelta/) 的结果——它对无效输入会返回 `None`。先检查类型可以让你在进行持续时间运算或格式化时避免模板错误。
 
 {% include template_functions/usage.md %}
 
@@ -53,9 +53,9 @@ value:
 ## 良好实践
 
 - 只有真正的 timedelta 对象才能通过测试。像 `"PT10M"` 这样的字符串、数字以及日期时间都不能。
-- 要转换 ISO 8601 持续时间字符串，请先使用 [`as_timedelta`](/template-functions/as_timedelta/)。
+- 要转换 ISO 8601 持续时间字符串，请先使用 [`as_timedelta`](/home-assistant/template-functions/as_timedelta/)。
 - 两个日期时间相减会得到一个 timedelta。
-- 不带 `is` 的 `timedelta()` 是用于创建持续时间的函数。参见 [`timedelta`](/template-functions/timedelta/)。
+- 不带 `is` 的 `timedelta()` 是用于创建持续时间的函数。参见 [`timedelta`](/home-assistant/template-functions/timedelta/)。
 
 {% include template_functions/try_it.md %}
 

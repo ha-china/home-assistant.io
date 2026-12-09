@@ -78,4 +78,4 @@ Hacktoberfest 会给我们带来大量工作。2017 年十月，我们在三个�
 
 ## 不会写代码？没问题！
 
-此外，也欢迎[报告 bug](https://github.com/home-assistant/home-assistant/issues/new/choose)、向我们反馈你的使用体验、与社区分享你的[超酷配置](https://community.home-assistant.io/c/projects)、用 [Lovelace](/lovelace) 创建一个[超棒的前端](https://community.home-assistant.io/c/projects/frontend)，或者在[论坛](https://community.home-assistant.io/)中帮助其他用户。
+此外，也欢迎[报告 bug](https://github.com/home-assistant/home-assistant/issues/new/choose)、向我们反馈你的使用体验、与社区分享你的[超酷配置](https://community.home-assistant.io/c/projects)、用 [Lovelace](/home-assistant/lovelace) 创建一个[超棒的前端](https://community.home-assistant.io/c/projects/frontend)，或者在[论坛](https://community.home-assistant.io/)中帮助其他用户。

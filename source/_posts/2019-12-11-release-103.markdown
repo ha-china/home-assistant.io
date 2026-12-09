@@ -12,14 +12,14 @@ categories:
 - Core
 og_image: /images/blog/2019-12-0.103/components.png
 ---
-<a href='/integrations/#version/0.103'><img src='/images/blog/2019-12-0.103/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.103'><img src='/home-assistant/images/blog/2019-12-0.103/components.png' style='border: 0;box-shadow: none;'></a>
 
 它来了！Home Assistant 0.103 发布了，这是今年的最后一个大版本。在今年的最后阶段，我们专注于清理工作。这个版本包含了许多仍在进行中的内容（例如，由于 Hacktoberfest），以及大量的错误修复；主要是帮助提升 Home Assistant 稳定性和使用体验的内容。
 
 祝大家节日快乐！一如既往，我们在年末会跳过一个发布周期，因此这是 2019 年的最后一个大版本。这让我们所有人都有时间与家人共度假期。
 2020 年的第一个版本将于 1 月 15 日发布。
 
-此外，我们想借此机会感谢所有的贡献者，无论贡献大小；无论是代码、文档、问题报告、测试，还是我们[论坛](https://community.home-assistant.io)和[聊天](/join-chat)中的支持者。
+此外，我们想借此机会感谢所有的贡献者，无论贡献大小；无论是代码、文档、问题报告、测试，还是我们[论坛](https://community.home-assistant.io)和[聊天](/home-assistant/join-chat)中的支持者。
 我们向你们致敬并表示感谢，祝愿你们在新的一年里一切顺利，我们即将迈入 2020 年！❤️
 
 干杯！
@@ -83,7 +83,7 @@ og_image: /images/blog/2019-12-0.103/components.png
 点击 `Choose individual devices`，你可以添加或移除设备。
 
 <p class='img'>
-<img src='/images/blog/2019-12-0.103/natural-language-area.png' alt='Screenshot of the result of the above query'></a>
+<img src='/home-assistant/images/blog/2019-12-0.103/natural-language-area.png' alt='Screenshot of the result of the above query'></a>
 上述查询结果的截图。
 </p>
 
@@ -93,7 +93,7 @@ og_image: /images/blog/2019-12-0.103/components.png
 这使得即使在自动化编辑器中也能创建非常复杂的自动化，并允许你快速复制自动化的一部分。
 
 <p class='img'>
-<img src='/images/blog/2019-12-0.103/automation-yaml.png' alt='Screenshot of the automation YAML editor'></a>
+<img src='/home-assistant/images/blog/2019-12-0.103/automation-yaml.png' alt='Screenshot of the automation YAML editor'></a>
 自动化 YAML 编辑器的截图。
 </p>
 
@@ -103,7 +103,7 @@ og_image: /images/blog/2019-12-0.103/components.png
 说到服务调用动作，它现在有一个实体选择器，帮助你搜索正确的实体。
 
 <p class='img'>
-<img src='/images/blog/2019-12-0.103/automation-actions.png' alt='Screenshot of automation actions'></a>
+<img src='/home-assistant/images/blog/2019-12-0.103/automation-actions.png' alt='Screenshot of automation actions'></a>
 自动化动作的截图。
 </p>
 

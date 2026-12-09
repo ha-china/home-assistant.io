@@ -11,9 +11,9 @@ categories:
 og_image: /images/blog/2017-08-0.52/components.png
 ---
 
-<a href='/integrations/#version/0.52'><img src='/images/blog/2017-08-0.52/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.52'><img src='/home-assistant/images/blog/2017-08-0.52/components.png' style='border: 0;box-shadow: none;'></a>
 
-尽管正值盛夏，开发工作却丝毫没有停滞。本次发布带来了错误修复、代码清理，以及另外 8 个新集成（integration）。除此之外，我们还推出了全新的[脚本编辑器](/docs/scripts/editor/)！
+尽管正值盛夏，开发工作却丝毫没有停滞。本次发布带来了错误修复、代码清理，以及另外 8 个新集成（integration）。除此之外，我们还推出了全新的[脚本编辑器](/home-assistant/docs/scripts/editor/)！
 
 要使用脚本编辑器，请在您的配置目录中创建一个名为 `scripts.yaml` 的新文件，并将现有的脚本复制进去：
 

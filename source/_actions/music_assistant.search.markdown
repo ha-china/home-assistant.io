@@ -105,7 +105,7 @@ username:
 
 {% include actions/response.md %}
 
-此动作返回按媒体类型分组的匹配条目列表：`artists`、`albums`、`tracks`、`playlists`、`radio`、`audiobooks` 和 `podcasts`。每个条目包含其名称和 URI 等详细信息，你可以将其传递给[播放媒体](/actions/music_assistant.play_media/)动作。
+此动作返回按媒体类型分组的匹配条目列表：`artists`、`albums`、`tracks`、`playlists`、`radio`、`audiobooks` 和 `podcasts`。每个条目包含其名称和 URI 等详细信息，你可以将其传递给[播放媒体](/home-assistant/actions/music_assistant.play_media/)动作。
 
 {% include actions/stuck.md %}
 

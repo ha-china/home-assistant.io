@@ -65,7 +65,7 @@ behavior:
 for:
   description: >
     灯必须保持打开多长时间后触发器才作出反应。
-    接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -76,8 +76,8 @@ for:
 ## 谨记
 
 - 触发器仅在灯从已知的有效状态发生转变时触发。如果灯从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
-- 将此触发器与[灯已关闭](/conditions/light.is_off/)搭配使用，以确保自动化仅在预期目标之前处于关闭状态时才运行。
-- 要对相反的转变作出反应，请使用[灯已关闭](/triggers/light.turned_off/)。
+- 将此触发器与[灯已关闭](/home-assistant/conditions/light.is_off/)搭配使用，以确保自动化仅在预期目标之前处于关闭状态时才运行。
+- 要对相反的转变作出反应，请使用[灯已关闭](/home-assistant/triggers/light.turned_off/)。
 
 {% include triggers/try_it.md %}
 

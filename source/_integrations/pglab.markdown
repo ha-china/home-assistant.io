@@ -16,7 +16,7 @@ ha_domain: pglab
 
 ## 前提条件
 
-- 已在 Home Assistant 中设置好 MQTT broker 和 [MQTT 集成](/integrations/mqtt/)。
+- 已在 Home Assistant 中设置好 MQTT broker 和 [MQTT 集成](/home-assistant/integrations/mqtt/)。
 - PG LAB Electronics 设备的 MQTT 设置已配置为与 MQTT broker 通信。
 
 设备连接到您的 MQTT broker 后，应会被 Home Assistant 自动发现。请添加 PG LAB Electronics 集成。

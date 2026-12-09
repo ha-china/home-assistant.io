@@ -9,7 +9,7 @@ related_triggers:
   - sun.elevation_crossed_threshold
 ---
 
-**黎明**（Dawn）触发器在黎明时触发，即清晨晨光始开始、天空在日出前开始变亮的那一刻。您可以通过晨光类型选择"黎明"有多暗：民用、航海或天文。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)为每一天计算确切时间。
+**黎明**（Dawn）触发器在黎明时触发，即清晨晨光始开始、天空在日出前开始变亮的那一刻。您可以通过晨光类型选择"黎明"有多暗：民用、航海或天文。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)为每一天计算确切时间。
 
 您可以用它来启动温和的唤醒流程、在太阳升起前升起百叶窗，或关闭整夜亮着的灯——一切都以第一缕晨光而非固定的时钟时间为准。
 
@@ -96,9 +96,9 @@ offset:
 ## 了解更多
 
 - 此触发器不使用目标。它应用于您所配置家庭位置的太阳。
-- 黎明总是发生在日出之前。天文黎明最早，其次是航海黎明，然后是民用黎明，最后是[日出](/triggers/sun.sunrise/)。
+- 黎明总是发生在日出之前。天文黎明最早，其次是航海黎明，然后是民用黎明，最后是[日出](/home-assistant/triggers/sun.sunrise/)。
 - 晨光的长度随年份和纬度而变化。在极地附近，某些晨光阶段可能在某些天不会出现。发生这种情况时，该触发器当天不会触发。
-- 如需傍晚对应的时刻，请使用[黄昏](/triggers/sun.dusk/)。
+- 如需傍晚对应的时刻，请使用[黄昏](/home-assistant/triggers/sun.dusk/)。
 
 {% include triggers/try_it.md %}
 

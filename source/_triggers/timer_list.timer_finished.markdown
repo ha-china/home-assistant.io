@@ -9,7 +9,7 @@ description: "当计时器结束时触发。"
 
 {% include triggers/ui_header.md %}
 
-前提条件：必须有一个集成提供[计时器列表实体](/integrations/timer_list/)。
+前提条件：必须有一个集成提供[计时器列表实体](/home-assistant/integrations/timer_list/)。
 
 1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
 2. 打开现有的自动化，或选择 **Create automation** > **Create new automation**。
@@ -46,13 +46,13 @@ trigger: |
 当触发器触发时，它会提供：
 
 - `trigger.entity_id`：计时器列表的实体 ID。
-- `trigger.timer`：发生变化的项目的完整[计时器详情](/integrations/timer_list/#timer-details)。
+- `trigger.timer`：发生变化的项目的完整[计时器详情](/home-assistant/integrations/timer_list/#timer-details)。
 
-有关所有触发器共享的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
+有关所有触发器共享的数据，请参阅[模板中的触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)。
 
 ## 了解更多
 
-- 当[结束计时器](/actions/timer_list.finish_timer/)动作结束一个活动或已暂停的计时器，或减去的时间到达终点时，此触发器也会触发。取消或移除计时器不会触发此触发器。
+- 当[结束计时器](/home-assistant/actions/timer_list.finish_timer/)动作结束一个活动或已暂停的计时器，或减去的时间到达终点时，此触发器也会触发。取消或移除计时器不会触发此触发器。
 - 该触发器会对目标列表中每个匹配的计时器做出响应。它没有计时器 ID 或名称过滤器。请使用带有 `trigger.timer.timer_id` 或 `trigger.timer.name` 的模板条件，将自动化限制为仅针对一个计时器。
 - 实体的 `unavailable` 或 `unknown` 状态变化不会触发此项目触发器。
 

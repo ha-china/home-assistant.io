@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-04/social.png
 ---
-<a href='/integrations/#version/2021.4'><img src='/images/blog/2021-04/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.4'><img src='/home-assistant/images/blog/2021-04/social.png' style='border: 0;box-shadow: none;'></a>
 
 熬过愚人节了吗？我向你保证，这个四月版本可不是开玩笑的！
 
@@ -20,7 +20,7 @@ og_image: /images/blog/2021-04/social.png
 
 不是那么高级的用户？我相信这里也有让你期待的东西。
 
-哦，对了，你听说 ESPHome 加入 Home Assistant 大家庭的新闻了吗？如果还没有，你一定要[阅读宣布这一消息的博客文章](/blog/2021/03/18/nabu-casa-has-acquired-esphome/)！
+哦，对了，你听说 ESPHome 加入 Home Assistant 大家庭的新闻了吗？如果还没有，你一定要[阅读宣布这一消息的博客文章](/home-assistant/blog/2021/03/18/nabu-casa-has-acquired-esphome/)！
 
 祝您使用愉快！
 
@@ -62,7 +62,7 @@ og_image: /images/blog/2021-04/social.png
 听起来很熟悉？我相信我们都有过这样的时刻，但你准备好了吗？我们现在可以调试自动化了！
 
 <p class='img'>
-<img src='/images/blog/2021-04/automation-tracing.png' alt='Screenshot showing the automation trace of a previously ran automation'>
+<img src='/home-assistant/images/blog/2021-04/automation-tracing.png' alt='Screenshot showing the automation trace of a previously ran automation'>
 截图显示之前运行的自动化的自动化追踪。
 </p>
 
@@ -93,7 +93,7 @@ og_image: /images/blog/2021-04/social.png
 还不够开放？我们将结果公之于众，供所有人查看：
 
 <p class='img'>
-<a href="https://analytics.home-assistant.io" target="_blank"><img src='/images/blog/2021-04/analytics.png' alt='Screenshot of the Home Assistant Analytics website'></a>
+<a href="https://analytics.home-assistant.io" target="_blank"><img src='/home-assistant/images/blog/2021-04/analytics.png' alt='Screenshot of the Home Assistant Analytics website'></a>
 Home Assistant Analytics 网站的截图。
 </p>
 
@@ -113,12 +113,12 @@ Home Assistant Analytics 网站的截图。
 {% my general badge %}
 
 <p class='img'>
-<img src='/images/blog/2021-04/enable-analytics.png' alt='Screenshot of the Home Assistant Analytics options'>
+<img src='/home-assistant/images/blog/2021-04/enable-analytics.png' alt='Screenshot of the Home Assistant Analytics options'>
 Home Assistant Analytics 选项的截图，您可以控制共享的数据量。
 </p>
 
 有关这一切如何工作以及共享哪些数据的更多信息，
-请[查看我们的文档](/integrations/analytics)。
+请[查看我们的文档](/home-assistant/integrations/analytics)。
 
 感谢您已经分享了！❤️
 
@@ -136,7 +136,7 @@ Home Assistant Analytics 选项的截图，您可以控制共享的数据量。
 从今天起，Home Assistant 会通过日志中的警告告诉您这一点！
 
 <p class='img'>
-<img src='/images/blog/2021-04/undefined.png' alt='Screenshot of undefined variable warning log'>
+<img src='/home-assistant/images/blog/2021-04/undefined.png' alt='Screenshot of undefined variable warning log'>
 未定义变量警告日志的截图。
 </p>
 
@@ -156,7 +156,7 @@ Home Assistant Analytics 选项的截图，您可以控制共享的数据量。
 设备、区域和实体。
 
 <p class='img'>
-<img src='/images/blog/2021-04/filters.png' alt='Screenshot of filtering automations by the living room area'>
+<img src='/home-assistant/images/blog/2021-04/filters.png' alt='Screenshot of filtering automations by the living room area'>
 按客厅区域过滤自动化的截图。
 </p>
 
@@ -171,7 +171,7 @@ Home Assistant Analytics 选项的截图，您可以控制共享的数据量。
 好了，现在来点有趣的东西！您现在可以直接在 Home Assistant 中配置每个 Z-Wave 设备。当您在 Home Assistant 前端中查看设备时，可以点击每个设备页面上显示的"CONFIGURE DEVICE"按钮。这允许您管理和调整所选设备的设备（节点）特定配置参数。
 
 <p class='img'>
-<img src='/images/blog/2021-04/zwave-device.png' alt='Screenshot of configuring a Z-Wave device from within Home Assistant'>
+<img src='/home-assistant/images/blog/2021-04/zwave-device.png' alt='Screenshot of configuring a Z-Wave device from within Home Assistant'>
 在 Home Assistant 中配置 Z-Wave 设备的截图。
 </p>
 
@@ -222,19 +222,19 @@ curl --header "Content-Type: application/json" \
 在本版本中，它仅适用于传感器；尚不支持其他平台。
 
 请注意：这些新的模板传感器在配置中的 `template:`
-键下配置，并使用新的配置格式和键。更多信息请[参阅文档](/integrations/template/#configuration-for-trigger-based-template-sensors)。
+键下配置，并使用新的配置格式和键。更多信息请[参阅文档](/home-assistant/integrations/template/#configuration-for-trigger-based-template-sensors)。
 
 ## 脚本字段的 UI 选择器
 
 您现在可以为脚本的字段参数使用 UI 选择器。这为脚本带来了与蓝图相同的 UI 能力。这允许创建高级脚本，之后您可以在 UI 中轻松重用（甚至在 UI 自动化中）。
 
 <p class='img'>
-<img src='/images/blog/2021-04/scripts-selectors.png' alt='Screenshot of scripts using selects in its fields'>
+<img src='/home-assistant/images/blog/2021-04/scripts-selectors.png' alt='Screenshot of scripts using selects in its fields'>
 脚本在其字段中使用选择器的截图。
 </p>
 
 有关这些新字段配置选项的更多详细信息，请参阅
-[脚本文档](/integrations/script)
+[脚本文档](/home-assistant/integrations/script)
 
 ## 其他值得关注的变更
 
@@ -248,7 +248,7 @@ curl --header "Content-Type: application/json" \
 - [@joshmcrty] 添加了在您的个人资料中选择您喜欢的数字格式的支持！出色的工作！
 
 <p class='img'>
-<img src='/images/blog/2021-04/number-format.png' alt='Screenshot of selecting the number format you prefer in your profile'>
+<img src='/home-assistant/images/blog/2021-04/number-format.png' alt='Screenshot of selecting the number format you prefer in your profile'>
 选择您偏好的数字格式的截图。
 </p>
 
@@ -737,7 +737,7 @@ Z-Wave JS 值通知（中央场景）事件的事件名称现在将被称为 `zw
 
 Zeroconf 现在默认只监听默认接口。
 
-如果您需要向所有接口广播 mDNS 响应或保留之前的行为，请将 [default_interface](/integrations/zeroconf/#default_interface) 设置为 `false`。
+如果您需要向所有接口广播 mDNS 响应或保留之前的行为，请将 [default_interface](/home-assistant/integrations/zeroconf/#default_interface) 设置为 `false`。
 
 在多接口的情况下，由于重复的数据包出现在每个接口上，mDNS 流量处理发生了多次。这种行为在大多数情况下并不理想，因此有必要更改默认值。
 
@@ -848,7 +848,7 @@ modbus:
 `reporting` 和 `include_used_components` 配置选项现已被弃用，`updater` 集成将不再报告任何分析数据。
 
 分析功能已移至其自己的集成中。
-有关如何配置的更多详细信息，请参阅 [`analytics` 集成](/integrations/analytics)。
+有关如何配置的更多详细信息，请参阅 [`analytics` 集成](/home-assistant/integrations/analytics)。
 
 （[@ludeeus] - [#48518]）（[updater docs]）
 

@@ -258,7 +258,7 @@ automation:
 
 ### 气候
 
-有关配置说明，请参阅 [deCONZ 主集成](/integrations/deconz/)。
+有关配置说明，请参阅 [deCONZ 主集成](/home-assistant/integrations/deconz/)。
 
 气候目前代表恒温器。
 
@@ -300,7 +300,7 @@ automation:
 - 开关
 - 温度传感器
 
-开关不会作为普通实体公开，有关更多详细信息，请参阅 [deCONZ 主集成](/integrations/deconz/)。
+开关不会作为普通实体公开，有关更多详细信息，请参阅 [deCONZ 主集成](/home-assistant/integrations/deconz/)。
 
 #### deCONZ 日光传感器
 
@@ -327,7 +327,7 @@ deCONZ 日光传感器是自 2.05.12 版本起内置于 deCONZ 软件中的特�
 
 这些状态可以在自动化中用作触发器（例如，在某个日光阶段开始或结束时触发）或条件（例如，仅在处于某个日光阶段时触发）。
 
-deCONZ 日光传感器在 Home Assistant 中[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。可以通过在 Home Assistant UI 中转到您的 deCONZ 控制器设备来手动启用它。
+deCONZ 日光传感器在 Home Assistant 中[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。可以通过在 Home Assistant UI 中转到您的 deCONZ 控制器设备来手动启用它。
 
 ### 警笛
 

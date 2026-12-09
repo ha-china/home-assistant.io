@@ -47,7 +47,7 @@ Offset time from now (only when time mode is set to fixed):
 
 您还可以选择提供最多 5 个额外的_途经_车站，连接必须经过这些车站。
 
-![Config flow](/images/integrations/swiss_public_transport/config_flow.png)
+![Config flow](/home-assistant/images/integrations/swiss_public_transport/config_flow.png)
 
 ### 交通方式
 
@@ -65,19 +65,19 @@ _时间模式_允许您指定连接的时间。
 - 在一天的固定时间：提供在一天中固定时间出发的连接（例如，晚上 18:15）
 - 从现在起的偏移量：提供在指定偏移量之后出发的下一个可能的连接（例如，从现在起 15 分钟，这有助于考虑步行 15 分钟到车站的时间）
 
-![Time mode option](/images/integrations/swiss_public_transport/config_flow_time_mode.png)
+![Time mode option](/home-assistant/images/integrations/swiss_public_transport/config_flow_time_mode.png)
 
 #### 使用场景：我附近巴士站的下一班车
 
 通常，从家步行到最近的巴士站需要一些时间，这可以通过_时间模式_下拉菜单中的 `offset` 选项来建模，从而过滤掉已经无法赶上的连接。然后可以在门口或您的移动设备上显示此信息。
 
-![Offset time mode option](/images/integrations/swiss_public_transport/config_flow_time_offset.png)
+![Offset time mode option](/home-assistant/images/integrations/swiss_public_transport/config_flow_time_offset.png)
 
 #### 使用场景：每天回家的火车
 
 对于按工作时间上班的人来说，使用_时间模式_中的 `fixed` 选项进行设置，可以让您每天识别同一班通勤回家的火车。设置一个自动化来发送推送通知，以便提前获知。
 
-![Fixed time mode option](/images/integrations/swiss_public_transport/config_flow_time_fixed.png)
+![Fixed time mode option](/home-assistant/images/integrations/swiss_public_transport/config_flow_time_fixed.png)
 
 ### 出发与到达
 
@@ -85,7 +85,7 @@ _时间模式_允许您指定连接的时间。
 
 配置为到达时间后，传感器将显示到达目的地的时间，而不是从起点车站出发的时间。这对于需要根据到达时间触发的自动化特别有用。
 
-![Departure versus arrival option](/images/integrations/swiss_public_transport/config_flow_departure_arrival.png)
+![Departure versus arrival option](/home-assistant/images/integrations/swiss_public_transport/config_flow_departure_arrival.png)
 
 #### 使用场景：通知家人火车晚点到达
 
@@ -98,7 +98,7 @@ Stationboard 显示某个车站接下来的出发信息，就像车站本身的�
 
 要设置 stationboard，请添加该集成并选择**某个车站的出发信息**。
 
-![Setup dialog for departures from a station, with Bern as the station and Bern Wankdorf under Stops at](/images/integrations/swiss_public_transport/config_flow_stationboard.png)
+![Setup dialog for departures from a station, with Bern as the station and Bern Wankdorf under Stops at](/home-assistant/images/integrations/swiss_public_transport/config_flow_stationboard.png)
 
 {% configuration_basic %}
 Stations:

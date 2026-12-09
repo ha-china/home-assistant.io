@@ -20,7 +20,7 @@ related_functions:
 
 `ne` 测试用于检查两个值是否不相等。它也可以通过别名 `!=` 使用。与 `is` 一起使用时，读起来很自然：`value is ne(other)`。
 
-虽然你总是可以在条件中直接使用 `!=`，但 `ne` 测试在与 [`selectattr`](/template-functions/selectattr/)、[`rejectattr`](/template-functions/rejectattr/)、[`select`](/template-functions/select/) 和 [`reject`](/template-functions/reject/) 一起使用时特别有用。这些过滤器需要一个字符串形式的测试名称，而 `ne` 让你无需编写循环即可过滤掉匹配特定值的条目。
+虽然你总是可以在条件中直接使用 `!=`，但 `ne` 测试在与 [`selectattr`](/home-assistant/template-functions/selectattr/)、[`rejectattr`](/home-assistant/template-functions/rejectattr/)、[`select`](/home-assistant/template-functions/select/) 和 [`reject`](/home-assistant/template-functions/reject/) 一起使用时特别有用。这些过滤器需要一个字符串形式的测试名称，而 `ne` 让你无需编写循环即可过滤掉匹配特定值的条目。
 
 {% include template_functions/usage.md %}
 
@@ -62,7 +62,7 @@ other:
 ## 别名
 
 此测试还可以用作：
-- `!=` - 仅作为 [`select`](/template-functions/select/) 或 [`selectattr`](/template-functions/selectattr/) 中测试的名称，例如 `selectattr("state", "!=", "off")`。`value is !=(other)` 不起作用。
+- `!=` - 仅作为 [`select`](/home-assistant/template-functions/select/) 或 [`selectattr`](/home-assistant/template-functions/selectattr/) 中测试的名称，例如 `selectattr("state", "!=", "off")`。`value is !=(other)` 不起作用。
 
 ## 与 selectattr 一起使用
 
@@ -83,7 +83,7 @@ output: "['Living Room', 'Kitchen']"
 ## 需要知道的事
 
 - 数字和字符串即使看起来相同也不相等。`"5" is ne(5)` 的结果是 `true`。
-- 与 [`selectattr`](/template-functions/selectattr/) 一起使用时特别有用，可以跳过处于特定状态（如 `unavailable`）的实体。
+- 与 [`selectattr`](/home-assistant/template-functions/selectattr/) 一起使用时特别有用，可以跳过处于特定状态（如 `unavailable`）的实体。
 
 {% include template_functions/try_it.md %}
 
@@ -106,7 +106,7 @@ output: "['sensor.temperature', 'sensor.humidity']"
 
 ### 从列表中移除特定值
 
-使用 [`reject`](/template-functions/reject/) 移除等于特定值的条目。
+使用 [`reject`](/home-assistant/template-functions/reject/) 移除等于特定值的条目。
 
 {% example %}
 template: '{{ [1, 0, 3, 0, 5] | reject("eq", 0) | list }}'

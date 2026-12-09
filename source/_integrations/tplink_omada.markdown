@@ -82,7 +82,7 @@ VPN 策略每 5 分钟轮询一次。在控制器上添加的新策略会被自�
 
 ### 数据更新
 
-TP-Link Omada 集成默认每 5 分钟从 Omada 控制器获取一次数据。如果您想提高客户端更新的轮询频率，请按照[这些说明](/common-tasks/general/#defining-a-custom-polling-interval)操作。您只需要请求刷新其中一个被追踪的设备，所有被追踪的设备都会同时刷新。
+TP-Link Omada 集成默认每 5 分钟从 Omada 控制器获取一次数据。如果您想提高客户端更新的轮询频率，请按照[这些说明](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)操作。您只需要请求刷新其中一个被追踪的设备，所有被追踪的设备都会同时刷新。
 
 注意：即使有更频繁的轮询更新，TP-Link Omada 控制器也需要几分钟才能检测到客户端从 Wi-Fi 网络断开。
 

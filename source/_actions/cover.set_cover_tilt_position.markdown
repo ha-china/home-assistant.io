@@ -61,7 +61,7 @@ tilt_position:
 ## 了解更多
 
 - 此动作仅适用于支持设置倾斜位置的卷帘实体（entity）。
-- 在某些卷帘上，叶片在中间位置（例如 50）时打开，而在 0 和 100 时都关闭。详情请参阅[倾斜位置](/integrations/cover/#tilt-positions)。
+- 在某些卷帘上，叶片在中间位置（例如 50）时打开，而在 0 和 100 时都关闭。详情请参阅[倾斜位置](/home-assistant/integrations/cover/#tilt-positions)。
 
 {% include actions/try_it.md %}
 

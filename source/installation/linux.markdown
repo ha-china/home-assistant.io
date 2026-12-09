@@ -12,7 +12,7 @@ The tabs for each hypervisor come from source/_includes/installation/vm/, and th
 - [虚拟机中的 Home Assistant Operating System](#install-home-assistant-operating-system)：您的计算机继续运行 Linux，而 {% term "Home Assistant Operating System" %} 在其旁边的虚拟机中运行。
 - [Home Assistant Container](#install-home-assistant-container)：使用 {% term "Home Assistant Container" %}，Home Assistant 在您 Linux 系统上的容器中运行。例如，您可以使用 Docker。Container 安装类型不支持 {% term apps %}（应用）。
 
-如果您想将这台计算机专用于 Home Assistant，请改为直接在其上安装 Home Assistant Operating System。具体步骤请参阅 [Generic x86-64](/installation/generic-x86-64/)。
+如果您想将这台计算机专用于 Home Assistant，请改为直接在其上安装 Home Assistant Operating System。具体步骤请参阅 [Generic x86-64](/home-assistant/installation/generic-x86-64/)。
 
 ## 安装 Home Assistant Operating System
 

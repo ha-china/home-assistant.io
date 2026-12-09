@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2019-04-release-92/components.png
 ---
-<a href='/integrations/#version/0.92'><img src='/images/blog/2019-04-release-92/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.92'><img src='/home-assistant/images/blog/2019-04-release-92/components.png' style='border: 0;box-shadow: none;'></a>
 
 0.92 版本发布时间到了。我们为这个版本多花了一周时间，因为我们在忙于改变底层加载一切的方式。我们为集成制定的新标准将帮助我们在未来简化开发、发布说明、文档和更新。如果您想知道我们在做什么，或者您维护着自定义组件，请查看我们的开发者博客：[集成介绍](https://developers.home-assistant.io/blog/2019/04/12/new-integration-structure.html)。
 

@@ -9,7 +9,7 @@ categories: Announcements
 og_image: /images/blog/2019-08-home-assistant-cast/social.png
 ---
 <p class='img'>
-<img src='/images/blog/2019-08-home-assistant-cast/hero.png' alt='Picture of a Google Nest Hub with the Home Assistant UI on it.'>
+<img src='/home-assistant/images/blog/2019-08-home-assistant-cast/hero.png' alt='Picture of a Google Nest Hub with the Home Assistant UI on it.'>
 </p>
 
 家庭自动化本身从来都不是 Home Assistant 的目标。相反，它是一个工具，让我们能够借助技术改善自己和身边人的生活。我在 [3 年半前](https://www.home-assistant.io/blog/2016/01/19/perfect-home-automation/)曾写过这方面的文章，而这一直是我们在构建 Home Assistant 过程中的指导原则。
@@ -58,5 +58,5 @@ entities:
 
 这是 Home Assistant Cast 的第一个版本，因此我们专注于实现足以发布的最小功能集。我们还有更多计划：
 
-- 允许从 Home Assistant 本身（而非浏览器）启动 Home Assistant Cast，作为自动化或脚本的一部分。[该功能自 Home Assistant 0.99 起已上线。](/integrations/cast/#home-assistant-cast)
+- 允许从 Home Assistant 本身（而非浏览器）启动 Home Assistant Cast，作为自动化或脚本的一部分。[该功能自 Home Assistant 0.99 起已上线。](/home-assistant/integrations/cast/#home-assistant-cast)
 - 将 Home Assistant Cast 用作文本转语音的目标（灵感来自 [@thomasloven 的 lovelace-browser-commander](https://github.com/thomasloven/lovelace-browser-commander)）。

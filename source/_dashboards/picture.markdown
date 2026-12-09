@@ -15,7 +15,7 @@ related:
 图片卡片允许您设置一张图片，用于导航到界面中的各种路径或执行某个动作。
 
 <p class='img'>
-<img src='/images/dashboards/picture.png' alt='图片卡片截图'>
+<img src='/home-assistant/images/dashboards/picture.png' alt='图片卡片截图'>
 图片卡片截图。
 </p>
 
@@ -32,7 +32,7 @@ type:
   type: string
 image:
   required: true
-  description: "图片的 URL。如果您想在 Home Assistant 安装中存储图片，请参阅[文件托管文档](/integrations/http/#hosting-files)。存储文件后，使用 `/local` 路径，例如 `/local/filename.jpg`。要使用现有[媒体](/integrations/media_source/)目录中的图片，请提供完整的媒体源标识符（参见示例）。"
+  description: "图片的 URL。如果您想在 Home Assistant 安装中存储图片，请参阅[文件托管文档](/home-assistant/integrations/http/#hosting-files)。存储文件后，使用 `/local` 路径，例如 `/local/filename.jpg`。要使用现有[媒体](/home-assistant/integrations/media_source/)目录中的图片，请提供完整的媒体源标识符（参见示例）。"
   type: string
 image_entity:
   required: false
@@ -44,19 +44,19 @@ alt_text:
   type: string
 theme:
   required: false
-  description: 使用任何已加载的主题来覆盖此卡片当前使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题来覆盖此卡片当前使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。参见[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。参见[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。参见[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -72,7 +72,7 @@ tap_action:
   navigation_path: /lovelace/home
 ```
 
-有关如何设置自定义 ID，请查看[视图](/dashboards/views/)设置。
+有关如何设置自定义 ID，请查看[视图](/home-assistant/dashboards/views/)设置。
 
 使用动作切换实体：
 
@@ -86,7 +86,7 @@ tap_action:
     entity_id: light.ceiling_lights
 ```
 
-显示[媒体](/integrations/media_source/)目录中的图片：
+显示[媒体](/home-assistant/integrations/media_source/)目录中的图片：
 
 ```yaml
 type: picture

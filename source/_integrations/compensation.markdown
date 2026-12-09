@@ -81,7 +81,7 @@ degree:
   default: 1
   type: integer
 device_class:
-  description: 设置[设备的类别](/integrations/sensor#device-class)，更改前端显示的设备状态和图标。
+  description: 设置[设备的类别](/home-assistant/integrations/sensor#device-class)，更改前端显示的设备状态和图标。
   required: false
   type: string
 lower_limit:
@@ -103,7 +103,7 @@ source:
   required: true
   type: string
 state_class:
-  description: 传感器的 [state_class](/integrations/sensor/#state-class)。
+  description: 传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。
   required: false
   type: string
 unique_id:
@@ -111,7 +111,7 @@ unique_id:
   required: false
   type: string
 unit_of_measurement:
-  description: 定义传感器的测量单位（如果有）。当设置了 `device_class` 时，单位必须是[该设备类别所列的单位](/integrations/sensor/#list-of-available-device-classes)之一。
+  description: 定义传感器的测量单位（如果有）。当设置了 `device_class` 时，单位必须是[该设备类别所列的单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。
   required: false
   type: string
 upper_limit:

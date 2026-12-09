@@ -12,7 +12,7 @@ related_actions:
 
 这比 `weather.get_forecasts` 动作的小时级预报更详细。当时间点很重要时可以使用它，例如在雨到达您家前几分钟给自己发送提醒。
 
-每个间隔的长度是该位置的**Minutes between NowCast forecasts**（NowCast 预报间隔分钟数）设置：1、5、15、30 或 60 分钟。此动作最多返回 30 个间隔，因此 1 分钟设置覆盖接下来的半小时，60 分钟设置覆盖接下来的 30 小时。Tomorrow.io 提供的短于 60 分钟间隔的预报最多覆盖未来 6 小时，因此 15 分钟和 30 分钟设置返回的间隔较少。要更改此设置，请[重新配置该位置](/integrations/tomorrowio/#changing-a-location)。
+每个间隔的长度是该位置的**Minutes between NowCast forecasts**（NowCast 预报间隔分钟数）设置：1、5、15、30 或 60 分钟。此动作最多返回 30 个间隔，因此 1 分钟设置覆盖接下来的半小时，60 分钟设置覆盖接下来的 30 小时。Tomorrow.io 提供的短于 60 分钟间隔的预报最多覆盖未来 6 小时，因此 15 分钟和 30 分钟设置返回的间隔较少。要更改此设置，请[重新配置该位置](/home-assistant/integrations/tomorrowio/#changing-a-location)。
 
 此动作返回集成最近一次计划更新的数据，因此不会使用您的任何 Tomorrow.io API 请求，您可以随意频繁调用。数据的新鲜度取决于该次更新，已经结束的间隔会被排除。
 

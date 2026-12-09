@@ -61,7 +61,7 @@ code:
 
 ## 了解更多
 
-- 要撤销旁路，请使用 [Alarm clear bypass](/actions/elkm1.alarm_clear_bypass/) 动作。清除旁路总是会清除该区域中所有被旁路的地理区域。
+- 要撤销旁路，请使用 [Alarm clear bypass](/home-assistant/actions/elkm1.alarm_clear_bypass/) 动作。清除旁路总是会清除该区域中所有被旁路的地理区域。
 
 {% include actions/try_it.md %}
 

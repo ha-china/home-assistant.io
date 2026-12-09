@@ -48,7 +48,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
@@ -57,7 +57,7 @@ availability_mode:
   type: string
   default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
@@ -70,12 +70,12 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用状态。已禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用状态。已禁用的实体没有状态，在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
 icon:
-  description: 实体的[图标](/integrations/homeassistant/#icon)。
+  description: 实体的[图标](/home-assistant/integrations/homeassistant/#icon)。
   required: false
   type: icon
 group:
@@ -83,7 +83,7 @@ group:
   required: false
   type: list
 json_attributes_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收到的消息中提取 JSON 字典。使用示例可参见 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收到的消息中提取 JSON 字典。使用示例可参见 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration)文档。"
   required: false
   type: template
 json_attributes_topic:
@@ -91,10 +91,10 @@ json_attributes_topic:
   在以下条件下，此主题可用于设置设备跟踪器的位置：
 
 - 如果 JSON 消息中的属性包含 `longitude`、`latitude` 和 `gps_accuracy`（可选）。\n
-- 如果设备跟踪器位于已配置的[地理位置区域](/integrations/zone/)（zone）内。\n
+- 如果设备跟踪器位于已配置的[地理位置区域](/home-assistant/integrations/zone/)（zone）内。\n
 
   如果满足这些条件，则无需配置 `state_topic`。\n\n
-  请注意，在 `state_topic` 上接收到任何位置消息后，都会覆盖通过 `json_attributes_topic` 接收到的位置，直到在 `state_topic` 上接收到配置了 `payload_reset` 的消息。有关 `json_attributes_topic` 更通用的使用示例，请参阅 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档。"
+  请注意，在 `state_topic` 上接收到任何位置消息后，都会覆盖通过 `json_attributes_topic` 接收到的位置，直到在 `state_topic` 上接收到配置了 `payload_reset` 的消息。有关 `json_attributes_topic` 更通用的使用示例，请参阅 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档。"
   required: false
   type: string
 name:
@@ -127,7 +127,7 @@ payload_reset:
   type: string
   default: '"None"'
 platform:
-  description: 必须为 `device_tracker`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  description: 必须为 `device_tracker`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
@@ -136,7 +136,7 @@ qos:
   type: integer
   default: 0
 source_type:
-  description: 设备跟踪器的一个属性，在用于跟踪[人员](/integrations/person/)时会影响状态。有效选项为 `gps`、`router`、`bluetooth` 或 `bluetooth_le`。
+  description: 设备跟踪器的一个属性，在用于跟踪[人员](/home-assistant/integrations/person/)时会影响状态。有效选项为 `gps`、`router`、`bluetooth` 或 `bluetooth_le`。
   required: false
   type: string
 state_topic:
@@ -148,7 +148,7 @@ unique_id:
   required: false
   type: string
 value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于返回设备跟踪器状态。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于返回设备跟踪器状态。"
   required: false
   type: template
 visible_by_default:
@@ -162,7 +162,7 @@ visible_by_default:
 
 ### 使用发现协议
 
-可以通过向遵循以下 [MQTT 发现](/integrations/mqtt/#mqtt-discovery#discovery-topic)主题名称格式的发现主题发布消息来创建设备跟踪器：`<discovery_prefix>/device_tracker/[<node_id>/]<object_id>/config`。
+可以通过向遵循以下 [MQTT 发现](/home-assistant/integrations/mqtt/#mqtt-discovery#discovery-topic)主题名称格式的发现主题发布消息来创建设备跟踪器：`<discovery_prefix>/device_tracker/[<node_id>/]<object_id>/config`。
 
 您可以使用 `mosquitto` 或 `mosquitto-clients` 软件包自带的命令行工具 `mosquitto_pub` 来发送 MQTT 消息。
 

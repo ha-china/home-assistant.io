@@ -60,9 +60,9 @@ condition: |
 {% include conditions/unavailable_targets.md entities="传感器" %}
 - 世界卫生组织建议将 24 小时平均 PM2.5 暴露量保持在 15 μg/m³ 以下。
 - 其他粒径请参阅
-  - [PM1 值](/conditions/air_quality.is_pm1_value/)
-  - [PM4 值](/conditions/air_quality.is_pm4_value/)
-  - [PM10 值](/conditions/air_quality.is_pm10_value/)
+  - [PM1 值](/home-assistant/conditions/air_quality.is_pm1_value/)
+  - [PM4 值](/home-assistant/conditions/air_quality.is_pm4_value/)
+  - [PM10 值](/home-assistant/conditions/air_quality.is_pm10_value/)
 - 阈值以 μg/m³ 为单位。以其他单位报告 PM2.5 的传感器永远不会匹配。如果你使用实体作为阈值，它也必须报告 μg/m³。
 
 {% include conditions/try_it.md %}

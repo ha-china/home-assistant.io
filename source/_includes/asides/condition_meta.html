@@ -7,7 +7,7 @@
 
     {%- if page.domain -%}
     <div class='section'>
-      {% icon "mdi:puzzle-outline" %}&nbsp;集成：<a href='/integrations/{{ page.domain }}/'>{{ domain_label }}</a>
+      {% icon "mdi:puzzle-outline" %}&nbsp;集成：<a href='/home-assistant/integrations/{{ page.domain }}/'>{{ domain_label }}</a>
     </div>
     {%- endif -%}
 
@@ -19,7 +19,7 @@
 
     {%- if page.deprecated_in_favor_of and page.deprecated_in_favor_of != "" -%}
     <div class='section'>
-      {% icon "mdi:alert" %}&nbsp;<strong>已弃用。</strong>请改用 <a href="/conditions/{{ page.deprecated_in_favor_of }}/"><code>{{ page.deprecated_in_favor_of }}</code></a>。
+      {% icon "mdi:alert" %}&nbsp;<strong>已弃用。</strong>请改用 <a href="/home-assistant/conditions/{{ page.deprecated_in_favor_of }}/"><code>{{ page.deprecated_in_favor_of }}</code></a>。
     </div>
     {%- endif -%}
   </div>

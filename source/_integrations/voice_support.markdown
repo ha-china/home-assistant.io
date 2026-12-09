@@ -18,11 +18,11 @@ related:
 - **唤醒词后无需停顿**：您可以将唤醒词和命令连在一起说，例如 "Okay Nabu, turn on the lights"。在没有下一代语音的情况下，您的卫星设备会播放唤醒提示音，您需要等它播放完再说话。开启下一代语音后，则没有唤醒提示音。
 - **命令结束检测**：该应用还会监听您何时停止说话。它更擅长听清较小的声音和儿童的声音，因此您的命令被截断的情况会更少。
 
-下一代语音是 [Home Assistant Labs](/integrations/labs/) 中的预览功能。它仍在开发中，可能会有所变化。
+下一代语音是 [Home Assistant Labs](/home-assistant/integrations/labs/) 中的预览功能。它仍在开发中，可能会有所变化。
 
 ## 前提条件
 
-- 一个会向 Home Assistant 发送其被唤醒前那一段音频的语音卫星设备。[Home Assistant Voice Preview Edition](/voice-pe/) 需要为此安装 beta 固件。请参阅[在 Voice Preview Edition 上安装 beta 固件](#installing-the-beta-firmware-on-the-voice-preview-edition)。
+- 一个会向 Home Assistant 发送其被唤醒前那一段音频的语音卫星设备。[Home Assistant Voice Preview Edition](/home-assistant/voice-pe/) 需要为此安装 beta 固件。请参阅[在 Voice Preview Edition 上安装 beta 固件](#installing-the-beta-firmware-on-the-voice-preview-edition)。
 - 该应用可以验证的唤醒词。它目前可以验证 **Okay Nabu**、**Hey Jarvis** 和 **Hey Mycroft**。卫星设备上启用的每个唤醒词都必须是其中之一。如果卫星设备还启用了其他唤醒词，例如自定义唤醒词，Home Assistant 将不会验证它的任何唤醒词。
 
 不受支持的卫星设备和唤醒词将继续完全按照今天的方式工作，没有第二重判断。
@@ -30,7 +30,7 @@ related:
 ### 在 Voice Preview Edition 上安装 beta 固件
 
 1. 前往 {% my integrations title="**设置** > **设备与服务**" %}，打开您的 Voice Preview Edition 的设备页面。
-2. 在**配置**下，启用 **Beta 固件**开关。它默认是禁用的。请参阅[启用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+2. 在**配置**下，启用 **Beta 固件**开关。它默认是禁用的。请参阅[启用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
    - 您可以通过它的试管图标 {% icon "mdi:test-tube" %} 识别该开关。
 3. 打开 **Beta 固件**开关。
    - 结果：稍等片刻后，该设备的固件更新实体将提供 beta 固件。

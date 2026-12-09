@@ -111,7 +111,7 @@ Password:
 - **Open position limitation（开度位置限制）**：卷帘设备允许的最小开度位置。
 - **Closed position limitation（关闭位置限制）**：卷帘设备允许的最大关闭位置。
 
-开度和关闭位置限制实体是配置实体，并且[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。请注意，某些卷帘设备可能会拒绝设置开度或关闭限制，尝试设置时会导致错误。
+开度和关闭位置限制实体是配置实体，并且[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。请注意，某些卷帘设备可能会拒绝设置开度或关闭限制，尝试设置时会导致错误。
 
 ### 场景
 
@@ -139,10 +139,10 @@ Password:
 
 Velux KLF 150 不受此 {% term integration %} 支持，尽管 Velux 将其宣传为已停产的 KLF 200 的替代品。与 KLF 200 不同，KLF 150 不提供 Home Assistant 可以直接通信的本地 API。
 
-不过，社区有一个[项目](https://github.com/uncaught/gpio-shutter-bridge)可以将 KLF 150 的 GPIO 接口与 MQTT 桥接。将此项目与额外的硬件配合使用，您可以通过 [MQTT Cover 集成](/integrations/cover.mqtt/)控制您的 KLF 150。
+不过，社区有一个[项目](https://github.com/uncaught/gpio-shutter-bridge)可以将 KLF 150 的 GPIO 接口与 MQTT 桥接。将此项目与额外的硬件配合使用，您可以通过 [MQTT Cover 集成](/home-assistant/integrations/cover.mqtt/)控制您的 KLF 150。
 
 ### Velux KIG 300（包含在 Velux Active (KIX 300) 套件中）
 
-Velux KIG 300 不受此 {% term integration %} 支持。要将 Velux KIG 300 与 Home Assistant 集成，请使用 [HomeKit Controller](/integrations/homekit_controller/) {% term integration %} 来控制您的窗户和卷帘，包括窗帘。如果您是通过 Velux Active (KIX 300) 套件获得的 KIG 300，随附的 KLA 300 空气质量传感器也将受到 HomeKit Controller 集成的支持。
+Velux KIG 300 不受此 {% term integration %} 支持。要将 Velux KIG 300 与 Home Assistant 集成，请使用 [HomeKit Controller](/home-assistant/integrations/homekit_controller/) {% term integration %} 来控制您的窗户和卷帘，包括窗帘。如果您是通过 Velux Active (KIX 300) 套件获得的 KIG 300，随附的 KLA 300 空气质量传感器也将受到 HomeKit Controller 集成的支持。
 
 使用 HomeKit 配对添加 Velux KIG 300 网关（配对码位于设备底部的贴纸上）。连接到网关的设备（包括传感器）将被自动发现并添加到 Home Assistant。

@@ -9,7 +9,7 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2025-10-konnected/art.webp
 ---
-<img src='/images/blog/2025-10-konnected/art.webp' style='border: 0;box-shadow: none;' alt="Konnected joins Works with Home Assistant">
+<img src='/home-assistant/images/blog/2025-10-konnected/art.webp' style='border: 0;box-shadow: none;' alt="Konnected joins Works with Home Assistant">
 
 [Works with Home Assistant](https://works-with.home-assistant.io/) 迎来了又一位新合作伙伴，该伙伴为该项目带来了首批车库门开启器和警报面板产品，所有这些产品内部都使用了 [ESPHome](https://esphome.io/)。[Konnected](https://konnected.io/) 以其设备而闻名，这些设备让您可以为已有的设备进行智能化改造，使您能够在 Home Assistant 中使用它们，并延长它们的使用寿命。<!--more-->
 
@@ -17,31 +17,31 @@ og_image: /images/blog/2025-10-konnected/art.webp
 
 Konnected 在 Home Assistant 社区中早已声名远扬，因为他们多年来一直是社区的活跃成员。作为社区成员，他们深知将家中已安装的设备（无论是否智能）连接起来有多么困难。这就是为什么 Konnected 的第一款产品是他们的即插即用替换型警报面板板卡，它可以让您将使用了几十年的有线警报系统接入 Home Assistant。
 
-社区面临的另一个挑战是车库门开启器（GDO），尤其是基于云端的产品。在 Home Assistant 的早期，社区摸索出了这些服务商的 API 并以此进行控制。一些制造商注意到了这一点，并[设置了障碍](/blog/2023/11/06/removal-of-myq-integration/)，阻止人们控制自己拥有的设备，还声称这是"未经授权的使用" 🙄。
+社区面临的另一个挑战是车库门开启器（GDO），尤其是基于云端的产品。在 Home Assistant 的早期，社区摸索出了这些服务商的 API 并以此进行控制。一些制造商注意到了这一点，并[设置了障碍](/home-assistant/blog/2023/11/06/removal-of-myq-integration/)，阻止人们控制自己拥有的设备，还声称这是"未经授权的使用" 🙄。
 
 社区自然感到愤怒，并做了折腾爱好者们在云端挡路时通常会做的事——他们开始折腾硬件。一个旨在夺回这些设备控制权的社区应运而生，最初的项目之一就是 ratgdo，Konnected 以此作为他们工作的基础。如今，得益于这些项目，已有多种优秀的开源工具可以控制大量此类 GDO，从 DIY 电路图到成品控制器应有尽有。Konnected 拥有一个可本地运行的开源解决方案，同时在外形和安全标准上也毫不逊色。更棒的是，Konnected 的设备已在 60 多个国家/地区有售。
 
-对于使用 Konnected 已有相当长时间的用户来说，您会注意到他们曾有自己的集成，该集成[现已被弃用](/integrations/konnected/)，转而采用 ESPHome 固件，这样您始终可以轻松找到（或构建）所需的固件。他们甚至[在 GitHub 上公开了所有代码](https://github.com/konnected-io) 👏，这让社区能够帮助他们修复问题并添加功能。
+对于使用 Konnected 已有相当长时间的用户来说，您会注意到他们曾有自己的集成，该集成[现已被弃用](/home-assistant/integrations/konnected/)，转而采用 ESPHome 固件，这样您始终可以轻松找到（或构建）所需的固件。他们甚至[在 GitHub 上公开了所有代码](https://github.com/konnected-io) 👏，这让社区能够帮助他们修复问题并添加功能。
 
 <div class="alert">
 <p>"我们自 2018 年以来一直是 Home Assistant 的用户，终于能正式加入 Works with Home Assistant 项目，我们感到非常兴奋。Konnected 与 Home Assistant 拥有许多相同的创立理念，包括我们对 100% 本地控制、开源固件以及高品质硬件的承诺，这些让您的家更智能、更安全，并让人人都能使用。"</p>
 <em style="text-align: right; display: block;">- Konnected 创始人兼 CEO Nate Clark</em>
 </div>
 
-Konnected 是 [ESPHome](/integrations/esphome/)（Open Home Foundation 的一个项目）培育出全新开放家居项目生态系统的又一个例证。它完全本地运行，非常适合折腾爱好者，让您可以自己构建 DIY 智能家居设备（可以从我们的一个[现成项目](https://esphome.io/projects/)开始）。如果您有任何问题或意见，Konnected 自己也有一个活跃的[社区](http://community.konnected.io)。
+Konnected 是 [ESPHome](/home-assistant/integrations/esphome/)（Open Home Foundation 的一个项目）培育出全新开放家居项目生态系统的又一个例证。它完全本地运行，非常适合折腾爱好者，让您可以自己构建 DIY 智能家居设备（可以从我们的一个[现成项目](https://esphome.io/projects/)开始）。如果您有任何问题或意见，Konnected 自己也有一个活跃的[社区](http://community.konnected.io)。
 
 创作者还可以利用它来制作预构建的即插即用产品，为用户提供真正无缝的体验。设备可以轻松被发现并添加到您的 Wi-Fi 网络和 Home Assistant 中，还支持在 Home Assistant 内一键更新。想了解更多关于 Konnected 如何使用 ESPHome 的信息，请关注 Nate 在 10 月 14 日下一场 [ESPHome 直播](https://www.youtube.com/watch?v=9YfRkqCdD4c)上的亮相！
 
-请记住，[Open Home Foundation](https://www.openhomefoundation.org/) 的 ESPHome 等项目的开发得到了 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）订阅者以及所有购买 Home Assistant 硬件的用户的支持。虽然 Konnected 的所有设备都可以本地运行，但如果您对远程访问感兴趣，希望在外出时也能随时掌握家中安防状况，请了解一下 [Home Assistant Link](/cloud/)。
+请记住，[Open Home Foundation](https://www.openhomefoundation.org/) 的 ESPHome 等项目的开发得到了 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）订阅者以及所有购买 Home Assistant 硬件的用户的支持。虽然 Konnected 的所有设备都可以本地运行，但如果您对远程访问感兴趣，希望在外出时也能随时掌握家中安防状况，请了解一下 [Home Assistant Link](/home-assistant/cloud/)。
 
 ## 设备
 
 <p class="img">
-    <img src="/images/blog/2025-10-konnected/garage-door-opener.webp" alt="Konnected Smart Garage Door Opener blaQ">
+    <img src="/home-assistant/images/blog/2025-10-konnected/garage-door-opener.webp" alt="Konnected Smart Garage Door Opener blaQ">
     Konnected Smart Garage Door Opener blaQ
 </p>
 
-对于 Works with Home Assistant 项目的新用户来说，这是我们对经过团队测试的设备进行正式认证的一种方式，帮助您了解哪些设备可以与 Home Assistant 开箱即用。任何加入的公司还承诺提供长期支持和固件更新。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，[Home Assistant Link](/cloud/) 订阅者的支持为这项工作提供了资金。这些产品均由 ESPHome 团队成员在他们自己的家中进行了测试，以确切了解它们的实际表现。
+对于 Works with Home Assistant 项目的新用户来说，这是我们对经过团队测试的设备进行正式认证的一种方式，帮助您了解哪些设备可以与 Home Assistant 开箱即用。任何加入的公司还承诺提供长期支持和固件更新。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，[Home Assistant Link](/home-assistant/cloud/) 订阅者的支持为这项工作提供了资金。这些产品均由 ESPHome 团队成员在他们自己的家中进行了测试，以确切了解它们的实际表现。
 
 以下是 Konnected 认证设备的列表：
 

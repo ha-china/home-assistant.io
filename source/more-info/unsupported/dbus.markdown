@@ -13,4 +13,4 @@ D-Bus 是 Supervisor 与宿主机进行大部分通信的方式，如果没有�
 
 如果这没有帮助，请重启您的操作系统。
 
-作为最后的手段，您需要使用一种受支持的操作系统重新安装运行 Supervisor 的宿主机，[请参阅此处的说明](/more-info/unsupported/os)。
+作为最后的手段，您需要使用一种受支持的操作系统重新安装运行 Supervisor 的宿主机，[请参阅此处的说明](/home-assistant/more-info/unsupported/os)。

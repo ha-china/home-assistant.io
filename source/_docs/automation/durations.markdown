@@ -33,9 +33,9 @@ related:
     seconds: 30
   ```
 
-[设备触发器](/triggers/device/)和设备条件只接受映射格式。
+[设备触发器](/home-assistant/triggers/device/)和设备条件只接受映射格式。
 
-大多数触发器和条件，例如[门被打开](/triggers/door.opened/)，要求 `for` 位于 `options:` 之下。每个触发器和条件页面都会在其 YAML 示例中显示 `for` 的位置。
+大多数触发器和条件，例如[门被打开](/home-assistant/triggers/door.opened/)，要求 `for` 位于 `options:` 之下。每个触发器和条件页面都会在其 YAML 示例中显示 `for` 的位置。
 
 ## 时长中的模板
 
@@ -43,7 +43,7 @@ related:
 
 - **状态改变**、**数值状态越过阈值**和**模板**触发器上的**至少持续**。
 - **状态**条件上的**至少持续**。
-- [延迟](/building-blocks/delay/)动作，以及[等待模板](/building-blocks/wait_template/)和[等待触发器](/building-blocks/wait_for_trigger/)动作的超时时间。
+- [延迟](/home-assistant/building-blocks/delay/)动作，以及[等待模板](/home-assistant/building-blocks/wait_template/)和[等待触发器](/home-assistant/building-blocks/wait_for_trigger/)动作的超时时间。
 
 模板可以返回上述任何格式，包括秒数。在映射中，您还可以为每个值使用模板。此示例将等待 `input_number.delay_in_seconds` 所设置的秒数：
 

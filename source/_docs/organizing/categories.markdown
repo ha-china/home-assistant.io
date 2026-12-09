@@ -21,7 +21,7 @@ related:
 1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %} 并打开相应的标签页。
 2. 在左上角，选择 **Filters** 按钮。
 
-    ![Select the filter button](/images/organizing/filters_01.png)
+    ![Select the filter button](/home-assistant/images/organizing/filters_01.png)
 3. 选择 **Category**，然后选择 **Add category**。
 4. 输入名称，选择图标，然后选择 **Add**。
 
@@ -43,7 +43,7 @@ related:
 4. 应用分类后，表格项目将按这些分类进行分组。
    - 示例中显示了 2 个分类：Coffee 和 housekeeping。
 
-    ![Group table items by category](/images/organizing/category_02.png)
+    ![Group table items by category](/home-assistant/images/organizing/category_02.png)
 
 ## 编辑或删除分类
 
@@ -52,8 +52,8 @@ related:
 1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %} 并打开相应的标签页。
 2. 在左上角，选择 **Filters** 按钮。
 
-    ![Select the filter button](/images/organizing/filters_01.png)
+    ![Select the filter button](/home-assistant/images/organizing/filters_01.png)
 3. 在列表中找到要编辑的分类，并选择其旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单。
 4. 选择 **Edit category** 或 **Delete category**。
 
-    ![Screenshot showing the edit and delete buttons for categories](/images/organizing/edit-delete-category.png)
+    ![Screenshot showing the edit and delete buttons for categories](/home-assistant/images/organizing/edit-delete-category.png)

@@ -72,7 +72,7 @@ Foscam 集成提供以下实体。
 ### 带控制功能的示例卡片
 
 <p class='img'>
-  <img src='/images/integrations/foscam/example-card.png' alt='Screenshot showing a foscam camera using a picture-elements with PTZ controls.'>
+  <img src='/home-assistant/images/integrations/foscam/example-card.png' alt='Screenshot showing a foscam camera using a picture-elements with PTZ controls.'>
   示例展示了一个带有水平旋转（Pan）和垂直俯仰（Tilt）控制功能的 Foscam 摄像头。
 </p>
 

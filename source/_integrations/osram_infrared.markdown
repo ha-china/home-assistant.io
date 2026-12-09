@@ -17,13 +17,13 @@ related:
 
 该集成支持使用受支持红外遥控命令集的 OSRAM 和 LEDVANCE RGB 灯。受支持的遥控器有 24 个按钮，包括电源、亮度、预设颜色和效果的控制按钮，以及一个模式按钮。
 
-![受支持的遥控器](/images/integrations/osram_infrared/supported_remote.png)
+![受支持的遥控器](/home-assistant/images/integrations/osram_infrared/supported_remote.png)
 
 ## 前提条件
 
-在设置 OSRAM Infrared 集成之前，您需要在 Home Assistant 中已经设置好一个可用的红外发射器。该发射器必须提供一个[红外（Infrared）](/integrations/infrared/)实体，并且其摆放位置需确保其红外 LED 能够照射到灯。
+在设置 OSRAM Infrared 集成之前，您需要在 Home Assistant 中已经设置好一个可用的红外发射器。该发射器必须提供一个[红外（Infrared）](/home-assistant/integrations/infrared/)实体，并且其摆放位置需确保其红外 LED 能够照射到灯。
 
-您可以选择配置一个红外接收器。该接收器也必须提供一个[红外（Infrared）](/integrations/infrared/)实体，并且其摆放位置需确保能够捕获物理遥控器发出的命令。当使用物理遥控器时，接收器可以改善状态跟踪，但从 Home Assistant 控制灯并不需要它。
+您可以选择配置一个红外接收器。该接收器也必须提供一个[红外（Infrared）](/home-assistant/integrations/infrared/)实体，并且其摆放位置需确保能够捕获物理遥控器发出的命令。当使用物理遥控器时，接收器可以改善状态跟踪，但从 Home Assistant 控制灯并不需要它。
 
 例如，您可以使用一个 ESPHome 设备，配备用于发送命令的红外 LED，以及用于捕获物理遥控器命令的红外接收器模块。
 

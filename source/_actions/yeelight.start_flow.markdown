@@ -38,7 +38,7 @@ Action:
   required: false
 Transitions:
   description: >
-    组成流的过渡列表。请参阅[自定义效果](/integrations/yeelight/#custom-effects)中描述的过渡格式。
+    组成流的过渡列表。请参阅[自定义效果](/home-assistant/integrations/yeelight/#custom-effects)中描述的过渡格式。
   required: true
 {% endoptions_ui %}
 
@@ -74,7 +74,7 @@ action:
   default: recover
 transitions:
   description: >
-    组成流的过渡列表。请参阅[自定义效果](/integrations/yeelight/#custom-effects)中描述的过渡格式。
+    组成流的过渡列表。请参阅[自定义效果](/home-assistant/integrations/yeelight/#custom-effects)中描述的过渡格式。
   required: true
   type: list
 {% endoptions_yaml %}
@@ -83,7 +83,7 @@ transitions:
 
 ## 了解更多
 
-- **设置颜色流场景**（[`yeelight.set_color_flow_scene`](/actions/yeelight.set_color_flow_scene/)）动作接受相同的过渡，但使用不同的 Yeelight API 调用。如果灯处于关闭状态，它会将其打开。在处理复杂流的方式上可能存在固件差异。
+- **设置颜色流场景**（[`yeelight.set_color_flow_scene`](/home-assistant/actions/yeelight.set_color_flow_scene/)）动作接受相同的过渡，但使用不同的 Yeelight API 调用。如果灯处于关闭状态，它会将其打开。在处理复杂流的方式上可能存在固件差异。
 
 {% include actions/try_it.md %}
 

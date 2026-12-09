@@ -6,7 +6,7 @@ response: required
 description: "以 15 分钟为步长获取未来三小时的 Foreca 预报。"
 ---
 
-使用此动作以 15 分钟为步长获取未来三小时的详细预报，例如用于在阵雨之间安排跑步或骑行的时间，或在未来一小时内开始下雪时发出提醒。Home Assistant 的预报最细只到每小时，因此此动作以[响应数据](/docs/automation/action/#action-response-data)的形式返回 15 分钟预报。
+使用此动作以 15 分钟为步长获取未来三小时的详细预报，例如用于在阵雨之间安排跑步或骑行的时间，或在未来一小时内开始下雪时发出提醒。Home Assistant 的预报最细只到每小时，因此此动作以[响应数据](/home-assistant/docs/automation/action/#action-response-data)的形式返回 15 分钟预报。
 
 {% include actions/ui_header.md %}
 
@@ -47,7 +47,7 @@ action: |
 
 {% include actions/response.md %}
 
-此动作会返回每个目标天气实体的预报，以其实体 ID 作为键。对于每个实体，响应包含一个 `forecast` 字段，其中是一个最多 12 条的列表，对应未来三小时中每 15 分钟的一条数据。API 返回的没有有效时间的条目会被省略，因此列表可能会更短。数值使用天气实体的单位。每个条目包含 [`weather.get_forecasts`](/actions/weather.get_forecasts/) 每小时条目的字段（降水除外），外加以下字段：
+此动作会返回每个目标天气实体的预报，以其实体 ID 作为键。对于每个实体，响应包含一个 `forecast` 字段，其中是一个最多 12 条的列表，对应未来三小时中每 15 分钟的一条数据。API 返回的没有有效时间的条目会被省略，因此列表可能会更短。数值使用天气实体的单位。每个条目包含 [`weather.get_forecasts`](/home-assistant/actions/weather.get_forecasts/) 每小时条目的字段（降水除外），外加以下字段：
 
 - `precipitation_rate`：降水速率，单位为每小时降水单位。
 - `snow_rate`：积雪速率，单位为每小时降水单位。

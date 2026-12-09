@@ -9,7 +9,7 @@ related_actions:
 
 **TP-Link Smart Home：序列效果**动作会在 TP-Link 灯带上播放重复的颜色序列。与随机效果不同，您可以定义确切的颜色及其出现顺序，灯光会按顺序依次切换这些颜色。
 
-此效果适用于支持灯光效果的设备，例如灯泡和灯带，但 [Kasa 灯泡](/integrations/tplink/#no-light-effects-on-kasa-bulbs)除外。颜色以 HSV 序列表示，每个值依次为色调、饱和度和亮度。
+此效果适用于支持灯光效果的设备，例如灯泡和灯带，但 [Kasa 灯泡](/home-assistant/integrations/tplink/#no-light-effects-on-kasa-bulbs)除外。颜色以 HSV 序列表示，每个值依次为色调、饱和度和亮度。
 
 {% include actions/ui_header.md %}
 

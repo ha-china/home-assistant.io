@@ -10,7 +10,7 @@ og_image: /images/blog/2020-02-28-community-highlights/social.png
 ---
 对于第 4 期，我觉得把社区亮点献给 3D 主题正合适！
 
-_其实这是个谎言，[第 3 期](/blog/2020/02/19/community-highlights/)本来会更合适，但被 Paulus 抢占了 ;)
+_其实这是个谎言，[第 3 期](/home-assistant/blog/2020/02/19/community-highlights/)本来会更合适，但被 Paulus 抢占了 ;)
 至少这是我的第 3 篇社区亮点文章，所以也算数，对吧？_
 
 准备好欣赏一些极具启发性、令人惊叹的 3D 创作了吗？
@@ -58,7 +58,7 @@ _其实这是个谎言，[第 3 期](/blog/2020/02/19/community-highlights/)本�
 
 我个人被推荐了一款用于创建 3D 平面图的工具，它通常鲜为人知，但实际上相当棒！[HomeByMe](https://home.by.me/en/)
 
-<img src='/images/blog/2020-02-28-community-highlights/homebyme.png' alt='Screenshot of HomeByMe.' style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/blog/2020-02-28-community-highlights/homebyme.png' alt='Screenshot of HomeByMe.' style='border: 0;box-shadow: none;'>
 
 这是使用 [HomeByMe](https://home.by.me/en/) 创建的 3D 平面图的效果。
 
@@ -68,7 +68,7 @@ _其实这是个谎言，[第 3 期](/blog/2020/02/19/community-highlights/)本�
 
 你是否见过（或制作过）使用 Home Assistant 实现的令人惊叹、有趣、独特、精彩、鼓舞人心、不寻常或搞笑的作品？
 
-[点击这里向我们发送你的社区亮点建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区亮点建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的创作：
 

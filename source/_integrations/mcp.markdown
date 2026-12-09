@@ -17,14 +17,14 @@ related:
 Home Assistant 有两个 MCP 集成，它们的工作方向相反：
 
 - **Model Context Protocol Client**（本页）：您的 Home Assistant 对话代理使用来自其他服务的 AI 工具。
-- [**Model Context Protocol**](/integrations/mcp_server/)：由 {% term "AI app" %}（例如 Claude 或 ChatGPT）控制 Home Assistant。
+- [**Model Context Protocol**](/home-assistant/integrations/mcp_server/)：由 {% term "AI app" %}（例如 Claude 或 ChatGPT）控制 Home Assistant。
 
-如果您想与 Claude 或 ChatGPT 对话并让它打开您的灯，您需要 [Model Context Protocol](/integrations/mcp_server/) 集成。
+如果您想与 Claude 或 ChatGPT 对话并让它打开您的灯，您需要 [Model Context Protocol](/home-assistant/integrations/mcp_server/) 集成。
 {% endtip %}
 
 ## 前提条件
 
-- Home Assistant 中使用 AI 且能够使用 AI 工具的对话代理。例如 [Anthropic](/integrations/anthropic/)、[Google Gemini](/integrations/google_generative_ai_conversation/)、[Ollama](/integrations/ollama/) 或 [OpenAI](/integrations/openai_conversation/)。
+- Home Assistant 中使用 AI 且能够使用 AI 工具的对话代理。例如 [Anthropic](/home-assistant/integrations/anthropic/)、[Google Gemini](/home-assistant/integrations/google_generative_ai_conversation/)、[Ollama](/home-assistant/integrations/ollama/) 或 [OpenAI](/home-assistant/integrations/openai_conversation/)。
 - Home Assistant 可以通过网络访问的 [MCP 服务器](https://modelcontextprotocol.io/examples) 的 URL。
 - 如果您的 MCP 服务器仅使用 <abbr title="Standard input/output">*stdio*</abbr> 在本地运行，您还需要一个 MCP 代理（例如 [mcp-proxy](https://github.com/sparfenyuk/mcp-proxy)）来使其可通过网络访问。
 - 如果您的 MCP 服务器要求登录，则需要来自提供该 MCP 服务器的服务的 OAuth 客户端 ID 和客户端密钥。
@@ -44,7 +44,7 @@ URL:
 
 ### 登录 MCP 服务器
 
-如果 MCP 服务器要求您登录，Home Assistant 会在您输入 URL 后检测到这一点。首次使用时，它会要求您提供 MCP 服务器的 OAuth **Client ID** 和 **Client Secret**，并将其存储为[应用凭据（Application Credentials）](/integrations/application_credentials/)。
+如果 MCP 服务器要求您登录，Home Assistant 会在您输入 URL 后检测到这一点。首次使用时，它会要求您提供 MCP 服务器的 OAuth **Client ID** 和 **Client Secret**，并将其存储为[应用凭据（Application Credentials）](/home-assistant/integrations/application_credentials/)。
 
 如果您之前为某个 MCP 服务器输入过 OAuth 凭据，Home Assistant 会改为询问您希望如何登录：
 
@@ -80,7 +80,7 @@ Home Assistant 通过网络连接到 MCP 服务器。它首先尝试 [Streamable
 
 ### 授权
 
-Model Context Protocol 支持 OAuth，因此您可以授予 Home Assistant 访问需要登录的 MCP 服务器的权限。Home Assistant 会将 MCP 服务器的 OAuth 客户端 ID 和客户端密钥存储为[应用凭据（Application Credentials）](/integrations/application_credentials/)。有关设置步骤，请参阅[登录 MCP 服务器](#signing-in-to-the-mcp-server)。
+Model Context Protocol 支持 OAuth，因此您可以授予 Home Assistant 访问需要登录的 MCP 服务器的权限。Home Assistant 会将 MCP 服务器的 OAuth 客户端 ID 和客户端密钥存储为[应用凭据（Application Credentials）](/home-assistant/integrations/application_credentials/)。有关设置步骤，请参阅[登录 MCP 服务器](#signing-in-to-the-mcp-server)。
 
 ## 数据更新
 

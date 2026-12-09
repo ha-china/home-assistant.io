@@ -12,7 +12,7 @@ related_actions:
 
 {% include actions/ui_header.md %}
 
-此动作返回数据，而不会更改你家中的任何内容，因此需要有个地方存放其结果。请将其与模板传感器配合使用，就像[将即将到来的价格显示为图表](/integrations/green_planet_energy/#show-upcoming-prices-as-a-chart)示例中那样。
+此动作返回数据，而不会更改你家中的任何内容，因此需要有个地方存放其结果。请将其与模板传感器配合使用，就像[将即将到来的价格显示为图表](/home-assistant/integrations/green_planet_energy/#show-upcoming-prices-as-a-chart)示例中那样。
 
 要从自动化或脚本获取价格：
 

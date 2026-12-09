@@ -16,10 +16,10 @@ related:
 
 对于支持的传感器，统计数据每 5 分钟收集一次。它会为特定时间段保留传感器数值的 `min`、`max` 和 `mean`，或者为计量实体保留 `sum`。
 
-如果您的传感器不支持统计功能，请查看[此文档](/more-info/statistics/)。
+如果您的传感器不支持统计功能，请查看[此文档](/home-assistant/more-info/statistics/)。
 
 <p class='img'>
-<img src='/images/dashboards/statistic.png' alt='温度传感器统计卡片的截图'>
+<img src='/home-assistant/images/dashboards/statistic.png' alt='温度传感器统计卡片的截图'>
 温度传感器统计卡片的截图。
 </p>
 
@@ -42,9 +42,9 @@ stat_type:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
-  default: "[Default name of the entity](/dashboards/naming/#default-name), or the name of the external statistic"
+  default: "[Default name of the entity](/home-assistant/dashboards/naming/#default-name), or the name of the external statistic"
 icon:
   required: false
   description: 覆盖图标。
@@ -60,15 +60,15 @@ period:
   type: map
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 footer:
   required: false
-  description: 要渲染的页脚组件。请参阅[页脚文档](/dashboards/header-footer/)。
+  description: 要渲染的页脚组件。请参阅[页脚文档](/home-assistant/dashboards/header-footer/)。
   type: map
 collection_key:
   required: false
-  description: "如果使用 `period: energy_date_selection`，您可以设置一个自定义键，以匹配 `energy-date-selection` 卡片的可选键。这通常不是必需的，但在同一视图中使用多个日期选择卡片时会很有用。请参阅[能源文档](/dashboards/energy/#using-multiple-collections)。"
+  description: "如果使用 `period: energy_date_selection`，您可以设置一个自定义键，以匹配 `energy-date-selection` 卡片的可选键。这通常不是必需的，但在同一视图中使用多个日期选择卡片时会很有用。请参阅[能源文档](/home-assistant/dashboards/energy/#using-multiple-collections)。"
   type: string
 {% endconfiguration %}
 

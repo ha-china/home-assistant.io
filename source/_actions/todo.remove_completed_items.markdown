@@ -47,7 +47,7 @@ action: |
 
 ## 了解更多
 
-- 要按名称或 UID 移除单个条目，请改用[移除待办列表条目](/actions/todo.remove_item/)。
+- 要按名称或 UID 移除单个条目，请改用[移除待办列表条目](/home-assistant/actions/todo.remove_item/)。
 
 {% include actions/try_it.md %}
 

@@ -61,7 +61,7 @@ WLED 可以将单个 LED 灯带拆分为多个分段。这些分段可以在 WLE
 
 ### 选择
 
-此{% term integration %}为来自 WLED 的以下信息提供[选择实体](/integrations/select)：
+此{% term integration %}为来自 WLED 的以下信息提供[选择实体](/home-assistant/integrations/select)：
 
 - Live override：控制 WLED 如何处理传入的实时数据（关闭、开启或直到设备重启）。
 - Playlist：激活在 WLED 设备上配置的播放列表。
@@ -70,19 +70,19 @@ WLED 可以将单个 LED 灯带拆分为多个分段。这些分段可以在 WLE
 
 ### 数字
 
-此{% term integration %}提供[数字实体](/integrations/number)来控制以下特定于分段的设置：
+此{% term integration %}提供[数字实体](/home-assistant/integrations/number)来控制以下特定于分段的设置：
 
 - 强度
 - 速度
 
 ### 传感器
 
-此{% term integration %}为来自 WLED 的以下信息提供[传感器实体](/integrations/sensor)：
+此{% term integration %}为来自 WLED 的以下信息提供[传感器实体](/home-assistant/integrations/sensor)：
 
 - 估计电流（单位为 mA，仅在设备上配置了自动亮度限制器时可用）
 - 最大电流（单位为 mA，仅在设备上配置了自动亮度限制器时可用）
 - LED 数量
-- 运行时间（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- 运行时间（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
 - 可用内存（单位为字节，默认禁用）
 - Wi-Fi 信号强度（单位为 %，默认禁用）
 - Wi-Fi 信号强度（RSSI，单位为 dBm，默认禁用）
@@ -100,7 +100,7 @@ WLED 可以将单个 LED 灯带拆分为多个分段。这些分段可以在 WLE
 
 ### 开关
 
-该{% term integration %}还会创建多个[开关实体](/integrations/switch)。
+该{% term integration %}还会创建多个[开关实体](/home-assistant/integrations/switch)。
 
 #### 夜灯
 
@@ -131,14 +131,14 @@ WLED 可以将单个 LED 灯带拆分为多个分段。这些分段可以在 WLE
 
 ### 按钮
 
-此{% term integration %}提供以下[按钮实体](/integrations/button)：
+此{% term integration %}提供以下[按钮实体](/home-assistant/integrations/button)：
 
 - 重启：重启 WLED 设备。
 - 下一个播放列表条目：将正在运行的播放列表跳到其下一个条目。此按钮仅在 WLED 0.15.0 或更新版本上可用。
 
 ### 更新
 
-该{% term integration %}具有[更新实体](/integrations/update/)，
+该{% term integration %}具有[更新实体](/home-assistant/integrations/update/)，
 提供 WLED 最新可用版本的信息，并指示是否有固件更新可供安装。
 
 固件更新可以直接从 Home Assistant 触发并安装到您的 WLED 设备上。
@@ -167,7 +167,7 @@ WLED 可以将单个 LED 灯带拆分为多个分段。这些分段可以在 WLE
 
 - 除了开启和关闭 AudioReactive usermod 之外，集成不会控制 WLED 的 usermod。usermod 的设置（例如 AudioReactive 麦克风的增益）不可用。
 
-- 没有分段主控制来通过单个操作将更改（颜色、效果、亮度）应用到所有分段。要同时控制多个分段，您可以使用[灯组](/integrations/group#light-group)将它们分组，但这会为每个分段发送单独的请求，与 WLED 原生的多分段控制相比，过渡可能不够平滑。
+- 没有分段主控制来通过单个操作将更改（颜色、效果、亮度）应用到所有分段。要同时控制多个分段，您可以使用[灯组](/home-assistant/integrations/group#light-group)将它们分组，但这会为每个分段发送单独的请求，与 WLED 原生的多分段控制相比，过渡可能不够平滑。
 
 - 通过集成只能设置分段的主颜色。许多 WLED 效果使用的次级和三级颜色无法直接从 Home Assistant 控制。解决方法是在 WLED 应用程序或网页界面中配置这些颜色，将配置保存为预设，然后从 Home Assistant 激活该预设——预设会恢复所有颜色，包括次级和三级颜色。
 
@@ -241,7 +241,7 @@ data:
 这可能会影响诸如 `select.select_next` 之类的服务，它们将从头开始
 而不是继续循环。
 
-如果您想直接从灯卡片的效果列表中选择预设，可以使用[模板灯](/integrations/template/#wrapping-wled-presets-as-light-effects)来包装 WLED 设备并将其预设作为效果公开。
+如果您想直接从灯卡片的效果列表中选择预设，可以使用[模板灯](/home-assistant/integrations/template/#wrapping-wled-presets-as-light-effects)来包装 WLED 设备并将其预设作为效果公开。
 
 ### 使用特定调色板名称的自动化
 

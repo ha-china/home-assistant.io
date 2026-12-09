@@ -57,7 +57,7 @@ turn_on_action:
 
 ### `turn_on_action` 示例
 
-此示例设置了两台电视。每台电视都是一个独立的列表项，拥有各自的设置。客厅电视使用 `turn_on_action` 通过魔术 Wake on LAN 数据包来打开电视。此示例需要先设置 [Wake on LAN](/integrations/wake_on_lan) 集成。卧室电视没有 `turn_on_action`，因此会向其发送电源键信号。
+此示例设置了两台电视。每台电视都是一个独立的列表项，拥有各自的设置。客厅电视使用 `turn_on_action` 通过魔术 Wake on LAN 数据包来打开电视。此示例需要先设置 [Wake on LAN](/home-assistant/integrations/wake_on_lan) 集成。卧室电视没有 `turn_on_action`，因此会向其发送电源键信号。
 
 ```yaml
 # Example configuration.yaml entry with two TVs and a Wake-on-LAN turn_on_action

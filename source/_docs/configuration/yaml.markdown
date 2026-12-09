@@ -16,7 +16,7 @@ related:
     title: 面向 Home Assistant 开发者的 YAML 风格指南
 ---
 
-Home Assistant 中的大多数功能都可以直接在用户界面中设置，您无需接触任何 YAML 文件。少数功能和一些集成（integration）仍然需要在 [`configuration.yaml`](/docs/configuration/) 中添加条目，本页将介绍这些情况下您需要了解的一点 YAML 语法。
+Home Assistant 中的大多数功能都可以直接在用户界面中设置，您无需接触任何 YAML 文件。少数功能和一些集成（integration）仍然需要在 [`configuration.yaml`](/home-assistant/docs/configuration/) 中添加条目，本页将介绍这些情况下您需要了解的一点 YAML 语法。
 
 ## YAML 风格指南
 
@@ -24,7 +24,7 @@ Home Assistant 中的大多数功能都可以直接在用户界面中设置，�
 
 ## 第一个示例
 
-以下 YAML 示例条目假设您想使用 [pushbullet 平台](/integrations/pushbullet)来设置 [notify 集成](/integrations/notify)。
+以下 YAML 示例条目假设您想使用 [pushbullet 平台](/home-assistant/integrations/pushbullet)来设置 [notify 集成](/home-assistant/integrations/notify)。
 
 ```yaml
 notify:
@@ -50,7 +50,7 @@ YAML 语法的基础是块集合（block collection）和包含键值对的映�
 
 ### 带注释和嵌套的示例
 
-下一个示例展示了一个 [input_select](/integrations/input_select) 集成，它使用块集合来表示 options 的值。
+下一个示例展示了一个 [input_select](/home-assistant/integrations/input_select) 集成，它使用块集合来表示 options 的值。
 其他属性（如 `name:`）则使用映射来指定。请注意，第二行只有 `threat:`，同一行上没有值。这里 `threat` 是该 input_select 的名称，它的值是嵌套在其下方的所有内容。
 
 ```yaml
@@ -108,7 +108,7 @@ example:
 light: !include lights.yaml
 ```
 
-有关此功能的更多信息，请参阅[拆分配置](/docs/configuration/splitting_configuration/)。
+有关此功能的更多信息，请参阅[拆分配置](/home-assistant/docs/configuration/splitting_configuration/)。
 
 ## 常见问题
 
@@ -142,4 +142,4 @@ not a valid value for dictionary value @ data
 
 面对这么多缩进和规则，很容易出错。检查 YAML 语法是否正确（验证）的最佳方式取决于您使用的编辑器，我们无法在此一一列举。
 
-- 如果您直接在 Home Assistant 中编辑文件，请参阅以下章节：[验证配置](/docs/configuration/#validating-the-configuration)
+- 如果您直接在 Home Assistant 中编辑文件，请参阅以下章节：[验证配置](/home-assistant/docs/configuration/#validating-the-configuration)

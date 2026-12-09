@@ -7,7 +7,7 @@ related_actions:
   - homeassistant.reload_all
 ---
 
-使用此动作重新加载您的 [RESTful 命令](/integrations/rest_command/)，无需重启 Home Assistant。在修改 YAML 配置中的 `rest_command` 部分后运行它，以便更改立即生效。
+使用此动作重新加载您的 [RESTful 命令](/home-assistant/integrations/rest_command/)，无需重启 Home Assistant。在修改 YAML 配置中的 `rest_command` 部分后运行它，以便更改立即生效。
 
 {% include actions/ui_header.md %}
 
@@ -45,7 +45,7 @@ action: |
 
 - 每个 RESTful 命令都是一个独立的动作，例如 `rest_command.my_request`。重新加载会移除您从配置中删除的命令的动作，并添加您新增的命令的动作。
 - 如果您的 YAML 配置无法加载，则不会重新加载任何内容，您当前的 RESTful 命令将继续正常工作。请查看日志以了解出了什么问题。
-- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
+- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

@@ -20,7 +20,7 @@ related_functions:
 当您想处理一组实体集合时，这非常有用。例如，您可能有一个温度 {% term sensors %} 组，并想计算平均值、查找最高读数，或统计有多少个高于阈值。结果包含完整的状态对象，因此您可以访问每个对象上的 `.state`、`.entity_id`、`.attributes` 和 `.last_changed`。
 
 {% tip %}
-[组辅助元素](/integrations/group/) 可以组合实体并公开聚合值（计数、总和、最小值、最大值、平均值），而无需任何模板。当您需要在模板中处理各个实体时，请使用 `expand()`。
+[组辅助元素](/home-assistant/integrations/group/) 可以组合实体并公开聚合值（计数、总和、最小值、最大值、平均值），而无需任何模板。当您需要在模板中处理各个实体时，请使用 `expand()`。
 {% endtip %}
 
 {% include template_functions/usage.md %}
@@ -71,7 +71,7 @@ args:
 - 返回完整的状态对象，而不是实体 ID。添加 `| map(attribute="entity_id")` 以获取 ID。
 - 不存在的实体会被静默地从结果中丢弃。
 - 结果已去除重复项，但未排序。要按实体 ID 排序，请添加 `| sort(attribute="entity_id")`。
-- 组本身不属于结果的一部分，只有其成员属于结果。这也适用于您使用 [组](/integrations/group/) 集成创建的组，例如灯组。
+- 组本身不属于结果的一部分，只有其成员属于结果。这也适用于您使用 [组](/home-assistant/integrations/group/) 集成创建的组，例如灯组。
 - 一个地理位置区域会展开为该区域中的人员。
 - 嵌套组会递归展开，因此最终会得到每一个单独的实体。
 
@@ -95,7 +95,7 @@ output: "5"
 
 ### 计算一个组的平均温度
 
-将 `expand` 与 [`average`](/template-functions/average/) 结合使用，以获取一组传感器的平均温度。
+将 `expand` 与 [`average`](/home-assistant/template-functions/average/) 结合使用，以获取一组传感器的平均温度。
 
 {% example %}
 template: |

@@ -22,7 +22,7 @@ Home Assistant 社区精选第 11 期！我们的社区里出现了一些有趣�
 <div style="margin:0 auto; text-align:center">
     <a href="https://community.home-assistant.io/t/send-camera-snapshot-notification-on-motion/254565" target="_blank">
         <img
-            src='/images/blog/2021-03-05-community-highlights/blueprint.jpeg'
+            src='/home-assistant/images/blog/2021-03-05-community-highlights/blueprint.jpeg'
             alt="How this blueprint works"
             style='border: 0;box-shadow: none;width:70%;'
         />
@@ -36,7 +36,7 @@ Home Assistant 社区精选第 11 期！我们的社区里出现了一些有趣�
 <div style="margin:0 auto; text-align:center">
     <a href="https://www.martinvdm.nl/2020/08/03/solar-weather-station-in-birdhouse/" target="_blank">
         <img
-            src='/images/blog/2021-03-05-community-highlights/birdhouse.png'
+            src='/home-assistant/images/blog/2021-03-05-community-highlights/birdhouse.png'
             alt="What the birdhouse will eventually look like"
             style='border: 0;box-shadow: none;width: 70%;'
         />
@@ -50,7 +50,7 @@ Home Assistant 社区精选第 11 期！我们的社区里出现了一些有趣�
 <div style="margin:0 auto; text-align:center">
     <a href="https://www.reddit.com/r/homeassistant/comments/lt40gb/made_my_own_outdoor_pathway_lights_with_esphome/" target="_blank">
         <img
-            src='/images/blog/2021-03-05-community-highlights/garden.png'
+            src='/home-assistant/images/blog/2021-03-05-community-highlights/garden.png'
             alt="Example of the garden pathway light"
             style='border: 0;box-shadow: none;width: 70%;'
         />
@@ -66,7 +66,7 @@ Home Assistant 社区精选第 11 期！我们的社区里出现了一些有趣�
 <div style="margin:0 auto; text-align:center">
     <a href="https://karlquinsland.com/2021/02/poe-powered-stack-light/" target="_blank">
         <img
-            src='/images/blog/2021-03-05-community-highlights/stacklight.png'
+            src='/home-assistant/images/blog/2021-03-05-community-highlights/stacklight.png'
             alt="The PoE stack light in operation"
             style='border: 0;box-shadow: none;width: 70%;'
         />
@@ -77,7 +77,7 @@ Home Assistant 社区精选第 11 期！我们的社区里出现了一些有趣�
 
 你有没有见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

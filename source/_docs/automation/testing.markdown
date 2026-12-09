@@ -7,7 +7,7 @@ description: "如何测试自动化的触发器、条件和动作，以及如何
 
 最有用的工具是**追踪（trace）**。每次自动化运行时，Home Assistant 都会记录一个逐步的时间线：什么触发了它、检查了哪些条件、每个动作做了什么。你还可以直接在编辑器中测试自动化的部分内容，而无需等待真实的触发器。
 
-如果你已经知道症状，例如自动化没有触发，请参阅[自动化故障排除](/docs/automation/troubleshooting/)。
+如果你已经知道症状，例如自动化没有触发，请参阅[自动化故障排除](/home-assistant/docs/automation/troubleshooting/)。
 
 ## 测试你的自动化
 
@@ -54,7 +54,7 @@ description: "如何测试自动化的触发器、条件和动作，以及如何
 要测试自动化的完整{% term actions %}（动作）序列，你可以一次性手动运行所有动作。这会跳过自动化的{% term triggers %}（触发器）和{% term conditions %}（条件）。
 
 {% note %}
-动作在没有触发器数据的情况下运行，因此没有[触发器 ID](/docs/automation/trigger/#trigger-id)。如果某个动作依赖于哪个触发器启动了自动化，例如**Choose**块中的**Triggered by**条件，或使用 `trigger` 数据的模板，请改为[使用模拟触发器运行自动化](#using-a-simulated-trigger-to-test-an-automation)。
+动作在没有触发器数据的情况下运行，因此没有[触发器 ID](/home-assistant/docs/automation/trigger/#trigger-id)。如果某个动作依赖于哪个触发器启动了自动化，例如**Choose**块中的**Triggered by**条件，或使用 `trigger` 数据的模板，请改为[使用模拟触发器运行自动化](#using-a-simulated-trigger-to-test-an-automation)。
 {% endnote %}
 
 1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
@@ -69,7 +69,7 @@ description: "如何测试自动化的触发器、条件和动作，以及如何
 要一起测试条件和动作，而无需等待真实的触发器，你可以从**动作**工具触发自动化。
 
 {% note %}
-自动化在没有触发器数据的情况下运行，因此没有[触发器 ID](/docs/automation/trigger/#trigger-id)。**Triggered by**条件永远不会满足，使用 `trigger` 数据的模板也没有可读取的内容。如果你的条件或动作依赖于触发器，请改为[使用模拟触发器运行自动化](#using-a-simulated-trigger-to-test-an-automation)。
+自动化在没有触发器数据的情况下运行，因此没有[触发器 ID](/home-assistant/docs/automation/trigger/#trigger-id)。**Triggered by**条件永远不会满足，使用 `trigger` 数据的模板也没有可读取的内容。如果你的条件或动作依赖于触发器，请改为[使用模拟触发器运行自动化](#using-a-simulated-trigger-to-test-an-automation)。
 {% endnote %}
 
 1. 前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}。
@@ -82,7 +82,7 @@ description: "如何测试自动化的触发器、条件和动作，以及如何
 
 ### 使用模拟触发器测试自动化
 
-要测试其条件或动作依赖于哪个触发器启动它的自动化，请使用模拟触发器运行它。你可以通过模拟状态更改或事件来引发触发器所响应的变化。然后自动化会从头开始运行，并带有真实的触发器数据，包括[触发器 ID](/docs/automation/trigger/#trigger-id)。
+要测试其条件或动作依赖于哪个触发器启动它的自动化，请使用模拟触发器运行它。你可以通过模拟状态更改或事件来引发触发器所响应的变化。然后自动化会从头开始运行，并带有真实的触发器数据，包括[触发器 ID](/home-assistant/docs/automation/trigger/#trigger-id)。
 
 这适用于响应状态更改或事件的触发器，例如**状态已更改**、**数值状态越过阈值**和**收到手动事件**触发器。对于其他触发器，例如时间或 MQTT 触发器，请改为引发触发器所响应的真实事件，例如发布 MQTT 消息。
 
@@ -103,12 +103,12 @@ description: "如何测试自动化的触发器、条件和动作，以及如何
        - 对于**状态已更改**触发器，将**状态**从其**From**值设置为其**To**值。如果实体已经处于**To**状态，请先将其设置为另一个状态。再次设置相同的状态不算状态更改，因此触发器不会响应。
        - 对于**数值状态越过阈值**触发器，在**状态**中设置一个越过其**Above**或**Below**阈值的值。如果该值已经越过阈值，请先设置另一侧的值。
        - 对于基于属性的触发器，请在**状态属性（YAML，可选）**下更改该属性。
-     - 有关详细信息，请参阅[设置实体的状态](/docs/tools/dev-tools/#setting-the-state-of-an-entity)。
+     - 有关详细信息，请参阅[设置实体的状态](/home-assistant/docs/tools/dev-tools/#setting-the-state-of-an-entity)。
      - 在此处更改状态不会更改设备。它只更改 Home Assistant 显示的状态，以便触发器响应。测试后，在设备再次报告其状态之前，显示的状态可能是错误的。
      - 结果：每个具有响应该状态更改的触发器的自动化都会启动，并带有模拟更改的触发器数据。自动化的动作会真实运行。
    - 要模拟事件，请前往 {% my tools_events title="**Settings** > **Tools** > **Events**" %}。
-     - 如果你不知道事件数据的样子，请先[监听真实事件](/docs/tools/dev-tools/#listening-to-events)以查看它。
-     - 输入与你的自动化触发器中相同的**事件类型**和**事件数据（YAML，可选）**，然后选择**触发事件**。有关详细信息，请参阅[触发事件](/docs/tools/dev-tools/#firing-an-event)。
+     - 如果你不知道事件数据的样子，请先[监听真实事件](/home-assistant/docs/tools/dev-tools/#listening-to-events)以查看它。
+     - 输入与你的自动化触发器中相同的**事件类型**和**事件数据（YAML，可选）**，然后选择**触发事件**。有关详细信息，请参阅[触发事件](/home-assistant/docs/tools/dev-tools/#firing-an-event)。
      - 结果：每个具有响应该事件的触发器的自动化都会启动，并带有模拟事件的触发器数据。自动化的动作会真实运行。
 2. 要查看自动化做了什么，请打开其[追踪](#traces)。
 
@@ -231,7 +231,7 @@ Home Assistant 会保留每个自动化的最后 5 条追踪。某些触发器�
 
 ### 为什么你想要的追踪不见了
 
-如果你找不到某次运行的追踪，很可能是被更新的运行取代了。每次运行都会占用一条存储的追踪，包括立即停止的运行。例如，当条件未满足时，或当自动化已经在**Single**[模式](/docs/automation/modes/)下运行时，运行会立即停止。如果自动化频繁启动，这些短暂的运行可能会挤掉你想查看的追踪。要保留更多追踪，请参阅[更改存储的追踪数量](#changing-the-number-of-stored-traces)。
+如果你找不到某次运行的追踪，很可能是被更新的运行取代了。每次运行都会占用一条存储的追踪，包括立即停止的运行。例如，当条件未满足时，或当自动化已经在**Single**[模式](/home-assistant/docs/automation/modes/)下运行时，运行会立即停止。如果自动化频繁启动，这些短暂的运行可能会挤掉你想查看的追踪。要保留更多追踪，请参阅[更改存储的追踪数量](#changing-the-number-of-stored-traces)。
 
 在 Home Assistant 意外停止后，或者如果 YAML 中的自动化没有 `id`，追踪也可能丢失。有关详细信息，请参阅[重启后的追踪](#traces-after-a-restart)和[以 YAML 创建的自动化的追踪](#traces-of-automations-created-in-yaml)。
 
@@ -257,8 +257,8 @@ Home Assistant 重启时追踪会被保留。Home Assistant 在停止时保存�
 
 ### 以 YAML 创建的自动化的追踪
 
-以 YAML 创建的自动化必须具有 [`id`](/docs/automation/yaml/#migrating-your-yaml-automations-to-automationsyaml)，其追踪才可用。
+以 YAML 创建的自动化必须具有 [`id`](/home-assistant/docs/automation/yaml/#migrating-your-yaml-automations-to-automationsyaml)，其追踪才可用。
 
 ## 测试模板
 
-如果你的自动化使用了[模板](/docs/templating/)，请在将其用于自动化之前先在模板编辑器中测试。模板编辑器没有 `trigger` 变量，因此你需要自己定义模板所使用的值。有关步骤，请参阅[测试模板](/docs/tools/dev-tools/#testing-a-template)。
+如果你的自动化使用了[模板](/home-assistant/docs/templating/)，请在将其用于自动化之前先在模板编辑器中测试。模板编辑器没有 `trigger` 变量，因此你需要自己定义模板所使用的值。有关步骤，请参阅[测试模板](/home-assistant/docs/tools/dev-tools/#testing-a-template)。

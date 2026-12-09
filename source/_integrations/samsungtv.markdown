@@ -79,7 +79,7 @@ automation:
           mac: aa:bb:cc:dd:ee:ff
 ```
 
-可以配置任何其他用于给设备通电的[动作](/docs/automation/action/)。
+可以配置任何其他用于给设备通电的[动作](/home-assistant/docs/automation/action/)。
 
 ### 用法
 

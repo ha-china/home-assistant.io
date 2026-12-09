@@ -18,7 +18,7 @@ related_actions:
 只有拥有管理员权限的用户才能运行此动作。
 
 {% note %}
-历史记录从 recorder 数据库中检索，并受您的 recorder 保留期限限制（[`purge_keep_days`](/integrations/recorder/#purge_keep_days)，默认为 10 天）。
+历史记录从 recorder 数据库中检索，并受您的 recorder 保留期限限制（[`purge_keep_days`](/home-assistant/integrations/recorder/#purge_keep_days)，默认为 10 天）。
 {% endnote %}
 
 {% include actions/ui_header.md %}
@@ -121,7 +121,7 @@ history:
 - 限制与截断：每个实体的上限为 1,000 条记录。为防止自动化在部分数据上静默运行，如果数据库查询超过 1,000 条已记录更改，此动作默认会引发错误。当设置 `allow_truncation: true` 时，结果会在限制处被截断，这可能仅覆盖请求时间窗口的较早部分，并且在合并重复状态后导致少于 1,000 个片段。
 - 强制更新：使用 [`force_update`](https://contributors.home-assistant.io/core/entities/state-updates/#force-update) 的实体在每次更新时都会记录一行，即使其状态没有变化。它们会比其返回的历史记录所显示的更早达到限制，这可能导致返回的片段远少于 1,000 个。
 - 属性：仅返回状态值；不包含状态属性。
-- 统计数据与状态历史：要检索周期性聚合的统计数据（例如最小值、最大值、平均值或总和）而不是原始状态转换，请改用 [`recorder.get_statistics`](/actions/recorder.get_statistics/) 动作。
+- 统计数据与状态历史：要检索周期性聚合的统计数据（例如最小值、最大值、平均值或总和）而不是原始状态转换，请改用 [`recorder.get_statistics`](/home-assistant/actions/recorder.get_statistics/) 动作。
 
 {% include actions/stuck.md %}
 

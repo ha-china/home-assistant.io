@@ -48,7 +48,7 @@ action: |
 ## 了解更多
 
 - 数值会按您为输入数字配置的 `step` 递减，且永远不会低于配置的 `min`。
-- 如果输入数字具有设备类别（device class）且其状态以其他单位显示，则数值会按辅助元素自身单位的 `step` 变化。更多信息，请参见[单位转换](/integrations/input_number/#unit-conversion)。
+- 如果输入数字具有设备类别（device class）且其状态以其他单位显示，则数值会按辅助元素自身单位的 `step` 变化。更多信息，请参见[单位转换](/home-assistant/integrations/input_number/#unit-conversion)。
 
 {% include actions/try_it.md %}
 

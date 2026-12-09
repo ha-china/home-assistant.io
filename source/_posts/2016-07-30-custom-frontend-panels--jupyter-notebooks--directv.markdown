@@ -24,7 +24,7 @@ Home Assistant 从一开始就始终专注于打造出色的开发者体验，�
 
 我要特别感谢 [@fabianhjr]。他已开始为 Home Assistant 核心添加[类型][typing]标注（[PEP484]）。这将帮助我们在发布之前发现问题。
 
-<img src='/images/supported_brands/russound.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/jupyter.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='https://brands.home-assistant.io/directv/icon.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
+<img src='/home-assistant/images/supported_brands/russound.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/jupyter.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='https://brands.home-assistant.io/directv/icon.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
 - 前端：支持 [iFrame 面板][iframe_panel]，可将其他网站添加到侧边栏（[@balloob]）
 - 允许组件注册[自定义前端面板][custom-panels]（[@balloob]）

@@ -14,7 +14,7 @@ Home Assistant 支持以下设备类型：
 
 ### 自定义效果
 
-自定义效果只能通过 YAML 配置进行设置。要启用效果，可以使用 [light.turn_on](/actions/light.turn_on/) 动作。
+自定义效果只能通过 YAML 配置进行设置。要启用效果，可以使用 [light.turn_on](/home-assistant/actions/light.turn_on/) 动作。
 
 可用的过渡类型有 `RGBTransition`、`HSVTransition`、`TemperatureTransition`、`SleepTransition`。
 

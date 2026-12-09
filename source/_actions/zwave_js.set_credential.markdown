@@ -9,12 +9,12 @@ related_actions:
   - zwave_js.delete_credential
 ---
 
-使用此操作为 Z-Wave 门锁上的现有用户添加或更新凭据，例如 PIN 码或密码。用户必须已经存在，因此如果需要创建用户，请先调用[设置用户](/actions/zwave_js.set_user/)操作。
+使用此操作为 Z-Wave 门锁上的现有用户添加或更新凭据，例如 PIN 码或密码。用户必须已经存在，因此如果需要创建用户，请先调用[设置用户](/home-assistant/actions/zwave_js.set_user/)操作。
 
 如果省略凭据槽位，集成会为该凭据类型分配第一个可用的槽位。该操作会在响应变量中返回分配的凭据槽位和用户索引。
 
 {% note %}
-只有 `pin_code` 和 `password` 类型的凭据可以通过此操作添加或修改。其他凭据类型（如 RFID、NFC 或生物识别）可能会出现在[获取用户](/actions/zwave_js.get_users/)和[获取凭据能力](/actions/zwave_js.get_credential_capabilities/)操作的响应中，但必须直接在设备上注册。
+只有 `pin_code` 和 `password` 类型的凭据可以通过此操作添加或修改。其他凭据类型（如 RFID、NFC 或生物识别）可能会出现在[获取用户](/home-assistant/actions/zwave_js.get_users/)和[获取凭据能力](/home-assistant/actions/zwave_js.get_credential_capabilities/)操作的响应中，但必须直接在设备上注册。
 {% endnote %}
 
 {% include actions/ui_header.md %}
@@ -101,8 +101,8 @@ lock.front_door:
 
 ## 注意事项
 
-- 用户必须已经存在。请先使用[设置用户](/actions/zwave_js.set_user/)操作创建用户。
-- 可接受的凭据长度范围由[获取凭据能力](/actions/zwave_js.get_credential_capabilities/)操作报告。
+- 用户必须已经存在。请先使用[设置用户](/home-assistant/actions/zwave_js.set_user/)操作创建用户。
+- 可接受的凭据长度范围由[获取凭据能力](/home-assistant/actions/zwave_js.get_credential_capabilities/)操作报告。
 
 {% include actions/try_it.md %}
 

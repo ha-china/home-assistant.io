@@ -8,21 +8,21 @@ author_twitter: balloob
 categories: Public-Service-Announcement
 og_image: /images/blog/2019-12-sonos-shutting-down-snips/social.png
 ---
-又到了一年中的这个时候。外面寒冷，屋里温馨，我们与朋友和家人共度时光，也是大公司放弃本地可访问技术的时候（[2015](/blog/2015/12/12/philips-hue-blocks-3rd-party-bulbs/)、[2018](/blog/2018/12/17/logitech-harmony-removes-local-api/)）。
+又到了一年中的这个时候。外面寒冷，屋里温馨，我们与朋友和家人共度时光，也是大公司放弃本地可访问技术的时候（[2015](/home-assistant/blog/2015/12/12/philips-hue-blocks-3rd-party-bulbs/)、[2018](/home-assistant/blog/2018/12/17/logitech-harmony-removes-local-api/)）。
 
 2019 年 11 月 20 日，Sonos [宣布](https://investors.sonos.com/news-and-events/investor-news/latest-news/2019/Sonos-Announces-Acquisition-of-Snips/default.aspx)已于当月早些时候收购了 Snips。Snips 曾是许多人在家中实现本地语音控制的热门选择。
 
 在收购的同一月份，Snips 宣布将关闭面向用户的控制台。该控制台允许用户使用自定义句子和意图来训练他们的系统。关闭之后，用户将无法再对本地 Snips 系统进行任何更改。
 
 <p class='img'>
-  <img src='/images/blog/2019-12-sonos-shutting-down-snips/snips-post-1.png' alt='Screenshot of the post to announce shutting it down.'>
+  <img src='/home-assistant/images/blog/2019-12-sonos-shutting-down-snips/snips-post-1.png' alt='Screenshot of the post to announce shutting it down.'>
   <a href="https://forum.snips.ai/t/important-message-regarding-the-snips-console/4145">Snips 论坛上的公告</a>。
 </p>
 
 更糟糕的是，他们似乎并不是完全关闭控制台，只是关闭了公开访问。他们本可以继续支持用户，却主动决定不这样做。他们似乎不想让我们知道这一点，因为他们已经编辑了论坛上的公告。
 
 <p class='img'>
-  <img src='/images/blog/2019-12-sonos-shutting-down-snips/post-history-screenshot.png' alt='Edit history shows they removed the word public access.'>
+  <img src='/home-assistant/images/blog/2019-12-sonos-shutting-down-snips/post-history-screenshot.png' alt='Edit history shows they removed the word public access.'>
   公告的编辑历史显示，他们删除了"public access to"（公开访问）这几个词。
 </p>
 

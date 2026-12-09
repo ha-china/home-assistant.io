@@ -52,7 +52,7 @@ Subaru 已部署了三代功能各异的远程信息处理系统。请使用下�
 
 \* 第 1 代里程表每 500 英里才更新一次。<br>
 
-EV 传感器（EV 电池电量、EV 续航里程、EV 充满电所需时间）仅存在于 PHEV 车辆上。建议胎压传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，在较旧的第 2 代车辆上，如果车辆未在 `vehicle_health` 中上报胎压建议，则可能显示 `unknown`。车辆状态传感器报告 `ignition_off`、`ignition_acc`（附件电源）、`ignition_on` 或 `engine_on_remote_start` 之一；如果您的车辆报告的值不在此列表中，请提交错误报告并附上集成的诊断下载文件。
+EV 传感器（EV 电池电量、EV 续航里程、EV 充满电所需时间）仅存在于 PHEV 车辆上。建议胎压传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，在较旧的第 2 代车辆上，如果车辆未在 `vehicle_health` 中上报胎压建议，则可能显示 `unknown`。车辆状态传感器报告 `ignition_off`、`ignition_acc`（附件电源）、`ignition_on` 或 `engine_on_remote_start` 之一；如果您的车辆报告的值不在此列表中，请提交错误报告并附上集成的诊断下载文件。
 
 ## 二进制传感器
 

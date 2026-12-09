@@ -18,7 +18,7 @@ ha_domain: lutron_caseta
 - RadioRA 3 All-in-One Processor (RR-PROC3)
 - Athena Processor (REP-QP-2L)
 
-对于 RadioRA 2 和 HomeWorks QS 产品线，请参阅 [Lutron 集成](/integrations/lutron/)。
+对于 RadioRA 2 和 HomeWorks QS 产品线，请参阅 [Lutron 集成](/home-assistant/integrations/lutron/)。
 
 目前支持的设备包括：
 
@@ -29,8 +29,8 @@ ha_domain: lutron_caseta
 - Lutron 智能[风扇](#fan)速度控制
 - Lutron 占用/空闲[传感器](#sensor)
 - Pico 遥控器和键盘按钮，作为[事件](#event)
-- Pico 遥控器，作为[设备触发器](/integrations/device_automation/)
-- 窗帘遥控器，作为[设备触发器](/integrations/device_automation/)
+- Pico 遥控器，作为[设备触发器](/home-assistant/integrations/device_automation/)
+- 窗帘遥控器，作为[设备触发器](/home-assistant/integrations/device_automation/)
 
 配置完成后，Lutron Caséta 集成会自动发现在 Lutron Smart Bridge 中设置的当前受支持设备。在 Lutron 移动应用中分配的名称将用于构成 Home Assistant 中使用的 `entity_id`。例如，在名为 'Bedroom' 的房间中名为 'Lamp' 的调光器，在 Home Assistant 中将变为 `light.bedroom_lamp`。
 
@@ -88,7 +88,7 @@ lutron_caseta:
 
 设置完成后，窗帘将使用基于 Lutron 移动应用中所用名称的 `entity_id` 出现在 Home Assistant 中。例如，名为 'Living Room Window' 的窗帘将在 Home Assistant 中显示为 `cover.living_room_window`。
 
-有关在 Home Assistant 中使用窗帘的更多信息，请参阅[窗帘集成](/integrations/cover/)。
+有关在 Home Assistant 中使用窗帘的更多信息，请参阅[窗帘集成](/home-assistant/integrations/cover/)。
 
 可用动作：`cover.open_cover`、`cover.close_cover`、`cover.stop_cover` 和 `cover.set_cover_position`。窗帘的 `position` 范围从 `0`（完全关闭）到 `100`（完全打开）。
 
@@ -100,7 +100,7 @@ lutron_caseta:
 
 对于不可调光的灯或开关负载，请参阅本页的开关部分。
 
-有关在 Home Assistant 中使用灯的更多信息，请参阅[灯集成](/integrations/light/)。
+有关在 Home Assistant 中使用灯的更多信息，请参阅[灯集成](/home-assistant/integrations/light/)。
 
 ## 场景（Scene）
 
@@ -108,7 +108,7 @@ Lutron Caséta 场景平台允许您控制在 Lutron 移动应用中创建的 Sm
 
 设置完成后，场景将使用基于 Lutron 移动应用中所用名称的 `entity_id` 出现在 Home Assistant 中。例如，名为 'Entertain' 的场景将在 Home Assistant 中显示为 `scene.entertain`。
 
-有关在 Home Assistant 中使用场景的更多信息，请参阅[场景集成](/integrations/scene/)。
+有关在 Home Assistant 中使用场景的更多信息，请参阅[场景集成](/home-assistant/integrations/scene/)。
 
 RA3、QSX 和 Athena 型号不直接支持场景，但可以使用按钮平台（见下文）来激活这些系统中的场景。
 
@@ -118,13 +118,13 @@ RA3、QSX 和 Athena 型号不直接支持场景，但可以使用按钮平台�
 
 对于包括墙面和插电式调光器在内的可调光灯，请参阅本页的灯部分。
 
-有关在 Home Assistant 中使用开关的更多信息，请参阅[开关集成](/integrations/switch/)。
+有关在 Home Assistant 中使用开关的更多信息，请参阅[开关集成](/home-assistant/integrations/switch/)。
 
 ## 风扇（Fan）
 
 设置完成后，风扇将使用基于 Lutron 移动应用中所用名称的 `entity_id` 出现在 Home Assistant 中。例如，名为 'Master Bedroom Ceiling Fan' 的灯开关将在 Home Assistant 中显示为 `fan.master_bedroom_ceiling_fan`。
 
-有关在 Home Assistant 中使用风扇的更多信息，请参阅[风扇集成](/integrations/fan/)。
+有关在 Home Assistant 中使用风扇的更多信息，请参阅[风扇集成](/home-assistant/integrations/fan/)。
 
 对于受支持的网桥，将在智能网桥下创建一个名为 Smart Away 的开关实体。此开关用于开启/关闭 Smart Away 功能。
 
@@ -140,7 +140,7 @@ Lutron Caséta 占用传感器支持 4 种不同的超时设置和 3 种不同�
 
 由于 Lutron Caséta 设备会自动向 Home Assistant 报告状态（而不是依赖轮询），因此占用状态的更新几乎是即时发生的。
 
-有关在 Home Assistant 中使用二进制传感器（binary sensor）的更多信息，请参阅[二进制传感器集成](/integrations/binary_sensor/)
+有关在 Home Assistant 中使用二进制传感器（binary sensor）的更多信息，请参阅[二进制传感器集成](/home-assistant/integrations/binary_sensor/)
 
 ## 按钮（Button）
 
@@ -149,7 +149,7 @@ Radio RA3、HomeWorks QSX 和 Athena 系统可以使用这些按钮实体来激�
 
 这些按钮实体让 Home Assistant 能够按下 Lutron 按钮。当有人按下物理按钮时它们不会发生变化，因此无法用于通过按钮按下触发自动化。为此请使用下方的事件实体。
 
-有关在 Home Assistant 中使用按钮的更多信息，请参阅[按钮集成](/integrations/button/)。
+有关在 Home Assistant 中使用按钮的更多信息，请参阅[按钮集成](/home-assistant/integrations/button/)。
 
 ## 事件（Event）
 
@@ -162,7 +162,7 @@ Radio RA3、HomeWorks QSX 和 Athena 系统可以使用这些按钮实体来激�
 
 多次点按和长按操作不作为事件类型提供。对于这些操作，请使用下一节中描述的设备触发器。
 
-有关在 Home Assistant 中使用事件的更多信息，请参阅[事件集成](/integrations/event/)。
+有关在 Home Assistant 中使用事件的更多信息，请参阅[事件集成](/home-assistant/integrations/event/)。
 
 ## 键盘和遥控器
 

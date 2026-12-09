@@ -9,7 +9,7 @@ related_actions:
 
 使用此动作设置 Home Assistant 默认使用的主题，可用于浅色模式，也可选择性地用于深色模式。一个常见用途是自动切换主题，例如晚上使用较暗的外观，白天使用较亮的外观。
 
-在此处设置的主题会被保存，并在 Home Assistant 重启后恢复。如果有人在他们的[用户资料](/integrations/frontend/#applying-themes)中手动选择了主题，则该选择会覆盖此动作对该用户的效果。
+在此处设置的主题会被保存，并在 Home Assistant 重启后恢复。如果有人在他们的[用户资料](/home-assistant/integrations/frontend/#applying-themes)中手动选择了主题，则该选择会覆盖此动作对该用户的效果。
 
 {% include actions/ui_header.md %}
 
@@ -66,9 +66,9 @@ name_dark:
 
 ## 了解更多
 
-- 主题必须先安装并启用，然后才能设置。参见[定义主题](/integrations/frontend/#defining-themes)。
+- 主题必须先安装并启用，然后才能设置。参见[定义主题](/home-assistant/integrations/frontend/#defining-themes)。
 - 只有管理员才能运行此动作。
-- 某人在自己的[用户资料](/integrations/frontend/#applying-themes)中选择的主题会覆盖此动作对该用户的效果，并应用于其所有设备。
+- 某人在自己的[用户资料](/home-assistant/integrations/frontend/#applying-themes)中选择的主题会覆盖此动作对该用户的效果，并应用于其所有设备。
 
 {% include actions/try_it.md %}
 

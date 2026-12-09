@@ -52,7 +52,7 @@ ABRP 支持 Tesla、Rivian、Hyundai、Kia、BMW、Audi、Mercedes-Benz、Ford�
 
 - 一个 [A Better Routeplanner](https://abetterrouteplanner.com/) 账户。
 - 您的 ABRP 车库中至少有一辆车。
-- [Home Assistant Link](/integrations/cloud/) 集成已加载。它包含在 `default_config:` 中，而该配置默认启用。如果您从 {% term "configuration.yaml" %} 中移除了 `default_config:`，请改为添加 `cloud:`。
+- [Home Assistant Link](/home-assistant/integrations/cloud/) 集成已加载。它包含在 `default_config:` 中，而该配置默认启用。如果您从 {% term "configuration.yaml" %} 中移除了 `default_config:`，请改为添加 `cloud:`。
 
 {% include integrations/config_flow.md %}
 
@@ -87,8 +87,8 @@ ABRP 支持 Tesla、Rivian、Hyundai、Kia、BMW、Audi、Mercedes-Benz、Ford�
 - **电压**：电池组电压。
 - **电流**：电池组电流。
 - **电池温度**：电池组温度。
-- **最低电池温度**：电池电芯的最低温度。此传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
-- **最高电池温度**：电池电芯的最高温度。此传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **最低电池温度**：电池电芯的最低温度。此传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **最高电池温度**：电池电芯的最高温度。此传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **车内温度**：车辆内部温度。
 - **外部温度**：车外空气温度。
 - **驾驶状态**：车辆所处的挡位。可能的状态包括：
@@ -245,7 +245,7 @@ automation: |
 
 ### 车辆控制
 
-此集成不控制您的车辆。它可以向 ABRP 发送遥测数据，但不能向车辆发送命令。要向您的车辆发送命令，请使用您车辆的制造商集成，例如 [Tesla Fleet](/integrations/tesla_fleet/)、[Volvo](/integrations/volvo/)、[Renault](/integrations/renault/)、[Nissan Leaf](/integrations/nissan_leaf/) 或 [Subaru](/integrations/subaru/)。可用命令（例如充电、气候控制或上锁）取决于制造商集成和您的车辆。
+此集成不控制您的车辆。它可以向 ABRP 发送遥测数据，但不能向车辆发送命令。要向您的车辆发送命令，请使用您车辆的制造商集成，例如 [Tesla Fleet](/home-assistant/integrations/tesla_fleet/)、[Volvo](/home-assistant/integrations/volvo/)、[Renault](/home-assistant/integrations/renault/)、[Nissan Leaf](/home-assistant/integrations/nissan_leaf/) 或 [Subaru](/home-assistant/integrations/subaru/)。可用命令（例如充电、气候控制或上锁）取决于制造商集成和您的车辆。
 
 ### 遥测可用性
 
@@ -290,7 +290,7 @@ automation: |
 
 ### 设置因有关 default_config 的消息而停止
 
-如果设置停止并要求您在启用 `default_config` 的情况下运行 Home Assistant，则表示 [Home Assistant Link](/integrations/cloud/) 集成未加载。将 `default_config:` 或 `cloud:` 添加到您的 {% term "configuration.yaml" %}，重启 Home Assistant，然后再次添加该集成。
+如果设置停止并要求您在启用 `default_config` 的情况下运行 Home Assistant，则表示 [Home Assistant Link](/home-assistant/integrations/cloud/) 集成未加载。将 `default_config:` 或 `cloud:` 添加到您的 {% term "configuration.yaml" %}，重启 Home Assistant，然后再次添加该集成。
 
 ### 传感器状态似乎过时
 
@@ -302,7 +302,7 @@ Home Assistant 显示的数据与 A Better Routeplanner 应用和网站相同，
 
 当集成无法再与 ABRP 进行身份验证时，实体会变为不可用。要解决此问题，请按照[身份验证错误](#authentication-errors)中的步骤操作。如果 Home Assistant 启动时无法访问 ABRP，实体将保持不可用，直到集成连接成功。它会自动重试。在普通连接中断期间，实体会在集成重新连接时保留其最新值。
 
-如果问题仍然存在，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重现该问题，并在问题报告中包含日志。
+如果问题仍然存在，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重现该问题，并在问题报告中包含日志。
 
 ## 社区说明
 

@@ -38,14 +38,14 @@ trigger: |
 - `trigger.from_version`：Home Assistant 之前运行的版本。
 - `trigger.to_version`：Home Assistant 现在运行的版本。
 
-关于所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
+关于所有触发器都包含的数据，请参阅[模板中的触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)。
 
 ## 了解更多
 
 - 该触发器在 Home Assistant 完成启动后触发，每次版本变更仅触发一次。
 - 降级（例如，在恢复较旧的备份之后）也算作版本变更。
 - 自动化必须在 Home Assistant 启动时处于开启状态。如果你在之后才创建或开启自动化，触发器要到下一次更新时才会触发。
-- 要在 Home Assistant 每次启动时（而不仅仅是在更新后）运行自动化，请使用带有 **Start** 的 [Home Assistant](/triggers/homeassistant/) 触发器。
+- 要在 Home Assistant 每次启动时（而不仅仅是在更新后）运行自动化，请使用带有 **Start** 的 [Home Assistant](/home-assistant/triggers/homeassistant/) 触发器。
 
 {% include triggers/try_it.md %}
 

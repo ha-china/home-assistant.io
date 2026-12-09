@@ -19,21 +19,21 @@ description: "解析自动化由哪些部分组成。"
 
 ### 触发器部分
 
-[触发器](/docs/automation/trigger/)属于自动化的第一部分。当触发器部分被验证通过时，自动化就会启动。
+[触发器](/home-assistant/docs/automation/trigger/)属于自动化的第一部分。当触发器部分被验证通过时，自动化就会启动。
 
 ### 条件部分
 
-自动化的第二部分是[条件](/docs/automation/condition/)。如果条件被验证通过，动作部分就会执行。在上面这个自动化示例中，只有在太阳已经落山的情况下，客厅的灯才会打开。如果 Paulus 在日落之前回到家，那么之后太阳落山时什么也不会发生。关于原因以及如何同时覆盖这两种情况，请参阅[自动化如何响应变化](/docs/automation/how-automations-react-to-changes/#when-two-things-must-both-be-true)。
+自动化的第二部分是[条件](/home-assistant/docs/automation/condition/)。如果条件被验证通过，动作部分就会执行。在上面这个自动化示例中，只有在太阳已经落山的情况下，客厅的灯才会打开。如果 Paulus 在日落之前回到家，那么之后太阳落山时什么也不会发生。关于原因以及如何同时覆盖这两种情况，请参阅[自动化如何响应变化](/home-assistant/docs/automation/how-automations-react-to-changes/#when-two-things-must-both-be-true)。
 
 ### 动作部分
 
-自动化的最后一部分是[动作](/docs/automation/action/)。只有当触发器和条件部分都满足时，动作部分才会执行。动作的一些示例包括：打开一盏灯、设置恒温器的温度或激活一个场景。
+自动化的最后一部分是[动作](/home-assistant/docs/automation/action/)。只有当触发器和条件部分都满足时，动作部分才会执行。动作的一些示例包括：打开一盏灯、设置恒温器的温度或激活一个场景。
 
 ## 创建自动化
 
 既然你已经初步了解了可以实现的功能，现在是时候动手创建你的第一个自动化了。
 
-默认情况下，可以使用可视化编辑器（可用的[自动化编辑器](/docs/automation/editor/)之一）来创建自动化。你可以按照以下步骤在 UI 的可视化编辑器中创建自动化。
+默认情况下，可以使用可视化编辑器（可用的[自动化编辑器](/home-assistant/docs/automation/editor/)之一）来创建自动化。你可以按照以下步骤在 UI 的可视化编辑器中创建自动化。
 
 1. 前往 **设置** > **自动化与场景**。
 2. 在右下角，选择 **创建自动化** > **创建新自动化**。
@@ -58,7 +58,7 @@ description: "解析自动化由哪些部分组成。"
         - 一个触发器。
      2. 在列出的结果中，在所需的触发器上选择 **+**。
 3. 在右侧窗口中，根据所选触发器的不同，你会看到不同的选项。例如，你可能会看到以下选项：
-   - 要选择触发器监控的对象，请选择 **添加目标**。要了解哪些实体属于某个目标，请参阅[自动化目标](/docs/automation/targets/)。
+   - 要选择触发器监控的对象，请选择 **添加目标**。要了解哪些实体属于某个目标，请参阅[自动化目标](/home-assistant/docs/automation/targets/)。
      1. 执行以下操作之一：
         - 选择一个实体、设备或服务，以监控特定的一个。
         - 选择某个区域、楼层或带有特定标签的实体、设备或服务，以监控一组。
@@ -95,7 +95,7 @@ description: "解析自动化由哪些部分组成。"
         - 一组目标：区域或标签。
         - 一个条件。
      2. 在列出的结果中，在所需的条件上选择 **+**。
-4. 在右侧窗口中，根据所选条件的不同，你会看到不同的选项。要选择条件检查的对象，请选择 **添加目标**。要了解哪些实体属于某个目标，请参阅[自动化目标](/docs/automation/targets/)。
+4. 在右侧窗口中，根据所选条件的不同，你会看到不同的选项。要选择条件检查的对象，请选择 **添加目标**。要了解哪些实体属于某个目标，请参阅[自动化目标](/home-assistant/docs/automation/targets/)。
    1. 执行以下操作之一：
       - 选择一个实体、设备或服务，以检查特定的一个。
       - 选择某个区域、楼层或带有特定标签的实体、设备或服务，以检查一组。
@@ -125,7 +125,7 @@ description: "解析自动化由哪些部分组成。"
         - 一组目标：区域或标签。
         - 一个动作。
      2. 在列出的结果中，在所需的动作上选择 **+**。
-4. 在右侧窗口中，根据所选动作的不同，你会看到不同的选项。要选择动作控制的对象，请选择 **添加目标**。要了解哪些实体属于某个目标，请参阅[自动化目标](/docs/automation/targets/)。
+4. 在右侧窗口中，根据所选动作的不同，你会看到不同的选项。要选择动作控制的对象，请选择 **添加目标**。要了解哪些实体属于某个目标，请参阅[自动化目标](/home-assistant/docs/automation/targets/)。
    1. 执行以下操作之一：
       - 选择一个实体、设备或服务，以控制特定的一个。
       - 选择某个区域、楼层或带有特定标签的实体、设备或服务，以控制一组。
@@ -142,9 +142,9 @@ description: "解析自动化由哪些部分组成。"
 
 - **On**（`on`）：自动化已启用。它会响应其 {% term triggers %}。
 - **Off**（`off`）：自动化已禁用。它会忽略其触发器。
-- **Unavailable**（`unavailable`）：自动化的配置无效，因此 Home Assistant 无法设置它。详情请参阅[更新后自动化不可用](/docs/automation/troubleshooting/#automation-is-unavailable-after-an-update-automation-is-unavailable-or-failed-to-set-up)。
+- **Unavailable**（`unavailable`）：自动化的配置无效，因此 Home Assistant 无法设置它。详情请参阅[更新后自动化不可用](/home-assistant/docs/automation/troubleshooting/#automation-is-unavailable-after-an-update-automation-is-unavailable-or-failed-to-set-up)。
 
-当 Home Assistant 重启时，每个自动化会保持其开启或关闭状态，除非它在 YAML 中设置了[初始状态](/docs/automation/yaml/#automation-initial-state)。
+当 Home Assistant 重启时，每个自动化会保持其开启或关闭状态，除非它在 YAML 中设置了[初始状态](/home-assistant/docs/automation/yaml/#automation-initial-state)。
 
 ### 自动化属性
 
@@ -162,16 +162,16 @@ description: "解析自动化由哪些部分组成。"
   - 用于检查自动化上次被触发的时间，或防止另一个自动化过快地再次响应。
 - **正在运行的自动化**（`current`）：当前有多少个自动化运行实例。在 **队列** 模式下，这包括在队列中等待的运行实例。通常，此值为 `0`。
   - 用于等待自动化完成，或在它仍在运行时跳过某些操作。
-- **运行模式**（`mode`）：当自动化仍在运行时触发器响应会发生什么：**Single**、**Restart**、**Queued** 或 **Parallel**。详情请参阅[自动化模式](/docs/automation/modes/)。
+- **运行模式**（`mode`）：当自动化仍在运行时触发器响应会发生什么：**Single**、**Restart**、**Queued** 或 **Parallel**。详情请参阅[自动化模式](/home-assistant/docs/automation/modes/)。
 - **最大同时运行数**（`max`）：同时可以有多少个运行实例，包括正在等待的运行实例。只有处于 **Queued** 或 **Parallel** 模式的自动化才具有此属性。
-  - 当 **正在运行的自动化** 达到此数字时，下次触发器响应时不会添加新的运行实例。详情请参阅[我在日志中看到 "Already running" 警告](/docs/automation/troubleshooting/#i-see-an-already-running-warning-in-the-logs)。
+  - 当 **正在运行的自动化** 达到此数字时，下次触发器响应时不会添加新的运行实例。详情请参阅[我在日志中看到 "Already running" 警告](/home-assistant/docs/automation/troubleshooting/#i-see-an-already-running-warning-in-the-logs)。
 - **ID**（`id`）：自动化的唯一 ID。它将实体与自动化的配置关联起来。在编辑器中创建的自动化总是有一个 ID。YAML 中的自动化只有在你设置了 `id` 时才有。
 
 ### 自动化的动作
 
 要从另一个自动化或脚本中控制一个自动化，请使用这些 {% term actions %}：
 
-- [打开自动化](/actions/automation.turn_on/)：将状态设置为 **On**。
-- [关闭自动化](/actions/automation.turn_off/)：将状态设置为 **Off**。默认情况下，它还会停止正在运行的动作。
-- [切换自动化](/actions/automation.toggle/)：在 **On** 和 **Off** 之间切换状态。
-- [触发自动化](/actions/automation.trigger/)：立即运行动作，而无需等待触发器。默认情况下，它会跳过条件。
+- [打开自动化](/home-assistant/actions/automation.turn_on/)：将状态设置为 **On**。
+- [关闭自动化](/home-assistant/actions/automation.turn_off/)：将状态设置为 **Off**。默认情况下，它还会停止正在运行的动作。
+- [切换自动化](/home-assistant/actions/automation.toggle/)：在 **On** 和 **Off** 之间切换状态。
+- [触发自动化](/home-assistant/actions/automation.trigger/)：立即运行动作，而无需等待触发器。默认情况下，它会跳过条件。

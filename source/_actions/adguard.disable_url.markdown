@@ -13,7 +13,7 @@ related_actions:
 
 **AdGuard Home: Disable URL** 动作会关闭一个过滤器订阅，但不会将其移除。AdGuard Home 会保留该列表，但会停止拦截其中的域名，直到你重新将其开启。
 
-当你想暂时放宽过滤、稍后再恢复时，可以使用此动作。由于订阅仍然保留在原处，你可以随时通过 [Enable URL](/actions/adguard.enable_url/) 重新开启它，因此这两者非常适合搭配用于定时拦截。
+当你想暂时放宽过滤、稍后再恢复时，可以使用此动作。由于订阅仍然保留在原处，你可以随时通过 [Enable URL](/home-assistant/actions/adguard.enable_url/) 重新开启它，因此这两者非常适合搭配用于定时拦截。
 
 {% include actions/ui_header.md %}
 
@@ -62,8 +62,8 @@ url:
 
 ## 了解更多
 
-- 订阅会保留在 AdGuard Home 中，因此你之后可以通过 [Enable URL](/actions/adguard.enable_url/) 重新开启它。
-- 如果要彻底移除一个列表而不仅仅是关闭它，请使用 [Remove URL](/actions/adguard.remove_url/)。
+- 订阅会保留在 AdGuard Home 中，因此你之后可以通过 [Enable URL](/home-assistant/actions/adguard.enable_url/) 重新开启它。
+- 如果要彻底移除一个列表而不仅仅是关闭它，请使用 [Remove URL](/home-assistant/actions/adguard.remove_url/)。
 
 {% include actions/try_it.md %}
 

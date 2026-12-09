@@ -9,11 +9,11 @@ related_actions:
 
 **ColorExtractor: 打开** 动作会从图像中提取主色调，并打开一个或多个设置为该颜色的灯光。您可以通过网页 URL 或运行 Home Assistant 的系统上的文件路径提供图像，动作会选取最显著的颜色并将其应用为灯光的 RGB 颜色。
 
-由于此动作随后会调用 [`light.turn_on`](/actions/light.turn_on/)，您还可以传入任何有效的 `light.turn_on` 选项，例如 `brightness_pct` 或 `transition`。`rgb_color` 会根据提取的颜色自动设置。
+由于此动作随后会调用 [`light.turn_on`](/home-assistant/actions/light.turn_on/)，您还可以传入任何有效的 `light.turn_on` 选项，例如 `brightness_pct` 或 `transition`。`rgb_color` 会根据提取的颜色自动设置。
 
 ## 前提条件
 
-在使用此动作之前，请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
+在使用此动作之前，请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/home-assistant/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
 
 {% include actions/ui_header.md %}
 
@@ -80,8 +80,8 @@ color_extract_path:
 
 ## 温馨提示
 
-- 请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
-- 您可以在使用此动作的同时传入任何 [`light.turn_on`](/actions/light.turn_on/) 选项，例如 `brightness_pct` 或 `transition`。RGB 颜色始终根据提取的颜色设置。
+- 请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/home-assistant/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
+- 您可以在使用此动作的同时传入任何 [`light.turn_on`](/home-assistant/actions/light.turn_on/) 选项，例如 `brightness_pct` 或 `transition`。RGB 颜色始终根据提取的颜色设置。
 
 {% include actions/try_it.md %}
 

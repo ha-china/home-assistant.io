@@ -137,7 +137,7 @@ path:
 
 - 在 5.20.0 之前的 System Bridge 版本中，`id` 为空；当计算机没有通知服务时，`id` 为 `0`。
 - 按钮 ID 不能为 `default`。当点击通知本身时，System Bridge 会报告 `default`。
-- 该动作可以返回一个 `id`，你可以将其与 [关闭消息](/actions/system_bridge.dismiss_message/) 一起使用。
+- 该动作可以返回一个 `id`，你可以将其与 [关闭消息](/home-assistant/actions/system_bridge.dismiss_message/) 一起使用。
 
 {% include actions/try_it.md %}
 

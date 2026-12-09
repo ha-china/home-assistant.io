@@ -54,7 +54,7 @@ ha_domain: hassio
 
 对于每个已安装的应用，Supervisor 提供以下二进制传感器：
 
-（这些实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，必须重新启用才能显示）
+（这些实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，必须重新启用才能显示）
 
 | 传感器 | 默认启用 | 描述 |
 | ------- | ------------------ | ----------- |
@@ -83,6 +83,6 @@ ha_domain: hassio
 
 ## 更新实体
 
-对于您所有已安装的应用、Home Assistant Core、Home Assistant Supervisor，以及 Home Assistant Operating System（如果您正在运行它），此集成将提供[更新](/integrations/update)实体，提供有关待处理更新的信息，并允许您更新到这些版本。
+对于您所有已安装的应用、Home Assistant Core、Home Assistant Supervisor，以及 Home Assistant Operating System（如果您正在运行它），此集成将提供[更新](/home-assistant/integrations/update)实体，提供有关待处理更新的信息，并允许您更新到这些版本。
 
 {% include integrations/actions.md %}

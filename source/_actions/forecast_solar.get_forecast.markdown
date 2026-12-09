@@ -6,7 +6,7 @@ response: required
 description: "返回来自 Forecast.Solar 的太阳能发电预报。"
 ---
 
-使用此动作从 [Forecast.Solar](/integrations/forecast_solar/) 获取完整的太阳能发电预报，例如用于规划何时在阳光充足时运行洗碗机或为汽车充电。预报传感器只提供几个关键数字，而此动作则按时间段为您提供完整的预报。
+使用此动作从 [Forecast.Solar](/home-assistant/integrations/forecast_solar/) 获取完整的太阳能发电预报，例如用于规划何时在阳光充足时运行洗碗机或为汽车充电。预报传感器只提供几个关键数字，而此动作则按时间段为您提供完整的预报。
 
 {% include actions/ui_header.md %}
 
@@ -104,7 +104,7 @@ wh_period:
 
 ## 需要了解的信息
 
-- 此动作返回 Home Assistant 已有的预报，不会向 Forecast.Solar 请求新的预报。预报更新的频率取决于您的账户，请参阅[数据更新](/integrations/forecast_solar/#data-updates)。
+- 此动作返回 Home Assistant 已有的预报，不会向 Forecast.Solar 请求新的预报。预报更新的频率取决于您的账户，请参阅[数据更新](/home-assistant/integrations/forecast_solar/#data-updates)。
 - 如果您设置的 **End** 早于 **Start**，此动作将失败并报错。
 - 如果您添加了多个平面，预报会将它们全部合并，就像预报传感器一样。
 

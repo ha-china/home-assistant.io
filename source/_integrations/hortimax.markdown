@@ -93,7 +93,7 @@ API key:
 
 ### 传感器缺失
 
-无法分类的读数[默认被禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。打开设备
+无法分类的读数[默认被禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。打开设备
 页面，选择显示隐藏实体数量的那一行（例如，
 **+ 12 entities not shown**），然后启用您需要的传感器。
 

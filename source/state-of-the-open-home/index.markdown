@@ -10,11 +10,11 @@ og_image: /images/state-of-the-open-home/social.png
 
 State of the Open Home 已于 2021 年 12 月 11 日举行。请在上方观看活动录像。以下博客文章基于 State of the Open Home 的演讲内容发布：
 
-- [使用 Home Assistant 进行的能源管理研究](/blog/2021/12/28/northeastern-university-home-energy-management/)
-- [iOS 2021.12 中的多服务器支持](/blog/2021/12/18/ios-multi-server/)
-- [Android 2021.12：Wear OS Beta！](/blog/2021/12/20/android-december-2021-release/)
-- [演示：Genie，斯坦福大学推出的隐私保护虚拟助手](/blog/2021/12/21/stanford-genie/)
-- [开放之家（The Open Home）](/blog/2021/12/23/the-open-home/)
+- [使用 Home Assistant 进行的能源管理研究](/home-assistant/blog/2021/12/28/northeastern-university-home-energy-management/)
+- [iOS 2021.12 中的多服务器支持](/home-assistant/blog/2021/12/18/ios-multi-server/)
+- [Android 2021.12：Wear OS Beta！](/home-assistant/blog/2021/12/20/android-december-2021-release/)
+- [演示：Genie，斯坦福大学推出的隐私保护虚拟助手](/home-assistant/blog/2021/12/21/stanford-genie/)
+- [开放之家（The Open Home）](/home-assistant/blog/2021/12/23/the-open-home/)
 
 <!--
 ![Banner State of the Open Home](/images/state-of-the-open-home/promo.png)

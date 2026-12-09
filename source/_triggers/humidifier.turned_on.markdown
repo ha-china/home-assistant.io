@@ -69,7 +69,7 @@ behavior:
   default: each
 for:
   description: |
-    加湿器必须保持开启多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在加湿器保持开启 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    加湿器必须保持开启多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在加湿器保持开启 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -82,8 +82,8 @@ for:
 ## 背景知识
 
 - 该触发器仅在加湿器从已知的有效状态转换时触发。如果加湿器从**不可用**或**未知**状态恢复，触发器不会因该恢复而触发。
-- 开启加湿器并不一定意味着它立即开始主动加湿。若要在加湿实际开始时做出反应，请改用[加湿器开始加湿](/triggers/humidifier.started_humidifying/)。
-- 若要对相反的转换做出反应，请使用[加湿器已关闭](/triggers/humidifier.turned_off/)。
+- 开启加湿器并不一定意味着它立即开始主动加湿。若要在加湿实际开始时做出反应，请改用[加湿器开始加湿](/home-assistant/triggers/humidifier.started_humidifying/)。
+- 若要对相反的转换做出反应，请使用[加湿器已关闭](/home-assistant/triggers/humidifier.turned_off/)。
 
 {% include triggers/try_it.md %}
 

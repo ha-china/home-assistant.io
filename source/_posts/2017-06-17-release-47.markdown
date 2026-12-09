@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-06-0.47/components.png
 ---
 
-<a href='/integrations/#version/0.47'><img src='/images/blog/2017-06-0.47/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.47'><img src='/home-assistant/images/blog/2017-06-0.47/components.png' style='border: 0;box-shadow: none;'></a>
 
 本次发布带来了大量新内容！谁不喜欢新东西呢？本次发布后，Home Assistant 的集成数量突破了 700 个。截至今天，[我们已诞生 1369 天][first-commit]，这意味着大约每两天就会新增一个集成！
 

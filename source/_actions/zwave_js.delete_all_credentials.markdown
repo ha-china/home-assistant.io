@@ -58,7 +58,7 @@ user_id:
 ## 了解更多
 
 - 用户会被保留，之后仍可以为其添加新的凭证。
-- 若要同时删除用户，请使用 [Delete user](/actions/zwave_js.delete_user/) 动作。
+- 若要同时删除用户，请使用 [Delete user](/home-assistant/actions/zwave_js.delete_user/) 动作。
 
 {% include actions/stuck.md %}
 

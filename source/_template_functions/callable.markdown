@@ -50,7 +50,7 @@ value:
 
 ## 须知
 
-- 大多数模板值都不是可调用的。这个测试主要在处理通过 [`as_function`](/template-functions/as_function/) 包装的宏时有用。
+- 大多数模板值都不是可调用的。这个测试主要在处理通过 [`as_function`](/home-assistant/template-functions/as_function/) 包装的宏时有用。
 
 {% include template_functions/try_it.md %}
 

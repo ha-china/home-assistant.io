@@ -6,7 +6,7 @@ response: required
 description: "从 OpenWeatherMap 获取未来一小时的逐分钟降水预报。"
 ---
 
-使用此动作获取未来一小时的逐分钟降水预报，例如用于决定是否启动花园洒水器，或在降雨来临前给自己发送提醒。它会返回未来 60 分钟每分钟的降雨或降雪预报，作为[响应数据](/docs/automation/action/#action-response-data)。
+使用此动作获取未来一小时的逐分钟降水预报，例如用于决定是否启动花园洒水器，或在降雨来临前给自己发送提醒。它会返回未来 60 分钟每分钟的降雨或降雪预报，作为[响应数据](/home-assistant/docs/automation/action/#action-response-data)。
 
 {% important %}
 逐分钟预报仅在 OpenWeatherMap 集成模式设置为 `v3.0` 时可用。如果模式设置为 `current`、`forecast` 或 `air pollution`，该动作将失败。

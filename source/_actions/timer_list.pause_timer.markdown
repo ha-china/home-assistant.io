@@ -9,7 +9,7 @@ description: "暂停一个正在运行的计时器。"
 
 {% include actions/ui_header.md %}
 
-前提条件：集成必须提供一个支持此动作的[计时器列表实体（timer list entity）](/integrations/timer_list/)。
+前提条件：集成必须提供一个支持此动作的[计时器列表实体（timer list entity）](/home-assistant/integrations/timer_list/)。
 
 1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
 2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
@@ -32,7 +32,7 @@ Timer ID:
 
 使用 `timer_list.pause_timer` 作为 `action` 的值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器](/actions/timer_list.get_timers/)返回的 ID。
+将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器](/home-assistant/actions/timer_list.get_timers/)返回的 ID。
 
 {% example %}
 action: |
@@ -56,7 +56,7 @@ timer_id:
 
 ## 了解更多
 
-- 此动作仅影响正在运行的计时器。使用[恢复计时器](/actions/timer_list.unpause_timer/)可以继续倒计时。
+- 此动作仅影响正在运行的计时器。使用[恢复计时器](/home-assistant/actions/timer_list.unpause_timer/)可以继续倒计时。
 - 可用的动作取决于提供计时器列表的集成。
 - 计时器 ID 必须存在于每个目标列表中。未知的 ID 会导致错误。已完成或已取消的计时器不会受影响。
 

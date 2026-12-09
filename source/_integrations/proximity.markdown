@@ -4,9 +4,9 @@ ha_release: 0.13
 ha_domain: proximity
 ---
 
-**距离（Proximity）**{% term integration %}允许您监测设备或人员与特定[地理位置区域](/integrations/zone/)的距离以及行进方向。
+**距离（Proximity）**{% term integration %}允许您监测设备或人员与特定[地理位置区域](/home-assistant/integrations/zone/)的距离以及行进方向。
 
-当您希望基于特定区域以外的位置执行自动化时，此集成有助于减少所需的自动化规则数量。基于[地理位置区域](/docs/automation/trigger#zone-trigger)和[状态](/docs/automation/trigger#state-trigger)的触发器可以实现类似的控制，但当需要考虑行进方向等因素时，规则数量会呈指数级增长。
+当您希望基于特定区域以外的位置执行自动化时，此集成有助于减少所需的自动化规则数量。基于[地理位置区域](/home-assistant/docs/automation/trigger#zone-trigger)和[状态](/home-assistant/docs/automation/trigger#state-trigger)的触发器可以实现类似的控制，但当需要考虑行进方向等因素时，规则数量会呈指数级增长。
 
 一些使用示例包括：
 
@@ -25,7 +25,7 @@ ha_domain: proximity
 
 ### 距离
 
-对于每个被追踪的[设备](/integrations/device_tracker/)或[人员](/integrations/person/)，都会创建一个传感器，显示其与被监测区域边缘的距离，单位取决于您在 [Home Assistant 单位系统](/docs/configuration/basic)中的选择。当被追踪的人员或设备进入被监测区域时，距离将设置为 0。
+对于每个被追踪的[设备](/home-assistant/integrations/device_tracker/)或[人员](/home-assistant/integrations/person/)，都会创建一个传感器，显示其与被监测区域边缘的距离，单位取决于您在 [Home Assistant 单位系统](/home-assistant/docs/configuration/basic)中的选择。当被追踪的人员或设备进入被监测区域时，距离将设置为 0。
 
 ### 行进方向
 
@@ -47,7 +47,7 @@ ha_domain: proximity
 
 ### 最近距离
 
-此传感器显示距离被监测区域最近的设备或人员的距离。单位取决于您在 [Home Assistant 单位系统](/docs/configuration/basic)中的设置。当被追踪的人员或设备进入被监测区域时，距离将设置为 0。
+此传感器显示距离被监测区域最近的设备或人员的距离。单位取决于您在 [Home Assistant 单位系统](/home-assistant/docs/configuration/basic)中的设置。当被追踪的人员或设备进入被监测区域时，距离将设置为 0。
 
 ### 最近行进方向
 

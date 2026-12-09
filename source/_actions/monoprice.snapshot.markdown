@@ -7,7 +7,7 @@ related_actions:
   - monoprice.restore
 ---
 
-快照会存储每个目标区域的电源状态、静音状态、音量级别和所选音源。先拍摄快照，随意更改这些区域，然后使用 [恢复](/actions/monoprice.restore/) 动作将一切恢复原状。
+快照会存储每个目标区域的电源状态、静音状态、音量级别和所选音源。先拍摄快照，随意更改这些区域，然后使用 [恢复](/home-assistant/actions/monoprice.restore/) 动作将一切恢复原状。
 
 {% include actions/ui_header.md %}
 

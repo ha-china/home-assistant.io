@@ -8,7 +8,7 @@ ha_domain: filesize
 
 {% important %}
 
-文件路径还必须添加到 `configuration.yaml` 中的 [allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs)。
+文件路径还必须添加到 `configuration.yaml` 中的 [allowlist_external_dirs](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 
 监控配置文件夹中文件的 `allowlist_external_dirs` 配置示例。
 

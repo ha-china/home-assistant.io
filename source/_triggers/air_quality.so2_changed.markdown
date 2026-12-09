@@ -66,7 +66,7 @@ trigger: |
 
 - 二氧化硫水平在工业区、发电厂附近或火山活动地区最为值得关注。即使是中等程度的暴露也会刺激咽喉和肺部。
 - 阈值类型控制哪些变化会触发该触发器。使用 **Above**（高于）或 **Below**（低于）仅在新水平高于或低于某个值时触发，使用 **In range**（在范围内）仅在其位于某个范围内时触发，使用 **Outside range**（在范围外）仅在其位于某个范围外时触发。使用 **Any change**（任何变化）则在每次变化时触发。
-- 若只想在 SO2 朝某个方向越过特定浓度时做出反应，请改用[二氧化硫水平越过阈值](/triggers/air_quality.so2_crossed_threshold/)。
+- 若只想在 SO2 朝某个方向越过特定浓度时做出反应，请改用[二氧化硫水平越过阈值](/home-assistant/triggers/air_quality.so2_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 

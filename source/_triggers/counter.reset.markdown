@@ -58,7 +58,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 计数器必须保持重置值多长时间后触发器才触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 计数器必须保持重置值多长时间后触发器才触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

@@ -9,7 +9,7 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2024-09-zwave-board/art.jpg
 ---
-<img src='/images/blog/2024-09-zwave-board/art.jpg' style='border: 0;box-shadow: none;' alt="Paulus Schoutsen is joining the Z-Wave Alliance Board">
+<img src='/home-assistant/images/blog/2024-09-zwave-board/art.jpg' style='border: 0;box-shadow: none;' alt="Paulus Schoutsen is joining the Z-Wave Alliance Board">
 
 今天有一项重要公告：我（Home Assistant 创始人 Paulus）将代表 Nabu Casa 加入 Z-Wave Alliance 董事会。这是对我们为支持开放标准所做工作的重要认可，也体现了开源项目在保持标准成功与繁荣方面的重要性。
 
@@ -25,4 +25,4 @@ og_image: /images/blog/2024-09-zwave-board/art.jpg
 
 这并不是我们的工作首次获得这些标准组织的认可。最近，Thread Group 向 Nabu Casa 颁发了[创新赋能奖（Innovation Enabler Award）](https://www.linkedin.com/posts/thread-group_threadgroup-internetofthings-smarthome-activity-7226619123235971072-8kHn)，该奖项每年仅授予两家公司，以表彰"[我们的]创意构想以及 Thread 技术应用的创造潜力"。
 
-我们[相信 Z-Wave](/blog/2024/05/08/zwave-is-not-dead/)，并将持续推动其与 Open Home 理念保持一致，使其能够为家庭带来更好的选择、隐私和可持续性。如果你想进一步了解 Z-Wave Alliance 董事会，请阅读[此处的任命公告](https://z-wavealliance.org/news_p/home-assistant-founder-joins-z-wave-alliance-board-of-directors/)。
+我们[相信 Z-Wave](/home-assistant/blog/2024/05/08/zwave-is-not-dead/)，并将持续推动其与 Open Home 理念保持一致，使其能够为家庭带来更好的选择、隐私和可持续性。如果你想进一步了解 Z-Wave Alliance 董事会，请阅读[此处的任命公告](https://z-wavealliance.org/news_p/home-assistant-founder-joins-z-wave-alliance-board-of-directors/)。

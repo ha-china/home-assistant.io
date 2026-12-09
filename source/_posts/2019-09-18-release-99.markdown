@@ -12,9 +12,9 @@ categories:
 - Core
 og_image: /images/blog/2019-09-0.99/components.png
 ---
-<a href='/integrations/#version/0.99'><img src='/images/blog/2019-09-0.99/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.99'><img src='/home-assistant/images/blog/2019-09-0.99/components.png' style='border: 0;box-shadow: none;'></a>
 
-[祝我们 6 岁生日快乐！](/blog/2019/09/17/happy-birthday/) 是的，距离第一次提交已经过去 6 年了，我们追寻本地化、注重隐私的家庭自动化中心也已经 6 年了。我觉得我们做得还挺不错的 😏
+[祝我们 6 岁生日快乐！](/home-assistant/blog/2019/09/17/happy-birthday/) 是的，距离第一次提交已经过去 6 年了，我们追寻本地化、注重隐私的家庭自动化中心也已经 6 年了。我觉得我们做得还挺不错的 😏
 
 Home Assistant 0.99 版本发布时间到了。这个版本在各处都添加了许多出色的新功能。
 
@@ -34,7 +34,7 @@ Home Assistant 0.99 版本发布时间到了。这个版本在各处都添加了
 于是我们戴上发明家的帽子，想出了一个解决方案，让用户能够用他们已经熟悉的概念——设备——来创建自动化。现在，当用户开始配置自动化触发器时，可以选择设备自动化作为一种新类型。
 
 <p class='img'>
-<img src='/images/blog/2019-09-0.99/device-automation-trigger.png' alt="Screenshot of defining a device trigger.">
+<img src='/home-assistant/images/blog/2019-09-0.99/device-automation-trigger.png' alt="Screenshot of defining a device trigger.">
 在 UI 中定义设备触发器的截图。
 </p>
 
@@ -51,7 +51,7 @@ Home Assistant 0.99 版本发布时间到了。这个版本在各处都添加了
 [@thomasloven] 从零开始为 Home Assistant 打造了一个全新的圆形滑块。它使用现代技术来创造出色的体验。这个组件本身就非常实用，因此他决定将其作为[一个独立的 Web 组件](https://github.com/thomasloven/round-slider/)发布，任何人都可以在自己的网站中使用。
 
 <p class='img'>
-<img src='/images/blog/2019-09-0.99/round-slider.png' alt="Screenshot of a light card showing a round slider.">
+<img src='/home-assistant/images/blog/2019-09-0.99/round-slider.png' alt="Screenshot of a light card showing a round slider.">
 </p>
 
 向 [@iantrich] 致敬，他最近几周火力全开，消灭了大量 bug 并添加了一些不错的功能来改善 Lovelace 体验。还要向 [@SeanPM5] 致敬，他一直为我们指出 UX 方面的 bug 和改进建议。我们的前端团队真是太棒了。
@@ -59,14 +59,14 @@ Home Assistant 0.99 版本发布时间到了。这个版本在各处都添加了
 未使用的实体已被移入配置 UI 部分，并由 [@bramkragten] 彻底重构。它现在是一个表格，你可以看到更多信息，还可以排序。如果你使用 Lovelace 存储模式，你可以选择实体并直接从该页面将它们添加到你的 UI 中。
 
 <p class='img'>
-<img src='/images/blog/2019-09-0.99/unused-entities.png' alt="Screenshot of the new unused entities page.">
+<img src='/home-assistant/images/blog/2019-09-0.99/unused-entities.png' alt="Screenshot of the new unused entities page.">
 新的未使用实体页面的截图。
 </p>
 
 既然我们有了数据表格组件，Bram 也在新的设备页面中使用了它。这个页面仍处于实验阶段，将允许用户查看所有设备的列表，并按制造商、区域或电池百分比排序。目标是打造一个设备管理的一站式中心。
 
 <p class='img'>
-<img src='/images/blog/2019-09-0.99/devices.png' alt="Screenshot of the new devices page.">
+<img src='/home-assistant/images/blog/2019-09-0.99/devices.png' alt="Screenshot of the new devices page.">
 新的设备页面的截图。
 </p>
 
@@ -88,17 +88,17 @@ Home Assistant 0.99 版本发布时间到了。这个版本在各处都添加了
 
 ## 从 Python 启动 Home Assistant Cast
 
-Home Assistant 现在支持从后端打开 [Home Assistant Cast](/blog/2019/08/06/home-assistant-cast/)。它以服务 `cast.show_lovelace_view` 的形式提供。这允许你在自动化中作为一部分在 Chromecast 上打开一个视图。例如，当门铃响起时，显示前门画面以及谁在家。
+Home Assistant 现在支持从后端打开 [Home Assistant Cast](/home-assistant/blog/2019/08/06/home-assistant-cast/)。它以服务 `cast.show_lovelace_view` 的形式提供。这允许你在自动化中作为一部分在 Chromecast 上打开一个视图。例如，当门铃响起时，显示前门画面以及谁在家。
 
 <div class="videoWrapper">
   <iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/4KMJDOWa_ao" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 </div>
 
-请注意，Home Assistant Cast 要求你的 Home Assistant 安装可以通过 `https://`. If you're using Home Assistant Link, you don't need to do anything. Otherwise you must make sure that you have configured the `base_url` for [the `http` 集成](/integrations/http/)。
+请注意，Home Assistant Cast 要求你的 Home Assistant 安装可以通过 `https://`. If you're using Home Assistant Link, you don't need to do anything. Otherwise you must make sure that you have configured the `base_url` for [the `http` 集成](/home-assistant/integrations/http/)。
 
 ## Hass.io
 
-Hass.io 现在能够使用你存储在 Home Assistant 中的密钥。所以现在你可以在附加组件选项中使用 `!secret my_value`，就像在 `configuration.yaml` 中那样。有关如何定义密钥的更多信息，[请查看文档](/docs/configuration/secrets/)。
+Hass.io 现在能够使用你存储在 Home Assistant 中的密钥。所以现在你可以在附加组件选项中使用 `!secret my_value`，就像在 `configuration.yaml` 中那样。有关如何定义密钥的更多信息，[请查看文档](/home-assistant/docs/configuration/secrets/)。
 
 我们已发布了与新 Raspberry Pi 4 兼容的 HassOS 候选版本。[在此下载](https://github.com/home-assistant/hassos/releases/tag/3.5)。
 
@@ -108,7 +108,7 @@ Home Assistant 今年在 [CEDIA 家庭科技贸易展](https://www.cediaexpo.com
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">在 <a href="https://twitter.com/CEDIAExpo?ref_src=twsrc%5Etfw">@CEDIAExpo</a> 的创新大道上闲逛 <a href="https://t.co/9SnUXo11oA">pic.twitter.com/9SnUXo11oA</a></p>&mdash; Home Assistant (@home_assistant) <a href="https://twitter.com/home_assistant/status/1172559987979292673?ref_src=twsrc%5Etfw">September 13, 2019</a></blockquote>
 
-我们还在晚上与集成 Home Assistant 的公司一起喝了几杯。照片中是 [Konnected.io](/integrations/konnected) 和 Senic。
+我们还在晚上与集成 Home Assistant 的公司一起喝了几杯。照片中是 [Konnected.io](/home-assistant/integrations/konnected) 和 Senic。
 
 <blockquote class="twitter-tweet"><p lang="en" dir="ltr">CEDIA 之后与 Home Assistant 的 <a href="https://twitter.com/balloob?ref_src=twsrc%5Etfw">@balloob</a> 以及 Senic 和 Neeo 团队一起喝啤酒。 <a href="https://t.co/c6Ag4DeEtU">pic.twitter.com/c6Ag4DeEtU</a></p>&mdash; Konnected.io (@Konnected_io) <a href="https://twitter.com/Konnected_io/status/1172689994059661318?ref_src=twsrc%5Etfw">September 14, 2019</a>
 </blockquote>

@@ -75,7 +75,7 @@ command:
 - 此动作针对支持删除命令的遥控器实体。
 - 删除命令会将其从遥控器集成的命令数据库中移除。之后如需发送该命令，请先重新学习。
 - 具体的设备 ID 和命令名称取决于遥控器集成。
-- 要重新添加命令，请使用[学习遥控器命令](/actions/remote.learn_command/)。
+- 要重新添加命令，请使用[学习遥控器命令](/home-assistant/actions/remote.learn_command/)。
 
 {% include actions/try_it.md %}
 

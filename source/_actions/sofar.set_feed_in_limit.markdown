@@ -10,7 +10,7 @@ related_actions:
   - sofar.set_battery_cutoffs
 ---
 
-使用此动作来限制您的 Sofar 逆变器回馈到电网的功率。这与[设置有功功率限制](/actions/sofar.set_active_power_limit/)不同，后者直接限制逆变器自身的发电：馈网限制只会限制对外输出，而让逆变器可以继续为本地负载发电。
+使用此动作来限制您的 Sofar 逆变器回馈到电网的功率。这与[设置有功功率限制](/home-assistant/actions/sofar.set_active_power_limit/)不同，后者直接限制逆变器自身的发电：馈网限制只会限制对外输出，而让逆变器可以继续为本地负载发电。
 
 只有拥有管理员权限的用户才能运行此动作。
 

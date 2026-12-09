@@ -12,7 +12,7 @@ related_actions:
 这在自动化中非常实用，例如当你到家时提醒家人购物已经完成。
 
 {% note %}
-要接收这些通知，你需要使用一个专用账户，如[已知限制](/integrations/bring/#known-limitations)中所述。
+要接收这些通知，你需要使用一个专用账户，如[已知限制](/home-assistant/integrations/bring/#known-limitations)中所述。
 {% endnote %}
 
 {% include actions/ui_header.md %}

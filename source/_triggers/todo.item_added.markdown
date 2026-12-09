@@ -51,9 +51,9 @@ trigger: |
 - `trigger.entity_id`：待办列表的实体 ID。
 - `trigger.item_ids`：被添加的待办事项的唯一 ID（`uid`）列表。
 
-此触发器不包含待办列表的先前状态或新状态。要获取项目的详细信息（例如其摘要），请使用[获取待办列表项目](/actions/todo.get_items/)动作（action），并通过 `uid` 匹配项目。
+此触发器不包含待办列表的先前状态或新状态。要获取项目的详细信息（例如其摘要），请使用[获取待办列表项目](/home-assistant/actions/todo.get_items/)动作（action），并通过 `uid` 匹配项目。
 
-有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
+有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)。
 
 ## 良好实践
 

@@ -12,16 +12,16 @@ related:
 
 一些仪表盘卡片支持功能（features）。这些小部件为卡片添加快捷控制。支持的功能取决于卡片和实体的能力。一张卡片可以添加多个功能。
 
-<p class='img'><img src='/images/dashboards/features/screenshot-tile-feature-grid.png' alt="带有功能的磁贴卡片截图。">
+<p class='img'><img src='/home-assistant/images/dashboards/features/screenshot-tile-feature-grid.png' alt="带有功能的磁贴卡片截图。">
 带有功能的磁贴卡片截图。
 </p>
 
 以下卡片可以启用功能：
 
-- [加湿器](/dashboards/humidifier/)
-- [温控器](/dashboards/thermostat/)
-- [磁贴](/dashboards/tile/)
-- [区域](/dashboards/area/)
+- [加湿器](/home-assistant/dashboards/humidifier/)
+- [温控器](/home-assistant/dashboards/thermostat/)
+- [磁贴](/home-assistant/dashboards/tile/)
+- [区域](/home-assistant/dashboards/area/)
 
 ## 自定义功能
 
@@ -32,7 +32,7 @@ related:
 3. 在磁贴卡片上，您可以调整功能的位置。
    - 在**功能** > **功能位置**下，选择**底部**或**内联**：
 
-   ![屏幕录制，展示如何在磁贴卡片中显示的温控器上重新排列 HVAC 模式。](/images/dashboards/features/tile-card-feature-position.png)
+   ![屏幕录制，展示如何在磁贴卡片中显示的温控器上重新排列 HVAC 模式。](/home-assistant/images/dashboards/features/tile-card-feature-position.png)
 
 4. 重新排列功能：
    - 磁贴卡片的某些功能，例如预设或温控器的 HVAC 模式，可以显示按钮。
@@ -40,12 +40,12 @@ related:
    - 如果您不喜欢按钮，可以改用**下拉菜单**代替。
      - 在**样式**下，选择**下拉菜单**选项。
   
-    ![屏幕录制，展示如何在磁贴卡片中显示的温控器上重新排列 HVAC 模式。](/images/blog/2024-05/tile-card-reorder-features.gif)
+    ![屏幕录制，展示如何在磁贴卡片中显示的温控器上重新排列 HVAC 模式。](/home-assistant/images/blog/2024-05/tile-card-reorder-features.gif)
 
 
 ## 报警模式
 
-显示用于布防和撤防[报警](/integrations/alarm_control_panel)按钮的小部件。
+显示用于布防和撤防[报警](/home-assistant/integrations/alarm_control_panel)按钮的小部件。
 
 {% include dashboard/demo.html demo="feature_alarm_modes" caption="带有报警模式功能的磁贴卡片。" %}
 
@@ -74,7 +74,7 @@ modes:
 
 ## 条形仪表
 
-以水平条形式显示数字[传感器](/integrations/sensor)状态的小部件。
+以水平条形式显示数字[传感器](/home-assistant/integrations/sensor)状态的小部件。
 
 {% include dashboard/demo.html demo="feature_bar_gauge" caption="带有条形仪表功能的磁贴卡片。" %}
 
@@ -145,7 +145,7 @@ segments:
 
 ## 按钮
 
-显示用于控制[按钮](/integrations/button)、[input_button](/integrations/input_button)、[场景](/integrations/scene)或[脚本](/integrations/script)的按钮的小部件。
+显示用于控制[按钮](/home-assistant/integrations/button)、[input_button](/home-assistant/integrations/input_button)、[场景](/home-assistant/integrations/scene)或[脚本](/home-assistant/integrations/script)的按钮的小部件。
 
 {% include dashboard/demo.html demo="feature_button" caption="带有按钮功能的磁贴卡片。" %}
 
@@ -175,7 +175,7 @@ data:
 
 ## 空调风扇模式
 
-显示用于控制[空调](/integrations/climate)设备风扇模式的按钮或图标的小部件。
+显示用于控制[空调](/home-assistant/integrations/climate)设备风扇模式的按钮或图标的小部件。
 
 {% include dashboard/demo.html demo="feature_climate_fan_modes" caption="带有空调风扇模式功能的磁贴卡片。" %}
 
@@ -208,7 +208,7 @@ fan_modes:
 
 ## 空调 HVAC 模式
 
-显示用于控制[空调](/integrations/climate) HVAC 模式的按钮的小部件。
+显示用于控制[空调](/home-assistant/integrations/climate) HVAC 模式的按钮的小部件。
 
 {% include dashboard/demo.html demo="feature_climate_hvac_modes" caption="带有空调 HVAC 模式功能的磁贴卡片。" %}
 
@@ -243,7 +243,7 @@ hvac_modes:
 
 ## 空调预设模式
 
-显示用于控制[空调](/integrations/climate)预设模式的按钮或图标的小部件。
+显示用于控制[空调](/home-assistant/integrations/climate)预设模式的按钮或图标的小部件。
 
 {% include dashboard/demo.html demo="feature_climate_preset_modes" caption="带有空调预设模式功能的磁贴卡片。" %}
 
@@ -274,7 +274,7 @@ preset_modes:
 
 ## 空调摆动模式
 
-显示用于控制[空调](/integrations/climate)摆动模式的下拉菜单或图标的小部件。
+显示用于控制[空调](/home-assistant/integrations/climate)摆动模式的下拉菜单或图标的小部件。
 
 {% include dashboard/demo.html demo="feature_climate_swing_modes" caption="带有空调摆动模式功能的磁贴卡片。" %}
 
@@ -305,7 +305,7 @@ swing_modes:
 
 ## 空调水平摆动模式
 
-显示用于控制[空调](/integrations/climate)水平摆动模式的下拉菜单或图标的小部件。
+显示用于控制[空调](/home-assistant/integrations/climate)水平摆动模式的下拉菜单或图标的小部件。
 
 {% include dashboard/demo.html demo="feature_climate_swing_horizontal_modes" caption="带有空调水平摆动模式功能的磁贴卡片。" %}
 
@@ -336,7 +336,7 @@ swing_horizontal_modes:
 
 ## 计数器操作
 
-显示用于递增、递减和重置[计数器](/integrations/counter)的按钮的小部件。
+显示用于递增、递减和重置[计数器](/home-assistant/integrations/counter)的按钮的小部件。
 
 {% include dashboard/demo.html demo="feature_counter_actions" caption="带有计数器操作功能的磁贴卡片。" %}
 
@@ -362,7 +362,7 @@ actions:
 
 ## 窗帘打开/关闭
 
-显示用于打开、关闭或停止[窗帘](/integrations/cover)的按钮的小部件。
+显示用于打开、关闭或停止[窗帘](/home-assistant/integrations/cover)的按钮的小部件。
 
 {% include dashboard/demo.html demo="feature_cover_open_close" caption="带有窗帘打开/关闭功能的磁贴卡片。" %}
 
@@ -380,7 +380,7 @@ type:
 
 ## 窗帘位置
 
-显示用于控制[窗帘](/integrations/cover)位置的滑块的小部件。
+显示用于控制[窗帘](/home-assistant/integrations/cover)位置的滑块的小部件。
 
 {% include dashboard/demo.html demo="feature_cover_position" caption="带有窗帘位置功能的磁贴卡片。" %}
 
@@ -398,7 +398,7 @@ type:
 
 ## 窗帘收藏位置
 
-显示[窗帘](/integrations/cover)收藏位置下拉菜单的小部件。
+显示[窗帘](/home-assistant/integrations/cover)收藏位置下拉菜单的小部件。
 
 您可以在窗帘的 {% term "more info dialog" %} 中自定义收藏位置。要编辑它们，请长按某个收藏位置。
 
@@ -418,7 +418,7 @@ type:
 
 ## 窗帘倾斜
 
-显示用于打开、关闭或停止[窗帘](/integrations/cover)的按钮的小部件。
+显示用于打开、关闭或停止[窗帘](/home-assistant/integrations/cover)的按钮的小部件。
 
 {% include dashboard/demo.html demo="feature_cover_tilt" caption="带有窗帘倾斜功能的磁贴卡片。" %}
 
@@ -436,7 +436,7 @@ type:
 
 ## 窗帘收藏倾斜位置
 
-显示[窗帘](/integrations/cover)收藏倾斜位置下拉菜单的小部件。
+显示[窗帘](/home-assistant/integrations/cover)收藏倾斜位置下拉菜单的小部件。
 
 您可以在窗帘的 {% term "more info dialog" %} 中自定义收藏位置。要编辑它们，请长按某个收藏位置。
 
@@ -456,7 +456,7 @@ type:
 
 ## 窗帘倾斜位置
 
-显示用于控制[窗帘](/integrations/cover)倾斜位置的滑块的小部件。
+显示用于控制[窗帘](/home-assistant/integrations/cover)倾斜位置的滑块的小部件。
 
 {% include dashboard/demo.html demo="feature_cover_tilt_position" caption="带有窗帘倾斜位置功能的磁贴卡片。" %}
 
@@ -474,7 +474,7 @@ type:
 
 ## 日期
 
-显示按钮以使用日期选择器对话框为[日期](/integrations/date)、[日期时间](/integrations/datetime)和[输入日期时间](/integrations/input_datetime)实体选择日期的小部件。
+显示按钮以使用日期选择器对话框为[日期](/home-assistant/integrations/date)、[日期时间](/home-assistant/integrations/datetime)和[输入日期时间](/home-assistant/integrations/input_datetime)实体选择日期的小部件。
 
 {% include dashboard/demo.html demo="feature_date" caption="带有日期功能的磁贴卡片。" %}
 
@@ -492,7 +492,7 @@ type:
 
 ## 风扇方向
 
-显示用于更改[风扇](/integrations/fan)方向的控制的小部件。
+显示用于更改[风扇](/home-assistant/integrations/fan)方向的控制的小部件。
 
 {% include dashboard/demo.html demo="feature_fan_direction" caption="带有风扇方向功能的磁贴卡片。" %}
 
@@ -510,7 +510,7 @@ type:
 
 ## 风扇摆头
 
-显示用于更改[风扇](/integrations/fan)摆头状态的控制的小部件。
+显示用于更改[风扇](/home-assistant/integrations/fan)摆头状态的控制的小部件。
 
 {% include dashboard/demo.html demo="feature_fan_oscillate" caption="带有风扇摆头功能的磁贴卡片。" %}
 
@@ -528,7 +528,7 @@ type:
 
 ## 风扇预设模式
 
-显示用于控制[风扇](/integrations/fan)预设模式的按钮或图标的小部件。
+显示用于控制[风扇](/home-assistant/integrations/fan)预设模式的按钮或图标的小部件。
 
 {% include dashboard/demo.html demo="feature_fan_preset_modes" caption="带有风扇预设模式功能的磁贴卡片。" %}
 
@@ -559,7 +559,7 @@ preset_modes:
 {% endconfiguration %}
 
 ## 风扇速度
-用于显示[风扇](/integrations/fan)速度控件的组件。
+用于显示[风扇](/home-assistant/integrations/fan)速度控件的组件。
 
 {% include dashboard/demo.html demo="feature_fan_speed" caption="带有风扇速度功能的磁贴卡片。" %}
 
@@ -591,7 +591,7 @@ style:
 
 ## 加湿器模式
 
-用于显示按钮或图标以控制[加湿器](/integrations/humidifier)模式的组件。
+用于显示按钮或图标以控制[加湿器](/home-assistant/integrations/humidifier)模式的组件。
 
 {% include dashboard/demo.html demo="feature_humidifier_modes" caption="带有加湿器模式功能的磁贴卡片。" %}
 
@@ -622,7 +622,7 @@ modes:
 
 ## 加湿器开关
 
-用于显示按钮以打开或关闭[加湿器](/integrations/humidifier)的组件。
+用于显示按钮以打开或关闭[加湿器](/home-assistant/integrations/humidifier)的组件。
 
 {% include dashboard/demo.html demo="feature_humidifier_toggle" caption="带有加湿器开关功能的磁贴卡片。" %}
 
@@ -640,7 +640,7 @@ type:
 
 ## 割草机命令
 
-用于显示按钮以控制[割草机](/integrations/lawn_mower)的组件。
+用于显示按钮以控制[割草机](/home-assistant/integrations/lawn_mower)的组件。
 
 {% include dashboard/demo.html demo="feature_lawn_mower_commands" caption="带有割草机命令功能的磁贴卡片。" %}
 
@@ -665,7 +665,7 @@ commands:
 
 ## 灯光亮度
 
-用于显示滑块以选择[灯](/integrations/light)亮度的组件。
+用于显示滑块以选择[灯](/home-assistant/integrations/light)亮度的组件。
 
 {% include dashboard/demo.html demo="feature_light_brightness" caption="带有灯光亮度功能的磁贴卡片。" %}
 
@@ -683,7 +683,7 @@ type:
 
 ## 灯光颜色
 
-用于显示控件以选择[灯](/integrations/light)颜色的组件。
+用于显示控件以选择[灯](/home-assistant/integrations/light)颜色的组件。
 
 您可以显示色相、饱和度，或两者同时显示。当两者同时显示时，选择控件旁边的小按钮即可在它们之间切换。
 
@@ -709,7 +709,7 @@ controls:
 
 ## 灯光颜色收藏
 
-用于显示一组按钮以从收藏列表中为[灯](/integrations/light)选择颜色的组件。
+用于显示一组按钮以从收藏列表中为[灯](/home-assistant/integrations/light)选择颜色的组件。
 
 您可以在灯光的 {% term "more info dialog" %} 中自定义收藏。该功能会按照收藏的排序顺序显示尽可能多的、能放入可用宽度的收藏。
 
@@ -729,7 +729,7 @@ type:
 
 ## 灯光色温
 
-用于显示滑块以选择[灯](/integrations/light)色温的组件。
+用于显示滑块以选择[灯](/home-assistant/integrations/light)色温的组件。
 
 {% include dashboard/demo.html demo="feature_light_color_temp" caption="带有灯光色温功能的磁贴卡片。" %}
 
@@ -747,7 +747,7 @@ type:
 
 ## 灯光效果
 
-用于显示下拉菜单以选择[灯](/integrations/light)效果的组件。
+用于显示下拉菜单以选择[灯](/home-assistant/integrations/light)效果的组件。
 
 {% include dashboard/demo.html demo="feature_light_effect" caption="带有灯光效果功能的磁贴卡片。" %}
 
@@ -769,7 +769,7 @@ effects:
 
 ## 锁命令
 
-用于显示按钮以上锁或解锁[锁](/integrations/lock)的组件。
+用于显示按钮以上锁或解锁[锁](/home-assistant/integrations/lock)的组件。
 
 {% include dashboard/demo.html demo="feature_lock_commands" caption="带有锁命令功能的磁贴卡片。" %}
 
@@ -787,7 +787,7 @@ type:
 
 ## 锁开门
 
-用于显示按钮以[开门](/integrations/lock)的组件。
+用于显示按钮以[开门](/home-assistant/integrations/lock)的组件。
 
 {% include dashboard/demo.html demo="feature_lock_open_door" caption="带有锁开门功能的磁贴卡片。" %}
 
@@ -805,7 +805,7 @@ type:
 
 ## 媒体播放器播放控制
 
-用于显示[媒体播放器](/integrations/media_player)播放控件的组件。
+用于显示[媒体播放器](/home-assistant/integrations/media_player)播放控件的组件。
 
 {% include dashboard/demo.html demo="feature_media_player_playback" caption="带有媒体播放器播放控制功能的磁贴卡片。" %}
 
@@ -832,7 +832,7 @@ controls:
 
 ## 媒体播放器声音模式
 
-用于显示下拉菜单以选择[媒体播放器](/integrations/media_player)声音模式的组件。
+用于显示下拉菜单以选择[媒体播放器](/home-assistant/integrations/media_player)声音模式的组件。
 
 {% include dashboard/demo.html demo="feature_media_player_sound_mode" caption="带有媒体播放器声音模式功能的磁贴卡片。" %}
 
@@ -858,7 +858,7 @@ sound_modes:
 
 ## 媒体播放器音源
 
-用于显示下拉菜单以选择[媒体播放器](/integrations/media_player)音源的组件。
+用于显示下拉菜单以选择[媒体播放器](/home-assistant/integrations/media_player)音源的组件。
 
 {% include dashboard/demo.html demo="feature_media_player_source" caption="带有媒体播放器音源功能的磁贴卡片。" %}
 
@@ -884,7 +884,7 @@ sources:
 
 ## 媒体播放器音量按钮
 
-用于显示按钮以控制[媒体播放器](/integrations/media_player)音量的组件。
+用于显示按钮以控制[媒体播放器](/home-assistant/integrations/media_player)音量的组件。
 
 {% include dashboard/demo.html demo="feature_media_player_volume_buttons" caption="带有媒体播放器音量按钮功能的磁贴卡片。" %}
 
@@ -912,7 +912,7 @@ show_mute_button:
 
 ## 媒体播放器音量滑块
 
-用于显示滑块以控制[媒体播放器](/integrations/media_player)音量的组件。
+用于显示滑块以控制[媒体播放器](/home-assistant/integrations/media_player)音量的组件。
 
 {% include dashboard/demo.html demo="feature_media_player_volume_slider" caption="带有媒体播放器音量滑块功能的磁贴卡片。" %}
 
@@ -935,7 +935,7 @@ show_mute_button:
 
 ## 数字输入
 
-用于显示滑块或按钮以设置[数字](/integrations/number)或[数字输入辅助元素](/integrations/input_number)值的组件。
+用于显示滑块或按钮以设置[数字](/home-assistant/integrations/number)或[数字输入辅助元素](/home-assistant/integrations/input_number)值的组件。
 
 {% include dashboard/demo.html demo="feature_numeric_input" caption="带有数字输入功能的磁贴卡片。" %}
 
@@ -959,7 +959,7 @@ style:
 
 ## 选择选项
 
-用于显示下拉菜单以选择[选择](/integrations/select)或[下拉选择辅助元素](/integrations/input_select)选项的组件。
+用于显示下拉菜单以选择[选择](/home-assistant/integrations/select)或[下拉选择辅助元素](/home-assistant/integrations/input_select)选项的组件。
 
 {% include dashboard/demo.html demo="feature_select_options" caption="带有选择选项功能的磁贴卡片。" %}
 
@@ -986,7 +986,7 @@ options:
 
 ## 目标湿度
 
-用于显示滑块或按钮以选择[加湿器](/integrations/humidifier)或[空调（climate）](/integrations/climate)实体目标湿度的组件。
+用于显示滑块或按钮以选择[加湿器](/home-assistant/integrations/humidifier)或[空调（climate）](/home-assistant/integrations/climate)实体目标湿度的组件。
 
 {% include dashboard/demo.html demo="feature_target_humidity" caption="带有目标湿度功能的磁贴卡片。" %}
 
@@ -1010,7 +1010,7 @@ style:
 
 ## 目标温度
 
-用于显示按钮或滑块以选择[空调（climate）](/integrations/climate)或[热水器](/integrations/water_heater)目标温度的组件。对于具有目标温度范围的空调实体，该功能会为低温和高温目标显示单独的控件。
+用于显示按钮或滑块以选择[空调（climate）](/home-assistant/integrations/climate)或[热水器](/home-assistant/integrations/water_heater)目标温度的组件。对于具有目标温度范围的空调实体，该功能会为低温和高温目标显示单独的控件。
 
 {% include dashboard/demo.html demo="feature_target_temperature" caption="带有目标温度功能的磁贴卡片，分别使用按钮样式（左）和滑块样式（右）。" %}
 
@@ -1034,7 +1034,7 @@ style:
 
 ## 计时器动作
 
-用于显示按钮以启动、暂停、取消和完成[计时器](/integrations/timer)的组件。仅当动作对计时器当前状态有效时，按钮才会启用。计时器运行时，启动按钮会变为重新启动按钮，它将以计时器上次启动时使用的时长重新启动计时器，而忽略剩余时间。
+用于显示按钮以启动、暂停、取消和完成[计时器](/home-assistant/integrations/timer)的组件。仅当动作对计时器当前状态有效时，按钮才会启用。计时器运行时，启动按钮会变为重新启动按钮，它将以计时器上次启动时使用的时长重新启动计时器，而忽略剩余时间。
 
 {% include dashboard/demo.html demo="feature_timer_actions" caption="带有计时器动作功能的磁贴卡片。" %}
 
@@ -1061,7 +1061,7 @@ actions:
 
 ## 计时器预设
 
-用于显示[计时器](/integrations/timer)预设时长的组件。选择一个预设将以该时长启动计时器。预设可以显示为一排按钮，也可以显示为下拉菜单。
+用于显示[计时器](/home-assistant/integrations/timer)预设时长的组件。选择一个预设将以该时长启动计时器。预设可以显示为一排按钮，也可以显示为下拉菜单。
 
 预设属于计时器实体，并通过选择该实体打开的 {% term "more info dialog" %} 进行管理。然后前往 **Menu** {% icon "mdi:dots-vertical" %} > **Edit presets** 来添加、编辑、删除或重新排序预设。在您添加预设之前，计时器没有任何预设，且列表为空时该组件会被隐藏。
 
@@ -1086,7 +1086,7 @@ style:
 {% endconfiguration %}
 
 ## 开关
-显示一个按钮的小部件，用于切换[开关（switch）](/integrations/switch)或[输入布尔值（input boolean）](/integrations/input_boolean)实体的开或关状态。
+显示一个按钮的小部件，用于切换[开关（switch）](/home-assistant/integrations/switch)或[输入布尔值（input boolean）](/home-assistant/integrations/input_boolean)实体的开或关状态。
 
 {% include dashboard/demo.html demo="feature_toggle" caption="带有切换功能的磁贴卡片。" %}
 
@@ -1104,7 +1104,7 @@ type:
 
 ## 趋势图
 
-显示数字[传感器（sensor）](/integrations/sensor)历史趋势的小部件。
+显示数字[传感器（sensor）](/home-assistant/integrations/sensor)历史趋势的小部件。
 
 {% include dashboard/demo.html demo="feature_trend_graph" caption="带有趋势图功能的磁贴卡片。" %}
 
@@ -1133,12 +1133,12 @@ detail:
 {% endconfiguration %}
 
 {% note %}
-`hours_to_show` 选项控制图表中显示的历史数据的时间范围。可用的历史数据量取决于记录器（Recorder）的 `purge_keep_days` 设置。默认情况下，记录器会清除超过 10 天的数据。更多信息请参阅[记录器集成文档](/integrations/recorder/#purge_keep_days)。
+`hours_to_show` 选项控制图表中显示的历史数据的时间范围。可用的历史数据量取决于记录器（Recorder）的 `purge_keep_days` 设置。默认情况下，记录器会清除超过 10 天的数据。更多信息请参阅[记录器集成文档](/home-assistant/integrations/recorder/#purge_keep_days)。
 {% endnote %}
 
 ## 更新操作
 
-显示用于安装或跳过[更新（update）](/integrations/update)操作的小部件。
+显示用于安装或跳过[更新（update）](/home-assistant/integrations/update)操作的小部件。
 
 {% include dashboard/demo.html demo="feature_update_actions" caption="带有更新操作功能的磁贴卡片。" %}
 
@@ -1162,7 +1162,7 @@ backup:
 
 ## 吸尘器命令
 
-显示用于控制[吸尘器（vacuum）](/integrations/vacuum)按钮的小部件。
+显示用于控制[吸尘器（vacuum）](/home-assistant/integrations/vacuum)按钮的小部件。
 
 {% include dashboard/demo.html demo="feature_vacuum_commands" caption="带有吸尘器命令功能的磁贴卡片。" %}
 
@@ -1190,7 +1190,7 @@ commands:
 
 ## 吸尘器风速
 
-显示用于选择[吸尘器（vacuum）](/integrations/vacuum)风速的下拉列表的小部件。
+显示用于选择[吸尘器（vacuum）](/home-assistant/integrations/vacuum)风速的下拉列表的小部件。
 
 {% include dashboard/demo.html demo="feature_vacuum_fan_speed" caption="带有吸尘器风速功能的磁贴卡片。" %}
 
@@ -1212,7 +1212,7 @@ fan_speeds:
 
 ## 阀门开/关
 
-显示用于打开、关闭或停止[阀门（valve）](/integrations/valve)按钮的小部件。
+显示用于打开、关闭或停止[阀门（valve）](/home-assistant/integrations/valve)按钮的小部件。
 
 {% include dashboard/demo.html demo="feature_valve_open_close" caption="带有阀门开/关功能的磁贴卡片。" %}
 
@@ -1230,7 +1230,7 @@ type:
 
 ## 阀门位置
 
-显示用于控制[阀门（valve）](/integrations/valve)位置的滑块的小部件。
+显示用于控制[阀门（valve）](/home-assistant/integrations/valve)位置的滑块的小部件。
 
 {% include dashboard/demo.html demo="feature_valve_position" caption="带有阀门位置功能的磁贴卡片。" %}
 
@@ -1248,7 +1248,7 @@ type:
 
 ## 阀门常用位置
 
-显示[阀门（valve）](/integrations/valve)常用位置下拉列表的小部件。
+显示[阀门（valve）](/home-assistant/integrations/valve)常用位置下拉列表的小部件。
 
 您可以在阀门的 {% term "more info dialog" %} 中自定义常用位置。要编辑它们，请长按某个常用位置。
 
@@ -1268,7 +1268,7 @@ type:
 
 ## 热水器运行模式
 
-显示用于控制[热水器（water heater）](/integrations/water_heater)运行模式按钮的小部件。
+显示用于控制[热水器（water heater）](/home-assistant/integrations/water_heater)运行模式按钮的小部件。
 
 {% include dashboard/demo.html demo="feature_water_heater_operation_modes" caption="带有热水器运行模式功能的磁贴卡片。" %}
 
@@ -1325,7 +1325,7 @@ controls:
 
 ## 温度预报
 
-显示[天气（weather）](/integrations/weather)实体即将到来的最高和最低温度柱状图的小部件。当预报类型设置为每小时时，将显示填充曲线。默认情况下，柱状图使用温度感知渐变色，最低值使用冷蓝色，最高值使用暖红色。
+显示[天气（weather）](/home-assistant/integrations/weather)实体即将到来的最高和最低温度柱状图的小部件。当预报类型设置为每小时时，将显示填充曲线。默认情况下，柱状图使用温度感知渐变色，最低值使用冷蓝色，最高值使用暖红色。
 
 {% include dashboard/demo.html demo="feature_temperature_forecast" caption="带有温度预报功能的磁贴卡片。" %}
 
@@ -1368,7 +1368,7 @@ show_labels:
 
 ## 降水预报
 
-显示[天气（weather）](/integrations/weather)实体即将到来的降水柱状图的小部件。您可以选择显示降水量或降水概率。空槽位显示为一个小圆点，以保持时间线易于阅读。
+显示[天气（weather）](/home-assistant/integrations/weather)实体即将到来的降水柱状图的小部件。您可以选择显示降水量或降水概率。空槽位显示为一个小圆点，以保持时间线易于阅读。
 
 {% include dashboard/demo.html demo="feature_precipitation_forecast" caption="带有降水预报功能的磁贴卡片。" %}
 

@@ -84,7 +84,7 @@ Home Assistant 支持两种常用的引入模板文件的方式：
 
 普通宏以文本作为结果。调用它时，你得到的是宏所写出的内容。这对格式化字符串来说没问题，但有时你想要一个能返回数字、列表或“是/否”答案的宏。
 
-技巧是定义一个接受名为 `returns` 的特殊参数的宏，然后通过 [`as_function`](/template-functions/as_function/) 过滤器调用它。这使宏的行为像普通的函数调用一样。
+技巧是定义一个接受名为 `returns` 的特殊参数的宏，然后通过 [`as_function`](/home-assistant/template-functions/as_function/) 过滤器调用它。这使宏的行为像普通的函数调用一样。
 
 {% example %}
 template: |
@@ -113,8 +113,8 @@ output: "It's a switch!"
 
 ## 后续步骤
 
-- 查看[模板函数参考](/template-functions/)，了解现有的过滤器和函数，也许已经有能满足你需求的功能。
-- 有关返回值的宏的详细信息，请参阅 [`as_function`](/template-functions/as_function/)。
-- 有关模板的概念基础，请参阅[模板语法](/docs/templating/syntax/)和[循环与条件](/docs/templating/loops-and-conditions/)。
+- 查看[模板函数参考](/home-assistant/template-functions/)，了解现有的过滤器和函数，也许已经有能满足你需求的功能。
+- 有关返回值的宏的详细信息，请参阅 [`as_function`](/home-assistant/template-functions/as_function/)。
+- 有关模板的概念基础，请参阅[模板语法](/home-assistant/docs/templating/syntax/)和[循环与条件](/home-assistant/docs/templating/loops-and-conditions/)。
 
 {% include template_functions/stuck.md %}

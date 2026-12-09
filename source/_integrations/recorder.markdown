@@ -9,7 +9,7 @@ related:
 
 **Recorder**（记录器）{% term integration %} 将 Home Assistant 实体的历史记录存储在数据库中。每当一个{% term entity %}改变状态时，例如灯被打开、传感器报告新的温度、或门被打开，记录器都会将该变化写入数据库。它还可以存储系统中发生的事件，从而可以回顾过去，查看家中发生了什么。
 
-Home Assistant 的许多功能都依赖于这些存储的数据。[**History**（历史）](/integrations/history/)和[**Activity**（活动）](/integrations/logbook/)面板、仪表盘卡片上显示的图表，以及[长期统计](/docs/configuration/long-term-statistics/)都从记录器维护的数据库中读取数据。如果没有记录器，Home Assistant 仍然会显示您家中的当前状态，但不会为这些功能保留历史记录。
+Home Assistant 的许多功能都依赖于这些存储的数据。[**History**（历史）](/home-assistant/integrations/history/)和[**Activity**（活动）](/home-assistant/integrations/logbook/)面板、仪表盘卡片上显示的图表，以及[长期统计](/home-assistant/docs/configuration/long-term-statistics/)都从记录器维护的数据库中读取数据。如果没有记录器，Home Assistant 仍然会显示您家中的当前状态，但不会为这些功能保留历史记录。
 
 数据流如下所示：
 
@@ -20,16 +20,16 @@ Home Assistant 的许多功能都依赖于这些存储的数据。[**History**�
 
 下图展示了数据如何从家中的变化出发，经过记录器，进入数据库，再输出到向您展示随时间变化情况的功能。
 
-<p class='img'><img class='invertDark' src='/images/integrations/recorder/recorder-overview.png' alt="Diagram showing how the Recorder integration writes state changes and events to a database that history, activity, dashboard graphs, and statistics read from.">
+<p class='img'><img class='invertDark' src='/home-assistant/images/integrations/recorder/recorder-overview.png' alt="Diagram showing how the Recorder integration writes state changes and events to a database that history, activity, dashboard graphs, and statistics read from.">
 Recorder 集成如何将状态变化和事件写入数据库，供其他功能读取。
 </p>
 
 ## 支持的数据库
 
-**Recorder** 集成默认作为 [**History**](/integrations/history/) 集成的依赖项启用。
+**Recorder** 集成默认作为 [**History**](/home-assistant/integrations/history/) 集成的依赖项启用。
 
 {% important %}
-此集成会不断保存数据。如果您使用默认配置，数据将保存在安装 Home Assistant 的存储介质上。对于使用 SD 卡的 Raspberry Pi，这可能会影响系统的响应速度和存储介质（SD 卡）的使用寿命。因此建议将 [commit_interval](/integrations/recorder#commit_interval) 设置为更高的值，例如 30 秒，限制存储的数据量（例如通过排除设备），或将数据存储在其他位置（例如另一台系统）。
+此集成会不断保存数据。如果您使用默认配置，数据将保存在安装 Home Assistant 的存储介质上。对于使用 SD 卡的 Raspberry Pi，这可能会影响系统的响应速度和存储介质（SD 卡）的使用寿命。因此建议将 [commit_interval](/home-assistant/integrations/recorder#commit_interval) 设置为更高的值，例如 30 秒，限制存储的数据量（例如通过排除设备），或将数据存储在其他位置（例如另一台系统）。
 {% endimportant %}
 
 Home Assistant 使用 [SQLAlchemy](https://www.sqlalchemy.org/)，它是一个对象关系映射器（ORM）。这使得可以使用多种数据库解决方案。
@@ -164,7 +164,7 @@ recorder:
 
 {% include common-tasks/filters.md %}
 
-如果您只想在 **Activity** 面板中隐藏事件，请查看 [Activity 集成](/integrations/logbook/)。但如果您对某些事件有隐私方面的顾虑，或者既不希望它们出现在历史中也不希望出现在活动中，则应使用 `recorder` 集成的 `exclude`/`include` 选项。这样它们甚至不会进入您的数据库，您可以通过排除某些经常记录的事件（如 `sensor.last_boot`）来减少存储并保持数据库较小。
+如果您只想在 **Activity** 面板中隐藏事件，请查看 [Activity 集成](/home-assistant/integrations/logbook/)。但如果您对某些事件有隐私方面的顾虑，或者既不希望它们出现在历史中也不希望出现在活动中，则应使用 `recorder` 集成的 `exclude`/`include` 选项。这样它们甚至不会进入您的数据库，您可以通过排除某些经常记录的事件（如 `sensor.last_boot`）来减少存储并保持数据库较小。
 
 #### 常见过滤示例
 
@@ -387,13 +387,13 @@ pip3 install psycopg2
 ```bash
 createuser USER_NAME
 ```
-其中 `USER_NAME` 是运行 Home Assistant 实例的用户名（参见[保护您的安装](/docs/configuration/securing/)）。
+其中 `USER_NAME` 是运行 Home Assistant 实例的用户名（参见[保护您的安装](/home-assistant/docs/configuration/securing/)）。
 
 然后将以下行添加到您的 [`pg_hba.conf`](https://www.postgresql.org/docs/current/static/auth-pg-hba-conf.html)：
 
 `local  DB_NAME USER_NAME peer`
 
-其中 `DB_NAME` 是您的数据库名称，`USER_NAME` 是运行 Home Assistant 实例的用户名（参见[保护您的安装](/docs/configuration/securing/)）。
+其中 `DB_NAME` 是您的数据库名称，`USER_NAME` 是运行 Home Assistant 实例的用户名（参见[保护您的安装](/home-assistant/docs/configuration/securing/)）。
 
 之后重新加载 PostgreSQL 配置：
 ```bash

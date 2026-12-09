@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作在 Assist 卫星设备上播报一条消息，例如让全屋知道晚饭做好了。
 
-如果您提供文本，卫星设备会使用其配置的[管道（pipeline）](/voice_control/voice_remote_local_assistant/)的[文本转语音（text-to-speech）](/integrations/tts/)系统将其转换为音频。您也可以提供媒体 ID 来播放自己的音频。
+如果您提供文本，卫星设备会使用其配置的[管道（pipeline）](/home-assistant/voice_control/voice_remote_local_assistant/)的[文本转语音（text-to-speech）](/home-assistant/integrations/tts/)系统将其转换为音频。您也可以提供媒体 ID 来播放自己的音频。
 
 {% include actions/ui_header.md %}
 

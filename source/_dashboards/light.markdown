@@ -17,7 +17,7 @@ related:
 灯光卡片允许您更改灯光的亮度。
 
 <p class='img'>
-<img src='/images/dashboards/light_card.png' alt='灯光卡片的截图'>
+<img src='/home-assistant/images/dashboards/light_card.png' alt='灯光卡片的截图'>
 灯光卡片的截图。
 </p>
 
@@ -40,7 +40,7 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
   default: 实体名称
 icon:
@@ -50,15 +50,15 @@ icon:
   default: 实体域图标
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 hold_action:
   required: false
-  description: 长按卡片时执行的操作。参见[操作文档](/dashboards/actions/#hold-action)。
+  description: 长按卡片时执行的操作。参见[操作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的操作。参见[操作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的操作。参见[操作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -86,6 +86,6 @@ name: My Office
 ```
 
 <p class='img'>
-<img src='/images/dashboards/light_complex_card.png' alt='灯光卡片的截图'>
+<img src='/home-assistant/images/dashboards/light_complex_card.png' alt='灯光卡片的截图'>
 灯光卡片名称的截图。
 </p>

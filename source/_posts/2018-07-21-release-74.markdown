@@ -10,14 +10,14 @@ categories:
 - Core
 og_image: /images/blog/2018-07-0.74/paulus_guido.jpg
 ---
-<a href='/integrations/#version/0.74'><img src='/images/blog/2018-07-0.74/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.74'><img src='/home-assistant/images/blog/2018-07-0.74/components.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant 0.74 发布时间到！🎉
 
 本周我们得知，Python 之父 Guido van Rossum 在掌舵近 30 年后，将永久卸任 Python 领导者的职务。Guido 并未直接参与 Home Assistant 的开发，但他创造了 Python，并且是构建 asyncio 团队的一员——这些技术构成了 Home Assistant 的基础，也是我们如此快速和稳健的原因。在 Guido 的引领下，Python 社区成长为非常友好和开放的社区，这对我们以及其他技术社区都是巨大的激励。感谢你所做的一切，Guido！
 
 <p class='img'>
-<img src='/images/blog/2018-07-0.74/paulus_guido.jpg' alt='Photo of Paulus, founder of Home Assistant, and Guido, founder of Python.'>
+<img src='/home-assistant/images/blog/2018-07-0.74/paulus_guido.jpg' alt='Photo of Paulus, founder of Home Assistant, and Guido, founder of Python.'>
 Paulus 与 Guido 在 PyCon US 2018
 </p>
 

@@ -23,11 +23,11 @@ og_image: /images/screenshots/ui2015.png
 
 [self]: /blog/2015/08/31/version-7-revamped-ui-and-improved-distribution/#read-more
 
-而在 Ryan 修复分发问题的同时，我一直努力为 Home Assistant 进行改头换面。我们看起来已经相当不错，但对于拥有许多设备的用户来说，缺少合适的组织方式。新 UI 不再为每个实体提供一张卡片，而是按组和域（domain）提供卡片。[演示](/demo/) 已更新，所以去试用一下吧。
+而在 Ryan 修复分发问题的同时，我一直努力为 Home Assistant 进行改头换面。我们看起来已经相当不错，但对于拥有许多设备的用户来说，缺少合适的组织方式。新 UI 不再为每个实体提供一张卡片，而是按组和域（domain）提供卡片。[演示](/home-assistant/demo/) 已更新，所以去试用一下吧。
 
 <p class='img'>
-  <a href='/demo/'>
-    <img src='/images/screenshots/ui2015.png' />
+  <a href='/home-assistant/demo/'>
+    <img src='/home-assistant/images/screenshots/ui2015.png' />
   </a>
   新 UI 的截图
 </p>
@@ -55,7 +55,7 @@ hass --config /home/paulus/home-assistant-config
 最后但同样重要的是：新平台！
 
 __MQTT 传感器和开关__
-<img src='/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@sfam](https://github.com/sfam) 为我们带来了另外两个 MQTT 平台，以扩展我们与 MQTTT 的集成：[sensor][mqtt-sensor] 和 [switch][mqtt-switch]。两个平台都要求 MQTT 组件连接到代理（broker）。
+<img src='/home-assistant/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@sfam](https://github.com/sfam) 为我们带来了另外两个 MQTT 平台，以扩展我们与 MQTTT 的集成：[sensor][mqtt-sensor] 和 [switch][mqtt-switch]。两个平台都要求 MQTT 组件连接到代理（broker）。
 
 [mqtt-sensor]: /integrations/sensor.mqtt/
 [mqtt-switch]: /integrations/switch.mqtt/
@@ -79,7 +79,7 @@ switch:
 ```
 
 __Actiontec MI424WR Verizon FIOS 无线路由器__
-<img src='/images/supported_brands/actiontec.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Nolan](https://github.com/nkgilley) 贡献了对 Actiontec 无线路由器的支持。
+<img src='/home-assistant/images/supported_brands/actiontec.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Nolan](https://github.com/nkgilley) 贡献了对 Actiontec 无线路由器的支持。
 
 ```yaml
 # Example configuration.yaml entry

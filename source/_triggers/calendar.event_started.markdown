@@ -81,13 +81,13 @@ offset:
 
 例如，在动作（action）中使用 `{{ trigger.calendar_event.summary }}` 可以在通知中包含事件的标题。
 
-有关日历事件的所有属性，请参阅[日历触发器](/docs/automation/trigger-data/#calendar-triggers)。
+有关日历事件的所有属性，请参阅[日历触发器](/home-assistant/docs/automation/trigger-data/#calendar-triggers)。
 
 ## 了解更多
 
 - 请注意，日历每 15 分钟读取一次。测试时，请确保您规划的事件距离当前时间不少于 15 分钟，否则您的 {% term trigger %} 可能不会触发。
 - 您还可以基于日历 {% term entity %} 的状态创建自动化。
-- 日历触发器通常不应使用 `single` 自动化模式，以确保在多个事件同时开始时触发器能够触发。例如，请改用 `queued` 或 `parallel`。有关这些模式的详细信息，请参阅[自动化模式](/docs/automation/modes/)页面。
+- 日历触发器通常不应使用 `single` 自动化模式，以确保在多个事件同时开始时触发器能够触发。例如，请改用 `queued` 或 `parallel`。有关这些模式的详细信息，请参阅[自动化模式](/home-assistant/docs/automation/modes/)页面。
 
 {% include triggers/try_it.md %}
 

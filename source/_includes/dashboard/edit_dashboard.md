@@ -11,4 +11,4 @@
      - 这意味着当新的仪表盘元素可用时，它将不再自动更新。
      - 一旦您接管了控制权，就无法让此特定仪表盘恢复自动更新。不过，您可以创建一个新的默认仪表盘。
      - 要继续，请在对话框中选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **接管控制**。
-2. 在您的仪表盘中[添加卡片并自定义动作和功能](/dashboards/cards/#adding-cards-to-your-dashboard)。
+2. 在您的仪表盘中[添加卡片并自定义动作和功能](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)。

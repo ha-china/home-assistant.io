@@ -16,7 +16,7 @@ ha_domain: melnor
 
 {% include integrations/config_flow.md %}
 
-一旦 [Bluetooth](/integrations/bluetooth/) 集成启用并正常工作，Melnor Bluetooth 集成将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth/) 集成启用并正常工作，Melnor Bluetooth 集成将自动发现设备。
 
 ## 故障排除
 

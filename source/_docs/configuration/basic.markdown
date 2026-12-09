@@ -17,7 +17,7 @@ related:
 2. 要更改位置或半径，请前往 {% my general title="**Settings** > **System** > **Home information**" %}。
    - 在 **Location** 下，选择 **Edit**。这将打开住宅地理位置区域（zone）编辑器。
    - 然后，在地图上调整位置和半径。这些更改会自动保存。
-      <img class="no-shadow" src='/images/docs/configuration/change_location_radius.webp' alt='Screencast showing how to zoom and pan to change location and radius on the Edit home page'>
+      <img class="no-shadow" src='/home-assistant/images/docs/configuration/change_location_radius.webp' alt='Screencast showing how to zoom and pan to change location and radius on the Edit home page'>
    - 要添加新的地理位置区域，请选择 **Create zone**。
    - 要编辑现有的地理位置区域，请选择其旁边的 {% icon "mdi:pencil" %} 编辑图标。然后您可以更改其名称、图标和半径等设置。
    - 要应用您的更改，请选择 **Save**。
@@ -30,15 +30,15 @@ related:
      - **Country**（国家）
      - **Language**（语言）
    - 要应用您的更改，请选择 **Save**。
-4. 要更改与网络相关的配置，例如网络名称、Home Assistant URL 或 HTTP 服务器设置，请前往 {% my network title="**Settings** > **System** > **Network**" %}。有关设置和步骤，请参阅[网络](/docs/configuration/network/)。
+4. 要更改与网络相关的配置，例如网络名称、Home Assistant URL 或 HTTP 服务器设置，请前往 {% my network title="**Settings** > **System** > **Network**" %}。有关设置和步骤，请参阅[网络](/home-assistant/docs/configuration/network/)。
 5. 故障排除：如果某些设置呈灰色且无法编辑，这是因为它们是在 {% term "`configuration.yaml`" %} 文件中定义的。
    - 如果您更希望在 UI 中编辑这些设置，则必须从 {% term "`configuration.yaml`" %} 文件中删除这些条目。
-   - 有关 YAML 中常规设置的更多信息，请参阅 [Home Assistant Core 集成文档](/integrations/homeassistant/)。
+   - 有关 YAML 中常规设置的更多信息，请参阅 [Home Assistant Core 集成文档](/home-assistant/integrations/homeassistant/)。
 
 ## 与住宅常规信息相关的动作
 
-此处描述的设置由 [Home Assistant Core 集成](/integrations/homeassistant/)管理。如果您对核心集成中可用的动作（action）感兴趣，请查看相关文档。
+此处描述的设置由 [Home Assistant Core 集成](/home-assistant/integrations/homeassistant/)管理。如果您对核心集成中可用的动作（action）感兴趣，请查看相关文档。
 
 ## 更改显示名称和用户名
 
-要更改个人的显示名称或用户名，请参阅[用户配置](/docs/configuration/user-configuration/)。
+要更改个人的显示名称或用户名，请参阅[用户配置](/home-assistant/docs/configuration/user-configuration/)。

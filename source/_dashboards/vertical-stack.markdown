@@ -11,7 +11,7 @@ related:
 垂直堆叠卡片允许您将多张卡片组合在一起，使它们始终位于同一列中。
 
 <p class='img'>
-<img src='/images/dashboards/edit-dashboard.webp' alt='Screencast showing how to edit a dashboard customize a vertical stack card'>
+<img src='/home-assistant/images/dashboards/edit-dashboard.webp' alt='Screencast showing how to edit a dashboard customize a vertical stack card'>
 演示如何编辑仪表盘并自定义垂直堆叠卡片的屏幕录像。
 </p>
 
@@ -53,7 +53,7 @@ cards:
 ```
 
 <p class="img">
-  <img src="/images/dashboards/vertical-stack.png" alt="Picture- and entities-card in a stack">
+  <img src="/home-assistant/images/dashboards/vertical-stack.png" alt="Picture- and entities-card in a stack">
   堆叠中的图片卡片和实体卡片。
 </p>
 
@@ -76,6 +76,6 @@ cards:
 ```
 
 <p class="img">
-  <img src="/images/dashboards/vertical-horizontal-stack.png" alt="Create a grid layout using vertical and horizontal stack">
+  <img src="/home-assistant/images/dashboards/vertical-horizontal-stack.png" alt="Create a grid layout using vertical and horizontal stack">
   使用垂直堆叠和水平堆叠创建网格布局。
 </p>

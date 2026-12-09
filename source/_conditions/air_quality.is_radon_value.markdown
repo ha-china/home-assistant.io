@@ -104,9 +104,9 @@ condition: |
 
 - 此条件适用于具有氡设备类别的传感器。
 - 支持的氡单位为 `Bq/m³` 和 `pCi/L`。阈值和传感器可以使用不同的单位。Home Assistant 会在比较前将两者都换算为 Bq/m³，因此 4 pCi/L 和 148 Bq/m³ 会被视为同一水平。
-- 支持的阈值可以使用固定值、具有氡设备类别的传感器、具有氡设备类别的数值实体，或来自[输入数字集成](/integrations/input_number/)的用户创建的{% term helper %}。使用实体时，每次运行条件都会读取其当前值。
+- 支持的阈值可以使用固定值、具有氡设备类别的传感器、具有氡设备类别的数值实体，或来自[输入数字集成](/home-assistant/integrations/input_number/)的用户创建的{% term helper %}。使用实体时，每次运行条件都会读取其当前值。
 - 状态为 `unavailable` 或 `unknown` 的实体在评估条件时会被跳过。使用 **Any** 时，至少有一个剩余的有效传感器必须匹配。使用 **All** 时，每一个剩余的有效传感器都必须匹配。
-- 氡属于室内空气质量问题，因此在判断房间是否需要通风时，它通常与[二氧化碳浓度值](/conditions/air_quality.is_co2_value/)和[挥发性有机化合物浓度值](/conditions/air_quality.is_voc_value/)搭配使用效果很好。
+- 氡属于室内空气质量问题，因此在判断房间是否需要通风时，它通常与[二氧化碳浓度值](/home-assistant/conditions/air_quality.is_co2_value/)和[挥发性有机化合物浓度值](/home-assistant/conditions/air_quality.is_voc_value/)搭配使用效果很好。
 
 {% include conditions/try_it.md %}
 

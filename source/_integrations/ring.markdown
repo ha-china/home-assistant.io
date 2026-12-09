@@ -51,11 +51,11 @@ Home Assistant 目前支持以下设备类型：
 
 ### 按钮
 
-启用 [Ring 集成](/integrations/ring)后，您就可以开始使用按钮平台。目前，它支持通过可视对讲开门。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用按钮平台。目前，它支持通过可视对讲开门。
 
 ### 摄像头
 
-启用 [Ring 集成](/integrations/ring)后，您就可以开始使用摄像头平台。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用摄像头平台。
 目前，它支持门铃和摄像头。
 提供两个摄像头实体：`live_view` 和 `last_recording`。
 `last_recording` 默认处于禁用状态。
@@ -66,11 +66,11 @@ Home Assistant 目前支持以下设备类型：
 
 #### 双向音频
 
-如果您的 Ring 门铃或摄像头在 Ring 应用中支持双向通话，您可以在 Home Assistant 中通过实时查看摄像头实体进行通话。具体步骤请参阅[通过摄像头通话](/integrations/camera/#talking-through-a-camera)。
+如果您的 Ring 门铃或摄像头在 Ring 应用中支持双向通话，您可以在 Home Assistant 中通过实时查看摄像头实体进行通话。具体步骤请参阅[通过摄像头通话](/home-assistant/integrations/camera/#talking-through-a-camera)。
 
 双向音频有以下要求：
 
-- 在 {% my labs title="**Settings** > **System** > **Labs**" %} 中启用了**双向音频**预览功能。更多信息请参阅 [Home Assistant Labs](/integrations/labs/)。
+- 在 {% my labs title="**Settings** > **System** > **Labs**" %} 中启用了**双向音频**预览功能。更多信息请参阅 [Home Assistant Labs](/home-assistant/integrations/labs/)。
 - 您使用的是 `live_view` 摄像头实体。`last_recording` 摄像头实体不支持双向音频。
 - Home Assistant 需通过 HTTPS 打开，因为浏览器只允许通过安全连接访问麦克风。iPhone 或 iPad 上的 Home Assistant 应用（2026.10.3 或更高版本）以及 Android 上的应用（2026.12.1 或更高版本）也支持通过 HTTP 进行双向音频。
 
@@ -80,9 +80,9 @@ Home Assistant 目前支持以下设备类型：
 
 ### 传感器
 
-启用 [Ring 集成](/integrations/ring)后，您就可以开始使用传感器平台。目前，它支持已订阅视频设备的电池电量、Wi-Fi 信号和最近录制时间戳。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用传感器平台。目前，它支持已订阅视频设备的电池电量、Wi-Fi 信号和最近录制时间戳。
 
-`last_recording` 时间戳传感器[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。启用后，它会显示 Ring 创建最新可用录制的时间。在 Home Assistant 获取录制历史之前，其状态为 `unknown`。
+`last_recording` 时间戳传感器[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。启用后，它会显示 Ring 创建最新可用录制的时间。在 Home Assistant 获取录制历史之前，其状态为 `unknown`。
 
 音量传感器正在被数字实体取代，后者允许设置音量。您应在 2025.4.0 版本之前将所有使用音量传感器的自动化迁移到数字实体。
 
@@ -93,18 +93,18 @@ Home Assistant 目前支持以下设备类型：
 
 ### 开关
 
-启用 [Ring 集成](/integrations/ring)后，您就可以开始使用开关平台。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用开关平台。
 
 - 移动侦测 - 开启和关闭摄像头的移动侦测。
 - 家内门铃提示 - 开启和关闭连接到 Ring 门铃的机械或数字门铃提示器。
 
 ### 灯
 
-启用 [Ring 集成](/integrations/ring)后，您就可以开始使用灯平台。这将为每个支持灯的摄像头（例如泛光灯）添加一个灯。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用灯平台。这将为每个支持灯的摄像头（例如泛光灯）添加一个灯。
 
 ### 数字
 
-启用 [Ring 集成](/integrations/ring)后，您就可以开始使用数字平台。
+启用 [Ring 集成](/home-assistant/integrations/ring)后，您就可以开始使用数字平台。
 目前，它支持显示和设置门铃/门铃提示器响铃音量、可视对讲语音音量和可视对讲麦克风音量。
 
 ## 数据更新
@@ -202,8 +202,8 @@ mode: single
 
 ### 保存 Ring 门铃捕获的视频
 
-您可以使用 [downloader](/integrations/downloader) 以及 [automation](/integrations/automation) 或 [python_script](/integrations/python_script) 在本地保存 Ring 门铃捕获的最新视频。
-首先，通过将以下内容添加到您的 `configuration.yaml` 中，在您的配置中启用 [downloader](/integrations/downloader) 集成。
+您可以使用 [downloader](/home-assistant/integrations/downloader) 以及 [automation](/home-assistant/integrations/automation) 或 [python_script](/home-assistant/integrations/python_script) 在本地保存 Ring 门铃捕获的最新视频。
+首先，通过将以下内容添加到您的 `configuration.yaml` 中，在您的配置中启用 [downloader](/home-assistant/integrations/downloader) 集成。
 
 ```yaml
 downloader:

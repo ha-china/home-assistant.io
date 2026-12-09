@@ -40,7 +40,7 @@ action: |
 ## 注意事项
 
 - Home Assistant 会自动注册 webhook。仅当出现连接问题（例如事件停止到达）时，才使用此动作进行恢复。
-- 该 webhook 需要您的 Home Assistant 实例能够从互联网访问。更多详情，请参阅 [Netatmo 集成文档](/integrations/netatmo/)。
+- 该 webhook 需要您的 Home Assistant 实例能够从互联网访问。更多详情，请参阅 [Netatmo 集成文档](/home-assistant/integrations/netatmo/)。
 
 {% include actions/try_it.md %}
 

@@ -9,7 +9,7 @@ related:
 
 **Emulated Kasa** {% term integration %} 集成会模拟一个 TP-Link Kasa 智能插座，并向本地网络中任何可能请求的设备公布已配置设备的用电量。
 
-例如，[Sense Energy Monitor](/integrations/sense) 可以使用它来识别用电量。
+例如，[Sense Energy Monitor](/home-assistant/integrations/sense) 可以使用它来识别用电量。
 
 配置中包含一个要公开的实体（entity）列表，并带有用于发布名称和当前用电量的属性。
 如果该实体是传感器，除非定义了 power 字段，否则其值将作为当前用电量上报。

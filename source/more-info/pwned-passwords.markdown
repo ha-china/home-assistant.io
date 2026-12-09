@@ -57,7 +57,7 @@ description: "应用中不安全机密信息的警告意味着什么，如何查
 
 - 使用 {% term "Home Assistant Supervisor" %} 的安装，例如 {% term "Home Assistant Operating System" %}。
   - 其他安装类型（例如 Home Assistant Container）没有应用，也不会运行此检查。
-- 能够访问 Home Assistant 的[命令行](/common-tasks/os/#home-assistant-via-the-command-line)。
+- 能够访问 Home Assistant 的[命令行](/home-assistant/common-tasks/os/#home-assistant-via-the-command-line)。
 
 ### 开启或关闭该检查
 

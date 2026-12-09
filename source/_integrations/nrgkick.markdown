@@ -86,7 +86,7 @@ Password:
 该集成会创建以下传感器：
 
 {% tip %}
-将充电器添加到 [Home Assistant 能源仪表盘](/home-energy-management/)是此集成最实用的功能之一。建议将 **Total charged energy** 传感器添加到能源仪表盘配置中。
+将充电器添加到 [Home Assistant 能源仪表盘](/home-assistant/home-energy-management/)是此集成最实用的功能之一。建议将 **Total charged energy** 传感器添加到能源仪表盘配置中。
 {% endtip %}
 
 #### 设备信息
@@ -183,7 +183,7 @@ Password:
 - **Domestic plug 2 temperature**（°C）：家用配件第 2 引脚温度。
 
 {% important %}
-标记有 \*\* 的传感器默认处于禁用状态。如果要使用它们，需要先启用。有关如何操作的详细信息，请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
+标记有 \*\* 的传感器默认处于禁用状态。如果要使用它们，需要先启用。有关如何操作的详细信息，请参阅[启用或禁用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
 {% endimportant %}
 
 ### 设备跟踪器

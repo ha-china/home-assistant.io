@@ -54,7 +54,7 @@ zone:
   required: true
   type: string
 for:
-  description: 该区域必须保持空置多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟、秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 该区域必须保持空置多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟、秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -65,7 +65,7 @@ for:
 - 当地理区域的状态为 `0` 时，该区域为空置。
 - 如果地理区域的状态为 `unknown` 或 `unavailable`，Home Assistant 不会将该区域视为空置。
 - 此触发器在地理区域从有人占用变为空置时触发。区域保持空置期间不会再次触发。
-- 若要在地理区域变为有人占用时做出反应，请使用[地理区域有人占用](/triggers/zone.occupancy_detected/)。
+- 若要在地理区域变为有人占用时做出反应，请使用[地理区域有人占用](/home-assistant/triggers/zone.occupancy_detected/)。
 
 {% include triggers/try_it.md %}
 

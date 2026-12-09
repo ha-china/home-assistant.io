@@ -4,7 +4,7 @@ ha_release: 2026.9
 ha_domain: collection_image
 ---
 
-**Collection image** {% term integration %} 集成（integration）会基于集成设置时选择的一个或多个[媒体源文件夹](/integrations/media_source)创建一个[图片实体（entity）](/integrations/image/)。系统会从所选文件夹中随机选择一张图片并显示在该图片实体中。
+**Collection image** {% term integration %} 集成（integration）会基于集成设置时选择的一个或多个[媒体源文件夹](/home-assistant/integrations/media_source)创建一个[图片实体（entity）](/home-assistant/integrations/image/)。系统会从所选文件夹中随机选择一张图片并显示在该图片实体中。
 此图片实体可用于在前端图片卡片中显示动态图片，或作为动态视图背景。
 
 {% include integrations/config_flow.md %}

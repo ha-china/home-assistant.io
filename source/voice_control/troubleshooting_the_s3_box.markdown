@@ -23,16 +23,16 @@ ESP32-S3-BOX-3 显示无法连接到 Wi-Fi 的消息。
 
 2. 下一步是确保您输入了正确的 Wi-Fi 密码。根据您是否安装了 ESPHome 应用，按照**选项 1**或**选项 2**中的步骤操作。
    - **选项 1**：您没有安装 ESPHome 应用，或者您有该应用但**没有**采用（adopt）ESP32-S3-BOX-3。如果设备显示为绿色，则表示未被采用。
-      ![ESP32-S3-BOX-3 not adopted](/images/assist/esp32-not-adopted.png)
+      ![ESP32-S3-BOX-3 not adopted](/home-assistant/images/assist/esp32-not-adopted.png)
      1. 确保 USB 线已插入 ESP32-S3-BOX-3。
      2. 前往 [ESPHome 项目网站](https://esphome.io/projects/index.html)，选择**连接**按钮，然后选择**更改 Wi-Fi**。
    - **选项 2**：您已经安装了 ESPHome 应用，并在 ESPHome 仪表盘上采用了 ESP32-S3-BOX-3。
      1. 确保 USB 线已插入 ESP32-S3-BOX-3。
      2. 在 Home Assistant 中，前往 [**设置** > **应用** > **ESPHome**](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome)，然后选择**打开 Web UI**。
      3. 在 **ESP32-S3-BOX-3** 应用上，选择编辑。
-       ![ESP32-S3-BOX-3 open config file](/images/assist/esps32-s3-edit-config.png)
+       ![ESP32-S3-BOX-3 open config file](/home-assistant/images/assist/esps32-s3-edit-config.png)
         - 结果：将打开一个编辑器，显示配置文件。
-       ![ESP32-S3-BOX-3 edit config file](/images/assist/esp32-edit-wifi-credentials.png)
+       ![ESP32-S3-BOX-3 edit config file](/home-assistant/images/assist/esp32-edit-wifi-credentials.png)
      4. 在 **wifi** 部分，检查它是否引用了 `secrets` 文件（包含 `!secret`）。
         如果不包含 **wifi** 部分，请输入以下部分：
 
@@ -43,9 +43,9 @@ ESP32-S3-BOX-3 显示无法连接到 Wi-Fi 的消息。
         ```
 
      5. 关闭编辑器，然后在概览中选择**密钥（Secrets）**。
-        ![ESP32-S3-BOX-3 open config file](/images/assist/esp32-open-secrets.png)
+        ![ESP32-S3-BOX-3 open config file](/home-assistant/images/assist/esp32-open-secrets.png)
      6. 输入您的 Wi-Fi 凭据。
-        ![ESP32-S3-BOX-3 open config file](/images/assist/esp32-edit-secrets.png)
+        ![ESP32-S3-BOX-3 open config file](/home-assistant/images/assist/esp32-edit-secrets.png)
 
 ## 安装后 Wi-Fi 对话框从未显示
 
@@ -76,9 +76,9 @@ ESP32-S3-BOX-3 显示没有 Home Assistant 的消息。
    - 如果您有带 VLAN 的复杂网络设置，请确保它在同一 VLAN 中。
 3. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
    - 如果设备显示为**已发现**，请选择**添加**。
-     ![ESP32-S3-BOX-3 open config file](/images/assist/esp32-discovered.png)
+     ![ESP32-S3-BOX-3 open config file](/home-assistant/images/assist/esp32-discovered.png)
    - 如果未被发现，请选择[**添加集成** > **ESPHome**](https://my.home-assistant.io/redirect/config_flow_start/?domain=esphome)。
 4. 如果您看到下面的界面，但列表中没有 ESP32-S3-BOX-3，请选择**设置另一个 ESPHome 实例**。
 
-   ![ESP32-S3-BOX-3 open config file](/images/assist/esp32-s3-box-not-discovered.png)
+   ![ESP32-S3-BOX-3 open config file](/home-assistant/images/assist/esp32-s3-box-not-discovered.png)
    - 前往您的路由器，找到您设备的 IP 地址或主机名，然后输入它。

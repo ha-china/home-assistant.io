@@ -60,7 +60,7 @@ behavior:
 for:
   description: >
     门必须保持打开多长时间后触发器才会触发。
-    接受时长值，例如 `00:00:10` 表示 10 秒。所有可接受的格式请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    接受时长值，例如 `00:00:10` 表示 10 秒。所有可接受的格式请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,7 +73,7 @@ for:
 ## 了解更多
 
 - 使用门磁传感器或设备类为门（door）的门罩（cover）。
-- 车库门有自己的触发器。要在车库门打开时作出反应，请使用[车库门已打开](/triggers/garage_door.opened/)。
+- 车库门有自己的触发器。要在车库门打开时作出反应，请使用[车库门已打开](/home-assistant/triggers/garage_door.opened/)。
 - 如果实体从**不可用**或**未知**状态恢复，该恢复不算作门被打开。
 - **至少持续**选项只有在门在你设置的整个时间段内保持打开时才会触发自动化。
 

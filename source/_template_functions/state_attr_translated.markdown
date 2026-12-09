@@ -15,7 +15,7 @@ related_functions:
   - states
 ---
 
-`state_attr_translated` 模板函数返回 {% term entity %} 的属性值，并翻译为您配置的语言。[`state_attr`](/template-functions/state_attr/) 返回原始属性值，而此函数返回界面中显示的本地化版本。
+`state_attr_translated` 模板函数返回 {% term entity %} 的属性值，并翻译为您配置的语言。[`state_attr`](/home-assistant/template-functions/state_attr/) 返回原始属性值，而此函数返回界面中显示的本地化版本。
 
 当您显示由 {% term integrations %} 翻译过的属性值时，这非常有用，例如 HVAC 模式、风扇模式或预设名称。例如，如果您的 Home Assistant 设置为法语，`state_attr_translated("climate.living_room", "hvac_action")` 可能会返回 _"Chauffage"_ 而不是 `heating`。
 

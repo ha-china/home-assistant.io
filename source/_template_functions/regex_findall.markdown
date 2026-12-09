@@ -15,7 +15,7 @@ related_functions:
   - regex_replace
 ---
 
-`regex_findall` 模板过滤器会查找字符串中正则表达式（regex）模式的所有匹配项，并以列表形式返回。正则表达式是一种特殊的文本模式，用于描述你要查找的内容。[`regex_search`](/template-functions/regex_search/) 只是告诉你某个模式是否存在，而 `regex_findall` 会收集每一个匹配项，并将它们全部返回给你。
+`regex_findall` 模板过滤器会查找字符串中正则表达式（regex）模式的所有匹配项，并以列表形式返回。正则表达式是一种特殊的文本模式，用于描述你要查找的内容。[`regex_search`](/home-assistant/template-functions/regex_search/) 只是告诉你某个模式是否存在，而 `regex_findall` 会收集每一个匹配项，并将它们全部返回给你。
 
 当你需要从文本值中提取多段数据时，这非常有用。例如，你可能想从传感器的状态字符串中提取所有数字、从日志消息中提取所有 IP 地址，或者收集文本属性中提到的所有实体（entity）ID。结果是一个列表，因此你可以统计匹配项的数量、遍历它们，或按索引选取特定的一个。
 
@@ -62,7 +62,7 @@ ignorecase:
 
 ## 统计匹配数量
 
-由于结果是一个列表，你可以使用 [`length`](/template-functions/length/) 过滤器来统计找到了多少个匹配项。
+由于结果是一个列表，你可以使用 [`length`](/home-assistant/template-functions/length/) 过滤器来统计找到了多少个匹配项。
 
 {% example %}
 template: |

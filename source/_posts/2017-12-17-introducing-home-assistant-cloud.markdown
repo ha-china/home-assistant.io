@@ -28,7 +28,7 @@ categories: Announcements
 
 ## 开始使用
 
-将 Home Assistant 升级到 0.60，并启用 [`cloud`](/integrations/cloud/) 和 [`config`](/integrations/config/) 组件：
+将 Home Assistant 升级到 0.60，并启用 [`cloud`](/home-assistant/integrations/cloud/) 和 [`config`](/home-assistant/integrations/config/) 组件：
 
 ```yaml
 # Example configuration.yaml entry
@@ -42,7 +42,7 @@ config:
 
 完成后，让 Alexa 发现设备（"Alexa，发现设备"），然后您就可以控制它们了："Alexa，打开 &lt;设备名称&gt;"。
 
-请参阅 [Link 组件配置](/integrations/cloud/)，了解如何筛选哪些设备会暴露给 Alexa。
+请参阅 [Link 组件配置](/home-assistant/integrations/cloud/)，了解如何筛选哪些设备会暴露给 Alexa。
 
 ## 常见问题
 
@@ -50,7 +50,7 @@ _最后更新：2018 年 2 月 22 日_
 
 #### 我记得 Home Assistant 团队不喜欢云端？
 
-您说得对，[我们确实不喜欢](/blog/2016/01/19/perfect-home-automation/#your-system-should-run-at-home-not-in-the-cloud)！Home Assistant Link 并不是运行本地 Home Assistant 实例的替代方案。所有控制和自动化（automation）仍然在本地运行。
+您说得对，[我们确实不喜欢](/home-assistant/blog/2016/01/19/perfect-home-automation/#your-system-should-run-at-home-not-in-the-cloud)！Home Assistant Link 并不是运行本地 Home Assistant 实例的替代方案。所有控制和自动化（automation）仍然在本地运行。
 
 相反，Home Assistant Link 是您本地实例的扩展。它允许与那些迫使我们通过公开可用的云端端点进行通信的公司（如 Amazon Alexa 和 Google Assistant）进行通信。
 

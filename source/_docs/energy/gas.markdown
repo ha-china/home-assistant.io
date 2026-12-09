@@ -11,7 +11,7 @@ Home Assistant 允许您跟踪燃气用量，并轻松地将其与同一时间�
 
 与跟踪单个能源设备类似，Home Assistant 支持跟踪单个设备的燃气用量。此功能允许您监控家中特定设备（例如热泵）的燃气消耗。
 
-您可以通过将一个设备设置为另一个设备的“上游设备”来创建燃气设备的层级结构。这样可以避免重复计算，例如当您有一个主燃气表和各个设备的分表时。有关设置设备层级结构和避免重复计算的更多详细信息，请参阅[单个设备文档](/docs/energy/individual-devices/)。
+您可以通过将一个设备设置为另一个设备的“上游设备”来创建燃气设备的层级结构。这样可以避免重复计算，例如当您有一个主燃气表和各个设备的分表时。有关设置设备层级结构和避免重复计算的更多详细信息，请参阅[单个设备文档](/home-assistant/docs/energy/individual-devices/)。
 
 ## 硬件
 
@@ -27,13 +27,13 @@ P1 端口是荷兰、比利时和卢森堡电表上的标准化端口，它也�
 
 我们与创作者 [Marcel Zuidwijk](https://www.zuidwijk.com) 合作开发了 [SlimmeLezer+](https://www.zuidwijk.com/product/slimmelezer-plus/)。这是一款由 [ESPHome](https://esphome.io) 驱动的高性价比 P1 读取器，可以将这些信息无缝集成到 Home Assistant 中。它在其[网站](https://www.zuidwijk.com/product/slimmelezer-plus/)上销售，固件在 [GitHub](https://github.com/zuidwijk/dsmr) 上开源。
 
-![SlimmeLezer 连接到智能电表的照片](/images/docs/energy/slimmelezer.jpg)
+![SlimmeLezer 连接到智能电表的照片](/home-assistant/images/docs/energy/slimmelezer.jpg)
 
 #### 使用 AI-on-the-edge-device 读取燃气表
 
 [AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) 是一个运行在 ESP32-CAM 上的项目，可以使用 MQTT 的 Home Assistant Discovery 功能完全集成到 Home Assistant 中。它将您的燃气/水/电表显示数字化，并以多种方式提供其数据。
 
-![AI-on-the-edge-device 工作流程的照片](/images/docs/energy/ai-on-the-edge-device.jpg)
+![AI-on-the-edge-device 工作流程的照片](/home-assistant/images/docs/energy/ai-on-the-edge-device.jpg)
 
 #### 使用磁力计读取燃气表
 

@@ -8,7 +8,7 @@ categories: How-To
 og_image: /images/blog/2015-12-influxdb/grafana-graph.png
 ---
 
-<img src='/images/supported_brands/influxdb.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' /><img src='/images/supported_brands/grafana.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
+<img src='/home-assistant/images/supported_brands/influxdb.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' /><img src='/home-assistant/images/supported_brands/grafana.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
 [InfluxDB](https://influxdb.com/) 数据库是一种所谓的时间序列数据库，主要用于存储传感器数据和实时分析。
 
 `influxdb` 组件可以将 Home Assistant 中的所有状态变化传输到外部 [InfluxDB](https://influxdb.com/) 数据库。
@@ -30,7 +30,7 @@ sudo systemctl start influxdb
 如果一切顺利，那么数据库的 Web 界面应该可以通过 `http://localhost:8083/` 访问。请通过 Web 界面或命令行工具 `influx` 创建一个名为 `home_assistant` 的数据库，以供 Home Assistant 使用。
 
 <p class='img'>
-  <img src='/images/blog/2015-12-influxdb/influxdb-frontend.png' />
+  <img src='/home-assistant/images/blog/2015-12-influxdb/influxdb-frontend.png' />
   InfluxDB Web 前端
 </p>
 
@@ -93,13 +93,13 @@ sudo systemctl status grafana-server
 现在你可以开始创建仪表盘和图表了。你有多种选项来从图表中获取数据。下一张图仅展示了温度传感器设置的截图。
 
 <p class='img'>
-  <img src='/images/blog/2015-12-influxdb/grafana-settings.png' />
+  <img src='/home-assistant/images/blog/2015-12-influxdb/grafana-settings.png' />
   Grafana 设置
 </p>
 
 如果图表没有显示在仪表盘中，你需要调整右上角的时间范围。该图表是针对 Home Assistant 记录的所有状态变化创建的。
 
 <p class='img'>
-  <img src='/images/blog/2015-12-influxdb/grafana-graph.png' />
+  <img src='/home-assistant/images/blog/2015-12-influxdb/grafana-graph.png' />
   Grafana 温度图表
 </p>

@@ -10,7 +10,7 @@ description: "将一个或多个照片或视频从 Home Assistant 上传到 Goog
 
 ## 前提条件
 
-在使用此动作之前，请确保您上传的文件路径已添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) 中。否则，Home Assistant 无法读取这些文件，动作将返回错误。
+在使用此动作之前，请确保您上传的文件路径已添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs) 中。否则，Home Assistant 无法读取这些文件，动作将返回错误。
 
 每个文件必须是图像或视频，并且有最大文件大小限制。如果文件过大、不是图像或视频，或者不存在，动作将返回错误。
 

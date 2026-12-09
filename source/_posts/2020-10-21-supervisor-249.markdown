@@ -23,7 +23,7 @@ Supervisor 通常每次发布的改动不足以写满一篇博客文章，而且
 
 如果您运行的是 Home Assistant Supervised，当主机系统没有运行所有[必需的服务][required_services]时，系统可能会被标记为不受支持。之前很难找到系统被标记为不受支持的原因。相关信息会在启动时写入日志，但您在用户界面中看到的日志不会回溯那么久。为了让这一信息更易于获取，当系统被标记为不受支持时，现在会允许您打开一个新的对话框。
 
-![unsupported dialog](/images/blog/2020-10-21-supervisor-249/unsupported_dialog.png)
+![unsupported dialog](/home-assistant/images/blog/2020-10-21-supervisor-249/unsupported_dialog.png)
 
 该对话框会列出系统被标记为不受支持的所有原因。点击对话框中的链接会带您前往描述该问题的文档页面，并且那里会提供解决方案，帮助您的安装符合 [ADR-0014] 和 [ADR-0015] 的要求。
 
@@ -43,13 +43,13 @@ Supervisor 通常每次发布的改动不足以写满一篇博客文章，而且
 
 还有更多！我们的移动应用现在能够发现落地页。这意味着您可以在新安装初始化时就发现它，并直接在移动应用中开始入门设置。
 
-![landingpage](/images/blog/2020-10-21-supervisor-249/landingpage.png)
+![landingpage](/home-assistant/images/blog/2020-10-21-supervisor-249/landingpage.png)
 
 ## 私有容器镜像仓库
 
 感谢 [@skateman][skateman]，您现在可以在 Supervisor 中使用私有（受密码保护）的容器镜像仓库。这使您能够使用那些需要登录容器镜像仓库才能安装的附加组件和其他容器。
 
-![private registry](/images/blog/2020-10-21-supervisor-249/private_registry.png)
+![private registry](/home-assistant/images/blog/2020-10-21-supervisor-249/private_registry.png)
 
 您可以在 Supervisor 面板的商店标签页中找到此功能，点击右上角的三个点即可。此选项仅在启用高级模式时可用。
 

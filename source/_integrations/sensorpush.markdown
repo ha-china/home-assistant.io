@@ -16,6 +16,6 @@ ha_domain: sensorpush
 - [HT.w Water-Resistant Temperature / Humidity Smart Sensor](https://www.sensorpush.com/products/p/ht-w)
 - [HTP.xw Extreme Accuracy Water-Resistant Temperature / Humidity / Barometric Pressure Smart Sensor](https://www.sensorpush.com/products/p/htp-xw)
 
-一旦[蓝牙](/integrations/bluetooth)集成启用并正常工作，SensorPush 集成将自动发现设备。
+一旦[蓝牙](/home-assistant/integrations/bluetooth)集成启用并正常工作，SensorPush 集成将自动发现设备。
 
 {% include integrations/config_flow.md %}

@@ -55,11 +55,11 @@ Pairing code:
 
 1. 打开能源仪表盘的编辑菜单。
 2. 选择用水量卡片。
-![用水量卡片截图](/images/integrations/droplet/water_consumption.png)
+![用水量卡片截图](/home-assistant/images/integrations/droplet/water_consumption.png)
 3. 选择 Droplet 的水量传感器。您也可以选择跟踪您的费用。
-![用水量来源选择器截图](/images/integrations/droplet/configure_water_consumption.png)
+![用水量来源选择器截图](/home-assistant/images/integrations/droplet/configure_water_consumption.png)
 4. Droplet 记录的用水量现在将纳入您的能源仪表盘。
-![能源仪表盘上水量传感器的截图](/images/integrations/droplet/energy_dashboard.png)
+![能源仪表盘上水量传感器的截图](/home-assistant/images/integrations/droplet/energy_dashboard.png)
 
 ## 移除集成
 

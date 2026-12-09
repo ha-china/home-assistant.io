@@ -27,7 +27,7 @@ ha_domain: discord
 
 你为应用指定的名称决定了 notify 动作的名称。例如，如果你输入 "Home Assistant Notifications"，该动作将被命名为 `notify.home_assistant_notifications`。
 
-![Discord Developer Portal 中 Bot 页面的截图，显示机器人用户名和令牌控件](/images/integrations/discord/bot.png)
+![Discord Developer Portal 中 Bot 页面的截图，显示机器人用户名和令牌控件](/home-assistant/images/integrations/discord/bot.png)
 
 ### 在 Discord 服务器上安装机器人
 
@@ -43,9 +43,9 @@ ha_domain: discord
 
 你需要拥有管理服务器的权限才能安装该应用。
 
-![Discord Developer Portal 中 Installation 页面的截图，显示 Guild Install 的 scopes 和权限](/images/integrations/discord/installation.png)
+![Discord Developer Portal 中 Installation 页面的截图，显示 Guild Install 的 scopes 和权限](/home-assistant/images/integrations/discord/installation.png)
 
-![将 Home Assistant Notifications 机器人添加到服务器的 Discord 授权对话框截图](/images/integrations/discord/authorize.png)
+![将 Home Assistant Notifications 机器人添加到服务器的 Discord 授权对话框截图](/home-assistant/images/integrations/discord/authorize.png)
 
 更多信息，请参阅 Discord 的[应用安装文档](https://docs.discord.com/developers/resources/application#install-links)。
 
@@ -189,7 +189,7 @@ Discord 还提供一个与你的 Discord 应用名称匹配的 `notify` 动作�
         - "https://example.com/video.mp4"
 ```
 
-请注意，`verify_ssl` 默认为 `True`，并且任何远程主机都需要添加到你的 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls) 列表中。Discord 将附件大小限制为 8MB，超过此大小的任何内容都将被跳过并记录在错误日志中。
+请注意，`verify_ssl` 默认为 `True`，并且任何远程主机都需要添加到你的 [`allowlist_external_urls`](/home-assistant/integrations/homeassistant/#allowlist_external_urls) 列表中。Discord 将附件大小限制为 8MB，超过此大小的任何内容都将被跳过并记录在错误日志中。
 
 ### 嵌入动作示例
 
@@ -234,6 +234,6 @@ Discord 还提供一个与你的 Discord 应用名称匹配的 `notify` 动作�
 
 有关创建和授权机器人的更多信息，请参阅 Discord 的[开发者文档](https://docs.discord.com/developers/quick-start/getting-started)。
 
-要有效使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要有效使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 图片在消息发送时会上传到 Discord。因此，需要提供图片的本地路径（即 `/config/www/garage.jpg`，而不是 `/local/garage.jpg`），并且在消息中发送图片后更新图片不会更新 Discord 中的消息。

@@ -10,7 +10,7 @@ ha_domain: mealie
 
 - 在日历中查看您即将到来的膳食计划。
 - 使用自动化或语音助手将物品添加到购物清单。
-- 使用[地理围栏存在检测](/getting-started/presence-detection/)，当您接近商店时提醒您购物清单中还有物品需要取货。
+- 使用[地理围栏存在检测](/home-assistant/getting-started/presence-detection/)，当您接近商店时提醒您购物清单中还有物品需要取货。
 - 按食材搜索食谱。
 
 ## 支持的版本
@@ -90,7 +90,7 @@ Recognition method:
 
 如果您使用的是适用于 Home Assistant 的 Mealie 应用（以前称为 Mealie 附加组件），请使用带有端口号（默认 9090）的直接 URL 访问 Mealie 网页。不要使用以 /xxx_mealie 结尾的 ingress URL。
 
-在报告问题之前，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启集成。一旦问题再次出现，请再次停止调试日志记录（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请下载 {% term diagnostics %} 数据。如果您已收集调试日志和诊断数据，请将它们包含在问题报告中。
+在报告问题之前，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启集成。一旦问题再次出现，请再次停止调试日志记录（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请下载 {% term diagnostics %} 数据。如果您已收集调试日志和诊断数据，请将它们包含在问题报告中。
 
 ## 移除集成
 

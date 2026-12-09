@@ -7,7 +7,7 @@ related_actions:
   - ai_task.generate_image
 ---
 
-**清除图像** 动作会删除 [生成图像](/actions/ai_task.generate_image/) 动作保存在媒体目录中的图像。Home Assistant 从不自行删除这些图像，因此它们会持续占用磁盘空间。使用此动作可删除全部图像，或仅删除早于指定天数的图像。
+**清除图像** 动作会删除 [生成图像](/home-assistant/actions/ai_task.generate_image/) 动作保存在媒体目录中的图像。Home Assistant 从不自行删除这些图像，因此它们会持续占用磁盘空间。使用此动作可删除全部图像，或仅删除早于指定天数的图像。
 
 此动作只能由管理员使用。
 

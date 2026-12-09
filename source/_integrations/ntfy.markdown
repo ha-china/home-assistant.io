@@ -89,7 +89,7 @@ ntfy 集成可用于通过 [ntfy](https://ntfy.sh/) 服务器发送和接收消�
 
 ### 通知器
 
-**ntfy** 集成会为每个已配置的主题添加一个带有相关通知 {% term entity %} 的 {% term device %}。要发布通知，您可以使用 `notify.send_message` {% term action %}。有关通知的使用，请参阅[自动化入门页面](/getting-started/automation/)。
+**ntfy** 集成会为每个已配置的主题添加一个带有相关通知 {% term entity %} 的 {% term device %}。要发布通知，您可以使用 `notify.send_message` {% term action %}。有关通知的使用，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 {% details "Example YAML configuration" %}
 
@@ -140,7 +140,7 @@ automation: |
   - **描述**：今天发送的消息总数。
 - **剩余消息数**
   - **描述**：在达到每日限额之前仍可发送的消息数量。
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 - **消息使用限额**
   - **描述**：账户每天允许发送的最大消息数量。
   - **类别**：诊断
@@ -233,7 +233,7 @@ automation: |
 
 **ntfy** 集成依赖活动的互联网连接与 ntfy 服务通信。如果遇到问题，请验证您的网络连接是否稳定以及 ntfy 服务是否可访问。此外，ntfy 服务本身也可能出现停机，无论是意外停机还是计划维护。
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 移除集成
 

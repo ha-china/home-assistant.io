@@ -14,7 +14,7 @@ related_actions:
 
 当你在一次调用中针对多只灯时，它们会被视为一个组，就像在 LIFX 应用中一样。单色灯泡会共同分享氛围中的颜色，而不是每只灯随机挑选一种颜色。只有当所有目标灯都处于关闭状态时，才会将它们打开。
 
-如果你想要 Home Assistant 自己的主题布置方式，包括过渡效果以及是否打开灯的选项，请使用[绘制主题](/actions/lifx.paint_theme/)动作。
+如果你想要 Home Assistant 自己的主题布置方式，包括过渡效果以及是否打开灯的选项，请使用[绘制主题](/home-assistant/actions/lifx.paint_theme/)动作。
 
 {% include actions/ui_header.md %}
 
@@ -56,14 +56,14 @@ action: |
 
 {% options_yaml %}
 mood:
-  description: 要应用的氛围。接受任何[可用主题](/integrations/lifx/#themes)，包括已重命名的主题，此时会应用它所对应的氛围。
+  description: 要应用的氛围。接受任何[可用主题](/home-assistant/integrations/lifx/#themes)，包括已重命名的主题，此时会应用它所对应的氛围。
   required: true
   type: string
 {% endoptions_yaml %}
 
 ## 可用氛围
 
-集成所知的每个主题都可以作为氛围应用。LIFX 集成页面的[主题](/integrations/lifx/#themes)部分按类别列出了它们。**Moods** 类别包含 LIFX 应用在 Moods 下显示的那些氛围。
+集成所知的每个主题都可以作为氛围应用。LIFX 集成页面的[主题](/home-assistant/integrations/lifx/#themes)部分按类别列出了它们。**Moods** 类别包含 LIFX 应用在 Moods 下显示的那些氛围。
 
 {% include actions/targets.md domain="light" %}
 
@@ -73,9 +73,9 @@ mood:
 - 氛围总是覆盖整只灯。LIFX Ceiling 或 Mirror 的独立上射灯、下射灯、前灯和后灯实体无法被单独针对：请改为针对灯本身。
 - 在多区域和矩阵灯上，**Mood** 选择器会在之后显示该氛围，只要灯仍在显示它。对灯的任何更改（包括亮度更改）都会将其清除。
 - 应用氛围会绘制一组静态的颜色，因此通常之后无需停止任何内容。例外情况是灯已经在运行动画化氛围的效果，就像 LIFX 应用那样：
-  - 在运行[移动效果](/actions/lifx.effect_move/)的多区域灯上，氛围会被绘制，并且移动效果会继续使用它，以 LIFX 应用的速度向前移动。在移动效果运行期间，**Mood** 选择器显示为未知。
-  - 在运行[变形效果](/actions/lifx.effect_morph/)的矩阵灯上，氛围会按照 LIFX 应用的方式进行动画化，并且 **Mood** 选择器会显示该氛围。
-  - 要停止动画，请使用[停止效果](/actions/lifx.effect_stop/)动作。
+  - 在运行[移动效果](/home-assistant/actions/lifx.effect_move/)的多区域灯上，氛围会被绘制，并且移动效果会继续使用它，以 LIFX 应用的速度向前移动。在移动效果运行期间，**Mood** 选择器显示为未知。
+  - 在运行[变形效果](/home-assistant/actions/lifx.effect_morph/)的矩阵灯上，氛围会按照 LIFX 应用的方式进行动画化，并且 **Mood** 选择器会显示该氛围。
+  - 要停止动画，请使用[停止效果](/home-assistant/actions/lifx.effect_stop/)动作。
 
 {% include actions/try_it.md %}
 

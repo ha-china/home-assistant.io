@@ -57,7 +57,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
@@ -66,7 +66,7 @@ availability_mode:
   type: string
   default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
@@ -82,7 +82,7 @@ current_humidity_topic:
   required: false
   type: string
 command_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于生成发送到 `command_topic` 的负载。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于生成发送到 `command_topic` 的负载。
   required: false
   type: template
 command_topic:
@@ -95,12 +95,12 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 device_class:
-  description: MQTT 设备的[设备类别](/integrations/humidifier/#device-class)。必须是 `humidifier`、`dehumidifier` 或 `null`。
+  description: MQTT 设备的[设备类别](/home-assistant/integrations/humidifier/#device-class)。必须是 `humidifier`、`dehumidifier` 或 `null`。
   required: false
   type: string
   default: humidifier
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
@@ -118,15 +118,15 @@ entity_picture:
   required: false
   type: string
 icon:
-  description: 实体的[图标](/integrations/homeassistant/#icon)。
+  description: 实体的[图标](/home-assistant/integrations/homeassistant/#icon)。
   required: false
   type: icon
 json_attributes_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收到的消息中提取 JSON 字典。使用示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收到的消息中提取 JSON 字典。使用示例可在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: 用于订阅接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。使用示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
+  description: 用于订阅接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。使用示例可在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
   required: false
   type: string
 message_expiry_interval:
@@ -201,7 +201,7 @@ payload_reset_mode:
   type: string
   default: '"None"'
 target_humidity_command_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于生成发送到 `target_humidity_command_topic` 的负载。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于生成发送到 `target_humidity_command_topic` 的负载。
   required: false
   type: template
 target_humidity_command_topic:
@@ -213,11 +213,11 @@ target_humidity_state_topic:
   required: false
   type: string
 target_humidity_state_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取加湿器 `target_humidity` 状态的值。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取加湿器 `target_humidity` 状态的值。
   required: false
   type: template
 mode_command_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于生成发送到 `mode_command_topic` 的负载。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于生成发送到 `mode_command_topic` 的负载。
   required: false
   type: template
 mode_command_topic:
@@ -229,7 +229,7 @@ mode_state_topic:
   required: false
   type: string
 mode_state_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取加湿器 `mode` 状态的值。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取加湿器 `mode` 状态的值。
   required: false
   type: template
 modes:
@@ -238,7 +238,7 @@ modes:
   type: [list]
   default: []
 platform:
-  description: 必须为 `humidifier`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  description: 必须为 `humidifier`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
@@ -256,7 +256,7 @@ state_topic:
   required: false
   type: string
 state_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从状态中提取值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从状态中提取值。"
   required: false
   type: template
 unique_id:

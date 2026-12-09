@@ -66,12 +66,12 @@ remaining:
 
 此触发器不包含 `trigger.from_state` 或 `trigger.for`。
 
-有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
+有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)。
 
 ## 了解更多
 
 - 此触发器适用于在计时器即将结束前进行提醒。
-- 如果您想在倒计时归零时做出响应，请改用[计时器已结束](/triggers/timer.finished/)。
+- 如果您想在倒计时归零时做出响应，请改用[计时器已结束](/home-assistant/triggers/timer.finished/)。
 
 {% include triggers/try_it.md %}
 

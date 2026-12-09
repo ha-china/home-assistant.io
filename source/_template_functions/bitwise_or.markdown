@@ -59,7 +59,7 @@ second_value:
 
 ## 须知
 
-- 两个输入都必须是整数。请先用 [`int`](/template-functions/int/) 转换状态字符串。
+- 两个输入都必须是整数。请先用 [`int`](/home-assistant/template-functions/int/) 转换状态字符串。
 - 像 `0b0010` 这样的二进制字面量可用，并且可以让位标志更易读。
 
 {% include template_functions/try_it.md %}

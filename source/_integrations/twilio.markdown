@@ -33,9 +33,9 @@ auth_token:
 
 ### 用法
 
-在配置好 Twilio 基础集成之后，添加并配置 [Twilio SMS](/integrations/twilio_sms) 和 [Twilio Phone](/integrations/twilio_call) 中的一个或两个集成，即可使用通知功能。
+在配置好 Twilio 基础集成之后，添加并配置 [Twilio SMS](/home-assistant/integrations/twilio_sms) 和 [Twilio Phone](/home-assistant/integrations/twilio_call) 中的一个或两个集成，即可使用通知功能。
 
-为了能够接收来自 Twilio 的事件，您的 Home Assistant 实例需要可以从互联网访问，并且您需要在 Home Assistant 中[配置](/integrations/homeassistant/#external_url)外部 URL。
+为了能够接收来自 Twilio 的事件，您的 Home Assistant 实例需要可以从互联网访问，并且您需要在 Home Assistant 中[配置](/home-assistant/integrations/homeassistant/#external_url)外部 URL。
 
 要进行设置，请前往配置界面中的集成页面并找到 Twilio。点击配置，然后按照屏幕上的说明完成 Twilio 的配置。
 

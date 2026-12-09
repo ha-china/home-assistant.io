@@ -61,7 +61,7 @@ behavior:
 for:
   description: >
     在条件通过之前窗帘必须保持关闭的时长。接受诸如 `00:05:00` 的
-    时长表示五分钟。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
+    时长表示五分钟。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

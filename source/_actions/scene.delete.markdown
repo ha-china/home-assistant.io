@@ -9,7 +9,7 @@ related_actions:
   - scene.reload
 ---
 
-使用此动作可以删除通过[创建场景](/actions/scene.create/)动作创建的场景。当您不再需要一个临时场景，并希望保持场景列表整洁时，此功能非常有用。
+使用此动作可以删除通过[创建场景](/home-assistant/actions/scene.create/)动作创建的场景。当您不再需要一个临时场景，并希望保持场景列表整洁时，此功能非常有用。
 
 {% include actions/ui_header.md %}
 
@@ -48,11 +48,11 @@ action: |
 
 ## 背景知识
 
-- 此动作仅适用于通过[创建场景](/actions/scene.create/)创建的场景。对于任何其他场景，该动作会失败，并且您会在运行动作的地方看到错误：
+- 此动作仅适用于通过[创建场景](/home-assistant/actions/scene.create/)创建的场景。对于任何其他场景，该动作会失败，并且您会在运行动作的地方看到错误：
   - 对于来自场景编辑器或 YAML 的场景：**The scene scene.my_scene is not created with action `scene.create`.**
   - 对于来自其他集成（如 Hue）的场景：**scene.my_scene is not a valid entity ID of a scene.**
-- 要删除您在场景编辑器中创建的场景，请参阅[删除场景](/docs/scene/#deleting-a-scene)。
-- 要删除在 YAML 中定义的场景，请将其从您的配置中移除，然后运行[重新加载场景](/actions/scene.reload/)。
+- 要删除您在场景编辑器中创建的场景，请参阅[删除场景](/home-assistant/docs/scene/#deleting-a-scene)。
+- 要删除在 YAML 中定义的场景，请将其从您的配置中移除，然后运行[重新加载场景](/home-assistant/actions/scene.reload/)。
 
 {% include actions/try_it.md %}
 

@@ -84,7 +84,7 @@ Account ID:
 
 - **启动空调**
   - **描述**：以 21°C 启动空调
-  - **备注**：要使用其他温度或启动时间，请使用 [Start A/C](/actions/renault.ac_start/) 动作
+  - **备注**：要使用其他温度或启动时间，请使用 [Start A/C](/home-assistant/actions/renault.ac_start/) 动作
 - **开始充电**和**停止充电**
   - **描述**：开始或停止充电
   - **适用于**：纯电动和插电式混合动力车辆
@@ -165,7 +165,7 @@ Account ID:
   - **描述**：上次远程启动发动机的状态
 - **上次电池活动**、**上次 HVAC 活动**和**上次位置活动**
   - **描述**：车辆上次报告电池、空调或位置数据的时间
-  - **备注**：这些实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+  - **备注**：这些实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 - **远程启动发动机代码**
   - **描述**：上次远程启动发动机的代码
   - **备注**：此实体默认禁用
@@ -259,7 +259,7 @@ automation: |
 - 并非所有型号都提供所有功能。例如，许多新车型不提供喇叭、车灯和胎压功能，某些纯电动车辆无法远程停止充电。
 - 双因素认证仅支持通过电子邮件发送的验证码。
 - 添加到 My Renault 账户的车辆可能需要长达一小时才会出现在 Home Assistant 中。
-- **启动空调**按钮始终使用 21°C。要使用其他温度，请使用 [Start A/C](/actions/renault.ac_start/) 动作。
+- **启动空调**按钮始终使用 21°C。要使用其他温度，请使用 [Start A/C](/home-assistant/actions/renault.ac_start/) 动作。
 
 ## 故障排除
 
@@ -432,10 +432,10 @@ Renault 服务器拒绝了该命令。这通常发生在该功能对您的车辆
 
 报告问题时，请包含调试日志和诊断数据：
 
-1. 为 Renault 集成开启[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+1. 为 Renault 集成开启[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
 2. 重新加载集成，并等待问题再次出现。
 3. 关闭调试日志记录。调试日志文件会自动下载。
-4. 下载该集成或车辆的[诊断](/integrations/diagnostics/)数据。
+4. 下载该集成或车辆的[诊断](/home-assistant/integrations/diagnostics/)数据。
 
 ## 移除集成
 

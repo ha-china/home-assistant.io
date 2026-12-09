@@ -64,7 +64,7 @@ Station:
 要查看有效气象站的地图，请打开 [trafikverket 网站](https://www.trafikverket.se/trafikinformation/vag/?map_x=473143.67679&map_y=6622458.53332&map_z=2&map_l=100000001000000)。找到气象站后，按照下图所示复制其名称，并粘贴到 **Station** 字段中。
 
 <p class='img'>
-  <img src='/images/screenshots/get_trafikverket_weather_station_example.png' />
+  <img src='/home-assistant/images/screenshots/get_trafikverket_weather_station_example.png' />
 </p>
 
 ## 数据更新

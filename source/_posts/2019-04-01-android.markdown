@@ -7,7 +7,7 @@ author: Robbie Trencheny
 author_twitter: robbie
 categories: Announcements
 ---
-1 年 11 个月零 17 天前，也就是 716 天前，[我在这个博客上宣布了 Home Assistant Companion for iOS](/blog/2017/04/15/ios/)。
+1 年 11 个月零 17 天前，也就是 716 天前，[我在这个博客上宣布了 Home Assistant Companion for iOS](/home-assistant/blog/2017/04/15/ios/)。
 从那时起，至少每周一次，有时频率更高，我都会被问到一个直到今天我才真正能够回答的问题。
 这个问题几乎每次出现都让我心烦。我能理解为什么人们想要一个官方 Android 应用来实现与 iOS 应用相同的功能。
 但我从未认为自己是最适合实现这个想法的人。

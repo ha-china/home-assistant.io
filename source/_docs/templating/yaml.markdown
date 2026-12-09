@@ -122,12 +122,12 @@ output: |
 - **在需要保留换行符时使用了 `>`**。输出会变成一整行。请改用 `|`。
 - **在 `|` 或 `>` 块内部缩进不一致**。YAML 会在缩进最少的地方截断该块。
 
-当模板无法正常工作时，[调试模板](/docs/templating/debugging/)页面会逐步讲解如何缩小问题范围。
+当模板无法正常工作时，[调试模板](/home-assistant/docs/templating/debugging/)页面会逐步讲解如何缩小问题范围。
 
 ## 后续步骤
 
-- 关于这门语言本身的核心内容，请参阅[模板语法](/docs/templating/syntax/)。
-- 当模板行为异常时，[调试模板](/docs/templating/debugging/)页面会逐步讲解排查过程。
-- 关于可以直接改编的现成示例，请参阅[常见模板模式](/docs/templating/patterns/)。
+- 关于这门语言本身的核心内容，请参阅[模板语法](/home-assistant/docs/templating/syntax/)。
+- 当模板行为异常时，[调试模板](/home-assistant/docs/templating/debugging/)页面会逐步讲解排查过程。
+- 关于可以直接改编的现成示例，请参阅[常见模板模式](/home-assistant/docs/templating/patterns/)。
 
 {% include template_functions/stuck.md %}

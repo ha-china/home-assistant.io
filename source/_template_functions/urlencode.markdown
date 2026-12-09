@@ -48,7 +48,7 @@ value:
 ## 需要了解的信息
 
 - 值中的空格会被编码为 `+`，而不是 `%20`。大多数服务器两者都接受，但如果您特别需要 `%20`，请在此之后自行替换。
-- 仅接受字典。若要编码单个字符串（例如 URL 路径片段），请手动处理，或在合适的情况下使用 [`slugify`](/template-functions/slugify/)。
+- 仅接受字典。若要编码单个字符串（例如 URL 路径片段），请手动处理，或在合适的情况下使用 [`slugify`](/home-assistant/template-functions/slugify/)。
 
 {% include template_functions/try_it.md %}
 

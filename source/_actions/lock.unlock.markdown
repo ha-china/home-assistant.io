@@ -10,7 +10,7 @@ related_actions:
 
 **解锁门锁（Unlock lock）** 动作可让您从自动化或脚本中释放门锁。当您希望 Home Assistant 让人进门、为到家做好准备，或从紧急逃生路径中减少一个步骤时，可以使用它。
 
-**解锁门锁** 与 [打开门锁](/actions/lock.open/) 的区别在于：**解锁门锁** 只会将门锁变为已解锁状态，而 **打开门锁** 会在支持该功能的门锁上打开门闩。如果您想解锁门但不打开门闩，请使用 **解锁门锁**。如果您希望门可以直接推开，请使用 [打开门锁](/actions/lock.open/)。
+**解锁门锁** 与 [打开门锁](/home-assistant/actions/lock.open/) 的区别在于：**解锁门锁** 只会将门锁变为已解锁状态，而 **打开门锁** 会在支持该功能的门锁上打开门闩。如果您想解锁门但不打开门闩，请使用 **解锁门锁**。如果您希望门可以直接推开，请使用 [打开门锁](/home-assistant/actions/lock.open/)。
 
 {% include actions/ui_header.md %}
 
@@ -73,7 +73,7 @@ code:
 
 - 有些门锁需要代码，有些则不需要。
 - 门锁的集成可能已经配置了默认代码。
-- 要在支持的门锁上打开门闩而不仅仅是解锁，请使用 [打开](/actions/lock.open/)。
+- 要在支持的门锁上打开门闩而不仅仅是解锁，请使用 [打开](/home-assistant/actions/lock.open/)。
 
 {% include actions/try_it.md %}
 

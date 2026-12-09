@@ -118,7 +118,7 @@ automation:
 
 ### 属性
 
-一般属性用法请参阅 [light](/integrations/light/) 文档，但请记住以下针对 LimitlessLED 的特定说明。
+一般属性用法请参阅 [light](/home-assistant/integrations/light/) 文档，但请记住以下针对 LimitlessLED 的特定说明。
 
 - **RGBWW**（仅在 v6 网桥上受支持）
   - *颜色*：LimitlessLED 色谱上有 25,856 种可能的颜色。对于颜色，可以使用色相和饱和度，但不能使用亮度。如果您选择了带有亮度的颜色，Home Assistant 将计算出最接近的有效 LimitlessLED 颜色。在白色模式下，可以设置色温。
@@ -146,10 +146,10 @@ automation:
 这种缺乏同步的情况是由于 LimitlessLED 的限制所致。
 
 <p class='img'>
-<img src='/images/screenshots/limitlessled_assumed_state.png' />
+<img src='/home-assistant/images/screenshots/limitlessled_assumed_state.png' />
 </p>
 
-由于 LimitlessLED 灯的状态可能已过时，Home Assistant 将电源开关显示为两个按钮而不是切换开关。这确保即使假定的状态有误，也可以通过单击设置电源。您可以通过[自定义](/docs/configuration/customizing-entities/)更改为使用电源切换开关：
+由于 LimitlessLED 灯的状态可能已过时，Home Assistant 将电源开关显示为两个按钮而不是切换开关。这确保即使假定的状态有误，也可以通过单击设置电源。您可以通过[自定义](/home-assistant/docs/configuration/customizing-entities/)更改为使用电源切换开关：
 
 ```yaml
 homeassistant:

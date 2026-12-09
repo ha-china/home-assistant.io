@@ -12,17 +12,17 @@ og_image: /images/blog/2018-10-release-80/lovelace-glance-sensor.png
 ---
 2018 年 10 月 12 日。Hacktoberfest 已进行 12 天，代码仓库比以往任何时候都要繁忙。主仓库有 43 个开启、104 个关闭。不知道文档团队是怎么活下来的：26 个开启、234 个关闭。如果你提交的贡献还在等待回复，那可能是因为我们在别处忙得不可开交，或者正在享受应得的休息。
 
-好了，新版本发布，我们带来了一些很酷的东西！先从我们的 [Lovelace UI](/lovelace) 说起。我们已将社区中一些出色的自定义卡片集成到 Lovelace UI 中，让所有用户都能轻松使用。这些卡片是 [Gauge][ll-gauge] 和 [Sensor][ll-sensor]：
+好了，新版本发布，我们带来了一些很酷的东西！先从我们的 [Lovelace UI](/home-assistant/lovelace) 说起。我们已将社区中一些出色的自定义卡片集成到 Lovelace UI 中，让所有用户都能轻松使用。这些卡片是 [Gauge][ll-gauge] 和 [Sensor][ll-sensor]：
 
 [ll-gauge]: /dashboards/gauge/
 [ll-sensor]: /dashboards/sensor/
 
-<img src='/images/blog/2018-10-release-80/lovelace-glance-sensor.png' alt='Screenshot of new Gauge and Sensor cards' style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/blog/2018-10-release-80/lovelace-glance-sensor.png' alt='Screenshot of new Gauge and Sensor cards' style='border: 0;box-shadow: none;'>
 
-接下来是一种向 Home Assistant 传入数据的新方式：webhook。在引入认证和长期访问令牌之后，我们意识到，仅仅为了在 Home Assistant 中获取一条信息，就要让一个应用获得完整的 HA 访问权限，仍然很麻烦。因此，通过 webhook，我们可以生成难以猜测的唯一 URL，并且发送到 webhook 的数据只会传给指定的自动化或组件。组件开发者可以集成此功能，用户也可以通过新的自动化 [webhook 触发器](/docs/automation/trigger/#webhook-trigger) 使用它。
+接下来是一种向 Home Assistant 传入数据的新方式：webhook。在引入认证和长期访问令牌之后，我们意识到，仅仅为了在 Home Assistant 中获取一条信息，就要让一个应用获得完整的 HA 访问权限，仍然很麻烦。因此，通过 webhook，我们可以生成难以猜测的唯一 URL，并且发送到 webhook 的数据只会传给指定的自动化或组件。组件开发者可以集成此功能，用户也可以通过新的自动化 [webhook 触发器](/home-assistant/docs/automation/trigger/#webhook-trigger) 使用它。
 
 <p class='img'>
-<img src='/images/blog/2018-10-release-80/config-ifttt.png' alt='Screenshot of configuring IFTTT'>
+<img src='/home-assistant/images/blog/2018-10-release-80/config-ifttt.png' alt='Screenshot of configuring IFTTT'>
 通过集成面板配置 IFTTT。
 </p>
 

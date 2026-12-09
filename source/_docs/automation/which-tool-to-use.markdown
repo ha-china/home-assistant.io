@@ -27,7 +27,7 @@ Home Assistant 提供五种让家中实现各种功能的工具：自动化、�
 - 不适用于
   - 主要由你自己启动的步骤，例如，通过仪表盘上的按钮。你可以自己运行自动化的动作，但脚本更合适。
 
-详情请参阅[了解自动化](/docs/automation/basics/)。
+详情请参阅[了解自动化](/home-assistant/docs/automation/basics/)。
 
 ### 脚本
 
@@ -39,7 +39,7 @@ Home Assistant 提供五种让家中实现各种功能的工具：自动化、�
 - 不适用于
   - 自行对变化做出反应。脚本只有在被启动时才会运行。这请使用自动化。
 
-详情请参阅[脚本](/docs/script/)。
+详情请参阅[脚本](/home-assistant/docs/script/)。
 
 ### 场景
 
@@ -50,7 +50,7 @@ Home Assistant 提供五种让家中实现各种功能的工具：自动化、�
 - 不适用于
   - 依次执行的步骤、等待或决策。这请使用脚本或自动化。
 
-详情请参阅[场景](/docs/scene/)。
+详情请参阅[场景](/home-assistant/docs/scene/)。
 
 ### 蓝图
 
@@ -62,7 +62,7 @@ Home Assistant 提供五种让家中实现各种功能的工具：自动化、�
 - 不适用于
   - 为只需要使用一次的自动化编写自己的蓝图。请直接创建自动化。
 
-详情请参阅[关于蓝图](/docs/blueprint/)。
+详情请参阅[关于蓝图](/home-assistant/docs/blueprint/)。
 
 ### 辅助元素
 
@@ -76,11 +76,11 @@ Home Assistant 提供五种让家中实现各种功能的工具：自动化、�
 - 不适用于
   - 对变化做出反应或依次执行步骤。这请使用自动化或脚本，并让它使用该辅助元素。
 
-你在 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 中创建辅助元素。有关可创建的所有辅助元素，请参阅[辅助元素列表](/integrations/#helper)。
+你在 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 中创建辅助元素。有关可创建的所有辅助元素，请参阅[辅助元素列表](/home-assistant/integrations/#helper)。
 
-有些辅助元素使用[模板](/docs/templating/)计算其值，模板是一小段代码，例如，组合多个传感器的值。
+有些辅助元素使用[模板](/home-assistant/docs/templating/)计算其值，模板是一小段代码，例如，组合多个传感器的值。
 
-详情请参阅[辅助元素](/docs/configuration/helpers/)。
+详情请参阅[辅助元素](/home-assistant/docs/configuration/helpers/)。
 
 ## 组合使用这些工具
 
@@ -91,11 +91,11 @@ Home Assistant 提供五种让家中实现各种功能的工具：自动化、�
 - 运行脚本的自动化
   - 如果多个自动化需要执行相同的步骤，请将这些步骤放入一个脚本中，并让每个自动化运行它。当你更改步骤时，只需更改脚本。
 - 使用开关辅助元素暂停自动化
-  - 创建一个[**Toggle**](/integrations/input_boolean/)辅助元素，例如，“Motion lights active”，并在自动化中添加一个检查它的条件。要暂停自动化，只需关闭该开关。任何能使用仪表盘的人都可以做到，无需编辑自动化。
+  - 创建一个[**Toggle**](/home-assistant/integrations/input_boolean/)辅助元素，例如，“Motion lights active”，并在自动化中添加一个检查它的条件。要暂停自动化，只需关闭该开关。任何能使用仪表盘的人都可以做到，无需编辑自动化。
 - 使用计时器辅助元素代替长时间延迟
-  - 自动化中的[延迟](/building-blocks/delay/)在 Home Assistant 重启时会停止。启用了 **Restore state and time when Home Assistant starts** 的[**Timer**](/integrations/timer/)辅助元素在重启后会继续。在一个自动化中启动计时器，在另一个自动化中使用[**Timer finished**](/triggers/timer.finished/)触发器对其做出反应。
-  - 如果计时器在 Home Assistant 关闭期间到期，则当 Home Assistant 再次启动时，**Timer finished** 触发器不会运行。详情请参阅[**Timer finished**](/triggers/timer.finished/)触发器。
+  - 自动化中的[延迟](/home-assistant/building-blocks/delay/)在 Home Assistant 重启时会停止。启用了 **Restore state and time when Home Assistant starts** 的[**Timer**](/home-assistant/integrations/timer/)辅助元素在重启后会继续。在一个自动化中启动计时器，在另一个自动化中使用[**Timer finished**](/home-assistant/triggers/timer.finished/)触发器对其做出反应。
+  - 如果计时器在 Home Assistant 关闭期间到期，则当 Home Assistant 再次启动时，**Timer finished** 触发器不会运行。详情请参阅[**Timer finished**](/home-assistant/triggers/timer.finished/)触发器。
 - 使用日程辅助元素代替多个时间触发器
-  - [**Schedule**](/integrations/schedule/)辅助元素保存一周中每天的时间段，例如，供暖应开启的小时数。自动化通过[**Schedule block started**](/triggers/schedule.block_started/)触发器做出反应，或检查[**Schedule is on**](/conditions/schedule.is_on/)条件。要更改时间，你只需编辑日程，而无需编辑自动化。
+  - [**Schedule**](/home-assistant/integrations/schedule/)辅助元素保存一周中每天的时间段，例如，供暖应开启的小时数。自动化通过[**Schedule block started**](/home-assistant/triggers/schedule.block_started/)触发器做出反应，或检查[**Schedule is on**](/home-assistant/conditions/schedule.is_on/)条件。要更改时间，你只需编辑日程，而无需编辑自动化。
 - 使用蓝图在每个房间创建相同的自动化
   - 例如，由动作感应触发的灯。基于蓝图为每个房间创建一次自动化，并填入该房间的动作传感器和灯。

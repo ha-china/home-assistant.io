@@ -37,7 +37,7 @@ related:
 ### 自动化和模板中的设备类型
 
 - 自动化：设备类型不会改变开关在自动化中的工作方式。
-- 模板：设备类型是实体的 `device_class` 属性。请使用存储的值，例如 `outlet`。例如，您可以[按设备类型查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
+- 模板：设备类型是实体的 `device_class` 属性。请使用存储的值，例如 `outlet`。例如，您可以[按设备类型查找实体](/home-assistant/docs/templating/patterns/#finding-entities-by-device-class)。
 
 ### 可用设备类型列表
 
@@ -52,12 +52,12 @@ related:
 
 如果一个开关控制的是插座或智能插头，但显示为开关，或者相反，您可以更改其设备类型。
 
-只有当开关具有唯一 ID 时，您才能在 UI 中更改设备类型。没有唯一 ID 的开关会在其实体设置中显示一条消息。对于此类开关，您可以通过[自定义](/docs/configuration/customizing-entities/#customizing-an-entity-in-yaml)在 YAML 中更改设备类型。
+只有当开关具有唯一 ID 时，您才能在 UI 中更改设备类型。没有唯一 ID 的开关会在其实体设置中显示一条消息。对于此类开关，您可以通过[自定义](/home-assistant/docs/configuration/customizing-entities/#customizing-an-entity-in-yaml)在 YAML 中更改设备类型。
 
 1. 前往 {% my entities title="**设置** > **设备与服务** > **实体**" %} 并选择该开关。
 2. 在右上角，选择 **设置** {% icon "mdi:cog-outline" %}。
 3. 在 **显示为** 下，选择 **开关** 或 **插座**。
-   - 其他选项（例如 **灯** 或 **风扇**）不会更改设备类型。相反，Home Assistant 会创建一个该类型的新实体并隐藏该开关。详情请参阅[更改开关的设备类型](/integrations/switch_as_x/)。
+   - 其他选项（例如 **灯** 或 **风扇**）不会更改设备类型。相反，Home Assistant 会创建一个该类型的新实体并隐藏该开关。详情请参阅[更改开关的设备类型](/home-assistant/integrations/switch_as_x/)。
 4. 选择 **更新**。
    - 结果：开关将显示匹配的图标，除非您已为该开关设置了自定义图标。
 

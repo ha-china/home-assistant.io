@@ -19,7 +19,7 @@ Home Assistant 的 **Huawei LTE** 路由器和调制解调器{% term integration
 ## 设置
 
 可以通过前端启用该集成，详情见下文。
-此外，如果 Home Assistant 中启用了 [SSDP 集成](/integrations/ssdp)，
+此外，如果 Home Assistant 中启用了 [SSDP 集成](/home-assistant/integrations/ssdp)，
 支持并启用了 UPnP 的 Huawei LTE 设备会被自动发现，
 并可在前端进行进一步的可选配置。
 
@@ -40,7 +40,7 @@ Web 界面，反之亦然。需要身份验证才能使用的功能的具体列�
 - 移动连接二元传感器
 - 设备跟踪器条目
 
-其余的会被添加到实体注册表中，但[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+其余的会被添加到实体注册表中，但[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 对不同类别信息的支持（即可用实体）因设备型号和固件版本而异。
 

@@ -12,15 +12,15 @@ categories:
 - Core
 og_image: /images/blog/2020-02-0.105/components.png
 ---
-<a href='/integrations/#version/0.105'><img src='/images/blog/2020-02-0.105/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.105'><img src='/home-assistant/images/blog/2020-02-0.105/components.png' style='border: 0;box-shadow: none;'></a>
 
-如果您错过了这个消息：我们决定更改 Home Assistant 中使用的名称，您可以在[这篇博客文章](/blog/2020/01/29/changing-the-home-assistant-brand/)中阅读全部内容。
+如果您错过了这个消息：我们决定更改 Home Assistant 中使用的名称，您可以在[这篇博客文章](/home-assistant/blog/2020/01/29/changing-the-home-assistant-brand/)中阅读全部内容。
 
 因此，这是 Home Assistant Core 的 0.105 版本！
 
 ## 旧的"状态界面"现已弃用
 
-2018 年 6 月，我们发布了 [Home Assistant 0.72](/blog/2018/06/22/release-72/)，引入了 Lovelace。它在 2019 年 1 月随着 [Home Assistant 0.86](/blog/2019/01/23/lovelace-released/) 的发布成为我们官方的默认用户界面。
+2018 年 6 月，我们发布了 [Home Assistant 0.72](/home-assistant/blog/2018/06/22/release-72/)，引入了 Lovelace。它在 2019 年 1 月随着 [Home Assistant 0.86](/home-assistant/blog/2019/01/23/lovelace-released/) 的发布成为我们官方的默认用户界面。
 
 这意味着，Lovelace 作为状态界面的替代品正式推出已经一年多了，所以是时候告别旧的状态界面了。本版本将其弃用，在 0.107 版本中，状态界面将从 Home Assistant 中完全移除。
 
@@ -37,7 +37,7 @@ og_image: /images/blog/2020-02-0.105/components.png
 发生这种情况时，Home Assistant 将以"安全模式"启动。在此模式下，不会加载任何内容，但您仍可以访问 Home Assistant 前端、设置和附加组件（例如 VSCode 或 Configurator 附加组件）。这使您有机会修正问题并重启 Home Assistant 进行重试。
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.105/safe-mode.png' alt='Screenshot of Home Assistant started in safe mode'></a>
+<img src='/home-assistant/images/blog/2020-02-0.105/safe-mode.png' alt='Screenshot of Home Assistant started in safe mode'></a>
 以安全模式启动的 Home Assistant 截图。
 </p>
 
@@ -47,14 +47,14 @@ og_image: /images/blog/2020-02-0.105/components.png
 
 ## 全新的 Supervisor 面板
 
-还记得我们以前有一个 Hass.io 面板吗？随着 Home Assistant 的[新命名](/blog/2020/01/29/changing-the-home-assistant-brand/)，它已被重命名为 Supervisor 面板。
+还记得我们以前有一个 Hass.io 面板吗？随着 Home Assistant 的[新命名](/home-assistant/blog/2020/01/29/changing-the-home-assistant-brand/)，它已被重命名为 Supervisor 面板。
 
 所以 [@ludeeus] 一直很忙！他重写了整个 Supervisor 面板，以匹配我们当前的前端技术，并为其添加了一些非常漂亮的新视觉元素。
 
 谢谢，[@ludeeus]，它看起来太棒了！
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.105/supervisor.png' alt='Screenshot of the revamped Supervisor panel'></a>
+<img src='/home-assistant/images/blog/2020-02-0.105/supervisor.png' alt='Screenshot of the revamped Supervisor panel'></a>
 全新 Supervisor 面板的截图。
 </p>
 
@@ -71,7 +71,7 @@ og_image: /images/blog/2020-02-0.105/components.png
 设备页面也已更新，可以显示某个设备所用于的自动化、脚本和场景，并添加了通过设备轻松创建新项的功能。
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.105/device-info-page.png' alt='Screenshot of the new device info page'></a>
+<img src='/home-assistant/images/blog/2020-02-0.105/device-info-page.png' alt='Screenshot of the new device info page'></a>
 新设备信息页面的截图。
 </p>
 
@@ -87,7 +87,7 @@ og_image: /images/blog/2020-02-0.105/components.png
 它允许您创建一些外观非常酷的卡片，同时也让您可以在卡片底部放置按钮。这对于激活场景的按钮非常有用。
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.105/entities-card-header-footer.png' alt='Screenshot of the new header and footer for entities card'></a>
+<img src='/home-assistant/images/blog/2020-02-0.105/entities-card-header-footer.png' alt='Screenshot of the new header and footer for entities card'></a>
 实体卡片新页眉和页脚的截图。
 </p>
 
@@ -100,7 +100,7 @@ og_image: /images/blog/2020-02-0.105/components.png
 添加、删除地理位置区域或更改其名称，现在比以往任何时候都更加容易。
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.105/zone-editor.gif' alt='Screenshot of the zones editor'></a>
+<img src='/home-assistant/images/blog/2020-02-0.105/zone-editor.gif' alt='Screenshot of the zones editor'></a>
 地理位置区域编辑器的屏幕录制。
 </p>
 
@@ -118,7 +118,7 @@ og_image: /images/blog/2020-02-0.105/components.png
 原因来自一个请求：希望当实体处于活动状态时，所有类型的图标都变为黄色，而不仅仅是少数几种实体类型。然而，这很快就会失控，如下面的截图所示。
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.105/out-of-control.png' alt="Yellow icon color on everything, isn't the solution either"></a>
+<img src='/home-assistant/images/blog/2020-02-0.105/out-of-control.png' alt="Yellow icon color on everything, isn't the solution either"></a>
 所有东西都变成黄色图标也不是解决方案。
 </p>
 
@@ -154,9 +154,9 @@ Lovelace 上还有许多工作要做，多到我们无法一一提及，以下�
 
 本节现在是空的，但别难过！"其他新闻"部分现在有了自己专门的博客文章，我们会定期发布：
 
-想阅读第一期吗？_[社区亮点，第一期！](/blog/2020/01/31/community-highlights/)_
+想阅读第一期吗？_[社区亮点，第一期！](/home-assistant/blog/2020/01/31/community-highlights/)_
 
-您是否看到（或制作）了使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或有趣的东西？[向我们发送您的社区亮点建议](/suggest-community-highlight)，以便我们将其包含在下一篇博客文章中。
+您是否看到（或制作）了使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或有趣的东西？[向我们发送您的社区亮点建议](/home-assistant/suggest-community-highlight)，以便我们将其包含在下一篇博客文章中。
 
 ## 新集成
 

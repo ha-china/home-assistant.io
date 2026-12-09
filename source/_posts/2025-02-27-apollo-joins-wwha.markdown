@@ -9,7 +9,7 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2025-02-apollo/art.jpg
 ---
-<img src='/images/blog/2025-02-apollo/art.jpg' style='border: 0;box-shadow: none;' alt="Apollo wwha logo">
+<img src='/home-assistant/images/blog/2025-02-apollo/art.jpg' style='border: 0;box-shadow: none;' alt="Apollo wwha logo">
 
 [Apollo Automation](https://apolloautomation.com/) 已加入 [Works with Home Assistant](https://partner.home-assistant.io/) 计划。他们最新认证了三款设备，其中包括深受社区喜爱的人体存在与空气质量多合一传感器，为用户在 Home Assistant 中使用这些设备带来最佳体验。
 
@@ -28,17 +28,17 @@ Apollo Automation 是一家扎根于 Home Assistant 和 ESPHome 社区、不断�
 
 两年前，他们开始与社区分享一款基于 ESPHome、体积小得惊人的新型多合一传感器的设计。通过获取反馈、分享迭代版本并协同合作，他们把这个传感器打造成了一款成熟的产品，并且专为与 Home Assistant 配合使用而设计。他们一直坚持这种开放、社区优先的方式，如今已打造出几款更加精良的多合一传感器。
 
-<p class='img'><img src='/images/blog/2025-02-apollo/multisensor.jpg' style='border: 0;box-shadow: none;' alt="Apollo MSR-2 multisensor">
+<p class='img'><img src='/home-assistant/images/blog/2025-02-apollo/multisensor.jpg' style='border: 0;box-shadow: none;' alt="Apollo MSR-2 multisensor">
 给蚂蚁用的多合一传感器？🐜</p>
 
-Home Assistant 是[唯一真正的智能家居平台](https://newsletter.openhomefoundation.org/true-platforms-let-you-create/)，因为它让每个人都能完全掌控构建与创造。[ESPHome](/integrations/esphome/) 是终极的智能设备平台，正在孕育一个全新的 Open Home 项目生态系统。ESPHome 完全本地运行，是改装爱好者的天堂，让用户能够构建 DIY 智能家居设备（请参阅 [ESPHome 入门指南](https://esphome.io/guides/getting_started_hassio.html)）。
+Home Assistant 是[唯一真正的智能家居平台](https://newsletter.openhomefoundation.org/true-platforms-let-you-create/)，因为它让每个人都能完全掌控构建与创造。[ESPHome](/home-assistant/integrations/esphome/) 是终极的智能设备平台，正在孕育一个全新的 Open Home 项目生态系统。ESPHome 完全本地运行，是改装爱好者的天堂，让用户能够构建 DIY 智能家居设备（请参阅 [ESPHome 入门指南](https://esphome.io/guides/getting_started_hassio.html)）。
 
 创作者也可以用它来打造预装好的即插即用产品，为用户带来真正无缝的体验。设备可被自动发现并轻松添加到你的 Wi-Fi 网络和 Home Assistant 中，还可以在 Home Assistant 内一键更新。
 
 ESPHome 和 Home Assistant 让任何人都能把打造酷炫作品的热情变成一份事业，而他们打造的作品也有助于支持一个更有活力的 Open Home。Apollo 是 Works with Home Assistant 计划中令人兴奋的新合作伙伴，也应当成为我们社区中所有有志创客的灵感来源。
 
 ## 设备
-Works with Home Assistant 与其他认证计划不同，产品会在内部经过严格测试，确保开箱即用、无缝运行。加入该计划的任何公司还承诺提供长期支持和固件更新，同时在 Home Assistant 社区中发挥积极作用。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，正是 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）订阅者的支持为这项工作提供了资金。
+Works with Home Assistant 与其他认证计划不同，产品会在内部经过严格测试，确保开箱即用、无缝运行。加入该计划的任何公司还承诺提供长期支持和固件更新，同时在 Home Assistant 社区中发挥积极作用。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，正是 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）订阅者的支持为这项工作提供了资金。
 
 Apollo 首批选择认证三款产品，包括：
 

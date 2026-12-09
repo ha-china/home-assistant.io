@@ -55,7 +55,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 计时器必须保持启动状态多久后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 计时器必须保持启动状态多久后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,7 +68,7 @@ for:
 ## 了解更多
 
 - 此触发器适用于从 `idle` 状态启动的计时器。
-- 如果恢复已暂停的计时器，请改用 [Timer restarted](/triggers/timer.restarted/)。
+- 如果恢复已暂停的计时器，请改用 [Timer restarted](/home-assistant/triggers/timer.restarted/)。
 - 此处的 **For at least** 选项会在计时器启动后增加额外延迟。它与计时器自身的倒计时是分开的。
 
 {% include triggers/try_it.md %}

@@ -16,7 +16,7 @@ related_functions:
 ---
 `config_entry_attr` 模板函数根据配置条目 ID 从配置条目中返回特定属性。您可以检索 `domain`、`title`、`state`、`source`、`disabled_by` 和 `pref_disable_polling` 等属性。如果配置条目不存在，则返回 `None`。
 
-这对于检查 {% term entities %} 背后的配置非常有用。例如，您可能想检查某个配置条目是否仍已加载并正常工作、查明它属于哪个 {% term integration %} 域，或者在 {% term notification %} 中显示配置条目的标题。结合 [`config_entry_id`](/template-functions/config_entry_id/)，您可以将任何实体追溯到其配置条目，并读取有关它的详细信息。
+这对于检查 {% term entities %} 背后的配置非常有用。例如，您可能想检查某个配置条目是否仍已加载并正常工作、查明它属于哪个 {% term integration %} 域，或者在 {% term notification %} 中显示配置条目的标题。结合 [`config_entry_id`](/home-assistant/template-functions/config_entry_id/)，您可以将任何实体追溯到其配置条目，并读取有关它的详细信息。
 
 {% include template_functions/usage.md %}
 
@@ -47,7 +47,7 @@ config_entry_attr(
 {% function_parameters %}
 config_entry_id:
   description: >
-    要查找的配置条目 ID。您可以从 [`config_entry_id`](/template-functions/config_entry_id/) 获取该 ID。
+    要查找的配置条目 ID。您可以从 [`config_entry_id`](/home-assistant/template-functions/config_entry_id/) 获取该 ID。
   required: true
   type: string
 attr_name:
@@ -72,8 +72,8 @@ attr_name:
 
 - 当配置条目不存在时，返回 `None`。
 - 仅允许使用上面列出的固定属性名称。任何其他属性名称都会导致错误**无效的配置条目属性**，即使该配置条目不存在也是如此。
-- 配置条目 ID 必须是文本。如果它是 `None`，模板将失败并出现错误**必须提供配置条目 ID**。例如，当您为在 YAML 中设置的实体传入 [`config_entry_id`](/template-functions/config_entry_id/) 的结果时，就会发生这种情况，因为该实体没有配置条目。
-- 输入的是配置条目 ID，而不是实体 ID。请先使用 [`config_entry_id`](/template-functions/config_entry_id/) 从实体进行解析。
+- 配置条目 ID 必须是文本。如果它是 `None`，模板将失败并出现错误**必须提供配置条目 ID**。例如，当您为在 YAML 中设置的实体传入 [`config_entry_id`](/home-assistant/template-functions/config_entry_id/) 的结果时，就会发生这种情况，因为该实体没有配置条目。
+- 输入的是配置条目 ID，而不是实体 ID。请先使用 [`config_entry_id`](/home-assistant/template-functions/config_entry_id/) 从实体进行解析。
 
 {% include template_functions/try_it.md %}
 

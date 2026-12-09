@@ -10,7 +10,7 @@ response: required
 
 {% include actions/ui_header.md %}
 
-前提条件：必须有一个集成提供支持此动作的[定时器列表实体（entity）](/integrations/timer_list/)。
+前提条件：必须有一个集成提供支持此动作的[定时器列表实体（entity）](/home-assistant/integrations/timer_list/)。
 
 1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
 2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
@@ -63,7 +63,7 @@ status:
 
 {% include actions/response.md %}
 
-响应是一个以目标实体 ID 为键的映射。每个条目包含一个 `timers` 列表，其中包含匹配的[定时器详情](/integrations/timer_list/#timer-details)。
+响应是一个以目标实体 ID 为键的映射。每个条目包含一个 `timers` 列表，其中包含匹配的[定时器详情](/home-assistant/integrations/timer_list/#timer-details)。
 
 ## 相关信息
 

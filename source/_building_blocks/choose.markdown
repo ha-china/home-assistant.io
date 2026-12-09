@@ -26,7 +26,7 @@ related_building_blocks:
 
 {% options_ui %}
 条件:
-  description: 该选项的[条件](/conditions/)。如果所有条件都满足，则使用该选项。
+  description: 该选项的[条件](/home-assistant/conditions/)。如果所有条件都满足，则使用该选项。
   required: true
 动作:
   description: 如果使用该选项，要运行的动作。
@@ -111,7 +111,7 @@ default:
 
 ### 自动化：根据家庭模式运行不同的脚本
 
-当家庭模式发生变化时，此自动化会根据新模式运行不同的脚本。条件使用[模板条件的简写形式](/conditions/template/#shorthand-notation)。
+当家庭模式发生变化时，此自动化会根据新模式运行不同的脚本。条件使用[模板条件的简写形式](/home-assistant/conditions/template/#shorthand-notation)。
 
 {% details "YAML example" %}
 

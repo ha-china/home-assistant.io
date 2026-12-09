@@ -67,7 +67,7 @@ value:
 - 为每个条目添加一个 `entity_id` 字段，以便在合并后分辨每个响应来自哪个实体。
 - 某些响应恰好有一个包含列表的键，例如 `events`。在这种情况下，所有这些列表的条目会被合并为一个列表。每个条目还会获得一个 `value_key` 字段，其值为该键的名称，例如 `events`。
 - 其他响应字典也可以使用，例如包含多个键的情况。此时每个实体的响应会成为列表中的一个条目。
-- 结果不会排序。如果顺序很重要，请使用 [`sort`](/template-functions/sort/)。
+- 结果不会排序。如果顺序很重要，请使用 [`sort`](/home-assistant/template-functions/sort/)。
 - 空响应会返回空列表（`[]`）。
 
 {% include template_functions/try_it.md %}

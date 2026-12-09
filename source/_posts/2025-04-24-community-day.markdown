@@ -9,7 +9,7 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2025-04-community-day/art.png
 ---
-<img src='/images/blog/2025-04-community-day/art.png' style='border: 0;box-shadow: none;' alt="Community Day - May 24th" style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/blog/2025-04-community-day/art.png' style='border: 0;box-shadow: none;' alt="Community Day - May 24th" style='border: 0;box-shadow: none;'>
 
 我们的首届 **Home Assistant Community Day** 将于今年 **5 月 24 日**举行 🎉，距离活动还有一个月，以下是参与活动所需的全部信息。
 
@@ -42,7 +42,7 @@ og_image: /images/blog/2025-04-community-day/art.png
 
 ***你的城市、国家或大洲不在列表中？*** ⁉️ 是时候自己动手，创建你自己的聚会了。
 
-<p class="img"><img src='/images/blog/2025-04-community-day/event.png' alt="Example event"/>我们伦敦聚会的活动页面示例 💂‍♂️🇬🇧</p>
+<p class="img"><img src='/home-assistant/images/blog/2025-04-community-day/event.png' alt="Example event"/>我们伦敦聚会的活动页面示例 💂‍♂️🇬🇧</p>
 
 在 Luma 上[创建一个账户](https://lu.ma/signin)，然后前往我们的 [Home Assistant Community Day](https://lu.ma/haday2025) 活动页面，选择 **Submit Event > Create New Event**（按钮位于日历右上方）。如果还没有场地也不用着急——之后可以再添加！为了让人们知道你是这场全球聚会的一部分，我们制作了一张[邀请图](https://drive.google.com/drive/u/0/folders/1xnAIVvsekX1tmfE60f0qrHOoIFK9Cw_R)，你可以将其设置为活动图片。创建活动时请务必遵循以下清单：
 

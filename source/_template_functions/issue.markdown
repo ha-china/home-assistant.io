@@ -90,7 +90,7 @@ output: "Backup issue found"
 
 - 当问题不存在时返回 `None`，因此像 `if issue(...)` 这样的检查可直接生效。
 - 你忽略的问题也会返回。被忽略的问题会有 `dismissed_version`，因此如果你只关心尚未忽略的问题，请检查该键。
-- 你已禁用的集成条目中的问题也会返回，即使 [`issues`](/template-functions/issues/) 会将它们排除在外。
+- 你已禁用的集成条目中的问题也会返回，即使 [`issues`](/home-assistant/template-functions/issues/) 会将它们排除在外。
 - 重启后，该函数可能返回重启前存在、但集成尚未再次上报的问题。
 - 诸如 `severity` 之类的详细信息仅适用于持久性问题。使用某个键之前，请先检查它是否存在。
 

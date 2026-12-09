@@ -13,7 +13,7 @@ Home Assistant 需要知道流入/流出电池的能量。这些数据可以通�
 
 ### 由电池提供
 
-一些电池厂商提供 API，可以将数据集成到您的 Home Assistant 实例中。例如 [Tesla Powerwall](/integrations/powerwall/)。
+一些电池厂商提供 API，可以将数据集成到您的 Home Assistant 实例中。例如 [Tesla Powerwall](/home-assistant/integrations/powerwall/)。
 
 ### 使用 CT 钳形传感器
 
@@ -45,9 +45,9 @@ Home Assistant 需要知道流入/流出电池的能量。这些数据可以通�
 
 选择 **Energy charged into the battery** 的传感器和 **Energy discharged from the battery** 的传感器。
 
-If you add a power sensor, use the **Type of power measurement** setting to tell Home Assistant which sign your sensor uses for charging and discharging. For details, see [power measurement sign conventions](/docs/energy/faq/#power-measurement-sign-conventions).
+If you add a power sensor, use the **Type of power measurement** setting to tell Home Assistant which sign your sensor uses for charging and discharging. For details, see [power measurement sign conventions](/home-assistant/docs/energy/faq/#power-measurement-sign-conventions).
 
-If your battery only has one energy sensor that goes up when charging and down when discharging, split it into two sensors first. You can do this with [template sensors](/integrations/template/) that separate the increases and decreases into two cumulative sensors.
+If your battery only has one energy sensor that goes up when charging and down when discharging, split it into two sensors first. You can do this with [template sensors](/home-assistant/integrations/template/) that separate the increases and decreases into two cumulative sensors.
 
 ### Sensors for each direction
 
@@ -68,7 +68,7 @@ If your battery only has one energy sensor that goes up when charging and down w
 
 每个功率传感器只测量一个方向，因此其值绝不能为负。如果功率传感器报告负值，Home Assistant 会显示警告。
 
-Home Assistant 会根据这些功率传感器创建一个电池功率传感器。它显示电池的净功率：电池放电时为正，充电时为负。将电池显示为单一数值的视图（例如 [Power profile graph](/dashboards/energy/#power-profile-graph)）会使用此传感器。如果您更改所使用的功率传感器，Home Assistant 会创建一个新的电池功率传感器。
+Home Assistant 会根据这些功率传感器创建一个电池功率传感器。它显示电池的净功率：电池放电时为正，充电时为负。将电池显示为单一数值的视图（例如 [Power profile graph](/home-assistant/dashboards/energy/#power-profile-graph)）会使用此传感器。如果您更改所使用的功率传感器，Home Assistant 会创建一个新的电池功率传感器。
 
 ### 电池容量
 
@@ -94,6 +94,6 @@ Home Assistant 会根据这些功率传感器创建一个电池功率传感器�
 能源仪表盘会显示电池能量的来源和去向。例如，能量分布卡片和 Sankey 图会显示这些能量流。
 
 - 使用 **Separately for grid, solar and home** 时，仪表盘显示传感器实测的能量流。
-- 使用 **Only total in and out** 时，仪表盘只知道流入电池和流出电池的能量，并估算这些能量的来源和去向。这种估算可能出错。示例请参阅[为什么电池的电网充电看起来像太阳能充电](/docs/energy/faq/#why-does-grid-charging-of-my-battery-look-like-solar-charging)。
+- 使用 **Only total in and out** 时，仪表盘只知道流入电池和流出电池的能量，并估算这些能量的来源和去向。这种估算可能出错。示例请参阅[为什么电池的电网充电看起来像太阳能充电](/home-assistant/docs/energy/faq/#why-does-grid-charging-of-my-battery-look-like-solar-charging)。
 
 如果您有多个电池，每个电池使用各自的选项。仪表盘使用实测的能量流，只对使用总流入流出选项的电池进行估算。

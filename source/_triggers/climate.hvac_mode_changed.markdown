@@ -81,7 +81,7 @@ behavior:
   default: each
 for:
   description: |
-    触发器触发前，恒温器必须在新模式下保持的时间。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示只有在恒温器在新模式下保持 10 秒后才触发，这有助于忽略短暂的模式改变。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    触发器触发前，恒温器必须在新模式下保持的时间。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示只有在恒温器在新模式下保持 10 秒后才触发，这有助于忽略短暂的模式改变。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

@@ -24,7 +24,7 @@
 
   {% my add_zwave_device badge domain=page.ha_domain %}
 
-  [了解有关 Home Assistant 中 Z-Wave 的更多信息。](/integrations/zwave_js/)
+  [了解有关 Home Assistant 中 Z-Wave 的更多信息。](/home-assistant/integrations/zwave_js/)
 
 {% endif %}
 
@@ -33,7 +33,7 @@
 
   {% my add_zigbee_device badge brand=page.ha_domain %}
 
-  [了解有关 Home Assistant 中 Zigbee 的更多信息。](/integrations/zha/)
+  [了解有关 Home Assistant 中 Zigbee 的更多信息。](/home-assistant/integrations/zha/)
 
 {% endif %}
 
@@ -42,5 +42,5 @@
 
   {% my add_matter_device badge domain=page.ha_domain %}
 
-  [了解有关 Home Assistant 中 Matter 的更多信息。](/integrations/matter/)
+  [了解有关 Home Assistant 中 Matter 的更多信息。](/home-assistant/integrations/matter/)
 {% endif %}

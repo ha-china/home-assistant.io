@@ -14,9 +14,9 @@ ha_domain: weatherflow
 
 WeatherFlow 设备有两个集成，你可以不限于只选择其中一个。
 
-- [WeatherFlow](/integrations/weatherflow/) 是一个仅限本地的、基于 UDP 的集成，直接从设备读取数据。此集成要求 Home Assistant 服务器与 WeatherFlow 设备位于同一子网。
+- [WeatherFlow](/home-assistant/integrations/weatherflow/) 是一个仅限本地的、基于 UDP 的集成，直接从设备读取数据。此集成要求 Home Assistant 服务器与 WeatherFlow 设备位于同一子网。
 
-- [WeatherFlow Cloud](/integrations/weatherflow_cloud/) 是一个基于云的集成，与 Tempest 应用中提供的数据高度一致，对大多数用户来说可能是一个很好的起点，因为它同时提供预报和传感器数据。
+- [WeatherFlow Cloud](/home-assistant/integrations/weatherflow_cloud/) 是一个基于云的集成，与 Tempest 应用中提供的数据高度一致，对大多数用户来说可能是一个很好的起点，因为它同时提供预报和传感器数据。
 
 {% include integrations/config_flow.md %}
 
@@ -151,7 +151,7 @@ WeatherFlow 设备还会在降水开始时以及检测到雷击时发送事件�
 
 ### 雷电检测
 
-该传感器不会检测到每一次雷击，气象站附近的电磁干扰可能导致误检测。气象站会广播它检测到的每一次雷击，本 {% term integration %} 直接使用这些广播。WeatherFlow 会将雷击与其他来源进行核对，因此 WeatherFlow 应用和 [WeatherFlow Cloud](/integrations/weatherflow_cloud/) {% term integration %} 可能显示不同的雷击次数和不同的距离。
+该传感器不会检测到每一次雷击，气象站附近的电磁干扰可能导致误检测。气象站会广播它检测到的每一次雷击，本 {% term integration %} 直接使用这些广播。WeatherFlow 会将雷击与其他来源进行核对，因此 WeatherFlow 应用和 [WeatherFlow Cloud](/home-assistant/integrations/weatherflow_cloud/) {% term integration %} 可能显示不同的雷击次数和不同的距离。
 
 ### 雷电距离
 

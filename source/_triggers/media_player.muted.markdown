@@ -79,7 +79,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 媒体播放器必须保持静音多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 媒体播放器必须保持静音多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -93,7 +93,7 @@ for:
 
 - 此触发器在媒体播放器报告其已静音时生效。如果集成（integration）不公开静音状态变化，此触发器将不会触发。
 - 处于 `unavailable` 或 `unknown` 状态的媒体播放器在重新报告受支持的状态之前，不会被计为已静音。
-- 如果您想在声音恢复时做出反应，请使用[媒体播放器取消静音](/triggers/media_player.unmuted/)。
+- 如果您想在声音恢复时做出反应，请使用[媒体播放器取消静音](/home-assistant/triggers/media_player.unmuted/)。
 
 {% include triggers/try_it.md %}
 

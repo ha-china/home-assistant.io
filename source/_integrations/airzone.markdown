@@ -23,7 +23,7 @@ ID:
 
 ## MQTT 更新
 
-Airzone 在兼容的 Airzone WebServer 上支持可选的 MQTT 更新。要启用它们，请将 Airzone WebServer 配置为连接到 MQTT 代理，并在 Home Assistant 中设置 [MQTT 集成](/integrations/mqtt/) 以使用相同的代理。
+Airzone 在兼容的 Airzone WebServer 上支持可选的 MQTT 更新。要启用它们，请将 Airzone WebServer 配置为连接到 MQTT 代理，并在 Home Assistant 中设置 [MQTT 集成](/home-assistant/integrations/mqtt/) 以使用相同的代理。
 
 要为现有的 Airzone 集成配置 MQTT 更新，请转到 **设置** > **设备与服务**，选择 **Airzone**，然后打开该集成的选项。输入在 Airzone WebServer 上配置的 **MQTT 主题前缀**。
 

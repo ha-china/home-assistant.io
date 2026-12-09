@@ -25,7 +25,7 @@ og_image: /images/blog/2022-10-03-short-term-solutions-save-energy-and-money-eur
 第二种节省能源的方法是减少使用量。各国政府一直建议降低家中整体温度，但温度调得太低可能会冷得有点过头。相反，你可以更聪明地为房屋供暖：安装智能恒温器、温度传感器和恒温暖气阀（TRV）。
 
 <p class='img'>
-<img src='/images/blog/2022-10-03-short-term-solutions-save-energy-and-money-europe/shelly-trv.png'>
+<img src='/home-assistant/images/blog/2022-10-03-short-term-solutions-save-energy-and-money-europe/shelly-trv.png'>
 Shelly TRV 的照片
 </p>
 
@@ -83,7 +83,7 @@ TRV 应该用于让房间加入或退出供暖。由于加热锅炉中的水仍�
 
 #### Aqara Smart Radiator Thermostat E1
 
-它是刚刚发布的新产品。这款 TRV 可以通过 Zigbee 直接从 Home Assistant 控制，或通过 Aqara 网关控制。该网关可以通过 [HomeKit Controller 集成](/integrations/homekit_controller/)与 Home Assistant 本地集成。
+它是刚刚发布的新产品。这款 TRV 可以通过 Zigbee 直接从 Home Assistant 控制，或通过 Aqara 网关控制。该网关可以通过 [HomeKit Controller 集成](/home-assistant/integrations/homekit_controller/)与 Home Assistant 本地集成。
 
 注意：厂商宣称该设备未来将支持 Matter。从他们的文档来看，尚不清楚该设备是通过 Thread 支持 Matter，还是需要通过他们的网关来以 Matter 方式暴露设备。我们押注是后者，因为他们对 HomeKit 也是这么做的。
 

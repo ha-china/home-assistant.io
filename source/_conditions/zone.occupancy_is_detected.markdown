@@ -54,7 +54,7 @@ zone:
   required: true
   type: string
 for:
-  description: 该地理区域必须已有人多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 该地理区域必须已有人多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -64,7 +64,7 @@ for:
 
 - 当地理区域的状态为数字 `1` 或更高时，表示该区域有人。
 - 如果地理区域状态为 `unknown` 或 `unavailable`，条件不通过。
-- 要检查相反的状态，请使用[未检测到地理区域有人](/conditions/zone.occupancy_is_not_detected/)。
+- 要检查相反的状态，请使用[未检测到地理区域有人](/home-assistant/conditions/zone.occupancy_is_not_detected/)。
 
 {% include conditions/try_it.md %}
 

@@ -24,7 +24,7 @@ related_building_blocks:
 
 {% options_ui %}
 Until conditions:
-  description: 每轮结束后检查的[条件](/conditions/)。当所有条件都满足时，重复结束。
+  description: 每轮结束后检查的[条件](/home-assistant/conditions/)。当所有条件都满足时，重复结束。
   required: true
 Actions:
   description: 要重复的动作。
@@ -33,7 +33,7 @@ Actions:
 
 ## 在 YAML 中使用此构建块
 
-在 YAML 中，将 `repeat` 与 `sequence` 和 `until` 一起使用。`until` 也接受[模板条件的简写形式](/conditions/template/#shorthand-notation)：
+在 YAML 中，将 `repeat` 与 `sequence` 和 `until` 一起使用。`until` 也接受[模板条件的简写形式](/home-assistant/conditions/template/#shorthand-notation)：
 
 {% example %}
 action: |

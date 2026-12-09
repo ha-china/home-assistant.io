@@ -48,7 +48,7 @@ Home Assistant 项目在过去几年里以惊人的速度增长。作为少数�
 
 <p class='img'>
 <img
-  src='/images/blog/2020-04-14-the-future-of-yaml/sharing.png'
+  src='/home-assistant/images/blog/2020-04-14-the-future-of-yaml/sharing.png'
   alt='Presentation slide showed during the State of the Union 2019'>
   2019 年 State of the Union 期间展示的演示幻灯片。
 </p>

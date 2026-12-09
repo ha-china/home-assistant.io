@@ -12,7 +12,7 @@ og_image: /images/blog/2015-12-lets-encrypt/letsencrypt-secured-fb.png
 ---
 
 {% note %}
-本博客文章中的说明已过时。请查看<a href='/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/'>新的说明</a>。
+本博客文章中的说明已过时。请查看<a href='/home-assistant/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/'>新的说明</a>。
 {% endnote %}
 
 将你的 Home Assistant 实例暴露在网络之外一直都不是件容易的事。你必须在路由器上设置端口转发，而且很可能还要添加动态 DNS 服务，以应对你的 ISP 更改你的 IP 地址。完成这些之后，你就可以在任何地方使用 Home Assistant 了，但有一个很大的隐患：没有加密。
@@ -20,7 +20,7 @@ og_image: /images/blog/2015-12-lets-encrypt/letsencrypt-secured-fb.png
 本教程将带你逐步为你的 IP 设置动态 DNS，并允许通过受信任的加密连接访问它——完全免费，使用 [DuckDNS] 和 [Let's Encrypt]。
 
 <p class='img'>
-<img src='/images/blog/2015-12-lets-encrypt/letsencrypt-secured.png' />
+<img src='/home-assistant/images/blog/2015-12-lets-encrypt/letsencrypt-secured.png' />
 </p>
 
 <!--more-->
@@ -35,7 +35,7 @@ og_image: /images/blog/2015-12-lets-encrypt/letsencrypt-secured-fb.png
  - 一台运行类 Unix 操作系统并包含 Python 2.6 或 2.7 的机器（可以使用 Docker）。
  - Root 访问权限，以便写入默认配置、日志和库目录，并绑定端口 80。
 
-<img src='/images/supported_brands/duckdns.png' style='clear: right; border:none; box-shadow: none; float: right; margin-left: 8px; margin-bottom: 8px;' width='60' />
+<img src='/home-assistant/images/supported_brands/duckdns.png' style='clear: right; border:none; box-shadow: none; float: right; margin-left: 8px; margin-bottom: 8px;' width='60' />
 
 ### DuckDNS
 
@@ -45,7 +45,7 @@ og_image: /images/blog/2015-12-lets-encrypt/letsencrypt-secured-fb.png
 
 第一步是获取并设置我们的域名。为此，请前往 [DuckDNS]，使用任意受支持的登录提供商登录并添加一个域名。之后，请查看他们的[安装说明][duckdns-install]以完成 DuckDNS 的安装。如果你使用的是 Raspberry Pi，请查看类别"Operating Systems"中的"Pi"。
 
-<img src='/images/supported_brands/letsencrypt.png' style='clear: right; border:none; box-shadow: none; float: right; margin-left: 8px; margin-bottom: 8px;' width='60' />
+<img src='/home-assistant/images/supported_brands/letsencrypt.png' style='clear: right; border:none; box-shadow: none; float: right; margin-left: 8px; margin-bottom: 8px;' width='60' />
 
 ### Let's Encrypt
 
@@ -87,7 +87,7 @@ sudo docker run -it --rm -p 80:80 --name certbot \
                      --standalone-supported-challenges http-01
 ```
 
-<img width="60" src="/images/favicon-192x192.png" style='float: right; border:none; box-shadow: none;'>
+<img width="60" src="/home-assistant/images/favicon-192x192.png" style='float: right; border:none; box-shadow: none;'>
 
 ### Home Assistant
 

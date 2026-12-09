@@ -4,7 +4,7 @@ ha_release: 0.68
 ha_domain: homekit_controller
 ---
 
-[HomeKit](https://developer.apple.com/apple-home/) 设备{% term integration %}允许您将带有“Works with HomeKit”标志的配件连接到 Home Assistant。请勿将此集成与 [HomeKit Bridge](/integrations/homekit/) 集成混淆，后者允许您通过 HomeKit 控制 Home Assistant 设备。
+[HomeKit](https://developer.apple.com/apple-home/) 设备{% term integration %}允许您将带有“Works with HomeKit”标志的配件连接到 Home Assistant。请勿将此集成与 [HomeKit Bridge](/home-assistant/integrations/homekit/) 集成混淆，后者允许您通过 HomeKit 控制 Home Assistant 设备。
 
 # 添加 HomeKit 设备
 
@@ -22,7 +22,7 @@ ha_domain: homekit_controller
 
 ### 前提条件
 
-- 如果您没有 [`default_config`](/integrations/default_config/) 集成，请在您的 {% term "`configuration.yaml`" %} 文件中添加 [`zeroconf`](/integrations/zeroconf/)。
+- 如果您没有 [`default_config`](/home-assistant/integrations/default_config/) 集成，请在您的 {% term "`configuration.yaml`" %} 文件中添加 [`zeroconf`](/home-assistant/integrations/zeroconf/)。
 - 找到您的 HomeKit 配对码。配对码位于设备本身或包装上。如果您的设备有屏幕，配对码可能会显示在屏幕上。
   - 如果您没有配对码，则无法找回。在这种情况下，您需要联系制造商以了解可用的选项。
 - 确保您的设备已通电。
@@ -42,15 +42,15 @@ ha_domain: homekit_controller
 1. 设备应该已在**{% my integrations title="Settings > Devices & services" %}**下被发现。
 2. 在 HomeKit 设备集成上，选择**配置**。
      
-     ![HomeKit integration](/images/integrations/homekit_controller/homekit_controller_add_01.png)
+     ![HomeKit integration](/home-assistant/images/integrations/homekit_controller/homekit_controller_add_01.png)
 3. 输入您的 HomeKit 配对码。
    - 将设备添加到一个房间并选择**完成**。
    - 设备现在应该已添加到您的 Home Assistant 实例中。
-4. 一旦 Home Assistant 配置为与该设备配合使用，您可以通过 [`HomeKit Bridge`](/integrations/homekit/) 集成将其导出回 Siri 和 Apple 家庭（Home）。
+4. 一旦 Home Assistant 配置为与该设备配合使用，您可以通过 [`HomeKit Bridge`](/home-assistant/integrations/homekit/) 集成将其导出回 Siri 和 Apple 家庭（Home）。
 
 ## 通过蓝牙添加 HomeKit 设备
 
-您可以通过[蓝牙](/integrations/bluetooth)将 HomeKit [兼容设备](#supported-devices)添加到 Home Assistant。
+您可以通过[蓝牙](/home-assistant/integrations/bluetooth)将 HomeKit [兼容设备](#supported-devices)添加到 Home Assistant。
 
 ### 前提条件
 
@@ -68,7 +68,7 @@ ha_domain: homekit_controller
    - 如果您已启用蓝牙，设备应该会在**{% my integrations title="Settings > Devices & services" %}**下被发现。
 2. 在 HomeKit Bridge 集成上，选择**配置**。
      
-     ![HomeKit integration](/images/integrations/homekit_controller/homekit_controller_add_01.png)
+     ![HomeKit integration](/home-assistant/images/integrations/homekit_controller/homekit_controller_add_01.png)
 3. 要配对设备，请输入 HomeKit 配对码。
    - 要配对电池供电的设备，您可能需要按下设备上的按钮将其唤醒。
    - 蓝牙设备的配对时间可能明显长于 IP 设备。
@@ -106,11 +106,11 @@ ha_domain: homekit_controller
 
 1. 要打开设备配置页面，请在 **HomeKit** 集成上选择该**设备**。
 2. 在**诊断**下，您可以看到**Thread 状态**为**已禁用**。
-   ![Device configuration page](/images/integrations/homekit_controller/homekit_controller_add_02.png)
+   ![Device configuration page](/home-assistant/images/integrations/homekit_controller/homekit_controller_add_02.png)
 3. 要启用 {% term Thread %}，请在**配置**下选择**按下**。这将配置首选的 Thread 凭据。
    - 状态现在已更改：
      - 根据设备类型、网格大小和健康状况，Thread 状态可以是**Child**、**Router**或**Leader**。
-       ![Thread status](/images/integrations/homekit_controller/homekit_controller_add_02.png)
+       ![Thread status](/home-assistant/images/integrations/homekit_controller/homekit_controller_add_02.png)
    - 就是这样。您的 HomeKit 设备现在通过 {% term Thread %} 进行通信。
 
 ### 通过 Apple Thread 边界路由器添加 HomeKit 设备
@@ -137,7 +137,7 @@ ha_domain: homekit_controller
    - 它将通过 {% term Thread %} 显示为已发现的设备。
 2. 在**{% my integrations title="Settings > Devices & services" %}**下，在 HomeKit 集成上选择**配置**。
 
-   ![HomeKit integration](/images/integrations/homekit_controller/homekit_controller_add_01.png)
+   ![HomeKit integration](/home-assistant/images/integrations/homekit_controller/homekit_controller_add_01.png)
 
 3. 要配对设备，请输入 HomeKit 配对码。配对码位于设备本身或包装上。
    - 要配对电池供电的设备，您可能需要按下设备上的按钮将其唤醒。
@@ -146,7 +146,7 @@ ha_domain: homekit_controller
 4. 要打开设备配置页面，请在 **HomeKit** 集成上选择该**设备**。
 5. 在**诊断**下，检查状态：
    - 根据设备类型、网格大小和健康状况，Thread 状态可以是**Child**、**Router**或**Leader**。
-     ![Thread status](/images/integrations/homekit_controller/homekit_controller_add_02.png)
+     ![Thread status](/home-assistant/images/integrations/homekit_controller/homekit_controller_add_02.png)
    - 就是这样。您的 HomeKit 设备现在通过 {% term Thread %} 进行通信。
 
 ## 支持的设备
@@ -175,7 +175,7 @@ Home Assistant 目前支持以下设备类型（也称为*域*）。它们按其
 
 ### Accessories with several outlets or lights
 
-Home Assistant adds a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet on a HomeKit accessory with two or more independently controlled outlets, such as a power strip.
+Home Assistant adds a separate [child device](/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet on a HomeKit accessory with two or more independently controlled outlets, such as a power strip.
 The same applies to an accessory with two or more independently controlled lights, such as a light fixture with several lights.
 You can give each child device its own name and {% term area %}.
 
@@ -184,30 +184,30 @@ If you assign the child device directly to an area, Home Assistant leaves out th
 
 ## 'Stateless' switches and sensors
 
-某些 HomeKit 设备（如按钮、遥控器和门铃）没有可以像普通 HomeKit 设备那样读取的传感器——它们只在发生某些事情时通知 Home Assistant。这意味着 Home Assistant 无法为它们显示实体，因为它们没有状态。但它们可以用作[设备自动化](/integrations/device_automation/)。
+某些 HomeKit 设备（如按钮、遥控器和门铃）没有可以像普通 HomeKit 设备那样读取的传感器——它们只在发生某些事情时通知 Home Assistant。这意味着 Home Assistant 无法为它们显示实体，因为它们没有状态。但它们可以用作[设备自动化](/home-assistant/integrations/device_automation/)。
 
 例如，要添加一个由这些设备之一触发的新自动化，请转到设备注册表 UI 并找到您想用作触发器的设备。点击它以显示其设备注册表条目。您将能够看到设备的型号、制造商和固件版本。您可能会看到相关实体——例如电池传感器。
 
 <p class='img'>
-<img src='/images/integrations/homekit_controller/device_automation_start.png' />
+<img src='/home-assistant/images/integrations/homekit_controller/device_automation_start.png' />
 </p>
 
 点击按钮以添加自动化。一个弹出窗口将显示可用触发器的列表。
 
 <p class='img'>
-<img src='/images/integrations/homekit_controller/device_automation_triggers.png' />
+<img src='/home-assistant/images/integrations/homekit_controller/device_automation_triggers.png' />
 </p>
 
 点击其中一个将带您进入自动化编辑器，并预填一个触发器。如果您的设备支持，您将能够在事件类型之间进行选择——例如短按或长按。
 
 <p class='img'>
-<img src='/images/integrations/homekit_controller/device_automation_new.png' />
+<img src='/home-assistant/images/integrations/homekit_controller/device_automation_new.png' />
 </p>
 
 当您填写完表单的其余部分以创建自动化后，它将显示在设备注册表中该设备的条目下。
 
 <p class='img'>
-<img src='/images/integrations/homekit_controller/device_automation_finish.png' />
+<img src='/home-assistant/images/integrations/homekit_controller/device_automation_finish.png' />
 </p>
 
 ## 使用不安全的设置码配对

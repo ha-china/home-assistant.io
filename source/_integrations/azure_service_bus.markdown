@@ -60,7 +60,7 @@ topic:
 {% endconfiguration %}
 
 {% tip %}
-如果您计划发送 Home Assistant 中一个或多个实体的所有状态变化，应考虑改用 [Azure Event Hub](/integrations/azure_event_hub/) 集成。
+如果您计划发送 Home Assistant 中一个或多个实体的所有状态变化，应考虑改用 [Azure Event Hub](/home-assistant/integrations/azure_event_hub/) 集成。
 {% endtip %}
 
 ## 用法

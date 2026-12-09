@@ -7,9 +7,9 @@ related:
     title: 备份
 ---
 
-本{% term integration "integration 集成" %}允许您使用 [OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) 进行 [Home Assistant 备份](/common-tasks/general/backups/)，以及将通用文件上传到您的 OneDrive。
+本{% term integration "integration 集成" %}允许您使用 [OneDrive](https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage) 进行 [Home Assistant 备份](/home-assistant/common-tasks/general/backups/)，以及将通用文件上传到您的 OneDrive。
 
-备份加密默认启用，可以按照[备份文档](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)中的说明将其禁用。
+备份加密默认启用，可以按照[备份文档](/home-assistant/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)中的说明将其禁用。
 
 默认情况下，备份将创建在 OneDrive 的 `App Folder` 中一个名为 `Home Assistant\backups_<id>` 的文件夹内。
 `id` 是 Home Assistant 实例唯一标识的一部分，以便多个实例的备份可以存放到同一个 OneDrive 账户中。
@@ -61,13 +61,13 @@ Delete files permanently:
 - `openid`：授予应用程序读取基本信息的权限，例如您是否拥有 OneDrive
 
 
-<img src='/images/integrations/onedrive/onedrive-permissions.png' alt='应用程序将请求的权限列表。'>
+<img src='/home-assistant/images/integrations/onedrive/onedrive-permissions.png' alt='应用程序将请求的权限列表。'>
 
 ## 传感器
 
 该集成提供以下传感器，每 5 分钟更新一次：
 
-- **总可用存储空间**：您的云盘的总大小（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **总可用存储空间**：您的云盘的总大小（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
 - **已用存储空间**：您已使用的存储量
 - **剩余存储空间**：云盘中剩余的存储量
 - **云盘状态**：根据剩余存储空间计算出的云盘状态。可能的值：`Normal`、`Nearing limit`、`Critical`、`Exceeded`
@@ -118,7 +118,7 @@ mode: single
 
 ## 获取应用程序凭据
 
-本集成通过 Home Assistant 账户链接提供了一组预定义的[应用程序凭据](/integrations/application_credentials/)。这意味着您无需提供凭据，而是会被重定向到 Microsoft 的登录页面。
+本集成通过 Home Assistant 账户链接提供了一组预定义的[应用程序凭据](/home-assistant/integrations/application_credentials/)。这意味着您无需提供凭据，而是会被重定向到 Microsoft 的登录页面。
 
 即使您使用默认凭据，除了您自己，任何人都无法访问您的数据，因为该应用自身没有任何操作权限。它仅在有用户登录的情况下工作（它只有 `delegated` 权限，而非 `application permissions`）。
 
@@ -133,7 +133,7 @@ mode: single
 - **受支持的账户类型**：仅限个人 Microsoft 账户
 - **重定向 URI**：类型：`Web`，URL：`https://my.home-assistant.io/redirect/oauth`
 
-<img src='/images/integrations/onedrive/onedrive-app-registration.png' alt='配置自定义应用。'>
+<img src='/home-assistant/images/integrations/onedrive/onedrive-app-registration.png' alt='配置自定义应用。'>
 
 
 {% note %}

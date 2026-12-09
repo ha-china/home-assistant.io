@@ -65,7 +65,7 @@ behavior:
 for:
   description: >
     灯必须保持关闭多长时间后触发器才作出反应。
-    接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    接受时长值，例如 `00:00:10` 表示 10 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -76,7 +76,7 @@ for:
 ## 了解更多
 
 - 触发器仅在灯从已知的有效状态转换时触发。从不可用（`unavailable`）或未知状态（`unknown`）转换为关闭不算在内。
-- 要对相反的转换作出反应，请使用[灯已开启](/triggers/light.turned_on/)。
+- 要对相反的转换作出反应，请使用[灯已开启](/home-assistant/triggers/light.turned_on/)。
 - 将此触发器与 `all` 行为配合使用，可在区域中所有灯都关闭时运行某些操作，例如当客厅所有灯都关闭时关闭电视。
 
 {% include triggers/try_it.md %}

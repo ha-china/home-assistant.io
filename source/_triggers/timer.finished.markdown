@@ -55,7 +55,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 计时器必须在多久之前结束，触发器才会触发。接受 `HH:MM:SS` 格式的时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 计时器必须在多久之前结束，触发器才会触发。接受 `HH:MM:SS` 格式的时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,8 +67,8 @@ for:
 
 ## 了解更多
 
-- 此触发器在倒计时完成时，或当你使用[结束计时器](/actions/timer.finish/)时触发。
-- 如果你取消了计时器，请改用[计时器已取消](/triggers/timer.cancelled/)。
+- 此触发器在倒计时完成时，或当你使用[结束计时器](/home-assistant/actions/timer.finish/)时触发。
+- 如果你取消了计时器，请改用[计时器已取消](/home-assistant/triggers/timer.cancelled/)。
 - **至少持续**选项会在计时器结束后增加额外延迟。如果你希望在倒计时结束时立即执行动作，通常不需要此选项。
 - 如果计时器在**至少持续**延迟期间重新启动，触发器不会作出反应。当**触发条件**设置为**首个**（First）时，只要至少有一个目标计时器仍处于结束状态，触发器仍会作出反应。
 - 如果计时器在 Home Assistant 未运行时结束，此触发器不会在启动后运行。

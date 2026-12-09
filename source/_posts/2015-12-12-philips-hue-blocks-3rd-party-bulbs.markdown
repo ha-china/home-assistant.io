@@ -10,7 +10,7 @@ categories: Public-Service-Announcement
 **12 月 16 日更新**：好消息！Philips 已决定[撤销这一决定][philips-reverse]，并正在开发软件更新以重新允许第三方灯泡。
 
 <p class='img'>
-<img src='/images/blog/2015-12-philips-hue-3rd-party/philips-hue-reversed-faq.png'>
+<img src='/home-assistant/images/blog/2015-12-philips-hue-3rd-party/philips-hue-reversed-faq.png'>
 Philips Hue 常见问题中关于撤销该决定的相关条目。
 </p>
 
@@ -22,7 +22,7 @@ Philips Hue 是最早让智能灯具被主流大众接受的品牌之一。其�
 昨天，[/r/homeautomation][reddit-hue] 上的一个帖子称，Philips Hue 现在会屏蔽除自家灯泡以及"Friends of Hue"灯泡之外的所有灯泡。我已在 Philips Hue 常见问题中确认了这一点（12 月 14 日更新：他们已删除这些条目——[此处为镜像][philips-hue-faq-mirror]）：
 
 <p class='img'>
-<img src='/images/blog/2015-12-philips-hue-3rd-party/philips-hue-faq.png'>
+<img src='/home-assistant/images/blog/2015-12-philips-hue-3rd-party/philips-hue-faq.png'>
 Philips Hue 常见问题中关于第三方灯泡的相关条目。
 </p>
 

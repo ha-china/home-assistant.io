@@ -67,28 +67,28 @@ Home Assistant 2024.8！🎉
 
 ## 仪表盘 - 第二章
 
-作为我们[路线图](/blog/2024/06/12/roadmap-2024h1/#dashboards)的一部分，让仪表盘自定义和组织
+作为我们[路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/#dashboards)的一部分，让仪表盘自定义和组织
 更加简单直观的工作仍在继续。
 
 上周，我们进行了["仪表盘第二章"](https://www.youtube.com/watch?v=9zmXLxQPr1o)
 直播，讨论了仪表盘的现状、我们取得的进展、即将推出的功能以及正在开发的改进，但
 更重要的是：我们所有研究中的深刻见解以及仪表盘背后的设计理念。
 如果你错过了，可以在我们的 [YouTube 频道](https://www.youtube.com/watch?v=9zmXLxQPr1o)观看 1 小时的录像，
-或阅读[回顾博客文章](/blog/2024/07/26/dashboard-chapter-2/)。
+或阅读[回顾博客文章](/home-assistant/blog/2024/07/26/dashboard-chapter-2/)。
 
 作为我们持续改进的一部分，本月我们全面重新设计和改造了
 仪表盘的徽章！
 
 ### 为你的仪表盘带来新徽章
 
-我们已经在[仪表盘第二章博客文章](/blog/2024/07/26/dashboard-chapter-2/#new-badges)中详细写过，
+我们已经在[仪表盘第二章博客文章](/home-assistant/blog/2024/07/26/dashboard-chapter-2/#new-badges)中详细写过，
 而这个版本带来了我们重新设计的徽章！
 
 这是对自 Home Assistant 诞生以来就一直存在的原始徽章的一次大改造。
 新徽章的设计与 [Mushroom] 芯片卡片的设计相匹配，旨在放置在仪表盘视图的顶部，
 提供你需要一目了然的最重要信息的摘要。
 
-<img src="/images/blog/2024-07-dashboard-chapter-2/new-badges.png" alt="New badges sitting on top of a dashboard view!">
+<img src="/home-assistant/images/blog/2024-07-dashboard-chapter-2/new-badges.png" alt="New badges sitting on top of a dashboard view!">
 
 这些新徽章与之前设计的功能相匹配，但现在功能更加丰富。当然，它们可以完全通过 UI 进行配置，
 让你根据自己的需求进行调整。你可以指定图标、名称和/或状态是否可见，
@@ -97,11 +97,11 @@ Home Assistant 2024.8！🎉
 当然，一切都可以通过拖放来按你喜欢的顺序排列 😎
 
 不仅如此，新徽章还带有可见性选项，与我们
-[在 Home Assistant 2024.6 中为卡片引入的](/blog/2024/06/05/release-20246/#control-visibility-of-cards)相同。
+[在 Home Assistant 2024.6 中为卡片引入的](/home-assistant/blog/2024/06/05/release-20246/#control-visibility-of-cards)相同。
 这意味着你可以根据谁在查看仪表盘、它显示在什么屏幕尺寸上、某个实体是否处于特定状态等
 来显示或隐藏它们。
 
-<img class="no-shadow" src="/images/blog/2024-08/badges-add-visibility.png" alt="Screenshots; left showing the add badge dialog wich include the custom mushroom template badge, on the right shows the visibility tab and options badges now have.">
+<img class="no-shadow" src="/home-assistant/images/blog/2024-08/badges-add-visibility.png" alt="Screenshots; left showing the add badge dialog wich include the custom mushroom template badge, on the right shows the visibility tab and options badges now have.">
 
 最好的消息是什么？新徽章在新的分区视图和旧的瀑布流视图上都能工作！🎉
 甚至，我们还支持自定义徽章，比如 [Mushroom] 项目发布的自定义模板徽章 🍄。
@@ -114,14 +114,14 @@ Home Assistant 2024.8！🎉
 ### 分区视图的信息密度优化
 
 在这个版本中，我们还微调了
-[实验性分区视图](/dashboards/sections/)的设计网格。
+[实验性分区视图](/home-assistant/dashboards/sections/)的设计网格。
 
 每行的高度已经减小，允许在屏幕上显示更多信息。
-数小时的像素调整也缩小了[磁贴卡片](/dashboards/tile/)内容与其
-[功能](/dashboards/features/)之间的间距，呈现出更整洁、更统一的外观。
+数小时的像素调整也缩小了[磁贴卡片](/home-assistant/dashboards/tile/)内容与其
+[功能](/home-assistant/dashboards/features/)之间的间距，呈现出更整洁、更统一的外观。
 
 <p class="img">
-<img src="/images/blog/2024-08/optimized-information-density.png" alt="Screenshot showing the difference between the previous and current release.">
+<img src="/home-assistant/images/blog/2024-08/optimized-information-density.png" alt="Screenshot showing the difference between the previous and current release.">
 左侧是 2024.7 版本，右侧是这个 2024.8 版本。
 </p>
 
@@ -137,12 +137,12 @@ Home Assistant 2024.8！🎉
 它不会破坏任何东西，一切都将像以前一样继续正常工作。
 
 在 2024.1 版本中，我们在 Home Assistant 的 {% term automation %} 和脚本编辑器中
-[统一了动作](/2024/01/03/release-20241/#unified-actions)。该变更的目标是通过移除"服务调用"这一层和术语，
+[统一了动作](/home-assistant/2024/01/03/release-20241/#unified-actions)。该变更的目标是通过移除"服务调用"这一层和术语，
 让我们的自动化编辑器对新用户来说更容易理解。
 
-<img class="no-shadow" src="/images/blog/2024-01/add-action-search.png" alt="Screenshot showing the new add action dialog utilizing the search function to find whatever you need.">
+<img class="no-shadow" src="/home-assistant/images/blog/2024-01/add-action-search.png" alt="Screenshot showing the new add action dialog utilizing the search function to find whatever you need.">
 
-上面的截图显示了自[一月份版本](/2024/01/03/release-20241/)以来一直在使用的 UI，
+上面的截图显示了自[一月份版本](/home-assistant/2024/01/03/release-20241/)以来一直在使用的 UI，
 总体上反响非常好。然而，我们文档以及 Home Assistant 中所有其他地方的底层术语
 仍然使用"服务调用"这一术语。
 
@@ -157,7 +157,7 @@ _服务调用_的术语从"服务"改为"动作"。
 文档、UI、代码以及 Home Assistant 中其他所有地方的每一处出现，
 都已被替换为"动作"。与之前被"调用"的服务不同，动作是被"执行"的。
 
-<img class="no-shadow" src="/images/blog/2024-08/actions-developers-tools.png" alt="Screenshot of the developers tools, which also renamed all occurances of services to actions.">
+<img class="no-shadow" src="/home-assistant/images/blog/2024-08/actions-developers-tools.png" alt="Screenshot of the developers tools, which also renamed all occurances of services to actions.">
 
 {% important %}
 
@@ -186,7 +186,7 @@ Home Assistant，想知道你有哪些新的实体或设备可用？
 这意味着你现在可以按创建或最后修改的日期对它们进行排序；
 帮助你找到那些最近添加或修改的项目。
 
-<img class="no-shadow" src="/images/blog/2024-08/data-tables-created-modified-columns-sorting.png" alt="Screenshot showing the new created and modified columns of the entities table, allowing one to sort on these new values.">
+<img class="no-shadow" src="/home-assistant/images/blog/2024-08/data-tables-created-modified-columns-sorting.png" alt="Screenshot showing the new created and modified columns of the entities table, allowing one to sort on these new values.">
 
 创建和修改列默认是隐藏的，但你可以通过点击表格右上角的 {% icon "mdi:cog" %} 图标
 使它们可见。无论列的可见性如何，排序始终可用。
@@ -215,7 +215,7 @@ Allen 创建了一个新的 [LLM 基准测试套件]，它更加均衡、不那�
 我们将继续测试新模型，同时改进我们的提示词和工具，以获得更高的分数。
 
 <p class="img">
-<img src="/images/blog/2024-08/ollama-model-performance.png" alt="Picture showing the results of the LLM benchmark suite ran against different models.">
+<img src="/home-assistant/images/blog/2024-08/ollama-model-performance.png" alt="Picture showing the results of the LLM benchmark suite ran against different models.">
 Ollama 运行不同本地模型在 <a href="https://github.com/allenporter/home-assistant-datasets/tree/main/reports#assist-mini">LLM 基准测试套件</a> 上的性能概览。
 </p>
 
@@ -352,7 +352,7 @@ Ollama 运行不同本地模型在 <a href="https://github.com/allenporter/home-
 [Xiaomi Miio]: /integrations/xiaomi_miio
 
 ### 达到白金质量级别的集成
-以下 {% term integrations %} 已在我们的[集成质量标准](/docs/quality_scale)上达到白金 🏆 级别。这些集成是精英中的精英，能为您提供出色的开箱即用体验。
+以下 {% term integrations %} 已在我们的[集成质量标准](/home-assistant/docs/quality_scale)上达到白金 🏆 级别。这些集成是精英中的精英，能为您提供出色的开箱即用体验。
 
 - **[BMW Connected Drive]**，由 [@rikroe] 完成
 - **[TechnoVE]**，由 [@Moustachauve] 完成
@@ -423,7 +423,7 @@ Ollama 运行不同本地模型在 <a href="https://github.com/allenporter/home-
 
 Matter 集成现在可以提供更新实体。如果您的 Matter 设备有可用的固件更新，Home Assistant 现在能够通知您并为您更新设备。🎉
 
-<p><img src="/images/blog/2024-08/matter-updates.png" alt="Screenshot showing an firmware update for an Matter device being able and can be installed straight from the Home Assistant UI."></p>
+<p><img src="/home-assistant/images/blog/2024-08/matter-updates.png" alt="Screenshot showing an firmware update for an Matter device being able and can be installed straight from the Home Assistant UI."></p>
 
 此更新功能适用于所有 Matter 设备，前提是制造商通过官方 Matter 更新渠道提供固件更新。目前参与提供这些更新的制造商还不多，但这是向前迈出的一大步，我们希望许多使用 Matter 的制造商会效仿这一做法。
 
@@ -443,7 +443,7 @@ Matter 集成提供的事件实体也得到了改进。它们现在可以提供�
 
 直接从 KNX 面板创建、更新和删除 KNX 开关和灯光实体，无需接触任何 YAML。😎
 
-<p><img src="/images/blog/2024-08/knx-panel-for-creating-entities.png" alt="Screenshot showing the KNX panel that allows to create entities right from the UI."></p>
+<p><img src="/home-assistant/images/blog/2024-08/knx-panel-for-creating-entities.png" alt="Screenshot showing the KNX panel that allows to create entities right from the UI."></p>
 
 底层还进行了更多改进。最显著的改动之一是支持更广泛的数据点类型（DPT）定义。这些定义可以直接在动作和触发器中使用，并可在 KNX GroupMonitor 中查看。
 
@@ -500,17 +500,17 @@ Matter 集成提供的事件实体也得到了改进。它们现在可以提供�
 
 ## 通过 YAML 设置的集成和辅助元素，现在可以在 UI 中查看了！
 
-大多数热门的 {% term integrations %} 和辅助元素可以直接从 Home Assistant 用户界面进行设置。然而，我们仍有许多较旧或较少使用的集成只能通过[手动 YAML 配置](/docs/configuration/yaml/)来设置。我们正在努力[将越来越多的此类集成迁移到 UI](#now-available-to-set-up-from-the-ui)，但这需要时间和精力。
+大多数热门的 {% term integrations %} 和辅助元素可以直接从 Home Assistant 用户界面进行设置。然而，我们仍有许多较旧或较少使用的集成只能通过[手动 YAML 配置](/home-assistant/docs/configuration/yaml/)来设置。我们正在努力[将越来越多的此类集成迁移到 UI](#now-available-to-set-up-from-the-ui)，但这需要时间和精力。
 
 这些集成的问题在于，当它们通过 YAML 设置时，在 UI 中不可见。我们经常看到的情况是，有人通过 YAML 设置了一个集成，然后在集成页面上找不到它，这常常导致社区中出现关于在哪里找到它的提问。
 
 从本版本开始，我们大幅改善了这一情况。所有集成，无论其设置方式如何，现在都会显示在 UI 的集成页面上。这意味着即使您通过 YAML 设置了一个集成，现在也可以在 UI 中找到它并查看其提供的实体。
 
-<img class="no-shadow" src="/images/blog/2024-08/yaml-integration-listed.png" alt="Screenshot showing the demo integration, which is set up manually via YAML, showing up in the UI on the integrations dashboard.">
+<img class="no-shadow" src="/home-assistant/images/blog/2024-08/yaml-integration-listed.png" alt="Screenshot showing the demo integration, which is set up manually via YAML, showing up in the UI on the integrations dashboard.">
 
 源自手动 YAML 配置的集成可以通过其卡片上显示的 {% icon "mdi:file-code-outline" %} 图标来识别。
 
-同样，我们还有[许多辅助元素](/integrations/#helper)可以通过 YAML 配置进行设置。这些辅助元素有时会显示在 UI 中，但通常不会。我们也对此进行了调整，确保所有辅助元素现在都会显示在 UI 中，无论其设置方式如何。
+同样，我们还有[许多辅助元素](/home-assistant/integrations/#helper)可以通过 YAML 配置进行设置。这些辅助元素有时会显示在 UI 中，但通常不会。我们也对此进行了调整，确保所有辅助元素现在都会显示在 UI 中，无论其设置方式如何。
 
 {% note %}
 通过 YAML 手动设置的内容仍然通过 YAML 进行管理。这意味着如果您想更改这些集成或辅助元素的配置，您需要在 YAML 配置文件中进行操作。
@@ -816,11 +816,11 @@ Matter 集成提供的事件实体也得到了改进。它们现在可以提供�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解可以去哪些地方获取更多指导。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解可以去哪些地方获取更多指导。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将有关新功能、社区动态以及构建开放家庭的其他新闻直接发送到你的收件箱。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将有关新功能、社区动态以及构建开放家庭的其他新闻直接发送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -838,7 +838,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 请耐心等待升级过程完成。不要中断升级过程，因为这可能导致数据库损坏。
 
-（[@emontnemery] - [#121025]）（[文档](/integrations/recorder)）
+（[@emontnemery] - [#121025]）（[文档](/home-assistant/integrations/recorder)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#121025]: https://github.com/home-assistant/core/pull/121025
@@ -849,7 +849,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 Blinksticklight 集成已被禁用，因为它需要非开源的软件。欢迎任何帮助或贡献，使此集成无需闭源软件即可工作。
 
-（[@joostlek] - [#121846]）（[文档](/integrations/blinksticklight)）
+（[@joostlek] - [#121846]）（[文档](/home-assistant/integrations/blinksticklight)）
 
 [@joostlek]: https://github.com/joostlek
 [#121846]: https://github.com/home-assistant/core/pull/121846
@@ -864,7 +864,7 @@ Blinksticklight 集成已被禁用，因为它需要非开源的软件。欢迎�
 
 当前选择的来源会尝试匹配这些预设，并回退到电台提供商（如 TuneIn、Radio Paradise）。
 
-（[@LouisChrist] - [#117257]）（[文档](/integrations/bluesound)）
+（[@LouisChrist] - [#117257]）（[文档](/home-assistant/integrations/bluesound)）
 
 [@LouisChrist]: https://github.com/LouisChrist
 [#117257]: https://github.com/home-assistant/core/pull/117257
@@ -875,7 +875,7 @@ Blinksticklight 集成已被禁用，因为它需要非开源的软件。欢迎�
 
 描述性属性 `car` 和 `vin` 已从 BMW 实体中移除。如果你需要查询它们，请从设备信息屏幕获取。
 
-（[@rikroe] - [#120830]）（[文档](/integrations/bmw_connected_drive)）
+（[@rikroe] - [#120830]）（[文档](/home-assistant/integrations/bmw_connected_drive)）
 
 [@rikroe]: https://github.com/rikroe
 [#121093]: https://github.com/home-assistant/core/pull/120830
@@ -886,7 +886,7 @@ Blinksticklight 集成已被禁用，因为它需要非开源的软件。欢迎�
 
 使用已弃用的辅助加热（`aux_heat` 属性）的场景在激活时将不再恢复/设置辅助加热状态。
 
-（[@bjpetit] - [#121873]）（[文档](/integrations/climate)）
+（[@bjpetit] - [#121873]）（[文档](/home-assistant/integrations/climate)）
 
 [@bjpetit]: https://github.com/bjpetit
 [#121873]: https://github.com/home-assistant/core/pull/121873
@@ -897,7 +897,7 @@ Blinksticklight 集成已被禁用，因为它需要非开源的软件。欢迎�
 
 Concord232 集成已被禁用，因为它需要非开源的软件。欢迎任何帮助或贡献，使此集成无需闭源软件即可工作。
 
-（[@joostlek] - [#121974]）（[文档](/integrations/concord232)）
+（[@joostlek] - [#121974]）（[文档](/home-assistant/integrations/concord232)）
 
 [@joostlek]: https://github.com/joostlek
 [#121974]: https://github.com/home-assistant/core/pull/121974
@@ -908,7 +908,7 @@ Concord232 集成已被禁用，因为它需要非开源的软件。欢迎任何
 
 以前，重置设备收藏夹需要弄清楚一个复杂的 URL。现在提供了一个按钮来执行此操作。
 
-（[@bdraco] - [#121720]）（[文档](/integrations/doorbird)）
+（[@bdraco] - [#121720]）（[文档](/home-assistant/integrations/doorbird)）
 
 [@bdraco]: https://github.com/bdraco
 [#121720]: https://github.com/home-assistant/core/pull/121720
@@ -919,7 +919,7 @@ Concord232 集成已被禁用，因为它需要非开源的软件。欢迎任何
 
 Dovado 集成已被禁用，因为它需要非开源的软件。欢迎任何帮助或贡献，使此集成无需闭源软件即可工作。
 
-（[@joostlek] - [#121871]）（[文档](/integrations/dovado)）
+（[@joostlek] - [#121871]）（[文档](/home-assistant/integrations/dovado)）
 
 [@joostlek]: https://github.com/joostlek
 [#121871]: https://github.com/home-assistant/core/pull/121871
@@ -932,7 +932,7 @@ Dovado 集成已被禁用，因为它需要非开源的软件。欢迎任何帮�
 
 这些属性已被专用的传感器实体取代。
 
-（[@mib1185] - [#122740]）（[文档](/integrations/ecovacs)）
+（[@mib1185] - [#122740]）（[文档](/home-assistant/integrations/ecovacs)）
 
 [@mib1185]: https://github.com/mib1185
 [#122740]: https://github.com/home-assistant/core/pull/122740
@@ -943,7 +943,7 @@ Dovado 集成已被禁用，因为它需要非开源的软件。欢迎任何帮�
 
 PM2.5 空气质量传感器现在映射到[美国 EPA AQI 标准](https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf)。美国 AQI 良好（0-50）的新截止值为 9.0 µg/m3，现在用于匹配 2024 年美国 EPA AQI 标准。
 
-（[@sarabveer] - [#121093]）（[文档](/integrations/homekit)）
+（[@sarabveer] - [#121093]）（[文档](/home-assistant/integrations/homekit)）
 
 [@sarabveer]: https://github.com/sarabveer
 [#109900]: https://github.com/home-assistant/core/pull/109900
@@ -967,7 +967,7 @@ PM2.5 空气质量传感器现在映射到[美国 EPA AQI 标准](https://www.ep
 
 此更改不会影响你的灯光的运行，但会减少存储在数据库中的数据量。
 
-（[@bdraco] - [#121776]）（[文档](/integrations/light)）
+（[@bdraco] - [#121776]）（[文档](/home-assistant/integrations/light)）
 
 [@bdraco]: https://github.com/bdraco
 [#121776]: https://github.com/home-assistant/core/pull/121776
@@ -980,7 +980,7 @@ PM2.5 空气质量传感器现在映射到[美国 EPA AQI 标准](https://www.ep
 
 如果你在自动化中使用了当前的事件类型，则需要更新它们以使用新的事件类型。
 
-（[@marcelveldt] - [#122191]）（[文档](/integrations/matter)）
+（[@marcelveldt] - [#122191]）（[文档](/home-assistant/integrations/matter)）
 
 [@marcelveldt]: https://github.com/marcelveldt
 [#122191]: https://github.com/home-assistant/core/pull/122191
@@ -991,7 +991,7 @@ PM2.5 空气质量传感器现在映射到[美国 EPA AQI 标准](https://www.ep
 
 `schema` 选项已从 MQTT 吸尘器模式中移除。仍包含此选项的 YAML 配置将在 6 个月的弃用期后失效。用户已通过修复收到警告。如果模式选项仍在配置中，发现配置不会失效，但它们将被忽略，并会记录一条错误消息以提示。
 
-（[@jbouwh] - [#121093]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#121093]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#121093]: https://github.com/home-assistant/core/pull/121093
@@ -1000,7 +1000,7 @@ PM2.5 空气质量传感器现在映射到[美国 EPA AQI 标准](https://www.ep
 
 {% details "MVG" %}
 
-（[@joostlek] - [#121975]）（[文档](/integrations/mvglive)）
+（[@joostlek] - [#121975]）（[文档](/home-assistant/integrations/mvglive)）
 
 MVG 集成已被禁用，因为它需要非开源的软件。欢迎任何帮助或贡献，使此集成无需闭源软件即可工作。
 
@@ -1015,7 +1015,7 @@ NWS 天气实体在 `weather.get_forecasts` 服务的返回中不再包含 `deta
 
 提供了一个新服务 `nws.get_forecasts_extra`，其中包含 `detailed_description`。由于 API 不返回数据，`detailed_description` 不再为 `nws.get_forecasts_extra` 服务中的 `hourly` 预报提供。不过，现在可以使用 `short_description`。
 
-（[@MatthewFlamm] - [#117254]）（[文档](/integrations/nws)）
+（[@MatthewFlamm] - [#117254]）（[文档](/home-assistant/integrations/nws)）
 
 [@MatthewFlamm]: https://github.com/MatthewFlamm
 [#117254]: https://github.com/home-assistant/core/pull/117254
@@ -1026,7 +1026,7 @@ NWS 天气实体在 `weather.get_forecasts` 服务的返回中不再包含 `deta
 
 `messages`、`directions` 和 `attribution` 属性已从传感器中移除。新 API 不再提供这些属性。
 
-（[@ViViDboarder] - [#121133]）（[文档](/integrations/nextbus)）
+（[@ViViDboarder] - [#121133]）（[文档](/home-assistant/integrations/nextbus)）
 
 [@ViViDboarder]: https://github.com/ViViDboarder
 [#121133]: https://github.com/home-assistant/core/pull/121133
@@ -1039,7 +1039,7 @@ NWS 天气实体在 `weather.get_forecasts` 服务的返回中不再包含 `deta
 
 如果你仍在自动化或脚本中使用这些值，则需要更新它们以使用 "1024x1024"、"1024x1792" 或 "1792x1024" 值。
 
-（[@Shulyaka] - [#122388]）（[文档](/integrations/openai_conversation)）
+（[@Shulyaka] - [#122388]）（[文档](/home-assistant/integrations/openai_conversation)）
 
 [@Shulyaka]: https://github.com/Shulyaka
 [#122388]: https://github.com/home-assistant/core/pull/122388
@@ -1050,7 +1050,7 @@ NWS 天气实体在 `weather.get_forecasts` 服务的返回中不再包含 `deta
 
 Reolink 设备使用的密码只能包含字符 `a-z, A-Z, 0-9 or @$*~_-+=!?.,:;'()[]`。其他特殊字符会导致此集成使用的视频流出现编码问题，因此不允许使用。在密码中使用不兼容的特殊字符时，集成会提示你更改密码。
 
-（[@StarkillerOG] - [#34196]）（[文档](/integrations/reolink)）
+（[@StarkillerOG] - [#34196]）（[文档](/home-assistant/integrations/reolink)）
 
 [@StarkillerOG]: https://github.com/starkillerOG
 [#34196]: https://github.com/home-assistant/home-assistant.io/pull/34196
@@ -1061,7 +1061,7 @@ Reolink 设备使用的密码只能包含字符 `a-z, A-Z, 0-9 or @$*~_-+=!?.,:;
 
 WLED 集成现在要求 WLED 设备至少运行 [WLED 0.14.0](https://github.com/Aircoookie/WLED/releases/tag/v0.14.0)
 
-（[@frenck] - [#122101]）（[文档](/integrations/wled)）
+（[@frenck] - [#122101]）（[文档](/home-assistant/integrations/wled)）
 
 [@frenck]: https://github.com/frenck
 [#122101]: https://github.com/home-assistant/core/pull/122101
@@ -1074,7 +1074,7 @@ WLED 集成现在要求 WLED 设备至少运行 [WLED 0.14.0](https://github.com
 
 如果你的自动化或脚本使用了 `Nature` 或 `Normal` 预设模式，则需要更新它们以改用 `nature` 和 `normal`。
 
-（[@piitaya] - [#122367]）（[文档](/integrations/xiaomi_miio)）
+（[@piitaya] - [#122367]）（[文档](/home-assistant/integrations/xiaomi_miio)）
 
 [@piitaya]: https://github.com/piitaya
 [#122367]: https://github.com/home-assistant/core/pull/122367
@@ -1094,4 +1094,4 @@ WLED 集成现在要求 WLED 设备至少运行 [WLED 0.14.0](https://github.com
 
 ## 所有变更
 
-当然，此版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.8 完整变更日志](/changelogs/core-2024.8)
+当然，此版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.8 完整变更日志](/home-assistant/changelogs/core-2024.8)

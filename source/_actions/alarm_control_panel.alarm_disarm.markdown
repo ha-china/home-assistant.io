@@ -74,7 +74,7 @@ code:
 - **撤防报警**动作适用于 Home Assistant 中的任何报警控制面板 {% term entity %}。
 - 如果报警已处于撤防状态，调用此动作不会产生任何效果。
 - 是否需要代码取决于你的报警控制面板及其配置。有些面板始终需要代码，另一些则从不需要。
-- 撤防后如需重新布防，请使用[离家布防](/actions/alarm_control_panel.alarm_arm_away/)或[在家布防](/actions/alarm_control_panel.alarm_arm_home/)。
+- 撤防后如需重新布防，请使用[离家布防](/home-assistant/actions/alarm_control_panel.alarm_arm_away/)或[在家布防](/home-assistant/actions/alarm_control_panel.alarm_arm_home/)。
 
 {% include actions/try_it.md %}
 

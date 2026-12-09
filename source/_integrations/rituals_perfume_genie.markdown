@@ -40,7 +40,7 @@ Password:
 您 Rituals 账户中的每台香薰机都会作为设备添加到 Home Assistant，并带有下述实体。当您稍后向 Rituals 账户添加香薰机时，它会在几分钟内显示在 Home Assistant 中。当您从账户中移除一台香薰机时，其设备也会从 Home Assistant 中移除。
 
 {% note %}
-您看到的实体取决于您的型号。电池和充电实体仅出现在电池供电型号上。在电源供电型号上，**房间大小**控件默认处于[禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您想使用它，可以从实体设置中将其开启。
+您看到的实体取决于您的型号。电池和充电实体仅出现在电池供电型号上。在电源供电型号上，**房间大小**控件默认处于[禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您想使用它，可以从实体设置中将其开启。
 {% endnote %}
 
 ### 开关

@@ -27,7 +27,7 @@ og_image: /images/blog/2021-02-26-community-highlights/social.png
 <br>
 <a href="https://github.com/RomRider/apexcharts-card" target="_blank">
   <img
-    src='/images/blog/2021-02-26-community-highlights/apexcharts.png'
+    src='/home-assistant/images/blog/2021-02-26-community-highlights/apexcharts.png'
     alt="What you can make with ApexCharts card"
     style='border: 0;box-shadow: none;'
   />
@@ -47,7 +47,7 @@ og_image: /images/blog/2021-02-26-community-highlights/social.png
 <br>
 <a href="https://github.com/amauryverschooren/HASP-LVGL" target="_blank">
   <img
-    src='/images/blog/2021-02-26-community-highlights/hasp.png'
+    src='/home-assistant/images/blog/2021-02-26-community-highlights/hasp.png'
     alt="The fysical switch panel"
     style='border: 0;box-shadow: none;'
   />
@@ -60,7 +60,7 @@ og_image: /images/blog/2021-02-26-community-highlights/social.png
 
 你可以在[这里](https://www.reddit.com/r/homeassistant/comments/lqo7wr/ha_2_years_later_and_what_ive_built_so_far/)找到相关的 Reddit 主题。
 
-<blockquote class="imgur-embed-pub" lang="en" data-id="a/8BHxBVN"  ><a href="//imgur.com/a/8BHxBVN">Home Assistant - Feb 2021</a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>
+<blockquote class="imgur-embed-pub" lang="en" data-id="a/8BHxBVN"  ><a href="/home-assistant//imgur.com/a/8BHxBVN">Home Assistant - Feb 2021</a></blockquote><script async src="/home-assistant//s.imgur.com/min/embed.js" charset="utf-8"></script>
 
 你在 Lovelace 中最引以为豪的卡片是哪一张？与我们分享吧！
 
@@ -70,14 +70,14 @@ og_image: /images/blog/2021-02-26-community-highlights/social.png
 把它藏在踢脚板后面。
 
 <blockquote class="reddit-card" data-card-created="1614344206"><a href="https://www.reddit.com/r/homeassistant/comments/l4wsyk/my_vacuum_hidden_garage_under_the_kitchen/">My vacuum hidden garage under the kitchen</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 ## 有下一期的建议吗？
 
 你是否见过（或制作过）使用 Home Assistant 实现的令人惊叹、有趣、独特、精彩、
 富有启发性、与众不同或搞笑的东西？
 
-[点击此处向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击此处向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

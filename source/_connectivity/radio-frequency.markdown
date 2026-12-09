@@ -11,7 +11,7 @@ related:
 
 射频（RF）控制使用无线电信号（例如 433&nbsp;MHz 频率）向设备发送命令。许多遥控插座、车库门和彩灯串都配有射频遥控器。与红外线不同，射频信号可以穿墙。
 
-您可以在 Home Assistant 中控制射频控制的设备（如遥控插座、车库门或彩灯串），而无需触碰手持遥控器。Home Assistant 还可以接收手持射频（RF）遥控器发出的信号。Home Assistant 通过[射频遥控适配器](#radio-frequency-remote-adapters)实现这一点。要了解这些集成如何协同工作，请参阅[射频](/integrations/radio_frequency/){% term integration %}（integration）文档。
+您可以在 Home Assistant 中控制射频控制的设备（如遥控插座、车库门或彩灯串），而无需触碰手持遥控器。Home Assistant 还可以接收手持射频（RF）遥控器发出的信号。Home Assistant 通过[射频遥控适配器](#radio-frequency-remote-adapters)实现这一点。要了解这些集成如何协同工作，请参阅[射频](/home-assistant/integrations/radio_frequency/){% term integration %}（integration）文档。
 
 本页介绍您可以使用哪些遥控适配器、如何设置射频控制，以及遥控适配器的放置位置。
 
@@ -20,7 +20,7 @@ related:
 射频遥控适配器是一种小型设备，代表 Home Assistant 发送和接收射频信号。它通过 Wi-Fi、以太网或其他技术连接到 Home Assistant。射频遥控适配器也称为射频代理（radio frequency proxy）。
 
 - 对于某些设备，有现成的射频代理项目，可以直接从浏览器安装。要查看可用项目，请参阅 [ESPHome 射频代理项目](https://esphome.io/projects/?type=irrf)。
-- [Broadlink](/integrations/broadlink/#radio-frequency) 集成也提供射频遥控适配器，支持 433&nbsp;MHz 和 315&nbsp;MHz。
+- [Broadlink](/home-assistant/integrations/broadlink/#radio-frequency) 集成也提供射频遥控适配器，支持 433&nbsp;MHz 和 315&nbsp;MHz。
 
 请确保遥控适配器支持您的设备所使用的频率和调制方式，例如 433.92&nbsp;MHz 的 OOK（On-Off Keying，开关键控）。
 
@@ -37,7 +37,7 @@ related:
 1. 将射频遥控适配器放置在射频控制设备的信号范围内。更多详情，请参阅[关于设备放置与覆盖范围](#about-device-placement-and-coverage)。
 2. 在 Home Assistant 中，为您的射频遥控适配器添加集成。Home Assistant 会为其提供的每个发射器和接收器创建一个单独的射频{% term entity %}（实体）。
    - 要添加集成，请按照该集成的文档中的步骤操作。
-3. 为您的射频控制设备添加集成，例如 [Honeywell String Lights](/integrations/honeywell_string_lights/)。要查找所有此类设备，请浏览[射频控制类别](/integrations/#radio-frequency-controlled)。
+3. 为您的射频控制设备添加集成，例如 [Honeywell String Lights](/home-assistant/integrations/honeywell_string_lights/)。要查找所有此类设备，请浏览[射频控制类别](/home-assistant/integrations/#radio-frequency-controlled)。
    - 要添加集成，请按照该集成的文档中的步骤操作。
    - 在集成设置过程中，当询问您使用哪个射频发射器时，请选择您的射频遥控适配器上的发射器。
 4. 如果某些射频控制设备超出信号范围或响应不可靠，请将额外的射频遥控适配器放置在离它们更近的位置。
@@ -95,7 +95,7 @@ related:
 
 ### 射频控制设备
 
-您想要控制的电器，例如遥控插座、车库门或彩灯串。它监听射频信号，但不连接到您的网络。这些设备的集成列在[射频控制类别](/integrations/#radio-frequency-controlled)中。
+您想要控制的电器，例如遥控插座、车库门或彩灯串。它监听射频信号，但不连接到您的网络。这些设备的集成列在[射频控制类别](/home-assistant/integrations/#radio-frequency-controlled)中。
 
 ### 射频实体
 

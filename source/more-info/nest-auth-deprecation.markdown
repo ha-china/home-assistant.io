@@ -9,19 +9,19 @@ Nest Home Assistant 集成推荐的主要身份验证方法（称为 *Desktop*�
 
 ## 新用户
 
-新用户可以毫无问题地使用 *Web Auth* 注册。请遵循[文档](/integrations/nest/)，该文档已更新为使用 *Web Auth* 以及使用 Home Assistant `2022.6` 或更新版本的 *My Home Assistant* 重定向 URL。
+新用户可以毫无问题地使用 *Web Auth* 注册。请遵循[文档](/home-assistant/integrations/nest/)，该文档已更新为使用 *Web Auth* 以及使用 Home Assistant `2022.6` 或更新版本的 *My Home Assistant* 重定向 URL。
 
 ## 现有用户：App Auth
 
-如果您之前使用 *App Auth* 成功配置了 Nest 和 Home Assistant，请按照[已弃用的 App Auth 凭据](/integrations/nest/#deprecated-app-auth-credentials)中的说明操作。
+如果您之前使用 *App Auth* 成功配置了 Nest 和 Home Assistant，请按照[已弃用的 App Auth 凭据](/home-assistant/integrations/nest/#deprecated-app-auth-credentials)中的说明操作。
 
-Nest 现在完全通过 UI 使用[应用程序凭据（Application Credentials）](/integrations/application_credentials/)进行配置，配置流程将引导您以正确的方式创建新凭据。
+Nest 现在完全通过 UI 使用[应用程序凭据（Application Credentials）](/home-assistant/integrations/application_credentials/)进行配置，配置流程将引导您以正确的方式创建新凭据。
 
 您需要在 10 月之前升级到 *Web Auth*，以避免服务中断。
 
 ## 现有用户：Web Auth
 
-使用 *Web Auth* 注册的用户不受 App Auth 弃用的影响。但是，从 `2022.6` 开始，*My Home Assistant* URL 现在是默认的重定向 URL，可能需要在 Google Cloud Console 中进行更新，以避免出现 `redirect_uri_mismatch`（[更多信息](/integrations/nest/#troubleshooting)）。
+使用 *Web Auth* 注册的用户不受 App Auth 弃用的影响。但是，从 `2022.6` 开始，*My Home Assistant* URL 现在是默认的重定向 URL，可能需要在 Google Cloud Console 中进行更新，以避免出现 `redirect_uri_mismatch`（[更多信息](/home-assistant/integrations/nest/#troubleshooting)）。
 
 # 背景
 

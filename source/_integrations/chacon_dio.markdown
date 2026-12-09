@@ -42,5 +42,5 @@ Switch 平台将 Chacon Dio 设备集成到 Home Assistant 中，以管理 Switc
 
 ## 提示
 
-你可以使用 [group 集成](/integrations/group) 将实体分组，正如应用程序所建议的那样（例如一楼的 Cover）。
+你可以使用 [group 集成](/home-assistant/integrations/group) 将实体分组，正如应用程序所建议的那样（例如一楼的 Cover）。
 你可以使用任何 Cover 卡片来以特定方式显示 Cover。

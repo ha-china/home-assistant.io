@@ -8,7 +8,7 @@ ha_domain: mopeka
 
 {% include integrations/config_flow.md %}
 
-一旦 [蓝牙](/integrations/bluetooth) 集成启用并正常工作，Mopeka 集成将自动发现设备。
+一旦 [蓝牙](/home-assistant/integrations/bluetooth) 集成启用并正常工作，Mopeka 集成将自动发现设备。
 
 在设置或更改设备选项时，可以选择介质（medium），即传感器所测量的物质，例如丙烷。传感器需要使用介质类型来调整超声波传感器计算中使用的系数。
 

@@ -2,9 +2,9 @@
 
 {% term "Home Assistant Operating System" %} 支持将数据存储在辅助存储介质上。例如，可以是第二块内置 SSD 或 HDD，也可以是通过 USB 连接的 SSD 或 HDD。该数据盘不仅包含用户数据，还包含大部分 Home Assistant 软件，包括 {% term "Home Assistant Core" %} 和附加组件。这意味着一块高速的数据盘将使整个系统快得多。
 
-![展示数据盘功能架构的示意图](/images/haos/usb-data-disk.png)
+![展示数据盘功能架构的示意图](/home-assistant/images/haos/usb-data-disk.png)
 
-您可以在现有安装上使用数据盘功能而不会丢失数据。系统会自动将现有数据移动到外部数据盘。开始之前，请[创建一个备份](/common-tasks/general/backups/#creating-a-manual-backup)，其中包含所有内容，并[下载该备份](/common-tasks/general/backups/#downloading-your-local-backups)。
+您可以在现有安装上使用数据盘功能而不会丢失数据。系统会自动将现有数据移动到外部数据盘。开始之前，请[创建一个备份](/home-assistant/common-tasks/general/backups/#creating-a-manual-backup)，其中包含所有内容，并[下载该备份](/home-assistant/common-tasks/general/backups/#downloading-your-local-backups)。
 
 {% caution %}
 目标磁盘上的所有数据都将被覆盖！
@@ -65,7 +65,7 @@ ha os datadisk move /dev/sdx
 - 您有另一个新的 Home Assistant 实例（系统 2）。
 - 您现在想在系统 2 上使用系统 1 的数据盘。
 
-目标是将数据从系统 1 迁移到系统 2。一种方法是[恢复备份](/common-tasks/general/backups/#restoring-a-backup)。另一种方法是移动数据盘。如果您的外部磁盘上有大量数据，或者您的外部磁盘比新系统拥有更大的存储容量，这可能是一个值得考虑的选项。
+目标是将数据从系统 1 迁移到系统 2。一种方法是[恢复备份](/home-assistant/common-tasks/general/backups/#restoring-a-backup)。另一种方法是移动数据盘。如果您的外部磁盘上有大量数据，或者您的外部磁盘比新系统拥有更大的存储容量，这可能是一个值得考虑的选项。
 
 #### 前提条件
 
@@ -76,10 +76,10 @@ ha os datadisk move /dev/sdx
 
 要将外部数据盘从一个系统迁移到另一个系统，请按照以下步骤操作：
 
-1. [为两个系统创建备份](/common-tasks/general/backups/)，并将这些备份存储在另一个系统上（并非严格必要，但为以防万一建议这样做，至少对重要数据而言）。
+1. [为两个系统创建备份](/home-assistant/common-tasks/general/backups/)，并将这些备份存储在另一个系统上（并非严格必要，但为以防万一建议这样做，至少对重要数据而言）。
 2. 关闭系统 1 并取出数据盘。
 3. 确保系统 2 已安装 Home Assistant OS，并且 Home Assistant 已启动并运行。此时 Home Assistant 正在使用启动盘（如 SD 卡）上的数据盘（分区）。
-4. 确保系统 2 已完成基本的[入门引导](/getting-started/onboarding/)步骤，包括自动发现设备的最后几个步骤。
+4. 确保系统 2 已完成基本的[入门引导](/home-assistant/getting-started/onboarding/)步骤，包括自动发现设备的最后几个步骤。
 5. 将外部磁盘插入系统 2，然后前往 {% my system_dashboard title="**Settings** > **System**" %}。接着，选择右上角的电源 {% icon "mdi:power" %} 图标，选择 **更多选项**，然后选择 **重启系统**。
    结果：将显示一个修复问题 **检测到多个数据盘**。
    - 出现该修复问题是因为系统 2 现在看到了两个名称相同的文件系统。重启期间，会与现有数据盘发生名称冲突，因为无法确定应使用哪个文件系统。这可能导致系统随机选择其中一个。因此您必须做出决定。

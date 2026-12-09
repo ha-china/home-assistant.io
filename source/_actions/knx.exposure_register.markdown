@@ -13,7 +13,7 @@ related_actions:
 
 当您希望其他 KNX 设备对 Home Assistant 的值做出反应或读取这些值，并且希望动态管理这些暴露而不是预先全部定义时，此动作非常有用。
 
-通过 {% term "configuration.yaml" %} 定义的暴露无法使用此动作删除。每个地址只能注册一个暴露。更多详情以及其他暴露选项（如 `value_template`、`cooldown`、`periodic_send` 和 `respond_to_read`），请参阅[将实体状态、实体属性或时间暴露到 KNX 总线](/integrations/knx/#exposing-entity-states-entity-attributes-or-time-to-knx-bus)部分。
+通过 {% term "configuration.yaml" %} 定义的暴露无法使用此动作删除。每个地址只能注册一个暴露。更多详情以及其他暴露选项（如 `value_template`、`cooldown`、`periodic_send` 和 `respond_to_read`），请参阅[将实体状态、实体属性或时间暴露到 KNX 总线](/home-assistant/integrations/knx/#exposing-entity-states-entity-attributes-or-time-to-knx-bus)部分。
 
 {% tip %}
 
@@ -42,7 +42,7 @@ Group address:
   description: 状态或属性更新发送到的组地址，同时也是应答 GroupValueRead 请求的地址。
   required: true
 Value type:
-  description: 报文编码所使用的 DPT。`binary` 和所有 KNX 传感器类型都是有效值。类型列表请参阅 [KNX 传感器](/integrations/knx/#sensor)部分。
+  description: 报文编码所使用的 DPT。`binary` 和所有 KNX 传感器类型都是有效值。类型列表请参阅 [KNX 传感器](/home-assistant/integrations/knx/#sensor)部分。
   required: true
 Entity:
   description: 要暴露其状态或属性的实体。
@@ -88,7 +88,7 @@ type:
   description: >
     报文编码所使用的 DPT。`binary` 和所有 KNX 传感器类型都是有效值。
     类型列表请参阅
-    [KNX 传感器](/integrations/knx/#sensor)部分。
+    [KNX 传感器](/home-assistant/integrations/knx/#sensor)部分。
   required: true
   type: string
 entity_id:

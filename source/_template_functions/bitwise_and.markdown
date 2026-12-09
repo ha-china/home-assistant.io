@@ -59,7 +59,7 @@ second_value:
 
 ## 须知
 
-- 两个输入都必须是整数。请先用 [`int`](/template-functions/int/) 转换状态字符串。
+- 两个输入都必须是整数。请先用 [`int`](/home-assistant/template-functions/int/) 转换状态字符串。
 - 要测试某个特定位是否已设置，请将结果与位掩码或零进行比较。
 
 {% include template_functions/try_it.md %}

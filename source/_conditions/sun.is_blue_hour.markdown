@@ -9,7 +9,7 @@ related_conditions:
   - sun.is_morning_twilight
 ---
 
-**处于蓝调时刻**条件在蓝调时刻（blue hour）期间通过。蓝调时刻是晨昏蒙影中较深的部分，即日出前和日落后天空呈现浓郁蓝色的时段。蓝调时刻是太阳高度角位于地平线以下 6° 到 4° 之间的时段，紧接在黄金时刻（golden hour）之下。您可以匹配任意蓝调时刻，也可以将其限定为早晨或傍晚。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)进行计算。
+**处于蓝调时刻**条件在蓝调时刻（blue hour）期间通过。蓝调时刻是晨昏蒙影中较深的部分，即日出前和日落后天空呈现浓郁蓝色的时段。蓝调时刻是太阳高度角位于地平线以下 6° 到 4° 之间的时段，紧接在黄金时刻（golden hour）之下。您可以匹配任意蓝调时刻，也可以将其限定为早晨或傍晚。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)进行计算。
 
 您可以用它在那段短暂的蓝色光线窗口期间运行自动化，例如在天空变暗时打开花园或小径照明，或在太阳完全落下后启动一个宁静的傍晚场景。
 
@@ -68,8 +68,8 @@ period:
 ## 了解更多
 
 - 此条件不使用目标。它会检查您配置的家庭位置处的太阳状态。
-- 蓝调时刻是太阳高度角位于 -6° 到 -4° 之间的时段。若要测试太阳高度角是否略高于此范围（-4° 到 6° 之间），请使用[处于黄金时刻](/conditions/sun.is_golden_hour/)。
-- 蓝调时刻位于民用晨昏蒙影之内。若要使用更宽泛的晨昏蒙影时段，请使用[处于早晨晨昏蒙影](/conditions/sun.is_morning_twilight/)和[处于傍晚晨昏蒙影](/conditions/sun.is_evening_twilight/)。
+- 蓝调时刻是太阳高度角位于 -6° 到 -4° 之间的时段。若要测试太阳高度角是否略高于此范围（-4° 到 6° 之间），请使用[处于黄金时刻](/home-assistant/conditions/sun.is_golden_hour/)。
+- 蓝调时刻位于民用晨昏蒙影之内。若要使用更宽泛的晨昏蒙影时段，请使用[处于早晨晨昏蒙影](/home-assistant/conditions/sun.is_morning_twilight/)和[处于傍晚晨昏蒙影](/home-assistant/conditions/sun.is_evening_twilight/)。
 - 蓝调时刻的长度随年份和您的纬度而变化。在极地附近，它可能持续更长时间，或在某些日子不会出现，此时该条件不会通过。
 
 {% include conditions/try_it.md %}

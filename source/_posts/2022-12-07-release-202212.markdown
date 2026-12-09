@@ -12,13 +12,13 @@ categories:
 - Core
 og_image: /images/blog/2022-12/social.png
 ---
-<a href='/integrations/#version/2022.12'><img src='/images/blog/2022-12/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2022.12'><img src='/home-assistant/images/blog/2022-12/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2022.12！🎄
 
 这已经是今年的最后一个版本了，正好赶上在即将到来的假期里为您带来一些酷炫的新功能！
 
-2022 年对 Home Assistant 项目来说是精彩的一年。我们成为了全球规模最大、[增长最快的 GitHub 开源项目](https://octoverse.github.com/2022/state-of-open-source)之一！❤️ [每个月](/blog/categories/core/)都有大量新功能，不仅如此，我们还成熟了许多！一切都变得更加稳定和快速，用户体验也实现了飞跃！
+2022 年对 Home Assistant 项目来说是精彩的一年。我们成为了全球规模最大、[增长最快的 GitHub 开源项目](https://octoverse.github.com/2022/state-of-open-source)之一！❤️ [每个月](/home-assistant/blog/categories/core/)都有大量新功能，不仅如此，我们还成熟了许多！一切都变得更加稳定和快速，用户体验也实现了飞跃！
 
 我们在 [State of the Open Home](https://www.youtube.com/watch?v=D936T1Ze8-4) 上回顾了 2022 年，并抢先预览了 2023 年的一些出色的新 UI 概念，以及：_语音之年！_ 🗣️ 错过了？[完整视频可在 YouTube 上观看](https://www.youtube.com/watch?v=D936T1Ze8-4)。
 
@@ -75,21 +75,21 @@ Matter 是一个新的智能家居互操作性标准，一种开源协议，定�
 目前，支持 Matter 的产品尚未（还）普遍上市。不过，如果您能获得经过 Matter 认证的产品，就可以进行配对！
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-12/matter.png' alt='A screenshot of a Matter device showing up in Home Assistant'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-12/matter.png' alt='A screenshot of a Matter device showing up in Home Assistant'>
 一个与 Home Assistant 集成的 Matter 设备。
 </p>
 
 添加 Matter 设备（配对）可以使用我们的 iOS 和 Android Home Assistant Companion 应用完成。为我们的应用添加对此的支持正在开发中，将在未来几周内推出。支持 Matter 的 Android Companion 应用目前可供[测试版试用](https://play.google.com/apps/testing/io.homeassistant.companion.android)。
 
-感兴趣吗？我们已在[文档中](/integrations/matter)提供了更多详细信息。
+感兴趣吗？我们已在[文档中](/home-assistant/integrations/matter)提供了更多详细信息。
 
 ## Tile 卡片获得功能
 
-在上一个版本中，我们[介绍了 Tile 卡片](/blog/2022/11/02/release-202211/#tile-card)。今天我们通过添加对"功能"的支持来扩展 Tile 卡片。
+在上一个版本中，我们[介绍了 Tile 卡片](/home-assistant/blog/2022/11/02/release-202211/#tile-card)。今天我们通过添加对"功能"的支持来扩展 Tile 卡片。
 
 对于 Tile 卡片，"功能"是可以添加到 Tile 卡片的额外附加项。例如，它们可以为 Tile 卡片显示的实体提供额外的控制或信息。
 
-<img class="no-shadow" src='/images/blog/2022-12/tile-features.png' alt='Screenshot showing the new features that can be added to tile cards'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-12/tile-features.png' alt='Screenshot showing the new features that can be added to tile cards'>
 
 已添加多个实用的 Tile 功能：
 
@@ -97,19 +97,19 @@ Matter 是一个新的智能家居互操作性标准，一种开源协议，定�
 - 灯光的亮度滑块
 - 窗帘的开/关和倾斜控制
 
-[查看文档以了解有关 Tile 功能的更多信息](/dashboards/tile/#tile-features)
+[查看文档以了解有关 Tile 功能的更多信息](/home-assistant/dashboards/tile/#tile-features)
 
 但这还不是全部！Tile 卡片还获得了颜色！🎨
 
 根据实体的状态，卡片将呈现不同的颜色。这种颜色为实体的状态提供了额外的视觉指示。
 
-<img class="no-shadow" src='/images/blog/2022-12/tile-colors.png' alt='Screenshot showing the new state colors provided by the Tile card'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-12/tile-colors.png' alt='Screenshot showing the new state colors provided by the Tile card'>
 
 ## 闪亮的新状态颜色！
 
 如上所示，添加到 Tile 卡片的那些漂亮的新状态颜色，并不仅仅添加到了 Tile 卡片。同样的颜色逻辑现在也应用到了状态历史和日志簿中！
 
-<img class="no-shadow" src='/images/blog/2022-12/state-colors.png' alt='Screenshot showing the new state colors in history and logbooks'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-12/state-colors.png' alt='Screenshot showing the new state colors in history and logbooks'>
 
 以前，这些颜色是随机的。现在它们是可预测的、易于识别的，而且最重要的是：看起来好多了 🤩
 
@@ -121,11 +121,11 @@ Matter 是一个新的智能家居互操作性标准，一种开源协议，定�
 
 构建日历并不容易，但 [Allen Porter] 做到了！而且它不仅仅是一个带有日期和描述的日历……哦不！Allen 全力以赴了！
 
-<img class="no-shadow" src='/images/blog/2022-12/local-calendar.png' alt='Screenshot adding an event to the local calendar'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-12/local-calendar.png' alt='Screenshot adding an event to the local calendar'>
 
 我们现在拥有一个功能齐全的本地内置日历，它可以处理全天事件或根据您的喜好定制的重复事件。甚至支持多个不同的本地日历！
 
-<img class="no-shadow" src='/images/blog/2022-12/local-calendar-repeating.png' alt='Screenshot adding recurring events to the local calendar'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-12/local-calendar-repeating.png' alt='Screenshot adding recurring events to the local calendar'>
 
 {% my config_flow_start badge domain="local_calendar" %}
 
@@ -137,7 +137,7 @@ Matter 是一个新的智能家居互操作性标准，一种开源协议，定�
 
 这个版本还增加了使用 Shelly 设备作为远程蓝牙适配器的支持！
 
-它适用于所有使用 12.0 或更高版本固件的第二代 Shelly 设备。这些设备能够将蓝牙广播转发给 Home Assistant 的[蓝牙集成](/integrations/bluetooth)。Home Assistant 无法使用 Shelly 设备连接到设备，而通过蓝牙控制设备需要这种连接。为此，请使用我们的[蓝牙代理](https://esphome.github.io/bluetooth-proxies/)。
+它适用于所有使用 12.0 或更高版本固件的第二代 Shelly 设备。这些设备能够将蓝牙广播转发给 Home Assistant 的[蓝牙集成](/home-assistant/integrations/bluetooth)。Home Assistant 无法使用 Shelly 设备连接到设备，而通过蓝牙控制设备需要这种连接。为此，请使用我们的[蓝牙代理](https://esphome.github.io/bluetooth-proxies/)。
 
 这可以极大地帮助扩展您蓝牙网络的覆盖范围，有助于家中的蓝牙温度传感器或植物传感器等设备。
 
@@ -147,13 +147,13 @@ Matter 是一个新的智能家居互操作性标准，一种开源协议，定�
 
 ## 新实体：`text`
 
-向一个新实体问好：`text`！文本实体与[文本辅助元素](/integrations/input_text)（也称为 `input_text`）非常相似。
+向一个新实体问好：`text`！文本实体与[文本辅助元素](/home-assistant/integrations/input_text)（也称为 `input_text`）非常相似。
 
 区别在于辅助元素由您配置和管理，而新的文本实体由集成提供。这意味着集成现在可以提供在 UI 中请求文本输入的实体。
 
-<img class="no-shadow" src='/images/blog/2022-12/text-entity.png' alt='Screenshot a text entity'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-12/text-entity.png' alt='Screenshot a text entity'>
 
-自本版本起，首批可以提供文本实体的集成是 [KNX](/integrations/knx#text) 和 [MQTT](/integrations/text.mqtt)。
+自本版本起，首批可以提供文本实体的集成是 [KNX](/home-assistant/integrations/knx#text) 和 [MQTT](/home-assistant/integrations/text.mqtt)。
 
 ## 无需模板即可对实体求和
 
@@ -163,7 +163,7 @@ Matter 是一个新的智能家居互操作性标准，一种开源协议，定�
 
 创建新辅助元素时，选择"合并多个传感器的状态"，选择您想要求和的传感器，然后为统计特性选择"求和"。瞧！
 
-<img class="no-shadow" src='/images/blog/2022-12/sum.png' alt='Screenshot showing you can now combine and sum up multiple sensor entities'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-12/sum.png' alt='Screenshot showing you can now combine and sum up multiple sensor entities'>
 
 {% my config_flow_start badge domain="min_max" %}
 
@@ -630,11 +630,11 @@ Matter 是一个新的智能家居互操作性标准，一种开源协议，定�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能资讯、社区动态以及构建开放家庭的其他新闻直接送达你的收件箱。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将最新功能资讯、社区动态以及构建开放家庭的其他新闻直接送达你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -644,7 +644,7 @@ Cloudflare 集成不再依赖 ipify.org 来确定你的 IP，而是使用 [whoam
 
 这意味着，如果你的网络配置仅允许流量访问那里，你需要调整配置以适应新的情况。
 
-（[@ludeeus] - [#81714]）（[documentation](/integrations/cloudflare)）
+（[@ludeeus] - [#81714]）（[documentation](/home-assistant/integrations/cloudflare)）
 
 [@ludeeus]: https://github.com/ludeeus
 [#81714]: https://github.com/home-assistant/core/pull/81714
@@ -655,7 +655,7 @@ Cloudflare 集成不再依赖 ipify.org 来确定你的 IP，而是使用 [whoam
 
 之前已弃用的 `guardian.disable_ap` 和 `guardian.enable_ap` 服务以及相应的二进制传感器现已被移除。
 
-（[@bachya] - [#81056]）（[documentation](/integrations/guardian)）
+（[@bachya] - [#81056]）（[documentation](/home-assistant/integrations/guardian)）
 
 [@bachya]: https://github.com/bachya
 [#81056]: https://github.com/home-assistant/core/pull/81056
@@ -670,7 +670,7 @@ Glances 配置中的扫描间隔(`scan_interval`)选项已被移除，更新间�
 
 你可以在自动化中使用 `homeassistant.update_entity` 服务来实现自定义更新间隔。
 
-（[@engrbm87] - [#72748]）（[documentation](/integrations/glances)）
+（[@engrbm87] - [#72748]）（[documentation](/home-assistant/integrations/glances)）
 
 [@engrbm87]: https://github.com/engrbm87
 [#72748]: https://github.com/home-assistant/core/pull/72748
@@ -683,7 +683,7 @@ Glances 配置中的扫描间隔(`scan_interval`)选项已被移除，更新间�
 
 有效媒体播放器状态的列表可在我们的[开发者文档](https://developers.home-assistant.io/docs/core/entity/media-player/#states)中找到。
 
-（[@epenet] - [#78465]）（[documentation](/integrations/group)）
+（[@epenet] - [#78465]）（[documentation](/home-assistant/integrations/group)）
 
 [@epenet]: https://github.com/epenet
 [#78465]: https://github.com/home-assistant/core/pull/78465
@@ -696,7 +696,7 @@ HERE Travel Time 集成现在使用 HERE API v8。
 Travelmode `publicTransportTimeTable` 已合并到 `publicTransport` 中。
 你的配置将自动迁移；无需手动操作。
 
-（[@eifinger] - [#80892]）（[documentation](/integrations/here_travel_time)）
+（[@eifinger] - [#80892]）（[documentation](/home-assistant/integrations/here_travel_time)）
 
 [@eifinger]: https://github.com/eifinger
 [#80892]: https://github.com/home-assistant/core/pull/80892
@@ -707,7 +707,7 @@ Travelmode `publicTransportTimeTable` 已合并到 `publicTransport` 中。
 
 距离传感器现在默认使用公里，如果之前使用的是英制系统，则必须手动配置。
 
-（[@eifinger] - [#79159]）（[documentation](/integrations/here_travel_time)）
+（[@eifinger] - [#79159]）（[documentation](/home-assistant/integrations/here_travel_time)）
 
 [@eifinger]: https://github.com/eifinger
 [#79159]: https://github.com/home-assistant/core/pull/79159
@@ -722,7 +722,7 @@ YAML 配置中为 videoloss 事件指定的任何自定义选项都需要移除�
 
 如果你在自动化或脚本中使用了这些实体中的任何一个，你需要更新它们以移除对这些实体的使用。
 
-（[@mezz64] - [#81173]）（[documentation](/integrations/hikvision)）
+（[@mezz64] - [#81173]）（[documentation](/home-assistant/integrations/hikvision)）
 
 [@mezz64]: https://github.com/mezz64
 [#81173]: https://github.com/home-assistant/core/pull/81173
@@ -733,7 +733,7 @@ YAML 配置中为 videoloss 事件指定的任何自定义选项都需要移除�
 
 Home Assistant 与 HomeKit 之间的 HomeKit 空气质量 PM10 映射已更新至最新的[美国 AQI 标准](https://www.airnow.gov/sites/default/files/2020-05/aqi-technical-assistance-document-sept2018.pdf)。
 
-（[@stackia] - [#81217]）（[documentation](/integrations/homekit)）
+（[@stackia] - [#81217]）（[documentation](/home-assistant/integrations/homekit)）
 
 [@stackia]: https://github.com/stackia
 [#81217]: https://github.com/home-assistant/core/pull/81217
@@ -746,7 +746,7 @@ Home Assistant 与 HomeKit 之间的 HomeKit 空气质量 PM10 映射已更新�
 
 如果你在自动化或脚本中依赖此状态值，你必须针对此变更进行调整。
 
-（[@bieniu] - [#77491]）（[documentation](/integrations/harmony)）
+（[@bieniu] - [#77491]）（[documentation](/home-assistant/integrations/harmony)）
 
 [@bieniu]: https://github.com/bieniu
 [#77491]: https://github.com/home-assistant/core/pull/77491
@@ -759,7 +759,7 @@ Home Assistant 与 HomeKit 之间的 HomeKit 空气质量 PM10 映射已更新�
 
 因此，这些事件现在包含一个不同但正确的设备 ID。如果你在自动化中依赖该设备 ID，你可能需要使用新的设备 ID 对其进行调整。
 
-（[@balloob] - [#82820]）（[documentation](/integrations/mobile_app)）
+（[@balloob] - [#82820]）（[documentation](/home-assistant/integrations/mobile_app)）
 
 [@balloob]: https://github.com/balloob
 [#82820]: https://github.com/home-assistant/core/pull/82820
@@ -792,7 +792,7 @@ hvac_mode_register:
     state_cool: 2
 ```
 
-（[@avishorp] - [#81749]）（[documentation](/integrations/modbus)）
+（[@avishorp] - [#81749]）（[documentation](/home-assistant/integrations/modbus)）
 
 [@avishorp]: https://github.com/avishorp
 [#81747]: https://github.com/home-assistant/core/pull/81747
@@ -803,11 +803,11 @@ hvac_mode_register:
 
 在 platform 键下配置 MQTT 实体的 YAML 配置（例如 `light`）已在 Home Assistant Core 2022.6 中弃用，现已不再受支持。配置必须改为在 `mqtt` 键下进行。
 
-旧版 MQTT 设备跟踪器已不再受支持。请参阅[文档](/integrations/device_tracker.mqtt/)了解受支持的 MQTT 设备跟踪器配置。
+旧版 MQTT 设备跟踪器已不再受支持。请参阅[文档](/home-assistant/integrations/device_tracker.mqtt/)了解受支持的 MQTT 设备跟踪器配置。
 
 自本版本起，所有手动配置的 MQTT 实体都应使用现代配置模式。请注意，这不会影响 MQTT 发现，例如 Zigbee2MQTT。
 
-（[@jbouwh] - [#82102]）（[documentation](/integrations/mqtt)）
+（[@jbouwh] - [#82102]）（[documentation](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#82102]: https://github.com/home-assistant/core/pull/82102
@@ -818,7 +818,7 @@ MQTT 摄像头的 `encoding` 配置选项设置为 `b64` 之前已被弃用，�
 
 新的 `image_encoding` 配置选项现在用于设置 Base64 编码。请改用新的 `image_encoding` 配置参数（设置为 `b64`）。
 
-（[@jbouwh] - [#82244]）（[documentation](/integrations/mqtt)）
+（[@jbouwh] - [#82244]）（[documentation](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#82244]: https://github.com/home-assistant/core/pull/82244
@@ -829,7 +829,7 @@ MQTT 摄像头的 `encoding` 配置选项设置为 `b64` 之前已被弃用，�
 
 之前已弃用的 `openuv.update`、`openuv.update_uv_index` 和 `openuv.update_protection_data` 服务现已被移除。
 
-（[@bachya] - [#81055]）（[documentation](/integrations/openuv)）
+（[@bachya] - [#81055]）（[documentation](/home-assistant/integrations/openuv)）
 
 [@bachya]: https://github.com/bachya
 [#81055]: https://github.com/home-assistant/core/pull/81055
@@ -842,7 +842,7 @@ MQTT 摄像头的 `encoding` 配置选项设置为 `b64` 之前已被弃用，�
 
 Radarr 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@tkdrob] - [#81210]）（[documentation](/integrations/radarr)）
+（[@tkdrob] - [#81210]）（[documentation](/home-assistant/integrations/radarr)）
 
 [@tkdrob]: https://github.com/tkdrob
 [#81210]: https://github.com/home-assistant/core/pull/81210
@@ -853,7 +853,7 @@ Radarr 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的
 
 之前已弃用的 `extra_water_on_hot_days` 和 `freeze_protection` 二进制传感器以及 `freeze_protection_temperature` 传感器现已被移除。
 
-（[@bachya] - [#81053]）（[documentation](/integrations/rainmachine)）
+（[@bachya] - [#81053]）（[documentation](/home-assistant/integrations/rainmachine)）
 
 [@bachya]: https://github.com/bachya
 [#81053]: https://github.com/home-assistant/core/pull/81053
@@ -866,7 +866,7 @@ Radarr 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的
 
 {% my developer_statistics badge %}
 
-（[@epenet] - [#81412]）（[documentation](/integrations/renault)）
+（[@epenet] - [#81412]）（[documentation](/home-assistant/integrations/renault)）
 
 [@epenet]: https://github.com/epenet
 [#81412]: https://github.com/home-assistant/core/pull/81412
@@ -895,7 +895,7 @@ target:
   entity_id: switch.motion_bedroom_bypassed
 ```
 
-（[@OnFreund] - [#81137]）（[documentation](/integrations/risco)）
+（[@OnFreund] - [#81137]）（[documentation](/home-assistant/integrations/risco)）
 
 [@OnFreund]: https://github.com/OnFreund
 [#81137]: https://github.com/home-assistant/core/pull/81137
@@ -906,7 +906,7 @@ target:
 
 之前已弃用的 `simplisafe.clear_notifications` 服务现已被移除。
 
-（[@bachya] - [#81054]）（[documentation](/integrations/simplisafe)）
+（[@bachya] - [#81054]）（[documentation](/home-assistant/integrations/simplisafe)）
 
 [@bachya]: https://github.com/bachya
 [#81054]: https://github.com/home-assistant/core/pull/81054
@@ -919,7 +919,7 @@ target:
 
 如果你使用 `quantiles` 特性，你需要调整你的传感器配置，以使用 `percentile` 特性重新创建相同的值。
 
-（[@ThomDietrich] - [#81749]）（[documentation](/integrations/statistics)）
+（[@ThomDietrich] - [#81749]）（[documentation](/home-assistant/integrations/statistics)）
 
 [@ThomDietrich]: https://github.com/ThomDietrich
 [#81027]: https://github.com/home-assistant/core/pull/81027
@@ -932,7 +932,7 @@ target:
 
 `sampling_size` 配置设置现在是可选的，并且不再默认为任意值 20。你现在可以根据你的使用场景定义 `sampling_size`、`max_age` 或两者。现有传感器的行为不会因该变更而有所不同。不过，你可能需要检查当前定义的传感器是否配置了有意义的 `sampling_size`，或者你是否希望完全移除此设置。
 
-（[@ThomDietrich] - [#81749]）（[documentation](/integrations/statistics)）
+（[@ThomDietrich] - [#81749]）（[documentation](/home-assistant/integrations/statistics)）
 
 [@ThomDietrich]: https://github.com/ThomDietrich
 [#80999]: https://github.com/home-assistant/core/pull/80999
@@ -948,7 +948,7 @@ Subaru API 已更改，不再返回两个传感器所需的值：
 
 这些传感器已从 Subaru 集成中移除。
 
-（[@G-Two] - [#83213]）（[documentation](/integrations/subaru)）
+（[@G-Two] - [#83213]）（[documentation](/home-assistant/integrations/subaru)）
 
 [@G-Two]: https://github.com/G-Two
 [#83213]: https://github.com/home-assistant/core/pull/83213
@@ -961,7 +961,7 @@ Subaru API 已更改，不再返回两个传感器所需的值：
 
 请注意，新的 PoE 实体默认处于禁用状态，并且表示每个支持 PoE 的端口，而不将其映射到客户端。
 
-（[@Kane610] - [#81749]）（[documentation](/integrations/unifi)）
+（[@Kane610] - [#81749]）（[documentation](/home-assistant/integrations/unifi)）
 
 [@Kane610]: https://github.com/Kane610
 [#81749]: https://github.com/home-assistant/core/pull/81054
@@ -986,4 +986,4 @@ Subaru API 已更改，不再返回两个传感器所需的值：
 
 ## 所有变更
 
-当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2022.12 完整更新日志](/changelogs/core-2022.12)
+当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2022.12 完整更新日志](/home-assistant/changelogs/core-2022.12)

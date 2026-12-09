@@ -12,7 +12,7 @@ related_actions:
 
 **发送命令**（Send command）动作直接向 Shelly 设备发送一条命令，并返回设备的响应。当您想使用某个在 Home Assistant 中没有对应 {% term entity %} 或动作的设备功能时，这会非常方便，例如设备上运行的定时器、某项设备设置，或设备上存储的定时计划列表。
 
-您需要提供命令，并在需要时提供其参数。这些命令由设备定义，而不是由 Home Assistant 定义，并且取决于您的 [Shelly 设备的代数](/integrations/shelly/#shelly-device-generations)：
+您需要提供命令，并在需要时提供其参数。这些命令由设备定义，而不是由 Home Assistant 定义，并且取决于您的 [Shelly 设备的代数](/home-assistant/integrations/shelly/#shelly-device-generations)：
 
 - **第二代及之后**：命令是方法的名称，例如 `Switch.Set`。请参阅 [第二代及之后的 Shelly API 参考](https://shelly-api-docs.shelly.cloud/gen2/)。
 - **第一代**：命令是 HTTP 端点，例如 `relay/0`。请参阅 [第一代的 Shelly API 参考](https://shelly-api-docs.shelly.cloud/gen1/)。
@@ -119,7 +119,7 @@ action: |
 - 只有管理员可以直接运行此动作。使用它的自动化和脚本不受影响。
 - 大部分时间处于休眠状态的电池供电设备不受支持。此动作对这些设备会返回错误。
 - 会重置设备的命令是不允许的，Home Assistant 不会发送它们：第二代及之后设备上的 `Shelly.FactoryReset` 和 `Shelly.ResetWiFiConfig`，以及第一代设备上带有 `reset` 参数的 `settings`。
-- 当为 Shelly 集成开启[调试日志](/docs/configuration/troubleshooting/#enabling-debug-logging)时，命令、其参数和响应会被写入日志。这包括敏感参数，例如 Wi-Fi 密码。在分享日志之前，请先检查您的日志。
+- 当为 Shelly 集成开启[调试日志](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)时，命令、其参数和响应会被写入日志。这包括敏感参数，例如 Wi-Fi 密码。在分享日志之前，请先检查您的日志。
 
 ## 故障排除
 

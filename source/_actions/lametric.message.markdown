@@ -34,7 +34,7 @@ Icon ID:
   description: "要显示的图标或动画的 ID 编号。完整的图标列表及其 ID 请见 [developer.lametric.com/icons](https://developer.lametric.com/icons)。"
   required: false
 Sound:
-  description: "要播放的通知声音。完整列表请参见 [通知声音](/integrations/lametric/#notification-sounds)。"
+  description: "要播放的通知声音。完整列表请参见 [通知声音](/home-assistant/integrations/lametric/#notification-sounds)。"
   required: false
 Custom sound:
   description: "用于替代内置声音播放的 MP3 文件：从您的媒体中选择一个，或输入其 URL。如果同时选择了声音，则在无法获取该文件时播放所选声音。"
@@ -87,7 +87,7 @@ icon:
   type: string
 sound:
   description: >
-    要播放的通知声音。完整列表请参见 [通知声音](/integrations/lametric/#notification-sounds)。
+    要播放的通知声音。完整列表请参见 [通知声音](/home-assistant/integrations/lametric/#notification-sounds)。
   required: false
   type: string
 sound_url:

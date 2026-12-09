@@ -73,7 +73,7 @@ code:
 - **离家布防**动作适用于 Home Assistant 中任何支持离家模式的警报控制面板 {% term entity %}。
 - 离家模式通常会激活所有传感器和地理位置区域，包括室内移动传感器。请在无人在家时使用此模式。
 - 是否需要代码取决于您的警报面板及其配置。
-- 返回家中时如需撤防警报，请使用[撤防警报](/actions/alarm_control_panel.alarm_disarm/)。若要在留在家中的情况下布防，请使用[在家布防](/actions/alarm_control_panel.alarm_arm_home/)。
+- 返回家中时如需撤防警报，请使用[撤防警报](/home-assistant/actions/alarm_control_panel.alarm_disarm/)。若要在留在家中的情况下布防，请使用[在家布防](/home-assistant/actions/alarm_control_panel.alarm_arm_home/)。
 
 {% include actions/try_it.md %}
 

@@ -16,7 +16,7 @@ related_actions:
 
 ### 前提条件
 
-- 文件路径必须添加到 {% term "`configuration.yaml`" %} 中的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
+- 文件路径必须添加到 {% term "`configuration.yaml`" %} 中的 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 
 要从自动化或脚本上传文件：
 

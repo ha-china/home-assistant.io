@@ -20,7 +20,7 @@ Home Assistant 2025.4！🎉
 
 但在深入介绍本月版本之前，我想先快速提一下你可能错过的一件事——一件让我无比兴奋的事情：
 
-**[The State of the Open Home 2025](/blog/2025/03/26/state-of-the-open-home-2025-announcement/)**！
+**[The State of the Open Home 2025](/home-assistant/blog/2025/03/26/state-of-the-open-home-2025-announcement/)**！
 
 没错，你没看错！在 **2025年4月12日（星期六）**，我们将在
 [YouTube 上直播一场大型活动](https://www.youtube.com/watch?v=o4Vctz1_KYE)，
@@ -88,13 +88,13 @@ Home Assistant 2025.4！🎉
 {% term domains %} 分组的 {% term entities %} 列表。虽然对初学者很有帮助，但随着智能家居的壮大，它很快就显得不够用了。我们了解到，虽然有些用户喜欢自己搭建仪表盘，
 但很多用户只是想要一个开箱即用的东西。
 
-<img class="no-shadow" alt="Screenshot viewing an area of the new experimental Areas dashboard" src="/images/blog/2025-04/areas-dashboard-detail.png" />
+<img class="no-shadow" alt="Screenshot viewing an area of the new experimental Areas dashboard" src="/home-assistant/images/blog/2025-04/areas-dashboard-detail.png" />
 
-全新的实验性[区域仪表盘](/dashboards/dashboards/#areas-dashboard)会根据你在家中设置的区域自动生成一个即用型
-仪表盘。它使用[分区](/dashboards/sections/)和
-[磁贴卡片](/dashboards/tile/)，呈现出现代、简洁、直观的外观——即刻生效。再也不用从空白开始！
+全新的实验性[区域仪表盘](/home-assistant/dashboards/dashboards/#areas-dashboard)会根据你在家中设置的区域自动生成一个即用型
+仪表盘。它使用[分区](/home-assistant/dashboards/sections/)和
+[磁贴卡片](/home-assistant/dashboards/tile/)，呈现出现代、简洁、直观的外观——即刻生效。再也不用从空白开始！
 
-每个[区域](/docs/organizing/areas/)现在都有自己专属的页面，让你清晰、有序地查看该空间中的设备。
+每个[区域](/home-assistant/docs/organizing/areas/)现在都有自己专属的页面，让你清晰、有序地查看该空间中的设备。
 灯、窗帘、摄像头等实体按域自动分组，方便你轻松找到所需的实体。
 
 想调整一下？_当然可以_！你可以根据自己的喜好重新排列、显示或隐藏实体。
@@ -105,17 +105,17 @@ Home Assistant 2025.4！🎉
 每个分区对应你家里的一个房间，与区域页面一样，你也可以根据自己的喜好
 在这里重新排列、显示或隐藏区域。
 
-<img class="no-shadow" alt="Screenshot showing the overview page of the new Areas dashboard" src="/images/blog/2025-04/areas-dashboard-overview.png" />
+<img class="no-shadow" alt="Screenshot showing the overview page of the new Areas dashboard" src="/home-assistant/images/blog/2025-04/areas-dashboard-overview.png" />
 
-如果你还没有[将设备整理到区域中](/docs/organizing/areas/)，现在是开始的最佳时机——这是解锁全新仪表盘体验的关键。要开始使用[区域仪表盘](/dashboards/dashboards/#areas-dashboard)，请前往
+如果你还没有[将设备整理到区域中](/home-assistant/docs/organizing/areas/)，现在是开始的最佳时机——这是解锁全新仪表盘体验的关键。要开始使用[区域仪表盘](/home-assistant/dashboards/dashboards/#areas-dashboard)，请前往
 {% my lovelace_dashboards title="Settings > Dashboards" %}，然后在右下角选择
 **添加仪表盘**，接着在对话框中选择 **区域（实验性）** 选项：
 
-<img class="no-shadow" alt="Screenshot of the dialog when adding a new dashboard, showing the new option to add the new experimental Area dashboard" src="/images/blog/2025-04/areas-experimental-dialog.png" />
+<img class="no-shadow" alt="Screenshot of the dialog when adding a new dashboard, showing the new option to add the new experimental Area dashboard" src="/home-assistant/images/blog/2025-04/areas-experimental-dialog.png" />
 
-全新的实验性[区域仪表盘](/dashboards/dashboards/#areas-dashboard)预示着未来的方向。我们从用户那里了解到，他们以不同的方式整理自己的家——按房间、
+全新的实验性[区域仪表盘](/home-assistant/dashboards/dashboards/#areas-dashboard)预示着未来的方向。我们从用户那里了解到，他们以不同的方式整理自己的家——按房间、
 按功能、按设备等等。他们往往会将以上方式结合起来，因此，我们即将推出的默认仪表盘将兼容
-所有这些[组织](/docs/organizing/)方式。
+所有这些[组织](/home-assistant/docs/organizing/)方式。
 
 随着时间的推移，这一基础将发展成一个灵活的系统，能够适应你的优先事项——无论是关注安防、
 管理能源使用、查看家庭日历和家务、了解天气，
@@ -129,9 +129,9 @@ Home Assistant 2025.4！🎉
 
 ### 是时候推出新卡片了！
 
-我们已经有一段时间没有推出新卡片了，但在本版本中，我们觉得是_**时候**_添加一张新卡片了！感谢 [@mrdarrengriffin]，Home Assistant 现在拥有一个[时钟卡片](/dashboards/clock/)！
+我们已经有一段时间没有推出新卡片了，但在本版本中，我们觉得是_**时候**_添加一张新卡片了！感谢 [@mrdarrengriffin]，Home Assistant 现在拥有一个[时钟卡片](/home-assistant/dashboards/clock/)！
 
-<img class="no-shadow" alt="Screenshot showing a dashboard with a large clock card on it, indicating the current time" src="/images/blog/2025-04/card-clock.png" />
+<img class="no-shadow" alt="Screenshot showing a dashboard with a large clock card on it, indicating the current time" src="/home-assistant/images/blog/2025-04/card-clock.png" />
 
 是的，这张卡片"只是"显示当前时间，但它确实是我们卡片集合中一个非常好的补充。
 对于显示在壁挂平板等设备上的仪表盘来说，它可能是一张很棒的卡片！
@@ -146,7 +146,7 @@ Home Assistant 2025.4！🎉
 
 ## 语音
 
-_**["语音之年"](/blog/2022/12/20/year-of-voice/)**_ 或许已经过去，
+_**["语音之年"](/home-assistant/blog/2022/12/20/year-of-voice/)**_ 或许已经过去，
 但我们仍在持续改进 Home Assistant 的语音体验！本版本带来了多项增强功能，
 让你与智能家居的交互体验更上一层楼。
 
@@ -159,7 +159,7 @@ _**["语音之年"](/blog/2022/12/20/year-of-voice/)**_ 或许已经过去，
 由于我们的语音体验提供了更多选择，包括 Speech-to-Phrase 等本地选项，
 我们希望确保你能根据自己的使用场景做出正确的选择。
 
-<img class="no-shadow" alt="Two screenshots showing the new voice wizard that guides you setting up the best possible voice experience" src="/images/blog/2025-04/voice-wizard.png" />
+<img class="no-shadow" alt="Two screenshots showing the new voice wizard that guides you setting up the best possible voice experience" src="/home-assistant/images/blog/2025-04/voice-wizard.png" />
 
 向导现在会根据你的语言、所需功能和设备能力，帮助你做出更明智的决定，
 确保你获得最佳的语音助手体验。
@@ -181,7 +181,7 @@ _**["语音之年"](/blog/2022/12/20/year-of-voice/)**_ 或许已经过去，
 ### 发起对话
 
 在[语音第9章](https://www.youtube.com/watch?v=k6VvzDSI8RU&t=4750s)期间，
-我们为 Home Assistant 添加了[拨打模拟电话以发起对话](/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#home-assistant-phones-home-analog-phones-are-back)的功能。从本版本开始，
+我们为 Home Assistant 添加了[拨打模拟电话以发起对话](/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#home-assistant-phones-home-analog-phones-are-back)的功能。从本版本开始，
 此功能现已可用于基于 ESPHome 的语音助手，
 例如 [Home Assistant Voice Preview Edition][pve]！
 
@@ -218,14 +218,14 @@ JLo 为这个功能制作了一个很棒的演示视频，涉及他的烤箱以�
 你可以将 Home Assistant 安装的备份安全地存储在云端。这是一项非常方便的服务，
 无论发生什么，都能确保你的 Home Assistant 安装始终拥有安全无忧的备份。
 
-现在，假设真的发生了什么——也许是硬件故障，或者你正在迁移到新的 [Home Assistant Green](/green/)——从本版本开始，
+现在，假设真的发生了什么——也许是硬件故障，或者你正在迁移到新的 [Home Assistant Green](/home-assistant/green/)——从本版本开始，
 你可以在新 Home Assistant 安装的引导设置过程中，
 直接从 Home Assistant Link 恢复你的备份。
 
 这意味着你可以在极短的时间内让新的 Home Assistant 安装启动并运行，
 所有的设置、自动化和集成都会从你的备份中恢复。
 
-<img class="no-shadow" alt="Screenshot showing the restore from Nabu Casa's Home Assistant Link during set up" src="/images/blog/2025-04/restore-from-cloud.png" />
+<img class="no-shadow" alt="Screenshot showing the restore from Nabu Casa's Home Assistant Link during set up" src="/home-assistant/images/blog/2025-04/restore-from-cloud.png" />
 
 [cloud]: https://www.nabucasa.com/
 
@@ -338,7 +338,7 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量量表]
 
 本次发布还有许多其他改进；以下是本次发布中其他一些值得关注的变更：
 
-- [Home Assistant Yellow Zigbee/Thread 芯片](/yellow)和 [Home Assistant ZBT-1](/connectzbt1) 现在可以直接通过 Home Assistant 的更新实体进行更新。太棒了，[@puddly]！
+- [Home Assistant Yellow Zigbee/Thread 芯片](/home-assistant/yellow)和 [Home Assistant ZBT-1](/home-assistant/connectzbt1) 现在可以直接通过 Home Assistant 的更新实体进行更新。太棒了，[@puddly]！
 - 在实体对话框中查看实体详情时，我们现在会提供更多关于实体来源的上下文信息，例如其所属设备以及所在的区域。这是在整个 UI 中融入更多上下文信息的第一步。感谢 [@piitaya]！
 - 我们现在提供关于[备份]的传感器！为您提供诸如上次备份运行时间等信息。感谢 [@mib1185]！
 - 如果您制作蓝图，这一条会很有意思。[设备选择器]现在支持按型号 ID 进行筛选。感谢 [@karwosts]！
@@ -366,16 +366,16 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量量表]
 
 更值得关注的是新增了一系列模板函数，让数据处理变得更加轻松：
 
-- [`combine`](/docs/configuration/templating/#combining-dictionaries) – 合并多个字典。
-- [`difference`](/docs/configuration/templating/#find-elements-in-first-list-not-in-second-list) – 查找存在于一个列表但不存在于另一个列表中的元素。
-- [`flatten`](/docs/configuration/templating/#flatten-a-list-of-lists) – 将列表的列表展平为单个列表。
-- [`floor_entities`](/docs/configuration/templating/#floors) – 获取与特定楼层关联的实体。
-- [`intersect`](/docs/configuration/templating/#find-common-elements-between-lists) – 识别列表之间的共同元素。
-- [`md5`, `sha1`, `sha256`, `sha512`](/docs/configuration/templating/#hashing) – 执行常见的哈希运算。
-- [`shuffle`](/docs/configuration/templating/#shuffling) – 随机打乱列表中的项目。
-- [`symmetric_difference`](/docs/configuration/templating/#find-elements-that-are-in-either-list-but-not-in-both) – 查找仅存在于其中一个列表中的项目。
-- [`typeof`](/docs/configuration/templating/#determining-types) – 确定变量或对象的类型，用于调试。
-- [`union`](/docs/configuration/templating/#combine-all-unique-elements-from-two-lists) – 合并两个列表中的去重元素。
+- [`combine`](/home-assistant/docs/configuration/templating/#combining-dictionaries) – 合并多个字典。
+- [`difference`](/home-assistant/docs/configuration/templating/#find-elements-in-first-list-not-in-second-list) – 查找存在于一个列表但不存在于另一个列表中的元素。
+- [`flatten`](/home-assistant/docs/configuration/templating/#flatten-a-list-of-lists) – 将列表的列表展平为单个列表。
+- [`floor_entities`](/home-assistant/docs/configuration/templating/#floors) – 获取与特定楼层关联的实体。
+- [`intersect`](/home-assistant/docs/configuration/templating/#find-common-elements-between-lists) – 识别列表之间的共同元素。
+- [`md5`, `sha1`, `sha256`, `sha512`](/home-assistant/docs/configuration/templating/#hashing) – 执行常见的哈希运算。
+- [`shuffle`](/home-assistant/docs/configuration/templating/#shuffling) – 随机打乱列表中的项目。
+- [`symmetric_difference`](/home-assistant/docs/configuration/templating/#find-elements-that-are-in-either-list-but-not-in-both) – 查找仅存在于其中一个列表中的项目。
+- [`typeof`](/home-assistant/docs/configuration/templating/#determining-types) – 确定变量或对象的类型，用于调试。
+- [`union`](/home-assistant/docs/configuration/templating/#combine-all-unique-elements-from-two-lists) – 合并两个列表中的去重元素。
 
 [@Petro31]: https://github.com/Petro31
 [template integration]: /integrations/template
@@ -388,7 +388,7 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量量表]
 
 举个例子，假设有一个断路器监控某个电路的总能耗，同时又分别跟踪连接到该电路的各个设备。以前，Home Assistant 可能会重复计算这些用量。现在，它能够理解这些关系，并准确显示各个设备的用量而不会重复计算。
 
-<img class="no-shadow" alt="Sreenshot of the individual device usage graph taken from the energy dashboard" src="/images/blog/2025-04/energy-management-device-hierarchy.png" />
+<img class="no-shadow" alt="Sreenshot of the individual device usage graph taken from the energy dashboard" src="/home-assistant/images/blog/2025-04/energy-management-device-hierarchy.png" />
 
 在这张截图中，热水器是热泵的子设备。两者分别报告能耗，但热水器的用量也包含在热泵报告的总量中。启用设备层级后，Home Assistant 可以正确显示每个设备的用量。
 
@@ -721,11 +721,11 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量量表]
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解可以去哪些地方获取指导。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解可以去哪些地方获取指导。
 
-你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的新闻直接送达你的收件箱。
+你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的新闻直接送达你的收件箱。
 
 ## 向后不兼容的更改
 
@@ -770,7 +770,7 @@ actions:
 
 此外，`type_id` 已从状态属性中移除，如有需要，请改用 `type`。
 
-（[@tsvi] - [#137247]）（[文档](/integrations/jewish_calendar)）
+（[@tsvi] - [#137247]）（[文档](/home-assistant/integrations/jewish_calendar)）
 
 [@tsvi]: https://github.com/tsvi
 [#137247]: https://github.com/home-assistant/core/pull/137247
@@ -780,9 +780,9 @@ actions:
 {% details "Persistent notifications" %}
 
 当集成身份验证失败时，不再创建带有 `notification_id` `config_entry_reconfigure` 的持久通知。
-因此，[基于此类持久通知触发](/integrations/persistent_notification/#automation)的自动化将不再起作用。
+因此，[基于此类持久通知触发](/home-assistant/integrations/persistent_notification/#automation)的自动化将不再起作用。
 
-（[@emontnemery] - [#140932]）（[文档](/integrations/gpsd)）
+（[@emontnemery] - [#140932]）（[文档](/home-assistant/integrations/gpsd)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#140932]: https://github.com/home-assistant/core/pull/140932
@@ -793,7 +793,7 @@ actions:
 
 Reolink 密码现在限制为 31 个字符。最新版本的 Reolink 应用和桌面客户端也有此 31 字符的限制。如果您多年前配置了 Reolink 密码，它可能超过 31 个字符。在这种情况下，您将收到一个重新身份验证流程，要求您更改密码。超过 31 个字符的密码可能会在最新的 Reolink API 中引发问题。
 
-（[@starkillerOG] - [#140789]）（[文档](/integrations/reolink)）
+（[@starkillerOG] - [#140789]）（[文档](/home-assistant/integrations/reolink)）
 
 [@starkillerOG]: https://github.com/starkillerOG
 [#140789]: https://github.com/home-assistant/core/pull/140789
@@ -810,4 +810,4 @@ Reolink 密码现在限制为 31 个字符。最新版本的 Reolink 应用和�
 
 ## 所有更改
 
-当然，本版本还有更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2025.4 完整更新日志](/changelogs/core-2025.4)
+当然，本版本还有更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2025.4 完整更新日志](/home-assistant/changelogs/core-2025.4)

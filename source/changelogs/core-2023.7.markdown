@@ -5,7 +5,7 @@ description: "Home Assistant Core 2023.7 版本的详细更新日志"
 以下是 Home Assistant Core 2023.7 版本中包含的所有变更。
 
 如需更易读的摘要格式，请参阅：
-[本版本的发布说明博客](/blog/2023/07/05/release-20237/)。
+[本版本的发布说明博客](/home-assistant/blog/2023/07/05/release-20237/)。
 
 ## 完整变更日志
 

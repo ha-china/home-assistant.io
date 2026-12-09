@@ -59,7 +59,7 @@ behavior:
   default: any
 for:
   description: >
-    加湿器必须连续开启多长时间后条件才通过。可用于确认设备在采取动作前已运行了一段有意义的时间。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅 [自动化与脚本中的持续时间](/docs/automation/durations/)。
+    加湿器必须连续开启多长时间后条件才通过。可用于确认设备在采取动作前已运行了一段有意义的时间。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅 [自动化与脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,9 +71,9 @@ for:
 
 ## 须知
 
-- "开启"并不意味着加湿器正在主动运行。已开启的设备在达到目标湿度后可能会空闲，直到空气变干才恢复运行。要检查是否存在活跃的加湿循环，请使用 [加湿器正在加湿](/conditions/humidifier.is_humidifying/)。
+- "开启"并不意味着加湿器正在主动运行。已开启的设备在达到目标湿度后可能会空闲，直到空气变干才恢复运行。要检查是否存在活跃的加湿循环，请使用 [加湿器正在加湿](/home-assistant/conditions/humidifier.is_humidifying/)。
 {% include conditions/unavailable_targets.md entities="humidifiers" %}
-- 若要改为以加湿器已关闭作为自动化条件，请使用 [加湿器已关闭](/conditions/humidifier.is_off/)。
+- 若要改为以加湿器已关闭作为自动化条件，请使用 [加湿器已关闭](/home-assistant/conditions/humidifier.is_off/)。
 
 {% include conditions/try_it.md %}
 

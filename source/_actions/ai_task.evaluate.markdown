@@ -104,7 +104,7 @@ questions:
   type: map
 attachments:
   description: >
-    要评估的文件列表。每个附件是[媒体选择器](/docs/blueprint/selectors/#media-selector)的
+    要评估的文件列表。每个附件是[媒体选择器](/home-assistant/docs/blueprint/selectors/#media-selector)的
     输出。未提供状态时为必填。
   required: false
   type: list

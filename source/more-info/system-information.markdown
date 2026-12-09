@@ -10,7 +10,7 @@ description: "查看 Home Assistant 安装的详细信息。"
 1. 前往 {% my repairs title="**Settings** > **System** > **Repairs**" %}。
 2. 在右上角的三点 {% icon "mdi:dots-vertical" %} 菜单中，选择**系统信息**。
 
-<img class="no-shadow" src='/images/more-info/system_information.png' alt="Screenshot showing the System information dialog">
+<img class="no-shadow" src='/home-assistant/images/more-info/system_information.png' alt="Screenshot showing the System information dialog">
 
 ### 提供哪些信息
 
@@ -22,13 +22,13 @@ description: "查看 Home Assistant 安装的详细信息。"
 - Home Assistant Link：连接状态和证书信息（如已配置）
 - Recorder：数据库引擎和预计数据库大小
 - 网络：网络配置详情
-- 资源：[仪表盘](/dashboards/dashboards/)和[视图](/dashboards/views/)的数量
+- 资源：[仪表盘](/home-assistant/dashboards/dashboards/)和[视图](/home-assistant/dashboards/views/)的数量
 
 这些信息可用于：
 
 - 排查安装中的问题
-- 在[创建备份](/common-tasks/general/backups/)之前检查系统资源
-- 验证您的安装是否满足[特定集成的要求](/integrations/)
+- 在[创建备份](/home-assistant/common-tasks/general/backups/)之前检查系统资源
+- 验证您的安装是否满足[特定集成的要求](/home-assistant/integrations/)
 - 在[GitHub 上报告问题](#reporting-issues-on-github)时分享技术细节
 
 ### 在 GitHub 上报告问题
@@ -41,7 +41,7 @@ description: "查看 Home Assistant 安装的详细信息。"
 2. 这会格式化数据并将其放入剪贴板。
 3. 将其粘贴到您的 GitHub issue 中。
 
-<img class="no-shadow" src='/images/more-info/system_information_github.png' alt="Screenshot showing copy button in System information dialog">
+<img class="no-shadow" src='/home-assistant/images/more-info/system_information_github.png' alt="Screenshot showing copy button in System information dialog">
 
 ## 跟踪 Home Assistant 的启动过程
 

@@ -17,7 +17,7 @@ related_functions:
 
 `none` 测试用于检查一个值是否为 `None`。如果该值为 `None`，则返回 `true`，否则返回 `false`。
 
-在 Home Assistant 中，`None` 可能出现在多种情况下：{% term entity %}（实体）上不存在的属性、不返回任何内容的函数，或被显式设置为 `None` 的变量。测试 `None` 与测试 [`undefined`](/template-functions/undefined/) 不同：一个变量可以是已定义的，但其值为 `None`。此测试可帮助您区分"未设置"和"设置为空"。
+在 Home Assistant 中，`None` 可能出现在多种情况下：{% term entity %}（实体）上不存在的属性、不返回任何内容的函数，或被显式设置为 `None` 的变量。测试 `None` 与测试 [`undefined`](/home-assistant/template-functions/undefined/) 不同：一个变量可以是已定义的，但其值为 `None`。此测试可帮助您区分"未设置"和"设置为空"。
 
 {% include template_functions/usage.md %}
 
@@ -52,7 +52,7 @@ value:
 
 ## 良好实践
 
-- 这与 [`undefined`](/template-functions/undefined/) 不同。一个变量可以是已定义的，但仍然为 `None`。
+- 这与 [`undefined`](/home-assistant/template-functions/undefined/) 不同。一个变量可以是已定义的，但仍然为 `None`。
 - 字符串 `"None"` 不会通过此测试，只有实际的 `None` 值才会通过。
 
 {% include template_functions/try_it.md %}

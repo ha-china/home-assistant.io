@@ -8,7 +8,7 @@ ha_domain: ai_task
 
 {% include integrations/building_block_integration.md %}
 
-AI 任务{% term entities %}实体来自 AI 集成。例如，OpenAI、Google Gemini 和 Ollama 会添加它们。有关 AI 集成的完整列表，请参阅 [AI 集成](/integrations/category/ai_voice/ai_models/)。
+AI 任务{% term entities %}实体来自 AI 集成。例如，OpenAI、Google Gemini 和 Ollama 会添加它们。有关 AI 集成的完整列表，请参阅 [AI 集成](/home-assistant/integrations/category/ai_voice/ai_models/)。
 
 ## 使用 AI 任务的方式
 
@@ -26,7 +26,7 @@ AI 任务和{% term "AI tools" %}的工作方向相反：
 - 使用 AI 工具时，{% term "conversation agent" %}对话代理或{% term "AI app" %}会使用 Home Assistant。在对话过程中，它会决定调用哪些 AI 工具。例如，它调用一个 AI 工具来关闭灯。
 - 使用 AI 任务时，Home Assistant 会使用 AI 集成的 AI 模型。您的自动化、脚本或**建议**按钮向 AI 任务发送单个任务，并获取结果。例如，当有人按门铃时，您的自动化会询问 AI 任务摄像头画面中是否显示快递员。没有对话，AI 任务也不会使用 AI 工具。
 
-因此，AI 任务无法控制您的设备。要使用 AI 控制设备，请使用启用了**设备控制** AI 工具集的对话代理。有关详细信息，请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。
+因此，AI 任务无法控制您的设备。要使用 AI 控制设备，请使用启用了**设备控制** AI 工具集的对话代理。有关详细信息，请参阅 [AI 工具集](/home-assistant/integrations/llm/#sets-of-ai-tools)。
 
 ## 选择首选 AI 任务实体
 
@@ -35,7 +35,7 @@ AI 任务和{% term "AI tools" %}的工作方向相反：
 前提条件：
 
 - Home Assistant 中的管理员账户。
-- 一个会添加 AI 任务的 AI 集成。例如，[OpenAI](/integrations/openai_conversation/)。
+- 一个会添加 AI 任务的 AI 集成。例如，[OpenAI](/home-assistant/integrations/openai_conversation/)。
 
 要选择首选 AI 任务实体：
 
@@ -61,7 +61,7 @@ AI 任务和{% term "AI tools" %}的工作方向相反：
 为避免这种情况：
 
 - 仅在您需要建议时才选择**建议**。在您选择之前不会发送任何内容。
-- 要将这些信息保留在您的网络内，请使用本地 AI 集成的 AI 任务，例如 [Ollama](/integrations/ollama/)。这需要一台性能强大的计算机。
+- 要将这些信息保留在您的网络内，请使用本地 AI 集成的 AI 任务，例如 [Ollama](/home-assistant/integrations/ollama/)。这需要一台性能强大的计算机。
 {% endimportant %}
 
 前提条件：
@@ -70,9 +70,9 @@ AI 任务和{% term "AI tools" %}的工作方向相反：
 
 要获取 AI 建议：
 
-1. 如果尚未设置，请设置一个会添加 AI 任务的 AI 集成。例如，设置 [OpenAI](/integrations/openai_conversation/)。
+1. 如果尚未设置，请设置一个会添加 AI 任务的 AI 集成。例如，设置 [OpenAI](/home-assistant/integrations/openai_conversation/)。
    - 您不需要对话代理或 AI 应用。
-   - 某些 AI 集成在设置时不会添加 AI 任务。例如，在 [Ollama](/integrations/ollama/#configuration-options) 中，您需要通过**添加 AI 任务**来添加。
+   - 某些 AI 集成在设置时不会添加 AI 任务。例如，在 [Ollama](/home-assistant/integrations/ollama/#configuration-options) 中，您需要通过**添加 AI 任务**来添加。
 2. 为数据生成选择一个首选 AI 任务实体。有关步骤，请参阅[选择首选 AI 任务实体](#choosing-the-preferred-ai-task-entities)。
    - 否则，**建议**按钮不会出现。
 3. 打开您想要获取建议的对象的对话框：
@@ -101,13 +101,13 @@ AI 任务{% term entity %}的{% term state %}是一个时间戳，显示 AI 任�
 
 ### 自动化：在前门感谢快递员
 
-当有人按门铃时，使用[评估](/actions/ai_task.evaluate/)检查摄像头快照中是否有快递员。如果估计概率至少为 90%，则使用[播报](/actions/tts.speak/)通过门铃扬声器播放感谢信息。
+当有人按门铃时，使用[评估](/home-assistant/actions/ai_task.evaluate/)检查摄像头快照中是否有快递员。如果估计概率至少为 90%，则使用[播报](/home-assistant/actions/tts.speak/)通过门铃扬声器播放感谢信息。
 
 前提条件：
 
-- 一个带摄像头的门铃，以及一个支持[门铃响起](/triggers/doorbell.rang/)触发器的门铃事件实体。
-- 一个作为媒体播放器公开、支持文本转语音播放的门铃扬声器，例如受支持的 [UniFi Protect](/integrations/unifiprotect/) 门铃。并非每个门铃都支持此功能。
-- 一个已配置的[文本转语音](/integrations/tts/)实体，以及一个支持图像附件的首选 AI 任务评估实体。
+- 一个带摄像头的门铃，以及一个支持[门铃响起](/home-assistant/triggers/doorbell.rang/)触发器的门铃事件实体。
+- 一个作为媒体播放器公开、支持文本转语音播放的门铃扬声器，例如受支持的 [UniFi Protect](/home-assistant/integrations/unifiprotect/) 门铃。并非每个门铃都支持此功能。
+- 一个已配置的[文本转语音](/home-assistant/integrations/tts/)实体，以及一个支持图像附件的首选 AI 任务评估实体。
 
 在自动化编辑器中，使用以下序列：
 
@@ -160,7 +160,7 @@ automation: |
 
 ### 模板传感器：统计鸡舍中的鸡的数量
 
-此模板传感器使用[生成数据](/actions/ai_task.generate_data/)来统计鸡舍摄像头快照中鸡的数量。它在 Home Assistant 启动时以及每 5 分钟更新一次。它使用您的首选 AI 任务实体来生成数据。
+此模板传感器使用[生成数据](/home-assistant/actions/ai_task.generate_data/)来统计鸡舍摄像头快照中鸡的数量。它在 Home Assistant 启动时以及每 5 分钟更新一次。它使用您的首选 AI 任务实体来生成数据。
 
 您可以将相同的方法用于其他计数。例如，统计停车场的空余车位或房间内的人数。
 
@@ -197,7 +197,7 @@ template:
 
 ### 脚本：创建天气和室内舒适度报告
 
-此脚本使用[生成数据](/actions/ai_task.generate_data/)并带有结构。AI 任务返回两个独立的字段：一段有趣的天气描述和对室内舒适度的评估。然后，脚本在通知中显示这两个字段。
+此脚本使用[生成数据](/home-assistant/actions/ai_task.generate_data/)并带有结构。AI 任务返回两个独立的字段：一段有趣的天气描述和对室内舒适度的评估。然后，脚本在通知中显示这两个字段。
 
 将此内容粘贴到新脚本的 YAML 编辑器中。请将天气和传感器实体 ID 替换为您自己的。
 
@@ -245,7 +245,7 @@ script: |
 
 ### 自动化：车库门未关时通知
 
-当车库门已打开 10 分钟时，此自动化使用[生成数据](/actions/ai_task.generate_data/)撰写一条有趣的提醒。在没有结构的情况下，AI 任务返回纯文本。然后，自动化在通知中显示该文本。
+当车库门已打开 10 分钟时，此自动化使用[生成数据](/home-assistant/actions/ai_task.generate_data/)撰写一条有趣的提醒。在没有结构的情况下，AI 任务返回纯文本。然后，自动化在通知中显示该文本。
 
 将此内容粘贴到新自动化的 YAML 编辑器中。请将卷帘（cover）实体 ID 替换为您自己的。
 
@@ -273,7 +273,7 @@ automation: |
 
 ### 模板图像：以图片形式显示当前天气
 
-当天气变化时以及每小时，此自动化使用[生成图像](/actions/ai_task.generate_image/)创建一张显示纽约当前天气的图片。然后，它会触发一个带有图像 URL 的事件。一个模板图像实体响应该事件并显示新图片。此示例使用您的首选 AI 任务实体来生成图像。
+当天气变化时以及每小时，此自动化使用[生成图像](/home-assistant/actions/ai_task.generate_image/)创建一张显示纽约当前天气的图片。然后，它会触发一个带有图像 URL 的事件。一个模板图像实体响应该事件并显示新图片。此示例使用您的首选 AI 任务实体来生成图像。
 
 将此内容添加到您的 {% term "`configuration.yaml`" %} 文件中。请将天气实体 ID 替换为您自己的。该动作返回的图像 URL 是一个路径，不包含您的 Home Assistant 地址。模板图像会在其前面添加 `http://localhost:8123`。如果您的 Home Assistant 使用不同的本地地址，请替换该部分。
 
@@ -325,9 +325,9 @@ template:
 
 #### 解决方法
 
-1. 如果您还没有 AI 集成，请设置一个会添加 AI 任务的集成。例如，设置 [OpenAI](/integrations/openai_conversation/)。有关完整列表，请参阅 [AI 集成](/integrations/category/ai_voice/ai_models/)。
+1. 如果您还没有 AI 集成，请设置一个会添加 AI 任务的集成。例如，设置 [OpenAI](/home-assistant/integrations/openai_conversation/)。有关完整列表，请参阅 [AI 集成](/home-assistant/integrations/category/ai_voice/ai_models/)。
 2. 检查您的 AI 集成是否具有 AI 任务。前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择您的 AI 集成。
-   - 某些 AI 集成在设置时不会添加 AI 任务。例如，在 [Ollama](/integrations/ollama/#configuration-options) 中，您需要通过**添加 AI 任务**来添加。
+   - 某些 AI 集成在设置时不会添加 AI 任务。例如，在 [Ollama](/home-assistant/integrations/ollama/#configuration-options) 中，您需要通过**添加 AI 任务**来添加。
 3. 前往 {% my config_ai title="**Settings** > **System** > **AI**" %}。在 **AI 建议**卡片上，检查**数据生成任务**下是否选择了一个 AI 任务实体。
    - 如果未选择任何实体，请选择一个，然后选择**保存**。有关详细信息，请参阅[选择首选 AI 任务实体](#choosing-the-preferred-ai-task-entities)。
 4. 关闭对话框，然后重新打开。

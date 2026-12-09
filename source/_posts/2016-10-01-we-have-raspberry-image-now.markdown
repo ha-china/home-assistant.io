@@ -20,11 +20,11 @@ og_image: /images/blog/2016-10-hassbian/social.png
 
 ### 幕后原理
 
-它基于 Raspbian Lite，并使用构建[官方 Raspbian 镜像](https://raspberrypi.org/downloads/raspbian/)的同一[脚本](https://github.com/home-assistant/pi-gen)的一个分支生成。对于 HASS 的安装，它遵循与[手动安装](/getting-started/installation-raspberry-pi/)相同的安装说明。请注意，该项目与 Raspberry Pi 基金会或其项目没有任何关联。
+它基于 Raspbian Lite，并使用构建[官方 Raspbian 镜像](https://raspberrypi.org/downloads/raspbian/)的同一[脚本](https://github.com/home-assistant/pi-gen)的一个分支生成。对于 HASS 的安装，它遵循与[手动安装](/home-assistant/getting-started/installation-raspberry-pi/)相同的安装说明。请注意，该项目与 Raspberry Pi 基金会或其项目没有任何关联。
 
 首次启动时将安装最新版本的 Home Assistant，并可在 3~5 分钟后访问。该镜像预装了 MQTT 代理（broker）[Mosquitto](https://mosquitto.org/)、蓝牙支持，以及允许 `homeassistant` 账户使用 Raspberry Pi GPIO 引脚的设置。Mosquitto 默认未启用。
 
-目前尚无预编译的 Z-Wave 支持，但可以按照 [Z-Wave 入门说明](/getting-started/z-wave/)进行安装。
+目前尚无预编译的 Z-Wave 支持，但可以按照 [Z-Wave 入门说明](/home-assistant/getting-started/z-wave/)进行安装。
 
 祝您自动化愉快！
 

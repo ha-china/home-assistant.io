@@ -8,7 +8,7 @@ ha_category: Configuration
 
 如果你是通过 {% term "`configuration.yaml`" %} 配置的集成，而 YAML 文件有错误，Home Assistant 将拒绝加载受影响的部分。你可以在重启之前检查你的配置：
 
-- [Operating System](/common-tasks/os/#configuration-check)
-- [Container](/common-tasks/container/#configuration-check)
+- [Operating System](/home-assistant/common-tasks/os/#configuration-check)
+- [Container](/home-assistant/common-tasks/container/#configuration-check)
 
-大多数集成都是通过用户界面设置的，完全不需要任何 YAML。关于何时需要以及何时不需要 YAML 的更多信息，请参阅[使用 Home Assistant 需要学习 YAML 吗？](/faq/#do-i-need-to-learn-yaml-to-use-home-assistant)。
+大多数集成都是通过用户界面设置的，完全不需要任何 YAML。关于何时需要以及何时不需要 YAML 的更多信息，请参阅[使用 Home Assistant 需要学习 YAML 吗？](/home-assistant/faq/#do-i-need-to-learn-yaml-to-use-home-assistant)。

@@ -45,7 +45,7 @@ Rejseplanen 仅支持单个集成条目。要使用其他 API 密钥，请移除
 
 1. 通过 UI 设置集成以提供您的 API 密钥，然后为每个要监控的位置[添加站点](#adding-a-stop)。
 2. 从 {% term "`configuration.yaml`" %} 文件中移除 `sensor:` 下的 `rejseplanen` 条目。
-3. [重启 Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
+3. [重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用更改。
 
 {% my repairs title="**Settings** > **System** > **Repairs**" %} 下的修复问题会提醒您移除 YAML 配置。
 
@@ -353,7 +353,7 @@ automation:
 2. 在集成条目旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **System options**（系统选项）。
 3. 关闭 **Enable polling for changes**（启用更改轮询）。
 
-有关按自己的计划更新实体的更多信息，请参阅[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
+有关按自己的计划更新实体的更多信息，请参阅[定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。
 
 ## 已知限制
 

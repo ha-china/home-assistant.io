@@ -57,7 +57,7 @@ behavior:
   default: any
 for:
   description: >
-    条件通过前门必须保持关闭的时间长度。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
+    条件通过前门必须保持关闭的时间长度。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

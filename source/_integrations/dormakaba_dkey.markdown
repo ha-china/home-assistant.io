@@ -16,5 +16,5 @@ ha_domain: dormakaba_dkey
 - 一个显示门锁锁舌位置的 binary_sensor
 
 {% important %}
-Dormakaba dKey 门锁目前无法与 USB 适配器或内置蓝牙模块配合使用，只有配置为允许主动连接的 [ESPHome 蓝牙代理](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) 才能可靠工作。
+Dormakaba dKey 门锁目前无法与 USB 适配器或内置蓝牙模块配合使用，只有配置为允许主动连接的 [ESPHome 蓝牙代理](/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) 才能可靠工作。
 {% endimportant %}

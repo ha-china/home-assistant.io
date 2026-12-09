@@ -10,7 +10,7 @@ related_conditions:
 
 **时间**（Time）条件用于检查当前时间是否处于某个时间窗口内，或者今天是否为您所选的星期几之一。当自动化只应在特定时间继续执行时，可以使用它。例如，自动化只在白天以全亮度打开灯光，或者只在工作日发送提醒。
 
-时间可以是一个固定时间，也可以是[日期和时间辅助元素](/integrations/input_datetime/)的值、时间{% term entity %}或时间戳传感器。使用您自己创建的辅助元素，您可以在之后更改时间，而无需编辑自动化。
+时间可以是一个固定时间，也可以是[日期和时间辅助元素](/home-assistant/integrations/input_datetime/)的值、时间{% term entity %}或时间戳传感器。使用您自己创建的辅助元素，您可以在之后更改时间，而无需编辑自动化。
 
 {% include conditions/ui_header.md %}
 
@@ -95,10 +95,10 @@ condition: |
 - 如果**之前**早于**之后**，时间窗口将跨越午夜。例如，**之后**设置为 22:00，**之前**设置为 06:00，条件在夜间通过。
 - **星期几**检查当前日期。在跨越午夜的时间窗口中，午夜之后的时间属于下一天。例如，在星期六的 01:00，只有选择了**星期六**条件才会通过。
 - 如果您使用实体，则只计算其时间，日期会被忽略。如果时间实体或时间戳传感器不可用（`unavailable`）或未知（`unknown`），条件不会通过。
-- 要检查工作日（包括公共假日），请使用 [Workday](/integrations/workday/) 集成。它会创建一个传感器，您可以使用[状态](/conditions/state/)条件进行检查。
-- 对于每天变化的时间窗口，[日程辅助元素](/integrations/schedule/)可能更容易设置。您可以使用[日程已开启](/conditions/schedule.is_on/)进行检查。
+- 要检查工作日（包括公共假日），请使用 [Workday](/home-assistant/integrations/workday/) 集成。它会创建一个传感器，您可以使用[状态](/home-assistant/conditions/state/)条件进行检查。
+- 对于每天变化的时间窗口，[日程辅助元素](/home-assistant/integrations/schedule/)可能更容易设置。您可以使用[日程已开启](/home-assistant/conditions/schedule.is_on/)进行检查。
 - 此条件使用 Home Assistant 的时区。您可以在 {% my general title="**设置** > **系统** > **家庭信息**" %} 中找到它。
-- 此条件检查当前时间。要在特定时间启动自动化，请使用[时间](/triggers/time/)触发器。
+- 此条件检查当前时间。要在特定时间启动自动化，请使用[时间](/home-assistant/triggers/time/)触发器。
 
 {% include conditions/try_it.md %}
 
@@ -143,7 +143,7 @@ automation: |
 
 ### 自动化：工作日在起床时间后打开卧室百叶窗
 
-当工作日在卧室检测到移动时，此自动化打开百叶窗，但仅在起床时间之后。起床时间来自一个您自己创建的、仅包含时间的[日期和时间辅助元素](/integrations/input_datetime/)。在此示例中，该辅助元素名为**起床时间**（`input_datetime.wake_up_time`）。
+当工作日在卧室检测到移动时，此自动化打开百叶窗，但仅在起床时间之后。起床时间来自一个您自己创建的、仅包含时间的[日期和时间辅助元素](/home-assistant/integrations/input_datetime/)。在此示例中，该辅助元素名为**起床时间**（`input_datetime.wake_up_time`）。
 
 - **触发器**：状态改变
   - **实体**：卧室移动（`binary_sensor.bedroom_motion`）

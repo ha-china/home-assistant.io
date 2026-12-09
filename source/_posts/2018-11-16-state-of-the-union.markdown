@@ -9,7 +9,7 @@ categories: Video
 og_image: /images/blog/2018-11-state-of-the-union/share-the-love.jpg
 ---
 <p class='img'>
-  <img src='/images/blog/2018-11-state-of-the-union/share-the-love.jpg' alt='Photo of Paulus Schoutsen presenting the state of the union.'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/share-the-love.jpg' alt='Photo of Paulus Schoutsen presenting the state of the union.'>
 </p>
 
 上周三，11 月 14 日，我们在阿姆斯特丹举办了一场由 <a href='https://www.ing.nl'>ING</a> 承办的聚会。超过 80 名 Home Assistant 爱好者齐聚一堂，聆听我——Home Assistant 创始人 Paulus Schoutsen 的演讲。我谈到了 Home Assistant 是如何起步的、是什么让 Home Assistant 如此成功（社区！），以及我们正在努力的方向。
@@ -32,21 +32,21 @@ og_image: /images/blog/2018-11-state-of-the-union/share-the-love.jpg
 <!--more-->
 
 <p class='img'>
-  <img src='/images/blog/2018-11-state-of-the-union/chatter.jpg' alt='Crowd talking Home Assistant'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/chatter.jpg' alt='Crowd talking Home Assistant'>
   大家热烈讨论 Home Assistant
 </p>
 
 <p class='img'>
-  <img src='/images/blog/2018-11-state-of-the-union/frenck-hassio.jpg' alt='Frenck showing all the ins and outs of Hass.io'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/frenck-hassio.jpg' alt='Frenck showing all the ins and outs of Hass.io'>
   Frenck 展示 Hass.io 的方方面面
 </p>
 
 <p class='img'>
-  <img src='/images/blog/2018-11-state-of-the-union/zwave-table.jpg' alt='The Z-Wave table'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/zwave-table.jpg' alt='The Z-Wave table'>
   Z-Wave 桌
 </p>
 
 <p class='img'>
-  <img src='/images/blog/2018-11-state-of-the-union/presentation-selfie.jpg' alt='Presentation selfie!'>
+  <img src='/home-assistant/images/blog/2018-11-state-of-the-union/presentation-selfie.jpg' alt='Presentation selfie!'>
   演讲自拍！
 </p>

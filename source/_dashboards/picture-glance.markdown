@@ -15,7 +15,7 @@ related:
 图片浏览卡片显示一张图片，并允许您在该卡片上方放置实体状态的小图标，以便从那里控制这些实体。在下图中：右侧的实体允许切换操作，其他实体则显示更多信息对话框。
 
 <p class='img'>
-  <img src='/images/dashboards/picture_glance.gif' alt='客厅的图片浏览卡片'>
+  <img src='/home-assistant/images/dashboards/picture_glance.gif' alt='客厅的图片浏览卡片'>
   客厅的图片浏览卡片。
 </p>
 
@@ -88,19 +88,19 @@ show_state:
   default: false
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 tap_action:
   required: false
-  description: 点击卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的操作。请参阅[操作文档](/dashboards/actions/)。
+  description: 双击卡片时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/)。
   type: map
 {% endconfiguration %}
 
@@ -136,15 +136,15 @@ show_state:
   default: true
 tap_action:
   required: false
-  description: 点击卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -168,18 +168,18 @@ entity: switch.decorative_lights
 如果您的摄像头支持 <abbr title="pan, tilt, and zoom">PTZ</abbr>（可以向不同方向移动），您可以使用图片浏览卡片来控制摄像头。
 
 <p class='img'>
-  <img src='/images/dashboards/picture_glance_camera_control.gif' alt='用于控制摄像头的图片浏览卡片'>
+  <img src='/home-assistant/images/dashboards/picture_glance_camera_control.gif' alt='用于控制摄像头的图片浏览卡片'>
   用于控制摄像头的图片浏览卡片。
 </p>
 
 1. 选择您的摄像头实体。
     - **图片路径**和**图片实体**不是必需的。
-    ![选择摄像头实体](/images/dashboards/picture_glance_card_select_camera_entity.png)
+    ![选择摄像头实体](/home-assistant/images/dashboards/picture_glance_card_select_camera_entity.png)
 2. 如果您希望在点击卡片本身时发生某些事情，请定义一个点击操作。
    - 在这里，我们切换一盏灯。
-   ![选择摄像头实体](/images/dashboards/picture_glance_card_define_tap_action.png)
+   ![选择摄像头实体](/home-assistant/images/dashboards/picture_glance_card_define_tap_action.png)
 3. 选择用于向左、向右、向上或向下移动摄像头的实体。
-   ![选择摄像头实体](/images/dashboards/picture_glance_card_select_camera_arrows.png)
+   ![选择摄像头实体](/home-assistant/images/dashboards/picture_glance_card_select_camera_arrows.png)
 4. 选择**显示代码编辑器**。
 5. 为每个实体指定一个图标，如 YAML 示例中所示。
 6. 要让按钮在按下时做出反应（而不是弹出对话框）：

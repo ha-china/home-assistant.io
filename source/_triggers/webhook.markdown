@@ -41,7 +41,7 @@ Webhook settings:
 
 ## 在 Home Assistant Link 中使用 webhook
 
-使用 [Home Assistant Link](/link/)，webhook 会获得一个公开地址。应用和服务随后可以从任何地方访问它，而无需将你的 Home Assistant 暴露在互联网上。
+使用 [Home Assistant Link](/home-assistant/link/)，webhook 会获得一个公开地址。应用和服务随后可以从任何地方访问它，而无需将你的 Home Assistant 暴露在互联网上。
 
 1. 在自动化中，选择触发器上的 **Webhook 设置** {% icon "mdi:cog" %}，并关闭 **仅可从本地网络访问**。然后选择 **保存**。
    - 通过 Home Assistant Link 的请求不算作本地请求，因此 webhook 必须接受来自本地网络之外的请求。仅接受本地请求的 webhook 不会出现在 Home Assistant Link webhook 列表中。
@@ -68,7 +68,7 @@ curl -X POST -H "Content-Type: application/json" -d '{ "key": "value" }' \
 
 如果你已使用 SSL/TLS 保护了 Home Assistant，请使用 HTTPS 地址。
 
-自动化可以在模板中使用请求的数据。表单数据位于 `trigger.data` 中，JSON 数据位于 `trigger.json` 中，URL 查询参数位于 `trigger.query` 中。有关所有属性，请参阅 [Webhook 触发器](/docs/automation/trigger-data/#webhook-triggers)。
+自动化可以在模板中使用请求的数据。表单数据位于 `trigger.data` 中，JSON 数据位于 `trigger.json` 中，URL 查询参数位于 `trigger.query` 中。有关所有属性，请参阅 [Webhook 触发器](/home-assistant/docs/automation/trigger-data/#webhook-triggers)。
 
 {% include triggers/yaml_header.md %}
 
@@ -90,7 +90,7 @@ trigger:
   required: true
   type: string
 webhook_id:
-  description: webhook 的 ID。webhook 的地址是 `/api/webhook/` 加上此 ID。你也可以使用[模板](/docs/templating/)。
+  description: webhook 的 ID。webhook 的地址是 `/api/webhook/` 加上此 ID。你也可以使用[模板](/home-assistant/docs/templating/)。
   required: true
   type: [string, template]
 allowed_methods:

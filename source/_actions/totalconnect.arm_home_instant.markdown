@@ -47,7 +47,7 @@ action: |
 ## 注意事项
 
 - 在零进入延迟下，没有撤防的宽限期。布防状态下，如果进入或外出区域被打开，警报会立即触发。
-- 如需正常的进入延迟，请改用 [Arm alarm home](/actions/alarm_control_panel.alarm_arm_home/)。
+- 如需正常的进入延迟，请改用 [Arm alarm home](/home-assistant/actions/alarm_control_panel.alarm_arm_home/)。
 
 {% include actions/try_it.md %}
 

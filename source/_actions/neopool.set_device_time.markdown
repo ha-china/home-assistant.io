@@ -55,7 +55,7 @@ device_id:
 ## 了解更多
 
 - 每次写入都会损耗控制器的内存，其写入次数是有限的。仅在时钟确实出现偏差时才设置时间，而不要按固定计划执行。
-- 要决定何时校正时钟，请使用 [获取设备时间](/actions/neopool.get_device_time/) 动作先读取偏差，只有当偏差超过您选择的阈值时才设置时间。
+- 要决定何时校正时钟，请使用 [获取设备时间](/home-assistant/actions/neopool.get_device_time/) 动作先读取偏差，只有当偏差超过您选择的阈值时才设置时间。
 
 {% include actions/try_it.md %}
 

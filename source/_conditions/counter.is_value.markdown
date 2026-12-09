@@ -125,7 +125,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 计数器必须在所选阈值内保持多长时间，条件才会通过。接受类似 `00:05:00` 的持续时间字符串，表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+  description: 计数器必须在所选阈值内保持多长时间，条件才会通过。接受类似 `00:05:00` 的持续时间字符串，表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

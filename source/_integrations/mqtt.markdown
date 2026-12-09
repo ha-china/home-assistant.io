@@ -15,38 +15,38 @@ MQTT 设备和实体可以通过 [MQTT 发现](#mqtt-discovery) 设置，或通�
 
 | 平台 | [YAML](#manual-configured-mqtt-items) | [发现](#mqtt-discovery) | [子条目](#adding-an-mqtt-device-via-a-subentry) |
 | :--- | :---: | :---: | :---: |
-| [警报控制面板](/integrations/alarm_control_panel.mqtt/) | ✅ | ✅ | ✅ |
-| [二进制传感器](/integrations/binary_sensor.mqtt/) | ✅ | ✅ | ✅ |
-| [按钮](/integrations/button.mqtt/) | ✅ | ✅ | ✅ |
-| [摄像头](/integrations/camera.mqtt/) | ✅ | ✅ | ❌ |
-| [温控（HVAC）](/integrations/climate.mqtt/) | ✅ | ✅ | ✅ |
-| [卷帘](/integrations/cover.mqtt/) | ✅ | ✅ | ✅ |
-| [日期](/integrations/date.mqtt/) | ✅ | ✅ | ✅ |
-| [日期/时间](/integrations/datetime.mqtt/) | ✅ | ✅ | ✅ |
-| [设备追踪器](/integrations/device_tracker.mqtt/) | ✅ | ✅ | ❌ |
-| [设备触发器](/integrations/device_trigger.mqtt/) | ❌ | ✅ | ❌ |
-| [事件](/integrations/event.mqtt/) | ✅ | ✅ | ❌ |
-| [风扇](/integrations/fan.mqtt/) | ✅ | ✅ | ✅ |
-| [加湿器](/integrations/humidifier.mqtt/) | ✅ | ✅ | ❌ |
-| [图像](/integrations/image.mqtt/) | ✅ | ✅ | ✅ |
-| [红外](/integrations/infrared.mqtt/) | ✅ | ✅ | ❌ |
-| [割草机](/integrations/lawn_mower.mqtt/) | ✅ | ✅ | ❌ |
-| [灯](/integrations/light.mqtt/) | ✅ | ✅ | ✅ |
-| [锁](/integrations/lock.mqtt/) | ✅ | ✅ | ✅ |
-| [通知](/integrations/notify.mqtt/) | ✅ | ✅ | ✅ |
-| [数字](/integrations/number.mqtt/) | ✅ | ✅ | ✅ |
-| [场景](/integrations/scene.mqtt/) | ✅ | ✅ | ❌ |
-| [选择](/integrations/select.mqtt/) | ✅ | ✅ | ✅ |
-| [传感器](/integrations/sensor.mqtt/) | ✅ | ✅ | ✅ |
-| [警报器](/integrations/siren.mqtt/) | ✅ | ✅ | ✅ |
-| [开关](/integrations/switch.mqtt/) | ✅ | ✅ | ✅ |
-| [标签扫描器](/integrations/tag.mqtt/) | ❌ | ✅ | ❌ |
-| [文本](/integrations/text.mqtt/) | ✅ | ✅ | ✅ |
-| [时间](/integrations/time.mqtt/) | ✅ | ✅ | ✅ |
-| [更新](/integrations/update.mqtt/) | ✅ | ✅ | ❌ |
-| [吸尘器](/integrations/vacuum.mqtt/) | ✅ | ✅ | ❌ |
-| [阀门](/integrations/valve.mqtt/) | ✅ | ✅ | ✅ |
-| [热水器](/integrations/water_heater.mqtt/) | ✅ | ✅ | ✅ |
+| [警报控制面板](/home-assistant/integrations/alarm_control_panel.mqtt/) | ✅ | ✅ | ✅ |
+| [二进制传感器](/home-assistant/integrations/binary_sensor.mqtt/) | ✅ | ✅ | ✅ |
+| [按钮](/home-assistant/integrations/button.mqtt/) | ✅ | ✅ | ✅ |
+| [摄像头](/home-assistant/integrations/camera.mqtt/) | ✅ | ✅ | ❌ |
+| [温控（HVAC）](/home-assistant/integrations/climate.mqtt/) | ✅ | ✅ | ✅ |
+| [卷帘](/home-assistant/integrations/cover.mqtt/) | ✅ | ✅ | ✅ |
+| [日期](/home-assistant/integrations/date.mqtt/) | ✅ | ✅ | ✅ |
+| [日期/时间](/home-assistant/integrations/datetime.mqtt/) | ✅ | ✅ | ✅ |
+| [设备追踪器](/home-assistant/integrations/device_tracker.mqtt/) | ✅ | ✅ | ❌ |
+| [设备触发器](/home-assistant/integrations/device_trigger.mqtt/) | ❌ | ✅ | ❌ |
+| [事件](/home-assistant/integrations/event.mqtt/) | ✅ | ✅ | ❌ |
+| [风扇](/home-assistant/integrations/fan.mqtt/) | ✅ | ✅ | ✅ |
+| [加湿器](/home-assistant/integrations/humidifier.mqtt/) | ✅ | ✅ | ❌ |
+| [图像](/home-assistant/integrations/image.mqtt/) | ✅ | ✅ | ✅ |
+| [红外](/home-assistant/integrations/infrared.mqtt/) | ✅ | ✅ | ❌ |
+| [割草机](/home-assistant/integrations/lawn_mower.mqtt/) | ✅ | ✅ | ❌ |
+| [灯](/home-assistant/integrations/light.mqtt/) | ✅ | ✅ | ✅ |
+| [锁](/home-assistant/integrations/lock.mqtt/) | ✅ | ✅ | ✅ |
+| [通知](/home-assistant/integrations/notify.mqtt/) | ✅ | ✅ | ✅ |
+| [数字](/home-assistant/integrations/number.mqtt/) | ✅ | ✅ | ✅ |
+| [场景](/home-assistant/integrations/scene.mqtt/) | ✅ | ✅ | ❌ |
+| [选择](/home-assistant/integrations/select.mqtt/) | ✅ | ✅ | ✅ |
+| [传感器](/home-assistant/integrations/sensor.mqtt/) | ✅ | ✅ | ✅ |
+| [警报器](/home-assistant/integrations/siren.mqtt/) | ✅ | ✅ | ✅ |
+| [开关](/home-assistant/integrations/switch.mqtt/) | ✅ | ✅ | ✅ |
+| [标签扫描器](/home-assistant/integrations/tag.mqtt/) | ❌ | ✅ | ❌ |
+| [文本](/home-assistant/integrations/text.mqtt/) | ✅ | ✅ | ✅ |
+| [时间](/home-assistant/integrations/time.mqtt/) | ✅ | ✅ | ✅ |
+| [更新](/home-assistant/integrations/update.mqtt/) | ✅ | ✅ | ❌ |
+| [吸尘器](/home-assistant/integrations/vacuum.mqtt/) | ✅ | ✅ | ❌ |
+| [阀门](/home-assistant/integrations/valve.mqtt/) | ✅ | ✅ | ✅ |
+| [热水器](/home-assistant/integrations/water_heater.mqtt/) | ✅ | ✅ | ✅ |
 
 <a name="adding-an-mqtt-device-via-a-subentry"></a>要通过子条目添加 MQTT 设备，请按照以下步骤操作：
 
@@ -91,7 +91,7 @@ MQTT 代理设置在首次设置 MQTT 集成时进行配置，之后如有需要
 MQTT 子条目也可以重新配置。可以添加更多实体，或从子条目中移除实体。每个 MQTT 子条目包含一个 MQTT 设备。MQTT 设备必须至少有一个实体。
 
 {% important %}
-如果你遇到类似 `Failed to connect due to exception: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed` 的错误消息，请检查折叠部分 `Other settings`，并将 [代理证书验证](/integrations/mqtt/#broker-certificate-validation) 设置为 `Auto`。
+如果你遇到类似 `Failed to connect due to exception: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed` 的错误消息，请检查折叠部分 `Other settings`，并将 [代理证书验证](/home-assistant/integrations/mqtt/#broker-certificate-validation) 设置为 `Auto`。
 {% endimportant %}
 
 ### 其他代理配置设置
@@ -133,7 +133,7 @@ Home Assistant 要求你的代理支持 MQTT 协议版本 `5`。大多数 MQTT �
 
 #### 客户端证书过期
 
-Home Assistant 会在设置 MQTT 时以及之后每天检查已加载的客户端证书的过期时间。如果客户端证书将在 30 天内过期，或者对于有效期较短的证书，在其有效期的最后三分之一内过期，则会创建一个[修复问题](/integrations/repairs/)：
+Home Assistant 会在设置 MQTT 时以及之后每天检查已加载的客户端证书的过期时间。如果客户端证书将在 30 天内过期，或者对于有效期较短的证书，在其有效期的最后三分之一内过期，则会创建一个[修复问题](/home-assistant/integrations/repairs/)：
 
 - 如果客户端证书是上传的，请通过重新配置 MQTT 代理设置来上传续期后的客户端证书和私钥。
 - 如果客户端证书是从文件加载的，并且续期后的证书已安装在该文件中，修复方案会提供重新加载 MQTT 的选项，以便使用续期后的证书。
@@ -611,21 +611,21 @@ group:
 
 ## MQTT 发现
 
-MQTT 设备的发现功能使您只需在 Home Assistant 端进行最少的配置即可使用 MQTT 设备。配置在设备本身以及设备使用的主题上完成。类似于 [HTTP 二进制传感器](/integrations/http/#binary-sensor) 和 [HTTP 传感器](/integrations/http/#sensor)。为防止设备重新连接时出现多个相同的条目，需要一个唯一标识符。设备端需要两个部分：配置主题和设备配置（作为有效载荷）。
+MQTT 设备的发现功能使您只需在 Home Assistant 端进行最少的配置即可使用 MQTT 设备。配置在设备本身以及设备使用的主题上完成。类似于 [HTTP 二进制传感器](/home-assistant/integrations/http/#binary-sensor) 和 [HTTP 传感器](/home-assistant/integrations/http/#sensor)。为防止设备重新连接时出现多个相同的条目，需要一个唯一标识符。设备端需要两个部分：配置主题和设备配置（作为有效载荷）。
 
 MQTT 发现默认启用，执行发现的订阅默认在服务质量（QoS）级别 0 上进行。发现主题的默认前缀为 `homeassistant`。
 要禁用发现，或更改发现的 QoS 或前缀，请参阅 [MQTT 选项部分](#configure-mqtt-options)。
 
 {% note %}
-支持 MQTT 发现的 MQTT 组件的文档[可在此处找到](/integrations/mqtt/#configuration-via-mqtt-discovery)。
+支持 MQTT 发现的 MQTT 组件的文档[可在此处找到](/home-assistant/integrations/mqtt/#configuration-via-mqtt-discovery)。
 {% endnote %}
 
 ### 发现消息
 
 MQTT 发现支持两种类型的发现消息：
 
-- [设备发现](/integrations/mqtt/#device-discovery-payload)，允许您在单条发现消息中包含多个组件
-- [单组件发现](/integrations/mqtt/#single-component-discovery-payload)，即为每个组件发布单独的发现消息
+- [设备发现](/home-assistant/integrations/mqtt/#device-discovery-payload)，允许您在单条发现消息中包含多个组件
+- [单组件发现](/home-assistant/integrations/mqtt/#single-component-discovery-payload)，即为每个组件发布单独的发现消息
 
 如果您使用的设备包含多个组件，建议使用 MQTT 设备发现。它可以减少发送的消息数量，并且只需发送一次设备信息。
 
@@ -652,7 +652,7 @@ MQTT 发现支持两种类型的发现消息：
 设备可以发送一个发现有效载荷来公开设备的所有组件。
 发现主题中的 `<component>` 部分必须设置为 `device`。
 
-作为替代方案，设备也可以[为每个要设置的组件发送单独的发现有效载荷](/integrations/mqtt/#single-component-discovery-payload)。
+作为替代方案，设备也可以[为每个要设置的组件发送单独的发现有效载荷](/home-assistant/integrations/mqtt/#single-component-discovery-payload)。
 
 JSON 消息根级别的共享选项必须包括：
 
@@ -665,8 +665,8 @@ JSON 消息根级别的共享选项必须包括：
 
 支持的共享选项包括：
 
-- `availability` [选项](/integrations/mqtt/#using-availability-topics)。
-- `origin`（必需）[选项](/integrations/mqtt/#adding-information-about-the-origin-of-a-discovery-message)
+- `availability` [选项](/home-assistant/integrations/mqtt/#using-availability-topics)。
+- `origin`（必需）[选项](/home-assistant/integrations/mqtt/#adding-information-about-the-origin-of-a-discovery-message)
 - `command_topic`
 - `state_topic`
 - `qos`
@@ -712,7 +712,7 @@ JSON 消息根级别的共享选项必须包括：
 ```
 
 {% note %}
-要了解每个缩写的含义，请参阅 [MQTT 发现消息中支持的缩写列表](/integrations/mqtt/#supported-abbreviations-in-mqtt-discovery-messages)。
+要了解每个缩写的含义，请参阅 [MQTT 发现消息中支持的缩写列表](/home-assistant/integrations/mqtt/#supported-abbreviations-in-mqtt-discovery-messages)。
 {% endnote %}
 
 `components`（`cmps`）键下的组件 ID（包括子设备的组件 ID）用作发现标识的一部分，并且在有效载荷内必须唯一。每个添加的组件配置都需要一个 `platform`（`p`）配置选项来标识组件平台。基于实体的组件还需要一个 `unique_id`。
@@ -939,7 +939,7 @@ JSON 消息根级别的共享选项必须包括：
 
 使用单组件发现消息时，发现主题中的 `<component>` 部分必须是受支持的 MQTT 平台之一。
 
-有效载荷中的选项仅用于设置一个特定的组件。如果设备包含多个组件，建议改用[设备发现](/integrations/mqtt/#device-discovery-payload)。
+有效载荷中的选项仅用于设置一个特定的组件。如果设备包含多个组件，建议改用[设备发现](/home-assistant/integrations/mqtt/#device-discovery-payload)。
 
 MQTT 实体可以共享设备配置，这意味着一个实体可以包含完整的设备配置，而其他实体只需设置共享的 `identifiers` 或 `connections` 即可链接到该设备。建议还包含设备 `name`。请参阅 [MQTT 设备配置](#device-configuration-with-single-component-discovery)。
 
@@ -972,7 +972,7 @@ MQTT 实体可以共享设备配置，这意味着一个实体可以包含完整
 
 要移除组件，请向发现主题发布一个空字符串。这将移除该组件并清除已发布的发现有效载荷。如果没有其他引用，它还将移除设备条目。
 
-更多示例请[参见](/integrations/mqtt/#discovery-examples-with-component-discovery)。
+更多示例请[参见](/home-assistant/integrations/mqtt/#discovery-examples-with-component-discovery)。
 
 #### 发现有效载荷
 
@@ -1314,7 +1314,7 @@ support_url:
 
 #### 使用 Birth 和 Will 消息来触发发现
 
-当 **MQTT** 集成启动时，默认会在 `homeassistant/status` 发布一条 birth 消息。连接到共享 `mqtt` 代理的设备或服务可以订阅此主题，并使用 `online` 消息来触发发现消息。另请参阅 [birth 和 last will 消息](/integrations/mqtt/#birth-and-last-will-messages) 部分。在配置发布之后，状态主题将需要更新，因此需要重新发布。
+当 **MQTT** 集成启动时，默认会在 `homeassistant/status` 发布一条 birth 消息。连接到共享 `mqtt` 代理的设备或服务可以订阅此主题，并使用 `online` 消息来触发发现消息。另请参阅 [birth 和 last will 消息](/home-assistant/integrations/mqtt/#birth-and-last-will-messages) 部分。在配置发布之后，状态主题将需要更新，因此需要重新发布。
 
 #### 使用保留的配置消息
 
@@ -1363,7 +1363,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_topic:
@@ -1376,7 +1376,7 @@ availability_mode:
    type: string
    default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 payload_available:
@@ -1397,7 +1397,7 @@ payload_not_available:
 
 #### 运动检测（二进制传感器）
 
-一个可以用[二进制传感器](/integrations/binary_sensor.mqtt/)表示的花园运动检测设备，会将其配置作为 JSON 负载发送到配置主题。在向 `config` 发送第一条消息之后，发送到状态主题的 MQTT 消息将更新 Home Assistant 中的状态。
+一个可以用[二进制传感器](/home-assistant/integrations/binary_sensor.mqtt/)表示的花园运动检测设备，会将其配置作为 JSON 负载发送到配置主题。在向 `config` 发送第一条消息之后，发送到状态主题的 MQTT 消息将更新 Home Assistant 中的状态。
 
 - 配置主题：`homeassistant/binary_sensor/garden/config`
 - 状态主题：`homeassistant/binary_sensor/garden/state`
@@ -1459,7 +1459,7 @@ mosquitto_pub -h 127.0.0.1 -p 1883 -t "homeassistant/binary_sensor/garden/state"
 mosquitto_pub -h 127.0.0.1 -p 1883 -t "homeassistant/binary_sensor/garden/config" -m ''
 ```
 
-For more details, refer to the [MQTT testing section](/integrations/mqtt/#testing-your-setup).
+For more details, refer to the [MQTT testing section](/home-assistant/integrations/mqtt/#testing-your-setup).
 
 #### Sensors
 
@@ -1527,7 +1527,7 @@ A common state payload that can be parsed with the `value_template` in the senso
 
 #### Entities with command topics
 
-Setting up a light or switch is similar but requires a `command_topic` as mentioned in the [MQTT switch documentation](/integrations/switch.mqtt/).
+Setting up a light or switch is similar but requires a `command_topic` as mentioned in the [MQTT switch documentation](/home-assistant/integrations/switch.mqtt/).
 
 - Configuration topic: `homeassistant/switch/irrigation/config`
 - State topic: `homeassistant/switch/irrigation/state`
@@ -1581,12 +1581,12 @@ Setting up a switch using topic prefix and abbreviated configuration variable na
 ```
 
 {% note %}
-To see what each abbreviation stands for, refer to the [list of supported abbreviations in MQTT discovery messages](/integrations/mqtt/#supported-abbreviations-in-mqtt-discovery-messages).
+To see what each abbreviation stands for, refer to the [list of supported abbreviations in MQTT discovery messages](/home-assistant/integrations/mqtt/#supported-abbreviations-in-mqtt-discovery-messages).
 {% endnote %}
 
 #### Another example using abbreviations topic name and base topic
 
-Setting up a [light that takes JSON payloads](/integrations/light.mqtt/#json-schema), with abbreviated configuration variable names:
+Setting up a [light that takes JSON payloads](/home-assistant/integrations/light.mqtt/#json-schema), with abbreviated configuration variable names:
 
 - Configuration topic: `homeassistant/light/kitchen/config`
 - Command topic: `homeassistant/light/kitchen/set`
@@ -1685,7 +1685,7 @@ Compatibility and features will vary, and not all devices may work.
 
 Support to allow [adding manual items as a subentry via a config flow](#configuration), is work in progress. Not all entity platforms are supported yet.
 
-For most integrations, it is also possible to manually set up MQTT items in {% term "`configuration.yaml`" %}. Read more [about configuration in YAML](/docs/configuration/yaml).
+For most integrations, it is also possible to manually set up MQTT items in {% term "`configuration.yaml`" %}. Read more [about configuration in YAML](/home-assistant/docs/configuration/yaml).
 
 MQTT supports two styles for configuring items in YAML. All configuration items are placed directly under the `mqtt` integration key. Note that you cannot mix these styles. Use the *YAML configuration listed per item* style when in doubt.
 
@@ -1716,10 +1716,10 @@ mqtt:
       ...
 ```
 
-If you have many manually configured items, you might want to consider [splitting up the configuration](/docs/configuration/splitting_configuration/).
+If you have many manually configured items, you might want to consider [splitting up the configuration](/home-assistant/docs/configuration/splitting_configuration/).
 
 {% note %}
-Documentation on the MQTT components that support YAML [can be found here](/integrations/mqtt/#configuration-via-yaml).
+Documentation on the MQTT components that support YAML [can be found here](/home-assistant/integrations/mqtt/#configuration-via-yaml).
 {% endnote %}
 
 ## Entity state updates
@@ -1738,7 +1738,7 @@ MQTT devices often continuously generate numerous state updates. MQTT does not u
 
 ## Using Templates
 
-The MQTT integration supports templating. Read more [about using templates with the MQTT integration](/docs/templating/where-to-use/#mqtt).
+The MQTT integration supports templating. Read more [about using templates with the MQTT integration](/home-assistant/docs/templating/where-to-use/#mqtt).
 
 ### Examples
 
@@ -1756,7 +1756,7 @@ $ curl -X POST \
 
 #### Automations
 
-Use as [`script`](/integrations/script/) in automations.
+Use as [`script`](/home-assistant/integrations/script/) in automations.
 
 ```yaml
 automation:
@@ -1785,7 +1785,7 @@ script:
 
 ## Logging
 
-The [logger](/integrations/logger/) integration allows the logging of received MQTT messages.
+The [logger](/home-assistant/integrations/logger/) integration allows the logging of received MQTT messages.
 
 ```yaml
 # Example configuration.yaml entry

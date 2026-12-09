@@ -40,7 +40,7 @@ action: |
 
 - 重新加载会停止您所修改的自动化的动作。未修改的自动化会继续运行。
 - 从配置中移除的自动化会消失，新添加的自动化会出现。
-- 要一步重新加载所有支持此功能的配置，请使用 [重新加载全部](/actions/homeassistant.reload_all/)。
+- 要一步重新加载所有支持此功能的配置，请使用 [重新加载全部](/home-assistant/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

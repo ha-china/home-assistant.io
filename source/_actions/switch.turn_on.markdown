@@ -49,7 +49,7 @@ action: |
 
 ## 了解更多
 
-- 开关只有开和关两种状态。如果您想控制亮度或颜色，请改用灯光实体和[打开灯](/actions/light.turn_on/)动作。
+- 开关只有开和关两种状态。如果您想控制亮度或颜色，请改用灯光实体和[打开灯](/home-assistant/actions/light.turn_on/)动作。
 - 某些设备会将其设置以开关的形式呈现。打开此类开关即可在设备上启用该设置。
 
 {% include actions/try_it.md %}

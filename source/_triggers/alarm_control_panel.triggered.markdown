@@ -57,7 +57,7 @@ behavior:
   default: each
 for:
   description: >
-    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,7 +71,7 @@ for:
 
 - 该触发器仅在警报面板从已知的有效状态发生转换时才会触发。如果警报面板从不可用(`unavailable`)或未知状态(`unknown`)恢复，触发器不会因该恢复而触发。
 - 为了最大程度的安全，请将**至少持续**时长保持为零，使自动化无延迟地触发。警报响起时，每一秒都至关重要。
-- 若要在警报触发事件后警报被撤防时做出响应，请使用[警报已撤防](/triggers/alarm_control_panel.disarmed/)。
+- 若要在警报触发事件后警报被撤防时做出响应，请使用[警报已撤防](/home-assistant/triggers/alarm_control_panel.disarmed/)。
 
 {% include triggers/try_it.md %}
 

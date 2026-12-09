@@ -6,7 +6,7 @@ ha_category: About Home Assistant
 
 可以。Home Assistant 运行在你家中的自有硬件上，因此即使互联网中断，它也能继续工作。
 
-使用本地协议与 Home Assistant 通信的设备，例如 [Zigbee](/integrations/zha/)、[Z-Wave](/integrations/zwave_js/)、[Matter](/integrations/matter/)、[Thread](/integrations/thread/) 和 [ESPHome](/integrations/esphome/)，完全不需要互联网连接。你的灯具、开关、传感器和{% term automations %}会像往常一样继续响应。
+使用本地协议与 Home Assistant 通信的设备，例如 [Zigbee](/home-assistant/integrations/zha/)、[Z-Wave](/home-assistant/integrations/zwave_js/)、[Matter](/home-assistant/integrations/matter/)、[Thread](/home-assistant/integrations/thread/) 和 [ESPHome](/home-assistant/integrations/esphome/)，完全不需要互联网连接。你的灯具、开关、传感器和{% term automations %}会像往常一样继续响应。
 
 仍有一些功能需要互联网，这取决于你的选择：
 
@@ -18,6 +18,6 @@ ha_category: About Home Assistant
 
 了解更多：
 
-- [Home Assistant 可靠吗？](/faq/is-it-reliable/)
-- [使用 Home Assistant 时，我的智能家居数据是私密的吗？](/faq/is-my-data-private/)
+- [Home Assistant 可靠吗？](/home-assistant/faq/is-it-reliable/)
+- [使用 Home Assistant 时，我的智能家居数据是私密的吗？](/home-assistant/faq/is-my-data-private/)
 - [Works with Home Assistant](https://works-with.home-assistant.io)

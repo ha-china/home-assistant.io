@@ -58,7 +58,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 传感器必须保持黑暗多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 传感器必须保持黑暗多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,8 +73,8 @@ for:
 - 目标必须是具有光照设备类别的二进制传感器。
 - 传感器关于"未检测到光照"的阈值是在设备本身上设置的。
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 对于数值照度读数（以勒克斯为单位），请改用 [Illuminance](/conditions/illuminance.is_value/)。
-- 要检查相反的状态，请使用 [Light level is detected](/conditions/illuminance.is_detected/)。
+- 对于数值照度读数（以勒克斯为单位），请改用 [Illuminance](/home-assistant/conditions/illuminance.is_value/)。
+- 要检查相反的状态，请使用 [Light level is detected](/home-assistant/conditions/illuminance.is_detected/)。
 
 {% include conditions/try_it.md %}
 

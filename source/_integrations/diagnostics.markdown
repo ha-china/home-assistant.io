@@ -38,11 +38,11 @@ related:
 下载的文件仅包含该设备特定的信息，这在报告设备相关问题时非常有用。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-02/diagnostics.png' alt='Screenshot showing the Download Diagnostics button on a Sonos device page'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-02/diagnostics.png' alt='Screenshot showing the Download Diagnostics button on a Sonos device page'>
 设备页面上 Download diagnostics 按钮的截图。
 </p>
 
 
 ## 相关内容
 
-有关在报告问题时收集故障排除信息的更多通用指导，请参阅[调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+有关在报告问题时收集故障排除信息的更多通用指导，请参阅[调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。

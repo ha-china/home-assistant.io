@@ -12,7 +12,7 @@ ha_domain: ekeybionyx
 - 需要在应用中把 ekey 设备设置为 **plus 模式**。
 - 需要在应用中启用 ekey bionyx 第三方 API。
 
-![启用 ekey bionyx 第三方 API](/images/integrations/ekeybionyx/activate_third_party_api.png)
+![启用 ekey bionyx 第三方 API](/home-assistant/images/integrations/ekeybionyx/activate_third_party_api.png)
 
 {% include integrations/config_flow.md %}
 

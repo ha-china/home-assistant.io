@@ -125,7 +125,7 @@ API key:
 
 ### 通知实体
 
-每个 LaMetric 设备都提供一个通知实体，您可以将其与 [`notify.send_message`](/actions/notify.send_message/) 操作一起使用。这是发送通知的推荐方式。
+每个 LaMetric 设备都提供一个通知实体，您可以将其与 [`notify.send_message`](/home-assistant/actions/notify.send_message/) 操作一起使用。这是发送通知的推荐方式。
 
 该实体以您的设备命名。例如，名为“My LaMetric”的设备提供实体 `notify.my_lametric`。
 
@@ -331,11 +331,11 @@ actions:
     - 选择 **Save**。
 4. 您将被引导至您的 [Notification Apps 列表](https://developer.lametric.com/applications/sources)。选择 **Home Assistant** 并复制您的 Client ID 和 Client Secret。
 
-然后，您可以将凭据添加到[应用程序凭据](/integrations/application_credentials/)并设置该集成。
+然后，您可以将凭据添加到[应用程序凭据](/home-assistant/integrations/application_credentials/)并设置该集成。
 
 {% details "I have manually disabled My Home Assistant" %}
 
-如果您的安装中没有 [My Home Assistant](/integrations/my)，您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 `<HOME_ASSISTANT_URL>` 必须与配置和身份验证过程中使用的相同。
 

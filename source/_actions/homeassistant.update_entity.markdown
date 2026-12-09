@@ -59,7 +59,7 @@ entity_id:
 此动作请求实体所属的集成立即更新它，因此当该实体支持按需更新时它就有效，这在轮询实体中很常见。某些集成同时支持推送更新和按需轮询。
 实体能否刷新取决于集成的实现，而不仅仅取决于它是否接收推送数据。
 
-要了解你的实体是轮询还是推送数据，请[查看实体如何获取其数据](/common-tasks/general/#checking-how-an-entity-gets-its-data)。
+要了解你的实体是轮询还是推送数据，请[查看实体如何获取其数据](/home-assistant/common-tasks/general/#checking-how-an-entity-gets-its-data)。
 
 如果你对不进行轮询的实体使用此动作，具体会发生什么取决于其集成的构建方式，可能是以下情况之一：
 
@@ -72,7 +72,7 @@ entity_id:
 
 - 此动作请求立即更新。实体的正常更新计划保持不变。
 - 仅对 Home Assistant {% term polling polls %} 的实体使用此动作。有关详细信息，请参阅[此动作对轮询实体和推送实体的工作方式](#how-this-action-works-for-polled-and-pushed-entities)。
-- 要按你自己的计划刷新轮询实体，请参阅[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
+- 要按你自己的计划刷新轮询实体，请参阅[定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。
 
 {% include actions/stuck.md %}
 

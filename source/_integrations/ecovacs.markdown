@@ -31,7 +31,7 @@ Ecovacs 集成为连接到你的 Ecovacs 账户的每个设备提供一个扫地
 - **二元传感器**：
   - `Mop attached`：如果安装了拖布则为开。注意：如果你在 Home Assistant 中没有看到 `Mop attached` 的状态变化，你可能需要唤醒机器人以推送状态变化。某些型号仅在扫地机器人的整体状态发生变化时才报告实体状态变化。例如，当整体状态从 `docked` 变为 `cleaning` 时。
 - **按钮**：
-  - `Reset lifespan`：对于每个受支持的部件，将创建一个用于重置寿命的按钮实体。所有均[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - `Reset lifespan`：对于每个受支持的部件，将创建一个用于重置寿命的按钮实体。所有均[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
   - `Relocate`：用于触发手动重定位的按钮实体。
   - `Station actions`：对于每个受支持的基站动作，将创建一个按钮实体：`Clean base`、`Dry mop`、`Empty dustbin` 和 `Wash mop`。
 - **事件**：
@@ -91,7 +91,7 @@ Ecovacs 集成为连接到你的 Ecovacs 账户的每个设备提供一个扫地
 
 你的 Deebot 扫地机器人上各部件剩余寿命将作为属性报告在扫地机器人实体上。该值将是表示剩余寿命百分比的整数。
 
-以下是使用[模板传感器](/integrations/template)将滤网寿命提取到其独立传感器的示例：
+以下是使用[模板传感器](/home-assistant/integrations/template)将滤网寿命提取到其独立传感器的示例：
 
 ```yaml
 # Example configuration.yaml entry
@@ -148,7 +148,7 @@ template:
 
 ## 故障排除
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即再次停止调试日志（_调试日志文件的下载将自动开始_）。此外，_如果仍然可行_，请同时下载[诊断](/integrations/diagnostics)数据。如果你已收集调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即再次停止调试日志（_调试日志文件的下载将自动开始_）。此外，_如果仍然可行_，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果你已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ### 你的设备不受支持？
 

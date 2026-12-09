@@ -27,7 +27,7 @@ related_conditions:
    1. 选择读数必须**高于**、**低于**、**在范围内**还是**在范围外**阈值。
    2. 选择**数字**或**实体**：
       - **数字**：直接输入固定百分比，例如输入 `20` 表示 20%。对于**在范围内**或**在范围外**，需要同时输入下限和上限。
-      - **实体**：使用传感器实体或[数字辅助元素](/integrations/input_number/)实体作为阈值：
+      - **实体**：使用传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体作为阈值：
         - 数字辅助元素：无需编辑自动化即可调整阈值。电池读数会与数字辅助元素的当前值进行比较。
         - 传感器：其当前读数会成为阈值，并随传感器变化自动更新。
         - 对于**在范围内**或**在范围外**，需要两个实体：一个用于下限，一个用于上限（例如两个独立的数字辅助元素）。
@@ -155,9 +155,9 @@ behavior:
 - 目标传感器必须具有电池设备类别。
 {% include conditions/unavailable_targets.md %}
 - 电池电量以 0 到 100 的百分比表示。
-- 此条件检查实体的当前电池读数。要对读数变化做出反应，请改用[电池电量已变化](/triggers/battery.level_changed/)或[电池电量越过阈值](/triggers/battery.level_crossed_threshold/)触发器。
+- 此条件检查实体的当前电池读数。要对读数变化做出反应，请改用[电池电量已变化](/home-assistant/triggers/battery.level_changed/)或[电池电量越过阈值](/home-assistant/triggers/battery.level_crossed_threshold/)触发器。
 - 当使用传感器作为动态阈值时，会在条件运行时读取其值。该阈值不会被持续跟踪；每次自动化触发时都会重新评估。
-- 要概览电池{% term entities %}的状态，请打开 [**维护**仪表盘](/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default)。此仪表盘可让你快速查看哪些电池需要更换。
+- 要概览电池{% term entities %}的状态，请打开 [**维护**仪表盘](/home-assistant/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default)。此仪表盘可让你快速查看哪些电池需要更换。
 
 {% include conditions/try_it.md %}
 

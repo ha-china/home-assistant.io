@@ -10,9 +10,9 @@ categories:
   - Announcements
 og_image: /images/blog/2026-11-naming-things-in-home-assistant/art.webp
 ---
-<img src="/images/blog/2026-11-naming-things-in-home-assistant/art.webp" alt="Naming things in Home Assistant, shaped by your feedback" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-11-naming-things-in-home-assistant/art.webp" alt="Naming things in Home Assistant, shaped by your feedback" style="border: 0;box-shadow: none;">
 
-就在 [2026.4 版本](/blog/2026/04/01/release-20264/)发布前夕，我们撤回了一项关于 Home Assistant 实体命名的改动。你们在 beta 版中测试过它，告诉我们不喜欢的地方，我们听取了意见。虽然多花了几个月，但我们相信现在它处于一个更好的状态。
+就在 [2026.4 版本](/home-assistant/blog/2026/04/01/release-20264/)发布前夕，我们撤回了一项关于 Home Assistant 实体命名的改动。你们在 beta 版中测试过它，告诉我们不喜欢的地方，我们听取了意见。虽然多花了几个月，但我们相信现在它处于一个更好的状态。
 
 我们已经填补了你们发现的空白，包括那些没有显示足够上下文的界面。我们还添加了子设备，让设备的每个部分——比如插线板上的插座——都拥有自己的名称和区域。
 
@@ -123,9 +123,9 @@ Home Assistant 会按需显示上下文：
 
 如果第二种情况看起来很奇怪，修复起来很快。把设备（在这个例子中是智能插座）重命名为"咖啡机"，并为该开关打开"设备的主实体"。然后它在所有地方都只会显示为"咖啡机"。如果你有时间，现在也是把区域名称从你的实体和设备名称中移除的好时机。Home Assistant 会在需要的地方显示正确的内容。
 
-对于你暴露给 [Assist](/voice_control/)、Alexa 或 Google Assistant 的实体，旧名称也会被添加为别名，因此语音命令将继续有效。
+对于你暴露给 [Assist](/home-assistant/voice_control/)、Alexa 或 Google Assistant 的实体，旧名称也会被添加为别名，因此语音命令将继续有效。
 
-我们的[命名文档](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements)更详细地解释了命名的工作方式，以及你可能想要重命名的内容。
+我们的[命名文档](/home-assistant/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements)更详细地解释了命名的工作方式，以及你可能想要重命名的内容。
 
 ### 一些自定义卡片可能显示不同的名称
 

@@ -58,7 +58,7 @@ behavior:
   default: any
 for:
   description: >
-    锁必须保持卡住多长时间条件才通过。接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    锁必须保持卡住多长时间条件才通过。接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -72,7 +72,7 @@ for:
 
 {% include conditions/unavailable_targets.md entities="locks" %}
 - 如果您想等待一个持续存在的问题而不是短暂的状态报告，请使用**至少持续**。
-- 若要检查正常的已上锁状态，请使用[锁已上锁](/conditions/lock.is_locked/)。
+- 若要检查正常的已上锁状态，请使用[锁已上锁](/home-assistant/conditions/lock.is_locked/)。
 
 {% include conditions/try_it.md %}
 

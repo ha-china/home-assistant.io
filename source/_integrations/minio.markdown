@@ -7,7 +7,7 @@ ha_domain: minio
 此{% term integration %}添加了与 [Minio](https://min.io) 的交互。
 它还支持监听存储桶（bucket）通知：[参见文档](https://docs.min.io/docs/minio-client-complete-guide.html#watch)
 
-要下载或上传文件，必须将文件夹添加到 [allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs)。
+要下载或上传文件，必须将文件夹添加到 [allowlist_external_dirs](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 
 ## 配置
 

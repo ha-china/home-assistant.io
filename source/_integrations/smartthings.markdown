@@ -426,11 +426,11 @@ SmartThings 热水器平台让您可以控制提供热水的热泵。设备必�
 如果启用了调试日志，集成会在日志中显示所有接收到的事件。日志会捕获该设备 5 秒内的事件，并返回一个包含设备状态和事件的 JSON 文件。
 调试日志有助于诊断状态更新，例如通过选择按钮然后物理打开设备。
 
-- 要启用调试日志，请按照[启用调试日志的步骤](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)操作。
+- 要启用调试日志，请按照[启用调试日志的步骤](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)操作。
 
 ### 查看设备诊断
 
-SmartThings 集成提供两个级别的诊断。要下载诊断信息，请按照[下载诊断信息的步骤](/docs/configuration/troubleshooting/#download-diagnostics)操作。
+SmartThings 集成提供两个级别的诊断。要下载诊断信息，请按照[下载诊断信息的步骤](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)操作。
 
 - **设备诊断**：包含单个设备的所有能力及其当前状态。这在排查特定设备问题时很有用——它准确显示设备向 SmartThings API 暴露了哪些能力、属性和属性值。
 - **配置条目诊断**：包含您 SmartThings 位置中所有能力和设备的信息，但不包含当前状态值。这有助于全面了解所有已连接设备的可用能力。

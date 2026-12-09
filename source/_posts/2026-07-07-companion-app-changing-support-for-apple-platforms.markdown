@@ -8,7 +8,7 @@ author: Bruno Pantaleão
 categories: Announcements
 og_image: /images/blog/2026-07-companion-app-changing-support-for-apple-platforms/art.webp
 ---
-<img src="/images/blog/2026-07-companion-app-changing-support-for-apple-platforms/art.webp" alt="Companion app: Changing support for Apple platforms" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-07-companion-app-changing-support-for-apple-platforms/art.webp" alt="Companion app: Changing support for Apple platforms" style="border: 0;box-shadow: none;">
 
 我们正在更新 <a href="https://apps.apple.com/us/app/home-assistant/id1099568401" target="_blank" rel="noopener noreferrer">Home Assistant Companion app</a> 所支持的 Apple 平台，并且由于透明是我们工作的核心，我们希望坦诚地说明即将发生的变化。
 

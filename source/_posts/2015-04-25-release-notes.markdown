@@ -13,16 +13,16 @@ categories:
 距离上次更新已经过去一个月，期间又发生了许多变化。以下是新增内容的简要概览。
 
 __折线图__
-[James](https://github.com/jamespcole) 升级了前端的 history，使其支持折线图。任何带有计量单位的实体都会显示折线图。折线图也会显示在实体的更多信息卡片中。[查看演示以了解实时示例。](/demo/)
+[James](https://github.com/jamespcole) 升级了前端的 history，使其支持折线图。任何带有计量单位的实体都会显示折线图。折线图也会显示在实体的更多信息卡片中。[查看演示以了解实时示例。](/home-assistant/demo/)
 
 <p class='img'>
-<img src='/images/screenshots/history-line-graphs.png'>
+<img src='/home-assistant/images/screenshots/history-line-graphs.png'>
 </p>
 
 __ISY994 集线器支持__
-<img src='/images/supported_brands/universal_devices.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Ryan](https://github.com/rmkraus) 贡献了对 Universal Devices 的 ISY994 集线器的集成支持。这使你可以集成你的 X10/Insteon 传感器、开关和灯光。
+<img src='/home-assistant/images/supported_brands/universal_devices.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Ryan](https://github.com/rmkraus) 贡献了对 Universal Devices 的 ISY994 集线器的集成支持。这使你可以集成你的 X10/Insteon 传感器、开关和灯光。
 
-他编写了一份详尽的上手指南，可在 [ISY994 组件页面](/integrations/isy994/) 找到。
+他编写了一份详尽的上手指南，可在 [ISY994 组件页面](/home-assistant/integrations/isy994/) 找到。
 
 ```yaml
 # Example configuration.yaml entry
@@ -30,7 +30,7 @@ isy994:
 ```
 
 __日志簿__
-我（Paulus）添加了一个日志簿组件。日志簿组件通过按时间顺序显示你家发生的所有变化，为你家的历史提供了另一种视角。[查看演示以了解实时示例。](/demo/)
+我（Paulus）添加了一个日志簿组件。日志簿组件通过按时间顺序显示你家发生的所有变化，为你家的历史提供了另一种视角。[查看演示以了解实时示例。](/home-assistant/demo/)
 <span class='clearfix'></span>
 
 ```yaml
@@ -41,7 +41,7 @@ logbook:
 <!--more-->
 
 __Transmission 支持__
-<img src='/images/supported_brands/transmission.png' style='border:none; box-shadow: none; float: right;' height='50' /> James 还贡献了将 Transmission 集成到 Home Assistant 的支持。
+<img src='/home-assistant/images/supported_brands/transmission.png' style='border:none; box-shadow: none; float: right;' height='50' /> James 还贡献了将 Transmission 集成到 Home Assistant 的支持。
 
 ```yaml
 # Example configuration.yaml entry

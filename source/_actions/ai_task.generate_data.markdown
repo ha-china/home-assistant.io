@@ -86,7 +86,7 @@ structure:
 attachments:
   description: >
     用于多模态 AI 分析的要附加的文件列表。每个附加项都是
-    [媒体选择器](/docs/blueprint/selectors/#media-selector)的输出。
+    [媒体选择器](/home-assistant/docs/blueprint/selectors/#media-selector)的输出。
   required: false
   type: list
 {% endoptions_yaml %}

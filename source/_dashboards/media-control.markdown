@@ -12,10 +12,10 @@ related:
     title: 实体和卡片命名
 ---
 
-媒体控制卡片用于在界面上显示[媒体播放器](/integrations/#media-player)实体，并提供易于使用的控制功能。
+媒体控制卡片用于在界面上显示[媒体播放器](/home-assistant/integrations/#media-player)实体，并提供易于使用的控制功能。
 
 <p class='img'>
-<img src='/images/dashboards/mediaplayer.png' alt='媒体播放器控制卡片的截图'>
+<img src='/home-assistant/images/dashboards/mediaplayer.png' alt='媒体播放器控制卡片的截图'>
 媒体控制卡片的截图。
 </p>
 
@@ -36,12 +36,12 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
   default: 实体名称
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 {% endconfiguration %}
 

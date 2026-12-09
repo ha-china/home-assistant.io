@@ -277,7 +277,7 @@ LG ThinQ 集成提供的所有实体平台列表：
 
 ### 通知、错误事件
 
-> - 指南：[基于事件进行自动化](/integrations/event/#automating-on-a-button-press)
+> - 指南：[基于事件进行自动化](/home-assistant/integrations/event/#automating-on-a-button-press)
 > - 重要：指南中的第 3、4 步
 > - 您可以在第 4 步中选择要作为触发器的状态变化
 
@@ -318,7 +318,7 @@ actions:
 
 ## 调试 / 问题报告
 LG ThinQ 集成可以通过启用日志配置来显示更多信息。
-1. [启用调试日志](/docs/configuration/troubleshooting/#enabling-debug-logging)。
+1. [启用调试日志](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)。
    - 如果将**启用**更改为**禁用**，日志将保存到下载文件夹中。
 2. 报告问题时：
    - 提供设备配置的截图（包括设备名称、类型和实体）。

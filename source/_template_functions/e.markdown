@@ -16,7 +16,7 @@ related_functions:
 
 `e` 模板常量提供数学常数 e（欧拉数），约等于 2.71828。它是自然对数的底数，在数学和科学中随处可见。
 
-它可用作 {% term templates %} 中自然对数和指数运算的底数。例如，你可以将它与 [`log`](/template-functions/log/) 函数一起用于自然对数计算，或用于应用于 {% term sensor %} 数据的指数增长和衰减公式中。
+它可用作 {% term templates %} 中自然对数和指数运算的底数。例如，你可以将它与 [`log`](/home-assistant/template-functions/log/) 函数一起用于自然对数计算，或用于应用于 {% term sensor %} 数据的指数增长和衰减公式中。
 
 {% include template_functions/usage.md %}
 

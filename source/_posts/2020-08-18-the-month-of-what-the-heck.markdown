@@ -8,7 +8,7 @@ author_twitter: frenck
 categories: Announcements
 og_image: /images/blog/2020-08-18-the-month-of-what-the-heck/social.png
 ---
-<a href='https://community.home-assistant.io/c/what-the-heck/52'><img src='/images/blog/2020-08-18-the-month-of-what-the-heck/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='https://community.home-assistant.io/c/what-the-heck/52'><img src='/home-assistant/images/blog/2020-08-18-the-month-of-what-the-heck/social.png' style='border: 0;box-shadow: none;'></a>
 
 欢迎来到"什么鬼？！"之月
 
@@ -43,7 +43,7 @@ Frenck 最近在 Twitter 上为 Home Assistant 尝试了类似的事情，他问
 **[来论坛加入我们吧！][forum]**
 
 <p class='img'>
-<img src='/images/blog/2020-08-18-the-month-of-what-the-heck/jackie-chan-what-the-heck.jpg' alt='Image of a person expressing a what the heck moment'></a>
+<img src='/home-assistant/images/blog/2020-08-18-the-month-of-what-the-heck/jackie-chan-what-the-heck.jpg' alt='Image of a person expressing a what the heck moment'></a>
 那么，Home Assistant 什么时候会让你产生这种"什么鬼？！"的时刻呢？
 </p>
 

@@ -5,7 +5,7 @@ domain: foreca
 description: "从 Foreca 获取未来一小时每分钟的降水率。"
 ---
 
-使用此动作获取未来一小时的逐分钟降水预报，例如在雨到来之前关闭天窗或推迟给花园浇水。它以[响应数据](/docs/automation/action/#action-response-data)的形式返回未来 60 分钟每分钟的预报降水率。
+使用此动作获取未来一小时的逐分钟降水预报，例如在雨到来之前关闭天窗或推迟给花园浇水。它以[响应数据](/home-assistant/docs/automation/action/#action-response-data)的形式返回未来 60 分钟每分钟的预报降水率。
 
 {% include actions/ui_header.md %}
 

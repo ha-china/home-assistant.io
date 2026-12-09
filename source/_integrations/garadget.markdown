@@ -64,7 +64,7 @@ covers:
 ## 示例
 
 <p class='img'>
-  <img src='/images/integrations/garadget/cover_garadget_details.png' />
+  <img src='/home-assistant/images/integrations/garadget/cover_garadget_details.png' />
 </p>
 
 ```yaml

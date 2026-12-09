@@ -13,9 +13,9 @@ related_functions:
   - combine
 ---
 
-`from_json` 过滤器接收一个 JSON 格式的字符串，并将其解析为 Python 对象（字典、列表、字符串、数字或布尔值）。它与 [`to_json`](/template-functions/to_json/) 相反，后者是将对象转换为 JSON 字符串。
+`from_json` 过滤器接收一个 JSON 格式的字符串，并将其解析为 Python 对象（字典、列表、字符串、数字或布尔值）。它与 [`to_json`](/home-assistant/template-functions/to_json/) 相反，后者是将对象转换为 JSON 字符串。
 
-在处理从外部服务接收的数据时，这至关重要。许多集成将 JSON 数据以字符串形式存储在{% term entity %}状态或属性中。例如，MQTT 消息、REST 传感器响应和 webhook 负载通常以 JSON 字符串的形式到达，你需要先解析它们才能访问其中的各个值。解析后，你可以使用标准的字典和列表操作来提取所需的数据。可选的 [`default`](/template-functions/default/) 参数让你可以在 JSON 无效时提供一个回退值，从而避免{% term templates %}中出现错误。
+在处理从外部服务接收的数据时，这至关重要。许多集成将 JSON 数据以字符串形式存储在{% term entity %}状态或属性中。例如，MQTT 消息、REST 传感器响应和 webhook 负载通常以 JSON 字符串的形式到达，你需要先解析它们才能访问其中的各个值。解析后，你可以使用标准的字典和列表操作来提取所需的数据。可选的 [`default`](/home-assistant/template-functions/default/) 参数让你可以在 JSON 无效时提供一个回退值，从而避免{% term templates %}中出现错误。
 
 {% include template_functions/usage.md %}
 

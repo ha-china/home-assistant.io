@@ -11,7 +11,7 @@ related_actions:
 
 使用此动作来启动脚本。脚本会运行为其定义的一系列动作。
 
-启动脚本的一方不会等待脚本运行完成。脚本在后台启动，启动它的自动化或脚本会立即继续执行。如果您想等待脚本运行完成，请改为直接以 `script.your_script_name` 的形式调用脚本。完整对比请参阅[等待脚本完成](/docs/script/#waiting-for-a-script-to-complete)。
+启动脚本的一方不会等待脚本运行完成。脚本在后台启动，启动它的自动化或脚本会立即继续执行。如果您想等待脚本运行完成，请改为直接以 `script.your_script_name` 的形式调用脚本。完整对比请参阅[等待脚本完成](/home-assistant/docs/script/#waiting-for-a-script-to-complete)。
 
 {% include actions/ui_header.md %}
 
@@ -27,7 +27,7 @@ related_actions:
 
 ### UI 中的选项
 
-此动作除了目标之外没有其他附加选项。若要从 UI 向脚本传递值，请改为将脚本本身添加为动作。其[字段](/docs/script/#fields)随后会显示为输入项。在 YAML 中，您可以使用 `variables` 传递值，如下所示。
+此动作除了目标之外没有其他附加选项。若要从 UI 向脚本传递值，请改为将脚本本身添加为动作。其[字段](/home-assistant/docs/script/#fields)随后会显示为输入项。在 YAML 中，您可以使用 `variables` 传递值，如下所示。
 
 {% include actions/yaml_header.md %}
 
@@ -68,7 +68,7 @@ variables:
 
 ## 了解更多
 
-- 如果脚本已经在运行，接下来会发生什么取决于其[脚本模式](/docs/script/#script-modes)。例如，处于单一（single）模式的脚本会记录警告，并且不会启动第二次运行。
+- 如果脚本已经在运行，接下来会发生什么取决于其[脚本模式](/home-assistant/docs/script/#script-modes)。例如，处于单一（single）模式的脚本会记录警告，并且不会启动第二次运行。
 - 脚本中的错误不会阻止启动它的自动化或脚本，因为两者是分开运行的。
 - 如果您同时指定多个脚本，它们会依次启动。启动顺序是 Home Assistant 加载它们的顺序，而不是您列出的顺序。如果顺序很重要，请为每个脚本使用单独的**打开脚本**动作。
 

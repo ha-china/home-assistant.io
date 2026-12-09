@@ -81,7 +81,7 @@ keep_days:
 ## 了解更多
 
 - 您必须至少提供 `entity_id`、`domains` 或 `entity_globs` 中的一项。您可以组合使用它们，以精确选择要删除的内容。
-- 若要根据时间而非特定实体来清理整个数据库，请使用 [清除 Recorder 数据库](/actions/recorder.purge/) 动作。
+- 若要根据时间而非特定实体来清理整个数据库，请使用 [清除 Recorder 数据库](/home-assistant/actions/recorder.purge/) 动作。
 
 {% include actions/more_examples.md %}
 

@@ -34,8 +34,8 @@ trigger: |
 
 - 此触发器仅在 Home Assistant OS 上触发。在其他安装类型上，Home Assistant 不管理主机，因此永远不需要重启。
 - 重启会一直保持待处理状态，直到主机重启为止，即使在此期间您重启了 Home Assistant 也是如此。
-- 如果在自动化开启时重启已经处于待处理状态，触发器不会为此触发。要检查是否有待处理的重启，请使用[需要重启主机](/conditions/homeassistant.host_reboot_required/)条件。
-- 重启也会重启 Home Assistant，因此待处理的重启也会处理待处理的[重启](/triggers/homeassistant.restart_required/)。
+- 如果在自动化开启时重启已经处于待处理状态，触发器不会为此触发。要检查是否有待处理的重启，请使用[需要重启主机](/home-assistant/conditions/homeassistant.host_reboot_required/)条件。
+- 重启也会重启 Home Assistant，因此待处理的重启也会处理待处理的[重启](/home-assistant/triggers/homeassistant.restart_required/)。
 
 {% include triggers/try_it.md %}
 

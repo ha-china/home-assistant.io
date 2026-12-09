@@ -20,7 +20,7 @@ og_image: /images/blog/2017-11-ssh/social.png
 - **远程系统**：运行 Home Assistant 的地方，通常在您的家庭网络中。
 - **本地系统**：您希望查看前端的地方。
 
-前提条件是您需要允许将 22 端口从路由器转发到网络中运行 Home Assistant 的系统。可能还需要在远程系统上通过 `$ sudo systemctl start sshd` 启用 SSH 守护进程，并调整主机防火墙。如果您正在运行 [Hass.io](/hassio/)，请启用 [SSH Server 加载项](/addons/ssh/)。您还必须拥有一个公共 IP 地址或主机名，这可以通过动态 DNS（例如 [NO-IP](https://www.noip.com/) 或 [DuckDNS](https://www.duckdns.org/)）提供。
+前提条件是您需要允许将 22 端口从路由器转发到网络中运行 Home Assistant 的系统。可能还需要在远程系统上通过 `$ sudo systemctl start sshd` 启用 SSH 守护进程，并调整主机防火墙。如果您正在运行 [Hass.io](/home-assistant/hassio/)，请启用 [SSH Server 加载项](/home-assistant/addons/ssh/)。您还必须拥有一个公共 IP 地址或主机名，这可以通过动态 DNS（例如 [NO-IP](https://www.noip.com/) 或 [DuckDNS](https://www.duckdns.org/)）提供。
 在本地系统上，您只需要一个 SSH 客户端，并且需要处于允许 SSH 的网络中。
 
 首先让我们看一下将要使用的命令。使用 `man ssh` 获取更多信息。

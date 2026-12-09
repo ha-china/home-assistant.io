@@ -67,9 +67,9 @@ attr_name:
 
 ## 了解更多
 
-- 当设备或属性不存在时返回 `None`，因此可以与 [`| default(value)`](/template-functions/default/) 链接使用以提供显示回退值。
+- 当设备或属性不存在时返回 `None`，因此可以与 [`| default(value)`](/home-assistant/template-functions/default/) 链接使用以提供显示回退值。
 - 设备 ID 或实体 ID 必须是文本。如果为 `None`，模板将失败并报错 **Must provide a device or entity ID**。当您嵌套两次调用时可能会发生这种情况，例如 `device_attr(device_attr(device_id, "via_device_id"), "name")`。如果内部调用返回 `None`，外部调用就会失败。
-- 这是从设备注册表读取的，而不是从实体状态读取。像 `manufacturer` 和 `sw_version` 这样的属性存放在这里，而不是在 [`state_attr`](/template-functions/state_attr/) 中。
+- 这是从设备注册表读取的，而不是从实体状态读取。像 `manufacturer` 和 `sw_version` 这样的属性存放在这里，而不是在 [`state_attr`](/home-assistant/template-functions/state_attr/) 中。
 - 接受设备 ID 或实体 ID。当给定实体 ID 时，它会先解析为对应的设备。
 
 {% include template_functions/try_it.md %}

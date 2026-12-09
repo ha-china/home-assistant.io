@@ -8,7 +8,7 @@ ha_domain: script
 
 每个脚本都是一个{% term entity %}，例如 `script.wake_up`，同时也可作为一个动作使用。该集成还提供了一些用于整体控制脚本的动作，例如启动或停止脚本。这些动作列在[动作列表](#list-of-actions)中。
 
-要创建和运行脚本，并了解何时使用它们，请参阅[脚本](/docs/script/)。
+要创建和运行脚本，并了解何时使用它们，请参阅[脚本](/home-assistant/docs/script/)。
 
 {% my scripts badge %}
 
@@ -16,13 +16,13 @@ ha_domain: script
 
 每个脚本都有一个实体，例如 `script.wake_up`。脚本运行时其状态为 `on`，否则为 `off`。您可以像使用其他实体一样使用它：
 
-- 要在脚本开始或结束时做出反应，请在该脚本实体上使用[**状态改变**](/triggers/state/)触发器。
+- 要在脚本开始或结束时做出反应，请在该脚本实体上使用[**状态改变**](/home-assistant/triggers/state/)触发器。
 - 要检查脚本是否正在运行，请使用**状态**条件。
 
 该实体具有以下属性：
 
 - `last_triggered`：脚本上次启动的时间。
-- `mode`：脚本的[模式](/docs/script/#script-modes)。
+- `mode`：脚本的[模式](/home-assistant/docs/script/#script-modes)。
 - `current`：当前有多少次运行。在**排队**（Queued）模式下，这包括在队列中等待的运行。
 - `max`：可以同时进行的最大运行次数，包括等待中的运行。仅适用于**排队**和**并行**（Parallel）模式。
 - `last_action`：最近开始的步骤的名称。仅在脚本运行时存在。
@@ -74,7 +74,7 @@ variables:
       description: 变量的值。任何 YAML 都是有效的。也可以使用模板为变量传递值。
       type: any
 fields:
-  description: "脚本的输入字段。详情请参阅[关于脚本中的字段](/docs/script/#fields)。"
+  description: "脚本的输入字段。详情请参阅[关于脚本中的字段](/home-assistant/docs/script/#fields)。"
   required: false
   default: {}
   type: map
@@ -105,12 +105,12 @@ fields:
           type: any
         selector:
           description: >
-            用于此字段的[选择器](/docs/blueprint/selectors/)。
+            用于此字段的[选择器](/home-assistant/docs/blueprint/selectors/)。
             选择器定义了输入在 UI 中的显示方式。
           type: selector
           required: false
 mode:
-  description: "当脚本仍在运行时再次启动会发生什么：`single`、`restart`、`queued` 或 `parallel`。详情请参阅[关于脚本模式](/docs/script/#script-modes)。"
+  description: "当脚本仍在运行时再次启动会发生什么：`single`、`restart`、`queued` 或 `parallel`。详情请参阅[关于脚本模式](/home-assistant/docs/script/#script-modes)。"
   required: false
   type: string
   default: single
@@ -120,7 +120,7 @@ max:
   type: integer
   default: 10
 max_exceeded:
-  description: "当超过 `max` 时（对于 `single` 模式实际上为 1），Home Assistant 会记录一条消息。此选项设置该消息的级别。有效级别请参阅[日志级别](/integrations/logger/#log-levels)。要关闭该消息，请使用 `silent`。"
+  description: "当超过 `max` 时（对于 `single` 模式实际上为 1），Home Assistant 会记录一条消息。此选项设置该消息的级别。有效级别请参阅[日志级别](/home-assistant/integrations/logger/#log-levels)。要关闭该消息，请使用 `silent`。"
   required: false
   type: string
   default: warning
@@ -214,7 +214,7 @@ automation: |
         message: "The light is on!"
 {% endexample %}
 
-使用[**Turn on script**](/actions/script.turn_on/)时，请将值放在 `variables` 下：
+使用[**Turn on script**](/home-assistant/actions/script.turn_on/)时，请将值放在 `variables` 下：
 
 {% example %}
 automation: |
@@ -236,7 +236,7 @@ automation: |
 
 ### 在 YAML 中等待脚本完成
 
-要在脚本运行时执行其他步骤，同时稍后仍等待它完成，请使用[**Turn on script**](/actions/script.turn_on/)启动它，并等待其实体再次变为 off。这样，如果第二个脚本失败，第一个脚本也不会被停止：
+要在脚本运行时执行其他步骤，同时稍后仍等待它完成，请使用[**Turn on script**](/home-assistant/actions/script.turn_on/)启动它，并等待其实体再次变为 off。这样，如果第二个脚本失败，第一个脚本也不会被停止：
 
 {% example %}
 script: |
@@ -340,7 +340,7 @@ automation: |
 2. 选择**保存**。
    - 该脚本现在已存储在 `scripts.yaml` 中。
 3. 从原来所在的 YAML 文件中删除旧脚本。
-4. 要加载更改，请运行[**Reload scripts**](/actions/script.reload/)动作，或重启 Home Assistant。
+4. 要加载更改，请运行[**Reload scripts**](/home-assistant/actions/script.reload/)动作，或重启 Home Assistant。
 
 {% enddetails %}
 

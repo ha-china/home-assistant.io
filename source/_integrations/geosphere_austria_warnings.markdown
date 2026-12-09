@@ -68,7 +68,7 @@ GeoSphere Austria 发布的每条预警都包含开始时间和结束时间。�
 
 当没有预警时，传感器状态为**无预警**，且这些属性不会被设置。
 
-要获取每条预警的完整文本、影响和建议，请使用 [Get warnings](/actions/geosphere_austria_warnings.get_warnings/) 动作。
+要获取每条预警的完整文本、影响和建议，请使用 [Get warnings](/home-assistant/actions/geosphere_austria_warnings.get_warnings/) 动作。
 
 {% include integrations/actions.md %}
 

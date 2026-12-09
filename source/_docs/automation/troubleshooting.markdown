@@ -5,9 +5,9 @@ description: "了解自动化为何不触发或不执行、运行两次、在错
 
 <a id="troubleshooting-your-automation"></a>当自动化没有按预期执行时，请在下面找到对应的症状。每条记录都会说明一种可能的原因以及如何修复。
 
-大多数问题都会显示在自动化的[跟踪](/docs/automation/testing/#traces)中，因此请先打开跟踪。要测试自动化或其部分内容，请参阅[测试自动化](/docs/automation/testing/)。
+大多数问题都会显示在自动化的[跟踪](/home-assistant/docs/automation/testing/#traces)中，因此请先打开跟踪。要测试自动化或其部分内容，请参阅[测试自动化](/home-assistant/docs/automation/testing/)。
 
-<a id="testing-your-automation"></a><a id="checking-the-state-of-a-condition"></a><a id="testing-a-condition"></a><a id="testing-an-action"></a><a id="testing-all-the-actions"></a><a id="triggering-an-automation-manually"></a><a id="using-a-simulated-trigger-to-test-an-automation"></a><a id="checking-what-triggered-an-automation"></a><a id="checking-your-yaml-configuration"></a><a id="traces"></a><a id="viewing-the-traces-of-an-automation"></a><a id="parts-of-a-trace"></a><a id="changing-the-number-of-stored-traces"></a><a id="testing-templates"></a>测试自动化、跟踪以及测试模板的内容已移至[测试自动化](/docs/automation/testing/)。
+<a id="testing-your-automation"></a><a id="checking-the-state-of-a-condition"></a><a id="testing-a-condition"></a><a id="testing-an-action"></a><a id="testing-all-the-actions"></a><a id="triggering-an-automation-manually"></a><a id="using-a-simulated-trigger-to-test-an-automation"></a><a id="checking-what-triggered-an-automation"></a><a id="checking-your-yaml-configuration"></a><a id="traces"></a><a id="viewing-the-traces-of-an-automation"></a><a id="parts-of-a-trace"></a><a id="changing-the-number-of-stored-traces"></a><a id="testing-templates"></a>测试自动化、跟踪以及测试模板的内容已移至[测试自动化](/home-assistant/docs/automation/testing/)。
 
 ## 我的自动化不触发
 
@@ -42,7 +42,7 @@ description: "了解自动化为何不触发或不执行、运行两次、在错
 
 #### 描述
 
-该触发器仅在值越过阈值时作出反应。如果在自动化开启或 Home Assistant 启动时，值已经越过阈值，触发器会等到该值回到另一侧并再次越过阈值。有关详细信息，请参阅[触发器对变化作出反应](/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes)。
+该触发器仅在值越过阈值时作出反应。如果在自动化开启或 Home Assistant 启动时，值已经越过阈值，触发器会等到该值回到另一侧并再次越过阈值。有关详细信息，请参阅[触发器对变化作出反应](/home-assistant/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes)。
 
 #### 解决方法
 
@@ -81,7 +81,7 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 描述
 
-该实体在此期间处于不可用状态，例如，因为设备失去了连接。变化是从 `unavailable` 到 `on`，而不是从 `off` 到 `on`，因此 **从** 状态不匹配。有关详细信息，请参阅[什么算作变化](/docs/automation/how-automations-react-to-changes/#what-counts-as-a-change)。
+该实体在此期间处于不可用状态，例如，因为设备失去了连接。变化是从 `unavailable` 到 `on`，而不是从 `off` 到 `on`，因此 **从** 状态不匹配。有关详细信息，请参阅[什么算作变化](/home-assistant/docs/automation/how-automations-react-to-changes/#what-counts-as-a-change)。
 
 #### 解决方法
 
@@ -104,7 +104,7 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 描述
 
-触发器会对变化作出反应。它们不会持续检查某件事是否仍然为真。例如，**数值状态越过阈值** 触发器会在值越过阈值时作出一次反应。有关详细信息，请参阅[触发器对变化作出反应](/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes)。
+触发器会对变化作出反应。它们不会持续检查某件事是否仍然为真。例如，**数值状态越过阈值** 触发器会在值越过阈值时作出一次反应。有关详细信息，请参阅[触发器对变化作出反应](/home-assistant/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes)。
 
 #### 解决方法
 
@@ -131,10 +131,10 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 解决方法
 
-1. [打开该次运行的跟踪](/docs/automation/testing/#viewing-the-traces-of-an-automation)。
+1. [打开该次运行的跟踪](/home-assistant/docs/automation/testing/#viewing-the-traces-of-an-automation)。
 2. 在图中，选择结束该路径的条件。
    - 结果：**步骤详情** 显示该条件的结果。
-3. 调整该条件。要检查它，请在编辑器中[测试该条件](/docs/automation/testing/#testing-a-condition)。
+3. 调整该条件。要检查它，请在编辑器中[测试该条件](/home-assistant/docs/automation/testing/#testing-a-condition)。
 
 {% enddetails %}
 
@@ -152,10 +152,10 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 解决方法
 
-1. [打开该次运行的跟踪](/docs/automation/testing/#viewing-the-traces-of-an-automation)。
+1. [打开该次运行的跟踪](/home-assistant/docs/automation/testing/#viewing-the-traces-of-an-automation)。
 2. 在图中，选择失败的动作。
    - 结果：**步骤详情** 显示该错误。
-3. 修复该动作。要检查它，请在编辑器中[测试该动作](/docs/automation/testing/#testing-an-action)。
+3. 修复该动作。要检查它，请在编辑器中[测试该动作](/home-assistant/docs/automation/testing/#testing-an-action)。
 
 {% enddetails %}
 
@@ -173,9 +173,9 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 解决方法
 
-1. [打开该次运行的跟踪](/docs/automation/testing/#viewing-the-traces-of-an-automation)，并选择该动作。
+1. [打开该次运行的跟踪](/home-assistant/docs/automation/testing/#viewing-the-traces-of-an-automation)，并选择该动作。
    - 结果：**步骤详情** 显示错误。
-2. 修复该动作。如果此动作失败时自动化应停止，请在该动作的 **菜单** {% icon "mdi:dots-vertical" %} 中关闭 [**出错时继续**](/docs/automation/editor/#continuing-after-an-action-fails)。
+2. 修复该动作。如果此动作失败时自动化应停止，请在该动作的 **菜单** {% icon "mdi:dots-vertical" %} 中关闭 [**出错时继续**](/home-assistant/docs/automation/editor/#continuing-after-an-action-fails)。
 
 {% enddetails %}
 
@@ -193,7 +193,7 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 解决方法
 
-1. [打开该次运行的跟踪](/docs/automation/testing/#viewing-the-traces-of-an-automation)，并选择该动作。
+1. [打开该次运行的跟踪](/home-assistant/docs/automation/testing/#viewing-the-traces-of-an-automation)，并选择该动作。
    - 结果：**步骤详情** 显示目标。
 2. 检查目标是否包含正确类型的实体，例如，**打开灯光** 动作所需的灯光实体。
 
@@ -242,7 +242,7 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 解决方法
 
-1. 检查该集成如何获取数据。有关步骤，请参阅[此动作对轮询实体和推送实体的工作方式](/actions/homeassistant.update_entity/#how-this-action-works-for-polled-and-pushed-entities)。
+1. 检查该集成如何获取数据。有关步骤，请参阅[此动作对轮询实体和推送实体的工作方式](/home-assistant/actions/homeassistant.update_entity/#how-this-action-works-for-polled-and-pushed-entities)。
 2. 如果该集成接收数据，请从动作中移除该实体。每当设备或服务发送新数据时，该实体都会更新。
 3. 如果该集成主动请求数据，请至少等待 10 秒，然后再次运行该动作。许多集成即使你更频繁地请求，也最多每 10 秒更新一次数据。
 
@@ -262,7 +262,7 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 1. 转到 {% my logs title="**Settings** > **System** > **Logs**" %} 并记下错误中的实体名称。
 2. 从 **更新实体** 动作中移除该实体。
-3. 如果该集成的页面说明它主动请求数据，请为该集成[报告问题](/help/reporting_issues/)。请附上日志消息。
+3. 如果该集成的页面说明它主动请求数据，请为该集成[报告问题](/home-assistant/help/reporting_issues/)。请附上日志消息。
 
 在自动化下一次运行后，该错误将不再出现；每当其集成接收到新数据时，该实体仍会更新。
 
@@ -347,7 +347,7 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 1. 转到 {% my repairs title="**Settings** > **System** > **Repairs**" %} 并选择该问题。
    - 结果：该问题会显示错误。
-2. 在[发行说明](/latest-release-notes/)中查看向后不兼容的变更，了解更改了什么。
+2. 在[发行说明](/home-assistant/latest-release-notes/)中查看向后不兼容的变更，了解更改了什么。
 3. 选择用于编辑该自动化的链接，修正该自动化，然后选择 **保存**。
 
 {% enddetails %}
@@ -398,7 +398,7 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 3. 选择**事件已接收**。
 4. 在**事件类型**下，选择应启动自动化的按压操作，例如单击。
 
-更多信息，请参阅[**事件已接收**触发器](/triggers/event.received/)。
+更多信息，请参阅[**事件已接收**触发器](/home-assistant/triggers/event.received/)。
 
 {% enddetails %}
 
@@ -412,7 +412,7 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 说明
 
-该设备或实体已被禁用。添加触发器时不会显示已禁用的设备和实体。有关禁用的作用，请参阅[隐藏实体与已禁用实体](/docs/configuration/customizing-entities/#hidden-versus-disabled-entities)。
+该设备或实体已被禁用。添加触发器时不会显示已禁用的设备和实体。有关禁用的作用，请参阅[隐藏实体与已禁用实体](/home-assistant/docs/configuration/customizing-entities/#hidden-versus-disabled-entities)。
 
 #### 解决方法
 
@@ -514,11 +514,11 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 说明
 
-自动化使用了**重启**[模式](/docs/automation/modes/)。当自动化仍在运行时再次启动，Home Assistant 会停止上一次运行（包括其延迟或等待），并开始新的一次运行。
+自动化使用了**重启**[模式](/home-assistant/docs/automation/modes/)。当自动化仍在运行时再次启动，Home Assistant 会停止上一次运行（包括其延迟或等待），并开始新的一次运行。
 
 #### 解决方法
 
-如果希望正在进行的延迟或等待完成，请[更改模式](/docs/automation/editor/#changing-the-mode-of-an-automation)，例如改为**单一**模式，以在自动化运行期间忽略新的启动。
+如果希望正在进行的延迟或等待完成，请[更改模式](/home-assistant/docs/automation/editor/#changing-the-mode-of-an-automation)，例如改为**单一**模式，以在自动化运行期间忽略新的启动。
 
 {% enddetails %}
 
@@ -560,7 +560,7 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 解决方法
 
-1. [打开这些运行的跟踪记录](/docs/automation/testing/#viewing-the-traces-of-an-automation)。
+1. [打开这些运行的跟踪记录](/home-assistant/docs/automation/testing/#viewing-the-traces-of-an-automation)。
    - 结果：在每个跟踪记录的顶部，**触发来源**会显示启动该次运行的触发器。
 2. 移除不需要的触发器或实体，或添加条件以忽略其中之一。
 
@@ -604,12 +604,12 @@ UI 会以可读形式显示状态，例如，门传感器显示 **打开**。触
 
 #### 说明
 
-自动化的[模式](/docs/automation/modes/)决定了当它在上一次运行仍在进行时启动会发生什么。在默认模式**单一**下，Home Assistant 不会启动新的一次运行，并记录 `Already running` 警告。在**排队**和**并行**模式下，当达到最大运行次数时，它会记录 `Maximum number of runs exceeded`。这是这些模式的正常工作方式，而不是错误。
+自动化的[模式](/home-assistant/docs/automation/modes/)决定了当它在上一次运行仍在进行时启动会发生什么。在默认模式**单一**下，Home Assistant 不会启动新的一次运行，并记录 `Already running` 警告。在**排队**和**并行**模式下，当达到最大运行次数时，它会记录 `Maximum number of runs exceeded`。这是这些模式的正常工作方式，而不是错误。
 
 #### 解决方法
 
-- 如果自动化也应该处理新的启动，请[更改模式](/docs/automation/editor/#changing-the-mode-of-an-automation)，例如改为**重启**。对于**排队**和**并行**模式，您还可以[提高最大运行次数](/docs/automation/modes/#setting-the-maximum-number-of-runs)。
-- 如果自动化应该跳过新的启动，并且您不想要该警告，请[更改日志中的警告](/docs/automation/modes/#changing-the-warning-in-the-logs)，例如改为 `silent`。
+- 如果自动化也应该处理新的启动，请[更改模式](/home-assistant/docs/automation/editor/#changing-the-mode-of-an-automation)，例如改为**重启**。对于**排队**和**并行**模式，您还可以[提高最大运行次数](/home-assistant/docs/automation/modes/#setting-the-maximum-number-of-runs)。
+- 如果自动化应该跳过新的启动，并且您不想要该警告，请[更改日志中的警告](/home-assistant/docs/automation/modes/#changing-the-warning-in-the-logs)，例如改为 `silent`。
 
 {% enddetails %}
 
@@ -892,7 +892,7 @@ YAML 无效，例如由于缩进错误，或冒号后缺少空格。
 
 ## 论坛上的示例不起作用
 
-如果你从论坛或指南复制了一个示例，而它在你的自动化中不起作用，请使用本章节。较旧的示例通常使用后来已重命名的键。旧键仍然有效，但将它们与新键混用会导致问题。关于已重命名的键，请参阅[旧版 YAML 语法](/docs/automation/yaml/#older-yaml-syntax)。
+如果你从论坛或指南复制了一个示例，而它在你的自动化中不起作用，请使用本章节。较旧的示例通常使用后来已重命名的键。旧键仍然有效，但将它们与新键混用会导致问题。关于已重命名的键，请参阅[旧版 YAML 语法](/home-assistant/docs/automation/yaml/#older-yaml-syntax)。
 
 <a id="part-of-a-pasted-example-disappears-in-the-yaml-editor"></a>
 
@@ -939,7 +939,7 @@ YAML 无效，例如由于缩进错误，或冒号后缺少空格。
    - 对于 `trigger:` 和 `triggers:`、`condition:` 和 `conditions:`，或 `action:` 和 `actions:`，将旧列表中的条目移到新列表中，然后移除旧键。
    - 对于同一触发器中的 `platform:` 和 `trigger:`，或同一动作中的 `service:` 和 `action:`，保留带有你想要的值的那个键，移除另一个。
      - 如果两个值都需要，请为每个值添加单独的触发器或动作。
-3. 重新加载你的自动化。具体步骤请参阅[重新加载自动化](/docs/automation/yaml/#reloading-automations)。
+3. 重新加载你的自动化。具体步骤请参阅[重新加载自动化](/home-assistant/docs/automation/yaml/#reloading-automations)。
 
 {% enddetails %}
 
@@ -983,7 +983,7 @@ YAML 无效，例如由于缩进错误，或冒号后缺少空格。
 
 #### Resolution
 
-[打开真实运行的跟踪记录](/docs/automation/testing/#viewing-the-traces-of-an-automation)，并检查它是如何结束的：
+[打开真实运行的跟踪记录](/home-assistant/docs/automation/testing/#viewing-the-traces-of-an-automation)，并检查它是如何结束的：
 
 - 如果跟踪记录列表中没有该时刻的运行记录，说明触发器没有响应。请查看[我的自动化没有触发](#my-automation-doesnt-trigger)下的原因。
 - 如果运行被标记为**Stopped because a condition failed**，请查看[我的自动化已触发，但没有任何反应](#my-automation-triggered-but-nothing-happened)下的原因。
@@ -1005,7 +1005,7 @@ YAML 无效，例如由于缩进错误，或冒号后缺少空格。
 
 #### Resolution
 
-让真实的触发器发生，或者[使用模拟触发器](/docs/automation/testing/#using-a-simulated-trigger-to-test-an-automation)以真实的触发器数据测试自动化。
+让真实的触发器发生，或者[使用模拟触发器](/home-assistant/docs/automation/testing/#using-a-simulated-trigger-to-test-an-automation)以真实的触发器数据测试自动化。
 
 **Automation: Trigger**动作无法传递触发器数据，因此它对测试使用 `trigger` 的模板没有帮助。
 
@@ -1024,7 +1024,7 @@ YAML 无效，例如由于缩进错误，或冒号后缺少空格。
 
 #### 说明
 
-条件只在触发器触发后立即检查一次。条件在之后变为真时，并不会启动自动化。详情请参阅[条件检查当前状态](/docs/automation/how-automations-react-to-changes/#conditions-check-the-current-state)。
+条件只在触发器触发后立即检查一次。条件在之后变为真时，并不会启动自动化。详情请参阅[条件检查当前状态](/home-assistant/docs/automation/how-automations-react-to-changes/#conditions-check-the-current-state)。
 
 #### 解决方法
 
@@ -1033,7 +1033,7 @@ YAML 无效，例如由于缩进错误，或冒号后缺少空格。
 3. 选择**保存**。
    - 结果：自动化也会在那个时刻启动，并重新检查其条件。
 
-示例请参阅[当两个条件必须同时为真时](/docs/automation/how-automations-react-to-changes/#when-two-things-must-both-be-true)。
+示例请参阅[当两个条件必须同时为真时](/home-assistant/docs/automation/how-automations-react-to-changes/#when-two-things-must-both-be-true)。
 
 {% enddetails %}
 
@@ -1161,7 +1161,7 @@ YAML 无效，例如由于缩进错误，或冒号后缺少空格。
 
 #### 解决方法
 
-修改模板，使其给出 `true` 或 `false`，例如使用 `==` 或 `>` 这样的比较。要检查结果，请在模板编辑器中[测试模板](/docs/tools/dev-tools/#testing-a-template)。
+修改模板，使其给出 `true` 或 `false`，例如使用 `==` 或 `>` 这样的比较。要检查结果，请在模板编辑器中[测试模板](/home-assistant/docs/tools/dev-tools/#testing-a-template)。
 
 {% enddetails %}
 
@@ -1240,7 +1240,7 @@ YAML 无效，例如由于缩进错误，或冒号后缺少空格。
 
 #### 说明
 
-[**重命名**](/docs/automation/editor/#renaming-an-automation-and-adding-details)只更改自动化的名称，而不更改其实体 ID。
+[**重命名**](/home-assistant/docs/automation/editor/#renaming-an-automation-and-adding-details)只更改自动化的名称，而不更改其实体 ID。
 
 #### 解决方法
 
@@ -1271,15 +1271,15 @@ YAML 无效，例如由于缩进错误，或冒号后缺少空格。
 
 这是少数需要编辑 {% term "`configuration.yaml`" %} 的情况之一。UI 中没有相应的设置。
 
-1. 打开您的 {% term "`configuration.yaml`" %}。如果您之前没有编辑过它，请参阅[编辑 `configuration.yaml`](/docs/configuration/#editing-configurationyaml)。
+1. 打开您的 {% term "`configuration.yaml`" %}。如果您之前没有编辑过它，请参阅[编辑 `configuration.yaml`](/home-assistant/docs/configuration/#editing-configurationyaml)。
 2. 将默认配置中的这一行重新添加到文件中：
 
    ```yaml
    automation: !include automations.yaml
    ```
 
-3. [检查配置](/docs/configuration/#validating-the-configuration)。
-4. [重新加载](/docs/configuration/#reloading-the-configuration-to-apply-changes)自动化配置，或重启 Home Assistant。
+3. [检查配置](/home-assistant/docs/configuration/#validating-the-configuration)。
+4. [重新加载](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes)自动化配置，或重启 Home Assistant。
    - 结果：您的自动化会出现在自动化列表中。如果您在保存自动化时设置了区域、类别或标签，请重新设置。它们未被保存。
 
 {% enddetails %}

@@ -12,7 +12,7 @@ related:
 
 您可以在 {% my network title="**设置** > **系统** > **网络**" %} 下更改 Home Assistant 系统的主机名、IP 地址和 Wi-Fi 网络。这些设置仅在 {% term "Home Assistant Operating System" %} 上可用。
 
-**网络**页面还包含 Home Assistant URL、网络适配器和 HTTP 服务器的设置。相关内容请参阅[远程访问 Home Assistant](/docs/configuration/remote/)、[Network 集成](/integrations/network/#auto-detection)和 [HTTP 集成](/integrations/http/#http-server-settings)。
+**网络**页面还包含 Home Assistant URL、网络适配器和 HTTP 服务器的设置。相关内容请参阅[远程访问 Home Assistant](/home-assistant/docs/configuration/remote/)、[Network 集成](/home-assistant/integrations/network/#auto-detection)和 [HTTP 集成](/home-assistant/integrations/http/#http-server-settings)。
 
 更改主机名或 IP 地址后打开 Home Assistant 时，请保持地址的其余部分不变：`http://` 或 `https://`，以及端口（如果您的地址包含端口）。例如，`http://homeassistant.local:8123` 变为 `http://kitchen.local:8123`。
 
@@ -32,7 +32,7 @@ related:
 1. 前往 {% my network title="**设置** > **系统** > **网络**" %}。
 2. 在**主机名**部分，输入新名称，然后选择**保存**。
 3. 重启系统。
-   - 具体步骤请参阅[重启系统](/common-tasks/general/restarting/#rebooting-the-system)。
+   - 具体步骤请参阅[重启系统](/home-assistant/common-tasks/general/restarting/#rebooting-the-system)。
 4. 使用新名称打开 Home Assistant。
    - 例如，如果新主机名是 `kitchen`，则地址中的 `homeassistant.local` 变为 `kitchen.local`。保持 `http://` 或 `https://` 以及端口不变。
 
@@ -110,7 +110,7 @@ related:
 
 如果您无法在浏览器中访问 Home Assistant，可以在命令行上更改网络设置。在 {% term "Home Assistant Operating System" %} 上，将显示器和键盘连接到您的系统，或打开虚拟机的控制台。控制台会显示 `ha >` 提示符。
 
-在 `ha >` 提示符下，您可以直接输入命令，无需先输入 `ha`。如果您使用的是 [SSH 应用](/common-tasks/os/#installing-and-using-the-ssh-app)的命令行，则每条命令都要以 `ha` 开头，例如 `ha network info`。
+在 `ha >` 提示符下，您可以直接输入命令，无需先输入 `ha`。如果您使用的是 [SSH 应用](/home-assistant/common-tasks/os/#installing-and-using-the-ssh-app)的命令行，则每条命令都要以 `ha` 开头，例如 `ha network info`。
 
 1. 要查找网络接口的名称，请输入 `network info`。
    - 接口名称因设备而异，例如 `eth0`、`end0` 或 `enp0s3`。在以下命令中，请将 `eth0` 和 `wlan0` 替换为您接口的名称。

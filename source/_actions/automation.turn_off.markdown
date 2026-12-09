@@ -73,7 +73,7 @@ stop_actions:
 
 - 已禁用的自动化仍会显示在你的自动化列表中，其设置也会保留。它只是不会运行。
 - 停止正在运行的动作并不会撤销该自动化已经完成的事情。
-- 如果只想暂时禁用一个自动化，可以在另一个自动化中将此动作与[打开自动化](/actions/automation.turn_on/)配合使用。
+- 如果只想暂时禁用一个自动化，可以在另一个自动化中将此动作与[打开自动化](/home-assistant/actions/automation.turn_on/)配合使用。
 
 {% include actions/try_it.md %}
 

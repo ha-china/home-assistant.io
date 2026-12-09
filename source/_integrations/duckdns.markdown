@@ -53,7 +53,7 @@ ha_domain: duckdns
 
 **Duck DNS** 集成依赖有效的互联网连接来更新您子域名的 DNS 记录。如果遇到问题，请确认您的网络连接稳定且 Duck DNS 服务可访问。此外，Duck DNS 服务本身也可能出现停机，无论是意外停机还是计划维护。
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，一旦问题再次出现，立即停止调试日志（*调试日志文件将自动开始下载*）。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，一旦问题再次出现，立即停止调试日志（*调试日志文件将自动开始下载*）。
 
 ## 移除集成
 

@@ -9,11 +9,11 @@ comments: true
 categories: Z-Wave
 og_image: /images/blog/2024-05-zwave-is-not-dead/art.jpg
 ---
-<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/art.jpg'/><i>Art by Clelia Rella</i></p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-zwave-is-not-dead/art.jpg'/><i>Art by Clelia Rella</i></p>
 
 **TL;DR：Z-Wave 依然充满活力，这在一定程度上要归功于一个正在构建新的开源资源的强大社区。为了在未来蓬勃发展，它必须采取进一步措施开放其技术。**
 
-上周，Dominic、Uwe 和我（Paulus）参加了在德克萨斯州奥斯汀举行的 Z-Wave Alliance 成员会议。这是我们[成为成员](/blog/2024/02/15/nabu-casa-joins-z-wave-alliance/)以来的第一次会议，我们带着一个使命而来：向 Alliance 成员介绍开源社区为 Z-Wave 所做的工作，并寻找新的合作途径。
+上周，Dominic、Uwe 和我（Paulus）参加了在德克萨斯州奥斯汀举行的 Z-Wave Alliance 成员会议。这是我们[成为成员](/home-assistant/blog/2024/02/15/nabu-casa-joins-z-wave-alliance/)以来的第一次会议，我们带着一个使命而来：向 Alliance 成员介绍开源社区为 Z-Wave 所做的工作，并寻找新的合作途径。
 
 我们三人一同出席，各自代表 Open Home Foundation 中 Z-Wave 的不同方面：Dominic 是 Z-Wave JS 的创始人和维护者，该驱动为 Home Assistant 中的 Z-Wave 集成提供支持。Uwe 负责我们正在开发的 Home Assistant Z-Wave 加密狗的开发，而我此行是为了促成与其他 Z-Wave 成员的合作。非常感谢 [Home Assistant Link 订阅者](https://www.nabucasa.com/)（前身为 Home Assistant Cloud）——多亏了你们，我们才能在 Nabu Casa 全职从事这项工作。
 
@@ -35,7 +35,7 @@ Z-Wave 并非一直如此开放——Z-Wave 曾由一家公司独有，该公司
 
 如果你关注科技新闻，现在可能会想：那 Matter 呢？对于 OHF，我们相信选择权，包括在标准层面。每个标准都建立在不同的技术之上，各有优缺点。Z-Wave 的优势在于它无需 Wi-Fi 即可工作，而且其 sub-GHz 频段不那么拥挤，信号可以传播得更远。
 
-<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/paulus-z-wave.jpeg'/>Paulus Schoutsen 在演讲</p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-zwave-is-not-dead/paulus-z-wave.jpeg'/>Paulus Schoutsen 在演讲</p>
 
 在我对 Alliance 的主题演讲中，我介绍了我们在 Home Assistant、Z-Wave JS 和 Open Home Foundation 方面所做的工作。根据[我们的自愿加入分析数据](https://analytics.home-assistant.io)，9.7% 的用户使用 Z-Wave。这也意味着 90.3% 的安装实例距离能够使用 Z-Wave 只差一个 Z-Wave 加密狗。Z-Wave JS 有自愿加入的统计数据，显示平均每个网络有 17 台 Z-Wave 设备。**来算笔账：**
 
@@ -54,7 +54,7 @@ x<br>
 
 对我们来说，成功意味着有许多制造商生产 Z-Wave 设备，并且用户在每个产品类别中都有丰富的选择。
 
-<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/keynote.png'/></p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-zwave-is-not-dead/keynote.png'/></p>
 
 Z-Wave JS 是一个基于已发布的 Z-Wave 规范从零开始构建的独立驱动程序。Dominic 在这方面付出了大量努力，他的工作凝聚了一个热衷于开发最佳开放 Z-Wave 驱动程序的社区。我们的社区有许多高级用户，他们测试 Z-Wave JS，确保其可扩展，并能兼容新旧设备。
 
@@ -62,7 +62,7 @@ Z-Wave JS 是一个基于已发布的 Z-Wave 规范从零开始构建的独立�
 
 我们为 Z-Wave 的成功所做的努力不止于开发开源的 Z-Wave 驱动程序和智能家居平台。我们还创建了 Z-Wave JS Firmware Update 服务，为 Z-Wave 设备提供更新。目前我们正与 8 家不同的制造商合作，为 187 台设备提供固件。在主题演讲中，我告诉听众，我们希望帮助更多制造商向其用户提供更新。
 
-<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/firmware.png'/>向 Z-Wave JS Firmware Update 服务贡献固件的公司。</p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-zwave-is-not-dead/firmware.png'/>向 Z-Wave JS Firmware Update 服务贡献固件的公司。</p>
 
 最后，我在演讲结束时敦促 Alliance 更加开放：我们都希望 Z-Wave 成功。如果它更加开放，用户就更容易采用。这将带来更多的工具、更多的应用、更多的方方面面。反过来，这将带来一个更大的 Z-Wave 生态系统，让我们所有人都能在其中蓬勃发展。有些人是为了销售，而在我们的案例中，是为了推动重视隐私、选择权和可持续性的产品。
 
@@ -78,13 +78,13 @@ Z-Wave JS 是一个基于已发布的 Z-Wave 规范从零开始构建的独立�
 
 在照片中几乎看不出来，但我们到达了远处背景中桥后面的那座桥。我们同时使用了经典 Z-Wave 和 Z-Wave Long Range，不过经典 Z-Wave 在那个距离上不太可靠。那是 0.7 英里（1.13 公里）的**视距！**如果另一端使用更好的天线，或使用欧盟频段（允许更高的发射功率），肯定还能达到更远的距离。
 
-<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/drzwave.jpeg'/>左：Dominic，略有时差，拿着我们的加密狗原型（绿色）。右：DrZWave，拿着控制器参考设计（紫色）。背景：Uwe，在 0.7 英里之外。</p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-zwave-is-not-dead/drzwave.jpeg'/>左：Dominic，略有时差，拿着我们的加密狗原型（绿色）。右：DrZWave，拿着控制器参考设计（紫色）。背景：Uwe，在 0.7 英里之外。</p>
 
 ## Unplug fest
 
 之后，大家进入室内参加 unplug fest，终端设备和控制器/网关的制造商可以在这里互相连接，测试彼此的互操作性。下面是一个 HomeSeer 原型的例子，它在 Z-Wave JS 中已经得到了很好的支持：
 
-<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/unplug.jpeg'/></p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-zwave-is-not-dead/unplug.jpeg'/></p>
 
 由于还有一些剩余时间，我们趁机用我们的原型和参考设计进行了更多距离测试，这次是在室内，信号要穿过多层混凝土。根据终端设备的不同，我们能够穿透 2 到 8 层楼。
 
@@ -94,7 +94,7 @@ Z-Wave JS 是一个基于已发布的 Z-Wave 规范从零开始构建的独立�
 
 虽然我们此行的目的是向人们介绍 Z-Wave JS，但我们了解到，许多来自知名公司的工程师已经在使用它进行开发——甚至在他们的演示中！
 
-<p class="img"><img src='/images/blog/2024-05-zwave-is-not-dead/slide.png'/></p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-zwave-is-not-dead/slide.png'/></p>
 
 他们用它来重现问题、进行负载测试、编写脚本来自动化某些任务，以及运行自己的测试套件。这包括使用 CLI 工具更新固件，例如调查不同 Z-Wave SDK 版本之间的变化。Javascript API 让执行任意操作以及自动化那些使用基于 UI 的应用程序难以或无法完成的事情变得轻而易举。
 

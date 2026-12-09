@@ -38,7 +38,7 @@ API key:
 
 {% note %}
 
-某些实体（entity）默认处于禁用状态，因此您需要[启用它们](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才能使用。
+某些实体（entity）默认处于禁用状态，因此您需要[启用它们](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才能使用。
 
 根据设备支持情况，某些实体可能不可用，因为设备不支持它们。
 
@@ -208,7 +208,7 @@ automation:
 数据每分钟从 **Sensibo** API {% term polling polled %}（轮询）一次，适用于所有设备。
 
 如果由于连接中断或 API 故障而无法进行 {% term polling %}（轮询），它将重试几次后才会失败。
-如果用户已解决连接问题，可以使用 [`homeassistant.update_entity`](/integrations/homeassistant/#action-update-entity) 动作稍后手动重试。
+如果用户已解决连接问题，可以使用 [`homeassistant.update_entity`](/home-assistant/integrations/homeassistant/#action-update-entity) 动作稍后手动重试。
 
 ## 故障排除
 

@@ -7,9 +7,9 @@ ha_domain: ecobee
 **ecobee** {% term integration %} 集成允许您控制并查看来自 [ecobee](https://ecobee.com) 温控器的传感器数据。
 
 <p class='img'>
-  <img src='/images/screenshots/ecobee-sensor-badges.png' />
+  <img src='/home-assistant/images/screenshots/ecobee-sensor-badges.png' />
   <br />
-  <img src='/images/screenshots/ecobee-thermostat-card.png' />
+  <img src='/home-assistant/images/screenshots/ecobee-thermostat-card.png' />
 </p>
 
 ## 前提条件
@@ -61,7 +61,7 @@ data:
   entity_id: notify.ecobee
 ```
 
-要使用通知功能，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知功能，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 ## 温控器
 
@@ -131,4 +131,4 @@ ecobee 温控器支持添加附件。如果您有空气交换机（新风机、H
 
 {% include integrations/actions.md %}
 
-除了这些动作之外，ecobee 温控器还支持标准的[气候（Climate）](/integrations/climate/)动作。
+除了这些动作之外，ecobee 温控器还支持标准的[气候（Climate）](/home-assistant/integrations/climate/)动作。

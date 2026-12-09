@@ -12,7 +12,7 @@ related:
 每次从源更新时，实体都会自动生成、更新和移除。每个实体都定义纬度和经度，并会自动显示在默认地图上，或通过定义源 `ign_sismologia` 显示在地图卡片上。以公里为单位的距离可作为每个实体的状态使用。
 
 <p class='img'>
-  <img src='/images/screenshots/ign-sismologia-feed-map.png' />
+  <img src='/home-assistant/images/screenshots/ign-sismologia-feed-map.png' />
 </p>
 
 数据每 5 分钟更新一次。

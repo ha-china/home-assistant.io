@@ -9,9 +9,9 @@ related_triggers:
   - event.received
 ---
 
-当你希望自动化在长按按钮后松开时运行，可以使用此触发器。它适用于具有按钮设备类别的[事件实体（event entity）](/integrations/event/)，例如遥控器或墙壁开关上的按钮，前提是该按钮会同时报告长按的开始和结束。
+当你希望自动化在长按按钮后松开时运行，可以使用此触发器。它适用于具有按钮设备类别的[事件实体（event entity）](/home-assistant/integrations/event/)，例如遥控器或墙壁开关上的按钮，前提是该按钮会同时报告长按的开始和结束。
 
-此触发器与[按钮长按中（Button held）](/triggers/button.held/)触发器配合使用非常有用：按住按钮时开始某项操作，松开按钮时停止。例如，你可以让百叶窗只在你按住遥控器上的按钮时移动。
+此触发器与[按钮长按中（Button held）](/home-assistant/triggers/button.held/)触发器配合使用非常有用：按住按钮时开始某项操作，松开按钮时停止。例如，你可以让百叶窗只在你按住遥控器上的按钮时移动。
 
 {% include triggers/ui_header.md %}
 
@@ -59,16 +59,16 @@ trigger: |
 
 例如，在动作中使用 {% raw %}`{{ trigger.to_state.name }}`{% endraw %}，可以在通知中包含被释放按钮的名称。
 
-有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
+有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)。
 
 ## 了解更多
 
-- 此触发器适用于具有按钮设备类别（domain 为 `event`）的[事件实体](/integrations/event/)。具有其他设备类别的事件实体会被跳过，即使你直接选择了它们。按钮实体和[按钮辅助元素（input button helper）](/integrations/input_button/)无法报告长按，因此它们不适用于此触发器。
-- 此触发器响应 **Long press end**（`long_press_end`）[事件类型](/integrations/event/#event-types)，即按钮在长按后被释放时报告的事件。
-- 此触发器仅适用于同时支持 **Long press start** 和 **Long press end** 的按钮事件实体。只支持 **Long press end** 的按钮只会在你释放它时报告长按，而[按钮长按中（Button held）](/triggers/button.held/)触发器已经会对此作出响应。这样，两个触发器就不会为同一事件触发。要查看按钮支持哪些事件类型，可以为它添加一个[事件接收（Event received）](/triggers/event.received/)触发器，然后打开 **Event type** 列表。
-- 你仍然可以选择缺少 **Long press start**、**Long press end** 或两者都缺失的按钮事件实体，但它永远不会启动自动化。它接收到的每个事件都会记录为 **Did not trigger** 跟踪。详情请参阅[测试自动化](/docs/automation/testing/#how-many-traces-are-kept)。
+- 此触发器适用于具有按钮设备类别（domain 为 `event`）的[事件实体](/home-assistant/integrations/event/)。具有其他设备类别的事件实体会被跳过，即使你直接选择了它们。按钮实体和[按钮辅助元素（input button helper）](/home-assistant/integrations/input_button/)无法报告长按，因此它们不适用于此触发器。
+- 此触发器响应 **Long press end**（`long_press_end`）[事件类型](/home-assistant/integrations/event/#event-types)，即按钮在长按后被释放时报告的事件。
+- 此触发器仅适用于同时支持 **Long press start** 和 **Long press end** 的按钮事件实体。只支持 **Long press end** 的按钮只会在你释放它时报告长按，而[按钮长按中（Button held）](/home-assistant/triggers/button.held/)触发器已经会对此作出响应。这样，两个触发器就不会为同一事件触发。要查看按钮支持哪些事件类型，可以为它添加一个[事件接收（Event received）](/home-assistant/triggers/event.received/)触发器，然后打开 **Event type** 列表。
+- 你仍然可以选择缺少 **Long press start**、**Long press end** 或两者都缺失的按钮事件实体，但它永远不会启动自动化。它接收到的每个事件都会记录为 **Did not trigger** 跟踪。详情请参阅[测试自动化](/home-assistant/docs/automation/testing/#how-many-traces-are-kept)。
 - 变为 **Unavailable** 或 **Unknown** 的状态变化不算作释放。Home Assistant 启动后的第一次释放也会计入，即使实体之前显示为 **Unknown**。如果实体从 **Unavailable** 恢复，该恢复也不算作释放。
-- 要响应长按的开始，请使用[按钮长按中（Button held）](/triggers/button.held/)触发器。如果你在 **Button held** 上设置了间隔，当你释放按钮时，其重复会停止。要响应同一按钮的按压，请使用[按钮按下（Button pressed）](/triggers/button.pressed/)触发器。要响应其他事件类型（例如 **Multi-press**），请改用[事件接收（Event received）](/triggers/event.received/)触发器。
+- 要响应长按的开始，请使用[按钮长按中（Button held）](/home-assistant/triggers/button.held/)触发器。如果你在 **Button held** 上设置了间隔，当你释放按钮时，其重复会停止。要响应同一按钮的按压，请使用[按钮按下（Button pressed）](/home-assistant/triggers/button.pressed/)触发器。要响应其他事件类型（例如 **Multi-press**），请改用[事件接收（Event received）](/home-assistant/triggers/event.received/)触发器。
 
 {% include triggers/try_it.md %}
 
@@ -76,7 +76,7 @@ trigger: |
 
 ### 自动化：释放遥控器按钮时停止百叶窗
 
-使用此自动化，在你释放遥控器上的按钮时停止百叶窗。与使用[按钮长按中（Button held）](/triggers/button.held/)触发器打开百叶窗的自动化配合使用，百叶窗只会在你按住按钮时移动。
+使用此自动化，在你释放遥控器上的按钮时停止百叶窗。与使用[按钮长按中（Button held）](/home-assistant/triggers/button.held/)触发器打开百叶窗的自动化配合使用，百叶窗只会在你按住按钮时移动。
 
 - **触发器**：Button hold ended
   - **目标**：客厅遥控器打开按钮
@@ -102,7 +102,7 @@ automation: |
 
 ### 自动化：释放按钮时关闭花园水阀
 
-使用此自动化，让水只在你按住按钮时从花园水管流出，例如在给浇水壶灌水时。与使用[按钮长按中（Button held）](/triggers/button.held/)触发器打开阀门的自动化配合使用，一旦你释放按钮，水就会停止。为确保在 Home Assistant 未接收到释放信号时（例如按钮电池耗尽）水也会停止，请添加另一个自动化，在阀门打开几分钟后将其关闭。
+使用此自动化，让水只在你按住按钮时从花园水管流出，例如在给浇水壶灌水时。与使用[按钮长按中（Button held）](/home-assistant/triggers/button.held/)触发器打开阀门的自动化配合使用，一旦你释放按钮，水就会停止。为确保在 Home Assistant 未接收到释放信号时（例如按钮电池耗尽）水也会停止，请添加另一个自动化，在阀门打开几分钟后将其关闭。
 
 - **触发器**：Button hold ended
   - **目标**：花园开关按钮

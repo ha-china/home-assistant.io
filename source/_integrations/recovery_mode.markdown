@@ -35,8 +35,8 @@ related:
 1. 打开 {% my logs title="**Settings** > **System** > **Logs" %}，查找导致问题的错误。日志条目通常会指向 {% term "`configuration.yaml`" %} 中的确切行，或指出加载失败的{% term integration %}。
 2. 修复报告的问题。这通常意味着：
    - 修正 {% term "`configuration.yaml`" %} 中的 YAML 语法错误。
-   - 删除或更新已更改的配置选项。如果问题是在更新后出现的，请查看最近版本的[不向后兼容的更改](/blog/categories/core/)。
-   - 恢复问题出现之前的[备份](/integrations/backup/)。
+   - 删除或更新已更改的配置选项。如果问题是在更新后出现的，请查看最近版本的[不向后兼容的更改](/home-assistant/blog/categories/core/)。
+   - 恢复问题出现之前的[备份](/home-assistant/integrations/backup/)。
 3. 从 {% my general title="**Settings** > **System**" %} 中选择 **Restart Home Assistant** 重启 Home Assistant，或者重启您的主机。
 4. 如果 Home Assistant 正常启动，则问题已解决。如果恢复模式再次激活，则说明根本问题仍然存在。请再次查看日志以获取当前的错误。
 
@@ -50,7 +50,7 @@ related:
 
 - **YAML 语法错误**：{% term "`configuration.yaml`" %} 或任何被包含的 YAML 文件中存在错误的缩进、缺少冒号或引号不匹配。
 - **缺少被包含的文件**：{% term "`configuration.yaml`" %} 中的 `!include` 引用指向一个已不存在的文件。
-- **更新后的不向后兼容更改**：某个手动配置的选项在某个版本中被更改或移除。请查看您升级到版本的发行说明中的[不向后兼容的更改](/blog/categories/core/)部分。
+- **更新后的不向后兼容更改**：某个手动配置的选项在某个版本中被更改或移除。请查看您升级到版本的发行说明中的[不向后兼容的更改](/home-assistant/blog/categories/core/)部分。
 - **配置存储损坏**：可能在写入过程中突然断电后发生。
 
 ## 已知的限制

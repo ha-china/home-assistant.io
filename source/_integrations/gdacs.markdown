@@ -11,7 +11,7 @@ ha_domain: gdacs
 实体会随着信息源的每次更新自动生成、更新和删除。每个实体都定义了纬度和经度，会自动显示在默认地图上，或者通过定义来源 `gdacs` 显示在地图卡片上。距离作为每个实体的状态提供，并转换为所配置的单位系统（公里或英里）。
 
 <p class='img'>
-  <img src='/images/screenshots/gdacs-alerts-feed-map.png' />
+  <img src='/home-assistant/images/screenshots/gdacs-alerts-feed-map.png' />
 </p>
 
 数据每 5 分钟更新一次。
@@ -55,7 +55,7 @@ ha_domain: gdacs
 本集成会自动创建一个传感器，显示当前由本集成管理的实体数量。此外，该传感器还具有一些实用的属性，用于指示从信息源获取的数据的时效性。
 
 <p class='img'>
-  <img src='/images/screenshots/gdacs-alerts-sensor.png' />
+  <img src='/home-assistant/images/screenshots/gdacs-alerts-sensor.png' />
 </p>
 
 | 属性              | 描述 |

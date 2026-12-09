@@ -11,9 +11,9 @@ categories:
 - Hardware
 og_image: /images/blog/2024-11-cm5/art.jpg
 ---
-<img src='/images/blog/2024-11-cm5/art.jpg' alt="Home Assistant Yellow in all its glory">
+<img src='/home-assistant/images/blog/2024-11-cm5/art.jpg' alt="Home Assistant Yellow in all its glory">
 
-我们在两年多前推出了 [Home Assistant Yellow](/yellow/)，其设计理念是能够随着用户的需求而成长并扩展其功能。需要更多存储空间？加装一块 NVMe 硬盘。需要通过 Thread 使用 Matter 而不是 Zigbee？更换固件即可。
+我们在两年多前推出了 [Home Assistant Yellow](/home-assistant/yellow/)，其设计理念是能够随着用户的需求而成长并扩展其功能。需要更多存储空间？加装一块 NVMe 硬盘。需要通过 Thread 使用 Matter 而不是 Zigbee？更换固件即可。
 
 感谢 Raspberry Pi 向我们提供了早期样品，我们已经为 **Home Assistant Yellow 增加了对 Compute Module 5（CM5）的兼容性**，该支持将包含在 Home Assistant OS 14 中（同时还带来一些[其他硬件支持](#other-additions-to-haos-14)）。这为现有和未来的用户提供了一个在需要时获得更强性能的绝佳选择，但我们必须说明，对于大多数 Home Assistant 用户的需求来说，CM4 仍然绰绰有余。
 
@@ -31,7 +31,7 @@ og_image: /images/blog/2024-11-cm5/art.jpg
 
 我必须承认，把玩最新最强的硬件是很有趣的（同时也会为被替换下来的硬件找到新用途——旧的 Pi 产品是很好的 [Wyoming 卫星](https://github.com/rhasspy/wyoming-satellite)）。在大多数使用场景中，比如运行自动化或连接一个普通家庭规模的设备，大多数用户不会察觉 Green、CM4 或 CM5 之间有任何区别。
 
-对于某些高级用户的需求，CM5 可能会带来巨大的提升。一些 Pi 5 用户发现 ESPHome 编译时间有近 [3 倍的提升](https://www.youtube.com/watch?v=kaVND-M9pkA&t=415s)；在大型部署中，每台设备节省一两分钟真的会积少成多。CM5 相比 CM4 的另一个优势领域是，如果你完全在本地使用 [Assist](/voice_control/)，运行本地语音转文字处理时会表现更出色。
+对于某些高级用户的需求，CM5 可能会带来巨大的提升。一些 Pi 5 用户发现 ESPHome 编译时间有近 [3 倍的提升](https://www.youtube.com/watch?v=kaVND-M9pkA&t=415s)；在大型部署中，每台设备节省一两分钟真的会积少成多。CM5 相比 CM4 的另一个优势领域是，如果你完全在本地使用 [Assist](/home-assistant/voice_control/)，运行本地语音转文字处理时会表现更出色。
 
 ## 在 CM5 上安装
 
@@ -49,11 +49,11 @@ og_image: /images/blog/2024-11-cm5/art.jpg
 
 ## CM4 依然出色
 
-如果你已经拥有、或正打算购买搭载 CM4 的 Home Assistant [Green](/green/) 或 [Yellow](/yellow/)，两者都完全够用。三分之一的 Home Assistant 用户仍在使用 Pi 4 级别的硬件。
+如果你已经拥有、或正打算购买搭载 CM4 的 Home Assistant [Green](/home-assistant/green/) 或 [Yellow](/home-assistant/yellow/)，两者都完全够用。三分之一的 Home Assistant 用户仍在使用 Pi 4 级别的硬件。
 
-<img src='/images/blog/2024-11-cm5/analytics.png' style='border: 0;box-shadow: none;' alt="In our analytics Pi 4 class hardware is the most used SBC">
+<img src='/home-assistant/images/blog/2024-11-cm5/analytics.png' style='border: 0;box-shadow: none;' alt="In our analytics Pi 4 class hardware is the most used SBC">
 
-事实上，根据我们的[自愿参与的分析数据](https://analytics.home-assistant.io/)，使用 Pi 3 硬件的人比使用 Pi 5 硬件的人还多（当然，Pi 5 自[今年 2 月](/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/)起才获得官方支持）。Home Assistant 持续推出能在所有硬件上提升速度的更新，最近就有[更快的备份](/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/#faster-backups)和[重启](/blog/2024/03/06/release-20243/#home-assistant-boots-twice-as-fast)。这让人们能够将硬件使用更长时间，而这正是我们的最终目标 🌎。
+事实上，根据我们的[自愿参与的分析数据](https://analytics.home-assistant.io/)，使用 Pi 3 硬件的人比使用 Pi 5 硬件的人还多（当然，Pi 5 自[今年 2 月](/home-assistant/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/)起才获得官方支持）。Home Assistant 持续推出能在所有硬件上提升速度的更新，最近就有[更快的备份](/home-assistant/blog/2024/02/26/home-assistant-os-12-support-for-raspberry-pi-5/#faster-backups)和[重启](/home-assistant/blog/2024/03/06/release-20243/#home-assistant-boots-twice-as-fast)。这让人们能够将硬件使用更长时间，而这正是我们的最终目标 🌎。
 
 CM4 不仅对大多数用户来说足够强大，而且还有很长的生命周期。Raspberry Pi 甚至确认他们将**[在 2034 年之前](https://www.raspberrypi.com/products/compute-module-4/?variant=raspberry-pi-cm4001000#:~:text=Obsolescence%20Statement)💪完全支持 CM4**，并会继续生产。
 

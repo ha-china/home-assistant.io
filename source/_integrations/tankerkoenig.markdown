@@ -17,7 +17,7 @@ related:
 
 {% important %}
 tankerkoenig.de 的条款与条件规定该 API 不适用于大规模数据抓取，但并未明确提及数量限制。建议最多监控 10 个加油站，否则将发出警告。
-如果您考虑[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)，请记住请求频率应限制为每 5 分钟少于一次。
+如果您考虑[定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)，请记住请求频率应限制为每 5 分钟少于一次。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
@@ -28,7 +28,7 @@ Region name:
 API Key:
     description: "要使用的 tankerkoenig API-KEY（_参见[前提条件](#prerequisites)_）。"
 Location:
-    description: "选择搜索加油站的位置（_默认为在[入门设置](/getting-started/onboarding)期间设置的家庭位置_）"
+    description: "选择搜索加油站的位置（_默认为在[入门设置](/home-assistant/getting-started/onboarding)期间设置的家庭位置_）"
 Search radius:
     description: "在所选位置周围搜索加油站的半径，单位为公里（_默认：2 公里_）"
 Stations:
@@ -69,7 +69,7 @@ Show stations on map:
 
 ### 仅在加油站营业时显示当前燃油价格
 
-下面的示例在 {% term frontend %} 中使用常见的[传感器卡片](/dashboards/sensor/)，并添加了一个可见性条件。
+下面的示例在 {% term frontend %} 中使用常见的[传感器卡片](/home-assistant/dashboards/sensor/)，并添加了一个可见性条件。
 
 ```yaml
 graph: line
@@ -85,7 +85,7 @@ visibility:
 
 ## 故障排除
 
-在报告问题之前，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启该集成。一旦问题再次出现，请停止调试日志记录（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请下载 {% term diagnostics %} 数据。如果您已收集了调试日志和诊断数据，请将它们包含在问题报告中。
+在报告问题之前，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启该集成。一旦问题再次出现，请停止调试日志记录（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请下载 {% term diagnostics %} 数据。如果您已收集了调试日志和诊断数据，请将它们包含在问题报告中。
 
 ## 移除集成
 

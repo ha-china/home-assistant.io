@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作重新启动 FFmpeg 传感器。传感器会停止分析其数据流，并立即重新开始。当摄像头数据流中断、传感器停止工作时，此操作会很有帮助。
 
-此动作适用于 [FFmpeg motion](/integrations/ffmpeg_motion/) 和 [FFmpeg noise](/integrations/ffmpeg_noise/) 集成的二进制传感器，它们使用 [FFmpeg](/integrations/ffmpeg/) 来分析摄像头或音频数据流。
+此动作适用于 [FFmpeg motion](/home-assistant/integrations/ffmpeg_motion/) 和 [FFmpeg noise](/home-assistant/integrations/ffmpeg_noise/) 集成的二进制传感器，它们使用 [FFmpeg](/home-assistant/integrations/ffmpeg/) 来分析摄像头或音频数据流。
 
 {% include actions/ui_header.md %}
 

@@ -257,7 +257,7 @@ automation: |
 
 ### 将剩余时间显示为倒计时
 
-**Shutdown time** 传感器显示设备将何时关闭。如果您更喜欢 `HH:MM:SS` 格式的倒计时，可以基于 **Shutdown time** 传感器创建一个[模板传感器](/integrations/template/)。下面的示例每 5 秒更新一次，并在没有定时器运行时显示 `00:00:00`。请将 `sensor.water_heater_shutdown_time` 替换为您 **Shutdown time** 传感器的实体 ID。
+**Shutdown time** 传感器显示设备将何时关闭。如果您更喜欢 `HH:MM:SS` 格式的倒计时，可以基于 **Shutdown time** 传感器创建一个[模板传感器](/home-assistant/integrations/template/)。下面的示例每 5 秒更新一次，并在没有定时器运行时显示 `00:00:00`。请将 `sensor.water_heater_shutdown_time` 替换为您 **Shutdown time** 传感器的实体 ID。
 
 将以下内容添加到您的 {% term "`configuration.yaml`" %} 中：
 

@@ -50,7 +50,7 @@ TL;DR; 变更内容简要总结：
 
 关于支持虚拟环境以及在自定义 Linux 上运行 Hass.io 的声明引起了一些困惑；让我们来澄清一下。
 
-运行 Hass.io 的受支持方式[在此处记录](/installation/)
+运行 Hass.io 的受支持方式[在此处记录](/home-assistant/installation/)
 
 这也包括使用 [Generic Linux](https://github.com/home-assistant/hassio-installer) 安装程序在 Linux 上运行 Hass.io，这是一种受支持的方法。
 

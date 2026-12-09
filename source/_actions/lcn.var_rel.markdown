@@ -76,7 +76,7 @@ device_id:
 variable:
   description: >
     变量、设定点或阈值的名称。请参阅
-    [变量和单位](/integrations/lcn/#variables-and-units)。
+    [变量和单位](/home-assistant/integrations/lcn/#variables-and-units)。
   required: true
   type: string
 value:
@@ -88,7 +88,7 @@ value:
 unit_of_measurement:
   description: >
     值的单位。请参阅
-    [变量和单位](/integrations/lcn/#variables-and-units)。如果未提供，
+    [变量和单位](/home-assistant/integrations/lcn/#variables-and-units)。如果未提供，
     则假定为 `native`。
   required: false
   type: string

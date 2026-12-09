@@ -8,7 +8,7 @@ related:
 
 自动化编辑器可让您创建和编辑自动化。您可以直接在 Home Assistant 用户界面的可视化编辑器中操作，无需编写任何 YAML，也可以在 YAML 编辑器中进行编辑。可视化编辑器会引导您逐步选择触发器、可选的条件以及要运行的动作。
 
-如果您是自动化新手，请从[教程：创建你的第一个自动化](/getting-started/automation/)开始。它会一步一步地引导您在可视化编辑器中创建您的第一个自动化。
+如果您是自动化新手，请从[教程：创建你的第一个自动化](/home-assistant/getting-started/automation/)开始。它会一步一步地引导您在可视化编辑器中创建您的第一个自动化。
 
 ## 查找和整理自动化
 
@@ -28,7 +28,7 @@ related:
 
 没有 `id` 的自动化无法被选中。只有您在 YAML 文件中编写的自动化才可能缺少 `id`。
 
-此表格的使用方式与 Home Assistant 中的其他表格相同。具体步骤请参阅[使用表格](/docs/organizing/tables/)。要在表格中使用类别，请参阅[类别](/docs/organizing/categories/)。
+此表格的使用方式与 Home Assistant 中的其他表格相同。具体步骤请参阅[使用表格](/home-assistant/docs/organizing/tables/)。要在表格中使用类别，请参阅[类别](/home-assistant/docs/organizing/categories/)。
 
 ## 在可视化编辑器中编辑自动化
 
@@ -36,7 +36,7 @@ related:
 2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
     - 结果：可视化编辑器打开，您可以编辑该自动化。
 3. 可选：要添加 YAML 示例（例如文档中的示例），请复制 YAML，然后在编辑器中按 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。
-    - 示例可以是一个完整的自动化、单个触发器、条件或动作。有关可尝试的示例，请参阅[自动化：Home Assistant 启动时发送通知](/integrations/homeassistant/#automation-send-a-notification-when-home-assistant-starts)。
+    - 示例可以是一个完整的自动化、单个触发器、条件或动作。有关可尝试的示例，请参阅[自动化：Home Assistant 启动时发送通知](/home-assistant/integrations/homeassistant/#automation-send-a-notification-when-home-assistant-starts)。
     - 如果您先选中了触发器、条件或动作，则粘贴的触发器、条件或动作会添加到其后。
     - 否则，如果自动化已有内容或未保存的更改，**粘贴的自动化**对话框会询问是**追加**粘贴的 YAML 还是**替换**现有内容。
 4. 选择**保存**。
@@ -63,7 +63,7 @@ related:
 
 ## 重命名自动化并添加详细信息
 
-保存新自动化时，您需要为其命名。您可以稍后更改名称，并添加描述、[类别](/docs/organizing/categories/)、[标签](/docs/organizing/labels/)和[区域](/docs/organizing/areas/)。
+保存新自动化时，您需要为其命名。您可以稍后更改名称，并添加描述、[类别](/home-assistant/docs/organizing/categories/)、[标签](/home-assistant/docs/organizing/labels/)和[区域](/home-assistant/docs/organizing/areas/)。
 
 1. 打开自动化。
 2. 在顶部栏中，选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**重命名**。
@@ -78,7 +78,7 @@ related:
 
 ## 更改自动化的模式
 
-[模式](/docs/automation/modes/)决定了当自动化仍在运行时再次启动会发生什么。
+[模式](/home-assistant/docs/automation/modes/)决定了当自动化仍在运行时再次启动会发生什么。
 
 使用蓝图的自动化没有模式选项。
 
@@ -117,7 +117,7 @@ related:
 
 ### 重命名触发器、条件或动作
 
-名称可以让您在长自动化以及[追踪](/docs/automation/testing/#traces)中更容易找到触发器、条件或动作。
+名称可以让您在长自动化以及[追踪](/home-assistant/docs/automation/testing/#traces)中更容易找到触发器、条件或动作。
 
 1. 在行的右侧，选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**重命名**。
 2. 输入名称，然后选择**提交**。
@@ -235,4 +235,4 @@ related:
 
 ## 排查自动化缺失问题
 
-如果您看不到您的自动化，请参阅[我的自动化未出现在 UI 中](/docs/automation/troubleshooting/#my-automation-doesnt-appear-in-the-ui)。
+如果您看不到您的自动化，请参阅[我的自动化未出现在 UI 中](/home-assistant/docs/automation/troubleshooting/#my-automation-doesnt-appear-in-the-ui)。

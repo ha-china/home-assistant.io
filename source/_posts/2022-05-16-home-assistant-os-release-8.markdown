@@ -12,7 +12,7 @@ og_image: /images/blog/2022-05-16-os8/social.png
 ---
 <a href='https://github.com/home-assistant/operating-system/releases/tag/8.0'>
 <img title='Home Assistant OS Release 8' alt='Home Assistant OS Release 8 Logo'
-     src='/images/blog/2022-05-16-os8/social.png' style='border: 0;box-shadow: none;'>
+     src='/home-assistant/images/blog/2022-05-16-os8/social.png' style='border: 0;box-shadow: none;'>
 </a>
 
 Home Assistant OS 8.0 稳定版现已发布！
@@ -45,7 +45,7 @@ Home Assistant OS 8.0 稳定版现已发布！
 
 对于 Generic x86-64、OVA 以及新的 Generic AArch64，Home Assistant 现在使用 GRUB2 作为引导加载程序。GRUB2（GRand Unified Bootloader）是大多数 Linux 发行版所使用的事实标准引导加载程序。从 Barebox 切换到 GRUB2 的主要原因是 Barebox 缺少 AArch64 UEFI 启动支持。我们还期望 GRUB2 更加稳定，尤其是在桌面风格的 x86-64 系统上，因为通用 Linux 发行版都使用 GRUB2，所以它的用户要多得多。不过，我们实际上在 RC 阶段遇到了 GRUB2 的一个 bug，希望这只是个例。🤞
 
-<img src='/images/blog/2022-05-16-os8/haos-grub2-menu.png' alt='Screenshot showing GRUB2 menu of Home Assistant OS'>
+<img src='/home-assistant/images/blog/2022-05-16-os8/haos-grub2-menu.png' alt='Screenshot showing GRUB2 menu of Home Assistant OS'>
 
 启动菜单显示两个启动槽位。通常您无需在此更改选择，除非您有意想启动之前安装的 Home Assistant OS 版本。
 

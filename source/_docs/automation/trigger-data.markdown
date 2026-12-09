@@ -3,7 +3,7 @@ title: "模板中的触发器数据"
 description: "查看每种类型的触发器传递给自动化模板的数据，以及自动化的状态和运行上下文。"
 ---
 
-当触发器启动自动化时，触发器会向自动化传递关于发生了什么的数据，例如哪个实体发生了变化，以及它的旧状态和新状态。你可以在条件和动作的[模板](/docs/templating/)中使用这些触发器数据。例如，你可以关闭触发自动化的那盏灯，或者在通知中放入触发它的传感器的名称。
+当触发器启动自动化时，触发器会向自动化传递关于发生了什么的数据，例如哪个实体发生了变化，以及它的旧状态和新状态。你可以在条件和动作的[模板](/home-assistant/docs/templating/)中使用这些触发器数据。例如，你可以关闭触发自动化的那盏灯，或者在通知中放入触发它的传感器的名称。
 
 ## 模板变量
 
@@ -24,14 +24,14 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 要了解触发器传递哪些属性，可以查看一次真实运行的触发器数据：
 
-- 在自动化编辑器中，当触发器响应时，选择其所在行上的 **Triggered** 消息。**Triggering event detail** 对话框会显示触发器数据。详情请参阅[检查是什么触发了自动化](/docs/automation/testing/#checking-what-triggered-an-automation)。
-- 在一次运行的[追踪](/docs/automation/testing/#traces)中，选择该触发器。在 **Step details** 下的 **Changed variables** 中会显示触发器数据。
+- 在自动化编辑器中，当触发器响应时，选择其所在行上的 **Triggered** 消息。**Triggering event detail** 对话框会显示触发器数据。详情请参阅[检查是什么触发了自动化](/home-assistant/docs/automation/testing/#checking-what-triggered-an-automation)。
+- 在一次运行的[追踪](/home-assistant/docs/automation/testing/#traces)中，选择该触发器。在 **Step details** 下的 **Changed variables** 中会显示触发器数据。
 
-当你使用 **Run actions** 运行自动化的动作，或使用 **Trigger automation** 动作启动自动化时，没有触发器数据。`trigger.platform` 为 `None`，使用其他触发器属性的模板会失败。要使用真实的触发器数据测试自动化，请[使用模拟触发器](/docs/automation/testing/#using-a-simulated-trigger-to-test-an-automation)。
+当你使用 **Run actions** 运行自动化的动作，或使用 **Trigger automation** 动作启动自动化时，没有触发器数据。`trigger.platform` 为 `None`，使用其他触发器属性的模板会失败。要使用真实的触发器数据测试自动化，请[使用模拟触发器](/home-assistant/docs/automation/testing/#using-a-simulated-trigger-to-test-an-automation)。
 
 ## 触发器属性
 
-模板变量 `trigger` 包含启动自动化的[触发器](/docs/automation/trigger/)的数据。所有触发器都包含一些共享属性，每种类型的触发器还会添加自己的属性。
+模板变量 `trigger` 包含启动自动化的[触发器](/home-assistant/docs/automation/trigger/)的数据。所有触发器都包含一些共享属性，每种类型的触发器还会添加自己的属性。
 
 ### 所有触发器的属性
 
@@ -39,7 +39,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 - `trigger.platform`：触发器的类型，例如 `state` 或 `calendar`。对于键中包含点的触发器，例如[实体触发器](#entity-triggers)，它是完整的触发器键，例如 `light.turned_on`。
 - `trigger.alias`：触发器的别名，如果触发器没有别名则为 `None`。
-- `trigger.id`：触发器的 [`id`](/docs/automation/trigger/#trigger-id)。如果你没有设置 `id`，则与 `trigger.idx` 相同。要根据哪个触发器启动了自动化而执行不同的操作，请使用 [**Triggered by**](/conditions/trigger/) 条件。
+- `trigger.id`：触发器的 [`id`](/home-assistant/docs/automation/trigger/#trigger-id)。如果你没有设置 `id`，则与 `trigger.idx` 相同。要根据哪个触发器启动了自动化而执行不同的操作，请使用 [**Triggered by**](/home-assistant/conditions/trigger/) 条件。
 - `trigger.idx`：触发器在触发器列表中的位置，以字符串表示。第一个触发器是 `"0"`，因此要与字符串比较，例如 `trigger.idx == "0"`。
 
 大多数触发器还包含 `trigger.description`，这是一段描述是什么触发了自动化的简短文本，例如 `state of light.kitchen`。[句子](#sentence-triggers)触发器和[持久通知](#persistent-notification-triggers)触发器不包含 `trigger.description`。
@@ -60,12 +60,12 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 其他一些具有完整触发器键的触发器包含不同的属性：
 
 - 本页描述的[日历](#calendar-triggers)、[月亮](#moon-triggers)和[太阳](#sun-triggers)触发器
-- [**Timer remaining time reached**](/triggers/timer.remaining_time_reached/#trigger-variables)，在其自己的页面上描述
-- 待办事项触发器，例如 [**To-do item added**](/triggers/todo.item_added/#trigger-variables)，在其自己的页面上描述
+- [**Timer remaining time reached**](/home-assistant/triggers/timer.remaining_time_reached/#trigger-variables)，在其自己的页面上描述
+- 待办事项触发器，例如 [**To-do item added**](/home-assistant/triggers/todo.item_added/#trigger-variables)，在其自己的页面上描述
 
 ### 日历触发器
 
-以下是[**Calendar** 触发器](/integrations/calendar/#automation)可用的属性。
+以下是[**Calendar** 触发器](/home-assistant/integrations/calendar/#automation)可用的属性。
 
 - `trigger.platform`：`calendar`。对于 **Calendar event started** 和 **Calendar event ended** 触发器，它是完整的触发器键：`calendar.event_started` 或 `calendar.event_ended`。
 - `trigger.event`：触发器事件类型，为 `start` 或 `end`。
@@ -87,7 +87,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 设备触发器
 
-以下是[**Device** 触发器](/triggers/device/)可用的属性。
+以下是[**Device** 触发器](/home-assistant/triggers/device/)可用的属性。
 
 设备触发器建立在另一种类型的触发器之上，例如[状态](#state-triggers)、[数值状态](#numeric-state-triggers)、[事件](#event-triggers)或[地理位置区域](#zone-triggers)触发器。它包含该触发器的属性，但 `trigger.platform` 除外：
 
@@ -95,9 +95,9 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 事件触发器
 
-当配置的事件类型的[事件](/docs/configuration/events/)触发时，事件触发器会做出响应。
+当配置的事件类型的[事件](/home-assistant/docs/configuration/events/)触发时，事件触发器会做出响应。
 
-以下是[**Manual event received** 触发器](/triggers/event/)可用的属性。
+以下是[**Manual event received** 触发器](/home-assistant/triggers/event/)可用的属性。
 
 - `trigger.platform`：`event`。
 - `trigger.event`：匹配到的事件对象。
@@ -107,7 +107,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 地理位置触发器
 
-以下是[**Geolocation** 触发器](/triggers/geo_location/)可用的属性。
+以下是[**Geolocation** 触发器](/home-assistant/triggers/geo_location/)可用的属性。
 
 - `trigger.platform`：`geo_location`。
 - `trigger.entity_id`：地理位置实体的实体 ID。
@@ -119,21 +119,21 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### Home Assistant 触发器
 
-对于自动化，推荐使用 Home Assistant 触发器，而不是 [homeassistant_start 或 homeassistant_stop 事件](/docs/configuration/events/#homeassistant_start-homeassistant_started)。
+对于自动化，推荐使用 Home Assistant 触发器，而不是 [homeassistant_start 或 homeassistant_stop 事件](/home-assistant/docs/configuration/events/#homeassistant_start-homeassistant_started)。
 
 具有完整触发器键的 Home Assistant 触发器包含以下属性：
 
-- [**Restart required**](/triggers/homeassistant.restart_required/)（`homeassistant.restart_required`）：`trigger.sources`，按域名列出请求重启的集成。`trigger.description` 为 `Home Assistant restart required`。
-- [**Host reboot required**](/triggers/homeassistant.host_reboot_required/)（`homeassistant.host_reboot_required`）：没有更多属性。`trigger.description` 为 `host reboot required`。
+- [**Restart required**](/home-assistant/triggers/homeassistant.restart_required/)（`homeassistant.restart_required`）：`trigger.sources`，按域名列出请求重启的集成。`trigger.description` 为 `Home Assistant restart required`。
+- [**Host reboot required**](/home-assistant/triggers/homeassistant.host_reboot_required/)（`homeassistant.host_reboot_required`）：没有更多属性。`trigger.description` 为 `host reboot required`。
 
-以下是[**Home Assistant** 触发器](/triggers/homeassistant/)可用的属性。
+以下是[**Home Assistant** 触发器](/home-assistant/triggers/homeassistant/)可用的属性。
 
 - `trigger.platform`：`homeassistant`。
 - `trigger.event`：触发器事件类型，为 `start` 或 `shutdown`。
 
 ### 月亮触发器
 
-以下是[**Moon phase changed**](/triggers/moon.phase_changed/) 触发器可用的属性。
+以下是[**Moon phase changed**](/home-assistant/triggers/moon.phase_changed/) 触发器可用的属性。
 
 - `trigger.platform`：`moon.phase_changed`。
 - `trigger.phase`：新的月相，例如 `full_moon`。
@@ -142,7 +142,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### MQTT 触发器
 
-以下是[**MQTT message received** 触发器](/triggers/mqtt/)可用的属性。
+以下是[**MQTT message received** 触发器](/home-assistant/triggers/mqtt/)可用的属性。
 
 - `trigger.platform`：`mqtt`。
 - `trigger.topic`：接收到载荷的主题。
@@ -152,7 +152,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 数值状态触发器
 
-以下是[**Numeric state crossed threshold** 触发器](/triggers/numeric_state/)可用的属性。
+以下是[**Numeric state crossed threshold** 触发器](/home-assistant/triggers/numeric_state/)可用的属性。
 
 - `trigger.platform`：`numeric_state`。
 - `trigger.entity_id`：触发器监视的实体 ID。
@@ -164,7 +164,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 持久通知触发器
 
-以下是[**Persistent notification** 触发器](/triggers/persistent_notification/)可用的属性。
+以下是[**Persistent notification** 触发器](/home-assistant/triggers/persistent_notification/)可用的属性。
 
 - `trigger.platform`：`persistent_notification`。
 - `trigger.update_type`：持久通知更新的类型：`added`、`removed` 或 `updated`。
@@ -176,12 +176,12 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 句子触发器
 
-以下是[**Sentence** 触发器](/triggers/conversation/)可用的属性。
+以下是[**Sentence** 触发器](/home-assistant/triggers/conversation/)可用的属性。
 
 - `trigger.platform`：`conversation`。
 - `trigger.sentence`：你所说或所输入的句子的文本。
 - `trigger.slots`：包含匹配到的槽位值的对象。
-- `trigger.details`：按名称包含匹配到的槽位详细信息的对象，例如[通配符](/triggers/conversation/#sentence-wildcards)。每个详细信息包含：
+- `trigger.details`：按名称包含匹配到的槽位详细信息的对象，例如[通配符](/home-assistant/triggers/conversation/#sentence-wildcards)。每个详细信息包含：
   - `name`：槽位的名称。
   - `text`：匹配到的文本。
   - `value`：输出值。更多信息请参阅[列表](https://contributors.home-assistant.io/translate/voice/template-syntax/#lists)。
@@ -191,7 +191,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 状态触发器
 
-以下是[**State changed** 触发器](/triggers/state/)可用的属性。
+以下是[**State changed** 触发器](/home-assistant/triggers/state/)可用的属性。
 
 - `trigger.platform`：`state`。
 - `trigger.entity_id`：触发器监视的实体 ID。
@@ -202,7 +202,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 太阳触发器
 
-以下是[**Sun** 触发器](/docs/automation/trigger/#sun-trigger)可用的属性。
+以下是[**Sun** 触发器](/home-assistant/docs/automation/trigger/#sun-trigger)可用的属性。
 
 - `trigger.platform`：`sun`。
 - `trigger.event`：刚刚发生的事件：`sunset` 或 `sunrise`。
@@ -219,7 +219,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 标签触发器
 
-以下是[**Tag** 触发器](/triggers/tag/)可用的属性。
+以下是[**Tag** 触发器](/home-assistant/triggers/tag/)可用的属性。
 
 - `trigger.platform`：`tag`。
 - `trigger.event`：`tag_scanned` 事件对象。
@@ -229,7 +229,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 模板触发器
 
-以下是[**Template** 触发器](/triggers/template/)可用的属性。
+以下是[**Template** 触发器](/home-assistant/triggers/template/)可用的属性。
 
 - `trigger.platform`：`template`。
 - `trigger.entity_id`：导致变化的实体 ID。
@@ -241,7 +241,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 时间触发器
 
-以下是[**Time** 触发器](/triggers/time/)可用的属性。
+以下是[**Time** 触发器](/home-assistant/triggers/time/)可用的属性。
 
 - `trigger.platform`：`time`。
 - `trigger.now`：触发时间触发器的 DateTime 对象，为你所在的本地时区。
@@ -249,14 +249,14 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 时间模式触发器
 
-以下是[**Time pattern** 触发器](/triggers/time_pattern/)可用的属性。
+以下是[**Time pattern** 触发器](/home-assistant/triggers/time_pattern/)可用的属性。
 
 - `trigger.platform`：`time_pattern`。
-- `trigger.now`：触发时间模式触发器的 DateTime 对象，为你所在的本地时区。如果触发器每秒响应一次，例如使用 `seconds: "*"`，则 `trigger.now` 为 UTC 时间。在这种情况下要获取本地时间，请使用 [`as_local(trigger.now)`](/template-functions/as_local/)。
+- `trigger.now`：触发时间模式触发器的 DateTime 对象，为你所在的本地时区。如果触发器每秒响应一次，例如使用 `seconds: "*"`，则 `trigger.now` 为 UTC 时间。在这种情况下要获取本地时间，请使用 [`as_local(trigger.now)`](/home-assistant/template-functions/as_local/)。
 
 ### Webhook 触发器
 
-以下是[**Webhook** 触发器](/triggers/webhook/)可用的属性。
+以下是[**Webhook** 触发器](/home-assistant/triggers/webhook/)可用的属性。
 
 - `trigger.platform`：`webhook`。
 - `trigger.webhook_id`：被触发的 webhook ID。
@@ -266,7 +266,7 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ### 地理位置区域触发器
 
-以下是[**Zone** 触发器](/docs/automation/trigger/#zone-trigger)可用的属性。
+以下是[**Zone** 触发器](/home-assistant/docs/automation/trigger/#zone-trigger)可用的属性。
 
 - `trigger.platform`：`zone`。
 - `trigger.entity_id`：触发器监视的实体 ID。
@@ -279,14 +279,14 @@ description: "查看每种类型的触发器传递给自动化模板的数据，
 
 ## 自动化的状态
 
-模板变量 `this` 包含自动化被触发那一刻、新运行开始之前的自动化[状态对象]。你也可以在 [`trigger_variables`](/docs/automation/trigger/#trigger-variables) 中使用 `this`。在{% term actions %}运行期间，`this` 不会改变，即使自动化的状态发生了变化。要了解是谁或什么导致了这次运行，请参阅[运行的上下文](#context-of-the-run)。
+模板变量 `this` 包含自动化被触发那一刻、新运行开始之前的自动化[状态对象]。你也可以在 [`trigger_variables`](/home-assistant/docs/automation/trigger/#trigger-variables) 中使用 `this`。在{% term actions %}运行期间，`this` 不会改变，即使自动化的状态发生了变化。要了解是谁或什么导致了这次运行，请参阅[运行的上下文](#context-of-the-run)。
 
 以下是 `this` 最有用的属性：
 
 - `this.attributes.last_triggered`：本次运行之前自动化上次运行的时间，如果自动化从未运行过则为 `None`。只有当自动化的条件满足时，运行才会被计入。可以用它来限制自动化执行操作的频率，例如，最多每小时发送一次通知。
 - `this.entity_id`：自动化的实体 ID。用它来引用自动化本身，例如在{% term blueprint %}中，因为你事先不知道实体 ID。
 - `this.attributes.friendly_name`：自动化的名称。
-- `this.attributes.current`：已经存在的自动化运行的数量。在 **Queued** 模式下，这包括在队列中等待的运行。仅当自动化的[模式](/docs/automation/modes/)为 **Parallel** 或 **Queued** 时才有用。
+- `this.attributes.current`：已经存在的自动化运行的数量。在 **Queued** 模式下，这包括在队列中等待的运行。仅当自动化的[模式](/home-assistant/docs/automation/modes/)为 **Parallel** 或 **Queued** 时才有用。
 - `this.attributes.id`：自动化的 ID（如果有）。
 
 ## 运行的上下文

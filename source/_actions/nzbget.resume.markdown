@@ -8,7 +8,7 @@ related_actions:
   - nzbget.set_speed
 ---
 
-**NZBGet: 恢复**动作在 NZBGet 下载队列被暂停后重新启动它。它是[暂停](/actions/nzbget.pause/)的对应操作。
+**NZBGet: 恢复**动作在 NZBGet 下载队列被暂停后重新启动它。它是[暂停](/home-assistant/actions/nzbget.pause/)的对应操作。
 
 这非常适合自动恢复下载，例如在视频通话结束后恢复下载，或在夜间网络空闲时进行下载。
 

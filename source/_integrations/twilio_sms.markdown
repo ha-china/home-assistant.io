@@ -9,7 +9,7 @@ ha_domain: twilio_sms
 
 ## 前提条件
 
-- 首先设置 [Twilio](/integrations/twilio/) 集成。
+- 首先设置 [Twilio](/home-assistant/integrations/twilio/) 集成。
 - 如果您计划向美国收件人发送消息，请在设置此集成之前查看 [Twilio 的消息注册要求](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc)。Twilio 不接受个人用途的消息程序（例如仅发送给自己、家人或朋友的消息）进行 A2P 10DLC 注册或免费电话验证。详情请参阅 [Twilio 的个人用途限制](https://www.twilio.com/docs/api/errors/30532)。
 
 ## 配置
@@ -38,7 +38,7 @@ name:
 
 ### 用法
 
-Twilio 是一个通知平台，因此可以通过调用 notify 动作来控制它，[具体描述见此处](/integrations/notify/)。它会向通知 **target** 中的所有 E.164 电话号码发送通知。关于电话号码的格式，请参阅上文关于 `from_number` 配置变量的说明。也可以使用 `whatsapp:+123456789` 向 Whatsapp 用户发送通知。
+Twilio 是一个通知平台，因此可以通过调用 notify 动作来控制它，[具体描述见此处](/home-assistant/integrations/notify/)。它会向通知 **target** 中的所有 E.164 电话号码发送通知。关于电话号码的格式，请参阅上文关于 `from_number` 配置变量的说明。也可以使用 `whatsapp:+123456789` 向 Whatsapp 用户发送通知。
 
 可以通过设置可选的 `media_url` 变量在消息中包含媒体。根据 Twilio 文档，仅支持 `.gif`、`.png` 或 `.jpeg` 内容，并且此功能[仅在美国和加拿大受支持。][mms]
 

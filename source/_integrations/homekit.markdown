@@ -13,7 +13,7 @@ ha_domain: homekit
 
 {% tip %}
 如果您想通过 Home Assistant 控制仅支持 HomeKit 的设备，
-请查看 [HomeKit Device](/integrations/homekit_controller/) 集成，
+请查看 [HomeKit Device](/home-assistant/integrations/homekit_controller/) 集成，
 它可以将支持 HomeKit 的设备接入 Home Assistant。
 {% endtip %}
 
@@ -325,7 +325,7 @@ Home Assistant 启动后，实体（entity）（取决于过滤器）如果[受�
 设置完成后，您应该能够通过 Apple 的 Home 和 Siri 控制 Home Assistant 的集成。
 
 <p class='img'>
-  <img src='/images/screenshots/homekit_pairing_example.png' />
+  <img src='/home-assistant/images/screenshots/homekit_pairing_example.png' />
 </p>
 
 ## 迁移 Home Assistant 安装
@@ -408,7 +408,7 @@ homekit:
 
 ## 配置过滤器
 
-默认情况下，除[隐藏实体](/docs/configuration/customizing-entities/#hidden-entities)和分类实体（config、diagnostic 和 system 实体）之外的所有实体都会被包含。要限制哪些实体暴露给 `HomeKit`，您可以使用 `filter` 参数。请记住，只有[受支持的集成](#supported-integrations)才能被添加。
+默认情况下，除[隐藏实体](/home-assistant/docs/configuration/customizing-entities/#hidden-entities)和分类实体（config、diagnostic 和 system 实体）之外的所有实体都会被包含。要限制哪些实体暴露给 `HomeKit`，您可以使用 `filter` 参数。请记住，只有[受支持的集成](#supported-integrations)才能被添加。
 
 ```yaml
 # Example filter to include specified domains and exclude specified entities
@@ -431,7 +431,7 @@ homekit:
 
 即使在启用了网络隔离的临时 Docker 容器中（例如，不使用主机网络），也可以使用 `advertise_ip` 选项来运行此集成。
 
-您可能需要在 Home Assistant 的[网络配置](/integrations/network)中设置其使用的默认网络接口。
+您可能需要在 Home Assistant 的[网络配置](/home-assistant/integrations/network)中设置其使用的默认网络接口。
 
 要使用 `advertise_ip`，请将该选项添加到您的 `homekit` 配置中：
 
@@ -624,7 +624,7 @@ homekit:
 
 #### 配件未出现在家庭应用中（用于配对）- 使用 macvtap 适配器的 Libvirt QEMU/KVM 虚拟机
 
-详情请参阅[零配置网络](/integrations/zeroconf/#troubleshooting)集成。
+详情请参阅[零配置网络](/home-assistant/integrations/zeroconf/#troubleshooting)集成。
 
 #### 配对卡住 - zeroconf 错误
 
@@ -679,7 +679,7 @@ homekit:
 
 `device_class: tv` 或 `device_class: receiver` 的媒体播放器实体将在运行 iOS 12.2/macOS 10.14.4 或更高版本的设备上显示为电视或接收器配件。如有需要，请尝试从 HomeKit 中移除该实体然后重新添加，尤其是当该 `media_player` 之前被暴露为一系列开关时。对现有配件所做的任何更改（包括更改支持的功能），在该配件从 HomeKit 中移除并重新添加之前都不会生效。参见[重置配件](#resetting-accessories)。
 
-[通用媒体播放器](/integrations/universal/#harmony-remote-example)有一个示例，展示如何使用它来包装现有实体，使其能够在 HomeKit 中用作电视配件。
+[通用媒体播放器](/home-assistant/integrations/universal/#harmony-remote-example)有一个示例，展示如何使用它来包装现有实体，使其能够在 HomeKit 中用作电视配件。
 
 #### 无法控制电视媒体播放器的音量？
 
@@ -687,7 +687,7 @@ homekit:
 
 #### 摄像头视频无法串流
 
-确保 [`ffmpeg`](/integrations/ffmpeg) 集成配置正确。验证您的视频流可以直接使用 `ffplay <stream_source>` 或 [VLC Media Player](https://www.videolan.org/) 播放。如果您更改了摄像头的实体配置，可能需要[重置配件](#resetting-accessories)。
+确保 [`ffmpeg`](/home-assistant/integrations/ffmpeg) 集成配置正确。验证您的视频流可以直接使用 `ffplay <stream_source>` 或 [VLC Media Player](https://www.videolan.org/) 播放。如果您更改了摄像头的实体配置，可能需要[重置配件](#resetting-accessories)。
 
 #### 摄像头串流不稳定或缓慢
 
@@ -715,7 +715,7 @@ HomeKit 摄像头快照在拍摄快照期间会占用 HomeKit 连接。为避免
 
 #### 重置配件
 
-您可以使用[重置配件](/actions/homekit.reset_accessory/)动作（action）配合一个或多个实体 ID 来重置配置可能已更改的配件。这在将媒体播放器的设备类别更改为 `tv`、关联电池，或 Home Assistant 为现有实体添加新的 HomeKit 功能支持时非常有用。
+您可以使用[重置配件](/home-assistant/actions/homekit.reset_accessory/)动作（action）配合一个或多个实体 ID 来重置配置可能已更改的配件。这在将媒体播放器的设备类别更改为 `tv`、关联电池，或 Home Assistant 为现有实体添加新的 HomeKit 功能支持时非常有用。
 
 在较早版本的 Home Assistant 上，您可以通过从 HomeKit 中移除该实体（通过[过滤器](#configure-filter)）然后重新添加配件来重置配件。
 
@@ -723,7 +723,7 @@ HomeKit 摄像头快照在拍摄快照期间会占用 HomeKit 连接。为避免
 
 #### 取消配对与重新配对
 
-HomeKit 集成会记住每个已配对设备的公钥。有时，由于配对失败，设备配对的公钥可能会丢失。如果一个或多个设备将配件显示为不可用，则可能需要取消配对并重新配对设备，以确保集成拥有每个已配对客户端的公钥。[取消配对配件或桥接器](/actions/homekit.unpair/)动作将强制移除所有配对，并允许与配件重新配对。从 UI 设置 HomeKit 时，这避免了有时耗时的删除并创建新实例的过程。
+HomeKit 集成会记住每个已配对设备的公钥。有时，由于配对失败，设备配对的公钥可能会丢失。如果一个或多个设备将配件显示为不可用，则可能需要取消配对并重新配对设备，以确保集成拥有每个已配对客户端的公钥。[取消配对配件或桥接器](/home-assistant/actions/homekit.unpair/)动作将强制移除所有配对，并允许与配件重新配对。从 UI 设置 HomeKit 时，这避免了有时耗时的删除并创建新实例的过程。
 
 配件的行为将如同首次设置一样，因此您需要恢复名称、分组、房间、场景和/或自动化设置。
 

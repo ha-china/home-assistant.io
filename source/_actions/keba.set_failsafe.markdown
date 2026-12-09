@@ -9,7 +9,7 @@ related_actions:
 
 使用此动作配置 Keba 充电桩的失效保护（failsafe）模式。失效保护模式在 Home Assistant 停止发送更新时保护充电过程。启用后，充电桩会在超时后回退到定义的电流，从而在没有监控的情况下安全地继续充电。
 
-如果启用失效保护模式，请确保在配置的超时时间内定期调用[设置电流](/actions/keba.set_current/)。否则，充电桩将应用回退电流。
+如果启用失效保护模式，请确保在配置的超时时间内定期调用[设置电流](/home-assistant/actions/keba.set_current/)。否则，充电桩将应用回退电流。
 
 {% caution %}
 使用此动作会改变充电桩的状态。请谨慎使用。

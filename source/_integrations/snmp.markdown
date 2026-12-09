@@ -21,7 +21,7 @@ Home Assistant 目前支持以下设备类型：
 
 ## 在线检测
 
-以下 OID 对应各种常见路由器品牌的当前 MAC 地址表。这些表反映了网络上最近出现的所有设备。然而，由于设备通常在预定义的超时时间（通常为设备最后一次在网络上活动后的 5-15 分钟，具体取决于制造商的实现）之后才会从这些内部表中移除，因此这对于[设备跟踪](/integrations/device_tracker/)的效果不如预期。如果需要接近实时的数值，建议改用 [Ping](/integrations/ping) 或 [Nmap](/integrations/nmap_tracker) 集成。
+以下 OID 对应各种常见路由器品牌的当前 MAC 地址表。这些表反映了网络上最近出现的所有设备。然而，由于设备通常在预定义的超时时间（通常为设备最后一次在网络上活动后的 5-15 分钟，具体取决于制造商的实现）之后才会从这些内部表中移除，因此这对于[设备跟踪](/home-assistant/integrations/device_tracker/)的效果不如预期。如果需要接近实时的数值，建议改用 [Ping](/home-assistant/integrations/ping) 或 [Nmap](/home-assistant/integrations/nmap_tracker) 集成。
 
 | 品牌     | 设备/固件                         | OID                                             |
 | -------- | -------------------------------- | ----------------------------------------------- |
@@ -89,7 +89,7 @@ priv_key:
   type: string
 {% endconfiguration %}
 
-有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/integrations/device_tracker/)。
+有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/home-assistant/integrations/device_tracker/)。
 
 {% include integrations/using_templates.md %}
 
@@ -137,7 +137,7 @@ default_value:
   required: false
   type: string
 device_class:
-  description: 设置[设备的类别](/integrations/sensor#device-class)，改变前端显示的设备状态和图标。
+  description: 设置[设备的类别](/home-assistant/integrations/sensor#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 host:
@@ -174,7 +174,7 @@ priv_protocol:
   type: string
   default: 'none'
 state_class:
-  description: 传感器的 [state_class](/integrations/sensor/#state-class)。
+  description: 传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。
   required: false
   type: string
 unique_id:
@@ -182,7 +182,7 @@ unique_id:
   required: false
   type: string
 unit_of_measurement:
-  description: 定义传感器的测量单位（如有）。设置 `device_class` 后，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。
+  description: 定义传感器的测量单位（如有）。设置 `device_class` 后，单位必须是[该设备类别所列单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。
   required: false
   type: string
 username:
@@ -191,7 +191,7 @@ username:
   type: string
   default: ''
 value_template:
-  description: "定义用于解析值的[模板](/docs/templating/where-to-use/#processing-incoming-data)。"
+  description: "定义用于解析值的[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)。"
   required: false
   type: template
 version:

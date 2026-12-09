@@ -80,7 +80,7 @@ updater:
 除了上述收集的数据外，服务器还会使用你的 IP 地址进行地理位置 IP 查询，以确定你所在的城市。关于这一点，我们要非常非常明确地说明：__Home Assistant updater 不会：将你的 IP 地址存储在数据库中，也不会提交来自你 `configuration.yaml` 的位置信息。__
 
 <p class='img'>
-  <img src='/images/blog/2016-10-flash-briefing-updater-hacktoberfest/map.png' />
+  <img src='/home-assistant/images/blog/2016-10-flash-briefing-updater-hacktoberfest/map.png' />
   对我的 IP 进行地理查询解析为奥克兰（Oakland），其经纬度指向该城市的地理中心。
 </p>
 
@@ -122,7 +122,7 @@ Home Assistant 最近冒出了一个疯狂的想法，觉得自己已经无所�
 现在我知道每天早上如何以最佳方式前往[我真正的工作地点][runway]了（不，Home Assistant _不是_我真正的工作，虽然有时候看起来像是）。显然这不是最好的家庭自动化示例，但我想你明白我的意思。我可以预见这可以用来告诉你家中夜间发生的任何重大事件，或者为你播报超本地化的天气预报。借助音频支持，你甚至可以用自己的新闻源替换所有默认的 Alexa Flash Briefing 来源。Home Assistant 同时支持文本和音频内容，以及在 Alexa 应用中显示数据。我还想指出，与现有的 Skill 集成不同，Flash Briefing API _不_要求 HTTPS（_但如果可能的话，你仍然应该使用 HTTPS_）。欲了解更多信息，请查看新的[文档][flash-briefing-docs]。
 
 <p class='img'>
-  <img src='/images/blog/2016-10-flash-briefing-updater-hacktoberfest/stay-classy.jpg'>
+  <img src='/home-assistant/images/blog/2016-10-flash-briefing-updater-hacktoberfest/stay-classy.jpg'>
   保持风度，圣地亚哥。（这很好笑，因为 balloob 住在圣地亚哥））
 </p>
 

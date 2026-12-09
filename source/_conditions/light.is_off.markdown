@@ -60,8 +60,8 @@ behavior:
 ## 了解更多
 
 {% include conditions/unavailable_targets.md entities="lights" %}
-- 若要改为在灯处于开启状态时限制自动化，请使用[灯已开启](/conditions/light.is_on/)。
-- 与[灯已关闭](/triggers/light.turned_off/)触发器配合使用，仅在灯切换到关闭状态时作出反应。
+- 若要改为在灯处于开启状态时限制自动化，请使用[灯已开启](/home-assistant/conditions/light.is_on/)。
+- 与[灯已关闭](/home-assistant/triggers/light.turned_off/)触发器配合使用，仅在灯切换到关闭状态时作出反应。
 
 {% include conditions/try_it.md %}
 

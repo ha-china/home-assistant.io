@@ -38,7 +38,7 @@ ha_category: Configuration
 - 具有唯一 ID 的实体：实体 ID 可以自由更改，只要它遵循 `<domain>.<id>` 格式且不与其他实体冲突即可。如果你更改了实体 ID，请记得更新自动化和仪表盘中的引用。
 - 没有唯一 ID 的实体：实体 ID 被视为固定标识符，无法更改。
 
-如果你的实体没有唯一 ID，你仍然可以通过 YAML 中的[手动自定义选项](/docs/configuration/customizing-entities/)调整某些属性。
+如果你的实体没有唯一 ID，你仍然可以通过 YAML 中的[手动自定义选项](/home-assistant/docs/configuration/customizing-entities/)调整某些属性。
 
 ### 如何删除没有唯一 ID 的实体？
 
@@ -51,7 +51,7 @@ ha_category: Configuration
 
 这取决于集成。
 
-- 如果你在 YAML 中创建了该实体，请查看其集成的文档中是否有 `unique_id` 选项。一些集成（例如 [Template](/integrations/template/) 和 [MQTT](/integrations/mqtt/)）允许你自己设置唯一 ID。一旦实体具有了唯一 ID，你就可以在用户界面中重命名它并更改其设置。
+- 如果你在 YAML 中创建了该实体，请查看其集成的文档中是否有 `unique_id` 选项。一些集成（例如 [Template](/home-assistant/integrations/template/) 和 [MQTT](/home-assistant/integrations/mqtt/)）允许你自己设置唯一 ID。一旦实体具有了唯一 ID，你就可以在用户界面中重命名它并更改其设置。
 - 如果集成不提供该选项，你就无法自己添加唯一 ID。它必须来自集成，因为每次 Home Assistant 启动时，它都需要识别相同的设备或服务。
 
 如果某个集成不提供唯一 ID，可以对其进行改进以支持此功能。欢迎贡献。请参阅[开发者文档](https://contributors.home-assistant.io/core/)开始上手，并参阅[实体注册表文档](https://contributors.home-assistant.io/core/entities/registry/)了解更多关于唯一 ID 的信息。

@@ -23,7 +23,7 @@ related:
 1. 确保网关已通电，并与 Home Assistant 连接到同一网络。
 2. 选择 **提交** 以开始发现。Home Assistant 将搜索网关，最长持续 3 分钟。
 3. 在发现进行期间，按一次 DALI 网关设备上的 **Reset** 按钮。网关会在按下按钮后立即响应。
-   ![按下 DALI 网关上的 Reset 按钮](/images/integrations/sunricher_dali_center/gateway_reset_button.png)
+   ![按下 DALI 网关上的 Reset 按钮](/home-assistant/images/integrations/sunricher_dali_center/gateway_reset_button.png)
 
 设置完成后，网关将显示在 {% my integrations title="**Settings** > **Devices & services**" %} 下。支持多个网关，每个网关都有自己的一组实体。
 

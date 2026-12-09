@@ -27,7 +27,7 @@ related:
 - **None**（`NoneType` 或 `None`）：值的缺失。当某个东西不存在时返回。
 - **列表**（List）：一组有序的值，用方括号书写。例如：`[1, 2, 3]` 或 `['kitchen', 'bedroom']`。也称为数组（array）或序列（sequence）。
 - **字典**（`dict`）：一组键/值对，用花括号书写。例如：`{'temp': 22, 'humidity': 54}`。也称为映射（map 或 mapping）。
-- **可迭代对象**（Iterable）：可以**一次性**遍历的值序列。也称为生成器（generator）。像 [`map`](/template-functions/map/)、[`select`](/template-functions/select/) 和 [`selectattr`](/template-functions/selectattr/) 这样的过滤器会返回可迭代对象。在将其转换为列表之前，你无法对它们计数、索引或使用两次。详细内容见[下文](#iterables-look-like-lists-but-are-not)。
+- **可迭代对象**（Iterable）：可以**一次性**遍历的值序列。也称为生成器（generator）。像 [`map`](/home-assistant/template-functions/map/)、[`select`](/home-assistant/template-functions/select/) 和 [`selectattr`](/home-assistant/template-functions/selectattr/) 这样的过滤器会返回可迭代对象。在将其转换为列表之前，你无法对它们计数、索引或使用两次。详细内容见[下文](#iterables-look-like-lists-but-are-not)。
 - **日期时间**（Datetime）：带有日期、时间和时区的某一时刻。由 `now()` 和状态上的 `last_changed` 属性返回。
 
 ## 为什么类型很重要
@@ -70,13 +70,13 @@ output: "41.0"
 
 每种类型都有一个对应的过滤器（和函数）来将值转换为该类型：
 
-- [`| float(default)`](/template-functions/float/)：转换为小数。如果值无法转换，则使用默认值。
-- [`| int(default)`](/template-functions/int/)：转换为整数。小数部分会被舍弃。
-- [`| string`](/template-functions/string/)：将任何内容转换为文本。
-- [`| bool(default)`](/template-functions/bool/)：转换为 `True` 或 `False`。
-- [`| list`](/template-functions/list/)：将可迭代对象具体化为列表。
+- [`| float(default)`](/home-assistant/template-functions/float/)：转换为小数。如果值无法转换，则使用默认值。
+- [`| int(default)`](/home-assistant/template-functions/int/)：转换为整数。小数部分会被舍弃。
+- [`| string`](/home-assistant/template-functions/string/)：将任何内容转换为文本。
+- [`| bool(default)`](/home-assistant/template-functions/bool/)：转换为 `True` 或 `False`。
+- [`| list`](/home-assistant/template-functions/list/)：将可迭代对象具体化为列表。
 
-[`float`](/template-functions/float/)、[`int`](/template-functions/int/) 和 [`bool`](/template-functions/bool/) 的 `default` 参数是转换失败时使用的后备值（例如，报告 `unavailable` 的传感器）。
+[`float`](/home-assistant/template-functions/float/)、[`int`](/home-assistant/template-functions/int/) 和 [`bool`](/home-assistant/template-functions/bool/) 的 `default` 参数是转换失败时使用的后备值（例如，报告 `unavailable` 的传感器）。
 
 {% example %}
 template: |
@@ -103,11 +103,11 @@ output: |
 
 Home Assistant 中返回可迭代对象的过滤器有：
 
-- [`map`](/template-functions/map/)
-- [`select`](/template-functions/select/)
-- [`reject`](/template-functions/reject/)
-- [`selectattr`](/template-functions/selectattr/)
-- [`rejectattr`](/template-functions/rejectattr/)
+- [`map`](/home-assistant/template-functions/map/)
+- [`select`](/home-assistant/template-functions/select/)
+- [`reject`](/home-assistant/template-functions/reject/)
+- [`selectattr`](/home-assistant/template-functions/selectattr/)
+- [`rejectattr`](/home-assistant/template-functions/rejectattr/)
 
 如果你尝试直接对可迭代对象计数，会得到一个错误：
 
@@ -127,7 +127,7 @@ template: |
 output: "3"
 {% endexample %}
 
-你会在 Home Assistant 模板中到处看到过滤器链末尾的 `| list`。它不是可有可无的装饰，而是让结果可计数、可排序、可复用的关键步骤。一个好习惯：如果你要将 [`map`](/template-functions/map/)、[`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)、[`selectattr`](/template-functions/selectattr/) 或 [`rejectattr`](/template-functions/rejectattr/) 的结果输入到任何需要列表的地方，请加上 `| list`。
+你会在 Home Assistant 模板中到处看到过滤器链末尾的 `| list`。它不是可有可无的装饰，而是让结果可计数、可排序、可复用的关键步骤。一个好习惯：如果你要将 [`map`](/home-assistant/template-functions/map/)、[`select`](/home-assistant/template-functions/select/)、[`reject`](/home-assistant/template-functions/reject/)、[`selectattr`](/home-assistant/template-functions/selectattr/) 或 [`rejectattr`](/home-assistant/template-functions/rejectattr/) 的结果输入到任何需要列表的地方，请加上 `| list`。
 
 ## 从列表和字典中获取元素
 
@@ -135,7 +135,7 @@ output: "3"
 
 ### 从列表中获取
 
-使用 [`first`](/template-functions/first/) 和 [`last`](/template-functions/last/) 过滤器获取首尾元素，或使用带索引的方括号访问特定位置。索引从 `0` 开始，负数从末尾开始计数。
+使用 [`first`](/home-assistant/template-functions/first/) 和 [`last`](/home-assistant/template-functions/last/) 过滤器获取首尾元素，或使用带索引的方括号访问特定位置。索引从 `0` 开始，负数从末尾开始计数。
 
 {% example %}
 template: |
@@ -180,7 +180,7 @@ output: "[1, 2, 3]"
 
 ## 检查你拥有的是什么类型
 
-当你不确定某个值是什么类型时，可以使用 [`typeof`](/template-functions/typeof/) 来检查它：
+当你不确定某个值是什么类型时，可以使用 [`typeof`](/home-assistant/template-functions/typeof/) 来检查它：
 
 {% example %}
 template: |
@@ -203,7 +203,7 @@ output: |
 
 ## 使用测试来测试类型
 
-测试（test）让你可以在 [`if` 条件](/docs/templating/loops-and-conditions/#conditions-with-if)中检查类型，而无需调用 [`typeof`](/template-functions/typeof/)：
+测试（test）让你可以在 [`if` 条件](/home-assistant/docs/templating/loops-and-conditions/#conditions-with-if)中检查类型，而无需调用 [`typeof`](/home-assistant/template-functions/typeof/)：
 
 {% example %}
 template: |
@@ -228,7 +228,7 @@ output: |
 
 `iterable` 测试对任何可以遍历的内容都为真，包括文本、列表和字典。要检查是否为列表，请使用 `list` 测试。要检查是否为集合（set）或元组（tuple），请使用 `set` 或 `tuple` 测试。
 
-有用的类型测试：`number`、[`string`](/template-functions/string/)、`boolean`、`integer`、[`float`](/template-functions/float/)、`list`、`set`、`tuple`、[`iterable`](/template-functions/iterable/)、[`mapping`](/template-functions/mapping/)、[`none`](/template-functions/none/)、[`defined`](/template-functions/defined/)。完整列表请参阅参考文档中的[比较](/template-functions/#comparison)类别。
+有用的类型测试：`number`、[`string`](/home-assistant/template-functions/string/)、`boolean`、`integer`、[`float`](/home-assistant/template-functions/float/)、`list`、`set`、`tuple`、[`iterable`](/home-assistant/template-functions/iterable/)、[`mapping`](/home-assistant/template-functions/mapping/)、[`none`](/home-assistant/template-functions/none/)、[`defined`](/home-assistant/template-functions/defined/)。完整列表请参阅参考文档中的[比较](/home-assistant/template-functions/#comparison)类别。
 
 ## 我的模板返回什么类型？
 
@@ -254,11 +254,11 @@ output: |
 - **在没有 `| float(0)` 的情况下对传感器状态进行数学运算**。请务必先转换。
 - **将文本与数字进行比较**。`states('sensor.temp') < 20` 是在将文本与数字进行比较。请务必先使用 `| float(0)`。
 - **对文本使用 `<` 或 `>`**。文本是按字母顺序比较的，对于数字来说这很少是你想要的结果。
-- **在 [`map`](/template-functions/map/)、[`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)、[`selectattr`](/template-functions/selectattr/)、[`rejectattr`](/template-functions/rejectattr/) 之后忘记 `| list`**。结果是可迭代对象而不是列表，因此 `| count` 和 `| length` 会失败。
+- **在 [`map`](/home-assistant/template-functions/map/)、[`select`](/home-assistant/template-functions/select/)、[`reject`](/home-assistant/template-functions/reject/)、[`selectattr`](/home-assistant/template-functions/selectattr/)、[`rejectattr`](/home-assistant/template-functions/rejectattr/) 之后忘记 `| list`**。结果是可迭代对象而不是列表，因此 `| count` 和 `| length` 会失败。
 - **期望 `None` 或 `unknown` 是数字**。两者都会破坏数学运算。请使用后备值。
 
 ## 后续步骤
 
-- 有关实际调试，请参阅[调试模板](/docs/templating/debugging/)。
-- 有关处理状态的更多信息，请参阅[处理状态](/docs/templating/states/)。
-- 有关使用这些转换的示例，请参阅[常见模板模式](/docs/templating/patterns/)。
+- 有关实际调试，请参阅[调试模板](/home-assistant/docs/templating/debugging/)。
+- 有关处理状态的更多信息，请参阅[处理状态](/home-assistant/docs/templating/states/)。
+- 有关使用这些转换的示例，请参阅[常见模板模式](/home-assistant/docs/templating/patterns/)。

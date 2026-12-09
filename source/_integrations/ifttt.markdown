@@ -8,7 +8,7 @@ ha_domain: ifttt
 
 ## 前提条件
 
-为了能够接收来自 IFTTT 的事件，你的 Home Assistant 实例需要可以从网络访问，并且你需要[配置](/integrations/homeassistant/#allowlist_external_urls)外部 URL，或者在 IFTTT 集成中使用你的 Nabu Casa 账户的 webhook URL。
+为了能够接收来自 IFTTT 的事件，你的 Home Assistant 实例需要可以从网络访问，并且你需要[配置](/home-assistant/integrations/homeassistant/#allowlist_external_urls)外部 URL，或者在 IFTTT 集成中使用你的 Nabu Casa 账户的 webhook URL。
 
 {% include integrations/config_flow.md %}
 
@@ -48,7 +48,7 @@ ifttt:
 ```
 
 `key` 是你的 API 密钥，可以通过查看 [Webhooks applet](https://ifttt.com/maker_webhooks/settings) 的 **Settings** 获得。它是你在 **My Applets** > **Webhooks** > **Settings** 下找到的 URL 的最后一部分（例如，https://maker.ifttt.com/use/MYAPIKEY）。
-![Maker 频道的属性屏幕。](/images/integrations/ifttt/finding_key.png)
+![Maker 频道的属性屏幕。](/home-assistant/images/integrations/ifttt/finding_key.png)
 
 将密钥添加到你的 {% term "`configuration.yaml`" %} 文件后，重启你的 Home Assistant 实例。这将加载 IFTTT 集成，并提供一个用于触发 IFTTT 中事件的动作。
 
@@ -85,7 +85,7 @@ value3:
 
 当你的屏幕看起来像这样时，选择 **Perform action** 按钮。
 
-![测试动作。](/images/integrations/ifttt/testing_service.png)
+![测试动作。](/home-assistant/images/integrations/ifttt/testing_service.png)
 
 默认情况下，触发器会发送给 {% term "`configuration.yaml`" %} 中的所有 API 密钥。如果你想将触发器发送到特定的密钥，请使用 `target` 字段：
 
@@ -100,19 +100,19 @@ value3:
 ### 设置 applet
 
 按下 *Create* 按钮，然后在 **If This** 上点击 *Add*。搜索 *Webhooks*。
-![创建 applet。](/images/integrations/ifttt/create_applet.png)
+![创建 applet。](/home-assistant/images/integrations/ifttt/create_applet.png)
 
 选择 *Webhooks* 服务。
-![选择"Webhooks"服务。](/images/integrations/ifttt/setup_service.png)
+![选择"Webhooks"服务。](/home-assistant/images/integrations/ifttt/setup_service.png)
 
 选择 *Receive a web request*。
-![接收网络请求。](/images/integrations/ifttt/choose_webhook_trigger.png)
+![接收网络请求。](/home-assistant/images/integrations/ifttt/choose_webhook_trigger.png)
 
 你需要为发送到 IFTTT 的每个事件设置一个唯一的触发器。
-![你需要为发送到 IFTTT 的每个事件设置一个唯一的触发器。](/images/integrations/ifttt/setup_trigger.png)
+![你需要为发送到 IFTTT 的每个事件设置一个唯一的触发器。](/home-assistant/images/integrations/ifttt/setup_trigger.png)
 
 添加 *Then That* 动作。下面的示例向 IFTTT 移动应用发送通知，并将 `value1` 添加到消息中：
-![通知"then that"动作示例。](/images/integrations/ifttt/setup_then_that.png)
+![通知"then that"动作示例。](/home-assistant/images/integrations/ifttt/setup_then_that.png)
 
 ```yaml
 # Example configuration.yaml Automation entry

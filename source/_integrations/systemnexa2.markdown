@@ -58,7 +58,7 @@ Host:
 - **信号强度**
   - **描述**：Wi-Fi 信号强度（dBm）。
   - **适用设备**：全部
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ### 开关
 

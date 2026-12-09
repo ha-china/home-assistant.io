@@ -10,7 +10,7 @@ related_actions:
   - sofar.set_battery_cutoffs
 ---
 
-使用此动作可以控制[被动模式功率命令](/actions/sofar.set_passive_mode_power/)在逆变器回退到正常行为之前保持有效的时间，以及“回退”的具体含义。仅适用于带电池储能的逆变器。
+使用此动作可以控制[被动模式功率命令](/home-assistant/actions/sofar.set_passive_mode_power/)在逆变器回退到正常行为之前保持有效的时间，以及“回退”的具体含义。仅适用于带电池储能的逆变器。
 
 只有拥有管理员权限的用户才能运行此动作。
 
@@ -82,7 +82,7 @@ action:
 ## 了解更多
 
 - 此动作仅适用于带电池储能的逆变器。如果您选择的配置项不支持被动模式寄存器，该动作将报错失败，而不是静默地不执行任何操作。
-- 请在第一次调用[设置被动模式功率](/actions/sofar.set_passive_mode_power/)之前或同时设置超时时间，这样即使脚本意外停止运行，逆变器也不会无限期地继续执行过期的命令。
+- 请在第一次调用[设置被动模式功率](/home-assistant/actions/sofar.set_passive_mode_power/)之前或同时设置超时时间，这样即使脚本意外停止运行，逆变器也不会无限期地继续执行过期的命令。
 
 {% include actions/try_it.md %}
 

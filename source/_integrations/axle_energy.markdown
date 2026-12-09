@@ -48,7 +48,7 @@ Home Assistant 会在更新条目之前验证令牌。如果令牌无效或已�
 - **Event end**（事件结束）显示事件的结束时间。
 - **Events**（事件）显示当前或下一个已公布的定时事件。其摘要为 **Import**（导入）或 **Export**（导出）。当没有已知事件时（包括您已退出的情况），日历为空。
 
-您会在配置的时区中看到事件时间戳。您可以在自己的自动化中将时间戳传感器与[时间触发器](/docs/automation/trigger/#time-trigger)一起使用。[日历集成文档](/integrations/calendar/#automation)展示了如何使用开始和结束触发器，包括偏移量。
+您会在配置的时区中看到事件时间戳。您可以在自己的自动化中将时间戳传感器与[时间触发器](/home-assistant/docs/automation/trigger/#time-trigger)一起使用。[日历集成文档](/home-assistant/integrations/calendar/#automation)展示了如何使用开始和结束触发器，包括偏移量。
 
 ## Axle Energy 自动化示例
 
@@ -154,7 +154,7 @@ automation: |
 
 ### 今天晚些时候的事件
 
-创建一个可选的、用户创建的[模板辅助元素](/integrations/template/#creating-a-template-helper-from-the-user-interface)，用于显示下一个 Axle Energy 事件是否在今天晚些时候开始。该辅助元素独立于 Axle Energy 实体。当没有事件、时间戳无效、事件不在今天，或者其开始时间已过时，它显示 **关闭**。当源传感器不可用时，它显示 **不可用**。
+创建一个可选的、用户创建的[模板辅助元素](/home-assistant/integrations/template/#creating-a-template-helper-from-the-user-interface)，用于显示下一个 Axle Energy 事件是否在今天晚些时候开始。该辅助元素独立于 Axle Energy 实体。当没有事件、时间戳无效、事件不在今天，或者其开始时间已过时，它显示 **关闭**。当源传感器不可用时，它显示 **不可用**。
 
 {% details "创建一个今天晚些时候的事件辅助元素" %}
 
@@ -195,9 +195,9 @@ template: |
 
 ### 距事件开始的分钟数
 
-要进行数字倒计时，您可以从现有的 **Event start**（事件开始）和 **Event end**（事件结束）传感器创建一个可选的[模板辅助元素](/integrations/template/#creating-a-template-helper-from-the-user-interface)。该辅助元素独立于 Axle Energy 集成创建的实体。
+要进行数字倒计时，您可以从现有的 **Event start**（事件开始）和 **Event end**（事件结束）传感器创建一个可选的[模板辅助元素](/home-assistant/integrations/template/#creating-a-template-helper-from-the-user-interface)。该辅助元素独立于 Axle Energy 集成创建的实体。
 
-它显示距事件开始的分钟数，向上取整到下一个整分钟。在事件进行期间它显示 `0`，当没有事件或事件已结束时显示 **未知**，当任一源传感器不可用时显示 **不可用**。该辅助元素在任一源变化时以及每分钟开始时更新，不会向 Axle 请求数据。对于在精确事件时间的自动化，请将时间戳传感器与[时间触发器](/docs/automation/trigger/#time-trigger)一起使用。
+它显示距事件开始的分钟数，向上取整到下一个整分钟。在事件进行期间它显示 `0`，当没有事件或事件已结束时显示 **未知**，当任一源传感器不可用时显示 **不可用**。该辅助元素在任一源变化时以及每分钟开始时更新，不会向 Axle 请求数据。对于在精确事件时间的自动化，请将时间戳传感器与[时间触发器](/home-assistant/docs/automation/trigger/#time-trigger)一起使用。
 
 {% details "创建一个距事件开始分钟数的辅助元素" %}
 
@@ -232,9 +232,9 @@ template: |
 
 ### 事件剩余的分钟数
 
-要查看进行中的事件还剩多少时间，您可以从现有的 **Event start**（事件开始）和 **Event end**（事件结束）传感器创建一个可选的[模板辅助元素](/integrations/template/#creating-a-template-helper-from-the-user-interface)。该辅助元素独立于 Axle Energy 集成创建的实体。
+要查看进行中的事件还剩多少时间，您可以从现有的 **Event start**（事件开始）和 **Event end**（事件结束）传感器创建一个可选的[模板辅助元素](/home-assistant/integrations/template/#creating-a-template-helper-from-the-user-interface)。该辅助元素独立于 Axle Energy 集成创建的实体。
 
-在事件进行期间，它显示剩余的分钟数，向上取整到下一个整分钟。在事件开始之前或结束之后它显示 `0`，当任一时间戳缺失或无效时显示 **未知**，当任一源传感器不可用时显示 **不可用**。该辅助元素在任一源变化时以及每分钟开始时更新，不会向 Axle 请求数据。对于在精确事件时间的自动化，请将时间戳传感器与[时间触发器](/docs/automation/trigger/#time-trigger)一起使用。
+在事件进行期间，它显示剩余的分钟数，向上取整到下一个整分钟。在事件开始之前或结束之后它显示 `0`，当任一时间戳缺失或无效时显示 **未知**，当任一源传感器不可用时显示 **不可用**。该辅助元素在任一源变化时以及每分钟开始时更新，不会向 Axle 请求数据。对于在精确事件时间的自动化，请将时间戳传感器与[时间触发器](/home-assistant/docs/automation/trigger/#time-trigger)一起使用。
 
 {% details "创建一个剩余分钟数的辅助元素" %}
 
@@ -307,7 +307,7 @@ template: |
 
 ### 下载诊断信息
 
-如果您报告问题，请从 Axle Energy 集成[下载诊断信息](/integrations/diagnostics/)。该文件包含最新保存的事件数据、报告的退出标志，以及上一次更新是否成功。其中不包含您的 API 密钥。下载诊断信息不会向 Axle 请求另一次更新。在共享之前请先查看该文件。
+如果您报告问题，请从 Axle Energy 集成[下载诊断信息](/home-assistant/integrations/diagnostics/)。该文件包含最新保存的事件数据、报告的退出标志，以及上一次更新是否成功。其中不包含您的 API 密钥。下载诊断信息不会向 Axle 请求另一次更新。在共享之前请先查看该文件。
 
 ## 移除集成
 

@@ -16,7 +16,7 @@ related_building_blocks:
 2. 在自动化的 **然后执行** 部分或脚本的 **序列** 部分中，选择 **添加动作**。
 3. 选择 **构建块**，然后选择 **等待触发器**。
 4. 选择 **添加触发器**，并添加要等待的触发器。
-   - 你可以使用与自动化 **当** 部分相同的[触发器](/docs/automation/trigger/)。
+   - 你可以使用与自动化 **当** 部分相同的[触发器](/home-assistant/docs/automation/trigger/)。
    - 你可以添加多个触发器。当其中任意一个作出反应时，等待即结束。
 5. 可选：在 **超时** 中，输入最长等待时间。
 6. 可选：要在超时结束时停止自动化或脚本，请关闭 **超时后继续**。
@@ -84,7 +84,7 @@ wait_for_trigger:
   required: true
   type: list
 timeout:
-  description: 最长等待时间。使用与[等待时间过去（delay）](/building-blocks/delay/)相同的格式，包括模板。
+  description: 最长等待时间。使用与[等待时间过去（delay）](/home-assistant/building-blocks/delay/)相同的格式，包括模板。
   required: false
   type: [string, integer, float, map, template]
 continue_on_timeout:
@@ -100,14 +100,14 @@ continue_on_timeout:
 
 - `wait.completed`：如果触发器作出了反应，则为 `true`；如果先发生超时，则为 `false`。
 - `wait.remaining`：超时剩余时间，以秒为单位；如果未设置超时，则为 `none`。
-- `wait.trigger`：作出反应的触发器的信息，格式与自动化的[触发器数据](/docs/automation/trigger-data/#trigger-properties)相同。如果先发生超时，则为 `none`。
+- `wait.trigger`：作出反应的触发器的信息，格式与自动化的[触发器数据](/home-assistant/docs/automation/trigger-data/#trigger-properties)相同。如果先发生超时，则为 `none`。
 
 ## 须知
 
-- 等待只对等待开始后发生的变化作出反应。如果该状态已经存在，自动化或脚本会继续等待。若要在这种情况下立即继续，请使用[**等待模板**](/building-blocks/wait_template/)。有关此差异的更多信息，请参阅[触发器对变化作出反应](/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes)。
+- 等待只对等待开始后发生的变化作出反应。如果该状态已经存在，自动化或脚本会继续等待。若要在这种情况下立即继续，请使用[**等待模板**](/home-assistant/building-blocks/wait_template/)。有关此差异的更多信息，请参阅[触发器对变化作出反应](/home-assistant/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes)。
 - **超时后继续** 默认开启。要检查触发器是否作出了反应，请使用 `wait.completed`。
 - Home Assistant 重启会停止正在等待的自动化和脚本。它们不会在重启后继续。
-- 触发器可以使用等待之前定义的[触发器变量](/docs/automation/trigger/#trigger-variables)、[变量](/building-blocks/variables/)和[脚本变量](/integrations/script/#variables)。
+- 触发器可以使用等待之前定义的[触发器变量](/home-assistant/docs/automation/trigger/#trigger-variables)、[变量](/home-assistant/building-blocks/variables/)和[脚本变量](/home-assistant/integrations/script/#variables)。
 - **由以下触发** 条件只列出自动化本身的触发器，不列出等待中的触发器。要检查是哪个触发器结束了等待，请使用 `wait.trigger.id`，如[在 YAML 中使用此构建块](#using-this-building-block-in-yaml)所示。
 
 ## 示例

@@ -43,7 +43,7 @@ Home Assistant 中的 Matter 实现构建在由连接标准联盟（CSA）成员
 与这篇博文一起，我们对[我们的 Thread 文档][thread]发布了一次更新。我们解释了构成 Thread 网络的不同部分，以及如何在家中创建一个 Thread 网络。
 
 <p class='img'>
-<img src='/images/blog/2023-02-08-state-of-matter-and-thread/android-thread.png' alt='Screenshot of a Google prompt if Home Assistant can access network credentials.'>
+<img src='/home-assistant/images/blog/2023-02-08-state-of-matter-and-thread/android-thread.png' alt='Screenshot of a Google prompt if Home Assistant can access network credentials.'>
 Google Android 会询问你是否要将 Google Thread 凭据与 Home Assistant 共享。
 </p>
 
@@ -54,7 +54,7 @@ Google Android 会询问你是否要将 Google Thread 凭据与 Home Assistant �
 我们创建了这个面板的原型，你可以[在这里试用][thread-mockup]。
 
 <p class='img'>
-<a href="https://www.figma.com/proto/DDz0MNwzzxjJdeEHCamQi1/Thread?node-id=68:2863&scaling=scale-down&page-id=68:2862&starting-point-node-id=68:2863" target="_blank"><img src='/images/blog/2023-02-08-state-of-matter-and-thread/thread-mockup.png' alt='Screenshot of a Thread panel mockup.'></a>
+<a href="https://www.figma.com/proto/DDz0MNwzzxjJdeEHCamQi1/Thread?node-id=68:2863&scaling=scale-down&page-id=68:2862&starting-point-node-id=68:2863" target="_blank"><img src='/home-assistant/images/blog/2023-02-08-state-of-matter-and-thread/thread-mockup.png' alt='Screenshot of a Thread panel mockup.'></a>
 Thread 面板原型的截图。 <a href="https://www.figma.com/proto/DDz0MNwzzxjJdeEHCamQi1/Thread?node-id=68:2863&scaling=scale-down&page-id=68:2862&starting-point-node-id=68:2863" target="_blank">打开原型</a>
 </p>
 
@@ -69,7 +69,7 @@ Google 和 Apple 已更新其产品以支持 Matter 和 Thread。然而，重要
 [Home Assistant Yellow][yellow] 是我们对完美家庭自动化集线器的诠释。它由 Raspberry Pi Compute Module 4（CM4）驱动，如果你需要更多内存，可以进行升级。而且如果存储空间不足，它还有插入硬盘的空间。[而且它是开放硬件。][yellow-docs]
 
 <p class='img'>
-<img src='/images/blog/2021-09-home-assistant-yellow/overview.png' alt='Overview of Home Assistant Yellow features.'>
+<img src='/home-assistant/images/blog/2021-09-home-assistant-yellow/overview.png' alt='Overview of Home Assistant Yellow features.'>
 </p>
 
 
@@ -90,7 +90,7 @@ Home Assistant 讲究选择自由。你不必局限于在官方硬件上运行�
 我们创建了 [Home Assistant SkyConnect][skyconnect] 来提供缺失的智能家居连接。它包含一个与 Home Assistant Yellow 同系列的芯片。它开箱即用地设置为提供 Zigbee。在最新的 Home Assistant 2023.2 中，并且在使用 Home Assistant OS 时，你可以将 Home Assistant SkyConnect 变成 Thread 边界路由器。这可以通过在 {% my hardware title="**Settings** > **Hardware**" %} 中启用我们的实验性多协议支持并点击 Configure 来完成。
 
 <p class='img'>
-<img src='/images/connectzbt1/connectzbt1_isometric.png' alt='Picture of a Home Assistant SkyConnect.'>
+<img src='/home-assistant/images/connectzbt1/connectzbt1_isometric.png' alt='Picture of a Home Assistant SkyConnect.'>
 </p>
 
 Home Assistant SkyConnect 于 2022 年底通过我们的经销商网络推出（在[我们的网站][skyconnect]上点击"购买"）。许多经销商很快就卖断了货，但大多数应该很快会收到新库存。

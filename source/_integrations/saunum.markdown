@@ -166,7 +166,7 @@ Saunum Leil 控制单元支持三种桑拿类型预设，可以存储不同的�
 - **On time**
   - **描述**：Leil 触摸屏控制面板自上次重启以来的累计运行时间。
   - **单位**：秒
-  - **备注**：该传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您想跟踪使用统计信息，请在实体设置中启用它。
+  - **备注**：该传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您想跟踪使用统计信息，请在实体设置中启用它。
 
 ### Binary sensors（二进制传感器）
 

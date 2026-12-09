@@ -11,19 +11,19 @@ related_conditions:
 
 **太阳**条件检查当前时间是在日出或日落之前还是之后。您可以通过偏移量将这些时间提前或延后。例如，该条件可以在日落前一小时开始通过。
 
-这是一个较早的条件。当您选择**添加条件**时，它已不在列表中，但使用它的自动化仍会继续工作。对于新的自动化，请使用**太阳**组中的条件，例如[太阳已升起](/conditions/sun.is_up/)或[太阳高度角](/conditions/sun.elevation/)。本页面帮助您阅读和修改已经使用**太阳**条件的自动化。
+这是一个较早的条件。当您选择**添加条件**时，它已不在列表中，但使用它的自动化仍会继续工作。对于新的自动化，请使用**太阳**组中的条件，例如[太阳已升起](/home-assistant/conditions/sun.is_up/)或[太阳高度角](/home-assistant/conditions/sun.elevation/)。本页面帮助您阅读和修改已经使用**太阳**条件的自动化。
 
 ## 为新自动化选择太阳条件
 
 对于新的自动化，请改用以下条件：
 
-- 白天，从日出到日落：[太阳已升起](/conditions/sun.is_up/)
-- 夜间，从日落到日出：[太阳已落下](/conditions/sun.is_set/)
-- 日出或日落前后，代替偏移量：[太阳高度角](/conditions/sun.elevation/)
+- 白天，从日出到日落：[太阳已升起](/home-assistant/conditions/sun.is_up/)
+- 夜间，从日落到日出：[太阳已落下](/home-assistant/conditions/sun.is_set/)
+- 日出或日落前后，代替偏移量：[太阳高度角](/home-assistant/conditions/sun.elevation/)
   - 角度比固定的时间偏移量更能随季节跟随室外的光线变化。
-- 从日落到午夜：[太阳已落下](/conditions/sun.is_set/)，配合一个将**晚于**设置为 12:00 的[时间](/conditions/time/)条件
+- 从日落到午夜：[太阳已落下](/home-assistant/conditions/sun.is_set/)，配合一个将**晚于**设置为 12:00 的[时间](/home-assistant/conditions/time/)条件
   - 这适用于太阳在 12:00 之前升起并在 12:00 之后落下的任何地方。
-- 从午夜到日出：[太阳已落下](/conditions/sun.is_set/)，配合一个将**早于**设置为 12:00 的[时间](/conditions/time/)条件
+- 从午夜到日出：[太阳已落下](/home-assistant/conditions/sun.is_set/)，配合一个将**早于**设置为 12:00 的[时间](/home-assistant/conditions/time/)条件
   - 这适用于太阳在 12:00 之前升起并在 12:00 之后落下的任何地方。
 
 ## 在 UI 中编辑此条件
@@ -100,8 +100,8 @@ before_offset:
 - 将**晚于**设置为日出、**早于**设置为日落时，条件在白天通过。
 - 将**晚于**设置为日落、**早于**设置为日出时，条件在夜间通过。在这种组合下，条件从日落到午夜，以及从午夜到日出之间通过。
 - 下图显示了每种组合何时通过。在此示例中，日出时间为 06:00，日落时间为 18:00。绿色区域显示条件通过的时间。
-  ![图表显示太阳条件何时通过，日出时间为 06:00，日落时间为 18:00](/images/docs/scripts/sun-conditions.svg)
-- 在极地附近，有些日子没有日出或日落。在这些日子里，使用缺失事件的条件不会通过。[太阳已升起](/conditions/sun.is_up/)和[太阳高度角](/conditions/sun.elevation/)在这些日子里也能正常工作。
+  ![图表显示太阳条件何时通过，日出时间为 06:00，日落时间为 18:00](/home-assistant/images/docs/scripts/sun-conditions.svg)
+- 在极地附近，有些日子没有日出或日落。在这些日子里，使用缺失事件的条件不会通过。[太阳已升起](/home-assistant/conditions/sun.is_up/)和[太阳高度角](/home-assistant/conditions/sun.elevation/)在这些日子里也能正常工作。
 
 ## 示例
 
@@ -121,7 +121,7 @@ before_offset:
 - **动作**：打开灯
   - **目标**：门廊灯（`light.porch`）
 
-在新的自动化中，请改用[太阳已落下](/conditions/sun.is_set/)。
+在新的自动化中，请改用[太阳已落下](/home-assistant/conditions/sun.is_set/)。
 
 {% details "YAML example for a porch light at night" %}
 
@@ -157,7 +157,7 @@ automation: |
 - **动作**：打开窗帘罩
   - **目标**：卧室百叶窗（`cover.bedroom_blinds`）
 
-在新的自动化中，请改用[太阳高度角](/conditions/sun.elevation/)。选择一个与您想要的光线相匹配的角度，例如高于 5°。太阳到达该角度的时间会随季节变化。如果您需要精确的日出后 30 分钟，请在 YAML 中保留**太阳**条件。
+在新的自动化中，请改用[太阳高度角](/home-assistant/conditions/sun.elevation/)。选择一个与您想要的光线相匹配的角度，例如高于 5°。太阳到达该角度的时间会随季节变化。如果您需要精确的日出后 30 分钟，请在 YAML 中保留**太阳**条件。
 
 {% details "YAML example for opening the blinds after sunrise" %}
 

@@ -18,7 +18,7 @@ related_functions:
 
 `regex_search` 模板过滤器会在字符串中的任意位置搜索正则表达式（regex）模式。正则表达式是一种特殊的文本模式，用于描述你要查找的内容，例如"一串数字"或"单词 error"。如果在字符串中的任意位置找到该模式，则返回 `true`，否则返回 `false`。
 
-当你需要检查某段文本是否包含特定模式、而不关心它出现在哪里时，这个功能非常有用。例如，你可能想检查传感器的状态中是否包含数字、查看错误消息中是否提到某个特定关键词，或者测试设备的固件版本字符串是否包含某种特定格式。与 [`regex_match`](/template-functions/regex_match/)（只检查字符串开头）不同，`regex_search` 会扫描整个字符串。
+当你需要检查某段文本是否包含特定模式、而不关心它出现在哪里时，这个功能非常有用。例如，你可能想检查传感器的状态中是否包含数字、查看错误消息中是否提到某个特定关键词，或者测试设备的固件版本字符串是否包含某种特定格式。与 [`regex_match`](/home-assistant/template-functions/regex_match/)（只检查字符串开头）不同，`regex_search` 会扫描整个字符串。
 
 {% include template_functions/usage.md %}
 
@@ -74,8 +74,8 @@ output: "true"
 
 ## 使用须知
 
-- 返回 `true` 或 `false`，而不是匹配到的文本。如需提取匹配内容，请使用 [`regex_findall`](/template-functions/regex_findall/)。
-- 在字符串中的任意位置进行匹配。如需要求匹配必须位于字符串开头，请使用 [`regex_match`](/template-functions/regex_match/)。
+- 返回 `true` 或 `false`，而不是匹配到的文本。如需提取匹配内容，请使用 [`regex_findall`](/home-assistant/template-functions/regex_findall/)。
+- 在字符串中的任意位置进行匹配。如需要求匹配必须位于字符串开头，请使用 [`regex_match`](/home-assistant/template-functions/regex_match/)。
 
 {% include template_functions/try_it.md %}
 

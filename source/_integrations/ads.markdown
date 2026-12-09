@@ -73,7 +73,7 @@ name:
   required: false
   type: string
 device_class:
-  description: 设置[设备类别](/integrations/binary_sensor/#device-class)，从而改变前端显示的设备状态和图标。
+  description: 设置[设备类别](/home-assistant/integrations/binary_sensor/#device-class)，从而改变前端显示的设备状态和图标。
   required: false
   type: string
 {% endconfiguration %}
@@ -239,7 +239,7 @@ name:
   type: string
 device_class:
   required: false
-  description: 设置[设备类别](/integrations/cover/#device-class)，从而改变前端显示的设备状态和图标。
+  description: 设置[设备类别](/home-assistant/integrations/cover/#device-class)，从而改变前端显示的设备状态和图标。
   type: device_class
 {% endconfiguration %}
 

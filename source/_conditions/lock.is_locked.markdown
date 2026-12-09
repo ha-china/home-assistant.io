@@ -58,7 +58,7 @@ behavior:
   default: any
 for:
   description: >
-    锁必须保持上锁多长时间条件才通过。接受时长值，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    锁必须保持上锁多长时间条件才通过。接受时长值，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -72,7 +72,7 @@ for:
 
 {% include conditions/unavailable_targets.md entities="locks" %}
 - 当您想避免因短暂的状态变化而触发操作时，请使用 **For at least**。
-- 要检查门是否未上锁，请使用[锁已解锁](/conditions/lock.is_unlocked/)。
+- 要检查门是否未上锁，请使用[锁已解锁](/home-assistant/conditions/lock.is_unlocked/)。
 
 {% include conditions/try_it.md %}
 

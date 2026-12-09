@@ -17,7 +17,7 @@ related_functions:
 
 `multiply` 过滤器会将值转换为浮点数（float），然后乘以指定的量。如果该值无法转换为数字，它会返回你提供的默认值，而不是抛出错误。
 
-这是缩放 {% term sensor %} 数值的便捷简写方式。无需先转换为浮点数再相乘，你可以一步完成。常见用途包括单位换算（瓦特转千瓦、摄氏度转华氏度）、将费率应用于能耗读数，或将百分比缩放到不同的范围。关于加法，请参阅 [`add`](/template-functions/add/)。
+这是缩放 {% term sensor %} 数值的便捷简写方式。无需先转换为浮点数再相乘，你可以一步完成。常见用途包括单位换算（瓦特转千瓦、摄氏度转华氏度）、将费率应用于能耗读数，或将百分比缩放到不同的范围。关于加法，请参阅 [`add`](/home-assistant/template-functions/add/)。
 
 {% include template_functions/usage.md %}
 

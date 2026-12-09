@@ -28,7 +28,7 @@ Audio Codec:
 
 ### 媒体播放器实体
 
-此集成将连接到 Jellyfin 服务器的每个媒体会话设置为 Home Assistant 中的[媒体播放器](/integrations/media_player/)。这些实体显示媒体信息、播放进度和播放控制。
+此集成将连接到 Jellyfin 服务器的每个媒体会话设置为 Home Assistant 中的[媒体播放器](/home-assistant/integrations/media_player/)。这些实体显示媒体信息、播放进度和播放控制。
 
 ### 遥控器实体
 
@@ -52,23 +52,23 @@ script: |
 
 {% include integrations/actions.md %}
 
-Jellyfin 媒体播放器实体还支持以下共享的[媒体播放器动作](/integrations/media_player/#list-of-actions)，具体取决于 Jellyfin 客户端的功能：
+Jellyfin 媒体播放器实体还支持以下共享的[媒体播放器动作](/home-assistant/integrations/media_player/#list-of-actions)，具体取决于 Jellyfin 客户端的功能：
 
-- [浏览媒体](/actions/media_player.browse_media/)
-- [搜索媒体](/actions/media_player.search_media/)
-- [播放指定媒体](/actions/media_player.play_media/)
-- [播放媒体](/actions/media_player.media_play/)
-- [暂停媒体](/actions/media_player.media_pause/)
-- [播放/暂停媒体](/actions/media_player.media_play_pause/)
-- [停止媒体](/actions/media_player.media_stop/)
-- [跳转媒体](/actions/media_player.media_seek/)
-- [设置媒体播放器音量](/actions/media_player.volume_set/)，如果客户端支持设置音量
-- [调高媒体播放器音量](/actions/media_player.volume_up/)和[调低媒体播放器音量](/actions/media_player.volume_down/)，如果客户端支持设置音量
-- [静音/取消静音媒体播放器](/actions/media_player.volume_mute/)，如果客户端支持静音和取消静音
+- [浏览媒体](/home-assistant/actions/media_player.browse_media/)
+- [搜索媒体](/home-assistant/actions/media_player.search_media/)
+- [播放指定媒体](/home-assistant/actions/media_player.play_media/)
+- [播放媒体](/home-assistant/actions/media_player.media_play/)
+- [暂停媒体](/home-assistant/actions/media_player.media_pause/)
+- [播放/暂停媒体](/home-assistant/actions/media_player.media_play_pause/)
+- [停止媒体](/home-assistant/actions/media_player.media_stop/)
+- [跳转媒体](/home-assistant/actions/media_player.media_seek/)
+- [设置媒体播放器音量](/home-assistant/actions/media_player.volume_set/)，如果客户端支持设置音量
+- [调高媒体播放器音量](/home-assistant/actions/media_player.volume_up/)和[调低媒体播放器音量](/home-assistant/actions/media_player.volume_down/)，如果客户端支持设置音量
+- [静音/取消静音媒体播放器](/home-assistant/actions/media_player.volume_mute/)，如果客户端支持静音和取消静音
 
-Jellyfin 支持[播放指定媒体](/actions/media_player.play_media/)动作的 `next` 和 `add` 排队选项。`play` 和 `replace` 选项会替换当前播放队列，就像未设置 `enqueue` 一样。`media_content_type` 的选择对 Jellyfin 通常无关紧要，可以在此处提供任何字符串以通过验证。
+Jellyfin 支持[播放指定媒体](/home-assistant/actions/media_player.play_media/)动作的 `next` 和 `add` 排队选项。`play` 和 `replace` 选项会替换当前播放队列，就像未设置 `enqueue` 一样。`media_content_type` 的选择对 Jellyfin 通常无关紧要，可以在此处提供任何字符串以通过验证。
 
-要找到您想要播放的内容的 `media_content_id`，请使用[浏览媒体](/actions/media_player.browse_media/)和[搜索媒体](/actions/media_player.search_media/)动作浏览或搜索您的媒体库。
+要找到您想要播放的内容的 `media_content_id`，请使用[浏览媒体](/home-assistant/actions/media_player.browse_media/)和[搜索媒体](/home-assistant/actions/media_player.search_media/)动作浏览或搜索您的媒体库。
 
 ## Jellyfin 自动化示例
 

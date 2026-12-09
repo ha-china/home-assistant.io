@@ -28,7 +28,7 @@ related_actions:
 
 {% options_ui %}
 Item name or UID:
-  description: 要移除项目的名称。如果存在同名项目，请改用该项目的 UID。您可以通过[获取待办列表项目](/actions/todo.get_items/)操作找到 UID。
+  description: 要移除项目的名称。如果存在同名项目，请改用该项目的 UID。您可以通过[获取待办列表项目](/home-assistant/actions/todo.get_items/)操作找到 UID。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
@@ -59,7 +59,7 @@ item:
 
 ## 了解更多
 
-- 要一次性移除所有已完成的项目，请改用[移除已完成的待办列表项目](/actions/todo.remove_completed_items/)。
+- 要一次性移除所有已完成的项目，请改用[移除已完成的待办列表项目](/home-assistant/actions/todo.remove_completed_items/)。
 
 {% include actions/try_it.md %}
 

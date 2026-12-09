@@ -37,7 +37,7 @@ ha_domain: novy_cooker_hood
 
 {% include integrations/radio_frequency_controlled.md %}
 
-发射器必须支持 433.92&nbsp;MHz <abbr title="On-Off Keying">OOK</abbr> 传输。例如，您可以使用 [ESPHome](/integrations/esphome/) 或 [Broadlink](/integrations/broadlink/) 设备。
+发射器必须支持 433.92&nbsp;MHz <abbr title="On-Off Keying">OOK</abbr> 传输。例如，您可以使用 [ESPHome](/home-assistant/integrations/esphome/) 或 [Broadlink](/home-assistant/integrations/broadlink/) 设备。
 
 您还需要抽油烟机的配对码。新抽油烟机的配对码为 1；如果您的配对码已被更改，请按照 Novy 手册中的按键组合读取它。遥控器的绿色 LED 闪烁一次表示配对码 1，闪烁两次表示配对码 2，依此类推，最多到 10。
 

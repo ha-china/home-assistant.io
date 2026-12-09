@@ -15,7 +15,7 @@ ha_domain: vizio
 
 ## 前提条件
 
-您的设备必须与 Home Assistant 连接到同一网络。如果启用了 [Zeroconf](/integrations/zeroconf/) 发现功能，您的设备将被自动发现，您可以从发现的卡片开始设置。
+您的设备必须与 Home Assistant 连接到同一网络。如果启用了 [Zeroconf](/home-assistant/integrations/zeroconf/) 发现功能，您的设备将被自动发现，您可以从发现的卡片开始设置。
 
 电视需要访问令牌才能与 Home Assistant 通信。您无需事先准备：在设置过程中将访问令牌字段留空，集成将引导您完成配对过程，配对过程中电视屏幕上会显示一个 PIN 码。回音壁不需要访问令牌。
 

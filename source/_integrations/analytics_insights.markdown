@@ -6,9 +6,9 @@ ha_domain: analytics_insights
 
 **Analytics Insights** {% term integration %} 集成（integration）可让您将集成使用统计信息获取到 Home Assistant 中。
 数据来自 [Home Assistant Analytics](https://analytics.home-assistant.io/)。
-有关收集分析数据的组件的更多信息，请查看 [Analytics](/integrations/analytics)。
+有关收集分析数据的组件的更多信息，请查看 [Analytics](/home-assistant/integrations/analytics)。
 
-自定义集成（custom integration）要显示出来，必须列在 [Marketplace](/integrations/marketplace/) 中。列入之后，其统计数据可能需要几天时间才能可用。
+自定义集成（custom integration）要显示出来，必须列在 [Marketplace](/home-assistant/integrations/marketplace/) 中。列入之后，其统计数据可能需要几天时间才能可用。
 
 {% include integrations/config_flow.md %}
 

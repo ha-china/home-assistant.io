@@ -60,7 +60,7 @@ Prefix:
 
 此集成不会按照自己的计划进行备份。Home Assistant 每次在创建备份并将该存储桶作为位置时，都会将备份上传到您的存储桶。该位置会列在您的存储桶名称下方。
 
-要按计划进行备份，请[设置自动备份](/common-tasks/general/backups/#setting-up-an-automatic-backup-process)并[启用该存储桶作为自动备份的位置](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)。您也可以在[创建手动备份](/common-tasks/general/backups/#creating-a-manual-backup)时选择它。
+要按计划进行备份，请[设置自动备份](/home-assistant/common-tasks/general/backups/#setting-up-an-automatic-backup-process)并[启用该存储桶作为自动备份的位置](/home-assistant/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)。您也可以在[创建手动备份](/home-assistant/common-tasks/general/backups/#creating-a-manual-backup)时选择它。
 
 ## 故障排除
 

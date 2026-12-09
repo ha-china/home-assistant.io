@@ -168,7 +168,7 @@ output: "0"
 
 你可能以为 `count` 最后会是 3（或者有多少盏灯开着就是多少），但事实并非如此。循环内部的 `set count = count + 1` 每次都会创建一个全新的 `count`，它只存在于那一次循环迭代中。外层的 `count` 从未改变。
 
-解决办法是使用 [`namespace`](/template-functions/namespace/)。可以把命名空间想象成一个存放值的小盒子。对盒子内部内容的修改会保留下来，因为你更新的是盒子本身，而不是替换它。
+解决办法是使用 [`namespace`](/home-assistant/template-functions/namespace/)。可以把命名空间想象成一个存放值的小盒子。对盒子内部内容的修改会保留下来，因为你更新的是盒子本身，而不是替换它。
 
 {% example %}
 template: |
@@ -180,7 +180,7 @@ template: |
 output: "3"
 {% endexample %}
 
-第一次看到会觉得奇怪，但很快就会习惯。每当需要在循环内部计数或累积结果时，就使用 [`namespace`](/template-functions/namespace/)。
+第一次看到会觉得奇怪，但很快就会习惯。每当需要在循环内部计数或累积结果时，就使用 [`namespace`](/home-assistant/template-functions/namespace/)。
 
 ## 提前跳出循环
 
@@ -215,10 +215,10 @@ output: |
 
 你可能会在其他 Jinja 文档中看到 `{% do %}`。它运行一个表达式但不输出任何内容，在原生 Jinja 中，它常用于像 `{% do items.append(value) %}` 这样修改列表的操作。
 
-Home Assistant 的模板环境是沙箱化的。出于安全考虑，像 `.append()`、`.pop()` 和 `.update()` 这类修改（mutation）方法是被禁止的，因此在 Home Assistant 模板中很少需要用到 `{% do %}`。要在循环迭代之间累积列表或计数器，请改用带 `{% set %}` 的 [`namespace`](/template-functions/namespace/)。
+Home Assistant 的模板环境是沙箱化的。出于安全考虑，像 `.append()`、`.pop()` 和 `.update()` 这类修改（mutation）方法是被禁止的，因此在 Home Assistant 模板中很少需要用到 `{% do %}`。要在循环迭代之间累积列表或计数器，请改用带 `{% set %}` 的 [`namespace`](/home-assistant/template-functions/namespace/)。
 
 ## 下一步
 
-- 有关可在 `if` 条件中使用的过滤器和测试的完整列表，请参阅[模板函数参考](/template-functions/)。
-- 常见的计数和聚合模式请查看[常见模板模式](/docs/templating/patterns/)页面。
-- 在 YAML 中使用这些语句时，请随时参考 [YAML 中的模板](/docs/templating/yaml/)页面以了解引号规则。
+- 有关可在 `if` 条件中使用的过滤器和测试的完整列表，请参阅[模板函数参考](/home-assistant/template-functions/)。
+- 常见的计数和聚合模式请查看[常见模板模式](/home-assistant/docs/templating/patterns/)页面。
+- 在 YAML 中使用这些语句时，请随时参考 [YAML 中的模板](/home-assistant/docs/templating/yaml/)页面以了解引号规则。

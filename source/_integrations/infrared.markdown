@@ -18,18 +18,18 @@ related:
 **红外** {% term integration %} 允许你使用 Home Assistant 向红外受控设备发送命令，或从红外遥控器接收信号。该集成充当以下组件之间的抽象层：
 
 - 红外遥控适配器（代理）硬件
-- 通过集成红外遥控适配器来提供红外实体的集成（例如 [ESPHome](/integrations/esphome/) 或 [SMLIGHT SLZB](/integrations/smlight/)）
-- 设备专用集成（例如 [LG Infrared](/integrations/lg_infrared/) 或 [Samsung Infrared](/integrations/samsung_infrared/)）
+- 通过集成红外遥控适配器来提供红外实体的集成（例如 [ESPHome](/home-assistant/integrations/esphome/) 或 [SMLIGHT SLZB](/home-assistant/integrations/smlight/)）
+- 设备专用集成（例如 [LG Infrared](/home-assistant/integrations/lg_infrared/) 或 [Samsung Infrared](/home-assistant/integrations/samsung_infrared/)）
 
-本页介绍 **红外** 集成。要详细了解红外控制，请参阅[红外](/connectivity/infrared/)。
+本页介绍 **红外** 集成。要详细了解红外控制，请参阅[红外](/home-assistant/connectivity/infrared/)。
 
 你无需触碰手持遥控器，即可从 Home Assistant 控制红外受控设备。你也可以将手持遥控器发出的信号发送到 Home Assistant。下图展示了这如何通过各项集成实现。
 
-<p class='img'><img class='invertDark' src='/images/integrations/infrared/infrared-overview.png' alt="示意图：红外集成如何通过遥控适配器集成，将设备集成连接到红外遥控适配器。">
+<p class='img'><img class='invertDark' src='/home-assistant/images/integrations/infrared/infrared-overview.png' alt="示意图：红外集成如何通过遥控适配器集成，将设备集成连接到红外遥控适配器。">
 红外集成如何通过遥控适配器集成，将设备集成连接到红外遥控适配器。
 </p>
 
-红外 {% term entity %} 表示一个[红外发射器](/connectivity/infrared/#infrared-emitter)或一个[红外接收器](/connectivity/infrared/#infrared-receiver)。
+红外 {% term entity %} 表示一个[红外发射器](/home-assistant/connectivity/infrared/#infrared-emitter)或一个[红外接收器](/home-assistant/connectivity/infrared/#infrared-receiver)。
 
 {% include integrations/building_block_integration.md %}
 
@@ -51,14 +51,14 @@ Home Assistant 以 UTC 存储该时间戳，例如 `2026-01-01T12:00:00.123+00:0
 
 ## 设备类别
 
-设备类别告诉 Home Assistant 某个红外实体是发射器还是接收器。Home Assistant 使用设备类别来选择图标和默认名称，并在[红外遥控适配器列表](/connectivity/infrared/#viewing-your-infrared-remote-adapters)中显示每个适配器的类型。
+设备类别告诉 Home Assistant 某个红外实体是发射器还是接收器。Home Assistant 使用设备类别来选择图标和默认名称，并在[红外遥控适配器列表](/home-assistant/connectivity/infrared/#viewing-your-infrared-remote-adapters)中显示每个适配器的类型。
 
 Home Assistant 会根据实体是发送还是接收红外信号自动设置设备类别。你无法更改设备类别。
 
 ### 自动化与模板中的设备类别
 
 - 自动化：设备类别不会改变红外实体在自动化中的工作方式。
-- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `emitter`。例如，你可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
+- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `emitter`。例如，你可以[按设备类别查找实体](/home-assistant/docs/templating/patterns/#finding-entities-by-device-class)。
 
 ### 可用设备类别列表
 
@@ -69,4 +69,4 @@ Home Assistant 会根据实体是发送还是接收红外信号自动设置设�
 
 ## 故障排查
 
-有关红外控制的问题，例如设备不响应命令，请参阅[红外控制故障排查](/connectivity/infrared/#troubleshooting)。
+有关红外控制的问题，例如设备不响应命令，请参阅[红外控制故障排查](/home-assistant/connectivity/infrared/#troubleshooting)。

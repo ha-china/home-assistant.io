@@ -10,7 +10,7 @@ categories:
 - Release-Notes
 og_image: /images/blog/2021-11-NetDaemon/NetDaemonLogo.png
 ---
-<img src='/images/blog/2021-11-NetDaemon/NetDaemonLogo.png' style='border: 0;box-shadow: none; width: 25%; height: 25%; float: right;'>
+<img src='/home-assistant/images/blog/2021-11-NetDaemon/NetDaemonLogo.png' style='border: 0;box-shadow: none; width: 25%; height: 25%; float: right;'>
 
 对于喜欢使用 C# 编码的 Home Assistant 用户来说是个好消息：[NetDaemon](https://netdaemon.xyz/) 刚刚发布了其开源平台的新版本，允许您使用面向 .Net 6 的 C# 10 来编写 Home Assistant 的应用或自动化。
 

@@ -12,8 +12,8 @@ related:
 2. 确保你的设置在添加语音助手后能够以足够好的质量正常工作。
 
 3. 查看硬件选项，文档中介绍的一些选项包括：
-- [ATOM Echo](/voice_control/thirteen-usd-voice-remote/)
-- [ESP32-S3-BOX 设备](/voice_control/s3_box_voice_assistant/)
-- 对于[固定电话设置](/voice_control/worlds-most-private-voice-assistant/)，请确保拥有 [VOIP](/integrations/voip/)
+- [ATOM Echo](/home-assistant/voice_control/thirteen-usd-voice-remote/)
+- [ESP32-S3-BOX 设备](/home-assistant/voice_control/s3_box_voice_assistant/)
+- 对于[固定电话设置](/home-assistant/voice_control/worlds-most-private-voice-assistant/)，请确保拥有 [VOIP](/home-assistant/integrations/voip/)
 
-1. 请务必检查文本转语音和语音转文本所涉及的所有加载项（add-on），例如 [Wyoming 协议](/integrations/wyoming/)。
+1. 请务必检查文本转语音和语音转文本所涉及的所有加载项（add-on），例如 [Wyoming 协议](/home-assistant/integrations/wyoming/)。

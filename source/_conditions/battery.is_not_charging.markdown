@@ -57,7 +57,7 @@ behavior:
   default: any
 for:
   description: >
-    设备必须连续未充电多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
+    设备必须连续未充电多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,9 +71,9 @@ for:
 
 - 目标必须是具有电池充电设备类别的二值传感器。
 {% include conditions/unavailable_targets.md entities="devices" %}
-- 已充满电但充电器仍连接的设备可能会报告为未在充电，因为充电器已停止取电。如果你要确定设备已被拔下，请将此条件与[电池电量](/conditions/battery.is_level/)结合使用。
-- 要检查相反的状态，请使用[电池正在充电](/conditions/battery.is_charging/)。
-- 要查看电池{% term entities %}状态的概览，请打开 [**维护**仪表盘](/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default)。此仪表盘可让你快速查看哪些电池需要更换。
+- 已充满电但充电器仍连接的设备可能会报告为未在充电，因为充电器已停止取电。如果你要确定设备已被拔下，请将此条件与[电池电量](/home-assistant/conditions/battery.is_level/)结合使用。
+- 要检查相反的状态，请使用[电池正在充电](/home-assistant/conditions/battery.is_charging/)。
+- 要查看电池{% term entities %}状态的概览，请打开 [**维护**仪表盘](/home-assistant/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default)。此仪表盘可让你快速查看哪些电池需要更换。
 
 {% include conditions/try_it.md %}
 

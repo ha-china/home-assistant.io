@@ -9,7 +9,7 @@ comments: true
 categories: Assist
 og_image: /images/blog/2024-10-wake-word-collective/art.jpg
 ---
-<img src='/images/blog/2024-10-wake-word-collective/art.jpg' alt="Help us improve voice">
+<img src='/home-assistant/images/blog/2024-10-wake-word-collective/art.jpg' alt="Help us improve voice">
 
 请抽出您的一分钟时间，[献出您的声音](https://ohf-voice.github.io/wake-word-collective/)，帮助我们改进这个由社区驱动、注重隐私的语音助手，让我们一起打破大型科技公司对家庭语音控制的垄断。
 
@@ -25,7 +25,7 @@ og_image: /images/blog/2024-10-wake-word-collective/art.jpg
 
 隐私是我们所做一切的核心，这也是我们致力于打造开放、本地化、私密语音助手的动力。多年前，几家大型科技公司之间开始了一场语音助手军备竞赛，它们以极低的价格出售语音硬件，全都是为了获取您的数据。它们利用这些语音数据快速提升语音能力（以及谁知道还做了什么），却[以牺牲您的隐私为代价](https://www.bbc.co.uk/news/technology-47893082)。
 
-我们绝不会使用这些手段来改进 Home Assistant。我们做了一件智能家居行业看来新奇又令人费解的事情——我们明确地请求您的帮助。例如，Home Assistant 提供[自愿加入的统计功能](https://analytics.home-assistant.io/)；这些数据切实帮助我们了解人们正在使用什么，并将资源投入到能产生最大影响的地方。当您[选择加入时，真的很有帮助](/integrations/analytics/)，但我们也完全理解如果您不加入——这是您的家，您的数据。我们在语音方面也采取同样的做法，明确地寻求帮助，并非常希望您能帮助改进其唤醒词能力。
+我们绝不会使用这些手段来改进 Home Assistant。我们做了一件智能家居行业看来新奇又令人费解的事情——我们明确地请求您的帮助。例如，Home Assistant 提供[自愿加入的统计功能](https://analytics.home-assistant.io/)；这些数据切实帮助我们了解人们正在使用什么，并将资源投入到能产生最大影响的地方。当您[选择加入时，真的很有帮助](/home-assistant/integrations/analytics/)，但我们也完全理解如果您不加入——这是您的家，您的数据。我们在语音方面也采取同样的做法，明确地寻求帮助，并非常希望您能帮助改进其唤醒词能力。
 
 大型科技公司可能视为弱点的地方，恰恰是我们最大的优势——隐私赋予用户力量，让他们不必担心被算法追踪或归类。
 
@@ -41,7 +41,7 @@ microWakeWord 是一个非常轻量级的唤醒词引擎，可以在 ESP32 级�
 
 在开始录音之前，您需要填写您最习惯说的语言，这使我们能够训练针对特定语言的唤醒词模型，从而更好地检测发音中的细微差异。您还必须阅读并同意 [Wake Word Collective 条款](https://ohf-voice.github.io/wake-word-collective/terms.html)。其中说明了这些录音将以 Creative Commons CC0 公共领域贡献的方式公开发布。我们以开放的方式进行科研，造福所有人，因此这些录音将向公众开放。
 
-<img src='/images/blog/2024-10-wake-word-collective/demo.gif' alt="Animation showing how to use the wake word collective tool">
+<img src='/home-assistant/images/blog/2024-10-wake-word-collective/demo.gif' alt="Animation showing how to use the wake word collective tool">
 
 接下来，它会说明您只需要说两个词——"Okay, Nabu"，重复几次。您需要放下手机、平板电脑或笔记本电脑，在房间里走动，每当屏幕上的圆圈变绿时就说一次唤醒词。从房间的各个角落采集样本，能更好地反映语音助手的真实使用情况。不用担心背景噪音；它对训练很有用。
 

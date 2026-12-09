@@ -11,7 +11,7 @@ related_actions:
 
 **Blink: 触发摄像头** 动作会让 Blink 摄像头拍摄一张新的静态图像。
 
-当你想通过自动化（automation）或脚本（script）获取最新快照时，这个功能非常实用，例如在使用 [camera](/integrations/camera/) 动作将图像保存到某处之前。
+当你想通过自动化（automation）或脚本（script）获取最新快照时，这个功能非常实用，例如在使用 [camera](/home-assistant/integrations/camera/) 动作将图像保存到某处之前。
 
 {% include actions/ui_header.md %}
 
@@ -53,7 +53,7 @@ action: |
 
 ### 脚本：拍照并保存到本地
 
-使用 Blink 摄像头拍摄一张新图像，然后使用 [camera snapshot](/integrations/camera/#action-snapshot) 动作将其保存到本地文件。
+使用 Blink 摄像头拍摄一张新图像，然后使用 [camera snapshot](/home-assistant/integrations/camera/#action-snapshot) 动作将其保存到本地文件。
 
 - **动作 1**：Blink: Trigger camera
   - **目标**：前门摄像头

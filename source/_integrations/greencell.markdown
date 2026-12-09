@@ -41,16 +41,16 @@ ha_domain: greencell
 2. 进入设备的**设置**（点击设备卡片右上角的齿轮图标）。
    应用会显示**设置**界面：
 
-   ![高级设置菜单](/images/integrations/greencell/main_menu_screen_greencell_hass.jpeg)
+   ![高级设置菜单](/home-assistant/images/integrations/greencell/main_menu_screen_greencell_hass.jpeg)
 
 3. 在**设置**中，打开 **Home Assistant**。
    如果设备从未添加到 Home Assistant，或该集成之前被禁用，你将看到默认界面：
 
-   ![默认 Home Assistant 集成界面](/images/integrations/greencell/default_screen_greencell_hass.jpeg)
+   ![默认 Home Assistant 集成界面](/home-assistant/images/integrations/greencell/default_screen_greencell_hass.jpeg)
 
 4. 通过开关启用该集成。然后点击**更改配置数据**以打开 MQTT 设置界面：
 
-   ![设备配置界面](/images/integrations/greencell/device_configuration_screen_greencell_hass.jpeg)
+   ![设备配置界面](/home-assistant/images/integrations/greencell/device_configuration_screen_greencell_hass.jpeg)
 
 5. 填写 MQTT 连接详情：
 
@@ -62,7 +62,7 @@ ha_domain: greencell
 6. 点击**保存**。设备会存储设置并尝试连接到 MQTT 代理。
    应用会显示进度界面：
 
-   ![等待连接界面](/images/integrations/greencell/waiting_for_connection_screen_greencell_hass.jpeg)
+   ![等待连接界面](/home-assistant/images/integrations/greencell/waiting_for_connection_screen_greencell_hass.jpeg)
 
 7. 连接结果
 

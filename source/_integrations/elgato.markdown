@@ -83,7 +83,7 @@ Host:
   - **实体类别**：诊断
 
 - **Wi-Fi RSSI**
-  - **描述**：以 dBm 为单位的相同信号，即设备自身报告的单位。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **描述**：以 dBm 为单位的相同信号，即设备自身报告的单位。[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
   - **实体类别**：诊断
 
 ### 开关

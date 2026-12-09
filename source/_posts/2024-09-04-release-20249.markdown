@@ -48,22 +48,22 @@ Home Assistant 2024.9！🎉
 
 ## 分区变大
 
-为了让用户在仪表盘上有更多的自定义和组织选项，我们为分区视图添加了一些新选项，让我们能够真正充分利用[可调整大小的卡片](/blog/2024/07/03/release-20247/#resize-the-cards-on-your-dashboard)。这些强大的自定义功能可能会影响[卡片或分区位置的预测性](/blog/2024/03/04/dashboard-chapter-1/#drag-and-drop-rearrangement-of-cards-and-sections)，尤其是在桌面和移动视图之间切换时，而且我们发现它最适合大卡片使用。一如既往，如何使用由你决定。
+为了让用户在仪表盘上有更多的自定义和组织选项，我们为分区视图添加了一些新选项，让我们能够真正充分利用[可调整大小的卡片](/home-assistant/blog/2024/07/03/release-20247/#resize-the-cards-on-your-dashboard)。这些强大的自定义功能可能会影响[卡片或分区位置的预测性](/home-assistant/blog/2024/03/04/dashboard-chapter-1/#drag-and-drop-rearrangement-of-cards-and-sections)，尤其是在桌面和移动视图之间切换时，而且我们发现它最适合大卡片使用。一如既往，如何使用由你决定。
 
 <div style="display: flex;">
-  <img src="/images/blog/2024-09/sections-before.png" width="50%" alt="Screenshot showing sections that are all 1 section wide, on the right showing a section that is 2 sections wide.">
-  <img src="/images/blog/2024-09/sections-after.png" width="50%" alt="Screenshots showing a section that is 2 sections wide.">
+  <img src="/home-assistant/images/blog/2024-09/sections-before.png" width="50%" alt="Screenshot showing sections that are all 1 section wide, on the right showing a section that is 2 sections wide.">
+  <img src="/home-assistant/images/blog/2024-09/sections-after.png" width="50%" alt="Screenshots showing a section that is 2 sections wide.">
 </div>
 
 ### 更宽的分区
 
 分区可以扩展为跨越多个分区。现在，例如，你可以让你的安防摄像头画面跨越两个分区，或者拥有一个宽达三个分区的巨大地图。
 
-卡片和分区将继续遵循 [Z-Grid 规则](/blog/2024/03/04/dashboard-chapter-1/#drag-and-drop-rearrangement-of-cards-and-sections)，如果新的更宽分区无法适应屏幕的某个特定部分，可能会导致空白区域。如果你不喜欢分区之间的这些空白区域，可以选择_密集_布局。密集分区布局选项会尝试遵循 Z-Grid 规则，但会尽可能填充空白区域。这可能会影响分区的顺序和预测性，但会最大化屏幕空间。
+卡片和分区将继续遵循 [Z-Grid 规则](/home-assistant/blog/2024/03/04/dashboard-chapter-1/#drag-and-drop-rearrangement-of-cards-and-sections)，如果新的更宽分区无法适应屏幕的某个特定部分，可能会导致空白区域。如果你不喜欢分区之间的这些空白区域，可以选择_密集_布局。密集分区布局选项会尝试遵循 Z-Grid 规则，但会尽可能填充空白区域。这可能会影响分区的顺序和预测性，但会最大化屏幕空间。
 
-切换到较小的屏幕时，这些较大的分区将恢复为一个分区的宽度（如果这对某些大卡片造成问题，我们建议使用我们的设备[可见性设置](/blog/2024/06/05/release-20246/#control-visibility-of-cards)）。
+切换到较小的屏幕时，这些较大的分区将恢复为一个分区的宽度（如果这对某些大卡片造成问题，我们建议使用我们的设备[可见性设置](/home-assistant/blog/2024/06/05/release-20246/#control-visibility-of-cards)）。
 
-<img src="/images/blog/2024-09/section-settings.png" alt="Screenshot of the section settings">
+<img src="/home-assistant/images/blog/2024-09/section-settings.png" alt="Screenshot of the section settings">
 
 ### 全宽卡片
 
@@ -71,35 +71,35 @@ Home Assistant 2024.9！🎉
 
 ### 徽章
 
-说到仪表盘，我们在上个版本中[引入](/blog/2024/08/07/release-20248/#new-badges-for-your-dashboard)的新样式徽章现在更加可配置了。
+说到仪表盘，我们在上个版本中[引入](/home-assistant/blog/2024/08/07/release-20248/#new-badges-for-your-dashboard)的新样式徽章现在更加可配置了。
 
 你可以自己决定要显示什么元素，而不是使用显示模式。例如，这允许你隐藏徽章的图标，只显示你想在徽章中展示的设备状态。
 
 ## 追踪你未追踪的能源
 
-今年 4 月，我们在能源仪表盘中引入了[针对单个设备的新能源图表](/blog/2024/03/06/release-20243/#new-energy-graph-for-individual-devices)。这让你可以将所有能源监控聚合到一个图表中，让你快速查看家中耗能最大的设备。非常感谢这个图表的原始创建者 [@karwosts](https://github.com/karwosts)，他现在已经对其进行了更新。
+今年 4 月，我们在能源仪表盘中引入了[针对单个设备的新能源图表](/home-assistant/blog/2024/03/06/release-20243/#new-energy-graph-for-individual-devices)。这让你可以将所有能源监控聚合到一个图表中，让你快速查看家中耗能最大的设备。非常感谢这个图表的原始创建者 [@karwosts](https://github.com/karwosts)，他现在已经对其进行了更新。
 
-<img src="/images/blog/2024-09/untracked-energy.png" alt="Screenshot of the individual device energy graph">
+<img src="/home-assistant/images/blog/2024-09/untracked-energy.png" alt="Screenshot of the individual device energy graph">
 
-我们不可能为每个设备都配备能源追踪，如果你有全屋能源追踪（比如智能电表或[更 DIY 的方案](/home-energy-management)），更新后的图表会计算差值并显示你家中未追踪的用量。所以快去你的[能源仪表盘](https://my.home-assistant.io/redirect/energy/)，开始解决你的隐形能源消耗吧。
+我们不可能为每个设备都配备能源追踪，如果你有全屋能源追踪（比如智能电表或[更 DIY 的方案](/home-assistant/home-energy-management)），更新后的图表会计算差值并显示你家中未追踪的用量。所以快去你的[能源仪表盘](https://my.home-assistant.io/redirect/energy/)，开始解决你的隐形能源消耗吧。
 
 ## LLM 代理选项增多
 
-当我们在语音助手中添加使用[大语言模型（LLM）](/blog/2024/06/05/release-20246/#dipping-our-toes-in-the-world-of-ai-using-llms)的功能时，最初只有数量有限的对话代理。其中包括基于云的 [OpenAI](/components/openai_conversation/) 和 [Google AI](/components/google_generative_ai_conversation/) 集成，以及本地运行的 [Ollama](/integrations/ollama/) 集成。现在这三者都可以控制你家中的设备。
+当我们在语音助手中添加使用[大语言模型（LLM）](/home-assistant/blog/2024/06/05/release-20246/#dipping-our-toes-in-the-world-of-ai-using-llms)的功能时，最初只有数量有限的对话代理。其中包括基于云的 [OpenAI](/home-assistant/components/openai_conversation/) 和 [Google AI](/home-assistant/components/google_generative_ai_conversation/) 集成，以及本地运行的 [Ollama](/home-assistant/integrations/ollama/) 集成。现在这三者都可以控制你家中的设备。
 
-[@Shulyaka](https://github.com/Shulyaka) 现在通过 [Anthropic](/integrations/anthropic) 添加了另一个云端选项——再次感谢为我们提供了在 Home Assistant 中体验 AI 的另一个选择。它的设置可能与其他对话代理略有不同，请查看[文档](/integrations/anthropic)。
+[@Shulyaka](https://github.com/Shulyaka) 现在通过 [Anthropic](/home-assistant/integrations/anthropic) 添加了另一个云端选项——再次感谢为我们提供了在 Home Assistant 中体验 AI 的另一个选择。它的设置可能与其他对话代理略有不同，请查看[文档](/home-assistant/integrations/anthropic)。
 
 我们更新了 [LLM 排行榜](https://github.com/allenporter/home-assistant-datasets/tree/main/reports)以纳入 Anthropic。Claude 3 Haiku 和 Claude 3 Sonnet 在我们的基准测试中得分都很高，现在名列前茅。根据基准测试的结果，我们将更便宜的 Claude 3 Haiku 设置为 Anthropic 集成的默认模型。
 
-[@allenporter] 添加了配置 [Ollama](/integrations/ollama) 集成上下文窗口大小的功能。默认大小已增加，使其性能提升了 20%！
+[@allenporter] 添加了配置 [Ollama](/home-assistant/integrations/ollama) 集成上下文窗口大小的功能。默认大小已增加，使其性能提升了 20%！
 
 ## Aqara 加入 Works with Home Assistant
 
-<img src="/images/blog/2024-09-aqara-wwha/art.jpg" alt="Aqara join Works via Matter with Home Assistant">
+<img src="/home-assistant/images/blog/2024-09-aqara-wwha/art.jpg" alt="Aqara join Works via Matter with Home Assistant">
 
-我们[最近宣布](/blog/2024/09/03/aqara-joins-works-with-home-assistant/)，四款 Aqara 设备将加入我们的 [Works with Home Assistant](https://partner.home-assistant.io/) 计划。真正令人兴奋的是，这些都是 Matter 设备，而且 Aqara 将成为第一个使用我们"Works via Matter with Home Assistant"徽章的合作伙伴，为 Home Assistant 出色的 Matter 集成提供了一些绝佳的使用选择。
+我们[最近宣布](/home-assistant/blog/2024/09/03/aqara-joins-works-with-home-assistant/)，四款 Aqara 设备将加入我们的 [Works with Home Assistant](https://partner.home-assistant.io/) 计划。真正令人兴奋的是，这些都是 Matter 设备，而且 Aqara 将成为第一个使用我们"Works via Matter with Home Assistant"徽章的合作伙伴，为 Home Assistant 出色的 Matter 集成提供了一些绝佳的使用选择。
 
-更重要的是，这将是[我们最近更新该计划](/blog/2024/08/08/works-with-home-assistant-becomes-part-ohf/)以来加入的第一个合作伙伴，这意味着是我们亲自测试的逐设备认证。这让你可以非常轻松地了解什么能在 Home Assistant 中给你带来最佳体验。
+更重要的是，这将是[我们最近更新该计划](/home-assistant/blog/2024/08/08/works-with-home-assistant-becomes-part-ohf/)以来加入的第一个合作伙伴，这意味着是我们亲自测试的逐设备认证。这让你可以非常轻松地了解什么能在 Home Assistant 中给你带来最佳体验。
 
 ## 开源合规
 
@@ -163,13 +163,13 @@ Home Assistant 2024.9！🎉
 集成也在不断改进。以下是对现有集成的一些显著
 变更：
 
-- Mosquitto MQTT broker 附加组件现在可以在你设置 [MQTT](/integrations/mqtt) 时自动安装并启动。干得漂亮，[@jbouwh]！
+- Mosquitto MQTT broker 附加组件现在可以在你设置 [MQTT](/home-assistant/integrations/mqtt) 时自动安装并启动。干得漂亮，[@jbouwh]！
 - [@allenporter] 为 [Nest](integrations/nest) 集成添加了事件实体。
-- [@bdraco] 让添加电池供电的 [Shelly](/integrations/shelly) 设备变得更加容易，你不再需要手动设置出站 WebSocket 配置。
-- [MotionBlinds](/integrations/motion_blinds) 现在有了你常用位置的按钮。感谢 [@starkillerOG]。
-- [@joostlek] 添加了从 Home Assistant 更新 [AirGradient](/integrations/airgradient) 设备的功能。
-- [@CM000n] 为 [APsystems](/integrations/apsystems) 集成添加了诊断二进制传感器。
-- [Mastodon](/integrations/mastodon) 集成现在显示你账户的信息，比如你有多少关注者。感谢 [@andrew-codechimp]！
+- [@bdraco] 让添加电池供电的 [Shelly](/home-assistant/integrations/shelly) 设备变得更加容易，你不再需要手动设置出站 WebSocket 配置。
+- [MotionBlinds](/home-assistant/integrations/motion_blinds) 现在有了你常用位置的按钮。感谢 [@starkillerOG]。
+- [@joostlek] 添加了从 Home Assistant 更新 [AirGradient](/home-assistant/integrations/airgradient) 设备的功能。
+- [@CM000n] 为 [APsystems](/home-assistant/integrations/apsystems) 集成添加了诊断二进制传感器。
+- [Mastodon](/home-assistant/integrations/mastodon) 集成现在显示你账户的信息，比如你有多少关注者。感谢 [@andrew-codechimp]！
 
 
 [@CM000n]: https://github.com/CM000n
@@ -452,11 +452,11 @@ Home Assistant 2024.9！🎉
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了 bug 或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的新闻直接送到你的收件箱。
+你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的新闻直接送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -476,7 +476,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 请耐心等待升级过程完成。不要中断升级过程，因为这可能导致数据库损坏。
 
-（[@emontnemery] - [#123973]）（[文档](/integrations/recorder)）
+（[@emontnemery] - [#123973]）（[文档](/home-assistant/integrations/recorder)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#123973]: https://github.com/home-assistant/core/pull/123973
@@ -513,7 +513,7 @@ Asterisk 语音信箱已在 2024.3.0 中被弃用，现已被移除。
 
 Yale Home 设备很快将无法再与 August 集成一起使用。
 
-（[@bdraco] - [#124895]）（[august 文档](/integrations/august) - [yale 文档](/integrations/yale)）
+（[@bdraco] - [#124895]）（[august 文档](/home-assistant/integrations/august) - [yale 文档](/home-assistant/integrations/yale)）
 
 [#124895]: https://github.com/home-assistant/core/pull/124895
 
@@ -525,7 +525,7 @@ Ecovacs 集成的 YAML 配置已被移除。该配置已在 Home Assistant 2024.
 
 YAML 配置已被自动导入，应从你的 YAML 配置中移除。
 
-[@gjohansson-ST] - [#123605]（[文档](/integrations/ecovacs)）
+[@gjohansson-ST] - [#123605]（[文档](/home-assistant/integrations/ecovacs)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#123605]: https://github.com/home-assistant/core/pull/123605
@@ -538,7 +538,7 @@ GPSD 集成的 YAML 配置已被移除。该配置已在 Home Assistant 2024.2 �
 
 YAML 配置已被自动导入，应从你的 YAML 配置中移除。
 
-（[@gjohansson-ST] - [#123725]）（[文档](/integrations/gpsd)）
+（[@gjohansson-ST] - [#123725]）（[文档](/home-assistant/integrations/gpsd)）
 
 [#123725]: https://github.com/home-assistant/core/pull/123725
 
@@ -556,7 +556,7 @@ KNX 气候预设模式已重命名，以匹配 KNX 规范。
 | Economy | sleep | economy                       |
 | Building protection | eco | building_protection |
 
-[@farmio] - [#123964]（[文档](/integrations/knx)）
+[@farmio] - [#123964]（[文档](/home-assistant/integrations/knx)）
 
 [@farmio]: http://gtihub.com/farmio
 [#123964]: https://github.com/home-assistant/core/pull/123964
@@ -579,7 +579,7 @@ Lupusec 集成的 YAML 配置已被移除。该配置已在 Home Assistant 2024.
 
 YAML 配置已被自动导入，应从你的 YAML 配置中移除。
 
-[@gjohansson-ST] - [#123606]（[文档](/integrations/lupusec)）
+[@gjohansson-ST] - [#123606]（[文档](/home-assistant/integrations/lupusec)）
 
 [#123606]: https://github.com/home-assistant/core/pull/123606
 
@@ -589,7 +589,7 @@ YAML 配置已被自动导入，应从你的 YAML 配置中移除。
 
 在 Home Assistant 2024.2 中，风扇已从灯光实体转换为风扇实体。旧的灯光实体在本版本中将不再工作，可以将其移除。
 
-[@gjohansson-ST] - [#123607]（[文档](/integrations/lutron)）
+[@gjohansson-ST] - [#123607]（[文档](/home-assistant/integrations/lutron)）
 
 [#123607]: https://github.com/home-assistant/core/pull/123607
 
@@ -612,7 +612,7 @@ schema 选项已在 Home Assistant 2024.2 中从 MQTT 吸尘器 schema 中移除
 如果仍配置了 schema 选项，手动配置的 MQTT 吸尘器实体将会失效。
 使用 MQTT 自动发现时，该选项将被静默忽略。
 
-[@jbouwh] - [#124722]（[文档](/integrations/mqtt)）
+[@jbouwh] - [#124722]（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#124722]: https://github.com/home-assistant/core/pull/124722
@@ -627,7 +627,7 @@ schema 选项已在 Home Assistant 2024.2 中从 MQTT 吸尘器 schema 中移除
 
  在自动化或脚本中将这些实体与 Manual 模式一起使用的用户，应相应地更新其自动化或脚本。
 
-[@ALERTua] - [#124619]（[文档](/integrations/overkiz)）
+[@ALERTua] - [#124619]（[文档](/home-assistant/integrations/overkiz)）
 
 [@ALERTua]: https://github.com/ALERTua
 [#124619]: https://github.com/home-assistant/core/pull/124619
@@ -636,11 +636,11 @@ schema 选项已在 Home Assistant 2024.2 中从 MQTT 吸尘器 schema 中移除
 
 {% details "Proximity" %}
 
-在 2024.2 中，[我们为](/blog/2024/02/07/release-20242/#revamped-proximity-integration) [Proximity](/integrations/proximity) {% term integration %} 引入了新的传感器实体，因此弃用了 `proximity` 实体。
+在 2024.2 中，[我们为](/home-assistant/blog/2024/02/07/release-20242/#revamped-proximity-integration) [Proximity](/home-assistant/integrations/proximity) {% term integration %} 引入了新的传感器实体，因此弃用了 `proximity` 实体。
 
 现在，这个已弃用的 `proximity` 实体已被移除。
 
-（[@mib1185] - [#123158]）（[文档](/integrations/proximity)）
+（[@mib1185] - [#123158]）（[文档](/home-assistant/integrations/proximity)）
 
 [@mib1185]: https://github.com/mib1185
 [#123158]: https://github.com/home-assistant/core/pull/123158
@@ -651,7 +651,7 @@ schema 选项已在 Home Assistant 2024.2 中从 MQTT 吸尘器 schema 中移除
 
 Pure 设备之前的 PM2.5 传感器错误地报告了 PM2.5 数值，但实际上它是一个代表 AQI 等级的数字。该传感器现在将提供 'good'、'moderate' 和 'bad' 等新状态。
 
-[@gjohansson-ST] - [#124151]（[文档](/integrations/sensibo)）
+[@gjohansson-ST] - [#124151]（[文档](/home-assistant/integrations/sensibo)）
 
 [#124151]: https://github.com/home-assistant/core/pull/124151
 
@@ -663,7 +663,7 @@ Pure 设备之前的 PM2.5 传感器错误地报告了 PM2.5 数值，但实际�
 
 取而代之的是一个喇叭按钮实体。请相应地更新你的自动化。
 
-（[@gjohansson-ST] - [#123608]）（[文档](/integrations/starline)）
+（[@gjohansson-ST] - [#123608]）（[文档](/home-assistant/integrations/starline)）
 
 [#123608]: https://github.com/home-assistant/core/pull/123608
 
@@ -674,7 +674,7 @@ Pure 设备之前的 PM2.5 传感器错误地报告了 PM2.5 数值，但实际�
 从 System Monitor 集成中移除了已弃用的进程传感器。
 该传感器已作为二进制传感器提供了 6 个月，并会引发修复问题。
 
-[@gjohansson-ST] - [#123616]（[文档](/integrations/systemmonitor)）
+[@gjohansson-ST] - [#123616]（[文档](/home-assistant/integrations/systemmonitor)）
 
 [#123616]: https://github.com/home-assistant/core/pull/123616
 
@@ -686,7 +686,7 @@ TP-Link Smart Home 集成将不再提供"有可用更新"二进制传感器。
 
 它将在后续版本中被更新实体取代，但由于调用 TP-Link 云 API 检查最新固件版本时存在稳定性问题（这可能导致设备离线，需要重新上电才能恢复工作），目前该实体处于禁用状态。该传感器也不可靠，由于 TP-Link 云的速率限制，可能返回错误数据。
 
-[@sdb9696] - [#124930]（[文档](/integrations/tplink)）
+[@sdb9696] - [#124930]（[文档](/home-assistant/integrations/tplink)）
 
 [@sdb9696]: https://github.com/sdb9696
 [#124930]: https://github.com/home-assistant/core/pull/124930
@@ -699,7 +699,7 @@ Velux 集成的 YAML 配置已被移除。该配置已在 Home Assistant 2024.2 
 
 YAML 配置已被自动导入，应从你的 YAML 配置中移除。
 
-[@gjohansson-ST] - [#123724]（[文档](/integrations/velux)）
+[@gjohansson-ST] - [#123724]（[文档](/home-assistant/integrations/velux)）
 
 [#123724]: https://github.com/home-assistant/core/pull/123724
 
@@ -715,7 +715,7 @@ YAML 配置已被自动导入，应从你的 YAML 配置中移除。
 - 固件更新实体的逻辑已更改。只有当设备存在已知的固件更新且当前固件版本高于固件更新版本时，才会被视为"已是最新"。如果没有已知的固件更新，设备固件状态将被视为"未知"，因为我们无法判断它是否为最新版本。
 之前，在没有已知固件时我们会显示"已是最新"，这错误地呈现了许多设备的状态。
 
-[@puddly] - [#124804]（[文档](/integrations/zha)）
+[@puddly] - [#124804]（[文档](/home-assistant/integrations/zha)）
 
 [@puddly]: https://github.com/puddly
 [#124804]: https://github.com/home-assistant/core/pull/124804
@@ -733,4 +733,4 @@ YAML 配置已被自动导入，应从你的 YAML 配置中移除。
 
 ## 所有变更
 
-当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.9 完整更新日志](/changelogs/core-2024.9)
+当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.9 完整更新日志](/home-assistant/changelogs/core-2024.9)

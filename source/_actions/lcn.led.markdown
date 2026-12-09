@@ -68,7 +68,7 @@ led:
   type: string
 state:
   description: >
-    要设置的 LED 状态。参见 [States](/integrations/lcn/#states)。
+    要设置的 LED 状态。参见 [States](/home-assistant/integrations/lcn/#states)。
   required: true
   type: string
 {% endoptions_yaml %}

@@ -15,7 +15,7 @@ ha_platforms:
 ha_integration_type: hub
 ---
 
-**SenseCAP** {% term integration %} 集成会添加来自 [LoRaWAN](/integrations/lorawan/) 连接的 [Seeed Studio SenseCAP](https://www.seeedstudio.com/SenseCAP-c-1825.html) 传感器。
+**SenseCAP** {% term integration %} 集成会添加来自 [LoRaWAN](/home-assistant/integrations/lorawan/) 连接的 [Seeed Studio SenseCAP](https://www.seeedstudio.com/SenseCAP-c-1825.html) 传感器。
 
 ## 支持的设备
 
@@ -32,7 +32,7 @@ ha_integration_type: hub
 
 ## 前提条件
 
-设置一个 LoRaWAN 连接集成，例如 [ChirpStack](/integrations/chirpstack/)，并选择包含您传感器的应用程序。在添加 SenseCAP 之前，该连接必须可用，并且至少包含一个受支持的传感器。
+设置一个 LoRaWAN 连接集成，例如 [ChirpStack](/home-assistant/integrations/chirpstack/)，并选择包含您传感器的应用程序。在添加 SenseCAP 之前，该连接必须可用，并且至少包含一个受支持的传感器。
 
 设备需要在服务器的设备目录中具有可识别的 SenseCAP 制造商和型号。对于 ChirpStack，请使用链接到全局设备目录中匹配型号的设备配置文件。
 

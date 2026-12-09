@@ -5,7 +5,7 @@ ha_domain: motionblinds_ble
 ---
 
 此{% term integration %}为 [Motionblinds](https://motionblinds.com/) 蓝牙电机提供支持。想为您现有的窗帘加装电机？可以使用 Motionblinds 电机 CMD-03 来实现。配备 Motionblinds 的定制窗帘可通过全球经销商网络购买。
-请注意，此集成不适用于 Eve Motionblinds 电机。Eve Motionblinds 可以通过 [HomeKit Device](/integrations/homekit_controller/) 集成或 [Matter](/integrations/matter/) 集成添加到 Home Assistant。
+请注意，此集成不适用于 Eve Motionblinds 电机。Eve Motionblinds 可以通过 [HomeKit Device](/home-assistant/integrations/homekit_controller/) 集成或 [Matter](/home-assistant/integrations/matter/) 集成添加到 Home Assistant。
 
 {% include integrations/config_flow.md %}
 
@@ -26,14 +26,14 @@ ha_domain: motionblinds_ble
 
 Motionblinds 蓝牙设备提供以下实体：
 
-- [Cover](/integrations/cover/) 实体：根据设置时选择的窗帘类型，此实体包含一个滑块，可用于改变位置和叶片角度，以及用于打开窗帘、关闭窗帘、调开叶片、调闭叶片和停止的按钮。
-- [Button](/integrations/button/) 实体：
+- [Cover](/home-assistant/integrations/cover/) 实体：根据设置时选择的窗帘类型，此实体包含一个滑块，可用于改变位置和叶片角度，以及用于打开窗帘、关闭窗帘、调开叶片、调闭叶片和停止的按钮。
+- [Button](/home-assistant/integrations/button/) 实体：
   -  连接按钮：允许您连接到窗帘。
   -  断开连接按钮：允许您断开与窗帘的连接。
   -  收藏按钮：允许您将窗帘移动到收藏位置。
-- [Select](/integrations/select/) 实体：
+- [Select](/home-assistant/integrations/select/) 实体：
   -  速度选择：允许您将电机速度更改为低、中或高。除开合帘和垂直帘外，所有窗帘均可用。
-- [Sensor](/integrations/sensor/) 实体：
+- [Sensor](/home-assistant/integrations/sensor/) 实体：
   -  电池传感器：显示电池电量百分比。图标还会反映电机当前是否正在充电，以及电机是否为有线供电（因此没有电池）。
   -  校准传感器：显示窗帘是否仍处于已校准状态。当电机在断电状态下被移动到其他位置时，可能会进入未校准状态。此传感器适用于开合帘和垂直帘，因为它们可以在断电状态下被移动。
   -  连接传感器：显示窗帘是已连接、已断开、正在连接还是正在断开连接。
@@ -41,7 +41,7 @@ Motionblinds 蓝牙设备提供以下实体：
 
 ## 动作
 
-由于 Motionblinds 蓝牙电机需要蓝牙连接才能控制，Home Assistant 默认不会自动获取电机的状态更新。因此，您可以对属于 Motionblinds 蓝牙设备的任何实体使用 [homeassistant.update_entity](/actions/homeassistant.update_entity/) 动作，它将连接到您的 Motionblinds 蓝牙电机并更新属于该设备的所有实体的状态。但请注意，这样做可能会影响电池续航时间。
+由于 Motionblinds 蓝牙电机需要蓝牙连接才能控制，Home Assistant 默认不会自动获取电机的状态更新。因此，您可以对属于 Motionblinds 蓝牙设备的任何实体使用 [homeassistant.update_entity](/home-assistant/actions/homeassistant.update_entity/) 动作，它将连接到您的 Motionblinds 蓝牙电机并更新属于该设备的所有实体的状态。但请注意，这样做可能会影响电池续航时间。
 
 这也可以通过 YAML 自动化来实现。例如，以下自动化每 24 小时连接一次您的 Motionblinds，以更新其在 Home Assistant 中的状态：
 

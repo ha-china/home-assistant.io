@@ -57,10 +57,10 @@ condition: |
 
 ## 了解更多
 
-- 已关闭的灯没有亮度值，因此它永远不会通过此条件，即使使用**低于**也是如此。要检查灯是否已关闭，请改用[灯已关闭](/conditions/light.is_off/)。
+- 已关闭的灯没有亮度值，因此它永远不会通过此条件，即使使用**低于**也是如此。要检查灯是否已关闭，请改用[灯已关闭](/home-assistant/conditions/light.is_off/)。
 - 如果您使用实体作为阈值，它必须以百分比（`%`）为单位报告其值。单位不同或没有单位的实体将被忽略，条件不会通过。
 {% include conditions/unavailable_targets.md entities="lights" %}
-- 当您需要自动化在亮度越过该界限的瞬间运行时，可搭配[灯光亮度越过阈值](/triggers/light.brightness_crossed_threshold/)作为匹配的触发器。
+- 当您需要自动化在亮度越过该界限的瞬间运行时，可搭配[灯光亮度越过阈值](/home-assistant/triggers/light.brightness_crossed_threshold/)作为匹配的触发器。
 
 {% include conditions/try_it.md %}
 

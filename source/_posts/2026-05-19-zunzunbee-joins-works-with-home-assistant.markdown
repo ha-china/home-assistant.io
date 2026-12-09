@@ -9,7 +9,7 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-05-zunzunbee/art.webp
 ---
-<img src="/images/blog/2026-05-zunzunbee/art.webp" alt="zunzunbee joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-05-zunzunbee/art.webp" alt="zunzunbee joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
 我们经常被问到是否在 Works with 计划中优先考虑"大型科技公司"，但我们一直明确表示，新兴公司与家喻户晓的品牌对我们的认证同样重要。初创企业是创新者，比起那些只受投资者摆布的品牌，它们更能把握社区需求的脉搏。
 
@@ -17,7 +17,7 @@ og_image: /images/blog/2026-05-zunzunbee/art.webp
 
 ## 开关的全新起点
 
-虽然 zunzunbee 是市场新秀，但创始人 Harish Raman 在照明和互联系统领域拥有超过 18 年的经验——包括在 [Leviton](/blog/2022/07/27/leviton-partner/) 和 Philips 担任高级工程职位。Harish 设计 Slate Switch 的目的，是消除智能家居中有时存在的复杂性，重新带来简单、直观的触感控制，而且没有任何安装烦恼。由于它是在你现有开关的基础上构建而非替换，这意味着更少的浪费，也能让你已有的物品发挥更多价值。
+虽然 zunzunbee 是市场新秀，但创始人 Harish Raman 在照明和互联系统领域拥有超过 18 年的经验——包括在 [Leviton](/home-assistant/blog/2022/07/27/leviton-partner/) 和 Philips 担任高级工程职位。Harish 设计 Slate Switch 的目的，是消除智能家居中有时存在的复杂性，重新带来简单、直观的触感控制，而且没有任何安装烦恼。由于它是在你现有开关的基础上构建而非替换，这意味着更少的浪费，也能让你已有的物品发挥更多价值。
 
 <div class="alert">
 <p>"在 zunzunbee，我们相信智能家居控制应该是自然、可靠的，并且始终掌握在用户手中。Home Assistant 社区秉持着同样的理念，注重本地控制、灵活性和深度自定义。</p>
@@ -39,7 +39,7 @@ Zigbee 完全在本地运行，不依赖云端，因此你的智能家居始终�
 
 选择 Zigbee，zunzunbee 就是在支持这项事业……而且他们一直是我们社区的积极贡献者。他们发布了官方 <a href="https://community.home-assistant.io/t/zunzunbee-slate-switch-sswz8t-home-assistant-blueprints-zha-zigbee2mqtt/981991" target="_blank" rel="noopener">Home Assistant 蓝图</a>，让设置尽可能顺畅，还在 GitHub 上为 Zigbee2MQTT（另一个广受欢迎的社区维护开源项目）贡献了代码。这正是我们最乐见于合作伙伴身上的品质！
 
-<p class='img'><img src="/images/blog/2026-05-zunzunbee/image1.webp" alt="The Slate Switch simply snaps over your existing wall switches.">
+<p class='img'><img src="/home-assistant/images/blog/2026-05-zunzunbee/image1.webp" alt="The Slate Switch simply snaps over your existing wall switches.">
 Slate Switch 可以直接吸附在你现有的墙壁开关上。
 </p>
 
@@ -69,7 +69,7 @@ Slate Switch 可以直接吸附在你现有的墙壁开关上。
 
 问：这些设备是如何测试的？
 
-答：此列表中的所有设备均使用标准的 [Home Assistant Green](/green/) 作为集线器，搭配 [Home Assistant Connect ZBT-2](/connect/zbt-2/)，并通过我们的 [Zigbee 集成](/integrations/zha/) ZHA 进行测试。如果你使用其他集线器/适配器设置/集成也没有问题，但我们以这些配置进行测试，因为这是我们团队在生态系统内进行认证的最有效方式。
+答：此列表中的所有设备均使用标准的 [Home Assistant Green](/home-assistant/green/) 作为集线器，搭配 [Home Assistant Connect ZBT-2](/home-assistant/connect/zbt-2/)，并通过我们的 [Zigbee 集成](/home-assistant/integrations/zha/) ZHA 进行测试。如果你使用其他集线器/适配器设置/集成也没有问题，但我们以这些配置进行测试，因为这是我们团队在生态系统内进行认证的最有效方式。
 
 问：你们会向该计划添加更多 zunzunbee 设备吗？
 

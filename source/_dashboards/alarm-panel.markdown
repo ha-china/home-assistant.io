@@ -12,10 +12,10 @@ related:
     title: 实体和卡片命名
 ---
 
-警报面板卡片允许您布防和撤防您的[警报控制面板](/integrations/#alarm) {% term integrations %}。
+警报面板卡片允许您布防和撤防您的[警报控制面板](/home-assistant/integrations/#alarm) {% term integrations %}。
 
 <p class='img'>
-<img src='/images/dashboards/alarm_panel_card.gif' alt='警报面板卡片的截图'>
+<img src='/home-assistant/images/dashboards/alarm_panel_card.gif' alt='警报面板卡片的截图'>
 警报面板卡片的截图。
 </p>
 
@@ -38,7 +38,7 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
   default: 警报实体的当前状态。
 states:
@@ -57,7 +57,7 @@ states:
       description: 自定义旁路布防
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 {% endconfiguration %}
 
@@ -72,7 +72,7 @@ entity: alarm_control_panel.alarm
 ```
 
 <p class='img'>
-<img src='/images/dashboards/alarm_panel_title_card.gif' alt='警报面板卡片的截图'>
+<img src='/home-assistant/images/dashboards/alarm_panel_title_card.gif' alt='警报面板卡片的截图'>
 警报面板卡片的截图。
 </p>
 

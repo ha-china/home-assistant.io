@@ -10,7 +10,7 @@ related_triggers:
 
 **数值状态越过阈值**（Numeric state crossed threshold）触发器是一个通用触发器，用于在数值越过阈值时作出反应。当你需要监视精确的数值状态或属性值，或者可视化自动化编辑器没有提供以你想监视的内容命名的触发器时，可以使用它。
 
-如果可视化自动化编辑器显示了以你关心的测量项命名的触发器，请改用那个。例如，温度读数请使用 [Temperature crossed threshold](/triggers/temperature.crossed_threshold/)，功率读数请使用 [Power crossed threshold](/triggers/power.crossed_threshold/)。这些触发器以后更易读，并且可以自动处理兼容的单位。
+如果可视化自动化编辑器显示了以你关心的测量项命名的触发器，请改用那个。例如，温度读数请使用 [Temperature crossed threshold](/home-assistant/triggers/temperature.crossed_threshold/)，功率读数请使用 [Power crossed threshold](/home-assistant/triggers/power.crossed_threshold/)。这些触发器以后更易读，并且可以自动处理兼容的单位。
 
 {% include triggers/ui_header.md %}
 
@@ -94,7 +94,7 @@ value_template:
   required: false
   type: string
 for:
-  description: 数值状态或属性的值必须保持不变或保持在配置的阈值范围内的时间长度。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。默认为 `00:00:00`（立即触发）。你也可以使用模板。有关所有接受的格式和模板的列表，请参阅 [Durations in automations and scripts](/docs/automation/durations/)。
+  description: 数值状态或属性的值必须保持不变或保持在配置的阈值范围内的时间长度。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。默认为 `00:00:00`（立即触发）。你也可以使用模板。有关所有接受的格式和模板的列表，请参阅 [Durations in automations and scripts](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map, template]
   default: "00:00:00"
@@ -114,7 +114,7 @@ for:
 - 此触发器比较你输入的原始数值。它不会在单位之间进行转换。对于带单位的测量项，如果有以该测量项命名的触发器，请使用它。
 - 如果你在 **Above**（`above`）或 **Below**（`below`）中使用了实体，Home Assistant 仅在被监视的实体更新时，才将被监视实体的值与该实体的值进行比较。
 - 如果你使用了 **For at least**（`for`），当 Home Assistant 重启或自动化重新加载时，计时器会重置。
-- 当你使用 `value_template` 时，`state` 变量是你通过 `entity_id` 选择的实体的[状态对象](/docs/configuration/state_object)。
+- 当你使用 `value_template` 时，`state` 变量是你通过 `entity_id` 选择的实体的[状态对象](/home-assistant/docs/configuration/state_object)。
 
 {% include triggers/try_it.md %}
 

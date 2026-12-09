@@ -12,7 +12,7 @@ categories:
 - Hardware
 og_image: /images/blog/2021-09-home-assistant-yellow/social.png
 ---
-<a href="https://www.crowdsupply.com/nabu-casa/home-assistant-yellow"><img src='/images/blog/2021-09-home-assistant-yellow/overview.png'></a>
+<a href="https://www.crowdsupply.com/nabu-casa/home-assistant-yellow"><img src='/home-assistant/images/blog/2021-09-home-assistant-yellow/overview.png'></a>
 
 _本项目最初以 Home Assistant Amber 的名称发布。_
 

@@ -84,7 +84,7 @@ match:
   default: all
 for:
   description: >
-    实体必须保持该状态的时长。对于状态列表，实体必须在整段时间内保持其中之一。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。你可以使用模板。不能与 `attribute` 或作为状态的辅助元素实体组合使用。有关所有接受的格式和模板，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    实体必须保持该状态的时长。对于状态列表，实体必须在整段时间内保持其中之一。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。你可以使用模板。不能与 `attribute` 或作为状态的辅助元素实体组合使用。有关所有接受的格式和模板，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map, template]
 {% endoptions_yaml %}
@@ -150,14 +150,14 @@ condition: |
 ## 需要了解的信息
 
 - 该条件会精确比较状态。要检查实体是否不可用（`unavailable`）或处于未知状态（`unknown`），请选择或输入这些状态。否则，不可用的实体不会通过。
-- 如果实体不存在，条件将失败并报错。错误显示在[追踪](/docs/automation/testing/#traces)中。
+- 如果实体不存在，条件将失败并报错。错误显示在[追踪](/home-assistant/docs/automation/testing/#traces)中。
 - 如果你使用辅助元素实体作为状态，而该辅助元素不存在，条件将失败并报错。错误显示在追踪中。
 - 如果你选择的**属性**是实体所没有的，条件将不会通过。
 - 对于多个状态，**至少持续**（`for`）检查实体保持其当前状态的时长。时间不会跨状态累加：当实体从一个所选状态变为另一个时，时间重新开始计算。例如，状态为**关闭**和**不可用**且**至少持续**设置为 5 分钟时，一盏先关闭 3 分钟然后不可用 3 分钟的灯不会通过。
 - 如果你选择了**属性**，则**至少持续**不可用。使用辅助元素实体作为状态时，Home Assistant 会在你保存自动化时显示错误。
 - Home Assistant 重启后，**至少持续**从实体重新加载的时刻开始计算。
-- 要检查特定类型的实体，诸如[灯已打开](/conditions/light.is_on/)之类的条件可能更容易设置。有关所有条件，请参阅[可用条件列表](/conditions/)。
-- 要检查数值是否高于或低于某个限制，请使用[数值状态](/conditions/numeric_state/)条件。
+- 要检查特定类型的实体，诸如[灯已打开](/home-assistant/conditions/light.is_on/)之类的条件可能更容易设置。有关所有条件，请参阅[可用条件列表](/home-assistant/conditions/)。
+- 要检查数值是否高于或低于某个限制，请使用[数值状态](/home-assistant/conditions/numeric_state/)条件。
 
 {% include conditions/try_it.md %}
 

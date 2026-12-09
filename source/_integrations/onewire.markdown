@@ -98,7 +98,7 @@ Sensor precision:
 
 集成会为它在总线上找到的每个 1-Wire 设备创建一个设备。连接到 DS2409 耦合器的设备会与该耦合器关联。每个实体都有一个 `device_file` 属性，包含该值在 owserver 中的路径，例如 `/28.FF5C68521604/temperature`。
 
-许多实体[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，这样集成就不会从总线读取不必要的数据。您可以在设备页面上启用它们。
+许多实体[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，这样集成就不会从总线读取不必要的数据。您可以在设备页面上启用它们。
 
 ### 二元传感器
 
@@ -360,7 +360,7 @@ DS18B20 温度传感器突然报告 85°C，尽管实际温度并非如此。
 
 1. 检查传感器的接线。
 2. 如果可能，请使用单独的供电线为传感器供电，而不是寄生供电。
-3. 如果问题仍然存在，您可以创建一个模板传感器 {% term helper %} 来过滤该值。前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}，创建一个[模板传感器](/integrations/template/)，并使用如下状态模板：
+3. 如果问题仍然存在，您可以创建一个模板传感器 {% term helper %} 来过滤该值。前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}，创建一个[模板传感器](/home-assistant/integrations/template/)，并使用如下状态模板：
 
    {% raw %}
 

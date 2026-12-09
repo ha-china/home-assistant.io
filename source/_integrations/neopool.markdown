@@ -9,7 +9,7 @@ ha_domain: neopool
 同一套控制系统在全球以许多品牌名称销售，包括 **Hidrolife**、**Aquascenic**、**Oxilife**、**Bionet**、**Hidroniser**、**UVScenic**、**Station** 和 **Aquarite**，由 **Hayward**、**Brilix**（Albixon）、**Bayrol**、**Certikin**、**Poolstar**、**GrupAquadirect**、**Pentair**、**ProducPool**、**Pool Technologie**、**Kripsol** 等公司分销。
 
 {% note %}
-_VistaPool_ 是 Hayward 用于云端泳池管理的移动/网页应用名称。**NeoPool** 集成完全通过 Modbus 在本地工作，不需要也不使用 VistaPool 应用或任何云服务。如果您更希望使用云 API，请参阅 [Vistapool 集成](/integrations/vistapool/)。
+_VistaPool_ 是 Hayward 用于云端泳池管理的移动/网页应用名称。**NeoPool** 集成完全通过 Modbus 在本地工作，不需要也不使用 VistaPool 应用或任何云服务。如果您更希望使用云 API，请参阅 [Vistapool 集成](/home-assistant/integrations/vistapool/)。
 {% endnote %}
 
 ## 使用场景
@@ -58,7 +58,7 @@ NeoPool 集成将您的泳池控制器接入 Home Assistant，提供全面的数
 
 对于**串口**连接，请确保：
 
-- 控制器的 RS-485 总线已连接到 Home Assistant 主机上的 USB 转 RS485 适配器。或者，带有 RS-485 接口的 ESPHome 串口代理可以通过网络与 Home Assistant 共享该端口。详情请参阅[串口代理](/connectivity/serial/#serial-proxies)。
+- 控制器的 RS-485 总线已连接到 Home Assistant 主机上的 USB 转 RS485 适配器。或者，带有 RS-485 接口的 ESPHome 串口代理可以通过网络与 Home Assistant 共享该端口。详情请参阅[串口代理](/home-assistant/connectivity/serial/#serial-proxies)。
 - 您知道总线连接到了哪个串口。请使用稳定的 `/dev/serial/by-id/...` 路径，而不是 `/dev/ttyUSB0`，因为当 USB 设备重新排序或主机重启时，后者的映射可能会改变。
 
 {% note %}
@@ -120,7 +120,7 @@ Enable cover sensor:
 ### 二进制传感器
 
 - **继电器状态**：每个控制器继电器的开/关状态，包括过滤泵、pH 酸泵、泳池灯以及辅助继电器 1 至 4。当相应的集成选项启用时，会添加泳池灯和辅助继电器状态。
-- **模块状态**：pH、Redox、氯和电导率模块是否正在主动测量或调节，以及它们的投药泵是否正在运行。当相应模块存在时添加。其中大多数是诊断性质的，[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **模块状态**：pH、Redox、氯和电导率模块是否正在主动测量或调节，以及它们的投药泵是否正在运行。当相应模块存在时添加。其中大多数是诊断性质的，[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **水解状态**：水解模块是否已启用、正在调节、处于氯冲击（boost）模式，或被 Redox 或氯模块激活。当水解模块存在时添加。
 - **问题指示器**：水解和离子化产氯问题、氯流量传感器问题，以及离子化程序超时状态。当相应模块存在时添加。
 - **泳池盖**：泳池盖是否打开。除非过滤正在运行，否则读取为 `unknown`，因为控制器只有在那之后才会报告有效的泳池盖状态。当在集成选项中启用了泳池盖传感器时添加。
@@ -331,7 +331,7 @@ automation: |
 
 #### 症状：创建了一个消息为 "Corrupted GPIO register" 的修复问题
 
-集成在设置后不久或控制器重启后引发一个[修复问题](/integrations/repairs/)。
+集成在设置后不久或控制器重启后引发一个[修复问题](/home-assistant/integrations/repairs/)。
 
 #### 描述
 

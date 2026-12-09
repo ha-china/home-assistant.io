@@ -58,7 +58,7 @@ behavior:
   default: any
 for:
   description: >
-    温控器必须持续除湿多久后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
+    温控器必须持续除湿多久后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,9 +71,9 @@ for:
 ## 须知
 
 - 目标气候系统必须支持除湿模式。
-- 温控器可能设置为除湿模式但并未活动除湿，如果它已达到舒适的湿度水平并处于空闲状态。如果你只关心模式设置，请使用[温控器 HVAC 模式](/conditions/climate.is_hvac_mode/)。
+- 温控器可能设置为除湿模式但并未活动除湿，如果它已达到舒适的湿度水平并处于空闲状态。如果你只关心模式设置，请使用[温控器 HVAC 模式](/home-assistant/conditions/climate.is_hvac_mode/)。
 {% include conditions/unavailable_targets.md entities="thermostats" %}
-- 此条件检查温控器的当前动作，而非其模式。要检查温控器是否只是开启（任意活动模式）或关闭，请使用[温控器已开启](/conditions/climate.is_on/)或[温控器已关闭](/conditions/climate.is_off/)。
+- 此条件检查温控器的当前动作，而非其模式。要检查温控器是否只是开启（任意活动模式）或关闭，请使用[温控器已开启](/home-assistant/conditions/climate.is_on/)或[温控器已关闭](/home-assistant/conditions/climate.is_off/)。
 - 除湿模式通常见于具备除湿功能的空调系统中。
 
 {% include conditions/try_it.md %}

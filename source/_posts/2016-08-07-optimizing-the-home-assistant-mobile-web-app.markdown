@@ -24,7 +24,7 @@ TL; DR：不要魔改框架，分离职责，减少交付内容，使用 service
 
 <p class='img'>
   <img
-    src='/images/blog/2016-08-optimizing-web-app/performance-timeline-0.18.2.png'
+    src='/home-assistant/images/blog/2016-08-optimizing-web-app/performance-timeline-0.18.2.png'
     alt='Timeline of loading the front end in Home Assistant 0.18.2' />
 </p>
 
@@ -32,10 +32,10 @@ TL; DR：不要魔改框架，分离职责，减少交付内容，使用 service
 
 <p class='img'>
   <img
-    src='/images/blog/2016-08-optimizing-web-app/performance-diagram.png'
+    src='/home-assistant/images/blog/2016-08-optimizing-web-app/performance-diagram.png'
     alt='diagram showing old and new loading times next to one another' />
   <img
-    src='/images/blog/2016-08-optimizing-web-app/performance-timeline-0.26.png'
+    src='/home-assistant/images/blog/2016-08-optimizing-web-app/performance-timeline-0.26.png'
     alt='Timeline of loading the front end in Home Assistant 0.26' />
 </p>
 
@@ -57,7 +57,7 @@ Home Assistant 前端由两部分组成。一个是 [Home Assistant JS][hajs]，
 
 <p class='img'>
   <img
-    src='/images/blog/2016-08-optimizing-web-app/timeline-no-more-es2015.png'
+    src='/home-assistant/images/blog/2016-08-optimizing-web-app/timeline-no-more-es2015.png'
     alt='Timeline of loading the front end before and after the optimization' />
 </p>
 
@@ -73,7 +73,7 @@ Home Assistant 前端由两部分组成。一个是 [Home Assistant JS][hajs]，
 
 <p class='img'>
   <img
-    src='/images/blog/2016-08-optimizing-web-app/timeline-corejs.png'
+    src='/home-assistant/images/blog/2016-08-optimizing-web-app/timeline-corejs.png'
     alt='Timeline of loading the front end before and after the optimization' />
 </p>
 

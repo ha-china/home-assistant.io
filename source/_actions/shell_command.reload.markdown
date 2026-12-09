@@ -7,7 +7,7 @@ related_actions:
   - homeassistant.reload_all
 ---
 
-使用此操作可以重新加载你的 [shell 命令](/integrations/shell_command/)，而无需重启 Home Assistant。在你修改了 YAML 配置中的 `shell_command` 部分之后运行它，更改即可立即生效。
+使用此操作可以重新加载你的 [shell 命令](/home-assistant/integrations/shell_command/)，而无需重启 Home Assistant。在你修改了 YAML 配置中的 `shell_command` 部分之后运行它，更改即可立即生效。
 
 {% include actions/ui_header.md %}
 
@@ -47,7 +47,7 @@ action: |
 - 只有管理员才能运行此操作。
 - `reload` 不能用作 shell 命令的名称，因为它已被此操作保留。使用该名称的 shell 命令会被跳过，并且 Home Assistant 会在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 下显示一个修复项。
 - 如果你的 YAML 配置无法加载，则不会重新加载任何内容，你当前的 shell 命令仍会继续工作。请查看日志以了解出了什么问题。
-- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
+- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

@@ -15,7 +15,7 @@ related_functions:
 
 `tojson` 过滤器将值（如字典、列表、字符串或数字）转换为 JSON 格式的字符串。这是 Jinja 的标准 `tojson` 过滤器。它接受一个可选的 `indent` 参数，用于以缩进方式美化输出。
 
-当您需要为外部服务生成 JSON 输出或进行调试时，此过滤器非常有用。如果您需要对输出进行更多控制，请改用 [`to_json`](/template-functions/to_json/) 过滤器。它提供了额外的选项，例如保留特殊字符原样不变。
+当您需要为外部服务生成 JSON 输出或进行调试时，此过滤器非常有用。如果您需要对输出进行更多控制，请改用 [`to_json`](/home-assistant/template-functions/to_json/) 过滤器。它提供了额外的选项，例如保留特殊字符原样不变。
 
 {% include template_functions/usage.md %}
 
@@ -64,10 +64,10 @@ output: |
 
 ## 注意事项
 
-- 默认输出中每个逗号和冒号后都有一个空格，这与 [`to_json`](/template-functions/to_json/) 不同，后者生成紧凑的字符串。
+- 默认输出中每个逗号和冒号后都有一个空格，这与 [`to_json`](/home-assistant/template-functions/to_json/) 不同，后者生成紧凑的字符串。
 - 字典的键总是按字母顺序排序。
 - 某些字符会被转义：`<`、`>`、`&` 和 `'` 会变成 `\u003c`、`\u003e`、`\u0026` 和 `\u0027`。这使得输出可以安全地放置在 HTML 文本、`<script>` 元素或使用单引号的 HTML 属性中。双引号不会被转义，因此不要将输出放置在使用双引号的属性中。
-- ASCII 范围之外的字符也会被转义。例如，`°C` 会变成 `\u00b0C`。要保留这些字符原样不变，请使用 [`to_json`](/template-functions/to_json/)。
+- ASCII 范围之外的字符也会被转义。例如，`°C` 会变成 `\u00b0C`。要保留这些字符原样不变，请使用 [`to_json`](/home-assistant/template-functions/to_json/)。
 - 日期和时间值以及状态对象无法被转换，否则会导致错误。
 
 {% include template_functions/try_it.md %}

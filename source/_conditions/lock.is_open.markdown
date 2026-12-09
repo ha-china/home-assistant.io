@@ -7,7 +7,7 @@ related_conditions:
   - lock.is_locked
 ---
 
-**锁已打开**条件可帮助您检查锁是否已不再锁闭并弹出了锁舌，从而无需转动把手即可推开门。锁通过[打开锁](/actions/lock.open/)动作进入此状态（仅限支持该动作的锁）。当自动化应仅在锁处于打开状态时才继续执行时，可使用此条件。
+**锁已打开**条件可帮助您检查锁是否已不再锁闭并弹出了锁舌，从而无需转动把手即可推开门。锁通过[打开锁](/home-assistant/actions/lock.open/)动作进入此状态（仅限支持该动作的锁）。当自动化应仅在锁处于打开状态时才继续执行时，可使用此条件。
 
 {% include conditions/ui_header.md %}
 
@@ -58,7 +58,7 @@ behavior:
   default: any
 for:
   description: >
-    锁必须保持打开多长时间条件才通过。接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    锁必须保持打开多长时间条件才通过。接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,8 +71,8 @@ for:
 ## 了解更多
 
 {% include conditions/unavailable_targets.md entities="locks" %}
-- 只有支持[打开锁](/actions/lock.open/)动作的锁才能进入打开状态。对于其他锁，此条件永远不会通过。
-- 若要检查锁闭状态，请使用[锁已锁闭](/conditions/lock.is_locked/)。
+- 只有支持[打开锁](/home-assistant/actions/lock.open/)动作的锁才能进入打开状态。对于其他锁，此条件永远不会通过。
+- 若要检查锁闭状态，请使用[锁已锁闭](/home-assistant/conditions/lock.is_locked/)。
 
 {% include conditions/try_it.md %}
 

@@ -18,7 +18,7 @@ Home Assistant 2026.4！🎉
 
 说实话：当我第一次听到在 Home Assistant 中支持[红外](#infrared-becoming-a-first-class-citizen-of-home-assistant)的提议时，我并没有特别兴奋。红外？那可是老技术！但这恰恰就是重点所在。想想你家里_现在_有多少台电视、空调和其他电器，它们有红外接收器却完全没有智能功能。通过这个版本，所有这些设备都能迎来智能化的未来，作为真正可控制的设备出现在 Home Assistant 中。事实证明，老技术也能学会非常新的招数。📡
 
-我们的[面向特定用途的自动化触发器和条件](#purpose-specific-automation-triggers--conditions)带着_一大堆_全新的触发器和条件回归了！这项工作目前可以通过 [Home Assistant Labs](/blog/2025/12/03/release-202512/#home-assistant-labs) 使用，现在已接近功能完备。如果你还没有尝试过，请务必试一试；我非常期待你的反馈。🧠
+我们的[面向特定用途的自动化触发器和条件](#purpose-specific-automation-triggers--conditions)带着_一大堆_全新的触发器和条件回归了！这项工作目前可以通过 [Home Assistant Labs](/home-assistant/blog/2025/12/03/release-202512/#home-assistant-labs) 使用，现在已接近功能完备。如果你还没有尝试过，请务必试一试；我非常期待你的反馈。🧠
 
 还有很多有趣的内容：[仪表盘分区的背景颜色](#background-color-for-your-dashboard-sections)、[仪表盘卡片上的收藏](#favorites-on-your-dashboard)、支持 PIN 码的完整 [Matter 门锁管理](#matter-lock-manager)，而且你现在可以在 AI 驱动的 Assist 处理请求时[看到它在想什么](#what-is-an-ai-powered-assist-thinking)。此外还有 14 个新集成！🚀
 
@@ -77,17 +77,17 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 
 本版本为 Home Assistant 引入了原生红外支持，为控制以前无法触及的_大量_设备打开了大门。想想你家里那些仍然依赖小小红外遥控器的电视、空调、风扇、回音壁和其他电器。通过这次更新，Home Assistant 现在可以与它们通信了。📡
 
-你可能已经了解[蓝牙代理](/integrations/bluetooth/)如何改变了 Home Assistant 中的蓝牙，使得通过相对廉价的 [ESPHome](https://esphome.io) 设备就能在家中任何地方连接蓝牙设备。我们现在对红外做着同样的事情。通过全新的[红外（Infrared）](/integrations/infrared/)集成，Home Assistant 现在支持红外代理：这些由 ESPHome 驱动的小型设备带有[红外发射器](https://esphome.io/components/ir_rf_proxy/)，可以代表 Home Assistant 发送红外命令。这意味着只要有一个懂得该设备协议的 {% term integration %}，Home Assistant 现在就可以控制任何响应红外遥控器的设备。
+你可能已经了解[蓝牙代理](/home-assistant/integrations/bluetooth/)如何改变了 Home Assistant 中的蓝牙，使得通过相对廉价的 [ESPHome](https://esphome.io) 设备就能在家中任何地方连接蓝牙设备。我们现在对红外做着同样的事情。通过全新的[红外（Infrared）](/home-assistant/integrations/infrared/)集成，Home Assistant 现在支持红外代理：这些由 ESPHome 驱动的小型设备带有[红外发射器](https://esphome.io/components/ir_rf_proxy/)，可以代表 Home Assistant 发送红外命令。这意味着只要有一个懂得该设备协议的 {% term integration %}，Home Assistant 现在就可以控制任何响应红外遥控器的设备。
 
-<img src='/images/blog/2026-04/infrared-proxy.png' alt='Screenshot of the Infrared Proxy device page in Home Assistant, showing the Seeed XIAO IR Proxy by Seeed running ESPHome, with its infrared transmitter entity and activity log.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/infrared-proxy.png' alt='Screenshot of the Infrared Proxy device page in Home Assistant, showing the Seeed XIAO IR Proxy by Seeed running ESPHome, with its infrared transmitter entity and activity log.' class='no-shadow' />
 
-第一个利用这一功能的集成是 [LG 红外](/integrations/lg_infrared/)集成，它让你可以从 Home Assistant 控制 LG 电视。它会创建一个媒体播放器实体，支持电源、音量、频道控制和播放命令，还为输入选择和导航等所有常见遥控功能提供按钮实体。由于红外本质上是单向的，该集成目前使用假定状态，但在日常使用中效果相当不错。
+第一个利用这一功能的集成是 [LG 红外](/home-assistant/integrations/lg_infrared/)集成，它让你可以从 Home Assistant 控制 LG 电视。它会创建一个媒体播放器实体，支持电源、音量、频道控制和播放命令，还为输入选择和导航等所有常见遥控功能提供按钮实体。由于红外本质上是单向的，该集成目前使用假定状态，但在日常使用中效果相当不错。
 
-<img src='/images/blog/2026-04/lg-tv-infrared-proxy.png' alt='Screenshot of the LG TV device page in Home Assistant, showing media player controls for power, volume, and playback, along with button entities for navigation, HDMI input selection, and other remote functions.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/lg-tv-infrared-proxy.png' alt='Screenshot of the LG TV device page in Home Assistant, showing media player controls for power, volume, and playback, along with button entities for navigation, HDMI input selection, and other remote functions.' class='no-shadow' />
 
 ### 只需几步即可上手
 
-想试试吗？最快的上手方式是使用 [Seeed Studio XIAO IR Mate](https://www.seeedstudio.com/XIAO-Smart-IR-Mate-p-6492.html)。前往 ESPHome 的[现成项目](https://esphome.io/projects/?type=irrf)页面，将设备连接到电脑，然后直接在浏览器中刷写。设置完成并添加到 Home Assistant 后，你就拥有了一个可用的红外代理。将它对准你的 LG 电视，设置 [LG 红外集成](/integrations/lg_infrared/)，你就可以从 Home Assistant 控制电视了！🎉
+想试试吗？最快的上手方式是使用 [Seeed Studio XIAO IR Mate](https://www.seeedstudio.com/XIAO-Smart-IR-Mate-p-6492.html)。前往 ESPHome 的[现成项目](https://esphome.io/projects/?type=irrf)页面，将设备连接到电脑，然后直接在浏览器中刷写。设置完成并添加到 Home Assistant 后，你就拥有了一个可用的红外代理。将它对准你的 LG 电视，设置 [LG 红外集成](/home-assistant/integrations/lg_infrared/)，你就可以从 Home Assistant 控制电视了！🎉
 
 ### 为什么这很重要
 
@@ -97,7 +97,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 
 ## 面向特定用途的自动化触发器和条件
 
-自 [Home Assistant 2025.12](/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions) 以来，我们一直致力于让 {% term automation %} 构建更加自然。现在，你无需再思考诸如 {% term entity %} 状态和数值阈值之类的技术术语，而是可以选择诸如"当灯打开时"或"如果空调正在制热"这样的条件。此后的每个版本都增加了更多内容，而本版本带来了_迄今为止最大的一批_。
+自 [Home Assistant 2025.12](/home-assistant/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions) 以来，我们一直致力于让 {% term automation %} 构建更加自然。现在，你无需再思考诸如 {% term entity %} 状态和数值阈值之类的技术术语，而是可以选择诸如"当灯打开时"或"如果空调正在制热"这样的条件。此后的每个版本都增加了更多内容，而本版本带来了_迄今为止最大的一批_。
 
 但本版本还带来了一些全新的东西：_跨领域_触发器和条件。
 
@@ -111,7 +111,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 
 本版本引入了跨实体类型工作的 {% term triggers %} 和 {% term conditions %}，它们按照_含义_组织，而不是按照技术上的归属。一个"门打开"触发器现在会响应_任何_门实体，无论是门磁传感器还是电动卷帘。"温度变化"触发器可以接收来自温度传感器、{% term climate %} {% term devices %} 和热水器等的读数。你不再需要了解幕后的技术细节。
 
-<img src='/images/blog/2026-04/cross-domain-triggers.png' alt='Screenshot of the Add trigger dialog in the automation editor, showing the new cross-domain trigger categories like Humidity, Illuminance, Motion, Occupancy, and Power. The Motion category is selected, revealing Motion cleared and Motion detected triggers.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/cross-domain-triggers.png' alt='Screenshot of the Add trigger dialog in the automation editor, showing the new cross-domain trigger categories like Humidity, Illuminance, Motion, Occupancy, and Power. The Motion category is selected, revealing Motion cleared and Motion detected triggers.' class='no-shadow' />
 
 而且就像你已经熟悉的面向特定用途的触发器一样，这些新的跨领域触发器和条件完全支持按 {% term area %}、{% term floor %} 或 {% term label %} 定位。这意味着你可以创建诸如"当楼上楼层的窗户被打开时"这样的触发器，而无需列出每一个窗户。在那里添加一个新的窗户传感器，它就会自动被包含进来。
 
@@ -130,7 +130,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 - **空气质量**：检查检测到的污染物，如 CO、CO2、烟雾等。
 - **空调/温控**：检查当前或目标温度是高于还是低于某个阈值。
 
-<img src='/images/blog/2026-04/natural-automation-example.png' alt='Screenshot of an automation in the visual editor using a cross-domain Motion detected trigger targeted at the Outside area, combined with a Person is not home condition, and actions for recording a camera feed and starting watering.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/natural-automation-example.png' alt='Screenshot of an automation in the visual editor using a cross-domain Motion detected trigger targeted at the Outside area, combined with a Person is not home condition, and actions for recording a camera feed and starting watering.' class='no-shadow' />
 
 ### 为现有领域提供更多触发器和条件
 
@@ -160,11 +160,11 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 
 你的仪表盘分区现在可以拥有背景颜色了！这是将相关卡片在视觉上分组、让某些分区脱颖而出或为仪表盘增添个人风格的绝佳方式。🤩
 
-<img src='/images/blog/2026-04/dashboard-sections-background-colors.png' alt='Screenshot showing four dashboard sections: one with no background, one with the default background, one with a gray background at 100% opacity, and one with a red background at 25% opacity.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/dashboard-sections-background-colors.png' alt='Screenshot showing four dashboard sections: one with no background, one with the default background, one with a gray background at 100% opacity, and one with a red background at 25% opacity.' class='no-shadow' />
 
 要为分区添加背景颜色，请打开分区设置并开启**背景（Background）**开关。然后，你可以从预定义选项列表中选择一种颜色，或输入自定义的十六进制颜色代码。你还可以调整不透明度以获得恰到好处的效果。
 
-<img src='/images/blog/2026-04/dashboard-sections-background-color-options.png' alt='Screenshot of the section background settings, showing the background toggle enabled, with a color picker set to red and an opacity slider set to 20%.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/dashboard-sections-background-color-options.png' alt='Screenshot of the section background settings, showing the background toggle enabled, with a color picker set to red and an opacity slider set to 20%.' class='no-shadow' />
 
 如果同一行中有多个分区并排显示，没有背景的分区会自动与有背景的分区对齐，让一切看起来干净整洁。
 
@@ -172,11 +172,11 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 
 如果你有兼容 Matter 的智能门锁，现在可以直接从 Home Assistant 管理你的锁用户和 PIN 码了！🔐
 
-<img src='/images/blog/2026-04/matter-manage-lock-credentials.png' alt='Screenshot of the Matter lock management dialog showing a list of configured lock users and their credentials.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/matter-manage-lock-credentials.png' alt='Screenshot of the Matter lock management dialog showing a list of configured lock users and their credentials.' class='no-shadow' />
 
 在 Matter 门锁的设备页面上，你会找到一个新的**管理门锁（Manage lock）**选项。它会打开一个对话框，你可以在其中查看所有已配置的用户、添加新用户、编辑现有用户或删除用户。添加新用户时，你可以为其命名、设置 PIN 码并选择访问类型：完全访问（可随时上锁和解锁）或一次性访问（该码只能使用一次，之后会被门锁自动删除）。
 
-<img src='/images/blog/2026-04/matter-manage-lock-add-user.png' alt='Screenshot of the add user dialog with fields for name, PIN code, and access type.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/matter-manage-lock-add-user.png' alt='Screenshot of the add user dialog with fields for name, PIN code, and access type.' class='no-shadow' />
 
 在底层，这是由一组新的 {% term Matter %} 门锁 {% term actions %} 驱动的，它们也可用于你的 {% term automations %} 和 {% term scripts %}。例如，你可以为访客创建一个一次性 PIN 码并通过通知发送，所有这些都可以通过一个自动化完成！可用的动作包括创建和删除用户、设置和清除凭据（如 PIN 码和 <abbr title="radio-frequency identification">RFID</abbr> 标签），以及查询门锁的能力。
 
@@ -438,12 +438,12 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 
 本版本还有许多其他改进；以下是一些其他值得关注的变更：
 
-- **语音："打扫厨房"**：在 [2026.3](/blog/2026/03/04/release-20263/#send-your-vacuum-to-clean-specific-areas) 中，我们添加了让扫地机器人前往特定区域清扫的功能。当时我们提到语音支持_尚未_可用。现在，它来了！你可以让语音助手清扫特定区域，你的扫地机器人就会前往那里。感谢 [@arturpragacz]！
-- **备份上传进度**：上传备份时，你现在可以看到每个备份位置的上传进度。备份页面会显示当前处于哪个步骤（创建备份或上传备份），对于支持的位置，你还可以看到每个位置的上传百分比。[Home Assistant Link](/integrations/cloud/)（前身为 Home Assistant Cloud，由 [Nabu Casa](https://www.nabucasa.com/) 提供）、[WebDAV](/integrations/webdav/)、[Google Drive](/integrations/google_drive/)、[OneDrive](/integrations/onedrive/)、[OneDrive for Business](/integrations/onedrive_for_business/)、兼容 S3 的集成（[AWS S3](/integrations/aws_s3/)、[iDrive e2](/integrations/idrive_e2/)、[Cloudflare R2](/integrations/cloudflare_r2/)）以及内置的 Home Assistant Supervisor 备份均支持此功能。感谢 [@zweckj]、[@jpbede]、[@ludeeus] 和 [@tronikos]！
-- **Markdown 卡片动作**：[Markdown 卡片](/dashboards/markdown/)现在支持单击、长按和双击动作。这意味着你可以将 Markdown 卡片变成交互元素，在与之交互时进行导航、打开 URL 或调用动作。感谢 [@ildar170975] 和 [@piitaya]！
-- **地图卡片编辑器改进**：[地图卡片](/dashboards/map/)的可视化编辑器现在公开了所有卡片级别和每个实体的选项，包括标签模式、颜色和属性选择。再也不用切换到 YAML 来自定义你的地图了。感谢 [@ildar170975]！
-- **新模板函数：`state_attr_translated`**：一个新的[模板函数](/docs/configuration/templating/)让你可以获取实体的已翻译属性值，例如风扇模式、HVAC 动作和预设模式。其工作方式与现有的 `state_translated` 相同，但用于属性。感谢 [@piitaya]！
-- **新模板函数：`entity_name`**：一个新的[模板函数](/docs/configuration/templating/)可获取实体的名称，让你可以轻松地在模板中按自己的喜好将其与设备名称和区域名称组合使用。建议使用此函数，而不是引用 `friendly_name` 属性。感谢 [@arturpragacz]！
+- **语音："打扫厨房"**：在 [2026.3](/home-assistant/blog/2026/03/04/release-20263/#send-your-vacuum-to-clean-specific-areas) 中，我们添加了让扫地机器人前往特定区域清扫的功能。当时我们提到语音支持_尚未_可用。现在，它来了！你可以让语音助手清扫特定区域，你的扫地机器人就会前往那里。感谢 [@arturpragacz]！
+- **备份上传进度**：上传备份时，你现在可以看到每个备份位置的上传进度。备份页面会显示当前处于哪个步骤（创建备份或上传备份），对于支持的位置，你还可以看到每个位置的上传百分比。[Home Assistant Link](/home-assistant/integrations/cloud/)（前身为 Home Assistant Cloud，由 [Nabu Casa](https://www.nabucasa.com/) 提供）、[WebDAV](/home-assistant/integrations/webdav/)、[Google Drive](/home-assistant/integrations/google_drive/)、[OneDrive](/home-assistant/integrations/onedrive/)、[OneDrive for Business](/home-assistant/integrations/onedrive_for_business/)、兼容 S3 的集成（[AWS S3](/home-assistant/integrations/aws_s3/)、[iDrive e2](/home-assistant/integrations/idrive_e2/)、[Cloudflare R2](/home-assistant/integrations/cloudflare_r2/)）以及内置的 Home Assistant Supervisor 备份均支持此功能。感谢 [@zweckj]、[@jpbede]、[@ludeeus] 和 [@tronikos]！
+- **Markdown 卡片动作**：[Markdown 卡片](/home-assistant/dashboards/markdown/)现在支持单击、长按和双击动作。这意味着你可以将 Markdown 卡片变成交互元素，在与之交互时进行导航、打开 URL 或调用动作。感谢 [@ildar170975] 和 [@piitaya]！
+- **地图卡片编辑器改进**：[地图卡片](/home-assistant/dashboards/map/)的可视化编辑器现在公开了所有卡片级别和每个实体的选项，包括标签模式、颜色和属性选择。再也不用切换到 YAML 来自定义你的地图了。感谢 [@ildar170975]！
+- **新模板函数：`state_attr_translated`**：一个新的[模板函数](/home-assistant/docs/configuration/templating/)让你可以获取实体的已翻译属性值，例如风扇模式、HVAC 动作和预设模式。其工作方式与现有的 `state_translated` 相同，但用于属性。感谢 [@piitaya]！
+- **新模板函数：`entity_name`**：一个新的[模板函数](/home-assistant/docs/configuration/templating/)可获取实体的名称，让你可以轻松地在模板中按自己的喜好将其与设备名称和区域名称组合使用。建议使用此函数，而不是引用 `friendly_name` 属性。感谢 [@arturpragacz]！
 - **网络可视化搜索**：通过新增的搜索框，在 ZHA、Z-Wave 和蓝牙的网络可视化图中查找特定设备现在变得简单多了。感谢 [@abmantis]！
 
 [@abmantis]: https://github.com/abmantis
@@ -463,11 +463,11 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 
 [@timmo001] 将收藏概念扩展到了卷帘和阀门！你现在可以从更多信息对话框中保存你常用的位置，例如全开、半开或关闭，并将其作为卡片功能添加，就像灯光颜色一样。
 
-<img src='/images/blog/2026-04/card-feature-light-favorite-colors.png' alt='Screenshot of tile cards showing favorite light color buttons and cover favorite position buttons. Each light card displays a row of color swatches, while the cover card shows position buttons like 0%, 50%, and 100%.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/card-feature-light-favorite-colors.png' alt='Screenshot of tile cards showing favorite light color buttons and cover favorite position buttons. Each light card displays a row of color swatches, while the cover card shows position buttons like 0%, 50%, and 100%.' class='no-shadow' />
 
 [@karwosts] 还让你可以将收藏从一个实体复制到支持相同模式的其他实体，这样你就不必为每个灯光或卷帘从头设置。真棒！
 
-<img src='/images/blog/2026-04/light-copy-favorite-colors.png' alt='Screenshot of the light more-information dialog showing a menu with options to edit favorite colors, reset favorite colors, and copy favorites to other lights.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/light-copy-favorite-colors.png' alt='Screenshot of the light more-information dialog showing a menu with options to edit favorite colors, reset favorite colors, and copy favorites to other lights.' class='no-shadow' />
 
 [@karwosts]: https://github.com/karwosts
 [@timmo001]: https://github.com/timmo001
@@ -476,7 +476,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 
 仪表卡片焕然一新！[@silamon] 对其进行了视觉上的全面改造，带来了更现代、更精致的设计，与仪表盘的其他部分完美融合。
 
-<img src='/images/blog/2026-04/card-gauge-redesign.png' alt='Screenshot of the redesigned gauge card showing a modern, clean design with circular gauge indicators for temperature and carbon monoxide levels.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/card-gauge-redesign.png' alt='Screenshot of the redesigned gauge card showing a modern, clean design with circular gauge indicators for temperature and carbon monoxide levels.' class='no-shadow' />
 
 新设计保留了你所熟悉的所有功能，包括指针模式和严重性分段，同时让卡片外观更简洁、更精致。这是一次当之无愧的焕新！
 
@@ -486,7 +486,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 
 卡片现在可以根据其内容自动调整高度，而不是占用固定数量的网格行。虽然此前只能通过手动 YAML 配置实现，但卡片布局编辑器现在提供了**自动高度**选项，让每个人都能轻松使用。
 
-<img src='/images/blog/2026-04/auto-height-card-layout.png' alt='Screenshot of the card layout editor showing the Auto height option enabled, along with Full width and Precise mode options.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/auto-height-card-layout.png' alt='Screenshot of the card layout editor showing the Auto height option enabled, along with Full width and Precise mode options.' class='no-shadow' />
 
 一些卡片（如实体卡片和垂直堆叠卡片）已经默认使用自动高度。对于其他卡片，你现在可以在卡片的布局设置中自行启用。这对于内容可变的卡片尤其方便，它们不再会留下空白区域或截断内容。
 
@@ -500,7 +500,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别要感谢 [@a
 
 如果你在 Assist 中使用 <abbr title="Large Language Model">LLM</abbr> 驱动的对话代理，你可能想知道它在处理你的请求时幕后发生了什么。现在你可以一探究竟了！Assist 对话框现在会显示你的 AI 代理在处理请求时所进行的思考步骤和工具调用。
 
-<img src='/images/blog/2026-04/ai-conversation-thinking.png' alt='Screenshot of the Assist dialog showing an expanded Show details section with the AI agent thinking steps and tool calls.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-04/ai-conversation-thinking.png' alt='Screenshot of the Assist dialog showing an expanded Show details section with the AI agent thinking steps and tool calls.' class='no-shadow' />
 
 AI 代理的每条回复现在都有一个可折叠的**显示详情**部分。展开它可以看到代理的推理过程、它调用了哪些工具、传递了哪些参数，以及得到了什么结果。这对于理解你的 AI 代理如何得出答案非常有用，在调试自动化或调整代理行为时也特别有帮助。
 
@@ -512,16 +512,16 @@ AI 代理的每条回复现在都有一个可折叠的**显示详情**部分。�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解你还可以前往哪些地方获取指导。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解你还可以前往哪些地方获取指导。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 新闻通讯](/newsletter)，将有关功能、社区动态以及支持开放之家的其他项目的最新消息直接发送到你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 新闻通讯](/home-assistant/newsletter)，将有关功能、社区动态以及支持开放之家的其他项目的最新消息直接发送到你的收件箱。
 
 ## 已披露的安全公告
 本月，我们发布了以下安全公告，涉及已发现并修复的漏洞。我们总是会延迟披露安全问题，让大家有时间先更新自己的系统。这也是保持 Home Assistant 安装处于最新版本如此重要的原因。
 
-有关我们的安全政策及以往公告的更多信息，请访问我们的[安全页面](/security)。
+有关我们的安全政策及以往公告的更多信息，请访问我们的[安全页面](/home-assistant/security)。
 
 - **2026-03-27：通过恶意设备名称在地图卡片中存储型 XSS**  
   严重程度：_中等_  
@@ -1072,4 +1072,4 @@ Z-Wave Installer 面板已被移除。该面板是隐藏的，需要未公开的
 
 ## 全部变更
 
-当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.4 完整更新日志](/changelogs/core-2026.4)。
+当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.4 完整更新日志](/home-assistant/changelogs/core-2026.4)。

@@ -109,7 +109,7 @@ user_status:
   required: false
   type: string
 user_type:
-  description: 为此凭据创建新用户时要设置的用户类型。请参见[设置门锁用户](/actions/matter.set_lock_user/)动作中的用户类型。
+  description: 为此凭据创建新用户时要设置的用户类型。请参见[设置门锁用户](/home-assistant/actions/matter.set_lock_user/)动作中的用户类型。
   required: false
   type: string
 {% endoptions_yaml %}

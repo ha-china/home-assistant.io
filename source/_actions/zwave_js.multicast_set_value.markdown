@@ -9,7 +9,7 @@ related_actions:
 
 使用此动作通过多播同时更改多个 Z-Wave 设备上的相同值，所有目标设备会同时收到消息。这对于让一组设备保持同步非常方便，例如在完全相同的时刻为多个调光器设置相同的亮度级别。
 
-正确使用此动作需要具备特定的 Z-Wave 知识，例如 Z-Wave 设备的值寻址模型以及 Z-Wave 多播机制。此动作仅执行最少的验证，并将您的输入直接传递给 Z-Wave JS API。对于单个设备，请改用[设置值](/actions/zwave_js.set_value/)动作。
+正确使用此动作需要具备特定的 Z-Wave 知识，例如 Z-Wave 设备的值寻址模型以及 Z-Wave 多播机制。此动作仅执行最少的验证，并将您的输入直接传递给 Z-Wave JS API。对于单个设备，请改用[设置值](/home-assistant/actions/zwave_js.set_value/)动作。
 
 {% include actions/ui_header.md %}
 

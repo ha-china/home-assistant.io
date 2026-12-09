@@ -21,7 +21,7 @@ ha_domain: laundrify
 该集成需要授权码（Auth Code）才能完成账户关联。打开 laundrify App，点击 `Home Assistant -> Integration aktivieren` 以生成您的授权码。
 
 <p class='img'>
-  <img src='/images/integrations/laundrify/generate-code.png' alt='Screenshot: generate an Auth Code in the laundrify App'>
+  <img src='/home-assistant/images/integrations/laundrify/generate-code.png' alt='Screenshot: generate an Auth Code in the laundrify App'>
 </p>
 
 您的授权码将在激活后 60 分钟内过期。请确保及时配置您的集成。

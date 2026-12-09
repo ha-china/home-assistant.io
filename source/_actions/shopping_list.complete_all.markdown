@@ -41,7 +41,7 @@ action: |
 
 ## 了解更多
 
-- 项目会保留在清单中。之后若要移除已完成的项目，请使用 [Clear completed shopping list items](/actions/shopping_list.clear_completed_items/)。
+- 项目会保留在清单中。之后若要移除已完成的项目，请使用 [Clear completed shopping list items](/home-assistant/actions/shopping_list.clear_completed_items/)。
 
 {% include actions/stuck.md %}
 

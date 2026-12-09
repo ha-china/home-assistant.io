@@ -48,7 +48,7 @@ action: |
 
 {% include actions/response.md %}
 
-此动作返回每张地图的名称，以及其上每个房间的名称和 ID 编号。您可以使用房间 ID 来[多次清扫房间](/integrations/roborock/#automation-clean-rooms-more-than-once)。
+此动作返回每张地图的名称，以及其上每个房间的名称和 ID 编号。您可以使用房间 ID 来[多次清扫房间](/home-assistant/integrations/roborock/#automation-clean-rooms-more-than-once)。
 
 {% include actions/stuck.md %}
 

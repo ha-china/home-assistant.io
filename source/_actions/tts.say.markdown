@@ -8,7 +8,7 @@ related_actions:
   - tts.clear_cache
 ---
 
-使用此动作将文本转换为语音，并通过通过 YAML 设置的旧版文本转语音（text-to-speech）平台在媒体播放器上播放。如果您是通过 UI 设置文本转语音的，请改用 [Speak](/actions/tts.speak/)。
+使用此动作将文本转换为语音，并通过通过 YAML 设置的旧版文本转语音（text-to-speech）平台在媒体播放器上播放。如果您是通过 UI 设置文本转语音的，请改用 [Speak](/home-assistant/actions/tts.speak/)。
 
 每个旧版平台都会注册自己的此动作版本，以平台命名。例如，Google Translate 平台将其注册为 `tts.google_translate_say`。请将平台部分替换为您使用的平台。
 
@@ -82,13 +82,13 @@ options:
   type: map
 {% endoptions_yaml %}
 
-`options` 设置可以包含[首选音频设置](/integrations/tts/#preferred-audio-settings)，以及平台支持的其他任何设置，例如语音或语速。请查阅您的文本转语音平台的文档，了解其接受的设置。
+`options` 设置可以包含[首选音频设置](/home-assistant/integrations/tts/#preferred-audio-settings)，以及平台支持的其他任何设置，例如语音或语速。请查阅您的文本转语音平台的文档，了解其接受的设置。
 
 ## 了解更多
 
 - 此动作将媒体播放器作为 `entity_id` 值传入，而不是作为目标（target）。
-- 缓存会存储已合成的语音结果，这样下次播放相同消息时速度更快。更多详情，请参阅[缓存部分](/integrations/tts/#cache)。
-- 如果媒体播放器无法播放平台生成的音频格式，请在 `options` 中设置[首选音频设置](/integrations/tts/#preferred-audio-settings)来进行转换。
+- 缓存会存储已合成的语音结果，这样下次播放相同消息时速度更快。更多详情，请参阅[缓存部分](/home-assistant/integrations/tts/#cache)。
+- 如果媒体播放器无法播放平台生成的音频格式，请在 `options` 中设置[首选音频设置](/home-assistant/integrations/tts/#preferred-audio-settings)来进行转换。
 
 {% include actions/try_it.md %}
 

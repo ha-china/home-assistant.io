@@ -65,7 +65,7 @@ Yearly events to display:
 
 ### 学习日程
 
-学习日程日历显示每日学习日程。此日历[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以通过实体设置启用。可以配置以下事件类型：
+学习日程日历显示每日学习日程。此日历[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以通过实体设置启用。可以配置以下事件类型：
 
 - **Daf Yomi**：根据 Daf Yomi 周期进行的每日塔木德学习页面
 

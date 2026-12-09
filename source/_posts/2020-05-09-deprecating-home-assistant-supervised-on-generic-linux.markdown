@@ -9,7 +9,7 @@ categories: Announcements
 ---
 **[5月26日更新]**
 
-[已发布关于后续步骤的新博客文章。](/blog/2020/05/26/installation-methods-and-community-guides-wiki/)
+[已发布关于后续步骤的新博客文章。](/home-assistant/blog/2020/05/26/installation-methods-and-community-guides-wiki/)
 
 **[5月10日更新]**
 
@@ -33,7 +33,7 @@ TL;DR：Home Assistant Supervised（也称为通用 Linux 上的 Home Assistant�
 - Home Assistant Supervised：在通用 Linux 系统上托管 core + supervisor 的安装方式。
 - Home Assistant Core：在 Python 虚拟环境或 Docker 容器中运行的 Python 核心应用。
 
-![不同的安装方式](/images/blog/2020-05-09-deprecating-supervised/installation-options.png)
+![不同的安装方式](/home-assistant/images/blog/2020-05-09-deprecating-supervised/installation-options.png)
 
 运行 Supervisor 的好处是，你可以在 Home Assistant 内部保持 Home Assistant 的更新，并轻松安装预先配置好、能够与 Home Assistant 集成的附加组件。
 

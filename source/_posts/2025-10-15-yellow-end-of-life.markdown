@@ -9,24 +9,24 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2025-10-yellow-eol/art.webp
 ---
-<img src='/images/blog/2025-10-yellow-eol/art.webp' style='border: 0;box-shadow: none;' alt="Ending production of Home Assistant Yellow">
+<img src='/home-assistant/images/blog/2025-10-yellow-eol/art.webp' style='border: 0;box-shadow: none;' alt="Ending production of Home Assistant Yellow">
 
-今天，我们宣布将停止生产 [Home Assistant Yellow](/yellow)。请放心，它在未来很长一段时间内仍将持续获得软件支持。<!--more-->
+今天，我们宣布将停止生产 [Home Assistant Yellow](/home-assistant/yellow)。请放心，它在未来很长一段时间内仍将持续获得软件支持。<!--more-->
 
-我是 Carl，Nabu Casa 的商业副总裁。Nabu Casa 是为 Open Home Foundation 构建和销售官方硬件的组织。对于过去 12 个月我们在硬件方面取得的成就，我感到无比自豪，其中包括 [Voice Preview Edition](/voice-pe/) 和 [Connect ZWA-2](/connect/zwa-2/)（以及其酷炫的全新 [Wi-Fi 和 PoE 实验性固件](/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/)）。
+我是 Carl，Nabu Casa 的商业副总裁。Nabu Casa 是为 Open Home Foundation 构建和销售官方硬件的组织。对于过去 12 个月我们在硬件方面取得的成就，我感到无比自豪，其中包括 [Voice Preview Edition](/home-assistant/voice-pe/) 和 [Connect ZWA-2](/home-assistant/connect/zwa-2/)（以及其酷炫的全新 [Wi-Fi 和 PoE 实验性固件](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/)）。
 
-Home Assistant Yellow 在发布时同样具有开创性，并为 Home Assistant 的开发提供了资金支持。然而，出于我将在下文解释的原因，是时候结束生产了。这意味着，如果您正在考虑购买 Home Assistant Yellow，就需要抓紧时间，因为库存不会补货（请查看 [Home Assistant Yellow 页面](/yellow)上的 *Order Now* 按钮，看看您当地的零售商是否还有库存）。
+Home Assistant Yellow 在发布时同样具有开创性，并为 Home Assistant 的开发提供了资金支持。然而，出于我将在下文解释的原因，是时候结束生产了。这意味着，如果您正在考虑购买 Home Assistant Yellow，就需要抓紧时间，因为库存不会补货（请查看 [Home Assistant Yellow 页面](/home-assistant/yellow)上的 *Order Now* 按钮，看看您当地的零售商是否还有库存）。
 
-[Nabu Casa](https://www.nabucasa.com/) 目前正在探索用什么硬件来取代 Home Assistant Yellow，如果您对我们下一步应该做什么有任何建议，**请** **在评论中告诉我们\！** 与此同时，好消息是，已经有[许多其他运行 Home Assistant 的好方法](/installation/)。例如，如果您正在寻找既容易上手又支持 Open Home Foundation 的硬件，我们推荐 [Home Assistant Green](/green)。
+[Nabu Casa](https://www.nabucasa.com/) 目前正在探索用什么硬件来取代 Home Assistant Yellow，如果您对我们下一步应该做什么有任何建议，**请** **在评论中告诉我们\！** 与此同时，好消息是，已经有[许多其他运行 Home Assistant 的好方法](/home-assistant/installation/)。例如，如果您正在寻找既容易上手又支持 Open Home Foundation 的硬件，我们推荐 [Home Assistant Green](/home-assistant/green)。
 
 ## 黄金时代
 
-一条漫长的黄砖路把我们带到了今天。早在 [2021 年](https://www.youtube.com/watch?v=KPR-shzT_VQ)，我们就发布了 Home Assistant Yellow（最初名为 Amber）。它包含一些相当独特的功能，包括内置的 Zigbee 或 Thread 适配器、可选的 PoE，以及整体可扩展的设计。由于它采用 Raspberry Pi Compute Module 平台，带有 GPIO 和 NVMe 插槽，因此随着时间的推移，您可以通过多种不同的方式进行升级（包括[从 CM4 升级到 CM5](/blog/2024/11/27/home-assistant-yellow-gets-cm5-support/)，这曾是一个不小的[减速带](https://www.jeffgeerling.com/blog/2024/home-assistant-yellow-instant-2x-iot-speedup-cm5) 🏎️）。
+一条漫长的黄砖路把我们带到了今天。早在 [2021 年](https://www.youtube.com/watch?v=KPR-shzT_VQ)，我们就发布了 Home Assistant Yellow（最初名为 Amber）。它包含一些相当独特的功能，包括内置的 Zigbee 或 Thread 适配器、可选的 PoE，以及整体可扩展的设计。由于它采用 Raspberry Pi Compute Module 平台，带有 GPIO 和 NVMe 插槽，因此随着时间的推移，您可以通过多种不同的方式进行升级（包括[从 CM4 升级到 CM5](/home-assistant/blog/2024/11/27/home-assistant-yellow-gets-cm5-support/)，这曾是一个不小的[减速带](https://www.jeffgeerling.com/blog/2024/home-assistant-yellow-instant-2x-iot-speedup-cm5) 🏎️）。
 
-Home Assistant Yellow 的历程并非一帆风顺。我们基本上是在树莓派大缺货期间发布这款设备的。这确实一度让事情变得复杂，但最终一切都稳定了下来。2023 年底，我们推出了 [Home Assistant Green](/green)，它成为了上手 Home Assistant 最简单的方式。这款新产品促使我们[停止销售](/blog/2024/08/01/streamlining-the-home-assistant-yellow-lineup/)预装 CM4 的 Home Assistant Yellow 设备（称为 *Home Assistant Yellow Standard*），从而使我们能够将产品线专注于套件版本。
+Home Assistant Yellow 的历程并非一帆风顺。我们基本上是在树莓派大缺货期间发布这款设备的。这确实一度让事情变得复杂，但最终一切都稳定了下来。2023 年底，我们推出了 [Home Assistant Green](/home-assistant/green)，它成为了上手 Home Assistant 最简单的方式。这款新产品促使我们[停止销售](/home-assistant/blog/2024/08/01/streamlining-the-home-assistant-yellow-lineup/)预装 CM4 的 Home Assistant Yellow 设备（称为 *Home Assistant Yellow Standard*），从而使我们能够将产品线专注于套件版本。
 
 <p class="img">
-    <img src="/images/blog/2025-10-yellow-eol/yellow.webp" alt="Exploded view of the Home Assistant Yellow">
+    <img src="/home-assistant/images/blog/2025-10-yellow-eol/yellow.webp" alt="Exploded view of the Home Assistant Yellow">
     小巧，却有如此多的活动空间
 </p>
 

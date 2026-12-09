@@ -43,7 +43,7 @@ action: |
 
 ## 了解更多
 
-- 完成操作会触发 `timer.finished` 事件。若要在不触发该事件的情况下停止计时器，请改用[取消计时器（Cancel timer）](/actions/timer.cancel/)操作。
+- 完成操作会触发 `timer.finished` 事件。若要在不触发该事件的情况下停止计时器，请改用[取消计时器（Cancel timer）](/home-assistant/actions/timer.cancel/)操作。
 
 {% include actions/stuck.md %}
 

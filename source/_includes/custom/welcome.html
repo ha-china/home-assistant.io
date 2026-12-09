@@ -11,10 +11,10 @@
 {%- endfor -%}
 
 <div class='hero-buttons'>
-  <a href='/installation/' class="primary">开始使用 <iconify-icon inline icon='mdi:arrow-right'></iconify-icon></a>
+  <a href='/home-assistant/installation/' class="primary">开始使用 <iconify-icon inline icon='mdi:arrow-right'></iconify-icon></a>
   <div>
     <a href='https://demo.home-assistant.io' target='_blank'>查看在线演示</a>
-    <a href='/integrations/'>浏览 {{ integration_count | minus: 1 | divided_by: 100 | times: 100 }}+ 个集成</a>
+    <a href='/home-assistant/integrations/'>浏览 {{ integration_count | minus: 1 | divided_by: 100 | times: 100 }}+ 个集成</a>
    {%- comment -%}
     Subtracting 1 forces a conservative buffer so milestones only flip over 
     after safely exceeding the baseline (e.g., 1600 stays at 1500+ until 1601).
@@ -25,8 +25,8 @@
 <div class="hero-socialproof">
   <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/#the-top-open-source-projects-by-contributors" target="_blank" class="">
     <div class="hero-github-top-project">
-      <img src="/images/frontpage/hero-github-logo.svg" alt="GitHub logo"/>
-      <img src="/images/frontpage/hero-trophy.svg" alt="顶级开源项目奖杯"/>
+      <img src="/home-assistant/images/frontpage/hero-github-logo.svg" alt="GitHub logo"/>
+      <img src="/home-assistant/images/frontpage/hero-trophy.svg" alt="顶级开源项目奖杯"/>
       <p><strong>2025 年贡献者最多的</strong>顶级开源项目</p>
     </div>
   </a>

@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2019-02-release-87/components.png
 ---
-<a href='/integrations/#version/0.87'><img src='/images/blog/2019-02-release-87/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.87'><img src='/home-assistant/images/blog/2019-02-release-87/components.png' style='border: 0;box-shadow: none;'></a>
 
 今天我们发布了 Home Assistant 0.87，这是今年的第三个版本。除了修复大量错误和性能改进之外，我们还带来了一些很酷的新功能。
 

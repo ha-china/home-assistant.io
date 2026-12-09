@@ -38,7 +38,7 @@ related:
 
 - 用于其他空调品牌的 Intesis Modbus 网关（INMBSDAI001R000、INMBSPAN001R000、INMBSTOS001R000、INMBSLGE001R000、INMBSHIT001R000 和 INMBSSAM001R000）。该集成会在设置期间识别它们，并停止运行，同时显示一条指明该品牌的消息。
 - 用于多个室内机的 Intesis Modbus 网关，例如 INMBSMHI048O000 和 INMBSMHI128O000
-- 使用 IntesisHome 云的 Intesis 网关。对于这些网关，请使用 [IntesisHome](/integrations/intesishome/) 集成。
+- 使用 IntesisHome 云的 Intesis 网关。对于这些网关，请使用 [IntesisHome](/home-assistant/integrations/intesishome/) 集成。
 
 ## 先决条件
 

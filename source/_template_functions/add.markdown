@@ -17,7 +17,7 @@ related_functions:
 
 `add` 过滤器将一个值转换为浮点数（float），并将指定的数值加到它上面。如果该值无法转换为数字，它会返回你提供的默认值，而不是抛出错误。
 
-这是对 {% term sensor %} 值进行算术运算的便捷简写方式。你无需先转换为浮点数再相加，而是可以在一步中完成。当你需要对读数应用固定偏移量时，它尤其有用，例如根据校准值调整温度传感器、为计算出的价格添加基础费用，或平移时间值。关于乘法，请参阅 [`multiply`](/template-functions/multiply/)。
+这是对 {% term sensor %} 值进行算术运算的便捷简写方式。你无需先转换为浮点数再相加，而是可以在一步中完成。当你需要对读数应用固定偏移量时，它尤其有用，例如根据校准值调整温度传感器、为计算出的价格添加基础费用，或平移时间值。关于乘法，请参阅 [`multiply`](/home-assistant/template-functions/multiply/)。
 
 {% include template_functions/usage.md %}
 

@@ -20,7 +20,7 @@ _这是一篇由 Home Assistant 用户 [Jeremiah Wuenschel](https://github.com/j
 这就是我们介入的地方。我们想要一个解决方案，把 Home Assistant 的强大功能与几乎兼容所有设备的 SmartThings Hub 桥接起来。
 
 <p class='img'>
-  <img src='/images/blog/2016-02-smartthings/splash.png'>
+  <img src='/home-assistant/images/blog/2016-02-smartthings/splash.png'>
 </p>
 
 <!--more-->
@@ -188,8 +188,8 @@ Z-Wave light bulb    |
 以下是最终的事件序列：
 
 <p class='img'>
-  <a href='/images/blog/2016-02-smartthings/SmartThings-HomeAssistant.png'>
-    <img src='/images/blog/2016-02-smartthings/SmartThings-HomeAssistant.png' alt='SmartThings Bridge Sequence'>
+  <a href='/home-assistant/images/blog/2016-02-smartthings/SmartThings-HomeAssistant.png'>
+    <img src='/home-assistant/images/blog/2016-02-smartthings/SmartThings-HomeAssistant.png' alt='SmartThings Bridge Sequence'>
   </a>
   SmartThings 桥接器事件序列
 </p>

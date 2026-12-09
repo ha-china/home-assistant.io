@@ -21,12 +21,12 @@ Home Assistant 会根据实体的实体名称、设备名称和父设备名称�
 如果您没有在卡片或徽章上设置名称，它将显示实体的默认名称。
 默认名称按以下顺序由这些部分组成：
 
-1. 父设备的名称（如果该实体属于[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)）
+1. 父设备的名称（如果该实体属于[子设备](/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices)）
 2. 设备的名称
 3. 实体的名称
 
 例如，一个名为 `Coffee machine` 的智能插座的 `Power` 实体会显示为 `Coffee machine Power`。
-如果该实体代表其设备的主要功能，并且您[开启了属性](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity) **Main entity of the device**（设备的主要实体），则它将使用设备名称，并显示为 `Coffee machine`。
+如果该实体代表其设备的主要功能，并且您[开启了属性](/home-assistant/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity) **Main entity of the device**（设备的主要实体），则它将使用设备名称，并显示为 `Coffee machine`。
 
 当某些部分对识别实体没有帮助时，它们会被省略：
 
@@ -44,7 +44,7 @@ Home Assistant 会根据实体的实体名称、设备名称和父设备名称�
 
 1. In the top-right corner of your dashboard, select **Edit dashboard** ({% icon "mdi:pencil" %}), then select {% icon "mdi:pencil" %} on the card or badge you want to change.
 2. If the editor has a **Content** section, expand it.
-3. If the card shows several entities, such as the [entities card](/dashboards/entities/), you set the name for each entity separately.
+3. If the card shows several entities, such as the [entities card](/home-assistant/dashboards/entities/), you set the name for each entity separately.
    Select {% icon "mdi:pencil" %} next to the entity you want to rename.
 4. In the **Name** field, choose how to build the name:
    - To combine parts of the name, select **Composed**.
@@ -124,7 +124,7 @@ name:
 
 ### 父设备名称
 
-显示父设备的名称（如果实体属于[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)）。
+显示父设备的名称（如果实体属于[子设备](/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices)）。
 例如，对于插线板上的一个插座，它显示插线板的名称。
 
 ```yaml

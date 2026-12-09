@@ -5,7 +5,7 @@
     {% for category in categories %}
       {% assign category_name = category | first | downcase %}
       {% if category_name != "core"%}
-        <li><a href="/blog/categories/{{ category_name }}/">{{ category | first | replace: '-', ' '}} <span class="count">{{ category[1] | size }}</span></a></li>
+        <li><a href="/home-assistant/blog/categories/{{ category_name }}/">{{ category | first | replace: '-', ' '}} <span class="count">{{ category[1] | size }}</span></a></li>
       {% endif %}
     {% endfor %}
   </ul>

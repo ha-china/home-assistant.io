@@ -9,7 +9,7 @@ comments: true
 categories: iOS Release-Notes
 og_image: /images/blog/2024-09-16/ios-og.jpg
 ---
-![Companion App for iOS 2024.9](/images/blog/2024-09-16/ios-og.jpg)
+![Companion App for iOS 2024.9](/home-assistant/images/blog/2024-09-16/ios-og.jpg)
 
 Bruno 又来啦，为你带来你最喜爱的 iOS 应用的一系列新消息 😉。在本次发布中，我们引入了一些新功能来配合 iOS 18 的发布，同时还带来了一种配置 Home Assistant Apple Watch 应用的新方式。
 
@@ -19,17 +19,17 @@ Bruno 又来啦，为你带来你最喜爱的 iOS 应用的一系列新消息 �
 
 在今天推送的 iOS 更新中，Apple 为应用图标引入了主屏幕自定义功能。这包括新的深色模式变体，以及一个着色选项，用户可以为图标选择强调色。当然，Home Assistant 也加入了这一行列。
 
-<p class='img'><img src='/images/blog/2024-09-16/new-icons.png' style='border: 0;box-shadow: none;' alt="Dark and tinted variants are available for the main App Icon and some custom icons">主应用图标及部分自定义图标现已提供深色和着色变体</p>
+<p class='img'><img src='/home-assistant/images/blog/2024-09-16/new-icons.png' style='border: 0;box-shadow: none;' alt="Dark and tinted variants are available for the main App Icon and some custom icons">主应用图标及部分自定义图标现已提供深色和着色变体</p>
 
 ## 控制中心
 
 新的 iOS 还为控制中心带来了全新级别的自定义功能，为此我们引入了五个新的控制项：Assist、切换灯光、运行脚本、激活场景和打开页面。
 
-![iOS 18 控制中心选项](/images/blog/2024-09-16/control-center.jpg)
+![iOS 18 控制中心选项](/home-assistant/images/blog/2024-09-16/control-center.jpg)
 
 借助这些选项，你可以更快地使用 Home Assistant 的功能，从向 Assist 提问到运行完整的脚本流程。
 
-这些控制项也可用于 iPhone 15 Pro 和 16 系列上的操作按钮。在[上一版发布博客](/blog/2024/05/22/companion-app-for-ios-20245-assist/)中，我们曾提到这是访问 Assist 的绝佳方式，与你通过电源按钮触发 Siri 的方式非常相似。而这次发布不再使用快捷指令，大大加快了这一过程。来看看两者的区别吧。
+这些控制项也可用于 iPhone 15 Pro 和 16 系列上的操作按钮。在[上一版发布博客](/home-assistant/blog/2024/05/22/companion-app-for-ios-20245-assist/)中，我们曾提到这是访问 Assist 的绝佳方式，与你通过电源按钮触发 Siri 的方式非常相似。而这次发布不再使用快捷指令，大大加快了这一过程。来看看两者的区别吧。
 
 <p class='img'><lite-youtube videoid="v7NXQJMUK2c" videotitle="Comparing Assist launch from Shortcuts and iOS 18 Control"></lite-youtube>在 iOS 18 控制项（右）与通过快捷指令（左）打开 Assist 的对比</p>
 
@@ -39,7 +39,7 @@ Bruno 又来啦，为你带来你最喜爱的 iOS 应用的一系列新消息 �
 
 一个非常实用的自定义选项是**需要确认**，它会在运行项目前弹出确认提示。如果你和我一样手不太准，曾不小心打开车库门而不是打开电视，这个功能会非常有帮助。
 
-![全新的 Apple Watch 配置](/images/blog/2024-09-16/watch.png)
+![全新的 Apple Watch 配置](/home-assistant/images/blog/2024-09-16/watch.png)
 
 ## 其他值得关注的变更
 

@@ -48,7 +48,7 @@ Password:
 
 ### 已取消的事件
 
-日历可以保留已取消的事件而不是将其删除。Home Assistant 会将其排除在外：它不会出现在日历中，不会改变日历实体的状态，也不会触发[日历自动化](/integrations/calendar/#automation)。
+日历可以保留已取消的事件而不是将其删除。Home Assistant 会将其排除在外：它不会出现在日历中，不会改变日历实体的状态，也不会触发[日历自动化](/home-assistant/integrations/calendar/#automation)。
 
 ## 日历事件自动化
 
@@ -56,7 +56,7 @@ Password:
 
 - 在名为*垃圾回收*的事件*开始**前 12 小时*通知我。
 
-请参阅[日历自动化](/integrations/calendar#automation)了解概览，并阅读有关[日历触发器变量](/docs/automation/trigger-data/#calendar-triggers)的更多信息，了解可在条件或动作中使用的信息，例如事件的 `summary`、`description`、`location` 等。
+请参阅[日历自动化](/home-assistant/integrations/calendar#automation)了解概览，并阅读有关[日历触发器变量](/home-assistant/docs/automation/trigger-data/#calendar-triggers)的更多信息，了解可在条件或动作中使用的信息，例如事件的 `summary`、`description`、`location` 等。
 
 ## 移除集成
 

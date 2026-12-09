@@ -7,7 +7,7 @@ related:
     title: 配置文件
 ---
 
-**太阳（Sun）**{% term integration %} 会根据您配置的家庭位置计算与太阳相关的时间，例如日出、日落、黎明和黄昏。这意味着所有基于时间的计算和触发器都将针对您在[基本配置](/docs/configuration/basic/)中定义的特定位置而准确无误。
+**太阳（Sun）**{% term integration %} 会根据您配置的家庭位置计算与太阳相关的时间，例如日出、日落、黎明和黄昏。这意味着所有基于时间的计算和触发器都将针对您在[基本配置](/home-assistant/docs/configuration/basic/)中定义的特定位置而准确无误。
 
 太阳{% term integration %}将使用{% my general title="在 Home Assistant 配置中设置的位置" %}来跟踪太阳是在地平线之上还是之下。太阳可以在自动化中用作[带有可选偏移量的触发器来模拟黎明/黄昏][sun_trigger]，或用作[带有可选偏移量的条件来测试太阳是否已经落下或升起][sun_condition]。
 
@@ -16,7 +16,7 @@ related:
 
 ## 默认已配置
 
-此{% term integration %}默认已配置并安装，因此您无需自行设置，除非您已从 YAML 配置中禁用或删除了 [`default_config:`](/integrations/default_config/) 行。
+此{% term integration %}默认已配置并安装，因此您无需自行设置，除非您已从 YAML 配置中禁用或删除了 [`default_config:`](/home-assistant/integrations/default_config/) 行。
 
 如果是这种情况，请按照以下步骤进行设置。
 
@@ -33,14 +33,14 @@ sun:
 ```
 
 <p class='img'>
-<img src='/images/screenshots/more-info-dialog-sun.png' />
+<img src='/home-assistant/images/screenshots/more-info-dialog-sun.png' />
 </p>
 
 ## 自动化触发器
 
 Home Assistant 提供了一组专用的太阳触发器，用于日出、日落、黎明、黄昏、太阳正午、太阳子夜、黄金时刻、蓝色时刻、极昼、极夜以及太阳的高度角。完整列表请参见下方的[触发器列表](#list-of-triggers)。
 
-例如，要在日出时运行自动化，请使用 [Sunrise](/triggers/sun.sunrise/) 触发器。在自动化编辑器中，添加一个触发器并搜索 **Sunrise**。要在日出之前或之后运行，请在 **Offset** 下选择 **Before** 或 **After**，然后设置 **Duration**。
+例如，要在日出时运行自动化，请使用 [Sunrise](/home-assistant/triggers/sun.sunrise/) 触发器。在自动化编辑器中，添加一个触发器并搜索 **Sunrise**。要在日出之前或之后运行，请在 **Offset** 下选择 **Before** 或 **After**，然后设置 **Duration**。
 
 在 YAML 中，Sunrise 触发器如下所示：
 
@@ -70,13 +70,13 @@ triggers:
 
 {% tip %}
 
-由于晨昏蒙影的持续时间全年都在变化，固定的偏移量并不总是在黎明或黄昏前后触发自动化的最佳方式。要获得更精确的黎明或黄昏自动化，请使用 [Dawn](/triggers/sun.dawn/) 或 [Dusk](/triggers/sun.dusk/) 触发器，您可以在其中选择 **Twilight type**。要在太阳达到特定角度时做出反应，请使用 [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/) 触发器。
+由于晨昏蒙影的持续时间全年都在变化，固定的偏移量并不总是在黎明或黄昏前后触发自动化的最佳方式。要获得更精确的黎明或黄昏自动化，请使用 [Dawn](/home-assistant/triggers/sun.dawn/) 或 [Dusk](/home-assistant/triggers/sun.dusk/) 触发器，您可以在其中选择 **Twilight type**。要在太阳达到特定角度时做出反应，请使用 [Sun elevation crossed threshold](/home-assistant/triggers/sun.elevation_crossed_threshold/) 触发器。
 
 {% endtip %}
 
 ### 太阳高度角触发器
 
-太阳高度角是太阳与地平线之间的角度。要在太阳达到特定角度时运行自动化，请使用 [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/) 触发器。要对每次高度角更新做出反应，请改用 [Sun elevation changed](/triggers/sun.elevation_changed/) 触发器。
+太阳高度角是太阳与地平线之间的角度。要在太阳达到特定角度时运行自动化，请使用 [Sun elevation crossed threshold](/home-assistant/triggers/sun.elevation_crossed_threshold/) 触发器。要对每次高度角更新做出反应，请改用 [Sun elevation changed](/home-assistant/triggers/sun.elevation_changed/) 触发器。
 
 这对于黎明或黄昏前后的自动化非常有用，因为晨昏蒙影的长度在一年中会发生变化。`0` 度到 `-6` 度之间的值常用于晨昏蒙影。例如，`-4` 度可以作为打开室外照明的实用参考点。
 

@@ -75,7 +75,7 @@ flash:
 - **关闭灯**动作适用于任何灯 {% term entity %}，例如灯泡、灯组、灯具或灯带。
 - 如果灯已经处于关闭状态，调用此动作不会有任何效果。
 - 并非所有灯都支持过渡效果或闪烁。Home Assistant 会静默跳过设备无法处理的选项。
-- 要撤销此动作，请使用 [打开灯](/actions/light.turn_on/)。要通过一次调用在开和关之间切换灯的状态，请使用 [切换灯](/actions/light.toggle/)。
+- 要撤销此动作，请使用 [打开灯](/home-assistant/actions/light.turn_on/)。要通过一次调用在开和关之间切换灯的状态，请使用 [切换灯](/home-assistant/actions/light.toggle/)。
 
 {% include actions/try_it.md %}
 

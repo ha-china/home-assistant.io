@@ -12,13 +12,13 @@ comments: true
 categories: Public-Service-Announcement
 og_image: /images/blog/2021-01-security-disclosure2/social.png
 ---
-![请注意阅读](/images/blog/2021-01-security-disclosure2/social.png)
+![请注意阅读](/home-assistant/images/blog/2021-01-security-disclosure2/social.png)
 
 {% note title="Update" %}
-从 Home Assistant 2026.11 开始，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时点的 HACS。
+从 Home Assistant 2026.11 开始，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时点的 HACS。
 {% endnote %}
 
-这篇博客看起来与[昨天的安全披露](/blog/2021/01/22/security-disclosure/)非常相似。但是，**这是一次新的披露**，涉及一个类似的问题。我们希望确保信息完整。
+这篇博客看起来与[昨天的安全披露](/home-assistant/blog/2021/01/22/security-disclosure/)非常相似。但是，**这是一次新的披露**，涉及一个类似的问题。我们希望确保信息完整。
 
 <em>这是关于在 <b>第三方自定义集成</b>中发现的安全漏洞的披露。自定义集成并非由 Home Assistant 创建和/或维护。用户安装它们需自担风险。我们希望告知您这些信息，因为所发现的漏洞会影响您的 Home Assistant 实例的安全。</em>
 
@@ -31,7 +31,7 @@ TL;DR：
 - 将自定义集成升级到已修复的版本，或从您的安装中移除它们。
 - 如果您使用过任何已知存在漏洞的自定义集成，我们建议您更新您的凭据。
 
-2021 年 1 月 23 日星期六上午，Home Assistant 项目收到安全研究员 Nathan Brady 关于一个安全漏洞的报告。这让我们对[之前安全漏洞](/blog/2021/01/22/security-disclosure/)修复的实现有了更多了解。我们了解到，并非所有实施了安全补丁的自定义集成都能充分抵御该问题。
+2021 年 1 月 23 日星期六上午，Home Assistant 项目收到安全研究员 Nathan Brady 关于一个安全漏洞的报告。这让我们对[之前安全漏洞](/home-assistant/blog/2021/01/22/security-disclosure/)修复的实现有了更多了解。我们了解到，并非所有实施了安全补丁的自定义集成都能充分抵御该问题。
 
 我们验证了在之前安全披露中发现存在漏洞的所有自定义集成的修复情况。结论是，一些自定义集成在未通过 Home Assistant 身份验证的情况下，仍然容易受到目录遍历攻击。这允许攻击者在无需登录的情况下访问任意文件。这种访问包括您可能已存储的、用于让 Home Assistant 访问其他服务的任何凭据。
 
@@ -44,7 +44,7 @@ TL;DR：
 - [BWAlarm (ak74 edition)](https://github.com/akasma74/Hass-Custom-Alarm)——已在 **1.12.9** 中修复
 - [Simple Icons](https://github.com/vigonotion/hass-simpleicons)——已在 **1.11.0** 中修复
 
-请务必同时阅读[之前的安全披露](/blog/2021/01/22/security-disclosure/)。虽然这个特定的安全漏洞可能不会影响到您，但您可能会受到之前发现的漏洞的影响。
+请务必同时阅读[之前的安全披露](/home-assistant/blog/2021/01/22/security-disclosure/)。虽然这个特定的安全漏洞可能不会影响到您，但您可能会受到之前发现的漏洞的影响。
 
 除了与自定义集成作者合作之外，还采取了以下措施来帮助保护用户：
 

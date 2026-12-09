@@ -57,7 +57,7 @@ behavior:
   default: each
 for:
   description: >
-    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,7 +71,7 @@ for:
 
 - 触发器仅在传感器从已知的有效状态转换时触发。如果传感器从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
 - 一氧化碳无色无味，因此自动化警报尤为重要。将此触发器与响亮的通知或警报器动作搭配使用，以获得最大安全性。
-- 要对相反的转换做出反应，请使用[一氧化碳已清除](/triggers/air_quality.co_cleared/)。
+- 要对相反的转换做出反应，请使用[一氧化碳已清除](/home-assistant/triggers/air_quality.co_cleared/)。
 
 {% include triggers/try_it.md %}
 

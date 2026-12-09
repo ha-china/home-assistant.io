@@ -8,7 +8,7 @@ related_triggers:
   - climate.target_humidity_crossed_threshold
 ---
 
-**恒温器目标温度越过阈值**触发器在恒温器{% term entity %}的目标温度（设定值）越过某个阈值时触发。与[恒温器目标温度变化](/triggers/climate.target_temperature_changed/)不同——后者在目标温度变化并落在某个特定值时触发——此触发器仅在设定值从阈值一侧越过到另一侧的那一刻触发。
+**恒温器目标温度越过阈值**触发器在恒温器{% term entity %}的目标温度（设定值）越过某个阈值时触发。与[恒温器目标温度变化](/home-assistant/triggers/climate.target_temperature_changed/)不同——后者在目标温度变化并落在某个特定值时触发——此触发器仅在设定值从阈值一侧越过到另一侧的那一刻触发。
 
 当您想要在设定值进入或退出某个范围的确切时刻做出反应时，可以使用此触发器，例如当恒温器被调整到更激进或更保守的温度时。
 
@@ -26,7 +26,7 @@ related_triggers:
    - 选择**低于**并输入一个值，当设定值越过低于该值时触发。
    - 选择**在范围内**并输入下限和上限，当设定值从范围外越过进入范围内时触发。
    - 选择**在范围外**并输入下限和上限，当设定值越过离开范围时触发。
-   - 对于每个选项，您可以输入固定温度，或选择传感器实体或[数字辅助元素](/integrations/input_number/)实体作为阈值。
+   - 对于每个选项，您可以输入固定温度，或选择传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体作为阈值。
      - 如果您没有数字辅助元素，可以通过选择**创建新的数字辅助元素**来创建一个。
 7. 在**单位**下，选择用于阈值比较的温度单位（°C 或 °F）。
 8. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制当目标为多个恒温器时触发器的行为。
@@ -45,7 +45,7 @@ Threshold type:
     - **在范围内**（含边界）：当设定值越过进入范围时触发。设定值等于任一边界时视为在范围内。
     - **在范围外**（不含边界）：当设定值越过离开范围时触发。设定值等于任一边界时仍视为在范围内。
 
-    对于每种模式，您可以输入固定温度，或引用传感器实体或[数字辅助元素](/integrations/input_number/)实体。
+    对于每种模式，您可以输入固定温度，或引用传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体。
 Unit:
   description: 用于阈值比较的温度单位。接受 `°C` 或 `°F`。使用数值阈值时必填（使用实体引用时不需要）。默认为 `°C`。
 Trigger when:
@@ -138,7 +138,7 @@ behavior:
   default: each
 for:
   description: |
-    恒温器设定值必须超出阈值多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在设定值超出阈值 10 秒后才触发，这有助于忽略意外或短暂的调整。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    恒温器设定值必须超出阈值多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在设定值超出阈值 10 秒后才触发，这有助于忽略意外或短暂的调整。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -151,10 +151,10 @@ for:
 ## 良好实践
 
 - 使用暴露目标温度属性的气候（climate）实体。
-- 此触发器监控的是目标温度设定值（您希望恒温器维持的温度），而不是当前室温（实际测量的温度）。要对测量的室温变化做出反应，请改用[温度越过阈值](/triggers/temperature.crossed_threshold/)。
+- 此触发器监控的是目标温度设定值（您希望恒温器维持的温度），而不是当前室温（实际测量的温度）。要对测量的室温变化做出反应，请改用[温度越过阈值](/home-assistant/triggers/temperature.crossed_threshold/)。
 - 阈值类型控制越界的方向。**高于**和**低于**在沿一个方向越过单个值时触发，而**在范围内**和**在范围外**在越过范围的边界时触发。
 - 触发器仅在越界的时刻触发，而不是在设定值持续超出阈值期间。
-- 要对落在某个特定值的任何变化做出反应，请改用[恒温器目标温度变化](/triggers/climate.target_temperature_changed/)。
+- 要对落在某个特定值的任何变化做出反应，请改用[恒温器目标温度变化](/home-assistant/triggers/climate.target_temperature_changed/)。
 - 所有温度值都会自动转换为您指定的单位。
 
 {% include triggers/try_it.md %}

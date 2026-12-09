@@ -22,7 +22,7 @@ og_image: /images/blog/2021-05-07-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://community.home-assistant.io/t/deconz-simple-alarm-control-panel-blueprint/305397" target="_blank">
         <img
-            src='/images/blog/2021-05-07-community-highlights/keypad.jpg'
+            src='/home-assistant/images/blog/2021-05-07-community-highlights/keypad.jpg'
             alt="Zigbee alarm Keypad"
             style='border: 0;box-shadow: none;width:60%;margin-bottom:15px;'
         />
@@ -47,7 +47,7 @@ og_image: /images/blog/2021-05-07-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://www.reddit.com/r/homeassistant/comments/n4xnp3/i_made_neon_ui_for_my_tablet_does_it_have" target="_blank">
         <img
-            src='/images/blog/2021-05-07-community-highlights/dashboard.jpg'
+            src='/home-assistant/images/blog/2021-05-07-community-highlights/dashboard.jpg'
             alt="Preview of the dashboard"
             style='border: 0;box-shadow: none;width:80%;margin-bottom:15px;'
         />
@@ -62,7 +62,7 @@ og_image: /images/blog/2021-05-07-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/bokub/home-assistant-extension" target="_blank">
         <img
-            src='/images/blog/2021-05-07-community-highlights/browser.png'
+            src='/home-assistant/images/blog/2021-05-07-community-highlights/browser.png'
             alt="Home Assistant Browser Extension"
             style='border: 0;box-shadow: none;width:90%;margin-bottom:15px;'
         />
@@ -82,7 +82,7 @@ og_image: /images/blog/2021-05-07-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://esphome.io/changelog/v1.17.0.html" target="_blank">
         <img
-            src='/images/blog/2021-05-07-community-highlights/esphome.png'
+            src='/home-assistant/images/blog/2021-05-07-community-highlights/esphome.png'
             alt="ESPHome changelog"
             style='border: 0;box-shadow: none;width:90%;margin-bottom:15px;'
         />
@@ -103,7 +103,7 @@ og_image: /images/blog/2021-05-07-community-highlights/social.png
 
 你是否见过（或制作过）使用 Home Assistant 实现的令人惊叹、有趣、独特、精彩、鼓舞人心、不寻常或有趣的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

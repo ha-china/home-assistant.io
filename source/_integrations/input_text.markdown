@@ -81,7 +81,7 @@ input_text:
 
 ## 场景
 
-要在[场景（Scene）](/integrations/scene/)中设置 input_text 的状态：
+要在[场景（Scene）](/home-assistant/integrations/scene/)中设置 input_text 的状态：
 
 ```yaml
 # Example configuration.yaml entry
@@ -141,7 +141,7 @@ automation:
 
 #### 说明
 
-文本辅助元素通过 [`default_config:`](/integrations/default_config/) 提供，它默认是您 {% term "`configuration.yaml`" %} 的一部分。如果您移除了 `default_config:`，该选项将不再可用。
+文本辅助元素通过 [`default_config:`](/home-assistant/integrations/default_config/) 提供，它默认是您 {% term "`configuration.yaml`" %} 的一部分。如果您移除了 `default_config:`，该选项将不再可用。
 
 #### 解决方法
 

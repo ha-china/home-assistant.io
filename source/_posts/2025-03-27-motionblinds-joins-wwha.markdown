@@ -9,7 +9,7 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2025-03-motionblinds/art.jpg
 ---
-<img src='/images/blog/2025-03-motionblinds/art.jpg' style='border: 0;box-shadow: none;' alt="Motionblinds wwha logo">
+<img src='/home-assistant/images/blog/2025-03-motionblinds/art.jpg' style='border: 0;box-shadow: none;' alt="Motionblinds wwha logo">
 
 我们很高兴地宣布，最新加入 [Works with Home Assistant](https://partner.home-assistant.io/) 计划的合作伙伴是 [Motionblinds](https://motionblinds.com/)！如果你想知道他们提供什么类型的产品，答案其实就在名字里！
 
@@ -21,15 +21,15 @@ Motionblinds 是 Coulisse 旗下的品牌，这家来自荷兰的公司在过去
 
 ## 通向未来之窗
 
-<img src='/images/blog/2025-03-motionblinds/powered-by-eve.png' style='border: 0;box-shadow: none;' alt="Motionblinds powered by Eve">
+<img src='/home-assistant/images/blog/2025-03-motionblinds/powered-by-eve.png' style='border: 0;box-shadow: none;' alt="Motionblinds powered by Eve">
 
 Motionblinds 无疑是智能窗帘领域的领导者，并与智能家居设备领先供应商 [Eve](https://www.evehome.com/en) Systems 建立了合作关系。Eve Systems 总部位于德国，是 ABB 旗下公司。这一合作为他们的电机带来了 Matter-over-Thread。我们一起测试并认证了这些获得 Matter 认证的 Eve Motionblinds。很容易分辨哪些产品属于 Works with Home Assistant，因为它们会带有"powered by Eve"徽标。
 
-使用蓝牙和 433MHz 技术的 Motionblinds 窗帘也将获得"Works with Home Assistant"认证，因为我们正在认证通过 Motionblinds Matter Bridge（CM-55）连接的电机。这为将这一系列额外产品连接到 Home Assistant 提供了出色的本地方式，让更多 Motionblinds 电机能够在 Home Assistant 上提供最佳体验。请查看我们的 [Motionblinds 集成页面](/integrations/motionblinds_matter/)，获取已认证的不同电机的完整列表。请注意，独立的蓝牙集成窗帘目前尚未获得"Works with"计划认证。
+使用蓝牙和 433MHz 技术的 Motionblinds 窗帘也将获得"Works with Home Assistant"认证，因为我们正在认证通过 Motionblinds Matter Bridge（CM-55）连接的电机。这为将这一系列额外产品连接到 Home Assistant 提供了出色的本地方式，让更多 Motionblinds 电机能够在 Home Assistant 上提供最佳体验。请查看我们的 [Motionblinds 集成页面](/home-assistant/integrations/motionblinds_matter/)，获取已认证的不同电机的完整列表。请注意，独立的蓝牙集成窗帘目前尚未获得"Works with"计划认证。
 
-<p class='img'><img src='/images/blog/2025-03-motionblinds/matter-hub.jpg' style='border: 0;box-shadow: none;' alt="Motionblinds Matter Bridge">Motionblinds Matter Bridge (CM-55)</p>
+<p class='img'><img src='/home-assistant/images/blog/2025-03-motionblinds/matter-hub.jpg' style='border: 0;box-shadow: none;' alt="Motionblinds Matter Bridge">Motionblinds Matter Bridge (CM-55)</p>
 
-Home Assistant 最近获得了 [Matter 认证](/blog/2025/03/10/matter-certification/)，而这些窗帘也经过认证可与 Home Assistant 配合使用，因此这些设备将提供端到端的无缝体验。每一款 Works with Home Assistant 产品都经过我们团队的测试，可在本地运行，并且品牌承诺提供出色的长期支持。
+Home Assistant 最近获得了 [Matter 认证](/home-assistant/blog/2025/03/10/matter-certification/)，而这些窗帘也经过认证可与 Home Assistant 配合使用，因此这些设备将提供端到端的无缝体验。每一款 Works with Home Assistant 产品都经过我们团队的测试，可在本地运行，并且品牌承诺提供出色的长期支持。
 
 ### 哪些设备已获得认证？
 

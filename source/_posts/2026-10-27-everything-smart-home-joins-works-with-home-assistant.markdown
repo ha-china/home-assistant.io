@@ -9,7 +9,7 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-10-everything-smart-home/art.webp
 ---
-<img src="/images/blog/2026-10-everything-smart-home/art.webp" alt="Everything Smart Home joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-10-everything-smart-home/art.webp" alt="Everything Smart Home joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
 我们在 <a href="https://works-with.home-assistant.io/" target="_blank" rel="noopener">Works with Home Assistant 计划</a>中检测到了一位新成员……我们对此感到非常兴奋！热烈欢迎我们最新的合作伙伴 <a href="https://everythingsmarthome.co.uk/" target="_blank" rel="noopener">Everything Smart Home</a> 🎉 这家由资深社区成员 Lewis Barclay 和他的父亲 Dave Barclay 创办的家族企业，为该计划带来了 Everything Presence 系列传感器：<a href="https://shop.everythingsmart.io/products/everything-presence-lite" target="_blank" rel="noopener">Lite</a>、<a href="https://shop.everythingsmart.io/products/everything-presence-one-kit" target="_blank" rel="noopener">One</a> 和 <a href="https://shop.everythingsmart.io/products/everything-presence-pro" target="_blank" rel="noopener">Pro</a>。它们全部基于 ESPHome 构建，旨在让您的数据完全本地化并处于您的掌控之中。<!--more-->
 
@@ -17,7 +17,7 @@ og_image: /images/blog/2026-10-everything-smart-home/art.webp
 
 如果你的智能家居之旅曾在 YouTube 上流连忘返，那么你很可能已经见过 <a href="https://www.youtube.com/@EverythingSmartHome/featured" target="_blank" rel="noopener">Everything Smart Home</a>。如果还没有，那就让我们来介绍一下吧！来自英国的 Lewis 于 2020 年创建了这个 YouTube 频道。从那时起，他通过每月发布 Home Assistant 版本回顾，以及大量关于家庭自动化的技巧、窍门和指南，在我们的社区内外赢得了良好的声誉。
 
-Lewis 的视频深受 Home Assistant DIY 爱好者和发烧友的喜爱，以至于在 2022 年，Everything Smart Home 成为我们 <a href="https://creators.home-assistant.io/" target="_blank" rel="noopener">Home Assistant Creator Network</a> 的[首批成员之一](/blog/2022/04/29/creator-network-launched/)。同年，Lewis 和身为电气工程师的 Dave 创立了 <a href="https://shop.everythingsmart.io" target="_blank" rel="noopener">Everything Smart Technology</a>，销售他们真正信赖的智能家居设备（包括来自 <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Nabu Casa</a> 的官方 Home Assistant 硬件！）。但他们并没有止步于此。Lewis 还想打造他自己家中会使用的设备，具备他在其他地方找不到的功能。于是，Everything Presence 传感器系列应运而生 ⚒️
+Lewis 的视频深受 Home Assistant DIY 爱好者和发烧友的喜爱，以至于在 2022 年，Everything Smart Home 成为我们 <a href="https://creators.home-assistant.io/" target="_blank" rel="noopener">Home Assistant Creator Network</a> 的[首批成员之一](/home-assistant/blog/2022/04/29/creator-network-launched/)。同年，Lewis 和身为电气工程师的 Dave 创立了 <a href="https://shop.everythingsmart.io" target="_blank" rel="noopener">Everything Smart Technology</a>，销售他们真正信赖的智能家居设备（包括来自 <a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Nabu Casa</a> 的官方 Home Assistant 硬件！）。但他们并没有止步于此。Lewis 还想打造他自己家中会使用的设备，具备他在其他地方找不到的功能。于是，Everything Presence 传感器系列应运而生 ⚒️
 
 ## 专为 ESP 你而造
 
@@ -35,7 +35,7 @@ Everything Smart Home 深刻践行这一责任。他们的 <a href="https://gith
 与该计划中每款经过认证的设备一样，Everything Presence Lite、One 和 Pro 都经过了我们内部团队在本地控制、隐私和可持续性方面的测试，并且 Everything Smart Home 致力于为这三款产品提供长期支持和固件更新。这种承诺是自然而然的：Lewis 拥有丰富的经验，他一直通过 YouTube 频道倾听用户的意见，并根据反馈改进传感器，因此我们毫不怀疑该团队将继续以同样的用心服务我们的社区。
 
 <p class='img'>
-<img src="/images/blog/2026-10-everything-smart-home/image2.webp" alt="The Everything Presence Lite, One, and Pro sensors shown side by side in three panels.">
+<img src="/home-assistant/images/blog/2026-10-everything-smart-home/image2.webp" alt="The Everything Presence Lite, One, and Pro sensors shown side by side in three panels.">
 适用于各种场景的传感器：Everything Presence Lite、One 和 Pro（从左至右）
 </p>
 

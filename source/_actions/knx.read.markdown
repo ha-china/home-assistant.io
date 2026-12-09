@@ -10,13 +10,13 @@ related_actions:
   - knx.exposure_register
 ---
 
-**KNX: 从 KNX 总线读取**动作会向一个或多个 KNX 组地址发送 GroupValueRead 请求。响应可以通过 [KNX telegram](/integrations/knx/#telegram-trigger) 触发器在自动化中使用，并在 KNX 实体中进行处理。
+**KNX: 从 KNX 总线读取**动作会向一个或多个 KNX 组地址发送 GroupValueRead 请求。响应可以通过 [KNX telegram](/home-assistant/integrations/knx/#telegram-trigger) 触发器在自动化中使用，并在 KNX 实体中进行处理。
 
 当你想主动向 KNX 设备询问其当前值时，这非常有用，例如在窗帘移动一段时间后刷新其位置，而不是等待设备自行上报。
 
 该动作还可以将答案直接作为[响应数据](#response-data)返回。将其存储在响应变量中，即可在同一自动化或脚本的后续步骤中使用该值，而无需为该组地址设置实体或触发器。
 
-要一次性为实体的所有状态地址发出 GroupValueRead 请求，可以改用 [Home Assistant: 更新实体](/integrations/homeassistant/#action-update-entity)动作。
+要一次性为实体的所有状态地址发出 GroupValueRead 请求，可以改用 [Home Assistant: 更新实体](/home-assistant/integrations/homeassistant/#action-update-entity)动作。
 
 {% include actions/ui_header.md %}
 
@@ -89,7 +89,7 @@ address:
 - `unit`：根据 DPT 得出的值的单位（如有）。
 - `dpt_main`：主数据点类型编号。
 - `dpt_sub`：子数据点类型编号。
-- `dpt_name`：DPT 值类型名称。参见 [KNX 值类型](/integrations/knx/#value-types)。
+- `dpt_name`：DPT 值类型名称。参见 [KNX 值类型](/home-assistant/integrations/knx/#value-types)。
 - `payload`：原始报文有效载荷。DPT 1、2 和 3 产生一个整数。其他 DPT 产生一个 0-255 的整数列表，每个字节一个。
 - `source`：应答设备的物理地址。
 - `source_name`：该设备在你的 ETS 项目中的名称。未知时为空。

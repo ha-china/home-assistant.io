@@ -12,17 +12,17 @@ categories:
   - Core
 og_image: /images/blog/2024-05/social.png
 ---
-<a href='/integrations/#version/2024.5'><img src='/images/blog/2024-05/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2024.5'><img src='/home-assistant/images/blog/2024-05/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2024.5！🎉
 
-前两个版本的内容非常庞大！有了我们[全新的拖放式仪表盘](/blog/2024/03/06/release-20243/)
-以及[整理 Home Assistant 实例的工具](/blog/2024/04/03/release-20244/)，
+前两个版本的内容非常庞大！有了我们[全新的拖放式仪表盘](/home-assistant/blog/2024/03/06/release-20243/)
+以及[整理 Home Assistant 实例的工具](/home-assistant/blog/2024/04/03/release-20244/)，
 很难超越那两个版本…… 😅
 
 所以，这个版本比那两个版本_稍微小一点_，但依然精彩！🤘
 
-我个人最喜欢的是数据表格新增的功能，这是自[上次更新](/blog/2024/04/03/release-20244/#upgraded-tables)以来
+我个人最喜欢的是数据表格新增的功能，这是自[上次更新](/home-assistant/blog/2024/04/03/release-20244/#upgraded-tables)以来
 许多人都在请求的功能。
 而能够更改能源仪表盘上显示的设备名称，则紧随其后！
 
@@ -30,7 +30,7 @@ Home Assistant Core 2024.5！🎉
 如果你错过了，我强烈建议回看。里面有很多很酷的东西和剧透！
 
 更重要的是，它发布了 [Open Home Foundation](https://www.openhomefoundation.org/)，
-现在由它来管理我们心爱的 Home Assistant 项目！❤️ 更多信息请阅读 [State of the Open Home 2024 博客文章](/blog/2024/04/24/state-of-the-open-home-2024/)。
+现在由它来管理我们心爱的 Home Assistant 项目！❤️ 更多信息请阅读 [State of the Open Home 2024 博客文章](/home-assistant/blog/2024/04/24/state-of-the-open-home-2024/)。
 
 总之，我就不多耽误你了。享受这个版本吧！
 
@@ -64,17 +64,17 @@ Home Assistant Core 2024.5！🎉
 
 ## 数据表格的更多功能
 
-在上一个版本中，我们[引入了新的数据表格](/blog/2024/04/03/release-20244/#upgraded-tables)，
+在上一个版本中，我们[引入了新的数据表格](/home-assistant/blog/2024/04/03/release-20244/#upgraded-tables)，
 很高兴看到大家都喜欢它们！🎉
 
 不过，我们也收到了很多关于额外调整和功能的反馈，
 所以在这个版本中我们添加了许多。😎
 
-这些新表格的[项目分组](/blog/2024/04/03/release-20244/#item-grouping)功能中，
+这些新表格的[项目分组](/home-assistant/blog/2024/04/03/release-20244/#item-grouping)功能中，
 最受请求的功能之一是能够折叠它们，我们已经添加了！
 
 <p class='img'>
-    <img src="/images/blog/2024-05/collapse-groups.gif" alt="Screenrecording showing items grouped in our data tables can now be collapsed."/>
+    <img src="/home-assistant/images/blog/2024-05/collapse-groups.gif" alt="Screenrecording showing items grouped in our data tables can now be collapsed."/>
     现在每个项目组都可以折叠和展开。
 </p>
 
@@ -82,11 +82,11 @@ Home Assistant Core 2024.5！🎉
 
 不仅如此，我们现在还会存储你上次使用的分组方式（以及它们是否被折叠）和排序方式，这样当你返回该页面时，它会和你离开时一样。
 
-<img class="no-shadow" src='/images/blog/2024-05/data-tables-assign-to-area.png' alt='Screenshot showing the device page with multiple items selected. They can all be assigned to an area with a single click.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-05/data-tables-assign-to-area.png' alt='Screenshot showing the device page with multiple items selected. They can all be assigned to an area with a single click.'>
 
 最后但同样重要的是，我们在实体面板中添加了按实体所属域进行分组和筛选的功能。由于域代表实体的类型，这意味着你可以对所有的灯、开关、传感器等进行分组和筛选。
 
-<img class="no-shadow" src='/images/blog/2024-05/data-tables-group-filter-by-domain.png' alt='Screenshot showing the new group and filter by domain functionality on the entities page.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-05/data-tables-group-filter-by-domain.png' alt='Screenshot showing the new group and filter by domain functionality on the entities page.'>
 
 ## 直接从自动化编辑器创建辅助元素
 
@@ -108,12 +108,12 @@ Home Assistant Core 2024.5！🎉
 
 现在，当你向磁贴卡片添加锁实体时，如果你的锁支持，你可以为磁贴卡片添加两个新功能：
 
-- [**锁命令**](/dashboards/features/#lock-commands)
+- [**锁命令**](/home-assistant/dashboards/features/#lock-commands)
   在磁贴卡片上添加按钮，用于上锁或解锁。
-- [**开锁**](/dashboards/features/#lock-open-door)
+- [**开锁**](/home-assistant/dashboards/features/#lock-open-door)
   添加一个打开/开闩门的按钮（带确认）。
 
-<img class="no-shadow" src='/images/blog/2024-05/tile-lock-features.png' alt='Screenshots showing different tile cards with the new lock features.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-05/tile-lock-features.png' alt='Screenshots showing different tile cards with the new lock features.'>
 
 [@marcgeurts]: https://github.com/marcgeurts
 
@@ -124,7 +124,7 @@ Home Assistant Core 2024.5！🎉
 为了改善这一点，[@karwosts] 和 [@piitaya] 添加了重新排序磁贴卡片功能的能力。对于你的恒温器，这意味着你现在可以按照自己的喜好重新排序 HVAC 模式或预设。
 
 <p class='img'>
-    <img src="/images/blog/2024-05/tile-card-reorder-features.gif" alt="Screenrecording showing how you can now reorder the HVAC modes on the thermostat shown in a tile card.."/>
+    <img src="/home-assistant/images/blog/2024-05/tile-card-reorder-features.gif" alt="Screenrecording showing how you can now reorder the HVAC modes on the thermostat shown in a tile card.."/>
     现在你可以重新排序磁贴卡片的功能。
 </p>
 
@@ -139,7 +139,7 @@ Home Assistant Core 2024.5！🎉
 
 例如，如果实体名为 _"Attic Boiler Daily Energy Usage"_，今天显示为该名称，你现在可以将能源仪表盘上显示的名称更改为 _"Boiler"_。
 
-<img class="no-shadow" src='/images/blog/2024-05/energy-device-names.png' alt='Screenshots showing you can now assign a different display name to the energy sensor of devices that show on your energy dashboard.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-05/energy-device-names.png' alt='Screenshots showing you can now assign a different display name to the energy sensor of devices that show on your energy dashboard.'>
 
 你可以在能源仪表盘设置页面中调整每个受监控设备的名称，方法是前往 **设置** > **仪表盘** > **能源** > **单个设备**。
 
@@ -579,11 +579,11 @@ Home Assistant Core 2024.5！🎉
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-您更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的消息直接送达您的收件箱。
+您更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的消息直接送达您的收件箱。
 
 ## 向后不兼容的变更
 
@@ -593,7 +593,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 请使用可用的预设或设置温度服务来为 HVAC 模式 `heat` 设置目标温度。
 
-（[@jayme-github] - [#112119]）（[文档](/integrations/fritzbox)）
+（[@jayme-github] - [#112119]）（[文档](/home-assistant/integrations/fritzbox)）
 
 [@jayme-github]: https://github.com/jayme-github
 [#112119]: https://github.com/home-assistant/core/pull/112119
@@ -604,7 +604,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式的脚本或自动化都需要相应更新。
 
-（[@mill1000] - [#109944]）（[文档](/integrations/baf)）
+（[@mill1000] - [#109944]）（[文档](/home-assistant/integrations/baf)）
 
 [@mill1000]: https://github.com/mill1000
 [#109944]: https://github.com/home-assistant/core/pull/109944
@@ -619,7 +619,7 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 
 如果您在自动化或脚本中使用了这些预设模式，则需要更新它们以使用新名称。
 
-（[@gagebenne] - [#116072]）（[文档](/integrations/ecobee)）
+（[@gagebenne] - [#116072]）（[文档](/home-assistant/integrations/ecobee)）
 
 [@gagebenne]: https://github.com/gagebenne
 [#116072]: https://github.com/home-assistant/core/pull/116072
@@ -632,7 +632,7 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 
 请使用新添加的紧急加热开关实体，将恒温器模式设置为之前的辅助加热模式。
 
-（[@mkmer] - [#114110]）（[文档](/integrations/honeywell)）
+（[@mkmer] - [#114110]）（[文档](/home-assistant/integrations/honeywell)）
 
 [@mkmer]: https://github.com/mkmer
 [#114110]: https://github.com/home-assistant/core/pull/114110
@@ -645,7 +645,7 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 
 对于假定包含 `text` 和 `headers` 的现有条目，不会造成破坏。
 
-（[@luca-angemi] - [#115108]）（[文档](/integrations/imap)）
+（[@luca-angemi] - [#115108]）（[文档](/home-assistant/integrations/imap)）
 
 [@luca-angemi]: https://github.com/luca-angemi
 [#115108]: https://github.com/home-assistant/core/pull/115108
@@ -657,7 +657,7 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 之前位于 Home Assistant 侧边栏的 Insteon 配置面板，已移至集成页面中的
 **设置 -> 设备与服务 -> Insteon -> 配置**。
 
-（[@teharris1] - [#105581]）（[文档](/integrations/insteon)）
+（[@teharris1] - [#105581]）（[文档](/home-assistant/integrations/insteon)）
 
 [@teharris1]: https://github.com/teharris1
 [#105581]: https://github.com/home-assistant/core/pull/105581
@@ -669,7 +669,7 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 在 `configuration.yaml` 中通过自定义脚本打开电视的开启动作，已更改为使用自定义自动化触发器
 `lg_netcast.turn_on`，或可以从用户界面设置的设备触发器。
 
-（[@splinter98] - [#104913]）（[文档](/integrations/lg_netcast)）
+（[@splinter98] - [#104913]）（[文档](/home-assistant/integrations/lg_netcast)）
 
 [@splinter98]: https://github.com/splinter98
 [#104913]: https://github.com/home-assistant/core/pull/104913
@@ -680,7 +680,7 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 
 气象站提供的 Netatmo 风向和阵风方向传感器的状态现在以小写形式显示。
 
-（[@joostlek] - [#115413]）（[文档](/integrations/netatmo)）
+（[@joostlek] - [#115413]）（[文档](/home-assistant/integrations/netatmo)）
 
 [@joostlek]: https://github.com/joostlek
 [#115413]: https://github.com/home-assistant/core/pull/115413
@@ -689,7 +689,7 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 
 气象站提供的 Netatmo 健康指数传感器的状态现在以小写形式显示。
 
-（[@joostlek] - [#115409]）（[文档](/integrations/netatmo)）
+（[@joostlek] - [#115409]）（[文档](/home-assistant/integrations/netatmo)）
 
 [@joostlek]: https://github.com/joostlek
 [#115409]: https://github.com/home-assistant/core/pull/115409
@@ -703,7 +703,7 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 使用旧逻辑，用户很容易意外清除整个数据库。想要清除所有实体的用户仍可以使用
 `recorder.purge` 服务来达到相同的效果，并且该服务的行为更加直观。
 
-（[@karwosts] - [#110066]）（[文档](/integrations/recorder)）
+（[@karwosts] - [#110066]）（[文档](/home-assistant/integrations/recorder)）
 
 [@karwosts]: https://github.com/karwosts
 [#110066]: https://github.com/home-assistant/core/pull/110066
@@ -722,7 +722,7 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 
 所有这些属性现在都是您可以启用的专用传感器实体。
 
-（[@ludeeus] - [#111374]）（[文档](/integrations/traccar_server)）
+（[@ludeeus] - [#111374]）（[文档](/home-assistant/integrations/traccar_server)）
 
 [@ludeeus]: https://github.com/ludeeus
 [#111374]: https://github.com/home-assistant/core/pull/111374
@@ -735,7 +735,7 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 
 所有这些属性现在都是您可以启用的专用二进制传感器实体。
 
-（[@ludeeus] - [#114719]）（[文档](/integrations/traccar_server)）
+（[@ludeeus] - [#114719]）（[文档](/home-assistant/integrations/traccar_server)）
 
 [@ludeeus]: https://github.com/ludeeus
 [#114719]: https://github.com/home-assistant/core/pull/114719
@@ -766,4 +766,4 @@ BAF 风扇的 `Auto` 预设模式已重命名为 `auto`。任何使用此模式�
 
 ## 全部变更
 
-当然，本次发布还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2024.5 完整更新日志](/changelogs/core-2024.5)
+当然，本次发布还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2024.5 完整更新日志](/home-assistant/changelogs/core-2024.5)

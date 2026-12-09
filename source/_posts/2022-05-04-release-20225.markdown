@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2022-05/social.png
 ---
-<a href='/integrations/#version/2022.5'><img src='/images/blog/2022-05/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2022.5'><img src='/home-assistant/images/blog/2022-05/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2022.5！
 
@@ -70,7 +70,7 @@ Home Assistant Core 2022.5！
 
 我们的目标是让所有内容都处于一个合乎逻辑的位置。经过用户测试以及在前端和 UX 频道中的多次讨论，菜单现在变成了这个样子：
 
-<img class="no-shadow" src='/images/blog/2022-05/configuration-menu.png' alt='Screenshot showing the new configuration menu structure'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-05/configuration-menu.png' alt='Screenshot showing the new configuration menu structure'>
 
 最显著的是，它已从"配置"更名为"设置"，并且我们有一个全新的"系统"子菜单（见上方截图右侧）。
 
@@ -88,9 +88,9 @@ YAML 配置工具在开发者工具中有了新家，对于 YAML 配置检查和
 
 想要快速访问某个实体？但它不在您的仪表盘上？
 
-[快速栏](/docs/tools/quick-bar/)可以帮到您；在 Home Assistant 的任何位置，只需按下 `e` 即可。本次发布还在仪表盘上添加了一个快速搜索按钮，因此您可以查找并访问所需的任何实体，即使它不在您当前的仪表盘上。
+[快速栏](/home-assistant/docs/tools/quick-bar/)可以帮到您；在 Home Assistant 的任何位置，只需按下 `e` 即可。本次发布还在仪表盘上添加了一个快速搜索按钮，因此您可以查找并访问所需的任何实体，即使它不在您当前的仪表盘上。
 
-<img class="no-shadow" src='/images/blog/2022-05/entity-finder.png' alt='Screenshot showing the new quick search button'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-05/entity-finder.png' alt='Screenshot showing the new quick search button'>
 
 为了节省空间，搜索功能不会显示在移动设备上；但可以通过溢出菜单（右上角的三个点）使用。
 
@@ -104,13 +104,13 @@ YAML 配置工具在开发者工具中有了新家，对于 YAML 配置检查和
 
 ### If-then
 
-当我们推出[选择动作](/docs/scripts/#choose-a-group-of-actions)时，我们的目标是提供一种结构，允许根据条件有选择地执行其他动作序列。
+当我们推出[选择动作](/home-assistant/docs/scripts/#choose-a-group-of-actions)时，我们的目标是提供一种结构，允许根据条件有选择地执行其他动作序列。
 
 虽然这种结构非常灵活且功能丰富，但人们仍然希望有一个小巧、简单、紧凑且干净的 if-then(-else) 结构。本次发布正好为您带来了这一点。
 
 新的 if-then 动作可通过 YAML 使用，也可通过使用自动化和脚本编辑器的 UI 使用。
 
-<img class="no-shadow" src='/images/blog/2022-05/if-then.png' alt='Screenshot showing If-then'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-05/if-then.png' alt='Screenshot showing If-then'>
 
 {% details "If-then example in YAML" %}
 
@@ -153,18 +153,18 @@ actions:
 
 {% enddetails %}
 
-[更多信息可在脚本文档中找到](/docs/scripts/#if-then)。
+[更多信息可在脚本文档中找到](/home-assistant/docs/scripts/#if-then)。
 
 ### 日历触发器
 
 [@allenporter] 对[日历]集成（以及 [Google 日历]集成）进行了大量改进。在此过程中，添加了一个新的日历触发器，可在您的自动化中使用。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-05/calendar-trigger.png' alt='Screenshot showing the new calendar trigger in the UI'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-05/calendar-trigger.png' alt='Screenshot showing the new calendar trigger in the UI'>
 新的日历触发器现已在自动化编辑器中可用。
 </p>
 
-这个全新的触发器比（之前唯一的其他选项）状态触发器稍微灵活一些。它也可用于 YAML 编写的自动化，并且该触发器提供了[大量触发器变量](/docs/automation/trigger-data/#calendar-triggers)，您可以在模板中使用。
+这个全新的触发器比（之前唯一的其他选项）状态触发器稍微灵活一些。它也可用于 YAML 编写的自动化，并且该触发器提供了[大量触发器变量](/home-assistant/docs/automation/trigger-data/#calendar-triggers)，您可以在模板中使用。
 
 {% details "Calendar trigger example in YAML" %}
 
@@ -190,7 +190,7 @@ automation:
 
 {% enddetails %}
 
-[更多信息可在日历集成文档中找到](/integrations/calendar/#automation)。
+[更多信息可在日历集成文档中找到](/home-assistant/integrations/calendar/#automation)。
 
 [@allenporter]: https://github.com/allenporter
 [Calendar]: /integrations/calendar/
@@ -224,7 +224,7 @@ repeat:
 
 列表中的每一项都将针对一个动作序列运行，并且该项作为一个变量提供，您可以在模板中使用。您可以提供给 `for_each` 的项可以是映射、仅包含字符串的列表，甚至是能返回列表结果的复杂模板。
 
-[更多信息可在脚本文档中找到](/docs/scripts/#for-each)。
+[更多信息可在脚本文档中找到](/home-assistant/docs/scripts/#for-each)。
 
 [group of actions]: /docs/scripts/#repeat-a-group-of-actions
 
@@ -236,7 +236,7 @@ repeat:
 
 在本次发布中，我们添加了对禁用触发器、动作或条件的支持；无需删除它或将其注释掉！禁用的触发器不会触发，禁用的条件始终通过，禁用的动作会被跳过。
 
-<img class="no-shadow" src='/images/blog/2022-05/disabled-condition.png' alt='Screenshot showing a disabled condition in a UI automation'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-05/disabled-condition.png' alt='Screenshot showing a disabled condition in a UI automation'>
 
 {% details "Disabled example in YAML" %}
 
@@ -292,7 +292,7 @@ action:
       message: "I'm fine..."
 ```
 
-[更多信息可在脚本文档中找到](/docs/scripts/#continuing-on-error)。
+[更多信息可在脚本文档中找到](/home-assistant/docs/scripts/#continuing-on-error)。
 
 ### 停止脚本或自动化
 
@@ -302,7 +302,7 @@ action:
 
 此功能可通过 UI 和 YAML 使用。
 
-<img class="no-shadow" src='/images/blog/2022-05/stop-action.png' alt='Screenshot showing the new stop action'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-05/stop-action.png' alt='Screenshot showing the new stop action'>
 
 {% details "Stop example in YAML" %}
 
@@ -317,7 +317,7 @@ action:
 
 {% enddetails %}
 
-[更多信息可在脚本文档中找到](/docs/scripts/#stopping-a-script-sequence)
+[更多信息可在脚本文档中找到](/home-assistant/docs/scripts/#stopping-a-script-sequence)
 
 ### 并行运行动作
 
@@ -343,7 +343,7 @@ automation:
               message: "These messages are sent at the same time!"
 ```
 
-此功能部分可通过 UI 使用；然而，如前所述：这是一项相当强大且高级的功能，并带有一些注意事项。在决定使用它之前，请务必查看[关于并行运行动作的脚本文档](/docs/scripts/#parallelizing-actions)。
+此功能部分可通过 UI 使用；然而，如前所述：这是一项相当强大且高级的功能，并带有一些注意事项。在决定使用它之前，请务必查看[关于并行运行动作的脚本文档](/home-assistant/docs/scripts/#parallelizing-actions)。
 
 ### 为多个实体使用单个状态触发器
 
@@ -351,7 +351,7 @@ automation:
 
 现在它也可在 UI 中使用。这个小改进可以帮助您缩短 UI 管理的自动化的长度。
 
-<img class="no-shadow" src='/images/blog/2022-05/trigger-multiple-entities.png' alt='Screenshot showing multiple entites in a single trigger from the UI.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-05/trigger-multiple-entities.png' alt='Screenshot showing multiple entites in a single trigger from the UI.'>
 
 ### 在不匹配 to/from 状态时触发
 
@@ -369,7 +369,7 @@ trigger:
     to: "on"
 ```
 
-[更多信息可在状态条件文档中找到](/docs/scripts/conditions#state-condition)。
+[更多信息可在状态条件文档中找到](/home-assistant/docs/scripts/conditions#state-condition)。
 
 ### 逻辑条件的简写表示法
 
@@ -389,7 +389,7 @@ or:
 
 在上面的 `<condition>` 中，当然需要替换为实际的条件，但 `or`、`and` 和 `not` 的新简写语法清晰可见。
 
-[更多信息可在条件文档中找到](/docs/scripts/conditions#logical-conditions)。
+[更多信息可在条件文档中找到](/home-assistant/docs/scripts/conditions#logical-conditions)。
 
 [@thomasloven]: https://github.com/thomasloven
 
@@ -398,7 +398,7 @@ or:
 [@Netzwerkfehler] 带来的一项出色改进是能够自由定义仪表盘卡片的分段数量及其颜色！
 
 <p class='img'>
-<img src='/images/dashboards/gauge_segments.png' alt='Screenshot of the gauge card with multiple colored segments.'>
+<img src='/home-assistant/images/dashboards/gauge_segments.png' alt='Screenshot of the gauge card with multiple colored segments.'>
 具有多个彩色分段的仪表盘卡片截图。
 </p>
 
@@ -431,7 +431,7 @@ or:
 
 为了解决这些问题，我们为更新添加了一个专用的设置菜单。它提供了所有待处理更新的概览，并提供了查看您之前跳过的更新的功能。
 
-<img class="no-shadow" src='/images/blog/2022-05/settings-updates.png' alt='Screenshot showing the new updates page in the settings menu'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-05/settings-updates.png' alt='Screenshot showing the new updates page in the settings menu'>
 
 被跳过的更新现在也可以"取消跳过"了！其工作方式与跳过更新相同，也可以在自动化中使用这个新的 {% my developer_call_service service="service" %} 来完成。
 
@@ -460,7 +460,7 @@ or:
 👋 你好，亲爱的 Insteon 用户。我们为你准备了一个新的控制面板！
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-05/insteon-panel.png' alt='Screenshot showing the new Insteon control panel'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-05/insteon-panel.png' alt='Screenshot showing the new Insteon control panel'>
 新的 Insteon 控制面板允许你管理你的 Insteon 设备。
 </p>
 
@@ -479,7 +479,7 @@ or:
 
 我们也在自动化和脚本编辑器中部署了它！所以，现在当你在 UI 中编辑模板条件或等待模板动作时，就会使用这个编辑器。
 
-<img class="no-shadow" src='/images/blog/2022-05/template-editor.png' alt='Screenshot showing the template editor'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-05/template-editor.png' alt='Screenshot showing the template editor'>
 
 [selector]: /docs/blueprint/selectors/
 [Template selector]: /docs/blueprint/selectors/#template-selector
@@ -817,11 +817,11 @@ or:
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个好去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个好去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到你的收件箱。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到你的收件箱。
 
 ## 重大向后不兼容变更
 以下是本次发布的重大变更列表，按主题或集成分类。点击其中一项可阅读有关该特定项目重大变更的更多信息。
@@ -872,7 +872,7 @@ AVM FRITZ!Box 呼叫监控集成中先前已弃用的 YAML 配置已被移除。
 
 AVM FRITZ!Box 呼叫监控现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@cdce8p] - [#70829]) ([文档](/integrations/fritzbox_callmonitor))
+([@cdce8p] - [#70829]) ([文档](/home-assistant/integrations/fritzbox_callmonitor))
 
 [@cdce8p]: https://github.com/cdce8p
 [#70829]: https://github.com/home-assistant/core/pull/70829
@@ -885,7 +885,7 @@ AVM FRITZ!Box 呼叫监控现在通过 UI 进行配置，任何现有的 YAML �
 
 AVM FRITZ!Box Tools 集成现在提供一个 `update` 实体作为替代。
 
-([@Mask3007] - [#70096]) ([文档](/integrations/fritz))
+([@Mask3007] - [#70096]) ([文档](/home-assistant/integrations/fritz))
 
 [@Mask3007]: https://github.com/Mask3007
 [#70096]: https://github.com/home-assistant/core/pull/70096
@@ -897,7 +897,7 @@ AVM FRITZ!Box Tools 集成现在提供一个 `update` 实体作为替代。
 所有 `bmw_connected_drive.*` 服务已被移除（自 2022.2 起弃用）。
 请改用带有 `button.press` 服务的新按钮实体。
 
-([@rikroe] - [#69808]) ([文档](/integrations/bmw_connected_drive))
+([@rikroe] - [#69808]) ([文档](/home-assistant/integrations/bmw_connected_drive))
 
 [@rikroe]: https://github.com/rikroe
 [#69808]: https://github.com/home-assistant/core/pull/69808
@@ -906,7 +906,7 @@ AVM FRITZ!Box Tools 集成现在提供一个 `update` 实体作为替代。
 
 `button.<your_vehicle_refresh` 实体已被弃用，并将在未来版本中移除。请对任意 BMW 实体使用 `homeassistant.update_entity` 服务，以从 BMW API 强制刷新所有平台。
 
-([@rikroe] - [#67003]) ([文档](/integrations/bmw_connected_drive))
+([@rikroe] - [#67003]) ([文档](/home-assistant/integrations/bmw_connected_drive))
 
 [@rikroe]: https://github.com/rikroe
 [#67003]: https://github.com/home-assistant/core/pull/67003
@@ -917,7 +917,7 @@ AVM FRITZ!Box Tools 集成现在提供一个 `update` 实体作为替代。
 
 将 deCONZ 警笛实体从 switch 平台迁移到 siren 平台的功能已被移除。这仅影响从 2021.10 之前升级到 2022.5 或更高版本的用户。最多只会导致残留不可用的 switch 实体，可以手动移除。
 
-([@Kane610] - [#70600]) ([文档](/integrations/deconz))
+([@Kane610] - [#70600]) ([文档](/home-assistant/integrations/deconz))
 
 [@Kane610]: https://github.com/Kane610
 [#70600]: https://github.com/home-assistant/core/pull/70600
@@ -926,7 +926,7 @@ AVM FRITZ!Box Tools 集成现在提供一个 `update` 实体作为替代。
 
 deCONZ 中类型为"On/Off Output"的灯实体已从 light 平台迁移到 switch 平台，因为它们是二进制设备（仅有开/关）。
 
-([@Kane610] - [#70598]) ([文档](/integrations/deconz))
+([@Kane610] - [#70598]) ([文档](/home-assistant/integrations/deconz))
 
 [@Kane610]: https://github.com/Kane610
 [#70598]: https://github.com/home-assistant/core/pull/70598
@@ -937,7 +937,7 @@ deCONZ 中类型为"On/Off Output"的灯实体已从 light 平台迁移到 switc
 
 Home Assistant 能源仪表盘所使用的内部成本和补偿传感器实体现在默认隐藏。
 
-([@frenck] - [#70378]) ([文档](/integrations/energy))
+([@frenck] - [#70378]) ([文档](/home-assistant/integrations/energy))
 
 [@frenck]: https://github.com/frenck
 [#70378]: https://github.com/home-assistant/core/pull/70378
@@ -948,7 +948,7 @@ Home Assistant 能源仪表盘所使用的内部成本和补偿传感器实体�
 
 Fibaro 灯不再支持已弃用的 `white_value`，请改用 `rgbw_color`。
 
-([@rappenze] - [#69189]) ([文档](/integrations/fibaro))
+([@rappenze] - [#69189]) ([文档](/home-assistant/integrations/fibaro))
 
 [@rappenze]: https://github.com/rappenze
 [#69189]: https://github.com/home-assistant/core/pull/69189
@@ -961,7 +961,7 @@ Fibaro 灯不再支持已弃用的 `white_value`，请改用 `rgbw_color`。
 
 如果您的自动化、脚本依赖此测量单位格式，或者已将其记录在外部时间序列数据库中，您可能需要适应此更改。
 
-([@ZephireNZ] - [#69396]) ([文档](/integrations/flick_electric))
+([@ZephireNZ] - [#69396]) ([文档](/home-assistant/integrations/flick_electric))
 
 [@ZephireNZ]: https://github.com/ZephireNZ
 [#69396]: https://github.com/home-assistant/core/pull/69396
@@ -974,7 +974,7 @@ Fibaro 灯不再支持已弃用的 `white_value`，请改用 `rgbw_color`。
 
 此更改显著减少了数据库中存储的行数。
 
-([@bdraco] - [#70720]) ([文档](/integrations/history_stats))
+([@bdraco] - [#70720]) ([文档](/home-assistant/integrations/history_stats))
 
 [@bdraco]: https://github.com/bdraco
 [#70720]: https://github.com/home-assistant/core/pull/70720
@@ -985,7 +985,7 @@ Fibaro 灯不再支持已弃用的 `white_value`，请改用 `rgbw_color`。
 
 设备类 `carbon_dioxide` 不再被允许作为 `binary_sensor` 的设备类，因为它不是二进制传感器的有效设备类。如果您通过 customize 覆盖了设备类，则需要调整您的配置。
 
-([@epenet] - [#69239]) ([文档](/integrations/homekit))
+([@epenet] - [#69239]) ([文档](/home-assistant/integrations/homekit))
 
 [@epenet]: https://github.com/epenet
 [#69239]: https://github.com/home-assistant/core/pull/69239
@@ -994,13 +994,13 @@ Fibaro 灯不再支持已弃用的 `white_value`，请改用 `rgbw_color`。
 
 {% details "IKEA TRÅDFRI" %}
 
-IKEA TRÅDFRI 的原生分组现已被移除。我们建议改用[灯组](/integrations/group/)。
+IKEA TRÅDFRI 的原生分组现已被移除。我们建议改用[灯组](/home-assistant/integrations/group/)。
 
 此外，IKEA TRÅDFRI 集成中先前已弃用的 YAML 配置已被移除。
 
 IKEA TRÅDFRI 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@ggravlingen] - [#68033]) ([文档](/integrations/tradfri))
+([@ggravlingen] - [#68033]) ([文档](/home-assistant/integrations/tradfri))
 
 [@ggravlingen]: https://github.com/ggravlingen
 [#68033]: https://github.com/home-assistant/core/pull/68033
@@ -1026,7 +1026,7 @@ sensor:
 
 示例中的配置会导致源传感器的单位（例如 `W`）被覆盖，Integration 传感器的 `unit_of_measurement` 会被设置为 `MWs`（兆瓦秒），即使积分计算是使用 `k`（千）和 `h`（小时）进行的，也就是说，Integration 传感器的值单位是 `kWh`，而不是 `MWs`。
 
-([@dgomes] - [#69157]) ([文档](/integrations/integration))
+([@dgomes] - [#69157]) ([文档](/home-assistant/integrations/integration))
 
 [@dgomes]: https://github.com/dgomes
 [#69157]: https://github.com/home-assistant/core/pull/69157
@@ -1039,7 +1039,7 @@ LIFX 集成更改了用于发现 LIFX 设备的网络适配器。它不再启用
 
 这使得 LIFX 的发现更快、更可靠。
 
-([@Djelibeybi] - [#70458]) ([文档](/integrations/lifx))
+([@Djelibeybi] - [#70458]) ([文档](/home-assistant/integrations/lifx))
 
 [@Djelibeybi]: https://github.com/Djelibeybi
 [#70458]: https://github.com/home-assistant/core/pull/70458
@@ -1052,7 +1052,7 @@ LIFX 集成更改了用于发现 LIFX 设备的网络适配器。它不再启用
 
 为了保持之前的行为，请将 `playing` 的使用替换为 `buffering` 和 `playing` 两种状态，并考虑如何处理两者之间的转换。
 
-([@emontnemery] - [#70863]) ([文档](/integrations/media_player))
+([@emontnemery] - [#70863]) ([文档](/home-assistant/integrations/media_player))
 
 [@emontnemery]: [https://github.com/emontnemery]
 [#70863]: https://github.com/home-assistant/core/pull/70863
@@ -1065,7 +1065,7 @@ LIFX 集成更改了用于发现 LIFX 设备的网络适配器。它不再启用
 
 如果文件或目录名称以 `.` 开头，则表示它们被标记为隐藏；因此，媒体浏览器现在将遵循这一点。
 
-([@DDanii] - [#69820]) ([文档](/integrations/media_source))
+([@DDanii] - [#69820]) ([文档](/home-assistant/integrations/media_source))
 
 [@DDanii]: https://github.com/DDanii
 [#69820]: https://github.com/home-assistant/core/pull/69820
@@ -1086,7 +1086,7 @@ LIFX 集成更改了用于发现 LIFX 设备的网络适配器。它不再启用
 
 如果需要访问之前由这些属性提供的数据，请为所需的类型创建一个单独的 `min_max` 传感器。
 
-([@bdraco] - [#70142]) ([文档](/integrations/min_max))
+([@bdraco] - [#70142]) ([文档](/home-assistant/integrations/min_max))
 
 [@bdraco]: https://github.com/bdraco
 [#70142]: https://github.com/home-assistant/core/pull/70142
@@ -1099,7 +1099,7 @@ MJPEG IP 摄像头集成中先前已弃用的 YAML 配置已被移除。
 
 MJPEG IP 摄像头现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#68033]) ([文档](/integrations/mjpeg))
+([@frenck] - [#68033]) ([文档](/home-assistant/integrations/mjpeg))
 
 [@frenck]: https://github.com/frenck
 [#68980]: https://github.com/home-assistant/core/pull/68980
@@ -1112,7 +1112,7 @@ ONVIF 集成中先前已弃用的 YAML 配置已被移除。
 
 ONVIF 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@hunterjm] - [#70395]) ([文档](/integrations/onvif))
+([@hunterjm] - [#70395]) ([文档](/home-assistant/integrations/onvif))
 
 [@hunterjm]: https://github.com/hunterjm
 [#70395]: https://github.com/home-assistant/core/pull/70395
@@ -1125,7 +1125,7 @@ ONVIF 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的�
 
 这应该只影响使用 IntelliChem 的用户。
 
-([@dieselrabbit] - [#69937]) ([文档](/integrations/screenlogic))
+([@dieselrabbit] - [#69937]) ([文档](/home-assistant/integrations/screenlogic))
 
 [@dieselrabbit]: https://github.com/dieselrabbit
 [#69937]: https://github.com/home-assistant/core/pull/69937
@@ -1136,7 +1136,7 @@ ONVIF 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的�
 
 先前已弃用的 `modem_callerid.reject_call` 服务现已被移除。之前已提供一个按钮实体作为替代。
 
-([@frenck] - [#69019]) ([文档](/integrations/modem_callerid))
+([@frenck] - [#69019]) ([文档](/home-assistant/integrations/modem_callerid))
 
 [@frenck]: https://github.com/frenck
 [#69019]: https://github.com/home-assistant/core/pull/69019
@@ -1147,7 +1147,7 @@ ONVIF 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的�
 
 Radarr 集成中先前已弃用的"Wanted"传感器已被移除。如果您的 YAML 配置中仍配置了此传感器，您应在更新之前将其移除。
 
-([@tkdrob] - [#69500]) ([文档](/integrations/radarr))
+([@tkdrob] - [#69500]) ([文档](/home-assistant/integrations/radarr))
 
 [@tkdrob]: https://github.com/tkdrob
 [#69500]: https://github.com/home-assistant/core/pull/69500
@@ -1158,7 +1158,7 @@ Radarr 集成中先前已弃用的"Wanted"传感器已被移除。如果您的 Y
 
 RainMachine 地理位置区域开关不再具有 `time_remaining` 属性；相反，每个区域现在都有一个单独的传感器实体（设备类为 `timestamp`，实体类别为 `diagnostic`），显示该区域将完成（或上次完成，如果该区域未在运行）的日期时间。
 
-([@bachya] - [#69206]) ([文档](/integrations/rainmachine))
+([@bachya] - [#69206]) ([文档](/home-assistant/integrations/rainmachine))
 
 [@bachya]: https://github.com/bachya
 [#69206]: https://github.com/home-assistant/core/pull/69206
@@ -1167,7 +1167,7 @@ RainMachine 地理位置区域开关不再具有 `time_remaining` 属性；相�
 
 RainMachine 开关中属于 `floats` 的属性现在四舍五入到两位小数精度。
 
-([@bachya] - [#70006]) ([文档](/integrations/rainmachine))
+([@bachya] - [#70006]) ([文档](/home-assistant/integrations/rainmachine))
 
 [@bachya]: https://github.com/bachya
 [#70006]: https://github.com/home-assistant/core/pull/70006
@@ -1186,7 +1186,7 @@ Home Assistant 现在将每月自动重新打包您的数据库一次，时间�
 - 选择第二个星期日是为了避免与 Home Assistant 的发布时间重合。
 - 可以通过在 recorder 配置中将 `auto_repack` 设置为 `false` 来禁用此自动重新打包。
 
-([@bdraco] - [#69314]) ([文档](/integrations/recorder))
+([@bdraco] - [#69314]) ([文档](/home-assistant/integrations/recorder))
 
 [@bdraco]: https://github.com/bdraco
 [#69314]: https://github.com/home-assistant/core/pull/69314
@@ -1195,7 +1195,7 @@ Home Assistant 现在将每月自动重新打包您的数据库一次，时间�
 
 不再可能将 recorder 配置为使用内存数据库。
 
-([@emontnemery] - [#69616]) ([文档](/integrations/recorder))
+([@emontnemery] - [#69616]) ([文档](/home-assistant/integrations/recorder))
 
 [@emontnemery]: https://github.com/emontnemery
 [#69616]: https://github.com/home-assistant/core/pull/69616
@@ -1238,7 +1238,7 @@ SABnzbd 集成已迁移为通过 UI 进行配置。通过 YAML 配置 SABnzbd �
 
 您现有的 YAML 配置将在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-([@shaiu] - [#68138]) ([文档](/integrations/sabnzbd))
+([@shaiu] - [#68138]) ([文档](/home-assistant/integrations/sabnzbd))
 
 [@shaiu]: https://github.com/shaiu
 [#68138]: https://github.com/home-assistant/core/pull/68138
@@ -1249,7 +1249,7 @@ SABnzbd 集成已迁移为通过 UI 进行配置。通过 YAML 配置 SABnzbd �
 
 用于显示有可用更新的二进制传感器已被移除。请改用新的 `update` 实体来监控可用更新。
 
-([@gjohansson-ST] - [#70180]) ([文档](/integrations/sensibo))
+([@gjohansson-ST] - [#70180]) ([文档](/home-assistant/integrations/sensibo))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#70180]: https://github.com/home-assistant/core/pull/70180
@@ -1260,7 +1260,7 @@ SABnzbd 集成已迁移为通过 UI 进行配置。通过 YAML 配置 SABnzbd �
 
 Sonos 媒体播放器上的 `sonos_group` 属性已重命名为 `group_members`，以与其他集成保持一致。
 
-([@jjlawren] - [#70924]) ([文档](/integrations/sonos))
+([@jjlawren] - [#70924]) ([文档](/home-assistant/integrations/sonos))
 
 [@jjlawren]: https://github.com/jjlawren
 [#70924]: https://github.com/home-assistant/core/pull/70924
@@ -1273,7 +1273,7 @@ SQL 集成已迁移为通过 UI 进行配置。通过 YAML 配置 SQL 已被弃�
 
 您现有的 YAML 配置将在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-([@gjohansson-ST] - [#68700]) ([文档](/integrations/sql))
+([@gjohansson-ST] - [#68700]) ([文档](/home-assistant/integrations/sql))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#68700]: https://github.com/home-assistant/core/pull/68700
@@ -1288,7 +1288,7 @@ Steam 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Steam 已被
 
 YAML 配置中列出的第一个账户将被视为您的 Steam ID，因为无法从您的 API 密钥识别您的 Steam ID。您可以在更新之前将您的 Steam ID 作为账户中的第一个条目，或者从头开始设置集成。
 
-([@tkdrob] - [#67261]) ([文档](/integrations/steam_online))
+([@tkdrob] - [#67261]) ([文档](/home-assistant/integrations/steam_online))
 
 [@tkdrob]: https://github.com/tkdrob
 [#67261]: https://github.com/home-assistant/core/pull/67261
@@ -1299,7 +1299,7 @@ YAML 配置中列出的第一个账户将被视为您的 Steam ID，因为无法
 
 实体和设备的命名已对齐，设备名称现在是实体名称的一部分。
 
-([@mib1185] - [#69754]) ([文档](/integrations/synology_dsm))
+([@mib1185] - [#69754]) ([文档](/home-assistant/integrations/synology_dsm))
 
 [@mib1185]: https://github.com/mib1185
 [#69754]: https://github.com/home-assistant/core/pull/69754
@@ -1312,7 +1312,7 @@ Tautulli 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Tautulli 
 
 您现有的 YAML 配置将在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-([@tkdrob] - [#57450]) ([文档](/integrations/tautulli))
+([@tkdrob] - [#57450]) ([文档](/home-assistant/integrations/tautulli))
 
 [@tkdrob]: https://github.com/tkdrob
 [#57450]: https://github.com/home-assistant/core/pull/57450
@@ -1323,7 +1323,7 @@ Tautulli 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Tautulli 
 
 基于触发器的模板传感器现在在 Home Assistant 启动时初始化为最后已知的状态，而不是"unknown"。
 
-([@emontnemery] - [#69344]) ([文档](/integrations/template))
+([@emontnemery] - [#69344]) ([文档](/home-assistant/integrations/template))
 
 [@emontnemery]: https://github.com/emontnemery
 [#69344]: https://github.com/home-assistant/core/pull/69344
@@ -1334,7 +1334,7 @@ Tautulli 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Tautulli 
 
 TTS 的 `base_url` 选项已被弃用。请改为配置内部/外部 URL。
 
-([@balloob] - [#70382]) ([文档](/integrations/tts))
+([@balloob] - [#70382]) ([文档](/home-assistant/integrations/tts))
 
 [@balloob]: https://github.com/balloob
 [#70382]: https://github.com/home-assistant/core/pull/70382
@@ -1347,7 +1347,7 @@ UPnP/IGD 集成的选项已被移除。这包括配置自定义更新/扫描间�
 
 作为替代，可以使用更通用、更灵活的 `homeassistant.update_entity` 服务来创建自动化，按您期望的间隔或计划更新实体。
 
-([@StevenLooman] - [#69134]) ([文档](/integrations/upnp))
+([@StevenLooman] - [#69134]) ([文档](/home-assistant/integrations/upnp))
 
 [@StevenLooman]: https://github.com/StevenLooman
 [#69134]: https://github.com/home-assistant/core/pull/69134
@@ -1360,7 +1360,7 @@ Vera 功率计传感器现在使用（正确的）符号 `W` 表示瓦特，而�
 
 如果您的自动化、脚本依赖此测量单位格式，或者已将其记录在外部时间序列数据库中，您可能需要适应此更改。
 
-([@emontnemery] - [#69285]) ([文档](/integrations/vera))
+([@emontnemery] - [#69285]) ([文档](/home-assistant/integrations/vera))
 
 [@emontnemery]: https://github.com/emontnemery
 [#69285]: https://github.com/home-assistant/core/pull/69285
@@ -1376,7 +1376,7 @@ Vera 功率计传感器现在使用（正确的）符号 `W` 表示瓦特，而�
 - 如果您使用 zwavejs2mqtt Docker 容器，您需要至少 `6.7.0` 版本。
 - 如果您运行自己的 Docker 容器或其他安装方式，您需要将您的 zwave-js-server 实例更新到至少 `1.16.0`。
 
-([@raman325] - [#70464]) ([文档](/integrations/zwave_js))
+([@raman325] - [#70464]) ([文档](/home-assistant/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#70464]: https://github.com/home-assistant/core/pull/70464
@@ -1387,7 +1387,7 @@ Vera 功率计传感器现在使用（正确的）符号 `W` 表示瓦特，而�
 
 Zengge 灯不再支持 `white_value`，请改用 `white`。
 
-([@emontnemery] - [#55260]) ([文档](/integrations/zengge))
+([@emontnemery] - [#55260]) ([文档](/home-assistant/integrations/zengge))
 
 [@emontnemery]: https://github.com/emontnemery
 [#55260]: https://github.com/home-assistant/core/pull/55260
@@ -1425,4 +1425,4 @@ Zengge 灯不再支持 `white_value`，请改用 `white`。
 
 ## 所有变更
 
-当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2022.5 完整更新日志](/changelogs/core-2022.5)
+当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2022.5 完整更新日志](/home-assistant/changelogs/core-2022.5)

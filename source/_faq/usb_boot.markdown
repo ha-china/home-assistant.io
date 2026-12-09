@@ -8,7 +8,7 @@ ha_category: Home Assistant
 
 ### 推荐：USB 上的数据磁盘
 
-{% term "Home Assistant Operating System" %} 提供数据磁盘功能，可以将你的所有数据移动到外接的 USB 驱动器（例如 SSD）上，同时 SD 卡仍保留在原位用于启动操作系统。这样既能获得 SSD 带来的大部分速度和可靠性优势，又无需面对从 USB 启动的复杂性。有关操作说明，请参阅[使用外部数据磁盘](/common-tasks/os/#using-external-data-disk)。
+{% term "Home Assistant Operating System" %} 提供数据磁盘功能，可以将你的所有数据移动到外接的 USB 驱动器（例如 SSD）上，同时 SD 卡仍保留在原位用于启动操作系统。这样既能获得 SSD 带来的大部分速度和可靠性优势，又无需面对从 USB 启动的复杂性。有关操作说明，请参阅[使用外部数据磁盘](/home-assistant/common-tasks/os/#using-external-data-disk)。
 
 ### 完全从 USB 启动
 

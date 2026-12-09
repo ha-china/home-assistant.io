@@ -32,7 +32,7 @@ Host:
 
 ## 支持的功能
 
-对于两种型号，颗粒物计数传感器默认[处于禁用状态](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。如果您需要颗粒物计数测量数据，可以启用它们。
+对于两种型号，颗粒物计数传感器默认[处于禁用状态](/home-assistant/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。如果您需要颗粒物计数测量数据，可以启用它们。
 
 ### Room Air Monitor
 

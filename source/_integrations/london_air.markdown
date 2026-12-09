@@ -21,7 +21,7 @@ Locations:
 
 ## 传感器属性
 
-要查看传感器 `data` 属性中的可用数据，请使用 {% my tools_template title="**Settings** > **Tools** > **Template**" %}。`data` 包含一个受监测站点的列表，监测站点的数量由 `sites` 属性给出。如果某个传感器有四个站点，可以使用 `data[3]` 通过索引站点列表来访问第四个站点。每个站点是一个包含多个字段的字典，其中包括该站点的 `latitude` 和 `longitude`、`pollutants_status`、`site_code`、`site_name` 和 `site_type`。字段 `number_of_pollutants` 标明监测了多少种污染物（最多六种），字段 `pollutants` 返回一个包含每种污染物数据的列表。要访问站点零的列表中的第一种污染物，请使用 `attributes.data[0].pollutants[0]`。`pollutants` 中的每个条目都是一个字典，包含污染物的 `code`、`description`、`index`、`quality` 以及 `summary` 字段。然后可以添加[模板传感器](/integrations/template)来显示这些属性，例如：
+要查看传感器 `data` 属性中的可用数据，请使用 {% my tools_template title="**Settings** > **Tools** > **Template**" %}。`data` 包含一个受监测站点的列表，监测站点的数量由 `sites` 属性给出。如果某个传感器有四个站点，可以使用 `data[3]` 通过索引站点列表来访问第四个站点。每个站点是一个包含多个字段的字典，其中包括该站点的 `latitude` 和 `longitude`、`pollutants_status`、`site_code`、`site_name` 和 `site_type`。字段 `number_of_pollutants` 标明监测了多少种污染物（最多六种），字段 `pollutants` 返回一个包含每种污染物数据的列表。要访问站点零的列表中的第一种污染物，请使用 `attributes.data[0].pollutants[0]`。`pollutants` 中的每个条目都是一个字典，包含污染物的 `code`、`description`、`index`、`quality` 以及 `summary` 字段。然后可以添加[模板传感器](/home-assistant/integrations/template)来显示这些属性，例如：
 
 ```yaml
 # Example template sensors

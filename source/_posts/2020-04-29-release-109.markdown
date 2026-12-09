@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2020-04-0.109/social.png
 ---
-<a href='/integrations/#version/0.109'><img src='/images/blog/2020-04-0.109/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.109'><img src='/home-assistant/images/blog/2020-04-0.109/components.png' style='border: 0;box-shadow: none;'></a>
 
 上周我们撰写了关于 [YAML 的未来][yaml-blog] 的文章。这引发了不少额外的问题，因此 [Phil][phil] 和 [Rohan][rohan] 发布了一期特别版的 Home Assistant 播客。在这一期中，他们与 [Paulus][@balloob] 讨论了所宣布的变更。
 
@@ -34,7 +34,7 @@ Home Assistant Core 0.109！
 所有选项现在都位于同一张卡片上。而且，您现在还可以重命名已设置的集成实例。
 
 <p class='img'>
-<img src='/images/blog/2020-04-0.109/integration-page.png' alt='Screenshot of the new integration page'></a>
+<img src='/home-assistant/images/blog/2020-04-0.109/integration-page.png' alt='Screenshot of the new integration page'></a>
 新集成页面的截图。
 </p>
 
@@ -56,7 +56,7 @@ Home Assistant Core 0.109！
 为了配合我们全新的天气行设计，[@zsarnett][] 重新设计了天气预报卡片。它更加简洁，并且在较小的屏幕上表现更好。它还允许您隐藏天气预报。
 
 <p class='img'>
-<img src='/images/blog/2020-04-0.109/weather-card.png' alt='Screenshot of the new weather forecast card'></a>
+<img src='/home-assistant/images/blog/2020-04-0.109/weather-card.png' alt='Screenshot of the new weather forecast card'></a>
 新天气预报卡片的截图。
 </p>
 
@@ -81,7 +81,7 @@ Home Assistant 拥有一套翻译系统，这非常棒，因为它让人们能�
 本版本在 Home Assistant 核心中添加了逻辑，能够检测集成是否执行了此类阻塞调用，并将消息写入日志。
 
 <p class='img'>
-<img src='/images/blog/2020-04-0.109/io.png' alt='Screenshot of an example log entry'></a>
+<img src='/home-assistant/images/blog/2020-04-0.109/io.png' alt='Screenshot of an example log entry'></a>
 示例日志条目的截图。
 </p>
 
@@ -96,13 +96,13 @@ Home Assistant 拥有一套翻译系统，这非常棒，因为它让人们能�
 - [@timmo001][] 为 Lovelace 卡片选择器添加了搜索功能。
 
 <p class='img'>
-<img src='/images/blog/2020-04-0.109/search.png' alt='Screenshot of the search added to the card picker'></a>
+<img src='/home-assistant/images/blog/2020-04-0.109/search.png' alt='Screenshot of the search added to the card picker'></a>
 卡片选择器中新增搜索功能的截图。
 </p>
 
 - MQTT 设备的设备页面上现在提供 MQTT 调试信息，[@emontnemery][] 干得漂亮！
 
-- [@frenck][] 重新引入了场景中对过渡效果的支持。`scene.turn_on` 和 `scene.apply` 服务现在都接受 `transition` 选项，让您的场景在灯光上的过渡效果如丝般顺滑。[文档](/integrations/scene/#using-scene-transitions)中已添加示例用法。
+- [@frenck][] 重新引入了场景中对过渡效果的支持。`scene.turn_on` 和 `scene.apply` 服务现在都接受 `transition` 选项，让您的场景在灯光上的过渡效果如丝般顺滑。[文档](/home-assistant/integrations/scene/#using-scene-transitions)中已添加示例用法。
 
 - HomeKit 得到了 [@bdraco][] 的关爱。他一直在修复错误、提升整体稳定性，并添加了对吸尘器的支持。此外，与 HomeKit 配对现在会显示易于扫描的二维码，使设置更加简单。
 

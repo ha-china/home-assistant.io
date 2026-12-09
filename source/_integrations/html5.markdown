@@ -56,7 +56,7 @@ VAPID private key:
 
 ### 通知器
 
-**HTML5 推送通知**{% term integration %}集成会为您配置的设备添加一个 notify {% term entity %}实体（entity）。要发送通知，您可以使用 **Notify: Send message**（`notify.send_message`）{% term action %}动作（action）。如需更可自定义的通知，您可以改用 [**HTML5 Push Notifications: Send message**（`html5.send_message`）](/actions/html5.send_message/)动作。有关在自动化（automation）中使用 **HTML5 推送通知** 的更多说明，请参阅[自动化入门页面](/getting-started/automation/)。
+**HTML5 推送通知**{% term integration %}集成会为您配置的设备添加一个 notify {% term entity %}实体（entity）。要发送通知，您可以使用 **Notify: Send message**（`notify.send_message`）{% term action %}动作（action）。如需更可自定义的通知，您可以改用 [**HTML5 Push Notifications: Send message**（`html5.send_message`）](/home-assistant/actions/html5.send_message/)动作。有关在自动化（automation）中使用 **HTML5 推送通知** 的更多说明，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 {% example %}
 action: |
@@ -123,7 +123,7 @@ location /api/notify.html5/callback {
 
 **HTML5 推送通知**集成依赖活动的互联网连接来发送通知和接收事件。如果遇到问题，请验证您的网络连接是否稳定，以及您的 Home Assistant 实例是否可以从互联网访问。
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，一旦问题再次出现，立即停止调试日志（_调试日志文件将自动开始下载_）。如果您已收集了调试日志，请将其与问题报告一起提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，一旦问题再次出现，立即停止调试日志（_调试日志文件将自动开始下载_）。如果您已收集了调试日志，请将其与问题报告一起提供。
 
 ## 移除集成
 

@@ -30,12 +30,12 @@ Home Assistant 中的楼层是 {% term areas %} 的逻辑分组，用于对应�
    - 在**图标**下，从 [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/) 中选择一个图标。
    - 在**区域**下，选择 **Add area** 以添加位于此楼层的区域。
    - 在**别名**下，添加替代名称。
-     - 别名是[语音助手](/voice_control/aliases/)用来指代实体、区域或楼层的替代名称。
+     - 别名是[语音助手](/home-assistant/voice_control/aliases/)用来指代实体、区域或楼层的替代名称。
 3. 选择 **Create**。
    - 结果：新楼层已创建。
 
-    ![区域页面上的楼层](/images/organizing/create_floor_02.png)
-4. 您也可以稍后[将区域分配给该楼层](/docs/organizing/areas/#assigning-areas-to-floors-and-adding-labels)。
+    ![区域页面上的楼层](/home-assistant/images/organizing/create_floor_02.png)
+4. 您也可以稍后[将区域分配给该楼层](/home-assistant/docs/organizing/areas/#assigning-areas-to-floors-and-adding-labels)。
 
 ## 在内置仪表盘上重新排序楼层
 

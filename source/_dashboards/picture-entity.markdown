@@ -17,7 +17,7 @@ related:
 实体图片卡片以图片的形式显示实体。除了显示来自 URL 的图片外，它还可以显示 `camera` 实体的画面。
 
 <p class='img'>
-  <img src='/images/dashboards/picture_entity.gif' alt='实体图片卡片'>
+  <img src='/home-assistant/images/dashboards/picture_entity.gif' alt='实体图片卡片'>
   背景会根据实体状态而变化。
 </p>
 
@@ -52,7 +52,7 @@ camera_view:
   type: string
 image:
   required: false
-  description: 图片的 URL。要使用本地托管的图片，请参阅[托管](/integrations/http#hosting-files)，或使用 `media-source://` URL 来显示媒体内容。
+  description: 图片的 URL。要使用本地托管的图片，请参阅[托管](/home-assistant/integrations/http#hosting-files)，或使用 `media-source://` URL 来显示媒体内容。
   type: string
 state_image:
   required: false
@@ -73,7 +73,7 @@ fit_mode:
   default: cover
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 show_name:
   required: false
@@ -87,19 +87,19 @@ show_state:
   default: true
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -160,4 +160,4 @@ tap_action:
 ```
 
 
-文件名需要是您系统中 Home Assistant 可写入的路径。您可能需要配置 `allowlist_external_dirs`（[文档](/integrations/homeassistant/#allowlist_external_dirs)）。
+文件名需要是您系统中 Home Assistant 可写入的路径。您可能需要配置 `allowlist_external_dirs`（[文档](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)）。

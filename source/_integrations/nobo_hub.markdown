@@ -36,7 +36,7 @@ Nobø Ecohub 主要用于北欧地区使用电供暖的住宅和度假小屋。�
 
 单个加热器、开关和区域必须使用 Nobø Energy 移动应用添加和配置。Home Assistant 只读取集线器已知的所有信息。
 
-每个区域都会作为设备添加到 Home Assistant 中，其区域名称会作为建议的[区域（area）](/docs/organizing/areas/#creating-an-area)提供。您可以接受该建议，将区域的实体与该房间的其他实体分组在一起，也可以选择其他区域。
+每个区域都会作为设备添加到 Home Assistant 中，其区域名称会作为建议的[区域（area）](/home-assistant/docs/organizing/areas/#creating-an-area)提供。您可以接受该建议，将区域的实体与该房间的其他实体分组在一起，也可以选择其他区域。
 
 ## 前提条件
 

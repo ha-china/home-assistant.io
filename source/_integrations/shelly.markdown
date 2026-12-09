@@ -96,7 +96,7 @@ Shelly Gen 2 及更新设备（电池供电型号除外）可以充当蓝牙代�
 Shelly 设备**不**支持代理主动（GATT）连接。
 {% endtip %}
 
-更多详情，请参阅[蓝牙集成](/integrations/bluetooth)中的[远程适配器](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
+更多详情，请参阅[蓝牙集成](/home-assistant/integrations/bluetooth)中的[远程适配器](/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
 
 ## Range Extender 支持
 
@@ -180,7 +180,7 @@ Shelly 2PM Gen3 支持 `cover` 实体的 `tilt`。要启用此功能，您需要
 - 校准卷帘（**Home** > **Cover** > **Calibration** > **Start**）
 - 启用并配置 **Slat control**（**Home** > **Cover** > **Slat control**）
 
-要通过单条命令将卷帘及其倾斜角度移动到目标位置，请使用 [**Set cover position and tilt**](/actions/shelly.set_cover_position_and_tilt/) 动作。
+要通过单条命令将卷帘及其倾斜角度移动到目标位置，请使用 [**Set cover position and tilt**](/home-assistant/actions/shelly.set_cover_position_and_tilt/) 动作。
 
 ## 风扇实体
 
@@ -214,7 +214,7 @@ Shelly 2PM Gen3 支持 `cover` 实体的 `tilt`。要启用此功能，您需要
 
 带有物理输入的第二代及更新设备提供一个 **Input lock** 开关。当它开启时，设备会忽略对其物理输入的所有更改。输出仍然可以从 Home Assistant、Shelly 应用和自动化中进行控制。
 
-该开关会为每个支持此功能的开关或卷帘通道创建。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。在 Shelly 应用或网页界面中所做的更改也会反映到 Home Assistant 中。
+该开关会为每个支持此功能的开关或卷帘通道创建。此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。在 Shelly 应用或网页界面中所做的更改也会反映到 Home Assistant 中。
 
 ## 开关使用计数器
 
@@ -224,7 +224,7 @@ Shelly 2PM Gen3 支持 `cover` 实体的 `tilt`。要启用此功能，您需要
 - **Switching cycles**：输出被开启的次数。
 - **Runtime above power threshold**：输出在功率高于设备上设置的阈值时保持开启的时长。
 
-运行时长传感器默认以小时显示。集成只会创建设备固件报告的传感器。这些实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+运行时长传感器默认以小时显示。集成只会创建设备固件报告的传感器。这些实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ## 插座和插排的 LED 模式
 
@@ -291,7 +291,7 @@ target:
 
 如果连接到设备的开关的 **Input Mode** 设置为 `Button`，集成会为该开关创建一个事件实体。您可以在自动化中使用此实体。
 
-每个使用 [Shelly.emitEvent()](https://shelly-api-docs.shelly.cloud/gen2/Scripts/ShellyScriptLanguageFeatures#shellyemitevent) 生成事件的脚本也会获得一个对应的事件实体。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。更改脚本后，需要手动重新加载设备，新的事件类型才会显示。
+每个使用 [Shelly.emitEvent()](https://shelly-api-docs.shelly.cloud/gen2/Scripts/ShellyScriptLanguageFeatures#shellyemitevent) 生成事件的脚本也会获得一个对应的事件实体。此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。更改脚本后，需要手动重新加载设备，新的事件类型才会显示。
 
 {% note %}
 为避免启动时间增加，脚本仅下载并分析前 5 KB。如果您的脚本超过 5 KB，请将事件发送函数放在开头，以确保它被处理。
@@ -325,7 +325,7 @@ Shelly.addEventHandler(eventHandler);
 
 ### 监听事件
 
-您可以在[工具](/docs/tools/dev-tools/)的 **Events** 标签页中订阅 `shelly.click` 事件类型，以查看事件数据 JSON，从而找到在自动化中使用的正确参数。例如，当您按下 Shelly Button1 时，`shelly.click` 返回的事件数据 JSON 类似于以下内容。
+您可以在[工具](/home-assistant/docs/tools/dev-tools/)的 **Events** 标签页中订阅 `shelly.click` 事件类型，以查看事件数据 JSON，从而找到在自动化中使用的正确参数。例如，当您按下 Shelly Button1 时，`shelly.click` 返回的事件数据 JSON 类似于以下内容。
 
 ```json
 Event 0 fired 9:53 AM:
@@ -467,7 +467,7 @@ Shelly 设备继电器默认作为 `switch` 实体添加到 Home Assistant。如
 
 1. 在侧边栏中，转到 {% my media_browser title="**Media**" %}。
 2. 选择 **Shelly**，然后选择您的摄像头。
-3. 选择一个视频或图像进行播放或查看。要在浏览器中查看，请选择 **Web browser** 作为播放器。更多详情，请参阅[浏览您的媒体](/integrations/media_source/#browsing-your-media)。
+3. 选择一个视频或图像进行播放或查看。要在浏览器中查看，请选择 **Web browser** 作为播放器。更多详情，请参阅[浏览您的媒体](/home-assistant/integrations/media_source/#browsing-your-media)。
 
 每个摄像头显示为一个以设备命名的文件夹。只有当设备报告其存储（例如 microSD 卡）已挂载并就绪时，才会列出该摄像头。
 
@@ -506,8 +506,8 @@ Shelly 断路器会创建一个 `switch` 实体，让您可以控制断路器。
 - **Infrared emitter**：允许其他集成通过 Shelly 设备发送 IR 命令。
 - **Infrared receiver**：允许其他集成接收 Shelly 设备拾取的 IR 信号，例如来自手持遥控器的信号。
 
-借助这些实体，您可以将 Shelly IR Controller Gen4 用作[红外遥控适配器](/connectivity/infrared/#infrared-remote-adapters)，供控制红外设备的集成使用，例如 [LG Infrared](/integrations/lg_infrared/) 或 [Samsung Infrared](/integrations/samsung_infrared/)。
-更多详情，请参阅 [Infrared](/integrations/infrared/) 集成。
+借助这些实体，您可以将 Shelly IR Controller Gen4 用作[红外遥控适配器](/home-assistant/connectivity/infrared/#infrared-remote-adapters)，供控制红外设备的集成使用，例如 [LG Infrared](/home-assistant/integrations/lg_infrared/) 或 [Samsung Infrared](/home-assistant/integrations/samsung_infrared/)。
+更多详情，请参阅 [Infrared](/home-assistant/integrations/infrared/) 集成。
 
 **Infrared receiver** 实体仅在 Shelly 设备上启用 RAW 接收时才会创建。
 如果 RAW 接收被禁用且设备运行最新固件，Home Assistant 会为该设备显示一个修复问题。
@@ -566,9 +566,9 @@ Shelly 设备依赖 [SNTP](https://en.wikipedia.org/wiki/Network_Time_Protocol#S
 
 ### 收集调试日志
 
-1. [启用调试日志记录](/docs/configuration/troubleshooting/#enabling-debug-logging)。
+1. [启用调试日志记录](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)。
 2. 采取必要的步骤/操作来重现该问题。
-3. [禁用调试日志记录并下载日志](/docs/configuration/troubleshooting/#disable-debug-logging-and-download-logs)。
+3. [禁用调试日志记录并下载日志](/home-assistant/docs/configuration/troubleshooting/#disable-debug-logging-and-download-logs)。
 
 {% details "Unsupported firmware" %}
 

@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2024-06/social.png
 ---
-<a href='/integrations/#version/2024.6'><img src='/images/blog/2024-06/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2024.6'><img src='/home-assistant/images/blog/2024-06/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2024.6！🎉
 
@@ -88,7 +88,7 @@ _**从今天起，你可以用 AI 来控制你的家了！**_ 🤖
 
 在设置基于 LLM 的对话代理时，你只需拨动一个开关，就可以让你的对话代理控制你的家。
 
-<img class="no-shadow" src='/images/blog/2024-06/llm-based-conversation-agent-config-flow.png' alt='Screenshot of the configuration screen of the OpenAI integration, showing how to enable Home Assistant control.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-06/llm-based-conversation-agent-config-flow.png' alt='Screenshot of the configuration screen of the OpenAI integration, showing how to enable Home Assistant control.'>
 
 有了这个新设置，基于 LLM 的对话代理可以接入为 Assist 提供动力的 {% term intent %} 系统。它们还可以访问暴露给 Assist 的每个 {% term entity %}。这样，你就能控制你的代理可以访问哪些内容。
 
@@ -134,7 +134,7 @@ intent_script:
 
 我们推荐的模型设置在语音助手任务上表现同样出色。Google 比 OpenAI 便宜 14 倍，但 OpenAI 在回答非智能家居问题方面更胜一筹。我们正在准备一篇博客文章，深入探讨这个功能背后的研究，敬请期待™！
 
-自 Home Assistant 2024.4 起，本地 LLM 就可以通过[Ollama 集成](/integrations/ollama/)获得支持。Ollama 和主流开源 LLM 模型并未针对工具调用进行调优，因此这需要从头构建，未能赶上此版本。我们正在与 NVIDIA 合作以实现这一功能——[他们上周展示了一个原型。](https://youtu.be/aq7QS9AtwE8?si=yZilHo4uDUCAQiqN)
+自 Home Assistant 2024.4 起，本地 LLM 就可以通过[Ollama 集成](/home-assistant/integrations/ollama/)获得支持。Ollama 和主流开源 LLM 模型并未针对工具调用进行调优，因此这需要从头构建，未能赶上此版本。我们正在与 NVIDIA 合作以实现这一功能——[他们上周展示了一个原型。](https://youtu.be/aq7QS9AtwE8?si=yZilHo4uDUCAQiqN)
 
 感谢所有为这个功能做出贡献的人！[@shulyaka]、[@tronikos]、[@allenporter]、[@synesthesiam]、[@jlpouffier] 和 [@balloob]！
 
@@ -176,9 +176,9 @@ intent_script:
 
 例如，你可能只想在手机上、当你在家时显示某个分区。或者，只在厨房灯实际开着时才显示关闭厨房灯的开关。也许你有一个只与你或你的伴侣相关的分区，你想对孩子们隐藏它。
 
-<img class="no-shadow" src='/images/blog/2024-06/dashboard-section-visibility.png' alt='Screenshot showing how to conditional make a section visible on the new sections dashboard.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-06/dashboard-section-visibility.png' alt='Screenshot showing how to conditional make a section visible on the new sections dashboard.'>
 
-它使用[与条件卡片相同的条件](/dashboards/conditional/#conditions-options)，这意味着你在能做什么方面有很大的灵活性。
+它使用[与条件卡片相同的条件](/home-assistant/dashboards/conditional/#conditions-options)，这意味着你在能做什么方面有很大的灵活性。
 
 [sections dashboard]: /dashboards/sections/
 
@@ -186,17 +186,17 @@ intent_script:
 
 等等，我们并没有止步于此！同样的可见性功能现在也可用于卡片了！没错！🚀
 
-<img class="no-shadow" src='/images/blog/2024-06/dashboard-card-visibility.png' alt='Screenshot showing a tile card that is only visible to a specific person.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-06/dashboard-card-visibility.png' alt='Screenshot showing a tile card that is only visible to a specific person.'>
 
 你现在可以根据特定条件隐藏或显示卡片。这让你可以创建更具动态性、能适应你需求的仪表盘。最大的区别是，你不需要条件卡片就能使用此功能。它直接在卡片配置的**可见性**选项卡中可用。
 
 ### 设置仪表盘背景
 
-[@Nezz] 为我们的仪表盘 UI 贡献了一个很棒的新功能：为你的[仪表盘](/dashboards)设置背景图片！
+[@Nezz] 为我们的仪表盘 UI 贡献了一个很棒的新功能：为你的[仪表盘](/home-assistant/dashboards)设置背景图片！
 
 以前，这只能通过编辑 YAML 来实现，但现在你可以直接从 UI 完成。更棒的是，你可以直接从电脑上传图片，或者提供图片的 URL！
 
-<img class="no-shadow" src='/images/blog/2024-06/dashboards-change-background.png' alt='Screenshot of the configuration screen of the OpenAI integration, showing how to enable Home Assistant control.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-06/dashboards-change-background.png' alt='Screenshot of the configuration screen of the OpenAI integration, showing how to enable Home Assistant control.'>
 
 _照片：[Ian Turnell](https://www.pexels.com/@samandgos/) 的 [Body of Water Between Green Leaf Trees]。_
 
@@ -209,11 +209,11 @@ _照片：[Ian Turnell](https://www.pexels.com/@samandgos/) 的 [Body of Water B
 
 ## 数据表格改进
 
-与[上个版本](/blog/2024/05/01/release-20245/#more-features-for-our-data-tables)一样，此版本继续改进我们的数据表格。
+与[上个版本](/home-assistant/blog/2024/05/01/release-20245/#more-features-for-our-data-tables)一样，此版本继续改进我们的数据表格。
 
-当我们在表格中[引入数据分组](/blog/2024/04/03/release-20244/#item-grouping)时，你们要求提供折叠和展开这些分组的方法，所以我们在上个版本中实现了！但随后我们很快意识到这还不够，你们希望能够一次性折叠和展开所有分组。所以，我们在这个版本中做到了！
+当我们在表格中[引入数据分组](/home-assistant/blog/2024/04/03/release-20244/#item-grouping)时，你们要求提供折叠和展开这些分组的方法，所以我们在上个版本中实现了！但随后我们很快意识到这还不够，你们希望能够一次性折叠和展开所有分组。所以，我们在这个版本中做到了！
 
-<img class="no-shadow" src='/images/blog/2024-06/data-tables-collapse-expand-all.png' alt='Screenshot showing the new collapse and expand all feature of our data tables.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-06/data-tables-collapse-expand-all.png' alt='Screenshot showing the new collapse and expand all feature of our data tables.'>
 
 我们还扩展了语音助手暴露数据表格，支持按区域和域进行分组。
 
@@ -288,7 +288,7 @@ _照片：[Ian Turnell](https://www.pexels.com/@samandgos/) 的 [Body of Water B
 
 ### 达到铂金质量级别的集成
 
-以下 {% term integrations %} 在我们的[集成质量量表](/docs/quality_scale)上达到了铂金 🏆 级别。这些集成是精英中的精英，能为你提供出色的开箱即用体验。
+以下 {% term integrations %} 在我们的[集成质量量表](/home-assistant/docs/quality_scale)上达到了铂金 🏆 级别。这些集成是精英中的精英，能为你提供出色的开箱即用体验。
 
 - **[Fyta]**，由 [@dontinelli] 完成
 - **[Google Generative AI]**，由 [@tronikos] 完成
@@ -373,7 +373,7 @@ _照片：[Ian Turnell](https://www.pexels.com/@samandgos/) 的 [Body of Water B
 
 一些用户出于各种原因表示希望禁用此功能。例如，因为有一处不常去的度假第二居所，或者因为一年只能来几次的亲戚。我们在用户个人资料设置中添加了一个新选项，可以禁用特定登录令牌的过期。
 
-<img class="no-shadow" src='/images/blog/2024-06/disabling-expiration-login-tokens.png' alt='Screenshot showing the option to disable the expiration of tokens in the profile page.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-06/disabling-expiration-login-tokens.png' alt='Screenshot showing the option to disable the expiration of tokens in the profile page.'>
 
 你可以在个人资料设置的**安全**选项卡下找到这些令牌。
 
@@ -385,7 +385,7 @@ Home Assistant 很早就已支持标签。标签功能允许将 NFC 标签或二
 
 然而，标签并不是真正的实体，因此使用起来并不总是那么直观。在本版本中，[@gjohansson-ST] 改变了这一点！
 
-标签现在是普通的 {% term entities %}，可以用于 {% term automations %}、{% term scripts %}、{% term templates %}，甚至可以添加到你的[仪表盘](/dashboards)中！
+标签现在是普通的 {% term entities %}，可以用于 {% term automations %}、{% term scripts %}、{% term templates %}，甚至可以添加到你的[仪表盘](/home-assistant/dashboards)中！
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 
@@ -394,13 +394,13 @@ Home Assistant 很早就已支持标签。标签功能允许将 NFC 标签或二
 [@karwosts] 在本版本中再次亮相，带来了他的另一项生活质量（QoL）改进。他为 {% term blueprints %} 添加了可折叠分区的功能。这允许蓝图创建者将配置选项分组，或默认隐藏高级或不常用的选项。
 
 <p class='img'>
-    <img src="/images/blog/2024-06/blueprint-input-sections.gif" alt="Screenrecording showing sections of Blueprints inputs being collapsed/uncollapsed."/>
+    <img src="/home-assistant/images/blog/2024-06/blueprint-input-sections.gif" alt="Screenrecording showing sections of Blueprints inputs being collapsed/uncollapsed."/>
     每个分区都可以通过点击分区标题来折叠或展开。
 </p>
 
 感谢 [@karwosts]！
 
-[在我们的文档中](/docs/blueprint/schema/#blueprint-input-sections)阅读更多关于蓝图输入分区的信息。
+[在我们的文档中](/home-assistant/docs/blueprint/schema/#blueprint-input-sections)阅读更多关于蓝图输入分区的信息。
 
 想找一个有趣的蓝图入门吗？来看看我们社区论坛上的 [Blueprints Exchange]！那里有许多出色的自动化蓝图。
 
@@ -738,11 +738,11 @@ Home Assistant 很早就已支持标签。标签功能允许将 NFC 标签或二
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接送到你的收件箱。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -754,7 +754,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 Anova 设备的 `State` 和 `Mode` 实体已更改，以匹配新的协议消息。基于这些实体的任何自动化都需要更新。
 
-（[@Lash-L] - [#109508]）（[文档](/integrations/anova)）
+（[@Lash-L] - [#109508]）（[文档](/home-assistant/integrations/anova)）
 
 [@Lash-L]: https://github.com/Lash-L
 [#109508]: https://github.com/home-assistant/core/pull/109508
@@ -765,7 +765,7 @@ Anova 设备的 `State` 和 `Mode` 实体已更改，以匹配新的协议消息
 
 先前已弃用的服务 `reboot`、`reconnect` 和 `cleanup` 已被移除。请改用相应的按钮实体。
 
-（[@mib1185] - [#118108]）（[文档](/integrations/fritz)）
+（[@mib1185] - [#118108]）（[文档](/home-assistant/integrations/fritz)）
 
 [@mib1185]: https://github.com/mib1185
 [#118108]: https://github.com/home-assistant/core/pull/118108
@@ -774,9 +774,9 @@ Anova 设备的 `State` 和 `Mode` 实体已更改，以匹配新的协议消息
 
 {% details "File" %}
 
-file 集成的通知服务现在要求文件路径必须是允许的路径。你应检查所访问的文件是否位于 [allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs) 中，以确保你的自动化继续正常工作。
+file 集成的通知服务现在要求文件路径必须是允许的路径。你应检查所访问的文件是否位于 [allowlist_external_dirs](/home-assistant/integrations/homeassistant/#allowlist_external_dirs) 中，以确保你的自动化继续正常工作。
 
-（[@jbouwh] - [#116861]）（[文档](/integrations/file)）
+（[@jbouwh] - [#116861]）（[文档](/home-assistant/integrations/file)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#116861]: https://github.com/home-assistant/core/pull/116861
@@ -787,7 +787,7 @@ file 集成的通知服务现在要求文件路径必须是允许的路径。你
 
 MQTT 锁现在支持锁的 `open` 和 `opening` 状态。当锁在 `optimistic` 模式下使用时，其状态在打开时将变为 `open` 而不是 `unlocked`。
 
-（[@jbouwh] - [#117110]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#117110]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#117110]: https://github.com/home-assistant/core/pull/117110
@@ -801,7 +801,7 @@ MQTT 锁现在支持锁的 `open` 和 `opening` 状态。当锁在 `optimistic` 
 
 以前，"None" 状态可能被视为无效或被忽略。
 
-（[@jbouwh] - [#117813]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#117813]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#117813]: https://github.com/home-assistant/core/pull/117813
@@ -820,7 +820,7 @@ OWM API v2.5 将于 2024 年 6 月关闭。所有 OpenWeatherMap 集成必须迁
 
 [OpenWeatherMap 官方声明](https://openweathermap.org/one-call-transfer)
 
-（[@freekode] - [#116870]）（[文档](/integrations/openweathermap)）
+（[@freekode] - [#116870]）（[文档](/home-assistant/integrations/openweathermap)）
 
 [@freekode]: https://github.com/freekode
 [#116870]: https://github.com/home-assistant/core/pull/116870
@@ -831,7 +831,7 @@ OWM API v2.5 将于 2024 年 6 月关闭。所有 OpenWeatherMap 集成必须迁
 
 定义自定义超时的选项已被移除。超时被静态设置为合理的 30 秒。
 
-（[@mib1185] - [#116815]）（[文档](/integrations/synology_dsm)）
+（[@mib1185] - [#116815]）（[文档](/home-assistant/integrations/synology_dsm)）
 
 [@mib1185]: https://github.com/mib1185
 [#116815]: https://github.com/home-assistant/core/pull/116815
@@ -842,7 +842,7 @@ OWM API v2.5 将于 2024 年 6 月关闭。所有 OpenWeatherMap 集成必须迁
 
 由于唯一 ID 更改，可能会出现重复的实体。可以移除过时的实体。
 
-（[@autinerd] - [#113084]）（[文档](/integrations/webmin)）
+（[@autinerd] - [#113084]）（[文档](/home-assistant/integrations/webmin)）
 
 [@autinerd]: https://github.com/autinerd
 [#113084]: https://github.com/home-assistant/core/pull/113084
@@ -853,7 +853,7 @@ OWM API v2.5 将于 2024 年 6 月关闭。所有 OpenWeatherMap 集成必须迁
 
 WAQI 空气质量传感器的状态属性已被移除。这些属性已被单独的传感器取代；请改用这些传感器。
 
-（[@joostlek] - [#116595]）（[文档](/integrations/waqi)）
+（[@joostlek] - [#116595]）（[文档](/home-assistant/integrations/waqi)）
 
 [@joostlek]: https://github.com/joostlek
 [#116595]: https://github.com/home-assistant/core/pull/116595
@@ -870,7 +870,7 @@ WAQI 空气质量传感器的状态属性已被移除。这些属性已被单独
 - 如果你使用 Z-Wave JS UI Docker 容器，你需要至少 [9.10.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v9.10.0) 版本。
 - 如果你运行自己的 Docker 容器或其他安装方式，你需要将你的 zwave-js-server 实例更新到至少 1.35.0。
 
-（[@raman325] - [#117288]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#117288]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#117288]: https://github.com/home-assistant/core/pull/117288
@@ -891,4 +891,4 @@ WAQI 空气质量传感器的状态属性已被移除。这些属性已被单独
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-当然，此版本中还有更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.6 完整变更日志](/changelogs/core-2024.6)
+当然，此版本中还有更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.6 完整变更日志](/home-assistant/changelogs/core-2024.6)

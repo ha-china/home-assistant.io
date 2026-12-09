@@ -30,7 +30,7 @@ GitHub 上 5000 颗星，我们的[聊天室][discord]里有 2000 人，每月�
 
 这个 Broadlink [开关][bl-switch]平台让你可以控制 Broadlink RM2 Pro 和 RM mini 红外+射频设备。这个 Broadlink [传感器][bl-sensor]平台增加了对 Broadlink RM2 和 A1 设备的支持。
 
-[GPSLogger](/integrations/gpslogger) 现在还支持速度、方向、海拔、提供商和活动等属性。
+[GPSLogger](/home-assistant/integrations/gpslogger) 现在还支持速度、方向、海拔、提供商和活动等属性。
 
 ## 全部变更
 - 媒体播放器：支持 Sharp [AquaosTV][aquostv]（[@titilambert]）

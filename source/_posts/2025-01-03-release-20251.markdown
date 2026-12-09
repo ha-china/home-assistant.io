@@ -24,7 +24,7 @@ Home Assistant 2025.1！🥂
 
 自动备份、加密的 Home Assistant Link（前身为 Home Assistant Cloud）备份存储、保留策略、配置向导，甚至集成也可以提供备份存储位置！🤯
 
-但这还不是全部！我们在 12 月还举办了["这什么鬼？！"月](/blog/2024/11/30/the-month-of-what-the-heck/)活动，由此带来了当月社区提出的许多提升使用体验的改进！
+但这还不是全部！我们在 12 月还举办了["这什么鬼？！"月](/home-assistant/blog/2024/11/30/the-month-of-what-the-heck/)活动，由此带来了当月社区提出的许多提升使用体验的改进！
 
 这个版本有太多值得拆开细看的内容了，说真的，让我们直接开始吧！
 
@@ -87,7 +87,7 @@ Home Assistant 之前的备份系统多年来一直被证明是稳固可靠的�
 
 通过一个计划，备份将定期自动创建，无需您动手。这确保您始终有一份最新的备份可用，而无需为此操心。
 
-<img class="no-shadow" alt="Screenshot showing the bew backup overview page which shows you exactly when your last backup took place" src="/images/blog/2025-01/backups-status.png" />
+<img class="no-shadow" alt="Screenshot showing the bew backup overview page which shows you exactly when your last backup took place" src="/home-assistant/images/blog/2025-01/backups-status.png" />
 
 当您在设置菜单中导航到备份页面时，会看到一个全新的概览页面，它清楚地显示您上次备份的时间以及下一次计划备份的时间。瞬间安心！
 
@@ -101,7 +101,7 @@ Home Assistant 之前的备份系统多年来一直被证明是稳固可靠的�
 
 别担心！您现在可以随时从备份页面触发计划外的自动备份。这会立即按照与您计划自动备份相同的配置创建一份备份。
 
-<img class="no-shadow" alt="Screenshot showing the backup now button + dialog that allows you to trigger an off-schedule backup at any time" src="/images/blog/2025-01/backups-backup-now.png" />
+<img class="no-shadow" alt="Screenshot showing the backup now button + dialog that allows you to trigger an off-schedule backup at any time" src="/home-assistant/images/blog/2025-01/backups-backup-now.png" />
 
 触发按需自动备份的功能非常出色，因为它只需一次点击即可涵盖您的所有备份设置。不过，创建手动备份的功能也依然存在。这允许您创建一份非常具体的备份，其中包含您想要的精确内容。
 
@@ -111,7 +111,7 @@ Home Assistant 之前的备份系统多年来一直被证明是稳固可靠的�
 
 **此功能免费提供 5GB 存储空间，为您的数据提供完全加密的异地保护！🎁**
 
-<img class="no-shadow" alt="Home Assistant Link is now a backup target location, that is included with the Home Assistant Link subscription at no additional costs" src="/images/blog/2025-01/backups-home-assistant-cloud.png" />
+<img class="no-shadow" alt="Home Assistant Link is now a backup target location, that is included with the Home Assistant Link subscription at no additional costs" src="/home-assistant/images/blog/2025-01/backups-home-assistant-cloud.png" />
 
 备份可以从 Home Assistant 本身下载，也可以在需要时从 Nabu Casa 的 [Home Assistant Link 账户页面](https://account.nabucasa.com/)下载。这样，即使您的 Home Assistant 硬件完全损坏，您也始终可以访问您的最新备份。
 
@@ -125,7 +125,7 @@ Home Assistant 之前的备份系统多年来一直被证明是稳固可靠的�
 
 这意味着**集成**将来可以提供新的存储位置——例如 NAS 设备、Google Drive、Backblaze B2 或其他存储服务商。
 
-<img class="no-shadow" alt="Screenshot showing an potential example storage provider provided by an integration" src="/images/blog/2025-01/backups-integration-location.png" />
+<img class="no-shadow" alt="Screenshot showing an potential example storage provider provided by an integration" src="/home-assistant/images/blog/2025-01/backups-integration-location.png" />
 
 目前，这个功能是全新的 ✨，所以**还没有**集成提供额外的存储位置。不过，我们预计在下一个版本中会看到更多提供备份位置的集成。
 
@@ -137,7 +137,7 @@ Home Assistant 之前的备份系统多年来一直被证明是稳固可靠的�
 
 这就是为什么现在所有备份默认都采用 [AES-128] 加密。为了优先保障备份的安全，我们用强制性的加密密钥取代了之前可选的密码。
 
-<img class="no-shadow" alt="The new backup overview page shows you exactly when your last backup took place" src="/images/blog/2025-01/backups-encryption.png" />
+<img class="no-shadow" alt="The new backup overview page shows you exactly when your last backup took place" src="/home-assistant/images/blog/2025-01/backups-encryption.png" />
 
 当您首次设置备份时，系统会为您生成一个加密密钥。请务必将此密钥保存在安全的地方，因为恢复备份时需要用到它。为了方便起见，您可以在设置过程中下载包含该密钥的应急工具包——或者以后随时从备份设置页面下载。请妥善保管！🔑
 
@@ -159,7 +159,7 @@ Home Assistant 之前的备份系统多年来一直被证明是稳固可靠的�
 
 所以！备份保留功能来了！您现在可以配置要保留多少份备份，剩下的交给 Home Assistant 处理。
 
-<img class="no-shadow" alt="You can now configure a retention policy for your backups, allowing Home Assistant to clean it up automatically" src="/images/blog/2025-01/backups-retention.png" />
+<img class="no-shadow" alt="You can now configure a retention policy for your backups, allowing Home Assistant to clean it up automatically" src="/home-assistant/images/blog/2025-01/backups-retention.png" />
 
 此清理将在每次备份后自动进行。如果您出于任何原因手动创建了备份，这些备份将保持不变，让您对特殊情况和工作流程拥有完全的控制权。
 
@@ -169,7 +169,7 @@ Home Assistant 之前的备份系统多年来一直被证明是稳固可靠的�
 
 升级后首次打开备份设置时，您会看到一个**设置向导**，它会一步步引导您完成备份的设置。
 
-<img class="no-shadow" alt="Screenshot of the our friendly wizard that will help you setting up your backups" src="/images/blog/2025-01/backups-wizard.png" />
+<img class="no-shadow" alt="Screenshot of the our friendly wizard that will help you setting up your backups" src="/home-assistant/images/blog/2025-01/backups-wizard.png" />
 
 该向导将帮助您设置加密密钥、配置备份频率并设置备份保留策略。完成后，它会立即启动您的第一次备份！
 
@@ -181,11 +181,11 @@ Home Assistant 之前的备份系统多年来一直被证明是稳固可靠的�
 
 所以，现在就停下手中的事情，设置您的备份吧！去建立那个 3-2-1 备份策略。不确定那是什么？
 
-**您可以在我们的 [3…2…1… 备份博客文章](/blog/2025/01/03/3-2-1-backup/)中详细了解。**
+**您可以在我们的 [3…2…1… 备份博客文章](/home-assistant/blog/2025/01/03/3-2-1-backup/)中详细了解。**
 
 ## "这什么鬼？！"月
 
-12 月的**["这什么鬼？！"月](/blog/2024/11/30/the-month-of-what-the-heck/)**活动真是太精彩了！🎉
+12 月的**["这什么鬼？！"月](/home-assistant/blog/2024/11/30/the-month-of-what-the-heck/)**活动真是太精彩了！🎉
 
 非常感谢所有通过分享他们的"这什么鬼？！"时刻和改进 Home Assistant 的想法做出贡献的人。您的意见非常宝贵，有助于塑造我们未来的路线图和优先事项。
 
@@ -200,7 +200,7 @@ Andrew Jackson 写道：
 
 是啊，这是个好 WTH！每当您创建新的自动化或脚本时，您可能想立即对它进行整理，而不必再回到设置中去。**已修复**！🎉
 
-<img class="no-shadow" alt="If you press the d on your keyboard, it will pop up the Quickbar for devices" src="/images/blog/2025-01/wth-category-labels-new-automation.png" />
+<img class="no-shadow" alt="If you press the d on your keyboard, it will pop up the Quickbar for devices" src="/home-assistant/images/blog/2025-01/wth-category-labels-new-automation.png" />
 
 当您创建新的自动化或脚本时，以及重命名时，您现在可以立即设置描述、分类、标签和区域！
 🏷️ 太棒了！
@@ -213,7 +213,7 @@ Andrew Jackson 写道：
 
 嗯，这是 Andreas Brett 提出的一个好问题！设备确实没有这样的功能。[@jpbede] 来救场了！您现在可以按下键盘上的 `d` 键，使用快速栏导航到任何设备。
 
-<img class="no-shadow" alt="If you press the d on your keyboard, it will pop up the quick bar for devices" src="/images/blog/2025-01/wth-quickbar-devices.png"/>
+<img class="no-shadow" alt="If you press the d on your keyboard, it will pop up the quick bar for devices" src="/home-assistant/images/blog/2025-01/wth-quickbar-devices.png"/>
 
 ### 图表的缩放与平移
 
@@ -226,7 +226,7 @@ KNXBroker 提出了以下 WTH 话题：
 那个 WTH 话题中较大的一个项目是缩放和平移的能力……感谢 [@MindFreeze]，您现在可以在 Home Assistant 的任何图表中进行缩放和平移！📈
 
 <p class="img">
-<img class="no-shadow" alt="Zoom any graph in Home Assistant, by holding ctrl or command and scrolling your mouse wheel!" src="/images/blog/2025-01/wth-zoom-graphs.gif"/>
+<img class="no-shadow" alt="Zoom any graph in Home Assistant, by holding ctrl or command and scrolling your mouse wheel!" src="/home-assistant/images/blog/2025-01/wth-zoom-graphs.gif"/>
 按住 ctrl（Mac 上为 command）并滚动鼠标滚轮，即可缩放和拖动 Home Assistant 中的任何图表！
 </p>
 
@@ -244,7 +244,7 @@ mathd 在"这什么鬼？！"月的一个话题中提出了以下观点：
 
 我们听到了！感谢 [@jpbede]，您现在可以控制新实体对 Assist 的默认暴露。您现在可以在 Home Assistant 语音助手设置中开启或关闭此功能。
 
-<img class="no-shadow" alt="Zoom any graph in Home Assistant, by holding ctrl or command and scroll your mouse wheel!" src="/images/blog/2025-01/wth-default-expose-to-assist.png" />
+<img class="no-shadow" alt="Zoom any graph in Home Assistant, by holding ctrl or command and scroll your mouse wheel!" src="/home-assistant/images/blog/2025-01/wth-default-expose-to-assist.png" />
 
 ### 更多"这什么鬼？！"改进
 
@@ -399,7 +399,7 @@ mathd 在"这什么鬼？！"月的一个话题中提出了以下观点：
 
 这包括对平铺背景、透明度、尺寸设置、对齐方式的支持，以及允许背景随页面滚动或保持固定。
 
-<img class="no-shadow" alt="You can now fully customize the background of your dashboard, with the options to changing tiling, transparency, alignment, and size seettings" src="/images/blog/2025-01/dashboards-background-settings.png" />
+<img class="no-shadow" alt="You can now fully customize the background of your dashboard, with the options to changing tiling, transparency, alignment, and size seettings" src="/home-assistant/images/blog/2025-01/dashboards-background-settings.png" />
 
 不错！谢谢，[@silamon]！
 
@@ -410,7 +410,7 @@ mathd 在"这什么鬼？！"月的一个话题中提出了以下观点：
 这是来自 [@simon-zumbrunnen] 的一个非常棒的补充！Tile 卡片现在支持媒体播放器音量滑块功能。此功能允许您直接从 Tile 卡片控制媒体播放器的音量。🔉
 干得漂亮，Simon！
 
-<img class="no-shadow" alt="The tile card with a media player entity, having the volume feature slider enabled" src="/images/blog/2025-01/tile-card-feature-volume-slider.png" />
+<img class="no-shadow" alt="The tile card with a media player entity, having the volume feature slider enabled" src="/home-assistant/images/blog/2025-01/tile-card-feature-volume-slider.png" />
 
 [@simon-zumbrunnen]: https://github.com/simon-zumbrunnen
 
@@ -735,11 +735,11 @@ mathd 在"这什么鬼？！"月的一个话题中提出了以下观点：
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解可以去哪些地方获取指导。
+发现了 bug 或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解可以去哪些地方获取指导。
 
-你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关新功能、社区动态以及构建开放家庭的其他新闻。
+你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可在收件箱中直接获取有关新功能、社区动态以及构建开放家庭的其他新闻。
 
 ## 向后不兼容的变更
 
@@ -751,7 +751,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 1-Wire 计数器已移除测量单位，因为 `count` 不是一个单位 😁
 
-([@jrieger] - [#132076]) ([文档](/integrations/onewire))
+([@jrieger] - [#132076]) ([文档](/home-assistant/integrations/onewire))
 
 [@jrieger]: https://github.com/jrieger
 [#132076]: https://github.com/home-assistant/core/pull/132076
@@ -762,7 +762,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 对 HEOS 媒体播放器进行分组时，如果其中一个成员不是有效的 HEOS 播放器，现在将抛出异常。以前，未知或无效的成员会被静默丢弃。
 
-([@andrewsayre] - [#132213]) ([文档](/integrations/heos))
+([@andrewsayre] - [#132213]) ([文档](/home-assistant/integrations/heos))
 
 [@andrewsayre]: https://github.com/andrewsayre
 [#132213]: https://github.com/home-assistant/core/pull/132213
@@ -774,7 +774,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 与 devolo Home Control 的集成已更新，移除了设置 mydevolo URL 的选项。此选项仅用于开发目的与 devolo Home Control 云进行集成。
 此选项不再可用。
 
-([@Shutgun] - [#132821]) ([文档](/integrations/devolo_home_control))
+([@Shutgun] - [#132821]) ([文档](/home-assistant/integrations/devolo_home_control))
 
 [@Shutgun]: https://github.com/Shutgun
 [#132821]: https://github.com/home-assistant/core/pull/132821
@@ -785,7 +785,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 FXCOM RFXtrx 计数器已移除测量单位，因为 `count` 不是一个单位 😁
 
-([@jrieger] - [#133108]) ([文档](/integrations/rfxtrx))
+([@jrieger] - [#133108]) ([文档](/home-assistant/integrations/rfxtrx))
 
 [@jrieger]: https://github.com/jrieger
 [#133108]: https://github.com/home-assistant/core/pull/133108
@@ -798,7 +798,7 @@ FXCOM RFXtrx 计数器已移除测量单位，因为 `count` 不是一个单位 
 
 任何依赖旧单位的自动化、脚本或模板可能需要调整。长期统计数据将保持不变，但会创建修复问题，以确保数据以新单位更新。
 
-([@DCSBL] - [#132261]) ([文档](/integrations/homewizard))
+([@DCSBL] - [#132261]) ([文档](/home-assistant/integrations/homewizard))
 
 [@DCSBL]: https://github.com/DCSBL
 [#132261]: https://github.com/home-assistant/core/pull/132261
@@ -809,7 +809,7 @@ FXCOM RFXtrx 计数器已移除测量单位，因为 `count` 不是一个单位 
 
 选项 `color_temp` 和 `kelvin` 不再是 LIFX 动作的有效参数。请改用 `color_temp_kelvin`。
 
-([@epenet] - [#132730]) ([文档](/integrations/lifx))
+([@epenet] - [#132730]) ([文档](/home-assistant/integrations/lifx))
 
 [@epenet]: https://github.com/epenet
 [#132730]: https://github.com/home-assistant/core/pull/132730
@@ -822,7 +822,7 @@ FXCOM RFXtrx 计数器已移除测量单位，因为 `count` 不是一个单位 
 
 请阅读这篇[博客文章](https://developer.tesla.com/docs/fleet-api/announcements#2024-11-27-pay-per-use-pricing)了解此公告的更多信息。
 
-([@Bre77] - [#132431]) ([文档](/integrations/tesla_fleet))
+([@Bre77] - [#132431]) ([文档](/home-assistant/integrations/tesla_fleet))
 
 [@Bre77]: https://github.com/Bre77
 [#132431]: https://github.com/home-assistant/core/pull/132431
@@ -848,7 +848,7 @@ FXCOM RFXtrx 计数器已移除测量单位，因为 `count` 不是一个单位 
 
 如果您在自动化、脚本或模板中直接使用了这些状态，则需要调整它们以匹配这些变更。
 
-([@bieniu] - [#131921]) ([文档](/integrations/unifi))
+([@bieniu] - [#131921]) ([文档](/home-assistant/integrations/unifi))
 
 [@bieniu]: https://github.com/bieniu
 [#131921]: https://github.com/home-assistant/core/pull/131921
@@ -859,7 +859,7 @@ FXCOM RFXtrx 计数器已移除测量单位，因为 `count` 不是一个单位 
 
 该集成现在使用官方的 Zabbix Python API。因此，最低支持的 Zabbix 版本现在是 5.0。此变更不再支持 Zabbix 4 及更早版本。
 
-([@kruton] - [#131674]) ([文档](/integrations/zabbix))
+([@kruton] - [#131674]) ([文档](/home-assistant/integrations/zabbix))
 
 [@kruton]: https://github.com/kruton
 [#131674]: https://github.com/home-assistant/core/pull/131674
@@ -879,4 +879,4 @@ FXCOM RFXtrx 计数器已移除测量单位，因为 `count` 不是一个单位 
 
 ## 所有变更
 
-当然，本版本中还有更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2025.1 完整更新日志](/changelogs/core-2025.1)
+当然，本版本中还有更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2025.1 完整更新日志](/home-assistant/changelogs/core-2025.1)

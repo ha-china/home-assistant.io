@@ -15,7 +15,7 @@ related_functions:
   - base64_decode
 ---
 
-`unpack` 模板函数使用 struct 格式字符串将字节转换为 Python 原生值。它是 [`pack`](/template-functions/pack/) 的反向操作，工作方式类似于 Python 的 `struct.unpack_from` 函数，根据指定的格式从字节序列中提取单个值。
+`unpack` 模板函数使用 struct 格式字符串将字节转换为 Python 原生值。它是 [`pack`](/home-assistant/template-functions/pack/) 的反向操作，工作方式类似于 Python 的 `struct.unpack_from` 函数，根据指定的格式从字节序列中提取单个值。
 
 此函数主要用于物联网（IoT）和底层设备通信。许多物联网 {% term devices %} 以原始字节形式发送数据，需要根据特定格式进行解释。例如，蓝牙 {% term sensor %} 可能以 16 位大端整数形式发送温度，或者连接 MQTT 的微控制器可能以打包的二进制格式报告值。可选的 `offset` 参数允许您跳过数据开头的字节，这在您需要的值不在字节序列开头时非常有用。格式字符串遵循 [Python struct 模块语法](https://docs.python.org/3/library/struct.html#format-characters)。
 
@@ -99,7 +99,7 @@ output: "21.5"
 
 ### 解码十六进制编码的传感器值
 
-将 [`from_hex`](/template-functions/from_hex/) 与 `unpack` 结合使用，解码包含打包整数的十六进制字符串。
+将 [`from_hex`](/home-assistant/template-functions/from_hex/) 与 `unpack` 结合使用，解码包含打包整数的十六进制字符串。
 
 {% example %}
 template: '{{ "04d2" | from_hex | unpack(">H") }}'

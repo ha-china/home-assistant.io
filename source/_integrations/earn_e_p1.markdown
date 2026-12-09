@@ -48,7 +48,7 @@ EARN-E 能源监视器必须：
 
 {% include integrations/config_flow.md %}
 
-EARN-E 能源监视器会通过 [DHCP 发现](/integrations/dhcp/) 在您的网络上自动被发现。检测到后，它会出现在 **设置** > **设备与服务** 下的 **已发现** 区域中，只需一次确认即可完成设置。
+EARN-E 能源监视器会通过 [DHCP 发现](/home-assistant/integrations/dhcp/) 在您的网络上自动被发现。检测到后，它会出现在 **设置** > **设备与服务** 下的 **已发现** 区域中，只需一次确认即可完成设置。
 
 手动添加该集成时，它将自动监听 UDP 广播约 10 秒。如果找到您的 EARN-E 设备，您将看到一个显示其 IP 地址的确认界面。
 
@@ -61,7 +61,7 @@ IP Address:
 
 ## 将电表添加到能源仪表盘
 
-Home Assistant 不会自动将电表添加到[能源仪表盘](/docs/energy/)。您的电表按费率报告电能，因此请为每个费率添加一个电网连接：
+Home Assistant 不会自动将电表添加到[能源仪表盘](/home-assistant/docs/energy/)。您的电表按费率报告电能，因此请为每个费率添加一个电网连接：
 
 1. 前往 {% my config_energy title="**设置** > **仪表盘** > **能源**" %}。
 2. 在 **电力** 选项卡中，在 **电网** 下，选择 **添加电网连接**。

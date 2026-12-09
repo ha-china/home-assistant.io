@@ -7,7 +7,7 @@ related_actions:
   - huawei_lte.resume_integration
 ---
 
-**Huawei LTE: Suspend integration** 动作会暂停该集成。它会从路由器注销该集成并停止访问路由器。当你临时需要从其他来源（例如网页浏览器）访问路由器 Web 界面时，这很有用。使用 [Resume integration](/actions/huawei_lte.resume_integration/) 动作来恢复。
+**Huawei LTE: Suspend integration** 动作会暂停该集成。它会从路由器注销该集成并停止访问路由器。当你临时需要从其他来源（例如网页浏览器）访问路由器 Web 界面时，这很有用。使用 [Resume integration](/home-assistant/actions/huawei_lte.resume_integration/) 动作来恢复。
 
 此动作不以实体为目标。只有具有管理员权限的用户才能运行它。如果你配置了多台路由器，则需要提供路由器 URL。
 

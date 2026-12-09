@@ -9,7 +9,7 @@ ha_domain: airzone_cloud
 {% important %}
 Airzone 对从家庭外部控制某些设备收取订阅费用。本地控制仍然免费。当 Home Assistant 与您的 Airzone 设备处于同一网络时，此集成无需订阅即可工作。哪些设备需要订阅取决于您的设备。详情请参阅 [Airzone 支持](https://support.airzonecontrol.com/aa/en/faqs/wird-sich-die-integration-mit-drittanbietersystemen-alexa-google-home-knx-bacnet-modbus-usw-mit-dem-neuen-modell-andern/)。
 
-如果您的设备支持本地 API，您也可以使用 [Airzone](/integrations/airzone/) 集成，它不使用云端。
+如果您的设备支持本地 API，您也可以使用 [Airzone](/home-assistant/integrations/airzone/) 集成，它不使用云端。
 {% endimportant %}
 
 Airzone 设备有两种主要类型：
@@ -24,7 +24,7 @@ Airzone 设备有两种主要类型：
 
 这些设备连接到管道式空调、电动风口以及每个房间（区域）的独立恒温器。因此，通过单个管道式空调系统，用户可以开关空调，并在每个房间设置不同的期望温度。
 
-典型的 Airzone HVAC 系统由一个父设备和多个子设备组成。[HVAC 模式](/integrations/climate/#action-set-hvac-mode)只能在父设备上更改。在子设备上，您只能启用或禁用 HVAC，并调整该特定设备的期望温度。
+典型的 Airzone HVAC 系统由一个父设备和多个子设备组成。[HVAC 模式](/home-assistant/integrations/climate/#action-set-hvac-mode)只能在父设备上更改。在子设备上，您只能启用或禁用 HVAC，并调整该特定设备的期望温度。
 
 请注意，多个 HVAC 系统可以连接到同一个 Airzone Web 服务器。在这种情况下，每个 HVAC 系统将有一个*父区域*，并且每个 HVAC 系统还可能有*子区域*。
 
@@ -119,7 +119,7 @@ Password:
 
 - 确保 Home Assistant 和 Airzone 设备处于同一网络。
 - 如果您的网络使用 IPv6，请让 Home Assistant 通过 IPv4 连接到 `m.airzonecloud.com`，例如在路由器中设置一条 DNS 规则，使该主机名不返回 IPv6 地址。不要在 Home Assistant 主机上关闭 IPv6，因为其他集成（如 Matter）需要它。
-- 如果您的设备支持本地 API，请改用 [Airzone](/integrations/airzone/) 集成。
+- 如果您的设备支持本地 API，请改用 [Airzone](/home-assistant/integrations/airzone/) 集成。
 - 如果错误仍然存在，请联系 Airzone 支持以检查您的订阅。
 
 {% enddetails %}

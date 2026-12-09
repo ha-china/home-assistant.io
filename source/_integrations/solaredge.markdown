@@ -36,8 +36,8 @@ ha_domain: solaredge
 
 您可以在 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %} 下找到创建的统计数据，搜索 `solaredge:`。
 
-您可以使用 [`Statistic card`](/dashboards/statistic/) 或 [`Statistics graph card`](/dashboards/statistics-graph/) 在 UI 中显示它们。
-您可以在自动化中使用 [`SQL`](/integrations/sql/) 集成来使用它们。
+您可以使用 [`Statistic card`](/home-assistant/dashboards/statistic/) 或 [`Statistics graph card`](/home-assistant/dashboards/statistics-graph/) 在 UI 中显示它们。
+您可以在自动化中使用 [`SQL`](/home-assistant/integrations/sql/) 集成来使用它们。
 
 ### 组件统计示例
 
@@ -45,7 +45,7 @@ ha_domain: solaredge
 
 一个统计图表示例，显示过去 7 天每个组件的每小时发电量。
 
-![每个组件每小时发电量图表截图](/images/integrations/solaredge/hourly_production.png)
+![每个组件每小时发电量图表截图](/home-assistant/images/integrations/solaredge/hourly_production.png)
 
 {% note %}
 下面的统计 ID 仅为示例。建议改用 **SHOW VISUAL EDITOR** 按名称选择统计数据。
@@ -69,7 +69,7 @@ title: Hourly production per module on east side
 另一个统计图表示例，显示过去 30 天每个组件的每日发电量。
 在这里更容易识别有问题的组件。
 
-![每个组件每日发电量图表截图](/images/integrations/solaredge/daily_production.png)
+![每个组件每日发电量图表截图](/home-assistant/images/integrations/solaredge/daily_production.png)
 
 ```yaml
 chart_type: line
@@ -88,7 +88,7 @@ days_to_show: 30
 
 #### 用于低发电量的 SQL 传感器
 
-要识别有问题的组件，您可以使用以下内容设置 [`SQL`](/integrations/sql/) 集成：
+要识别有问题的组件，您可以使用以下内容设置 [`SQL`](/home-assistant/integrations/sql/) 集成：
 
 {% note %}
 SQL 代码中包含几个 TODO 项，供您调整阈值并根据您的太阳能安装情况选择相应的组件。在示例中，东侧的面板名称中包含 "1.1."，而西侧的面板包含 "1.2."。
@@ -198,7 +198,7 @@ mode: single
 特别是针对组件统计数据：
 
 - 该集成有意不为组件数据创建任何实体/传感器。所有数据仅在统计数据中可用。这是因为数据通常会延迟几个小时。
-- 统计数据有意不频繁更新（每 12 小时一次）。如果您希望更频繁地更新，可以在自动化中调用 [`homeassistant.reload_config_entry`](/integrations/homeassistant/#action-reload-config-entry) 动作。
+- 统计数据有意不频繁更新（每 12 小时一次）。如果您希望更频繁地更新，可以在自动化中调用 [`homeassistant.reload_config_entry`](/home-assistant/integrations/homeassistant/#action-reload-config-entry) 动作。
 
 ## 移除集成
 

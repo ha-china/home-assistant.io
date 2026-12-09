@@ -20,7 +20,7 @@ ha_domain: surepetcare
 
 #### 传感器
 
-- **Last seen flap device ID**：宠物最后使用的门设备 ID（对[宠物选择位置蓝图](#pet-select-location-template-entity)很有用）。如果最后的状态不是来自门更新，则为 `unknown`。此传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Last seen flap device ID**：宠物最后使用的门设备 ID（对[宠物选择位置蓝图](#pet-select-location-template-entity)很有用）。如果最后的状态不是来自门更新，则为 `unknown`。此传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **Last seen user ID**：最后手动更改宠物位置的用户 ID（对[宠物选择位置蓝图](#pet-select-location-template-entity)很有用）。如果最后的状态不是来自手动更新，则为 `unknown`。此传感器默认禁用。
 
 ### 宠物门和猫门

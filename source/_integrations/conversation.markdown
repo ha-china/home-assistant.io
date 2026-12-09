@@ -7,7 +7,7 @@ ha_domain: conversation
 **Conversation** {% term integration %} 允许你与 Home Assistant 进行对话。你可以通过在前端按下麦克风（仅支持部分浏览器（不支持 iOS））来对话，也可以通过调用 `conversation.process` 动作并传入转录文本来对话。
 
 <p class='img'>
-  <img src="/images/screenshots/voice-commands.png" />
+  <img src="/home-assistant/images/screenshots/voice-commands.png" />
   Home Assistant 中对话界面的截图。
 </p>
 
@@ -27,11 +27,11 @@ conversation:
 <a id="sentence-wildcards"></a>
 <a id="inline-number-ranges"></a>
 
-当 Assist 匹配到你说出或输入的句子时，要启动自动化，请使用[**句子**触发器](/triggers/conversation/)。它还解释了通配符和数字范围。
+当 Assist 匹配到你说出或输入的句子时，要启动自动化，请使用[**句子**触发器](/home-assistant/triggers/conversation/)。它还解释了通配符和数字范围。
 
 ## 添加自定义句子
 
-你可以添加自己的[句子模板](https://contributors.home-assistant.io/translate/voice/template-syntax/)，来教 Home Assistant 认识新的句子。这些句子可以与[内置意图](https://contributors.home-assistant.io/core/internals/built-in-intents/)配合使用，也可以通过[意图脚本集成](/integrations/intent_script/)定义自定义 {% term intents %} 来触发自定义动作。
+你可以添加自己的[句子模板](https://contributors.home-assistant.io/translate/voice/template-syntax/)，来教 Home Assistant 认识新的句子。这些句子可以与[内置意图](https://contributors.home-assistant.io/core/internals/built-in-intents/)配合使用，也可以通过[意图脚本集成](/home-assistant/integrations/intent_script/)定义自定义 {% term intents %} 来触发自定义动作。
 
 要开始使用，请在你的 Home Assistant `config` 目录中创建 `custom_sentences/<language>` 目录，其中 `<language>` 是你所用语言的[语言代码](https://contributors.home-assistant.io/translate/voice/languages/)，例如英语的 `en`。这些 YAML 文件会自动合并，并且可以包含意图、列表或扩展规则。
 
@@ -61,7 +61,7 @@ intent_script:
 ```
 
 
-更复杂的[动作](/docs/automation/building-blocks/)可以在 `intent_script` 中完成，例如执行动作和触发事件。
+更复杂的[动作](/home-assistant/docs/automation/building-blocks/)可以在 `intent_script` 中完成，例如执行动作和触发事件。
 
 ## 扩展内置意图
 
@@ -149,7 +149,7 @@ intents:
 
 ## 对话自动化示例
 
-借助[**句子**触发器](/triggers/conversation/)，你可以通过向 Assist 说出或输入一个句子来启动自动化。这里有一个点子可以帮助你入门。
+借助[**句子**触发器](/home-assistant/triggers/conversation/)，你可以通过向 Assist 说出或输入一个句子来启动自动化。这里有一个点子可以帮助你入门。
 
 {% include docs/paste_yaml_tip.md %}
 

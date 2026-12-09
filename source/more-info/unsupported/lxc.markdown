@@ -9,4 +9,4 @@ description: "关于为什么 LXC 会将安装标记为不受支持的更多信�
 
 ## 解决方法
 
-您需要重新安装运行 Supervisor 的主机操作系统。有关如何操作的说明，请[查看这里](/more-info/unsupported/os)。
+您需要重新安装运行 Supervisor 的主机操作系统。有关如何操作的说明，请[查看这里](/home-assistant/more-info/unsupported/os)。

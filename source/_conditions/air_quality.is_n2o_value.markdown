@@ -57,7 +57,7 @@ condition: |
 ## 背景知识
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 有关其他氮类污染物，请参阅[一氧化氮数值](/conditions/air_quality.is_no_value/)和[二氧化氮数值](/conditions/air_quality.is_no2_value/)。
+- 有关其他氮类污染物，请参阅[一氧化氮数值](/home-assistant/conditions/air_quality.is_no_value/)和[二氧化氮数值](/home-assistant/conditions/air_quality.is_no2_value/)。
 - 阈值单位为 μg/m³。以其他单位报告 N2O 的传感器永远不会匹配。如果您使用实体作为阈值，它也必须以 μg/m³ 为单位报告。
 
 {% include conditions/try_it.md %}

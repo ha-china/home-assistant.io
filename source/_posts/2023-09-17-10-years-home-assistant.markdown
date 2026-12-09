@@ -18,7 +18,7 @@ TL; DR：
 - Home Assistant 的标志经过了简化和精炼，但依然让人熟悉。[在此了解更多。][logo-blog]
 - Home Assistant Green 是一款全新的 99 美元集线器，是 Home Assistant 生态系统新手入门的最简单方式。[在此了解更多。][green-blog]
 
-[![Home Assistant Green](/images/blog/2023-09-ha10/green-intro.png)][green-blog]
+[![Home Assistant Green](/home-assistant/images/blog/2023-09-ha10/green-intro.png)][green-blog]
 
 <!--more-->
 <hr>
@@ -32,7 +32,7 @@ TL; DR：
 
 
 <p class='img'>
-<img src='/images/blog/2023-09-ha10/gitter-ha.png' alt='3 people chatting about how great the Home Assistant community is.'>
+<img src='/home-assistant/images/blog/2023-09-ha10/gitter-ha.png' alt='3 people chatting about how great the Home Assistant community is.'>
 Gitter 上的 Home Assistant 频道，2015 年 12 月 3 日
 </p>
 
@@ -40,7 +40,7 @@ Gitter 上的 Home Assistant 频道，2015 年 12 月 3 日
 建立一个社区很难，而最初的几年最为重要，因为那时奠定了基础，之后再调整方向就非常困难了。幸运的是，我们有一群很棒的人，他们既参与代码开发，也帮助人们解决使用 Home Assistant 时遇到的问题。
 
 <p class='img'>
-<img src='/images/blog/2023-09-ha10/hackernews-ha.png' alt="davidu: This project is far and away becoming the standard for Home Automation. Incredible to watch over the last couple years. Klathmon responds: Not only that, but Home Assistant is by far my favorite example of a well run 'crowd run' open source project. There's no big company bankrolling it (well there kinda is since ubiquiti hired the creator, but not to the same extent something like Chromium is just google), there are a HUGE number of committers, and the structure encourages people to maintain and improve their own contributions via 3rd party packages. There's no fighting, there's not much gatekeeping, it's not overly complicated, and they are EXTREMELY welcoming to new contributions, no matter how 'unique' the use case is (look at some of the integrations! There's integrations for local bus schedule systems!). And on top of that, there's world-class documentation! That's rare enough in paid products, but to see it from a project like this, and the fact that it's almost always up to date is simply amazing. They held my hand through creating 2 new integrations, and I haven't developed in python for almost 10 years, and they were extremely helpful, responsive, and at the end of the day the product got better for everyone. I really don't have enough good things to say about Home Assistant.">
+<img src='/home-assistant/images/blog/2023-09-ha10/hackernews-ha.png' alt="davidu: This project is far and away becoming the standard for Home Automation. Incredible to watch over the last couple years. Klathmon responds: Not only that, but Home Assistant is by far my favorite example of a well run 'crowd run' open source project. There's no big company bankrolling it (well there kinda is since ubiquiti hired the creator, but not to the same extent something like Chromium is just google), there are a HUGE number of committers, and the structure encourages people to maintain and improve their own contributions via 3rd party packages. There's no fighting, there's not much gatekeeping, it's not overly complicated, and they are EXTREMELY welcoming to new contributions, no matter how 'unique' the use case is (look at some of the integrations! There's integrations for local bus schedule systems!). And on top of that, there's world-class documentation! That's rare enough in paid products, but to see it from a project like this, and the fact that it's almost always up to date is simply amazing. They held my hand through creating 2 new integrations, and I haven't developed in python for almost 10 years, and they were extremely helpful, responsive, and at the end of the day the product got better for everyone. I really don't have enough good things to say about Home Assistant.">
 <a href="https://news.ycombinator.com/item?id=17827128">HackerNews，2018 年 8 月 23 日</a>
 </p>
 
@@ -51,21 +51,21 @@ Gitter 上的 Home Assistant 频道，2015 年 12 月 3 日
 我们曾经每两周发布一次，这为其他所有事情设定了日程。每两周，我们都要确保接近完成的贡献得以完成、文档得到更新，并撰写详尽的发布说明。每次发布都是用户尝试新功能并提供反馈的机会，我们可以吸收这些反馈，让他们两周后再试。我们的日程被整个社区采纳，每个项目都开始每两周发布一次，例如 [Home Assistant Podcast](https://hasspodcast.io/)。
 
 <p class='img'>
-<img src='/images/blog/2023-09-ha10/release-beat.png' alt='A list of blog posts with release notes.'>
+<img src='/home-assistant/images/blog/2023-09-ha10/release-beat.png' alt='A list of blog posts with release notes.'>
 2019 年初，我们仍然每 2 周发布一次
 </p>
 
-两周一次的日程的缺点是开发者和社区成员会把自己累垮。每次发布都以一场小型冲刺收尾，然后是一段快速修复不可避免出现的 bug 的时期。我们在跑马拉松，却一直在冲刺；这是不可持续的。我们决定改为每月发布一次，并在 [Home Assistant 2022.12](/blog/2020/12/13/release-202012/) 中采用了基于日期的版本号。
+两周一次的日程的缺点是开发者和社区成员会把自己累垮。每次发布都以一场小型冲刺收尾，然后是一段快速修复不可避免出现的 bug 的时期。我们在跑马拉松，却一直在冲刺；这是不可持续的。我们决定改为每月发布一次，并在 [Home Assistant 2022.12](/home-assistant/blog/2020/12/13/release-202012/) 中采用了基于日期的版本号。
 
 即便如此，即使每年发布 12 次，仍然没有其他智能家居平台能像 Home Assistant 这样快速演进。每个月都有许多新功能到来，让用户能从智能家居中获得更多。
 
 ## 操作系统
 
-Home Assistant 最初的受众是铁杆技术极客。你必须手动安装 Python、Home Assistant 及其所有依赖项。当 Pascal Vizeli [推出 Home Assistant Operating System](/blog/2017/07/25/introducing-hassio/)（当时称为 hass.io）时，让非技术用户使用 Home Assistant 迈出了第一步。现在用户可以将 Home Assistant 安装到 SD 卡上，插入 Raspberry Pi，就拥有了一个可以通过用户界面更新的、完全可用的家庭自动化集线器。用户可以完全专注于自动化自己的家。
+Home Assistant 最初的受众是铁杆技术极客。你必须手动安装 Python、Home Assistant 及其所有依赖项。当 Pascal Vizeli [推出 Home Assistant Operating System](/home-assistant/blog/2017/07/25/introducing-hassio/)（当时称为 hass.io）时，让非技术用户使用 Home Assistant 迈出了第一步。现在用户可以将 Home Assistant 安装到 SD 卡上，插入 Raspberry Pi，就拥有了一个可以通过用户界面更新的、完全可用的家庭自动化集线器。用户可以完全专注于自动化自己的家。
 
 ## 志存高远
 
-当 Home Assistant 五岁时，[我们推出了 Nabu Casa](/blog/2018/09/17/thinking-big/)。Nabu Casa 的目标是让 Home Assistant 的开发可持续。Nabu Casa 来得正是时候，它让我们的开发者有了喘息的时间。我们增长到大约 10 个人之后，Pascal 和我才觉得所有的日常任务都可以分担了。
+当 Home Assistant 五岁时，[我们推出了 Nabu Casa](/home-assistant/blog/2018/09/17/thinking-big/)。Nabu Casa 的目标是让 Home Assistant 的开发可持续。Nabu Casa 来得正是时候，它让我们的开发者有了喘息的时间。我们增长到大约 10 个人之后，Pascal 和我才觉得所有的日常任务都可以分担了。
 
 Home Assistant 是 GitHub 上第二活跃的开源项目（[来源](https://octoverse.github.com/2022/state-of-open-source)）。运营这么大的项目需要大量的管理、流程、结构和维护。这些由 Nabu Casa 的全职员工提供，让贡献者可以专注于有趣的部分：构建 Home Assistant。
 
@@ -87,7 +87,7 @@ Nabu Casa 提供一项名为 [Home Assistant Link](https://www.nabucasa.com) 的
 - 通过提供数据驱动的洞察，有意义地消耗能源。
 - 减少对云计算数据中心的依赖。本地化比依赖云端更环保。
 
-<img class='no-shadow' src='/images/blog/2023-09-ha10/open-home-values.png' alt='The Open Home values: privacy, choice and sustainability'>
+<img class='no-shadow' src='/home-assistant/images/blog/2023-09-ha10/open-home-values.png' alt='The Open Home values: privacy, choice and sustainability'>
 
 ## 与科技巨头竞争
 
@@ -98,7 +98,7 @@ Home Assistant 不仅在开源世界举足轻重，在现实世界中也同样�
 ## 焕新 Home Assistant 标志
 
 <p class='img'>
-<img src='/images/blog/2023-09-ha10/logo-cover.png' alt='Beautiful new Home Assistant logo. It is a refined version of the old logo. Feels very familiar.'>
+<img src='/home-assistant/images/blog/2023-09-ha10/logo-cover.png' alt='Beautiful new Home Assistant logo. It is a refined version of the old logo. Feels very familiar.'>
 全新的 Home Assistant 标志。由 Madelena Mak 设计。
 </p>
 
@@ -107,19 +107,19 @@ Home Assistant 不仅在开源世界举足轻重，在现实世界中也同样�
 ## 分享爱
 
 <p class='img'>
-<img src='/images/blog/2023-09-ha10/share-the-love.jpg' alt='Photo of Paulus Schoutsen speaking to a crowd. The slide behind him shows the text "Share the love".'>
+<img src='/home-assistant/images/blog/2023-09-ha10/share-the-love.jpg' alt='Photo of Paulus Schoutsen speaking to a crowd. The slide behind him shows the text "Share the love".'>
 Paulus Schoutsen，State of the Union，2018
 </p>
 
 Home Assistant 由热爱家庭自动化并希望打造最佳平台的人们创造。它是爱的产物，你一打开应用就能感受到。它完全本地运行，没有任何东西隐藏在付费墙之后，也没有为未来的变现机会而有所保留。Home Assistant 是你的平台，你可以按自己想要的方式使用它和你的数据。
 
-一直以来，上手 Home Assistant 都很困难，因为你必须自备硬件：Raspberry Pi 或类似设备。我们通过推出 [Home Assistant Yellow](/yellow)——我们自己的由 Home Assistant 驱动的智能家居集线器——解决了这个问题。Home Assistant Yellow 是高级用户的梦想。它由 Raspberry Pi Compute Module 4 驱动，包含 Zigbee 和 Thread，并且可以使用 SSD 扩展。
+一直以来，上手 Home Assistant 都很困难，因为你必须自备硬件：Raspberry Pi 或类似设备。我们通过推出 [Home Assistant Yellow](/home-assistant/yellow)——我们自己的由 Home Assistant 驱动的智能家居集线器——解决了这个问题。Home Assistant Yellow 是高级用户的梦想。它由 Raspberry Pi Compute Module 4 驱动，包含 Zigbee 和 Thread，并且可以使用 SSD 扩展。
 
 自 Home Assistant Yellow 发布以来，包括 Compute Module 4 在内的组件价格大幅上涨。这导致 Home Assistant Yellow 变得更贵，不再适合刚刚开始使用 Home Assistant 的用户。
 
 今天，我们为新用户提供一种经济实惠的方式来用 Home Assistant 开启他们的智能家居：Home Assistant Green——售价仅 99 美元（建议零售价）。[了解关于 Home Assistant Green 的更多信息。][green-blog]
 
-[![Home Assistant Green](/images/blog/2023-09-ha10/green-intro.png)][green-blog]
+[![Home Assistant Green](/home-assistant/images/blog/2023-09-ha10/green-intro.png)][green-blog]
 
 [green-blog]: /blog/2023/09/17/home-assistant-green-your-entry-to-home-assistant/
 [logo-blog]: /blog/2023/09/17/a-refreshed-logo-for-home-assistant/

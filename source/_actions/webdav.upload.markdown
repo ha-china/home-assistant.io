@@ -10,7 +10,7 @@ description: "将一个或多个文件上传到 WebDAV 服务器。"
 
 目标文件夹是相对于您为该集成（integration）配置的 URL 的路径，而不是相对于备份路径。如果该文件夹尚不存在，则会自动创建。目标位置已存在的文件将被覆盖。
 
-Home Assistant 只能上传其可读取文件夹中的文件。默认情况下，这些文件夹包括您的媒体文件夹和配置文件夹中的 `www` 文件夹。`www` 文件夹中的文件可以被任何能够访问您的 Home Assistant 的人在未登录的情况下打开。请将私密文件（如摄像头快照）存储在媒体文件夹中。要从其他文件夹上传文件，请将其添加到 `configuration.yaml` 文件中的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
+Home Assistant 只能上传其可读取文件夹中的文件。默认情况下，这些文件夹包括您的媒体文件夹和配置文件夹中的 `www` 文件夹。`www` 文件夹中的文件可以被任何能够访问您的 Home Assistant 的人在未登录的情况下打开。请将私密文件（如摄像头快照）存储在媒体文件夹中。要从其他文件夹上传文件，请将其添加到 `configuration.yaml` 文件中的 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 
 {% include actions/ui_header.md %}
 

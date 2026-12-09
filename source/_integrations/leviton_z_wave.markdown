@@ -37,7 +37,7 @@ Leviton Z-Wave 设备可在本地工作，并与 Home Assistant 中的 Z-Wave �
 
 {% my add_zwave_device badge domain=page.ha_domain %}
 <br><br>
-欲了解更多信息，请使用 [Z-Wave 集成](/integrations/zwave_js) 页面。
+欲了解更多信息，请使用 [Z-Wave 集成](/home-assistant/integrations/zwave_js) 页面。
 
 ## 固件更新
 

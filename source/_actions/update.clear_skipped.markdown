@@ -47,7 +47,7 @@ action: |
 
 ## 了解更多
 
-- 此操作仅影响您之前使用[跳过更新（Skip update）](/actions/update.skip/)操作跳过的更新。
+- 此操作仅影响您之前使用[跳过更新（Skip update）](/home-assistant/actions/update.skip/)操作跳过的更新。
 - 清除标记后，实体会恢复为 `on` 状态，更新通知会再次显示。
 
 {% include actions/try_it.md %}

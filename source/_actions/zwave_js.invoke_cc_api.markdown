@@ -7,7 +7,7 @@ related_actions:
   - zwave_js.set_value
 ---
 
-使用此动作可以直接在 Z-Wave 节点上调用命令类 API。在大多数情况下，[设置值](/actions/zwave_js.set_value/)动作就能满足需求，但某些命令类包含无法通过该方式访问的 API 方法。
+使用此动作可以直接在 Z-Wave 节点上调用命令类 API。在大多数情况下，[设置值](/home-assistant/actions/zwave_js.set_value/)动作就能满足需求，但某些命令类包含无法通过该方式访问的 API 方法。
 
 正确使用此动作需要具备 Z-Wave 方面的专业知识，例如 Z-Wave 命令类编号和 Z-Wave JS CC API 方法名称。请参阅 [Z-Wave JS 命令类文档](https://zwave-js.github.io/node-zwave-js/#/api/CCs/index)了解可用的 API 及其参数。
 

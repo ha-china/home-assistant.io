@@ -28,7 +28,7 @@ related_actions:
 
 {% options_ui %}
 Item name or UID:
-  description: 要更新的项的名称。如果有同名项，请改用该项的 UID。您可以通过[获取待办事项列表项](/actions/todo.get_items/)动作找到 UID。
+  description: 要更新的项的名称。如果有同名项，请改用该项的 UID。您可以通过[获取待办事项列表项](/home-assistant/actions/todo.get_items/)动作找到 UID。
 Rename item:
   description: 该项的新名称。
   required: false

@@ -9,7 +9,7 @@ related_conditions:
   - sun.is_night
 ---
 
-**处于晨曦时段**（It is morning twilight）条件在日出前天空逐渐变亮的时段内通过，此时太阳位于地平线以下，但天空已不再完全黑暗。您可以匹配任意晨曦时段，也可以将其限定为特定阶段：民用（civil）、航海（nautical）或天文（astronomical）。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)进行计算。
+**处于晨曦时段**（It is morning twilight）条件在日出前天空逐渐变亮的时段内通过，此时太阳位于地平线以下，但天空已不再完全黑暗。您可以匹配任意晨曦时段，也可以将其限定为特定阶段：民用（civil）、航海（nautical）或天文（astronomical）。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)进行计算。
 
 您可以用它在黎明前的时段运行自动化，例如启动温和的唤醒流程，或在天色开始变亮时升起窗帘。
 
@@ -69,8 +69,8 @@ type:
 ## 了解更多
 
 - 此条件不使用目标。它检查您配置的家庭位置的太阳状态。
-- 晨曦是白昼升起的一侧。日落后对应的时段是[处于暮光时段](/conditions/sun.is_evening_twilight/)。
-- 各阶段是层层递进的：天文晨曦最暗且最先出现，然后是航海晨曦，然后是民用晨曦，日出时[太阳升起](/conditions/sun.is_up/)。**Any** 涵盖全部三个阶段。
+- 晨曦是白昼升起的一侧。日落后对应的时段是[处于暮光时段](/home-assistant/conditions/sun.is_evening_twilight/)。
+- 各阶段是层层递进的：天文晨曦最暗且最先出现，然后是航海晨曦，然后是民用晨曦，日出时[太阳升起](/home-assistant/conditions/sun.is_up/)。**Any** 涵盖全部三个阶段。
 - 晨曦的时长随年份和纬度变化。在极地附近，某些日子可能不会出现某个阶段，此时该条件不会通过。
 
 {% include conditions/try_it.md %}

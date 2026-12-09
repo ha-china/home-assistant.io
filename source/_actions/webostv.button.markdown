@@ -59,7 +59,7 @@ button:
 ## 了解更多
 
 - 按钮名称与电视遥控器上的按键相对应。上面的列表涵盖了常见的按钮，但您的电视可能也接受其他按钮名称。
-- 要向电视发送通用命令而不是按下按钮，请使用 [Command](/actions/webostv.command/) 动作。
+- 要向电视发送通用命令而不是按下按钮，请使用 [Command](/home-assistant/actions/webostv.command/) 动作。
 
 {% include actions/stuck.md %}
 

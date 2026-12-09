@@ -18,7 +18,7 @@ ha_domain: lyric
 
 {% details "I have manually disabled My Home Assistant" %}
 
-如果您的安装中没有 [My Home Assistant](/integrations/my)，
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
 您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 `<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
@@ -31,7 +31,7 @@ ha_domain: lyric
 
 {% include integrations/config_flow.md %}
 
-集成设置时会要求输入 **Client ID** 和 **Client Secret**。它们对应您在 Honeywell 开发者网站上创建的应用中的 **Consumer Key** 和 **Consumer Secret** 值。详情请参阅[应用凭据](/integrations/application_credentials)。
+集成设置时会要求输入 **Client ID** 和 **Client Secret**。它们对应您在 Honeywell 开发者网站上创建的应用中的 **Consumer Key** 和 **Consumer Secret** 值。详情请参阅[应用凭据](/home-assistant/integrations/application_credentials)。
 
 {% important %}
 在设置过程中，您将被重定向到 Honeywell 进行登录。请在此处使用您常用的 Resideo/Honeywell Home 账户，而不是您在开发者网站上创建的开发者账户。这是两个独立的账户，即使它们使用相同的电子邮箱地址。

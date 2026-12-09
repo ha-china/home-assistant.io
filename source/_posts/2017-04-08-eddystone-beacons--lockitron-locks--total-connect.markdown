@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-04-0.42/social.png
 ---
 
-<a href='/integrations/#added_in_current_version'><img src='/images/blog/2017-04-0.42/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#added_in_current_version'><img src='/home-assistant/images/blog/2017-04-0.42/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant 0.42 发布时间到了。本次发布主要专注于完善系统并修复大量错误。我们还升级到了最新版本的 HTTP 库，这应该会在文件和 API 服务方面带来显著的性能提升。
 

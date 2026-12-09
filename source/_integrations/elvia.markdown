@@ -7,7 +7,7 @@ ha_domain: elvia
 **Elvia** {% term integration %} 将导入您的历史电网用电数据。
 只要电网由 Elvia 运营，无论您订阅的是哪家供应商，都可以使用 Elvia 集成。如果您不确定这是否适用于您，请登录 [Min side](https://www.elvia.no/logg-inn/) 进行检查。如果您在那里能看到电表，就可以使用它。
 
-与大多数其他集成不同，此集成不提供任何实体（entity）。导入的数据可以在[能源仪表盘](/docs/energy/)和 [statistics-graph 卡片](/dashboards/statistics-graph/)中使用。
+与大多数其他集成不同，此集成不提供任何实体（entity）。导入的数据可以在[能源仪表盘](/home-assistant/docs/energy/)和 [statistics-graph 卡片](/home-assistant/dashboards/statistics-graph/)中使用。
 
 ## 前提条件
 
@@ -29,7 +29,7 @@ ha_domain: elvia
 
 此集成计划每小时更新一次，因此与 [Min side](https://www.elvia.no/logg-inn/) 和 Elvia 的移动应用相比，您在 Home Assistant 中看到更新数据时会有些延迟。
 
-如果您对实时监控感兴趣，那么此集成不适合您。在这种情况下，您需要使用像 [Tibber](/integrations/tibber/) 这样的实时计量集成。
+如果您对实时监控感兴趣，那么此集成不适合您。在这种情况下，您需要使用像 [Tibber](/home-assistant/integrations/tibber/) 这样的实时计量集成。
 
 ## 单个 API 令牌对应多个电表
 

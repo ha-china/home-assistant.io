@@ -94,7 +94,7 @@ Xiaomi Gateway (Aqara) 集成支持以下实体。
 - 设置亮度。
 - 使用 HS 或 RGB 颜色编码设置颜色。
 
-前提是您已设置好 [Xiaomi aqara](/integrations/xiaomi_aqara/)。
+前提是您已设置好 [Xiaomi aqara](/home-assistant/integrations/xiaomi_aqara/)。
 
 ### 锁
 
@@ -653,7 +653,7 @@ Aqara 无线开关有单键和双键两个版本。每个按键的行为类似�
 - 确保您的路由器支持多播（multicast），这是小米网关的要求。
 - 尝试先禁用再重新启用局域网访问。
 - 硬重置网关：按住网关上的按钮 30 秒，然后从头开始重新设置。
-- 如果您在 [Docker](/docs/installation/docker/) 中运行 Home Assistant，请确保使用 `--net=host`。
+- 如果您在 [Docker](/home-assistant/docs/installation/docker/) 中运行 Home Assistant，请确保使用 `--net=host`。
 - 如果您在尝试控制网关灯时在日志中收到 `{"error":"Invalid key"}`
   - 您应该使用 Android 手机或诸如 [bluestacks](https://www.bluestacks.com) 之类的模拟器重新生成密钥。在某些情况下，使用 iOS 应用生成的密钥会存在问题。
   - 您需要确保您的网络支持多播。如果您在虚拟机（如 Proxmox）中运行 Home Assistant，请在宿主机上尝试 `echo 0 >/sys/class/net/vmbr0/bridge/multicast_snooping`，然后重启服务或重启宿主机。

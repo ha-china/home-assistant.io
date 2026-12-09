@@ -18,18 +18,18 @@ related:
 **射频（Radio Frequency）**{% term integration %}允许您使用 Home Assistant 向射频控制的设备发送命令，或接收来自射频遥控器的信号。该集成在以下组件之间充当抽象层：
 
 - 射频遥控适配器（代理）硬件
-- 通过集成射频遥控适配器来提供射频实体的集成（例如 [ESPHome](/integrations/esphome/) 或 [Broadlink](/integrations/broadlink/)）
-- 设备专用集成（例如 [Honeywell String Lights](/integrations/honeywell_string_lights/) 或 [Novy Cooker Hood](/integrations/novy_cooker_hood/)）
+- 通过集成射频遥控适配器来提供射频实体的集成（例如 [ESPHome](/home-assistant/integrations/esphome/) 或 [Broadlink](/home-assistant/integrations/broadlink/)）
+- 设备专用集成（例如 [Honeywell String Lights](/home-assistant/integrations/honeywell_string_lights/) 或 [Novy Cooker Hood](/home-assistant/integrations/novy_cooker_hood/)）
 
-本页面介绍**射频**集成。要了解有关射频控制的更多信息，请参阅[射频](/connectivity/radio-frequency/)。
+本页面介绍**射频**集成。要了解有关射频控制的更多信息，请参阅[射频](/home-assistant/connectivity/radio-frequency/)。
 
 您可以从 Home Assistant 控制射频控制的设备，而无需触碰手持遥控器。Home Assistant 也可以接收来自手持射频遥控器的信号。下图展示了如何通过集成实现这一点。
 
-<p class='img'><img class='invertDark' src='/images/integrations/radio_frequency/radio-frequency-overview.png' alt="Diagram showing how the Radio Frequency integration connects device integrations to a radio frequency remote adapter through a remote adapter integration.">
+<p class='img'><img class='invertDark' src='/home-assistant/images/integrations/radio_frequency/radio-frequency-overview.png' alt="Diagram showing how the Radio Frequency integration connects device integrations to a radio frequency remote adapter through a remote adapter integration.">
 射频集成如何通过遥控适配器集成将设备集成连接到射频遥控适配器。
 </p>
 
-射频{% term entity %}表示[射频发射器](/connectivity/radio-frequency/#radio-frequency-transmitter)或[射频接收器](/connectivity/radio-frequency/#radio-frequency-receiver)。
+射频{% term entity %}表示[射频发射器](/home-assistant/connectivity/radio-frequency/#radio-frequency-transmitter)或[射频接收器](/home-assistant/connectivity/radio-frequency/#radio-frequency-receiver)。
 
 {% include integrations/building_block_integration.md %}
 
@@ -58,7 +58,7 @@ Home Assistant 会根据实体是发送还是接收射频信号自动设置设�
 ### 自动化和模板中的设备类别
 
 - 自动化：设备类别不会改变射频实体在自动化中的工作方式。
-- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `transmitter`。例如，您可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
+- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `transmitter`。例如，您可以[按设备类别查找实体](/home-assistant/docs/templating/patterns/#finding-entities-by-device-class)。
 
 ### 可用设备类别列表
 

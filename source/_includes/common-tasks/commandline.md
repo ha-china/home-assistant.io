@@ -1,6 +1,6 @@
 ## 通过命令行使用 Home Assistant
 
-在 [SSH 应用](/common-tasks/os/#installing-and-using-the-ssh-app) 的命令行中，你可以使用 `ha` 命令来获取日志、查看已连接硬件的详细信息等。
+在 [SSH 应用](/home-assistant/common-tasks/os/#installing-and-using-the-ssh-app) 的命令行中，你可以使用 `ha` 命令来获取日志、查看已连接硬件的详细信息等。
 
 ### Home Assistant
 

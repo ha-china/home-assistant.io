@@ -12,7 +12,7 @@ related_actions:
 
 使用此动作在 LIFX Mirror 上启动基于固件的色彩扫掠效果。虽然 LIFX 应用没有将其列为一种效果，但它是 **FX** 按钮的出厂默认动作，应用中称之为**化妆检查**。通过此动作，你无需按下按钮即可启动它，并可以更改其运行方式。默认选项与 FX 按钮一致。Mirror 会在 30 秒内从 1500 到 6500 开尔文扫掠一次色温范围。这让你可以查看妆容在不同光线下的效果。你也可以提供自己的调色板供其扫掠。
 
-色彩扫掠效果在 Mirror 本身上运行，因此即使 Home Assistant 重启它也会继续运行。要提前停止它，请使用[停止效果](/actions/lifx.effect_stop/)。
+色彩扫掠效果在 Mirror 本身上运行，因此即使 Home Assistant 重启它也会继续运行。要提前停止它，请使用[停止效果](/home-assistant/actions/lifx.effect_stop/)。
 
 {% include actions/ui_header.md %}
 
@@ -92,8 +92,8 @@ power_on:
 - 当你按实体指定灯为目标且其中没有 LIFX 灯时，动作会失败并显示消息“动作 lifx.effect_colorsweep 的目标不包含 LIFX 灯”。如果其中包含 LIFX 灯但没有 Mirror，则会失败并显示“动作 lifx.effect_colorsweep 的目标不包含 LIFX Mirror”。当你改为指定区域、楼层、设备或标签为目标时，效果无法运行的灯将被忽略，且不会返回错误。
 - 在默认**速度**为 0 的情况下，Mirror 会在整个**持续时间**内扫掠一遍调色板。将**速度**设置为大于 0 则会改为重复扫掠，每次扫掠耗时相应的秒数，直到持续时间结束。速度为 0 且持续时间为 0 会因错误而失败，否则效果将以默认速度运行。
 - **打开电源**默认开启，因此处于关闭状态的 Mirror 会在效果开始前被打开。
-- 要在持续时间结束前停止效果，请使用[停止效果](/actions/lifx.effect_stop/)。
-- 你也可以通过调用[打开灯](/actions/light.turn_on/)并将效果设置为 `effect_colorsweep`，以默认选项启动此效果。
+- 要在持续时间结束前停止效果，请使用[停止效果](/home-assistant/actions/lifx.effect_stop/)。
+- 你也可以通过调用[打开灯](/home-assistant/actions/light.turn_on/)并将效果设置为 `effect_colorsweep`，以默认选项启动此效果。
 
 {% include actions/try_it.md %}
 

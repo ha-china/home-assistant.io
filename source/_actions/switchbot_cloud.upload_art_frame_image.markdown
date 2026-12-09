@@ -76,7 +76,7 @@ image_url:
 ## 须知
 
 - SwitchBot 云会自行获取图像，因此本地 Home Assistant 地址在这里不起作用。请使用可从互联网访问的地址。
-- 每次上传都会计入 SwitchBot Cloud API 请求限制。请参阅集成页面上的[重要注意事项](/integrations/switchbot_cloud/#important-considerations)。
+- 每次上传都会计入 SwitchBot Cloud API 请求限制。请参阅集成页面上的[重要注意事项](/home-assistant/integrations/switchbot_cloud/#important-considerations)。
 
 {% include actions/try_it.md %}
 

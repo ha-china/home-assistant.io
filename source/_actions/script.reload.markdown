@@ -44,7 +44,7 @@ action: |
 
 - 重新加载会移除你已从配置中删除的脚本，并添加你新添加的脚本。
 - 只有你更改或删除的脚本会被重新加载。如果其中某个脚本正在运行，它将停止。未更改的脚本会继续运行。
-- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
+- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

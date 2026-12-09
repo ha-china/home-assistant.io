@@ -36,7 +36,7 @@ API key:
 ### 传感器
 
 - **Battery**：设备的当前电池电量，以百分比表示。
-- **Battery voltage**：设备的当前电池电压，以伏特（V）为单位。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Battery voltage**：设备的当前电池电压，以伏特（V）为单位。此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **Signal strength**：设备的原始 Wi-Fi 接收信号强度指示（RSSI），以 dBm 为单位。此实体默认禁用。
 - **Wi-Fi strength**：设备的 Wi-Fi 连接质量，以根据 RSSI 值计算出的百分比显示。此实体默认禁用。
 

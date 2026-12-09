@@ -21,7 +21,7 @@ Radio frequency transmitter:
 
 ## 假定状态
 
-由于射频传输是单向广播，Home Assistant 无法确认灯光是否真的被打开或关闭。因此该集成采用[假定状态](/integrations/light#assumed-state)模式：状态为 Home Assistant 最后设置的状态，并会在重启后恢复。
+由于射频传输是单向广播，Home Assistant 无法确认灯光是否真的被打开或关闭。因此该集成采用[假定状态](/home-assistant/integrations/light#assumed-state)模式：状态为 Home Assistant 最后设置的状态，并会在重启后恢复。
 
 ## 支持的设备
 

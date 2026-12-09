@@ -14,7 +14,7 @@ related_functions:
   - iif
 ---
 
-`as_function` 模板函数接收一个模板宏，并将其转换为一个可复用、能产生值的函数。宏本身只能输出文本，这限制了你可以用它的结果做的事情。用 `as_function` 将其包装后，你就能得到一个真正的函数，可以传递给 [`map`](/template-functions/map/)、[`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)，或存储在变量中以供后续使用。
+`as_function` 模板函数接收一个模板宏，并将其转换为一个可复用、能产生值的函数。宏本身只能输出文本，这限制了你可以用它的结果做的事情。用 `as_function` 将其包装后，你就能得到一个真正的函数，可以传递给 [`map`](/home-assistant/template-functions/map/)、[`select`](/home-assistant/template-functions/select/)、[`reject`](/home-assistant/template-functions/reject/)，或存储在变量中以供后续使用。
 
 当你编写了一段可复用的逻辑（通常是在宏中），并希望在值列表上运行它，或将其用作自定义测试时，就会用到 `as_function`。对于大多数模板来说，内置的过滤器和函数已经足够了。你包装的宏必须接收一个特殊的 `returns` 参数。在宏内部，调用 `returns(value)` 来表示"这就是函数应当返回的内容"。
 
@@ -77,7 +77,7 @@ output: "15"
 
 ## 与 map 搭配使用
 
-转换之后，该函数可与 [`map`](/template-functions/map/) 无缝配合来转换列表。
+转换之后，该函数可与 [`map`](/home-assistant/template-functions/map/) 无缝配合来转换列表。
 
 {% example %}
 template: |
@@ -102,7 +102,7 @@ output: "['21.5°C', '19.8°C', '22.1°C']"
 
 ### 用于 select 的自定义过滤器
 
-创建一个用于测试某个值是否在范围内的函数，然后将其与 [`select`](/template-functions/select/) 搭配使用来筛选列表。
+创建一个用于测试某个值是否在范围内的函数，然后将其与 [`select`](/home-assistant/template-functions/select/) 搭配使用来筛选列表。
 
 {% example %}
 template: |

@@ -11,7 +11,7 @@ ha_domain: alexa
 
 ### 要求
 
-Amazon 要求技能端点必须通过 SSL 托管。自签名证书是可以的，因为我们的技能只会在开发模式下运行。请阅读[我们的博客][blog-lets-encrypt]，了解如何为 Home Assistant 设置加密。使用 [Let's Encrypt](/addons/lets_encrypt/) 和 [Duck DNS](/addons/duckdns/) 应用是最简单的方法。如果你无法让 HTTPS 正常运行，可以考虑使用[这个适用于 Alexa 技能的 AWS Lambda 代理](https://community.home-assistant.io/t/5230)。
+Amazon 要求技能端点必须通过 SSL 托管。自签名证书是可以的，因为我们的技能只会在开发模式下运行。请阅读[我们的博客][blog-lets-encrypt]，了解如何为 Home Assistant 设置加密。使用 [Let's Encrypt](/home-assistant/addons/lets_encrypt/) 和 [Duck DNS](/home-assistant/addons/duckdns/) 应用是最简单的方法。如果你无法让 HTTPS 正常运行，可以考虑使用[这个适用于 Alexa 技能的 AWS Lambda 代理](https://community.home-assistant.io/t/5230)。
 
 此外，请注意在撰写本文时，你的 Alexa 技能端点_必须_通过 443 端口接受请求。Home Assistant HTTP 服务器的默认端口是 8123。你可以通过两种方式处理这一点：
 

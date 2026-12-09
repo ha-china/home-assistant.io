@@ -14,13 +14,13 @@ related:
 前往 [Flock.com 管理网站](https://admin.flock.com/#!/webhooks) 并创建一个新的"Incoming Webhooks"。选择一个用于接收来自 Home Assistant 通知的频道，指定一个名称，然后按 *Save and Generate URL*。
 
 <p class='img'>
-  <img src='/images/integrations/flock/flock-webhook.png' />
+  <img src='/home-assistant/images/integrations/flock/flock-webhook.png' />
 </p> 
 
 您将需要 URL 的最后一部分，即您房间的 `access_token`。
 
 <p class='img'>
-  <img src='/images/integrations/flock/new-webhook.png' />
+  <img src='/home-assistant/images/integrations/flock/new-webhook.png' />
 </p> 
 
 ## 配置
@@ -48,4 +48,4 @@ access_token:
   type: string
 {% endconfiguration %}
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。

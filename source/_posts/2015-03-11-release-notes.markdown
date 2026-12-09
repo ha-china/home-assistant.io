@@ -45,7 +45,7 @@ Home Assistant 的语音控制初始版本已经发布。当前的实现由两�
 
 第一部分是一个名为 `conversation` 的组件，它暴露了 `conversation/process` 服务。该服务能够处理文本并将其转换为设备命令。目前它仅支持 `Turn <Friendly Name> <on/off>` 格式的命令。
 
-第二部分是对前端的升级，使用 Chrome 中的语音转文字功能，让用户可以通过语音发出命令。如果你使用的是 Chrome，可以在[演示页面](/demo/)中试用。
+第二部分是对前端的升级，使用 Chrome 中的语音转文字功能，让用户可以通过语音发出命令。如果你使用的是 Chrome，可以在[演示页面](/home-assistant/demo/)中试用。
 
 ```yaml
 # Example configuration.yaml entry

@@ -41,7 +41,7 @@ Home Assistant 的 **NETGEAR LTE** {% term integration %}（集成）允许您�
 
 ## 示例
 
-以下自动化示例使用 [Conversation](/integrations/conversation/) 集成处理收到的 SMS 消息，然后将该消息从收件箱中删除。
+以下自动化示例使用 [Conversation](/home-assistant/integrations/conversation/) 集成处理收到的 SMS 消息，然后将该消息从收件箱中删除。
 
 ```yaml
 automation:

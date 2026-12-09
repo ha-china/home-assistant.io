@@ -53,7 +53,7 @@ Ohme 集成提供以下实体。
 - **电量输入**
   - **描述**：用于为非 API 连接的车辆设置当前电量。此功能仅在车辆已连接时有效。更多信息，请参阅相关的 [Ohme 文档](https://ohme-ev.com/support/how-to-set-your-battery-level-when-you-plug-in)。
   - **可用设备**：全部
-  - **注意**：此输入[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **注意**：此输入[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 #### 选择
 
@@ -124,7 +124,7 @@ Ohme 集成提供以下实体。
 
 ## 跟踪能耗
 
-Ohme API 不提供能耗读数。要跟踪累计用电量（kWh）并将充电桩添加到能源仪表盘，您可以使用 [Integral](/integrations/integration/) 辅助元素，从 **Power**（功率）传感器推导得出。
+Ohme API 不提供能耗读数。要跟踪累计用电量（kWh）并将充电桩添加到能源仪表盘，您可以使用 [Integral](/home-assistant/integrations/integration/) 辅助元素，从 **Power**（功率）传感器推导得出。
 
 设置方法：
 

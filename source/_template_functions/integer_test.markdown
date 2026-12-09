@@ -53,7 +53,7 @@ value:
 ## 须知
 
 - 布尔值无法通过此测试。`true` 和 `false` 均返回 `false`。
-- 像 `"42"` 这样的数字字符串无法通过。请先使用 [`int`](/template-functions/int/) 进行转换。如需检查文本是否包含数字，请使用 [`is_number`](/template-functions/is_number/) 测试。
+- 像 `"42"` 这样的数字字符串无法通过。请先使用 [`int`](/home-assistant/template-functions/int/) 进行转换。如需检查文本是否包含数字，请使用 [`is_number`](/home-assistant/template-functions/is_number/) 测试。
 
 {% include template_functions/try_it.md %}
 

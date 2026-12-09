@@ -37,6 +37,6 @@ geofency:
 
 ### 地理位置区域
 
-当您进入地理围栏或固定信标时，您在 Home Assistant 中的位置名称将被设置为 Geofency 中地理围栏或信标位置的名称。当您离开地理围栏或固定信标时，您在 Home Assistant 中的位置名称将被设置为 `not home`。对于移动信标，只要在[地理位置区域](/integrations/zone/)之外进入或离开信标，位置名称就会是 `not_home`，否则将被设置为该地理位置区域的名称。
+当您进入地理围栏或固定信标时，您在 Home Assistant 中的位置名称将被设置为 Geofency 中地理围栏或信标位置的名称。当您离开地理围栏或固定信标时，您在 Home Assistant 中的位置名称将被设置为 `not home`。对于移动信标，只要在[地理位置区域](/home-assistant/integrations/zone/)之外进入或离开信标，位置名称就会是 `not_home`，否则将被设置为该地理位置区域的名称。
 
-为了让 Geofency 与[距离](/integrations/proximity/)集成更好地配合使用，您应该在 Webhook 配置界面中启用“Send Current Location”功能。这可以确保离开事件中包含的是_当前_的 GPS 坐标，而不是所离开地理位置区域（中心）的坐标。
+为了让 Geofency 与[距离](/home-assistant/integrations/proximity/)集成更好地配合使用，您应该在 Webhook 配置界面中启用“Send Current Location”功能。这可以确保离开事件中包含的是_当前_的 GPS 坐标，而不是所离开地理位置区域（中心）的坐标。

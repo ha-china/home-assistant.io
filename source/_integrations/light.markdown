@@ -13,7 +13,7 @@ ha_domain: light
 灯 {% term entities %}（实体）可以具有以下 {% term states %}（状态）：`on` 或 `off`。可用属性列表取决于 {% term device %}（设备）。请参阅您的灯对应的集成文档。
 
 <p class='img'>
-  <img src='/images/integrations/light/state_light.png' alt='Screenshot of the States tab showing a light with the state on and its attributes, such as brightness and color'>
+  <img src='/home-assistant/images/integrations/light/state_light.png' alt='Screenshot of the States tab showing a light with the state on and its attributes, such as brightness and color'>
   一个状态为 <code>on</code> 的灯及其属性。
 </p>
 

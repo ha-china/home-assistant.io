@@ -59,7 +59,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 日程块必须已处于活动状态的时长，条件才会满足。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 日程块必须已处于活动状态的时长，条件才会满足。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,7 +73,7 @@ for:
 
 {% include conditions/unavailable_targets.md entities="schedules" %}
 - 如果使用 **至少持续**，日程必须在整段时间内保持活动状态。
-- 要检查相反的状态，请使用[日程处于关闭状态](/conditions/schedule.is_off/)。
+- 要检查相反的状态，请使用[日程处于关闭状态](/home-assistant/conditions/schedule.is_off/)。
 
 {% include conditions/try_it.md %}
 

@@ -19,7 +19,7 @@ ha_domain: roon
 
 ## 播放媒体
 
-[`media_player.play_media`](/actions/media_player.play_media/) 动作可在 Roon 播放器上播放媒体。Roon 使用基于 Roon 浏览器层级的路径来指定要播放的媒体。您可以通过媒体浏览器找到该路径，或参考下面的示例。如果 Roon 无法跟随该路径，您会在日志中看到一个错误，显示 Roon 无法跟随路径的哪一部分，以及该位置可能的选项。
+[`media_player.play_media`](/home-assistant/actions/media_player.play_media/) 动作可在 Roon 播放器上播放媒体。Roon 使用基于 Roon 浏览器层级的路径来指定要播放的媒体。您可以通过媒体浏览器找到该路径，或参考下面的示例。如果 Roon 无法跟随该路径，您会在日志中看到一个错误，显示 Roon 无法跟随路径的哪一部分，以及该位置可能的选项。
 
 指定您要控制的媒体播放器，然后提供以下数据：
 
@@ -53,7 +53,7 @@ data:
 
 第一步是告诉 Roon 使用 Home Assistant 来进行音量更改。您可以在 Roon 应用程序中完成此操作。首先选择您要控制的区域（zone）；点击齿轮图标进入 Zone Setup，然后选择 Device Setup。
 
-![Roon 音量选项](/images/integrations/roon/roon_volume_options.png)
+![Roon 音量选项](/home-assistant/images/integrations/roon/roon_volume_options.png)
 
 显示的选项之一是 Volume Control。在常规 Roon 选项（例如 DSP Volume）旁边，您会看到一系列名为 Home Assistant: *Zone Name* 的选项。选择与您正在配置的区域相匹配的选项。
 

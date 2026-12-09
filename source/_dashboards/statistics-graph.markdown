@@ -15,23 +15,23 @@ related:
 统计图表卡片允许您为列出的每个实体显示一个统计数据图表。
 
 <p class='img'>
-<img src='/images/dashboards/statistics_graph_line.png' alt='Screenshot of the statistics graph card for power entities'>
+<img src='/home-assistant/images/dashboards/statistics_graph_line.png' alt='Screenshot of the statistics graph card for power entities'>
 无计量实体且 `chart_type` 为 `line` 时的统计图表卡片截图。
 </p>
 
 <p class='img'>
-<img src='/images/dashboards/statistics_graph_bar.png' alt='Screenshot of the statistics graph card for energy entities'>
+<img src='/home-assistant/images/dashboards/statistics_graph_bar.png' alt='Screenshot of the statistics graph card for energy entities'>
 有一个计量实体且 `chart_type` 为 `bar` 时的统计图表卡片截图。
 </p>
 
 <p class='img'>
-<img src='/images/dashboards/statistics_graph_bar_stack.png' alt='Screenshot of the statistics graph card as a bar chart with stacked values'>
+<img src='/home-assistant/images/dashboards/statistics_graph_bar_stack.png' alt='Screenshot of the statistics graph card as a bar chart with stacked values'>
 使用 `chart_type` `bar-stack` 将数值堆叠显示的统计图表卡片截图。
 </p>
 
-对于 state_class 为 measurement、total 或 total_increasing 的传感器，统计数据每 5 分钟收集一次，同时也会每小时收集一次。5 分钟统计数据将按照[记录器配置](/integrations/recorder/#purge_keep_days)中设置的时长保留，而每小时统计数据将无限期保留。对于特定小时，它会保留传感器数值的 <abbr title="Minimum">`min`</abbr>（最小值）、<abbr title="Maximum">`max`</abbr>（最大值）和 <abbr title="Average">`mean`</abbr>（平均值），或者对于计量实体保留 <abbr title="Total">`sum`</abbr>（总和）。
+对于 state_class 为 measurement、total 或 total_increasing 的传感器，统计数据每 5 分钟收集一次，同时也会每小时收集一次。5 分钟统计数据将按照[记录器配置](/home-assistant/integrations/recorder/#purge_keep_days)中设置的时长保留，而每小时统计数据将无限期保留。对于特定小时，它会保留传感器数值的 <abbr title="Minimum">`min`</abbr>（最小值）、<abbr title="Maximum">`max`</abbr>（最大值）和 <abbr title="Average">`mean`</abbr>（平均值），或者对于计量实体保留 <abbr title="Total">`sum`</abbr>（总和）。
 
-如果您的传感器无法使用统计数据，请查看[此页面](/more-info/statistics/)。
+如果您的传感器无法使用统计数据，请查看[此页面](/home-assistant/more-info/statistics/)。
 
 此卡片的所有选项都可以通过用户界面进行配置。
 
@@ -121,7 +121,7 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串或名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串或名称配置对象。参见[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 color:
   required: false

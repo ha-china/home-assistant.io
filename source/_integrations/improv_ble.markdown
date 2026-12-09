@@ -4,25 +4,25 @@ ha_release: 2023.11
 ha_domain: improv_ble
 ---
 
-**Improv via BLE** {% term integration %} 集成通过蓝牙将您的 Wi-Fi 网络名称和密码发送到 Wi-Fi 设备，使该设备能够加入您的 Wi-Fi 网络。它适用于支持开放 [Improv via BLE](https://www.improv-wifi.com/ble/) 标准的 Wi-Fi 设备，例如许多搭载 ESP32 芯片并运行 [ESPHome](/integrations/esphome/) 的设备。设备加入您的 Wi-Fi 网络后，将通过 Wi-Fi 与 Home Assistant 通信。
+**Improv via BLE** {% term integration %} 集成通过蓝牙将您的 Wi-Fi 网络名称和密码发送到 Wi-Fi 设备，使该设备能够加入您的 Wi-Fi 网络。它适用于支持开放 [Improv via BLE](https://www.improv-wifi.com/ble/) 标准的 Wi-Fi 设备，例如许多搭载 ESP32 芯片并运行 [ESPHome](/home-assistant/integrations/esphome/) 的设备。设备加入您的 Wi-Fi 网络后，将通过 Wi-Fi 与 Home Assistant 通信。
 
 ## Improv via BLE 设备与其他蓝牙设备的区别
 
 Improv via BLE 设备和其他蓝牙设备都使用蓝牙，但方式不同：
 
-- Improv via BLE 设备是 Wi-Fi 设备。它们只使用一次蓝牙，用于接收您的 Wi-Fi 网络名称和密码。之后，它们通过 Wi-Fi 与 Home Assistant 通信，您需要使用它们各自的集成（例如 [ESPHome](/integrations/esphome/)）来添加它们。
-- 其他蓝牙设备（例如 BLE 温度计或植物传感器）则始终通过蓝牙发送数据。它们不会加入您的 Wi-Fi 网络，也不使用 Improv via BLE。您需要使用它们各自的集成（例如 [Xiaomi BLE](/integrations/xiaomi_ble/)）来添加它们。
+- Improv via BLE 设备是 Wi-Fi 设备。它们只使用一次蓝牙，用于接收您的 Wi-Fi 网络名称和密码。之后，它们通过 Wi-Fi 与 Home Assistant 通信，您需要使用它们各自的集成（例如 [ESPHome](/home-assistant/integrations/esphome/)）来添加它们。
+- 其他蓝牙设备（例如 BLE 温度计或植物传感器）则始终通过蓝牙发送数据。它们不会加入您的 Wi-Fi 网络，也不使用 Improv via BLE。您需要使用它们各自的集成（例如 [Xiaomi BLE](/home-assistant/integrations/xiaomi_ble/)）来添加它们。
 
 如果您的设备支持 Improv via BLE，在它尚未连接到 Wi-Fi 网络时，Home Assistant 会在**已发现**下将其显示为 **Improv via BLE**。
 
 ## 前提条件
 
-- 必须已设置并正常工作 [Bluetooth](/integrations/bluetooth) 集成，除非您使用伴侣（Companion）应用。
+- 必须已设置并正常工作 [Bluetooth](/home-assistant/integrations/bluetooth) 集成，除非您使用伴侣（Companion）应用。
 - 该 Wi-Fi 设备支持 Improv via BLE，且尚未连接到 Wi-Fi 网络。
 - 以下之一需在 Wi-Fi 设备的蓝牙范围内。它将您的 Wi-Fi 信息发送到设备：
   - Home Assistant 服务器的蓝牙适配器。
-  - 支持主动连接的[蓝牙代理](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
-    - Home Assistant 需要与 Wi-Fi 设备建立[连接](/connectivity/bluetooth/#connection)才能发送您的 Wi-Fi 信息。ESPHome 蓝牙代理支持此功能。在 ESP32 设备上，主动连接默认开启。Shelly 和 SMLIGHT 代理仅监听蓝牙设备，因此无法使用。
+  - 支持主动连接的[蓝牙代理](/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
+    - Home Assistant 需要与 Wi-Fi 设备建立[连接](/home-assistant/connectivity/bluetooth/#connection)才能发送您的 Wi-Fi 信息。ESPHome 蓝牙代理支持此功能。在 ESP32 设备上，主动连接默认开启。Shelly 和 SMLIGHT 代理仅监听蓝牙设备，因此无法使用。
   - 您安装了 [Home Assistant 伴侣应用](https://companion.home-assistant.io/)的手机，前提是该应用具有蓝牙访问权限。
     - 在应用中，前往 {% my integrations title="**Settings** > **Devices & services**" %}。手机发现的 Wi-Fi 设备会显示在**已发现**下，名称为 **Improv via BLE**。
     - 当您在应用中开始设置时，应用会自行发送 Wi-Fi 信息，即使 Home Assistant 也发现了该设备。
@@ -51,9 +51,9 @@ Password:
 
 - Improv via BLE 只将您的 Wi-Fi 信息发送到 Wi-Fi 设备。
   - 它不会将 Wi-Fi 设备添加到 Home Assistant，也不会出现在您的集成列表中。
-  - 您需要使用 Wi-Fi 设备自身的集成来添加它，例如 [ESPHome](/integrations/esphome/)。
+  - 您需要使用 Wi-Fi 设备自身的集成来添加它，例如 [ESPHome](/home-assistant/integrations/esphome/)。
 - Improv via BLE 仅适用于尚未连接到 Wi-Fi 网络的 Wi-Fi 设备。
-- 如果 Improv via BLE 使用蓝牙代理，该代理必须支持[主动连接](/connectivity/bluetooth/#connection)，例如 ESPHome 代理。Shelly 和 SMLIGHT 代理无法建立连接。
+- 如果 Improv via BLE 使用蓝牙代理，该代理必须支持[主动连接](/home-assistant/connectivity/bluetooth/#connection)，例如 ESPHome 代理。Shelly 和 SMLIGHT 代理无法建立连接。
 
 ## 故障排除
 
@@ -89,7 +89,7 @@ Wi-Fi 设备不再通过蓝牙接受 Wi-Fi 信息。通常这是因为它已连�
 
 #### 解决方法
 
-- 如果 Wi-Fi 设备已在您的 Wi-Fi 网络上，则无需使用 Improv via BLE。请使用设备自身的集成添加它，例如 [ESPHome](/integrations/esphome/)。
+- 如果 Wi-Fi 设备已在您的 Wi-Fi 网络上，则无需使用 Improv via BLE。请使用设备自身的集成添加它，例如 [ESPHome](/home-assistant/integrations/esphome/)。
 - 要将 Wi-Fi 设备连接到其他 Wi-Fi 网络，请先将其恢复出厂设置。具体步骤请参阅设备手册。然后重新进行设置。
 
 {% enddetails %}
@@ -134,4 +134,4 @@ Home Assistant 无法与 Wi-Fi 设备建立蓝牙连接。要发送您的 Wi-Fi 
 
 无需移除任何内容。Improv via BLE 不会在您的集成列表中保留条目，因为它只是将您的 Wi-Fi 信息发送到 Wi-Fi 设备。
 
-要移除通过 Improv via BLE 设置的 Wi-Fi 设备，请从其自身的集成中移除它，例如 [ESPHome](/integrations/esphome/)。
+要移除通过 Improv via BLE 设置的 Wi-Fi 设备，请从其自身的集成中移除它，例如 [ESPHome](/home-assistant/integrations/esphome/)。

@@ -7,7 +7,7 @@
      - **集成条目**
 3. 要确认，请选择**删除**。
    - Home Assistant 还会删除该条目的设备和实体。
-4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant)。
+4. 如果 Home Assistant 要求你重启，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
 5. 如果 Home Assistant 询问是否也删除应用凭据，请选择**移除**或**保留**。
    - 如果保留它们，当你再次添加该集成时，Home Assistant 会自动使用它们。
-   - 要稍后删除它们，请参阅[删除应用凭据](/integrations/application_credentials/#deleting-application-credentials)。
+   - 要稍后删除它们，请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

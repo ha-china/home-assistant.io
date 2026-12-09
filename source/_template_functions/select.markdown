@@ -17,7 +17,7 @@ related_functions:
 
 `select` 过滤器遍历一个列表，仅保留通过给定测试的条目。每个条目都会被单独测试，只有测试返回 true 的条目才会包含在结果中。
 
-这是在 Home Assistant 模板中处理值列表时最强大的过滤器之一。你可以用它来筛选数值（仅保留高于某个阈值的值）、筛选字符串（仅保留匹配某个模式的字符串），或应用任何内置测试。它作用于条目本身；若要按每个条目的属性进行筛选，请改用 [`selectattr`](/template-functions/selectattr/)。`select` 过滤器通常与 [`map`](/template-functions/map/) 结合使用，先提取值，再进行筛选。
+这是在 Home Assistant 模板中处理值列表时最强大的过滤器之一。你可以用它来筛选数值（仅保留高于某个阈值的值）、筛选字符串（仅保留匹配某个模式的字符串），或应用任何内置测试。它作用于条目本身；若要按每个条目的属性进行筛选，请改用 [`selectattr`](/home-assistant/template-functions/selectattr/)。`select` 过滤器通常与 [`map`](/home-assistant/template-functions/map/) 结合使用，先提取值，再进行筛选。
 
 {% include template_functions/usage.md %}
 
@@ -48,7 +48,7 @@ value:
   type: list
 args:
   description: >
-    以字符串形式表示的测试名称，后面可选跟测试的参数。如果未提供测试，则测试条目的真值性。常见测试包括 `equalto`、`greaterthan`、`lessthan`、[`string`](/template-functions/string/)、`number`、[`contains`](/template-functions/contains/)、[`is_state`](/template-functions/is_state/) 和 [`is_number`](/template-functions/is_number/)。
+    以字符串形式表示的测试名称，后面可选跟测试的参数。如果未提供测试，则测试条目的真值性。常见测试包括 `equalto`、`greaterthan`、`lessthan`、[`string`](/home-assistant/template-functions/string/)、`number`、[`contains`](/home-assistant/template-functions/contains/)、[`is_state`](/home-assistant/template-functions/is_state/) 和 [`is_number`](/home-assistant/template-functions/is_number/)。
   required: false
   type: string
 {% endfunction_parameters %}
@@ -105,9 +105,9 @@ output: "['light rain', 'heavy rain']"
 
 ## 注意事项
 
-- 返回的是一个可迭代对象（iterable），而不是列表。在与 [`length`](/template-functions/length/)、[`first`](/template-functions/first/) 一起使用或进行两次循环之前，请先添加 [`| list`](/template-functions/list/)。
+- 返回的是一个可迭代对象（iterable），而不是列表。在与 [`length`](/home-assistant/template-functions/length/)、[`first`](/home-assistant/template-functions/first/) 一起使用或进行两次循环之前，请先添加 [`| list`](/home-assistant/template-functions/list/)。
 - 未指定测试时，保留真值条目。零、空字符串和 `None` 会被丢弃，因为它们是假值（falsy）。
-- 若要按每个条目的属性进行筛选，请改用 [`selectattr`](/template-functions/selectattr/)。
+- 若要按每个条目的属性进行筛选，请改用 [`selectattr`](/home-assistant/template-functions/selectattr/)。
 
 {% include template_functions/try_it.md %}
 
@@ -149,7 +149,7 @@ output: "[21.5, 22.3]"
 
 ### 统计匹配条件的值
 
-将 `select` 与 [`list`](/template-functions/list/) 和 [`length`](/template-functions/length/) 结合使用，以统计匹配的条目数量。
+将 `select` 与 [`list`](/home-assistant/template-functions/list/) 和 [`length`](/home-assistant/template-functions/length/) 结合使用，以统计匹配的条目数量。
 
 {% example %}
 template: |

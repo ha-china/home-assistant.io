@@ -8,7 +8,7 @@ ha_domain: hardkernel
 
 您无需进行任何设置。当您在 ODROID 开发板上运行 {% term "Home Assistant Operating System" %} 时，Home Assistant 会自动检测该开发板并自行添加此集成。
 
-如果您想在 ODROID 上安装 Home Assistant，请参阅 [ODROID 安装指南](/installation/odroid/)。
+如果您想在 ODROID 上安装 Home Assistant，请参阅 [ODROID 安装指南](/home-assistant/installation/odroid/)。
 
 ## 支持的设备
 
@@ -21,7 +21,7 @@ ha_domain: hardkernel
 - ODROID-C2
 - ODROID-XU4
 
-[安装指南](/installation/odroid/)列出了 Home Assistant Operating System 目前支持的开发板。较旧的开发板即使不再受支持，也可能仍会被识别。
+[安装指南](/home-assistant/installation/odroid/)列出了 Home Assistant Operating System 目前支持的开发板。较旧的开发板即使不再受支持，也可能仍会被识别。
 
 ## 配置
 

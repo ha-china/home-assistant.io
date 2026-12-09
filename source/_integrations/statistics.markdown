@@ -5,11 +5,11 @@ ha_domain: statistics
 ---
 **Statistics** {% term integration %} 观察源传感器的状态，并提供其近期历史的聚合统计特征。此集成在自动化中非常有用，例如，在浴室的空气湿度在热水淋浴后回落时触发动作，或者当一天内冲泡的咖啡数量过高时触发动作。
 
-此集成不同于 Home Assistant 自动为许多传感器保留的[长期统计](/docs/configuration/long-term-statistics/)。
+此集成不同于 Home Assistant 自动为许多传感器保留的[长期统计](/home-assistant/docs/configuration/long-term-statistics/)。
 
 statistics 传感器可以使用数字传感器或 binary_sensor 作为其输入。配置必须包含时间段和/或应考虑的近期状态变化次数。详情请查看下方的配置部分。
 
-假设 [`recorder`](/integrations/recorder/) 集成正在运行，历史传感器数据会在启动时从数据库中读取，并在平台重启后立即可用。如果 [`recorder`](/integrations/recorder/) 集成*没有*运行，传感器可能需要一些时间才能开始报告数据，因为某些特征计算需要多个源传感器值。
+假设 [`recorder`](/home-assistant/integrations/recorder/) 集成正在运行，历史传感器数据会在启动时从数据库中读取，并在平台重启后立即可用。如果 [`recorder`](/home-assistant/integrations/recorder/) 集成*没有*运行，传感器可能需要一些时间才能开始报告数据，因为某些特征计算需要多个源传感器值。
 
 statistics 传感器有一个内部缓冲区，用于存储计算各种函数所需的值（例如，average step）。每当有新值加入缓冲区或有元素被移除时，传感器就会更新。这由源传感器的变化（其实际值可能变化也可能不变）或值过期（在指定了 max age 的情况下）触发。这意味着在值长时间不变的情况下，缓冲区中可能会保存一系列相同的值。
 
@@ -132,7 +132,7 @@ sensor:
 
 {% configuration %}
 entity_id:
-  description: 要观察并为其计算统计特征的源传感器。仅支持[传感器](/integrations/sensor/)和[二进制传感器](/integrations/binary_sensor/)。
+  description: 要观察并为其计算统计特征的源传感器。仅支持[传感器](/home-assistant/integrations/sensor/)和[二进制传感器](/home-assistant/integrations/binary_sensor/)。
   required: true
   type: string
 name:

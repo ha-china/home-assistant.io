@@ -33,7 +33,7 @@ device:
 
 ## 设置您的设备
 
-设置好 [w800rf32 集线器](/integrations/w800rf32/) 后，将二进制传感器添加到您的 {% term "`configuration.yaml`" %} 中：
+设置好 [w800rf32 集线器](/home-assistant/integrations/w800rf32/) 后，将二进制传感器添加到您的 {% term "`configuration.yaml`" %} 中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -57,7 +57,7 @@ devices:
       required: false
       type: string
     device_class:
-      description: 设置[设备的类别](/integrations/binary_sensor/#device-class)，从而改变前端显示的设备状态和图标。
+      description: 设置[设备的类别](/home-assistant/integrations/binary_sensor/#device-class)，从而改变前端显示的设备状态和图标。
       required: false
       type: device_class
     off_delay:

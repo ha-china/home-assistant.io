@@ -89,7 +89,7 @@ behavior:
   default: any
 for:
   description: >
-    媒体播放器必须在所选信号源上保持多久条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示等待 5 分钟。有关所有可接受格式的列表，请参阅 [YAML 中的时长格式](/docs/automation/durations/#duration-formats-in-yaml)。
+    媒体播放器必须在所选信号源上保持多久条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示等待 5 分钟。有关所有可接受格式的列表，请参阅 [YAML 中的时长格式](/home-assistant/docs/automation/durations/#duration-formats-in-yaml)。
   required: false
   type: [ string, integer, map]
   default: "00:00:00"
@@ -104,7 +104,7 @@ for:
 - 可用的信号源完全取决于设备。Home Assistant 仅显示目标媒体播放器报告的信号源。
 - 该条件检查媒体播放器报告的信号源。这包括那些报告当前信号源但无法从 Home Assistant 切换到其他信号源的媒体播放器。
 - 某些媒体播放器仅在其开机时才报告信号源列表。如果你在构建自动化时设备处于关闭状态，**信号源**下拉列表可能为空。请打开设备以选择信号源，或手动输入。
-- 处于关闭、`unavailable`、`unknown` 或未报告信号源的媒体播放器不参与检查。媒体播放器在关闭时不会报告信号源。使用**任意**时，它们不会使条件通过。使用**全部**时，它们不会使条件失败。如果所有目标媒体播放器都未报告信号源，**任意**将失败，**全部**将通过。若还要求数据媒体播放器处于开启状态，请将此条件与[媒体播放器已开启](/conditions/media_player.is_on/)结合使用。
+- 处于关闭、`unavailable`、`unknown` 或未报告信号源的媒体播放器不参与检查。媒体播放器在关闭时不会报告信号源。使用**任意**时，它们不会使条件通过。使用**全部**时，它们不会使条件失败。如果所有目标媒体播放器都未报告信号源，**任意**将失败，**全部**将通过。若还要求数据媒体播放器处于开启状态，请将此条件与[媒体播放器已开启](/home-assistant/conditions/media_player.is_on/)结合使用。
 
 {% include conditions/try_it.md %}
 

@@ -23,7 +23,7 @@ related_conditions:
    1. 选择读数必须**高于**、**低于**、**在范围内**还是**在范围外**阈值。
    2. 选择**数字**或**实体**：
       - **数字**：直接输入固定百分比，例如 `25` 表示 25%。对于**在范围内**或**在范围外**，请输入下限和上限。
-      - **实体**：使用传感器实体或[数字辅助元素](/integrations/input_number/)实体作为阈值。
+      - **实体**：使用传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体作为阈值。
         - 如果您没有数字辅助元素，可以通过选择**创建新的数字辅助元素**来创建一个。
 7. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**。
 8. 在**至少持续**下，设置读数必须满足阈值多长时间后条件才通过。
@@ -123,7 +123,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 读数必须满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 读数必须满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -135,7 +135,7 @@ for:
 
 ## 了解更多
 
-- 此条件适用于具有 **moisture** 设备类别的传感器，例如土壤湿度探头。对于干湿泄漏传感器，请改用[检测到湿度](/conditions/moisture.is_detected/)或[未检测到湿度](/conditions/moisture.is_not_detected/)。
+- 此条件适用于具有 **moisture** 设备类别的传感器，例如土壤湿度探头。对于干湿泄漏传感器，请改用[检测到湿度](/home-assistant/conditions/moisture.is_detected/)或[未检测到湿度](/home-assistant/conditions/moisture.is_not_detected/)。
 {% include conditions/unavailable_targets.md %}
 - 当您使用传感器作为动态阈值时，其值在条件运行时读取。阈值不会被持续跟踪；它会在每次自动化运行时重新评估。
 

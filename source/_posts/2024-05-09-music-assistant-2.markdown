@@ -10,10 +10,10 @@ author: Marcel van der Veldt
 comments: true
 og_image: /images/blog/2024-05-music-assistant/art.jpg
 ---
-<p><img src='/images/blog/2024-05-music-assistant/art.jpg' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2024-05-music-assistant/art.jpg' class='no-shadow' /></p>
 
 {% note title="Update" %}
-从 Home Assistant 2026.11 开始，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS。
+从 Home Assistant 2026.11 开始，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS。
 {% endnote %}
 
 今天，整整五年前，我，Marcel，开始开发 [Music Assistant](https://music-assistant.io/)。它最初只是一个用于同步播放列表、以便在流媒体服务商之间切换的快速脚本，后来却成长为一个独立的庞然大物。
@@ -30,7 +30,7 @@ Music Assistant 是我想称之为"音乐库管理器"的东西——它让你�
 
 **你的音乐，你的播放器。** 点击即播。本应如此简单。
 
-<p class="img"><img src='/images/blog/2024-05-music-assistant/how-it-works.jpg'/>从音源到 Music Assistant 再到音箱</p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-music-assistant/how-it-works.jpg'/>从音源到 Music Assistant 再到音箱</p>
 
 #### 随时随地连接并播放
 Music Assistant 允许你快速连接一些 <a href="https://music-assistant.io/music-providers/">最受欢迎的流媒体服务商</a>（如 Spotify 和 Tidal）以及你的本地媒体文件。导入你喜欢的曲目、艺人、专辑和播放列表，并全部显示正确的封面图。
@@ -56,7 +56,7 @@ Music Assistant 允许你快速连接一些 <a href="https://music-assistant.io/
 
 经过与出色的社区多年的开发和测试，我们终于可以说它已经可以日常使用了。
 
-<p class="img"><img src='/images/blog/2024-05-music-assistant/start-me-up.png'/></p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-music-assistant/start-me-up.png'/></p>
 
 尽管 Music Assistant 是一个 HA 附加组件，但它可以通过 [HACS](https://hacs.xyz/) 从头到尾完成安装。你只需安装该集成，它会自动为你安装并管理附加组件。该集成让你可以通过自动化和语音控制来控制你的设备。
 
@@ -81,7 +81,7 @@ _Music Assistant 以 <a href="https://www.home-assistant.io/addons">Home Assista
     
 当我们为音乐或设备付费时，不应该被任意的限制所束缚。我们正慢慢走向一个围墙花园更多、供应商锁定更严重的世界，是时候夺回控制权了。
 
-<p class="img"><img src='/images/blog/2024-05-music-assistant/fight-the-power.jpg'/><i>在 Google Home 上播放 Tidal</i></p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-music-assistant/fight-the-power.jpg'/><i>在 Google Home 上播放 Tidal</i></p>
 
 我花了很长时间和不少自己的钱去研究填补这些空白的现有方案。它们要么昂贵，要么封闭，要么缺乏家庭认可度——或者兼而有之。
 
@@ -90,7 +90,7 @@ _Music Assistant 以 <a href="https://www.home-assistant.io/addons">Home Assista
 
 Music Assistant 连接你喜爱的流媒体服务商和本地音乐文件，让你几乎可以在过去 20 年里的任何联网播放设备上播放它们。它基本上就是一个把音乐协议 A 转换为音箱/播放器协议 B 的翻译器。
 
-<p class="img"><img src='/images/blog/2024-05-music-assistant/freedom-of-choice.png'/></p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-music-assistant/freedom-of-choice.png'/></p>
 
 例如，我在客厅有一套传统功放加音箱的组合，可以播放高质量的音乐，我可以坐下来聆听每一个细节。我在非常嘈杂的厨房里有 Sonos 音箱，还有一些只支持 Airplay 的 DIY 音箱。我可以把音乐播放到所有这些音箱上，而不被任何单一生态系统束缚。
 
@@ -101,7 +101,7 @@ Music Assistant 连接你喜爱的流媒体服务商和本地音乐文件，让�
 
 在同一个界面中，我既可以把孩子的音乐串流到他们的音箱，也可以把我最喜爱的高解析度音乐串流到我的高保真设备上。这是一个一体化界面。再也不需要五个不同的应用来让家里多个地方开始播放，也不需要为了访问别人的播放列表而切换登录者。
 
-<p class="img"><img src='/images/blog/2024-05-music-assistant/come-together.png'/></p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-music-assistant/come-together.png'/></p>
 
 当你在 Music Assistant 中搜索时，它会搜索你所有的音乐库。每个流媒体服务，或你添加的本地文件，都可以选择用于播放。
 
@@ -110,7 +110,7 @@ Music Assistant 连接你喜爱的流媒体服务商和本地音乐文件，让�
 
 Music Assistant 一直与 Home Assistant 紧密相连（下文会详述）。我现在甚至为 [Nabu Casa](https://www.nabucasa.com/) 工作，部分原因就是我在 Music Assistant 上的工作（不过现在我是负责 Matter 的人）。
 
-<p class="img"><img src='/images/blog/2024-05-music-assistant/we-are-family.png'/></p>
+<p class="img"><img src='/home-assistant/images/blog/2024-05-music-assistant/we-are-family.png'/></p>
 
 由于这种紧密的联系，Home Assistant 与 Music Assistant 无缝衔接，解锁了多项高级功能。MA 的播放器会暴露给 HA，并可以通过你的仪表盘、自动化和脚本进行控制。这让 HA 用户能够控制他们的音乐播放器，并使用 MA 强大的音乐搜索功能。播放器可以提供 TTS（文字转语音）播报，并可以由连接到 Home Assistant 的语音助手控制。
 

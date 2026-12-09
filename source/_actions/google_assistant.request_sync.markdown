@@ -7,7 +7,7 @@ description: "让 Google 从 Home Assistant 重新同步您的设备。"
 
 使用此动作让 Google 再次从 Home Assistant 同步您的设备。同步后，Google Home 应用会显示您当前公开的设备，包括新增或移除的设备。这与说“Hey Google, sync my devices”的效果相同。
 
-此动作适用于手动 [Google Home](/integrations/google_assistant/) 设置。如果您使用 Home Assistant Link，则不需要它：当您更改公开的实体（entity）时，Home Assistant Link 会自动为您与 Google 同步设备。
+此动作适用于手动 [Google Home](/home-assistant/integrations/google_assistant/) 设置。如果您使用 Home Assistant Link，则不需要它：当您更改公开的实体（entity）时，Home Assistant Link 会自动为您与 Google 同步设备。
 
 {% include actions/ui_header.md %}
 
@@ -55,9 +55,9 @@ agent_user_id:
 
 ## 了解更多
 
-- 此动作需要在您的 Google Home YAML 配置中包含 `service_account`。否则同步将失败，并且 Home Assistant 会记录一条错误。请参阅 [Utilize device sync](/integrations/google_assistant/#utilize-device-sync)。
+- 此动作需要在您的 Google Home YAML 配置中包含 `service_account`。否则同步将失败，并且 Home Assistant 会记录一条错误。请参阅 [Utilize device sync](/home-assistant/integrations/google_assistant/#utilize-device-sync)。
 - 如果未提供 agent user ID 且动作不以用户身份运行，则不会同步任何内容，Home Assistant 会记录一条警告。
-- 如果同步失败并出现错误，请参阅 Google Home 页面上的 [Troubleshooting](/integrations/google_assistant/#troubleshooting)。
+- 如果同步失败并出现错误，请参阅 Google Home 页面上的 [Troubleshooting](/home-assistant/integrations/google_assistant/#troubleshooting)。
 
 {% include actions/try_it.md %}
 
@@ -65,7 +65,7 @@ agent_user_id:
 
 ### 自动化：Home Assistant 启动后与 Google 同步
 
-当您在 YAML 配置中添加或移除设备时，可以使用 [`google_assistant.reload`](/actions/google_assistant.reload/) 动作，它会立即让 Google 进行同步。此自动化涵盖重启的情况：它在 Home Assistant 启动后让 Google 同步，以便 Google Home 应用显示您的设备。
+当您在 YAML 配置中添加或移除设备时，可以使用 [`google_assistant.reload`](/home-assistant/actions/google_assistant.reload/) 动作，它会立即让 Google 进行同步。此自动化涵盖重启的情况：它在 Home Assistant 启动后让 Google 同步，以便 Google Home 应用显示您的设备。
 
 - **触发器**：Home Assistant
   - **Event**：Start

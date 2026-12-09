@@ -8,7 +8,7 @@ related_actions:
   - screenlogic.set_color_mode
 ---
 
-**Pentair ScreenLogic: 停止超级氯化**动作会结束 ScreenLogic 网关上正在进行的超级氯化循环。它是[启动超级氯化](/actions/screenlogic.start_super_chlorination/)的对应操作。
+**Pentair ScreenLogic: 停止超级氯化**动作会结束 ScreenLogic 网关上正在进行的超级氯化循环。它是[启动超级氯化](/home-assistant/actions/screenlogic.start_super_chlorination/)的对应操作。
 
 这对于提前结束冲击处理非常方便，例如在氯含量已经足够高时提前停止，或者在你计划游泳之前停止。
 

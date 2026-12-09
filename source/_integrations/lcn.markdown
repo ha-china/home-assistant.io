@@ -64,17 +64,17 @@ Request acknowledgement from modules:
 
 将该集成添加到 Home Assistant 后，您可以在 [LCN 集成页面](https://my.home-assistant.io/redirect/integration/?domain=lcn)上选择相应集成条目旁边的**配置**按钮来访问 `lcn` 配置面板。
 
-![集成配置](/images/integrations/lcn/lcn_integration_configuration.png)
+![集成配置](/home-assistant/images/integrations/lcn/lcn_integration_configuration.png)
 
 ## 配置面板
 
 在 LCN 配置面板中，您可以在 Home Assistant 内配置您的 LCN 模块、组和实体。
 
-![LCN 配置面板](/images/integrations/lcn/lcn_device_page.png)
+![LCN 配置面板](/home-assistant/images/integrations/lcn/lcn_device_page.png)
 
 ### 配置设备
 
-您可以直接从配置面板添加和删除模块和组。添加后，它们将作为设备出现在 Home Assistant 中，可用于在脚本或自动化中触发[特定动作](#actions)。有关示例，请参阅[自动化和脚本中的动作](/docs/automation/action/)。
+您可以直接从配置面板添加和删除模块和组。添加后，它们将作为设备出现在 Home Assistant 中，可用于在脚本或自动化中触发[特定动作](#actions)。有关示例，请参阅[自动化和脚本中的动作](/home-assistant/docs/automation/action/)。
 
 **模块 / 组**选项卡提供已配置的 LCN 模块和组的概览，显示它们的名称、ID 和段 ID。LCN 配置面板会尝试从 LCN 模块派生名称；如果模块没有名称或属于某个组，则会分配一个标准名称。
 
@@ -92,7 +92,7 @@ Request acknowledgement from modules:
 1. 要手动添加模块或组，请选择**创建模块/组**按钮。
 2. 选择您要添加模块还是组，并输入所需的 `segment id` 和模块/组 `id`。
 
-    ![创建模块/组对话框](/images/integrations/lcn/lcn_create_device.png)
+    ![创建模块/组对话框](/home-assistant/images/integrations/lcn/lcn_create_device.png)
 3. 要添加新设备，请选择**创建**。
 
 #### 删除设备
@@ -110,7 +110,7 @@ Request acknowledgement from modules:
   - **结果**：将打开**实体**选项卡，显示所选设备的实体。
   - 要应用自定义过滤器，请启用过滤选项。
 
-  ![创建模块/组对话框](/images/integrations/lcn/lcn_entities_page.png)
+  ![创建模块/组对话框](/home-assistant/images/integrations/lcn/lcn_entities_page.png)
 
 #### 添加实体
 
@@ -118,7 +118,7 @@ Request acknowledgement from modules:
 2. 从下拉菜单中，选择要为其创建实体的模块或组。
     - 如果应用了单个模块或组过滤器，它将被预先选中。
 
-      ![创建实体对话框](/images/integrations/lcn/lcn_create_entity.png)
+      ![创建实体对话框](/home-assistant/images/integrations/lcn/lcn_create_entity.png)
 3. 为实体选择域（平台）并输入名称。
     - 您稍后可以在 Home Assistant 实体设置中更改此名称。
 4. 根据所选的域，将显示其他选项。要将实体添加到列表和 Home Assistant，请输入所需信息并选择**创建**。
@@ -155,7 +155,7 @@ Request acknowledgement from modules:
 如果控制设置为可锁定，则可以打开/关闭调节器。
 
 {% tip %}
-如果您打算将调节工作交给 Home Assistant，您应该考虑将[通用恒温器](/integrations/generic_thermostat/)与 [LCN 传感器](#sensor)和 [LCN 开关](#switch)结合使用。
+如果您打算将调节工作交给 Home Assistant，您应该考虑将[通用恒温器](/home-assistant/integrations/generic_thermostat/)与 [LCN 传感器](#sensor)和 [LCN 开关](#switch)结合使用。
 {% endtip %}
 
 ### 卷帘
@@ -409,7 +409,7 @@ automation:
 有关属性的说明，请参阅相应的[事件](#events)。
 
 {% tip %}
-LCN 动作通过其 `device_id` 寻址到设备。在自动化和脚本中获取 LCN 模块 `device_id` 的一种简单方法是使用带有 [`device_id()` 函数](/template-functions/#device)的模板。这使您可以从在前端显示或在 LCN-PRO 软件中配置的模块名称中找到 `device_id`。
+LCN 动作通过其 `device_id` 寻址到设备。在自动化和脚本中获取 LCN 模块 `device_id` 的一种简单方法是使用带有 [`device_id()` 函数](/home-assistant/template-functions/#device)的模板。这使您可以从在前端显示或在 LCN-PRO 软件中配置的模块名称中找到 `device_id`。
 
 ```yaml
 action: lcn.pck

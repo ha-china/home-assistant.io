@@ -9,19 +9,19 @@ related_conditions:
   - zone.occupancy_is_detected
 ---
 
-**Zone** 条件用于检查人员、设备跟踪器或其他具有位置信息的 {% term entity %}（实体）是否位于某个[地理位置区域](/integrations/zone/)中。你可以在一个条件中检查多个实体和多个地理位置区域。例如，该条件可以检查 Sam 是在工作还是在健身房。
+**Zone** 条件用于检查人员、设备跟踪器或其他具有位置信息的 {% term entity %}（实体）是否位于某个[地理位置区域](/home-assistant/integrations/zone/)中。你可以在一个条件中检查多个实体和多个地理位置区域。例如，该条件可以检查 Sam 是在工作还是在健身房。
 
-这是一个较旧的条件。当你选择**添加条件**时，它已不再出现在列表中，但使用它的自动化仍会继续工作。对于新的自动化，请使用 **Zone** 组中的条件，例如[是否在地理位置区域中](/conditions/zone.in_zone/)。本页面帮助你阅读和修改已经在使用 **Zone** 条件的自动化。
+这是一个较旧的条件。当你选择**添加条件**时，它已不再出现在列表中，但使用它的自动化仍会继续工作。对于新的自动化，请使用 **Zone** 组中的条件，例如[是否在地理位置区域中](/home-assistant/conditions/zone.in_zone/)。本页面帮助你阅读和修改已经在使用 **Zone** 条件的自动化。
 
 ## 为新自动化选择地理位置区域条件
 
 对于新的自动化，请改用以下条件：
 
-- 人员或设备跟踪器是否在某个地理位置区域中：[是否在地理位置区域中](/conditions/zone.in_zone/)
+- 人员或设备跟踪器是否在某个地理位置区域中：[是否在地理位置区域中](/home-assistant/conditions/zone.in_zone/)
   - 配合**至少持续**，它还可以检查他们在那里待了多久。
-- 人员或设备跟踪器是否不在某个地理位置区域中：[是否不在地理位置区域中](/conditions/zone.not_in_zone/)
-- 某个人或设备跟踪器是否在多个地理位置区域之一中：使用一个 **Or** 块，为每个地理位置区域添加一个[是否在地理位置区域中](/conditions/zone.in_zone/)条件
-- 是否有人在某个地理位置区域中：[检测到地理位置区域有人占用](/conditions/zone.occupancy_is_detected/)
+- 人员或设备跟踪器是否不在某个地理位置区域中：[是否不在地理位置区域中](/home-assistant/conditions/zone.not_in_zone/)
+- 某个人或设备跟踪器是否在多个地理位置区域之一中：使用一个 **Or** 块，为每个地理位置区域添加一个[是否在地理位置区域中](/home-assistant/conditions/zone.in_zone/)条件
+- 是否有人在某个地理位置区域中：[检测到地理位置区域有人占用](/home-assistant/conditions/zone.occupancy_is_detected/)
 - 非人员或设备跟踪器的实体是否在某个地理位置区域中：没有更新的条件可以检查这一点。请继续在 YAML 中使用 **Zone** 条件。
 
 ## 在 UI 中编辑此条件
@@ -109,7 +109,7 @@ condition: |
 - **动作**：打开灯
   - **目标**：走廊灯（`light.hallway`）
 
-在新的自动化中，请改用[是否在地理位置区域中](/conditions/zone.in_zone/)。
+在新的自动化中，请改用[是否在地理位置区域中](/home-assistant/conditions/zone.in_zone/)。
 
 {% details "Sam 在家时走廊灯的 YAML 示例" %}
 
@@ -136,7 +136,7 @@ automation: |
 
 在 17:00，此自动化会向 Sam 发送购买食品杂货的提醒，但仅当 Sam 在工作或在健身房时才会执行。此条件检查两个地理位置区域，因此需要用 YAML 编写。
 
-在新的自动化中，请改用一个 **Or** 块，为每个地理位置区域添加一个[是否在地理位置区域中](/conditions/zone.in_zone/)条件。
+在新的自动化中，请改用一个 **Or** 块，为每个地理位置区域添加一个[是否在地理位置区域中](/home-assistant/conditions/zone.in_zone/)条件。
 
 {% details "食品杂货提醒的 YAML 示例" %}
 

@@ -69,7 +69,7 @@ trigger: |
 
 - 阈值类型决定了方向。选择**高于**时，当比率升至阈值以上时触发器触发。选择**低于**时，当比率降至阈值以下时触发。
 - VOC 比率不同于绝对 VOC 浓度。请查阅传感器文档，了解它使用的量程或基线。
-- 如果你想对比率的每一次变化都做出反应，可以将此触发器与[挥发性有机化合物比率变化](/triggers/air_quality.voc_ratio_changed/)配合使用。
+- 如果你想对比率的每一次变化都做出反应，可以将此触发器与[挥发性有机化合物比率变化](/home-assistant/triggers/air_quality.voc_ratio_changed/)配合使用。
 
 {% include triggers/try_it.md %}
 

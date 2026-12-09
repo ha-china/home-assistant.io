@@ -56,10 +56,10 @@ phase:
 
 ## 了解更多
 
-- 此条件不使用目标。它检查的是月相，而月相在地球上任何地方都相同，因此不依赖于你的[家庭位置](/docs/configuration/basic/)。
+- 此条件不使用目标。它检查的是月相，而月相在地球上任何地方都相同，因此不依赖于你的[家庭位置](/home-assistant/docs/configuration/basic/)。
 - 这是一个时间点检查。它反映的是自动化运行那一刻的月相。
 - 月相基于日期计算，因此每天最多变化一次。
-- 如果要测试月亮的盈亏趋势而不是单一月相，请使用[月亮渐盈](/conditions/moon.is_waxing/)或[月亮渐亏](/conditions/moon.is_waning/)。
+- 如果要测试月亮的盈亏趋势而不是单一月相，请使用[月亮渐盈](/home-assistant/conditions/moon.is_waxing/)或[月亮渐亏](/home-assistant/conditions/moon.is_waning/)。
 
 {% include conditions/try_it.md %}
 

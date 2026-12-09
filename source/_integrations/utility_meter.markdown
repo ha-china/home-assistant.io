@@ -208,7 +208,7 @@ utility_meter:
 
 ## Advanced configuration for DSMR users
 
-当使用 [DSMR 集成](/integrations/dsmr)从公用事业表获取数据时，每个费率（高峰和低谷）都有一个单独的传感器。此外，燃气消耗也有一个单独的传感器。表计会自动在费率之间切换，因此在这种情况下不需要自动化。但是，您确实需要设置更多 `utility_meter`{% term integration %}的实例。
+当使用 [DSMR 集成](/home-assistant/integrations/dsmr)从公用事业表获取数据时，每个费率（高峰和低谷）都有一个单独的传感器。此外，燃气消耗也有一个单独的传感器。表计会自动在费率之间切换，因此在这种情况下不需要自动化。但是，您确实需要设置更多 `utility_meter`{% term integration %}的实例。
 
 如果您想为每个费率创建每日和每月传感器，则必须跟踪单独的传感器：
 
@@ -247,7 +247,7 @@ utility_meter:
 ```
 
 此外，您可以添加模板传感器来计算每日和每月的总用量。重要提示，在这些示例中，
-我们使用 `is_number()` [函数](/docs/templating/patterns/)来验证从传感器返回的值是否为数值。如果结果为 false，则返回 `None`。
+我们使用 `is_number()` [函数](/home-assistant/docs/templating/patterns/)来验证从传感器返回的值是否为数值。如果结果为 false，则返回 `None`。
 
 ```yaml
 template:
@@ -274,5 +274,5 @@ template:
 ```
 
 {% caution %}
-不要将上面类似 `Daily Energy Total` 的传感器添加到能源仪表盘中。由于两个底层的公用事业表传感器可能不会在完全相同的时刻重置，将它们相加可能会在您的长期统计中短暂记录一个错误值，需要手动修正。请改为将每个公用事业表传感器分别添加到仪表盘中。详情请参见[能源仪表盘常见问题](/docs/energy/faq/#why-is-my-energy-dashboard-showing-inflated-totals)。
+不要将上面类似 `Daily Energy Total` 的传感器添加到能源仪表盘中。由于两个底层的公用事业表传感器可能不会在完全相同的时刻重置，将它们相加可能会在您的长期统计中短暂记录一个错误值，需要手动修正。请改为将每个公用事业表传感器分别添加到仪表盘中。详情请参见[能源仪表盘常见问题](/home-assistant/docs/energy/faq/#why-is-my-energy-dashboard-showing-inflated-totals)。
 {% endcaution %}

@@ -61,7 +61,7 @@ PTDevices 集成提供以下实体（entity）。
 
 {% note %}
 
-某些传感器[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它们提供的信息仅对特定使用场景有用。您可以在 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}> 您想要启用的传感器实体 > **Advanced settings** > **Enabled** 中手动启用它们。
+某些传感器[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它们提供的信息仅对特定使用场景有用。您可以在 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}> 您想要启用的传感器实体 > **Advanced settings** > **Enabled** 中手动启用它们。
 
 {% endnote %}
 

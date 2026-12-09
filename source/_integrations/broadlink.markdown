@@ -55,7 +55,7 @@ related:
 
 `infrared` {% term entities %} 允许其他集成通过您的 Broadlink 万能遥控器发送红外命令。当您配置具有红外功能的设备（`RM mini`、`RM mini 3`、`RM pro`、`RM pro+`、`RM plus`、`RM4 mini`、`RM4 pro`、`RM4C mini`、`RM4C pro`、`RM4 TV mate` 和 `RM5 plus`）时，它们会自动创建。
 
-`infrared` 实体是 `remote` 实体的补充。两者都会为具备红外功能的设备创建。更多信息请参阅[红外集成](/integrations/infrared/)。
+`infrared` 实体是 `remote` 实体的补充。两者都会为具备红外功能的设备创建。更多信息请参阅[红外集成](/home-assistant/integrations/infrared/)。
 下文描述的现有 `remote.learn_command` 和 `remote.send_command` 动作不受影响，仍可用于处理已学习的红外码。
 
 ## 数字
@@ -78,7 +78,7 @@ related:
 
 `RM4 pro` 的频率范围是在一台 `RM4 pro` 上测得的。它们是设备可以调谐到的频率，而不是在任何地方都允许使用的频率。您可以在哪些频率上发射取决于您所在地区的规定，遵守这些规定由您自行负责。
 
-此实体旨在供控制射频设备的设备专用集成使用，例如抽油烟机、车库门或智能窗帘。当您设置此类集成时，可以选择您的 Broadlink 射频实体作为发射器。更多信息请参阅[射频](/integrations/radio_frequency/)集成。
+此实体旨在供控制射频设备的设备专用集成使用，例如抽油烟机、车库门或智能窗帘。当您设置此类集成时，可以选择您的 Broadlink 射频实体作为发射器。更多信息请参阅[射频](/home-assistant/integrations/radio_frequency/)集成。
 
 下文描述的现有 `remote.learn_command` 和 `remote.send_command` 动作不受影响，仍可用于处理已学习的射频码。
 

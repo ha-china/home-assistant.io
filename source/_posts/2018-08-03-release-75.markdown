@@ -10,14 +10,14 @@ categories:
 - Core
 og_image: /images/blog/2018-08-0.75/components.png
 ---
-<a href='/integrations/#version/0.75'><img src='/images/blog/2018-08-0.75/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.75'><img src='/home-assistant/images/blog/2018-08-0.75/components.png' style='border: 0;box-shadow: none;'></a>
 
 转眼间，八月已经到来。时间飞逝。世界各地的人们都在为这个版本忙碌着。这个版本又带来了大量酷炫的新功能。
 
 首先，让我们谈谈实体 ID。实体 ID 是我们在自动化和脚本中标识实体的方式。它们以域名开头，以对象 ID 结尾，例如：`light.kitchen`。或者，如果不走运的话，会是 `light.node_2_2_abc`。在这个版本中，现在可以通过 UI 管理实体的实体 ID 了！就像更改名称一样，这要求集成能够为每个实体提供唯一 ID。
 
 <p class='img'>
-<img src='/images/blog/2018-08-0.75/change-entity.png' alt='Screenshot of the user interface to change entity identifiers.'>
+<img src='/home-assistant/images/blog/2018-08-0.75/change-entity.png' alt='Screenshot of the user interface to change entity identifiers.'>
 用于更改实体 ID 的新用户界面截图。
 </p>
 

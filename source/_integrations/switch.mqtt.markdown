@@ -46,7 +46,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
@@ -55,7 +55,7 @@ availability_mode:
   type: string
   default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，该模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
@@ -63,7 +63,7 @@ availability_topic:
   required: false
   type: string
 command_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于生成发送到 `command_topic` 的负载。开关命令模板接受 `value` 参数。`value` 参数将包含 `payload_on` 或 `payload_off` 的配置值。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于生成发送到 `command_topic` 的负载。开关命令模板接受 `value` 参数。`value` 参数将包含 `payload_on` 或 `payload_off` 的配置值。
   required: false
   type: template
 command_topic:
@@ -76,11 +76,11 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 device_class:
-  description: 开关的[类型/类别](/integrations/switch/#device-class)，用于设置前端的图标。`device_class` 可以为 `null`。
+  description: 开关的[类型/类别](/home-assistant/integrations/switch/#device-class)，用于设置前端的图标。`device_class` 可以为 `null`。
   required: false
   type: device_class
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。被禁用的实体没有状态，并且在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。被禁用的实体没有状态，并且在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
   required: false
   type: boolean
   default: true
@@ -102,15 +102,15 @@ group:
   required: false
   type: list
 icon:
-  description: "实体的[图标](/integrations/homeassistant/#icon)。"
+  description: "实体的[图标](/home-assistant/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收到的消息中提取 JSON 字典。使用示例可参见 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收到的消息中提取 JSON 字典。使用示例可参见 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration)文档。"
   required: false
   type: template
 json_attributes_topic:
-  description: 订阅用于接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。使用示例可参见 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档。
+  description: 订阅用于接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。使用示例可参见 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档。
   required: false
   type: string
 message_expiry_interval:
@@ -165,7 +165,7 @@ payload_on:
   type: string
   default: "ON"
 platform:
-  description: 必须为 `switch`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  description: 必须为 `switch`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
@@ -197,7 +197,7 @@ unique_id:
   required: false
   type: string
 value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `state_topic` 中提取设备的状态。为了确定开关的状态，该模板的结果将与 `state_on` 和 `state_off` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `state_topic` 中提取设备的状态。为了确定开关的状态，该模板的结果将与 `state_on` 和 `state_off` 进行比较。"
   required: false
   type: template
 visible_by_default:

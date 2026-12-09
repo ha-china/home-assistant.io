@@ -12,14 +12,14 @@ categories:
   - Core
 og_image: /images/blog/2023-10/social.png
 ---
-<a href='/integrations/#version/2023.10'><img src='/images/blog/2023-10/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.10'><img src='/home-assistant/images/blog/2023-10/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2023.10！🎉
 
 十月！🎃 这意味着我们刚刚庆祝了生日；我们现在已经 10 岁了！🎂 如果你错过了我们
-[生日 YouTube 直播](https://www.youtube.com/watch?v=EmLV6lJLzSU)上的所有精彩公告，我们已在[Home Assistant 十周年博客文章](/blog/2023/09/17/10-years-home-assistant/)中做了总结。
+[生日 YouTube 直播](https://www.youtube.com/watch?v=EmLV6lJLzSU)上的所有精彩公告，我们已在[Home Assistant 十周年博客文章](/home-assistant/blog/2023/09/17/10-years-home-assistant/)中做了总结。
 
-更令人兴奋的消息是，今年是 [Home Assistant 的语音之年](/blog/2022/12/20/year-of-voice/)：这项工作的第四章已经宣布，将于 2023 年 10 月 12 日 12:00 PDT / 21:00 CEST 在 [YouTube 上直播](https://www.youtube.com/watch?v=YzgYYkOrnhQ)！请务必收看！我看过一些早期演示……我只想说：太震撼了！🤯
+更令人兴奋的消息是，今年是 [Home Assistant 的语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)：这项工作的第四章已经宣布，将于 2023 年 10 月 12 日 12:00 PDT / 21:00 CEST 在 [YouTube 上直播](https://www.youtube.com/watch?v=YzgYYkOrnhQ)！请务必收看！我看过一些早期演示……我只想说：太震撼了！🤯
 
 至于本次发布，由于上述种种原因，功能方面比平时略少一些。我保证第四章会让这一切都值得。不过，它仍然包含大量更新、错误修复，以及几个漂亮的磁贴卡片新功能！🤩
 
@@ -56,11 +56,11 @@ Home Assistant Core 2023.10！🎉
 
 如果你还没注意到，我们更新了 Home Assistant 的 Logo！🤩
 
-<img class='no-shadow' src='/images/blog/2023-09-ha10/home-assistant-logo-new.png' alt='The new Home Assistant logo on a gray background.'>
+<img class='no-shadow' src='/home-assistant/images/blog/2023-09-ha10/home-assistant-logo-new.png' alt='The new Home Assistant logo on a gray background.'>
 
-这是为[Home Assistant 十周年](/blog/2023/09/17/10-years-home-assistant/)而做的，你可以[在这篇博客文章中了解这次迭代的全部内容](/blog/2023/09/17/a-refreshed-logo-for-home-assistant/)。在接下来的几周里，你会在更多地方看到这个新 Logo，而且它已经包含在本次发布中了！
+这是为[Home Assistant 十周年](/home-assistant/blog/2023/09/17/10-years-home-assistant/)而做的，你可以[在这篇博客文章中了解这次迭代的全部内容](/home-assistant/blog/2023/09/17/a-refreshed-logo-for-home-assistant/)。在接下来的几周里，你会在更多地方看到这个新 Logo，而且它已经包含在本次发布中了！
 
-<img class='no-shadow' src='/images/blog/2023-10/home-assistant-about.png' alt='Screenshot showing the new logo showing on the about page in the Home Assistant interface.'>
+<img class='no-shadow' src='/home-assistant/images/blog/2023-10/home-assistant-about.png' alt='Screenshot showing the new logo showing on the about page in the Home Assistant interface.'>
 
 ## 全新的 My Home Assistant 按钮
 
@@ -87,11 +87,11 @@ Home Assistant Core 2023.10！🎉
 
 ## 面向空调实体的磁贴卡片新功能
 
-在上一个版本中，我们为磁贴卡片添加了[许多新功能](/blog/2023/09/06/release-20239/#lots-of-new-tile-features)，包括专门用于控制空调设备的功能。本次发布，我们添加了更多！
+在上一个版本中，我们为磁贴卡片添加了[许多新功能](/home-assistant/blog/2023/09/06/release-20239/#lots-of-new-tile-features)，包括专门用于控制空调设备的功能。本次发布，我们添加了更多！
 
 [@Weissnix4711] 贡献了一个功能，允许你将空调设备的预设按钮添加到磁贴卡片中。接着，[@piitaya] 更进一步：你现在可以选择要显示哪些预设，以及是否希望以下拉列表而非一系列按钮的形式显示。
 
-<img class='no-shadow' src='/images/blog/2023-10/tile-card-climate-presets.png' alt='Screenshot showing the new preset feature of the tile cards in both button and dropdown variants.'>
+<img class='no-shadow' src='/home-assistant/images/blog/2023-10/tile-card-climate-presets.png' alt='Screenshot showing the new preset feature of the tile cards in both button and dropdown variants.'>
 
 上面的截图显示的是同一个磁贴卡片，一个是按钮形式，一个是下拉列表形式。
 
@@ -104,7 +104,7 @@ Home Assistant Core 2023.10！🎉
 
 磁贴卡片还有更多好东西。[@piitaya] 还将上面的下拉列表添加为 select 实体的功能，让你可以从选项列表中选择一个选项。
 
-<img class='no-shadow' src='/images/blog/2023-10/tile-card-select.png' alt='Screenshot showing the select feature for the tile card in the Home Assistant interface.'>
+<img class='no-shadow' src='/home-assistant/images/blog/2023-10/tile-card-select.png' alt='Screenshot showing the select feature for the tile card in the Home Assistant interface.'>
 
 此功能可用于任何 select 实体，也可用于你的自定义下拉辅助元素！（也称为 `input_select` 实体）。
 
@@ -114,21 +114,21 @@ Home Assistant Core 2023.10！🎉
 
 如果你一直在使用这些与 Home Assistant 存在问题的密码管理器之一，那么你会很高兴地知道本次发布修复了这个问题！例如，1Password 现在可以正常工作了！
 
-<img class='no-shadow' src='/images/blog/2023-10/home-assistant-works-with-1password.png' alt='Screenshot from the Home Assistant login screen, that show the use of 1Password'>
+<img class='no-shadow' src='/home-assistant/images/blog/2023-10/home-assistant-works-with-1password.png' alt='Screenshot from the Home Assistant login screen, that show the use of 1Password'>
 
 ## 地图实体标记选项
 
-[地图卡片](/dashboards/map/)为显示在地图上的实体标记添加了新选项（感谢 [@karwosts]！）。
+[地图卡片](/home-assistant/dashboards/map/)为显示在地图上的实体标记添加了新选项（感谢 [@karwosts]！）。
 
 你现在可以选择是在地图上渲染实体名称还是实体状态，也可以完全覆盖名称。例如，对于提供油价的实体，你可以显示状态值而不是名称，这样你就能看到哪里油价最便宜。
 
 <center>
-<img class='no-shadow' src='/images/blog/2023-10/map-features-prices.png' alt='Screenshot of a map card showing gas prices on the map.'>
+<img class='no-shadow' src='/home-assistant/images/blog/2023-10/map-features-prices.png' alt='Screenshot of a map card showing gas prices on the map.'>
 </center><br />
 
 在地图居中时，会考虑地图上的所有实体。不过，你也可以排除某些实体（例如，已知的异常点），使其在居中时不被考虑。
 
-此功能目前仅在地图卡片的 YAML 配置中可用。更多信息请参阅我们的[地图卡片文档](/dashboards/map/#label_mode)。
+此功能目前仅在地图卡片的 YAML 配置中可用。更多信息请参阅我们的[地图卡片文档](/home-assistant/dashboards/map/#label_mode)。
 
 [@karwosts]: https://github.com/karwosts
 
@@ -140,11 +140,11 @@ Home Assistant Core 2023.10！🎉
 - [HomeKit Bridge] 集成现在支持媒体接收器了！感谢 [@bdraco]！
 - [@Lash-L] 持续扩展 [Roborock] 集成。本次发布添加了水量和上次清洁传感器。太棒了！
 - [Withings] 在本次发布中得到了大量关爱，感谢 [@joostlek]！现在设置更容易了，而且现在还可以通过 [Home Assistant Link]（前身为 Home Assistant Cloud）的 webhook 进行推送更新！
-- [@allenporter] 为 [Rain Bird](/integrations/rainbird) 集成添加了日历支持，让你可以在 Home Assistant 中查看灌溉计划！不错！
+- [@allenporter] 为 [Rain Bird](/home-assistant/integrations/rainbird) 集成添加了日历支持，让你可以在 Home Assistant 中查看灌溉计划！不错！
 - [System Bridge] 集成现在支持通知了！感谢 [@timmo001]！
 - [@alexyao2015] 为 [Life360] 添加了一个按钮，用于触发轮询以更新位置信息。酷！
 - [图片实体卡片]现在有一个适应模式选项，用于控制图片如何适应卡片。这让你可以决定图片是被裁剪、适应还是拉伸到显示的卡片中。感谢 [@karwosts]！
-- 现在收集 [Z-Wave] 日志进行故障排查比以往任何时候都容易。只需[启用调试日志](/integrations/zwave_js#how-do-i-access-the-z-wave-logs)！
+- 现在收集 [Z-Wave] 日志进行故障排查比以往任何时候都容易。只需[启用调试日志](/home-assistant/integrations/zwave_js#how-do-i-access-the-z-wave-logs)！
 
 [@alexyao2015]: https://github.com/alexyao2015
 [@allenporter]: https://github.com/allenporter
@@ -546,19 +546,19 @@ Mazda 集成已从 Home Assistant 中移除。Home Assistant 用于连接其服�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home 简报](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
+你更喜欢电子邮件？[注册我们的 Building the Open Home 简报](/home-assistant/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
 
 ## 向后不兼容的变更
 
 {% details "HomeKit Bridge" %}
 
-HomeKit 集成现在支持媒体播放器接收器。HomeKit 期望接收器以配件模式配对。以桥接模式配对的现有接收器应以[配件模式](/integrations/homekit/#accessory-mode)重新添加。
+HomeKit 集成现在支持媒体播放器接收器。HomeKit 期望接收器以配件模式配对。以桥接模式配对的现有接收器应以[配件模式](/home-assistant/integrations/homekit/#accessory-mode)重新添加。
 
-([@bdraco] - [#100717]) ([文档](/integrations/homekit))
+([@bdraco] - [#100717]) ([文档](/home-assistant/integrations/homekit))
 
 [@bdraco]: https://github.com/bdraco
 [#100717]: https://github.com/home-assistant/core/pull/100717
@@ -569,7 +569,7 @@ HomeKit 集成现在支持媒体播放器接收器。HomeKit 期望接收器以�
 
 `close_comm_on_error` 配置不再是可选的，套接字在出错时将始终关闭。因此，`close_comm_on_error` 现已被弃用，并将在 Home Assistant 2024.3 中移除。
 
-([@janiversen] - [#99946]) ([文档](/integrations/modbus))
+([@janiversen] - [#99946]) ([文档](/home-assistant/integrations/modbus))
 
 [@janiversen]: https://github.com/janiversen
 [#99946]: https://github.com/home-assistant/core/pull/99946
@@ -582,7 +582,7 @@ HomeKit 集成现在支持媒体播放器接收器。HomeKit 期望接收器以�
 
 设置为乐观模式的 MQTT 锁仍将以 `unlocked` 状态初始化。您应检查您的自动化是否受到影响。
 
-([@jbouwh] - [#100943]) ([文档](/integrations/mqtt))
+([@jbouwh] - [#100943]) ([文档](/home-assistant/integrations/mqtt))
 
 [@jbouwh]: https://github.com/jbouwh
 [#100943]: https://github.com/home-assistant/core/pull/100943
@@ -593,9 +593,9 @@ HomeKit 集成现在支持媒体播放器接收器。HomeKit 期望接收器以�
 
 通过选项界面在 NZBGet 中设置自定义扫描间隔的选项已被移除。更新间隔现在为每 5 秒一次。
 
-如果您想恢复自定义扫描间隔的行为，请参阅[`homeassistant.update_entity` 服务](/common-tasks/general/#defining-a-custom-polling-interval)。
+如果您想恢复自定义扫描间隔的行为，请参阅[`homeassistant.update_entity` 服务](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。
 
-([@joostlek] - [#98869]) ([文档](/integrations/nzbget))
+([@joostlek] - [#98869]) ([文档](/home-assistant/integrations/nzbget))
 
 [@joostlek]: https://github.com/joostlek
 [#98869]: https://github.com/home-assistant/core/pull/98869
@@ -606,7 +606,7 @@ HomeKit 集成现在支持媒体播放器接收器。HomeKit 期望接收器以�
 
 OpenTherm 网关的一些较旧的二进制传感器和传感器自 2021 年 1 月起已被弃用。它们现已被移除。请使用此后创建的新二进制传感器和传感器。
 
-([@joostlek] - [#99712]) ([文档](/integrations/opentherm_gw))
+([@joostlek] - [#99712]) ([文档](/home-assistant/integrations/opentherm_gw))
 
 [@joostlek]: https://github.com/joostlek
 [#99712]: https://github.com/home-assistant/core/pull/99712
@@ -619,7 +619,7 @@ OpenTherm 网关的一些较旧的二进制传感器和传感器自 2021 年 1 �
 
 如果未配置所需的设备，则会移除诸如"Saturation Index"之类的无效实体。
 
-([@dieselrabbit] - [#92475]) ([文档](/integrations/screenlogic))
+([@dieselrabbit] - [#92475]) ([文档](/home-assistant/integrations/screenlogic))
 
 [@dieselrabbit]: https://github.com/dieselrabbit
 [#92475]: https://github.com/home-assistant/core/pull/92475
@@ -630,7 +630,7 @@ OpenTherm 网关的一些较旧的二进制传感器和传感器自 2021 年 1 �
 
 使用 `hassio.full_backup` 和 `hassio.partial_backup` 服务创建的备份的默认名称不再是备份启动时的 UTC 日期和时间。而是使用本地日期和时间作为名称。
 
-([@jpbede] - [#100959]) ([文档](/integrations/hassio))
+([@jpbede] - [#100959]) ([文档](/home-assistant/integrations/hassio))
 
 [@jpbede]: https://github.com/jpbede
 [#100959]: https://github.com/home-assistant/core/pull/100959
@@ -641,7 +641,7 @@ OpenTherm 网关的一些较旧的二进制传感器和传感器自 2021 年 1 �
 
 您在 [Twitch Developer Portal](https://dev.twitch.tv/console/apps/) 中为使用此集成而创建的任何现有应用，都必须更新以支持 Home Assistant 的界面身份验证流程。请更新应用的配置，在其"OAuth Redirect URLs"列表中包含 `https://my.home-assistant.io/redirect/oauth`
 
-([@joostlek] - [issue#101414]) ([文档](/integrations/twitch))
+([@joostlek] - [issue#101414]) ([文档](/home-assistant/integrations/twitch))
 
 [@joostlek]: https://github.com/joostlek
 [issue#101414]: https://github.com/home-assistant/core/issues/101414
@@ -659,7 +659,7 @@ OpenTherm 网关的一些较旧的二进制传感器和传感器自 2021 年 1 �
   - 如果您使用 Z-Wave JS UI Docker 容器，您至少需要版本 `9.0.0`。
   - 如果您运行自己的 Docker 容器或其他安装方式，您需要将您的 zwave-js-server 实例更新到至少 `1.32.0`。
 
-([@raman325] - [#100833]) ([文档](/integrations/zwave_js))
+([@raman325] - [#100833]) ([文档](/home-assistant/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#100833]: https://github.com/home-assistant/core/pull/100833
@@ -675,4 +675,4 @@ OpenTherm 网关的一些较旧的二进制传感器和传感器自 2021 年 1 �
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-当然，此版本中还有更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.10 的完整变更日志](/changelogs/core-2023.10)
+当然，此版本中还有更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.10 的完整变更日志](/home-assistant/changelogs/core-2023.10)

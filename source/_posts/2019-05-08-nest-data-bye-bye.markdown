@@ -16,17 +16,17 @@ og_image: /images/blog/2019-05-nest-data-bye-bye/notice.png
 
 唉。又来一个。而且这次还不是个小角色：Nest 正在停用他们的 API。
 
-我们早在 1 月就[看到了不祥之兆](/blog/2019/01/24/nest-cannot-access-data/)，而现在[官方已经证实](https://developers.nest.com/)：Google 宣布 Nest API 将于 2019 年 8 月底关闭。这意味着，再过三个多月，你就无法再获取 Google 在你家中收集的、属于你自己的数据，也无法再按自己的意愿使用它。
+我们早在 1 月就[看到了不祥之兆](/home-assistant/blog/2019/01/24/nest-cannot-access-data/)，而现在[官方已经证实](https://developers.nest.com/)：Google 宣布 Nest API 将于 2019 年 8 月底关闭。这意味着，再过三个多月，你就无法再获取 Google 在你家中收集的、属于你自己的数据，也无法再按自己的意愿使用它。
 
 <p class='img'>
-<img src='/images/blog/2019-05-nest-data-bye-bye/notice.png' alt='Screenshot of the Nest developer website.'>
+<img src='/home-assistant/images/blog/2019-05-nest-data-bye-bye/notice.png' alt='Screenshot of the Nest developer website.'>
 发布在 Nest 开发者网站上的公告。
 </p>
 
 关闭 API 的原因在于，Nest 团队正专注于把"Works with Google Assistant"打造成对家庭而言最有帮助、最智能的生态系统。然而，这一点至关重要：Google Assistant 生态系统是一条单行道。你可以把数据放进去，却永远无法把数据取出来。他们在[自己的 FAQ](https://nest.com/whats-happening/) 中也承认了这一点：
 
 <p class='img'>
-<img src='/images/blog/2019-05-nest-data-bye-bye/faq.png' alt='Screenshot of the FAQ on the Nest developer website.'>
+<img src='/home-assistant/images/blog/2019-05-nest-data-bye-bye/faq.png' alt='Screenshot of the FAQ on the Nest developer website.'>
 Nest 开发者网站上的 FAQ。
 </p>
 

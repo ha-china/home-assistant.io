@@ -134,12 +134,12 @@ data:
 ```
 
 {% tip %}
-Sonos 收藏传感器（`sensor.sonos_favorites`）[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。可以在 {% my integrations %} 页面上与 Sonos 集成关联的实体中找到并启用它。
+Sonos 收藏传感器（`sensor.sonos_favorites`）[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。可以在 {% my integrations %} 页面上与 Sonos 集成关联的实体中找到并启用它。
 {% endtip %}
 
 ## 播放媒体
 
-Sonos 在 `media_player.play_media` 动作中接受多种 `media_content_id` 格式，但最常见的是 URI。例如，Spotify 和 Tidal 的分享链接可以直接按原样提供。可以播放[托管在 Plex 服务器上的音乐](/integrations/plex#sonos-playback)。如果 Sonos 设备能够直接访问该 URI，也可以使用指向本地或远程媒体文件的 HTTP/HTTPS 直接链接，但对特定媒体编码的支持可能有所不同。
+Sonos 在 `media_player.play_media` 动作中接受多种 `media_content_id` 格式，但最常见的是 URI。例如，Spotify 和 Tidal 的分享链接可以直接按原样提供。可以播放[托管在 Plex 服务器上的音乐](/home-assistant/integrations/plex#sonos-playback)。如果 Sonos 设备能够直接访问该 URI，也可以使用指向本地或远程媒体文件的 HTTP/HTTPS 直接链接，但对特定媒体编码的支持可能有所不同。
 
 需要账户的音乐服务（如 Spotify）必须先使用 Sonos 应用进行配置。
 
@@ -149,7 +149,7 @@ Sonos 在 `media_player.play_media` 动作中接受多种 `media_content_id` 格
 
 {% include integrations/actions.md %}
 
-除了上面列出的动作之外，Sonos 音箱还支持[标准媒体播放器动作](/integrations/media_player/#actions)。
+除了上面列出的动作之外，Sonos 音箱还支持[标准媒体播放器动作](/home-assistant/integrations/media_player/#actions)。
 
 ### 示例
 
@@ -206,7 +206,7 @@ data:
   media_content_id: "https://open.spotify.com/album/abcdefghij0123456789YZ"
 ```
 
-您在家中运行 [Plex Media Server](/integrations/plex#sonos-playback) 吗？Sonos 集成也可以与之配合使用。此示例直接从您的 Plex 服务器播放音乐：
+您在家中运行 [Plex Media Server](/home-assistant/integrations/plex#sonos-playback) 吗？Sonos 集成也可以与之配合使用。此示例直接从您的 Plex 服务器播放音乐：
 
 ```yaml
 action: media_player.play_media
@@ -394,7 +394,7 @@ sonos:
       - 192.0.2.27
 ```
 
-如果您的 Home Assistant 实例有多个 IP 地址，您可以使用 [Network](/integrations/network/) 集成选择应用于 Sonos 自动发现的特定 IP 地址。只有当 Sonos 音箱位于默认接口无法访问的网络段时，才需要这样做。
+如果您的 Home Assistant 实例有多个 IP 地址，您可以使用 [Network](/home-assistant/integrations/network/) 集成选择应用于 Sonos 自动发现的特定 IP 地址。只有当 Sonos 音箱位于默认接口无法访问的网络段时，才需要这样做。
 
 Sonos 音箱会尝试连接回 Home Assistant 以传递变更事件。默认情况下，Home Assistant 会监听端口 1400，但如果该端口被占用，它会尝试 1400 以上的接下来 100 个端口。您可以更改 Home Assistant 向 Sonos 音箱通告的 IP 地址。这在 NAT 场景中会有所帮助，例如在_不_使用 Docker 选项 `--net=host` 时：
 

@@ -10,7 +10,7 @@ og_image: /images/blog/2017-02-shirts/social.png
 ---
 
 <p class='img'>
-  <img src='/images/blog/2017-02-shirts/beard.png' />
+  <img src='/home-assistant/images/blog/2017-02-shirts/beard.png' />
   留着胡须和纹身的酷家伙穿着[新款蓝色 Home Assistant T恤][blue-us]。
 </p>
 
@@ -19,7 +19,7 @@ og_image: /images/blog/2017-02-shirts/social.png
 [访问 Home Assistant 商店](https://home-assistant-store.creator-spring.com/)
 
 <p class='img'>
-  <img src='/images/blog/2017-02-shirts/family.png' />
+  <img src='/home-assistant/images/blog/2017-02-shirts/family.png' />
   一家四口坐在长椅上，穿着新款黑色 Home Assistant T恤。
 </p>
 
@@ -29,23 +29,23 @@ og_image: /images/blog/2017-02-shirts/social.png
 <!--more-->
 
 <p class='img'>
-  <img src='/images/blog/2017-02-shirts/pull-finger.png' />
+  <img src='/home-assistant/images/blog/2017-02-shirts/pull-finger.png' />
   穿着新款蓝色 Home Assistant T恤，独自上演"拉我手指"玩笑的巅峰时刻。
 </p>
 <p class='img'>
-  <img src='/images/blog/2017-02-shirts/group.png' />
+  <img src='/home-assistant/images/blog/2017-02-shirts/group.png' />
    两名男子背着两名女子和新款蓝色 Home Assistant T恤。
 </p>
 <p class='img'>
-  <img src='/images/blog/2017-02-shirts/lollipop.png' />
+  <img src='/home-assistant/images/blog/2017-02-shirts/lollipop.png' />
   拿着巨大棒棒糖的可爱女孩，穿着新款黑色 Home Assistant T恤，帅气十足。
 </p>
 <p class='img'>
-  <img src='/images/blog/2017-02-shirts/shout.png' />
+  <img src='/home-assistant/images/blog/2017-02-shirts/shout.png' />
   穿着新款蓝色 Home Assistant T恤的沮丧用户。
 </p>
 <p class='img'>
-  <img src='/images/blog/2017-02-shirts/kids.png' />
+  <img src='/home-assistant/images/blog/2017-02-shirts/kids.png' />
   听音乐的酷小孩 + 小跟班。两人都穿着新款蓝色 Home Assistant T恤。
 </p>
 

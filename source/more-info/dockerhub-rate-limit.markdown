@@ -27,7 +27,7 @@ _如果您没有 Docker Hub 账户，[可以在此处创建一个][dockerhub-sig
 3. 在打开的对话框中，选择 **Add new registry**，输入 `docker.io` 作为仓库地址，然后输入您的凭据：
 
     <p class='img'>
-    <img src='/images/screenshots/supervisor_registry_dockerhub.png' alt='在 Supervisor 面板中添加 Docker Hub 的身份验证。'>
+    <img src='/home-assistant/images/screenshots/supervisor_registry_dockerhub.png' alt='在 Supervisor 面板中添加 Docker Hub 的身份验证。'>
     在 Supervisor 面板中添加 Docker Hub 的身份验证。
     </p>
 

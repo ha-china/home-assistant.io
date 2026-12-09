@@ -70,8 +70,8 @@ dashboard_path:
 ## 了解更多
 
 - 只有管理员才能运行此动作。
-- Home Assistant Cast 要求您的 Home Assistant 安装可以通过 HTTPS 访问。如果您使用 Home Assistant Link，这已经自动处理好了。否则，请配置 [**外部 URL**](/integrations/homeassistant/#external_url)。
-- 每个仪表盘视图都需要配置 **视图路径** 才能正常工作。请参阅[视图文档](/dashboards/views/#path)。
+- Home Assistant Cast 要求您的 Home Assistant 安装可以通过 HTTPS 访问。如果您使用 Home Assistant Link，这已经自动处理好了。否则，请配置 [**外部 URL**](/home-assistant/integrations/homeassistant/#external_url)。
+- 每个仪表盘视图都需要配置 **视图路径** 才能正常工作。请参阅[视图文档](/home-assistant/dashboards/views/#path)。
 
 {% include actions/try_it.md %}
 

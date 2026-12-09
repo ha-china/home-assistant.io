@@ -22,7 +22,7 @@ ha_domain: androidtv_remote
 
 ## 媒体播放器
 
-此 {% term integration %} 会添加一个具有基本播放和音量控制的 `media_player`。该媒体播放器提供音量信息以及 Android TV 上当前活动应用的显示名称。由于 API 限制，该集成不会显示播放状态。建议将此集成与 [Google Cast 集成](/integrations/cast/) 一起使用。可以使用 [Universal Media Player](/integrations/universal/) 集成将两个媒体播放器合并为一个。有关更多详细信息，请参阅[与 Google Cast 配合使用](#using-with-google-cast)部分。
+此 {% term integration %} 会添加一个具有基本播放和音量控制的 `media_player`。该媒体播放器提供音量信息以及 Android TV 上当前活动应用的显示名称。由于 API 限制，该集成不会显示播放状态。建议将此集成与 [Google Cast 集成](/home-assistant/integrations/cast/) 一起使用。可以使用 [Universal Media Player](/home-assistant/integrations/universal/) 集成将两个媒体播放器合并为一个。有关更多详细信息，请参阅[与 Google Cast 配合使用](#using-with-google-cast)部分。
 
 使用 `media_player.play_media` {% term action %}，你可以通过 `Deep Links` 启动应用、切换频道和启动活动。仅支持 `app`、`url` 和 `channel` 媒体类型。
 
@@ -112,7 +112,7 @@ target:
 
 ### 与 Google Cast 配合使用
 
-Android TV Remote {% term integration %} 提供有关设备电源状态的信息，并让你能够控制播放。但是，它不提供有关当前正在播放内容的信息（媒体标题、时长、播放/暂停状态等）。反过来，[Google Cast](/integrations/cast/) 集成不提供有关设备电源状态的可靠信息（例如在 Android TV 主屏幕上），并且不允许你控制没有 [MediaSession](https://developer.android.com/reference/android/media/session/MediaSession) 支持的 Android 应用中的播放。但是，它可以显示受支持应用中正在播放内容的完整信息。为方便起见，你可以使用 [Universal Media Player](/integrations/universal/) 集成将两个媒体播放器合并为一个。Universal Media Player 会自动选择合适的活动媒体播放器实体。
+Android TV Remote {% term integration %} 提供有关设备电源状态的信息，并让你能够控制播放。但是，它不提供有关当前正在播放内容的信息（媒体标题、时长、播放/暂停状态等）。反过来，[Google Cast](/home-assistant/integrations/cast/) 集成不提供有关设备电源状态的可靠信息（例如在 Android TV 主屏幕上），并且不允许你控制没有 [MediaSession](https://developer.android.com/reference/android/media/session/MediaSession) 支持的 Android 应用中的播放。但是，它可以显示受支持应用中正在播放内容的完整信息。为方便起见，你可以使用 [Universal Media Player](/home-assistant/integrations/universal/) 集成将两个媒体播放器合并为一个。Universal Media Player 会自动选择合适的活动媒体播放器实体。
 
 {% details "Example YAML configuration" %}
 
@@ -331,7 +331,7 @@ target:
 
 下面是一个可供入门的示例。许多按钮支持长按。
 
-![Android TV Remote 示例截图](/images/integrations/androidtv_remote/lovelace_example.png)
+![Android TV Remote 示例截图](/home-assistant/images/integrations/androidtv_remote/lovelace_example.png)
 
 {% details "YAML Lovelace example" %}
 

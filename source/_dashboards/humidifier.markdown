@@ -15,7 +15,7 @@ related:
 加湿器卡片可让你控制和监控加湿器、除湿器以及恒湿设备。
 
 <p class='img'>
-  <img src='/images/dashboards/humidifier_card.png' alt='加湿器卡片的截图'>
+  <img src='/home-assistant/images/dashboards/humidifier_card.png' alt='加湿器卡片的截图'>
   加湿器卡片的截图。
 </p>
 
@@ -38,12 +38,12 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体与卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体与卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
-  default: "[Default name of the entity](/dashboards/naming/#default-name)"
+  default: "[Default name of the entity](/home-assistant/dashboards/naming/#default-name)"
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 show_current_as_primary:
   required: false
@@ -52,7 +52,7 @@ show_current_as_primary:
   default: false
 features:
   required: false
-  description: 用于控制实体的额外小组件。请参阅[可用功能](/dashboards/features)。仅支持与加湿器相关的功能。
+  description: 用于控制实体的额外小组件。请参阅[可用功能](/home-assistant/dashboards/features)。仅支持与加湿器相关的功能。
   type: list
 {% endconfiguration %}
 

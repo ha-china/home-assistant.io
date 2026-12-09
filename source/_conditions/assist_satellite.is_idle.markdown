@@ -65,7 +65,7 @@ behavior:
 for:
   description: >
     Duration the satellite must have been idle before the condition passes.
-    Accepts a duration string like `00:00:05` for 5 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    Accepts a duration string like `00:00:05` for 5 seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/home-assistant/docs/automation/durations/).
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -80,7 +80,7 @@ for:
 - 未配置唤醒词引擎的卫星将永久保持 **空闲** 状态，直到管道被外部触发。在这种情况下，此条件将始终通过。
 {% include conditions/unavailable_targets.md entities="satellites" %}
 - 使用 **至少持续** 选项可在执行前添加短暂延迟，例如 5 秒。这可避免在管道运行后卫星尚未完全稳定时动作就触发的竞态条件。
-- 要检查其他管道状态，请使用[卫星正在聆听](/conditions/assist_satellite.is_listening/)、[卫星正在处理](/conditions/assist_satellite.is_processing/)或[卫星正在响应](/conditions/assist_satellite.is_responding/)。
+- 要检查其他管道状态，请使用[卫星正在聆听](/home-assistant/conditions/assist_satellite.is_listening/)、[卫星正在处理](/home-assistant/conditions/assist_satellite.is_processing/)或[卫星正在响应](/home-assistant/conditions/assist_satellite.is_responding/)。
 
 {% include conditions/try_it.md %}
 

@@ -148,7 +148,7 @@ System Bridge 发现的每块电池，包括连接设备中的电池（例如无
 
 该集成为每个电源命令提供一个按钮：**Sleep**、**Hibernate**、**Restart**、**Shut down**、**Lock** 和 **Log out**。按下其中一个会立即将命令发送到设备，无需确认，因此请为使用它们的任何仪表盘按钮添加确认。如果 System Bridge 为某个命令报告错误，按下按钮会显示该错误。
 
-这些按钮与 [`system_bridge.power_command`](/actions/system_bridge.power_command/) 动作的功能相同，并且更容易添加到仪表盘或自动化中。
+这些按钮与 [`system_bridge.power_command`](/home-assistant/actions/system_bridge.power_command/) 动作的功能相同，并且更容易添加到仪表盘或自动化中。
 
 ## 命令按钮
 
@@ -199,7 +199,7 @@ System Bridge 发现的每块电池，包括连接设备中的电池（例如无
 
 ## 通知器
 
-**System Bridge** {% term integration %} 会为每台计算机添加一个 notify {% term entity %}。要发送普通通知，请使用 `notify.send_message` {% term action %}。有关更多通知选项，请参阅[发送消息](/actions/system_bridge.send_message/)。要关闭通知，请参阅[关闭消息](/actions/system_bridge.dismiss_message/)。有关在自动化中使用通知器的更多说明，请参阅[自动化入门页面](/getting-started/automation/)。
+**System Bridge** {% term integration %} 会为每台计算机添加一个 notify {% term entity %}。要发送普通通知，请使用 `notify.send_message` {% term action %}。有关更多通知选项，请参阅[发送消息](/home-assistant/actions/system_bridge.send_message/)。要关闭通知，请参阅[关闭消息](/home-assistant/actions/system_bridge.dismiss_message/)。有关在自动化中使用通知器的更多说明，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 {% example %}
 action: |

@@ -10,26 +10,26 @@ related:
     title: 状态与状态对象
 ---
 
-自动化是在某件事发生变化时启动的，而不是在某件事持续为真时启动。它的条件只会在触发器响应之后立即检查一次。这两条规则解释了大多数自动化没有按预期运行的原因。要了解自动化的组成部分，请参阅[理解自动化](/docs/automation/basics/)。如需针对具体问题的帮助，请参阅[自动化故障排除](/docs/automation/troubleshooting/)。
+自动化是在某件事发生变化时启动的，而不是在某件事持续为真时启动。它的条件只会在触发器响应之后立即检查一次。这两条规则解释了大多数自动化没有按预期运行的原因。要了解自动化的组成部分，请参阅[理解自动化](/home-assistant/docs/automation/basics/)。如需针对具体问题的帮助，请参阅[自动化故障排除](/home-assistant/docs/automation/troubleshooting/)。
 
 ## 触发器响应变化
 
-触发器响应的是变化，例如灯被打开或太阳落山。自动化不会持续检查某件事是否为真。它等待变化发生，然后启动。在幕后，这些变化是[事件](/docs/configuration/events/)，其中大多数是实体[状态](/docs/configuration/state_object/)的变化。
+触发器响应的是变化，例如灯被打开或太阳落山。自动化不会持续检查某件事是否为真。它等待变化发生，然后启动。在幕后，这些变化是[事件](/home-assistant/docs/configuration/events/)，其中大多数是实体[状态](/home-assistant/docs/configuration/state_object/)的变化。
 
 这就是为什么：
 
 - 一个**温度越过阈值**触发器，其**阈值类型**设置为**高于**、阈值为 25&nbsp;°C，当你在温度已经是 26&nbsp;°C 时保存自动化，它不会响应。只有当温度降到 25&nbsp;°C 或以下，然后再次升到 25&nbsp;°C 以上时，它才会响应。
 - 一个应该在黑暗时运行的自动化，不会仅仅因为天已经黑了就启动。它是在天变黑时启动的，例如太阳落山时。
-- [**等待触发器**](/building-blocks/wait_for_trigger/)的工作方式与触发器相同：它等待变化。如果它等待的状态在等待开始时已经存在，它会继续等待。
+- [**等待触发器**](/home-assistant/building-blocks/wait_for_trigger/)的工作方式与触发器相同：它等待变化。如果它等待的状态在等待开始时已经存在，它会继续等待。
 
 ## 什么算作变化
 
 并非实体的每次更新都会启动自动化：
 
-- 一个没有设置**从**或**到**状态的[**状态改变**触发器](/triggers/state/)，在只有属性变化时也会响应，例如灯的亮度。触发器页面解释了如何只对状态本身的变化做出响应。
+- 一个没有设置**从**或**到**状态的[**状态改变**触发器](/home-assistant/triggers/state/)，在只有属性变化时也会响应，例如灯的亮度。触发器页面解释了如何只对状态本身的变化做出响应。
 - 通常，将实体设置为它已有的状态不会产生状态改变事件，因此触发器不会响应。某些实体可以配置为即使值没有变化也发出更新。
-- 大多数针对特定类型实体的触发器，例如[**灯被打开**](/triggers/light.turned_on/)，在实体从 `unavailable` 或 `unknown` 恢复时不会响应。**状态改变**触发器会响应这种变化，例如从 `unavailable` 到 `on`。如果**状态改变**触发器设置了**从**状态，例如 `off`，那么这种变化就不匹配。详情请参阅 [unavailable 和 unknown 状态](/docs/automation/trigger/#unavailable-and-unknown-state-behavior-in-triggers)。
-- 使用**至少持续**时，只有当新状态持续了该时长，变化才算数。详情请参阅[**状态改变**触发器](/triggers/state/)。
+- 大多数针对特定类型实体的触发器，例如[**灯被打开**](/home-assistant/triggers/light.turned_on/)，在实体从 `unavailable` 或 `unknown` 恢复时不会响应。**状态改变**触发器会响应这种变化，例如从 `unavailable` 到 `on`。如果**状态改变**触发器设置了**从**状态，例如 `off`，那么这种变化就不匹配。详情请参阅 [unavailable 和 unknown 状态](/home-assistant/docs/automation/trigger/#unavailable-and-unknown-state-behavior-in-triggers)。
+- 使用**至少持续**时，只有当新状态持续了该时长，变化才算数。详情请参阅[**状态改变**触发器](/home-assistant/triggers/state/)。
 
 ## 启动、重新加载和重启
 
@@ -37,7 +37,7 @@ related:
 
 这就是为什么：
 
-- **事件**设置为**启动**的 [**Home Assistant**](/triggers/homeassistant/) 触发器只在 Home Assistant 启动时响应。如果你之后重新加载、保存或打开自动化，该触发器在 Home Assistant 再次启动之前不会响应。
+- **事件**设置为**启动**的 [**Home Assistant**](/home-assistant/triggers/homeassistant/) 触发器只在 Home Assistant 启动时响应。如果你之后重新加载、保存或打开自动化，该触发器在 Home Assistant 再次启动之前不会响应。
 - 在触发器被设置时已经越过的阈值不会使其响应，即使重启之后也是如此。示例请参阅[触发器响应变化](#triggers-react-to-changes)。
 
 重新加载、关闭再打开自动化以及重启，对自动化的影响各不相同：
@@ -55,7 +55,7 @@ related:
   - 所有运行都会停止，所有正在进行中的**至少持续**等待都会被取消。
   - **启动**的 **Home Assistant** 触发器会响应。
 
-被取消的**至少持续**等待不会自行继续。触发器只有在响应了新的变化之后才会重新开始等待。重新加载自动化的步骤请参阅[重新加载自动化](/docs/automation/yaml/#reloading-automations)。停止的运行会发生什么，请参阅[当运行在完成之前停止时](/docs/automation/modes/#when-a-run-stops-before-it-finishes)。
+被取消的**至少持续**等待不会自行继续。触发器只有在响应了新的变化之后才会重新开始等待。重新加载自动化的步骤请参阅[重新加载自动化](/home-assistant/docs/automation/yaml/#reloading-automations)。停止的运行会发生什么，请参阅[当运行在完成之前停止时](/home-assistant/docs/automation/modes/#when-a-run-stops-before-it-finishes)。
 
 ## 条件检查当前状态
 
@@ -65,7 +65,7 @@ related:
 
 - 如果触发器响应时条件不满足，则什么都不会发生，即使一分钟后条件满足了也是如此。
 - 如果一个开关被打开又很快关闭，自动化会启动，但检查开关是否处于打开状态的条件已不再满足。
-- [**等待模板**](/building-blocks/wait_template/)的工作方式与条件相同：如果模板在等待开始时已经为真，自动化会立即继续。
+- [**等待模板**](/home-assistant/building-blocks/wait_template/)的工作方式与条件相同：如果模板在等待开始时已经为真，自动化会立即继续。
 
 ## 当两件事必须同时为真时
 

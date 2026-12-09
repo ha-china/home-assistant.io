@@ -10,14 +10,14 @@ related_actions:
   - zwave_js.get_users
 ---
 
-使用此动作在 Z-Wave 门锁上创建或更新门禁控制用户。用户是凭证所属的人。您可以在同一次调用中通过凭证选项添加 PIN 码或密码，也可以之后使用[设置凭证](/actions/zwave_js.set_credential/)动作添加。有些门锁只接受同时带有凭证的新用户。
+使用此动作在 Z-Wave 门锁上创建或更新门禁控制用户。用户是凭证所属的人。您可以在同一次调用中通过凭证选项添加 PIN 码或密码，也可以之后使用[设置凭证](/home-assistant/actions/zwave_js.set_credential/)动作添加。有些门锁只接受同时带有凭证的新用户。
 
-此动作取代了较旧的[设置门锁用户码](/actions/zwave_js.set_lock_usercode/)动作，并适用于多种传统和现代 Z-Wave 门锁。它允许您为每个用户存储多个凭证、分配用户类型，以及要求多个凭证才能解锁。
+此动作取代了较旧的[设置门锁用户码](/home-assistant/actions/zwave_js.set_lock_usercode/)动作，并适用于多种传统和现代 Z-Wave 门锁。它允许您为每个用户存储多个凭证、分配用户类型，以及要求多个凭证才能解锁。
 
 如果您省略用户索引，集成会分配第一个可用的槽位。该动作会在响应变量中返回分配的用户索引，以及写入凭证时的凭证槽位。
 
 {% note %}
-支持的具体功能因门锁而异。在调用其他动作之前，请使用[获取凭证能力](/actions/zwave_js.get_credential_capabilities/)动作来了解您的门锁支持哪些功能。
+支持的具体功能因门锁而异。在调用其他动作之前，请使用[获取凭证能力](/home-assistant/actions/zwave_js.get_credential_capabilities/)动作来了解您的门锁支持哪些功能。
 {% endnote %}
 
 {% include actions/ui_header.md %}
@@ -158,8 +158,8 @@ lock.front_door:
 
 ## 谨记
 
-- 用户是一个人；凭证是一个 PIN 码或密码。可以在一次调用中创建用户及其第一个凭证，也可以先创建用户，然后使用[设置凭证](/actions/zwave_js.set_credential/)添加凭证。当添加用户时要求必须带有凭证的门锁，会对不带凭证的调用返回“此设备在添加用户时需要凭证”。
-- 用户名称的最大长度以及支持的用户类型和凭证规则因门锁而异。请使用[获取凭证能力](/actions/zwave_js.get_credential_capabilities/)动作进行检查。
+- 用户是一个人；凭证是一个 PIN 码或密码。可以在一次调用中创建用户及其第一个凭证，也可以先创建用户，然后使用[设置凭证](/home-assistant/actions/zwave_js.set_credential/)添加凭证。当添加用户时要求必须带有凭证的门锁，会对不带凭证的调用返回“此设备在添加用户时需要凭证”。
+- 用户名称的最大长度以及支持的用户类型和凭证规则因门锁而异。请使用[获取凭证能力](/home-assistant/actions/zwave_js.get_credential_capabilities/)动作进行检查。
 
 {% include actions/try_it.md %}
 

@@ -15,7 +15,7 @@ related_functions:
   - typeof
 ---
 
-[`float`](/template-functions/float/) 测试用于检查某个值是否为浮点数。如果该值是 float 类型，则返回 `true`；对于其他任何类型（包括整数和数字字符串）则返回 `false`。
+[`float`](/home-assistant/template-functions/float/) 测试用于检查某个值是否为浮点数。如果该值是 float 类型，则返回 `true`；对于其他任何类型（包括整数和数字字符串）则返回 `false`。
 
 当需要验证数值的确切类型时，这很有用。在 Home Assistant 中，计算通常会产生浮点数，并且某些 {% term entity %} 属性专门是浮点值。当差异对模板逻辑很重要时，此测试可让你区分整数与浮点数。
 
@@ -53,7 +53,7 @@ value:
 ## 注意事项
 
 - 只有真正的 float 值才能通过。整数、数字字符串和布尔值均不能通过。
-- 要接受任何数值输入，请改用 [`number`](/template-functions/number_test/) 测试。
+- 要接受任何数值输入，请改用 [`number`](/home-assistant/template-functions/number_test/) 测试。
 
 {% include template_functions/try_it.md %}
 

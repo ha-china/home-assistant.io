@@ -8,7 +8,7 @@ description: "用于快速访问实体或运行命令的对话框。"
 您可以在前端的任何位置通过[快捷键](#hotkeys)启动它。在 Windows 上使用 `ctrl` + `k`，在 macOS 上使用 `cmd` + `k` 打开快速搜索。
 
 <p class='img'>
-  <img src='/images/docs/quick-search/ctrl-k-shortcut.webp' alt='Quick search dialog'>
+  <img src='/home-assistant/images/docs/quick-search/ctrl-k-shortcut.webp' alt='Quick search dialog'>
   在 Windows 上使用 `ctrl` + `k`，在 macOS 上使用 `cmd` + `k` 打开快速搜索，以访问实体和运行命令
 </p>
 
@@ -22,7 +22,7 @@ description: "用于快速访问实体或运行命令的对话框。"
 | 实体筛选 | `e` | 在快速搜索中打开实体筛选。 |
 | 命令面板 | `c` | 在快速搜索中打开命令面板。 |
 | 设备筛选 | `d` | 在快速搜索中打开设备筛选。 |
-| 创建 [`my`](/integrations/my) 链接 | `m` | 打开一个新标签页，为当前页面创建 my 链接。 |
+| 创建 [`my`](/home-assistant/integrations/my) 链接 | `m` | 打开一个新标签页，为当前页面创建 my 链接。 |
 | Assist | `a` | 打开 Home Assistant Assist 对话框。 |
 
 {% tip %}
@@ -36,7 +36,7 @@ description: "用于快速访问实体或运行命令的对话框。"
 类似于 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}，但更轻量，并且可以在前端的任何位置访问。
 
 <p class='img'>
-  <img src='/images/docs/quick-search/e-shortcut.webp' alt='Quick search entity filter mode'>
+  <img src='/home-assistant/images/docs/quick-search/e-shortcut.webp' alt='Quick search entity filter mode'>
   在快速搜索的实体筛选模式下按 E 筛选实体
 </p>
 
@@ -55,7 +55,7 @@ description: "用于快速访问实体或运行命令的对话框。"
 当您需要快速访问设备的详情页面而无需在菜单中层层导航时，这会非常有用。
 
 <p class='img'>
-  <img src='/images/docs/quick-search/d-shortcut.webp' alt='Press D to search for devices'>
+  <img src='/home-assistant/images/docs/quick-search/d-shortcut.webp' alt='Press D to search for devices'>
   按 D 开始快速搜索设备
 </p>
 
@@ -66,7 +66,7 @@ description: "用于快速访问实体或运行命令的对话框。"
 在任何位置运行各种命令，无需切换到其他视图。
 
 <p class='img'>
-  <img src='/images/docs/quick-search/c-shortcut.webp' alt='Quick search command mode'>
+  <img src='/home-assistant/images/docs/quick-search/c-shortcut.webp' alt='Quick search command mode'>
   在**快速搜索**的“命令面板”中运行命令
 </p>
 
@@ -80,7 +80,7 @@ description: "用于快速访问实体或运行命令的对话框。"
 
 *快捷键：`m`*
 
-在用户界面中任何受支持的页面上创建 [`my`](/integrations/my) 链接。在受支持的页面上调用时，它会打开一个新标签页，让您以不同格式分享链接。
+在用户界面中任何受支持的页面上创建 [`my`](/home-assistant/integrations/my) 链接。在受支持的页面上调用时，它会打开一个新标签页，让您以不同格式分享链接。
 
 ## Assist
 
@@ -88,14 +88,14 @@ description: "用于快速访问实体或运行命令的对话框。"
 
 打开 Assist 对话框，使用语音或文本与 Home Assistant 交互。此功能仅在您已设置语音助手时可用。
 
-了解更多关于[语音助手](/voice_control)的信息。
+了解更多关于[语音助手](/home-assistant/voice_control)的信息。
 
 ## 禁用快捷键
 
 您可以通过前往 {% my profile_browser title="**User profile** > **This browser**" %} 并关闭 **Keyboard shortcuts** 来启用或禁用 Home Assistant 的所有键盘快捷键。
 
 <p class='img'>
-  <img src='/images/docs/quick-search/disable-shortcuts-toggle.png' alt='Toggle for enabling or disabling keyboard shortcuts'>
+  <img src='/home-assistant/images/docs/quick-search/disable-shortcuts-toggle.png' alt='Toggle for enabling or disabling keyboard shortcuts'>
   用于启用/禁用 Home Assistant 添加的键盘快捷键的开关按钮。
 </p>
 

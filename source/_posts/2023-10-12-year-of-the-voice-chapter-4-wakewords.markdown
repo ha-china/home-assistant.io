@@ -9,7 +9,7 @@ comments: true
 categories: Assist
 og_image: /images/blog/2023-10-12-year-of-the-voice-chapter-4/social.png
 ---
-<p><img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/social.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/social.png' class='no-shadow' /></p>
 
 今年是 Home Assistant 的[语音之年](https://www.home-assistant.io/blog/2022/12/20/year-of-voice/)。我们 2023 年的目标是让用户能够用自己的语言通过语音控制 Home Assistant。
 
@@ -40,7 +40,7 @@ Home Assistant 的唤醒词利用了 David Scripka 的一个名为 [openWakeWord
 我们不想把自己局限于单一类型的硬件，因此我们决定改变思路：我们在 Home Assistant 内部进行唤醒词检测。语音卫星设备会持续采样房间中的音频以监听语音。当它检测到语音时，卫星会将音频发送到 Home Assistant，由 Home Assistant 检查是否说出了唤醒词，并处理随后的命令。
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/wake-word-architecture.png'>
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/wake-word-architecture.png'>
 唤醒词架构概览
 </p>
 
@@ -57,7 +57,7 @@ Home Assistant 的唤醒词利用了 David Scripka 的一个名为 [openWakeWord
 _Wyoming 是我们的协议，允许在其他程序和/或计算机上运行语音助手的部分功能_
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/pick-wake-word.png'>
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/pick-wake-word.png'>
 用户可以为每个已配置的语音助手选择要监听的唤醒词
 </p>
 
@@ -73,7 +73,7 @@ _Wyoming 是我们的协议，允许在其他程序和/或计算机上运行语�
 为了实现这些目标，openWakeWord 围绕一个由 Google 训练并使用我们的文本转语音系统 [Piper] 微调的开源音频嵌入模型构建。Piper 被用来为每个唤醒词生成数以千计的音频片段，其独特方法可以创建不同说话者的无穷变化。这些音频片段随后会被增强，使其听起来像是在多种类型的房间中、在距麦克风特定距离处、以不同速度说出的。最后，这些片段会与音乐、环境声音和对话等背景噪声混合，然后输入训练过程以生成唤醒词模型。
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/open-wake-word-architecture.png'>
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/open-wake-word-architecture.png'>
 openWakeWord 训练流程概览。
 </p>
 
@@ -98,7 +98,7 @@ David 创建了一个 Google Collab 笔记本来创建你自己的 openWakeWord 
 用该笔记生成的模型表现相当不错。但它们不会像 Home Assistant 附带的那些模型那样表现优异，后者经过了大量深入训练。
 
 <p class='img'>
-<img src="/images/assist/wake_word_enter_target_word.png">
+<img src="/home-assistant/images/assist/wake_word_enter_target_word.png">
 唤醒词生成笔记的截图
 </p>
 
@@ -109,7 +109,7 @@ David 创建了一个 Google Collab 笔记本来创建你自己的 openWakeWord 
 唤醒词引擎可以通过添加为集成来与 Home Assistant 集成，也可以作为独立程序运行，通过 [Wyoming 协议][wyoming]与 Home Assistant 通信。
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/wake-word-integration.png'>
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/wake-word-integration.png'>
 唤醒词如何集成到 Home Assistant 中
 </p>
 
@@ -134,7 +134,7 @@ _由于 Raspberry Pi 的 USB 端口供电限制，某些 USB 免提扬声器需�
 {% my supervisor_addon badge addon="47701997_assist_microphone" repository_url="https://github.com/rhasspy/hassio-addons" %}
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/assist-microphone-addon.png'>
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/assist-microphone-addon.png'>
 连接免提扬声器的 Home Assistant Blue
 </p>
 
@@ -145,7 +145,7 @@ _由于 Raspberry Pi 的 USB 端口供电限制，某些 USB 免提扬声器需�
 今天，这一支持得到扩展，任何带有 i2s 麦克风的 ESP32 设备都可以成为 Home Assistant 的语音卫星。
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/ESP32-breadboard.jpeg'>
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/ESP32-breadboard.jpeg'>
 面包板上的语音助手。
 </p>
 
@@ -203,7 +203,7 @@ _此方法要求用户知道如何在 Linux 系统上安装应用程序。_
 感谢我们的语言负责人将句子支持扩展到各种不同的语言。
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/ha-support.png' alt="Thank you for supporting the Home Assistant project">
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/ha-support.png' alt="Thank you for supporting the Home Assistant project">
 </p>
 
 [wyoming]: https://github.com/rhasspy/wyoming

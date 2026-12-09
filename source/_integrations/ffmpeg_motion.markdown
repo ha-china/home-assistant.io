@@ -77,7 +77,7 @@ extra_arguments:
 ffmpeg -i YOUR_INPUT -an -filter:v select=gt(scene\,0.1) -f framemd5 -
 ```
 
-如果您在使用此传感器时遇到问题，请参阅[故障排除部分](/integrations/ffmpeg/#troubleshooting)。
+如果您在使用此传感器时遇到问题，请参阅[故障排除部分](/home-assistant/integrations/ffmpeg/#troubleshooting)。
 
 ### 提示
 

@@ -50,6 +50,6 @@ VIVOTEK 提供摄像头实体（entity）。要在自动化或脚本中使用 VI
 7. 设置所需的字段（如有）。
 8. 选择 **Save**。
 
-支持的摄像头动作包括 [**Enable camera motion detection**](/actions/camera.enable_motion_detection/)、[**Disable camera motion detection**](/actions/camera.disable_motion_detection/)、[**Take camera snapshot**](/actions/camera.snapshot/) 和 [**Play camera stream**](/actions/camera.play_stream/)。
+支持的摄像头动作包括 [**Enable camera motion detection**](/home-assistant/actions/camera.enable_motion_detection/)、[**Disable camera motion detection**](/home-assistant/actions/camera.disable_motion_detection/)、[**Take camera snapshot**](/home-assistant/actions/camera.snapshot/) 和 [**Play camera stream**](/home-assistant/actions/camera.play_stream/)。
 
 对于 VIVOTEK 摄像头，移动侦测动作会启用或禁用摄像头上配置的第一个事件。

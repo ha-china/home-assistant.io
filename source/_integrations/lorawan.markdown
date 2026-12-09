@@ -21,7 +21,7 @@ LoRaWAN 是一种远距离、低功耗的无线协议，常用于远离家庭网
 前提条件：
 
 - 您拥有管理员权限。
-- 您已设置连接集成，例如 [ChirpStack](/integrations/chirpstack/) 或 [The Things Network](/integrations/thethingsnetwork_lorawan/)。否则，**Connectivity** 下不会显示 **LoRaWAN**。
+- 您已设置连接集成，例如 [ChirpStack](/home-assistant/integrations/chirpstack/) 或 [The Things Network](/home-assistant/integrations/thethingsnetwork_lorawan/)。否则，**Connectivity** 下不会显示 **LoRaWAN**。
 
 ### 查看您的设备
 
@@ -32,7 +32,7 @@ LoRaWAN 是一种远距离、低功耗的无线协议，常用于远离家庭网
    - 设备按连接分组。有关列表显示的内容，请参阅 [设备列表](#device-list)。
 3. 可选：要仅显示某一个连接的设备，请选择 **Filters**，然后在 **Connection** 下选择该连接。
 4. 可选：要查找信号弱或电量低的设备，请按 **RSSI** 或 **Battery** 对列表排序。
-   - 有关搜索、排序或分组列表的更多方法，请参阅 [使用表格](/docs/organizing/tables/)。
+   - 有关搜索、排序或分组列表的更多方法，请参阅 [使用表格](/home-assistant/docs/organizing/tables/)。
 5. 要查看设备的详细信息，请在设备列表中选择其所在行。
    - 如果 Home Assistant 已添加该设备，将打开其设备页面。在 **Device info** 下，展开 **LoRaWAN info**。
    - 如果 Home Assistant 尚未添加该设备，将打开一个对话框，显示其详细信息以及未添加原因的说明。
@@ -103,7 +103,7 @@ LoRaWAN 是一种远距离、低功耗的无线协议，常用于远离家庭网
 
 - **The device type could not be identified.**
   - 您的网络服务器未报告设备的制造商和型号。
-  - 要解决此问题，请在您的网络服务器上使用设备目录中的条目注册该设备。有关详细信息，请参阅您的连接集成的页面，例如 [ChirpStack](/integrations/chirpstack/) 或 [The Things Network](/integrations/thethingsnetwork_lorawan/)。
+  - 要解决此问题，请在您的网络服务器上使用设备目录中的条目注册该设备。有关详细信息，请参阅您的连接集成的页面，例如 [ChirpStack](/home-assistant/integrations/chirpstack/) 或 [The Things Network](/home-assistant/integrations/thethingsnetwork_lorawan/)。
 - **Set up the device integration to add this device to Home Assistant.**
   - 某个设备集成支持该品牌，但尚未设置。
   - 要解决此问题，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，并从 **Discovered** 部分设置该集成。如果您之前忽略了该集成，请先取消忽略。

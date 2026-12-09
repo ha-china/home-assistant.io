@@ -35,20 +35,20 @@ media_source:
 
 您自己的媒体文件位于您的媒体文件夹中。在 {% term "Home Assistant Operating System" %} 和 {% term "Home Assistant Container" %} 上，此文件夹默认为 `/media`。在媒体浏览器中，它显示为 **我的媒体**。
 
-- 要设置该文件夹，请参阅[设置本地媒体源](/more-info/local-media/setup-media/)。
-- 要添加文件，请参阅[将您的媒体添加到 Home Assistant](/more-info/local-media/add-media/)。
+- 要设置该文件夹，请参阅[设置本地媒体源](/home-assistant/more-info/local-media/setup-media/)。
+- 要添加文件，请参阅[将您的媒体添加到 Home Assistant](/home-assistant/more-info/local-media/add-media/)。
 
-媒体文件夹中的文件仅对已登录 Home Assistant 的用户可用。这与 [`www` 文件夹](/integrations/http/#hosting-files)不同，后者的文件无需登录即可访问。
+媒体文件夹中的文件仅对已登录 Home Assistant 的用户可用。这与 [`www` 文件夹](/home-assistant/integrations/http/#hosting-files)不同，后者的文件无需登录即可访问。
 
 要链接到某个文件（例如在伴侣应用的通知中），请使用 `/media/local/` 加上文件的路径。如果您设置了其他媒体文件夹，请使用该文件夹的名称代替 `local`。
 
 ## 使用自定义或额外的媒体文件夹
 
-您可以添加更多媒体文件夹，例如来自网络存储的文件夹。具体步骤请参阅[添加额外的媒体目录](/more-info/local-media/setup-media/#adding-additional-media-directories)。
+您可以添加更多媒体文件夹，例如来自网络存储的文件夹。具体步骤请参阅[添加额外的媒体目录](/home-assistant/more-info/local-media/setup-media/#adding-additional-media-directories)。
 
 ## 浏览您的媒体
 
-媒体浏览器会显示您自己的媒体，例如 `/media` 文件夹中的文件。它还会显示来自其他集成的媒体，例如来自 [Radio Browser](/integrations/radio_browser/) 的电台。要添加您自己的文件，请参阅[将您的媒体添加到 Home Assistant](/more-info/local-media/add-media/)。
+媒体浏览器会显示您自己的媒体，例如 `/media` 文件夹中的文件。它还会显示来自其他集成的媒体，例如来自 [Radio Browser](/home-assistant/integrations/radio_browser/) 的电台。要添加您自己的文件，请参阅[将您的媒体添加到 Home Assistant](/home-assistant/more-info/local-media/add-media/)。
 
 1. 在侧边栏中，前往 {% my media_browser title="**媒体**" %}。
 2. 在右下角，打开播放器列表，并选择您想在哪里打开媒体。媒体浏览器列出的内容取决于播放器：
@@ -60,7 +60,7 @@ media_source:
 
 ## 从媒体源播放媒体
 
-在自动化或脚本中，使用[**播放指定媒体**](/actions/media_player.play_media/)动作。在 **媒体** 下，选择 **选择媒体**，然后在媒体浏览器中选择文件。
+在自动化或脚本中，使用[**播放指定媒体**](/home-assistant/actions/media_player.play_media/)动作。在 **媒体** 下，选择 **选择媒体**，然后在媒体浏览器中选择文件。
 
 在 YAML 中，使用其媒体源 ID 来引用文件：`media-source://media_source/<media_dir>/<path>`。默认的 `media_dir` 是 `local`。例如：
 
@@ -103,11 +103,11 @@ Home Assistant 不会转换媒体文件。您的媒体播放器或 Web 浏览器
 检查该播放器属于以下哪种情况：
 
 - 播放器的实体被隐藏了。
-  - 要重新显示它，请在其设置中打开 **可见**。具体步骤请参阅[隐藏实体](/docs/configuration/customizing-entities/#hiding-an-entity)。
+  - 要重新显示它，请在其设置中打开 **可见**。具体步骤请参阅[隐藏实体](/home-assistant/docs/configuration/customizing-entities/#hiding-an-entity)。
 - 播放器的实体被禁用了。
-  - 要启用它，请参阅[禁用或启用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - 要启用它，请参阅[禁用或启用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - 播放器可见且已启用，但仍然不在列表中。
-  - 该播放器不支持浏览其媒体。您仍然可以在其上播放媒体，例如使用[**播放指定媒体**](/actions/media_player.play_media/)动作。
+  - 该播放器不支持浏览其媒体。您仍然可以在其上播放媒体，例如使用[**播放指定媒体**](/home-assistant/actions/media_player.play_media/)动作。
 
 ### 症状：某个播放器在播放器列表中显示为灰色
 

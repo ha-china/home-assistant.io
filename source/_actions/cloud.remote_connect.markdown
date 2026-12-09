@@ -43,9 +43,9 @@ action: |
 
 ## 须知
 
-- 你需要登录 [Home Assistant Link](/integrations/cloud/) 才能让远程访问正常工作。
+- 你需要登录 [Home Assistant Link](/home-assistant/integrations/cloud/) 才能让远程访问正常工作。
 - 只有管理员才能运行此动作。
-- 要再次关闭远程访问，请使用[禁用 Home Assistant Link 远程访问](/actions/cloud.remote_disconnect/)。
+- 要再次关闭远程访问，请使用[禁用 Home Assistant Link 远程访问](/home-assistant/actions/cloud.remote_disconnect/)。
 
 {% include actions/try_it.md %}
 

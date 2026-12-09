@@ -37,7 +37,7 @@ password:
   监控机油压力传感器。如果此传感器为*开启*状态，则表示机油压力存在问题。
 
 - **Load shed（负载削减）**  
-  监控受管负载的削减状态。如果此传感器为*开启*状态，则表示负载正在被削减。发电机最多可管理6个负载。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  监控受管负载的削减状态。如果此传感器为*开启*状态，则表示负载正在被削减。发电机最多可管理6个负载。[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ## 传感器
 

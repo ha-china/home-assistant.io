@@ -89,7 +89,7 @@ action: |
 
 ### 列出区域中的所有设备名称
 
-与 [`area_devices`](/template-functions/area_devices/) 结合使用，以显示区域中所有设备的名称。
+与 [`area_devices`](/home-assistant/template-functions/area_devices/) 结合使用，以显示区域中所有设备的名称。
 
 {% example %}
 template: |

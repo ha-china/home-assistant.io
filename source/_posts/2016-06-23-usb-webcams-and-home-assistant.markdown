@@ -9,8 +9,8 @@ categories: How-To
 og_image: /images/blog/2016-06-cranberry/social.png
 ---
 
-<img src='/images/blog/2016-06-cranberry/motion.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
-在过去的一个月里，我一直在思考将 USB 摄像头集成到 Home Assistant 中的方法。主要原因是这能让这些设备获得第二次生命，并使人们能够以低成本享受视频监控。有一些可选方案，比如 [pygame](http://www.pygame.org/hifi.html) 或 [SimpleCV](http://www.simplecv.org/)，但我从未完成过。借助 [Landrash](https://github.com/Landrash) 开发的[本地文件摄像头平台（Local File camera platform）](/integrations/local_file)和 [motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome)，你只需几个非常简单的步骤就能集成一个本地 USB 摄像头。
+<img src='/home-assistant/images/blog/2016-06-cranberry/motion.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
+在过去的一个月里，我一直在思考将 USB 摄像头集成到 Home Assistant 中的方法。主要原因是这能让这些设备获得第二次生命，并使人们能够以低成本享受视频监控。有一些可选方案，比如 [pygame](http://www.pygame.org/hifi.html) 或 [SimpleCV](http://www.simplecv.org/)，但我从未完成过。借助 [Landrash](https://github.com/Landrash) 开发的[本地文件摄像头平台（Local File camera platform）](/home-assistant/integrations/local_file)和 [motion](http://lavrsen.dk/foswiki/bin/view/Motion/WebHome)，你只需几个非常简单的步骤就能集成一个本地 USB 摄像头。
 
 在这篇博文中，我使用的是安装在 Foxconn nT-330i 上的 Fedora 24（很可能在其他发行版上也能运行）和 Home Assistant 0.22.1，摄像头是一个旧的 [Logitech QuickCam Orbit AF](http://support.logitech.com/en_us/product/quickcam-sphere-af) 和一个 [Logitech HD Webcam C270](http://support.logitech.com/en_us/product/hd-webcam-c270)。作为开始，只使用 QuickCam。暂时不设置多摄像头。
 
@@ -91,7 +91,7 @@ $ sudo motion
 [0] [NTC] [ALL] motion_startup: Logging to file (/var/log/motion.log)
 ```
 
-你的 `target_dir` 将开始充满来自摄像头的图像。`motion` 会创建一个名为 `lastsnap.jpg` 的符号链接，它始终指向最新的快照。我们将设置[本地文件摄像头平台（Local File camera platform）](/integrations/local_file)来使用这个文件。
+你的 `target_dir` 将开始充满来自摄像头的图像。`motion` 会创建一个名为 `lastsnap.jpg` 的符号链接，它始终指向最新的快照。我们将设置[本地文件摄像头平台（Local File camera platform）](/home-assistant/integrations/local_file)来使用这个文件。
 
 ```yaml
 camera:
@@ -101,13 +101,13 @@ camera:
 ```
 
 <p class='img'>
-  <img src='/images/blog/2016-06-cranberry/cam.png' />
+  <img src='/home-assistant/images/blog/2016-06-cranberry/cam.png' />
   运行中的"Cranberry cam"
 </p>
 
 连接了 USB 摄像头的机器也将成为一个网络摄像头服务器，因为 `motion` 内置的 HTTP 服务器默认是启用的。这意味着你可以将 USB 摄像头连接到网络中的另一台机器，在那里运行 `motion`，调整防火墙规则，然后使用 Home Assistant 来显示视频。只需访问 `http://[IP of your webcam host]:8081/` 即可查看视频流。当然，这比使用快照需要更强大的硬件。
 
-在这样的场景中，需要在你的 `configuration.yaml` 文件中配置一个[通用 MJPEG IP 摄像头（Generic MJPEG IP Camera）](/integrations/mjpeg)。
+在这样的场景中，需要在你的 `configuration.yaml` 文件中配置一个[通用 MJPEG IP 摄像头（Generic MJPEG IP Camera）](/home-assistant/integrations/mjpeg)。
 
 ```yaml
 camera:

@@ -17,7 +17,7 @@ ha_domain: roborock
 大多数扫地机器人使用混合通信模式。Home Assistant 使用本地通信进行命令和轮询，但在设置和回退控制方面依赖云端。
 
 - **S、QV、Qrevo 和 Saros 系列：** 完全支持。
-- **Q 系列：** 兼容性不一。虽然许多 Q 系列型号受支持，但较新的型号可能使用不同的协议，可能无法正常连接。如果您的型号不受支持，它可能通过原生 [Matter](/integrations/matter/) 集成提供部分本地控制。
+- **Q 系列：** 兼容性不一。虽然许多 Q 系列型号受支持，但较新的型号可能使用不同的协议，可能无法正常连接。如果您的型号不受支持，它可能通过原生 [Matter](/home-assistant/integrations/matter/) 集成提供部分本地控制。
 
 ### 非扫地机器人设备（依赖云端）
 
@@ -251,7 +251,7 @@ Vacuum（吸尘器）实体能够控制扫地机器人可以执行的大多数�
   - **Availability**：在提供 **Dock error** 传感器的受支持充电座上默认启用。
   - **Description**：在解决充电座错误的原因（例如，为空的清水箱加水）后，按下此按钮以确认当前的充电座错误。然后 Home Assistant 会刷新充电座状态。如果没有报告充电座错误，按下该按钮会显示错误且不发送任何命令。中断的清洁任务是否会恢复取决于设备。该按钮仅用于确认充电座错误。
 
-以下维护按钮允许您重置扫地机器人上的各种维护项目。按下维护按钮后无法撤销。因此，维护按钮[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，以确保不会被意外按下。
+以下维护按钮允许您重置扫地机器人上的各种维护项目。按下维护按钮后无法撤销。因此，维护按钮[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，以确保不会被意外按下。
 
 - **Reset sensor consumable**
   - **Description**：扫地机器人上的传感器预计在使用 30 小时后进行清洁。
@@ -328,7 +328,7 @@ Roborock Zeo One 目前通过 MQTT 连接公开一些实体 - 目前依赖云端
 不可以。当扫地机器人断开互联网连接时，它会阻止其本地 API，直到能够连接到 Roborock 服务器。不过，当通过 Matter 连接时，扫地机器人可以完全离线工作，但控制和传感器功能会受到限制。
 
 ### 支持哪些设备？
-如果您能将设备添加到 Roborock 应用中，那么它就是受支持的。不过，一些较旧的扫地机器人（如 Roborock S5）必须通过 Mi Home 应用连接，并可通过 [Xiaomi Miio](/integrations/xiaomi_miio/) 集成在 Home Assistant 中设置。
+如果您能将设备添加到 Roborock 应用中，那么它就是受支持的。不过，一些较旧的扫地机器人（如 Roborock S5）必须通过 Mi Home 应用连接，并可通过 [Xiaomi Miio](/home-assistant/integrations/xiaomi_miio/) 集成在 Home Assistant 中设置。
 
 ### 你们将支持哪些功能？
 我们正在努力为核心集成添加大量功能。我们已经逆向工程了超过 [100 个命令](https://python-roborock.readthedocs.io/en/latest/api_commands.html)。目前文档还非常简陋，我们正在寻找用户帮助我们使其更加完善。以下是我们计划添加到 Home Assistant Core 的一些功能。在添加这些功能的过程中，恳请您耐心等待。
@@ -363,7 +363,7 @@ Roborock 集成每 30 秒轮询一次您的扫地机器人，扫地机器人本�
 
 ### 区域清扫无法设置清扫次数
 
-[使用扫地机器人清洁区域](/actions/vacuum.clean_area/)动作和**按区域清扫**无法让您选择扫地机器人清洁每个房间的次数。要多次清洁房间，请改为发送带有 `repeat` 选项的 `app_segment_clean` 命令。请参阅[自动化：多次清洁房间](#automation-clean-rooms-more-than-once)。
+[使用扫地机器人清洁区域](/home-assistant/actions/vacuum.clean_area/)动作和**按区域清扫**无法让您选择扫地机器人清洁每个房间的次数。要多次清洁房间，请改为发送带有 `repeat` 选项的 `app_segment_clean` 命令。请参阅[自动化：多次清洁房间](#automation-clean-rooms-more-than-once)。
 
 ### 云端 API 的速率限制
 
@@ -496,7 +496,7 @@ action:
 
 ### 自动化：多次清洁房间
 
-让扫地机器人每天 10:00 清洁某些房间三次。要查找房间的 ID 编号，请使用[获取地图](/actions/roborock.get_maps/)动作。
+让扫地机器人每天 10:00 清洁某些房间三次。要查找房间的 ID 编号，请使用[获取地图](/home-assistant/actions/roborock.get_maps/)动作。
 
 - **触发器**：时间
   - **时间**：`10:00:00`

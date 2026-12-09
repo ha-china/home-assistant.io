@@ -41,8 +41,8 @@ areas() -> list[str]
 
 ## 须知
 
-- 返回的是区域 ID，而不是人类可读的名称。请与 [`area_name`](/template-functions/area_name/) 搭配使用，以获取用于显示的名称。
-- 该列表是无序的。如果你需要一致的顺序，请应用 [`| sort`](/template-functions/sort/)。
+- 返回的是区域 ID，而不是人类可读的名称。请与 [`area_name`](/home-assistant/template-functions/area_name/) 搭配使用，以获取用于显示的名称。
+- 该列表是无序的。如果你需要一致的顺序，请应用 [`| sort`](/home-assistant/template-functions/sort/)。
 
 {% include template_functions/try_it.md %}
 

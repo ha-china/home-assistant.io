@@ -131,7 +131,7 @@ condition: |
 - 目标必须是湿度传感器，或提供当前湿度读数的气候、加湿器或天气实体。
 {% include conditions/unavailable_targets.md %}
 - 湿度以百分比表示。室内舒适度一般在 40% 到 60% 之间。低于 30% 通常会感觉干燥，并可能刺激呼吸道。高于 65% 可能滋生霉菌和尘螨。
-- 此条件检查实体的_当前_湿度读数，而不是其目标设定值。要检查加湿器的目标设定值，请使用[加湿器目标湿度](/conditions/humidifier.is_target_humidity/)条件。
+- 此条件检查实体的_当前_湿度读数，而不是其目标设定值。要检查加湿器的目标设定值，请使用[加湿器目标湿度](/home-assistant/conditions/humidifier.is_target_humidity/)条件。
 - 当您使用传感器作为动态阈值时，其值在条件运行时读取。阈值不会被持续跟踪；它会在自动化每次触发时重新评估。
 
 {% include conditions/try_it.md %}

@@ -58,7 +58,7 @@ behavior:
 for:
   description: >
     警报器必须保持开启多长时间后触发器才会触发。
-    接受类似 `00:05:00` 的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    接受类似 `00:05:00` 的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -72,7 +72,7 @@ for:
 
 - 该触发器仅在警报器从已知的关闭状态变为开启时触发。
 - 如果警报器从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
-- 要在警报器停止时做出反应，请使用[警报器已关闭](/triggers/siren.turned_off/)。
+- 要在警报器停止时做出反应，请使用[警报器已关闭](/home-assistant/triggers/siren.turned_off/)。
 
 {% include triggers/try_it.md %}
 

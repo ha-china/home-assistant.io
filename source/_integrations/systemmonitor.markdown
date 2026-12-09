@@ -12,7 +12,7 @@ ha_domain: systemmonitor
 
 {% note %}
 
-所有实体（entity）默认都是禁用的，您需要[启用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才能使用它们。
+所有实体（entity）默认都是禁用的，您需要[启用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才能使用它们。
 
 所有传感器也被标记为诊断类，不会自动添加到自动仪表盘中。
 

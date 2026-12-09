@@ -57,7 +57,7 @@ behavior:
   default: any
 for:
   description: |
-    遥控器必须已关闭多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 要求遥控器已关闭至少五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    遥控器必须已关闭多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 要求遥控器已关闭至少五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -70,8 +70,8 @@ for:
 ## 了解更多
 
 {% include conditions/unavailable_targets.md entities="remotes" %}
-- 若要改为在遥控器处于开启状态时限制自动化，请使用[遥控器已开启](/conditions/remote.is_on/)。
-- 与[遥控器已关闭](/triggers/remote.turned_off/)触发器配合使用，仅在发生关闭转换时作出反应。
+- 若要改为在遥控器处于开启状态时限制自动化，请使用[遥控器已开启](/home-assistant/conditions/remote.is_on/)。
+- 与[遥控器已关闭](/home-assistant/triggers/remote.turned_off/)触发器配合使用，仅在发生关闭转换时作出反应。
 
 {% include conditions/try_it.md %}
 

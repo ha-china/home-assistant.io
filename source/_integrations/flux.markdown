@@ -13,7 +13,7 @@ related:
 
 白天（在 `start_time` 和 `sunset_time` 之间），灯光会从 `start_colortemp` 渐变到 `sunset_colortemp`。日落之后（在 `sunset_time` 和 `stop_time` 之间），灯光会从 `sunset_colortemp` 渐变到 `stop_colortemp`。如果在 `stop_time` 之后灯光仍然开启，它会继续将灯光调整为 `stop_colortemp`，直到灯光被关闭。渐变效果是通过定期更新灯光来实现的。
 
-`sunset_time` 的值会根据您在 [Home Assistant 配置](/docs/configuration/basic)中指定的位置自动计算。
+`sunset_time` 的值会根据您在 [Home Assistant 配置](/home-assistant/docs/configuration/basic)中指定的位置自动计算。
 
 色温以开尔文（kelvin）为单位指定，可接受的值介于 1000 到 40000 开尔文之间。数值越低看起来越偏红，数值越高看起来越偏白。
 

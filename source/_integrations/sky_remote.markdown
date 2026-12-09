@@ -24,7 +24,7 @@ host:
 
 ## 遥控器
 
-Sky Remote 平台会为该设备创建一个 [Remote](/integrations/remote/) 实体（entity）。此实体允许您通过 [**发送遥控命令**](/actions/remote.send_command/) 动作（action）发送命令。它还支持 [**通过遥控器打开**](/actions/remote.turn_on/) 和 [**通过遥控器关闭**](/actions/remote.turn_off/) 动作。
+Sky Remote 平台会为该设备创建一个 [Remote](/home-assistant/integrations/remote/) 实体（entity）。此实体允许您通过 [**发送遥控命令**](/home-assistant/actions/remote.send_command/) 动作（action）发送命令。它还支持 [**通过遥控器打开**](/home-assistant/actions/remote.turn_on/) 和 [**通过遥控器关闭**](/home-assistant/actions/remote.turn_off/) 动作。
 
 ### 在自动化中发送遥控命令
 

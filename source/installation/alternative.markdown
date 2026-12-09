@@ -13,8 +13,8 @@ The Container section comes from source/_includes/installation/container.md.
 - [在虚拟机中运行 Home Assistant Operating System](#install-home-assistant-operating-system)：在你已使用的虚拟机管理程序（hypervisor）上的虚拟机中运行 {% term "Home Assistant Operating System" %}。例如 Proxmox 或 VMware ESXi。
 - [在 NAS 上运行 Home Assistant Container](#install-home-assistant-container)：使用 {% term "Home Assistant Container" %}，Home Assistant 在你的 Synology 或 QNAP NAS 上的容器中运行。Container 安装类型不支持 {% term apps %}。
 
-如果你不熟悉虚拟机，请改用 [Home Assistant Green](/green/)。它已预装 Home Assistant。
-你也可以将 Home Assistant Operating System 直接安装到 [Raspberry Pi](/installation/raspberrypi) 或 [ODROID](/installation/odroid) 上。
+如果你不熟悉虚拟机，请改用 [Home Assistant Green](/home-assistant/green/)。它已预装 Home Assistant。
+你也可以将 Home Assistant Operating System 直接安装到 [Raspberry Pi](/home-assistant/installation/raspberrypi) 或 [ODROID](/home-assistant/installation/odroid) 上。
 
 ## 安装 Home Assistant Operating System
 
@@ -23,7 +23,7 @@ The Container section comes from source/_includes/installation/container.md.
 前提条件：
 
 - 一个虚拟机管理程序。例如 Proxmox 或 VMware ESXi。
-  - 如果你在自己的电脑上使用 VirtualBox 或 KVM，请按照 [Windows](/installation/windows/)、[macOS](/installation/macos/) 或 [Linux](/installation/linux/) 的步骤操作。
+  - 如果你在自己的电脑上使用 VirtualBox 或 KVM，请按照 [Windows](/home-assistant/installation/windows/)、[macOS](/home-assistant/installation/macos/) 或 [Linux](/home-assistant/installation/linux/) 的步骤操作。
 
 ### 下载合适的镜像
 
@@ -55,7 +55,7 @@ The Container section comes from source/_includes/installation/container.md.
 
     If you change the network adapter type after installation, reset the network configuration afterwards. The hypervisor assigns the new adapter a different PCI slot, which changes the network interface name inside the virtual machine. The stored network profile no longer matches, and the machine starts up without network access.
 
-    Resetting removes the saved settings of all network interfaces, not only the one that changed, such as static IP addresses. After the restart, set them up again. For the steps, refer to [Setting a static IP address](/docs/configuration/network/#setting-a-static-ip-address).
+    Resetting removes the saved settings of all network interfaces, not only the one that changed, such as static IP addresses. After the restart, set them up again. For the steps, refer to [Setting a static IP address](/home-assistant/docs/configuration/network/#setting-a-static-ip-address).
 
     To reset the network configuration, open the virtual machine console, enter `login` at the `ha >` prompt, and run:
 

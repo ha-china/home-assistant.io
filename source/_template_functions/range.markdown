@@ -99,7 +99,7 @@ output: "[5, 4, 3, 2, 1]"
 ## 需要知道
 
 - 结束值是排他的，因此 `range(1, 5)` 会生成 `1, 2, 3, 4`。
-- 添加 [`| list`](/template-functions/list/) 以将 range 具体化，用于长度检查或打印。生成器无法重复使用。
+- 添加 [`| list`](/home-assistant/template-functions/list/) 以将 range 具体化，用于长度检查或打印。生成器无法重复使用。
 - 向下计数需要负步长。使用默认步长的 `range(5, 0)` 会返回空序列。
 
 {% include template_functions/try_it.md %}
@@ -126,7 +126,7 @@ output: |
 
 ### 统计打开的窗户
 
-将 `range` 与 [`namespace`](/template-functions/namespace/) 结合使用，统计有多少个带编号的窗户传感器处于打开状态。
+将 `range` 与 [`namespace`](/home-assistant/template-functions/namespace/) 结合使用，统计有多少个带编号的窗户传感器处于打开状态。
 
 {% example %}
 template: |

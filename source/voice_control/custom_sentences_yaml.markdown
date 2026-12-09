@@ -13,7 +13,7 @@ related:
     title: 查看现有意图
 ---
 
-可以在 `configuration.yaml` 文件的 [`conversation`](/integrations/conversation/) 配置中添加意图（intent）和句子：
+可以在 `configuration.yaml` 文件的 [`conversation`](/home-assistant/integrations/conversation/) 配置中添加意图（intent）和句子：
 
 
 ```yaml
@@ -27,7 +27,7 @@ conversation:
 
 这扩展了 `HassTurnOn` 意图的默认英语句子，使您除了可以说“打开厨房的灯”之外，还可以说“激活厨房的灯”。
 
-也可以添加新的意图，并使用 [`intent_script`](/integrations/intent_script/) 集成来定义其响应和动作：
+也可以添加新的意图，并使用 [`intent_script`](/home-assistant/integrations/intent_script/) 集成来定义其响应和动作：
 
 
 ```yaml
@@ -110,6 +110,6 @@ responses:
 
 ## 相关设备和安装教程
 
-- [自定义句子主页面](/voice_control/custom_sentences)
-- [13 美元的 Home Assistant 语音助手](/voice_control/thirteen-usd-voice-remote/)
-- [S3-BOX-3 语音助手](/voice_control/s3_box_voice_assistant/)
+- [自定义句子主页面](/home-assistant/voice_control/custom_sentences)
+- [13 美元的 Home Assistant 语音助手](/home-assistant/voice_control/thirteen-usd-voice-remote/)
+- [S3-BOX-3 语音助手](/home-assistant/voice_control/s3_box_voice_assistant/)

@@ -13,7 +13,7 @@ og_image: /images/blog/2015-12-release-09/facebook-09.png
 
 已经过去几周了，但我们为大家打磨出了一个不错的新版 Home Assistant！
 
-<img src='/images/supported_brands/homematic.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='238' /><img src='/images/supported_brands/ecobee.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='238' /><img src='/images/supported_brands/influxdb.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='238' />
+<img src='/home-assistant/images/supported_brands/homematic.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='238' /><img src='/home-assistant/images/supported_brands/ecobee.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='238' /><img src='/home-assistant/images/supported_brands/influxdb.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='238' />
 
  - 新增[门锁组件]，包含 [Wink][lock.wink] 支持（[@miniconfig]）
  - 新增[二元传感器组件]，包含 [aRest][binary_sensor.arest] 和 [MQTT][binary_sensor.mqtt] 支持（[@fabaff]）
@@ -45,5 +45,5 @@ og_image: /images/blog/2015-12-release-09/facebook-09.png
 [@goir]: https://github.com/goir
 
 <p class='img'>
-<img src='/images/screenshots/lock-and-rollershutter-card.png'>
+<img src='/home-assistant/images/screenshots/lock-and-rollershutter-card.png'>
 </p>

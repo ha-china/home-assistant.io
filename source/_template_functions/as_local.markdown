@@ -48,7 +48,7 @@ as_local(
 {% function_parameters %}
 value:
   description: >
-    要转换为本地时区的 datetime 对象。必须是 datetime 对象，而不是字符串。如果您的值是字符串，请先使用 [`as_datetime`](/template-functions/as_datetime/)。
+    要转换为本地时区的 datetime 对象。必须是 datetime 对象，而不是字符串。如果您的值是字符串，请先使用 [`as_datetime`](/home-assistant/template-functions/as_datetime/)。
   required: true
   type: datetime
 {% endfunction_parameters %}
@@ -65,7 +65,7 @@ output: "2024-03-15 14:30:00.123456+01:00"
 
 ## 注意事项
 
-- 输入必须是 datetime 对象，而不是字符串。如果您的值是字符串，请先通过 [`as_datetime`](/template-functions/as_datetime/) 处理。
+- 输入必须是 datetime 对象，而不是字符串。如果您的值是字符串，请先通过 [`as_datetime`](/home-assistant/template-functions/as_datetime/) 处理。
 - 朴素 datetime（naive datetime，不含时区信息）会被视为您的 Home Assistant 时区中的本地时间。`as_local` 会添加该时区而不更改时间。
 - 夏令时转换会根据 Home Assistant 配置的时区自动处理。
 
@@ -86,7 +86,7 @@ output: "14:30"
 
 ### 将 UTC datetime 字符串转换为本地时间
 
-首先使用 [`as_datetime`](/template-functions/as_datetime/) 解析字符串，然后转换为本地时间。
+首先使用 [`as_datetime`](/home-assistant/template-functions/as_datetime/) 解析字符串，然后转换为本地时间。
 
 {% example %}
 template: '{{ as_datetime("2024-03-15T13:30:00+00:00") | as_local }}'

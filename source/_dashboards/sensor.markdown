@@ -15,7 +15,7 @@ related:
 传感器卡片可让你快速概览传感器的状态，并可通过可选图表将以时间变化可视化。
 
 <p class='img'>
-  <img src='/images/dashboards/sensor.png' alt='传感器卡片的屏幕截图'>
+  <img src='/home-assistant/images/dashboards/sensor.png' alt='传感器卡片的屏幕截图'>
   传感器卡片的屏幕截图。
 </p>
 
@@ -42,7 +42,7 @@ icon:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 color: 
   required: false 
@@ -84,12 +84,12 @@ limits:
       default: 所显示值中的最大样本。
 theme:
   required: false
-  description: 使用任意已加载的主题覆盖此卡片所用的主题。有关主题的详细信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任意已加载的主题覆盖此卡片所用的主题。有关主题的详细信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 {% endconfiguration %}
 
 {% note %}
-`hours_to_show` 选项控制图表中显示的历史数据的时间范围。可用历史数据的数量取决于 Recorder 的 `purge_keep_days` 设置。默认情况下，Recorder 会清除超过 10 天的数据。有关详细信息，请参阅 [Recorder 集成文档](/integrations/recorder/#purge_keep_days)。
+`hours_to_show` 选项控制图表中显示的历史数据的时间范围。可用历史数据的数量取决于 Recorder 的 `purge_keep_days` 设置。默认情况下，Recorder 会清除超过 10 天的数据。有关详细信息，请参阅 [Recorder 集成文档](/home-assistant/integrations/recorder/#purge_keep_days)。
 {% endnote %}
 
 ### 示例

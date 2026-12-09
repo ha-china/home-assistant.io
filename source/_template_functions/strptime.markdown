@@ -17,7 +17,7 @@ related_functions:
 
 `strptime` 模板函数根据你指定的格式解析日期/时间字符串，并返回一个 {% term datetime %} 对象。给它一个类似 "15/03/2024 14:30" 的字符串，以及与之匹配的格式 "%d/%m/%Y %H:%M"，它就会把文本转换成可以使用的 datetime 对象。
 
-虽然 [`as_datetime`](/template-functions/as_datetime/) 可以自动处理 ISO 8601 格式的字符串，但许多 {% term sensors %} 和外部数据源提供的日期格式并不标准。天气服务可能返回 "March 15, 2024"，日历集成（integration）可能给你 "15/03/2024"，或者自定义传感器可能报告 "2024.03.15 14:30"。`strptime` 让你通过准确告知字符串的结构来解析任何日期格式。格式代码遵循 Python 的 strftime/strptime 约定。
+虽然 [`as_datetime`](/home-assistant/template-functions/as_datetime/) 可以自动处理 ISO 8601 格式的字符串，但许多 {% term sensors %} 和外部数据源提供的日期格式并不标准。天气服务可能返回 "March 15, 2024"，日历集成（integration）可能给你 "15/03/2024"，或者自定义传感器可能报告 "2024.03.15 14:30"。`strptime` 让你通过准确告知字符串的结构来解析任何日期格式。格式代码遵循 Python 的 strftime/strptime 约定。
 
 {% include template_functions/usage.md %}
 
@@ -85,7 +85,7 @@ output: "unknown"
 
 ## 需要知道的事
 
-- 返回的 datetime 不附带时区，除非格式字符串中包含时区（例如，使用 `%z`）。请将其与另一个无时区的 datetime 比较，或在与 [`now`](/template-functions/now/) 比较之前添加时区。
+- 返回的 datetime 不附带时区，除非格式字符串中包含时区（例如，使用 `%z`）。请将其与另一个无时区的 datetime 比较，或在与 [`now`](/home-assistant/template-functions/now/) 比较之前添加时区。
 - 缺失的组成部分默认为其最小值。只解析时间的格式会给你一个 `1900-01-01` 的 datetime。
 - 格式字符串必须与输入完全匹配。多余的空格、不同的分隔符或月份名称大小写不匹配都会导致解析失败。
 

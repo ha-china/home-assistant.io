@@ -144,9 +144,9 @@ ha_domain: pushover
 
 ## 示例
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
-下面显示了由 Alexa 集成针对某个意图（intent）触发的通知示例，其中还使用了[模板](/docs/templating/)来生成消息：
+下面显示了由 Alexa 集成针对某个意图（intent）触发的通知示例，其中还使用了[模板](/home-assistant/docs/templating/)来生成消息：
 
 ```yaml
 # Example configuration.yaml entries

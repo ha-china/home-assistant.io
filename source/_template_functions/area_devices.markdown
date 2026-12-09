@@ -16,7 +16,7 @@ related_functions:
   - area_name
 ---
 
-`area_devices` 模板函数返回属于给定{% term area %}的设备 ID 列表。您可以通过区域名称或其内部 ID 来指定区域。虽然 [`area_entities`](/template-functions/area_entities/) 为您提供单个{% term entity %}的 ID，但 `area_devices` 为您提供{% term devices %}本身。
+`area_devices` 模板函数返回属于给定{% term area %}的设备 ID 列表。您可以通过区域名称或其内部 ID 来指定区域。虽然 [`area_entities`](/home-assistant/template-functions/area_entities/) 为您提供单个{% term entity %}的 ID，但 `area_devices` 为您提供{% term devices %}本身。
 
 当您需要在设备层面而非实体层面进行操作时，这非常有用。例如，您可能想统计一个房间里有多少物理设备、检查某个特定设备是否已分配给某个区域，或者遍历所有设备以查找它们的属性。每个设备可以拥有多个实体，因此同一区域的设备列表通常比实体列表更短。
 
@@ -65,7 +65,7 @@ area_name_or_id:
 
 - 当区域没有设备或名称不匹配时，返回一个空列表。它不会抛出错误。
 - 一个设备只能属于一个区域。直接分配给某个区域但未通过设备分配的实体不包含在此列表中。
-- 该列表包含的是设备 ID，而不是实体 ID。使用 [`device_entities`](/template-functions/device_entities/) 可以获取每个设备的实体。
+- 该列表包含的是设备 ID，而不是实体 ID。使用 [`device_entities`](/home-assistant/template-functions/device_entities/) 可以获取每个设备的实体。
 
 {% include template_functions/try_it.md %}
 
@@ -83,7 +83,7 @@ output: "5"
 
 ### 获取区域中每个设备的名称
 
-遍历区域中的所有设备，并使用 [`device_name`](/template-functions/device_name/) 显示它们的名称。
+遍历区域中的所有设备，并使用 [`device_name`](/home-assistant/template-functions/device_name/) 显示它们的名称。
 
 {% example %}
 template: |

@@ -57,7 +57,7 @@ behavior:
 for:
   description: >
     警报器必须保持开启多长时间条件才通过。
-    接受类似 `00:05:00` 的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    接受类似 `00:05:00` 的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,7 +71,7 @@ for:
 
 {% include conditions/unavailable_targets.md entities="sirens" %}
 - 使用 **全部** 行为时，只有每个目标警报器都在所选时间内保持开启，条件才通过。
-- 要检查警报器是否未在鸣响，请使用[警报器已关闭](/conditions/siren.is_off/)。
+- 要检查警报器是否未在鸣响，请使用[警报器已关闭](/home-assistant/conditions/siren.is_off/)。
 
 {% include conditions/try_it.md %}
 

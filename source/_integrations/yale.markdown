@@ -93,20 +93,20 @@ Home Assistant 目前支持以下设备类型：
 
 继 Yale 的母公司 Assa Abloy 于 2017 年收购 Yale 之后，大多数较新的设备都使用 Yale Home 品牌。
 
-[Yale Access Bluetooth](/integrations/yalexs_ble) 集成可通过蓝牙对许多使用相同系统的 Yale Home 锁进行本地控制。
+[Yale Access Bluetooth](/home-assistant/integrations/yalexs_ble) 集成可通过蓝牙对许多使用相同系统的 Yale Home 锁进行本地控制。
 
 对于支持 Yale Access 系统的锁，Yale 集成可以保持您的离线访问密钥为最新，以确保您可以通过蓝牙操作您的锁。要使离线密钥更新正常工作，必须满足以下要求：
 
 - Yale 集成必须支持该锁。
-- [Yale Access Bluetooth 集成](/integrations/yalexs_ble)必须支持该锁。
+- [Yale Access Bluetooth 集成](/home-assistant/integrations/yalexs_ble)必须支持该锁。
 - 蓝牙集成必须处于活动状态且正常工作。
-- 该锁必须可被 [Yale Access Bluetooth 集成](/integrations/yalexs_ble)发现。
+- 该锁必须可被 [Yale Access Bluetooth 集成](/home-assistant/integrations/yalexs_ble)发现。
 - 使用 Yale 集成登录的账户必须拥有离线密钥。
 
 ### 离线密钥更新故障排除
 
 - 如果您不知道哪个账户拥有离线密钥，请使用每个不同的 Owner 账户配置 Yale 集成，直到找到持有密钥的那个账户。您可能需要创建一个新的所有者账户并授予该账户访问您锁的权限，以强制密钥与云服务同步。
-- 确保锁在范围内且可被 [Yale Access Bluetooth 集成](/integrations/yalexs_ble)发现。
+- 确保锁在范围内且可被 [Yale Access Bluetooth 集成](/home-assistant/integrations/yalexs_ble)发现。
 
 ## 通过锁操作进行在场检测
 

@@ -6,7 +6,7 @@ description: 2020 年 12 月 13 日，我们将举办首届线上 Home Assistant
 og_image: /images/conference/social.png
 ---
 
-<img src='/images/conference/conference-header.png' alt='Home Assistant Conference header' class='no-shadow'>
+<img src='/home-assistant/images/conference/conference-header.png' alt='Home Assistant Conference header' class='no-shadow'>
 <br><br>
 
 Home Assistant 大会是一项旨在庆祝社区的线上活动。在这里，Home Assistant 社区将分享他们的想法、创作和重要里程碑。活动将于 2020 年 12 月 13 日举行。
@@ -29,7 +29,7 @@ Home Assistant 创始人 Paulus Schoutsen 将在其他 Home Assistant 开发者�
 
 开幕主题演讲将主要聚焦过去一年所完成的工作。闭幕主题演讲将预告即将到来的各种新亮点。
 
-<img src='/images/conference/schedule.png' alt='Home Assistant Conference schedule' class='no-shadow'>
+<img src='/home-assistant/images/conference/schedule.png' alt='Home Assistant Conference schedule' class='no-shadow'>
 
 日程也可在我们的 Hopin 页面上查看，那里有关于演讲者的更多信息。
 

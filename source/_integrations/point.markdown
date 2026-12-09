@@ -36,7 +36,7 @@ Point 网关可实现与 [Minut Point](https://minut.com/) 的集成。
   - [传感器](#sensor)
 
 {% note %}
-Point 只是偶尔处于活动状态，因此[传感器](#sensor)大约每小时才更新一次。不过，[二进制传感器](#binary-sensor)通过[云端推送](/blog/2016/02/12/classifying-the-internet-of-things/#cloud-pushing-new-state)进行更新，因此变化几乎是即时的。
+Point 只是偶尔处于活动状态，因此[传感器](#sensor)大约每小时才更新一次。不过，[二进制传感器](#binary-sensor)通过[云端推送](/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#cloud-pushing-new-state)进行更新，因此变化几乎是即时的。
 {% endnote %}
 
 ## 警报器

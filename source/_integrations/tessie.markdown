@@ -328,10 +328,10 @@ ha_domain: tessie
 
 ## 能源仪表盘
 
-能源历史传感器提供可直接在[能源仪表盘](/docs/energy/)上使用的累计能量值（kWh）。
+能源历史传感器提供可直接在[能源仪表盘](/home-assistant/docs/energy/)上使用的累计能量值（kWh）。
 
-或者，可以使用[模板传感器（Template Sensor）](/integrations/template/)从 `Battery power` 和 `Grid power` 传感器计算能量流，将正值和负值分离为正向输入和输出值。
-然后，`Load power`、`Solar power` 和模板传感器可以使用 [Riemann Sum](/integrations/integration/) 将其瞬时功率（kW）值转换为累计能量值（kWh），
+或者，可以使用[模板传感器（Template Sensor）](/home-assistant/integrations/template/)从 `Battery power` 和 `Grid power` 传感器计算能量流，将正值和负值分离为正向输入和输出值。
+然后，`Load power`、`Solar power` 和模板传感器可以使用 [Riemann Sum](/home-assistant/integrations/integration/) 将其瞬时功率（kW）值转换为累计能量值（kWh），
 随后即可在能源仪表盘中使用。
 
 ## 示例
@@ -509,7 +509,7 @@ Tessie 需要特定的 Tesla 账户权限才能正常运行。如果某些功能
 
 ## 诊断
 
-Tessie 集成支持[诊断数据收集](/docs/configuration/troubleshooting/#download-diagnostics)以帮助排除问题。如果您在使用该集成时遇到问题，可以下载诊断信息以便在报告问题时附上。
+Tessie 集成支持[诊断数据收集](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)以帮助排除问题。如果您在使用该集成时遇到问题，可以下载诊断信息以便在报告问题时附上。
 
 诊断数据包含从 Tessie 接收到的所有设备 API 数据的完整副本。这些信息有助于开发人员调查问题。
 

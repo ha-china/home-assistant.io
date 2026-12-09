@@ -13,13 +13,13 @@ related:
 
 ## 在 YAML 中编辑常规设置
 
-Home Assistant Core 集成还负责常规设置。这些设置在初始引导过程中定义，但之后你可以在 {% my general title="**Settings** > **System** > **General**" %} 下进行更改。有关详细步骤，请参阅[基本设置](/docs/configuration/basic/)。
+Home Assistant Core 集成还负责常规设置。这些设置在初始引导过程中定义，但之后你可以在 {% my general title="**Settings** > **System** > **General**" %} 下进行更改。有关详细步骤，请参阅[基本设置](/home-assistant/docs/configuration/basic/)。
 
 如果你更喜欢使用 YAML 编辑，可以在 {% term "`configuration.yaml`" %} 文件中定义常规设置。
 请注意，对于某些设置，如果它们是在 YAML 中定义的，则无法从 UI 中编辑。它们将显示为灰色或不可访问。
 
 <p class='img'>
-    <img class="no-shadow" src='/images/docs/configuration/coordinates-defined-in-yaml.png' alt='Screenshot showing coordinates cannot be edited because they are defined in configuration.yaml file'>
+    <img class="no-shadow" src='/home-assistant/images/docs/configuration/coordinates-defined-in-yaml.png' alt='Screenshot showing coordinates cannot be edited because they are defined in configuration.yaml file'>
     截图显示坐标无法编辑，因为它们是在 configuration.yaml 文件中定义的。
 </p>
 
@@ -131,7 +131,7 @@ country:
   required: false
   type: string
 debug:
-  description: 开启额外检查，将集成中的编程错误报告到日志。面向开发人员。要从集成获取更详细的日志消息，请改用[调试日志](/docs/configuration/troubleshooting/#enabling-debug-logging)。
+  description: 开启额外检查，将集成中的编程错误报告到日志。面向开发人员。要从集成获取更详细的日志消息，请改用[调试日志](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)。
   required: false
   type: boolean
   default: false
@@ -146,7 +146,7 @@ webrtc:
 Home Assistant Core 集成还负责实体设置。
 默认情况下，你的所有设备都将可见，并具有由其域确定的默认图标。你可以通过更改其中一些参数来自定义首页的外观和感觉。这可以通过覆盖特定实体的属性来完成。
 
-其中大多数设置可以从 UI 中更改。有关详细步骤，请参阅[自定义实体](/docs/configuration/customizing-entities/)。
+其中大多数设置可以从 UI 中更改。有关详细步骤，请参阅[自定义实体](/home-assistant/docs/configuration/customizing-entities/)。
 
 如果你更喜欢使用 YAML 编辑，可以在 {% term "`configuration.yaml`" %} 文件中定义常规设置。
 
@@ -154,7 +154,7 @@ Home Assistant Core 集成还负责实体设置。
 
 {% configuration customize %}
 friendly_name:
-  description: "Sets the `friendly_name` state attribute of the entity. [Templates](/docs/templating/) and some integrations use this attribute. The UI shows this name only for entities without a [unique ID](/faq/unique_id/). To rename an entity that has a unique ID, use the UI instead, as described in [Changing the attributes of an entity](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)."
+  description: "Sets the `friendly_name` state attribute of the entity. [Templates](/home-assistant/docs/templating/) and some integrations use this attribute. The UI shows this name only for entities without a [unique ID](/home-assistant/faq/unique_id/). To rename an entity that has a unique ID, use the UI instead, as described in [Changing the attributes of an entity](/home-assistant/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)."
   required: false
   type: string
 entity_picture:
@@ -176,7 +176,7 @@ device_class:
   type: device_class
   default: None
 unit_of_measurement:
-  description: 定义测量单位（如有）。对于具有 `device_class` 的传感器，单位必须是[该设备类别列出的单位](/integrations/sensor/#list-of-available-device-classes)之一。这也会影响历史可视化中作为连续值的图形呈现。缺少 `unit_of_measurement` 的传感器显示为离散值。
+  description: 定义测量单位（如有）。对于具有 `device_class` 的传感器，单位必须是[该设备类别列出的单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。这也会影响历史可视化中作为连续值的图形呈现。缺少 `unit_of_measurement` 的传感器显示为离散值。
   required: false
   type: string
   default: None
@@ -193,17 +193,17 @@ initial_state:
 
 目前以下平台支持设备类别：
 
-- [二进制传感器](/integrations/binary_sensor/#device-class)
-- [按钮](/integrations/button/#device-class)
-- [窗帘](/integrations/cover/#device-class)
-- [事件](/integrations/event/#device-class)
-- [加湿器](/integrations/humidifier/#device-class)
-- [媒体播放器](/integrations/media_player/#device-class)
-- [数字](/integrations/number/#device-class)
-- [传感器](/integrations/sensor#device-class)
-- [开关](/integrations/switch/#device-class)
-- [更新](/integrations/update/#device-class)
-- [阀门](/integrations/valve/#device-class)
+- [二进制传感器](/home-assistant/integrations/binary_sensor/#device-class)
+- [按钮](/home-assistant/integrations/button/#device-class)
+- [窗帘](/home-assistant/integrations/cover/#device-class)
+- [事件](/home-assistant/integrations/event/#device-class)
+- [加湿器](/home-assistant/integrations/humidifier/#device-class)
+- [媒体播放器](/home-assistant/integrations/media_player/#device-class)
+- [数字](/home-assistant/integrations/number/#device-class)
+- [传感器](/home-assistant/integrations/sensor#device-class)
+- [开关](/home-assistant/integrations/switch/#device-class)
+- [更新](/home-assistant/integrations/update/#device-class)
+- [阀门](/home-assistant/integrations/valve/#device-class)
 
 有关支持的设备类别列表，请参阅相应平台的文档。
 
@@ -310,7 +310,7 @@ homeassistant:
 - 选择 **Later** 暂时隐藏该栏。这会为所有管理员、在所有设备上隐藏它。隐藏的重启栏会在另一个集成请求重启时重新出现。隐藏的重新引导栏只会在需要新的重新引导时重新出现。
 - 在 {% my config title="**Settings**" %} 下，该栏始终显示。当它显示重启时，还会列出请求重启的集成。侧边栏中的 **Settings** 项也会对此进行计数。
 
-重启或重新引导在完成之前一直处于待处理状态，即使你选择了 **Later** 也是如此。要在自动化中对此做出反应，请使用[需要重启](/triggers/homeassistant.restart_required/)和[需要主机重新引导](/triggers/homeassistant.host_reboot_required/)触发器，以及[需要重启](/conditions/homeassistant.restart_required/)和[需要主机重新引导](/conditions/homeassistant.host_reboot_required/)条件。
+重启或重新引导在完成之前一直处于待处理状态，即使你选择了 **Later** 也是如此。要在自动化中对此做出反应，请使用[需要重启](/home-assistant/triggers/homeassistant.restart_required/)和[需要主机重新引导](/home-assistant/triggers/homeassistant.host_reboot_required/)触发器，以及[需要重启](/home-assistant/conditions/homeassistant.restart_required/)和[需要主机重新引导](/home-assistant/conditions/homeassistant.host_reboot_required/)条件。
 
 ## Home Assistant Core 自动化示例
 

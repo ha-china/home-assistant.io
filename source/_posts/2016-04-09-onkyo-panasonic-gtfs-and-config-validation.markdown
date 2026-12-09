@@ -16,7 +16,7 @@ categories:
 
 另一项重要内容是新增了 GTFS 支持。你可能并不知道，GTFS 是世界各地公共交通公司用来发布时刻表的标准。这意味着你现在可以直接在前端中看到下一班公交车/火车等的发车时间。
 
-<img src='/images/supported_brands/onkyo.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/loop.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/panasonic.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
+<img src='/home-assistant/images/supported_brands/onkyo.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/loop.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/panasonic.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
  - 配置校验（[@balloob]、[@jaharkes]）
  - 传感器：[GTFS] 支持（公共交通开放标准）（[@robbiet480]）

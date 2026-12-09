@@ -58,7 +58,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 传感器必须保持干燥多长时间条件才通过。接受 `HH:MM:SS` 格式的时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 传感器必须保持干燥多长时间条件才通过。接受 `HH:MM:SS` 格式的时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -72,8 +72,8 @@ for:
 
 - 此条件适用于具有 **moisture** 设备类别的二进制传感器，例如水浸传感器。
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 要检查相反的状态，请使用[检测到水汽](/conditions/moisture.is_detected/)。
-- 对于基于百分比的水汽读数（例如土壤湿度探头），请改用[水汽等级](/conditions/moisture.is_value/)。
+- 要检查相反的状态，请使用[检测到水汽](/home-assistant/conditions/moisture.is_detected/)。
+- 对于基于百分比的水汽读数（例如土壤湿度探头），请改用[水汽等级](/home-assistant/conditions/moisture.is_value/)。
 
 {% include conditions/try_it.md %}
 

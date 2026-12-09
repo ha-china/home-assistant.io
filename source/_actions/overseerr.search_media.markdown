@@ -6,7 +6,7 @@ response: required
 description: "在 Seerr 中搜索媒体。"
 ---
 
-**Seerr: 搜索媒体**动作会在 Seerr 中搜索电影和剧集。结果中包含媒体 ID，你可以使用它通过[请求媒体](/actions/overseerr.request_media/)动作创建媒体请求。
+**Seerr: 搜索媒体**动作会在 Seerr 中搜索电影和剧集。结果中包含媒体 ID，你可以使用它通过[请求媒体](/home-assistant/actions/overseerr.request_media/)动作创建媒体请求。
 
 例如，你可以使用结果来请求第一个匹配项。
 
@@ -68,7 +68,7 @@ query:
 
 {% include actions/response.md %}
 
-响应包含一个 `results` 列表。每一项描述一个匹配的电影或剧集，包括其媒体类型以及可配合[请求媒体](/actions/overseerr.request_media/)动作使用的媒体 ID。
+响应包含一个 `results` 列表。每一项描述一个匹配的电影或剧集，包括其媒体类型以及可配合[请求媒体](/home-assistant/actions/overseerr.request_media/)动作使用的媒体 ID。
 
 {% include actions/try_it.md %}
 

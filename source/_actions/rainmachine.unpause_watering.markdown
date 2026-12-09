@@ -8,7 +8,7 @@ related_actions:
   - rainmachine.stop_all
 ---
 
-**RainMachine: 恢复所有浇水**动作会恢复 RainMachine 控制器上所有通过[暂停所有浇水](/actions/rainmachine.pause_watering/)暂停的浇水活动。当你希望浇水在暂停期限自然结束之前继续进行时，可以使用此动作。
+**RainMachine: 恢复所有浇水**动作会恢复 RainMachine 控制器上所有通过[暂停所有浇水](/home-assistant/actions/rainmachine.pause_watering/)暂停的浇水活动。当你希望浇水在暂停期限自然结束之前继续进行时，可以使用此动作。
 
 {% include actions/ui_header.md %}
 

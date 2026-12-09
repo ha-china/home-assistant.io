@@ -17,7 +17,7 @@ Home Assistant 0.90 来了，简直太棒了。这个版本包含了太多酷炫
 有关其工作原理的更多信息，请查看[文档](https://www.nabucasa.com/config/remote/)，或收听[最新一期 Home Assistant Podcast](https://hasspodcast.io/ha046/)。
 
 <p class='img'>
-<img src='/images/blog/2019-03-release-90/remote.png' alt='Screenshot of the Remote UI preference.'>
+<img src='/home-assistant/images/blog/2019-03-release-90/remote.png' alt='Screenshot of the Remote UI preference.'>
 远程 UI 偏好设置截图。
 </p>
 
@@ -139,13 +139,13 @@ Home Assistant 0.90 来了，简直太棒了。这个版本包含了太多酷炫
 
 ## 向后不兼容的变更
 
--  __http.api_password__ - __已弃用__ - 仍在使用 api_password 进行身份验证的用户需要将其配置移至 auth_providers 下。详情请参阅[更新后的文档](/docs/authentication/providers/#legacy-api-password)。未进行此更改的用户会在一段时间内在 Home Assistant 日志中看到 INFO 级别的提醒，但请注意，__api_password 身份验证最终将被完全移除__，我们建议用户改用[其他身份验证方法](/docs/authentication/providers/#available-auth-providers)之一。如果你在 `configuration.yaml` 中手动指定了身份验证提供程序，则需要将 API 密码从 http 部分迁移到身份验证提供程序部分才能继续使用。（[@awarecan] - [#21884]）（[api docs]）（[frontend docs]）（[hassio docs]）（[http docs]）（[mqtt docs]）（[websocket_api docs]）（[zeroconf docs]）（[camera.proxy docs]）
+-  __http.api_password__ - __已弃用__ - 仍在使用 api_password 进行身份验证的用户需要将其配置移至 auth_providers 下。详情请参阅[更新后的文档](/home-assistant/docs/authentication/providers/#legacy-api-password)。未进行此更改的用户会在一段时间内在 Home Assistant 日志中看到 INFO 级别的提醒，但请注意，__api_password 身份验证最终将被完全移除__，我们建议用户改用[其他身份验证方法](/home-assistant/docs/authentication/providers/#available-auth-providers)之一。如果你在 `configuration.yaml` 中手动指定了身份验证提供程序，则需要将 API 密码从 http 部分迁移到身份验证提供程序部分才能继续使用。（[@awarecan] - [#21884]）（[api docs]）（[frontend docs]）（[hassio docs]）（[http docs]）（[mqtt docs]）（[websocket_api docs]）（[zeroconf docs]）（[camera.proxy docs]）
 - __Default Config__ - 默认配置不再包含 discovery 组件。它现在是初始写入的 configuration.yaml 的一部分。如果你依赖默认配置并想使用 discovery，请将 `discovery:` 重新添加到你的 configuration.yaml 中。
 - __Netatmo__
-  - 添加了对多个 Netatmo 恒温器/阀门的支持，允许用户指定不同的房屋或房间！配置详情请查看[更新后的文档](/integrations/netatmo#climate)。（[@shanbs] - [#19407]）（[netatmo docs]）（[climate.netatmo docs]）
-  - `current_operation` 将不再返回锅炉状态，而是返回 operation_mode。例如，heat、cool 或 idle。详情请查看[更新后的文档](/integrations/netatmo#climate)。（[@shanbs] - [#21633]）（[netatmo docs]）
+  - 添加了对多个 Netatmo 恒温器/阀门的支持，允许用户指定不同的房屋或房间！配置详情请查看[更新后的文档](/home-assistant/integrations/netatmo#climate)。（[@shanbs] - [#19407]）（[netatmo docs]）（[climate.netatmo docs]）
+  - `current_operation` 将不再返回锅炉状态，而是返回 operation_mode。例如，heat、cool 或 idle。详情请查看[更新后的文档](/home-assistant/integrations/netatmo#climate)。（[@shanbs] - [#21633]）（[netatmo docs]）
 - __Utility Meter__ - 目前 offset 配置参数是一个整数，它限制每日周期以天为偏移量、每月周期以月为偏移量等。
-此更改通过将 offset 变为更灵活的时间段（可以用小时、天、月等的组合来描述）来提高其灵活性。这使得年度周期可以从给定月份的给定日期开始。新的配置选项请参阅[更新后的文档](/integrations/utility_meter/)。（[@dgomes] - [#20926]）（[utility_meter docs]）
+此更改通过将 offset 变为更灵活的时间段（可以用小时、天、月等的组合来描述）来提高其灵活性。这使得年度周期可以从给定月份的给定日期开始。新的配置选项请参阅[更新后的文档](/home-assistant/integrations/utility_meter/)。（[@dgomes] - [#20926]）（[utility_meter docs]）
 - __KNX__ - 将 xknx 更新到 0.10.0 版本要求用户通过将 `target_temperature_address` 更改为 `target_temperature_state_address` 来更新其配置。其他修复和功能：
   - 连接配置现在可以在 xknx.yml 中配置。
   - 引入可配置的速率限制，限制每秒发送到总线的 KNX 电报数量。

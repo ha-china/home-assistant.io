@@ -58,7 +58,7 @@ behavior:
   default: each
 for:
   description: >
-    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,7 +71,7 @@ for:
 ## 了解更多
 
 - 触发器仅在警报面板从已知的有效状态切换时触发。如果警报面板从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
-- 度假模式专为长期外出设计。对于日常外出，[警报离家布防](/triggers/alarm_control_panel.armed_away/)通常是更合适的选择。
+- 度假模式专为长期外出设计。对于日常外出，[警报离家布防](/home-assistant/triggers/alarm_control_panel.armed_away/)通常是更合适的选择。
 - 将此触发器与模拟在家的自动化配合使用，在您旅行期间威慑入室盗窃。
 
 {% include triggers/try_it.md %}

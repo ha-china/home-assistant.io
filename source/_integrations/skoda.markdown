@@ -146,7 +146,7 @@ API key:
 
 设备追踪器使用车辆的渲染图作为其图片，例如在地图上。要在仪表盘上显示完整的渲染图：
 
-1. 在仪表盘中添加[图片实体卡片](/dashboards/picture-entity/)。
+1. 在仪表盘中添加[图片实体卡片](/home-assistant/dashboards/picture-entity/)。
 2. 在 **Entity**（实体）中，选择您车辆的设备追踪器。
 3. 打开 **Show entity picture**（显示实体图片）。
 

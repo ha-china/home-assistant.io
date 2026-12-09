@@ -19,7 +19,7 @@ related_functions:
 
 `floor_id` 模板函数根据给定的楼层名称或别名、{% term area %} 名称或别名、{% term device %} ID 或 {% term entity %} ID，返回唯一的楼层 ID。Home Assistant 中的每个 {% term floor %} 都有一个内部 ID，即使重命名楼层，该 ID 也保持不变，此函数可用于查询该 ID。
 
-当您需要将楼层 ID 传递给其他楼层函数（如 [`floor_areas`](/template-functions/floor_areas/) 或 [`floor_entities`](/template-functions/floor_entities/)），或者想了解某个实体、设备或区域属于哪个楼层时，此函数非常有用。例如，您可以在 {% term automation %} 中使用它来确定运动 {% term sensor %} 所在的楼层，然后对该楼层上的所有设备执行操作。
+当您需要将楼层 ID 传递给其他楼层函数（如 [`floor_areas`](/home-assistant/template-functions/floor_areas/) 或 [`floor_entities`](/home-assistant/template-functions/floor_entities/)），或者想了解某个实体、设备或区域属于哪个楼层时，此函数非常有用。例如，您可以在 {% term automation %} 中使用它来确定运动 {% term sensor %} 所在的楼层，然后对该楼层上的所有设备执行操作。
 
 {% include template_functions/usage.md %}
 
@@ -88,7 +88,7 @@ output: "ground_floor"
 
 ### 按楼层对区域分组
 
-将 `floor_id` 与 [`areas`](/template-functions/areas/) 结合使用，以了解每个楼层包含哪些区域。
+将 `floor_id` 与 [`areas`](/home-assistant/template-functions/areas/) 结合使用，以了解每个楼层包含哪些区域。
 
 {% example %}
 template: |

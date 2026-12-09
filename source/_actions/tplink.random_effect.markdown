@@ -9,7 +9,7 @@ related_actions:
 
 **TP-Link Smart Home: Random effect** 动作会在 TP-Link 灯带上播放一种不断变化的随机颜色效果。您设置颜色、范围和时间，灯光就会在这些范围内不断循环切换随机组合。
 
-此效果适用于支持灯光效果的设备，例如灯泡和灯带，但 [Kasa 灯泡](/integrations/tplink/#no-light-effects-on-kasa-bulbs)除外。颜色以 HSV 序列表示，每个值依次为色相、饱和度和亮度。
+此效果适用于支持灯光效果的设备，例如灯泡和灯带，但 [Kasa 灯泡](/home-assistant/integrations/tplink/#no-light-effects-on-kasa-bulbs)除外。颜色以 HSV 序列表示，每个值依次为色相、饱和度和亮度。
 
 {% include actions/ui_header.md %}
 

@@ -18,9 +18,9 @@ categories: Internet-of-Things
 作为最低要求，集线器必须跟踪每个设备的状态，并应尽可能控制它们。例如，它必须知道哪些灯是开着的或关着的，并提供控制这些灯的方式。对于传感器，它只需知道其数值即可。具备这些功能的集线器可以提供**家居控制**。
 
 <p class='img'>
-  <a href='/images/screenshots/nexus_7_dashboard.png'>
+  <a href='/home-assistant/images/screenshots/nexus_7_dashboard.png'>
     <img alt='Hub dashboard example'
-         src='/images/screenshots/nexus_7_dashboard.png' />
+         src='/home-assistant/images/screenshots/nexus_7_dashboard.png' />
   </a>
   集线器仪表盘示例。显示 2 个人、4 盏灯以及太阳的状态。
 </p>
@@ -38,9 +38,9 @@ categories: Internet-of-Things
 以上所有内容构成了以下家居自动化概览。
 
 <p class='img'>
-  <a href='/images/architecture/home_automation_landscape.png'>
+  <a href='/home-assistant/images/architecture/home_automation_landscape.png'>
     <img alt='Home Automation landscape'
-         src='/images/architecture/home_automation_landscape.png' />
+         src='/home-assistant/images/architecture/home_automation_landscape.png' />
   </a>
   家居自动化领域概览。
 </p>

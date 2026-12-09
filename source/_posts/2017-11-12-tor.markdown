@@ -15,9 +15,9 @@ og_image: /images/blog/2017-11-tor/social.png
 
 有几种方法可以实现远程（且安全）可访问的 Home Assistant 实例。然而，几乎所有这些方法都要求您：在路由器上打开一个或多个端口、暴露一个公网 IP 地址，并要求您在 DHCP 服务器中保留一个固定 IP（或设置静态 IP 地址）。例如：
 
-- [DuckDNS](/integrations/duckdns/)（或类似服务）、[Let's Encrypt](/docs/ecosystem/certificates/lets_encrypt/)（SSL）、DHCP 保留以及将端口转发到运行 Home Assistant 的设备的组合。
-- 设置 VPN，这通常需要更多的硬件和软件。此外，它还需要端口转发、DHCP 保留，并且很可能还需要 [DuckDNS](/integrations/duckdns/)（或类似服务）。
-- [SSH 隧道](/blog/2017/11/02/secure-shell-tunnel/)。这仍然需要端口转发、DHCP 保留，并且很可能（是的，您猜对了）还需要 [DuckDNS](/integrations/duckdns/)（或类似服务）。
+- [DuckDNS](/home-assistant/integrations/duckdns/)（或类似服务）、[Let's Encrypt](/home-assistant/docs/ecosystem/certificates/lets_encrypt/)（SSL）、DHCP 保留以及将端口转发到运行 Home Assistant 的设备的组合。
+- 设置 VPN，这通常需要更多的硬件和软件。此外，它还需要端口转发、DHCP 保留，并且很可能还需要 [DuckDNS](/home-assistant/integrations/duckdns/)（或类似服务）。
+- [SSH 隧道](/home-assistant/blog/2017/11/02/secure-shell-tunnel/)。这仍然需要端口转发、DHCP 保留，并且很可能（是的，您猜对了）还需要 [DuckDNS](/home-assistant/integrations/duckdns/)（或类似服务）。
 
 然而，还有一个大多数人都没意识到的选择：[Tor](https://www.torproject.org)。[Tor](https://www.torproject.org) 提供了一项他们称之为 [Tor 隐藏服务（Tor's Hidden Services）](https://www.torproject.org/docs/hidden-services.html.en)的功能，它允许您*无需*所有这些东西就能安全地访问您的 Home Assistant 安装。无需转发和打开端口，无需暴露您的公网 IP，无需 DNS 记录，无需 SSL 证书，也不必为运行 Home Assistant 的设备分配固定 IP。
 
@@ -53,7 +53,7 @@ og_image: /images/blog/2017-11-tor/social.png
 
 ## Hass.io 的 Tor 加载项
 
-[Franck Nijhof (@frenck)](https://github.com/frenck) 为 [Hass.io](/hassio/) 创建了 [Tor 加载项（add-on）](https://github.com/hassio-addons/addon-tor)。这个加载项让安装和设置变得极其简单。前往 **Hass.io** 面板，然后进入 **Store**，将 `https://github.com/hassio-addons/repository` 复制到 **Add-On Repositories** 的文本框中并保存。
+[Franck Nijhof (@frenck)](https://github.com/frenck) 为 [Hass.io](/home-assistant/hassio/) 创建了 [Tor 加载项（add-on）](https://github.com/hassio-addons/addon-tor)。这个加载项让安装和设置变得极其简单。前往 **Hass.io** 面板，然后进入 **Store**，将 `https://github.com/hassio-addons/repository` 复制到 **Add-On Repositories** 的文本框中并保存。
 
 加载项列表中会出现一个新条目 **Tor**。点击它进行安装。配置在 **Options** 中完成。更多详情请参阅[配置文档](https://github.com/hassio-addons/addon-tor#configuration)。一个可能的配置示例如下所示（这是默认配置）。
 

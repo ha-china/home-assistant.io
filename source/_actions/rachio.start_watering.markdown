@@ -10,7 +10,7 @@ related_actions:
   - rachio.stop_watering
 ---
 
-使用此动作开始浇水。你可以运行单个喷灌区域、一个日程，或任意数量的智能软管定时器阀门。若要按各自的运行时间依次运行多个区域，请改用[启动多个区域](/actions/rachio.start_multiple_zone_schedule/)。
+使用此动作开始浇水。你可以运行单个喷灌区域、一个日程，或任意数量的智能软管定时器阀门。若要按各自的运行时间依次运行多个区域，请改用[启动多个区域](/home-assistant/actions/rachio.start_multiple_zone_schedule/)。
 
 {% include actions/ui_header.md %}
 

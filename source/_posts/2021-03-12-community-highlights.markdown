@@ -23,7 +23,7 @@ Home Assistant 社区精选第 12 期！我们社区里出现了一些有趣的�
 <div style="margin:0 auto; text-align:center">
     <a href="https://community.home-assistant.io/t/certificate-expiration/280125" target="_blank">
         <img
-            src='/images/blog/2021-03-12-community-highlights/blueprint.png'
+            src='/home-assistant/images/blog/2021-03-12-community-highlights/blueprint.png'
             alt="How this blueprint works"
             style='border: 0;box-shadow: none;width:90%;'
         />
@@ -34,10 +34,10 @@ Home Assistant 社区精选第 12 期！我们社区里出现了一些有趣的�
 
 ## 生日蛋糕
 
-祝 [adlawton](https://www.reddit.com/user/adlawton/) 生日快乐！🥳 为了庆祝他的生日，他的妻子烤了这个很棒的 Home Assistant 蛋糕，还送给他一台 [Home Assistant Blue](/blue)。
+祝 [adlawton](https://www.reddit.com/user/adlawton/) 生日快乐！🥳 为了庆祝他的生日，他的妻子烤了这个很棒的 Home Assistant 蛋糕，还送给他一台 [Home Assistant Blue](/home-assistant/blue)。
 
 <blockquote class="reddit-card" data-card-created="1615556016"><a href="https://www.reddit.com/r/homeassistant/comments/lz5s6s/my_wife_decided_to_bake_me_a_cake_to_go_along/">My wife decided to bake me a cake to go along with my birthday present this year. Can't wait to fire this thing up!</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 希望蛋糕很美味，祝你玩得开心，好好享受你的 Blue！
 
@@ -48,7 +48,7 @@ Home Assistant 社区精选第 12 期！我们社区里出现了一些有趣的�
 <object type="image/svg+xml" data="https://gh-card.dev/repos/maxmacstn/HA-ePaper-Display.svg?link_target=_blank"></object>
 
 <blockquote class="reddit-card" data-card-created="1615556565"><a href="https://www.reddit.com/r/homeassistant/comments/lwp709/my_diy_epaper_sensor_display/">My DIY E-Paper Sensor Display</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 ## Hass Workstation Service
 
@@ -58,7 +58,7 @@ Home Assistant 社区精选第 12 期！我们社区里出现了一些有趣的�
 
 <a href="https://github.com/sleevezipper" target="_blank">
     <img
-        src='/images/blog/2021-03-12-community-highlights/workstation.png'
+        src='/home-assistant/images/blog/2021-03-12-community-highlights/workstation.png'
         alt="UI of the workstation service program on Windows"
         style='border: 0;box-shadow: none;width:90%;'
     />
@@ -75,7 +75,7 @@ _注意：如果你使用的是 MacOS，可以通过 [Home Assistant MacOS 伴�
 <p class='img'>
   <a href="https://smartsolutions4home.com/ss4h-pf-pet-feeder/" target="_blank">
     <img
-      src='/images/blog/2021-03-12-community-highlights/feeder.jpg'
+      src='/home-assistant/images/blog/2021-03-12-community-highlights/feeder.jpg'
       alt="How the smart pet feeder looks like"
       style='border: 0;box-shadow: none;'
       />
@@ -87,7 +87,7 @@ _注意：如果你使用的是 MacOS，可以通过 [Home Assistant MacOS 伴�
 
 你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

@@ -38,14 +38,14 @@ trigger: |
 
 - `trigger.sources`：请求重启的集成列表，按其域名以字母顺序排列。
 
-有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
+有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)。
 
 ## 谨记
 
 - 触发器只触发一次，即第一个集成请求重启时。之后其他集成再请求重启不会再次触发，因为重启已经处于待处理状态。
 - 重启会一直保持待处理状态，直到 Home Assistant 重启。没有其他操作可以清除它。
-- 如果在自动化开启时重启已经处于待处理状态，触发器不会为此触发。要检查是否有待处理的重启，请使用[需要重启](/conditions/homeassistant.restart_required/)条件。
-- 如果主机需要重启（reboot），请使用[主机重启请求](/triggers/homeassistant.host_reboot_required/)触发器。重启主机也会重启 Home Assistant。
+- 如果在自动化开启时重启已经处于待处理状态，触发器不会为此触发。要检查是否有待处理的重启，请使用[需要重启](/home-assistant/conditions/homeassistant.restart_required/)条件。
+- 如果主机需要重启（reboot），请使用[主机重启请求](/home-assistant/triggers/homeassistant.host_reboot_required/)触发器。重启主机也会重启 Home Assistant。
 
 {% include triggers/try_it.md %}
 

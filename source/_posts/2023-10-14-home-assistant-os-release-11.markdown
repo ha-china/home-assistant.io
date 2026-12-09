@@ -13,7 +13,7 @@ Home Assistant OS 11 没有什么重大或炫目的功能可以重点介绍。�
 
 我们还改进了随 Home Assistant OS 11 一起提供的着陆页。当用户首次启动全新安装的 Home Assistant OS 时，会看到这个着陆页。它采用了与 Home Assistant Core 引导流程相同的新外观，并在引导阶段跟踪问题，如果在这个关键的设置阶段出现错误，会自动显示。
 
-<img src='/images/blog/2023-10-14-home-assistant-os-11/home-assistant-os-11-landing-page.png' alt='Screenshot of the new Home Assistant landing page'>
+<img src='/home-assistant/images/blog/2023-10-14-home-assistant-os-11/home-assistant-os-11-landing-page.png' alt='Screenshot of the new Home Assistant landing page'>
 
 Home Assistant OS 11 附带的新着陆页
 

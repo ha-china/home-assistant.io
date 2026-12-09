@@ -9,7 +9,7 @@ related_actions:
   - lifx.effect_stop
 ---
 
-**LIFX: 设置状态**动作为 LIFX 灯设置颜色和亮度，并可以选择同时打开或关闭灯。与 [`light.turn_on`](/actions/light.turn_on/)（它总是会将灯打开）不同，除非你要求更改电源状态，否则此动作不会改变电源状态。这使得它非常适合在灯仍处于关闭状态时预先设置其外观，这样当运动传感器、按钮或其他自动化将其打开时，灯就会以你想要的方式亮起。
+**LIFX: 设置状态**动作为 LIFX 灯设置颜色和亮度，并可以选择同时打开或关闭灯。与 [`light.turn_on`](/home-assistant/actions/light.turn_on/)（它总是会将灯打开）不同，除非你要求更改电源状态，否则此动作不会改变电源状态。这使得它非常适合在灯仍处于关闭状态时预先设置其外观，这样当运动传感器、按钮或其他自动化将其打开时，灯就会以你想要的方式亮起。
 
 此动作接受 `light.turn_on` 接受的所有颜色和亮度选项，例如**颜色名称**、**亮度**或**色温**，并在此基础上增加了一些 LIFX 专属选项。它适用于 LIFX {% term integration %}（集成）提供的任何灯。
 
@@ -43,11 +43,11 @@ Infrared:
   required: false
 {% endoptions_ui %}
 
-你还可以设置[**打开灯**](/actions/light.turn_on/)动作提供的任何颜色和亮度选项，例如**颜色名称**、**亮度**、**色温**或**效果**。
+你还可以设置[**打开灯**](/home-assistant/actions/light.turn_on/)动作提供的任何颜色和亮度选项，例如**颜色名称**、**亮度**、**色温**或**效果**。
 
 {% important %}
 
-**Infrared** 选项已弃用。请改用 Home Assistant 为每个 LIFX Nightvision 灯泡创建的**红外亮度**实体。在自动化或脚本中，使用[**选择选项**](/actions/select.select_option/)动作来定位该实体。如果你仍然使用 **Infrared**，Home Assistant 会记录一条警告，指向正确的实体。
+**Infrared** 选项已弃用。请改用 Home Assistant 为每个 LIFX Nightvision 灯泡创建的**红外亮度**实体。在自动化或脚本中，使用[**选择选项**](/home-assistant/actions/select.select_option/)动作来定位该实体。如果你仍然使用 **Infrared**，Home Assistant 会记录一条警告，指向正确的实体。
 
 {% endimportant %}
 
@@ -90,21 +90,21 @@ infrared:
   type: integer
 {% endoptions_yaml %}
 
-你还可以使用 [`light.turn_on`](/actions/light.turn_on/) 动作接受的任何颜色和亮度选项，例如 `color_name`、`brightness`、`brightness_pct`、`hs_color`、`rgb_color`、`xy_color`、`color_temp_kelvin` 或 `effect`。
+你还可以使用 [`light.turn_on`](/home-assistant/actions/light.turn_on/) 动作接受的任何颜色和亮度选项，例如 `color_name`、`brightness`、`brightness_pct`、`hs_color`、`rgb_color`、`xy_color`、`color_temp_kelvin` 或 `effect`。
 
 {% include actions/targets.md domain="light" %}
 
 ## 须知
 
 - 如果你不指定 `power` 选项，灯将保持其当前的电源状态。没有默认值，因此除非你明确要求，否则此动作不会打开或关闭灯。
-- `infrared` 选项已弃用。Home Assistant 会记录一条警告，提示你改用配合 [`select.select_option`](/actions/select.select_option/) 动作的**红外亮度**实体，并且如果目标不是 LIFX Nightvision 灯泡，则会返回错误。
+- `infrared` 选项已弃用。Home Assistant 会记录一条警告，提示你改用配合 [`select.select_option`](/home-assistant/actions/select.select_option/) 动作的**红外亮度**实体，并且如果目标不是 LIFX Nightvision 灯泡，则会返回错误。
 - `zones` 选项仅适用于多区域灯。对于其他任何 LIFX 灯，该选项会被忽略，整盏灯都会更改颜色。
   - LIFX Z 和 Lightstrip 每段有 8 个区域，最多 10 段，最多 80 个区域（编号 0 到 79）。
   - LIFX Beam 每段有 10 个区域，外加每个转角件 1 个区域，最多 8 段和 2 个转角，最多 82 个区域（编号 0 到 81）。
   - LIFX String 每个灯泡有 3 个区域，每段有 12 个灯泡，如果连接三段，最多 108 个区域（编号 0 到 107）。
   - LIFX Neon Flex 有两种长度：6.5 英尺/2 米的有 24 个区域，16 英尺/5 米的有 60 个区域，如果连接两段 16 英尺/5 米的灯带，最多 120 个区域（编号 0 到 119）。
-- 要一步在灯上绘制多种颜色，请使用[绘制主题](/actions/lifx.paint_theme/)，而不是逐个列出区域。
-- 此动作会为你停止正在运行的软件效果，例如脉冲（Pulse）或颜色循环（Color loop）。如果正在运行固件效果（例如 Move、Flame、Morph 或 Sky），请先使用[停止效果](/actions/lifx.effect_stop/)，以免你的新颜色被覆盖。
+- 要一步在灯上绘制多种颜色，请使用[绘制主题](/home-assistant/actions/lifx.paint_theme/)，而不是逐个列出区域。
+- 此动作会为你停止正在运行的软件效果，例如脉冲（Pulse）或颜色循环（Color loop）。如果正在运行固件效果（例如 Move、Flame、Morph 或 Sky），请先使用[停止效果](/home-assistant/actions/lifx.effect_stop/)，以免你的新颜色被覆盖。
 - 此动作仅适用于 LIFX 集成提供的灯。目标中的其他灯不会受到影响，如果你指定了非 LIFX 灯，Home Assistant 会记录警告而不是返回错误。
 
 {% include actions/try_it.md %}

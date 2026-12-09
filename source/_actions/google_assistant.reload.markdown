@@ -5,9 +5,9 @@ domain: google_assistant
 description: "从 YAML 重新加载手动配置的 Google Home 配置。"
 ---
 
-**重新加载 Google Home** 动作会从 YAML 重新加载手动配置的 [Google Home](/integrations/google_assistant/) 配置。当你修改了 `configuration.yaml` 中的 `google_assistant` 部分（例如暴露了哪些实体（entity）、它们的名称和别名）之后，可以使用它来应用更改，而无需重启 Home Assistant。
+**重新加载 Google Home** 动作会从 YAML 重新加载手动配置的 [Google Home](/home-assistant/integrations/google_assistant/) 配置。当你修改了 `configuration.yaml` 中的 `google_assistant` 部分（例如暴露了哪些实体（entity）、它们的名称和别名）之后，可以使用它来应用更改，而无需重启 Home Assistant。
 
-如果你配置了 `service_account`，Home Assistant 随后会请求 Google [同步你的设备](/integrations/google_assistant/#utilize-device-sync)，这样 Google Home 应用就能立即显示更改。
+如果你配置了 `service_account`，Home Assistant 随后会请求 Google [同步你的设备](/home-assistant/integrations/google_assistant/#utilize-device-sync)，这样 Google Home 应用就能立即显示更改。
 
 只有拥有管理员权限的用户才能运行此动作。
 

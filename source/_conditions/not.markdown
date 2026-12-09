@@ -73,9 +73,9 @@ conditions:
 
 ## 了解更多
 
-- 当有多个条件时，**Not** 只有在所有条件都不通过时才通过。如果希望在至少有一个条件不通过时通过，请将这些条件放入 **Not** 条件内的 [**And**](/conditions/and/) 条件中。有关示例，请参阅 [Automation: send a reminder at night when not all doors are locked](/conditions/and/#automation-send-a-reminder-at-night-when-not-all-doors-are-locked)。
+- 当有多个条件时，**Not** 只有在所有条件都不通过时才通过。如果希望在至少有一个条件不通过时通过，请将这些条件放入 **Not** 条件内的 [**And**](/home-assistant/conditions/and/) 条件中。有关示例，请参阅 [Automation: send a reminder at night when not all doors are locked](/home-assistant/conditions/and/#automation-send-a-reminder-at-night-when-not-all-doors-are-locked)。
 - 条件按顺序检查。一旦其中一个条件通过，其余条件将不再检查。
-- 如果一个实体（entity）通常只有两种状态（state），例如灯，你通常不需要 **Not**。例如，要检查灯是否关闭，可以使用状态为 **Off** 的 [**State**](/conditions/state/) 条件。区别在于：使用状态为 **On** 的 **Not** 在灯不可用（`unavailable`）或未知（`unknown`）时也会通过。
+- 如果一个实体（entity）通常只有两种状态（state），例如灯，你通常不需要 **Not**。例如，要检查灯是否关闭，可以使用状态为 **Off** 的 [**State**](/home-assistant/conditions/state/) 条件。区别在于：使用状态为 **On** 的 **Not** 在灯不可用（`unavailable`）或未知（`unknown`）时也会通过。
 
 {% include conditions/try_it.md %}
 

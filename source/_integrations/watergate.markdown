@@ -44,7 +44,7 @@ Watergate 集成提供以下实体。
 
 - **MQTT connected**
   - **描述**：设备是否已连接到其 MQTT 代理。
-  - **备注**：这是一个诊断实体，[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **备注**：这是一个诊断实体，[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **Wi-Fi connected**
   - **描述**：设备是否已连接到 Wi-Fi。
@@ -181,7 +181,7 @@ IP address:
 
 #### 解决方法
 
-要消除该激增，请针对激增发生的那一小时[调整统计信息](/docs/tools/dev-tools/#adjusting-a-statistic)中的 **Water meter volume**。
+要消除该激增，请针对激增发生的那一小时[调整统计信息](/home-assistant/docs/tools/dev-tools/#adjusting-a-statistic)中的 **Water meter volume**。
 
 ### 水表反向实体不可用
 

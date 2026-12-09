@@ -175,7 +175,7 @@ actions:
 
 {% enddetails %}
 
-有关如何在自动化中使用通知的更多信息，请参阅[自动化入门页面](/getting-started/automation/)。
+有关如何在自动化中使用通知的更多信息，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 ## 已知限制
 

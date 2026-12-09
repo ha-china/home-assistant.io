@@ -16,7 +16,7 @@ ha_domain: thermopro
 - [TP962 Twin TempSpike 蓝牙肉类温度计](https://buythermopro.com/products/tp962-twin-tempspike-bluetooth-meat-thermometer)
 - [TP970 TempSpike Plus 蓝牙肉类温度计](https://buythermopro.com/products/tp970-tempspike-plus-bluetooth-meat-thermometer)
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，ThermoPro 集成将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，ThermoPro 集成将自动发现设备。
 
 {% include integrations/config_flow.md %}
 

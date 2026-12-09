@@ -46,20 +46,20 @@ show_header_toggle:
   default: true
 theme:
   required: false
-  description: 使用任何已加载的主题来覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题来覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 color:
   required: false
-  description: 当实体处于活动状态时，为卡片中所有行设置图标颜色。默认情况下，颜色基于实体的 `state`、`domain` 和 `device_class`。要禁用着色，请设置为 `none`。它接受 `state`、`none`、[颜色标记（color token）](/dashboards/tile/#available-colors)或十六进制颜色代码。
+  description: 当实体处于活动状态时，为卡片中所有行设置图标颜色。默认情况下，颜色基于实体的 `state`、`domain` 和 `device_class`。要禁用着色，请设置为 `none`。它接受 `state`、`none`、[颜色标记（color token）](/home-assistant/dashboards/tile/#available-colors)或十六进制颜色代码。
   type: string
   default: state
 header:
   required: false
-  description: 要渲染的页眉组件。请参阅[页眉文档](/dashboards/header-footer/)。
+  description: 要渲染的页眉组件。请参阅[页眉文档](/home-assistant/dashboards/header-footer/)。
   type: map
 footer:
   required: false
-  description: 要渲染的页脚组件。请参阅[页脚文档](/dashboards/header-footer/)。
+  description: 要渲染的页脚组件。请参阅[页脚文档](/home-assistant/dashboards/header-footer/)。
   type: map
 {% endconfiguration %}
 
@@ -78,7 +78,7 @@ type:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串或名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串或名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
@@ -104,23 +104,23 @@ action_name:
   type: string
 color:
   required: false
-  description: 当实体处于活动状态时设置图标颜色，覆盖此行的卡片 `color` 选项。它接受 `state`、`none`、[颜色标记（color token）](/dashboards/tile/#available-colors)或十六进制颜色代码。
+  description: 当实体处于活动状态时设置图标颜色，覆盖此行的卡片 `color` 选项。它接受 `state`、`none`、[颜色标记（color token）](/home-assistant/dashboards/tile/#available-colors)或十六进制颜色代码。
   type: string
 tap_action:
   required: false
-  description: 点击行时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
+  description: 点击行时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住行时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住行时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击行时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击行时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 confirmation:
   required: false
-  description: 对于在行中显示按钮元素的实体（例如按钮、锁、脚本），此选项会在按下按钮时添加确认对话框。配置选项请参阅[确认选项](/dashboards/actions/#options-for-confirmation)。
+  description: 对于在行中显示按钮元素的实体（例如按钮、锁、脚本），此选项会在按下按钮时添加确认对话框。配置选项请参阅[确认选项](/home-assistant/dashboards/actions/#options-for-confirmation)。
   type: map
 {% endconfiguration %}
 
@@ -153,7 +153,7 @@ suffix:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串或名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串或名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
@@ -194,15 +194,15 @@ action_name:
   default: "`Run`"
 tap_action:
   required: true
-  description: 点击按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
+  description: 点击按钮时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住按钮时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击按钮时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -234,9 +234,9 @@ entities:
       type: string
     name:
       required: false
-      description: 覆盖实体的默认名称。可以是字符串或名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+      description: 覆盖实体的默认名称。可以是字符串或名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
       type: [string, map, list]
-      default: "[Default name of the entity](/dashboards/naming/#default-name)"
+      default: "[Default name of the entity](/home-assistant/dashboards/naming/#default-name)"
     show_name:
       required: false
       description: 如果为 false，则不显示按钮名称。
@@ -249,15 +249,15 @@ entities:
       default: "true"
     tap_action:
       required: false
-      description: 点击按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
+      description: 点击按钮时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#tap-action)。
       type: map
     hold_action:
       required: false
-      description: 点击并按住按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
+      description: 点击并按住按钮时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#hold-action)。
       type: map
     double_tap_action:
       required: false
-      description: 双击按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
+      description: 双击按钮时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#double-tap-action)。
       type: map
 {% endconfiguration %}
 
@@ -306,7 +306,7 @@ type:
   type: string
 conditions:
   required: true
-  description: 要检查的条件列表。请参阅[可用条件](/dashboards/conditional/#card-conditions)。
+  description: 要检查的条件列表。请参阅[可用条件](/home-assistant/dashboards/conditional/#card-conditions)。
   type: list
 row:
   required: true
@@ -402,7 +402,7 @@ entities:
 分隔线上方是常规实体行，下方是 `buttons` 类型的行。请注意，常规实体行会自动显示实体名称，而对于多按钮，您必须显式指定标签/名称。
 
 <p class='img'>
-<img src='/images/dashboards/entity_row_buttons.jpg' alt='多按钮行截图'>
+<img src='/home-assistant/images/dashboards/entity_row_buttons.jpg' alt='多按钮行截图'>
 多按钮行截图。
 </p>
 
@@ -423,7 +423,7 @@ entities:
 #### 其他特殊行
 
 <p class='img'>
-<img src='/images/dashboards/entity_row_special.jpg' alt='其他特殊行截图'>
+<img src='/home-assistant/images/dashboards/entity_row_special.jpg' alt='其他特殊行截图'>
 其他特殊行截图。
 </p>
 

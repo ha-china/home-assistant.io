@@ -11,7 +11,7 @@ ha_domain: trafikverket_camera
 ## 使用场景
 
 - 出门前查看您日常通勤路线上的道路状况。
-- 在仪表盘上将交通摄像头显示在天气旁边，例如与 [Trafikverket Weather Station](/integrations/trafikverket_weatherstation/) 集成一起使用。
+- 在仪表盘上将交通摄像头显示在天气旁边，例如与 [Trafikverket Weather Station](/home-assistant/integrations/trafikverket_weatherstation/) 集成一起使用。
 - 当您依赖的摄像头停止工作时收到通知。
 - 每天在固定时间保存一张道路快照。
 
@@ -75,7 +75,7 @@ Choose camera:
   - **描述**：拍摄最新图片的日期和时间。
 - **Modified**
   - **描述**：摄像头信息上次更改的日期和时间。
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **Photo URL**
   - **描述**：最新图片的网址。
   - **备注**：默认禁用。

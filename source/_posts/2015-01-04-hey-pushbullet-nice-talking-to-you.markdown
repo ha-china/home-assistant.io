@@ -15,7 +15,7 @@ Home Assistant 有一段时间缺少的一个功能就是与用户沟通的方�
 全新的 notify 组件会接收消息并告知用户。目前它由非常出色的 [PushBullet](https://www.pushbullet.com/) 提供支持，但也可以轻松添加任何其他消息平台。
 
 <p class='img'>
-  <img src='/images/screenshots/pushbullet_moto360.png' />
+  <img src='/home-assistant/images/screenshots/pushbullet_moto360.png' />
   由 simple_alarm 组件触发的消息在 Moto360 上由 PushBullet 显示。
 </p>
 

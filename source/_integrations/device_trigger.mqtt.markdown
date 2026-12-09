@@ -8,7 +8,7 @@ ha_domain: mqtt
 
 **MQTT 设备触发器** {% term integration %} 使用 MQTT 消息负载来生成设备触发器事件。
 
-对于按钮和遥控器而言，MQTT 设备触发器是比[二进制传感器](/integrations/binary_sensor.mqtt/)更好的选择。
+对于按钮和遥控器而言，MQTT 设备触发器是比[二进制传感器](/home-assistant/integrations/binary_sensor.mqtt/)更好的选择。
 
 ## 配置
 
@@ -26,7 +26,7 @@ payload:
   required: false
   type: string
 platform:
-  description: 必须为 `device_automation`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  description: 必须为 `device_automation`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
@@ -48,7 +48,7 @@ subtype:
   type: string
 {% include integrations/mqtt_device.md item="device trigger" required=true unique_id=false %}
 value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)来提取值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)来提取值。"
   required: false
   type: template
 {% endconfiguration %}

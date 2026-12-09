@@ -12,4 +12,4 @@ ha_domain: avea
 
 {% include integrations/config_flow.md %}
 
-启用 [Bluetooth](/integrations/bluetooth) 集成并正常工作后，Elgato Avea 集成会自动发现灯泡。如果灯泡未被自动发现，您可以手动添加该集成，并通过蓝牙地址进行选择。
+启用 [Bluetooth](/home-assistant/integrations/bluetooth) 集成并正常工作后，Elgato Avea 集成会自动发现灯泡。如果灯泡未被自动发现，您可以手动添加该集成，并通过蓝牙地址进行选择。

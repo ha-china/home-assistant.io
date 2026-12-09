@@ -16,7 +16,7 @@ related_functions:
 
 `last` 过滤器返回列表的最后一项或字符串的最后一个字符。它提供了一种简洁、易读的方式来访问序列的末尾。
 
-这通常用于从排序或过滤后的列表中获取最终结果。例如，在按状态值对 {% term sensors %} 进行排序后，`last` 会给出最高的读数。在过滤最近事件列表后，`last` 会给出最近的一条。它与 [`first`](/template-functions/first/) 自然搭配，可以访问序列的两端。
+这通常用于从排序或过滤后的列表中获取最终结果。例如，在按状态值对 {% term sensors %} 进行排序后，`last` 会给出最高的读数。在过滤最近事件列表后，`last` 会给出最近的一条。它与 [`first`](/home-assistant/template-functions/first/) 自然搭配，可以访问序列的两端。
 
 {% include template_functions/usage.md %}
 
@@ -48,8 +48,8 @@ value:
 
 ## 注意事项
 
-- 如果序列为空，结果为未定义。它会显示为空，并且模板编辑器会显示警告。如果模板进一步使用该结果，例如在 `(items | last).name` 中，你会得到一个错误。可以与 [`| default(value)`](/template-functions/default/) 链接使用以提供回退值。
-- 像 [`select`](/template-functions/select/) 和 [`map`](/template-functions/map/) 这样的过滤器返回的是生成器。`last` 无法从末尾读取生成器，因此会导致错误。请在 `last` 之前添加 [`| list`](/template-functions/list/)。
+- 如果序列为空，结果为未定义。它会显示为空，并且模板编辑器会显示警告。如果模板进一步使用该结果，例如在 `(items | last).name` 中，你会得到一个错误。可以与 [`| default(value)`](/home-assistant/template-functions/default/) 链接使用以提供回退值。
+- 像 [`select`](/home-assistant/template-functions/select/) 和 [`map`](/home-assistant/template-functions/map/) 这样的过滤器返回的是生成器。`last` 无法从末尾读取生成器，因此会导致错误。请在 `last` 之前添加 [`| list`](/home-assistant/template-functions/list/)。
 - 数字会导致错误。字符串则返回其最后一个字符。
 
 {% include template_functions/try_it.md %}

@@ -57,7 +57,7 @@ lookup_value:
 ## 温馨提示
 
 - 当标签不存在或没有描述时，返回 `None`。
-- 仅接受标签 ID，不接受标签名称。请先使用 [`label_id`](/template-functions/label_id/) 解析名称。
+- 仅接受标签 ID，不接受标签名称。请先使用 [`label_id`](/home-assistant/template-functions/label_id/) 解析名称。
 
 {% include template_functions/try_it.md %}
 
@@ -75,7 +75,7 @@ output: "Devices and sensors used for tracking energy usage"
 
 ### 列出标签及其描述
 
-使用 [`labels`](/template-functions/labels/) 和 [`label_name`](/template-functions/label_name/) 遍历所有标签，并显示它们的名称及描述。
+使用 [`labels`](/home-assistant/template-functions/labels/) 和 [`label_name`](/home-assistant/template-functions/label_name/) 遍历所有标签，并显示它们的名称及描述。
 
 {% example %}
 template: |

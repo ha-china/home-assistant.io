@@ -86,7 +86,7 @@ automation public transport: !include public-transport-automation.yaml
 ### 多个顶级键
 一些集成支持多个顶层键，让你能够将其配置拆分到多个文件中。每个键必须具有不同的标签。这适用于诸如 `light`、`switch` 和 `sensor` 之类的 IoT 域集成，以及 `automation`、`script` 和 `template`。
 
-如果集成不支持多个顶层键，请改用[软件包](/docs/configuration/packages)。
+如果集成不支持多个顶层键，请改用[软件包](/home-assistant/docs/configuration/packages)。
 
 #### 多个顶层键的示例
 
@@ -135,14 +135,14 @@ automation manual: !include automations_manual.yaml
 ```
 ### 使用软件包
 
-配置还可以使用[软件包](/docs/configuration/packages)来组织，它让你能够将特定功能或房间的所有配置归入单个文件中。
+配置还可以使用[软件包](/home-assistant/docs/configuration/packages)来组织，它让你能够将特定功能或房间的所有配置归入单个文件中。
 
 ## 调试配置文件
 
 如果你有很多配置文件，Home Assistant 提供了一个 CLI，让你可以查看它如何解析这些文件。每种安装类型在常见任务中都有关于此内容的独立章节：
 
-- [操作系统](/common-tasks/os/#configuration-check)
-- [容器](/common-tasks/container/#configuration-check)
+- [操作系统](/home-assistant/common-tasks/os/#configuration-check)
+- [容器](/home-assistant/common-tasks/container/#configuration-check)
 
 <a id="advanced-usage"></a>
 ## 包含整个目录

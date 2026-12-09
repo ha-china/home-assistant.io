@@ -26,11 +26,11 @@ related:
 这意味着任何能传输音频流的设备都可以变成语音卫星，即使它的性能不足以在本地运行唤醒词检测。这也让我们的开发者社区可以试验唤醒词模型，而无需将模型缩小到能在低功耗语音卫星设备上运行。
 
 {% note %}
-**移动设备的例外**：像 Android 手机这样的移动设备通过 [Home Assistant Companion App](https://companion.home-assistant.io/) 使用 microWakeWord 在设备上进行唤醒词检测。这可以延长电池续航，并确保即使网络连接不可靠或不可用时，唤醒词检测也能正常工作。只有在检测到唤醒词后，设备才会将音频发送到 Home Assistant。了解更多关于 [Android 上的 Assist](/voice_control/android/#about-wake-word-detection-on-android)。
+**移动设备的例外**：像 Android 手机这样的移动设备通过 [Home Assistant Companion App](https://companion.home-assistant.io/) 使用 microWakeWord 在设备上进行唤醒词检测。这可以延长电池续航，并确保即使网络连接不可靠或不可用时，唤醒词检测也能正常工作。只有在检测到唤醒词后，设备才会将音频发送到 Home Assistant。了解更多关于 [Android 上的 Assist](/home-assistant/voice_control/android/#about-wake-word-detection-on-android)。
 {% endnote %}
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/wake-word-architecture.png'>
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/wake-word-architecture.png'>
 唤醒词架构概览
 </p>
 
@@ -45,7 +45,7 @@ related:
 Home Assistant 的唤醒词利用了 David Scripka 开发的一个名为 [openWakeWord] 的新项目。该项目具有实际可用的准确性，可以在普通硬件上运行，而且任何人都可以[训练自己唤醒词的基础模型][own-wake-word]。
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/pick-wake-word.png'>
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/pick-wake-word.png'>
 用户可以为每个已配置的语音助手选择要监听的唤醒词
 </p>
 
@@ -63,7 +63,7 @@ openWakeWord 的创建基于 4 个目标：
 openWakeWord 围绕一个由 Google 训练并使用文本转语音系统 [Piper] 微调的开源音频嵌入模型构建。Piper 为每个唤醒词生成数千个音频片段，创建不同说话人的变体。然后对这些音频片段进行增强，使其听起来像是在多种类型的房间中、在距麦克风特定距离处、以不同语速说出的。最后，在将这些片段送入训练过程以生成唤醒词模型之前，会将它们与音乐、环境声音和对话等背景噪声混合。
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/open-wake-word-architecture.png'>
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/open-wake-word-architecture.png'>
 openWakeWord 训练流程概览。
 </p>
 
@@ -82,7 +82,7 @@ Home Assistant 自带默认设置，但允许用户配置语音助手的每个�
 你可以将其他唤醒词引擎作为集成（integration）添加，或者将它们作为独立程序运行，通过 [Wyoming 协议](https://github.com/rhasspy/wyoming)与 Home Assistant 通信。
 
 <p class='img'>
-<img src='/images/blog/2023-10-12-year-of-the-voice-chapter-4/wake-word-integration.png'>
+<img src='/home-assistant/images/blog/2023-10-12-year-of-the-voice-chapter-4/wake-word-integration.png'>
 唤醒词如何集成到 Home Assistant 中
 </p>
 
@@ -94,7 +94,7 @@ Home Assistant 自带默认设置，但允许用户配置语音助手的每个�
 
 由于 openWakeWord 太大，无法在 S3-BOX-3 等低功耗设备上运行，因此 openWakeWord 在 Home Assistant 服务器上运行唤醒词检测。
 
-在 Home Assistant 上进行唤醒词检测，可以让 [M5 ATOM Echo Development Kit](/voice_control/thirteen-usd-voice-remote/) 等低功耗设备只需传输音频流，而让所有处理在其他地方进行。
+在 Home Assistant 上进行唤醒词检测，可以让 [M5 ATOM Echo Development Kit](/home-assistant/voice_control/thirteen-usd-voice-remote/) 等低功耗设备只需传输音频流，而让所有处理在其他地方进行。
 缺点是添加更多语音助手需要 Home Assistant 使用更多 CPU，并产生更多网络流量。
 
 于是有了 *microWakeWord*；这是一个基于 [Google 的 Inception 神经网络](https://towardsdatascience.com/a-simple-guide-to-the-versions-of-the-inception-network-7fc52b863202)的更轻量级模型。由于这个新模型不那么庞大，它可以在带有 ESP32 芯片的低功耗设备上运行，例如 S3-BOX-3 内部的 ESP32-S3 芯片，也可以在 Android 手机上运行。*（对于 ESPHome 设备，它也适用于现已停产的 S3-BOX 和 S3-BOX-Lite）*。
@@ -110,8 +110,8 @@ Home Assistant 自带默认设置，但允许用户配置语音助手的每个�
 有几种简单的方式可以开始使用唤醒词：
 
 - 按照[13 美元语音助手][13-tutorial]的指南操作。本教程使用小巧的 ATOM Echo，通过 openWakeWord 检测唤醒词。
-- 按照指南设置 [ESP32-S3-BOX-3 语音助手](/voice_control/s3_box_voice_assistant/)。本教程使用带显示屏的更大的 S3-BOX-3 设备。它可以使用 openWakeWord 检测唤醒词，也可以使用 microWakeWord 进行设备端唤醒词检测。
-- [Android 版 Home Assistant Companion App](/voice_control/android/) 支持使用 microWakeWord 进行设备端唤醒词检测。即使手机已锁定或应用在后台运行，"Hey Nabu"、"Hey Jarvis" 和 "Hey Mycroft" 等唤醒词也能正常工作。
+- 按照指南设置 [ESP32-S3-BOX-3 语音助手](/home-assistant/voice_control/s3_box_voice_assistant/)。本教程使用带显示屏的更大的 S3-BOX-3 设备。它可以使用 openWakeWord 检测唤醒词，也可以使用 microWakeWord 进行设备端唤醒词检测。
+- [Android 版 Home Assistant Companion App](/home-assistant/voice_control/android/) 支持使用 microWakeWord 进行设备端唤醒词检测。即使手机已锁定或应用在后台运行，"Hey Nabu"、"Hey Jarvis" 和 "Hey Mycroft" 等唤醒词也能正常工作。
 
 [13-tutorial]: /voice_control/thirteen-usd-voice-remote/
 [openWakeWord]: https://github.com/dscripka/openWakeWord

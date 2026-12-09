@@ -43,7 +43,7 @@ action: |
 
 ## 注意事项
 
-- 取消操作不会触发 `timer.finished` 事件。若要提前结束计时器并触发该事件，请改用 [Finish timer](/actions/timer.finish/) 动作。
+- 取消操作不会触发 `timer.finished` 事件。若要提前结束计时器并触发该事件，请改用 [Finish timer](/home-assistant/actions/timer.finish/) 动作。
 
 {% include actions/stuck.md %}
 

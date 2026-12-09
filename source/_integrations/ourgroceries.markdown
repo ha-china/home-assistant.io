@@ -14,6 +14,6 @@ related:
 ---
 
 此 {% term integration %} 会连接到 [OurGroceries](https://www.ourgroceries.com/) 账户，并将您的购物清单集成到 Home Assistant 中。
-它为每个购物清单添加一个[待办事项列表实体](/integrations/todo)（to-do list entity），让您可以从**待办事项列表**仪表盘中创建、更新或删除清单中的项目。
+它为每个购物清单添加一个[待办事项列表实体](/home-assistant/integrations/todo)（to-do list entity），让您可以从**待办事项列表**仪表盘中创建、更新或删除清单中的项目。
 
 {% include integrations/config_flow.md %}

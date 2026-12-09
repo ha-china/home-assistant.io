@@ -49,7 +49,7 @@ action: |
 
 ## 了解更多
 
-- 此动作会恢复媒体播放器上已加载的内容。要播放特定内容，请改用[播放媒体](/actions/media_player.play_media/)。
+- 此动作会恢复媒体播放器上已加载的内容。要播放特定内容，请改用[播放媒体](/home-assistant/actions/media_player.play_media/)。
 
 {% include actions/try_it.md %}
 

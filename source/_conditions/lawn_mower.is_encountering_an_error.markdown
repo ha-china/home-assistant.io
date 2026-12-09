@@ -56,7 +56,7 @@ behavior:
 for:
   description: >
     割草机在条件通过之前必须保持在错误状态的时间。
-    接受诸如 `00:05:00` 的时长，表示五分钟。有关所有接受的格式列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
+    接受诸如 `00:05:00` 的时长，表示五分钟。有关所有接受的格式列表，请参阅[自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

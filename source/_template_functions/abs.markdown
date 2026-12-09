@@ -56,7 +56,7 @@ output: "21.5"
 
 ## 需要知道的事项
 
-- 当值不是数字时会引发错误，因此如果你处理的是状态字符串，请先使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 进行转换。
+- 当值不是数字时会引发错误，因此如果你处理的是状态字符串，请先使用 [`float`](/home-assistant/template-functions/float/) 或 [`int`](/home-assistant/template-functions/int/) 进行转换。
 - 适用于整数和浮点数，并保留原始数字类型。
 
 {% include template_functions/try_it.md %}

@@ -19,7 +19,7 @@ Home Assistant 世界一直很忙碌，许多人都在创造很棒的东西。
 
 ### Haaska - Home Assistant 的 Alexa 技能适配器
 
-Haaska 允许你使用 Amazon Echo 控制由你的 Home Assistant 实例所公开的灯、开关和场景。这与我们自己的 [Alexa](/integrations/alexa/) 组件不同，因为它会直接让 Amazon Echo 了解这些设备，而不是教它去与 Home Assistant 对话。它不允许你使用自定义语句，但允许你在下达命令时跳过"Ask Home Assistant"这部分：
+Haaska 允许你使用 Amazon Echo 控制由你的 Home Assistant 实例所公开的灯、开关和场景。这与我们自己的 [Alexa](/home-assistant/integrations/alexa/) 组件不同，因为它会直接让 Amazon Echo 了解这些设备，而不是教它去与 Home Assistant 对话。它不允许你使用自定义语句，但允许你在下达命令时跳过"Ask Home Assistant"这部分：
 
  - "Alexa, set kitchen to twenty percent"
  - "Alexa, turn on evening scene"
@@ -53,6 +53,6 @@ Haaska 允许你使用 Amazon Echo 控制由你的 Home Assistant 实例所公�
 用户 thaijames [在 Home Assistant 论坛中描述](https://community.home-assistant.io/t/controlling-house-alarm-from-ha/67)了他如何使用 Home Assistant、DIY 组件和加菲猫玩偶创建自己的基于 NFC 的警报系统。
 
 <p class='img'>
-<img src='/images/blog/2016-02-community-highlights/garfield-nfc.png'>
+<img src='/home-assistant/images/blog/2016-02-community-highlights/garfield-nfc.png'>
 将你的 NFC 标签贴在加菲猫的肚子上即可解除警报。
 </p>

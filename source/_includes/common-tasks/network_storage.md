@@ -5,8 +5,8 @@
 
 <p class='img'>
   <picture>
-    <source srcset="/images/screenshots/network-storage/list_dark.png" media="(prefers-color-scheme: dark)">
-    <img src="/images/screenshots/network-storage/list_light.png">
+    <source srcset="/home-assistant/images/screenshots/network-storage/list_dark.png" media="(prefers-color-scheme: dark)">
+    <img src="/home-assistant/images/screenshots/network-storage/list_light.png">
   </picture>
   存储面板中网络共享列表的截图。
 </p>
@@ -21,8 +21,8 @@
 
 <p class='img'>
   <picture>
-    <source srcset="/images/screenshots/network-storage/connect_dark.png" media="(prefers-color-scheme: dark)">
-    <img src="/images/screenshots/network-storage/connect_light.png">
+    <source srcset="/home-assistant/images/screenshots/network-storage/connect_dark.png" media="(prefers-color-scheme: dark)">
+    <img src="/home-assistant/images/screenshots/network-storage/connect_light.png">
   </picture>
   连接新网络存储的截图。
 </p>
@@ -72,11 +72,11 @@
 
 - Home Assistant 在更新应用之前创建的备份。
 - 如果您尚未设置自动备份，Home Assistant 在更新 Home Assistant Core 或 Home Assistant Operating System 之前创建的备份。如果已设置，这些备份将存储在您的自动备份所在的位置。
-- 您使用 [**创建完整备份**](/actions/hassio.backup_full/) 或 [**创建部分备份**](/actions/hassio.backup_partial/) 动作创建的备份（如果您将 **位置** 留空）。这包括自动化使用这些动作创建的备份。
+- 您使用 [**创建完整备份**](/home-assistant/actions/hassio.backup_full/) 或 [**创建部分备份**](/home-assistant/actions/hassio.backup_partial/) 动作创建的备份（如果您将 **位置** 留空）。这包括自动化使用这些动作创建的备份。
 - 您在命令行上使用 `ha backups new` 创建的备份（如果您不使用 `--location` 选项）。
 - `ha core update --backup` 和 `ha apps update --backup` 在更新之前创建的备份。
 
-您在 **备份** 页面上创建的备份（包括自动备份）将存储在您在该页面选择的位置。详情请参阅[定义备份位置](/common-tasks/general/#defining-backup-locations)。
+您在 **备份** 页面上创建的备份（包括自动备份）将存储在您在该页面选择的位置。详情请参阅[定义备份位置](/home-assistant/common-tasks/general/#defining-backup-locations)。
 
 ### 更改默认本地备份位置
 

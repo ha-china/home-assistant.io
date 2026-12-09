@@ -44,7 +44,7 @@ Home Assistant 能够与控制器上配置的任何二进制传感器、卷帘�
 
 Insteon 门窗传感器将显示为单个二进制传感器，而不是像 ISY Admin Console 中那样显示为两个独立的设备。请注意，在“Two Nodes”（双节点）模式下，自上次 Home Assistant 重启以来，在传感器第一次变化之前，其状态将为 UNKNOWN（未知）。如果您不使用直接从门窗传感器控制的 Insteon 场景，您可能更愿意在 ISY Admin Panel 中将传感器设置为“One Node”（单节点）模式。
 
-每个 Insteon 漏水传感器也将显示为单个二进制传感器，而不是 ISY Admin Console 中看到的两个节点。设备名称将基于其在 ISY 中父节点的名称，通常是名称末尾带有“-Dry”的那个节点。这可能会令人困惑，因为在 Home Assistant 中“On”（开）表示有水。您可以在 Home Assistant 中重命名此节点以使其更清晰，请参阅配置中的[自定义部分](/docs/configuration/customizing-entities/)。
+每个 Insteon 漏水传感器也将显示为单个二进制传感器，而不是 ISY Admin Console 中看到的两个节点。设备名称将基于其在 ISY 中父节点的名称，通常是名称末尾带有“-Dry”的那个节点。这可能会令人困惑，因为在 Home Assistant 中“On”（开）表示有水。您可以在 Home Assistant 中重命名此节点以使其更清晰，请参阅配置中的[自定义部分](/home-assistant/docs/configuration/customizing-entities/)。
 
 如果您的漏水或门窗传感器支持心跳（heartbeat），Home Assistant 中将添加一个新的 binary_sensor 设备来表示电池状态。只要每日心跳正常发生，该传感器将保持“Off”（关）。如果错过心跳，传感器将切换为“On”（开）。此设备的名称将基于 ISY 中的心跳节点。
 
@@ -56,9 +56,9 @@ ISY 中的整数（Integer）和状态（State）变量将作为 `number` 实体
 
 Insteon 开关和调光器（例如 SwitchLinc 和 KeypadLinc）以及 KeypadLinc 的辅助按钮将作为设备类为 `button` 的 `event` 实体公开。每个实体代表一个物理按钮，并在 ISY 报告该按钮的控制事件时触发。支持的事件类型为 `single_press`、`multi_press`、`long_press_start` 和 `long_press_end`。`direction` 属性（`up` 或 `down`）告诉您是翘板开关的哪一侧触发了事件，双击事件还包含 `press_count` 属性。
 
-主负载按钮默认启用。KeypadLinc 辅助按钮[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，以避免创建未使用的实体。要使用它们，请从设备页面启用该实体。
+主负载按钮默认启用。KeypadLinc 辅助按钮[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，以避免创建未使用的实体。要使用它们，请从设备页面启用该实体。
 
-您可以直接将这些实体用作自动化中的触发器，而无需编写事件监听器。有关基于事件实体进行自动化以及匹配特定事件类型的详细信息，请参阅[事件实体文档](/integrations/event/)。
+您可以直接将这些实体用作自动化中的触发器，而无需编写事件监听器。有关基于事件实体进行自动化以及匹配特定事件类型的详细信息，请参阅[事件实体文档](/home-assistant/integrations/event/)。
 
 ### 处理 Insteon 或其他 ISY 控制事件
 
@@ -150,7 +150,7 @@ My Programs
 
 通过在以下任一根目录下创建一个以设备名称命名的目录来创建设备：
 
-- *HA.binary_sensor* 将创建一个二进制传感器（要设置传感器类，请参阅[设备类](/integrations/homeassistant/#device-class)）。
+- *HA.binary_sensor* 将创建一个二进制传感器（要设置传感器类，请参阅[设备类](/home-assistant/integrations/homeassistant/#device-class)）。
 - *HA.cover* 将创建一个卷帘。
 - *HA.fan* 将创建一个风扇。
 - *HA.lock* 将创建一个锁。
@@ -159,12 +159,12 @@ My Programs
 在程序设备目录下需要一个名为 *status* 的程序。除 binary_sensor 外，所有程序设备都需要一个名为 *actions* 的程序。这些设备目录中的任何其他程序都将被忽略。
 
 <p class='img'>
-  <img src='/images/isy994/isy994_CoverExample.png' />
+  <img src='/home-assistant/images/isy994/isy994_CoverExample.png' />
 </p>
 
 *status* 程序要求您创建一个名称任选的状态变量。请注意，必须使用状态变量，而不是整数变量。此变量将存储新设备的实际状态，并由 *action* 程序更新。
 
-![Screenshot of switch variable](/images/isy994/isy994_switch_variable_example.png)
+![Screenshot of switch variable](/home-assistant/images/isy994/isy994_switch_variable_example.png)
 
 设备目录中 *status* 程序的 IF 子句决定了设备的状态：
 
@@ -175,7 +175,7 @@ My Programs
 - *switch*：如果子句返回 true 则为开，否则为关。
 
 <p class='img'>
-  <img src='/images/isy994/isy994_SwitchStatusExample.png' />
+  <img src='/home-assistant/images/isy994/isy994_SwitchStatusExample.png' />
 </p>
 
 *actions* 程序指示以下设备操作应执行的内容：
@@ -186,7 +186,7 @@ My Programs
 - *switch*：THEN 子句为 `turn_on` 动作求值，ELSE 子句为 `turn_off` 动作求值。
 
 <p class='img'>
-  <img src='/images/isy994/isy994_SwitchActionsExample.png' />
+  <img src='/home-assistant/images/isy994/isy994_SwitchActionsExample.png' />
 </p>
 
 上面的示例程序展示了如何使用 ISY 控制器从 Home Assistant 控制旧版 X10 设备。

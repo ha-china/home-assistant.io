@@ -8,7 +8,7 @@ related_actions:
   - climate.set_swing_horizontal_mode
 ---
 
-使用此动作设置 [MELCloud](/integrations/melcloud/) 空气对空气机组（air-to-air unit）的水平导风板位置。导风板控制空气左右方向上的流向。例如，您可以让导风板摆动以将空气散布到整个房间，也可以将其固定在某个位置。
+使用此动作设置 [MELCloud](/home-assistant/integrations/melcloud/) 空气对空气机组（air-to-air unit）的水平导风板位置。导风板控制空气左右方向上的流向。例如，您可以让导风板摆动以将空气散布到整个房间，也可以将其固定在某个位置。
 
 {% include actions/ui_header.md %}
 
@@ -60,7 +60,7 @@ position:
 ## 温馨提示
 
 - 如果您选择设备不支持的位置，该动作将失败，并报错列出可用的位置。
-- 设置气候实体的水平摆动模式也能达到同样效果，参见[设置恒温器水平摆动模式](/actions/climate.set_swing_horizontal_mode/)。
+- 设置气候实体的水平摆动模式也能达到同样效果，参见[设置恒温器水平摆动模式](/home-assistant/actions/climate.set_swing_horizontal_mode/)。
 
 {% include actions/try_it.md %}
 

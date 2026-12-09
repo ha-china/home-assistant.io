@@ -16,7 +16,7 @@ og_image: /images/blog/2021-05-10-ios-20215/social.png
 
 文档中包含了如何[从类别迁移到动态操作](https://companion.home-assistant.io/docs/notifications/actionable-notifications#migrating-from-ios-20214-and-earlier)。目前应用中两者都仍然受支持，但类别将来会被移除。
 
-下面是一个示例脚本，它发送一个可操作通知，并使用[脚本变量](/docs/scripts/#variables)、[等待触发器](/docs/scripts/#wait-for-trigger)和[choose](/docs/scripts/#choose-a-group-of-actions)来决定要运行什么。
+下面是一个示例脚本，它发送一个可操作通知，并使用[脚本变量](/home-assistant/docs/scripts/#variables)、[等待触发器](/home-assistant/docs/scripts/#wait-for-trigger)和[choose](/home-assistant/docs/scripts/#choose-a-group-of-actions)来决定要运行什么。
 
 {% raw %}
 

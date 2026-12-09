@@ -9,15 +9,15 @@ categories: How-To IoT-Data
 og_image: /images/blog/2016-07-reporting/libreoffice-graph.png
 ---
 
-<img src='/images/blog/2016-07-reporting/mpl-sensor.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
+<img src='/home-assistant/images/blog/2016-07-reporting/mpl-sensor.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
 
-[history 组件](/integrations/history/)会跟踪 Home Assistant 中发生的一切。这意味着你可以访问所有已存储的关于你家的信息。我们的历史记录并不像你在系统和网络监控工具中见到的那样，是一个功能完备的图形化处理和可视化组件。目前的限制是，你只能选择某一天来可视化输出你的信息，而不能选择一个时间段。此外，也无法深入查看某个特定实体。
+[history 组件](/home-assistant/integrations/history/)会跟踪 Home Assistant 中发生的一切。这意味着你可以访问所有已存储的关于你家的信息。我们的历史记录并不像你在系统和网络监控工具中见到的那样，是一个功能完备的图形化处理和可视化组件。目前的限制是，你只能选择某一天来可视化输出你的信息，而不能选择一个时间段。此外，也无法深入查看某个特定实体。
 
 这篇博文将向你展示一些导出数据的方法，用于报告、可视化或对自动化规则进行进一步分析。
 
 <!--more-->
 
-在这篇博文中，我以我家附近的[Aare](https://en.wikipedia.org/wiki/Aare)河的水温作为示例。这些温度是通过[Swiss Hydrological Data 传感器](/integrations/swiss_hydrological_data)记录的，传感器的名称是 `sensor.aare`。
+在这篇博文中，我以我家附近的[Aare](https://en.wikipedia.org/wiki/Aare)河的水温作为示例。这些温度是通过[Swiss Hydrological Data 传感器](/home-assistant/integrations/swiss_hydrological_data)记录的，传感器的名称是 `sensor.aare`。
 
 数据库以[SQLite 数据库](https://www.sqlite.org/index.html)的形式存储在 `<path to config dir>/.homeassistant/home-assistant_v2.db`。在所有示例中，我们将使用路径：`/home/ha/.homeassistant/home-assistant_v2.db`
 
@@ -48,7 +48,7 @@ SQL 语句可以按照你的确切需求来编写。这意味着你可以以任�
 如果上述查询在 DB Browser for SQLite 中执行，你就可以将传感器的图表保存为 png 文件。
 
 <p class='img'>
-  <img src='/images/blog/2016-07-reporting/db-browser.png' />
+  <img src='/home-assistant/images/blog/2016-07-reporting/db-browser.png' />
   使用 DB Browser for SQLite 进行可视化
 </p>
 
@@ -61,14 +61,14 @@ sqlite3 -header -csv /home/ha/.homeassistant/home-assistant_v2.db "SELECT last_c
 `SELECT` 的排序被修改为先获取时间戳，再获取状态。现在我们可以将 CSV 文件导入到你选择的应用中，这里使用的是 LibreOffice Calc。
 
 <p class='img'>
-  <img src='/images/blog/2016-07-reporting/libreoffice-import.png' />
+  <img src='/home-assistant/images/blog/2016-07-reporting/libreoffice-import.png' />
   导入 CSV 文件
 </p>
 
 导入之后，就可以基于现有数据创建图表了。
 
 <p class='img'>
-  <img src='/images/blog/2016-07-reporting/libreoffice-graph.png' />
+  <img src='/home-assistant/images/blog/2016-07-reporting/libreoffice-graph.png' />
   LibreOffice 中的图表
 </p>
 
@@ -104,7 +104,7 @@ plt.savefig('sensor.png')
 创建数据库连接并执行查询与前面看到的方法类似。查询的返回值被拆分为两个列表。时间戳必须转换为 matplotlib 可接受的值，然后生成图表并保存为图片。
 
 <p class='img'>
-  <img src='/images/blog/2016-07-reporting/mpl-sensor.png' />
+  <img src='/home-assistant/images/blog/2016-07-reporting/mpl-sensor.png' />
   由 matplotlib 生成的传感器图表
 </p>
 

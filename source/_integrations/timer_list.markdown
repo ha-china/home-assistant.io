@@ -19,7 +19,7 @@ related:
 
 {% include integrations/building_block_integration.md %}
 
-计时器列表本身不会创建列表。提供该功能的集成负责提供列表并管理计时器何时结束。现有的[计时器辅助元素](/integrations/timer/)保持独立。受支持的语音卫星设备，例如 [ESPHome](/integrations/esphome/) 语音卫星（包括 [Home Assistant Voice Preview Edition](/voice-pe/)），会通过计时器列表实体公开其语音计时器。
+计时器列表本身不会创建列表。提供该功能的集成负责提供列表并管理计时器何时结束。现有的[计时器辅助元素](/home-assistant/integrations/timer/)保持独立。受支持的语音卫星设备，例如 [ESPHome](/home-assistant/integrations/esphome/) 语音卫星（包括 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/)），会通过计时器列表实体公开其语音计时器。
 
 ## 计时器列表状态
 
@@ -47,7 +47,7 @@ related:
 
 ## 计时器详情
 
-使用[获取计时器](/actions/timer_list.get_timers/)动作来读取列表中的项目。自动化触发器会为发生变化的计时器提供相同的详细信息。计时器是列表中的项目，而不是独立的实体或实体属性。
+使用[获取计时器](/home-assistant/actions/timer_list.get_timers/)动作来读取列表中的项目。自动化触发器会为发生变化的计时器提供相同的详细信息。计时器是列表中的项目，而不是独立的实体或实体属性。
 
 返回的字段包括：
 
@@ -66,7 +66,7 @@ related:
 
 ## 在仪表盘上显示计时器
 
-要在仪表盘上查看和控制列表中的计时器，请添加[计时器列表卡片](/dashboards/timer-list/)。该卡片会为每个计时器显示实时倒计时，并允许您启动、暂停、延长和取消计时器。当您选择一个计时器列表实体时，其对话框会显示相同的列表。
+要在仪表盘上查看和控制列表中的计时器，请添加[计时器列表卡片](/home-assistant/dashboards/timer-list/)。该卡片会为每个计时器显示实时倒计时，并允许您启动、暂停、延长和取消计时器。当您选择一个计时器列表实体时，其对话框会显示相同的列表。
 
 {% include integrations/triggers.md %}
 

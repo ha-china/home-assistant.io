@@ -76,9 +76,9 @@ width:
 
 ## 须知
 
-- 对于简单窗帘，此动作与 [`cover.set_cover_position`](/actions/cover.set_cover_position/) 动作相同。
-- 对于 TDBU 窗帘，绝对位置是相对于窗户的，因此 `0` 是窗户底部，`100` 是顶部。[`cover.set_cover_position`](/actions/cover.set_cover_position/) 动作则使用相对于窗帘允许移动空间的缩放位置。
-- 对于支持倾斜功能的窗帘，窗帘会先移动到新位置，然后调整其倾斜角度。依次使用单独的 [`cover.set_cover_position`](/actions/cover.set_cover_position/) 和 [`cover.set_cover_tilt_position`](/actions/cover.set_cover_tilt_position/) 动作会使窗帘在到达预期位置之前停下并倾斜。
+- 对于简单窗帘，此动作与 [`cover.set_cover_position`](/home-assistant/actions/cover.set_cover_position/) 动作相同。
+- 对于 TDBU 窗帘，绝对位置是相对于窗户的，因此 `0` 是窗户底部，`100` 是顶部。[`cover.set_cover_position`](/home-assistant/actions/cover.set_cover_position/) 动作则使用相对于窗帘允许移动空间的缩放位置。
+- 对于支持倾斜功能的窗帘，窗帘会先移动到新位置，然后调整其倾斜角度。依次使用单独的 [`cover.set_cover_position`](/home-assistant/actions/cover.set_cover_position/) 和 [`cover.set_cover_tilt_position`](/home-assistant/actions/cover.set_cover_tilt_position/) 动作会使窗帘在到达预期位置之前停下并倾斜。
 
 {% include actions/try_it.md %}
 

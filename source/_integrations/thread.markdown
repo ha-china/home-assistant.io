@@ -22,13 +22,13 @@ related:
 
 **Thread** {% term integration %} 集成可帮助您跟踪家中的不同 Thread 网络，并管理 Thread 网络凭据（类似于 Wi-Fi 密码）。
 
-本页面介绍 **Thread** 集成。要了解更多关于 Thread 的信息，请参阅 [Thread](/connectivity/thread/)。
+本页面介绍 **Thread** 集成。要了解更多关于 Thread 的信息，请参阅 [Thread](/home-assistant/connectivity/thread/)。
 
-您无需安装此集成。当 Home Assistant 检测到[边界路由器](/connectivity/thread/#about-thread-border-routers)时，Thread 集成会自动显示。
+您无需安装此集成。当 Home Assistant 检测到[边界路由器](/home-assistant/connectivity/thread/#about-thread-border-routers)时，Thread 集成会自动显示。
 
 ## 将 Home Assistant 变成 Thread 边界路由器
 
-如果您想使用 Yellow、Connect&nbsp;ZBT-1、[Connect&nbsp;ZBT-2](/connect/zbt-2/) 或其他兼容无线设备的 Thread 无线电，将 Home Assistant 变成 Thread 边界路由器，请按照以下步骤操作。
+如果您想使用 Yellow、Connect&nbsp;ZBT-1、[Connect&nbsp;ZBT-2](/home-assistant/connect/zbt-2/) 或其他兼容无线设备的 Thread 无线电，将 Home Assistant 变成 Thread 边界路由器，请按照以下步骤操作。
 
 要查看您是否已有 Thread 网络：
 
@@ -45,13 +45,13 @@ related:
 
 #### 前提条件
 
-- 带有支持 Thread 的无线电的设备，例如 Home Assistant Yellow、Connect&nbsp;ZBT-1、[Connect&nbsp;ZBT-2](/connect/zbt-2/) 或其他兼容无线电
+- 带有支持 Thread 的无线电的设备，例如 Home Assistant Yellow、Connect&nbsp;ZBT-1、[Connect&nbsp;ZBT-2](/home-assistant/connect/zbt-2/) 或其他兼容无线电
 - Android 手机或 iPhone
 - 没有第三方 Thread 网络
 
 #### 让 Home Assistant 成为您第一个 Thread 网络的步骤
 
-1. 要在 Home Assistant Yellow、Connect&nbsp;ZBT-1 或 [Connect&nbsp;ZBT-2](/connect/zbt-2/) 上启用 Thread 支持，您需要安装 **OpenThread Border Router** 应用。请按照对应的操作流程：
+1. 要在 Home Assistant Yellow、Connect&nbsp;ZBT-1 或 [Connect&nbsp;ZBT-2](/home-assistant/connect/zbt-2/) 上启用 Thread 支持，您需要安装 **OpenThread Border Router** 应用。请按照对应的操作流程：
    - [在 Home Assistant Connect ZBT-2 上启用 Thread](https://support.nabucasa.com/hc/sections/31260019451421)。
    - [在 Home Assistant Connect ZBT-1 上启用 Thread](https://support.nabucasa.com/hc/sections/26122472719517)。
    - [在 Home Assistant Yellow 上启用 Thread](https://support.nabucasa.com/hc/articles/25742476767517)。
@@ -62,7 +62,7 @@ related:
    - 前往 {% my config_thread title="**设置** > **连接** > **Thread**" %}。
    - 您应该在 **首选网络** 下看到 Home Assistant 标志。
 
-     ![image](/images/integrations/thread/thread-preferred-network-ha-only.png)
+     ![image](/home-assistant/images/integrations/thread/thread-preferred-network-ha-only.png)
 
 3. 在添加基于 Matter 的 Thread 设备之前，您的手机需要知道新建 Thread 网络的凭据。
    - 要与 Android 手机共享凭据，请打开 Home Assistant Companion 应用。
@@ -73,7 +73,7 @@ related:
      - 在 Home Assistant 侧边栏中，前往 {% my config_thread title="**设置** > **连接** > **Thread**" %}。
      - **连接** 仅对管理员可见。
      - 在首选网络框的底部，选择 **将凭据发送到手机**。
-4. 要添加基于 Matter 的 Thread 设备，请按照 [将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant) 中的步骤操作。
+4. 要添加基于 Matter 的 Thread 设备，请按照 [将 Matter 设备添加到 Home Assistant](/home-assistant/integrations/matter/#adding-a-matter-device-to-home-assistant) 中的步骤操作。
 
 ### 情况 2：在已有网络的情况下创建 Home Assistant 边界路由器
 
@@ -101,7 +101,7 @@ related:
 4. 选择 **设为首选网络**。
    - **结果**：所选网络现在显示为首选网络。
 
-   ![image](/images/integrations/thread/thread-google-br.png)
+   ![image](/home-assistant/images/integrations/thread/thread-google-br.png)
 
 5. 要启用 Thread 支持，您需要安装 **OpenThread Border Router** 应用。请按照对应的操作流程：
    - [在 Home Assistant Yellow 上启用 Thread](https://support.nabucasa.com/hc/articles/25742476767517)。
@@ -111,7 +111,7 @@ related:
    - **结果**：该网络现在显示为首选网络，并已加入第三方网络。
      - OpenThread 边界路由器只有在还没有 Thread 网络时才会加入首选网络。如果您的适配器使用多协议模式，首选网络也需要使用相同的信道。否则，边界路由器会创建一个新的 Thread 网络。
 
-   ![image](/images/integrations/thread/thread-ha-preferred.png)
+   ![image](/home-assistant/images/integrations/thread/thread-ha-preferred.png)
    - 🎉 您已成功创建 Home Assistant Thread 网络并将其加入已有的第三方网络。
 
 ## 向 Home Assistant 添加第三方 Thread 适配器
@@ -126,7 +126,7 @@ related:
 
 ### 前提条件
 
-- 智能家居集线器上已安装 [Home Assistant Operating System](/docs/glossary/#home-assistant-operating-system)。例如：
+- 智能家居集线器上已安装 [Home Assistant Operating System](/home-assistant/docs/glossary/#home-assistant-operating-system)。例如：
   - 在预装了 Home Assistant OS 的 Home Assistant Green 上
   - 在 Home Assistant Yellow 或 Raspberry Pi 上
 - 已安装最新更新
@@ -165,7 +165,7 @@ related:
 
 ### 前提条件
 
-- 智能家居集线器上已安装 [Home Assistant Operating System](/docs/glossary/#home-assistant-operating-system)。例如：
+- 智能家居集线器上已安装 [Home Assistant Operating System](/home-assistant/docs/glossary/#home-assistant-operating-system)。例如：
   - 在预装了 Home Assistant OS 的 Home Assistant Green 上
   - 在 Home Assistant Yellow 或 Raspberry Pi 上
 - 已有 Thread 适配器连接到您的 Home Assistant 集线器
@@ -203,7 +203,7 @@ related:
 
 如今，每个厂商在您开始使用其产品时都会组建自己的 Thread 网络。这意味着您家中可能同时存在 Home Assistant、Apple 和 Google 的 Thread 网络。Thread 配置面板会列出所有 Thread 边界路由器，并按 Thread 网络对它们进行分组。
 
-<p class='img'><img width="400" src='/images/integrations/thread/thread-no-3rd-party-credentials.png'>
+<p class='img'><img width="400" src='/home-assistant/images/integrations/thread/thread-no-3rd-party-credentials.png'>
 Thread 配置页面显示了三个特定于厂商的 Thread 网络。
 </p>
 
@@ -233,7 +233,7 @@ Home Assistant 中 **Preferred network**（首选网络）的用意是在添加�
    - 选择它，然后刷新屏幕。
 
    - 导入凭证后，由 Google 或 Apple 创建的 Thread 网络就可以成为 Home Assistant 的首选网络。
-   <img width="400" src='/images/integrations/thread/thread-preferred-network.png'>
+   <img width="400" src='/home-assistant/images/integrations/thread/thread-preferred-network.png'>
 3. 如果显示了 **Make preferred network** 按钮，请选择它。
    - 有关更多信息，请参阅[合并 Thread 网络](#combining-thread-networks)一节。
 
@@ -355,14 +355,14 @@ Thread 信道 26 最不容易受到 Wi-Fi 干扰。信道 25 也有助于减少�
 
 ##### 解决方法
 
-首先，请确保您已遵循添加 Matter 设备的所有前提条件，包括手机设置和蓝牙要求。完整清单请参阅[将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant) 流程。
+首先，请确保您已遵循添加 Matter 设备的所有前提条件，包括手机设置和蓝牙要求。完整清单请参阅[将 Matter 设备添加到 Home Assistant](/home-assistant/integrations/matter/#adding-a-matter-device-to-home-assistant) 流程。
 
 如果在验证前提条件后配对仍然失败，请检查以下各项：
 
 - **设备仍处于配对模式。** 大多数设备只在配对模式下保持有限的时间。如果超时，请将设备重置为配对模式并重试。
 - **重启您的手机。** 如果调试失败或停滞，完全重启手机可以清除过期的蓝牙状态或过期的 Thread 路由，通常可以解决该问题。
 - **网状 Wi-Fi 接入点未阻止组播。** 某些网状 Wi-Fi 系统会积极过滤 Wi-Fi 上的组播流量。这可能会阻止您的手机通过 mDNS 发现边界路由器。如果您怀疑是这种情况，请检查您的网状系统设置中与组播、IGMP 侦听或 mDNS 相关的选项。
-- **您的容器平台内核功能有限。** 如果您在 NAS 或类似设备上将 Home Assistant 作为容器运行，主机内核可能缺少 Thread 所需的 IPv6 路由支持。Thread 边界路由器会向主机通告路由，如果内核无法处理这些通告，则无法访问 Thread 设备——即使配对似乎已成功。最可靠的解决方案是迁移到具有功能完备内核的平台，例如运行 [Home Assistant Operating System](/installation/) 的专用设备，或运行标准 Linux 发行版的虚拟机。有关技术细节，请参阅 [Matter Server OS 要求](https://github.com/home-assistant-libs/python-matter-server/blob/main/docs/os_requirements.md)。
+- **您的容器平台内核功能有限。** 如果您在 NAS 或类似设备上将 Home Assistant 作为容器运行，主机内核可能缺少 Thread 所需的 IPv6 路由支持。Thread 边界路由器会向主机通告路由，如果内核无法处理这些通告，则无法访问 Thread 设备——即使配对似乎已成功。最可靠的解决方案是迁移到具有功能完备内核的平台，例如运行 [Home Assistant Operating System](/home-assistant/installation/) 的专用设备，或运行标准 Linux 发行版的虚拟机。有关技术细节，请参阅 [Matter Server OS 要求](https://github.com/home-assistant-libs/python-matter-server/blob/main/docs/os_requirements.md)。
 
 ### 了解 OTBR 日志消息
 

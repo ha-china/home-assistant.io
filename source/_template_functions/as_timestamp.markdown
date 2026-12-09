@@ -20,7 +20,7 @@ related_functions:
 
 `as_timestamp` 模板函数会将 {% term datetime %} 对象或日期/时间字符串转换为 UNIX 时间戳。结果是一个浮点数，表示自 1970 年 1 月 1 日（UNIX 纪元）以来经过的秒数。
 
-当你需要对日期和时间进行算术运算时，UNIX 时间戳很有用，因为它们是普通数字，可以相加、相减和比较。例如，你可以将两个时间戳相减，以求出两个事件之间相隔的秒数，或者加上若干秒来求出未来的时间。许多外部服务和 API 也期望使用这种格式的时间戳。你可以使用 [`timestamp_custom`](/template-functions/timestamp_custom/)、[`timestamp_local`](/template-functions/timestamp_local/) 或 [`as_datetime`](/template-functions/as_datetime/) 将结果转换回可读的日期。
+当你需要对日期和时间进行算术运算时，UNIX 时间戳很有用，因为它们是普通数字，可以相加、相减和比较。例如，你可以将两个时间戳相减，以求出两个事件之间相隔的秒数，或者加上若干秒来求出未来的时间。许多外部服务和 API 也期望使用这种格式的时间戳。你可以使用 [`timestamp_custom`](/home-assistant/template-functions/timestamp_custom/)、[`timestamp_local`](/home-assistant/template-functions/timestamp_local/) 或 [`as_datetime`](/home-assistant/template-functions/as_datetime/) 将结果转换回可读的日期。
 
 {% include template_functions/usage.md %}
 
@@ -63,7 +63,7 @@ default:
 
 ## 转换当前时间
 
-你可以转换 [`now`](/template-functions/now/) 或 [`utcnow`](/template-functions/utcnow/) 来获取当前 UNIX 时间戳。
+你可以转换 [`now`](/home-assistant/template-functions/now/) 或 [`utcnow`](/home-assistant/template-functions/utcnow/) 来获取当前 UNIX 时间戳。
 
 {% example %}
 template: '{{ as_timestamp(now()) }}'
@@ -123,7 +123,7 @@ output: "true"
 
 ### 格式化时间戳以供显示
 
-将日期时间字符串转换为 UNIX 时间戳，然后使用 [`timestamp_custom`](/template-functions/timestamp_custom/) 对其进行格式化。
+将日期时间字符串转换为 UNIX 时间戳，然后使用 [`timestamp_custom`](/home-assistant/template-functions/timestamp_custom/) 对其进行格式化。
 
 {% example %}
 template: |

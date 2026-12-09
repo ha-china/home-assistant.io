@@ -74,7 +74,7 @@ skip_condition:
 
 - 即使自动化已关闭，它也会运行。
 - `trigger` 变量会被设置，但它不包含 `id` 或任何其他触发器数据。读取诸如 `trigger.id` 或 `trigger.to_state.state` 之类值的模板将不会获得值，或者会报错。如果动作依赖于触发器变量，请记住这一点。
-- 要从多个地方运行相同的步骤，脚本通常比触发自动化更合适。参见[打开脚本](/actions/script.turn_on/)。
+- 要从多个地方运行相同的步骤，脚本通常比触发自动化更合适。参见[打开脚本](/home-assistant/actions/script.turn_on/)。
 
 {% include actions/try_it.md %}
 

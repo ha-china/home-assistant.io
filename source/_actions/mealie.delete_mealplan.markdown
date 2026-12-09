@@ -66,7 +66,7 @@ mealplan_id:
 
 ## 了解更多
 
-- 您可以使用 [`mealie.get_mealplan`](/actions/mealie.get_mealplan/) 动作获取已有的膳食计划。
+- 您可以使用 [`mealie.get_mealplan`](/home-assistant/actions/mealie.get_mealplan/) 动作获取已有的膳食计划。
 
 {% include actions/try_it.md %}
 

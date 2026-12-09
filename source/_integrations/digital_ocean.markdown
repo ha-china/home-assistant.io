@@ -11,8 +11,8 @@ related:
 
 目前 Home Assistant 支持以下设备类型：
 
-- [二进制传感器](/integrations/digital_ocean/#binary-sensor)
-- [开关](/integrations/digital_ocean/#switch)
+- [二进制传感器](/home-assistant/integrations/digital_ocean/#binary-sensor)
+- [开关](/home-assistant/integrations/digital_ocean/#switch)
 
 ## 设置
 
@@ -42,7 +42,7 @@ access_token:
 
 ### 配置
 
-要使用您的 Digital Ocean droplet，您首先需要设置您的 [Digital Ocean hub](/integrations/digital_ocean/)，然后在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
+要使用您的 Digital Ocean droplet，您首先需要设置您的 [Digital Ocean hub](/home-assistant/integrations/digital_ocean/)，然后在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -66,7 +66,7 @@ droplets:
 
 ### 配置
 
-要使用您的 Digital Ocean droplet，您首先需要设置您的 [Digital Ocean hub](/integrations/digital_ocean/)，然后在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
+要使用您的 Digital Ocean droplet，您首先需要设置您的 [Digital Ocean hub](/home-assistant/integrations/digital_ocean/)，然后在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry

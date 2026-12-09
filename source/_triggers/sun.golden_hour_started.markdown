@@ -9,7 +9,7 @@ related_triggers:
   - sun.sunset
 ---
 
-**黄金时刻开始**（Golden hour started）触发器在黄金时刻开始时触发。黄金时刻是日出和日落前后太阳位置较低、光线温暖柔和的时段。黄金时刻是太阳高度角位于地平线下 4° 到地平线上 6° 之间的时段。您可以对早晨的黄金时刻、傍晚的黄金时刻或两者都做出反应。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)计算每天的具体时间。
+**黄金时刻开始**（Golden hour started）触发器在黄金时刻开始时触发。黄金时刻是日出和日落前后太阳位置较低、光线温暖柔和的时段。黄金时刻是太阳高度角位于地平线下 4° 到地平线上 6° 之间的时段。您可以对早晨的黄金时刻、傍晚的黄金时刻或两者都做出反应。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)计算每天的具体时间。
 
 您可以用它在光线变得金黄时启动温暖场景，调暗室内灯光以配合低垂的太阳，或放下百叶窗以遮挡眩光。
 
@@ -98,7 +98,7 @@ offset:
 
 - 此触发器不使用目标。它应用于您配置的家庭位置处的太阳。
 - 黄金时刻是太阳高度角位于 -4° 到 6° 之间的时段。早晨，太阳升到 -4° 时开始；傍晚，太阳降到 6° 时开始。
-- 要对黄金时刻结束的时刻做出反应，请使用 [Golden hour ended](/triggers/sun.golden_hour_ended/)。对于黄金时刻之外更深的暮光，请使用 [Blue hour started](/triggers/sun.blue_hour_started/)。
+- 要对黄金时刻结束的时刻做出反应，请使用 [Golden hour ended](/home-assistant/triggers/sun.golden_hour_ended/)。对于黄金时刻之外更深的暮光，请使用 [Blue hour started](/home-assistant/triggers/sun.blue_hour_started/)。
 - 黄金时刻的长度随年份和您的纬度而变化。在极地附近，它可能持续更长时间，或在某些日子不会出现。当它不出现时，触发器当天不会触发。
 
 {% include triggers/try_it.md %}

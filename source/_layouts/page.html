@@ -8,7 +8,7 @@ layout: default
     {% assign crumbs = page.url | split: '/' %}
     {% if crumbs.size > 2 %}
       <div class="breadcrumbs">
-        <a href="/">首页</a>
+        <a href="/home-assistant/">首页</a>
         {% for crumb in crumbs offset: 1 %}
           {% if page.integration_category and crumb == 'category' %}{% continue %}{% endif %}
           {% unless forloop.last %}

@@ -6,11 +6,11 @@ installation: container
 
 ## 备份
 
-要了解如何备份系统或如何从备份恢复系统，请参阅[常见任务](/common-tasks/general/backups/)下的备份文档。
+要了解如何备份系统或如何从备份恢复系统，请参阅[常见任务](/home-assistant/common-tasks/general/backups/)下的备份文档。
 
 ## 更新
 
-要更新集成和设备、一次安装多个更新或跳过某个更新，请参阅[更新 Home Assistant、应用和设备](/common-tasks/general/updating/)。
+要更新集成和设备、一次安装多个更新或跳过某个更新，请参阅[更新 Home Assistant、应用和设备](/home-assistant/common-tasks/general/updating/)。
 
 {% include common-tasks/update.md %}
 {% include common-tasks/beta_version.md %}

@@ -153,7 +153,7 @@ control_light:
 较新的 Amcrest 固件可能无法工作，此时建议改用 `rtsp`。
 
 **注意：** 如果你将 `stream_source` 选项设置为 `rtsp`，
-请确保按照 [FFmpeg](/integrations/ffmpeg/)
+请确保按照 [FFmpeg](/home-assistant/integrations/ffmpeg/)
 文档中提到的步骤安装 `ffmpeg`。
 
 ### 流式与轮询二元传感器
@@ -187,7 +187,7 @@ control_light:
 ## 带控制项的示例卡片
 
 <p class='img'>
-  <img src='/images/integrations/amcrest/amcrest_ptz.jpg' alt='使用 picture-elements 和 PTZ 控制的截图。'>
+  <img src='/home-assistant/images/integrations/amcrest/amcrest_ptz.jpg' alt='使用 picture-elements 和 PTZ 控制的截图。'>
   示例展示了一台 Amcrest IP2M-841 PT 摄像头以及平移和倾斜控制项。
 </p>
 

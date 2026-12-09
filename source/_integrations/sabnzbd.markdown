@@ -216,7 +216,7 @@ SABnzbd 集成默认每 30 秒{% term polling "polling 轮询" %}一次来自 SA
 3. 测试 API 密钥：通过在 SABnzbd 网页界面中进行比对，验证您的 API 密钥是否正确。
 4. 网络连接：如果 SABnzbd 位于另一台设备上，请确保 Home Assistant 可以通过网络访问它
 5. 防火墙设置：检查您的防火墙是否允许连接到 SABnzbd 的端口。
-6. 启用调试日志：临时为 SABnzbd 集成启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，以获取更详细的错误信息。
+6. 启用调试日志：临时为 SABnzbd 集成启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，以获取更详细的错误信息。
 
 ### SABnzbd 应用特定问题
 

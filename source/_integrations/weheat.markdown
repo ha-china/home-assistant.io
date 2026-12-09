@@ -78,7 +78,7 @@ Weheat 集成提供以下传感器：
 - **制冷暂停原因**：上次制冷循环暂停的原因，例如**水温低于设定点**。
 - **制冷停止原因**：上次制冷循环停止的原因，例如**被控制方式停止**。
 
-热泵在开始制冷前会检查一组条件，每个条件都可作为诊断二进制传感器（binary sensor）使用。这些实体[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您可以[在实体设置中启用它们](/docs/configuration/customizing-entities/)。
+热泵在开始制冷前会检查一组条件，每个条件都可作为诊断二进制传感器（binary sensor）使用。这些实体[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您可以[在实体设置中启用它们](/home-assistant/docs/configuration/customizing-entities/)。
 
 - **控制方式允许制冷**
 - **无制冷相关故障**

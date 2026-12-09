@@ -12,13 +12,13 @@ categories:
 - Core
 og_image: /images/blog/2020-12/social.png
 ---
-<a href='/integrations/#version/2020.12'><img src='/images/blog/2020-12/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2020.12'><img src='/home-assistant/images/blog/2020-12/social.png' style='border: 0;box-shadow: none;'></a>
 
 欢迎来到 Home Assistant Core 2020.12！
 
 您看到的是我们全新的版本命名方案。从现在起，Home Assistant Core 将采用日历版本号，由年份、月份和一个表示错误修复版本的补丁号组成。这也意味着我们的发布计划有所调整：Home Assistant Core 现在将在每月的第一个星期三发布！
 
-正如在 [Home Assistant Conference](/conference) 上宣布的大部分内容一样；未来几天还会有更多内容添加到这些发布说明中或进行调整。
+正如在 [Home Assistant Conference](/home-assistant/conference) 上宣布的大部分内容一样；未来几天还会有更多内容添加到这些发布说明中或进行调整。
 
 对我来说，这是激动人心的一年！感谢每一位为这个精彩项目做出贡献的人，无论您以何种方式、贡献了什么。你们都很了不起！❤️
 
@@ -51,7 +51,7 @@ og_image: /images/blog/2020-12/social.png
 向 Home Assistant 2020.12 的重大新功能问好：蓝图！
 
 <p class='img'>
-<img src='/images/blog/2020-12/blueprints.png' alt='Screenshot of the blueprints configuration panel'>
+<img src='/home-assistant/images/blog/2020-12/blueprints.png' alt='Screenshot of the blueprints configuration panel'>
 蓝图配置面板的截图。
 </p>
 
@@ -65,7 +65,7 @@ og_image: /images/blog/2020-12/social.png
 
 蓝图非常适合与社区分享您的自动化和创意。
 
-我们创建了一个[蓝图交流论坛分类](/get-blueprints)，您可以在那里发布您创建的蓝图，供他人使用！
+我们创建了一个[蓝图交流论坛分类](/home-assistant/get-blueprints)，您可以在那里发布您创建的蓝图，供他人使用！
 
 我们相信蓝图的力量在于分享。您现在可以分享复杂的自动化供他人使用，即使他们使用的是 UI 编辑器。
 
@@ -80,7 +80,7 @@ og_image: /images/blog/2020-12/social.png
 您可以通过将论坛主题或 GitHub 的 URL 复制到 UI 中来导入蓝图。然后，您可以通过填写所需的输入，从这些蓝图创建自动化。
 
 <p class='img'>
-<img src='/images/blog/2020-12/blueprint-ui.png' alt='Screenshot of a blueprint'>
+<img src='/home-assistant/images/blog/2020-12/blueprint-ui.png' alt='Screenshot of a blueprint'>
 蓝图的截图。
 </p>
 
@@ -88,11 +88,11 @@ og_image: /images/blog/2020-12/social.png
 
 ### 创建蓝图
 
-我们创建了一篇关于如何制作蓝图的非常棒的[教程](/docs/blueprint/tutorial/)。
+我们创建了一篇关于如何制作蓝图的非常棒的[教程](/home-assistant/docs/blueprint/tutorial/)。
 
 本质上，蓝图就像一个自动化，只是添加了一些蓝图元数据。您可以将任何现有的自动化转换为蓝图！
 
-最后一步，请务必在社区的[蓝图交流](/get-blueprints)版块[分享您刚创建的蓝图](/get-blueprints)，帮助并激励他人。
+最后一步，请务必在社区的[蓝图交流](/home-assistant/get-blueprints)版块[分享您刚创建的蓝图](/home-assistant/get-blueprints)，帮助并激励他人。
 
 ## Home Assistant Link TTS 的新神经语音
 
@@ -130,7 +130,7 @@ action:
 以前这仅限于设备。这也适用于没有设备的实体（例如，由辅助元素提供的实体）。设备会提供实体，因此现在也可以为设备的单个实体覆盖区域。例如，您墙内安装的开关控制着另一个房间的灯。
 
 <p class='img'>
-<img src='/images/blog/2020-12/entity-areas.png' alt='Screenshot of assigning a entity to an area'>
+<img src='/home-assistant/images/blog/2020-12/entity-areas.png' alt='Screenshot of assigning a entity to an area'>
 将实体分配给区域的截图。
 </p>
 
@@ -144,7 +144,8 @@ action:
     target:
       area_id: living_room
 ```
-要查找您想要定位的区域的区域 ID，请前往配置面板，并编辑您想要定位的区域。在区域编辑对话框中会显示该 ID。
+
+要查找您想要定位的区域的区域 ID，请前往配置面板，并编辑您想要定位的区域。在区域编辑对话框中会显示该 ID。
 
 ## 临时禁用设备
 
@@ -153,7 +154,7 @@ action:
 感谢 [@emontnemery]，您现在可以在 Home Assistant 中禁用设备。这样，明年当您取出所有装饰品时，重新启用它们，就可以为下一个假期季节做好准备了！
 
 <p class='img'>
-<img src='/images/blog/2020-12/disable-device.png' alt='Screenshot of disabling a device'>
+<img src='/home-assistant/images/blog/2020-12/disable-device.png' alt='Screenshot of disabling a device'>
 禁用设备的截图。
 </p>
 

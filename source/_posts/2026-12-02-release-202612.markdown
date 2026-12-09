@@ -16,7 +16,7 @@ og_image: /images/blog/2026-12/social.png
 
 Home Assistant 2026.12！🎉
 
-两个月前，我告诉过大家 Home Assistant Cloud 即将更名为 [Home Assistant Link](/link/)，并且计划在 12 月进行。现在，12 月到了。😄 从本版本起，[这已成为现实](#home-assistant-cloud-is-now-home-assistant-link)。服务不变，你无需做任何事情。而且因为我仍然经常遇到以为 Nabu Casa 拥有 Home Assistant（其实并没有）的人，那一节还解释了谁是谁。
+两个月前，我告诉过大家 Home Assistant Cloud 即将更名为 [Home Assistant Link](/home-assistant/link/)，并且计划在 12 月进行。现在，12 月到了。😄 从本版本起，[这已成为现实](#home-assistant-cloud-is-now-home-assistant-link)。服务不变，你无需做任何事情。而且因为我仍然经常遇到以为 Nabu Casa 拥有 Home Assistant（其实并没有）的人，那一节还解释了谁是谁。
 
 你可能已经从标题猜到了我的最爱：[全新的窗帘对话框](#a-cover-dialog-you-can-grab)。🪟 旧的那个能用，但那个上下颠倒的滑块对车库门来说实在没什么道理。新的对话框会绘制出你窗帘的实际样子，你可以直接拖动那个图形来控制它。不久前，我在路线图上问过能否在 2026.12 中交付这个功能。一大群人让它成为了现实：设计师、产品人员、开发者，还有许多试用原型并给出反馈的你们。谢谢！
 
@@ -72,13 +72,13 @@ _非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@piit
 
 ## Home Assistant Cloud 现在是 Home Assistant Link
 
-两个月前，[Nabu Casa](https://www.nabucasa.com/) 宣布 [Home Assistant Cloud 将更名](/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)。随着本版本的发布，这成为了现实：Home Assistant Cloud 现在是 [Home Assistant Link](/link/)。同样的服务，新的名字。
+两个月前，[Nabu Casa](https://www.nabucasa.com/) 宣布 [Home Assistant Cloud 将更名](/home-assistant/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)。随着本版本的发布，这成为了现实：Home Assistant Cloud 现在是 [Home Assistant Link](/home-assistant/link/)。同样的服务，新的名字。
 
 为什么要改名？大型科技公司让"云"这个字名声不佳。不断上涨的订阅价格、服务中断、数据收集，以及一旦云端关闭就变成镇纸的设备。Home Assistant Link 从来不是那样运作的，但它的名字却让人产生这种联想。它甚至让一些人以为它是在云端运行 Home Assistant 的一种方式，而它从来都不是。Home Assistant 运行在你的家中。
 
 新名字描述了这项服务实际做的事情：它将你本地的 Home Assistant 连接到一些可选的在线附加功能。当你不在家时的远程访问。无需折腾一个周末即可使用 Alexa 和 Google Assistant。使用只有你才拥有的密钥加密的异地 {% term backups %}。为你的语音助手提供 {% term STT "Speech-to-text" %} 和 {% term TTS "text-to-speech" %}。而且如果你停止使用它，你的家依然正常运转，包括灯光在内的一切。
 
-这也是 Home Assistant 保持独立的方式。Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/)（一个非营利组织）拥有，而不是由某家公司拥有。Nabu Casa 是该基金会的商业合作伙伴：它运营 Home Assistant Link 并制造官方的 Home Assistant 硬件。Nabu Casa 将订阅利润的大部分贡献给 Open Home Foundation，用于资助 Home Assistant 的开发。没有投资者，没有广告，也不出售你的数据。如果你想了解完整的故事，[Carl Albertsson 的公告](/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)值得一读。
+这也是 Home Assistant 保持独立的方式。Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/)（一个非营利组织）拥有，而不是由某家公司拥有。Nabu Casa 是该基金会的商业合作伙伴：它运营 Home Assistant Link 并制造官方的 Home Assistant 硬件。Nabu Casa 将订阅利润的大部分贡献给 Open Home Foundation，用于资助 Home Assistant 的开发。没有投资者，没有广告，也不出售你的数据。如果你想了解完整的故事，[Carl Albertsson 的公告](/home-assistant/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)值得一读。
 
 在 Home Assistant 中，你会在**设置**、语音助手设置以及该服务出现的所有其他地方看到新名称和新图标。一些措辞也随之改变：云备份现在称为异地备份。
 
@@ -86,7 +86,7 @@ _非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@piit
 
 感谢 Nabu Casa 团队，也感谢公告发布后分享对新名称看法的所有人！❤️
 
-<img src='/images/blog/2026-12/link-settings.png' alt='Screenshot of the Home Assistant Link page in the settings. It thanks you for funding the Open Home Foundation and lists the Home Assistant Link features: remote access, which is on, off-site backups, with the last backup 5 hours ago, voice, and the companion app.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-12/link-settings.png' alt='Screenshot of the Home Assistant Link page in the settings. It thanks you for funding the Open Home Foundation and lists the Home Assistant Link features: remote access, which is on, off-site backups, with the last backup 5 hours ago, voice, and the companion app.' class='no-shadow' />
 
 ## 可以抓取的窗帘对话框
 
@@ -94,7 +94,7 @@ _非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@piit
 
 于是，我们从头重新设计了窗帘对话框。它现在会根据窗帘的类型显示你窗帘的图形：卷帘看起来像卷帘，车库门看起来像车库门。而且这个图形就是控制器。点击它可将窗帘发送到该位置，或拖动它使其从当前位置移动。只能打开和关闭的窗帘只需滑过一半即可完成操作。门、窗和风阀则会得到一个干净简洁的面板，因为 Home Assistant 也将这些类型用于宠物门和车窗等。
 
-<img src='/images/blog/2026-12/cover-more-info.png' alt='Screenshot of the new cover dialog of the office shutter, open at 25 percent. A drawing of the shutter shows its position, with blue sky in the open part at the bottom. Below it are Open, Stop, and Close buttons, and favorite positions of 0, 25, 75, and 100 percent.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-12/cover-more-info.png' alt='Screenshot of the new cover dialog of the office shutter, open at 25 percent. A drawing of the shutter shows its position, with blue sky in the open part at the bottom. Below it are Open, Stop, and Close buttons, and favorite positions of 0, 25, 75, and 100 percent.' class='no-shadow' />
 
 图形下方是标记为**打开**、**停止**和**关闭**的按钮。带倾斜功能的窗帘会得到一个在位置和倾斜之间切换的开关，就像灯光对话框在亮度和颜色之间切换一样。你还可以添加自己常用的位置，让"半开"永远只需一键。
 
@@ -117,13 +117,13 @@ _非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@piit
 - **不再需要等待提示音。**一口气说出唤醒词和你的命令："Okay Nabu，打开灯。"开启下一代语音后，无需再等待唤醒音。
 - **更少的命令被截断。**应用还会监听你何时停止说话。它更擅长听到安静的声音和儿童，因此短暂的停顿或轻柔的声音不会再让你的命令半途而废。
 
-想试试吗？Labs 是你可以试用仍在开发中的功能的地方。前往 {% my labs title="**Settings** > **System** > **Labs**" %} 并开启**下一代语音**。在 {% term "Home Assistant Operating System" %} 上，Home Assistant 会为你安装该应用并设置新的 [Voice support](/integrations/voice_support/) 集成。改变主意了？再次关闭它，应用就会被移除。如果你运行 {% term "Home Assistant Container" %}，则需要自己运行该应用；[文档](/integrations/voice_support/#running-the-app-in-a-container)说明了如何操作。
+想试试吗？Labs 是你可以试用仍在开发中的功能的地方。前往 {% my labs title="**Settings** > **System** > **Labs**" %} 并开启**下一代语音**。在 {% term "Home Assistant Operating System" %} 上，Home Assistant 会为你安装该应用并设置新的 [Voice support](/home-assistant/integrations/voice_support/) 集成。改变主意了？再次关闭它，应用就会被移除。如果你运行 {% term "Home Assistant Container" %}，则需要自己运行该应用；[文档](/home-assistant/integrations/voice_support/#running-the-app-in-a-container)说明了如何操作。
 
 在开启之前：
 
 - **这是预览版。**它出现在 Labs 中是有原因的。它仍在开发中，可能会发生变化，我们很乐意听到它在你家中的表现。
 - **支持的唤醒词。**它目前支持验证 **Okay Nabu**、**Hey Jarvis** 和 **Hey Mycroft**。如果某个卫星设备还激活了其他唤醒词，它将继续像今天一样工作，没有第二意见。
-- **Voice Preview Edition。**[Home Assistant Voice Preview Edition](/voice-pe/) 需要其 beta 固件才能使用此功能。[文档](/integrations/voice_support/#installing-the-beta-firmware-on-the-voice-preview-edition)说明了如何安装。
+- **Voice Preview Edition。**[Home Assistant Voice Preview Edition](/home-assistant/voice-pe/) 需要其 beta 固件才能使用此功能。[文档](/home-assistant/integrations/voice_support/#installing-the-beta-firmware-on-the-voice-preview-edition)说明了如何安装。
 
 感谢 [@arturpragacz] 和 [@synesthesiam]！
 
@@ -131,11 +131,11 @@ _非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@piit
 
 "Okay Nabu，设一个 10 分钟的定时器。"直到现在，你只能通过语音来查看或更改该定时器。
 
-ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-pe/)，现在将它们的定时器保存在一个新的[定时器列表](/integrations/timer_list/) {% term entity %} 中。这让它们成为你家的一部分。从 {% term automation %} 启动定时器，比如水壶关闭时启动一个三分钟的泡茶定时器。为它增加时间、暂停或取消。或者在它结束时向你的手机发送 {% term notification %}，以防你不在厨房里听到它。
+ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/)，现在将它们的定时器保存在一个新的[定时器列表](/home-assistant/integrations/timer_list/) {% term entity %} 中。这让它们成为你家的一部分。从 {% term automation %} 启动定时器，比如水壶关闭时启动一个三分钟的泡茶定时器。为它增加时间、暂停或取消。或者在它结束时向你的手机发送 {% term notification %}，以防你不在厨房里听到它。
 
 而且你不需要自动化就能看到它们。新的定时器列表卡片会显示某个卫星设备的所有定时器，并带有实时倒计时。直接从你的仪表盘上启动新定时器、增加时间、暂停或取消。选择该实体，其对话框会为你提供相同的控件。这样你就可以查看意大利面还需要多长时间，而无需开口询问。
 
-<img src='/images/blog/2026-12/timer-list-dialog.png' alt='Screenshot of the timers dialog of a Home Assistant Voice Preview Edition, with two running timers: bread with 4:04 left and pasta with 6:12 left. Each timer has a progress bar and buttons to add a minute, pause, and cancel. Below them is an Add timer button.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-12/timer-list-dialog.png' alt='Screenshot of the timers dialog of a Home Assistant Voice Preview Edition, with two running timers: bread with 4:04 left and pasta with 6:12 left. Each timer has a progress bar and buttons to add a minute, pause, and cancel. Below them is an Add timer button.' class='no-shadow' />
 
 感谢 [@synesthesiam] 和 [@balloob]！
 
@@ -145,20 +145,20 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
 
 本版本为解决这个问题打下了基础。按钮获得了一组工作方式相同的触发器，无论按钮是什么品牌。
 
-[**按钮被按下**](/triggers/button.pressed/)触发器不再只用于仪表盘上的按钮。它现在也适用于遥控器和墙壁开关上的按钮。在**按压次数**下，可以选择双击、三击或四击。单击打开吸顶灯。双击打开房间里的所有灯。三击呢？那由你决定。😉
+[**按钮被按下**](/home-assistant/triggers/button.pressed/)触发器不再只用于仪表盘上的按钮。它现在也适用于遥控器和墙壁开关上的按钮。在**按压次数**下，可以选择双击、三击或四击。单击打开吸顶灯。双击打开房间里的所有灯。三击呢？那由你决定。😉
 
 长按物理按钮有自己专属的触发器：
 
-- [**按钮被按住**](/triggers/button.held/)在你按住按钮时触发。设置一个**间隔**，它会在你按住期间持续触发。按住按钮逐步调暗灯光，直到恰到好处。
-- [**按钮按住结束**](/triggers/button.hold_ended/)在你松开时触发。按住按钮时启动卷帘，松开时停止。
+- [**按钮被按住**](/home-assistant/triggers/button.held/)在你按住按钮时触发。设置一个**间隔**，它会在你按住期间持续触发。按住按钮逐步调暗灯光，直到恰到好处。
+- [**按钮按住结束**](/home-assistant/triggers/button.hold_ended/)在你松开时触发。按住按钮时启动卷帘，松开时停止。
 
-还有一个新的[**按钮正被按住**](/conditions/button.is_being_held/) {% term condition %}，用于检查某个按钮当前是否被按住。像使用 Shift 键一样使用它：当你按住另一个按钮时，某个按钮会执行不同的操作。
+还有一个新的[**按钮正被按住**](/home-assistant/conditions/button.is_being_held/) {% term condition %}，用于检查某个按钮当前是否被按住。像使用 Shift 键一样使用它：当你按住另一个按钮时，某个按钮会执行不同的操作。
 
 所有这些都在自动化编辑器中设置，就像任何其他 {% term trigger %} 一样。选择你的遥控器或开关作为目标，或整个 {% term area %}，然后选择应该发生什么。
 
 有几点需要了解：
 
-- **这只是开始。**这些触发器适用于其集成以新的标准方式报告按压的按钮，各集成正在逐个迁移。目前，[Zigbee Home Automation](/integrations/zha/)（适用于大多数 Zigbee 遥控器和墙壁开关）和 [Universal Devices ISY/IoX](/integrations/isy994/) 支持全部功能。[Lutron Caséta](/integrations/lutron_caseta/) 和 [OpenDisplay](/integrations/opendisplay/) 支持**按钮被按下**。其他集成的按钮在选择目标时已经可以出现，但在其集成迁移完成之前不会触发任何操作。更多集成将在接下来的版本中跟进。集成开发者可以在[开发者博客](https://contributors.home-assistant.io/blog/2026/11/09/button-event-types-revised/)中找到详细信息。
+- **这只是开始。**这些触发器适用于其集成以新的标准方式报告按压的按钮，各集成正在逐个迁移。目前，[Zigbee Home Automation](/home-assistant/integrations/zha/)（适用于大多数 Zigbee 遥控器和墙壁开关）和 [Universal Devices ISY/IoX](/home-assistant/integrations/isy994/) 支持全部功能。[Lutron Caséta](/home-assistant/integrations/lutron_caseta/) 和 [OpenDisplay](/home-assistant/integrations/opendisplay/) 支持**按钮被按下**。其他集成的按钮在选择目标时已经可以出现，但在其集成迁移完成之前不会触发任何操作。更多集成将在接下来的版本中跟进。集成开发者可以在[开发者博客](https://contributors.home-assistant.io/blog/2026/11/09/button-event-types-revised/)中找到详细信息。
 - **并非每个按钮都能做所有事情。**双击只有在按钮报告多次按压时才有效，而按住时重复只有在它同时报告按住的开始和结束时才有效。每个触发器的文档都解释了细节。
 - **现有自动化继续工作。**在你使用新选项之前，什么都不会改变。
 
@@ -174,7 +174,7 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
 - **查看连接方式。** 视频流可以通过不同的方式到达你这里，比如 WebRTC、HLS 或 MJPEG。一个徽章会显示视频流状态。选择它即可查看你的摄像头使用哪种连接，并附有相关说明。
 - **屏幕保持常亮**，只要摄像头处于打开状态，这样当你查看门口是谁时，平板电脑就不会进入睡眠。
 
-<img src='/images/blog/2026-12/camera-player.png' alt='Screenshot of the new camera player in the dialog of an entrance camera. A Live badge shows in the top left corner of the live view, a button to unmute the sound in the bottom left corner, and buttons for picture in picture and full screen in the bottom right corner.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-12/camera-player.png' alt='Screenshot of the new camera player in the dialog of an entrance camera. A Live badge shows in the top left corner of the live view, a button to unmute the sound in the bottom left corner, and buttons for picture in picture and full screen in the bottom right corner.' class='no-shadow' />
 
 感谢，[@wendevlin]！
 
@@ -182,13 +182,13 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
 
 ### 电池：实测而非估算
 
-到目前为止，[能源仪表盘](/docs/energy/)只知道有多少电量充入了你的家用电池，以及放出了多少。这些能量从何而来、又去了哪里，都只是估算。而估算可能会出错：如果你在夜间从电网为电池充电，仪表盘可能会将其显示为太阳能充电。
+到目前为止，[能源仪表盘](/home-assistant/docs/energy/)只知道有多少电量充入了你的家用电池，以及放出了多少。这些能量从何而来、又去了哪里，都只是估算。而估算可能会出错：如果你在夜间从电网为电池充电，仪表盘可能会将其显示为太阳能充电。
 
 如果你的电池有上报相关数据，现在可以按方向进行实测：来自电网、来自太阳能、供给家中，以及回馈电网。添加电池时，第一个问题是你的电池测量哪些数据，表单会据此展开。能源卡片和功率流向图随后会使用真实数据，只对未测量的部分进行估算。只上报总充放量的电池则完全照旧工作。
 
 如果你的电池上报了可用容量，现在可以为电池容量选择该传感器，而不用手动输入数字。这对容量会随时间变化的电池很有用。
 
-<img src='/images/blog/2026-12/energy-batteries.png' alt='Screenshot of the Electricity tab of the Energy dashboard with two home batteries. The usage graph shows, per hour, the energy from the grid and solar, and how much each battery charged and discharged, with a tooltip for 12:00 to 1:00 PM. The energy distribution card shows the flows between solar, grid, battery, and home.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-12/energy-batteries.png' alt='Screenshot of the Electricity tab of the Energy dashboard with two home batteries. The usage graph shows, per hour, the energy from the grid and solar, and how much each battery charged and discharged, with a tooltip for 12:00 to 1:00 PM. The energy distribution card shows the flows between solar, grid, battery, and home.' class='no-shadow' />
 
 感谢，[@MindFreeze] 和 [@thomasvt1]！
 
@@ -198,7 +198,7 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
 
 {% my config_energy title="**Settings** > **Energy**" %} 现在会提醒你。它会在相应的标签页中列出那些正在记录你的用量、但尚未加入能源仪表盘的电表、燃气表和水表。为每一项选择它所属的位置，比如电网消耗、太阳能产出或单个设备，然后选择**添加**。不感兴趣？选择**忽略**，它就不会再打扰你。
 
-<img src='/images/blog/2026-12/energy-suggestions.png' alt='Screenshot of the Electricity tab of the energy settings, saying that 31 meters are not in the energy dashboard yet, with a Dismiss all button. Each meter, like the energy of the shutter in the kitchen and the curtains in the living room, has an Add as menu, an Add button, and a Dismiss button. For the first three meters, Individual device is selected in the Add as menu.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-12/energy-suggestions.png' alt='Screenshot of the Electricity tab of the energy settings, saying that 31 meters are not in the energy dashboard yet, with a Dismiss all button. Each meter, like the energy of the shutter in the kitchen and the curtains in the living room, has an Add as menu, an Add button, and a Dismiss button. For the first three meters, Individual device is selected in the Add as menu.' class='no-shadow' />
 
 感谢，[@erwindouna]！
 
@@ -257,7 +257,7 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
   使用已在 Home Assistant 中设置好的红外发射器控制由 Croma 在印度销售的 Croma Google TV。可以在就寝时关闭电视，或作为 {% term scene %} 的一部分打开 YouTube、Netflix 或 Prime Video，而无需将电视接入你的网络。红外是单向的，因此该集成无法读取电视的状态。
 
 - **[Daikin Infrared]**，由 [@javitonino] 添加，以 🥈 银牌质量发布  
-  使用已在 Home Assistant 中设置好的红外发射器控制大金空调。配合红外接收器，它还能跟随大金遥控器，这样 Home Assistant 就知道何时有人用老式方式改变了温度。你的设备在网络上吗？那么 [Daikin AC](/integrations/daikin/) 集成可以读取其真实状态。
+  使用已在 Home Assistant 中设置好的红外发射器控制大金空调。配合红外接收器，它还能跟随大金遥控器，这样 Home Assistant 就知道何时有人用老式方式改变了温度。你的设备在网络上吗？那么 [Daikin AC](/home-assistant/integrations/daikin/) 集成可以读取其真实状态。
 
 - **[E3/DC]**，由 [@AlCalzone] 添加，以 🥈 银牌质量发布  
   通过本地网络连接 HagerEnergy 的 E3/DC 家用电站。查看太阳能电池板、电池、房屋、电网和壁挂充电盒之间的功率流动，并了解你的房屋何时使用备用电源。
@@ -278,10 +278,10 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
   在本地将你的 [Powersensor](https://www.powersensor.com.au) 插头和传感器接入 Home Assistant。测量市电、太阳能或单个电器的功率和电量，或你家的用水量。
 
 - **[Sony Infrared]**，由 [@googanhiem] 添加  
-  使用已在 Home Assistant 中设置好的红外发射器控制索尼电视。它适用于从较旧的 KDL 型号到当前 Google TV 型号的 Bravia 电视。你的电视在网络上吗？那么 [Sony Bravia TV](/integrations/braviatv/) 集成可以读取其真实状态。
+  使用已在 Home Assistant 中设置好的红外发射器控制索尼电视。它适用于从较旧的 KDL 型号到当前 Google TV 型号的 Bravia 电视。你的电视在网络上吗？那么 [Sony Bravia TV](/home-assistant/integrations/braviatv/) 集成可以读取其真实状态。
 
 - **[Tile BLE]**，由 [@joostlek] 添加  
-  在本地追踪你的 [Tile](https://www.tile.com) 蓝牙追踪器，无需 Tile 云。在你的钥匙上放一个，让 Home Assistant 在你离开时没带钥匙时提醒你。找不到它们？按下**响铃**，你的 Tile 就会播放铃声。它可以与基于云的 [Tile](/integrations/tile/) 集成并存，你可以任选其一，或两者都用。
+  在本地追踪你的 [Tile](https://www.tile.com) 蓝牙追踪器，无需 Tile 云。在你的钥匙上放一个，让 Home Assistant 在你离开时没带钥匙时提醒你。找不到它们？按下**响铃**，你的 Tile 就会播放铃声。它可以与基于云的 [Tile](/home-assistant/integrations/tile/) 集成并存，你可以任选其一，或两者都用。
 
 - **[Timer list]**，由 [@synesthesiam] 添加  
   一个新的构建模块，允许集成在单个 {% term entity %} 中提供多个倒计时器。ESPHome 语音卫星是首个使用它的，用于你通过语音设置的计时器。
@@ -318,7 +318,7 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
 - **[WPalaControl]**，由 [Palazzetti] 提供，由 [@dotvav] 添加
 - **[+Home]**，由 [Electrolux] 提供，由 [@ferenc-fustos-electrolux] 添加
 
-[Marketplace](/integrations/marketplace/) 的增长更加迅猛：自上个月发布以来，已有 1,578 个新的社区集成被添加其中！你可以在**设置** > **Marketplace** 下找到它们。大多数新集成也会出现在这里。Home Assistant 本身仍会获得新集成，但从现在起，它们由我们精心挑选和策划，因此 Home Assistant 开箱即带我们认为理应内置的集成。开发者可以在[开发者博客](https://contributors.home-assistant.io/blog/2026/12/01/new-integrations-go-to-the-marketplace/)中了解更多相关信息。
+[Marketplace](/home-assistant/integrations/marketplace/) 的增长更加迅猛：自上个月发布以来，已有 1,578 个新的社区集成被添加其中！你可以在**设置** > **Marketplace** 下找到它们。大多数新集成也会出现在这里。Home Assistant 本身仍会获得新集成，但从现在起，它们由我们精心挑选和策划，因此 Home Assistant 开箱即带我们认为理应内置的集成。开发者可以在[开发者博客](https://contributors.home-assistant.io/blog/2026/12/01/new-integrations-go-to-the-marketplace/)中了解更多相关信息。
 
 [@AlCalzone]: https://github.com/AlCalzone
 [@bookman-dius]: https://github.com/bookman-dius
@@ -667,11 +667,11 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
 是时候做一点清理了。自本次发布起，以下 {% term "integration" "integrations" %} 不再可用：
 
 - **Crownstone** 已被移除。该集成所依赖的 Crownstone 云服务已经关闭。谢谢，[@tr4nt0r]！
-- **Fitbit** 已被移除，因为 Google 于 2026 年 11 月 2 日关闭了 Fitbit Web API。请改用 [Google Health](/integrations/google_health/) 集成。谢谢，[@allenporter]！
+- **Fitbit** 已被移除，因为 Google 于 2026 年 11 月 2 日关闭了 Fitbit Web API。请改用 [Google Health](/home-assistant/integrations/google_health/) 集成。谢谢，[@allenporter]！
 
 ## 其他值得关注的变更
 
-本次发布还包含更多内容。其中一些直接来自[Month of "What the Heck?!"](/blog/2026/10/29/what-the-heck-2026-everyone-at-home-gets-a-say/)。感谢所有发帖的人，欢迎继续发帖！以下是一些值得一提的其他变更：
+本次发布还包含更多内容。其中一些直接来自[Month of "What the Heck?!"](/home-assistant/blog/2026/10/29/what-the-heck-2026-everyone-at-home-gets-a-say/)。感谢所有发帖的人，欢迎继续发帖！以下是一些值得一提的其他变更：
 
 - **复制仪表盘。** 想要一个与第一个几乎一模一样的第二个仪表盘？在 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} 中打开某个仪表盘的菜单，然后选择**复制**。为它起个名字，你就会得到一个包含其所有视图的副本。再也不用到处复制 YAML 了——在手机上做这种事可一点都不好玩。谢谢，[@RhochR]！
 - **按你的方式为仪表着色。** 仪表卡片编辑器现在允许你选择单一颜色，或者定义自己的分段，每个分段都有各自的颜色和标签。分段功能之前就存在，但只在 {% term YAML %} 中可用，所以大多数人根本不知道。条形仪表卡片功能也获得了相同的分段编辑器，而磁贴卡片上的条形仪表则获得了严重程度颜色。谢谢，[@karwosts] 和 [@Jump-333]！
@@ -685,12 +685,12 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
 - **固定你的时间线颜色。** 在历史时间线中，没有自己专属颜色的状态（例如文本传感器的状态）会按出现的顺序获得颜色，因此同一个状态在不同访问时可能会变色。你的主题现在可以固定这些颜色。来自[这个 WTH](https://community.home-assistant.io/t/wth-can-i-not-set-colours-for-the-bar-version-of-the-history-graph-card/1034263)。谢谢，[@MindFreeze]！
 - **从能源来源表格中复制数值。** 你现在可以选中表格中的能源和成本数值，并复制它们。来自[这个 WTH](https://community.home-assistant.io/t/wth-cant-i-select-the-values-in-the-energy-dashboard/1033843)。谢谢，[@MindFreeze]！
 - **找到所有没有区域的东西。** 设备、实体、自动化、脚本、场景和辅助元素页面上的区域筛选器新增了**无区域**选项，让你可以找到那些还没有归属的内容。来自[这个 WTH](https://community.home-assistant.io/t/wth-the-filter-for-areas-doesnt-contain-no-area/819391)。谢谢，[@marcinbauer-ohf]！
-- **一个设备，多个部分。** 插线板、多联开关和双孔插座以前是一个带有编号开关的 {% term device %}。在 [Matter](/integrations/matter/)、[Zigbee Home Automation](/integrations/zha/)、[HomeKit Device](/integrations/homekit_controller/) 和 [UniFi Network](/integrations/unifi/) 中，每个插座或通道现在都是一个独立的设备，因此你可以为它设置自己的名称和 {% term area %}。谢谢，[@MartinHjelmare]、[@TheJulianJES]、[@stoppyz0r] 和 [@Kane610]！
+- **一个设备，多个部分。** 插线板、多联开关和双孔插座以前是一个带有编号开关的 {% term device %}。在 [Matter](/home-assistant/integrations/matter/)、[Zigbee Home Automation](/home-assistant/integrations/zha/)、[HomeKit Device](/home-assistant/integrations/homekit_controller/) 和 [UniFi Network](/home-assistant/integrations/unifi/) 中，每个插座或通道现在都是一个独立的设备，因此你可以为它设置自己的名称和 {% term area %}。谢谢，[@MartinHjelmare]、[@TheJulianJES]、[@stoppyz0r] 和 [@Kane610]！
 - **搜索地址。** 在设置 {% term zone %} 的位置时，你现在可以搜索地址或地点，而不用在地图上拖动图钉。谢谢，[@Suryeah]！
 - **Marketplace 中的分类。** 自定义集成现在可以使用与内置集成相同的分类，Marketplace 会显示它们，并带有筛选器。谢谢，[@frenck]！
 - **错误出现在该在的地方。** 当某个 {% term automation %} 或 {% term script %} 无法保存时，编辑器现在会标记出有问题的触发器、条件或动作，并以你的语言在字段本身显示错误。再也不用猜测是你那 20 个动作中的哪一个出了问题。谢谢，[@wendevlin] 和 [@emontnemery]！
 - **一次性清理。** 选择多个自动化或脚本并一次性删除它们。设备表格新增了可选的序列号列，实体表格则新增了设备类别列和筛选器。谢谢，[@frenck] 和 [@Mr-Hell]！
-- **更健康的 Zigbee 网络。** [Zigbee Home Automation](/integrations/zha/) 面板新增了一个**网络健康**页面，可以显示连接较弱的设备以及已加入但从未完成设置的设备，而无需逐个打开设备页面。谢谢，[@hoizi89]！
+- **更健康的 Zigbee 网络。** [Zigbee Home Automation](/home-assistant/integrations/zha/) 面板新增了一个**网络健康**页面，可以显示连接较弱的设备以及已加入但从未完成设置的设备，而无需逐个打开设备页面。谢谢，[@hoizi89]！
 - **辅助元素更易查找和放置。** 创建辅助元素的对话框将 {% term helpers %} 按类别分组，并带有每个类别的描述。你可以立即为新辅助元素选择区域，而且 Home Assistant 会在创建完成后向你展示该辅助元素。谢谢，[@wendevlin] 和 [@MindFreeze]！
 - **区域图标。** 将某个 {% term area %} 命名为"厨房"，图标选择器就会建议炉灶、冰箱和台面图标。区域页面上的列表也获得了图标。谢谢，[@piitaya] 和 [@Markus98]！
 - **真实反映情况的历史图表。** 不发生变化的传感器不会发送任何数据，因此整夜都处于关闭状态的风扇以前会被绘制成缓慢上升的样子。历史图表现在会在这些数据空缺期间保持最后一个数值。谢谢，[@MindFreeze]！
@@ -700,7 +700,7 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
 - **蓝牙代理，集中管理。** 远程蓝牙适配器（例如 ESPHome 蓝牙代理）现在可以从蓝牙适配器页面进行配置。谢谢，[@geekyboi]！
 - **{% term Assist %} 知道你在哪里。** 在卧室的 {% term "voice satellite" %} 中说"打开灯"，现在会首先在卧室中寻找灯，即使房子里其他地方有一个名为"light"的实体。谢谢，[@arturpragacz]！
 - **停止按钮。** 既能暂停又能停止的媒体播放器（例如 Google Cast）现在会在其对话框中显示停止按钮。谢谢，[@elupus]！
-- **了解磁盘何时会损耗殆尽。** [Home Assistant Supervisor](/integrations/hassio/) 新增了磁盘寿命传感器，你可以在 SSD 损耗殆尽之前收到警告。谢谢，[@MB901]！
+- **了解磁盘何时会损耗殆尽。** [Home Assistant Supervisor](/home-assistant/integrations/hassio/) 新增了磁盘寿命传感器，你可以在 SSD 损耗殆尽之前收到警告。谢谢，[@MB901]！
 - **更好的日志。** 日志页面可以按级别筛选，显示每个集成有多少错误和警告，并记住你的搜索。在你关闭调试日志（用于帮助排查问题的额外详细日志记录）之后，你会得到一个下载日志的按钮，而不是立即开始下载。而且你现在可以在设置某个集成之前就为它开启调试日志，以捕获设置过程中出现的问题。谢谢，[@timmo001]、[@erwindouna] 和 [@gjohansson-ST]！
 - **更易于使用屏幕阅读器。** 对话框、按钮、开关、复选框以及许多其他控件现在都有了恰当的名称，选择器也会播报它们找到了多少结果。谢谢，[@maartenla]、[@wendevlin]、[@chanellebingham]、[@lexpostma] 和 [@jbouwh]！
 - **Selamat datang！** Home Assistant 现在支持马来语（Bahasa Melayu）。谢谢，[@zubir2k]！
@@ -710,7 +710,7 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/voice-p
 
 现在，添加新东西从一个地方开始：**添加设备或集成**对话框。Home Assistant 已经发现的设备会排在最前面。在其下方，您可以为您使用的协议添加 Zigbee、Z-Wave 或 Matter 设备。或者按类别浏览，例如**气候**或**百叶窗与窗帘**，或按品牌浏览，每个品牌的集成会归在一起。搜索可以找到品牌、类别、集成和辅助元素，您还可以筛选本地或云端集成。
 
-<img src='/images/blog/2026-12/add-device-or-integration.png' alt='Screenshot of the Add device or integration dialog, with a search field and filters to browse by category and connection. On the left, Discovered with 5 devices, buttons to add a Z-Wave or Matter device, and a list of categories, with Blinds and curtains selected. On the right, the blinds and curtains integrations, like 3 Day Blinds, Acomax, Aladdin Connect, and BleBox devices.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-12/add-device-or-integration.png' alt='Screenshot of the Add device or integration dialog, with a search field and filters to browse by category and connection. On the left, Discovered with 5 devices, buttons to add a Z-Wave or Matter device, and a list of categories, with Blinds and curtains selected. On the right, the blinds and curtains integrations, like 3 Day Blinds, Acomax, Aladdin Connect, and BleBox devices.' class='no-shadow' />
 
 感谢，[@frenck]！
 
@@ -726,7 +726,7 @@ Home Assistant 在幕后做了很多事情。大多数时候，这正是它应�
 
 现在，在 Home Assistant 启动时，选择启动消息上的信息按钮，即可实时查看进展情况：有多少集成已设置完成，哪些正在设置中以及已耗时多久，哪些失败了。Home Assistant 启动并运行后，它会告诉您是否有集成需要您关注。详细信息会显示启动耗时以及哪些集成最慢。这样，下次重启耗时过长时，您就知道该怪谁了。😉
 
-<img src='/images/blog/2026-12/startup-details.png' alt='Screenshot of the startup details dialog while Home Assistant starts. It shows 152 of 159 integrations set up after 47 seconds, with a progress bar, and a list of the integrations that are setting up right now, like Bravia Theatre, Synology DSM, and Yoto, each with how long it has been setting up.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-12/startup-details.png' alt='Screenshot of the startup details dialog while Home Assistant starts. It shows 152 of 159 integrations set up after 47 seconds, with a progress bar, and a list of the integrations that are setting up right now, like Bravia Theatre, Synology DSM, and Yoto, each with how long it has been setting up.' class='no-shadow' />
 
 #### 这个集成健康吗？
 
@@ -734,7 +734,7 @@ Home Assistant 在幕后做了很多事情。大多数时候，这正是它应�
 
 现在，每个集成条目的三点菜单中都有一个**健康**项，将所有信息汇集在一起。它会告诉您该条目是否正在运行，如果没有，原因是什么。它会显示其 {% term entities %} 中有多少可用、未解决的修复项、日志中最近的错误和警告，以及设置所耗时间。每个问题都直接链接到您可以修复它的地方。
 
-<img src='/images/blog/2026-12/integration-health.png' alt='Screenshot of the health dialog of a printer, saying that some things need a look. The setup failed because Home Assistant could not connect to the printer, and will be retried. None of its 5 entities, like the ink levels, are available, with a link to view them. There are no open repairs, and no errors or warnings in the recent log, and the integration took 3.1 seconds to start.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-12/integration-health.png' alt='Screenshot of the health dialog of a printer, saying that some things need a look. The setup failed because Home Assistant could not connect to the printer, and will be retried. None of its 5 entities, like the ink levels, are available, with a link to view them. There are no open repairs, and no errors or warnings in the recent log, and the integration took 3.1 seconds to start.' class='no-shadow' />
 
 #### 为什么我的数据库这么大？
 
@@ -744,7 +744,7 @@ Home Assistant 在幕后做了很多事情。大多数时候，这正是它应�
 
 **存储**页面过去仅在 {% term "Home Assistant Operating System" %} 和受监管安装类型上可用。现在它会显示在所有安装类型上，因此 {% term "Home Assistant Container" %} 用户也能使用**数据库**卡片了。
 
-<img src='/images/blog/2026-12/database-usage.png' alt='Screenshot of the Database card on the Storage page. It shows a database of 337.66 MB, a bar with the size of each table including unused space, and a table of entities sorted by size, with their number of states, statistics, and short-term statistics. The biggest entities are the power and voltage sensors of an electric meter, each using about 19 MB.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-12/database-usage.png' alt='Screenshot of the Database card on the Storage page. It shows a database of 337.66 MB, a bar with the size of each table including unused space, and a table of entities sorted by size, with their number of states, statistics, and short-term statistics. The biggest entities are the power and voltage sensors of an electric meter, each using about 19 MB.' class='no-shadow' />
 
 感谢 [@erwindouna] 提供以上三项功能！
 
@@ -756,14 +756,14 @@ Home Assistant 在幕后做了很多事情。大多数时候，这正是它应�
 
 或者："为什么昨晚走廊的灯没有亮？"您的助手会读取自动化，查看它昨晚做了什么，并告诉您。或者："我的家用电池在能源仪表盘中设置得对吗？"
 
-这个助手不必存在于 Home Assistant 内部。您最喜欢的 AI 应用或代理，如 Claude、ChatGPT 或 Cursor，可以通过 [Model Context Protocol](/integrations/mcp_server/) 服务器实现同样的功能。Model Context Protocol（简称 MCP）是 AI 应用连接其他应用（如 Home Assistant）的标准方式。在**设置** > **系统** > **AI** 下将其开启，将 URL 粘贴到您的 AI 应用中，它就可以使用相同的工具帮助您设置您的家。
+这个助手不必存在于 Home Assistant 内部。您最喜欢的 AI 应用或代理，如 Claude、ChatGPT 或 Cursor，可以通过 [Model Context Protocol](/home-assistant/integrations/mcp_server/) 服务器实现同样的功能。Model Context Protocol（简称 MCP）是 AI 应用连接其他应用（如 Home Assistant）的标准方式。在**设置** > **系统** > **AI** 下将其开启，将 URL 粘贴到您的 AI 应用中，它就可以使用相同的工具帮助您设置您的家。
 
 让我们从日常功能开始，这些功能适用于您家中的每个人：
 
 - **"5 分钟后关灯"**现在可以在任何设备上使用，而不仅仅是在支持定时器的语音卫星上。
 - **向房间广播。**"告诉孩子们晚饭好了"现在可以发送到一个 {% term area %} 或一层楼的扬声器，而不是家里所有的扬声器。
 
-助手能做什么取决于您给它的 [AI 工具](/integrations/llm/)。它们成套提供：**设备控制**让它可以控制您暴露给语音助手的设备，而 **Home Assistant** 套件让它可以管理 Home Assistant 本身。第二套仅供管理员使用，而且它增长了很多：
+助手能做什么取决于您给它的 [AI 工具](/home-assistant/integrations/llm/)。它们成套提供：**设备控制**让它可以控制您暴露给语音助手的设备，而 **Home Assistant** 套件让它可以管理 Home Assistant 本身。第二套仅供管理员使用，而且它增长了很多：
 
 - **添加集成和辅助元素。**您的助手可以看到哪些已发现的设备正在等待您，添加 {% term integration %} 或辅助元素，并更改您已有集成的选项。
 - **整理您的家。**创建和更改 {% term areas %}、{% term floors %} 和 {% term labels %}。重命名 {% term devices %} 和 {% term entities %}，将它们放到正确的区域，隐藏或禁用它们，并设置传感器的单位和显示精度。它还可以读取和更改您家的信息，例如位置、时区和单位系统。
@@ -773,7 +773,7 @@ Home Assistant 在幕后做了很多事情。大多数时候，这正是它应�
 
 有两点需要记住：
 
-- **这些工具会直接更改设置，而不会事先询问。**这正是其意义所在，但这也是为什么由您决定何时提供它们。请仅将 **Home Assistant** 套件添加到您用于管理 Home Assistant 的助手，并保留一个单独的、带**设备控制**的助手用于日常使用。[AI 工具文档](/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools)展示了具体方法。
+- **这些工具会直接更改设置，而不会事先询问。**这正是其意义所在，但这也是为什么由您决定何时提供它们。请仅将 **Home Assistant** 套件添加到您用于管理 Home Assistant 的助手，并保留一个单独的、带**设备控制**的助手用于日常使用。[AI 工具文档](/home-assistant/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools)展示了具体方法。
 - **您始终掌控一切。**只有管理员可以使用这些工具，并且由您决定哪个助手或 AI 应用可以获得它们。想要一个只能看、不能动的 AI 应用？将 Model Context Protocol 服务器设置为仅暴露只读工具。
 
 感谢 [@balloob] 和 [@allenporter]！
@@ -961,11 +961,11 @@ release once a week, aiming for Friday.
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解您可以前往的更多地方。
+发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解您可以前往的更多地方。
 
-您更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接发送到您的收件箱。
+您更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接发送到您的收件箱。
 
 ## 向后不兼容的变更
 
@@ -1126,7 +1126,7 @@ ISY994 按钮事件实体现在使用修订后的标准按钮事件类型。`pre
 
 **Fitbit** 集成已被移除，因为 Google 于 2026 年 11 月 2 日永久关闭了旧版 Fitbit Web API 及其 OAuth 端点。由于旧版 Fitbit OAuth 凭据和令牌无法迁移到 Google 的新 API，因此无法进行自动迁移。
 
-要继续在 Home Assistant 中访问您的 Fitbit 数据，请设置 [Google Health 集成](/integrations/google_health/)，从**设置** > **设备与服务**中移除您现有的 Fitbit 集成条目，并可选择在**应用程序凭据**中删除任何未使用的 Fitbit OAuth 凭据。
+要继续在 Home Assistant 中访问您的 Fitbit 数据，请设置 [Google Health 集成](/home-assistant/integrations/google_health/)，从**设置** > **设备与服务**中移除您现有的 Fitbit 集成条目，并可选择在**应用程序凭据**中删除任何未使用的 Fitbit OAuth 凭据。
 
 ([@allenporter] - [#191154]) ([Fitbit documentation])
 
@@ -1541,4 +1541,4 @@ VeSync 现在支持双腔空气炸锅的两个炸篮。这些空气炸锅的现�
 [contributors-blog]: https://contributors.home-assistant.io/blog/
 
 ## 所有变更
-当然，本次发布还包含更多内容。你可以在这里找到所有更改的完整列表：[Home Assistant Core 2026.12 完整更新日志](/changelogs/core-2026.12)。
+当然，本次发布还包含更多内容。你可以在这里找到所有更改的完整列表：[Home Assistant Core 2026.12 完整更新日志](/home-assistant/changelogs/core-2026.12)。

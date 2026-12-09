@@ -11,12 +11,12 @@ related_triggers:
 当 Home Assistant 在特定的 MQTT 主题上收到消息时，**收到 MQTT 消息**触发器会触发自动化。当某个设备或服务发布的 MQTT 消息你想在自动化中使用，且该设备尚未由实体（entity）表示时，可以使用此触发器。
 
 {% note %}
-此触发器直接监听 MQTT 主题。它与 [MQTT 设备触发器](/integrations/device_trigger.mqtt/)不同，后者是作为 MQTT 设备的一部分被发现的，并在可视化自动化编辑器中显示为设备触发器。
+此触发器直接监听 MQTT 主题。它与 [MQTT 设备触发器](/home-assistant/integrations/device_trigger.mqtt/)不同，后者是作为 MQTT 设备的一部分被发现的，并在可视化自动化编辑器中显示为设备触发器。
 {% endnote %}
 
 ## 前提条件
 
-必须已设置 [MQTT 集成](/integrations/mqtt/)并连接到你的 MQTT 代理（broker）。
+必须已设置 [MQTT 集成](/home-assistant/integrations/mqtt/)并连接到你的 MQTT 代理（broker）。
 
 {% include triggers/ui_header.md %}
 
@@ -64,7 +64,7 @@ trigger: |
   value_template: "{{ value_json.state }}"
 {% endexample %}
 
-你可以在 `topic` 和 `payload` 中使用模板，例如配合[触发器变量](/docs/automation/trigger/#trigger-variables)使用。`topic` 仅支持[受限模板](/docs/templating/limited-templates/)。
+你可以在 `topic` 和 `payload` 中使用模板，例如配合[触发器变量](/home-assistant/docs/automation/trigger/#trigger-variables)使用。`topic` 仅支持[受限模板](/home-assistant/docs/templating/limited-templates/)。
 
 {% example %}
 automation: |
@@ -112,7 +112,7 @@ qos:
 ## 了解更多
 
 - 如果未设置 **载荷**（`payload`），触发器会对配置的主题上的任何消息触发。
-- `topic` 选项支持[受限模板](/docs/templating/limited-templates/)，`payload` 选项支持模板。两者都在触发器设置时求值，不会为每条传入的 MQTT 消息重新求值。
+- `topic` 选项支持[受限模板](/home-assistant/docs/templating/limited-templates/)，`payload` 选项支持模板。两者都在触发器设置时求值，不会为每条传入的 MQTT 消息重新求值。
 - 默认情况下，MQTT 载荷按 `utf-8` 解码。如果载荷是二进制数据（例如图像或其他字节载荷），请在 YAML 中将 `encoding` 设置为空字符串。
 - 如果传入的载荷包含有效的 JSON，触发器数据将包含 `trigger.payload_json`。
 

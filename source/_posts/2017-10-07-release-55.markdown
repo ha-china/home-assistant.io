@@ -11,12 +11,12 @@ categories:
 og_image: /images/blog/2017-10-0.55/components.png
 ---
 
-<a href='/integrations/#version/0.55'><img src='/images/blog/2017-10-0.55/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.55'><img src='/home-assistant/images/blog/2017-10-0.55/components.png' style='border: 0;box-shadow: none;'></a>
 
 除了由 [@w1ll1am23] 贡献的改进后的 Wink 支持之外，本次发布还带来了大量新的组件和平台。`input_slider` 组件经 [@BioSehnsucht] 改造后更名为 [`input_number`][input_number docs]。[@tinloaf] 添加了一项允许输入日期的功能：[`input_datetime`][input_datetime docs]。这两项功能都将帮助您改进自动化规则。
 
 ## DuckDNS
-使用 [DuckDNS](http://www.duckdns.org) 为 Home Assistant 提供动态 DNS（DDNS 或 DynDNS）支持是一个[老话题](/blog/2015/12/13/setup-encryption-using-lets-encrypt/)了。DuckDNS 也已集成到 [Hass.io](/addons/duckdns/) 中。0.55 为非 Hass.io 用户提供了一个组件，以获得类似的功能。
+使用 [DuckDNS](http://www.duckdns.org) 为 Home Assistant 提供动态 DNS（DDNS 或 DynDNS）支持是一个[老话题](/home-assistant/blog/2015/12/13/setup-encryption-using-lets-encrypt/)了。DuckDNS 也已集成到 [Hass.io](/home-assistant/addons/duckdns/) 中。0.55 为非 Hass.io 用户提供了一个组件，以获得类似的功能。
 
 ## Recorder
 数据清理功能已[得到改进][recorder docs]。通过 `purge_interval`，您可以定期安排清理旧的事件和状态。同时，您还可以通过 `purge_keep_days` 指定要保留的天数。新的服务 `recorder.purge` 允许您在需要时执行此任务。

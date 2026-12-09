@@ -17,7 +17,7 @@ related_functions:
 ---
 
 `list` 过滤器将值转换为列表。应用于字符串时，它将字符串拆分为单个字符组成的列表。应用于字典时，它返回由字典的键组成的列表。应用于生成器或集合等其他集合类型时，它会将它们实体化为列表。
-该过滤器常用于过滤器链的末尾，将 [`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)、[`map`](/template-functions/map/)、[`selectattr`](/template-functions/selectattr/) 及类似过滤器的结果实体化为实际的列表。这些过滤器返回的是生成器（惰性序列），在进一步操作或显示结果之前，需要先将它们转换为列表。
+该过滤器常用于过滤器链的末尾，将 [`select`](/home-assistant/template-functions/select/)、[`reject`](/home-assistant/template-functions/reject/)、[`map`](/home-assistant/template-functions/map/)、[`selectattr`](/home-assistant/template-functions/selectattr/) 及类似过滤器的结果实体化为实际的列表。这些过滤器返回的是生成器（惰性序列），在进一步操作或显示结果之前，需要先将它们转换为列表。
 
 {% include template_functions/usage.md %}
 
@@ -47,7 +47,7 @@ value:
 
 ## 实体化过滤器链
 
-大多数模板选择类过滤器（如 [`select`](/template-functions/select/)、[`reject`](/template-functions/reject/) 和 [`map`](/template-functions/map/)）都会返回生成器。使用 `list` 过滤器可以将它们转换为实际的列表。
+大多数模板选择类过滤器（如 [`select`](/home-assistant/template-functions/select/)、[`reject`](/home-assistant/template-functions/reject/) 和 [`map`](/home-assistant/template-functions/map/)）都会返回生成器。使用 `list` 过滤器可以将它们转换为实际的列表。
 
 {% example %}
 template: '{{ [1, 2, 3, 4, 5] | select("gt", 3) | list }}'
@@ -58,7 +58,7 @@ output: "[4, 5]"
 
 ## 注意事项
 
-- 在 [`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)、[`map`](/template-functions/map/)、[`selectattr`](/template-functions/selectattr/) 和 [`rejectattr`](/template-functions/rejectattr/) 之后使用它，以便对结果进行计数、循环或切片。
+- 在 [`select`](/home-assistant/template-functions/select/)、[`reject`](/home-assistant/template-functions/reject/)、[`map`](/home-assistant/template-functions/map/)、[`selectattr`](/home-assistant/template-functions/selectattr/) 和 [`rejectattr`](/home-assistant/template-functions/rejectattr/) 之后使用它，以便对结果进行计数、循环或切片。
 - 应用于字符串时，会生成单个字符组成的列表。如需按单词拆分，请使用 `split(" ")`。
 - 应用于字典时，会生成键的列表，而不是值或键值对。
 

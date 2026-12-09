@@ -96,7 +96,7 @@ Home Assistant 自带几个蓝图，例如**移动感应灯**和**地理区域�
 
 如果你不想[重新导入蓝图](#re-importing-a-blueprint)，可以编辑其 {% term YAML %} 内容以保持更新：
 
-1. 前往蓝图目录（`blueprints/automation/`）。该目录的位置取决于安装类型。这与查找 [`configuration.yaml`](/docs/configuration/#editing-configurationyaml) 的方式类似。
+1. 前往蓝图目录（`blueprints/automation/`）。该目录的位置取决于安装类型。这与查找 [`configuration.yaml`](/home-assistant/docs/configuration/#editing-configurationyaml) 的方式类似。
 2. 接下来，找到要更新的蓝图。蓝图的路径名称由以下部分组成：
    - 创建该蓝图的用户的用户名。名称取决于蓝图的来源：论坛或 GitHub。
    - {% term YAML %} 文件的名称。对于论坛，它是 URL 中主题的标题。对于 GitHub，它是 YAML 文件的名称。
@@ -127,8 +127,8 @@ Home Assistant 自带几个蓝图，例如**移动感应灯**和**地理区域�
 
 使用蓝图既方便又简单，但如果你能创建出我们社区确实需要的那一个缺失的蓝图呢？
 
-通过[阅读我们关于创建蓝图的教程](/docs/blueprint/tutorial/)了解更多关于蓝图的信息。
+通过[阅读我们关于创建蓝图的教程](/home-assistant/docs/blueprint/tutorial/)了解更多关于蓝图的信息。
 
 ## 排查自动化缺失问题
 
-如果你看不到你的自动化，请参阅[我的自动化未出现在 UI 中](/docs/automation/troubleshooting/#my-automation-doesnt-appear-in-the-ui)。
+如果你看不到你的自动化，请参阅[我的自动化未出现在 UI 中](/home-assistant/docs/automation/troubleshooting/#my-automation-doesnt-appear-in-the-ui)。

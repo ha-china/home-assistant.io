@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2020-08-0.114/social.png
 ---
-<a href='/integrations/#version/0.114'><img src='/images/blog/2020-08-0.114/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.114'><img src='/home-assistant/images/blog/2020-08-0.114/social.png' style='border: 0;box-shadow: none;'></a>
 
 哦天哪，这个发布周期过得真快；转眼就到了 0.114！
 
@@ -41,7 +41,7 @@ og_image: /images/blog/2020-08-0.114/social.png
 此外，您现在还可以为默认主题选择主色调和强调色。我们会计算所有其他颜色，以确保整体协调且易于阅读。
 
 <p class='img'>
-<img src='/images/blog/2020-08-0.114/dark-mode.png' alt='Screenshot of the new dark mode theme settings'></a>
+<img src='/home-assistant/images/blog/2020-08-0.114/dark-mode.png' alt='Screenshot of the new dark mode theme settings'></a>
 新深色模式和主题设置的截图。
 </p>
 
@@ -55,12 +55,12 @@ og_image: /images/blog/2020-08-0.114/social.png
 
 ## 自动化与脚本更新
 
-在 [Home Assistant 0.113](/blog/2020/07/22/release-113/) 中，我们为自动化和脚本添加了大量新功能。本版本包含了一些针对已发现和报告问题的修复，同时也添加了一些较小的新功能，使其更加强大。
+在 [Home Assistant 0.113](/home-assistant/blog/2020/07/22/release-113/) 中，我们为自动化和脚本添加了大量新功能。本版本包含了一些针对已发现和报告问题的修复，同时也添加了一些较小的新功能，使其更加强大。
 
 首先，通过 UI 创建自动化或脚本时，现在可以使用 repeat 和 choose 动作了。
 
 <p class='img'>
-<img src='/images/blog/2020-08-0.114/repeat-ui.png' alt='Screenshot of the new automation features available in the UI'></a>
+<img src='/home-assistant/images/blog/2020-08-0.114/repeat-ui.png' alt='Screenshot of the new automation features available in the UI'></a>
 UI 中新增自动化功能的截图。
 </p>
 
@@ -90,7 +90,7 @@ Open Z-Wave（测试版）集成进展顺利，其他人也开始参与帮助了
 Open Z-Wave 的 UI 中添加了一些额外信息，您现在可以直接在设备页面上查看设备信息，包括 Z-Wave 节点 ID 以及有关您的 Z-Wave 设备的其他信息。
 
 <p class='img'>
-<img src='/images/blog/2020-08-0.114/ozw-info.png' alt='Screenshot of Z-Wave device information available in the UI'></a>
+<img src='/home-assistant/images/blog/2020-08-0.114/ozw-info.png' alt='Screenshot of Z-Wave device information available in the UI'></a>
 UI 中可用的 Z-Wave 设备信息截图。
 </p>
 

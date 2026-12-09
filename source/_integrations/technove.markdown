@@ -141,7 +141,7 @@ Host:
 
 如果充电桩不断变为不可用又恢复：
 
-1. 检查**信号强度**传感器（如果可用）。此实体可能[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因此您可能需要先启用它。如果您看不到它，请检查您的路由器、接入点或制造商工具，以验证充电桩的 Wi-Fi 信号质量。信号弱可能导致间歇性连接问题。
+1. 检查**信号强度**传感器（如果可用）。此实体可能[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因此您可能需要先启用它。如果您看不到它，请检查您的路由器、接入点或制造商工具，以验证充电桩的 Wi-Fi 信号质量。信号弱可能导致间歇性连接问题。
 2. 考虑将充电桩移近 Wi-Fi 接入点，或添加 Wi-Fi 扩展器。
 3. 确保您的网络没有阻止 Home Assistant 与充电桩之间的本地流量。
 

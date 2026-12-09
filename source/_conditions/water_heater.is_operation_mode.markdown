@@ -82,7 +82,7 @@ behavior:
   default: any
 for:
   description: >
-    热水器必须保持所选模式多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示等待 5 分钟。有关所有可接受格式的列表，请参阅 [Durations in automations and scripts](/docs/automation/durations/)。
+    热水器必须保持所选模式多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示等待 5 分钟。有关所有可接受格式的列表，请参阅 [Durations in automations and scripts](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -97,7 +97,7 @@ for:
 - 可用的运行模式取决于设备。Home Assistant 仅显示目标热水器支持的模式。
 - `unavailable` 和 `unknown` 不作为可选模式提供。
 {% include conditions/unavailable_targets.md entities="water heaters" %}
-- 若要在模式变化时做出反应而不是检查当前模式，请使用 [热水器运行模式已更改](/triggers/water_heater.operation_mode_changed/)。
+- 若要在模式变化时做出反应而不是检查当前模式，请使用 [热水器运行模式已更改](/home-assistant/triggers/water_heater.operation_mode_changed/)。
 
 {% include conditions/try_it.md %}
 

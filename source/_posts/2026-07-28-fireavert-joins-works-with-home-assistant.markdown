@@ -10,7 +10,7 @@ categories:
   - Works-with-Home-Assistant
 og_image: /images/blog/2026-07-fireavert/art.webp
 ---
-<img src="/images/blog/2026-07-fireavert/art.webp" alt="FireAvert joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-07-fireavert/art.webp" alt="FireAvert joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
 敲响警钟吧，因为 Works with Home Assistant 迎来了我们最新的合作伙伴：<a href="https://fireavert.com/" target="_blank" rel="noopener">FireAvert</a>！🎉 作为消防安全领域的专家，FireAvert 的使命是保护您和您的家免受危险。他们为该项目带来了首批燃气和电器自动断电装置，随之而来的还有满满的安全感。<!--more-->
 
@@ -29,11 +29,11 @@ og_image: /images/blog/2026-07-fireavert/art.webp
 
 ## 同频共振
 
-加入该项目的 FireAvert 断电装置采用 [Z-Wave](/integrations/zwave_js/) 技术。为不熟悉的读者简单介绍一下：Z-Wave 是一种开放的智能家居协议，允许您的设备跨品牌相互通信，而不会将您锁定在单一生态系统中。它还是一种网状网络，每个设备都为其他设备中继信号，从而扩大覆盖范围，增强您家中的连接。
+加入该项目的 FireAvert 断电装置采用 [Z-Wave](/home-assistant/integrations/zwave_js/) 技术。为不熟悉的读者简单介绍一下：Z-Wave 是一种开放的智能家居协议，允许您的设备跨品牌相互通信，而不会将您锁定在单一生态系统中。它还是一种网状网络，每个设备都为其他设备中继信号，从而扩大覆盖范围，增强您家中的连接。
 
 虽然 Z-Wave 并非 FireAvert 最初产品线的一部分，但从那时起，我们很高兴看到该公司通过生产采用开放标准的断电装置，并通过 <a href="https://z-wavealliance.org/" target="_blank" rel="noopener">Z-Wave Alliance</a> 认证，将本地控制作为优先事项。我们于 2025 年在圣地亚哥的一次联盟会议上首次见到 FireAvert 团队，从一开始就显而易见，我们志同道合：都致力于打造无需云端即可保护家庭安全的开放、可互操作的智能家居技术。
 
-<p class='img'><img src="/images/blog/2026-07-fireavert/image2.webp" alt="FireAvert automatic shutoffs for electric and gas stoves">
+<p class='img'><img src="/home-assistant/images/blog/2026-07-fireavert/image2.webp" alt="FireAvert automatic shutoffs for electric and gas stoves">
 FireAvert 电灶和燃气灶自动断电装置
 </p>
 
@@ -57,7 +57,7 @@ FireAvert 电灶和燃气灶自动断电装置
 
 虽然项目中已经有经过认证的供水断水装置，但炉灶断电装置尚属首次，为 Home Assistant 用户带来了全新的安全技术类别。这正是我们乐于看到的那种创新：为我们的社区提供更多方式，让他们按照自己的意愿管理智能家居。
 
-这种扩展是 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>——Works with Home Assistant 项目的运营方——的核心理念：让智能家居保持本地化、私密和安全。如果您希望看到更多像 FireAvert 这样专注于安全的合作伙伴加入该项目，请考虑订阅 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）或购买官方硬件，例如 [Home Assistant Connect ZWA-2](/connect/zwa-2/)。每一份支持都有助于我们为所有人扩展和维护该项目 ⚒️。
+这种扩展是 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>——Works with Home Assistant 项目的运营方——的核心理念：让智能家居保持本地化、私密和安全。如果您希望看到更多像 FireAvert 这样专注于安全的合作伙伴加入该项目，请考虑订阅 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）或购买官方硬件，例如 [Home Assistant Connect ZWA-2](/home-assistant/connect/zwa-2/)。每一份支持都有助于我们为所有人扩展和维护该项目 ⚒️。
 
 ## 整装待发，随时响应
 

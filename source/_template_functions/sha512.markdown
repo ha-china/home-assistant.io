@@ -17,7 +17,7 @@ related_functions:
 
 `sha512` 模板函数计算字符串的 SHA512 哈希值，并以十六进制字符串的形式返回结果。SHA512 生成 512 位（128 个字符的十六进制）哈希值，是 SHA-2 加密哈希函数家族的一员。
 
-这是 Home Assistant {% term templates %} 中可用的最强哈希函数。它生成最长的哈希输出，从而最大程度地降低碰撞的可能性。当您需要最大的哈希强度，或者外部服务明确要求 SHA512 时，请使用它。对于大多数用途，[`sha256`](/template-functions/sha256/) 已经足够。对于安全性要求不高的较短哈希，请参见 [`md5`](/template-functions/md5/) 或 [`sha1`](/template-functions/sha1/)。
+这是 Home Assistant {% term templates %} 中可用的最强哈希函数。它生成最长的哈希输出，从而最大程度地降低碰撞的可能性。当您需要最大的哈希强度，或者外部服务明确要求 SHA512 时，请使用它。对于大多数用途，[`sha256`](/home-assistant/template-functions/sha256/) 已经足够。对于安全性要求不高的较短哈希，请参见 [`md5`](/home-assistant/template-functions/md5/) 或 [`sha1`](/home-assistant/template-functions/sha1/)。
 
 {% include template_functions/usage.md %}
 
@@ -55,7 +55,7 @@ value:
 ## 良好实践
 
 - 结果始终是 128 个字符的小写十六进制字符串。
-- SHA512 在密码学上非常强大，但会产生最长的输出。当您需要较短但仍然安全的哈希时，请使用 [`sha256`](/template-functions/sha256/)。
+- SHA512 在密码学上非常强大，但会产生最长的输出。当您需要较短但仍然安全的哈希时，请使用 [`sha256`](/home-assistant/template-functions/sha256/)。
 
 {% include template_functions/try_it.md %}
 

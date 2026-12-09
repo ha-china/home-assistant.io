@@ -57,7 +57,7 @@ behavior:
   default: any
 for:
   description: >
-    一个或多个占用传感器必须持续报告空间未被占用多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    一个或多个占用传感器必须持续报告空间未被占用多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

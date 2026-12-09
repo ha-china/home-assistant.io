@@ -22,7 +22,7 @@ ha_domain: steamvr_base_station
 
 ## 前提条件
 
-- 一个支持主动连接的 [Bluetooth](/integrations/bluetooth/) 适配器或 [ESPHome](/integrations/esphome/) 蓝牙代理。
+- 一个支持主动连接的 [Bluetooth](/home-assistant/integrations/bluetooth/) 适配器或 [ESPHome](/home-assistant/integrations/esphome/) 蓝牙代理。
 
 {% include integrations/config_flow.md %}
 
@@ -107,7 +107,7 @@ automation: |
 ## 诊断
 
 诊断下载内容包括基站的设备信息、其最近已知的状态，以及其最近一次蓝牙广播的原始数据，这可以帮助开发者在无法接触硬件的情况下重现问题。基站名称、序列号和蓝牙地址会被脱敏处理。
-报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/docs/configuration/troubleshooting/#download-diagnostics)。
+报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)。
 
 ## 移除集成
 

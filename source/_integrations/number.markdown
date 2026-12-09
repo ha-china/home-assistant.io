@@ -13,7 +13,7 @@ related:
 
 {% include integrations/building_block_integration.md %}
 
-如果您正在寻找创建数字实体的方法，请查看 [Number 辅助元素](/integrations/input_number)。
+如果您正在寻找创建数字实体的方法，请查看 [Number 辅助元素](/home-assistant/integrations/input_number)。
 
 ## Number 状态
 
@@ -28,12 +28,12 @@ related:
 
 设备类别告诉 Home Assistant 一个数字代表什么，例如温度或时长。Home Assistant 使用设备类别来选择图标、默认名称、可供选择的单位，以及数值的显示方式。设备类别还决定您是否可以将该数字用作该测量的触发器和条件中的阈值。
 
-提供该数字的集成会设置设备类别。当您使用[模板辅助元素](/integrations/template/)自行创建数字时，由您选择设备类别。
+提供该数字的集成会设置设备类别。当您使用[模板辅助元素](/home-assistant/integrations/template/)自行创建数字时，由您选择设备类别。
 
 ### 自动化和模板中的设备类别
 
-- 自动化：针对特定测量（例如[温度越过阈值](/triggers/temperature.crossed_threshold/)）的触发器和条件，只接受具有匹配设备类别的数字作为阈值。
-- 模板：设备类别是实体的 `device_class` 属性。使用存储的值，例如 `temperature`。例如，您可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
+- 自动化：针对特定测量（例如[温度越过阈值](/home-assistant/triggers/temperature.crossed_threshold/)）的触发器和条件，只接受具有匹配设备类别的数字作为阈值。
+- 模板：设备类别是实体的 `device_class` 属性。使用存储的值，例如 `temperature`。例如，您可以[按设备类别查找实体](/home-assistant/docs/templating/patterns/#finding-entities-by-device-class)。
 
 ### 可用设备类别列表
 

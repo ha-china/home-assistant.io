@@ -12,7 +12,7 @@ og_image: /images/blog/2016-06-pycon/crew.jpg
 距离几位 Home Assistant 开发者前往波特兰参加 [PyCon 2016]——这个关于 Python 一切的会议——已经快两周了。我们去那里是为了学习各种让代码更棒的巧妙技巧，但最重要的是，聊聊家庭自动化。
 
 <p class='img'>
-  <img src='/images/blog/2016-06-pycon/crew.jpg' alt='Home Assistant developers' />
+  <img src='/home-assistant/images/blog/2016-06-pycon/crew.jpg' alt='Home Assistant developers' />
   几位 Home Assistant 开发者。从左到右：[Paulus (@balloob)]、[Alex (@infamy)]、[Ryan (@rmkraus)]。
 </p>
 
@@ -36,7 +36,7 @@ PyCon 有几个我在其他会议上从未见过的很棒的概念：开放空�
 在 PyCon 会议部分结束后，我们多花了一天时间来举办 Home Assistant 冲刺活动。这让我们得以帮助人们入门 Home Assistant 的开发，并促成了一些很棒的贡献。
 
 <p class='img'>
-  <img src='/images/blog/2016-06-pycon/sprint.jpg' alt='Home Assistant sprint group photo' />
+  <img src='/home-assistant/images/blog/2016-06-pycon/sprint.jpg' alt='Home Assistant sprint group photo' />
   Home Assistant 冲刺活动合影。
 </p>
 

@@ -46,12 +46,12 @@ ha_domain: daikin
 
 `daikin` 气候平台将 Daikin 空调系统集成到 Home Assistant 中，可控制以下参数的设置：
 
-- [**set_hvac_mode**](/integrations/climate/#action-set-hvac-mode)（`off`、`heat`、`cool`、`heat_cool` 或 `fan_only`）
-- [**目标温度**](/integrations/climate/#action-set-temperature)
-- [**打开/关闭**](/integrations/climate/#action-turn-on)
-- [**风扇模式**](/integrations/climate/#action-set-fan-mode)（速度）
-- [**摆动模式**](/integrations/climate/#action-set-swing-mode)
-- [**set_preset_mode**](/integrations/climate/#action-set-preset-mode)（away、none）
+- [**set_hvac_mode**](/home-assistant/integrations/climate/#action-set-hvac-mode)（`off`、`heat`、`cool`、`heat_cool` 或 `fan_only`）
+- [**目标温度**](/home-assistant/integrations/climate/#action-set-temperature)
+- [**打开/关闭**](/home-assistant/integrations/climate/#action-turn-on)
+- [**风扇模式**](/home-assistant/integrations/climate/#action-set-fan-mode)（速度）
+- [**摆动模式**](/home-assistant/integrations/climate/#action-set-swing-mode)
+- [**set_preset_mode**](/home-assistant/integrations/climate/#action-set-preset-mode)（away、none）
 
 显示当前室内温度。
 

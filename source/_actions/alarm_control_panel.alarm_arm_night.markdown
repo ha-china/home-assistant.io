@@ -74,7 +74,7 @@ code:
 - **夜间布防警报**操作适用于 Home Assistant 中任何支持夜间模式的警报控制面板{% term entity %}。
 - 夜间模式与在家模式类似，但专为睡眠时段设计。它激活哪些区域取决于您的警报面板配置。
 - 是否需要密码取决于您的警报面板及其配置。
-- 如果您仍在家但需要更全面的保护，请考虑[在家布防警报](/actions/alarm_control_panel.alarm_arm_home/)。早上要撤防警报，请使用[警报撤防](/actions/alarm_control_panel.alarm_disarm/)。
+- 如果您仍在家但需要更全面的保护，请考虑[在家布防警报](/home-assistant/actions/alarm_control_panel.alarm_arm_home/)。早上要撤防警报，请使用[警报撤防](/home-assistant/actions/alarm_control_panel.alarm_disarm/)。
 
 {% include actions/try_it.md %}
 

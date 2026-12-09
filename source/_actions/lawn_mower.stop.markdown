@@ -51,8 +51,8 @@ action: |
 ## 了解更多
 
 - 此动作仅支持支持停止功能的割草机。
-- 停止后，割草机会报告空闲状态。使用 [Lawn mower became idle](/triggers/lawn_mower.became_idle/) 触发器对其做出反应，例如在一段时间后让割草机回家。
-- 若要让割草机返回充电站，请使用 [Return lawn mower to dock](/actions/lawn_mower.dock/) 动作。
+- 停止后，割草机会报告空闲状态。使用 [Lawn mower became idle](/home-assistant/triggers/lawn_mower.became_idle/) 触发器对其做出反应，例如在一段时间后让割草机回家。
+- 若要让割草机返回充电站，请使用 [Return lawn mower to dock](/home-assistant/actions/lawn_mower.dock/) 动作。
 
 {% include actions/try_it.md %}
 

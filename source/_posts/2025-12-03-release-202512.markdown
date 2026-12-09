@@ -22,7 +22,7 @@ Home Assistant 2025.12！🎄
 
 但这只是开始。在过去的几个版本中，我们一直致力于让 {% term automations %} 更加直观，而这个版本终于带来了**针对特定用途的触发器和条件**。现在你无需再考虑（数字）状态，只需简单地说"当灯打开时"或"如果空调正在制热"。这就是按照我们思维方式来构建自动化的方式，本该如此。🧠
 
-哦，如果你想升级你的 Zigbee 或 Thread 网络，看看我们上个月发布的 [Home Assistant Connect ZBT-2](/blog/2025/11/19/home-assistant-connect-zbt-2/)。它的速度快了四倍，还拥有一个漂亮的新天线设计，你真的会想把它摆在桌上展示。📡
+哦，如果你想升级你的 Zigbee 或 Thread 网络，看看我们上个月发布的 [Home Assistant Connect ZBT-2](/home-assistant/blog/2025/11/19/home-assistant-connect-zbt-2/)。它的速度快了四倍，还拥有一个漂亮的新天线设计，你真的会想把它摆在桌上展示。📡
 
 来自所有 Home Assistant 开发者：
 
@@ -36,7 +36,7 @@ Home Assistant 2025.12！🎄
 
 <p class='audio'>
   <audio controls aria-label="Jingle Labs holiday song by Frenck and Darren">
-    <source src="/audio/blog/2025-12-03-release-202512/jingle-labs.mp3">
+    <source src="/home-assistant/audio/blog/2025-12-03-release-202512/jingle-labs.mp3">
     您的浏览器不支持音频元素。
   </audio>
 </p>
@@ -143,13 +143,13 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@Timo
 
 Labs 是 Home Assistant 中一个全新的地方，让你可以抢先一睹我们正在开发的功能。这些不是未完成的实验或不稳定的测试版功能。它们功能完备且经过测试，但可能会根据反馈发生变化，甚至消失。我们致力于公开构建，并希望让更多人选择与我们一起走进实验室。加入我们，你的反馈将直接帮助为整个社区完善这些功能。
 
-<img class="no-shadow" alt="Screenshot showing the new Home Assistant Labs panel with preview features you can enable or disable." src="/images/blog/2025-12/labs.png" />
+<img class="no-shadow" alt="Screenshot showing the new Home Assistant Labs panel with preview features you can enable or disable." src="/home-assistant/images/blog/2025-12/labs.png" />
 
 Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来自 [Reddit 上的一篇社区帖子][snowflakes-reddit]，最初由 u/Possible-Week-5815 创作。启用它，看着你的 Home Assistant 界面变成一个雪花纷飞的冬季仙境。一个融入节日气氛的有趣方式！
 
 [snowflakes-reddit]: https://www.reddit.com/r/homeassistant/comments/1p2yxqm/i_added_falling_snowflakes_to_my_dashboard_again/
 
-<img class="no-shadow" alt="Screenshot showing the backup option when you enable a preview feature." src="/images/blog/2025-12/labs-enable-with-backup.png" />
+<img class="no-shadow" alt="Screenshot showing the backup option when you enable a preview feature." src="/home-assistant/images/blog/2025-12/labs-enable-with-backup.png" />
 
 启用预览功能时，你还可以选择先创建备份，以确保安全。如果你改变主意了呢？只需再次禁用它。无需重启！
 
@@ -161,13 +161,13 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 
 ## 针对特定用途的触发器和条件
 
-大约[两年前](/blog/2024/01/03/release-20241/)，我们发布了一个新的 {% term automation %} 编辑器，解开了我们所有的 {% term actions %}，使它们更易于理解。不再是单一、晦涩的"调用服务"动作，你现在会看到清晰的选项，如"灯：打开"或"媒体播放器：设置音量"。
+大约[两年前](/home-assistant/blog/2024/01/03/release-20241/)，我们发布了一个新的 {% term automation %} 编辑器，解开了我们所有的 {% term actions %}，使它们更易于理解。不再是单一、晦涩的"调用服务"动作，你现在会看到清晰的选项，如"灯：打开"或"媒体播放器：设置音量"。
 
 从那时起，我们一直在思考：能否对 {% term triggers %} 和 {% term conditions %} 做同样的事情？与其依赖基于状态的、技术性的选项，不如提供直观且合理的替代方案？比如"当灯打开时"或"如果灯处于打开状态"这样的选项。
 
 这个想法启动了一个为期两年的计划，而今天它终于成为现实。
 
-<img class="no-shadow" alt="Screenshot showing the new purpose-specific triggers and conditions in the automation editor." src="/images/blog/2025-12/purpose-specific-triggers.png" />
+<img class="no-shadow" alt="Screenshot showing the new purpose-specific triggers and conditions in the automation editor." src="/home-assistant/images/blog/2025-12/purpose-specific-triggers.png" />
 
 在此过程中，我们发现了一件有趣的事情：你们中的许多人在构建 {% term automations %} 时采用"目标优先"的方法。你会先考虑想要自动化_什么_（一个 {% term device %}、一个 {% term entity %} 或一个 {% term area %}），然后再考虑_如何_自动化它（执行哪个动作或使用哪个触发器）。本版本以一种全新的自动化构建方式拥抱了这种思维模式。
 
@@ -179,7 +179,7 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 [Climate]: /integrations/climate
 [Fan]: /integrations/fan
 
-<img class="no-shadow" alt="Screenshot showing the new target-first picker for triggers, conditions, and actions." src="/images/blog/2025-12/trigger-target-picker.png" />
+<img class="no-shadow" alt="Screenshot showing the new target-first picker for triggers, conditions, and actions." src="/home-assistant/images/blog/2025-12/trigger-target-picker.png" />
 
 {% term Labels %} 也受支持！你现在可以检查你的圣诞彩灯是否亮着。正值节日好时机！🎄
 
@@ -195,7 +195,7 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 
 选择默认仪表盘现在是一个系统级设置，会立即对你 Home Assistant 安装中的所有用户生效。你选择的仪表盘将出现在侧边栏顶部，取代当前的默认项。
 
-<img class="no-shadow" alt="Screenshot showing the Dashboard configuration page and the option to make any dashboard default in the three dots menu." src="/images/blog/2025-12/set-dashboard-default-system.png" />
+<img class="no-shadow" alt="Screenshot showing the Dashboard configuration page and the option to make any dashboard default in the three dots menu." src="/home-assistant/images/blog/2025-12/set-dashboard-default-system.png" />
 
 不过别担心，个人偏好依然重要！我们在你的 {% my profile title="**User profile**" %} 中添加了一个新设置，你可以在其中覆盖系统默认值，设置自己偏好的仪表盘。
 
@@ -207,7 +207,7 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 
 现在你可以前往 {% my areas title="**Settings** > **Areas, labels & zones**" %}，使用新的_重新排序楼层和区域_菜单，手动拖放任何区域或楼层来重新排序。你的更改将立即应用于所有显示区域和楼层的内置仪表盘。
 
-<img class="no-shadow" alt="Screenshot showing the reorder areas and floors menu." src="/images/blog/2025-12/reorder-areas-menu.png" />
+<img class="no-shadow" alt="Screenshot showing the reorder areas and floors menu." src="/home-assistant/images/blog/2025-12/reorder-areas-menu.png" />
 
 ### 实验性仪表盘已正式转正
 
@@ -227,7 +227,7 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 
 ### 仪表盘编辑器中的撤销和重做
 
-仪表盘编辑器现在包含了我们在 2025.10 中为 {% term automation %} 和 {% term script %} 编辑器添加的[撤销和重做功能](/blog/2025/10/01/release-202510/#undoredo)。这让你可以在编辑仪表盘时安全地进行试验。你最多可以撤销 75 次更改，或一键恢复它们，使编辑仪表盘更快、压力更小。
+仪表盘编辑器现在包含了我们在 2025.10 中为 {% term automation %} 和 {% term script %} 编辑器添加的[撤销和重做功能](/home-assistant/blog/2025/10/01/release-202510/#undoredo)。这让你可以在编辑仪表盘时安全地进行试验。你最多可以撤销 75 次更改，或一键恢复它们，使编辑仪表盘更快、压力更小。
 
 感谢 [@jpbede] 实现了这个实用的功能！
 
@@ -244,8 +244,8 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 在此版本中，你现在可以在能源传感器之外配置**功率传感器**。追踪你的实时电网消耗，查看你向电网回馈了多少电量，并实时观察那些瓦特的流动。功率配置选项现在与每个来源或设备的能源设置一起显示，新的功率图表让你可以看到全天的用电情况。
 
 <p class='img'>
-<img src='/images/dashboards/energy/power-sources.png' alt='Screenshot showing the power sources graph'>
-<img src='/images/dashboards/energy/sankey.png' alt='Screenshot showing the power sankey graph'>
+<img src='/home-assistant/images/dashboards/energy/power-sources.png' alt='Screenshot showing the power sources graph'>
+<img src='/home-assistant/images/dashboards/energy/sankey.png' alt='Screenshot showing the power sankey graph'>
 </p>
 
 ### 下游水表
@@ -257,7 +257,7 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 还有一个全新的**水桑基图卡片**，可以可视化你的水流，就像你已经熟悉的能源桑基图一样。这是一目了然地查看水的去向的好方法。
 
 <p class='img'>
-<img src='/images/dashboards/energy/water-sankey.png' alt='Screenshot showing the water sankey card visualizing water consumption'>
+<img src='/home-assistant/images/dashboards/energy/water-sankey.png' alt='Screenshot showing the water sankey card visualizing water consumption'>
 新的水桑基图卡片让你一目了然地看到水的去向。
 </p>
 
@@ -265,7 +265,7 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 
 为了给这些新功能腾出空间，能源仪表盘经过了重新组织。别担心：如果你只配置了能源，你仍会看到相同的仪表盘。但如果你添加了水、燃气或功率，仪表盘将被拆分为多个标签页。
 
-<img class="no-shadow" src="/images/blog/2025-12/new-energy-dashboard-layout.png" alt="Screenshot showing the new Energy dashboard layout with tabs for energy, water, gas, and power." />
+<img class="no-shadow" src="/home-assistant/images/blog/2025-12/new-energy-dashboard-layout.png" alt="Screenshot showing the new Energy dashboard layout with tabs for energy, water, gas, and power." />
 
 ## 集成
 
@@ -511,7 +511,7 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 
 这让排查 AI 为何跳过某个 {% term entity %}，或为何调用了特定工具变得容易得多。你可以在语音助手配置面板中找到调试界面。
 
-<img class="no-shadow" src="/images/blog/2025-12/debug-assistant.png" alt="Screenshot showing the new AI conversation debug interface with system prompt and tool calls visible." />
+<img class="no-shadow" src="/home-assistant/images/blog/2025-12/debug-assistant.png" alt="Screenshot showing the new AI conversation debug interface with system prompt and tool calls visible." />
 
 [@balloob]: https://github.com/balloob
 
@@ -520,7 +520,7 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 如果你正在使用[适用于 Android 的 Home Assistant Companion 应用](https://companion.home-assistant.io/docs/getting_started/)，那么有一项实用的新功能在等着你！从应用版本 2025.11 开始，你现在可以直接从实体的更多信息对话框将 {% term entities %} 添加到小组件和 Android Auto 收藏夹。
 
 <p class="img">
-<img src="/images/blog/2025-12/android-add-to-widget.png" alt="Screenshot showing the new 'Add to' option in the more info dialog for an entity in the Home Assistant Android app.">
+<img src="/home-assistant/images/blog/2025-12/android-add-to-widget.png" alt="Screenshot showing the new 'Add to' option in the more info dialog for an entity in the Home Assistant Android app.">
 </p>
 
 只需几次点击，你就可以：
@@ -945,11 +945,11 @@ Labs 中提供的第一个预览功能是 **Winter mode** ❄️，其灵感来�
 
 Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 Bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解还有哪些可以求助的地方。
+发现了 Bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解还有哪些可以求助的地方。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接发送到你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接发送到你的收件箱。
 
 ## 向后不兼容的更改
 
@@ -963,7 +963,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 这些安装方式和架构将不再接收更新，包括安全更新。如果您仍在使用其中一种安装方式或架构，请尽快迁移到受支持的安装方式和架构，以便继续接收更新和支持。
 
-有关此更改的更多信息，请阅读[弃用 Core 和 Supervised 安装方式及 32 位系统](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/)博客文章。
+有关此更改的更多信息，请阅读[弃用 Core 和 Supervised 安装方式及 32 位系统](/home-assistant/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/)博客文章。
 
 {% enddetails %}
 
@@ -1008,7 +1008,7 @@ Hive 已移除对其安防产品的支持。我们已从该集成中移除了警
 
 该传感器已被新的**车辆检测事件**实体取代，该实体提供了更多的功能，包括车牌识别、车辆类型检测、颜色检测和置信度评分。新的事件实体会延迟 3 秒触发，以确保最佳的缩略图和 <abbr title="License Plate Recognition">LPR</abbr> 数据质量。
 
-有关更多信息和自动化示例，请参阅[车辆检测事件文档](/integrations/unifiprotect/#vehicle-detection-event)。
+有关更多信息和自动化示例，请参阅[车辆检测事件文档](/home-assistant/integrations/unifiprotect/#vehicle-detection-event)。
 
 （[@RaHehl] - [#157196]、[#157203]）（[unifiprotect 文档]）
 
@@ -1048,4 +1048,4 @@ Hive 已移除对其安防产品的支持。我们已从该集成中移除了警
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有更改
-当然，本次发布还包含更多内容。你可以在这里查看所有更改的列表：[Home Assistant Core 2025.12 完整更新日志](/changelogs/core-2025.12)。
+当然，本次发布还包含更多内容。你可以在这里查看所有更改的列表：[Home Assistant Core 2025.12 完整更新日志](/home-assistant/changelogs/core-2025.12)。

@@ -73,7 +73,7 @@ format_string:
 
 - 值的类型必须与格式说明符匹配，否则打包会失败。`>H` 需要一个介于 0 到 65535 之间的整数。
 - 字节序很重要。`>` 是大端序（网络字节序），`<` 是小端序。
-- 返回原始字节。若要通过文本通道传输，请与 [`base64_encode`](/template-functions/base64_encode/) 结合使用。
+- 返回原始字节。若要通过文本通道传输，请与 [`base64_encode`](/home-assistant/template-functions/base64_encode/) 结合使用。
 
 {% include template_functions/try_it.md %}
 

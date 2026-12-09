@@ -9,11 +9,11 @@ comments: true
 categories: Announcements Roadmap
 og_image: /images/blog/2024-06-roadmap-2024h1/banner.png
 ---
-<p><img src='/images/blog/2024-06-roadmap-2024h1/banner.png' class='no-shadow' alt='Banner for Roadmap 2024 Midyear Update'/></p>
+<p><img src='/home-assistant/images/blog/2024-06-roadmap-2024h1/banner.png' class='no-shadow' alt='Banner for Roadmap 2024 Midyear Update'/></p>
 
-在四月的[Open Home 现状直播](https://www.youtube.com/watch?v=oa__fLArsFk&amp;t=7649s)中，我们展示了 Home Assistant、开放协议以及 Home Assistant Link（前身为 Home Assistant Cloud）的路线图。如果你不确定什么是路线图，或者为什么我们不直接列出功能和日期——请阅读我们的[Home Assistant 路线图](/blog/2024/06/12/roadmap-introduction)介绍。
+在四月的[Open Home 现状直播](https://www.youtube.com/watch?v=oa__fLArsFk&amp;t=7649s)中，我们展示了 Home Assistant、开放协议以及 Home Assistant Link（前身为 Home Assistant Cloud）的路线图。如果你不确定什么是路线图，或者为什么我们不直接列出功能和日期——请阅读我们的[Home Assistant 路线图](/home-assistant/blog/2024/06/12/roadmap-introduction)介绍。
 
-社区中已经围绕这些路线图展开了大量精彩的讨论，我们非常鼓励你在本篇博客的评论中分享你的想法——因为它们将影响[路线图随时间的演进](/blog/2024/06/12/roadmap-introduction/#how-are-roadmaps-made)。
+社区中已经围绕这些路线图展开了大量精彩的讨论，我们非常鼓励你在本篇博客的评论中分享你的想法——因为它们将影响[路线图随时间的演进](/home-assistant/blog/2024/06/12/roadmap-introduction/#how-are-roadmaps-made)。
 
 你可以直接跳转到你最感兴趣的部分：
 
@@ -29,7 +29,7 @@ _非常感谢在整个过程中向我们提供反馈的每一个人！_
 
 ## Home Assistant："获得家庭认可的智能家居"
 
-<p><img src='/images/blog/2024-06-roadmap-2024h1/ha-roadmap-2024h1.png' class='no-shadow' alt="[Home Assistant Roadmap 2024 Midyear Update"/></p>
+<p><img src='/home-assistant/images/blog/2024-06-roadmap-2024h1/ha-roadmap-2024h1.png' class='no-shadow' alt="[Home Assistant Roadmap 2024 Midyear Update"/></p>
 
 Home Assistant 项目的使命是成为最能体现 Open Home 愿景（隐私、选择、可持续性）的最佳智能家居平台，并由一个乐于助人的开源用户社区提供支持。
 
@@ -45,7 +45,7 @@ Home Assistant 项目的使命是成为最能体现 Open Home 愿景（隐私、
 
 #### 当前优先事项：让仪表盘的定制简单直观
 
-借助新的分区（Sections）视图布局、更好的磁贴卡片，以及广受好评的[拖放](/blog/2024/03/04/dashboard-chapter-1/) 🐉 功能，我们最近已开始着手让仪表盘定制变得简单直观。我们的目标是为仪表盘实现一个直观且有条理的网格系统。我们需要社区贡献来更新现有卡片以适配网格系统。
+借助新的分区（Sections）视图布局、更好的磁贴卡片，以及广受好评的[拖放](/home-assistant/blog/2024/03/04/dashboard-chapter-1/) 🐉 功能，我们最近已开始着手让仪表盘定制变得简单直观。我们的目标是为仪表盘实现一个直观且有条理的网格系统。我们需要社区贡献来更新现有卡片以适配网格系统。
 
 #### 下一个优先事项：让默认仪表盘更有用、更相关
 
@@ -57,7 +57,7 @@ Home Assistant 项目的使命是成为最能体现 Open Home 愿景（隐私、
 
 ### 语音助手
 
-自去年以来，我们通过["语音之年"](/blog/2022/12/20/year-of-voice/)计划从零构建了我们的语音助手框架。现在基础设施已经就绪，我们希望确保它对每个人都可用（在 Alexa 和 Google Assistant 消亡之前 😜）。
+自去年以来，我们通过["语音之年"](/home-assistant/blog/2022/12/20/year-of-voice/)计划从零构建了我们的语音助手框架。现在基础设施已经就绪，我们希望确保它对每个人都可用（在 Alexa 和 Google Assistant 消亡之前 😜）。
 
 #### 当前优先事项 1：改进 Assist 的开箱即用能力
 
@@ -93,7 +93,7 @@ Home Assistant 项目的使命是成为最能体现 Open Home 愿景（隐私、
 
 #### 技术研究（研发）
 
-是的，大语言模型（LLM）是一个热门趋势，但这并不是我们探索它们的原因。我们知道它们可以解决家庭中非常有趣的问题，而且凭借用户在历史记录中收集的大量数据，我们相信 Home Assistant 之下还有许多尚未发掘的潜力，它具有成为 AI 智能家居平台的独特优势。[我们的 AI 愿景](/blog/2024/06/07/ai-agents-for-the-smart-home/)为我们接下来在 AI 和 LLM 方面要做的事情奠定了基础。
+是的，大语言模型（LLM）是一个热门趋势，但这并不是我们探索它们的原因。我们知道它们可以解决家庭中非常有趣的问题，而且凭借用户在历史记录中收集的大量数据，我们相信 Home Assistant 之下还有许多尚未发掘的潜力，它具有成为 AI 智能家居平台的独特优势。[我们的 AI 愿景](/home-assistant/blog/2024/06/07/ai-agents-for-the-smart-home/)为我们接下来在 AI 和 LLM 方面要做的事情奠定了基础。
 
 为了帮助 AI 做出更好的决策，我们需要更好地理解每个设备实际上是什么的上下文。为此，我们需要完善我们的信息架构。例如，我们最近推出了楼层功能，帮助 Home Assistant 更好地理解你的房子。这不是一项小任务，但它对于在家庭中实现更好的语音甚至 AI 可能至关重要。
 
@@ -129,7 +129,7 @@ Home Assistant 项目的使命是成为最能体现 Open Home 愿景（隐私、
 我们所有团队目前都在为认证而努力工作——我们要确保我们所有的开放标准实现都达到行业标准。
 
 ### Zigbee
-对于 Zigbee，我们已经通过 [Home Assistant Connect ZBT-1](/skyconnect/)（前身为 SkyConnect）拥有成熟的硬件解决方案。我们继续贡献代码并完善 ZHA 和 Zigpy——Home Assistant 中驱动 Zigbee 的软件。
+对于 Zigbee，我们已经通过 [Home Assistant Connect ZBT-1](/home-assistant/skyconnect/)（前身为 SkyConnect）拥有成熟的硬件解决方案。我们继续贡献代码并完善 ZHA 和 Zigpy——Home Assistant 中驱动 Zigbee 的软件。
 
 ### Matter
 
@@ -145,7 +145,7 @@ Matter 通过我们的 Matter Server 提供，该服务器随标准一同演进�
 
 #### 当前优先事项：认证
 
-今年，我们在支持 Z-Wave 方面发布了多项重大公告。我们于今年二月加入了 Z-Wave Alliance，并一直在[努力改进我们的 Z-Wave JS 软件](/blog/2024/05/08/zwave-is-not-dead)。
+今年，我们在支持 Z-Wave 方面发布了多项重大公告。我们于今年二月加入了 Z-Wave Alliance，并一直在[努力改进我们的 Z-Wave JS 软件](/home-assistant/blog/2024/05/08/zwave-is-not-dead)。
 
 #### 下一个优先事项：用于 Z-Wave 的 Home Assistant Connect 硬件
 
@@ -156,4 +156,4 @@ Matter 通过我们的 Matter Server 提供，该服务器随标准一同演进�
 ## 接下来是什么？
 我们的路线图是对我们所关注产品领域贡献的公开邀请。它概述了 Home Assistant 项目的核心维护者在不久的将来将要开展的工作。这是我们的贡献者和我们这些项目维护者共同规划未来的工具。由于这是一份动态文档，我们将每半年重新审视并更新我们的路线图。
 
-有关路线图如何制定以及你如何贡献的更多信息，请查看[这篇博客文章](/blog/2024/06/12/roadmap-introduction)。
+有关路线图如何制定以及你如何贡献的更多信息，请查看[这篇博客文章](/home-assistant/blog/2024/06/12/roadmap-introduction)。

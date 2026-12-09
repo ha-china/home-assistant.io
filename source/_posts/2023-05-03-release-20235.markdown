@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2023-05/social.png
 ---
-<a href='/integrations/#version/2023.5'><img src='/images/blog/2023-05/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.5'><img src='/home-assistant/images/blog/2023-05/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2023.5！🎉
 
@@ -62,20 +62,20 @@ Home Assistant Core 2023.5！🎉
 
 以下是[所有已宣布内容][chapter2]的简要总结，并附上了可以深入了解各项内容的链接：
 
-- [使用新的 Assist 流水线构建你自己的语音助手](/blog/2023/04/27/year-of-the-voice-chapter-2/#composing-voice-assistants)
-- [由 Home Assistant Link 驱动的语音助手](/blog/2023/04/27/year-of-the-voice-chapter-2/#voice-assistant-powered-by-home-assistant-link)（前身为 Home Assistant Cloud）
-- [使用 Piper 实现完全本地的文本转语音](/blog/2023/04/27/year-of-the-voice-chapter-2/#piper-our-new-model-for-high-quality-local-text-to-speech)
-- [使用 OpenAI Whisper 实现完全本地的语音转文本](/blog/2023/04/27/year-of-the-voice-chapter-2/#local-speech-to-text-with-openai-whisper)
-- [Wyoming 协议及集成](/blog/2023/04/27/year-of-the-voice-chapter-2/#wyoming-the-voice-assistant-glue)
-- [创建你自己的基于 ESPHome 的语音助手](/blog/2023/04/27/year-of-the-voice-chapter-2/#esphome-powered-voice-assistants)
-- [Voice-over-IP 集成，呼叫 Home Assistant ☎️](/blog/2023/04/27/year-of-the-voice-chapter-2/#worlds-most-private-voice-assistant)
+- [使用新的 Assist 流水线构建你自己的语音助手](/home-assistant/blog/2023/04/27/year-of-the-voice-chapter-2/#composing-voice-assistants)
+- [由 Home Assistant Link 驱动的语音助手](/home-assistant/blog/2023/04/27/year-of-the-voice-chapter-2/#voice-assistant-powered-by-home-assistant-link)（前身为 Home Assistant Cloud）
+- [使用 Piper 实现完全本地的文本转语音](/home-assistant/blog/2023/04/27/year-of-the-voice-chapter-2/#piper-our-new-model-for-high-quality-local-text-to-speech)
+- [使用 OpenAI Whisper 实现完全本地的语音转文本](/home-assistant/blog/2023/04/27/year-of-the-voice-chapter-2/#local-speech-to-text-with-openai-whisper)
+- [Wyoming 协议及集成](/home-assistant/blog/2023/04/27/year-of-the-voice-chapter-2/#wyoming-the-voice-assistant-glue)
+- [创建你自己的基于 ESPHome 的语音助手](/home-assistant/blog/2023/04/27/year-of-the-voice-chapter-2/#esphome-powered-voice-assistants)
+- [Voice-over-IP 集成，呼叫 Home Assistant ☎️](/home-assistant/blog/2023/04/27/year-of-the-voice-chapter-2/#worlds-most-private-voice-assistant)
 
 为了帮助你入门，我们确保文档尽善尽美，其中包括一些很酷的项目教程，助你快速开启自己的私有语音助手之旅：
 
-- [世界上最私密的语音助手](/voice_control/worlds-most-private-voice-assistant/)
-- [使用 OpenAI 为你的语音助手赋予超级马里奥的个性](/voice_control/worlds-most-private-voice-assistant/#give-your-voice-assistant-personality-using-the-openai-integration)
-- [安装本地 Assist 流水线](/voice_control/voice_remote_local_assistant/)
-- [价值 13 美元的基于 ESPHome 的迷你语音助手](/voice_control/thirteen-usd-voice-remote/)
+- [世界上最私密的语音助手](/home-assistant/voice_control/worlds-most-private-voice-assistant/)
+- [使用 OpenAI 为你的语音助手赋予超级马里奥的个性](/home-assistant/voice_control/worlds-most-private-voice-assistant/#give-your-voice-assistant-personality-using-the-openai-integration)
+- [安装本地 Assist 流水线](/home-assistant/voice_control/voice_remote_local_assistant/)
+- [价值 13 美元的基于 ESPHome 的迷你语音助手](/home-assistant/voice_control/thirteen-usd-voice-remote/)
 
 如果你错过了[上周的直播](https://www.youtube.com/watch?v=Tk-pnm7FY7c)，一定要去看看。直播中充满了现场演示，并对本次发布中的所有内容进行了详细讲解。直播录像：
 
@@ -89,17 +89,17 @@ Home Assistant Core 2023.5！🎉
 
 在 {% my config title="**Settings**" %} 菜单中可以找到一个全新的、令人兴奋的菜单项：{% my voice_assistants title="**Voice&nbsp;assistants**" %}！
 
-<img class="no-shadow" src='/images/blog/2023-05/voice-assistants.png' alt='Screenshot showing the brand new menu item in the settings menu: Voice assistants.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-05/voice-assistants.png' alt='Screenshot showing the brand new menu item in the settings menu: Voice assistants.'>
 
 这个新的设置项让你可以使用许多出色的语音新功能；它还提供了一个新的**暴露**标签页，你可以在其中管理哪些实体暴露给你的 Assist、Alexa 和 Google Assistant。
 
-<img class="no-shadow" src='/images/blog/2023-05/voice-assistants-expose-entities.png' alt='Screenshot showing the new expose entities tab in the voice assistants menu.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-05/voice-assistants-expose-entities.png' alt='Screenshot showing the new expose entities tab in the voice assistants menu.'>
 
 它提供了你已暴露给语音助手的实体概览，并可以轻松移除或添加新实体。点击此屏幕中的某个实体会显示该实体的语音助手设置，让你可以开启/关闭该实体对特定语音助手的暴露，并管理实体的别名。
 
-<img class="no-shadow" src='/images/blog/2023-05/voice-assistants-expose-entities-settings.png' alt='Screenshot showing the new expose entities tab in the voice assistants menu.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-05/voice-assistants-expose-entities-settings.png' alt='Screenshot showing the new expose entities tab in the voice assistants menu.'>
 
-目前支持我们的 [Assist](/voice_control/)，以及通过 Home Assistant Link 使用的 Amazon Alexa 和 Google Assistant。
+目前支持我们的 [Assist](/home-assistant/voice_control/)，以及通过 Home Assistant Link 使用的 Amazon Alexa 和 Google Assistant。
 
 ## 改进的实体设置
 
@@ -109,23 +109,23 @@ Home Assistant Core 2023.5！🎉
 
 高级部分已被移除，其所有功能都经过了重新组织。因此，在提供更美观界面的同时，没有任何功能丢失。
 
-<img class="no-shadow" src='/images/blog/2023-05/entity-settings.png' alt='Screenshot showing the new and improved entity settings dialog.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-05/entity-settings.png' alt='Screenshot showing the new and improved entity settings dialog.'>
 
 而且，由于今年是语音之年，你可能会注意到上面截图中的**"语音助手"**选项，点击后会显示：
 
-<img class="no-shadow" src='/images/blog/2023-05/entity-settings-voice-assistants.png' alt='Screenshot showing the new voice assistant expose controls accessible directly from the entity settings dialog.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-05/entity-settings-voice-assistants.png' alt='Screenshot showing the new voice assistant expose controls accessible directly from the entity settings dialog.'>
 
 这让你可以快速更改实体暴露给的语音助手（包括其别名），而无需返回主设置屏幕中的语音助手面板。
 
 ## 配置 Home Assistant Yellow 的 LED 灯
 
-我们出色的 [Home Assistant Yellow](/yellow) 外壳让你可以看到里面漂亮的电路板和部件。
+我们出色的 [Home Assistant Yellow](/home-assistant/yellow) 外壳让你可以看到里面漂亮的电路板和部件。
 
 然而，当环境昏暗时，电路板上的 LED 灯可能会以不希望的方式照亮你的环境。例如，当你与 Home Assistant Yellow 睡在同一个房间时。
 
 从本版本开始，你可以通过 {% my hardware title="**Settings** > **Hardware**" %} 页面上的**配置**按钮来配置（开启/关闭）Home Assistant Yellow 的磁盘、心跳和电源 LED 灯。
 
-<img class="no-shadow" src='/images/blog/2023-05/home-assistant-yellow-led-controls.png' alt='Screenshot that show the new LED settings for the Home Assistant Yellow.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-05/home-assistant-yellow-led-controls.png' alt='Screenshot that show the new LED settings for the Home Assistant Yellow.'>
 
 ## Webhook 触发器选项
 
@@ -133,20 +133,20 @@ Home Assistant Core 2023.5！🎉
 
 但这还不是全部。感谢 [@esev]，我们还为 Webhook 触发器添加了一些新的安全功能。你现在可以设置 Webhook 触发器支持哪些 HTTP 方法，并且可以将 Webhook 限制为仅在本地网络上工作。
 
-<img class="no-shadow" src='/images/blog/2023-05/webhook-trigger-settings.png' alt='Screenshot showing the new options available on a Webhook automation trigger.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-05/webhook-trigger-settings.png' alt='Screenshot showing the new options available on a Webhook automation trigger.'>
 
 ## 新的 Assist 流水线和语言选择器
 
 如果你正在构建自动化或脚本蓝图，现在可以为你的蓝图使用两个新的 UI 选择器：Assist 流水线选择器和语言选择器。
 
 <p class='img'>
-<img src='/images/blog/2023-05/blueprints-language-selector.png' alt='Screenshot showing the language selector.'></a>
+<img src='/home-assistant/images/blog/2023-05/blueprints-language-selector.png' alt='Screenshot showing the language selector.'></a>
 语言选择器让用户从语言列表中进行选择。
 </p>
 
 例如，你可以在通知蓝图中利用它，以便为文本转语音通知设置不同的语言。
 
-[更多信息请参阅我们的选择器文档](/docs/blueprint/selectors)。
+[更多信息请参阅我们的选择器文档](/home-assistant/docs/blueprint/selectors)。
 
 ## 其他值得关注的变更
 
@@ -587,11 +587,11 @@ Home Assistant Core 2023.5！🎉
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以寻求帮助的地方。
 
-你更喜欢用电子邮件？[订阅我们的 Building the Open Home 简报](/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的消息直接送达你的收件箱。
+你更喜欢用电子邮件？[订阅我们的 Building the Open Home 简报](/home-assistant/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的消息直接送达你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -599,7 +599,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 天气实体的 `ozone` 传感器和 `ozone` 状态属性显示了错误的数值，现已被移除。如果你在自动化或脚本中使用了这些数值，则需要更新它们。
 
-（[@bieniu] - [#91492]）（[文档](/integrations/accuweather)）
+（[@bieniu] - [#91492]）（[文档](/home-assistant/integrations/accuweather)）
 
 [@bieniu]: https://github.com/bieniu
 [#91492]: https://github.com/home-assistant/core/pull/91492
@@ -612,7 +612,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 此次更名是因为这才是它实际控制/提供的功能。随着本版本中 Android TV Remote 集成的加入，我们希望减少未来可能出现的混淆。
 
-（[@tronikos] - [#90657]）（[文档](/integrations/androidtv)）
+（[@tronikos] - [#90657]）（[文档](/home-assistant/integrations/androidtv)）
 
 [@tronikos]: https://github.com/tronikos
 [#90657]: https://github.com/home-assistant/core/pull/90657
@@ -623,7 +623,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 history 集成的所有 YAML 配置选项均已被移除，因为前端已不再使用它们。
 
-（[@bdraco] - [#90992]）（[文档](/integrations/history)）
+（[@bdraco] - [#90992]）（[文档](/home-assistant/integrations/history)）
 
 [@bdraco]: https://github.com/bdraco
 [#90992]: https://github.com/home-assistant/core/pull/90992
@@ -634,7 +634,7 @@ history 集成的所有 YAML 配置选项均已被移除，因为前端已不再
 
 通过 HomeKit 暴露的（除）加湿设备的最低/最高目标湿度已发生变化。HomeKit 界面现在将显示真实的相对湿度。当 HomeKit 中的滑块超出或低于设置的最高/最低湿度时，它将被重置为允许的最高/最低湿度。
 
-（[@stackia] - [#90854]）（[文档](/integrations/homekit)）
+（[@stackia] - [#90854]）（[文档](/home-assistant/integrations/homekit)）
 
 [@stackia]: https://github.com/stackia
 [#90854]: https://github.com/home-assistant/core/pull/90854
@@ -643,7 +643,7 @@ history 集成的所有 YAML 配置选项均已被移除，因为前端已不再
 
 HomeKit 现在默认监听所有网络接口，以与 Home Assistant 的行为保持一致。要将 HomeKit 限制在特定的网络接口上，请在 `configuration.yaml` 中指定 `address`。
 
-（[@bdraco] - [#91520]）（[文档](/integrations/homekit)）
+（[@bdraco] - [#91520]）（[文档](/home-assistant/integrations/homekit)）
 
 [@bdraco]: https://github.com/bdraco
 [#91520]: https://github.com/home-assistant/core/pull/91520
@@ -654,7 +654,7 @@ HomeKit 现在默认监听所有网络接口，以与 Home Assistant 的行为�
 
 对于想要从较大电子邮件消息被截断部分解析数据的用户，`imap_content` 事件的使用可能会出现问题。消息正文只有前 2048 字节（2 KiB）可用。
 
-（[@jbouwh] - [#92066]）（[文档](/integrations/imap)）
+（[@jbouwh] - [#92066]）（[文档](/home-assistant/integrations/imap)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#92066]: https://github.com/home-assistant/core/pull/92066
@@ -665,7 +665,7 @@ HomeKit 现在默认监听所有网络接口，以与 Home Assistant 的行为�
 
 DynamicShutter 的静音选项已被移除，因为如果窗帘实体不支持静音，它会导致该实体无法正常工作。此功能将在未来的版本中重新引入。
 
-（[@iMicknl] - [#91354]）（[文档](/integrations/overkiz)）
+（[@iMicknl] - [#91354]）（[文档](/home-assistant/integrations/overkiz)）
 
 [@iMicknl]: https://github.com/iMicknl
 [#91354]: https://github.com/home-assistant/core/pull/91354
@@ -676,7 +676,7 @@ DynamicShutter 的静音选项已被移除，因为如果窗帘实体不支持�
 
 对于 Reolink 门铃，"Status LED" 灯实体已被 "Status LED" 选择实体取代。开关的 `off` 状态对应于选择的 `Auto`，开关的 `on` 状态对应于选择的 `Auto & always on at night`。现在还提供了一个额外的 `Stay off` 状态。
 
-（[@starkillerOG] - [#90469]）（[文档](/integrations/reolink)）
+（[@starkillerOG] - [#90469]）（[文档](/home-assistant/integrations/reolink)）
 
 [@starkillerOG]: https://github.com/starkillerOG
 [#90469]: https://github.com/home-assistant/core/pull/90469
@@ -689,7 +689,7 @@ DynamicShutter 的静音选项已被移除，因为如果窗帘实体不支持�
 - 已连接的客户端不再具有 `on` 状态，而是使用与组相同的状态：`idle` 和 `playing`。
 - 已断开连接的客户端的状态为 `standby` 而不是 `off`，因为 Snapcast 服务器仍然接受命令。
 
-（[@luar123] - [#77449]）（[文档](/integrations/snapcast)）
+（[@luar123] - [#77449]）（[文档](/home-assistant/integrations/snapcast)）
 
 [@luar123]: https://github.com/luar123
 [#77449]: https://github.com/home-assistant/core/pull/77449
@@ -702,7 +702,7 @@ DynamicShutter 的静音选项已被移除，因为如果窗帘实体不支持�
 
 你可能需要在开发者工具下的统计信息页面中更新这些传感器的历史记录单位。
 
-（[@mib1185] - [#90633]）（[文档](/integrations/synology_dsm)）
+（[@mib1185] - [#90633]）（[文档](/home-assistant/integrations/synology_dsm)）
 
 [@mib1185]: https://github.com/mib1185
 [#90633]: https://github.com/home-assistant/core/pull/90633
@@ -726,7 +726,7 @@ Jinja 模板中 `to_json` 的 `ensure_ascii` 参数现在默认为 `False`，使
 
 UniFi 集成不再为客户端跟踪器实体同时提供 `hostname` 和 `host_name` 属性。现在只提供 `host_name` 作为属性。
 
-（[@Kane610] - [#91188]）（[文档](/integrations/unifi)）
+（[@Kane610] - [#91188]）（[文档](/home-assistant/integrations/unifi)）
 
 [@Kane610]: https://github.com/Kane610
 [#91188]: https://github.com/home-assistant/core/pull/91188
@@ -737,7 +737,7 @@ UniFi 集成不再为客户端跟踪器实体同时提供 `hostname` 和 `host_n
 
 之前已弃用的 `set_doorbell_message` 服务已被移除。请改用 UniFi Protect LCD 屏幕的文本实体。
 
-（[@AngellusMortis] - [#91523]）（[文档](/integrations/unifiprotect)）
+（[@AngellusMortis] - [#91523]）（[文档](/home-assistant/integrations/unifiprotect)）
 
 [@AngellusMortis]: https://github.com/AngellusMortis
 [#91523]: https://github.com/home-assistant/core/pull/91523
@@ -750,7 +750,7 @@ Universal Devices ISY/IoX 集成之前已弃用的 YAML 配置已被移除。
 
 Universal Devices ISY/IoX 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中被导入，现在可以安全地从你的 YAML 配置文件中删除。
 
-（[@shbatm] - [#91575]）（[文档](/integrations/isy994)）
+（[@shbatm] - [#91575]）（[文档](/home-assistant/integrations/isy994)）
 
 [@shbatm]: https://github.com/shbatm
 [#91575]: https://github.com/home-assistant/core/pull/91575
@@ -759,7 +759,7 @@ Universal Devices ISY/IoX 现在通过 UI 进行配置。任何现有的 YAML �
 
 内置百分比单位 `%` 现在分别用于相对湿度和绝对湿度，取代了自定义单位 `%RH` 和 `%AH`。
 
-（[@shbatm] - [#90863]）（[文档](/integrations/isy994)）
+（[@shbatm] - [#90863]）（[文档](/home-assistant/integrations/isy994)）
 
 [@shbatm]: https://github.com/shbatm
 [#90863]: https://github.com/home-assistant/core/pull/90863
@@ -778,7 +778,7 @@ Universal Devices ISY/IoX 现在通过 UI 进行配置。任何现有的 YAML �
 
 这些服务之前已被弃用，取而代之的是内置服务以及 `number`、`select` 和 `button` 实体。如果你尚未更新，请更新你的自动化和仪表盘，以使用新的实体和/或内置服务。
 
-（[@shbatm] - [#91569]）（[文档](/integrations/isy994)）
+（[@shbatm] - [#91569]）（[文档](/home-assistant/integrations/isy994)）
 
 [@shbatm]: https://github.com/shbatm
 [#91569]: https://github.com/home-assistant/core/pull/91569
@@ -788,7 +788,7 @@ Insteon 运动传感器上的黄昏/黎明节点的状态现在已反转，以�
 
 这与之前的行为相反。如果你的自动化依赖此传感器，则必须进行更新。
 
-（[@shbatm] - [#92035]）（[文档](/integrations/isy994)）
+（[@shbatm] - [#92035]）（[文档](/home-assistant/integrations/isy994)）
 
 [@shbatm]: https://github.com/shbatm
 [#92035]: https://github.com/home-assistant/core/pull/92035
@@ -805,11 +805,11 @@ Insteon 运动传感器上的黄昏/黎明节点的状态现在已反转，以�
 
 点击 Webhook ID 旁边的齿轮图标以更新你的 webhook 触发器。然后为 **仅可从本地网络访问** 选择一个合适的值。必须取消选择该选项，**保存** 按钮才会出现。如果需要启用该选项，请重新选择它。这将使修复警告消失。
 
-![展示 webhook 触发器选项的截图](/images/blog/2023-05/breaking-change-webhook-triggers.png)
+![展示 webhook 触发器选项的截图](/home-assistant/images/blog/2023-05/breaking-change-webhook-triggers.png)
 
-有关新选项的说明，请参阅 [webhook 触发器文档](/docs/automation/trigger/#webhook-trigger)。另外，请查看新的 [Webhook 安全性](/docs/automation/trigger/#webhook-security) 部分，了解使用 webhook 触发器的最佳实践。
+有关新选项的说明，请参阅 [webhook 触发器文档](/home-assistant/docs/automation/trigger/#webhook-trigger)。另外，请查看新的 [Webhook 安全性](/home-assistant/docs/automation/trigger/#webhook-security) 部分，了解使用 webhook 触发器的最佳实践。
 
-（[@esev] - [#66494]）（[文档](/integrations/webhook)）
+（[@esev] - [#66494]）（[文档](/home-assistant/integrations/webhook)）
 
 [@esev]: https://github.com/esev
 [#66494]: https://github.com/home-assistant/core/pull/66494
@@ -825,7 +825,7 @@ Insteon 运动传感器上的黄昏/黎明节点的状态现在已反转，以�
 - 如果你使用 `Z-Wave JS UI` Docker 容器，则至少需要 `8.14.2` 版本。
 - 如果你运行自己的 Docker 容器或使用其他安装方式，则需要将你的 `zwave-js-server` 实例更新到至少 `1.28.0`。
 
-（[@raman325] - [#91989]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#91989]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#91989]: https://github.com/home-assistant/core/pull/91989
@@ -855,4 +855,4 @@ Insteon 运动传感器上的黄昏/黎明节点的状态现在已反转，以�
 
 ## 所有变更
 
-当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2023.5 完整更新日志](/changelogs/core-2023.5)
+当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2023.5 完整更新日志](/home-assistant/changelogs/core-2023.5)

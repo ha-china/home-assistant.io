@@ -83,7 +83,7 @@ behavior:
   default: any
 for:
   description: >
-    恒温器必须在所选模式下连续保持多长时间，条件才会通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    恒温器必须在所选模式下连续保持多长时间，条件才会通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -97,7 +97,7 @@ for:
 
 - 可用的 HVAC 模式完全取决于设备。请查看恒温器的文档或 Home Assistant 中实体的属性，以了解支持哪些模式。
 - 此条件检查的是恒温器当前设置的模式，而不是它是否正在主动制热或制冷。要检查恒温器当前正在执行的动作，请参阅下面的相关条件。
-- 要检查恒温器是否只是开启（任意活动模式）或关闭，请使用[恒温器已开启](/conditions/climate.is_on/)或[恒温器已关闭](/conditions/climate.is_off/)。
+- 要检查恒温器是否只是开启（任意活动模式）或关闭，请使用[恒温器已开启](/home-assistant/conditions/climate.is_on/)或[恒温器已关闭](/home-assistant/conditions/climate.is_off/)。
 
 {% include conditions/try_it.md %}
 

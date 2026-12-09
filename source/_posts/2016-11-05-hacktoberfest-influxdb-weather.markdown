@@ -30,7 +30,7 @@ categories:
 
 ### 所有变更
 
-<img src='/images/supported_brands/icloud.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/influxdb.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/emby.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/synology.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/garadget.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/yeelight.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/philips.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='https://brands.home-assistant.io/androidtv/logo.png' srcset='https://brands.home-assistant.io/androidtv/logo@2x.png 2x' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/currencylayer.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/influxdb.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
+<img src='/home-assistant/images/supported_brands/icloud.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/influxdb.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/emby.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/synology.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/garadget.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/yeelight.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/philips.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='https://brands.home-assistant.io/androidtv/logo.png' srcset='https://brands.home-assistant.io/androidtv/logo@2x.png 2x' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/currencylayer.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/influxdb.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
 - 窗帘（Cover）：新增 [garadget] 平台（[@JasonCarter80]）
 - 媒体播放器：新增对 [Emby][emby-media] 的支持（[@mezz64]）
@@ -41,7 +41,7 @@ categories:
 - 传感器：支持 [Dovado 路由器][dovado-sensor]的监控（[@molobrakos]）
 - 传感器：支持监控[打印机][cups-sensor]（[@fabaff]）
 - 新增 mochad 组件（[@mtreinish]）
-- 通知：新增对 [Android TV/FireTV](/integrations/nfandroidtv) 的支持 - 传感器：新增金融平台 [CurrencyLayer][currencylayer]（[@arsaboo]）
+- 通知：新增对 [Android TV/FireTV](/home-assistant/integrations/nfandroidtv) 的支持 - 传感器：新增金融平台 [CurrencyLayer][currencylayer]（[@arsaboo]）
 - 传感器：支持 [InfluxDB 传感器][influx-sensor]（[@bestlibre]）
 - 传感器：新增对 [HDDTemp 传感器][hddtemp-sensor]的支持（[@fabaff]）
 （[@danielperna84]）
@@ -105,7 +105,7 @@ categories:
 
 我们的网站现在多了一个名为"Ecosystem"的分类。这将成为 Home Assistant 生态系统中的工具、应用和其他辅助工具存放其文档或指南的地方。
 
-- [iOS](/ecosystem/ios/)
+- [iOS](/home-assistant/ecosystem/ios/)
 - SceneGen
 
 ### 向后不兼容的变更

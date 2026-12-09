@@ -48,7 +48,7 @@ Verify SSL certificate:
 
 ## 故障排除
 
-在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，待问题再次出现后，再次禁用调试日志（调试日志将自动开始下载）。如果可能，还请下载[诊断](/integrations/diagnostics/)数据，并在您的问题报告中同时附上调试日志和诊断数据。
+在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，待问题再次出现后，再次禁用调试日志（调试日志将自动开始下载）。如果可能，还请下载[诊断](/home-assistant/integrations/diagnostics/)数据，并在您的问题报告中同时附上调试日志和诊断数据。
 
 ## 已知限制
 

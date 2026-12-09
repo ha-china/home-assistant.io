@@ -51,7 +51,7 @@ timeout:
   default: 10
   type: integer
 value_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)来提取值。默认假定整个响应即为该值。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)来提取值。默认假定整个响应即为该值。
   required: false
   type: template
 unit_of_measurement:
@@ -176,7 +176,7 @@ value_on:
   required: true
   type: string
 value_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)来提取值。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)来提取值。
   required: false
   type: template
   default: entire response is the value

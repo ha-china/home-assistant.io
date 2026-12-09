@@ -24,7 +24,7 @@ Home Assistant 2026.5！🎉
 
 现在，来说说这个版本。我这个月的最爱可能有点出人意料，因为它位于这篇帖子的最末尾：[全面重写的模板文档](#the-templating-documentation-youve-always-wanted)。我知道，我知道，"文档"听起来完全不像头条功能。但请听我说完：让 Home Assistant 更平易近人是今年我们最重要的使命之一，而极其出色的文档是其中很大的一部分。我们扩充了文档团队，并在这方面大力投入，而新的模板文档正是未来成果的第一口滋味。我为它的发展方向感到非常自豪。📚
 
-话虽如此，如果我说我对本版本落地的[射频（RF）支持](#radio-frequency-joins-infrared-as-a-first-class-citizen)不 _超级_ 兴奋，那我就是在撒谎。就像上个月的[红外（IR）版本](/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant)一样，这把 _一大类_ 设备原生地引入了 Home Assistant：百叶窗、车库门、吊扇、射频插座、门铃……应有尽有。当然，一直以来都有聪明的变通方法和自定义集成来桥接其中一些设备，但把它直接内置到平台中，彻底改变了游戏规则。围绕这一点有太多酷炫的东西在发生，而这仅仅是个开始。📡
+话虽如此，如果我说我对本版本落地的[射频（RF）支持](#radio-frequency-joins-infrared-as-a-first-class-citizen)不 _超级_ 兴奋，那我就是在撒谎。就像上个月的[红外（IR）版本](/home-assistant/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant)一样，这把 _一大类_ 设备原生地引入了 Home Assistant：百叶窗、车库门、吊扇、射频插座、门铃……应有尽有。当然，一直以来都有聪明的变通方法和自定义集成来桥接其中一些设备，但把它直接内置到平台中，彻底改变了游戏规则。围绕这一点有太多酷炫的东西在发生，而这仅仅是个开始。📡
 
 还有更多内容：为你的电池推出的全新[维护仪表盘](#stay-on-top-of-your-batteries-with-the-new-maintenance-dashboard)、通过 ESPHome [经网络代理的串口](#serial-ports-over-the-network-with-esphome)、媒体播放器的[新磁贴卡片功能](#new-tile-card-features-for-media-players)、[针对特定用途自动化触发器和条件的持续时间](#automations-that-finally-understand-for-a-while)、重新设计的[吸尘器和割草机更多信息对话框](#a-modern-more-info-dialog-for-vacuums-and-lawn-mowers)、[代码编辑器中的自动补全](#smarter-code-editors-with-autocomplete)，以及 12 个新集成！🚀
 
@@ -83,27 +83,27 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 
 ## 射频与红外一样成为一等公民
 
-上个版本，我们迎来了[红外成为 Home Assistant 的一等公民](/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant)，为那些仍由小小的红外遥控器控制的电视、空调和其他电器打开了大门。本版本延续这个故事，带来了另一个老派协议：**射频**（RF）。📡
+上个版本，我们迎来了[红外成为 Home Assistant 的一等公民](/home-assistant/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant)，为那些仍由小小的红外遥控器控制的电视、空调和其他电器打开了大门。本版本延续这个故事，带来了另一个老派协议：**射频**（RF）。📡
 
-想想你家里已经存在的所有射频控制设备：电动百叶窗和窗帘、车库门开启器、吊扇、无线墙壁开关、射频插座、门铃，没错，还有那些节日彩灯。它们中的大多数一直没有很好的方式进入你的智能家居，因为它们不说 Wi-Fi、[蓝牙](/integrations/bluetooth/)、[Zigbee](/integrations/zha/)、[Z-Wave](/integrations/zwave_js/) 或 [Matter](/integrations/matter/)。它们只说射频，而且只说射频。一直以来都有变通方法和自定义集成来桥接其中一些设备，但从这个版本开始，Home Assistant 原生支持射频。
+想想你家里已经存在的所有射频控制设备：电动百叶窗和窗帘、车库门开启器、吊扇、无线墙壁开关、射频插座、门铃，没错，还有那些节日彩灯。它们中的大多数一直没有很好的方式进入你的智能家居，因为它们不说 Wi-Fi、[蓝牙](/home-assistant/integrations/bluetooth/)、[Zigbee](/home-assistant/integrations/zha/)、[Z-Wave](/home-assistant/integrations/zwave_js/) 或 [Matter](/home-assistant/integrations/matter/)。它们只说射频，而且只说射频。一直以来都有变通方法和自定义集成来桥接其中一些设备，但从这个版本开始，Home Assistant 原生支持射频。
 
 ### 认识射频平台
 
 新的 [Radio frequency] 集成遵循与上个版本红外平台完全相同的模式。它是一种实体类型，代表一个射频发射器，比如一台带有 sub-GHz 发射器的 [ESPHome](https://esphome.io) 设备。你不需要直接设置它。相反，其他集成使用它来代表你发送射频命令，你只需选择它们应该使用哪个发射器。
 
-<img src='/images/blog/2026-05/rf-config-flow.png' alt='Screenshot of an RF device setup dialog, with a Radio frequency transmitter dropdown.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/rf-config-flow.png' alt='Screenshot of an RF device setup dialog, with a Radio frequency transmitter dropdown.' class='no-shadow' />
 
 从第一天起就有两个发射器集成支持这一功能：
 
-- **[ESPHome](/integrations/esphome/)**，因此任何带有兼容 sub-GHz 发射器的 ESPHome 设备都可以充当你家中的射频桥接器。大多数模块覆盖所有常见的 sub-GHz 频段（315、433、868 和 915&nbsp;MHz），因此单个发射器可以与各种设备通信。对于 DIY，我们推荐价格低廉的 [CC1101](https://esphome.io/components/remote_transmitter/) 模块（约 10 美元），你可以自己将它连接到 ESP32 上。[ESPHome 文档](https://esphome.io/components/remote_transmitter/)中有一个分步指南，教你如何搭建一个。
-- **[Broadlink](/integrations/broadlink/)**，因此你可能已经拥有的任何 Broadlink RM4 Pro 都可以复用为新集成的射频发射器。RM4 Pro 是 RM4 系列中唯一支持射频的型号，且仅限于 433&nbsp;MHz 频段。
+- **[ESPHome](/home-assistant/integrations/esphome/)**，因此任何带有兼容 sub-GHz 发射器的 ESPHome 设备都可以充当你家中的射频桥接器。大多数模块覆盖所有常见的 sub-GHz 频段（315、433、868 和 915&nbsp;MHz），因此单个发射器可以与各种设备通信。对于 DIY，我们推荐价格低廉的 [CC1101](https://esphome.io/components/remote_transmitter/) 模块（约 10 美元），你可以自己将它连接到 ESP32 上。[ESPHome 文档](https://esphome.io/components/remote_transmitter/)中有一个分步指南，教你如何搭建一个。
+- **[Broadlink](/home-assistant/integrations/broadlink/)**，因此你可能已经拥有的任何 Broadlink RM4 Pro 都可以复用为新集成的射频发射器。RM4 Pro 是 RM4 系列中唯一支持射频的型号，且仅限于 433&nbsp;MHz 频段。
 
 另一方面，特定设备的集成使用该平台来真正做一些有用的事情。本版本发布了两个：
 
 - **[Honeywell String Lights]**，让你可以从 Home Assistant 打开和关闭射频遥控的 Honeywell 彩灯，并享受随之而来的所有自动化魔力。🎄
 - **[Novy Cooker Hood]**，用于控制 Novy 抽油烟机上的照明灯和排风扇。它们通常安装在天花板上，因此射频遥控器（以及现在的 Home Assistant）是唯一实用的控制方式。💨
 
-<img src='/images/blog/2026-05/rf-device.png' alt='Screenshot of an RF-controlled device page in Home Assistant, showing controls and recent activity.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/rf-device.png' alt='Screenshot of an RF-controlled device page in Home Assistant, showing controls and recent activity.' class='no-shadow' />
 
 ### 为什么这是一件大事
 
@@ -113,7 +113,7 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 
 ### 即将到来的内容抢先看
 
-你可能已经在 [State of the Open Home 2026](https://www.youtube.com/watch?v=XyAL1to3Lm4&t=5193s) 上瞥见了这个方向的发展。[Nabu Casa](https://www.nabucasa.com) 是[开放之家基金会](https://www.openhomefoundation.org/)的商业合作伙伴，运营着 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud），并生产 [Home Assistant Green](/green/) 和 [Home Assistant Voice Preview Edition](/voice-pe/) 等设备。他们一直在开发一款新设备，目前代号为 _Project Blast_，它将红外和射频功能整合到一个精致的产品中。本版本中全新的射频平台正是让这类产品成为可能的基础的一部分。敬请期待。👀
+你可能已经在 [State of the Open Home 2026](https://www.youtube.com/watch?v=XyAL1to3Lm4&t=5193s) 上瞥见了这个方向的发展。[Nabu Casa](https://www.nabucasa.com) 是[开放之家基金会](https://www.openhomefoundation.org/)的商业合作伙伴，运营着 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud），并生产 [Home Assistant Green](/home-assistant/green/) 和 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/) 等设备。他们一直在开发一款新设备，目前代号为 _Project Blast_，它将红外和射频功能整合到一个精致的产品中。本版本中全新的射频平台正是让这类产品成为可能的基础的一部分。敬请期待。👀
 
 如果这引起了你的兴趣，请观看 Nabu Casa 的 Carl 在 State of the Open Home 2026 的这个环节中讲解即将到来的内容。📺
 
@@ -125,13 +125,13 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 
 ## 通过 ESPHome 使用网络串口
 
-我们这里有一个正在延续的主题。上个版本，[红外成为 Home Assistant 的一等公民](/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant)。本版本，[射频也加入了进来](#radio-frequency-joins-infrared-as-a-first-class-citizen)。而现在，又有 _另一种_ 方式，让你可以把 ESPHome 设备放在家中的某个地方，并让 Home Assistant 通过它与设备通信：**串口**。🔌
+我们这里有一个正在延续的主题。上个版本，[红外成为 Home Assistant 的一等公民](/home-assistant/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant)。本版本，[射频也加入了进来](#radio-frequency-joins-infrared-as-a-first-class-citizen)。而现在，又有 _另一种_ 方式，让你可以把 ESPHome 设备放在家中的某个地方，并让 Home Assistant 通过它与设备通信：**串口**。🔌
 
-如果你曾经设置过[蓝牙代理](/integrations/bluetooth/)，这个概念会让你感到熟悉。很多智能家居设备通过串口连接通信，比如带有 P1 端口的电表，或者那台经典的 Denon 接收器——本版本发布了[全新的 Denon RS-232 集成](#new-integrations)。在此之前，产生这些串口信号的设备必须物理插在运行 Home Assistant 的同一台机器上，或者通过一根又长又笨重的电缆连接。现在不用了。✨
+如果你曾经设置过[蓝牙代理](/home-assistant/integrations/bluetooth/)，这个概念会让你感到熟悉。很多智能家居设备通过串口连接通信，比如带有 P1 端口的电表，或者那台经典的 Denon 接收器——本版本发布了[全新的 Denon RS-232 集成](#new-integrations)。在此之前，产生这些串口信号的设备必须物理插在运行 Home Assistant 的同一台机器上，或者通过一根又长又笨重的电缆连接。现在不用了。✨
 
 借助 [ESPHome](https://esphome.io) 中全新的[串口代理](https://esphome.io/components/serial_proxy/)支持，任何插入（或内置在）ESPHome 设备中的串口现在都可以通过网络暴露出来，并由 Home Assistant 使用，就好像它就在旁边一样。把一个 ESP 放在方便的位置，把你的串口设备插上去，剩下的就交给 Home Assistant 吧。🪄
 
-<img src='/images/blog/2026-05/serial-proxy-picker.png' alt='Screenshot of the new serial port selector in the UI, showing local USB serial ports and remote ESPHome serial proxies side by side.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/serial-proxy-picker.png' alt='Screenshot of the new serial port selector in the UI, showing local USB serial ports and remote ESPHome serial proxies side by side.' class='no-shadow' />
 
 ### 它的用武之地
 
@@ -148,7 +148,7 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 
 - 整个 Home Assistant 已迁移到一个名为 **serialx** 的现代化、异步优先的串口驱动程序，取代了 Home Assistant 多年来使用的旧 `pyserial` 库。它专为 Home Assistant 如今的工作方式而设计，并透明地增加了对新连接类型（包括 ESPHome 串口代理）的支持。
 - 需要串口的集成现在在 UI 中获得了一个全新的、精致的串口选择器。它将本地 USB 串口 _和_ 远程 ESPHome 串口代理并排列出，并带有友好的名称。列表甚至会实时更新，因此当下拉菜单打开时插入的 USB 设备会立即显示出来。
-- 通过串口通信的常见集成可以免费获得串口代理支持。全新的 [Denon RS-232] 集成从第一天起就使用它，现有的 [Russound RIO](/integrations/russound_rio/) 集成也已迁移到 serialx，因此它现在也可以通过 ESPHome 串口代理与你的多房间音频设备通信。
+- 通过串口通信的常见集成可以免费获得串口代理支持。全新的 [Denon RS-232] 集成从第一天起就使用它，现有的 [Russound RIO](/home-assistant/integrations/russound_rio/) 集成也已迁移到 serialx，因此它现在也可以通过 ESPHome 串口代理与你的多房间音频设备通信。
 
 如果你是使用串口通信的集成开发者（或维护自定义组件），请前往[从 pyserial 迁移到 serialx](https://developers.home-assistant.io/blog/2026/04/27/pyserial-to-serialx) 开发者博客文章，了解如何利用这一功能的全部细节。🛠️
 
@@ -161,13 +161,13 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 这项工作是[开放之家基金会路线图机遇](https://github.com/OpenHomeFoundation/roadmap/issues/77)的一部分，旨在让串口代理成为 Home Assistant 的一等公民。又一个路线图里程碑，从清单上划掉了。✅
 
 ## 内置仪表盘的更多功能
-在过去的几个版本中，Home Assistant 一直在悄悄地发展一系列**内置仪表盘**，无需您自己动手搭建。它[始于 2025.9 的 Home 仪表盘](/blog/2025/09/03/release-20259/#introducing-the-home-dashboard)，并在 [2025.11 中新增了专门的灯光、气候和安全仪表盘](/blog/2025/11/05/release-202511/#the-new-home-dashboard-keeps-getting-smarter)。本次发布新增了一个，并升级了一个现有的。🏠
+在过去的几个版本中，Home Assistant 一直在悄悄地发展一系列**内置仪表盘**，无需您自己动手搭建。它[始于 2025.9 的 Home 仪表盘](/home-assistant/blog/2025/09/03/release-20259/#introducing-the-home-dashboard)，并在 [2025.11 中新增了专门的灯光、气候和安全仪表盘](/home-assistant/blog/2025/11/05/release-202511/#the-new-home-dashboard-keeps-getting-smarter)。本次发布新增了一个，并升级了一个现有的。🏠
 
 ### 使用全新的维护仪表盘，随时掌握电池状态
 
 让智能家居 _持续_ 顺畅运行是家庭自动化中并不总是受到关注的一面。我们都遇到过这种情况：走廊里的运动传感器某天晚上突然不再触发灯光，几天后才发现是电池没电了。🪫 如果能在它 _成为问题之前_ 就发现，那该多好？全新的内置**维护**仪表盘为这类问题提供了一个专属的家。🧰
 
-<img src='/images/blog/2026-05/maintenance-dashboard.png' alt='Screenshot of the new Maintenance dashboard showing battery entities grouped by area.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/maintenance-dashboard.png' alt='Screenshot of the new Maintenance dashboard showing battery entities grouped by area.' class='no-shadow' />
 
 该仪表盘聚焦于可能是呼声最高的视图：您的**电池**。它会自动发现家中的每一块电池 {% term entity %}，并按区域分组展示，电量低的会被高亮显示，让您一眼就能看出哪些需要更换。再也不用翻遍实体列表或自己搭建仪表盘了。🔋
 
@@ -183,9 +183,9 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 
 内置的**安全**仪表盘在本版本中也迎来了一次不错的升级：全新的**活动**侧边栏，实时显示与安全相关实体的一切动态，涵盖 24 小时的日志。摄像头、门锁、警报面板、电动窗帘、门窗传感器，以及家中人员的进出，尽在一处。🔓
 
-这是一项您每天都能感受到的静默升级：一眼就能看到门是否被打开、是否有人到家、或者前门摄像头是否检测到移动，而无需翻查日志簿或自己搭建仪表盘。只要启用了[日志簿](/integrations/logbook/)集成（默认是启用的），侧边栏就会在较宽的屏幕上自动出现。
+这是一项您每天都能感受到的静默升级：一眼就能看到门是否被打开、是否有人到家、或者前门摄像头是否检测到移动，而无需翻查日志簿或自己搭建仪表盘。只要启用了[日志簿](/home-assistant/integrations/logbook/)集成（默认是启用的），侧边栏就会在较宽的屏幕上自动出现。
 
-<img src='/images/blog/2026-05/security-activity-log.png' alt='Screenshot of the Security dashboard with the new Activity sidebar showing recent events.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/security-activity-log.png' alt='Screenshot of the Security dashboard with the new Activity sidebar showing recent events.' class='no-shadow' />
 
 [@Brookke]: https://github.com/Brookke
 
@@ -197,9 +197,9 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 
 ### 全新的快捷方式卡片
 
-仪表盘是您智能家居的前门，有时放在上面最有用的东西并不是实体，而是一种快速 _前往某处_ 的方式。跳转到您的能源仪表盘。打开摄像头视图。启动 [Assist](/voice_control/)。在新标签页中打开手册。全新的**快捷方式卡片**让构建这些一键启动器变得轻而易举。⚡
+仪表盘是您智能家居的前门，有时放在上面最有用的东西并不是实体，而是一种快速 _前往某处_ 的方式。跳转到您的能源仪表盘。打开摄像头视图。启动 [Assist](/home-assistant/voice_control/)。在新标签页中打开手册。全新的**快捷方式卡片**让构建这些一键启动器变得轻而易举。⚡
 
-<img src='/images/blog/2026-05/shortcut-card.png' alt='Screenshot of a dashboard with several shortcut cards.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/shortcut-card.png' alt='Screenshot of a dashboard with several shortcut cards.' class='no-shadow' />
 
 它的外观和体验类似于磁贴卡片，但它不表示实体，而是在您选中时触发一个动作。您可以从以下选项中选择：
 
@@ -210,37 +210,37 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 
 这张卡片在默认值方面很智能：选择一个导航目标，它会自动获取该目的地的标题、图标和颜色。选择**启动 Assist**，它会建议一个麦克风图标。当然，您可以覆盖其中任何一项：设置自己的标签、描述、图标和颜色，并在水平或垂直布局之间进行选择。
 
-<img src='/images/blog/2026-05/shortcut-card-options.png' alt='Screenshot of the shortcut card configuration dialog.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/shortcut-card-options.png' alt='Screenshot of the shortcut card configuration dialog.' class='no-shadow' />
 
 该快捷方式还以**徽章**的形式提供，因此您可以将同样的一键动作放入任何视图顶部的徽章行中。相同的选项，相同的智能默认值，只是形式更紧凑。
 
 ### 面向媒体播放器的全新磁贴卡片功能
 
-[磁贴卡片](/dashboards/tile/)是 Home Assistant 仪表盘中最灵活的构建模块之一，本版本扩展了它在**媒体播放器**方面的功能。两个新的卡片功能和一个更灵活的播放功能，让您在媒体播放器磁贴的外观和行为上有了更多选择。🎶
+[磁贴卡片](/home-assistant/dashboards/tile/)是 Home Assistant 仪表盘中最灵活的构建模块之一，本版本扩展了它在**媒体播放器**方面的功能。两个新的卡片功能和一个更灵活的播放功能，让您在媒体播放器磁贴的外观和行为上有了更多选择。🎶
 
-<img src='/images/blog/2026-05/media-player-features.png' alt='Screenshot of two media player tile cards showing the new playback and source features.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/media-player-features.png' alt='Screenshot of two media player tile cards showing the new playback and source features.' class='no-shadow' />
 
 第一个新功能是**选择音源**：磁贴上的一个下拉菜单，可让您切换媒体播放器的输入或音源。HDMI 1、接收机上的 Spotify 输入、您真正喜欢的那个冷门电台——都只需一键。第二个是**选择声音模式**，为支持该功能的接收机和 AV 设备提供相同的下拉体验，可选择 _电影_、_音乐_ 或 _夜间_ 等模式。
 
 而现有的**播放**卡片功能也迎来了一项期待已久的升级：您现在可以精确选择 _哪些_ 按钮出现以及以 _什么_ 顺序出现。从开/关、播放、暂停、播放/暂停、停止、上一曲和下一曲中自由组合，打造一个完美契合您媒体播放器的遥控器。再也不用在不支持开关的电视上显示开机按钮，也不会再在音箱上找不到下一曲按钮。🎚️
 
-<img src='/images/blog/2026-05/media-player-controls-options.png' alt='Screenshot of the tile card playback feature editor with reorderable control chips and a media player preview.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/media-player-controls-options.png' alt='Screenshot of the tile card playback feature editor with reorderable control chips and a media player preview.' class='no-shadow' />
 
 ## 面向特定用途的自动化触发器与条件
 
-让 {% term automation %} 的搭建体验变得 _自然_ 的旅程仍在继续。自 [Home Assistant 2025.12](/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions) 引入**面向特定用途的触发器和条件**以来，每个版本都在缩小您脑海中描述家庭的方式（"当一盏灯打开时"、"如果气候正在制热"）与您实际在自动化中需要输入的内容之间的差距。上个版本添加了[一大批跨领域的触发器和条件](/blog/2026/04/01/release-20264/#purpose-specific-automation-triggers--conditions)。本版本添加了整个社区一直在呼吁的功能：**时间**。⏱️
+让 {% term automation %} 的搭建体验变得 _自然_ 的旅程仍在继续。自 [Home Assistant 2025.12](/home-assistant/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions) 引入**面向特定用途的触发器和条件**以来，每个版本都在缩小您脑海中描述家庭的方式（"当一盏灯打开时"、"如果气候正在制热"）与您实际在自动化中需要输入的内容之间的差距。上个版本添加了[一大批跨领域的触发器和条件](/home-assistant/blog/2026/04/01/release-20264/#purpose-specific-automation-triggers--conditions)。本版本添加了整个社区一直在呼吁的功能：**时间**。⏱️
 
 ### 终于理解"持续一段时间"的自动化
 
-回顾这项功能在 [Home Assistant Labs](/blog/2025/12/03/release-202512/#introducing-home-assistant-labs) 中上线几个月以来收到的反馈，有一个请求脱颖而出：持续时间。现实中几乎每一个"当检测到移动"的自动化，都暗自希望能说"当最近 5 分钟 _未_ 检测到移动时"。而几乎每一个"如果门是打开的"条件，真正想要的是"如果门已打开至少 10 分钟"。🚪
+回顾这项功能在 [Home Assistant Labs](/home-assistant/blog/2025/12/03/release-202512/#introducing-home-assistant-labs) 中上线几个月以来收到的反馈，有一个请求脱颖而出：持续时间。现实中几乎每一个"当检测到移动"的自动化，都暗自希望能说"当最近 5 分钟 _未_ 检测到移动时"。而几乎每一个"如果门是打开的"条件，真正想要的是"如果门已打开至少 10 分钟"。🚪
 
 现在它们可以了。在**触发器**方面，一个新的 **for** 字段已登陆各种基于状态的特定用途触发器，从移动和占用，到门窗、灯光、开关、气候、窗帘等等。选择一个触发器，设置该状态需要持续多长时间，就完成了。再也不用与模板辅助元素或隐藏在代码视图中的 YAML `for:` 键搏斗来表达如此基本的需求了。
 
-<img src='/images/blog/2026-05/purpose-specific-trigger-duration.png' alt='Screenshot of a purpose-specific trigger in the automation editor with the new for duration field.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/purpose-specific-trigger-duration.png' alt='Screenshot of a purpose-specific trigger in the automation editor with the new for duration field.' class='no-shadow' />
 
 在**条件**方面，持续时间现在已可用于 Labs 中**整个实体条件家族**。无论您检查的是移动、门、灯、开关、气候、媒体播放器还是其他任何东西，您现在都可以要求状态在条件被视为成立之前保持给定的时间。同样的原则：无需模板辅助元素，无需绕道 YAML。
 
-<img src='/images/blog/2026-05/purpose-specific-condition-duration.png' alt='Screenshot of a purpose-specific condition in the automation editor with the new duration field.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/purpose-specific-condition-duration.png' alt='Screenshot of a purpose-specific condition in the automation editor with the new duration field.' class='no-shadow' />
 
 几个展示其所能实现功能的例子：
 
@@ -352,7 +352,7 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 - **[Music Assistant]** 收到了一大批播放器选项：数字、文本、开关和选择实体现在会为 Music Assistant 播放器所有可配置项进行暴露。除此之外，还新增了声音模式支持。感谢 [@fmunkes]！
 - **[Roborock]** 拥有 [Q10 S5+](https://global.roborock.com/pages/roborock-q10-s5plus-pro) 的用户现在可以获得专用的传感器和选择实体，Q7 系列扫地机器人则新增了清扫路线控制。感谢 [@lboue] 和 [@Lash-L]！
 - **[WLED]** 现在支持按分段冻结，让你可以暂停单个 LED 分段上的效果。感谢 [@tgechev]！
-- **[Broadlink]** 现在可以在[上个版本](/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant)推出的全新红外平台上充当红外发射器，因此你的 Broadlink RM 系列设备可以被复用为其他集成的原生红外发射器。感谢 [@YuvalWS]！
+- **[Broadlink]** 现在可以在[上个版本](/home-assistant/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant)推出的全新红外平台上充当红外发射器，因此你的 Broadlink RM 系列设备可以被复用为其他集成的原生红外发射器。感谢 [@YuvalWS]！
 - **[Home Connect]** 为多个传感器新增了微波炉这一相关设备类型，扩大了受支持设备的覆盖范围。感谢 [@Diegorro98]！
 - **[OpenAI Conversation]** 增加了对 OpenAI 全新 GPT-5.5 对话模型和 gpt-image-2 图像生成模型的支持，后者现在是图像生成的推荐默认模型。感谢 [@Shulyaka]！
 - **[SMLIGHT SLZB]** 设备现在暴露红外平台，因此它们可以通过全新的红外实体平台用作红外发射器。感谢 [@tl-sl]！
@@ -524,12 +524,12 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 
 本版本还有更多改进；以下是一些其他值得关注的变更：
 
-- **移动应用通知现在是实体了。** [Mobile app](/integrations/mobile_app/) 集成现在为你的每台设备暴露一个 {% term notification %} 实体，作为现有 notify 动作的补充。这意味着你可以直接在用户界面中使用常规的[分组辅助元素](/integrations/group/)将手机和平板电脑组合在一起，并一次性向它们发送单条通知。无需 YAML，无需脚本，也无需在目标列表中滚动查找。感谢 [@tr4nt0r]！📱
+- **移动应用通知现在是实体了。** [Mobile app](/home-assistant/integrations/mobile_app/) 集成现在为你的每台设备暴露一个 {% term notification %} 实体，作为现有 notify 动作的补充。这意味着你可以直接在用户界面中使用常规的[分组辅助元素](/home-assistant/integrations/group/)将手机和平板电脑组合在一起，并一次性向它们发送单条通知。无需 YAML，无需脚本，也无需在目标列表中滚动查找。感谢 [@tr4nt0r]！📱
 - **集成详情页面上的搜索栏。** 拥有大量设备和条目的集成（想想 Z-Wave、Zigbee，或者你那堆积如山的 ESPHome 设备）现在在顶部有一个搜索栏，可匹配条目标题、设备名称、制造商、型号和区域。🔍
 - **仪表盘可见性条件现在可以引用卡片自身的实体。** 状态和数值状态可见性条件新增了**当前实体**选项，会自动跟随卡片绑定的实体。无需再重复输入实体 ID，你的卡片也能保持可复用。
 - **仪表盘可见性条件现在支持属性。** 卡片上的状态和数值状态可见性条件现在可以检查实体属性，而不仅仅是状态，与自动化中的对应功能看齐。
-- **无需重启即可重新加载 shell 命令。** 新的重载动作让你可以即时重新读取 [Shell command](/integrations/shell_command) 的 YAML 配置。又少了一个重启 Home Assistant 的理由。感谢 [@potelux]！
-- **模板扫地机器人学会了认识房间。** 你使用[模板集成](/integrations/template/)构建的扫地机器人现在可以暴露其分段（房间）和 `clean_segment` 动作，直接接入全新的[按区域清扫](#a-modern-more-info-dialog-for-vacuums-and-lawn-mowers)视图。🧹 感谢 [@gustavakerstrom]！
+- **无需重启即可重新加载 shell 命令。** 新的重载动作让你可以即时重新读取 [Shell command](/home-assistant/integrations/shell_command) 的 YAML 配置。又少了一个重启 Home Assistant 的理由。感谢 [@potelux]！
+- **模板扫地机器人学会了认识房间。** 你使用[模板集成](/home-assistant/integrations/template/)构建的扫地机器人现在可以暴露其分段（房间）和 `clean_segment` 动作，直接接入全新的[按区域清扫](#a-modern-more-info-dialog-for-vacuums-and-lawn-mowers)视图。🧹 感谢 [@gustavakerstrom]！
 - **传感器获得更多单位支持。** 频率传感器现在支持从毫赫兹（mHz）到吉赫兹（GHz），并在它们之间自动转换，电流传感器则新增了微安（µA）。感谢 [@32u-nd]、[@Lamarqe] 和 [@Phunkafizer]！
 
 [@32u-nd]: https://github.com/32u-nd
@@ -543,17 +543,17 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 
 当你在仪表盘中点击一个实体时，弹出的**更多信息对话框**是 Home Assistant 中使用最频繁的界面之一。本次发布，其中两个迎来了焕然一新的外观：**扫地机器人**和**割草机**。🧹🌱
 
-<img src='/images/blog/2026-05/vacuum-more-info.png' alt='Screenshot of the redesigned vacuum more-info dialog with the new illustration and action buttons.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/vacuum-more-info.png' alt='Screenshot of the redesigned vacuum more-info dialog with the new illustration and action buttons.' class='no-shadow' />
 
 重新设计的扫地机器人对话框以一个友好的扫地机器人新插画开场，并配有**状态驱动的动画**：清扫时旋转，返程时滑回家中，停靠时安静待着，出现问题时抖动。电池信息移到了顶部标题栏，让你一眼就能看到，而操作按钮（启动、暂停、返回充电座）现在排列在统一的一行中。
 
 最大的功能新增是全新的**按区域清扫**视图。许多现代扫地机器人允许你指定清扫特定房间，但直到现在，对话框中一直没有内置的方式来实现这一点。你现在可以将 Home Assistant 的 {% term areas %} 映射到扫地机器人所认识的房间，并直接从对话框中针对一个或多个区域启动清扫任务。如果你尚未设置映射，对话框会通过友好的空状态引导你完成设置。
 
-<img src='/images/blog/2026-05/vacuum-clean-by-area.png' alt='Screenshot of the new Clean by area view in the vacuum more-info dialog.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/vacuum-clean-by-area.png' alt='Screenshot of the new Clean by area view in the vacuum more-info dialog.' class='no-shadow' />
 
 **割草机**也获得了同样的待遇。重新设计的割草机对话框带来了同样带有状态驱动动画（割草、返程、停靠、错误）的全新插画、同样的标题栏电池布局，以及同样的统一操作按钮行。无论你的机器人是在地毯上忙碌还是在草坪上忙碌，现在的体验都保持一致。
 
-<img src='/images/blog/2026-05/lawn-mower-more-info.png' alt='Screenshot of the redesigned lawn mower more-info dialog with the new illustration and action buttons.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/lawn-mower-more-info.png' alt='Screenshot of the redesigned lawn mower more-info dialog with the new illustration and action buttons.' class='no-shadow' />
 
 这项工作兑现了 Open Home Foundation 路线图中的两项机会：[优化扫地机器人的更多信息界面](https://github.com/OpenHomeFoundation/roadmap/issues/35)和[优化割草机的更多信息界面](https://github.com/OpenHomeFoundation/roadmap/issues/92)。两项路线图事项，一次重新设计。✅
 
@@ -561,7 +561,7 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 本次发布中，Home Assistant 的开关（toggle）迎来了一次小而美的改版。应用中的每个开关都换上了全新的设计。🎨
 
 <p class='img'>
-<img src='/images/blog/2026-05/new-toggle-styling.png' alt='Screenshot of an entities card showing the refreshed toggle styling.' />
+<img src='/home-assistant/images/blog/2026-05/new-toggle-styling.png' alt='Screenshot of an entities card showing the refreshed toggle styling.' />
 实体卡片上焕然一新的开关。
 </p>
 
@@ -569,58 +569,58 @@ _非常感谢所有让这个版本得以实现的贡献者！特别要感谢 [@p
 
 ### 你一直想要的模板文档
 
-首先，最重要的一点要提前说明：**使用 Home Assistant 不需要编写代码，也不需要接触任何模板**。从设置[设备](/integrations/)，到构建[自动化](/docs/automation/)，再到打造精美的[仪表盘](/dashboards/)，一切都可以完全通过用户界面完成，而且每次发布都会变得更好。如果界面已经能满足你的需求，那就大功告成了。💚
+首先，最重要的一点要提前说明：**使用 Home Assistant 不需要编写代码，也不需要接触任何模板**。从设置[设备](/home-assistant/integrations/)，到构建[自动化](/home-assistant/docs/automation/)，再到打造精美的[仪表盘](/home-assistant/dashboards/)，一切都可以完全通过用户界面完成，而且每次发布都会变得更好。如果界面已经能满足你的需求，那就大功告成了。💚
 
-话虽如此，对于想要更进一步的用户来说，[模板](/docs/templating/)确实是 Home Assistant 最强大的功能之一：能够读取实际温度的动态通知、基于多个实体计算结果做出决策的自动化、其值由其他实体计算得出的[模板实体](/integrations/template/)。但它长期以来也是最令人生畏的角落之一。因此，我们对[模板文档](/docs/templating/)进行了彻底的重写，目标只有一个：如果你曾觉得模板"不适合你"，我们想改变这一点。📚✨
+话虽如此，对于想要更进一步的用户来说，[模板](/home-assistant/docs/templating/)确实是 Home Assistant 最强大的功能之一：能够读取实际温度的动态通知、基于多个实体计算结果做出决策的自动化、其值由其他实体计算得出的[模板实体](/home-assistant/integrations/template/)。但它长期以来也是最令人生畏的角落之一。因此，我们对[模板文档](/home-assistant/docs/templating/)进行了彻底的重写，目标只有一个：如果你曾觉得模板"不适合你"，我们想改变这一点。📚✨
 
-<img src='/images/blog/2026-05/templating-docs-landing.png' alt='Screenshot of the new templating documentation landing page with the learning guide.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/templating-docs-landing.png' alt='Screenshot of the new templating documentation landing page with the learning guide.' class='no-shadow' />
 
 如果你决定学习模板，我们相信现在已经准备好了一切，可以带你一路走到底：
 
-- 14 个全新的学习页面将一步步带你了解模板，从[什么是模板？](/docs/templating/introduction/)和[在哪里使用模板](/docs/templating/where-to-use/)，到[语法](/docs/templating/syntax/)、[循环与条件](/docs/templating/loops-and-conditions/)、[处理状态](/docs/templating/states/)、[类型与转换](/docs/templating/types/)、[日期与时间](/docs/templating/dates-and-times/)、[常见模式](/docs/templating/patterns/)和[调试](/docs/templating/debugging/)，一直到编写你自己的[自定义模板和宏](/docs/templating/custom-templates/)。
-- 两个完整的教程带你构建真正可用的东西：一个每日[低电量通知](/docs/templating/tutorial-battery-alerts/)，以及一个可以直接放到仪表盘上的[家庭平均温度传感器](/docs/templating/tutorial-average-temperature/)。
-- 200 多个 {% term "template function" "template functions" %}、{% term "template filter" "filters" %} 和 {% term "template test" "tests" %} 中的每一个都有自己的页面，包含通俗易懂的介绍、参数、展示确切输出结果的示例、常见陷阱，以及相关函数的链接。所有内容都可以通过一个列出全部函数的[模板函数参考](/template-functions/)进行搜索。
-- 一个专门的[错误消息页面](/docs/templating/errors/)逐字列出了常见的模板错误，这样当深夜出问题时，你可以把错误信息粘贴到搜索引擎，找到真正有帮助的地方。
+- 14 个全新的学习页面将一步步带你了解模板，从[什么是模板？](/home-assistant/docs/templating/introduction/)和[在哪里使用模板](/home-assistant/docs/templating/where-to-use/)，到[语法](/home-assistant/docs/templating/syntax/)、[循环与条件](/home-assistant/docs/templating/loops-and-conditions/)、[处理状态](/home-assistant/docs/templating/states/)、[类型与转换](/home-assistant/docs/templating/types/)、[日期与时间](/home-assistant/docs/templating/dates-and-times/)、[常见模式](/home-assistant/docs/templating/patterns/)和[调试](/home-assistant/docs/templating/debugging/)，一直到编写你自己的[自定义模板和宏](/home-assistant/docs/templating/custom-templates/)。
+- 两个完整的教程带你构建真正可用的东西：一个每日[低电量通知](/home-assistant/docs/templating/tutorial-battery-alerts/)，以及一个可以直接放到仪表盘上的[家庭平均温度传感器](/home-assistant/docs/templating/tutorial-average-temperature/)。
+- 200 多个 {% term "template function" "template functions" %}、{% term "template filter" "filters" %} 和 {% term "template test" "tests" %} 中的每一个都有自己的页面，包含通俗易懂的介绍、参数、展示确切输出结果的示例、常见陷阱，以及相关函数的链接。所有内容都可以通过一个列出全部函数的[模板函数参考](/home-assistant/template-functions/)进行搜索。
+- 一个专门的[错误消息页面](/home-assistant/docs/templating/errors/)逐字列出了常见的模板错误，这样当深夜出问题时，你可以把错误信息粘贴到搜索引擎，找到真正有帮助的地方。
 
-整个网站的使用体验也全面升级：代码块中的模板现在是可交互的。悬停在函数名上可以查看其描述，选中它可以跳转到[参考页面](/template-functions/)，悬停在参数上可以快速提醒你它的作用。示例的渲染方式是输入在上、实际输出紧随其下，因此你再也不用猜测模板会产生什么结果。
+整个网站的使用体验也全面升级：代码块中的模板现在是可交互的。悬停在函数名上可以查看其描述，选中它可以跳转到[参考页面](/home-assistant/template-functions/)，悬停在参数上可以快速提醒你它的作用。示例的渲染方式是输入在上、实际输出紧随其下，因此你再也不用猜测模板会产生什么结果。
 
-<img src='/images/blog/2026-05/templating-docs-tooltip.png' alt='Screenshot of the new templating documentation showing an interactive function tooltip and an input/output example block.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/templating-docs-tooltip.png' alt='Screenshot of the new templating documentation showing an interactive function tooltip and an input/output example block.' class='no-shadow' />
 
 跳过它、浏览它，或者精通它。无论如何，我们都会支持你。而这仅仅是个开始：我们扩充了文档团队，并正在大力投入，让_所有_文档都更加平易近人。因此，请期待在未来的发布中看到更多重写、更多教程，以及更多友好而详尽的指南。💪
 
 ### 带自动补全的更智能代码编辑器
 
-重写工作并没有止步于文档。在构建文档的过程中，我们痛苦地意识到，即使有出色的文档，编写模板仍然意味着在标签页之间来回切换。因此，Home Assistant 中随处可见的代码编辑器——也就是你用来编写模板或微调自动化的那些编辑器——在本次发布中也得到了重大升级。它们现在为 YAML 和 [Jinja2 模板](/docs/templating/)提供丰富的、具备上下文感知能力的**自动补全**。✨
+重写工作并没有止步于文档。在构建文档的过程中，我们痛苦地意识到，即使有出色的文档，编写模板仍然意味着在标签页之间来回切换。因此，Home Assistant 中随处可见的代码编辑器——也就是你用来编写模板或微调自动化的那些编辑器——在本次发布中也得到了重大升级。它们现在为 YAML 和 [Jinja2 模板](/home-assistant/docs/templating/)提供丰富的、具备上下文感知能力的**自动补全**。✨
 
-<img src='/images/blog/2026-05/template-autocomplete-functions.png' alt='Screenshot of the template editor showing autocomplete for template functions.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/template-autocomplete-functions.png' alt='Screenshot of the template editor showing autocomplete for template functions.' class='no-shadow' />
 
-在 `{{ ... }}` 或 `{% ... %}` 块中开始输入时，编辑器现在会提示 Home Assistant 的模板函数、过滤器、测试和全局变量。每个建议都带有简短的签名、描述以及参数的制表位，让你可以流畅地编写模板，而无需在另一个标签页中打开[模板文档](/docs/templating/)。
+在 `{{ ... }}` 或 `{% ... %}` 块中开始输入时，编辑器现在会提示 Home Assistant 的模板函数、过滤器、测试和全局变量。每个建议都带有简短的签名、描述以及参数的制表位，让你可以流畅地编写模板，而无需在另一个标签页中打开[模板文档](/home-assistant/docs/templating/)。
 
 在这些函数的字符串参数中，体验更上一层楼。编辑器知道函数期望的 ID _类型_，并提供匹配的建议：
 
-- **实体 ID**：适用于 [`states()`](/template-functions/states/)、[`is_state()`](/template-functions/is_state/) 和 [`state_attr()`](/template-functions/state_attr/) 等函数，包括 `states["..."]` 简写形式。
-- **设备 ID**：适用于 [`device_entities()`](/template-functions/device_entities/)、[`device_name()`](/template-functions/device_name/) 和 [`device_attr()`](/template-functions/device_attr/)，显示设备的友好名称，插入值为原始 ID。
-- **区域 ID**：适用于 [`area_entities()`](/template-functions/area_entities/)、[`area_devices()`](/template-functions/area_devices/) 和 [`area_name()`](/template-functions/area_name/)。
-- **楼层 ID**：适用于 [`floor_areas()`](/template-functions/floor_areas/)、[`floor_entities()`](/template-functions/floor_entities/) 和 [`floor_name()`](/template-functions/floor_name/)。
-- **标签 ID**：适用于 [`label_areas()`](/template-functions/label_areas/)、[`label_devices()`](/template-functions/label_devices/) 和 [`label_entities()`](/template-functions/label_entities/)。
+- **实体 ID**：适用于 [`states()`](/home-assistant/template-functions/states/)、[`is_state()`](/home-assistant/template-functions/is_state/) 和 [`state_attr()`](/home-assistant/template-functions/state_attr/) 等函数，包括 `states["..."]` 简写形式。
+- **设备 ID**：适用于 [`device_entities()`](/home-assistant/template-functions/device_entities/)、[`device_name()`](/home-assistant/template-functions/device_name/) 和 [`device_attr()`](/home-assistant/template-functions/device_attr/)，显示设备的友好名称，插入值为原始 ID。
+- **区域 ID**：适用于 [`area_entities()`](/home-assistant/template-functions/area_entities/)、[`area_devices()`](/home-assistant/template-functions/area_devices/) 和 [`area_name()`](/home-assistant/template-functions/area_name/)。
+- **楼层 ID**：适用于 [`floor_areas()`](/home-assistant/template-functions/floor_areas/)、[`floor_entities()`](/home-assistant/template-functions/floor_entities/) 和 [`floor_name()`](/home-assistant/template-functions/floor_name/)。
+- **标签 ID**：适用于 [`label_areas()`](/home-assistant/template-functions/label_areas/)、[`label_devices()`](/home-assistant/template-functions/label_devices/) 和 [`label_entities()`](/home-assistant/template-functions/label_entities/)。
 
-<img src='/images/blog/2026-05/template-autocomplete-areas.png' alt='Screenshot of the template editor showing autocomplete for area IDs.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/template-autocomplete-areas.png' alt='Screenshot of the template editor showing autocomplete for area IDs.' class='no-shadow' />
 
 再也不用从开发者工具中复制粘贴实体 ID，也不会再有拼写错误悄悄混入你的模板。更少的摩擦，更少的错误。🎯
 
 而且不仅仅是自动补全。悬停在模板中的任何内容上，编辑器都能提供有用的信息。函数、过滤器和测试会显示一个小提示框，包含它们的签名、作用以及指向完整文档页面的直接链接。实体 ID 和属性会在你输入的地方直接显示其当前值，让你立即看到模板读取的是否是你_以为_的内容。🔍
 
-<img src='/images/blog/2026-05/template-editor-tooltip.png' alt='Screenshot of the template editor showing a hover tooltip on a template function.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-05/template-editor-tooltip.png' alt='Screenshot of the template editor showing a hover tooltip on a template function.' class='no-shadow' />
 
 ## 需要帮助？加入社区
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解还可以去哪些地方寻求指导。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解还可以去哪些地方寻求指导。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及其他支持开放家居（Open Home）项目的最新消息直接送到你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，将有关功能、社区动态以及其他支持开放家居（Open Home）项目的最新消息直接送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -686,7 +686,7 @@ Ring 门铃事件实体现在会发出标准化的 `ring` 事件类型，而不�
 
 {% details "Supervisor" %}
 
-此前，[Supervisor 集成注册的所有动作](/integrations/hassio/#actions)（例如 `hassio.addon_start`、`hassio.backup_partial` 和 `hassio.host_reboot`）在失败时只会记录一条错误日志，无论动作是否成功，你的脚本或自动化都会继续运行。
+此前，[Supervisor 集成注册的所有动作](/home-assistant/integrations/hassio/#actions)（例如 `hassio.addon_start`、`hassio.backup_partial` 和 `hassio.host_reboot`）在失败时只会记录一条错误日志，无论动作是否成功，你的脚本或自动化都会继续运行。
 
 这些动作现在会在失败时正确抛出异常，这意味着除非将 `continue_on_error` 设置为 `true`，否则你的自动化或脚本将会停止。如果你依赖之前的行为，请在这些动作步骤中添加 `continue_on_error: true`。
 
@@ -1082,4 +1082,4 @@ Webhook 上的 `local_only` 选项现在必须是真正的布尔值（`true` 或
 
 ## 所有变更
 
-当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.5 完整更新日志](/changelogs/core-2026.5)。
+当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.5 完整更新日志](/home-assistant/changelogs/core-2026.5)。

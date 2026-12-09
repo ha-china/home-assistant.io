@@ -22,4 +22,4 @@ categories:
 [discovery]
 ```
 
-我们在"添加新平台"页面中新增了一个[发现部分](/developers/add_new_platform/#discovery)，介绍了如何让你的平台可被发现。
+我们在"添加新平台"页面中新增了一个[发现部分](/home-assistant/developers/add_new_platform/#discovery)，介绍了如何让你的平台可被发现。

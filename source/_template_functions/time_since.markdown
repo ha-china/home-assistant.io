@@ -20,7 +20,7 @@ related_functions:
 
 `time_since` 模板函数返回一个人类可读的字符串，描述自给定的 {% term datetime %}（日期时间）以来经过了多少时间。给它一个过去的日期时间，它会返回类似"2 hours"或"3 days 5 hours"的结果，而不是原始的秒数。
 
-当你想以自然、易读的格式显示经过的时间时，这非常有用。例如，在仪表盘上显示"最后在线于 45 分钟前"、显示一扇门已经开了多久，或者报告传感器上次更新是多久以前。该函数仅适用于过去的日期时间。对于未来的日期时间，请改用 [`time_until`](/template-functions/time_until/)。你可以使用可选的 precision 参数来控制详细程度，该参数决定包含多少个时间组成部分（年、月、日、小时、分钟、秒）。
+当你想以自然、易读的格式显示经过的时间时，这非常有用。例如，在仪表盘上显示"最后在线于 45 分钟前"、显示一扇门已经开了多久，或者报告传感器上次更新是多久以前。该函数仅适用于过去的日期时间。对于未来的日期时间，请改用 [`time_until`](/home-assistant/template-functions/time_until/)。你可以使用可选的 precision 参数来控制详细程度，该参数决定包含多少个时间组成部分（年、月、日、小时、分钟、秒）。
 
 {% include template_functions/usage.md %}
 
@@ -80,12 +80,12 @@ output: "2 hours 15 minutes 10 seconds"
 
 ## 需要了解的事项
 
-- 仅适用于过去的日期时间。未来的日期时间会原样返回，不会报错。对于未来的日期时间，请改用 [`time_until`](/template-functions/time_until/)。
+- 仅适用于过去的日期时间。未来的日期时间会原样返回，不会报错。对于未来的日期时间，请改用 [`time_until`](/home-assistant/template-functions/time_until/)。
 - 显示的最后一个单位会四舍五入到最接近的整数，其他单位则被截断。例如，2 小时 45 分钟在 precision 为 1 时会得到 `"3 hours"`。
 - 由于这种舍入方式，结果不会进位到下一个单位。例如，59 分 40 秒会得到 `"60 minutes"`，而不是 `"1 hour"`。
 - 为零的单位会被跳过，且不计入 precision。例如，2 小时 15 秒在 precision 为 2 时会得到 `"2 hours 15 seconds"`。
 - 短于半秒的时长会返回 `"0 seconds"`。
-- 如果输入不是日期时间，则原样返回。这包括 `none`，即 [`as_datetime`](/template-functions/as_datetime/) 对 `unknown` 等状态返回的值。
+- 如果输入不是日期时间，则原样返回。这包括 `none`，即 [`as_datetime`](/home-assistant/template-functions/as_datetime/) 对 `unknown` 等状态返回的值。
 - 接受没有时区的日期时间，它们会被视为你的本地时间。
 
 {% include template_functions/try_it.md %}

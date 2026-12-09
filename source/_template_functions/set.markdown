@@ -18,7 +18,7 @@ related_functions:
 
 `set` 模板函数将一个集合（collection，例如列表）转换为集合（set）。集合（set）是一种无序的、由唯一值组成的集合（collection），因此输入中的任何重复项都会被自动移除。这为您提供了一种快速去重列表的方法。
 
-当您只需要处理唯一值时，这非常有用。例如，如果您从多个来源收集实体（entity）状态，而其中一些出现了多次，转换为集合即可去除重复项。您还可以用它来统计不同值的数量，或者为集合运算（例如 [`intersect`](/template-functions/intersect/)、[`union`](/template-functions/union/) 和 [`difference`](/template-functions/difference/)）准备数据。请注意，集合是无序的，因此其中的项可能与原始列表的顺序不同。
+当您只需要处理唯一值时，这非常有用。例如，如果您从多个来源收集实体（entity）状态，而其中一些出现了多次，转换为集合即可去除重复项。您还可以用它来统计不同值的数量，或者为集合运算（例如 [`intersect`](/home-assistant/template-functions/intersect/)、[`union`](/home-assistant/template-functions/union/) 和 [`difference`](/home-assistant/template-functions/difference/)）准备数据。请注意，集合是无序的，因此其中的项可能与原始列表的顺序不同。
 
 {% include template_functions/usage.md %}
 
@@ -50,7 +50,7 @@ value:
 
 ## 良好实践
 
-- 集合是无序的，因此当您需要稳定的顺序时，请添加 [`| list | sort`](/template-functions/sort/)。如果要在去除重复项的同时保持原始顺序，请改用 [`unique`](/template-functions/unique/) 过滤器。
+- 集合是无序的，因此当您需要稳定的顺序时，请添加 [`| list | sort`](/home-assistant/template-functions/sort/)。如果要在去除重复项的同时保持原始顺序，请改用 [`unique`](/home-assistant/template-functions/unique/) 过滤器。
 - 所有项都必须是可哈希的。输入中包含列表或字典会引发错误。
 - 统计不同值数量的一个快捷方法是 `set(values) | count`。`set` 是一个函数而不是过滤器，因此 `values | set` 无法工作。
 

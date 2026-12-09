@@ -18,7 +18,7 @@ related:
 获取配置传感器所需的详细信息有点棘手，因为 Netdata 对所需的 `element:` 值使用了不同的名称。要获取 `data_group:` 的值，请使用 Netdata 的网页界面。`1.` 标记的是 `data_group:` 的名称。`2.` 是要在 Home Assistant 中显示的元素名称。显示的名称可能与指标可用的名称不同。
 
 <p class='img'>
-  <img src='/images/integrations/netdata/details.png' />
+  <img src='/home-assistant/images/integrations/netdata/details.png' />
 </p>
 
 要检查 `element:` 名称是否与 Netdata 前端中的名称匹配，请使用 `curl` 并带上您的 Netdata 实例的 IP 地址、端口以及 `data_group`：

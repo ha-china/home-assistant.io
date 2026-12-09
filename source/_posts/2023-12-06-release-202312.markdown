@@ -12,13 +12,13 @@ categories:
   - Core
 og_image: /images/blog/2023-12/social.png
 ---
-<a href='/integrations/#version/2023.12'><img src='/images/blog/2023-12/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.12'><img src='/home-assistant/images/blog/2023-12/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2023.12！🎄
 
 2023 年的最后一个版本来了，我们要轰轰烈烈地收官！🎉
 
-2023 年是["语音之年"](/blog/2022/12/20/year-of-voice/)，请持续关注，我们将于
+2023 年是["语音之年"](/home-assistant/blog/2022/12/20/year-of-voice/)，请持续关注，我们将于
 2023 年 12 月 13 日 12:00 PST / 21:00 CET 在 YouTube 频道举办[最后的第五章直播](https://www.youtube.com/watch?v=djEkgoS5dDQ)！但这并不是语音之旅的终点……记得准时收看！
 
 这个版本带来了一些不错的易用性改进，让人感觉圣诞节已经提前到来了！恒温器卡片经过重新设计，以匹配新推出的精美实体对话框，不断进步的磁贴卡片也迎来了新功能，还支持重新导入蓝图，以及更多内容！
@@ -63,51 +63,51 @@ Home Assistant Core 2023.12！🎄
 
 {% note %}
 此功能已在 Home Assistant 2023.12.3 中被禁用。  
-[点击此处了解更多](/blog/2023/12/14/disabling-new-login-page-functionality/)。
+[点击此处了解更多](/home-assistant/blog/2023/12/14/disabling-new-login-page-functionality/)。
 {% endnote %}
 
 
-Home Assistant 的登录页面经过重新设计，更加现代化，并与[最近重新设计的 Home Assistant 引导流程](/blog/2023/09/06/release-20239/#onboarding)相匹配。
+Home Assistant 的登录页面经过重新设计，更加现代化，并与[最近重新设计的 Home Assistant 引导流程](/home-assistant/blog/2023/09/06/release-20239/#onboarding)相匹配。
 
 当 Home Assistant 检测到你正在通过本地家庭网络访问它时，意味着你处于可信的家庭环境中；你将看到这个精美的全新登录页面，它类似于 Windows、macOS、Netflix 等大多数平台的处理方式：显示你的用户配置文件。
 
-<img class="no-shadow" src='/images/blog/2023-12/new-login-screen.png' alt='Screenshot of the new Home Assistant login screen that allows you to click on your profile picture to log in.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-12/new-login-screen.png' alt='Screenshot of the new Home Assistant login screen that allows you to click on your profile picture to log in.'>
 
-它还更加智能！它可以与[可信网络](/docs/authentication/providers/#trusted-networks)无缝配合，当你在家时，我们会自动记住你的登录状态。所以，再也不用担心忘记勾选"保持登录"复选框了。👊
+它还更加智能！它可以与[可信网络](/home-assistant/docs/authentication/providers/#trusted-networks)无缝配合，当你在家时，我们会自动记住你的登录状态。所以，再也不用担心忘记勾选"保持登录"复选框了。👊
 
 当然，当从家庭网络之外登录时，我们无法这样做，因为那会泄露关于你的系统以及系统中有哪些人的隐私敏感信息。所以，当你在家庭网络之外时，登录页面会像以前一样要求输入用户名和密码。
 
-<img class="no-shadow" src='/images/blog/2023-12/new-login-external-network.png' alt='Screenshot showing the new login screen, when accessing from the external network. It will still prompt for a username & password, protecting your privacy.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-12/new-login-external-network.png' alt='Screenshot showing the new login screen, when accessing from the external network. It will still prompt for a username & password, protecting your privacy.'>
 
 哦！现在你还可以直接从登录页面更改语言！🌍
 
 ## 恒温器卡片的新设计
 
-[Home Assistant 2023.9 引入](/blog/2023/09/06/release-20239/#new-climate-humidifier-and-water-heater-entity-dialogs)
+[Home Assistant 2023.9 引入](/home-assistant/blog/2023/09/06/release-20239/#new-climate-humidifier-and-water-heater-entity-dialogs)
 了用于恒温器实体的精美新实体对话框。因此，许多人一直希望恒温器卡片也能有类似的设计。好了，它来了！
 
-<img class="no-shadow" src='/images/blog/2023-12/thermostat-card.png' alt='Screenshot showing two thermostat cards that showcase their stunning new looks.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-12/thermostat-card.png' alt='Screenshot showing two thermostat cards that showcase their stunning new looks.'>
 
 使用这个新卡片你无需做任何事情。一旦你升级到这个版本，恒温器卡片将自动使用这个精美的全新设计。
 
 我们更进一步，增加了对功能（features）的支持。功能是可以添加到卡片上的额外功能，此前仅适用于磁贴卡片。这个版本为恒温器卡片也增加了功能支持！
 
-<img class="no-shadow" src='/images/blog/2023-12/thermostat-card-features.png' alt='Screenshot that shows the new features available when configuring a thermostat card.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-12/thermostat-card-features.png' alt='Screenshot that shows the new features available when configuring a thermostat card.'>
 
 对于恒温器卡片，它允许你添加 HVAC 模式按钮和预设。默认情况下，这些功能是隐藏的，使其呈现最简洁的外观。
 
 哦！同样的设计也应用到了（除）加湿器卡片上，当然，包括其相应的磁贴功能 😎。
 
-<img class="no-shadow" src='/images/blog/2023-12/humidifier-card.png' alt='Screenshot showing the same styling has been applied to the humidifier card.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-12/humidifier-card.png' alt='Screenshot showing the same styling has been applied to the humidifier card.'>
 
 ## 磁贴卡片的数字输入功能
 
-[磁贴卡片](/dashboards/tile/)非常强大，[@JosephAbbey]
+[磁贴卡片](/home-assistant/dashboards/tile/)非常强大，[@JosephAbbey]
 在这个版本中甚至通过添加新的"数字输入"功能对其进行了扩展。
 
 数字输入功能适用于所有数字实体和数字辅助元素。它允许你直接从磁贴卡片控制数字实体，并可以选择将其用作滑块或带有上/下按钮的输入框。
 
-<img class="no-shadow" src='/images/blog/2023-12/tile-card-numberic-input-feature.png' alt='Screenshot showing two tile cards, one showing the button variant, the other displaying a slider.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-12/tile-card-numberic-input-feature.png' alt='Screenshot showing two tile cards, one showing the button variant, the other displaying a slider.'>
 
 [@JosephAbbey]: https://github.com/JosephAbbey
 
@@ -115,7 +115,7 @@ Home Assistant 的登录页面经过重新设计，更加现代化，并与[最�
 
 默认仪表盘现在有了可以让你更改其行为的选项。你现在可以配置默认仪表盘以隐藏某些区域、隐藏不属于任何区域的实体，以及隐藏能源摘要卡片的选项。
 
-<img class="no-shadow" src='/images/blog/2023-12/dashboard-options.png' alt='Screenshot that shows the new options available for the generated default dashboard.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-12/dashboard-options.png' alt='Screenshot that shows the new options available for the generated default dashboard.'>
 
 在选择**区域**时，你可以选择隐藏区域，还可以通过拖动来更改区域的显示顺序。
 
@@ -123,7 +123,7 @@ Home Assistant 的登录页面经过重新设计，更加现代化，并与[最�
 
 在添加新仪表盘时，我们添加了一个类似于创建新自动化或脚本时显示的对话框。它让你可以选择从空的手动仪表盘开始，或创建一个新的默认仪表盘。
 
-<img class="no-shadow" src='/images/blog/2023-12/create-new-dashboard-dialog.png' alt='Screenshot that shows the new dialog you get presented when creating a new dashboard.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-12/create-new-dashboard-dialog.png' alt='Screenshot that shows the new dialog you get presented when creating a new dashboard.'>
 
 ## 历史仪表盘显示长期统计信息
 
@@ -133,19 +133,19 @@ Home Assistant 的登录页面经过重新设计，更加现代化，并与[最�
 
 [@karwosts] 为此想出了一个解决方案，历史仪表盘现在将状态历史与记录的长期统计信息相结合，以提供对过去的洞察。
 
-<img class="no-shadow" src='/images/blog/2023-12/long-term-history-dashboard.png' alt='Screenshot showing a history graph over a longer period of time.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-12/long-term-history-dashboard.png' alt='Screenshot showing a history graph over a longer period of time.'>
 
 图表线右侧较深的部分由状态历史提供（和以前一样），而长期统计信息提供图表线左侧较浅的部分（因此是按小时降采样的数据）。
 
-如果你在系统上手动修改了[清除前保留天数](/integrations/recorder#configuration-variables)的 recorder 设置，请考虑移除该自定义设置。有了长期统计信息和新功能，你很可能不再需要它了，这将使数据库更小，从而使备份更快、更小。
+如果你在系统上手动修改了[清除前保留天数](/home-assistant/integrations/recorder#configuration-variables)的 recorder 设置，请考虑移除该自定义设置。有了长期统计信息和新功能，你很可能不再需要它了，这将使数据库更小，从而使备份更快、更小。
 
 [@karwosts]: https://github.com/karwosts
 
 ## 更多待办事项功能！
 
-待办事项列表支持的第一个迭代是在[上一个版本](/blog/2023/11/01/release-202311/#there-is-a-lot-to-do)中添加的，这个版本中该功能继续得到改进。
+待办事项列表支持的第一个迭代是在[上一个版本](/home-assistant/blog/2023/11/01/release-202311/#there-is-a-lot-to-do)中添加的，这个版本中该功能继续得到改进。
 
-首先，有两个新服务可用。一个是呼声很高的[列出待办列表中所有项目](/integrations/todo/#service-todoget_items)的服务，另一个是实用的[从待办列表中移除所有已完成项目](/integrations/todo/#service-todoclear_items)的服务。
+首先，有两个新服务可用。一个是呼声很高的[列出待办列表中所有项目](/home-assistant/integrations/todo/#service-todoget_items)的服务，另一个是实用的[从待办列表中移除所有已完成项目](/home-assistant/integrations/todo/#service-todoclear_items)的服务。
 
 很高兴看到各个集成为待办事项列表功能添加支持。例如，[CalDAV] 集成现在支持向你的 CalDAV 服务器添加待办事项，而通过 [Picnic] 和 [OurGroceries]，你现在可以管理你的购物清单。在 Picnic 的情况下，它甚至会查找你添加到购物清单中的商品是否在其商店有售，并将该商品加入你的购物车。
 
@@ -161,7 +161,7 @@ Home Assistant 的登录页面经过重新设计，更加现代化，并与[最�
 
 如果你使用蓝图，例如[由我们出色的社区创建的蓝图](https://community.home-assistant.io/c/blueprints/38)，你可能已经注意到，当你导入一个蓝图后，即使作者更新了它，它也不会更新。你唯一的选择是手动调整蓝图的 YAML，使其与作者发布的最新版本相匹配。为了让这最后一步更容易，我们添加了这个重新导入功能。
 
-<img class="no-shadow" src='/images/blog/2023-12/re-import-blueprint.png' alt='Screenshot showing that the overflow menu of a blueprint now provides the option to re-import an blueprint.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-12/re-import-blueprint.png' alt='Screenshot showing that the overflow menu of a blueprint now provides the option to re-import an blueprint.'>
 
 这个实用的功能将使你的蓝图更容易与蓝图作者发布的最新版本保持同步。
 
@@ -544,11 +544,11 @@ Home Assistant 的登录页面经过重新设计，更加现代化，并与[最�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他新闻。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他新闻。
 
 ## 向后不兼容的变更
 
@@ -560,7 +560,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 这个较新服务的输出略有变化，它现在返回的是实体 ID 到事件列表的映射，而不是事件列表。
 
-（[@eifinger] - [#102481]）（[文档](/integrations/calendar)）
+（[@eifinger] - [#102481]）（[文档](/home-assistant/integrations/calendar)）
 
 [@eifinger]: https://github.com/eifinger
 [#102481]: https://github.com/home-assistant/core/pull/102481
@@ -571,7 +571,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 之前已弃用的 `counter.configure` 服务已被移除。
 
-（[@gjohansson-ST] - [#103204]）（[文档](/integrations/counter)）
+（[@gjohansson-ST] - [#103204]）（[文档](/home-assistant/integrations/counter)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#103204]: https://github.com/home-assistant/core/pull/103204
@@ -582,9 +582,9 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 当电报之间的值没有变化时，DSMR 实体将不再在每次收到 DSMR 电报时自动更新。
 
-如果您依赖此行为，例如用于绘图，请参考[统计集成](/integrations/statistics/)。
+如果您依赖此行为，例如用于绘图，请参考[统计集成](/home-assistant/integrations/statistics/)。
 
-（[@gigatexel] - [#104037]）（[文档](/integrations/dsmr)）
+（[@gigatexel] - [#104037]）（[文档](/home-assistant/integrations/dsmr)）
 
 [@gigatexel]: https://github.com/gigatexel
 [#104037]: https://github.com/home-assistant/core/pull/104037
@@ -593,7 +593,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 对于使用 5B 版本的用户：之前的燃气传感器（Gas consumption）将更改为 Gas consumption mbusX。此外，还将支持多个燃气传感器。
 
-（[@dupondje] - [#84097]）（[文档](/integrations/dsmr)）
+（[@dupondje] - [#84097]）（[文档](/home-assistant/integrations/dsmr)）
 
 [@dupondje]: https://github.com/dupondje
 [#84097]: https://github.com/home-assistant/core/pull/84097
@@ -604,7 +604,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 之前已弃用的检测灵敏度服务已被移除。
 
-（[@gjohansson-ST] - [#103392]）（[文档](/integrations/ezviz)）
+（[@gjohansson-ST] - [#103392]）（[文档](/home-assistant/integrations/ezviz)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#103392]: https://github.com/home-assistant/core/pull/103392
@@ -617,7 +617,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 如果您的自动化依赖于此状态，您应该检查您的自动化或脚本是否仍按预期运行。
 
-（[@GeoffAtHome] - [#102110]）（[文档](/integrations/geniushub)）
+（[@GeoffAtHome] - [#102110]）（[文档](/home-assistant/integrations/geniushub)）
 
 [@GeoffAtHome]: https://github.com/GeoffAtHome
 [#102110]: https://github.com/home-assistant/core/pull/102110
@@ -630,7 +630,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 此外，使用 `/api/services/<domain>/<service>` 端点进行 REST POST 调用服务时，将不再在 10 秒后超时。
 
-（[@Shulyaka] - [#102657]）（[@MartinHjelmare] - [#104709]）（[文档](/integrations/api)）
+（[@Shulyaka] - [#102657]）（[@MartinHjelmare] - [#104709]）（[文档](/home-assistant/integrations/api)）
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [@Shulyaka]: https://github.com/Shulyaka
@@ -647,7 +647,7 @@ HomeWizard HWE-SKE（墙壁插座）、SDM230 和 SDM630 为电能输入和输�
 
 如果您在能源仪表盘中使用了该传感器，则需要配置能源仪表盘改用总量输入/输出传感器。
 
-（[@frenck] - [#104493]）（[文档](/integrations/homewizard)）
+（[@frenck] - [#104493]）（[文档](/home-assistant/integrations/homewizard)）
 
 [@frenck]: https://github.com/frenck
 [#104493]: https://github.com/home-assistant/core/pull/104493
@@ -660,7 +660,7 @@ S 系列的实体 priority-3102、hot-water-demand-mode-40057 和 oper-mode-4023
 
 如果您启用了旧的数字实体，可以将其删除，因为集成将不再提供它们。
 
-（[@elupus] - [#103788]）（[文档](/integrations/nibe_heatpump)）
+（[@elupus] - [#103788]）（[文档](/home-assistant/integrations/nibe_heatpump)）
 
 [@elupus]: https://github.com/elupus
 [#103788]: https://github.com/home-assistant/core/pull/103788
@@ -675,7 +675,7 @@ S 系列的实体 priority-3102、hot-water-demand-mode-40057 和 oper-mode-4023
 
 您可以更改显示精度，或使用模板传感器来自定义数值的舍入。
 
-（[@MartinHjelmare] - [#103972]）（[文档](/integrations/openexchangerates)）
+（[@MartinHjelmare] - [#103972]）（[文档](/home-assistant/integrations/openexchangerates)）
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#103972]: https://github.com/home-assistant/core/pull/103972
@@ -684,9 +684,9 @@ S 系列的实体 priority-3102、hot-water-demand-mode-40057 和 oper-mode-4023
 
 {% details "Ping" %}
 
-设置自定义轮询间隔的选项已被移除。如果您正在使用自定义间隔且确实需要它，可以在自动化中使用 `homeassistant.update_entity` 以自定义的节奏进行轮询。有关更多信息，请参阅我们关于[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)的文档。
+设置自定义轮询间隔的选项已被移除。如果您正在使用自定义间隔且确实需要它，可以在自动化中使用 `homeassistant.update_entity` 以自定义的节奏进行轮询。有关更多信息，请参阅我们关于[定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)的文档。
 
-（[@jpbede] - [#103743]）（[文档](/integrations/ping)）
+（[@jpbede] - [#103743]）（[文档](/home-assistant/integrations/ping)）
 
 [@jpbede]: https://github.com/jpbede
 [#103743]: https://github.com/home-assistant/core/pull/103743
@@ -699,7 +699,7 @@ S 系列的实体 priority-3102、hot-water-demand-mode-40057 和 oper-mode-4023
 
 如果您在场景中使用了这些属性，则需要根据此变更进行调整。
 
-（[@emontnemery] - [#104254]）（[文档](/integrations/scene)）
+（[@emontnemery] - [#104254]）（[文档](/home-assistant/integrations/scene)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#104254]: https://github.com/home-assistant/core/pull/104254
@@ -710,9 +710,9 @@ S 系列的实体 priority-3102、hot-water-demand-mode-40057 和 oper-mode-4023
 
 当 `html` 字段未设置时，SMTP 集成将把图片作为纯文本电子邮件的附件发送，而不是作为 HTML 内联显示。
 
-之前的行为是，即使 `html` 字段未设置，也会将所有图片作为 HTML 内联发送。要继续以内联方式发送图片，请设置可选的 `html` 字段，并按照[文档](/integrations/smtp/#usage)中的说明在 HTML 块中将图片包含为 `<img src="cid:image_name.ext">`。
+之前的行为是，即使 `html` 字段未设置，也会将所有图片作为 HTML 内联发送。要继续以内联方式发送图片，请设置可选的 `html` 字段，并按照[文档](/home-assistant/integrations/smtp/#usage)中的说明在 HTML 块中将图片包含为 `<img src="cid:image_name.ext">`。
 
-（[@aptalca] - [#93562]）（[文档](/integrations/smtp)）
+（[@aptalca] - [#93562]）（[文档](/home-assistant/integrations/smtp)）
 
 [@aptalca]: https://github.com/aptalca
 [#93562]: https://github.com/home-assistant/core/pull/93562
@@ -726,7 +726,7 @@ Trafikverket Weather 已更改其端点，不再以纯文本形式提供风向�
 - 风向文本
 - 降水名称
 
-（[@gjohansson-ST] - [#104165]）（[文档](/integrations/trafikverket_weatherstation)）
+（[@gjohansson-ST] - [#104165]）（[文档](/home-assistant/integrations/trafikverket_weatherstation)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#104165]: https://github.com/home-assistant/core/pull/104165
@@ -740,7 +740,7 @@ Trafikverket Weather 已更改其端点，不再以纯文本形式提供风向�
 
 这个较新服务的输出略有变化，它现在返回的是实体 ID 到预报列表的映射，而不是预报列表。
 
-（[@eifinger] - [#102534]）（[文档](/integrations/weather)）
+（[@eifinger] - [#102534]）（[文档](/home-assistant/integrations/weather)）
 
 [@eifinger]: https://github.com/eifinger
 [#102534]: https://github.com/home-assistant/core/pull/102534
@@ -759,9 +759,9 @@ Trafikverket Weather 已更改其端点，不再以纯文本形式提供风向�
 ## 告别以下内容
 以下集成自本版本起也不再可用：
 
-- **MyQ** 已被移除。详情请阅读我们的[博客文章](/blog/2023/11/06/removal-of-myq-integration/)。
+- **MyQ** 已被移除。详情请阅读我们的[博客文章](/home-assistant/blog/2023/11/06/removal-of-myq-integration/)。
 - **eQ-3 Bluetooth Smart Thermostats** 已被移除。该集成长期以来一直处于无法正常工作的状态。
 
 ## 所有变更
 
-当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.12 完整更新日志](/changelogs/core-2023.12)
+当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.12 完整更新日志](/home-assistant/changelogs/core-2023.12)

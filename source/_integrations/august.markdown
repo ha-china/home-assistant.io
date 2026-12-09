@@ -6,7 +6,7 @@ ha_domain: august
 
 **August** {% term integration %}（集成）允许您将 [August](https://august.com/) 和部分 Yale Access 设备集成到 Home Assistant 中。
 
-对于使用 [Yale Home](https://yalehome.com/global) 应用的设备，应改用 [Yale](/integrations/yale) 集成。
+对于使用 [Yale Home](https://yalehome.com/global) 应用的设备，应改用 [Yale](/home-assistant/integrations/yale) 集成。
 
 {% include integrations/config_flow.md %}
 
@@ -99,20 +99,20 @@ August Wi-Fi Smart Lock (Gen 4) 使用与其他锁不同的电池技术（锂离
 
 ## 与 Yale Access 蓝牙集成
 
-[Yale Access Bluetooth](/integrations/yalexs_ble) 集成可通过蓝牙对许多 Yale Access 锁以及部分使用相同系统的 August 锁进行本地控制。
+[Yale Access Bluetooth](/home-assistant/integrations/yalexs_ble) 集成可通过蓝牙对许多 Yale Access 锁以及部分使用相同系统的 August 锁进行本地控制。
 
 对于支持 Yale Access 系统的锁，August 集成可以保持您的离线访问密钥为最新，以确保您可以通过蓝牙操作您的锁。要使离线密钥更新正常工作，必须满足以下要求：
 
 - August 集成必须支持该锁。
-- [Yale Access Bluetooth 集成](/integrations/yalexs_ble)必须支持该锁。
+- [Yale Access Bluetooth 集成](/home-assistant/integrations/yalexs_ble)必须支持该锁。
 - 蓝牙集成必须处于活动状态且正常工作。
-- 该锁必须可被 [Yale Access Bluetooth 集成](/integrations/yalexs_ble)发现。
+- 该锁必须可被 [Yale Access Bluetooth 集成](/home-assistant/integrations/yalexs_ble)发现。
 - 使用 August 集成登录的账户必须拥有离线密钥。
 
 ### 离线密钥更新故障排除
 
 - 如果您不知道哪个账户拥有离线密钥，请使用每个不同的 Owner 账户配置 August 集成，直到找到持有密钥的那个账户。您可能需要创建一个新的所有者账户并授予该账户对您锁的访问权限，以强制密钥与云服务同步。
-- 确保锁在信号范围内且可被 [Yale Access Bluetooth 集成](/integrations/yalexs_ble)发现。
+- 确保锁在信号范围内且可被 [Yale Access Bluetooth 集成](/home-assistant/integrations/yalexs_ble)发现。
 
 ## 通过锁操作进行在场检测
 

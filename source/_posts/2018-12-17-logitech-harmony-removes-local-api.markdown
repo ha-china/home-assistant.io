@@ -12,7 +12,7 @@ categories: Public-Service-Announcement
 Logitech 还在开发修复这些漏洞的新版集线器固件。这很棒，也恢复了我们对 Logitech 的信任。感谢 Logitech 转变态度并与用户合作。
 
 <p class='img'>
-  <img src='/images/blog/2018-12-logitech-harmony-removes-local-api/firmware.png' alt='Screenshot of the developer-only firmware reinstating the local XMPP API. Also includes a disclaimer that it voids your warranty.'>
+  <img src='/home-assistant/images/blog/2018-12-logitech-harmony-removes-local-api/firmware.png' alt='Screenshot of the developer-only firmware reinstating the local XMPP API. Also includes a disclaimer that it voids your warranty.'>
   恢复本地 XMPP API 的仅限开发者使用的固件。安装后将使保修失效。
 </p>
 
@@ -23,7 +23,7 @@ Logitech 还在开发修复这些漏洞的新版集线器固件。这很棒，�
 我们将与 Logitech 核实此帖子是否为官方声明，如果是，我们将把 Home Assistant 的实现恢复为使用 XMPP API。在此之前，我们不期望自 0.84.3 以来我们一直在使用的 websocket API 在我们迁移回去之前消失或发生变化，因此如果您的 Harmony 设置目前正常工作，请不要做任何更改。（已核实，该账号关联 logitech.com 电子邮件地址）
 
 <p class='img'>
-  <a href='https://community.home-assistant.io/t/logitechs-stance-on-local-apis/85842/18?u=balloob'><img src='/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post-5.png' alt='Screenshot of someone from Harmony stating that they are going to keep the local XMPP API around.'></a>
+  <a href='https://community.home-assistant.io/t/logitechs-stance-on-local-apis/85842/18?u=balloob'><img src='/home-assistant/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post-5.png' alt='Screenshot of someone from Harmony stating that they are going to keep the local XMPP API around.'></a>
   Harmony 员工在 Home Assistant 论坛上的帖子。
 </p>
 
@@ -38,25 +38,25 @@ Logitech 在其最新软件更新（v4.15.206）中禁用了 Harmony Hub 的本�
 **更新 1（12 月 17 日）：** 我们的询问仍未得到回应，但 Twitter 用户 [@FlorianNoack](https://twitter.com/FlorianNoack/status/1074744105002037248?s=09) 在[他们论坛的一个帖子](https://community.logitech.com/s/question/0D55A00008D1oIoSAJ/firmware-update-blocked-api-access)中（点击几次"More answers"后可见）发现了 Logitech 的回复：
 
 <p class='img'>
-  <a href='https://community.logitech.com/s/question/0D55A00008D1oIoSAJ/firmware-update-blocked-api-access'><img src='/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post.png' alt='Screenshot of a forum post by a Logitech employee saying that the Harmony team is aware of the feedback and it will provide an update shortly.'></a>
+  <a href='https://community.logitech.com/s/question/0D55A00008D1oIoSAJ/firmware-update-blocked-api-access'><img src='/home-assistant/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post.png' alt='Screenshot of a forum post by a Logitech employee saying that the Harmony team is aware of the feedback and it will provide an update shortly.'></a>
   Harmony 团队成员的论坛帖子。
 </p>
 
 **更新 2（12 月 18 日）：** 同一位员工现在[在他们的论坛上创建了一个新帖子](https://community.logitech.com/s/question/0D55A00008D2zYDSAZ/harmony-hub-fw-415206)（我们推测是为了获得更多关注）。消息仍然是更多细节将很快公布。
 
 <p class='img'>
-  <a href='https://community.logitech.com/s/question/0D55A00008D2zYDSAZ/harmony-hub-fw-415206'><img src='/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post-2.png' alt='Screenshot of a forum post by a Logitech employee saying that a few customers are experiencing issues with certain configurations and that they follow up soon with more details.'></a>
+  <a href='https://community.logitech.com/s/question/0D55A00008D2zYDSAZ/harmony-hub-fw-415206'><img src='/home-assistant/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post-2.png' alt='Screenshot of a forum post by a Logitech employee saying that a few customers are experiencing issues with certain configurations and that they follow up soon with more details.'></a>
   Harmony 团队成员的帖子。
 </p>
 
-**更新 3（12 月 18 日）：** Twitter 用户 [@ChadBeattie](https://twitter.com/ChadBeattie/status/1074770135121125376) 发现似乎存在第二个未公开的本地 API，Logitech Harmony iOS 应用正在使用它。Home Assistant 开发者 [@ehendrix23] 正在研究更新 PyHarmony 库以使用它。如果您想参与开发，请加入[我们的聊天](/join-chat/)中的 #devs_backend。我们无法保证它一定能工作，但如果我们能让它工作，我们将发布热修复版本。
+**更新 3（12 月 18 日）：** Twitter 用户 [@ChadBeattie](https://twitter.com/ChadBeattie/status/1074770135121125376) 发现似乎存在第二个未公开的本地 API，Logitech Harmony iOS 应用正在使用它。Home Assistant 开发者 [@ehendrix23] 正在研究更新 PyHarmony 库以使用它。如果您想参与开发，请加入[我们的聊天](/home-assistant/join-chat/)中的 #devs_backend。我们无法保证它一定能工作，但如果我们能让它工作，我们将发布热修复版本。
 
 [@ehendrix23]: https://github.com/ehendrix23
 
 **更新 4（12 月 18 日）：** Logitech 尚未就基于 XMPP 的本地 API 的未来发表任何消息。Home Assistant 开发者 [@ehendrix23] 在 [@chadcb] 以及此帖子评论中其他出色人士的帮助下，成功弄清了 Logitech Harmony 的本地 websocket API 的工作原理，Logitech Harmony iOS 应用也使用该 API。目前已有一个开放的 [Home Assistant 拉取请求](https://github.com/home-assistant/home-assistant/pull/19440)，用于更新 Harmony 集成以使用它。此 PR 目前正在测试中，如果一切顺利，将于 19 日作为热修复发布。
 
 <p class='img'>
-  <a href='https://github.com/home-assistant/home-assistant/pull/19440'><img src='/images/blog/2018-12-logitech-harmony-removes-local-api/pull-request.png' alt='Screenshot of GitHub.com showing a pull request to Home Assistant to update their Logitech Harmony integration to use the local websocket API.'></a>
+  <a href='https://github.com/home-assistant/home-assistant/pull/19440'><img src='/home-assistant/images/blog/2018-12-logitech-harmony-removes-local-api/pull-request.png' alt='Screenshot of GitHub.com showing a pull request to Home Assistant to update their Logitech Harmony integration to use the local websocket API.'></a>
   [@ehendrix23] 提出的使用基于本地 websockets 的 API 的拉取请求。
 </p>
 
@@ -70,7 +70,7 @@ Logitech 在其最新软件更新（v4.15.206）中禁用了 Harmony Hub 的本�
 我们今天将发布一个热修复，将我们的集成迁移到他们的 iOS 应用所使用的另一个本地 API。预计它在未来的某个时候也会遭遇同样的命运。
 
 <p class='img'>
-  <a href='https://community.logitech.com/s/question/0D55A00008D4bZ4SAJ/harmony-hub-firmware-update-fixes-vulnerabilities'><img src='/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post-3.png' alt='Screenshot of a forum post by a Logitech employee saying that the local API was removed after a report from a third-party cyber security firm.'></a>
+  <a href='https://community.logitech.com/s/question/0D55A00008D4bZ4SAJ/harmony-hub-firmware-update-fixes-vulnerabilities'><img src='/home-assistant/images/blog/2018-12-logitech-harmony-removes-local-api/forum-post-3.png' alt='Screenshot of a forum post by a Logitech employee saying that the local API was removed after a report from a third-party cyber security firm.'></a>
   Harmony 团队成员的帖子。
 </p>
 

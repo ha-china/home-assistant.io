@@ -6,7 +6,7 @@ ha_domain: opentherm_gw
 
 **OpenTherm Gateway** {% term integration %} 集成用于从 Home Assistant 控制 [OpenTherm Gateway](https://otgw.tclcode.com/)。
 
-此集成会为每个已配置的网关向 Home Assistant 添加三个设备。该集成的主要控制是一个单独的 `climate` 实体，可以在添加的 `OpenTherm Thermostat` 设备上找到。所有添加的设备都有一组 `sensor` 和 `binary_sensor` 实体，默认情况下处于禁用状态。要启用它们，请按照[启用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)中的步骤操作。
+此集成会为每个已配置的网关向 Home Assistant 添加三个设备。该集成的主要控制是一个单独的 `climate` 实体，可以在添加的 `OpenTherm Thermostat` 设备上找到。所有添加的设备都有一组 `sensor` 和 `binary_sensor` 实体，默认情况下处于禁用状态。要启用它们，请按照[启用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)中的步骤操作。
 
 {% note %}
 OpenTherm 协议基于轮询。恒温器会以特定间隔向锅炉发送请求。因此，更改在 Home Assistant 和恒温器之间传播可能需要一些时间。

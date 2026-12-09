@@ -32,7 +32,7 @@ feed_id:
   required: true
   type: string
 title:
-  description: 订阅源的标题，将作为[模板](/docs/templating/)解析。
+  description: 订阅源的标题，将作为[模板](/home-assistant/docs/templating/)解析。
   required: false
   type: template
 items:
@@ -41,11 +41,11 @@ items:
   type: list
   keys:
     title:
-      description: 条目的标题，将作为[模板](/docs/templating/)解析。
+      description: 条目的标题，将作为[模板](/home-assistant/docs/templating/)解析。
       required: false
       type: template
     description:
-      description: 条目的描述，将作为[模板](/docs/templating/)解析。
+      description: 条目的描述，将作为[模板](/home-assistant/docs/templating/)解析。
       required: false
       type: template
 {% endconfiguration %}

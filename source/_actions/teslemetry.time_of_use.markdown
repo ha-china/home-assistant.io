@@ -7,7 +7,7 @@ related_actions:
   - teslemetry.set_scheduled_charging
 ---
 
-**Teslemetry: 分时设置** 动作会更新 Tesla 能源站点（例如 [Powerwall](/integrations/powerwall/)）的分时电价。电价会告诉能源站点何时电价便宜、何时电价昂贵，从而决定何时从电网充电、何时从电池取电。
+**Teslemetry: 分时设置** 动作会更新 Tesla 能源站点（例如 [Powerwall](/home-assistant/integrations/powerwall/)）的分时电价。电价会告诉能源站点何时电价便宜、何时电价昂贵，从而决定何时从电网充电、何时从电池取电。
 
 您可以用它让 Powerwall 与电力公司的定价保持同步，例如在费率变化时切换到季节性电价。
 

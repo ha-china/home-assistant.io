@@ -9,7 +9,7 @@ related_actions:
 
 使用此动作可以在一次调用中设置 Z-Wave 设备上共享同一参数编号的多个部分配置参数。当设备将多个设置打包在一个参数中，而您希望同时更改其中多个设置时，此功能非常有用。
 
-正确使用此动作需要具备 Z-Wave 的高级知识。对于单个参数，请改用[设置设备配置参数](/actions/zwave_js.set_config_parameter/)动作。
+正确使用此动作需要具备 Z-Wave 的高级知识。对于单个参数，请改用[设置设备配置参数](/home-assistant/actions/zwave_js.set_config_parameter/)动作。
 
 您可以将此动作指向一个或多个实体、设备或区域。至少必须提供其中一项。
 

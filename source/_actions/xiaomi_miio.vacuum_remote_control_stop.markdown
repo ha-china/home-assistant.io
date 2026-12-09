@@ -8,7 +8,7 @@ related_actions:
   - xiaomi_miio.vacuum_remote_control_move
 ---
 
-**Xiaomi Home: 吸尘器遥控停止**动作可让小米扫地机器人退出遥控模式。在您使用[吸尘器遥控移动](/actions/xiaomi_miio.vacuum_remote_control_move/)动作完成对吸尘器的操控后，可以使用该动作。
+**Xiaomi Home: 吸尘器遥控停止**动作可让小米扫地机器人退出遥控模式。在您使用[吸尘器遥控移动](/home-assistant/actions/xiaomi_miio.vacuum_remote_control_move/)动作完成对吸尘器的操控后，可以使用该动作。
 
 {% include actions/ui_header.md %}
 

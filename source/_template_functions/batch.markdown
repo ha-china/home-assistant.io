@@ -70,7 +70,7 @@ output: '[[1, 2, 3], [4, 5, "N/A"]]'
 
 ## 须知
 
-- 返回一个生成器，因此在将其与 [`length`](/template-functions/length/) 一起使用或迭代两次之前，请先添加 [`| list`](/template-functions/list/)。
+- 返回一个生成器，因此在将其与 [`length`](/home-assistant/template-functions/length/) 一起使用或迭代两次之前，请先添加 [`| list`](/home-assistant/template-functions/list/)。
 - 如果不使用 `fill_with`，最后一个批次可能小于请求的大小。
 - 批次大小必须是正整数。传入零会引发错误。
 

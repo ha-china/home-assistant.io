@@ -26,9 +26,9 @@ related:
 
 你可以在自动化中使用按钮实体，以便在按钮被按下时做出反应，或者从 Home Assistant 模拟按下按钮，就像按下设备本身的物理按钮一样。
 
-[按钮被按住](/triggers/button.held/) 和 [按钮按住结束](/triggers/button.hold_ended/) 触发器仅适用于具有按钮设备类别的[事件实体](/integrations/event/)，不适用于按钮实体。
+[按钮被按住](/home-assistant/triggers/button.held/) 和 [按钮按住结束](/home-assistant/triggers/button.hold_ended/) 触发器仅适用于具有按钮设备类别的[事件实体](/home-assistant/integrations/event/)，不适用于按钮实体。
 
-[按钮正被按住](/conditions/button.is_being_held/) 条件同样仅适用于具有按钮设备类别的事件实体。
+[按钮正被按住](/home-assistant/conditions/button.is_being_held/) 条件同样仅适用于具有按钮设备类别的事件实体。
 
 {% include integrations/triggers_conditions_actions.md %}
 
@@ -36,12 +36,12 @@ related:
 
 设备类别告诉 Home Assistant 按钮的功能，例如重启设备。Home Assistant 使用设备类别来选择图标和默认名称。
 
-提供该按钮的集成会设置设备类别。当你使用[模板辅助元素](/integrations/template/)自行创建按钮时，由你选择设备类别。
+提供该按钮的集成会设置设备类别。当你使用[模板辅助元素](/home-assistant/integrations/template/)自行创建按钮时，由你选择设备类别。
 
 ### 自动化和模板中的设备类别
 
 - 自动化：设备类别不会改变按钮在自动化中的工作方式。
-- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `restart`。例如，你可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
+- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `restart`。例如，你可以[按设备类别查找实体](/home-assistant/docs/templating/patterns/#finding-entities-by-device-class)。
 
 ### 可用设备类别列表
 

@@ -15,8 +15,8 @@ ha_domain: tedee
 {% tip %}
 如果您没有桥接器，根据您的锁型号，您仍然可以通过其他方式将锁添加到 Home Assistant，但功能有限：
 
-- Lock PRO：[HomeKit 设备集成](/integrations/homekit_controller/)。在这种情况下将通过蓝牙通信
-- Lock GO 和 GO 2：[Matter 集成](/integrations/matter/)。在这种情况下将通过 Thread 通信
+- Lock PRO：[HomeKit 设备集成](/home-assistant/integrations/homekit_controller/)。在这种情况下将通过蓝牙通信
+- Lock GO 和 GO 2：[Matter 集成](/home-assistant/integrations/matter/)。在这种情况下将通过 Thread 通信
 
 {% endtip %}
 
@@ -45,7 +45,7 @@ Local Access Token:
 - **Charging**：指示电池当前是否正在充电。
 - **Pullspring enabled**：指示拉簧设置是否已启用。
 - **Semi locked**：指示锁是否处于“半锁定”位置。“半锁定”表示锁已被手动转动，并处于其正常终点位置之间。在此位置，锁本身将不可用。
-- **Lock uncalibrated**（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：当锁处于“未校准状态”时显示。
+- **Lock uncalibrated**（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：当锁处于“未校准状态”时显示。
 - **Connectivity**：指示锁当前是否已连接到桥接器。
 
 {% note %}

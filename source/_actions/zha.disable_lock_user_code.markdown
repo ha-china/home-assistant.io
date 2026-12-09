@@ -57,7 +57,7 @@ code_slot:
 
 ## 了解更多
 
-- 用户码会保留在槽位中。要再次启用它，请使用[启用门锁用户](/actions/zha.enable_lock_user_code/)动作。要将其完全删除，请使用[清除门锁用户](/actions/zha.clear_lock_user_code/)动作。
+- 用户码会保留在槽位中。要再次启用它，请使用[启用门锁用户](/home-assistant/actions/zha.enable_lock_user_code/)动作。要将其完全删除，请使用[清除门锁用户](/home-assistant/actions/zha.clear_lock_user_code/)动作。
 
 {% include actions/stuck.md %}
 

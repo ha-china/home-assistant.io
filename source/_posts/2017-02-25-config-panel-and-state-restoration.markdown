@@ -13,7 +13,7 @@ og_image: /images/blog/2017-02-0.39/social.png
 
 0.39 来了，这次发布带来了一些令人惊叹的新功能！
 
-<a href='/integrations/#added_in_current_version'><img src='/images/blog/2017-02-0.39/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#added_in_current_version'><img src='/home-assistant/images/blog/2017-02-0.39/social.png' style='border: 0;box-shadow: none;'></a>
 
 ## T 恤
 
@@ -30,7 +30,7 @@ og_image: /images/blog/2017-02-0.39/social.png
  - Z-Wave：允许你设置设备特定的配置项
 
 <p class='img'>
-  <img src='/images/blog/2017-02-0.39/config.png'>
+  <img src='/home-assistant/images/blog/2017-02-0.39/config.png'>
   我们新配置面板的截图。
 </p>
 

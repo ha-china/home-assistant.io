@@ -64,8 +64,8 @@ behavior:
 
 - 当恒温器处于任何活动 HVAC 模式（制热、制冷、制热/制冷、自动、干燥或仅送风）时，此条件通过。当恒温器关闭时，此条件不通过。
 {% include conditions/unavailable_targets.md entities="thermostats" %}
-- 若要改为以恒温器关闭为条件来约束自动化，请使用[恒温器已关闭](/conditions/climate.is_off/)。
-- 若要检查特定的 HVAC 模式，请使用[恒温器 HVAC 模式](/conditions/climate.is_hvac_mode/)。
+- 若要改为以恒温器关闭为条件来约束自动化，请使用[恒温器已关闭](/home-assistant/conditions/climate.is_off/)。
+- 若要检查特定的 HVAC 模式，请使用[恒温器 HVAC 模式](/home-assistant/conditions/climate.is_hvac_mode/)。
 
 {% include conditions/try_it.md %}
 

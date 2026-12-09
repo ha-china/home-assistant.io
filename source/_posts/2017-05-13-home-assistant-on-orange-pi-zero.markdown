@@ -9,10 +9,10 @@ categories: How-To
 og_image: /images/blog/2017-05-orangepi/social.png
 ---
 
-这篇博文介绍如何在 [Orange Pi Zero](http://www.orangepi.org/orangepizero/) 上搭建 Home Assistant。就像在 [Raspberry Pi Zero](/blog/2017/05/01/home-assistant-on-raspberry-pi-zero-in-30-minutes/) 上搭建一样，只需几分钟就能得到一个功能齐全、超级便宜（含外壳和电源不到 18 欧元）的 Home Assistant 中心。除了价格之外，使用 Orange Pi Zero 的原因还有它内置的以太网端口以及货源充足。
+这篇博文介绍如何在 [Orange Pi Zero](http://www.orangepi.org/orangepizero/) 上搭建 Home Assistant。就像在 [Raspberry Pi Zero](/home-assistant/blog/2017/05/01/home-assistant-on-raspberry-pi-zero-in-30-minutes/) 上搭建一样，只需几分钟就能得到一个功能齐全、超级便宜（含外壳和电源不到 18 欧元）的 Home Assistant 中心。除了价格之外，使用 Orange Pi Zero 的原因还有它内置的以太网端口以及货源充足。
 
 <p class="img">
-  <img src="/images/blog/2017-05-orangepi/orangie-pi-setup.png" />
+  <img src="/home-assistant/images/blog/2017-05-orangepi/orangie-pi-setup.png" />
 </p>
 
 <!--more-->
@@ -115,7 +115,7 @@ root@orangepizero:~# apt-get upgrade
 root@orangepizero:~# apt-get install python3-dev python3-pip python3-venv
 ```
 
-安装 Home Assistant 的这些步骤在[文档](/docs/installation/armbian/)以及 [`venv`](/docs/installation/virtualenv/) 指南中都有描述。切换到已创建的用户 `ha`，并执行其余的安装步骤，以下已精简到最少：
+安装 Home Assistant 的这些步骤在[文档](/home-assistant/docs/installation/armbian/)以及 [`venv`](/home-assistant/docs/installation/virtualenv/) 指南中都有描述。切换到已创建的用户 `ha`，并执行其余的安装步骤，以下已精简到最少：
 
 ```bash
 ha@orangepizero:~$ pyvenv-3.5 homeassistant
@@ -126,5 +126,5 @@ ha@orangepizero:~$ cd homeassistant && source bin/activate
 ```
 
 <p class="img">
-  <img src="/images/blog/2017-05-orangepi/orange-pi-running.png" />
+  <img src="/home-assistant/images/blog/2017-05-orangepi/orange-pi-running.png" />
 </p>

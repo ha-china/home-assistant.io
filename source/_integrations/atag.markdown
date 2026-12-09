@@ -30,13 +30,13 @@ port:
 
 ### 集成动作
 
-该集成支持以下动作（参见 [Climate](/integrations/climate/)）。
+该集成支持以下动作（参见 [Climate](/home-assistant/integrations/climate/)）。
 
-- [`set_temperature`](/integrations/climate/#action-set-temperature)
-- [`set_hvac_mode`](/integrations/climate/#action-set-hvac-mode)
+- [`set_temperature`](/home-assistant/integrations/climate/#action-set-temperature)
+- [`set_hvac_mode`](/home-assistant/integrations/climate/#action-set-hvac-mode)
   - `heat` 为恒温器模式
   - `auto` 为基于天气的模式
-- [`set_preset_mode`](/integrations/climate/#action-set-preset-mode)
+- [`set_preset_mode`](/home-assistant/integrations/climate/#action-set-preset-mode)
   - `Manual` 启用手动操作
   - `Auto` 启用基于计划的操作
   - `Extend` 将下一次计划温度更新延迟默认的延长时段

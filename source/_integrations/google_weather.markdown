@@ -22,7 +22,7 @@ ha_domain: google_weather
 
 ## Google Weather 自动化示例
 
-当有东西对预报数据做出响应时，预报数据才最有用。以下是一些帮助您入门的想法。有关这些示例所使用动作的完整演练，请参阅[获取分钟级预报](/actions/google_weather.get_minute_forecast/)。
+当有东西对预报数据做出响应时，预报数据才最有用。以下是一些帮助您入门的想法。有关这些示例所使用动作的完整演练，请参阅[获取分钟级预报](/home-assistant/actions/google_weather.get_minute_forecast/)。
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -73,7 +73,7 @@ ha_domain: google_weather
 
 ## 故障排除
 
-- 在提交 issue 之前，请先[启用调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并附上日志。
+- 在提交 issue 之前，请先[启用调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并附上日志。
 
 
 ## 移除集成

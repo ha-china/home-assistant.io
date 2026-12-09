@@ -76,7 +76,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 媒体播放器必须保持开启多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 媒体播放器必须保持开启多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -90,7 +90,7 @@ for:
 
 - 此条件检查设备是否已开启，即使尚未播放任何内容。
 {% include conditions/unavailable_targets.md entities="media players" %}
-- 如果你需要确保播放确实已开始，请改用[媒体播放器正在播放](/conditions/media_player.is_playing/)。
+- 如果你需要确保播放确实已开始，请改用[媒体播放器正在播放](/home-assistant/conditions/media_player.is_playing/)。
 
 {% include conditions/try_it.md %}
 

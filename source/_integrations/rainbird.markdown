@@ -72,7 +72,7 @@ Rain Bird 集成提供以下实体。
   - **适用设备**：全部。按钮的数量取决于您的控制器型号支持多少个程序。
 
 - **同步时间**
-  - **描述**：将控制器的日期和时间设置为您的 Home Assistant 时区的当前时间。用于校正已经漂移的控制器时钟，例如在断电或夏令时变更之后。该按钮[默认禁用](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。要使用它，请从控制器的设备页面启用它。
+  - **描述**：将控制器的日期和时间设置为您的 Home Assistant 时区的当前时间。用于校正已经漂移的控制器时钟，例如在断电或夏令时变更之后。该按钮[默认禁用](/home-assistant/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。要使用它，请从控制器的设备页面启用它。
   - **适用设备**：全部
 
 #### 日历

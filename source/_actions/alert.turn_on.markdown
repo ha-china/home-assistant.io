@@ -8,7 +8,7 @@ related_actions:
   - alert.toggle
 ---
 
-使用此动作可以撤销对[警报](/integrations/alert/)的确认。如果警报所警告的问题仍然存在，警报将重新发送通知。
+使用此动作可以撤销对[警报](/home-assistant/integrations/alert/)的确认。如果警报所警告的问题仍然存在，警报将重新发送通知。
 
 警报会恢复为 `on` 状态。
 
@@ -51,7 +51,7 @@ action: |
 
 - 通知会在下一个计划提醒时间恢复，而不是立即恢复。
 - 如果警报未处于活动状态，此动作没有任何效果。
-- 要使警报静音，请使用[关闭](/actions/alert.turn_off/)。
+- 要使警报静音，请使用[关闭](/home-assistant/actions/alert.turn_off/)。
 
 {% include actions/try_it.md %}
 

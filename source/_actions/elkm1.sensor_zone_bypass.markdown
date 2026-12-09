@@ -61,7 +61,7 @@ code:
 
 ## 了解更多
 
-- Elk-M1 无法清除单个防区的旁路。要恢复监控，请使用 [Alarm clear bypass](/actions/elkm1.alarm_clear_bypass/) 动作，它会一次性清除该区域内所有被旁路的防区。
+- Elk-M1 无法清除单个防区的旁路。要恢复监控，请使用 [Alarm clear bypass](/home-assistant/actions/elkm1.alarm_clear_bypass/) 动作，它会一次性清除该区域内所有被旁路的防区。
 
 {% include actions/try_it.md %}
 

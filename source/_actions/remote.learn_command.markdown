@@ -100,7 +100,7 @@ timeout:
 - 此动作针对支持学习命令的遥控器实体。
 - 学习通常需要你在 Home Assistant 等待信号时按下原始遥控器上的按钮。
 - 具体的设备 ID、命令名称以及支持的命令类型取决于遥控器集成。
-- 命令学习完成后，使用[发送遥控器命令](/actions/remote.send_command/)。
+- 命令学习完成后，使用[发送遥控器命令](/home-assistant/actions/remote.send_command/)。
 
 {% include actions/try_it.md %}
 

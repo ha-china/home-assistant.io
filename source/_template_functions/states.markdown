@@ -21,7 +21,7 @@ related_functions:
 这是 Home Assistant 中最基础的模板函数。每当你想读取传感器的显示值、检查某个{% term device %}是否开启，或在{% term notification %}或计算中使用某个值时，都会用到 `states()`。它也是一种安全的读取状态的方式。如果实体不存在，它会返回 `unknown` 而不会引发错误。
 
 {% tip %}
-对于仪表盘，[Tile 卡片](/dashboards/tile/)无需任何模板即可显示实体的状态。当你需要在自动化、通知消息或其他模板中使用该值时，再使用 `states()`。
+对于仪表盘，[Tile 卡片](/home-assistant/dashboards/tile/)无需任何模板即可显示实体的状态。当你需要在自动化、通知消息或其他模板中使用该值时，再使用 `states()`。
 {% endtip %}
 
 {% include template_functions/usage.md %}
@@ -101,11 +101,11 @@ output: "22.5"
 ## 需要知道的事项
 
 - 当实体不存在时，返回文本 `unknown`，而不是 `None`，也不会报错。
-- 结果始终是字符串，即使是数值型传感器。在进行数学运算前，请使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 进行转换。
+- 结果始终是字符串，即使是数值型传感器。在进行数学运算前，请使用 [`float`](/home-assistant/template-functions/float/) 或 [`int`](/home-assistant/template-functions/int/) 进行转换。
 - 对不存在的实体使用 `states.sensor.name.state`（点号表示法）会得到空值并记录一条警告。错误可能发生在下一步，例如当你使用 `| float` 转换空值时。而使用 `states("sensor.name")`，你会得到 `unknown`。
-- 在启动期间，或当实体不可用时，状态为 `unknown` 或 `unavailable`。在没有默认值的情况下使用 `| float` 转换该文本会导致错误。请添加默认值，例如 `| float(0)`，或先使用 [`has_value`](/template-functions/has_value/) 检查实体。
+- 在启动期间，或当实体不可用时，状态为 `unknown` 或 `unavailable`。在没有默认值的情况下使用 `| float` 转换该文本会导致错误。请添加默认值，例如 `| float(0)`，或先使用 [`has_value`](/home-assistant/template-functions/has_value/) 检查实体。
 - 当你遍历状态时，实体的顺序是不确定的。它们不会被排序。
-- 在没有触发器的模板实体中，遍历状态的更新频率较低。遍历所有状态（`states`）最多每分钟更新一次。遍历单个域（如 `states.light`）最多每秒更新一次。对模板中直接提到的实体的更改仍会立即更新它。详情请参阅[更新速率限制](/integrations/template/#rate-limiting-updates)。
+- 在没有触发器的模板实体中，遍历状态的更新频率较低。遍历所有状态（`states`）最多每分钟更新一次。遍历单个域（如 `states.light`）最多每秒更新一次。对模板中直接提到的实体的更改仍会立即更新它。详情请参阅[更新速率限制](/home-assistant/integrations/template/#rate-limiting-updates)。
 
 {% include template_functions/try_it.md %}
 

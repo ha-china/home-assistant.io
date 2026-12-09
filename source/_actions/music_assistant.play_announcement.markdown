@@ -8,7 +8,7 @@ related_actions:
   - music_assistant.transfer_queue
 ---
 
-使用此动作在 Music Assistant 播放器上播放公告，可以是声音，也可以是语音文本。播放声音时，请设置 URL，例如在检测到移动时播放门铃声音。播放语音文本时，请设置消息以及朗读该消息的[文本转语音（text-to-speech）](/integrations/tts/)实体。请设置 URL 或消息，切勿同时设置两者。
+使用此动作在 Music Assistant 播放器上播放公告，可以是声音，也可以是语音文本。播放声音时，请设置 URL，例如在检测到移动时播放门铃声音。播放语音文本时，请设置消息以及朗读该消息的[文本转语音（text-to-speech）](/home-assistant/integrations/tts/)实体。请设置 URL 或消息，切勿同时设置两者。
 
 {% include actions/ui_header.md %}
 

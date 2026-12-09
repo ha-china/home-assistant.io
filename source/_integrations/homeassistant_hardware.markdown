@@ -4,7 +4,7 @@ ha_release: 2022.12
 ha_domain: homeassistant_hardware
 ---
 
-**Home Assistant Hardware** {% term integration %} 提供在 [Home Assistant Connect ZBT-2](/integrations/homeassistant_connect_zbt2/)、[Home Assistant Connect ZBT-1](/integrations/homeassistant_sky_connect/)、[Home Assistant Green](/integrations/homeassistant_green/) 和 [Home Assistant Yellow](/integrations/homeassistant_yellow/) 之间共享的功能。
+**Home Assistant Hardware** {% term integration %} 提供在 [Home Assistant Connect ZBT-2](/home-assistant/integrations/homeassistant_connect_zbt2/)、[Home Assistant Connect ZBT-1](/home-assistant/integrations/homeassistant_sky_connect/)、[Home Assistant Green](/home-assistant/integrations/homeassistant_green/) 和 [Home Assistant Yellow](/home-assistant/integrations/homeassistant_yellow/) 之间共享的功能。
 
 ## 配置
 

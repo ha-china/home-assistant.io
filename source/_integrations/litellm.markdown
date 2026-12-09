@@ -4,7 +4,7 @@ ha_release: 2026.8
 ha_domain: litellm
 ---
 
-[LiteLLM](https://www.litellm.ai/) {% term integration %} 允许您在 Home Assistant 中将 LiteLLM 代理用作对话代理、[语音转文本](/integrations/stt/)服务、[文本转语音](/integrations/tts/)服务或 [AI 任务](/integrations/ai_task/)评估服务。
+[LiteLLM](https://www.litellm.ai/) {% term integration %} 允许您在 Home Assistant 中将 LiteLLM 代理用作对话代理、[语音转文本](/home-assistant/integrations/stt/)服务、[文本转语音](/home-assistant/integrations/tts/)服务或 [AI 任务](/home-assistant/integrations/ai_task/)评估服务。
 
 LiteLLM 在众多模型提供商之前提供一个统一的 OpenAI 兼容 API，因此您可以通过一个端点使用几乎任何模型。这类似于 OpenRouter 这样的服务，额外的好处是如果您希望一切都在自己的掌控之下，可以自行运行 LiteLLM。此集成让您可以将 Home Assistant 指向任何 LiteLLM 代理，无论是托管实例还是您自托管的实例。
 
@@ -39,9 +39,9 @@ API key:
 Model:
    description: "用于对话代理的模型。该列表是从您的 LiteLLM 代理中发现的。"
 Instructions:
-   description: "指示 LLM 应如何响应。此字段支持[模板](/docs/configuration/templating/)。"
+   description: "指示 LLM 应如何响应。此字段支持[模板](/home-assistant/docs/configuration/templating/)。"
 AI tools:
-   description: "**Device control** 仅访问您[公开](/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 可访问所有内容，且仅适用于管理员，不适用于语音卫星设备。详情请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。如果您不希望代理控制 Home Assistant，请将其留空。"
+   description: "**Device control** 仅访问您[公开](/home-assistant/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 可访问所有内容，且仅适用于管理员，不适用于语音卫星设备。详情请参阅 [AI 工具集](/home-assistant/integrations/llm/#sets-of-ai-tools)。如果您不希望代理控制 Home Assistant，请将其留空。"
 {% endconfiguration_basic %}
 
 之后若要更改模型、指令或工具，请选择该对话代理并选择 **Reconfigure conversation agent**。
@@ -58,12 +58,12 @@ Model:
 Custom prompt/keywords:
   description: "开启后可发送可选的提示和关键词提示。并非每个后端都支持它们。如果后端不支持某个参数，它会拒绝请求，Assist 将无法转录您的语音。要解决此问题，请清空该字段或关闭此选项。关闭此选项也会移除已保存的提示和关键词。"
 Prompt:
-  description: "可选的转录上下文或指令，需与音频使用相同的语言。支持[模板](/docs/templating/)。"
+  description: "可选的转录上下文或指令，需与音频使用相同的语言。支持[模板](/home-assistant/docs/templating/)。"
 Keywords:
-  description: "以逗号分隔的单词或短语（例如名称），以帮助模型识别它们。支持[模板](/docs/templating/)。"
+  description: "以逗号分隔的单词或短语（例如名称），以帮助模型识别它们。支持[模板](/home-assistant/docs/templating/)。"
 {% endconfiguration_basic %}
 
-该服务会显示为一个以模型命名的语音转文本实体。在 [Assist 管道](/integrations/assist_pipeline/)中选择它。Home Assistant 发送管道语言时不带地区信息。例如，`en-US` 会作为 `en` 发送。
+该服务会显示为一个以模型命名的语音转文本实体。在 [Assist 管道](/home-assistant/integrations/assist_pipeline/)中选择它。Home Assistant 发送管道语言时不带地区信息。例如，`en-US` 会作为 `en` 发送。
 
 之后若要更改这些设置，请选择该语音转文本服务并选择 **Reconfigure speech-to-text service**。
 
@@ -80,13 +80,13 @@ Voice:
   description: "用于朗读的语音。列表中显示的是 OpenAI 的语音。对于其他后端，请输入该后端的语音名称，例如 Kokoro 的 `af_bella`。"
 {% endconfiguration_basic %}
 
-该服务会显示为一个以模型命名的文本转语音实体。在 [Assist 管道](/integrations/assist_pipeline/)中选择它，或将其与 `tts.speak` 动作一起使用。要为单条消息使用不同的语音，请在该动作的 `options` 中设置 `voice`。
+该服务会显示为一个以模型命名的文本转语音实体。在 [Assist 管道](/home-assistant/integrations/assist_pipeline/)中选择它，或将其与 `tts.speak` 动作一起使用。要为单条消息使用不同的语音，请在该动作的 `options` 中设置 `voice`。
 
 之后若要更改这些设置，请选择该文本转语音服务并选择 **Reconfigure text-to-speech service**。
 
 ### 添加 AI 任务评估
 
-AI 任务评估使用决策模型回答问题，例如通过 [Evaluate](/actions/ai_task.evaluate/) 动作。LiteLLM 通过其 `/v1/decisions` 端点将问题发送给决策模型。
+AI 任务评估使用决策模型回答问题，例如通过 [Evaluate](/home-assistant/actions/ai_task.evaluate/) 动作。LiteLLM 通过其 `/v1/decisions` 端点将问题发送给决策模型。
 
 1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择您的 LiteLLM 条目。
 2. 选择 **Add AI task evaluation**。
@@ -97,7 +97,7 @@ Model:
   description: "用于回答问题的决策模型。该列表是从您的 LiteLLM 代理中发现的。"
 {% endconfiguration_basic %}
 
-该服务会显示为一个以模型命名的 AI 任务实体。要在动作未指定实体时使用它，请在 [AI 任务](/integrations/ai_task/)设置的 **Decisions** 下选择它。您可以为评估任务附加 JPEG、PNG、WebP 和 GIF 图像。其他附件类型会被拒绝。
+该服务会显示为一个以模型命名的 AI 任务实体。要在动作未指定实体时使用它，请在 [AI 任务](/home-assistant/integrations/ai_task/)设置的 **Decisions** 下选择它。您可以为评估任务附加 JPEG、PNG、WebP 和 GIF 图像。其他附件类型会被拒绝。
 
 之后若要更改模型，请选择该 AI 任务评估并选择 **Reconfigure AI task evaluation**。
 
@@ -126,9 +126,9 @@ model_list:
 
 ## 支持的功能
 
-对于您添加的每个对话代理，您可以像使用其他任何对话代理一样在 [Assist](/voice_control/) 中使用它。您可以在 [Assist 管道](/integrations/assist_pipeline/)中选择语音转文本和文本转语音实体。AI 任务评估实体只能由 [Evaluate](/actions/ai_task.evaluate/) 动作使用。它们不能用于生成数据或图像。
+对于您添加的每个对话代理，您可以像使用其他任何对话代理一样在 [Assist](/home-assistant/voice_control/) 中使用它。您可以在 [Assist 管道](/home-assistant/integrations/assist_pipeline/)中选择语音转文本和文本转语音实体。AI 任务评估实体只能由 [Evaluate](/home-assistant/actions/ai_task.evaluate/) 动作使用。它们不能用于生成数据或图像。
 
-当您在 **AI tools** 中选择工具时，代理可以调用它们来与您的设备和实体交互。要选择 **Device control** 可以访问哪些设备和实体，请参阅[向 Assist 公开实体](/voice_control/voice_remote_expose_devices/)。
+当您在 **AI tools** 中选择工具时，代理可以调用它们来与您的设备和实体交互。要选择 **Device control** 可以访问哪些设备和实体，请参阅[向 Assist 公开实体](/home-assistant/voice_control/voice_remote_expose_devices/)。
 
 ## 移除集成
 

@@ -76,7 +76,7 @@ duration:
 - 两小时适合靠近其清洁对象的灯，例如台灯。对于距离较远的灯，例如浴室水槽上方的吊灯，[LIFX 建议](https://support.lifx.com/hc/en-us/articles/14509275849623-Using-antibacterial-HEV-on-your-LIFX-Clean)在夜间运行循环或运行 8 小时。
 - Home Assistant 会为每个配有 HEV LED 的灯泡创建一个 **Clean 循环**{% term entity %}实体。它会告诉你当前是否有循环正在运行，这作为条件非常方便，可以避免启动第二个循环或停止一个从未运行的循环。
 - **Clean 循环**实体每 10 秒刷新一次以降低网络流量，因此在启动或停止循环后，它可能需要一点时间才能更新。
-- 停止循环会让灯泡恢复到循环开始前的颜色和亮度。如果你想将其设置为其他状态，请接着使用[设置状态](/actions/lifx.set_state/)动作。
+- 停止循环会让灯泡恢复到循环开始前的颜色和亮度。如果你想将其设置为其他状态，请接着使用[设置状态](/home-assistant/actions/lifx.set_state/)动作。
 - 此动作仅适用于 LIFX 集成提供的灯。目标中的其他灯不会受影响，如果你指定了非 LIFX 灯，Home Assistant 会记录警告而不是返回错误。
 
 {% include actions/try_it.md %}

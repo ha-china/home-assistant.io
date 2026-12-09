@@ -7,9 +7,9 @@ related_actions:
   - hue.activate_scene
 ---
 
-使用此动作（action）激活 Hue 场景时，需要输入其分组（房间）名称和场景名称，且必须与 Hue 应用中显示的完全一致。这主要用于旧版 V1 Hue 桥接器（圆形），因为此类桥接器不会自动创建场景实体（entity），所以无法使用标准的[场景动作](/integrations/scene/)或[激活 Hue 场景](/actions/hue.activate_scene/)动作来激活 Hue 场景。
+使用此动作（action）激活 Hue 场景时，需要输入其分组（房间）名称和场景名称，且必须与 Hue 应用中显示的完全一致。这主要用于旧版 V1 Hue 桥接器（圆形），因为此类桥接器不会自动创建场景实体（entity），所以无法使用标准的[场景动作](/home-assistant/integrations/scene/)或[激活 Hue 场景](/home-assistant/actions/hue.activate_scene/)动作来激活 Hue 场景。
 
-在 V2 桥接器（方形）上，请改用[激活 Hue 场景](/actions/hue.activate_scene/)动作，因为它直接针对场景实体，并提供更多选项。
+在 V2 桥接器（方形）上，请改用[激活 Hue 场景](/home-assistant/actions/hue.activate_scene/)动作，因为它直接针对场景实体，并提供更多选项。
 
 {% include actions/ui_header.md %}
 

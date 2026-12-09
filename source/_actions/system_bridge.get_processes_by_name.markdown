@@ -68,7 +68,7 @@ name:
 响应包含以下字段：
 
 - `count`：匹配的进程数量。
-- `processes`：匹配进程的列表。每个进程包含与 [按 ID 获取进程](/actions/system_bridge.get_process_by_id/) 响应相同的字段。
+- `processes`：匹配进程的列表。每个进程包含与 [按 ID 获取进程](/home-assistant/actions/system_bridge.get_process_by_id/) 响应相同的字段。
 
 响应示例如下所示：
 

@@ -91,7 +91,7 @@ Restore:
 
 ## 在仪表盘上显示计时器的完成时间
 
-默认情况下，计时器的[平铺卡片](/dashboards/tile/)或[徽章](/dashboards/badges/)显示剩余时间。
+默认情况下，计时器的[平铺卡片](/home-assistant/dashboards/tile/)或[徽章](/home-assistant/dashboards/badges/)显示剩余时间。
 若要同时显示计时器的完成时间：
 
 1. 启动计时器。
@@ -103,7 +103,7 @@ Restore:
    - 要使文本更短或更长，请选择一种 **Time format style**。
 5. 选择 **保存**。
 
-在 YAML 中，使用[平铺卡片](/dashboards/tile/#time_format)或[徽章](/dashboards/badges/#time_format)的 `time_format` 选项，例如 `time_format: time`。
+在 YAML 中，使用[平铺卡片](/home-assistant/dashboards/tile/#time_format)或[徽章](/home-assistant/dashboards/badges/#time_format)的 `time_format` 选项，例如 `time_format: time`。
 
 ## 计时器自动化示例
 

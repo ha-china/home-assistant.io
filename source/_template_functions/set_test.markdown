@@ -50,7 +50,7 @@ value:
 
 ## 良好实践
 
-- 只有真正的集合才能通过测试。列表、元组、字典和字符串都不能。要检查这些值的类型，请使用 [`typeof`](/template-functions/typeof/)。
+- 只有真正的集合才能通过测试。列表、元组、字典和字符串都不能。要检查这些值的类型，请使用 [`typeof`](/home-assistant/template-functions/typeof/)。
 - 集合没有固定顺序，并且每个值只保存一次。
 - 要将一个值转换为集合，请使用 [`set`](https://www.home-assistant.io/template-functions/set/) 函数。
 

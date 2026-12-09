@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2018-01-0.62/components.png
 ---
 
-<a href='/integrations/#version/0.62'><img src='/images/blog/2018-01-0.62/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.62'><img src='/home-assistant/images/blog/2018-01-0.62/components.png' style='border: 0;box-shadow: none;'></a>
 
 今年的第二个版本，GitHub 上热闹非凡。本次发布有 70 人贡献了代码。我们还终于再次将未关闭的 PR 数量降到了 100 以下。还有许多很酷的内容在等待未来的 Home Assistant 版本发布。
 

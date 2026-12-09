@@ -24,7 +24,7 @@ ha_brand: true
 
 {% my add_zwave_device badge domain=page.ha_domain %}
 
-[了解更多关于 Home Assistant 中 Z-Wave 的信息。](/integrations/zwave_js/)
+[了解更多关于 Home Assistant 中 Z-Wave 的信息。](/home-assistant/integrations/zwave_js/)
 
 ## 经 Home Assistant 认证可用的设备
 

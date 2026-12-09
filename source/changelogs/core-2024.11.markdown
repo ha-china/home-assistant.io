@@ -6,7 +6,7 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 以下是 Home Assistant Core 2024.11 版本中包含的所有更改。
 
 如需更易读格式的摘要：
-[本版本的发布说明博客](/blog/2024/11/06/release-202411/)。
+[本版本的发布说明博客](/home-assistant/blog/2024/11/06/release-202411/)。
 
 - 将版本提升至 2024.11.0dev0（[@frenck] - [#126776]）
 - 在 geofencey 设备追踪器中使用简写属性（[@epenet] - [#126741]）

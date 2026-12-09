@@ -8,7 +8,7 @@ author: Paulus Schoutsen
 categories: Announcements
 og_image: /images/blog/2020-09-15-home-assistant-tags/social.png
 ---
-![Tag 阅读器照片](/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg)
+![Tag 阅读器照片](/home-assistant/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg)
 
 自从 [@hoveeman](https://github.com/hoveeman) 两年前发布了[这段视频](https://www.youtube.com/watch?v=AvCseOQidSw)，展示他在家中使用 RFID 卡播放音乐以来，RFID 标签就进入了我的家庭自动化视野。
 
@@ -37,7 +37,7 @@ og_image: /images/blog/2020-09-15-home-assistant-tags/social.png
 拥有移动标签阅读器很棒，但还有更多！最初引起我兴趣的 RFID 点唱机使用的是专用的 RFID 阅读器。这个 RFID 阅读器连接到一台运行脚本的 Raspberry Pi 上，用于读取标签并将其发送到 Home Assistant。
 
 <p class="img">
-  <img src="/images/blog/2020-09-15-home-assistant-tags/old-system.jpg" alt="Photo of the old system">
+  <img src="/home-assistant/images/blog/2020-09-15-home-assistant-tags/old-system.jpg" alt="Photo of the old system">
   旧系统的照片。
 </p>
 
@@ -47,7 +47,7 @@ og_image: /images/blog/2020-09-15-home-assistant-tags/social.png
 
 由于它由 ESPHome 驱动，设置起来非常简单。通电后，它会创建一个接入点，让你添加 WiFi 配置。之后 Home Assistant 会自动发现它，你就可以开始扫描标签了。
 
-![带有橙色点缀的标签阅读器照片](/images/blog/2020-09-15-home-assistant-tags/orange-reader.jpg)
+![带有橙色点缀的标签阅读器照片](/home-assistant/images/blog/2020-09-15-home-assistant-tags/orange-reader.jpg)
 
 独立标签阅读器的好处在于它们专属于某个房间。这意味着当扫描音乐卡时，自动化知道在哪个房间执行操作，并可以选择正确的媒体播放器。这使得制作可以在每个房间使用的卡片变得非常容易。
 
@@ -57,7 +57,7 @@ og_image: /images/blog/2020-09-15-home-assistant-tags/social.png
 
 感谢 [@bramkragten](https://github.com/bramkragten) 和 [@dmulcahey](https://github.com/dmulcahey)，Home Assistant 0.115 将包含一个全新的标签管理器。在这个界面上，你可以创建新标签、查看已扫描的标签，并可以轻松地为每个标签创建自动化。新界面与移动应用紧密集成，只需点击一个按钮，就可以将现有 ID 写入新标签。
 
-![Home Assistant 中的标签用户界面](/images/blog/2020-09-15-home-assistant-tags/tag-ui.gif)
+![Home Assistant 中的标签用户界面](/home-assistant/images/blog/2020-09-15-home-assistant-tags/tag-ui.gif)
 
 ## 打造 RFID 点唱机
 
@@ -109,8 +109,8 @@ automation:
 {% endraw %}
 
 <p class='img'>
-<img src='/images/blog/2020-09-15-home-assistant-tags/cards.jpg' alt='Photo of printed NFC cards'>
-打印的 NFC 卡片。<a href="/integrations/tag/#printing-tags">了解如何制作它们</a>
+<img src='/home-assistant/images/blog/2020-09-15-home-assistant-tags/cards.jpg' alt='Photo of printed NFC cards'>
+打印的 NFC 卡片。<a href="/home-assistant/integrations/tag/#printing-tags">了解如何制作它们</a>
 </p>
 
 ## 开始扫描吧！

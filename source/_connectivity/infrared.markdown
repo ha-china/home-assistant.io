@@ -11,7 +11,7 @@ related:
 
 红外（IR）是一种不可见光，手持遥控器利用它向电视或空调等设备发送指令。红外只在视线范围内有效：信号无法穿透墙壁或家具。
 
-您可以从 Home Assistant 控制红外控制的设备，例如电视、空调、功放或回音壁，而无需触碰手持遥控器。您也可以将手持遥控器的信号发送到 Home Assistant。Home Assistant 通过[红外遥控适配器](#infrared-remote-adapters)实现这一点。要了解这些集成如何协同工作，请参阅[红外](/integrations/infrared/) {% term integration %}。
+您可以从 Home Assistant 控制红外控制的设备，例如电视、空调、功放或回音壁，而无需触碰手持遥控器。您也可以将手持遥控器的信号发送到 Home Assistant。Home Assistant 通过[红外遥控适配器](#infrared-remote-adapters)实现这一点。要了解这些集成如何协同工作，请参阅[红外](/home-assistant/integrations/infrared/) {% term integration %}。
 
 本页介绍您可以使用哪些遥控适配器、如何设置红外控制，以及遥控适配器的摆放位置。
 
@@ -21,11 +21,11 @@ related:
 
 - 对于某些设备，有现成的红外代理项目，您可以直接从浏览器安装。要查看可用项目，请参阅 [ESPHome 红外代理项目](https://esphome.io/projects/?type=irrf)。
 - 以下集成也提供红外遥控适配器：
-  - [Zigbee Home Automation](/integrations/zha/)：Zigbee 红外发射器和接收器。
-  - [Broadlink](/integrations/broadlink/#infrared)：带红外功能的 Broadlink 万能遥控器，例如 RM mini 和 RM4 pro。
-  - [Shelly](/integrations/shelly/#shelly-ir-controller-gen4)：内置红外功能的 Shelly 设备，例如 Shelly IR Controller Gen4。
-  - [SMLIGHT](/integrations/smlight/#infrared)：SLZB-Ultima 设备。
-  - [MQTT](/integrations/infrared.mqtt/)：通过 MQTT 连接的红外发射器和接收器。
+  - [Zigbee Home Automation](/home-assistant/integrations/zha/)：Zigbee 红外发射器和接收器。
+  - [Broadlink](/home-assistant/integrations/broadlink/#infrared)：带红外功能的 Broadlink 万能遥控器，例如 RM mini 和 RM4 pro。
+  - [Shelly](/home-assistant/integrations/shelly/#shelly-ir-controller-gen4)：内置红外功能的 Shelly 设备，例如 Shelly IR Controller Gen4。
+  - [SMLIGHT](/home-assistant/integrations/smlight/#infrared)：SLZB-Ultima 设备。
+  - [MQTT](/home-assistant/integrations/infrared.mqtt/)：通过 MQTT 连接的红外发射器和接收器。
 
 ## 在 Home Assistant 中设置红外控制
 
@@ -40,7 +40,7 @@ related:
 1. 将红外遥控适配器放置在红外控制设备的视线范围内。红外信号无法穿透墙壁或其他物体。更多详情，请参阅[关于设备摆放与覆盖范围](#about-device-placement-and-coverage)。
 2. 在 Home Assistant 中，为您的红外遥控适配器添加集成。Home Assistant 会为其提供的每个发射器和接收器创建一个单独的红外 {% term entity %}。
    - 要添加集成，请按照该集成文档中的步骤操作。
-3. 为您的红外控制设备添加集成，例如 [LG Infrared](/integrations/lg_infrared/)。要查找所有此类集成，请浏览[红外控制类别](/integrations/#infrared-controlled)。
+3. 为您的红外控制设备添加集成，例如 [LG Infrared](/home-assistant/integrations/lg_infrared/)。要查找所有此类集成，请浏览[红外控制类别](/home-assistant/integrations/#infrared-controlled)。
    - 要添加集成，请按照该集成文档中的步骤操作。
    - 在集成设置过程中，当询问使用哪个红外发射器时，请选择您的红外遥控适配器上的发射器。
 4. 如果您的红外控制设备分布在不同房间，请在家中放置多个红外遥控适配器。
@@ -97,7 +97,7 @@ related:
 
 ### 红外控制的设备
 
-您想要控制的电器，例如电视、空调、功放或回音壁。它监听红外信号，但不连接到您的网络。这些设备的集成列在[红外控制类别](/integrations/#infrared-controlled)中。
+您想要控制的电器，例如电视、空调、功放或回音壁。它监听红外信号，但不连接到您的网络。这些设备的集成列在[红外控制类别](/home-assistant/integrations/#infrared-controlled)中。
 
 ### 红外实体
 
@@ -140,7 +140,7 @@ related:
 要解决此问题，请尝试以下步骤：
 
 1. 检查红外控制设备选择了哪个发射器：
-   - 打开您的红外控制设备的集成，例如 [LG Infrared](/integrations/lg_infrared/)。
+   - 打开您的红外控制设备的集成，例如 [LG Infrared](/home-assistant/integrations/lg_infrared/)。
    - 确认所选发射器属于与设备在同一房间的红外遥控适配器。
 2. 如有需要，请选择距离设备最近的适配器上的发射器。
 3. 如果您的设备分布在多个房间，请在每个房间使用单独的红外遥控适配器：

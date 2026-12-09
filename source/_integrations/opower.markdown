@@ -162,7 +162,7 @@ ha_domain: opower
 {% enddetails %}
 
 您的 **Configure grid consumption** 现在应该如下所示：
-![Screenshot configure grid consumption](/images/integrations/opower/configure_grid_consumption.png)
+![Screenshot configure grid consumption](/home-assistant/images/integrations/opower/configure_grid_consumption.png)
 
 对于燃气：
 
@@ -172,11 +172,11 @@ ha_domain: opower
 4. 为 **entity with the total costs** 选择 **Opower {utility name} gas {account number} cost**。
 
 您的 **Configure gas consumption** 现在应该如下所示：
-![Screenshot configure gas consumption](/images/integrations/opower/configure_gas_consumption.png)
+![Screenshot configure gas consumption](/home-assistant/images/integrations/opower/configure_gas_consumption.png)
 
 完成上述更改后，您的（**{% my config_energy title="Settings > Dashboards > Energy" %}**）页面现在应该如下所示：
 
-![Screenshot Energy Configuration](/images/integrations/opower/energy_config.png)
+![Screenshot Energy Configuration](/home-assistant/images/integrations/opower/energy_config.png)
 
 ## 已知限制
 

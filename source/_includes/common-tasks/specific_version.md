@@ -23,7 +23,7 @@
 6. 选择 **执行动作**。
    - 结果：Home Assistant 会安装该版本并重新启动。
 
-您也可以使用命令行（CLI）。下面的示例展示了如何升级到 `{{current_version}}`。要了解如何在 Home Assistant 中开始使用命令行，请参阅 [SSH 应用设置说明](/common-tasks/os/#installing-and-using-the-ssh-app)。
+您也可以使用命令行（CLI）。下面的示例展示了如何升级到 `{{current_version}}`。要了解如何在 Home Assistant 中开始使用命令行，请参阅 [SSH 应用设置说明](/home-assistant/common-tasks/os/#installing-and-using-the-ssh-app)。
 
 ```bash
 ha core update --version {{current_version}} --backup
@@ -39,13 +39,13 @@ ha core update --version {{current_version}} --backup
 docker pull {{ site.installation.container }}:{{current_version}}
 ```
 
-**[然后，您需要使用新镜像重新创建容器。](/installation/linux#install-home-assistant-container)**
+**[然后，您需要使用新镜像重新创建容器。](/home-assistant/installation/linux#install-home-assistant-container)**
 
 {% endif %}
 
 #### 降级到较早的版本
 
-要回退到较早的版本，请恢复备份。请使用您在运行该版本时创建的备份。有关步骤，请参阅[恢复备份](/common-tasks/general/backups/#restoring-a-backup)。
+要回退到较早的版本，请恢复备份。请使用您在运行该版本时创建的备份。有关步骤，请参阅[恢复备份](/home-assistant/common-tasks/general/backups/#restoring-a-backup)。
 
 您也可以在不使用备份的情况下安装较早的版本。但这不会撤销较新版本对您的数据所做的更改。例如，某次更新可能会将您的数据库转换为新的格式，也可能会转换某些集成的设置。较早的版本无法读取新格式。这样，您的历史记录将停止记录，某些集成也无法加载。
 

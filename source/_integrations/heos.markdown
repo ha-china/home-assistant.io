@@ -10,7 +10,7 @@ ha_domain: heos
 
 ## 支持的功能
 
-- 为每个支持 HEOS 的产品（包括音箱、功放和接收机（Denon 和 Marantz））提供[媒体播放器](/integrations/media_player) {% term entities %}
+- 为每个支持 HEOS 的产品（包括音箱、功放和接收机（Denon 和 Marantz））提供[媒体播放器](/home-assistant/integrations/media_player) {% term entities %}
 - 查看当前正在播放的媒体
 - 控制播放模式（例如播放/暂停）、音量、静音和随机播放
 - 播放 HEOS 收藏夹、播放列表、快速选择和 URL
@@ -21,7 +21,7 @@ ha_domain: heos
 
 ## 前提条件
 
-1. 一台或多台[支持 HEOS 的产品](/integrations/heos#supported-devices)。
+1. 一台或多台[支持 HEOS 的产品](/home-assistant/integrations/heos#supported-devices)。
 2. 可选：一个 [HEOS 账户](https://support.denon.com/app/answers/detail/a_id/17041)，用于访问音乐服务、播放列表和收藏夹。
 
 {% include integrations/config_flow.md %}
@@ -57,7 +57,7 @@ Password:
 
 1. 转到 **{% my integrations icon title="Settings > Devices & services" %}**。
 2. 选择 **Denon HEOS**。点击三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reconfigure**。
-3. 输入新的[主机名或 IP 地址](/integrations/heos/#host)。
+3. 输入新的[主机名或 IP 地址](/home-assistant/integrations/heos/#host)。
 4. 点击 Submit 以完成重新配置。
 
 ## 移除
@@ -67,7 +67,7 @@ Password:
 1. 转到 **{% my integrations icon title="Settings > Devices & services" %}**。
 2. 选择 **Denon HEOS**。点击三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Delete**。
 
-除了标准的[媒体播放器动作](/integrations/media_player/#actions)之外，HEOS 集成还提供了控制分组音量和管理播放器队列的动作。
+除了标准的[媒体播放器动作](/home-assistant/integrations/media_player/#actions)之外，HEOS 集成还提供了控制分组音量和管理播放器队列的动作。
 
 {% include integrations/actions.md %}
 
@@ -214,7 +214,7 @@ data:
 
 {% note %}
 
-如果 HEOS 设备无法处理动作，动作可能会失败。例如，当队列为空时尝试调用 `media_player.clear_playlist` 将导致错误。为防止这种情况中断脚本或自动化，请在动作调用中设置 [`continue_on_error: true`](/docs/automation/building-blocks/#continuing-on-error)。
+如果 HEOS 设备无法处理动作，动作可能会失败。例如，当队列为空时尝试调用 `media_player.clear_playlist` 将导致错误。为防止这种情况中断脚本或自动化，请在动作调用中设置 [`continue_on_error: true`](/home-assistant/docs/automation/building-blocks/#continuing-on-error)。
 {% endnote %}
 
 ## 支持的设备
@@ -234,13 +234,13 @@ Denon 和 Marantz 目前没有发布支持 HEOS 的设备清单，但自 2013 �
 
 ## 已知限制
 
-- AVR 接收机功能（例如区域选择/控制和电源开/关）无法通过此集成进行控制。请使用[通用媒体播放器](/integrations/universal/#denon-avr--heos)将 AVR 接收机功能与此集成结合使用。
+- AVR 接收机功能（例如区域选择/控制和电源开/关）无法通过此集成进行控制。请使用[通用媒体播放器](/home-assistant/integrations/universal/#denon-avr--heos)将 AVR 接收机功能与此集成结合使用。
 - 不支持 {% term TTS %}。
 - 由于 HEOS 固件的限制，`play_media` 动作中可使用的 URL 的最大长度为 255 个字符。
 
 ## 日志和诊断
 
-HEOS 集成支持 [Home Assistant 调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。诊断信息在集成条目级别和设备级别均可用。
+HEOS 集成支持 [Home Assistant 调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。诊断信息在集成条目级别和设备级别均可用。
 
 ## 故障排除
 

@@ -11,11 +11,11 @@ categories:
 og_image: /images/blog/2018-02-0.63/components.png
 ---
 
-<a href='/integrations/#version/0.63'><img src='/images/blog/2018-02-0.63/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.63'><img src='/home-assistant/images/blog/2018-02-0.63/components.png' style='border: 0;box-shadow: none;'></a>
 
 ## 移除 Python 3.4 支持的日期已确定
 
-正如[十月份宣布的](/blog/2017/10/06/deprecating-python-3.4-support/)，我们将在 2018 年放弃对 Python 3.4 的支持。我们现在已经决定，在两个版本之后的 0.65 中，支持的最低 Python 版本将提升至 3.5.3。这不会影响大多数用户。如果您使用的是 Hass.io、最新的 Debian 稳定版（Stretch）或其衍生版本（Raspbian、Ubuntu），那么您已经没有问题。
+正如[十月份宣布的](/home-assistant/blog/2017/10/06/deprecating-python-3.4-support/)，我们将在 2018 年放弃对 Python 3.4 的支持。我们现在已经决定，在两个版本之后的 0.65 中，支持的最低 Python 版本将提升至 3.5.3。这不会影响大多数用户。如果您使用的是 Hass.io、最新的 Debian 稳定版（Stretch）或其衍生版本（Raspbian、Ubuntu），那么您已经没有问题。
 
 ## 实体注册表（Entity Registry）
 
@@ -85,10 +85,10 @@ og_image: /images/blog/2018-02-0.63/components.png
 - 最初 Canary 摄像头是按位置添加的，并且仅显示因运动而捕获的图像。现在它按设备添加（每个位置可以有多个设备）并支持实时流。([@snjoetw] - [#11949]) ([canary docs]) ([camera.canary docs]) (breaking change)
 - 避免 influxdb 填满连接池：influxdb 的 `retry_queue_limit` 配置变量不再有任何效果，可以移除。([@amelchio] - [#12182]) ([influxdb docs]) (breaking change)
 - 在 ([@OttoWinter] - [#12041]) 中修复了默认实体名称中的一些拼写错误。这导致以下 `entity_id` 变更：
-   - [七段数码管显示](/integrations/seven_segments)：`image_processing.seven_segement_ocr_[...]` → `image_processing.seven_segment_ocr_[...]`
-   - [Rain Bird 开关](/integrations/rainbird#switch)：`switch.sprinker_[...]` → `switch.sprinkler_[...]`
-   - [OpenEVSE 传感器](/integrations/openevse)：`sensor.ambient_termperature` → `sensor.ambient_temperature`
-   - [Fido](/integrations/fido)：`sensor.[...]_internaltional_remaining` → `sensor.[...]_international remaining`
+   - [七段数码管显示](/home-assistant/integrations/seven_segments)：`image_processing.seven_segement_ocr_[...]` → `image_processing.seven_segment_ocr_[...]`
+   - [Rain Bird 开关](/home-assistant/integrations/rainbird#switch)：`switch.sprinker_[...]` → `switch.sprinkler_[...]`
+   - [OpenEVSE 传感器](/home-assistant/integrations/openevse)：`sensor.ambient_termperature` → `sensor.ambient_temperature`
+   - [Fido](/home-assistant/integrations/fido)：`sensor.[...]_internaltional_remaining` → `sensor.[...]_international remaining`
 - 从 0.64 版本开始，Home Assistant 将默认清除超过 10 天的已记录状态历史。如果您想将记录的数据保留更长时间，必须配置保留天数：
     ```yaml
     recorder:

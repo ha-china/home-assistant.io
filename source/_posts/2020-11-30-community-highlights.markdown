@@ -14,7 +14,7 @@ Troy Hunt 已经跳进了我们这个精彩的世界，并在一系列博客文�
 
 ## Troy Hunt 用 Home Assistant 解密 IoT
 
-如果你以前从未听说过 Troy Hunt，他是一位网络安全专家，最广为人知的是创建了 ["Have I Been Pwned"][hibp]（[Home Assistant 集成](/integrations/haveibeenpwned/)）。
+如果你以前从未听说过 Troy Hunt，他是一位网络安全专家，最广为人知的是创建了 ["Have I Been Pwned"][hibp]（[Home Assistant 集成](/home-assistant/integrations/haveibeenpwned/)）。
 
 Troy 一直在深入探索 IoT 世界，并开始自动化他的家，使用的是……Home Assistant！
 
@@ -61,7 +61,7 @@ Troy 一直在深入探索 IoT 世界，并开始自动化他的家，使用的�
 <blockquote class="reddit-card" data-card-created="1606506801">
 <a href="https://www.reddit.com/r/homeassistant/comments/jw6g9m/now_lets_wall_mount_this_thing/">Now let's wall mount this thing.</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a>
 </blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 两者看起来都非常精致！感谢分享！
 
@@ -81,19 +81,19 @@ Troy 一直在深入探索 IoT 世界，并开始自动化他的家，使用的�
 
 12 月 13 日星期日，我们将回顾过去的一年；更重要的是，来自我们社区的演讲者计划了众多精彩的演讲，涵盖各种不同的主题：
 
-<a href="/conference"><img src='/images/conference/schedule.png' alt='Home Assistant Conference Schedule' class='no-shadow'></a>
+<a href="/home-assistant/conference"><img src='/home-assistant/images/conference/schedule.png' alt='Home Assistant Conference Schedule' class='no-shadow'></a>
 
 最重要的是，还将宣布一些新的、令人兴奋的内容！所以，千万别错过。
 
 <a class="btn" href="https://hopin.to/events/home-assistant-conference">Get your $1 ticket</a>
 
-或者，查看 [Home Assistant 大会页面](/conference)了解其他观看方式。
+或者，查看 [Home Assistant 大会页面](/home-assistant/conference)了解其他观看方式。
 
 ## 有下一期的建议吗？
 
 你是否见过（或制作过）使用 Home Assistant 实现的令人惊叹、有趣、独特、精彩、鼓舞人心、不寻常或搞笑的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

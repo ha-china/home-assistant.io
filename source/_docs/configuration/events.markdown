@@ -12,8 +12,8 @@ related:
 
 您可以通过两种方式使用事件：
 
-- 要在特定事件发生时启动自动化，请使用[**手动事件接收**](/triggers/event/)触发器。对于许多常见事件，使用更具体的触发器会更容易设置。例如，当灯打开时使用[**状态改变**](/triggers/state/)触发器，或者当 Home Assistant 启动时使用[**Home Assistant**](/triggers/homeassistant/)触发器。
-- 要在事件发生时查看它们，或者自己触发一个事件，请前往 {% my tools_events title="**Settings** > **Tools** > **Events**" %}。详情请参阅[事件选项卡](/docs/tools/dev-tools/#events-tab)。
+- 要在特定事件发生时启动自动化，请使用[**手动事件接收**](/home-assistant/triggers/event/)触发器。对于许多常见事件，使用更具体的触发器会更容易设置。例如，当灯打开时使用[**状态改变**](/home-assistant/triggers/state/)触发器，或者当 Home Assistant 启动时使用[**Home Assistant**](/home-assistant/triggers/homeassistant/)触发器。
+- 要在事件发生时查看它们，或者自己触发一个事件，请前往 {% my tools_events title="**Settings** > **Tools** > **Events**" %}。详情请参阅[事件选项卡](/home-assistant/docs/tools/dev-tools/#events-tab)。
 
 ## 事件与动作
 
@@ -25,13 +25,13 @@ related:
 2. 条件（可选）：自动化检查是否应该继续，例如，基于事件中的数据。
 3. 动作：自动化使某事发生。
 
-动作可以创建它们自己的事件。当执行诸如 `light.turn_on` 之类的动作时，Home Assistant 会触发一个 `call_service` 事件。如果灯随后打开，则会跟随一个 `state_changed` 事件。自动化中的其他步骤，例如延迟或条件，不会触发这些事件。要从自动化或脚本中触发事件，请使用[**触发手动事件**](/actions/event/)动作。
+动作可以创建它们自己的事件。当执行诸如 `light.turn_on` 之类的动作时，Home Assistant 会触发一个 `call_service` 事件。如果灯随后打开，则会跟随一个 `state_changed` 事件。自动化中的其他步骤，例如延迟或条件，不会触发这些事件。要从自动化或脚本中触发事件，请使用[**触发手动事件**](/home-assistant/actions/event/)动作。
 
-可视化自动化编辑器中的大多数触发器都建立在事件之上。例如，[**状态改变**](/triggers/state/)触发器会监听您所选实体的 `state_changed` 事件。当某物具有状态时，例如灯、门传感器或人的位置，请使用**状态改变**触发器。它比您自己监听事件更容易设置。
+可视化自动化编辑器中的大多数触发器都建立在事件之上。例如，[**状态改变**](/home-assistant/triggers/state/)触发器会监听您所选实体的 `state_changed` 事件。当某物具有状态时，例如灯、门传感器或人的位置，请使用**状态改变**触发器。它比您自己监听事件更容易设置。
 
-当没有可监听的状态时，请使用[**手动事件接收**](/triggers/event/)触发器：
+当没有可监听的状态时，请使用[**手动事件接收**](/home-assistant/triggers/event/)触发器：
 
-- 发生了不改变状态的事情，例如按下按钮。许多集成将这些表示为[事件实体](#event-entities)，但有些集成会在事件总线上触发事件。例如，请参阅 [deCONZ 事件](/integrations/deconz/#finding-your-events)。
+- 发生了不改变状态的事情，例如按下按钮。许多集成将这些表示为[事件实体](#event-entities)，但有些集成会在事件总线上触发事件。例如，请参阅 [deCONZ 事件](/home-assistant/integrations/deconz/#finding-your-events)。
 - 一个脚本或自动化使用**触发手动事件**动作触发您自己的事件，而另一个自动化对其做出反应。
 - Home Assistant 本身发生了变化，例如添加了用户或集成完成加载。
 
@@ -43,12 +43,12 @@ related:
 
 ### 事件实体
 
-状态改变事件与[事件实体](/integrations/event/)不同。事件实体是一种表示已发生事情的实体，例如按下按钮。与所有其他实体一样，它也会产生状态改变事件。
+状态改变事件与[事件实体](/home-assistant/integrations/event/)不同。事件实体是一种表示已发生事情的实体，例如按下按钮。与所有其他实体一样，它也会产生状态改变事件。
 
 两者各有自己的触发器：
 
-- 要从事件总线上的事件启动自动化，请使用[**手动事件接收**](/triggers/event/)触发器。
-- 要在事件实体（例如门铃）检测到特定类型的事件时启动自动化，请使用[**事件接收**](/triggers/event.received/)触发器。
+- 要从事件总线上的事件启动自动化，请使用[**手动事件接收**](/home-assistant/triggers/event/)触发器。
+- 要在事件实体（例如门铃）检测到特定类型的事件时启动自动化，请使用[**事件接收**](/home-assistant/triggers/event.received/)触发器。
 
 ## 每个事件中的字段
 
@@ -142,7 +142,7 @@ related:
 
 这些事件不包含额外的数据。
 
-要在 Home Assistant 启动时触发自动化，请使用 [Home Assistant 触发器](/triggers/homeassistant/)，而不是监听这些事件。
+要在 Home Assistant 启动时触发自动化，请使用 [Home Assistant 触发器](/home-assistant/triggers/homeassistant/)，而不是监听这些事件。
 
 ### `homeassistant_stop`, `homeassistant_final_write`, `homeassistant_close`
 
@@ -156,7 +156,7 @@ related:
 
 您不能在自动化中使用 `homeassistant_final_write` 和 `homeassistant_close`，因为在它们触发时自动化引擎已经停止。
 
-要在 Home Assistant 停止时触发自动化，请使用 [Home Assistant 触发器](/triggers/homeassistant/)，而不是监听这些事件。
+要在 Home Assistant 停止时触发自动化，请使用 [Home Assistant 触发器](/home-assistant/triggers/homeassistant/)，而不是监听这些事件。
 
 ### `label_registry_updated`
 
@@ -198,7 +198,7 @@ related:
 
 ### `state_changed`
 
-当实体的状态或属性发生变化时会触发此事件。它包含实体标识符以及实体的 `new_state` 和 `old_state`，均为[状态对象](/topics/state_object/)。
+当实体的状态或属性发生变化时会触发此事件。它包含实体标识符以及实体的 `new_state` 和 `old_state`，均为[状态对象](/home-assistant/topics/state_object/)。
 
 - `entity_id`：已更改实体的标识符。示例：`light.kitchen`。
 - `old_state`：实体更改之前的状态。如果状态是首次设置，则为 `null`。
@@ -209,7 +209,7 @@ related:
 当实体再次报告其状态，但状态及其属性均未改变时会触发此事件。例如，传感器发送与之前相同的温度。
 
 - `entity_id`：实体的标识符。示例：`sensor.outdoor_temperature`。
-- `new_state`：实体的当前状态，作为[状态对象](/topics/state_object/)。
+- `new_state`：实体的当前状态，作为[状态对象](/home-assistant/topics/state_object/)。
 - `last_reported`：状态被报告的时间。
 - `old_last_reported`：在此之前状态被报告的时间。
 
@@ -241,7 +241,7 @@ related:
 
 ### `automation_reloaded`
 
-集成：[`automation`](/integrations/automation/)
+集成：[`automation`](/home-assistant/integrations/automation/)
 
 当自动化被重新加载并因此可能已更改时会触发此事件。
 
@@ -249,7 +249,7 @@ related:
 
 ### `automation_triggered`
 
-集成：[`automation`](/integrations/automation/)
+集成：[`automation`](/home-assistant/integrations/automation/)
 
 当自动化被触发时会触发此事件。
 
@@ -261,7 +261,7 @@ related:
 
 ### `scene_reloaded`
 
-集成：[`homeassistant`](/integrations/homeassistant/)
+集成：[`homeassistant`](/home-assistant/integrations/homeassistant/)
 
 当场景被重新加载并因此可能已更改时会触发此事件。
 
@@ -269,7 +269,7 @@ related:
 
 ### `script_started`
 
-集成：[`script`](/integrations/script/)
+集成：[`script`](/home-assistant/integrations/script/)
 
 当脚本运行时会触发此事件。脚本可以由用户或自动化启动。由此产生的变化可以被追踪，因为所有相关的事件都将与此事件共享相同的上下文。
 

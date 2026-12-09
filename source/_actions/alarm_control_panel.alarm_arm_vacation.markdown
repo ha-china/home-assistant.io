@@ -74,7 +74,7 @@ code:
 - **布防报警器度假模式**动作适用于 Home Assistant 中任何支持度假模式的报警控制面板{% term entity %}。
 - 度假模式专为长时间外出而设计。根据你的报警面板不同，它会以更高的灵敏度或更长的警报器持续时间来激活所有传感器和区域。
 - 是否需要密码取决于你的报警面板及其配置。
-- 对于较短的出行，[布防报警器离家模式](/actions/alarm_control_panel.alarm_arm_away/)通常就足够了。当你返回时要撤防，请使用[撤防报警器](/actions/alarm_control_panel.alarm_disarm/)。
+- 对于较短的出行，[布防报警器离家模式](/home-assistant/actions/alarm_control_panel.alarm_arm_away/)通常就足够了。当你返回时要撤防，请使用[撤防报警器](/home-assistant/actions/alarm_control_panel.alarm_disarm/)。
 
 {% include actions/try_it.md %}
 

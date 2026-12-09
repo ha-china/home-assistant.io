@@ -68,7 +68,7 @@ floor_id_or_name:
 ## 背景知识
 
 - 当楼层不存在或没有分配任何区域时，返回空列表。
-- 返回的是区域 ID，而不是人类可读的名称。使用 [`area_name`](/template-functions/area_name/) 获取名称。
+- 返回的是区域 ID，而不是人类可读的名称。使用 [`area_name`](/home-assistant/template-functions/area_name/) 获取名称。
 
 {% include template_functions/try_it.md %}
 
@@ -86,7 +86,7 @@ output: "3"
 
 ### 列出某个楼层上的区域名称
 
-遍历某个楼层上的所有区域，并使用 [`area_name`](/template-functions/area_name/) 显示它们的名称。
+遍历某个楼层上的所有区域，并使用 [`area_name`](/home-assistant/template-functions/area_name/) 显示它们的名称。
 
 {% example %}
 template: |
@@ -102,7 +102,7 @@ output: |
 
 ### 检查某个楼层上是否有区域存在移动
 
-遍历某个楼层上的所有区域，检查是否有区域存在处于活动状态的移动 {% term sensor %}。这会使用 [`area_entities`](/template-functions/area_entities/) 获取每个区域的实体。
+遍历某个楼层上的所有区域，检查是否有区域存在处于活动状态的移动 {% term sensor %}。这会使用 [`area_entities`](/home-assistant/template-functions/area_entities/) 获取每个区域的实体。
 
 {% example %}
 template: |

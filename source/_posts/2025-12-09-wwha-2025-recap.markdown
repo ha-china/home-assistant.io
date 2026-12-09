@@ -9,16 +9,16 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2025-12-wwha-recap/art.webp
 ---
-<img src='/images/blog/2025-12-wwha-recap/art.webp' style='border: 0;box-shadow: none;' alt="More devices, more choice: celebrating a massive year for certification">
+<img src='/home-assistant/images/blog/2025-12-wwha-recap/art.webp' style='border: 0;box-shadow: none;' alt="More devices, more choice: celebrating a massive year for certification">
 
 如果您正在寻找一款与 Home Assistant 完美配合的设备，*那么我正好有个项目要推荐给您*。[Works with Home Assistant](https://works-with.home-assistant.io/) 是我们的认证计划，确保设备能够无缝地在本地运行，并且都有值得信赖的品牌作为后盾。
 
-您知道吗？今年 Works with Home Assistant 计划在 12 个月内认证了 12 家合作伙伴？这比自[该计划于 2022 年启动](/blog/2022/07/12/partner-program/)以来两年间认证的数量还要多！如今完整的设备列表已经长得惊人（[幸好我们做了搜索功能](https://works-with.home-assistant.io/certified-products/)）。为了在短短一年内实现这一切，幕后发生了许多重要的事情。
+您知道吗？今年 Works with Home Assistant 计划在 12 个月内认证了 12 家合作伙伴？这比自[该计划于 2022 年启动](/home-assistant/blog/2022/07/12/partner-program/)以来两年间认证的数量还要多！如今完整的设备列表已经长得惊人（[幸好我们做了搜索功能](https://works-with.home-assistant.io/certified-products/)）。为了在短短一年内实现这一切，幕后发生了许多重要的事情。
 <!--more-->
 
 ## 转型为非营利基金会
 
-2024 年 8 月，[Open Home Foundation 接管了](/blog/2024/08/08/works-with-home-assistant-becomes-part-ohf/) Works with Home Assistant。这有助于强调该计划并非商业项目：它的存在仅仅是为了将我们的用户与支持基金会[隐私、选择和可持续性核心价值观](https://www.openhomefoundation.org/about/)的品牌联系起来。
+2024 年 8 月，[Open Home Foundation 接管了](/home-assistant/blog/2024/08/08/works-with-home-assistant-becomes-part-ohf/) Works with Home Assistant。这有助于强调该计划并非商业项目：它的存在仅仅是为了将我们的用户与支持基金会[隐私、选择和可持续性核心价值观](https://www.openhomefoundation.org/about/)的品牌联系起来。
 
 在将该计划移交给基金会时，我们也借此机会强化了流程，制定了严谨的法律合同，确保每个加入该计划的合作伙伴正式承诺为用户提供长期支持和便捷更新等事项。
 
@@ -35,7 +35,7 @@ og_image: /images/blog/2025-12-wwha-recap/art.webp
 上周，我们发布了新版[可搜索认证设备列表](https://works-with.home-assistant.io/certified-products/)的首个版本。以前，您必须四处搜寻信息，查看集成页面或翻阅发布博客，才能知道某台设备是否经过认证。现在，认证设备会集中在一个易于使用的位置保持更新，并提供额外信息，包括设备可购买的地区、我们认证所依据的协议，以及关于我们仍在开发的次要功能的说明。
 
 <p class="img">
-    <img src="/images/blog/2025-12-wwha-recap/wwha-device-list.webp" alt="So many (useful) columns!">
+    <img src="/home-assistant/images/blog/2025-12-wwha-recap/wwha-device-list.webp" alt="So many (useful) columns!">
     这么多（有用的）列！
 </p>
 
@@ -46,7 +46,7 @@ og_image: /images/blog/2025-12-wwha-recap/art.webp
 由于徽标是您浏览产品时的重要信号，我们决定将其简化，只专注于这一品质标志。现在我们只有两个版本：彩色徽标和单色设计，在任何包装上都更易于辨认。
 
 <p class="img">
-    <img src="/images/blog/2025-12-wwha-recap/switchbot-badge.webp" alt="We love to see the new badge being used IRL!">
+    <img src="/home-assistant/images/blog/2025-12-wwha-recap/switchbot-badge.webp" alt="We love to see the new badge being used IRL!">
     我们很高兴看到新徽标在现实中被使用！
 </p>
 
@@ -57,7 +57,7 @@ og_image: /images/blog/2025-12-wwha-recap/art.webp
 这种对包容性的承诺是我们将加入该计划的年费刻意保持在较低水平的重要原因，每年仅为 500 瑞士法郎（按合作伙伴计算，而非按设备计算）。我们希望确保每个认同我们愿景的人都能加入 Works with Home Assistant。
 
 <p class="img">
-    <img src="/images/blog/2025-12-wwha-recap/ifa-apollo.webp" alt="Some of our team visiting the Apollo booth at IFA Berlin in September.">
+    <img src="/home-assistant/images/blog/2025-12-wwha-recap/ifa-apollo.webp" alt="Some of our team visiting the Apollo booth at IFA Berlin in September.">
     我们团队的部分成员在 9 月参观柏林 IFA 展会上的 Apollo 展位。
 </p>
 
@@ -72,7 +72,7 @@ og_image: /images/blog/2025-12-wwha-recap/art.webp
 因为我们能够提前看到并测试新设备，并在此过程中收到认证合作伙伴的反馈，所以我们得以一窥供应商对 2026 年及以后的规划。这使我们能够审视我们的产品路线图，看看需要在哪些方面与市场创新保持一致。通过测试今天的设备，我们正在塑造明天的 Home Assistant 功能！
 
 <p class="img">
-    <img src="/images/blog/2025-12-wwha-recap/sotoh-2025.webp" alt="Spot one of the certified cameras in our State of the Open Home segment">
+    <img src="/home-assistant/images/blog/2025-12-wwha-recap/sotoh-2025.webp" alt="Spot one of the certified cameras in our State of the Open Home segment">
     在我们的 State of the Open Home 环节中找一找认证摄像头
 </p>
 
@@ -93,14 +93,14 @@ og_image: /images/blog/2025-12-wwha-recap/art.webp
 我们一直在加大在全球各地聚会和活动中的参与度，以便分享最新进展并收集您的宝贵反馈。从拉斯维加斯 CES 这样的大型贸易展会到小型本地聚会，您都可以期待看到我们的身影！我们也希望在线上做到这一点，您可以在直播或评论中向合作伙伴提问——请留意未来更多此类活动。
 
 <p class="img">
-    <img src="/images/blog/2025-12-wwha-recap/meetup-san-diego.webp" alt="San Diego Meetup">
+    <img src="/home-assistant/images/blog/2025-12-wwha-recap/meetup-san-diego.webp" alt="San Diego Meetup">
     圣地亚哥聚会
 </p>
 
 ## 迈向 2026
 
-以上就是 2025 年的（简要）总结。至于 2026 年，我们希望以一些我们一直在努力合作的优秀 Zigbee 合作伙伴拉开序幕——尤其是在 [Connect ZBT-2](/connect/zbt-2/) 精彩发布之后。尽管 Zigbee 是历史最悠久的协议之一，但它实际上是我们最难测试和认证的协议之一，因为许多设备的运行超出了官方规范。这意味着我们的团队和合作伙伴需要做大量准备工作，才能使设备达到可测试的状态——但在此过程中，我们正在为所有人推动功能上的重大改进！
+以上就是 2025 年的（简要）总结。至于 2026 年，我们希望以一些我们一直在努力合作的优秀 Zigbee 合作伙伴拉开序幕——尤其是在 [Connect ZBT-2](/home-assistant/connect/zbt-2/) 精彩发布之后。尽管 Zigbee 是历史最悠久的协议之一，但它实际上是我们最难测试和认证的协议之一，因为许多设备的运行超出了官方规范。这意味着我们的团队和合作伙伴需要做大量准备工作，才能使设备达到可测试的状态——但在此过程中，我们正在为所有人推动功能上的重大改进！
 
 我们还希望提高全球覆盖率，这样无论身处哪个地区，每位 Home Assistant 用户都能有丰富的认证设备可供选择。这意味着我们正在积极寻找能够覆盖欧洲和北美以外地区的合作伙伴，提供智能插座和照明等日常必需品。
 
-一如既往，所有即将发生的事情都会[在这里](/blog/categories/works-with-home-assistant/)报道——敬请关注更新……并预祝我们在 2026 年认证更多设备！🎉🥳🎊
+一如既往，所有即将发生的事情都会[在这里](/home-assistant/blog/categories/works-with-home-assistant/)报道——敬请关注更新……并预祝我们在 2026 年认证更多设备！🎉🥳🎊

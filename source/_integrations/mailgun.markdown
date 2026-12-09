@@ -4,7 +4,7 @@ ha_release: 0.38
 ha_domain: mailgun
 ---
 
-要能够接收来自 Mailgun 的 webhook，您的 Home Assistant 实例需要可以从互联网访问，并且您需要[配置](/integrations/homeassistant/#allowlist_external_urls)外部 URL。
+要能够接收来自 Mailgun 的 webhook，您的 Home Assistant 实例需要可以从互联网访问，并且您需要[配置](/home-assistant/integrations/homeassistant/#allowlist_external_urls)外部 URL。
 
 要进行设置，请进入配置界面中的集成页面并找到 Mailgun。点击配置。按照屏幕上的说明配置 Mailgun。
 

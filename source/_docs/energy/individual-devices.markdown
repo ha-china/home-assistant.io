@@ -25,19 +25,19 @@ Home Assistant 可以将单个设备的能耗集成到 Home Assistant 中。这�
 - 测量流向特定电器水流量的管道式流量计。
 - 能自行上报用水量的智能电器（如洗衣机和洗碗机）。
 
-有关水表硬件和集成的更多信息，请参阅[用水量文档](/docs/energy/water/)。
+有关水表硬件和集成的更多信息，请参阅[用水量文档](/home-assistant/docs/energy/water/)。
 
 ## 用于燃气监测的硬件
 
 许多使用燃气的智能电器（如热泵）会将其消耗量上报给 Home Assistant。
 
-有关燃气表硬件和集成的更多信息，请参阅[燃气用量文档](/docs/energy/gas/)。
+有关燃气表硬件和集成的更多信息，请参阅[燃气用量文档](/home-assistant/docs/energy/gas/)。
 
 ## 带有功率（W）传感器的设备
 
-一些智能设备（如空调机组和锅炉）只提供以瓦特为单位的功率传感器。你可以将此类设备及其功率传感器添加到**能源**仪表盘中，并创建一个根据功率计算能耗的能量传感器。详情请参阅[使用功率传感器或流量传感器](/docs/energy/faq/#using-a-power-sensor-or-a-flow-rate-sensor)。如果你想自行选择该传感器的设置，可以先使用 [Integration (Riemann sum integral) 集成](/integrations/integration/#energy)创建它，然后将其作为单个设备添加。有关设置用于**能源**仪表盘的实体的信息，请参阅[排查缺失的实体](/docs/energy/faq/#symptom-the-sensor-doesnt-appear-in-the-selection-list)。
+一些智能设备（如空调机组和锅炉）只提供以瓦特为单位的功率传感器。你可以将此类设备及其功率传感器添加到**能源**仪表盘中，并创建一个根据功率计算能耗的能量传感器。详情请参阅[使用功率传感器或流量传感器](/home-assistant/docs/energy/faq/#using-a-power-sensor-or-a-flow-rate-sensor)。如果你想自行选择该传感器的设置，可以先使用 [Integration (Riemann sum integral) 集成](/home-assistant/integrations/integration/#energy)创建它，然后将其作为单个设备添加。有关设置用于**能源**仪表盘的实体的信息，请参阅[排查缺失的实体](/home-assistant/docs/energy/faq/#symptom-the-sensor-doesnt-appear-in-the-selection-list)。
 
-<img src='/images/docs/energy/devices.png' alt='Graphic showing energy flowing from the home to individual devices.' style='border: 0;box-shadow: none; display: block; max-height: 400px; margin: 0 auto;'>
+<img src='/home-assistant/images/docs/energy/devices.png' alt='Graphic showing energy flowing from the home to individual devices.' style='border: 0;box-shadow: none; display: block; max-height: 400px; margin: 0 auto;'>
 
 ## 上游设备与层级关系
 

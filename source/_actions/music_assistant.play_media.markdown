@@ -8,7 +8,7 @@ related_actions:
   - music_assistant.transfer_queue
 ---
 
-使用此动作在 Music Assistant 播放器上播放媒体。它比标准的[播放媒体](/integrations/media_player/#action-play-media)动作提供更多控制：您可以一次将多个项目加入队列、指定特定的曲目或专辑，并开启电台模式以用相似曲目填充队列。
+使用此动作在 Music Assistant 播放器上播放媒体。它比标准的[播放媒体](/home-assistant/integrations/media_player/#action-play-media)动作提供更多控制：您可以一次将多个项目加入队列、指定特定的曲目或专辑，并开启电台模式以用相似曲目填充队列。
 
 {% include actions/ui_header.md %}
 

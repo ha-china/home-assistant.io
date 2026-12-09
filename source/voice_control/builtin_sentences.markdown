@@ -23,8 +23,8 @@ Home Assistant 自带由社区贡献、支持[数十种语言](https://contribut
 
 ## 前提条件
 
-- 你想用 Assist 控制的实体必须已[暴露给 Assist](/voice_control/voice_remote_expose_devices/)。
-- 使用实体或区域（area）的名称时，请确保与它们在 Home Assistant 中定义的名称完全一致，或者[创建一个别名](/voice_control/aliases/)。
+- 你想用 Assist 控制的实体必须已[暴露给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)。
+- 使用实体或区域（area）的名称时，请确保与它们在 Home Assistant 中定义的名称完全一致，或者[创建一个别名](/home-assistant/voice_control/aliases/)。
 
 ## 设备控制
 
@@ -100,7 +100,7 @@ Home Assistant 自带由社区贡献、支持[数十种语言](https://contribut
 - *volume up*
 - *turn up the volume in the living room*
 
-要按名称播放媒体，请使用能够搜索你想要播放的媒体类型的媒体播放器。[Music Assistant](/integrations/music_assistant/)、[Sonos](/integrations/sonos/) 和 [Jellyfin](/integrations/jellyfin/) 支持不同类型媒体的搜索。
+要按名称播放媒体，请使用能够搜索你想要播放的媒体类型的媒体播放器。[Music Assistant](/home-assistant/integrations/music_assistant/)、[Sonos](/home-assistant/integrations/sonos/) 和 [Jellyfin](/home-assistant/integrations/jellyfin/) 支持不同类型媒体的搜索。
 
 - *play the track Bohemian Rhapsody*
 - *play the song Bohemian Rhapsody in the kitchen*
@@ -110,7 +110,7 @@ Home Assistant 自带由社区贡献、支持[数十种语言](https://contribut
 - *return rover to base*
 - *start rover*
 
-要让吸尘器前往某个区域清扫，吸尘器必须支持区域清扫功能，并且其区域必须已映射到 Home Assistant 区域。具体步骤请参阅[将吸尘器区域映射到 Home Assistant 区域](/integrations/vacuum/#mapping-your-vacuum-areas-to-home-assistant-areas)。
+要让吸尘器前往某个区域清扫，吸尘器必须支持区域清扫功能，并且其区域必须已映射到 Home Assistant 区域。具体步骤请参阅[将吸尘器区域映射到 Home Assistant 区域](/home-assistant/integrations/vacuum/#mapping-your-vacuum-areas-to-home-assistant-areas)。
 
 - *clean the living room*
 - *vacuum in here*
@@ -151,22 +151,22 @@ Home Assistant 自带由社区贡献、支持[数十种语言](https://contribut
 ## 广播
 
 - *broadcast that dinner is ready*
-  - 在所有其他可以播放公告的语音卫星上播放该消息。例如，[Home Assistant Voice Preview Edition](/voice-pe/) 就可以。通过[网络电话（Voice over IP）](/integrations/voip/)连接的模拟电话则不会收到该消息。
+  - 在所有其他可以播放公告的语音卫星上播放该消息。例如，[Home Assistant Voice Preview Edition](/home-assistant/voice-pe/) 就可以。通过[网络电话（Voice over IP）](/home-assistant/integrations/voip/)连接的模拟电话则不会收到该消息。
 
-内置对话代理（conversation agent）总是在所有这些语音卫星上播放消息。要只在某个区域或某一层楼播放，请使用带有[**设备控制**](/integrations/llm/#sets-of-ai-tools) AI 工具集的 AI {% term "conversation agent" %}。然后你就可以说，例如：
+内置对话代理（conversation agent）总是在所有这些语音卫星上播放消息。要只在某个区域或某一层楼播放，请使用带有[**设备控制**](/home-assistant/integrations/llm/#sets-of-ai-tools) AI 工具集的 AI {% term "conversation agent" %}。然后你就可以说，例如：
 
 - *tell the kitchen that dinner is ready*
   - 在名为 Kitchen 的区域中的语音卫星上播放该消息。
 - *broadcast on the upstairs floor that the movie starts*
   - 在名为 Upstairs 的楼层上所有区域的语音卫星上播放该消息。
 
-如果语音卫星或其设备被分配到某个区域，则该语音卫星就位于该区域。你无需将语音卫星暴露给 Assist。你正在与之对话的语音卫星不会播放该消息。详情请参阅[设备控制 AI 工具列表](/integrations/llm/#list-of-device-control-ai-tools)中的 **Broadcast message** AI 工具。
+如果语音卫星或其设备被分配到某个区域，则该语音卫星就位于该区域。你无需将语音卫星暴露给 Assist。你正在与之对话的语音卫星不会播放该消息。详情请参阅[设备控制 AI 工具列表](/home-assistant/integrations/llm/#list-of-device-control-ai-tools)中的 **Broadcast message** AI 工具。
 
 ## 定时器
 
-使用 Assist 创建的定时器是语音定时器。它们与[定时器辅助元素（Timer helper）](/integrations/timer/)实体（`timer.*`）是分开的。在受支持的语音卫星上，例如包括 [Home Assistant Voice Preview Edition](/voice-pe/) 在内的 [ESPHome](/integrations/esphome/) 语音卫星，语音定时器会通过一个[定时器列表（Timer list）](/integrations/timer_list/)实体暴露出来，你可以在仪表盘、脚本和自动化中查看和控制它。
+使用 Assist 创建的定时器是语音定时器。它们与[定时器辅助元素（Timer helper）](/home-assistant/integrations/timer/)实体（`timer.*`）是分开的。在受支持的语音卫星上，例如包括 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/) 在内的 [ESPHome](/home-assistant/integrations/esphome/) 语音卫星，语音定时器会通过一个[定时器列表（Timer list）](/home-assistant/integrations/timer_list/)实体暴露出来，你可以在仪表盘、脚本和自动化中查看和控制它。
 
-语音定时器属于你启动它的那个{% term "voice satellite" %}。该语音卫星必须支持定时器。例如，[Home Assistant Voice Preview Edition](/voice-pe/) 支持定时器，而 Home Assistant 中的 Assist 对话框则不支持。如果你在不支持定时器的设备上启动定时器，Assist 会回复该设备不支持定时器。
+语音定时器属于你启动它的那个{% term "voice satellite" %}。该语音卫星必须支持定时器。例如，[Home Assistant Voice Preview Edition](/home-assistant/voice-pe/) 支持定时器，而 Home Assistant 中的 Assist 对话框则不支持。如果你在不支持定时器的设备上启动定时器，Assist 会回复该设备不支持定时器。
 
 ### 启动
 
@@ -209,7 +209,7 @@ Home Assistant 自带由社区贡献、支持[数十种语言](https://contribut
 
 <p class='img'><lite-youtube videoid="v3mNdTsX4J0" videotitle="Voice timers with countdown text and loading bar"></lite-youtube>在 S3-Box-3B 上运行的定时器，带有倒计时文本和加载条！</p>
 
-要了解如何进行此设置，请参阅 [ESP32-S3-Box-3B 教程](/voice_control/s3_box_voice_assistant/)。
+要了解如何进行此设置，请参阅 [ESP32-S3-Box-3B 教程](/home-assistant/voice_control/s3_box_voice_assistant/)。
 
 ### 将定时器与设备控制结合以添加延迟
 
@@ -242,7 +242,7 @@ Assist 回复 "Sorry, I couldn't understand that"。
 1. 测试该句子：
    - 前往 {% my tools_assist title="**Settings** > **Tools** > **Assist**" %}。
    - 选择你的语言，输入该句子，然后选择 **Parse sentences**。
-   - 如果结果显示 **No intent matched**，则 Assist 无法理解该句子。有关句子解析器的更多信息，请参阅[在不运行的情况下测试句子](/voice_control/troubleshooting/#testing-a-sentence-without-running-it)。
+   - 如果结果显示 **No intent matched**，则 Assist 无法理解该句子。有关句子解析器的更多信息，请参阅[在不运行的情况下测试句子](/home-assistant/voice_control/troubleshooting/#testing-a-sentence-without-running-it)。
 2. 查看适用于你的语言的已测试句子。
    - 在 GitHub 上，打开 [tests](https://github.com/OHF-Voice/intents/tree/main/tests) 文件夹，然后打开你的语言的文件夹。例如，英语为 `en`。
    - 其中的每个文件夹都以一个{% term intent %}命名。例如，`HassTurnOn` 用于打开设备，`HassLightSet` 用于更改灯光的亮度或颜色。
@@ -263,7 +263,7 @@ Assist 回复 "Sorry, I couldn't understand that"。
    - 该语法在[模板句子语法文档](https://contributors.home-assistant.io/translate/voice/template-syntax/)中有详细说明。
 4. 改写你的句子以匹配其中某个句子，然后像步骤 1 中那样再次测试。
    - 结果：句子解析器会显示你的句子所针对的意图和实体。
-5. 如果没有内置句子符合需求，请添加你自己的句子。具体步骤请参阅[创建你自己的句子](/voice_control/custom_sentences/)。
+5. 如果没有内置句子符合需求，请添加你自己的句子。具体步骤请参阅[创建你自己的句子](/home-assistant/voice_control/custom_sentences/)。
 
 {% enddetails %}
 
@@ -280,7 +280,7 @@ Assist 理解了该句子，但 Home Assistant 中没有名称与你所用名称
 #### 解决方法
 
 1. 请使用与 Home Assistant 中定义完全一致的实体或区域名称。
-2. 如果你习惯用其他名称称呼它，请将该名称添加为别名。具体步骤请参阅[创建别名](/voice_control/aliases/)。
+2. 如果你习惯用其他名称称呼它，请将该名称添加为别名。具体步骤请参阅[创建别名](/home-assistant/voice_control/aliases/)。
 3. 再次说出该句子。
    - 结果：Assist 会执行你的要求。
 
@@ -298,7 +298,7 @@ Assist 找到了该{% term entity %}，但该实体未暴露给 Assist。Assist 
 
 #### 解决方法
 
-1. 将该实体暴露给 Assist。具体步骤请参阅[将实体暴露给语音助手](/voice_control/voice_remote_expose_devices/)。
+1. 将该实体暴露给 Assist。具体步骤请参阅[将实体暴露给语音助手](/home-assistant/voice_control/voice_remote_expose_devices/)。
 2. 再次说出该句子。
    - 结果：Assist 会执行你的要求。
 
@@ -312,12 +312,12 @@ Assist 找到了该{% term entity %}，但该实体未暴露给 Assist。Assist 
 
 #### 描述
 
-实体的名称同时也描述了一种设备类型，例如 `Light` 或 `Fan`。如果该实体不在你的句子所指向的区域或楼层中，Assist 会转而控制那里的相匹配实体。如果你没有说出区域或楼层，则默认为语音卫星所在的区域。详情请参阅[当名称同时描述一种设备类型时](/voice_control/aliases/#when-a-name-also-describes-a-kind-of-device)。
+实体的名称同时也描述了一种设备类型，例如 `Light` 或 `Fan`。如果该实体不在你的句子所指向的区域或楼层中，Assist 会转而控制那里的相匹配实体。如果你没有说出区域或楼层，则默认为语音卫星所在的区域。详情请参阅[当名称同时描述一种设备类型时](/home-assistant/voice_control/aliases/#when-a-name-also-describes-a-kind-of-device)。
 
 #### 解决方法
 
 1. 在句子中说出实体所在的区域或楼层。例如，"turn on the kitchen light"。
-2. 如果你想从任何地方控制该实体，请给它起一个不描述设备类型的名称或别名，例如 `Desk lamp`。具体步骤请参阅[为实体添加别名](/voice_control/aliases/#adding-an-alias-of-an-entity)。
+2. 如果你想从任何地方控制该实体，请给它起一个不描述设备类型的名称或别名，例如 `Desk lamp`。具体步骤请参阅[为实体添加别名](/home-assistant/voice_control/aliases/#adding-an-alias-of-an-entity)。
 3. 再次说出该句子。
    - 结果：Assist 会控制该实体。
 
@@ -325,4 +325,4 @@ Assist 找到了该{% term entity %}，但该实体未暴露给 Assist。Assist 
 
 ## 更多句子
 
-你可以扩展[内置句子](https://github.com/home-assistant/intents/tree/main/sentences)，或者[添加你自己的句子](/voice_control/custom_sentences)，以触发 Home Assistant 中的任何动作。
+你可以扩展[内置句子](https://github.com/home-assistant/intents/tree/main/sentences)，或者[添加你自己的句子](/home-assistant/voice_control/custom_sentences)，以触发 Home Assistant 中的任何动作。

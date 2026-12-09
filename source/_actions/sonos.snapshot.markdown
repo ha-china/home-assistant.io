@@ -7,10 +7,10 @@ related_actions:
   - sonos.restore
 ---
 
-使用此动作保存一台或多台 Sonos 音箱当前正在播放的内容。稍后可以使用[恢复](/actions/sonos.restore/)动作将其恢复。当你想中断播放以播放门铃声音或通知，然后从上次中断的地方继续时，这非常实用。
+使用此动作保存一台或多台 Sonos 音箱当前正在播放的内容。稍后可以使用[恢复](/home-assistant/actions/sonos.restore/)动作将其恢复。当你想中断播放以播放门铃声音或通知，然后从上次中断的地方继续时，这非常实用。
 
 {% note %}
-播放队列不属于快照的一部分，在恢复之前必须保持不变。使用[播放媒体](/actions/media_player.play_media/)动作播放通知声音（包括[文本转语音](/integrations/tts/)播报）是安全的。
+播放队列不属于快照的一部分，在恢复之前必须保持不变。使用[播放媒体](/home-assistant/actions/media_player.play_media/)动作播放通知声音（包括[文本转语音](/home-assistant/integrations/tts/)播报）是安全的。
 {% endnote %}
 
 {% include actions/ui_header.md %}

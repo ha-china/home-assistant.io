@@ -16,7 +16,7 @@ TL;DR：我们代表 Home Assistant、我们的社区以及开放家居（Open H
 _（Matter 是新的智能家居标准，承诺让每个人的智能家居设备都能跨平台、跨生态系统，以本地化且保护隐私的方式协同工作。它由 CSA 开发，CSA 也是 Zigbee 的负责组织。）_
 
 <p class='img'>
-<img src="/images/blog/2023-11-matter-member-meeting/matter-image.jpg">
+<img src="/home-assistant/images/blog/2023-11-matter-member-meeting/matter-image.jpg">
 Stefan 和 Marcel
 </p>
 

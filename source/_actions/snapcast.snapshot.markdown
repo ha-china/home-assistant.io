@@ -8,7 +8,7 @@ related_actions:
   - snapcast.set_latency
 ---
 
-**Snapcast: Snapshot**（快照）动作会保存一个或多个 Snapcast 扬声器当前的播放状态，以便你之后可以通过 [Restore](/actions/snapcast.restore/)（恢复）返回到该状态。
+**Snapcast: Snapshot**（快照）动作会保存一个或多个 Snapcast 扬声器当前的播放状态，以便你之后可以通过 [Restore](/home-assistant/actions/snapcast.restore/)（恢复）返回到该状态。
 
 当你想因为门铃或通知声音而中断播放，然后从上次中断的地方继续播放时，这一对动作非常实用。
 

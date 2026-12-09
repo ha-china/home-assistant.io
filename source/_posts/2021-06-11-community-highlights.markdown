@@ -34,7 +34,7 @@ Home Assistant 社区精选第 25 期！我们的社区里出现了一些有趣�
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/mattieha/slider-button-card" target="_blank">
         <img
-            src='/images/blog/2021-06-11-community-highlights/button.gif'
+            src='/home-assistant/images/blog/2021-06-11-community-highlights/button.gif'
             alt="Preview of the button slider card"
             style='border: 0;box-shadow: none;width:90%;margin-bottom:15px;'
         />
@@ -64,7 +64,7 @@ Home Assistant 社区精选第 25 期！我们的社区里出现了一些有趣�
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/alsFC/esphome-iSpindel" target="_blank">
         <img
-            src='/images/blog/2021-06-11-community-highlights/ispindel.png'
+            src='/home-assistant/images/blog/2021-06-11-community-highlights/ispindel.png'
             alt="Preview of the ISpindel project"
             style='border: 0;box-shadow: none;width:90%;margin-bottom:15px;'
         />
@@ -79,7 +79,7 @@ Home Assistant 社区精选第 25 期！我们的社区里出现了一些有趣�
 
 你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

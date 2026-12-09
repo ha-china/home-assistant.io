@@ -10,7 +10,7 @@ categories:
   - Announcements
 og_image: /images/blog/2026-02-02-about-device-database/art.webp
 ---
-<img src='/images/blog/2026-02-02-about-device-database/art.webp' alt="How we'll build the device database, together" style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/blog/2026-02-02-about-device-database/art.webp' alt="How we'll build the device database, together" style='border: 0;box-shadow: none;'>
 
 想象一下，在购买智能设备之前就能知道它在你家中的实际表现……不是来自规格表，而是来自那些与你配置相似的用户自愿选择分享的匿名数据。能够回答这样的问题：这个传感器在没有云端的情况下能工作吗？那个智能插座在用户中真的被反馈为可靠吗？"本地控制"是指始终本地，还是只是有时本地？这些设备在不同协议之间能很好地协同工作吗？这个设备在其他用户的家中是什么样子？
 

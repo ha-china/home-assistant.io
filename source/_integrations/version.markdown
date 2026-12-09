@@ -31,8 +31,8 @@ Python Package Index (PyPI):
 
 ### 传感器
 
-对于所有来源，该 {% term integration %} 都会创建一个 [sensor](/integrations/sensor) {% term entity %}，显示发布到该来源的最新版本。
+对于所有来源，该 {% term integration %} 都会创建一个 [sensor](/home-assistant/integrations/sensor) {% term entity %}，显示发布到该来源的最新版本。
 
 ### 二进制传感器
 
-对于所有来源（["Local installation"](#local-installation) 来源除外），该 {% term integration %} 都会创建一个 [binary_sensor](/integrations/binary_sensor) {% term entity %}，显示该来源上是否发布了比您当前运行版本更新的版本。
+对于所有来源（["Local installation"](#local-installation) 来源除外），该 {% term integration %} 都会创建一个 [binary_sensor](/home-assistant/integrations/binary_sensor) {% term entity %}，显示该来源上是否发布了比您当前运行版本更新的版本。

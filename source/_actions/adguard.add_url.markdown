@@ -72,7 +72,7 @@ url:
 ## 了解事项
 
 - 新添加的订阅会立即启用。
-- AdGuard Home 在下载完列表之前不会按新规则进行屏蔽。要立即应用这些规则，请在此动作之后执行 [刷新](/actions/adguard.refresh/)。
+- AdGuard Home 在下载完列表之前不会按新规则进行屏蔽。要立即应用这些规则，请在此动作之后执行 [刷新](/home-assistant/actions/adguard.refresh/)。
 
 {% include actions/try_it.md %}
 

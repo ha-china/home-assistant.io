@@ -19,7 +19,7 @@ og_image: /images/blog/2018-06-esphomelib/social.png
 
 ## 安装
 
-举个例子可能最能说明问题。要使用 esphomeyaml，主要有两种方式：通过 [HassIO 加载项](https://esphome.io/guides/getting_started_hassio.html)，或通过[命令行](https://esphome.io/guides/getting_started_command_line.html)。对于 esphomeyaml 加载项，你只需将 "[https://github.com/esphome/esphome](https://github.com/esphome/esphome)" 添加为加载项仓库（参见[安装第三方加载项](/hassio/installing_third_party_addons/)）。然后选择并安装"esphomeyaml"，等待安装完成。之后，你就可以启动该加载项并查看网页界面。
+举个例子可能最能说明问题。要使用 esphomeyaml，主要有两种方式：通过 [HassIO 加载项](https://esphome.io/guides/getting_started_hassio.html)，或通过[命令行](https://esphome.io/guides/getting_started_command_line.html)。对于 esphomeyaml 加载项，你只需将 "[https://github.com/esphome/esphome](https://github.com/esphome/esphome)" 添加为加载项仓库（参见[安装第三方加载项](/home-assistant/hassio/installing_third_party_addons/)）。然后选择并安装"esphomeyaml"，等待安装完成。之后，你就可以启动该加载项并查看网页界面。
 
 在命令行中，你只需使用下面所示的 pip 命令安装 **Python 2** 软件包。然后访问 `localhost:6052` 查看仪表盘。
 
@@ -67,14 +67,14 @@ switch:
     name: "Living Room Dehumidifer"
     pin: GPIO5
 ```
-如果你现在再次按下上传（这次 ESP 不需要通过 USB 连接，因为更新[可以通过 WiFi 完成](https://esphome.io/components/ota.html)），你会看到一个开关通过 [MQTT 发现](/docs/mqtt/discovery/)自动出现在 Home Assistant 中。
+如果你现在再次按下上传（这次 ESP 不需要通过 USB 连接，因为更新[可以通过 WiFi 完成](https://esphome.io/components/ota.html)），你会看到一个开关通过 [MQTT 发现](/home-assistant/docs/mqtt/discovery/)自动出现在 Home Assistant 中。
 
 <p class='img'>
   <img
-    src='/images/blog/2018-06-esphomelib/switch.png'
+    src='/home-assistant/images/blog/2018-06-esphomelib/switch.png'
     alt='esphomeyamls setup wizard.'>
-  如果启用了 <a href='/docs/mqtt/discovery/'>MQTT
-  发现</a>并使用了<a href='/integrations/group/'>默认视图</a>，新配置的开关在 Home Assistant 中的显示效果。
+  如果启用了 <a href='/home-assistant/docs/mqtt/discovery/'>MQTT
+  发现</a>并使用了<a href='/home-assistant/integrations/group/'>默认视图</a>，新配置的开关在 Home Assistant 中的显示效果。
 </p>
 
 诚然，使用其他项目也能相当简单地实现这个功能。但一旦你开始添加[灯光](https://esphome.io/index.html#light-components)、[卷帘](https://esphome.io/index.html#cover-components)和[其他传感器](https://esphome.io/index.html#sensor-components)，esphomelib 的模块化设计就真正开始大放异彩了。

@@ -48,7 +48,7 @@ time_str:
 
 ## 与当前时间比较
 
-一个常见用法是使用 [`now`](/template-functions/now/) 进行比较，检查当前时间是在一天中某个特定时间点之前还是之后。
+一个常见用法是使用 [`now`](/home-assistant/template-functions/now/) 进行比较，检查当前时间是在一天中某个特定时间点之前还是之后。
 
 {% example %}
 template: '{{ now() > today_at("18:00") }}'
@@ -58,7 +58,7 @@ output: "false"
 
 ## 需要了解的信息
 
-- 返回的日期时间使用您的 Home Assistant 时区，因此可以安全地与 [`now`](/template-functions/now/) 直接比较。
+- 返回的日期时间使用您的 Home Assistant 时区，因此可以安全地与 [`now`](/home-assistant/template-functions/now/) 直接比较。
 - "今天"是在模板运行时确定的，因此在 23:59 调度、在 00:01 比较的模板将使用两个不同的日期。
 - 接受 `"HH:MM"` 或 `"HH:MM:SS"` 格式的字符串。其他格式会引发错误。
 

@@ -12,10 +12,10 @@
     {{ trg.description }}
 {% endfor %}
 
-要概览所有集成的全部触发器，请参阅[触发器参考](/triggers/)。
+要概览所有集成的全部触发器，请参阅[触发器参考](/home-assistant/triggers/)。
 
 {% else %}
 
-该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/triggers/)以查看来自其他集成的触发器。
+该集成目前尚未提供任何已记录在案的触发器。请参阅[触发器参考](/home-assistant/triggers/)以查看来自其他集成的触发器。
 
 {% endif %}

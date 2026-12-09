@@ -7,9 +7,9 @@ related:
     title: 配置文件
 ---
 
-**Activity**（活动）{% term integration %} 通过按时间倒序显示家中发生的所有变化，为您提供了了解房屋历史的另一种视角。它依赖于 [Recorder](/integrations/recorder/) 集成来存储数据。这意味着如果 Recorder 集成被配置为使用 MySQL 或 PostgreSQL 等数据库，Activity 集成将使用该数据库而不是默认的 SQLite 数据库。
+**Activity**（活动）{% term integration %} 通过按时间倒序显示家中发生的所有变化，为您提供了了解房屋历史的另一种视角。它依赖于 [Recorder](/home-assistant/integrations/recorder/) 集成来存储数据。这意味着如果 Recorder 集成被配置为使用 MySQL 或 PostgreSQL 等数据库，Activity 集成将使用该数据库而不是默认的 SQLite 数据库。
 
-**Activity** 集成还在 {% my tools_action_history title="**设置** > **工具** > **动作历史**" %} 下提供了 [**动作历史**](/docs/tools/dev-tools/#action-history-tab) 标签页，其中列出了已执行的动作以及执行这些动作的对象。
+**Activity** 集成还在 {% my tools_action_history title="**设置** > **工具** > **动作历史**" %} 下提供了 [**动作历史**](/home-assistant/docs/tools/dev-tools/#action-history-tab) 标签页，其中列出了已执行的动作以及执行这些动作的对象。
 
 ## 在 Activity 面板中查看活动
 
@@ -32,7 +32,7 @@ related:
 
 ## 配置
 
-此集成默认处于启用状态，除非您已从 {% term "`configuration.yaml`" %} 文件中禁用或移除了 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何通过将其添加到您的 {% term "`configuration.yaml`" %} 文件中来手动启用此集成：
+此集成默认处于启用状态，除非您已从 {% term "`configuration.yaml`" %} 文件中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何通过将其添加到您的 {% term "`configuration.yaml`" %} 文件中来手动启用此集成：
 
 ```yaml
 # Example configuration.yaml entry
@@ -80,7 +80,7 @@ include:
 
 要缩小 **Activity** 面板中显示的内容范围，请使用 **来源** 面板，如 [在 Activity 面板中查看活动](#viewing-activity-in-the-activity-panel) 中所述。如果您想对所有用户、在所有时间都隐藏某些实体的活动，您可以在 {% term "`configuration.yaml`" %} 文件中设置筛选器。
 
-默认情况下，**Activity** 面板使用与 [Recorder](/integrations/recorder/) 集成相同的筛选器。要限制 **Activity** 面板中显示哪些实体，请使用 `include` 和 `exclude` 参数。
+默认情况下，**Activity** 面板使用与 [Recorder](/home-assistant/integrations/recorder/) 集成相同的筛选器。要限制 **Activity** 面板中显示哪些实体，请使用 `include` 和 `exclude` 参数。
 
 ```yaml
 # Example filter to include specified domains and exclude specified entities
@@ -151,11 +151,11 @@ logbook:
 
 要隐藏整个域的所有活动，请将其添加到 `exclude` > `domains` 列表中。例如，如果您仅在自动化中使用 `sun` 域，您可能不希望在 **Activity** 面板中看到每次日出和日落。
 
-被隐藏的实体仍会占用数据库空间。为了节省空间，请在 [Recorder](/integrations/recorder/) 集成中将它们排除。
+被隐藏的实体仍会占用数据库空间。为了节省空间，请在 [Recorder](/home-assistant/integrations/recorder/) 集成中将它们排除。
 
 ### 自定义条目
 
-要在 **Activity** 面板中添加您自己的条目，请在自动化或脚本中使用 [**记录活动**](/actions/logbook.log/) 动作。
+要在 **Activity** 面板中添加您自己的条目，请在自动化或脚本中使用 [**记录活动**](/home-assistant/actions/logbook.log/) 动作。
 
 {% important %}
 在不带 `domain` 或 `entity_id` 的情况下调用 `logbook.log` 动作时，条目将以 `logbook` 域添加。如果您希望这些条目显示在您的 **Activity** 面板中，请确保 `logbook` 域未被筛选掉。

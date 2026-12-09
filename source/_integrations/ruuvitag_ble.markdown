@@ -8,7 +8,7 @@ ha_domain: ruuvitag_ble
 
 {% include integrations/config_flow.md %}
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，Ruuvi BLE 集成将自动发现受支持的设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，Ruuvi BLE 集成将自动发现受支持的设备。
 
 如果您的 Ruuvi 设备未被发现，请确保将其更新到[最新固件](https://ruuvi.com/software-update/)。
 

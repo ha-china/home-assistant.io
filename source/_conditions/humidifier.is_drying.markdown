@@ -59,7 +59,7 @@ behavior:
   default: any
 for:
   description: >
-    加湿器必须持续干燥多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
+    加湿器必须持续干燥多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,9 +71,9 @@ for:
 
 ## 须知
 
-- 除湿机可能已开启但并未在干燥，如果它已达到目标湿度并正在闲置。如果你只关心设备是否通电，请使用[加湿器已开启](/conditions/humidifier.is_on/)。
+- 除湿机可能已开启但并未在干燥，如果它已达到目标湿度并正在闲置。如果你只关心设备是否通电，请使用[加湿器已开启](/home-assistant/conditions/humidifier.is_on/)。
 {% include conditions/unavailable_targets.md entities="humidifiers" %}
-- 此条件适用于处于干燥循环中的设备。对于正在主动增加水分的加湿器，请改用[加湿器正在加湿](/conditions/humidifier.is_humidifying/)。
+- 此条件适用于处于干燥循环中的设备。对于正在主动增加水分的加湿器，请改用[加湿器正在加湿](/home-assistant/conditions/humidifier.is_humidifying/)。
 {% include conditions/try_it.md %}
 
 {% include conditions/more_examples.md %}

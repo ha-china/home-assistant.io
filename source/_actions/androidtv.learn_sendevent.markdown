@@ -7,7 +7,7 @@ related_actions:
   - androidtv.adb_command
 ---
 
-使用此动作（action）学习遥控器上某个按键对应的 `sendevent` 命令。通过 ADB 发送 `UP`、`DOWN` 和 `HOME` 等按键命令可能很慢，因为其背后的 Android `input` 命令本身就很慢。Android 的 `sendevent` 命令更快，但它是特定于设备的。此动作会学习匹配的 `sendevent` 命令，以便你可以在 [ADB 命令](/actions/androidtv.adb_command/)动作中重复使用它。
+使用此动作（action）学习遥控器上某个按键对应的 `sendevent` 命令。通过 ADB 发送 `UP`、`DOWN` 和 `HOME` 等按键命令可能很慢，因为其背后的 Android `input` 命令本身就很慢。Android 的 `sendevent` 命令更快，但它是特定于设备的。此动作会学习匹配的 `sendevent` 命令，以便你可以在 [ADB 命令](/home-assistant/actions/androidtv.adb_command/)动作中重复使用它。
 
 {% include actions/ui_header.md %}
 
@@ -43,7 +43,7 @@ action: |
 ## 注意事项
 
 - 运行此动作后，请在 8 秒内按下遥控器上的单个按键。
-- 8 秒后，会出现一条通知，显示你可以通过 [ADB 命令](/actions/androidtv.adb_command/)动作发送的等效命令。相同的命令会存储在媒体播放器实体（entity）的 `adb_response` 属性中，并以 info 级别记录日志。
+- 8 秒后，会出现一条通知，显示你可以通过 [ADB 命令](/home-assistant/actions/androidtv.adb_command/)动作发送的等效命令。相同的命令会存储在媒体播放器实体（entity）的 `adb_response` 属性中，并以 info 级别记录日志。
 - 将缓慢的 `command: UP` 替换为学习到的 `sendevent` 命令，以使遥控操作响应更快。
 
 {% include actions/try_it.md %}

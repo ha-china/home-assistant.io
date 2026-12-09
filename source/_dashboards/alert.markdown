@@ -12,7 +12,7 @@ related:
     title: 仪表盘卡片
 ---
 
-警报卡片突出显示需要关注的{% term entity %}（实体），例如门未关、漏水或警报被触发。它看起来像一张[磁贴卡片](/dashboards/tile/)，带有彩色背景，并且可以脉冲闪烁以吸引注意。在名称下方，它会显示状态、上次更改时间以及实体所在的区域，除非你隐藏了状态。默认情况下，点击卡片会打开{% term "more info dialog" %}（更多信息对话框）。此卡片支持[动作](/dashboards/actions/)。
+警报卡片突出显示需要关注的{% term entity %}（实体），例如门未关、漏水或警报被触发。它看起来像一张[磁贴卡片](/home-assistant/dashboards/tile/)，带有彩色背景，并且可以脉冲闪烁以吸引注意。在名称下方，它会显示状态、上次更改时间以及实体所在的区域，除非你隐藏了状态。默认情况下，点击卡片会打开{% term "more info dialog" %}（更多信息对话框）。此卡片支持[动作](/home-assistant/dashboards/actions/)。
 
 该卡片支持警报控制面板、二进制传感器、卷帘和锁实体。只有当实体处于警报状态时，才会显示其颜色和脉冲效果：
 
@@ -21,10 +21,10 @@ related:
 - 卷帘：打开（open）
 - 锁：卡住（jammed）、未上锁（unlocked）或打开（open）
 
-其余时间，卡片会使用你设置的平静颜色（如果设置了），并且不会脉冲闪烁。若要在没有需要关注的事项时隐藏卡片，可以基于实体状态添加[可见性条件](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)。
+其余时间，卡片会使用你设置的平静颜色（如果设置了），并且不会脉冲闪烁。若要在没有需要关注的事项时隐藏卡片，可以基于实体状态添加[可见性条件](/home-assistant/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)。
 
 <p class='img'>
-  <img src='/images/dashboards/alert_card.png' alt='警报卡片截图'>
+  <img src='/home-assistant/images/dashboards/alert_card.png' alt='警报卡片截图'>
   红色、橙色、琥珀色和无颜色的警报卡片。
 </p>
 
@@ -36,11 +36,11 @@ related:
 Entity:
   description: 要显示的实体。仅支持警报控制面板、二进制传感器、卷帘和锁实体。
 Alert:
-  description: 实体不处于警报状态时的平静颜色、处于警报状态时的警报颜色（默认为状态颜色），以及警报期间背景是否脉冲闪烁。颜色接受[颜色标记](/dashboards/tile/#available-colors)或十六进制颜色代码。未设置颜色时，背景不着色，图标为灰色。当系统设置中开启了减弱动态效果时，脉冲背景将保持色调不变。
+  description: 实体不处于警报状态时的平静颜色、处于警报状态时的警报颜色（默认为状态颜色），以及警报期间背景是否脉冲闪烁。颜色接受[颜色标记](/home-assistant/dashboards/tile/#available-colors)或十六进制颜色代码。未设置颜色时，背景不着色，图标为灰色。当系统设置中开启了减弱动态效果时，脉冲背景将保持色调不变。
 Content:
-  description: 名称、图标和布局，以及是否隐藏状态。这些选项与[磁贴卡片](/dashboards/tile/)上的工作方式相同。
+  description: 名称、图标和布局，以及是否隐藏状态。这些选项与[磁贴卡片](/home-assistant/dashboards/tile/)上的工作方式相同。
 Interactions:
-  description: 选择卡片时要执行的动作。参见[卡片动作](/dashboards/actions/)。
+  description: 选择卡片时要执行的动作。参见[卡片动作](/home-assistant/dashboards/actions/)。
 {% endconfiguration_basic %}
 
 ## YAML 配置
@@ -58,7 +58,7 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
@@ -66,7 +66,7 @@ icon:
   type: string
 clear_color:
   required: false
-  description: 实体不处于警报状态时图标和背景的颜色。接受 `state`、[颜色标记](/dashboards/tile/#available-colors)或十六进制颜色代码。设置为 `none` 表示无颜色。
+  description: 实体不处于警报状态时图标和背景的颜色。接受 `state`、[颜色标记](/home-assistant/dashboards/tile/#available-colors)或十六进制颜色代码。设置为 `none` 表示无颜色。
   type: string
   default: none
 alert_color:
@@ -91,15 +91,15 @@ hide_state:
   default: false
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。参见[动作文档](/dashboards/actions/#tap-action)。默认情况下，将显示更多信息对话框。
+  description: 点击卡片时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#tap-action)。默认情况下，将显示更多信息对话框。
   type: map
 hold_action:
   required: false
-  description: 长按卡片时执行的动作。参见[动作文档](/dashboards/actions/#hold-action)。
+  description: 长按卡片时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。参见[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 

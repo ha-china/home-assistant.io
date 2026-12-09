@@ -113,7 +113,7 @@ time:
 time_unit:
   description: >
     锁定时间段的时间单位。请参阅
-    [变量与单位](/integrations/lcn/#variables-and-units)。如果未提供，
+    [变量与单位](/home-assistant/integrations/lcn/#variables-and-units)。如果未提供，
     则默认为秒。
   required: false
   default: s

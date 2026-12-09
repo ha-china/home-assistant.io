@@ -69,7 +69,7 @@ behavior:
   default: each
 for:
   description: |
-    加湿器必须保持关闭多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在加湿器保持关闭 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    加湿器必须保持关闭多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在加湿器保持关闭 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -82,7 +82,7 @@ for:
 ## 了解更多
 
 - 触发器仅在加湿器从已知的有效状态转换时触发。从**不可用**或**未知**状态转换为关闭不计入。
-- 要对相反的转换做出反应，请使用[加湿器已开启](/triggers/humidifier.turned_on/)。
+- 要对相反的转换做出反应，请使用[加湿器已开启](/home-assistant/triggers/humidifier.turned_on/)。
 - 将**加湿器已关闭**与 `all` 行为结合使用，可以仅在某个区域中的所有加湿器都停止后才执行操作。例如，当家中所有加湿器都关闭时发送一条通知。
 
 {% include triggers/try_it.md %}

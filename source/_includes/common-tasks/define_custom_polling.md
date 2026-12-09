@@ -9,7 +9,7 @@
 4. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}，并选择**创建自动化** > **创建新自动化**。
 5. 添加您希望轮询数据时的触发器和条件。
 6. 选择**添加动作**，选择**按类型**，选择**执行动作**，然后选择**执行动作**旁边的 **+**。
-7. 在**动作**下，搜索并选择[**更新实体**](/actions/homeassistant.update_entity/)动作。
+7. 在**动作**下，搜索并选择[**更新实体**](/home-assistant/actions/homeassistant.update_entity/)动作。
 8. 在**要更新的实体**下，选择您想要轮询的实体。
    - 您只能选择实体。不支持区域、设备和标签。
 9. 选择**保存**。

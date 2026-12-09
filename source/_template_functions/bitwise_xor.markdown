@@ -59,7 +59,7 @@ second_value:
 
 ## 注意事项
 
-- 两个输入都必须是整数。请先用 [`int`](/template-functions/int/) 转换状态字符串。
+- 两个输入都必须是整数。请先用 [`int`](/home-assistant/template-functions/int/) 转换状态字符串。
 - 将一个值与自身进行异或运算会得到零，这是检测两个值是否相同的快捷方法。
 
 {% include template_functions/try_it.md %}

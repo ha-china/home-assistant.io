@@ -6,7 +6,7 @@ response: required
 description: "获取天气预报的额外数据。"
 ---
 
-**National Weather Service (NWS)：获取额外预报数据**动作可从 National Weather Service 获取标准 [`weather.get_forecasts`](/integrations/weather#action-weatherget_forecasts) 动作不会返回的额外预报数据，例如详细和简短的文字描述。
+**National Weather Service (NWS)：获取额外预报数据**动作可从 National Weather Service 获取标准 [`weather.get_forecasts`](/home-assistant/integrations/weather#action-weatherget_forecasts) 动作不会返回的额外预报数据，例如详细和简短的文字描述。
 
 当您希望自动化或脚本来显示 National Weather Service 的文字预报时，这会很有用，例如类似“降雨概率 50%，其余时间局部多云，最高气温 75°F。”这样的句子。
 

@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2020-03-0.106.3/social.png
 ---
-<a href='/integrations/#version/0.106'><img src='/images/blog/2020-03-0.106.3/components.png' style='border: 0;box-shadow: none; display: block; margin-left: auto; margin-right: auto;'></a>
+<a href='/home-assistant/integrations/#version/0.106'><img src='/home-assistant/images/blog/2020-03-0.106.3/components.png' style='border: 0;box-shadow: none; display: block; margin-left: auto; margin-right: auto;'></a>
 
 2019年12月，一种新型[冠状病毒](https://en.wikipedia.org/wiki/Coronavirus)
 （又称严重急性呼吸综合征冠状病毒2，即
@@ -25,7 +25,7 @@ og_image: /images/blog/2020-03-0.106.3/social.png
 病毒的传播动态，许多人都在追踪
 自己国家的病例数量。
 
-本次特别版本添加了[冠状病毒集成](/integrations/coronavirus)，
+本次特别版本添加了[冠状病毒集成](/home-assistant/integrations/coronavirus)，
 让您可以在 Home Assistant 中追踪疫情。
 
 ## 冠状病毒集成
@@ -44,7 +44,7 @@ og_image: /images/blog/2020-03-0.106.3/social.png
 数据来源于[约翰斯·霍普金斯大学](https://www.arcgis.com/apps/opsdashboard/index.html#/bda7594740fd40299423467b48e9ecf6)。
 
 <p class='img'>
-<img src='/images/blog/2020-03-0.106.3/screenshot.png' alt='Screenshot of the Coronavirus integration in Home Assistant'></a>
+<img src='/home-assistant/images/blog/2020-03-0.106.3/screenshot.png' alt='Screenshot of the Coronavirus integration in Home Assistant'></a>
 Home Assistant 中冠状病毒集成的截图。
 </p>
 

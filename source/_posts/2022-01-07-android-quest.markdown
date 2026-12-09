@@ -8,7 +8,7 @@ author: Daniel Shokouhi
 categories: Release-Notes
 og_image: /images/blog/2022-01-android/quest_sensors.png
 ---
-![Android 应用截图](/images/blog/2022-01-android/quest_sensors.png)
+![Android 应用截图](/home-assistant/images/blog/2022-01-android/quest_sensors.png)
 
 大家好！我们希望大家在新年和假期里与家人度过了一段美好时光！刚过去的这个假期里出现了不少很酷的玩具。对我们来说，酷的玩具意味着更多可以折腾的东西。今年最受欢迎的礼物之一无疑是 Oculus Quest，说实话，它怎么会不受欢迎呢？
 
@@ -29,7 +29,7 @@ Home Assistant Companion for Quest 让你可以在 Home Assistant 中访问超�
 
 我们才刚刚起步。一如既往，我们的用户非常擅长发现我们甚至没有考虑到的独特用例。所以，赶紧用 Sidequest [设置好你的设备]，[安装应用]，今天就开始自动化吧！
 
-![Quest 上的应用截图](/images/blog/2022-01-android/app_on_quest.png)
+![Quest 上的应用截图](/home-assistant/images/blog/2022-01-android/app_on_quest.png)
 
 <!--more-->
 
@@ -48,7 +48,7 @@ Sidequest 上的应用是 Home Assistant Companion Android 应用的[精简版�
 -  由 [zmarties] 添加了一个新传感器，用于判断你设备的[工作配置文件]是否处于活动状态。该传感器会在检测到状态变化时立即更新，让你可以基于配置文件的活动状态创建独特的自动化。
 -  [dshokouhi] 添加了一个新传感器，让你可以查看[最近使用的应用]是什么。将这个新传感器与 Quest 结合使用，你就可以根据当前正在玩的游戏创建特定的自动化！
 
-![最近使用的应用截图](/images/blog/2022-01-android/last_used_app.png)
+![最近使用的应用截图](/home-assistant/images/blog/2022-01-android/last_used_app.png)
 
 -  [jpelgrom] 一直在改进我们的 WebSocket 实现，最终将区域引入了应用。设备控制是第一个获得区域支持的功能，因此你可以轻松地从区域中添加实体。区域名称也会显示在设备控制按钮本身上。请留意应用其他部分即将推出的更多区域支持，这将使查找实体变得更加容易。
 -  [JBassett] 也在 WebSocket 实现上取得了更多进展，带来了更好的错误处理，以防止应用崩溃并产生大量不必要的错误。

@@ -58,7 +58,7 @@ behavior:
   default: any
 for:
   description: >
-    恒温器必须持续制冷多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
+    恒温器必须持续制冷多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -70,9 +70,9 @@ for:
 
 ## 注意事项
 
-- 如果恒温器已达到目标温度并处于空闲状态，则它可能已设置为制冷模式，但并未主动制冷。如果你只关心模式设置，请使用[恒温器 HVAC 模式](/conditions/climate.is_hvac_mode/)。
+- 如果恒温器已达到目标温度并处于空闲状态，则它可能已设置为制冷模式，但并未主动制冷。如果你只关心模式设置，请使用[恒温器 HVAC 模式](/home-assistant/conditions/climate.is_hvac_mode/)。
 {% include conditions/unavailable_targets.md entities="thermostats" %}
-- 此条件检查恒温器的当前动作，而不是其模式。要检查恒温器是否只是开启（任何活动模式）或关闭，请使用[恒温器已开启](/conditions/climate.is_on/)或[恒温器已关闭](/conditions/climate.is_off/)。
+- 此条件检查恒温器的当前动作，而不是其模式。要检查恒温器是否只是开启（任何活动模式）或关闭，请使用[恒温器已开启](/home-assistant/conditions/climate.is_on/)或[恒温器已关闭](/home-assistant/conditions/climate.is_off/)。
 
 {% include conditions/try_it.md %}
 

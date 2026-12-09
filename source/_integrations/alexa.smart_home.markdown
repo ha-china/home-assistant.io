@@ -15,13 +15,13 @@ Amazon Alexa 提供智能家居 API，可用于实现更丰富的家庭自动化
 - _“Alexa，将恒温器设为制冷。”_
 - _“Alexa，车库门开着吗？”_
 
-配置起来需要花费相当多的精力。你的 Home Assistant 实例必须可从互联网访问，并且你需要创建 Amazon Developer 账户和 Amazon Web Services (AWS) 账户。更简单的解决方案是使用 [Home Assistant Link](/integrations/cloud/)。
+配置起来需要花费相当多的精力。你的 Home Assistant 实例必须可从互联网访问，并且你需要创建 Amazon Developer 账户和 Amazon Web Services (AWS) 账户。更简单的解决方案是使用 [Home Assistant Link](/home-assistant/integrations/cloud/)。
 
 [Emulated Hue 集成][emulated-hue-integration] 提供了一种更简单的替代方案，可使用诸如 _“Alexa，打开厨房灯”_ 这样的语音指令。不过，它有一些限制，因为所有内容看起来都像一个灯泡。
 
 {% note %}
 
-使用 [Home Assistant Link](/link/)，你可以通过几次简单点击将 Home Assistant 实例连接到 Amazon Alexa。使用 Home Assistant Link，你不必处理动态 DNS、SSL 证书或打开路由器端口。只需通过用户界面登录，即可建立与云的安全连接。Home Assistant Link 在 30 天免费试用后需要付费订阅。
+使用 [Home Assistant Link](/home-assistant/link/)，你可以通过几次简单点击将 Home Assistant 实例连接到 Amazon Alexa。使用 Home Assistant Link，你不必处理动态 DNS、SSL 证书或打开路由器端口。只需通过用户界面登录，即可建立与云的安全连接。Home Assistant Link 在 30 天免费试用后需要付费订阅。
 <br/>
 <br/>
 对于 Home Assistant Link 用户，可在[此处](https://www.nabucasa.com/config/amazon_alexa/)找到文档。
@@ -106,7 +106,7 @@ Amazon Alexa 提供智能家居 API，可用于实现更丰富的家庭自动化
 
 ## 需求
 
-- Alexa 智能家居 API 要求你的 Home Assistant 实例可通过互联网使用 SSL/TLS 证书在端口 443 上通过 HTTPS 访问。自签名证书将无法使用，但公共受信任证书或由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport) 签名的证书应该可以使用。阅读 [我们的博客](/blog/2015/12/13/setup-encryption-using-lets-encrypt/) 了解更多关于如何为 Home Assistant 设置加密的信息。运行 Home Assistant 时，使用 [Duck DNS](/addons/duckdns/) 加载项是最简单的方法。
+- Alexa 智能家居 API 要求你的 Home Assistant 实例可通过互联网使用 SSL/TLS 证书在端口 443 上通过 HTTPS 访问。自签名证书将无法使用，但公共受信任证书或由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport) 签名的证书应该可以使用。阅读 [我们的博客](/home-assistant/blog/2015/12/13/setup-encryption-using-lets-encrypt/) 了解更多关于如何为 Home Assistant 设置加密的信息。运行 Home Assistant 时，使用 [Duck DNS](/home-assistant/addons/duckdns/) 加载项是最简单的方法。
 - Amazon Developer 账户。在[此处](https://developer.amazon.com)注册。
 - 需要 [Amazon Web Services (AWS)](https://aws.amazon.com/free/) 账户来托管 Alexa 智能家居技能的 Lambda 函数。[AWS Lambda](https://aws.amazon.com/lambda/pricing/) 每月最多 100 万次请求和 1GB 出站数据传输可免费使用。
 
@@ -118,7 +118,7 @@ Amazon Alexa 提供智能家居 API，可用于实现更丰富的家庭自动化
 - 选择 `Smart Home` 和 `Provision your own`，然后单击右上角的 `Create skill` 按钮。
 
 <p class='img'>
-  <img src='/images/integrations/alexa/create_a_new_skill.png' alt='Screenshot: Create Smart Home skill'>
+  <img src='/home-assistant/images/integrations/alexa/create_a_new_skill.png' alt='Screenshot: Create Smart Home skill'>
 </p>
 
 - 在下一个屏幕中，确保在 `Payload version` 中选择了 *v3*，并记下你的 `Skill ID`
@@ -139,7 +139,7 @@ Amazon Alexa 提供智能家居 API，可用于实现更丰富的家庭自动化
 - 选择 `AWSLambdaBasicExecutionRole` 策略，然后单击 `Next: Tags`。（提示：你可以使用搜索框筛选策略）
 
 <p class='img'>
-  <img src='/images/integrations/alexa/create_iam_role_attach_permission.png' alt='Screenshot: Attach permission policy to IAM role'>
+  <img src='/home-assistant/images/integrations/alexa/create_iam_role_attach_permission.png' alt='Screenshot: Attach permission policy to IAM role'>
 </p>
 
 - 为你的新角色指定一个名称，例如 `AWSLambdaBasicExecutionRole-SmartHome`，然后单击页面底部的 `Create role` 按钮。现在你应该能在角色列表中找到你的新角色。
@@ -172,7 +172,7 @@ Amazon Alexa 提供智能家居 API，可用于实现更丰富的家庭自动化
   - *（可选，不推荐）* Key = LONG_LIVED_ACCESS_TOKEN，Value = 你的 Home Assistant 长期访问令牌。为避免使用长期访问令牌，你将在后续步骤中将 Alexa 智能家居技能与你的 Home Assistant 用户账户关联，这意味着你不需要在此处添加它。但是，你从登录流程获得的访问令牌仅有效 30 分钟。你将很难在测试数据中使用该访问令牌测试 Lambda 函数。因此，为了方便起见，你可以从测试数据中移除访问令牌，[生成长期访问令牌][generate-long-lived-access-token] 并放在此处，然后该函数将回退为从环境变量读取令牌。（提示：你未为环境变量启用安全存储，因此保存在此处的令牌并不那么安全。你只应将其用于调试和测试目的。完成调试后，应移除并删除长期访问令牌。）
 
 <p class='img'>
-  <img src='/images/integrations/alexa/lambda_function_env_var.png' alt='Screenshot: Environment variables in Lambda function'>
+  <img src='/home-assistant/images/integrations/alexa/lambda_function_env_var.png' alt='Screenshot: Environment variables in Lambda function'>
 </p>
 
 - 现在单击右下角的 `Save` 按钮。
@@ -267,7 +267,7 @@ Alexa 需要将你的 Amazon 账户与你的 Home Assistant 账户关联。这�
 - 你可以将 `Domain List` 和 `Default Access Token Expiration Time` 留空。
 
 <p class='img'>
-  <img src='/images/integrations/alexa/account_linking.png' alt='Screenshot: Account Linking'>
+  <img src='/home-assistant/images/integrations/alexa/account_linking.png' alt='Screenshot: Account Linking'>
 </p>
 
 - 点击右上角的 `Save` 按钮。
@@ -492,7 +492,7 @@ Home Assistant 通过智能家居技能（Smart Home Skill）支持以下与 Ale
 
 {% note %}
 Alexa 不支持使用语音 PIN 布防。因此，如果警报控制面板布防需要 `code`，或者 `code_arm_required` 属性为 `true`，则该实体在发现过程中不会被暴露。
-即使平台不支持或不要求，警报控制面板也可能默认将 `code_arm_required` 属性设为 `true`。要在发现过程中暴露警报控制面板，请在 YAML 中将 `code_arm_required` 设置为 `false`。具体步骤请参见[手动自定义](/integrations/homeassistant/#manual-customization)。
+即使平台不支持或不要求，警报控制面板也可能默认将 `code_arm_required` 属性设为 `true`。要在发现过程中暴露警报控制面板，请在 YAML 中将 `code_arm_required` 设置为 `false`。具体步骤请参见[手动自定义](/home-assistant/integrations/homeassistant/#manual-customization)。
 {% endnote %}
 
 #### 撤防
@@ -500,8 +500,8 @@ Alexa 不支持使用语音 PIN 布防。因此，如果警报控制面板布防
 用户必须在 Alexa 应用中选择启用语音撤防功能。Alexa 在撤防时会要求一个 4 位语音个人识别码（PIN）。在 Alexa 应用中配置一个 4 位 PIN，或使用为警报控制面板配置的现有 4 位 PIN 码。
 
 <p class='img'>
-<a href='/images/integrations/alexa/alexa_app_security_system_pin.png' target='_blank'>
-  <img height='460' src='/images/integrations/alexa/alexa_app_security_system_pin.png' alt='Screenshot: Alexa App Security System PIN'/></a>
+<a href='/home-assistant/images/integrations/alexa/alexa_app_security_system_pin.png' target='_blank'>
+  <img height='460' src='/home-assistant/images/integrations/alexa/alexa_app_security_system_pin.png' alt='Screenshot: Alexa App Security System PIN'/></a>
 </p>
 
 要使用为警报控制面板配置的现有代码，`code` 必须是 4 位数字，且 `code_format` 属性必须为 `number`。发现之后，Alexa 应用将提供使用现有 `code` 的选项，或创建一个额外的 4 位 PIN 供 Alexa 使用。
@@ -520,7 +520,7 @@ Home Assistant 绝不会将现有代码传送给 Alexa。在撤防期间，Alexa
 
 需要启用[主动事件](#proactive-events)。
 
-支持 [`device_class`](/integrations/binary_sensor/#device-class) 属性为 `door`、`garage_door`、`opening`、`window`、`motion`、`presence` 的二进制传感器。
+支持 [`device_class`](/home-assistant/integrations/binary_sensor/#device-class) 属性为 `door`、`garage_door`、`opening`、`window`、`motion`、`presence` 的二进制传感器。
 
 | `device_class` | Alexa 传感器类型 |
 | :------------: | :---------------: |
@@ -541,7 +541,7 @@ Home Assistant 绝不会将现有代码传送给 Alexa。在撤防期间，Alexa
 
 以接触传感器或运动传感器形式暴露的二进制传感器可以触发 Alexa 例程（Routines）。
 
-使用[实体自定义工具](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)覆盖 `device_class` 属性，以将 `binary_sensor` 暴露给 Alexa。
+使用[实体自定义工具](/home-assistant/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)覆盖 `device_class` 属性，以将 `binary_sensor` 暴露给 Alexa。
 
 ### Button、Input Button
 可以通过按钮名称或_"打开"_语音指令激活按钮和输入按钮。它们将在 Alexa 应用中显示为场景。
@@ -558,8 +558,8 @@ Home Assistant 绝不会将现有代码传送给 Alexa。在撤防期间，Alexa
 为了实现此功能，按钮将显示为具有"存在检测"（presence detection）功能。这正是实现此功能的原因，因为 Alexa 不支持按钮类型的设备。要在按下按钮时触发例程，请在"当……时"菜单中选择该按钮，然后选择"Person"功能。
 
 <p class='img'>
-<a href='/images/integrations/alexa/alexa_app_button_trigger.png' target='_blank'>
-  <img height='460' src='/images/integrations/alexa/alexa_app_button_trigger.png' alt='Screenshot: Alexa App Button Routine Trigger'/></a>
+<a href='/home-assistant/images/integrations/alexa/alexa_app_button_trigger.png' target='_blank'>
+  <img height='460' src='/home-assistant/images/integrations/alexa/alexa_app_button_trigger.png' alt='Screenshot: Alexa App Button Routine Trigger'/></a>
 </p>
 
 #### 使用 binary_sensor 进行门铃播报
@@ -607,8 +607,8 @@ Alexa 将在所有 Echo 设备上播报_"[实体名称]检测到人员"_。
 {% endimportant %}
 
  <p class='img'>
-   <a href='/images/integrations/alexa/alexa_app_person_detection.png' target='_blank'>
-   <img height='460' src='/images/integrations/alexa/alexa_app_person_detection.png' alt='Screenshot: Alexa App Person Detection Notification'/></a>
+   <a href='/home-assistant/images/integrations/alexa/alexa_app_person_detection.png' target='_blank'>
+   <img height='460' src='/home-assistant/images/integrations/alexa/alexa_app_person_detection.png' alt='Screenshot: Alexa App Person Detection Notification'/></a>
  </p>
 
 [图像处理](#image-processing)实体也支持此通知。
@@ -619,7 +619,7 @@ Alexa 将在所有 Echo 设备上播报_"[实体名称]检测到人员"_。
 
 - _"Alexa, show the front door camera."_
 
-将摄像头视频流传输到 Amazon Echo 设备需要 [`stream`](/integrations/stream/) 集成。
+将摄像头视频流传输到 Amazon Echo 设备需要 [`stream`](/home-assistant/integrations/stream/) 集成。
 
 Amazon Echo 设备将从 Home Assistant 请求摄像头视频流。Home Assistant 的 URL 必须可从 Amazon Echo 设备所连接的网络访问，并且必须支持端口 443 上的 HTTPS，并使用由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport)签名的证书。这些要求可以通过 Home Assistant Link 或 LetsEncrypt/DuckDNS 来满足。
 
@@ -627,10 +627,10 @@ Amazon Echo 设备将从 Home Assistant 请求摄像头视频流。Home Assistan
 
 #### WebRTC 实时画面
 
-Echo Show 设备还可以使用 WebRTC 显示摄像头的实时画面。这适用于直接支持 WebRTC 或通过 [go2rtc](/integrations/go2rtc/) 集成支持 WebRTC 的摄像头。如果你的设置同时满足上述视频流的要求，该视频流也将继续工作。
+Echo Show 设备还可以使用 WebRTC 显示摄像头的实时画面。这适用于直接支持 WebRTC 或通过 [go2rtc](/home-assistant/integrations/go2rtc/) 集成支持 WebRTC 的摄像头。如果你的设置同时满足上述视频流的要求，该视频流也将继续工作。
 
 - Echo Show 仅支持 IPv4 地址。如果你的摄像头视频流仅在 IPv6 地址或本地网络名称（以 `.local` 结尾）上可用，实时画面将无法工作。
-- 视频不会直接通过你的本地网络传输。相反，Echo Show 会通过你的公共互联网地址或中继服务器（TURN 服务器）进行连接。如果你使用 Home Assistant Link，则会为你设置中继服务器。如果不使用 Home Assistant Link，在默认设置下，你的公共互联网地址可能也能正常工作。如果实时画面无法启动，请通过 [WebRTC](/integrations/web_rtc/) 集成添加你自己的 TURN 服务器。
+- 视频不会直接通过你的本地网络传输。相反，Echo Show 会通过你的公共互联网地址或中继服务器（TURN 服务器）进行连接。如果你使用 Home Assistant Link，则会为你设置中继服务器。如果不使用 Home Assistant Link，在默认设置下，你的公共互联网地址可能也能正常工作。如果实时画面无法启动，请通过 [WebRTC](/home-assistant/integrations/web_rtc/) 集成添加你自己的 TURN 服务器。
 - 如果实时画面无法工作，请为 `homeassistant.components.alexa` 启用[调试日志](#debugging)。日志会显示每个实时画面会话、发送到 Echo Show 的网络地址，以及 Home Assistant 响应所需的时间。
 
 {% important %}
@@ -684,7 +684,7 @@ Alexa 支持以下用于空调恒温器模式的语音指令值：
 
 `device_class` 为 `garage` 的卷帘显示为[车库门](#garage-doors)，并支持语音 PIN 开门功能。
 
-使用[实体自定义工具](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)覆盖 `device_class` 属性，以正确地将 `cover` 公开给 Alexa。
+使用[实体自定义工具](/home-assistant/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)覆盖 `device_class` 属性，以正确地将 `cover` 公开给 Alexa。
 
 #### 打开/关闭/升起/降下
 
@@ -742,8 +742,8 @@ Home Assistant 为卷帘配置了提供_"升起"_、_"降下"_、_"打开"_、_"
 `device_class` 为 `garage` 的卷帘支持 Alexa 应用中的语音 PIN 开门功能。在 Alexa 应用中配置一个 4 位 PIN 码以打开车库门。
 
 <p class='img'>
-<a href='/images/integrations/alexa/alexa_app_garage_door_pin.png' target='_blank'>
-  <img height='460' src='/images/integrations/alexa/alexa_app_garage_door_pin.png' alt='Screenshot: Alexa App Garage Door Open by voice'/></a>
+<a href='/home-assistant/images/integrations/alexa/alexa_app_garage_door_pin.png' target='_blank'>
+  <img height='460' src='/home-assistant/images/integrations/alexa/alexa_app_garage_door_pin.png' alt='Screenshot: Alexa App Garage Door Open by voice'/></a>
 </p>
 
 ### 事件实体
@@ -760,8 +760,8 @@ Home Assistant 为卷帘配置了提供_"升起"_、_"降下"_、_"打开"_、_"
 {% endnote %}
 
 <p class='img'>
-<a href='/images/integrations/alexa/alexa_app_doorbell_announcement.png' target='_blank'>
-  <img height='460' src='/images/integrations/alexa/alexa_app_doorbell_announcement.png' alt='Screenshot: Alexa App Doorbell Notification'/></a>
+<a href='/home-assistant/images/integrations/alexa/alexa_app_doorbell_announcement.png' target='_blank'>
+  <img height='460' src='/home-assistant/images/integrations/alexa/alexa_app_doorbell_announcement.png' alt='Screenshot: Alexa App Doorbell Notification'/></a>
 </p>
 
 ### 风扇
@@ -834,8 +834,8 @@ Home Assistant 为卷帘配置了提供_"升起"_、_"降下"_、_"打开"_、_"
 Alexa 将在所有 Echo 设备上播报_"[实体名称]检测到人员"_。
 
  <p class='img'>
-   <a href='/images/integrations/alexa/alexa_app_person_detection.png' target='_blank'>
-   <img height='460' src='/images/integrations/alexa/alexa_app_person_detection.png' alt='Screenshot: Alexa App Person Detection Notification'/></a>
+   <a href='/home-assistant/images/integrations/alexa/alexa_app_person_detection.png' target='_blank'>
+   <img height='460' src='/home-assistant/images/integrations/alexa/alexa_app_person_detection.png' alt='Screenshot: Alexa App Person Detection Notification'/></a>
  </p>
 
 {% note %}
@@ -1025,8 +1025,8 @@ Alexa 不允许以下词语用作活动名称：
 要启用此功能，开关和输入布尔（Input Boolean）会作为门窗传感器出现在 Alexa 例程的"when"菜单中。这是因为 Alexa 不支持从开关类型的设备触发例程，只支持从门窗传感器和运动传感器触发。在此菜单中选择一个开关时，`Open` 对应 `on`，`Close` 对应 `off`。
 
 <p class='img'>
-<a href='/images/integrations/alexa/alexa_app_switch_trigger.png' target='_blank'>
-  <img height='460' src='/images/integrations/alexa/alexa_app_switch_trigger.png' alt='Screenshot: Alexa App Switch Routine Trigger'/></a>
+<a href='/home-assistant/images/integrations/alexa/alexa_app_switch_trigger.png' target='_blank'>
+  <img height='460' src='/home-assistant/images/integrations/alexa/alexa_app_switch_trigger.png' alt='Screenshot: Alexa App Switch Routine Trigger'/></a>
 </p>
 
 ### 计时器
@@ -1119,9 +1119,9 @@ Home Assistant 为阀门配置了提供 _"open"_ 和 _"close"_ 语句的语义�
 <!-- omit in toc -->
 ### 例程触发器中无法使用二进制传感器
 
-支持 [`device_class`](/integrations/binary_sensor/#device-class) 属性为 `door`、`garage_door`、`opening`、`window`、`motion`、`presence` 的二进制传感器。
+支持 [`device_class`](/home-assistant/integrations/binary_sensor/#device-class) 属性为 `door`、`garage_door`、`opening`、`window`、`motion`、`presence` 的二进制传感器。
 
-使用[实体自定义工具](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)覆盖 `device_class` 属性，以便将 `binary_sensor` 公开给 Alexa。
+使用[实体自定义工具](/home-assistant/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)覆盖 `device_class` 属性，以便将 `binary_sensor` 公开给 Alexa。
 
 <!-- omit in toc -->
 ### 令牌无效且没有可用的刷新令牌

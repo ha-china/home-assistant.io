@@ -6,7 +6,7 @@ works_with:
   - local
 ---
 
-用于 [HomeWizard](https://www.homewizard.com/) 平台的集成。它可以从 HomeWizard 产品本地收集数据，并在 Home Assistant 中将其创建为传感器。使用此集成来监控您的电力、燃气和用水量，以优化您的能源消耗。此集成收集的信息可供[能源仪表盘](/home-energy-management)使用。
+用于 [HomeWizard](https://www.homewizard.com/) 平台的集成。它可以从 HomeWizard 产品本地收集数据，并在 Home Assistant 中将其创建为传感器。使用此集成来监控您的电力、燃气和用水量，以优化您的能源消耗。此集成收集的信息可供[能源仪表盘](/home-assistant/home-energy-management)使用。
 
 ## 适用于 Home Assistant 认证设备
 
@@ -169,7 +169,7 @@ HomeWizard 设备设计为与 HomeWizard 应用配合使用，并需要与 HomeW
 
 ### 将您的能源数据添加到能源仪表盘
 
-HomeWizard 集成提供可在能源仪表盘中使用的数据。要将您的数据添加到能源仪表盘，请按照[能源仪表盘文档](/home-energy-management)中的步骤操作。
+HomeWizard 集成提供可在能源仪表盘中使用的数据。要将您的数据添加到能源仪表盘，请按照[能源仪表盘文档](/home-assistant/home-energy-management)中的步骤操作。
 
 ## 数据获取间隔
 
@@ -210,7 +210,7 @@ P1 Meter 由智能电表更新，智能电表通常每 1 或 10 秒更新一次�
     
 ## 我找不到电压、电流或电池组充电策略等实体
 
-某些实体默认被禁用。您可以在集成设置中启用它们。有关更多信息，请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
+某些实体默认被禁用。您可以在集成设置中启用它们。有关更多信息，请参阅[启用或禁用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
 
 ## 移除集成
 

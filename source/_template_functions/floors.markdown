@@ -41,7 +41,7 @@ floors() -> list[str]
 
 ## 需要了解的信息
 
-- 返回的是楼层 ID，而不是名称。可以配合 [`floor_name`](/template-functions/floor_name/) 来显示名称。
+- 返回的是楼层 ID，而不是名称。可以配合 [`floor_name`](/home-assistant/template-functions/floor_name/) 来显示名称。
 - 返回的顺序没有保证，因此如果需要稳定的排序，请在显示前先进行排序。
 
 {% include template_functions/try_it.md %}
@@ -60,7 +60,7 @@ output: "3"
 
 ### 列出所有楼层名称
 
-遍历所有楼层，并使用 [`floor_name`](/template-functions/floor_name/) 显示它们的名称。
+遍历所有楼层，并使用 [`floor_name`](/home-assistant/template-functions/floor_name/) 显示它们的名称。
 
 {% example %}
 template: |
@@ -76,7 +76,7 @@ output: |
 
 ### 统计每个楼层开着的灯的数量
 
-构建一个摘要，显示每个楼层有多少盏灯是开着的。此示例遍历所有楼层，使用 [`floor_entities`](/template-functions/floor_entities/) 获取每个楼层上的 {% term entities %}，并统计处于开启状态的灯的数量。
+构建一个摘要，显示每个楼层有多少盏灯是开着的。此示例遍历所有楼层，使用 [`floor_entities`](/home-assistant/template-functions/floor_entities/) 获取每个楼层上的 {% term entities %}，并统计处于开启状态的灯的数量。
 
 {% example %}
 template: |

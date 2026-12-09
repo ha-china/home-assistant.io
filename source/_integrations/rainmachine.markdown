@@ -13,7 +13,7 @@ ha_domain: rainmachine
 - 传感器
 - 开关
 
-请注意，某些实体（entity）默认处于[禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您缺少某个传感器或二进制传感器，请检查已配置的集成！
+请注意，某些实体（entity）默认处于[禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您缺少某个传感器或二进制传感器，请检查已配置的集成！
 
 {% include integrations/config_flow.md %}
 
@@ -42,4 +42,4 @@ Home Assistant 加载后，将为每个已启用的程序和区域添加新的�
 
 ## 固件更新
 
-该集成包含一个[更新实体](/integrations/update/)，可提供最新可用 RainMachine 固件版本的信息。固件更新可以直接从 Home Assistant 触发并安装到您的 RainMachine 控制器上。
+该集成包含一个[更新实体](/home-assistant/integrations/update/)，可提供最新可用 RainMachine 固件版本的信息。固件更新可以直接从 Home Assistant 触发并安装到您的 RainMachine 控制器上。

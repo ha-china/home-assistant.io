@@ -10,5 +10,5 @@ ha_category: Usage
 
 了解更多：
 
-- [YAML 语法](/docs/configuration/yaml/)
-- [使用 Home Assistant 需要学习 YAML 吗？](/faq/#do-i-need-to-learn-yaml-to-use-home-assistant)
+- [YAML 语法](/home-assistant/docs/configuration/yaml/)
+- [使用 Home Assistant 需要学习 YAML 吗？](/home-assistant/faq/#do-i-need-to-learn-yaml-to-use-home-assistant)

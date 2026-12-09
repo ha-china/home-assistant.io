@@ -25,7 +25,7 @@ ha_domain: nfandroidtv
 
 ### 发送通知
 
-**Notifications for Android TV / Fire TV** {% term integration %} 会为每台已配置的电视添加一个 notify {% term entity %}，例如 `notify.my_android_tv`。要在您的电视上显示通知，请使用 [**发送通知消息**](/actions/notify.send_message/)（`notify.send_message`）{% term action %}，并选择您电视的 notify 实体作为目标。如需更可自定义的通知，请改用 [**Notifications for Android TV / Fire TV: 发送通知消息**](/actions/nfandroidtv.send_message/)（`nfandroidtv.send_message`）。
+**Notifications for Android TV / Fire TV** {% term integration %} 会为每台已配置的电视添加一个 notify {% term entity %}，例如 `notify.my_android_tv`。要在您的电视上显示通知，请使用 [**发送通知消息**](/home-assistant/actions/notify.send_message/)（`notify.send_message`）{% term action %}，并选择您电视的 notify 实体作为目标。如需更可自定义的通知，请改用 [**Notifications for Android TV / Fire TV: 发送通知消息**](/home-assistant/actions/nfandroidtv.send_message/)（`nfandroidtv.send_message`）。
 
 您可以发送基本消息，也可以添加图片和图标，用于摄像头快照、提醒和状态更新。
 

@@ -12,13 +12,13 @@ categories:
 - Core
 og_image: /images/blog/2023-01/social.png
 ---
-<a href='/integrations/#version/2023.1'><img src='/images/blog/2023-01/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.1'><img src='/home-assistant/images/blog/2023-01/social.png' style='border: 0;box-shadow: none;'></a>
 
 新年快乐！🍾
 
 祝您和您身边的挚爱亲朋在 2023 年万事如意！🥂
 
-2023：这将是多么令人兴奋的一年；[语音之年](/blog/2022/12/20/year-of-voice/)！
+2023：这将是多么令人兴奋的一年；[语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)！
 不仅如此，今年还有许多精彩内容值得期待。更多剧透可以在
 YouTube 上的 [State of the Open Home 2022](https://www.youtube.com/watch?v=D936T1Ze8-4)
 录像中找到。
@@ -65,7 +65,7 @@ PS：您知道 [Home Assistant 现在也入驻 Mastodon](https://fosstodon.org/@
 
 ## 语音之年！
 
-您现在应该已经听说了；2023 年是 [Home Assistant 的语音之年](/blog/2022/12/20/year-of-voice/)！
+您现在应该已经听说了；2023 年是 [Home Assistant 的语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)！
 我们在 2023 年的目标是让用户用自己的语言控制 Home Assistant。
 [The Verge](https://www.theverge.com/2022/12/27/23527790/home-assistant-voice-control-rhasspy-nabu-casa-smart-google-siri-alexa)、
 [ArsTechnica](https://arstechnica.com/gadgets/2022/12/with-voice-assistants-in-trouble-home-assistant-starts-a-local-alternative/)
@@ -88,7 +88,7 @@ PS：您知道 [Home Assistant 现在也入驻 Mastodon](https://fosstodon.org/@
 语言负责人负责审核其语言的贡献，并确保语法正确。
 
 任何人都可以申请。如果您想申请成为语言负责人，
-请加入 [Discord 上的 #devs_voice](/join-chat) 或[发起一个讨论主题](https://github.com/home-assistant/intents/discussions)。
+请加入 [Discord 上的 #devs_voice](/home-assistant/join-chat) 或[发起一个讨论主题](https://github.com/home-assistant/intents/discussions)。
 
 ## 面向语音助手的实体别名
 
@@ -101,7 +101,7 @@ Home Assistant 中与语音项目相关的第一件小事：
 当您用多个名称称呼同一设备，或者同时以多种语言使用语音助手时，
 这些别名会非常有用。
 
-<img class="no-shadow" src='/images/blog/2023-01/aliases.png' alt='Screenshot showing the alias editing capabilities added to the more info dialog of entities'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-01/aliases.png' alt='Screenshot showing the alias editing capabilities added to the more info dialog of entities'>
 
 新的别名功能可以在每个实体的更多信息对话框中找到，
 位于设置选项卡的高级部分。如果您使用
@@ -113,14 +113,14 @@ Google Assistant 可以配置为同时支持两种语言。例如，
 同时支持英语和荷兰语。别名允许您为翻译提供名称作为别名。例如，我为我的客厅吸尘器添加了
 "Woonkamer stofzuiger"（荷兰语）作为别名。
 
-<img class="no-shadow" src='/images/blog/2023-01/aliases-cloud-multi-language.png' alt='Screenshot showing adding multiple languages as aliases via the Home Assistant Link manage entities screen'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-01/aliases-cloud-multi-language.png' alt='Screenshot showing adding multiple languages as aliases via the Home Assistant Link manage entities screen'>
 
 之前也可以通过 YAML 配置 Google Assistant 专用的别名，
 这仍然有效。您可以使用 YAML，也可以通过 UI 轻松管理它们。
 
 ## Matter 的进展
 
-去年 12 月的版本中，我们[介绍了 Matter 支持](/blog/2022/12/07/release-202212/#it-does-matter)，
+去年 12 月的版本中，我们[介绍了 Matter 支持](/home-assistant/blog/2022/12/07/release-202212/#it-does-matter)，
 此后进展不断。代码库进行了许多修复和
 改进，并且在添加更多自动化
 测试和质量保证方面投入了大量精力。
@@ -143,9 +143,9 @@ Android 应用上的出色工作，调试体验现在更加出色！这里有一
 
 ## 扩展日历支持
 
-上一个版本引入了[本地日历](/blog/2022/12/07/release-202212/#local-calendar)，
+上一个版本引入了[本地日历](/home-assistant/blog/2022/12/07/release-202212/#local-calendar)，
 它包含了从 Home Assistant 管理日历事件的功能。
-这些功能现在也已添加到 [Google 日历](/integrations/google/)
+这些功能现在也已添加到 [Google 日历](/home-assistant/integrations/google/)
 集成中！
 
 这意味着您现在可以直接在 Home Assistant 中
@@ -153,7 +153,7 @@ Android 应用上的出色工作，调试体验现在更加出色！这里有一
 
 此外，本地日历已扩展为支持编辑现有事件 🤘
 
-<img class="no-shadow" src='/images/blog/2023-01/calendar.png' alt='Screenshots showing the new edit event and monthly recurrence of events capabilities'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-01/calendar.png' alt='Screenshots showing the new edit event and monthly recurrence of events capabilities'>
 
 最后，还添加了对重复规则中月度变化的支持。这包括诸如：
 在每月 20 日或每月第一个星期三重复。后者当然有助于将
@@ -172,13 +172,13 @@ UI 体验。
 此外，文本传感器实体现在可以提供其可能处于的
 状态列表，当然，现在也可以为这些状态提供翻译。
 
-<img class="no-shadow" src='/images/blog/2023-01/entity-translations.png' alt='Screenshots showing the effects of having translated entity attributes'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-01/entity-translations.png' alt='Screenshots showing the effects of having translated entity attributes'>
 
 在上面的截图中，左侧可以看到我的恒温器的预设现在
 以人类可读的格式漂亮地显示（而不是之前版本中的
 例如 "anti_frost"）。
 
-右侧是在自动化触发器中使用的 [Moon](/integrations/moon) 传感器，Home Assistant 现在可以在这些情况下建议您可以使用的状态。
+右侧是在自动化触发器中使用的 [Moon](/home-assistant/integrations/moon) 传感器，Home Assistant 现在可以在这些情况下建议您可以使用的状态。
 这些建议也会翻译成您正在使用的语言。
 
 ## 其他值得关注的变更
@@ -612,11 +612,11 @@ UI 体验。
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐意互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的 [论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的 [论坛](https://community.home-assistant.io/)。
 
-发现错误或问题？请在我们的 [问题跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便修复！或者，查看 [我们的帮助页面](/help)，获取有关更多可去之处的指导。
+发现错误或问题？请在我们的 [问题跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便修复！或者，查看 [我们的帮助页面](/home-assistant/help)，获取有关更多可去之处的指导。
 
-你更喜欢电子邮件吗？[订阅我们的 Building the Open Home 新闻通讯](/newsletter)，将有关功能、社区动态以及构建 Open Home 的其他新闻直接发送到你的收件箱。
+你更喜欢电子邮件吗？[订阅我们的 Building the Open Home 新闻通讯](/home-assistant/newsletter)，将有关功能、社区动态以及构建 Open Home 的其他新闻直接发送到你的收件箱。
 
 ## 向后不兼容的更改
 
@@ -624,11 +624,11 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐意互相�
 
 `image` 集成域已重命名为 `image_upload`。
 
-仅当你已从配置中移除 [`default_config`](/integrations/default_config) 时，此更改才会影响你。在这种情况下，你需要手动调整配置，将 `image` 重命名为 `image_upload`。
+仅当你已从配置中移除 [`default_config`](/home-assistant/integrations/default_config) 时，此更改才会影响你。在这种情况下，你需要手动调整配置，将 `image` 重命名为 `image_upload`。
 
 此次重命名是为了释放 `image` 域以供将来使用。
 
-([@frenck] - [#84063])（[文档](/integrations/image_upload)）
+([@frenck] - [#84063])（[文档](/home-assistant/integrations/image_upload)）
 
 [@frenck]: https://github.com/frenck
 [#84063]: https://github.com/home-assistant/core/pull/84063
@@ -639,7 +639,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐意互相�
 
 噪声的单位已从 `dBa` 调整为 `dBA`。
 
-([@epenet] - [#83581])（[文档](/integrations/airq)）
+([@epenet] - [#83581])（[文档](/home-assistant/integrations/airq)）
 
 [@epenet]: https://github.com/epenet
 [#83581]: https://github.com/home-assistant/core/pull/83581
@@ -654,7 +654,7 @@ Pro 设备将自动迁移；作为该迁移的一部分，Pro 的设备 ID 将�
 
 如果你在自动化或脚本中使用属于 Pro 的实体 ID，则无需执行任何操作；但是，如果你使用 Pro 的设备 ID，请相应地更新这些自动化或脚本。
 
-([@bachya] - [#83583])（[文档](/integrations/airvisual_pro)）
+([@bachya] - [#83583])（[文档](/home-assistant/integrations/airvisual_pro)）
 
 [@bachya]: https://github.com/bachya
 [#83882]: https://github.com/home-assistant/core/pull/83882
@@ -667,7 +667,7 @@ APC UPS Daemon 集成先前已弃用的 YAML 配置已被移除。
 
 APC UPS Daemon 现在通过 UI 配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-([@yuxincs] - [#83801])（[文档](/integrations/apcupsd)）
+([@yuxincs] - [#83801])（[文档](/home-assistant/integrations/apcupsd)）
 
 [@yuxincs]: https://github.com/yuxincs
 [#83801]: https://github.com/home-assistant/core/pull/83801
@@ -678,7 +678,7 @@ APC UPS Daemon 现在通过 UI 配置。任何现有的 YAML 配置已在之前�
 
 声级的单位已从 `dBa` 调整为 `dBA`。
 
-([@epenet] - [#83582])（[文档](/integrations/awair)）
+([@epenet] - [#83582])（[文档](/home-assistant/integrations/awair)）
 
 [@epenet]: https://github.com/epenet
 [#83582]: https://github.com/home-assistant/core/pull/83582
@@ -689,7 +689,7 @@ APC UPS Daemon 现在通过 UI 配置。任何现有的 YAML 配置已在之前�
 
 已发现并修复了 Styrbar 触发器映射的问题。因此，任何依赖这些触发器的自动化都需要手动调整/重新配置，以适应此更改。
 
-([@Kane610] - [#84257])（[文档](/integrations/deconz)）
+([@Kane610] - [#84257])（[文档](/home-assistant/integrations/deconz)）
 
 [@Kane610]: https://github.com/Kane610
 [#84257]: https://github.com/home-assistant/core/pull/84257
@@ -700,7 +700,7 @@ APC UPS Daemon 现在通过 UI 配置。任何现有的 YAML 配置已在之前�
 
 长度、质量、时间和体积的测量单位已与 Home Assistant 标准单位对齐。
 
-([@epenet] - [#83936])（[文档](/integrations/fitbit)）
+([@epenet] - [#83936])（[文档](/home-assistant/integrations/fitbit)）
 
 [@epenet]: https://github.com/epenet
 [#83936]: https://github.com/home-assistant/core/pull/83936
@@ -711,7 +711,7 @@ APC UPS Daemon 现在通过 UI 配置。任何现有的 YAML 配置已在之前�
 
 声音的单位已从 `dBa` 调整为 `dBA`。
 
-([@epenet] - [#83580])（[文档](/integrations/point)）
+([@epenet] - [#83580])（[文档](/home-assistant/integrations/point)）
 
 [@epenet]: https://github.com/epenet
 [#83580]: https://github.com/home-assistant/core/pull/83580
@@ -722,7 +722,7 @@ APC UPS Daemon 现在通过 UI 配置。任何现有的 YAML 配置已在之前�
 
 更新频率选项已被移除。默认频率现在为 60 分钟。如果你希望自定义轮询：从系统选项中禁用轮询更新，并在自动化中使用 `update_entity` 服务，按你自己的自定义计划手动更新它。
 
-([@engrbm87] - [#84295])（[文档](/integrations/speedtestdotnet)）
+([@engrbm87] - [#84295])（[文档](/home-assistant/integrations/speedtestdotnet)）
 
 [@engrbm87]: https://github.com/engrbm87
 [#84295]: https://github.com/home-assistant/core/pull/84295
@@ -735,7 +735,7 @@ Tankerkoenig 集成先前已弃用的 YAML 配置已被移除。
 
 Tankerkoenig 现在通过 UI 配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-([@mib1185] - [#84711])（[文档](/integrations/tankerkoenig)）
+([@mib1185] - [#84711])（[文档](/home-assistant/integrations/tankerkoenig)）
 
 [@mib1185]: https://github.com/engrbm87
 [#84711]: https://github.com/home-assistant/core/pull/84711
@@ -746,7 +746,7 @@ Tankerkoenig 现在通过 UI 配置，任何现有的 YAML 配置已在之前的
 
 `Global Horizontal Irradiance` 的英制单位已从 `BTU/(h×ft²)` 调整为 `BTU/(h⋅ft²)`。
 
-([@epenet] - [#83574])（[文档](/integrations/tomorrowio)）
+([@epenet] - [#83574])（[文档](/home-assistant/integrations/tomorrowio)）
 
 [@epenet]: https://github.com/epenet
 [#83574]: https://github.com/home-assistant/core/pull/83574
@@ -757,7 +757,7 @@ Tankerkoenig 现在通过 UI 配置，任何现有的 YAML 配置已在之前的
 
 加权分贝的单位已从 `dBa` 调整为 `dBA`。
 
-([@epenet] - [#83583])（[文档](/integrations/isy994)）
+([@epenet] - [#83583])（[文档](/home-assistant/integrations/isy994)）
 
 [@epenet]: https://github.com/epenet
 [#83583]: https://github.com/home-assistant/core/pull/83583
@@ -781,4 +781,4 @@ Tankerkoenig 现在通过 UI 配置，任何现有的 YAML 配置已在之前的
 
 ## 所有更改
 
-当然，此版本中还有更多内容。你可以在此处找到所有更改的列表：[Home Assistant Core 2023.1 完整变更日志](/changelogs/core-2023.1)
+当然，此版本中还有更多内容。你可以在此处找到所有更改的列表：[Home Assistant Core 2023.1 完整变更日志](/home-assistant/changelogs/core-2023.1)

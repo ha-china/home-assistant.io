@@ -27,6 +27,6 @@ ha_domain: eufylife_ble
 
 Smart Scale P2 Pro 还提供一个心率传感器实体，用于显示体重秤最近一次测量的心率。
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，EufyLife 集成将自动发现设备。或者，您可以按照以下步骤手动添加集成。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，EufyLife 集成将自动发现设备。或者，您可以按照以下步骤手动添加集成。
 
 {% include integrations/config_flow.md %}

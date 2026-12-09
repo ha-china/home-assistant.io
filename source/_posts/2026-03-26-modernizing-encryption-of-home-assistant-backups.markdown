@@ -11,7 +11,7 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2026-03-modernizing-encryption-of-home-assistant-backups/art.webp
 ---
-<img src="/images/blog/2026-03-modernizing-encryption-of-home-assistant-backups/art.webp" alt="Modernizing encryption of Home Assistant backups" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-03-modernizing-encryption-of-home-assistant-backups/art.webp" alt="Modernizing encryption of Home Assistant backups" style="border: 0;box-shadow: none;">
 
 备份是那些安静而强大的功能之一：正常工作时你不会注意到它，但当你需要它时，它就是一切。多年来，我们不断改进 Home Assistant 内置的备份格式，以确保其安全可靠，尤其是在备份到远程位置时。随着现代密码学的发展，我们需要构建一个与之匹配的系统。SecureTar v3 是一个专门构建的库，用于使用现代密码学以及更安全、更强大的默认设置来创建和读取受密码保护的 Home Assistant 备份。
 
@@ -81,7 +81,7 @@ SecureTar v3 设计的亮点：
 
 如果你想了解类似的过往工作，请参阅我们的一些其他文章：
 
-- [我们过去的一次安全审计](/blog/2023/10/19/security-audits-of-home-assistant/)
+- [我们过去的一次安全审计](/home-assistant/blog/2023/10/19/security-audits-of-home-assistant/)
 - Home Assistant 2026.4 即将发布的版本说明
 
 通过保持 Home Assistant 的安全，我们让这个平台对整个社区来说更安全、更值得信赖、也更令人愉悦。谢谢。

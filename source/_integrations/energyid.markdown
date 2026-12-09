@@ -30,7 +30,7 @@ Provisioning Secret:
 ### 初始设置步骤
 
 1. 添加集成后，系统会首先要求你输入 **Provisioning Key** 和 **Secret**。
-    <p class='img'><img src='/images/integrations/energyid/image-2.png' alt="Home Assistant 中 EnergyID 连接界面的截图，要求输入 Provisioning Key 和 Secret。"/></p>
+    <p class='img'><img src='/home-assistant/images/integrations/energyid/image-2.png' alt="Home Assistant 中 EnergyID 连接界面的截图，要求输入 Provisioning Key 和 Secret。"/></p>
 2. 如果这是你首次连接此 Home Assistant 实例，你将被引导至 EnergyID 网站来**认领**你的设备。此步骤会将你的 Home Assistant 实例链接到你 EnergyID 账户中的特定记录（例如，你的房屋）。
 3. 认领后，设置将自动完成。
 
@@ -48,7 +48,7 @@ Home Assistant sensor:
   description: 从你的 Home Assistant 实例中选择要发送其数据的传感器实体。列表会自动筛选以建议合适的数值传感器。
 {% endconfiguration_basic %}
 
-<p class='img'><img src='/images/integrations/energyid/image-1.png' alt="Home Assistant 中 EnergyID 配置界面的截图，显示添加和管理传感器映射的选项。"/></p>
+<p class='img'><img src='/home-assistant/images/integrations/energyid/image-1.png' alt="Home Assistant 中 EnergyID 配置界面的截图，显示添加和管理传感器映射的选项。"/></p>
 
 当你选择一个传感器时，其 `object_id`（实体 ID 中点之后的部分）将用作 **EnergyID Metric Key**（指标键）。例如，映射 `sensor.total_active_power` 将以键 `total_active_power` 向 EnergyID 发送数据。
 

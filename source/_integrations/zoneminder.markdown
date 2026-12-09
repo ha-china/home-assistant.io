@@ -82,7 +82,7 @@ zoneminder:
 
 `zoneminder` 二进制传感器平台可让您监控 [ZoneMinder](https://www.zoneminder.com) 安装的可用性。
 
-创建的每个 binary_sensor 将以配置 [ZoneMinder 集成](/integrations/zoneminder/)时使用的主机名命名。
+创建的每个 binary_sensor 将以配置 [ZoneMinder 集成](/home-assistant/integrations/zoneminder/)时使用的主机名命名。
 
 ## 摄像头
 
@@ -139,7 +139,7 @@ monitored_conditions:
 `zoneminder` 开关平台允许您切换连接到 [ZoneMinder](https://www.zoneminder.com) 实例的所有摄像头的当前功能。
 
 {% important %}
-您必须已配置 [ZoneMinder 集成](/integrations/zoneminder/)才能使用此功能；如果启用了 ZoneMinder 身份验证，则集成配置中指定的账户必须拥有“System”的“Edit”权限。
+您必须已配置 [ZoneMinder 集成](/home-assistant/integrations/zoneminder/)才能使用此功能；如果启用了 ZoneMinder 身份验证，则集成配置中指定的账户必须拥有“System”的“Edit”权限。
 {% endimportant %}
 
 要启用此开关，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中：

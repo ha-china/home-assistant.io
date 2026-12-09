@@ -83,7 +83,7 @@ output: "2"
 
 ### 获取标签对应的设备名称
 
-通过将 `label_devices` 与 [`device_name`](/template-functions/device_name/) 结合使用，列出所有带有特定标签的设备的友好名称。
+通过将 `label_devices` 与 [`device_name`](/home-assistant/template-functions/device_name/) 结合使用，列出所有带有特定标签的设备的友好名称。
 
 {% example %}
 template: |

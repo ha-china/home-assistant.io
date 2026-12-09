@@ -12,7 +12,7 @@ description: "配置不同多因素认证模块的指南。"
 
 您可以将 MFA 与任何其他认证提供程序（authentication provider）一起使用。如果启用了多个 MFA 模块，您可以在登录时选择其中一个。
 
-您可以在 {% my profile_security title="**用户资料** > **安全**" %} 页面为您的用户账户开启或关闭 MFA。更多信息，请参阅[管理账户访问](/docs/authentication/#managing-account-access)。
+您可以在 {% my profile_security title="**用户资料** > **安全**" %} 页面为您的用户账户开启或关闭 MFA。更多信息，请参阅[管理账户访问](/home-assistant/docs/authentication/#managing-account-access)。
 
 ## 可用的 MFA 模块
 
@@ -41,7 +41,7 @@ homeassistant:
 3. 在**多因素认证模块**部分，选择**启用**，将会生成一个新的密钥。
 4. 打开您手机上的应用并输入该密钥，可以通过扫描二维码，或手动输入二维码下方的密钥。
 
-    <img src='/images/docs/authentication/mfa.png' alt='Screenshot of setting up multi-factor authentication' style='border: 0;box-shadow: none;'>
+    <img src='/home-assistant/images/docs/authentication/mfa.png' alt='Screenshot of setting up multi-factor authentication' style='border: 0;box-shadow: none;'>
 
     {% caution %}
     请像对待密码一样保管好该密钥——切勿泄露给他人。
@@ -60,7 +60,7 @@ TOTP 是_基于时间_的，因此它依赖于 Home Assistant 的时钟准确。
 
 ### Notify 多因素认证模块
 
-Notify MFA 模块使用 [notify 集成](/integrations/notify/)向您发送[基于 HMAC 的一次性密码](https://en.wikipedia.org/wiki/HMAC-based_One-time_Password_algorithm)。它通常发送到您的手机，但也可以发送到 `notify` 动作支持的任何目的地。您使用此密码登录。
+Notify MFA 模块使用 [notify 集成](/home-assistant/integrations/notify/)向您发送[基于 HMAC 的一次性密码](https://en.wikipedia.org/wiki/HMAC-based_One-time_Password_algorithm)。它通常发送到您的手机，但也可以发送到 `notify` 动作支持的任何目的地。您使用此密码登录。
 
 #### 设置 MFA notify
 

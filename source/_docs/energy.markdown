@@ -16,26 +16,26 @@ Home Assistant 是开放的，可与许多不同品牌的硬件配合使用，�
 
 要向仪表盘添加能源数据，请从您想要跟踪的来源或设备类型开始：
 
-- [集成来自电网的用电量](/docs/energy/electricity-grid/)
-- [集成您的太阳能电池板](/docs/energy/solar-panels/)
-- [集成您的家庭用电量](/docs/energy/home-consumption/)
-- [集成您的家用电池](/docs/energy/battery/)
-- [集成您的燃气用量](/docs/energy/gas/)
-- [集成您的用水量](/docs/energy/water/)
-- [集成单个设备](/docs/energy/individual-devices/)
+- [集成来自电网的用电量](/home-assistant/docs/energy/electricity-grid/)
+- [集成您的太阳能电池板](/home-assistant/docs/energy/solar-panels/)
+- [集成您的家庭用电量](/home-assistant/docs/energy/home-consumption/)
+- [集成您的家用电池](/home-assistant/docs/energy/battery/)
+- [集成您的燃气用量](/home-assistant/docs/energy/gas/)
+- [集成您的用水量](/home-assistant/docs/energy/water/)
+- [集成单个设备](/home-assistant/docs/energy/individual-devices/)
 
-如果您有一个返回瞬时功率读数（W 或 kW）的传感器，要添加一个返回能源使用量或发电量（kWh）的传感器，请参阅 [Riemann sum integral 集成](/integrations/integration/#energy)。
+如果您有一个返回瞬时功率读数（W 或 kW）的传感器，要添加一个返回能源使用量或发电量（kWh）的传感器，请参阅 [Riemann sum integral 集成](/home-assistant/integrations/integration/#energy)。
 
 您还可以在能源仪表盘中将功率传感器与能源传感器一起配置。功率输入接受具有 `state_class: measurement` 和适当单位（例如 `W` 或 `kW`）的传感器。
 
-<img src='/images/docs/energy/energy-overview.png' alt='Visual representation of how all different energy forms relate.' style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/docs/energy/energy-overview.png' alt='Visual representation of how all different energy forms relate.' style='border: 0;box-shadow: none;'>
 
 ### 添加建议的电表
 
 Home Assistant 会建议您尚未添加到能源仪表盘的能源、燃气和水表。
 您可以通过几个步骤添加建议的电表，而无需搜索其传感器。
 只有已经拥有长期统计数据的电表才会被建议。
-如果您期望的电表缺失，请参阅[传感器未出现在选择列表中](/docs/energy/faq/#symptom-the-sensor-doesnt-appear-in-the-selection-list)。
+如果您期望的电表缺失，请参阅[传感器未出现在选择列表中](/home-assistant/docs/energy/faq/#symptom-the-sensor-doesnt-appear-in-the-selection-list)。
 
 1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
 2. Open the **Electricity**, **Gas**, or **Water** tab.

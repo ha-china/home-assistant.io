@@ -16,7 +16,7 @@ ha_domain: chef_iq
 
 ## 先决条件
 
-此集成需要可用的 [Bluetooth](/integrations/bluetooth/) 设置，可以是本地蓝牙适配器或 [ESPHome Bluetooth proxy](/integrations/esphome/)。探针由电池供电，并且仅在唤醒时广播，因此在添加它之前，请确保它处于唤醒状态（例如，将其从充电底座上取下）。
+此集成需要可用的 [Bluetooth](/home-assistant/integrations/bluetooth/) 设置，可以是本地蓝牙适配器或 [ESPHome Bluetooth proxy](/home-assistant/integrations/esphome/)。探针由电池供电，并且仅在唤醒时广播，因此在添加它之前，请确保它处于唤醒状态（例如，将其从充电底座上取下）。
 
 {% include integrations/config_flow.md %}
 
@@ -30,7 +30,7 @@ ha_domain: chef_iq
 
 - **食物温度**：探针尖端的食物（内部）温度。
 - **环境温度**：环境（烹饪环境）温度。
-- **探针尖端 1 至 4 温度**：沿探针杆测量的温度（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
+- **探针尖端 1 至 4 温度**：沿探针杆测量的温度（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
 - **电池**：探针电池百分比。
 - **SoC 温度**：探针片上系统（SoC）的温度，即其内部电子元件的温度（诊断，默认禁用）。
 - **信号强度**：蓝牙信号强度（诊断，默认禁用）。
@@ -46,7 +46,7 @@ ha_domain: chef_iq
 
 {% include docs/paste_yaml_tip.md %}
 
-下面的实体 ID 属于名为 `CQ60 079A` 的探针；请将它们替换为你探针的实体 ID。阈值以 °C 为单位。如果你的 Home Assistant 使用 °F，传感器也会以 °F 报告，因此烤肉使用 145，烟熏炉范围使用 212 到 275。通知通过 `notify.mobile_app_<device>` 动作发送到运行 [Home Assistant Companion app](/integrations/mobile_app/) 的手机；请将 `notify.mobile_app_phone` 替换为你手机对应的动作。如果你的目标改为 notify 实体，请使用 `notify.send_message` 动作并将该实体作为目标，因为仅使用该动作不会选择目标。
+下面的实体 ID 属于名为 `CQ60 079A` 的探针；请将它们替换为你探针的实体 ID。阈值以 °C 为单位。如果你的 Home Assistant 使用 °F，传感器也会以 °F 报告，因此烤肉使用 145，烟熏炉范围使用 212 到 275。通知通过 `notify.mobile_app_<device>` 动作发送到运行 [Home Assistant Companion app](/home-assistant/integrations/mobile_app/) 的手机；请将 `notify.mobile_app_phone` 替换为你手机对应的动作。如果你的目标改为 notify 实体，请使用 `notify.send_message` 动作并将该实体作为目标，因为仅使用该动作不会选择目标。
 
 ### 自动化：食物完成时通知
 
@@ -158,7 +158,7 @@ automation: |
 
 1. 确保探针处于唤醒状态并正在广播（将其从底座上取下）。
 2. 确保你的蓝牙适配器或代理在探针的范围内。
-3. 确保已设置 [Bluetooth](/integrations/bluetooth/) 集成并且其正常工作。
+3. 确保已设置 [Bluetooth](/home-assistant/integrations/bluetooth/) 集成并且其正常工作。
 
 ### 传感器不可用
 

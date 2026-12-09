@@ -17,7 +17,7 @@ related:
 使用此卡片可以比较相关实体的当前值，例如来自不同电源或负载的功率传感器。
 
 <p class='img'>
-<img src='/images/blog/2026-02/distribution-card.png' alt='分布卡片的截图'>
+<img src='/home-assistant/images/blog/2026-02/distribution-card.png' alt='分布卡片的截图'>
 分布卡片的截图。
 </p>
 
@@ -60,7 +60,7 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 color:
   required: false

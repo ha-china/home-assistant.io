@@ -81,7 +81,7 @@ brightness:
 ## 须知
 
 - 动态模式和速度仅对支持动态色彩调色板的场景有效。
-- 当你需要额外选项时使用此动作。如果只是要打开场景，标准的[场景动作](/integrations/scene/)就足够了。
+- 当你需要额外选项时使用此动作。如果只是要打开场景，标准的[场景动作](/home-assistant/integrations/scene/)就足够了。
 
 {% include actions/stuck.md %}
 

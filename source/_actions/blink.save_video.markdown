@@ -62,7 +62,7 @@ filename:
 
 ## 注意事项
 
-- `filename` 中的路径必须位于 Home Assistant 允许写入的目录内。默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/blink.mp4` 或 `/media/blink.mp4` 这样的路径无需额外设置即可使用。若要保存到其他位置（例如 `/tmp`），请在 {% term "`configuration.yaml`" %} 文件的 [`homeassistant:`](/integrations/homeassistant/) 部分将该目录添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) 中。
+- `filename` 中的路径必须位于 Home Assistant 允许写入的目录内。默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/home-assistant/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/blink.mp4` 或 `/media/blink.mp4` 这样的路径无需额外设置即可使用。若要保存到其他位置（例如 `/tmp`），请在 {% term "`configuration.yaml`" %} 文件的 [`homeassistant:`](/home-assistant/integrations/homeassistant/) 部分将该目录添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs) 中。
 - 连续的 Blink 动作之间请至少间隔 5 秒。调用过快可能会被限流并忽略。
 
 {% include actions/try_it.md %}

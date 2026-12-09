@@ -31,7 +31,7 @@ My Home Assistant 的设计充分考虑了隐私。您的 Home Assistant 实例 
 
 ## 配置
 
-该集成默认作为 [`default_config`](/integrations/default_config/) 的一部分启用，因此无需进行设置。如果您已从 {% term "`configuration.yaml`" %} 文件中删除了 `default_config:` 行，可以手动启用该集成：
+该集成默认作为 [`default_config`](/home-assistant/integrations/default_config/) 的一部分启用，因此无需进行设置。如果您已从 {% term "`configuration.yaml`" %} 文件中删除了 `default_config:` 行，可以手动启用该集成：
 
 ```yaml
 # Example configuration.yaml entry

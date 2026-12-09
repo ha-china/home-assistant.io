@@ -19,7 +19,7 @@ _这是 Anton Kireyeu 的第一篇博客文章。他是 Home Assistant 的新贡
  - &nbsp;[Jupyter notebook]：用于创建和共享包含实时代码、可视化和说明文字的文档的应用程序
 
 <p class='img'>
-<img src='/images/blog/2016-07-data-exploration/graph.png'>
+<img src='/home-assistant/images/blog/2016-07-data-exploration/graph.png'>
 本教程创建的图表之一。
 </p>
 
@@ -67,7 +67,7 @@ _TL; DR：使用[这个 Jupyter Notebook][nb-prev] 来可视化您的数据_
 只需这几个步骤，您就会看到如下精美格式的数据：
 
 <p class='img'>
-<img src='/images/blog/2016-07-data-exploration/graph.png'>
+<img src='/home-assistant/images/blog/2016-07-data-exploration/graph.png'>
 本教程创建的图表之一。
 </p>
 

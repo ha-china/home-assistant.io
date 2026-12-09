@@ -20,7 +20,7 @@ related_functions:
 
 `ge` 测试用于检查一个值是否大于或等于另一个值。它也可以通过别名 `>=` 使用。与 `is` 搭配使用时，读起来很自然：`value is ge(other)`。
 
-虽然你始终可以在条件中直接使用 `>=`，但在配合 [`selectattr`](/template-functions/selectattr/)、[`select`](/template-functions/select/) 以及类似需要以字符串形式指定测试名称的过滤器时，`ge` 测试是必不可少的。这让你能够通过将属性值与最小阈值进行比较来筛选集合，而无需编写显式的循环。
+虽然你始终可以在条件中直接使用 `>=`，但在配合 [`selectattr`](/home-assistant/template-functions/selectattr/)、[`select`](/home-assistant/template-functions/select/) 以及类似需要以字符串形式指定测试名称的过滤器时，`ge` 测试是必不可少的。这让你能够通过将属性值与最小阈值进行比较来筛选集合，而无需编写显式的循环。
 
 {% include template_functions/usage.md %}
 
@@ -62,7 +62,7 @@ other:
 ## 别名
 
 此测试也可以用作：
-- `>=` - 仅可作为 [`select`](/template-functions/select/) 或 [`selectattr`](/template-functions/selectattr/) 中的测试名称使用，例如 `select(">=", 25)`。`value is >=(other)` 不可用。
+- `>=` - 仅可作为 [`select`](/home-assistant/template-functions/select/) 或 [`selectattr`](/home-assistant/template-functions/selectattr/) 中的测试名称使用，例如 `select(">=", 25)`。`value is >=(other)` 不可用。
 
 ## 与 selectattr 配合使用
 
@@ -83,8 +83,8 @@ output: "['Phone', 'Tablet']"
 
 ## 须知
 
-- 实体状态始终是字符串，因此用此测试比较状态时比较的是文本，而不是数字。例如，`"9"` 和 `"unavailable"` 都会被算作大于 `"25"`。请改为比较数值属性，或先用 [`float`](/template-functions/float/) 转换状态。
-- 如果实体没有该属性，或者其值为 `None`，比较会引发错误。要跳过这些实体，请先添加 [`selectattr("attributes.battery_level", "number")`](/template-functions/number_test/)，如上面的示例所示。
+- 实体状态始终是字符串，因此用此测试比较状态时比较的是文本，而不是数字。例如，`"9"` 和 `"unavailable"` 都会被算作大于 `"25"`。请改为比较数值属性，或先用 [`float`](/home-assistant/template-functions/float/) 转换状态。
+- 如果实体没有该属性，或者其值为 `None`，比较会引发错误。要跳过这些实体，请先添加 [`selectattr("attributes.battery_level", "number")`](/home-assistant/template-functions/number_test/)，如上面的示例所示。
 - 不兼容类型之间的比较（例如数字和字符串）会引发错误。
 
 {% include template_functions/try_it.md %}
@@ -93,7 +93,7 @@ output: "['Phone', 'Tablet']"
 
 ### 查找达到或超过最小值的值
 
-使用 [`select`](/template-functions/select/) 查找所有达到或超过阈值的数字。
+使用 [`select`](/home-assistant/template-functions/select/) 查找所有达到或超过阈值的数字。
 
 {% example %}
 template: '{{ [10, 25, 30, 15, 40] | select("ge", 25) | list }}'

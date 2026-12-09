@@ -155,7 +155,7 @@ Home Assistant 项目鼓励社区帮助将这些集成迁移到 UI，并更新�
 
 自定义集成由社区制作，不属于 Home Assistant 的一部分。
 
-自定义集成由社区开发和分发，为 Home Assistant 提供额外的功能以及对设备和服务的支持。这些集成不包含在官方 Home Assistant 发行版中，可以手动安装或通过 [Marketplace](/integrations/marketplace) 安装。
+自定义集成由社区开发和分发，为 Home Assistant 提供额外的功能以及对设备和服务的支持。这些集成不包含在官方 Home Assistant 发行版中，可以手动安装或通过 [Marketplace](/home-assistant/integrations/marketplace) 安装。
 
 Home Assistant 项目不审查、不进行安全审计、不维护也不支持第三方自定义集成。鼓励用户在安装前保持谨慎，并审查自定义集成的源代码和社区反馈。
 
@@ -164,7 +164,7 @@ Home Assistant 项目不审查、不进行安全审计、不维护也不支持�
 特点：
 
 - 不包含在官方 Home Assistant 发行版中。
-- 可手动安装或通过 [Marketplace](/integrations/marketplace) 安装。
+- 可手动安装或通过 [Marketplace](/home-assistant/integrations/marketplace) 安装。
 - 由个人开发者或社区成员维护。
 - 用户体验可能差异很大。
 - 功能、安全性和稳定性可能差异很大。

@@ -16,7 +16,7 @@ related_functions:
 
 `reverse` 过滤器会反转列表中条目的顺序或字符串中字符的顺序。应用于列表时，最后一个条目变为第一个，反之亦然。应用于字符串时，字符会被反转。
 
-当您需要以与存储顺序相反的顺序显示条目时，这非常有用。例如，您可能有一个按时间从早到晚排序的近期事件列表，希望按从晚到早的顺序显示；或者您可能想反转 [`expand`](/template-functions/expand/) 在排序后返回的{% term entities %}的顺序。它提供了一种便捷的方式来翻转任何序列，而无需使用 `reverse=true` 重新排序。
+当您需要以与存储顺序相反的顺序显示条目时，这非常有用。例如，您可能有一个按时间从早到晚排序的近期事件列表，希望按从晚到早的顺序显示；或者您可能想反转 [`expand`](/home-assistant/template-functions/expand/) 在排序后返回的{% term entities %}的顺序。它提供了一种便捷的方式来翻转任何序列，而无需使用 `reverse=true` 重新排序。
 
 {% include template_functions/usage.md %}
 
@@ -58,7 +58,7 @@ output: "olleh"
 
 ## 需要了解的内容
 
-- 对于列表，返回一个反向迭代器。在计数或按索引访问之前，请添加 [`| list`](/template-functions/list/)。
+- 对于列表，返回一个反向迭代器。在计数或按索引访问之前，请添加 [`| list`](/home-assistant/template-functions/list/)。
 - 对于字符串，字符会被反转，这在某些情况下可能会破坏像表情符号这样的多字节序列。
 
 {% include template_functions/try_it.md %}

@@ -11,7 +11,7 @@ related_triggers:
 
 当{% term device %}上发生某些事情时（例如遥控器上的按钮被按下），**设备**触发器会启动一个{% term automation %}。你先选择一个设备，然后选择该设备提供的触发器之一，例如 **"打开"被按下**。该列表来自设备的{% term integration %}，并非每个设备都提供触发器。
 
-对于大多数变化，例如门被打开或灯被打开，请改用特定用途的触发器，例如[门被打开](/triggers/door.opened/)或[灯被打开](/triggers/light.turned_on/)。**设备**触发器用于按钮按下以及其他触发器无法覆盖的事件。
+对于大多数变化，例如门被打开或灯被打开，请改用特定用途的触发器，例如[门被打开](/home-assistant/triggers/door.opened/)或[灯被打开](/home-assistant/triggers/light.turned_on/)。**设备**触发器用于按钮按下以及其他触发器无法覆盖的事件。
 
 ## 在设备触发器和其他触发器之间选择
 

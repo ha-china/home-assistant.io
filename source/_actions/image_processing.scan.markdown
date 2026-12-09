@@ -39,7 +39,7 @@ action: |
 
 - 处理有时需要较长时间。处理完成后，结果会显示在实体的状态和属性中，而平台发送的任何事件（例如 `image_processing.detect_face`）也会随后发出。
 - 图像处理实体会按照由其 `scan_interval` 设定的时间表进行处理，默认为 10 秒。如果您只需要在特定时刻获得结果，请设置较长的间隔，并改用此动作。
-- 只有摄像头实体可以用作图像来源。有关这些实体报告的内容，请参见[图像处理](/integrations/image_processing/)。
+- 只有摄像头实体可以用作图像来源。有关这些实体报告的内容，请参见[图像处理](/home-assistant/integrations/image_processing/)。
 
 {% include actions/try_it.md %}
 

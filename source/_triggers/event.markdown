@@ -12,7 +12,7 @@ related_triggers:
 **收到手动事件**触发器（trigger）会在 Home Assistant 事件总线上发出某个命名事件时触发自动化（automation）。当某个集成（integration）、脚本（script）或 API 调用触发了内部事件，而您希望匹配事件类型、事件数据或触发该事件的用户时，可以使用它。
 
 {% note %}
-此触发器监听的是 Home Assistant 内部事件总线。它与[**收到事件**](/triggers/event.received/)触发器不同，后者是在物理事件实体（entity）——例如门铃或遥控器按钮——检测到某种事件类型时触发。如果您想对按钮按下或门铃响铃做出反应，请改用[**收到事件**](/triggers/event.received/)触发器。
+此触发器监听的是 Home Assistant 内部事件总线。它与[**收到事件**](/home-assistant/triggers/event.received/)触发器不同，后者是在物理事件实体（entity）——例如门铃或遥控器按钮——检测到某种事件类型时触发。如果您想对按钮按下或门铃响铃做出反应，请改用[**收到事件**](/home-assistant/triggers/event.received/)触发器。
 {% endnote %}
 
 {% include triggers/ui_header.md %}
@@ -81,7 +81,7 @@ context:
 - 在 YAML 中，您可以使用一个事件类型或事件类型列表。
 - 在界面中，您可以按用户限制触发器。在 YAML 中，您还可以匹配其他上下文字段。
 - Home Assistant 不允许在此触发器中使用 `state_reported` 事件。
-- `event_type`、`event_data` 和 `context` 中的[受限模板](/docs/templating/limited-templates/)仅在触发器设置时求值。
+- `event_type`、`event_data` 和 `context` 中的[受限模板](/home-assistant/docs/templating/limited-templates/)仅在触发器设置时求值。
 
 {% include triggers/try_it.md %}
 

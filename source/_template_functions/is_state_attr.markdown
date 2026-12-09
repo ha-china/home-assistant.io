@@ -16,9 +16,9 @@ related_functions:
   - has_value
 ---
 
-`is_state_attr` 模板函数检查 {% term entity %} 的特定属性是否与给定值匹配。它返回 `true` 或 `false`。这是 [`is_state`](/template-functions/is_state/) 的属性版本，后者检查主状态。
+`is_state_attr` 模板函数检查 {% term entity %} 的特定属性是否与给定值匹配。它返回 `true` 或 `false`。这是 [`is_state`](/home-assistant/template-functions/is_state/) 的属性版本，后者检查主状态。
 
-当你需要根据实体（entity）的属性而不是其主状态做出决策时，就会用到它。例如，检查灯的颜色模式是否设置为 `color_temp`、媒体播放器的源是否为特定输入，或 {% term device %} 的电量是否处于某个值。与 [`is_state`](/template-functions/is_state/) 一样，如果实体不存在，它会安全地返回 `false`。
+当你需要根据实体（entity）的属性而不是其主状态做出决策时，就会用到它。例如，检查灯的颜色模式是否设置为 `color_temp`、媒体播放器的源是否为特定输入，或 {% term device %} 的电量是否处于某个值。与 [`is_state`](/home-assistant/template-functions/is_state/) 一样，如果实体不存在，它会安全地返回 `false`。
 
 {% include template_functions/usage.md %}
 

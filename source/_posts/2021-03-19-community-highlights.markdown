@@ -26,7 +26,7 @@ Home Assistant 社区精选第 13 期！我们的社区里出现了一些有趣�
 本周我们在[subreddit][reddit]页面上又发现了 [redphx](https://www.reddit.com/user/redphx/) 分享的一个非常酷的项目。对于还在寻找想把哪些动作绑定到 Aqara Magic Cube 的人来说，这里有很多灵感。
 
 <blockquote class="reddit-card" data-card-created="1616149831"><a href="https://www.reddit.com/r/homeassistant/comments/m45tca/my_aqara_magic_cube_setup_is_a_bit_different/">My Aqara Magic Cube setup is a bit different (pet-proof). Details in comment.</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 ## 复古唱片机
 
@@ -42,7 +42,7 @@ Home Assistant 社区精选第 13 期！我们的社区里出现了一些有趣�
 还在寻找如何搭建自己的系统仪表盘的方法吗？也许 [Akmantainman](https://www.reddit.com/user/Akmantainman/) 的这张照片能给你一些灵感，让你做出自己的版本。
 
 <blockquote class="reddit-card" data-card-created="1616150627"><a href="https://www.reddit.com/r/homeassistant/comments/m6f23i/homelab_monitor_setup/">Homelab Monitor Setup</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 也请看看 Reddit 上的评论，因为已经有许多人在这个帖子下分享了自己的版本。
 
@@ -50,7 +50,7 @@ Home Assistant 社区精选第 13 期！我们的社区里出现了一些有趣�
 
 你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

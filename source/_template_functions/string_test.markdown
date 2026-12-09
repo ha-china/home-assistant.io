@@ -16,7 +16,7 @@ related_functions:
   - float_test
 ---
 
-[`string`](/template-functions/string/) 测试用于检查一个值是否为字符串。如果该值是字符串类型，则返回 `true`；对于任何其他类型（包括数字和布尔值），则返回 `false`。
+[`string`](/home-assistant/template-functions/string/) 测试用于检查一个值是否为字符串。如果该值是字符串类型，则返回 `true`；对于任何其他类型（包括数字和布尔值），则返回 `false`。
 
 在 Home Assistant 中，{% term entity %} 的状态始终是字符串，但属性可以是多种类型，包括数字、布尔值和列表。当你需要在执行拆分、替换或模式匹配等字符串操作之前验证某个值是否为字符串时，此测试非常有用。
 

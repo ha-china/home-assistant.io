@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-05/social.png
 ---
-<a href='/integrations/#version/2021.5'><img src='/images/blog/2021-05/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.5'><img src='/home-assistant/images/blog/2021-05/social.png' style='border: 0;box-shadow: none;'></a>
 
 一个月后，我又来了。你已经习惯这种每月发布周期了吗？你好，2021.5！很高兴在这个五月见到你！
 
@@ -70,14 +70,14 @@ YouTube 上的 2021.5 流媒体派对：<https://www.youtube.com/watch?v=bvAKUz-
 不用再想了，因为现在你可以看到是哪个集成在拖慢启动——设置耗时最长的集成现在会在 Home Assistant 启动时显示出来。
 
 <p class='img'>
-<img src='/images/blog/2021-05/still-starting.png' alt='Screenshot of Home Assistant starting'>
+<img src='/home-assistant/images/blog/2021-05/still-starting.png' alt='Screenshot of Home Assistant starting'>
 Home Assistant 显示正在设置的集成的截图。
 </p>
 
 如果你错过了那些通知，之后随时可以查看信息面板。
 
 <p class='img'>
-<img src='/images/blog/2021-05/setup-time.png' alt='Screenshot of information panel showing integration set up times'>
+<img src='/home-assistant/images/blog/2021-05/setup-time.png' alt='Screenshot of information panel showing integration set up times'>
 信息面板显示集成设置时间的截图。
 </p>
 
@@ -106,7 +106,7 @@ Home Assistant 显示正在设置的集成的截图。
 例如，它现在会显示集成的状态，如果出现故障，它还会告诉你原因。
 
 <p class='img'>
-<img src='/images/blog/2021-05/integrations-dashboard.png' alt='Screenshot of the updated integrations dashboard'>
+<img src='/home-assistant/images/blog/2021-05/integrations-dashboard.png' alt='Screenshot of the updated integrations dashboard'>
 更新后的集成仪表盘截图。
 </p>
 
@@ -121,7 +121,7 @@ Home Assistant 显示正在设置的集成的截图。
 例如，前端会根据灯光的颜色模式调整取色器。灯光的更多信息对话框已经现代化，以支持这一变化：
 
 <p class='img'>
-<img src='/images/blog/2021-05/rgbww-light.png' alt='Screenshot of the updated more info dialog for lights'>
+<img src='/home-assistant/images/blog/2021-05/rgbww-light.png' alt='Screenshot of the updated more info dialog for lights'>
 更新后的灯光更多信息对话框截图。
 </p>
 
@@ -155,7 +155,7 @@ template:
 
 其他一些想法：
 
-- [在 Home Assistant 中存储 webhook 信息](/integrations/template/#storing-webhook-information)
+- [在 Home Assistant 中存储 webhook 信息](/home-assistant/integrations/template/#storing-webhook-information)
 - 一个基于时间触发器每天更新一次的传感器
   （例如，"今天是我的生日吗？"二进制传感器）。
 

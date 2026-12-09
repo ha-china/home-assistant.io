@@ -9,7 +9,7 @@ related:
     title: LLM
 ---
 
-使用 AI 的{% term "conversation agent" %}（对话代理）可以运行您的{% term scripts %}（脚本）。当您将脚本公开给{% term Assist %}时，该脚本会成为[**设备控制**集合](/integrations/llm/#sets-of-ai-tools)中的一个{% term "AI tool" %}（AI 工具）。然后，如果在其 **AI 工具**选项中选择了**设备控制**，对话代理就可以直接运行该脚本。通过 [Model Context Protocol Server](/integrations/mcp_server/) 使用**设备控制**集合的{% term "AI apps" %}（AI 应用）也可以运行它。如果您在该服务器的选项中开启了**只读**，其主 URL 将不包含脚本。
+使用 AI 的{% term "conversation agent" %}（对话代理）可以运行您的{% term scripts %}（脚本）。当您将脚本公开给{% term Assist %}时，该脚本会成为[**设备控制**集合](/home-assistant/integrations/llm/#sets-of-ai-tools)中的一个{% term "AI tool" %}（AI 工具）。然后，如果在其 **AI 工具**选项中选择了**设备控制**，对话代理就可以直接运行该脚本。通过 [Model Context Protocol Server](/home-assistant/integrations/mcp_server/) 使用**设备控制**集合的{% term "AI apps" %}（AI 应用）也可以运行它。如果您在该服务器的选项中开启了**只读**，其主 URL 将不包含脚本。
 
 这比公开实体更强大，但需要一个良好的描述。如果没有描述，对话代理就不知道脚本的作用以及何时使用它。
 
@@ -62,7 +62,7 @@ related:
 
 ## 为脚本字段添加描述
 
-如果您的{% term script %}包含[字段](/docs/script/#adding-fields-to-a-script)，请为每个字段提供各自的描述。{% term "conversation agent" %}使用这些描述来决定传递哪个值。如果字段没有描述，对话代理只能获取字段键和字段名称。
+如果您的{% term script %}包含[字段](/home-assistant/docs/script/#adding-fields-to-a-script)，请为每个字段提供各自的描述。{% term "conversation agent" %}使用这些描述来决定传递哪个值。如果字段没有描述，对话代理只能获取字段键和字段名称。
 
 在脚本编辑器中，字段的描述称为备注。
 
@@ -84,7 +84,7 @@ related:
 
 1. 在脚本结束之前，将结果存储在变量中。执行以下操作之一：
    - 如果脚本中的某个{% term action %}（动作）返回数据，请在该动作的 **响应变量** 中输入一个名称。
-   - 否则，添加一个 [**定义变量**](/building-blocks/variables/)动作。它将以{% term YAML %}格式打开。在 `variables` 下，输入一个包含键和值的变量。仅包含文本的变量不起作用。例如，使用 `result: "done"` 时，对话代理将收到错误而不是结果。以下示例可以正常工作：
+   - 否则，添加一个 [**定义变量**](/home-assistant/building-blocks/variables/)动作。它将以{% term YAML %}格式打开。在 `variables` 下，输入一个包含键和值的变量。仅包含文本的变量不起作用。例如，使用 `result: "done"` 时，对话代理将收到错误而不是结果。以下示例可以正常工作：
 
      ```yaml
      variables:
@@ -92,7 +92,7 @@ related:
          temperature: "{{ states('sensor.outdoor_temperature') }}"
      ```
 
-2. 在脚本末尾，添加一个 [**停止**](/building-blocks/stop/)动作。
+2. 在脚本末尾，添加一个 [**停止**](/home-assistant/building-blocks/stop/)动作。
 3. 在 **用作响应的变量名称** 中，输入该变量的名称。
    - 要告诉对话代理出现了问题，请保持 **因意外错误而停止** 为关闭状态。改为在变量中描述问题。
 4. 选择 **保存**。
@@ -106,8 +106,8 @@ related:
 
 前提条件：
 
-- 一个使用 AI 的对话代理。要添加一个，请设置一个 [AI 集成](/integrations/category/ai_voice/ai_models/)。例如 [OpenAI](/integrations/openai_conversation/) 和 [Google Gemini](/integrations/google_generative_ai_conversation/)。
-- 一个使用该对话代理的[助手](/voice_control/#assistants)。
+- 一个使用 AI 的对话代理。要添加一个，请设置一个 [AI 集成](/home-assistant/integrations/category/ai_voice/ai_models/)。例如 [OpenAI](/home-assistant/integrations/openai_conversation/) 和 [Google Gemini](/home-assistant/integrations/google_generative_ai_conversation/)。
+- 一个使用该对话代理的[助手](/home-assistant/voice_control/#assistants)。
 - 在对话代理的 **AI 工具**选项中选择了 **设备控制**。
 - 脚本已[公开给 Assist](#exposing-a-script-to-assist)。
 - 在{% term assistant %}中，**优先在本地处理命令**已关闭，至少在测试期间如此。否则，内置的对话代理可能会在不使用{% term "AI tools" %}的情况下自行运行脚本。

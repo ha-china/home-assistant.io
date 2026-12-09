@@ -9,7 +9,7 @@ description: "取消一个计时器，但不将其结束。"
 
 {% include actions/ui_header.md %}
 
-前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/integrations/timer_list/)。
+前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/home-assistant/integrations/timer_list/)。
 
 1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
 2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
@@ -32,7 +32,7 @@ Timer ID:
 
 使用 `timer_list.cancel_timer` 作为 `action` 的值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器（Get timers）](/actions/timer_list.get_timers/)返回的 ID。
+将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器（Get timers）](/home-assistant/actions/timer_list.get_timers/)返回的 ID。
 
 {% example %}
 action: |
@@ -56,7 +56,7 @@ timer_id:
 
 ## 了解更多
 
-- 取消操作会触发[取消触发器](/triggers/timer_list.timer_cancelled/)，而不是“计时器已结束”。要删除该项目，请使用[移除计时器（Remove timer）](/actions/timer_list.remove_timer/)。
+- 取消操作会触发[取消触发器](/home-assistant/triggers/timer_list.timer_cancelled/)，而不是“计时器已结束”。要删除该项目，请使用[移除计时器（Remove timer）](/home-assistant/actions/timer_list.remove_timer/)。
 - 可用的动作取决于提供计时器列表的集成。
 - 计时器 ID 必须存在于每个目标列表中。未知的 ID 会导致错误。已结束或已取消的计时器不会发生变化。
 

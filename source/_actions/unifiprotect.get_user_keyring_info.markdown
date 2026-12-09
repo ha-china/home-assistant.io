@@ -6,7 +6,7 @@ response: required
 description: "返回 UniFi Protect 用户及其 NFC 和指纹密钥信息。"
 ---
 
-通过此动作（action），您可以获取 UniFi Protect 实例已知的用户列表，以及他们的 NFC 和指纹关联信息。它以[响应数据](/docs/automation/action/#action-response-data)的形式返回信息，因此您可以在自动化中使用它，例如在特定人员使用指纹解锁门时做出反应。
+通过此动作（action），您可以获取 UniFi Protect 实例已知的用户列表，以及他们的 NFC 和指纹关联信息。它以[响应数据](/home-assistant/docs/automation/action/#action-response-data)的形式返回信息，因此您可以在自动化中使用它，例如在特定人员使用指纹解锁门时做出反应。
 
 {% include actions/ui_header.md %}
 

@@ -14,6 +14,6 @@ Included section for this page is located under source/_includes/installation
 {% assign board = "Raspberry Pi" %}
 {% assign installation_media = "SD card" %}
 
-虽然我们推荐使用 {% term "Home Assistant Operating System" %}，但您也可以使用 {% term "Home Assistant Container" %} 方法来安装 Home Assistant。在继续之前，请注意它与 {% term "Home Assistant Operating System" %} 相比的限制和差异。您可以在[安装页面](/installation/#about-installation-types)上找到更多信息。最值得注意的是，<a href="/docs/apps-and-integrations/#apps">应用（apps）</a>仅在 Home Assistant Operating System 上可用。
+虽然我们推荐使用 {% term "Home Assistant Operating System" %}，但您也可以使用 {% term "Home Assistant Container" %} 方法来安装 Home Assistant。在继续之前，请注意它与 {% term "Home Assistant Operating System" %} 相比的限制和差异。您可以在[安装页面](/home-assistant/installation/#about-installation-types)上找到更多信息。最值得注意的是，<a href="/home-assistant/docs/apps-and-integrations/#apps">应用（apps）</a>仅在 Home Assistant Operating System 上可用。
 
 {% include installation/container.md %}

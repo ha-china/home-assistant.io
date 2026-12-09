@@ -88,7 +88,7 @@ _衷心感谢所有为这个版本的发布做出贡献的贡献者！特别感�
 ### 飘然而入，成为 Cloud 订阅者
 [注册 Home Assistant Link](https://my.home-assistant.io/redirect/cloud/) 现在从一个更清晰的起始页面开始：一个醒目的**开始免费试用，**按钮，以及一个**登录**链接（如果你已有账户）。它也终于展示了你实际能得到什么。旧页面让你自己去猜那个按钮背后是什么，说实话，这对谁都没有帮助。现在，各项功能就直接列在那里，甚至在你开始试用之前就能看到。
 
-<img src='/images/blog/2026-09/cloud-signup.png' alt='Screenshot of the redesigned Home Assistant Link start page, with a button to start a free trial, a link to sign in, and an overview of what Home Assistant Link offers.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/cloud-signup.png' alt='Screenshot of the redesigned Home Assistant Link start page, with a button to start a free trial, a link to sign in, and an overview of what Home Assistant Link offers.' class='no-shadow' />
 
 现在，确认你的电子邮件后将自动登录 Home Assistant Link，这样你就可以立即设置远程访问、语音和 {% term backups %}。再也不用注册后再登录了！而且一如既往，一个月的试用无需提供任何支付信息。
 
@@ -106,18 +106,18 @@ Home Assistant Link 由 [Open Home Foundation](https://www.openhomefoundation.or
 
 就在它旁边，新的**收藏夹**部分让你固定最常查看的实体，这样你最重要的门、锁或 {% term sensors %} 就会位于仪表盘顶部，而不是碰巧排在哪个位置。
 
-<img src='/images/blog/2026-09/security-dashboard-favorites.png' alt='Screenshot of the Security dashboard editor, showing the favorite entities and the active alert entities with their severity levels.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/security-dashboard-favorites.png' alt='Screenshot of the Security dashboard editor, showing the favorite entities and the active alert entities with their severity levels.' class='no-shadow' />
 
 这最初源自 [@ricardoantoniocm](https://github.com/ricardoantoniocm) 的一个[社区设计的概念](https://github.com/orgs/home-assistant/discussions/3545)，甚至细化到严重程度颜色和需要关注事项的脉动动画。它是[Open Home Foundation 路线图机会](https://github.com/OpenHomeFoundation/roadmap/issues/50)的一部分，旨在为安全仪表盘引入严重程度功能，而且还有更多内容即将推出：在主页仪表盘上显示这些相同的警报仍在未来版本的计划清单上。
 
 ## 历史和活动的新来源面板
 在**历史**和**活动**中浏览并找到您要找的内容可能让人望而生畏，所以……我们把它变得更好了！两个页面现在共享左侧的一个**来源**面板，它将目标选择（{% term floors %}、{% term areas %}、{% term devices %} 和 {% term entities %}）与按 {% term domain %}、设备类别和 {% term integration %} 筛选合并在一起，这样您就可以将整个区域缩小到，比如说，仅显示其运动传感器。该面板在较宽的屏幕上停靠在侧边并自动打开，在较窄的屏幕上则收起为上拉式面板。您所筛选的条件会在下次返回时被记住。
 
-<img src='/images/blog/2026-09/history-filtering.png' alt='Screenshot of the History page with the new Sources panel open, showing three areas selected and filtered down to temperature sensors, with their chart on the right.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/history-filtering.png' alt='Screenshot of the History page with the new Sources panel open, showing three areas selected and filtered down to temperature sensors, with their chart on the right.' class='no-shadow' />
 
 这两个页面仍然保持着一贯的行为方式，这是有意为之：**历史**会等待您选择某些内容后才绘制图表，因为一次性显示所有内容并不太实用（在这方面也不够快 😅）。**活动**默认仍然显示所有内容，您可以仅凭筛选来缩小范围，无需选择目标。
 
-<img src='/images/blog/2026-09/activity-filtering.png' alt='Screenshot of the Activity page with the new Sources panel open, filtering activity down to the lights in the office.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/activity-filtering.png' alt='Screenshot of the Activity page with the new Sources panel open, filtering activity down to the lights in the office.' class='no-shadow' />
 
 还有一些较小的改进随之而来：日期范围选择器现在是一个带有上一个和下一个箭头的单一胶囊控件，历史时间线上的长实体名称会绘制在其条形上方并截断以适应空间，而不是被切断。看到这种对细节的关注总是令人欣喜。
 
@@ -129,14 +129,14 @@ Home Assistant Link 由 [Open Home Foundation](https://www.openhomefoundation.or
 
 现在，在**活动**中选择任意一行都会打开一个详情对话框，自上而下地呈现完整的故事：是什么启动了它（一个人、一次状态变化、一个日程、一个 {% term integration %} 或一次重启），它经过了哪个 {% term automations %} 或 {% term scripts %}，最后是实体自身的变化。该链条中的每一步都可以点击，直接打开其背后的实体，或者对于自动化，直接打开其追踪信息。时间戳精确到毫秒，因此即使是落在同一秒内的事件也能保持其正确的顺序。
 
-<img src='/images/blog/2026-09/activity-details.png' alt='Screenshot of the Activity details dialog for a light, showing the presence sensor and the automation that triggered its state change, with millisecond timestamps.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/activity-details.png' alt='Screenshot of the Activity details dialog for a light, showing the presence sensor and the automation that triggered its state change, with millisecond timestamps.' class='no-shadow' />
 
 ## 洞察您的 Matter 世界
 Zigbee（通过 ZHA）、Z-Wave 和 Bluetooth 已经有一段时间能向你展示设备之间如何相互连接的地图了。🗺️ {% term Matter %} 在 Home Assistant 中却从未得到同样的待遇，尽管这些数据其实一直存在，只是不在这里：Matter Server 本身就有可用的网络地图，藏在大多数人从未打开过的独立 Web 界面中。
 
 Matter 面板现在有了一个 **显示地图** 按钮，可以把同样的画面直接带进 Home Assistant，使用你在其他协议中早已熟悉的相同图形体验。它展示了完整的图景：哪些设备通过 {% term Thread %} 通信、哪些通过 Wi-Fi 通信，哪些是路由器或 {% term "Thread border router" "border routers" %}，而哪些是电池供电的终端设备，以及从 Home Assistant 到每个设备的路径。边界路由器和接入点的命名采用你真正能认出的信息，例如它们的网络主机名或 Wi-Fi 网络名称，而不是序列号。链路颜色告诉你传输方式是 Thread 还是 Wi-Fi，而粗细和方向则反映连接每一侧的信号强度。
 
-<img src='/images/blog/2026-09/matter-network-graph.png' alt='Screenshot of the Matter network map, showing Home Assistant connected to Thread border routers, a Wi-Fi access point, and end devices.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/matter-network-graph.png' alt='Screenshot of the Matter network map, showing Home Assistant connected to Thread border routers, a Wi-Fi access point, and end devices.' class='no-shadow' />
 
 如果你的 Matter 服务器版本较旧、尚不支持此功能，页面会明确告知你，而不是直接失败，这样你就知道该去更新，而不是以为出了什么故障。
 
@@ -144,19 +144,19 @@ Matter 面板现在有了一个 **显示地图** 按钮，可以把同样的画�
 
 ## 新的磁贴卡片功能
 
-[磁贴卡片](/dashboards/tile/) 不断增添更多无需打开更多信息对话框即可控制 {% term entity %} 的方式，本次发布又新增了三种，全部来自同一位贡献者。
+[磁贴卡片](/home-assistant/dashboards/tile/) 不断增添更多无需打开更多信息对话框即可控制 {% term entity %} 的方式，本次发布又新增了三种，全部来自同一位贡献者。
 
 **灯光**获得了一个新的 **灯光效果** 功能，你可以直接在磁贴上选择并预览效果，例如 *Rainbow*。
 
-<img src='/images/blog/2026-09/tile-card-feature-light-effect.png' alt='Screenshot of two light tile cards with the Light effect feature, each showing an effect selector.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/tile-card-feature-light-effect.png' alt='Screenshot of two light tile cards with the Light effect feature, each showing an effect selector.' class='no-shadow' />
 
 **吸尘器**获得了一个新的 **吸尘器风速** 功能，你可以在 *min*、*medium*、*high* 或 *max* 等风速之间切换，与现有的启动、停止和回充命令并列。
 
-<img src='/images/blog/2026-09/tile-card-feature-vacuum-fan-speed.png' alt='Screenshot of two vacuum tile cards with the Vacuum fan speed feature, each showing a fan speed selector.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/tile-card-feature-vacuum-fan-speed.png' alt='Screenshot of two vacuum tile cards with the Vacuum fan speed feature, each showing a fan speed selector.' class='no-shadow' />
 
 而现有的 **目标湿度** 功能此前仅限于加湿器，现在也适用于支持湿度控制的 {% term Climate %} 实体，并使用你的设备所报告的步长，而不是固定的步长。
 
-<img src='/images/blog/2026-09/tile-card-feature-humidity-target.png' alt='Screenshot of the target humidity feature on a tile card for a thermostat, with a humidity slider.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/tile-card-feature-humidity-target.png' alt='Screenshot of the target humidity feature on a tile card for a thermostat, with a humidity slider.' class='no-shadow' />
 
 这三种功能都配有相应的磁贴卡片建议，因此当它们适用于某个实体时，Home Assistant 会主动提议自动添加。
 
@@ -164,7 +164,7 @@ Matter 面板现在有了一个 **显示地图** 按钮，可以把同样的画�
 
 还有一个磁贴卡片修复：当 **功能位置** 设置为 **内联** 时，以前只有第一个功能会显示，其余功能会被静默丢弃。现在，第一个功能像以前一样位于实体名称旁边，其余功能则以两列的形式显示在它下方。
 
-<img src='/images/blog/2026-09/tile-card-inline-features.png' alt='Screenshot of two tile cards with the feature position set to Inline, showing one feature next to the name and more features below it.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/tile-card-inline-features.png' alt='Screenshot of two tile cards with the feature position set to Inline, showing one feature next to the name and more features below it.' class='no-shadow' />
 
 感谢 [@JulianHock](https://github.com/JulianHock) 带来这个修复！
 
@@ -460,7 +460,7 @@ Home Assistant 中让我们无比自豪的一点便是我们的[集成质量等�
 
 是时候做点清理了，不，我们没有等到春天！以下 {% term "integration" "integrations" %} 自本版本起不再可用：
 
-- **VLC** 已被移除。它需要直接访问系统的音频硬件，而这仅在已弃用的 {% term "Home Assistant Core" %} 安装方式下才能工作。这不影响独立的 [VLC via Telnet](/integrations/vlc_telnet/) 集成，该集成在任何安装方式下仍然可用。
+- **VLC** 已被移除。它需要直接访问系统的音频硬件，而这仅在已弃用的 {% term "Home Assistant Core" %} 安装方式下才能工作。这不影响独立的 [VLC via Telnet](/home-assistant/integrations/vlc_telnet/) 集成，该集成在任何安装方式下仍然可用。
 
 ## 其他值得关注的变更
 
@@ -492,7 +492,7 @@ Home Assistant 中让我们无比自豪的一点便是我们的[集成质量等�
 
 ## 黄金时刻、蓝调时刻与极地太阳自动化
 
-围绕太阳重建 {% term automations %} 的工作是一个酝酿已久的项目，而本版本为其画上了句号。[2026.7](/blog/2026/07/01/release-20267/) 用针对日出、日落、太阳正午、太阳午夜、黎明、黄昏以及高度角变化的专用触发器，取代了旧的、大量依赖偏移量的太阳 {% term trigger %}，并添加了与之匹配的 {% term conditions %}，例如 *已升起*、*夜间* 和 *暮光*。随后，[2026.8](/blog/2026/08/05/release-20268/) 为这些触发器添加了基于时间的偏移选项，其工作方式与日历触发器相同，因此你可以在太阳事件之前或之后的一段设定时间触发自动化。
+围绕太阳重建 {% term automations %} 的工作是一个酝酿已久的项目，而本版本为其画上了句号。[2026.7](/home-assistant/blog/2026/07/01/release-20267/) 用针对日出、日落、太阳正午、太阳午夜、黎明、黄昏以及高度角变化的专用触发器，取代了旧的、大量依赖偏移量的太阳 {% term trigger %}，并添加了与之匹配的 {% term conditions %}，例如 *已升起*、*夜间* 和 *暮光*。随后，[2026.8](/home-assistant/blog/2026/08/05/release-20268/) 为这些触发器添加了基于时间的偏移选项，其工作方式与日历触发器相同，因此你可以在太阳事件之前或之后的一段设定时间触发自动化。
 
 本版本将最后的部分添加到了 **[Sun]** 集成中：为 *黄金时刻*、*蓝调时刻*、*极昼* 和 *极夜* 新增了四个条件以及八个与之匹配的触发器。黄金时刻和蓝调时刻是日出和日落前后出现的暖色与冷色光线，对于想让家中灯光与室外氛围相匹配、或想在阳光直射进房间之前拉上百叶窗的自动化来说非常实用。其中每一个都可以限定为早晨、傍晚或两者中的任一时段。
 
@@ -504,7 +504,7 @@ Home Assistant 中让我们无比自豪的一点便是我们的[集成质量等�
 [@emontnemery]: https://github.com/emontnemery
 
 ## 图表的无障碍功能！
-让 Home Assistant 对每个人都好用，对我们来说并不是一次性的项目，而是每个版本都在持续体现。更好的颜色对比度和更清晰的按钮在 [2025.8](/blog/2025/08/06/release-20258/) 中落地，为无法仅依靠颜色的人带来更清晰的状态指示器则在 [2026.7](/blog/2026/07/01/release-20267/) 中到来，而在这个版本中，轮到图表了。
+让 Home Assistant 对每个人都好用，对我们来说并不是一次性的项目，而是每个版本都在持续体现。更好的颜色对比度和更清晰的按钮在 [2025.8](/home-assistant/blog/2025/08/06/release-20258/) 中落地，为无法仅依靠颜色的人带来更清晰的状态指示器则在 [2026.7](/home-assistant/blog/2026/07/01/release-20267/) 中到来，而在这个版本中，轮到图表了。
 
 图表直接渲染为单张图片，这意味着图表上的每个数据点对屏幕阅读器来说都是不可见的，也无法通过键盘访问。如果你依赖其中任何一种方式，Home Assistant 中的图表就形同虚设。
 
@@ -520,11 +520,11 @@ Home Assistant 中让我们无比自豪的一点便是我们的[集成质量等�
 
 ## 串口和 MQTT 面板
 
-串口加入了**设置** \> **连接**下其他协议面板的行列，这是 [红外](/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant) 和 [射频](/blog/2026/05/06/release-20265/#radio-frequency-joins-infrared-as-a-first-class-citizen) 在过去两个版本中获得的同等认可。一旦有任何东西在使用串口，无论是像 Zigbee 或 {% term Thread %} 无线电那样的 USB 适配器，还是与之通信的 {% term app %}，新的**串口**页面都会将其列出。
+串口加入了**设置** \> **连接**下其他协议面板的行列，这是 [红外](/home-assistant/blog/2026/04/01/release-20264/#infrared-becoming-a-first-class-citizen-of-home-assistant) 和 [射频](/home-assistant/blog/2026/05/06/release-20265/#radio-frequency-joins-infrared-as-a-first-class-citizen) 在过去两个版本中获得的同等认可。一旦有任何东西在使用串口，无论是像 Zigbee 或 {% term Thread %} 无线电那样的 USB 适配器，还是与之通信的 {% term app %}，新的**串口**页面都会将其列出。
 
 它会将发现的内容分为三组：实际被集成或应用使用的端口、已连接但未被任何东西使用的端口，以及有东西需要但当前未插入的端口。顶部的状态横幅让你一目了然地看到这些数字，因此，如果适配器松动了或应用失去了连接，你打开页面的那一刻就能看到，而不用去翻查日志。
 
-<img src='/images/blog/2026-09/serial-panel.png' alt='Screenshot of the new Serial panel, with a status banner at the top and the connected serial ports, showing which integrations and apps use each one.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/serial-panel.png' alt='Screenshot of the new Serial panel, with a status banner at the top and the connected serial ports, showing which integrations and apps use each one.' class='no-shadow' />
 
 这补齐了 [Open Home Foundation 路线图机遇](https://github.com/OpenHomeFoundation/roadmap/issues/173) 中规划的三件套：串口、红外和射频现在在设置中都有了各自的位置。
 
@@ -537,7 +537,7 @@ Home Assistant 中让我们无比自豪的一点便是我们的[集成质量等�
 
 现在，每个处于活动状态的挂载都会有一个小的用量进度条，以及一行"已使用 {used}，共 {total}"的文字。各行会立即显示，每个进度条会在其自身的请求返回后立即填充，因此某个缓慢或无法访问的共享绝不会拖慢列表中其余部分的显示。进度条还会随着填充而改变颜色：使用率超过 85% 时变为琥珀色，超过 95% 时变为红色，让您在空间真正耗尽之前得到提醒。当前无法访问的挂载则不显示用量进度条；它本身已有专门的警告处理。
 
-<img src='/images/blog/2026-09/network-storage-space.png' alt='Screenshot of the Network storage section on the Storage page, listing three network mounts with usage bars, one of them nearly full and shown in red.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-09/network-storage-space.png' alt='Screenshot of the Network storage section on the Storage page, listing three network mounts with usage bars, one of them nearly full and shown in red.' class='no-shadow' />
 
 感谢 [@MindFreeze](https://github.com/MindFreeze) 和 [@silamon](https://github.com/silamon) 对此的关注！
 
@@ -865,11 +865,11 @@ Home Assistant 中让我们无比自豪的一点便是我们的[集成质量等�
 ## 需要帮助？加入社区
 Home Assistant 拥有一个很棒的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的 [论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的 [论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的 [问题跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者查看 [我们的帮助页面](/help)，了解你还可以前往的更多地方。
+发现了错误或问题？请在我们的 [问题跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者查看 [我们的帮助页面](/home-assistant/help)，了解你还可以前往的更多地方。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 新闻通讯](/newsletter)，即可将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接送达你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 新闻通讯](/home-assistant/newsletter)，即可将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接送达你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -989,4 +989,4 @@ LLM 工具名称现在会加上提供它们的集成的域作为前缀。例如�
 
 ## 所有变更
 
-当然，此版本中还有更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2026.9 完整变更日志](/changelogs/core-2026.9)。
+当然，此版本中还有更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2026.9 完整变更日志](/home-assistant/changelogs/core-2026.9)。

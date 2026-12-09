@@ -44,13 +44,13 @@ Nuki 生成的事件将作为 `nuki_event` 类型的事件发送，内容如下�
 
 ### HomeKit 支持
 
-第 2 代和第 3 代智能锁支持[通过蓝牙使用 HomeKit](https://help.nuki.io/hc/en-001/articles/19948907390737-Apple-HomeKit-via-Bluetooth)，并可以通过 [HomeKit 集成](/integrations/homekit_controller/#adding-a-homekit-device-through-bluetooth) 直接与 Home Assistant 集成。
+第 2 代和第 3 代智能锁支持[通过蓝牙使用 HomeKit](https://help.nuki.io/hc/en-001/articles/19948907390737-Apple-HomeKit-via-Bluetooth)，并可以通过 [HomeKit 集成](/home-assistant/integrations/homekit_controller/#adding-a-homekit-device-through-bluetooth) 直接与 Home Assistant 集成。
 
 ### MQTT 支持
 
-Nuki Smart Lock 3.0 Pro 和第 4 代设备支持 [MQTT]([https://support.nuki.io/hc/en-us/articles/12947926779409-MQTT-support])，并可以通过 [MQTT 发现](/integrations/mqtt/#mqtt-discovery) 直接与 Home Assistant 集成。
+Nuki Smart Lock 3.0 Pro 和第 4 代设备支持 [MQTT]([https://support.nuki.io/hc/en-us/articles/12947926779409-MQTT-support])，并可以通过 [MQTT 发现](/home-assistant/integrations/mqtt/#mqtt-discovery) 直接与 Home Assistant 集成。
 详情请见[此处](https://developer.nuki.io/t/mqtt-api-specification-v1-3/17626)。
 
 ### Matter 支持
 
-Smart Lock Ultra、Smart Lock Pro、Smart Lock Go 以及第 4 代智能锁支持通过 Thread 使用 [Matter](https://help.nuki.io/hc/en-001/sections/14596766576401-Matter)，并可以通过 [Matter 集成](/integrations/matter/#adding-a-matter-device-to-home-assistant) 直接与 Home Assistant 集成。
+Smart Lock Ultra、Smart Lock Pro、Smart Lock Go 以及第 4 代智能锁支持通过 Thread 使用 [Matter](https://help.nuki.io/hc/en-001/sections/14596766576401-Matter)，并可以通过 [Matter 集成](/home-assistant/integrations/matter/#adding-a-matter-device-to-home-assistant) 直接与 Home Assistant 集成。

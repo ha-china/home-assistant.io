@@ -10,7 +10,7 @@ ha_domain: mqtt
 
 只有在 `state_topic` 上发布了与 `payload_on`、`payload_off` 或 `None` 匹配的新消息后，状态才会更新。如果这些消息在发布时设置了 `retain` 标志，则二进制传感器将在订阅后立即收到状态更新，并且 Home Assistant 将在启动时显示正确的状态。否则，Home Assistant 中显示的初始状态将为 `unknown`。
 
-无状态设备（如按钮、遥控器和类似的无状态设备）更适合用 [MQTT 设备触发器](/integrations/device_trigger.mqtt/) 表示，而不是二进制传感器。
+无状态设备（如按钮、遥控器和类似的无状态设备）更适合用 [MQTT 设备触发器](/home-assistant/integrations/device_trigger.mqtt/) 表示，而不是二进制传感器。
 
 ## 配置
 
@@ -46,7 +46,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义[模板](/docs/templating/where-to-use/#mqtt)以从 `topic` 中提取设备的可用性。为确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义[模板](/home-assistant/docs/templating/where-to-use/#mqtt)以从 `topic` 中提取设备的可用性。为确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
@@ -55,7 +55,7 @@ availability_mode:
   type: string
   default: latest
 availability_template:
-  description: "定义[模板](/docs/templating/where-to-use/#mqtt)以从 `availability_topic` 中提取设备的可用性。为确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义[模板](/home-assistant/docs/templating/where-to-use/#mqtt)以从 `availability_topic` 中提取设备的可用性。为确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
@@ -68,11 +68,11 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 device_class:
-  description: 设置[设备类别](/integrations/binary_sensor/#device-class)，更改前端显示的设备状态和图标。`device_class` 可以为 `null`。
+  description: 设置[设备类别](/home-assistant/integrations/binary_sensor/#device-class)，更改前端显示的设备状态和图标。`device_class` 可以为 `null`。
   required: false
   type: string
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将实体添加为禁用状态。禁用的实体没有状态，并且在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将实体添加为禁用状态。禁用的实体没有状态，并且在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
@@ -94,7 +94,7 @@ expire_after:
   required: false
   type: integer
 force_update:
-  description: 即使传感器状态未更改，也发送更新事件（这会导致[状态对象](/docs/configuration/state_object/)的 `last_changed` 更新）。如果您希望在历史记录中拥有有意义的值图表，或者希望创建在*每条*传入状态消息上触发（而不仅仅是当传感器的新状态与当前状态不同时）的自动化，则此选项很有用。
+  description: 即使传感器状态未更改，也发送更新事件（这会导致[状态对象](/home-assistant/docs/configuration/state_object/)的 `last_changed` 更新）。如果您希望在历史记录中拥有有意义的值图表，或者希望创建在*每条*传入状态消息上触发（而不仅仅是当传感器的新状态与当前状态不同时）的自动化，则此选项很有用。
   required: false
   type: boolean
   default: false
@@ -103,15 +103,15 @@ group:
   required: false
   type: list
 icon:
-  description: "实体的[图标](/integrations/homeassistant/#icon)。"
+  description: "实体的[图标](/home-assistant/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "定义[模板](/docs/templating/where-to-use/#mqtt)以从 `json_attributes_topic` 上收到的消息中提取 JSON 字典。用法示例可在 [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-template-configuration) 文档中找到。"
+  description: "定义[模板](/home-assistant/docs/templating/where-to-use/#mqtt)以从 `json_attributes_topic` 上收到的消息中提取 JSON 字典。用法示例可在 [MQTT sensor](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration) 文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: 订阅以接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。用法示例可在 [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-topic-configuration) 文档中找到。
+  description: 订阅以接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。用法示例可在 [MQTT sensor](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration) 文档中找到。
   required: false
   type: string
 name:
@@ -144,7 +144,7 @@ payload_on:
   type: string
   default: "ON"
 platform:
-  description: 必须为 `binary_sensor`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload) 中允许且必需。
+  description: 必须为 `binary_sensor`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload) 中允许且必需。
   required: true
   type: string
 qos:
@@ -161,7 +161,7 @@ unique_id:
   required: false
   type: string
 value_template:
-  description: "定义[模板](/docs/templating/where-to-use/#mqtt)，返回一个字符串，用于与 `payload_on`/`payload_off` 或空字符串进行比较；如果是空字符串，则 MQTT 消息将被移除。当 `payload_on` 和 `payload_off` 足以匹配您的负载时（即不需要对原始消息进行预处理），请移除此选项。"
+  description: "定义[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，返回一个字符串，用于与 `payload_on`/`payload_off` 或空字符串进行比较；如果是空字符串，则 MQTT 消息将被移除。当 `payload_on` 和 `payload_off` 足以匹配您的负载时（即不需要对原始消息进行预处理），请移除此选项。"
   required: false
   type: template
 visible_by_default:

@@ -76,7 +76,7 @@ credential_slot:
 ## 相关须知
 
 - 只有 `pin_code` 和 `password` 类型的凭据可以通过此动作删除。其他凭据类型必须直接在设备上进行管理。
-- 用户会被保留。如果也要删除用户，请使用 [Delete user](/actions/zwave_js.delete_user/) 动作。
+- 用户会被保留。如果也要删除用户，请使用 [Delete user](/home-assistant/actions/zwave_js.delete_user/) 动作。
 
 {% include actions/stuck.md %}
 

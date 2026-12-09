@@ -18,7 +18,7 @@ og_image: /images/blog/2017-01-bruh-christmas/christmas-tree.gif
 我向 Home Assistant 实例中添加了三个设备——一个 Wemo Insight、一个 Sonoff 开关（运行 MQTT 固件），以及一个自制的 MQTT 数字 LED 灯带。在添加了一些 3D 打印的星球大战装饰品之后，圣诞树就准备就绪了！
 
 <p class='img'>
-  <img src='/images/blog/2017-01-bruh-christmas/christmas-tree.gif'>
+  <img src='/home-assistant/images/blog/2017-01-bruh-christmas/christmas-tree.gif'>
   运行中的圣诞树。
 </p>
 
@@ -26,7 +26,7 @@ og_image: /images/blog/2017-01-bruh-christmas/christmas-tree.gif
 在我的圣诞树搭建期间，来自 88 个国家的 7,366 位访客连接到了我的 Home Assistant 实例。这产生了估计 100,000 次对 Home Assistant 实例中开关的点击——部分要归功于一些连续 6-8 小时使用宏操作的朋友。
 
 <p class='img'>
-  <img src='/images/blog/2017-01-bruh-christmas/stats.png'>
+  <img src='/home-assistant/images/blog/2017-01-bruh-christmas/stats.png'>
   视频的观看次数。
 </p>
 

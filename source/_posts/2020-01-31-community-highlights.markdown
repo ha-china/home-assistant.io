@@ -41,7 +41,7 @@ Mattias 在[社区论坛发了一个帖子][different-take]，包含了所有细
 点击下面的视频看看它是如何工作的。
 
 <blockquote class="reddit-card"><a href="https://www.reddit.com/r/homeassistant/comments/elwvro/smart_toiletroll_holder_with_esphome_and/">Smart toiletroll holder with Esphome and Homeassistant</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 ## 智能邮箱传感器，简单易行
 
@@ -56,7 +56,7 @@ Mattias 在[社区论坛发了一个帖子][different-take]，包含了所有细
 
 你有没有见过（或制作过）使用 Home Assistant 实现的酷炫、有趣、独特、惊艳、鼓舞人心、不寻常或搞笑的东西？
 
-[点击这里把你的社区精选建议发送给我们](/suggest-community-highlight)。
+[点击这里把你的社区精选建议发送给我们](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

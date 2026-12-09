@@ -18,7 +18,7 @@ Supervisor 将停止刷新其更新信息。这意味着您将不再收到任何
 ## 解决方法
 
 1. 由于您已经有一段时间没有更新系统，建议在更新系统之前
-   [创建备份](/common-tasks/general/backups/)。
+   [创建备份](/home-assistant/common-tasks/general/backups/)。
     - 请确保下载该备份或将其存储在远程位置。
 
 2. 更新您的 Home Assistant Core 版本。
@@ -30,4 +30,4 @@ Supervisor 将停止刷新其更新信息。这意味着您将不再收到任何
     - 如果您落后很多个版本，并且有需要迁移的基于 YAML 的集成，请每次更新不超过 6 个版本
       （例如，从 Home Assistant Core 2024.2 更新到 2024.8，再更新到 2025.2）。
       - 这可以确保自动迁移在每次更新期间正常运行。
-      - 您可以使用 Home Assistant CLI 更新到[特定的 Home Assistant Core 版本](/common-tasks/os/#home-assistant-versions)。
+      - 您可以使用 Home Assistant CLI 更新到[特定的 Home Assistant Core 版本](/home-assistant/common-tasks/os/#home-assistant-versions)。

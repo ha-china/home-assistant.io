@@ -8,7 +8,7 @@ author_twitter: frenck
 categories: Community
 og_image: /images/blog/2020-10-01-hacktoberfest-2020/social.png
 ---
-<img src='/images/blog/2020-10-01-hacktoberfest-2020/social.png' class='no-shadow'>
+<img src='/home-assistant/images/blog/2020-10-01-hacktoberfest-2020/social.png' class='no-shadow'>
 
 十月已经开始，这意味着：[Hacktoberfest][hacktoberfest] 来了！
 
@@ -46,7 +46,7 @@ Hacktoberfest 是一项为期一个月的全球开源庆祝活动，面向所有
 
 在我们的社区论坛上，有一份很好的分步指南介绍其工作原理：[在 GitHub 上编辑文档并创建拉取请求][docs-how-to]。
 
-那么，你还在等什么？在 [Hacktoberfest][hacktoberfest] 网站上注册并开始动手吧！如果你有任何问题，欢迎来我们的 [Discord 聊天服务器](/join-chat)。我们设有专门的开发者频道，并乐于为你提供帮助。
+那么，你还在等什么？在 [Hacktoberfest][hacktoberfest] 网站上注册并开始动手吧！如果你有任何问题，欢迎来我们的 [Discord 聊天服务器](/home-assistant/join-chat)。我们设有专门的开发者频道，并乐于为你提供帮助。
 
 Hacktoberfest 快乐 🎉
 

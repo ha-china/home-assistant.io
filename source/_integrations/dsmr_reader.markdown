@@ -33,4 +33,4 @@ ha_domain: dsmr_reader
 
 ## 与 DSMR 集成的区别
 
-此集成依赖于已有的 DSMR Reader 应用程序设置。它处理由 MQTT 发布功能触发的事件，以在 Home Assistant 中创建传感器实体。此集成使用发布在 MQTT 代理上的数据，无论该应用程序是如何安装或安装在哪里。相比之下，[DSMR](/integrations/dsmr/) 集成直接在 Home Assistant 内连接智能电表，不使用 DSMR Reader 应用程序。
+此集成依赖于已有的 DSMR Reader 应用程序设置。它处理由 MQTT 发布功能触发的事件，以在 Home Assistant 中创建传感器实体。此集成使用发布在 MQTT 代理上的数据，无论该应用程序是如何安装或安装在哪里。相比之下，[DSMR](/home-assistant/integrations/dsmr/) 集成直接在 Home Assistant 内连接智能电表，不使用 DSMR Reader 应用程序。

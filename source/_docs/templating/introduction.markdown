@@ -16,7 +16,7 @@ related:
 
 Home Assistant 的模板功能由 [Jinja2](https://jinja.palletsprojects.com/) 驱动，这是 Python 世界中广泛使用的模板引擎。这意味着你可以在网上搜索 Jinja2 的示例，其中大部分内容在 Home Assistant 中同样适用。我们还在其之上添加了许多自己的函数，用于读取状态、查找实体（entity）、操作区域（area）等智能家居特有的任务。
 
-因为模板是代码，所以这是 Home Assistant 中偏技术的一个角落。可以把它看作一种轻量级的编程。你需要编写一些小的计算，学习如何同时处理文本和数字，有时还会遇到令人费解的错误信息。别担心，遇到这种情况时，[调试模板](/docs/templating/debugging/)页面会帮到你。
+因为模板是代码，所以这是 Home Assistant 中偏技术的一个角落。可以把它看作一种轻量级的编程。你需要编写一些小的计算，学习如何同时处理文本和数字，有时还会遇到令人费解的错误信息。别担心，遇到这种情况时，[调试模板](/home-assistant/docs/templating/debugging/)页面会帮到你。
 
 ## 你可能并不需要模板
 
@@ -28,7 +28,7 @@ Home Assistant 的设计目标是通过其界面来使用。你可以配置 {% t
 
 - 你希望通知内容是动态的，比如“客厅是 22°C，地下室是 14°C”，使用传感器的实时数值。
 - 你需要一个依赖于跨多个实体计算的条件，例如“只有在打开的门超过三扇时才运行”。
-- 你正在创建[模板实体](/integrations/template/)，即一个由其他实体计算得出数值的 {% term sensor %}。
+- 你正在创建[模板实体](/home-assistant/integrations/template/)，即一个由其他实体计算得出数值的 {% term sensor %}。
 - 你正在处理来自 REST API、MQTT 主题或命令行输出的原始数据，需要将其重塑为 Home Assistant 可以使用的形式。
 
 如果这些听起来确实是你遇到的问题，请继续阅读。如果不是，请收藏本页，需要时再回来。
@@ -75,10 +75,10 @@ output: "It is 14.8°C outside."
 每个模板都是普通文本与特殊标记内的小段代码的组合：
 
 - `{{ ... }}` 计算某个值并将结果插入输出中。
-- `{% ... %}` 运行 [`if` 和 `for`](/docs/templating/loops-and-conditions/) 等逻辑，但不会添加到输出中。
+- `{% ... %}` 运行 [`if` 和 `for`](/home-assistant/docs/templating/loops-and-conditions/) 等逻辑，但不会添加到输出中。
 - `{# ... #}` 是给你自己看的备注，不会出现在任何地方。
 
-[模板语法](/docs/templating/syntax/)页面详细解释了这些标记。
+[模板语法](/home-assistant/docs/templating/syntax/)页面详细解释了这些标记。
 
 ## 亲自尝试
 
@@ -99,7 +99,7 @@ output: "It is Saturday, and the time is 14:32."
 
 选择对你最有用的主题继续：
 
-- 好奇模板会出现在哪里？阅读[在哪里使用模板](/docs/templating/where-to-use/)。
-- 想了解基本构建模块？从[模板语法](/docs/templating/syntax/)开始。
-- 寻找现成的示例？前往[常见模板模式](/docs/templating/patterns/)。
-- 遇到问题？[调试模板](/docs/templating/debugging/)页面可以帮到你。
+- 好奇模板会出现在哪里？阅读[在哪里使用模板](/home-assistant/docs/templating/where-to-use/)。
+- 想了解基本构建模块？从[模板语法](/home-assistant/docs/templating/syntax/)开始。
+- 寻找现成的示例？前往[常见模板模式](/home-assistant/docs/templating/patterns/)。
+- 遇到问题？[调试模板](/home-assistant/docs/templating/debugging/)页面可以帮到你。

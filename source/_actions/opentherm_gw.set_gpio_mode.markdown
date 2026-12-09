@@ -8,7 +8,7 @@ related_actions:
   - opentherm_gw.set_setback_temperature
 ---
 
-**设置 GPIO 模式**（Set GPIO mode）动作会更改 OpenTherm Gateway 上 GPIO 引脚的功能。有关可用模式的说明，请参阅 [GPIO 模式](/integrations/opentherm_gw/#gpio-modes)。
+**设置 GPIO 模式**（Set GPIO mode）动作会更改 OpenTherm Gateway 上 GPIO 引脚的功能。有关可用模式的说明，请参阅 [GPIO 模式](/home-assistant/integrations/opentherm_gw/#gpio-modes)。
 
 {% include actions/ui_header.md %}
 
@@ -34,7 +34,7 @@ ID:
   description: "GPIO 引脚的 ID。为 `A` 或 `B` 之一。"
   required: true
 Mode:
-  description: "要在 GPIO 引脚上设置的模式。两个引脚均接受 0 到 6 的值，而 7 仅接受用于 GPIO `B`。有关这些值的说明，请参阅 [GPIO 模式](/integrations/opentherm_gw/#gpio-modes)。"
+  description: "要在 GPIO 引脚上设置的模式。两个引脚均接受 0 到 6 的值，而 7 仅接受用于 GPIO `B`。有关这些值的说明，请参阅 [GPIO 模式](/home-assistant/integrations/opentherm_gw/#gpio-modes)。"
   required: true
 {% endoptions_ui %}
 
@@ -70,7 +70,7 @@ mode:
   description: >
     要在 GPIO 引脚上设置的模式。两个引脚均接受 0 到 6 的值，
     而 7 仅接受用于 GPIO `B`。有关这些值的说明，请参阅
-    [GPIO 模式](/integrations/opentherm_gw/#gpio-modes)。
+    [GPIO 模式](/home-assistant/integrations/opentherm_gw/#gpio-modes)。
   required: true
   type: integer
 {% endoptions_yaml %}

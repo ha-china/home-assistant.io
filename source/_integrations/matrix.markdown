@@ -249,7 +249,7 @@ default_room:
 
 目标房间必须预先创建，房间 ID 可以从房间设置对话框中获取。房间默认具有形如 `"!<randomid>:homeserver.tld"` 的规范 ID，但也可以分配形如 `"#roomname:homeserver.tld"` 的别名。请确保在 YAML 中为房间 ID 或别名使用引号，以转义特殊字符（`!` 和 `#`）。根据各个房间的策略，发送通知的账户可能需要被邀请加入该房间。
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 ### 消息格式
 
@@ -297,7 +297,7 @@ actions:
 ```
 
 {% important %}
-如果您需要在通知中包含来自外部文件夹的文件，您必须[将该源文件夹列为允许的目录](/integrations/homeassistant/#allowlist_external_dirs)。
+如果您需要在通知中包含来自外部文件夹的文件，您必须[将该源文件夹列为允许的目录](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 
 ```yaml
 configuration.yaml

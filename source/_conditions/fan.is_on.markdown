@@ -58,7 +58,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 风扇必须已开启多长时间，条件才通过。接受如 `00:05:00` 表示五分钟的时长字符串。有关所有可接受格式的列表，请参阅 [自动化与脚本中的时长](/docs/automation/durations/)。
+  description: 风扇必须已开启多长时间，条件才通过。接受如 `00:05:00` 表示五分钟的时长字符串。有关所有可接受格式的列表，请参阅 [自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,7 +71,7 @@ for:
 ## 须知
 
 {% include conditions/unavailable_targets.md entities="fans" %}
-- 要检查相反状态，请使用 [风扇已关闭](/conditions/fan.is_off/)。
+- 要检查相反状态，请使用 [风扇已关闭](/home-assistant/conditions/fan.is_off/)。
 
 {% include conditions/try_it.md %}
 

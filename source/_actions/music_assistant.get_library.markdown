@@ -119,7 +119,7 @@ username:
 
 {% include actions/response.md %}
 
-此动作返回一个包含匹配媒体库项目的 `items` 列表，以及您请求的 `limit`、`offset`、`order_by` 和 `media_type`。每个项目包含其名称和 URI 等详细信息，您可以将这些信息传递给[播放媒体](/actions/music_assistant.play_media/)动作。
+此动作返回一个包含匹配媒体库项目的 `items` 列表，以及您请求的 `limit`、`offset`、`order_by` 和 `media_type`。每个项目包含其名称和 URI 等详细信息，您可以将这些信息传递给[播放媒体](/home-assistant/actions/music_assistant.play_media/)动作。
 
 此示例开始播放十首随机曲目：
 

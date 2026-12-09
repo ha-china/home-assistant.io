@@ -24,7 +24,7 @@ Home Assistant 2026.3！🎉
 
 我这个月的最爱？自动化编辑器的改动：[出错时继续](#continue-on-error-in-the-automation-editor) _终于_ 登陆 UI 了。其实我几年前就写好了这个功能，但当时只能通过 YAML 使用。现在看到它进入可视化编辑器（让所有人都能使用），真是太棒了。正是这些小事情，在日常使用中带来了巨大的改变。🤩
 
-哦，差点忘了：你看过我们[全新的周边商店](/blog/2026/02/19/open-home-foundation-merch-store-announcement/)吗？
+哦，差点忘了：你看过我们[全新的周边商店](/home-assistant/blog/2026/02/19/open-home-foundation-merch-store-announcement/)吗？
 [Open Home Foundation 商店](https://store.openhomefoundation.org/)
 已经上线！说实话：质量 _真的_ 很棒。那件连帽衫舒服得离谱，我一直穿着它。快去看看吧！🏃
 
@@ -72,7 +72,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@Timo
 
 ## 让扫地机器人清洁特定区域
 
-有扫地机器人吗？现在你可以明确告诉它要清洁哪些区域了！本版本引入了[清洁区域](/integrations/vacuum#action-clean-area)动作，让你可以[按需让扫地机器人清洁一个或多个特定区域](/integrations/vacuum#sending-your-vacuum-to-clean-specific-areas)，直接在 Home Assistant 中完成。本版本中，[Matter]、[Ecovacs] 和 [Roborock] 已支持此功能。
+有扫地机器人吗？现在你可以明确告诉它要清洁哪些区域了！本版本引入了[清洁区域](/home-assistant/integrations/vacuum#action-clean-area)动作，让你可以[按需让扫地机器人清洁一个或多个特定区域](/home-assistant/integrations/vacuum#sending-your-vacuum-to-clean-specific-areas)，直接在 Home Assistant 中完成。本版本中，[Matter]、[Ecovacs] 和 [Roborock] 已支持此功能。
 
 最棒的是什么？该动作使用你现有的 Home Assistant 区域，而不是那些晦涩的厂商专属标识符。你只需将扫地机器人已知的分段映射到你在 Home Assistant 中已设置好的区域，就这么简单。
 
@@ -84,7 +84,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@Timo
 
 当你的扫地机器人支持区域清洁时，可以通过扫地机器人实体的设置进行映射配置。打开扫地机器人实体，选择 {% icon "mdi:cog-outline" %} 设置图标，找到 **将扫地机器人分段映射到区域** 部分。在那里，你可以将扫地机器人检测到的分段与你的 Home Assistant 区域进行匹配。
 
-<img src='/images/blog/2026-03/vacuum-area-mapping.png' alt='Screenshot of the vacuum area mapping dialog, allowing you to map vacuum segments to Home Assistant areas.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-03/vacuum-area-mapping.png' alt='Screenshot of the vacuum area mapping dialog, allowing you to map vacuum segments to Home Assistant areas.' class='no-shadow' />
 
 如果扫地机器人的内部分段布局发生变化（例如，在厂商应用中重新映射后，或扫地机器人重新探索环境后），Home Assistant 会察觉到。届时会出现一个修复问题提醒你分段已变更，以便你更新映射，确保一切保持同步。
 
@@ -98,11 +98,11 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@Timo
 
 **现在** 视图新增了徽章，可一目了然地显示实时用电功率、燃气流量和水流量。水也在 **现在** 视图中拥有了自己的桑基图，为你提供家中用水情况的直观分解，就像现有的电力桑基图一样。
 
-<img src='/images/blog/2026-03/energy-badges.png' alt='Screenshot of the new badges in the Energy dashboard.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-03/energy-badges.png' alt='Screenshot of the new badges in the Energy dashboard.' class='no-shadow' />
 
 为了减少歧义，能源仪表盘的第二个标签页已从 **能源** 重命名为 **电力**，因为该仪表盘涵盖电力、燃气和水。在配置方面，能源设置页面现在拆分为三个标签页：**电力**、**燃气** 和 **水**，让你更轻松地查找和管理能源来源。
 
-<img src='/images/blog/2026-03/energy-tabs.png' alt='Screenshot of the new tabs in the Energy dashboard settings page.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-03/energy-tabs.png' alt='Screenshot of the new tabs in the Energy dashboard settings page.' class='no-shadow' />
 
 最后，能源柱状图的工具提示现在包含星期几，帮助你快速发现使用规律。
 
@@ -118,7 +118,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@Timo
 
 你可以在任意动作的三点 {% icon "mdi:dots-vertical" %} 菜单中找到它。启用后，动作行上会出现一个可视化指示器，让你快速看出哪些动作即使遇到错误也会继续运行。
 
-<img src='/images/blog/2026-03/automation-continue-on-error.png' alt='Screenshot of the automation editor showing the Continue on error option.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-03/automation-continue-on-error.png' alt='Screenshot of the automation editor showing the Continue on error option.' class='no-shadow' />
 
 这对于某些自动化尤其有用：单个动作失败不应阻止其余动作运行。例如，如果多个通知动作中有一个失败，其余的通知仍会发送。
 
@@ -128,13 +128,13 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@Timo
 
 ## 在 Android 手机上进行唤醒词检测（实验性）
 
-你的手机刚刚变成了一个语音卫星！Home Assistant Android 伴侣应用现在支持设备端唤醒词检测，让你可以从任何地方打开 [Assist](/voice_control/android/)；即使手机处于锁定状态。
+你的手机刚刚变成了一个语音卫星！Home Assistant Android 伴侣应用现在支持设备端唤醒词检测，让你可以从任何地方打开 [Assist](/home-assistant/voice_control/android/)；即使手机处于锁定状态。
 
 灵感来自 [@brownard] 在 [Ava](https://github.com/brownard/Ava) 中的出色工作。
 
 [@brownard]: https://github.com/brownard
 
-此功能使用 [microWakeWord](https://github.com/OHF-Voice/micro-wake-word)，与驱动 [Home Assistant Voice Preview Edition](/voice-pe/) 的轻量级唤醒词引擎相同。所有处理都在你的设备上本地进行，不会向云端发送任何音频，也不需要服务器端处理。你的语音始终留在手机上。
+此功能使用 [microWakeWord](https://github.com/OHF-Voice/micro-wake-word)，与驱动 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/) 的轻量级唤醒词引擎相同。所有处理都在你的设备上本地进行，不会向云端发送任何音频，也不需要服务器端处理。你的语音始终留在手机上。
 
 你可以从三个唤醒词中选择：
 
@@ -836,11 +836,11 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@Timo
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解你还可以前往的更多地方。
+发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解你还可以前往的更多地方。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及支持开放家居的其他项目的最新消息直接送到你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，将有关功能、社区动态以及支持开放家居的其他项目的最新消息直接送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -987,4 +987,4 @@ Z-Wave 风扇报告的百分比速度已得到纠正，以与其他集成保持�
 
 ## 所有变更
 
-当然，此版本中还有更多内容。你可以在此处找到所有变更的列表：[Home Assistant Core 2026.3 完整更新日志](/changelogs/core-2026.3)。
+当然，此版本中还有更多内容。你可以在此处找到所有变更的列表：[Home Assistant Core 2026.3 完整更新日志](/home-assistant/changelogs/core-2026.3)。

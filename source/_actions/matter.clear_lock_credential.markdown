@@ -51,7 +51,7 @@ action: |
 
 {% options_yaml %}
 credential_type:
-  description: 要移除的凭据类型。请参阅[设置锁具凭据](/actions/matter.set_lock_credential/)动作中的凭据类型。
+  description: 要移除的凭据类型。请参阅[设置锁具凭据](/home-assistant/actions/matter.set_lock_credential/)动作中的凭据类型。
   required: true
   type: string
 credential_index:
@@ -64,7 +64,7 @@ credential_index:
 
 ## 了解更多
 
-- 此动作仅移除您指定的凭据。该凭据所属的用户仍保留在锁具上，其其他凭据也保持不变。要移除用户及其所有凭据，请使用[清除锁具用户](/actions/matter.clear_lock_user/)动作。
+- 此动作仅移除您指定的凭据。该凭据所属的用户仍保留在锁具上，其其他凭据也保持不变。要移除用户及其所有凭据，请使用[清除锁具用户](/home-assistant/actions/matter.clear_lock_user/)动作。
 
 {% include actions/stuck.md %}
 

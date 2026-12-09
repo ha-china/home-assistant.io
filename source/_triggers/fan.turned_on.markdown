@@ -58,7 +58,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 触发器触发前风扇必须保持开启的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 触发器触发前风扇必须保持开启的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -72,7 +72,7 @@ for:
 
 - 处于 `unknown` 或 `unavailable` 状态的风扇不算作已开启。
 - 如果风扇在**至少持续**时间结束前关闭，计时器会重置。
-- 若想在风扇停止时做出反应，请使用[风扇已关闭](/triggers/fan.turned_off/)。
+- 若想在风扇停止时做出反应，请使用[风扇已关闭](/home-assistant/triggers/fan.turned_off/)。
 
 {% include triggers/try_it.md %}
 

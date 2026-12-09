@@ -10,7 +10,7 @@ related_actions:
 
 **ecobee: Resume program**（恢复程序）动作会恢复 ecobee 温控器上预设的已编程时间表。这会取消任何手动温度设置或选定的预设。
 
-这在设置临时温度的自动化结束时非常有用，这样温控器之后会回到其正常的时间表。要取消度假模式，请改用 [Delete vacation](/actions/ecobee.delete_vacation/)（删除度假）动作。
+这在设置临时温度的自动化结束时非常有用，这样温控器之后会回到其正常的时间表。要取消度假模式，请改用 [Delete vacation](/home-assistant/actions/ecobee.delete_vacation/)（删除度假）动作。
 
 {% include actions/ui_header.md %}
 

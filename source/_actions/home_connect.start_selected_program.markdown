@@ -68,7 +68,7 @@ b_s_h_common_option_finish_in_relative:
 
 ## 了解更多
 
-- 此动作只能启动已选择的程序。要首先选择程序，请使用 [设置程序和选项](/actions/home_connect.set_program_and_options/) 动作。
+- 此动作只能启动已选择的程序。要首先选择程序，请使用 [设置程序和选项](/home-assistant/actions/home_connect.set_program_and_options/) 动作。
 - 开始和结束时间选项是仅限启动的选项。它们会在程序开始时应用，或者在您更新正在等待延迟启动的程序时应用。
 
 {% include actions/try_it.md %}

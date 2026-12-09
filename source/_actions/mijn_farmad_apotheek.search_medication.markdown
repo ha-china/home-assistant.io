@@ -8,7 +8,7 @@ since: "2026.11"
 related_actions:
   - mijn_farmad_apotheek.order_medication
 ---
-**搜索药品**动作通过产品名称或 CNK 代码搜索 Farmad 药店的产品目录。它最多返回 25 个产品，包含价格和库存信息，作为[响应数据](/docs/automation/action/#use-templates-to-handle-response-data)供你在自动化或脚本的其余部分使用。例如，你可以在使用[订购药品](/actions/mijn_farmad_apotheek.order_medication/)动作下单之前，先查询产品的 CNK 代码。
+**搜索药品**动作通过产品名称或 CNK 代码搜索 Farmad 药店的产品目录。它最多返回 25 个产品，包含价格和库存信息，作为[响应数据](/home-assistant/docs/automation/action/#use-templates-to-handle-response-data)供你在自动化或脚本的其余部分使用。例如，你可以在使用[订购药品](/home-assistant/actions/mijn_farmad_apotheek.order_medication/)动作下单之前，先查询产品的 CNK 代码。
 
 此动作不支持目标。你需要通过**药房**字段选择药房，而不是选择区域、设备、实体或标签。
 

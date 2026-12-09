@@ -25,7 +25,7 @@ related_conditions:
 6. 在**阈值类型**下，选择哪些设定值应通过该条件：
    - 选择**高于**或**低于**以将设定值与一个阈值进行比较。
    - 选择**在范围内**或**在范围外**以将设定值与下限和上限进行比较。
-   - 你可以使用固定数字，或选择温度传感器、温度数字实体或[数字辅助元素](/integrations/input_number/)作为阈值。
+   - 你可以使用固定数字，或选择温度传感器、温度数字实体或[数字辅助元素](/home-assistant/integrations/input_number/)作为阈值。
 7. 在**单位**下，选择输入数字时用于比较的温度单位。
 8. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择**任意**或**全部**。
 9. 在**至少持续**下，输入设定值必须保持在阈值多长时间后条件才通过。
@@ -38,7 +38,7 @@ Threshold type:
   description: |
     目标温度设定值必须满足此阈值，条件才能通过。**高于**和**低于**是排他的：等于阈值的设定值不会通过。**在范围内**包含两个边界：等于任一边界的设定值都会通过。**在范围外**排除两个边界：等于任一边界的设定值不会通过。默认为**高于**。
 
-    你可以使用固定数字，或选择温度传感器、温度数字实体或[数字辅助元素](/integrations/input_number/)作为阈值。
+    你可以使用固定数字，或选择温度传感器、温度数字实体或[数字辅助元素](/home-assistant/integrations/input_number/)作为阈值。
 Unit:
   description: 用于阈值比较的温度单位。接受 `°C`、`°F` 或 `K`。使用数字阈值时必填（使用实体引用时不需要）。
 Condition passes if:
@@ -107,7 +107,7 @@ behavior:
   default: any
 for:
   description: >
-    设定值必须持续满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:10:00` 表示等待 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    设定值必须持续满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:10:00` 表示等待 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -123,7 +123,7 @@ for:
 - 阈值实体必须提供温度值。支持的阈值来源包括温度传感器、温度数字实体和数字输入辅助元素。
 - 此条件检查的是目标温度设定值，而不是当前测得的水温。
 {% include conditions/unavailable_targets.md entities="water heaters" %}
-- 要检查当前测得的温度而不是设定值，请使用[温度值](/conditions/temperature.is_value/)。
+- 要检查当前测得的温度而不是设定值，请使用[温度值](/home-assistant/conditions/temperature.is_value/)。
 
 {% include conditions/try_it.md %}
 

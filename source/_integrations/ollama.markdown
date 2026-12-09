@@ -13,10 +13,10 @@ related:
 
 **Ollama** {% term integration %} 集成让您可以在自己的硬件上本地运行 AI。[Ollama](https://ollama.com/) 是一台在您家中的计算机上运行 AI 模型的服务器，而不是在云服务中运行。该集成将 Home Assistant 连接到您的 Ollama 服务器，并添加使用其模型的 {% term "conversation agents" %}（对话代理）和 AI 任务。
 
-- 对话代理让您可以通过 {% term Assist %} 与模型对话。使用 **设备控制** 这组 {% term "AI tools" %}（AI 工具），它还可以为您提供设备信息并控制设备。它只能访问您[公开](/voice_control/voice_remote_expose_devices/)给 Assist 的 {% term entities %}（实体）。
-- [AI 任务](/integrations/ai_task/) 让您的自动化和脚本使用模型生成数据。例如，它可以以您定义的结构返回数据。如果您的模型支持图像，它还可以描述摄像头图像。AI 任务仅接受图像作为附件。
+- 对话代理让您可以通过 {% term Assist %} 与模型对话。使用 **设备控制** 这组 {% term "AI tools" %}（AI 工具），它还可以为您提供设备信息并控制设备。它只能访问您[公开](/home-assistant/voice_control/voice_remote_expose_devices/)给 Assist 的 {% term entities %}（实体）。
+- [AI 任务](/home-assistant/integrations/ai_task/) 让您的自动化和脚本使用模型生成数据。例如，它可以以您定义的结构返回数据。如果您的模型支持图像，它还可以描述摄像头图像。AI 任务仅接受图像作为附件。
 
-当您通过 {% term assistant %}（助手）与 Ollama 对话代理对话时，Home Assistant 会首先检查您的[句子触发器](/triggers/conversation/)。如果其中之一匹配，则由句子触发器回答，对话代理不会收到该句子。当您直接调用对话代理时（例如使用 `conversation.process` 动作），句子触发器不会运行。当您回答对话代理的后续问题时，它们也不会运行。
+当您通过 {% term assistant %}（助手）与 Ollama 对话代理对话时，Home Assistant 会首先检查您的[句子触发器](/home-assistant/triggers/conversation/)。如果其中之一匹配，则由句子触发器回答，对话代理不会收到该句子。当您直接调用对话代理时（例如使用 `conversation.process` 动作），句子触发器不会运行。当您回答对话代理的后续问题时，它们也不会运行。
 
 ## 前提条件
 
@@ -49,9 +49,9 @@ Name:
 Model:
   description: 要使用的 [Ollama 模型](https://ollama.com/library)。列表首先显示已经在您的 Ollama 服务器上的模型，标记为 **（已下载）**，然后是来自 Ollama 库的其他模型。您也可以输入任何其他模型的名称和标签。默认值为 `qwen3:4b-instruct`。
 Instructions:
-  description: 关于 AI 应如何响应您的请求的指令。它使用 [Home Assistant 模板](/docs/templating/) 编写。仅适用于对话代理。
+  description: 关于 AI 应如何响应您的请求的指令。它使用 [Home Assistant 模板](/home-assistant/docs/templating/) 编写。仅适用于对话代理。
 AI tools:
-  description: "**设备控制** 只能访问您[公开](/voice_control/voice_remote_expose_devices/)给 Assist 的实体。**Home Assistant** 可以访问所有内容，但它仅适用于管理员，不适用于语音卫星设备。详情请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。只有支持[工具](https://ollama.com/search?c=tools)的模型才能使用 AI 工具。详情请参阅[设置带有设备控制的 Ollama 助手](#setting-up-an-ollama-assistant-with-device-control)。仅适用于对话代理。"
+  description: "**设备控制** 只能访问您[公开](/home-assistant/voice_control/voice_remote_expose_devices/)给 Assist 的实体。**Home Assistant** 可以访问所有内容，但它仅适用于管理员，不适用于语音卫星设备。详情请参阅 [AI 工具集](/home-assistant/integrations/llm/#sets-of-ai-tools)。只有支持[工具](https://ollama.com/search?c=tools)的模型才能使用 AI 工具。详情请参阅[设置带有设备控制的 Ollama 助手](#setting-up-an-ollama-assistant-with-device-control)。仅适用于对话代理。"
 Context window size:
   description: 模型可以接受的输入 token 数量。对于带有 **设备控制** 的对话代理，这包括您公开的实体。默认值为 8192，最小值为 2048。较大的值支持拥有更多公开实体的家庭。较小的值在您的 Ollama 服务器上使用更少的内存。请选择您的模型支持的值。
 Max history messages:
@@ -64,13 +64,13 @@ Think before responding:
 
 ## 设置带有设备控制的 Ollama 助手
 
-使用 **设备控制** 这组 {% term "AI tools" %}（AI 工具），Ollama {% term "conversation agent" %}（对话代理）可以控制您的设备、告诉您它们的状态，并运行您公开的 {% term scripts %}（脚本）。详情请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。它只能访问您[公开](/voice_control/voice_remote_expose_devices/)给 {% term Assist %} 的 {% term entities %}（实体）。
+使用 **设备控制** 这组 {% term "AI tools" %}（AI 工具），Ollama {% term "conversation agent" %}（对话代理）可以控制您的设备、告诉您它们的状态，并运行您公开的 {% term scripts %}（脚本）。详情请参阅 [AI 工具集](/home-assistant/integrations/llm/#sets-of-ai-tools)。它只能访问您[公开](/home-assistant/voice_control/voice_remote_expose_devices/)给 {% term Assist %} 的 {% term entities %}（实体）。
 
 前提条件：
 
 - Home Assistant 中的管理员账户。
 - 已设置 Ollama 集成。
-- 您想要控制的实体已[公开给 Assist](/voice_control/voice_remote_expose_devices/)。在您自己的硬件上运行的模型通常比云服务的模型小，而较小的模型更容易出错。因此，只公开您希望助手使用的实体。详情请参阅[公开（最少数量的）实体](/voice_control/best_practices/#expose-the-minimum-entities)。
+- 您想要控制的实体已[公开给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)。在您自己的硬件上运行的模型通常比云服务的模型小，而较小的模型更容易出错。因此，只公开您希望助手使用的实体。详情请参阅[公开（最少数量的）实体](/home-assistant/voice_control/best_practices/#expose-the-minimum-entities)。
 
 要设置带有设备控制的 Ollama 助手：
 
@@ -82,7 +82,7 @@ Think before responding:
    - 输入一个 **名称**。例如，输入 `Ollama chat`。
    - 在 **模型** 下，选择相同的模型。
    - 在 **AI 工具** 下，清除所有 AI 工具集。
-3. 为每个对话代理创建一个 {% term assistant %}（助手）。具体步骤请参阅[创建具有 AI 个性的助手](/voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality)。
+3. 为每个对话代理创建一个 {% term assistant %}（助手）。具体步骤请参阅[创建具有 AI 个性的助手](/home-assistant/voice_control/assist_create_open_ai_personality/#creating-an-assistant-with-an-ai-personality)。
    - 在 **对话代理** 下，选择 `Ollama devices`，第二个助手则选择 `Ollama chat`。
 4. 在仪表盘上，在右上角选择 **Assist** {% icon "mdi:comment-processing-outline" %}。
    - 在窄屏幕上，它位于 **菜单** {% icon "mdi:dots-vertical" %} 下。在计算机上，您也可以按 <kbd>A</kbd>。

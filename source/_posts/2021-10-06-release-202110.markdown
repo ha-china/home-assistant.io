@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-10/social.png
 ---
-<a href='/integrations/#version/2021.10'><img src='/images/blog/2021-10/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.10'><img src='/home-assistant/images/blog/2021-10/social.png' style='border: 0;box-shadow: none;'></a>
 
 十月！我爱这个月份！
 
@@ -71,7 +71,7 @@ Home Assistant Yellow 通过众筹活动发布，该活动已经达成了筹款�
 <!-- markdownlint-disable-next-line MD002 -->
 ### [前往 CrowdSupply 上的活动 &raquo;](https://www.crowdsupply.com/nabu-casa/home-assistant-yellow) <!-- omit in toc -->
 
-<a href="https://www.crowdsupply.com/nabu-casa/home-assistant-yellow"><img src='/images/blog/2021-09-home-assistant-yellow/overview.png'></a>
+<a href="https://www.crowdsupply.com/nabu-casa/home-assistant-yellow"><img src='/home-assistant/images/blog/2021-09-home-assistant-yellow/overview.png'></a>
 
 ## Z-Wave JS 更新！
 
@@ -90,7 +90,7 @@ S2 是 Security 2 的缩写，是 Z-Wave 设备的新安全标准，为网络中
 Z-Wave JS 集成会自动选择可用的最佳、最优的安全方式。
 
 <p class='img'>
-<img src='/images/blog/2021-10/z-wave-s2.png' alt='Screenshot of Z-Wave JS pairing a new device with S2 security'>
+<img src='/home-assistant/images/blog/2021-10/z-wave-s2.png' alt='Screenshot of Z-Wave JS pairing a new device with S2 security'>
 添加新的 Z-Wave 设备时自动使用最佳的安全方式。
 </p>
 
@@ -114,7 +114,7 @@ Home Assistant 现在为旧版 Z-Wave 集成的用户提供了迁移向导，以
 
 如果你之前运行过 Tuya 集成，你需要从头开始设置，因为该集成已被完全重写并使用了不同的 API。
 
-更多信息请参阅 [Tuya 集成文档](/integrations/tuya/)。
+更多信息请参阅 [Tuya 集成文档](/home-assistant/integrations/tuya/)。
 
 ## 更新的 Material Design Icons
 
@@ -123,7 +123,7 @@ Home Assistant 现在为旧版 Z-Wave 集成的用户提供了迁移向导，以
 这个新版本的 MDI 包含了近 400 个新图标（其中超过 75 个图标是专门为 Home Assistant 标记的）❤️
 
 <p class='img'>
-<img src='/images/blog/2021-10/materialdesignicons.png' alt='Sample image showing some of the new Material Design Icons available'>
+<img src='/home-assistant/images/blog/2021-10/materialdesignicons.png' alt='Sample image showing some of the new Material Design Icons available'>
 本次发布添加了一些非常实用的新 MDI 图标！
 </p>
 

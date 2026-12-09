@@ -20,7 +20,7 @@ topic:
   required: true
   type: string
 value_template:
-  description: "定义一个返回标签 ID 的[模板](/docs/templating/where-to-use/#mqtt)。"
+  description: "定义一个返回标签 ID 的[模板](/home-assistant/docs/templating/where-to-use/#mqtt)。"
   required: false
   type: template
 {% include integrations/mqtt_device.md item="tag scanner" unique_id=false %}

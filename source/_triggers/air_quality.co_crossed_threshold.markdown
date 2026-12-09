@@ -68,7 +68,7 @@ trigger: |
 
 - 阈值类型决定触发方向。选择**高于**（Above）时，浓度超过阈值即触发。选择**低于**（Below）时，浓度低于阈值即触发。
 - 大多数家用一氧化碳报警器根据暴露时间在 35 到 70 ppm 左右启动。将阈值设在该范围内是安全自动化的良好起点。
-- 如果您想对浓度的每一次变化都做出反应，可以将此触发器与[一氧化碳浓度变化](/triggers/air_quality.co_changed/)配合使用。
+- 如果您想对浓度的每一次变化都做出反应，可以将此触发器与[一氧化碳浓度变化](/home-assistant/triggers/air_quality.co_changed/)配合使用。
 
 {% include triggers/try_it.md %}
 

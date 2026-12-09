@@ -17,7 +17,7 @@ related_functions:
 
 `string_like` 测试用于检查一个值是否为字符串或类字符串对象。对于字符串、bytes 和 bytearray，它返回 `true`；对于其他所有内容（包括列表、数字和字典），它返回 `false`。
 
-内置的 [`string`](/template-functions/string_test/) 测试只匹配文本字符串。字符串、bytes 和 bytearray 都是可迭代的，因此 [`iterable`](/template-functions/iterable/) 测试对它们同样返回 `true`。当您想将这些类文本的值与列表、元组等集合区分开时，请使用 `string_like`。
+内置的 [`string`](/home-assistant/template-functions/string_test/) 测试只匹配文本字符串。字符串、bytes 和 bytearray 都是可迭代的，因此 [`iterable`](/home-assistant/template-functions/iterable/) 测试对它们同样返回 `true`。当您想将这些类文本的值与列表、元组等集合区分开时，请使用 `string_like`。
 
 {% include template_functions/usage.md %}
 

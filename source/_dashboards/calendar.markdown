@@ -13,7 +13,7 @@ related:
 日历卡片以月视图、日视图和列表视图（7 天）显示您的 {% term calendar %} {% term entities %}。
 
 <p class='img'>
-  <img src='/images/dashboards/calendar_card.png' alt='日历卡片的截图'>
+  <img src='/home-assistant/images/dashboards/calendar_card.png' alt='日历卡片的截图'>
   日历卡片的截图。
 </p>
 
@@ -44,7 +44,7 @@ entities:
   type: list
 theme:
   required: false
-  description: 使用任何已加载的主题来覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题来覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 show_add_event:
   required: false

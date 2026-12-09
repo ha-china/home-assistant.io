@@ -8,7 +8,7 @@ related_actions:
   - teslemetry.time_of_use
 ---
 
-**Teslemetry: Dispatch battery power**（调度电池功率）动作以设定的功率在设定的时间内对 Tesla 能源站点的 Powerwall 进行充电或放电。如果该能源站点已[配对为本地控制](/integrations/teslemetry/#local-powerwall-control)，则会首先通过本地网络直接发送到您的 Powerwall，当无法连接到您的 Powerwall 时再通过 Teslemetry 发送。否则，将通过 Teslemetry 发送。
+**Teslemetry: Dispatch battery power**（调度电池功率）动作以设定的功率在设定的时间内对 Tesla 能源站点的 Powerwall 进行充电或放电。如果该能源站点已[配对为本地控制](/home-assistant/integrations/teslemetry/#local-powerwall-control)，则会首先通过本地网络直接发送到您的 Powerwall，当无法连接到您的 Powerwall 时再通过 Teslemetry 发送。否则，将通过 Teslemetry 发送。
 
 您可以用它来在一段时间内直接控制电池，例如在需求响应事件期间向电网放电，或在电价为负时从电网充电。
 
@@ -75,7 +75,7 @@ duration:
 ## 了解更多
 
 - 新的调用会替换上一次调用的功率和时长。
-- 要在时长结束前结束调度，请使用 [Resume battery operation](/actions/teslemetry.resume_battery_operation/) 动作。
+- 要在时长结束前结束调度，请使用 [Resume battery operation](/home-assistant/actions/teslemetry.resume_battery_operation/) 动作。
 - 您的 Powerwall 仍会应用其自身的备用储备和电网限制，因此电池实际达到的功率可能低于请求的功率。
 - 该动作需要支持电池调度的 Powerwall 固件。在较旧的固件上，该动作会失败并显示相应错误。
 - 如果您的 Powerwall 在本地网络上拒绝了请求，Home Assistant 会显示该错误，并且不会再次通过 Teslemetry 发送请求。

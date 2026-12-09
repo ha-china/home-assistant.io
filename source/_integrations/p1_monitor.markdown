@@ -9,7 +9,7 @@ ha_domain: p1_monitor
 P1 Monitor 是一款可以安装在 Raspberry Pi 或其他基于 Linux 的系统上的软件。它通过串口（P1）读取智能电表的数据，例如您的用电量，也包括燃气表或水表的数据。
 
 {% note %}
-如果您使用的不是 **P1 Monitor** 软件，您可能要找的是 [DSMR Smart Meter](/integrations/dsmr/) 集成，它可以直接连接兼容 DSMR 的智能电表。
+如果您使用的不是 **P1 Monitor** 软件，您可能要找的是 [DSMR Smart Meter](/home-assistant/integrations/dsmr/) 集成，它可以直接连接兼容 DSMR 的智能电表。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
@@ -27,7 +27,7 @@ Port:
 
 ## 传感器
 
-P1 Monitor 平台主要提供可在您的[能源仪表盘](/energy)中使用的传感器。
+P1 Monitor 平台主要提供可在您的[能源仪表盘](/home-assistant/energy)中使用的传感器。
 
 ### SmartMeter
 

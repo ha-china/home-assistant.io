@@ -6,7 +6,7 @@ api: Google Assistant API
 api_link: https://console.cloud.google.com/apis/library/embeddedassistant.googleapis.com
 ---
 
-**Google Assistant SDK** {% term integration %} 集成允许 Home Assistant 与 Google Assistant 交互。如果您想使用 Google Assistant（例如，通过手机或 Google Home 设备）来控制由 Home Assistant 管理的设备，那么您需要的是 [Google Home](/integrations/google_assistant) 集成。
+**Google Assistant SDK** {% term integration %} 集成允许 Home Assistant 与 Google Assistant 交互。如果您想使用 Google Assistant（例如，通过手机或 Google Home 设备）来控制由 Home Assistant 管理的设备，那么您需要的是 [Google Home](/home-assistant/integrations/google_assistant) 集成。
 
 此集成允许：
 
@@ -25,20 +25,20 @@ api_link: https://console.cloud.google.com/apis/library/embeddedassistant.google
   - 念一下 ABC
   - 唱首生日快乐歌
   - 大象怎么叫？
-- 通过 [conversation](/integrations/conversation/) 集成，以文本或语音方式与 Google Assistant 对话。
+- 通过 [conversation](/home-assistant/integrations/conversation/) 集成，以文本或语音方式与 Google Assistant 对话。
 
 <lite-youtube videoid="a-Is8GtLJCs" videotitle="Controlling Google Home With Home Assistant!" posterquality="maxresdefault"></lite-youtube>
 
 ## 前提条件
 
 您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。
-这些凭据与 [Nest](/integrations/nest)、[Google Sheets](/integrations/google_sheets)、[YouTube](/integrations/youtube) 和 [Google Mail](/integrations/google_mail) 所需的凭据相同。
+这些凭据与 [Nest](/home-assistant/integrations/nest)、[Google Sheets](/home-assistant/integrations/google_sheets)、[YouTube](/home-assistant/integrations/youtube) 和 [Google Mail](/home-assistant/integrations/google_mail) 所需的凭据相同。
 
 {% include integrations/google_client_secret.md %}
 
 {% include integrations/config_flow.md %}
 
-接下来，集成设置会指导您输入[应用凭据（Application Credentials）](/integrations/application_credentials/)（OAuth 客户端 ID 和客户端密钥），并授权 Home Assistant 访问您的 Google Assistant API。
+接下来，集成设置会指导您输入[应用凭据（Application Credentials）](/home-assistant/integrations/application_credentials/)（OAuth 客户端 ID 和客户端密钥），并授权 Home Assistant 访问您的 Google Assistant API。
 
 {% details "授权步骤" %}
 
@@ -52,7 +52,7 @@ api_link: https://console.cloud.google.com/apis/library/embeddedassistant.google
 
 3. 现在，您可以看到授权 Home Assistant 访问的详细内容，底部有两个选项。选择**继续**。
 
-4. 页面此时会显示_是否将账户链接到 Home Assistant？_，并注明_您的实例 URL_。如果不正确，请参阅 [My Home Assistant](/integrations/my)。如果一切正常，请选择**链接账户**。
+4. 页面此时会显示_是否将账户链接到 Home Assistant？_，并注明_您的实例 URL_。如果不正确，请参阅 [My Home Assistant](/home-assistant/integrations/my)。如果一切正常，请选择**链接账户**。
 
 5. 您可以关闭窗口，返回 Home Assistant，此时您应该会看到来自 Home Assistant 的_成功！_消息。
 
@@ -114,7 +114,7 @@ api_link: https://console.cloud.google.com/apis/library/embeddedassistant.google
 
 ## 故障排除
 
-如果您的凭据出现错误，可以在[应用凭据（Application Credentials）](/integrations/application_credentials/)用户界面中删除它们。
+如果您的凭据出现错误，可以在[应用凭据（Application Credentials）](/home-assistant/integrations/application_credentials/)用户界面中删除它们。
 
 如果命令不起作用，请尝试删除多余的词语，例如“the”。例如，使用“play rain sounds on bedroom speaker”而不是“play rain sounds on the bedroom speaker”。
 
@@ -172,10 +172,10 @@ data:
 ## 对话代理
 
 您可以添加一个对话代理（conversation agent）设置为“Google Assistant SDK”的助手。
-请参阅[此处](/voice_control/voice_remote_local_assistant/)的设置助手部分。
+请参阅[此处](/home-assistant/voice_control/voice_remote_local_assistant/)的设置助手部分。
 然后，您可以通过点击仪表盘右上角的 Assist 图标与 Google Assistant 对话：
 
-![Screenshot Conversation](/images/integrations/google_assistant_sdk/conversation.png)
+![Screenshot Conversation](/home-assistant/images/integrations/google_assistant_sdk/conversation.png)
 
 或者通过调用 `conversation.process` 动作。
 
@@ -186,4 +186,4 @@ data:
 
 {% include integrations/remove_device_service.md %}
 
-如果您保留了应用凭据，之后想使用不同的 OAuth 客户端 ID 和客户端密钥，请在再次添加集成之前删除这些应用凭据。相关步骤请参阅[删除应用凭据](/integrations/application_credentials/#deleting-application-credentials)。
+如果您保留了应用凭据，之后想使用不同的 OAuth 客户端 ID 和客户端密钥，请在再次添加集成之前删除这些应用凭据。相关步骤请参阅[删除应用凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)。

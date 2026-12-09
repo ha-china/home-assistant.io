@@ -99,7 +99,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 音量必须满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 音量必须满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -113,7 +113,7 @@ for:
 
 - 阈值辅助元素（helper）实体必须以 `%` 为单位。如果您想从用户界面调整限制，请先单独创建一个 {% term helper %}。
 {% include conditions/unavailable_targets.md entities="media players" %}
-- 如果您想在音量越过限制的那一刻做出反应，请使用[媒体播放器音量越过阈值](/triggers/media_player.volume_crossed_threshold/)。
+- 如果您想在音量越过限制的那一刻做出反应，请使用[媒体播放器音量越过阈值](/home-assistant/triggers/media_player.volume_crossed_threshold/)。
 
 {% include conditions/try_it.md %}
 

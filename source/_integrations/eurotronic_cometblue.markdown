@@ -28,11 +28,11 @@ ha_domain: eurotronic_cometblue
 
 在设置此集成之前，请确保满足以下要求：
 
-1. [Bluetooth](/integrations/bluetooth) 集成已启用且正常工作。
+1. [Bluetooth](/home-assistant/integrations/bluetooth) 集成已启用且正常工作。
 2. 已启用蓝牙主动扫描。
 
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，Eurotronic Comet Blue {% term integration %} 将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，Eurotronic Comet Blue {% term integration %} 将自动发现设备。
 
 
 {% include integrations/config_flow.md %}
@@ -171,11 +171,11 @@ automation: |
 如果您看到反复出现的连接问题，请尝试以下操作：
 
 1. 将您的 Home Assistant 主机移近恒温器。
-2. 在更靠近恒温器的位置添加 [ESPHome 蓝牙代理](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
+2. 在更靠近恒温器的位置添加 [ESPHome 蓝牙代理](/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
 
 ### 查看设备诊断
 
-此集成的每次设置包含一个恒温器。其诊断信息包括有关恒温器及其蓝牙连接的信息，以及转换后的数据和最近接收到的原始值。这些信息可以帮助排查转换或连接问题。要下载诊断信息，请按照[下载诊断信息的步骤](/docs/configuration/troubleshooting/#download-diagnostics)操作。
+此集成的每次设置包含一个恒温器。其诊断信息包括有关恒温器及其蓝牙连接的信息，以及转换后的数据和最近接收到的原始值。这些信息可以帮助排查转换或连接问题。要下载诊断信息，请按照[下载诊断信息的步骤](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)操作。
 
 ## 移除集成
 

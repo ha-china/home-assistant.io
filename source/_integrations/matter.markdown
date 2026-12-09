@@ -18,7 +18,7 @@ related:
 
 **Matter** {% term integration %}（集成）允许您控制本地 Wi-Fi 或 {% term Thread %} 网络上的 Matter 设备。
 
-本页面介绍 **Matter** 集成。要了解更多关于 Matter 的信息，请参阅 [Matter](/connectivity/matter/)。
+本页面介绍 **Matter** 集成。要了解更多关于 Matter 的信息，请参阅 [Matter](/home-assistant/connectivity/matter/)。
 
 为了与 Matter 设备通信，Home Assistant 集成会以应用（app，以前称为加载项/add-on）的形式运行自己的“Matter 控制器”。这个 Matter Server 应用将控制器软件作为独立进程运行，并连接您的 Matter 网络（技术上称为 Fabric）和 Home Assistant。Home Assistant Matter 集成通过 WebSocket 连接连接到该服务器。
 
@@ -43,7 +43,7 @@ Home Assistant 支持使用 Matter 1.5 或更高版本的摄像头。摄像头�
 下图概述了添加 Matter 设备所涉及的步骤，具体取决于您的设备是新的还是已在其他平台上使用，以及它使用的是 Wi-Fi 还是 Thread。
 
 <object type="image/svg+xml" data="/images/integrations/matter/matter-add-device-overview.svg" width="800" style="max-width: 100%; height: auto;" aria-label="Workflow for adding a Matter device">
-  <img src="/images/integrations/matter/matter-add-device-overview.png" alt="Workflow for adding a Matter device: prepare Home Assistant, then either share a device that is already in use, or check the logos on the device, prepare your phone, and add the device with the Android or iOS Companion app. Thread devices need a Thread border router.">
+  <img src="/home-assistant/images/integrations/matter/matter-add-device-overview.png" alt="Workflow for adding a Matter device: prepare Home Assistant, then either share a device that is already in use, or check the logos on the device, prepare your phone, and add the device with the Android or iOS Companion app. Thread devices need a Thread border router.">
 </object>
 
 注意：下面的章节提到了第三方 Thread 边界路由器，例如 Nest Hub（第 2 代）或 HomePod Mini。这并不意味着您必须将设备添加到这些生态系统中。Home Assistant 仅使用它们来访问 Thread 无线电网络。Home Assistant Matter 控制器与您的 Matter 设备之间的通信是加密的。Thread 边界路由器只是传递数据，无法读取其内容。
@@ -54,7 +54,7 @@ Home Assistant 支持使用 Matter 1.5 或更高版本的摄像头。摄像头�
 
 #### 准备 Home Assistant
 
-- 确保您已[安装](/installation/)最新版本的 Home Assistant。
+- 确保您已[安装](/home-assistant/installation/)最新版本的 Home Assistant。
 - 在 Home Assistant 中，已安装 Matter 集成。
   - 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
   - 添加 **Matter** 集成。
@@ -75,18 +75,18 @@ Home Assistant 支持使用 Matter 1.5 或更高版本的摄像头。摄像头�
 
 #### 准备 Android 或 iPhone
 
-- 准备好 Android 或 iPhone 并启用蓝牙。有关为什么需要蓝牙的信息，请参阅[调试入网期间使用的蓝牙](/connectivity/matter/#bluetooth-used-during-commissioning)章节：
+- 准备好 Android 或 iPhone 并启用蓝牙。有关为什么需要蓝牙的信息，请参阅[调试入网期间使用的蓝牙](/home-assistant/connectivity/matter/#bluetooth-used-during-commissioning)章节：
   - **Android**：
     - 至少需要 Android 8.1 版本。建议使用 12 或更高版本。
     - 安装从 Play Store 下载的最新版本的 Home Assistant Companion 应用（完整版本）。
     - 将 Home Assistant Companion 应用的**位置**权限设置为**始终允许**。在调试入网期间，Google Matter 界面会占据前台，Companion 应用在后台运行。当位置权限设置为“仅在使用该应用时允许”时，Android 会限制后台应用访问 Wi-Fi SSID，这可能导致调试入网失败。
     - 如果您使用 {% term Thread %}：请确保您的家庭网络中存在 Thread 边界路由器设备（Nest Hub（第 2 代）或 Nest Wi-Fi Pro，或带有 Home Assistant OpenThread Border Router 应用的 Home Assistant）。
-      - 如果您使用 OpenThread（用于 Connect ZBT-1、ZBT-2 或 SkyConnect）作为边界路由器，请确保您已按照 [Thread 文档](/integrations/thread#turning-home-assistant-into-a-thread-border-router)中的步骤操作。
+      - 如果您使用 OpenThread（用于 Connect ZBT-1、ZBT-2 或 SkyConnect）作为边界路由器，请确保您已按照 [Thread 文档](/home-assistant/integrations/thread#turning-home-assistant-into-a-thread-border-router)中的步骤操作。
   - **iPhone**
     - 需要 iOS 16 或更高版本
     - 安装最新版本的 Home Assistant Companion 应用。
     - 如果您使用 {% term Thread %}：请确保您的家庭网络中存在 Thread 边界路由器设备（HomePod Mini 或 V2、Apple TV 4K，或带有 Home Assistant OpenThread Border Router 应用的 Home Assistant）。
-      - 如果您使用 OpenThread（用于 Connect ZBT-1、ZBT-2 或 SkyConnect）作为边界路由器，请确保您已按照 [Thread 文档](/integrations/thread#turning-home-assistant-into-a-thread-border-router)中的步骤操作。
+      - 如果您使用 OpenThread（用于 Connect ZBT-1、ZBT-2 或 SkyConnect）作为边界路由器，请确保您已按照 [Thread 文档](/home-assistant/integrations/thread#turning-home-assistant-into-a-thread-border-router)中的步骤操作。
 - 确保手机靠近边界路由器和您的设备。
 - 如果您要添加基于 Wi-Fi 的 Matter 设备：Matter 设备通常使用 2.4&nbsp;GHz 频率的 Wi-Fi。因此，请确保您的手机与您想要运行设备的网络处于同一个 2.4&nbsp;GHz 网络中。
 
@@ -241,7 +241,7 @@ Home Assistant 作为 Matter 控制器，仅支持对 Matter 设备的**控制**
    - 在 **Share device** 按钮旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Manage fabrics**。
    - 在列表中，应该会列出新平台。
    - 例如，如果您将其共享给了 Google Home，它会列出 **Google LLC**。
-     ![image](/images/integrations/matter/matter_share-device-with-other-platform.png)
+     ![image](/home-assistant/images/integrations/matter/matter_share-device-with-other-platform.png)
 
 ## 从 Matter 控制器中移除设备
 
@@ -252,7 +252,7 @@ Home Assistant 作为 Matter 控制器，仅支持对 Matter 设备的**控制**
 3. 在 **Device info** 部分，**Share device** 旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单。然后选择 **Manage fabrics**。
 4. 从列表中，移除目标控制器。
    - 如果您想移除 Apple Home，还需要移除 Apple Keychain 条目。
-   ![image](/images/integrations/matter/matter-remove-from-network.png)
+   ![image](/home-assistant/images/integrations/matter/matter-remove-from-network.png)
 5. 如果您想从 Home Assistant 本身移除该设备，请选择三个点 {% icon "mdi:dots-vertical" %} 菜单并选择 **Delete**。
 
 ## 关于 Matter 设备信息
@@ -263,7 +263,7 @@ Home Assistant 作为 Matter 控制器，仅支持对 Matter 设备的**控制**
 2. 从设备列表中，选择您想查看的设备。
 
 <p class='img'>
-<img src='/images/integrations/matter/matter_device-info.png' alt='Matter device information'>
+<img src='/home-assistant/images/integrations/matter/matter_device-info.png' alt='Matter device information'>
 </p>
 
 本节对其中一些类别提供了更多信息：
@@ -284,7 +284,7 @@ Home Assistant 作为 Matter 控制器，仅支持对 Matter 设备的**控制**
 ## Devices with several outlets
 
 Some Matter devices, such as power strips and dual plugs, have several outlets.
-Home Assistant shows each outlet as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) when one set of labels reported by the device gives every outlet a different name, such as Top and Bottom.
+Home Assistant shows each outlet as a separate [child device](/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices) when one set of labels reported by the device gives every outlet a different name, such as Top and Bottom.
 When the device cannot supply distinct names for all outlets from a single set of labels, Home Assistant groups the outlets on the main device.
 This feature applies to plug-in outlets on devices connected directly to Home Assistant through Matter.
 
@@ -367,10 +367,10 @@ Home Assistant 如何连接到您的 Matter 设备取决于它们使用的网络
 
 Matter 协议支持 OTA（Over-the-Air，空中下载）软件更新。但 OTA 软件更新是 Matter 设备的可选功能，因此并非所有 Matter 设备都实现了该功能。Home Assistant 会为每个支持 Matter 更新的 Matter 设备创建一个更新实体。
 
-CSA 运营着一个分布式合规账本（Distributed Compliance Ledger，DCL），为固件更新提供元数据。默认情况下，Matter 更新实体每 12 小时检查一次 DCL 以获取更新。如果您想强制进行更新检查，请使用 `homeassistant.update_entity` [动作](/integrations/homeassistant/)，并以更新实体作为目标。例如，Eve、Heiman、IKEA、insta 和 Nanoleaf 正在使用 DCL 提供更新。预计未来会有越来越多的固件更新通过 DCL 提供。
+CSA 运营着一个分布式合规账本（Distributed Compliance Ledger，DCL），为固件更新提供元数据。默认情况下，Matter 更新实体每 12 小时检查一次 DCL 以获取更新。如果您想强制进行更新检查，请使用 `homeassistant.update_entity` [动作](/home-assistant/integrations/homeassistant/)，并以更新实体作为目标。例如，Eve、Heiman、IKEA、insta 和 Nanoleaf 正在使用 DCL 提供更新。预计未来会有越来越多的固件更新通过 DCL 提供。
 
 <p class='img'>
-<img src='/images/integrations/matter/matter_ota_message.png' alt='Matter device OTA update message'>
+<img src='/home-assistant/images/integrations/matter/matter_ota_message.png' alt='Matter device OTA update message'>
 Matter 设备 OTA 更新的通知
 </p>
 
@@ -382,7 +382,7 @@ Home Assistant 的 Matter 更新目前不适用于位于带有（任何）Apple 
 
 ## 基于按钮按下进行自动化
 
-您有一个接受按钮按下作为输入的设备（例如 Tuo Smart Button、Inovelli 的 VTM31SN 调光器，或 Innovation Matters 的 Matter Pushbutton Module），现在希望基于该按钮按下触发自动化。要了解如何创建由按钮按下触发的自动化，请参阅此[教程](/integrations/event/#automating-on-a-button-press)。
+您有一个接受按钮按下作为输入的设备（例如 Tuo Smart Button、Inovelli 的 VTM31SN 调光器，或 Innovation Matters 的 Matter Pushbutton Module），现在希望基于该按钮按下触发自动化。要了解如何创建由按钮按下触发的自动化，请参阅此[教程](/home-assistant/integrations/event/#automating-on-a-button-press)。
 
 ## 使用 ESP32 开发板体验 Matter
 您还没有任何兼容 Matter 的硬件，但想尝试一下，或者想创建自己的 DIY Matter 设备？我们[为您准备了一个页面](https://nabucasa.github.io/matter-example-apps/)，您可以在其中轻松地将 Matter 固件刷写到受支持的 ESP32 开发板上。我们推荐使用运行 Lighting 应用的 M5 Stamp C3 设备。
@@ -418,7 +418,7 @@ Android 用户注意：您需要按照页面底部的说明将测试设备添加
 2. 选择您想要获取诊断信息的设备。
 3. 选择三个点{% icon "mdi:dots-vertical" %}菜单，然后选择 **Download diagnostics**。
 
-诊断文件包含设备属性、集群数据和网络信息，其中敏感数据已被隐去。有关更一般的信息，请参阅[下载诊断信息](/docs/configuration/troubleshooting/#download-diagnostics)。
+诊断文件包含设备属性、集群数据和网络信息，其中敏感数据已被隐去。有关更一般的信息，请参阅[下载诊断信息](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)。
 
 ### 一般建议
 
@@ -504,7 +504,7 @@ Android 用户注意：您需要按照页面底部的说明将测试设备添加
 
 设置一个{% term "Thread border router" %}，并将凭据从 Home Assistant 同步到您的 Android 设备：
 
-1. 按照[将 Home Assistant 变成 Thread 边界路由器](/integrations/thread#turning-home-assistant-into-a-thread-border-router)中的步骤操作。
+1. 按照[将 Home Assistant 变成 Thread 边界路由器](/home-assistant/integrations/thread#turning-home-assistant-into-a-thread-border-router)中的步骤操作。
 2. 确保按照步骤 3 中所述同步 Thread 凭据。
 
 ### 错误 "Target node did not process the update file"
@@ -520,9 +520,9 @@ Android 用户注意：您需要按照页面底部的说明将测试设备添加
 #### 解决方法
 
 - 如果您只有 Apple 的{% term "Thread border router" %}，则无法从 Home Assistant 更新设备。
-  - 如果您希望能够在这些设备上使用 OTA 更新，您可以添加另一个边界路由器，例如通过[将 Home Assistant 变成 Thread 边界路由器](/integrations/thread#turning-home-assistant-into-a-thread-border-router)。
+  - 如果您希望能够在这些设备上使用 OTA 更新，您可以添加另一个边界路由器，例如通过[将 Home Assistant 变成 Thread 边界路由器](/home-assistant/integrations/thread#turning-home-assistant-into-a-thread-border-router)。
 
-- 如果您混合使用 Apple 和其他{% term "Thread border routers" %}（例如 Home Assistant 的 [OpenThread 边界路由器](/connectivity/thread/#openthread-border-routers)），请按照以下步骤操作：
+- 如果您混合使用 Apple 和其他{% term "Thread border routers" %}（例如 Home Assistant 的 [OpenThread 边界路由器](/home-assistant/connectivity/thread/#openthread-border-routers)），请按照以下步骤操作：
   1. 关闭所有 Apple 的{% term "Thread border routers" %}的电源。
   2. 等待至少 30 分钟。
   3. 再次尝试从 Home Assistant 更新设备。

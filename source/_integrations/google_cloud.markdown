@@ -47,7 +47,7 @@ Cloud text-to-speech API 按月计费，费用基于发送到该服务以合成�
 
 ### 文本转语音配置
 
-以下设置可以在集成选项以及 [**Speak**](/actions/tts.speak/) 动作的 **Options** 字段中进行配置。
+以下设置可以在集成选项以及 [**Speak**](/home-assistant/actions/tts.speak/) 动作的 **Options** 字段中进行配置。
 
 {% configuration %}
 encoding:
@@ -115,7 +115,7 @@ voice:
 
 ### 在自动化中使用 Google Cloud 文本转语音
 
-要在自动化或脚本中播放消息，请使用 [**Speak**](/actions/tts.speak/) 动作，并选择您的 Google Cloud 文本转语音实体作为目标。
+要在自动化或脚本中播放消息，请使用 [**Speak**](/home-assistant/actions/tts.speak/) 动作，并选择您的 Google Cloud 文本转语音实体作为目标。
 
 要从自动化或脚本中播报消息：
 
@@ -128,7 +128,7 @@ voice:
 7. 选择要在其上播放消息的 **Media player entity**，设置 **Message**，并根据需要设置其他选项。
 8. 选择 **Save**。
 
-如果您仍在 `configuration.yaml` 中使用旧版 Google Cloud 文本转语音平台，请使用 [**Say a TTS message**](/actions/tts.say/) 动作。在 YAML 中，旧版 Google Cloud 动作为 `tts.google_cloud_say`。
+如果您仍在 `configuration.yaml` 中使用旧版 Google Cloud 文本转语音平台，请使用 [**Say a TTS message**](/home-assistant/actions/tts.say/) 动作。在 YAML 中，旧版 Google Cloud 动作为 `tts.google_cloud_say`。
 
 ## Google Cloud 语音转文本
 

@@ -49,7 +49,7 @@ Password:
 
 ### 遥控器
 
-该集成为投影仪创建一个[遥控器（remote）](/integrations/remote/)实体。它可以打开和关闭投影仪，您还可以通过[**发送遥控命令**](/actions/remote.send_command/)动作发送以下命令。
+该集成为投影仪创建一个[遥控器（remote）](/home-assistant/integrations/remote/)实体。它可以打开和关闭投影仪，您还可以通过[**发送遥控命令**](/home-assistant/actions/remote.send_command/)动作发送以下命令。
 
 导航：
 
@@ -111,7 +111,7 @@ action: |
 - **Color Depth**
   - **描述**：输入信号的颜色深度。
   - **可用型号**：全部
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **Color Space**
   - **描述**：输入信号的颜色空间。
   - **可用型号**：DLA-X500R、X700R、X900R 及更新型号

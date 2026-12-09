@@ -74,7 +74,7 @@ output: "false"
 
 - 你可以将版本对象与纯字符串进行比较，顺序不限。例如，`version("2099.9.9") < "2099.9.10"` 的结果是 `true`。
 - 版本解析非常宽松，从不失败，即使对于 `unknown` 这样的文本也是如此。不常见的格式可能会以你意想不到的方式解析，因此请用真实值测试你的比较。
-- 如果任意一侧不是有效版本，比较运算符 `<`、`>`、`<=` 和 `>=` 会引发错误。当传感器状态为 `unavailable` 或 `unknown` 时就会发生这种情况。为避免此问题，请先检查状态，例如使用 [`has_value`](/template-functions/has_value/)。`==` 比较永远不会引发错误。
+- 如果任意一侧不是有效版本，比较运算符 `<`、`>`、`<=` 和 `>=` 会引发错误。当传感器状态为 `unavailable` 或 `unknown` 时就会发生这种情况。为避免此问题，请先检查状态，例如使用 [`has_value`](/home-assistant/template-functions/has_value/)。`==` 比较永远不会引发错误。
 - 当你输出版本对象时，它会显示版本文本。
 
 {% include template_functions/try_it.md %}

@@ -38,4 +38,4 @@ Home Assistant 中的 Geocaching 集成会从您的 [Geocaching.com](https://www
 - 收藏点
 - 藏匿日期
 
-![Authorized Geocaching developer](/images/integrations/geocaching/geocaching_authorized_developer.png) 由 Geocaching HQ 提供支持
+![Authorized Geocaching developer](/home-assistant/images/integrations/geocaching/geocaching_authorized_developer.png) 由 Geocaching HQ 提供支持

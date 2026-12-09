@@ -85,7 +85,7 @@ EVENT_FEEDREADER = "feedreader"
 hass.bus.listen(EVENT_FEEDREADER, event_listener)
 ```
 
-要开始开发自定义集成，请参阅[开发者](/developers)文档。
+要开始开发自定义集成，请参阅[开发者](/home-assistant/developers)文档。
 
 ### 其他示例
 

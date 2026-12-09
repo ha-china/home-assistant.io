@@ -7,7 +7,7 @@ description: "当一个或多个下拉菜单的所选选项发生更改时触发
 
 当下拉菜单（dropdown）{% term entity %} 的所选选项发生更改时，**下拉选择已更改**触发器就会触发。当有人切换模式、场景、预设或任何其他您设置为下拉菜单的选项时，可以使用它来做出响应。此触发器既适用于集成提供的 **Select** 实体，也适用于您自己创建的 **下拉辅助元素**（"input_select"）。
 
-此触发器在所选选项从一个有效选项更改为另一个有效选项时触发。若要仅在下拉菜单被设置为特定选项时运行，请将其与 [下拉选项被选中](/conditions/select.is_option_selected/) 条件结合使用。
+此触发器在所选选项从一个有效选项更改为另一个有效选项时触发。若要仅在下拉菜单被设置为特定选项时运行，请将其与 [下拉选项被选中](/home-assistant/conditions/select.is_option_selected/) 条件结合使用。
 
 {% include triggers/ui_header.md %}
 
@@ -38,8 +38,8 @@ trigger: |
 ## 良好实践
 
 - 至少拥有一个要监控的下拉菜单实体，可以是集成提供的 select 实体，也可以是下拉辅助元素（`input_select`）。
-- 此触发器不会根据所选的选项进行过滤。若要仅在特定选项上运行，请添加 [下拉选项被选中](/conditions/select.is_option_selected/) 条件，或使用带有 `to` 选项的 [状态更改触发器](/docs/automation/trigger/#state-trigger)。
-- 此触发器仅在两个有效选项之间切换时触发。当下拉菜单变为 `unknown` 或 `unavailable` 时，或从 `unknown` 或 `unavailable` 变为有效选项时，它不会触发。若要对这些情况做出响应，请使用 [状态更改触发器](/docs/automation/trigger/#state-trigger)。
+- 此触发器不会根据所选的选项进行过滤。若要仅在特定选项上运行，请添加 [下拉选项被选中](/home-assistant/conditions/select.is_option_selected/) 条件，或使用带有 `to` 选项的 [状态更改触发器](/home-assistant/docs/automation/trigger/#state-trigger)。
+- 此触发器仅在两个有效选项之间切换时触发。当下拉菜单变为 `unknown` 或 `unavailable` 时，或从 `unknown` 或 `unavailable` 变为有效选项时，它不会触发。若要对这些情况做出响应，请使用 [状态更改触发器](/home-assistant/docs/automation/trigger/#state-trigger)。
 
 {% include triggers/try_it.md %}
 

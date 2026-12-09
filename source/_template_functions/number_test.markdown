@@ -17,7 +17,7 @@ related_functions:
 
 `number` 测试用于检查一个值是否为数字，即整数或浮点数。对于这两种类型它返回 `true`，对于其他任何值（包括数字字符串）都返回 `false`。
 
-此测试检查的是值的 Python 类型，而不是字符串能否被解析为数字。如果你需要检查像 `21.5` 这样的字符串能否转换为数字，请改用 [`is_number`](/template-functions/is_number/)。当你已经拥有一个来自计算或属性的值，并希望在继续之前确认它是数字时，`number` 测试就很有用。
+此测试检查的是值的 Python 类型，而不是字符串能否被解析为数字。如果你需要检查像 `21.5` 这样的字符串能否转换为数字，请改用 [`is_number`](/home-assistant/template-functions/is_number/)。当你已经拥有一个来自计算或属性的值，并希望在继续之前确认它是数字时，`number` 测试就很有用。
 
 {% include template_functions/usage.md %}
 
@@ -53,7 +53,7 @@ value:
 ## 背景知识
 
 - 此测试检查的是 Python 类型。像 `"21.5"` 这样的数字字符串无法通过。
-- 要测试一个值能否被解析为数字，请改用 [`is_number`](/template-functions/is_number/)。
+- 要测试一个值能否被解析为数字，请改用 [`is_number`](/home-assistant/template-functions/is_number/)。
 
 {% include template_functions/try_it.md %}
 

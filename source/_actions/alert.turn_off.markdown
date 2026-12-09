@@ -8,7 +8,7 @@ related_actions:
   - alert.toggle
 ---
 
-使用此动作来确认一个[警报](/integrations/alert/)。即使它所警告的问题仍然存在，该警报也会停止发送重复的通知。例如，你已经知道车库门是开着的，不需要更多的提醒。
+使用此动作来确认一个[警报](/home-assistant/integrations/alert/)。即使它所警告的问题仍然存在，该警报也会停止发送重复的通知。例如，你已经知道车库门是开着的，不需要更多的提醒。
 
 已确认的警报的状态为 `off`。在仪表盘上选择警报实体的开关也能达到同样的效果。
 
@@ -52,7 +52,7 @@ action: |
 - 确认只在警报处于活动状态时有效。下次警报再次启动时，它会重新发送通知。
 - 当问题解决后，如果警报有完成消息，你仍然会收到它。
 - 如果警报设置为 `can_acknowledge: false`，则无法被确认，此动作会因错误而失败。
-- 要重新开始发送通知，请使用[打开](/actions/alert.turn_on/)。
+- 要重新开始发送通知，请使用[打开](/home-assistant/actions/alert.turn_on/)。
 
 {% include actions/try_it.md %}
 

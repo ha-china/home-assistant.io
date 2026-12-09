@@ -91,7 +91,7 @@ Code:
 - **Bypass**（旁路）：主机是否报告该防区已被旁路。此传感器仅报告旁路状态；它无法旁路或取消旁路该防区。
 
 {% tip %}
-**Tamper**（防拆）和 **Bypass**（旁路）传感器默认处于禁用状态。请参阅[启用和禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)来启用它们。
+**Tamper**（防拆）和 **Bypass**（旁路）传感器默认处于禁用状态。请参阅[启用和禁用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)来启用它们。
 {% endtip %}
 
 #### 系统状态传感器
@@ -102,7 +102,7 @@ Code:
 #### 单项故障传感器
 
 {% tip %}
-单项故障传感器默认处于禁用状态。请参阅[启用和禁用实体](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)来启用它们。
+单项故障传感器默认处于禁用状态。请参阅[启用和禁用实体](/home-assistant/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)来启用它们。
 {% endtip %}
 
 {% details "Individual trouble sensors" %}

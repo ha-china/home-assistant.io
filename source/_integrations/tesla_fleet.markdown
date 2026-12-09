@@ -36,9 +36,9 @@ ha_domain: tesla_fleet
    - OAuth Grant Type：选择 **Authorization Code and Machine-to-Machine**
    - Allowed Origin URL(s)：输入您域名的 URL，例如 `https://yourdomain.com/`
    - Allowed Redirect URI：输入以下之一：
-     - 如果已启用 [`My Home Assistant`](/integrations/my/) 集成（默认启用），则输入字面字符串 `https://my.home-assistant.io/redirect/oauth`。
+     - 如果已启用 [`My Home Assistant`](/home-assistant/integrations/my/) 集成（默认启用），则输入字面字符串 `https://my.home-assistant.io/redirect/oauth`。
        - Home Assistant 默认使用[此服务](https://my.home-assistant.io/)将请求重定向到您的实例。
-     - 如果未启用 [`My Home Assistant`](/integrations/my/) 集成，则输入 `<HOME_ASSISTANT_URL>/auth/external/callback`。
+     - 如果未启用 [`My Home Assistant`](/home-assistant/integrations/my/) 集成，则输入 `<HOME_ASSISTANT_URL>/auth/external/callback`。
    - Allowed Returned URL(s)：将此字段留空（非必填）
 
 4. 选择所需的 API 权限范围：
@@ -60,7 +60,7 @@ ha_domain: tesla_fleet
 
 1. 添加应用凭据
    - 输入您在 Tesla 开发者应用中的 Client ID 和 Client Secret。
-   - 如果您已经配置了恰好一个 Tesla Fleet [应用凭据（application credential）](/integrations/application_credentials/)，此步骤将被跳过。
+   - 如果您已经配置了恰好一个 Tesla Fleet [应用凭据（application credential）](/home-assistant/integrations/application_credentials/)，此步骤将被跳过。
 
 2. 与 Tesla 进行身份验证：
    - 您将被重定向到 Tesla 的登录页面。
@@ -106,7 +106,7 @@ ha_domain: tesla_fleet
 
 当车辆处于唤醒状态时，该 {% term integration %} 集成会每 10 分钟 {% term polling "polling 轮询" %} 一次每辆车。这一设计旨在让大多数用户保持在 Tesla 每月 $10 的免费额度内，您可以在 [Tesla Developer Dashboard](https://developer.tesla.com/en_US/dashboard) 中监控使用情况。能源产品 API 可免费使用。
 
-如果您需要不同的轮询间隔，可以[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
+如果您需要不同的轮询间隔，可以[定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。
 
 ## 命令签名
 
@@ -276,7 +276,7 @@ ha_domain: tesla_fleet
 
 您可以使用导航动作，在您上车之前让您的汽车为行程做好准备。
 
-对于有中途停靠点的行程，请使用 [Navigate to waypoints](/actions/tesla_fleet.navigate_to_waypoints/)，并按行程顺序提供 Google Place ID，最终目的地放在最后。
+对于有中途停靠点的行程，请使用 [Navigate to waypoints](/home-assistant/actions/tesla_fleet.navigate_to_waypoints/)，并按行程顺序提供 Google Place ID，最终目的地放在最后。
 
 {% include docs/paste_yaml_tip.md %}
 

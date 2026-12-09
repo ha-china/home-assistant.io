@@ -77,7 +77,7 @@ Public key:
 ## 动作
 
 Threema 集成为您配置的每个接收方创建一个 notify 实体。
-使用 [`notify.send_message` 动作](/actions/notify.send_message/) 向接收方发送消息。
+使用 [`notify.send_message` 动作](/home-assistant/actions/notify.send_message/) 向接收方发送消息。
 
 在自动化或脚本中添加该动作时，请选择接收方的 Threema notify 实体作为目标。在下面的 YAML 示例中，将 `notify.YOUR_RECIPIENT` 替换为您接收方的实体 ID。
 

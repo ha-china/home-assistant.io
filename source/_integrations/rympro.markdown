@@ -10,4 +10,4 @@ ha_domain: rympro
 
 ## 支持的平台：
 
-- [传感器（Sensor）](/integrations/sensor/)
+- [传感器（Sensor）](/home-assistant/integrations/sensor/)

@@ -27,7 +27,7 @@ ha_domain: geo_location
    - 当数据源中出现新事件时，集成会为其创建一个实体，并显示在地图上。当事件不再出现在数据源中时，集成会移除该实体。
    - 如果没有匹配的事件，地图上不会显示任何事件。
 4. 可选：要在您自己的仪表盘上显示事件，请添加一个地图卡片：
-   1. 在您的仪表盘中[添加地图卡片](/dashboards/map/#adding-the-map-card-to-a-dashboard)。
+   1. 在您的仪表盘中[添加地图卡片](/home-assistant/dashboards/map/#adding-the-map-card-to-a-dashboard)。
    2. 在卡片设置中，在**地理位置来源**下，选择该集成的来源。
       - 每个集成的来源可以在[提供地理位置实体的集成](#integrations-that-provide-geolocation-entities)中找到。
       - 该列表仅显示当前存在的事件的来源。如果列表中没有该来源，请自行输入。详情请参阅[故障排除](#troubleshooting)。
@@ -39,22 +39,22 @@ ha_domain: geo_location
 
 1. 添加一个提供地理位置实体的集成，如[在仪表盘上显示地理位置事件](#showing-geolocation-events-on-a-dashboard)中所述。
 2. 在{% my zones title="**设置** > **区域、标签与地理位置区域**" %}中创建您想监测的地理位置区域（zone）。为避免该区域影响人员和设备的显示位置，请开启**被动模式**。
-3. 创建一个使用[地理位置触发器](/triggers/geo_location/)的自动化。输入集成的来源，选择该区域，并在**事件**下保持**进入**。
-4. 可选：要仅对某些事件做出反应，请添加一个[模板条件（condition）](/conditions/template/)来检查事件的属性。
+3. 创建一个使用[地理位置触发器](/home-assistant/triggers/geo_location/)的自动化。输入集成的来源，选择该区域，并在**事件**下保持**进入**。
+4. 可选：要仅对某些事件做出反应，请添加一个[模板条件（condition）](/home-assistant/conditions/template/)来检查事件的属性。
 5. 添加一个发送通知的动作（action），然后保存自动化。
-   - 有关完整的自动化示例，请参阅[森林火灾示例](/triggers/geo_location/#automation-get-a-notification-about-a-bush-fire-near-your-home)。
+   - 有关完整的自动化示例，请参阅[森林火灾示例](/home-assistant/triggers/geo_location/#automation-get-a-notification-about-a-bush-fire-near-your-home)。
 
 ## 提供地理位置实体的集成
 
 以下集成会创建地理位置实体。每项显示集成名称，后跟其来源：
 
-- [全球灾害预警与协调系统（GDACS）](/integrations/gdacs/)：`gdacs`
-- [GeoJSON](/integrations/geo_json_events/)：`geo_json_events`
-- [GeoNet NZ Quakes](/integrations/geonetnz_quakes/)：`geonetnz_quakes`
-- [IGN Sismología](/integrations/ign_sismologia/)：`ign_sismologia`
-- [NSW Rural Fire Service Incidents](/integrations/nsw_rural_fire_service_feed/)：`nsw_rural_fire_service_feed`
-- [Queensland Bushfire Alert](/integrations/qld_bushfire/)：`qld_bushfire`
-- [美国地质调查局地震灾害（USGS）](/integrations/usgs_earthquakes_feed/)：`usgs_earthquakes_feed`
+- [全球灾害预警与协调系统（GDACS）](/home-assistant/integrations/gdacs/)：`gdacs`
+- [GeoJSON](/home-assistant/integrations/geo_json_events/)：`geo_json_events`
+- [GeoNet NZ Quakes](/home-assistant/integrations/geonetnz_quakes/)：`geonetnz_quakes`
+- [IGN Sismología](/home-assistant/integrations/ign_sismologia/)：`ign_sismologia`
+- [NSW Rural Fire Service Incidents](/home-assistant/integrations/nsw_rural_fire_service_feed/)：`nsw_rural_fire_service_feed`
+- [Queensland Bushfire Alert](/home-assistant/integrations/qld_bushfire/)：`qld_bushfire`
+- [美国地质调查局地震灾害（USGS）](/home-assistant/integrations/usgs_earthquakes_feed/)：`usgs_earthquakes_feed`
 
 ## 地理位置状态
 
@@ -73,7 +73,7 @@ ha_domain: geo_location
 - **纬度**（`latitude`）：事件的纬度，四舍五入到小数点后五位。
 - **经度**（`longitude`）：事件的经度，四舍五入到小数点后五位。
 
-许多集成会添加自己的属性，例如事件（incident）的类型或状态。要仅对某些事件做出反应，请在[模板条件](/conditions/template/)中检查这些属性。
+许多集成会添加自己的属性，例如事件（incident）的类型或状态。要仅对某些事件做出反应，请在[模板条件](/home-assistant/conditions/template/)中检查这些属性。
 
 {% include integrations/triggers.md %}
 

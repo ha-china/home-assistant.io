@@ -34,7 +34,7 @@ ha_domain: advantage_air
 
 - 空气滤网传感器显示是否需要更换。
 - 将为“time to on”和“time to off”功能创建两个传感器实体。使用 `advantage_air.set_time_to` 动作更改这些设置。
-- 每个受温度控制的区域都将有一个传感器来显示温度（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)），以及风阀的开度。
+- 每个受温度控制的区域都将有一个传感器来显示温度（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)），以及风阀的开度。
 - 每个带有无线温度传感器或运动传感器的区域都将有一个报告其无线 RSSI 的传感器。
 
 ### 二进制传感器

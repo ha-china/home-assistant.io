@@ -8,7 +8,7 @@ ha_domain: homeworks
 
 仅支持 Homeworks 系统的一部分——灯具和键盘面板。
 
-Lutron 多年来创建了许多系统，每个系统都有自己独特的接口协议。Homeworks 系统有三种——QS、Series 4 & 8 和原始版本。此平台仅适用于 Series 4 & 8。还有另一个集成 [lutron](/integrations/lutron/) 用于处理 Lutron RadioRA 2 系统。
+Lutron 多年来创建了许多系统，每个系统都有自己独特的接口协议。Homeworks 系统有三种——QS、Series 4 & 8 和原始版本。此平台仅适用于 Series 4 & 8。还有另一个集成 [lutron](/home-assistant/integrations/lutron/) 用于处理 Lutron RadioRA 2 系统。
 
 Homeworks 键盘面板的按钮是瞬时开关。按钮被按下然后释放，这意味着没有“状态”。按钮会生成 `homeworks_button_press` 和 `homeworks_button_release` 事件。这些事件包含被按下按钮的“id”、“name”和“button”。“id”由“name”派生而来，“button”是按钮在键盘面板上的编号（从 1 开始）。还可以添加二进制传感器实体来指示键盘面板的 LED 是否点亮，以及按钮实体，用于触发绑定到键盘面板按钮的动作。
 

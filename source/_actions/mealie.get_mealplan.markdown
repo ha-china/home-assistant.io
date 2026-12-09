@@ -107,7 +107,7 @@ template:
 
 ## 其他须知
 
-- 要在响应中查找食谱的 ID 或 slug，请使用 [`mealie.get_recipes`](/actions/mealie.get_recipes/) 动作。
+- 要在响应中查找食谱的 ID 或 slug，请使用 [`mealie.get_recipes`](/home-assistant/actions/mealie.get_recipes/) 动作。
 
 {% include actions/stuck.md %}
 

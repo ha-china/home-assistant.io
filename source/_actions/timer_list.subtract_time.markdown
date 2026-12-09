@@ -9,7 +9,7 @@ description: "从处于活动或暂停状态的计时器中减去时间。"
 
 {% include actions/ui_header.md %}
 
-前提条件：必须有一个集成提供支持此动作的[计时器列表实体](/integrations/timer_list/)。
+前提条件：必须有一个集成提供支持此动作的[计时器列表实体](/home-assistant/integrations/timer_list/)。
 
 1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
 2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
@@ -35,7 +35,7 @@ Duration:
 
 使用 `timer_list.subtract_time` 作为 `action` 的值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器](/actions/timer_list.get_timers/)返回的 ID。
+将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器](/home-assistant/actions/timer_list.get_timers/)返回的 ID。
 
 {% example %}
 action: |
@@ -55,7 +55,7 @@ timer_id:
   required: true
   type: string
 duration:
-  description: 要减去的时间量。关于可接受的格式，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 要减去的时间量。关于可接受的格式，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: true
   type: [string, integer, map]
 {% endoptions_yaml %}
@@ -64,7 +64,7 @@ duration:
 
 ## 了解更多
 
-- 减去全部剩余时间或更多将完成计时器并触发[计时器完成](/triggers/timer_list.timer_finished/)。否则，调整操作会触发[计时器时间改变](/triggers/timer_list.timer_time_changed/)。减去零不会产生任何变化。
+- 减去全部剩余时间或更多将完成计时器并触发[计时器完成](/home-assistant/triggers/timer_list.timer_finished/)。否则，调整操作会触发[计时器时间改变](/home-assistant/triggers/timer_list.timer_time_changed/)。减去零不会产生任何变化。
 - 可用的动作取决于提供计时器列表的集成。
 - 计时器 ID 必须存在于每个目标列表中。未知的 ID 会导致错误。已完成或已取消的计时器不会发生变化。
 

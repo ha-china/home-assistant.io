@@ -21,7 +21,7 @@ og_image: /images/blog/2021-04-09-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://community.home-assistant.io/t/actionable-notifications-for-android/256773" target="_blank">
         <img
-            src='/images/blog/2021-04-09-community-highlights/notify.jpeg'
+            src='/home-assistant/images/blog/2021-04-09-community-highlights/notify.jpeg'
             alt="Actionable notification demo"
             style='border: 0;box-shadow: none;width:70%;margin-bottom:10px;'
         />
@@ -45,7 +45,7 @@ og_image: /images/blog/2021-04-09-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/SNoof85/lovelace-tempometer-gauge-card" target="_blank">
         <img
-            src='/images/blog/2021-04-09-community-highlights/gauge.png'
+            src='/home-assistant/images/blog/2021-04-09-community-highlights/gauge.png'
             alt="Tempometer Gauge card"
             style='border: 0;box-shadow: none;width:70%;margin-bottom:10px;'
         />
@@ -63,7 +63,7 @@ og_image: /images/blog/2021-04-09-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/agneevX/my-ha-setup" target="_blank">
         <img
-            src='/images/blog/2021-04-09-community-highlights/dashboard.png'
+            src='/home-assistant/images/blog/2021-04-09-community-highlights/dashboard.png'
             alt="Lovelace dashboard"
             style='border: 0;box-shadow: none;width:90%;margin-bottom:10px;'
         />
@@ -76,7 +76,7 @@ og_image: /images/blog/2021-04-09-community-highlights/social.png
 
 你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊艳、富有启发、与众不同或搞笑的作品？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

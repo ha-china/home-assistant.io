@@ -53,7 +53,7 @@ name:
 ## 了解更多
 
 - 如果有多个项目具有相同的名称，则只会移除第一个匹配的项目。
-- 要将项目从清单中移除但保留其记录，请改用 [Complete shopping list item](/actions/shopping_list.complete_item/)。
+- 要将项目从清单中移除但保留其记录，请改用 [Complete shopping list item](/home-assistant/actions/shopping_list.complete_item/)。
 
 {% include actions/try_it.md %}
 

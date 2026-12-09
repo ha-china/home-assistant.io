@@ -7,7 +7,7 @@ related_actions:
   - system_bridge.send_message
 ---
 
-**System Bridge：关闭消息** 动作会关闭运行 Linux 的计算机上打开的通知。请配合 [发送消息](/actions/system_bridge.send_message/) 返回的 `id` 使用。
+**System Bridge：关闭消息** 动作会关闭运行 Linux 的计算机上打开的通知。请配合 [发送消息](/home-assistant/actions/system_bridge.send_message/) 返回的 `id` 使用。
 
 {% include actions/ui_header.md %}
 

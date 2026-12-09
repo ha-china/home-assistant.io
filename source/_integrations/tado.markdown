@@ -44,7 +44,7 @@ Tado 温控器是联网温控器。[my.tado.com](https://my.tado.com/) 上有一
 
 ## 不支持的设备类型
 
-新的 Tado X 设备不受此集成支持。Tado X 使用不同的 API，而 Tado 不允许第三方访问该 API，因此无法添加云端支持。要在 Home Assistant 中使用 Tado X 设备，请通过 [Matter 集成](/integrations/matter)连接它们，这需要一个 Thread 边界路由器。
+新的 Tado X 设备不受此集成支持。Tado X 使用不同的 API，而 Tado 不允许第三方访问该 API，因此无法添加云端支持。要在 Home Assistant 中使用 Tado X 设备，请通过 [Matter 集成](/home-assistant/integrations/matter)连接它们，这需要一个 Thread 边界路由器。
 
 ## 更改在家模式
 

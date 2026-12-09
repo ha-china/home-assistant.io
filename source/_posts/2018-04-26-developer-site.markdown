@@ -15,4 +15,4 @@ og_image: /images/blog/2018-04-developer-website/screenshot.png
 
 快去看看吧，并告诉我们你的想法：[developers.home-assistant.io](https://developers.home-assistant.io)。
 
-<a href='https://developers.home-assistant.io'><img src='/images/blog/2018-04-developer-website/screenshot.png' alt='开发者网站截图' style='border: 0;box-shadow: none;'></a>
+<a href='https://developers.home-assistant.io'><img src='/home-assistant/images/blog/2018-04-developer-website/screenshot.png' alt='开发者网站截图' style='border: 0;box-shadow: none;'></a>

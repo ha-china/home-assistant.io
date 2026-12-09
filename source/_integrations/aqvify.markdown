@@ -28,7 +28,7 @@ related:
 - **仪表值**：此指标通常表示从地表到井中水面的距离。
 - **水位**：此指标通常表示从井底或水箱底部到水面的距离。
 - **储存水量**：水井或水箱中的可用水量。
-- **温度**：某些传感器探头除压力传感器外还包含温度传感器。此实体在 UI 中[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **温度**：某些传感器探头除压力传感器外还包含温度传感器。此实体在 UI 中[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ## 自动化示例
 

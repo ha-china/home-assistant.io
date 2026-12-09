@@ -18,9 +18,9 @@ ha_domain: tomorrowio
 
 每个位置都有一个天气 {% term entity %}，提供以下预报：
 
-- **每日**：未来 14 天，来自类型为 `daily` 的 [`weather.get_forecasts`](/actions/weather.get_forecasts/) 动作。
-- **每小时**：未来 24 小时，来自类型为 `hourly` 的 [`weather.get_forecasts`](/actions/weather.get_forecasts/) 动作。
-- **临近预报（Nowcast）**：最多 30 个间隔，每个间隔为 1 到 60 分钟（取决于位置的设置），来自 [`tomorrowio.get_minute_forecast`](/actions/tomorrowio.get_minute_forecast/) 动作。
+- **每日**：未来 14 天，来自类型为 `daily` 的 [`weather.get_forecasts`](/home-assistant/actions/weather.get_forecasts/) 动作。
+- **每小时**：未来 24 小时，来自类型为 `hourly` 的 [`weather.get_forecasts`](/home-assistant/actions/weather.get_forecasts/) 动作。
+- **临近预报（Nowcast）**：最多 30 个间隔，每个间隔为 1 到 60 分钟（取决于位置的设置），来自 [`tomorrowio.get_minute_forecast`](/home-assistant/actions/tomorrowio.get_minute_forecast/) 动作。
 
 在 Home Assistant 2023.9 之前设置的位置还可以拥有单独的每小时和临近预报天气实体。它们提供与主实体相同的预报。
 
@@ -42,7 +42,7 @@ API key:
 1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **Tomorrow.io** 集成。
 2. 选择 **添加位置**。
 3. 输入名称并在地图上选择位置。
-4. 可选择调整 **NowCast 预报间隔分钟数**（1、5、15、30 或 60），它设置 [`tomorrowio.get_minute_forecast`](/actions/tomorrowio.get_minute_forecast/) 动作返回的预报的间隔长度。
+4. 可选择调整 **NowCast 预报间隔分钟数**（1、5、15、30 或 60），它设置 [`tomorrowio.get_minute_forecast`](/home-assistant/actions/tomorrowio.get_minute_forecast/) 动作返回的预报的间隔长度。
 
 ### 更改位置
 

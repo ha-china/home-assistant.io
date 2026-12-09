@@ -21,14 +21,14 @@ related:
 视图是仪表盘中的一个标签页。例如，下面的截图显示了用户创建的仪表盘 **Main controls** 的其中一个视图。
 
 <p class='img'>
-    <img src='/images/dashboards/dashboard_view-tab.png' alt='Screenshot of one of the view tabs of a user-created dashboard'>
+    <img src='/home-assistant/images/dashboards/dashboard_view-tab.png' alt='Screenshot of one of the view tabs of a user-created dashboard'>
     用户创建的仪表盘的其中一个视图标签页
 </p>
 
 视图控制布局。
 
 <p class='img'>
-    <img src='/images/dashboards/layout-types.png' alt='The four view types: Sections, Panel, Sidebar, and Masonry'>
+    <img src='/home-assistant/images/dashboards/layout-types.png' alt='The four view types: Sections, Panel, Sidebar, and Masonry'>
     四种视图类型：Sections（默认）、Panel、Sidebar 和 Masonry。
 </p>
 
@@ -42,13 +42,13 @@ related:
 ## 向仪表盘添加视图
 
 {% note %}
-您无法向内置仪表盘 **Activity**、**Climate**、**Energy**、**History**、**Lights**、**Maintenance**、**Overview**、**Security** 和 **To-do lists** 添加视图。要创建自己的视图，请[创建一个新仪表盘](/dashboards/dashboards/#creating-a-new-dashboard)，[添加您想要的卡片](/dashboards/cards/#adding-cards-to-your-dashboard)，然后添加视图。
+您无法向内置仪表盘 **Activity**、**Climate**、**Energy**、**History**、**Lights**、**Maintenance**、**Overview**、**Security** 和 **To-do lists** 添加视图。要创建自己的视图，请[创建一个新仪表盘](/home-assistant/dashboards/dashboards/#creating-a-new-dashboard)，[添加您想要的卡片](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)，然后添加视图。
 {% endnote %}
 
 1. 要向仪表盘添加视图，请在右上角选择铅笔图标。
 2. 在顶部菜单栏中选择 `+` 按钮。
 
-    ![Views toolbar](/images/dashboards/views.png)
+    ![Views toolbar](/home-assistant/images/dashboards/views.png)
 
 3. 定义视图设置：
    - 如果需要视图标题，请输入 **Title**。
@@ -56,12 +56,12 @@ related:
      - 如果定义了图标，则只显示图标。文本标题将作为工具提示显示。要同时显示图标和文本标题，请启用 **Show icon and title** 开关。
      - 我们使用 [Material icons](https://pictogrammers.com/library/mdi/)。
    - 如果想链接到另一个视图，请定义 [URL](#url-of-a-view)。
-   - 如果想使用之前定义的主题，请选择[主题](/integrations/frontend/#themes)。
+   - 如果想使用之前定义的主题，请选择[主题](/home-assistant/integrations/frontend/#themes)。
    - 选择[视图类型](#view-type)。
    - 如果此视图仅用作[子视图（subview）](#subview)，请启用 **Subview** 开关。
    - 如果您使用的是 **Sections 视图**，请选择要使用的列数，如果想让系统填补卡片之间的空隙，请启用 **Dense section placement.**。
 
-   ![The create new view configuration dialog](/images/dashboards/dashboard_view_configuration_03.png)
+   ![The create new view configuration dialog](/home-assistant/images/dashboards/dashboard_view_configuration_03.png)
 
 4. 要使用背景图片，请在 **Background** 标签页上选择一张图片并自定义背景设置。[阅读有关这些选项的更多信息。](#background)
 
@@ -97,9 +97,9 @@ related:
    - 您当前的视图将保持不变。
    - 会打开一个新标签页，您的所有卡片都会被导入到新视图中。
 5. 在 **Imported cards** 区块中，逐个选取卡片，并将它们拖动到各个区块中。
-   - 要编辑和自定义视图，请按照 [sections 视图](/dashboards/sections/)文档中的步骤操作。
+   - 要编辑和自定义视图，请按照 [sections 视图](/home-assistant/dashboards/sections/)文档中的步骤操作。
 
-    ![Move cards from imported cards section onto your dashboard](/images/dashboards/imported-cards.png)
+    ![Move cards from imported cards section onto your dashboard](/home-assistant/images/dashboards/imported-cards.png)
 6. 要保存更改，请选择 **Done**。
     - 结果：将显示您的新仪表盘。
     - 如果有尚未整合的卡片，您以后仍可以添加它们。它们仍可在编辑模式的 **Imported cards** 区块中找到。
@@ -181,7 +181,7 @@ user:
 
 ## 在 YAML 中更改视图类型
 
-您可以通过使用不同的视图类型在 YAML 中更改视图的布局。默认值为 [`section`](/dashboards/section)。
+您可以通过使用不同的视图类型在 YAML 中更改视图的布局。默认值为 [`section`](/home-assistant/dashboards/section)。
 
 ### 示例
 
@@ -197,7 +197,7 @@ user:
 
 ## 主题
 
-为视图及其卡片设置单独的[主题](/integrations/frontend/#themes)。
+为视图及其卡片设置单独的[主题](/home-assistant/integrations/frontend/#themes)。
 
 ### 示例
 
@@ -208,7 +208,7 @@ user:
 
 ## 背景
 
-可以自定义视图的背景设置以显示背景。要为仪表盘的所有视图使用相同的背景，请改为[为仪表盘设置背景](/dashboards/dashboards/#setting-a-background-for-a-dashboard)。或者，也可以使用主题变量来自定义所有视图的背景。
+可以自定义视图的背景设置以显示背景。要为仪表盘的所有视图使用相同的背景，请改为[为仪表盘设置背景](/home-assistant/dashboards/dashboards/#setting-a-background-for-a-dashboard)。或者，也可以使用主题变量来自定义所有视图的背景。
 
 如果设置了多个背景，Home Assistant 只会使用其中一个，按以下优先级从高到低排列：
 
@@ -280,7 +280,7 @@ background:
 
 ### 背景主题变量
 
-您可以使用[主题](/integrations/frontend/#themes)通过 CSS 变量 `lovelace-background` 来设置所有视图的背景样式。要将图片用作壁纸，请使用下面的示例。有关所有选项，请参阅 [CSS `background` 属性](https://developer.mozilla.org/en-US/docs/Web/CSS/background)。
+您可以使用[主题](/home-assistant/integrations/frontend/#themes)通过 CSS 变量 `lovelace-background` 来设置所有视图的背景样式。要将图片用作壁纸，请使用下面的示例。有关所有选项，请参阅 [CSS `background` 属性](https://developer.mozilla.org/en-US/docs/Web/CSS/background)。
 
 #### 示例
 
@@ -294,12 +294,12 @@ frontend:
 
 ## 子视图
 
-“视图”可以被标记为“子视图（Subview）”。子视图不会显示在侧边栏顶部的导航栏中。例如，子视图可用于显示详细信息；您可以从一个只包含基本信息、外观简洁的页面链接到此子视图（通过使用[支持 `navigate` 动作的卡片](/dashboards/actions)）。可以想象一个包含几个温控器的视图，以及一个包含供暖/制冷设备状态信息的子视图。
+“视图”可以被标记为“子视图（Subview）”。子视图不会显示在侧边栏顶部的导航栏中。例如，子视图可用于显示详细信息；您可以从一个只包含基本信息、外观简洁的页面链接到此子视图（通过使用[支持 `navigate` 动作的卡片](/home-assistant/dashboards/actions)）。可以想象一个包含几个温控器的视图，以及一个包含供暖/制冷设备状态信息的子视图。
 
 在子视图上时，导航栏只显示子视图的名称和一个返回按钮（不显示图标）。
 默认情况下，点击返回按钮将导航到上一个视图，但可以设置自定义返回路径（`back_path`）。
 
-您可以通过使用[支持 `navigate` 动作的卡片](/dashboards/actions)，从仪表盘的其他部分访问子视图。
+您可以通过使用[支持 `navigate` 动作的卡片](/home-assistant/dashboards/actions)，从仪表盘的其他部分访问子视图。
 
 ### 示例
 

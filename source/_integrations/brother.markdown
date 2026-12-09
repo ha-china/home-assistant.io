@@ -28,7 +28,7 @@ ha_domain: brother
 3. 前往 **Network** > **Protocol** 并开启 **SNMP**。
 4. 对于某些打印机，您还需要在 SNMP 设置中选择 **SNMPv3 read-write access and v1/v2c read-only access**。
 
-![Brother Printer Web 界面上的 SNMP 设置](/images/integrations/brother/brother-printer-webui.png)
+![Brother Printer Web 界面上的 SNMP 设置](/home-assistant/images/integrations/brother/brother-printer-webui.png)
 
 {% include integrations/config_flow.md %}
 
@@ -53,7 +53,7 @@ SNMP Community:
   - **描述**：打印机舱门已打开
 - **Input tray empty**
   - **描述**：进纸盒为空
-  - **备注**：此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+  - **备注**：此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 - **Input tray missing**
   - **描述**：进纸盒缺失
   - **备注**：此实体默认禁用

@@ -62,7 +62,7 @@ wait_template:
   required: true
   type: template
 timeout:
-  description: 最长等待时间。使用与[等待一段时间（delay）](/building-blocks/delay/)相同的格式，包括模板。
+  description: 最长等待时间。使用与[等待一段时间（delay）](/home-assistant/building-blocks/delay/)相同的格式，包括模板。
   required: false
   type: [string, integer, float, map, template]
 continue_on_timeout:
@@ -81,8 +81,8 @@ continue_on_timeout:
 
 ## 了解更多
 
-- 如果等待开始时模板已经为真，后续步骤会立即运行。要等待等待开始之后发生的变化，请使用[**等待触发器**](/building-blocks/wait_for_trigger/)。有关此区别的更多信息，请参阅[条件检查当前状态](/docs/automation/how-automations-react-to-changes/#conditions-check-the-current-state)。
-- 每当模板引用的实体状态发生变化时，都会重新检查模板。如果模板使用了 [`now()`](/template-functions/now/)，则每分钟开始时也会检查一次。
+- 如果等待开始时模板已经为真，后续步骤会立即运行。要等待等待开始之后发生的变化，请使用[**等待触发器**](/home-assistant/building-blocks/wait_for_trigger/)。有关此区别的更多信息，请参阅[条件检查当前状态](/home-assistant/docs/automation/how-automations-react-to-changes/#conditions-check-the-current-state)。
+- 每当模板引用的实体状态发生变化时，都会重新检查模板。如果模板使用了 [`now()`](/home-assistant/template-functions/now/)，则每分钟开始时也会检查一次。
 - **超时后继续**默认开启。要检查模板是否变为真，请使用 `wait.completed`。
 - 重启 Home Assistant 会停止正在等待的自动化和脚本。重启后它们不会继续运行。
 
@@ -113,4 +113,4 @@ script: |
 
 {% enddetails %}
 
-有关将**等待模板**和**等待触发器**结合使用并为两者设置一个超时的示例，请参阅[脚本：总共等待 10 秒](/building-blocks/wait_for_trigger/#script-wait-a-total-of-10-seconds)。
+有关将**等待模板**和**等待触发器**结合使用并为两者设置一个超时的示例，请参阅[脚本：总共等待 10 秒](/home-assistant/building-blocks/wait_for_trigger/#script-wait-a-total-of-10-seconds)。

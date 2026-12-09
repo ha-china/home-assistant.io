@@ -112,7 +112,7 @@ automation: |
 
 ### 自动化：从仪表盘启动已保存的行程
 
-在您的仪表盘上添加一个按钮，向汽车发送已保存的多点行程。该按钮是一个需要单独创建的 [input button](/integrations/input_button/) {% term helper %}（辅助元素）。
+在您的仪表盘上添加一个按钮，向汽车发送已保存的多点行程。该按钮是一个需要单独创建的 [input button](/home-assistant/integrations/input_button/) {% term helper %}（辅助元素）。
 
 - **触发器**：Input button：按下
 - **动作**：导航至途经点，包含已保存的停靠点

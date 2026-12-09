@@ -65,7 +65,7 @@ output: "Temperature: 22.5 degrees"
 ## 注意事项
 
 - 使用的是 printf 风格的说明符，而不是 Python f-string 或 `{0}` 位置占位符。
-- 类型必须匹配：`%d` 与非整数一起使用会引发错误。请先使用 [`int`](/template-functions/int/) 或 [`float`](/template-functions/float/) 进行转换。
+- 类型必须匹配：`%d` 与非整数一起使用会引发错误。请先使用 [`int`](/home-assistant/template-functions/int/) 或 [`float`](/home-assistant/template-functions/float/) 进行转换。
 - 输出中的字面百分号需要在格式化字符串中使用 `%%`。
 
 {% include template_functions/try_it.md %}

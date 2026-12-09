@@ -69,7 +69,7 @@ media_player.living_room:
 
 ## 其他须知
 
-- 将[从队列中移除](/actions/sonos.remove_from_queue/)动作与此动作结合使用，可以清除特定曲目。下面的示例会获取队列，按相反顺序遍历它，并移除标题或专辑中包含“holiday”一词的任何曲目：
+- 将[从队列中移除](/home-assistant/actions/sonos.remove_from_queue/)动作与此动作结合使用，可以清除特定曲目。下面的示例会获取队列，按相反顺序遍历它，并移除标题或专辑中包含“holiday”一词的任何曲目：
 
 ```yaml
 - action: sonos.get_queue

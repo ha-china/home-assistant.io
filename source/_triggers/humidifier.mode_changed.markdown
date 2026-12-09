@@ -79,7 +79,7 @@ behavior:
   default: each
 for:
   description: |
-    加湿器必须在新模式下保持多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在加湿器在新模式下保持 10 秒后才触发，这有助于忽略某些设备在启动期间循环经历的短暂过渡模式。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    加湿器必须在新模式下保持多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在加湿器在新模式下保持 10 秒后才触发，这有助于忽略某些设备在启动期间循环经历的短暂过渡模式。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

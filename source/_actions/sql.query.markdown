@@ -11,7 +11,7 @@ description: "执行只读 SQL 查询并返回结果。"
 当您希望自动化或脚本按需获取数据时，这非常有用，例如查询最近的历史记录或汇总数值，而无需为每个查询添加单独的传感器。仅允许使用 `SELECT` 语句。
 
 {% important %}
-只有在通过添加至少一个 SQL 传感器设置好 [SQL 集成](/integrations/sql/) 后，**SQL: Query** 动作才可用。
+只有在通过添加至少一个 SQL 传感器设置好 [SQL 集成](/home-assistant/integrations/sql/) 后，**SQL: Query** 动作才可用。
 {% endimportant %}
 
 此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。相反，您需要输入要运行的查询，以及可选的要查询的数据库。

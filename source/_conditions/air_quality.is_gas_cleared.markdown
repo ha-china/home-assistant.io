@@ -59,7 +59,7 @@ behavior:
 ## 了解更多
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 要检查当前是否检测到燃气，请使用[检测到燃气](/conditions/air_quality.is_gas_detected/)。
+- 要检查当前是否检测到燃气，请使用[检测到燃气](/home-assistant/conditions/air_quality.is_gas_detected/)。
 
 {% include conditions/try_it.md %}
 

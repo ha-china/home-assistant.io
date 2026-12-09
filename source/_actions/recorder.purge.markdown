@@ -73,7 +73,7 @@ apply_filter:
 ## 值得了解
 
 - 清理不会立即减少磁盘占用，但会显著减缓后续增长。要回收磁盘空间，请使用 **Repack** 选项，但请注意这是一项繁重的操作。
-- 要删除特定实体、域或模式的数据，而不是基于时间的清理，请使用 [Purge Recorder entities](/actions/recorder.purge_entities/) 动作。
+- 要删除特定实体、域或模式的数据，而不是基于时间的清理，请使用 [Purge Recorder entities](/home-assistant/actions/recorder.purge_entities/) 动作。
 
 {% include actions/stuck.md %}
 

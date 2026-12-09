@@ -37,7 +37,7 @@ Home Assistant 自带一个默认启用的内置身份验证提供程序。大�
 ### 配置身份验证提供程序的步骤
 
 1. 打开你的 {% term "`configuration.yaml`" %} 文件。
-   - 有关如何访问和编辑配置文件的信息，请参阅[编辑 configuration.yaml](/docs/configuration/#editing-configurationyaml)。
+   - 有关如何访问和编辑配置文件的信息，请参阅[编辑 configuration.yaml](/home-assistant/docs/configuration/#editing-configurationyaml)。
 2. 在 `homeassistant:` 下添加一个 `auth_providers` 块，并列出你想使用的每个身份验证提供程序。
    - 任何未列出的提供程序都将被禁用。
    - 请参阅[可用身份验证提供程序列表](#list-of-available-authentication-providers)。
@@ -90,11 +90,11 @@ homeassistant:
 当你从这些网络之一登录时，系统会询问你要使用哪个用户帐户，而无需输入密码。
 
 {% note %}
-如果你使用此身份验证提供程序，[多因素身份验证模块](/docs/authentication/multi-factor-auth/)将不会参与登录过程。
+如果你使用此身份验证提供程序，[多因素身份验证模块](/home-assistant/docs/authentication/multi-factor-auth/)将不会参与登录过程。
 {% endnote %}
 
 {% important %}
-你不能信任任何在 [trusted_proxies](/integrations/http/#reverse-proxies) 中使用的网络。`trusted_networks` 身份验证将失败并显示消息：Your computer is not allowed
+你不能信任任何在 [trusted_proxies](/home-assistant/integrations/http/#reverse-proxies) 中使用的网络。`trusted_networks` 身份验证将失败并显示消息：Your computer is not allowed
 {% endimportant %}
 
 以下是在 {% term "`configuration.yaml`" %} 中设置受信任网络的示例：

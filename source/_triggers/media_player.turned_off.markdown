@@ -79,7 +79,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 媒体播放器必须保持关闭多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 媒体播放器必须保持关闭多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -91,9 +91,9 @@ for:
 
 ## 背景知识
 
-- 此触发器对电源状态做出反应。如果设备保持开启但播放结束，请改用[媒体播放器停止播放](/triggers/media_player.stopped_playing/)。
+- 此触发器对电源状态做出反应。如果设备保持开启但播放结束，请改用[媒体播放器停止播放](/home-assistant/triggers/media_player.stopped_playing/)。
 - 处于 `unavailable` 或 `unknown` 状态的媒体播放器在重新报告受支持的电源状态之前，不会被视为已关闭。
-- 如果你希望在设备开机时做出反应，请使用[媒体播放器已开启](/triggers/media_player.turned_on/)。
+- 如果你希望在设备开机时做出反应，请使用[媒体播放器已开启](/home-assistant/triggers/media_player.turned_on/)。
 
 {% include triggers/try_it.md %}
 

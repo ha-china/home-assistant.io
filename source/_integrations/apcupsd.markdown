@@ -52,7 +52,7 @@ APC UPS Daemon 集成提供以下实体。
 
 {% note %}
 
-某些传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它们主要用于诊断或故障排除。你可以在 **{% my entities title="**Settings** > **Devices & services** > **Entities**" %}** > 要启用的传感器实体 > {% icon "mdi:cog" %} > **启用** 中手动启用它们。
+某些传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它们主要用于诊断或故障排除。你可以在 **{% my entities title="**Settings** > **Devices & services** > **Entities**" %}** > 要启用的传感器实体 > {% icon "mdi:cog" %} > **启用** 中手动启用它们。
 
 {% endnote %}
 

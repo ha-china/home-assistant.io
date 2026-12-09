@@ -64,7 +64,7 @@ AdGuard Home 是一款用于拦截广告和跟踪的全网络软件。它在 DNS
 
 **保护**开关充当总控。关闭后，无论各个开关的状态如何，它都会绕过 AdGuard Home 的所有保护。
 
-如果只想暂时关闭保护，请使用[暂停保护](/actions/adguard.pause_protection/)动作。当设置的时长结束后，AdGuard Home 会自行重新开启保护。
+如果只想暂时关闭保护，请使用[暂停保护](/home-assistant/actions/adguard.pause_protection/)动作。当设置的时长结束后，AdGuard Home 会自行重新开启保护。
 
 {% important %}
 关闭**查询日志**会停止所有传感器更新。AdGuard Home 需要查询日志记录才能提供统计数据。

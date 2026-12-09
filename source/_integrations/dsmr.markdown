@@ -15,7 +15,7 @@ ha_domain: dsmr
 - 有关 RFXCOM 硬件，请参阅 [RFXtrx 用户指南第 19 章](https://rfxcom.com/download/RFXtrx_User_Guide.pdf)，了解支持的 P1 智能电表连接方式。
 
 <p class='img'>
-<img src='/images/screenshots/dsmr.png' />
+<img src='/home-assistant/images/screenshots/dsmr.png' />
 </p>
 
 ### 配置

@@ -28,7 +28,7 @@ Home Assistant 0.102 来了！这一版发布过程颇为波折，因为我们�
 
 ## 私有语音助手
 
-我们与斯坦福大学合作，将他们开放且注重隐私保护的虚拟助手 Almond 深度集成到 Home Assistant 中。更多信息请参阅[单独的博客文章](/blog/2019/11/20/privacy-focused-voice-assistant/)。
+我们与斯坦福大学合作，将他们开放且注重隐私保护的虚拟助手 Almond 深度集成到 Home Assistant 中。更多信息请参阅[单独的博客文章](/home-assistant/blog/2019/11/20/privacy-focused-voice-assistant/)。
 
 ## 账户关联
 
@@ -49,7 +49,7 @@ Home Assistant Link（前身为 Home Assistant Cloud）推出了全新的账户�
 作为一项实验性功能，我们添加了一种创建自动化的新方式。借助 Almond，我们可以将自然语言转换为 Home Assistant 自动化。
 
 <p class='img'>
-<img src='/images/blog/2019-11-0.102/thingtalk-automation.png' alt='Screenshot of the create automation dialog.'></a>
+<img src='/home-assistant/images/blog/2019-11-0.102/thingtalk-automation.png' alt='Screenshot of the create automation dialog.'></a>
 创建自动化对话框的截图。
 </p>
 
@@ -60,11 +60,11 @@ Home Assistant Link（前身为 Home Assistant Cloud）推出了全新的账户�
 ## 场景编辑器
 
 <p class='img'>
-<img src='/images/docs/scenes/editor.png' alt='Screenshot of the scene editor.'></a>
+<img src='/home-assistant/images/docs/scenes/editor.png' alt='Screenshot of the scene editor.'></a>
 场景编辑器的截图。
 </p>
 
-我们还推出了[场景编辑器](/docs/scene/editor/)。借助场景编辑器，你可以轻松地将设备的状态保存到场景中。你只需选择要包含在场景中的设备（如果处于高级模式，还可以选择实体），并将状态设置为你希望场景激活时的样子。
+我们还推出了[场景编辑器](/home-assistant/docs/scene/editor/)。借助场景编辑器，你可以轻松地将设备的状态保存到场景中。你只需选择要包含在场景中的设备（如果处于高级模式，还可以选择实体），并将状态设置为你希望场景激活时的样子。
 
 要使用场景编辑器，你的场景配置应位于配置目录中的 `scenes.yaml` 文件内，并包含在 `configuration.yaml` 中。每个场景都必须有唯一的 id，编辑器才能正常工作。
 

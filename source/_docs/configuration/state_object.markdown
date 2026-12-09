@@ -15,7 +15,7 @@ Home Assistant 中的每个 {% term entity %}（实体）都有一个状态。�
 你可以在仪表盘上看到状态，并可以用它们来启动自动化或检查条件。要查看所有实体的状态和属性，请前往 {% my tools_states title="**Settings** > **Tools** > **States**" %}。
 
 <p class='img'>
-  <img src='/images/integrations/light/state_light.png' alt='Screenshot of the States tab showing a light with the state on and its attributes, such as brightness and color'>
+  <img src='/home-assistant/images/integrations/light/state_light.png' alt='Screenshot of the States tab showing a light with the state on and its attributes, such as brightness and color'>
   <b>States</b> 标签页中的一盏灯。它的状态为 <code>on</code>，其属性包括亮度和颜色。
 </p>
 
@@ -36,24 +36,24 @@ Home Assistant 中的每个 {% term entity %}（实体）都有一个状态。�
 
 根据实体的域，可能会存在以下这些常见属性：
 
-- `friendly_name`: Full name of the entity. By default, if the entity belongs to a device, the name starts with the device name. Example: `Thermostat Temperature`. To get the entity name, device name, or area name separately in a template, use [`entity_name`](/template-functions/entity_name/), [`device_name`](/template-functions/device_name/), or [`area_name`](/template-functions/area_name/). For an entity without a [unique ID](/faq/unique_id/), `entity_name` returns the `friendly_name`.
+- `friendly_name`: Full name of the entity. By default, if the entity belongs to a device, the name starts with the device name. Example: `Thermostat Temperature`. To get the entity name, device name, or area name separately in a template, use [`entity_name`](/home-assistant/template-functions/entity_name/), [`device_name`](/home-assistant/template-functions/device_name/), or [`area_name`](/home-assistant/template-functions/area_name/). For an entity without a [unique ID](/home-assistant/faq/unique_id/), `entity_name` returns the `friendly_name`.
 - `icon`: Icon to use for the entity in the frontend. Example: `mdi:home`.
 - `entity_picture`: URL to a picture that is shown instead of the domain icon. Example: `http://example.com/picture.jpg`.
-- `assumed_state`: `true` if the current state is an assumption. Only present when this is the case. For more information, refer to [classifying the Internet of Things](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers).
+- `assumed_state`: `true` if the current state is an assumption. Only present when this is the case. For more information, refer to [classifying the Internet of Things](/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers).
 - `unit_of_measurement`: The unit the state is expressed in. Used for grouping graphs or understanding the entity. Example: `°C`.
 - `attribution`: The provider of the data. Example: `Data provided by openSenseMap`.
 - `device_class`: The type of device that an entity represents. Used to show device-specific information in the UI.
 - `supported_features`: A number that stands for the features the entity supports. For covers, for example, these features include opening, closing, stopping, and setting a position. For media players, they include play, pause, stop, and volume control.
 - `restored`: `true` if the integration of the entity has not set it up, for example, because the integration failed to load or was unloaded. The state is then `unavailable`, and the other attributes are taken from the entity registry. Only present when this is the case.
 
-在模板中，你可以通过名称读取属性，例如 `states.light.kitchen.attributes.assumed_state`。当属性名包含空格时，请使用 [`state_attr`](/template-functions/state_attr/) 函数：`state_attr('sensor.livingroom', 'Battery numeric')`。
+在模板中，你可以通过名称读取属性，例如 `states.light.kitchen.attributes.assumed_state`。当属性名包含空格时，请使用 [`state_attr`](/home-assistant/template-functions/state_attr/) 函数：`state_attr('sensor.livingroom', 'Battery numeric')`。
 
 ## 在自动化中使用状态
 
-- 要在实体的状态或属性发生变化时启动自动化，请使用[**状态变化**](/triggers/state/)触发器。
-- 要在自动化继续之前检查当前状态，请使用[状态条件](/conditions/state/)。
+- 要在实体的状态或属性发生变化时启动自动化，请使用[**状态变化**](/home-assistant/triggers/state/)触发器。
+- 要在自动化继续之前检查当前状态，请使用[状态条件](/home-assistant/conditions/state/)。
 
-在幕后，状态或其属性的每次变化都会触发一个 [`state_changed` 事件](/docs/configuration/events/#state_changed)。
+在幕后，状态或其属性的每次变化都会触发一个 [`state_changed` 事件](/home-assistant/docs/configuration/events/#state_changed)。
 
 ## 状态对象
 
@@ -72,9 +72,9 @@ Home Assistant 中的每个 {% term entity %}（实体）都有一个状态。�
 - `state.attributes`: A dictionary with the [attributes](#attributes) of the entity.
 - `state.context`: The [context](#context) of the state. In templates, you read its fields directly, for example, `states.light.kitchen.context.id`.
 
-有些实体会强制更新，例如开启了强制更新的 MQTT 传感器，或某些 KNX 传感器。对于这些实体，每次报告都算作一次变化。即使状态和属性与之前相同，`last_changed` 和 `last_updated` 也会更新，并且会触发一个 [`state_changed` 事件](/docs/configuration/events/#state_changed)。
+有些实体会强制更新，例如开启了强制更新的 MQTT 传感器，或某些 KNX 传感器。对于这些实体，每次报告都算作一次变化。即使状态和属性与之前相同，`last_changed` 和 `last_updated` 也会更新，并且会触发一个 [`state_changed` 事件](/home-assistant/docs/configuration/events/#state_changed)。
 
-`last_reported` 仅在集成重新写入状态时才会更新。有些集成（例如 MQTT）只有在发生变化时才写入状态，除非开启了强制更新。对于它们的实体，当设备再次发送相同的值时，`last_reported` 不会变化。更多信息请参阅 MQTT 集成页面上的[最后报告的状态属性](/integrations/mqtt/#the-last-reported-state-attribute)。
+`last_reported` 仅在集成重新写入状态时才会更新。有些集成（例如 MQTT）只有在发生变化时才写入状态，除非开启了强制更新。对于它们的实体，当设备再次发送相同的值时，`last_reported` 不会变化。更多信息请参阅 MQTT 集成页面上的[最后报告的状态属性](/home-assistant/integrations/mqtt/#the-last-reported-state-attribute)。
 
 ## 上下文
 

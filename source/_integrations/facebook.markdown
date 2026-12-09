@@ -34,7 +34,7 @@ name:
 
 ### 用法
 
-通过 Facebook 通知动作，您可以借助自己的 Facebook 主页将通知发送到您的 Facebook Messenger。为此，您需要创建一个 [Facebook 主页和应用](https://developers.facebook.com/docs/messenger-platform/getting-started/quick-start)。您可以按照[此处所述](/integrations/notify/)调用通知动作来控制它。它将以您的主页名义向 **target** 指定的用户在 Messenger 上发送消息。更多信息请参阅[快速入门](https://developers.facebook.com/docs/messenger-platform/getting-started/quick-start)指南。
+通过 Facebook 通知动作，您可以借助自己的 Facebook 主页将通知发送到您的 Facebook Messenger。为此，您需要创建一个 [Facebook 主页和应用](https://developers.facebook.com/docs/messenger-platform/getting-started/quick-start)。您可以按照[此处所述](/home-assistant/integrations/notify/)调用通知动作来控制它。它将以您的主页名义向 **target** 指定的用户在 Messenger 上发送消息。更多信息请参阅[快速入门](https://developers.facebook.com/docs/messenger-platform/getting-started/quick-start)指南。
 **target** 中使用的电话号码应已在 Facebook Messenger 上注册。收件人的电话号码应采用 +1(212)555-2368 格式。如果您的应用尚未获得 Facebook 批准，则收件人必须是您的 Facebook 应用的管理员、开发者或测试者。关于电话号码的[更多信息](https://developers.facebook.com/docs/messenger-platform/reference/send-api#phone_number)。
 
 ```yaml

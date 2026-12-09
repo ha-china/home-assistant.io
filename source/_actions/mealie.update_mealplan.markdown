@@ -110,7 +110,7 @@ note_text:
 ## 其他须知
 
 - 请提供要计划的食谱（`recipe_id`）或膳食备注（`note_title`，可选带 `note_text`）。
-- 您可以使用 [`mealie.get_mealplan`](/actions/mealie.get_mealplan/) 动作获取现有的膳食计划。
+- 您可以使用 [`mealie.get_mealplan`](/home-assistant/actions/mealie.get_mealplan/) 动作获取现有的膳食计划。
 
 {% include actions/try_it.md %}
 

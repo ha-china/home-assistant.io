@@ -21,7 +21,7 @@ related_functions:
 每当您需要实体主状态之外的信息时，就会用到这个函数。常见的例子包括读取灯光的亮度、{% term device %}（设备）的电池电量、实体的友好名称，或者 select 实体上可用的选项列表。如果实体或属性不存在，它会返回 `None` 而不是引发错误。
 
 {% tip %}
-对于仪表盘，[Tile 卡片](/dashboards/tile/)无需模板即可将属性显示为徽章。当您需要在自动化、通知消息或其他模板中使用该值时，请使用 `state_attr()`。
+对于仪表盘，[Tile 卡片](/home-assistant/dashboards/tile/)无需模板即可将属性显示为徽章。当您需要在自动化、通知消息或其他模板中使用该值时，请使用 `state_attr()`。
 {% endtip %}
 
 {% include template_functions/usage.md %}
@@ -70,7 +70,7 @@ attribute:
 
 ## 背景知识
 
-- 当实体或属性不存在时返回 `None`。可以与 [`| default(value)`](/template-functions/default/) 链接使用以提供回退值。
+- 当实体或属性不存在时返回 `None`。可以与 [`| default(value)`](/home-assistant/template-functions/default/) 链接使用以提供回退值。
 - 属性值保持其原始类型，因此像 `brightness` 这样的数值属性会以数字形式返回，无需转换。
 
 {% include template_functions/try_it.md %}

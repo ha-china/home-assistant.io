@@ -85,7 +85,7 @@ trigger: |
 - 使用**任何变化**可在每次变化时触发，无论方向或新值落在何处。
 - 触发器仅在传感器从已知的有效状态发生转变时触发。如果传感器从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
 - 各国对室内氡的指导标准有所不同。通常引用的参考水平在 100 Bq/m³ 到 300 Bq/m³ 之间，而 4 pCi/L（约 150 Bq/m³）是广泛使用的行动水平。氡浓度每小时、每季都在波动，因此在决定采取治理措施之前，请查看长期平均值，并查阅适用于您所在地区的指导标准。
-- 若要仅在氡首次越过特定水平时做出反应，请改用 [氡浓度越过阈值](/triggers/air_quality.radon_crossed_threshold/)。
+- 若要仅在氡首次越过特定水平时做出反应，请改用 [氡浓度越过阈值](/home-assistant/triggers/air_quality.radon_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 

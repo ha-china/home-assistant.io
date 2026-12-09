@@ -7,7 +7,7 @@ related_triggers:
   - lock.locked
 ---
 
-**锁已打开**触发器可帮助您在锁不再处于锁定状态并释放锁舌时做出响应，此时无需转动把手即可推开门。这是支持[打开锁](/actions/lock.open/)动作的锁在执行该动作后达到的状态。当您希望 Home Assistant 在有人被放行进入时做出响应（例如打开灯光、暂停警报流程或记录进入事件）时，可以使用此触发器。
+**锁已打开**触发器可帮助您在锁不再处于锁定状态并释放锁舌时做出响应，此时无需转动把手即可推开门。这是支持[打开锁](/home-assistant/actions/lock.open/)动作的锁在执行该动作后达到的状态。当您希望 Home Assistant 在有人被放行进入时做出响应（例如打开灯光、暂停警报流程或记录进入事件）时，可以使用此触发器。
 
 {% include triggers/ui_header.md %}
 
@@ -59,7 +59,7 @@ behavior:
 for:
   description: >
     锁必须保持打开状态多长时间后触发器才触发。接受时长值，
-    例如 `00:00:30` 表示 30 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    例如 `00:00:30` 表示 30 秒。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -72,8 +72,8 @@ for:
 ## 了解更多
 
 - 触发器仅在锁从已知状态变为打开状态时触发。如果锁从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
-- 只有支持[打开锁](/actions/lock.open/)动作的锁才能达到打开状态。对于其他锁，此触发器永远不会触发。
-- 要在同一个锁重新被锁定时做出响应，请使用[锁已锁定](/triggers/lock.locked/)。
+- 只有支持[打开锁](/home-assistant/actions/lock.open/)动作的锁才能达到打开状态。对于其他锁，此触发器永远不会触发。
+- 要在同一个锁重新被锁定时做出响应，请使用[锁已锁定](/home-assistant/triggers/lock.locked/)。
 
 {% include triggers/try_it.md %}
 

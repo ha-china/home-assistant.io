@@ -58,7 +58,7 @@ behavior:
   default: each
 for:
   description: >
-    锁必须保持卡住多长时间后触发器才触发。接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    锁必须保持卡住多长时间后触发器才触发。接受时长值，例如 `00:01:00` 表示一分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -72,7 +72,7 @@ for:
 
 - 触发器仅在锁从已知状态变为卡住状态时触发。如果锁从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
 - 卡住的锁通常需要立即处理，因此除非您想忽略短暂的报告，否则请将**至少持续**设置得较短。
-- 要确认锁稍后达到其正常状态，请使用[锁已上锁](/triggers/lock.locked/)。
+- 要确认锁稍后达到其正常状态，请使用[锁已上锁](/home-assistant/triggers/lock.locked/)。
 
 {% include triggers/try_it.md %}
 

@@ -34,7 +34,7 @@ ha_domain: suez_water
 
 {% details "Prerequisites" %}
 
-- 必须在您的 Home Assistant 实例中启用能源（Energy）仪表盘。如果您尚未设置，请参阅[能源仪表盘文档](/docs/energy/)。
+- 必须在您的 Home Assistant 实例中启用能源（Energy）仪表盘。如果您尚未设置，请参阅[能源仪表盘文档](/home-assistant/docs/energy/)。
 
 {% enddetails %}
 

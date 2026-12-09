@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-01/social.png
 ---
-<img src='/images/blog/2021-01/social.png' style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/blog/2021-01/social.png' style='border: 0;box-shadow: none;'>
 
 我们告别了2020年，这是奇怪而狂野的一年。2020年将因可怕的疫情而被铭记，希望疫情能在2021年得到控制。
 

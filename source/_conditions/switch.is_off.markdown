@@ -55,7 +55,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 开关必须已关闭多长时间条件才能通过。接受持续时间字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+  description: 开关必须已关闭多长时间条件才能通过。接受持续时间字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,9 +67,9 @@ for:
 
 ## 了解更多
 
-- 你可以使用开关实体和[开关辅助元素（toggle helper）](/integrations/input_boolean/)（`input_boolean`）作为[目标](/docs/automation/targets/)。
+- 你可以使用开关实体和[开关辅助元素（toggle helper）](/home-assistant/integrations/input_boolean/)（`input_boolean`）作为[目标](/home-assistant/docs/automation/targets/)。
 {% include conditions/unavailable_targets.md entities="switches" %}
-- 要检查相反的状态，请使用[开关处于开启状态](/conditions/switch.is_on/)。
+- 要检查相反的状态，请使用[开关处于开启状态](/home-assistant/conditions/switch.is_on/)。
 
 {% include conditions/try_it.md %}
 

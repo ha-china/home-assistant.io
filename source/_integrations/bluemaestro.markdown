@@ -11,6 +11,6 @@ ha_domain: bluemaestro
 - Tempo Disc THD
 - Tempo Disc THPD
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，**BlueMaestro** {% term integration %} 将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，**BlueMaestro** {% term integration %} 将自动发现设备。
 
 {% include integrations/config_flow.md %}

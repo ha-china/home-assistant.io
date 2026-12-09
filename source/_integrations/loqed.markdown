@@ -42,7 +42,7 @@ Lock:
 
 ## 动作
 
-有关锁可用的动作，请参阅默认的[锁集成页面](/integrations/lock/)。
+有关锁可用的动作，请参阅默认的[锁集成页面](/home-assistant/integrations/lock/)。
 
 ## 移除集成
 

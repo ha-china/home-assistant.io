@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2018-01-0.61/components.png
 ---
 
-<a href='/integrations/#version/0.61'><img src='/images/blog/2018-01-0.61/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.61'><img src='/home-assistant/images/blog/2018-01-0.61/components.png' style='border: 0;box-shadow: none;'></a>
 
 本次发布有近 100 位贡献者 🎉 这就是跳过一个发布周期所带来的成果。虽然有点晚了，但还是要说一声"新年快乐"，欢迎来到 2018 年的第一个版本 0.61。
 
@@ -106,7 +106,7 @@ broadlink.send_packet_192_168_0_107 -> switch.broadlink_send_packet_192_168_0_10
   （[@balloob] - [#11461]）（[cloud docs]）（[alexa.smart_home docs]）（breaking change）
 - `alpha_vantage` 的扩展需要更新配置，因为现在也可以使用汇率数据了。（[@ChristianKuehnel] - [#11427]）（[sensor.alpha_vantage docs]）（breaking change）
 - `prometheus` 组件现在支持推送所有传感器并修复了错误的指标。这可能需要您更新配置。（[@michaelkuty] - [#11159]）（[prometheus docs]）（breaking change）
-- Insteon 本地设备现在将使用其地址作为 `entity_id` 和 `name`。可以使用[标准自定义配置](/docs/configuration/customizing-devices/)来自定义友好名称。（[@camrun91] - [#11088]）（[insteon_local docs]）（[fan.insteon_local docs]）（[light.insteon_local docs]）（[switch.insteon_local docs]）（breaking change）
+- Insteon 本地设备现在将使用其地址作为 `entity_id` 和 `name`。可以使用[标准自定义配置](/home-assistant/docs/configuration/customizing-devices/)来自定义友好名称。（[@camrun91] - [#11088]）（[insteon_local docs]）（[fan.insteon_local docs]）（[light.insteon_local docs]）（[switch.insteon_local docs]）（breaking change）
 - Google Assistant 不再通过 `customize` 配置，而是在 `configuration.yaml` 中的 `google_assistant` 条目下进行配置。属性也不再需要以 `google_assistant_` 为前缀。
 
     | 旧选项 | 新选项 |

@@ -21,7 +21,7 @@ related_triggers:
 5. 在**添加句子**中，输入应启动自动化的句子，然后选择**添加句子** {% icon "mdi:plus" %}。
    - 不要使用标点符号，例如问号。
    - 要添加更多句子，请重复此步骤。每个句子都会启动自动化。
-6. 可选：要让 Assist 回答，请添加[**设置对话响应**](/actions/set_conversation_response/)动作。
+6. 可选：要让 Assist 回答，请添加[**设置对话响应**](/home-assistant/actions/set_conversation_response/)动作。
 7. 选择**保存**。
 
 ### 用户界面中的选项
@@ -48,7 +48,7 @@ trigger: |
 
 ### 句子通配符
 
-您可以使用列表作为通配符来从匹配的句子中捕获文本。捕获的文本可在 `trigger.slots` 中使用。例如，对于句子 `play {album} by {artist}`，`trigger.slots.album` 包含专辑名称。有关完整数据（包括 `trigger.details`），请参阅[句子触发器](/docs/automation/trigger-data/#sentence-triggers)。
+您可以使用列表作为通配符来从匹配的句子中捕获文本。捕获的文本可在 `trigger.slots` 中使用。例如，对于句子 `play {album} by {artist}`，`trigger.slots.album` 包含专辑名称。有关完整数据（包括 `trigger.details`），请参阅[句子触发器](/home-assistant/docs/automation/trigger-data/#sentence-triggers)。
 
 通配符采用贪婪匹配。如果通配符捕获的文本比您预期的多，请在通配符周围添加单词以使句子更具体。
 
@@ -85,15 +85,15 @@ command:
 
 ## 谨记
 
-- 此触发器适用于您通过 {% term assistant %} 与之对话的每个 {% term "conversation agent" %}。例如，它也适用于 [OpenAI](/integrations/openai_conversation/) 和 [Google Gemini](/integrations/google_generative_ai_conversation/) 集成的对话代理。Home Assistant 会在对话代理获取句子之前检查您的句子触发器。这不依赖于**优先在本地处理命令**。
+- 此触发器适用于您通过 {% term assistant %} 与之对话的每个 {% term "conversation agent" %}。例如，它也适用于 [OpenAI](/home-assistant/integrations/openai_conversation/) 和 [Google Gemini](/home-assistant/integrations/google_generative_ai_conversation/) 集成的对话代理。Home Assistant 会在对话代理获取句子之前检查您的句子触发器。这不依赖于**优先在本地处理命令**。
 - 对于 Home Assistant 以外的对话代理，句子触发器在两种情况下不会运行。当您直接调用对话代理时（例如使用 `conversation.process` 动作），它们不会运行。当您回答对话代理的后续问题时，它们也不会运行。
 - Home Assistant 会在内置句子之前检查句子触发器。如果您的句子同时匹配内置命令（例如"turn on the kitchen lights"），则您的自动化会代替内置命令运行。
 - 多个自动化可以使用相同的句子。它们都会运行。Assist 会使用其中一个自动化通过**设置对话响应**设置的第一个响应进行回答。如果它们都没有设置响应，Assist 会回答"Done"。
-- 有关此触发器传递给您的条件和动作的数据（例如 `trigger.sentence` 和 `trigger.slots`），请参阅[句子触发器](/docs/automation/trigger-data/#sentence-triggers)。
+- 有关此触发器传递给您的条件和动作的数据（例如 `trigger.sentence` 和 `trigger.slots`），请参阅[句子触发器](/home-assistant/docs/automation/trigger-data/#sentence-triggers)。
 
 {% include triggers/try_it.md %}
 
-对于此触发器，打开 Assist 并说出或输入您的句子之一。有关完整的操作步骤，请参阅[添加自定义句子以触发自动化](/voice_control/custom_sentences/)。
+对于此触发器，打开 Assist 并说出或输入您的句子之一。有关完整的操作步骤，请参阅[添加自定义句子以触发自动化](/home-assistant/voice_control/custom_sentences/)。
 
 {% include triggers/more_examples.md %}
 
@@ -123,7 +123,7 @@ automation: |
 
 ### 自动化：播放某位艺术家的专辑
 
-当您说出"play"加上专辑名称、"by"以及艺术家名称时，在客厅音箱上播放该专辑。通配符会捕获这两个名称。此示例使用 [Music Assistant](/integrations/music_assistant/) 集成的**播放媒体**动作，该集成可以按名称查找专辑。
+当您说出"play"加上专辑名称、"by"以及艺术家名称时，在客厅音箱上播放该专辑。通配符会捕获这两个名称。此示例使用 [Music Assistant](/home-assistant/integrations/music_assistant/) 集成的**播放媒体**动作，该集成可以按名称查找专辑。
 
 - **触发器**：句子
   - **句子**：`play {album} by {artist}`

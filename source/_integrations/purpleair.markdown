@@ -50,7 +50,7 @@ PurpleAir API 不提供 AQI 数据；因此，该集成不会自动创建 AQI �
 
 ### 创建统计传感器
 
-有了 EPA 指南，下一步是为您感兴趣的每个颗粒物传感器创建[`statistics`](/integrations/statistics/)传感器。此示例使用 24 小时内的 PM2.5 和 PM10.0：
+有了 EPA 指南，下一步是为您感兴趣的每个颗粒物传感器创建[`statistics`](/home-assistant/integrations/statistics/)传感器。此示例使用 24 小时内的 PM2.5 和 PM10.0：
 
 {% note %}
 下面提供的实体 ID 是模拟的；请确保使用在您的 Home Assistant 实例中实际存在的实体 ID。
@@ -75,7 +75,7 @@ sensor:
 
 ### 创建 AQI 评级传感器
 
-然后可以将[`statistics`](/integrations/statistics/)传感器组合成一个模板传感器。请注意，此示例采用保守的方法：使用两个值（PM2.5 或 PM10.0）中"较差"的一个来确定整体评级。
+然后可以将[`statistics`](/home-assistant/integrations/statistics/)传感器组合成一个模板传感器。请注意，此示例采用保守的方法：使用两个值（PM2.5 或 PM10.0）中"较差"的一个来确定整体评级。
 
 {% tip %}
 提醒一下，下面使用的断点可以根据前述的 EPA 指南确定。

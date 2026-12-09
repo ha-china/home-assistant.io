@@ -61,7 +61,7 @@ output: "Tom &amp; Jerry"
 ## 需要了解的内容
 
 - 只有五个 HTML 特殊字符会被替换。其他字符（如带重音的字母或表情符号）会原样通过。
-- 结果会被标记为安全的 HTML，因此后续的 [`safe`](/template-functions/safe/) 调用或转义调用不会对其进行二次转义。
+- 结果会被标记为安全的 HTML，因此后续的 [`safe`](/home-assistant/template-functions/safe/) 调用或转义调用不会对其进行二次转义。
 
 {% include template_functions/try_it.md %}
 

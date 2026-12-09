@@ -115,7 +115,7 @@ Fujitsu General 协议只有在命令携带专用的开机标志时才会启动�
 
 1. 确保红外发射器对准室内机的接收窗口，并且路径上没有遮挡物。
 2. 发送一条命令并聆听提示音。Fujitsu General 设备在接受命令时会发出提示音，这可以确认发射器瞄准得足够好。
-3. 有关更多步骤，请参阅[设备不响应命令](/connectivity/infrared/#the-device-does-not-respond-to-commands)。
+3. 有关更多步骤，请参阅[设备不响应命令](/home-assistant/connectivity/infrared/#the-device-does-not-respond-to-commands)。
 
 {% enddetails %}
 

@@ -8,7 +8,7 @@ ha_domain: yalexs_ble
 
 {% include integrations/config_flow.md %}
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，**Yale Access Bluetooth** {% term integration %} 将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，**Yale Access Bluetooth** {% term integration %} 将自动发现设备。
 
 如果设备没有内置 Yale Access 模块，则必须安装一个才能与此 {% term integration %} 配合使用。
 
@@ -42,7 +42,7 @@ ha_domain: yalexs_ble
 
 ## 故障排除
 
-锁的操作需要建立对延迟高度敏感的加密连接。建议使用[高性能蓝牙适配器](/connectivity/bluetooth/#known-working-high-performance-adapters)或 [ESPHome 蓝牙代理](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)以获得稳定的运行效果。
+锁的操作需要建立对延迟高度敏感的加密连接。建议使用[高性能蓝牙适配器](/home-assistant/connectivity/bluetooth/#known-working-high-performance-adapters)或 [ESPHome 蓝牙代理](/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)以获得稳定的运行效果。
 
 ## 推送更新
 
@@ -66,7 +66,7 @@ ha_domain: yalexs_ble
 
 ### Yale Access、Yale Home 或 August 云
 
-如果配置的账户中已加载密钥，[Yale](/integrations/yale) 或 [August](/integrations/august) 云 {% term integration %} 可以自动配置离线密钥。您可能需要创建或使用一个对锁具有所有者级别访问权限的非主账户，因为并非所有账户都加载了密钥。如果加载云 {% term integration %} 时 Home Assistant 未发现该锁，请在发现锁后重新加载云 {% term integration %}。
+如果配置的账户中已加载密钥，[Yale](/home-assistant/integrations/yale) 或 [August](/home-assistant/integrations/august) 云 {% term integration %} 可以自动配置离线密钥。您可能需要创建或使用一个对锁具有所有者级别访问权限的非主账户，因为并非所有账户都加载了密钥。如果加载云 {% term integration %} 时 Home Assistant 未发现该锁，请在发现锁后重新加载云 {% term integration %}。
 
 如果离线密钥可以自动配置，系统将不会要求您输入密钥，{% term integration %} 应会自动添加、配置并运行。
 
@@ -95,6 +95,6 @@ ha_domain: yalexs_ble
 
 ### 锁频繁需要重新认证
 
-如果您使用来自经常用于操作锁的 iOS 或 Android 设备的密钥，您可能会发现密钥被轮换，集成无法再进行认证。如果您使用 [Yale](/integrations/yale) 或 [August](/integrations/august) 集成来保持密钥最新，可能需要重新加载集成以更新密钥。
+如果您使用来自经常用于操作锁的 iOS 或 Android 设备的密钥，您可能会发现密钥被轮换，集成无法再进行认证。如果您使用 [Yale](/home-assistant/integrations/yale) 或 [August](/home-assistant/integrations/august) 集成来保持密钥最新，可能需要重新加载集成以更新密钥。
 
 为避免此问题，请在 Yale Home 或 August 应用中创建第二个所有者账户，在您的 iOS 或 Android 设备上登录一次，操作锁，然后退出该账户，从 Home Assistant 中移除 Yale 或 August 集成，并使用第二个所有者账户重新设置集成。这种方法可以避免此问题，因为不再有登录到第二个所有者账户的 iOS 或 Android 设备会意外轮换密钥。

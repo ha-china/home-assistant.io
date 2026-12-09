@@ -96,7 +96,7 @@ Google 有一些需要特别注意的额外保护层。您必须在通知配置�
 
 ### 通知器
 
-**SMTP** {% term integration %} 会为每个已配置的收件人添加一个 notify {% term entity %}。要发送通知，您可以使用 **发送通知消息**（`notify.send_message`）{% term action %}。如需更可自定义的通知，请改用 [**发送消息**](/actions/smtp.send_message/)（`smtp.send_message`）。
+**SMTP** {% term integration %} 会为每个已配置的收件人添加一个 notify {% term entity %}。要发送通知，您可以使用 **发送通知消息**（`notify.send_message`）{% term action %}。如需更可自定义的通知，请改用 [**发送消息**](/home-assistant/actions/smtp.send_message/)（`smtp.send_message`）。
 
 {% example %}
 action: |
@@ -155,7 +155,7 @@ automation: |
 
  **SMTP** 集成需要与已配置的 SMTP 服务器建立网络连接。如果您使用互联网上的邮件服务器，请验证您的互联网连接是否稳定。您的电子邮件服务提供商也可能出现停机，包括计划内的维护。
 
-在报告问题时，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。重新加载集成。一旦问题再次出现，请再次停止调试日志记录。调试日志文件将自动下载。
+在报告问题时，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。重新加载集成。一旦问题再次出现，请再次停止调试日志记录。调试日志文件将自动下载。
 
 ## 移除集成
 

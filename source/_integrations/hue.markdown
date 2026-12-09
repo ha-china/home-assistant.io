@@ -24,7 +24,7 @@ Home Assistant 会自动为每个 Hue 区域和房间创建灯具，但默认情
 Hue 渐变灯具（例如渐变灯带）可以同时显示多种颜色。在 V2 网桥（方形）上，Home Assistant 会为渐变的每个色彩点创建一个额外的灯具实体，命名为 **Segment 1**、**Segment 2** 等。分段数量取决于灯具支持多少个色彩点。借助这些实体，您可以分别设置灯具每个部分的颜色，例如在自动化或场景中。
 
 - 每个分段只设置自己的颜色。它支持颜色，但不支持色温。打开或关闭分段以及调整其亮度会作用于整个灯具，因为 Hue 网桥无法对每个分段单独控制这些功能。
-- 分段实体默认是[隐藏的](/docs/configuration/customizing-entities/#hidden-entities)。针对灯具所在区域或设备的命令只会作用于主灯具，而不会作用于每个分段。要设置分段的颜色，请直接选择该分段实体，例如作为**打开灯**动作的目标。
+- 分段实体默认是[隐藏的](/home-assistant/docs/configuration/customizing-entities/#hidden-entities)。针对灯具所在区域或设备的命令只会作用于主灯具，而不会作用于每个分段。要设置分段的颜色，请直接选择该分段实体，例如作为**打开灯**动作的目标。
 - 如果您同时设置多个分段的颜色，Home Assistant 会将它们一起发送到网桥。
 
 ## 场景
@@ -76,7 +76,7 @@ Hue API 限制每个设备每秒只能产生一个事件。这意味着按钮事
 
 Signify 发布了较新版本的 Hue 网桥（方形），旧版 V1 网桥（圆形）现已停产，不再受 Signify 支持。Home Assistant 将在技术上可行的前提下继续支持 V1 Hue 网桥，但有以下限制：
 
-- V1 网桥不会自动创建场景实体。要在 Home Assistant 中激活 V1 网桥上的 Hue 场景，请使用 [**Philips Hue: Activate scene** 动作](/actions/hue.hue_activate_scene/)，并通过其组和场景名称来引用该场景。
+- V1 网桥不会自动创建场景实体。要在 Home Assistant 中激活 V1 网桥上的 Hue 场景，请使用 [**Philips Hue: Activate scene** 动作](/home-assistant/actions/hue.hue_activate_scene/)，并通过其组和场景名称来引用该场景。
 - V1 网桥上设备的状态更新不是即时接收的，而是按间隔轮询。
 - V1 网桥不会自动为 Hue 房间创建灯具实体。您可以在集成选项中选择启用创建房间实体。
 

@@ -180,7 +180,7 @@ rflink:
 ### 技术概述
 
 - `rflink` Python 模块是一个 asyncio 传输/协议，设置为对 RFLink 网关接收到的每个（有效/受支持的）数据包触发回调。
-- 此集成使用该回调将“rflink 数据包事件”分发到 [Home Assistant 的事件总线](/docs/configuration/events/)上，实体/平台实现可以订阅这些事件。
+- 此集成使用该回调将“rflink 数据包事件”分发到 [Home Assistant 的事件总线](/home-assistant/docs/configuration/events/)上，实体/平台实现可以订阅这些事件。
 - 平台实现负责为未见过的传入数据包 ID 创建新设备（如果已启用）。
 - 设备实体负责匹配数据包 ID、解释数据包内容并基于其执行动作。通用的实体逻辑维护在此主组件中。
 
@@ -251,7 +251,7 @@ devices:
           required: false
           type: list
         device_class:
-          description: 设置[设备的类别](/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
+          description: 设置[设备的类别](/home-assistant/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
           required: false
           type: string
         off_delay:
@@ -655,7 +655,7 @@ rflink:
 当 RFLink 网关在空中截获无线命令时，灯会被自动添加。为避免前端杂乱，可使用以下任一方法：
 
 - 禁用自动添加未配置的新传感器（将 `automatic_add` 设置为 `false`）。
-- 使用[自定义](/docs/configuration/customizing-entities/#hiding-an-entity)隐藏不需要的设备
+- 使用[自定义](/home-assistant/docs/configuration/customizing-entities/#hiding-an-entity)隐藏不需要的设备
 - [在平台级别忽略设备](#ignoring-devices)
 
 ### 灯的设备支持

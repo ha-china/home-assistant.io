@@ -71,7 +71,7 @@ output: abc
 
 - 默认分隔符为空字符串，因此在不提供参数时，各元素会直接连接在一起。
 - 每个元素都会自动转换为字符串，因此您可以连接数字、布尔值以及其他类型。
-- 每个元素都必须是具体的。由 [`select`](/template-functions/select/) 或 [`selectattr`](/template-functions/selectattr/) 生成的可迭代对象无需转换，但生成器应先转换为具体的列表。
+- 每个元素都必须是具体的。由 [`select`](/home-assistant/template-functions/select/) 或 [`selectattr`](/home-assistant/template-functions/selectattr/) 生成的可迭代对象无需转换，但生成器应先转换为具体的列表。
 
 {% include template_functions/try_it.md %}
 

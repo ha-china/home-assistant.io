@@ -192,4 +192,4 @@ Home Assistant 支持 TLS 加密以确保传输加密。TLS 默认是强制的�
 
 文件的可能来源是有优先级的，只会选取其中一个。`url_template` 具有最高优先级；其次是 `url`，然后是 `path_template`，最后如果这些都没有定义，则使用 `path`。`path` 将用于消除对未知 URL 下载文件扩展名的猜测。只会保留文件扩展名，因为 Home Assistant 会将文件名更改为随机字符串以增加隐私保护。
 
-要了解有关通知的更多信息，请参阅[自动化入门页面](/getting-started/automation/)。
+要了解有关通知的更多信息，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。

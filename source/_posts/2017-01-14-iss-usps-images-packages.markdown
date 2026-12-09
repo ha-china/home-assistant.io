@@ -17,7 +17,7 @@ og_image: /images/blog/2017-01-0.36/social.png
 [包（Packages）][packages]提供了一种将不同组件的配置部分组织在一起的新方式。通过包，我们可以使用任意 `!include` 指令来包含不同的组件或配置的一部分。
 
 ### InfluxDB 导出
-[InfluxDB][influx] 组件在许多使用场景中都会引发问题。[@titilambert] 改进了我们的 InfluxDB 导出功能。您可能需要运行[迁移脚本](/integrations/influxdb/#migration-script)来更新您的 InfluxDB 数据库。
+[InfluxDB][influx] 组件在许多使用场景中都会引发问题。[@titilambert] 改进了我们的 InfluxDB 导出功能。您可能需要运行[迁移脚本](/home-assistant/integrations/influxdb/#migration-script)来更新您的 InfluxDB 数据库。
 
 ```bash
 $ hass --script influxdb_migrator \
@@ -88,7 +88,7 @@ $ hass --script influxdb_migrator \
 ### 不向后兼容的变更
 
 - [APNS][apns] 服务已移至 `notify` 域。请使用 `notify.apns_NOTIFIER_NAME` 而不是 `apns.NOTIFIER_NAME`。
-- [InfluxDB][influx] 组件使用新的[模式（schema）](/integrations/influxdb/#data-migration)在 InfluxDB 数据库中存储值。您可能需要运行 [`influxdb_migrator`](/integrations/influxdb/#migration-script) 脚本。
+- [InfluxDB][influx] 组件使用新的[模式（schema）](/home-assistant/integrations/influxdb/#data-migration)在 InfluxDB 数据库中存储值。您可能需要运行 [`influxdb_migrator`](/home-assistant/integrations/influxdb/#migration-script) 脚本。
   您需要注意：
   - 不再有任何名为 time 的标签/字段。
   - 所有数字字段（int/float/bool）在 influx db 中都将存储为 float。

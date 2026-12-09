@@ -30,7 +30,7 @@ ha_domain: moon
 传感器为每个月相显示对应的月亮图标，因此你可以一眼识别当前月相。
 
 <p class='img'>
-<img src='/images/screenshots/more-info-dialog-moon.png' alt="显示当前月相的更多信息对话框。">
+<img src='/home-assistant/images/screenshots/more-info-dialog-moon.png' alt="显示当前月相的更多信息对话框。">
 {% term "more info dialog" %} 显示当前月相。
 </p>
 

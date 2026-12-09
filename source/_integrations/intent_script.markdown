@@ -4,7 +4,7 @@ ha_release: '0.50'
 ha_domain: intent_script
 ---
 
-**Intent Script** 集成允许用户配置针对意图的动作和响应。意图可以由任何支持该功能的集成触发。例如 [Alexa](/integrations/alexa/)（Amazon Echo）和 [Dialogflow](/integrations/dialogflow/)（Google Assistant）。在内部，它们也可以由[自定义句子](/voice_control/custom_sentences_yaml/)触发。
+**Intent Script** 集成允许用户配置针对意图的动作和响应。意图可以由任何支持该功能的集成触发。例如 [Alexa](/home-assistant/integrations/alexa/)（Amazon Echo）和 [Dialogflow](/home-assistant/integrations/dialogflow/)（Google Assistant）。在内部，它们也可以由[自定义句子](/home-assistant/voice_control/custom_sentences_yaml/)触发。
 
 如果您在意图脚本中使用 LLM 并且带有参数，请确保在描述中提及这些参数及其类型。
 
@@ -47,7 +47,7 @@ intent:
       default: false
       type: boolean
     mode:
-      description: 运行意图脚本所使用的[脚本模式](/docs/script/#script-modes)。使用此选项来定义意图是否可以多次并行运行。
+      description: 运行意图脚本所使用的[脚本模式](/home-assistant/docs/script/#script-modes)。使用此选项来定义意图是否可以多次并行运行。
       required: false
       default: single
       type: string

@@ -65,7 +65,7 @@ condition: |
 ## 须知
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 一氧化氮与二氧化氮（NO2）密切相关。关于 NO2 读数，请参阅[二氧化氮数值](/conditions/air_quality.is_no2_value/)。关于一氧化二氮，请参阅[一氧化二氮数值](/conditions/air_quality.is_n2o_value/)。
+- 一氧化氮与二氧化氮（NO2）密切相关。关于 NO2 读数，请参阅[二氧化氮数值](/home-assistant/conditions/air_quality.is_no2_value/)。关于一氧化二氮，请参阅[一氧化二氮数值](/home-assistant/conditions/air_quality.is_n2o_value/)。
 
 {% include conditions/try_it.md %}
 

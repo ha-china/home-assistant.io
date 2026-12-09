@@ -20,7 +20,7 @@ Helty Flow 系列中任何带有智能 Wi-Fi 接口的机组都应能正常工�
 
 ## 不支持的设备
 
-配备较新控制面板（即通过 Helty Home 应用管理的面板）的机组不受支持。该面板不会在本地网络上响应，而是向制造商的云服务上报数据，因此请使用 [Helty Flow Cloud](/integrations/helty_cloud/) 集成来控制这些机组。
+配备较新控制面板（即通过 Helty Home 应用管理的面板）的机组不受支持。该面板不会在本地网络上响应，而是向制造商的云服务上报数据，因此请使用 [Helty Flow Cloud](/home-assistant/integrations/helty_cloud/) 集成来控制这些机组。
 
 没有任何智能接口的机组（例如仅提供 RS-485 连接的型号）不受支持，因为它们不提供此网络协议。
 

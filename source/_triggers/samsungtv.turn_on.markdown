@@ -66,9 +66,9 @@ entity_id:
 ## 了解更多
 
 - 要通过此触发器打开电视，请添加一个能够为电视供电的动作，例如 Wake-on-LAN、HDMI-CEC，或打开连接的智能插头。
-- 此触发器在调用针对电视实体的[打开媒体播放器](/actions/media_player.turn_on/)动作时触发，而不是在电视自行打开时（例如断电恢复后）触发。它表示来自 Home Assistant 的请求，而不是电视上的状态变化。
+- 此触发器在调用针对电视实体的[打开媒体播放器](/home-assistant/actions/media_player.turn_on/)动作时触发，而不是在电视自行打开时（例如断电恢复后）触发。它表示来自 Home Assistant 的请求，而不是电视上的状态变化。
 - 如果电视支持 Wake-on-LAN（WoL）并且已在集成中启用，Home Assistant 会自动尝试 WoL，无需此触发器。仅当你需要覆盖或补充该内置行为时才使用此触发器。
-- 在使用此触发器手动发送 Wake-on-LAN 数据包之前，请先设置 [Wake-on-LAN 集成](/integrations/wake_on_lan/)。
+- 在使用此触发器手动发送 Wake-on-LAN 数据包之前，请先设置 [Wake-on-LAN 集成](/home-assistant/integrations/wake_on_lan/)。
 - 此触发器不包含**至少持续**选项或**触发条件**选项，这意味着它会在每次打开请求时立即触发，并且只针对单个设备，而不是一组设备。
 - 对于连接到智能插排的 Samsung TV，此触发器是推荐的处理方式，因为在这种情况下电视无法仅通过 WoL 唤醒，必须先打开插排。
 

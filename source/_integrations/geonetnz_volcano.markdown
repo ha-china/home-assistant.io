@@ -12,11 +12,11 @@ ha_domain: geonetnz_volcano
 数据每 5 分钟更新一次。
 
 <p class='img'>
-  <img src='/images/integrations/geonetnz_volcano/map.png' />
+  <img src='/home-assistant/images/integrations/geonetnz_volcano/map.png' />
 </p>
 
 <p class='img'>
-  <img src='/images/integrations/geonetnz_volcano/sensor.png' />
+  <img src='/home-assistant/images/integrations/geonetnz_volcano/sensor.png' />
 </p>
 
 {% note %}

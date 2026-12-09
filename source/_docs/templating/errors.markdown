@@ -14,9 +14,9 @@ related:
 
 本页面列出了你可能遇到的模板错误信息、每条信息的通俗含义，以及如何修复。如果你看到的消息与这里不完全一致，请查找最接近的一条。类型和变量的名称会变化，但每种错误的形式是相同的。
 
-你可以在模板编辑器和日志中找到大部分此类消息。如果自动化或脚本的条件或动作中的模板失败，该次运行的追踪（trace）也会在发生错误的步骤上显示该错误。有关打开追踪的步骤，请参阅[查看自动化的追踪](/docs/automation/testing/#viewing-the-traces-of-an-automation)。
+你可以在模板编辑器和日志中找到大部分此类消息。如果自动化或脚本的条件或动作中的模板失败，该次运行的追踪（trace）也会在发生错误的步骤上显示该错误。有关打开追踪的步骤，请参阅[查看自动化的追踪](/home-assistant/docs/automation/testing/#viewing-the-traces-of-an-automation)。
 
-有关通用的调试流程，请参阅[调试模板](/docs/templating/debugging/)。
+有关通用的调试流程，请参阅[调试模板](/home-assistant/docs/templating/debugging/)。
 
 ## 未定义值错误
 
@@ -36,9 +36,9 @@ related:
 
 #### 解决方法
 
-- 检查模板中每个名称的拼写。[`states`](/template-functions/states/) 和 `state` 是不同的；`trigger.to_state` 和 `trigger.tostate` 也是不同的。
+- 检查模板中每个名称的拼写。[`states`](/home-assistant/template-functions/states/) 和 `state` 是不同的；`trigger.to_state` 和 `trigger.tostate` 也是不同的。
 - 如果你使用 `{% set name = value %}` 定义变量，请确保 `set` 在变量被使用之前执行。
-- 如果你期望变量来自自动化触发器（`trigger.*`）或模板实体（`this.*`），请记住它们只存在于那些上下文中。在 {% my tools_template title="**Settings** > **Tools** > **Template**" %} 下的模板编辑器中它们不可用。如果仍想在编辑器中测试模板，请自行定义这些变量。有关步骤，请参阅[测试模板](/docs/tools/dev-tools/#testing-a-template)。
+- 如果你期望变量来自自动化触发器（`trigger.*`）或模板实体（`this.*`），请记住它们只存在于那些上下文中。在 {% my tools_template title="**Settings** > **Tools** > **Template**" %} 下的模板编辑器中它们不可用。如果仍想在编辑器中测试模板，请自行定义这些变量。有关步骤，请参阅[测试模板](/home-assistant/docs/tools/dev-tools/#testing-a-template)。
 
 {% enddetails %}
 
@@ -91,17 +91,17 @@ related:
 
 <h3 class="no_toc">症状</h3>
 
-模板编辑器或日志显示错误 `UndefinedError: No first item, sequence was empty`。或者，结果为空，模板编辑器将 `No first item, sequence was empty` 显示为警告。对于 [`last`](/template-functions/last/)，消息为 `No last item, sequence was empty`。
+模板编辑器或日志显示错误 `UndefinedError: No first item, sequence was empty`。或者，结果为空，模板编辑器将 `No first item, sequence was empty` 显示为警告。对于 [`last`](/home-assistant/template-functions/last/)，消息为 `No last item, sequence was empty`。
 
 #### 说明
 
-你在一个结果为空的列表上使用了 [`first`](/template-functions/first/) 或 [`last`](/template-functions/last/)。没有可返回的内容。
+你在一个结果为空的列表上使用了 [`first`](/home-assistant/template-functions/first/) 或 [`last`](/home-assistant/template-functions/last/)。没有可返回的内容。
 
 如果你只是显示结果，你会得到警告。只有当模板进一步使用该结果时，例如在 `{{ (items | first).name }}` 中，才会出现错误。
 
 #### 解决方法
 
-先检查列表长度，或使用 [`default`](/template-functions/default/)：
+先检查列表长度，或使用 [`default`](/home-assistant/template-functions/default/)：
 
 {% example %}
 template: |
@@ -137,7 +137,7 @@ template: |
 output: "27.5"
 {% endexample %}
 
-`0` 是转换失败时使用的回退值（例如，当传感器为 `unavailable` 时）。详情请参阅[类型与转换](/docs/templating/types/)。
+`0` 是转换失败时使用的回退值（例如，当传感器为 `unavailable` 时）。详情请参阅[类型与转换](/home-assistant/docs/templating/types/)。
 
 {% enddetails %}
 
@@ -171,7 +171,7 @@ output: "True"
 
 <h3 class="no_toc">症状</h3>
 
-模板编辑器或日志显示错误 `ValueError: Template error: float got invalid input 'unavailable' when rendering template '...' but no default was specified`。其他函数也会给出同样的消息，只是把 `float` 换成它们的名称。这些函数包括 [`int`](/template-functions/int/)、[`as_timestamp`](/template-functions/as_timestamp/)、[`strptime`](/template-functions/strptime/)、[`round`](/template-functions/round/) 以及 `timestamp_*` 函数。
+模板编辑器或日志显示错误 `ValueError: Template error: float got invalid input 'unavailable' when rendering template '...' but no default was specified`。其他函数也会给出同样的消息，只是把 `float` 换成它们的名称。这些函数包括 [`int`](/home-assistant/template-functions/int/)、[`as_timestamp`](/home-assistant/template-functions/as_timestamp/)、[`strptime`](/home-assistant/template-functions/strptime/)、[`round`](/home-assistant/template-functions/round/) 以及 `timestamp_*` 函数。
 
 #### 说明
 
@@ -179,7 +179,7 @@ output: "True"
 
 #### 解决方法
 
-给函数提供一个默认值来替代使用，例如，为 [`float`](/template-functions/float/) 使用 `| float(0)`：
+给函数提供一个默认值来替代使用，例如，为 [`float`](/home-assistant/template-functions/float/) 使用 `| float(0)`：
 
 {% example %}
 template: |
@@ -187,9 +187,9 @@ template: |
 output: "0"
 {% endexample %}
 
-如果该值是实体的状态，你还可以先用 [`has_value`](/template-functions/has_value/) 检查实体是否具有有效状态。`has_value` 只检查实体状态，不检查属性。
+如果该值是实体的状态，你还可以先用 [`has_value`](/home-assistant/template-functions/has_value/) 检查实体是否具有有效状态。`has_value` 只检查实体状态，不检查属性。
 
-[`as_datetime`](/template-functions/as_datetime/) 只对不是文本的值（例如 `None`）给出此错误。如果它收到无法解析为日期的文本（例如 `unavailable`），它会返回 `None` 而不是报错。
+[`as_datetime`](/home-assistant/template-functions/as_datetime/) 只对不是文本的值（例如 `None`）给出此错误。如果它收到无法解析为日期的文本（例如 `unavailable`），它会返回 `None` 而不是报错。
 
 {% enddetails %}
 
@@ -203,7 +203,7 @@ output: "0"
 
 #### 说明
 
-你试图直接对可迭代对象进行计数或测量。像 [`map`](/template-functions/map/)、[`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)、[`selectattr`](/template-functions/selectattr/) 和 [`rejectattr`](/template-functions/rejectattr/) 这样的过滤器返回的是可迭代对象，而不是列表。只有先将其转换为列表后才能计数。
+你试图直接对可迭代对象进行计数或测量。像 [`map`](/home-assistant/template-functions/map/)、[`select`](/home-assistant/template-functions/select/)、[`reject`](/home-assistant/template-functions/reject/)、[`selectattr`](/home-assistant/template-functions/selectattr/) 和 [`rejectattr`](/home-assistant/template-functions/rejectattr/) 这样的过滤器返回的是可迭代对象，而不是列表。只有先将其转换为列表后才能计数。
 
 #### 解决方法
 
@@ -215,7 +215,7 @@ template: |
 output: "3"
 {% endexample %}
 
-详情请参阅[可迭代对象看起来像列表，但不是列表](/docs/templating/types/#iterables-look-like-lists-but-are-not)。
+详情请参阅[可迭代对象看起来像列表，但不是列表](/home-assistant/docs/templating/types/#iterables-look-like-lists-but-are-not)。
 
 {% enddetails %}
 
@@ -294,7 +294,7 @@ output: "3"
 
 #### 解决方法
 
-对照[模板函数参考](/template-functions/#comparison)检查测试名称。常见的测试有 [`defined`](/template-functions/defined/)、[`none`](/template-functions/none/)、`number`、[`string`](/template-functions/string/)、`boolean`、[`iterable`](/template-functions/iterable/)、[`mapping`](/template-functions/mapping/)、[`even`](/template-functions/even/)、[`odd`](/template-functions/odd/)、[`eq`](/template-functions/eq/)、[`gt`](/template-functions/gt/)、[`lt`](/template-functions/lt/) 和 `in`。像 `equalto`、`greaterthan` 和 `lessthan` 这样的别名也可以使用。
+对照[模板函数参考](/home-assistant/template-functions/#comparison)检查测试名称。常见的测试有 [`defined`](/home-assistant/template-functions/defined/)、[`none`](/home-assistant/template-functions/none/)、`number`、[`string`](/home-assistant/template-functions/string/)、`boolean`、[`iterable`](/home-assistant/template-functions/iterable/)、[`mapping`](/home-assistant/template-functions/mapping/)、[`even`](/home-assistant/template-functions/even/)、[`odd`](/home-assistant/template-functions/odd/)、[`eq`](/home-assistant/template-functions/eq/)、[`gt`](/home-assistant/template-functions/gt/)、[`lt`](/home-assistant/template-functions/lt/) 和 `in`。像 `equalto`、`greaterthan` 和 `lessthan` 这样的别名也可以使用。
 
 {% enddetails %}
 
@@ -314,7 +314,7 @@ output: "3"
 
 #### 解决方法
 
-对照[模板函数参考](/template-functions/)检查过滤器名称。
+对照[模板函数参考](/home-assistant/template-functions/)检查过滤器名称。
 
 {% enddetails %}
 
@@ -332,7 +332,7 @@ output: "3"
 
 模板中的实体 ID 不是有效的实体 ID，并且没有实体与之匹配。例如，它包含大写字母或空格。实体 ID 只能使用小写字母、数字和下划线，域和名称之间有一个句点。两部分都不能以下划线开头或结尾，并且实体 ID 不能包含连续两个下划线。
 
-只有在使用点号或方括号表示法（例如 `states.sensor.Temperature` 或 `states['sensor.Temperature']`），以及使用 [`state_translated`](/template-functions/state_translated/) 和 [`state_attr_translated`](/template-functions/state_attr_translated/) 时，才会出现此错误。像 [`states`](/template-functions/states/)、[`is_state`](/template-functions/is_state/) 和 [`state_attr`](/template-functions/state_attr/) 这样的函数不会检查实体 ID。如果它们找不到实体，会返回 `unknown`、`false` 或 `none`。
+只有在使用点号或方括号表示法（例如 `states.sensor.Temperature` 或 `states['sensor.Temperature']`），以及使用 [`state_translated`](/home-assistant/template-functions/state_translated/) 和 [`state_attr_translated`](/home-assistant/template-functions/state_attr_translated/) 时，才会出现此错误。像 [`states`](/home-assistant/template-functions/states/)、[`is_state`](/home-assistant/template-functions/is_state/) 和 [`state_attr`](/home-assistant/template-functions/state_attr/) 这样的函数不会检查实体 ID。如果它们找不到实体，会返回 `unknown`、`false` 或 `none`。
 
 #### 解决方法
 
@@ -350,7 +350,7 @@ output: "3"
 
 #### 说明
 
-该模板运行在只支持[受限模板](/docs/templating/limited-templates/)的地方，例如 `trigger_variables`、某些触发器选项，或触发器或条件的 `enabled` 选项。有关那里不可用的函数，请参阅[受限模板不能使用什么](/docs/templating/limited-templates/#what-limited-templates-cant-use)。有关根据字段的不同还会发生什么，请参阅[如何察觉受限模板错误](/docs/templating/limited-templates/#how-you-notice-a-limited-template-error)。
+该模板运行在只支持[受限模板](/home-assistant/docs/templating/limited-templates/)的地方，例如 `trigger_variables`、某些触发器选项，或触发器或条件的 `enabled` 选项。有关那里不可用的函数，请参阅[受限模板不能使用什么](/home-assistant/docs/templating/limited-templates/#what-limited-templates-cant-use)。有关根据字段的不同还会发生什么，请参阅[如何察觉受限模板错误](/home-assistant/docs/templating/limited-templates/#how-you-notice-a-limited-template-error)。
 
 人们最常在 `trigger_variables` 中使用 `now()` 时遇到此问题。
 
@@ -386,7 +386,7 @@ template: |
 output: "['kitchen', 'hall']"
 {% endexample %}
 
-有关构建新列表的其他方法，例如排序或移除元素，请参阅[修改列表的方法](/docs/templating/python-methods/#methods-that-change-a-list)。
+有关构建新列表的其他方法，例如排序或移除元素，请参阅[修改列表的方法](/home-assistant/docs/templating/python-methods/#methods-that-change-a-list)。
 
 {% enddetails %}
 
@@ -436,15 +436,15 @@ value_template: >
   {{ states('sensor.temperature') }}
 ```
 
-有关完整的引号使用规则，请参阅[YAML 中的模板](/docs/templating/yaml/)。
+有关完整的引号使用规则，请参阅[YAML 中的模板](/home-assistant/docs/templating/yaml/)。
 
 {% enddetails %}
 
 ## 后续步骤
 
-- 有关缩小任何模板问题范围的系统化方法，请参阅[调试模板](/docs/templating/debugging/)。
-- 如果错误源于引号或缩进问题，请参阅[YAML 中的模板](/docs/templating/yaml/)。
-- 如果错误涉及状态值为文本，请参阅[处理状态](/docs/templating/states/)。
+- 有关缩小任何模板问题范围的系统化方法，请参阅[调试模板](/home-assistant/docs/templating/debugging/)。
+- 如果错误源于引号或缩进问题，请参阅[YAML 中的模板](/home-assistant/docs/templating/yaml/)。
+- 如果错误涉及状态值为文本，请参阅[处理状态](/home-assistant/docs/templating/states/)。
 
 ## 仍然卡住了？
 

@@ -5,9 +5,9 @@ ha_release: 0.7.4
 ha_domain: plex
 ---
 
-**Plex Media Server** {% term integration %} 允许您将 Home Assistant 连接到 [Plex Media Server](https://plex.tv)。配置完成后，正在播放的 [Plex 客户端](https://www.plex.tv/apps-devices/) 会作为[媒体播放器](/integrations/media_player/)显示，并通过 Home Assistant 中的[传感器](/integrations/sensor/)报告播放状态和媒体库大小。媒体播放器允许您控制媒体播放并查看当前正在播放的项目。
+**Plex Media Server** {% term integration %} 允许您将 Home Assistant 连接到 [Plex Media Server](https://plex.tv)。配置完成后，正在播放的 [Plex 客户端](https://www.plex.tv/apps-devices/) 会作为[媒体播放器](/home-assistant/integrations/media_player/)显示，并通过 Home Assistant 中的[传感器](/home-assistant/integrations/sensor/)报告播放状态和媒体库大小。媒体播放器允许您控制媒体播放并查看当前正在播放的项目。
 
-在关联的 [Sonos](/integrations/sonos/) 扬声器上直接播放音乐的支持，请参见 [Sonos 播放](#sonos-playback) 部分。
+在关联的 [Sonos](/home-assistant/integrations/sonos/) 扬声器上直接播放音乐的支持，请参见 [Sonos 播放](#sonos-playback) 部分。
 
 目前 Home Assistant 支持以下设备类型：
 
@@ -103,7 +103,7 @@ automation: |
 {% enddetails %}
 
 {% important %}
-媒体库传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，但可以在 Plex 集成页面上启用。启用传感器后，您可能需要向媒体库添加一个新项目，最后添加的媒体属性才会被填充。
+媒体库传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，但可以在 Plex 集成页面上启用。启用传感器后，您可能需要向媒体库添加一个新项目，最后添加的媒体属性才会被填充。
 {% endimportant %}
 
 ## 按钮
@@ -176,7 +176,7 @@ Plex 媒体播放器平台将为每个已连接的客户端设备创建媒体播
 
 ### 在自动化中播放 Plex 媒体
 
-要播放 Plex 服务器上托管的媒体，请使用[**播放指定媒体**](/actions/media_player.play_media/)动作，并选择您的 Plex 媒体播放器作为目标。您可以播放音乐、播放列表、电视剧集、电影以及来自 Plex 媒体库的搜索结果。
+要播放 Plex 服务器上托管的媒体，请使用[**播放指定媒体**](/home-assistant/actions/media_player.play_media/)动作，并选择您的 Plex 媒体播放器作为目标。您可以播放音乐、播放列表、电视剧集、电影以及来自 Plex 媒体库的搜索结果。
 
 要在自动化或脚本中使用此动作：
 
@@ -317,9 +317,9 @@ action: |
 
 1. 您的 Plex 服务器已启用远程访问。
 2. Sonos 扬声器已链接到您的 Plex 账户。有关设置说明，请参阅[使用 Plex 应用控制 Sonos 播放](https://support.plex.tv/articles/control-sonos-playback-with-a-plex-app/)。
-3. 已配置 [Sonos](/integrations/sonos/) 集成。
+3. 已配置 [Sonos](/home-assistant/integrations/sonos/) 集成。
 
-调用[播放指定媒体](/actions/media_player.play_media/)动作，使用 Sonos 集成设备的 `entity_id`，并将 `media_content_type` 以 `plex://` 为前缀。有效的 `media_content_type` 值为 `music` 和 `playlist`。
+调用[播放指定媒体](/home-assistant/actions/media_player.play_media/)动作，使用 Sonos 集成设备的 `entity_id`，并将 `media_content_type` 以 `plex://` 为前缀。有效的 `media_content_type` 值为 `music` 和 `playlist`。
 
 ### 动作：在 Sonos 扬声器上播放 Plex 曲目
 

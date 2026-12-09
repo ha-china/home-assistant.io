@@ -59,7 +59,7 @@ info:
 
 如果启用了自动设置，`ihc` 集成将自动查找 IHC 产品并将其作为设备插入 Home Assistant。要禁用此功能，请将 auto_setup 设置为 false。有关可自动识别的 IHC 产品列表，请参阅各个设备类型的说明。
 
-组件将获得一个默认名称，该名称由 IHC 组和 IHC 资源 id 组合而成。如果您想更改显示名称，请使用[自定义实体（entity）](/docs/configuration/customizing-entities/)。
+组件将获得一个默认名称，该名称由 IHC 组和 IHC 资源 id 组合而成。如果您想更改显示名称，请使用[自定义实体（entity）](/home-assistant/docs/configuration/customizing-entities/)。
 
 ## 手动设置
 
@@ -127,7 +127,7 @@ binary_sensor:
       required: false
       type: string
     type:
-      description: 二进制传感器类型。可用类型请参阅 [Home Assistant 二进制传感器](/integrations/binary_sensor/)。
+      description: 二进制传感器类型。可用类型请参阅 [Home Assistant 二进制传感器](/home-assistant/integrations/binary_sensor/)。
       required: false
       type: string
     note:

@@ -414,7 +414,7 @@ ElkM1 集成支持以下事件：`elkm1.keypad_key_pressed`。每当在 ElkM1 �
 
 ## 调试
 
-如果你遇到 ElkM1 集成问题，调试日志可帮助识别问题。有关启用调试日志的详细说明，请参阅[启用调试日志](/docs/configuration/troubleshooting/#enabling-debug-logging)。
+如果你遇到 ElkM1 集成问题，调试日志可帮助识别问题。有关启用调试日志的详细说明，请参阅[启用调试日志](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)。
 
 或者，你可以在 {% term "`configuration.yaml`" %} 文件中手动启用调试日志：
 

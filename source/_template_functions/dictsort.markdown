@@ -98,7 +98,7 @@ output: "[('kitchen', 22.5), ('living_room', 21.3), ('bedroom', 19.8)]"
 ## 须知
 
 - 返回的是 `(key, value)` 元组的列表，而不是字典。使用 `result[0][0]` 访问第一个键。
-- 默认不区分大小写，这与 [`sort`](/template-functions/sort/) 不同。传入 `case_sensitive=true` 以匹配精确大小写。
+- 默认不区分大小写，这与 [`sort`](/home-assistant/template-functions/sort/) 不同。传入 `case_sensitive=true` 以匹配精确大小写。
 - 对混合类型的值（字符串和数字混在一起）排序会引发错误。
 
 {% include template_functions/try_it.md %}

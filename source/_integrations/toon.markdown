@@ -53,7 +53,7 @@ client_secret:
 
 {% details "I have manually disabled My Home Assistant" %}
 
-如果您的安装中没有 [My Home Assistant](/integrations/my)，
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
 您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为回调 URL。
 
 `<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
@@ -75,7 +75,7 @@ Toon 集成提供以下二进制传感器：
 - OpenTherm Connection*（仅限 OpenTherm）
 - Thermostat Program Override*
 
-标记为 `*` 的二进制传感器[默认已禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，但可以在 UI 中通过点击设备并启用特定实体来启用。
+标记为 `*` 的二进制传感器[默认已禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，但可以在 UI 中通过点击设备并启用特定实体来启用。
 
 ## 气候
 

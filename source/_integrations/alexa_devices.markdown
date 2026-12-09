@@ -48,7 +48,7 @@ Home Assistant 中支持以下设备系列：
 
 ## 通知
 
-该集成为支持通知的设备创建 **Speak** 和 **Announce** 通知实体。要让设备说出某些内容，请使用通用的 [`notify.send_message`](/integrations/notify/) 动作，并以其中一个实体为目标。
+该集成为支持通知的设备创建 **Speak** 和 **Announce** 通知实体。要让设备说出某些内容，请使用通用的 [`notify.send_message`](/home-assistant/integrations/notify/) 动作，并以其中一个实体为目标。
 
 **Speak** 实体在设备上大声朗读您的消息。**Announce** 实体先播放 Alexa 通知提示音，然后朗读您的消息。
 

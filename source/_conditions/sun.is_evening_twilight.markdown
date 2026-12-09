@@ -9,7 +9,7 @@ related_conditions:
   - sun.is_night
 ---
 
-**处于傍晚暮色**（It is evening twilight）条件在日落后天色逐渐变暗的时段内通过，此时太阳已在地平线以下，但天空尚未完全变黑。你可以匹配任意傍晚暮色，也可以将其限定为特定阶段：民用（civil）、航海（nautical）或天文（astronomical）。Home Assistant 会根据你的[家庭位置](/docs/configuration/basic/)进行计算。
+**处于傍晚暮色**（It is evening twilight）条件在日落后天色逐渐变暗的时段内通过，此时太阳已在地平线以下，但天空尚未完全变黑。你可以匹配任意傍晚暮色，也可以将其限定为特定阶段：民用（civil）、航海（nautical）或天文（astronomical）。Home Assistant 会根据你的[家庭位置](/home-assistant/docs/configuration/basic/)进行计算。
 
 可以使用它在日落后的这段时间运行自动化，例如在天色渐暗时切换到夜间照明或关闭百叶窗。
 
@@ -69,8 +69,8 @@ type:
 ## 了解更多
 
 - 此条件不使用目标。它会检查你配置的家庭位置处的太阳状态。
-- 傍晚暮色是一天中下沉的一侧。日出前对应的时段是[处于清晨暮色](/conditions/sun.is_morning_twilight/)。
-- 各阶段是依次进行的：日落后先是民用，然后是航海，接着是天文，最后是[处于夜晚](/conditions/sun.is_night/)。**Any** 涵盖全部三个阶段。
+- 傍晚暮色是一天中下沉的一侧。日出前对应的时段是[处于清晨暮色](/home-assistant/conditions/sun.is_morning_twilight/)。
+- 各阶段是依次进行的：日落后先是民用，然后是航海，接着是天文，最后是[处于夜晚](/home-assistant/conditions/sun.is_night/)。**Any** 涵盖全部三个阶段。
 - 暮色的时长会随季节和纬度变化。在极地附近，某些日子可能不会出现某个阶段，此时该条件不会通过。
 
 {% include conditions/try_it.md %}

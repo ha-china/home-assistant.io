@@ -55,7 +55,7 @@ behavior:
   default: any
 for:
   description: >
-    警报必须已处于度假模式布防状态多长时间，条件才通过。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    警报必须已处于度假模式布防状态多长时间，条件才通过。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,8 +68,8 @@ for:
 ## 温馨提示
 
 {% include conditions/unavailable_targets.md entities="alarm panels" %}
-- 如果你想检查警报是否以任意模式布防（而不仅是度假模式），请使用[警报已布防](/conditions/alarm_control_panel.is_armed/)。
-- 要检查相反的状态，请使用[警报已撤防](/conditions/alarm_control_panel.is_disarmed/)。
+- 如果你想检查警报是否以任意模式布防（而不仅是度假模式），请使用[警报已布防](/home-assistant/conditions/alarm_control_panel.is_armed/)。
+- 要检查相反的状态，请使用[警报已撤防](/home-assistant/conditions/alarm_control_panel.is_disarmed/)。
 
 {% include conditions/try_it.md %}
 

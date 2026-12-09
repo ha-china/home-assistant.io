@@ -8,7 +8,7 @@ ha_domain: snooz
 
 {% include integrations/config_flow.md %}
 
-启用 [蓝牙](/integrations/bluetooth) 集成并正常工作后，SNOOZ 集成会自动发现设备。
+启用 [蓝牙](/home-assistant/integrations/bluetooth) 集成并正常工作后，SNOOZ 集成会自动发现设备。
 
 ## 支持的设备
 
@@ -27,7 +27,7 @@ ha_domain: snooz
 2. 按住电源按钮，直到所有按钮开始闪烁（约 5 秒）。
 
 <p class='img'>
-  <img src='/images/integrations/snooz/pairing_mode.jpg' alt='SNOOZ White Noise Machine 的俯视图，突出显示了电源按钮。'>
+  <img src='/home-assistant/images/integrations/snooz/pairing_mode.jpg' alt='SNOOZ White Noise Machine 的俯视图，突出显示了电源按钮。'>
 </p>
 
 ## 支持的功能

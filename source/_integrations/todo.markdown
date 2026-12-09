@@ -13,7 +13,7 @@ related:
 
 {% include integrations/building_block_integration.md %}
 
-例如，[本地待办](/integrations/local_todo/) 是一个完全本地的集成，可在您的 Home Assistant 实例中创建待办列表和任务；[购物清单](/integrations/shopping_list) 专门用于购物，可以通过 Assist 添加条目；或者其他集成则与提供待办列表数据的在线服务协同工作。
+例如，[本地待办](/home-assistant/integrations/local_todo/) 是一个完全本地的集成，可在您的 Home Assistant 实例中创建待办列表和任务；[购物清单](/home-assistant/integrations/shopping_list) 专门用于购物，可以通过 Assist 添加条目；或者其他集成则与提供待办列表数据的在线服务协同工作。
 
 ## 查看和管理待办列表
 

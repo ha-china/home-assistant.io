@@ -139,7 +139,7 @@ ignore_attributes:
 component_config:
   type: string
   required: false
-  description: 此属性包含集成特定的覆盖值。格式请参阅 [在 YAML 中编辑实体设置](/integrations/homeassistant/#editing-entity-settings-in-yaml)。
+  description: 此属性包含集成特定的覆盖值。格式请参阅 [在 YAML 中编辑实体设置](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_measurement:
       type: string
@@ -152,7 +152,7 @@ component_config:
 component_config_domain:
   type: string
   required: false
-  description: 此属性包含域特定的集成覆盖值。格式请参阅 [在 YAML 中编辑实体设置](/integrations/homeassistant/#editing-entity-settings-in-yaml)。
+  description: 此属性包含域特定的集成覆盖值。格式请参阅 [在 YAML 中编辑实体设置](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_measurement:
       type: string
@@ -165,7 +165,7 @@ component_config_domain:
 component_config_glob: 
   type: string
   required: false
-  description: 此属性包含集成特定的覆盖值。格式请参阅 [在 YAML 中编辑实体设置](/integrations/homeassistant/#editing-entity-settings-in-yaml)。
+  description: 此属性包含集成特定的覆盖值。格式请参阅 [在 YAML 中编辑实体设置](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml)。
   keys:
     override_measurement:
       type: string
@@ -412,11 +412,11 @@ queries:
       required: true
     where:
       type: template
-      description: 定义数据选择子句（查询的 where 子句）。这支持[模板](/docs/templating/syntax/)。
+      description: 定义数据选择子句（查询的 where 子句）。这支持[模板](/home-assistant/docs/templating/syntax/)。
       required: true
     value_template:
       type: template
-      description: 定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)以从负载中提取值。
+      description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)以从负载中提取值。
       required: false
     database:
       type: string
@@ -462,7 +462,7 @@ queries_flux:
       default: now()
     query:
       type: template
-      description: "用于获取所需数据的一个或多个 flux 过滤器。这些过滤器应将结果集限制为一个表，否则第一个表之后的任何表都将被忽略。你的查询不应以管道符（`|>`）开头或结尾。这支持[模板](/docs/templating/syntax/)。"
+      description: "用于获取所需数据的一个或多个 flux 过滤器。这些过滤器应将结果集限制为一个表，否则第一个表之后的任何表都将被忽略。你的查询不应以管道符（`|>`）开头或结尾。这支持[模板](/home-assistant/docs/templating/syntax/)。"
       required: true
     group_function:
       type: string
@@ -470,7 +470,7 @@ queries_flux:
       required: false
     value_template:
       type: template
-      description: 定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)以从负载中提取值。请注意，`value` 将被设置为查询输出中 `_value` 字段的值。
+      description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)以从负载中提取值。请注意，`value` 将被设置为查询输出中 `_value` 字段的值。
       required: false
     bucket:
       type: string
@@ -560,7 +560,7 @@ The `entity_id` tag holds the part of the entity ID after the dot, such as `mult
 To find the data of an entity in InfluxDB or in tools like Grafana, filter on both the `domain` and `entity_id` tags instead of the `friendly_name` attribute.
 The `friendly_name` changes when you rename the entity or its device, while the entity ID stays the same.
 
-If you want a readable name of your own that stays the same, add a custom attribute to the entity with [`customize`](/integrations/homeassistant/#editing-entity-settings-in-yaml), and add that attribute to `tags_attributes`.
+If you want a readable name of your own that stays the same, add a custom attribute to the entity with [`customize`](/home-assistant/integrations/homeassistant/#editing-entity-settings-in-yaml), and add that attribute to `tags_attributes`.
 For example:
 
 ```yaml

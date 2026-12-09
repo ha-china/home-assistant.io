@@ -22,7 +22,7 @@ description: "测试一个或多个实体的功率值。"
    1. 选择读数必须**高于**、**低于**、**在范围内**还是**在范围外**阈值。
    2. 选择**数字**或**实体**：
       - **数字**：输入固定的功率值。对于**在范围内**或**在范围外**，请输入下限和上限。
-      - **实体**：使用传感器实体或用户创建的[数字辅助元素](/integrations/input_number/)作为阈值。
+      - **实体**：使用传感器实体或用户创建的[数字辅助元素](/home-assistant/integrations/input_number/)作为阈值。
 7. 在**条件通过条件**下（参见[行为](#behavior-with-multiple-targets)），选择多个目标传感器的行为方式。默认为**任意**。
 8. 在**至少持续**下，设置读数必须满足阈值多长时间后条件才通过。保持为零则立即通过。
 9. 选择**保存**。
@@ -38,7 +38,7 @@ Threshold type:
     - **在范围内**包含两个边界。
     - **在范围外**排除两个边界。等于任一边界的读数不会通过。
 
-    选择**数字**以输入固定的功率值，或选择**实体**以使用传感器或用户创建的[数字辅助元素](/integrations/input_number/)作为动态阈值。
+    选择**数字**以输入固定的功率值，或选择**实体**以使用传感器或用户创建的[数字辅助元素](/home-assistant/integrations/input_number/)作为动态阈值。
 Condition passes if:
   description: |
     当目标为多个实体时，控制结果的组合方式：
@@ -134,7 +134,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 读数必须满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 要求读数保持在范围内 5 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 读数必须满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 要求读数保持在范围内 5 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -146,8 +146,8 @@ for:
 
 ## 了解更多
 
-- 使用**功率值**检查条件运行时的当前负载。如果您想在读数变化或越过阈值时做出反应，请使用[功率变化](/triggers/power.changed/)或[功率越过阈值](/triggers/power.crossed_threshold/)。
-- 支持的阈值可以使用固定值、具有功率设备类别的传感器、具有功率设备类别的数字实体，或来自[数字输入集成](/integrations/input_number/)的用户创建的 {% term helper %}。
+- 使用**功率值**检查条件运行时的当前负载。如果您想在读数变化或越过阈值时做出反应，请使用[功率变化](/home-assistant/triggers/power.changed/)或[功率越过阈值](/home-assistant/triggers/power.crossed_threshold/)。
+- 支持的阈值可以使用固定值、具有功率设备类别的传感器、具有功率设备类别的数字实体，或来自[数字输入集成](/home-assistant/integrations/input_number/)的用户创建的 {% term helper %}。
 - 支持的功率单位有 `mW`、`W`、`kW`、`MW`、`GW`、`TW` 和 `BTU/h`。
 {% include conditions/unavailable_targets.md entities="sensors" %}
 - 当您使用传感器或辅助元素作为动态阈值时，其当前值会在条件运行时读取。

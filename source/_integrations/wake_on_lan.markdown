@@ -15,7 +15,7 @@ related:
 - 通过 YAML 配置启用的[开关（switch）](#switch)
 
 {% tip %}
-如果不想使用 YAML 来实现开关，可以考虑使用[模板开关辅助元素（template switch helper）](/integrations/template/#switch)。使用 Wake on LAN 按钮作为打开动作，使用 [ping](/integrations/ping) 传感器获取状态，并使用第三个服务作为关闭动作。
+如果不想使用 YAML 来实现开关，可以考虑使用[模板开关辅助元素（template switch helper）](/home-assistant/integrations/template/#switch)。使用 Wake on LAN 按钮作为打开动作，使用 [ping](/home-assistant/integrations/ping) 传感器获取状态，并使用第三个服务作为关闭动作。
 {% endtip %}
 
 {% include integrations/config_flow.md %}
@@ -33,7 +33,7 @@ Broadcast port:
 
 ## 集成服务
 
-如果只想使用[发送魔术数据包](/actions/wake_on_lan.send_magic_packet/)动作，而不使用按钮或开关，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
+如果只想使用[发送魔术数据包](/home-assistant/actions/wake_on_lan.send_magic_packet/)动作，而不使用按钮或开关，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -81,7 +81,7 @@ host:
   required: false
   type: string
 turn_off:
-  description: 定义开关关闭时要运行的[动作](/getting-started/automation/)。
+  description: 定义开关关闭时要运行的[动作](/home-assistant/getting-started/automation/)。
   required: false
   type: string
 broadcast_address:

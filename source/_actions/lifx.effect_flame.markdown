@@ -12,7 +12,7 @@ related_actions:
 
 使用此动作在矩阵型 LIFX 灯（如 LIFX Tile 或 Candle）上启动基于固件的火焰效果。该效果会让温暖、摇曳的火焰在灯上流动，非常适合壁炉架、餐桌或房间里的温馨角落。
 
-火焰效果在灯本身上运行，因此即使 Home Assistant 重启，效果也会继续。要停止效果，请使用[停止效果](/actions/lifx.effect_stop/)。
+火焰效果在灯本身上运行，因此即使 Home Assistant 重启，效果也会继续。要停止效果，请使用[停止效果](/home-assistant/actions/lifx.effect_stop/)。
 
 {% include actions/ui_header.md %}
 
@@ -74,10 +74,10 @@ power_on:
 
 - 只有矩阵型灯支持火焰效果，即 LIFX Tile、Candle、Path、Spot、Tube、Luna、Mirror 和 Ceiling。如果您的目标还包含其他 LIFX 灯，这些灯将被跳过，动作的其余部分仍会运行。
 - 当您按实体指定灯的目标，而其中没有 LIFX 灯时，动作会失败并显示消息 "The targets of action lifx.effect_flame include no LIFX light"。如果其中包含 LIFX 灯但没有矩阵型灯，则会失败并显示 "The targets of action lifx.effect_flame include no LIFX matrix light"。当您改为指定区域、楼层、设备或标签时，无法运行该效果的灯将保持原样，不会返回错误。
-- 火焰效果使用其自带的内置颜色，因此没有主题或调色板选项。如果您想自行选择颜色，请改用 [Morph 效果](/actions/lifx.effect_morph/)。
+- 火焰效果使用其自带的内置颜色，因此没有主题或调色板选项。如果您想自行选择颜色，请改用 [Morph 效果](/home-assistant/actions/lifx.effect_morph/)。
 - **Power on** 默认开启，因此处于关闭状态的灯会在效果开始前被打开。
-- 要停止动画，请使用[停止效果](/actions/lifx.effect_stop/)。
-- 您也可以通过调用[打开灯](/actions/light.turn_on/)并将效果设置为 `effect_flame`，以默认选项启动此效果。
+- 要停止动画，请使用[停止效果](/home-assistant/actions/lifx.effect_stop/)。
+- 您也可以通过调用[打开灯](/home-assistant/actions/light.turn_on/)并将效果设置为 `effect_flame`，以默认选项启动此效果。
 
 {% include actions/try_it.md %}
 

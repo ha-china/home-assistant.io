@@ -6,7 +6,7 @@ ha_domain: smart_meter_texas
 
 [Smart Meter Texas](https://www.smartmetertexas.com/) {% term integration %} 允许德克萨斯州居民将其电表集成到 Home Assistant 中。此集成将为每个电表创建一个显示当前读数的传感器。
 
-这个传感器本身并不特别有用。但是，结合 [`utility_meter`](/integrations/utility_meter/) 传感器，您可以获取例如一个月内的用电量。
+这个传感器本身并不特别有用。但是，结合 [`utility_meter`](/home-assistant/integrations/utility_meter/) 传感器，您可以获取例如一个月内的用电量。
 
 ## 设置
 

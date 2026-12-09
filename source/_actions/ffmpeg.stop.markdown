@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作停止 FFmpeg 传感器。传感器将停止分析其摄像头或音频流，同时还能节省 FFmpeg 占用的处理能力。
 
-此动作适用于 [FFmpeg motion](/integrations/ffmpeg_motion/) 和 [FFmpeg noise](/integrations/ffmpeg_noise/) 集成的二进制传感器，它们使用 [FFmpeg](/integrations/ffmpeg/) 来分析摄像头或音频流。
+此动作适用于 [FFmpeg motion](/home-assistant/integrations/ffmpeg_motion/) 和 [FFmpeg noise](/home-assistant/integrations/ffmpeg_noise/) 集成的二进制传感器，它们使用 [FFmpeg](/home-assistant/integrations/ffmpeg/) 来分析摄像头或音频流。
 
 {% include actions/ui_header.md %}
 

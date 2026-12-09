@@ -9,21 +9,21 @@ description: "在 Home Assistant 中设置存在检测，以便在人们到家�
 - 当你下班离开时打开空调
 
 <p class='img'>
-    <img src="/images/dashboards/map-card.png" alt="Screenshot of the Map dashboard in Home Assistant showing four people, two of them at the home zone, one at a shop zone, and one on their own."/>
+    <img src="/home-assistant/images/dashboards/map-card.png" alt="Screenshot of the Map dashboard in Home Assistant showing four people, two of them at the home zone, one at a shop zone, and one on their own."/>
     地图仪表盘，显示一个家庭地理位置区域、一个商店地理位置区域以及四个人的位置。
 </p>
 
 ## 关于设置地理位置区域存在检测
 
-设置地理位置区域存在检测有多种方法。一种方法是在手机上运行一个应用，向你的 Home Assistant 实例发送详细的位置信息。另一种检测存在的方法是检查哪些 {% term devices %} 连接到了网络。如果你有一台[受支持的路由器](/integrations/category/presence_location/network_presence/)，就可以这样做。通过利用路由器已经掌握的信息，你可以检测人们是否在家。
+设置地理位置区域存在检测有多种方法。一种方法是在手机上运行一个应用，向你的 Home Assistant 实例发送详细的位置信息。另一种检测存在的方法是检查哪些 {% term devices %} 连接到了网络。如果你有一台[受支持的路由器](/home-assistant/integrations/category/presence_location/network_presence/)，就可以这样做。通过利用路由器已经掌握的信息，你可以检测人们是否在家。
 
 ## 使用手机添加地理位置区域存在检测
 
 ### 前提条件
 
-- [已安装 Home Assistant](/installation/)
-- [已完成入门引导步骤](/getting-started/onboarding/)
-- [已启用远程访问](/docs/configuration/remote/)
+- [已安装 Home Assistant](/home-assistant/installation/)
+- [已完成入门引导步骤](/home-assistant/getting-started/onboarding/)
+- [已启用远程访问](/home-assistant/docs/configuration/remote/)
   - 最简单的方法是启用
     - [Home Assistant Link](https://nabucasa.com/config/)
 - 手机：
@@ -53,7 +53,7 @@ description: "在 Home Assistant 中设置存在检测，以便在人们到家�
      - 打开**属性**列表，查看手机的**纬度**、**经度**以及信息的**来源**。
      - 来源是该设备的 `device_tracker` 实体，例如 `device_tracker.pixel_7_pro`。
 5. 要查看实体详情和历史记录，请前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}，在搜索框中输入 `devi`，然后从列表中选择你的 `device_tracker` 实体。
-6. 检查你的[地理位置区域](/integrations/zone/)，为自动化做好准备。
+6. 检查你的[地理位置区域](/home-assistant/integrations/zone/)，为自动化做好准备。
    - 你的家庭地理位置区域在入门引导时已设置，但你可以编辑它。
    - 如果你想基于其他地理位置区域进行自动化，可以添加其他区域。
      - 例如，如果你想在离开办公室时启动供暖，可以添加一个名为 **Office** 的地理位置区域。

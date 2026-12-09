@@ -60,8 +60,8 @@ behavior:
 ## 了解更多
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 要检查当前是否检测到一氧化碳，请使用[一氧化碳检测](/conditions/air_quality.is_co_detected/)。
-- 要检查实际的一氧化碳浓度，请使用[一氧化碳数值](/conditions/air_quality.is_co_value/)。
+- 要检查当前是否检测到一氧化碳，请使用[一氧化碳检测](/home-assistant/conditions/air_quality.is_co_detected/)。
+- 要检查实际的一氧化碳浓度，请使用[一氧化碳数值](/home-assistant/conditions/air_quality.is_co_value/)。
 
 {% include conditions/try_it.md %}
 

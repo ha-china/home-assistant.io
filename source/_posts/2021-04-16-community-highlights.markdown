@@ -31,7 +31,7 @@ og_image: /images/blog/2021-04-16-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/maxwroc/battery-state-card" target="_blank">
         <img
-            src='/images/blog/2021-04-16-community-highlights/battery.png'
+            src='/home-assistant/images/blog/2021-04-16-community-highlights/battery.png'
             alt="Preview from battery state card"
             style='border: 0;box-shadow: none;width:90%;margin-bottom:10px;'
         />
@@ -47,7 +47,7 @@ og_image: /images/blog/2021-04-16-community-highlights/social.png
 本周我们同样带来了一个新的 Lovelace 仪表盘，为你提供满满的灵感 😄 这次是 [FreakLikeMe0991](https://www.reddit.com/user/FreakLikeMe0991/) 的仪表盘，与上周的仪表盘一样，它主要侧重于在移动设备上的使用。
 
 <blockquote class="reddit-card" data-card-created="1618574623"><a href="https://www.reddit.com/r/homeassistant/comments/mpiqak/new_3_click_mobile_dashboard_work_in_progress/">New &gt;3 Click Mobile Dashboard - Work in Progress</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script><br>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script><br>
 
 你也想让自己的仪表盘出现在社区精选中吗？把它发布到 [Reddit][reddit] 上，说不定我会在下一期中选中它。
 
@@ -56,14 +56,14 @@ og_image: /images/blog/2021-04-16-community-highlights/social.png
 我们还在[社区论坛][community]上发现了一个非常酷的项目，那就是由 [smowk](https://community.home-assistant.io/u/smowk) 制作的 Holodeck：一个位于你厨房中的智能助手。它可以将图像（例如 Lovelace 仪表盘或烹饪视频）投影到你的厨房橱柜上，并且可以通过语音进行操作。你可以在[这里][community_project]了解更多相关信息。
 
 <blockquote class="imgur-embed-pub" lang="en" data-id="a/jIgBmiQ"  >
-    <a href="//imgur.com/a/jIgBmiQ">HOLODECK</a>
-</blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>
+    <a href="/home-assistant//imgur.com/a/jIgBmiQ">HOLODECK</a>
+</blockquote><script async src="/home-assistant//s.imgur.com/min/embed.js" charset="utf-8"></script>
 
 ## 有下一期的建议吗？
 
 你是否见过（或制作过）一些使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、与众不同或搞笑的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

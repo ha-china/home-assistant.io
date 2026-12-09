@@ -17,21 +17,21 @@ ha_domain: gpslogger
 启动后，进入 **General Options**（常规选项）。启用 **Start on bootup**（开机启动）和 **Start on app launch**（应用启动时开始）。
 
 <p class='img'>
-  <img width='300' src='/images/integrations/gpslogger/settings.png' />
+  <img width='300' src='/home-assistant/images/integrations/gpslogger/settings.png' />
   GPSLogger 设置
 </p>
 
 进入 **Logging details**（日志详情），禁用 **Log to GPX**（记录到 GPX）。启用 **Log to custom URL**（记录到自定义 URL）。
 
 <p class='img'>
-  <img width='300' src='/images/integrations/gpslogger/logging-details.png' />
+  <img width='300' src='/home-assistant/images/integrations/gpslogger/logging-details.png' />
   日志详情
 </p>
 
 启用后，应用会立即带您进入 **Log to custom URL**（记录到自定义 URL）设置。
 
 <p class='img'>
-  <img width='300' src='/images/integrations/gpslogger/custom-url.png' />
+  <img width='300' src='/home-assistant/images/integrations/gpslogger/custom-url.png' />
   记录到自定义 URL 详情
 </p>
 
@@ -77,7 +77,7 @@ Content-Type: application/x-www-form-urlencoded
 如果您的电池电量消耗过快，您可以在 **Performance**（性能）下调整 GPSLogger 的性能。
 
 <p class='img'>
-  <img width='300' src='/images/integrations/gpslogger/performance.png' />
+  <img width='300' src='/home-assistant/images/integrations/gpslogger/performance.png' />
   性能
 </p>
 

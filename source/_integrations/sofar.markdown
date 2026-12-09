@@ -10,7 +10,7 @@ ha_domain: sofar
 
 **Sofar** 集成将逆变器自身的测量数据引入 Home Assistant，使太阳能系统成为您可以构建自动化的对象，而不是只能在厂商应用中查看的东西：
 
-- 将太阳能发电量显示在[能源仪表盘](/docs/energy/)上。将逆变器自身的发电、购电、售电和电池能量总量输入 Home Assistant 的能源仪表盘，这些数据是在逆变器处实测的，而非估算值。
+- 将太阳能发电量显示在[能源仪表盘](/home-assistant/docs/energy/)上。将逆变器自身的发电、购电、售电和电池能量总量输入 Home Assistant 的能源仪表盘，这些数据是在逆变器处实测的，而非估算值。
 - 利用太阳能盈余运行电器。当逆变器报告的发电量超过家庭用电量时启动洗碗机或洗衣机，并根据发电量的升降调整汽车充电器的功率。
 - 围绕电池进行自动化。使用电池的荷电状态来决定何时运行大功率负载、何时为晚间保留电量，以及何时发出储备电量即将耗尽的警告。
 - 在问题发生的当天就发现它。故障二进制传感器、故障事件和系统状态传感器可以将静默的欠发电串或跳闸的逆变器转化为通知，而不是让您在月度收益中几周后才发现问题。
@@ -46,7 +46,7 @@ ha_domain: sofar
 
 如果逆变器有相关设置，还需要在逆变器上启用 Modbus。
 
-有关每种连接方式的帮助，例如设置 ESPHome 串行代理、Modbus 网关或串行设备服务器，请参阅[设置使用 Modbus 的设备集成](/connectivity/modbus/#setting-up-a-device-integration-that-uses-modbus)。
+有关每种连接方式的帮助，例如设置 ESPHome 串行代理、Modbus 网关或串行设备服务器，请参阅[设置使用 Modbus 的设备集成](/home-assistant/connectivity/modbus/#setting-up-a-device-integration-that-uses-modbus)。
 
 {% include integrations/config_flow.md %}
 
@@ -100,8 +100,8 @@ Modbus unit ID:
 
 ### 二进制传感器
 
-- **有功功率限制已启用**：逆变器当前是否正在应用有功功率限制，而不是不受限制地发电。由[设置有功功率限制](/actions/sofar.set_active_power_limit/)动作设置，即使此开关关闭，该动作仍会写入限制值，但在重新启用之前逆变器会忽略它。默认禁用。
-- **故障**：每个故障类别对应一个诊断二进制传感器，例如电网、电池、热学或通信。如果该类别中任何底层故障位当前处于活动状态，则该传感器开启。故障按类别而非按厂商寄存器分组，因为单个寄存器可能同时包含来自多个类别的故障。汇流箱、组串保险丝、输入保险丝和 AFCI（电弧故障断路器）故障[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为光伏和混合逆变器没有这些硬件。集成的诊断下载包含当前所有活动故障的完整解码列表。
+- **有功功率限制已启用**：逆变器当前是否正在应用有功功率限制，而不是不受限制地发电。由[设置有功功率限制](/home-assistant/actions/sofar.set_active_power_limit/)动作设置，即使此开关关闭，该动作仍会写入限制值，但在重新启用之前逆变器会忽略它。默认禁用。
+- **故障**：每个故障类别对应一个诊断二进制传感器，例如电网、电池、热学或通信。如果该类别中任何底层故障位当前处于活动状态，则该传感器开启。故障按类别而非按厂商寄存器分组，因为单个寄存器可能同时包含来自多个类别的故障。汇流箱、组串保险丝、输入保险丝和 AFCI（电弧故障断路器）故障[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为光伏和混合逆变器没有这些硬件。集成的诊断下载包含当前所有活动故障的完整解码列表。
 
 ### 按钮
 
@@ -281,7 +281,7 @@ automation: |
 2. For a network connection, confirm the host and port are correct, and that nothing else is holding open the same Modbus connection. A Solarman V5 data logger stick, such as the LSW-3, can't be used, as described under [Known limitations](#known-limitations).
 3. For a serial connection, confirm the serial port is correct.
 4. Check that Modbus is enabled on the inverter, if it has a setting for this.
-5. If it still fails, include the connection type, the connection settings, and the Modbus unit ID in the issue report. If the integration is already added, also enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), reproduce the failure, and include the log.
+5. If it still fails, include the connection type, the connection settings, and the Modbus unit ID in the issue report. If the integration is already added, also enable [debug logging](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), reproduce the failure, and include the log.
 
 ### 逆变器没有响应
 

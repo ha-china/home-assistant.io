@@ -82,7 +82,7 @@ behavior:
   default: any
 for:
   description: >
-    加湿器必须连续处于所选模式多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有接受的格式，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
+    加湿器必须连续处于所选模式多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有接受的格式，请参阅[自动化与脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -97,7 +97,7 @@ for:
 - 目标加湿器必须支持模式。
 - 可用模式完全取决于设备。请查看加湿器的文档或 Home Assistant 中实体的属性，以了解支持哪些模式。
 - 此条件检查加湿器*当前设置*的模式，而不是它是否正在该模式下主动运行。
-- 要改为检查一般的开/关状态，请使用[加湿器已开启](/conditions/humidifier.is_on/)。
+- 要改为检查一般的开/关状态，请使用[加湿器已开启](/home-assistant/conditions/humidifier.is_on/)。
 
 {% include conditions/try_it.md %}
 

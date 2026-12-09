@@ -7,14 +7,14 @@ ha_domain: traccar_server
 Traccar 使用 GPS 进行追踪，支持超过 1500 种不同类型的设备。您可以使用 Traccar Server 集成与您自己的 [Traccar Server](https://www.traccar.org/server/) 通信，该服务器也可以作为 [Home Assistant 附加组件](https://my.home-assistant.io/redirect/supervisor_addon/?addon=a0d7b954_traccar)使用。
 
 {% tip %}
-正在寻找如何在 Home Assistant 中通过 webhook 设置 Traccar Client 的文档？请参阅 [Traccar Client](/integrations/traccar/) 集成文档。
+正在寻找如何在 Home Assistant 中通过 webhook 设置 Traccar Client 的文档？请参阅 [Traccar Client](/home-assistant/integrations/traccar/) 集成文档。
 {% endtip %}
 
 {% include integrations/config_flow.md %}
 
 ## 事件
 
-Traccar Server 集成的选项允许您定义想要监听的事件列表。这些事件将作为[事件](/docs/configuration/events/)发送到 Home Assistant。
+Traccar Server 集成的选项允许您定义想要监听的事件列表。这些事件将作为[事件](/home-assistant/docs/configuration/events/)发送到 Home Assistant。
 
 所有事件都会以 `traccar_` 为前缀，后跟事件名称的 snake_case 形式。
 例如：
@@ -58,23 +58,23 @@ Attributes:
 
 Traccar Server 集成会为 Traccar Server 中注册的每个至少有过一次位置更新的设备创建设备。
 
-这些设备在 Home Assistant 中的表示将关联[实体（entity）](#entities)，您可以在[自动化](/docs/automation)、[脚本](/docs/script/)中使用它们，并在您的[仪表盘](/dashboards)上显示。
+这些设备在 Home Assistant 中的表示将关联[实体（entity）](#entities)，您可以在[自动化](/home-assistant/docs/automation)、[脚本](/home-assistant/docs/script/)中使用它们，并在您的[仪表盘](/home-assistant/dashboards)上显示。
 
 ## 实体
 
 Traccar Server 集成将创建以下域的实体：
 
-- [Binary Sensor](/integrations/binary_sensor)
-- [Device Tracker](/integrations/device_tracker)
-- [Sensor](/integrations/sensor)
+- [Binary Sensor](/home-assistant/integrations/binary_sensor)
+- [Device Tracker](/home-assistant/integrations/device_tracker)
+- [Sensor](/home-assistant/integrations/sensor)
 
 有关每个实体的更多详细信息，请参阅以下章节。
 
 ### Binary Sensor - Motion
 
-Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [binary_sensor](/integrations/binary_sensor) 实体，以显示 Traccar Server 报告的运动状态。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [binary_sensor](/home-assistant/integrations/binary_sensor) 实体，以显示 Traccar Server 报告的运动状态。
 
-此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 {% configuration_basic %}
 Name:
@@ -91,7 +91,7 @@ State:
 
 ### Binary Sensor - Status
 
-Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [binary_sensor](/integrations/binary_sensor) 实体，以显示 Traccar Server 报告的状态。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [binary_sensor](/home-assistant/integrations/binary_sensor) 实体，以显示 Traccar Server 报告的状态。
 
 此实体默认禁用。
 
@@ -110,7 +110,7 @@ State:
 
 ### Device Tracker
 
-Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [device tracker](/integrations/device_tracker) 实体。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [device tracker](/home-assistant/integrations/device_tracker) 实体。
 
 {% configuration_basic %}
 Name:
@@ -140,7 +140,7 @@ Tracker:
 
 ### Sensor - Address
 
-Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/integrations/sensor) 实体，以显示 Traccar Server 报告的地址。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，以显示 Traccar Server 报告的地址。
 
 此实体默认禁用。
 
@@ -159,7 +159,7 @@ State:
 
 ### Sensor - Altitude
 
-Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/integrations/sensor) 实体，以显示 Traccar Server 报告的海拔高度。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，以显示 Traccar Server 报告的海拔高度。
 
 此实体默认禁用。
 
@@ -178,7 +178,7 @@ State:
 
 ### Sensor - Battery
 
-Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/integrations/sensor) 实体，以显示 Traccar Server 报告的剩余电池电量百分比。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，以显示 Traccar Server 报告的剩余电池电量百分比。
 
 此实体默认禁用。
 
@@ -197,7 +197,7 @@ State:
 
 ### Sensor - Geofence
 
-Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/integrations/sensor) 实体，以显示 Traccar Server 报告的地理围栏。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，以显示 Traccar Server 报告的地理围栏。
 
 此实体默认禁用。
 
@@ -216,7 +216,7 @@ State:
 
 ### Sensor - Speed
 
-Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/integrations/sensor) 实体，以显示 Traccar Server 报告的速度。
+Traccar Server 集成会为 Traccar Server 中注册的每个设备创建一个 [sensor](/home-assistant/integrations/sensor) 实体，以显示 Traccar Server 报告的速度。
 
 此实体默认禁用。
 

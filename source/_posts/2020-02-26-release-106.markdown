@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2020-02-0.106/social.png
 ---
-<a href='/integrations/#version/0.106'><img src='/images/blog/2020-02-0.106/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.106'><img src='/home-assistant/images/blog/2020-02-0.106/components.png' style='border: 0;box-shadow: none;'></a>
 
 你好啊，Home Assistant Core 0.106！很高兴见到你 😃
 
@@ -20,12 +20,12 @@ og_image: /images/blog/2020-02-0.106/social.png
 
 ## 安全模式改进
 
-在 Home Assistant [0.105](/blog/2020/02/05/release-105/#safe-mode) 中，我们引入了安全模式。我们的目标是确保 Home Assistant 始终能够启动，并为你提供一个可以操作的界面。无论如何。
+在 Home Assistant [0.105](/home-assistant/blog/2020/02/05/release-105/#safe-mode) 中，我们引入了安全模式。我们的目标是确保 Home Assistant 始终能够启动，并为你提供一个可以操作的界面。无论如何。
 
 [@balloob] 在这个版本中一直忙于进一步改进这项功能，现在 Home Assistant 能够克服核心系统出现问题时的问题，甚至当 Lovelace 配置无法读取时也能应对。除此之外，安全模式的呈现方式也发生了变化，让你能立刻知道自己处于安全模式：
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.106/safe-mode-activated.png' alt='Screenshot of Home Assistant running in Safe Mode'></a>
+<img src='/home-assistant/images/blog/2020-02-0.106/safe-mode-activated.png' alt='Screenshot of Home Assistant running in Safe Mode'></a>
 Home Assistant 在安全模式下运行的截图。
 </p>
 
@@ -36,7 +36,7 @@ Home Assistant 在安全模式下运行的截图。
 
 这个版本让这一切变得简单多了。一个设备自动化的示例：
 <p class='img'>
-<img src='/images/blog/2020-02-0.106/brightness-step-device-automation.png' alt='Screenshot of a device automation with dimming lights'></a>
+<img src='/home-assistant/images/blog/2020-02-0.106/brightness-step-device-automation.png' alt='Screenshot of a device automation with dimming lights'></a>
 带有调光功能的设备自动化截图。
 </p>
 
@@ -49,7 +49,7 @@ Home Assistant 在安全模式下运行的截图。
 人员有了新的更多信息对话框。现在它们会在地图上显示该人员的位置，如果该人员不在某个地理位置区域内，你可以一键创建一个以该人员当前位置为中心的地理位置区域。
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.106/more-info-person.png' alt='Screenshot of the new more info for a person'></a>
+<img src='/home-assistant/images/blog/2020-02-0.106/more-info-person.png' alt='Screenshot of the new more info for a person'></a>
 人员的新更多信息对话框截图。
 </p>
 
@@ -60,11 +60,11 @@ Home Assistant 在安全模式下运行的截图。
 在这个版本中，面板现在包含所有实体，为你提供系统中所有可用实体的完整概览。你无法编辑所有实体，因为这要求实体具有唯一 ID。如果实体没有唯一 ID，铅笔图标将带有删除线。
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.106/entities.png' alt='Screenshot of uneditable entities in the configuration panel'></a>
+<img src='/home-assistant/images/blog/2020-02-0.106/entities.png' alt='Screenshot of uneditable entities in the configuration panel'></a>
 配置面板中不可编辑实体的截图。
 </p>
 
-由于所有实体现在都在此面板中可用，它不仅为你提供了所有可用实体的清晰概览；你还可以利用 [0.105](/blog/2020/02/05/release-105/) 版本中引入的"相关项目"功能来查看它们在哪里被使用！
+由于所有实体现在都在此面板中可用，它不仅为你提供了所有可用实体的清晰概览；你还可以利用 [0.105](/home-assistant/blog/2020/02/05/release-105/) 版本中引入的"相关项目"功能来查看它们在哪里被使用！
 
 ## 开发者工具面板更新
 
@@ -73,7 +73,7 @@ Home Assistant 在安全模式下运行的截图。
 两者现在都包含指向文档和我们 GitHub 问题跟踪器的链接。这让你在遇到集成问题时能够快速深入排查。
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.106/integrations-list.png' alt='Screenshot of the integrations list and an example log message'></a>
+<img src='/home-assistant/images/blog/2020-02-0.106/integrations-list.png' alt='Screenshot of the integrations list and an example log message'></a>
 集成列表和示例日志消息的截图。
 </p>
 
@@ -82,7 +82,7 @@ Home Assistant 在安全模式下运行的截图。
 我们的传感器卡片进行了样式更新。我们最初的设计来自 [Lovelace Mini Graph Card](https://github.com/kalkih/mini-graph-card)，现在已更新以匹配该卡片改进后的新外观。
 
 <p class='img'>
-<img src='/images/blog/2020-02-0.106/sensor-card.png' alt='Screenshot of the updated sensor card'></a>
+<img src='/home-assistant/images/blog/2020-02-0.106/sensor-card.png' alt='Screenshot of the updated sensor card'></a>
 更新后的传感器卡片截图。
 </p>
 
@@ -385,7 +385,7 @@ Home Assistant 在安全模式下运行的截图。
 
 ## 版本 0.106.3 - 3 月 2 日
 
-添加了 Coronavirus 集成，以帮助监测正在进行的疫情。[更多信息请见此处。](/blog/2020/03/02/release-106-3/)
+添加了 Coronavirus 集成，以帮助监测正在进行的疫情。[更多信息请见此处。](/home-assistant/blog/2020/03/02/release-106-3/)
 
 ## 版本 0.106.4 - 3 月 2 日
 

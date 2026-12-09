@@ -17,7 +17,7 @@ categories:
 本次发布为 [automation]（自动化）和 [group]（分组）的处理带来了巨大的改进。现在可以通过调用它们新的重载服务来重载这两者，而无需重启 Home Assistant。自动化可以直接从前端进行控制。
 
 <p class='img'>
-  <img src='/images/screenshots/automation-switches.png' />
+  <img src='/home-assistant/images/screenshots/automation-switches.png' />
 </p>
 
 ### Raspberry Pi 安装指南
@@ -34,7 +34,7 @@ categories:
 
 ### 所有更改
 
-<img src='/images/supported_brands/xbox-live.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='https://brands.home-assistant.io/automatic/icon.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/pi_hole.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
+<img src='/home-assistant/images/supported_brands/xbox-live.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='https://brands.home-assistant.io/automatic/icon.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/pi_hole.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
 - Light：为 Flux LED 添加了 bitfield，因为我们现在支持效果（[@tchellomello]）
 - Device tracker：[Owntracks] 航点导入（[@pavoni]）

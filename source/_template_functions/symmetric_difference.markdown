@@ -18,7 +18,7 @@ related_functions:
 
 `symmetric_difference` 模板函数返回一个列表，其中包含仅存在于两个列表之一、但不同时存在于两者中的项目。这就是集合的对称差集（symmetric difference）运算：它给出每个列表所独有的项目，并排除两个列表共有的项目。
 
-当您想找出两个集合之间发生了什么变化时，这非常有用。例如，您可以将今天的活跃 {% term devices %} 列表与昨天的进行比较，以查看哪些设备被添加或移除。或者，您可以比较两个组的成员，以找出哪些 {% term entities %} 是每个组所独有的。它实际上相当于在两个方向上组合两次 [`difference`](/template-functions/difference/) 调用的结果。由于它作为集合运算运行，因此结果中的重复项会被移除。
+当您想找出两个集合之间发生了什么变化时，这非常有用。例如，您可以将今天的活跃 {% term devices %} 列表与昨天的进行比较，以查看哪些设备被添加或移除。或者，您可以比较两个组的成员，以找出哪些 {% term entities %} 是每个组所独有的。它实际上相当于在两个方向上组合两次 [`difference`](/home-assistant/template-functions/difference/) 调用的结果。由于它作为集合运算运行，因此结果中的重复项会被移除。
 
 {% include template_functions/usage.md %}
 

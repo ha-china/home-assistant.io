@@ -69,7 +69,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 传感器必须保持干燥多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 传感器必须保持干燥多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -84,7 +84,7 @@ for:
 - 此触发器适用于具有 **moisture** 设备类别（device class）的二进制传感器，例如漏水传感器。
 - 处于 `unknown` 或 `unavailable` 状态的传感器不算作干燥。
 - 将 **For at least** 设置为几分钟，有助于避免在该区域仍然潮湿时对短暂的恢复做出反应。
-- 要在首次检测到水浸时做出反应，请使用[水浸检测](/triggers/moisture.detected/)。
+- 要在首次检测到水浸时做出反应，请使用[水浸检测](/home-assistant/triggers/moisture.detected/)。
 
 {% include triggers/try_it.md %}
 

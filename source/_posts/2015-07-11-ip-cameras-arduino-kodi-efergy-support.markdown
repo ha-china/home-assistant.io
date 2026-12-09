@@ -36,7 +36,7 @@ camera:
 <!--more-->
 
 __Arduino__
-<img src='/images/supported_brands/arduino.png' style='border:none; box-shadow: none; float: right;' height='50' /> Fabian 贡献了与 Arduino 对接的支持。这样你就可以通过 USB 连接 Arduino，将引脚暴露为传感器数据，并通过开关写入引脚。请查看[文档](/integrations/arduino/)获取详尽的入门指南。
+<img src='/home-assistant/images/supported_brands/arduino.png' style='border:none; box-shadow: none; float: right;' height='50' /> Fabian 贡献了与 Arduino 对接的支持。这样你就可以通过 USB 连接 Arduino，将引脚暴露为传感器数据，并通过开关写入引脚。请查看[文档](/home-assistant/integrations/arduino/)获取详尽的入门指南。
 
 ```yaml
 # Example configuration.yaml entry
@@ -62,7 +62,7 @@ sensor:
 ```
 
 __Kodi (XBMC)__
-<img src='/images/supported_brands/kodi.png' style='border:none; box-shadow: none; float: right;' height='50' /> Ettisan 为媒体播放器组件贡献了 Kodi (XBMC) 平台。这样你就可以跟踪正在播放的所有媒体，并对其进行控制。
+<img src='/home-assistant/images/supported_brands/kodi.png' style='border:none; box-shadow: none; float: right;' height='50' /> Ettisan 为媒体播放器组件贡献了 Kodi (XBMC) 平台。这样你就可以跟踪正在播放的所有媒体，并对其进行控制。
 
 ```yaml
 # Example configuration.yaml entry
@@ -75,7 +75,7 @@ media_player:
 ```
 
 __TP-Link__
-<img src='/images/supported_brands/tp-link.png' style='border:none; box-shadow: none; float: right;' width='150' /> Michael 为设备追踪器添加了 TP-Link 支持。这样如果你有 TP-Link 路由器，现在就可以检测在家状态。
+<img src='/home-assistant/images/supported_brands/tp-link.png' style='border:none; box-shadow: none; float: right;' width='150' /> Michael 为设备追踪器添加了 TP-Link 支持。这样如果你有 TP-Link 路由器，现在就可以检测在家状态。
 
 ```yaml
 # Example configuration.yaml entry
@@ -87,7 +87,7 @@ device_tracker:
 ```
 
 __Efergy 能源监测器__
-<img src='/images/supported_brands/efergy.png' style='border:none; box-shadow: none; float: right;' height='50' /> Miniconfig 贡献了对 [Efergy 电能表](https://efergy.com)的支持。要获取应用令牌，请登录你的 Efergy 账户，前往设置页面，点击 App tokens，然后点击"Add token"。
+<img src='/home-assistant/images/supported_brands/efergy.png' style='border:none; box-shadow: none; float: right;' height='50' /> Miniconfig 贡献了对 [Efergy 电能表](https://efergy.com)的支持。要获取应用令牌，请登录你的 Efergy 账户，前往设置页面，点击 App tokens，然后点击"Add token"。
 
 ```yaml
 # Example configuration.yaml entry

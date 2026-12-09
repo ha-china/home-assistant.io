@@ -86,7 +86,7 @@ notification_id:
 
 ## 显示运行时信息
 
-要显示运行时信息，请使用[模板](/docs/templating/)。
+要显示运行时信息，请使用[模板](/home-assistant/docs/templating/)。
 例如：
 
 {% example %}

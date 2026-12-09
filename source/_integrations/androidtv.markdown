@@ -119,7 +119,7 @@ ADB shell 开启命令:
 
 ## 启动和停止应用
 
-`media_player.select_source` 动作允许您在设备上启动应用。将应用 ID 作为 `source` 提供。您还可以通过在应用 ID 前加上 `!` 来停止应用。例如，您可以定义 [脚本](/docs/script/) 来按如下方式启动和停止 Netflix：
+`media_player.select_source` 动作允许您在设备上启动应用。将应用 ID 作为 `source` 提供。您还可以通过在应用 ID 前加上 `!` 来停止应用。例如，您可以定义 [脚本](/home-assistant/docs/script/) 来按如下方式启动和停止 Netflix：
 
 ```yaml
 start_netflix:
@@ -156,7 +156,7 @@ Android Debug Bridge {% term integration %} 通过定期轮询 Android / Fire TV
 - `'media_session_state'` = 尝试使用 `media_session_state` 属性来确定状态
 - `'audio_state'` = 尝试使用 `audio_state` 属性来确定状态
 
-要确定这些规则应该是什么，您可以使用 [ADB 命令](/actions/androidtv.adb_command/) 动作并搭配命令 `GET_PROPERTIES`。
+要确定这些规则应该是什么，您可以使用 [ADB 命令](/home-assistant/actions/androidtv.adb_command/) 动作并搭配命令 `GET_PROPERTIES`。
 
 ## 遥控器
 

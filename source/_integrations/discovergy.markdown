@@ -64,7 +64,7 @@ Password:
 
 ### 能源仪表盘
 
-此集成提供的总消耗量和总发电量传感器完全兼容 [Home Assistant 能源仪表盘](/docs/energy/)。
+此集成提供的总消耗量和总发电量传感器完全兼容 [Home Assistant 能源仪表盘](/home-assistant/docs/energy/)。
 
 - `sensor.electricity_example_street_11_total_consumption`（总消耗量）可以添加到“电网消耗”字段。
 - `sensor.electricity_example_street_11_total_production`（总发电量）可以添加到“回馈电网”字段。
@@ -129,7 +129,7 @@ automation:
 ### 缺少传感器
 
 - **发电量传感器**：电力发电量传感器仅适用于双向电表。如果您有此类电表但看不到它，请在 inexogy 门户中检查您的数据。
-- **分相传感器**：分相功率和电压传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，且并非所有电表都可用。您可以在集成页面的“实体”下启用它们。
+- **分相传感器**：分相功率和电压传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，且并非所有电表都可用。您可以在集成页面的“实体”下启用它们。
 
 ### 网络问题
 

@@ -65,7 +65,7 @@ output: "1.0 MiB"
 ## 须知
 
 - 默认使用十进制单位（1 kB = 1000 字节），而不是二进制单位。如需 KiB/MiB/GiB，请传入 `binary=true`。
-- 输入必须是字节数。请先用 [`int`](/template-functions/int/) 或 [`float`](/template-functions/float/) 转换状态字符串。
+- 输入必须是字节数。请先用 [`int`](/home-assistant/template-functions/int/) 或 [`float`](/home-assistant/template-functions/float/) 转换状态字符串。
 
 {% include template_functions/try_it.md %}
 

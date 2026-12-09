@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-06/social.png
 ---
-<a href='/integrations/#version/2021.6'><img src='/images/blog/2021-06/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.6'><img src='/home-assistant/images/blog/2021-06/social.png' style='border: 0;box-shadow: none;'></a>
 
 包罗万象。这可能是描述本次版本发布的最佳方式。这是一个内容丰富的版本，到处都有许多小的新功能！
 
@@ -52,11 +52,11 @@ Sonos 得到了相当多的关爱，Hue 现在支持推送更新，用户界面�
 不仅如此，[@spacegaier] 还增加了对在单个主题中同时支持深色和浅色模式的支持！这使得 Home Assistant 能够自动选择您自定义主题的深色或浅色模式。
 
 <p class='img'>
-<img src='/images/blog/2021-06/themes.png' alt='Screenshot of a custom theme supporting both light & dark mode'>
+<img src='/home-assistant/images/blog/2021-06/themes.png' alt='Screenshot of a custom theme supporting both light & dark mode'>
 同时支持浅色和深色模式的自定义主题截图。
 </p>
 
-如果您是主题开发者，可以在[前端文档](/integrations/frontend/#dark-mode-support)中找到有关其工作原理的更多信息。
+如果您是主题开发者，可以在[前端文档](/home-assistant/integrations/frontend/#dark-mode-support)中找到有关其工作原理的更多信息。
 
 哦，当然，您现有的所有主题仍将像以前一样正常工作。
 
@@ -67,7 +67,7 @@ Sonos 得到了相当多的关爱，Hue 现在支持推送更新，用户界面�
 为了让"更多信息"实体对话框不那么杂乱，这些属性现在会折叠显示为一个条形，点击即可展开。
 
 <p class='img'>
-<img src='/images/blog/2021-06/attributes.gif' alt='Screen recording of the collapsible entity attributes'>
+<img src='/home-assistant/images/blog/2021-06/attributes.gif' alt='Screen recording of the collapsible entity attributes'>
 可折叠实体属性的屏幕录制。
 </p>
 
@@ -80,7 +80,7 @@ Sonos 得到了相当多的关爱，Hue 现在支持推送更新，用户界面�
 好了，您可以为此感谢 [@spacegaier]：
 
 <p class='img'>
-<img src='/images/blog/2021-06/time-format.png' alt='Screenshot of new time format setting'>
+<img src='/home-assistant/images/blog/2021-06/time-format.png' alt='Screenshot of new time format setting'>
 新时间格式设置的截图。
 </p>
 
@@ -99,7 +99,7 @@ Sonos 得到了相当多的关爱，Hue 现在支持推送更新，用户界面�
 本次版本，我们增加了通过集成系统选项禁用每个集成轮询的支持；适用于所有集成。
 
 <p class='img'>
-<img src='/images/blog/2021-06/disable-polling.png' alt='Screenshot of the system options of an integration showing the disable polling option'>
+<img src='/home-assistant/images/blog/2021-06/disable-polling.png' alt='Screenshot of the system options of an integration showing the disable polling option'>
 集成系统选项的截图，显示了禁用轮询选项。
 </p>
 
@@ -108,7 +108,7 @@ Sonos 得到了相当多的关爱，Hue 现在支持推送更新，用户界面�
 关于更改轮询频率（也称为扫描间隔）有许多不同的请求，还有关于按计划轮询的请求，或者仅基于其他输入进行轮询（例如，由运动传感器触发）。
 
 因此，我们决定为您能想到的任何用例提供最大的灵活性。禁用轮询会让 Home Assistant 停止自动轮询。不过，您可以对那些实体使用
-[`homeassistant.update_entity`](/integrations/homeassistant/#service-homeassistantupdate_entity)
+[`homeassistant.update_entity`](/home-assistant/integrations/homeassistant/#service-homeassistantupdate_entity)
 服务来触发一次信息轮询。
 
 这意味着，一旦您禁用了某个集成的轮询，就可以创建自动化，并从那时起完全自定义何时轮询该集成。完全基于您自己的计划、条件或触发器。
@@ -122,7 +122,7 @@ Sonos 得到了相当多的关爱，Hue 现在支持推送更新，用户界面�
 您可能不需要更改这些设置，默认情况下，Home Assistant 会自动检测正确的配置。但是，如果您有更复杂的网络配置，例如有多个网络适配器或 VLAN，您现在可以选择 Home Assistant 集成应使用的接口。
 
 <p class='img'>
-<img src='/images/blog/2021-06/network.png' alt='Screenshot of new Home Assistant Network settings in the general configuration'>
+<img src='/home-assistant/images/blog/2021-06/network.png' alt='Screenshot of new Home Assistant Network settings in the general configuration'>
 常规配置中新 Home Assistant 网络设置的截图。
 </p>
 
@@ -484,7 +484,7 @@ Home Assistant 现在会发出警告。
 如果您正在使用反向代理并看到这些警告，请确保您已在 HTTP
 集成配置中配置了 `use_x_forwarded_for` 和 `trusted_proxies`。
 
-更多信息请参阅 [HTTP 集成文档](/integrations/http#use_x_forwarded_for)。
+更多信息请参阅 [HTTP 集成文档](/home-assistant/integrations/http#use_x_forwarded_for)。
 
 （[@frenck] - [#51332]）
 

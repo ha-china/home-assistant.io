@@ -17,10 +17,10 @@ categories:
 _迁移说明：`scheduler` 组件已被移除，由 `automation` 组件取代。_
 
 __Sonos__
-<img src='/images/supported_brands/sonos.png' style='border:none; box-shadow: none; float: right;' height='50' /> Sonos 支持由 [@rhooper](https://github.com/rhooper) 和 [@SEJeff](https://github.com/SEJeff) 添加。Home Assistant 现在能够自动检测你网络中的 Sonos 设备并为你完成设置。它允许你控制 Sonos 上正在播放的音乐并调节音量。
+<img src='/home-assistant/images/supported_brands/sonos.png' style='border:none; box-shadow: none; float: right;' height='50' /> Sonos 支持由 [@rhooper](https://github.com/rhooper) 和 [@SEJeff](https://github.com/SEJeff) 添加。Home Assistant 现在能够自动检测你网络中的 Sonos 设备并为你完成设置。它允许你控制 Sonos 上正在播放的音乐并调节音量。
 
 __iTunes 和 AirPlay 扬声器__
-<img src='/images/supported_brands/itunes.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@maddox](https://github.com/maddox) 贡献了对控制 iTunes 和 AirPlay 扬声器的支持。要使其正常工作，你需要在你的 Mac 上运行 [itunes-api](https://github.com/maddox/itunes-api) 作为中间件。
+<img src='/home-assistant/images/supported_brands/itunes.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@maddox](https://github.com/maddox) 贡献了对控制 iTunes 和 AirPlay 扬声器的支持。要使其正常工作，你需要在你的 Mac 上运行 [itunes-api](https://github.com/maddox/itunes-api) 作为中间件。
 
 ```yaml
 # Example configuration.yaml entry
@@ -34,7 +34,7 @@ media_player:
 <!--more-->
 
 __自动化__
-自动化功能得到了大量改进。它现在支持条件、多个触发器以及新类型的触发器。上手使用的最佳方式是前往新的[自动化入门](/getting-started/automation/)页面。
+自动化功能得到了大量改进。它现在支持条件、多个触发器以及新类型的触发器。上手使用的最佳方式是前往新的[自动化入门](/home-assistant/getting-started/automation/)页面。
 
 ```yaml
 # Example of entry in configuration.yaml
@@ -61,4 +61,4 @@ automation:
 ```
 
 __Verisure 警报__
-<img src='/images/supported_brands/verisure.png' style='border:none; box-shadow: none; float: right;' height='50' /> 得益于 [@persandstrom](https://github.com/persandstrom) 添加的支持，我们现在支持在 Home Assistant 中布防和撤防你的 Verisure 警报。
+<img src='/home-assistant/images/supported_brands/verisure.png' style='border:none; box-shadow: none; float: right;' height='50' /> 得益于 [@persandstrom](https://github.com/persandstrom) 添加的支持，我们现在支持在 Home Assistant 中布防和撤防你的 Verisure 警报。

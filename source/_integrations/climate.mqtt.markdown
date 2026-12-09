@@ -51,7 +51,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
@@ -60,7 +60,7 @@ availability_mode:
   type: string
   default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
@@ -89,7 +89,7 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
   required: false
   type: boolean
   default: true
@@ -136,15 +136,15 @@ initial:
   required: false
   type: float
 icon:
-  description: 实体的[图标](/integrations/homeassistant/#icon)。
+  description: 实体的[图标](/home-assistant/integrations/homeassistant/#icon)。
   required: false
   type: icon
 json_attributes_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收到的消息中提取 JSON 字典。用法示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收到的消息中提取 JSON 字典。用法示例可在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: 用于订阅以接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。用法示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
+  description: 用于订阅以接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。用法示例可在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
   required: false
   type: string
 max_humidity:
@@ -251,7 +251,7 @@ precision:
   type: float
   default: 摄氏度为 0.1，华氏度为 1.0。
 preset_mode_command_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于生成发送到 `preset_mode_command_topic` 的负载。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于生成发送到 `preset_mode_command_topic` 的负载。
   required: false
   type: template
 preset_mode_command_topic:
@@ -263,7 +263,7 @@ preset_mode_state_topic:
   required: false
   type: string
 preset_mode_value_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `preset_mode_state_topic` 上接收到的负载中提取 `preset_mode` 值。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `preset_mode_state_topic` 上接收到的负载中提取 `preset_mode` 值。
   required: false
   type: template
 preset_modes:
@@ -324,7 +324,7 @@ swing_modes:
   default: ['on', 'off']
   type: list
 target_humidity_command_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于生成发送到 `target_humidity_command_topic` 的负载。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于生成发送到 `target_humidity_command_topic` 的负载。
   required: false
   type: template
 target_humidity_command_topic:
@@ -336,7 +336,7 @@ target_humidity_state_topic:
   required: false
   type: string
 target_humidity_state_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于为气候 `target_humidity` 状态提取值。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于为气候 `target_humidity` 状态提取值。
   required: false
   type: template
 temperature_command_template:

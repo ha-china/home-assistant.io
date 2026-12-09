@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2019-10-0.100/components.png
 ---
-<a href='/integrations/#version/0.100'><img src='/images/blog/2019-10-0.100/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.100'><img src='/home-assistant/images/blog/2019-10-0.100/components.png' style='border: 0;box-shadow: none;'></a>
 
 欢迎阅读又一个精彩版本的发布说明！不，我们不是要发布 1.0，我们要发布的是 0.100！我们觉得距离 1.0 的目标还没有准备好，但我们每天都在进步。如果想先睹为快，看看我们的想法，请查看我们的博客文章 [Home Assistant 1.0 的简单模式](https://developers.home-assistant.io/blog/2019/10/05/simple-mode.html)。
 
@@ -23,7 +23,7 @@ og_image: /images/blog/2019-10-0.100/components.png
 十月份的日均贡献量翻了一番。现在平均每天有 40 个贡献。其中约 50% 是 Home Assistant 后端，约 37% 是文档，约 13% 是前端。大部分贡献你将在下一个版本中看到！
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.100/hacktoberfest.png' alt='Graph of 420 PRs that got opened and merged in the last 14 days.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.100/hacktoberfest.png' alt='Graph of 420 PRs that got opened and merged in the last 14 days.'></a>
 Home Assistant 组织过去 14 天的 pull request 吞吐量。（<a href="https://pullreminders.com/installs/13844975/pr-throughput?d=14d">source</a>）
 </p>
 
@@ -38,7 +38,7 @@ Home Assistant 组织过去 14 天的 pull request 吞吐量。（<a href="https
 [@jjlawren] 在 Plex 集成方面火力全开。你现在可以通过官方的 Plex 账户关联功能来关联你的账户。
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.100/plex.png' alt='Screenshot of the Plex user interface asking the user if they want to link with Home Assistant.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.100/plex.png' alt='Screenshot of the Plex user interface asking the user if they want to link with Home Assistant.'></a>
 Plex 用户界面的截图，询问用户是否要与 Home Assistant 关联。
 </p>
 
@@ -56,7 +56,7 @@ Plex 用户界面的截图，询问用户是否要与 Home Assistant 关联。
 [@emontnemery] 在 [@dmulcahey] 和 [@Kane610] 的协助下，一直在努力进一步扩展设备自动化。此版本包括对 Zigbee（ZHA）设备、传感器、二进制传感器、开关和 Deconz 的改进支持。一个不错的新改进是添加了 "for" 选项。这允许你为某个设备持续开启一段时间的情况指定触发器。
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.100/device-trigger-sensor.png' alt='Screenshot of a device trigger for a temperature sensor.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.100/device-trigger-sensor.png' alt='Screenshot of a device trigger for a temperature sensor.'></a>
 温度传感器设备触发器的截图。
 </p>
 
@@ -65,7 +65,7 @@ Plex 用户界面的截图，询问用户是否要与 Home Assistant 关联。
 [@emontnemery](https://github.com/emontnemery) 为自动化编辑器添加了许多功能，你现在可以使用 `and` 和 `or` 条件，并为你的自动化添加描述，这样你就知道当初为什么这么做了。
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.100/condition-and.png' alt='Screenshot of an and-condition in the automation editor.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.100/condition-and.png' alt='Screenshot of an and-condition in the automation editor.'></a>
 自动化编辑器中 and 条件的截图。
 </p>
 
@@ -74,7 +74,7 @@ Plex 用户界面的截图，询问用户是否要与 Home Assistant 关联。
 设备自动化现在可以在我们上个版本中介绍的实验性设备页面上使用了。你现在可以看到设备支持的所有触发器、条件和动作。点击它们会打开自动化编辑器，并自动填入自动化内容，随时可以编辑。
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.100/action-trigger.png' alt='Screenshot of a card showing device triggers to create automations from.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.100/action-trigger.png' alt='Screenshot of a card showing device triggers to create automations from.'></a>
 </p>
 
 我们还添加了实体注册表，因此你可以在一个地方更改设备实体的所有设置。
@@ -94,7 +94,7 @@ Plex 用户界面的截图，询问用户是否要与 Home Assistant 关联。
 - 开发者工具中的事件
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.100/yaml.png' alt='Screenshot of a service action in the automation editor using YAML.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.100/yaml.png' alt='Screenshot of a service action in the automation editor using YAML.'></a>
 自动化编辑器中使用 YAML 的服务动作截图。
 </p>
 

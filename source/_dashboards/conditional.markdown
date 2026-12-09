@@ -12,14 +12,14 @@ related:
 
 条件卡片根据条件显示另一张卡片。
 
-![条件卡片截图](/images/dashboards/conditional_card.gif)
+![条件卡片截图](/home-assistant/images/dashboards/conditional_card.gif)
 
 此卡片的大多数选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 请注意，在编辑仪表盘时，卡片始终会显示，因此请务必退出编辑模式以测试条件。
 
-条件卡片仍然可以使用。不过，现在可以直接在每种卡片类型的[可见性](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)选项卡上定义设置，以有条件地显示或隐藏卡片。
+条件卡片仍然可以使用。不过，现在可以直接在每种卡片类型的[可见性](/home-assistant/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)选项卡上定义设置，以有条件地显示或隐藏卡片。
 
 ## YAML 配置
 
@@ -319,19 +319,19 @@ weekdays:
 
 ### 模板
 
-测试模板是否渲染为 `true`。此条件的工作方式与自动化中的[模板条件](/conditions/template/)相同，并使用相同的选项。
+测试模板是否渲染为 `true`。此条件的工作方式与自动化中的[模板条件](/home-assistant/conditions/template/)相同，并使用相同的选项。
 
 ### 太阳
 
-测试太阳的位置，例如是否已过日落。此条件的工作方式与自动化中的[太阳条件](/conditions/sun/)相同，并使用相同的选项。
+测试太阳的位置，例如是否已过日落。此条件的工作方式与自动化中的[太阳条件](/home-assistant/conditions/sun/)相同，并使用相同的选项。
 
 ### 地理位置区域
 
-测试人员或设备跟踪器是否位于某个地理位置区域中。此条件的工作方式与自动化中的[地理位置区域条件](/conditions/zone/)相同，并使用相同的选项。
+测试人员或设备跟踪器是否位于某个地理位置区域中。此条件的工作方式与自动化中的[地理位置区域条件](/home-assistant/conditions/zone/)相同，并使用相同的选项。
 
 ### 设备
 
-测试设备提供的条件，例如灯是否打开。此条件的工作方式与自动化中的[设备条件](/conditions/device/)相同。请在用户界面中进行设置，因为选项取决于设备。
+测试设备提供的条件，例如灯是否打开。此条件的工作方式与自动化中的[设备条件](/home-assistant/conditions/device/)相同。请在用户界面中进行设置，因为选项取决于设备。
 
 ### And
 

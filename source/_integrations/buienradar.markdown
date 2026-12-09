@@ -22,7 +22,7 @@ ha_domain: buienradar
 在内部，此集成使用 buienradar.nl 上[记录](https://www.buienradar.nl/overbuienradar/gratis-weerdata)的雷达地图图像。
 下载的图像会被缓存，以防止 Home Assistant 在检查摄像头新图像时每分钟多次向 buienradar.nl 发起新请求。
 
-摄像头{% term entity %}默认处于禁用状态，应先[启用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)它才能读取摄像头图像。
+摄像头{% term entity %}默认处于禁用状态，应先[启用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)它才能读取摄像头图像。
 
 ## 传感器
 

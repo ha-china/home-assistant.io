@@ -68,7 +68,7 @@ trigger: |
 
 - 阈值类型决定了方向。选择**高于**（Above）时，当浓度升至阈值以上时触发。选择**低于**（Below）时，当浓度降至阈值以下时触发。
 - 地面臭氧在炎热、晴朗的午后达到峰值。关闭新风进气口或在户外活动前通知家庭成员的自动化是常见的使用场景。
-- 如果你想对浓度的每一次变化都做出反应，可以将此触发器与[臭氧浓度变化](/triggers/air_quality.ozone_changed/)配合使用。
+- 如果你想对浓度的每一次变化都做出反应，可以将此触发器与[臭氧浓度变化](/home-assistant/triggers/air_quality.ozone_changed/)配合使用。
 
 {% include triggers/try_it.md %}
 

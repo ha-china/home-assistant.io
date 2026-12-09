@@ -108,7 +108,7 @@ Password:
 为减少 Home Assistant 的存储开销，此集成的大多数诊断传感器默认处于禁用状态。
 标有星号 \* 的诊断传感器默认启用。要使用已禁用的
 传感器，您需要先启用它们。有关如何操作的说明，请参阅[启用或禁用
-实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 文档。
 {% endimportant %}
 
@@ -256,7 +256,7 @@ Password:
 此集成使用 {% term polling %} 从 NUT
 服务器获取数据。默认轮询间隔为每 60 秒一次。如有需要，您也可以
 [定义自定义轮询
-间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
+间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。
 
 ## NUT 设备命令
 
@@ -264,7 +264,7 @@ Password:
 为使用按钮、开关和设备 {% term actions %}，为设备配置的用户名和密码必须在 NUT 服务器上被授予 `instcmds` 权限。如果未指定用户凭据，这些实体和设备动作将不可用。有关配置信息，请参阅 [NUT 服务器文档](https://networkupstools.org/documentation.html)。
 {% endimportant %}
 
-Home Assistant 会为每个受支持的无参数 NUT [命令](https://networkupstools.org/docs/user-manual.chunked/apcs03.html)创建一个设备动作。对于受支持的插座命令，您还可以在 UI 中使用开关实体、按钮实体，或在自动化中使用标准的[按钮按下动作](/actions/button.press/)。
+Home Assistant 会为每个受支持的无参数 NUT [命令](https://networkupstools.org/docs/user-manual.chunked/apcs03.html)创建一个设备动作。对于受支持的插座命令，您还可以在 UI 中使用开关实体、按钮实体，或在自动化中使用标准的[按钮按下动作](/home-assistant/actions/button.press/)。
 
 ## NUT 自动化示例
 

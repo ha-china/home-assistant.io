@@ -82,7 +82,7 @@ Send commands to:
 
 ### 诊断传感器
 
-- **Connection Quality（连接质量）** - 本地网络连接质量 _（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）_。
+- **Connection Quality（连接质量）** - 本地网络连接质量 _（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）_。
 - **Downtime（停机时间）** - 设备停机时间。如果当前没有停机，将显示 `Unknown`。
 - **ECM Latency（ECM 延迟）** - 电子控制模块（ECM）延迟值 _（默认禁用）_。
 - **IP** - 设备的 IP 地址。
@@ -128,7 +128,7 @@ logger:
 
 [iftapi.net/webaccess](http://iftapi.net/webaccess/login.html) 提供了一个调试网页界面。在这里登录后，导航到你的单个壁炉设备，然后按如下方式执行 **Soft Reset（软重置）**：
 
-![soft_reset.png](/images/integrations/intellifire/soft_reset.png)
+![soft_reset.png](/home-assistant/images/integrations/intellifire/soft_reset.png)
 
 在某些情况下，这会恢复对壁炉的控制，但如果无效，最好尝试以下方法。
 

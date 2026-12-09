@@ -7,10 +7,10 @@ related:
     title: 配置文件
 ---
 
-Home Assistant 的 [OpenALPR](https://www.openalpr.com/) {% term integration %} 允许您处理摄像头拍摄的车牌。这使您可以根据车牌打开车库门或触发任何其他[自动化](/integrations/automation/)。
+Home Assistant 的 [OpenALPR](https://www.openalpr.com/) {% term integration %} 允许您处理摄像头拍摄的车牌。这使您可以根据车牌打开车库门或触发任何其他[自动化](/home-assistant/integrations/automation/)。
 
 要在自动化规则中使用识别结果，
-请查看[集成](/integrations/image_processing/)页面。
+请查看[集成](/home-assistant/integrations/image_processing/)页面。
 
 ### 配置
 

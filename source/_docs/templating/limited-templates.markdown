@@ -22,7 +22,7 @@ related:
 
 大多数受限模板出现在蓝图中。蓝图可以使用受限模板根据你的输入构建设置值，例如包含你所选设备名称的 MQTT 主题。
 
-要让自动化依赖于你家的当前状态，请不要使用受限模板。请改用[条件](/docs/automation/condition/)。
+要让自动化依赖于你家的当前状态，请不要使用受限模板。请改用[条件](/home-assistant/docs/automation/condition/)。
 
 ## 为什么有些字段只接受受限模板
 
@@ -37,8 +37,8 @@ Home Assistant 需要在任何事情发生之前获得设置字段的值。因�
 - 数学运算，例如 `+`、`round` 和 `max`
 - 文本和列表过滤器，例如 `replace`、`lower` 和 `join`
 - `if` 语句和 `for` 循环
-- 预先已知的值，例如蓝图输入和[触发器变量](/docs/automation/trigger/#trigger-variables)
-- 大多数其他[模板函数](/template-functions/)
+- 预先已知的值，例如蓝图输入和[触发器变量](/home-assistant/docs/automation/trigger/#trigger-variables)
+- 大多数其他[模板函数](/home-assistant/template-functions/)
 
 ## 受限模板不能使用什么
 
@@ -50,18 +50,18 @@ Home Assistant 需要在任何事情发生之前获得设置字段的值。因�
 - 位置函数 `distance` 和 `closest`
 - 哈希和编码函数 `md5`、`sha1`、`sha256`、`sha512`、`base64_encode` 和 `base64_decode`
 
-每个[模板函数](/template-functions/)页面都会显示该函数在受限模板中是否可用。
+每个[模板函数](/home-assistant/template-functions/)页面都会显示该函数在受限模板中是否可用。
 
 ## 使用受限模板的字段
 
 只有少数几个字段使用受限模板。其他接受模板的字段支持所有模板功能。以下字段使用受限模板：
 
-- 在自动化中，[`trigger_variables`](/docs/automation/trigger/#trigger-variables) 部分，以及触发器的 `enabled` 选项
+- 在自动化中，[`trigger_variables`](/home-assistant/docs/automation/trigger/#trigger-variables) 部分，以及触发器的 `enabled` 选项
 - 在自动化和脚本中，条件的 `enabled` 选项，但作为独立步骤的条件除外
 - 以下触发器选项：
-  - [事件触发器](/triggers/event/)：`event_type`、`event_data` 和 `context`
-  - [MQTT 触发器](/triggers/mqtt/)：`topic`
-  - [时间触发器](/triggers/time/)：`at`
+  - [事件触发器](/home-assistant/triggers/event/)：`event_type`、`event_data` 和 `context`
+  - [MQTT 触发器](/home-assistant/triggers/mqtt/)：`topic`
+  - [时间触发器](/home-assistant/triggers/time/)：`at`
 
 ## 受限模板中的变量
 
@@ -72,7 +72,7 @@ Home Assistant 需要在任何事情发生之前获得设置字段的值。因�
 触发器选项、`trigger_variables` 以及触发器的 `enabled` 选项中的受限模板可以使用：
 
 - 来自 `trigger_variables` 的值
-- [`this`](/docs/automation/trigger-data/#state-of-the-automation)
+- [`this`](/home-assistant/docs/automation/trigger-data/#state-of-the-automation)
 
 `trigger` 变量不可用，因为还没有任何东西触发。
 
@@ -101,4 +101,4 @@ Home Assistant 在每次等待开始时计算**等待触发器**步骤触发器�
 - 在其他步骤（例如**如果-那么**或**选择**）中条件的 `enabled` 选项中，运行会在该步骤停止。
 - 在**等待触发器**步骤中，受限模板失败的触发器不会被设置。该步骤仍会等待其余的触发器或超时。如果没有任何触发器可以被设置，等待会立即结束，运行继续进行到下一步。
 
-关于如何修复该错误，请参阅[受限模板不支持使用 'states'](/docs/templating/errors/#templateerror-use-of-states-is-not-supported-in-limited-templates)。
+关于如何修复该错误，请参阅[受限模板不支持使用 'states'](/home-assistant/docs/templating/errors/#templateerror-use-of-states-is-not-supported-in-limited-templates)。

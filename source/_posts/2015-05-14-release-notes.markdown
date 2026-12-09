@@ -10,7 +10,7 @@ categories:
 - Core
 ---
 
-距离上一个版本发布已经过去了忙碌的近三周。我们利用这段时间完成了内部日期时间格式改用 UTC 的重大改造。在此过程中，我们增加了大量测试覆盖，以确保过渡顺利进行。有关向后不兼容的变更，请参阅[关于 UTC 重构的博客文章](/blog/2015/05/09/utc-time-zone-awareness/#backwards-incompatible-stuff)。
+距离上一个版本发布已经过去了忙碌的近三周。我们利用这段时间完成了内部日期时间格式改用 UTC 的重大改造。在此过程中，我们增加了大量测试覆盖，以确保过渡顺利进行。有关向后不兼容的变更，请参阅[关于 UTC 重构的博客文章](/home-assistant/blog/2015/05/09/utc-time-zone-awareness/#backwards-incompatible-stuff)。
 
 此版本显著提升了前端的启动速度，并修复了 Wemo 在其最新固件升级后的发现（discovery）问题。
 
@@ -50,7 +50,7 @@ sensor:
 ```
 
 __OpenWeatherMap__
-<img src='/images/supported_brands/openweathermap.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了对 [OpenWeatherMap](http://openweathermap.org) 的支持。这将使你能够将本地气象数据集成到 Home Assistant 中。
+<img src='/home-assistant/images/supported_brands/openweathermap.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了对 [OpenWeatherMap](http://openweathermap.org) 的支持。这将使你能够将本地气象数据集成到 Home Assistant 中。
 
 ```yaml
 # Example configuration.yaml entry
@@ -83,7 +83,7 @@ notify:
 ```
 
 __XMPP__
-<img src='/images/supported_brands/xmpp.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了对 Jabber/XMPP 的支持。这将使你能够从 Home Assistant 向 Jabber/XMPP 上的任何人发送消息。
+<img src='/home-assistant/images/supported_brands/xmpp.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了对 Jabber/XMPP 的支持。这将使你能够从 Home Assistant 向 Jabber/XMPP 上的任何人发送消息。
 
 ```yaml
 # Example configuration.yaml entry
@@ -95,7 +95,7 @@ notify:
 ```
 
 __Notify My Android__
-<img src='/images/supported_brands/nma.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了对 [Notify My Android](http://www.notifymyandroid.com/) 的支持。这将使你能够从 Home Assistant 向你的 Android 设备发送消息。
+<img src='/home-assistant/images/supported_brands/nma.png' style='border:none; box-shadow: none; float: right;' height='50' /> [Fabaff](https://github.com/fabaff) 贡献了对 [Notify My Android](http://www.notifymyandroid.com/) 的支持。这将使你能够从 Home Assistant 向你的 Android 设备发送消息。
 
 ```yaml
 # Example configuration.yaml entry

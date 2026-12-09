@@ -50,9 +50,9 @@ value:
 
 ## 良好实践
 
-- 只有列表类型的值才能通过。元组、集合、字典和字符串都不能。要测试这些类型，请使用 [`tuple`](/template-functions/tuple_test/) 和 [`set`](/template-functions/set_test/) 测试，对于字典请使用 [`mapping`](/template-functions/mapping/) 测试。
-- 要接受任意值集合，请使用 [`iterable`](/template-functions/iterable/) 测试。字符串也是可迭代的，因此如果要排除字符串，请将其与 `is not string` 结合使用。
-- 要将一个值转换为列表，请使用 [`list`](/template-functions/list/) 过滤器。
+- 只有列表类型的值才能通过。元组、集合、字典和字符串都不能。要测试这些类型，请使用 [`tuple`](/home-assistant/template-functions/tuple_test/) 和 [`set`](/home-assistant/template-functions/set_test/) 测试，对于字典请使用 [`mapping`](/home-assistant/template-functions/mapping/) 测试。
+- 要接受任意值集合，请使用 [`iterable`](/home-assistant/template-functions/iterable/) 测试。字符串也是可迭代的，因此如果要排除字符串，请将其与 `is not string` 结合使用。
+- 要将一个值转换为列表，请使用 [`list`](/home-assistant/template-functions/list/) 过滤器。
 
 {% include template_functions/try_it.md %}
 

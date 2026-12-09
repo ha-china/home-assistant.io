@@ -9,7 +9,7 @@ related_actions:
   - profiler.start_log_object_sources
 ---
 
-使用此动作来调查内存中的对象。当[开始记录对象](/actions/profiler.start_log_objects/)显示内存中某组对象在增长时，此动作可以帮助你进行调查。每个与给定**类型**匹配的对象的表示形式都会被记录到日志中。
+使用此动作来调查内存中的对象。当[开始记录对象](/home-assistant/actions/profiler.start_log_objects/)显示内存中某组对象在增长时，此动作可以帮助你进行调查。每个与给定**类型**匹配的对象的表示形式都会被记录到日志中。
 
 此动作需要管理员账户。
 

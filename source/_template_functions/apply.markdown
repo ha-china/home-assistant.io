@@ -15,9 +15,9 @@ related_functions:
   - iif
 ---
 
-`apply` 模板函数以某个值作为第一个参数调用另一个函数，并可以传入你提供的额外参数。它让你可以把函数交给通常需要过滤器（filter）或测试（test）的地方，例如 [`map`](/template-functions/map/)、[`select`](/template-functions/select/) 或 [`reject`](/template-functions/reject/)。
+`apply` 模板函数以某个值作为第一个参数调用另一个函数，并可以传入你提供的额外参数。它让你可以把函数交给通常需要过滤器（filter）或测试（test）的地方，例如 [`map`](/home-assistant/template-functions/map/)、[`select`](/home-assistant/template-functions/select/) 或 [`reject`](/home-assistant/template-functions/reject/)。
 
-当你想对列表中的每一项运行自定义函数（用 [`as_function`](/template-functions/as_function/) 构建的函数）或内置函数时，就可以使用 `apply`。大多数模板并不需要它。当你有一些可复用的逻辑，想应用到多个值上而不必编写完整的 `for` 循环时，它就派上用场了。
+当你想对列表中的每一项运行自定义函数（用 [`as_function`](/home-assistant/template-functions/as_function/) 构建的函数）或内置函数时，就可以使用 `apply`。大多数模板并不需要它。当你有一些可复用的逻辑，想应用到多个值上而不必编写完整的 `for` 循环时，它就派上用场了。
 
 {% include template_functions/usage.md %}
 
@@ -63,7 +63,7 @@ value:
   type: any
 fn:
   description: >
-    要调用的函数。可以是任意内置模板函数、过滤器，或用 [`as_function`](/template-functions/as_function/) 包装的宏（macro）。
+    要调用的函数。可以是任意内置模板函数、过滤器，或用 [`as_function`](/home-assistant/template-functions/as_function/) 包装的宏（macro）。
   required: true
   type: any
 args:
@@ -80,7 +80,7 @@ kwargs:
 
 ## 将 apply 与 map 结合使用
 
-`apply` 与 [`map`](/template-functions/map/) 结合使用时最为有用，可用于转换值列表。你可以把任意函数传给 `map("apply", fn)`，它会对列表中的每一项运行该函数。
+`apply` 与 [`map`](/home-assistant/template-functions/map/) 结合使用时最为有用，可用于转换值列表。你可以把任意函数传给 `map("apply", fn)`，它会对列表中的每一项运行该函数。
 
 {% example %}
 template: '{{ [1, 2, 3] | map("apply", float) | list }}'
@@ -103,7 +103,7 @@ output: '["3", "7"]'
 ## 值得了解的信息
 
 - 额外参数会跟在值之后传递，因此 `apply(5, float, 0)` 会调用 `float(5, 0)`，并将 `0` 用作默认值。
-- 适用于内置模板函数、过滤器，以及用 [`as_function`](/template-functions/as_function/) 包装的宏，但不适用于任意的 Python 可调用对象。
+- 适用于内置模板函数、过滤器，以及用 [`as_function`](/home-assistant/template-functions/as_function/) 包装的宏，但不适用于任意的 Python 可调用对象。
 
 {% include template_functions/try_it.md %}
 
@@ -111,7 +111,7 @@ output: '["3", "7"]'
 
 ### 对传感器值应用自定义函数
 
-将 `apply` 与 [`as_function`](/template-functions/as_function/) 结合使用，可以对值列表运行自定义宏。
+将 `apply` 与 [`as_function`](/home-assistant/template-functions/as_function/) 结合使用，可以对值列表运行自定义宏。
 
 {% example %}
 template: |

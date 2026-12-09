@@ -19,18 +19,18 @@ related:
 徽章是位于仪表盘视图顶部、所有卡片上方的小组件。它们让您一目了然地掌握实体状态。这非常适合显示温度、打开的窗户或谁在家等信息。
 
 <p class="img">
-  <img src="/images/dashboards/badges.png" alt="Badges">
+  <img src="/home-assistant/images/dashboards/badges.png" alt="Badges">
   面板顶部的徽章。
 </p>
 
 ## 向仪表盘添加徽章
 
 1. 前往 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}。
-2. 如果您有多个[视图](/dashboards/views/)，请打开要向其添加徽章的视图。
+2. 如果您有多个[视图](/home-assistant/dashboards/views/)，请打开要向其添加徽章的视图。
 3. 在屏幕右上角，选择编辑 {% icon "mdi:edit" %} 按钮。
 4. 要添加徽章，请选择加号 {% icon "mdi:plus" %} 按钮。
 
-   ![Screenshot showing how to add a badge](/images/dashboards/badge_add.png)
+   ![Screenshot showing how to add a badge](/home-assistant/images/dashboards/badge_add.png)
 
 5. 选择要为其显示徽章的实体。
 6. 配置您的徽章。
@@ -38,14 +38,14 @@ related:
    - 添加您想要查看的状态。
    - 如果需要，可以添加一个**名称**。
 
-   ![Screenshot showing how to configure a badge](/images/dashboards/badge_configure.png)
+   ![Screenshot showing how to configure a badge](/home-assistant/images/dashboards/badge_configure.png)
 7. 在**交互**下，您可以定义点击行为。
-8. 如果您希望此徽章仅对特定用户可见或在特定条件下可见，请打开**可见性**选项卡以[定义这些条件](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)。
-   - [可用的条件](/dashboards/conditional/#conditions-options)与条件卡片所用的条件相同。
+8. 如果您希望此徽章仅对特定用户可见或在特定条件下可见，请打开**可见性**选项卡以[定义这些条件](/home-assistant/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)。
+   - [可用的条件](/home-assistant/dashboards/conditional/#conditions-options)与条件卡片所用的条件相同。
 9. 选择**保存**。
 
 <p class="img">
-  <img src="/images/dashboards/adding_a_badge_to_a_dashboard.webp" alt="screencast showing how to add a badge to a dashboard">
+  <img src="/home-assistant/images/dashboards/adding_a_badge_to_a_dashboard.webp" alt="screencast showing how to add a badge to a dashboard">
   向仪表盘添加徽章。
 </p>
 
@@ -53,14 +53,14 @@ related:
 
 1. 前往仪表盘，并按照[添加徽章](#adding-a-badge-to-your-dashboard)中的步骤 1–3 操作。
 2. 将鼠标悬停在徽章上以显示三个点 {% icon "mdi:dots-vertical" %} 菜单。
-    ![Screenshot showing edit buttons](/images/dashboards/edit_badge.png)
+    ![Screenshot showing edit buttons](/home-assistant/images/dashboards/edit_badge.png)
 3. 选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**删除**。
 
-    ![Screenshot showing the three dots menu](/images/dashboards/edit_badge_menu.png)
+    ![Screenshot showing the three dots menu](/home-assistant/images/dashboards/edit_badge_menu.png)
 
 ## 实体徽章
 
-实体徽章允许您显示实体的状态。此徽章支持[动作](/dashboards/actions/)。
+实体徽章允许您显示实体的状态。此徽章支持[动作](/home-assistant/dashboards/actions/)。
 
 ```yaml
 type: entity
@@ -78,7 +78,7 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
@@ -86,7 +86,7 @@ icon:
   type: string
 color:
   required: false
-  description: 设置实体处于活动状态时的颜色。默认情况下，颜色基于实体的 `state`、`domain` 和 `device_class`。它接受[颜色令牌](/dashboards/tile/#available-colors)或十六进制颜色代码。
+  description: 设置实体处于活动状态时的颜色。默认情况下，颜色基于实体的 `state`、`domain` 和 `device_class`。它接受[颜色令牌](/home-assistant/dashboards/tile/#available-colors)或十六进制颜色代码。
   type: string
   default: state
 show_entity_picture:
@@ -121,26 +121,26 @@ time_format:
   type: [string, map]
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。默认情况下，它将显示更多信息对话框。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。默认情况下，它将显示更多信息对话框。
   type: map
 hold_action:
   required: false
-  description: 长按时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 长按时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
 ## 警报徽章
 
-警报徽章是[警报卡片](/dashboards/alert/)的徽章版本。它突出显示需要关注的实体，在可以脉动以吸引眼球的彩色背景上显示其名称和状态。默认情况下，选择该徽章会打开 {% term "more info dialog" %}。此徽章支持[动作](/dashboards/actions/)。
+警报徽章是[警报卡片](/home-assistant/dashboards/alert/)的徽章版本。它突出显示需要关注的实体，在可以脉动以吸引眼球的彩色背景上显示其名称和状态。默认情况下，选择该徽章会打开 {% term "more info dialog" %}。此徽章支持[动作](/home-assistant/dashboards/actions/)。
 
-与卡片一样，它支持警报控制面板、二进制传感器、卷帘和锁实体，并且仅在实体处于[警报状态](/dashboards/alert/)时才显示其颜色和脉动效果。其余时间，它会使用您设置的无警报颜色（如果已设置）。要在没有需要关注的事项时隐藏徽章，请为实体的状态添加[可见性条件](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)。
+与卡片一样，它支持警报控制面板、二进制传感器、卷帘和锁实体，并且仅在实体处于[警报状态](/home-assistant/dashboards/alert/)时才显示其颜色和脉动效果。其余时间，它会使用您设置的无警报颜色（如果已设置）。要在没有需要关注的事项时隐藏徽章，请为实体的状态添加[可见性条件](/home-assistant/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)。
 
 <p class="img">
-  <img src="/images/dashboards/alert_badge.png" alt="Screenshot of alert badges">
+  <img src="/home-assistant/images/dashboards/alert_badge.png" alt="Screenshot of alert badges">
   红色、橙色、琥珀色和无颜色的警报徽章。
 </p>
 
@@ -161,7 +161,7 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
@@ -169,7 +169,7 @@ icon:
   type: string
 alert_color:
   required: false
-  description: 实体处于警报状态时图标和背景的颜色。接受 `state`、[颜色令牌](/dashboards/tile/#available-colors)或十六进制颜色代码。设置为 `none` 表示无颜色。
+  description: 实体处于警报状态时图标和背景的颜色。接受 `state`、[颜色令牌](/home-assistant/dashboards/tile/#available-colors)或十六进制颜色代码。设置为 `none` 表示无颜色。
   type: string
   default: state
 clear_color:
@@ -199,15 +199,15 @@ show_state:
   default: "true"
 tap_action:
   required: false
-  description: 点击徽章时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。默认情况下，它将显示更多信息对话框。
+  description: 点击徽章时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。默认情况下，它将显示更多信息对话框。
   type: map
 hold_action:
   required: false
-  description: 长按时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 长按时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -239,20 +239,20 @@ icon:
   type: string
 color:
   required: false
-  description: 图标和背景强调色。接受[颜色令牌](/dashboards/tile/#available-colors)或十六进制颜色代码。
+  description: 图标和背景强调色。接受[颜色令牌](/home-assistant/dashboards/tile/#available-colors)或十六进制颜色代码。
   type: string
   default: primary
 tap_action:
   required: true
-  description: 点击徽章时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击徽章时执行的动作。更多信息请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 长按徽章时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 长按徽章时执行的动作。更多信息请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击徽章时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击徽章时执行的动作。更多信息请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -328,7 +328,7 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false

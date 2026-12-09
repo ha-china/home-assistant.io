@@ -62,7 +62,7 @@ device_entities(
 {% function_parameters %}
 device_id:
   description: >
-    设备的 ID。你可以使用 [`device_id`](/template-functions/device_id/) 函数搭配实体 ID 或设备名称来查找设备 ID。
+    设备的 ID。你可以使用 [`device_id`](/home-assistant/template-functions/device_id/) 函数搭配实体 ID 或设备名称来查找设备 ID。
   required: true
   type: string
 {% endfunction_parameters %}
@@ -70,8 +70,8 @@ device_id:
 ## 注意事项
 
 - 当设备 ID 不匹配时，返回空列表。它不会引发错误。
-- 只接受设备 ID，不接受实体 ID 或设备名称。请先使用 [`device_id`](/template-functions/device_id/) 解析这些内容。
-- 结果中包含隐藏实体，但不包含已禁用实体。有关区别，请参阅[隐藏实体与已禁用实体](/docs/configuration/customizing-entities/#hidden-versus-disabled-entities)。
+- 只接受设备 ID，不接受实体 ID 或设备名称。请先使用 [`device_id`](/home-assistant/template-functions/device_id/) 解析这些内容。
+- 结果中包含隐藏实体，但不包含已禁用实体。有关区别，请参阅[隐藏实体与已禁用实体](/home-assistant/docs/configuration/customizing-entities/#hidden-versus-disabled-entities)。
 
 {% include template_functions/try_it.md %}
 

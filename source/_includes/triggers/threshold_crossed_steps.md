@@ -24,7 +24,7 @@ battery.level_crossed_threshold 等可复用。
    - 选择 **高于** 或 **低于** 并输入一个值，当读数越过该数值时触发。
    - 选择 **在范围内** 并输入下限和上限，当读数从外部进入该范围时触发。
    - 选择 **在范围外** 并输入下限和上限，当读数离开该范围（越过任一边界）时触发。
-   - 对于每个选项，你可以输入 {{ include.unit_phrase_ui }}，也可以选择一个传感器实体或[数值辅助元素](/integrations/input_number/)实体作为阈值。
+   - 对于每个选项，你可以输入 {{ include.unit_phrase_ui }}，也可以选择一个传感器实体或[数值辅助元素](/home-assistant/integrations/input_number/)实体作为阈值。
      - 如果你还没有数值辅助元素，可以选择 **创建新的数值辅助元素** 来创建一个。
 {%- if include.has_unit %}
 7. 在 **单位** 下，选择用于阈值比较的 {{ include.unit_label }}({{ include.unit_options }})。

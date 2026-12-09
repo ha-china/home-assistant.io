@@ -16,7 +16,7 @@ Sleep as Android 集成允许您触发与睡眠相关的自动化。您可以在
 
 ## 前提条件
 
-此集成使用 webhook 从 Sleep as Android 接收事件。默认情况下，webhook 触发器只能从与 Home Assistant 处于同一网络的设备访问。如果您想在离开家庭网络时也能接收事件，必须启用远程访问，可以通过添加[远程 URL](/docs/configuration/remote/) 或使用 [Home Assistant Link](https://www.nabucasa.com/config/webhooks/) 来实现。
+此集成使用 webhook 从 Sleep as Android 接收事件。默认情况下，webhook 触发器只能从与 Home Assistant 处于同一网络的设备访问。如果您想在离开家庭网络时也能接收事件，必须启用远程访问，可以通过添加[远程 URL](/home-assistant/docs/configuration/remote/) 或使用 [Home Assistant Link](https://www.nabucasa.com/config/webhooks/) 来实现。
 
 设置集成的步骤：
 
@@ -207,7 +207,7 @@ mode: single
 
 **Sleep as Android** 集成通过您的 Sleep as Android 应用向 webhook 推送来接收更新。如果遇到问题，请验证您的 Home Assistant 是否可以从手机访问。
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志记录（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志记录（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 移除集成
 

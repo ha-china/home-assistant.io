@@ -26,7 +26,7 @@ If you are still logged in on another device, for example in the Home Assistant 
 2. Your username is shown under **Username**.  It can differ from your display name, and uppercase and lowercase letters don't matter when you sign in.
    - To change it, select the pencil {% icon "mdi:pencil" %} icon next to it.
 
-To change your username, refer to [Changing a username](/docs/configuration/user-configuration/#changing-a-username).
+To change your username, refer to [Changing a username](/home-assistant/docs/configuration/user-configuration/#changing-a-username).
 
 #### Resolution if you are logged out everywhere
 
@@ -63,13 +63,13 @@ To change your username, refer to [Changing a username](/docs/configuration/user
 
 重置密码的方法取决于您的用户权限：
 
-- 如果您是没有管理员权限的普通用户，请让所有者[给您一个新密码](/docs/locked_out/#to-reset-a-users-password-as-an-owner-via-the-web-interface)。
+- 如果您是没有管理员权限的普通用户，请让所有者[给您一个新密码](/home-assistant/docs/locked_out/#to-reset-a-users-password-as-an-owner-via-the-web-interface)。
 - 如果您是所有者，请选择以下步骤之一来重置密码。
   - 您无法从 Home Assistant 内部恢复所有者密码。
   - 每个系统只有一个所有者。您无法添加新的所有者。
 - 如果您是管理员，请添加一个新用户作为管理员，并为该新用户设置一个您能记住的密码。
   1. 然后注销，并使用这个新用户登录。
-  2. 通过这个新的管理员账户重置您的密码（然后[删除这个新账户](/docs/configuration/user-configuration/#deleting-a-user-or-person)）。
+  2. 通过这个新的管理员账户重置您的密码（然后[删除这个新账户](/home-assistant/docs/configuration/user-configuration/#deleting-a-user-or-person)）。
      - 您的配置将保留，您无需重新进行新的入门引导流程。
 
 #### 通过控制台重置所有者的密码

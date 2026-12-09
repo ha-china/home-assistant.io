@@ -7,7 +7,7 @@ related_triggers:
   - event.received
 ---
 
-**门铃响铃**（Doorbell rang）触发器会在有人按门铃时作出反应。它适用于具有门铃设备类别的[事件实体（event entity）](/integrations/event/)，例如可视门铃的门铃按钮。
+**门铃响铃**（Doorbell rang）触发器会在有人按门铃时作出反应。它适用于具有门铃设备类别的[事件实体（event entity）](/home-assistant/integrations/event/)，例如可视门铃的门铃按钮。
 
 您可以用它在有人到门口时收到通知，或者在有人按门铃时打开前门的灯。
 
@@ -51,7 +51,7 @@ trigger: |
 - 此触发器只对 **Ring** 事件类型作出反应。同一实体的其他事件类型不会启动自动化。
 - 如果您选择了多个门铃，则只要其中任何一个响铃，触发器都会作出反应。
 - Home Assistant 启动后的第一次响铃也会被计入，即使门铃之前显示为 **Unknown**。如果门铃从 **Unavailable** 恢复，该恢复不会被计为一次响铃。
-- 要对您的集成提供的其他事件类型作出反应，请改用[事件接收（Event received）](/triggers/event.received/)触发器。
+- 要对您的集成提供的其他事件类型作出反应，请改用[事件接收（Event received）](/home-assistant/triggers/event.received/)触发器。
 
 {% include triggers/try_it.md %}
 

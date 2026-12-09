@@ -20,7 +20,7 @@ categories:
  - 由 [@qrtn](https://github.com/qrtn) 贡献了对 MQTT 主题订阅的改进支持
 
 __Verisure 支持__
-<img src='/images/supported_brands/verisure.png' style='border:none; box-shadow: none; float: right;' height='50' /> 由 [@persandstrom](https://github.com/persandstrom) 贡献了 Home Assistant 对集成你的 [Verisure](https://www.verisure.com/) 警报器、湿度计、传感器和温度计的支持。
+<img src='/home-assistant/images/supported_brands/verisure.png' style='border:none; box-shadow: none; float: right;' height='50' /> 由 [@persandstrom](https://github.com/persandstrom) 贡献了 Home Assistant 对集成你的 [Verisure](https://www.verisure.com/) 警报器、湿度计、传感器和温度计的支持。
 
 ```yaml
 # Example configuration.yaml entry

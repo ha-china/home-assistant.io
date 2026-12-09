@@ -73,7 +73,7 @@ behavior:
   default: each
 for:
   description: |
-    传感器必须持续检测到光照多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    传感器必须持续检测到光照多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -87,7 +87,7 @@ for:
 
 - 使用带有光照设备类别的二进制传感器。
 - 传感器判定"检测到光照"的阈值是在设备本身上设置的。
-- 对于数值型照度读数（以勒克斯为单位），请改用 [Illuminance changed](/triggers/illuminance.changed/) 或 [Illuminance crossed threshold](/triggers/illuminance.crossed_threshold/)。
+- 对于数值型照度读数（以勒克斯为单位），请改用 [Illuminance changed](/home-assistant/triggers/illuminance.changed/) 或 [Illuminance crossed threshold](/home-assistant/triggers/illuminance.crossed_threshold/)。
 - 将 **For at least** 与较短的时长结合使用，以避免短暂的光线闪烁（例如车灯扫过窗户）造成误触发。
 
 {% include triggers/try_it.md %}

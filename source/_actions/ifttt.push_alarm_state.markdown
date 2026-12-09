@@ -7,7 +7,7 @@ related_actions:
   - ifttt.trigger
 ---
 
-使用此动作告诉 Home Assistant 您通过 [IFTTT](/integrations/ifttt/) 控制的警报系统的当前状态。它会更新 [IFTTT 警报控制面板](/integrations/alarm_control_panel.ifttt/) 的状态，而不会向警报系统本身发送任何内容。
+使用此动作告诉 Home Assistant 您通过 [IFTTT](/home-assistant/integrations/ifttt/) 控制的警报系统的当前状态。它会更新 [IFTTT 警报控制面板](/home-assistant/integrations/alarm_control_panel.ifttt/) 的状态，而不会向警报系统本身发送任何内容。
 
 仅当您在 {% term "`configuration.yaml`" %} 文件中设置了 IFTTT 警报控制面板时，此动作才可用。
 
@@ -66,7 +66,7 @@ state:
 
 ## 温馨提示
 
-- 大多数情况下，IFTTT 会替您调用此动作。当您的警报系统状态发生变化时，IFTTT 小程序（applet）会向 Home Assistant 发送一个 Web 请求。请参阅[所需的 IFTTT 小程序](/integrations/alarm_control_panel.ifttt/#required-ifttt-applets)。
+- 大多数情况下，IFTTT 会替您调用此动作。当您的警报系统状态发生变化时，IFTTT 小程序（applet）会向 Home Assistant 发送一个 Web 请求。请参阅[所需的 IFTTT 小程序](/home-assistant/integrations/alarm_control_panel.ifttt/#required-ifttt-applets)。
 - 其他警报状态（如 `triggered` 或 `pending`）会被忽略。
 - 此动作仅更改 Home Assistant 显示的内容。要对警报系统进行布防或撤防，请使用常规的警报控制面板动作，它们会向 IFTTT 发送一个事件。
 

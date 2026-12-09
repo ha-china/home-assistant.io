@@ -44,7 +44,7 @@ Pushbullet 通知平台向 [Pushbullet](https://www.pushbullet.com/) 发送消�
 
 ### 用法
 
-Pushbullet 是一个通知平台，因此可以通过调用 notify 动作来控制，[具体描述见此处](/integrations/notify/)。它会向 Pushbullet 账户中注册的所有设备发送通知。可以为 Pushbullet 提供一个可选的 **target** 参数，以指定特定账户的设备、联系人或频道。
+Pushbullet 是一个通知平台，因此可以通过调用 notify 动作来控制，[具体描述见此处](/home-assistant/integrations/notify/)。它会向 Pushbullet 账户中注册的所有设备发送通知。可以为 Pushbullet 提供一个可选的 **target** 参数，以指定特定账户的设备、联系人或频道。
 
 | 类型    | 前缀     | 后缀                  | 示例                   |
 | ------- | ---------- | ----------------------- | ------------------------- |
@@ -68,7 +68,7 @@ Pushbullet 是一个通知平台，因此可以通过调用 notify 动作来控�
 
 ```
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 ### URL 支持
 
@@ -126,5 +126,5 @@ actions:
 - `target`：接收通知的 Pushbullet 设备。
 
 {% important %}
-不要忘记[将外部目录加入允许列表](/integrations/homeassistant/#allowlist_external_dirs)，以便 Home Assistant 可以访问它们。
+不要忘记[将外部目录加入允许列表](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)，以便 Home Assistant 可以访问它们。
 {% endimportant %}

@@ -47,7 +47,7 @@ Home Assistant 要求 UniFi Protect 为 `7.2.105` 或更高版本。如果您运
 
 在设置{% term integration %}时，您可以选择以下两个选项之一：
 
-- **仅 API 密钥**：仅使用公共 Integration API。下表和[设备类型表](#device-support)显示了此模式下可用的功能。动作（[触发警报 webhook](/actions/unifiprotect.trigger_alarm_webhook/) 除外）、媒体源和代理视图需要本地用户。
+- **仅 API 密钥**：仅使用公共 Integration API。下表和[设备类型表](#device-support)显示了此模式下可用的功能。动作（[触发警报 webhook](/home-assistant/actions/unifiprotect.trigger_alarm_webhook/) 除外）、媒体源和代理视图需要本地用户。
 - **API 密钥和本地用户**：启用私有 API，并让您可以访问本页描述的所有实体。这是目前推荐大多数人使用的选项。
 
 您可以随时在两种模式之间切换。请参阅[重新配置](#reconfiguration)。
@@ -119,7 +119,7 @@ Home Assistant 要求 UniFi Protect 为 `7.2.105` 或更高版本。如果您运
 5. 为 _Protect_ 角色选择 **Full Management**。
 6. 点击右下角的 **Add**。
 
-![UniFi OS 用户创建](/images/integrations/unifiprotect/user.png)
+![UniFi OS 用户创建](/home-assistant/images/integrations/unifiprotect/user.png)
 
 在添加{% term integration %}时，选择 **API 密钥和本地用户**，并输入用户名、密码和 [API 密钥](#create-an-api-key)。
 
@@ -184,7 +184,7 @@ Home Assistant 要求 UniFi Protect 为 `7.2.105` 或更高版本。如果您运
 
 - **摄像头** - 每个活动的 RTSPS 画质对应一个摄像头{% term entity %}（最多四个：高、中、低和包裹）。默认仅启用最高画质的视频流。
   - 如果您的摄像头是 G4 Doorbell Pro，则会为包裹摄像头添加一个额外的摄像头{% term entity %}。包裹摄像头的帧率非常低，因此其实时画面可能会不流畅，但其工作方式与其他视频流相同。
-- **媒体播放器** - 如果您的摄像头带有扬声器，您将获得一个媒体播放器{% term entity %}，允许您向摄像头的扬声器播放音频。任何 FFmpeg 可播放的音频文件 URI 都可以播放到您的扬声器，包括通过 [TTS Say 动作](/integrations/tts/#action-say)。使用 **仅 API 密钥** 时，您可以播放音频，但无法更改扬声器音量。
+- **媒体播放器** - 如果您的摄像头带有扬声器，您将获得一个媒体播放器{% term entity %}，允许您向摄像头的扬声器播放音频。任何 FFmpeg 可播放的音频文件 URI 都可以播放到您的扬声器，包括通过 [TTS Say 动作](/home-assistant/integrations/tts/#action-say)。使用 **仅 API 密钥** 时，您可以播放音频，但无法更改扬声器音量。
 - **隐私模式** - 如果您的摄像头支持隐私遮罩，将有一个配置开关用于切换“隐私模式”，该模式会禁用录制、麦克风，并在整个摄像头上覆盖黑色隐私区域。
 - **传感器** - 传感器包括“是否黑暗”、“检测到运动”以及检测到的物体传感器（如果摄像头支持智能检测）。无线摄像头还会获得一个 Wi-Fi 信号强度传感器。
   - 摄像头支持的每种智能检测对应一个检测到的物体传感器，另有一个组合传感器用于检测_任意_物体是否被检测到。包裹检测是例外：它作为事件{% term entity %}公开（参见**事件**），而不是二进制传感器。
@@ -194,7 +194,7 @@ Home Assistant 要求 UniFi Protect 为 `7.2.105` 或更高版本。如果您运
   - 用于遮罩信息、智能检测类型、状态灯、高 FPS 模式、系统提示音、彩色夜视和运动检测的配置开关
   - 用于录制模式、红外模式、门铃类型和 HDR 模式（自动、始终开启、始终关闭）的配置选择
   - 用于门铃 LCD 屏幕的配置文本和选择，可设置自定义消息或使用预定义消息
-- **按钮** - 每个摄像头设备都会添加一个[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)的按钮。该按钮可让您重启摄像头设备。
+- **按钮** - 每个摄像头设备都会添加一个[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)的按钮。该按钮可让您重启摄像头设备。
 
 #### PTZ 摄像头
 
@@ -349,7 +349,7 @@ UniFi Protect 将报警集线器上发生的事情报告为事件。因此，报
 
 该{% term integrations %}提供了四个代理视图，用于代理来自 Home Assistant 实例的媒体内容，使您可以在 Home Assistant 的上下文中访问缩略图和视频片段，而无需暴露您的 UniFi Protect NVR 控制台。与媒体标识符一样，所有 ID 都是 UniFi Protect 的 ID，因为根据您对{% term integrations %}的配置方式，它们可能不会映射到特定的 Home Assistant 实体。
 
-这些 URL 需要身份验证。它们可用于发送到 [Home Assistant Companion 应用](https://companion.home-assistant.io/docs/notifications/notification-attachments)的通知中，该应用会使用自己的登录信息加载它们；也可用于对 Home Assistant URL 进行签名的集成，例如使用 `media_player.play_media` 播放它们的[媒体播放器](/integrations/media_player/)。未经身份验证下载文件的服务无法加载它们。
+这些 URL 需要身份验证。它们可用于发送到 [Home Assistant Companion 应用](https://companion.home-assistant.io/docs/notifications/notification-attachments)的通知中，该应用会使用自己的登录信息加载它们；也可用于对 Home Assistant URL 进行签名的集成，例如使用 `media_player.play_media` 播放它们的[媒体播放器](/home-assistant/integrations/media_player/)。未经身份验证下载文件的服务无法加载它们。
 
 {% note %}
 这些代理视图需要本地用户。使用**仅 API 密钥**设置的条目无法使用。请参阅[连接模式](#connection-modes)。
@@ -439,7 +439,7 @@ UniFi Protect 集成支持由已连接设备触发的各种事件类型。以下
 - **事件属性**：
   - **event_type**：`ring`
   - **event_id**：用于标识门铃事件的唯一 ID。
-- **描述**：当有人按门铃时会触发此事件。要在响铃时启动自动化，请使用 [Event received](/triggers/event.received/) 触发器并指定 `ring` 事件类型。它只对实际响铃做出反应，而不是实体在重启后重新变为可用。`event_id` 属性可用于获取相关媒体，例如事件的缩略图。例如，您可以使用 `event.g4_doorbell_pro_poe_doorbell` 在响铃发生时获取缩略图。
+- **描述**：当有人按门铃时会触发此事件。要在响铃时启动自动化，请使用 [Event received](/home-assistant/triggers/event.received/) 触发器并指定 `ring` 事件类型。它只对实际响铃做出反应，而不是实体在重启后重新变为可用。`event_id` 属性可用于获取相关媒体，例如事件的缩略图。例如，您可以使用 `event.g4_doorbell_pro_poe_doorbell` 在响铃发生时获取缩略图。
 
 #### G4 门铃响铃触发自动化示例
 
@@ -778,7 +778,7 @@ mode: single
 输入的类型可以在 UniFi Protect 中更改，因此每个输入都会暴露上面完整的事件类型列表。在 UniFi Protect 中启用、禁用或重命名输入后，请重新加载集成。
 {% endnote %}
 
-要在自动化中对报警主机事件做出反应，请使用 [**Event received**](/triggers/event.received/) 触发器并选择您想要的事件类型。
+要在自动化中对报警主机事件做出反应，请使用 [**Event received**](/home-assistant/triggers/event.received/) 触发器并选择您想要的事件类型。
 
 #### 报警主机入口自动化示例
 
@@ -912,13 +912,13 @@ actions:
 
 ### 视频流延迟
 
-流集成的默认设置会带来 5-15 秒以上的延迟。你可以通过在[流集成中启用 LL-HLS](/integrations/stream/#ll-hls) 将此延迟降低到 1-3 秒。你还需要在 Home Assistant 前面放置一个 HTTP/2 反向代理，以便实现连接池。如果不添加反向代理，在同时查看过多摄像头流时，你可能会开始看到 "Waiting for WebSocket..." 消息。一种方法是使用官方的 NGINX Proxy 加载项：
+流集成的默认设置会带来 5-15 秒以上的延迟。你可以通过在[流集成中启用 LL-HLS](/home-assistant/integrations/stream/#ll-hls) 将此延迟降低到 1-3 秒。你还需要在 Home Assistant 前面放置一个 HTTP/2 反向代理，以便实现连接池。如果不添加反向代理，在同时查看过多摄像头流时，你可能会开始看到 "Waiting for WebSocket..." 消息。一种方法是使用官方的 NGINX Proxy 加载项：
 
 {% my supervisor_addon addon="core_nginx_proxy" badge %}
 
 ### 无法向扬声器播放音频
 
-向扬声器播放音频需要 Home Assistant 能够通过 `udp/7004` 直接访问你的摄像头。你可以[启用调试日志](/docs/configuration/troubleshooting/#enabling-debug-logging)，它将输出将要运行的完整 FFmpeg 命令以及 FFmpeg 的输出，帮助你排查音频无法播放到设备的原因。
+向扬声器播放音频需要 Home Assistant 能够通过 `udp/7004` 直接访问你的摄像头。你可以[启用调试日志](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)，它将输出将要运行的完整 FFmpeg 命令以及 FFmpeg 的输出，帮助你排查音频无法播放到设备的原因。
 
 ### Liveview 选项对查看器缺失或过时
 

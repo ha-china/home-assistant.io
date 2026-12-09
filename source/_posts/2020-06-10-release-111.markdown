@@ -12,11 +12,11 @@ categories:
 - Core
 og_image: /images/blog/2020-06-0.111/social.png
 ---
-<a href='/integrations/#version/0.111'><img src='/images/blog/2020-06-0.111/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.111'><img src='/home-assistant/images/blog/2020-06-0.111/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 0.111 来了！
 
-好吧，让我们直面现实：上一个版本（[0.110](/blog/2020/05/20/release-110/)）
+好吧，让我们直面现实：上一个版本（[0.110](/home-assistant/blog/2020/05/20/release-110/)）
 充满了新功能、大量升级和许多变化。非常令人兴奋！很难超越它。
 
 就我个人而言，我总是期待新版本带来的新功能。

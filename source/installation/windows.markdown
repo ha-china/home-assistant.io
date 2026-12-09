@@ -9,7 +9,7 @@ The VirtualBox tab comes from source/_includes/installation/vm/virtualbox.md.
 
 在 Windows 计算机上，Home Assistant 运行在虚拟机中。您的计算机继续运行 Windows，而 {% term "Home Assistant Operating System" %} 在其旁边的虚拟机中运行。
 
-如果您想将计算机专用于 Home Assistant，请改为直接在其上安装 Home Assistant Operating System。具体步骤请参阅 [Generic x86-64](/installation/generic-x86-64/)。
+如果您想将计算机专用于 Home Assistant，请改为直接在其上安装 Home Assistant Operating System。具体步骤请参阅 [Generic x86-64](/home-assistant/installation/generic-x86-64/)。
 
 ## 安装 Home Assistant Operating System
 

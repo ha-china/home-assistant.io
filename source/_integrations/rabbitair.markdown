@@ -27,11 +27,11 @@ ha_domain: rabbitair
 例如，应用中显示：
 
 <p class='img'>
-  <a href='/images/integrations/rabbitair/rename_device_menu.jpg' target='_blank'>
-    <img height='460' src='/images/integrations/rabbitair/rename_device_menu.jpg' alt='Screenshot: Rabbit Air 2 device menu with Rename selected'>
+  <a href='/home-assistant/images/integrations/rabbitair/rename_device_menu.jpg' target='_blank'>
+    <img height='460' src='/home-assistant/images/integrations/rabbitair/rename_device_menu.jpg' alt='Screenshot: Rabbit Air 2 device menu with Rename selected'>
   </a>
-  <a href='/images/integrations/rabbitair/rename_device_keys.jpg' target='_blank'>
-    <img height='460' src='/images/integrations/rabbitair/rename_device_keys.jpg' alt='Screenshot: Rabbit Air 2 Rename device screen showing Thing ID and User key'>
+  <a href='/home-assistant/images/integrations/rabbitair/rename_device_keys.jpg' target='_blank'>
+    <img height='460' src='/home-assistant/images/integrations/rabbitair/rename_device_keys.jpg' alt='Screenshot: Rabbit Air 2 Rename device screen showing Thing ID and User key'>
   </a>
 </p>
 

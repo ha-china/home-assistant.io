@@ -7,7 +7,7 @@ related_actions:
   - huawei_lte.suspend_integration
 ---
 
-**Huawei LTE: 恢复集成** 动作会在集成通过 [暂停集成](/actions/huawei_lte.suspend_integration/) 动作被暂停后将其恢复。该集成会按需重新登录路由器。
+**Huawei LTE: 恢复集成** 动作会在集成通过 [暂停集成](/home-assistant/actions/huawei_lte.suspend_integration/) 动作被暂停后将其恢复。该集成会按需重新登录路由器。
 
 此动作不以实体为目标。只有具有管理员权限的用户才能运行它。如果你配置了多个路由器，则需要提供路由器 URL。
 

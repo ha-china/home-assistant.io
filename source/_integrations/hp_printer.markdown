@@ -51,7 +51,7 @@ Host:
 ## 支持的功能
 
 每台打印机在 Home Assistant 中作为一个设备添加，并带有以下实体。
-某些实体默认处于禁用状态。要使用它们，请先[启用它们](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。
+某些实体默认处于禁用状态。要使用它们，请先[启用它们](/home-assistant/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。
 
 ### 传感器
 

@@ -48,7 +48,7 @@ action: |
 
 ## 了解更多
 
-- 每次调用会将音量调高一档。若要设置特定音量级别，请使用[设置媒体播放器音量](/actions/media_player.volume_set/)。
+- 每次调用会将音量调高一档。若要设置特定音量级别，请使用[设置媒体播放器音量](/home-assistant/actions/media_player.volume_set/)。
 
 {% include actions/try_it.md %}
 

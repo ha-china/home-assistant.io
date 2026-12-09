@@ -9,11 +9,11 @@ comments: true
 categories: Announcements Roadmap
 og_image: /images/blog/2024-11-roadmap-2024h2/banner.jpg
 ---
-<p><img src='/images/blog/2024-11-roadmap-2024h2/ha-roadmap-2024h2.png' class='no-shadow' alt='Roadmap 2024 H2 diagram, showing the priorities as a table'/></p>
+<p><img src='/home-assistant/images/blog/2024-11-roadmap-2024h2/ha-roadmap-2024h2.png' class='no-shadow' alt='Roadmap 2024 H2 diagram, showing the priorities as a table'/></p>
 
 **TL;DR** 我们在路线图上进展顺利，并正在推进路线图上的下一批优先事项。🚂🚃🚃🚃🚃🚃🚃🚃🚃
 
-正如[我们之前提到的](/blog/2024/06/12/roadmap-introduction/)，路线图的目标是为我们所有的产品计划提供一颗北极星，使其沿着连贯一致的方向前进。在今年四月的 [State of the Open Home](/blog/2024/04/24/state-of-the-open-home-2024/) 上，我们向社区介绍了[我们的第一份路线图](/blog/2024/06/12/roadmap-2024h1/)。我们打算每半年向社区通报一次进展，这就是我们对公开路线图的第一次更新。
+正如[我们之前提到的](/home-assistant/blog/2024/06/12/roadmap-introduction/)，路线图的目标是为我们所有的产品计划提供一颗北极星，使其沿着连贯一致的方向前进。在今年四月的 [State of the Open Home](/home-assistant/blog/2024/04/24/state-of-the-open-home-2024/) 上，我们向社区介绍了[我们的第一份路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/)。我们打算每半年向社区通报一次进展，这就是我们对公开路线图的第一次更新。
 
 我们很高兴地报告，得益于我们的核心维护者以及 [Open Home Foundation](https://www.openhomefoundation.org) 的商业合作伙伴 [Nabu Casa](https://nabucasa.com) 团队的帮助，我们迄今为止在路线图上的产品计划方面取得了良好进展。2024 年路线图中的大部分产品计划都已按计划成熟，现在团队已开始专注于我们计划中的下一批事项。
 
@@ -58,7 +58,7 @@ Home Assistant 路线图的主题是提升我们平台的[家庭认可度（Home
 
 我们为用户提供了对自动化进行分类的能力，这使得管理、编辑、调试和搜索自动化的过程大大简化。分类由用户自行定义。例如，我个人按功能创建了诸如"智能供暖"或"智能清洁"之类的分类，我特别喜欢我的"测试"分类，我把家里所有正在测试中的自动化都放在那里。
 
-![自动化设置与筛选面板的截图](/images/blog/2024-04/filter-panel.png)
+![自动化设置与筛选面板的截图](/home-assistant/images/blog/2024-04/filter-panel.png)
 
 除了分类之外，用户现在还可以为自动化附加标签，就像 Home Assistant 中的任何其他实体一样。标签可用于进一步筛选自动化列表，但我最感兴趣的是标签本身的自动化能力。我在社区中看到了一些很棒的想法，其中一个让我印象深刻的是：将某些自动化标记为"访客不友好"，并在访客模式激活时将其停用。看到标签成为自动化一切的工具——甚至自动化你的自动化本身——真是令人欣喜。😀
 
@@ -68,7 +68,7 @@ Home Assistant 路线图的主题是提升我们平台的[家庭认可度（Home
 
 自动化是 Home Assistant 的基石之一，但创建它们并非易事，尤其是对刚入门的用户来说。开始之前有十来件事需要了解，过程中还有十来件事需要学习。
 
-<img class="no-shadow" src="/images/blog/2024-01/add-action-search.png" alt="Screenshot showing the new add action dialog utilizing the search function to find whatever you need.">
+<img class="no-shadow" src="/home-assistant/images/blog/2024-01/add-action-search.png" alt="Screenshot showing the new add action dialog utilizing the search function to find whatever you need.">
 
 去年，我们重新设计了动作选择器，用一个名称晦涩的单一选项——**"调用服务"**——替换为数百个分类整齐的条目，我们称之为**"动作"**。这在相当程度上改善了自动化创建流程。
 
@@ -86,17 +86,17 @@ Home Assistant 路线图的主题是提升我们平台的[家庭认可度（Home
 
 #### 进展良好：让仪表盘的定制简单而直观
 
-随着新的 Sections 视图布局在 Home Assistant [2024.11](/blog/2024/11/06/release-202411/) 中稳定发布，我们在让仪表盘定制更容易方面的工作现已进展良好！创建漂亮仪表盘的学习曲线已大幅降低，我们看到越来越多的人对创建高质量、全家可用的仪表盘感兴趣，并且能够做到。
+随着新的 Sections 视图布局在 Home Assistant [2024.11](/home-assistant/blog/2024/11/06/release-202411/) 中稳定发布，我们在让仪表盘定制更容易方面的工作现已进展良好！创建漂亮仪表盘的学习曲线已大幅降低，我们看到越来越多的人对创建高质量、全家可用的仪表盘感兴趣，并且能够做到。
 
-<p class='img no-shadow'><img class="no-shadow" alt="Screenshots showing the conversion of a view in masonry into sections" src="/images/blog/2024-11/dashboard-conversion.png"/>将 masonry 视图转换为 sections 的截图</p>
+<p class='img no-shadow'><img class="no-shadow" alt="Screenshots showing the conversion of a view in masonry into sections" src="/home-assistant/images/blog/2024-11/dashboard-conversion.png"/>将 masonry 视图转换为 sections 的截图</p>
 
-工作将随着仪表盘工作组继续进行。该小组目前正在研究统一我们默认卡片的外观。**如果你是一名希望参与贡献并加入这段旅程的前端开发者，请[联系我们](/blog/2024/07/26/dashboard-chapter-2/#process-how-can-we-work-together)！**
+工作将随着仪表盘工作组继续进行。该小组目前正在研究统一我们默认卡片的外观。**如果你是一名希望参与贡献并加入这段旅程的前端开发者，请[联系我们](/home-assistant/blog/2024/07/26/dashboard-chapter-2/#process-how-can-we-work-together)！**
 
 #### 新近进行中：让默认仪表盘更有用、更相关
 
 既然我们已经让仪表盘的定制比以往任何时候都更容易，下一步是什么？我们理解，当用户面对一片空白时可能会感到不知所措。有些人可能满脑子都是如何填充仪表盘的想法，但有些人则更希望 Home Assistant 开箱即用就带有一些有用的东西。因此，我们现在正在研究让仪表盘更容易上手，即使你不知道如何创建一个。
 
-<p class='img'><img alt="Case studies of many dashboards of our users" src="/images/blog/2024-11-roadmap-2024h2/dashboard-casestudies.png"/>我们众多用户仪表盘的案例研究</p>
+<p class='img'><img alt="Case studies of many dashboards of our users" src="/home-assistant/images/blog/2024-11-roadmap-2024h2/dashboard-casestudies.png"/>我们众多用户仪表盘的案例研究</p>
 
 在过去一年中，我们研究了几十个案例——由你们中的许多人创建的仪表盘，从最受欢迎的到最务实的——并开始注意到用户组织仪表盘的模式。Home Assistant 与其他智能家居平台相比的独特之处在于，我们的仪表盘不仅仅是控制设备。毕竟，最好的应用就是没有应用——也就是说，打开一个应用来控制灯泡，不如直接按一下灯的开关方便，更好的做法是干脆将其自动化。
 
@@ -122,7 +122,7 @@ Assist，我们的私有语音助手，在过去 6 个月里获得了大量关�
 
 我们还带来了通过语音控制媒体的能力。暂停或恢复、控制音量以及跳到下一曲。结合上述区域感知能力，可以在有电视播放或音乐流媒体的房间里使用一些非常有趣的简短命令，例如"暂停"、"继续"和"下一首"。
 
-最后，我们的设备端唤醒词引擎 microWakeWord 变得更快，识别唤醒词的能力也大大提升。这是在训练过程中使用真实语音数据来微调模型的结果。通过 [Wake Word Collective](https://ohf-voice.github.io/wake-word-collective/)，你现在可以贡献自己的声音，来改进我们社区驱动的、注重隐私的语音助手！你可以在[这篇博客文章](/blog/2024/10/24/wake-word-collective/)中阅读更多相关内容。
+最后，我们的设备端唤醒词引擎 microWakeWord 变得更快，识别唤醒词的能力也大大提升。这是在训练过程中使用真实语音数据来微调模型的结果。通过 [Wake Word Collective](https://ohf-voice.github.io/wake-word-collective/)，你现在可以贡献自己的声音，来改进我们社区驱动的、注重隐私的语音助手！你可以在[这篇博客文章](/home-assistant/blog/2024/10/24/wake-word-collective/)中阅读更多相关内容。
 
 #### 进行中：让 Assist 更容易上手
 
@@ -130,7 +130,7 @@ Assist 的能力更强了，但语音入门呢？
 
 语音很难，因为它是优秀软件和优秀硬件的结合。直到最近，我们主要专注于打造出色的软件体验，并依靠现成的硬件来驱动我们的语音助手。
 
-<p class='img'><img alt="A teaser of our voice hardware" src="/images/blog/2024-11-roadmap-2024h2/voice-hardware-teaser.jpg"/>我们语音硬件的预告</p>
+<p class='img'><img alt="A teaser of our voice hardware" src="/home-assistant/images/blog/2024-11-roadmap-2024h2/voice-hardware-teaser.jpg"/>我们语音硬件的预告</p>
 
 然而，这一切正在改变——在过去 6 个月里，我们构建了自己的硬件！它将是第一个从零开始为配合 Home Assistant 工作而打造的语音助手硬件，完全开源（固件和硬件），并且将*很快*发布。它确实是让 Home Assistant 语音体验更平易近人所缺失的硬件拼图，我们迫不及待想看到你会用它构建什么。
 
@@ -145,13 +145,13 @@ Assist 的能力更强了，但语音入门呢？
 
 #### 进展良好：构建本地 LLM 基础设施
 
-在过去六个月中，我们引入了对 LLM 本地工具和 [Ollama](/blog/2024/08/07/release-20248/#control-home-assistant-using-ai-with-ollama) 的支持，推动我们让 AI 在 Home Assistant 中更易于使用、更私密地进行实验的努力。我们还投入了大量精力来创建切合实际的基准测试，专注于自然的对话式用例而非边缘情况。这种方法让我们能更好地理解日常交互中的性能和用户体验。
+在过去六个月中，我们引入了对 LLM 本地工具和 [Ollama](/home-assistant/blog/2024/08/07/release-20248/#control-home-assistant-using-ai-with-ollama) 的支持，推动我们让 AI 在 Home Assistant 中更易于使用、更私密地进行实验的努力。我们还投入了大量精力来创建切合实际的基准测试，专注于自然的对话式用例而非边缘情况。这种方法让我们能更好地理解日常交互中的性能和用户体验。
 
 我们最新的本地语言模型（LLM）基准测试可以在[这里](https://github.com/allenporter/home-assistant-datasets/tree/main/reports)查看，展示了像 qwen2.5 这样的模型在真实场景中的表现。基于这些洞察，我们将继续完善 LLM 集成，并确保 LLM 在家中的常见用例中可以信赖。
 
-<img src='/images/blog/2024-06-voice-chapter-7/voice-script.png' alt="Exposing voice scripts to Assist in Home Assistant Voice settings" class='no-shadow'>
+<img src='/home-assistant/images/blog/2024-06-voice-chapter-7/voice-script.png' alt="Exposing voice scripts to Assist in Home Assistant Voice settings" class='no-shadow'>
 
-你现在可以通过[允许 LLM 访问你的脚本](/blog/2024/07/03/release-20247/#expand-an-llm-using-your-scripts)来扩展其能力。此功能让你可以精确控制 LLM 在特定情况下的行为，同时仍然受益于 AI 所擅长的灵活性和自然语言处理。
+你现在可以通过[允许 LLM 访问你的脚本](/home-assistant/blog/2024/07/03/release-20247/#expand-an-llm-using-your-scripts)来扩展其能力。此功能让你可以精确控制 LLM 在特定情况下的行为，同时仍然受益于 AI 所擅长的灵活性和自然语言处理。
 
 #### 进行中：隐私研究
 
@@ -165,7 +165,7 @@ Home Assistant Link（前身为 Home Assistant Cloud）由我们的商业合作�
 
 近几个月来，Nabu Casa 团队一直在努力让使用 Home Assistant 更加安心。对于云备份功能，Home Assistant 团队和 Nabu Casa 团队现在正密切合作，对备份集成进行全面革新，以创建一个简单的一站式良好备份策略解决方案。我们还在努力确保用户在备份到 Home Assistant Link 以及其他第三方备份位置时拥有顺畅的上手体验。
 
-团队不得不推迟一些功能以优先实现其他功能，例如 [WebRTC](/blog/2024/11/06/release-202411/#low-latency-cameras-using-webrtc)。他们已成功发布了支持 WebRTC 所需的基础设施，包括为每个 Home Assistant 用户提供的 STUN 服务器和为每个 Home Assistant Link 订阅者提供的 TURN 服务器，增强了 Home Assistant 内的实时通信能力。双因素认证（2FA）是被推迟的功能之一，但它仍在 Nabu Casa 的计划之中。
+团队不得不推迟一些功能以优先实现其他功能，例如 [WebRTC](/home-assistant/blog/2024/11/06/release-202411/#low-latency-cameras-using-webrtc)。他们已成功发布了支持 WebRTC 所需的基础设施，包括为每个 Home Assistant 用户提供的 STUN 服务器和为每个 Home Assistant Link 订阅者提供的 TURN 服务器，增强了 Home Assistant 内的实时通信能力。双因素认证（2FA）是被推迟的功能之一，但它仍在 Nabu Casa 的计划之中。
 
 ## 开放协议
 
@@ -175,13 +175,13 @@ Home Assistant Link（前身为 Home Assistant Cloud）由我们的商业合作�
 
 ### Z-Wave
 
-在[九月](/blog/2024/09/24/we-are-joining-the-z-wave-alliance-board/)，Home Assistant 创始人 Paulus 宣布了他在 Z-Wave 联盟董事会中的新角色，代表 Nabu Casa。加入董事会将使 Nabu Casa 能够为 Z-Wave 的发展做出有意义的贡献，并确保 Home Assistant 用户的需求和开源价值观得到体现。
+在[九月](/home-assistant/blog/2024/09/24/we-are-joining-the-z-wave-alliance-board/)，Home Assistant 创始人 Paulus 宣布了他在 Z-Wave 联盟董事会中的新角色，代表 Nabu Casa。加入董事会将使 Nabu Casa 能够为 Z-Wave 的发展做出有意义的贡献，并确保 Home Assistant 用户的需求和开源价值观得到体现。
 
-随着我们生态系统中对 Z-Wave 设备的兴趣持续增长，这促使 Home Assistant 推进 Z-Wave JS 技术栈并打造自己的 Z-Wave 硬件。在我们致力于[我们的 Z-Wave 实现的认证](/blog/2024/05/08/zwave-is-not-dead)的同时，我们构建自己的 Z-Wave 天线的工作也在顺利进行。我们的天线设计基于 [Z-Wave 参考应用设计](https://github.com/drzwave/ZRAD)，以打造市场上性能最佳的 Z-Wave 天线。
+随着我们生态系统中对 Z-Wave 设备的兴趣持续增长，这促使 Home Assistant 推进 Z-Wave JS 技术栈并打造自己的 Z-Wave 硬件。在我们致力于[我们的 Z-Wave 实现的认证](/home-assistant/blog/2024/05/08/zwave-is-not-dead)的同时，我们构建自己的 Z-Wave 天线的工作也在顺利进行。我们的天线设计基于 [Z-Wave 参考应用设计](https://github.com/drzwave/ZRAD)，以打造市场上性能最佳的 Z-Wave 天线。
 
 ### Matter
 
-作为业内首批之一，我们在六月自豪地宣布 Home Assistant 现已基于[最新的 Matter 1.3 规范](/blog/2024/06/05/release-20246/#matter-turns-13)。从那时起，我们持续更新我们的 Matter 实现，以提高 Matter 设备的可靠性和兼容性，Matter 认证应该很快就会到来！
+作为业内首批之一，我们在六月自豪地宣布 Home Assistant 现已基于[最新的 Matter 1.3 规范](/home-assistant/blog/2024/06/05/release-20246/#matter-turns-13)。从那时起，我们持续更新我们的 Matter 实现，以提高 Matter 设备的可靠性和兼容性，Matter 认证应该很快就会到来！
 
 我们为 Home Assistant 的 Matter 集成带来了扩展的设备支持和性能改进。空气净化器、房间空调和恒温器现在得到了更好的支持，此外还有自定义集群，它允许 Home Assistant 实时检测数据变化，提高网络效率。
 
@@ -191,7 +191,7 @@ Home Assistant Link（前身为 Home Assistant Cloud）由我们的商业合作�
 
 ### Zigbee
 
-Zigbee Home Automation（ZHA）集成在[夏季期间](/blog/2024/08/07/release-20248/#zigbee-home-automation-zha-updates)进行了大规模重构。整个集成被拆分为一个独立的代码库，使其更易于维护和改进。这是该集成向前迈出的一大步，花费了数月的工作才完成。这一改变将使该集成在未来更易于维护和改进，包括让代码贡献者更容易做出贡献。
+Zigbee Home Automation（ZHA）集成在[夏季期间](/home-assistant/blog/2024/08/07/release-20248/#zigbee-home-automation-zha-updates)进行了大规模重构。整个集成被拆分为一个独立的代码库，使其更易于维护和改进。这是该集成向前迈出的一大步，花费了数月的工作才完成。这一改变将使该集成在未来更易于维护和改进，包括让代码贡献者更容易做出贡献。
 
 ## 接下来是什么？
 

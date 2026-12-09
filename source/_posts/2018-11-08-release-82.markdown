@@ -21,7 +21,7 @@ og_image: /images/blog/2018-11-release-82/lovelace-edit.png
 前端团队一直很[BUSY](https://github.com/home-assistant/home-assistant-polymer/pull/1974)。我们正在为 Lovelace 的正式发布做准备，各个部分正逐渐整合到位。本次发布引入了一个实验性的、alpha 阶段的、极其原始的（警告已经够多了吧？）Lovelace 卡片 UI 编辑器。它要求你的卡片有一个 ID，但只要满足这一点，它就能正常工作，还包括你所编辑配置的实时预览。
 
 <p class='img'>
-  <img src='/images/blog/2018-11-release-82/lovelace-edit.png' alt='Screenshot of editing a Lovelace card'>
+  <img src='/home-assistant/images/blog/2018-11-release-82/lovelace-edit.png' alt='Screenshot of editing a Lovelace card'>
   编辑 Lovelace 卡片的截图。
 </p>
 

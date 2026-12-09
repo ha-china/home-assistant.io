@@ -44,7 +44,7 @@ action: |
 ## 了解更多
 
 - 每次调整都会保持各成员的相对音量，因此分组始终保持平衡。
-- 若要设置精确的音量等级而不是逐级调整，请使用 [Set group volume](/actions/heos.group_volume_set/)。
+- 若要设置精确的音量等级而不是逐级调整，请使用 [Set group volume](/home-assistant/actions/heos.group_volume_set/)。
 
 {% include actions/try_it.md %}
 

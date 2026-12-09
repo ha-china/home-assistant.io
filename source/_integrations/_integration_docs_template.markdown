@@ -232,7 +232,7 @@ automation: |
 
 #### 解决方法
 
-首先，确保您已遵循添加 Matter 设备的所有前提条件，包括手机设置和蓝牙要求。有关完整的检查清单，请参阅[将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant) 的流程。
+首先，确保您已遵循添加 Matter 设备的所有前提条件，包括手机设置和蓝牙要求。有关完整的检查清单，请参阅[将 Matter 设备添加到 Home Assistant](/home-assistant/integrations/matter/#adding-a-matter-device-to-home-assistant) 的流程。
 
 如果在确认前提条件后配对仍然失败，请检查以下内容：
 

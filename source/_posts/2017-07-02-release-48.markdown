@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-07-0.48/components.png
 ---
 
-<a href='/integrations/#version/0.48'><img src='/images/blog/2017-07-0.48/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.48'><img src='/home-assistant/images/blog/2017-07-0.48/components.png' style='border: 0;box-shadow: none;'></a>
 
 又到了发布精彩新版本的时刻！
 
@@ -19,7 +19,7 @@ og_image: /images/blog/2017-07-0.48/components.png
 
 [Pascal][@pvizeli] 在 Home Assistant 核心中添加了一个新选项，用于设置 Home Assistant 可以读取的白名单文件夹列表。当某个组件允许发送文件时（例如 Telegram），它将只被允许从这些目录发送文件。默认唯一的白名单文件夹是公开的 `<config>/www` 目录。
 
-正如[上个版本](/blog/2017/06/17/release-47/)中宣布的那样，Z-Wave 将默认生成新的实体（entity）ID。更多信息请参阅[这篇博文](/blog/2017/06/15/zwave-entity-ids/)。你仍然可以选择使用旧样式。
+正如[上个版本](/home-assistant/blog/2017/06/17/release-47/)中宣布的那样，Z-Wave 将默认生成新的实体（entity）ID。更多信息请参阅[这篇博文](/home-assistant/blog/2017/06/15/zwave-entity-ids/)。你仍然可以选择使用旧样式。
 
 ```yaml
 zwave:

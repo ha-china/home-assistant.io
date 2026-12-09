@@ -84,12 +84,12 @@ device_id:
 keys:
   description: >
     要发送的按键，以按键标识符字符串的形式提供，例如 `a1a5d8`。
-    参见 [按键](/integrations/lcn/#keys)。
+    参见 [按键](/home-assistant/integrations/lcn/#keys)。
   required: true
   type: string
 state:
   description: >
-    发送时的按键状态。参见 [状态](/integrations/lcn/#states)。如果
+    发送时的按键状态。参见 [状态](/home-assistant/integrations/lcn/#states)。如果
     未提供，则假定为 `hit`。延迟发送时仅允许 `hit`。
   required: false
   default: hit
@@ -104,7 +104,7 @@ time:
 time_unit:
   description: >
     发送延迟的时间单位。参见
-    [变量与单位](/integrations/lcn/#variables-and-units)。如果未
+    [变量与单位](/home-assistant/integrations/lcn/#variables-and-units)。如果未
     提供，则假定为秒。
   required: false
   default: s

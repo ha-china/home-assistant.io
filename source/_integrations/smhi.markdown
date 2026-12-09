@@ -42,7 +42,7 @@ Location:
 ### 天气
 
 - **Weather**
-  - **描述**：该位置当前的天气和预报。可在仪表盘上与天气预报卡片一起使用，或在自动化和脚本中与 [`weather.get_forecasts`](/actions/weather.get_forecasts/) 动作一起使用。
+  - **描述**：该位置当前的天气和预报。可在仪表盘上与天气预报卡片一起使用，或在自动化和脚本中与 [`weather.get_forecasts`](/home-assistant/actions/weather.get_forecasts/) 动作一起使用。
   - **当前值**：天气状况、温度、湿度、气压、风速、阵风速度、风向、能见度和云量。
   - **预报**：每日、每小时和每日两次（白天和夜间）。
   - **备注**：实体以条目命名，其实体 ID 以 `weather.smhi_` 开头。例如，`weather.smhi_home`。
@@ -63,7 +63,7 @@ Location:
 - **总云量**
   - **描述**：总云量的平均值。
   - **单位**：%
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **低云量**
   - **描述**：低层云量的平均值。
   - **单位**：%
@@ -79,7 +79,7 @@ Location:
 
 ### 火灾风险传感器
 
-所有火灾风险传感器默认禁用。要使用它们，请[启用您需要的传感器](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+所有火灾风险传感器默认禁用。要使用它们，请[启用您需要的传感器](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **FWI 指数**
   - **描述**：以风险等级表示的火灾天气指数（FWI）。
@@ -108,7 +108,7 @@ Location:
 
 ### 雷达传感器
 
-雷达传感器显示 SMHI 天气雷达当前在该位置测量的数据。两个传感器默认禁用。要使用它们，请[启用您需要的传感器](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+雷达传感器显示 SMHI 天气雷达当前在该位置测量的数据。两个传感器默认禁用。要使用它们，请[启用您需要的传感器](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **雷达降水强度**
   - **描述**：根据最新的雷达图像，该位置的降水强度。
@@ -123,7 +123,7 @@ Location:
 
 - **雷达**
   - **描述**：地图上最新的瑞典 SMHI 雷达图像，并标记了该条目的位置。可使用图片实体卡片在仪表盘上显示。
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。实体的状态是雷达图像的时间，因此每次 SMHI 发布新图像时它都会变化。
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。实体的状态是雷达图像的时间，因此每次 SMHI 发布新图像时它都会变化。
 
 ## SMHI 自动化示例
 

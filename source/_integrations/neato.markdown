@@ -41,7 +41,7 @@ Home Assistant 中支持以下平台类型：
 
 {% details "I have manually disabled My Home Assistant" %}
 
-如果您的安装中没有 [My Home Assistant](/integrations/my)，
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
 您可以使用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 `<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
@@ -54,7 +54,7 @@ Home Assistant 中支持以下平台类型：
 
 {% include integrations/config_flow.md %}
 
-集成配置将要求输入上面创建的 *Client ID* 和 *Client Secret*。详情请参阅[应用凭据（Application Credentials）](/integrations/application_credentials)。
+集成配置将要求输入上面创建的 *Client ID* 和 *Client Secret*。详情请参阅[应用凭据（Application Credentials）](/home-assistant/integrations/application_credentials)。
 
 {% note %}
 更新到固件 4.0（增加了清扫地图）后，还支持显示 Botvac D3 Connected 和 Botvac D5 Connected 机器人的地图。有关如何更新的更多信息，请参见[这里](https://support.neatorobotics.com/hc/en-us/articles/115004320694-Software-Update-4-0-for-Neato-Botvac-Connected-D3-D5-)。

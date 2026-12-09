@@ -9,7 +9,7 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-04-ubisys/art.webp
 ---
-<img src="/images/blog/2026-04-ubisys/art.webp" alt="ubisys joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-04-ubisys/art.webp" alt="ubisys joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
 我们非常高兴地欢迎 <a href="https://www.ubisys.de/en/main-page/" target="_blank" rel="noopener">ubisys</a> 加入 Works with Home Assistant！这家德国公司二十多年来一直专注于智能家居自动化，提供一系列 Zigbee 设备，帮助您对住宅进行改造升级。如果"改造"让您联想到牛油果绿浴室 🥑 和浮雕天花板，别担心——它只是指升级您现有的设施，而不是全部拆除重来。这对您的家和地球 🌍 都更好。<!--more-->
 
@@ -40,7 +40,7 @@ Works with Home Assistant 计划中的每款设备在获得认证之前，都会
 
 ## 准备好改造了吗？
 
-要在 Home Assistant 中使用这些设备，您需要一个 [Zigbee 适配器](/connect/zbt-2)（一种让所有设备相互通信的 USB 加密狗），并启用 Home Assistant 内置的 [Zigbee Home Automation (ZHA)](/integrations/zha/) 集成，其余的事情就交给它处理。ZHA 由 Open Home Foundation 支持，有全职开发人员专门负责开发，并帮助认证新的 Works with Home Assistant Zigbee 设备。
+要在 Home Assistant 中使用这些设备，您需要一个 [Zigbee 适配器](/home-assistant/connect/zbt-2)（一种让所有设备相互通信的 USB 加密狗），并启用 Home Assistant 内置的 [Zigbee Home Automation (ZHA)](/home-assistant/integrations/zha/) 集成，其余的事情就交给它处理。ZHA 由 Open Home Foundation 支持，有全职开发人员专门负责开发，并帮助认证新的 Works with Home Assistant Zigbee 设备。
 
 如果您想支持这项工作，<a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Link 订阅</a>（前身为 Home Assistant Cloud）可以帮助资助 ZHA 以及 Open Home Foundation 更广泛的使命——同时还能让您安全地远程访问您的智能家居。
 
@@ -58,7 +58,7 @@ Works with Home Assistant 计划中的每款设备在获得认证之前，都会
 
 **这些设备是如何测试的？**
 
-此列表中的所有设备均使用标准的 [Home Assistant Green](/green/) 作为集线器，搭配 [Home Assistant Connect ZBT-2](/connect/zbt-2/)，并通过我们的 [Zigbee 集成](/integrations/zha/) ZHA 进行测试。如果您使用其他集线器/适配器设置/集成也没有问题，但我们针对这些进行测试，因为它们是我们团队在生态系统内进行认证的最有效方式。
+此列表中的所有设备均使用标准的 [Home Assistant Green](/home-assistant/green/) 作为集线器，搭配 [Home Assistant Connect ZBT-2](/home-assistant/connect/zbt-2/)，并通过我们的 [Zigbee 集成](/home-assistant/integrations/zha/) ZHA 进行测试。如果您使用其他集线器/适配器设置/集成也没有问题，但我们针对这些进行测试，因为它们是我们团队在生态系统内进行认证的最有效方式。
 
 **你们会向该计划添加更多 ubisys 设备吗？**
 

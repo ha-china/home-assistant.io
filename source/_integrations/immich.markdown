@@ -49,7 +49,7 @@ Verify SSL certificate:
 
 ## 媒体来源
 
-为您的 [Immich](https://immich.app/) 相册提供了[媒体来源](/integrations/media_source/)。它仅显示您拥有的或与您共享的资源。如果您在 Home Assistant 中有多个 Immich 集成（_每个 Immich 用户对应一个集成_），则仅显示该特定用户的资源。资源按相册、人物和标签分组。
+为您的 [Immich](https://immich.app/) 相册提供了[媒体来源](/home-assistant/integrations/media_source/)。它仅显示您拥有的或与您共享的资源。如果您在 Home Assistant 中有多个 Immich 集成（_每个 Immich 用户对应一个集成_），则仅显示该特定用户的资源。资源按相册、人物和标签分组。
 
 ### 搜索
 
@@ -78,7 +78,7 @@ Verify SSL certificate:
 
 ## 故障排除
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志（_调试日志文件将自动开始下载_）。此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics/)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志（_调试日志文件将自动开始下载_）。此外，如果仍然可行，请同时下载[诊断](/home-assistant/integrations/diagnostics/)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 已知限制
 

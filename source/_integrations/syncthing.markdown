@@ -18,6 +18,6 @@ Syncthing 集成允许您在 Home Assistant 中监控已同步文件夹的状态
 
 Syncthing 集成会为每个正在同步的文件夹添加一个传感器：
 
-![Syncthing Sensors](/images/integrations/syncthing/sensors.png)
+![Syncthing Sensors](/home-assistant/images/integrations/syncthing/sensors.png)
 
-![Syncthing Sensors](/images/integrations/syncthing/sensor.png)
+![Syncthing Sensors](/home-assistant/images/integrations/syncthing/sensor.png)

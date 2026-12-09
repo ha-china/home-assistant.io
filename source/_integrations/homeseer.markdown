@@ -31,4 +31,4 @@ HomeSeer 会定期发布包含额外特性和功能的新固件，可通过加�
 
 {% my add_zwave_device badge domain=page.ha_domain %}
 
-[了解更多关于 Home Assistant 中 Z-Wave 的信息。](/integrations/zwave_js/)
+[了解更多关于 Home Assistant 中 Z-Wave 的信息。](/home-assistant/integrations/zwave_js/)

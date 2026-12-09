@@ -18,18 +18,18 @@ og_image: /images/blog/2022-05-matter-in-home-assistant-workshop-announcement/so
 <lite-youtube videoid="9fOHBl5w0_k" videotitle="Matter in Home Assistant workshop"></lite-youtube>
 
 {% note title="Update" %}
-从 Home Assistant 2026.11 开始，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS。
+从 Home Assistant 2026.11 开始，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS。
 {% endnote %}
 
-## [工作坊说明可在此处找到。](/matter-june-22)
+## [工作坊说明可在此处找到。](/home-assistant/matter-june-22)
 
-## [Home Assistant SkyConnect 意向登记表](/skyconnect-interest)
+## [Home Assistant SkyConnect 意向登记表](/home-assistant/skyconnect-interest)
 
 Matter 是一个新的[智能家居标准](https://csa-iot.org/all-solutions/matter/)，计划于今年秋季发布。在整个行业中，Hue、IKEA、Google 和 Apple 等公司正携手合作，试图一劳永逸地解决连接性、设置便捷性和互操作性问题。开发工作在[连接标准联盟](https://csa-iot.org/)（CSA）内进行，我们（[Nabu Casa](https://www.nabucasa.com））也是其参与成员之一。
 
-<center><img src='/images/supported_brands/matter.png' alt='Matter logo' class='no-shadow'></center><br>
+<center><img src='/home-assistant/images/supported_brands/matter.png' alt='Matter logo' class='no-shadow'></center><br>
 
-我们一直在努力为 Home Assistant 开发 Matter 支持。[Home Assistant Yellow](/yellow/) 集线器将配备一个支持 Thread 的无线电模块，这是与低功耗 Matter 设备通信所必需的。对于在没有此类无线电模块的设备上运行 Home Assistant 的情况（例如 Raspberry Pi），我们也准备了一些妙招。我们想展示我们正在做的事情，并让您可以进行测试。
+我们一直在努力为 Home Assistant 开发 Matter 支持。[Home Assistant Yellow](/home-assistant/yellow/) 集线器将配备一个支持 Thread 的无线电模块，这是与低功耗 Matter 设备通信所必需的。对于在没有此类无线电模块的设备上运行 Home Assistant 的情况（例如 Raspberry Pi），我们也准备了一些妙招。我们想展示我们正在做的事情，并让您可以进行测试。
 
 **我们将于太平洋时间 6 月 15 日 12:00 / 欧洲中部时间 21:00 举办免费的 Home Assistant Matter 工作坊。**
 

@@ -6,15 +6,15 @@ ha_domain: exicom_spin_ble
 
 **Spin EV Charger** {% term integration %} 集成通过低功耗蓝牙将 Home Assistant 连接到 [Exicom](https://www.exicom.in/) Spin 电动汽车充电桩。
 
-充电桩通过 Home Assistant 的 [Bluetooth](/integrations/bluetooth) 协议栈直接读取，不涉及任何云服务或厂商账户。
+充电桩通过 Home Assistant 的 [Bluetooth](/home-assistant/integrations/bluetooth) 协议栈直接读取，不涉及任何云服务或厂商账户。
 
-您可以用它来在[能源仪表盘](/home-energy-management)中追踪车辆的能耗、通过自动化启动和停止充电（例如在低谷电价时段充电），并在充电桩报告问题时收到通知。
+您可以用它来在[能源仪表盘](/home-assistant/home-energy-management)中追踪车辆的能耗、通过自动化启动和停止充电（例如在低谷电价时段充电），并在充电桩报告问题时收到通知。
 
 ## 使用场景
 
 Spin EV Charger 集成适用于以下场景：
 
-- 追踪每次充电会话的能耗，并将充电桩添加到[能源仪表盘](/home-energy-management)，以了解电动汽车充电随时间推移的成本。
+- 追踪每次充电会话的能耗，并将充电桩添加到[能源仪表盘](/home-assistant/home-energy-management)，以了解电动汽车充电随时间推移的成本。
 - 在低谷电价开始时启动充电，并在高峰电价开始前停止充电。
 - 在烤箱或热泵等其他大功率负载运行时暂停充电，以避免超出电力服务的容量限制。
 - 在车辆插入充电枪、充电会话结束或充电桩报告问题时收到通知。
@@ -55,7 +55,7 @@ Bluetooth connection:
 - **Power（功率）**：当前正在输出的功率，单位为瓦特（W）。
 - **Current（电流）**：当前正在输出的电流，单位为安培（A）。
 - **Session energy（会话电量）**：当前或最近一次充电会话期间输送的电量，单位为千瓦时（kWh）。新会话开始时该值会重置。
-- **Lifetime energy（累计电量）**：充电桩在其使用寿命内输送的总电量，单位为千瓦时（kWh）。将充电桩添加到[能源仪表盘](/home-energy-management)时请使用此传感器。
+- **Lifetime energy（累计电量）**：充电桩在其使用寿命内输送的总电量，单位为千瓦时（kWh）。将充电桩添加到[能源仪表盘](/home-assistant/home-energy-management)时请使用此传感器。
 
 ### 二进制传感器
 

@@ -12,7 +12,7 @@ related_actions:
 
 使用此动作在多区域 LIFX 灯上启动基于固件的 Move 效果。该效果会将灯上已有的颜色沿灯的长度方向滚动，因此非常适合用作电视后方、厨房台面下方或走廊沿线的氛围照明。
 
-Move 效果在灯本身上运行，因此即使 Home Assistant 重启也会继续。由于灯是对其现有颜色进行动画处理，当所有区域都设置为相同颜色时，该效果将不可见。请通过选择一个主题，或先使用 [Paint theme](/actions/lifx.paint_theme/) 或 [Set state](/actions/lifx.set_state/) 设置颜色，为灯提供可移动的内容。要停止该效果，请使用 [Stop effect](/actions/lifx.effect_stop/)。
+Move 效果在灯本身上运行，因此即使 Home Assistant 重启也会继续。由于灯是对其现有颜色进行动画处理，当所有区域都设置为相同颜色时，该效果将不可见。请通过选择一个主题，或先使用 [Paint theme](/home-assistant/actions/lifx.paint_theme/) 或 [Set state](/home-assistant/actions/lifx.set_state/) 设置颜色，为灯提供可移动的内容。要停止该效果，请使用 [Stop effect](/home-assistant/actions/lifx.effect_stop/)。
 
 {% include actions/ui_header.md %}
 
@@ -86,7 +86,7 @@ power_on:
 
 ## 可用主题
 
-LIFX 集成页面的 [主题](/integrations/lifx/#themes) 部分按类别列出了所有主题，以及已重命名和已停用的主题及其替代主题。
+LIFX 集成页面的 [主题](/home-assistant/integrations/lifx/#themes) 部分按类别列出了所有主题，以及已重命名和已停用的主题及其替代主题。
 
 {% include actions/targets.md domain="light" %}
 
@@ -95,11 +95,11 @@ LIFX 集成页面的 [主题](/integrations/lifx/#themes) 部分按类别列出�
 - 只有多区域灯才能运行 Move 效果，即 LIFX Z、Lightstrip、Beam、Neon、Outdoor Neon、String 和 Permanent Outdoor。如果您的目标还包含其他 LIFX 灯，这些灯将被跳过，而动作的其余部分仍会运行。
 - 当您按实体指定灯的目标，而其中没有 LIFX 灯时，动作将失败并显示消息 "The targets of action lifx.effect_move include no LIFX light"。如果其中包含 LIFX 灯但没有多区域灯，则会失败并显示 "The targets of action lifx.effect_move include no LIFX multizone light"。当您改为指定区域、楼层、设备或标签时，无法运行该效果的灯将被忽略，且不会返回错误。
 - **主题** 是可选的，如果您不选择，Home Assistant 不会应用任何主题，灯将保持其当前已显示的颜色。当您想要一个已知的起始状态时，请选择一个主题。
-- 当灯上的所有区域颜色相同时，该效果不可见。请先使用 [Paint theme](/actions/lifx.paint_theme/) 或 [Set state](/actions/lifx.set_state/) 为灯提供多种颜色的组合，或在此动作中选择一个主题。
+- 当灯上的所有区域颜色相同时，该效果不可见。请先使用 [Paint theme](/home-assistant/actions/lifx.paint_theme/) 或 [Set state](/home-assistant/actions/lifx.set_state/) 为灯提供多种颜色的组合，或在此动作中选择一个主题。
 - 您可以在效果运行时更改颜色。动画将使用新颜色继续。
 - **Power on** 默认开启，因此处于关闭状态的灯会在效果开始前被打开。
-- 要停止动画，请使用 [Stop effect](/actions/lifx.effect_stop/)。
-- 您也可以通过调用 [Turn on light](/actions/light.turn_on/) 并将 effect 设置为 `effect_move`，以默认选项启动此效果。
+- 要停止动画，请使用 [Stop effect](/home-assistant/actions/lifx.effect_stop/)。
+- 您也可以通过调用 [Turn on light](/home-assistant/actions/light.turn_on/) 并将 effect 设置为 `effect_move`，以默认选项启动此效果。
 
 {% include actions/try_it.md %}
 

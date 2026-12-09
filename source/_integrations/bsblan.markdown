@@ -88,7 +88,7 @@ Home Assistant 会为每个供暖回路和生活热水的设定值创建数字�
 - 室外温度
 - 总能耗（默认禁用）
 
-要使用**总能耗**传感器，请在 Home Assistant 中[启用该实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+要使用**总能耗**传感器，请在 Home Assistant 中[启用该实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 {% note %}
 **总能耗**传感器不是实时的。它以 1 kWh 为步长更新，因此只有在又消耗了 1 kWh 之后数值才会变化。

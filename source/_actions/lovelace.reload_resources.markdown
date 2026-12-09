@@ -7,7 +7,7 @@ related_actions:
   - frontend.reload_themes
 ---
 
-使用此操作可以从 YAML 重新加载您的[仪表盘资源](/dashboards/dashboards/#adding-yaml-dashboards)，而无需重启 Home Assistant。资源是您的仪表盘加载的额外 JavaScript 和 CSS 文件，例如自定义卡片。在 {% term "`configuration.yaml`" %} 文件中修改 `lovelace:` 下的 `resources` 列表后，请运行此操作。
+使用此操作可以从 YAML 重新加载您的[仪表盘资源](/home-assistant/dashboards/dashboards/#adding-yaml-dashboards)，而无需重启 Home Assistant。资源是您的仪表盘加载的额外 JavaScript 和 CSS 文件，例如自定义卡片。在 {% term "`configuration.yaml`" %} 文件中修改 `lovelace:` 下的 `resources` 列表后，请运行此操作。
 
 仅当您使用 `resource_mode: yaml` 从 YAML 加载资源时，此操作才可用。如果您在 UI 中管理资源，即在 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} 中 **Resources** 下的三个点 {% icon "mdi:dots-vertical" %} 菜单中，则无需此操作。
 

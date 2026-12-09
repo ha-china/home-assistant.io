@@ -79,9 +79,9 @@ homee 通过 WebSocket 连接将更改的值推送到 Home Assistant，因此该
 
 ## 故障排除
 
-首先，请参阅通用的 [Home Assistant 故障排除指南](/docs/configuration/troubleshooting/)。
+首先，请参阅通用的 [Home Assistant 故障排除指南](/home-assistant/docs/configuration/troubleshooting/)。
 
-**homee** 集成支持[调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+**homee** 集成支持[调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
 
 ### homee 设备未按预期工作
 

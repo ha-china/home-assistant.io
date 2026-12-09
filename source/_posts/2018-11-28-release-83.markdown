@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2018-11-release-83/components.png
 ---
-<a href='/integrations/#version/0.83'><img src='/images/blog/2018-11-release-83/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.83'><img src='/home-assistant/images/blog/2018-11-release-83/components.png' style='border: 0;box-shadow: none;'></a>
 
 发布日到了！今天我们很高兴地发布 Home Assistant 0.83。您可能已经注意到，本次发布采用了新的发布计划，改为在周三而不是周五发布（这次晚了一天）。发布周期仍然是之前的两周，只是往后推迟了 5 天。
 
@@ -23,7 +23,7 @@ og_image: /images/blog/2018-11-release-83/components.png
 第二个很酷的功能是 Google Assistant 现在支持锁了。上锁默认启用，但如果您想支持解锁，需要前往 Home Assistant Link（以前称为 Home Assistant Cloud）设置中启用解锁，或者如果您使用手动配置，请在配置中添加 `allow_unlock: true`。
 
 <p class='img'>
-  <img src='/images/blog/2018-11-release-83/google-unlock.png' alt='Screenshot of the Google Assistant card on the cloud panel.'>
+  <img src='/home-assistant/images/blog/2018-11-release-83/google-unlock.png' alt='Screenshot of the Google Assistant card on the cloud panel.'>
   查看哪些实体已暴露给 Google，并启用锁的解锁功能。
 </p>
 

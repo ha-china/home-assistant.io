@@ -14,13 +14,13 @@ Home Assistant 学会了一项获取服务器最新信息的新技巧：流式�
 
 侧边栏中新增了一个切换开关，用于开启和关闭流式更新。此偏好设置会使用本地存储按浏览器分别保存。该切换开关还会在建立流时出错时给出提示，随后将回退为使用轮询。
 
-<p class='img'><img src='/images/screenshots/streaming-updates.png' /></p>
+<p class='img'><img src='/home-assistant/images/screenshots/streaming-updates.png' /></p>
 
 <!--more-->
 
 流式更新是使用 HTML5 `EventSource` 标签实现的。实现方式非常直接，因为所有重连逻辑都由 event source 标签处理。[服务器端代码](https://github.com/home-assistant/home-assistant/blob/master/homeassistant/integrations/api/__init__.py)只有 50 行，客户端代码为 80 行代码。
 
-服务器上发生的所有事件现在也会发送到浏览器。这会使任何运行该 UI 的浏览器成为 Home Assistant 的完全可用的[从属实例](/developers/architecture/#multiple-connected-instances)。这为完全在客户端运行的 Home Assistant 组件开启了新的可能性。
+服务器上发生的所有事件现在也会发送到浏览器。这会使任何运行该 UI 的浏览器成为 Home Assistant 的完全可用的[从属实例](/home-assistant/developers/architecture/#multiple-connected-instances)。这为完全在客户端运行的 Home Assistant 组件开启了新的可能性。
 
 实现 EventSource 并非没有挑战。以下是必须解决的一些问题：
 

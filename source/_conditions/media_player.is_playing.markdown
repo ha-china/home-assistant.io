@@ -76,7 +76,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 播放必须保持活跃多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 播放必须保持活跃多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -90,7 +90,7 @@ for:
 
 - 此条件检查的是正在进行的播放。如果设备已开启但处于空闲状态，条件不会通过。
 {% include conditions/unavailable_targets.md entities="media players" %}
-- 如果需要相反的测试，请使用[媒体播放器未在播放](/conditions/media_player.is_not_playing/)。
+- 如果需要相反的测试，请使用[媒体播放器未在播放](/home-assistant/conditions/media_player.is_not_playing/)。
 
 {% include conditions/try_it.md %}
 

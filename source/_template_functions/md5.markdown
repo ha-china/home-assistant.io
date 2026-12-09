@@ -17,7 +17,7 @@ related_functions:
 
 `md5` 模板函数计算字符串的 MD5 哈希值，并以十六进制字符串的形式返回结果。MD5 会从任意输入字符串生成一个 128 位（32 个十六进制字符）的哈希值。
 
-当您需要从一个可变长度的字符串生成一个一致的、固定长度的标识符时，这会很有用。例如，您可以对实体（entity）ID 进行哈希以创建唯一的文件名、生成缓存键，或创建一个确定性标识符供外部服务使用。请注意，MD5 在密码哈希或安全用途上不被认为是加密安全的。如需更强的哈希算法，请使用 [`sha256`](/template-functions/sha256/) 或 [`sha512`](/template-functions/sha512/)。
+当您需要从一个可变长度的字符串生成一个一致的、固定长度的标识符时，这会很有用。例如，您可以对实体（entity）ID 进行哈希以创建唯一的文件名、生成缓存键，或创建一个确定性标识符供外部服务使用。请注意，MD5 在密码哈希或安全用途上不被认为是加密安全的。如需更强的哈希算法，请使用 [`sha256`](/home-assistant/template-functions/sha256/) 或 [`sha512`](/home-assistant/template-functions/sha512/)。
 
 {% include template_functions/usage.md %}
 
@@ -54,7 +54,7 @@ value:
 
 ## 背景知识
 
-- MD5 对于密码或敏感数据来说并不安全。对于这些用途，请使用 [`sha256`](/template-functions/sha256/) 或 [`sha512`](/template-functions/sha512/)。
+- MD5 对于密码或敏感数据来说并不安全。对于这些用途，请使用 [`sha256`](/home-assistant/template-functions/sha256/) 或 [`sha512`](/home-assistant/template-functions/sha512/)。
 - 输入在哈希之前会被编码为 UTF-8，输出为小写十六进制，长度始终为 32 个字符。
 
 {% include template_functions/try_it.md %}

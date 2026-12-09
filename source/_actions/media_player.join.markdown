@@ -59,7 +59,7 @@ group_members:
 
 ## 了解更多
 
-- 此操作仅适用于支持播放器分组的多房间音频系统。要将播放器从分组中移除，请使用[取消组合媒体播放器](/actions/media_player.unjoin/)。
+- 此操作仅适用于支持播放器分组的多房间音频系统。要将播放器从分组中移除，请使用[取消组合媒体播放器](/home-assistant/actions/media_player.unjoin/)。
 
 {% include actions/try_it.md %}
 

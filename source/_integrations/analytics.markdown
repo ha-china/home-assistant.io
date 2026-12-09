@@ -80,9 +80,9 @@ _需要启用基本分析。_
 
 - 你所有核心集成的名称。
 - 你所有自定义集成的名称和版本（如果你有的话）。
-- [recorder 集成](/integrations/recorder)使用的数据库引擎的名称和版本。
-- 是否配置了[能源集成](/integrations/energy)。
-- 是否配置了 [HTTP 证书](/integrations/http/#ssl_certificate)。
+- [recorder 集成](/home-assistant/integrations/recorder)使用的数据库引擎的名称和版本。
+- 是否配置了[能源集成](/home-assistant/integrations/energy)。
+- 是否配置了 [HTTP 证书](/home-assistant/integrations/http/#ssl_certificate)。
 
 如果你的系统包含 Supervisor，这还会包含：
 
@@ -92,7 +92,7 @@ _需要启用基本分析。_
   - 是否启用了保护模式
   - 是否启用了自动更新
 
-关于保护模式和自动更新的作用，请参阅[应用选项](/common-tasks/os/apps/#app-options)。
+关于保护模式和自动更新的作用，请参阅[应用选项](/home-assistant/common-tasks/os/apps/#app-options)。
 
 {% details "示例负载" %}
 

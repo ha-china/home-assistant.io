@@ -26,7 +26,7 @@ ha_domain: environment_canada
 ### 雷达地图（摄像头）
 
 - 过去 3 小时的雷达图像循环。
-- 此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以在条目的设置对话框中启用。
+- 此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以在条目的设置对话框中启用。
 - 雷达显示设置可以通过集成选项进行自定义。请参阅下方的[雷达摄像头选项](#radar-camera-options)。
 
 ### 传感器
@@ -133,7 +133,7 @@ Environment Canada 服务非常稳定，并提供高质量的数据。在提交�
 
 ## 模板传感器
 
-下面的配置片段添加了[模板传感器](/integrations/template/)。更多示例请参阅[天气集成](/integrations/weather/)。
+下面的配置片段添加了[模板传感器](/home-assistant/integrations/template/)。更多示例请参阅[天气集成](/home-assistant/integrations/weather/)。
 
 将 `NAME` 替换为您配置中使用的天气实体。
 

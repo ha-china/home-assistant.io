@@ -151,7 +151,7 @@ join: ',' | split: ',' -%}
   </div>
   <div class="browse-panel-content">
   <nav class="category-sidebar" aria-label="集成分类">
-    <a href="/integrations/" class="category-link{% unless current_category %} active{% endunless %}" data-category=""{% unless current_category %} aria-current="page"{% endunless %}>
+    <a href="/home-assistant/integrations/" class="category-link{% unless current_category %} active{% endunless %}" data-category=""{% unless current_category %} aria-current="page"{% endunless %}>
       <iconify-icon icon="mdi:view-grid-outline"></iconify-icon>
       <span class="category-name">所有集成</span>
       <span class="category-count" data-category-count=""></span>
@@ -159,7 +159,7 @@ join: ',' | split: ',' -%}
     {%- for category in site.data.integration_categories %}
     {%- assign is_current = false %}
     {%- if current_category.slug == category.slug %}{% assign is_current = true %}{% endif %}
-    <a href="/integrations/category/{{ category.slug }}/" class="category-link{% if is_current %} active{% endif %}" data-category="{{ category.slug }}"{% if is_current %}{% unless current_subcategory %} aria-current="page"{% endunless %}{% endif %}>
+    <a href="/home-assistant/integrations/category/{{ category.slug }}/" class="category-link{% if is_current %} active{% endif %}" data-category="{{ category.slug }}"{% if is_current %}{% unless current_subcategory %} aria-current="page"{% endunless %}{% endif %}>
       <iconify-icon icon="{{ category.icon }}"></iconify-icon>
       <span class="category-name">{{ category.name }}</span>
       <span class="category-count" data-category-count="{{ category.slug }}"></span>
@@ -170,7 +170,7 @@ join: ',' | split: ',' -%}
       {%- assign is_current_subcategory = false %}
       {%- if is_current and current_subcategory.slug == subcategory.slug %}{% assign is_current_subcategory = true %}{% endif %}
       <li>
-        <a href="/integrations/category/{{ category.slug }}/{{ subcategory.slug }}/" class="subcategory-link{% if is_current_subcategory %} active{% endif %}" data-category="{{ category.slug }}" data-subcategory="{{ subcategory.slug }}"{% if is_current_subcategory %} aria-current="page"{% endif %}>
+        <a href="/home-assistant/integrations/category/{{ category.slug }}/{{ subcategory.slug }}/" class="subcategory-link{% if is_current_subcategory %} active{% endif %}" data-category="{{ category.slug }}" data-subcategory="{{ subcategory.slug }}"{% if is_current_subcategory %} aria-current="page"{% endif %}>
           <iconify-icon icon="{{ subcategory.icon }}"></iconify-icon>
           <span class="category-name">{{ subcategory.name }}</span>
           <span class="category-count" data-subcategory-count="{{ category.slug }}.{{ subcategory.slug }}"></span>
@@ -992,10 +992,10 @@ function searchScores(search) {
           </div>
           <div class="empty-state-actions">
             <button type="button" class="empty-state-action" data-empty-action="search">清除搜索</button>
-            <a class="empty-state-action" data-empty-action="everywhere" href="/integrations/">搜索所有类别</a>
+            <a class="empty-state-action" data-empty-action="everywhere" href="/home-assistant/integrations/">搜索所有类别</a>
             <button type="button" class="empty-state-action" data-empty-action="filters">清除筛选条件</button>
           </div>
-          <p class="empty-state-marketplace">社区可能制作了未在此列出的集成。你可以在 Home Assistant 中通过<a href="/integrations/marketplace/">市场（Marketplace）</a>安装它。</p>
+          <p class="empty-state-marketplace">社区可能制作了未在此列出的集成。你可以在 Home Assistant 中通过<a href="/home-assistant/integrations/marketplace/">市场（Marketplace）</a>安装它。</p>
         </div>`;
       const cards = componentContainerEl.querySelectorAll('.option-card');
       integrations.forEach((integration, index) => {
@@ -1108,9 +1108,9 @@ function searchScores(search) {
 <noscript>
   <nav class="noscript-categories" aria-label="集成类别">
     <ul>
-      <li><a href="/integrations/">所有集成</a></li>
+      <li><a href="/home-assistant/integrations/">所有集成</a></li>
       {%- for category in site.data.integration_categories %}
-      <li><a href="/integrations/category/{{ category.slug }}/">{{ category.name }}</a></li>
+      <li><a href="/home-assistant/integrations/category/{{ category.slug }}/">{{ category.name }}</a></li>
       {%- endfor %}
     </ul>
   </nav>

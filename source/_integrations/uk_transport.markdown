@@ -74,7 +74,7 @@ queries:
 
 定义请参考 [API 参考网页](https://developer.transportapi.com/docs?raml=https://transportapi.com/v3/raml/transportapi.raml##request_uk_train_station_station_code_live_json)。
 
-可以按照此示例使用[模板传感器](/integrations/template)访问这些属性：
+可以按照此示例使用[模板传感器](/home-assistant/integrations/template)访问这些属性：
 
 ```yaml
 # Example configuration.yaml entry for a template sensor to access the attributes of the next departing train.

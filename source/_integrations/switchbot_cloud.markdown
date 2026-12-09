@@ -494,7 +494,7 @@ ha_domain: switchbot_cloud
 - 获取电池电量
 - 切换图片
 - 显示当前图片
-- 使用 [Upload AI Art Frame image](/actions/switchbot_cloud.upload_art_frame_image/) 动作从网络地址上传新图片
+- 使用 [Upload AI Art Frame image](/home-assistant/actions/switchbot_cloud.upload_art_frame_image/) 动作从网络地址上传新图片
 
 {% include integrations/actions.md %}
 
@@ -512,8 +512,8 @@ ha_domain: switchbot_cloud
 
 SwitchBot 的云服务通过 webhook 将状态更新推送到 Home Assistant。吸尘器以及漏水、门窗、移动和人体存在传感器就是通过这种方式接收状态更新的。为了让 SwitchBot 的云服务能够发送此 webhook，您的 Home Assistant 实例必须可以从互联网访问，这需要满足以下条件之一：
 
-- 一个可公开访问的 [`external_url`](/integrations/homeassistant/)，或者
-- [Home Assistant Link](/integrations/cloud/) 订阅，在这种情况下，webhook 会通过 cloudhook 自动发送。
+- 一个可公开访问的 [`external_url`](/home-assistant/integrations/homeassistant/)，或者
+- [Home Assistant Link](/home-assistant/integrations/cloud/) 订阅，在这种情况下，webhook 会通过 cloudhook 自动发送。
 
 如果本地安装两者都不具备，SwitchBot 的云服务将无法发送 webhook，这些设备也不会收到更新。
 

@@ -12,11 +12,11 @@ sidebar: false
 
 ## 网站
 
-网站 [https://www.home-assistant.io](/) 于 2014 年 12 月 18 日上线，其中包含关于安装过程、平台与集成以及面向开发者的文档。
+网站 [https://www.home-assistant.io](/home-assistant/) 于 2014 年 12 月 18 日上线，其中包含关于安装过程、平台与集成以及面向开发者的文档。
 
 ## 标志
 
-标志在 2023 年为庆祝 Home Assistant 十周年而进行了更新。您可以在[博客文章](/blog/2023/09/17/a-refreshed-logo-for-home-assistant/)中了解更多详情。
+标志在 2023 年为庆祝 Home Assistant 十周年而进行了更新。您可以在[博客文章](/home-assistant/blog/2023/09/17/a-refreshed-logo-for-home-assistant/)中了解更多详情。
 
 ## 许可证
 
@@ -24,10 +24,10 @@ Home Assistant 是开源软件，基于 [Apache 2.0](https://www.apache.org/lice
 
 ## 硬件
 
-- 2020 年底，[Home Assistant Blue](/blue/) 发布。这是首款专为 Home Assistant 打造的智能家居集线器。该限量版基于 ODROID，以其蓝色铝制外壳而闻名。
+- 2020 年底，[Home Assistant Blue](/home-assistant/blue/) 发布。这是首款专为 Home Assistant 打造的智能家居集线器。该限量版基于 ODROID，以其蓝色铝制外壳而闻名。
 - 2021 年 9 月，Home Assistant Yellow 发布。这款可扩展的智能家居集线器采用定制开源设计，由 Raspberry Pi Compute Module 4 驱动。Home Assistant Yellow 同时支持 Zigbee 和 Thread。
-- 2022 年底，[Home Assistant SkyConnect](/skyconnect/) 发布：这是一款 USB 加密狗，可为没有内置此功能的集线器提供 Zigbee 和 Thread 网络支持。
-- 2023 年 9 月，[Home Assistant Green](/green/) 发布。这款即插即用的智能家居集线器价格实惠，是开始使用 Home Assistant 最简单的方式。
+- 2022 年底，[Home Assistant SkyConnect](/home-assistant/skyconnect/) 发布：这是一款 USB 加密狗，可为没有内置此功能的集线器提供 Zigbee 和 Thread 网络支持。
+- 2023 年 9 月，[Home Assistant Green](/home-assistant/green/) 发布。这款即插即用的智能家居集线器价格实惠，是开始使用 Home Assistant 最简单的方式。
 
 ## 数据
 
@@ -40,7 +40,7 @@ Home Assistant 是开源软件，基于 [Apache 2.0](https://www.apache.org/lice
 | [论坛成员](https://community.home-assistant.io/)                            | 92   | 3931  | 17k  | 193k |
 | [GitHub stars](https://github.com/home-assistant/home-assistant/stargazers) | 2519 | 5239  | 12k  | 62k  |
 | [GitHub forks](https://github.com/home-assistant/home-assistant/network)    | 374  | 1424  | 3.5k | 24k  |
-| [ha.io](/) 页面浏览量                                                       | 600k | 6.6M  | 23M  |      |
+| [ha.io](/home-assistant/) 页面浏览量                                                       | 600k | 6.6M  | 23M  |      |
 
 ## 每年提交次数
 

@@ -11,12 +11,12 @@ description: "使用可视化编辑器构建你的第一个 Home Assistant 自�
 
 ### 前提条件
 
-- 你已经[安装了 Home Assistant](/installation/)。
-- 你已经完成了[入门引导步骤](/getting-started/onboarding/)。
-- 你已经按照[添加集成](/getting-started/integration/)的步骤操作。
+- 你已经[安装了 Home Assistant](/home-assistant/installation/)。
+- 你已经完成了[入门引导步骤](/home-assistant/getting-started/onboarding/)。
+- 你已经按照[添加集成](/home-assistant/getting-started/integration/)的步骤操作。
 - 你有一个已集成到 Home Assistant 的灯。
-  - 如果你还没有灯，并且不确定买什么，可以试试 [Philips Hue](/integrations/hue/)、[Nanoleaf](/integrations/nanoleaf/)，或支持 [WLED](/integrations/wled/) 的产品。
-- 你的灯已分配到某个 {% term area %}（区域），这样你可以一次性打开房间里的所有灯。欲了解更多，请参阅[区域（Areas）](/docs/organizing/areas/)。
+  - 如果你还没有灯，并且不确定买什么，可以试试 [Philips Hue](/home-assistant/integrations/hue/)、[Nanoleaf](/home-assistant/integrations/nanoleaf/)，或支持 [WLED](/home-assistant/integrations/wled/) 的产品。
+- 你的灯已分配到某个 {% term area %}（区域），这样你可以一次性打开房间里的所有灯。欲了解更多，请参阅[区域（Areas）](/home-assistant/docs/organizing/areas/)。
 
 ### 在日落前自动开灯
 
@@ -36,7 +36,7 @@ description: "使用可视化编辑器构建你的第一个 Home Assistant 自�
 4. 要保存自动化，选择 **Save**。输入名称，以及可选的描述，然后再次选择 **Save**。
    - 选择一个具体的名称，这样即使你有很多自动化，也能找到它。
      - 例如，`Turn on living room lights before sunset`。
-   - 结果：自动化将在日落前 30 分钟打开灯。想立即看到效果，可以[测试你的自动化](/docs/automation/testing/#testing-your-automation)。
+   - 结果：自动化将在日落前 30 分钟打开灯。想立即看到效果，可以[测试你的自动化](/home-assistant/docs/automation/testing/#testing-your-automation)。
 
 ## 在工作日的前一晚调暗灯光
 
@@ -44,11 +44,11 @@ description: "使用可视化编辑器构建你的第一个 Home Assistant 自�
 
 ### 前提条件
 
-- 你已经[安装了 Home Assistant](/installation/)。
-- 你已经完成了[入门引导步骤](/getting-started/onboarding/)。
-- 你已经按照[添加集成](/getting-started/integration/)的步骤操作。
+- 你已经[安装了 Home Assistant](/home-assistant/installation/)。
+- 你已经完成了[入门引导步骤](/home-assistant/getting-started/onboarding/)。
+- 你已经按照[添加集成](/home-assistant/getting-started/integration/)的步骤操作。
 - 你有一个已集成到 Home Assistant 的可调光灯。
-- 你已经设置了 [Workday](/integrations/workday/) 集成，并将 **Offset** 设置为 `1`，这样其传感器就能显示明天是否为工作日。
+- 你已经设置了 [Workday](/home-assistant/integrations/workday/) 集成，并将 **Offset** 设置为 `1`，这样其传感器就能显示明天是否为工作日。
 
 ### 在工作日的前一晚调暗灯光
 
@@ -74,12 +74,12 @@ description: "使用可视化编辑器构建你的第一个 Home Assistant 自�
    3. 设置 **Brightness**。根据你的灯，你还可以设置 **Color temperature** 或 **Color**。
 6. 要保存自动化，选择 **Save**。输入名称，以及可选的描述，然后再次选择 **Save**。
    - 例如，`Dim living room light the night before a workday`。
-7. [测试你的自动化](/docs/automation/testing/#testing-your-automation)。
+7. [测试你的自动化](/home-assistant/docs/automation/testing/#testing-your-automation)。
 
 {% include getting-started/next_step.html step="Presence detection" link="/getting-started/presence-detection/" %}
 
 如果你在完成本教程后想了解更多关于自动化的内容，请参阅以下页面：
 
-- [触发器（Triggers）](/docs/automation/trigger/)
-- [条件（Conditions）](/docs/automation/condition/)
-- [动作（Actions）](/docs/automation/action/)
+- [触发器（Triggers）](/home-assistant/docs/automation/trigger/)
+- [条件（Conditions）](/home-assistant/docs/automation/condition/)
+- [动作（Actions）](/home-assistant/docs/automation/action/)

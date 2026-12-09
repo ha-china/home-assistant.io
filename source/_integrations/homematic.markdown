@@ -21,7 +21,7 @@ related:
 - 传感器
 - 开关
 
-大多数有线和无线设备以及许多 IP 设备都受支持。如果您的设置中混合了多种协议，则必须使用相应的端口配置额外的[接口](/integrations/homematic#interfaces)。默认使用端口 2001，即无线设备。有线设备通常通过端口 2000 访问，IP 设备通过端口 2010 访问。CCU 提供的虚拟温控器组使用端口 9292，**并且**需要您将 `path` 设置设为 `/groups`。在 CCU3 上使用 SSL 时，默认情况下可以使用通常端口前加 4 的端口。因此 2001 变为 42001，2010 变为 42010，依此类推。
+大多数有线和无线设备以及许多 IP 设备都受支持。如果您的设置中混合了多种协议，则必须使用相应的端口配置额外的[接口](/home-assistant/integrations/homematic#interfaces)。默认使用端口 2001，即无线设备。有线设备通常通过端口 2000 访问，IP 设备通过端口 2010 访问。CCU 提供的虚拟温控器组使用端口 9292，**并且**需要您将 `path` 设置设为 `/groups`。在 CCU3 上使用 SSL 时，默认情况下可以使用通常端口前加 4 的端口。因此 2001 变为 42001，2010 变为 42010，依此类推。
 
 {% important %}
 自 CCU 版本 3 起，内部防火墙默认启用。您必须在 CCU 的安全设置中授予 `XML-RPC API` 完全访问权限，或者指定 Home Assistant 实例的 IP 地址并将其加入允许列表。
@@ -30,7 +30,7 @@ related:
 如果您想查看您拥有的特定设备是否受支持，请前往 [pyhomematic](https://github.com/danielperna84/pyhomematic/tree/master/pyhomematic/devicetypes) 仓库并浏览源代码。包含设备标识符（例如 HM-Sec-SC-2）的字典可以在相关模块的底部附近找到。如果您的设备不受支持，欢迎贡献代码。
 
 我们会自动检测所有当前支持的设备，并尝试生成有用的名称。如果您启用了名称解析，我们会尝试从元数据（Homegear）、JSON-RPC 或您可能安装在 CCU 上的 XML-API 获取名称。由于这可能会失败，因此默认情况下是禁用的。
-您可以使用 Home Assistant 的[自定义](/docs/configuration/customizing-entities/)功能手动重命名创建的实体。Homematic 集成也受[实体注册表](https://contributors.home-assistant.io/core/entities/registry/)支持，它允许您直接在 Home Assistant UI 中更改友好名称和实体 ID。
+您可以使用 Home Assistant 的[自定义](/home-assistant/docs/configuration/customizing-entities/)功能手动重命名创建的实体。Homematic 集成也受[实体注册表](https://contributors.home-assistant.io/core/entities/registry/)支持，它允许您直接在 Home Assistant UI 中更改友好名称和实体 ID。
 
 ## 配置
 
@@ -192,7 +192,7 @@ homematic:
 
 ### 读取实体的属性
 
-大多数设备除了其状态之外，还有其他属性，例如电池状态或阀门位置。可以通过自动化中的模板访问这些属性，甚至可以使用[模板传感器](/integrations/template)集成将它们作为独立的实体。以下是一个模板传感器的示例，它显示温控器的阀门位置。
+大多数设备除了其状态之外，还有其他属性，例如电池状态或阀门位置。可以通过自动化中的模板访问这些属性，甚至可以使用[模板传感器](/home-assistant/integrations/template)集成将它们作为独立的实体。以下是一个模板传感器的示例，它显示温控器的阀门位置。
 
 ```yaml
 template:
@@ -401,7 +401,7 @@ value:
 
 ### 用法
 
-`homematic` 是一个通知平台，可以通过调用 notify 动作来控制，[如这里所述](/integrations/notify/)。
+`homematic` 是一个通知平台，可以通过调用 notify 动作来控制，[如这里所述](/home-assistant/integrations/notify/)。
 
 只处理事件负载的 `data` 部分。此部分可以指定或覆盖作为配置变量给出的值：
 

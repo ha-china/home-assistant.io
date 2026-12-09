@@ -65,7 +65,7 @@ behavior:
   default: each
 for:
   description: |
-    遥控器必须保持关闭多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在遥控器保持关闭 10 秒后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    遥控器必须保持关闭多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 表示仅在遥控器保持关闭 10 秒后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -79,7 +79,7 @@ for:
 
 - 不可用（`unavailable`）或状态未知（`unknown`）的遥控器会被跳过，不计为关闭。触发器仅在从已知有效状态转换为关闭时触发。
 - 如果遥控器在 **For at least** 时间结束前重新开启，计时器将重置。
-- 若要在遥控器开启时做出响应，请使用[遥控器已开启](/triggers/remote.turned_on/)。
+- 若要在遥控器开启时做出响应，请使用[遥控器已开启](/home-assistant/triggers/remote.turned_on/)。
 
 {% include triggers/try_it.md %}
 

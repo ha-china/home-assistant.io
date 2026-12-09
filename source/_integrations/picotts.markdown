@@ -20,7 +20,7 @@ Language:
 
 ### 文本转语音
 
-**Pico TTS** {% term integration %} 集成为您配置的语言添加一个文本转语音实体。要将文本转换为语音，您可以使用 [**Text-to-speech (TTS): Speak** (`tts.speak`)](/actions/tts.speak) {% term action %} 动作。
+**Pico TTS** {% term integration %} 集成为您配置的语言添加一个文本转语音实体。要将文本转换为语音，您可以使用 [**Text-to-speech (TTS): Speak** (`tts.speak`)](/home-assistant/actions/tts.speak) {% term action %} 动作。
 
 {% example %}
 action: |

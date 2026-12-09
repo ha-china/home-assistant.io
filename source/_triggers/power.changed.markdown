@@ -25,7 +25,7 @@ related_triggers:
    - 选择**高于**（Above）或**低于**（Below）并输入一个值，仅在新读数高于或低于该值时触发。
    - 选择**在范围内**（In range）并输入下限和上限，仅在新读数落在该范围内时触发。
    - 选择**在范围外**（Outside range）并输入下限和上限，仅在新读数落在该范围外时触发。
-   - 对于每个选项，你可以输入固定的功率值，选择一个传感器或数字实体，或选择一个用户创建的[数字辅助元素](/integrations/input_number/)作为阈值。
+   - 对于每个选项，你可以输入固定的功率值，选择一个传感器或数字实体，或选择一个用户创建的[数字辅助元素](/home-assistant/integrations/input_number/)作为阈值。
 7. 选择**保存**。
 
 ### 用户界面中的选项
@@ -40,7 +40,7 @@ Threshold type:
     - **在范围内**（含边界）：新读数介于两个边界之间时触发。读数等于任一边界时也会触发。
     - **在范围外**（不含边界）：新读数低于下限或高于上限时触发。读数等于任一边界时不触发。
 
-    对于每种模式，你可以输入固定的功率值，或引用一个传感器实体、数字实体，或用户创建的[数字辅助元素](/integrations/input_number/)。
+    对于每种模式，你可以输入固定的功率值，或引用一个传感器实体、数字实体，或用户创建的[数字辅助元素](/home-assistant/integrations/input_number/)。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
@@ -120,8 +120,8 @@ threshold:
 
 ## 了解更多
 
-- 当你想在最新读数变化后对其做出反应时，请使用**功率变化**。如果你只需要在读数进入或离开某个阈值区域时做出反应，请改用[功率越过阈值](/triggers/power.crossed_threshold/)。
-- 支持的阈值可以使用固定值、具有功率设备类别的传感器、具有功率设备类别的数字实体，或来自[数字输入集成](/integrations/input_number/)的用户创建的 {% term helper %}。
+- 当你想在最新读数变化后对其做出反应时，请使用**功率变化**。如果你只需要在读数进入或离开某个阈值区域时做出反应，请改用[功率越过阈值](/home-assistant/triggers/power.crossed_threshold/)。
+- 支持的阈值可以使用固定值、具有功率设备类别的传感器、具有功率设备类别的数字实体，或来自[数字输入集成](/home-assistant/integrations/input_number/)的用户创建的 {% term helper %}。
 - 支持的功率单位有 `mW`、`W`、`kW`、`MW`、`GW`、`TW` 和 `BTU/h`。
 - 如果目标实体处于 `unknown` 或 `unavailable` 状态，则在其重新报告有效的功率值之前无法触发该触发器。
 - 此触发器适用于具有功率设备类别的传感器。

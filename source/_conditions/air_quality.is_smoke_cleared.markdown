@@ -59,7 +59,7 @@ behavior:
 ## 须知
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 要检查当前是否检测到烟雾，请使用 [烟雾已检测](/conditions/air_quality.is_smoke_detected/)。
+- 要检查当前是否检测到烟雾，请使用 [烟雾已检测](/home-assistant/conditions/air_quality.is_smoke_detected/)。
 
 {% include conditions/try_it.md %}
 

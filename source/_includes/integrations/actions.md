@@ -12,10 +12,10 @@
     {{ act.description }}
 {% endfor %}
 
-有关所有集成中全部动作的概览，请参阅[动作参考](/actions/)。
+有关所有集成中全部动作的概览，请参阅[动作参考](/home-assistant/actions/)。
 
 {% else %}
 
-此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/actions/)。
+此集成尚未提供任何有文档记录的动作。要查看其他集成的动作，请参阅[动作参考](/home-assistant/actions/)。
 
 {% endif %}

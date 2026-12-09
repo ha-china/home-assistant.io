@@ -37,11 +37,11 @@ binary_sensor:
 
 {% configuration %}
 entity_id:
-  description: "要监控的实体。仅支持[传感器](/integrations/sensor/)。"
+  description: "要监控的实体。仅支持[传感器](/home-assistant/integrations/sensor/)。"
   required: true
   type: string
 device_class:
-  description: 设置[设备类别](/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
+  description: 设置[设备类别](/home-assistant/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 lower:
@@ -86,7 +86,7 @@ name:
 
 ### 温度是上升还是下降
 
-在此用例中，可以使用滞后参数来避免温度曲线在最大值或最小值附近频繁的状态变化。在此用例中我们还需要使用[导数传感器](/integrations/derivative/)：
+在此用例中，可以使用滞后参数来避免温度曲线在最大值或最小值附近频繁的状态变化。在此用例中我们还需要使用[导数传感器](/home-assistant/integrations/derivative/)：
 
 ```yaml
 sensor:  

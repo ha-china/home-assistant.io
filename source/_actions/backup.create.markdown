@@ -9,9 +9,9 @@ related_actions:
 
 使用此操作可以为您的 Home Assistant 实例快速创建一个本地备份。它始终包含您的 Home Assistant 配置和数据库，并将备份保存到本地存储。
 
-此操作适用于简单的、无需设置的备份。如果您想控制备份的内容、存储位置，或者是否使用密码保护，请配置[自动备份](/common-tasks/general/backups/#setting-up-an-automatic-backup-process)，并改用[创建自动备份](/actions/backup.create_automatic/)操作。
+此操作适用于简单的、无需设置的备份。如果您想控制备份的内容、存储位置，或者是否使用密码保护，请配置[自动备份](/home-assistant/common-tasks/general/backups/#setting-up-an-automatic-backup-process)，并改用[创建自动备份](/home-assistant/actions/backup.create_automatic/)操作。
 
-此操作仅在[核心（core）和容器（container）安装方式](/installation/#about-installation-types)上可用。在 Home Assistant Operating System 和 supervised 安装方式上，请使用[创建自动备份](/actions/backup.create_automatic/)。
+此操作仅在[核心（core）和容器（container）安装方式](/home-assistant/installation/#about-installation-types)上可用。在 Home Assistant Operating System 和 supervised 安装方式上，请使用[创建自动备份](/home-assistant/actions/backup.create_automatic/)。
 
 {% include actions/ui_header.md %}
 

@@ -17,7 +17,7 @@ related_functions:
 
 `groupby` 过滤器按共同属性对列表中的项目进行分组，生成 `(grouper, list)` 对的列表，其中 `grouper` 是属性值，`list` 包含所有共享该值的项目。
 
-当你想按共享属性组织 {% term entities %} 时，这非常有用。例如，你可以按区域对灯进行分组、按状态对传感器进行分组，或按制造商对设备进行分组。其结果让你可以遍历每个组，并将组内的项目一起显示或处理。它与 [`expand`](/template-functions/expand/) 配合使用效果尤佳，可以将大量实体组织成有意义的类别。
+当你想按共享属性组织 {% term entities %} 时，这非常有用。例如，你可以按区域对灯进行分组、按状态对传感器进行分组，或按制造商对设备进行分组。其结果让你可以遍历每个组，并将组内的项目一起显示或处理。它与 [`expand`](/home-assistant/template-functions/expand/) 配合使用效果尤佳，可以将大量实体组织成有意义的类别。
 
 {% include template_functions/usage.md %}
 

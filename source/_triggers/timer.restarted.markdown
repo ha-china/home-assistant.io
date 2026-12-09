@@ -55,7 +55,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 计时器在触发器触发前必须保持重新启动状态的时长。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 计时器在触发器触发前必须保持重新启动状态的时长。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,7 +68,7 @@ for:
 ## 了解更多
 
 - 当您启动一个已经处于活动状态或已暂停的计时器时，此触发器会触发。
-- 如果您启动一个处于空闲状态的计时器，请改用[计时器已启动](/triggers/timer.started/)。
+- 如果您启动一个处于空闲状态的计时器，请改用[计时器已启动](/home-assistant/triggers/timer.started/)。
 - 如果您连续两次重新启动同一个计时器，触发器只会对第一次重新启动做出反应。只有在计时器在此期间以其他方式发生变化（例如您暂停了它）之后，它才会再次做出反应。
 - 此处的 **至少持续** 选项会在计时器重新启动后增加额外的延迟。
 

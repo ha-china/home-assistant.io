@@ -69,7 +69,7 @@ value:
 
 - 结果是 Python 类名，例如 `str`、`int` 或 `NoneType`。它们不是 Jinja 或 YAML 的类型名称。
 - 所有实体（entity）状态都是 `str`，无论它们看起来像什么。返回 `21.5` 的温度传感器在转换之前仍然报告为 `str`。
-- 主要用于调试。在生产模板中，建议使用类型测试（如 `is number`）或转换函数（如 [`float`](/template-functions/float/)）。
+- 主要用于调试。在生产模板中，建议使用类型测试（如 `is number`）或转换函数（如 [`float`](/home-assistant/template-functions/float/)）。
 
 {% include template_functions/try_it.md %}
 

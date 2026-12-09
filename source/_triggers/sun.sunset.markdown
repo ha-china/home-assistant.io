@@ -9,7 +9,7 @@ related_triggers:
   - sun.elevation_crossed_threshold
 ---
 
-**日落**（Sunset）触发器在太阳于您所在位置落下地平线的那一刻触发。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)计算出一年中每一天的准确时间，因此随着季节变化导致日落时间改变时，该触发器依然保持准确。
+**日落**（Sunset）触发器在太阳于您所在位置落下地平线的那一刻触发。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)计算出一年中每一天的准确时间，因此随着季节变化导致日落时间改变时，该触发器依然保持准确。
 
 您可以用它在一天结束时打开灯光、关闭百叶窗，或启动晚间例程。
 
@@ -73,9 +73,9 @@ offset:
 ## 了解更多
 
 - 此触发器不使用目标。它应用于您配置的家庭位置处的太阳。
-- 要在日落前或日落后固定的时间触发，请设置 **Offset** 选项。若需要随季节变化、基于光照的定时，请改用 [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/)。
-- 要在日落后天色渐暗时做出反应，请使用 [Dusk](/triggers/sun.dusk/)。要在太阳升起时做出反应，请使用 [Sunrise](/triggers/sun.sunrise/)。
-- **太阳**实体可能会在此触发器触发几分钟后才变为 **Below horizon**。要检查太阳是否已落下，请改用 [Sun is set](/conditions/sun.is_set/) 条件。如果不设置偏移量，它会在与此触发器相同的时刻变化。
+- 要在日落前或日落后固定的时间触发，请设置 **Offset** 选项。若需要随季节变化、基于光照的定时，请改用 [Sun elevation crossed threshold](/home-assistant/triggers/sun.elevation_crossed_threshold/)。
+- 要在日落后天色渐暗时做出反应，请使用 [Dusk](/home-assistant/triggers/sun.dusk/)。要在太阳升起时做出反应，请使用 [Sunrise](/home-assistant/triggers/sun.sunrise/)。
+- **太阳**实体可能会在此触发器触发几分钟后才变为 **Below horizon**。要检查太阳是否已落下，请改用 [Sun is set](/home-assistant/conditions/sun.is_set/) 条件。如果不设置偏移量，它会在与此触发器相同的时刻变化。
 
 {% include triggers/try_it.md %}
 

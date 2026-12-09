@@ -27,7 +27,7 @@ related:
 统计是模板最常见的用途之一。“有多少盏灯开着？”“有多少扇窗开着？”这些模板每次都遵循相同的结构：列出实体、过滤它们、统计结果。
 
 {% tip %}
-如果你只需要知道这些实体中是否有任何一个处于开启状态，可以使用[分组辅助元素（Group helper）](/integrations/group/)将它们聚合起来。默认情况下，只要至少有一个成员开启，它的状态就是开启。但它不会显示数量，所以要统计数量，请使用下面的模板之一。
+如果你只需要知道这些实体中是否有任何一个处于开启状态，可以使用[分组辅助元素（Group helper）](/home-assistant/integrations/group/)将它们聚合起来。默认情况下，只要至少有一个成员开启，它的状态就是开启。但它不会显示数量，所以要统计数量，请使用下面的模板之一。
 {% endtip %}
 
 **统计有多少盏灯开着：**
@@ -55,14 +55,14 @@ output: "2"
 
 这里的过滤更严格。首先只保留设备类别（device class）为 `door` 的二进制传感器，然后只保留状态为 `on` 的（表示门的二进制传感器在门打开时报告 `on`）。
 
-参见 [`selectattr`](/template-functions/selectattr/)、[`list`](/template-functions/list/) 和 [`count`](/template-functions/count/)。
+参见 [`selectattr`](/home-assistant/template-functions/selectattr/)、[`list`](/home-assistant/template-functions/list/) 和 [`count`](/home-assistant/template-functions/count/)。
 
 ## 查找最高或最低值
 
 当你有多个同类传感器时，你常常想找出其中的极值。最暖和的房间。最冷的冰箱。电量最低的电池。最大的功率。
 
 {% tip %}
-[分组辅助元素（Group helper）](/integrations/group/)可以从一组传感器中选取最小值、最大值或平均值，并将其作为一个普通传感器呈现。如果你只需要这个值，就无需使用模板。
+[分组辅助元素（Group helper）](/home-assistant/integrations/group/)可以从一组传感器中选取最小值、最大值或平均值，并将其作为一个普通传感器呈现。如果你只需要这个值，就无需使用模板。
 {% endtip %}
 
 **电量最低的电池：**
@@ -81,11 +81,11 @@ template: |
 output: "18%"
 {% endexample %}
 
-我们收集所有电池传感器，使用 [`has_value`](/template-functions/has_value/) 移除任何处于 `unknown` 或 `unavailable` 状态的传感器，将它们的状态转换为数字，然后由 [`min`](/template-functions/min/) 选出最小值。`| float` 转换非常重要，因为传感器状态是文本，按字母顺序比较文本会得到错误的结果（`"9"` 会胜过 `"23"`，因为 `"9"` 排在 `"2"` 之后）。
+我们收集所有电池传感器，使用 [`has_value`](/home-assistant/template-functions/has_value/) 移除任何处于 `unknown` 或 `unavailable` 状态的传感器，将它们的状态转换为数字，然后由 [`min`](/home-assistant/template-functions/min/) 选出最小值。`| float` 转换非常重要，因为传感器状态是文本，按字母顺序比较文本会得到错误的结果（`"9"` 会胜过 `"23"`，因为 `"9"` 排在 `"2"` 之后）。
 
 **最暖和的房间（带房间名称）：**
 
-上一个示例只给出了值，却没有说明它来自哪个传感器。当你两者都需要时，可以遍历传感器，并用 [`namespace`](/template-functions/namespace/) 记录胜出者：
+上一个示例只给出了值，却没有说明它来自哪个传感器。当你两者都需要时，可以遍历传感器，并用 [`namespace`](/home-assistant/template-functions/namespace/) 记录胜出者：
 
 {% example %}
 template: |
@@ -105,7 +105,7 @@ output: "Kitchen: 23.5°C"
 
 过滤方式与之前相同，但这次不是提取值后丢失它们所属的实体信息，而是保留完整的实体引用。循环将每个传感器的状态作为数字进行比较，并记住胜出者。最后，我们就可以同时显示名称和值。
 
-另请参见 [`map`](/template-functions/map/) 和 [`namespace`](/template-functions/namespace/)。
+另请参见 [`map`](/home-assistant/template-functions/map/) 和 [`namespace`](/home-assistant/template-functions/namespace/)。
 
 ## 从传感器安全地获取数字
 
@@ -118,7 +118,7 @@ template: |
 output: "22.5°C"
 {% endexample %}
 
-小数使用 [`float(0)`](/template-functions/float/)，整数使用 [`int(0)`](/template-functions/int/)。括号中的 `0` 是后备值：如果传感器离线或报告了无法转换为数字的内容，模板会使用 `0` 而不是崩溃。
+小数使用 [`float(0)`](/home-assistant/template-functions/float/)，整数使用 [`int(0)`](/home-assistant/template-functions/int/)。括号中的 `0` 是后备值：如果传感器离线或报告了无法转换为数字的内容，模板会使用 `0` 而不是崩溃。
 
 请选择一个对你的场景有意义后备值。对于温度，`0` 可能具有误导性。对于计数器，`0` 没问题。对于功率，`0` 是准确的。想一想出错时应该发生什么。
 
@@ -147,11 +147,11 @@ output: "Kitchen, Hallway, and Desk are on."
 
 这个模板处理三种情况：没有、恰好一个、或多个。关键在于 `lights[:-1]` 表示“除最后一项外的所有项目”，而 `lights[-1]` 表示“最后一项”。这样我们就能在最后一个名称前加上“and”。
 
-参见 [`join`](/template-functions/join/) 和 [`map`](/template-functions/map/)。
+参见 [`join`](/home-assistant/template-functions/join/) 和 [`map`](/home-assistant/template-functions/map/)。
 
 ## 选择正确的词：单复数
 
-“1 扇门开着”和“3 扇门开着”都需要听起来正确。模板使用一个小的[内联 `if`](/docs/templating/loops-and-conditions/#inline-if-for-one-liners) 来处理这个问题。
+“1 扇门开着”和“3 扇门开着”都需要听起来正确。模板使用一个小的[内联 `if`](/home-assistant/docs/templating/loops-and-conditions/#inline-if-for-one-liners) 来处理这个问题。
 
 {% example %}
 template: |
@@ -179,7 +179,7 @@ template: |
 output: "The front door changed 15 minutes ago."
 {% endexample %}
 
-[`time_since`](/template-functions/time_since/) 会生成易于阅读的文本，例如“15 minutes”或“2 hours”。
+[`time_since`](/home-assistant/template-functions/time_since/) 会生成易于阅读的文本，例如“15 minutes”或“2 hours”。
 
 **是否已经超过 10 分钟？**
 
@@ -194,7 +194,7 @@ output: "True"
 
 `now()` 给你当前时刻。两个时刻相减得到它们之间的时长。`.total_seconds()` 将该时长转换为秒数，而 `600` 就是十分钟。这个模式非常适合“仅在前门打开超过 10 分钟时才通知我”这类条件。
 
-参见 [`now`](/template-functions/now/) 和 [`time_since`](/template-functions/time_since/)。
+参见 [`now`](/home-assistant/template-functions/now/) 和 [`time_since`](/home-assistant/template-functions/time_since/)。
 
 ## 格式化时间戳
 
@@ -223,7 +223,7 @@ output: "Saturday April 4 at 14:30"
 当你有多个测量同一事物的传感器时，对它们求和就能得到整个家庭的总值。总功率、总用水量、在家总人数。
 
 {% tip %}
-带有 `sum` 类型的[分组辅助元素（Group helper）](/integrations/group/)会对其成员求和，并将结果作为一个传感器呈现。特别是对于能源，[能源仪表盘](/docs/energy/)会自动处理总量。
+带有 `sum` 类型的[分组辅助元素（Group helper）](/home-assistant/integrations/group/)会对其成员求和，并将结果作为一个传感器呈现。特别是对于能源，[能源仪表盘](/home-assistant/docs/energy/)会自动处理总量。
 {% endtip %}
 
 **所有功率传感器的总功率：**
@@ -237,11 +237,11 @@ template: |
 output: "427.3 W"
 {% endexample %}
 
-步骤：只保留功率传感器，跳过离线的，提取它们的状态，转换为数字，求和，并对总数四舍五入。参见 [`sum`](/template-functions/sum/)。
+步骤：只保留功率传感器，跳过离线的，提取它们的状态，转换为数字，求和，并对总数四舍五入。参见 [`sum`](/home-assistant/template-functions/sum/)。
 
 ## 解析 JSON
 
-REST 传感器、MQTT 主题和命令行传感器通常以 JSON 形式返回数据。[`from_json`](/template-functions/from_json/) 将 JSON 文本转换为可以用点和方括号读取的内容。
+REST 传感器、MQTT 主题和命令行传感器通常以 JSON 形式返回数据。[`from_json`](/home-assistant/template-functions/from_json/) 将 JSON 文本转换为可以用点和方括号读取的内容。
 
 {% example %}
 template: |
@@ -259,7 +259,7 @@ output: |
 
 Home Assistant 实体可能会消失、离线或报告 `unknown`。不处理这些情况的模板会产生嘈杂的输出或直接报错。请加上安全网。
 
-**使用 [`default`](/template-functions/default/)：**
+**使用 [`default`](/home-assistant/template-functions/default/)：**
 
 {% example %}
 template: |
@@ -267,9 +267,9 @@ template: |
 output: "not available"
 {% endexample %}
 
-[`default`](/template-functions/default/) 过滤器会用你选择的值替换缺失值。当第二个参数为 `true` 时，它还会替换 `None`，而 [`state_attr`](/template-functions/state_attr/) 在实体或属性缺失时返回的就是 `None`。`default` 对 [`states`](/template-functions/states/) 无济于事：对于缺失的实体，`states()` 返回文本 `unknown`，这并不是缺失值。要检查实体，请使用 `has_value`。
+[`default`](/home-assistant/template-functions/default/) 过滤器会用你选择的值替换缺失值。当第二个参数为 `true` 时，它还会替换 `None`，而 [`state_attr`](/home-assistant/template-functions/state_attr/) 在实体或属性缺失时返回的就是 `None`。`default` 对 [`states`](/home-assistant/template-functions/states/) 无济于事：对于缺失的实体，`states()` 返回文本 `unknown`，这并不是缺失值。要检查实体，请使用 `has_value`。
 
-**使用 [`has_value`](/template-functions/has_value/)：**
+**使用 [`has_value`](/home-assistant/template-functions/has_value/)：**
 
 {% example %}
 template: |
@@ -281,14 +281,14 @@ template: |
 output: "22.5°C"
 {% endexample %}
 
-当你希望对缺失数据采用完全不同的分支，而不仅仅是替换一个词时，请使用 [`has_value`](/template-functions/has_value/)。
+当你希望对缺失数据采用完全不同的分支，而不仅仅是替换一个词时，请使用 [`has_value`](/home-assistant/template-functions/has_value/)。
 
 ## 按设备类别查找实体
 
 **设备类别（device class）**告诉 Home Assistant 传感器测量的是什么类型的东西：温度、湿度、电池、功率、门、运动等等。按设备类别过滤是找出“所有 X 类传感器”最可靠的方式，无需逐一列出名称。
 
 {% tip %}
-在仪表盘上，[Tile 卡片](/dashboards/tile/)网格可以清晰地展示单个实体。当你需要在自动化或通知中以文本形式呈现结果时，模板才是合适的工具。
+在仪表盘上，[Tile 卡片](/home-assistant/dashboards/tile/)网格可以清晰地展示单个实体。当你需要在自动化或通知中以文本形式呈现结果时，模板才是合适的工具。
 {% endtip %}
 
 **家中所有温度传感器：**
@@ -337,7 +337,7 @@ output: |
   Kitchen: 23.5°C
 {% endexample %}
 
-这将 [`floor_entities`](/template-functions/floor_entities/) 与设备类别检查结合在一起。如果你想改为按区域或标签过滤，可以用相同结构使用 [`area_entities`](/template-functions/area_entities/) 或 [`label_entities`](/template-functions/label_entities/)。
+这将 [`floor_entities`](/home-assistant/template-functions/floor_entities/) 与设备类别检查结合在一起。如果你想改为按区域或标签过滤，可以用相同结构使用 [`area_entities`](/home-assistant/template-functions/area_entities/) 或 [`label_entities`](/home-assistant/template-functions/label_entities/)。
 
 ## 按标签聚合实体
 
@@ -401,7 +401,7 @@ output: "22.5 (even when the original sensor briefly goes unavailable)"
 有时一个条件需要“锁存”：一旦变为真，它就保持为真，直到另一个条件将其清除。带滞回的供暖控制就是一个常见的例子。当温度降到 18° 以下时打开加热器，保持开启直到温度升到 20° 以上。
 
 {% tip %}
-对于供暖场景，[通用恒温器（Generic thermostat）](/integrations/generic_thermostat/)集成内置了滞回功能。对于通用的双阈值开关，请参见[阈值辅助元素（Threshold helper）](/integrations/threshold/)。
+对于供暖场景，[通用恒温器（Generic thermostat）](/home-assistant/integrations/generic_thermostat/)集成内置了滞回功能。对于通用的双阈值开关，请参见[阈值辅助元素（Threshold helper）](/home-assistant/integrations/threshold/)。
 {% endtip %}
 
 {% example %}
@@ -505,12 +505,12 @@ output: |
   12:00: Lunch
 {% endexample %}
 
-当你不知道数据的结构时，可以在模板编辑器中将其通过 [`tojson`](/template-functions/tojson/) 管道输出。这会给你一个 JSON 视图，准确展示你正在处理的内容。
+当你不知道数据的结构时，可以在模板编辑器中将其通过 [`tojson`](/home-assistant/template-functions/tojson/) 管道输出。这会给你一个 JSON 视图，准确展示你正在处理的内容。
 
 ## 后续步骤
 
-- 如果你需要更好地理解某个模式，请在[模板函数参考](/template-functions/)中查找其函数。
-- 当模板不起作用时，请参见[模板调试](/docs/templating/debugging/)。
+- 如果你需要更好地理解某个模式，请在[模板函数参考](/home-assistant/template-functions/)中查找其函数。
+- 当模板不起作用时，请参见[模板调试](/home-assistant/docs/templating/debugging/)。
 
 ## 仍然遇到问题？
 

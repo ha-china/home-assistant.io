@@ -12,25 +12,25 @@ categories:
 - Core
 og_image: /images/blog/2020-01-0.104/components.png
 ---
-<a href='/integrations/#version/0.104'><img src='/images/blog/2020-01-0.104/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.104'><img src='/home-assistant/images/blog/2020-01-0.104/components.png' style='border: 0;box-shadow: none;'></a>
 
 新十年的第一个版本！新年快乐！
 
 我们以一个内容丰富的版本开启新的一年！让我们开始吧！
 
-- [改进了启动时的实体处理](/blog/2020/01/15/release-104/#improved-entity-handling-on-startup)
-- [忽略已发现的设备与服务](/blog/2020/01/15/release-104/#ignore-discovered-devices--services)
-- [重新加载所有 input 辅助元素，告别自动生成的分组](/blog/2020/01/15/release-104/#reload-all-the-input-things--bye-generated-groups)
-- [将设备添加到 Lovelace](/blog/2020/01/15/release-104/#add-a-device-to-lovelace)
-- [多选实体管理](/blog/2020/01/15/release-104/#multi-select-entity-management)
-- [ZHA 配置面板改进](/blog/2020/01/15/release-104/#zha-configuration-panel-improvements)
-- [移除你的 Lovelace 配置](/blog/2020/01/15/release-104/#removing-your-lovelace-configuration)
-- [其他消息](/blog/2020/01/15/release-104/#in-other-news)
-- [新集成](/blog/2020/01/15/release-104/#new-integrations)
-- [新平台](/blog/2020/01/15/release-104/#new-platforms)
-- [向后不兼容的变更](/blog/2020/01/15/release-104/#backward-incompatible-changes)
-- [Beta 修复](/blog/2020/01/15/release-104/#beta-fixes)
-- [所有变更](/blog/2020/01/15/release-104/#all-changes)
+- [改进了启动时的实体处理](/home-assistant/blog/2020/01/15/release-104/#improved-entity-handling-on-startup)
+- [忽略已发现的设备与服务](/home-assistant/blog/2020/01/15/release-104/#ignore-discovered-devices--services)
+- [重新加载所有 input 辅助元素，告别自动生成的分组](/home-assistant/blog/2020/01/15/release-104/#reload-all-the-input-things--bye-generated-groups)
+- [将设备添加到 Lovelace](/home-assistant/blog/2020/01/15/release-104/#add-a-device-to-lovelace)
+- [多选实体管理](/home-assistant/blog/2020/01/15/release-104/#multi-select-entity-management)
+- [ZHA 配置面板改进](/home-assistant/blog/2020/01/15/release-104/#zha-configuration-panel-improvements)
+- [移除你的 Lovelace 配置](/home-assistant/blog/2020/01/15/release-104/#removing-your-lovelace-configuration)
+- [其他消息](/home-assistant/blog/2020/01/15/release-104/#in-other-news)
+- [新集成](/home-assistant/blog/2020/01/15/release-104/#new-integrations)
+- [新平台](/home-assistant/blog/2020/01/15/release-104/#new-platforms)
+- [向后不兼容的变更](/home-assistant/blog/2020/01/15/release-104/#backward-incompatible-changes)
+- [Beta 修复](/home-assistant/blog/2020/01/15/release-104/#beta-fixes)
+- [所有变更](/home-assistant/blog/2020/01/15/release-104/#all-changes)
 
 ## 改进了启动时的实体处理
 
@@ -45,7 +45,7 @@ og_image: /images/blog/2020-01-0.104/components.png
 这些恢复的实体可以通过一个额外的状态属性与普通的"不可用"实体区分开来："restored"。
 
 <p class='img'>
-<img src='/images/blog/2020-01-0.104/remove-entity.png' alt='Screenshot of a removing an unavailable entity'></a>
+<img src='/home-assistant/images/blog/2020-01-0.104/remove-entity.png' alt='Screenshot of a removing an unavailable entity'></a>
 移除不可用实体的截图。
 </p>
 
@@ -58,7 +58,7 @@ og_image: /images/blog/2020-01-0.104/components.png
 现在只需单击一下，就可以忽略特定的已发现设备！
 
 <p class='img'>
-<img src='/images/blog/2020-01-0.104/ignore-discovery.png' alt='Screenshot of a discovered Hue bridge'></a>
+<img src='/home-assistant/images/blog/2020-01-0.104/ignore-discovery.png' alt='Screenshot of a discovered Hue bridge'></a>
 已发现的 Hue 桥接器的截图。
 </p>
 
@@ -66,7 +66,7 @@ og_image: /images/blog/2020-01-0.104/components.png
 
 ## 重新加载所有 input 辅助元素，告别自动生成的分组
 
-所有 [`input_*` 集成](/integrations/#search/input)现在都有一个 `reload` 服务，可以重新加载这些集成的 YAML 配置，而无需重启 Home Assistant。
+所有 [`input_*` 集成](/home-assistant/integrations/#search/input)现在都有一个 `reload` 服务，可以重新加载这些集成的 YAML 配置，而无需重启 Home Assistant。
 
 此外，是时候向所有自动生成的实体分组(`group.all_*`)说再见了。你可能从未听说过它们，因为它们是隐藏的。但是，如果你的自动化依赖于这些分组，则需要调整这些自动化。
 更多信息请查看[向后不兼容的变更部分](#backward-incompatible-changes)。
@@ -78,7 +78,7 @@ og_image: /images/blog/2020-01-0.104/components.png
 如果你以 YAML 模式使用 Lovelace，你仍然可以使用这个新功能。生成的 YAML 可以复制并粘贴到你的配置文件中。
 
 <p class='img'>
-<img src='/images/blog/2020-01-0.104/add-device-lovelace.png' alt='Screenshot of a card suggestion for a light device'></a>
+<img src='/home-assistant/images/blog/2020-01-0.104/add-device-lovelace.png' alt='Screenshot of a card suggestion for a light device'></a>
 灯具设备的卡片建议截图。
 </p>
 
@@ -89,7 +89,7 @@ og_image: /images/blog/2020-01-0.104/components.png
 实体管理从未如此简单；它现在允许一次更改多个实体。选择多个实体，然后一键移除、启用或禁用它们。
 
 <p class='img'>
-<img src='/images/blog/2020-01-0.104/entities-multi-select.png' alt='Screenshot of the entities configuration page with multi selection'></a>
+<img src='/home-assistant/images/blog/2020-01-0.104/entities-multi-select.png' alt='Screenshot of the entities configuration page with multi selection'></a>
 支持多选的实体配置页面截图。
 </p>
 
@@ -102,7 +102,7 @@ ZHA 配置面板的导航经过重新设计，在移动端和桌面上都能提�
 作为重新设计的一部分，添加了完整的 Zigbee 分组管理功能，让你可以直接在界面中创建和管理 Zigbee 分组。
 
 <p class='img'>
-<img src='/images/blog/2020-01-0.104/zha-config-panel.png' alt='Screenshot of the ZHA configuration panel'></a>
+<img src='/home-assistant/images/blog/2020-01-0.104/zha-config-panel.png' alt='Screenshot of the ZHA configuration panel'></a>
 ZHA 配置面板的截图。
 </p>
 
@@ -115,7 +115,7 @@ ZHA 配置面板的截图。
 现在你可以通过在原始配置编辑器中清空 Lovelace 配置并保存来实现。
 
 <p class='img'>
-<img src='/images/blog/2020-01-0.104/remove-lovelace-config.png' alt='Screenshot of the remove Lovelace confirmation dialog'></a>
+<img src='/home-assistant/images/blog/2020-01-0.104/remove-lovelace-config.png' alt='Screenshot of the remove Lovelace confirmation dialog'></a>
 移除 Lovelace 确认对话框的截图。
 </p>
 
@@ -144,7 +144,7 @@ Brad Crc 制作了一个[令人印象深刻的演示](https://www.reddit.com/r/h
 Bas Nijholt 不断在 Reddit 上看到自己的主题出现，所以他决定是时候展示他的 Lovelace 仪表盘了，其中就包含这个漂亮的主题。
 
 <blockquote class="reddit-card"><a href="https://www.reddit.com/r/homeassistant/comments/enpeik/i_keep_seeing_my_own_theme_on_reddit_so_now_its/">I keep seeing my own theme on Reddit, so now it's my turn! [OC]</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 他的主题[在 GitHub 上公开可用](https://github.com/basnijholt/lovelace-ios-dark-mode-theme/)，[他的配置](https://github.com/basnijholt/home-assistant-config)也是如此。
 

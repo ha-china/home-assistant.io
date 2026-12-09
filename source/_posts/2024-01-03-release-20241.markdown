@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2024-01/social.png
 ---
-<a href='/integrations/#version/2024.1'><img src='/images/blog/2024-01/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2024.1'><img src='/home-assistant/images/blog/2024-01/social.png' style='border: 0;box-shadow: none;'></a>
 
 新年快乐！🍾
 
@@ -73,7 +73,7 @@ og_image: /images/blog/2024-01/social.png
 
 现在，一个小小的自动化机器人会迎接您，向您解释什么是自动化，并提供可帮助您入门的文档链接。
 
-<img class="no-shadow" src='/images/blog/2024-01/start-automating.png' alt='Screenshot showing an empty automations dashboard, explaining what automations are.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/start-automating.png' alt='Screenshot showing an empty automations dashboard, explaining what automations are.'>
 
 这是一个帮助新用户入门的小而有效的改进。我们还对脚本和场景仪表盘应用了同样的改进。
 
@@ -83,7 +83,7 @@ og_image: /images/blog/2024-01/social.png
 
 您猜对了：我们对此进行了小幅改进。我们把大标题改得更具描述性、更少技术性。我们还添加了一些帮助文本来解释每个部分，包括它们可以用来做什么的示例。
 
-<img class="no-shadow" src='/images/blog/2024-01/automation-descriptions.png' alt='Screenshot showing descriptions on what each section in an automation is and can be used for.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/automation-descriptions.png' alt='Screenshot showing descriptions on what each section in an automation is and can be used for.'>
 
 别担心；一旦您向这些部分添加了元素，说明就会隐藏起来，以保持现有自动化的整体界面尽可能简洁。
 
@@ -95,7 +95,7 @@ og_image: /images/blog/2024-01/social.png
 
 这些元素以前混在条件和动作中，现在有了自己专属的按钮。这让它们更容易被找到，也让条件和动作列表更加清爽。
 
-<img class="no-shadow" src='/images/blog/2024-01/automation-building-blocks.png' alt='Screenshot showing the new dialog that allows you to add logical building blocks to automations.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/automation-building-blocks.png' alt='Screenshot showing the new dialog that allows you to add logical building blocks to automations.'>
 
 注意到现在会打开一个对话框了吗？对话框为我们提供了更多空间来描述每个构建模块的作用，还可以放置搜索框来找到您需要的那一个。
 
@@ -107,7 +107,7 @@ og_image: /images/blog/2024-01/social.png
 
 与构建模块一样，它会描述每个触发器、条件或动作的作用。这些描述非常重要，因为它们能帮助您理解它们的功能。
 
-<img class="no-shadow" src='/images/blog/2024-01/add-trigger-dialog.png' alt='Screenshot showing the new add trigger dialog, which displayed the most common triggers first.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/add-trigger-dialog.png' alt='Screenshot showing the new add trigger dialog, which displayed the most common triggers first.'>
 
 当您添加元素时，我们会首先显示社区最常用的触发器/条件/动作。其余的现在都整齐地分组显示。对于动作，我们更进一步，将它们与服务调用统一了起来。
 
@@ -117,15 +117,15 @@ og_image: /images/blog/2024-01/social.png
 
 本次发布将这些"服务调用"与所有其他动作统一，也就是说不再有"服务调用"了；这一层已从用户界面中重构移除。取而代之的是，您添加一个动作，然后选择您想要执行的动作，例如打开一盏灯。
 
-<img class="no-shadow" src='/images/blog/2024-01/add-light-action.png' alt='Screenshot showing the new add action dialog, which now shows all possible actions, including services.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/add-light-action.png' alt='Screenshot showing the new add action dialog, which now shows all possible actions, including services.'>
 
 这意味着当您添加动作时，您会看到所有动作（包括所有服务调用），并且已分类、带描述、可搜索！能够搜索所有可用动作是一个巨大的改进。
 
-<img class="no-shadow" src='/images/blog/2024-01/add-action-search.png' alt='Screenshot showing the new add action dialog utilizing the search function to find whatever you need.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/add-action-search.png' alt='Screenshot showing the new add action dialog utilizing the search function to find whatever you need.'>
 
 默认情况下，与触发器和条件一样，我们会首先显示最常用的动作，以及您系统中实体对应的动作。其余的则在**其他动作**部分按集成整齐分组。
 
-<img class="no-shadow" src='/images/blog/2024-01/add-action-other-integrations.png' alt='Screenshot showing the new add action dialog that neatly groups all other actions that integrations provide.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/add-action-other-integrations.png' alt='Screenshot showing the new add action dialog that neatly groups all other actions that integrations provide.'>
 
 ## 待办事项的描述与截止日期支持
 
@@ -133,11 +133,11 @@ og_image: /images/blog/2024-01/social.png
 
 如果您使用的集成支持，您现在可以为列表中的每个任务添加描述。它完全支持 Markdown 标记，可以添加链接、粗体文本等。如果支持截止日期（或截止日期 + 时间），您也可以进行设置。
 
-<img class="no-shadow" src='/images/blog/2024-01/todo-dialog.png' alt='Screenshot showing the new to-do item dialog, where you now can set a description and a URL.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/todo-dialog.png' alt='Screenshot showing the new to-do item dialog, where you now can set a description and a URL.'>
 
 如上面的截图所示，有一个全新的对话框用于调整您的待办事项。但这并不是唯一的改动。列表本身也得到了改进。
 
-<img class="no-shadow" src='/images/blog/2024-01/todo-new-dashboard.png' alt='Screenshot showing the improve to-do dashboard, showing descriptions and highlighting overdue items.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/todo-new-dashboard.png' alt='Screenshot showing the improve to-do dashboard, showing descriptions and highlighting overdue items.'>
 
 它更加简洁了，所有大的文本框都不见了，每一项都格式化得很美观，包括描述的摘录和截止日期。如果截止日期已过期，它会高亮显示。
 
@@ -147,7 +147,7 @@ Home Assistant 新增了一个全新的实体类型：阀门！
 
 集成可以使用这种实体类型来暴露阀门，例如散热器、泳池、喷灌系统以及家庭主燃气或水管上的阀门。
 
-<img class="no-shadow" src='/images/blog/2024-01/valve-entity-type.png' alt='Screenshot showing a valve entity in the Home Assistant UI.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/valve-entity-type.png' alt='Screenshot showing a valve entity in the Home Assistant UI.'>
 
 目前，[Shelly 集成]已支持该实体类型，现在为 Shelly Gas 的 Valve 附加组件提供了一个 `valve` 实体。此外，[MQTT] 也已添加了对它的支持，并且阀门实体还可以与 Amazon Alexa 和 Google Assistant 配合使用。
 
@@ -162,7 +162,7 @@ Home Assistant 新增了一个全新的实体类型：阀门！
 
 您可以在卡片中启用**将当前温度显示为主要信息**选项，这会使卡片中的目标温度与当前温度互换。
 
-<img class="no-shadow" src='/images/blog/2024-01/climate-card-change-primary-temperature.png' alt='Screenshot showing two thermostat cards. One has the setpoint as a primary temperature, the other the current temperature.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/climate-card-change-primary-temperature.png' alt='Screenshot showing two thermostat cards. One has the setpoint as a primary temperature, the other the current temperature.'>
 
 ## 新卡片功能
 
@@ -170,11 +170,11 @@ Home Assistant 新增了一个全新的实体类型：阀门！
 
 [@Quentame] 添加了空调风扇模式卡片功能。此功能可用于恒温器卡片和磁贴卡片：
 
-<img class="no-shadow" src='/images/blog/2024-01/climate-fan-card-feature.png' alt='Screenshot showing the new fan mode card feature that can be used on the tile and thermostat cards.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/climate-fan-card-feature.png' alt='Screenshot showing the new fan mode card feature that can be used on the tile and thermostat cards.'>
 
 另一个新功能是更新动作卡片功能。[@piitaya] 的这一新增功能允许您在卡片上添加按钮，按下时触发更新动作。
 
-<img class="no-shadow" src='/images/blog/2024-01/update-card-feature.png' alt='Screenshot showing the new update card feature the can be used on the tile card.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-01/update-card-feature.png' alt='Screenshot showing the new update card feature the can be used on the tile card.'>
 
 [@piitaya]: https://github.com/piitaya
 [@Quentame]: https://github.com/Quentame
@@ -709,11 +709,11 @@ Home Assistant 新增了一个全新的实体类型：阀门！
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了缺陷或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以去的地方。
+发现了缺陷或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以去的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他最新消息。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他最新消息。
 
 ## 向后不兼容的变更
 {% details "Blink" %}
@@ -787,7 +787,7 @@ data:
 `blink.blink_update` 服务已被弃用，并将在 2024.7.0 中移除。
 请改用 `homeassistant.update_entity` 服务。
 
-([@mkmer] - [#105413]) ([documentation](/integrations/blink))
+([@mkmer] - [#105413]) ([documentation](/home-assistant/integrations/blink))
 
 [@mkmer]: https://github.com/mkmer
 [#105413]: https://github.com/home-assistant/core/pull/105413
@@ -798,7 +798,7 @@ data:
 
 `homeassistant` 触发器平台的（未记录在文档中的）触发器数据中的 event 键，对于配置为在关机时触发的 `homeassistant` 触发器，现在为字符串 `shutdown`，而不是 `Event` 对象。
 
-([@tetele] - [#91165]) ([documentation](/integrations/homeassistant))
+([@tetele] - [#91165]) ([documentation](/home-assistant/integrations/homeassistant))
 
 [@tetele]: https://github.com/tetele
 [#91165]: https://github.com/home-assistant/core/pull/91165
@@ -810,7 +810,7 @@ data:
 `swap: none` 设置已从 Modbus 配置中移除。
 省略它与将其设置为 `swap:` 的效果相同。
 
-([@janiversen] - [#104713]) ([documentation](/integrations/modbus))
+([@janiversen] - [#104713]) ([documentation](/home-assistant/integrations/modbus))
 
 [@janiversen]: https://github.com/janiversen
 [#104713]: https://github.com/home-assistant/core/pull/104713
@@ -823,7 +823,7 @@ data:
 - Prusa XL 和 MK4 现在的最低固件版本为 4.7.0。
 - Prusa Mini 现在的最低固件版本为 5.1.0，因为 4.7.x 和 5.0.x 不适用于 Mini。
 
-([@Skaronator] - [#103396]) ([documentation](/integrations/prusalink))
+([@Skaronator] - [#103396]) ([documentation](/home-assistant/integrations/prusalink))
 
 [@Skaronator]: https://github.com/Skaronator
 [#103396]: https://github.com/home-assistant/core/pull/103396
@@ -838,10 +838,10 @@ Reolink 的 `Infrared lights in night mode` 实体已从
 这意味着实体 ID 也发生了变化，自动化和仪表盘可能需要调整以使用新的实体 ID。
 
 如果您想改回 light 域，请在新 `Infrared lights in night mode` 开关实体上使用
-[switch_as_x 的"显示为"选项](/integrations/switch_as_x/#change-device-type-of-a-switch-from-the-existing-entity)
+[switch_as_x 的"显示为"选项](/home-assistant/integrations/switch_as_x/#change-device-type-of-a-switch-from-the-existing-entity)
 并选择 light。
 
-([@starkillerOG] - [#105916]) ([documentation](/integrations/reolink))
+([@starkillerOG] - [#105916]) ([documentation](/home-assistant/integrations/reolink))
 
 [@starkillerOG]: https://github.com/starkillerOG
 [#105916]: https://github.com/home-assistant/core/pull/105916
@@ -855,7 +855,7 @@ Reolink 的 `Infrared lights in night mode` 实体已从
 
 您必须将设备更新到所列固件版本或更高版本。
 
-([@bieniu] - [#105384]) ([documentation](/integrations/shelly))
+([@bieniu] - [#105384]) ([documentation](/home-assistant/integrations/shelly))
 
 [@bieniu]: https://github.com/bieniu
 [#105384]: https://github.com/home-assistant/core/pull/105384
@@ -875,4 +875,4 @@ Reolink 的 `Infrared lights in night mode` 实体已从
 ## 所有变更
 
 当然，本次发布还包含更多内容。您可以在此处找到
-所有变更的列表：[Home Assistant Core 2024.1 完整更新日志](/changelogs/core-2024.1)
+所有变更的列表：[Home Assistant Core 2024.1 完整更新日志](/home-assistant/changelogs/core-2024.1)

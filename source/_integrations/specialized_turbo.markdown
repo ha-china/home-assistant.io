@@ -34,7 +34,7 @@ related:
 ## 前提条件
 
 1. 打开自行车电源。
-2. 确保 Home Assistant 可以访问 [蓝牙适配器](/integrations/bluetooth/)。
+2. 确保 Home Assistant 可以访问 [蓝牙适配器](/home-assistant/integrations/bluetooth/)。
 3. 如果您使用 ESPHome 蓝牙代理，请在代理上启用活动连接。
 4. 将 Specialized 应用和其他蓝牙客户端与自行车断开连接。
 
@@ -138,7 +138,7 @@ Wrapped key:
 - **ECO assist**
   - **描述**：为 Eco 模式配置的助力
   - **类别**：诊断
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 
 - **Trail assist**
   - **描述**：为 Trail 模式配置的助力

@@ -137,11 +137,11 @@ logger:
 
 查看日志的主要方式是通过 Home Assistant 用户界面。前往 {% my logs title="**Settings** > **System** > **Logs**" %} 并选择 **Home Assistant Core**。要查看完整的未格式化日志输出，请选择 **Menu** {% icon "mdi:dots-vertical" %} > **Show raw logs**。您也可以从此页面下载日志文件。
 
-要查找消息，请使用 **Search logs**。要仅查看某些集成或级别的消息，请选择 **Filters**。这些过滤器只会改变页面的显示内容，而不会改变 Home Assistant 写入日志的内容。要更改后者，请使用[日志配置](#yaml-configuration)。有关具体步骤，以及页面如何记住您的搜索和过滤器，请参阅[查看日志](/common-tasks/general/logs/#viewing-the-logs)。
+要查找消息，请使用 **Search logs**。要仅查看某些集成或级别的消息，请选择 **Filters**。这些过滤器只会改变页面的显示内容，而不会改变 Home Assistant 写入日志的内容。要更改后者，请使用[日志配置](#yaml-configuration)。有关具体步骤，以及页面如何记住您的搜索和过滤器，请参阅[查看日志](/home-assistant/common-tasks/general/logs/#viewing-the-logs)。
 
 ### 在 Home Assistant OS 上查看日志
 
-在 {% term "Home Assistant Operating System" %} 安装中，日志不会写入配置目录中的文件。请按上述说明使用用户界面，或通过 [Home Assistant 的 SSH 应用](/common-tasks/os/#installing-and-using-the-ssh-app)运行以下命令：
+在 {% term "Home Assistant Operating System" %} 安装中，日志不会写入配置目录中的文件。请按上述说明使用用户界面，或通过 [Home Assistant 的 SSH 应用](/home-assistant/common-tasks/os/#installing-and-using-the-ssh-app)运行以下命令：
 
 ```bash
 ha core logs --follow
@@ -149,7 +149,7 @@ ha core logs --follow
 
 ### 在 Container 安装上查看日志
 
-对于 {% term "Home Assistant Container" %} 安装，日志信息还会写入[配置目录](/docs/configuration/)中名为 `home-assistant.log` 的文件。您可以使用以下命令动态跟踪它：
+对于 {% term "Home Assistant Container" %} 安装，日志信息还会写入[配置目录](/home-assistant/docs/configuration/)中名为 `home-assistant.log` 的文件。您可以使用以下命令动态跟踪它：
 
 ```bash
 # Follow the log dynamically

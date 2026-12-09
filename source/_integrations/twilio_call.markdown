@@ -6,7 +6,7 @@ ha_domain: twilio_call
 
 **Twilio Call** {% term integration %} 集成支持通过由 [Twilio](https://twilio.com) 提供的语音发送通知。传递的消息将由文本转语音（Text-to-speech）服务朗读。
 
-前提是您已经设置好了 [Twilio](/integrations/twilio/)。
+前提是您已经设置好了 [Twilio](/home-assistant/integrations/twilio/)。
 
 ## 配置
 
@@ -34,7 +34,7 @@ name:
 
 ### 用法
 
-Twilio 是一个通知平台，因此可以通过调用 notify 动作来控制它，[具体说明见此处](/integrations/notify/)。它会向通知 **target** 中的所有 E.164 电话号码发送通知。有关电话号码格式的信息，请参阅上文关于 `from_number` 配置变量的说明。
+Twilio 是一个通知平台，因此可以通过调用 notify 动作来控制它，[具体说明见此处](/home-assistant/integrations/notify/)。它会向通知 **target** 中的所有 E.164 电话号码发送通知。有关电话号码格式的信息，请参阅上文关于 `from_number` 配置变量的说明。
 
 ```yaml
 # Example automation notification entry

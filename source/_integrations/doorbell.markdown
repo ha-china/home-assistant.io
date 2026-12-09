@@ -4,7 +4,7 @@ ha_release: 2026.5
 ha_domain: doorbell
 ---
 
-**Doorbell** {% term integration %} 为具有[门铃设备类别](/integrations/event/#device-class)的[事件实体](/integrations/event/)提供自动化触发器。
+**Doorbell** {% term integration %} 为具有[门铃设备类别](/home-assistant/integrations/event/#device-class)的[事件实体](/home-assistant/integrations/event/)提供自动化触发器。
 
 ## 支持的实体
 

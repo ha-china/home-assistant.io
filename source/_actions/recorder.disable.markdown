@@ -44,7 +44,7 @@ action: |
 
 ## 须知
 
-- 记录会一直保持禁用，直到你调用 [启用 Recorder](/actions/recorder.enable/) 操作或重启 Home Assistant。重启后，记录会再次启用。
+- 记录会一直保持禁用，直到你调用 [启用 Recorder](/home-assistant/actions/recorder.enable/) 操作或重启 Home Assistant。重启后，记录会再次启用。
 - 在 Recorder 禁用期间发生的任何事件和状态变更都不会被存储，因此它们不会出现在你的历史记录中。
 
 {% include actions/stuck.md %}

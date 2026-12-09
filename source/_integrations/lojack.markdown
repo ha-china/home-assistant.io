@@ -177,7 +177,7 @@ automation:
 
 ### 启用调试日志
 
-有关如何启用和使用调试日志的更多信息，请参阅[调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)文档。
+有关如何启用和使用调试日志的更多信息，请参阅[调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)文档。
 
 要为 LoJack 集成启用调试日志，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 中：
 

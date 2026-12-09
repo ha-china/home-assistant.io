@@ -22,10 +22,10 @@ Ignore CEC:
 
 ## Home Assistant Cast
 
-Home Assistant 拥有自己的 Cast 应用，可以在任何 Chromecast 设备上显示 Home Assistant 界面。您可以通过在仪表盘中添加 [Cast 实体行](/dashboards/entities/#cast) 来使用它，或者通过调用 `cast.show_lovelace_view` 动作，在自动化或脚本中让 Cast 设备显示特定的仪表盘视图。
+Home Assistant 拥有自己的 Cast 应用，可以在任何 Chromecast 设备上显示 Home Assistant 界面。您可以通过在仪表盘中添加 [Cast 实体行](/home-assistant/dashboards/entities/#cast) 来使用它，或者通过调用 `cast.show_lovelace_view` 动作，在自动化或脚本中让 Cast 设备显示特定的仪表盘视图。
 
 {% important %}
-Home Assistant Cast 要求您的 Home Assistant 安装可以通过 `https://` 访问。如果您使用的是 Home Assistant Link，则无需进行任何操作。否则，您必须确保已在[配置](/integrations/homeassistant/#homeassistant-configuration-variables)中设置了 `external_url`。
+Home Assistant Cast 要求您的 Home Assistant 安装可以通过 `https://` 访问。如果您使用的是 Home Assistant Link，则无需进行任何操作。否则，您必须确保已在[配置](/home-assistant/integrations/homeassistant/#homeassistant-configuration-variables)中设置了 `external_url`。
 {% endimportant %}
 
 {% include integrations/actions.md %}
@@ -38,7 +38,7 @@ Chromecast 通常不通过 mDNS 解析主机，也会忽略来自 DHCP 的 DNS �
 
 这意味着媒体 URL 必须直接指定服务器的 IP 地址，例如 `http://192.168.1.1:8123/movie.mp4`，或者可以被公开解析，例如 `http://homeassistant.internal.mydomain.com:8123/movie.mp4`，其中 `homeassistant.internal.mydomain.com` 可以通过 Google 的 DNS 服务器解析到 `192.168.1.1`。无法被公开解析的主机名，例如 `http://homeassistant.local:8123/movie.mp4`，将无法播放。
 
-在投射 TTS 或本地媒体源时这一点尤为重要；cast 集成会从本地 Home Assistant URL 投射此类媒体，该 URL 可以通过导航到 **{% my network title="Settings > System > Network" %}** 或配置 [`internal_url`](/integrations/homeassistant/#editing-the-general-settings-in-yaml) 来设置。
+在投射 TTS 或本地媒体源时这一点尤为重要；cast 集成会从本地 Home Assistant URL 投射此类媒体，该 URL 可以通过导航到 **{% my network title="Settings > System > Network" %}** 或配置 [`internal_url`](/home-assistant/integrations/homeassistant/#editing-the-general-settings-in-yaml) 来设置。
 
 {% endnote %}
 
@@ -305,7 +305,7 @@ BubbleUPNP 应用的功能与内置的 Default Media Receiver 应用类似，可
 
 ### Plex
 
-要从已配置的 Plex 服务器直接投射媒体，请按照 [Plex 集成文档](/integrations/plex/#action-play-media)设置相应字段，并在 `media_content_id` 前加上 `plex://`：
+要从已配置的 Plex 服务器直接投射媒体，请按照 [Plex 集成文档](/home-assistant/integrations/plex/#action-play-media)设置相应字段，并在 `media_content_id` 前加上 `plex://`：
 
 ```yaml
 'cast_plex_to_chromecast':
@@ -392,7 +392,7 @@ mDNS 依赖 UDP 组播，可能因多种原因而失败。如果本节中的提�
 
 ### Zeroconf 配置
 
-Google Cast 集成依赖 [Zeroconf 集成](/integrations/zeroconf)进行 mDNS 发现。Zeroconf 集成有一些会影响 mDNS 路由的配置选项。
+Google Cast 集成依赖 [Zeroconf 集成](/home-assistant/integrations/zeroconf)进行 mDNS 发现。Zeroconf 集成有一些会影响 mDNS 路由的配置选项。
 
 ### Cast 设备与 Home Assistant 位于不同子网
 
@@ -402,4 +402,4 @@ Google Cast 集成依赖 [Zeroconf 集成](/integrations/zeroconf)进行 mDNS �
 
 ### Home Assistant Container
 
-在 Docker 中运行 [Home Assistant Container](/installation/linux#install-home-assistant-container) 时，请确保其以主机网络模式运行。Home Assistant 项目不支持在没有主机网络模式的情况下运行，这会导致此集成无法发现您的 Cast 设备。
+在 Docker 中运行 [Home Assistant Container](/home-assistant/installation/linux#install-home-assistant-container) 时，请确保其以主机网络模式运行。Home Assistant 项目不支持在没有主机网络模式的情况下运行，这会导致此集成无法发现您的 Cast 设备。

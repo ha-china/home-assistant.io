@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2023-11/social.png
 ---
-<a href='/integrations/#version/2023.11'><img src='/images/blog/2023-11/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.11'><img src='/home-assistant/images/blog/2023-11/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant 2023.11！🎃
 
@@ -20,9 +20,9 @@ Home Assistant 2023.11！🎃
 
 在深入介绍这个相当庞大的版本之前，我想先快速回顾一下过去一个月发生的两件精彩的事情。
 
-首先，我们发布了["语音之年"的第四章](/blog/2023/10/12/year-of-the-voice-chapter-4-wakewords/)，介绍了 Home Assistant 中全新的唤醒词功能。这真正将语音助手的体验提升到了一个新的水平，我们对此感到非常兴奋！你看过[基于 R5 的语音助手机器人](https://www.youtube.com/watch?v=vQ7Hmeume9g)吗？😍
+首先，我们发布了["语音之年"的第四章](/home-assistant/blog/2023/10/12/year-of-the-voice-chapter-4-wakewords/)，介绍了 Home Assistant 中全新的唤醒词功能。这真正将语音助手的体验提升到了一个新的水平，我们对此感到非常兴奋！你看过[基于 R5 的语音助手机器人](https://www.youtube.com/watch?v=vQ7Hmeume9g)吗？😍
 
-其次，我们请世界顶级的安全审计机构之一对 Home Assistant 进行了安全审计！你可以在[这篇博客文章](/blog/2023/10/19/security-audits-of-home-assistant/)中了解全部内容。特别感谢所有订阅 [Home Assistant Link](https://www.nabucasa.com)（前身为 Home Assistant Cloud）的用户，是你们让我们能够做这些事情！🥰
+其次，我们请世界顶级的安全审计机构之一对 Home Assistant 进行了安全审计！你可以在[这篇博客文章](/home-assistant/blog/2023/10/19/security-audits-of-home-assistant/)中了解全部内容。特别感谢所有订阅 [Home Assistant Link](https://www.nabucasa.com)（前身为 Home Assistant Cloud）的用户，是你们让我们能够做这些事情！🥰
 
 好了，来说说这个版本！它非常庞大！我很喜欢磁贴卡片（tile card），现在可以轻松自定义它显示的信息，真是太棒了。🤩 但最让我兴奋的是全新的待办事项清单，它很可能会成为我家庭生活中非常核心的一部分。
 
@@ -59,11 +59,11 @@ Home Assistant 2023.11！🎃
 
 ## 有很多待办事项！
 
-我们的生活中有很多事情要做，[@allenporter] 也意识到了这一点！我们现在在 Home Assistant 中有了一种新的实体类型：[待办事项清单实体](/integrations/todo)！
+我们的生活中有很多事情要做，[@allenporter] 也意识到了这一点！我们现在在 Home Assistant 中有了一种新的实体类型：[待办事项清单实体](/home-assistant/integrations/todo)！
 
 待办事项清单实体代表一个任务列表，其状态是尚未完成的待办任务数量。你可以创建一个或多个待办事项清单，并通过在侧边栏中选择新的**待办事项清单**项来查看和管理它们。
 
-<img class="no-shadow" src='/images/blog/2023-11/todo-local.png' alt='Screenshot showing the new to-do lists dashboard, where you can manage multiple to-do lists and even create new ones.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-11/todo-local.png' alt='Screenshot showing the new to-do lists dashboard, where you can manage multiple to-do lists and even create new ones.'>
 
 除了实体之外，还有新的服务可用，让你也能对待办事项清单进行自动化。可以使用自动化来创建、完成或清理待办事项清单上的任务。
 
@@ -79,11 +79,11 @@ Home Assistant 2023.11！🎃
 
 它们非常相似，因此我们也把购物清单迁移成了待办事项清单！升级到这个版本后，你现有的购物清单将自动转换为待办事项清单。
 
-<img class="no-shadow" src='/images/blog/2023-11/todo-shopping-list.png' alt='Screenshot showing the shopping list, which now is a to-do list.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-11/todo-shopping-list.png' alt='Screenshot showing the shopping list, which now is a to-do list.'>
 
 不仅如此，我们还更新了仪表盘中的**购物清单**卡片，现在恰如其分地命名为**待办事项清单卡片**，以支持多个待办事项清单。你现在可以选择要在仪表盘卡片上显示哪个待办事项清单。
 
-<img class="no-shadow" src='/images/blog/2023-11/todo-list-card.png' alt='Screenshot showing configuration of a to-do list card, that allows selecting the to-do list to display.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-11/todo-list-card.png' alt='Screenshot showing configuration of a to-do list card, that allows selecting the to-do list to display.'>
 
 ## 提供待办事项的集成
 
@@ -100,7 +100,7 @@ Home Assistant 2023.11！🎃
 
 连接标准联盟发布了 [Matter 规范的 1.2 版本](https://csa-iot.org/newsroom/matter-1-2-arrives-with-nine-new-device-types-improvements-across-the-board/)，同时发布了官方 Matter SDK 的新版本，它不仅为新设备类型做好了准备，还包含各种较小的稳定性和错误修复。
 
-<center><img src='/images/supported_brands/matter.png' alt='Matter logo' class='no-shadow'></center><br>
+<center><img src='/home-assistant/images/supported_brands/matter.png' alt='Matter logo' class='no-shadow'></center><br>
 
 虽然只有在实际设备发布后你才能受益于新设备类型，但我们已将 Matter 实现升级到 1.2 版本，以受益于稳定性改进并为新设备类型做好准备。
 
@@ -113,7 +113,7 @@ Home Assistant 2023.11！🎃
 你现在可以根据自己的喜好进行自定义。显示实体的状态、它的任意属性，或者两者的组合！
 
 <p class='img'>
-<img src='/images/blog/2023-11/customize-tile-card-state-content.png'></a>
+<img src='/home-assistant/images/blog/2023-11/customize-tile-card-state-content.png'></a>
 你可以将实体的任意属性添加到磁贴卡片的状态内容中。
 </p>
 
@@ -125,7 +125,7 @@ Home Assistant 2023.11！🎃
 
 能源仪表盘现在允许你选择自定义日期范围。这让你可以查看家庭在特定时期内的能源使用情况。
 
-<img class="no-shadow" src='/images/blog/2023-11/date-range-energy-dashboard.png' alt='Screenshot showing the energy dashboard, which now allows you to select a custom date range.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-11/date-range-energy-dashboard.png' alt='Screenshot showing the energy dashboard, which now allows you to select a custom date range.'>
 
 这是能源仪表盘的一个很棒的补充。感谢 [@TillFleisch]！
 
@@ -133,7 +133,7 @@ Home Assistant 2023.11！🎃
 
 ## 条件卡片的新条件
 
-[条件卡片](/dashboards/conditional/)是一种根据条件显示或隐藏卡片的好方法。例如，你可以只在日落时或当你在家时显示某张卡片。
+[条件卡片](/home-assistant/dashboards/conditional/)是一种根据条件显示或隐藏卡片的好方法。例如，你可以只在日落时或当你在家时显示某张卡片。
 
 在使用此类状态时，你还可以将其与多个值进行匹配。例如，你可以在单个条件中设置在日落时或太阳位于地平线以下时显示某张卡片。
 
@@ -145,7 +145,7 @@ Home Assistant 2023.11！🎃
 
 用户条件允许你根据当前登录的用户来显示或隐藏卡片。如果你的 Home Assistant 实例中有多个用户，并且希望根据正在查看仪表盘的用户来显示或隐藏卡片，这会非常有用。
 
-<img class="no-shadow" src='/images/blog/2023-11/conditional-card-per-user.png' alt='Screenshot showing the configuration dialog of the conditional card, which now allows you to set which users to show the card at.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-11/conditional-card-per-user.png' alt='Screenshot showing the configuration dialog of the conditional card, which now allows you to set which users to show the card at.'>
 
 上面的截图显示了该卡片仅在登录用户为 Frenck 时才显示。对所有其他用户则隐藏。
 
@@ -153,7 +153,7 @@ Home Assistant 2023.11！🎃
 
 与状态条件类似，数值状态条件允许你根据实体的状态来显示或隐藏卡片，只不过这次是基于其数值。如果你想根据温度、湿度或任何其他数值实体来显示或隐藏卡片，这会非常有用。
 
-<img class="no-shadow" src='/images/blog/2023-11/conditional-card-numeric-state.png' alt='Screenshot showing the configuration dialog of the conditional card, on which you can now configure a numeric condition when to show the card.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-11/conditional-card-numeric-state.png' alt='Screenshot showing the configuration dialog of the conditional card, on which you can now configure a numeric condition when to show the card.'>
 
 在上面的截图中，只有当室外温度降至 18 摄氏度以下时，这个恒温器卡片才会在仪表盘上显示。
 
@@ -163,7 +163,7 @@ Home Assistant 2023.11！🎃
 
 例如，你可以只在台式机或平板电脑上查看 Home Assistant 时显示某些卡片，而在移动设备上查看时隐藏它们。
 
-<img class="no-shadow" src='/images/blog/2023-11/conditional-card-screen-type.png' alt='Screenshot showing the configuration dialog of the conditional card, which you can now configure to show the card only on a specific screen type.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-11/conditional-card-screen-type.png' alt='Screenshot showing the configuration dialog of the conditional card, which you can now configure to show the card only on a specific screen type.'>
 
 截图显示了车库门的控制仅在移动设备上显示，因为它通常是在到家时从移动设备使用的。
 
@@ -173,7 +173,7 @@ Home Assistant 2023.11！🎃
 
 如果你的 Home Assistant 遇到问题，并且想快速排除自定义集成或自定义仪表盘资源作为这些问题的原因，这会非常有用。
 
-<img class="no-shadow" src='/images/blog/2023-11/restart-in-safe-mode.png' alt='Screenshot showing the restart dialog, which now provides a new option: Restart Home Assistant in safe mode.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-11/restart-in-safe-mode.png' alt='Screenshot showing the restart dialog, which now provides a new option: Restart Home Assistant in safe mode.'>
 
 想退出安全模式？只需再重启一次 Home Assistant，一切就会恢复正常。
 
@@ -187,7 +187,7 @@ Home Assistant 2023.11！🎃
 
 接通你全新设备的电源，Home Assistant 将会发现它，并通过将其连接到你的 Wi-Fi 网络并将其添加到 Home Assistant 来帮助你完成设置。
 
-<img class="no-shadow" src='/images/blog/2023-11/improv-wifi.png' alt='Screenshot showing a discovered Improv Wi-Fi device over Bluetooth, which can be set up and added to your Wi-Fi network straight from Home Assistant.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-11/improv-wifi.png' alt='Screenshot showing a discovered Improv Wi-Fi device over Bluetooth, which can be set up and added to your Wi-Fi network straight from Home Assistant.'>
 
 [Improv Wi-Fi](https://improv-wifi.com/) 是一个完全开放的标准，任何硬件制造商，无论规模大小，都可以自由采用和实现。Improv Wi-Fi 也受到 [ESPHome](https://esphome.io/components/esp32_improv#improv-via-ble) 的支持。
 
@@ -197,15 +197,15 @@ Home Assistant 2023.11！🎃
 
 ## 在 UI 中为脚本配置脚本字段
 
-脚本有一个非常巧妙的功能：[字段](/integrations/script/#fields)。字段允许你在脚本中定义变量，并在将脚本作为服务调用时传入这些变量。
+脚本有一个非常巧妙的功能：[字段](/home-assistant/integrations/script/#fields)。字段允许你在脚本中定义变量，并在将脚本作为服务调用时传入这些变量。
 
 例如，你可以创建一个向特定人员发送通知的脚本，并使用一个字段来定义要发送的消息。
 
-这些字段支持[我们的 UI 选择器](/docs/blueprint/selectors/)，因此你可以为脚本字段提供 UI。然而，这仅在以 YAML 格式创建脚本时才可用。
+这些字段支持[我们的 UI 选择器](/home-assistant/docs/blueprint/selectors/)，因此你可以为脚本字段提供 UI。然而，这仅在以 YAML 格式创建脚本时才可用。
 
 但现在不再是这样了！感谢 [@karwosts]，你现在也可以在 UI 中配置脚本字段了！
 
-<img class="no-shadow" src='/images/blog/2023-11/script-fields.png' alt='Screenshot showing the scripts fields in the UI while editing a script in the script editor.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-11/script-fields.png' alt='Screenshot showing the scripts fields in the UI while editing a script in the script editor.'>
 
 你可以在脚本编辑器中找到字段：选择编辑器右上角的三个点，然后从下拉菜单中选择**添加字段**。
 
@@ -587,11 +587,11 @@ Home Assistant 2023.11！🎃
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-您更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他新闻。
+您更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他新闻。
 
 ## 向后不兼容的更改
 
@@ -610,7 +610,7 @@ light:
   - platform: demo
 ```
 
-（[@gjohansson-ST] - [#100867]）（[文档](/integrations/demo)）
+（[@gjohansson-ST] - [#100867]）（[文档](/home-assistant/integrations/demo)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#100867]: https://github.com/home-assistant/core/pull/100867
@@ -629,7 +629,7 @@ OpenUV 的"UV Level"传感器已更新其可能的状态值，以便进行翻译
 
 如果您之前在自动化中使用了此传感器的状态值，则需要将其更新为使用新值。
 
-（[@bachya] - [#101978]）（[文档](/integrations/openuv)）
+（[@bachya] - [#101978]）（[文档](/home-assistant/integrations/openuv)）
 
 [@bachya]: https://github.com/bachya
 [#101978]: https://github.com/home-assistant/core/pull/101978
@@ -640,7 +640,7 @@ OpenUV 的"UV Level"传感器已更新其可能的状态值，以便进行翻译
 
 OpenWeatherMap 的降雨和降雪传感器现在使用不同的测量单位（`mm/h` 而非 `mm`）和不同的设备类别（`precipitation_itensity` 而非 `precipitation`）。
 
-（[@MatteoGheza] - [#101485]）（[文档](/integrations/openweathermap)）
+（[@MatteoGheza] - [#101485]）（[文档](/home-assistant/integrations/openweathermap)）
 
 [@MatteoGheza]: https://github.com/MatteoGheza
 [#101485]: https://github.com/home-assistant/core/pull/101485
@@ -651,7 +651,7 @@ OpenWeatherMap 的降雨和降雪传感器现在使用不同的测量单位（`m
 
 设置自定义轮询间隔的选项已被移除。如果您正在使用自定义间隔并且确实需要它，可以在自动化中使用 `homeassistant.update_entity` 以自定义的节奏进行轮询。有关更多信息，请参阅我们关于[定义自定义轮询间隔](https://www.home-assistant.io/common-tasks/general/#defining-a-custom-polling-interval)的文档。
 
-（[@engrbm87] - [#98858]）（[文档](/integrations/transmission)）
+（[@engrbm87] - [#98858]）（[文档](/home-assistant/integrations/transmission)）
 
 [@engrbm87]: https://github.com/engrbm87
 [#98858]: https://github.com/home-assistant/core/pull/98858
@@ -671,7 +671,7 @@ Västtrafik 已升级其处理外部访问的全部基础设施，包括为第�
 
 更多信息，请参阅 Västtrafik 的[这篇官方帖子](https://developer.vasttrafik.se/news/3)。
 
-（[@Miicroo] - [#102570]）（[文档](/integrations/vasttrafik)）
+（[@Miicroo] - [#102570]）（[文档](/home-assistant/integrations/vasttrafik)）
 
 [@Miicroo]: https://github.com/Miicroo
 [#102570]: https://github.com/home-assistant/core/pull/102570
@@ -682,7 +682,7 @@ Västtrafik 已升级其处理外部访问的全部基础设施，包括为第�
 
 VOC 设备类别已从空气密度传感器中移除，其测量单位已更改为 kg/m³。
 
-（[@natekspencer] - [#101777]）（[文档](/integrations/weatherflow)）
+（[@natekspencer] - [#101777]）（[文档](/home-assistant/integrations/weatherflow)）
 
 [@natekspencer]: https://github.com/natekspencer
 [#101777]: https://github.com/home-assistant/core/pull/101777
@@ -693,7 +693,7 @@ VOC 设备类别已从空气密度传感器中移除，其测量单位已更改�
 
 Withings 睡眠传感器现在将只显示昨晚的数据，而不是自前一天中午以来的数据聚合。
 
-（[@joostlek] - [#101993]）（[文档](/integrations/withings)）
+（[@joostlek] - [#101993]）（[文档](/home-assistant/integrations/withings)）
 
 [@joostlek]: https://github.com/joostlek
 [#101993]: https://github.com/home-assistant/core/pull/101993
@@ -706,7 +706,7 @@ WAQI 空气质量传感器的状态属性已被移至独立的传感器。先前
 
 如果您正在使用 WAQI 空气质量传感器的状态属性，则需要更新您的自动化以使用新的传感器。
 
-（[@joostlek] - [#101217]）（[文档](/integrations/waqi)）
+（[@joostlek] - [#101217]）（[文档](/home-assistant/integrations/waqi)）
 
 [@joostlek]: https://github.com/joostlek
 [#101217]: https://github.com/home-assistant/core/pull/101217
@@ -720,7 +720,7 @@ WAQI 空气质量传感器的状态属性已被移至独立的传感器。先前
 
 如果您有一个设置速度的自动化，现在它将处于高一级的速度。如果您之前将速度设置为 100%，它实际上会将速度设置为 75%，但现在将是 100%。如果您有一个将预设设置为"on"以获得 100% 速度的自动化，现在该请求将失败，您必须改为将速度设置为 100%。
 
-（[@tronikos] - [#101859]）（[文档](/integrations/zha)）
+（[@tronikos] - [#101859]）（[文档](/home-assistant/integrations/zha)）
 
 [@tronikos]: https://github.com/tronikos
 [#101859]: https://github.com/home-assistant/core/pull/101859
@@ -737,7 +737,7 @@ WAQI 空气质量传感器的状态属性已被移至独立的传感器。先前
   - 如果您运行自己的 Docker 容器或其他安装方式，
     您需要将您的 zwave-js-server 实例更新到至少 `1.33.0`。
 
-（[@raman325] - [#102790]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#102790]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#102790]: https://github.com/home-assistant/core/pull/102790
@@ -747,7 +747,7 @@ WAQI 空气质量传感器的状态属性已被移至独立的传感器。先前
 
 如果您有使用这些 `number` 实体的脚本或自动化，应将其更新为使用新的 `light` 实体。一旦您确认您的脚本和自动化已更新，之前为此命令类创建的任何 `number` 实体都可以安全删除。
 
-（[@raman325] - [#101438]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#101438]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#101438]: https://github.com/home-assistant/core/pull/101438
@@ -781,4 +781,4 @@ WAQI 空气质量传感器的状态属性已被移至独立的传感器。先前
 
 ## 所有变更
 
-当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.11 完整更新日志](/changelogs/core-2023.11)
+当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.11 完整更新日志](/home-assistant/changelogs/core-2023.11)

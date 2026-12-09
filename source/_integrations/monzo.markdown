@@ -52,7 +52,7 @@ ha_domain: monzo
 
 Monzo 提供的完整交易数据可在事件实体的 `data` 属性中获取，供自动化使用。默认情况下，Home Assistant 还会将此数据存储在记录器历史中。
 
-交易事件需要 [Home Assistant Link](/link/) 或在 {% my network title="**设置** > **系统** > **网络**" %} 下配置的可从网络访问的外部 URL。
+交易事件需要 [Home Assistant Link](/home-assistant/link/) 或在 {% my network title="**设置** > **系统** > **网络**" %} 下配置的可从网络访问的外部 URL。
 
 {% include integrations/actions.md %}
 
@@ -90,7 +90,7 @@ Monzo 提供的完整交易数据可在事件实体的 `data` 属性中获取，
 
 ## 已知限制
 
-- 交易事件需要 [Home Assistant Link](/link/) 或在 {% my network title="**设置** > **系统** > **网络**" %} 下配置的可从网络访问的外部 URL。
+- 交易事件需要 [Home Assistant Link](/home-assistant/link/) 或在 {% my network title="**设置** > **系统** > **网络**" %} 下配置的可从网络访问的外部 URL。
 - 罐转账仅在同一 Monzo 连接中的罐与其关联账户之间有效。
 - 贷款（Loan）、Flex 和 Rewards 账户不支持罐转账。
 - 您无法从启用了 **Added security** 的罐中提取资金。请使用 Monzo 应用从该罐中提取资金。
@@ -112,8 +112,8 @@ Monzo 提供的完整交易数据可在事件实体的 `data` 属性中获取，
 
 在 [Monzo 开发者门户](https://developers.monzo.com/)中，打开 Home Assistant 使用的 OAuth 客户端，并将 **Redirect URLs** 设置为 `https://my.home-assistant.io/redirect/oauth`。请严格按照所示使用此 URL。不要将其替换为本地 URL 或 Home Assistant Link URL。然后，在 Home Assistant 中重试身份验证。
 
-如果重定向 URL 正确，请[检查已保存的 Monzo 应用程序凭据](/integrations/application_credentials/#to-view-stored-application-credentials)，并将客户端 ID 与 Monzo 开发者门户中的 ID 进行比较。
-如果 ID 不同，请移除现有的 Monzo 条目，[删除已保存的应用程序凭据](/integrations/application_credentials/#deleting-application-credentials)，按照[这些手动设置说明](/integrations/application_credentials/#manual-setup)添加正确的凭据，然后再次添加 Monzo 集成。
+如果重定向 URL 正确，请[检查已保存的 Monzo 应用程序凭据](/home-assistant/integrations/application_credentials/#to-view-stored-application-credentials)，并将客户端 ID 与 Monzo 开发者门户中的 ID 进行比较。
+如果 ID 不同，请移除现有的 Monzo 条目，[删除已保存的应用程序凭据](/home-assistant/integrations/application_credentials/#deleting-application-credentials)，按照[这些手动设置说明](/home-assistant/integrations/application_credentials/#manual-setup)添加正确的凭据，然后再次添加 Monzo 集成。
 
 ### 批准超时
 
@@ -141,7 +141,7 @@ Monzo 必须能够从网络访问 Home Assistant 的 webhook。余额传感器�
 
 #### 解决方法
 
-使用 [Home Assistant Link](/link/) 或在 {% my network title="**设置** > **系统** > **网络**" %} 下配置一个可公开访问的外部 URL。Home Assistant 会在临时故障后自动重试 webhook 注册。
+使用 [Home Assistant Link](/home-assistant/link/) 或在 {% my network title="**设置** > **系统** > **网络**" %} 下配置一个可公开访问的外部 URL。Home Assistant 会在临时故障后自动重试 webhook 注册。
 
 ### 罐转账失败
 

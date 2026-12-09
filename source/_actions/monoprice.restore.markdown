@@ -6,7 +6,7 @@ description: "将一个或多个 Monoprice 功放区域恢复到之前保存的�
 related_actions:
   - monoprice.snapshot
 ---
-使用此动作将 Monoprice 6 区域功放上的一个或多个区域恢复到您之前通过[快照（Snapshot）](/actions/monoprice.snapshot/)动作保存的状态。它在播放门铃或通知声音后最为有用，这样每个区域都能回到之前正在做的事情。
+使用此动作将 Monoprice 6 区域功放上的一个或多个区域恢复到您之前通过[快照（Snapshot）](/home-assistant/actions/monoprice.snapshot/)动作保存的状态。它在播放门铃或通知声音后最为有用，这样每个区域都能回到之前正在做的事情。
 
 恢复操作会还原每个目标区域的电源状态、静音状态、音量级别以及所选音源。
 
@@ -45,7 +45,7 @@ action: |
 
 {% include actions/targets.md domain="media_player" %}
 
-- 此动作仅适用于已通过[快照（Snapshot）](/actions/monoprice.snapshot/)动作保存了快照的区域。
+- 此动作仅适用于已通过[快照（Snapshot）](/home-assistant/actions/monoprice.snapshot/)动作保存了快照的区域。
 - 恢复操作会还原每个目标区域的电源状态、静音状态、音量级别以及音源。
 - 从集成选项中编辑音源会删除您保存的所有快照，因此将没有任何内容可供恢复。
 

@@ -13,13 +13,13 @@ og_image: /images/blog/2018-06-release-0.72/lovelace.png
 ---
 我对这个版本感到非常兴奋，它带来了一些很好的例子，展示了我们如何让系统变得更加可定制，同时又保持用户友好。首先让我非常兴奋的是我们称之为 Lovelace 的新实验性用户界面。请查看 [@ciotlosm] 撰写的[这份精彩的功能全面介绍](https://gist.github.com/ciotlosm/9508388876edf92c4c1f3579e740fbd5)。简而言之：一个更快、更可定制、更可扩展的 UI，同时保持与旧版相同的外观和体验。
 
-请注意，这_确实_是实验性的，因此会有所变化。不过，我们觉得不想再继续把它藏着了。请查看 [Lovelace UI 文档](/lovelace)了解如何入门。记得分享你的作品！
+请注意，这_确实_是实验性的，因此会有所变化。不过，我们觉得不想再继续把它藏着了。请查看 [Lovelace UI 文档](/home-assistant/lovelace)了解如何入门。记得分享你的作品！
 
 感谢所有在 [Discord](https://discord.gg/home-assistant) 的 #beta 频道中帮助开发、发现并修复 bug 以及提出建议的人们。特别感谢 [@c727] 的所有开发工作，以及 [@arsaboo] 作为第一位"小白鼠"。
 
 <p class='img'>
 <img
-    src='/images/blog/2018-06-release-0.72/lovelace.png'
+    src='/home-assistant/images/blog/2018-06-release-0.72/lovelace.png'
     alt='Example user interface created using Lovelace.'
 >
 使用 Lovelace 创建的用户界面示例（[来源](https://gist.github.com/ciotlosm/9508388876edf92c4c1f3579e740fbd5#file-ui-lovelace-yaml)）
@@ -29,7 +29,7 @@ og_image: /images/blog/2018-06-release-0.72/lovelace.png
 
 <p class='img'>
 <img
-    src='/images/blog/2018-06-release-0.72/config_entry.png'
+    src='/home-assistant/images/blog/2018-06-release-0.72/config_entry.png'
     alt='Screenshot of a browser showing a dialog to link a Nest account to Home Assistant.'
 >
 Nest 配置条目的截图。

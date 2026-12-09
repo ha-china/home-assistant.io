@@ -24,20 +24,20 @@ related:
 
 以下卡片可以启用动作：
 
-- [警报](/dashboards/alert/)
-- [按钮](/dashboards/button/)
-- [实体](/dashboards/entities/)
-- [仪表](/dashboards/gauge/)
-- [概览](/dashboards/glance/)
-- [灯光](/dashboards/light/)
-- [Markdown](/dashboards/markdown/)
-- [图片](/dashboards/picture/)
-- [图片元素](/dashboards/picture-elements/)
-- [图片实体](/dashboards/picture-entity/)
-- [图片概览](/dashboards/picture-glance/)
-- [快捷方式](/dashboards/shortcut/)
-- [磁贴](/dashboards/tile/)
-- [天气预报](/dashboards/weather-forecast/)
+- [警报](/home-assistant/dashboards/alert/)
+- [按钮](/home-assistant/dashboards/button/)
+- [实体](/home-assistant/dashboards/entities/)
+- [仪表](/home-assistant/dashboards/gauge/)
+- [概览](/home-assistant/dashboards/glance/)
+- [灯光](/home-assistant/dashboards/light/)
+- [Markdown](/home-assistant/dashboards/markdown/)
+- [图片](/home-assistant/dashboards/picture/)
+- [图片元素](/home-assistant/dashboards/picture-elements/)
+- [图片实体](/home-assistant/dashboards/picture-entity/)
+- [图片概览](/home-assistant/dashboards/picture-glance/)
+- [快捷方式](/home-assistant/dashboards/shortcut/)
+- [磁贴](/home-assistant/dashboards/tile/)
+- [天气预报](/home-assistant/dashboards/weather-forecast/)
 
 ## 点击动作
 
@@ -331,4 +331,4 @@ hold_action:
 
 ## 限制
 
-无法在动作中使用模板。但调用[脚本](/docs/script/)是一个不错的替代方案。
+无法在动作中使用模板。但调用[脚本](/home-assistant/docs/script/)是一个不错的替代方案。

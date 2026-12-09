@@ -8,16 +8,16 @@ ha_domain: application_credentials
 
 ## 自动设置
 
-一些集成（例如 [Google Calendar](/integrations/google/)）会在添加集成的过程中自动创建应用凭据。
+一些集成（例如 [Google Calendar](/home-assistant/integrations/google/)）会在添加集成的过程中自动创建应用凭据。
 
 ## 查看已存储的应用凭据
 
 1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
 2. 在右上角，选择三个点的 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Application credentials**。
 
-    ![设备和服务的溢出菜单](/images/integrations/application_credentials/devices-and-services-menu.png)
+    ![设备和服务的溢出菜单](/home-assistant/images/integrations/application_credentials/devices-and-services-menu.png)
 
-    ![应用凭据列表](/images/integrations/application_credentials/application-credentials.png)
+    ![应用凭据列表](/home-assistant/images/integrations/application_credentials/application-credentials.png)
 
 ## 手动设置
 
@@ -29,7 +29,7 @@ ha_domain: application_credentials
 4. 选择该集成，输入一个 *Name*（名称）以及您的 OAuth *Client ID* 和 *Client Secret*。
 5. 保存凭据。
 
-    ![手动设置](/images/integrations/application_credentials/application-credential-setup.png)
+    ![手动设置](/home-assistant/images/integrations/application_credentials/application-credential-setup.png)
 
 6. 然后您可以前往 **Integrations**（集成）页面并设置该集成。
 
@@ -39,9 +39,9 @@ ha_domain: application_credentials
 
 1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
 
-    ![设备和服务的溢出菜单](/images/integrations/application_credentials/devices-and-services-menu.png)
+    ![设备和服务的溢出菜单](/home-assistant/images/integrations/application_credentials/devices-and-services-menu.png)
 
 2. 在右上角，选择三个点的 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Application credentials**。
 3. 从列表中选择该凭据，选择三个点的 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Delete**（删除）。
 
-    ![应用凭据列表](/images/integrations/application_credentials/application-credential_delete.png)
+    ![应用凭据列表](/home-assistant/images/integrations/application_credentials/application-credential_delete.png)

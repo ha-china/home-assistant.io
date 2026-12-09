@@ -67,7 +67,7 @@ trigger: |
 
 - VOC 比率提供的是相对读数。比率上升意味着空气质量相对于传感器的基线正在恶化。
 - 阈值类型控制哪些变化会触发触发器。使用 **Above**（高于）或 **Below**（低于）仅在新比率高于或低于某个值时触发，使用 **In range**（在范围内）仅在其位于某个范围内时触发，使用 **Outside range**（在范围外）仅在其位于某个范围外时触发。使用 **Any change**（任何变化）则在每次变化时触发。
-- 若只想在 VOC 比率朝某个方向越过特定值时作出反应，请改用 [挥发性有机化合物比率越过阈值](/triggers/air_quality.voc_ratio_crossed_threshold/)。
+- 若只想在 VOC 比率朝某个方向越过特定值时作出反应，请改用 [挥发性有机化合物比率越过阈值](/home-assistant/triggers/air_quality.voc_ratio_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 

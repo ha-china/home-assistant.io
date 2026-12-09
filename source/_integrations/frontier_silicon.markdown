@@ -53,12 +53,12 @@ actions:
 
 DAB+（Badezimmer）和 Spotify（Küche）概览：
 <p class='img'>
-<img src='/images/screenshots/frontier_silicon_overview.png' />
+<img src='/home-assistant/images/screenshots/frontier_silicon_overview.png' />
 </p>
 
 信息对话框概览：
 <p class='img'>
-<img src='/images/screenshots/frontier_silicon_info_dialog.png' />
+<img src='/home-assistant/images/screenshots/frontier_silicon_info_dialog.png' />
 </p>
 
 ## 移除集成

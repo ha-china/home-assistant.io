@@ -13,13 +13,13 @@ related:
 
 **Bluetooth** {% term integration %}（集成）支持低功耗蓝牙（Bluetooth Low Energy）设备。不支持经典蓝牙（Bluetooth Classic）设备。在附近发现的兼容设备会显示在 {% my integrations title="**设置** > **设备与服务**" %} 中。
 
-本页面介绍 **Bluetooth** 集成。要了解更多关于蓝牙的信息，请参阅 [蓝牙](/connectivity/bluetooth/)。
+本页面介绍 **Bluetooth** 集成。要了解更多关于蓝牙的信息，请参阅 [蓝牙](/home-assistant/connectivity/bluetooth/)。
 
 {% include integrations/config_flow.md %}
 
 ## 配置
 
-虽然此集成是 [`default_config:`](/integrations/default_config/) 的一部分，用于自动发现蓝牙适配器，但只有通过配置流程进行设置，或手动将其添加到您的 {% term "`configuration.yaml`" %} 文件中，它才会被启用。
+虽然此集成是 [`default_config:`](/home-assistant/integrations/default_config/) 的一部分，用于自动发现蓝牙适配器，但只有通过配置流程进行设置，或手动将其添加到您的 {% term "`configuration.yaml`" %} 文件中，它才会被启用。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -103,13 +103,13 @@ The container must run as root on the host. In a rootless container, these capab
 
 ## 配置选项
 
-**适配器**页面列出了您的本地蓝牙适配器和您的[蓝牙代理](/connectivity/bluetooth/#bluetooth-proxies)。如果适配器或代理有选项，其旁边会显示 {% icon "mdi:cog-outline" %} 齿轮图标。
+**适配器**页面列出了您的本地蓝牙适配器和您的[蓝牙代理](/home-assistant/connectivity/bluetooth/#bluetooth-proxies)。如果适配器或代理有选项，其旁边会显示 {% icon "mdi:cog-outline" %} 齿轮图标。
 
 1. 在 Home Assistant 中，前往 {% my config_bluetooth title="**设置** > **连接** > **蓝牙**" %}。
 2. 选择**适配器**。
 3. 在适配器或代理旁边，选择 {% icon "mdi:cog-outline" %} 齿轮图标，然后选择您的选项。
-   - 对于本地适配器，这会打开蓝牙选项。在**扫描模式**下，选择**自动**、**主动**或**被动**。有关每种模式的作用，请参阅[扫描模式](/connectivity/bluetooth/#scanning-modes)。
-   - 对于蓝牙代理，这会打开提供该代理的集成的选项，例如 [ESPHome](/integrations/esphome/#bluetooth-proxy-scanning-mode) 或 [Shelly](/integrations/shelly/#bluetooth-support)。图标的工具提示会显示该集成的名称，例如**配置 ESPHome 选项**。这些选项与您在设备的集成条目上选择**配置**时获得的选项相同。
+   - 对于本地适配器，这会打开蓝牙选项。在**扫描模式**下，选择**自动**、**主动**或**被动**。有关每种模式的作用，请参阅[扫描模式](/home-assistant/connectivity/bluetooth/#scanning-modes)。
+   - 对于蓝牙代理，这会打开提供该代理的集成的选项，例如 [ESPHome](/home-assistant/integrations/esphome/#bluetooth-proxy-scanning-mode) 或 [Shelly](/home-assistant/integrations/shelly/#bluetooth-support)。图标的工具提示会显示该集成的名称，例如**配置 ESPHome 选项**。这些选项与您在设备的集成条目上选择**配置**时获得的选项相同。
      - 对于 ESPHome 代理，您可以在此处更改**蓝牙扫描模式**。对于 Shelly 代理，您可以更改**蓝牙扫描器模式**。
    - 如果代理旁边没有齿轮图标，则表示提供它的集成没有选项，或者其集成条目已被禁用。
 
@@ -129,11 +129,11 @@ Home Assistant 可以使用您的蓝牙适配器，但功能受限。例如，�
 
 1. Go to {% my info title="**Settings** > **About**" %} and check the **Installation method**.
 2. If it says **Home Assistant Container** or **Unsupported Third Party Container**, add the required permissions to your container. Follow the steps in [Additional details for Container](#additional-details-for-container), then recreate the container with the new settings. For example, with Docker Compose, run `docker compose up -d`. Restarting the container isn't enough because Docker applies the new permissions only when it creates the container. The permissions only take effect if the container runs as root.
-3. If it says **Home Assistant OS** or **Home Assistant Supervised**, you don't need to change any permissions yourself, because they're set up automatically. If you still see the repair, [report the issue](/help/reporting_issues/) and include your [system information](/more-info/system-information/).
+3. If it says **Home Assistant OS** or **Home Assistant Supervised**, you don't need to change any permissions yourself, because they're set up automatically. If you still see the repair, [report the issue](/home-assistant/help/reporting_issues/) and include your [system information](/home-assistant/more-info/system-information/).
 
 {% enddetails %}
 
-有关蓝牙连接的问题（例如连接缓慢或干扰），请参阅[蓝牙连接故障排除](/connectivity/bluetooth/#troubleshooting)。
+有关蓝牙连接的问题（例如连接缓慢或干扰），请参阅[蓝牙连接故障排除](/home-assistant/connectivity/bluetooth/#troubleshooting)。
 
 ### 需要独占使用蓝牙适配器的集成
 
@@ -145,47 +145,47 @@ Home Assistant 可以使用您的蓝牙适配器，但功能受限。例如，�
 
 以下集成由蓝牙集成自动发现：
 
-- [Acaia](/integrations/acaia/)
-- [Airthings BLE](/integrations/airthings_ble/)
-- [Aranet](/integrations/aranet/)
-- [BlueMaestro](/integrations/bluemaestro/)
-- [BTHome](/integrations/bthome/)
-- [Dormakaba dKey](/integrations/dormakaba_dkey/)
-- [eQ-3 Bluetooth Smart Thermostats](/integrations/eq3btsmart/)
-- [EufyLife](/integrations/eufylife_ble/)
-- [Fjäråskupan](/integrations/fjaraskupan/)
-- [Gardena Bluetooth](/integrations/gardena_bluetooth/)
-- [Govee Bluetooth](/integrations/govee_ble/)
-- [HomeKit Device](/integrations/homekit_controller/)
-- [Husqvarna Automower BLE](/integrations/husqvarna_automower_ble/)
-- [iBeacon Tracker](/integrations/ibeacon/)
-- [IKEA Idasen Desk](/integrations/idasen_desk/)
-- [Improv via BLE](/integrations/improv_ble/)
-- [INKBIRD](/integrations/inkbird/)
-- [IronOS](/integrations/iron_os/)
-- [Kegtron](/integrations/kegtron/)
-- [Keymitt MicroBot Push](/integrations/keymitt_ble/)
-- [Kuler Sky](/integrations/kulersky/)
-- [La Marzocco](/integrations/lamarzocco/)
-- [LD2410 BLE](/integrations/ld2410_ble/)
-- [LED BLE](/integrations/led_ble/)
-- [Medcom Bluetooth](/integrations/medcom_ble/)
-- [Melnor Bluetooth](/integrations/melnor/)
-- [Moat](/integrations/moat/)
-- [Mopeka](/integrations/mopeka/)
-- [Motionblinds Bluetooth](/integrations/motionblinds_ble/)
-- [Oral-B](/integrations/oralb/)
-- [Probe Plus](/integrations/probe_plus/)
-- [Qingping](/integrations/qingping/)
-- [RAPT Bluetooth](/integrations/rapt_ble/)
-- [Ruuvi BLE](/integrations/ruuvitag_ble/)
-- [Sensirion BLE](/integrations/sensirion_ble/)
-- [SensorPro](/integrations/sensorpro/)
-- [SensorPush](/integrations/sensorpush/)
-- [Snooz](/integrations/snooz/)
-- [SwitchBot Bluetooth](/integrations/switchbot/)
-- [ThermoBeacon](/integrations/thermobeacon/)
-- [ThermoPro](/integrations/thermopro/)
-- [Tilt Hydrometer BLE](/integrations/tilt_ble/)
-- [Xiaomi BLE](/integrations/xiaomi_ble/)
-- [Yale Access Bluetooth](/integrations/yalexs_ble/)
+- [Acaia](/home-assistant/integrations/acaia/)
+- [Airthings BLE](/home-assistant/integrations/airthings_ble/)
+- [Aranet](/home-assistant/integrations/aranet/)
+- [BlueMaestro](/home-assistant/integrations/bluemaestro/)
+- [BTHome](/home-assistant/integrations/bthome/)
+- [Dormakaba dKey](/home-assistant/integrations/dormakaba_dkey/)
+- [eQ-3 Bluetooth Smart Thermostats](/home-assistant/integrations/eq3btsmart/)
+- [EufyLife](/home-assistant/integrations/eufylife_ble/)
+- [Fjäråskupan](/home-assistant/integrations/fjaraskupan/)
+- [Gardena Bluetooth](/home-assistant/integrations/gardena_bluetooth/)
+- [Govee Bluetooth](/home-assistant/integrations/govee_ble/)
+- [HomeKit Device](/home-assistant/integrations/homekit_controller/)
+- [Husqvarna Automower BLE](/home-assistant/integrations/husqvarna_automower_ble/)
+- [iBeacon Tracker](/home-assistant/integrations/ibeacon/)
+- [IKEA Idasen Desk](/home-assistant/integrations/idasen_desk/)
+- [Improv via BLE](/home-assistant/integrations/improv_ble/)
+- [INKBIRD](/home-assistant/integrations/inkbird/)
+- [IronOS](/home-assistant/integrations/iron_os/)
+- [Kegtron](/home-assistant/integrations/kegtron/)
+- [Keymitt MicroBot Push](/home-assistant/integrations/keymitt_ble/)
+- [Kuler Sky](/home-assistant/integrations/kulersky/)
+- [La Marzocco](/home-assistant/integrations/lamarzocco/)
+- [LD2410 BLE](/home-assistant/integrations/ld2410_ble/)
+- [LED BLE](/home-assistant/integrations/led_ble/)
+- [Medcom Bluetooth](/home-assistant/integrations/medcom_ble/)
+- [Melnor Bluetooth](/home-assistant/integrations/melnor/)
+- [Moat](/home-assistant/integrations/moat/)
+- [Mopeka](/home-assistant/integrations/mopeka/)
+- [Motionblinds Bluetooth](/home-assistant/integrations/motionblinds_ble/)
+- [Oral-B](/home-assistant/integrations/oralb/)
+- [Probe Plus](/home-assistant/integrations/probe_plus/)
+- [Qingping](/home-assistant/integrations/qingping/)
+- [RAPT Bluetooth](/home-assistant/integrations/rapt_ble/)
+- [Ruuvi BLE](/home-assistant/integrations/ruuvitag_ble/)
+- [Sensirion BLE](/home-assistant/integrations/sensirion_ble/)
+- [SensorPro](/home-assistant/integrations/sensorpro/)
+- [SensorPush](/home-assistant/integrations/sensorpush/)
+- [Snooz](/home-assistant/integrations/snooz/)
+- [SwitchBot Bluetooth](/home-assistant/integrations/switchbot/)
+- [ThermoBeacon](/home-assistant/integrations/thermobeacon/)
+- [ThermoPro](/home-assistant/integrations/thermopro/)
+- [Tilt Hydrometer BLE](/home-assistant/integrations/tilt_ble/)
+- [Xiaomi BLE](/home-assistant/integrations/xiaomi_ble/)
+- [Yale Access Bluetooth](/home-assistant/integrations/yalexs_ble/)

@@ -35,7 +35,7 @@ easyEnergy 为您使用（购买）和回馈（出售）的电力提供不同的
 对于用电，另有一个传感器统计价格等于或低于当前用电价格的小时数。对于电力回馈，另有一个传感器统计价格等于或高于当前回馈价格的小时数。利用这些信息，您可以在一天中最便宜的时段使用设备，如下图所示。
 
 <p class='img'>
-  <img src='/images/integrations/easyenergy/pricegraph.png' alt='显示能源价格图表的截图。'>
+  <img src='/home-assistant/images/integrations/easyenergy/pricegraph.png' alt='显示能源价格图表的截图。'>
   显示能源价格图表的示例。
 </p>
 
@@ -47,7 +47,7 @@ easyEnergy 为您使用（购买）和回馈（出售）的电力提供不同的
 
 ## 使用场景
 
-借助[能源仪表盘](/energy)，您可以使用 `current hour` 价格实体，根据 easyEnergy 的价格计算每小时电力或天然气的费用。或者将其中一个动作与[模板传感器](#prices-sensor-with-response-data)结合使用，在仪表盘的图表中显示今天的价格。
+借助[能源仪表盘](/home-assistant/energy)，您可以使用 `current hour` 价格实体，根据 easyEnergy 的价格计算每小时电力或天然气的费用。或者将其中一个动作与[模板传感器](#prices-sensor-with-response-data)结合使用，在仪表盘的图表中显示今天的价格。
 
 ## easyEnergy 自动化示例
 

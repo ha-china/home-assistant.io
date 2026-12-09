@@ -12,13 +12,13 @@ related:
 Datadog 允许你对自己的数据进行分析、监控、交叉引用并设置告警。你可以使用它来检测统计异常、实时查看来自多个数据源的图表，并将关键告警发送到 Slack。
 
 <p class='img'>
-  <img src='/images/screenshots/datadog-board-example.png' />
+  <img src='/home-assistant/images/screenshots/datadog-board-example.png' />
 </p>
 
 该集成还会将活动跟踪产生的事件发送到 Datadog，让你能够将这些事件与你的数据关联起来。
 
 <p class='img'>
-  <img src='/images/screenshots/datadog-event-stream.png' />
+  <img src='/home-assistant/images/screenshots/datadog-event-stream.png' />
 </p>
 
 ## 设置

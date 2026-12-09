@@ -86,7 +86,7 @@ media_player:
 ```
 
 与 KEF Control 应用一样，您可以更改音箱的数字信号处理（DSP）设置。音箱的 DSP 设置每小时以及每次操作后都会自动更新。
-要手动刷新它们，请使用 [Update DSP](/actions/kef.update_dsp/) 动作。
+要手动刷新它们，请使用 [Update DSP](/home-assistant/actions/kef.update_dsp/) 动作。
 
 {% include integrations/actions.md %}
 

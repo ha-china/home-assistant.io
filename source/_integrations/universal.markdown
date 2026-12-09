@@ -68,15 +68,15 @@ children:
   required: false
   type: list
 active_child_template:
-  description: "一个[模板](/docs/templating/)，允许您选择（覆盖）活动子播放器。必须返回被选为活动状态的子播放器的 `entity_id`，或返回 `None` 以使用默认行为。"
+  description: "一个[模板](/home-assistant/docs/templating/)，允许您选择（覆盖）活动子播放器。必须返回被选为活动状态的子播放器的 `entity_id`，或返回 `None` 以使用默认行为。"
   required: false
   type: template
 state_template:
-  description: "可以指定一个[模板](/docs/templating/)来渲染媒体播放器的状态。这样，状态可以依赖于本身不是媒体播放器的实体，例如开关或输入布尔值。"
+  description: "可以指定一个[模板](/home-assistant/docs/templating/)来渲染媒体播放器的状态。这样，状态可以依赖于本身不是媒体播放器的实体，例如开关或输入布尔值。"
   required: false
   type: template
 commands:
-  description: "要覆盖的媒体播放器命令。几乎所有媒体播放器动作命令都可以被覆盖。示例条目包括 `turn_on`、`turn_off`、`select_source`、`volume_set`、`volume_up`、`volume_down`、`volume_mute`、`media_play`、`media_pause`、`media_stop`、`media_previous_track`、`media_next_track` 和 `play_media`（完整列表请参阅 [`media_player` 文档](/integrations/media_player/)）。"
+  description: "要覆盖的媒体播放器命令。几乎所有媒体播放器动作命令都可以被覆盖。示例条目包括 `turn_on`、`turn_off`、`select_source`、`volume_set`、`volume_up`、`volume_down`、`volume_mute`、`media_play`、`media_pause`、`media_stop`、`media_previous_track`、`media_next_track` 和 `play_media`（完整列表请参阅 [`media_player` 文档](/home-assistant/integrations/media_player/)）。"
   required: false
   type: string
 attributes:
@@ -88,7 +88,7 @@ browse_media_entity:
   required: false
   type: string
 device_class:
-  description: 设置媒体播放器的[设备类别](/integrations/media_player/#device-class)，例如 `tv` 或 `speaker`。
+  description: 设置媒体播放器的[设备类别](/home-assistant/integrations/media_player/#device-class)，例如 `tv` 或 `speaker`。
   required: false
   type: string
 unique_id:
@@ -107,7 +107,7 @@ unique_id:
 
 当提供 `select_source` 作为命令时，建议同时提供属性 `source` 和 `source_list`。`source` 属性是当前选择的源，而 `source_list` 属性是所有可用源的列表。
 
-使用 `state_template` 时，如果您使用的模板依赖于当前时间，建议使用 `now()`。使用 `now()` 将使模板在每分钟开始时刷新。更多信息请参阅模板文档中的[时间](/template-functions/now/)部分。
+使用 `state_template` 时，如果您使用的模板依赖于当前时间，建议使用 `now()`。使用 `now()` 将使模板在每分钟开始时刷新。更多信息请参阅模板文档中的[时间](/home-assistant/template-functions/now/)部分。
 
 `browse_media_entity` 参数允许您指定在媒体浏览器中使用哪个媒体播放器。
 
@@ -170,9 +170,9 @@ media_player:
 
 ### Kodi CEC 电视控制
 
-在此示例中，一个 [Kodi 媒体播放器](/integrations/kodi) 运行在支持 CEC 的设备上（例如全天候运行在 Raspberry Pi 上的 OSMC/OpenElec），并且安装了 JSON-CEC Kodi 加载项（add-on）后，它可以打开和关闭所连接的电视。
+在此示例中，一个 [Kodi 媒体播放器](/home-assistant/integrations/kodi) 运行在支持 CEC 的设备上（例如全天候运行在 Raspberry Pi 上的 OSMC/OpenElec），并且安装了 JSON-CEC Kodi 加载项（add-on）后，它可以打开和关闭所连接的电视。
 
-我们将所连接电视的状态存储在一个[输入布尔值](/integrations/input_boolean/)中，以便区分电视是开还是关，而 Kodi 始终处于“空闲”状态，并使用通用媒体播放器通过模板渲染其状态。这样我们就可以区分“空闲”和“关闭”状态（后者是指处于空闲状态且电视已关闭时）。
+我们将所连接电视的状态存储在一个[输入布尔值](/home-assistant/integrations/input_boolean/)中，以便区分电视是开还是关，而 Kodi 始终处于“空闲”状态，并使用通用媒体播放器通过模板渲染其状态。这样我们就可以区分“空闲”和“关闭”状态（后者是指处于空闲状态且电视已关闭时）。
 
 由于用于存储电视状态的输入布尔值仅在使用 Home Assistant 的 `turn_on` 和 `turn_off` 动作时才会改变，而 Kodi 可以通过多种方式进行控制，因此我们还定义了一些自动化（automation），以便在需要时更新此输入布尔值。
 
@@ -315,7 +315,7 @@ media_player:
 
 ### Denon AVR 和 HEOS
 
-此媒体播放器组合了 [Denon AVR](/integrations/denonavr/) 和 [HEOS](/integrations/heos/) 集成（integration）提供的媒体播放器。
+此媒体播放器组合了 [Denon AVR](/home-assistant/integrations/denonavr/) 和 [HEOS](/home-assistant/integrations/heos/) 集成（integration）提供的媒体播放器。
 
 功能：
 - 通过 Denon 实体进行音量控制（可能比 HEOS 音量控制更精细）

@@ -8,6 +8,6 @@ ha_domain: text
 
 {% include integrations/building_block_integration.md %}
 
-如果您正在寻找创建文本实体的方法，请查看 [Text 辅助元素](/integrations/input_text)。
+如果您正在寻找创建文本实体的方法，请查看 [Text 辅助元素](/home-assistant/integrations/input_text)。
 
 {% include integrations/triggers_conditions_actions.md %}

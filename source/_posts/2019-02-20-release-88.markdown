@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2019-02-release-88/components.png
 ---
-<a href='/integrations/#version/0.88'><img src='/images/blog/2019-02-release-88/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.88'><img src='/home-assistant/images/blog/2019-02-release-88/components.png' style='border: 0;box-shadow: none;'></a>
 
 0.88 版本已经发布。这两周非常忙碌，带来了大量酷炫的功能和改进。
 
@@ -18,9 +18,9 @@ og_image: /images/blog/2019-02-release-88/components.png
 
 本次发布还扩展了事件开发工具，加入了事件调试器。它允许您监听核心事件并将其打印到屏幕上。这让查找您的遥控器所发送的事件数据变得非常容易。
 
-<img src='/images/blog/2019-02-release-88/event_subscription.png' style='border: 0;box-shadow: none; margin: 0 auto; display: block;' alt='Screenshot of the new event subscription tool.'>
+<img src='/home-assistant/images/blog/2019-02-release-88/event_subscription.png' style='border: 0;box-shadow: none; margin: 0 auto; display: block;' alt='Screenshot of the new event subscription tool.'>
 
-我们还新增了命令行认证提供程序。这允许您使用 shell 脚本来验证登录系统的用户。这带来了极大的灵活性。例如，您现在可以通过 LDAP 进行认证。更多信息请参阅[文档](/docs/authentication/providers/#command-line)。
+我们还新增了命令行认证提供程序。这允许您使用 shell 脚本来验证登录系统的用户。这带来了极大的灵活性。例如，您现在可以通过 LDAP 进行认证。更多信息请参阅[文档](/home-assistant/docs/authentication/providers/#command-line)。
 
 [@andrewsayre] 一直在努力扩展 SmartThings 支持。本次发布将传感器和温控设备纳入其中。太棒了！
 

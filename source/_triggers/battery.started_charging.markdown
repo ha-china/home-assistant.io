@@ -68,7 +68,7 @@ behavior:
   default: each
 for:
   description: |
-    设备必须持续充电多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:01:00` 表示仅在设备已充电 1 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    设备必须持续充电多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:01:00` 表示仅在设备已充电 1 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -82,8 +82,8 @@ for:
 
 - 使用带有电池充电设备类别（device class）的二进制传感器（binary sensor）。
 - **电池开始充电**仅在设备从非充电状态转变为正在充电状态时触发。如果设备在 Home Assistant 启动时已经在充电，则触发器不会触发。
-- 要在设备停止充电时做出反应，请使用[电池停止充电](/triggers/battery.stopped_charging/)。
-- 要在电池电量越过特定百分比时触发，请改用[电池电量越过阈值](/triggers/battery.level_crossed_threshold/)。
+- 要在设备停止充电时做出反应，请使用[电池停止充电](/home-assistant/triggers/battery.stopped_charging/)。
+- 要在电池电量越过特定百分比时触发，请改用[电池电量越过阈值](/home-assistant/triggers/battery.level_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 

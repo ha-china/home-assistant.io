@@ -53,7 +53,7 @@ value:
 ## 须知
 
 - 字符串可以通过此测试，因为它们可以逐个字符地迭代。
-- 如果你想排除字典，请使用 [`sequence`](/template-functions/sequence/)；如果只想匹配字典，请使用 [`mapping`](/template-functions/mapping/)。
+- 如果你想排除字典，请使用 [`sequence`](/home-assistant/template-functions/sequence/)；如果只想匹配字典，请使用 [`mapping`](/home-assistant/template-functions/mapping/)。
 
 {% include template_functions/try_it.md %}
 

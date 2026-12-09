@@ -165,7 +165,7 @@ profile:
 - **打开灯光** 动作适用于任何灯光{% term entity %}，例如灯泡、灯组、灯具或灯带。
 - 如果灯光已经打开，调用该动作会在不先闪烁关闭的情况下更新其属性（亮度、颜色）。
 - 并非每种灯光都支持每个字段。仅支持调光的灯泡会忽略颜色字段，而仅支持颜色的灯光会忽略色温。Home Assistant 会静默跳过设备无法处理的字段。
-- 要逆转此动作，请使用[关闭灯光](/actions/light.turn_off/)。要通过单次调用在开与关之间切换灯光，请使用[切换灯光](/actions/light.toggle/)。
+- 要逆转此动作，请使用[关闭灯光](/home-assistant/actions/light.turn_off/)。要通过单次调用在开与关之间切换灯光，请使用[切换灯光](/home-assistant/actions/light.toggle/)。
 
 {% include actions/try_it.md %}
 

@@ -44,7 +44,7 @@ action: |
 ## 须知
 
 - 该步进会保持每个成员的相对音量，因此组内始终保持平衡。
-- 要设置精确的音量级别而非步进调节，请使用[设置组音量](/actions/heos.group_volume_set/)。
+- 要设置精确的音量级别而非步进调节，请使用[设置组音量](/home-assistant/actions/heos.group_volume_set/)。
 
 {% include actions/try_it.md %}
 

@@ -40,8 +40,8 @@ action: |
 ## 良好实践
 
 - 当您希望使用单一控件（例如按钮或切换辅助元素）来打开和关闭自动化时，请使用此动作。
-- 与[关闭自动化](/actions/automation.turn_off/)不同，此动作总是会停止正在运行的动作，没有让它们运行完毕的选项。
-- 如果您需要特定的结果，请改用[打开自动化](/actions/automation.turn_on/)或[关闭自动化](/actions/automation.turn_off/)。
+- 与[关闭自动化](/home-assistant/actions/automation.turn_off/)不同，此动作总是会停止正在运行的动作，没有让它们运行完毕的选项。
+- 如果您需要特定的结果，请改用[打开自动化](/home-assistant/actions/automation.turn_on/)或[关闭自动化](/home-assistant/actions/automation.turn_off/)。
 
 {% include actions/try_it.md %}
 

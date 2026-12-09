@@ -23,7 +23,7 @@ categories:
 所有配置示例条目现在都已精简。这应该有助于避免初学者和新手遇到问题，因为他们只会得到所需的内容，而不是包含所有可选条目的完整示例。如果您的 `configuration.yaml` 文件中的某个条目有问题，错误消息会提供一个指向文档的 URL。
 
 <p class='img'>
-  <img src='/images/screenshots/config-validation-url.png' />
+  <img src='/home-assistant/images/screenshots/config-validation-url.png' />
 </p>
 
 [Hacktoberfest] 一开始，就有大量针对文档的 Pull Request 涌入。向所有参与者致以巨大的"感谢"。特别地，我们想给 [@hillaryfraley] 一块饼干。她迄今为止创建了大约十几个 Pull Request，不仅修复了拼写错误，还完善了完整的章节。[Hacktoberfest] 仍在进行中，我们期待收到更多 Pull Request。
@@ -66,7 +66,7 @@ sensor
 
 ### 所有变更
 
-<img src='/images/supported_brands/digital_ocean.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/volvo.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/dark_sky.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/vasttrafik.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
+<img src='/home-assistant/images/supported_brands/digital_ocean.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/volvo.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/dark_sky.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/vasttrafik.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
 - Core：很多东西现在都是异步的了（[@balloob]）
 - Nest：支持运行模式（[@jawilson]）

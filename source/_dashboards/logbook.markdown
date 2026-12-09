@@ -13,7 +13,7 @@ related:
 活动卡片显示特定实体、设备、区域和/或标签的活动条目。
 
 <p class='img'>
-  <img src='/images/dashboards/activity-card.png' alt='活动卡片的截图'>
+  <img src='/home-assistant/images/dashboards/activity-card.png' alt='活动卡片的截图'>
   活动卡片的截图。
 </p>
 
@@ -23,13 +23,13 @@ related:
 
 {% configuration_basic %}
 Target:
-  description: 活动条目将显示在卡片中的实体、设备、区域和标签。有关更多信息，请参阅[目标选择器](/docs/blueprint/selectors/#target-selector)。
+  description: 活动条目将显示在卡片中的实体、设备、区域和标签。有关更多信息，请参阅[目标选择器](/home-assistant/docs/blueprint/selectors/#target-selector)。
 Title:
   description: 显示在卡片顶部的标题。
 Hours to show:
   description: 卡片中将要追踪的过去小时数。
 Theme:
-  description: 用于此卡片的任意已加载主题的名称。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 用于此卡片的任意已加载主题的名称。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
 State filter:
   description: 将显示的日志条目限制为仅指定的状态。
 Name detail:
@@ -60,7 +60,7 @@ hours_to_show:
   default: 24
 theme:
   required: false
-  description: 使用任意已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任意已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 state_filter:
   required: false

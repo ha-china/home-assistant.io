@@ -6,7 +6,7 @@ response: required
 description: "在 Seerr 中创建媒体请求。"
 ---
 
-**Seerr: 请求媒体**动作会在 Seerr 中创建一个新的媒体请求，例如直接从自动化或脚本中请求一部电影或剧集。你可以通过[搜索媒体](/actions/overseerr.search_media/)动作或媒体在 Seerr 中的 URL 找到电影或剧集的媒体 ID。
+**Seerr: 请求媒体**动作会在 Seerr 中创建一个新的媒体请求，例如直接从自动化或脚本中请求一部电影或剧集。你可以通过[搜索媒体](/home-assistant/actions/overseerr.search_media/)动作或媒体在 Seerr 中的 URL 找到电影或剧集的媒体 ID。
 
 例如，你可以使用结果来通知自己已创建的请求。
 
@@ -35,7 +35,7 @@ Media type:
   description: "要请求的媒体类型。**Movie** 或 **TV** 之一。"
   required: true
 Media ID:
-  description: "要请求的媒体的 TMDB ID 或 TVDB ID。你可以通过[搜索媒体](/actions/overseerr.search_media/)动作找到它。"
+  description: "要请求的媒体的 TMDB ID 或 TVDB ID。你可以通过[搜索媒体](/home-assistant/actions/overseerr.search_media/)动作找到它。"
   required: true
 Seasons:
   description: "对于剧集请求：要请求的季，例如 `[1, 2, 4]`。如果省略，则请求所有季。"
@@ -72,7 +72,7 @@ media_type:
   required: true
   type: string
 media_id:
-  description: "要请求的媒体的 TMDB ID 或 TVDB ID。你可以通过[搜索媒体](/actions/overseerr.search_media/)动作找到它。"
+  description: "要请求的媒体的 TMDB ID 或 TVDB ID。你可以通过[搜索媒体](/home-assistant/actions/overseerr.search_media/)动作找到它。"
   required: true
   type: integer
 seasons:

@@ -13,7 +13,7 @@ related:
 
 目前 Home Assistant 支持以下设备类型：
 
-- 二进制传感器：报告地理区域区域（zone）状态（查看 [type/class](/integrations/binary_sensor/#device-class) 列表，了解您的地理区域区域可能的可视化效果。）
+- 二进制传感器：报告地理区域区域（zone）状态（查看 [type/class](/home-assistant/integrations/binary_sensor/#device-class) 列表，了解您的地理区域区域可能的可视化效果。）
 - 传感器：模拟连接到报警面板的字母数字键盘
 - 报警控制面板：报告分区状态，并可用于布防/撤防系统
 
@@ -102,7 +102,7 @@ panic_type:
   default: Police
   type: string
 zones:
-  description: "Envisalink 板无法告诉我们哪些地理区域区域实际在使用中，因此每个地理区域区域都必须在 Home Assistant 中配置。地理区域区域编号对应于您报警系统上配置的地理区域区域编号，必须在 1 到 64 的范围内。对于每个地理区域区域，至少必须提供名称。有关地理区域区域可视化表示的更多信息，请查看[二进制传感器](/integrations/binary_sensor/#device-class)文档。*注意：如果未指定任何地理区域区域，Home Assistant 将不会加载任何 binary_sensor 集成。*"
+  description: "Envisalink 板无法告诉我们哪些地理区域区域实际在使用中，因此每个地理区域区域都必须在 Home Assistant 中配置。地理区域区域编号对应于您报警系统上配置的地理区域区域编号，必须在 1 到 64 的范围内。对于每个地理区域区域，至少必须提供名称。有关地理区域区域可视化表示的更多信息，请查看[二进制传感器](/home-assistant/integrations/binary_sensor/#device-class)文档。*注意：如果未指定任何地理区域区域，Home Assistant 将不会加载任何 binary_sensor 集成。*"
   required: false
   type: integer
   keys:
@@ -128,7 +128,7 @@ partitions:
 
 {% include integrations/actions.md %}
 
-Envisalink 报警控制面板实体还支持标准的[报警控制面板动作](/integrations/alarm_control_panel/)，例如布防、撤防和触发报警。例如，您可以使用报警触发动作，通过 Home Assistant 自动化将较新的 Z-Wave 或 Zigbee 传感器集成到传统报警系统中。
+Envisalink 报警控制面板实体还支持标准的[报警控制面板动作](/home-assistant/integrations/alarm_control_panel/)，例如布防、撤防和触发报警。例如，您可以使用报警触发动作，通过 Home Assistant 自动化将较新的 Z-Wave 或 Zigbee 传感器集成到传统报警系统中。
 
 ## 属性
 

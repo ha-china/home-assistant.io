@@ -17,7 +17,7 @@ related_functions:
 
 `utcnow` 模板函数返回当前的 UTC（协调世界时）日期和时间。它会给你一个完整的 {% term datetime %} 对象，表示 UTC 时区的当前时刻，而不受你本地时区设置的影响。
 
-当你需要跨时区比较时间、以通用格式存储时间戳，或进行不应受夏令时变化影响的计算时，`utcnow()` 是正确的选择。在与期望接收 UTC 时间戳的外部服务交互时，它也非常有用。与 [`now`](/template-functions/now/) 一样，在模板中使用 `utcnow()` 会导致模板在每分钟开始时重新求值，从而自动保持与时间相关的值为最新状态。
+当你需要跨时区比较时间、以通用格式存储时间戳，或进行不应受夏令时变化影响的计算时，`utcnow()` 是正确的选择。在与期望接收 UTC 时间戳的外部服务交互时，它也非常有用。与 [`now`](/home-assistant/template-functions/now/) 一样，在模板中使用 `utcnow()` 会导致模板在每分钟开始时重新求值，从而自动保持与时间相关的值为最新状态。
 
 {% include template_functions/usage.md %}
 
@@ -35,7 +35,7 @@ utcnow() -> datetime
 
 ## 处理结果
 
-`utcnow()` 返回一个 {% term datetime %} 对象。你可以像使用 [`now`](/template-functions/now/) 一样访问其各个组成部分并格式化输出。
+`utcnow()` 返回一个 {% term datetime %} 对象。你可以像使用 [`now`](/home-assistant/template-functions/now/) 一样访问其各个组成部分并格式化输出。
 
 {% example %}
 template: |
@@ -59,8 +59,8 @@ output: "2024-03-15T13:30:00Z"
 
 ## 注意事项
 
-- 引用 `utcnow()` 的模板会在每分钟开始时重新求值，与 [`now`](/template-functions/now/) 相同。
-- 返回的 datetime 带有时区信息且始终为 UTC，因此添加 [`timedelta`](/template-functions/timedelta/) 或与本地 datetime 相减无需转换即可正常工作。
+- 引用 `utcnow()` 的模板会在每分钟开始时重新求值，与 [`now`](/home-assistant/template-functions/now/) 相同。
+- 返回的 datetime 带有时区信息且始终为 UTC，因此添加 [`timedelta`](/home-assistant/template-functions/timedelta/) 或与本地 datetime 相减无需转换即可正常工作。
 
 {% include template_functions/try_it.md %}
 

@@ -9,7 +9,7 @@ comments: true
 categories: Assist
 og_image: /images/blog/2023-07-20-year-of-the-voice-chapter-3/social.png
 ---
-<p><img src='/images/blog/2023-07-20-year-of-the-voice-chapter-3/social.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2023-07-20-year-of-the-voice-chapter-3/social.png' class='no-shadow' /></p>
 
 今年是 Home Assistant 的[语音之年]。我们 2023 年的目标是让用户用自己的语言控制 Home Assistant。今天我们展示今年的第三个里程碑：第三章。
 
@@ -41,14 +41,14 @@ _要观看这篇博文的视频演示（包括现场演示），请查看[我们
 从第三章开始，Assist 现已通过 [Home Assistant Companion App] 获得原生支持。通过此次更新，Assist 的全部能力可供超过一百万台使用 Home Assistant 的 Android 设备使用。在应用中访问 Assist 按钮，即可通过手机与你的智能家居对话：
 
 <p class='img'>
-<img src="/images/blog/2023-07-20-year-of-the-voice-chapter-3/phone-ha.jpg" alt="Screenshot of Assist in HA Companion app" style="max-height: 550px;" />
+<img src="/home-assistant/images/blog/2023-07-20-year-of-the-voice-chapter-3/phone-ha.jpg" alt="Screenshot of Assist in HA Companion app" style="max-height: 550px;" />
 Android 上的 Assist 内置于 Android 应用中，并使用 Home Assistant 的语音转文字功能
 </p>
 
 拥有 [Home Assistant Link 订阅]（以前称为 Home Assistant Cloud）？现在你可以在世界任何地方通过语音控制你的智能家居，而无需放弃隐私。[支持多个 Home Assistant 服务器]，因此你同样可以轻松地与你父母的房子对话：
 
 <p class='img'>
-<img src="/images/blog/2023-07-20-year-of-the-voice-chapter-3/multi-server.png" alt="Screenshot of Assist picking a voice assistant" style="max-height: 550px;" />
+<img src="/home-assistant/images/blog/2023-07-20-year-of-the-voice-chapter-3/multi-server.png" alt="Screenshot of Assist picking a voice assistant" style="max-height: 550px;" />
 从你配置的任意 Home Assistant 实例中选择一个语音助理
 </p>
 
@@ -59,7 +59,7 @@ Android 上的 Assist 内置于 Android 应用中，并使用 Home Assistant 的
 如果不必打开应用，为什么要打开呢？将 Home Assistant 设为你的[默认数字助理应用]！现在，长按主屏幕或电源按钮即可立即唤起 Assist：
 
 <p class='img'>
-<img src="/images/blog/2023-07-20-year-of-the-voice-chapter-3/phone.jpg" alt="Screenshot of Assist activated on the home screen" style="max-height: 550px;" />
+<img src="/home-assistant/images/blog/2023-07-20-year-of-the-voice-chapter-3/phone.jpg" alt="Screenshot of Assist activated on the home screen" style="max-height: 550px;" />
 在 Android 上的任何位置唤起 Assist，而无需打开 Home Assistant 应用
 </p>
 
@@ -84,7 +84,7 @@ Android 上的 Assist 内置于 Android 应用中，并使用 Home Assistant 的
 与手机一样，你也可以将 Home Assistant 设为[手表的默认数字助理]。按下表冠或长按手表上的按钮即可唤起 Assist！
 
 <p class='img'>
-<img src="/images/blog/2023-07-20-year-of-the-voice-chapter-3/watch.png" alt="Screenshot of native Assist on Wear OS" style="max-height: 250px;" />
+<img src="/home-assistant/images/blog/2023-07-20-year-of-the-voice-chapter-3/watch.png" alt="Screenshot of native Assist on Wear OS" style="max-height: 250px;" />
 Wear OS 上的原生 Assist
 </p>
 
@@ -96,7 +96,7 @@ Wear OS 上的原生 Assist
 虽然[自定义句子]早已是 Assist 的一部分，但它们需要手动编辑 YAML。借助新的[句子触发器]，你现在可以直接在 UI 中添加自定义句子：
 
 <p class='img'>
-<img src="/images/blog/2023-07-20-year-of-the-voice-chapter-3/sentence-trigger.png" alt="Screenshot of sentence trigger creation" />
+<img src="/home-assistant/images/blog/2023-07-20-year-of-the-voice-chapter-3/sentence-trigger.png" alt="Screenshot of sentence trigger creation" />
 在自动化编辑器中配置你自己的句子来触发任意动作
 </p>
 
@@ -111,7 +111,7 @@ Wear OS 上的原生 Assist
 Home Assistant 社区正在努力翻译[常见的智能家居命令]。为了帮助贡献者，我们添加了一个["Assist"开发者工具]，让你可以在不实际执行命令的情况下测试句子：
 
 <p class='img'>
-<img src="/images/blog/2023-07-20-year-of-the-voice-chapter-3/sentence-debug.png" alt="Screenshot of Assist developer tool" />
+<img src="/home-assistant/images/blog/2023-07-20-year-of-the-voice-chapter-3/sentence-debug.png" alt="Screenshot of Assist developer tool" />
 使用 Assist 开发者工具测试句子理解
 </p>
 
@@ -130,7 +130,7 @@ Home Assistant 社区正在努力翻译[常见的智能家居命令]。为了帮
 [Piper] 是由 Nabu Casa 创建的文字转语音系统，设计为在 Raspberry Pi 4 上本地运行。自第二章推出以来，Piper 已[快速增长]，在开源社区以及[学术界]都得到了采用。
 
 <p class='img'>
-<img style='width: 80%' src='/images/assist/piper-logo.svg' alt='Piper logo' class='no-shadow'>
+<img style='width: 80%' src='/home-assistant/images/assist/piper-logo.svg' alt='Piper logo' class='no-shadow'>
 </p>
 
 即将随 Home Assistant 2023.8 发布的 [Piper 附加组件]将支持 23 种语言和 70 多种不同的语音。其中包括由 Home Assistant 社区贡献的 7 个全新[语音数据集]的语音。这些数据集由 Nabu Casa 收集并捐赠给公共领域，以造福现在和未来的文字转语音研究。
@@ -147,7 +147,7 @@ Home Assistant 社区正在努力翻译[常见的智能家居命令]。为了帮
 
 ## 新的 ESPHome 语音模式
 
-<a href="https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit"><img src="/images/blog/2023-07-20-year-of-the-voice-chapter-3/atom_echo.png" alt="ATOM Echo Smart Speaker from M5Stack" style='width:96px;float:right;margin-left:8px;'/></a>
+<a href="https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit"><img src="/home-assistant/images/blog/2023-07-20-year-of-the-voice-chapter-3/atom_echo.png" alt="ATOM Echo Smart Speaker from M5Stack" style='width:96px;float:right;margin-left:8px;'/></a>
 
 借助像 13 美元的 [ATOM Echo] 这样的硬件，在第二章中就已经可以[使用 ESPHome 创建按键说话的语音助理]。
 
@@ -177,7 +177,7 @@ binary_sensor:
 ESPHome 的新语音模式使用 Home Assistant 来检测每条语音命令的结束。在设备的配置中，你现在可以通过"说话结束检测"来调整需要多少静音时间：
 
 <p class='img'>
-<img src="/images/blog/2023-07-20-year-of-the-voice-chapter-3/esphome_config.png" alt="Configure silence detection for your ESPHome voice assistant" />
+<img src="/home-assistant/images/blog/2023-07-20-year-of-the-voice-chapter-3/esphome_config.png" alt="Configure silence detection for your ESPHome voice assistant" />
 ESPHome 语音助理有两个配置实体，用于在 Home Assistant 中自动化其行为
 </p>
 

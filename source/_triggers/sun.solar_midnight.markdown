@@ -9,7 +9,7 @@ related_triggers:
   - sun.elevation_changed
 ---
 
-**太阳午夜**（Solar midnight）触发器在太阳到达当天地平线以下最低点时触发。这是日落与日出之间的天文中点，很少恰好落在时钟的 00:00。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)计算出确切时间。
+**太阳午夜**（Solar midnight）触发器在太阳到达当天地平线以下最低点时触发。这是日落与日出之间的天文中点，很少恰好落在时钟的 00:00。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)计算出确切时间。
 
 可以将其作为可靠的"深夜"标记：运行每夜维护任务、重置每日计数器，或确保在夜晚最黑暗的时刻所有设备都已关闭。
 
@@ -74,7 +74,7 @@ offset:
 
 - 此触发器不使用目标。它应用于您配置的家庭位置处的太阳。
 - 太阳午夜是太阳位于子午线对面的时刻，而不是时钟上的 00:00。时钟时间在一年中会有漂移，并取决于您在所在时区内的经度。
-- 要在相反的时刻（太阳最高时）执行操作，请使用[太阳正午](/triggers/sun.solar_noon/)。
+- 要在相反的时刻（太阳最高时）执行操作，请使用[太阳正午](/home-assistant/triggers/sun.solar_noon/)。
 
 {% include triggers/try_it.md %}
 

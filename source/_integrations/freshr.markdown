@@ -57,7 +57,7 @@ Password:
 - **Dew point（露点）**
   - **描述**：室内空气的露点温度，单位为 °C。
   - **适用于**：所有设备
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **Temperature（温度）**
   - **描述**：室内温度，单位为 °C。

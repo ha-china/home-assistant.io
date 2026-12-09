@@ -8,7 +8,7 @@ author_twitter: frenck
 categories: Announcements
 og_image: /images/blog/2022-09-30-the-month-of-what-the-heck/social.png
 ---
-<a href='https://community.home-assistant.io/c/what-the-heck/56'><img src='/images/blog/2022-09-30-the-month-of-what-the-heck/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='https://community.home-assistant.io/c/what-the-heck/56'><img src='/home-assistant/images/blog/2022-09-30-the-month-of-what-the-heck/social.png' style='border: 0;box-shadow: none;'></a>
 
 **TL;DR**：整个十月，我们欢迎大家[在论坛上][forum]报告你对 Home Assistant 的任何问题、建议或不满。
 
@@ -59,7 +59,7 @@ Home Assistant 发展迅速，开发节奏也很快！每个月的发布几乎�
 **[来论坛加入我们吧！][forum]**，或者阅读下面的**[FAQ](#faq)**。
 
 <p class='img'>
-<img src='/images/blog/2020-08-18-the-month-of-what-the-heck/jackie-chan-what-the-heck.jpg' alt='Image of a person expressing a what the heck moment'></a>
+<img src='/home-assistant/images/blog/2020-08-18-the-month-of-what-the-heck/jackie-chan-what-the-heck.jpg' alt='Image of a person expressing a what the heck moment'></a>
 那么，Home Assistant 什么时候会让你产生这样的时刻呢？
 </p>
 

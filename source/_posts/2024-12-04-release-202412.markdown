@@ -72,7 +72,7 @@ Home Assistant 2024.12！🎄
 
 [@karwosts] 和 [@marcinbauer85] 来救场了！🦸‍♂️ 从本版本开始，场景编辑器有两种模式：**查看模式**和**编辑模式**。
 
-<img class="no-shadow" alt="The improved scene editor now has a preview mode, which is shown in this screenshot." src="/images/blog/2024-12/scene-review-mode.png"/>
+<img class="no-shadow" alt="The improved scene editor now has a preview mode, which is shown in this screenshot." src="/home-assistant/images/blog/2024-12/scene-review-mode.png"/>
 
 "查看模式"是场景打开时的默认模式，它会显示场景当前的设置，但不会应用它。然后你可以切换到"编辑模式"；只有这时场景才会被激活，让你调整实际的环境，并在对更改满意后重新保存快照。
 
@@ -106,7 +106,7 @@ Home Assistant 2024.12！🎄
 
 今天，我们终于允许用户**混合**这两个世界。从本版本开始，你可以设置一个语音助手，让它首先使用我们快速的、社区驱动的对话代理，只有在没有找到匹配时才回退到基于 LLM 的代理。
 
-<img class="no-shadow" alt="Dialog showing the Assist pipeline configuration, showing the new option to prefer handling commands locally." src="/images/blog/2024-12/llm-fallback-configuration.png"/>
+<img class="no-shadow" alt="Dialog showing the Assist pipeline configuration, showing the new option to prefer handling commands locally." src="/home-assistant/images/blog/2024-12/llm-fallback-configuration.png"/>
 
 这让你可以结合两个世界的优点，而几乎没有缺点。
 
@@ -149,28 +149,28 @@ Home Assistant 2024.12！🎄
 
 因此，新的集成质量评级不仅关注代码，更关注整体用户体验。它现在是对集成更全面的审视，我们希望它能帮助每个人更好地决定在家中该使用什么。
 
-<img class="no-shadow" alt="The integration quality scale is also shown in the Home Assistant UI now. The image shows the HomeWizard Energy integration scoring platinum on the new integration quality scale." src="/images/blog/2024-12/integration-quality-scale.png" />
+<img class="no-shadow" alt="The integration quality scale is also shown in the Home Assistant UI now. The image shows the HomeWizard Energy integration scoring platinum on the new integration quality scale." src="/home-assistant/images/blog/2024-12/integration-quality-scale.png" />
 
 我们现在总共有 4 个评级层级：
 
-- **🥉 [铜牌（Bronze）](/docs/quality_scale/#-bronze)**：
+- **🥉 [铜牌（Bronze）](/home-assistant/docs/quality_scale/#-bronze)**：
   我们为新集成设定的最低要求。
-- **🥈 [银牌（Silver）](/docs/quality_scale/#-silver)**：
+- **🥈 [银牌（Silver）](/home-assistant/docs/quality_scale/#-silver)**：
   确保集成的可靠性和健壮性。
-- **🥇 [金牌（Gold）](/docs/quality_scale/#-gold)**：
+- **🥇 [金牌（Gold）](/home-assistant/docs/quality_scale/#-gold)**：
   确保金标准级的用户体验，包括文档。
-- **🏆 [铂金（Platinum）](/docs/quality_scale/#-platinum)**：
+- **🏆 [铂金（Platinum）](/home-assistant/docs/quality_scale/#-platinum)**：
   质量的典范，卓越的代码质量和最佳性能。
 
 我们还有四个额外的（非评级的）特殊层级：
 
-- **❓&nbsp;[未评分（No&nbsp;score）](/docs/quality_scale/#-no-score)**：
+- **❓&nbsp;[未评分（No&nbsp;score）](/home-assistant/docs/quality_scale/#-no-score)**：
   适用于尚未按新评级进行评分的集成。
-- **🏠&nbsp;[内部（Internal）](/docs/quality_scale/#-internal)**
+- **🏠&nbsp;[内部（Internal）](/home-assistant/docs/quality_scale/#-internal)**
   适用于 Home Assistant 自身使用的集成，例如自动化引擎。
-- **💾&nbsp;[遗留（Legacy）](/docs/quality_scale/#-legacy)**
+- **💾&nbsp;[遗留（Legacy）](/home-assistant/docs/quality_scale/#-legacy)**
   适用于无法通过 UI 设置的较旧集成。
-- **📦&nbsp;[自定义（Custom）](/docs/quality_scale/#-custom)**
+- **📦&nbsp;[自定义（Custom）](/home-assistant/docs/quality_scale/#-custom)**
   适用于自定义集成，因为我们无法对它们进行评分。
 
 你可以在我们专门的[集成质量评级页面]上阅读有关这些层级的全部内容、它们的设计目的以及其特性的摘要。
@@ -286,7 +286,7 @@ Home Assistant 2024.12！🎄
 [Transmission]: /integrations/transmission
 
 ## 我们已升级到 Python 3.13
-<center><img class="no-shadow" style="width: 65%" alt="The Python logo; Home Assistant now runs on top of Python latest 3.13 update" src="/images/blog/2024-12/python.png"/></center>
+<center><img class="no-shadow" style="width: 65%" alt="The Python logo; Home Assistant now runs on top of Python latest 3.13 update" src="/home-assistant/images/blog/2024-12/python.png"/></center>
 
 本次发布随附 Python 3.13！🐍
 
@@ -587,11 +587,11 @@ Home Assistant 2024.12！🎄
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解您可以前往的更多地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解您可以前往的更多地方。
 
-您更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
+您更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
 
 ## 向后不兼容的变更
 
@@ -605,7 +605,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 如果在模板中使用了带单位的状态（例如 `states('sensor.pages', with_unit=True)`），这可能会破坏相关用例。
 
-（[@bieniu] - [#131275]）（[文档](/integrations/brother)）
+（[@bieniu] - [#131275]）（[文档](/home-assistant/integrations/brother)）
 
 [@bieniu]: https://github.com/bieniu
 [#131275]: https://github.com/home-assistant/core/pull/131275
@@ -616,7 +616,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 库无法识别的 Ecovacs 设备将不再使用后备吸尘器。相反，该设备将不会被添加到 Home Assistant，并且会创建一条警告日志。
 
-（[@edenhaus] - [#131525]）（[文档](/integrations/ecovacs)）
+（[@edenhaus] - [#131525]）（[文档](/home-assistant/integrations/ecovacs)）
 
 [@edenhaus]: https://github.com/edenhaus
 [#131525]: https://github.com/home-assistant/core/pull/131525
@@ -627,7 +627,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 之前已弃用的 Glances v2 API 已被移除。请升级到 v3 或更高版本以继续使用该集成。
 
-（[@gjohansson-ST] - [#131427]）（[文档](/integrations/glances)）
+（[@gjohansson-ST] - [#131427]）（[文档](/home-assistant/integrations/glances)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#131427]: https://github.com/home-assistant/core/pull/131427
@@ -640,7 +640,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 在此变更之前，如果时间窗口的开始早于记录器中最旧的数据点，`history_stats` 将基于实体自时间开始以来处于其找到的第一个状态的假设来统计时间。当一个开关在长时间不活动后被打开时，这可能导致严重的过度计算，`history_stats` 会假设它_一直_处于开启状态，并据此计算出一个巨大的值。
 
-（[@karwosts] - [#126271]）（[文档](/integrations/history_stats)）
+（[@karwosts] - [#126271]）（[文档](/home-assistant/integrations/history_stats)）
 
 [@karwosts]: https://github.com/karwosts
 [#126271]: https://github.com/home-assistant/core/pull/126271
@@ -651,7 +651,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 为了支持 Rosh Chodesh，这带来了一个破坏性变更：当光明节和 Rosh Chodesh 落在同一天时，节日传感器将返回"Chanukah, Rosh Chodesh"。如果您有一个期望"Chanukah"值的自动化，则必须更新它。
 
-（[@tsvi] - [#130456]）（[文档](/integrations/jewish_calendar)）
+（[@tsvi] - [#130456]）（[文档](/home-assistant/integrations/jewish_calendar)）
 
 [@tsvi]: https://github.com/tsvi
 [#130456]: https://github.com/home-assistant/core/pull/130456
@@ -663,7 +663,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 对于 Plugwise Adam，所有基于设备的气候实体将被新的基于区域的气候实体取代，这些新实体很可能具有不同的实体名称。
 此变更与 Plugwise 应用程序将气候实体表示为区域的方式保持一致（如在 Issue [#130597](https://github.com/home-assistant/core/issues/130597) 中发现的那样）。
 
-（[@bouwew] - [#131659]）（[文档](/integrations/plugwise)）
+（[@bouwew] - [#131659]）（[文档](/home-assistant/integrations/plugwise)）
 
  [@bouwew]: https://github.com/bouwew
  [#131659]: https://github.com/home-assistant/core/pull/131659
@@ -693,7 +693,7 @@ QNAP 传感器将不再具有以下额外状态属性：
 
 这些额外状态属性在 Home Assistant 2024.6 中已被弃用，现在已被移除。如果您在自动化或脚本中使用它们，请改用单独的可用传感器。
 
-（[@jbouwh] - [#130310]）（[文档](/integrations/qnap)）
+（[@jbouwh] - [#130310]）（[文档](/home-assistant/integrations/qnap)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#130310]: https://github.com/home-assistant/core/pull/130310
@@ -706,7 +706,7 @@ QNAP 传感器将不再具有以下额外状态属性：
 
 此外，自 11 月 27 日起，Spotify 弃用了相关 API，因此精选和分类播放列表已从 Spotify 媒体浏览器中移除。
 
-（[@joostlek] - [#131754] [#131758]）（[文档](/integrations/spotify)）
+（[@joostlek] - [#131754] [#131758]）（[文档](/home-assistant/integrations/spotify)）
 
 [@joostlek]: https://github.com/joostlek
 [#131754]: https://github.com/home-assistant/core/pull/131754
@@ -719,7 +719,7 @@ QNAP 传感器将不再具有以下额外状态属性：
 以前，Statistics 集成的实体状态属性仅在其值不为 `None` 时才提供。
 现在情况已改变，即使值为 `None`，属性也始终会提供。您可能需要根据这些属性是否存在来修改您的自动化或脚本。
 
-（[@gjohansson-ST] - [#129353]）（[文档](/integrations/statistics)）
+（[@gjohansson-ST] - [#129353]）（[文档](/home-assistant/integrations/statistics)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#129353]: https://github.com/home-assistant/core/pull/129353
@@ -738,7 +738,7 @@ Stookwijzer 传感器已迁移到 Atlas Leefomgeving 提供的新 API。因此�
 
 如果您在自动化或脚本中使用 Stookwijzer 传感器，可能需要针对此变更进行调整。
 
-（[@frenck] - [#131567]）（[文档](/integrations/stookwijzer)）
+（[@frenck] - [#131567]）（[文档](/home-assistant/integrations/stookwijzer)）
 
 [@frenck]: https://github.com/frenck
 [#131567]: https://github.com/home-assistant/core/pull/131567
@@ -773,7 +773,7 @@ Stookwijzer 传感器已迁移到 Atlas Leefomgeving 提供的新 API。因此�
 - 如果您使用 Z-Wave JS UI Docker 容器，您至少需要 [`9.26.0`](https://github.com/zwave-js/zwave-js-ui/releases/tag/v9.26.0) 版本。
 - 如果您运行自己的 Docker 容器或使用其他安装方法，您需要将您的 zwave-js-server 实例更新到至少 `1.39.0`。
 
-（[@MindFreeze] - [#129482]）（[文档](/integrations/zwave_js)）
+（[@MindFreeze] - [#129482]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@MindFreeze]: https://github.com/MindFreeze
 [#129482]: https://github.com/home-assistant/core/pull/129482
@@ -791,4 +791,4 @@ Stookwijzer 传感器已迁移到 Atlas Leefomgeving 提供的新 API。因此�
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-当然，本次发布还包含更多内容。你可以在这里找到所有更改的列表：[Home Assistant Core 2024.12 完整更新日志](/changelogs/core-2024.12)
+当然，本次发布还包含更多内容。你可以在这里找到所有更改的列表：[Home Assistant Core 2024.12 完整更新日志](/home-assistant/changelogs/core-2024.12)

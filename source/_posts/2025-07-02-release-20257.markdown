@@ -18,7 +18,7 @@ Home Assistant 2025.7！🎉
 
 哇，外面真热！🌡️ 当欧洲大部分地区正在经历热浪时，我们带来了一个令人兴奋的七月版本，其中包含许多让我由衷感到兴奋的功能，为大家降降温。
 
-在开始之前，如果你错过了，我们最近发布了[语音第十章](/blog/2025/06/25/voice-chapter-10/)，探讨了如何超越只在您说话时才响应的被动式语音助手。我们设想了一个未来：您的语音助手可以进行对话并发起对话。说到这里，这个版本在很大程度上实现了这一愿景！
+在开始之前，如果你错过了，我们最近发布了[语音第十章](/home-assistant/blog/2025/06/25/voice-chapter-10/)，探讨了如何超越只在您说话时才响应的被动式语音助手。我们设想了一个未来：您的语音助手可以进行对话并发起对话。说到这里，这个版本在很大程度上实现了这一愿景！
 
 我对 Assist 全新的"提问"动作感到无比兴奋！🗣️ 这一功能让 Home Assistant 与其他所有语音助手区别开来。终于，您的语音助手可以主动询问*您*，您的智能家居应该做什么。不再需要等待唤醒词，您的助手可以在合适的时机开启对话。想到所有可能性，这种功能真的让我非常兴奋。
 
@@ -57,11 +57,11 @@ Home Assistant 2025.7！🎉
 
 ## 让 Assist 来提问！
 
-在我们最新的[路线图](/blog/2025/05/09/roadmap-2025h1/)中，我们分享了让 Assist 更加对话化的目标。到目前为止，Assist 主要是事务性的，也就是说，当您说了一句话，您会得到一个回复，或者它会执行一个动作，然后就结束了（除非有 LLM 魔法介入）。在这个版本中，我们向前迈出了一大步：欢迎全新的"提问"动作。
+在我们最新的[路线图](/home-assistant/blog/2025/05/09/roadmap-2025h1/)中，我们分享了让 Assist 更加对话化的目标。到目前为止，Assist 主要是事务性的，也就是说，当您说了一句话，您会得到一个回复，或者它会执行一个动作，然后就结束了（除非有 LLM 魔法介入）。在这个版本中，我们向前迈出了一大步：欢迎全新的"提问"动作。
 
 它让您可以在我们熟悉的自动化引擎中构建自定义对话。提出问题、处理回答，并让交互持续进行。
 
-<img class="no-shadow" alt="The new 'Ask Question' action" src="/images/blog/2025-07/ask_question.png" />
+<img class="no-shadow" alt="The new 'Ask Question' action" src="/home-assistant/images/blog/2025-07/ask_question.png" />
 
 这个动作甚至允许您定义预期的答案，以便我们极速的语音引擎 Speech-to-Phrase 可以对它们进行训练。是的，完全本地化的自定义对话！
 
@@ -122,23 +122,23 @@ actions:
 
 ## 重新设计的区域卡片
 
-[区域卡片](/dashboards/area/)最初在几年前推出，提供了一种在仪表盘中显示 {% term area %} 概览的方式。然而，它与[分区](/dashboards/sections/)仪表盘并不完全兼容，这限制了它在该场景下的实际使用。
+[区域卡片](/home-assistant/dashboards/area/)最初在几年前推出，提供了一种在仪表盘中显示 {% term area %} 概览的方式。然而，它与[分区](/home-assistant/dashboards/sections/)仪表盘并不完全兼容，这限制了它在该场景下的实际使用。
 
-现在，这张卡片已经彻底重新设计，外观和体验类似于[磁贴卡片](/dashboards/tile/)。得益于其灵活的布局，它可以无缝融入分区仪表盘。您可以选择只显示图标和区域名称的紧凑版本，也可以选择更详细的视图，其中包含摄像头画面以及切换灯光或风扇的按钮等元素。
+现在，这张卡片已经彻底重新设计，外观和体验类似于[磁贴卡片](/home-assistant/dashboards/tile/)。得益于其灵活的布局，它可以无缝融入分区仪表盘。您可以选择只显示图标和区域名称的紧凑版本，也可以选择更详细的视图，其中包含摄像头画面以及切换灯光或风扇的按钮等元素。
 
-<img class="no-shadow" alt="Screenshot showing multiple configurations of the revamped area card." src="/images/blog/2025-07/area-card.png" />
+<img class="no-shadow" alt="Screenshot showing multiple configurations of the revamped area card." src="/home-assistant/images/blog/2025-07/area-card.png" />
 
 控制区域本身也经过了改造，您可以选择包含哪些控制项，并按自己的意愿重新排列。由于这些变化，如果您目前正在使用区域卡片，则需要重新配置其上的控制项。
 
-此外，该卡片现在支持控制[窗帘](/integrations/cover/) {% term entities %}。
+此外，该卡片现在支持控制[窗帘](/home-assistant/integrations/cover/) {% term entities %}。
 
 ## 改进区域仪表盘概览
 
-四月版本引入了实验性的[区域仪表盘](/dashboards/dashboards/#areas-dashboard)，旨在根据家中已配置的区域自动生成一个开箱即用的界面。然而，如果房间里的设备很多，预览可能会变得杂乱。
+四月版本引入了实验性的[区域仪表盘](/home-assistant/dashboards/dashboards/#areas-dashboard)，旨在根据家中已配置的区域自动生成一个开箱即用的界面。然而，如果房间里的设备很多，预览可能会变得杂乱。
 
 这个版本引入了全新的概览，它利用重新设计的区域卡片，让您可以一键按房间查看和控制主要设备。它还可以作为导航中心，让您快速访问每个区域的详细视图。
 
-<img class="no-shadow" alt="Screenshot showing the new area dashboard using the new area cards." src="/images/blog/2025-07/areas-dashboard.png" />
+<img class="no-shadow" alt="Screenshot showing the new area dashboard using the new area cards." src="/home-assistant/images/blog/2025-07/areas-dashboard.png" />
 
 请注意，这是实验性功能，意味着它可能会有所变化，并且可能并不总是按预期工作。如果您注意到我们可以改进的地方，我们非常乐意听取您的反馈。社区多年来分享的仪表盘帮助塑造了这一设计，我们很乐意看到它在各种不同的家庭中如何运作。即使您已经为您的家构建了完美的仪表盘，也请试试看！
 
@@ -150,7 +150,7 @@ actions:
 
 这个版本通过引入集成子条目解决了这些问题。它允许您向现有的 {% term integration %} 条目添加子条目。实际上，这意味着您的 {% term integration %} 条目保存您的凭据，而所有子条目都使用这些凭据。在子条目中，您可以配置如何使用这些凭据，例如获取特定的日历、使用同一个 OpenAI 账户添加三个具有不同提示词的 AI 代理，或者在 MQTT 的情况下，配置连接到您的 MQTT 代理的设备。
 
-<img class="no-shadow" alt="Screenshot showing how you can now add MQTT devices directly through the user interface." src="/images/blog/2025-07/add-mqtt-device-using-sub-entry.png" />
+<img class="no-shadow" alt="Screenshot showing how you can now add MQTT devices directly through the user interface." src="/home-assistant/images/blog/2025-07/add-mqtt-device-using-sub-entry.png" />
 
 自本版本起，以下 {% term integrations %} 支持子条目：[Anthropic]、[Google Generative AI]、[MQTT]、[Ollama]、[OpenAI Conversation] 和 [Telegram Bot]。
 
@@ -167,7 +167,7 @@ actions:
 
 但我们借此机会做了更多。它不再仅仅显示您的 {% term integration %} 条目，现在还会显示该配置条目所提供的设备和实体。这让管理设备变得更加容易，并且可以一目了然地查看设备与其 {% term integrations %} 之间的关系。
 
-<img class="no-shadow" alt="Screenshot showing the overhauled integration page, showcasing multiple personalities for the OpenAI Conversation integration." src="/images/blog/2025-07/new-integrations-page.png" />
+<img class="no-shadow" alt="Screenshot showing the overhauled integration page, showcasing multiple personalities for the OpenAI Conversation integration." src="/home-assistant/images/blog/2025-07/new-integrations-page.png" />
 
 ## 集成
 
@@ -348,7 +348,7 @@ actions:
 
 添加新仪表盘的对话框经过重新设计，界面更简洁，与我们近期对其他对话框的重新设计风格一致。这项改进由 [@marcinbauer85] 设计，由 [@quinnter] 实现。出色的团队合作！
 
-<img class="no-shadow" alt="Screenshot showing the new and improved add dashboard dialog" src="/images/blog/2025-07/improved-add-dashboard-dialog.png" />
+<img class="no-shadow" alt="Screenshot showing the new and improved add dashboard dialog" src="/home-assistant/images/blog/2025-07/improved-add-dashboard-dialog.png" />
 
 [@marcinbauer85]: https://github.com/marcinbauer85
 [@quinnter]: https://github.com/quinnter
@@ -632,11 +632,11 @@ actions:
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解你可以前往的更多地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解你可以前往的更多地方。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及其他支持开放家居的项目的最新消息直接送到你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，将有关功能、社区动态以及其他支持开放家居的项目的最新消息直接送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -729,4 +729,4 @@ Meater 探针烹饪状态的内部状态表示已更改，以支持翻译并使�
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-当然，本次发布还包含更多内容。你可以在这里查看所有更改的完整列表：[Home Assistant Core 2025.7 完整更新日志](/changelogs/core-2025.7)
+当然，本次发布还包含更多内容。你可以在这里查看所有更改的完整列表：[Home Assistant Core 2025.7 完整更新日志](/home-assistant/changelogs/core-2025.7)

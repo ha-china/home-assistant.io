@@ -7,7 +7,7 @@ description: "按照 Viessmann 的定义设置气候设备的模式。"
 
 **Viessmann ViCare: 设置 ViCare 模式**动作按照 Viessmann 的定义设置气候设备的模式。
 
-与标准的 [`climate.set_hvac_mode`](/integrations/climate/) 动作相比，这可以让您对供暖模式进行更细粒度的控制，因为它直接暴露了 Viessmann 的运行模式。
+与标准的 [`climate.set_hvac_mode`](/home-assistant/integrations/climate/) 动作相比，这可以让您对供暖模式进行更细粒度的控制，因为它直接暴露了 Viessmann 的运行模式。
 
 {% include actions/targets.md domain="climate" %}
 
@@ -61,7 +61,7 @@ vicare_mode:
 
 可用的模式取决于您具体的 Viessmann 设备。请务必查看气候实体的 `vicare_modes` 属性，以了解它接受的值。
 
-有关标准 Home Assistant 气候模式与 Viessmann 运行模式的映射，请参阅集成页面上的[供暖](/integrations/vicare/#heating)。
+有关标准 Home Assistant 气候模式与 Viessmann 运行模式的映射，请参阅集成页面上的[供暖](/home-assistant/integrations/vicare/#heating)。
 
 {% include actions/try_it.md %}
 

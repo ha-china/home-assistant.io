@@ -54,7 +54,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 计时器必须保持活动状态多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 计时器必须保持活动状态多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,7 +68,7 @@ for:
 
 - 处于 `paused` 或 `idle` 状态的计时器不算作活动状态。
 {% include conditions/unavailable_targets.md entities="timers" %}
-- 这里的 **至少持续** 选项检查计时器是否已额外保持活动状态一段时间。如果你想在倒计时结束时执行动作（action），请改用[计时器已结束](/triggers/timer.finished/)。
+- 这里的 **至少持续** 选项检查计时器是否已额外保持活动状态一段时间。如果你想在倒计时结束时执行动作（action），请改用[计时器已结束](/home-assistant/triggers/timer.finished/)。
 
 {% include conditions/try_it.md %}
 

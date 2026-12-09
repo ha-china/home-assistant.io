@@ -95,8 +95,8 @@ output: "['rainy day', 'light rain']"
 ## 需要了解的事项
 
 - 对于字典，此函数检查的是键而不是值。如果需要匹配值，请使用 `value in my_dict.values()`。
-- 字符串匹配区分大小写。可以先通过 [`| lower`](/template-functions/lower/) 管道处理，使其不区分大小写。
-- 与作为测试使用的 [`in`](/template-functions/in_test/) 不同，这里的参数顺序是容器在前，条目在后。
+- 字符串匹配区分大小写。可以先通过 [`| lower`](/home-assistant/template-functions/lower/) 管道处理，使其不区分大小写。
+- 与作为测试使用的 [`in`](/home-assistant/template-functions/in_test/) 不同，这里的参数顺序是容器在前，条目在后。
 
 {% include template_functions/try_it.md %}
 

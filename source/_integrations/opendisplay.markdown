@@ -17,14 +17,14 @@ ha_domain: opendisplay
 
 ## 前提条件
 
-- 一个支持主动连接的、可正常工作的 [蓝牙](/integrations/bluetooth) 设置，例如：
+- 一个支持主动连接的、可正常工作的 [蓝牙](/home-assistant/integrations/bluetooth) 设置，例如：
   - 内置蓝牙适配器
   - 固件版本为 2022.9.3 或更高版本的 ESPHome 蓝牙代理
 - 一台已通电且在蓝牙范围内的 OpenDisplay 设备。
 
 {% include integrations/config_flow.md %}
 
-一旦 [蓝牙](/integrations/bluetooth) 集成处于活动状态，OpenDisplay 设备就会被自动发现。
+一旦 [蓝牙](/home-assistant/integrations/bluetooth) 集成处于活动状态，OpenDisplay 设备就会被自动发现。
 
 ### 加密
 
@@ -48,7 +48,7 @@ OpenDisplay 设备可能要求低功耗蓝牙通信使用 AES-128 加密。如�
 
 配置了 [OpenDisplay Flex](https://opendisplay.org/protocol/flex-standard.html) 的设备（包括使用 OpenDisplay Toolbox 预设设置的设备）可以提供以下诊断传感器。其他 OpenDisplay 设备仅提供 **连接性** 二进制传感器。
 
-- **温度**：设备芯片温度。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **温度**：设备芯片温度。[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **电池电压**：所连接电池的电压。当设备使用电池或太阳能供电时可用。默认禁用。
 - **电池**：以百分比表示的电池电量。当设备使用电池或太阳能供电时可用。
 
@@ -59,7 +59,7 @@ OpenDisplay 设备可能要求低功耗蓝牙通信使用 AES-128 加密。如�
 - `press_start`：按钮被按下。
 - `press_end`：按钮被释放。
 
-要在按下按钮时启动自动化，请使用 [按钮按下](/triggers/button.pressed/) 触发器。
+要在按下按钮时启动自动化，请使用 [按钮按下](/home-assistant/triggers/button.pressed/) 触发器。
 
 {% note %}
 Home Assistant 通过比较低功耗蓝牙广播来检测按钮事件，因此不需要主动的蓝牙连接。发生在两次广播之间的按下和释放操作可能无法被检测到。
@@ -139,7 +139,7 @@ automation: |
 
 #### 解决方法
 
-检查 [蓝牙](/integrations/bluetooth) 集成是否已设置并正常工作。然后，确认您的 OpenDisplay 设备已通电，并且在 Home Assistant 主机或 ESPHome 蓝牙代理的范围内。
+检查 [蓝牙](/home-assistant/integrations/bluetooth) 集成是否已设置并正常工作。然后，确认您的 OpenDisplay 设备已通电，并且在 Home Assistant 主机或 ESPHome 蓝牙代理的范围内。
 
 ### 身份验证失败
 

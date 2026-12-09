@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2020-03-0.107/social.png
 ---
-<a href='/integrations/#version/0.107'><img src='/images/blog/2020-03-0.107/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.107'><img src='/home-assistant/images/blog/2020-03-0.107/components.png' style='border: 0;box-shadow: none;'></a>
 
 [George F. Will](https://en.wikipedia.org/wiki/George_Will) 曾说过：
 _"未来总是不期而至。"_
@@ -24,13 +24,13 @@ _"未来总是不期而至。"_
 
 ## 再见，旧的状态界面
 
-正如 [0.105](/blog/2020/02/05/release-105) 中所宣布的，旧的状态界面（States UI）现已从 Home Assistant 中移除。如果你使用 Home Assistant 不超过一年，可能不知道它是什么，因为"新"的 Lovelace 界面早已成为默认。它是我们在 Lovelace 之前使用的界面。
+正如 [0.105](/home-assistant/blog/2020/02/05/release-105) 中所宣布的，旧的状态界面（States UI）现已从 Home Assistant 中移除。如果你使用 Home Assistant 不超过一年，可能不知道它是什么，因为"新"的 Lovelace 界面早已成为默认。它是我们在 Lovelace 之前使用的界面。
 
 如果你想回顾一下，不妨读一读
-[Home Assistant 0.7 的发布说明](/blog/2015/08/31/version-7-revamped-ui-and-improved-distribution/)，
+[Home Assistant 0.7 的发布说明](/home-assistant/blog/2015/08/31/version-7-revamped-ui-and-improved-distribution/)，
 当时首次宣布了这个经过改版（现已移除）的状态界面。整整 100 个版本之后的今天，是时候与陪伴我们许久的旧状态界面说再见了……
 
-正如我们在 [0.105](/blog/2020/02/05/release-105) 中宣布弃用旧状态界面时那样，并非所有人都对此感到高兴。于是我们做了一项调查，了解大家会怀念状态界面的哪些功能，结果发现它主要被用作所有实体的总览（此外就是可以在 Lovelace 中做出漂亮的布局）。
+正如我们在 [0.105](/home-assistant/blog/2020/02/05/release-105) 中宣布弃用旧状态界面时那样，并非所有人都对此感到高兴。于是我们做了一项调查，了解大家会怀念状态界面的哪些功能，结果发现它主要被用作所有实体的总览（此外就是可以在 Lovelace 中做出漂亮的布局）。
 
 在本次发布中，我们为你带来了一个 Lovelace 解决方案，还额外增加了一些功能……
 
@@ -43,13 +43,13 @@ _"未来总是不期而至。"_
 而且，是的，你甚至可以同时混搭使用多个 YAML 模式管理的 Lovelace 仪表盘、UI 管理的 Lovelace 仪表盘和自动生成的 Lovelace 仪表盘。
 
 <p class='img'>
-<img src='/images/blog/2020-03-0.107/lovelace-config-panel.png' alt='Screenshot of the new Lovelace configuration panel'></a>
+<img src='/home-assistant/images/blog/2020-03-0.107/lovelace-config-panel.png' alt='Screenshot of the new Lovelace configuration panel'></a>
 新的 Lovelace 配置面板截图。
 </p>
 
 每个仪表盘都可以添加到侧边栏菜单中，标题和图标均可配置。此外，还可以将仪表盘的访问权限限制为仅管理员用户。
 
-可以在新的 Lovelace 配置面板中直接通过 UI 创建数量不限的仪表盘，YAML 仪表盘则可以在 `configuration.yaml` 中设置，参见[文档](/dashboards/yaml-mode/)。
+可以在新的 Lovelace 配置面板中直接通过 UI 创建数量不限的仪表盘，YAML 仪表盘则可以在 `configuration.yaml` 中设置，参见[文档](/home-assistant/dashboards/yaml-mode/)。
 
 如果你以手动 YAML 模式使用 Lovelace，这个出色的新功能会带来一项弃用：你需要将 `resources` 部分从 `ui-lovelace.yaml` 移动到 `configuration.yaml` 中的 `lovelace:` 部分。这目前还不是破坏性变更；如果在 `lovelace:` 部分中没有找到任何内容，我们仍会从原来的位置加载，不过这个回退机制将在未来的版本中移除。
 
@@ -62,7 +62,7 @@ _"未来总是不期而至。"_
 它的灵感来自 Android 的媒体控制小部件，并会根据所播放媒体的封面改变颜色。我们认为它看起来绝对惊艳！
 
 <p class='img'>
-<img src='/images/blog/2020-03-0.107/new-media-control-card.png' alt='Screenshot of the new Media Control Card'></a>
+<img src='/home-assistant/images/blog/2020-03-0.107/new-media-control-card.png' alt='Screenshot of the new Media Control Card'></a>
 新媒体控制卡片截图。
 </p>
 
@@ -73,7 +73,7 @@ _"未来总是不期而至。"_
 我们现在有了用于添加和管理这些辅助元素的 UI；这让非专家用户，或任何更喜欢通过前端管理系统的用户，也能使用这项功能。
 
 <p class='img'>
-<img src='/images/blog/2020-03-0.107/helper-config-dialog.png' alt='Screenshot of a helper configuration dialog'></a>
+<img src='/home-assistant/images/blog/2020-03-0.107/helper-config-dialog.png' alt='Screenshot of a helper configuration dialog'></a>
 辅助元素配置对话框截图。
 </p>
 
@@ -85,7 +85,7 @@ _"未来总是不期而至。"_
 [@thomasloven](https://github.com/thomasloven) 为水平堆叠卡片、垂直堆叠卡片和条件卡片添加了 UI 编辑器。
 
 <p class='img'>
-<img src='/images/blog/2020-03-0.107/lovelace-edit-improvements.gif' alt='Screen recording of the new card picker and stack editor'></a>
+<img src='/home-assistant/images/blog/2020-03-0.107/lovelace-edit-improvements.gif' alt='Screen recording of the new card picker and stack editor'></a>
 新卡片选择器和堆叠编辑器的屏幕录制。
 </p>
 
@@ -137,14 +137,14 @@ _"未来总是不期而至。"_
 
 - **输入数字（Input Number）** - 为 input_number 警告添加实体 ID。向 `input_number.set_value` 传递超出范围的值现在会引发验证错误。递增/递减 `input_number` 将不再产生警告。 - ([@balloob] - [#32012]) ([input_number docs])
 
-- **历史图表（History Graph）** - `history_graph` 集成已在 Home Assistant 0.105 中弃用，现已被移除。该集成用于旧的状态界面，而该界面已不再可用。Lovelace 中有等效的替代品：[Lovelace 历史图表](/dashboards/history-graph/)。([@frenck] - [#32028])
+- **历史图表（History Graph）** - `history_graph` 集成已在 Home Assistant 0.105 中弃用，现已被移除。该集成用于旧的状态界面，而该界面已不再可用。Lovelace 中有等效的替代品：[Lovelace 历史图表](/home-assistant/dashboards/history-graph/)。([@frenck] - [#32028])
 
 - **网页链接（Weblink）** - `weblink` 集成已在 0.105.0 中弃用，现已被移除。该集成仅适用于旧的状态界面，而该界面已不再可用。([@frenck] - [#32024])
 
   使用 Lovelace，可以通过以下方式实现相同效果：
 
-  - [Lovelace Markdown 卡片](/dashboards/markdown/)
-  - [Lovelace 实体卡片](/dashboards/entities/#weblink)
+  - [Lovelace Markdown 卡片](/home-assistant/dashboards/markdown/)
+  - [Lovelace 实体卡片](/home-assistant/dashboards/entities/#weblink)
 
 - **Environment Canada** - 该集成之前使用网页抓取获取天气警报详情。为使其合规，details 属性已被移除。(ADR-0004) - ([@michaeldavie] - [#32077]) ([environment_canada docs])
 

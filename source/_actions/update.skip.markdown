@@ -48,7 +48,7 @@ action: |
 ## 小贴士
 
 - 跳过更新后，实体会恢复为 `off` 状态，表示没有可用更新。
-- 跳过并不会阻止安装。你仍然可以使用[安装更新](/actions/update.install/)动作安装最新版本。
+- 跳过并不会阻止安装。你仍然可以使用[安装更新](/home-assistant/actions/update.install/)动作安装最新版本。
 - 当有更新的版本可用时，实体会再次恢复为 `on` 状态。
 
 {% include actions/try_it.md %}

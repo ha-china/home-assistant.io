@@ -7,7 +7,7 @@ related_actions:
   - homeassistant.reload_all
 ---
 
-使用此操作可从 YAML 重新加载您的[通用温控器](/integrations/generic_thermostat/)，而无需重启 Home Assistant。在 YAML 配置中修改它们之后运行此操作，更改即可立即生效。
+使用此操作可从 YAML 重新加载您的[通用温控器](/home-assistant/integrations/generic_thermostat/)，而无需重启 Home Assistant。在 YAML 配置中修改它们之后运行此操作，更改即可立即生效。
 
 在用户界面中创建或编辑的通用温控器会在保存时自动更新，因此这些不需要使用此操作。
 
@@ -48,7 +48,7 @@ action: |
 - 重新加载会移除您从配置中删除的通用温控器，并添加您新添加的通用温控器。
 - 只有管理员才能运行此操作。
 - 重新加载完成后，Home Assistant 会触发 `event_generic_thermostat_reloaded` 事件。
-- 要一步重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
+- 要一步重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

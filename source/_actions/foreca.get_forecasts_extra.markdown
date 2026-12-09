@@ -6,7 +6,7 @@ response: required
 description: "检索标准预报中没有位置的 Foreca 预报值，例如降水类型、雪、太阳辐射、日照、日出以及每日预报的范围。"
 ---
 
-**获取额外预报值**动作返回标准 [`weather.get_forecasts`](/actions/weather.get_forecasts/) 动作没有对应字段的预报值，例如降水类型、积雪量和积雪深度、太阳辐射、日照时长、日出和日落时间，以及每天预报的可信度。
+**获取额外预报值**动作返回标准 [`weather.get_forecasts`](/home-assistant/actions/weather.get_forecasts/) 动作没有对应字段的预报值，例如降水类型、积雪量和积雪深度、太阳辐射、日照时长、日出和日落时间，以及每天预报的可信度。
 
 例如，可以用它根据预期的太阳辐射规划太阳能充电，在早晨通勤前预警道路积雪，或者当哪怕四分之一的预报场景出现霜冻时保护植物。
 

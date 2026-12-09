@@ -8,7 +8,7 @@ related_actions:
   - heos.move_queue_item
 ---
 
-使用此动作可从 HEOS 媒体播放器的播放队列中移除一个或多个项目。您可以通过项目的队列 ID 来指定要移除的项目，这些 ID 可以使用 [获取队列](/actions/heos.get_queue/) 动作查询。
+使用此动作可从 HEOS 媒体播放器的播放队列中移除一个或多个项目。您可以通过项目的队列 ID 来指定要移除的项目，这些 ID 可以使用 [获取队列](/home-assistant/actions/heos.get_queue/) 动作查询。
 
 {% include actions/ui_header.md %}
 
@@ -60,7 +60,7 @@ queue_ids:
 
 ## 须知
 
-- 队列 ID 从 1 开始。请先使用 [获取队列](/actions/heos.get_queue/) 查询当前位置，因为随着项目的添加或移除，这些位置会发生变化。
+- 队列 ID 从 1 开始。请先使用 [获取队列](/home-assistant/actions/heos.get_queue/) 查询当前位置，因为随着项目的添加或移除，这些位置会发生变化。
 
 {% include actions/try_it.md %}
 

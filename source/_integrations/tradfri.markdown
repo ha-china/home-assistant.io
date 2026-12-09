@@ -18,7 +18,7 @@ ha_domain: tradfri
 {% note %}
 目前还没有针对 2022 年 10 月发布的 Dirigera 集线器的专用核心集成。
 
-不过，Dirigera 集线器可以通过 [HomeKit 设备](/integrations/homekit_controller/)集成或 [Matter](/integrations/matter/#using-a-matter-bridge) 集成直接接入。从集线器版本 2.615.8（2024 年 9 月）开始，通过 Matter Bridge 支持以下设备类型：灯具（包括驱动器）、智能插头/插座、联网窗帘、遥控器、运动传感器、门窗传感器、空气净化器和空气质量传感器。
+不过，Dirigera 集线器可以通过 [HomeKit 设备](/home-assistant/integrations/homekit_controller/)集成或 [Matter](/home-assistant/integrations/matter/#using-a-matter-bridge) 集成直接接入。从集线器版本 2.615.8（2024 年 9 月）开始，通过 Matter Bridge 支持以下设备类型：灯具（包括驱动器）、智能插头/插座、联网窗帘、遥控器、运动传感器、门窗传感器、空气净化器和空气质量传感器。
 {% endnote %}
 
 
@@ -37,5 +37,5 @@ ha_domain: tradfri
 
 ## 已知限制
 
-- TRÅDFRI Shortcut 按钮、遥控器和运动传感器只会向 Home Assistant 发送其电池状态信息，而不发送事件，因此无法用于自动化。如果您想使用这些设备进行自动化，则需要使用 [ZHA](/integrations/zha/)，或如上所述的 [HomeKit 设备](/integrations/homekit_controller)集成。
-- 您在应用中找到的分组不会被导入 Home Assistant，因为已知它们会导致稳定性问题。我们建议您改用原生的[灯分组](/integrations/group#binary-sensor-light-and-switch-groups)。
+- TRÅDFRI Shortcut 按钮、遥控器和运动传感器只会向 Home Assistant 发送其电池状态信息，而不发送事件，因此无法用于自动化。如果您想使用这些设备进行自动化，则需要使用 [ZHA](/home-assistant/integrations/zha/)，或如上所述的 [HomeKit 设备](/home-assistant/integrations/homekit_controller)集成。
+- 您在应用中找到的分组不会被导入 Home Assistant，因为已知它们会导致稳定性问题。我们建议您改用原生的[灯分组](/home-assistant/integrations/group#binary-sensor-light-and-switch-groups)。

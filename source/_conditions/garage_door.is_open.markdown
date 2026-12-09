@@ -57,7 +57,7 @@ behavior:
   default: any
 for:
   description: >
-    车库门必须保持打开状态多长时间后条件才通过。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    车库门必须保持打开状态多长时间后条件才通过。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

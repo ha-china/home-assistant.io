@@ -6,7 +6,7 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 以下是 Home Assistant Core 2025.5 版本中包含的所有更改。
 
 如需更易读的摘要格式，请参阅：
-[本版本的发布说明博客](/blog/2025/05/07/release-20255/)。
+[本版本的发布说明博客](/home-assistant/blog/2025/05/07/release-20255/)。
 
 ## 所有更改
 

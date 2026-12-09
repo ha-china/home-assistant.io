@@ -24,7 +24,7 @@ API Key:
 Sonarr 集成将添加以下传感器：
 
 - **Upcoming（即将播出）**：即将播出的剧集数量。
-- **Commands（命令）**：正在运行的命令数量。（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **Commands（命令）**：正在运行的命令数量。（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
 - **Disk space（磁盘空间）**：可用磁盘空间（以 GB 为单位）。（默认禁用）
 - **Queue（队列）**：下载队列中的剧集数量。（默认禁用）
 - **Shows（剧集）**：Sonarr 中的剧集数量。（默认禁用）

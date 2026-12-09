@@ -52,7 +52,7 @@ value:
 
 ## 良好实践
 
-- 这是一个严格的同一性检查。像 `1`、`"yes"` 或非空列表这样的真值无法通过。如果你想要更宽松的匹配，请使用 [`boolean`](/template-functions/boolean_test/)。
+- 这是一个严格的同一性检查。像 `1`、`"yes"` 或非空列表这样的真值无法通过。如果你想要更宽松的匹配，请使用 [`boolean`](/home-assistant/template-functions/boolean_test/)。
 - 字符串 `"true"` 不是布尔值 `true`。实体状态始终是字符串，因此将状态与此测试进行比较总是返回 `false`。
 
 {% include template_functions/try_it.md %}

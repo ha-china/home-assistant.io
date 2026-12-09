@@ -132,7 +132,7 @@ action: |
 
 {% enddetails %}
 
-更多详情，请参阅 [**Install update**](/actions/update.install/) 动作。
+更多详情，请参阅 [**Install update**](/home-assistant/actions/update.install/) 动作。
 
 ### 外设
 
@@ -147,7 +147,7 @@ SLZB-Ultima 设备支持其他 SLZB 适配器所没有的额外外设，包括 A
 - **Infrared emitter** - 允许其他集成发送红外命令。
 - **Infrared receiver** - 允许其他集成接收红外信号。
 
-更多详情，请参阅[红外集成](/integrations/infrared/)。
+更多详情，请参阅[红外集成](/home-assistant/integrations/infrared/)。
 
 ## 蓝牙远程适配器（代理）
 
@@ -160,7 +160,7 @@ SLZB-Ultima 设备支持其他 SLZB 适配器所没有的额外外设，包括 A
 - 在 Home Assistant 中设置好的 SMLIGHT SLZB 集成。
 - 蓝牙集成。SMLIGHT 集成会将其作为依赖项加载。
 
-您还必须在 SMLIGHT 集成选项中选择一种[扫描模式](/connectivity/bluetooth/#scanning-modes)：
+您还必须在 SMLIGHT 集成选项中选择一种[扫描模式](/home-assistant/connectivity/bluetooth/#scanning-modes)：
 
 1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}。
 2. 在 **SMLIGHT SLZB** 集成卡片上，选择选项（齿轮）图标。
@@ -178,7 +178,7 @@ SLZB-Ultima 设备支持其他 SLZB 适配器所没有的额外外设，包括 A
 SMLIGHT 设备_不_支持代理活动（GATT）连接。
 {% endtip %}
 
-更多详情，请参阅[蓝牙集成](/integrations/bluetooth)中的[远程适配器（蓝牙代理）](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
+更多详情，请参阅[蓝牙集成](/home-assistant/integrations/bluetooth)中的[远程适配器（蓝牙代理）](/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
 
 ## 动作
 

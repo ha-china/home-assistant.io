@@ -101,8 +101,8 @@ trigger: |
 - **高于**（Above）和**低于**（Below）仅在越过的那一刻触发。一旦读数高于阈值，触发器不会再次触发，直到读数回落到阈值以下并再次向上越过。
 - **在范围内**（In range）（`between`）在读数从范围外移动到范围内时触发。**在范围外**（Outside range）（`outside`）在读数从范围内移动并越过任一边界时触发。
 - 室内舒适的湿度范围通常为 40% 到 60%。使用带有这些边界的**在范围外**，在条件偏离舒适区域的瞬间触发。
-- 如果您还想对两次越过之间的较小波动做出反应，请将此触发器与[相对湿度变化](/triggers/humidity.changed/)搭配使用。
-- 在后续条件中将此触发器与[相对湿度](/conditions/humidity.is_value/)搭配使用，以再次确认最终状态。
+- 如果您还想对两次越过之间的较小波动做出反应，请将此触发器与[相对湿度变化](/home-assistant/triggers/humidity.changed/)搭配使用。
+- 在后续条件中将此触发器与[相对湿度](/home-assistant/conditions/humidity.is_value/)搭配使用，以再次确认最终状态。
 
 {% include triggers/try_it.md %}
 

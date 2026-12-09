@@ -16,7 +16,7 @@ related:
 
 ## 蓝图模式
 
-蓝图模式目前根据其所属域（domain）支持三种模式类型：[`automation`](/docs/automation/yaml/)、`script` 和 [`template`](/integrations/template/#using-blueprints)。
+蓝图模式目前根据其所属域（domain）支持三种模式类型：[`automation`](/home-assistant/docs/automation/yaml/)、`script` 和 [`template`](/home-assistant/integrations/template/#using-blueprints)。
 
 蓝图的配置模式由 2 部分组成：
 
@@ -35,7 +35,7 @@ blueprint:
 
 虽然这是一个有效的蓝图，但它并没有什么用处。
 
-第二部分取决于其域，即蓝图的类型。例如，在为自动化创建蓝图时，将适用[自动化](/docs/automation/yaml/)的完整模式。
+第二部分取决于其域，即蓝图的类型。例如，在为自动化创建蓝图时，将适用[自动化](/home-assistant/docs/automation/yaml/)的完整模式。
 
 
 以下是完整的蓝图模式：
@@ -52,7 +52,7 @@ description:
   required: false
 domain:
   description: >
-    使用此蓝图的域。目前仅支持三种类型：[`automation`](/docs/automation/yaml/)、`script` 和 [`template`](/integrations/template/#using-blueprints)。
+    使用此蓝图的域。目前仅支持三种类型：[`automation`](/home-assistant/docs/automation/yaml/)、`script` 和 [`template`](/home-assistant/integrations/template/#using-blueprints)。
   type: string
   required: true
 author:
@@ -81,7 +81,7 @@ input:
 
 蓝图可以接受用户的一个或多个输入，但并不要求必须有输入。
 
-这些输入可以是任何类型（字符串、布尔值、列表、映射）。它们可以有默认值，并提供一个[选择器](/docs/blueprint/selectors/)，以确保在用户界面中显示匹配的输入字段。
+这些输入可以是任何类型（字符串、布尔值、列表、映射）。它们可以有默认值，并提供一个[选择器](/home-assistant/docs/blueprint/selectors/)，以确保在用户界面中显示匹配的输入字段。
 
 蓝图输入具有以下配置：
 
@@ -97,7 +97,7 @@ input:
     required: false
   selector:
     description: >
-      用于此输入的[选择器](/docs/blueprint/selectors/)。选择器定义了该输入在前端 UI 中的显示方式。
+      用于此输入的[选择器](/home-assistant/docs/blueprint/selectors/)。选择器定义了该输入在前端 UI 中的显示方式。
     type: selector
     required: false
   default:
@@ -130,7 +130,7 @@ blueprint:
 
 在上面的示例中，`my_input` 是该输入的标识符。可以通过使用 `!input my_input` 自定义标签来引用它。
 
-在此示例中，未提供[`选择器`](/docs/blueprint/selectors/)。在用户界面中，将向用户显示一个文本输入字段。用户需要自行判断该输入什么。带有[选择器](/docs/blueprint/selectors/)的蓝图更易于使用。
+在此示例中，未提供[`选择器`](/home-assistant/docs/blueprint/selectors/)。在用户界面中，将向用户显示一个文本输入字段。用户需要自行判断该输入什么。带有[选择器](/home-assistant/docs/blueprint/selectors/)的蓝图更易于使用。
 
 蓝图可以拥有任意数量的输入。
 
@@ -141,7 +141,7 @@ blueprint:
 分区与输入的区别在于该分区内存在一个额外的 `input` 键。
 
 {% caution %}
-输入分区是 2024.6.0 版本中的新功能。如果使用输入分区，请将蓝图的 `min_version` 设置为至少此版本。否则，蓝图在较旧版本上会产生错误。更多详情请参见[此部分](/docs/blueprint/schema/#min_version)。
+输入分区是 2024.6.0 版本中的新功能。如果使用输入分区，请将蓝图的 `min_version` 设置为至少此版本。否则，蓝图在较旧版本上会产生错误。更多详情请参见[此部分](/home-assistant/docs/blueprint/schema/#min_version)。
 {% endcaution %}
 
 输入分区的完整配置如下：
@@ -259,7 +259,7 @@ value:
 ### 模板中的蓝图输入
 
 输入可以作为自定义 YAML 标签使用，但不能作为模板变量使用。
-要在模板中使用蓝图输入，首先需要将其暴露为[脚本级变量](/integrations/script/#variables)，或通过[**定义变量**](/building-blocks/variables/)构建模块。
+要在模板中使用蓝图输入，首先需要将其暴露为[脚本级变量](/home-assistant/integrations/script/#variables)，或通过[**定义变量**](/home-assistant/building-blocks/variables/)构建模块。
 
 ```yaml
 variables:

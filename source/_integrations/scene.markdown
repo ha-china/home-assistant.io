@@ -11,22 +11,22 @@ related:
 
 每个场景都是一个{% term entity %}，例如 `scene.movie_night`。您可以从仪表盘、自动化或脚本中激活它，也可以在它被激活时启动一个自动化。
 
-要创建场景，请使用[场景编辑器](/docs/scene/#creating-a-scene-in-the-scene-editor)。要了解场景是什么以及何时使用它们，请参阅[场景](/docs/scene/)。
+要创建场景，请使用[场景编辑器](/home-assistant/docs/scene/#creating-a-scene-in-the-scene-editor)。要了解场景是什么以及何时使用它们，请参阅[场景](/home-assistant/docs/scene/)。
 
 {% my scenes badge %}
 
 ## 来自其他集成的场景
 
-一些集成，例如 [Philips Hue](/integrations/hue/)、[MQTT](/integrations/mqtt/) 和 [KNX](/integrations/knx/)，提供它们自己的场景。这些场景也是场景实体，您可以用相同的方式激活它们。当您激活其中一个时，Home Assistant 会通知该集成去激活它，由该集成或设备决定发生什么变化。这就是为什么您无法在场景编辑器中更改这些场景。您需要在集成管理其场景的地方管理它们。例如，您在 Hue 应用中创建 [Hue 场景](/integrations/hue/#scenes)，在 KNX 面板或 YAML 中创建 [KNX 场景](/integrations/knx/#scene)，在 YAML 中或通过 MQTT 发现创建 [MQTT 场景](/integrations/scene.mqtt/)。
+一些集成，例如 [Philips Hue](/home-assistant/integrations/hue/)、[MQTT](/home-assistant/integrations/mqtt/) 和 [KNX](/home-assistant/integrations/knx/)，提供它们自己的场景。这些场景也是场景实体，您可以用相同的方式激活它们。当您激活其中一个时，Home Assistant 会通知该集成去激活它，由该集成或设备决定发生什么变化。这就是为什么您无法在场景编辑器中更改这些场景。您需要在集成管理其场景的地方管理它们。例如，您在 Hue 应用中创建 [Hue 场景](/home-assistant/integrations/hue/#scenes)，在 KNX 面板或 YAML 中创建 [KNX 场景](/home-assistant/integrations/knx/#scene)，在 YAML 中或通过 MQTT 发现创建 [MQTT 场景](/home-assistant/integrations/scene.mqtt/)。
 
 ## 场景的状态
 
-场景没有开或关的状态。激活场景会设置其实体的状态，但之后没有东西可以关闭。要回到之前的状态，请激活另一个场景，或者先用[**创建场景**](/actions/scene.create/)保存当前状态。
+场景没有开或关的状态。激活场景会设置其实体的状态，但之后没有东西可以关闭。要回到之前的状态，请激活另一个场景，或者先用[**创建场景**](/home-assistant/actions/scene.create/)保存当前状态。
 
 场景实体的状态是场景上次被激活的日期和时间。Home Assistant 会在重启后保留它。
 
 <p class='img'>
-<img src='/images/integrations/scene/state_scene.png' alt='Screenshot showing the state of a scene entity in the States tab of Tools.' />
+<img src='/home-assistant/images/integrations/scene/state_scene.png' alt='Screenshot showing the state of a scene entity in the States tab of Tools.' />
 截图显示在 {% my tools_states title="**Settings** > **Tools** > **States**" %} 中场景实体的状态
 </p>
 
@@ -142,7 +142,7 @@ entities:
 在 YAML 中更改场景后，您无需重启 Home Assistant 即可应用更改：
 
 - 前往 {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %}，在 **YAML configuration reloading** 下选择 **Scenes**。
-- 在自动化或脚本中，使用[**重新加载场景**](/actions/scene.reload/)动作。
+- 在自动化或脚本中，使用[**重新加载场景**](/home-assistant/actions/scene.reload/)动作。
 
 重新加载还会删除您通过**创建场景**动作创建的场景。
 

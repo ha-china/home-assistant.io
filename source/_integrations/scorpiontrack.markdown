@@ -11,7 +11,7 @@ ha_domain: scorpiontrack
 您可以使用此集成来：
 
 - 在地图上查找车辆最后报告的位置，并查看 **Last reported**（最后报告）传感器以了解该位置的时效性。
-- 在[地理区域自动化](/docs/automation/trigger/#zone-trigger)中使用车辆跟踪器，在车辆到达或离开某个位置时发送通知。
+- 在[地理区域自动化](/home-assistant/docs/automation/trigger/#zone-trigger)中使用车辆跟踪器，在车辆到达或离开某个位置时发送通知。
 - 使用下面的示例，在车辆点火开启时在 Home Assistant 中接收通知。
 
 ## 前提条件
@@ -60,7 +60,7 @@ Home Assistant 会在保存之前检查链接，并重新加载现有的集成�
 - 一个 **Speed**（速度）传感器实体，显示通过共享报告的最新车辆速度。
 - 一个 **Last reported**（最后报告）诊断传感器实体，显示车辆最后一次通过共享报告其位置的时间。
 - 一个 **Ignition**（点火）二进制传感器实体，显示通过共享报告的最新点火状态。
-- 一个 **Heading**（航向）传感器实体，以度为单位显示最新共享位置的方位角。它[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- 一个 **Heading**（航向）传感器实体，以度为单位显示最新共享位置的方位角。它[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 跟踪器名称在可用时使用车辆注册号，否则回退使用 ScorpionTrack 共享中的车辆名称。
 
@@ -72,9 +72,9 @@ Home Assistant 会在保存之前检查链接，并重新加载现有的集成�
 
 ### 自动化：点火开启时通知
 
-当您车辆的 **Ignition**（点火）传感器从 **Off**（关闭）变为 **On**（开启）时，此自动化会在 Home Assistant 中创建一个[持久通知](/integrations/persistent_notification/)。
+当您车辆的 **Ignition**（点火）传感器从 **Off**（关闭）变为 **On**（开启）时，此自动化会在 Home Assistant 中创建一个[持久通知](/home-assistant/integrations/persistent_notification/)。
 
-在[自动化编辑器](/docs/automation/editor/)中，使用以下设置：
+在[自动化编辑器](/home-assistant/docs/automation/editor/)中，使用以下设置：
 
 - **Trigger**（触发器）：状态改变
   - **Entity**（实体）：您车辆的 **Ignition** 传感器
@@ -129,7 +129,7 @@ automation: |
 
 ### 下载诊断信息
 
-如果您要报告问题，可以从 ScorpionTrack 集成中[下载诊断信息](/integrations/diagnostics/)。下载使用最近缓存的数据，不会再次向 ScorpionTrack 发起请求。共享令牌、名称、注册号、地址和坐标都会被脱敏处理。请在分享文件之前先查看它。
+如果您要报告问题，可以从 ScorpionTrack 集成中[下载诊断信息](/home-assistant/integrations/diagnostics/)。下载使用最近缓存的数据，不会再次向 ScorpionTrack 发起请求。共享令牌、名称、注册号、地址和坐标都会被脱敏处理。请在分享文件之前先查看它。
 
 ## 移除车辆
 

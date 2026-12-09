@@ -16,7 +16,7 @@ related_functions:
 
 `odd` 测试用于检查一个整数是否为奇数（不能被 2 整除）。对于奇数它返回 `true`，对于偶数返回 `false`。
 
-与 [`even`](/template-functions/even/) 类似，此测试常用于循环中，以应用交替的样式或逻辑。它也可以与 [`select`](/template-functions/select/) 和 [`reject`](/template-functions/reject/) 一起使用，根据是否为奇数来筛选数字列表。
+与 [`even`](/home-assistant/template-functions/even/) 类似，此测试常用于循环中，以应用交替的样式或逻辑。它也可以与 [`select`](/home-assistant/template-functions/select/) 和 [`reject`](/home-assistant/template-functions/reject/) 一起使用，根据是否为奇数来筛选数字列表。
 
 {% include template_functions/usage.md %}
 
@@ -74,7 +74,7 @@ output: |
 
 ### 从列表中筛选奇数
 
-使用 [`select`](/template-functions/select/) 从一个范围中仅提取奇数。
+使用 [`select`](/home-assistant/template-functions/select/) 从一个范围中仅提取奇数。
 
 {% example %}
 template: '{{ range(1, 11) | select("odd") | list }}'

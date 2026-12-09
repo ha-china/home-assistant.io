@@ -60,7 +60,7 @@ value_template:
   required: true
   type: template
 for:
-  description: 模板必须保持为 true 多长时间后触发器才响应。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。你也可以使用一个模板，Home Assistant 会在 `value_template` 变为 true 时渲染它。有关所有可接受格式和模板的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 模板必须保持为 true 多长时间后触发器才响应。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。你也可以使用一个模板，Home Assistant 会在 `value_template` 变为 true 时渲染它。有关所有可接受格式和模板的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map, template]
   default: "00:00:00"
@@ -81,11 +81,11 @@ trigger: |
 - 触发器仅在模板从 false 变为 true 时响应。如果 Home Assistant 设置触发器时模板已经为 true，则触发器只有在模板先变为 false 之后才会响应。
 - 以下结果被视为 true：`true`、不为 `0` 的数字，以及字符串 `yes`、`on` 和 `enable`。任何其他结果都被视为 false。
 - 当模板中的某个实体发生变化时，Home Assistant 会重新渲染该模板。你也可以检查某个属性，例如使用 `{{ is_state_attr('climate.living_room', 'preset_mode', 'away') }}`。
-- 使用当前时间的模板，例如使用了 `now()`、`utcnow()`、`today_at`、`relative_time`、`time_since` 或 `time_until` 的模板，会在每分钟开始时重新渲染。详情请参阅[获取当前时间](/docs/templating/dates-and-times/#getting-the-current-time)。不包含实体且未使用上述任何内容的模板只会在 Home Assistant 设置触发器时渲染一次。
+- 使用当前时间的模板，例如使用了 `now()`、`utcnow()`、`today_at`、`relative_time`、`time_since` 或 `time_until` 的模板，会在每分钟开始时重新渲染。详情请参阅[获取当前时间](/home-assistant/docs/templating/dates-and-times/#getting-the-current-time)。不包含实体且未使用上述任何内容的模板只会在 Home Assistant 设置触发器时渲染一次。
 - 如果你使用了**至少持续**（`for`），模板必须在整段时间内保持为 true。如果时间未到模板就变为 false，触发器不会响应。请使用渲染为 `true` 或 `false` 的模板：如果结果在保持为 true 期间发生变化，例如从 `5` 变为 `6`，计时器会停止，触发器只有在模板先变为 false 之后才会响应。
-- 如果你使用了**至少持续**（`for`），当 Home Assistant 重启或自动化重新加载时，计时器会重置。如果这对你的自动化造成问题，你可以让自动化改为设置一个[日期和时间辅助元素](/integrations/input_datetime/)，然后在[时间触发器](/triggers/time/)中使用该辅助元素。
+- 如果你使用了**至少持续**（`for`），当 Home Assistant 重启或自动化重新加载时，计时器会重置。如果这对你的自动化造成问题，你可以让自动化改为设置一个[日期和时间辅助元素](/home-assistant/integrations/input_datetime/)，然后在[时间触发器](/home-assistant/triggers/time/)中使用该辅助元素。
 - 如果模板无法渲染，例如由于模板中存在错误，触发器不会响应，并且 Home Assistant 会记录一条警告。
-- 有关此触发器传递给你的条件和动作的数据，例如 `trigger.entity_id`，请参阅[模板触发器](/docs/automation/trigger-data/#template-triggers)。
+- 有关此触发器传递给你的条件和动作的数据，例如 `trigger.entity_id`，请参阅[模板触发器](/home-assistant/docs/automation/trigger-data/#template-triggers)。
 
 {% include triggers/try_it.md %}
 

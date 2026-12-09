@@ -14,9 +14,9 @@ related_functions:
   - default
 ---
 
-`undefined` 测试用于检查某个变量是否未在当前模板上下文中定义。如果该变量不存在，则返回 `true`；如果已被赋值，则返回 `false`。它是 [`defined`](/template-functions/defined/) 的反义测试。
+`undefined` 测试用于检查某个变量是否未在当前模板上下文中定义。如果该变量不存在，则返回 `true`；如果已被赋值，则返回 `false`。它是 [`defined`](/home-assistant/template-functions/defined/) 的反义测试。
 
-当你想显式检测缺失的变量并处理缺失的情况时，这非常有用。例如，当某个特定变量未被提供时，你可能希望设置一个默认值，或者跳过模板中的某一部分。虽然 [`default`](/template-functions/default/) 在处理回退值时通常更简洁，但 `undefined` 让你可以通过 {% jinja %}{% if %}{% endjinja %} 块获得完全的控制。
+当你想显式检测缺失的变量并处理缺失的情况时，这非常有用。例如，当某个特定变量未被提供时，你可能希望设置一个默认值，或者跳过模板中的某一部分。虽然 [`default`](/home-assistant/template-functions/default/) 在处理回退值时通常更简洁，但 `undefined` 让你可以通过 {% jinja %}{% if %}{% endjinja %} 块获得完全的控制。
 
 {% include template_functions/usage.md %}
 

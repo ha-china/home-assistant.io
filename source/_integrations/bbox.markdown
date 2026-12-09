@@ -49,7 +49,7 @@ host:
 目前由于第三方限制，Bbox 必须与 Home Assistant 安装位于同一本地网络。
 {% endimportant %}
 
-请参阅[设备跟踪器集成页面](/integrations/device_tracker/)，了解如何配置要跟踪的人员。
+请参阅[设备跟踪器集成页面](/home-assistant/integrations/device_tracker/)，了解如何配置要跟踪的人员。
 
 ## 传感器
 

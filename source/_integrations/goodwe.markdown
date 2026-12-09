@@ -24,7 +24,7 @@ related:
 该插件提供了多个适用于能源仪表盘的数值。
 支持最好的是 ET/EH 系列的逆变器，其中传感器 `Meter Total Energy (export)`、`Meter Total Energy (import)`、`Total PV Generation`、`Total Battery Charge` 和 `Total Battery Discharge` 最适合用于仪表盘的测量和统计。
 
-对于其他逆变器系列，如果逆变器无法直接提供此类传感器，则可以通过现有传感器进行计算。可以使用 [Template Sensor](/integrations/template/) 来分离购电和售电功率值，并使用 [Riemann Sum](/integrations/integration/) 将这些瞬时功率（W）值转换为累计能量值（Wh），然后即可在能源仪表盘中使用。
+对于其他逆变器系列，如果逆变器无法直接提供此类传感器，则可以通过现有传感器进行计算。可以使用 [Template Sensor](/home-assistant/integrations/template/) 来分离购电和售电功率值，并使用 [Riemann Sum](/home-assistant/integrations/integration/) 将这些瞬时功率（W）值转换为累计能量值（Wh），然后即可在能源仪表盘中使用。
 
 ## 逆变器轮询间隔
 

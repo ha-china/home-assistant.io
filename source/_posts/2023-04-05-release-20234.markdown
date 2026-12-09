@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2023-04/social.png
 ---
-<a href='/integrations/#version/2023.4'><img src='/images/blog/2023-04/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.4'><img src='/home-assistant/images/blog/2023-04/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2023.4！🎉
 
@@ -56,7 +56,7 @@ Home Assistant Core 2023.4！🎉
 
 ## 报警、窗帘和风扇实体的新对话框
 
-[上一个版本](/blog/2023/03/01/release-20233/#new-dialogs-for-lights-switches-and-siren-entities)
+[上一个版本](/home-assistant/blog/2023/03/01/release-20233/#new-dialogs-for-lights-switches-and-siren-entities)
 为灯、开关和警报器带来了新的实体对话框；看来你们中的很多人都非常喜欢！
 
 因此，本版本中 [@piitaya] 继续努力，实现了 [@matthiasdebaat] 的设计，为报警控制面板、窗帘和风扇的实体对话框带来了同样简洁清爽的新 UI！
@@ -67,7 +67,7 @@ Home Assistant Core 2023.4！🎉
 
 这对新对话框来说不成问题。它们会根据您的窗帘所具备的功能进行调整：
 
-<img class="no-shadow" src='/images/blog/2023-04/entity-dialog-covers.png' alt='Screenshots showing the new cover entity information dialogs.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-04/entity-dialog-covers.png' alt='Screenshots showing the new cover entity information dialogs.'>
 
 左边的那个很有意思，因为第一个滑块控制的是百叶窗下降的程度。注意它是从顶部滑入的！紧挨着它的滑块控制的是叶片角度。很棒！
 
@@ -75,7 +75,7 @@ Home Assistant Core 2023.4！🎉
 
 接下来是风扇实体。对话框中展示的 UI 体验会根据您所控制的风扇的功能自动调整，就像窗帘一样。
 
-<img class="no-shadow" src='/images/blog/2023-04/entity-dialog-fans.png' alt='Screenshots showing the new fan entity information dialogs.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-04/entity-dialog-fans.png' alt='Screenshots showing the new fan entity information dialogs.'>
 
 根据您的风扇具有的档位数量，对话框会自动调整 UI。如果风扇有四个或更少的档位，它会像左侧截图那样显示档位按钮。否则，它会使用最右侧截图中显示的滑块。
 
@@ -84,7 +84,7 @@ Home Assistant Core 2023.4！🎉
 最后是报警控制面板实体。它们与其他实体有些不同，因为通常需要输入密码才能布防或撤防报警系统。
 
 <p class='img'>
-<img src='/images/blog/2023-04/entity-dialog-alarms.gif' alt='Screenrecording showing the new alarm control panel entity information dialogs work with the pin-input.'></a>
+<img src='/home-assistant/images/blog/2023-04/entity-dialog-alarms.gif' alt='Screenrecording showing the new alarm control panel entity information dialogs work with the pin-input.'></a>
 这就是现在布防和撤防报警系统的样子。
 </p><br />
 
@@ -99,13 +99,13 @@ Home Assistant Core 2023.4！🎉
 
 两者在外观和体验上都与上面新的实体对话框相似，使整体外观和体验保持美观和一致。来看看吧；它们是不是很漂亮？
 
-<img class="no-shadow" src='/images/blog/2023-04/tile-fans.png' alt='Screenshots the new fan speed feature for tile cards.' >
+<img class="no-shadow" src='/home-assistant/images/blog/2023-04/tile-fans.png' alt='Screenshots the new fan speed feature for tile cards.' >
 
 与新的风扇实体对话框一样，如果风扇有 4 个或更少的档位，风扇速度功能会显示按钮；在其他所有情况下，它会使用滑块。如果风扇只能开/关，比如上面截图中间的风扇，则可以使用常规的 tile。
 
 报警模式功能允许快速将您的报警系统设置为不同的状态。该功能提供了选择哪些模式以按钮形式显示在卡片中的选项。
 
-<img class="no-shadow" src='/images/blog/2023-04/tile-alarms.png' alt='Screenshots the new alarm mode feature for tile cards.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-04/tile-alarms.png' alt='Screenshots the new alarm mode feature for tile cards.'>
 
 与新的实体对话框一样，一旦需要输入密码，数字键盘就会弹出，甚至还有那个漂亮的小动画。🤩
 
@@ -152,7 +152,7 @@ Yes!
 
 一个了不起的贡献！谢谢你，[@depoll]！
 
-[模板复用文档](/docs/configuration/templating/#reusing-templates)
+[模板复用文档](/home-assistant/docs/configuration/templating/#reusing-templates)
 
 [@depoll]: https://github.com/depoll
 
@@ -258,13 +258,13 @@ Yes!
 - 降低整个系统的延迟，这意味着从您按下按钮到动作完成之间的等待时间更短 🚀
 - Home Assistant 现在在重命名实体时会保留历史记录 🤘
 
-如果您直接访问数据库，请查看[数据科学门户](https://data.home-assistant.io/)和 [SQL 集成](/integrations/sql/)以获取更新后的示例查询。
+如果您直接访问数据库，请查看[数据科学门户](https://data.home-assistant.io/)和 [SQL 集成](/home-assistant/integrations/sql/)以获取更新后的示例查询。
 
 后台数据迁移可能需要一段时间才能完成，具体取决于您存储数据的大小。为确保 Home Assistant 在重命名实体时保留历史记录，请在升级后等待 24 小时再进行重命名。
 
 ## 新的选择器功能
 
-[选择器](/docs/blueprint/selectors)是用户界面的用户输入，用于驱动诸如[蓝图](/get-blueprints)之类的功能。[@emontnemery] 和 [@piitaya] 为蓝图添加了一个新的选择器：常量选择器。
+[选择器](/home-assistant/docs/blueprint/selectors)是用户界面的用户输入，用于驱动诸如[蓝图](/home-assistant/get-blueprints)之类的功能。[@emontnemery] 和 [@piitaya] 为蓝图添加了一个新的选择器：常量选择器。
 
 常量选择器提供一个可选的输入，启用时返回一个固定值（常量），否则不提供任何值。
 
@@ -282,7 +282,7 @@ example:
 结果如下：
 
 <p class='img'>
-<img src='/images/blueprints/selector-constant.png' alt='A screenshot showing the new constant selector.'></a>
+<img src='/home-assistant/images/blueprints/selector-constant.png' alt='A screenshot showing the new constant selector.'></a>
 勾选后，选择器会返回设定的值。
 </p>
 
@@ -854,11 +854,11 @@ device:
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能资讯、社区动态以及构建开放家庭的其他新闻直接送达你的收件箱。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将最新功能资讯、社区动态以及构建开放家庭的其他新闻直接送达你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -868,7 +868,7 @@ Aladdin Connect 集成先前已弃用的 YAML 配置已被移除。
 
 Aladdin Connect 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@epenet] - [#88694]）（[文档](/integrations/aladdin_connect)）
+（[@epenet] - [#88694]）（[文档](/home-assistant/integrations/aladdin_connect)）
 
 [@epenet]: https://github.com/epenet
 [#88694]: https://github.com/home-assistant/core/pull/88694
@@ -879,7 +879,7 @@ Aladdin Connect 现在通过 UI 进行配置，任何现有的 YAML 配置已在
 
 提供可用固件更新的二进制传感器自 2022.5 起已被弃用，现已被移除。请改用新的 `update` 实体。
 
-（[@mib1185] - [#89940]）（[文档](/integrations/fritz)）
+（[@mib1185] - [#89940]）（[文档](/home-assistant/integrations/fritz)）
 
 [@mib1185]: https://github.com/mib1185
 [#89940]: https://github.com/home-assistant/core/pull/89940
@@ -892,7 +892,7 @@ Aladdin Connect 现在通过 UI 进行配置，任何现有的 YAML 配置已在
 
 任何先前使用 UUID 蓝牙地址设置的集成或设备都需要删除并重新创建。
 
-（[@bdraco] - [#89926]）（[文档](/integrations/bluetooth)）
+（[@bdraco] - [#89926]）（[文档](/home-assistant/integrations/bluetooth)）
 
 [@bdraco]: https://github.com/bdraco
 [#89926]: https://github.com/home-assistant/core/pull/89926
@@ -903,7 +903,7 @@ Aladdin Connect 现在通过 UI 进行配置，任何现有的 YAML 配置已在
 
 `calendar.create_event` 服务现在强制要求开始和结束日期互斥。这一直是规范的一部分，但此前未明确记录和强制执行。
 
-（[@allenporter] - [#89533]）（[文档](/integrations/calendar)）
+（[@allenporter] - [#89533]）（[文档](/home-assistant/integrations/calendar)）
 
 [@allenporter]: https://github.com/allenporter
 [#89533]: https://github.com/home-assistant/core/pull/89533
@@ -916,7 +916,7 @@ DSMR Reader 集成先前已弃用的 YAML 配置已被移除。
 
 DSMR Reader 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@frenck] - [#89239]）（[文档](/integrations/dsmr_reader)）
+（[@frenck] - [#89239]）（[文档](/home-assistant/integrations/dsmr_reader)）
 
 [@frenck]: https://github.com/frenck
 [#89239]: https://github.com/home-assistant/core/pull/89239
@@ -927,7 +927,7 @@ DSMR Reader 现在通过 UI 进行配置，任何现有的 YAML 配置已在之�
 
 AQI 传感器的状态值现在为英文，用户界面将根据所选语言显示其翻译。如果你在自动化和脚本中使用了此传感器，则需要针对此变更进行调整。
 
-（[@bieniu] - [#89044]）（[文档](/integrations/gios)）
+（[@bieniu] - [#89044]）（[文档](/home-assistant/integrations/gios)）
 
 [@bieniu]: https://github.com/bieniu
 [#89044]: https://github.com/home-assistant/core/pull/89044
@@ -938,7 +938,7 @@ AQI 传感器的状态值现在为英文，用户界面将根据所选语言显�
 
 `index` 传感器状态属性已迁移为单独的实体，例如 `sensor.home_no2_index`。
 
-（[@bieniu] - [#89389]）（[文档](/integrations/gios)）
+（[@bieniu] - [#89389]）（[文档](/home-assistant/integrations/gios)）
 
 [@bieniu]: https://github.com/bieniu
 [#89389]: https://github.com/home-assistant/core/pull/89389
@@ -953,7 +953,7 @@ AQI 传感器的状态值现在为英文，用户界面将根据所选语言显�
 
 **新行为**：在**动作**中配置的 `data` 映射会覆盖在**服务**中配置的映射。
 
-（[@arychj] - [#90253]）（[文档](/integrations/group)）
+（[@arychj] - [#90253]）（[文档](/home-assistant/integrations/group)）
 
 [@arychj]: https://github.com/arychj
 [#90253]: https://github.com/home-assistant/core/pull/90253
@@ -968,7 +968,7 @@ AQI 传感器的状态值现在为英文，用户界面将根据所选语言显�
 
 此操作只需执行一次。
 
-（[@stickpin] - [#88801]）（[文档](/integrations/home_connect)）
+（[@stickpin] - [#88801]）（[文档](/home-assistant/integrations/home_connect)）
 
 [@stickpin]: https://github.com/stickpin
 [#88801]: https://github.com/home-assistant/core/pull/88801
@@ -981,7 +981,7 @@ IMAP 集成先前已弃用的 YAML 配置已被移除。
 
 IMAP 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@jbouwh] - [#89981]）（[文档](/integrations/imap)）
+（[@jbouwh] - [#89981]）（[文档](/home-assistant/integrations/imap)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#89981]: https://github.com/home-assistant/core/pull/89981
@@ -1002,7 +1002,7 @@ IMAP 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的�
   替换为 `sensor.heat_meter_heat_usage_gj`。请注意，能源仪表盘
   仍会转换为 MWh 或 kWh，因此结果值与之前相同。
 
-（[@vpathuis] - [#89522]）（[文档](/integrations/landisgyr_heat_meter)）
+（[@vpathuis] - [#89522]）（[文档](/home-assistant/integrations/landisgyr_heat_meter)）
 
 [@vpathuis]: https://github.com/vpathuis
 [#89522]: https://github.com/home-assistant/core/pull/89522
@@ -1013,7 +1013,7 @@ IMAP 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的�
 
 在数据库模式迁移完成之前，日志簿将不可用。在模式迁移完成后的后台数据迁移完成之前，之前运行 Home Assistant 时的日志簿脚本和自动化追踪也将不可用。
 
-（[@bdraco] - [#88942] [#89465]）（[文档](/integrations/logbook)）
+（[@bdraco] - [#88942] [#89465]）（[文档](/home-assistant/integrations/logbook)）
 
 [@bdraco]: https://github.com/bdraco
 [#88942]: https://github.com/home-assistant/core/pull/88942
@@ -1023,7 +1023,7 @@ IMAP 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的�
 
 包含使用 Home Assistant 2022.5.x 或更早版本记录的状态变更事件的自动化和脚本追踪，将不再在日志簿选项卡中显示这些事件的上下文信息。
 
-（[@bdraco] - [#89945]）（[文档](/integrations/logbook)）
+（[@bdraco] - [#89945]）（[文档](/home-assistant/integrations/logbook)）
 
 [@bdraco]: https://github.com/bdraco
 [#89945]: https://github.com/home-assistant/core/pull/89945
@@ -1037,7 +1037,7 @@ IMAP 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的�
 - MySensors IR `switch` 实体（对应于 `V_SEND` 值的 `S_IR` 子设备）已被移除。该实体自 2023.2.0 起已被弃用，现已被 `remote` 实体取代。
 - 你应更新所有使用 `mysensors.send_ir_code` 服务的自动化或脚本，改为使用 `remote.send_command` 服务，并将相应的 `remote` 实体作为目标。对于使用 `switch.turn_on` 和 `switch_turn_off` 服务、以被移除的 IR `switch` 实体为目标的动作，也应进行类似更改。请将其替换为 `remote.turn_on` 和 `remote.turn_off` 服务以及 `remote` 实体目标。
 
-（[@MartinHjelmare] - [#90402] [#90403]）（[文档](/integrations/mysensors)）
+（[@MartinHjelmare] - [#90402] [#90403]）（[文档](/home-assistant/integrations/mysensors)）
 
 [@martinhjelmare]: https://github.com/MartinHjelmare
 [#90402]: https://github.com/home-assistant/core/pull/90402
@@ -1051,7 +1051,7 @@ Moon 集成先前已弃用的 YAML 配置已被移除。
 
 Moon 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@frenck] - [#89161]）（[文档](/integrations/moon)）
+（[@frenck] - [#89161]）（[文档](/home-assistant/integrations/moon)）
 
 [@frenck]: https://github.com/frenck
 [#89161]: https://github.com/home-assistant/core/pull/89161
@@ -1073,7 +1073,7 @@ Moon 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的�
 
 MQTT 代理现在通过 UI 进行配置，任何现有的 MQTT 代理 YAML 配置已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@jbouwh] - [#87987]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#87987]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#87987]: https://github.com/home-assistant/core/pull/87987
@@ -1083,7 +1083,7 @@ MQTT 代理现在通过 UI 进行配置，任何现有的 MQTT 代理 YAML 配�
 {% details "Nextcloud" %}
 
 自定义扫描间隔的选项已被移除，数据现在每 60 秒更新一次。
-([@mib1185] - [#89396]) ([documentation](/integrations/nextcloud))
+([@mib1185] - [#89396]) ([documentation](/home-assistant/integrations/nextcloud))
 
 [@mib1185]: https://github.com/mib1185
 [#89396]: https://github.com/home-assistant/core/pull/89396
@@ -1094,7 +1094,7 @@ MQTT 代理现在通过 UI 进行配置，任何现有的 MQTT 代理 YAML 配�
 
 您之前选择的模型已被重置为新的、更便宜的 GPT 3.5 模型。
 
-([@balloob] - [#90423]) ([documentation](/integrations/openai_conversation))
+([@balloob] - [#90423]) ([documentation](/home-assistant/integrations/openai_conversation))
 
 [@balloob]: https://github.com/balloob
 [#90423]: https://github.com/home-assistant/core/pull/90423
@@ -1130,7 +1130,7 @@ If the user wants to control a device, reject the request and suggest using the 
 
 {% endraw %}
 
-([@balloob] - [#90481]) ([documentation](/integrations/openai_conversation))
+([@balloob] - [#90481]) ([documentation](/home-assistant/integrations/openai_conversation))
 
 [@balloob]: https://github.com/balloob
 [#90481]: https://github.com/home-assistant/core/pull/90481
@@ -1145,7 +1145,7 @@ If the user wants to control a device, reject the request and suggest using the 
 
 只有一个命令可用：`cycle`。`button` 非常适合这个用例，可以消除所有混淆；这个按钮实体已在本版本中添加。
 
-([@tetienne] - [#89043]) ([documentation](/integrations/overkiz))
+([@tetienne] - [#89043]) ([documentation](/home-assistant/integrations/overkiz))
 
 [@tetienne]: https://github.com/tetienne
 [#89043]: https://github.com/home-assistant/core/pull/89043
@@ -1158,7 +1158,7 @@ Pushbullet 集成先前已弃用的 YAML 配置已被移除。
 
 Pushbullet 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@gjohansson-ST] - [#90285]) ([documentation](/integrations/pushbullet))
+([@gjohansson-ST] - [#90285]) ([documentation](/home-assistant/integrations/pushbullet))
 
 [@gjohansson-st]: https://github.com/gjohansson-ST
 [#90285]: https://github.com/home-assistant/core/pull/90285
@@ -1171,7 +1171,7 @@ Radio Thermostat 集成先前已弃用的 YAML 配置已被移除。
 
 Radio Thermostat 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@gjohansson-ST] - [#90284]) ([documentation](/integrations/radiotherm))
+([@gjohansson-ST] - [#90284]) ([documentation](/home-assistant/integrations/radiotherm))
 
 [@gjohansson-st]: https://github.com/gjohansson-ST
 [#90284]: https://github.com/home-assistant/core/pull/90284
@@ -1182,7 +1182,7 @@ Radio Thermostat 现在通过 UI 进行配置，任何现有的 YAML 配置已�
 
 数据超过 32KiB 的超大事件不再被记录，以避免数据库过载和污染内存缓存。
 
-([@bdraco] - [#90747]) ([documentation](/integrations/recorder))
+([@bdraco] - [#90747]) ([documentation](/home-assistant/integrations/recorder))
 
 [@bdraco]: https://github.com/bdraco
 [#90747]: https://github.com/home-assistant/core/pull/90747
@@ -1195,7 +1195,7 @@ Scrape 集成先前已弃用的 YAML 配置已被移除。
 
 Scrape 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@gjohansson-ST] - [#90272]) ([documentation](/integrations/scrape))
+([@gjohansson-ST] - [#90272]) ([documentation](/home-assistant/integrations/scrape))
 
 [@gjohansson-st]: https://github.com/gjohansson-ST
 [#90272]: https://github.com/home-assistant/core/pull/90272
@@ -1208,7 +1208,7 @@ Season 集成先前已弃用的 YAML 配置已被移除。
 
 Season 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@frenck] - [#89166]) ([documentation](/integrations/season))
+([@frenck] - [#89166]) ([documentation](/home-assistant/integrations/season))
 
 [@frenck]: https://github.com/frenck
 [#89166]: https://github.com/home-assistant/core/pull/89166
@@ -1221,7 +1221,7 @@ Tasmota `sensor` 不再将 `force_update` 标志设置为 True。
 
 Tasmota `binary_sensor` 不再将 `force_update` 标志设置为 True，但映射到 switchmode 设置为 13 或 14 的 Tasmota 开关的 `binary_sensor` 除外。
 
-([@DerEnderKeks] - [#85943]) ([documentation](/integrations/tasmota))
+([@DerEnderKeks] - [#85943]) ([documentation](/home-assistant/integrations/tasmota))
 
 [@derenderkeks]: https://github.com/DerEnderKeks
 [#85943]: https://github.com/home-assistant/core/pull/85943
@@ -1266,7 +1266,7 @@ Tasmota `binary_sensor` 不再将 `force_update` 标志设置为 True，但映�
   - 仅设置上限阈值的阈值传感器将初始化为状态 `off`，其 `position` 属性设置为 `below`。
   - 同时设置上限和下限阈值的阈值传感器将初始化为状态 `on`，其 `position` 属性设置为 `in_range`。
 
-([@emontnemery] - [#88978]) ([documentation](/integrations/threshold))
+([@emontnemery] - [#88978]) ([documentation](/home-assistant/integrations/threshold))
 
 [@emontnemery]: https://github.com/emontnemery
 [#88978]: https://github.com/home-assistant/core/pull/88978
@@ -1277,7 +1277,7 @@ Tasmota `binary_sensor` 不再将 `force_update` 标志设置为 True，但映�
 
 日历实体上垃圾回收事件的结束日期现在将比开始日期晚一天。这是因为在日历中，结束日期是不包含在内的。
 
-([@bobvandevijver] - [#89028]) ([documentation](/integrations/twentemilieu))
+([@bobvandevijver] - [#89028]) ([documentation](/home-assistant/integrations/twentemilieu))
 
 [@bobvandevijver]: https://github.com/bobvandevijver
 [#89028]: https://github.com/home-assistant/core/pull/89028
@@ -1290,7 +1290,7 @@ Volvo On Call 集成先前已弃用的 YAML 配置已被移除。
 
 Volvo On Call 现在通过 UI 进行配置，任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-([@gjohansson-ST] - [#90288]) ([documentation](/integrations/volvooncall))
+([@gjohansson-ST] - [#90288]) ([documentation](/home-assistant/integrations/volvooncall))
 
 [@gjohansson-st]: https://github.com/gjohansson-ST
 [#90288]: https://github.com/home-assistant/core/pull/90288
@@ -1306,7 +1306,7 @@ Volvo On Call 现在通过 UI 进行配置，任何现有的 YAML 配置已在�
 - 如果您使用 `Z-Wave JS UI` Docker 容器，您至少需要 `8.11.1` 版本。
 - 如果您运行自己的 Docker 容器或使用其他安装方法，您需要将您的 `zwave-js-server` 实例更新到至少 `1.27.0`。
 
-([@raman325] - [#90212]) ([documentation](/integrations/zwave_js))
+([@raman325] - [#90212]) ([documentation](/home-assistant/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 [#90212]: https://github.com/home-assistant/core/pull/90212
@@ -1335,4 +1335,4 @@ Volvo On Call 现在通过 UI 进行配置，任何现有的 YAML 配置已在�
 
 ## 所有变更
 
-当然，本版本还有更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.4 完整更新日志](/changelogs/core-2023.4)
+当然，本版本还有更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2023.4 完整更新日志](/home-assistant/changelogs/core-2023.4)

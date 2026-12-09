@@ -19,7 +19,7 @@ API key:
 
 ## 发送通知
 
-**Prowl** 集成为每个已配置的 API 密钥添加一个 notify {% term entity %} 实体。要发送通知，请使用 [**Send a notification message**](/actions/notify.send_message/)（`notify.send_message`）{% term action %} 动作，并选择 Prowl notify 实体作为目标。要设置优先级或附加 URL，请改用 [**Prowl: Send message**](/actions/prowl.send_message/)（`prowl.send_message`）动作。
+**Prowl** 集成为每个已配置的 API 密钥添加一个 notify {% term entity %} 实体。要发送通知，请使用 [**Send a notification message**](/home-assistant/actions/notify.send_message/)（`notify.send_message`）{% term action %} 动作，并选择 Prowl notify 实体作为目标。要设置优先级或附加 URL，请改用 [**Prowl: Send message**](/home-assistant/actions/prowl.send_message/)（`prowl.send_message`）动作。
 
 {% example %}
 action: |

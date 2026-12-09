@@ -143,7 +143,7 @@ automation: |
 - **UV**：UV 模块读数（如果安装了 UV 模块）
 - **Electrolysis / Hydrolysis**：以 gr/h 为单位的当前产量水平
 - **Filtration intel time**：Intel 模式下的每日运行时间
-- **Wi-Fi signal strength**：控制器 RSSI（诊断类，[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **Wi-Fi signal strength**：控制器 RSSI（诊断类，[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
 
 ### 二进制传感器
 

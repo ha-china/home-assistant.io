@@ -16,11 +16,11 @@ ha_domain: kaco_rs485
 
 使用 KACO 串行协议的 KACO Powador xi 逆变器。该集成是针对 Powador 6400xi 和 8000xi 开发的。其他 xi 型号，如 2500xi、3600xi、4200xi 和 5000xi，预计也能正常工作。
 
-较新的 KACO 逆变器，包括 blueplanet、TL3 和 NX3 系列，在同一条线路上使用不同的协议。本集成不支持它们；请改用 [KACO Modbus](/integrations/kaco_modbus/) 集成。如果在设置过程中只有这些设备应答，Home Assistant 会报告它们所在的地址。如果它们与受支持的逆变器共享一条总线，它们将被静默跳过。
+较新的 KACO 逆变器，包括 blueplanet、TL3 和 NX3 系列，在同一条线路上使用不同的协议。本集成不支持它们；请改用 [KACO Modbus](/home-assistant/integrations/kaco_modbus/) 集成。如果在设置过程中只有这些设备应答，Home Assistant 会报告它们所在的地址。如果它们与受支持的逆变器共享一条总线，它们将被静默跳过。
 
 ## 前提条件
 
-- 逆变器与 Home Assistant 之间的 RS485 连接。可以是插入运行 Home Assistant 的机器上的 USB RS485 适配器，也可以是配置为串行代理的 [ESPHome](/integrations/esphome/) 设备，这样逆变器可以位于网络中的其他位置。
+- 逆变器与 Home Assistant 之间的 RS485 连接。可以是插入运行 Home Assistant 的机器上的 USB RS485 适配器，也可以是配置为串行代理的 [ESPHome](/home-assistant/integrations/esphome/) 设备，这样逆变器可以位于网络中的其他位置。
 - 每台逆变器都需要在 1 到 32 范围内有自己独立的地址。该地址在逆变器本身的显示屏菜单中的 **Inverter address**（逆变器地址）下设置。
   - 对于同时提供 RS232 和 RS485 的逆变器，必须先将 **Interface**（接口）菜单项设置为 RS485。
   - 不要将其与 **Sym-Bus** 地址混淆，后者是同一菜单中的另一项设置，编号同样为 1 到 32，用于逆变器之间的相位平衡。设置该项在此处没有任何作用。
@@ -50,13 +50,13 @@ Port:
 - **AC power（交流功率）**：逆变器当前馈入电网的功率。
 - **DC power（直流功率）**：来自太阳能板的功率。
 - **Temperature（温度）**：逆变器内部温度。
-- **Daily yield（日发电量）**：自午夜以来产生的电能，单位为瓦时。这是应添加到[能源仪表盘](/docs/energy/)的数据；参见下文的[将发电量添加到能源仪表盘](#add-production-to-the-energy-dashboard)。
+- **Daily yield（日发电量）**：自午夜以来产生的电能，单位为瓦时。这是应添加到[能源仪表盘](/home-assistant/docs/energy/)的数据；参见下文的[将发电量添加到能源仪表盘](#add-production-to-the-energy-dashboard)。
 - **Total yield（总发电量）**：逆变器整个生命周期的电能计数器，单位为千瓦时。
 - **Daily peak power（日峰值功率）**：今天达到的最高交流功率。
 - **Total operating hours（总运行小时数）**：逆变器整个生命周期的运行时长。
 - **Status（状态）**：逆变器当前正在执行的操作，例如 MPP 跟踪、等待，或其某种故障状态。
 
-以下传感器[默认禁用](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)：
+以下传感器[默认禁用](/home-assistant/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)：
 
 - **AC voltage（交流电压）** 和 **AC current（交流电流）**：在电网侧测量。
 - **DC voltage（直流电压）** 和 **DC current（直流电流）**：在太阳能板侧测量。
@@ -74,7 +74,7 @@ Port:
 
 1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %} 并选择 **Create automation**（创建自动化）> **Create new automation**（创建新自动化）。
 2. 为你逆变器的 **Fault**（故障）二进制传感器添加一个状态触发器，条件是变为 `on`，这表示出现故障。
-3. 添加一个通知动作，选择你的通知目标，并输入消息。可用选项请参见[通知动作](/integrations/notify/#list-of-actions)。
+3. 添加一个通知动作，选择你的通知目标，并输入消息。可用选项请参见[通知动作](/home-assistant/integrations/notify/#list-of-actions)。
 4. 保存自动化。
 
 如果你使用 YAML 管理自动化，可以选择将以下示例添加到 `configuration.yaml` 中。请将两个逆变器实体 ID 和 `notify.my_device` 替换为你自己的。
@@ -100,7 +100,7 @@ automation:
 
 ### 将发电量添加到能源仪表盘
 
-按照[集成你的太阳能板](/docs/energy/solar-panels/)的说明，将每台逆变器的 **Daily yield**（日发电量）添加为太阳能发电来源。
+按照[集成你的太阳能板](/home-assistant/docs/energy/solar-panels/)的说明，将每台逆变器的 **Daily yield**（日发电量）添加为太阳能发电来源。
 
 请使用 **Daily yield**（日发电量）而不是 **Total yield**（总发电量）。两者都是从逆变器本身读取的电能计数器，因此都不需要黎曼求和，但它们的分辨率相差一千倍。日发电量以瓦时为单位报告。总发电量以不带小数的整千瓦时为单位报告，因此在 6400xi 上，它大约每小时的充足日照才前进一次，这会将仪表盘的每小时柱状图量化为 1 kWh，并使早晨的爬升曲线变得平缓。
 
@@ -124,7 +124,7 @@ automation:
 
 ## 故障排除
 
-如果你报告问题，请附上[诊断](/integrations/diagnostics/)下载文件。其中包含串行端口、逆变器列表以及每台逆变器的最后一次读数。
+如果你报告问题，请附上[诊断](/home-assistant/integrations/diagnostics/)下载文件。其中包含串行端口、逆变器列表以及每台逆变器的最后一次读数。
 
 ### 设置期间没有逆变器应答
 

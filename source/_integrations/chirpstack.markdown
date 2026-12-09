@@ -4,7 +4,7 @@ ha_release: 2026.11
 ha_domain: chirpstack
 ---
 
-**ChirpStack** {% term integration %} 可将您的 [ChirpStack](https://www.chirpstack.io/) LoRaWAN 网络连接到 Home Assistant。选择一个租户及其应用，使其设备可供 [LoRaWAN](/integrations/lorawan/) 设备集成使用。
+**ChirpStack** {% term integration %} 可将您的 [ChirpStack](https://www.chirpstack.io/) LoRaWAN 网络连接到 Home Assistant。选择一个租户及其应用，使其设备可供 [LoRaWAN](/home-assistant/integrations/lorawan/) 设备集成使用。
 
 ## 支持的设备
 

@@ -24,11 +24,11 @@ Home Assistant 2026.11！🎉
 
 你们都知道我是搞自动化的，所以我也非常高兴你们终于可以[从目标中排除项目](#exclude-items-from-a-target)了。打开楼下所有的灯，除了厨房那一盏？搞定。而且它依然保持智能：下个月在厨房再添加一盏灯，它也会被排除在外。🧠
 
-还有命名。经过四年多的酝酿，[实体命名](#name-it-once-home-assistant-adds-the-context)得到了彻底的重新设计：你只需为某个东西命名一次，Home Assistant 就会在有帮助的地方添加上下文。提前提醒：这是一个不向后兼容的更改，更新后仪表盘上的一些名称看起来会不一样。完整的故事在[它自己的博客文章](/blog/2026/11/03/naming-things-in-home-assistant/)中。
+还有命名。经过四年多的酝酿，[实体命名](#name-it-once-home-assistant-adds-the-context)得到了彻底的重新设计：你只需为某个东西命名一次，Home Assistant 就会在有帮助的地方添加上下文。提前提醒：这是一个不向后兼容的更改，更新后仪表盘上的一些名称看起来会不一样。完整的故事在[它自己的博客文章](/home-assistant/blog/2026/11/03/naming-things-in-home-assistant/)中。
 
 还有更多内容：[可以双向对话的 Matter 摄像头](#cameras-matter)、[LoRaWAN 支持](#reach-the-far-corners-with-lorawan)、[自动填充的分区](#sections-that-fill-themselves)、[本地驱动器上的备份](#store-backups-and-media-on-local-drives)、一堆找出[某件事为什么发生](#why-did-that-happen)的新方法，以及 38 个新集成！🚀
 
-在你深入了解之前，还有两件事。十一月又是"这是怎么回事？！"月，今年它关注的是住在你家里的每一个人，包括那些没有进行设置的人。你的伴侣、孩子或室友是否被 Home Assistant 中的某些东西惹恼了？让他们[在论坛上分享](https://community.home-assistant.io/c/month-of-what-the-heck/64)吧！你可以在[公告](/blog/2026/10/29/what-the-heck-2026-everyone-at-home-gets-a-say/)中阅读所有相关内容。🗣️
+在你深入了解之前，还有两件事。十一月又是"这是怎么回事？！"月，今年它关注的是住在你家里的每一个人，包括那些没有进行设置的人。你的伴侣、孩子或室友是否被 Home Assistant 中的某些东西惹恼了？让他们[在论坛上分享](https://community.home-assistant.io/c/month-of-what-the-heck/64)吧！你可以在[公告](/home-assistant/blog/2026/10/29/what-the-heck-2026-everyone-at-home-gets-a-say/)中阅读所有相关内容。🗣️
 
 本周六，11 月 7 日，是社区日！全球有 [97 场聚会](https://luma.com/communityday2026)，分布在 30 多个国家，所以很有可能你附近就有一场。这是报名的最后机会。我本人会参加[恩斯赫德的聚会](https://luma.com/openhome-7e9g)，希望能在那里见到你们中的一些人。👋
 
@@ -91,7 +91,7 @@ _非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@abb8
 
 ## 欢迎来到市场
 
-多年来，社区一直在为 Home Assistant 构建 {% term "custom integrations" %}、仪表盘卡片、主题和模板。人们通过 HACS（Home Assistant Community Store）找到它们。在本版本中，HACS 作为新的[市场](/integrations/marketplace/)成为 Home Assistant 的一部分。
+多年来，社区一直在为 Home Assistant 构建 {% term "custom integrations" %}、仪表盘卡片、主题和模板。人们通过 HACS（Home Assistant Community Store）找到它们。在本版本中，HACS 作为新的[市场](/home-assistant/integrations/marketplace/)成为 Home Assistant 的一部分。
 
 市场将现有的 HACS 体验带入 Home Assistant 和常规发布流程。它适用于所有安装类型，包括 {% term "Home Assistant Container" %}，无需手动下载或解压文件。市场中的所有内容都是免费的，这一点不会改变。
 
@@ -99,19 +99,19 @@ _非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@abb8
 
 你可以在**设置** > **市场**下找到市场。它随 Home Assistant 一起提供，因此无需任何设置。作为管理员，你可以浏览目录并安装集成、仪表盘卡片、主题和模板。你不需要 GitHub 账户即可安装或更新项目。
 
-<img src='/images/blog/2026-11/marketplace-settings.png' alt='Screenshot of the Home Assistant settings page, with a new Marketplace item between Apps and Dashboards, described as: Install integrations, dashboard cards, themes, and templates shared by the community.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-11/marketplace-settings.png' alt='Screenshot of the Home Assistant settings page, with a new Marketplace item between Apps and Dashboards, described as: Install integrations, dashboard cards, themes, and templates shared by the community.' class='no-shadow' />
 
 安装新的 {% term integration %} 的流程也变短了。在 HACS 中，你需要下载它、重启 Home Assistant、前往**设备与服务**，然后再次搜索它来进行设置。在市场中，你只需选择**安装**，就会直接进入其设置流程，无需重启。目前更新仍然需要重启。
 
 每个项目的页面现在显示的内容不止是 README：它的下载频率、它在 GitHub 上的星标数，以及它所需的 Home Assistant 版本，让你在安装之前就知道自己将面对什么。
 
-<img src='/images/blog/2026-11/marketplace-project.png' alt='Screenshot of the Marketplace page of the Spook integration, installed and ready to set up, with a notice that it is made by the community, and its required Home Assistant version, last change, downloads, stars on GitHub, and open issues.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-11/marketplace-project.png' alt='Screenshot of the Marketplace page of the Spook integration, installed and ready to set up, with a notice that it is made by the community, and its required Home Assistant version, last change, downloads, stars on GitHub, and open issues.' class='no-shadow' />
 
 你安装的每个项目都会获得一个 {% term update "update entity" %}，因此更新会显示在**设置** > **更新**下，与 Home Assistant 本身的更新并列。更新后，修复功能会告诉你何时需要重启，并可以为你重启 Home Assistant。
 
 第一次打开市场时，它会显示一条通知。市场中的所有内容都由社区制作。它未经 Home Assistant 项目测试、审核或支持，并且它在你的 Home Assistant 内部运行。阅读通知，选择**我了解风险并同意**，你就可以进入了。在此之前可以浏览。安装和更新则不行。
 
-<img src='/images/blog/2026-11/marketplace-warning.png' alt='Screenshot of the Marketplace notice, titled Before you install from the Marketplace. It explains that anything you install can connect to the internet, share your data, or slow down Home Assistant, followed by three tips and an I understand the risks and agree checkbox.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-11/marketplace-warning.png' alt='Screenshot of the Marketplace notice, titled Before you install from the Marketplace. It explains that anything you install can connect to the internet, share your data, or slow down Home Assistant, followed by three tips and an I understand the risks and agree checkbox.' class='no-shadow' />
 
 市场增加了几项改进：
 
@@ -122,7 +122,7 @@ _非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@abb8
 - 搜索、筛选和排序保存在 URL 中，因此你可以分享指向特定市场视图的链接。
 - 集成在安装之前会显示其品牌图片。
 
-<img src='/images/blog/2026-11/marketplace-group-by.png' alt='Screenshot of the Marketplace Browse tab, grouped by status into Installed and New, with the Group by menu open showing Status, Type, Source, and Don&#39;t group.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-11/marketplace-group-by.png' alt='Screenshot of the Marketplace Browse tab, grouped by status into Installed and New, with the Group by menu open showing Status, Type, Source, and Don&#39;t group.' class='no-shadow' />
 
 ### 自定义存储库
 
@@ -146,7 +146,7 @@ HACS 使这一切成为可能。[@ludeeus] 创建了它，并在大约一年半�
 
 如果你现在正在使用 HACS，你无需做任何事情。Home Assistant 在更新后启动时会迁移它。你安装的所有内容都保持安装状态并继续接收更新，你的自定义存储库和更新实体会被保留，指向 HACS 的链接和书签现在会打开市场。
 
-HACS 安装程序在 Home Assistant 2026.11 处停止，因此在此版本上不再可能单独安装 HACS。旧的 HACS 也不会再获得新版本：市场随每次 Home Assistant 更新一起提供。关于此次迁移，用户和发布者需要了解的所有内容都在[市场文档](/integrations/marketplace/#coming-from-hacs)中。
+HACS 安装程序在 Home Assistant 2026.11 处停止，因此在此版本上不再可能单独安装 HACS。旧的 HACS 也不会再获得新版本：市场随每次 Home Assistant 更新一起提供。关于此次迁移，用户和发布者需要了解的所有内容都在[市场文档](/home-assistant/integrations/marketplace/#coming-from-hacs)中。
 
 这只是一个起点，是 Home Assistant 市场未来可能成为的样子的第一个版本。有想法吗？在 GitHub 上的[功能请求讨论](https://github.com/orgs/home-assistant/discussions)的市场部分分享它们。发现了错误？请在 Home Assistant 问题跟踪器中报告，而不是在 HACS 存储库中。
 
@@ -156,13 +156,13 @@ HACS 安装程序在 Home Assistant 2026.11 处停止，因此在此版本上不
 
 你现在可以从目标中排除实体、{% term devices %}、区域、楼层和标签。在 {% term trigger %}、{% term condition %} 或 {% term action %} 中，选择**添加目标**旁边的**排除目标**，然后选择要排除的内容。你还可以打开目标的详细信息，清除要排除项目的复选框，然后选择**应用**。
 
-<img src='/images/blog/2026-11/exclude-target-details.png' alt='Screenshot of the target details of the Ground floor, with checkboxes to include or exclude each area, device, and entity. The Laundry room and its ceiling light are struck through, and the light is marked as excluded by the Laundry room.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-11/exclude-target-details.png' alt='Screenshot of the target details of the Ground floor, with checkboxes to include or exclude each area, device, and entity. The Laundry room and its ceiling light are struck through, and the light is marked as excluded by the Laundry room.' class='no-shadow' />
 
 每个排除项都列在它从中移除实体的目标下方，并显示它移除的实体数量。不匹配任何内容的排除项没有效果，会列在**无效果的排除项**下，你可以在那里将其移除。
 
 而且排除项与它们所属的目标一样智能。每次触发器、条件或动作运行时，Home Assistant 都会重新计算它们。排除厨房，下个月在厨房再添加一盏灯，那盏灯也会被排除在外。无需再次修改自动化。
 
-这适用于自动化和脚本中的触发器、条件和动作。如果你编写 {% term YAML %}，请在 `target` 中添加一个 `exclude` 块，其键与目标本身相同。有关所有详细信息，包括旧式 {% term groups %} 的行为方式，请参阅[排除目标](/docs/automation/targets/#excluding-targets)。
+这适用于自动化和脚本中的触发器、条件和动作。如果你编写 {% term YAML %}，请在 `target` 中添加一个 `exclude` 块，其键与目标本身相同。有关所有详细信息，包括旧式 {% term groups %} 的行为方式，请参阅[排除目标](/home-assistant/docs/automation/targets/#excluding-targets)。
 
 谢谢，[@jpbede]、[@emontnemery] 和 [@marcinbauer-ohf]！🙏
 
@@ -192,7 +192,7 @@ HACS 安装程序在 Home Assistant 2026.11 处停止，因此在此版本上不
 
 在仪表盘编辑模式下，你可以复制或剪切一个分区，然后将其粘贴到另一个分区之后。你可以在视图和仪表盘之间移动分区，而无需在屏幕上拖动它们。谢谢，[@jce200]！
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/dashboard-section-copy-paste.png' alt='Screenshot of a dashboard in edit mode, with the menu of the Motion sensor section open showing Edit, Duplicate, Copy, Cut, Paste, and Delete, and Copy highlighted.'/>从分区菜单中复制、剪切和粘贴分区。</p>
+<p class='img'><img class='no-shadow' src='/home-assistant/images/blog/2026-11/dashboard-section-copy-paste.png' alt='Screenshot of a dashboard in edit mode, with the menu of the Motion sensor section open showing Edit, Duplicate, Copy, Cut, Paste, and Delete, and Copy highlighted.'/>从分区菜单中复制、剪切和粘贴分区。</p>
 
 ## 自动填充的分区
 
@@ -200,28 +200,28 @@ HACS 安装程序在 Home Assistant 2026.11 处停止，因此在此版本上不
 
 当你创建分区时，Home Assistant 现在会询问你想要什么：逐张卡片填充的手动分区、自动分区，还是你刚刚复制的分区。选择**自动分区**，你会看到自动分区列表，每个分区都有实时预览，让你在添加之前就能看到效果。
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/automatic-section-picker.png' alt='Screenshot of the Choose an automatic section dialog, with live previews of the Common controls, Device, and Entities sections.'/>选择一个自动分区，并在添加之前查看它的样子。</p>
+<p class='img'><img class='no-shadow' src='/home-assistant/images/blog/2026-11/automatic-section-picker.png' alt='Screenshot of the Choose an automatic section dialog, with live previews of the Common controls, Device, and Entities sections.'/>选择一个自动分区，并在添加之前查看它的样子。</p>
 
 **常用控制**显示你最常用的实体，就像**概览**仪表盘上一样。除此之外，本版本新增了两个自动分区。**设备**分区显示一个 {% term device %} 的实体，以磁贴或单个实体卡片的形式显示，按类别分组，标题中包含设备名称、其 {% term area %} 及其电池电量。**实体**分区显示你选择的类型中的每个 {% term entity %}，比如你所有的灯或所有的电池，位于你选择的区域、楼层、设备或标签中。在一楼添加一盏灯，它会自动出现在你的一楼灯光分区中。如果你安装了社区制作的分区，它们也会列在**社区分区**下。
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/entities-section-editor.png' alt='Screenshot of the Entities section editor, set to show lights on the First floor, with the Key Light Mini excluded, next to a preview of the lights grouped by area.'/>选择实体类型和目标，分区会显示每个匹配项。</p>
+<p class='img'><img class='no-shadow' src='/home-assistant/images/blog/2026-11/entities-section-editor.png' alt='Screenshot of the Entities section editor, set to show lights on the First floor, with the Key Light Mini excluded, next to a preview of the lights grouped by area.'/>选择实体类型和目标，分区会显示每个匹配项。</p>
 
 你也可以从设备开始。在其设备页面上，选择**添加到…** > **添加到仪表盘**，然后选择一个仪表盘和一个视图。在分区视图中，你会得到该设备的**设备**分区。在其他视图中，你会得到一个**实体**卡片，你可以选择要包含哪些类别的实体。这取代了设备页面上每个实体列表底部的**添加到仪表盘**按钮。
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/device-add-to-dashboard.png' alt='Screenshot of the Add Air purifier to dialog on the device page, with Add to a dashboard at the top, above the options to create a trigger, condition, or action.'/>直接从设备页面将设备添加到仪表盘。</p>
+<p class='img'><img class='no-shadow' src='/home-assistant/images/blog/2026-11/device-add-to-dashboard.png' alt='Screenshot of the Add Air purifier to dialog on the device page, with Add to a dashboard at the top, above the options to create a trigger, condition, or action.'/>直接从设备页面将设备添加到仪表盘。</p>
 
 如果你想对自动分区有更多控制，请在分区菜单中选择**转换为手动分区**。该分区保留其卡片，你可以编辑、移动或移除每张卡片。作为代价，它不再自动更新，因此 Home Assistant 会要求你先确认。
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/convert-to-manual-section.png' alt='Screenshot of the menu of an automatic Common controls section in edit mode, with Convert to manual section highlighted below Edit, followed by Duplicate, Copy, Cut, Paste, and Delete.'/>转换自动分区以逐张编辑其卡片。</p>
+<p class='img'><img class='no-shadow' src='/home-assistant/images/blog/2026-11/convert-to-manual-section.png' alt='Screenshot of the menu of an automatic Common controls section in edit mode, with Convert to manual section highlighted below Edit, followed by Duplicate, Copy, Cut, Paste, and Delete.'/>转换自动分区以逐张编辑其卡片。</p>
 
 谢谢，[@piitaya]！
 
 ## 新卡片和徽章
 新的**日期**卡片显示当前日期。**警报**徽章以可脉冲闪烁的彩色背景显示 {% term entity %} 的状态。**传感器**卡片可以设置颜色，同时为图标和图表着色。对于目标温度控制，您可以选择按钮或滑块。添加卡片或徽章时，粘贴栏可让您添加已复制的项目。
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/date-card.png' alt='Screenshot of a dashboard with three Date cards, each showing the current date in a different format: Wednesday 28 October 2026, Wednesday, October 28, and 10/28/2026 below the word Today.'/>以您喜欢的格式显示当前日期。</p>
+<p class='img'><img class='no-shadow' src='/home-assistant/images/blog/2026-11/date-card.png' alt='Screenshot of a dashboard with three Date cards, each showing the current date in a different format: Wednesday 28 October 2026, Wednesday, October 28, and 10/28/2026 below the word Today.'/>以您喜欢的格式显示当前日期。</p>
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/target-temperature-buttons-slider.png' alt='Screenshot of two tile cards for the Downstairs thermostat: one with minus and plus buttons around 21.5 °C, and one with a slider to set the target temperature.'/>为目标温度控制选择按钮或滑块。</p>
+<p class='img'><img class='no-shadow' src='/home-assistant/images/blog/2026-11/target-temperature-buttons-slider.png' alt='Screenshot of two tile cards for the Downstairs thermostat: one with minus and plus buttons around 21.5 °C, and one with a slider to set the target temperature.'/>为目标温度控制选择按钮或滑块。</p>
 
 感谢 [@Lackmake]、[@pcan08]、[@timmo001]、[@piitaya] 和 [@wendevlin]。
 
@@ -229,13 +229,13 @@ HACS 安装程序在 Home Assistant 2026.11 处停止，因此在此版本上不
 
 警报卡片现在有了可视化编辑器。您可以为警报和解除状态分别设置颜色，而无需编辑 {% term YAML %}。感谢 [@timmo001]！
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/alert-card-visual-editor.png' alt='Screenshot of the Alert card visual editor for the Back door lock, with a green clear color, a red alert color, and a Pulse toggle, next to a preview of the card in green.'/>在可视化编辑器中为警报和解除状态分别设置颜色。</p>
+<p class='img'><img class='no-shadow' src='/home-assistant/images/blog/2026-11/alert-card-visual-editor.png' alt='Screenshot of the Alert card visual editor for the Back door lock, with a green clear color, a red alert color, and a Pulse toggle, next to a preview of the card in green.'/>在可视化编辑器中为警报和解除状态分别设置颜色。</p>
 
 ## 灯光磁贴上的颜色控制
 
 灯光磁贴现在有一个用于设置色相的颜色条，并带有可选的饱和度滑块。当 {% term light %} 关闭时，颜色控件会淡出，灯光 {% term group %} 的成员会在其更多信息对话框中显示颜色控件。感谢 [@piitaya]！
 
-<p class='img'><img class='no-shadow' src='/images/blog/2026-11/light-tile-color.png' alt='Screenshot of three light tiles, Ambilight, Hue Play 2, and Hue Play 1, each with a hue color strip. The wide Hue Play 1 tile also has a small saturation slider.'/>从灯光磁贴调整色相和饱和度。</p>
+<p class='img'><img class='no-shadow' src='/home-assistant/images/blog/2026-11/light-tile-color.png' alt='Screenshot of three light tiles, Ambilight, Hue Play 2, and Hue Play 1, each with a hue color strip. The wide Hue Play 1 tile also has a small saturation slider.'/>从灯光磁贴调整色相和饱和度。</p>
 
 ## 只需命名一次，Home Assistant 自动添加上下文
 
@@ -252,13 +252,13 @@ HACS 安装程序在 Home Assistant 2026.11 处停止，因此在此版本上不
 - **重命名实体**只会重命名该实体。如果您想更改设备的名称，请重命名设备。如果某个实体代表其设备的主要功能，请在其设置中开启**设备的主要实体**，它就会以设备的名称和区域来显示。
 - **具有多个部分的设备**（例如插线板）现在会为每个部分生成一个 {% term device %}，每个部分都有自己的名称和 {% term area %}。这些称为子设备。子设备会继承其父设备的区域，直到您为它单独设置区域。各个集成正在逐步迁移到这种方式，从 Tuya 的多通道开关开始。
 - **您自己设置的名称会被保留。** Home Assistant 会迁移您设置的名称。如果实体的显示名称发生变化，旧名称仍会作为语音助手的别名保留。例如，"打开吸顶灯"仍然有效。
-- **模板：** `friendly_name` 属性计划弃用。请使用 [`entity_name()`](/template-functions/entity_name/)、[`device_name()`](/template-functions/device_name/) 和 [`area_name()`](/template-functions/area_name/) 来构建您需要的名称。
+- **模板：** `friendly_name` 属性计划弃用。请使用 [`entity_name()`](/home-assistant/template-functions/entity_name/)、[`device_name()`](/home-assistant/template-functions/device_name/) 和 [`area_name()`](/home-assistant/template-functions/area_name/) 来构建您需要的名称。
 
 不变的是：实体 ID。您的 {% term automations %}、{% term scripts %} 和仪表盘将继续正常工作。
 
 我们坦率地说明一点：这是一项向后不兼容的更改。更新后，一些名称看起来会有所不同，您在仪表盘上最容易注意到这一点。没有名称的卡片、徽章和行现在会显示设备名称后跟实体名称，而不是友好名称。让它们变短很简单：重命名设备或实体，为代表设备的实体开启**设备的主要实体**，或者在卡片上设置名称。详情请参阅下方的[向后不兼容更改](#backward-incompatible-changes)。
 
-这只是简短版本。[关于实体命名的单独博客文章](/blog/2026/11/03/naming-things-in-home-assistant/)讲述了完整的故事。
+这只是简短版本。[关于实体命名的单独博客文章](/home-assistant/blog/2026/11/03/naming-things-in-home-assistant/)讲述了完整的故事。
 
 这个项目历时四年多，一路上许多人为此付出了努力。感谢所有帮助实现这一目标的人！🙏
 
@@ -294,7 +294,7 @@ Home Assistant 现在可以主动为您完成这一步。添加一个只有功�
 
 当某个 {% term automation %} 或 {% term script %} 运行另一个脚本或触发自动化时，其跟踪中的该步骤现在有一个**查看跟踪**链接，指向确切的那次运行。以前，您必须自己根据时间戳找到正确的运行。它适用于从自动化到脚本、脚本到脚本、自动化到自动化，适用于重复的每次迭代，也适用于自我启动的脚本。该链接显示在步骤详情和跟踪时间线中。该页面还会在地址中保留您正在查看的运行，因此在浏览器中返回上一页会回到上一次运行。
 
-<img src='/images/blog/2026-11/trace-link.png' alt='Screenshot of the trace of the Good night script, with the step details of an action that runs the Turn off downstairs lights script, and a link: View trace of Turn off downstairs lights.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-11/trace-link.png' alt='Screenshot of the trace of the Good night script, with the step details of an action that runs the Turn off downstairs lights script, and a link: View trace of Turn off downstairs lights.' class='no-shadow' />
 
 感谢 [@Xyolyp]！
 
@@ -310,7 +310,7 @@ Home Assistant 现在可以主动为您完成这一步。添加一个只有功�
 
 一个错误的测量值可能会毁掉 {% term sensor %} 的图表。像温度这类值的 {% term "long-term statistics" "Statistics" %} 无法调整，因此唯一的解决办法是删除整个统计数据并丢失其历史记录。现在您可以只删除一个时间范围。在**设置** > **工具** > **统计**中，选择某个统计数据的删除选项，选定时间范围，对话框会在您删除任何内容之前预览数据。该范围之外的所有内容都会保留。
 
-<img src='/images/blog/2026-11/statistics-delete-range.png' alt='Screenshot of the dialog to delete statistics in a time range for Living room temperature, with a start and end date picker and a graph of the statistics in that range.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-11/statistics-delete-range.png' alt='Screenshot of the dialog to delete statistics in a time range for Living room temperature, with a start and end date picker and a graph of the statistics in that range.' class='no-shadow' />
 
 感谢 [@balloob]！
 
@@ -324,7 +324,7 @@ Home Assistant 现在可以主动为您完成这一步。添加一个只有功�
 
 **设置** > **工具**新增了**动作历史**标签页。它列出了在 Home Assistant 中调用过的 {% term actions %}，包括动作、其目标、触发原因和时间。您可以搜索列表并选择时间范围。选择一个动作可查看其详情：原因、用户、上下文 ID 以及调用时使用的数据。一键即可将该数据复制为 {% term YAML %}，如果有跟踪记录，**查看跟踪**会将其打开。
 
-<img src='/images/blog/2026-11/action-history.png' alt='Screenshot of the Action history tab in Tools, with the details of a Turn on light action open: its time, its cause, the user Paul, its context ID, and the data it was called with, above a Perform again button.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-11/action-history.png' alt='Screenshot of the Action history tab in Tools, with the details of a Turn on light action open: its time, its cause, the user Paul, its context ID, and the data it was called with, above a Perform again button.' class='no-shadow' />
 
 **活动**中条目的详情也得到了改进。当某个 {% term automation %} 调用 {% term scripts %} 时，每次运行现在都会链接到自己的跟踪。以前，它们都打开同一个跟踪。
 
@@ -341,7 +341,7 @@ Home Assistant 现在可以主动为您完成这一步。添加一个只有功�
 
 ### Matter 摄像头
 
-[Matter](/integrations/matter/) 集成现在支持 Matter 1.5 摄像头。Matter 摄像头在 Home Assistant 中显示为摄像头，支持实时视频和快照。实时视频通过 <abbr title="Web Real-Time Communication">WebRTC</abbr> 在您的浏览器和摄像头之间直接传输。摄像头 {% term entity %} 会反映摄像头的状态，包括其隐私模式是否开启。
+[Matter](/home-assistant/integrations/matter/) 集成现在支持 Matter 1.5 摄像头。Matter 摄像头在 Home Assistant 中显示为摄像头，支持实时视频和快照。实时视频通过 <abbr title="Web Real-Time Communication">WebRTC</abbr> 在您的浏览器和摄像头之间直接传输。摄像头 {% term entity %} 会反映摄像头的状态，包括其隐私模式是否开启。
 
 Matter 摄像头需要足够新的 Matter 服务器才能支持它们。只有当所连接的服务器支持时，Home Assistant 才会发现摄像头。
 
@@ -351,7 +351,7 @@ Matter 摄像头需要足够新的 Matter 服务器才能支持它们。只有�
 
 摄像头现在也可以说话了。新的实验室预览功能**双向音频**在实时流中添加了一个对话按钮，这样您就可以与摄像头或门铃附近的人交谈。在 {% my labs title="**Settings** > **System** > **Labs**" %} 中开启它。
 
-对话按钮会出现在支持双向音频且其 {% term integration %} 已添加相应支持的摄像头上。在本版本中，这包括 Matter 摄像头和 [Reolink](/integrations/reolink/)。Reolink 摄像头需要使用 <abbr title="Real-Time Streaming Protocol">RTSP</abbr>，因为 <abbr title="Real-Time Messaging Protocol">RTMP</abbr> 和 <abbr title="Flash Video">FLV</abbr> 无法将音频传回摄像头。
+对话按钮会出现在支持双向音频且其 {% term integration %} 已添加相应支持的摄像头上。在本版本中，这包括 Matter 摄像头和 [Reolink](/home-assistant/integrations/reolink/)。Reolink 摄像头需要使用 <abbr title="Real-Time Streaming Protocol">RTSP</abbr>，因为 <abbr title="Real-Time Messaging Protocol">RTMP</abbr> 和 <abbr title="Flash Video">FLV</abbr> 无法将音频传回摄像头。
 
 浏览器只允许通过安全连接访问麦克风，因此目前双向音频仅在通过 <abbr title="Hypertext Transfer Protocol Secure">HTTPS</abbr> 打开 Home Assistant 时可用。我们正在努力使其也能通过 <abbr title="Hypertext Transfer Protocol">HTTP</abbr> 在 Home Assistant 应用中使用。
 
@@ -362,7 +362,7 @@ Matter 摄像头需要足够新的 Matter 服务器才能支持它们。只有�
 
 ## 将备份和媒体存储在本地磁盘上
 
-{% term backups "Backups" %} 和媒体会占用大量空间，而它们最合适的存放位置往往不是 Home Assistant 运行所在的磁盘。除了网络存储之外，您现在可以添加内部磁盘或 USB 磁盘。前往 {% my storage title="**Settings** > **System** > **Storage**" %}，选择**添加存储**，然后选择**本地磁盘**作为类型。它可以像网络存储一样用于备份、媒体或共享文件。Home Assistant 通过文件系统标识符记住磁盘，因此在重启或设备名称更改后它仍能继续工作，并且当磁盘断开连接时会有修复提示。磁盘需要已经完成格式化。有关支持的文件系统和所有细节，请参阅[本地磁盘存储文档](/common-tasks/os/#local-disk-storage)。
+{% term backups "Backups" %} 和媒体会占用大量空间，而它们最合适的存放位置往往不是 Home Assistant 运行所在的磁盘。除了网络存储之外，您现在可以添加内部磁盘或 USB 磁盘。前往 {% my storage title="**Settings** > **System** > **Storage**" %}，选择**添加存储**，然后选择**本地磁盘**作为类型。它可以像网络存储一样用于备份、媒体或共享文件。Home Assistant 通过文件系统标识符记住磁盘，因此在重启或设备名称更改后它仍能继续工作，并且当磁盘断开连接时会有修复提示。磁盘需要已经完成格式化。有关支持的文件系统和所有细节，请参阅[本地磁盘存储文档](/home-assistant/common-tasks/os/#local-disk-storage)。
 
 备份还有几项改进。恢复不再先制作整个备份的临时副本，这节省了可用空间和时间，对于网络存储上的备份尤其如此。备份页面上的进度条现在会随着备份上传而填充，Dropbox、Azure Storage、SFTP Storage、Synology DSM 和 Backblaze B2 现在也会报告其上传进度。新的**上次成功自动备份大小** {% term sensor %} 让您可以留意自动备份的大小，以便在它们突然变大或变小时收到通知。
 
@@ -374,19 +374,19 @@ Matter 摄像头需要足够新的 Matter 服务器才能支持它们。只有�
 
 ## 用 LoRaWAN 连接偏远角落
 
-<abbr title="Long Range Wide Area Network">LoRaWAN</abbr> 是一种远距离、低功耗的无线协议，常用于 Wi-Fi 无法覆盖之处的电池供电传感器，例如花园、棚屋或田野。Home Assistant 现在支持它。连接您的 LoRaWAN 网络服务器 [ChirpStack](/integrations/chirpstack/) 或 [The Things Network](/integrations/thethingsnetwork_lorawan/)，当出现受支持的设备时，Home Assistant 会提供匹配的设备 {% term integration %}，例如 [SenseCAP](/integrations/sensecap_lorawan/)。
+<abbr title="Long Range Wide Area Network">LoRaWAN</abbr> 是一种远距离、低功耗的无线协议，常用于 Wi-Fi 无法覆盖之处的电池供电传感器，例如花园、棚屋或田野。Home Assistant 现在支持它。连接您的 LoRaWAN 网络服务器 [ChirpStack](/home-assistant/integrations/chirpstack/) 或 [The Things Network](/home-assistant/integrations/thethingsnetwork_lorawan/)，当出现受支持的设备时，Home Assistant 会提供匹配的设备 {% term integration %}，例如 [SenseCAP](/home-assistant/integrations/sensecap_lorawan/)。
 
 所有这些汇聚在**设置** > **连接**中新增的 **LoRaWAN** 页面。它显示您的连接以及每个连接有多少 {% term devices %}，还有一个可按连接搜索和筛选的所有设备表格。地图显示您的网络是如何连接的：哪些网关接收哪些设备，以及哪些设备没有被任何网关看到。在设备页面上，您可以找到其无线电详情，例如信号强度、上次报告时间和电池电量。Home Assistant 尚不支持的设备也会显示出来，并注明缺少什么。当您想添加新设备时，Home Assistant 会直接带您前往其连接的管理控制台。
 
-<img src='/images/blog/2026-11/lorawan-page.png' alt='Screenshot of the LoRaWAN page, showing 2 connections and 6 devices, with links to the devices and connections, a Show map button, and an Add device button.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-11/lorawan-page.png' alt='Screenshot of the LoRaWAN page, showing 2 connections and 6 devices, with links to the devices and connections, a Show map button, and an Add device button.' class='no-shadow' />
 
-<img src='/images/blog/2026-11/lorawan-network.png' alt='Screenshot of the LoRaWAN network map, with two connections, Home ChirpStack and The Things Network, linked to their gateways and the devices each gateway receives. A dotted line marks a new soil sensor that no gateway has observed.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-11/lorawan-network.png' alt='Screenshot of the LoRaWAN network map, with two connections, Home ChirpStack and The Things Network, linked to their gateways and the devices each gateway receives. A dotted line marks a new soil sensor that no gateway has observed.' class='no-shadow' />
 
 感谢 [@balloob]！
 
 ## 使用 Zigbee Green Power 的无电池开关
 
-[Zigbee Home Automation](/integrations/zha/) 现在支持 Zigbee Green Power。Green Power {% term devices %} 无需电池即可运行：由您按压产生的能量供电的墙壁开关，或依靠房间光线供电的传感器。Friends of Hue 开关是最著名的例子。直到现在，Home Assistant 一直忽略它们。
+[Zigbee Home Automation](/home-assistant/integrations/zha/) 现在支持 Zigbee Green Power。Green Power {% term devices %} 无需电池即可运行：由您按压产生的能量供电的墙壁开关，或依靠房间光线供电的传感器。Friends of Hue 开关是最著名的例子。直到现在，Home Assistant 一直忽略它们。
 
 它们的工作方式与其他 Zigbee 设备不同，界面也随之调整。Green Power 设备会在其网络详情中列出其**源 ID**，而不适用于它的选项（例如重新配置或管理其集群）则被省略。在网络可视化中，它显示时没有连接到父设备的线，因为 Green Power 设备没有父设备。
 
@@ -456,7 +456,7 @@ Matter 摄像头需要足够新的 Matter 服务器才能支持它们。只有�
   追踪魁北克电力公司 [Hydro-Québec](https://www.hydroquebec.com/) 宣布的冬季高峰用电事件（_événements de pointe_）。在事件开始前预热您的家，并在事件期间调低恒温器。该集成使用公开数据，因此无需账户。
 
 - **[KACO RS485]**，由 [@g4bri3lDev] 添加，以 🥈 银牌质量发布  
-  通过 RS485 串行总线读取 [KACO new energy](https://kaco-newenergy.com/) Powador xi 太阳能逆变器。这些逆变器没有网络端口。最多 32 台逆变器可以共享一条总线，其发电量会显示在[能源仪表盘](/docs/energy/)上。
+  通过 RS485 串行总线读取 [KACO new energy](https://kaco-newenergy.com/) Powador xi 太阳能逆变器。这些逆变器没有网络端口。最多 32 台逆变器可以共享一条总线，其发电量会显示在[能源仪表盘](/home-assistant/docs/energy/)上。
 
 - **[LibreSync]**，由 [@drsound] 添加  
   通过本地网络控制基于 Libre Wireless LibreSync 平台构建的音频集线器，例如 Platin Stereo Hub。查看正在播放的内容及其来源，并从仪表盘或 {% term automation %} 调节音量。无需账户或云连接。
@@ -474,13 +474,13 @@ Matter 摄像头需要足够新的 Matter 服务器才能支持它们。只有�
   使用您的 [Mijn Farmad Apotheek](https://procura.farmad.be/) 账户搜索药店的药品目录并订购药品以供自取。该服务被法兰德斯地区 1,000 多家药店使用。该集成提供两个 {% term actions %}：搜索和订购。
 
 - **[Nature Remo]**，由 [@tnj] 添加  
-  通过 Nature 云连接 [Nature](https://nature.global/) Remo 智能遥控器。每个 Remo 都会报告其所在房间的温度和湿度。Remo E 还会报告从电网输入和输出到电网的电量，用于[能源仪表盘](/docs/energy/)。
+  通过 Nature 云连接 [Nature](https://nature.global/) Remo 智能遥控器。每个 Remo 都会报告其所在房间的温度和湿度。Remo E 还会报告从电网输入和输出到电网的电量，用于[能源仪表盘](/home-assistant/docs/energy/)。
 
 - **[OKOK Scale]**，由 [@rrooggiieerr] 添加，以 🏆 白金牌质量发布  
   连接可与 [OKOK·International](https://okokapp.com/) 应用配合使用的蓝牙体重秤。在仪表盘上绘制您的体重曲线，并在 {% term automations %} 中使用每次新的测量数据。该集成不依赖 OKOK 云应用。
 
 - **[Philips Infrared]**，由 [@javitonino] 添加  
-  使用已在 Home Assistant 中设置好的红外发射器控制 [Philips](https://www.philips.com/) 电视。打开或关闭电视、调节音量以及切换频道。红外是单向的，因此该集成无法确认电视的状态。如果您的电视已连接到网络，[Philips TV](/integrations/philips_js/) 集成可以读取其状态。
+  使用已在 Home Assistant 中设置好的红外发射器控制 [Philips](https://www.philips.com/) 电视。打开或关闭电视、调节音量以及切换频道。红外是单向的，因此该集成无法确认电视的状态。如果您的电视已连接到网络，[Philips TV](/home-assistant/integrations/philips_js/) 集成可以读取其状态。
 
 - **[RainbowMiner]**，由 [@El1t3Mult1pl3x0r] 添加  
   监控 [RainbowMiner](https://github.com/RainbowMiner/RainbowMiner)，这是一个开源的加密货币挖矿程序，可自动在算法、矿池和币种之间切换。Home Assistant 读取其本地 API，因此您可以关注挖矿状态、收益和功耗。
@@ -595,7 +595,7 @@ Matter 摄像头需要足够新的 Matter 服务器才能支持它们。只有�
 - **[Bosch SHC]** 在本版本中有了很大扩展。控制器的入侵检测系统现在是一个无需密码即可布防和撤防的警报控制面板，每个房间和每个加热回路都会获得一个 {% term climate "climate entity" %}，Light Control 微模块调光器会显示为 {% term lights %}。除此之外，还有烟雾探测器的自检按钮、Room Thermostat II 的传感器、Camera 360 和 Camera Eyes 的通知开关，以及一长串现在可以从 Home Assistant 更改的设置，例如移动、烟雾和振动灵敏度、恒温器显示屏、断电后的状态、温度偏移和 LED 亮度。感谢 [@mosandlt]！
 - **[HomematicIP Cloud]** 添加了一个识别按钮，可以让 {% term device %} 发出信号表明其所在位置，为墙壁恒温器添加了加热输出 {% term "binary sensor" %}，添加了带水浸报警传感器的供水截止阀，添加了 ELV-SH-DUSI 的距离和高度传感器，以及 HmIP-SMO230 的移动和照度实体。带 PIN 码的访问授权现在可以与 **Pull latch** {% term action %} 一起使用。感谢 [@lackas]！
 - **[Teslemetry]** 在上一版本的本地 Powerwall 支持基础上继续发展：电网和站点 {% term "binary sensor" "binary sensors" %}、太阳能组串传感器以及电池调度 {% term actions %} 现在直接通过您自己的网络从 Powerwall 获取。车辆新增了蓝牙二进制传感器和保持附件电源开启的按钮，Wall Connector 会报告其今日输送的电量。感谢 [@Bre77]！
-- **[Amazon Alexa]** 可以在 Echo Show 上显示摄像头的实时画面，适用于支持 <abbr title="Web Real-Time Communication">WebRTC</abbr> 的摄像头，可以直接显示或通过 [go2rtc](/integrations/go2rtc/) 显示。感谢 [@nolimit-labs]！
+- **[Amazon Alexa]** 可以在 Echo Show 上显示摄像头的实时画面，适用于支持 <abbr title="Web Real-Time Communication">WebRTC</abbr> 的摄像头，可以直接显示或通过 [go2rtc](/home-assistant/integrations/go2rtc/) 显示。感谢 [@nolimit-labs]！
 - **[Alexa Devices]** 现在支持 Amazon Echo Glow，包括亮度、颜色以及 **Campfire** 和 **Disco** 等作为效果的光效模式。通知可以携带标题，空气质量监测器也新增了其 LED 的开关。感谢 [@jamesonuk] 和 [@chemelli74]！
 - **[Midea]** 持续扩展：新增了带控制功能和进度传感器的洗衣机和烘干机、冰箱门 {% term "binary sensor" "binary sensors" %}、之前仍缺失的热水器实体、空气净化器的电源开关，以及除湿机的提示音开关。感谢 [@rokam]、[@jebentancour]、[@devPalacio] 和 [@vrpolice]！
 - **[MQTT]** {% term devices %} 可以拥有子设备，因此由多个部分组成的设备会分别显示每个部分。MQTT 实体编辑器还新增了测量单位选择器。感谢 [@jbouwh]！
@@ -855,7 +855,7 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量评级]
 
 本版本还包含更多内容。以下是一些值得一提的其他变更：
 
-- **关注氡气。** 氡气现在拥有自己的 {% term triggers %} 和 {% term condition %}，因此你可以例如在[氡气水平上升](/triggers/air_quality.radon_crossed_threshold/)时打开地下室风扇，或在运行 {% term automation %} 之前[检查氡气水平](/conditions/air_quality.is_radon_value/)。感谢 [@abmantis]！
+- **关注氡气。** 氡气现在拥有自己的 {% term triggers %} 和 {% term condition %}，因此你可以例如在[氡气水平上升](/home-assistant/triggers/air_quality.radon_crossed_threshold/)时打开地下室风扇，或在运行 {% term automation %} 之前[检查氡气水平](/home-assistant/conditions/air_quality.is_radon_value/)。感谢 [@abmantis]！
 - **更新后执行操作。** 新的 {% term trigger %} 会在 Home Assistant 更新后启动时触发 {% term automation %}，并告知你从哪个版本更新到了哪个版本。它在正常重启时不会触发。感谢 [@frenck]！
 - **一次性公开多个实体。** 在 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 下的表格中选择你想要的 {% term entities %}，然后从选择菜单中选择**公开给语音助手**或**停止公开给语音助手**。不再需要在公开对话框中逐个查找。感谢 [@jpbede]！
 - **用键盘切换到 YAML。** 按 Ctrl + Shift + Y（Mac 上为 Cmd + Shift + Y），即可在可视化编辑器和 {% term YAML %} 编辑器之间切换。它适用于自动化、脚本和场景编辑器，卡片和仪表盘编辑器，以及**设置** > **工具** > **动作**。你可以在键盘快捷键对话框的**其他**分类下找到它。感谢 [@Jump-333]！
@@ -865,11 +865,11 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量评级]
 - **让你的 AI 助手读取系统日志。** 使用 Home Assistant [LLM] API 的 AI 助手现在可以读取你的[系统日志]，从而帮助你排查问题。感谢 [@allenporter]！
 - **Template 中的热水器和媒体播放器。** [Template] 集成现在可以创建热水器和媒体播放器实体。Template {% term covers %} 还可以报告和设置它们的速度。感谢 [@lboue]、[@Petro31] 和 [@Bascht74]！
 - **在模板实体中使用触发器变量。** 基于触发器的模板实体现在可以使用其 {% term trigger %} 的变量。感谢 [@Petro31]！
-- **在除某一状态之外的任何状态时触发。** 在[状态触发器](/triggers/state/)中，**从**和**到**新增了**不等于**选项，因此 {% term automation %} 可以在 {% term entity %} 变为除你选择的那个状态之外的任何状态时启动。感谢 [@Skaronator]！
+- **在除某一状态之外的任何状态时触发。** 在[状态触发器](/home-assistant/triggers/state/)中，**从**和**到**新增了**不等于**选项，因此 {% term automation %} 可以在 {% term entity %} 变为除你选择的那个状态之外的任何状态时启动。感谢 [@Skaronator]！
 - **一次清除多行。** 标签、标签（label）、仪表盘和蓝图的表格新增了选择模式：勾选不再需要的行并一次性删除。Marketplace 也有此功能，用于卸载。感谢 [@DaanVervacke]！
 - **更易于无鼠标使用。** 数据表现在可以用键盘操作并被屏幕阅读器读取，仅图标徽章和磁贴图标拥有可访问名称，恒温器卡片也带有供屏幕阅读器使用的标签。感谢 [@wendevlin]、[@timmo001] 和 [@karwosts]！
-- **选择哪些客户端可以通过 HTTPS 连接。** [HTTP](/integrations/http/) 集成允许你选择 <abbr title="Transport Layer Security">TLS</abbr> 配置文件。**Intermediate v6** 是新的默认值，几乎适用于所有浏览器、应用和设备，而 **Modern v6** 仅接受 TLS 1.3。如果你的安装仍在使用较旧的配置文件，修复功能会提供当前的配置文件。感谢 [@Markus98]！
-- **能源仪表盘的更多功能。** 你可以将家中的总能耗添加到[能源仪表盘](/docs/energy/)，功率和设备图表的图例现在会显示每个来源的当前值。感谢 [@Jump-333]！
+- **选择哪些客户端可以通过 HTTPS 连接。** [HTTP](/home-assistant/integrations/http/) 集成允许你选择 <abbr title="Transport Layer Security">TLS</abbr> 配置文件。**Intermediate v6** 是新的默认值，几乎适用于所有浏览器、应用和设备，而 **Modern v6** 仅接受 TLS 1.3。如果你的安装仍在使用较旧的配置文件，修复功能会提供当前的配置文件。感谢 [@Markus98]！
+- **能源仪表盘的更多功能。** 你可以将家中的总能耗添加到[能源仪表盘](/home-assistant/docs/energy/)，功率和设备图表的图例现在会显示每个来源的当前值。感谢 [@Jump-333]！
 - **关注你的 Thread 和 Matter 网络。** Thread 网络信息已移至独立页面，Matter 网络拓扑图现在还会显示通过网桥连接到 Home Assistant 的 {% term devices %}。感谢 [@ovflowd] 和 [@mib1185]！
 
 ### 你的 AI 助手可以帮助排查问题
@@ -878,7 +878,7 @@ Home Assistant 的 <abbr title="Large language model">LLM</abbr> API 为兼容�
 
 本版本更进一步。助手可以查询你的系统信息、搜索可用的 {% term actions %} 并调用其中一个。它可以列出你的 {% term integrations %} 和 {% term reload %}。这使它成为一个能够对你的设置执行操作的存在，而不仅仅是读取，因此请只授予你愿意授予的访问权限，不要更多。你可以将 <abbr title="Model Context Protocol">MCP</abbr> 服务器设置为仅公开只读工具，并且 AI 对话现在只能由发起该对话的用户继续。
 
-[KNX](/integrations/knx/) 集成带来了自己的 LLM API，包含针对其报文存储、项目文件和数据点类型的工具。任何 LLM API 只有在管理员将其附加到对话代理或 MCP 服务器后才会可用。
+[KNX](/home-assistant/integrations/knx/) 集成带来了自己的 LLM API，包含针对其报文存储、项目文件和数据点类型的工具。任何 LLM API 只有在管理员将其附加到对话代理或 MCP 服务器后才会可用。
 
 感谢 [@balloob]、[@allenporter] 和 [@martinhoefling]！
 
@@ -1287,11 +1287,11 @@ Home Assistant 的 <abbr title="Large language model">LLM</abbr> API 为兼容�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解还可以去哪些地方寻求指导。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解还可以去哪些地方寻求指导。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接送到你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -1342,9 +1342,9 @@ AdGuard Home 集成的**查询日志**开关现在要求 AdGuard Home v0.107.30 
 
 当你通过不在本地网络上的 IP 地址（例如公共地址、全局 IPv6 地址或 Tailscale 地址(`100.64.0.0/10`)）访问 Home Assistant 时，浏览器中的地址现在必须与 Home Assistant 看到的请求来源地址相匹配。协议、主机和端口都必须匹配。如果不匹配，登录将失败并显示"Invalid client id"。以前，由于检查中的一个 bug，只要此类地址带有端口，就会被接受而无需该检查。
 
-大多数设置不受影响。直接通过此类地址打开 Home Assistant 仍然有效，你在 [HTTP](/integrations/http/) 集成中设置为受信任代理的反向代理也仍然有效，因为此时 Home Assistant 会使用转发的协议和主机。域名和本地网络 IP 地址的接受方式与以前相同。
+大多数设置不受影响。直接通过此类地址打开 Home Assistant 仍然有效，你在 [HTTP](/home-assistant/integrations/http/) 集成中设置为受信任代理的反向代理也仍然有效，因为此时 Home Assistant 会使用转发的协议和主机。域名和本地网络 IP 地址的接受方式与以前相同。
 
-如果你确实遇到"Invalid client id"，请将你的代理添加到 [HTTP](/integrations/http/) 集成的受信任代理中，或通过域名访问 Home Assistant。
+如果你确实遇到"Invalid client id"，请将你的代理添加到 [HTTP](/home-assistant/integrations/http/) 集成的受信任代理中，或通过域名访问 Home Assistant。
 
 （[@elupus] - [#186537]）（[@elupus] - [#186543]）（[Auth 文档]）
 
@@ -1806,7 +1806,7 @@ Rituals Perfume Genie 扩散器的**香薰余量**传感器现在报告百分比
 
 旧版 **Telegram** 通知平台（YAML 中的 `notify` 与 `platform: telegram`），已于 2025.11 弃用，现已被移除。其 `notify.<name>` 动作已不存在。
 
-请改用 [Telegram bot](/integrations/telegram_bot/#notifiers) 集成的通知实体：将每个聊天 ID 添加为您的 Telegram bot 的子条目，并使用 `notify.send_message` 动作发送消息，或使用 `telegram_bot` 动作发送照片、文档、键盘及其他选项。请从 {% term "`configuration.yaml`" %} 文件的 `notify` 部分中移除 `platform: telegram` 条目。如果配置仍然存在，Home Assistant 会显示一个修复问题。
+请改用 [Telegram bot](/home-assistant/integrations/telegram_bot/#notifiers) 集成的通知实体：将每个聊天 ID 添加为您的 Telegram bot 的子条目，并使用 `notify.send_message` 动作发送消息，或使用 `telegram_bot` 动作发送照片、文档、键盘及其他选项。请从 {% term "`configuration.yaml`" %} 文件的 `notify` 部分中移除 `platform: telegram` 条目。如果配置仍然存在，Home Assistant 会显示一个修复问题。
 
 ([@jbouwh] - [#188196]) ([Telegram 文档])
 
@@ -2021,4 +2021,4 @@ Xiaomi Miio 的灯光、开关和风扇动作现在需要显式指定目标。�
 
 ## 所有变更
 
-当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.11 完整更新日志](/changelogs/core-2026.11)。
+当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.11 完整更新日志](/home-assistant/changelogs/core-2026.11)。

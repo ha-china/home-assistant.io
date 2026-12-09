@@ -25,7 +25,7 @@ related:
 2. 在设备的物理 LCD 屏幕上，进入 **Settings** > **Wi-Fi**，找到密码和 IP 地址（如果手动设置）。
 
 {% tip %}
-建议使用通过 [Zeroconf](/integrations/zeroconf/) 的自动发现。自动发现时，Home Assistant 会使用设备主机名而非 IP 地址来配置集成，从而无需在路由器中设置静态 DHCP 租约。
+建议使用通过 [Zeroconf](/home-assistant/integrations/zeroconf/) 的自动发现。自动发现时，Home Assistant 会使用设备主机名而非 IP 地址来配置集成，从而无需在路由器中设置静态 DHCP 租约。
 {% endtip %}
 
 {% include integrations/config_flow.md %}

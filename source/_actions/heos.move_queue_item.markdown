@@ -8,7 +8,7 @@ related_actions:
   - heos.remove_from_queue
 ---
 
-使用此操作可重新排列 HEOS 媒体播放器的播放队列。你需要提供要移动的项目的队列 ID 以及要移动到的位置。可使用 [获取队列](/actions/heos.get_queue/) 操作查找队列 ID。
+使用此操作可重新排列 HEOS 媒体播放器的播放队列。你需要提供要移动的项目的队列 ID 以及要移动到的位置。可使用 [获取队列](/home-assistant/actions/heos.get_queue/) 操作查找队列 ID。
 
 {% include actions/ui_header.md %}
 
@@ -66,7 +66,7 @@ destination_position:
 
 ## 须知
 
-- 队列 ID 从 1 开始。请先使用 [获取队列](/actions/heos.get_queue/) 查找当前位置，因为项目移动时位置会发生变化。
+- 队列 ID 从 1 开始。请先使用 [获取队列](/home-assistant/actions/heos.get_queue/) 查找当前位置，因为项目移动时位置会发生变化。
 
 {% include actions/try_it.md %}
 

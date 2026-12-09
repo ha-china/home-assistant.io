@@ -72,7 +72,7 @@ name:
   type: string
   default: EnOcean binary sensor
 device_class:
-  description: 设置[设备的类别](/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
+  description: 设置[设备的类别](/home-assistant/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: device_class
 {% endconfiguration %}
@@ -166,7 +166,7 @@ name:
   type: string
   default: EnOcean sensor
 device_class:
-  description: 设置[设备的类别](/integrations/binary_sensor/)，改变前端显示的设备状态和图标。
+  description: 设置[设备的类别](/home-assistant/integrations/binary_sensor/)，改变前端显示的设备状态和图标。
   required: false
   type: device_class
   default: powersensor

@@ -15,12 +15,12 @@ related:
 历史图表卡片允许您为最多八个实体中的每个实体显示一个图表。
 
 <p class='img'>
-<img src='/images/dashboards/history_graph.png' alt='Screenshot of the history graph card for entities without a unit_of_measurement'>
+<img src='/home-assistant/images/dashboards/history_graph.png' alt='Screenshot of the history graph card for entities without a unit_of_measurement'>
 当传感器未定义 `unit_of_measurement` 时的历史图表卡片截图。
 </p>
 
 <p class='img'>
-<img src='/images/dashboards/history_graph_lines.png' alt='Screenshot of the history graph card for entities with a unit_of_measurement'>
+<img src='/home-assistant/images/dashboards/history_graph_lines.png' alt='Screenshot of the history graph card for entities with a unit_of_measurement'>
 当传感器定义了 `unit_of_measurement` 时的历史图表卡片截图。
 </p>
 
@@ -57,7 +57,7 @@ show_names:
   default: true
 label_position:
   required: false
-  description: "时间线图表中实体名称的位置。可以是 `side` 或 `below`。使用 `side` 时，名称显示在时间线旁边的一列中。使用 `below` 时，每个名称显示在其条形下方，类似于**历史**面板，并且每行占用更多空间。如果您[调整了卡片大小](/dashboards/cards/#resizing-a-card)，可能需要为其分配更多行。当 `show_names` 为 `false` 时无效。"
+  description: "时间线图表中实体名称的位置。可以是 `side` 或 `below`。使用 `side` 时，名称显示在时间线旁边的一列中。使用 `below` 时，每个名称显示在其条形下方，类似于**历史**面板，并且每行占用更多空间。如果您[调整了卡片大小](/home-assistant/dashboards/cards/#resizing-a-card)，可能需要为其分配更多行。当 `show_names` 为 `false` 时无效。"
   type: string
   default: side
 logarithmic_scale:
@@ -96,7 +96,7 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 color:
   required: false
@@ -135,7 +135,7 @@ entities:
     name: "Attic"
 ```
 
-您无需为每个实体输入名称，可以使用[名称对象](/dashboards/naming/#name-object)从区域、设备或实体构建名称。此示例在图例中显示每个传感器的区域，而不是以设备名称开头的默认名称。如果您以后重命名区域，图例会自动更新。
+您无需为每个实体输入名称，可以使用[名称对象](/home-assistant/dashboards/naming/#name-object)从区域、设备或实体构建名称。此示例在图例中显示每个传感器的区域，而不是以设备名称开头的默认名称。如果您以后重命名区域，图例会自动更新。
 
 ```yaml
 type: history-graph

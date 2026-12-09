@@ -11,15 +11,15 @@ ha_domain: fluss
 - 一个已[物理连接到您的电器](https://support.fluss.io/portal/en/kb/articles/fluss-installation-guide)的 Fluss+ 设备，例如车库门开门器。
 - 一个已[认领](https://support.fluss.io/portal/en/kb/articles/claiming-a-fluss)并[连接到 Wi-Fi](https://support.fluss.io/portal/en/kb/articles/how-to-connect-the-fluss-to-wi-fi)的 Fluss+ 设备。
 - 用于您的 Fluss+ 设备的 [API 密钥](https://support.fluss.io/portal/en/kb/articles/how-to-get-an-api-key-on-fluss-plus)。
-- 一个已设置并运行的 [Home Assistant 实例](/installation/)。
-- _（可选）_ [远程访问](/link/)，以便从任何地方访问您的 Fluss+ 设备。
+- 一个已设置并运行的 [Home Assistant 实例](/home-assistant/installation/)。
+- _（可选）_ [远程访问](/home-assistant/link/)，以便从任何地方访问您的 Fluss+ 设备。
 
 {% important %}
 为您的 Home Assistant 实例启用远程访问——无论是通过端口转发、隧道、DuckDNS 还是任何其他方法——都会将您的系统暴露到互联网。这会增加未经授权访问、安全入侵或已连接设备（包括您的 Fluss+ 控制装置）遭到入侵的风险。
 
 对于因配置不当、漏洞、弱凭据或外部攻击而可能导致的任何安全问题、数据丢失、设备未经授权控制、财产损失、人身伤害或其他后果，我们概不负责。
 
-只有在您完全了解风险并已实施强安全措施（例如 HTTPS、多因素认证、IP 封禁、定期更新，并且最好使用 VPN 或 [Home Assistant Link](/link/) 而不是直接暴露）时，才应设置远程访问。
+只有在您完全了解风险并已实施强安全措施（例如 HTTPS、多因素认证、IP 封禁、定期更新，并且最好使用 VPN 或 [Home Assistant Link](/home-assistant/link/) 而不是直接暴露）时，才应设置远程访问。
 
 请完全自行承担风险。如有疑问，请让 Home Assistant 仅在本地运行，避免将其暴露到远程。
 {% endimportant %}

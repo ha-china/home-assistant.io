@@ -24,7 +24,7 @@ ha_domain: hyperion
 
 ## 灯光实体
 
-默认的灯光实体会在集成设置期间配置的优先级上向 Hyperion 发送数据。关闭时，它会再次清除已配置的优先级。在 Hyperion 中配置的独立于 Home Assistant 的其他灯光来源可能仍处于活动状态并继续发光。要完全关闭灯光输出（无论活动的灯光来源如何），您可以启用充当全局开关的 LED 设备实体（参见[用于更高扩展性和互操作性的实体](/integrations/hyperion/#entities-for-higher-extensibility-and-interoperability)）。
+默认的灯光实体会在集成设置期间配置的优先级上向 Hyperion 发送数据。关闭时，它会再次清除已配置的优先级。在 Hyperion 中配置的独立于 Home Assistant 的其他灯光来源可能仍处于活动状态并继续发光。要完全关闭灯光输出（无论活动的灯光来源如何），您可以启用充当全局开关的 LED 设备实体（参见[用于更高扩展性和互操作性的实体](/home-assistant/integrations/hyperion/#entities-for-higher-extensibility-and-interoperability)）。
 
 ## 效果
 

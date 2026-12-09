@@ -22,7 +22,7 @@ ha_release: '2024.1'
 
 ### 前提条件
 
-要在 Home Assistant 中使用 DROP，您必须已经配置好 [MQTT](/integrations/mqtt/) 平台。
+要在 Home Assistant 中使用 DROP，您必须已经配置好 [MQTT](/home-assistant/integrations/mqtt/) 平台。
 
 要启用 DROP 集成，请使用 DROP Connect 应用将您的 DROP Hub 连接到您的 MQTT broker：
 

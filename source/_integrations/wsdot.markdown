@@ -44,7 +44,7 @@ travel_time:
 
 <p class='img'>
     <img
-        src='/images/screenshots/wsdot_sensor.png'
+        src='/home-assistant/images/screenshots/wsdot_sensor.png'
         alt='screenshot of a travel duration x time of day graph showing that the I-90 Eastbound HOV lane from Seattle to Bellevue has held steady at 11 minutes for the last 16 minutes'
     />
 </p>
@@ -69,8 +69,8 @@ travel_time:
 如果这里的提示都无法解决您的问题，欢迎
 [提交错误报告](https://github.com/home-assistant/core/issues/new?template=bug_report.yml&integration_name=wsdot&integration_link=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fwsdot)
 并尽可能附上
-[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)和
-[诊断数据](/integrations/diagnostics)。
+[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)和
+[诊断数据](/home-assistant/integrations/diagnostics)。
 
 ### 无法设置设备
 

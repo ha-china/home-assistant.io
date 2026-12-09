@@ -17,7 +17,7 @@ related_functions:
 
 `sha256` 模板函数计算字符串的 SHA256 哈希值，并以十六进制字符串的形式返回结果。SHA256 生成 256 位（64 个十六进制字符）的哈希值，是 SHA-2 加密哈希函数家族的一员。
 
-这是一个用途广泛的通用哈希函数，适合用于生成安全标识符、验证数据完整性或创建唯一键。SHA256 被广泛使用，并且在大多数应用场景中被认为是安全的。如需更长的哈希，请使用 [`sha512`](/template-functions/sha512/)。如需更短（但安全性较低）的哈希，请参阅 [`md5`](/template-functions/md5/) 或 [`sha1`](/template-functions/sha1/)。
+这是一个用途广泛的通用哈希函数，适合用于生成安全标识符、验证数据完整性或创建唯一键。SHA256 被广泛使用，并且在大多数应用场景中被认为是安全的。如需更长的哈希，请使用 [`sha512`](/home-assistant/template-functions/sha512/)。如需更短（但安全性较低）的哈希，请参阅 [`md5`](/home-assistant/template-functions/md5/) 或 [`sha1`](/home-assistant/template-functions/sha1/)。
 
 {% include template_functions/usage.md %}
 

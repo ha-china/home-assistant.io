@@ -20,7 +20,7 @@ YAML 是一种简单的文本格式，Home Assistant 将其作为可选的高级
 
 了解更多：
 
-- [`configuration.yaml`](/docs/configuration/)
-- [YAML 语法](/docs/configuration/yaml/)
-- [添加集成](/getting-started/integration/)
-- [自动化 Home Assistant](/docs/automation/)
+- [`configuration.yaml`](/home-assistant/docs/configuration/)
+- [YAML 语法](/home-assistant/docs/configuration/yaml/)
+- [添加集成](/home-assistant/getting-started/integration/)
+- [自动化 Home Assistant](/home-assistant/docs/automation/)

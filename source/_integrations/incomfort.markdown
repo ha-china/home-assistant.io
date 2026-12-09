@@ -60,7 +60,7 @@ password:
 
 ### 用于诊断的传感器
 
-请注意，**所有**传感器[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+请注意，**所有**传感器[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **传感器**
   - 锅炉压力：指示锅炉的压力。

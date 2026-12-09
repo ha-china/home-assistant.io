@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-07-0.49/components.png
 ---
 
-<a href='/integrations/#version/0.49'><img src='/images/blog/2017-07-0.49/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.49'><img src='/home-assistant/images/blog/2017-07-0.49/components.png' style='border: 0;box-shadow: none;'></a>
 
 # 我们有了主题 🎨👩‍🎨
 
@@ -29,7 +29,7 @@ frontend:
 主题定义完成后，使用新的前端服务 `frontend.set_theme` 来激活它。更多信息请参阅[文档][frontend docs]。
 
 <p class='img'>
-<img src='/images/blog/2017-07-0.49/green-theme.png' alt='Screenshot of a green dashboard'>
+<img src='/home-assistant/images/blog/2017-07-0.49/green-theme.png' alt='Screenshot of a green dashboard'>
 绿色仪表盘的截图
 </p>
 

@@ -9,11 +9,11 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2025-01-backups/art.jpg
 ---
-<img src='/images/blog/2025-01-backups/art.jpg' alt="3 2 1 backup">
+<img src='/home-assistant/images/blog/2025-01-backups/art.jpg' alt="3 2 1 backup">
 
 Home Assistant 是一款强大的工具，可以通过家庭自动化为您节省时间和金钱。家中许多相当重要的事物，从供暖到自动喂鱼器，都需要依赖它。然而，随着您的配置日益复杂，维护它——也就是我们所说的"数字家务"——可能成为一项耗时的工作。备份是这项维护工作的关键部分，却常常被忽视，尤其是新用户，往往直到灾难降临、为时已晚才意识到其重要性。
 
-为了让备份变得轻松省事，我们在[最新版本的 Home Assistant](/blog/2025/01/03/release-20251/) 中引入了全新的自动化和异地备份功能。这些改进将使保护您的配置比以往任何时候都更加容易。在新年伊始，我们鼓励您立下一个简单却至关重要的目标：定期备份数据。借助我们的新工具，只需五分钟即可完成设置，并带来长久的安心。
+为了让备份变得轻松省事，我们在[最新版本的 Home Assistant](/home-assistant/blog/2025/01/03/release-20251/) 中引入了全新的自动化和异地备份功能。这些改进将使保护您的配置比以往任何时候都更加容易。在新年伊始，我们鼓励您立下一个简单却至关重要的目标：定期备份数据。借助我们的新工具，只需五分钟即可完成设置，并带来长久的安心。
 
 请在下方了解更多关于我们备份功能的信息，或者立即[更新](https://my.home-assistant.io/redirect/updates/)并访问[备份](https://my.home-assistant.io/redirect/backup/)页面开始使用。
 
@@ -34,11 +34,11 @@ Home Assistant 是一款强大的工具，可以通过家庭自动化为您节�
 - 测试备份以确保其可用
 - 明确备份的保留时长
 
-为了支持这些最佳实践，我们努力推出了自动备份功能，并与异地备份位置提供商（如 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud））实现了无缝集成。这些更新是[我们 2024 年路线图](/blog/2024/06/12/roadmap-2024h1/#home-assistant-link-peace-of-mind)的一部分，通过实施稳健的备份策略，让为用户提供安心保障比以往任何时候都更加容易，并让您的智能家居顺畅运行。
+为了支持这些最佳实践，我们努力推出了自动备份功能，并与异地备份位置提供商（如 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud））实现了无缝集成。这些更新是[我们 2024 年路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/#home-assistant-link-peace-of-mind)的一部分，通过实施稳健的备份策略，让为用户提供安心保障比以往任何时候都更加容易，并让您的智能家居顺畅运行。
 
 ## 备份从未如此简单
 
-<img src='/images/blog/2025-01-backups/backups.png' style='border: 0;box-shadow: none;' alt="the backup page">
+<img src='/home-assistant/images/blog/2025-01-backups/backups.png' style='border: 0;box-shadow: none;' alt="the backup page">
 
 Home Assistant 的备份功能非常出色，可以备份所有设置和附加组件，让恢复过程宛如魔法。它甚至可以在不同的 CPU 架构之间使用！直到最近，在 Home Assistant 中建立 3-2-1 备份策略还并非完全简单直接。这在 Home Assistant 2025.1 中得到了改变，我们通过三项重要的新功能提升了备份体验。
 
@@ -48,31 +48,31 @@ Home Assistant 的备份功能非常出色，可以备份所有设置和附加�
 
 ### 使用备份向导开始
 
-<img src='/images/blog/2025-01-backups/wizard.png' style='border: 0;box-shadow: none;' alt="the backup wizard">
+<img src='/home-assistant/images/blog/2025-01-backups/wizard.png' style='border: 0;box-shadow: none;' alt="the backup wizard">
 
 Home Assistant 2025.1 中的新自动备份功能附带了一个全新、易于使用的备份向导。只需点击几下，您就可以按定期计划备份您的 Home Assistant 系统，并轻松选择备份的存储位置。新用户将会看到向导提示，以确保他们设置好自动加密备份。选择推荐设置即可确保每晚进行一次备份、保留三份备份，并将其上传到所有可用位置。
 
 ### 备份位置
 
-<img src='/images/blog/2025-01-backups/locations.png' style='border: 0;box-shadow: none;' alt="backup locations">
+<img src='/home-assistant/images/blog/2025-01-backups/locations.png' style='border: 0;box-shadow: none;' alt="backup locations">
 
-发布时只有少数几个备份位置可用，但我们已经让开发者能够轻松集成更多位置，因此预计后续会有很多选择。作为[我们的路线图](/blog/2024/06/12/roadmap-2024h1/#next-priority-encrypted-cloud-backup)中重新聚焦智能家居韧性的一部分，云备份已添加到 [Home Assistant Link](/cloud/)，所有订阅者从第一天起即可使用，无需额外付费。它只存储最新的备份，且必须小于 5GB（如果备份过大无法上传，您会收到通知进行修复）。如果您丢失了其他备份，随时可以前往[您的 Link 账户页面](https://account.nabucasa.com/)下载最新备份。
+发布时只有少数几个备份位置可用，但我们已经让开发者能够轻松集成更多位置，因此预计后续会有很多选择。作为[我们的路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/#next-priority-encrypted-cloud-backup)中重新聚焦智能家居韧性的一部分，云备份已添加到 [Home Assistant Link](/home-assistant/cloud/)，所有订阅者从第一天起即可使用，无需额外付费。它只存储最新的备份，且必须小于 5GB（如果备份过大无法上传，您会收到通知进行修复）。如果您丢失了其他备份，随时可以前往[您的 Link 账户页面](https://account.nabucasa.com/)下载最新备份。
 
 像这种增强版备份能力这样的 Home Assistant 新功能，只有依靠 Home Assistant Link 订阅者的资金支持才得以实现。在不增加额外费用的情况下为订阅添加备份功能，是我们对他们持续支持最起码的感谢。
 
 ### 默认安全
 
-<img src='/images/blog/2025-01-backups/encrypt.png' style='border: 0;box-shadow: none;' alt="Encryption key page">
+<img src='/home-assistant/images/blog/2025-01-backups/encrypt.png' style='border: 0;box-shadow: none;' alt="Encryption key page">
 
 备份包含所有 Home Assistant 数据，包括智能家居中每个已集成设备的所有密钥，以及您生活方式的历史记录。这些数据的安全至关重要。通过自动备份和我们倡导的 3-2-1 方式，我们鼓励用户将备份存储在异地。这就是为什么所有自动备份都经过完全加密。
 
-当用户配置自动备份时，系统会显示加密密钥，并提供下载应急工具包的选项。应急工具包包含所有重要信息，包括[如何使用它恢复备份的说明](/more-info/backup-emergency-kit)的链接。如果您不小心删除了应急工具包，可以在[备份配置页面](https://my.home-assistant.io/redirect/backup/)重新下载。
+当用户配置自动备份时，系统会显示加密密钥，并提供下载应急工具包的选项。应急工具包包含所有重要信息，包括[如何使用它恢复备份的说明](/home-assistant/more-info/backup-emergency-kit)的链接。如果您不小心删除了应急工具包，可以在[备份配置页面](https://my.home-assistant.io/redirect/backup/)重新下载。
 
 #### 将 3-2-1 应用于您的备份
 
 <lite-youtube videoid="nSSkMVBqChM" videotitle="How to setup automatic backups"></lite-youtube>
 
-请观看上面的视频教程，或阅读我们的文档，了解更多关于设置[自动和异地备份](/integrations/backup/)的信息。
+请观看上面的视频教程，或阅读我们的文档，了解更多关于设置[自动和异地备份](/home-assistant/integrations/backup/)的信息。
 
 ## 结语
 

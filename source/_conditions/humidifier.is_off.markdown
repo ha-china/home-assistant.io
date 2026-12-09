@@ -59,7 +59,7 @@ behavior:
   default: any
 for:
   description: >
-    加湿器在条件通过前必须连续关闭多长时间。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受的格式列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
+    加湿器在条件通过前必须连续关闭多长时间。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受的格式列表，请参阅[自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -72,7 +72,7 @@ for:
 ## 须知
 
 {% include conditions/unavailable_targets.md entities="humidifiers" %}
-- 若要以加湿器处于开启状态作为自动化门槛，请改用[加湿器已开启](/conditions/humidifier.is_on/)。
+- 若要以加湿器处于开启状态作为自动化门槛，请改用[加湿器已开启](/home-assistant/conditions/humidifier.is_on/)。
 
 {% include conditions/try_it.md %}
 

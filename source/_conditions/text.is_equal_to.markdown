@@ -5,7 +5,7 @@ domain: text
 description: "测试一个或多个文本实体是否等于指定值。"
 ---
 
-当文本（text）{% term entity %}持有特定值时，**文本等于**条件通过。它同时适用于[文本](/integrations/text/)实体和[文本辅助元素](/integrations/input_text/)。可用它根据存储的备注对自动化进行分支，仅在设备报告已知状态字符串时继续，或检查代码辅助元素是否与预期值匹配。
+当文本（text）{% term entity %}持有特定值时，**文本等于**条件通过。它同时适用于[文本](/home-assistant/integrations/text/)实体和[文本辅助元素](/home-assistant/integrations/input_text/)。可用它根据存储的备注对自动化进行分支，仅在设备报告已知状态字符串时继续，或检查代码辅助元素是否与预期值匹配。
 
 {% include conditions/ui_header.md %}
 
@@ -63,7 +63,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 条件通过时实体必须已持有该值的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 条件通过时实体必须已持有该值的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -77,7 +77,7 @@ for:
 
 - 比较是精确且区分大小写的：`Away` 和 `away` 不相等。
 {% include conditions/unavailable_targets.md entities="text entities" %}
-- 若要在文本值发生变化时做出反应，而不是测试当前值，请使用[文本已更改](/triggers/text.changed/)触发器。
+- 若要在文本值发生变化时做出反应，而不是测试当前值，请使用[文本已更改](/home-assistant/triggers/text.changed/)触发器。
 
 {% include conditions/try_it.md %}
 

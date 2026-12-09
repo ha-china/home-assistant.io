@@ -26,7 +26,7 @@ og_image: /images/blog/2020-11-06-android-300-release/Companion.png
 
 
 <p class='img'>
-<img src='/images/blog/2020-11-06-android-300-release/onboarding.png' alt='Screenshot of the new onboarding flow'></a>
+<img src='/home-assistant/images/blog/2020-11-06-android-300-release/onboarding.png' alt='Screenshot of the new onboarding flow'></a>
 新引导流程的截图。
 </p>
 
@@ -49,7 +49,7 @@ og_image: /images/blog/2020-11-06-android-300-release/Companion.png
 
 
 <p class='img'>
-<img src='/images/blog/2020-11-06-android-300-release/location_sensor_settings.png' alt='Screenshot of location settings'></a>
+<img src='/home-assistant/images/blog/2020-11-06-android-300-release/location_sensor_settings.png' alt='Screenshot of location settings'></a>
 位置设置的截图。
 </p>
 
@@ -78,7 +78,7 @@ og_image: /images/blog/2020-11-06-android-300-release/Companion.png
 
 
 <p class='img'>
-<img src='/images/blog/2020-11-06-android-300-release/power_menu.png' alt='Screenshot of power menu'></a>
+<img src='/home-assistant/images/blog/2020-11-06-android-300-release/power_menu.png' alt='Screenshot of power menu'></a>
 电源菜单的截图。
 </p>
 
@@ -99,7 +99,7 @@ og_image: /images/blog/2020-11-06-android-300-release/Companion.png
 我们还花时间改进了其他所有方面，最显著的是"应用配置"内部：
 
 <p class='img'>
-<img src='/images/blog/2020-11-06-android-300-release/settings.png' alt='Screenshot of settings'></a>
+<img src='/home-assistant/images/blog/2020-11-06-android-300-release/settings.png' alt='Screenshot of settings'></a>
 设置的截图。
 </p>
 
@@ -111,7 +111,7 @@ og_image: /images/blog/2020-11-06-android-300-release/Companion.png
 - 一个新的小组件，用于控制任何[媒体播放器](https://companion.home-assistant.io/docs/integrations/android-widgets#media-player)
 
 <p class='img'>
-<img src='/images/blog/2020-11-06-android-300-release/media_player_widget.png' alt='Screenshot of media player widget'></a>
+<img src='/home-assistant/images/blog/2020-11-06-android-300-release/media_player_widget.png' alt='Screenshot of media player widget'></a>
 媒体播放器小组件的截图。
 </p>
 

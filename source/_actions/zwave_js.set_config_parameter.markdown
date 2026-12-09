@@ -7,7 +7,7 @@ related_actions:
   - zwave_js.bulk_set_partial_config_parameters
 ---
 
-使用此动作更改 Z-Wave 设备上的配置参数，例如设置 LED 行为、移动灵敏度或开关的亮度渐变速率。若要在一次调用中更改共享同一参数编号的多个部分参数，请改用[批量设置部分配置参数](/actions/zwave_js.bulk_set_partial_config_parameters/)动作。
+使用此动作更改 Z-Wave 设备上的配置参数，例如设置 LED 行为、移动灵敏度或开关的亮度渐变速率。若要在一次调用中更改共享同一参数编号的多个部分参数，请改用[批量设置部分配置参数](/home-assistant/actions/zwave_js.bulk_set_partial_config_parameters/)动作。
 
 您可以将此动作指向一个或多个实体（entity）、设备（device）或区域（area）。至少必须提供其中一项。
 

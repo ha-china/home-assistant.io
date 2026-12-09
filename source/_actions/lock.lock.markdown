@@ -70,7 +70,7 @@ code:
 
 - 有些锁需要代码，有些则不需要。
 - 锁可能已经由其集成配置了默认代码。
-- 要执行相反动作，请使用[解锁](/actions/lock.unlock/)。
+- 要执行相反动作，请使用[解锁](/home-assistant/actions/lock.unlock/)。
 
 {% include actions/try_it.md %}
 

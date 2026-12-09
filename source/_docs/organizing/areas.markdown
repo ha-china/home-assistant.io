@@ -17,9 +17,9 @@ related:
 
 Home Assistant 中的区域（area）是对 {% term devices %} 和 {% term entities %} 的逻辑分组，旨在与您家中物理世界的区域（或房间）相对应。区域允许您通过一个动作来控制整组设备。
 
-例如，“客厅”区域将您客厅中的设备和实体分组在一起。这样您就可以通过一个动作关闭客厅的所有灯光。要了解当您选择一个区域时 Home Assistant 会包含哪些实体，请参阅[自动化目标](/docs/automation/targets/)。
+例如，“客厅”区域将您客厅中的设备和实体分组在一起。这样您就可以通过一个动作关闭客厅的所有灯光。要了解当您选择一个区域时 Home Assistant 会包含哪些实体，请参阅[自动化目标](/home-assistant/docs/automation/targets/)。
 
-区域可以分配给 {% term floors %}。区域还可用于自动生成卡片，例如[区域卡片](/dashboards/area/)。
+区域可以分配给 {% term floors %}。区域还可用于自动生成卡片，例如[区域卡片](/home-assistant/dashboards/area/)。
 
 ## 创建区域
 
@@ -30,13 +30,13 @@ Home Assistant 中的区域（area）是对 {% term devices %} 和 {% term entit
    - 为区域指定一个**名称**（必填）。
    - 在**图标**下，从 [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/) 中选择一个图标。
    - 在**楼层**下，将区域分配给一个楼层。
-     - 如果您尚未创建楼层，可以[创建新楼层](/docs/organizing/floors/#creating-a-floor)。
+     - 如果您尚未创建楼层，可以[创建新楼层](/home-assistant/docs/organizing/floors/#creating-a-floor)。
    - 在**添加标签**下，添加 {% term labels %}。
    - 选择**添加图片**以添加代表该区域的图像。
    - 在**别名**下，添加替代名称。
-     - 别名是[语音助手](/voice_control/aliases/)中用于指代区域、实体或楼层的替代名称。
+     - 别名是[语音助手](/home-assistant/voice_control/aliases/)中用于指代区域、实体或楼层的替代名称。
 
-    ![创建区域对话框](/images/organizing/create_area_01.png)
+    ![创建区域对话框](/home-assistant/images/organizing/create_area_01.png)
 3. 选择**创建**。
    - 结果：新区域已创建。
 
@@ -73,7 +73,7 @@ Assigning an entity its own area also has these effects:
   To make the entity follow the area of its device again, turn on **Use device area** in the entity settings.
 - By default, the entity is shown with its own name, without the name of its device.
   For example, the `Outdoor temperature` sensor of a device called `Heating controller` is shown as `Outdoor temperature` instead of `Heating controller Outdoor temperature`.
-  For more information, refer to [Default name](/dashboards/naming/#default-name).
+  For more information, refer to [Default name](/home-assistant/dashboards/naming/#default-name).
 
 ## Assigning an area to multiple items
 
@@ -82,10 +82,10 @@ Assigning an entity its own area also has these effects:
 1. 根据您要分配的内容，前往以下页面之一：
    - 对于自动化、脚本或场景，前往 {% my automations title="**设置** > **自动化与场景**" %} 并打开相应的标签页。
    - 对于设备，前往 {% my devices title="**设置** > **设备与服务** > **设备**" %}。
-2. 可选：要仅列出尚未分配区域的项目，请按**无区域**[筛选表格](/docs/organizing/tables#filtering-items-in-a-table)。
-3. 在列表中，[选择所有](/docs/organizing/tables#selecting-multiple-items-in-a-table)您要分配到某个区域的项目。
+2. 可选：要仅列出尚未分配区域的项目，请按**无区域**[筛选表格](/home-assistant/docs/organizing/tables#filtering-items-in-a-table)。
+3. 在列表中，[选择所有](/home-assistant/docs/organizing/tables#selecting-multiple-items-in-a-table)您要分配到某个区域的项目。
 
-    ![显示如何将多个设备分配到某个区域的截图](/images/organizing/area_assign_devices.png)
+    ![显示如何将多个设备分配到某个区域的截图](/home-assistant/images/organizing/area_assign_devices.png)
 
 4. 在右上角，选择**移动到区域**，并从列表中选择目标区域。
 
@@ -97,7 +97,7 @@ Assigning an entity its own area also has these effects:
 2. 选择**设备**磁贴。
 3. 对于您的设备，选择**分配区域**，并从列表中选择目标区域。
 
-   ![概览仪表盘上设备卡片的截图，显示未分配设备的分配区域操作](/images/organizing/devices-dashboard-assign-area.png)
+   ![概览仪表盘上设备卡片的截图，显示未分配设备的分配区域操作](/home-assistant/images/organizing/devices-dashboard-assign-area.png)
 
 ## 编辑区域
 
@@ -108,11 +108,11 @@ Assigning an entity its own area also has these effects:
    - 编辑区域**名称**。
    - 在**图标**下，从 [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/) 中选择一个图标。
    - 在**楼层**下，将区域分配给一个楼层。
-     - 如果您尚未创建楼层，可以[创建新楼层](/docs/organizing/floors/#creating-a-floor)。
+     - 如果您尚未创建楼层，可以[创建新楼层](/home-assistant/docs/organizing/floors/#creating-a-floor)。
    - 在**添加标签**下，添加或移除 {% term labels %}。
    - 选择**添加图片**以添加代表该区域的图像。
    - 在**别名**下，添加替代名称。
-     - 别名是[语音助手](/voice_control/aliases/)中用于指代区域、实体或楼层的替代名称。
+     - 别名是[语音助手](/home-assistant/voice_control/aliases/)中用于指代区域、实体或楼层的替代名称。
    - 在**相关传感器**下，选择代表该区域的**温度传感器**和**湿度传感器**。
 
 ## 从区域仪表盘编辑区域
@@ -130,7 +130,7 @@ Assigning an entity its own area also has these effects:
 
 ## 将吸尘器发送到指定区域
 
-如果您的吸尘器支持区域清扫，您可以[设置自动化以将吸尘器发送到特定区域](/integrations/vacuum/#creating-an-automation-to-send-the-vacuum-to-clean-specific-areas)。
+如果您的吸尘器支持区域清扫，您可以[设置自动化以将吸尘器发送到特定区域](/home-assistant/integrations/vacuum/#creating-an-automation-to-send-the-vacuum-to-clean-specific-areas)。
 
 ## 删除区域
 
@@ -167,7 +167,7 @@ Decide whether the entity should stay the main entity of its device, or have its
      The entity is then in the same area as its device, and is still shown with the name of the device.
    - To keep the entity in its own area, turn off **Main entity of the device**, and enter a **Name** for the entity.
      The entity then keeps its own area, and is shown with its own name, without the name of the device.
-     For more information, refer to [Recommendations on entity naming and related elements](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
+     For more information, refer to [Recommendations on entity naming and related elements](/home-assistant/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
 3. Select **Update**.
    - Result: The repair goes away.
 

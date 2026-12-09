@@ -26,4 +26,4 @@ OwnTone 集成会将数据库中的播放列表视为源。可以在集成的配
 
 ## Spotify
 
-OwnTone 集成支持通过 [Spotify 集成](/integrations/spotify) 进行媒体浏览。但是，要播放 Spotify 内容，您的 OwnTone 实例必须已登录 Spotify。这可以通过 OwnTone 自己的网页界面完成。更多详情，请参阅 [OwnTone 关于 Spotify 的说明](https://owntone.github.io/owntone-server/integrations/spotify/#spotify)。您应该为 OwnTone 服务器和 Home Assistant 的 [Spotify 集成](/integrations/spotify) 登录同一个 Spotify 账户。
+OwnTone 集成支持通过 [Spotify 集成](/home-assistant/integrations/spotify) 进行媒体浏览。但是，要播放 Spotify 内容，您的 OwnTone 实例必须已登录 Spotify。这可以通过 OwnTone 自己的网页界面完成。更多详情，请参阅 [OwnTone 关于 Spotify 的说明](https://owntone.github.io/owntone-server/integrations/spotify/#spotify)。您应该为 OwnTone 服务器和 Home Assistant 的 [Spotify 集成](/home-assistant/integrations/spotify) 登录同一个 Spotify 账户。

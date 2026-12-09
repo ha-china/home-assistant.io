@@ -71,7 +71,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
@@ -80,7 +80,7 @@ availability_mode:
   type: string
   default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
@@ -92,7 +92,7 @@ brightness_command_topic:
   required: false
   type: string
 brightness_command_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `brightness_command_topic` 的消息。可用变量：`value`。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `brightness_command_topic` 的消息。可用变量：`value`。"
   required: false
   type: template
 brightness_scale:
@@ -105,7 +105,7 @@ brightness_state_topic:
   required: false
   type: string
 brightness_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取亮度值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取亮度值。"
   required: false
   type: template
 color_mode_state_topic:
@@ -113,11 +113,11 @@ color_mode_state_topic:
   required: false
   type: string
 color_mode_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取颜色模式。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取颜色模式。"
   required: false
   type: template
 color_temp_command_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `color_temp_command_topic` 的消息。可用变量：`value`。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `color_temp_command_topic` 的消息。可用变量：`value`。"
   required: false
   type: template
 color_temp_command_topic:
@@ -134,7 +134,7 @@ color_temp_state_topic:
   required: false
   type: string
 color_temp_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取色温值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取色温值。"
   required: false
   type: template
 command_topic:
@@ -147,7 +147,7 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
   required: false
   type: boolean
   default: true
@@ -169,7 +169,7 @@ effect_command_topic:
   required: false
   type: string
 effect_command_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `effect_command_topic` 的消息。可用变量：`value`。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `effect_command_topic` 的消息。可用变量：`value`。"
   required: false
   type: template
 effect_list:
@@ -181,7 +181,7 @@ effect_state_topic:
   required: false
   type: string
 effect_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取效果值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取效果值。"
   required: false
   type: template
 group:
@@ -189,7 +189,7 @@ group:
   required: false
   type: list
 hs_command_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `hs_command_topic` 的消息。可用变量：`hue` 和 `sat`。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `hs_command_topic` 的消息。可用变量：`hue` 和 `sat`。"
   required: false
   type: template
 hs_command_topic:
@@ -204,19 +204,19 @@ hs_state_topic:
   required: false
   type: string
 hs_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 HS 值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取 HS 值。"
   required: false
   type: template
 icon:
-  description: "实体的[图标](/integrations/homeassistant/#icon)。"
+  description: "实体的[图标](/home-assistant/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `json_attributes_topic` 上收到的消息中提取 JSON 字典。使用示例可参见 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `json_attributes_topic` 上收到的消息中提取 JSON 字典。使用示例可参见 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration)文档。"
   required: false
   type: template
 json_attributes_topic:
-  description: 用于接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。使用示例可参见 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档。
+  description: 用于接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。使用示例可参见 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档。
   required: false
   type: string
 max_kelvin:
@@ -293,7 +293,7 @@ payload_on:
   type: string
   default: "ON"
 platform:
-  description: 必须为 `light`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  description: 必须为 `light`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
@@ -307,7 +307,7 @@ retain:
   type: boolean
   default: false
 rgb_command_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `rgb_command_topic` 的消息。可用变量：`red`、`green` 和 `blue`。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `rgb_command_topic` 的消息。可用变量：`red`、`green` 和 `blue`。"
   required: false
   type: template
 rgb_command_topic:
@@ -319,11 +319,11 @@ rgb_state_topic:
   required: false
   type: string
 rgb_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 RGB 值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取 RGB 值。"
   required: false
   type: template
 rgbw_command_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `rgbw_command_topic` 的消息。可用变量：`red`、`green`、`blue` 和 `white`。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `rgbw_command_topic` 的消息。可用变量：`red`、`green`、`blue` 和 `white`。"
   required: false
   type: template
 rgbw_command_topic:
@@ -335,11 +335,11 @@ rgbw_state_topic:
   required: false
   type: string
 rgbw_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 RGBW 值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取 RGBW 值。"
   required: false
   type: template
 rgbww_command_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `rgbww_command_topic` 的消息。可用变量：`red`、`green`、`blue`、`cold_white` 和 `warm_white`。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `rgbww_command_topic` 的消息。可用变量：`red`、`green`、`blue`、`cold_white` 和 `warm_white`。"
   required: false
   type: template
 rgbww_command_topic:
@@ -351,7 +351,7 @@ rgbww_state_topic:
   required: false
   type: string
 rgbww_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 RGBWW 值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取 RGBWW 值。"
   required: false
   type: template
 schema:
@@ -364,7 +364,7 @@ state_topic:
   required: false
   type: string
 state_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取状态值。模板应返回由 `payload_on`（默认为 \"ON\"）和 `payload_off`（默认为 \"OFF\"）设置定义的值，或 \"None\"。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取状态值。模板应返回由 `payload_on`（默认为 \"ON\"）和 `payload_off`（默认为 \"OFF\"）设置定义的值，或 \"None\"。"
   required: false
   type: template
 unique_id:
@@ -386,7 +386,7 @@ white_scale:
   type: integer
   default: 255
 xy_command_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `xy_command_topic` 的消息。可用变量：`x` 和 `y`。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于组合将发送到 `xy_command_topic` 的消息。可用变量：`x` 和 `y`。"
   required: false
   type: template
 xy_command_topic:
@@ -398,7 +398,7 @@ xy_state_topic:
   required: false
   type: string
 xy_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 XY 值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取 XY 值。"
   required: false
   type: template
 {% endconfiguration %}
@@ -547,7 +547,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
@@ -556,7 +556,7 @@ availability_mode:
   type: string
   default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
@@ -588,7 +588,7 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: 控制此实体是否默认启用。当设置为 `true` 时，实体立即启用并可用。当设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
+  description: 控制此实体是否默认启用。当设置为 `true` 时，实体立即启用并可用。当设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
@@ -630,15 +630,15 @@ group:
   required: false
   type: list
 icon:
-  description: "实体的[图标](/integrations/homeassistant/#icon)。"
+  description: "实体的[图标](/home-assistant/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收的消息中提取 JSON 字典。使用示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收的消息中提取 JSON 字典。使用示例可在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: 用于接收 JSON 字典载荷并将其设置为传感器属性的 MQTT 订阅主题。使用示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
+  description: 用于接收 JSON 字典载荷并将其设置为传感器属性的 MQTT 订阅主题。使用示例可在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
   required: false
   type: string
 max_kelvin:
@@ -701,7 +701,7 @@ payload_not_available:
   type: string
   default: offline
 platform:
-  description: 必须为 `light`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  description: 必须为 `light`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
@@ -772,7 +772,7 @@ white_scale:
   - `c`：冷白色值
   - `w`：暖白色值
 
-有关不同颜色、颜色模式和取值范围的更多详细信息，[可在此处找到](/integrations/light/)。
+有关不同颜色、颜色模式和取值范围的更多详细信息，[可在此处找到](/home-assistant/integrations/light/)。
 
 {% important %}
 请确保您的主题完全匹配。`some-topic/` 和 `some-topic` 是不同的主题。
@@ -894,13 +894,13 @@ mqtt:
 
 - [McLighting](https://github.com/toblum/McLighting) 是另一个用于 WS2812 可寻址 LED 的 ESP8266 固件。
 
-- [MQTT JSON Light](https://github.com/mertenats/Open-Home-Automation/tree/master/ha_mqtt_rgbw_light_with_discovery) 是另一个用于 ESP8266 的实现，包含 [MQTT 自动发现](/integrations/mqtt/#mqtt-discovery)。
+- [MQTT JSON Light](https://github.com/mertenats/Open-Home-Automation/tree/master/ha_mqtt_rgbw_light_with_discovery) 是另一个用于 ESP8266 的实现，包含 [MQTT 自动发现](/home-assistant/integrations/mqtt/#mqtt-discovery)。
 
-- [ESPHome](https://esphome.io) 为基于 MQTT 的安装实现了 JSON 模式，并支持 [MQTT 自动发现](/integrations/mqtt/#mqtt-discovery)。
+- [ESPHome](https://esphome.io) 为基于 MQTT 的安装实现了 JSON 模式，并支持 [MQTT 自动发现](/home-assistant/integrations/mqtt/#mqtt-discovery)。
 
-- [AiLight](https://github.com/stelgenhof/AiLight) 是一款适用于 Ai-Thinker（及同等产品）RGBW WiFi 灯泡的自定义固件，该灯泡板载 ESP8266 并由 MY9291 LED 驱动器控制。它实现了 [MQTT JSON 灯](/integrations/light.mqtt)平台，支持开/关、RGBW 颜色、亮度、色温、闪烁和过渡。它还包含 [MQTT 自动发现](/integrations/mqtt/#mqtt-discovery)），并且启用了 MQTT 遗嘱消息（Last Will and Testament）。
+- [AiLight](https://github.com/stelgenhof/AiLight) 是一款适用于 Ai-Thinker（及同等产品）RGBW WiFi 灯泡的自定义固件，该灯泡板载 ESP8266 并由 MY9291 LED 驱动器控制。它实现了 [MQTT JSON 灯](/home-assistant/integrations/light.mqtt)平台，支持开/关、RGBW 颜色、亮度、色温、闪烁和过渡。它还包含 [MQTT 自动发现](/home-assistant/integrations/mqtt/#mqtt-discovery)），并且启用了 MQTT 遗嘱消息（Last Will and Testament）。
 
-- [h801-mqtt-json](https://github.com/starkillerOG/h801-mqtt-json) 是一款适用于 H801 LED 调光器的自定义固件，H801 是一款用于 12V LED 灯带的 5 通道（RGBWWCW）WiFi LED 灯带控制器。该固件旨在控制 H801 的 5 个通道，以同时控制一条 RGB 灯带和一条暖白/冷白灯带，例如 5050 RGB LED 灯带和 5025 双白光灯带。它实现了 [MQTT JSON 灯](/integrations/light.mqtt)平台，支持开/关、RGBW 颜色（RGB 灯带）、亮度、色温（冷白/暖白灯带）和过渡。
+- [h801-mqtt-json](https://github.com/starkillerOG/h801-mqtt-json) 是一款适用于 H801 LED 调光器的自定义固件，H801 是一款用于 12V LED 灯带的 5 通道（RGBWWCW）WiFi LED 灯带控制器。该固件旨在控制 H801 的 5 个通道，以同时控制一条 RGB 灯带和一条暖白/冷白灯带，例如 5050 RGB LED 灯带和 5025 双白光灯带。它实现了 [MQTT JSON 灯](/home-assistant/integrations/light.mqtt)平台，支持开/关、RGBW 颜色（RGB 灯带）、亮度、色温（冷白/暖白灯带）和过渡。
 
 ## 模板模式
 
@@ -950,7 +950,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
@@ -959,7 +959,7 @@ availability_mode:
   type: string
   default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
@@ -967,11 +967,11 @@ availability_topic:
   required: false
   type: string
 blue_template:
-  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取蓝色。模板的预期结果是一个 0-255 范围内的整数。"
+  description: "[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取蓝色。模板的预期结果是一个 0-255 范围内的整数。"
   required: false
   type: template
 brightness_template:
-  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取亮度。模板的预期结果是一个 0-255 范围内的整数。"
+  description: "[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取亮度。模板的预期结果是一个 0-255 范围内的整数。"
   required: false
   type: template
 color_temp_kelvin:
@@ -980,15 +980,15 @@ color_temp_kelvin:
   type: boolean
   default: false
 color_temp_template:
-  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取色温。模板的预期结果是一个整数。如果 `color_temp_kelvin` 为 `true`，则预期值为开尔文，否则预期为 mired。"
+  description: "[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取色温。模板的预期结果是一个整数。如果 `color_temp_kelvin` 为 `true`，则预期值为开尔文，否则预期为 mired。"
   required: false
   type: template
 command_off_template:
-  description: 用于*关闭*状态变化的[模板](/docs/templating/where-to-use/#mqtt)。可用变量：`state` 和 `transition`。
+  description: 用于*关闭*状态变化的[模板](/home-assistant/docs/templating/where-to-use/#mqtt)。可用变量：`state` 和 `transition`。
   required: true
   type: template
 command_on_template:
-  description: 用于*开启*状态变化的[模板](/docs/templating/where-to-use/#mqtt)。可用变量：`state`、`brightness`、`color_temp`、`red`、`green`、`blue`、`hue`、`sat`、`flash`、`transition` 和 `effect`。值 `red`、`green`、`blue`、`brightness` 以 0-255 范围内的整数提供。`hue` 的值以 0-360 范围内的浮点数提供。`sat` 的值以 0-100 范围内的浮点数提供。`color_temp` 的值以表示 mired 的整数提供，如果 `color_temp_kelvin` 为 `true`，则以开尔文为单位。
+  description: 用于*开启*状态变化的[模板](/home-assistant/docs/templating/where-to-use/#mqtt)。可用变量：`state`、`brightness`、`color_temp`、`red`、`green`、`blue`、`hue`、`sat`、`flash`、`transition` 和 `effect`。值 `red`、`green`、`blue`、`brightness` 以 0-255 范围内的整数提供。`hue` 的值以 0-360 范围内的浮点数提供。`sat` 的值以 0-100 范围内的浮点数提供。`color_temp` 的值以表示 mired 的整数提供，如果 `color_temp_kelvin` 为 `true`，则以开尔文为单位。
   required: true
   type: template
 command_topic:
@@ -1001,7 +1001,7 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
@@ -1019,11 +1019,11 @@ effect_list:
   required: false
   type: [string, list]
 effect_template:
-  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取效果。"
+  description: "[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取效果。"
   required: false
   type: template
 green_template:
-  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取绿色。模板的预期结果是一个 0-255 范围内的整数。"
+  description: "[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取绿色。模板的预期结果是一个 0-255 范围内的整数。"
   required: false
   type: template
 group:
@@ -1031,15 +1031,15 @@ group:
   required: false
   type: list
 icon:
-  description: 实体的[图标](/integrations/homeassistant/#icon)。
+  description: 实体的[图标](/home-assistant/integrations/homeassistant/#icon)。
   required: false
   type: icon
 json_attributes_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收的消息中提取 JSON 字典。使用示例可以在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收的消息中提取 JSON 字典。使用示例可以在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: 用于接收 JSON 字典载荷并将其设置为传感器属性的 MQTT 主题。使用示例可以在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
+  description: 用于接收 JSON 字典载荷并将其设置为传感器属性的 MQTT 主题。使用示例可以在 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
   required: false
   type: string
 max_kelvin:
@@ -1102,7 +1102,7 @@ payload_not_available:
   type: string
   default: offline
 platform:
-  description: 必须为 `light`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  description: 必须为 `light`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
@@ -1111,7 +1111,7 @@ qos:
   type: integer
   default: 0
 red_template:
-  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取红色。模板的预期结果是一个 0-255 范围内的整数。"
+  description: "[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取红色。模板的预期结果是一个 0-255 范围内的整数。"
   required: false
   type: template
 schema:
@@ -1120,7 +1120,7 @@ schema:
   type: string
   default: basic
 state_template:
-  description: "[模板](/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取状态。"
+  description: "[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从状态载荷值中提取状态。"
   required: false
   type: template
 state_topic:

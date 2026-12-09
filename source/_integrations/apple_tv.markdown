@@ -175,7 +175,7 @@ actions:
       config_entry_id: YOUR_CONFIG_ENTRY_ID
 ```
 
-有三个操作可用于向焦点所在的输入框发送文本：[设置键盘文本](/actions/apple_tv.set_keyboard_text/)、[追加键盘文本](/actions/apple_tv.append_keyboard_text/) 和 [清除键盘文本](/actions/apple_tv.clear_keyboard_text/)。它们要求键盘当前在设备上处于焦点状态。
+有三个操作可用于向焦点所在的输入框发送文本：[设置键盘文本](/home-assistant/actions/apple_tv.set_keyboard_text/)、[追加键盘文本](/home-assistant/actions/apple_tv.append_keyboard_text/) 和 [清除键盘文本](/home-assistant/actions/apple_tv.clear_keyboard_text/)。它们要求键盘当前在设备上处于焦点状态。
 
 `config_entry_id` 可以在 {% my integrations title="**Settings** > **Devices & services**" %} > **Apple TV** > 您的设备下找到。它是查看设备页面时 URL 的最后一部分。
 

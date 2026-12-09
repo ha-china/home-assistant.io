@@ -10,7 +10,7 @@ ha_domain: husqvarna_automower_ble
 
 ### 前提条件
 
-1. 设置一个[蓝牙控制器](/integrations/bluetooth/)。ESPHome 蓝牙代理效果很好，并且可以将设备放置在割草机器人附近。
+1. 设置一个[蓝牙控制器](/home-assistant/integrations/bluetooth/)。ESPHome 蓝牙代理效果很好，并且可以将设备放置在割草机器人附近。
 2. 在割草机器人上进入配对模式。不同型号的操作方式不同。例如，对于 305，割草机器人会在开机后的前 3 分钟内进入配对模式。请确保在添加集成时割草机器人处于配对模式。每个 BLE 控制器只需执行一次此操作（因此更换 ESPHome 设备将需要重新修复）。
 3. 手动将集成添加到 Home Assistant 时，您需要输入割草机器人的 BLE Mac 地址。您可以在 ESPHome 日志中、Android 手机上或通过其他方式找到它。
 

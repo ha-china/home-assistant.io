@@ -12,15 +12,15 @@ categories:
 - Core
 og_image: /images/blog/2020-10-0.117/social.png
 ---
-<a href='/integrations/#version/0.117'><img src='/images/blog/2020-10-0.117/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.117'><img src='/home-assistant/images/blog/2020-10-0.117/social.png' style='border: 0;box-shadow: none;'></a>
 
 列车继续滚滚向前……Home Assistant Core 0.117！
 
-最近有几个大版本发布，而这个版本绝对算得上一个大版本。不过，这个版本有趣的地方在于大量的小改进！我想这应该就是 [Hacktoberfest](/blog/2020/10/01/hacktoberfest-2020/) 的成果吧！
+最近有几个大版本发布，而这个版本绝对算得上一个大版本。不过，这个版本有趣的地方在于大量的小改进！我想这应该就是 [Hacktoberfest](/home-assistant/blog/2020/10/01/hacktoberfest-2020/) 的成果吧！
 
 今年十月我们收到了数量惊人的贡献，还有很多新面孔！到目前为止，文档已经处理了 500 多个拉取请求，核心代码 700 多个，前端 150 多个！太棒了！你们真棒！
 
-此外，[Home Assistant Conference](/conference) 已经公布！如果你想在首届线上 Home Assistant Conference 上演讲，请务必在 10 月 31 日之前[提交你的演讲](/conference#open-call-for-speakers)。
+此外，[Home Assistant Conference](/home-assistant/conference) 已经公布！如果你想在首届线上 Home Assistant Conference 上演讲，请务必在 10 月 31 日之前[提交你的演讲](/home-assistant/conference#open-call-for-speakers)。
 
 最后，在撰写本文时，我正在收听 Home Assistant Podcast，他们已经发布了[关于 0.117 的节目][podcast]。🎙 感谢你们的付出，听你们的节目总是一种享受。
 
@@ -82,13 +82,13 @@ Stefan 专注于嵌入式系统和 Linux 内核，他将主要负责改进和扩
 快速栏类似于你在 Visual Studio Code 中可能熟悉的命令面板（Command Pallet）。他甚至复制了 Visual Studio Code 的过滤算法，让你能更快地搜索到所需内容。
 
 <p class='img'>
-<img src='/images/blog/2020-10-0.117/quick-bar.gif' alt='Screencapture of the Quick Bar.'>
+<img src='/home-assistant/images/blog/2020-10-0.117/quick-bar.gif' alt='Screencapture of the Quick Bar.'>
 快速栏的屏幕截图。
 </p>
 
 目前命令仅限于重新加载 YAML 配置和重启 Home Assistant，但预计会迅速增加！键盘快捷键也是如此；计划添加更多快捷键，让你只需按几下键就能从任何地方快速执行操作并导航 Home Assistant！
 
-[查看文档了解更多信息和使用技巧](/docs/tools/quick-search)。
+[查看文档了解更多信息和使用技巧](/home-assistant/docs/tools/quick-search)。
 
 [@donkawechico]: https://github.com/donkawechico
 
@@ -103,7 +103,7 @@ Stefan 专注于嵌入式系统和 Linux 内核，他将主要负责改进和扩
 我们觉得它看起来很棒！而且，欢迎来到核心团队，[@maykar]！
 
 <p class='img'>
-<img src='/images/blog/2020-10-0.117/compact-header.png' alt='Screenshot of the compact header.'>
+<img src='/home-assistant/images/blog/2020-10-0.117/compact-header.png' alt='Screenshot of the compact header.'>
 紧凑型页眉的屏幕截图。
 </p>
 
@@ -116,7 +116,7 @@ Stefan 专注于嵌入式系统和 Linux 内核，他将主要负责改进和扩
 对于想要两全其美的人来说，这是完美的结合：使用常规 UI 编辑器在 UI 中编辑，而对于一些更复杂的自动化，也许可以直接在 YAML 中编辑，全部都可以在 UI 中完成。
 
 <p class='img'>
-<img src='/images/blog/2020-10-0.117/yaml-automation-editor.png' alt='Screenshot of the new YAML automation editor.'>
+<img src='/home-assistant/images/blog/2020-10-0.117/yaml-automation-editor.png' alt='Screenshot of the new YAML automation editor.'>
 新的 YAML 自动化编辑器的屏幕截图。
 </p>
 
@@ -137,7 +137,7 @@ Xbox 现在在 Home Assistant 中拥有一个完整的集成，提供远程控�
 可以在 UI 中创建和管理的辅助元素迎来一个不错的补充：计数器和计时器现在可用了！感谢 [@danimart1991]！
 
 <p class='img'>
-<img src='/images/blog/2020-10-0.117/counter-timer.png' alt='Screenshot of the new Counter & Timer helpers.'>
+<img src='/home-assistant/images/blog/2020-10-0.117/counter-timer.png' alt='Screenshot of the new Counter & Timer helpers.'>
 新的计数器和计时器辅助元素的屏幕截图。</p>
 
 [@danimart1991]: https://github.com/danimart1991
@@ -634,7 +634,7 @@ sensor:
 
 对于新添加或检测到的设备，无法设置 `device_class`。
 
-相反，应通过[自定义实体](/docs/configuration/customizing-devices/)来设置。
+相反，应通过[自定义实体](/home-assistant/docs/configuration/customizing-devices/)来设置。
 
 调试（debug）键已作为集成选项被移除。相反，可以通过配置日志记录器来设置库的日志级别（见下文）。
 

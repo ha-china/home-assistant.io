@@ -15,7 +15,7 @@ related_functions:
   - is_state
 ---
 
-`state_translated` 模板函数返回 {% term entity %} 的状态，并翻译为 Home Assistant 中配置的语言。[`states`](/template-functions/states/) 返回原始状态值，而此函数返回界面中显示的本地化版本。原始状态是内部值，例如 `on`、`off` 或 `heat`。
+`state_translated` 模板函数返回 {% term entity %} 的状态，并翻译为 Home Assistant 中配置的语言。[`states`](/home-assistant/template-functions/states/) 返回原始状态值，而此函数返回界面中显示的本地化版本。原始状态是内部值，例如 `on`、`off` 或 `heat`。
 
 当您希望在 {% term notifications %} 或仪表盘文本中包含实体状态，并使其与您配置的语言一致时，此函数非常有用。例如，如果您的 Home Assistant 设置为德语，`state_translated("climate.living_room")` 可能会返回 _"Heizen"_ 而不是 `heat`。
 
@@ -54,7 +54,7 @@ entity_id:
 
 ## 背景知识
 
-- 返回的文本取决于 Home Assistant 中配置的语言，因此将结果与固定的英文单词（如 `"Heat"`）进行比较，在语言更改后将无法匹配。请使用 [`states`](/template-functions/states/) 进行比较，并将 `state_translated` 保留用于显示。
+- 返回的文本取决于 Home Assistant 中配置的语言，因此将结果与固定的英文单词（如 `"Heat"`）进行比较，在语言更改后将无法匹配。请使用 [`states`](/home-assistant/template-functions/states/) 进行比较，并将 `state_translated` 保留用于显示。
 - 语言来自 **设置** > **系统** > **常规**。用户配置文件中的语言不会产生影响。
 - Home Assistant 首先查找来自实体所属集成的翻译。接着，它会尝试设备类别的翻译，然后是域的默认翻译。
 - 如果您的语言没有翻译，则使用英文文本。如果完全不存在翻译，您将获得原始状态值。

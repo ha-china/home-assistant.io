@@ -11,9 +11,9 @@ categories:
 og_image: /images/blog/2017-12-0.60/components.png
 ---
 
-<a href='/integrations/#version/0.60'><img src='/images/blog/2017-12-0.60/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.60'><img src='/home-assistant/images/blog/2017-12-0.60/components.png' style='border: 0;box-shadow: none;'></a>
 
-0.60 的最大变化将在另一篇[博客文章](/blog/2017/12/17/introducing-home-assistant-cloud/)中单独介绍，因此这里我们长话短说。只提一件事：这是 2017 年的最后一个版本。我们将在 2018 年恢复双周发布周期。
+0.60 的最大变化将在另一篇[博客文章](/home-assistant/blog/2017/12/17/introducing-home-assistant-cloud/)中单独介绍，因此这里我们长话短说。只提一件事：这是 2017 年的最后一个版本。我们将在 2018 年恢复双周发布周期。
 
 非常感谢所有支持我们、让这个版本得以发布的人们。
 

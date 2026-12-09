@@ -102,7 +102,7 @@ solarlog 集成使用 solarlog_cli pypi 包从您的 Solar-Log 设备获取数�
 
 ### 附加模板传感器
 
-如果您想获得额外的计算传感器，例如可用的太阳能剩余电量或回馈到电网的电量，可以使用 [template 平台](/integrations/template/)。
+如果您想获得额外的计算传感器，例如可用的太阳能剩余电量或回馈到电网的电量，可以使用 [template 平台](/home-assistant/integrations/template/)。
 
 ```yaml
 # Example configuration.yaml entry for sensor template platform

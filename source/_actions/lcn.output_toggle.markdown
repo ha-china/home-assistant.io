@@ -63,7 +63,7 @@ device_id:
   type: string
 output:
   description: >
-    模块的输出端口。请参见 [Ports](/integrations/lcn/#ports)。
+    模块的输出端口。请参见 [Ports](/home-assistant/integrations/lcn/#ports)。
   required: true
   type: string
 transition:

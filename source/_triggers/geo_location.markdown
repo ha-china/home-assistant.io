@@ -8,11 +8,11 @@ related_triggers:
   - zone.left
 ---
 
-**地理位置**触发器会在来自[提供地理位置实体的集成](/integrations/geo_location/#integrations-that-provide-geolocation-entities)的事件（例如丛林火灾或地震）进入或离开某个区域时作出反应。这包括出现在该区域中的新事件以及从该区域消失的事件。请将其用于您家附近的真实世界事件，例如天气警报、丛林火灾或地震。
+**地理位置**触发器会在来自[提供地理位置实体的集成](/home-assistant/integrations/geo_location/#integrations-that-provide-geolocation-entities)的事件（例如丛林火灾或地震）进入或离开某个区域时作出反应。这包括出现在该区域中的新事件以及从该区域消失的事件。请将其用于您家附近的真实世界事件，例如天气警报、丛林火灾或地震。
 
-对于人员和被追踪的设备，请改用[进入区域](/triggers/zone.entered/)或[离开区域](/triggers/zone.left/)触发器。
+对于人员和被追踪的设备，请改用[进入区域](/home-assistant/triggers/zone.entered/)或[离开区域](/home-assistant/triggers/zone.left/)触发器。
 
-要告诉触发器监视哪些实体，您需要输入创建这些实体的集成的来源（source），例如 `gdacs`。每个集成的来源请参阅[提供地理位置实体的集成](/integrations/geo_location/#integrations-that-provide-geolocation-entities)。
+要告诉触发器监视哪些实体，您需要输入创建这些实体的集成的来源（source），例如 `gdacs`。每个集成的来源请参阅[提供地理位置实体的集成](/home-assistant/integrations/geo_location/#integrations-that-provide-geolocation-entities)。
 
 {% include triggers/ui_header.md %}
 
@@ -83,8 +83,8 @@ event:
 ## 了解更多
 
 - 地理位置实体是临时性的，因此您无法提前选择某个特定实体。这就是触发器使用来源的原因。
-- 要仅对某些事件作出反应，请添加一个[模板条件](/conditions/template/)来检查它们的属性，例如事件的类型。[丛林火灾示例](#automation-get-a-notification-about-a-bush-fire-near-your-home)展示了具体做法。
-- 有关可在模板中使用的数据，请参阅[地理位置触发器变量](/docs/automation/trigger-data/#geolocation-triggers)。
+- 要仅对某些事件作出反应，请添加一个[模板条件](/home-assistant/conditions/template/)来检查它们的属性，例如事件的类型。[丛林火灾示例](#automation-get-a-notification-about-a-bush-fire-near-your-home)展示了具体做法。
+- 有关可在模板中使用的数据，请参阅[地理位置触发器变量](/home-assistant/docs/automation/trigger-data/#geolocation-triggers)。
 
 {% include triggers/try_it.md %}
 
@@ -92,7 +92,7 @@ event:
 
 ### 自动化：收到家附近丛林火灾的通知
 
-此示例使用 [NSW Rural Fire Service Incidents](/integrations/nsw_rural_fire_service_feed/) 集成和一个名为 **Bush fire alert zone** 的被动区域。当该区域内报告丛林火灾时，Home Assistant 中会显示一条通知。
+此示例使用 [NSW Rural Fire Service Incidents](/home-assistant/integrations/nsw_rural_fire_service_feed/) 集成和一个名为 **Bush fire alert zone** 的被动区域。当该区域内报告丛林火灾时，Home Assistant 中会显示一条通知。
 
 - **触发器**：地理位置
   - **来源**：`nsw_rural_fire_service_feed`

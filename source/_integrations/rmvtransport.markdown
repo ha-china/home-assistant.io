@@ -113,7 +113,7 @@ sensor:
 
 第一个传感器将返回从法兰克福火车总站（Frankfurt Hauptbahnhof）到法兰克福机场或体育场、且至少 5 分钟后发车的 S-Bahn、公交、RB 和 RE 列车班次。
 
-第二个传感器返回从威斯巴登火车总站（Wiesbaden Hauptbahnhof）开往 Dernsches Gelände 和美因茨火车总站（Mainz Hauptbahnhof）的公交班次。要获取第二班车的发车时间，您可以使用 [`state_attr`](/template-functions/state_attr/) 函数：`state_attr('sensor.ENTITY_NAME', 'departures')[1].time`。
+第二个传感器返回从威斯巴登火车总站（Wiesbaden Hauptbahnhof）开往 Dernsches Gelände 和美因茨火车总站（Mainz Hauptbahnhof）的公交班次。要获取第二班车的发车时间，您可以使用 [`state_attr`](/home-assistant/template-functions/state_attr/) 函数：`state_attr('sensor.ENTITY_NAME', 'departures')[1].time`。
 
 第三个传感器返回美因茨火车总站所有 S8 线的 S-Bahn 列车。
 

@@ -36,13 +36,13 @@ ha_domain: gree
 
 `gree` climate 平台将 Gree 暖通空调系统集成到 Home Assistant 中，可控制以下参数的设置：
 
-- [`set_hvac_mode`](/integrations/climate/#action-set-hvac-mode)
-- [`target temperature`](/integrations/climate/#action-set-temperature)
-- [`turn on/off`](/integrations/climate/#action-turn-on)
-- [`fan mode`](/integrations/climate/#action-set-fan-mode)
-- [`swing mode`](/integrations/climate/#action-set-swing-mode)
-- [`swing horizontal mode`](/integrations/climate/#action-set-swing-horizontal-mode)
-- [`set_preset_mode`](/integrations/climate/#action-set-preset-mode)
+- [`set_hvac_mode`](/home-assistant/integrations/climate/#action-set-hvac-mode)
+- [`target temperature`](/home-assistant/integrations/climate/#action-set-temperature)
+- [`turn on/off`](/home-assistant/integrations/climate/#action-turn-on)
+- [`fan mode`](/home-assistant/integrations/climate/#action-set-fan-mode)
+- [`swing mode`](/home-assistant/integrations/climate/#action-set-swing-mode)
+- [`swing horizontal mode`](/home-assistant/integrations/climate/#action-set-swing-horizontal-mode)
+- [`set_preset_mode`](/home-assistant/integrations/climate/#action-set-preset-mode)
 
 {% note %}
 预设模式 **Away** 代表 Gree 的“8°C 制热模式”。

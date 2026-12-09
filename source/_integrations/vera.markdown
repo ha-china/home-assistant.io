@@ -10,7 +10,7 @@ ha_domain: vera
 
 较新的 Ezlo 网关使用不同的固件，不受此{% term integration %}支持。
 
-对于新的 Z-Wave 用户或希望支持新 Z-Wave 设备的用户，[Z-Wave JS](/integrations/zwave_js/) 是更好的选择。
+对于新的 Z-Wave 用户或希望支持新 Z-Wave 设备的用户，[Z-Wave JS](/home-assistant/integrations/zwave_js/) 是更好的选择。
 
 Home Assistant 目前支持以下设备类型：
 

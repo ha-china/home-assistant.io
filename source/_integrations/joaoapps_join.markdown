@@ -47,7 +47,7 @@ device_names:
   required: false
   type: string
 name:
-  description: name 参数是可选的，但如果您想使用多个通知平台，则需要提供它。该平台将作为 `notify.<name>` 动作呈现。如果未提供，名称将默认为 `notify`。详情请参阅[通知集成](/integrations/notify)。
+  description: name 参数是可选的，但如果您想使用多个通知平台，则需要提供它。该平台将作为 `notify.<name>` 动作呈现。如果未提供，名称将默认为 `notify`。详情请参阅[通知集成](/home-assistant/integrations/notify)。
   required: false
   type: string
 {% endconfiguration %}

@@ -22,7 +22,7 @@ _如果您已将设备恢复出厂设置，请参阅[恢复出厂设置后的 Hu
 {% include integrations/config_flow.md %}
 
 <p class='img'>
-<img src='/images/integrations/insteon/insteon-products.jpg' alt='Overview of supported Insteon modems & hubs'>
+<img src='/home-assistant/images/integrations/insteon/insteon-products.jpg' alt='Overview of supported Insteon modems & hubs'>
 支持的 Insteon 调制解调器和 Hub 概览
 </p>
 
@@ -40,7 +40,7 @@ _如果您已将设备恢复出厂设置，请参阅[恢复出厂设置后的 Hu
 ## Insteon 配置面板
 
 <p class='img'>
-<img src='/images/integrations/insteon/insteon-panel.png' alt='Insteon configuration panel'>
+<img src='/home-assistant/images/integrations/insteon/insteon-panel.png' alt='Insteon configuration panel'>
 Insteon 配置面板允许对 Insteon 设备和 Insteon 场景进行针对特定产品的配置。
 </p>
 
@@ -120,7 +120,7 @@ Insteon All-Link 数据库（ALDB）包含 Insteon 网络中指向其他设备�
 
 ## 控制 Insteon 场景
 
-Insteon 场景通过自动化和脚本进行控制。使用 [Scene on](/actions/insteon.scene_on/) 动作打开场景，使用 [Scene off](/actions/insteon.scene_off/) 动作关闭场景。两者都需要 Insteon 组号或场景号。
+Insteon 场景通过自动化和脚本进行控制。使用 [Scene on](/home-assistant/actions/insteon.scene_on/) 动作打开场景，使用 [Scene off](/home-assistant/actions/insteon.scene_off/) 动作关闭场景。两者都需要 Insteon 组号或场景号。
 
 ## 事件和 Mini-Remote
 

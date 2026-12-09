@@ -9,7 +9,7 @@ related_conditions:
   - sun.is_night
 ---
 
-当太阳的高度角满足您设置的阈值时，**太阳高度角**（Sun elevation）条件通过。高度角是太阳与地平线之间的角度：0° 表示正好在地平线上，正值表示在地平线之上，负值表示在地平线之下。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)来计算这个角度。
+当太阳的高度角满足您设置的阈值时，**太阳高度角**（Sun elevation）条件通过。高度角是太阳与地平线之间的角度：0° 表示正好在地平线上，正值表示在地平线之上，负值表示在地平线之下。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)来计算这个角度。
 
 由于高度角跟踪的是太阳的真实位置，它能随季节变化而调整，这是固定的时钟时间无法做到的。您可以用它根据太阳实际的高低来控制自动化，例如只在太阳低到足以产生眩光时才关闭窗帘。
 
@@ -25,7 +25,7 @@ related_conditions:
    - 选择 **Above** 或 **Below**，并输入以度为单位的角�度。
    - 选择 **In range**，并输入下限和上限角度。
    - 选择 **Outside range**，并输入下限和上限角度。
-   - 对于每个选项，您可以输入固定的角度值（以度为单位），或引用一个传感器实体（entity）或保存该角度的[数字辅助元素](/integrations/input_number/)实体。
+   - 对于每个选项，您可以输入固定的角度值（以度为单位），或引用一个传感器实体（entity）或保存该角度的[数字辅助元素](/home-assistant/integrations/input_number/)实体。
 6. 选择 **Save**。
 
 ### 界面中的选项
@@ -40,7 +40,7 @@ Threshold type:
     - **In range**（含边界）：当高度角介于两个角度之间或等于其中之一时通过。
     - **Outside range**（不含边界）：当高度角超出任一角度时通过。
 
-    对于每种模式，您可以输入固定的角度值（以度为单位），或引用一个传感器实体或[数字辅助元素](/integrations/input_number/)实体。
+    对于每种模式，您可以输入固定的角度值（以度为单位），或引用一个传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体。
 {% endoptions_ui %}
 
 {% include conditions/yaml_header.md %}
@@ -77,7 +77,7 @@ threshold:
 ## 了解更多
 
 - 此条件不使用目标。它始终检查您配置的家庭位置处的太阳。
-- 0° 左右的阈值大致对应日出和日落。对于这些情况，[Sun is up](/conditions/sun.is_up/) 和 [Sun is set](/conditions/sun.is_set/) 更简单。当您需要特定角度时，再使用**太阳高度角**。
+- 0° 左右的阈值大致对应日出和日落。对于这些情况，[Sun is up](/home-assistant/conditions/sun.is_up/) 和 [Sun is set](/home-assistant/conditions/sun.is_set/) 更简单。当您需要特定角度时，再使用**太阳高度角**。
 - 太阳能达到的最大高度角取决于您的纬度和一年中的时间，因此请选择在您所在位置太阳实际能达到的角度。
 - 当您使用实体作为阈值时，其值会在条件运行时读取，而不会被持续跟踪。相反，每次自动化触发时都会重新评估该实体的值。
 

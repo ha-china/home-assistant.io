@@ -4,7 +4,7 @@ ha_release: 2026.7
 ha_domain: klik_aan_klik_uit
 ---
 
-**KlikAanKlikUit** {% term integration %} 集成让您可以从 Home Assistant 控制自学习型 KlikAanKlikUit 433.92 MHz RF 设备。Home Assistant 通过[射频遥控适配器](/connectivity/radio-frequency/#radio-frequency-remote-adapters)（例如带有 433.92 MHz 发射器的 ESPHome 设备）直接向您的设备发送命令。该集成不会连接到 KlikAanKlikUit 集线器（如 ICS-2000），也不会连接到 KlikAanKlikUit 应用。
+**KlikAanKlikUit** {% term integration %} 集成让您可以从 Home Assistant 控制自学习型 KlikAanKlikUit 433.92 MHz RF 设备。Home Assistant 通过[射频遥控适配器](/home-assistant/connectivity/radio-frequency/#radio-frequency-remote-adapters)（例如带有 433.92 MHz 发射器的 ESPHome 设备）直接向您的设备发送命令。该集成不会连接到 KlikAanKlikUit 集线器（如 ICS-2000），也不会连接到 KlikAanKlikUit 应用。
 
 ## 使用场景
 

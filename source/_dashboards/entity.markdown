@@ -17,7 +17,7 @@ related:
 实体卡片让您快速概览实体的状态。
 
 <p class='img'>
-  <img src='/images/dashboards/entity_card.png' alt='实体卡片截图'>
+  <img src='/home-assistant/images/dashboards/entity_card.png' alt='实体卡片截图'>
   实体卡片截图。
 </p>
 
@@ -40,9 +40,9 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
-  default: "[Default name of the entity](/dashboards/naming/#default-name)"
+  default: "[Default name of the entity](/home-assistant/dashboards/naming/#default-name)"
 icon:
   required: false
   description: 覆盖图标。
@@ -63,23 +63,23 @@ unit:
   default: 实体给定的计量单位。
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。参见[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 长按卡片时执行的动作。参见[动作文档](/dashboards/actions/#hold-action)。
+  description: 长按卡片时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。参见[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 footer:
   required: false
-  description: 要渲染的页脚小部件。参见[页脚文档](/dashboards/header-footer/)。
+  description: 要渲染的页脚小部件。参见[页脚文档](/home-assistant/dashboards/header-footer/)。
   type: map
 {% endconfiguration %}
 

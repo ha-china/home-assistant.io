@@ -15,12 +15,12 @@ og_image: /images/blog/2020-08-28-android-230-release/Companion.png
 从 2.2.0 版本开始，在应用配置（App Configuration）下新增了一个管理传感器（Manage Sensors）界面。用户现在可以禁用不想要的传感器，同时继续接收他们关心的传感器的更新。这包括关闭地理编码传感器，同时保持位置追踪开启。顺便说一下，以前位于应用配置中的两个位置开关现在也移到了这个新界面中。你还可以看到最近发送到 Home Assistant 实例的实时数据，以及属性和其他传感器详情。
 
 <p class='img'>
-<img src='/images/blog/2020-08-28-android-230-release/manage_sensors.png' alt='Screenshot of Manage Sensors'></a>
+<img src='/home-assistant/images/blog/2020-08-28-android-230-release/manage_sensors.png' alt='Screenshot of Manage Sensors'></a>
 管理传感器界面截图。
 </p>
 
 <p class='img'>
-<img src='/images/blog/2020-08-28-android-230-release/sensor_management.png' alt='Screenshot of Sensor Management'></a>
+<img src='/home-assistant/images/blog/2020-08-28-android-230-release/sensor_management.png' alt='Screenshot of Sensor Management'></a>
 传感器管理界面截图。
 </p>
 
@@ -56,7 +56,7 @@ og_image: /images/blog/2020-08-28-android-230-release/Companion.png
 应用现在支持读取和写入 NFC 标签，因此你可以基于扫描标签来构建自动化。此功能需要 Home Assistant Core 0.114+。请注意，某些手机需要先解锁才能读取标签。有关其工作原理的更多详细信息，请参阅[文档](https://companion.home-assistant.io/docs/integrations/universal-links)。
 
 <p class='img'>
-<img src='/images/blog/2020-08-28-android-230-release/nfc.png' alt='Screenshot of NFC'></a>
+<img src='/home-assistant/images/blog/2020-08-28-android-230-release/nfc.png' alt='Screenshot of NFC'></a>
 NFC 界面截图。
 </p>
 
@@ -65,7 +65,7 @@ NFC 界面截图。
 我们添加了一个新小部件，让用户可以完全掌控创建包含几乎任何所需数据的模板小部件！用户在构建模板时可以实时看到模板的渲染效果。我个人建议先在桌面上构建模板，因为在手机或平板上操作会感觉有些繁琐。此小部件每 15 分钟更新一次，或在被点击时更新。
 
 <p class='img'>
-<img src='/images/blog/2020-08-28-android-230-release/template_widget.png' alt='Screenshot of the Template Widget'></a>
+<img src='/home-assistant/images/blog/2020-08-28-android-230-release/template_widget.png' alt='Screenshot of the Template Widget'></a>
 模板小部件截图。
 </p>
 
@@ -75,7 +75,7 @@ NFC 界面截图。
 你现在可以独立于设备主题来设置应用的主题。这对于喜欢设备使用深色主题、但 Home Assistant 使用浅色主题的用户非常有用。除了这一变化之外，我们还对主题进行了其他一些修复。
 
 <p class='img'>
-<img src='/images/blog/2020-08-28-android-230-release/app_theme.png' alt='Screenshot of App Theme selection'></a>
+<img src='/home-assistant/images/blog/2020-08-28-android-230-release/app_theme.png' alt='Screenshot of App Theme selection'></a>
 应用主题选择截图。
 </p>
 

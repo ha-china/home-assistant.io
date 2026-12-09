@@ -57,7 +57,7 @@ duration:
   description: >
     暂停保护的时长。持续时间必须至少为 1 秒。
     有关所有可接受格式的列表，请参阅
-    [自动化和脚本中的持续时间](/docs/automation/durations/)。
+    [自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: true
   type: [string, integer, map]
 {% endoptions_yaml %}

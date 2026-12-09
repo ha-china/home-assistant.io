@@ -7,9 +7,9 @@ related:
     title: 备份
 ---
 
-**OneDrive for Business** {% term integration %} 集成允许您使用 [OneDrive for Business](https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage) 来存储 [Home Assistant 备份](/common-tasks/general/backups/)。
+**OneDrive for Business** {% term integration %} 集成允许您使用 [OneDrive for Business](https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage) 来存储 [Home Assistant 备份](/home-assistant/common-tasks/general/backups/)。
 
-备份加密默认启用，可以按照[备份文档](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)中的说明将其禁用。
+备份加密默认启用，可以按照[备份文档](/home-assistant/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)中的说明将其禁用。
 
 {% include integrations/config_flow.md %}
 
@@ -51,7 +51,7 @@ Folder path:
 
 该集成提供以下传感器，每 5 分钟更新一次：
 
-- **总可用存储空间**：您的驱动器的总大小（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
+- **总可用存储空间**：您的驱动器的总大小（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
 - **已用存储空间**：您已使用的存储空间量。
 - **剩余存储空间**：驱动器中剩余的存储空间量。
 - **驱动器状态**：根据剩余存储空间计算得出的驱动器状态。可能的值：`Normal`、`Nearing limit`、`Critical`、`Exceeded`。

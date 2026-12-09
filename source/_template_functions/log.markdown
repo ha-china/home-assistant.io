@@ -53,7 +53,7 @@ value:
   type: float
 base:
   description: >
-    对数的底数。默认为 [`e`](/template-functions/e/)（欧拉数，约 2.718），即自然对数。使用 10 表示常用对数，或 2 表示二进制对数。
+    对数的底数。默认为 [`e`](/home-assistant/template-functions/e/)（欧拉数，约 2.718），即自然对数。使用 10 表示常用对数，或 2 表示二进制对数。
   required: false
   type: float
 default:
@@ -76,7 +76,7 @@ output: "0"
 
 ## 需要了解的信息
 
-- 默认底数为 [`e`](/template-functions/e/)，即自然对数。传入 `10` 表示常用对数，或 `2` 表示二进制对数。
+- 默认底数为 [`e`](/home-assistant/template-functions/e/)，即自然对数。传入 `10` 表示常用对数，或 `2` 表示二进制对数。
 - 零或负数输入会抛出错误，除非你提供了默认值。
 
 {% include template_functions/try_it.md %}
@@ -85,7 +85,7 @@ output: "0"
 
 ### 自然对数
 
-当未指定底数时，将使用自然对数（以 [`e`](/template-functions/e/) 为底）。
+当未指定底数时，将使用自然对数（以 [`e`](/home-assistant/template-functions/e/) 为底）。
 
 {% example %}
 template: |

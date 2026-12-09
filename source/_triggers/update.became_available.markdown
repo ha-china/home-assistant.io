@@ -20,7 +20,7 @@ description: "在一个或多个更新可用后触发。"
 4. 在搜索框中搜索并选择 **Update became available**。
 5. 选择您要监控的对象。在 **By target** 下（参见 [Targets](#targets)），选择您要监控的更新实体，或您分配给它们的标签（label）。
    如果您改为选择设备（device）、区域（area）或楼层（floor），则标记为配置或诊断实体的更新实体将不包含在内。设备固件更新通常就是这种情况。详情请参阅
-   [Entities that are not part of a target](/docs/automation/targets/#entities-that-are-not-part-of-a-target)。
+   [Entities that are not part of a target](/home-assistant/docs/automation/targets/#entities-that-are-not-part-of-a-target)。
 6. 在 **Trigger when** 下（参见 [Behavior](#behavior-with-multiple-targets)），选择 **Each**、**First** 或 **All**。
 7. 在 **For at least** 下，输入更新必须保持可用多长时间后触发器才触发。保持为零则立即触发。
 8. 选择 **Save**。
@@ -61,7 +61,7 @@ behavior:
   default: each
 for:
   description: >
-    更新必须保持可用多长时间后触发器才触发。使用 `HH:MM:SS` 格式，例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅 [Durations in automations and scripts](/docs/automation/durations/)。
+    更新必须保持可用多长时间后触发器才触发。使用 `HH:MM:SS` 格式，例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅 [Durations in automations and scripts](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

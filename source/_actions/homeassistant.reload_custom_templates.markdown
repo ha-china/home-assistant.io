@@ -44,7 +44,7 @@ action: |
 ## 须知
 
 - 新值会在下次渲染导入模板时应用，而不是立即应用。
-- 要一次性重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)动作。
+- 要一次性重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/)动作。
 
 {% include actions/stuck.md %}
 

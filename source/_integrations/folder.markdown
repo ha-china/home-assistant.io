@@ -10,7 +10,7 @@ ha_domain: folder
 
 ## 前提条件
 
-您要监控的文件夹必须位于 Home Assistant 允许访问的文件夹列表中。配置文件夹内的 `www` 文件夹和您的媒体文件夹默认允许访问。对于任何其他文件夹，请将其添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)，并在添加集成之前重启 Home Assistant。
+您要监控的文件夹必须位于 Home Assistant 允许访问的文件夹列表中。配置文件夹内的 `www` 文件夹和您的媒体文件夹默认允许访问。对于任何其他文件夹，请将其添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)，并在添加集成之前重启 Home Assistant。
 
 {% include integrations/config_flow.md %}
 
@@ -67,7 +67,7 @@ Home Assistant 无权访问您输入的文件夹。
 
 #### 解决方法
 
-1. 将该文件夹添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
+1. 将该文件夹添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 2. 重启 Home Assistant。
 3. 再次添加该集成。
 

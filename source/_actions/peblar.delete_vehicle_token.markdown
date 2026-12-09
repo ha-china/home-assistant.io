@@ -72,7 +72,7 @@ evcc_id:
 
 - 只有管理员才能运行此动作。
 - 删除车辆是永久性的。要恢复该车辆的自动充电，请重新添加它。
-- 使用 [List autocharge vehicles](/actions/peblar.list_vehicle_tokens/) 查找要移除的车辆的标识符。
+- 使用 [List autocharge vehicles](/home-assistant/actions/peblar.list_vehicle_tokens/) 查找要移除的车辆的标识符。
 
 {% include actions/more_examples.md %}
 

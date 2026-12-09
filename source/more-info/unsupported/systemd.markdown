@@ -11,4 +11,4 @@ Supervisor 通过 DBus 使用 systemd 来控制主机系统并获取信息。
 ## 解决方案
 
 您需要使用一种受支持的操作系统重新安装运行 Supervisor 的主机，
-[请参阅此处的说明](/more-info/unsupported/os)。
+[请参阅此处的说明](/home-assistant/more-info/unsupported/os)。

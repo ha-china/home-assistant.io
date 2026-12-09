@@ -124,7 +124,7 @@ Modbus 是可选的。如果未启用，或逆变器已断电，则不会创建�
 这些实体按逆变器添加，并每分钟更新一次：
 
 - 每个 MPP 跟踪器对应 `MPPT <n> DC power` 和 `MPPT <n> energy`。
-- 每个 MPP 跟踪器对应 `MPPT <n> DC current` 和 `MPPT <n> DC voltage`。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- 每个 MPP 跟踪器对应 `MPPT <n> DC current` 和 `MPPT <n> DC voltage`。[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - `PV energy total`：仅来自光伏组串的累计发电量。这是否为直流测量取决于设备，见下文。
 - `Battery charging energy total` 和 `Battery discharging energy total`：适用于将电池作为专用 MPP 跟踪器公开的混合逆变器，例如带电池的 Gen24。
 
@@ -255,12 +255,12 @@ automation:
 
 ## 能源仪表盘
 
-推荐的[能源仪表盘](/docs/energy/)配置：
+推荐的[能源仪表盘](/home-assistant/docs/energy/)配置：
 
 - 对于 _"Solar production"_：
   - 如果逆变器未连接电池：添加每个逆变器的 `Energy total` 实体。
-  - 如果逆变器连接了电池：对 `SolarNet Power photovoltaics` 实体使用 [Riemann sum](/integrations/integration/)。
-- _"Battery systems"_ 的电能值不受 Solar API 直接支持。使用 [Riemann sum](/integrations/integration/) 将 `SolarNet Power battery charge` 和 `SolarNet Power battery discharge` 积分为电能值（kWh）。
+  - 如果逆变器连接了电池：对 `SolarNet Power photovoltaics` 实体使用 [Riemann sum](/home-assistant/integrations/integration/)。
+- _"Battery systems"_ 的电能值不受 Solar API 直接支持。使用 [Riemann sum](/home-assistant/integrations/integration/) 将 `SolarNet Power battery charge` 和 `SolarNet Power battery discharge` 积分为电能值（kWh）。
 - 对于 _"Devices"_，使用 Ohmpilot 的 `Energy consumed` 实体。
 
 {% important %}
@@ -284,7 +284,7 @@ automation:
 
 电表位于用电路径时推荐的能源仪表盘配置：
 
-1. 使用 [Riemann sum](/integrations/integration/) 将 `SolarNet Power grid import` 和 `SolarNet Power grid export` 实体积分为电能值（Wh 或 kWh）。
+1. 使用 [Riemann sum](/home-assistant/integrations/integration/) 将 `SolarNet Power grid import` 和 `SolarNet Power grid export` 实体积分为电能值（Wh 或 kWh）。
 2. 在能源仪表盘配置中将这些电能实体用于 `Grid consumption` 和 `Return to grid`。
 
 ## 自动化示例

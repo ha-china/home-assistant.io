@@ -7,9 +7,9 @@ related_actions:
   - ifttt.push_alarm_state
 ---
 
-使用此动作向 [IFTTT](/integrations/ifttt/) 发送事件。在 IFTTT 中，带有 **Webhooks** 触发器的 applet 会监听该事件并运行其动作，例如发送通知或向电子表格添加一行。你可以随事件一起发送最多三个值，供 applet 使用。
+使用此动作向 [IFTTT](/home-assistant/integrations/ifttt/) 发送事件。在 IFTTT 中，带有 **Webhooks** 触发器的 applet 会监听该事件并运行其动作，例如发送通知或向电子表格添加一行。你可以随事件一起发送最多三个值，供 applet 使用。
 
-仅当你将 IFTTT 密钥添加到 {% term "`configuration.yaml`" %} 文件后，此动作才可用。请参阅[向 IFTTT 发送事件](/integrations/ifttt/#sending-events-to-ifttt)。
+仅当你将 IFTTT 密钥添加到 {% term "`configuration.yaml`" %} 文件后，此动作才可用。请参阅[向 IFTTT 发送事件](/home-assistant/integrations/ifttt/#sending-events-to-ifttt)。
 
 {% include actions/ui_header.md %}
 
@@ -79,7 +79,7 @@ value3:
   required: false
   type: string
 target:
-  description: 要将事件发送到的 IFTTT 密钥名称，或密钥名称列表。仅在你设置了[多个 IFTTT 密钥](/integrations/ifttt/#multiple-ifttt-keys)时才有用。如果省略，事件将发送到你所有的密钥。
+  description: 要将事件发送到的 IFTTT 密钥名称，或密钥名称列表。仅在你设置了[多个 IFTTT 密钥](/home-assistant/integrations/ifttt/#multiple-ifttt-keys)时才有用。如果省略，事件将发送到你所有的密钥。
   required: false
   type: [string, list]
 {% endoptions_yaml %}

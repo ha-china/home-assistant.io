@@ -16,9 +16,9 @@ related_functions:
   - expand
 ---
 
-`rejectattr` 过滤器是 [`selectattr`](/template-functions/selectattr/) 的反向操作。它遍历一个对象列表，并移除其中指定属性通过给定测试的条目，只保留未通过测试的条目。
+`rejectattr` 过滤器是 [`selectattr`](/home-assistant/template-functions/selectattr/) 的反向操作。它遍历一个对象列表，并移除其中指定属性通过给定测试的条目，只保留未通过测试的条目。
 
-当你想根据属性排除{% term entities %}而不是选择它们时，这非常有用。例如，你可能想从列表中移除所有不可用的实体、排除处于关闭状态的实体，或过滤掉具有特定设备类别的传感器。它为编写带有否定条件的 [`selectattr`](/template-functions/selectattr/) 提供了一种更简洁、更易读的替代方案。
+当你想根据属性排除{% term entities %}而不是选择它们时，这非常有用。例如，你可能想从列表中移除所有不可用的实体、排除处于关闭状态的实体，或过滤掉具有特定设备类别的传感器。它为编写带有否定条件的 [`selectattr`](/home-assistant/template-functions/selectattr/) 提供了一种更简洁、更易读的替代方案。
 
 {% include template_functions/usage.md %}
 
@@ -60,7 +60,7 @@ attribute:
   type: string
 args:
   description: >
-    测试名称和可选参数。如果只提供了属性（没有测试），则当属性为真值时移除该条目。常见的测试包括 [`eq`](/template-functions/eq/)、[`ne`](/template-functions/ne/)、[`gt`](/template-functions/gt/)、[`lt`](/template-functions/lt/)、[`contains`](/template-functions/contains/) 和 `in`。
+    测试名称和可选参数。如果只提供了属性（没有测试），则当属性为真值时移除该条目。常见的测试包括 [`eq`](/home-assistant/template-functions/eq/)、[`ne`](/home-assistant/template-functions/ne/)、[`gt`](/home-assistant/template-functions/gt/)、[`lt`](/home-assistant/template-functions/lt/)、[`contains`](/home-assistant/template-functions/contains/) 和 `in`。
   required: false
   type: string
 {% endfunction_parameters %}
@@ -84,7 +84,7 @@ output: '["light.hall", "light.porch"]'
 
 ## 需要知道
 
-- 返回的是一个可迭代对象（iterable），而不是列表。在与 [`length`](/template-functions/length/)、[`first`](/template-functions/first/) 一起使用或循环两次之前，请先添加 [`| list`](/template-functions/list/)。
+- 返回的是一个可迭代对象（iterable），而不是列表。在与 [`length`](/home-assistant/template-functions/length/)、[`first`](/home-assistant/template-functions/first/) 一起使用或循环两次之前，请先添加 [`| list`](/home-assistant/template-functions/list/)。
 - 不指定测试时，当属性为真值则移除条目。
 - 对状态字符串进行数值比较时，除非先进行转换，否则会按字母顺序比较。作为字符串，`"9"` 大于 `"10"`。
 

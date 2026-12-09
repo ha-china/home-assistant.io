@@ -23,7 +23,7 @@ ha_domain: okok_scale
 
 ## 前提条件
 
-此集成需要可正常工作的 [Bluetooth](/integrations/bluetooth/) 设置，可以是本地蓝牙适配器或 [ESPHome 蓝牙代理](/integrations/esphome/)。该体重秤由电池供电，仅在唤醒时广播，因此在添加之前请先进行一次测量以确保它处于唤醒状态。
+此集成需要可正常工作的 [Bluetooth](/home-assistant/integrations/bluetooth/) 设置，可以是本地蓝牙适配器或 [ESPHome 蓝牙代理](/home-assistant/integrations/esphome/)。该体重秤由电池供电，仅在唤醒时广播，因此在添加之前请先进行一次测量以确保它处于唤醒状态。
 
 {% include integrations/config_flow.md %}
 
@@ -38,10 +38,10 @@ ha_domain: okok_scale
 - **Weight（体重）**：测得的体重。单位遵循体重秤设置的单位：千克或磅。以英石和磅为单位的测量值会转换为磅，以斤为单位的测量值会转换为千克。
 - **Impedance（阻抗）**：测得的身体阻抗，单位为欧姆（Ω）（如果体重秤支持）。需要赤脚站在秤上才能测量此项。
 - **Battery（电池）**：体重秤电池电量百分比。
-- **Signal strength（信号强度）**：蓝牙信号强度（诊断类，[默认禁用](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)）。
+- **Signal strength（信号强度）**：蓝牙信号强度（诊断类，[默认禁用](/home-assistant/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)）。
 
 {% important %}
-电池传感器的更新，以及在不广播阻抗的体重秤上的阻抗传感器更新，需要活动的蓝牙连接和相对较近的距离。如果您使用<a href="/connectivity/bluetooth/#remote-adapters-bluetooth-proxies" target="_blank">蓝牙代理</a>，请确保它支持活动连接。
+电池传感器的更新，以及在不广播阻抗的体重秤上的阻抗传感器更新，需要活动的蓝牙连接和相对较近的距离。如果您使用<a href="/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies" target="_blank">蓝牙代理</a>，请确保它支持活动连接。
 {% endimportant %}
 
 ## 示例
@@ -142,7 +142,7 @@ output: "23.1"
 
 1. 通过进行一次测量，确保体重秤处于唤醒和广播状态。
 2. 确保您的体重秤在蓝牙适配器或代理的范围内。
-3. 确保 [Bluetooth](/integrations/bluetooth/) 集成已设置并正常工作。
+3. 确保 [Bluetooth](/home-assistant/integrations/bluetooth/) 集成已设置并正常工作。
 
 {% enddetails %}
 
@@ -170,7 +170,7 @@ output: "23.1"
 
 {% details "报告问题" %}
 
-如果您的体重秤不受支持或报告错误的数值，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，进行一次测量，并在您的问题中包含调试日志和该集成的[诊断信息](/integrations/diagnostics/)。诊断信息包含体重秤的最后一次蓝牙广播，这有助于为新的数据格式添加支持。
+如果您的体重秤不受支持或报告错误的数值，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，进行一次测量，并在您的问题中包含调试日志和该集成的[诊断信息](/home-assistant/integrations/diagnostics/)。诊断信息包含体重秤的最后一次蓝牙广播，这有助于为新的数据格式添加支持。
 
 {% enddetails %}
 

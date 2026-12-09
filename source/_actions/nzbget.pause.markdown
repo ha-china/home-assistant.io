@@ -8,7 +8,7 @@ related_actions:
   - nzbget.set_speed
 ---
 
-**NZBGet: 暂停** 动作会暂停 NZBGet 下载队列。下载将停止，直到您使用 [恢复](/actions/nzbget.resume/) 再次恢复。
+**NZBGet: 暂停** 动作会暂停 NZBGet 下载队列。下载将停止，直到您使用 [恢复](/home-assistant/actions/nzbget.resume/) 再次恢复。
 
 这个动作非常适合自动释放您的网络连接，例如，在进行视频通话或观看流媒体电影时暂停下载。
 

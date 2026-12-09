@@ -7,7 +7,7 @@ related_actions:
   - homeassistant.reload_all
 ---
 
-使用此操作可以从 YAML 重新加载您的[历史统计传感器](/integrations/history_stats/)，而无需重启 Home Assistant。在 YAML 配置中修改它们之后运行此操作，更改即可立即生效。
+使用此操作可以从 YAML 重新加载您的[历史统计传感器](/home-assistant/integrations/history_stats/)，而无需重启 Home Assistant。在 YAML 配置中修改它们之后运行此操作，更改即可立即生效。
 
 在 UI 中创建或编辑的历史统计传感器会在保存时自动更新，因此这些传感器无需使用此操作。
 
@@ -48,7 +48,7 @@ action: |
 - 重新加载会移除您从配置中删除的历史统计传感器，并添加您新添加的传感器。
 - 只有管理员才能运行此操作。
 - 重新加载完成后，Home Assistant 会触发 `event_history_stats_reloaded` 事件。
-- 要一步重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
+- 要一步重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

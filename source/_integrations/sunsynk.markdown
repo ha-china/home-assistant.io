@@ -47,7 +47,7 @@ Password:
 - **Grid import total**（kWh）：自安装以来从电网获取的总电能。
 - **Grid export today**（kWh）：今天输送到电网的电能。
 - **Grid export total**（kWh）：自安装以来输送到电网的总电能。
-- **Grid frequency**（Hz）：电网频率。此传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Grid frequency**（Hz）：电网频率。此传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ### 电池
 
@@ -86,7 +86,7 @@ Password:
 
 ### 能源仪表盘
 
-在[能源仪表盘](/docs/energy/)中使用这些传感器：
+在[能源仪表盘](/home-assistant/docs/energy/)中使用这些传感器：
 
 | 能源仪表盘设置                   | 传感器                   |
 | -------------------------------- | ----------------------- |

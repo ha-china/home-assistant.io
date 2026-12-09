@@ -45,7 +45,7 @@ action: |
 
 - 从 YAML 配置中删除的地理位置区域会消失，新添加的会显示出来。
 - 默认的家庭地理位置区域来自您的常规设置。如果您在 YAML 中覆盖了它，此操作会重新加载该配置。
-- 要一步重新加载所有支持此功能的内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/) 动作。
+- 要一步重新加载所有支持此功能的内容，请使用 [重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/) 动作。
 
 {% include actions/try_it.md %}
 

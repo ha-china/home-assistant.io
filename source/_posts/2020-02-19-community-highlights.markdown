@@ -29,7 +29,7 @@ Visual Studio Code 是 Microsoft 推出的一款免费文本编辑器，可以�
 
 要安装该附加组件，请在附加组件商店中搜索 Visual Studio Code。
 
-<img src='/images/blog/2020-02-19-community-highlights/vscode.png' alt='Screenshot of Visual Studio Code.' style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/blog/2020-02-19-community-highlights/vscode.png' alt='Screenshot of Visual Studio Code.' style='border: 0;box-shadow: none;'>
 
 ## VS Code 附加组件第二部分
 
@@ -65,7 +65,7 @@ mysql -D homeassistant -e "SELECT entity_id, state, last_updated FROM states LIM
 
 ## 测试版时间！
 
-今天我们发布了 Home Assistant Core 0.106 的第一个测试版。它包含了许多出色的功能。想先睹为快即将推出的内容，请查看[测试版发布说明](/blog/2020/02/26/release-106/)。
+今天我们发布了 Home Assistant Core 0.106 的第一个测试版。它包含了许多出色的功能。想先睹为快即将推出的内容，请查看[测试版发布说明](/home-assistant/blog/2020/02/26/release-106/)。
 
 我个人最兴奋的是扩展后的安全模式。它将保证前端始终能够加载，无论你的配置损坏到什么程度。
 
@@ -75,7 +75,7 @@ mysql -D homeassistant -e "SELECT entity_id, state, last_updated FROM states LIM
 
 <blockquote class="reddit-card" data-card-created="1582092743"><a href="https://www.reddit.com/r/homeassistant/comments/f27dtk/i_built_a_physical_navigation_arrow_that_is/">I built a physical "navigation arrow" that is changing color based on the estimated time of arrival at work (Waze commute data :) )</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
 
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 _感谢 Jean-Loïc Pouffier 和 cogneato 提供本条内容！👍_
 
@@ -83,7 +83,7 @@ _感谢 Jean-Loïc Pouffier 和 cogneato 提供本条内容！👍_
 
 你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊艳、鼓舞人心、不寻常或搞笑的作品？
 
-[点击这里向我们发送你的社区亮点建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区亮点建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

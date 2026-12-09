@@ -48,7 +48,7 @@ related:
 
 **Namecheap DynamicDNS** 集成依赖有效的互联网连接来更新您的（子）域名的 DNS 记录。如果遇到问题，请确认您的网络连接稳定，并且 Namecheap DynamicDNS 服务可以访问。此外，Namecheap DynamicDNS 服务本身也可能出现停机，无论是意外故障还是计划内维护。
 
-无论如何，在报告问题之前，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，一旦问题再次出现，立即停止调试日志（*调试日志文件将自动开始下载*）。
+无论如何，在报告问题之前，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，一旦问题再次出现，立即停止调试日志（*调试日志文件将自动开始下载*）。
 
 ## 移除集成
 

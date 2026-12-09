@@ -9,10 +9,10 @@ related:
 
 **Filter**（过滤器）{% term integration %} 集成提供了能够处理其他实体状态的传感器。
 
-`filter` 会对传感器的前一个状态和当前状态应用信号处理算法，并根据所选算法生成一个 `new state`（新状态）。下图展示了原始传感器以及使用 [历史图表](/dashboards/history-graph/) 集成创建的该传感器的过滤器传感器。
+`filter` 会对传感器的前一个状态和当前状态应用信号处理算法，并根据所选算法生成一个 `new state`（新状态）。下图展示了原始传感器以及使用 [历史图表](/home-assistant/dashboards/history-graph/) 集成创建的该传感器的过滤器传感器。
 
 <p class='img'>
-  <img src='/images/screenshots/filter-sensor.png' />
+  <img src='/home-assistant/images/screenshots/filter-sensor.png' />
 </p>
 
 {% include integrations/config_flow.md %}
@@ -140,7 +140,7 @@ filters:
 {% endconfiguration %}
 
 {% warning %}
-当配置的 `window_size` 不是时间且其值大于默认值 `1` 时，数据库在 Home Assistant 启动期间必须检查该实体几乎每一个已存储的状态。如果您修改了 [Recorder 的 `purge_keep_days`](/integrations/recorder/#purge_keep_days) 值，或者数据库中为被过滤的实体存储了大量状态，这可能会导致您的 Home Assistant 实例在启动期间响应缓慢。
+当配置的 `window_size` 不是时间且其值大于默认值 `1` 时，数据库在 Home Assistant 启动期间必须检查该实体几乎每一个已存储的状态。如果您修改了 [Recorder 的 `purge_keep_days`](/home-assistant/integrations/recorder/#purge_keep_days) 值，或者数据库中为被过滤的实体存储了大量状态，这可能会导致您的 Home Assistant 实例在启动期间响应缓慢。
 {% endwarning %}
 
 ## 过滤器

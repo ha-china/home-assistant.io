@@ -6,7 +6,7 @@ ha_domain: owntracks
 
 [OwnTracks](https://owntracks.org/) 是一款适用于 iOS 和 Android 的免费开源应用，可让您追踪自己的位置并将其直接发送到 Home Assistant。OwnTracks 可以通过 **{% my integrations title="Settings > Devices & services" %}** 进行设置。
 
-默认情况下，该集成通过 HTTP 监听来自 OwnTracks 的传入消息。如果 Home Assistant 配置为使用 MQTT，则会改为监听 MQTT 消息。当通过 HTTP 提交位置时，Home Assistant 会返回所有[人员（Person）](/integrations/person/)的最后已知位置。这些位置将显示在 OwnTracks 应用中。
+默认情况下，该集成通过 HTTP 监听来自 OwnTracks 的传入消息。如果 Home Assistant 配置为使用 MQTT，则会改为监听 MQTT 消息。当通过 HTTP 提交位置时，Home Assistant 会返回所有[人员（Person）](/home-assistant/integrations/person/)的最后已知位置。这些位置将显示在 OwnTracks 应用中。
 
 ## 配置
 
@@ -85,7 +85,7 @@ waypoints:
   default: true
   type: boolean
 waypoint_whitelist:
-  description: "允许将其路径点从 OwnTracks 导出到 Home Assistant 的用户名列表（如 [OwnTracks](/integrations/owntracks) 中定义的那样）。即基础主题名称中的 `username` 部分（例如 owntracks/username/iPhone）。"
+  description: "允许将其路径点从 OwnTracks 导出到 Home Assistant 的用户名列表（如 [OwnTracks](/home-assistant/integrations/owntracks) 中定义的那样）。即基础主题名称中的 `username` 部分（例如 owntracks/username/iPhone）。"
   required: false
   default: All users who are connected to Home Assistant via OwnTracks.
   type: list

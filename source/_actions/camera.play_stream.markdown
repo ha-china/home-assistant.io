@@ -72,7 +72,7 @@ format:
 ## 了解更多
 
 - 目标必须是摄像头实体（entity）。
-- 必须已设置 [stream](/integrations/stream/) 集成。
+- 必须已设置 [stream](/home-assistant/integrations/stream/) 集成。
 
 {% include actions/try_it.md %}
 

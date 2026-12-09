@@ -97,7 +97,7 @@ threshold:
 
 ## 背景知识
 
-- 此触发器在新音量符合条件规则时触发。如果你只想在音量跨越某个级别时做出反应，请使用[媒体播放器音量跨越阈值](/triggers/media_player.volume_crossed_threshold/)。
+- 此触发器在新音量符合条件规则时触发。如果你只想在音量跨越某个级别时做出反应，请使用[媒体播放器音量跨越阈值](/home-assistant/triggers/media_player.volume_crossed_threshold/)。
 - 阈值辅助元素（helper）实体必须以 `%` 为单位。如果你想从 UI 中调整限制，请先单独创建一个 {% term helper %}。
 - 处于 `unavailable` 或 `unknown` 状态的媒体播放器在重新报告受支持的状态之前，不会提供可用的音量值。
 

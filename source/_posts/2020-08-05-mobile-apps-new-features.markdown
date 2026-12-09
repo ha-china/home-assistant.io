@@ -11,7 +11,7 @@ author_twitter: tbrien88
 categories: Release-Notes
 og_image: /images/blog/2020-08-05-mobile-apps-new-features/Companion-new-upcoming.png
 ---
-大家好，距离上次向大家介绍 Home Assistant Android 和 iOS 伴侣应用的众多精彩功能已经有一段时间了，现在正好来弥补一下，因为有许多令人兴奋的更新。不过在开始之前，iOS 用户请花点时间阅读[这篇博客文章](/blog/2020/07/28/ios-app-migration)，其中包含关于即将到来的一项小改动的重要信息。
+大家好，距离上次向大家介绍 Home Assistant Android 和 iOS 伴侣应用的众多精彩功能已经有一段时间了，现在正好来弥补一下，因为有许多令人兴奋的更新。不过在开始之前，iOS 用户请花点时间阅读[这篇博客文章](/home-assistant/blog/2020/07/28/ios-app-migration)，其中包含关于即将到来的一项小改动的重要信息。
 
 ## 关于隐私的说明
 
@@ -31,7 +31,7 @@ og_image: /images/blog/2020-08-05-mobile-apps-new-features/Companion-new-upcomin
 
 在过去的几个版本中，Android 通知通过新功能和修复得到了极大改进。
 
-从 1.8.0 开始，我们增强了图片通知，不仅支持相对路径（即存储在您的 [`www`](/integrations/http#hosting-files) 文件夹中），还可以使用 [Camera Proxy API](https://developers.home-assistant.io/docs/api/rest/#get-apicamera_proxycameraentity_id) 请求快照。所有身份验证都由应用处理，因此您无需担心。您还可以使用 [click action](https://companion.home-assistant.io/docs/notifications/notifications-basic/#notification-click-actio) 和 [actionable notifications](https://companion.home-assistant.io/docs/notifications/actionable-notifications#building-automations-for-notification-actions) 导航到特定的 lovelace 视图。
+从 1.8.0 开始，我们增强了图片通知，不仅支持相对路径（即存储在您的 [`www`](/home-assistant/integrations/http#hosting-files) 文件夹中），还可以使用 [Camera Proxy API](https://developers.home-assistant.io/docs/api/rest/#get-apicamera_proxycameraentity_id) 请求快照。所有身份验证都由应用处理，因此您无需担心。您还可以使用 [click action](https://companion.home-assistant.io/docs/notifications/notifications-basic/#notification-click-actio) 和 [actionable notifications](https://companion.home-assistant.io/docs/notifications/actionable-notifications#building-automations-for-notification-actions) 导航到特定的 lovelace 视图。
 
 从 1.9.0 开始，您现在可以即时创建和删除[通知渠道](https://companion.home-assistant.io/docs/notifications/notifications-basic#notification-channels)。这很有用，您可以创建能够覆盖勿扰设置的渠道，专门用于闹钟等通知，而洗衣完成的通知则可以继续不打扰您。
 
@@ -71,7 +71,7 @@ automation:
 从 1.8.0 开始，我们引入了新的[地理编码传感器](https://companion.home-assistant.io/docs/core/sensors#geocoded-location-sensor)，帮助将您的 GPS 位置转换为实际的街道地址。
 
 <p class='img'>
-<img src='/images/blog/2020-08-05-mobile-apps-new-features/geocoded_sensor.png' alt='Screenshot of the Geocoded Sensor'></a>
+<img src='/home-assistant/images/blog/2020-08-05-mobile-apps-new-features/geocoded_sensor.png' alt='Screenshot of the Geocoded Sensor'></a>
 地理编码传感器的截图。
 </p>
 
@@ -83,7 +83,7 @@ automation:
 生物识别功能在 1.9.0 中引入，允许用户在不使用应用时锁定应用。启动应用时，您会看到如下所示的锁屏，要求使用指纹或面部来解锁应用。您可以通过访问应用内的应用配置界面来设置此功能。
 
 <p class='img'>
-<img src='/images/blog/2020-08-05-mobile-apps-new-features/biometric_unlock.png' alt='Screenshot of Biometric Unlock'></a>
+<img src='/home-assistant/images/blog/2020-08-05-mobile-apps-new-features/biometric_unlock.png' alt='Screenshot of Biometric Unlock'></a>
 生物识别解锁的截图。
 </p>
 
@@ -94,7 +94,7 @@ automation:
 
 - 现在有 2 种[小组件](https://companion.home-assistant.io/docs/integrations/android-widgets)可供设置，实体状态是最新添加的。实体状态小组件将显示所选实体的状态和任意属性。它每 30 分钟更新一次，或在点击时更新。服务调用小组件也得到了增强，允许您从有效且可用的服务列表中进行选择，并可以添加该服务可能需要的额外数据字段。
 - 在应用配置中，家庭网络 WiFi SSID 选项现在允许用户选择多个 SSID。
-- 我们在 WebView 中添加了 Cookie 管理器，允许您保存在[网页卡片](/dashboards/iframe/)中可能使用的网站的 Cookie。
+- 我们在 WebView 中添加了 Cookie 管理器，允许您保存在[网页卡片](/home-assistant/dashboards/iframe/)中可能使用的网站的 Cookie。
 - 添加了更具描述性的 SSL 错误消息，帮助用户解决设置应用时可能遇到的本地问题。
 - 设备 ID 现在会随可操作通知的事件数据一起发送。
 
@@ -113,7 +113,7 @@ automation:
 通知是与应用交互的更强大的方式之一，现在它们变得更加强大。当您启用了 `stream` 集成时，[摄像头通知](https://companion.home-assistant.io/docs/notifications/dynamic-content)现在将通过 HTTP Live Streaming（HLS）而不是较旧的 MJPEG 标准进行流式传输，为您提供更实时的体验；摄像头通知还会以正确的宽高比显示；您可以为通知的每个动作添加应启动的 URL；相对 URL（如 `/lovelace-tacos/0`）现在将在应用内打开，而不会把您踢到 Safari。
 
 <p class='img'>
-<img src='/images/blog/2020-08-05-mobile-apps-new-features/ios-notification-examples.png' alt='Screenshot of new notification example triggers and service calls'></a>
+<img src='/home-assistant/images/blog/2020-08-05-mobile-apps-new-features/ios-notification-examples.png' alt='Screenshot of new notification example triggers and service calls'></a>
 通知的示例触发器和服务调用的截图。
 </p>
 

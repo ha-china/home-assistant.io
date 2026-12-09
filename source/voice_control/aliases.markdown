@@ -21,11 +21,11 @@ Google Home 还会将其他别名作为备选名称。
    - 例如，在仪表盘上选择该实体。或者前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 并选择该实体。
 2. 在对话框的右上角，选择 **Settings** {% icon "mdi:cog-outline" %}。
 3. 选择 **Voice assistants**。
-   ![实体设置界面的截图，其中 Voice assistants 条目列出了该实体的别名](/images/assist/assist_aliases_02.png)
+   ![实体设置界面的截图，其中 Voice assistants 条目列出了该实体的别名](/home-assistant/images/assist/assist_aliases_02.png)
 4. 在 **Aliases** 下，选择 **Add alias**，并输入别名。
    - 要添加更多别名，请重复此步骤。
    - 结果：当您离开该输入框时，Home Assistant 会保存该别名。
-   ![实体语音助手设置界面的截图，Aliases 列表中有三个别名](/images/assist/assist_aliases.png)
+   ![实体语音助手设置界面的截图，Aliases 列表中有三个别名](/home-assistant/images/assist/assist_aliases.png)
 
 如果该实体已经暴露给某个语音助手，您也可以从 **Expose** 标签页开始。前往 {% my voice_assistants title="**Settings** > **Voice assistants**" %}。在 **Expose** 标签页上，选择该实体。会打开相同的设置界面，其中包含 **Aliases** 列表。
 
@@ -69,7 +69,7 @@ Google Home 还会将其他别名作为备选名称。
 ### 已分配区域的实体的无区域别名
 
 Assist 可以从您正在对话的卫星设备推断出区域，也可以从您的句子中获取区域。
-因此实体名称不需要包含区域，如[命名建议](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements)中所述。
+因此实体名称不需要包含区域，如[命名建议](/home-assistant/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements)中所述。
 如果实体名称包含区域，例如 `Living room lamp`，请添加一个简化的别名，例如 `Lamp`。
 这样您就可以说“打开客厅的灯”，或者当您在与客厅中的卫星设备对话时，直接说“打开灯”。
 
@@ -98,4 +98,4 @@ Assist 可以从您正在对话的卫星设备推断出区域，也可以从您�
 
 要能够从任何地方控制某个实体，请给它起一个不描述设备类型的名称或别名，例如 `Desk lamp`。Assist 总是会使用具有此类名称的实体。
 
-这仅适用于内置句子。您自己的[自定义句子](/voice_control/custom_sentences/)不受影响。
+这仅适用于内置句子。您自己的[自定义句子](/home-assistant/voice_control/custom_sentences/)不受影响。

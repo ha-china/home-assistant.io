@@ -17,7 +17,7 @@ related_actions:
 只有拥有管理员权限的用户才能运行此动作。
 
 {% note %}
-统计数据仅适用于存储{% term "Long-term statistics" %}的实体。对于其他实体（或要获取原始状态变化），请改用 [`recorder.get_history`](/actions/recorder.get_history/)。
+统计数据仅适用于存储{% term "Long-term statistics" %}的实体。对于其他实体（或要获取原始状态变化），请改用 [`recorder.get_history`](/home-assistant/actions/recorder.get_history/)。
 {% endnote %}
 
 {% include actions/ui_header.md %}
@@ -136,7 +136,7 @@ statistics:
 
 ## 其他须知
 
-- 只有存储{% term "Long-term statistics" %}的实体才会返回数据。如果实体没有统计数据，则不会包含在响应中。对于其他实体（或要获取原始状态变化），请改用 [`recorder.get_history`](/actions/recorder.get_history/)。
+- 只有存储{% term "Long-term statistics" %}的实体才会返回数据。如果实体没有统计数据，则不会包含在响应中。对于其他实体（或要获取原始状态变化），请改用 [`recorder.get_history`](/home-assistant/actions/recorder.get_history/)。
 - 您在 **Types** 中设置的数值类型决定了每个周期包含哪些字段，此外始终包含开始和结束时间。
 
 {% include actions/stuck.md %}

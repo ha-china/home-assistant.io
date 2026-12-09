@@ -37,7 +37,7 @@ Zone:
 
 每日预报涵盖每天的状况、最高和最低温度、体感温度、预计降水量以及风速、阵风和风向。每小时预报涵盖未来每小时的状况、温度和体感温度、降水量、湿度、露点、云量、气压以及风速、阵风和风向。
 
-您可以使用天气卡片在仪表盘上显示预报，或通过 [`weather.get_forecasts`](/integrations/weather/) 动作在自动化或脚本中读取它。温度、风速和降水量以您的 Home Assistant 设置中的单位显示。
+您可以使用天气卡片在仪表盘上显示预报，或通过 [`weather.get_forecasts`](/home-assistant/integrations/weather/) 动作在自动化或脚本中读取它。温度、风速和降水量以您的 Home Assistant 设置中的单位显示。
 
 ## 使用场景
 
@@ -48,7 +48,7 @@ Zone:
 
 ## 示例
 
-以下示例使用 Home 区域的每日预报 `weather.home`，通过 [`weather.get_forecasts`](/integrations/weather/#action-weatherget_forecasts) 动作读取。预报中的第一天是今天，第二天是明天。
+以下示例使用 Home 区域的每日预报 `weather.home`，通过 [`weather.get_forecasts`](/home-assistant/integrations/weather/#action-weatherget_forecasts) 动作读取。预报中的第一天是今天，第二天是明天。
 
 ### 明天预计有雨时通知
 

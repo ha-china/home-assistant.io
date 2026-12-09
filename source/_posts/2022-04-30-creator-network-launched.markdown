@@ -11,7 +11,7 @@ og_image: /images/blog/2022-04-30-creator-network/CreatorNetwork_social.jpg
 大家好！今天我们宣布推出一项名为 Home Assistant Creator Network 的新计划！我们非常期待与创作者们展开密切交流，确保每个人都能获得尽可能好的信息。我们希望投资于我们的社区，支持大家为让用户保持知情所付出的努力。这是 Home Assistant 对这些积极与用户互动的创作者的一种回馈方式。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-04-30-creator-network/Creators.jpg' alt='Creators in the network'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-04-30-creator-network/Creators.jpg' alt='Creators in the network'>
 Creator Network 的首批成员！
 </p>
 

@@ -68,7 +68,7 @@ behavior:
   default: each
 for:
   description: |
-    加湿器必须主动加湿多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在加湿器已主动加湿 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    加湿器必须主动加湿多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在加湿器已主动加湿 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -80,9 +80,9 @@ for:
 
 ## 背景知识
 
-- **加湿器开始加湿**独立于[加湿器已开启](/triggers/humidifier.turned_on/)触发。加湿器可以处于开启但空闲的状态，**加湿器开始加湿**仅在其从空闲转为主动加湿时触发。
-- 若要对除湿机上的相反转换做出反应，请使用[加湿器开始除湿](/triggers/humidifier.started_drying/)。
-- 如果你的设备是除湿机，它移除水分而非增加水分。请改用[加湿器开始除湿](/triggers/humidifier.started_drying/)。
+- **加湿器开始加湿**独立于[加湿器已开启](/home-assistant/triggers/humidifier.turned_on/)触发。加湿器可以处于开启但空闲的状态，**加湿器开始加湿**仅在其从空闲转为主动加湿时触发。
+- 若要对除湿机上的相反转换做出反应，请使用[加湿器开始除湿](/home-assistant/triggers/humidifier.started_drying/)。
+- 如果你的设备是除湿机，它移除水分而非增加水分。请改用[加湿器开始除湿](/home-assistant/triggers/humidifier.started_drying/)。
 
 {% include triggers/try_it.md %}
 

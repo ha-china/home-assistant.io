@@ -9,7 +9,7 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-07-iotorero/art.webp
 ---
-<img src="/images/blog/2026-07-iotorero/art.webp" alt="IoTorero joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-07-iotorero/art.webp" alt="IoTorero joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
 "Works with Home Assistant"计划本月火力全开，我们迎来了新合作伙伴 <a href="https://www.athom.tech/" target="_blank" rel="noopener noreferrer">IoTorero</a>！🎉 作为预刷机智能家居硬件领域的专家，IoTorero 为该计划带来了首批支持 ESPHome 的智能插头和继电器（而且不止于此）。<!--more-->
 
@@ -26,7 +26,7 @@ og_image: /images/blog/2026-07-iotorero/art.webp
 
 这种开放精神也延续到了去年的社区日（Community Day），IoTorero 捐赠了一批样品供与会者试用——我们非常乐见这样的举动，这也体现了他们对支持我们社区的重视程度 💪。这种精神同样体现在他们对待代码的方式上：IoTorero 维护着一个公开的 <a href="https://github.com/athom-tech/esp32-configs" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>，其中包含所有设备的配置，任何人都可以免费学习或在此基础上进行开发。
 
-说到社区，<a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener noreferrer">Open Home Foundation</a> 旗下 ESPHome 等项目的开发，离不开 Home Assistant Link（前身为 Home Assistant Cloud）订阅者以及所有购买 Home Assistant 硬件的用户的支持。虽然 IoTorero 的所有设备都可以在本地工作，但如果你对远程访问感兴趣——例如在远处查看用电量或打开车库门——请了解一下 [Home Assistant Link](/cloud/)。
+说到社区，<a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener noreferrer">Open Home Foundation</a> 旗下 ESPHome 等项目的开发，离不开 Home Assistant Link（前身为 Home Assistant Cloud）订阅者以及所有购买 Home Assistant 硬件的用户的支持。虽然 IoTorero 的所有设备都可以在本地工作，但如果你对远程访问感兴趣——例如在远处查看用电量或打开车库门——请了解一下 [Home Assistant Link](/home-assistant/cloud/)。
 
 ## 恰逢其时（Io Time）
 
@@ -66,7 +66,7 @@ IoTorero 设备的另一个巧妙之处在于，它们还可以充当蓝牙代�
 
 问：这些设备是如何测试的？
 
-答：此列表中的所有设备均使用标准的 [Home Assistant Green](/green/) 作为集线器，并通过 [ESPHome 集成](/integrations/esphome/)进行测试。如果你使用的是其他配置也没有问题，但我们以这些设备为测试基准，因为这是我们团队在本生态系统中进行认证的最有效方式。
+答：此列表中的所有设备均使用标准的 [Home Assistant Green](/home-assistant/green/) 作为集线器，并通过 [ESPHome 集成](/home-assistant/integrations/esphome/)进行测试。如果你使用的是其他配置也没有问题，但我们以这些设备为测试基准，因为这是我们团队在本生态系统中进行认证的最有效方式。
 
 问：你们会向该计划添加更多 IoTorero 设备吗？
 

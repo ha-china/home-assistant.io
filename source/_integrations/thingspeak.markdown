@@ -5,7 +5,7 @@ ha_domain: thingspeak
 ---
 
 **ThingSpeak** {% term integration %} 让 Home Assistant 与 [ThingSpeak API](https://thingspeak.mathworks.com/) 进行通信。
-目前，它一次只能记录一个实体，非常适合测试用途。如需长期存储，你应该使用 [InfluxDB 集成](/integrations/influxdb/)。
+目前，它一次只能记录一个实体，非常适合测试用途。如需长期存储，你应该使用 [InfluxDB 集成](/home-assistant/integrations/influxdb/)。
 
 ## 配置
 

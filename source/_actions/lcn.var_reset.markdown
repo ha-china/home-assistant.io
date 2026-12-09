@@ -65,7 +65,7 @@ device_id:
 variable:
   description: >
     变量或设定点名称。请参阅
-    [变量与单位](/integrations/lcn/#variables-and-units)。
+    [变量与单位](/home-assistant/integrations/lcn/#variables-and-units)。
   required: true
   type: string
 {% endoptions_yaml %}

@@ -37,7 +37,7 @@ GitHub 发布了他们的 [State of the Octoverse](https://octoverse.github.com/
 
 这尤其令人印象深刻，因为榜单上的其他项目都与市值数十亿美元的公司相关，或由其维护。
 
-<p class='img'><img src='/images/blog/2019-11-state-of-the-union/octoverse.png' alt='Top 10 biggest open-source projects.'>十大开源项目。</p>
+<p class='img'><img src='/home-assistant/images/blog/2019-11-state-of-the-union/octoverse.png' alt='Top 10 biggest open-source projects.'>十大开源项目。</p>
 
 ### 遍布全球的 Home Assistant ❤️
 
@@ -79,9 +79,9 @@ GitHub 发布了他们的 [State of the Octoverse](https://octoverse.github.com/
 
 你可以独立运行它，作为 hass.io 附加组件运行，或使用斯坦福云端托管的版本。
 
-<p class='img'><img src='/images/blog/2019-11-state-of-the-union/almond.png' alt='Short description of what Almond is.'>Almond 的简要介绍。</p>
+<p class='img'><img src='/home-assistant/images/blog/2019-11-state-of-the-union/almond.png' alt='Short description of what Almond is.'>Almond 的简要介绍。</p>
 
-更多信息请查看[发布公告博客](/blog/2019/11/20/privacy-focused-voice-assistant/)。
+更多信息请查看[发布公告博客](/home-assistant/blog/2019/11/20/privacy-focused-voice-assistant/)。
 
 ### Ada，由 Home Assistant 驱动的语音助手
 
@@ -89,11 +89,11 @@ GitHub 发布了他们的 [State of the Octoverse](https://octoverse.github.com/
 
 你可以独立运行它，或作为 hass.io 附加组件运行。
 
-更多信息请查看[发布公告博客](/blog/2019/11/20/privacy-focused-voice-assistant/)。
+更多信息请查看[发布公告博客](/home-assistant/blog/2019/11/20/privacy-focused-voice-assistant/)。
 
 [源代码](https://github.com/home-assistant/ada)。
 
-<p class='img'><img src='/images/blog/2019-11-state-of-the-union/ada.png' alt='Architectural overview of Ada.'>Ada 的架构概览。</p>
+<p class='img'><img src='/home-assistant/images/blog/2019-11-state-of-the-union/ada.png' alt='Architectural overview of Ada.'>Ada 的架构概览。</p>
 
 <div class='videoWrapper'>
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8VFZiHcjp78" frameborder="0" allowfullscreen></iframe>
@@ -124,7 +124,7 @@ _"如果让我描述我梦想中的工作，那就是成为一名全职开源开
 [源代码](https://github.com/NabuCasa/thingtalk-hass-generator/)。
 
 <p class='img'>
-<img src='/images/blog/2019-11-0.102/thingtalk-automation.png' alt='Screenshot of the create automation dialog.'></a>
+<img src='/home-assistant/images/blog/2019-11-0.102/thingtalk-automation.png' alt='Screenshot of the create automation dialog.'></a>
 创建自动化对话框的截图。
 </p>
 

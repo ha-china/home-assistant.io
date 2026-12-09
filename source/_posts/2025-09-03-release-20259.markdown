@@ -18,15 +18,15 @@ Home Assistant 2025.9！🎉
 
 但在深入了解本版本之前：_你看到我们发布的新产品了吗？_ 👀
 
-我们推出了 [Home Assistant Connect ZWA-2](/connect/zwa-2/)，这是将 Z-Wave 设备连接到 Home Assistant 的终极方式。你可以在我们的[发布公告博客 📰](/blog/2025/08/13/home-assistant-connect-zwa-2/)中阅读全部内容，或在 YouTube 上重看[产品发布直播 📺](https://www.youtube.com/watch?v=Z-pUkM6XIuA)。
+我们推出了 [Home Assistant Connect ZWA-2](/home-assistant/connect/zwa-2/)，这是将 Z-Wave 设备连接到 Home Assistant 的终极方式。你可以在我们的[发布公告博客 📰](/home-assistant/blog/2025/08/13/home-assistant-connect-zwa-2/)中阅读全部内容，或在 YouTube 上重看[产品发布直播 📺](https://www.youtube.com/watch?v=Z-pUkM6XIuA)。
 
-这个月非常忙碌，本月还有两个新的 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划合作伙伴加入：[AirGradient](/blog/2025/08/21/airgradient-joins-works-with-home-assistant/) 和 [Frient](/blog/2025/09/02/frient-joins-works-with-home-assistant/)！🎉
+这个月非常忙碌，本月还有两个新的 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划合作伙伴加入：[AirGradient](/home-assistant/blog/2025/08/21/airgradient-joins-works-with-home-assistant/) 和 [Frient](/home-assistant/blog/2025/09/02/frient-joins-works-with-home-assistant/)！🎉
 
 在本月发生上述这些事情的同时，仿佛项目还不够忙碌似的，我们仍在为这个版本做准备；而这绝对是一个**超级**大版本！🤯
 
 本月推出了全新的实验性 Home 仪表盘，旨在未来某个版本中成为 Home Assistant 的默认仪表盘。这是第一个迭代版本，我们非常期待看到你的反馈和建议。如你所知，我们在开放中开发和迭代。快来试试，告诉我们你的想法吧！
 
-说到仪表盘，我个人最喜欢的卡片绝对是[磁贴卡片（tile card）](/dashboards/tile/)；它实在太百搭了。而本版本为它带来了数量惊人的新功能！最引人注目的是，可以为磁贴卡片添加趋势图了！📈
+说到仪表盘，我个人最喜欢的卡片绝对是[磁贴卡片（tile card）](/home-assistant/dashboards/tile/)；它实在太百搭了。而本版本为它带来了数量惊人的新功能！最引人注目的是，可以为磁贴卡片添加趋势图了！📈
 
 本版本最让我兴奋的是自动化编辑器的视觉变化：侧边栏。这是一个巨大且非常显眼的变化，而且非常合理。本版本标志着在本次及后续版本中对自动化编辑器进行一系列改进的开始。自动化让智能家居充满魔力，我个人迫不及待想看到它如何演进。🤖
 
@@ -66,15 +66,15 @@ Home Assistant 2025.9！🎉
 
 ## 自动化编辑器侧边栏
 
-在[今年的 Home Assistant 路线图](/blog/2025/05/09/roadmap-2025h1/#and-thats-not-all-for-this-year)中，我们设定了让自动化更易于创建的目标。我们有大计划，全部基于大量研究，而在本版本中……我们交付了这项工作的第一部分，并计划在多个版本中逐步添加更多改进！
+在[今年的 Home Assistant 路线图](/home-assistant/blog/2025/05/09/roadmap-2025h1/#and-thats-not-all-for-this-year)中，我们设定了让自动化更易于创建的目标。我们有大计划，全部基于大量研究，而在本版本中……我们交付了这项工作的第一部分，并计划在多个版本中逐步添加更多改进！
 
 本版本通过引入侧边栏，调整了自动化编辑器的用户界面体验！当你选择自动化中的某个项目时，该项目不再展开，而是会在右侧打开一个新的侧边栏，显示所选项目的设置。
 
-<img class="no-shadow" alt="Screenshot showcasing a sidebar in our automation editor." src="/images/blog/2025-09/automation-sidebar.png" />
+<img class="no-shadow" alt="Screenshot showcasing a sidebar in our automation editor." src="/home-assistant/images/blog/2025-09/automation-sidebar.png" />
 
 这样，你可以在屏幕左侧保持对自动化的整体概览，同时在右侧调整其行为。当然，我们也考虑了较小的屏幕。在移动设备上，不会出现侧边栏，而是在屏幕底部弹出一个面板。这个弹出面板还可以调整大小，让你在查看触发器的同时编辑动作比以往更加轻松。
 
-<img class="no-shadow" alt="Screenshot showing how on a smaller screen device a sheet is shown from the bottom of the page." src="/images/blog/2025-09/automation-bottom-sheet.png" />
+<img class="no-shadow" alt="Screenshot showing how on a smaller screen device a sheet is shown from the bottom of the page." src="/home-assistant/images/blog/2025-09/automation-bottom-sheet.png" />
 
 除了侧边栏，我们还做了许多其他小改进。微小的布局和样式调整你一定会注意到，因为它们确实有助于提升整体可读性。例如，为分组元素添加了细线和边框，使自动化中不同部分更容易区分。哦！移动端现在也支持拖放了！🎉
 
@@ -93,7 +93,7 @@ Home Assistant 最大的优势之一就是我们的社区。我们正在共同�
 
 在本版本中，我们推出了全新的 *Home 仪表盘*。其目的很简单：让你在合适的时间轻松获取合适的信息。
 
-<img class="no-shadow" alt="Screenshot of the new Home dashboard" src="/images/blog/2025-09/home-dashboard.png" />
+<img class="no-shadow" alt="Screenshot of the new Home dashboard" src="/home-assistant/images/blog/2025-09/home-dashboard.png" />
 
 该仪表盘会适应你的 Home Assistant 使用水平：对高级用户来说足够强大，对新手来说又平易近人。我们正在努力让它名副其实，并希望它最终能成为你的新 *Home* 页面。与以往一样，它是可选的；你随时可以选择自己的仪表盘。这只是第一个迭代版本，我们将继续在开放中开发它。
 
@@ -103,7 +103,7 @@ Home Assistant 最大的优势之一就是我们的社区。我们正在共同�
 
 Home 仪表盘不仅仅是快速控制。它还带来关于你家的洞察和信息。第一个版本包含天气和能源卡片。这只是一个简单的开始，我们有很多想法想与你一起探索。例如，帮助你创建第一个自动化，或显示已发现的设备。
 
-<img class="no-shadow" alt="Screenshot of the new Home dashboard viewing the living room area" src="/images/blog/2025-09/home-dashboard-area.png" />
+<img class="no-shadow" alt="Screenshot of the new Home dashboard viewing the living room area" src="/home-assistant/images/blog/2025-09/home-dashboard-area.png" />
 
 目前，Home 仪表盘仍被视为实验性功能。配置选项有限，而且它肯定会不断演进。它不会自动出现，如果你想尝试，需要在[仪表盘设置](https://my.home-assistant.io/redirect/lovelace_dashboards/)中手动添加一个新的"Home"仪表盘。
 
@@ -118,7 +118,7 @@ Home Assistant 最大的优势之一就是我们的社区。我们正在共同�
 
 ## 磁贴卡片新功能
 
-[磁贴卡片（tile card）](/dashboards/tile/)是我们[仪表盘卡片](/dashboards/)库中最百搭的卡片。
+[磁贴卡片（tile card）](/home-assistant/dashboards/tile/)是我们[仪表盘卡片](/home-assistant/dashboards/)库中最百搭的卡片。
 
 磁贴卡片的一个超能力是它的"功能（features）"，这些小扩展可以为卡片添加快速交互。例如，控制灯光亮度的滑块，或风扇风速预设的按钮。本版本中，由一群专门的社区成员为功能进行了大量扩展。
 
@@ -128,7 +128,7 @@ Home Assistant 最大的优势之一就是我们的社区。我们正在共同�
 
 此功能为磁贴卡片添加了一个方便的快速图表，显示特定实体随时间变化的历史记录。在此初始版本中，显示的时间窗口为 24 小时。
 
-<img class="no-shadow" alt="Screenshot showing a tile card using the new trend graph feature" src="/images/blog/2025-09/tile-features-trend-graph.png" />
+<img class="no-shadow" alt="Screenshot showing a tile card using the new trend graph feature" src="/home-assistant/images/blog/2025-09/tile-features-trend-graph.png" />
 
 [@MindFreeze]: https://github.com/MindFreeze
 
@@ -136,7 +136,7 @@ Home Assistant 最大的优势之一就是我们的社区。我们正在共同�
 
 [@timmo001] 为磁贴卡片添加了媒体播放器控制和音量功能！这使得磁贴卡片现在成为媒体播放器卡片的可行替代方案。太棒了！
 
-<img class="no-shadow" alt="Screenshot showing a tile card using the new media player features" src="/images/blog/2025-09/tile-features-media-player.png" />
+<img class="no-shadow" alt="Screenshot showing a tile card using the new media player features" src="/home-assistant/images/blog/2025-09/tile-features-media-player.png" />
 
 [@timmo001]: https://github.com/timmo001
 
@@ -147,7 +147,7 @@ Home Assistant 最大的优势之一就是我们的社区。我们正在共同�
 在此初始版本中，它适用于使用百分比(`%`)作为计量单位的传感器。
 这使得该卡片非常适合例如电池概览仪表盘。干得漂亮！
 
-<img class="no-shadow" alt="Screenshot showing a tile card using the new bar gauge feature" src="/images/blog/2025-09/tile-features-bar-gauge.png" />
+<img class="no-shadow" alt="Screenshot showing a tile card using the new bar gauge feature" src="/home-assistant/images/blog/2025-09/tile-features-bar-gauge.png" />
 
 [@MindFreeze]: https://github.com/MindFreeze
 
@@ -155,7 +155,7 @@ Home Assistant 最大的优势之一就是我们的社区。我们正在共同�
 
 感谢 [@pcan08]，我们现在有了控制风扇方向和摆动的磁贴卡片功能！
 
-<img class="no-shadow" alt="Screenshot showing a tile card using the new fan direction and oscillation features" src="/images/blog/2025-09/tile-features-fan.png" />
+<img class="no-shadow" alt="Screenshot showing a tile card using the new fan direction and oscillation features" src="/home-assistant/images/blog/2025-09/tile-features-fan.png" />
 
 [@pcan08]: https://github.com/pcan08
 
@@ -163,7 +163,7 @@ Home Assistant 最大的优势之一就是我们的社区。我们正在共同�
 
 感谢 [@dhoeben]，我们现在有了按钮的磁贴卡片功能！他为自动化、脚本和按钮实体添加了这些按钮。文本可以更改为显示标准按钮文本或自定义文本。
 
-<img class="no-shadow" alt="Screenshot showing a tile card using the new button feature" src="/images/blog/2025-09/tile-features-button.png" />
+<img class="no-shadow" alt="Screenshot showing a tile card using the new button feature" src="/home-assistant/images/blog/2025-09/tile-features-button.png" />
 
 [@dhoeben]: https://github.com/dhoeben
 
@@ -171,7 +171,7 @@ Home Assistant 最大的优势之一就是我们的社区。我们正在共同�
 
 感谢 [@timmo001]，我们现在有了控制阀门开/关和位置的磁贴卡片功能。
 
-<img class="no-shadow" alt="Screenshot showing a tile card using the new open/close and valve position features" src="/images/blog/2025-09/tile-features-valve.png" />
+<img class="no-shadow" alt="Screenshot showing a tile card using the new open/close and valve position features" src="/home-assistant/images/blog/2025-09/tile-features-valve.png" />
 
 [@timmo001]: https://github.com/timmo001
 
@@ -179,7 +179,7 @@ Home Assistant 最大的优势之一就是我们的社区。我们正在共同�
 
 [@timmo001] 继续努力，还添加了新的磁贴卡片功能，支持日期和日期时间实体（包括输入日期时间辅助元素）。它允许你添加一个可以设置日期的功能。
 
-<img class="no-shadow" alt="Screenshot showing a tile card using the new date feature" src="/images/blog/2025-09/tile-features-date.png" />
+<img class="no-shadow" alt="Screenshot showing a tile card using the new date feature" src="/home-assistant/images/blog/2025-09/tile-features-date.png" />
 
 [@timmo001]: https://github.com/timmo001
 
@@ -298,7 +298,7 @@ Home Assistant 中让我们无比自豪的一件事是我们的[集成质量等�
 本版本还有更多改进；以下是其他一些显著变化：
 
 - 根据社区的功能请求，所有现代[模板实体]语法现在都支持直接在 YAML 中设置默认实体 ID。感谢 [@Petro31] 实现该功能！
-- [@Petro31] 还为模板集成添加了两种新实体类型的支持。你现在可以创建自己的模板化[事件实体](/integrations/template#event)和[更新实体](/integrations/template#update)。太棒了！
+- [@Petro31] 还为模板集成添加了两种新实体类型的支持。你现在可以创建自己的模板化[事件实体](/home-assistant/integrations/template#event)和[更新实体](/home-assistant/integrations/template#update)。太棒了！
 - Home Assistant 现在支持 `m³/min` 作为体积流量单位。不错的补充，[@fetzerch]！
 - 我们的语音担当 [@synesthesiam] 在本版本中也忙于一些出色的体验改进。
   - 默认代理（非 LLM）的意图处理现在支持模糊匹配。该技术确保语音管道能够识别更多的句子。此改进目前仅支持英语，我们正在寻找将其扩展到其他语言的方法。
@@ -311,11 +311,11 @@ Home Assistant 中让我们无比自豪的一件事是我们的[集成质量等�
 [@synesthesiam]: https://github.com/synesthesiam
 
 ### 模拟时钟
-在 [Home Assistant 2025.4 中，我们推出了时钟卡片](/blog/2025/04/02/release-20254/#time-for-a-new-card!)，它为您的仪表盘提供数字时钟显示。
+在 [Home Assistant 2025.4 中，我们推出了时钟卡片](/home-assistant/blog/2025/04/02/release-20254/#time-for-a-new-card!)，它为您的仪表盘提供数字时钟显示。
 
 在本次发布中，[@timmo001] 为该卡片增加了以可自定义的模拟时钟样式显示时钟的支持，使其功能更加丰富。太棒了！
 
-<img class="no-shadow" alt="Screenshot showing multiple analog clocks in different sizes and styles" src="/images/blog/2025-09/analog-clock.png" />
+<img class="no-shadow" alt="Screenshot showing multiple analog clocks in different sizes and styles" src="/home-assistant/images/blog/2025-09/analog-clock.png" />
 
 ### 存储洞察
 
@@ -323,7 +323,7 @@ Home Assistant 中让我们无比自豪的一件事是我们的[集成质量等�
 
 本次发布在 {% my storage title="storage configuration panel" %} 中添加了磁盘指标，让您一目了然地查看使用情况，帮助您找出占用空间的内容。
 
-<img class="no-shadow" alt="Screenshot of the new disk metrics as shown in the storage configuration panel." src="/images/blog/2025-09/disk-metrics.png" />
+<img class="no-shadow" alt="Screenshot of the new disk metrics as shown in the storage configuration panel." src="/home-assistant/images/blog/2025-09/disk-metrics.png" />
 
 您可以通过导航到 {% my storage title="**Settings** > **System** > **Storage**" %} 找到这些指标，也可以点击下方的 My Home Assistant 按钮。
 
@@ -581,11 +581,11 @@ Home Assistant 中让我们无比自豪的一件事是我们的[集成质量等�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解您还可以前往的更多地方。
+发现了错误或问题？请在我们的[问题追踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解您还可以前往的更多地方。
 
-您更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接发送到您的收件箱。
+您更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接发送到您的收件箱。
 
 ## 向后不兼容的变更
 
@@ -617,7 +617,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 `raw_value` 属性此前已被弃用，现已被移除。
 
-([@gjohansson-ST] - [#150112]) ([文档](/integrations/onewire))
+([@gjohansson-ST] - [#150112]) ([文档](/home-assistant/integrations/onewire))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#150112]: https://github.com/home-assistant/core/pull/150112
@@ -631,7 +631,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 请检查您的自动化，确保所选声音仍然存在。
 
-([@chemelli74] - [#151317]) ([文档](/integrations/alexa_devices))
+([@chemelli74] - [#151317]) ([文档](/home-assistant/integrations/alexa_devices))
 
 [@chemelli74]: https://github.com/chemelli74
 [#151317]: https://github.com/home-assistant/core/pull/151317
@@ -642,7 +642,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 该集成现在在设置时需要 Automower PIN 码。这确保 Home Assistant 能够与更多型号的割草机通信，并具有更高的安全级别。
 
-([@alistair23] - [#135440]) ([文档](/integrations/husqvarna_automower_ble))
+([@alistair23] - [#135440]) ([文档](/home-assistant/integrations/husqvarna_automower_ble))
 
 [@alistair23]: https://github.com/alistair23
 [#135440]: https://github.com/home-assistant/core/pull/135440
@@ -653,7 +653,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 KNX 场景实体现在在外部（从总线）激活场景时也会更改其状态。以前它们仅在从 Home Assistant 内部激活时才更新。
 
-([@farmio] - [#151218]) ([文档](/integrations/knx))
+([@farmio] - [#151218]) ([文档](/home-assistant/integrations/knx))
 
 [@farmio]: https://github.com/farmio
 [#151218]: https://github.com/home-assistant/core/pull/151218
@@ -664,7 +664,7 @@ KNX 场景实体现在在外部（从总线）激活场景时也会更改其状�
 
 SIA 报警状态代码 CF（布防且有故障）现在映射到 `armed_away` 而不是 `armed_custom_bypass`。
 
-([@etnoy] - [#132628]) ([文档](/integrations/sia))
+([@etnoy] - [#132628]) ([文档](/home-assistant/integrations/sia))
 
 [@etnoy]: https://github.com/etnoy
 [#132628]: https://github.com/home-assistant/core/pull/132628
@@ -677,7 +677,7 @@ SIA 报警状态代码 CF（布防且有故障）现在映射到 `armed_away` �
 
 请检查您使用电池属性的自动化、脚本和仪表盘，并更新代码以改用电池传感器。
 
-([@MartinHjelmare] - [#150227]) ([文档](/integrations/switchbot))
+([@MartinHjelmare] - [#150227]) ([文档](/home-assistant/integrations/switchbot))
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#150227]: https://github.com/home-assistant/core/pull/150227
@@ -696,7 +696,7 @@ August 集成现在使用 OAuth 认证与 Yale August 的官方 API。这是一�
 
 我们感谢 Yale August 通过专用 API 访问正式支持 Home Assistant！
 
-([@bdraco] - [#151080]) ([文档](/integrations/august))
+([@bdraco] - [#151080]) ([文档](/home-assistant/integrations/august))
 
 [@bdraco]: https://github.com/bdraco
 [#151080]: https://github.com/home-assistant/core/pull/151080
@@ -711,4 +711,4 @@ August 集成现在使用 OAuth 认证与 Yale August 的官方 API。这是一�
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-当然，本次发布还包含更多内容。你可以在这里找到所有更改的列表：[Home Assistant Core 2025.9 完整更新日志](/changelogs/core-2025.9)
+当然，本次发布还包含更多内容。你可以在这里找到所有更改的列表：[Home Assistant Core 2025.9 完整更新日志](/home-assistant/changelogs/core-2025.9)

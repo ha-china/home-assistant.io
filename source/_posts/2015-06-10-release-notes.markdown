@@ -17,7 +17,7 @@ categories:
 本次发布中，wind-rider 带来了一项重大改进。他抽出时间恢复了 Chromecast 支持，并开始改进媒体播放器集成。这促使其他人加入进来，最终带来了焕然一新的媒体播放器体验以及对 Music Player Daemon 的支持。
 
 <p class='img'>
-  <img src='/images/screenshots/media_player-card.png' />   新媒体播放器卡片的示例
+  <img src='/home-assistant/images/screenshots/media_player-card.png' />   新媒体播放器卡片的示例
 </p>
 
 {% note %}
@@ -41,7 +41,7 @@ categories:
 - 更新文档，由 @fabaff 完成
 
 __Music Player Daemon__
-<img src='/images/supported_brands/mpd.png' style='border:none; box-shadow: none; float: right;' height='50' /> Fabaff 贡献了 MusicPlayerDaemon 支持。mpd 平台允许你从 Home Assistant 控制 [Music Player Daemon](http://www.musicpd.org/)。目前仅支持播放，不支持播放列表操作。
+<img src='/home-assistant/images/supported_brands/mpd.png' style='border:none; box-shadow: none; float: right;' height='50' /> Fabaff 贡献了 MusicPlayerDaemon 支持。mpd 平台允许你从 Home Assistant 控制 [Music Player Daemon](http://www.musicpd.org/)。目前仅支持播放，不支持播放列表操作。
 
 ```yaml
 # Example configuration.yaml entry
@@ -81,7 +81,7 @@ light:
 
 
 __Bitcoin 传感器__
-<img src='/images/supported_brands/bitcoin.png' style='border:none; box-shadow: none; float: right;' height='50' /> bitcoin 平台显示关于 [Bitcoin](https://bitcoin.org) 网络的各种详细信息。如果你有来自 [Blockchain.info](https://blockchain.info/) 的在线钱包，该传感器能够显示你的当前余额。
+<img src='/home-assistant/images/supported_brands/bitcoin.png' style='border:none; box-shadow: none; float: right;' height='50' /> bitcoin 平台显示关于 [Bitcoin](https://bitcoin.org) 网络的各种详细信息。如果你有来自 [Blockchain.info](https://blockchain.info/) 的在线钱包，该传感器能够显示你的当前余额。
 
 ```yaml
 # Example configuration.yaml entry
@@ -116,7 +116,7 @@ sensor:
 
 
 __SMTP 通知平台__
-<img src='/images/supported_brands/smtp.png' style='border:none; box-shadow: none; float: right;' height='50' /> smtp 平台允许你将来自 Home Assistant 的通知发送给电子邮件收件人。
+<img src='/home-assistant/images/supported_brands/smtp.png' style='border:none; box-shadow: none; float: right;' height='50' /> smtp 平台允许你将来自 Home Assistant 的通知发送给电子邮件收件人。
 
 ```yaml
 # Example configuration.yaml entry
@@ -143,11 +143,11 @@ notify:
 
 
 __瑞士公共交通传感器__
-瑞士公共交通传感器会为你提供从瑞士境内指定地点到另一地点的接下来两个出发时间。有关如何设置的更多信息，请参阅[组件页面](/integrations/swiss_public_transport)。
+瑞士公共交通传感器会为你提供从瑞士境内指定地点到另一地点的接下来两个出发时间。有关如何设置的更多信息，请参阅[组件页面](/home-assistant/integrations/swiss_public_transport)。
 
 
 __Transmission 乌龟模式开关__
-<img src='/images/supported_brands/transmission.png' style='border:none; box-shadow: none; float: right;' height='50' /> transmission 平台允许你在 Home Assistant 中控制你的 [Transmission](http://www.transmissionbt.com/) 客户端。该平台使你能够切换到"替代速度限制"（又称"乌龟模式"）设置。 
+<img src='/home-assistant/images/supported_brands/transmission.png' style='border:none; box-shadow: none; float: right;' height='50' /> transmission 平台允许你在 Home Assistant 中控制你的 [Transmission](http://www.transmissionbt.com/) 客户端。该平台使你能够切换到"替代速度限制"（又称"乌龟模式"）设置。 
 
 ```yaml
 # Example configuration.yaml entry

@@ -18,37 +18,37 @@ ha_domain: led_infrared
 
 {% details "44-key remote" %}
 
-![44-key remote](/images/integrations/led_infrared/44-key.png)
+![44-key remote](/home-assistant/images/integrations/led_infrared/44-key.png)
 
 {% enddetails %}
 
 {% details "40-key remote" %}
 
-![40-key remote](/images/integrations/led_infrared/40-key.png)
+![40-key remote](/home-assistant/images/integrations/led_infrared/40-key.png)
 
 {% enddetails %}
 
 {% details "24-key remote" %}
 
-![24-key remote](/images/integrations/led_infrared/24-key.png)
+![24-key remote](/home-assistant/images/integrations/led_infrared/24-key.png)
 
 {% enddetails %}
 
 {% details "21-key remote" %}
 
-![21-key remote](/images/integrations/led_infrared/21-key.png)
+![21-key remote](/home-assistant/images/integrations/led_infrared/21-key.png)
 
 {% enddetails %}
 
 {% details "13-key remote" %}
 
-![13-key remote](/images/integrations/led_infrared/13-key.png)
+![13-key remote](/home-assistant/images/integrations/led_infrared/13-key.png)
 
 {% enddetails %}
 
 {% details "10-key remote" %}
 
-![10-key remote](/images/integrations/led_infrared/10-key.png)
+![10-key remote](/home-assistant/images/integrations/led_infrared/10-key.png)
 
 {% enddetails %}
 
@@ -205,7 +205,7 @@ Infrared receiver:
 
 ## LED Infrared 自动化示例
 
-以下示例演示了如何自动化 LED Infrared 设备。有关更多自动化示例，请参阅灯平台的[动作参考](/integrations/light/#list-of-actions)。
+以下示例演示了如何自动化 LED Infrared 设备。有关更多自动化示例，请参阅灯平台的[动作参考](/home-assistant/integrations/light/#list-of-actions)。
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -240,9 +240,9 @@ automation: |
 
 某些遥控器可能与其他设备使用重叠的红外代码，这可能导致相同的代码被解释为不同的功能。如果您注意到异常行为，请尝试隔离该遥控器，或检查是否有其他红外设备正在使用类似的代码。
 
-有关其他故障排除步骤和指导，请参阅[红外故障排除](/connectivity/infrared/#troubleshooting)部分。
+有关其他故障排除步骤和指导，请参阅[红外故障排除](/home-assistant/connectivity/infrared/#troubleshooting)部分。
 
-如果您需要报告问题，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载该集成。重现问题后，禁用调试日志记录，并将自动下载的调试日志附加到您的报告中。
+如果您需要报告问题，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载该集成。重现问题后，禁用调试日志记录，并将自动下载的调试日志附加到您的报告中。
 
 ## 移除集成
 

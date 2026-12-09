@@ -8,9 +8,9 @@ related_conditions:
   - numeric_state
 ---
 
-**模板**（Template）条件会检查某个[模板](/docs/templating/)当前是否渲染为 `true`。当没有其他条件能满足你的需求时，可以使用它。例如，模板可以比较两个传感器，或者检查启动自动化的触发器的数据。
+**模板**（Template）条件会检查某个[模板](/home-assistant/docs/templating/)当前是否渲染为 `true`。当没有其他条件能满足你的需求时，可以使用它。例如，模板可以比较两个传感器，或者检查启动自动化的触发器的数据。
 
-如果其他条件（例如[状态](/conditions/state/)或[数值状态](/conditions/numeric_state/)）能进行相同的检查，那么那些条件更容易设置，之后也更容易阅读。
+如果其他条件（例如[状态](/home-assistant/conditions/state/)或[数值状态](/home-assistant/conditions/numeric_state/)）能进行相同的检查，那么那些条件更容易设置，之后也更容易阅读。
 
 {% include conditions/ui_header.md %}
 
@@ -21,7 +21,7 @@ related_conditions:
 3. 在 **And if** 部分，选择 **Add condition**。
 4. 在搜索框中搜索并选择 **Template**。
 5. 在 **Value template** 中，输入一个在自动化应继续时渲染为 `true` 的模板。
-   - 要先测试你的模板，可以使用[模板编辑器](/docs/tools/dev-tools/#template-editor-tab)。
+   - 要先测试你的模板，可以使用[模板编辑器](/home-assistant/docs/tools/dev-tools/#template-editor-tab)。
 6. 选择 **Save**。
 
 ### UI 中的选项
@@ -96,9 +96,9 @@ automation: |
 - 使用 `and` 或 `or` 组合值并不总是渲染为 `true` 或 `false`。例如，`{{ my_list is defined and my_list }}` 会渲染列表本身。此时条件不会通过，即使列表不为空。要得到 `true` 或 `false`，请使用比较，例如 `{{ my_list is defined and my_list | length > 0 }}`。
 - 如果模板出错，条件会因错误而失败。错误会显示在追踪（trace）中。
 - 如果模板中的实体不可用或未知，`float` 和 `int` 将无法转换其状态，模板会因错误而失败。请为它们提供默认值，例如 `float(0)`，或者先使用 `has_value()` 检查实体。
-- 在自动化中，模板可以使用 `trigger` 变量，它描述了是什么启动了自动化。详情请参阅[可用的触发器数据](/docs/automation/trigger-data/#trigger-properties)。
-- 此条件会立即检查模板。如果要在模板变为 true 时启动自动化，请使用[模板触发器](/triggers/template/)。
-- 有关模板的更多信息，请参阅[自动化条件中的模板](/docs/templating/where-to-use/#automation-conditions)。
+- 在自动化中，模板可以使用 `trigger` 变量，它描述了是什么启动了自动化。详情请参阅[可用的触发器数据](/home-assistant/docs/automation/trigger-data/#trigger-properties)。
+- 此条件会立即检查模板。如果要在模板变为 true 时启动自动化，请使用[模板触发器](/home-assistant/triggers/template/)。
+- 有关模板的更多信息，请参阅[自动化条件中的模板](/home-assistant/docs/templating/where-to-use/#automation-conditions)。
 
 {% include conditions/try_it.md %}
 

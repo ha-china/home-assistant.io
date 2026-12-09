@@ -93,7 +93,7 @@ Home Assistant 无法保证来自其他存储库的应用的质量或安全性�
 - **Watchdog**：在应用停止或崩溃后重启它。如果您自己停止了应用，看门狗不会重启它。仅运行一次的应用不显示此选项。
   - 某些应用还会报告它们是否仍在正常工作。看门狗每 2 分钟检查一次。如果应用连续两次没有响应，看门狗会重启它。
   - 如果重启失败，看门狗会重试，最多 5 次。
-- **Auto update**：当有新版本可用时自动更新应用。详情请参阅[自动更新应用](/common-tasks/general/updating/#updating-apps-automatically)。
+- **Auto update**：当有新版本可用时自动更新应用。详情请参阅[自动更新应用](/home-assistant/common-tasks/general/updating/#updating-apps-automatically)。
 - **Show in sidebar**：在侧边栏中显示该应用的快捷方式。仅对拥有自己网页界面的应用显示。
 - **Protection mode**：防止应用获得对系统的完全访问权限。仅对可以请求更多权限（例如对硬件的完全访问权限）的应用显示。保护模式默认开启。
 
@@ -175,9 +175,9 @@ Home Assistant 无法保证来自其他存储库的应用的质量或安全性�
 
 ## 卸载应用
 
-卸载应用时，该应用及其私有数据文件夹中的所有内容都会被删除。这包括数据库、凭据以及应用存储在该处的其他数据。某些应用还有一个配置文件夹。您可以在 `app_configs` 文件夹中找到它，可以使用具有文件访问功能的应用打开它。详情请参阅[配置文件访问权限](/common-tasks/os/#configuring-access-to-files)。您可以选择保留或删除此文件夹。
+卸载应用时，该应用及其私有数据文件夹中的所有内容都会被删除。这包括数据库、凭据以及应用存储在该处的其他数据。某些应用还有一个配置文件夹。您可以在 `app_configs` 文件夹中找到它，可以使用具有文件访问功能的应用打开它。详情请参阅[配置文件访问权限](/home-assistant/common-tasks/os/#configuring-access-to-files)。您可以选择保留或删除此文件夹。
 
-要保留应用的数据，请在卸载之前创建一个包含该应用的备份。具体步骤请参阅[创建手动备份](/common-tasks/general/backups/#creating-a-manual-backup)。
+要保留应用的数据，请在卸载之前创建一个包含该应用的备份。具体步骤请参阅[创建手动备份](/home-assistant/common-tasks/general/backups/#creating-a-manual-backup)。
 
 ### 前提条件
 
@@ -202,7 +202,7 @@ Home Assistant 无法保证来自其他存储库的应用的质量或安全性�
 
 1. 刷新浏览器。
 2. 确保该存储库中包含应用。
-   - 如果它包含的是集成、仪表盘卡片或主题，请改为将其添加到 Marketplace。具体步骤请参阅[自定义存储库](/integrations/marketplace/#custom-repositories)。
+   - 如果它包含的是集成、仪表盘卡片或主题，请改为将其添加到 Marketplace。具体步骤请参阅[自定义存储库](/home-assistant/integrations/marketplace/#custom-repositories)。
 3. 如果应用仍未显示，该存储库可能包含无效的配置数据。要查明原因，请查看 **Supervisor** 日志。
    - 前往 {% my logs title="**Settings** > **System** > **Logs**" %}。在右上角，选择显示 **Home Assistant Core** 的按钮，然后选择 **Supervisor**。
 4. 向存储库的作者报告该问题。

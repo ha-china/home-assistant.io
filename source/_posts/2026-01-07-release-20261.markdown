@@ -59,13 +59,13 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@bram
 
 ## 家庭仪表盘改进
 
-[家庭仪表盘](/dashboards/dashboards/#home-dashboard)在持续演进！在[上一个版本](/blog/2025/12/03/release-202512/#more-dashboard-improvements)中，我们引入了全新的侧边栏布局、天气磁贴和能源分布摘要。这个版本更进一步，带来了简化的移动端体验和更好的设备管理。
+[家庭仪表盘](/home-assistant/dashboards/dashboards/#home-dashboard)在持续演进！在[上一个版本](/home-assistant/blog/2025/12/03/release-202512/#more-dashboard-improvements)中，我们引入了全新的侧边栏布局、天气磁贴和能源分布摘要。这个版本更进一步，带来了简化的移动端体验和更好的设备管理。
 
 ### 简化的移动端导航
 
 在移动设备上，家庭仪表盘现在直接在视图顶部显示摘要卡片（如灯光、气候、安防、媒体播放器、天气和能源），随后是您的收藏和区域。这取代了之前基于标签页的导航，让您无需任何额外点击即可即时访问所有重要内容。
 
-<img src='/images/blog/2026-01/home-dashboard-mobile.png' alt='Screenshot showing the Home dashboard on mobile with summary cards at the top.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-01/home-dashboard-mobile.png' alt='Screenshot showing the Home dashboard on mobile with summary cards at the top.' class='no-shadow' />
 
 桌面端体验保持不变，摘要仍显示在侧边栏的**为您推荐**标题下。
 
@@ -73,13 +73,13 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@bram
 
 有没有想过，将设备从某个区域移除后它们去哪儿了？家庭仪表盘上现在会出现一个新的**设备**页面，显示所有当前未分配到特定区域的设备。这让您无需在设置中翻找，就能轻松找到并控制那些"孤立"的设备。
 
-<p class='img'><img src='/images/blog/2026-01/home-dashboard-devices.png' alt='Screenshot showing the Devices page on the Home dashboard for unassigned devices.'/>新的设备页面显示未分配到任何区域的设备。</p>
+<p class='img'><img src='/home-assistant/images/blog/2026-01/home-dashboard-devices.png' alt='Screenshot showing the Devices page on the Home dashboard for unassigned devices.'/>新的设备页面显示未分配到任何区域的设备。</p>
 
 ## 特定用途触发器和条件的进展
 
-在[上一个版本](/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions)中，我们引入了特定用途的触发器和条件。现在，在构建自动化时，您无需再考虑技术性的状态变化，只需选择诸如"当灯光打开时"或"如果气候正在制热"之类的选项即可。
+在[上一个版本](/home-assistant/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions)中，我们引入了特定用途的触发器和条件。现在，在构建自动化时，您无需再考虑技术性的状态变化，只需选择诸如"当灯光打开时"或"如果气候正在制热"之类的选项即可。
 
-<img src='/images/blog/2025-12/purpose-specific-triggers.png' alt='Screenshot showing the new purpose-specific triggers and conditions in the automation editor.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2025-12/purpose-specific-triggers.png' alt='Screenshot showing the new purpose-specific triggers and conditions in the automation editor.' class='no-shadow' />
 
 此功能仍在 {% my labs title="**Home Assistant Labs**" %} 中不断完善，但这个版本增加了_大量_新的触发器类型，使这种新方法更加实用。以下是本版本中新增的所有触发器的概览：
 
@@ -97,7 +97,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@bram
 
 这项变化的目标是让您能够快速浏览自动化，并理解其用途。
 
-<img src='/images/blog/2026-01/target_summary_automation_editor.png' alt='Screenshot showing the new target summary in the automation editor.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-01/target_summary_automation_editor.png' alt='Screenshot showing the new target summary in the automation editor.' class='no-shadow' />
 
 前往 {% my labs title="**Settings** > **System** > **Labs**" %} 启用特定用途的触发器和条件并试用一下吧！
 
@@ -107,7 +107,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@bram
 
 这个版本重新组织了**设置**页面，为这些开放协议提供了更突出的位置。协议部分现在紧跟在核心设置之后显示，让您更容易找到连接设备的各种方式，并快速访问一些非常实用的协议特定配置。
 
-<img src='/images/blog/2026-01/protocol-dashboards.png' alt='Screenshot showing the new protocols section in the Settings page with Matter, Zigbee, Z-Wave, Thread, Bluetooth, KNX, and Insteon.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-01/protocol-dashboards.png' alt='Screenshot showing the new protocols section in the Settings page with Matter, Zigbee, Z-Wave, Thread, Bluetooth, KNX, and Insteon.' class='no-shadow' />
 
 菜单项仅在您设置了相应的集成时才会出现，因此您只会看到与您的设置相关的内容。
 
@@ -304,11 +304,11 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@bram
 
 ### 能源仪表盘日期选择器
 
-在[上一个版本](/blog/2025/12/03/release-202512/#power-and-water-in-the-energy-dashboard)中，能源仪表盘迎来了一次重大更新，增加了实时功率监测和下游用水跟踪。不过，一些用户注意到，在不同时间段之间切换需要向上滚动页面，这使得在查看页面下方图表时难以对比数据。
+在[上一个版本](/home-assistant/blog/2025/12/03/release-202512/#power-and-water-in-the-energy-dashboard)中，能源仪表盘迎来了一次重大更新，增加了实时功率监测和下游用水跟踪。不过，一些用户注意到，在不同时间段之间切换需要向上滚动页面，这使得在查看页面下方图表时难以对比数据。
 
 本次发布修复了这个问题！日期选择器现在固定在屏幕底部，因此您可以在天、周或月之间轻松切换，而不会丢失正在查看的图表。这也让它在移动设备上更容易操作。
 
-<img src='/images/blog/2026-01/energy-dashboard-period-selector.png' alt='Screenshot showing the Energy dashboard with the date picker fixed at the bottom of the screen.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-01/energy-dashboard-period-selector.png' alt='Screenshot showing the Energy dashboard with the date picker fixed at the bottom of the screen.' class='no-shadow' />
 
 ### ESPHome 动作响应
 
@@ -591,11 +591,11 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@bram
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解您还可以前往哪些地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解您还可以前往哪些地方。
 
-您更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及支持开放之家的其他项目的最新消息直接发送到您的收件箱。
+您更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，将有关功能、社区动态以及支持开放之家的其他项目的最新消息直接发送到您的收件箱。
 
 ## 向后不兼容的变更
 
@@ -652,7 +652,7 @@ Coolmaster 集成提供的气候实体现在使用 `medium` 作为中速风扇�
 
 {% details "Telegram bot" %}
 
-Telegram 机器人的动作已移除对额外/未使用参数的支持。只有曾为 Telegram 机器人动作使用未定义参数的用户会受到影响。如果您受到影响，请从您的自动化和脚本中移除此类参数。支持的参数可在 [Telegram 机器人通知动作](/integrations/telegram_bot/#notification-actions)文档中找到。
+Telegram 机器人的动作已移除对额外/未使用参数的支持。只有曾为 Telegram 机器人动作使用未定义参数的用户会受到影响。如果您受到影响，请从您的自动化和脚本中移除此类参数。支持的参数可在 [Telegram 机器人通知动作](/home-assistant/integrations/telegram_bot/#notification-actions)文档中找到。
 
 ([@hanwg] - [#158886]) ([telegram_bot docs])
 
@@ -679,4 +679,4 @@ Telegram 机器人的动作已移除对额外/未使用参数的支持。只有�
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-当然，本次发布还包含更多内容。你可以在这里找到所有更改的完整列表：[Home Assistant Core 2026.1 完整更新日志](/changelogs/core-2026.1)。
+当然，本次发布还包含更多内容。你可以在这里找到所有更改的完整列表：[Home Assistant Core 2026.1 完整更新日志](/home-assistant/changelogs/core-2026.1)。

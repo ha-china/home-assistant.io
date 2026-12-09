@@ -22,7 +22,7 @@ related_actions:
 4. 在 **然后执行** 部分，选择 **添加动作**。
 5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要添加食材的 Mealie 购物清单。
 6. 在该目标显示的动作中，在 **Mealie** 下，选择 **添加食材**。
-7. 输入您要添加的食材。您可以提供来自 [`Get recipe`](/actions/mealie.get_recipe/) 或 [`Parse ingredient`](/actions/mealie.parse_ingredient/) 动作响应中的 **食材 ID** 和 **单位 ID**，或仅提供备注。
+7. 输入您要添加的食材。您可以提供来自 [`Get recipe`](/home-assistant/actions/mealie.get_recipe/) 或 [`Parse ingredient`](/home-assistant/actions/mealie.parse_ingredient/) 动作响应中的 **食材 ID** 和 **单位 ID**，或仅提供备注。
 8. 选择 **保存**。
 
 ### 界面中的选项

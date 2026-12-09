@@ -15,7 +15,7 @@ ESP8266 和 ESP32 是中国公司乐鑫（Espressif）生产的微控制器。
 
 <p class='img'>
 <img
-  src='/images/blog/2021-06-power-up-your-esp-projects/quindor-drzzs-esp32-wled.png'
+  src='/home-assistant/images/blog/2021-06-power-up-your-esp-projects/quindor-drzzs-esp32-wled.png'
   alt='Quindor 和 DrZzs 在玩基于 ESP32、运行 WLED 的 QuinLED'
   >
   Quindor 和 DrZzs 在玩基于 ESP32、运行 WLED 的 QuinLED
@@ -86,7 +86,7 @@ _注意：我们不喜欢使用并非在所有浏览器中都可用、也无法�
 
 <p class='img'>
 <img
-  src='/images/improv-logo.svg'
+  src='/home-assistant/images/improv-logo.svg'
   alt='Improv Wi-Fi 标志'
   style="width: 100%"
   >
@@ -141,7 +141,7 @@ sensor:
 
 <p class='img'>
 <img
-  src='/images/blog/2021-06-power-up-your-esp-projects/dht22.png'
+  src='/home-assistant/images/blog/2021-06-power-up-your-esp-projects/dht22.png'
   alt='上面的 ESPHome 示例在 Home Assistant 中的显示效果'
   />
 </p>

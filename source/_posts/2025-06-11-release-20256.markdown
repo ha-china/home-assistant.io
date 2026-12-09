@@ -18,7 +18,7 @@ Home Assistant 2025.6！🎉
 
 我们已经走过了 2025 年的一半，你能相信吗？我个人是不敢相信，感觉我们才刚刚开始这一年。不仅如此，今年还有许多令人兴奋的事情即将到来，我迫不及待想与大家分享！
 
-总之，六月版本来了！比往常晚了一周，但这也意味着我们多了一周的时间来打磨和进行 Beta 测试。与[上一个版本](/blog/2025/05/07/release-20255/)一样，这个版本充满了提升使用体验的改进！
+总之，六月版本来了！比往常晚了一周，但这也意味着我们多了一周的时间来打磨和进行 Beta 测试。与[上一个版本](/home-assistant/blog/2025/05/07/release-20255/)一样，这个版本充满了提升使用体验的改进！
 
 上个版本我最喜欢的功能是新的实体选择器；而这个版本，我们改进了所有其他选择器！毫无疑问，这再次成为我这个版本的最爱。虽然直接从媒体播放器卡片对媒体播放器进行分组的功能紧随其后。看到 Home Assistant 越来越好，我们的社区不断为其做出贡献，真是太棒了。😍
 
@@ -57,13 +57,13 @@ _附注：我们现在将恢复正常的发布节奏，下一个版本预计在�
 
 选择器是那些用于选择实体、设备、区域等的下拉菜单。选择器在 Home Assistant 中*无处不在*，被用于自动化、脚本和配置选项中。
 
-上个版本，我们[推出了新的实体选择器](/blog/2025/05/07/release-20255/#picking-entities)，大受欢迎！这个版本根据你的反馈进一步优化了搜索体验。
+上个版本，我们[推出了新的实体选择器](/home-assistant/blog/2025/05/07/release-20255/#picking-entities)，大受欢迎！这个版本根据你的反馈进一步优化了搜索体验。
 
 更棒的是，同样改进的搜索体验现在也来到了区域、类别、楼层、标签、用户和设备选择器中！无论你选择什么，它们都保持一致、快速且易于使用。
 
 那设备选择器呢？它现在也焕然一新，配有制造商徽标，并采用了受实体选择器启发的样式。
 
-<img class="no-shadow" alt="Screenshot showing the new device picker, including the area and integration that provides them." src="/images/blog/2025-06/new-device-picker.png" />
+<img class="no-shadow" alt="Screenshot showing the new device picker, including the area and integration that provides them." src="/home-assistant/images/blog/2025-06/new-device-picker.png" />
 
 ## 让蓝牙一目了然
 
@@ -71,7 +71,7 @@ Home Assistant 拥有强大的[蓝牙功能]，并且通过使用诸如 [ESPHome
 
 蓝牙集成现在提供了一个可视化界面，展示你的蓝牙设备是如何连接到你的 Home Assistant 实例的，无论是直接连接到你的系统，还是通过蓝牙代理连接。
 
-<img class="no-shadow" alt="Screenshot showcasing the new Bluetooth connection graph; Even Bluetooth proxies are shown in the map." src="/images/blog/2025-06/bluetooth-connection-graph.png" />
+<img class="no-shadow" alt="Screenshot showcasing the new Bluetooth connection graph; Even Bluetooth proxies are shown in the map." src="/home-assistant/images/blog/2025-06/bluetooth-connection-graph.png" />
 
 它不仅显示当前已连接的设备，还显示在范围内但尚未被 Home Assistant 识别的设备。这是查看周围有哪些设备以及它们可能在哪里连接的好方法。
 
@@ -83,7 +83,7 @@ Home Assistant 拥有强大的[蓝牙功能]，并且通过使用诸如 [ESPHome
 
 ## 实验性区域仪表盘的迭代
 
-在四月版本中，我们推出了[新的实验性区域仪表盘](/blog/2025/04/02/release-20254/#a-new-experimental-areas-dashboard)，它会根据你在家中设置的区域自动生成一个开箱即用的仪表盘。它使用分区和磁贴卡片，呈现现代、简洁且直观的外观——只需点击几下即可为你构建完成。
+在四月版本中，我们推出了[新的实验性区域仪表盘](/home-assistant/blog/2025/04/02/release-20254/#a-new-experimental-areas-dashboard)，它会根据你在家中设置的区域自动生成一个开箱即用的仪表盘。它使用分区和磁贴卡片，呈现现代、简洁且直观的外观——只需点击几下即可为你构建完成。
 
 由于这是实验性功能，因此正在持续迭代中。这个版本根据你的反馈带来了一些不错的更改，以细微地优化体验。
 
@@ -91,11 +91,11 @@ Home Assistant 拥有强大的[蓝牙功能]，并且通过使用诸如 [ESPHome
 
 最后，我们将"娱乐"分区重命名为"媒体播放器"。这样可以更清楚地表明该分区专门用于你的播放器，可能不包含你的 DIY 街机 👾。
 
-<img class="no-shadow" alt="Screenshot of the new areas dashboard; showcasing the new Actions section." src="/images/blog/2025-06/areas-dashboard.png" />
+<img class="no-shadow" alt="Screenshot of the new areas dashboard; showcasing the new Actions section." src="/home-assistant/images/blog/2025-06/areas-dashboard.png" />
 
 ## 弃用安装方式和 32 位架构
 
-这个版本带来了重要的弃用公告，虽然它们只影响一小部分用户，但受影响的用户了解其影响非常重要。我们撰写了[一篇详细的博客](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/)，解释了原因、时间表以及迁移技巧——如果你认为自己受到影响，我强烈建议阅读。
+这个版本带来了重要的弃用公告，虽然它们只影响一小部分用户，但受影响的用户了解其影响非常重要。我们撰写了[一篇详细的博客](/home-assistant/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/)，解释了原因、时间表以及迁移技巧——如果你认为自己受到影响，我强烈建议阅读。
 
 - **安装方式**：**Core** 和 **Supervised** 安装方式现在已被正式弃用。这些是高级设置，只有一小部分用户使用，因为它们涉及在 Python 环境中运行 Home Assistant，或者在你自己的操作系统之上安装 Supervisor。今后，我们将把支持重点放在更精简、更易于维护的安装方式上：**Home Assistant OS** 和 **Home Assistant Container**。
 
@@ -105,7 +105,7 @@ Home Assistant 拥有强大的[蓝牙功能]，并且通过使用诸如 [ESPHome
 
 需要注意的是，虽然这些安装方式和架构已被弃用，但它们在接下来的六个月内（直到 Home Assistant 2025.12 发布）仍将继续获得支持。在此之后你仍然可以继续使用它们，但我们强烈建议进行迁移。在这 6 个月之后，它们将不再受支持，这意味着它们将不再收到更新或官方协助。
 
-如果你没有收到此修复消息，则你不受影响。不过，如果你愿意，可以使用[我们的指南](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#what-does-deprecated-and-unsupported-mean)再次确认。我们还提供了关于被弃用和不再受支持[对你的安装意味着什么](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#what-does-deprecated-and-unsupported-mean)的具体信息。最后，我们还有关于[如何最好地迁移](/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#how-to-migrate)到受支持系统的详细信息。
+如果你没有收到此修复消息，则你不受影响。不过，如果你愿意，可以使用[我们的指南](/home-assistant/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#what-does-deprecated-and-unsupported-mean)再次确认。我们还提供了关于被弃用和不再受支持[对你的安装意味着什么](/home-assistant/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#what-does-deprecated-and-unsupported-mean)的具体信息。最后，我们还有关于[如何最好地迁移](/home-assistant/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/#how-to-migrate)到受支持系统的详细信息。
 
 ## 集成
 
@@ -305,7 +305,7 @@ Home Assistant 拥有强大的[蓝牙功能]，并且通过使用诸如 [ESPHome
 
 本次发布为该功能带来了几项急需的改进。当您自定义侧边栏时，现在会弹出一个简洁美观的对话框，允许您通过拖放项目来更改顺序，或点击项目旁边的眼睛图标来隐藏它们。
 
-<img class="no-shadow" alt="Screenshot of the new dialog that can be used to order or hide the items in the sidebar." src="/images/blog/2025-06/sidebar-customization.png" />
+<img class="no-shadow" alt="Screenshot of the new dialog that can be used to order or hide the items in the sidebar." src="/home-assistant/images/blog/2025-06/sidebar-customization.png" />
 
 最大的改进其实在其他地方！以前，侧边栏的自定义仅应用于您进行更改的那台设备；更烦人的是，有时它会丢失更改，或者当您在家庭网络（即内部 URL）之间切换时，它会在我们的[移动伴侣应用]中莫名其妙地忘记您的设置。🥲
 
@@ -319,7 +319,7 @@ Home Assistant 中的媒体播放器可以提供让媒体播放器加入或退�
 
 您现在可以使用媒体播放器卡片来加入或退出媒体播放器组。这是直接从 UI 控制您的媒体播放器及其分组的绝佳方式。
 
-<img class="no-shadow" alt="Screenshot of the media player card providing controls to group media player with the current used media player." src="/images/blog/2025-06/group-media-players-from-media-player-card.png" />
+<img class="no-shadow" alt="Screenshot of the media player card providing controls to group media player with the current used media player." src="/home-assistant/images/blog/2025-06/group-media-players-from-media-player-card.png" />
 
 请注意，您只能加入或退出支持此功能的媒体播放器组。遗憾的是，并非所有媒体播放器都支持此功能，因此它可能不适用于您的所有媒体播放器。
 
@@ -333,7 +333,7 @@ Home Assistant 中的媒体播放器可以提供让媒体播放器加入或退�
 
 此功能位于实体配置对话框中，您现在可以在实体 ID 字段上找到一个"重置"图标。点击后，它将把实体 ID 恢复为其原始值。此外，在设备页面右上角的三点菜单中还有一个名为"重新创建实体 ID"的选项，用于将设备的所有实体 ID 重置为其原始值。
 
-<img class="no-shadow" alt="Screenshot showing the reset option of the entity ID in the entity configuration dialog." src="/images/blog/2025-06/reset-entity-id.png" />
+<img class="no-shadow" alt="Screenshot showing the reset option of the entity ID in the entity configuration dialog." src="/home-assistant/images/blog/2025-06/reset-entity-id.png" />
 
 ## 补丁版本
 
@@ -553,11 +553,11 @@ Home Assistant 中的媒体播放器可以提供让媒体播放器加入或退�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat)是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解您可以前往的更多地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解您可以前往的更多地方。
 
-您更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
+您更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
 
 ## 向后不兼容的更改
 
@@ -578,7 +578,7 @@ Met Office [弃用了此集成所使用的 Datapoint API](https://www.metoffice.
 - 该集成不再提供"每日"和"3 小时"传感器；现在只有一组
 - 该集成的传感器不再提供 `Site ID`、`Site name` 和 `Sensor ID` 属性，因为它们没有提供任何额外价值
 
-（[@avee87] - [#131425]）（[文档](/integrations/metoffice)）
+（[@avee87] - [#131425]）（[文档](/home-assistant/integrations/metoffice)）
 
 [@avee87]: https://github.com/avee87
 [#131425]: https://github.com/home-assistant/core/pull/131425
@@ -594,4 +594,4 @@ Met Office [弃用了此集成所使用的 Datapoint API](https://www.metoffice.
 
 ## 所有更改
 
-当然，本次发布还有更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2025.6 完整更新日志](/changelogs/core-2025.6)
+当然，本次发布还有更多内容。您可以在此处找到所有更改的列表：[Home Assistant Core 2025.6 完整更新日志](/home-assistant/changelogs/core-2025.6)

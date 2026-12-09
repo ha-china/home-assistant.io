@@ -8,7 +8,7 @@ author: Marcel van der Veldt
 comments: true
 og_image: /images/blog/2025-12-music-assistant-2-7/art.webp
 ---
-<img src='/images/blog/2025-12-music-assistant-2-7/art.webp' style='border: 0;box-shadow: none;' alt="Music Assistant is taking over the airwaves">
+<img src='/home-assistant/images/blog/2025-12-music-assistant-2-7/art.webp' style='border: 0;box-shadow: none;' alt="Music Assistant is taking over the airwaves">
 
 过去几个月，我们在幕后忙碌创作，为一场盛大的高潮蓄势。今天，[Music Assistant](https://www.music-assistant.io/) 迄今最大的一次更新终于正式登场。在 **2.7 版本**中，Music Assistant 迎来了全面的视觉焕新、一份榜单级的新功能与新提供方阵容，以及我们亲自*打造*的全新流媒体协议。
 
@@ -41,7 +41,7 @@ Music Assistant 迎来了 Open Home Foundation 的第一位全职员工。不，
 **视觉焕新**
 
 <p class="img">
-    <img src="/images/blog/2025-12-music-assistant-2-7/overhaul.webp" alt="Screenshot of the Music Assistant app with an overhauled user interface">
+    <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/overhaul.webp" alt="Screenshot of the Music Assistant app with an overhauled user interface">
     一次应得的视觉焕新
 </p>
 
@@ -56,7 +56,7 @@ Music Assistant 加入基金会带给我们的远不止一个美好的*开放之
 **用户与登录**
 
 <p class="img">
-    <img src="/images/blog/2025-12-music-assistant-2-7/login.webp" alt="Screenshot of the Music Assistant app with it's new login functionality">
+    <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/login.webp" alt="Screenshot of the Music Assistant app with it's new login functionality">
     全家共用的用户配置文件！
 </p>
 
@@ -69,13 +69,13 @@ Music Assistant 加入基金会带给我们的远不止一个美好的*开放之
 **远程音乐串流**
 
 <p class="img">
-    <img src="/images/blog/2025-12-music-assistant-2-7/flow.webp" alt="Diagram of how Music Assistant handles remote music streaming">
+    <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/flow.webp" alt="Diagram of how Music Assistant handles remote music streaming">
     无论何地，无论何时
 </p>
 
 新的登录界面带来的功能之一就是远程音乐串流——没错，只要能连上互联网，就能随时随地使用 Music Assistant。我们创建了一个[新的 Web 应用](https://app.music-assistant.io/)，让你在外出时也能远程连接。
 
-它利用 Home Assistant Link（前身为 Home Assistant Cloud）内置的多媒体串流能力（WebRTC），将音频从你的 Music Assistant 服务器路由到你所在的任何地方。使用此功能无需 [Home Assistant Link 订阅](/cloud/)；特别感谢 Nabu Casa 免费向我们的用户提供其基础设施。Home Assistant Link 订阅用户可以获得更强大的路由能力，在更多地方改善串流体验。该订阅同时也支持 Music Assistant 的全职开发 🙏。
+它利用 Home Assistant Link（前身为 Home Assistant Cloud）内置的多媒体串流能力（WebRTC），将音频从你的 Music Assistant 服务器路由到你所在的任何地方。使用此功能无需 [Home Assistant Link 订阅](/home-assistant/cloud/)；特别感谢 Nabu Casa 免费向我们的用户提供其基础设施。Home Assistant Link 订阅用户可以获得更强大的路由能力，在更多地方改善串流体验。该订阅同时也支持 Music Assistant 的全职开发 🙏。
 
 这种连接是点对点且端到端加密的，也就是说没人会知道你在听 ABBA 😊。我不会说它已经准备好取代你现在的音乐流媒体服务，但它是在朋友家播放你的 FLAC 文件的绝佳方式。你甚至可以打开两个 Web 应用实例，串流到两台设备，它们会保持同步……*这到底是怎么做到的？*
 
@@ -87,7 +87,7 @@ Music Assistant 加入基金会带给我们的远不止一个美好的*开放之
 
 隆重推出 **Sendspin**，一个全新的多媒体串流与同步协议。它完全开源且可免费使用。Sendspin 可以串流高保真音频、专辑封面和可视化数据，并自动适配每台设备的能力。想象一下：电子墨水屏展示专辑封面，多个音箱同步播放，智能灯随节奏脉动。
 
-目前使用它的最佳方式是通过浏览器，或运行测试版固件的 [Home Assistant Voice Preview Edition](/voice-pe/)。我们构建了在支持 Google Cast 的音箱上使用 Sendspin 的实验性功能（我们也计划对支持 AirPlay 的音箱做同样的事），这将使 Sendspin 能与大量不同的硬件配合工作。
+目前使用它的最佳方式是通过浏览器，或运行测试版固件的 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/)。我们构建了在支持 Google Cast 的音箱上使用 Sendspin 的实验性功能（我们也计划对支持 AirPlay 的音箱做同样的事），这将使 Sendspin 能与大量不同的硬件配合工作。
 
 特别感谢 Open Home Foundation 的 [Maxim](https://github.com/maximmaxim345) 和 [Kevin](https://github.com/kahrendt)，他们为 Sendspin 的实现发挥了*关键*作用。尽管它今天已经能做一些令人印象深刻的事情，但它仍是一个技术预览版，而这次公告是我们**向所有开发者和 DIY 音频爱好者的召集令**——[我们需要你的帮助来构建和测试它](https://www.sendspin-audio.com/)。规范就在这里，开始用它构建吧！
 
@@ -106,7 +106,7 @@ Music Assistant 加入基金会带给我们的远不止一个美好的*开放之
 **歌词支持**
 
 <p class="img">
-    <img src="/images/blog/2025-12-music-assistant-2-7/lyrics.webp" alt="Screenshot of the Music Assistant player with lyrics alongside album art">
+    <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/lyrics.webp" alt="Screenshot of the Music Assistant player with lyrics alongside album art">
     卡拉OK时间到！
 </p>
 
@@ -117,7 +117,7 @@ Music Assistant 加入基金会带给我们的远不止一个美好的*开放之
 **智能淡入淡出**
 
 <p class="img">
-    <img src="/images/blog/2025-12-music-assistant-2-7/crossfade.webp" alt="Screenshot of the Music Assistant app showing the smart fades setting">
+    <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/crossfade.webp" alt="Screenshot of the Music Assistant app showing the smart fades setting">
     让你的播放列表天衣无缝
 </p>
 
@@ -143,7 +143,7 @@ Music Assistant 现在是你的私人驻家 DJ，能将一首歌完美地过渡�
 **加入音频革命**
 
 <p class="img">
-    <img src="/images/blog/2025-12-music-assistant-2-7/playing.webp" alt="Google Nest Hub playing Music Assistant alongside a Home Assistant Voice Preview Edition">
+    <img src="/home-assistant/images/blog/2025-12-music-assistant-2-7/playing.webp" alt="Google Nest Hub playing Music Assistant alongside a Home Assistant Voice Preview Edition">
     Music Assistant 也支持投屏！
 </p>
 

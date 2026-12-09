@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2022-09/social.png
 ---
-<a href='/integrations/#version/2022.9'><img src='/images/blog/2022-09/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2022.9'><img src='/home-assistant/images/blog/2022-09/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2022.9！🎂
 
@@ -75,21 +75,21 @@ Paul 最广为人知的是他的 [Mushroom 卡片](https://github.com/piitaya/lo
 
 首先，你会注意到最大的变化：触发器、条件和动作现在使用可折叠的卡片。这一变化让你能够真正专注于当前正在处理的内容，而不是所有内容同时展开。当你第一次在编辑器中打开自动化时，你会看到所有卡片都是折叠的，并附有自动生成的说明，解释该部分的作用。这让你可以轻松选择想要编辑的部分并专注于它。
 
-<img class="no-shadow" src='/images/blog/2022-09/automation_editor_new.png' alt='Screenshot showing the new automation editor with an easier overview'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-09/automation_editor_new.png' alt='Screenshot showing the new automation editor with an easier overview'><br>
 
 其次，一些项目和选项被移动了位置。你可以在右上角的溢出菜单中看到大部分这些内容。例如，如果你想重命名或更新自动化的描述，可以通过溢出菜单 > 重命名来完成。将这些项目移到溢出菜单中，可以确保主编辑器页面专注于自动化的主要功能。
 
-<img class="no-shadow" src='/images/blog/2022-09/automation_overflow.png' alt='Screenshot showing the new automation editor overflow menus'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-09/automation_overflow.png' alt='Screenshot showing the new automation editor overflow menus'><br>
 
 最后，但绝对不是最不重要的，Frenck 为自动化表单添加了一些呼声很高的功能。**状态和属性值自动补全！**现在，如果你要添加状态触发器，可以从该设备类型的已知状态列表中进行选择。这些状态还会全部翻译成你的语言。现在你无需记住或查找可能的状态，也无需格式化需要输入的状态。只需从下拉菜单中选择一个状态，烦恼就会烟消云散！
 
-<img class="no-shadow" src='/images/blog/2022-09/automation_state_selector.gif' alt='Screenshot showing the new automation editor state and attribute value selector'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-09/automation_state_selector.gif' alt='Screenshot showing the new automation editor state and attribute value selector'><br>
 
 ## 新辅助元素：每周日程
 
 你是否曾经想要运行一个每周或每天同一时间执行的基于日程的自动化？现在你走运了！通过新增的日程辅助元素，你现在可以轻松创建这些日程，构建更加一致、时间更精准的自动化。
 
-<img class="no-shadow" src='/images/blog/2022-09/create_schedule.gif' alt='A gif showcasing the new schedule helper and how to use the user interface'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-09/create_schedule.gif' alt='A gif showcasing the new schedule helper and how to use the user interface'><br>
 
 {% my config_flow_start badge domain="schedule" %}
 
@@ -99,7 +99,7 @@ Paul 最广为人知的是他的 [Mushroom 卡片](https://github.com/piitaya/lo
 
 是的 😎。你现在可以使用普通的 ESP32 设备大幅扩展 Home Assistant 的蓝牙覆盖范围。无需额外的硬件。
 
-<img class="no-shadow" src='/images/blog/2022-09/bluetooth-proxy-overview.png' alt='Picture of a home showing how Bluetooth data is proxied via ESPHome devices to Home Assistant'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-09/bluetooth-proxy-overview.png' alt='Picture of a home showing how Bluetooth data is proxied via ESPHome devices to Home Assistant'><br>
 
 要让代理运行起来，请前往[蓝牙代理安装网站](https://esphome.github.io/bluetooth-proxies/)，直接从浏览器安装即可。
 
@@ -115,7 +115,7 @@ Paul 最广为人知的是他的 [Mushroom 卡片](https://github.com/piitaya/lo
 
 ## Z-Wave 固件更新现已上线
 
-<img class="no-shadow" src='/images/blog/2022-09/zwave_updates.png' alt='Screenshot showing zwave device updates in the settings page'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-09/zwave_updates.png' alt='Screenshot showing zwave device updates in the settings page'><br>
 
 在 2022.7 中，我们添加了对更新 Z-Wave 设备固件的支持，但问题在于你需要从制造商那里获取固件文件才能完成更新。[@AlCalzone] 对这种方式并不满意，于是开始研究更好的解决方案。随着 Z-Wave JS 固件更新服务的推出，这个更好的解决方案来了！对于受支持的制造商，Z-Wave JS 现在可以自动检测、下载并安装适用于你设备的固件更新（如果有可用更新的话）。这将与你目前更新 Home Assistant 的方式相同。你会在设置菜单中看到通知，并可以直接从那里进行更新。感谢 [@raman325]
 
@@ -125,13 +125,13 @@ Paul 最广为人知的是他的 [Mushroom 卡片](https://github.com/piitaya/lo
 
 Zigbee Home Automation（ZHA）集成现在支持网络备份以及在 Zigbee 协调器之间迁移。备份会自动进行，但也可以从配置页面手动创建。在恢复 Home Assistant 备份后，你可以重新配置 ZHA 并迁移到新的 Zigbee 协调器，而不会丢失任何设置或已连接的设备。如果你当前的无线电模块出现故障，或者有新的无线电模块发布想要迁移过去，这会非常有用。
 
-<img class="no-shadow" src='/images/blog/2022-09/zigbee.png' alt='Screenshot showing the Zigbee Home Automation configuration page and the new backup functionality'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-09/zigbee.png' alt='Screenshot showing the Zigbee Home Automation configuration page and the new backup functionality'><br>
 
 ## 处理器和内存使用情况
 
 硬件页面变得有趣多了。当你在系统菜单中打开硬件页面时，可以查看内存和处理器使用情况的实时统计信息。这些统计信息代表你整个 Home Assistant 实例的情况，让你了解硬件如何处理日常任务。它不会显示任何历史记录，但会在你加载页面后显示 5 分钟的实时数据。
 
-<img class="no-shadow" src='/images/blog/2022-09/hardware_page.png' alt='Screenshot showing the processor and memory usage on the hardware page'><br>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-09/hardware_page.png' alt='Screenshot showing the processor and memory usage on the hardware page'><br>
 
 ## 其他值得关注的变更
 
@@ -740,11 +740,11 @@ Zigbee Home Automation（ZHA）集成现在支持网络备份以及在 Zigbee �
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了缺陷或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了缺陷或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他新闻。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可在收件箱中直接获取有关功能、社区动态以及构建开放家庭的其他新闻。
 
 ## 向后不兼容的变更
 
@@ -754,7 +754,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 实体 `sensor.<your_vehicle>_charging_time_label`（默认禁用）已被移除，因为上游库/API 不再提供它。
 
-（[@rikroe] - [#76616]）（[文档](/integrations/bmw_connected_drive)）
+（[@rikroe] - [#76616]）（[文档](/home-assistant/integrations/bmw_connected_drive)）
 
 [@rikroe]: https://github.com/rikroe
 [#76616]: https://github.com/home-assistant/core/pull/76616
@@ -763,7 +763,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 `binary_sensor.<your_car>_charging_status` 的属性 `charging_status` 已被移除。请改用 `sensor.charging_status`。
 
-（[@rikroe] - [#74921]）（[文档](/integrations/bmw_connected_drive)）
+（[@rikroe] - [#74921]）（[文档](/home-assistant/integrations/bmw_connected_drive)）
 
 [#74921]: https://github.com/home-assistant/core/pull/74921
 
@@ -781,7 +781,7 @@ HomeKit 集成中的 HomeKit PM2.5 µg/m3 映射现在使用基于 [EPA 设定�
 | 差 | <= 300 | <= 150.4 |
 | 劣 | > 300 | > 150.4 |
 
-（[@sarabveer] - [#76358]）（[文档](/integrations/homekit)）
+（[@sarabveer] - [#76358]）（[文档](/home-assistant/integrations/homekit)）
 
 [@sarabveer]: https://github.com/sarabveer
 [#76358]: https://github.com/home-assistant/core/pull/76358
@@ -794,7 +794,7 @@ HomeKit 集成中的 HomeKit PM2.5 µg/m3 映射现在使用基于 [EPA 设定�
 
 该二进制传感器将被移除，所有依赖它的自动化都将不再工作。遗憾的是，没有替代方案。作为替代，我们引入了一个新的传感器，它仍然会告诉你 ISS 的位置，同时以在太空中有多少人的数量作为主要状态。
 
-（[@DurgNomis-drol] - [#77218]）（[文档](/integrations/iss)）
+（[@DurgNomis-drol] - [#77218]）（[文档](/home-assistant/integrations/iss)）
 
 [@DurgNomis-drol]: https://github.com/DurgNomis-drol
 [#77218]: https://github.com/home-assistant/core/pull/77218
@@ -805,7 +805,7 @@ HomeKit 集成中的 HomeKit PM2.5 µg/m3 映射现在使用基于 [EPA 设定�
 
 litterrobot 扫地机器人实体中先前已弃用的 `reset_waste_drawer` 和 `set_wait_time` 服务已被移除。
 
-（[@natekspencer] - [#77052]）（[文档](/integrations/litterrobot)）
+（[@natekspencer] - [#77052]）（[文档](/home-assistant/integrations/litterrobot)）
 
 [@natekspencer]: https://github.com/natekspencer
 [#77052]: https://github.com/home-assistant/core/pull/77052
@@ -816,7 +816,7 @@ litterrobot 扫地机器人实体中先前已弃用的 `reset_waste_drawer` 和 
 
 在 Home Assistant Core 2022.3.0 中弃用的对 MQTT 空调 `hold` 和 `away` 模式的支持已被移除。`hold` 和 `away` 模式已被 `preset_mode` 取代。
 
-（[@jbouwh] - [#76299]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#76299]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#76299]: https://github.com/home-assistant/core/pull/76299
@@ -827,7 +827,7 @@ litterrobot 扫地机器人实体中先前已弃用的 `reset_waste_drawer` 和 
 
 该传感器现在具有根据汇率报价确定的计量单位。
 
-（[@MartinHjelmare] - [#76017]）（[文档](/integrations/openexchangerates)）
+（[@MartinHjelmare] - [#76017]）（[文档](/home-assistant/integrations/openexchangerates)）
 
 [#76017]: https://github.com/home-assistant/core/pull/76017
 
@@ -837,7 +837,7 @@ litterrobot 扫地机器人实体中先前已弃用的 `reset_waste_drawer` 和 
 
 Roku 媒体播放器在主屏幕时将显示 `IDLE` 而不是 `HOME`。你仍然可以通过查看 `app_id` 属性来检测主屏幕。
 
-（[@elupus] - [#77385]）（[文档](/integrations/roku)）
+（[@elupus] - [#77385]）（[文档](/home-assistant/integrations/roku)）
 
 [@elupus]: https://github.com/elupus
 [#77385]: https://github.com/home-assistant/core/pull/77385
@@ -850,7 +850,7 @@ Roku 媒体播放器在主屏幕时将显示 `IDLE` 而不是 `HOME`。你仍然
 
 取而代之的是，可以在通知服务调用中使用 `target` 参数来指定接收者。
 
-（[@ocalvo] - [#76733]）（[文档](/integrations/sms)）
+（[@ocalvo] - [#76733]）（[文档](/home-assistant/integrations/sms)）
 
 [@ocalvo]: https://github.com/ocalvo
 [#76733]: https://github.com/home-assistant/core/pull/76733
@@ -861,7 +861,7 @@ Roku 媒体播放器在主屏幕时将显示 `IDLE` 而不是 `HOME`。你仍然
 
 先前已弃用的、用于切换费率的 `utility_meter` 实体已被移除。请改用提供的 `select` 实体。
 
-（[@dgomes] - [#76480]）（[文档](/integrations/utility_meter)）
+（[@dgomes] - [#76480]）（[文档](/home-assistant/integrations/utility_meter)）
 
 [@dgomes]: https://github.com/dgomes
 [#76480]: https://github.com/home-assistant/core/pull/76480
@@ -879,7 +879,7 @@ Roku 媒体播放器在主屏幕时将显示 `IDLE` 而不是 `HOME`。你仍然
 - 如果你使用 zwavejs2mqtt Docker 容器，你需要至少拥有 `7.0.0` 版本。
 - 如果你运行自己的 Docker 容器或其他安装方式，你需要将你的 zwave-js-server 实例更新到至少 `1.22.1`。
 
-（[@raman325] - [#75795] [#76903]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#75795] [#76903]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#75795]: https://github.com/home-assistant/core/pull/75795
@@ -899,4 +899,4 @@ Roku 媒体播放器在主屏幕时将显示 `IDLE` 而不是 `HOME`。你仍然
 - [问题注册表已移至 homeassistant.helpers](https://developers.home-assistant.io/blog/2022/08/25/issue_registry_moved_to_helpers)
 
 ## 所有变更
-当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2022.9 完整更新日志](/changelogs/core-2022.9)
+当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2022.9 完整更新日志](/home-assistant/changelogs/core-2022.9)

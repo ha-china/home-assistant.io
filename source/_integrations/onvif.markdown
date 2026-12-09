@@ -4,7 +4,7 @@ ha_release: 0.47
 ha_domain: onvif
 ---
 
-**ONVIF** {% term integration %} 允许您在 Home Assistant 中使用符合 [ONVIF](https://www.onvif.org/) Profile S 标准的设备。这需要已配置 [`ffmpeg` 集成](/integrations/ffmpeg/)。
+**ONVIF** {% term integration %} 允许您在 Home Assistant 中使用符合 [ONVIF](https://www.onvif.org/) Profile S 标准的设备。这需要已配置 [`ffmpeg` 集成](/home-assistant/integrations/ffmpeg/)。
 
 {% include integrations/config_flow.md %}
 
@@ -21,7 +21,7 @@ ha_domain: onvif
 | 选项 | 描述 |
 | -------| ----------- |
 | RTSP 传输机制 | RTSP 传输协议。可选选项有：`tcp`、`udp`、`udp_multicast`、`http`。 |
-| 额外 FFmpeg 参数 | 传递给 `ffmpeg` 的额外选项，例如图像质量或视频滤镜选项。更多详情请参阅 [`ffmpeg` 集成](/integrations/ffmpeg)。 |
+| 额外 FFmpeg 参数 | 传递给 `ffmpeg` 的额外选项，例如图像质量或视频滤镜选项。更多详情请参阅 [`ffmpeg` 集成](/home-assistant/integrations/ffmpeg)。 |
 | 使用挂钟时间作为时间戳 | 重写摄像头的时间戳。这可能有助于解决 Wi-Fi 摄像头或某些品牌摄像头（例如 EZVIZ）的播放或崩溃问题。 |
 | 启用 Webhooks | 如果设备支持通过 Webhook 进行通知，集成将尝试设置 Webhook。禁用此选项可强制回退到尝试 PullPoint（如果设备支持）。 |
 
@@ -64,9 +64,9 @@ ha_domain: onvif
 | 上次时钟同步 | 传感器 | 时间戳 | 设备时钟上次同步的时间。 |
 | 上次备份 | 传感器 | 时间戳 | 上次获取设备配置备份的时间。 |
 
-事件实体没有开或关状态。每当设备报告该事件时，实体会将其状态更新为上次触发的时间，并将其 `event_type` 属性设置为 `triggered`。要在自动化中使用事件实体，请将其选为目标，选择[**收到事件**触发器](/triggers/event.received/)，并选择 `triggered` 事件类型。
+事件实体没有开或关状态。每当设备报告该事件时，实体会将其状态更新为上次触发的时间，并将其 `event_type` 属性设置为 `triggered`。要在自动化中使用事件实体，请将其选为目标，选择[**收到事件**触发器](/home-assistant/triggers/event.received/)，并选择 `triggered` 事件类型。
 
-如果您在使用此传感器时遇到问题，请参阅[故障排除部分](/integrations/ffmpeg/#troubleshooting)。
+如果您在使用此传感器时遇到问题，请参阅[故障排除部分](/home-assistant/integrations/ffmpeg/#troubleshooting)。
 
 ### 支持的开关
 

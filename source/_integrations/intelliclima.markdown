@@ -220,7 +220,7 @@ automation:
 
 ### 启用调试
 
-要开启调试日志，请查看[关于启用调试日志和诊断的文档](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。要进行完整调试，您可能还需要为外部 `pyintelliclima` 库启用调试，方法是修改 `/config` 目录中的 {% term "`configuration.yaml`" %} 文件并添加以下内容：
+要开启调试日志，请查看[关于启用调试日志和诊断的文档](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。要进行完整调试，您可能还需要为外部 `pyintelliclima` 库启用调试，方法是修改 `/config` 目录中的 {% term "`configuration.yaml`" %} 文件并添加以下内容：
 
 ```yaml
 logger:

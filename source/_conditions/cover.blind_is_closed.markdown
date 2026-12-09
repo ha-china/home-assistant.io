@@ -60,7 +60,7 @@ behavior:
   default: any
 for:
   description: >
-    条件通过前百叶窗必须保持关闭的时长。接受诸如 `00:05:00` 表示五分钟的持续时间。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    条件通过前百叶窗必须保持关闭的时长。接受诸如 `00:05:00` 表示五分钟的持续时间。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

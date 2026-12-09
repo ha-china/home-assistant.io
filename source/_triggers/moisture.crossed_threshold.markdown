@@ -26,7 +26,7 @@ related_triggers:
    - 选择**高于**或**低于**并输入一个值，在读数越过该水平时触发。
    - 选择**在范围内**并输入下限和上限，在读数从外部进入该范围时触发。
    - 选择**在范围外**并输入下限和上限，在读数离开该范围（越过任一边界）时触发。
-   - 对于每个选项，您可以输入固定百分比（0–100%）、选择一个传感器实体，或选择一个[数字辅助元素](/integrations/input_number/)实体作为阈值。
+   - 对于每个选项，您可以输入固定百分比（0–100%）、选择一个传感器实体，或选择一个[数字辅助元素](/home-assistant/integrations/input_number/)实体作为阈值。
      - 如果您没有数字辅助元素，可以通过选择**创建新的数字辅助元素**来创建一个。
 7. 在**触发条件**下（参见[行为](#behavior-with-multiple-targets)），选择**每个**、**第一个**或**全部**，以控制多个实体被指定为目标时触发器的行为。
 8. 在**至少持续**下，设置读数必须超过阈值多长时间后触发器才触发。保持为零则立即触发。
@@ -44,7 +44,7 @@ Threshold type:
     - **在范围内**（含边界）：当读数越过进入该范围时触发。读数等于任一边界都视为在范围内。
     - **在范围外**（不含边界）：当读数越过离开该范围时触发。读数等于任一边界仍视为在范围内。
 
-    对于每种模式，您可以输入固定百分比（0–100%），或引用一个传感器实体或[数字辅助元素](/integrations/input_number/)实体。
+    对于每种模式，您可以输入固定百分比（0–100%），或引用一个传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体。
 Trigger when:
   description: |
     当多个实体被指定为目标时，控制触发器何时触发：
@@ -138,7 +138,7 @@ behavior:
   default: each
 for:
   description: |
-    读数必须超过阈值多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在读数超过阈值持续 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    读数必须超过阈值多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在读数超过阈值持续 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -150,10 +150,10 @@ for:
 
 ## 良好须知
 
-- 此触发器适用于具有**湿度**（moisture）设备类别的传感器，例如土壤湿度探头。对于干湿泄漏传感器，请改用[检测到湿度](/triggers/moisture.detected/)或[湿度消除](/triggers/moisture.cleared/)。
+- 此触发器适用于具有**湿度**（moisture）设备类别的传感器，例如土壤湿度探头。对于干湿泄漏传感器，请改用[检测到湿度](/home-assistant/triggers/moisture.detected/)或[湿度消除](/home-assistant/triggers/moisture.cleared/)。
 - 如果您使用实体作为阈值，其实体必须使用 `%` 作为单位。如果单位不同或没有单位，触发器不会响应。
 - 每个方向上的越过只触发一次。读数必须离开该区域并再次返回后才能再次触发。
-- 要对每次变化都做出响应而不仅是在越过时，请使用[湿度含量变化](/triggers/moisture.changed/)。
+- 要对每次变化都做出响应而不仅是在越过时，请使用[湿度含量变化](/home-assistant/triggers/moisture.changed/)。
 
 {% include triggers/try_it.md %}
 

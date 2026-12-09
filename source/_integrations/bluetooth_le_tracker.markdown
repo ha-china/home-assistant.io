@@ -13,7 +13,7 @@ related:
 
 ## 设置
 
-此 {% term integration %} 需要启用并正常运行 [Bluetooth](/integrations/bluetooth) 集成。
+此 {% term integration %} 需要启用并正常运行 [Bluetooth](/home-assistant/integrations/bluetooth) 集成。
 
 ## 配置
 
@@ -54,4 +54,4 @@ interval_seconds:
 
 启用电池追踪可能会略微缩短电池续航，但由于每天最多只进行一次，因此应该不会察觉到。并非所有设备都提供电池状态信息；如果信息不可用，集成将只在启动时尝试一次。
 
-有关其他配置变量，请查看[设备追踪器页面](/integrations/device_tracker/)。
+有关其他配置变量，请查看[设备追踪器页面](/home-assistant/integrations/device_tracker/)。

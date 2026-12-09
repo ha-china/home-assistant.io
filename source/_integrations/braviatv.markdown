@@ -16,7 +16,7 @@ ha_domain: braviatv
 
 以下设备不受该集成支持：
 
-- 2013 年之前的 Sony Bravia TV 型号。您可以改用 [HDMI-CEC](/integrations/hdmi_cec/)、[Broadlink](/integrations/broadlink/) 或 [Kodi](/integrations/kodi/) 集成来控制这些电视。
+- 2013 年之前的 Sony Bravia TV 型号。您可以改用 [HDMI-CEC](/home-assistant/integrations/hdmi_cec/)、[Broadlink](/home-assistant/integrations/broadlink/) 或 [Kodi](/home-assistant/integrations/kodi/) 集成来控制这些电视。
 
 ## 前提条件
 
@@ -67,13 +67,13 @@ PSK:
 
 #### 在自动化中打开应用和频道
 
-要从自动化或脚本中打开应用或切换到电视频道，请使用 [**Play specified media**](/actions/media_player.play_media/) 动作，并选择您的 Bravia TV 媒体播放器作为目标。
+要从自动化或脚本中打开应用或切换到电视频道，请使用 [**Play specified media**](/home-assistant/actions/media_player.play_media/) 动作，并选择您的 Bravia TV 媒体播放器作为目标。
 
 电视会根据媒体内容 ID 选择最匹配的应用或频道。匹配可以使用频道号、精确的应用或频道名称、应用或频道名称的一部分，或 URI 字符串。
 
 ### 遥控器
 
-遥控器 {% term entity %} 实体让您可以打开和关闭电视，并向其发送遥控器命令，就像按下电视遥控器上的按钮一样。使用 [**Send remote command**](/actions/remote.send_command/) 动作来发送命令。
+遥控器 {% term entity %} 实体让您可以打开和关闭电视，并向其发送遥控器命令，就像按下电视遥控器上的按钮一样。使用 [**Send remote command**](/home-assistant/actions/remote.send_command/) 动作来发送命令。
 
 #### 从自动化发送遥控器命令
 
@@ -124,9 +124,9 @@ PSK:
 
 ## 与 Google Cast 一起使用
 
-**Sony Bravia TV** {% term integration %} 集成提供设备的电源状态、当前输入源和音量信息。它使您能够控制播放、运行应用以及发送遥控器命令。由于 Bravia REST API 的限制，它不提供应用中当前播放内容的信息（应用名称、媒体标题、时长、播放/暂停状态等）。反过来，[Google Cast](/integrations/cast/) 集成不提供设备电源状态的可靠信息（例如在主屏幕上），并且无法控制不支持 [MediaSession](https://developer.android.com/reference/android/media/session/MediaSession) 的 Android 应用中的播放。不过，它可以显示受支持应用中正在播放内容的完整信息。
+**Sony Bravia TV** {% term integration %} 集成提供设备的电源状态、当前输入源和音量信息。它使您能够控制播放、运行应用以及发送遥控器命令。由于 Bravia REST API 的限制，它不提供应用中当前播放内容的信息（应用名称、媒体标题、时长、播放/暂停状态等）。反过来，[Google Cast](/home-assistant/integrations/cast/) 集成不提供设备电源状态的可靠信息（例如在主屏幕上），并且无法控制不支持 [MediaSession](https://developer.android.com/reference/android/media/session/MediaSession) 的 Android 应用中的播放。不过，它可以显示受支持应用中正在播放内容的完整信息。
 
-如果您的电视运行 Android 或 Google TV，您可以将 Google Cast 集成与 Sony Bravia TV 集成一起使用。为方便起见，您可以使用 [Universal Media Player](/integrations/universal/) 集成将两个媒体播放器合并为一个。通用媒体播放器会自动选择合适的活动媒体播放器实体。
+如果您的电视运行 Android 或 Google TV，您可以将 Google Cast 集成与 Sony Bravia TV 集成一起使用。为方便起见，您可以使用 [Universal Media Player](/home-assistant/integrations/universal/) 集成将两个媒体播放器合并为一个。通用媒体播放器会自动选择合适的活动媒体播放器实体。
 
 {% details "Example YAML configuration" %}
 
@@ -306,7 +306,7 @@ automation: |
 
 - Bravia REST API 不提供应用中正在播放内容的信息，例如应用名称、媒体标题、时长或播放/暂停状态。当应用运行时，媒体播放器会显示 **Smart TV** 作为媒体标题。要获取这些信息，请将该集成与 [Google Cast](#using-with-google-cast) 一起使用。
 - 可用的遥控器命令取决于您的电视型号。
-- 由于集成会轮询电视，电视在待机时会保持其网络接口处于活动状态。这可能使电视的待机功耗增加到约 15 W。电视上安装的某些应用也会导致相同的行为。如果这对您很重要，您可以在集成的 **System options** 中禁用轮询，并使用自动化[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。这样，电视状态只会在该自动化运行时更新。
+- 由于集成会轮询电视，电视在待机时会保持其网络接口处于活动状态。这可能使电视的待机功耗增加到约 15 W。电视上安装的某些应用也会导致相同的行为。如果这对您很重要，您可以在集成的 **System options** 中禁用轮询，并使用自动化[定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。这样，电视状态只会在该自动化运行时更新。
 
 ## 故障排除
 

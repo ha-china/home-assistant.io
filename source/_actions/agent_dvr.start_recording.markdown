@@ -8,7 +8,7 @@ related_actions:
   - agent_dvr.snapshot
 ---
 
-使用此动作在 Agent DVR 摄像头上开始连续录制。录制会一直持续，直到你使用[停止录制](/actions/agent_dvr.stop_recording/)动作将其停止。
+使用此动作在 Agent DVR 摄像头上开始连续录制。录制会一直持续，直到你使用[停止录制](/home-assistant/actions/agent_dvr.stop_recording/)动作将其停止。
 
 {% include actions/ui_header.md %}
 

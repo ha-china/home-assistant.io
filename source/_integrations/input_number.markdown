@@ -69,11 +69,11 @@ input_number:
         type: string
         default: slider
       device_class:
-        description: 数字的[类型/类别](/integrations/number/#device-class)，用于在前端选择该数字的措辞和图标。
+        description: 数字的[类型/类别](/home-assistant/integrations/number/#device-class)，用于在前端选择该数字的措辞和图标。
         required: false
         type: device_class
       unit_of_measurement:
-        description: 滑块数值所表示的单位。当设置了 `device_class` 时，单位必须是[该设备类别所列出的单位](/integrations/number/#list-of-available-device-classes)之一。否则会记录一条警告，并且从 Home Assistant 2027.5 开始该配置将无效。
+        description: 滑块数值所表示的单位。当设置了 `device_class` 时，单位必须是[该设备类别所列出的单位](/home-assistant/integrations/number/#list-of-available-device-classes)之一。否则会记录一条警告，并且从 Home Assistant 2027.5 开始该配置将无效。
         required: false
         type: string
       icon:
@@ -99,7 +99,7 @@ input_number:
 
 ## 场景
 
-要在[场景](/integrations/scene/)中设置 input_number 的值：
+要在[场景](/home-assistant/integrations/scene/)中设置 input_number 的值：
 
 ```yaml
 # Example configuration.yaml entry
@@ -259,7 +259,7 @@ automation:
 
 #### 描述
 
-数字辅助元素通过 [`default_config:`](/integrations/default_config/) 提供，默认情况下它包含在你的 {% term "`configuration.yaml`" %} 中。如果你移除了 `default_config:`，该选项将不再可用。
+数字辅助元素通过 [`default_config:`](/home-assistant/integrations/default_config/) 提供，默认情况下它包含在你的 {% term "`configuration.yaml`" %} 中。如果你移除了 `default_config:`，该选项将不再可用。
 
 #### 解决方法
 

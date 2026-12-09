@@ -25,7 +25,7 @@ NETGEAR 路由器将具有以下实体。
 
 您可能还会在日志中看到以下错误 `404 service '...', method '...' not found`，为避免这些错误，请保持不支持的功能的实体处于禁用状态。
 
-所有可能不受支持的实体默认均为[禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+所有可能不受支持的实体默认均为[禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ### 重启按钮
 

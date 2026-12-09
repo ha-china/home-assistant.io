@@ -18,7 +18,7 @@ related_functions:
 
 `sort` 过滤器默认按升序对列表中的项目进行排序。你可以反转顺序、控制大小写敏感性，以及按每个项目的特定属性进行排序。
 
-这是处理 {% term entity %} 集合时最常用的过滤器之一。它允许你按状态值对 {% term sensors %} 进行排序以找出最高或最低的读数、按亮度对灯具排序，或按名称对 {% term entities %} 进行字母顺序排序。结合 [`first`](/template-functions/first/) 或 [`last`](/template-functions/last/)，你可以快速找到任意一组实体中的最小值或最大值。
+这是处理 {% term entity %} 集合时最常用的过滤器之一。它允许你按状态值对 {% term sensors %} 进行排序以找出最高或最低的读数、按亮度对灯具排序，或按名称对 {% term entities %} 进行字母顺序排序。结合 [`first`](/home-assistant/template-functions/first/) 或 [`last`](/home-assistant/template-functions/last/)，你可以快速找到任意一组实体中的最小值或最大值。
 
 {% include template_functions/usage.md %}
 
@@ -143,7 +143,7 @@ output: |
 
 ### 获取最冷和最热的温度
 
-将 `sort` 与 [`first`](/template-functions/first/) 和 [`last`](/template-functions/last/) 结合使用，可以找到两个极端值。
+将 `sort` 与 [`first`](/home-assistant/template-functions/first/) 和 [`last`](/home-assistant/template-functions/last/) 结合使用，可以找到两个极端值。
 
 {% example %}
 template: |

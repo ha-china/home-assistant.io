@@ -9,7 +9,7 @@ related_triggers:
   - sun.sunrise
 ---
 
-**极夜结束**（Polar night ended）触发器在极夜期结束、太阳在正午前后重新爬升到地平线之上时触发。极夜是高纬度地区一年中太阳连续 24 小时都位于地平线以下的时期。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)进行计算。
+**极夜结束**（Polar night ended）触发器在极夜期结束、太阳在正午前后重新爬升到地平线之上时触发。极夜是高纬度地区一年中太阳连续 24 小时都位于地平线以下的时期。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)进行计算。
 
 您可以用它切换回正常的昼夜设置。例如，重新启用依赖日出的自动化，或者给自己发送一条提醒，告知白昼即将回归。
 
@@ -74,8 +74,8 @@ offset:
 
 - 此触发器不使用目标。它应用于您所配置家庭位置的太阳。
 - 极夜只发生在高纬度地区，大致在极圈以上。在其他地方，此触发器永远不会触发。
-- 当太阳在正午（solar noon）的每日最高点首次重新升到地平线之上时，极夜即告结束。从那时起，[日出](/triggers/sun.sunrise/)和[日落](/triggers/sun.sunset/)将恢复。
-- 若要在极夜期开始时做出反应，请使用[极夜开始](/triggers/sun.polar_night_started/)。
+- 当太阳在正午（solar noon）的每日最高点首次重新升到地平线之上时，极夜即告结束。从那时起，[日出](/home-assistant/triggers/sun.sunrise/)和[日落](/home-assistant/triggers/sun.sunset/)将恢复。
+- 若要在极夜期开始时做出反应，请使用[极夜开始](/home-assistant/triggers/sun.polar_night_started/)。
 
 {% include triggers/try_it.md %}
 

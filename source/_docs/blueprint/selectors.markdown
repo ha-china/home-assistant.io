@@ -62,7 +62,7 @@ description: "关于可用选择器的文档。"
 
 动作选择器允许你输入一个或多个动作序列。在用户界面上，将显示可视化自动化编辑器中的动作部分。输入的值将包含要执行的动作列表。
 
-![动作选择器截图](/images/blueprints/selector-action.png)
+![动作选择器截图](/home-assistant/images/blueprints/selector-action.png)
 
 此选择器没有其他选项；因此，它只有其键名。
 
@@ -86,7 +86,7 @@ action:
 
 应用选择器（以前称为加载项选择器）允许你输入应用的 slug。在用户界面上，它将列出所有已安装的 Home Assistant 应用，并使用所选应用的 slug。
 
-![应用选择器截图](/images/blueprints/selector-apps.png)
+![应用选择器截图](/home-assistant/images/blueprints/selector-apps.png)
 
 此选择器没有其他选项；因此，它只有其键名。
 
@@ -102,11 +102,11 @@ app:
 
 区域选择器显示一个区域查找器，可以根据选择器配置选择单个或多个区域。输入的值将是区域 ID，或区域 ID 列表，具体取决于 `multiple` 是否设置为 `true`。
 
-区域选择器可以根据分配给这些区域的设备和实体的属性来筛选区域列表。例如，区域列表可以限制为具有由 [ZHA](/integrations/zha) 集成提供的实体的区域。
+区域选择器可以根据分配给这些区域的设备和实体的属性来筛选区域列表。例如，区域列表可以限制为具有由 [ZHA](/home-assistant/integrations/zha) 集成提供的实体的区域。
 
 在其最基本的形式中，此选择器不需要任何选项，这将显示所有区域。
 
-![区域选择器截图](/images/blueprints/selector-area.png)
+![区域选择器截图](/home-assistant/images/blueprints/selector-area.png)
 
 ```yaml
 area:
@@ -122,7 +122,7 @@ device:
     integration:
       description: >
         可以设置为集成域名。将提供设备的区域列表限制为所设置的集成域名，例如
-        [`zha`](/integrations/zha)。
+        [`zha`](/home-assistant/integrations/zha)。
       type: string
       required: false
     manufacturer:
@@ -149,19 +149,19 @@ entity:
     integration:
       description: >
         可以设置为集成域名。将提供实体的区域列表限制为所设置的集成域名，例如
-        [`zha`](/integrations/zha)。
+        [`zha`](/home-assistant/integrations/zha)。
       type: string
       required: false
     domain:
       description: >
-        将提供特定[域名](/docs/configuration/entities_domains/#domains)实体的区域列表进行限制，
-        例如 [`light`](/integrations/light) 或
-        [`binary_sensor`](/integrations/binary_sensor)。可以是包含单个域名的字符串，或字符串域名列表，以限制选择范围。
+        将提供特定[域名](/home-assistant/docs/configuration/entities_domains/#domains)实体的区域列表进行限制，
+        例如 [`light`](/home-assistant/integrations/light) 或
+        [`binary_sensor`](/home-assistant/integrations/binary_sensor)。可以是包含单个域名的字符串，或字符串域名列表，以限制选择范围。
       type: [string, list]
       required: false
     device_class:
       description: >
-        将区域列表限制为具有特定[设备类别](/integrations/homeassistant/#device-class)实体的区域，例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，或字符串 device_class 列表，以限制选择范围。
+        将区域列表限制为具有特定[设备类别](/home-assistant/integrations/homeassistant/#device-class)实体的区域，例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，或字符串 device_class 列表，以限制选择范围。
       type: [device_class, list]
       required: false
     supported_features:
@@ -197,7 +197,7 @@ living_room
 
 ### 区域选择器示例 <!-- omit from toc -->
 
-一个区域选择器示例，仅显示提供一个或多个由 [ZHA](/integrations/zha) 集成提供的灯或开关的区域。
+一个区域选择器示例，仅显示提供一个或多个由 [ZHA](/home-assistant/integrations/zha) 集成提供的灯或开关的区域。
 
 ```yaml
 area:
@@ -208,7 +208,7 @@ area:
       - switch
 ```
 
-另一个示例使用区域选择器，仅显示提供一个或多个由 [deCONZ](/integrations/deconz) 集成提供的遥控器的区域。可以选择多个区域。
+另一个示例使用区域选择器，仅显示提供一个或多个由 [deCONZ](/home-assistant/integrations/deconz) 集成提供的遥控器的区域。可以选择多个区域。
 
 ```yaml
 area:
@@ -225,7 +225,7 @@ area:
 
 例如，这允许从灯实体中选择“Effect”（效果）属性，或从 `sun` 实体中选择“Next dawn”（下次黎明）属性。
 
-![属性选择器截图](/images/blueprints/selector-attribute.png)
+![属性选择器截图](/home-assistant/images/blueprints/selector-attribute.png)
 
 {% configuration attribute %}
 entity_id:
@@ -241,7 +241,7 @@ entity_id:
 
 Assist 管道选择器显示所有可用的 Assist 管道（助手），可以从中选择一个。
 
-![Assist 管道选择器截图](/images/blueprints/selector-assist-pipeline.png)
+![Assist 管道选择器截图](/home-assistant/images/blueprints/selector-assist-pipeline.png)
 
 此选择器没有其他选项；因此，它只有其键名。
 
@@ -255,7 +255,7 @@ assist_pipeline:
 
 备份位置选择器显示备份可以存放的位置列表，具体取决于你在[存储](https://my.home-assistant.io/redirect/storage/)中配置的内容。
 
-![Assist 管道选择器截图](/images/blueprints/selector-backup-location.png)
+![Assist 管道选择器截图](/home-assistant/images/blueprints/selector-backup-location.png)
 
 此选择器的输出是所选网络存储的名称。如果用户选择使用本地数据磁盘选项而不是已配置的网络存储位置之一，也可能是值 `/backup`。
 
@@ -267,7 +267,7 @@ backup_location:
 
 布尔选择器显示一个开关，允许你打开或关闭所选选项。
 
-![布尔选择器截图](/images/blueprints/selector-boolean.png)
+![布尔选择器截图](/home-assistant/images/blueprints/selector-boolean.png)
 
 布尔选择器适合为例如蓝图添加功能开关。
 
@@ -283,7 +283,7 @@ boolean:
 
 Choose 选择器允许你为单个字段向用户呈现多个选择器，用户可以选择所需的选择器并使用该选择输入值。
 
-![Choose 选择器截图](/images/blueprints/selector-choose.png)
+![Choose 选择器截图](/home-assistant/images/blueprints/selector-choose.png)
 
 ```yaml
 choose:
@@ -325,7 +325,7 @@ Template: "{{ something else }}"
 
 色温选择器允许你使用滑块从渐变中选择色温。
 
-![色温选择器截图](/images/blueprints/selector-color-temp.png)
+![色温选择器截图](/home-assistant/images/blueprints/selector-color-temp.png)
 
 ```yaml
 color_temp:
@@ -357,7 +357,7 @@ max:
 
 条件选择器允许你输入一个或多个条件。在用户界面上，将显示自动化编辑器中的条件部分。输入的值将包含一个条件列表。
 
-![条件选择器截图](/images/blueprints/selector-condition.png)
+![条件选择器截图](/home-assistant/images/blueprints/selector-condition.png)
 
 此选择器没有其他选项；因此，它只有其键名。
 
@@ -378,7 +378,7 @@ condition:
 
 配置条目选择器允许你选择一个集成配置条目。该选择器返回所选集成配置条目的条目 ID。
 
-![配置条目选择器截图](/images/blueprints/selector-config-entry.png)
+![配置条目选择器截图](/home-assistant/images/blueprints/selector-config-entry.png)
 
 ```yaml
 config_entry:
@@ -401,7 +401,7 @@ integration:
 常量选择器仅在可以选择器设为可选的上下文中才有用，例如动作（action）模式或脚本字段。不建议在蓝图中使用，因为蓝图没有可选输入，因此该选择器无法切换。
 {% endnote %}
 
-![常量选择器截图](/images/blueprints/selector-constant.png)
+![常量选择器截图](/home-assistant/images/blueprints/selector-constant.png)
 
 必须配置该选择器的值，还可以选择配置一个标签。
 
@@ -417,7 +417,7 @@ constant:
 
 对话代理选择器允许选择一个对话代理（conversation agent）。
 
-![对话代理选择器截图](/images/blueprints/selector-conversation-agent.png)
+![对话代理选择器截图](/home-assistant/images/blueprints/selector-conversation-agent.png)
 
 该选择器有 1 个选项：`language`。它会根据语言筛选显示的对话代理。
 
@@ -440,7 +440,7 @@ language:
 
 国家选择器允许用户从国家列表中选择一个国家。
 
-![国家选择器截图](/images/blueprints/country_selector.png)
+![国家选择器截图](/home-assistant/images/blueprints/country_selector.png)
 
 ```yaml
 country:
@@ -466,7 +466,7 @@ no_sort:
 
 日期选择器显示一个日期输入，允许您指定一个日期。
 
-![日期选择器截图](/images/blueprints/selector-date.png)
+![日期选择器截图](/home-assistant/images/blueprints/selector-date.png)
 
 该选择器没有其他选项；因此它只有其键。
 
@@ -480,7 +480,7 @@ date:
 
 日期选择器显示一个日期和时间输入，允许您指定一个带有具体时间的日期。
 
-![日期和时间选择器截图](/images/blueprints/selector-datetime.png)
+![日期和时间选择器截图](/home-assistant/images/blueprints/selector-datetime.png)
 
 该选择器没有其他选项；因此它只有其键。
 
@@ -496,7 +496,7 @@ datetime:
 
 设备选择器可以根据设备的制造商、型号或型号 ID、设备提供的实体，或提供设备的集成域（domain）来筛选设备列表。
 
-![设备选择器截图](/images/blueprints/selector-device.png)
+![设备选择器截图](/home-assistant/images/blueprints/selector-device.png)
 
 在其最基本的形式中，该选择器不需要任何选项，此时将显示所有设备。
 
@@ -515,20 +515,20 @@ entity:
     integration:
       description: >
         可以设置为集成域。将提供实体的设备列表限制为所设置集成域的设备，例如
-        [`zha`](/integrations/zha)。
+        [`zha`](/home-assistant/integrations/zha)。
       type: string
       required: false
     domain:
       description: >
-        将提供某种[域](/docs/configuration/entities_domains/#domains)实体的设备列表进行限制，例如
-        [`light`](/integrations/light) 或
-        [`binary_sensor`](/integrations/binary_sensor)。可以是包含单个域的字符串，
+        将提供某种[域](/home-assistant/docs/configuration/entities_domains/#domains)实体的设备列表进行限制，例如
+        [`light`](/home-assistant/integrations/light) 或
+        [`binary_sensor`](/home-assistant/integrations/binary_sensor)。可以是包含单个域的字符串，
         或用于限制选择的字符串域列表。
       type: string
       required: false
     device_class:
       description: >
-        将设备列表限制为具有某种[设备类别](/integrations/homeassistant/#device-class)实体的设备，例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，
+        将设备列表限制为具有某种[设备类别](/home-assistant/integrations/homeassistant/#device-class)实体的设备，例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，
         或用于限制选择的字符串 device_class 列表。
       type: [device_class, list]
       required: false
@@ -588,9 +588,9 @@ faadde5365842003e8ca55267fe9d1f4
 
 一个实体选择器示例，它只显示满足以下条件的设备：
 
-- 由 [deCONZ](/integrations/deconz) 集成提供。
+- 由 [deCONZ](/home-assistant/integrations/deconz) 集成提供。
 - 是型号为 RWL021 的 Philips Hue 遥控器。
-- 提供电量[传感器](/integrations/sensor)。
+- 提供电量[传感器](/home-assistant/integrations/sensor)。
 
 它在 YAML 中的样子如下：
 
@@ -610,7 +610,7 @@ device:
 设备类别选择器允许您选择一个或多个设备类别。
 该选择器返回单个设备类别，或（当 `multiple` 设置为 `true` 时）设备类别列表。
 
-![设备类别选择器截图](/images/blueprints/selector-device-class.png)
+![设备类别选择器截图](/home-assistant/images/blueprints/selector-device-class.png)
 
 该选择器要求配置一个支持 `device_class` 属性的实体域，例如 `sensor`。
 
@@ -622,9 +622,9 @@ device_class:
 {% configuration device_class %}
 domain:
   description: >
-    用于选择设备类别的[域](/docs/configuration/entities_domains/#domains)，
-    例如 [`sensor`](/integrations/sensor) 或
-    [`binary_sensor`](/integrations/binary_sensor)。该域必须支持 `device_class` 属性。
+    用于选择设备类别的[域](/home-assistant/docs/configuration/entities_domains/#domains)，
+    例如 [`sensor`](/home-assistant/integrations/sensor) 或
+    [`binary_sensor`](/home-assistant/integrations/binary_sensor)。该域必须支持 `device_class` 属性。
   type: string
   required: true
 multiple:
@@ -664,7 +664,7 @@ temperature
 时长选择器允许您选择一个时间时长。
 例如，这对于延迟或偏移量会很有帮助。
 
-![时长选择器截图](/images/blueprints/selector-duration.png)
+![时长选择器截图](/home-assistant/images/blueprints/selector-duration.png)
 
 ```yaml
 duration:
@@ -719,7 +719,7 @@ seconds: 0
 
 实体选择器可以根据实体所属设备的制造商、型号或型号 ID、设备类别、实体的域，或提供实体的域来筛选实体列表。
 
-![实体选择器截图](/images/blueprints/selector-entity.png)
+![实体选择器截图](/home-assistant/images/blueprints/selector-entity.png)
 
 在其最基本的形式中，该选择器不需要任何选项，此时将显示所有实体。
 
@@ -745,7 +745,7 @@ filter:
     integration:
       description: >
         可以设置为集成域。将实体列表限制为所设置集成域提供的实体，例如
-        [`matter`](/integrations/matter)。实体与其所属设备可以由不同的集成提供，因此此选项仅按实体的集成进行筛选。要按设备的集成进行筛选，请改用
+        [`matter`](/home-assistant/integrations/matter)。实体与其所属设备可以由不同的集成提供，因此此选项仅按实体的集成进行筛选。要按设备的集成进行筛选，请改用
         `device` 下的 `integration` 选项。
       type: string
       required: false
@@ -758,7 +758,7 @@ filter:
         integration:
           description: >
             可以设置为集成域。将实体列表限制为属于所设置集成域提供的设备的实体，例如
-            [`hue`](/integrations/hue)。这按提供设备的集成进行筛选，该集成可能与提供实体本身的集成不同。
+            [`hue`](/home-assistant/integrations/hue)。这按提供设备的集成进行筛选，该集成可能与提供实体本身的集成不同。
           type: string
           required: false
         manufacturer:
@@ -778,15 +778,15 @@ filter:
           required: false
     domain:
       description: >
-        将实体列表限制为某种[域](/docs/configuration/entities_domains/#domains)的实体，例如
-        [`light`](/integrations/light) 或
-        [`binary_sensor`](/integrations/binary_sensor)。可以是包含单个域的字符串，
+        将实体列表限制为某种[域](/home-assistant/docs/configuration/entities_domains/#domains)的实体，例如
+        [`light`](/home-assistant/integrations/light) 或
+        [`binary_sensor`](/home-assistant/integrations/binary_sensor)。可以是包含单个域的字符串，
         或用于限制选择的字符串域列表。
       type: [string, list]
       required: false
     device_class:
       description: >
-        将实体列表限制为具有某种[设备类别](/integrations/homeassistant/#device-class)的实体，
+        将实体列表限制为具有某种[设备类别](/home-assistant/integrations/homeassistant/#device-class)的实体，
         例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，
         或用于限制选择的字符串 device_class 列表。
       type: [device_class, list]
@@ -824,8 +824,8 @@ light.living_room
 ### 实体选择器示例 <!-- omit from toc -->
 一个实体选择器示例，仅显示满足以下条件的实体：
 
-- 由 [Hue](/integrations/hue) 集成提供。
-- 来自 [Binary sensor](/integrations/binary_sensor) 域。
+- 由 [Hue](/home-assistant/integrations/hue) 集成提供。
+- 来自 [Binary sensor](/home-assistant/integrations/binary_sensor) 域。
 - 已将自身呈现为运动设备类别的设备。
 - 允许选择一个或多个实体。
 
@@ -862,12 +862,12 @@ entity:
 楼层选择器显示一个楼层查找器，可以根据选择器配置选择楼层。输入的值将是楼层 ID。如果 `multiple` 设置为 `true`，则值是楼层 ID 的列表。
 
 楼层选择器可以根据分配给这些楼层上区域的设备和实体的属性来筛选楼层列表。
-例如，楼层列表可以限制为根据实体所在区域、由 [ZHA](/integrations/zha) 集成提供实体的楼层。
+例如，楼层列表可以限制为根据实体所在区域、由 [ZHA](/home-assistant/integrations/zha) 集成提供实体的楼层。
 
 在其最基本的形式中，此选择器不需要任何选项。
 它将显示所有楼层。
 
-![楼层选择器截图](/images/blueprints/selector-floor.png)
+![楼层选择器截图](/home-assistant/images/blueprints/selector-floor.png)
 
 ```yaml
 floor:
@@ -883,7 +883,7 @@ device:
     integration:
       description: >
         可以设置为集成域。将楼层列表限制为拥有此集成域设备的楼层。例如，
-        [`zha`](/integrations/zha)。
+        [`zha`](/home-assistant/integrations/zha)。
       type: string
       required: false
     manufacturer:
@@ -910,20 +910,20 @@ entity:
     integration:
       description: >
         可以设置为集成域。将楼层列表限制为拥有所设置集成域实体的楼层。例如，
-        [`zha`](/integrations/zha)。
+        [`zha`](/home-assistant/integrations/zha)。
       type: string
       required: false
     domain:
       description: >
-        设置后，列表仅包含拥有特定[域](/docs/configuration/entities_domains/#domains)实体的楼层，
-        例如 [`light`](/integrations/light) 或
-        [`binary_sensor`](/integrations/binary_sensor)。可以是包含单个域的字符串，
+        设置后，列表仅包含拥有特定[域](/home-assistant/docs/configuration/entities_domains/#domains)实体的楼层，
+        例如 [`light`](/home-assistant/integrations/light) 或
+        [`binary_sensor`](/home-assistant/integrations/binary_sensor)。可以是包含单个域的字符串，
         或用于限制选择的字符串域列表。
       type: [string, list]
       required: false
     device_class:
       description: >
-        设置后，列表仅包含拥有特定[设备类别](/integrations/homeassistant/#device-class)实体的楼层，例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，
+        设置后，列表仅包含拥有特定[设备类别](/home-assistant/integrations/homeassistant/#device-class)实体的楼层，例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，
         或用于限制选择的字符串 device_class 列表。
       type: [device_class, list]
       required: false
@@ -955,7 +955,7 @@ first_floor
 
 ### 楼层选择器示例 <!-- omit from toc -->
 
-一个楼层选择器示例，仅显示拥有一个或多个由 [ZHA](/integrations/zha) 集成提供的灯或开关的楼层。
+一个楼层选择器示例，仅显示拥有一个或多个由 [ZHA](/home-assistant/integrations/zha) 集成提供的灯或开关的楼层。
 
 ```yaml
 floor:
@@ -966,7 +966,7 @@ floor:
       - switch
 ```
 
-另一个使用楼层选择器的示例，仅显示拥有一个或多个由 [deCONZ](/integrations/deconz)
+另一个使用楼层选择器的示例，仅显示拥有一个或多个由 [deCONZ](/home-assistant/integrations/deconz)
 集成提供的遥控器的楼层。可以选择多个楼层。
 
 ```yaml
@@ -1000,7 +1000,7 @@ placeholder:
 
 标签选择器显示一个标签查找器，可以选择标签。输入的值是标签 ID。如果 `multiple` 设置为 `true`，则值是标签 ID 的列表。
 
-![标签选择器截图](/images/blueprints/selector-label.png)
+![标签选择器截图](/home-assistant/images/blueprints/selector-label.png)
 
 在其最基本的形式中，此选择器不需要任何选项。
 它将显示所有标签。
@@ -1034,7 +1034,7 @@ energy_saving
 
 语言选择器允许用户从语言列表中选择一种语言。
 
-![语言选择器截图](/images/blueprints/selector-language.png)
+![语言选择器截图](/home-assistant/images/blueprints/selector-language.png)
 
 ```yaml
 language:
@@ -1066,7 +1066,7 @@ no_sort:
 
 位置选择器允许用户从地图上选择一个位置，并返回匹配的经纬度坐标。它还支持选择位置的半径。
 
-![位置选择器截图](/images/blueprints/selector-location.png)
+![位置选择器截图](/home-assistant/images/blueprints/selector-location.png)
 
 ```yaml
 location:
@@ -1100,7 +1100,7 @@ radius: 500 # Only provided when radius was set to true.
 
 系统会提示您选择用于播放媒体的设备。一旦选择了设备，媒体选择器将仅显示适合该设备的媒体。
 
-![媒体选择器截图](/images/blueprints/selector-media.png)
+![媒体选择器截图](/home-assistant/images/blueprints/selector-media.png)
 
 要让用户选择媒体设备和合适的媒体，您可以使用不带任何选项的媒体选择器：
 
@@ -1204,7 +1204,7 @@ metadata:
 
 数字选择器显示数字输入或滑块输入，允许用户指定一个数值。输入的值将包含所选的值。
 
-![数字选择器截图](/images/blueprints/selector-number.png)
+![数字选择器截图](/home-assistant/images/blueprints/selector-number.png)
 
 在用户界面上，输入可以是滑块模式或数字模式。
 两种模式都通过最小值和最大值限制用户输入，并且可以带有计量单位。
@@ -1281,7 +1281,7 @@ number:
 
 在不带选项使用时，选择器将接受任何有效的 YAML 内容，例如对象、数组、字符串或其他 YAML 类型。输入框显示为带有语法高亮的编辑器。
 
-![对象选择器截图](/images/blueprints/selector-object.png)
+![对象选择器截图](/home-assistant/images/blueprints/selector-object.png)
 
 ```yaml
 object:
@@ -1289,7 +1289,7 @@ object:
 
 当指定了 `fields` 使用时，选择器将通过显示表单强制对象采用此格式。
 
-![对象选择器截图](/images/blueprints/selector-object-schema.png)
+![对象选择器截图](/home-assistant/images/blueprints/selector-object-schema.png)
 
 ```yaml
 object:
@@ -1363,7 +1363,7 @@ multiple:
 ## 二维码选择器
 QR 码选择器会显示一个 QR 码。它没有返回值。
 
-![QR 码选择器截图](/images/blueprints/selector-qr-code.png)
+![QR 码选择器截图](/home-assistant/images/blueprints/selector-qr-code.png)
 
 必须配置 QR 码的数据，此外还可以选择设置缩放比例和纠错级别。
 缩放比例可以让 QR 码变大或变小。
@@ -1396,7 +1396,7 @@ qr_code:
 
 RGB 颜色选择器允许您从用户界面的颜色选择器中选择一种颜色，并返回 RGB 颜色值。
 
-![RGB 颜色选择器截图](/images/blueprints/selector-color-rgb.png)
+![RGB 颜色选择器截图](/home-assistant/images/blueprints/selector-color-rgb.png)
 
 ```yaml
 color_rgb:
@@ -1410,7 +1410,7 @@ color_rgb:
 
 select 选择器显示一个可用选项列表，用户可以从中选择。输入的值包含所选选项的值。一次只能选择一个选项。
 
-![select 选择器截图](/images/blueprints/selector-select.png)
+![select 选择器截图](/home-assistant/images/blueprints/selector-select.png)
 
 此选择器需要一个用户可以从中选择的选项列表。
 
@@ -1498,7 +1498,7 @@ options:
 
 状态选择器显示所提供实体的状态列表，可以选择其中一个或多个。
 
-![状态选择器截图](/images/blueprints/selector-state.png)
+![状态选择器截图](/home-assistant/images/blueprints/selector-state.png)
 
 {% configuration state %}
 entity_id:
@@ -1525,7 +1525,7 @@ multiple:
 状态类选择器允许您选择一个或多个传感器状态类（state class）。
 此选择器返回单个状态类，如果 `multiple` 设置为 `true`，则返回状态类列表。
 
-![状态类选择器截图](/images/blueprints/selector-state-class.png)
+![状态类选择器截图](/home-assistant/images/blueprints/selector-state-class.png)
 
 此选择器显示所有可用的传感器状态类：
 
@@ -1551,7 +1551,7 @@ multiple:
   required: false
 state_classes:
   description: >
-    将可选的[状态类](/integrations/sensor/#state-class)限制为所提供的状态类。未配置时，所有可用的状态类均可选择。
+    将可选的[状态类](/home-assistant/integrations/sensor/#state-class)限制为所提供的状态类。未配置时，所有可用的状态类均可选择。
   type: list
   required: false
 {% endconfiguration %}
@@ -1571,7 +1571,7 @@ measurement
 
 统计选择器选择记录{% term "Long-term statistics" %}的实体的统计 ID。它可能类似于实体 ID（如 `sensor.temperature`），或外部统计 ID（如 `external:temperature`）。
 
-![统计选择器截图](/images/blueprints/selector-statistic.png)
+![统计选择器截图](/home-assistant/images/blueprints/selector-statistic.png)
 
 {% configuration statistic %}
 multiple:
@@ -1590,7 +1590,7 @@ multiple:
 
 可以根据实体或设备属性来筛选可选目标。只有当某些实体或设备在这些区域中匹配这些属性时，这些区域才可以作为目标被选择。
 
-![目标选择器截图](/images/blueprints/selector-target.png)
+![目标选择器截图](/home-assistant/images/blueprints/selector-target.png)
 
 在其最基本的形式中，此选择器不需要任何选项，这将允许用户以系统中可用的任何实体、设备或区域为目标。
 
@@ -1608,19 +1608,19 @@ entity:
     integration:
       description: >
         可以设置为集成域名。将目标限制为由所设置集成域名提供的实体，例如
-        [`zha`](/integrations/zha)。
+        [`zha`](/home-assistant/integrations/zha)。
       type: string
       required: false
     domain:
       description: >
-        将目标限制为某个[域](/docs/configuration/entities_domains/#domains)的实体，例如
-        [`light`](/integrations/light) 或
-        [`binary_sensor`](/integrations/binary_sensor)。可以是包含单个域的字符串，或者是用于限制选择的字符串域列表。
+        将目标限制为某个[域](/home-assistant/docs/configuration/entities_domains/#domains)的实体，例如
+        [`light`](/home-assistant/integrations/light) 或
+        [`binary_sensor`](/home-assistant/integrations/binary_sensor)。可以是包含单个域的字符串，或者是用于限制选择的字符串域列表。
       type: [string, list]
       required: false
     device_class:
       description: >
-        将目标限制为具有某个[设备类](/integrations/homeassistant/#device-class)的实体，例如
+        将目标限制为具有某个[设备类](/home-assistant/integrations/homeassistant/#device-class)的实体，例如
         `motion` 或 `window`。可以是包含单个 device_class 的字符串，或者是用于限制选择的字符串 device_class 列表。
       type: [device_class, list]
       required: false
@@ -1649,7 +1649,7 @@ actions:
 
 ### 目标选择器示例 <!-- omit from toc -->
 
-一个目标选择器示例，它只显示至少提供一个或多个灯的目标，这些灯由 [ZHA](/integrations/zha) 集成提供。
+一个目标选择器示例，它只显示至少提供一个或多个灯的目标，这些灯由 [ZHA](/home-assistant/integrations/zha) 集成提供。
 
 ```yaml
 target:
@@ -1662,7 +1662,7 @@ target:
 
 模板选择器可用于输入 Jinja2 模板。当固定值不够用，而输入需要引用实体状态、响应条件或执行计算时，这会很有用。
 
-![模板选择器截图](/images/blueprints/selector-template.png)
+![模板选择器截图](/home-assistant/images/blueprints/selector-template.png)
 
 此选择器没有其他选项；因此，它只有其键。
 
@@ -1676,7 +1676,7 @@ template:
 
 文本选择器可用于输入文本字符串。如果 `multiple` 设置为 `true`，它也可用于输入文本字符串列表。输入的值将包含所选文本。例如，这可以用于购物清单。
 
-![文本选择器截图](/images/blueprints/selector-text.png)
+![文本选择器截图](/home-assistant/images/blueprints/selector-text.png)
 
 除非 `multiline` 设置为 `true`，否则此选择器的行为与完全没有指定选择器时完全相同，并将在用户界面上显示单行文本输入框。
 
@@ -1728,7 +1728,7 @@ multiple:
 
 主题选择器允许从 Home Assistant 中已安装的可用主题中选择一个主题。
 
-![主题选择器截图](/images/blueprints/selector-theme.png)
+![主题选择器截图](/home-assistant/images/blueprints/selector-theme.png)
 
 ```yaml
 theme:
@@ -1749,7 +1749,7 @@ include_default:
 
 时间选择器显示一个时间输入框，允许您指定一天中的某个时间。
 
-![时间选择器截图](/images/blueprints/selector-time.png)
+![时间选择器截图](/home-assistant/images/blueprints/selector-time.png)
 
 此选择器没有其他选项；因此，它只有其键。
 
@@ -1766,7 +1766,7 @@ time:
 在用户界面上，会显示自动化编辑器的触发器部分。
 输入的值包含一个触发器列表。
 
-![触发器选择器截图](/images/blueprints/selector-trigger.png)
+![触发器选择器截图](/home-assistant/images/blueprints/selector-trigger.png)
 
 此选择器没有其他选项；因此，它只有其键。
 
@@ -1820,7 +1820,7 @@ unit_of_measurement:
 {% configuration unit_of_measurement %}
 device_classes:
   description: >
-    将可选单位限制为所提供的[传感器设备类别](/integrations/sensor/#device-class)支持的单位。
+    将可选单位限制为所提供的[传感器设备类别](/home-assistant/integrations/sensor/#device-class)支持的单位。
     不使用单位的设备类别（例如 `date` 或 `enum`）只允许不选择任何单位。
     未配置时，或者当设备类别不限制其单位时（例如 `monetary`），任何单位均可选择。
   type: [string, list]

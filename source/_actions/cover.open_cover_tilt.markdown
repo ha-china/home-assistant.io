@@ -50,7 +50,7 @@ action: |
 ## 了解更多
 
 - 此动作仅适用于支持倾斜功能的卷帘实体（entity）。
-- 叶片会移动到打开的位置。在某些卷帘上，该位置位于中间，例如 50 而不是 100。详情请参阅[倾斜位置](/integrations/cover/#tilt-positions)。
+- 叶片会移动到打开的位置。在某些卷帘上，该位置位于中间，例如 50 而不是 100。详情请参阅[倾斜位置](/home-assistant/integrations/cover/#tilt-positions)。
 
 {% include actions/try_it.md %}
 

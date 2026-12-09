@@ -63,16 +63,16 @@ variables:
       description: "变量的值。任何 YAML 都是有效的。也可以使用模板为变量传递值。"
       type: any
 trigger_variables:
-  description: "可在所有触发器（trigger）的模板中使用的变量，例如在[模板触发器](/triggers/template/)中、在触发器的 `enabled` 选项中、在事件触发器的 `event_type` 中、在 webhook 触发器的 `webhook_id` 中，或在 MQTT 触发器的 `topic` 中。Home Assistant 在设置触发器时会设置这些变量，例如在加载自动化时或开启自动化时。"
+  description: "可在所有触发器（trigger）的模板中使用的变量，例如在[模板触发器](/home-assistant/triggers/template/)中、在触发器的 `enabled` 选项中、在事件触发器的 `event_type` 中、在 webhook 触发器的 `webhook_id` 中，或在 MQTT 触发器的 `topic` 中。Home Assistant 在设置触发器时会设置这些变量，例如在加载自动化时或开启自动化时。"
   required: false
   default: {}
   type: map
   keys:
     PARAMETER_NAME:
-      description: "变量的值。任何 YAML 都是有效的。只能使用[受限模板](/docs/templating/limited-templates/)。"
+      description: "变量的值。任何 YAML 都是有效的。只能使用[受限模板](/home-assistant/docs/templating/limited-templates/)。"
       type: any
 mode:
-  description: "控制当自动化仍在由一次或多次先前的调用运行时再次被调用会发生什么。参见[自动化模式](/docs/automation/modes/)。"
+  description: "控制当自动化仍在由一次或多次先前的调用运行时再次被调用会发生什么。参见[自动化模式](/home-assistant/docs/automation/modes/)。"
   required: false
   type: string
   default: single
@@ -82,7 +82,7 @@ max:
   type: integer
   default: 10
 max_exceeded:
-  description: "当超过 `max`（对于 `single` 模式实际上为 1）时，会发出一条日志消息以表明发生了这种情况。此选项控制该日志消息的严重级别。有效选项列表参见[日志级别](/integrations/logger/#log-levels)。也可以指定 `silent` 来抑制该消息的发出。"
+  description: "当超过 `max`（对于 `single` 模式实际上为 1）时，会发出一条日志消息以表明发生了这种情况。此选项控制该日志消息的严重级别。有效选项列表参见[日志级别](/home-assistant/integrations/logger/#log-levels)。也可以指定 `silent` 来抑制该消息的发出。"
   required: false
   type: string
   default: warning
@@ -100,7 +100,7 @@ triggers:
       type: string
       required: false
     enabled:
-      description: "设置为 `false` 可禁用该触发器。你也可以使用[受限模板](/docs/templating/limited-templates/)。详情请参考[禁用触发器](/docs/automation/trigger/#disabling-a-trigger)。"
+      description: "设置为 `false` 可禁用该触发器。你也可以使用[受限模板](/home-assistant/docs/templating/limited-templates/)。详情请参考[禁用触发器](/home-assistant/docs/automation/trigger/#disabling-a-trigger)。"
       type: [boolean, template]
       required: false
       default: true
@@ -114,7 +114,7 @@ triggers:
           description: "变量的值。任何 YAML 都是有效的。也可以使用模板为变量传递值。"
           type: any
 conditions:
-  description: 自动化运行动作前必须为 `true` 的条件（condition）。当触发器启动自动化时，Home Assistant 会检查这些条件。如果不满足，自动化将停止。默认情况下，列出的所有条件都必须为 `true`。要改变这一点，请使用 [And](/conditions/and/)、[Or](/conditions/or/) 和 [Not](/conditions/not/) 条件。
+  description: 自动化运行动作前必须为 `true` 的条件（condition）。当触发器启动自动化时，Home Assistant 会检查这些条件。如果不满足，自动化将停止。默认情况下，列出的所有条件都必须为 `true`。要改变这一点，请使用 [And](/home-assistant/conditions/and/)、[Or](/home-assistant/conditions/or/) 和 [Not](/home-assistant/conditions/not/) 条件。
   required: false
   type: list
 actions:
@@ -280,17 +280,17 @@ automation:
 
 ## 从 YAML 文件中移除自动化
 
-要删除你在用户界面中管理的自动化，请使用自动化编辑器。具体步骤请参考[复制、关闭或删除自动化](/docs/automation/editor/#duplicating-turning-off-or-deleting-an-automation)。
+要删除你在用户界面中管理的自动化，请使用自动化编辑器。具体步骤请参考[复制、关闭或删除自动化](/home-assistant/docs/automation/editor/#duplicating-turning-off-or-deleting-an-automation)。
 
 在移除自动化之前，请检查是否有其他自动化、脚本或仪表盘在使用它。
 
 要移除你用 {% term YAML %} 编写的自动化：
 
-1. 打开包含该自动化的 YAML 文件，例如 `configuration.yaml`。关于如何设置文件访问权限和编辑器，请参考[编辑 `configuration.yaml`](/docs/configuration/#editing-configurationyaml)。
+1. 打开包含该自动化的 YAML 文件，例如 `configuration.yaml`。关于如何设置文件访问权限和编辑器，请参考[编辑 `configuration.yaml`](/home-assistant/docs/configuration/#editing-configurationyaml)。
    - 如果该自动化位于 `automations.yaml` 中并且有 `id`，请改为在自动化编辑器中删除它。
 2. 删除整个自动化。它以一行以 `-` 开头的内容开始，例如 `- id:`、`- alias:` 或 `- triggers:`。它在下一个以相同缩进的 `-` 开头的行之前结束。
-   - 如果你使用 [`!include_dir_list`](/docs/configuration/splitting_configuration/#example-include_dir_list) 将自动化拆分为每个自动化一个文件，则该文件只包含此自动化，且开头没有 `-`。此时应删除整个文件。
-3. [检查配置](/docs/configuration/#validating-the-configuration)，然后[重新加载你的自动化](#reloading-automations)。
+   - 如果你使用 [`!include_dir_list`](/home-assistant/docs/configuration/splitting_configuration/#example-include_dir_list) 将自动化拆分为每个自动化一个文件，则该文件只包含此自动化，且开头没有 `-`。此时应删除整个文件。
+3. [检查配置](/home-assistant/docs/configuration/#validating-the-configuration)，然后[重新加载你的自动化](#reloading-automations)。
    - 结果：该自动化被移除。如果它有 `id`，其实体将保留，直到你删除它。
 4. 如果该自动化有 `id`，请删除其实体：
    1. 前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}。
@@ -304,9 +304,9 @@ automation:
 - 如果其中某个自动化正在运行，该运行将停止。
 - 如果其中某个自动化的 **For at least**（至少持续）时长正在进行中，该时长将丢失。
 
-详情请参考[当运行在完成前停止时](/docs/automation/modes/#when-a-run-stops-before-it-finishes)。
+详情请参考[当运行在完成前停止时](/home-assistant/docs/automation/modes/#when-a-run-stops-before-it-finishes)。
 
 1. 前往 {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %}。
 2. 在 **YAML configuration reloading**（YAML 配置重新加载）下，选择 **Automations**（自动化）。
 
-要从自动化或脚本中重新加载自动化，请使用[重新加载自动化](/actions/automation.reload/)动作。
+要从自动化或脚本中重新加载自动化，请使用[重新加载自动化](/home-assistant/actions/automation.reload/)动作。

@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2019-10-0.101/components.png
 ---
-<a href='/integrations/#version/0.101'><img src='/images/blog/2019-10-0.101/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.101'><img src='/home-assistant/images/blog/2019-10-0.101/components.png' style='border: 0;box-shadow: none;'></a>
 
 ## Hacktoberfest
 
@@ -40,7 +40,7 @@ home-assistant-polymer 上的 30 位作者
 你可以使用长期访问令牌，它可以在前端个人资料页面中创建。这些令牌不会过期，可以添加到请求的头部。更多信息请参阅开发者文档。
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.101/long-lived-access-tokens.png' alt='Screenshot of the Long-Lived Access Tokens interface in the profile page.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.101/long-lived-access-tokens.png' alt='Screenshot of the Long-Lived Access Tokens interface in the profile page.'></a>
 个人资料页面中长期访问令牌界面的截图。
 </p>
 
@@ -63,7 +63,7 @@ Hassbian 是一个为 Home Assistant 优化的 Raspbian 超集。由于开发者
 0.100 版本中添加了"for"选项，允许你为设备在某个状态下持续一段时间的情况指定触发器，本次发布我们在自动化编辑器中添加了对它的支持。
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.101/device_automation_duration.png' alt='Screenshot of a device trigger with duration.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.101/device_automation_duration.png' alt='Screenshot of a device trigger with duration.'></a>
 带持续时间的设备触发器截图。
 </p>
 
@@ -77,28 +77,28 @@ Hassbian 是一个为 Home Assistant 优化的 Raspbian 超集。由于开发者
 感谢 [@timmo001](https://github.com/timmo001)，我们现在有了自己的确认对话框！再也不用难看的浏览器弹窗了。
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.101/confirm_dialog.png' alt='Screenshot of a confirm dialog when restarting Home Assistant.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.101/confirm_dialog.png' alt='Screenshot of a confirm dialog when restarting Home Assistant.'></a>
 重启 Home Assistant 时确认对话框的截图。
 </p>
 
 在上一个版本中，我们将所有 JSON 输入改为了 YAML 输入；本次发布我们为所有 YAML 和 Jinja2 输入添加了代码编辑器。这使得阅读和编写 YAML 变得容易得多。
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.101/yaml_editor.png' alt='Screenshot of the service dev tools with YAML editor.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.101/yaml_editor.png' alt='Screenshot of the service dev tools with YAML editor.'></a>
 带 YAML 编辑器的服务开发工具截图。
 </p>
 
 实体注册表现在也迁移到了数据表格，你可以轻松搜索和排序实体，更容易找到你要找的那个。
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.101/entity_registry_data_table.png' alt='Screenshot of the entity registry data table.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.101/entity_registry_data_table.png' alt='Screenshot of the entity registry data table.'></a>
 实体注册表数据表格的截图。
 </p>
 
 我们改进了自动化中的设备选择器，现在你可以搜索设备并查看设备所在的区域。
 
 <p class='img'>
-<img src='/images/blog/2019-10-0.101/device_automation_device_picker.png' alt='Screenshot of the device picker.'></a>
+<img src='/home-assistant/images/blog/2019-10-0.101/device_automation_device_picker.png' alt='Screenshot of the device picker.'></a>
 设备选择器的截图。
 </p>
 

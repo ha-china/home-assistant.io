@@ -15,7 +15,7 @@ related_building_blocks:
 1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并选择一个自动化。要编辑脚本，请前往 **脚本** 标签页并选择该脚本。
 2. 在自动化的 **然后执行** 部分，或脚本的 **序列** 部分，选择 **添加动作**。
 3. 选择 **模块**，然后选择 **停止**。
-4. 可选：在 **停止原因** 中，输入运行停止的原因。该原因会显示在日志和[追踪](/docs/automation/testing/#traces)中。
+4. 可选：在 **停止原因** 中，输入运行停止的原因。该原因会显示在日志和[追踪](/home-assistant/docs/automation/testing/#traces)中。
 5. 可选：要从脚本返回响应，在 **用作响应的变量名称** 中，输入保存响应的变量名称。
 6. 可选：要将运行标记为失败，请开启 **因意外错误而停止**。
 7. 选择 **保存**。
@@ -81,7 +81,7 @@ error:
 ## 了解更多
 
 - **停止** 会结束整个运行，而不仅仅是当前的构建模块。在 **并行运行** 中，已经启动的其他动作仍会完成。
-- 如果只想在某个条件不成立时停止当前序列中的后续步骤，请改用[**条件**](/building-blocks/condition/)构建模块。
+- 如果只想在某个条件不成立时停止当前序列中的后续步骤，请改用[**条件**](/home-assistant/building-blocks/condition/)构建模块。
 - 如果 **用作响应的变量名称** 中的变量不存在，运行将因错误而停止。
 
 ## 示例
@@ -90,7 +90,7 @@ error:
 
 脚本 `get_outdoor_temperature` 将室外温度放入一个变量中，并通过 **停止** 返回它。自动化每天早上调用该脚本，在自己的变量中接收响应，并通过通知发送出去。
 
-要接收响应，自动化必须直接调用脚本，即 `script.get_outdoor_temperature`。`script.turn_on` 动作不会等待脚本完成，也不会返回响应。详情请参阅[等待脚本完成](/docs/script/#waiting-for-a-script-to-complete)。
+要接收响应，自动化必须直接调用脚本，即 `script.get_outdoor_temperature`。`script.turn_on` 动作不会等待脚本完成，也不会返回响应。详情请参阅[等待脚本完成](/home-assistant/docs/script/#waiting-for-a-script-to-complete)。
 
 - **脚本**：获取室外温度
   - **动作**：定义变量

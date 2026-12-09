@@ -56,7 +56,7 @@ behavior:
   default: any
 for:
   description: >
-    警报在条件通过之前必须处于已触发状态的时长。接受类似 `00:05:00`（五分钟）的时长字符串。有关所有接受的格式列表，请参阅[自动化与脚本中的时长](/docs/automation/durations/)。
+    警报在条件通过之前必须处于已触发状态的时长。接受类似 `00:05:00`（五分钟）的时长字符串。有关所有接受的格式列表，请参阅[自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,8 +69,8 @@ for:
 ## 须知
 
 {% include conditions/unavailable_targets.md entities="alarm panels" %}
-- 要检查警报是否布防，请使用[警报已布防](/conditions/alarm_control_panel.is_armed/)。
-- 要检查相反的状态，请使用[警报已撤防](/conditions/alarm_control_panel.is_disarmed/)。
+- 要检查警报是否布防，请使用[警报已布防](/home-assistant/conditions/alarm_control_panel.is_armed/)。
+- 要检查相反的状态，请使用[警报已撤防](/home-assistant/conditions/alarm_control_panel.is_disarmed/)。
 
 {% include conditions/try_it.md %}
 

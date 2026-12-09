@@ -53,7 +53,7 @@ scene:
 
 <a name='sabnzbd'></a>
 __SABnzbd__
-<img src='/images/supported_brands/sabnzbd.png' style='border:none; box-shadow: none; float: right;' height='50' /> James Cole 贡献了对集成 SABnzbd 的支持。这将允许你在 Home Assistant 中监控下载，并基于这些信息设置自动化。
+<img src='/home-assistant/images/supported_brands/sabnzbd.png' style='border:none; box-shadow: none; float: right;' height='50' /> James Cole 贡献了对集成 SABnzbd 的支持。这将允许你在 Home Assistant 中监控下载，并基于这些信息设置自动化。
 
 ```yaml
 # Example configuration.yaml entry
@@ -74,7 +74,7 @@ sensor:
 
 <a name='pushover'></a>
 __PushOver__
-<img src='/images/supported_brands/pushover.png' style='border:none; box-shadow: none; float: right;' height='50' /> James Cole 还贡献了对 <a href='https://pushover.net/'>PushOver 服务</a> 的支持，作为通知组件的平台。这允许组件使用 PushOver 向用户发送消息。
+<img src='/home-assistant/images/supported_brands/pushover.png' style='border:none; box-shadow: none; float: right;' height='50' /> James Cole 还贡献了对 <a href='https://pushover.net/'>PushOver 服务</a> 的支持，作为通知组件的平台。这允许组件使用 PushOver 向用户发送消息。
 
 ```yaml
 # Example configuration.yaml entry

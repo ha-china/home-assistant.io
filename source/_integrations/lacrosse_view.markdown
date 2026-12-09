@@ -9,7 +9,7 @@ ha_domain: lacrosse_view
 在欧洲，它也以 [**TFA View**](https://www.tfa-dostmann.de/en/produkte/weather-stations/wifi-weather-stations/) 的形式提供。
 
 {% tip %}
-如果您在寻找 [**Jeelink LaCrosse 传感器**](/integrations/lacrosse) 的集成，可以在[**这里**](/integrations/lacrosse)找到该集成。
+如果您在寻找 [**Jeelink LaCrosse 传感器**](/home-assistant/integrations/lacrosse) 的集成，可以在[**这里**](/home-assistant/integrations/lacrosse)找到该集成。
 {% endtip %}
 
 {% include integrations/config_flow.md %}

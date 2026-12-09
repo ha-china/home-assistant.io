@@ -35,7 +35,7 @@ condition: |
 ## 须知
 
 - 在 Home Assistant 重启之前，重启将保持待处理状态。没有其他方式可清除此状态。
-- 若要在重启变为待处理时立即执行操作，请使用[需要重启](/triggers/homeassistant.restart_required/)触发器。
+- 若要在重启变为待处理时立即执行操作，请使用[需要重启](/home-assistant/triggers/homeassistant.restart_required/)触发器。
 
 {% include conditions/try_it.md %}
 

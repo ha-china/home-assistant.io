@@ -31,14 +31,14 @@ og_image: /images/blog/2021-06-04-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/dangreco/threedy" target="_blank">
         <img
-            src='/images/blog/2021-06-04-community-highlights/threedy.png'
+            src='/home-assistant/images/blog/2021-06-04-community-highlights/threedy.png'
             alt="Preview of the threedy card"
             style='border: 0;box-shadow: none;width:70%;margin-bottom:15px;'
         />
     </a>
 </div>
 
-你有一台 3D 打印机，但不太清楚如何在 Lovelace 仪表盘中以美观的方式展示它吗？那就试试 [dangreco](https://github.com/dangreco) 的这张卡片吧，它与 [octoprint](/integrations/octoprint) 配合使用效果很好。
+你有一台 3D 打印机，但不太清楚如何在 Lovelace 仪表盘中以美观的方式展示它吗？那就试试 [dangreco](https://github.com/dangreco) 的这张卡片吧，它与 [octoprint](/home-assistant/integrations/octoprint) 配合使用效果很好。
 
 <a href="https://github.com/dangreco/threedy"><img style="border: 0;" src="https://gh-card.dev/repos/dangreco/threedy.svg"></a>
 
@@ -48,7 +48,7 @@ og_image: /images/blog/2021-06-04-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/hugokernel/esphome-weather-station" target="_blank">
         <img
-            src='/images/blog/2021-06-04-community-highlights/weather.jpg'
+            src='/home-assistant/images/blog/2021-06-04-community-highlights/weather.jpg'
             alt="Preview of the ESPHome weather station"
             style='border: 0;box-shadow: none;width:90%;margin-bottom:15px;'
         />
@@ -73,7 +73,7 @@ og_image: /images/blog/2021-06-04-community-highlights/social.png
 
 你是否见过（或制作过）使用 Home Assistant 实现的令人惊叹、有趣、独特、精彩、鼓舞人心、不寻常或有趣的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

@@ -8,7 +8,7 @@ related:
     title: 恢复备份
 ---
 
-Home Assistant 默认会对您的[备份](/common-tasks/general/backups/)进行加密。存储在 Home Assistant Link 上的备份始终是加密的。对于存储在[其他备份位置](/common-tasks/general/backups/#defining-backup-locations)的备份，您可以选择是否加密。要[恢复加密的备份](/common-tasks/general/backups/#restoring-a-backup)，您需要其加密密钥。备份应急工具包是一个包含此密钥的文本文件。它还包含您的 Home Assistant 的名称和地址，以及您下载该工具包的日期。
+Home Assistant 默认会对您的[备份](/home-assistant/common-tasks/general/backups/)进行加密。存储在 Home Assistant Link 上的备份始终是加密的。对于存储在[其他备份位置](/home-assistant/common-tasks/general/backups/#defining-backup-locations)的备份，您可以选择是否加密。要[恢复加密的备份](/home-assistant/common-tasks/general/backups/#restoring-a-backup)，您需要其加密密钥。备份应急工具包是一个包含此密钥的文本文件。它还包含您的 Home Assistant 的名称和地址，以及您下载该工具包的日期。
 
 ## 什么是加密，为什么备份要加密？
 
@@ -18,17 +18,17 @@ Home Assistant 默认会对您的[备份](/common-tasks/general/backups/)进行�
 
 1. 前往 {% my backup title="**Settings** > **System** > **Backups**" %}。
 2. 下载应急工具包：
-   - 如果您尚未设置备份，请选择 **Set up backups**。设置的第一步是 **Encryption key**，您可以在此下载应急工具包。完整步骤请参考[设置自动备份流程](/common-tasks/general/backups/#setting-up-an-automatic-backup-process)。
+   - 如果您尚未设置备份，请选择 **Set up backups**。设置的第一步是 **Encryption key**，您可以在此下载应急工具包。完整步骤请参考[设置自动备份流程](/home-assistant/common-tasks/general/backups/#setting-up-an-automatic-backup-process)。
    - 如果您已经设置了备份，请在 **Encryption key** 卡片上，**Download emergency kit** 旁边选择 **Download**。
    - 如果卡片显示的是 **Set encryption key**，说明您还没有加密密钥。选择 **Set** 创建一个。下载应急工具包，然后选择 **Set encryption key** 保存密钥。
    - 要在不下载的情况下查看加密密钥，请在 **Show my encryption key** 旁边选择 **Show**。
 3. 将工具包存储在 Home Assistant 之外的安全地方。
-   - 没有加密密钥，就无法[恢复加密的备份](/common-tasks/general/backups/#restoring-a-backup)。
+   - 没有加密密钥，就无法[恢复加密的备份](/home-assistant/common-tasks/general/backups/#restoring-a-backup)。
    - 如果您以后更改了加密密钥，请同时保留旧的工具包。您需要它来恢复更改之前创建的备份。
 
 ## 更改您的加密密钥
 
-当您设置[备份](/common-tasks/general/backups/)时，Home Assistant 会自动创建一个加密密钥。它将此密钥用于您的所有备份。您可以将其替换为新密钥，之后 Home Assistant 会将新密钥用于所有未来的备份。要恢复更改之前创建的备份，您仍然需要之前的加密密钥。
+当您设置[备份](/home-assistant/common-tasks/general/backups/)时，Home Assistant 会自动创建一个加密密钥。它将此密钥用于您的所有备份。您可以将其替换为新密钥，之后 Home Assistant 会将新密钥用于所有未来的备份。要恢复更改之前创建的备份，您仍然需要之前的加密密钥。
 
 1. 前往 {% my backup title="**Settings** > **System** > **Backups**" %}。
 2. 在 **Encryption key** 卡片上，**Change encryption key** 旁边选择 **Change**。

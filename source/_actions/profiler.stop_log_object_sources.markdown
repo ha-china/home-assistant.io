@@ -9,7 +9,7 @@ related_actions:
   - profiler.dump_log_objects
 ---
 
-使用此动作可以停止记录内存中带有来源的对象的增长，该记录是通过[开始记录对象来源](/actions/profiler.start_log_object_sources/)启动的。
+使用此动作可以停止记录内存中带有来源的对象的增长，该记录是通过[开始记录对象来源](/home-assistant/actions/profiler.start_log_object_sources/)启动的。
 
 此动作需要管理员账户。
 

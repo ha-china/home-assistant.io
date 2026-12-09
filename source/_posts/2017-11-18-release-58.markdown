@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-11-0.58/components.png
 ---
 
-<a href='/integrations/#version/0.58'><img src='/images/blog/2017-11-0.58/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.58'><img src='/home-assistant/images/blog/2017-11-0.58/components.png' style='border: 0;box-shadow: none;'></a>
 
 {% note %}
 0.58 的 Hass.io 版本将推迟几天发布，因为 Pascal 这个周末要搬家。
@@ -25,7 +25,7 @@ og_image: /images/blog/2017-11-0.58/components.png
 
 而且因为翻译越多越好，[@robbiet480] 已将 iOS 应用添加到我们的翻译管理平台 Lokalise。iOS 应用目前支持 7 种不同的语言。
 
-[了解如何帮助翻译](/blog/2017/11/06/frontend-translations/)
+[了解如何帮助翻译](/home-assistant/blog/2017/11/06/frontend-translations/)
 
 ## 前端改进继续
 
@@ -47,7 +47,7 @@ frontend:
 我们显示错误日志的"关于"屏幕由 [@postlund] 进行了一次漂亮的升级。现在会显示最近的 50 条异常，并可选择获取更多信息。
 
 <p class='img'>
-    <img src='/images/blog/2017-11-0.58/system_log.png' alt='Screenshot of the about screen showing the system log.'>
+    <img src='/home-assistant/images/blog/2017-11-0.58/system_log.png' alt='Screenshot of the about screen showing the system log.'>
     显示系统日志的"关于"屏幕截图。
 </p>
 

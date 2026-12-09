@@ -24,8 +24,8 @@ Home Assistant 运行在您自己的硬件上，不依赖任何云服务即可�
 
 保障 Home Assistant 安全最重要的事项：
 
-- 为每个账户使用强而唯一的密码，并启用[多重身份验证](/docs/authentication/multi-factor-auth/)。
-- 将敏感数据集中存放在[密钥（secrets）](/docs/configuration/secrets/)中（并记得备份）。
+- 为每个账户使用强而唯一的密码，并启用[多重身份验证](/home-assistant/docs/authentication/multi-factor-auth/)。
+- 将敏感数据集中存放在[密钥（secrets）](/home-assistant/docs/configuration/secrets/)中（并记得备份）。
   - **注意**：将密钥存储在 `secrets.yaml` 中并不会对其进行加密。
 - 随每次月度发布保持系统更新。
 
@@ -34,22 +34,22 @@ Home Assistant 运行在您自己的硬件上，不依赖任何云服务即可�
 您的账户是第一道防线，尤其是当您从家庭网络之外访问 Home Assistant 时。
 
 - 为每个账户选择强而唯一的密码。密码管理器可以让这变得更容易。
-- 启用[多重身份验证](/docs/authentication/multi-factor-auth/)以获得额外的保护层。
+- 启用[多重身份验证](/home-assistant/docs/authentication/multi-factor-auth/)以获得额外的保护层。
 - 仅向需要管理员权限的账户授予管理员访问权限。
 
-更多信息，请参阅[身份验证](/docs/authentication/)。
+更多信息，请参阅[身份验证](/home-assistant/docs/authentication/)。
 
 ## 启用 Home Assistant 远程访问的方法
 
-如果您想从家庭网络之外访问 Home Assistant，请设置一种安全的[远程访问](/docs/configuration/remote/)方式，而不是将其直接暴露在互联网上。
+如果您想从家庭网络之外访问 Home Assistant，请设置一种安全的[远程访问](/home-assistant/docs/configuration/remote/)方式，而不是将其直接暴露在互联网上。
 
-- 最简单、最安全的选择是 [Home Assistant Link](/link/)。它无需端口转发或证书设置，而且您的订阅将支持 [Open Home Foundation](https://www.openhomefoundation.org)——Home Assistant、ESPHome 以及更多开源项目背后的非营利组织。
+- 最简单、最安全的选择是 [Home Assistant Link](/home-assistant/link/)。它无需端口转发或证书设置，而且您的订阅将支持 [Open Home Foundation](https://www.openhomefoundation.org)——Home Assistant、ESPHome 以及更多开源项目背后的非营利组织。
 
-- 另一种选择是通过 [Duck DNS](/integrations/duckdns/) 应用集成 Let's Encrypt 来使用 TLS/SSL。
+- 另一种选择是通过 [Duck DNS](/home-assistant/integrations/duckdns/) 应用集成 Let's Encrypt 来使用 TLS/SSL。
 
-- 要远程访问您的实例，请使用 [VPN](https://pivpn.io) 或 [SSH 隧道](/blog/2017/11/02/secure-shell-tunnel/)。请确保在路由器上转发所需的端口。
+- 要远程访问您的实例，请使用 [VPN](https://pivpn.io) 或 [SSH 隧道](/home-assistant/blog/2017/11/02/secure-shell-tunnel/)。请确保在路由器上转发所需的端口。
 
-有关每种选项的更多说明，请参阅[远程访问](/docs/configuration/remote/)。
+有关每种选项的更多说明，请参阅[远程访问](/home-assistant/docs/configuration/remote/)。
 
 ### 手动安装的额外建议
 

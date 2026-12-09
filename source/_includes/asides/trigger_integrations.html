@@ -4,7 +4,7 @@
     <ul class='divided'>
       {%- for entry in site.data.trigger_domain_index -%}
         <li{% if entry.key == page.domain %} class="active"{% endif %}>
-          <a href='/triggers/#{{ entry.key }}'><iconify-icon inline icon='{{ entry.icon }}'></iconify-icon> {{ entry.label }}</a>
+          <a href='/home-assistant/triggers/#{{ entry.key }}'><iconify-icon inline icon='{{ entry.icon }}'></iconify-icon> {{ entry.label }}</a>
         </li>
       {%- endfor -%}
     </ul>

@@ -14,7 +14,7 @@ Home Assistant 内置了媒体浏览器（位于侧边栏的 {% my media_browser
 
 在 {% term "Home Assistant Operating System" %} 上，`/media` 文件夹会自动创建，无需任何配置。在 {% term "Home Assistant Container" %} 上，您需要在启动容器时将一个卷挂载到 `/media`。
 
-存储在媒体目录中的文件仅对已登录 Home Assistant 的用户可访问。这与 [`www` 文件夹](/integrations/http/#hosting-files)不同，后者中的文件无需登录即可公开访问，这适用于通知中的图片等场景，但对于您的个人媒体库来说通常不是您想要的。
+存储在媒体目录中的文件仅对已登录 Home Assistant 的用户可访问。这与 [`www` 文件夹](/home-assistant/integrations/http/#hosting-files)不同，后者中的文件无需登录即可公开访问，这适用于通知中的图片等场景，但对于您的个人媒体库来说通常不是您想要的。
 
 ## 在 Home Assistant Operating System 上设置媒体文件夹
 
@@ -77,7 +77,7 @@ services:
 ### 前提条件
 
 - 如果您想使用网络存储中的媒体，请先连接网络存储。
-  - 请参阅[连接网络存储的说明](/common-tasks/os/#network-storage)。
+  - 请参阅[连接网络存储的说明](/home-assistant/common-tasks/os/#network-storage)。
   - 连接后，网络存储中的媒体会自动添加到本地媒体浏览器。
 
 ### 添加其他媒体目录
@@ -97,7 +97,7 @@ services:
 
     `media_dirs` 下的文件夹会替换默认的媒体文件夹。要在媒体浏览器中保留您的 `/media` 文件夹，也需要将其添加进去，如上例中的 `media: /media`。
 
-3. 保存文件，并[重启 Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant) 以应用更改。
+3. 保存文件，并[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant) 以应用更改。
    - 快速重载不会应用对 `media_dirs` 的更改。
 4. 要添加文件，请按照[添加媒体的步骤][add-media]操作。
 

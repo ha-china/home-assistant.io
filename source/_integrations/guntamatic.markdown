@@ -117,7 +117,7 @@ Host:
 
 ### 额外传感器
 
-额外传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以在实体设置中启用。这些包括缓冲罐分级温度（顶部/底部 0–2）、辅助和额外生活热水泵、额外生活热水温度、锅炉分流泵、吸气风机、一次风和二次风、CO₂ 含量、中断、运行时间（小时）和保养日期（下一次保养，ISO 日期格式）。
+额外传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以在实体设置中启用。这些包括缓冲罐分级温度（顶部/底部 0–2）、辅助和额外生活热水泵、额外生活热水温度、锅炉分流泵、吸气风机、一次风和二次风、CO₂ 含量、中断、运行时间（小时）和保养日期（下一次保养，ISO 日期格式）。
 
 ## 示例
 

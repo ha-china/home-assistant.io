@@ -8,14 +8,14 @@ related:
 
 go2rtc 是一个开源项目，提供支持 RTSP、WebRTC、HomeKit、FFmpeg、RTMP 等格式的摄像头流媒体应用。**go2rtc** {% term integration %} 集成会连接到一个 go2rtc 实例，并为您的所有摄像头提供 WebRTC 代理。要了解更多关于 go2rtc 的信息，请参阅[该项目的 GitHub 页面](https://github.com/AlexxIT/go2rtc/)。
 
-如果您使用的是 [`default_config`](/integrations/default_config/)，并且通过以下安装类型之一运行 Home Assistant，则 go2rtc 集成将自动完成设置，您无需进行任何操作：
+如果您使用的是 [`default_config`](/home-assistant/integrations/default_config/)，并且通过以下安装类型之一运行 Home Assistant，则 go2rtc 集成将自动完成设置，您无需进行任何操作：
 
 - {% term "Home Assistant Operating System" %}
 - {% term "Home Assistant Container" %}
 
 ## 配置
 
-该集成是 [`default_config`](/integrations/default_config/) 的一部分。
+该集成是 [`default_config`](/home-assistant/integrations/default_config/) 的一部分。
 
 可以使用以下 YAML 选项：
 

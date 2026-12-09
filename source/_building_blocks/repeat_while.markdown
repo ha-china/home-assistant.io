@@ -24,7 +24,7 @@ related_building_blocks:
 
 {% options_ui %}
 While conditions:
-  description: 在每一轮开始前检查的[条件](/conditions/)。只要所有条件都满足，动作就会一直运行。
+  description: 在每一轮开始前检查的[条件](/home-assistant/conditions/)。只要所有条件都满足，动作就会一直运行。
   required: true
 Actions:
   description: 要重复的动作。
@@ -53,7 +53,7 @@ script: |
             - action: script.something
 {% endexample %}
 
-`while` 也接受[模板条件的简写形式](/conditions/template/#shorthand-notation)：
+`while` 也接受[模板条件的简写形式](/home-assistant/conditions/template/#shorthand-notation)：
 
 {% example %}
 action: |

@@ -37,7 +37,7 @@ Payload:
   description: 要发送到总线的负载。未设置值类型时，负载将作为原始字节发送。此时整数会被视为 DPT 1、2 或 3 的负载。对于大于 6 位的 DPT，请发送一个列表，其中每个值代表一个字节（0-255），并用 `0` 填充列表以匹配 DPT 的字节长度。
   required: true
 Value type:
-  description: 如果设置，负载将编码为给定的 DPT，而不是作为原始字节发送。KNX 传感器类型是有效值。请参阅 [KNX 传感器](/integrations/knx/#sensor)部分中的类型列表。
+  description: 如果设置，负载将编码为给定的 DPT，而不是作为原始字节发送。KNX 传感器类型是有效值。请参阅 [KNX 传感器](/home-assistant/integrations/knx/#sensor)部分中的类型列表。
   required: false
 Send as response:
   description: 如果开启，报文将作为 `GroupValueResponse` 而不是 `GroupValueWrite` 发送。
@@ -78,7 +78,7 @@ payload:
 type:
   description: >
     如果设置，负载将编码为给定的 DPT，而不是作为原始字节发送。
-    KNX 传感器类型是有效值。请参阅 [KNX 传感器](/integrations/knx/#sensor)
+    KNX 传感器类型是有效值。请参阅 [KNX 传感器](/home-assistant/integrations/knx/#sensor)
     部分中的类型列表。
   required: false
   type: [string, integer, float]

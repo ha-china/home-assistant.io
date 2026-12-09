@@ -4,7 +4,7 @@ ha_release: 2022.3
 ha_domain: dlna_dms
 ---
 
-**DLNA 数字媒体服务器** {% term integration %} 允许您浏览并播放来自 [DLNA 数字媒体服务器](https://www.dlna.org/) 的媒体。已配置的 DMS 设备可作为 [媒体源](/integrations/media_source/) 使用，并可在媒体面板中浏览。
+**DLNA 数字媒体服务器** {% term integration %} 允许您浏览并播放来自 [DLNA 数字媒体服务器](https://www.dlna.org/) 的媒体。已配置的 DMS 设备可作为 [媒体源](/home-assistant/integrations/media_source/) 使用，并可在媒体面板中浏览。
 
 {% include integrations/config_flow.md %}
 
@@ -24,7 +24,7 @@ DLNA DMS 的媒体源 URI 形如 `media-source://dlna_dms/<source_id>/<media_ide
 - `:ObjectID`：冒号后跟服务器为对象分配的 ID。
 - `?query`：问号后跟要搜索的查询字符串，语法请参见 [DLNA ContentDirectory SearchCriteria](https://openconnectivity.org/wp-content/uploads/2015/11/UPnP-av-ContentDirectory-v4-Service.pdf)（第 65 页的第 5.3.16 节 “A_ARG_TYPE_SearchCriteria” 以及第 269 页的第 D.5 节 “Searching”）。将使用找到的第一个结果。
 
-浏览时生成的 URI 将采用上述 Object ID 形式。不过，这三种形式都可用于 [media_player.play_media](/integrations/media_player/#action-media_playerplay_media) 动作。
+浏览时生成的 URI 将采用上述 Object ID 形式。不过，这三种形式都可用于 [media_player.play_media](/home-assistant/integrations/media_player/#action-media_playerplay_media) 动作。
 
 ### 示例
 

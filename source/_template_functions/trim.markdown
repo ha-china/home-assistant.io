@@ -63,7 +63,7 @@ output: hello
 
 ## 需要了解的内容
 
-- 只影响字符串的开头和结尾。单词之间的空白字符保持不变。如需清理内部内容，请使用 [`replace`](/template-functions/replace/)。
+- 只影响字符串的开头和结尾。单词之间的空白字符保持不变。如需清理内部内容，请使用 [`replace`](/home-assistant/template-functions/replace/)。
 - 当你传入 `chars` 参数时，该字符串中的每个字符都会被视为待去除的候选字符。`trim("-_")` 会从两端同时移除短横线和下划线。
 
 {% include template_functions/try_it.md %}

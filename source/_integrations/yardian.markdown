@@ -9,13 +9,13 @@ ha_domain: yardian
 目前 Home Assistant 支持以下平台：
 
 - 开关（Switch）- 允许您查看区域（zone）的状态并进行控制。
-- 二元传感器（Binary sensor）- 显示洒水状态以及待机和防冻诊断信息。提供按区域启用的诊断信息，但[默认为禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- 二元传感器（Binary sensor）- 显示洒水状态以及待机和防冻诊断信息。提供按区域启用的诊断信息，但[默认为禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 {% include integrations/config_flow.md %}
 
 在配置过程中，您需要手动设置 **Host** 和 **Access Token**。您可以在 [Yardian App](https://yardian.com/app/) 中找到它们。
 
-![Yardian Host/Token Location](/images/integrations/yardian/yardian_config_flow.jpg)
+![Yardian Host/Token Location](/home-assistant/images/integrations/yardian/yardian_config_flow.jpg)
 
 ## 支持的功能
 

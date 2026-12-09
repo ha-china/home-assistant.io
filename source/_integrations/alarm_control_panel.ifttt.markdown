@@ -10,7 +10,7 @@ related:
 
 **IFTTT** {% term integration %} 允许你集成那些没有开放 API、但可以通过 [IFTTT](https://ifttt.com/explore) 控制的安全系统。
 
-此 {% term integration %} 依赖于 [IFTTT](/integrations/ifttt/) Home Assistant 集成。请参阅该集成文档进行设置。
+此 {% term integration %} 依赖于 [IFTTT](/home-assistant/integrations/ifttt/) Home Assistant 集成。请参阅该集成文档进行设置。
 
 {% note %}
 需要注意的是，此平台完全依赖 IFTTT 来接收安全系统状态变化的更新。因此，此平台显示的是假定状态。
@@ -79,7 +79,7 @@ optimistic:
 
 {% warning %}
 
-强烈不建议在未使用加密的情况下使用此平台；否则，你的 API 密码将通过 IFTTT Webhooks 以未加密的方式发送。建议[使用 Let's Encrypt 设置加密](/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/)。
+强烈不建议在未使用加密的情况下使用此平台；否则，你的 API 密码将通过 IFTTT Webhooks 以未加密的方式发送。建议[使用 Let's Encrypt 设置加密](/home-assistant/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/)。
 
 {% endwarning %}
 

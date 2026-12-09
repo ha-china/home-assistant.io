@@ -67,7 +67,7 @@ event_type:
 - 使用支持你想要选择的事件类型的事件实体。
 - 此触发器仅在实体接收到指定事件类型之一时触发。实体变为 **Unavailable** 或 **Unknown** 不会触发此触发器。
 - 你可以在单个触发器中选择多个事件类型，以便对其中任何一个做出反应。
-- 若要在实体发生任何事件类型时触发，请改用[**状态改变**触发器](/docs/automation/trigger/#state-trigger)。
+- 若要在实体发生任何事件类型时触发，请改用[**状态改变**触发器](/home-assistant/docs/automation/trigger/#state-trigger)。
 
 {% include triggers/try_it.md %}
 

@@ -57,7 +57,7 @@ code_slot:
 
 ## 请注意
 
-- 清除用户码是永久性的。要再次使用该用户码，请使用[设置锁用户码](/actions/zha.set_lock_user_code/)动作重新存储它。若要保留该用户码但将其停用，请改用[禁用锁用户](/actions/zha.disable_lock_user_code/)动作。
+- 清除用户码是永久性的。要再次使用该用户码，请使用[设置锁用户码](/home-assistant/actions/zha.set_lock_user_code/)动作重新存储它。若要保留该用户码但将其停用，请改用[禁用锁用户](/home-assistant/actions/zha.disable_lock_user_code/)动作。
 
 {% include actions/stuck.md %}
 

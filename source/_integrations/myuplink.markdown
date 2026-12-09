@@ -26,7 +26,7 @@ related:
 
 {% details "我已手动禁用 My Home Assistant" %}
 
-如果您的安装中没有 [My Home Assistant](/integrations/my)，
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
 您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 `<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
@@ -37,7 +37,7 @@ related:
 
 {% include integrations/config_flow.md %}
 
-集成配置需要使用上面创建的 **Client ID** 和 **Client Secret**。详情请参阅[应用程序凭据](/integrations/application_credentials)。
+集成配置需要使用上面创建的 **Client ID** 和 **Client Secret**。详情请参阅[应用程序凭据](/home-assistant/integrations/application_credentials)。
 
 ## 支持的热泵系统
 

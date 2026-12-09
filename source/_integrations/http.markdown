@@ -43,7 +43,7 @@ SSL peer certificate path:
   description: 用于签署客户端证书的证书颁发机构文件的绝对路径。如果设置了此项，本地安全连接将需要由其签署的客户端证书。
   required: false
 Require client certificates for remote access:
-  description: 默认情况下，SSL 对等证书仅适用于到 Home Assistant 的本地连接。启用此项后，通过 [Home Assistant Link](/integrations/cloud/) 进行的远程访问也需要客户端证书。需要设置 **SSL peer certificate path**。
+  description: 默认情况下，SSL 对等证书仅适用于到 Home Assistant 的本地连接。启用此项后，通过 [Home Assistant Link](/home-assistant/integrations/cloud/) 进行的远程访问也需要客户端证书。需要设置 **SSL peer certificate path**。
   required: false
 SSL profile:
   description: |
@@ -114,7 +114,7 @@ Send X-Frame-Options:
 
 {% note %}
 
-**Trust X-Forwarded-For** 和 **Trusted proxies** 设置仅在 Home Assistant 位于传统反向代理（如 NGINX、Caddy、Traefik 或 HAProxy）之后时才适用。如果您使用 [Home Assistant Link](/integrations/cloud/) 进行远程访问，请求是通过安全隧道而非反向代理到达的。这些设置对云连接没有影响，您无需为远程访问配置它们。
+**Trust X-Forwarded-For** 和 **Trusted proxies** 设置仅在 Home Assistant 位于传统反向代理（如 NGINX、Caddy、Traefik 或 HAProxy）之后时才适用。如果您使用 [Home Assistant Link](/home-assistant/integrations/cloud/) 进行远程访问，请求是通过安全隧道而非反向代理到达的。这些设置对云连接没有影响，您无需为远程访问配置它们。
 
 {% endnote %}
 
@@ -133,7 +133,7 @@ Send X-Frame-Options:
 
 在 `http` 集成之上，可以使用 [REST API](https://contributors.home-assistant.io/core/internals/rest-api/)、[Python API](https://contributors.home-assistant.io/core/integrations/api-library/) 和 [WebSocket API](https://contributors.home-assistant.io/core/internals/websocket-api/)。
 
-`http` 平台并不是 Home Assistant 相关术语意义上的真正平台。Home Assistant 的 [REST API](/developers/rest_api/) 通过 HTTP 发送和接收消息。
+`http` 平台并不是 Home Assistant 相关术语意义上的真正平台。Home Assistant 的 [REST API](/home-assistant/developers/rest_api/) 通过 HTTP 发送和接收消息。
 
 ## HTTP 传感器
 
@@ -149,7 +149,7 @@ Send X-Frame-Options:
 
 {% note %}
 
-如果您使用 [Home Assistant Link](/integrations/cloud/) 进行远程访问，Home Assistant 看到的是远程客户端的源 IP 地址。封禁仅适用于该 IP 地址，其他云连接不受影响。
+如果您使用 [Home Assistant Link](/home-assistant/integrations/cloud/) 进行远程访问，Home Assistant 看到的是远程客户端的源 IP 地址。封禁仅适用于该 IP 地址，其他云连接不受影响。
 
 {% endnote %}
 
@@ -240,7 +240,7 @@ $ curl -X DELETE -H "Authorization: Bearer LONG_LIVED_ACCESS_TOKEN" \
 
 #### 使用 Python request 模块
 
-正如 [API](/developers/rest_api/) 页面已经展示的，使用 Python 和 [Requests](https://requests.kennethreitz.org/en/latest/) 模块与 Home Assistant 交互非常简单。
+正如 [API](/home-assistant/developers/rest_api/) 页面已经展示的，使用 Python 和 [Requests](https://requests.kennethreitz.org/en/latest/) 模块与 Home Assistant 交互非常简单。
 
 ```python
 response = requests.post(

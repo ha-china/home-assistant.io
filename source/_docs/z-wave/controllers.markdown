@@ -12,7 +12,7 @@ related:
 
 ## 推荐的 Z-Wave 适配器
 
-[Home Assistant Connect ZWA-2](/connect/zwa-2/) 是一款专为 Home Assistant 开发的 800 系列 Z-Wave 适配器。
+[Home Assistant Connect ZWA-2](/home-assistant/connect/zwa-2/) 是一款专为 Home Assistant 开发的 800 系列 Z-Wave 适配器。
 
 ## 其他受支持的 Z-Wave 适配器
 
@@ -45,7 +45,7 @@ related:
 
 以下 800 系列 USB 适配器在使用上述 SDK 和固件版本时，已被报告可与 Home Assistant 配合使用：
 
-- [Home Assistant Connect ZWA-2](/connect/zwa-2/)（官方推荐适配器）
+- [Home Assistant Connect ZWA-2](/home-assistant/connect/zwa-2/)（官方推荐适配器）
 - HomeSeer SmartStick G8
 - Zooz 800 Series Z-Wave Long Range S2 Stick (ZST39 LR)
 

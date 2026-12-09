@@ -8,7 +8,7 @@ ha_domain: time
 
 {% include integrations/building_block_integration.md %}
 
-如果您想创建类似的实体，请查看[日期/时间辅助元素](/integrations/input_datetime)。
+如果您想创建类似的实体，请查看[日期/时间辅助元素](/home-assistant/integrations/input_datetime)。
 
 ## 时间状态
 

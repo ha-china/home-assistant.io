@@ -57,7 +57,7 @@ behavior:
   default: any
 for:
   description: >
-    How long the door must have stayed open before the condition passes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    How long the door must have stayed open before the condition passes. For a list of all accepted formats, refer to [Durations in automations and scripts](/home-assistant/docs/automation/durations/).
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -70,7 +70,7 @@ for:
 ## 须知
 
 - 目标必须是具有门设备类别的接触传感器或遮盖设备。
-- 车库门有各自的条件。要检查车库门是否处于打开状态，请使用 [车库门处于打开状态](/conditions/garage_door.is_open/)。
+- 车库门有各自的条件。要检查车库门是否处于打开状态，请使用 [车库门处于打开状态](/home-assistant/conditions/garage_door.is_open/)。
 {% include conditions/unavailable_targets.md entities="doors" %}
 
 {% include conditions/try_it.md %}

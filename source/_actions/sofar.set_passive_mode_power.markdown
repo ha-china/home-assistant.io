@@ -12,7 +12,7 @@ related_actions:
 
 使用此动作可以直接控制 Sofar 逆变器在被动模式下的电池和电网功率：从电网取用（或向电网馈送）多少功率，以及逆变器为达到该目标可使用的电池功率窗口。这三个值均带符号，并作为一次写入发送到逆变器。仅适用于带电池储能的逆变器。
 
-请同时设置[被动模式超时](/actions/sofar.set_passive_mode_timeout/)，这样如果在时限内没有新的命令下发，逆变器会回退到正常行为。
+请同时设置[被动模式超时](/home-assistant/actions/sofar.set_passive_mode_timeout/)，这样如果在时限内没有新的命令下发，逆变器会回退到正常行为。
 
 只有拥有管理员权限的用户才能运行此动作。
 
@@ -91,7 +91,7 @@ battery_power_max:
 ## 须知
 
 - 此动作仅适用于带电池储能的逆变器。如果您选择的配置条目不支持被动模式寄存器，该动作会报错失败，而不是静默地不做任何事。
-- 请始终将此动作与[设置被动模式超时](/actions/sofar.set_passive_mode_timeout/)配合使用。如果没有设置超时，一个意外停止运行的脚本所下发的命令会一直保持生效。
+- 请始终将此动作与[设置被动模式超时](/home-assistant/actions/sofar.set_passive_mode_timeout/)配合使用。如果没有设置超时，一个意外停止运行的脚本所下发的命令会一直保持生效。
 
 {% include actions/try_it.md %}
 

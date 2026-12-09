@@ -15,9 +15,9 @@ related_functions:
   - map
 ---
 
-`reject` 过滤器与 [`select`](/template-functions/select/) 相反。它遍历列表并移除通过给定测试的条目，只保留未通过的条目。
+`reject` 过滤器与 [`select`](/home-assistant/template-functions/select/) 相反。它遍历列表并移除通过给定测试的条目，只保留未通过的条目。
 
-当描述想要排除的内容比描述想要保留的内容更容易时，这非常有用。例如，您可能想从列表中移除所有零值、排除不可用的状态，或过滤掉空字符串。与其编写带有取反条件的复杂 [`select`](/template-functions/select/)，`reject` 让您能够直接、清晰地表达排除逻辑。
+当描述想要排除的内容比描述想要保留的内容更容易时，这非常有用。例如，您可能想从列表中移除所有零值、排除不可用的状态，或过滤掉空字符串。与其编写带有取反条件的复杂 [`select`](/home-assistant/template-functions/select/)，`reject` 让您能够直接、清晰地表达排除逻辑。
 
 {% include template_functions/usage.md %}
 
@@ -48,7 +48,7 @@ value:
   type: list
 args:
   description: >
-    以字符串形式表示的测试名称，后面可选跟测试的参数。如果未提供测试，则移除为真值（truthy）的条目。常用测试包括 `equalto`、`greaterthan`、`lessthan`、[`string`](/template-functions/string/)、`number`、[`contains`](/template-functions/contains/) 和 [`is_number`](/template-functions/is_number/)。
+    以字符串形式表示的测试名称，后面可选跟测试的参数。如果未提供测试，则移除为真值（truthy）的条目。常用测试包括 `equalto`、`greaterthan`、`lessthan`、[`string`](/home-assistant/template-functions/string/)、`number`、[`contains`](/home-assistant/template-functions/contains/) 和 [`is_number`](/home-assistant/template-functions/is_number/)。
   required: false
   type: string
 {% endfunction_parameters %}
@@ -78,7 +78,7 @@ output: "['on', 'off', 'on', 'unknown']"
 
 ## 需要知道
 
-- 返回的是可迭代对象（iterable），而不是列表。在与 [`length`](/template-functions/length/)、[`first`](/template-functions/first/) 一起使用或循环两次之前，请先添加 [`| list`](/template-functions/list/)。
+- 返回的是可迭代对象（iterable），而不是列表。在与 [`length`](/home-assistant/template-functions/length/)、[`first`](/home-assistant/template-functions/first/) 一起使用或循环两次之前，请先添加 [`| list`](/home-assistant/template-functions/list/)。
 - 不带测试时，真值条目会被移除。零、空字符串和 `None` 会被保留，因为它们是假值。
 
 {% include template_functions/try_it.md %}

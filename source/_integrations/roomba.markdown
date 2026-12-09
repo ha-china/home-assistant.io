@@ -7,7 +7,7 @@ ha_domain: roomba
 **Roomba** {% term integrations %} 集成允许您控制 [iRobot Roomba](https://www.irobot.com/roomba) 扫地机器人或 [iRobot Braava](https://www.irobot.com/braava) m 系列拖地机器人。
 
 <p class='img'>
-<img src='/images/screenshots/more-info-dialog-roomba.png' />
+<img src='/home-assistant/images/screenshots/more-info-dialog-roomba.png' />
 </p>
 
 {% note %}
@@ -37,7 +37,7 @@ Roomba 的 MQTT 服务器只允许单个连接。Home Assistant 会保持该连�
 - **Scrubs（擦洗次数）**：机器人执行“擦洗”的总次数
 - **Total cleaning time（总清洁时间）**：机器人用于清洁的总小时数
 - **Total cleaned area（总清洁面积）**：机器人已清洁的总面积（平方米）
-- **Signal strength（信号强度）**：机器人报告的 Wi-Fi 信号强度，单位为 dBm。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Signal strength（信号强度）**：机器人报告的 Wi-Fi 信号强度，单位为 dBm。[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ### 获取您的凭据
 

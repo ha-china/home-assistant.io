@@ -4,9 +4,9 @@ ha_release: 2026.11
 ha_domain: thethingsnetwork_lorawan
 ---
 
-**The Things Network** {% term integration %} 集成将 [The Things Network](https://www.thethingsnetwork.org/) 或您自己的 The Things Stack 服务器连接到 [LoRaWAN](/integrations/lorawan/)。单独的设备集成会将您的 LoRaWAN 传感器的读数转换为可在仪表盘和自动化中使用的实体（entity）。
+**The Things Network** {% term integration %} 集成将 [The Things Network](https://www.thethingsnetwork.org/) 或您自己的 The Things Stack 服务器连接到 [LoRaWAN](/home-assistant/integrations/lorawan/)。单独的设备集成会将您的 LoRaWAN 传感器的读数转换为可在仪表盘和自动化中使用的实体（entity）。
 
-对于基于存储的已解码载荷字段的传感器，请使用 [The Things Network (Cloud Storage)](/integrations/thethingsnetwork/)。
+对于基于存储的已解码载荷字段的传感器，请使用 [The Things Network (Cloud Storage)](/home-assistant/integrations/thethingsnetwork/)。
 
 ## 前提条件
 

@@ -76,7 +76,7 @@ output: "[(1, 'a'), (2, 'b')]"
 
 ## 注意事项
 
-- 返回一个迭代器。如果需要复用结果或直接显示，请将结果通过 [`list`](/template-functions/list/) 进行管道处理。
+- 返回一个迭代器。如果需要复用结果或直接显示，请将结果通过 [`list`](/home-assistant/template-functions/list/) 进行管道处理。
 - 长度不同的输入列表会被静默截断为最短的长度。较长列表中多余的元素将被丢弃，且不会发出警告。
 
 {% include template_functions/try_it.md %}

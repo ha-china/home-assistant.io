@@ -40,7 +40,7 @@ greeneye_monitor:
           name: house_volts
 ```
 
-默认情况下，GEM 每 5 秒发送一次更新。这会产生大量数据，而 [`recorder`](/integrations/recorder) 集成用于存储历史记录的数据库无法很好地处理这么多数据，因此建议配置 [`influxdb`](/integrations/influxdb) 集成，并将 GEM 传感器从 `recorder` 中排除。
+默认情况下，GEM 每 5 秒发送一次更新。这会产生大量数据，而 [`recorder`](/home-assistant/integrations/recorder) 集成用于存储历史记录的数据库无法很好地处理这么多数据，因此建议配置 [`influxdb`](/home-assistant/integrations/influxdb) 集成，并将 GEM 传感器从 `recorder` 中排除。
 
 {% configuration %}
 port:

@@ -48,7 +48,7 @@ ha_zeroconf: true
 
 [Everything Smart Home](https://everythingsmart.io/) 生产基于 ESPHome 构建的存在传感器，包括 Everything Presence Lite、Everything Presence One 和 Everything Presence Pro。
 
-Everything Smart Home 设备可在本地工作，并与 Home Assistant 中的 [ESPHome](/integrations/esphome/) {% term integration %}（集成）无缝集成。由于所有连接均在本地完成，因此来自 Home Assistant 的状态更新和设备控制都能即时完成。
+Everything Smart Home 设备可在本地工作，并与 Home Assistant 中的 [ESPHome](/home-assistant/integrations/esphome/) {% term integration %}（集成）无缝集成。由于所有连接均在本地完成，因此来自 Home Assistant 的状态更新和设备控制都能即时完成。
 
 {% include integrations/supported_brand.md %}
 

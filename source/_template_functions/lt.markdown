@@ -21,7 +21,7 @@ related_functions:
 
 `lt` 测试用于检查一个值是否严格小于另一个值。它也可以通过别名 `lessthan` 和 `<` 使用。与 `is` 搭配使用时，读起来很自然：`value is lt(other)`。
 
-虽然你总是可以在条件中直接使用 `<`，但在使用 [`selectattr`](/template-functions/selectattr/)、[`select`](/template-functions/select/) 以及其他需要以字符串形式提供测试名称的类似过滤器时，`lt` 测试是必不可少的。这让你可以通过将值与上限进行比较来筛选集合，而无需编写显式循环。
+虽然你总是可以在条件中直接使用 `<`，但在使用 [`selectattr`](/home-assistant/template-functions/selectattr/)、[`select`](/home-assistant/template-functions/select/) 以及其他需要以字符串形式提供测试名称的类似过滤器时，`lt` 测试是必不可少的。这让你可以通过将值与上限进行比较来筛选集合，而无需编写显式循环。
 
 {% include template_functions/usage.md %}
 
@@ -64,7 +64,7 @@ other:
 
 此测试还可以用作：
 - `lessthan` - `value is lessthan(other)`
-- `<` - 仅作为 [`select`](/template-functions/select/) 或 [`selectattr`](/template-functions/selectattr/) 中测试的名称，例如 `select("<", 20)`。`value is <(other)` 无法使用。
+- `<` - 仅作为 [`select`](/home-assistant/template-functions/select/) 或 [`selectattr`](/home-assistant/template-functions/selectattr/) 中测试的名称，例如 `select("<", 20)`。`value is <(other)` 无法使用。
 
 ## 与 selectattr 一起使用
 
@@ -85,9 +85,9 @@ output: "['Remote Control']"
 
 ## 需要知道的事项
 
-- 实体（entity）状态始终是字符串，因此使用此测试比较状态时比较的是文本，而不是数字。例如，`"9"` 和 `"unavailable"` 都会被视为大于 `"25"`。请改为比较数值属性，或先使用 [`float`](/template-functions/float/) 转换状态。
-- 如果实体没有该属性，或其值为 `None`，比较将引发错误。要跳过这些实体，请先添加 [`selectattr("attributes.battery_level", "number")`](/template-functions/number_test/)，如上面的示例所示。
-- 这是严格比较。等于阈值的值不会通过。小于或等于请使用 [`le`](/template-functions/le/)。
+- 实体（entity）状态始终是字符串，因此使用此测试比较状态时比较的是文本，而不是数字。例如，`"9"` 和 `"unavailable"` 都会被视为大于 `"25"`。请改为比较数值属性，或先使用 [`float`](/home-assistant/template-functions/float/) 转换状态。
+- 如果实体没有该属性，或其值为 `None`，比较将引发错误。要跳过这些实体，请先添加 [`selectattr("attributes.battery_level", "number")`](/home-assistant/template-functions/number_test/)，如上面的示例所示。
+- 这是严格比较。等于阈值的值不会通过。小于或等于请使用 [`le`](/home-assistant/template-functions/le/)。
 
 {% include template_functions/try_it.md %}
 
@@ -95,7 +95,7 @@ output: "['Remote Control']"
 
 ### 筛选低于限制的值
 
-使用 [`select`](/template-functions/select/) 查找低于阈值的数字。
+使用 [`select`](/home-assistant/template-functions/select/) 查找低于阈值的数字。
 
 {% example %}
 template: '{{ [10, 25, 30, 15, 40] | select("lt", 20) | list }}'

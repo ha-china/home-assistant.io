@@ -30,7 +30,7 @@ related_actions:
 Device:
   description: 要设置程序的 Miele 烤箱。
 Program ID:
-  description: 要设置的程序的 ID。要查找该 ID，请使用 [Get programs](/actions/miele.get_programs/) 动作，或在程序运行时获取诊断下载并读取 `state.programId.value_raw` 的值。
+  description: 要设置的程序的 ID。要查找该 ID，请使用 [Get programs](/home-assistant/actions/miele.get_programs/) 动作，或在程序运行时获取诊断下载并读取 `state.programId.value_raw` 的值。
 Temperature:
   description: 烤箱程序的目标温度，单位为摄氏度。
   required: false

@@ -9,19 +9,19 @@ categories:
   - Announcements
 og_image: /images/blog/2026-06-the-matter-upgrade-youve-been-waiting-for/art.webp
 ---
-<img src="/images/blog/2026-06-the-matter-upgrade-youve-been-waiting-for/art.webp" alt="The Matter upgrade you've been waiting for" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-06-the-matter-upgrade-youve-been-waiting-for/art.webp" alt="The Matter upgrade you've been waiting for" style="border: 0;box-shadow: none;">
 
 它最初只是一个兴趣项目。然而短短几年间，<a href="https://github.com/matter-js/matter.js" target="_blank" rel="noopener">matter.js</a> 的发展已远远超出了我的预期，成为开源 Matter 生态系统的支柱，为从 Homebridge 到 openHAB 乃至一些商业产品提供支持。
 
-十个月前，我加入了 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>，全职担任 Matter 首席开发人员。不久之后，我将 matter.js 捐赠给了该基金会——为它找到了一个新家，让它能够得到长期保障。我们一起 <a href="https://newsletter.openhomefoundation.org/giving-matter-js-a-new-home/" target="_blank" rel="noopener">宣布了计划</a>，要将 Home Assistant 中的 Matter 支持带向一个全新的方向：我们着手基于 matter.js 重建 [Open Home Foundation Matter Server](/blog/2025/03/10/matter-certification/)——即驱动 Home Assistant 中 Matter 功能的引擎。
+十个月前，我加入了 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a>，全职担任 Matter 首席开发人员。不久之后，我将 matter.js 捐赠给了该基金会——为它找到了一个新家，让它能够得到长期保障。我们一起 <a href="https://newsletter.openhomefoundation.org/giving-matter-js-a-new-home/" target="_blank" rel="noopener">宣布了计划</a>，要将 Home Assistant 中的 Matter 支持带向一个全新的方向：我们着手基于 matter.js 重建 [Open Home Foundation Matter Server](/home-assistant/blog/2025/03/10/matter-certification/)——即驱动 Home Assistant 中 Matter 功能的引擎。
 
 经过四个月的 beta 测试，社区在此期间修复了错误并贡献了新功能，今天我们非常高兴地推出 Home Assistant 的最新版 Matter！🎉
 
 <!--more-->
 
-Open Home Foundation 投资于重要技术，让开源替代方案成为可能，而我们的工作部分资金来自订阅 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）的用户以及从我们的商业合作伙伴处购买官方硬件的用户。Home Assistant 中全新 Matter 体验的发布，正是你们的支持所能实现的成果。💪
+Open Home Foundation 投资于重要技术，让开源替代方案成为可能，而我们的工作部分资金来自订阅 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）的用户以及从我们的商业合作伙伴处购买官方硬件的用户。Home Assistant 中全新 Matter 体验的发布，正是你们的支持所能实现的成果。💪
 
-<p class='img'><img src='/images/blog/2026-06-the-matter-upgrade-youve-been-waiting-for/image1.webp' alt="Ingo Fischer presenting at CSA events">
+<p class='img'><img src='/home-assistant/images/blog/2026-06-the-matter-upgrade-youve-been-waiting-for/image1.webp' alt="Ingo Fischer presenting at CSA events">
 2025 年 11 月在连接标准联盟（CSA）成员会议上展示 matter.js 计划（右图），并于 2026 年 3 月作为杰出贡献奖获得者再次出席（左图）。
 </p>
 
@@ -31,7 +31,7 @@ Open Home Foundation 投资于重要技术，让开源替代方案成为可能�
 
 这次重大更新为 Home Assistant 中的 Matter 带来了更高的稳定性、更少的错误，以及更快的启动和恢复速度。它还带来了一个全新的可视化功能，帮助你了解自己的网络（详见下文 👀）。通过升级到 <a href="https://csa-iot.org/newsroom/matter-1-5-1-enhancing-camera-performance-and-expanding-device-flexibility/" target="_blank" rel="noopener">Matter 1.5.1 规范</a>（<a href="https://github.com/matter-js/matter.js/pull/3941" target="_blank" rel="noopener">1.6 即将推出！</a>），我们能够更好地支持所有新的 Matter 设备类型，例如摄像头、门铃和门锁。
 
-再加上更新后的 [OpenThread 边界路由器（OTBR）](/integrations/otbr/)应用以在 Home Assistant 中支持 Thread 1.4，这些变化标志着在让 Matter 在你的环境中更可靠地运行方面迈出了重要一步，无论是现在还是未来。不过不要只听我们说——以下是 beta 测试者的反馈：
+再加上更新后的 [OpenThread 边界路由器（OTBR）](/home-assistant/integrations/otbr/)应用以在 Home Assistant 中支持 Thread 1.4，这些变化标志着在让 Matter 在你的环境中更可靠地运行方面迈出了重要一步，无论是现在还是未来。不过不要只听我们说——以下是 beta 测试者的反馈：
 
 <div class="alert">
 <p>"新的 Matter Server 已经发展成为面向高级用户的终极 Matter 控制器和故障排除工具，背后还有一个不断推动该标准向前发展的出色开源社区。"</p>
@@ -52,7 +52,7 @@ Open Home Foundation 投资于重要技术，让开源替代方案成为可能�
 
 当 Matter 在几年前问世时，我们立刻看到了它让行业变得更好的潜力。作为一个让不同品牌的智能设备使用相同语言的开放标准，它代表了 Open Home Foundation 致力于倡导的那种可互操作的技术。于是我们决定在其基础上进行构建。
 
-在 Matter 于 2022 年正式发布几周后，我们就将 [Matter 集成](/integrations/matter/)添加到了 Home Assistant 中，而在 2025 年，<a href="https://csa-iot.org/csa_product/home-assistant/" target="_blank" rel="noopener">Home Assistant</a> 和 [Open Home Foundation Matter Server](/blog/2025/03/10/matter-certification/) 均获得了连接标准联盟的官方认证。该服务器使用 Python 和 <a href="https://github.com/project-chip/connectedhomeip" target="_blank" rel="noopener">官方 C++ Matter SDK</a> 构建——这是一个坚实的起点，但无法跟上我们开源雄心的步伐。
+在 Matter 于 2022 年正式发布几周后，我们就将 [Matter 集成](/home-assistant/integrations/matter/)添加到了 Home Assistant 中，而在 2025 年，<a href="https://csa-iot.org/csa_product/home-assistant/" target="_blank" rel="noopener">Home Assistant</a> 和 [Open Home Foundation Matter Server](/home-assistant/blog/2025/03/10/matter-certification/) 均获得了连接标准联盟的官方认证。该服务器使用 Python 和 <a href="https://github.com/project-chip/connectedhomeip" target="_blank" rel="noopener">官方 C++ Matter SDK</a> 构建——这是一个坚实的起点，但无法跟上我们开源雄心的步伐。
 
 如今，Matter 运行在 <a href="https://analytics.home-assistant.io/integrations/" target="_blank" rel="noopener">38% 的 Home Assistant 实例</a>中，在所有集成中排名第十二——这清楚地表明了智能家居世界的发展方向。我们希望这个未来拥有更少的兼容性烦恼、更多的设备选择，以及一个开箱即用的智能家居。这次对 Home Assistant 中 Matter 支持的更新，朝着这一愿景迈出了一大步。
 
@@ -70,7 +70,7 @@ Home Assistant 中的全新 Matter 体验通过"Matter Server 应用 9.0"提供�
 
 虽然 Matter Server 的网页界面获得了一系列新增和改进的功能，但可视化你的 Thread 或 Wi-Fi 网络的能力无疑是最亮眼的。
 
-<p class='img'><img src='/images/blog/2026-06-the-matter-upgrade-youve-been-waiting-for/image2.webp' alt="Network visualization in the Matter Server web UI">
+<p class='img'><img src='/home-assistant/images/blog/2026-06-the-matter-upgrade-youve-been-waiting-for/image2.webp' alt="Network visualization in the Matter Server web UI">
 你的整个网络，一目了然。
 </p>
 

@@ -32,7 +32,7 @@ ha_domain: upnp
 - **数据包下载速度（无翻转处理）**
 - **数据包上传速度（无翻转处理）**
 
-这些传感器[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您可以在集成的设备页面中启用它们，并可选择禁用原始的速度传感器。
+这些传感器[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您可以在集成的设备页面中启用它们，并可选择禁用原始的速度传感器。
 
 ### 调试集成
 

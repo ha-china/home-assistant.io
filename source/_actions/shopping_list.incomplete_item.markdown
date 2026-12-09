@@ -51,8 +51,8 @@ name:
 
 ## 了解更多
 
-- 这是[将购物清单项标记为已完成](/actions/shopping_list.complete_item/)的对应操作。
-- 要一次性将所有项标记为未完成，请使用[将所有购物清单项标记为未完成](/actions/shopping_list.incomplete_all/)。
+- 这是[将购物清单项标记为已完成](/home-assistant/actions/shopping_list.complete_item/)的对应操作。
+- 要一次性将所有项标记为未完成，请使用[将所有购物清单项标记为未完成](/home-assistant/actions/shopping_list.incomplete_all/)。
 
 {% include actions/try_it.md %}
 

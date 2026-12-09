@@ -55,7 +55,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 计时器必须保持暂停多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长（Durations in automations and scripts）](/docs/automation/durations/)。
+  description: 计时器必须保持暂停多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长（Durations in automations and scripts）](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -68,7 +68,7 @@ for:
 ## 了解更多
 
 - 计时器被暂停时会保留其剩余时间。
-- 要继续已暂停的计时器，请使用不带新时长的 [Start timer](/actions/timer.start/) 动作。
+- 要继续已暂停的计时器，请使用不带新时长的 [Start timer](/home-assistant/actions/timer.start/) 动作。
 - 这里的 **For at least** 选项会等待计时器保持暂停达到该时长后才触发。
 
 {% include triggers/try_it.md %}

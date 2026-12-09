@@ -8,13 +8,13 @@ related_actions:
   - color_extractor.turn_on
 ---
 
-**ColorExtractor: Get predominant color** 动作从图像中提取主色调，并将其作为响应数据返回。与 [Turn on](/actions/color_extractor.turn_on/) 不同，此动作不会改变任何灯光。它只报告颜色，因此您可以随意使用结果，例如设置另一盏灯、存储它，或驱动另一个动作。
+**ColorExtractor: Get predominant color** 动作从图像中提取主色调，并将其作为响应数据返回。与 [Turn on](/home-assistant/actions/color_extractor.turn_on/) 不同，此动作不会改变任何灯光。它只报告颜色，因此您可以随意使用结果，例如设置另一盏灯、存储它，或驱动另一个动作。
 
 要在后续步骤中使用返回的颜色，请将其存储在响应变量中。此动作不针对实体（entity）。相反，您需要以 Web URL 或运行 Home Assistant 的系统上的文件路径的形式提供图像。
 
 ## 前提条件
 
-在使用此动作之前，请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
+在使用此动作之前，请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/home-assistant/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
 
 {% include actions/ui_header.md %}
 
@@ -83,7 +83,7 @@ color_extract_path:
 
 ## 注意事项
 
-- 请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
+- 请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/home-assistant/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
 
 {% include actions/try_it.md %}
 

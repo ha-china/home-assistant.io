@@ -18,7 +18,7 @@ Home Assistant 目前支持以下平台：
 此集成允许用户将网络指标和状态直接拉取到他们的 Home Assistant 仪表盘中，从而在智能家居生态系统中实现高级自动化、通知以及全面的网络监控。
 
 {% note %}
-Ubiquiti UISP 产品无法通过其广受欢迎的 [UniFi](/integrations/unifi/) 软件进行管理。它们通常使用网页浏览器、UISP 移动应用或 UISP 平台（云端或[自托管](https://help.uisp.com/hc/en-us/articles/22591008678039-UISP-First-Time-Setup-Installation)）进行配置。
+Ubiquiti UISP 产品无法通过其广受欢迎的 [UniFi](/home-assistant/integrations/unifi/) 软件进行管理。它们通常使用网页浏览器、UISP 移动应用或 UISP 平台（云端或[自托管](https://help.uisp.com/hc/en-us/articles/22591008678039-UISP-First-Time-Setup-Installation)）进行配置。
 {% endnote %}
 
 ## 前提条件
@@ -69,7 +69,7 @@ Ubiquiti UISP 产品无法通过其广受欢迎的 [UniFi](/integrations/unifi/)
 
 ### 重启
 
-[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以启用以提供一个重启设备的按钮。
+[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以启用以提供一个重启设备的按钮。
 
 ## 传感器
 
@@ -141,7 +141,7 @@ automation:
         entity_id: notify.notifier
 ```
 
-上面的示例目前针对的是 450 Mbit/s 的 25% 劣化。如果您想以动态方式考虑实际容量，我们建议研究 [Statistics](/integrations/statistics/) 集成。
+上面的示例目前针对的是 450 Mbit/s 的 25% 劣化。如果您想以动态方式考虑实际容量，我们建议研究 [Statistics](/home-assistant/integrations/statistics/) 集成。
 
 ## 故障排除
 

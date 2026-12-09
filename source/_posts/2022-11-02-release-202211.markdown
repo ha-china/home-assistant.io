@@ -12,12 +12,12 @@ categories:
 - Core
 og_image: /images/blog/2022-11/social.png
 ---
-<a href='/integrations/#version/2022.11'><img src='/images/blog/2022-11/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2022.11'><img src='/home-assistant/images/blog/2022-11/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2022.11！🎉
 
 这个十一月已经很有圣诞节的气氛了🎄，这真是一次
-重磅发布！"奇葩月"（[Month of "What the Heck?!"](/blog/2022/09/30/the-month-of-what-the-heck)）中的不少建议
+重磅发布！"奇葩月"（[Month of "What the Heck?!"](/home-assistant/blog/2022/09/30/the-month-of-what-the-heck)）中的不少建议
 已经落地！准备好拆礼物了吗？🎁
 
 说到 WTH 月，它已经结束了。嗯，至少算是结束了。现在已不再接受
@@ -63,12 +63,12 @@ PS：本月没有发布派对直播，
 
 本次发布引入了一个新的仪表盘卡片："Tile"！
 
-<img class="no-shadow" src='/images/blog/2022-11/tile-card.png' alt='Screenshot showing a couple of tile cards'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-11/tile-card.png' alt='Screenshot showing a couple of tile cards'>
 
 Tile 卡片是一个可爱的小卡片，可以快速概览一个实体。
 点击图标可以切换实体状态，卡片的其余部分会打开"更多信息"对话框。
 
-[在文档中阅读有关 Tile 卡片的更多信息](/dashboards/tile)。
+[在文档中阅读有关 Tile 卡片的更多信息](/home-assistant/dashboards/tile)。
 
 Tile 卡片的第一个迭代是本次发布中添加的首批卡片之一，
 它为 Home Assistant 带来了一种全新的卡片风格。
@@ -79,7 +79,7 @@ Tile 卡片的第一个迭代是本次发布中添加的首批卡片之一，
 
 ## Statistic 卡片
 
-更多卡片！我们已经有[Statistics Graph 卡片](/dashboards/statistics-graph)，
+更多卡片！我们已经有[Statistics Graph 卡片](/home-assistant/dashboards/statistics-graph)，
 它可以用来显示实体长期统计的图表。
 本次发布带来了"Statistic"卡片！
 
@@ -91,9 +91,9 @@ Tile 卡片的第一个迭代是本次发布中添加的首批卡片之一，
 
 是的，以上所有这些，这张卡片都能做到！
 
-<img class="no-shadow" src='/images/blog/2022-11/statistic-card.png' alt='Screenshot showing the UI editor of the statistic card and all of its options'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-11/statistic-card.png' alt='Screenshot showing the UI editor of the statistic card and all of its options'>
 
-[在文档中阅读有关 Statistic 卡片的更多信息](/dashboards/statistic)。
+[在文档中阅读有关 Statistic 卡片的更多信息](/home-assistant/dashboards/statistic)。
 
 ## 更智能的自动化与脚本重载
 
@@ -126,14 +126,14 @@ Tile 卡片的第一个迭代是本次发布中添加的首批卡片之一，
 [宝贵资源](https://en.wikipedia.org/wiki/Water_resources)。在使用热水时，它通常与能源消耗（如燃气）
 紧密相关，而获得的洞察可以帮助你通过减少用水量来降低生态足迹 🌎。
 
-<img class="no-shadow" src='/images/blog/2022-11/water-usage.png' alt='The energy dashboard now includes your water usage'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-11/water-usage.png' alt='The energy dashboard now includes your water usage'>
 
-一些集成，如 [Flo](/integrations/flo)、[Flume](/integrations/flume) 和
-[HomeWizard Energy](/integrations/homewizard)，已经过调整以支持
+一些集成，如 [Flo](/home-assistant/integrations/flo)、[Flume](/home-assistant/integrations/flume) 和
+[HomeWizard Energy](/home-assistant/integrations/homewizard)，已经过调整以支持
 用水量追踪。此外，你可以使用模板、MQTT 或 ESPHome 创建自己的
 （需要 [ESPHome 2022.10.1 版本](https://www.esphome.io/changelog/2022.10.0.html#release-2022-10-1-october-26)或更新版本）。
 
-[查看文档](/docs/energy/water)了解可用于追踪用水量的硬件选项，
+[查看文档](/home-assistant/docs/energy/water)了解可用于追踪用水量的硬件选项，
 或者如何构建自己的用水量传感器。
 
 ## 以开尔文为单位的色温
@@ -147,7 +147,7 @@ Tile 卡片的第一个迭代是本次发布中添加的首批卡片之一，
 但如今，开尔文的使用要普遍得多。它甚至印在你购买的灯泡包装上。
 所以，从今天起，Home Assistant 也使用开尔文了！
 
-<img class="no-shadow" src='/images/blog/2022-11/kelvin.png' alt='Screenshot showing the UI now uses the Kelvin unit to set the color temperature'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-11/kelvin.png' alt='Screenshot showing the UI now uses the Kelvin unit to set the color temperature'>
 
 开尔文现在是主要的色温单位。这意味着用户界面中显示的所有灯具
 以及所有与色温相关的内容，现在都以开尔文为单位。
@@ -169,7 +169,7 @@ Tile 卡片的第一个迭代是本次发布中添加的首批卡片之一，
 实体的"更多信息"对话框现在使用长期统计来显示图表。
 这使得这些对话框快了很多，尤其是在移动设备上。
 
-<img class="no-shadow" src='/images/blog/2022-11/long-term-stats-more-info-dialog.png' alt='Screenshot showing you can now set the day of the week from your user profile page'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-11/long-term-stats-more-info-dialog.png' alt='Screenshot showing you can now set the day of the week from your user profile page'>
 
 ## 每周的第一天
 
@@ -180,7 +180,7 @@ Tile 卡片的第一个迭代是本次发布中添加的首批卡片之一，
 Home Assistant 会尝试根据浏览器提供的信息自动检测一周的正确开始日。
 但是，如果无法检测到，或者你有个人偏好，现在可以在你的用户资料中进行设置。
 
-<img class="no-shadow" src='/images/blog/2022-11/first-day-of-the-week.png' alt='Screenshot showing you can now set the day of the week from your user profile page'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-11/first-day-of-the-week.png' alt='Screenshot showing you can now set the day of the week from your user profile page'>
 
 你现在可以在 {% my profile title="in your user profile" %} 设置一周的开始日。
 
@@ -201,7 +201,7 @@ Home Assistant 会尝试根据浏览器提供的信息自动检测一周的正�
 某个实体来查找该集成配置条目的原生 ID。
 
 有关这些新功能以及 Home Assistant 模板功能的更多信息，
-请[查看文档](/docs/configuration/templating)。
+请[查看文档](/home-assistant/docs/configuration/templating)。
 
 ## 其他值得注意的变化
 
@@ -762,11 +762,11 @@ Home Assistant 会尝试根据浏览器提供的信息自动检测一周的正�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐意互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便修复！或者，查看[我们的帮助页面](/help)，了解你可以前往的更多地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解你可以前往的更多地方。
 
-你更喜欢使用电子邮件？[订阅我们的 Building the Open Home 新闻简报](/newsletter)，将有关功能、社区动态以及其他关于构建开放之家新闻的最新资讯直接发送到你的收件箱。
+你更喜欢使用电子邮件？[订阅我们的 Building the Open Home 新闻简报](/home-assistant/newsletter)，将有关功能、社区动态以及其他关于构建开放之家新闻的最新资讯直接发送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -778,12 +778,12 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐意互相�
 
 本次版本将把所有集成统一使用小写的 `rpm` 变体。以下集成已作相应调整：
 
-- [Big Ass Fans](/integrations/baf)
-- [Danfoss Air](/integrations/danfoss_air)
-- [Glances](/integrations/glances)
-- [System Bridge](/integrations/system_bridge)
-- [Universal Devices ISY994](/integrations/isy994)
-- [Vallox](/integrations/vallox)
+- [Big Ass Fans](/home-assistant/integrations/baf)
+- [Danfoss Air](/home-assistant/integrations/danfoss_air)
+- [Glances](/home-assistant/integrations/glances)
+- [System Bridge](/home-assistant/integrations/system_bridge)
+- [Universal Devices ISY994](/home-assistant/integrations/isy994)
+- [Vallox](/home-assistant/integrations/vallox)
 
 Home Assistant 会自动处理此单位变化。但是，如果你在外部记录历史数据（例如使用 InfluxDB），可能需要针对此变更进行调整。
 
@@ -805,7 +805,7 @@ Android IP Webcam 集成此前已弃用的 YAML 配置已被移除。
 
 Android IP Webcam 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@engrbm87] - [#80875]）（[文档](/integrations/android_ip_webcam)）
+（[@engrbm87] - [#80875]）（[文档](/home-assistant/integrations/android_ip_webcam)）
 
 [@engrbm87]: https://github.com/engrbm87
 [#80875]: https://github.com/home-assistant/core/pull/80875
@@ -818,7 +818,7 @@ Anthem A/V Receivers 集成此前已弃用的 YAML 配置已被移除。
 
 Anthem A/V Receivers 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#79931]）（[文档](/integrations/anthemav)）
+（[@gjohansson-ST] - [#79931]）（[文档](/home-assistant/integrations/anthemav)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#79931]: https://github.com/home-assistant/core/pull/79931
@@ -831,7 +831,7 @@ Anthem A/V Receivers 现在通过 UI 进行配置，任何现有的 YAML 配置�
 
 你可能需要在引用 `sensor.ups_last_self_test` 实体的自动化和脚本中，将 `sensor.ups_last_self_test` 替换为 `sensor.ups_self_test_result`。
 
-（[@definitio] - [#80773]）（[文档](/integrations/apcupsd)）
+（[@definitio] - [#80773]）（[文档](/home-assistant/integrations/apcupsd)）
 
 [@definitio]: https://github.com/definitio
 [#80773]: https://github.com/home-assistant/core/pull/80773
@@ -844,7 +844,7 @@ Anthem A/V Receivers 现在通过 UI 进行配置，任何现有的 YAML 配置�
 
 如果你在自动化或脚本中使用这些属性，则需要针对此变更进行调整。
 
-（[@bieniu] - [#79932]）（[文档](/integrations/brother)）
+（[@bieniu] - [#79932]）（[文档](/home-assistant/integrations/brother)）
 
 [@bieniu]: https://github.com/bieniu
 [#79932]: https://github.com/home-assistant/core/pull/79932
@@ -857,7 +857,7 @@ Anthem A/V Receivers 现在通过 UI 进行配置，任何现有的 YAML 配置�
 - 默认名称已从空名称更改为 `clicksend_tts`；否则该服务会显示为 `notify.notify`。现在，默认情况下它将显示为 `notify.clicksend_tts`。这可能会影响你的自动化或脚本。
 - 收件人的电话号码现在必须符合 E.164 格式。
 
-（[@CharlieBailly] - [#76669]）（[文档](/integrations/clicksend_tts)）
+（[@CharlieBailly] - [#76669]）（[文档](/home-assistant/integrations/clicksend_tts)）
 
 [@CharlieBailly]: https://github.com/CharlieBailly
 [#76669]: https://github.com/home-assistant/core/pull/76669
@@ -870,7 +870,7 @@ Coinbase 集成此前已弃用的 YAML 配置已被移除。
 
 Coinbase 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@epenet] - [#80084]）（[文档](/integrations/coinbase)）
+（[@epenet] - [#80084]）（[文档](/home-assistant/integrations/coinbase)）
 
 [@epenet]: https://github.com/epenet
 [#80084]: https://github.com/home-assistant/core/pull/80084
@@ -881,7 +881,7 @@ Coinbase 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之�
 
 当 Darksky 配置为以美制单位报告时，降水强度的测量单位已从英寸更正为英寸/小时。
 
-（[@epenet] - [#80611]）（[文档](/integrations/darksky)）
+（[@epenet] - [#80611]）（[文档](/home-assistant/integrations/darksky)）
 
 [@epenet]: https://github.com/epenet
 [#80611]: https://github.com/home-assistant/core/pull/80611
@@ -894,7 +894,7 @@ Coinbase 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之�
 
 现在可以在通知服务调用中使用 `target` 参数来指定恒温器索引。
 
-（[@kevdliu] - [#78558]）（[文档](/integrations/ecobee)）
+（[@kevdliu] - [#78558]）（[文档](/home-assistant/integrations/ecobee)）
 
 [@kevdliu]: https://github.com/kevdliu
 [#78558]: https://github.com/home-assistant/core/pull/78558
@@ -905,7 +905,7 @@ Coinbase 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之�
 
 路线传感器已被移除，因为它可能包含超出 Home Assistant 状态引擎所能容纳的数据量。请确保更新任何使用该传感器的自动化或脚本。
 
-（[@eifinger] - [#79211]）（[文档](/integrations/here_travel_time)）
+（[@eifinger] - [#79211]）（[文档](/home-assistant/integrations/here_travel_time)）
 
 [@eifinger]: https://github.com/eifinger
 [#79211]: https://github.com/home-assistant/core/pull/79211
@@ -920,7 +920,7 @@ Coinbase 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之�
 
 由于此前的分配并不稳定，升级后可能需要对配件的房间分配、收藏项进行一次性调整，或重新配对手表。
 
-（[@bdraco] - [#79913]）（[文档](/integrations/homekit)）
+（[@bdraco] - [#79913]）（[文档](/home-assistant/integrations/homekit)）
 
 [@bdraco]: https://github.com/bdraco
 [#79913]: https://github.com/home-assistant/core/pull/79913
@@ -933,7 +933,7 @@ Coinbase 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之�
 
 如果设备与旧版本配对时服务标识符加载不正确，操作可能会引发 `StopIteration` 或 `RuntimeError` 错误。你可以通过删除该设备的集成并进行一次性重新配对来修正这些问题。
 
-（[@bdraco] - [#80798]）（[文档](/integrations/homekit_controller)）
+（[@bdraco] - [#80798]）（[文档](/home-assistant/integrations/homekit_controller)）
 
 [@bdraco]: https://github.com/bdraco
 [#80798]: https://github.com/home-assistant/core/pull/80798
@@ -944,7 +944,7 @@ Coinbase 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之�
 
 此变更不再为有线窗帘创建电池传感器。现有的传感器实体需要手动删除。
 
-（[@kingy444] - [#81013]）（[文档](/integrations/hunterdouglas_powerview)）
+（[@kingy444] - [#81013]）（[文档](/home-assistant/integrations/hunterdouglas_powerview)）
 
 [@kingy444]: https://github.com/kingy444
 [#81013]: https://github.com/home-assistant/core/pull/81013
@@ -957,7 +957,7 @@ Coinbase 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之�
 
 如果你通过自动化或脚本设置火焰高度，则需要针对此变更进行调整。
 
-（[@jeeftor] - [#79901]）（[文档](/integrations/intellifire)）
+（[@jeeftor] - [#79901]）（[文档](/home-assistant/integrations/intellifire)）
 
 [@jeeftor]: https://github.com/jeeftor
 [#79901]: https://github.com/home-assistant/core/pull/79901
@@ -966,7 +966,7 @@ Coinbase 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之�
 
 {% details "Logger" %}
 
-如果使用 `logger` 时未为 [`default`](/integrations/logger/#default) 提供值，它不再将 Home Assistant 的默认日志级别更改为 `debug`。现在，只有在明确指定 `default` 时，它才会将 Home Assistant 的默认日志级别从 `warning` 更改为其他级别。
+如果使用 `logger` 时未为 [`default`](/home-assistant/integrations/logger/#default) 提供值，它不再将 Home Assistant 的默认日志级别更改为 `debug`。现在，只有在明确指定 `default` 时，它才会将 Home Assistant 的默认日志级别从 `warning` 更改为其他级别。
 
 如果你未指定 `default`，并希望 Home Assistant 具有 `debug` 的默认日志级别，则需要将此内容添加到你的 YAML 配置中：
 
@@ -975,7 +975,7 @@ logger:
   default: debug
 ```
 
-（[@mdegat01] - [#80033]）（[文档](/integrations/logger)）
+（[@mdegat01] - [#80033]）（[文档](/home-assistant/integrations/logger)）
 
 [@mdegat01]: https://github.com/mdegat01
 [#80033]: https://github.com/home-assistant/core/pull/80033
@@ -988,7 +988,7 @@ Open Exchange Rates 集成此前已弃用的 YAML 配置已被移除。
 
 Open Exchange Rates 现在通过 UI 进行配置，任何现有的 YAML 配置都已在之前的版本中导入，现在可以安全地从你的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#79856]）（[文档](/integrations/openexchangerates)）
+（[@gjohansson-ST] - [#79856]）（[文档](/home-assistant/integrations/openexchangerates)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#79856]: https://github.com/home-assistant/core/pull/79856
@@ -999,7 +999,7 @@ Open Exchange Rates 现在通过 UI 进行配置，任何现有的 YAML 配置�
 
 此前，如果用于更新的 HTTP 请求失败，scrape 会返回最后一个正确的值。现在已调整为将传感器标记为 `unavailable`。
 
-（[@epenet] - [#80593]）（[文档](/integrations/scrape)）
+（[@epenet] - [#80593]）（[文档](/home-assistant/integrations/scrape)）
 
 [@epenet]: https://github.com/epenet
 [#80593]: https://github.com/home-assistant/core/pull/80593
@@ -1010,7 +1010,7 @@ Open Exchange Rates 现在通过 UI 进行配置，任何现有的 YAML 配置�
 
 当已配置 `value_template` 时，如果调用 `set_percentage` 或 `set_preset_mode`，模板风扇不再将其状态更改为 `on`。
 
-（[@Petro31] - [#75656]）（[文档](/integrations/template)）
+（[@Petro31] - [#75656]）（[文档](/home-assistant/integrations/template)）
 
 [@Petro31]: https://github.com/Petro31
 [#75656]: https://github.com/home-assistant/core/pull/75656
@@ -1028,4 +1028,4 @@ Open Exchange Rates 现在通过 UI 进行配置，任何现有的 YAML 配置�
 - [引入虚拟集成并区分中枢、设备和服务](https://developers.home-assistant.io/blog/2022/10/24/hubs-devices-services-virtual-integrations)
 
 ## 所有变更
-当然，本次发布还包含更多内容。你可以在这里找到所有变更的完整列表：[Home Assistant Core 2022.11 完整更新日志](/changelogs/core-2022.11)
+当然，本次发布还包含更多内容。你可以在这里找到所有变更的完整列表：[Home Assistant Core 2022.11 完整更新日志](/home-assistant/changelogs/core-2022.11)

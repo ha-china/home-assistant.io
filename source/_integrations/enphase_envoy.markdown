@@ -75,7 +75,7 @@ Always use a new connection when requesting data from the Envoy:
 
 {% details "Configuration form in automatic token retrieval mode" %}
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_automatic_token.png" alt="Example screenshot of Envoy configuration form in automatic token retrieval mode.">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_automatic_token.png" alt="Example screenshot of Envoy configuration form in automatic token retrieval mode.">
   <figcaption>自动令牌获取模式下的 Envoy 配置表单。</figcaption>
 </figure>
 {% enddetails %}
@@ -88,7 +88,7 @@ Always use a new connection when requesting data from the Envoy:
 
 {% details "Configuration form in manual token entry mode" %}
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_manual_token_entry.png" alt="Example screenshot of Envoy configuration form in manual token entry mode.">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_manual_token_entry.png" alt="Example screenshot of Envoy configuration form in manual token entry mode.">
   <figcaption>手动令牌输入模式下的 Envoy 配置表单。</figcaption>
 </figure>
 {% enddetails %}
@@ -149,7 +149,7 @@ Envoy 设备会报告所有已连接微逆变器的汇总数据。
 - **Envoy <abbr title="Envoy serial number">SN</abbr> 终身发电量**：终身发电量，单位为 Wh，默认显示缩放为 MWh。（请参阅已知限制[终身重置](#lifetime-reset)）。
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_solar_production.png" alt="Envoy device">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_solar_production.png" alt="Envoy device">
   <figcaption>带有太阳能发电实体的 Envoy 设备。</figcaption>
 </figure>
 
@@ -166,7 +166,7 @@ Envoy 会报告单个微逆变器设备的发电数据。SN 是微逆变器的�
 ##### 传感器实体
 
 - **Inverter <abbr title="micro-inverter serial number">SN</abbr>**：逆变器当前发电功率，单位为 W。
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 最后报告**：Envoy 最后一次从逆变器收到数据更新的时间。逆变器向 Envoy 报告的典型更新频率为每 5 到 15 分钟一次。此实体对所有逆变器均[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 最后报告**：Envoy 最后一次从逆变器收到数据更新的时间。逆变器向 Envoy 报告的典型更新频率为每 5 到 15 分钟一次。此实体对所有逆变器均[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **Inverter <abbr title="micro-inverter serial number">SN</abbr> 终身最大功率**：逆变器测得的最大发电功率（W）。此实体对所有逆变器默认禁用。
 
 根据 Envoy 固件版本，Envoy 可能还会提供逆变器设备数据。如果是这样，则会提供额外的实体。这些实体对所有逆变器默认禁用。请根据需要启用它们。
@@ -187,7 +187,7 @@ Envoy 会报告单个微逆变器设备的发电数据。SN 是微逆变器的�
 {% endnote %}
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_inverter_device.png" alt="micro-inverter device">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_inverter_device.png" alt="micro-inverter device">
   <figcaption>带有太阳能发电实体的微逆变器设备。</figcaption>
 </figure>
 
@@ -202,7 +202,7 @@ Envoy 会报告单个微逆变器设备的发电数据。SN 是微逆变器的�
 - **Envoy <abbr title="Envoy serial number">SN</abbr> Energy consumption today**：自午夜以来的用电量，单位 Wh，默认显示单位为 kWh。（参见已知限制 [Energy Incorrect](#energy-incorrect)）
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_consumption.png" alt="consumption entities">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_consumption.png" alt="consumption entities">
   <figcaption>配备 CT 的 Envoy Metered，报告发电和用电实体。</figcaption>
 </figure>
 
@@ -220,7 +220,7 @@ Envoy Metered 最多可配备 6 个 <abbr title="current transformers">CT</abbr>
 - 储能 CT 测量电池储能与配电盘之间的能量交换。
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_ct_model.png" alt="ct model">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_ct_model.png" alt="ct model">
   <figcaption>Envoy 电流互感器。</figcaption>
 </figure>
 
@@ -322,7 +322,7 @@ CT 实体名称使用格式：**Envoy <abbr title="Envoy serial number">SN</abbr
 - **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime battery energy charged**：充入电池的累计能量，单位 Wh，默认显示格式为 MWh。
 
 <figure id="aggregated-iq-battery-data">
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_aggr_iq_battery.png" alt="aggregated iq battery">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_aggr_iq_battery.png" alt="aggregated iq battery">
   <figcaption>未安装 <a href="#current-transformers">储能 CT</a> 和 <a href="#enpower-data">Enpower</a> 的 Envoy 汇总 IQ 电池传感器实体。</figcaption>
 </figure>
 
@@ -350,7 +350,7 @@ CT 实体名称使用格式：**Envoy <abbr title="Envoy serial number">SN</abbr
 - **Encharge <abbr title="Encharge serial number">SN</abbr> DC Switch**：Encharge 电池的直流开关关闭状态，On / Off。这是一个诊断实体。
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_encharge.png" alt="iq battery">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_encharge.png" alt="iq battery">
   <figcaption>Envoy Encharge IQ 电池传感器实体。</figcaption>
 </figure>
 
@@ -373,7 +373,7 @@ ACB 汇总设备保存所有 AC 电池的合并值。
 {% endnote %}
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_acb_battery.png" alt="acb battery">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_acb_battery.png" alt="acb battery">
   <figcaption>Envoy 汇总 AC 电池传感器实体。</figcaption>
 </figure>
 
@@ -409,7 +409,7 @@ Envoy 可能需要几分钟才能在 AC 电池状态中反映睡眠或唤醒请�
 
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_acb_battery_individual.png" alt="acb battery">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_acb_battery_individual.png" alt="acb battery">
   <figcaption>Envoy 单个 AC 电池传感器实体。</figcaption>
 </figure>
 
@@ -431,7 +431,7 @@ Envoy 本地 API 不提供 AC 电池的储能模式或直接的充电/放电控�
 下图显示了这 3 个聚合实体，以及 [AC 电池能量](#ac-battery-sensor-entities) 和 [IQ 电池聚合](#aggregated-iq-battery-sensor-entities) 值中的 3 个。
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_aggr_acb_iq_battery.png" alt="aggregated acb iq battery">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_aggr_acb_iq_battery.png" alt="aggregated acb iq battery">
   <figcaption>Envoy 聚合的 ACB 和 IQ 电池传感器实体。</figcaption>
 </figure>
 
@@ -466,7 +466,7 @@ Envoy 本地 API 不提供 AC 电池的储能模式或直接的充电/放电控�
 - **Enpower <abbr title="Enpower serial number">SN</abbr> Grid enabled**：启用或禁用电网连接。请注意，Enpower 在接收这些命令与实际切换系统并网/离网之间内置了轻微延迟。
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_enpower.png" alt="envoy enpower">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_enpower.png" alt="envoy enpower">
   <figcaption>Envoy Enpower 实体。</figcaption>
 </figure>
 
@@ -499,7 +499,7 @@ Enphase Enpower 有 4 个负载削减继电器（无电压触点，通常称为�
 - **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> Generator action**：干触点发电机供电动作：`Powered`、`Not powered`、`Follow schedule`、`None`
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_dry_contact.png" alt="envoy dry-contact">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_dry_contact.png" alt="envoy dry-contact">
   <figcaption>Envoy Enpower 干触点实体。</figcaption>
 </figure>
 
@@ -559,7 +559,7 @@ Enphase C6 汇流箱控制器（C6CC）向 Envoy 提供一些状态信息，这�
 - **C6CC <abbr title="C6CC serial number">SN</abbr> Communicating**：C6 汇流箱的通信状态，已连接 / 已断开。这是一个诊断实体。
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_collar_and_ccc_data.png" alt="envoy collar and c6cc">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_collar_and_ccc_data.png" alt="envoy collar and c6cc">
   <figcaption>Envoy IQ Metered Collar 和 C6 汇流箱控制器实体。</figcaption>
 </figure>
 
@@ -577,7 +577,7 @@ Enphase C6 汇流箱控制器（C6CC）向 Envoy 提供一些状态信息，这�
 
 所有数据都在一个协调的收集周期内收集，并来源于 Envoy 上有限的一组端点。例如，来源于同一端点的三个不同值不会通过三个单独的请求获取，而是在单个请求中提供。这种方法最大限度地减少了对 Envoy 的请求数量。使用的是 Envoy 的本地 REST API。Enphase 云仅在配置 Envoy 时以及一年有效的令牌即将过期时使用。在到期日期前 30 天，会从 Enphase 网站请求一个新令牌。
 
-默认情况下，集成每 60 秒收集一次所有实体的数据。要自定义收集间隔，请参阅[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。使用 `+ choose entity` 按钮从 envoy 设备中指定一个实体作为动作的目标。更新一个实体将更新 Envoy 及相关设备（如逆变器）的所有实体；无需指定多个或所有实体，也无需添加（所有）逆变器实体。使用多个 Envoy 时，为每个 envoy 添加一个实体作为目标，或根据需要创建以单个实体为目标的单独自定义轮询间隔。
+默认情况下，集成每 60 秒收集一次所有实体的数据。要自定义收集间隔，请参阅[定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。使用 `+ choose entity` 按钮从 envoy 设备中指定一个实体作为动作的目标。更新一个实体将更新 Envoy 及相关设备（如逆变器）的所有实体；无需指定多个或所有实体，也无需添加（所有）逆变器实体。使用多个 Envoy 时，为每个 envoy 添加一个实体作为目标，或根据需要创建以单个实体为目标的单独自定义轮询间隔。
 
 未安装<abbr title="current transformers">CT</abbr> 的 Envoy 安装，每 5 分钟收集一次各个光伏逆变器的数据。这种收集不会在 5 分钟周期内同时针对每个逆变器进行。缩短收集间隔最多只能更快地显示各个逆变器的更新，但不会产生更细粒度的数据。
 
@@ -596,7 +596,7 @@ Enphase C6 汇流箱控制器（C6CC）向 Envoy 提供一些状态信息，这�
 
 ### 固件更新提醒
 
-要在固件更新时收到通知，请使用社区蓝图交换中的这个 [Enphase Envoy 固件更新通知](https://community.home-assistant.io/t/enphase-envoy-firmware-update-notification/983651) 自动化[蓝图](/docs/blueprint/)。
+要在固件更新时收到通知，请使用社区蓝图交换中的这个 [Enphase Envoy 固件更新通知](https://community.home-assistant.io/t/enphase-envoy-firmware-update-notification/983651) 自动化[蓝图](/home-assistant/docs/blueprint/)。
 
 使用 **import blueprint to** 按钮导入蓝图。这会将蓝图安装为 `/config/blueprints/automation/catsmanac/Track_envoy_firmware.yaml`。使用蓝图交换中展示的[自动化示例](https://community.home-assistant.io/t/enphase-envoy-firmware-update-notification/983651#p-3741023-example-10)来实现一个在固件更改时创建通知的自动化。
 
@@ -623,11 +623,11 @@ Enphase C6 汇流箱控制器（C6CC）向 Envoy 提供一些状态信息，这�
 
 安装了[总用电 CT](#grid-balanced-importexport-sensor-entities) 后，平衡的电网输入-输出能量值可用。此值不适合直接用于能源仪表盘。需要一些模板处理才能将该值拆分为输入值和输出值。
 
-要将平衡能量值 **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime balanced net energy consumption** 拆分为输入-输出值，社区蓝图交换中提供了一个名为 [`Filter positive or negative value changes in a sensor entity`](https://community.home-assistant.io/t/943919) 的传感器[蓝图模板](/integrations/template/#using-blueprints)。
+要将平衡能量值 **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime balanced net energy consumption** 拆分为输入-输出值，社区蓝图交换中提供了一个名为 [`Filter positive or negative value changes in a sensor entity`](https://community.home-assistant.io/t/943919) 的传感器[蓝图模板](/home-assistant/integrations/template/#using-blueprints)。
 
 使用 **import blueprint to** 按钮导入蓝图。这会将蓝图安装为 `/config/blueprints/template/catsmanac/Filter_positive_or_negative_value_changes_in_sensor_entity.yaml`。使用蓝图交换主题中的说明和模板来实现这种拆分。
 
-或者，可以通过使用 [filter range](/integrations/filter/#range) 辅助元素将 **Envoy <abbr title="Envoy serial number">SN</abbr> balanced net power consumption** 拆分为输入功率和输出功率，从而创建 2 个拆分的能量传感器。然后，这些传感器作为两个 Riemann sum integral 辅助元素的来源，用于从功率值计算能量。
+或者，可以通过使用 [filter range](/home-assistant/integrations/filter/#range) 辅助元素将 **Envoy <abbr title="Envoy serial number">SN</abbr> balanced net power consumption** 拆分为输入功率和输出功率，从而创建 2 个拆分的能量传感器。然后，这些传感器作为两个 Riemann sum integral 辅助元素的来源，用于从功率值计算能量。
 
 ### 家庭电池储能
 
@@ -648,7 +648,7 @@ Enphase C6 汇流箱控制器（C6CC）向 Envoy 提供一些状态信息，这�
 
 电池功率是单个电池当前输入或输出的功率流。使用所有电池功率值的总和，需要将结果拆分为 2 个实体，分别表示总输入功率和总输出功率。
 
-这可以使用 [filter range](/integrations/filter/#range) 辅助元素来完成。接下来，需要使用两个 Riemann sum integral 辅助元素将每个实体积分成能量。所得数据可用于 Energy going into the battery（充入电池的能量）和 Energy coming out of the battery（电池输出的能量）。
+这可以使用 [filter range](/home-assistant/integrations/filter/#range) 辅助元素来完成。接下来，需要使用两个 Riemann sum integral 辅助元素将每个实体积分成能量。所得数据可用于 Energy going into the battery（充入电池的能量）和 Energy coming out of the battery（电池输出的能量）。
 
 如有需要，也可以对单个电池以类似方式执行此操作。
 
@@ -656,7 +656,7 @@ Enphase C6 汇流箱控制器（C6CC）向 Envoy 提供一些状态信息，这�
 
 可用电池能量的变化是能量输入或输出电池的结果。将这些能量变化拆分为 2 个实体，一个跟踪正向变化，一个跟踪负向变化，所得数据可用于 Energy going into the battery（充入电池的能量）和 Energy coming out of the battery（电池输出的能量）。此方法不考虑转换损耗，因为能量含量的变化与实际进出电池的能量流并不完全一致。
 
-要将可用电池能量的变化拆分为充放电值，社区蓝图交换中提供了一个名为 [`Filter positive or negative value changes in a sensor entity`](https://community.home-assistant.io/t/filter-positive-or-negative-value-changes-in-a-sensor-entity/943919/1) 的传感器[蓝图模板](/integrations/template/#using-blueprints)。
+要将可用电池能量的变化拆分为充放电值，社区蓝图交换中提供了一个名为 [`Filter positive or negative value changes in a sensor entity`](https://community.home-assistant.io/t/filter-positive-or-negative-value-changes-in-a-sensor-entity/943919/1) 的传感器[蓝图模板](/home-assistant/integrations/template/#using-blueprints)。
 
 使用 **import blueprint to** 按钮导入蓝图。这会将蓝图安装为 `/config/blueprints/template/catsmanac/Filter_positive_or_negative_value_changes_in_sensor_entity.yaml`。使用蓝图交换主题中的说明和模板，以 **Envoy <abbr title="Envoy serial number">SN</abbr> available battery energy** 实体作为源实体来实现这种拆分。将正向变化添加到 battery_charge 实体，将负向变化添加到 battery_discharge 实体。
 
@@ -779,7 +779,7 @@ data: {}
 
 添加新 Envoy 时，会创建新实体，每个实体的 unique_id 和 entity_id 中都包含新 Envoy 的序列号。对于 Envoy 数据，这会导致状态和短期及长期统计从该时间点开始。旧 Envoy 的数据无法在新 Envoy 中看到。对于微型逆变器和 Enpower/Encharge 设备数据，序列号保持不变，数据将从旧数据继续。
 
-要将旧 Envoy 的数据“链接”到新 Envoy，新 Envoy 的实体应连接到现有数据。为此，我们需要确保在使用包含新 Envoy 序列号的新 entity_id 时能够找到现有数据。这可以通过更新旧 Envoy 实体的 entity_id，并将其旧序列号替换为新 Envoy 序列号来实现。有关如何更改 entity_id，请参阅[自定义实体](/docs/configuration/customizing-entities/)。这应该在 Home Assistant 中配置新 Envoy **之前**完成。
+要将旧 Envoy 的数据“链接”到新 Envoy，新 Envoy 的实体应连接到现有数据。为此，我们需要确保在使用包含新 Envoy 序列号的新 entity_id 时能够找到现有数据。这可以通过更新旧 Envoy 实体的 entity_id，并将其旧序列号替换为新 Envoy 序列号来实现。有关如何更改 entity_id，请参阅[自定义实体](/home-assistant/docs/configuration/customizing-entities/)。这应该在 Home Assistant 中配置新 Envoy **之前**完成。
 
 ### 更换流程
 
@@ -788,7 +788,7 @@ data: {}
 1. 查找旧 Envoy 的所有实体。
    1. 前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}。
    2. 使用过滤器筛选 Enphase_envoy 集成。同时包括已禁用的实体。
-2. 对于每个实体，检查实体 ID 字段（[自定义实体](/docs/configuration/customizing-entities/)），并将旧 Envoy 序列号替换为新 Envoy 序列号。
+2. 对于每个实体，检查实体 ID 字段（[自定义实体](/home-assistant/docs/configuration/customizing-entities/)），并将旧 Envoy 序列号替换为新 Envoy 序列号。
 3. 更新所有使用原始 entity_id 的动作、卡片、脚本、自动化、仪表盘和其他工具，使其使用新的 entity_id。
 4. 完成后，从 Home Assistant 中移除旧 Envoy。
 5. 现在才将新 Envoy 添加到 Home Assistant。旧 Envoy 的数据现在应该可以在新 Envoy 中看到。
@@ -797,7 +797,7 @@ data: {}
 
 即使数据从旧 Envoy 延续，实体在时间和/或数值上仍会出现不连续。Envoy 和/或连接设备的生命周期值很可能会从零重新开始，除非（如果可能的话）它们在旧的和新的物理 Envoy 之间进行了转移。这种不连续将在趋势中可见，并可能影响任何自动化、计算等。
 
-与能源仪表盘一起使用时，可能会导致新数据开始处出现峰值。尽管能源仪表盘可能能够很好地处理任何归零重置。如果出现峰值，请在 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**"%} 中更正新数据的第一个统计条目，并将该值设置为零。（参见[统计选项卡](/docs/tools/dev-tools/#statistics-tab)）
+与能源仪表盘一起使用时，可能会导致新数据开始处出现峰值。尽管能源仪表盘可能能够很好地处理任何归零重置。如果出现峰值，请在 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**"%} 中更正新数据的第一个统计条目，并将该值设置为零。（参见[统计选项卡](/home-assistant/docs/tools/dev-tools/#statistics-tab)）
 
 ## 已知问题和限制
 
@@ -835,12 +835,12 @@ data: {}
 {% details "History examples for Today's energy production value not resetting to zero" %}
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_production_non_zero_reset.png" alt="envoy today non zero reset">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_production_non_zero_reset.png" alt="envoy today non zero reset">
   <figcaption>Envoy Today's energy production 值每天重置为一个不断增大的非零值。</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_production_non_zero_reset_step_change.png" alt="envoy today step change">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_production_non_zero_reset_step_change.png" alt="envoy today step change">
   <figcaption>Envoy Today's energy production 值突然开始出现非零重置。</figcaption>
 </figure>
 {% enddetails %}
@@ -857,12 +857,12 @@ Entity sensor.envoy_123456789012_energy_consumption_today from integration enpha
 
 ### 累计值重置
 
-据报告，未安装 CT 且运行较旧固件版本的 Envoy Metered 在达到 1.2 MWh 时会将 **Lifetime energy production** 重置为 0。对于能量仪表盘的使用而言，重置不是问题。在近期的 8.x.x 固件版本中，重置问题已解决，但会导致一次性跳变到完整的累计值。这会影响能量仪表盘，可以通过在 **Settings** > **Tools** 的[统计信息标签页](/docs/tools/dev-tools/#statistics-tab)中将该时刻的统计值设置为 0 来解决。
+据报告，未安装 CT 且运行较旧固件版本的 Envoy Metered 在达到 1.2 MWh 时会将 **Lifetime energy production** 重置为 0。对于能量仪表盘的使用而言，重置不是问题。在近期的 8.x.x 固件版本中，重置问题已解决，但会导致一次性跳变到完整的累计值。这会影响能量仪表盘，可以通过在 **Settings** > **Tools** 的[统计信息标签页](/home-assistant/docs/tools/dev-tools/#statistics-tab)中将该时刻的统计值设置为 0 来解决。
 
 {% details "History example for Envoy Lifetime energy production value reset" %}
 
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_production_reset.png" alt="envoy dry-contact">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_production_reset.png" alt="envoy dry-contact">
   <figcaption>Envoy Lifetime energy production 值重置。</figcaption>
 </figure>
 
@@ -876,13 +876,13 @@ Entity sensor.envoy_123456789012_energy_consumption_today from integration enpha
 
 下面的示例显示了随着时间推移，多个逆变器达到 1.2 MWh 累计值时的减少情况。这通常会在运行若干年后出现，然后根据各个太阳能电池板产量的差异在几个月内陆续发生。
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_production_decrease.png" alt="envoy lifetime energy production decrease">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_production_decrease.png" alt="envoy lifetime energy production decrease">
   <figcaption>Envoy Lifetime energy production 值减少。</figcaption>
 </figure>
 
 {% enddetails %}
 
-要纠正此问题，社区蓝图交换区中提供了一个名为 [`Correct Envoy lifetime production energy`](https://community.home-assistant.io/t/942918) 的传感器[蓝图模板](/integrations/template/#using-blueprints)。
+要纠正此问题，社区蓝图交换区中提供了一个名为 [`Correct Envoy lifetime production energy`](https://community.home-assistant.io/t/942918) 的传感器[蓝图模板](/home-assistant/integrations/template/#using-blueprints)。
 
 使用 **import blueprint to** 按钮导入蓝图。这会将蓝图安装为 `/config/blueprints/template/marcelhoogantink/correct_envoy_lifetime_production_energy.yaml`。使用蓝图交换区中显示的模板来实现一个带有修正后累计值的实体。
 
@@ -914,7 +914,7 @@ Entity sensor.envoy_123456789012_energy_consumption_today from integration enpha
 
 下面的示例显示了在部分（但非全部）天数中从晚上 11 点开始的数据空隙。
 <figure>
-  <img src="/images/integrations/enphase_envoy/enphase_envoy_11pm_outages.png" alt="envoy lifetime energy production 11 PM outages">
+  <img src="/home-assistant/images/integrations/enphase_envoy/enphase_envoy_11pm_outages.png" alt="envoy lifetime energy production 11 PM outages">
   <figcaption>Envoy Lifetime energy production 在晚上 11 点的数据空隙。</figcaption>
 </figure>
 
@@ -952,7 +952,7 @@ Entity sensor.envoy_123456789012_energy_consumption_today from integration enpha
 
 ### 调试日志和诊断
 
-此集成提供调试日志和 {% term diagnostics %} 报告，如 [Home Assistant 故障排除页面](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)所述。
+此集成提供调试日志和 {% term diagnostics %} 报告，如 [Home Assistant 故障排除页面](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)所述。
 
 #### 调试日志
 

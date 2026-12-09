@@ -10,7 +10,7 @@ ha_domain: image_upload
 
 ## 配置
 
-除非你已禁用或从配置中移除 [`default_config:`](/integrations/default_config/) 行，否则此集成默认启用。
+除非你已禁用或从配置中移除 [`default_config:`](/home-assistant/integrations/default_config/) 行，否则此集成默认启用。
 
 如果是这种情况，以下示例展示了如何手动启用此集成：
 

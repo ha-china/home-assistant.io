@@ -76,7 +76,7 @@ PlayStation Network（PSN）是由 [Sony Interactive Entertainment](https://en.w
 **PlayStation Network** 集成会为您的好友列表中的每位好友以及您所在的每个群组创建一个 notify 实体（entity）。
 您可以使用 `notify.send_message` {% term action %} 动作向好友或群组发送消息。
 
-有关使用通知的更多信息，请参阅[自动化入门](/getting-started/automation/)页面。
+有关使用通知的更多信息，请参阅[自动化入门](/home-assistant/getting-started/automation/)页面。
 
 ## 跟踪好友的在线状态
 

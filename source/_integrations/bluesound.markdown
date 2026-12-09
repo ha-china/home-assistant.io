@@ -54,8 +54,8 @@ Port:
 - 开启或关闭随机播放
 - 更改音量并将播放器静音
 - 选择音源：播放器的预设和输入
-- 播放媒体并浏览 Home Assistant 的音频源，例如 [Radio Browser](/integrations/radio_browser/) 或您的本地媒体
-- 使用 [**Join media players**](/actions/media_player.join/) 和 [**Unjoin media player**](/actions/media_player.unjoin/) 动作将播放器分组
+- 播放媒体并浏览 Home Assistant 的音频源，例如 [Radio Browser](/home-assistant/integrations/radio_browser/) 或您的本地媒体
+- 使用 [**Join media players**](/home-assistant/actions/media_player.join/) 和 [**Unjoin media player**](/home-assistant/actions/media_player.unjoin/) 动作将播放器分组
 - 清除播放队列
 
 ### 按钮
@@ -74,7 +74,7 @@ Port:
 如果定时器已在运行，按下会将其推进到下一步。例如，剩余 13 分钟时，定时器会被设置为 15 分钟。
 
 {% note %}
-该按钮[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+该按钮[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 {% endnote %}
 
 #### 按钮 `button.speaker_name_clear_sleep_timer`

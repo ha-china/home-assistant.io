@@ -105,7 +105,7 @@ Host:
 - **Small loads apparent power（小负载视在功率）**
   - **描述**：辅助电路（如循环泵、灯光和控制电子设备）消耗的视在功率，单位为伏安（VA）。
   - **可用性**：在配备电流检测硬件的水疗池上可用。
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **Jets 1, 2, and blower apparent power（喷嘴 1、2 和鼓风机视在功率）**
   - **描述**：Jet 1、Jet 2 和鼓风机电路消耗的视在功率，单位为伏安（VA）。
   - **可用性**：在配备电流检测硬件的水疗池上可用。
@@ -204,7 +204,7 @@ automation: |
 
 ### 视在功率和实际功率测量
 
-水疗池控制板通过电压乘以电流来计算电路功率，而不测量功率因数。由于水疗池加热器是纯阻性负载，**Heater power** 报告以瓦（W）为单位的实际功率，可直接用于[能源仪表盘](/docs/energy/)或与 [Integral](/integrations/integration/) 辅助元素一起使用来估算加热能耗。泵电机和辅助电子设备的功率因数不为 1，因此 **Small loads apparent power**、**Jets 1, 2, and blower apparent power**、**Jet 3 apparent power** 和 **Total apparent power** 以伏安（VA）为单位的视在功率报告，无法直接添加到 **Energy** 仪表盘。
+水疗池控制板通过电压乘以电流来计算电路功率，而不测量功率因数。由于水疗池加热器是纯阻性负载，**Heater power** 报告以瓦（W）为单位的实际功率，可直接用于[能源仪表盘](/home-assistant/docs/energy/)或与 [Integral](/home-assistant/integrations/integration/) 辅助元素一起使用来估算加热能耗。泵电机和辅助电子设备的功率因数不为 1，因此 **Small loads apparent power**、**Jets 1, 2, and blower apparent power**、**Jet 3 apparent power** 和 **Total apparent power** 以伏安（VA）为单位的视在功率报告，无法直接添加到 **Energy** 仪表盘。
 
 ## 故障排除
 
@@ -231,7 +231,7 @@ automation: |
 如果功率或电流传感器实体未出现：
 
 - 确认您的水疗池使用配备电流检测硬件的控制板。没有电流传感器的入门级控制板不会创建功率或电流实体。
-- 检查该实体是否默认被禁用。只有 **Total apparent power** 和 **Heater power** 默认启用；七个按电路划分的功率和电流诊断实体必须先[手动启用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才会出现。
+- 检查该实体是否默认被禁用。只有 **Total apparent power** 和 **Heater power** 默认启用；七个按电路划分的功率和电流诊断实体必须先[手动启用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才会出现。
 - 如果缺少 **Jet 3 apparent power** 和 **Jet 3 current**，请确认水疗池上已启用 Jet 3，因为这些实体仅在 Jet 3 存在且已启用时才会创建。
 
 ## 诊断
@@ -250,7 +250,7 @@ Hot Spring {% term integration %} 集成提供诊断功能以帮助排除故障�
 2. 选择 **Hot Spring** 集成。
 3. 在集成条目上打开三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Download diagnostics**。
 
-报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/docs/configuration/troubleshooting/#download-diagnostics)。
+报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)。
 
 ## 移除集成
 

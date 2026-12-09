@@ -12,7 +12,7 @@ og_image: /images/blog/2017-11-0.57/languages.png
 ---
 
 <p class='img'>
-<img src='/images/blog/2017-11-0.57/languages.png' alt='The Home Assistant sidebar in 12 different languages'>
+<img src='/home-assistant/images/blog/2017-11-0.57/languages.png' alt='The Home Assistant sidebar in 12 different languages'>
 以 12 种不同语言显示的 Home Assistant 侧边栏。
 </p>
 
@@ -49,18 +49,18 @@ Hacktoberfest 归根结底是为开源做贡献的人们。非常感谢每一位
 长期贡献者 [@lwis] 立即着手处理，并成功赶在这个版本发布前迁移了我们在 Home Assistant 中的集成。干得漂亮！
 
 <p class='img'>
-<img src='/images/blog/2017-11-0.57/pumpkin.jpeg' alt='Pumpkin with Home Assistant logo carved in.'>
+<img src='/home-assistant/images/blog/2017-11-0.57/pumpkin.jpeg' alt='Pumpkin with Home Assistant logo carved in.'>
 @clhett01 为我们做了一个南瓜灯（[来自 Twitter](https://twitter.com/clhett01/status/925481848612032512)）
 </p>
 
 
 ## 计时器
 
-好了，在让你查看更新日志之前，还有一个亮点。贡献者 [@danielperna84]（因创建 [HASS Configurator](/addons/configurator/) 而闻名）又拿出了另一个出色的组件：计时器（Timer）组件。使用计时器组件，你可以启动倒计时。这是自动化工具箱里的一件利器！更多信息请参阅[计时器文档]。
+好了，在让你查看更新日志之前，还有一个亮点。贡献者 [@danielperna84]（因创建 [HASS Configurator](/home-assistant/addons/configurator/) 而闻名）又拿出了另一个出色的组件：计时器（Timer）组件。使用计时器组件，你可以启动倒计时。这是自动化工具箱里的一件利器！更多信息请参阅[计时器文档]。
 
 ## 新平台
 
-<a href='/integrations/#version/0.57'><img src='/images/blog/2017-11-0.57/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.57'><img src='/home-assistant/images/blog/2017-11-0.57/components.png' style='border: 0;box-shadow: none;'></a>
 
 - 推出 Ring 门铃摄像头（包括 StickUp 摄像头）和 WiFi 传感器（[@tchellomello] - [#9962]）（[ring docs]）（[binary_sensor.ring docs]）（[camera.ring docs]）（[sensor.ring docs]）（new-platform）
 - 添加爱尔兰铁路交通传感器（[@ttroy50] - [#9883]）（[sensor.irish_rail_transport docs]）（new-platform）
@@ -110,7 +110,7 @@ Hacktoberfest 归根结底是为开源做贡献的人们。非常感谢每一位
 ## 不向后兼容的更改
 
 - IKEA TRÅDFRI：我们不再支持在配置中输入密钥。（[@lwis] - [#10282]）（[tradfri docs]）（breaking change）
-- API.AI 已更名为 [Dialogflow](/integrations/dialogflow/)。这需要将你的 `configuration.yaml` 文件中的条目从 `apiai:` 重命名为 `dialogflow`。（[@fabaff] - [#10006]）（[dialogflow docs]）（breaking change）
+- API.AI 已更名为 [Dialogflow](/home-assistant/integrations/dialogflow/)。这需要将你的 `configuration.yaml` 文件中的条目从 `apiai:` 重命名为 `dialogflow`。（[@fabaff] - [#10006]）（[dialogflow docs]）（breaking change）
 - Wink：移除了在配置中输入 `username` 和 `password` 的支持。请改用[新的身份验证方法][wink-auth]。（[@w1ll1am23] - [#10277]）（[wink docs]）（breaking change）
 - 如果 EmonCMS 中指定了 feed 名称，则使用该名称。这改变了默认行为，但如果配置了 'name'，仍会使用它，因此不会破坏那些在 HA 配置中自定义了 feed 名称的用户的配置。（[@KlaasH] - [#10021]）（[sensor.emoncms docs]）（breaking change）
 - `namecheapdns` 现在在配置中使用 `password:` 而不是 `access_token`。此外，`host` 现在是可选的，这让不使用子域名的用户可以保持配置更简短。（[@fabaff] - [#10063]）（[namecheapdns docs]）（breaking change）

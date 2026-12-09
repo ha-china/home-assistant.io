@@ -10,7 +10,7 @@ ha_domain: ffmpeg
 
 ## 配置
 
-要在您的安装中启用 FFmpeg 视频源，您必须首先配置 [FFmpeg 集成](/integrations/ffmpeg/)，然后将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
+要在您的安装中启用 FFmpeg 视频源，您必须首先配置 [FFmpeg 集成](/home-assistant/integrations/ffmpeg/)，然后将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -39,4 +39,4 @@ extra_arguments:
 
 您可以使用 [`extra_arguments`](https://www.ffmpeg.org/ffmpeg-codecs.html#jpeg2000) `-q:v 2-32` 控制图像质量，或使用无损选项 `-pred 1`。默认为无损。
 
-如果此传感器出现问题，请参阅[故障排除部分](/integrations/ffmpeg/#troubleshooting)。
+如果此传感器出现问题，请参阅[故障排除部分](/home-assistant/integrations/ffmpeg/#troubleshooting)。

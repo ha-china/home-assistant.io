@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2019-08-0.98/components.png
 ---
-<a href='/integrations/#version/0.98'><img src='/images/blog/2019-08-0.98/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.98'><img src='/home-assistant/images/blog/2019-08-0.98/components.png' style='border: 0;box-shadow: none;'></a>
 
 0.98 版本发布时间到了。随着 Home Assistant 的不断成长，一些功能有时会处于部分实现的状态，留下一些不尽如人意之处。在本次发布中，我们专注于解决这些遗留问题，有时还会带来新功能。一切都在变得越来越好！
 
@@ -31,7 +31,7 @@ og_image: /images/blog/2019-08-0.98/components.png
 有了这两个功能，我们现在在功能上已经与设备跟踪器集成中提供的过滤功能持平。下一步将是完善 person 集成，把所有这些闪亮的新设备跟踪器实体纳入统一管理。
 
 <p class='img'>
-<img src='/images/blog/2019-08-0.98/system_options.png' alt='Screenshot of integration system options.'>
+<img src='/home-assistant/images/blog/2019-08-0.98/system_options.png' alt='Screenshot of integration system options.'>
 集成系统选项截图
 </p>
 
@@ -46,7 +46,7 @@ og_image: /images/blog/2019-08-0.98/components.png
 本次发布为 [Deconz][deconz docs] 和 [Unifi][unifi docs] 集成添加了配置条目选项，未来还会有更多集成支持。
 
 <p class='img'>
-<img src='/images/blog/2019-08-0.98/options_flow.png' alt='Screenshot of Unifi config options.'>
+<img src='/home-assistant/images/blog/2019-08-0.98/options_flow.png' alt='Screenshot of Unifi config options.'>
 Unifi 配置选项截图
 </p>
 
@@ -70,7 +70,7 @@ hass.io 镜像的大小只有旧镜像的三分之一，并且得益于 [@pvizel
 
 ## 网页抓取
 
-在本次发布中，我们弃用了依赖网页抓取的集成。这些集成将在未来的版本中从 Home Assistant 中移除。我们的 [scrape](/integrations/scrape/) 集成将继续保留在 Home Assistant 中。
+在本次发布中，我们弃用了依赖网页抓取的集成。这些集成将在未来的版本中从 Home Assistant 中移除。我们的 [scrape](/home-assistant/integrations/scrape/) 集成将继续保留在 Home Assistant 中。
 
 网页抓取非常脆弱，经常失效，需要频繁更新，而且曾经发生过网站封禁我们用户的情况。
 
@@ -90,7 +90,7 @@ Reddit 用户 [Skyfox2k](https://www.reddit.com/user/Skyfox2k) 为他的扫地�
 
 
 <p class='img'>
-<a href="https://www.reddit.com/r/homeautomation/comments/ctnq54/it_works_hidden_alexa_routines_powered_zone/"><img src='/images/blog/2019-08-0.98/batcave.png' alt='Photo of a robovacuum driving out of a tiny hole in the wall.'></a>
+<a href="https://www.reddit.com/r/homeautomation/comments/ctnq54/it_works_hidden_alexa_routines_powered_zone/"><img src='/home-assistant/images/blog/2019-08-0.98/batcave.png' alt='Photo of a robovacuum driving out of a tiny hole in the wall.'></a>
 蝙蝠洞视频的截图。
 </p>
 

@@ -19,13 +19,13 @@ related:
 如果您的 Google 账户已加入[高级保护计划](https://support.google.com/accounts/answer/7539956)，则无法使用下述设置流程。高级保护会阻止未经验证的应用访问敏感账户数据，包括您的 Google Health 数据。发布您的 OAuth 应用并不能使其通过验证。
 {% endimportant %}
 
-您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。这些凭据与 [Google Photos](/integrations/google_photos)、[Nest](/integrations/nest)、[Google Tasks](/integrations/google_tasks) 和 [Google Mail](/integrations/google_mail) 所使用的凭据相同。
+您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。这些凭据与 [Google Photos](/home-assistant/integrations/google_photos)、[Nest](/home-assistant/integrations/nest)、[Google Tasks](/home-assistant/integrations/google_tasks) 和 [Google Mail](/home-assistant/integrations/google_mail) 所使用的凭据相同。
 
 {% include integrations/google_client_secret.md %}
 
 {% include integrations/config_flow.md %}
 
-接下来，集成设置会指导您输入[应用凭据](/integrations/application_credentials/)（OAuth 客户端 ID 和客户端密钥），并授权 Home Assistant 访问您的 Google Health 数据。
+接下来，集成设置会指导您输入[应用凭据](/home-assistant/integrations/application_credentials/)（OAuth 客户端 ID 和客户端密钥），并授权 Home Assistant 访问您的 Google Health 数据。
 
 {% details "OAuth 和授权步骤" %}
 
@@ -39,7 +39,7 @@ related:
     - **配对设备**（可选）：授予此权限范围会为您配对的可穿戴设备或其他设备创建电池电量和上次同步时间的诊断传感器。
 3. 您可能会看到一条消息，提示该应用尚未通过验证。确认此消息以继续。
 4. 现在您可以看到您授权 Home Assistant 访问的内容详情，底部有相关选项。选择**继续**。
-5. 页面此时会显示**将账户链接到 Home Assistant？**，并注明**您的实例 URL**。如果不正确，请参阅 [My Home Assistant](/integrations/my)。如果一切正常，请选择**链接账户**。
+5. 页面此时会显示**将账户链接到 Home Assistant？**，并注明**您的实例 URL**。如果不正确，请参阅 [My Home Assistant](/home-assistant/integrations/my)。如果一切正常，请选择**链接账户**。
 6. 您可以关闭窗口并返回 Home Assistant，此时您应该会看到**成功！**消息。
 
 {% enddetails %}
@@ -56,7 +56,7 @@ related:
 
 - **活动消耗卡路里**：每日活动消耗的能量。
 - **活动区间分钟数**：所有心率区间的每日活动区间分钟数总和。
-- **心肺活动区间分钟数**（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：在心肺心率区间获得的每日活动区间分钟数。
+- **心肺活动区间分钟数**（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：在心肺心率区间获得的每日活动区间分钟数。
 - **距离**：每日距离。
 - **海拔**：每日净海拔变化。
 - **燃脂活动区间分钟数**（默认禁用）：在燃脂心率区间获得的每日活动区间分钟数。
@@ -74,7 +74,7 @@ related:
 *适用于授予了“健康指标和测量”权限范围的账户。*
 
 - **体脂率**：体脂百分比。
-- **身体质量指数**（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：根据体重和身高计算的身体质量指数。
+- **身体质量指数**（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：根据体重和身高计算的身体质量指数。
 - **心率变异性**：每日平均心率变异性。
 - **身高**（默认禁用）：身体身高。
 - **血氧饱和度**：每日平均血氧饱和度百分比。
@@ -103,7 +103,7 @@ related:
 *适用于授予了“营养和水分”权限范围的账户。*
 
 - **摄入卡路里**：每日摄入的能量。
-- **来自脂肪的卡路里**（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：每日从脂肪摄入的能量。
+- **来自脂肪的卡路里**（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：每日从脂肪摄入的能量。
 - **膳食纤维**（默认禁用）：每日摄入的膳食纤维。
 - **水分摄入**：每日摄入的液体量。
 - **蛋白质**：每日摄入的蛋白质。
@@ -218,7 +218,7 @@ Home Assistant 会将您在初始设置期间输入的凭据存储为应用凭�
 
 #### 解决方法
 
-1. 在[应用凭据](/integrations/application_credentials/)用户界面中删除这些凭据。
+1. 在[应用凭据](/home-assistant/integrations/application_credentials/)用户界面中删除这些凭据。
 2. 重新设置集成。
 
 {% enddetails %}

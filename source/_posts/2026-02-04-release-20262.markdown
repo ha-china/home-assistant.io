@@ -77,19 +77,19 @@ _非常感谢所有让本次发布得以实现的贡献者！特别要感谢 [@l
 
 家庭仪表盘现已成为"概览（Overview）"，因为它作为官方默认标准，取代了所有全新实例中旧的"概览"。如果你是从未自定义过默认视图的长期用户，我们会建议你进行切换；否则，你可以随时在 {% my dashboards title="**Settings** > **Dashboards**" %} 中找到它并试用。
 
-<img src='/images/blog/2026-02/new-overview.png' alt='Screenshot of the new Overview page' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/new-overview.png' alt='Screenshot of the new Overview page' class='no-shadow' />
 
 喜欢用旧的概览来构建自定义仪表盘？你仍然可以这样做。前往 {% my dashboards title="**Settings** > **Dashboards**" %}，选择**创建**，然后选择**概览（旧版）**模板。
 
 ### 一目了然地查看发现的设备
 
-<img src='/images/blog/2026-02/discovered-devices.png' alt='Screenshot of the modal view to add discovered devices from Overview' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/discovered-devices.png' alt='Screenshot of the modal view to add discovered devices from Overview' class='no-shadow' />
 
 看看**为你推荐**部分中的新卡片！它会即时显示你的 Home Assistant 发现的所有新设备，让你可以当场添加它们，或直接跳转到设备管理，而无需翻遍菜单。
 
 ### 轻松完成区域分配
 
-<img src='/images/blog/2026-02/assign-devices-page.png' alt='Screenshot of assigning devices to areas from Devices page in Overview' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/assign-devices-page.png' alt='Screenshot of assigning devices to areas from Devices page in Overview' class='no-shadow' />
 
 在上一个版本中，我们在家庭仪表盘中添加了一个专门的**设备**区域，用于收纳所有当前未分配的设备。现在，这一部分会提供快速提示，帮助你将设备归类到正确的房间，以最少的精力保持你的设置井井有条。
 
@@ -111,17 +111,17 @@ _非常感谢所有让本次发布得以实现的贡献者！特别要感谢 [@l
 
 我们一直在与早期贡献者合作打下基础，[成果已经令人瞩目](https://openhomefoundation.grafana.net/public-dashboards/1cb22c82e90c4f64afb366c6125a8489)：选择加入并分享匿名数据的 Home Assistant 用户已提交了超过 **10,000 台独特设备**，涵盖 **260 多个集成**。
 
-<img src='/images/blog/2026-02/device-database-statistics.png' alt='Screenshot of the publicly available statistics dashboard for the open home foundation device database.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/device-database-statistics.png' alt='Screenshot of the publicly available statistics dashboard for the open home foundation device database.' class='no-shadow' />
 
 ### 帮我们一把，分享你的设备
 
 由于我们仍处于早期阶段，设备数据库位于 {% my labs title="**Home Assistant Labs**" %}，你可以选择加入，分享关于你家中设备的匿名信息。
 
-<img src='/images/blog/2026-02/sharing-your-devices-with-ohf-device-database.png' alt='Screenshot of the device analytics sharing option in Home Assistant Analytics.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/sharing-your-devices-with-ohf-device-database.png' alt='Screenshot of the device analytics sharing option in Home Assistant Analytics.' class='no-shadow' />
 
 我们还在 {% my analytics title="**Home Assistant Analytics**" %} 中添加了一个名为**设备分析**的新部分，当你在 Home Assistant Labs 中启用它时就会出现。当然，如果你选择加入，也可以随时退出。
 
-<img src='/images/blog/2026-02/labs-device-database-analytics.png' alt='Screenshot of the device analytics section in Home Assistant Labs.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/labs-device-database-analytics.png' alt='Screenshot of the device analytics section in Home Assistant Labs.' class='no-shadow' />
 
 **隐私是我们的根基。**我们不收集任何个人数据，仅此而已。只有在有人选择加入时，才会共享汇总的、匿名的设备信息，在提供宝贵洞察的同时保护你的隐私。你可以使用分析页面右上角的**预览设备分析**选项来预览将要发送的内容。完整详情请阅读我们的[数据使用声明](https://www.openhomefoundation.org/device-database-data-use-statement/)。
 
@@ -133,13 +133,13 @@ _非常感谢所有让本次发布得以实现的贡献者！特别要感谢 [@l
 
 前往 {% my labs title="**Settings** > **System** > **Labs**" %} 启用设备分析，开始贡献你的真实世界匿名设备数据，帮助他人做出更好的选择。
 
-阅读我们的[博客文章](/blog/2026/02/02/about-device-database/)了解更多详情，并在我们的 [Discord 项目频道](https://discord.com/channels/330944238910963714/1463602457924997236)中参与讨论；在我们共同塑造这一资源的过程中，我们很乐意听取你的想法、反馈和问题。
+阅读我们的[博客文章](/home-assistant/blog/2026/02/02/about-device-database/)了解更多详情，并在我们的 [Discord 项目频道](https://discord.com/channels/330944238910963714/1463602457924997236)中参与讨论；在我们共同塑造这一资源的过程中，我们很乐意听取你的想法、反馈和问题。
 
 ## 附加组件现在更名为应用
 
 从本次发布开始，**附加组件现在更名为应用**！🎉
 
-<img src='/images/blog/2026-02/addons-are-now-apps.png' alt='Screenshot showing the settings menu, that now contains the Apps items instead of Add-ons (as it was called previously)' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/addons-are-now-apps.png' alt='Screenshot showing the settings menu, that now contains the Apps items instead of Add-ons (as it was called previously)' class='no-shadow' />
 
 你可能想知道：为什么要改名？答案归结于让 Home Assistant 对每个人都更容易上手，尤其是新用户。
 
@@ -162,11 +162,11 @@ _非常感谢所有让本次发布得以实现的贡献者！特别要感谢 [@l
 
 你在视觉上应该不会感觉到太大差异，但这个面板现在_明显_更快、更流畅。更重要的是，这一变更让应用的未来开发变得容易得多，为今后更多的改进铺平了道路。
 
-<img src='/images/blog/2026-02/apps-panel.png' alt='Screenshot of the Home Assistant Apps panel.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/apps-panel.png' alt='Screenshot of the Home Assistant Apps panel.' class='no-shadow' />
 
 ## 专用触发器与条件的进展
 
-在 [Home Assistant 2025.12](/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions) 中，我们引入了专用触发器和条件。在构建自动化时，你无需再思考技术性的状态变化，只需选择诸如"当灯打开时"或"如果温控设备正在制热"之类的内容。在 [Home Assistant 2026.1](/blog/2026/01/07/release-20261/#purpose-specific-triggers-and-conditions-progress) 中，我们添加了更多触发器，并为条件打下了基础。
+在 [Home Assistant 2025.12](/home-assistant/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions) 中，我们引入了专用触发器和条件。在构建自动化时，你无需再思考技术性的状态变化，只需选择诸如"当灯打开时"或"如果温控设备正在制热"之类的内容。在 [Home Assistant 2026.1](/home-assistant/blog/2026/01/07/release-20261/#purpose-specific-triggers-and-conditions-progress) 中，我们添加了更多触发器，并为条件打下了基础。
 
 此功能仍在 {% my labs title="**Home Assistant Labs**" %} 中不断完善，但我们在每次发布中都会继续扩展它。本次发布带来了新触发器，并且首次带来了一整套专用条件！
 
@@ -182,7 +182,7 @@ _非常感谢所有让本次发布得以实现的贡献者！特别要感谢 [@l
 
 专用条件正在扩展！在上一个版本中，我们引入了第一个针对灯光的专用条件。本次发布为更多实体类型添加了一整套新条件。
 
-<img src='/images/blog/2026-02/new-conditions-for-automations.png' alt='Screenshot showing the newly available media player conditions: check if a media player is on, off, playing, paused, or not playing.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/new-conditions-for-automations.png' alt='Screenshot showing the newly available media player conditions: check if a media player is on, off, playing, paused, or not playing.' class='no-shadow' />
 
 与触发器一样，条件现在允许你以更自然的方式表达意图。你无需再检查实体的状态是否等于某个特定值，现在只需询问"如果温控设备正在制热"或"如果锁已上锁"。
 
@@ -208,7 +208,7 @@ _非常感谢所有让本次发布得以实现的贡献者！特别要感谢 [@l
 
 认识一下**分布卡片**，这是一款全新的仪表盘卡片，用于可视化数值在多个实体之间的分布情况。它以带交互式图例的比例水平条形图展示你的数据，非常适合一目了然地查看你的电力、存储或任何其他可测量数值的去向。
 
-<img src='/images/blog/2026-02/distribution-card.png' alt='Screenshot of two distribution cards on a desktop, providing new insights into your data.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/distribution-card.png' alt='Screenshot of two distribution cards on a desktop, providing new insights into your data.' class='no-shadow' />
 
 这张卡片是完全可交互的：选择图例项可以隐藏或显示实体（百分比会动态重新计算），选择条形分段可以打开该实体的更多信息对话框。当你有很多实体时，图例会显示前几项，并带有**更多**按钮来展开其余项。
 
@@ -228,7 +228,7 @@ _非常感谢所有让本次发布得以实现的贡献者！特别要感谢 [@l
 
 我们持续让在 Home Assistant 中访问和查找内容变得更加容易。快速栏已彻底重新设计，现在简称为**快速搜索**。把它想象成你整个 Home Assistant 的指挥中心：导航到任何地方、运行命令、查找实体、设备或区域，一切都可以通过一个统一的搜索完成。
 
-<img src='/images/blog/2026-02/quick-search.png' alt='Screenshot of the Quick search interface showing category filters and search results.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/quick-search.png' alt='Screenshot of the Quick search interface showing category filters and search results.' class='no-shadow' />
 
 在任意位置按下 macOS 上的 <kbd>⌘</kbd> + <kbd>K</kbd> 或 Windows 和 Linux 上的 <kbd>Ctrl</kbd> + <kbd>K</kbd> 即可打开快速搜索。新设计在顶部提供类别筛选器：**导航**、**命令**、**实体**、**设备**和**区域**。选择一个筛选器可立即缩小结果范围，或者直接开始输入以搜索所有内容。
 
@@ -430,7 +430,7 @@ _非常感谢所有让本次发布得以实现的贡献者！特别要感谢 [@l
 
 标题卡片现在支持按钮徽章，为您提供了一种在分区标题旁添加快速操作的新方式。可以显示图标、文本或两者兼有，选择自定义颜色，并配置点击、长按或双击动作来触发您想要的任何内容。
 
-<img src='/images/blog/2026-02/heading-card-buttons.png' alt='Screenshot of a heading card with button badges for quick actions.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/heading-card-buttons.png' alt='Screenshot of a heading card with button badges for quick actions.' class='no-shadow' />
 
 您还可以设置可见性条件，根据实体状态显示或隐藏按钮。结合现有的实体徽章，这使标题卡片成为仪表盘分区的多功能锚点，无论您是想显示状态信息、提供快速控制，还是两者兼有。
 
@@ -442,7 +442,7 @@ _非常感谢所有让本次发布得以实现的贡献者！特别要感谢 [@l
 
 区域卡片现在允许您选择单个实体作为控制按钮，而不仅仅是整个实体类型（如区域中的所有灯或所有开关）。以前，添加灯光控制意味着显示区域中的所有灯。现在您可以精确选择显示哪些实体。
 
-<img src='/images/blog/2026-02/area-card-entities.png' alt='Screenshot of the area card control configuration showing entity selection.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-02/area-card-entities.png' alt='Screenshot of the area card control configuration showing entity selection.' class='no-shadow' />
 
 干得好，[@MindFreeze]！🎉
 
@@ -701,11 +701,11 @@ _非常感谢所有让本次发布得以实现的贡献者！特别要感谢 [@l
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解还可以前往哪些地方获取指导。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解还可以前往哪些地方获取指导。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，即可将最新功能资讯、社区动态以及其他支持 Open Home 的项目消息直接送达你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，即可将最新功能资讯、社区动态以及其他支持 Open Home 的项目消息直接送达你的收件箱。
 
 ## 不向后兼容的变更
 
@@ -793,4 +793,4 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 ## 所有变更
 
-当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.2 完整更新日志](/changelogs/core-2026.2)。
+当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.2 完整更新日志](/home-assistant/changelogs/core-2026.2)。

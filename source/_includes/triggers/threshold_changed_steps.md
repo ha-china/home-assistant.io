@@ -22,7 +22,7 @@
    - 选择 **高于** 或 **低于** 并输入一个数值，仅当新读数高于或低于该数值时触发。
    - 选择 **在范围内** 并输入下限和上限，仅当新读数落在该范围内时触发。
    - 选择 **在范围外** 并输入下限和上限，仅当新读数超出该范围时触发。
-   - 对于每个选项，您可以输入 {{ include.unit_phrase_ui }}，或选择一个传感器实体或[数字辅助元素](/integrations/input_number/)实体作为阈值。
+   - 对于每个选项，您可以输入 {{ include.unit_phrase_ui }}，或选择一个传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体作为阈值。
      - 如果您没有数字辅助元素，可以通过选择 **创建新的数字辅助元素** 来创建一个。
 {%- if include.has_unit %}
 7. 在 **单位** 下，选择用于阈值比较的 {{ include.unit_label }}({{ include.unit_options }})。

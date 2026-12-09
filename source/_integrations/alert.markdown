@@ -25,7 +25,7 @@ related:
 ### 基本示例
 
 `alert` 集成使用任意 `notification` 集成。要
-设置 `alert` 集成，首先，您必须设置一个[通知集成](/integrations/notify)。
+设置 `alert` 集成，首先，您必须设置一个[通知集成](/home-assistant/integrations/notify)。
 然后，将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
@@ -57,7 +57,7 @@ entity_id:
 title:
   description: >
     用于通知的标题（如果通知器支持，并具有
-    [模板](/docs/templating/)支持）。
+    [模板](/home-assistant/docs/templating/)支持）。
   required: false
   type: template
 state:
@@ -85,13 +85,13 @@ skip_first:
 message:
   description: >
     在警报从 `idle` 转换为 `on` 之后要发送的消息，
-    具有[模板](/docs/templating/)支持。
+    具有[模板](/home-assistant/docs/templating/)支持。
   required: false
   type: template
 done_message:
   description: >
     在警报从 `on` 或 `off` 转换为 `idle` 之后发送的消息，
-    具有[模板](/docs/templating/)支持。只有在从 `idle` 转换为 `on`
+    具有[模板](/home-assistant/docs/templating/)支持。只有在从 `idle` 转换为 `on`
     时发送过警报通知的情况下才会发送。
   required: false
   type: template

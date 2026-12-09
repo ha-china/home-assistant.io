@@ -13,7 +13,7 @@ related:
 
 ## 动作设置
 
-如果你使用的是 Home Assistant Operating System，可以通过从 [pschmitt 的仓库](https://github.com/pschmitt/home-assistant-addons) [安装](/common-tasks/os/apps/#adding-an-app-repository) Home Assistant flicd 加载项，在本地运行该服务。
+如果你使用的是 Home Assistant Operating System，可以通过从 [pschmitt 的仓库](https://github.com/pschmitt/home-assistant-addons) [安装](/home-assistant/common-tasks/os/apps/#adding-an-app-repository) Home Assistant flicd 加载项，在本地运行该服务。
 
 有关如何手动安装该服务的说明，请访问该服务的 GitHub 仓库：[Linux](https://github.com/50ButtonsEach/fliclib-linux-hci)、[macOS](https://github.com/50ButtonsEach/flic-service-osx) 或 [Windows](https://github.com/50ButtonsEach/fliclib-windows)。
 
@@ -90,7 +90,7 @@ automation:
 - **click_type**：点击类型。可能的值有 `single`、`double` 和 `hold`。
 - **queued_time**：该事件在按钮上排队的时间，单位为秒。
 
-为了帮助检测和调试 flic 按钮点击，你可以使用这个自动化：它在每个按钮的每种点击类型上发送通知。此示例使用 [HTML5 推送通知平台](/integrations/html5)。有关设置通知的更多信息，请访问[通知集成页面](/integrations/notify/)。
+为了帮助检测和调试 flic 按钮点击，你可以使用这个自动化：它在每个按钮的每种点击类型上发送通知。此示例使用 [HTML5 推送通知平台](/home-assistant/integrations/html5)。有关设置通知的更多信息，请访问[通知集成页面](/home-assistant/integrations/notify/)。
 
 ```yaml
 automation:

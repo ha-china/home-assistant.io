@@ -10,7 +10,7 @@ ha_domain: picnic
 
 ## 传感器
 
-此集成提供以下传感器。添加集成时，部分传感器默认处于[禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+此集成提供以下传感器。添加集成时，部分传感器默认处于[禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 | 名称                           | 描述                                                                                                                                         |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -35,8 +35,8 @@ ha_domain: picnic
 
  ## 购物车
 
-此集成提供一个包含购物车内容的列表。该列表以[待办事项列表](/integrations/todo/)的形式提供，也可在 Home Assistant 实例主侧边栏的待办事项列表仪表盘中找到。
+此集成提供一个包含购物车内容的列表。该列表以[待办事项列表](/home-assistant/integrations/todo/)的形式提供，也可在 Home Assistant 实例主侧边栏的待办事项列表仪表盘中找到。
 
-你可以通过在 **添加项目** 字段中输入名称来将产品添加到购物车。与[将产品添加到购物车](/actions/picnic.add_product/)动作一样，Picnic 会搜索该产品并将第一个结果添加到你的购物车。
+你可以通过在 **添加项目** 字段中输入名称来将产品添加到购物车。与[将产品添加到购物车](/home-assistant/actions/picnic.add_product/)动作一样，Picnic 会搜索该产品并将第一个结果添加到你的购物车。
 
 {% include integrations/actions.md %}

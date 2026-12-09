@@ -65,7 +65,7 @@ condition: |
 ## 了解更多
 
 {% include conditions/unavailable_targets.md entities="传感器" %}
-- 如果只需简单的二元检测而无需特定阈值，请使用[检测到一氧化碳](/conditions/air_quality.is_co_detected/)或[一氧化碳已清除](/conditions/air_quality.is_co_cleared/)。
+- 如果只需简单的二元检测而无需特定阈值，请使用[检测到一氧化碳](/home-assistant/conditions/air_quality.is_co_detected/)或[一氧化碳已清除](/home-assistant/conditions/air_quality.is_co_cleared/)。
 
 {% include conditions/try_it.md %}
 

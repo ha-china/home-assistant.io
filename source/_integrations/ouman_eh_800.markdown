@@ -76,7 +76,7 @@ HVAC 动作反映当前的供暖状态：混合阀打开时为 **Heating**（供
 - **Autumn drying outdoor temperature limit**（在主设备上）：秋季干燥激活时的 24 小时平均室外温度阈值。该设置由 H1 和 H2 共享。
 - **H1/H2 Autumn drying setpoint**：秋季干燥激活期间，房间温度（有房间传感器时）或供水温度（无房间传感器时）的提升量。
 
-默认禁用（请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：
+默认禁用（请参阅[启用或禁用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：
 
 - **Trend sampling interval**（在主设备上）：控制器趋势记录器使用的轮询间隔，单位为秒。
 
@@ -101,7 +101,7 @@ HVAC 动作反映当前的供暖状态：混合阀打开时为 **Heating**（供
 - **H1/H2 room temperature setpoint**：目标房间温度。
 - **Return water temperature**、**Accumulator temperature**、**Boiler temperature**（在主设备上，仅当有测量通道分配给该测量时）：可选传感器测量的温度。
 
-还暴露了其他诊断传感器，但默认禁用。如有需要，请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)来启用它们：
+还暴露了其他诊断传感器，但默认禁用。如有需要，请参阅[启用或禁用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)来启用它们：
 
 - **H1/H2 curve supply water temperature**：由供暖曲线得出的供水温度。
 - **H1/H2 delayed room temperature**：经过平滑/延迟处理的房间温度读数。

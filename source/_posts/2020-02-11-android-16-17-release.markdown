@@ -51,7 +51,7 @@ automation:
 
 添加这些自动化之后，只要您的车库门保持打开 30 分钟，您的设备就会收到如下所示的通知：
 
-![显示打开的车库门的通知](/images/blog/2020-02-android-16-17-release/garage.png)
+![显示打开的车库门的通知](/home-assistant/images/blog/2020-02-android-16-17-release/garage.png)
 
 当您按下"关闭车库"按钮时……您的车库门就会关闭！
 

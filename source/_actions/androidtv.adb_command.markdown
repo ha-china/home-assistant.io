@@ -67,7 +67,7 @@ command:
 - 按键命令包括 `POWER`、`SLEEP`、`HOME`、`UP`、`DOWN`、`LEFT`、`RIGHT`、`CENTER`、`BACK` 和 `MENU`。完整列表位于后端 [androidtv](https://github.com/JeffLIrion/python-androidtv) 包中。
 - 使用特殊命令 `GET_PROPERTIES` 可检索 Home Assistant 用于确定设备状态的各种属性。结果会作为动作响应返回，存储在 `adb_response` 属性中，当你想要编写自己的自定义状态检测规则时会很有帮助。
 - 当命令返回输出时，可以从 `adb_response` 属性中读取，例如使用 `{{ state_attr('media_player.fire_tv_living_room', 'adb_response') }}`。
-- 通过 ADB 发送 `UP` 和 `HOME` 之类的按键命令可能较慢。要更快地发送它们，请使用[了解 sendevent](/actions/androidtv.learn_sendevent/) 将按钮按下转换为更快的 `sendevent` 命令。
+- 通过 ADB 发送 `UP` 和 `HOME` 之类的按键命令可能较慢。要更快地发送它们，请使用[了解 sendevent](/home-assistant/actions/androidtv.learn_sendevent/) 将按钮按下转换为更快的 `sendevent` 命令。
 
 {% include actions/try_it.md %}
 

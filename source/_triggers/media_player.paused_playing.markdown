@@ -78,7 +78,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 播放必须保持暂停多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 播放必须保持暂停多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -90,9 +90,9 @@ for:
 
 ## 了解更多
 
-- 此触发器针对暂停状态触发。如果播放完全停止，请改用[媒体播放器停止播放](/triggers/media_player.stopped_playing/)。
+- 此触发器针对暂停状态触发。如果播放完全停止，请改用[媒体播放器停止播放](/home-assistant/triggers/media_player.stopped_playing/)。
 - 处于 `unavailable` 或 `unknown` 状态的媒体播放器，在重新报告受支持的播放状态之前，不会被视为已暂停。
-- 如果你希望在播放重新开始时做出反应，请使用[媒体播放器开始播放](/triggers/media_player.started_playing/)。
+- 如果你希望在播放重新开始时做出反应，请使用[媒体播放器开始播放](/home-assistant/triggers/media_player.started_playing/)。
 
 {% include triggers/try_it.md %}
 

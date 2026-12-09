@@ -8,7 +8,7 @@ ha_domain: weather
 
 {% include integrations/building_block_integration.md %}
 
-要查看天气集成列表，请在集成页面上选择[天气类别](/integrations/#weather)。
+要查看天气集成列表，请在集成页面上选择[天气类别](/home-assistant/integrations/#weather)。
 
 请阅读您所用天气提供商的{% term integration %}文档，了解如何进行设置。
 
@@ -67,7 +67,7 @@ wind_speed_unit: km/h
 
 {% details "使用 get_forecasts 的模板传感器示例" %}
 
-包含每小时天气预报的[模板传感器](/integrations/template#yaml-configuration)示例
+包含每小时天气预报的[模板传感器](/home-assistant/integrations/template#yaml-configuration)示例
 
 ```yaml
 template:

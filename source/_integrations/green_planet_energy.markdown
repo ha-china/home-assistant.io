@@ -34,7 +34,7 @@ ha_domain: green_planet_energy
 
 ### 以图表形式显示即将到来的价格
 
-您可以将 **Get energy prices** 动作与[模板传感器](/integrations/template/)结合使用，创建一个将即将到来的价格数据保存为属性的传感器。这样可以轻松在仪表盘上显示价格图表。
+您可以将 **Get energy prices** 动作与[模板传感器](/home-assistant/integrations/template/)结合使用，创建一个将即将到来的价格数据保存为属性的传感器。这样可以轻松在仪表盘上显示价格图表。
 
 将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 {% include integrations/restart_ha_after_config_inclusion.md %}

@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2023-07/social.png
 ---
-<a href='/integrations/#version/2023.7'><img src='/images/blog/2023-07/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.7'><img src='/home-assistant/images/blog/2023-07/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2023.7！🎉
 
@@ -72,7 +72,7 @@ Home Assistant Core 2023.7！🎉
 
 那么，服务返回数据有什么用呢？它可以用来向设备或服务请求信息。例如，你可以询问 Home Assistant 今天日历上有哪些日程，并利用该服务调用返回的结果创建通知或播报。
 
-<img class="no-shadow" src='/images/blog/2023-07/service-response-example.png' alt='Screenshot showing a response to a service call in the Home Assistant developers tools, listing waste pickup calendar events.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/service-response-example.png' alt='Screenshot showing a response to a service call in the Home Assistant developers tools, listing waste pickup calendar events.'>
 
 在本次发布中，我们加入了两个全新的服务，供你体验服务响应功能：
 
@@ -81,13 +81,13 @@ Home Assistant Core 2023.7！🎉
 
 如果你在自动化中将它们结合起来，那么在早晨，你可以向 Home Assistant 查询今天的日历日程，添加天气信息等内容，通过对话流程发送给 ChatGPT，让它进行总结，并利用该响应向你的手机发送通知。
 
-[@allenporter] 已经在[这个蓝图](/blueprints/blog/2023-07/notify_agent_agenda.yaml)中为你把这些都整合好了：
+[@allenporter] 已经在[这个蓝图](/home-assistant/blueprints/blog/2023-07/notify_agent_agenda.yaml)中为你把这些都整合好了：
 
 {% my blueprint_import badge blueprint_url="https://www.home-assistant.io/blueprints/blog/2023-07/notify_agent_agenda.yaml" %}
 
 这只是一个例子，可能性是无穷无尽的！很期待看到未来还会加入哪些其他富有创意的用例以及带响应的新服务！
 
-[此功能也已加入脚本！](/docs/scripts#stopping-a-script-sequence)
+[此功能也已加入脚本！](/home-assistant/docs/scripts#stopping-a-script-sequence)
 因此，你可以让脚本返回结果，并在自动化中使用该结果。这是让你的脚本更加动态和灵活的好方法。
 
 特别感谢 [@allenporter]，他负责构建了此功能的大部分内容！
@@ -100,13 +100,13 @@ Home Assistant Core 2023.7！🎉
 
 它的外观与开关的实体对话框相似，但增加了一些额外功能，例如请求解锁码，并且在（解）锁时会有精美的动画效果。
 
-<img class="no-shadow" src='/images/blog/2023-07/entity-dialog-lock.gif' alt='Screen recording demonstrating the new lock entity dialog.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/entity-dialog-lock.gif' alt='Screen recording demonstrating the new lock entity dialog.'>
 
 ## 句子触发器
 
-我们的 [Assist](/voice_control/) 正变得越来越强大！这一次，我们在自动化编辑器中添加了一个新的触发器，当向默认的 Assist 对话代理说出某句话时，即可触发自动化。🤯
+我们的 [Assist](/home-assistant/voice_control/) 正变得越来越强大！这一次，我们在自动化编辑器中添加了一个新的触发器，当向默认的 Assist 对话代理说出某句话时，即可触发自动化。🤯
 
-<img class="no-shadow" src='/images/blog/2023-07/sentence-trigger.png' alt='Screenshot of the new sentence trigger that can be used with automations.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/sentence-trigger.png' alt='Screenshot of the new sentence trigger that can be used with automations.'>
 
 基于所说的话创建自动化从未如此简单。在上面的截图中，只要提到"真是一团糟"，客厅的扫地机器人就会被派去开始清理。
 
@@ -114,25 +114,25 @@ Home Assistant Core 2023.7！🎉
 
 这是语音之年的又一力作：为仪表盘卡片新增了一个全新的动作——Assist 动作！
 
-<img class="no-shadow" src='/images/blog/2023-07/assist-action.png' alt='Screenshot showing the new Assist action available in dashboard cards.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/assist-action.png' alt='Screenshot showing the new Assist action available in dashboard cards.'>
 
 通过这个动作，你可以直接从仪表盘打开 Assist，例如使用一个按钮，甚至可以让 Assist 立即开始聆听。
 
-<img class="no-shadow" src='/images/blog/2023-07/assist-action.gif' alt='Screen recording of the new Assist action in use. Shows the normal action and the action that start listening immediately.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/assist-action.gif' alt='Screen recording of the new Assist action in use. Shows the normal action and the action that start listening immediately.'>
 <br /><br />
 这个动作在不少场景下都很有用。例如，如果你有一台壁挂式平板电脑，只需轻触一个按钮，就可以使用此动作打开 Assist 并立即开始聆听。
 
 ## 图像实体
 
-全新实体类型登场：[图像实体](/integrations/image/)。
+全新实体类型登场：[图像实体](/home-assistant/integrations/image/)。
 
-图像实体与[摄像头实体](/integrations/camera/)非常相似，但它提供的不是实时视频流，而是单张图像。例如，提供访客网络 Wi-Fi 凭据的二维码、天气地图、摄像头最近检测到移动物体的图像，或者只是今日可爱猫咪图片！
+图像实体与[摄像头实体](/home-assistant/integrations/camera/)非常相似，但它提供的不是实时视频流，而是单张图像。例如，提供访客网络 Wi-Fi 凭据的二维码、天气地图、摄像头最近检测到移动物体的图像，或者只是今日可爱猫咪图片！
 
-<img class="no-shadow" src='/images/blog/2023-07/image-entity.png' alt='Screenshot of a new image entity more information dialog, showing a QR code in the image.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/image-entity.png' alt='Screenshot of a new image entity more information dialog, showing a QR code in the image.'>
 
 虽然摄像头实体已经提供了类似的功能，但我们希望为这些特定用例打造一个专门的实体。与摄像头实体相比，图像实体更加轻量高效。同时，这也让我们的摄像头实体专注于提供真正的摄像头画面。
 
-[AVM Fritz!Box Tools](/integrations/fritz/)（用于访客网络访问）已支持这一全新实体，如果你想自己构建，[MQTT](/integrations/mqtt/) 和 [Template](/integrations/template/) 集成也已提供支持。
+[AVM Fritz!Box Tools](/home-assistant/integrations/fritz/)（用于访客网络访问）已支持这一全新实体，如果你想自己构建，[MQTT](/home-assistant/integrations/mqtt/) 和 [Template](/home-assistant/integrations/template/) 集成也已提供支持。
 
 ## 能源仪表盘：自给自足率
 
@@ -140,7 +140,7 @@ Home Assistant Core 2023.7！🎉
 
 这个仪表盘显示你的家庭有多高的自给自足程度。你从电网获取的电力越多，该数值就会越低。
 
-<img class="no-shadow" src='/images/blog/2023-07/self-sufficiency.png' alt='Screenshot showing the energy dashboard featuring the new self-sufficiency gauge.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/self-sufficiency.png' alt='Screenshot showing the energy dashboard featuring the new self-sufficiency gauge.'>
 
 提高这一数值的方法是降低从电网获取的电量，例如，在阳光充足、太阳能发电量高的时候使用洗衣机，或者创建自动化，在太阳能发电量低时关闭设备。另一种更彻底的方式是增加更多太阳能电池板或电池储能。
 
@@ -148,11 +148,11 @@ Home Assistant Core 2023.7！🎉
 
 ## 仪表盘中的复制粘贴支持
 
-在上一个版本中，[@karwosts] 为我们的自动化和脚本编辑器添加了出色的[复制粘贴功能](/blog/2023/06/07/release-20236/#copy-n-paste-support-in-the-automation-editor)。这个版本，他带着同样的功能回归，这次是为我们的仪表盘！
+在上一个版本中，[@karwosts] 为我们的自动化和脚本编辑器添加了出色的[复制粘贴功能](/home-assistant/blog/2023/06/07/release-20236/#copy-n-paste-support-in-the-automation-editor)。这个版本，他带着同样的功能回归，这次是为我们的仪表盘！
 
 现在你可以在仪表盘之间、视图之间，甚至嵌套在其他卡片内部剪切、复制和粘贴卡片。这让重新整理仪表盘变得轻松许多！
 
-<img class="no-shadow" src='/images/blog/2023-07/cut-and-paste-card.png' alt='Screenshot showing the new cut and paste options available in the overflow menu of dashboards.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/cut-and-paste-card.png' alt='Screenshot showing the new cut and paste options available in the overflow menu of dashboards.'>
 
 与自动化一样，选中你想剪切或复制的卡片，然后在向仪表盘添加新卡片时，你会看到一个新的粘贴选项。
 
@@ -160,7 +160,7 @@ Home Assistant Core 2023.7！🎉
 
 额外福利：有了点击和……传送，谁还需要拖放呢？当然，开个玩笑；不过，传送确实让事情变得轻松多了！点击位置编号即可为卡片输入新的位置。
 
-<img class="no-shadow" src='/images/blog/2023-07/dashboard-teleport.gif' alt='Screen recording demonstrating clicking the positional number, provides a way to move a card to a different position.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/dashboard-teleport.gif' alt='Screen recording demonstrating clicking the positional number, provides a way to move a card to a different position.'>
 
 [@karwosts]: https://github.com/karwosts
 
@@ -168,17 +168,17 @@ Home Assistant Core 2023.7！🎉
 
 现在你可以在用户个人资料中选择 Home Assistant 界面应使用的时区。这在旅行时，或者例如你在为身处不同时区的亲人管理实例时非常有用。
 
-<img class="no-shadow" src='/images/blog/2023-07/choose-used-timezone-in-ui.png' alt='Screenshot showing a new option in the user profile, that allows you to choose if you want Home Assistant to use the server or your current timezone.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/choose-used-timezone-in-ui.png' alt='Screenshot showing a new option in the user profile, that allows you to choose if you want Home Assistant to use the server or your current timezone.'>
 
 你可以选择使用当前位置的时区，或者使用 Home Assistant 服务器所在的时区。Home Assistant 前端会根据所选时区调整所有日期和时间。
 
 ## 集成仪表盘的迭代改进
 
-在上一个版本中，我们推出了全新的[集成仪表盘和页面](/blog/2023/06/07/release-20236/#integrations-dashboard--pages)，许多用户非常喜欢。不过，我们也收到了一些反馈，因此一直在努力改进。
+在上一个版本中，我们推出了全新的[集成仪表盘和页面](/home-assistant/blog/2023/06/07/release-20236/#integrations-dashboard--pages)，许多用户非常喜欢。不过，我们也收到了一些反馈，因此一直在努力改进。
 
 主要目标是让它看起来不那么繁杂，更加熟悉，并与 Home Assistant 中其他所有界面保持一致。
 
-<img class="no-shadow" src='/images/blog/2023-07/integration-dashboard-improvements.png' alt='Screenshot showing the latest updates and tweaks made to the integrations dashboard, making it less busy.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/integration-dashboard-improvements.png' alt='Screenshot showing the latest updates and tweaks made to the integrations dashboard, making it less busy.'>
 
 现在显示的卡片与 Home Assistant 的其他部分更加一致，完整的集成名称和徽标都可以点击。齿轮、设备和服务的条目已被移除，自定义集成和云服务的指示器也不再遮挡徽标。
 
@@ -188,11 +188,11 @@ Home Assistant Core 2023.7！🎉
 
 现在不会再这样了！😀 如果自动化或脚本出现错误，它现在会显示为不可用状态，并伴有一个红色的、一脸困惑的自动化机器人。
 
-<img class="no-shadow" src='/images/blog/2023-07/broken-automation.png' alt='Screenshot showing the list of automations, with one broken automation in that list.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/broken-automation.png' alt='Screenshot showing the list of automations, with one broken automation in that list.'>
 
 选择这样的自动化，会显示错误消息的详细信息，让你了解发生了什么以及需要修复什么。
 
-<img class="no-shadow" src='/images/blog/2023-07/broken-automation-details.png' alt='Screenshot showing the automation editor displaying a broken automation, including the error message on what is wrong.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/broken-automation-details.png' alt='Screenshot showing the automation editor displaying a broken automation, including the error message on what is wrong.'>
 
 ## 全新的脚本对话框
 
@@ -200,7 +200,7 @@ Home Assistant Core 2023.7！🎉
 
 [@karwosts] 现在为我们的脚本编辑器添加了同样的对话框！🎉
 
-<img class="no-shadow" src='/images/blog/2023-07/new-script-dialog.png' alt='Screenshot of the dialog shown when creating a new script, allowing you to select blueprints as well.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2023-07/new-script-dialog.png' alt='Screenshot of the dialog shown when creating a new script, allowing you to select blueprints as well.'>
 
 能够从蓝图设置脚本非常棒，因为结合全新的[服务响应](#services-can-now-respond)功能，这些脚本变得更加强大，也更适合分享！
 
@@ -230,7 +230,7 @@ Matter 集成进行了不少重大变更。
 最后但同样重要的是：Matter 集成现在支持温控设备了！🎉
 
 <p class='img'>
-<img src='/images/blog/2023-07/matter-climate-nest-thermostat.png'></a>
+<img src='/home-assistant/images/blog/2023-07/matter-climate-nest-thermostat.png'></a>
 作为 Matter 温控设备连接的 Nest 温控器。
 </p>
 
@@ -656,11 +656,11 @@ Matter 集成进行了不少重大变更。
 ## 需要帮助？加入社区！
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以前往的地方。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以前往的地方。
 
-您更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
+您更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
 
 ## 向后不兼容的变更
 
@@ -693,7 +693,7 @@ Bose SoundTouch 集成先前已弃用的 YAML 配置已被移除。
 
 Bose SoundTouch 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#94090]）（[documentation](/integrations/soundtouch)）
+（[@gjohansson-ST] - [#94090]）（[documentation](/home-assistant/integrations/soundtouch)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#94090]: https://github.com/home-assistant/core/pull/94090
@@ -704,7 +704,7 @@ Bose SoundTouch 现在通过 UI 进行配置。任何现有的 YAML 配置已在
 
 在 iOS 上使用 Assist 快捷方式时，即使已设置 OpenAI 或 Google LLM 对话集成，它现在也始终与 Home Assistant 对话代理通信。
 
-（[@balloob] - [#95225]）（[documentation](/integrations/conversation)）
+（[@balloob] - [#95225]）（[documentation](/home-assistant/integrations/conversation)）
 
 [@balloob]: https://github.com/balloob
 [#95225]: https://github.com/home-assistant/core/pull/95225
@@ -718,7 +718,7 @@ Bose SoundTouch 现在通过 UI 进行配置。任何现有的 YAML 配置已在
 - 对于现有设备，调用 Home Assistant 服务仍被允许。
 - 对于新配置的设备，现在必须在选项流程中启用。
 
-（[@bdraco] - [#95143]）（[documentation](/integrations/esphome)）
+（[@bdraco] - [#95143]）（[documentation](/home-assistant/integrations/esphome)）
 
 [@bdraco]: https://github.com/bdraco
 [#95143]: https://github.com/home-assistant/core/pull/95143
@@ -729,7 +729,7 @@ Bose SoundTouch 现在通过 UI 进行配置。任何现有的 YAML 配置已在
 
 使用 `hassio.full_backup` 和 `hassio.partial_backup` 服务创建的备份的默认名称不再是 `""`，而是备份启动的日期和时间（`%Y-%m-%d %H:%M:%S`，例如 "2023-07-05 13:37:42"）。
 
-（[@ludeeus] - [#94468]）（[documentation](/integrations/hassio)）
+（[@ludeeus] - [#94468]）（[documentation](/home-assistant/integrations/hassio)）
 
 [@ludeeus]: https://github.com/ludeeus
 [#94468]: https://github.com/home-assistant/core/pull/94468
@@ -744,7 +744,7 @@ Hyperion 灯的行为已更改：
 
 与 Hyperion 光源无关的外部效果（例如 USB 采集）已从灯实体中移除。要控制它们，请启用相应的默认禁用的开关实体。
 
-（[@Sab44 ] - [#80478]）（[documentation](/integrations/hyperion)）
+（[@Sab44 ] - [#80478]）（[documentation](/home-assistant/integrations/hyperion)）
 
 [@Sab44]: https://github.com/Sab44
 [#80478]: https://github.com/home-assistant/core/pull/80478
@@ -755,7 +755,7 @@ Hyperion 灯的行为已更改：
 
 如果未设置 `initial` 温度、`min_temp` 或 `max_temp`，默认温度将被转换为设定的 `temperature_unit`，如果这不是摄氏度，则转换为系统默认温度单位。
 
-（[@jbouwh] - [#93965]）（[documentation](/integrations/mqtt)）
+（[@jbouwh] - [#93965]）（[documentation](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#93965]: https://github.com/home-assistant/core/pull/93965
@@ -769,7 +769,7 @@ Hyperion 灯的行为已更改：
 
 这也意味着 `power_command_topic` 不再被弃用。
 
-（[@jbouwh] - [#94832]）（[documentation](/integrations/mqtt)）
+（[@jbouwh] - [#94832]）（[documentation](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#94832]: https://github.com/home-assistant/core/pull/94832
@@ -781,7 +781,7 @@ Hyperion 灯的行为已更改：
 `source` 属性的值已更改。我们希望为 `source` 属性显示更用户友好的值，例如用 "Net Radio" 代替 "net_radio"。
 
 如果您有任何依赖于媒体播放器实体的 `source` 状态属性的自动化，则需要更新它们。使用旧的源名称调用 `select_source` 服务仍然可行。
-（[@micha91] - [#74954]）（[documentation](/integrations/yamaha_musiccast)）
+（[@micha91] - [#74954]）（[documentation](/home-assistant/integrations/yamaha_musiccast)）
 
 [@micha91]: https://github.com/micha91
 [#74954]: https://github.com/home-assistant/core/pull/74954
@@ -792,7 +792,7 @@ Hyperion 灯的行为已更改：
 
 属性 `cloudiness` 已被属性 `cloud_coverage` 取代。请更新任何使用此属性的自动化或脚本，以使用新添加的 `cloud_coverage` 属性。
 
-（[@gjohansson-ST] - [#95096]）（[documentation](/integrations/smhi)）
+（[@gjohansson-ST] - [#95096]）（[documentation](/home-assistant/integrations/smhi)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#95096]: https://github.com/home-assistant/core/pull/95096
@@ -805,7 +805,7 @@ Slack 集成先前已弃用的 YAML 配置已被移除。
 
 Slack 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#94106]）（[documentation](/integrations/slack)）
+（[@gjohansson-ST] - [#94106]）（[documentation](/home-assistant/integrations/slack)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#94106]: https://github.com/home-assistant/core/pull/94106
@@ -818,7 +818,7 @@ Xbox 集成先前已弃用的 YAML 配置已被移除。
 
 Xbox 现在通过 UI 进行配置。任何现有的 YAML 配置已在之前的版本中导入，现在可以安全地从您的 YAML 配置文件中移除。
 
-（[@gjohansson-ST] - [#94094]）（[documentation](/integrations/xbox)）
+（[@gjohansson-ST] - [#94094]）（[documentation](/home-assistant/integrations/xbox)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#94094]: https://github.com/home-assistant/core/pull/94094
@@ -831,7 +831,7 @@ Honeywell(JE/Jasco) 39358 和 Enbrighten(GE/Jasco) 55258 墙装风扇控制器�
 
 这可能会影响将风扇速度设置为特定百分比的脚本或自动化。
 
-（[@jgrieger1] - [#92371]）（[documentation](/integrations/zwave_js)）
+（[@jgrieger1] - [#92371]）（[documentation](/home-assistant/integrations/zwave_js)）
 
 [@jgrieger1]: https://github.com/jgrieger1
 [#92371]: https://github.com/home-assistant/core/pull/92371
@@ -858,4 +858,4 @@ Honeywell(JE/Jasco) 39358 和 Enbrighten(GE/Jasco) 55258 墙装风扇控制器�
 
 ## 所有变更
 
-当然，本版本还包含更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2023.7 完整更新日志](/changelogs/core-2023.7)
+当然，本版本还包含更多内容。您可以在这里找到所有变更的列表：[Home Assistant Core 2023.7 完整更新日志](/home-assistant/changelogs/core-2023.7)

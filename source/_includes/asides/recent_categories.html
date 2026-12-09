@@ -6,8 +6,8 @@
   <ul class="divided">
     {% for category in recent_categories limit: 10 %}
       {% assign category_link = category | downcase %}
-      <li><a href="/blog/categories/{{ category_link }}/">{{ category | replace: '-', ' '}} <span class="count">{{ site.categories[category] | size }}</span></a></li>
+      <li><a href="/home-assistant/blog/categories/{{ category_link }}/">{{ category | replace: '-', ' '}} <span class="count">{{ site.categories[category] | size }}</span></a></li>
     {% endfor %}
-    <li><a href="/blog/categories/announcements/">查看所有分类</a></li>
+    <li><a href="/home-assistant/blog/categories/announcements/">查看所有分类</a></li>
   </ul>
 </section>

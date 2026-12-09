@@ -56,7 +56,7 @@ behavior:
 for:
   description: >
     割草机必须保持空闲多长时间后触发器才触发。接受时长值，
-    例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,7 +69,7 @@ for:
 ## 了解更多
 
 - 此触发器仅在割草机从已知状态变为空闲状态时触发。如果割草机从 `unavailable` 或 `unknown` 恢复，该恢复不会触发此触发器。
-- 暂停的割草机不是空闲状态：它仍有待恢复的任务。对于中断的运行，请使用[割草机暂停割草](/triggers/lawn_mower.paused_mowing/)触发器。
+- 暂停的割草机不是空闲状态：它仍有待恢复的任务。对于中断的运行，请使用[割草机暂停割草](/home-assistant/triggers/lawn_mower.paused_mowing/)触发器。
 - 并非所有割草机都会报告空闲状态。请检查你的集成支持的状态。
 
 {% include triggers/try_it.md %}

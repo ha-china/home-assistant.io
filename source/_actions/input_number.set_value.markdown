@@ -59,7 +59,7 @@ value:
 ## 了解更多
 
 - 该值必须位于您为输入数字配置的 `min` 和 `max` 范围内，并且遵循配置的 `step`。
-- 如果输入数字具有设备类别（device class），请以状态显示的单位输入该值。Home Assistant 会将其转换为辅助元素自身的单位。更多信息，请参见[单位转换](/integrations/input_number/#unit-conversion)。
+- 如果输入数字具有设备类别（device class），请以状态显示的单位输入该值。Home Assistant 会将其转换为辅助元素自身的单位。更多信息，请参见[单位转换](/home-assistant/integrations/input_number/#unit-conversion)。
 
 {% include actions/try_it.md %}
 

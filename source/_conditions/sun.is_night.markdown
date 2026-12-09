@@ -9,7 +9,7 @@ related_conditions:
   - sun.is_morning_twilight
 ---
 
-**夜晚**（It is night）条件在真正的黑暗时段通过：当太阳位于地平线以下 18° 或更深时，即天文暮色也已结束、天空完全变暗的时刻。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)来计算这一点。
+**夜晚**（It is night）条件在真正的黑暗时段通过：当太阳位于地平线以下 18° 或更深时，即天文暮色也已结束、天空完全变暗的时刻。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)来计算这一点。
 
 当您希望自动化（automation）仅在深夜运行，而不仅仅是在日落后运行时，可以使用此条件。例如，将状态灯调至最低亮度，或者运行一个只有天空完全变暗时才有意义的观星场景（scene）。
 
@@ -37,8 +37,8 @@ condition: |
 ## 了解更多
 
 - 此条件不使用目标（target）。它会检查您配置的家庭位置处的太阳状态。
-- 这里的夜晚指太阳位于 -18° 或更低的高度角（天文暮色结束）。这比[太阳已落山](/conditions/sun.is_set/)更严格，后者在暮色期间也会通过。
-- 在夏季的高纬度地区，太阳可能永远不会降到 -18° 以下。在这些日子里，此条件永远不会通过。当太阳完全不落山时，[太阳已落山](/conditions/sun.is_set/)也会出现同样的情况。
+- 这里的夜晚指太阳位于 -18° 或更低的高度角（天文暮色结束）。这比[太阳已落山](/home-assistant/conditions/sun.is_set/)更严格，后者在暮色期间也会通过。
+- 在夏季的高纬度地区，太阳可能永远不会降到 -18° 以下。在这些日子里，此条件永远不会通过。当太阳完全不落山时，[太阳已落山](/home-assistant/conditions/sun.is_set/)也会出现同样的情况。
 
 {% include conditions/try_it.md %}
 

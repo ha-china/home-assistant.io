@@ -141,7 +141,7 @@ Z-Wave 节点在 Home Assistant 中表示为一个设备（device），因此此
 - 如果所有选定节点都没有该参数，则条件在保存时会被拒绝，因此参数编号中的拼写错误会立即显现，而不是默默地永远不通过。
 - 拥有该参数但值不同的节点只是不匹配。
 - 当所有选定设备都无法解析为 Z-Wave 节点时，条件不会通过。无法再解析的设备被视为未解析，并会导致 **All** 失败。
-- 要更改参数而不是测试它，请使用 [`zwave_js.set_config_parameter`](/integrations/zwave_js/#action-zwave_jsset_config_parameter) 动作（action）。
+- 要更改参数而不是测试它，请使用 [`zwave_js.set_config_parameter`](/home-assistant/integrations/zwave_js/#action-zwave_jsset_config_parameter) 动作（action）。
 
 {% include conditions/try_it.md %}
 

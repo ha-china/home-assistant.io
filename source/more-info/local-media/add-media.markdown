@@ -8,7 +8,7 @@ related:
     title: 从媒体浏览器中识别媒体源
 ---
 
-Home Assistant 内置了一个媒体浏览器，可用于浏览、查看和播放本地媒体文件。此功能在 {% term "Home Assistant Operating System" %} 和 {% term "Home Assistant Container" %} 上可用。您可以在侧边栏的 {% my media_browser title="**媒体** > **我的媒体**" %} 中找到它。有关浏览和播放媒体的更多信息，请参阅 [媒体源](/integrations/media_source/) 集成。
+Home Assistant 内置了一个媒体浏览器，可用于浏览、查看和播放本地媒体文件。此功能在 {% term "Home Assistant Operating System" %} 和 {% term "Home Assistant Container" %} 上可用。您可以在侧边栏的 {% my media_browser title="**媒体** > **我的媒体**" %} 中找到它。有关浏览和播放媒体的更多信息，请参阅 [媒体源](/home-assistant/integrations/media_source/) 集成。
 
 在 {% term "Home Assistant Operating System" %} 上，媒体文件夹会自动创建并可直接使用。在 {% term "Home Assistant Container" %} 上，您需要在启动容器时将一个卷挂载到 `/media`。
 
@@ -55,7 +55,7 @@ Home Assistant 内置了一个媒体浏览器，可用于浏览、查看和播�
 
 如果您正在运行 {% term "Home Assistant Operating System" %}，可以使用 **Samba share** 应用进行批量文件传输。此方法适合使用电脑的文件资源管理器（File Explorer、macOS Finder 或 Linux 文件管理器）一次传输大文件或大量文件。
 
-1. 要安装并使用 Samba share 应用，请按照[安装和使用 Samba share 应用](/common-tasks/os/#installing-and-using-the-samba-share-app)中的说明操作。
+1. 要安装并使用 Samba share 应用，请按照[安装和使用 Samba share 应用](/home-assistant/common-tasks/os/#installing-and-using-the-samba-share-app)中的说明操作。
 2. 设置完成后，您可以在文件资源管理器中通过拖放将媒体文件复制或移动到您的设备上。
 3. 您还可以创建文件夹来整理您的媒体。
 

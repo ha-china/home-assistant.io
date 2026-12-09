@@ -16,7 +16,7 @@ related_functions:
 
 `from_hex` 过滤器将十六进制字符串转换为字节（bytes）对象。输入字符串中的每两个十六进制字符会被转换为一个字节。例如，"48656c6c6f" 会解码为表示 "Hello" 的字节。
 
-在处理以十六进制字符串表示二进制数据的物联网（IoT）{% term devices %}和协议时，这非常有用。许多 BLE（低功耗蓝牙）{% term sensors %}、Zigbee 设备和串口协议都以十六进制字符串的形式报告数据。`from_hex` 过滤器将这些十六进制字符串转换为字节，之后你可以使用 [`unpack`](/template-functions/unpack/) 进一步处理以提取数值，或将其解码为文本字符串。
+在处理以十六进制字符串表示二进制数据的物联网（IoT）{% term devices %}和协议时，这非常有用。许多 BLE（低功耗蓝牙）{% term sensors %}、Zigbee 设备和串口协议都以十六进制字符串的形式报告数据。`from_hex` 过滤器将这些十六进制字符串转换为字节，之后你可以使用 [`unpack`](/home-assistant/template-functions/unpack/) 进一步处理以提取数值，或将其解码为文本字符串。
 
 {% include template_functions/usage.md %}
 
@@ -47,7 +47,7 @@ value:
 ## 背景知识
 
 - 输入必须包含偶数个十六进制字符。长度为奇数的字符串会引发错误。
-- 结果是原始字节。可以使用 [`string`](/template-functions/string/) 管道处理为文本，或使用 [`unpack`](/template-functions/unpack/) 处理为数值。
+- 结果是原始字节。可以使用 [`string`](/home-assistant/template-functions/string/) 管道处理为文本，或使用 [`unpack`](/home-assistant/template-functions/unpack/) 处理为数值。
 - 输入带有 `0x` 前缀会引发错误；请先去掉前缀。
 
 {% include template_functions/try_it.md %}
@@ -56,7 +56,7 @@ value:
 
 ### 将十六进制传感器值解码为整数
 
-使用 [`unpack`](/template-functions/unpack/) 将来自传感器的十六进制字符串转换为整数。
+使用 [`unpack`](/home-assistant/template-functions/unpack/) 将来自传感器的十六进制字符串转换为整数。
 
 {% example %}
 template: '{{ "04d2" | from_hex | unpack(">H") }}'

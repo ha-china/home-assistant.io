@@ -9,9 +9,9 @@ comments: true
 categories: Z-Wave
 og_image: /images/blog/2025-10-z-wave-portable/art.png
 ---
-<img src='/images/blog/2025-10-z-wave-portable/art.png' style='border: 0;box-shadow: none;' alt="Portable Z-Wave">
+<img src='/home-assistant/images/blog/2025-10-z-wave-portable/art.png' style='border: 0;box-shadow: none;' alt="Portable Z-Wave">
 
-上个月，我们发布了 [Home Assistant Connect ZWA-2](/blog/2025/08/13/home-assistant-connect-zwa-2)，这是我们对最佳 Z-Wave 适配器的诠释。[从](https://www.theverge.com/tech/759542/home-assistant-connect-zwa-2-z-wave-long-range-antenna)[各方](https://www.xda-developers.com/home-assistant-connect-zwa-2-review/)[评测](https://youtu.be/vEsLghjVCo4?si=qSnGQ9aso8ZBGGiF)[来看](https://youtu.be/AyE0_6N21h4?si=TuuZ_O4yZLcP40oT)，我们似乎达到了目标 😎。今天，我们宣布推出一款全新的实验性固件，让你能用这款终极 Z-Wave 适配器做更多事情。
+上个月，我们发布了 [Home Assistant Connect ZWA-2](/home-assistant/blog/2025/08/13/home-assistant-connect-zwa-2)，这是我们对最佳 Z-Wave 适配器的诠释。[从](https://www.theverge.com/tech/759542/home-assistant-connect-zwa-2-z-wave-long-range-antenna)[各方](https://www.xda-developers.com/home-assistant-connect-zwa-2-review/)[评测](https://youtu.be/vEsLghjVCo4?si=qSnGQ9aso8ZBGGiF)[来看](https://youtu.be/AyE0_6N21h4?si=TuuZ_O4yZLcP40oT)，我们似乎达到了目标 😎。今天，我们宣布推出一款全新的实验性固件，让你能用这款终极 Z-Wave 适配器做更多事情。
 
 我是 [Keith](https://github.com/kbx81)，[Nabu Casa](https://www.nabucasa.com/) 的高级软硬件工程师，你可能也通过 ESPHome 项目的工作认识我。如果你还不了解，Nabu Casa 是 Open Home Foundation 的商业合作伙伴，也是帮助打造官方 Home Assistant 硬件的组织。
 
@@ -24,7 +24,7 @@ og_image: /images/blog/2025-10-z-wave-portable/art.png
 ## 快速上手
 
 <p class="img">
-    <img src="/images/blog/2025-10-z-wave-portable/poe-adapter.jpg" alt="Home Assistant Connect ZWA-2 connected to a Waveshare ESP32-S3-ETH">
+    <img src="/home-assistant/images/blog/2025-10-z-wave-portable/poe-adapter.jpg" alt="Home Assistant Connect ZWA-2 connected to a Waveshare ESP32-S3-ETH">
     Home Assistant Connect ZWA-2 连接到 Waveshare ESP32-S3-ETH
 </p>
 <div class="alert">
@@ -36,7 +36,7 @@ og_image: /images/blog/2025-10-z-wave-portable/art.png
 - **Wi-Fi** \- 新固件将安装到 Connect ZWA-2 上，并使用其内置的 Wi-Fi 芯片通过网络进行通信。  
 - **PoE** \- 新固件将安装到一块[支持以太网供电（PoE）的外部开发板](https://www.amazon.com/dp/B0DKJ5VXC9)上；Connect ZWA-2 将使用其原厂固件，并通过 USB 插入这个新设备。
 
-首先，在安装此新固件之前，请务必[备份你的 Z-Wave 网络](/integrations/zwave_js/#backing-up-your-z-wave-network)，并确保你的 Home Assistant 实例运行 2025.10.2 或更高版本。只有在完成这些步骤之后，才应使用 [Portable Z-Wave 工具箱网站](https://toolbox.openhomefoundation.org/home-assistant-connect-zwa-2/)。工具箱的向导将引导你完成安装设备并将其连接到网络的整个过程。安装完成后，它应该会加入你的网络，并被 Home Assistant 中的 ESPHome 和 Z-Wave 集成同时发现。
+首先，在安装此新固件之前，请务必[备份你的 Z-Wave 网络](/home-assistant/integrations/zwave_js/#backing-up-your-z-wave-network)，并确保你的 Home Assistant 实例运行 2025.10.2 或更高版本。只有在完成这些步骤之后，才应使用 [Portable Z-Wave 工具箱网站](https://toolbox.openhomefoundation.org/home-assistant-connect-zwa-2/)。工具箱的向导将引导你完成安装设备并将其连接到网络的整个过程。安装完成后，它应该会加入你的网络，并被 Home Assistant 中的 ESPHome 和 Z-Wave 集成同时发现。
 
 这款固件在我们的实验室和家庭环境中已被证明运行良好，但现实世界是另一回事；你的本地网络和 Z-Wave 网络的表现可能会有所不同。因此，我们正在寻求你的反馈。如果你尝试了它，请通过在下方留言告诉我们你的体验——无论好坏，无论简短还是冗长。我们非常想知道如何以及在哪些方面可以改进它\！
 
@@ -53,12 +53,12 @@ og_image: /images/blog/2025-10-z-wave-portable/art.png
 为了实现这一切，我们[为 ESPHome 添加了 Z-Wave 支持](https://next.esphome.io/components/zwave_proxy/)，使其能够与 Z-Wave 芯片通信。随后，我们添加了让 Home Assistant 和 Z-Wave JS 通过 ESPHome 与 Z-Wave 适配器通信的能力。由于这项工作是开源的，它不应仅限于我们的 Connect ZWA-2。理论上，它应该能与任何连接到 ESP32 的经过认证的 Z-Wave 适配器配合工作。不过，在支持其他适配器之前，我们希望先确保它在 Connect ZWA-2 上运行稳定。
 
 <p class="img">
-    <img src="/images/blog/2025-10-z-wave-portable/with-wifi.png" alt="Home Assistant Connect ZWA-2 using the built-in Wi-Fi chip">
+    <img src="/home-assistant/images/blog/2025-10-z-wave-portable/with-wifi.png" alt="Home Assistant Connect ZWA-2 using the built-in Wi-Fi chip">
     Home Assistant 通过 ZWA-2 集成的 Wi-Fi 芯片连接。
 </p>
 
 <p class="img">
-    <img src="/images/blog/2025-10-z-wave-portable/with-poe.png" alt="Home Assistant Connect ZWA-2 using POE via an adapter">
+    <img src="/home-assistant/images/blog/2025-10-z-wave-portable/with-poe.png" alt="Home Assistant Connect ZWA-2 using POE via an adapter">
     Home Assistant 通过 PoE 模块连接到 ZWA-2。
 </p>
 
@@ -80,7 +80,7 @@ Wi-Fi 非常方便，但价值百万美元的问题是：**它会对你的 Z-Wav
 
 ## 致谢
 
-这个项目由 Nabu Casa 与 Open Home Foundation 的以下人员合作完成。如果没有 [Home Assistant Link 订阅者](/cloud/)（前身为 Home Assistant Cloud）以及关心 Z-Wave 并购买了 Home Assistant Connect ZWA-2 的用户的支持，这一切都不可能实现。谢谢你们\！
+这个项目由 Nabu Casa 与 Open Home Foundation 的以下人员合作完成。如果没有 [Home Assistant Link 订阅者](/home-assistant/cloud/)（前身为 Home Assistant Cloud）以及关心 Z-Wave 并购买了 Home Assistant Connect ZWA-2 的用户的支持，这一切都不可能实现。谢谢你们\！
 
 感谢 Z-Wave JS 的创始人 Dominic 迅速加入这个项目，为 Z-Wave JS 添加支持，并构建了浏览器安装工具。
 

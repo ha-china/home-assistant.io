@@ -9,7 +9,7 @@ related_triggers:
   - sun.dusk
 ---
 
-**蓝光时刻开始**触发器在蓝光时刻开始时触发。蓝光时刻是黎明前和日落后天空呈现浓郁蓝色的较深暮光时段。蓝光时刻是太阳高度角位于地平线以下 6° 到 4° 之间的时段，紧接在黄金时刻（golden hour）之后。你可以对早晨的蓝光时刻、傍晚的蓝光时刻或两者都做出反应。Home Assistant 会根据你的[家庭位置](/docs/configuration/basic/)为每一天计算确切时间。
+**蓝光时刻开始**触发器在蓝光时刻开始时触发。蓝光时刻是黎明前和日落后天空呈现浓郁蓝色的较深暮光时段。蓝光时刻是太阳高度角位于地平线以下 6° 到 4° 之间的时段，紧接在黄金时刻（golden hour）之后。你可以对早晨的蓝光时刻、傍晚的蓝光时刻或两者都做出反应。Home Assistant 会根据你的[家庭位置](/home-assistant/docs/configuration/basic/)为每一天计算确切时间。
 
 可以用它在天色变暗时打开花园或小径照明，在太阳完全落下后启动一个宁静的傍晚场景，或为这段短暂的蓝光时段营造氛围。
 
@@ -98,7 +98,7 @@ offset:
 
 - 此触发器不使用目标。它应用于你配置的家庭位置处的太阳。
 - 蓝光时刻是太阳高度角位于 -6° 到 -4° 之间的时段。早晨，太阳升到 -6° 时开始；傍晚，太阳降到 -4°（黄金时刻结束处）时开始。
-- 要对蓝光时刻结束的时刻做出反应，请使用 [Blue hour ended](/triggers/sun.blue_hour_ended/)。对于蓝光时刻之外稍暖的光线，请使用 [Golden hour started](/triggers/sun.golden_hour_started/)。
+- 要对蓝光时刻结束的时刻做出反应，请使用 [Blue hour ended](/home-assistant/triggers/sun.blue_hour_ended/)。对于蓝光时刻之外稍暖的光线，请使用 [Golden hour started](/home-assistant/triggers/sun.golden_hour_started/)。
 - 蓝光时刻的长度随年份和纬度变化。在极地附近，它可能持续更长时间，或在某些日子不出现。当它不出现时，触发器当天不会触发。
 
 {% include triggers/try_it.md %}

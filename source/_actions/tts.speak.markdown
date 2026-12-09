@@ -83,14 +83,14 @@ options:
   type: map
 {% endoptions_yaml %}
 
-`options` 设置可以包含[首选音频设置](/integrations/tts/#preferred-audio-settings)，以及文本转语音实体支持的其他设置，例如语音或语速。请查阅您的文本转语音集成的文档，了解它接受的设置。
+`options` 设置可以包含[首选音频设置](/home-assistant/integrations/tts/#preferred-audio-settings)，以及文本转语音实体支持的其他设置，例如语音或语速。请查阅您的文本转语音集成的文档，了解它接受的设置。
 
 {% include actions/targets.md %}
 
 ## 了解更多
 
-- 缓存会存储已合成的语音结果，这样下次播放相同消息时速度更快。更多详情，请参阅[缓存部分](/integrations/tts/#cache)。
-- 如果媒体播放器无法播放提供程序生成的音频格式，请在 `options` 中设置[首选音频设置](/integrations/tts/#preferred-audio-settings)来进行转换。
+- 缓存会存储已合成的语音结果，这样下次播放相同消息时速度更快。更多详情，请参阅[缓存部分](/home-assistant/integrations/tts/#cache)。
+- 如果媒体播放器无法播放提供程序生成的音频格式，请在 `options` 中设置[首选音频设置](/home-assistant/integrations/tts/#preferred-audio-settings)来进行转换。
 
 {% include actions/try_it.md %}
 

@@ -21,7 +21,7 @@ Home Assistant 支持以下设备系列：
 {% important %}
 FRITZ!Box 需要在 **Home Network** > **Network** > **Network settings** > **Access Settings in the Home Network** 下同时启用 TR-064（_Permit access for apps_）和 UPnP（_Transmit status information over UPnP_）协议，Home Assistant 才能登录并读取设备信息。
 
-要使用 [dial](/actions/fritz.dial/) 动作，还必须在 **Telephony** > **Calls** > **Click to Dial** 下启用 FRITZ!Box 的点击拨号服务。
+要使用 [dial](/home-assistant/actions/fritz.dial/) 动作，还必须在 **Telephony** > **Calls** > **Click to Dial** 下启用 FRITZ!Box 的点击拨号服务。
 {% endimportant %}
 
 ### 凭据
@@ -112,7 +112,7 @@ FRITZ!Box Tools 集成提供以下主要功能：
 - **Download link rate** 和 **Upload link rate**：设备与 FRITZ!Box 之间的当前链路速度，默认单位为 Mbit/s。仅适用于 Wi-Fi 设备。
 - **Max download link rate** 和 **Max upload link rate**：连接所支持的最高链路速度，默认单位为 Mbit/s。适用于 Wi-Fi 和 LAN 设备。
 
-这些是诊断类传感器，[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。只有当您的 FRITZ!Box 提供 mesh 信息时才会创建它们。如果您的 FRITZ!Box 不支持 mesh，或者您使用[旧发现方法](#enable-old-discovery-method)，则不会创建这些传感器。当设备断开连接时，其链路传感器将显示为未知。
+这些是诊断类传感器，[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。只有当您的 FRITZ!Box 提供 mesh 信息时才会创建它们。如果您的 FRITZ!Box 不支持 mesh，或者您使用[旧发现方法](#enable-old-discovery-method)，则不会创建这些传感器。当设备断开连接时，其链路传感器将显示为未知。
 
 ### 端口转发开关
 
@@ -193,7 +193,7 @@ automation:
 
 ## 故障排除
 
-无论如何，在报告问题时，请启用[调试日志记录](/docs/configuration/troubleshooting/#enabling-debug-logging)，重启集成，一旦问题再次出现，立即停止调试日志记录（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请同时下载[诊断数据](/docs/configuration/troubleshooting/#download-diagnostics)。如果您已收集了调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)，重启集成，一旦问题再次出现，立即停止调试日志记录（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请同时下载[诊断数据](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)。如果您已收集了调试日志和诊断数据，请在问题报告中一并提供。
 
 ### FRITZ!Repeater 的身份验证失败
 

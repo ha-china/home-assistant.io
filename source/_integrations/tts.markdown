@@ -19,7 +19,7 @@ related:
 
 {% include integrations/building_block_integration.md %}
 
-查看所有使用此构建模块的 [TTS 集成](/integrations/#text-to-speech)，了解在自动化中使用它的方法。如果您正在使用 Home Assistant 语音助手 [Assist](/voice_control/)，它在回复您时会使用 TTS。另一种使用 TTS 的方式是使用 [TTS with Home Assistant Link](https://www.nabucasa.com/config/tts/)。
+查看所有使用此构建模块的 [TTS 集成](/home-assistant/integrations/#text-to-speech)，了解在自动化中使用它的方法。如果您正在使用 Home Assistant 语音助手 [Assist](/home-assistant/voice_control/)，它在回复您时会使用 TTS。另一种使用 TTS 的方式是使用 [TTS with Home Assistant Link](https://www.nabucasa.com/config/tts/)。
 
 ## 文本转语音状态
 
@@ -40,7 +40,7 @@ related:
 
 每个 TTS 平台生成的音频采样格式各不相同，并不总是与所有媒体播放器兼容。TTS 集成构建模块支持通过 `speak` 或 `say` 动作的 `options` 选项来配置首选目标音频格式。
 
-当目标实体平台不支持其中一个或全部指定的首选音频格式设置时，TTS 集成构建模块会使用 [FFmpeg 集成](/integrations/ffmpeg)来执行音频转码（有关任何支持的设置及其相关支持值，请参阅具体平台文档）。
+当目标实体平台不支持其中一个或全部指定的首选音频格式设置时，TTS 集成构建模块会使用 [FFmpeg 集成](/home-assistant/integrations/ffmpeg)来执行音频转码（有关任何支持的设置及其相关支持值，请参阅具体平台文档）。
 
 可用的首选音频设置（均为可选）包括：
 

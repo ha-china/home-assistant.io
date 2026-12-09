@@ -9,10 +9,10 @@ Home Assistant 拥有互联网上规模最大、最活跃的智能家居社区�
 
 如果你刚刚安装了 Home Assistant，却无法在浏览器中打开它或登录，请先从这些指南开始：
 
-- [Home Assistant 入门](/getting-started/onboarding/)：首次打开 Home Assistant，创建你的所有者账户，并完成初始设置。
-- [安装问题故障排查](/installation/troubleshooting/)：解决当 `http://homeassistant.local/` 或 `http://homeassistant.local:8123/` 无法打开时的连接问题，包括如何查找和使用设备的 IP 地址。
-- [救命，我被锁在外面了！](/docs/locked_out/)：如果你已经创建了账户但忘记了用户名或密码，请重新获得访问权限。
-- [通用故障排查](/docs/troubleshooting_general/)：从配置错误、恢复模式或启动问题中恢复。
+- [Home Assistant 入门](/home-assistant/getting-started/onboarding/)：首次打开 Home Assistant，创建你的所有者账户，并完成初始设置。
+- [安装问题故障排查](/home-assistant/installation/troubleshooting/)：解决当 `http://homeassistant.local/` 或 `http://homeassistant.local:8123/` 无法打开时的连接问题，包括如何查找和使用设备的 IP 地址。
+- [救命，我被锁在外面了！](/home-assistant/docs/locked_out/)：如果你已经创建了账户但忘记了用户名或密码，请重新获得访问权限。
+- [通用故障排查](/home-assistant/docs/troubleshooting_general/)：从配置错误、恢复模式或启动问题中恢复。
 
 ## 沟通渠道
 
@@ -26,7 +26,7 @@ Home Assistant 拥有互联网上规模最大、最活跃的智能家居社区�
 
 ## 缺陷与功能请求
 
-你在 Home Assistant 安装中发现问题了吗？请报告它。报告问题便于跟踪，并确保问题得到修复。有关更多详细信息，请参阅[报告问题](/help/reporting_issues/)页面。
+你在 Home Assistant 安装中发现问题了吗？请报告它。报告问题便于跟踪，并确保问题得到修复。有关更多详细信息，请参阅[报告问题](/home-assistant/help/reporting_issues/)页面。
 
 - [功能请求](https://github.com/orgs/home-assistant/discussions)（请勿在问题跟踪器中发布功能请求。谢谢！）
 - [Home Assistant Core 问题跟踪器](https://github.com/home-assistant/core/issues)
@@ -52,7 +52,7 @@ Home Assistant 拥有互联网上规模最大、最活跃的智能家居社区�
 - [Home Assistant 支持入门——在 Home Assistant 中浏览](https://www.youtube.com/watch?v=dRfk9JAlPJk)（幻灯片）——2016 年 6 月
 - [唤醒你的家：Python 与物联网](https://www.youtube.com/watch?v=Cfasc9EgbMU&list=PLKsVm4cWHDQB9JBcD7_ZfNcvC6xx47QHT&index=1)，于 PyCon 2016——2016 年 6 月
 
-在寻找[讨论要点](/help/talking-points/)或[冷知识](/help/trivia/)？
+在寻找[讨论要点](/home-assistant/help/talking-points/)或[冷知识](/home-assistant/help/trivia/)？
 
 ### 媒体报道
 

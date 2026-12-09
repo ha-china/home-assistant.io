@@ -49,7 +49,7 @@ action: |
 
 - 由于此操作会切换当前状态，当你不需要预先知道开关是开还是关时，可以使用它。
 - 如果你同时针对多个开关，每个开关都会被单独切换。原本处于开启状态的开关会关闭，原本处于关闭状态的开关会开启。
-- 如果你需要特定的结果，请改用[打开开关](/actions/switch.turn_on/)或[关闭开关](/actions/switch.turn_off/)。
+- 如果你需要特定的结果，请改用[打开开关](/home-assistant/actions/switch.turn_on/)或[关闭开关](/home-assistant/actions/switch.turn_off/)。
 
 {% include actions/try_it.md %}
 

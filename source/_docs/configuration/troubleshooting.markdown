@@ -11,11 +11,11 @@ related:
 
 在我们深入常见问题之前，请确保你知道自己的配置目录在哪里。Home Assistant 启动时会打印出它正在使用的配置目录。
 
-每当集成或配置选项产生警告时，该警告都会存储在[日志](/integrations/logger/#viewing-logs)中。
+每当集成或配置选项产生警告时，该警告都会存储在[日志](/home-assistant/integrations/logger/#viewing-logs)中。
 
 ## 我的集成没有显示出来
 
-当某个集成没有显示出来时，可能有多种不同情况。在尝试以下任何步骤之前，请务必查看[日志](/integrations/logger/#viewing-logs)，看看是否有与你正在尝试设置的集成相关的错误。
+当某个集成没有显示出来时，可能有多种不同情况。在尝试以下任何步骤之前，请务必查看[日志](/home-assistant/integrations/logger/#viewing-logs)，看看是否有与你正在尝试设置的集成相关的错误。
 
 如果你的配置文件中存在错误条目，可以使用下面的配置检查命令来帮助找出它们。
 
@@ -23,8 +23,8 @@ related:
 
 Home Assistant 最常见的问题之一，是 {% term "`configuration.yaml`" %} 或其他配置文件无效。要找出问题，请在 {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %} > **检查配置** 下检查你的配置。你也可以从命令行运行配置检查：
 
-- [Home Assistant Operating System](/common-tasks/os/#running-a-configuration-check-from-the-cli)
-- [Home Assistant Container](/common-tasks/container/#configuration-check)
+- [Home Assistant Operating System](/home-assistant/common-tasks/os/#running-a-configuration-check-from-the-cli)
+- [Home Assistant Container](/home-assistant/common-tasks/container/#configuration-check)
 
 {% details "Home Assistant reports an invalid configuration" %}
 
@@ -39,7 +39,7 @@ Home Assistant 最常见的问题之一，是 {% term "`configuration.yaml`" %} 
 ##### 解决方法
 
 1. 打开错误中提到的文件，并转到它提到的行。
-2. 将配置与该集成的文档进行比较。你可以在[集成页面](/integrations/)上找到该文档。
+2. 将配置与该集成的文档进行比较。你可以在[集成页面](/home-assistant/integrations/)上找到该文档。
    - 如果缺少必需设置，请添加它。
    - 如果某个选项无效，请检查其拼写。错误通常会提示你原本想用的选项。
 3. 如果你不确定 {% term YAML %} 结构是否正确，请使用在线工具检查，例如 [YAML 在线解析器](https://yaml-online-parser.appspot.com/) 或 [YAML 验证器](https://codebeautify.org/yaml-validator/)。要了解常见的 YAML 错误，请阅读 SaltStack 编写的 [YAML IDIOSYNCRASIES](https://docs.saltproject.io/en/latest/topics/troubleshooting/yaml_idiosyncrasies.html)。其中的示例专门针对 SaltStack，但它们很好地解释了 YAML 问题。
@@ -104,7 +104,7 @@ sensor:
    - 要找出导致该错误的集成，请在完整错误中查找类似 `custom_components/<name>/`（用于自定义集成）或 `homeassistant/components/<name>/`（用于内置集成）的路径。
 2. 检查该集成的 {% term YAML %} 配置是否有错误，例如值放错位置或值类型错误。将其与该集成的文档进行比较。
 3. 如果它是自定义集成，请将其更新到最新版本。如果错误仍然存在，请向该自定义集成的作者报告。
-4. 如果它是内置集成，并且你的配置看起来正确，请[报告问题](/help/reporting_issues/)，并附上日志中的错误。
+4. 如果它是内置集成，并且你的配置看起来正确，请[报告问题](/home-assistant/help/reporting_issues/)，并附上日志中的错误。
 
 {% enddetails %}
 
@@ -122,8 +122,8 @@ sensor:
 
 1. 确保 Home Assistant 已连接到互联网。
 2. 重启 Home Assistant，并检查问题是否仍然存在。
-3. 如果仍然存在，请查看[日志](/integrations/logger/#viewing-logs)，了解有关该错误的更多详细信息。
-4. 如果找不到原因，请[报告问题](/help/reporting_issues/)，并附上日志中的错误。
+3. 如果仍然存在，请查看[日志](/home-assistant/integrations/logger/#viewing-logs)，了解有关该错误的更多详细信息。
+4. 如果找不到原因，请[报告问题](/home-assistant/help/reporting_issues/)，并附上日志中的错误。
 
 {% enddetails %}
 
@@ -140,16 +140,16 @@ sensor:
 ##### 解决方法
 
 1. [检查该集成的健康状况](#checking-the-health-of-an-integration)。
-2. 查看[日志](/integrations/logger/#viewing-logs)，了解与该集成相关的错误。
+2. 查看[日志](/home-assistant/integrations/logger/#viewing-logs)，了解与该集成相关的错误。
    - 要获取更多详细信息，请为该集成[开启调试日志记录](#enabling-debug-logging)。
 3. 查看该集成文档页面上的故障排查部分。
-4. 如果找不到原因，请[报告问题](/help/reporting_issues/)，并附上日志。
+4. 如果找不到原因，请[报告问题](/home-assistant/help/reporting_issues/)，并附上日志。
 
 {% enddetails %}
 
 #### 多个文件
 
-如果你的设置使用多个文件，请确保指针正确，并且文件的格式有效。理解不同类型的 `!include` 以及每个文件的内容应如何组织很重要——有关将配置拆分为多个文件的各种方法的更多信息，请参见[此处](/docs/configuration/splitting_configuration)。
+如果你的设置使用多个文件，请确保指针正确，并且文件的格式有效。理解不同类型的 `!include` 以及每个文件的内容应如何组织很重要——有关将配置拆分为多个文件的各种方法的更多信息，请参见[此处](/home-assistant/docs/configuration/splitting_configuration)。
 
 ```yaml
 light: !include devices/lights.yaml
@@ -190,11 +190,11 @@ sensor: !include devices/sensors.yaml
 
 实体名称不得以下划线开头或结尾。如果你从 UI 使用其他字符创建实体，Home Assistant 会验证名称。如果你直接在 {% term YAML %} 文件中更改名称，那么 Home Assistant 可能不会为该实体生成错误。但是，尝试使用该实体会生成错误（也可能静默失败）。
 
-有关如何更改实体名称的说明，请参阅[自定义实体](/docs/configuration/customizing-entities/)一节。
+有关如何更改实体名称的说明，请参阅[自定义实体](/home-assistant/docs/configuration/customizing-entities/)一节。
 
 ## 使用 AI 进行故障排查
 
-AI 可以帮助你查明某个 {% term integration %} 为什么无法工作。你可以在 {% term Assist %} 中向 {% term "conversation agent" %} 提问，或向 {% term "AI app" %}（例如 Claude 或 ChatGPT）提问。借助 **Home Assistant** 的 {% term "AI tools" %} 集合，对话代理或 AI 应用可以读取你的日志、集成状态以及有关你系统的信息。你可以按照[调试日志和诊断](#debug-logs-and-diagnostics)中的步骤检查答案。AI 还可以帮助你配置 Home Assistant。有关详细信息，请参阅[使用 AI 配置 Home Assistant](/common-tasks/general/configuring-with-ai/)。
+AI 可以帮助你查明某个 {% term integration %} 为什么无法工作。你可以在 {% term Assist %} 中向 {% term "conversation agent" %} 提问，或向 {% term "AI app" %}（例如 Claude 或 ChatGPT）提问。借助 **Home Assistant** 的 {% term "AI tools" %} 集合，对话代理或 AI 应用可以读取你的日志、集成状态以及有关你系统的信息。你可以按照[调试日志和诊断](#debug-logs-and-diagnostics)中的步骤检查答案。AI 还可以帮助你配置 Home Assistant。有关详细信息，请参阅[使用 AI 配置 Home Assistant](/home-assistant/common-tasks/general/configuring-with-ai/)。
 
 {% important %}
 **共享敏感信息的风险**
@@ -203,19 +203,19 @@ AI 可以帮助你查明某个 {% term integration %} 为什么无法工作。�
 
 为避免这种情况：
 
-- 提问前，请检查日志中包含什么。有关详细信息，请参阅[日志中的敏感信息](/common-tasks/general/logs/#sensitive-information-in-logs)。
+- 提问前，请检查日志中包含什么。有关详细信息，请参阅[日志中的敏感信息](/home-assistant/common-tasks/general/logs/#sensitive-information-in-logs)。
 - 在不需要调试日志记录时将其关闭。调试日志通常包含更多敏感信息。
-- 使用本地 AI 模型。这样你的日志就不会离开你的网络。例如，使用来自 [Ollama](/integrations/ollama/) 的对话代理，它在你家中的计算机上运行 AI 模型。对于 AI 应用，请参阅[向 AI 应用提问](#asking-an-ai-app)。
+- 使用本地 AI 模型。这样你的日志就不会离开你的网络。例如，使用来自 [Ollama](/home-assistant/integrations/ollama/) 的对话代理，它在你家中的计算机上运行 AI 模型。对于 AI 应用，请参阅[向 AI 应用提问](#asking-an-ai-app)。
 {% endimportant %}
 
 ### 在 Assist 中向对话代理提问
 
-你可以在 Home Assistant 的 Assist 对话框中向对话代理提问。**Home Assistant** AI 工具还可以在不先询问你的情况下更改内容。例如，它们可以重新加载集成或执行动作。有关详细信息，请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。
+你可以在 Home Assistant 的 Assist 对话框中向对话代理提问。**Home Assistant** AI 工具还可以在不先询问你的情况下更改内容。例如，它们可以重新加载集成或执行动作。有关详细信息，请参阅 [AI 工具集](/home-assistant/integrations/llm/#sets-of-ai-tools)。
 
 先决条件：
 
 - Home Assistant 中的管理员账户。
-- 一个其对话代理使用 **Home Assistant** AI 工具集的助手。有关步骤，请参阅[为 Home Assistant AI 工具设置单独的助手](/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools)。
+- 一个其对话代理使用 **Home Assistant** AI 工具集的助手。有关步骤，请参阅[为 Home Assistant AI 工具设置单独的助手](/home-assistant/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools)。
 
 要在 Assist 中向对话代理提问：
 
@@ -227,11 +227,11 @@ AI 可以帮助你查明某个 {% term integration %} 为什么无法工作。�
 4. 可选：要查看对话代理查看了什么，请在答案上方选择 **显示详情**。
    - 结果：详情会列出对话代理使用的 AI 工具，以及它得到的结果。
 5. 在根据答案采取行动之前，请先检查答案。
-   - 对话代理可能会出错。请将其答案与[日志](/common-tasks/general/logs/)进行比较。
+   - 对话代理可能会出错。请将其答案与[日志](/home-assistant/common-tasks/general/logs/)进行比较。
 
 ### 向 AI 应用提问
 
-你也可以向 {% term "AI app" %} 提问。例如，你可以询问 Claude、ChatGPT、Claude Code、Codex 或 OpenCode。AI 应用通过 [Model Context Protocol](/integrations/mcp_server/) 集成连接到 Home Assistant。然后，它使用与对话代理相同的 AI 工具。
+你也可以向 {% term "AI app" %} 提问。例如，你可以询问 Claude、ChatGPT、Claude Code、Codex 或 OpenCode。AI 应用通过 [Model Context Protocol](/home-assistant/integrations/mcp_server/) 集成连接到 Home Assistant。然后，它使用与对话代理相同的 AI 工具。
 
 要让日志保留在你的网络中，请使用带有本地 AI 模型的 AI 应用。例如，OpenCode 可以使用你家中计算机上 Ollama 服务器中的模型。有关步骤，请参阅 Ollama 文档中的 [OpenCode](https://docs.ollama.com/integrations/opencode)。
 
@@ -243,16 +243,16 @@ AI 可以帮助你查明某个 {% term integration %} 为什么无法工作。�
 要向 AI 应用提问：
 
 1. 将你的 AI 应用连接到 Home Assistant，并使用管理员账户登录。
-   - 有关步骤，请参阅 Model Context Protocol 文档中的[先决条件](/integrations/mcp_server/#prerequisites)和[客户端配置](/integrations/mcp_server/#client-configuration)。
+   - 有关步骤，请参阅 Model Context Protocol 文档中的[先决条件](/home-assistant/integrations/mcp_server/#prerequisites)和[客户端配置](/home-assistant/integrations/mcp_server/#client-configuration)。
    - 使用 **主 URL**。各个单独的 URL 会忽略集成的配置选项，包括 **只读**。
    - AI 应用需要 **Home Assistant** AI 工具集。当你启用该集成时，主 URL 会包含它。如果你之前已设置好，请检查 **公开所有 AI 工具** 是否已开启，或 **AI 工具** 下是否已选择 **Home Assistant**。
-2. 可选：要阻止 AI 应用更改任何内容，请开启 **只读**。有关详细信息，请参阅[配置选项](/integrations/mcp_server/#configuration-options)。
+2. 可选：要阻止 AI 应用更改任何内容，请开启 **只读**。有关详细信息，请参阅[配置选项](/home-assistant/integrations/mcp_server/#configuration-options)。
    - 此选项仅适用于主 URL。各个单独的 URL 会忽略它。
    - 结果：AI 应用仍然可以读取你的日志，但无法更改任何内容。例如，它无法重新加载集成或执行动作。
 3. 在 AI 应用中描述问题，并询问其原因。
    - 例如，询问“为什么我的集成不工作？”或“日志中有哪些错误？”
 4. 在根据答案采取行动之前，请先检查答案。
-   - AI 应用可能会出错。请将其答案与[日志](/common-tasks/general/logs/)进行比较。
+   - AI 应用可能会出错。请将其答案与[日志](/home-assistant/common-tasks/general/logs/)进行比较。
 
 ## 检查集成的健康状况
 
@@ -291,8 +291,8 @@ Home Assistant 会在启动期间设置所有集成。当所有集成都已设�
 1. 在 Home Assistant 启动时，在 **Home Assistant 正在启动** 消息中选择 {% icon "mdi:information-outline" %} **启动详情**。
    - 对话框会显示此刻正在设置哪些集成，以及已用时间。
    - 启动后，它会显示最慢的集成以及设置失败的集成。
-   - 有关详细信息，请参阅[跟踪 Home Assistant 的启动过程](/more-info/system-information/#following-the-startup-of-home-assistant)。
-2. 如果启动已经完成，请检查[集成启动时间](/more-info/system-information/#viewing-integration-startup-times)。
+   - 有关详细信息，请参阅[跟踪 Home Assistant 的启动过程](/home-assistant/more-info/system-information/#following-the-startup-of-home-assistant)。
+2. 如果启动已经完成，请检查[集成启动时间](/home-assistant/more-info/system-information/#viewing-integration-startup-times)。
 3. 对于启动缓慢或设置失败的集成，请[检查其健康状况](#checking-the-health-of-an-integration)。
    - 它通常会等待没有响应的设备或服务。请检查该设备是否已开启并连接到你的网络。
 4. 如果原因仍不明确，请为该集成[开启调试日志记录](#enabling-debug-logging)，然后重启 Home Assistant。调试日志记录会在下一次启动期间保持开启。
@@ -316,7 +316,7 @@ Home Assistant 会在启动期间设置所有集成。当所有集成都已设�
 2. 选择 **菜单** {% icon "mdi:dots-vertical" %} > **启用调试日志记录**。
    - 结果：集成页面会显示 **调试日志记录已启用**。
 3. 让问题再次出现。如果你想在重现问题时实时跟踪消息，请参阅[查看集成的实时日志](#viewing-the-live-log-of-an-integration)。
-   - 例如，运行失败的自动化、使用没有响应的设备，或再次[添加该集成](/getting-started/integration/#adding-integrations)。
+   - 例如，运行失败的自动化、使用没有响应的设备，或再次[添加该集成](/home-assistant/getting-started/integration/#adding-integrations)。
 4. 要获取日志，请继续执行[禁用调试日志记录并下载日志](#disabling-debug-logging-and-downloading-the-log)。
 
 ### 禁用调试日志记录并下载日志
@@ -349,7 +349,7 @@ Home Assistant 会在启动期间设置所有集成。当所有集成都已设�
 
 ### 在 YAML 中设置日志级别
 
-从 UI 启用的调试日志记录是临时的。它会在第二次重启后自动关闭。要让调试日志记录保持开启，或设置某个集成所用库的日志级别，请在 {% term "`configuration.yaml`" %} 文件中设置日志级别。有关步骤，请参阅 [Logger 集成](/integrations/logger/)。
+从 UI 启用的调试日志记录是临时的。它会在第二次重启后自动关闭。要让调试日志记录保持开启，或设置某个集成所用库的日志级别，请在 {% term "`configuration.yaml`" %} 文件中设置日志级别。有关步骤，请参阅 [Logger 集成](/home-assistant/integrations/logger/)。
 
 ### 下载诊断信息
 

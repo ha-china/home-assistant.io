@@ -9,7 +9,7 @@ description: "在计时器被取消时触发。"
 
 {% include triggers/ui_header.md %}
 
-前提条件：必须有一个集成提供[计时器列表实体（entity）](/integrations/timer_list/)。
+前提条件：必须有一个集成提供[计时器列表实体（entity）](/home-assistant/integrations/timer_list/)。
 
 <!-- textlint-disable terminology -->
 
@@ -50,13 +50,13 @@ trigger: |
 当触发器触发时，它会提供：
 
 - `trigger.entity_id`：计时器列表的实体 ID。
-- `trigger.timer`：发生变化的项目的完整[计时器详情](/integrations/timer_list/#timer-details)。
+- `trigger.timer`：发生变化的项目的完整[计时器详情](/home-assistant/integrations/timer_list/#timer-details)。
 
-有关所有触发器共享的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
+有关所有触发器共享的数据，请参阅[模板中的触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)。
 
 ## 了解更多
 
-- 取消计时器不会触发[计时器完成](/triggers/timer_list.timer_finished/)。移除计时器是单独的操作，不会触发此触发器。
+- 取消计时器不会触发[计时器完成](/home-assistant/triggers/timer_list.timer_finished/)。移除计时器是单独的操作，不会触发此触发器。
 - 该触发器会对目标列表中的每个匹配计时器作出响应。它没有计时器 ID 或名称过滤器。请使用带有 `trigger.timer.timer_id` 或 `trigger.timer.name` 的模板条件，将自动化限制为单个计时器。
 - 实体的 `unavailable` 或 `unknown` 状态变化不会触发此项目触发器。
 

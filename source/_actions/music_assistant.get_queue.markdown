@@ -77,7 +77,7 @@ username:
 
 此动作返回目标播放器的队列详情，以实体 ID 为键。每个条目包含队列中当前和下一个条目及其元数据。
 
-此示例将当前播放曲目的名称存储在一个[输入文本](/integrations/input_text/)辅助元素中，然后你可以在仪表盘上显示它：
+此示例将当前播放曲目的名称存储在一个[输入文本](/home-assistant/integrations/input_text/)辅助元素中，然后你可以在仪表盘上显示它：
 
 {% example %}
 script: |

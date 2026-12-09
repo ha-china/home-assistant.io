@@ -43,7 +43,7 @@ EUR 是市场价格的基础货币。如果你选择其他货币，可以在 `Ex
 数据每小时整点从 **Nord Pool** API 轮询一次，以确保价格传感器显示正确的价格。
 
 如果由于没有网络连接或 API 出现故障而无法进行轮询，它将等待并重试几次，然后才会失败。
-如果用户已经解决了连接问题，可以使用 [`homeassistant.update_entity`](/integrations/homeassistant/#action-update-entity) 动作稍后手动重试。
+如果用户已经解决了连接问题，可以使用 [`homeassistant.update_entity`](/home-assistant/integrations/homeassistant/#action-update-entity) 动作稍后手动重试。
 
 ## 故障排除
 
@@ -77,7 +77,7 @@ EUR 是市场价格的基础货币。如果你选择其他货币，可以在 `Ex
 - 低谷 2（Off-peak 2）指从晚上 8 点到午夜期间的平均价格。
 
 <p class='img'>
-  <img src='/images/integrations/nordpool/nordpool-blocks.png' alt='Time blocks'>
+  <img src='/home-assistant/images/integrations/nordpool/nordpool-blocks.png' alt='Time blocks'>
 </p>
 
 | 传感器                          | 类型              | 描述                                                                       |
@@ -117,7 +117,7 @@ EUR 是市场价格的基础货币。如果你选择其他货币，可以在 `Ex
 下面的模板获取当前价格属性，添加 0.1293 EUR 作为固定费用，并加上 21% 的增值税。
 
 <p class='img'>
-  <img src='/images/integrations/nordpool/nordpool_create_template.png' alt='Screenshot: Create template sensor'>
+  <img src='/home-assistant/images/integrations/nordpool/nordpool_create_template.png' alt='Screenshot: Create template sensor'>
 </p>
 
 ### YAML 模板
@@ -150,7 +150,7 @@ template:
 {% endnote %}
 
 {% tip %}
-你可以通过在[工具](/docs/tools/dev-tools/)中使用动作来获取你的 `config_entry`：使用其中一个 Nord Pool 动作并查看 YAML。
+你可以通过在[工具](/home-assistant/docs/tools/dev-tools/)中使用动作来获取你的 `config_entry`：使用其中一个 Nord Pool 动作并查看 YAML。
 {% endtip %}
 
 ```yaml
@@ -187,7 +187,7 @@ template:
 ```
 
 <p class='img'>
-  <img src='/images/integrations/nordpool/nordpool_tomorrow_lowest_price.png' alt='Screenshot: Trigger template: Tomorrow lowest price'>
+  <img src='/home-assistant/images/integrations/nordpool/nordpool_tomorrow_lowest_price.png' alt='Screenshot: Trigger template: Tomorrow lowest price'>
 </p>
 
 ### 能源仪表盘
@@ -195,7 +195,7 @@ template:
 要在 **Energy** 仪表盘中使用 Nordpool 集成，在配置电网用电和产电时，请使用 **Use an entity with current price** 选项。
 
 <p class='img'>
-  <img src='/images/integrations/nordpool/nordpool_energy_dashboard.png' alt='Screenshot: Create template sensor'>
+  <img src='/home-assistant/images/integrations/nordpool/nordpool_energy_dashboard.png' alt='Screenshot: Create template sensor'>
 </p>
 
 ## 移除集成

@@ -8,7 +8,7 @@ ha_category: About Home Assistant
 
 您可以将 Home Assistant 的 {% term devices %} 暴露给：
 
-- [Apple Home](/integrations/homekit/)，这样您就可以在 iPhone、iPad 或 Mac 上的“家庭”应用中控制它们，并询问 Siri。
+- [Apple Home](/home-assistant/integrations/homekit/)，这样您就可以在 iPhone、iPad 或 Mac 上的“家庭”应用中控制它们，并询问 Siri。
 - [Google Home](https://www.nabucasa.com/config/google_assistant/)，这样您就可以在 Google Home 应用中控制它们，并询问 Google Assistant。
 - [Amazon Alexa](https://www.nabucasa.com/config/amazon_alexa/)，这样您就可以通过支持 Alexa 的扬声器和显示屏来控制它们。
 
@@ -16,7 +16,7 @@ ha_category: About Home Assistant
 
 了解更多：
 
-- [Apple HomeKit Bridge](/integrations/homekit/)
+- [Apple HomeKit Bridge](/home-assistant/integrations/homekit/)
 - [通过 Home Assistant Link 使用 Google Home](https://www.nabucasa.com/config/google_assistant/)
 - [通过 Home Assistant Link 使用 Amazon Alexa](https://www.nabucasa.com/config/amazon_alexa/)
-- [浏览所有集成](/integrations/)
+- [浏览所有集成](/home-assistant/integrations/)

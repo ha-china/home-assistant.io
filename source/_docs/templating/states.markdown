@@ -51,7 +51,7 @@ Attributes:
 
 ## 读取状态
 
-[`states`](/template-functions/states/) 函数返回实体的当前状态。你将实体 ID 作为文本传给它。
+[`states`](/home-assistant/template-functions/states/) 函数返回实体的当前状态。你将实体 ID 作为文本传给它。
 
 {% example %}
 template: |
@@ -88,13 +88,13 @@ Home Assistant 有两个特殊的状态值用于处理出错的情况：
 
 如果你请求一个根本不存在的实体，也会得到文本 `unknown`。
 
-依赖实时值的模板应该优雅地处理这些情况。添加数字回退值（`| float(0)`）可以解决大多数数学问题。对于判断逻辑，请使用 [`has_value`](/template-functions/has_value/)（下文介绍）。
+依赖实时值的模板应该优雅地处理这些情况。添加数字回退值（`| float(0)`）可以解决大多数数学问题。对于判断逻辑，请使用 [`has_value`](/home-assistant/template-functions/has_value/)（下文介绍）。
 
 ## 读取属性
 
 属性携带关于实体的额外细节。灯具有亮度和颜色的属性。天气实体有预报数据的属性。媒体播放器有当前曲目的属性。
 
-要读取属性，请使用 [`state_attr`](/template-functions/state_attr/)：
+要读取属性，请使用 [`state_attr`](/home-assistant/template-functions/state_attr/)：
 
 {% example %}
 template: |
@@ -114,17 +114,17 @@ output: "192"
 
 ## 读取状态对象
 
-[`states`](/template-functions/states/) 只返回文本形式的状态。要读取关于实体的更多信息，请使用其状态对象：`states.` 后跟实体 ID，例如 `states.sensor.outdoor_temperature`。
+[`states`](/home-assistant/template-functions/states/) 只返回文本形式的状态。要读取关于实体的更多信息，请使用其状态对象：`states.` 后跟实体 ID，例如 `states.sensor.outdoor_temperature`。
 
 状态对象具有以下属性：
 
 - `state`: The state, as text.
 - `state_with_unit`: The state followed by its unit, such as `22.5 °C`. For sensors, the value is rounded the way Home Assistant shows it. Only available in templates.
 - `attributes`: The attributes, such as `attributes.brightness`.
-- `name`: The full name of the entity. By default, it includes the device name if the entity belongs to a device. To get only the entity name, use [`entity_name`](/template-functions/entity_name/). For an entity without a [unique ID](/faq/unique_id/), `entity_name` returns the same value as `name`.
+- `name`: The full name of the entity. By default, it includes the device name if the entity belongs to a device. To get only the entity name, use [`entity_name`](/home-assistant/template-functions/entity_name/). For an entity without a [unique ID](/home-assistant/faq/unique_id/), `entity_name` returns the same value as `name`.
 - `entity_id`, `domain`, and `object_id`: The entity ID, and its two parts. For `sensor.outdoor_temperature`, the domain is `sensor` and the object ID is `outdoor_temperature`.
 - `last_changed`, `last_updated`, and `last_reported`: When the state last changed, when the state or attributes last changed, and when the entity last reported its state. All three are in UTC.
-- `context`: The [context](/docs/configuration/state_object/#context) of the state, which tells you what caused the change.
+- `context`: The [context](/home-assistant/docs/configuration/state_object/#context) of the state, which tells you what caused the change.
 
 {% example %}
 template: |
@@ -132,11 +132,11 @@ template: |
 output: "It is 22.5 °C outside."
 {% endexample %}
 
-如果实体不存在，状态对象为 `none`。读取其某个属性会得到空结果，但进一步读取，例如 `.attributes.unit_of_measurement`，会导致错误。请先检查是否为 `none`，例如，{% jinja %}{% if states.sensor.outdoor_temperature is not none %}{% endjinja %}。如果只需要读取状态或属性，`states()` 和 `state_attr()` 更安全。有关所有细节，请参阅[状态对象](/docs/configuration/state_object/#state-object)。
+如果实体不存在，状态对象为 `none`。读取其某个属性会得到空结果，但进一步读取，例如 `.attributes.unit_of_measurement`，会导致错误。请先检查是否为 `none`，例如，{% jinja %}{% if states.sensor.outdoor_temperature is not none %}{% endjinja %}。如果只需要读取状态或属性，`states()` 和 `state_attr()` 更安全。有关所有细节，请参阅[状态对象](/home-assistant/docs/configuration/state_object/#state-object)。
 
 ## 检查状态
 
-你可以使用 `==` 比较状态，但有一个专门的函数更简洁，并且能毫无意外地处理缺失的实体：[`is_state`](/template-functions/is_state/)。
+你可以使用 `==` 比较状态，但有一个专门的函数更简洁，并且能毫无意外地处理缺失的实体：[`is_state`](/home-assistant/template-functions/is_state/)。
 
 {% example %}
 template: |
@@ -146,7 +146,7 @@ output: "True"
 
 这读起来很自然：“`light.kitchen` 的状态是否等于 `on`？”。答案是 `True` 或 `False`。
 
-对于属性也有一个对应的函数 [`is_state_attr`](/template-functions/is_state_attr/)：
+对于属性也有一个对应的函数 [`is_state_attr`](/home-assistant/template-functions/is_state_attr/)：
 
 {% example %}
 template: |
@@ -154,7 +154,7 @@ template: |
 output: "True"
 {% endexample %}
 
-而 [`has_value`](/template-functions/has_value/) 检查实体是否具有可用的状态（不是 `unknown` 或 `unavailable`）：
+而 [`has_value`](/home-assistant/template-functions/has_value/) 检查实体是否具有可用的状态（不是 `unknown` 或 `unavailable`）：
 
 {% example %}
 template: |
@@ -166,7 +166,7 @@ template: |
 output: "It is 22.5°C outside."
 {% endexample %}
 
-每当你想在仪表盘或通知中显示友好的消息而不是“unavailable”时，都可以使用 [`has_value`](/template-functions/has_value/)。
+每当你想在仪表盘或通知中显示友好的消息而不是“unavailable”时，都可以使用 [`has_value`](/home-assistant/template-functions/has_value/)。
 
 ## 获取实体列表
 
@@ -178,7 +178,7 @@ template: |
 output: "There are 12 lights in total."
 {% endexample %}
 
-将其与 [`selectattr`](/template-functions/selectattr/) 结合使用，可以将列表过滤为你关心的内容。[`selectattr`](/template-functions/selectattr/) 可以读作“选择此属性等于此值的实体”：
+将其与 [`selectattr`](/home-assistant/template-functions/selectattr/) 结合使用，可以将列表过滤为你关心的内容。[`selectattr`](/home-assistant/template-functions/selectattr/) 可以读作“选择此属性等于此值的实体”：
 
 {% example %}
 template: |
@@ -195,25 +195,25 @@ output: |
 
 ## 模板更新的频率
 
-自动更新的模板，例如[模板实体](/integrations/template/)或 Markdown 卡片中的模板，会在其使用的实体发生更改时重新渲染。为了保持轻量，Home Assistant 限制了使用许多实体的模板重新渲染的频率：
+自动更新的模板，例如[模板实体](/home-assistant/integrations/template/)或 Markdown 卡片中的模板，会在其使用的实体发生更改时重新渲染。为了保持轻量，Home Assistant 限制了使用许多实体的模板重新渲染的频率：
 
 - 遍历所有状态的模板，例如 `states | selectattr('state', 'eq', 'unavailable') | list | count`，最多每分钟重新渲染一次。仅对所有实体计数的模板，例如 `states | count`，不受限制。它只在添加或删除实体时重新渲染。
 - 遍历某个域中所有实体的模板，例如 `states.light`，最多每秒重新渲染一次。
 - 对模板中直接提到的实体的更改，例如 `states('sensor.outdoor_temperature')` 中的实体，总是会让模板立即重新渲染。
 
-有关详细信息，以及如何使用触发器（trigger）避免此限制，请参阅[更新速率限制](/integrations/template/#rate-limiting-updates)。
+有关详细信息，以及如何使用触发器（trigger）避免此限制，请参阅[更新速率限制](/home-assistant/integrations/template/#rate-limiting-updates)。
 
 ## 按区域、设备、标签或楼层查找实体
 
 Home Assistant 提供了一系列函数，用于按你的组织方式查找分组的实体：
 
-- [`area_entities`](/template-functions/area_entities/) 返回某个{% term area %}（area）中的每个实体。
-- [`device_entities`](/template-functions/device_entities/) 返回与某个{% term device %}（device）关联的每个实体。
-- [`label_entities`](/template-functions/label_entities/) 返回带有给定{% term label %}（label）的每个实体。
-- [`floor_entities`](/template-functions/floor_entities/) 返回某个{% term floor %}（floor）上的每个实体。
-- [`integration_entities`](/template-functions/integration_entities/) 返回由给定{% term integration %}（integration）创建的每个实体。
+- [`area_entities`](/home-assistant/template-functions/area_entities/) 返回某个{% term area %}（area）中的每个实体。
+- [`device_entities`](/home-assistant/template-functions/device_entities/) 返回与某个{% term device %}（device）关联的每个实体。
+- [`label_entities`](/home-assistant/template-functions/label_entities/) 返回带有给定{% term label %}（label）的每个实体。
+- [`floor_entities`](/home-assistant/template-functions/floor_entities/) 返回某个{% term floor %}（floor）上的每个实体。
+- [`integration_entities`](/home-assistant/template-functions/integration_entities/) 返回由给定{% term integration %}（integration）创建的每个实体。
 
-每个函数都有对应的反向函数（例如，[`area_devices`](/template-functions/area_devices/) 列出某个区域中的设备）。请在参考文档中浏览[区域](/template-functions/areas/)、[设备](/template-functions/devices/)、[楼层](/template-functions/floors/)和[标签](/template-functions/labels/)类别以查看完整集合。
+每个函数都有对应的反向函数（例如，[`area_devices`](/home-assistant/template-functions/area_devices/) 列出某个区域中的设备）。请在参考文档中浏览[区域](/home-assistant/template-functions/areas/)、[设备](/home-assistant/template-functions/devices/)、[楼层](/home-assistant/template-functions/floors/)和[标签](/home-assistant/template-functions/labels/)类别以查看完整集合。
 
 下面是如何列出卧室中已打开的灯：
 
@@ -233,7 +233,7 @@ output: |
 
 ## `this` 变量（在模板实体中）
 
-当你编写定义[模板实体](/integrations/template/)的模板时，`this` 指的是实体本身。当实体需要读取自身的状态或属性而不想硬编码其实体 ID 时，这很有用。例如，下面的传感器在室外传感器不可用时保持其上一个值：
+当你编写定义[模板实体](/home-assistant/integrations/template/)的模板时，`this` 指的是实体本身。当实体需要读取自身的状态或属性而不想硬编码其实体 ID 时，这很有用。例如，下面的传感器在室外传感器不可用时保持其上一个值：
 
 {% example %}
 automation: |
@@ -250,15 +250,15 @@ automation: |
 output: "22.5 (the last value, while the outdoor sensor is unavailable)"
 {% endexample %}
 
-该传感器有单位，因此其状态必须是数字。在它获得值之前，`this.state` 是 `unknown`，因此 [`float(none)`](/template-functions/float/) 会将其转换为 `none`。
+该传感器有单位，因此其状态必须是数字。在它获得值之前，`this.state` 是 `unknown`，因此 [`float(none)`](/home-assistant/template-functions/float/) 会将其转换为 `none`。
 
-读取自身实体的模板会在该实体更改时重新渲染。如果模板每次都更改该值，例如一个给自己的状态加一的计数器，它会不断自我更新。Home Assistant 会检测到这种循环，停止它，并记录一条“Template loop detected”警告。要计数某些内容，请改用[计数器（counter）](/integrations/counter/)辅助元素。
+读取自身实体的模板会在该实体更改时重新渲染。如果模板每次都更改该值，例如一个给自己的状态加一的计数器，它会不断自我更新。Home Assistant 会检测到这种循环，停止它，并记录一条“Template loop detected”警告。要计数某些内容，请改用[计数器（counter）](/home-assistant/integrations/counter/)辅助元素。
 
 `this` 仅在 Home Assistant 知道模板属于哪个实体的情况下才存在。这意味着模板实体和某些自动化上下文中可用，但在{% my tools_template title="**设置** > **工具** > **模板**" %}中的**模板编辑器**中不可用。
 
 ## `trigger` 变量（在自动化中）
 
-当自动化运行时，它会接收一个 `trigger` 变量，其中包含导致其运行的原因的详细信息。具体字段取决于{% term trigger %}（trigger）类型；[自动化触发器变量](/docs/automation/trigger-data/)页面列出了所有这些字段。
+当自动化运行时，它会接收一个 `trigger` 变量，其中包含导致其运行的原因的详细信息。具体字段取决于{% term trigger %}（trigger）类型；[自动化触发器变量](/home-assistant/docs/automation/trigger-data/)页面列出了所有这些字段。
 
 {% example %}
 automation: |
@@ -277,10 +277,10 @@ automation: |
 output: "Front door was opened at 14:32."
 {% endexample %}
 
-`last_changed` 是 UTC 时间，因此示例在格式化之前使用 [`as_local`](/template-functions/as_local/) 将其转换为你本地的时区。
+`last_changed` 是 UTC 时间，因此示例在格式化之前使用 [`as_local`](/home-assistant/template-functions/as_local/) 将其转换为你本地的时区。
 
 ## 后续步骤
 
-- 结合这些工具的现成示例位于[常见模板模式](/docs/templating/patterns/)页面。
-- 状态和实体函数的完整列表在[模板函数参考](/template-functions/)中。
-- 当模板没有给你预期的结果时，请参阅[调试模板](/docs/templating/debugging/)。
+- 结合这些工具的现成示例位于[常见模板模式](/home-assistant/docs/templating/patterns/)页面。
+- 状态和实体函数的完整列表在[模板函数参考](/home-assistant/template-functions/)中。
+- 当模板没有给你预期的结果时，请参阅[调试模板](/home-assistant/docs/templating/debugging/)。

@@ -53,7 +53,7 @@ trigger: |
 
 此触发器不包含待办事项列表的先前状态或新状态。被移除的事项已不在列表中，因此只有它们的 ID 可用。
 
-有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
+有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)。
 
 ## 背景知识
 

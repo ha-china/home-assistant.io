@@ -14,7 +14,7 @@ ha_domain: madvr
 
 ## 遥控器
 
-madVR Envy 遥控平台将为该设备创建一个[遥控器（remote）](/integrations/remote/)实体。此实体允许您通过 [remote.send_command](/integrations/remote/) 动作发送以下命令。
+madVR Envy 遥控平台将为该设备创建一个[遥控器（remote）](/home-assistant/integrations/remote/)实体。此实体允许您通过 [remote.send_command](/home-assistant/integrations/remote/) 动作发送以下命令。
 
 命令结构使用与[官方文档](https://madvrenvy.com/wp-content/uploads/EnvyIpControl.pdf?r=113a)相同的关键字，并简单地将相应的命令发送到设备。更多细节和用法请参阅官方文档。
 
@@ -98,7 +98,7 @@ target:
 - `Outgoing frame rate`：输出视频信号的帧率。
 - `Outgoing resolution`：输出视频信号的分辨率。
 
-以下传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
+以下传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
 
 - `Aspect ratio integer`：以整数比例表示的宽高比。
 - `Aspect ratio name`：当前宽高比的名称。

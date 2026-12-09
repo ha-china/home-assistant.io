@@ -169,7 +169,7 @@ automation: |
 #### 解决方法
 
 1. 确保为该集成选择的红外发射器在 Home Assistant 中可用。
-2. 确保发射器对准设备的红外接收器，并且视线无遮挡。更多详情，请参阅[关于设备摆放与覆盖范围](/connectivity/infrared/#about-device-placement-and-coverage)。
+2. 确保发射器对准设备的红外接收器，并且视线无遮挡。更多详情，请参阅[关于设备摆放与覆盖范围](/home-assistant/connectivity/infrared/#about-device-placement-and-coverage)。
 
 {% enddetails %}
 
@@ -185,11 +185,11 @@ SilverCrest 风扇型号使用相同的红外代码。要控制多台风扇，�
 
 {% enddetails %}
 
-有关更多故障排除步骤和指导，请参阅[红外故障排除](/connectivity/infrared/#troubleshooting)部分。
+有关更多故障排除步骤和指导，请参阅[红外故障排除](/home-assistant/connectivity/infrared/#troubleshooting)部分。
 
-如果你需要报告问题，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载该集成。重现问题，然后禁用调试日志。调试日志文件将自动下载。
+如果你需要报告问题，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载该集成。重现问题，然后禁用调试日志。调试日志文件将自动下载。
 
-此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果你已收集调试日志和诊断数据，请在问题报告中一并提供。
+此外，如果仍然可行，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果你已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 移除集成
 

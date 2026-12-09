@@ -9,7 +9,7 @@ ha_domain: powerfox_local
 [Powerfox](https://www.powerfox.energy/) 是一家德国公司，提供用于读取电力、水、燃气和热能的智能电表（Poweropti）。此集成直接与您本地网络上的设备通信，提供更快的更新速度，且不依赖互联网连接或 Powerfox 云服务。
 
 {% note %}
-此集成仅支持**电表**。如果您需要支持水表、燃气表或热能表，或者更倾向于使用 Powerfox 云端 API，请参阅 [Powerfox](/integrations/powerfox) 集成。
+此集成仅支持**电表**。如果您需要支持水表、燃气表或热能表，或者更倾向于使用 Powerfox 云端 API，请参阅 [Powerfox](/home-assistant/integrations/powerfox) 集成。
 {% endnote %}
 
 ## 前提条件
@@ -78,7 +78,7 @@ actions:
 
 ## 支持的功能
 
-Powerfox Local 平台提供可在您的[能源仪表盘](/energy)中使用的传感器。
+Powerfox Local 平台提供可在您的[能源仪表盘](/home-assistant/energy)中使用的传感器。
 
 ### 电表
 

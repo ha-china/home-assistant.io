@@ -11,7 +11,7 @@ related:
 
 此{% term integration %}（集成）添加了一个图像处理实体（entity），其状态（state）为图像中检测到的人数。每检测到一个人，就会触发一个 `sighthound.person_detected` 事件。事件数据包括触发该事件的图像处理实体的 entity_id，以及围绕被检测人员的边界框。
 
-如果配置了 `save_file_folder`，则每次新检测到人员时，会在配置的文件夹中保存一张名为 `sighthound_{camera_name}_latest.jpg` 的标注图像（如果该文件不存在则保存，如果已存在则覆盖）。保存的图像显示围绕被检测人员的边界框，可以通过 [Local File](/integrations/local_file/) 摄像头在 Home Assistant 前端显示，并用于通知。如果 `save_timestamped_file` 配置为 `true`，则标注图像将以包含检测时间的文件名保存。
+如果配置了 `save_file_folder`，则每次新检测到人员时，会在配置的文件夹中保存一张名为 `sighthound_{camera_name}_latest.jpg` 的标注图像（如果该文件不存在则保存，如果已存在则覆盖）。保存的图像显示围绕被检测人员的边界框，可以通过 [Local File](/home-assistant/integrations/local_file/) 摄像头在 Home Assistant 前端显示，并用于通知。如果 `save_timestamped_file` 配置为 `true`，则标注图像将以包含检测时间的文件名保存。
 
 **注意**，默认情况下此{% term integration %}不会自动扫描图像，而是需要您调用 `image_processing.scan` 动作（action），例如使用由移动侦测触发的自动化（automation）。
 

@@ -5,7 +5,7 @@ ha_domain: lg_netcast
 ---
 
 **LG Netcast** {% term integration %} 集成允许您控制运行 NetCast 3.0（2012 年发布的 LG 智能电视型号）和 NetCast 4.0（2013 年发布的 LG 智能电视型号）的 LG 智能电视。
-对于新的 LG webOS 电视，请使用 [LG webOS TV](/integrations/webostv#media-player) 平台。
+对于新的 LG webOS 电视，请使用 [LG webOS TV](/home-assistant/integrations/webostv#media-player) 平台。
 
 {% include integrations/config_flow.md %}
 
@@ -15,9 +15,9 @@ ha_domain: lg_netcast
 
 LG Netcast 集成为每台已配置的电视创建一个媒体播放器实体（entity）和一个遥控器实体。
 
-要从自动化或脚本中切换频道，请使用 [**播放指定媒体**](/actions/media_player.play_media/) 动作，并选择您的 LG Netcast 媒体播放器实体作为目标。将 **媒体内容 ID** 设置为频道号，将 **媒体内容类型** 设置为 `channel`。
+要从自动化或脚本中切换频道，请使用 [**播放指定媒体**](/home-assistant/actions/media_player.play_media/) 动作，并选择您的 LG Netcast 媒体播放器实体作为目标。将 **媒体内容 ID** 设置为频道号，将 **媒体内容类型** 设置为 `channel`。
 
-要发送遥控器命令，请使用 [Remote](/integrations/remote/) 集成提供的 `remote.send_command` 动作，并选择您的 LG Netcast 遥控器实体作为目标。
+要发送遥控器命令，请使用 [Remote](/home-assistant/integrations/remote/) 集成提供的 `remote.send_command` 动作，并选择您的 LG Netcast 遥控器实体作为目标。
 
 ### 在自动化中发送遥控命令
 
@@ -103,4 +103,4 @@ LG Netcast 集成为每台已配置的电视创建一个媒体播放器实体（
 
 {% enddetails %}
 
-要打开电视，请使用 [设备被请求打开](/triggers/lg_netcast.turn_on/) 触发器。
+要打开电视，请使用 [设备被请求打开](/home-assistant/triggers/lg_netcast.turn_on/) 触发器。

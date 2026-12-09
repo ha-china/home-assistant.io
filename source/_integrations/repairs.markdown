@@ -16,10 +16,10 @@ repairs 集成默认已启用，无需任何操作即可启用。您可以在 {%
 
 如果 Home Assistant 在您的 Home Assistant 实例中发现需要您介入修复的问题，它会在 repairs 仪表盘中创建一个新问题。
 
-就像[更新](/integrations/update/)一样，repairs 仪表盘中待处理问题的数量会显示在侧边栏的“Settings”菜单项上。
+就像[更新](/home-assistant/integrations/update/)一样，repairs 仪表盘中待处理问题的数量会显示在侧边栏的“Settings”菜单项上。
 
 <p class='img'>
-<img class="no-shadow" src='/images/integrations/repairs/number-of-repairs.png' alt='Screenshot showing the number of updates and repairs pending on the settings menu item in the sidebar'>
+<img class="no-shadow" src='/home-assistant/images/integrations/repairs/number-of-repairs.png' alt='Screenshot showing the number of updates and repairs pending on the settings menu item in the sidebar'>
 设置菜单项会显示待处理的更新数量和可修复的问题数量。
 </p>
 

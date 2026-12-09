@@ -61,7 +61,7 @@ behavior:
 for:
   description: >
     阀门必须已关闭多长时间条件才通过。
-    接受时长字符串，例如 `00:00:30` 表示 30 秒。有关所有可接受格式的列表，请参阅 [自动化和脚本中的时长](/docs/automation/durations/)。
+    接受时长字符串，例如 `00:00:30` 表示 30 秒。有关所有可接受格式的列表，请参阅 [自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,7 +73,7 @@ for:
 
 ## 了解更多
 
-- 处于过渡状态 **正在关闭** 的阀门不满足此条件。只有当阀门完全 **已关闭** 时，条件才会通过。你可以在 [阀门状态](/integrations/valve/#valve-states) 中查看可用状态。
+- 处于过渡状态 **正在关闭** 的阀门不满足此条件。只有当阀门完全 **已关闭** 时，条件才会通过。你可以在 [阀门状态](/home-assistant/integrations/valve/#valve-states) 中查看可用状态。
 - 报告位置的阀门（0 到 100%）仅当其位置恰好为 0 时才被视为已关闭。位置为 1% 的阀门被视为打开。
 {% include conditions/unavailable_targets.md entities="valves" %}
 - 此条件适用于 Home Assistant 中的任何阀门实体，包括来自 MQTT、Z-Wave、Zigbee 和 ESPHome 等集成（integration）的水阀、燃气阀和空气阀。

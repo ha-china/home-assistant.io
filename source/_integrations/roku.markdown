@@ -237,7 +237,7 @@ actions:
 
 ### 摄像头流集成
 
-`camera.play_stream` 动作可用于将摄像头流（HLS）直接发送到您的设备。此功能需要 [`stream` 集成](/integrations/stream)并使用 PlayOnRoku API。
+`camera.play_stream` 动作可用于将摄像头流（HLS）直接发送到您的设备。此功能需要 [`stream` 集成](/home-assistant/integrations/stream)并使用 PlayOnRoku API。
 
 #### 示例
 

@@ -15,7 +15,7 @@ Global Caché GC-100 可以集成到 Home Assistant 中。GC-100 是一种可通
 - [二进制传感器](#binary-sensor)
 - [开关](#switch)
 
-目前，Home Assistant 仅支持继电器和配置为数字输入的端口。如需红外支持，请使用 [iTach remote 平台](/integrations/itach)，但请注意，由于 Global Caché 所使用的 TCP 套接字服务器实现的限制，它很可能无法在同一台 GC100 上并发运行。
+目前，Home Assistant 仅支持继电器和配置为数字输入的端口。如需红外支持，请使用 [iTach remote 平台](/home-assistant/integrations/itach)，但请注意，由于 Global Caché 所使用的 TCP 套接字服务器实现的限制，它很可能无法在同一台 GC100 上并发运行。
 
 ## 配置
 

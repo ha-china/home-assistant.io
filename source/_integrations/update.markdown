@@ -15,7 +15,7 @@ related:
 
 {% include integrations/building_block_integration.md %}
 
-要查看提供更新实体的 {% term integrations %} 列表，请在集成页面上选择[“更新”分类](/integrations/#update)。
+要查看提供更新实体的 {% term integrations %} 列表，请在集成页面上选择[“更新”分类](/home-assistant/integrations/#update)。
 
 ## 更新状态
 
@@ -40,18 +40,18 @@ related:
 
 ## 安装更新
 
-要安装、跳过或检查更新，请参阅[更新 Home Assistant、应用和设备](/common-tasks/general/updating/)。
+要安装、跳过或检查更新，请参阅[更新 Home Assistant、应用和设备](/home-assistant/common-tasks/general/updating/)。
 
 ## 设备类别
 
 设备类别（device class）告诉 Home Assistant 更新是否针对设备的固件。Home Assistant 使用设备类别来选择默认名称 **固件**。
 
-提供更新实体的集成会设置设备类别。当你使用[模板辅助元素](/integrations/template/)自行创建更新实体时，可以选择设备类别。
+提供更新实体的集成会设置设备类别。当你使用[模板辅助元素](/home-assistant/integrations/template/)自行创建更新实体时，可以选择设备类别。
 
 ### 自动化和模板中的设备类别
 
 - 自动化：设备类别不会改变更新实体在自动化中的工作方式。
-- 模板：设备类别是实体的 `device_class` 属性。使用存储的值，例如 `firmware`。例如，你可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
+- 模板：设备类别是实体的 `device_class` 属性。使用存储的值，例如 `firmware`。例如，你可以[按设备类别查找实体](/home-assistant/docs/templating/patterns/#finding-entities-by-device-class)。
 
 ### 可用设备类别列表
 

@@ -61,7 +61,7 @@ behavior:
 for:
   description: >
     条件通过前，百叶窗必须保持打开状态的时长。接受类似
-    `00:05:00` 的持续时间，表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    `00:05:00` 的持续时间，表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

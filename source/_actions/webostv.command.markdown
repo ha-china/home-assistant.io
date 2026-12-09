@@ -77,7 +77,7 @@ payload:
 ## 温馨提示
 
 - 可用的端点及其负载由电视定义，而不是由 Home Assistant 定义。已知端点请参阅 [aiowebostv 端点参考](https://github.com/home-assistant-libs/aiowebostv/blob/main/aiowebostv/endpoints.py)。
-- 若要模拟遥控器按键而不是发送端点，请使用 [按钮（Button）](/actions/webostv.button/) 动作。
+- 若要模拟遥控器按键而不是发送端点，请使用 [按钮（Button）](/home-assistant/actions/webostv.button/) 动作。
 
 {% include actions/stuck.md %}
 

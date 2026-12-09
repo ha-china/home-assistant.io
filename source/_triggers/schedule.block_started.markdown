@@ -59,7 +59,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 日程块必须保持活动状态多久后触发器才会触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 日程块必须保持活动状态多久后触发器才会触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,7 +73,7 @@ for:
 
 - 处于 `unknown` 或 `unavailable` 状态的日程不会触发此自动化。
 - 如果日程在 **至少持续** 时间结束前停止活动，计时器将重置。
-- 若想在日程块结束时做出反应，请使用[日程块结束](/triggers/schedule.block_ended/)。
+- 若想在日程块结束时做出反应，请使用[日程块结束](/home-assistant/triggers/schedule.block_ended/)。
 
 {% include triggers/try_it.md %}
 

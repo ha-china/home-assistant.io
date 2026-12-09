@@ -9,11 +9,11 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2024-12-survey/art.jpg
 ---
-<img src='/images/blog/2024-12-survey/art.jpg' alt="2024 community survey">
+<img src='/home-assistant/images/blog/2024-12-survey/art.jpg' alt="2024 community survey">
 
 随着 Home Assistant 的不断成长与演进，我们也更加致力于让它更具包容性、更易于使用，并更好地契合社区成员的多样化需求。为此，我们将发起一项年度调查——希望您能参与！
 
-制定未来[路线图](/blog/2024/06/12/roadmap-introduction/)的一个重要部分，是更加注重研究，这也促使团队邀请我（Annika）加入，担任高级用户体验研究员。我们本可以继续假设社区的需求和期望，但我们更希望基于数据驱动的洞察来做决策 😉。通过这项调查，我们希望不仅了解您如何使用 Home Assistant，还了解您作为一个个体、一个智能家居用户以及我们社区一员的身份。这些知识将帮助我们：
+制定未来[路线图](/home-assistant/blog/2024/06/12/roadmap-introduction/)的一个重要部分，是更加注重研究，这也促使团队邀请我（Annika）加入，担任高级用户体验研究员。我们本可以继续假设社区的需求和期望，但我们更希望基于数据驱动的洞察来做决策 😉。通过这项调查，我们希望不仅了解您如何使用 Home Assistant，还了解您作为一个个体、一个智能家居用户以及我们社区一员的身份。这些知识将帮助我们：
 
 - 调整我们未来的工作，以满足社区的需求。
 - 识别智能家居领域随时间变化的趋势和转变。

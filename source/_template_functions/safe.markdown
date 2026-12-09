@@ -20,9 +20,9 @@ Home Assistant 不会转义模板输出。像 `<` 和 `>` 这样的字符会保�
 
 当模板中稍后的某些内容对安全文本进行不同处理时，`safe` 才会发挥作用。以下是最常见的情况：
 
-- [`escape`](/template-functions/escape/) 过滤器不会更改安全文本。例如，`{{ '<b>x</b>' | escape }}` 会转义标签，但 `{{ '<b>x</b>' | safe | escape }}` 会保留它们。
+- [`escape`](/home-assistant/template-functions/escape/) 过滤器不会更改安全文本。例如，`{{ '<b>x</b>' | escape }}` 会转义标签，但 `{{ '<b>x</b>' | safe | escape }}` 会保留它们。
 - 当你使用 `+` 将安全文本与其他文本拼接时，其他文本会被转义。例如，`{{ ('<b>' | safe) + '<i>' }}` 的结果是 `<b>&lt;i&gt;`。
-- [`xmlattr`](/template-functions/xmlattr/) 过滤器不会转义属性值中的安全文本。
+- [`xmlattr`](/home-assistant/template-functions/xmlattr/) 过滤器不会转义属性值中的安全文本。
 
 {% include template_functions/usage.md %}
 
@@ -55,7 +55,7 @@ value:
 ## 了解更多
 
 - Home Assistant 不会转义模板输出。当你直接输出文本时，无论是否使用 `safe`，结果都相同。后续的过滤器和操作，例如 `escape`、`xmlattr` 或使用 `+` 拼接文本，可能会对安全文本进行不同处理。
-- 在下游使用 [`forceescape`](/template-functions/forceescape/) 可以重新转义被标记为安全的值。
+- 在下游使用 [`forceescape`](/home-assistant/template-functions/forceescape/) 可以重新转义被标记为安全的值。
 
 {% include template_functions/try_it.md %}
 

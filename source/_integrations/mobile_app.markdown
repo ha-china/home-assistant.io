@@ -12,7 +12,7 @@ ha_domain: mobile_app
 
 ## 配置
 
-此集成默认启用，除非您已从配置中禁用或移除了 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，请通过在配置中添加以下内容来手动启用它：
+此集成默认启用，除非您已从配置中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 行。如果是这种情况，请通过在配置中添加以下内容来手动启用它：
 
 ```yaml
 # Example configuration.yaml entry

@@ -21,7 +21,7 @@ related_functions:
 
 `eq` 测试用于检查两个值是否相等。它也可以通过别名 `equalto` 和 `==` 使用。与 `is` 一起使用时，读起来很自然：`value is eq(other)`。
 
-虽然你始终可以在 {% jinja %}{% if %}{% endjinja %} 条件中直接使用 `==`，但在配合 [`selectattr`](/template-functions/selectattr/)、[`rejectattr`](/template-functions/rejectattr/)、[`select`](/template-functions/select/) 和 [`reject`](/template-functions/reject/) 使用时，`eq` 测试就变得必不可少。这些过滤器要求以字符串形式提供测试名称，而 `eq` 让你无需编写循环即可根据相等性过滤集合。
+虽然你始终可以在 {% jinja %}{% if %}{% endjinja %} 条件中直接使用 `==`，但在配合 [`selectattr`](/home-assistant/template-functions/selectattr/)、[`rejectattr`](/home-assistant/template-functions/rejectattr/)、[`select`](/home-assistant/template-functions/select/) 和 [`reject`](/home-assistant/template-functions/reject/) 使用时，`eq` 测试就变得必不可少。这些过滤器要求以字符串形式提供测试名称，而 `eq` 让你无需编写循环即可根据相等性过滤集合。
 
 {% include template_functions/usage.md %}
 
@@ -64,7 +64,7 @@ other:
 
 此测试也可以用作：
 - `equalto` - `value is equalto(other)`
-- `==` - 仅作为 [`select`](/template-functions/select/) 或 [`selectattr`](/template-functions/selectattr/) 中的测试名称，例如 `selectattr("state", "==", "on")`。`value is ==(other)` 不可行。
+- `==` - 仅作为 [`select`](/home-assistant/template-functions/select/) 或 [`selectattr`](/home-assistant/template-functions/selectattr/) 中的测试名称，例如 `selectattr("state", "==", "on")`。`value is ==(other)` 不可行。
 
 ## 与 selectattr 配合使用
 
@@ -108,7 +108,7 @@ output: "['binary_sensor.front_door', 'binary_sensor.garage']"
 
 ### 比较列表中的值
 
-使用 [`select`](/template-functions/select/) 查找匹配特定值的项目。
+使用 [`select`](/home-assistant/template-functions/select/) 查找匹配特定值的项目。
 
 {% example %}
 template: '{{ [1, 2, 3, 2, 1] | select("eq", 2) | list }}'

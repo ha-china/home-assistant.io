@@ -60,8 +60,8 @@ behavior:
 ## 了解更多
 
 {% include conditions/unavailable_targets.md entities="lights" %}
-- 若要改为在灯关闭时限制自动化，请使用[灯已关闭](/conditions/light.is_off/)。
-- 如果还想检查灯的亮度是否达到某个阈值，请配合[灯亮度](/conditions/light.is_brightness/)使用。
+- 若要改为在灯关闭时限制自动化，请使用[灯已关闭](/home-assistant/conditions/light.is_off/)。
+- 如果还想检查灯的亮度是否达到某个阈值，请配合[灯亮度](/home-assistant/conditions/light.is_brightness/)使用。
 
 {% include conditions/try_it.md %}
 

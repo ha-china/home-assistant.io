@@ -6,7 +6,7 @@ ha_domain: probe_plus
 
 **Probe Plus** {% term integration %} 允许您通过 Home Assistant 查看 [Probe Plus](https://play.google.com/store/apps/details?id=com.yscoco.thermoex) 支持的食物温度探针的详细信息。
 
-如果您的探针在 Home Assistant 主机的蓝牙范围内，并且 [Bluetooth](/integrations/bluetooth) 集成已完全加载，那么只要型号名称以 FM2 开头，探针就会被自动发现。如果您手动配置设备，则需要在设置过程中保持探针处于开启状态。
+如果您的探针在 Home Assistant 主机的蓝牙范围内，并且 [Bluetooth](/home-assistant/integrations/bluetooth) 集成已完全加载，那么只要型号名称以 FM2 开头，探针就会被自动发现。如果您手动配置设备，则需要在设置过程中保持探针处于开启状态。
 
 集成设置完成后，Home Assistant 将每 15 秒尝试连接一次您的探针。这意味着在您将探针从充电座中取出到 Home Assistant 连接上它之间，有时会有短暂的延迟。
 

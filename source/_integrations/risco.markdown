@@ -75,10 +75,10 @@ Maximum concurrent requests in Risco local:
 
 ## 支持的平台
 
-- [报警控制面板](/integrations/alarm_control_panel/)
-- [二进制传感器](/integrations/binary_sensor/)
-- [传感器](/integrations/sensor/)
-- [开关](/integrations/switch/)
+- [报警控制面板](/home-assistant/integrations/alarm_control_panel/)
+- [二进制传感器](/home-assistant/integrations/binary_sensor/)
+- [传感器](/home-assistant/integrations/sensor/)
+- [开关](/home-assistant/integrations/switch/)
 
 {% include integrations/actions.md %}
 

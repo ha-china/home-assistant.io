@@ -49,7 +49,7 @@ value:
   type: list
 attribute:
   description: >
-    如果提供，将从每个条目中提取此属性并求和。适用于对对象列表中的某个属性求和，而无需单独调用 [`map`](/template-functions/map/)。
+    如果提供，将从每个条目中提取此属性并求和。适用于对对象列表中的某个属性求和，而无需单独调用 [`map`](/home-assistant/template-functions/map/)。
   required: false
   type: string
 start:

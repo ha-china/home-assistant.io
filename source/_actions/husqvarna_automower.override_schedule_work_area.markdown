@@ -26,7 +26,7 @@ related_actions:
 
 你可以在割草机的**工作区域**传感器上找到工作区域 ID。
 
-![工作区域传感器](/images/integrations/husqvarna_automower/work_area_sensor.png)
+![工作区域传感器](/home-assistant/images/integrations/husqvarna_automower/work_area_sensor.png)
 
 ### 界面中的选项
 

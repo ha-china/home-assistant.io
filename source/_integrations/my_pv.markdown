@@ -59,7 +59,7 @@ Password:
 
 ### 热水器
 
-当设备配置为热水加热并连接了温度传感器时，会创建一个[热水器](/integrations/water_heater/)实体。它提供：
+当设备配置为热水加热并连接了温度传感器时，会创建一个[热水器](/home-assistant/integrations/water_heater/)实体。它提供：
 
 - **当前温度**：温度传感器测量的温度。
 - **目标温度**：热水目标温度。
@@ -67,7 +67,7 @@ Password:
 
 ### 空调（Climate）
 
-当设备配置为空间加热并连接了温度传感器时，会创建一个[空调（climate）](/integrations/climate/)实体。它提供：
+当设备配置为空间加热并连接了温度传感器时，会创建一个[空调（climate）](/home-assistant/integrations/climate/)实体。它提供：
 
 - **当前温度**：温度传感器测量的温度。
 - **目标温度**：空间目标温度。

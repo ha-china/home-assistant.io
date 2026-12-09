@@ -80,7 +80,7 @@ Portainer API 提供了一种管理 Docker 容器、镜像、网络和卷的方�
 
 #### 磁盘空间传感器
 
-这些传感器默认禁用，因为在较慢的硬件上计算它们可能需要很长时间（参见[数据更新](#data-updates)）。这也适用于现有安装：升级时，集成会禁用这些传感器。请[启用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)您需要的传感器。已启用的磁盘空间传感器每 30 分钟更新一次。
+这些传感器默认禁用，因为在较慢的硬件上计算它们可能需要很长时间（参见[数据更新](#data-updates)）。这也适用于现有安装：升级时，集成会禁用这些传感器。请[启用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)您需要的传感器。已启用的磁盘空间传感器每 30 分钟更新一次。
 
 - **容器磁盘使用总量**：容器使用的磁盘空间总量。
 - **容器磁盘可回收空间**：未运行的容器使用的磁盘空间。
@@ -189,7 +189,7 @@ Docker 通过累加每个卷中的每个文件来计算磁盘空间传感器。�
 
 #### 解决方法
 
-1. [禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)该端点的[磁盘空间传感器](#disk-space-sensors)。一旦全部禁用，集成将停止为该端点获取磁盘空间数据。
+1. [禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)该端点的[磁盘空间传感器](#disk-space-sensors)。一旦全部禁用，集成将停止为该端点获取磁盘空间数据。
 2. 如果超时仍然存在，请通过[设置更长的轮询间隔](#defining-a-custom-polling-interval)来减少负载。
 
 {% enddetails %}

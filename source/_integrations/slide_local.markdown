@@ -19,7 +19,7 @@ ha_domain: slide_local
 LED 快速闪烁 5 次：云端 API 已禁用，本地 API 已启用
 LED 缓慢闪烁 2 次：本地 API 已禁用，云端 API 已启用
 
-![screenshot slide bottom](/images/integrations/slide_local/slide-bottom.png)
+![screenshot slide bottom](/home-assistant/images/integrations/slide_local/slide-bottom.png)
 
 {% include integrations/config_flow.md %}
 

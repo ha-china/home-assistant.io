@@ -16,12 +16,12 @@ og_image: /images/blog/2015-10-esp8266-temp/ha-sensor.png
 在本教程中，我将介绍如何上手 ESP8266，获取温度和湿度，并将其上报到 MQTT，以便 Home Assistant 读取。
 
 <p class='img'>
-<img src='/images/blog/2015-10-esp8266-temp/setup.png' />
+<img src='/home-assistant/images/blog/2015-10-esp8266-temp/setup.png' />
 最终搭建完成的照片（外加 2 个 LED 作装饰）
 </p>
 
 <p class='img'>
-<img src='/images/blog/2015-10-esp8266-temp/ha-sensor.png' />
+<img src='/home-assistant/images/blog/2015-10-esp8266-temp/ha-sensor.png' />
 Home Assistant 会记录历史数值，并允许你将其集成到自动化中。
 </p>
 
@@ -33,7 +33,7 @@ Home Assistant 会记录历史数值，并允许你将其集成到自动化中�
 
  - [Adafruit HUZZAH ESP8266 Breakout](http://www.adafruit.com/product/2471)（[组装说明](https://learn.adafruit.com/adafruit-huzzah-esp8266-breakout/assembly)）
  - [Adafruit HDC1008 温湿度传感器扩展板](http://www.adafruit.com/product/2635)（[组装说明](https://learn.adafruit.com/adafruit-hdc1008-temperature-and-humidity-sensor-breakout/assembly)）
- - [MQTT 服务器](/integrations/mqtt/#picking-a-broker)
+ - [MQTT 服务器](/home-assistant/integrations/mqtt/#picking-a-broker)
 
 _除此之外，你还需要常用的硬件原型设备：面包板、一些导线、电烙铁 + 焊锡、串口 USB 线。_
 

@@ -12,9 +12,9 @@ related:
 
 Home Assistant 会将其执行的操作记录在日志中。当某些功能未按预期工作时，日志通常会显示原因。例如，日志可以显示某个集成无法连接到设备，或者你的配置中某一行无效。
 
-要进一步了解某个集成的问题，你还可以为该集成开启调试日志。具体步骤请参阅[调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+要进一步了解某个集成的问题，你还可以为该集成开启调试日志。具体步骤请参阅[调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
 
-在 {% term "Home Assistant Operating System" %} 上，你还可以查看 Supervisor、主机和你的应用程序的日志，以及之前启动时的日志。具体步骤请参阅 [Home Assistant OS 上的日志](/common-tasks/os/logs/)。
+在 {% term "Home Assistant Operating System" %} 上，你还可以查看 Supervisor、主机和你的应用程序的日志，以及之前启动时的日志。具体步骤请参阅 [Home Assistant OS 上的日志](/home-assistant/common-tasks/os/logs/)。
 
 ## 查看日志
 
@@ -55,7 +55,7 @@ Home Assistant 会将其执行的操作记录在日志中。当某些功能未�
 
 1. 前往 {% my logs title="**设置** > **系统** > **日志**" %}。
 2. 选择要下载的日志。
-   - 在 {% term "Home Assistant Operating System" %} 上，你还可以选择系统的其他部分或之前的启动记录。具体步骤请参阅 [Home Assistant OS 上的日志](/common-tasks/os/logs/)。
+   - 在 {% term "Home Assistant Operating System" %} 上，你还可以选择系统的其他部分或之前的启动记录。具体步骤请参阅 [Home Assistant OS 上的日志](/home-assistant/common-tasks/os/logs/)。
 3. 选择**下载日志** {% icon "mdi:download" %}。
    - 在 **Home Assistant Core** 的错误和警告视图中，整个日志会立即下载。
    - 在原始日志中，会打开一个对话框。在**行数**下选择要下载的行数，然后选择**下载**。将下载最新的行。
@@ -82,9 +82,9 @@ Home Assistant 会将其执行的操作记录在日志中。当某些功能未�
 - 实体（entity）ID，例如 `light.living_room`，以及你的网络存储的名称。
 - 位置，例如坐标 `52.37, 4.90`。
 - 你在设置集成时输入的网址，例如 `https://api.example.com/data?key=abc123`。
-  - 例如，当 [RESTful](/integrations/rest/) 集成无法访问某个地址时，它会记录该地址。如果地址中包含密钥，例如示例中的 `abc123`，该密钥也会出现在日志中。
+  - 例如，当 [RESTful](/home-assistant/integrations/rest/) 集成无法访问某个地址时，它会记录该地址。如果地址中包含密钥，例如示例中的 `abc123`，该密钥也会出现在日志中。
 
-使用调试日志时，集成可以记录它们与设备和服务交换的原始数据，因此请预期会出现上述所有内容以及更多。例如，[DHCP 发现](/integrations/dhcp/)会记录网络上设备的 IP 地址、主机名和 MAC 地址。[Companion app](/integrations/mobile_app/) 会记录你的手机发送的数据，包括其位置。
+使用调试日志时，集成可以记录它们与设备和服务交换的原始数据，因此请预期会出现上述所有内容以及更多。例如，[DHCP 发现](/home-assistant/integrations/dhcp/)会记录网络上设备的 IP 地址、主机名和 MAC 地址。[Companion app](/home-assistant/integrations/mobile_app/) 会记录你的手机发送的数据，包括其位置。
 
 集成会使用其他软件，例如用于设备或服务的库。这些软件也可能写入日志，例如在错误消息中。
 
@@ -92,7 +92,7 @@ Home Assistant 会将其执行的操作记录在日志中。当某些功能未�
 
 当你针对某个问题寻求帮助时，可能会有人向你索要日志，例如在错误报告中。任何与你共享日志的人都可以阅读它。在共享日志之前，请检查并移除你认为敏感的任何内容。要了解日志可能包含的内容，请参阅[日志中的敏感信息](#sensitive-information-in-logs)。
 
-如果问题出在某个集成上，请考虑改为共享其诊断信息。诊断信息是专为共享而设计的，集成会在其中隐藏已知的敏感值。具体步骤请参阅[下载诊断信息](/docs/configuration/troubleshooting/#downloading-diagnostics)。
+如果问题出在某个集成上，请考虑改为共享其诊断信息。诊断信息是专为共享而设计的，集成会在其中隐藏已知的敏感值。具体步骤请参阅[下载诊断信息](/home-assistant/docs/configuration/troubleshooting/#downloading-diagnostics)。
 
 ### 前提条件
 
@@ -129,12 +129,12 @@ Home Assistant 存储日志的位置取决于你的安装类型。
 
 - {% term "Home Assistant Operating System" %}：
   - 所有日志都存储在操作系统的系统日志（journal）中。它们会在多次启动之间保留，直到日志空间已满。
-  - Home Assistant 不会在你的配置文件夹中写入 `home-assistant.log` 文件，除非你[开启该功能](/common-tasks/os/logs/#writing-the-home-assistant-log-to-a-file)。
-  - 有关详细信息，请参阅 [Home Assistant OS 上的日志](/common-tasks/os/logs/#where-the-logs-are-stored)。
+  - Home Assistant 不会在你的配置文件夹中写入 `home-assistant.log` 文件，除非你[开启该功能](/home-assistant/common-tasks/os/logs/#writing-the-home-assistant-log-to-a-file)。
+  - 有关详细信息，请参阅 [Home Assistant OS 上的日志](/home-assistant/common-tasks/os/logs/#where-the-logs-are-stored)。
 - {% term "Home Assistant Container" %}：
-  - 日志存储在你的[配置文件夹](/docs/configuration/)中的 `home-assistant.log`。
+  - 日志存储在你的[配置文件夹](/home-assistant/docs/configuration/)中的 `home-assistant.log`。
   - 当 Home Assistant 启动时，上一次运行的日志会被移动到 `home-assistant.log.1`。
   - 容器运行时也会保留日志。例如，使用 Docker 时，如果你的容器按照安装步骤命名为 `homeassistant`，可以使用 `docker logs homeassistant`。
-  - 如果设置了 `HA_DISABLE_LOG_FILE` 环境变量，Home Assistant 不会写入 `home-assistant.log`。此时你将无法在**日志**页面上显示原始日志或下载日志。有关详细信息，请参阅 [Logger 集成](/integrations/logger/)。
+  - 如果设置了 `HA_DISABLE_LOG_FILE` 环境变量，Home Assistant 不会写入 `home-assistant.log`。此时你将无法在**日志**页面上显示原始日志或下载日志。有关详细信息，请参阅 [Logger 集成](/home-assistant/integrations/logger/)。
 
 在这两种安装类型上，如果 Home Assistant 崩溃，崩溃的详细信息会写入你配置文件夹中的 `home-assistant.log.fault`。

@@ -23,7 +23,7 @@ og_image: /images/blog/2021-04-30-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://community.home-assistant.io/t/vacuum-schedule/256590" target="_blank">
         <img
-            src='/images/blog/2021-04-30-community-highlights/blueprint.png'
+            src='/home-assistant/images/blog/2021-04-30-community-highlights/blueprint.png'
             alt="Setting up the Blueprint"
             style='border: 0;box-shadow: none;width:70%;margin-bottom:15px;'
         />
@@ -42,7 +42,7 @@ og_image: /images/blog/2021-04-30-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://www.reddit.com/r/homeassistant/comments/n1ci34/latest_dashboard_check_out_my_car_telemetry_card/" target="_blank">
         <img
-            src='/images/blog/2021-04-30-community-highlights/dashboard.jpg'
+            src='/home-assistant/images/blog/2021-04-30-community-highlights/dashboard.jpg'
             alt="Preview of the dashboard"
             style='border: 0;box-shadow: none;width:80%;margin-bottom:15px;'
         />
@@ -57,7 +57,7 @@ og_image: /images/blog/2021-04-30-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/denysdovhan/vacuum-card" target="_blank">
         <img
-            src='/images/blog/2021-04-30-community-highlights/vacuum.png'
+            src='/home-assistant/images/blog/2021-04-30-community-highlights/vacuum.png'
             alt="The vacuum card"
             style='border: 0;box-shadow: none;width:70%;margin-bottom:15px;'
         />
@@ -84,7 +84,7 @@ og_image: /images/blog/2021-04-30-community-highlights/social.png
 
 你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

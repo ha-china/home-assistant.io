@@ -9,7 +9,7 @@ related_triggers:
   - sun.elevation_crossed_threshold
 ---
 
-**黄昏**（Dusk）触发器在黄昏时触发，即太阳落山后，傍晚暮色结束、最后一点日光消逝的那一刻。您可以通过暮色类型来选择"黄昏"有多暗：民用、航海或天文。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)为每一天计算确切时间。
+**黄昏**（Dusk）触发器在黄昏时触发，即太阳落山后，傍晚暮色结束、最后一点日光消逝的那一刻。您可以通过暮色类型来选择"黄昏"有多暗：民用、航海或天文。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)为每一天计算确切时间。
 
 可以用它在夜间关闭百叶窗、切换到傍晚照明，或在天色真正变暗时启动某个例程，而不是按固定的时钟时间。
 
@@ -96,9 +96,9 @@ offset:
 ## 了解更多
 
 - 此触发器不使用目标。它应用于您所配置家庭位置的太阳。
-- 黄昏总是发生在日落之后。[日落](/triggers/sun.sunset/)先发生，然后是民用黄昏，接着是航海黄昏，最后是天文黄昏。
+- 黄昏总是发生在日落之后。[日落](/home-assistant/triggers/sun.sunset/)先发生，然后是民用黄昏，接着是航海黄昏，最后是天文黄昏。
 - 暮色的时长随季节和纬度变化。在极地附近，某些日子可能不会出现某个暮色阶段。发生这种情况时，该触发器当天不会触发。
-- 要在早晨对应的时刻触发，请使用[黎明](/triggers/sun.dawn/)。
+- 要在早晨对应的时刻触发，请使用[黎明](/home-assistant/triggers/sun.dawn/)。
 
 {% include triggers/try_it.md %}
 

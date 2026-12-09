@@ -13,7 +13,7 @@ related_actions:
 
 {% include actions/ui_header.md %}
 
-前提条件：您必须在 {% term "`configuration.yaml`" %} 文件中至少配置了一个使用内置 [Amcrest](/integrations/amcrest/) 集成的摄像头。
+前提条件：您必须在 {% term "`configuration.yaml`" %} 文件中至少配置了一个使用内置 [Amcrest](/home-assistant/integrations/amcrest/) 集成的摄像头。
 
 要在自动化或脚本中使用此动作：
 
@@ -71,8 +71,8 @@ travel_time:
 
 ## 了解更多
 
-- 只有当您的 {% term "`configuration.yaml`" %} 文件中至少配置了一个使用内置 [Amcrest](/integrations/amcrest/) 集成的摄像头时，**Amcrest: PTZ control** 才会出现在 UI 中。
-- 如果您通过其他集成（例如 [ONVIF](/integrations/onvif/) 或第三方自定义集成）添加了 Amcrest 或 Dahua 摄像头，则 **Amcrest: PTZ control** 不可用。请改用该集成提供的 PTZ 动作。
+- 只有当您的 {% term "`configuration.yaml`" %} 文件中至少配置了一个使用内置 [Amcrest](/home-assistant/integrations/amcrest/) 集成的摄像头时，**Amcrest: PTZ control** 才会出现在 UI 中。
+- 如果您通过其他集成（例如 [ONVIF](/home-assistant/integrations/onvif/) 或第三方自定义集成）添加了 Amcrest 或 Dahua 摄像头，则 **Amcrest: PTZ control** 不可用。请改用该集成提供的 PTZ 动作。
 
 {% include actions/try_it.md %}
 

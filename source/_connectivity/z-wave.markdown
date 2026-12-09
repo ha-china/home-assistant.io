@@ -16,25 +16,25 @@ Z-Wave 是一种无线技术，许多智能家居设备都在使用，例如门�
 - **Z-Wave Classic**：设备组成一个网状网络。持续供电的设备会为其他设备转发消息，从而扩展网络的覆盖范围。
 - **Z-Wave Long Range**：每个设备在更长的距离上直接连接到 Z-Wave 适配器。Z-Wave Long Range 不是网状网络。
 
-当您添加同时支持两种类型的设备时，可以选择使用哪种类型。具体步骤请参阅[将新设备添加到 Z-Wave 网络](/integrations/zwave_js/#adding-a-new-device-to-the-z-wave-network)。
+当您添加同时支持两种类型的设备时，可以选择使用哪种类型。具体步骤请参阅[将新设备添加到 Z-Wave 网络](/home-assistant/integrations/zwave_js/#adding-a-new-device-to-the-z-wave-network)。
 
-Home Assistant 通过内置的 [Z-Wave](/integrations/zwave_js/) {% term integration %}（集成）来控制您的 Z-Wave 网络。要进行设置并添加设备，请参阅其文档。
+Home Assistant 通过内置的 [Z-Wave](/home-assistant/integrations/zwave_js/) {% term integration %}（集成）来控制您的 Z-Wave 网络。要进行设置并添加设备，请参阅其文档。
 
 ## Z-Wave 适配器
 
-[Home Assistant Connect ZWA-2](/connect/zwa-2/) 是推荐的 Z-Wave 适配器。有关其他所有受支持的适配器，请参阅 [Z-Wave 适配器](/docs/z-wave/controllers/)。
+[Home Assistant Connect ZWA-2](/home-assistant/connect/zwa-2/) 是推荐的 Z-Wave 适配器。有关其他所有受支持的适配器，请参阅 [Z-Wave 适配器](/home-assistant/docs/z-wave/controllers/)。
 
 ### 将适配器放置在家中的其他位置
 
 您的 Z-Wave 适配器不必插在 Home Assistant 服务器上。您可以将其放置在家中的任何位置，并通过网络将其连接到 Home Assistant。
 
-推荐的方式是将 [Home Assistant Connect ZWA-2](/connect/zwa-2) 插入 [Home Assistant Connect AUX-2](/connect/aux-2/)，并使用以太网供电（PoE）为 Connect AUX-2 供电。这样，一根以太网线即可同时提供电源和网络连接。
+推荐的方式是将 [Home Assistant Connect ZWA-2](/home-assistant/connect/zwa-2) 插入 [Home Assistant Connect AUX-2](/home-assistant/connect/aux-2/)，并使用以太网供电（PoE）为 Connect AUX-2 供电。这样，一根以太网线即可同时提供电源和网络连接。
 
-您也可以在 Connect ZWA-2 本身上安装 [Portable Z-Wave](/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/) 固件。此时适配器将通过其内置的 Wi-Fi 连接到 Home Assistant。要安装该固件，请使用 [Open Home Foundation toolbox](https://toolbox.openhomefoundation.org/home-assistant-connect-zwa-2/)。
+您也可以在 Connect ZWA-2 本身上安装 [Portable Z-Wave](/home-assistant/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/) 固件。此时适配器将通过其内置的 Wi-Fi 连接到 Home Assistant。要安装该固件，请使用 [Open Home Foundation toolbox](https://toolbox.openhomefoundation.org/home-assistant-connect-zwa-2/)。
 
 通过网络连接时，Z-Wave 设备的响应会比通过 USB 连接时稍慢一些。在大多数家庭网络中，您不会注意到这种差异。但在繁忙的网络或 Wi-Fi 信号较弱的情况下，延迟可能会变得明显。
 
-要设置通过网络连接的适配器，请参阅 [Z-Wave 集成中的设置步骤](/integrations/zwave_js/#using-a-z-wave-adapter-connected-to-an-esphome-device)。
+要设置通过网络连接的适配器，请参阅 [Z-Wave 集成中的设置步骤](/home-assistant/integrations/zwave_js/#using-a-z-wave-adapter-connected-to-an-esphome-device)。
 
 ## Z-Wave 安全性
 
@@ -63,7 +63,7 @@ Home Assistant 同时支持_经典包含（classic inclusion）_和 _SmartStart_
 ### SmartStart
 
 支持 SmartStart 的产品可以通过使用支持 SmartStart 包含的适配器扫描产品上的 Z-Wave 二维码来添加到 Z-Wave 网络中。
-无需进一步操作，SmartStart 产品会在网络附近通电后的 10 分钟内自动添加。并非所有设备都支持 SmartStart。某些设备需要*经典包含*。有关将设备添加到 Home Assistant 的文档，请参阅[将新设备添加到 Z-Wave 网络](/integrations/zwave_js/#adding-a-new-device-to-the-z-wave-network)。
+无需进一步操作，SmartStart 产品会在网络附近通电后的 10 分钟内自动添加。并非所有设备都支持 SmartStart。某些设备需要*经典包含*。有关将设备添加到 Home Assistant 的文档，请参阅[将新设备添加到 Z-Wave 网络](/home-assistant/integrations/zwave_js/#adding-a-new-device-to-the-z-wave-network)。
 
 ### 术语对照表
 

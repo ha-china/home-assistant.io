@@ -49,7 +49,7 @@ Home Assistant 的发展已经超出了我们所能期望人们在业余时间�
 
 因此，我创办了一家新公司来筹集资金，帮助 Home Assistant 实现其目标：[Nabu Casa, Inc][nabu-home]。该公司将以每月 5 美元的订阅费运营 Home Assistant Link。收入将用于扩展云端功能、资助 Home Assistant 网站和社区的基础设施，并支付全职员工的报酬，让他们为 Home Assistant 贡献力量以实现其目标。
 
-<div style='max-width: 250px; margin: 0 auto'><img src='/images/blog/2018-09-thinking-big/logo-text.svg' style='border: 0; box-shadow: none' alt='Logo of Nabu Casa, Inc'>
+<div style='max-width: 250px; margin: 0 auto'><img src='/home-assistant/images/blog/2018-09-thinking-big/logo-text.svg' style='border: 0; box-shadow: none' alt='Logo of Nabu Casa, Inc'>
 </div>
 
 Nabu Casa, Inc. 将仅靠其订阅者提供资金。这样就能保证我们所做的都是对用户最有利的事情，因为用户正是提供资金的人。我们不会从投资者那里筹集任何资金。大资本往往更关心如何赚更多的钱，而不是人和隐私。我们需要保持掌控权，以确保我们的目标得以实现。
@@ -77,7 +77,7 @@ Nabu Casa, Inc. 将仅靠其订阅者提供资金。这样就能保证我们所�
 
 ### Home Assistant Link 是开源的吗？
 
-Home Assistant Link 的大部分是开源的。Alexa 技能的源代码在[这里](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/alexa/smart_home.py)（手动设置说明在[这里](https://github.com/mike-grant/haaska/)），Google Assistant 的源代码在[这里](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/google_assistant/smart_home.py)（手动设置说明在[这里](/integrations/google_assistant/)）。我们的账户页面和中继服务（relayer）不是开源的。
+Home Assistant Link 的大部分是开源的。Alexa 技能的源代码在[这里](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/alexa/smart_home.py)（手动设置说明在[这里](https://github.com/mike-grant/haaska/)），Google Assistant 的源代码在[这里](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/integrations/google_assistant/smart_home.py)（手动设置说明在[这里](/home-assistant/integrations/google_assistant/)）。我们的账户页面和中继服务（relayer）不是开源的。
 
 ### 你们会提供一次性付费的终身计划吗？
 

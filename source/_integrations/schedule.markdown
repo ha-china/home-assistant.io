@@ -157,12 +157,12 @@ schedule:
 3. 根据需要更改名称和时间块。
 4. 选择**创建**。
 
-在 YAML 中设置的时间表无法复制。要复制一个时间表，请使用[**获取时间表**](/actions/schedule.get_schedule/)动作读取其时间块：
+在 YAML 中设置的时间表无法复制。要复制一个时间表，请使用[**获取时间表**](/home-assistant/actions/schedule.get_schedule/)动作读取其时间块：
 
 1. 前往 {% my tools_actions title="**设置** > **工具** > **动作**" %}。
 2. 搜索并选择**获取时间表**，然后选择**添加目标**并选择该时间表。
 3. 选择**执行动作**。
-4. 将**响应**下的时间块复制到 {% term "`configuration.yaml`" %} 文件的 `schedule:` 部分中，然后运行[**重新加载时间表**](/actions/schedule.reload)动作。
+4. 将**响应**下的时间块复制到 {% term "`configuration.yaml`" %} 文件的 `schedule:` 部分中，然后运行[**重新加载时间表**](/home-assistant/actions/schedule.reload)动作。
 
 {% note %}
 在 YAML 中创建的时间表无法在 UI 中编辑。要编辑它们，请更改 YAML 并重新加载时间表。

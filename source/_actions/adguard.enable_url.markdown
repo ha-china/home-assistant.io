@@ -13,7 +13,7 @@ related_actions:
 
 **AdGuard Home: Enable URL** 动作会开启一个之前被关闭的过滤订阅。AdGuard Home 将重新开始拦截该列表中的域名，而无需您从头重新添加列表。
 
-这与[禁用 URL](/actions/adguard.disable_url/) 搭配使用效果很好，可以按计划开启和关闭拦截列表，例如在写作业时间或就寝时间开启更严格的列表。
+这与[禁用 URL](/home-assistant/actions/adguard.disable_url/) 搭配使用效果很好，可以按计划开启和关闭拦截列表，例如在写作业时间或就寝时间开启更严格的列表。
 
 {% include actions/ui_header.md %}
 
@@ -62,8 +62,8 @@ url:
 
 ## 了解更多
 
-- 该列表必须已经添加到 AdGuard Home 中。要让全新的列表上线，请改用[添加 URL](/actions/adguard.add_url/)。
-- 要立即应用规则而不是等待下一次计划更新，请在此动作之后执行[刷新](/actions/adguard.refresh/)。
+- 该列表必须已经添加到 AdGuard Home 中。要让全新的列表上线，请改用[添加 URL](/home-assistant/actions/adguard.add_url/)。
+- 要立即应用规则而不是等待下一次计划更新，请在此动作之后执行[刷新](/home-assistant/actions/adguard.refresh/)。
 
 {% include actions/try_it.md %}
 

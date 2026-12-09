@@ -7,7 +7,7 @@ Docker 是 Supervisor 大部分操作的核心，因此正确配置 Docker 并�
 
 如果未满足以下任何要求，Supervisor 将被标记为不健康：
 
-- [运行不受支持的软件](/more-info/unsupported/software)
-- [运行不受支持的 Docker 版本](/more-info/unsupported/docker_version)
-- [在 LXC 下运行 Supervisor](/more-info/unsupported/lxc)
-- [未以特权模式运行 Supervisor](/more-info/unsupported/privileged)
+- [运行不受支持的软件](/home-assistant/more-info/unsupported/software)
+- [运行不受支持的 Docker 版本](/home-assistant/more-info/unsupported/docker_version)
+- [在 LXC 下运行 Supervisor](/home-assistant/more-info/unsupported/lxc)
+- [未以特权模式运行 Supervisor](/home-assistant/more-info/unsupported/privileged)

@@ -62,7 +62,7 @@ file_path:
 
 ## 须知
 
-- `file_path` 中的目录必须是 Home Assistant 被允许写入的目录。默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的。要保存到其他地方，例如 `/tmp`，请将该目录添加到 {% term "`configuration.yaml`" %} 文件中 [`homeassistant:`](/integrations/homeassistant/) 部分的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
+- `file_path` 中的目录必须是 Home Assistant 被允许写入的目录。默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/home-assistant/integrations/homeassistant/#media_dirs)都是允许的。要保存到其他地方，例如 `/tmp`，请将该目录添加到 {% term "`configuration.yaml`" %} 文件中 [`homeassistant:`](/home-assistant/integrations/homeassistant/) 部分的 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 - 每个已保存片段的文件名遵循模式 `%Y%m%d_%H%M%S_[camera name].mp4`，且不可配置。
 - 在连续 Blink 动作之间至少保留 5 秒。调用彼此间隔太短可能会被限流并忽略。
 

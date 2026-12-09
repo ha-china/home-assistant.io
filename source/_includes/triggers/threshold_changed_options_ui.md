@@ -20,7 +20,7 @@
     - **在范围内**（含边界）：当新读数介于两个边界之间时触发。等于任一边界的读数会触发该触发器。
     - **在范围外**（不含边界）：当新读数低于下边界或高于上边界时触发。等于任一边界的读数不会触发该触发器。
 
-    对于每种模式，您都可以输入 {{ include.unit_phrase_ui }}，或引用传感器实体或[数字辅助元素](/integrations/input_number/)实体。
+    对于每种模式，您都可以输入 {{ include.unit_phrase_ui }}，或引用传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体。
 {% if include.has_unit %}
 单位:
   description: 用于阈值比较的 {{ include.unit_label }}。接受 {{ include.unit_options_code }}。使用数值阈值时必填（使用实体引用时无需填写）。{% if include.unit_default %} 默认值为 `{{ include.unit_default }}`。{% endif %}

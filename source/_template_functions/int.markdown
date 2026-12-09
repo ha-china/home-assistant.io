@@ -16,9 +16,9 @@ related_functions:
   - bool
 ---
 
-`int` 模板函数将值转换为整数（整型数字）。如果值无法转换，`int` 会引发错误。如果你提供了默认值，则会返回默认值。与 [`float`](/template-functions/float/) 一样，提供默认值后，就可以安全地用于有时可能无效的 {% term sensor %} 值。
+`int` 模板函数将值转换为整数（整型数字）。如果值无法转换，`int` 会引发错误。如果你提供了默认值，则会返回默认值。与 [`float`](/home-assistant/template-functions/float/) 一样，提供默认值后，就可以安全地用于有时可能无效的 {% term sensor %} 值。
 
-在 Home Assistant 中，所有 {% term entity %} 状态都以字符串形式存储。当你需要用整数进行数学运算、比较或传递给 {% term action %} 时，需要先进行转换。`int` 函数还支持 `base` 参数，用于转换十六进制、八进制或二进制字符串。如果你需要小数精度，请改用 [`float`](/template-functions/float/)。
+在 Home Assistant 中，所有 {% term entity %} 状态都以字符串形式存储。当你需要用整数进行数学运算、比较或传递给 {% term action %} 时，需要先进行转换。`int` 函数还支持 `base` 参数，用于转换十六进制、八进制或二进制字符串。如果你需要小数精度，请改用 [`float`](/home-assistant/template-functions/float/)。
 
 {% include template_functions/usage.md %}
 
@@ -97,7 +97,7 @@ output: "10"
 
 ## 注意事项
 
-- 浮点数会向零截断，而不是四舍五入。`2.9 | int` 结果为 `2`，`-2.9 | int` 结果为 `-2`。如果需要四舍五入，请先使用 [`round`](/template-functions/round/)。
+- 浮点数会向零截断，而不是四舍五入。`2.9 | int` 结果为 `2`，`-2.9 | int` 结果为 `-2`。如果需要四舍五入，请先使用 [`round`](/home-assistant/template-functions/round/)。
 - 带小数的字符串也会被截断。`"21.5" | int` 结果为 `21`，`"1e3" | int` 结果为 `1000`。
 - 布尔值 `true` 转换为 `1`，`false` 转换为 `0`。
 - 带前缀的字符串（如 `"0x1A"`）在不指定 `base` 时会引发错误。请使用 `base=16`，或使用 `base=0` 自动检测前缀。

@@ -7,7 +7,7 @@ related:
     title: 设备追踪器
 ---
 
-此 {% term integration %} 允许您通过查看连接到 [UniFi AP](https://www.ui.com/products/#unifi) 的设备来检测是否在家。此设备追踪器与 [Ubiquiti UniFi](/integrations/unifi) 不同，因为它不需要 UniFi Network 应用程序。
+此 {% term integration %} 允许您通过查看连接到 [UniFi AP](https://www.ui.com/products/#unifi) 的设备来检测是否在家。此设备追踪器与 [Ubiquiti UniFi](/home-assistant/integrations/unifi) 不同，因为它不需要 UniFi Network 应用程序。
 
 ## 前提条件
 
@@ -42,7 +42,7 @@ Port:
 ## 支持的功能
 
 此集成会为您的 UniFi AP 已知的每台设备创建一个 {% term "device tracker" %} 实体（entity）。
-您可以使用这些实体来追踪家中人员的在家状态。有关如何将追踪的设备分配给人员的更多信息，请参阅[设备追踪器集成页面](/integrations/device_tracker/)。
+您可以使用这些实体来追踪家中人员的在家状态。有关如何将追踪的设备分配给人员的更多信息，请参阅[设备追踪器集成页面](/home-assistant/integrations/device_tracker/)。
 
 ## 数据更新
 

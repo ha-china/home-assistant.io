@@ -10,7 +10,7 @@ ha_domain: hdmi_cec
 
 ### Home Assistant OS
 
-要测试 HDMI-CEC 在你的 Home Assistant OS 安装上是否可用，你可以使用官方的 CEC Scanner 应用（以前称为 CEC Scanner 加载项）。运行此应用以查看你的硬件是否具有 HDMI-CEC 功能以及连接了哪些设备。不要让此应用**开机自启**，因为它会干扰该集成。要关闭**开机自启**，请参阅[更改应用的选项](/common-tasks/os/apps/#changing-the-options-of-an-app)。
+要测试 HDMI-CEC 在你的 Home Assistant OS 安装上是否可用，你可以使用官方的 CEC Scanner 应用（以前称为 CEC Scanner 加载项）。运行此应用以查看你的硬件是否具有 HDMI-CEC 功能以及连接了哪些设备。不要让此应用**开机自启**，因为它会干扰该集成。要关闭**开机自启**，请参阅[更改应用的选项](/home-assistant/common-tasks/os/apps/#changing-the-options-of-an-app)。
 
 运行 CEC Scanner 应用后，你可以使用扫描结果信息来配置该集成。
 
@@ -22,7 +22,7 @@ ha_domain: hdmi_cec
 
 本节仅适用于在 Python 虚拟环境中使用 Home Assistant Core 的用户。
 
-必须安装 [libcec](https://github.com/Pulse-Eight/libcec) 此集成才能工作。请按照链接中提供的适用于你环境的安装说明进行操作。`libcec` 默认将 Python 3 绑定作为系统 Python 模块安装。如果你在 [Python 虚拟环境](/docs/installation/virtualenv/)中运行 Home Assistant，请确保它可以访问系统模块，方法是通过符号链接或使用 `--system-site-packages` 标志。
+必须安装 [libcec](https://github.com/Pulse-Eight/libcec) 此集成才能工作。请按照链接中提供的适用于你环境的安装说明进行操作。`libcec` 默认将 Python 3 绑定作为系统 Python 模块安装。如果你在 [Python 虚拟环境](/home-assistant/docs/installation/virtualenv/)中运行 Home Assistant，请确保它可以访问系统模块，方法是通过符号链接或使用 `--system-site-packages` 标志。
 
 #### 符号链接到虚拟环境
 
@@ -36,7 +36,7 @@ ln -s /path/to/your/installation/of/_cec.so /path/to/your/venv/lib/python*/site-
 
 ##### 符号链接示例
 
-对于 [Raspberry Pi 手动安装](/installation/raspberrypi)的默认虚拟环境，命令如下。
+对于 [Raspberry Pi 手动安装](/home-assistant/installation/raspberrypi)的默认虚拟环境，命令如下。
 
 ```bash
 ln -s /usr/local/lib/python*/dist-packages/cec.py /srv/homeassistant/lib/python*/site-packages

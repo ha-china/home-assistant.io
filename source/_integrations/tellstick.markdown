@@ -29,7 +29,7 @@ related:
 tellstick:
 ```
 
-在 Home Assistant 应用商店中有一个 [适用于 Home Assistant 的 TellStick 应用](/addons/tellstick/)（以前称为 TellStick 附加组件）。
+在 Home Assistant 应用商店中有一个 [适用于 Home Assistant 的 TellStick 应用](/home-assistant/addons/tellstick/)（以前称为 TellStick 附加组件）。
 
 ```yaml
 # Example configuration.yaml entry with the TellStick app

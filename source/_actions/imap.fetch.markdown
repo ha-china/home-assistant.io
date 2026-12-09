@@ -76,7 +76,7 @@ uid:
 - `subject`：所获取邮件的主题。
 - `sender`：发件人的电子邮件地址。
 - `uid`：消息的 UID。
-- `parts`：一个字典，包含多部分消息中可用部分的元数据。每个键都是一个部分索引，您可以将其传递给[获取邮件部分](/actions/imap.fetch_part/)动作。每个部分包含其 `content_type`、`content_transfer_encoding`，以及（如果已设置）其 `filename`。
+- `parts`：一个字典，包含多部分消息中可用部分的元数据。每个键都是一个部分索引，您可以将其传递给[获取邮件部分](/home-assistant/actions/imap.fetch_part/)动作。每个部分包含其 `content_type`、`content_transfer_encoding`，以及（如果已设置）其 `filename`。
 - `date`：所获取邮件的日期。
 
 多部分消息的 `parts` 数据示例如下：

@@ -17,7 +17,7 @@ related_functions:
   - relative_time  
 ---
 
-`timedelta_string` 模板函数将 timedelta 对象转换为人类可读的字符串，例如 "2 hours" 或 "1 day 30 minutes"。与 [`time_since`](/template-functions/time_since/) 和 [`time_until`](/template-functions/time_until/)（它们计算从当前时间到给定日期时间之间的时长）不同，`timedelta_string` 直接作用于已经计算好的 timedelta。当您已经通过减法运算或从传感器获得了时长，只想将其美观地显示出来时，这个函数就非常有用。
+`timedelta_string` 模板函数将 timedelta 对象转换为人类可读的字符串，例如 "2 hours" 或 "1 day 30 minutes"。与 [`time_since`](/home-assistant/template-functions/time_since/) 和 [`time_until`](/home-assistant/template-functions/time_until/)（它们计算从当前时间到给定日期时间之间的时长）不同，`timedelta_string` 直接作用于已经计算好的 timedelta。当您已经通过减法运算或从传感器获得了时长，只想将其美观地显示出来时，这个函数就非常有用。
 
 负的 timedelta 会使用其绝对值进行格式化。
 
@@ -90,7 +90,7 @@ output: "1 hour 54 minutes 33 seconds"
 - 如果输入不是 timedelta，则原样返回。
 - 负的 timedelta 会使用其绝对值进行格式化。
 - 短于一秒的时长返回 `"0 seconds"`。
-- 如果您想进行相反的操作——显示某个日期时间距今多久，或距离未来某个日期时间还有多久——请改用 [`time_since`](/template-functions/time_since/) 或 [`time_until`](/template-functions/time_until/)。
+- 如果您想进行相反的操作——显示某个日期时间距今多久，或距离未来某个日期时间还有多久——请改用 [`time_since`](/home-assistant/template-functions/time_since/) 或 [`time_until`](/home-assistant/template-functions/time_until/)。
 
 {% include template_functions/try_it.md %}
 

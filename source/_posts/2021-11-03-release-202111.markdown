@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-11/social.png
 ---
-<a href='/integrations/#version/2021.11'><img src='/images/blog/2021-11/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.11'><img src='/home-assistant/images/blog/2021-11/social.png' style='border: 0;box-shadow: none;'></a>
 
 十一月(`.11`)，也就是说现在是十一月了！🥶（当然，或者 🏖，这取决于你在世界的哪个角落。）
 
@@ -68,7 +68,7 @@ Hacktoberfest 结束了！在十月，人们为项目（比如 Home Assistant）
 好吧，从今天起，集成可以提供设备或服务的 URL，以便对设备进行管理或配置。
 
 <p class='img'>
-<img src='/images/blog/2021-11/visit-device.png' alt='Screenshot of WLED that now has a button that links to the WLED web interface of the device directly'>
+<img src='/home-assistant/images/blog/2021-11/visit-device.png' alt='Screenshot of WLED that now has a button that links to the WLED web interface of the device directly'>
 WLED 的截图，现在有一个按钮可以直接链接到设备的 WLED 网页界面。
 </p>
 
@@ -93,7 +93,7 @@ WLED 的截图，现在有一个按钮可以直接链接到设备的 WLED 网页
 另一个更直观的例子，来自 Sonos Move 扬声器的设备页面：
 
 <p class='img'>
-<img src='/images/blog/2021-11/entity-categories.png' alt='Screenshot of the Sonos device page that now has entities categorized'>
+<img src='/home-assistant/images/blog/2021-11/entity-categories.png' alt='Screenshot of the Sonos device page that now has entities categorized'>
 Sonos 设备页面的截图，现在实体已被分类。
 </p>
 
@@ -120,7 +120,7 @@ Sonos 设备页面的截图，现在实体已被分类。
 多亏了 [@piitaya](https://github.com/piitaya) 的出色工作，我们现在有了一个美观、超级简单、智能且快速的图标选择器！是的，你现在可以直接在 Home Assistant 界面中搜索并选择图标。
 
 <p class='img'>
-<img src='/images/blog/2021-11/icon-picker.gif' alt='Screen capture showing the new icon picker in action'>
+<img src='/home-assistant/images/blog/2021-11/icon-picker.gif' alt='Screen capture showing the new icon picker in action'>
 展示新图标选择器实际运行的屏幕截图。
 </p>
 
@@ -703,11 +703,11 @@ OpenGarage 卷帘的属性（`wifi_signal ` 和 `distance_sensor`）已被移除
 
 OpenZWave(`ozw`)集成已被标记为弃用。上游项目目前未在维护，且尚未达到稳定状态。
 
-我们建议迁移到 [Z-Wave JS 集成](/integrations/zwave_js)。
+我们建议迁移到 [Z-Wave JS 集成](/home-assistant/integrations/zwave_js)。
 
 虽然该集成目前没有计划移除，但它将不再接收更新，并可能在以后被移除。
 
-更多信息请参阅 [Z-Wave JS 迁移文档](/integrations/zwave_js/#migrating-from-previous-z-wave-implementations)。
+更多信息请参阅 [Z-Wave JS 迁移文档](/home-assistant/integrations/zwave_js/#migrating-from-previous-z-wave-implementations)。
 
 {% enddetails %}
 

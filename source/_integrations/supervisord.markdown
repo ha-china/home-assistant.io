@@ -16,10 +16,10 @@ related:
 port=127.0.0.1:9001
 ```
 
-重启 `supervisord` 之后，您应该能够访问其 Web 界面。如有需要，可以将其添加为[网页仪表盘](/dashboards/dashboards/#webpage-dashboard)。
+重启 `supervisord` 之后，您应该能够访问其 Web 界面。如有需要，可以将其添加为[网页仪表盘](/home-assistant/dashboards/dashboards/#webpage-dashboard)。
 
 <p class='img'>
-  <img src='/images/screenshots/supervisor.png' />
+  <img src='/home-assistant/images/screenshots/supervisor.png' />
 </p>
 
 要在您的安装中使用此 {% term integration %}，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。

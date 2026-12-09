@@ -17,14 +17,14 @@ related:
 
 控制 Home Assistant 是通过向 AI 提供**设备控制**工具集来实现的。你可以在 {% my voice_assistants title="已公开实体页面" %} 中控制它可以访问哪些设备和实体。AI 可以为你提供有关设备的信息并控制它们。
 
-当你通过 {% term assistant %} 与 OpenAI 对话代理交谈时，Home Assistant 会首先检查你的[句子触发器](/triggers/conversation/)。如果其中之一匹配，则由句子触发器进行回答，对话代理不会收到该句子。当你直接调用对话代理时（例如使用 `conversation.process` 动作），句子触发器不会运行。当你回答对话代理的后续问题时，句子触发器也不会运行。
+当你通过 {% term assistant %} 与 OpenAI 对话代理交谈时，Home Assistant 会首先检查你的[句子触发器](/home-assistant/triggers/conversation/)。如果其中之一匹配，则由句子触发器进行回答，对话代理不会收到该句子。当你直接调用对话代理时（例如使用 `conversation.process` 动作），句子触发器不会运行。当你回答对话代理的后续问题时，句子触发器也不会运行。
 
 此集成需要 API 密钥才能使用，[你可以在此处生成密钥。](https://platform.openai.com/account/api-keys)。这是一项付费服务，我们建议你在 [OpenAI 门户](https://platform.openai.com/account)中密切关注你的费用，并配置[用量限制](https://platform.openai.com/account/billing/limits)，以避免因使用该服务而产生意外费用。
 
 ## 前提条件
 
 {% important %}
-此集成仅适用于官方 OpenAI API 端点，不支持与 OpenAI API 兼容的第三方服务、代理或其他后端。如果你需要支持其他提供商，可以考虑使用 [OpenRouter 集成](/integrations/open_router/)作为替代方案。
+此集成仅适用于官方 OpenAI API 端点，不支持与 OpenAI API 兼容的第三方服务、代理或其他后端。如果你需要支持其他提供商，可以考虑使用 [OpenRouter 集成](/home-assistant/integrations/open_router/)作为替代方案。
 {% endimportant %}
 
 OpenAI 密钥用于对 OpenAI API 的请求进行身份验证。要生成 API 密钥，请执行以下步骤：
@@ -47,19 +47,19 @@ API key:
 
 该集成提供以下类型的服务。每种类型在集成页面上都有自己的按钮，例如**添加对话代理**。
 
-- [对话代理](/integrations/conversation/)
-- [AI 任务](/integrations/ai_task/)
+- [对话代理](/home-assistant/integrations/conversation/)
+- [AI 任务](/home-assistant/integrations/ai_task/)
 - AI 任务评估
-- [语音转文字（STT）](/integrations/stt/)
-- [文字转语音（TTS）](/integrations/tts/)
+- [语音转文字（STT）](/home-assistant/integrations/stt/)
+- [文字转语音（TTS）](/home-assistant/integrations/tts/)
 
 对话代理和 AI 任务具有以下配置选项。某些选项仅对其中之一或某些模型可用。
 
 {% configuration_basic %}
 Instructions:
-  description: 关于 AI 应如何响应你的请求的指令。使用 [Home Assistant 模板](/docs/templating/)编写。仅对对话代理可用。
+  description: 关于 AI 应如何响应你的请求的指令。使用 [Home Assistant 模板](/home-assistant/docs/templating/)编写。仅对对话代理可用。
 AI tools:
-  description: "**设备控制**仅访问你[公开](/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 可访问所有内容，且仅对管理员有效，不适用于语音卫星设备。详情请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。仅对对话代理可用。"
+  description: "**设备控制**仅访问你[公开](/home-assistant/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 可访问所有内容，且仅对管理员有效，不适用于语音卫星设备。详情请参阅 [AI 工具集](/home-assistant/integrations/llm/#sets-of-ai-tools)。仅对对话代理可用。"
 Recommended model settings:
   description: 如果启用，将选择推荐的模型和设置。默认启用。
 {% endconfiguration_basic %}
@@ -131,7 +131,7 @@ Model:
 
 ## 通过电话与超级马里奥交谈
 
-你可以使用 OpenAI 集成来[与超级马里奥交谈，并且如果需要，让它控制你家中的设备](/voice_control/assist_create_open_ai_personality/)。
+你可以使用 OpenAI 集成来[与超级马里奥交谈，并且如果需要，让它控制你家中的设备](/home-assistant/voice_control/assist_create_open_ai_personality/)。
 
 ## 已知限制
 

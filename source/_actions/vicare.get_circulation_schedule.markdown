@@ -71,7 +71,7 @@ water_heater.main_water_heater:
   # ... and so on until sunday
 ```
 
-每个热水器的计划使用与[设置生活热水循环计划](/actions/vicare.set_circulation_schedule/)动作相同的格式，因此您可以原样传回。
+每个热水器的计划使用与[设置生活热水循环计划](/home-assistant/actions/vicare.set_circulation_schedule/)动作相同的格式，因此您可以原样传回。
 
 ## 了解更多
 

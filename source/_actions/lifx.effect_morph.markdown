@@ -12,7 +12,7 @@ related_actions:
 
 使用此动作在矩阵式 LIFX 灯（如 LIFX Tile 或 Candle）上启动基于固件的 Morph 效果。该效果会让柔和的色块在灯上缓缓漂移，因此非常适合作为客厅、家庭办公室或派对的氛围照明。
 
-您可以通过以下两种方式之一选择颜色：从[预定义主题](/integrations/lifx/#themes)中选择一个，或者提供您自己的 2 到 16 种颜色的调色板。两者不能同时使用。Morph 效果在灯本身上运行，因此即使 Home Assistant 重启，效果也会继续。要停止效果，请使用[停止效果](/actions/lifx.effect_stop/)。
+您可以通过以下两种方式之一选择颜色：从[预定义主题](/home-assistant/integrations/lifx/#themes)中选择一个，或者提供您自己的 2 到 16 种颜色的调色板。两者不能同时使用。Morph 效果在灯本身上运行，因此即使 Home Assistant 重启，效果也会继续。要停止效果，请使用[停止效果](/home-assistant/actions/lifx.effect_stop/)。
 
 {% include actions/ui_header.md %}
 
@@ -86,7 +86,7 @@ power_on:
 
 ## 可用主题
 
-LIFX 集成页面的[主题](/integrations/lifx/#themes)部分按类别列出了所有主题，以及已重命名和已停用的主题及其替代主题。
+LIFX 集成页面的[主题](/home-assistant/integrations/lifx/#themes)部分按类别列出了所有主题，以及已重命名和已停用的主题及其替代主题。
 
 {% include actions/targets.md domain="light" %}
 
@@ -97,9 +97,9 @@ LIFX 集成页面的[主题](/integrations/lifx/#themes)部分按类别列出了
 - **调色板**和**主题**互斥。同时设置两者会被拒绝。如果两者都未设置，则使用 `exciting` 主题。
 - 调色板中的每种颜色是按色相、饱和度、亮度、Kelvin 顺序排列的四个数字组成的列表。调色板至少需要 2 种颜色，最多 16 种颜色。饱和度或亮度小于等于 1 的值会被视为分数，因此 `0.5` 和 `50` 都表示 50%，而 `1` 表示 100%，而不是 1%。
 - **打开电源**默认开启，因此处于关闭状态的灯会在效果开始前被打开。
-- 要停止动画，请使用[停止效果](/actions/lifx.effect_stop/)。
+- 要停止动画，请使用[停止效果](/home-assistant/actions/lifx.effect_stop/)。
 - 当 Morph 使用某个主题运行时，灯的**主题**选择器会显示该主题。当 Morph 停止时，它会变为未知。
-- 您也可以通过调用[打开灯](/actions/light.turn_on/)并将效果设置为 `effect_morph`，以默认选项启动此效果。
+- 您也可以通过调用[打开灯](/home-assistant/actions/light.turn_on/)并将效果设置为 `effect_morph`，以默认选项启动此效果。
 
 {% include actions/try_it.md %}
 

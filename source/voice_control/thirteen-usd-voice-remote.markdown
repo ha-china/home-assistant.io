@@ -27,9 +27,9 @@ related:
 
 ## 前提条件
 
-- Home Assistant 2023.10 或更高版本，并使用 Home Assistant Operating System 安装。如果你尚未安装 Home Assistant，请参阅[安装页面](/installation/)获取说明。
-- [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 或手动配置的 [Assist 流水线（pipeline）](/voice_control/voice_remote_local_assistant)
-- 已为你的语音助手[启用唤醒词](/voice_control/install_wake_word_add_on/)
+- Home Assistant 2023.10 或更高版本，并使用 Home Assistant Operating System 安装。如果你尚未安装 Home Assistant，请参阅[安装页面](/home-assistant/installation/)获取说明。
+- [Home Assistant Link](/home-assistant/voice_control/voice_remote_cloud_assistant/) 或手动配置的 [Assist 流水线（pipeline）](/home-assistant/voice_control/voice_remote_local_assistant)
+- 已为你的语音助手[启用唤醒词](/home-assistant/voice_control/install_wake_word_add_on/)
 - 你的 2.4&nbsp;GHz Wi-Fi 网络的密码
 - 桌面端 Chrome（或基于 Chromium 的浏览器，如 Edge）（不支持 Android/iOS）
 - [M5Stack ATOM Echo 开发套件](https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit)
@@ -52,7 +52,7 @@ related:
    - 在弹出的窗口中，现在应该会出现一个新条目。选择此 USB 串口，然后选择 **Connect**。
    - 故障排除：如果没有显示新端口，你的系统可能缺少驱动程序。关闭弹出窗口。
      - 在对话框中，选择 CH342 驱动程序，安装它，然后选择 **Try again**。
-   ![Open My link](/images/assist/esp32-atom-flash-no-port.png)
+   ![Open My link](/home-assistant/images/assist/esp32-atom-flash-no-port.png)
 3. 选择 **Install Voice Assistant**，然后选择 **Install**。
      - 安装完成后，选择 **Next**。
      - 将 ATOM Echo 添加到你的 Wi-Fi：
@@ -63,11 +63,11 @@ related:
    - 如果你之前没有使用过 My Home Assistant，你需要先进行配置。如果你的 Home Assistant URL 无法通过 `http://homeassistant.local:8123` 访问，请将其替换为你的 Home Assistant 实例的 URL。
    - 打开该链接。
 
-     ![Open My link](/images/assist/esp32-atom-flash-06.png)
+     ![Open My link](/home-assistant/images/assist/esp32-atom-flash-06.png)
 
 5. 选择 **OK**。
 
-   ![Set up ESPHome](/images/assist/esp32-atom-flash-07.png)
+   ![Set up ESPHome](/home-assistant/images/assist/esp32-atom-flash-07.png)
 
 6. 这将启动一个向导，用于自定义你的语音助手。
    - 按照向导步骤定义唤醒词并选择语音。
@@ -79,14 +79,14 @@ related:
 
 1. 说出你配置的唤醒词。例如，使用 "OK, Nabu"。
    - 等待 LED 开始闪烁蓝光。
-2. 说出一个[受支持的语音命令](/voice_control/builtin_sentences/)。例如，*关闭厨房的灯*。
+2. 说出一个[受支持的语音命令](/home-assistant/voice_control/builtin_sentences/)。例如，*关闭厨房的灯*。
    - 在你说话时，蓝色 LED 会持续脉动。
    - 意图处理完成后，LED 会亮起绿光，Home Assistant 会确认该操作。
       - 确保你使用的区域名称与你在 Home Assistant 中定义的完全一致。
       - 你也可以提问，例如：
           - *前门锁上了吗？*
           - *客厅里哪些灯开着？*
-3. 你的命令不受支持？使用[句子触发器（sentence trigger）](/voice_control/custom_sentences/)添加你自己的命令。
+3. 你的命令不受支持？使用[句子触发器（sentence trigger）](/home-assistant/voice_control/custom_sentences/)添加你自己的命令。
 4. 你觉得 ATOM Echo 开始处理你的命令耗时太长？
    - 调整静音检测设置。
    - 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **ESPHome** 集成。
@@ -97,7 +97,7 @@ related:
 
 事情没有按预期进行？
 
-- 查看 [Assist 通用故障排除章节](/voice_control/troubleshooting/)。
+- 查看 [Assist 通用故障排除章节](/home-assistant/voice_control/troubleshooting/)。
 
 ## 从 ATOM Echo 中移除 Wi-Fi 凭据
 

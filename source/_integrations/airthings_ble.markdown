@@ -10,8 +10,8 @@ ha_domain: airthings_ble
 
 ## 前提条件
 
-- 一台受支持的 Airthings 设备（参见[支持的设备](#supported-devices)），位于您的 Home Assistant 主机或支持主动连接的 [Bluetooth 代理](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)的蓝牙范围内。
-- 一个正常工作的 [Bluetooth](/integrations/bluetooth) 集成。
+- 一台受支持的 Airthings 设备（参见[支持的设备](#supported-devices)），位于您的 Home Assistant 主机或支持主动连接的 [Bluetooth 代理](/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)的蓝牙范围内。
+- 一个正常工作的 [Bluetooth](/home-assistant/integrations/bluetooth) 集成。
 - 设备必须使用蓝牙连接。除 Wave Gen. 1 外，所有受支持的设备都可以改用 SmartLink 连接，以附近的 Airthings 设备作为集线器。
   - 此时，只有在您向设备挥手或按下其按钮后，蓝牙才会短暂开启，Home Assistant 无法读取它。
   - 尚未设置连接方式的 Wave Enhance 或 Corentium Home 2 也是如此。参见[从 SmartLink 切换到蓝牙](#switching-from-smartlink-to-bluetooth)。
@@ -35,7 +35,7 @@ Device:
   description: "要添加的 Airthings 设备。设备按型号和序列号显示。"
 {% endconfiguration_basic %}
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，Airthings BLE 集成将自动发现设备。其中包括设备名称及其序列号。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，Airthings BLE 集成将自动发现设备。其中包括设备名称及其序列号。
 
 有两种方法可以获取 Airthings 设备的 10 位序列号：
 1. 在设备背面，位于磁性背板下方。

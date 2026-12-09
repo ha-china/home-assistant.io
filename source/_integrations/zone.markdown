@@ -17,29 +17,29 @@ related:
     title: 在场检测
 ---
 
-地理位置区域（zone）允许您在地图上指定某些区域。它们支持[区域在场检测](/getting-started/presence-detection/)。这些信息可用于自动化中。例如，在您离开家后启动吸尘器，或在您离开办公室时启动家中的供暖。
+地理位置区域（zone）允许您在地图上指定某些区域。它们支持[区域在场检测](/home-assistant/getting-started/presence-detection/)。这些信息可用于自动化中。例如，在您离开家后启动吸尘器，或在您离开办公室时启动家中的供暖。
 
-为您想要实现自动化的每个地点创建一个地理位置区域，例如工作地点、学校和家。可以使用不同的技术来检测这些区域中的在场情况。一种常见的方法是使用手机进行基于应用的检测。地理位置区域自动化可与[人员（person）](/integrations/person/)和[设备追踪器（device tracker）](/integrations/device_tracker/)实体配合使用。
+为您想要实现自动化的每个地点创建一个地理位置区域，例如工作地点、学校和家。可以使用不同的技术来检测这些区域中的在场情况。一种常见的方法是使用手机进行基于应用的检测。地理位置区域自动化可与[人员（person）](/home-assistant/integrations/person/)和[设备追踪器（device tracker）](/home-assistant/integrations/device_tracker/)实体配合使用。
 
 <p class='img'>
-    <img src="/images/integrations/zone/zones-page.png" alt="Home Assistant 中地理位置区域页面的截图。地图上显示了家和超市区域及其圆形范围，列表中显示了家、健身房、学校、超市和工作地点区域。"/>
+    <img src="/home-assistant/images/integrations/zone/zones-page.png" alt="Home Assistant 中地理位置区域页面的截图。地图上显示了家和超市区域及其圆形范围，列表中显示了家、健身房、学校、超市和工作地点区域。"/>
     地理位置区域页面，地图上的区域与区域列表并排显示。
 </p>
 
 ## 关于家庭地理位置区域
 
-在[入门引导过程](/getting-started/onboarding/)中，Home Assistant 会询问您的家庭位置。您可以手动输入，也可以让 Home Assistant 自动检测。该位置被用于创建半径为 100&nbsp;米（m）的家庭地理位置区域。家庭地理位置区域是一个特殊的、预定义的区域，具有一些使其区别于其他区域的特性。
+在[入门引导过程](/home-assistant/getting-started/onboarding/)中，Home Assistant 会询问您的家庭位置。您可以手动输入，也可以让 Home Assistant 自动检测。该位置被用于创建半径为 100&nbsp;米（m）的家庭地理位置区域。家庭地理位置区域是一个特殊的、预定义的区域，具有一些使其区别于其他区域的特性。
 
 - 此区域的名称由您的 Home Assistant 安装名称定义（默认为“Home”）。
 - 家庭地理位置区域无法删除，并在区域配置页面上以家的图标标识。
-- 基于位置的集成会使用家庭地理位置区域的位置。例如，[Sun 集成](/integrations/sun/)使用它来计算太阳相对于您家的位置。
+- 基于位置的集成会使用家庭地理位置区域的位置。例如，[Sun 集成](/home-assistant/integrations/sun/)使用它来计算太阳相对于您家的位置。
 - 在入门引导期间，Home Assistant 使用该位置来定义单位系统和时区等设置。如果您之后更改位置，单位系统和时区将不再自动更改。
-- 位于家庭地理位置区域内的人员和设备会显示在[地图仪表盘](/dashboards/dashboards/#map-dashboard)的家庭地理位置区域上。当多个人在家时，他们会在家的图标上方共享一个气泡。
+- 位于家庭地理位置区域内的人员和设备会显示在[地图仪表盘](/home-assistant/dashboards/dashboards/#map-dashboard)的家庭地理位置区域上。当多个人在家时，他们会在家的图标上方共享一个气泡。
 
 ## 添加新区域或编辑区域
 
 {% note %}
-如果您已按照[在 YAML 中编辑区域](/integrations/zone/#editing-zones-in-yaml)和[在 YAML 中编辑常规设置](/integrations/homeassistant/#editing-the-general-settings-in-yaml)中的说明，在 YAML 中配置了区域或某些常规设置，则无法使用用户界面编辑它们。
+如果您已按照[在 YAML 中编辑区域](/home-assistant/integrations/zone/#editing-zones-in-yaml)和[在 YAML 中编辑常规设置](/home-assistant/integrations/homeassistant/#editing-the-general-settings-in-yaml)中的说明，在 YAML 中配置了区域或某些常规设置，则无法使用用户界面编辑它们。
 {% endnote %}
 
 1. 前往 {% my zones title="**设置** > **区域、标签与地理位置区域**" %}，并选择**地理位置区域**标签页。
@@ -47,7 +47,7 @@ related:
    - 在宽屏幕上，您的区域也会显示在列表旁边的地图上。选择列表中的一个区域，地图会缩放到该区域。将鼠标指向地图上的某个区域可查看其名称。
 2. 要编辑现有区域，请选择编辑 {% icon "mdi:edit" %} 按钮。要添加新区域，请选择**创建区域**。
    - 在宽屏幕上，新区域从地图中心开始。在选择**创建区域**之前，请先将地图移动到正确的位置。
-   - 要在某人当前所在的位置添加区域，请打开该[人员](/integrations/person/)的 {% term "more info dialog" %}，并选择**从当前位置创建区域**。
+   - 要在某人当前所在的位置添加区域，请打开该[人员](/home-assistant/integrations/person/)的 {% term "more info dialog" %}，并选择**从当前位置创建区域**。
 3. 为您的区域命名，例如 `Nina's office` 或 `school`。
    - 家庭地理位置区域始终使用您的 Home Assistant 安装名称。要更改家的名称，请前往 {% my general title="**设置** > **系统** > **常规**" %}。
 4. 从 [Material Design Icons](https://pictogrammers.com/library/mdi/) 中选择任意图标，并在名称前加上 `mdi:` 前缀。
@@ -62,7 +62,7 @@ related:
 
    要更改区域半径，请拖动区域圆形边缘上的手柄，或以米为单位编辑**半径**。
 
-    ![添加或编辑区域的用户界面截图](/images/integrations/zone/zone_edit_ui.png)
+    ![添加或编辑区域的用户界面截图](/home-assistant/images/integrations/zone/zone_edit_ui.png)
 
 6. 如果您想在前端隐藏该区域，并且不将该区域用于设备追踪器状态，请启用**被动模式（Passive）**。您仍然可以在自动化中使用它。
    - 对于家庭地理位置区域，**被动模式**不可用。
@@ -131,7 +131,7 @@ passive:
 
 ## Home Assistant 如何判断某人是否在某个区域内
 
-Home Assistant 使用[人员（person）](/integrations/person/)或[设备追踪器（device tracker）](/integrations/device_tracker/)报告的位置及其 GPS 精度。GPS 精度会在该位置周围形成一个圆圈：设备位于该圆圈内的某个位置。
+Home Assistant 使用[人员（person）](/home-assistant/integrations/person/)或[设备追踪器（device tracker）](/home-assistant/integrations/device_tracker/)报告的位置及其 GPS 精度。GPS 精度会在该位置周围形成一个圆圈：设备位于该圆圈内的某个位置。
 
 默认情况下，只要设备的 GPS 精度圆圈接触到某个区域，该设备就被视为在该区域内。因此，靠近某个区域但报告较差 GPS 精度的设备可能被视为在该区域内，即使它实际上并不在。
 

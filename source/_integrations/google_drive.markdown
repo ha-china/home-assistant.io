@@ -13,7 +13,7 @@ related:
     title: Google Cloud 控制台
 ---
 
-此{% term integration %}可让您将 [Google Drive](https://drive.google.com) 与 [Home Assistant Backups](/common-tasks/general/backups/) 连接。
+此{% term integration %}可让您将 [Google Drive](https://drive.google.com) 与 [Home Assistant Backups](/home-assistant/common-tasks/general/backups/) 连接。
 
 设置此集成后，您的 Google Drive 中会出现一个名为 `Home Assistant` 的新文件夹，所有备份都将存储在其中。系统会为您的每个 Home Assistant 实例分别创建一个文件夹。您可以随时在 Google Drive 中将该文件夹重命名为任意名称。如果您删除了该文件夹，只要{% term integration %}处于启用状态，它就会自动重新创建。
 
@@ -25,8 +25,8 @@ related:
 ## 前提条件
 
 您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。
-这些凭据与 [Google Sheets](/integrations/google_sheets)、[Nest](/integrations/nest)、[YouTube](/integrations/youtube) 和 [Google Mail](/integrations/google_mail) 所使用的凭据相同。
-它们与之前为 [Google Calendar](/integrations/google) 推荐的*设备授权*（Device Auth）凭据不同。
+这些凭据与 [Google Sheets](/home-assistant/integrations/google_sheets)、[Nest](/home-assistant/integrations/nest)、[YouTube](/home-assistant/integrations/youtube) 和 [Google Mail](/home-assistant/integrations/google_mail) 所使用的凭据相同。
+它们与之前为 [Google Calendar](/home-assistant/integrations/google) 推荐的*设备授权*（Device Auth）凭据不同。
 
 {% include integrations/google_client_secret.md %}
 
@@ -39,7 +39,7 @@ related:
 
 - **总可用存储空间**：存储空间上限（如适用）。如果用户拥有无限存储空间，则此值未知。
 - **已用存储空间**：所有 Google 服务的总存储使用量。
-- **Drive 中已用存储空间**：Google Drive 中所有文件的使用量。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Drive 中已用存储空间**：Google Drive 中所有文件的使用量。此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **Drive 回收站中已用存储空间**：Google Drive 回收站中文件的使用量。此实体默认禁用。
 - **备份总大小**：当前 Home Assistant 安装的所有备份大小之和。
 
@@ -90,4 +90,4 @@ actions:
 
 ## 故障排除
 
-如果您的凭据出现错误，可以在[应用凭据](/integrations/application_credentials/)用户界面中删除它们。
+如果您的凭据出现错误，可以在[应用凭据](/home-assistant/integrations/application_credentials/)用户界面中删除它们。

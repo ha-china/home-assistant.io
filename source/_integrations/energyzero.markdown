@@ -28,11 +28,11 @@ Electricity price interval:
 
 所选的时间间隔适用于今天和明天的市场电价与全包电价及其传感器。更改此选项会自动重新加载集成。燃气价格和轮询间隔不受影响。
 
-[Get energy prices 动作](/actions/energyzero.get_energy_prices/) 有自己的 **Price type** 和 **Interval** 选项。无论此处选择的时间间隔如何，它默认返回每小时的市场价格。
+[Get energy prices 动作](/home-assistant/actions/energyzero.get_energy_prices/) 有自己的 **Price type** 和 **Interval** 选项。无论此处选择的时间间隔如何，它默认返回每小时的市场价格。
 
 ## 使用场景
 
-使用[能源仪表盘](/energy)通过这些传感器跟踪费用：
+使用[能源仪表盘](/home-assistant/energy)通过这些传感器跟踪费用：
 
 - **Current all-in price**：基于 EnergyZero 全包价格的电费
 - **Current market price**：仅电费中的市场成分

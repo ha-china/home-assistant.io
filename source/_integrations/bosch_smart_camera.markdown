@@ -50,7 +50,7 @@ ha_quality_scale: bronze
 
 ### Wi-Fi 信号强度
 
-**Wi-Fi 信号强度**传感器以百分比显示摄像头连接到 Wi-Fi 网络的信号质量。它是一个诊断传感器，默认处于禁用状态。要使用它，请从摄像头的设备页面[启用该实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+**Wi-Fi 信号强度**传感器以百分比显示摄像头连接到 Wi-Fi 网络的信号质量。它是一个诊断传感器，默认处于禁用状态。要使用它，请从摄像头的设备页面[启用该实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ### 固件
 

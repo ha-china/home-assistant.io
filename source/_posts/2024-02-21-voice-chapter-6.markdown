@@ -43,7 +43,7 @@ og_image: /images/blog/2024-02-21-voice-chapter-6/social.jpg
 在[第 4 章]中，我们使用 [openWakeWord] 添加了唤醒词检测。遗憾的是，openWakeWord 的体积太大，无法在 S3-BOX-3 这类低功耗设备上运行。
 因此我们选择在 Home Assistant 内部运行唤醒词检测。
 
-<p><img src='/images/blog/2024-02-21-voice-chapter-6/challenge.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2024-02-21-voice-chapter-6/challenge.png' class='no-shadow' /></p>
 
 在 HA 中进行唤醒词检测，可以让 [M5 ATOM Echo 开发套件][m5-tutorial]这类微型设备只负责传输音频，而让所有处理都在其他地方完成。这非常棒，因为它可以让使用简单 ESP32 芯片的低功耗设备变身语音助手，即使它们不具备检测唤醒词所需的算力。
 缺点是添加更多语音助手需要在 HA 中占用更多 CPU 资源，并产生更多网络流量。
@@ -64,11 +64,11 @@ Kevin 为 microWakeWord 的发布训练了[三个模型](https://github.com/esph
 
 为 Assist 添加自定义句子就像向自动化添加[句子触发器][sentence triggers]一样简单。这让你可以用任何想要的句子来触发 Home Assistant 中的任意动作。
 
-现在，借助 HA 2024.2 中新的[对话响应]动作，你还可以自定义回复给你的语音或文字内容。使用[模板](/docs/automation/trigger-data/#sentence-triggers)，你的响应可以引用家中当前的状态。
+现在，借助 HA 2024.2 中新的[对话响应]动作，你还可以自定义回复给你的语音或文字内容。使用[模板](/home-assistant/docs/automation/trigger-data/#sentence-triggers)，你的响应可以引用家中当前的状态。
 
-<p><img src='/images/blog/2024-02-21-voice-chapter-6/assist-custom-response-editor.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2024-02-21-voice-chapter-6/assist-custom-response-editor.png' class='no-shadow' /></p>
 
-你还可以在句子触发器中引用[通配符](/docs/automation/trigger/#sentence-wildcards)。例如，句子触发器：
+你还可以在句子触发器中引用[通配符](/home-assistant/docs/automation/trigger/#sentence-wildcards)。例如，句子触发器：
 
 ```
 play {album} by {artist}
@@ -97,15 +97,15 @@ Assist 用户对"抱歉，我没能理解这句话"这句话再熟悉不过了�
 
 从 HA 2024.2 开始，Assist 会针对上述每种情况提供不同的错误消息。
 
-<img class="no-shadow" src='/images/blog/2024-02/assist-errors.png' alt='Screenshot showing the new errors Assist will return in case the intention is understood, but something else is missing.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-02/assist-errors.png' alt='Screenshot showing the new errors Assist will return in case the intention is understood, but something else is missing.'>
 
-现在，如果遇到错误，你就知道该从哪里入手排查了！首先要检查的是你的设备是否已[暴露给 Assist](/voice_control/voice_remote_expose_devices/)。某些类型的设备（如灯）默认已暴露。其他设备（如锁）则没有，必须手动暴露。
+现在，如果遇到错误，你就知道该从哪里入手排查了！首先要检查的是你的设备是否已[暴露给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)。某些类型的设备（如灯）默认已暴露。其他设备（如锁）则没有，必须手动暴露。
 
-设备暴露之后，请确保已添加合适的[别名](/voice_control/aliases)，这样 Assist 就能准确知道你会如何称呼它们。设备和区域可以有多个别名，甚至可以是多种语言的，因此可以满足每个人的偏好。
+设备暴露之后，请确保已添加合适的[别名](/home-assistant/voice_control/aliases)，这样 Assist 就能准确知道你会如何称呼它们。设备和区域可以有多个别名，甚至可以是多种语言的，因此可以满足每个人的偏好。
 
 如果仍然遇到问题，[Assist 调试工具][debugging tools]也得到了改进。使用该工具，你可以看到 Assist 是如何解析一个句子的，包括缺失的部分。
 
-<p><img src='/images/blog/2024-02-21-voice-chapter-6/debug_tool.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2024-02-21-voice-chapter-6/debug_tool.png' class='no-shadow' /></p>
 
 [![打开你的 Home Assistant 实例并显示你的 Assist 开发者工具。](https://my.home-assistant.io/badges/developer_assist.svg)](https://my.home-assistant.io/redirect/developer_assist/)
 
@@ -119,7 +119,7 @@ Assist 用户对"抱歉，我没能理解这句话"这句话再熟悉不过了�
 感谢我们的语言负责人将句子支持扩展到各种不同的语言。
 
 <p class='img'>
-<img src='/images/blog/2024-02-21-voice-chapter-6/ha-support.png' alt="Thank you for supporting the Home Assistant project">
+<img src='/home-assistant/images/blog/2024-02-21-voice-chapter-6/ha-support.png' alt="Thank you for supporting the Home Assistant project">
 </p>
 
 [Year of the Voice]: /blog/2022/12/20/year-of-voice/

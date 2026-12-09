@@ -49,7 +49,7 @@ action: |
 ## 了解更多
 
 - 此动作仅支持支持暂停功能的割草机。
-- 要稍后恢复割草，请使用[启动割草机](/actions/lawn_mower.start_mowing/)动作。
+- 要稍后恢复割草，请使用[启动割草机](/home-assistant/actions/lawn_mower.start_mowing/)动作。
 
 {% include actions/try_it.md %}
 

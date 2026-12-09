@@ -30,7 +30,7 @@ ha_domain: schlage
 
 以下设备不受该集成支持：
 
-- Schlage Connect 门锁，它们使用 Z-Wave 而非 WiFi。请改用 [Z-Wave](/integrations/zwave_js/) 集成。
+- Schlage Connect 门锁，它们使用 Z-Wave 而非 WiFi。请改用 [Z-Wave](/home-assistant/integrations/zwave_js/) 集成。
 - 您通过 Schlage Breeze 应用控制的门锁，该应用使用不同的云服务。
 
 ## 前提条件

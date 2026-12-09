@@ -19,4 +19,4 @@ Level Matter 设备可在本地运行，并与 Home Assistant 中的 Matter 集�
 
 {% my add_matter_device badge domain=page.ha_domain %}
 
-[了解更多关于 Home Assistant 中 Matter 的信息。](/integrations/matter/)
+[了解更多关于 Home Assistant 中 Matter 的信息。](/home-assistant/integrations/matter/)

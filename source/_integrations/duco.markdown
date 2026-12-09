@@ -160,7 +160,7 @@ Home Assistant 仅显示您的 Duco 系统针对该特定节点提供的选项�
 
 #### CO₂ 空气质量指数
 
-可用于 CO₂ 传感器模块和内置 CO₂ 传感器的阀门执行器。以百分比（0–100%）显示 CO₂ 空气质量评分。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+可用于 CO₂ 传感器模块和内置 CO₂ 传感器的阀门执行器。以百分比（0–100%）显示 CO₂ 空气质量评分。此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 CO₂ 的室内空气质量范围：
 

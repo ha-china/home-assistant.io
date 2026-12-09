@@ -61,11 +61,11 @@ weekday:
   type: string
 {% endoptions_yaml %}
 
-在 YAML 中，`at` 支持固定时间字符串、[`input_datetime`](/integrations/input_datetime/)、时间戳传感器、包含 `entity_id` 和 `offset` 的映射、受限模板，或混合这些格式的列表。
+在 YAML 中，`at` 支持固定时间字符串、[`input_datetime`](/home-assistant/integrations/input_datetime/)、时间戳传感器、包含 `entity_id` 和 `offset` 的映射、受限模板，或混合这些格式的列表。
 
 对于固定时间字符串，请使用 `HH:MM` 或 `HH:MM:SS`。如果省略秒，Home Assistant 会使用 `:00`。
 
-当您使用 [`input_datetime`](/integrations/input_datetime/) 时，触发器的行为取决于该辅助元素的配置方式：
+当您使用 [`input_datetime`](/home-assistant/integrations/input_datetime/) 时，触发器的行为取决于该辅助元素的配置方式：
 
 - 仅时间的辅助元素会在每天的该时间触发。
 - 仅日期的辅助元素会在该日期的午夜触发一次。
@@ -75,7 +75,7 @@ weekday:
 
 您还可以在 `at` 中提供多个值。YAML 列表可以组合固定时间、辅助元素、时间戳传感器以及实体加偏移量的映射。
 
-`at` 中也支持[受限模板](/docs/templating/limited-templates/)。Home Assistant 会在触发器设置时对它们进行求值。
+`at` 中也支持[受限模板](/home-assistant/docs/templating/limited-templates/)。Home Assistant 会在触发器设置时对它们进行求值。
 
 `weekday` 选项接受单个星期几（如 `mon`）或星期几的列表。它适用于所有受支持的 `at` 格式，包括 `input_datetime` 实体。
 

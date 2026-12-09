@@ -14,7 +14,7 @@ ha_domain: folder_watcher
 - `modified`
 - `moved`
 
-所配置的文件夹必须添加到 [allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs)。请注意，默认情况下文件夹监控是递归的，也就是说子文件夹中的内容也会被监控。
+所配置的文件夹必须添加到 [allowlist_external_dirs](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。请注意，默认情况下文件夹监控是递归的，也就是说子文件夹中的内容也会被监控。
 
 {% include integrations/config_flow.md %}
 

@@ -33,7 +33,7 @@ Home Assistant 中的**阀门（Valve）**实体提供了一个控制阀门的�
 ### 自动化和模板中的设备类别
 
 - 自动化：设备类别不会改变阀门在自动化中的工作方式。
-- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `gas`。例如，你可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
+- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `gas`。例如，你可以[按设备类别查找实体](/home-assistant/docs/templating/patterns/#finding-entities-by-device-class)。
 
 ### 可用设备类别列表
 

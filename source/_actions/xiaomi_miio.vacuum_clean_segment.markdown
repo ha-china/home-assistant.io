@@ -8,7 +8,7 @@ related_actions:
   - xiaomi_miio.vacuum_goto
 ---
 
-**Xiaomi Home: Vacuum clean segment（扫地机清扫分区）** 动作会让小米扫地机器人开始清扫一个或多个分区。分区是扫地机已建图并识别的房间，用数字标识。要了解哪些数字对应哪些房间，请参阅[获取房间编号](/integrations/xiaomi_miio/#retrieving-room-numbers)。
+**Xiaomi Home: Vacuum clean segment（扫地机清扫分区）** 动作会让小米扫地机器人开始清扫一个或多个分区。分区是扫地机已建图并识别的房间，用数字标识。要了解哪些数字对应哪些房间，请参阅[获取房间编号](/home-assistant/integrations/xiaomi_miio/#retrieving-room-numbers)。
 
 {% include actions/ui_header.md %}
 

@@ -14,7 +14,7 @@ Google 要求启用结算功能（并加载有效的信用卡）才能访问 Goo
 
 默认情况下，该集成会请求考虑路况的路线规划，这会触发使用 Compute Routes Pro SKU（每月 5,000 次免费请求）。传感器每 10 分钟更新一次出行时间，每天大约调用 144 次。请注意，按照此频率，使用超过 1 个传感器将超出免费额度。由于无法降低更新频率，如果您需要更频繁的数据更新，请考虑触发按需更新（参见下方的自动化示例）。
 
-该集成还支持不考虑实时路况的路线规划。这些请求按 Compute Routes Essentials 计费，每月提供 10,000 次免费请求。要对某个传感器使用此选项，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Google Maps Travel Time** 集成，选择 **Configure**，并将 **Travel routing preference** 设置为 **Traffic-unaware**。对于动作（action）调用，请在 [Get travel times](/actions/google_travel_time.get_travel_times/) 动作中设置 **Travel routing preference**。
+该集成还支持不考虑实时路况的路线规划。这些请求按 Compute Routes Essentials 计费，每月提供 10,000 次免费请求。要对某个传感器使用此选项，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Google Maps Travel Time** 集成，选择 **Configure**，并将 **Travel routing preference** 设置为 **Traffic-unaware**。对于动作（action）调用，请在 [Get travel times](/home-assistant/actions/google_travel_time.get_travel_times/) 动作中设置 **Travel routing preference**。
 
 可以为 API 设置配额以限制成本。将“每日配额”设置为不超过 161 以避免超出 Pro 的免费额度，如果仅使用 Essentials 则可设置为 322。有关如何配置配额的详细信息，请参见[此处](https://developers.google.com/maps/documentation/routes/report-monitor#quotas)。
 

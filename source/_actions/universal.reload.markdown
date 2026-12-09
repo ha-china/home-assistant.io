@@ -7,7 +7,7 @@ related_actions:
   - homeassistant.reload_all
 ---
 
-使用此动作可从 YAML 重新加载[通用媒体播放器](/integrations/universal/)，而无需重启 Home Assistant。在 YAML 配置中修改它们之后运行此动作，更改即可立即生效。
+使用此动作可从 YAML 重新加载[通用媒体播放器](/home-assistant/integrations/universal/)，而无需重启 Home Assistant。在 YAML 配置中修改它们之后运行此动作，更改即可立即生效。
 
 {% include actions/ui_header.md %}
 
@@ -46,7 +46,7 @@ action: |
 - 重新加载会移除您从配置中删除的通用媒体播放器，并添加您新添加的通用媒体播放器。
 - 只有管理员才能运行此动作。
 - 重新加载完成后，Home Assistant 会触发 `event_universal_reloaded` 事件。
-- 要一步重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
+- 要一步重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

@@ -6,6 +6,6 @@ ha_domain: mullvad
 
 **Mullvad VPN** {% term integration %} 集成使用 [Mullvad](https://mullvad.net/) VPN API 来检测您的 Home Assistant 实例是否已连接到 Mullvad VPN 服务。
 
-![](/images/screenshots/mullvad_vpn_sample_sensor_connected.png)
+![](/home-assistant/images/screenshots/mullvad_vpn_sample_sensor_connected.png)
 
 {% include integrations/config_flow.md %}

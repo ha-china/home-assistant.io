@@ -98,7 +98,7 @@ duration:
 
 - `period` 和 `duration` 选项不能同时使用。`duration` 用于 **AutoWithEco**，`period` 用于 **Away**、**DayOff** 或 **Custom**。**Auto** 和 **HeatingOff** 模式不接受时间。
 - 目标应为控制器的 climate 实体。只有控制器才有系统模式，因此以供暖区域为目标会返回错误。
-- 对于日常更改，通用的 [climate 动作](/integrations/climate/) 也可以使用。Evohome 原生动作提供了对限时模式的访问，在与 Amazon Alexa 或 Google Home 等第三方系统集成时非常有用。
+- 对于日常更改，通用的 [climate 动作](/home-assistant/integrations/climate/) 也可以使用。Evohome 原生动作提供了对限时模式的访问，在与 Amazon Alexa 或 Google Home 等第三方系统集成时非常有用。
 
 {% include actions/try_it.md %}
 

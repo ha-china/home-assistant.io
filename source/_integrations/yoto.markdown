@@ -45,7 +45,7 @@ Yoto 播放器无法远程开机或唤醒。当播放器离线时，其媒体播
 
 要浏览您的 Yoto 卡片库，请打开 Yoto 播放器的 {% term "more info dialog" %}，然后选择浏览媒体按钮。在那里，您可以选择一张卡片、章节或曲目来开始播放。
 
-要从脚本或自动化中开始播放，请调用 [`media_player.play_media`](/integrations/media_player/#action-media_playerplay_media) 动作，并使用 `media_content_type: music` 和一个 `yoto://` URI：
+要从脚本或自动化中开始播放，请调用 [`media_player.play_media`](/home-assistant/integrations/media_player/#action-media_playerplay_media) 动作，并使用 `media_content_type: music` 和一个 `yoto://` URI：
 
 - `yoto://card/<card_id>` 播放该卡片，并遵循其自身的续播设置。
 - `yoto://card/<card_id>/<chapter_key>` 从第一章开始播放该章节。
@@ -224,7 +224,7 @@ Yoto 播放器无法远程开机，因此在播放器关机或断开连接时，
    - `family:library:view`
    - `user:content:view`
    - `user:icons:manage`
-3. 复制 **Client ID** 和 **Client secret**，并在开始集成设置之前将它们添加为[应用程序凭据](/integrations/application_credentials/)。
+3. 复制 **Client ID** 和 **Client secret**，并在开始集成设置之前将它们添加为[应用程序凭据](/home-assistant/integrations/application_credentials/)。
 
 更多详情，请参阅 [Yoto Developers 文档](https://yoto.dev/get-started/start-here/)。
 

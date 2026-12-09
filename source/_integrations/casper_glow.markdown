@@ -57,7 +57,7 @@ Bluetooth address:
 - **Battery**
   - **描述**：以百分比报告 Glow 当前的电池电量。
 
-- **Dimming end time**（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **Dimming end time**（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
   - **描述**：显示当前渐暗序列预计结束的时间。该值是一个时间戳，仅在轮询间隔内发生显著变化时更新，例如暂停或恢复渐暗，或手动调整实体灯具。
 
 #### 选择器

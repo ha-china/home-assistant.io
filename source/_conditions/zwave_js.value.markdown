@@ -10,7 +10,7 @@ related_conditions:
 
 当所选节点上的 Z-Wave 值等于您指定的值时，**Z-Wave JS value** 条件通过。使用它可以直接检查 Command Class 值，包括 Home Assistant 未作为实体（entity）公开的值。
 
-此条件是 [Z-Wave JS value updated](/triggers/zwave_js.value_updated/) 触发器（trigger）的对应物。该触发器在值发生变化时触发，而此条件测试的是当前值。
+此条件是 [Z-Wave JS value updated](/home-assistant/triggers/zwave_js.value_updated/) 触发器（trigger）的对应物。该触发器在值发生变化时触发，而此条件测试的是当前值。
 
 此条件在以下情况下很有用：
 

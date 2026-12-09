@@ -77,13 +77,13 @@ GitHub 发布了年度 [Octoverse 报告]，重点介绍了该平台最大的趋
 
 ### 将旧仪表盘转换为分区视图布局
 
-<p class='img no-shadow'><img class="no-shadow" alt="Screenshots showing the conversion of a view in masonry into sections" src="/images/blog/2024-11/dashboard-conversion.png"/>展示将 masonry 视图转换为分区的截图</p>
+<p class='img no-shadow'><img class="no-shadow" alt="Screenshots showing the conversion of a view in masonry into sections" src="/home-assistant/images/blog/2024-11/dashboard-conversion.png"/>展示将 masonry 视图转换为分区的截图</p>
 
 本次发布包含一种将单个仪表盘视图从旧的 masonry 视图布局转换为新的分区视图布局的方法。当你将视图类型更改为分区时，会出现一个转换视图的按钮。旧视图的所有卡片将被复制并放置在新视图的"导入的卡片"分区中，然后你可以轻松地将它们拖放到合适的分区中。
 
 请注意，位于"导入的卡片"分区中的卡片只有在移动到首屏可见的分区后才会对用户可见。这确保了在你仍在编辑仪表盘时，卡片不会意外显示在错误的分区中。
 
-<p class='img no-shadow'><img class="no-shadow" alt="Screenshot of the imported cards section" src="/images/blog/2024-11/imported-cards.png"/>导入的卡片分区的截图</p>
+<p class='img no-shadow'><img class="no-shadow" alt="Screenshot of the imported cards section" src="/home-assistant/images/blog/2024-11/imported-cards.png"/>导入的卡片分区的截图</p>
 
 如果你还没有准备好使用新布局，别担心！创建新仪表盘时会保留你的旧仪表盘视图，这为 masonry 视图的老用户提供了一种绝佳方式，可以在保留他们为自定义卡片所付出的所有心血的同时，尝试分区布局。
 
@@ -91,7 +91,7 @@ GitHub 发布了年度 [Octoverse 报告]，重点介绍了该平台最大的趋
 
 ### 卡片尺寸的精确模式
 
-<p class='img no-shadow'><img class="no-shadow" alt="Examples of cards using precise mode" src="/images/blog/2024-11/precise-mode-example.png" style="width: 60%;"/>使用精确模式的卡片示例</p>
+<p class='img no-shadow'><img class="no-shadow" alt="Examples of cards using precise mode" src="/home-assistant/images/blog/2024-11/precise-mode-example.png" style="width: 60%;"/>使用精确模式的卡片示例</p>
 
 如果你喜欢折腾仪表盘并更精确地微调卡片尺寸，现在你对卡片大小有了更多控制。在卡片的布局选项中，你现在可以启用"精确模式"，这将为你提供三倍的卡片宽度选项！
 
@@ -101,7 +101,7 @@ GitHub 发布了年度 [Octoverse 报告]，重点介绍了该平台最大的趋
 
 本次发布为这个全新而惊艳的功能投入了大量精力：**WebRTC**！🎉
 
-<center><p class='no-shadow'><img class="no-shadow" alt="Logo of WebRTC" src="/images/blog/2024-11/webrtc-logo-horiz-retro.png" /></p></center>
+<center><p class='no-shadow'><img class="no-shadow" alt="Logo of WebRTC" src="/home-assistant/images/blog/2024-11/webrtc-logo-horiz-retro.png" /></p></center>
 
 不确定 [WebRTC 是什么]？别担心！让我们来解释一下。如果你在 Home Assistant 中观看摄像头，你可能注意到它有时会有点慢且有延迟。WebRTC 支持将改变这一点！
 
@@ -245,7 +245,7 @@ GitHub 发布了年度 [Octoverse 报告]，重点介绍了该平台最大的趋
 
 现在不用了！从本次发布开始，日志现在**实时流式传输**！🎉
 
-<p class='img no-shadow'><img class="no-shadow" alt="Screenshot of the imported cards section" src="/images/blog/2024-11/streaming-live-logs.gif"/>屏幕录制演示日志实时显示。</p>
+<p class='img no-shadow'><img class="no-shadow" alt="Screenshot of the imported cards section" src="/home-assistant/images/blog/2024-11/streaming-live-logs.gif"/>屏幕录制演示日志实时显示。</p>
 
 不仅如此，你还可以回溯时间查看之前的日志条目。这是一个非常酷的改进。😎
 
@@ -264,7 +264,7 @@ GitHub 发布了年度 [Octoverse 报告]，重点介绍了该平台最大的趋
 
 在本次发布中，我们决定暂时将加拿大法语与法语对齐并合并。虽然我们理解这是一种独特的方言，但这样做是为了让加拿大法语用户获得更多的语音功能。
 
-![截图展示本次发布前后加拿大法语的几条命令](/images/blog/2024-11/canadian-french-on-assist.png)
+![截图展示本次发布前后加拿大法语的几条命令](/home-assistant/images/blog/2024-11/canadian-french-on-assist.png)
 
 这些意图由社区构建和维护，我们非常感谢他们的工作。例如，[@piitaya] 和 [@jlpouffier] 为引领上述法语意图付出了巨大努力。
 
@@ -284,7 +284,7 @@ GitHub 发布了年度 [Octoverse 报告]，重点介绍了该平台最大的趋
 
 [**今天就帮助我们改进唤醒词吧！❤️**](https://ohf-voice.github.io/wake-word-collective/)
 
-你可以在我们的[专门博客文章](/blog/2024/10/24/wake-word-collective/)中阅读更多关于唤醒词集体的内容。
+你可以在我们的[专门博客文章](/home-assistant/blog/2024/10/24/wake-word-collective/)中阅读更多关于唤醒词集体的内容。
 
 ## 补丁版本
 
@@ -623,11 +623,11 @@ GitHub 发布了年度 [Octoverse 报告]，重点介绍了该平台最大的趋
 ## 需要帮助？加入社区吧！
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了还要加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了还要加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
+发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以寻求帮助的地方。
 
-你更喜欢用电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可在收件箱中直接获取有关新功能、社区动态以及构建开放家庭（Open Home）的其他新闻。
+你更喜欢用电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可在收件箱中直接获取有关新功能、社区动态以及构建开放家庭（Open Home）的其他新闻。
 
 ## 向后不兼容的变更
 
@@ -639,7 +639,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 A. O. Smith 现在以百分比而非低、中、高来提供热水状态。热水状态实体已相应更新。
 
-([@bdr99] - [#127678]) ([documentation](/integrations/aosmith))
+([@bdr99] - [#127678]) ([documentation](/home-assistant/integrations/aosmith))
 
 [@bdr99]: https://github.com/bdr99
 [#127678]: https://github.com/home-assistant/core/pull/127678
@@ -650,7 +650,7 @@ A. O. Smith 现在以百分比而非低、中、高来提供热水状态。热�
 
 已被拒绝的 Google 日历活动现在会从日历中省略。
 
-([@joelhawksley] - [#128900]) ([documentation](/integrations/google))
+([@joelhawksley] - [#128900]) ([documentation](/home-assistant/integrations/google))
 
 [@joelhawksley]: https://github.com/joelhawksley
 [#128900]: https://github.com/home-assistant/core/pull/128900
@@ -663,7 +663,7 @@ A. O. Smith 现在以百分比而非低、中、高来提供热水状态。热�
 
 HomeKit 将不再自动将设备类别为占用的二进制传感器关联为门铃传感器。不过，仍可以通过 YAML 手动配置关联的门铃传感器。
 
-([@bdraco] - [#127668]) ([documentation](/integrations/homekit))
+([@bdraco] - [#127668]) ([documentation](/home-assistant/integrations/homekit))
 
 [@bdraco]: https://github.com/bdraco
 [#127668]: https://github.com/home-assistant/core/pull/127668
@@ -674,7 +674,7 @@ HomeKit 将不再自动将设备类别为占用的二进制传感器关联为门
 
 此前，Litter-Robot 可能处于 off 状态。现在已更改为 `docked`，因为 `off` 不是 vacuum 实体的有效状态。
 
-([@gjohansson-ST] - [#128297]) ([documentation](/integrations/litterrobot))
+([@gjohansson-ST] - [#128297]) ([documentation](/home-assistant/integrations/litterrobot))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#128297]: https://github.com/home-assistant/core/pull/128297
@@ -685,7 +685,7 @@ HomeKit 将不再自动将设备类别为占用的二进制传感器关联为门
 
 为了支持翻译，恒温器的预设模式已重命名：`Schedule`、`Frost guard` 和 `Manual` 已重命名为 `schedule`、`frost_guard` 和 `manual`。
 
-([@piitaya] - [#128890]) ([documentation](/integrations/netatmo))
+([@piitaya] - [#128890]) ([documentation](/home-assistant/integrations/netatmo))
 
 [@piitaya]: https://github.com/piitaya
 [#128890]: https://github.com/home-assistant/core/pull/128890
@@ -696,9 +696,9 @@ HomeKit 将不再自动将设备类别为占用的二进制传感器关联为门
 
 `tibber.get_prices` 动作已调整为以字符串而非原始 datetime 对象的形式返回日期时间。
 
-使用此功能的自动化或模板传感器可能需要使用 `as_datetime` 过滤器进行修改。有关使用这些过滤器的更多信息，请参阅我们的[模板文档](/docs/configuration/templating/#time)。
+使用此功能的自动化或模板传感器可能需要使用 `as_datetime` 过滤器进行修改。有关使用这些过滤器的更多信息，请参阅我们的[模板文档](/home-assistant/docs/configuration/templating/#time)。
 
-([@functionpointer] - [#123901]) ([documentation](/integrations/tibber))
+([@functionpointer] - [#123901]) ([documentation](/home-assistant/integrations/tibber))
 
 [@functionpointer]: https://github.com/functionpointer
 [#123901]: https://github.com/home-assistant/core/pull/123901
@@ -714,7 +714,7 @@ HomeKit 将不再自动将设备类别为占用的二进制传感器关联为门
 
 使用更新实体的 `in_progress` 状态属性的脚本、自动化、自定义前端组件等，需要相应更新。
 
-([@emontnemery] - [#128877]) ([documentation](/integrations/update))
+([@emontnemery] - [#128877]) ([documentation](/home-assistant/integrations/update))
 
 [@emontnemery]: https://github.com/emontnemery
 [#128877]: https://github.com/home-assistant/core/pull/128877
@@ -725,7 +725,7 @@ HomeKit 将不再自动将设备类别为占用的二进制传感器关联为门
 
 遮阳篷的打开/关闭状态将被反转，以使 UI 可视化和位置与实际情况相符。这意味着打开（100%）现在指遮阳篷完全收起，关闭（0%）现在指遮阳篷完全展开。这不符合行业术语，但 Home Assistant 尚未原生支持庭院式（patio）遮阳篷。
 
-([@mback2k] - [#128079]) ([documentation](/integrations/wmspro))
+([@mback2k] - [#128079]) ([documentation](/home-assistant/integrations/wmspro))
 
 [@mback2k]: https://github.com/mback2k
 [#128079]: https://github.com/home-assistant/core/pull/128079
@@ -747,4 +747,4 @@ HomeKit 将不再自动将设备类别为占用的二进制传感器关联为门
 
 ## 所有变更
 
-当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2024.11 完整更新日志](/changelogs/core-2024.11)
+当然，本版本还包含更多内容。您可以在此处找到所有变更的列表：[Home Assistant Core 2024.11 完整更新日志](/home-assistant/changelogs/core-2024.11)

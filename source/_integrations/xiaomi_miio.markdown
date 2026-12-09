@@ -363,7 +363,7 @@ token:
 - **PM2.5**：显示测得的 PM2.5 浓度。默认启用。
 - **净化量**：显示净化空气的总体积（立方米）。默认禁用。
 - **温度**：显示测得的温度。默认启用。
-- **使用时长**：显示设备总使用时长。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **使用时长**：显示设备总使用时长。[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ### 开关实体
 
@@ -1244,7 +1244,7 @@ token:
 
 ### 动作
 
-这些设备支持标准的[加湿器](/integrations/humidifier/)和[风扇](/integrations/fan/)动作，例如 `humidifier.set_humidity`、`humidifier.set_mode`、`fan.set_percentage` 和 `fan.set_preset_mode`。要对特定设备执行操作，请将其实体作为目标。
+这些设备支持标准的[加湿器](/home-assistant/integrations/humidifier/)和[风扇](/home-assistant/integrations/fan/)动作，例如 `humidifier.set_humidity`、`humidifier.set_mode`、`fan.set_percentage` 和 `fan.set_preset_mode`。要对特定设备执行操作，请将其实体作为目标。
 
 该集成还为空气净化器添加了小米专属动作，例如**风扇重置滤网**和**风扇设置额外功能**。完整列表请参见[动作](#list-of-actions)。
 
@@ -1380,7 +1380,7 @@ script: |
 
 #### Raw 命令
 
-raw 命令通过[遥控器学习命令](/actions/xiaomi_miio.remote_learn_command/)动作进行学习。
+raw 命令通过[遥控器学习命令](/home-assistant/actions/xiaomi_miio.remote_learn_command/)动作进行学习。
 
 以下是一个 raw 命令示例：
 
@@ -1427,7 +1427,7 @@ Pronto hex 码仅适用于 `chuangmi.ir.v2`。
 
 使用此动作发送命名命令或[支持的格式](#command-formats)之一的命令。
 
-要学习新命令，请使用**遥控器学习命令**动作。学习完成后，base64 字符串会作为通知显示在“概览”中，您可以在那里复制它。学习到同一插槽的命令即使被覆盖，仍然可以使用 [`remote.send_command`](/actions/remote.send_command/) 发送。
+要学习新命令，请使用**遥控器学习命令**动作。学习完成后，base64 字符串会作为通知显示在“概览”中，您可以在那里复制它。学习到同一插槽的命令即使被覆盖，仍然可以使用 [`remote.send_command`](/home-assistant/actions/remote.send_command/) 发送。
 
 有关此集成添加的动作的完整列表，请参阅[动作](#list-of-actions)。
 
@@ -1452,7 +1452,7 @@ Pronto hex 码仅适用于 `chuangmi.ir.v2`。
 
 ### 动作
 
-除了 [vacuum](/integrations/vacuum/) 集成提供的所有动作（`start`、`pause`、`stop`、`return_to_base`、`locate`、`set_fan_speed` 和 `send_command`）之外，此集成还添加了小米专属动作，用于清理区域和分区、将机器人发送到指定坐标以及远程控制机器人。完整列表请参阅[动作](#list-of-actions)。
+除了 [vacuum](/home-assistant/integrations/vacuum/) 集成提供的所有动作（`start`、`pause`、`stop`、`return_to_base`、`locate`、`set_fan_speed` 和 `send_command`）之外，此集成还添加了小米专属动作，用于清理区域和分区、将机器人发送到指定坐标以及远程控制机器人。完整列表请参阅[动作](#list-of-actions)。
 
 ### 按钮实体
 
@@ -1491,7 +1491,7 @@ Pronto hex 码仅适用于 `chuangmi.ir.v2`。
 
 ### 属性
 
-除了标准的 [vacuum](/integrations/vacuum/) 属性之外，扫地机器人实体还显示以下属性：
+除了标准的 [vacuum](/home-assistant/integrations/vacuum/) 属性之外，扫地机器人实体还显示以下属性：
 
 - `status`：扫地机器人报告的当前状态。
 - `error`：当前错误（如果扫地机器人报告了错误）。
@@ -1499,7 +1499,7 @@ Pronto hex 码仅适用于 `chuangmi.ir.v2`。
 
 ### 清扫特定房间
 
-使用 [`vacuum.send_command`](/integrations/vacuum/) 清扫特定房间：
+使用 [`vacuum.send_command`](/home-assistant/integrations/vacuum/) 清扫特定房间：
 
 {% example %}
 script: |
@@ -1524,7 +1524,7 @@ script: |
 
 扫地机器人实体将主刷、边刷、滤网和传感器需要维护前的剩余时间存储在 `main_brush_left`、`side_brush_left`、`filter_left` 和 `sensor_dirty_left` 属性中。
 这些值以小时为单位。
-在清洁或更换部件后，使用 [`vacuum.send_command`](/integrations/vacuum/) 重置其维护时长。
+在清洁或更换部件后，使用 [`vacuum.send_command`](/home-assistant/integrations/vacuum/) 重置其维护时长。
 此示例重置主刷：
 
 {% example %}

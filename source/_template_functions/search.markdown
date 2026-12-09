@@ -16,7 +16,7 @@ related_functions:
 
 `search` 模板测试用于检查字符串中任意位置是否包含正则表达式（regex）模式。正则表达式是一种特殊的文本模式，可以描述你要查找的内容，例如"任意数字"或"offline 这个词"。作为模板测试，它与 `is` 关键字一起使用，使你的模板读起来像自然语言。
 
-这在条件以及 {% jinja %}{% if %}{% endjinja %} 块中非常有用，当你想检查某个值是否包含特定模式时。例如，你可以测试传感器的状态是否包含"error"一词、通知消息是否包含电话号码，或者设备属性是否提到某个特定型号。与只检查字符串开头的 [`match`](/template-functions/match/) 测试不同，`search` 会在整个字符串中扫描该模式。
+这在条件以及 {% jinja %}{% if %}{% endjinja %} 块中非常有用，当你想检查某个值是否包含特定模式时。例如，你可以测试传感器的状态是否包含"error"一词、通知消息是否包含电话号码，或者设备属性是否提到某个特定型号。与只检查字符串开头的 [`match`](/home-assistant/template-functions/match/) 测试不同，`search` 会在整个字符串中扫描该模式。
 
 {% include template_functions/usage.md %}
 
@@ -64,7 +64,7 @@ ignorecase:
 
 ## 背景知识
 
-- 仅返回 `true` 或 `false`。如需获取匹配的子字符串，请使用 [`regex_findall`](/template-functions/regex_findall/)。
+- 仅返回 `true` 或 `false`。如需获取匹配的子字符串，请使用 [`regex_findall`](/home-assistant/template-functions/regex_findall/)。
 - 默认区分大小写。传入 `ignorecase=true` 可不区分大小写进行匹配。
 
 {% include template_functions/try_it.md %}

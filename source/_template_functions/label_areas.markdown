@@ -85,7 +85,7 @@ output: "3"
 
 ### 列出带有特定标签的区域名称
 
-通过将 `label_areas` 与 [`area_name`](/template-functions/area_name/) 结合使用，获取所有带有指定标签的区域的友好名称。
+通过将 `label_areas` 与 [`area_name`](/home-assistant/template-functions/area_name/) 结合使用，获取所有带有指定标签的区域的友好名称。
 
 {% example %}
 template: |

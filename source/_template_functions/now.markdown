@@ -66,7 +66,7 @@ output: "Friday, March 15"
 ## 需要了解的事项
 
 - 使用 `now()` 的模板每分钟重新求值一次，而不是持续进行。条件中的秒级精度不会立即响应。
-- 返回的 datetime 带有时区信息，并使用 Home Assistant 中配置的时区。当您需要 UTC 时，请使用 [`utcnow()`](/template-functions/utcnow/)。
+- 返回的 datetime 带有时区信息，并使用 Home Assistant 中配置的时区。当您需要 UTC 时，请使用 [`utcnow()`](/home-assistant/template-functions/utcnow/)。
 - `weekday()` 返回 0 表示周一，到 6 表示周日，而不是从 1 开始。
 
 {% include template_functions/try_it.md %}

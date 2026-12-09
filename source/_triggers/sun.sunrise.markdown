@@ -9,7 +9,7 @@ related_triggers:
   - sun.elevation_crossed_threshold
 ---
 
-**日出**（Sunrise）触发器在太阳于您所在位置升出地平线的那一刻触发。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)计算一年中每一天的精确时间，因此即使日出时间随季节变化，触发器也能保持准确。
+**日出**（Sunrise）触发器在太阳于您所在位置升出地平线的那一刻触发。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)计算一年中每一天的精确时间，因此即使日出时间随季节变化，触发器也能保持准确。
 
 您可以用它在一天开始的那一刻打开百叶窗、关闭室外或夜间照明，或启动您的晨间例程。
 
@@ -73,9 +73,9 @@ offset:
 ## 了解更多
 
 - 此触发器不使用目标。它应用于您所配置家庭位置的太阳。
-- 要在日出前或日出后固定的时间触发，请设置 **Offset** 选项。若需要随季节变化、基于光照的定时，请改用 [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/)。
-- 要在日出前的第一缕晨光时作出反应，请使用 [Dawn](/triggers/sun.dawn/)。要在太阳落下时作出反应，请使用 [Sunset](/triggers/sun.sunset/)。
-- **太阳**实体可能会在此触发器触发几分钟后才变为 **Above horizon**。要检查太阳是否已升起，请改用 [Sun is up](/conditions/sun.is_up/) 条件。如果不设置偏移量，它会在与此触发器相同的时刻变化。
+- 要在日出前或日出后固定的时间触发，请设置 **Offset** 选项。若需要随季节变化、基于光照的定时，请改用 [Sun elevation crossed threshold](/home-assistant/triggers/sun.elevation_crossed_threshold/)。
+- 要在日出前的第一缕晨光时作出反应，请使用 [Dawn](/home-assistant/triggers/sun.dawn/)。要在太阳落下时作出反应，请使用 [Sunset](/home-assistant/triggers/sun.sunset/)。
+- **太阳**实体可能会在此触发器触发几分钟后才变为 **Above horizon**。要检查太阳是否已升起，请改用 [Sun is up](/home-assistant/conditions/sun.is_up/) 条件。如果不设置偏移量，它会在与此触发器相同的时刻变化。
 
 {% include triggers/try_it.md %}
 

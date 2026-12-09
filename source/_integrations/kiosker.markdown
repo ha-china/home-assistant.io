@@ -51,7 +51,7 @@ Verify certificate:
   - 显示最后一次检测到运动的时间。当已安排带运动检测的屏幕保护程序或启用了摄像头传感器时可用。
 - **环境光**
   - 显示当前的环境光照水平。当已安排带运动检测的屏幕保护程序或启用了摄像头传感器时可用。
-- **黑屏文本**（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **黑屏文本**（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
   - 显示当前在黑屏上显示的文本。如果没有可见的黑屏，则默认为未知。
 - **黑屏图标**（默认禁用）
   - 显示当前在黑屏上显示的 SF Symbol 图标名称。如果没有可见的黑屏，则默认为未知。

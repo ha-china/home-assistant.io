@@ -8,7 +8,7 @@ description: "更改本地文件摄像头显示的图像文件。"
 使用此动作可以更改本地文件摄像头显示的图像文件。当其他进程保存了新图像（例如另一台摄像头的快照，或你定期生成的图表），而你想让摄像头开始显示该文件时，这个动作很有用。
 
 {% important %}
-新的文件路径必须添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，Home Assistant 无法读取该文件，动作会返回错误。
+新的文件路径必须添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。否则，Home Assistant 无法读取该文件，动作会返回错误。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
@@ -62,7 +62,7 @@ file_path:
 
 ## 须知
 
-- 新的文件路径必须添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，动作无法读取该文件并返回错误。
+- 新的文件路径必须添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。否则，动作无法读取该文件并返回错误。
 
 {% include actions/try_it.md %}
 

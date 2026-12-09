@@ -35,7 +35,7 @@ host:
   type: string
 {% endconfiguration %}
 
-有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/integrations/device_tracker/)。
+有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/home-assistant/integrations/device_tracker/)。
 
 已知还可与以下设备配合使用：
  - Irish Virgin Media Super Hub 3.0

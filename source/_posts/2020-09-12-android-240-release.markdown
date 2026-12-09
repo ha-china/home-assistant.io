@@ -39,7 +39,7 @@ og_image: /images/blog/2020-09-12-android-240-release/Companion.png
 如果你使用的是 Android Oreo 或更高版本，你可以将该渠道最小化或完全关闭。请记住，这样做可能会影响更新的可靠性。Google 的建议是将其设为低优先级，如果你最近见过 Google 电话和日历应用的更新，你已经见过这种描述的行为。
 
 <p class='img'>
-<img src='/images/blog/2020-09-12-android-240-release/foreground_service.png' alt='Screenshot of Foreground Service'></a>
+<img src='/home-assistant/images/blog/2020-09-12-android-240-release/foreground_service.png' alt='Screenshot of Foreground Service'></a>
 前台服务的截图。
 </p>
 
@@ -50,7 +50,7 @@ og_image: /images/blog/2020-09-12-android-240-release/Companion.png
 - 打盹模式 - 仅限 Android 6.0+，一个表示打盹模式状态的二进制传感器。
 
 <p class='img'>
-<img src='/images/blog/2020-09-12-android-240-release/doze_state.png' alt='Screenshot of Doze Mode'></a>
+<img src='/home-assistant/images/blog/2020-09-12-android-240-release/doze_state.png' alt='Screenshot of Doze Mode'></a>
 打盹模式的截图。
 </p>
 

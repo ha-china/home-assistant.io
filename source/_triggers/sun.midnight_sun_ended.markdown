@@ -9,7 +9,7 @@ related_triggers:
   - sun.sunset
 ---
 
-**极昼结束**（Midnight sun ended）触发器在极昼期结束、太阳在午夜前后再次沉入地平线以下时触发。极昼是高纬度地区一年中太阳连续 24 小时位于地平线以上的时段。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)进行计算。
+**极昼结束**（Midnight sun ended）触发器在极昼期结束、太阳在午夜前后再次沉入地平线以下时触发。极昼是高纬度地区一年中太阳连续 24 小时位于地平线以上的时段。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)进行计算。
 
 您可以用它切换回正常的昼夜设置。例如，重新启用依赖日落的自动化，或者给自己发送一个提醒，告知黑暗的夜晚即将回归。
 
@@ -74,8 +74,8 @@ offset:
 
 - 此触发器不使用目标。它应用于您所配置家庭位置的太阳。
 - 极昼只发生在高纬度地区，大致在极圈以上。在其他地方，此触发器永远不会触发。
-- 当太阳在太阳午夜（solar midnight）的每日最低点首次再次降至地平线以下时，极昼即告结束。从那时起，[日出](/triggers/sun.sunrise/)和[日落](/triggers/sun.sunset/)将恢复。
-- 若要在极昼期开始时做出反应，请使用[极昼开始](/triggers/sun.midnight_sun_started/)。
+- 当太阳在太阳午夜（solar midnight）的每日最低点首次再次降至地平线以下时，极昼即告结束。从那时起，[日出](/home-assistant/triggers/sun.sunrise/)和[日落](/home-assistant/triggers/sun.sunset/)将恢复。
+- 若要在极昼期开始时做出反应，请使用[极昼开始](/home-assistant/triggers/sun.midnight_sun_started/)。
 
 {% include triggers/try_it.md %}
 

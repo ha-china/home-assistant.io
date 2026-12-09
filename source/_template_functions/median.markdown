@@ -19,7 +19,7 @@ related_functions:
 
 `median` 模板函数用于计算一组数值的统计中位数。给它一个数字列表，它会返回排序后的中间值。如果列表中的元素数量为偶数，则返回两个中间值的平均值。
 
-当你希望从多个 {% term sensors %} 中获得一个代表性数值，且该数值受异常值的影响比 [`average`](/template-functions/average/) 更小时，这个函数非常有用。例如，如果你有五个温度传感器，其中一个读数错误地偏高，中位数会忽略该异常值，从而更准确地反映实际温度。它适用于任何不希望单个极端值影响结果的情况。
+当你希望从多个 {% term sensors %} 中获得一个代表性数值，且该数值受异常值的影响比 [`average`](/home-assistant/template-functions/average/) 更小时，这个函数非常有用。例如，如果你有五个温度传感器，其中一个读数错误地偏高，中位数会忽略该异常值，从而更准确地反映实际温度。它适用于任何不希望单个极端值影响结果的情况。
 
 {% include template_functions/usage.md %}
 
@@ -80,7 +80,7 @@ output: "0"
 
 - 空列表会引发错误，除非你提供了默认值。
 - 当数值数量为偶数时，结果是两个中间值的平均值。
-- 与 [`average`](/template-functions/average/) 相比，它对异常值不那么敏感，因此更适合有噪声的传感器数据。
+- 与 [`average`](/home-assistant/template-functions/average/) 相比，它对异常值不那么敏感，因此更适合有噪声的传感器数据。
 
 {% include template_functions/try_it.md %}
 

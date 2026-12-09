@@ -65,7 +65,7 @@ condition: |
 ## 须知
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 有关其他污染物条件，请参阅[二氧化氮数值](/conditions/air_quality.is_no2_value/)和[臭氧数值](/conditions/air_quality.is_ozone_value/)。
+- 有关其他污染物条件，请参阅[二氧化氮数值](/home-assistant/conditions/air_quality.is_no2_value/)和[臭氧数值](/home-assistant/conditions/air_quality.is_ozone_value/)。
 
 {% include conditions/try_it.md %}
 

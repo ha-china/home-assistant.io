@@ -11,7 +11,7 @@ og_image: /images/blog/2019-07-home-assistant-cast-preview/home-assistant-cast.j
 今天是我的生日。我 33 岁了。为了庆祝，我想分享一个我一直在开发的项目预览：Home Assistant Cast。它是 Home Assistant 的 Lovelace 界面，但面向支持 Cast 的设备，例如 Chromecast 或带屏幕的 Google Assistant 设备。
 
 <p class='img'>
-<img src='/images/blog/2019-07-home-assistant-cast-preview/home-assistant-cast.jpg' alt='Photo of a Google Nest Hub running the Home Assistant Cast interface.'>
+<img src='/home-assistant/images/blog/2019-07-home-assistant-cast-preview/home-assistant-cast.jpg' alt='Photo of a Google Nest Hub running the Home Assistant Cast interface.'>
 运行 Home Assistant Cast 界面的 Google Nest Hub 照片。
 </p>
 

@@ -8,7 +8,7 @@ related_actions:
   - google_sheets.append_sheet
 ---
 
-使用此操作从 Google Sheets 文档中检索数据行，例如读取之前存储的值。此操作会返回[响应数据](/docs/automation/action/#action-response-data)，您可以在自动化或脚本的其余部分中使用。
+使用此操作从 Google Sheets 文档中检索数据行，例如读取之前存储的值。此操作会返回[响应数据](/home-assistant/docs/automation/action/#action-response-data)，您可以在自动化或脚本的其余部分中使用。
 
 {% include actions/ui_header.md %}
 

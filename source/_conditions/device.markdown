@@ -95,7 +95,7 @@ entity_id:
 - 如果你移除了设备或其实体（例如因为你更换了设备），自动化就会停止工作。在下一次重启或重新加载之后，{% my repairs title="**Settings** > **System** > **Repairs**" %} 会显示该自动化设置失败。错误为 `Unknown device` 或 `Unknown entity`，并会附带 ID。
 - 对于已移除的设备，编辑器会显示 **未知设备的编辑器不可用**。要修复自动化，请删除该条件，然后用新设备重新添加。
 - 如果实体不可用或未知，条件不会通过。例如，检查灯是否打开或窗帘是否打开会失败。
-- [状态](/conditions/state/) 和 [数值状态](/conditions/numeric_state/) 条件会直接检查实体。在 YAML 中，它们更易于阅读和分享，因为它们使用实体 ID。
+- [状态](/home-assistant/conditions/state/) 和 [数值状态](/home-assistant/conditions/numeric_state/) 条件会直接检查实体。在 YAML 中，它们更易于阅读和分享，因为它们使用实体 ID。
 
 {% include conditions/try_it.md %}
 

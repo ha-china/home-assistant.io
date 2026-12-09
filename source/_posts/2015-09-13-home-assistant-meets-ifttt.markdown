@@ -17,10 +17,10 @@ og_image: /images/blog/2015-09-ifttt/og_facebook.png
 [ifttt]: https://ifttt.com
 
 <p class='img'>
-  <img src='/images/blog/2015-09-ifttt/splash.png'>
+  <img src='/home-assistant/images/blog/2015-09-ifttt/splash.png'>
 </p>
 
-前往[设置说明](/integrations/ifttt/)开始使用 IFTTT。点击"阅读更多"按钮查看一些示例配方。
+前往[设置说明](/home-assistant/integrations/ifttt/)开始使用 IFTTT。点击"阅读更多"按钮查看一些示例配方。
 
 <!--more-->
 
@@ -29,7 +29,7 @@ og_image: /images/blog/2015-09-ifttt/og_facebook.png
 ## 在不需要时关闭灌溉系统
 
 <p class='img'>
-  <img src='/images/blog/2015-09-ifttt/recipe-weather.png' />
+  <img src='/home-assistant/images/blog/2015-09-ifttt/recipe-weather.png' />
 </p>
 
 Maker 频道设置：
@@ -44,7 +44,7 @@ Maker 频道设置：
 ## 在发生重要事件时发布推文
 
 <p class='img'>
-  <img src='/images/blog/2015-09-ifttt/recipe-twitter.png' />
+  <img src='/home-assistant/images/blog/2015-09-ifttt/recipe-twitter.png' />
 </p>
 
 当收到表示烟雾报警器已被触发的 MQTT 消息时，这将发布一条推文。设置 Maker 频道，事件名称为 `HA_FIRE_ALARM`，并设置 Twitter 频道以在 `value1` 中发布消息。
@@ -66,7 +66,7 @@ automation:
 ## 到家时打开灯光
 
 <p class='img'>
-  <img src='/images/blog/2015-09-ifttt/recipe-geo.png' />
+  <img src='/home-assistant/images/blog/2015-09-ifttt/recipe-geo.png' />
 </p>
 
 Maker 频道设置：
@@ -81,7 +81,7 @@ Maker 频道设置：
 ## 当 Home Assistant 收到新的 PR 时闪烁灯光
 
 <p class='img'>
-  <img src='/images/blog/2015-09-ifttt/recipe-github.png' />
+  <img src='/home-assistant/images/blog/2015-09-ifttt/recipe-github.png' />
 </p>
 
 Maker 频道设置：
@@ -96,7 +96,7 @@ Maker 频道设置：
 ## 按下 DO 按钮时触发事件
 
 <p class='img'>
-  <img src='/images/blog/2015-09-ifttt/recipe-do.png' />
+  <img src='/home-assistant/images/blog/2015-09-ifttt/recipe-do.png' />
 </p>
 
 Maker 频道设置：

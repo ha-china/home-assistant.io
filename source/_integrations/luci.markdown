@@ -48,9 +48,9 @@ Verify SSL certificate:
 
 当路由器停止报告某台设备时，该实体会在下一次轮询时变为离开状态，并保留其最后已知的 IP 地址和主机名。
 
-为防止短暂断开连接触发自动化，请使用 [**State changed**](/triggers/state/) 触发器（trigger），将 **To** 设置为 **Away**，并设置 **For at least** 持续时间。只有当设备保持离开状态达到该持续时间时，自动化才会运行。这只会延迟自动化，而不会延迟设备追踪器的状态（state）变化。
+为防止短暂断开连接触发自动化，请使用 [**State changed**](/home-assistant/triggers/state/) 触发器（trigger），将 **To** 设置为 **Away**，并设置 **For at least** 持续时间。只有当设备保持离开状态达到该持续时间时，自动化才会运行。这只会延迟自动化，而不会延迟设备追踪器的状态（state）变化。
 
-要选择追踪哪些设备以及它们的显示方式，请参阅[设备追踪器集成页面](/integrations/device_tracker/)。
+要选择追踪哪些设备以及它们的显示方式，请参阅[设备追踪器集成页面](/home-assistant/integrations/device_tracker/)。
 
 ## 数据更新
 

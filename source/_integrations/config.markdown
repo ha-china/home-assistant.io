@@ -35,7 +35,7 @@ related:
 
 ### 仪表盘
 
-使您能够添加新的[仪表盘](/dashboards)并管理现有仪表盘。
+使您能够添加新的[仪表盘](/home-assistant/dashboards)并管理现有仪表盘。
 
 ### 连接
 
@@ -56,7 +56,7 @@ related:
 
 ### 语音助手
 
-使您能够创建和管理[语音助手](/voice_control/)。
+使您能够创建和管理[语音助手](/home-assistant/voice_control/)。
 
 ### 人员
 

@@ -61,7 +61,7 @@ interval_lightify_conf:
 此外，传感器会以 `sensor_values` 属性的形式公开一组原始值，如果您知道这些特定值对您的传感器意味着什么，
 就可以在自动化中使用它们。
 
-建议将 [scan_interval](/docs/configuration/platform_options/#scan-interval)
+建议将 [scan_interval](/home-assistant/docs/configuration/platform_options/#scan-interval)
 （默认为 30 秒）设置为小于或等于 `interval_lightify_status`，否则后者将无法按预期工作。
 较短的 `scan_interval` 可以提高单个灯具与分组之间的同步速度。
 例如，如果您打开一个分组，其所有灯具可能会立即更新为 `on` 状态，而无需查询网桥。

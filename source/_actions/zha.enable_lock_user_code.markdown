@@ -57,7 +57,7 @@ code_slot:
 
 ## 了解更多
 
-- 该槽位必须已经存有用户码。要存储新的用户码，请使用 [Set lock user code](/actions/zha.set_lock_user_code/) 操作。
+- 该槽位必须已经存有用户码。要存储新的用户码，请使用 [Set lock user code](/home-assistant/actions/zha.set_lock_user_code/) 操作。
 
 {% include actions/stuck.md %}
 

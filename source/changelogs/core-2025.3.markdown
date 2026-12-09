@@ -6,7 +6,7 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 以下是 Home Assistant Core 2025.3 版本中包含的所有更改。
 
 如需更易读格式的摘要，请参阅：
-[本版本的发布说明博客](/blog/2025/03/05/release-20253/)。
+[本版本的发布说明博客](/home-assistant/blog/2025/03/05/release-20253/)。
 
 - 将版本提升至 2025.3.0（[@bramkragten] - [#136859]）
 - 更新 Onkyo 的质量量表（[@arturpragacz] - [#136710]）

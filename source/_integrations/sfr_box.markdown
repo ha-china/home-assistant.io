@@ -82,7 +82,7 @@ Password:
 
 - **DSL attenuation down**（DSL 下行衰减）和 **DSL attenuation up**（DSL 上行衰减）
   - **描述**：DSL 线路的信号衰减，单位为 dB，分为下行和上行
-  - **备注**：仅在 DSL 线路上可用。这些实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+  - **备注**：仅在 DSL 线路上可用。这些实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 - **DSL connect count**（DSL 连接次数）
   - **描述**：DSL 连接尝试次数
   - **备注**：仅在 DSL 线路上可用。此实体默认禁用

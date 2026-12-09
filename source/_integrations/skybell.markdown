@@ -8,11 +8,11 @@ ha_domain: skybell
 
 目前 Home Assistant 支持以下设备类型：
 
-- [二进制传感器](/integrations/skybell/#binary-sensor)
-- [摄像头](/integrations/skybell/#camera)
-- [灯](/integrations/skybell/#light)
-- [传感器](/integrations/skybell/#sensor)
-- [开关](/integrations/skybell/#switch)
+- [二进制传感器](/home-assistant/integrations/skybell/#binary-sensor)
+- [摄像头](/home-assistant/integrations/skybell/#camera)
+- [灯](/home-assistant/integrations/skybell/#light)
+- [传感器](/home-assistant/integrations/skybell/#sensor)
+- [开关](/home-assistant/integrations/skybell/#switch)
 
 目前此平台仅支持 SkyBell HD。
 

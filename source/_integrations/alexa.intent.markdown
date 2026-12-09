@@ -18,7 +18,7 @@ related:
 
 - Amazon 开发者账户。您可以[在此](https://developer.amazon.com)注册。
 - 如果您想使用 Alexa 自定义技能 API，需要一个 [AWS 账户](https://aws.amazon.com/free/)。您的 Alexa 自定义技能的一部分将托管在 [AWS Lambda](https://aws.amazon.com/lambda/pricing/) 上。不过，您无需担心费用，因为 AWS Lambda 每月免费提供多达 100 万次请求和 1GB 的出站数据传输。
-- Alexa 自定义技能 API 还要求您的 Home Assistant 实例能够通过互联网使用由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport)签署的证书，通过端口 443 上的 HTTPS 访问。这是为了能够进行账户关联。请阅读[我们的博客](/blog/2015/12/13/setup-encryption-using-lets-encrypt/)了解如何为 Home Assistant 设置加密。在运行 {% term "Home Assistant Operating System" %} 时，使用 [Duck DNS](/addons/duckdns/) 附加组件（add-on）是最简单的方法。
+- Alexa 自定义技能 API 还要求您的 Home Assistant 实例能够通过互联网使用由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport)签署的证书，通过端口 443 上的 HTTPS 访问。这是为了能够进行账户关联。请阅读[我们的博客](/home-assistant/blog/2015/12/13/setup-encryption-using-lets-encrypt/)了解如何为 Home Assistant 设置加密。在运行 {% term "Home Assistant Operating System" %} 时，使用 [Duck DNS](/home-assistant/addons/duckdns/) 附加组件（add-on）是最简单的方法。
 
 ### 创建您的 Amazon Alexa 自定义技能
 
@@ -46,7 +46,7 @@ Alexa 自定义技能将触发一个 AWS Lambda 函数来处理请求，我们�
 - 选择 `AWSLambdaBasicExecutionRole` 策略，然后点击 `Next: Tags`。（提示：您可以使用搜索框来筛选策略）
 
 <p class='img'>
-  <img src='/images/integrations/alexa/create_iam_role_attach_permission.png' alt='Screenshot: Attach permission policy to IAM role'>
+  <img src='/home-assistant/images/integrations/alexa/create_iam_role_attach_permission.png' alt='Screenshot: Attach permission policy to IAM role'>
 </p>
 
 - 您可以跳过 `Add tags` 页面，点击 `Next: Review`。
@@ -106,7 +106,7 @@ Alexa 可以将您的 Amazon 账户与您的 Home Assistant 账户关联。这�
 - 您可以将 `Domain List` 和 `Default Access Token Expiration Time` 留空。
 
 <p class='img'>
-  <img src='/images/integrations/alexa/account_linking.png' alt='Screenshot: Account Linking'>
+  <img src='/home-assistant/images/integrations/alexa/account_linking.png' alt='Screenshot: Account Linking'>
 </p>
 
 - 点击右上角的 `Save` 按钮。
@@ -158,7 +158,7 @@ WhereAreWeIntent where we are
 
 ## 配置 Home Assistant
 
-激活后，Alexa 集成将使用 Home Assistant 的原生意图支持来处理传入的意图。如果您想基于意图执行操作，请使用 [`intent_script`](/integrations/intent_script) 集成。
+激活后，Alexa 集成将使用 Home Assistant 的原生意图支持来处理传入的意图。如果您想基于意图执行操作，请使用 [`intent_script`](/home-assistant/integrations/intent_script) 集成。
 
 要启用 Alexa，请将以下条目添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
@@ -189,7 +189,7 @@ Alexa 集成最有用的应用之一是直接调用场景（scene）。通过在
 然后创建一个名为 `Scenes` 的自定义槽位类型，列出您想要控制的每个场景：
 
 <p class='img'>
-<img src='/images/integrations/alexa/scene_slot.png' />
+<img src='/home-assistant/images/integrations/alexa/scene_slot.png' />
 用于场景支持的自定义槽位类型。
 </p>
 
@@ -200,7 +200,7 @@ Alexa 集成最有用的应用之一是直接调用场景（scene）。通过在
 如果您想在同义词值旁边使用 `Optional ID` 字段或代替它使用，只需在模板变量末尾附加“_Id”，例如 `Scene_Id`。
 
 <p class='img'>
-<img src='/images/integrations/alexa/scene_slot_synonyms.png' />
+<img src='/home-assistant/images/integrations/alexa/scene_slot_synonyms.png' />
 带同义词的自定义槽位值。
 </p>
 
@@ -252,7 +252,7 @@ intent_script:
 创建一个名为 `Scripts` 的自定义槽位类型，列出您想要运行的每个脚本：
 
 <p class='img'>
-<img src='/images/integrations/alexa/script_slot.png' />
+<img src='/home-assistant/images/integrations/alexa/script_slot.png' />
 用于脚本支持的自定义槽位类型。
 </p>
 

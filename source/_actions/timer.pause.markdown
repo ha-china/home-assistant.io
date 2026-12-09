@@ -43,7 +43,7 @@ action: |
 
 ## 须知
 
-- 要继续已暂停的计时器，请使用不带时长的[启动计时器（Start timer）](/actions/timer.start/)动作。它将从剩余的时间继续。
+- 要继续已暂停的计时器，请使用不带时长的[启动计时器（Start timer）](/home-assistant/actions/timer.start/)动作。它将从剩余的时间继续。
 
 {% include actions/stuck.md %}
 

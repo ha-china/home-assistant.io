@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2019-05-release-93/components.png
 ---
-<a href='/integrations/#version/0.93'><img src='/images/blog/2019-05-release-93/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.93'><img src='/home-assistant/images/blog/2019-05-release-93/components.png' style='border: 0;box-shadow: none;'></a>
 
 0.93 版本发布时间到了，这次更新非常酷。由于我正在旅行，发布比平时晚了一天。[Frenck](https://www.github.com/frenck) 每周二和周五都会直播他在 Home Assistant / Hass.io 上的工作，上周二我决定给他一个惊喜，在直播期间造访了他的家 😛。我们和观众聊了 3 个多小时关于 Home Assistant 的各种话题。完整对话请查看 [Frenck 的博客](https://frenck.dev/home-assistant-paulus-invaded-my-live-stream/)。我走进直播间的片段：
 
@@ -18,9 +18,9 @@ og_image: /images/blog/2019-05-release-93/components.png
   <iframe src="https://clips.twitch.tv/embed?clip=DifferentEnjoyableCormorantEagleEye&parent=www.home-assistant.io&autoplay=false" frameborder="0" allowfullscreen="true" scrolling="no" height="378" width="620"></iframe>
 </div>
 
-上周我们还撰写了关于今年 Home Assistant [更新计划](/blog/2019/05/03/update-from-the-field/)的文章。如果你还没读过，值得一读！
+上周我们还撰写了关于今年 Home Assistant [更新计划](/home-assistant/blog/2019/05/03/update-from-the-field/)的文章。如果你还没读过，值得一读！
 
-如果你是 Nest 用户，我们有一些坏消息：Google 宣布将于 8 月底[关闭 Nest API](/blog/2019/05/08/nest-data-bye-bye/)。这将导致 Nest 硬件无法再与 Home Assistant 配合使用（╯°□°）╯︵ ┻━┻。**更新：**他们已经改变了计划，只会影响新用户。
+如果你是 Nest 用户，我们有一些坏消息：Google 宣布将于 8 月底[关闭 Nest API](/home-assistant/blog/2019/05/08/nest-data-bye-bye/)。这将导致 Nest 硬件无法再与 Home Assistant 配合使用（╯°□°）╯︵ ┻━┻。**更新：**他们已经改变了计划，只会影响新用户。
 
 一如既往，本次发布还伴随着[新一期 Home Assistant 播客](https://hasspodcast.io/ha050/)。Rohan 和 Phil 讨论了新版本、Nest API 以及更多内容。这一期已经是他们的第 50 期了，恭喜达成这一里程碑！
 
@@ -31,7 +31,7 @@ Pascal 更新了我们构建 Hass.io 的方式。现在，在我们开发 Home A
 
 ## Home Assistant 1.0
 
-正如我们在[更新计划文章](/blog/2019/05/03/update-from-the-field/)中提到的，我们正在努力开发 Home Assistant 1.0。在接下来的几个版本中，我们将致力于打磨 UI、后端架构以及介于两者之间的一切。
+正如我们在[更新计划文章](/home-assistant/blog/2019/05/03/update-from-the-field/)中提到的，我们正在努力开发 Home Assistant 1.0。在接下来的几个版本中，我们将致力于打磨 UI、后端架构以及介于两者之间的一切。
 
 我们引入的新功能之一是引导流程中的一个新步骤，允许用户设置集成。我们会自动突出显示已发现的集成。用户完成引导流程后，实体将自动按其所在的区域进行分组。很棒吧！
 
@@ -42,7 +42,7 @@ Pascal 更新了我们构建 Hass.io 的方式。现在，在我们开发 Home A
 我们还一直在打磨配置 UI 的部分内容。自动化编辑器现在会显示所有自动化、它们上次被触发的时间，并允许用户启用/禁用它们。
 
 <p class='img'>
-<img src='/images/blog/2019-05-release-93/automation-editor.png' alt='Screenshot of the updated automation editor.'>
+<img src='/home-assistant/images/blog/2019-05-release-93/automation-editor.png' alt='Screenshot of the updated automation editor.'>
 更新后的自动化编辑器截图。
 </p>
 

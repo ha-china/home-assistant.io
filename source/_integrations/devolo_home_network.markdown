@@ -21,7 +21,7 @@ IP address:
 
 - 连接到路由器的设备
   - 每 5 分钟更新一次
-  - [默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它通常很少变化
+  - [默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它通常很少变化
 
 ### 按钮
 

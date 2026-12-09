@@ -10,13 +10,13 @@ categories:
 - Core
 og_image: /images/blog/2019-01-release-85/components.png
 ---
-<a href='/integrations/#version/0.85'><img src='/images/blog/2019-01-release-85/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.85'><img src='/home-assistant/images/blog/2019-01-release-85/components.png' style='border: 0;box-shadow: none;'></a>
 
 {% warning %}
 Slugify 发生了变化，如果实体名称中包含 `-` 或 A-Z 以外的字符，且集成没有唯一 ID，这可能会影响实体 ID 的创建。我们现在能更好地处理这些字符，用替代字符替换而不是直接删除。
 {% endwarning %}
 
-看到这个不兼容变更警告了吗？👆 很好。让我们开始吧。这是 2019 年的第一个版本，涵盖了整整 4 周的内容，因为我们跳过了去年的最后一个版本，以便专注于家人和朋友。这将是精彩的一年，我们计划了很多很酷的东西。如果你还没看过，请查看[国情咨文](/blog/2018/11/16/state-of-the-union/)，了解我们的计划。
+看到这个不兼容变更警告了吗？👆 很好。让我们开始吧。这是 2019 年的第一个版本，涵盖了整整 4 周的内容，因为我们跳过了去年的最后一个版本，以便专注于家人和朋友。这将是精彩的一年，我们计划了很多很酷的东西。如果你还没看过，请查看[国情咨文](/home-assistant/blog/2018/11/16/state-of-the-union/)，了解我们的计划。
 
 我们在休息期间做得很好，将 Lovelace 作为默认界面的时间推迟到了 86 版本，以确保它足够完善。我们预计 85 到 86 之间只会修复一些 bug，所以欢迎体验！
 

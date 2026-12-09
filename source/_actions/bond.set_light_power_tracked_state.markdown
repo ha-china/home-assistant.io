@@ -63,7 +63,7 @@ power_state:
 ## 须知
 
 - 此动作仅更新跟踪状态。它不会向灯发送信号，因此灯会保持原样。
-- 如需同时纠正跟踪的亮度，请使用 [Set light brightness tracked state](/actions/bond.set_light_brightness_tracked_state/)。
+- 如需同时纠正跟踪的亮度，请使用 [Set light brightness tracked state](/home-assistant/actions/bond.set_light_brightness_tracked_state/)。
 
 {% include actions/try_it.md %}
 

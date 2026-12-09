@@ -37,12 +37,12 @@ Location:
 
 ## 支持的功能
 
-**AccuWeather** 集成为每个已配置的位置提供以下实体（entity）。部分传感器[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您可以在设置集成后启用它们。
+**AccuWeather** 集成为每个已配置的位置提供以下实体（entity）。部分传感器[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您可以在设置集成后启用它们。
 
 ### 天气
 
 - **天气（Weather）**
-  - **描述**：该位置的当前天气和天气预报。可在仪表盘上与天气预报卡片一起使用，或在自动化和脚本中与 [`weather.get_forecasts`](/actions/weather.get_forecasts/) 动作一起使用。
+  - **描述**：该位置的当前天气和天气预报。可在仪表盘上与天气预报卡片一起使用，或在自动化和脚本中与 [`weather.get_forecasts`](/home-assistant/actions/weather.get_forecasts/) 动作一起使用。
   - **当前值**：天气状况、温度、体感温度、露点、湿度、气压、风速、阵风速度、风向、能见度、云量和紫外线指数。
   - **预报**：每日和每小时。
   - **备注**：该实体以位置命名。

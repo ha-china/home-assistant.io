@@ -60,8 +60,8 @@ behavior:
 ## 谨记
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 要检查是否不再检测到一氧化碳，请使用[一氧化碳已清除](/conditions/air_quality.is_co_cleared/)。
-- 要检查实际的一氧化碳浓度而不仅仅是二元检测结果，请使用[一氧化碳数值](/conditions/air_quality.is_co_value/)。
+- 要检查是否不再检测到一氧化碳，请使用[一氧化碳已清除](/home-assistant/conditions/air_quality.is_co_cleared/)。
+- 要检查实际的一氧化碳浓度而不仅仅是二元检测结果，请使用[一氧化碳数值](/home-assistant/conditions/air_quality.is_co_value/)。
 
 {% include conditions/try_it.md %}
 

@@ -37,7 +37,7 @@ Home Assistant 的 Xbox {% term integration %} 让您可以监控和控制 Xbox 
 
 Xbox 媒体播放器平台将为链接到您 Microsoft 账户的每台主机制建媒体播放器实体。这些实体将显示当前运行的应用和播放控制，以及媒体浏览器实现，让您可以启动任何已安装的应用程序。
 
-要启动应用或返回 Xbox 仪表盘，请使用[**播放指定媒体**](/actions/media_player.play_media/)动作，并选择您的 Xbox 媒体播放器作为目标。将 **Media content ID** 设置为 `Home` 以返回仪表盘，或输入应用的产品 ID。
+要启动应用或返回 Xbox 仪表盘，请使用[**播放指定媒体**](/home-assistant/actions/media_player.play_media/)动作，并选择您的 Xbox 媒体播放器作为目标。将 **Media content ID** 设置为 `Home` 以返回仪表盘，或输入应用的产品 ID。
 
 您可以在 {% my tools_events title="**Settings** > **Tools** > **Events**" %} 中监听 `call_service` 事件来查找产品 ID。在另一个浏览器标签页中，打开您主机的媒体浏览器并选择一个应用或游戏。事件数据中将显示产品 ID。
 
@@ -204,7 +204,7 @@ automation: |
 下面是一个图片元素（picture elements）卡片，可以添加到仪表盘中，在您的前端提供 Xbox 手柄界面。它使用 **Send remote command** 动作。请将 `remote.xboxone` 和 `media_player.xboxone` 替换为您实体的名称。由 [@SeanPM5](https://github.com/SeanPM5) 和 [@hunterjm](https://github.com/hunterjm) 提供。
 
 <p class='img'>
-  <img src='/images/integrations/xbox/xbox_picture_entity.png' alt='Screenshot showing Xbox Controller in a dashboard.'>
+  <img src='/home-assistant/images/integrations/xbox/xbox_picture_entity.png' alt='Screenshot showing Xbox Controller in a dashboard.'>
   截图显示仪表盘中的 Xbox 手柄。
 </p>
 
@@ -414,11 +414,11 @@ Xbox 媒体来源平台让您可以通过媒体浏览器面板浏览您自己以
 - 在应用页面上，导航到 "Certificates & secrets"
   - 生成一个新的客户端密钥并保存以备后用
 
-然后，您可以将凭据添加到[应用程序凭据](/integrations/application_credentials/)中，接着设置该 {% term integration %}。
+然后，您可以将凭据添加到[应用程序凭据](/home-assistant/integrations/application_credentials/)中，接着设置该 {% term integration %}。
 
 {% details "我已手动禁用 My Home Assistant" %}
 
-如果您的安装中没有 [My Home Assistant](/integrations/my)，
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
 您可以使用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 `<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
@@ -439,7 +439,7 @@ Xbox 媒体来源平台让您可以通过媒体浏览器面板浏览您自己以
 
 **Xbox** 集成依赖活动的互联网连接来与 **Xbox Network** 通信。如果遇到问题，请验证您的网络连接是否稳定。Xbox Network 服务本身也可能出现停机，这可能是意外情况或计划内维护所致。
 
-在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。重启该集成。一旦问题再次出现，请再次停止调试日志。调试日志文件将自动下载。
+在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。重启该集成。一旦问题再次出现，请再次停止调试日志。调试日志文件将自动下载。
 
 ## 移除集成
 

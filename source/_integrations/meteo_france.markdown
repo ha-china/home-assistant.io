@@ -26,7 +26,7 @@ City:
 
 ### 天气
 
-天气实体显示当前状况，并提供每日和每小时的预报。可将其与[天气预报卡片](/dashboards/weather-forecast/)或 [`weather.get_forecasts`](/actions/weather.get_forecasts/) 动作一起使用。
+天气实体显示当前状况，并提供每日和每小时的预报。可将其与[天气预报卡片](/home-assistant/dashboards/weather-forecast/)或 [`weather.get_forecasts`](/home-assistant/actions/weather.get_forecasts/) 动作一起使用。
 
 ### 传感器
 
@@ -50,7 +50,7 @@ City:
 |`wind_gust`|当前阵风风速（公里/小时）|否|
 |`wind_speed`|当前风速（公里/小时）|否|
 
-默认禁用的传感器显示的值是天气实体已经提供的。要使用它们，请[启用它们](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+默认禁用的传感器显示的值是天气实体已经提供的。要使用它们，请[启用它们](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 #### 关于 `next_rain` 传感器
 

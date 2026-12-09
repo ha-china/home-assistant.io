@@ -69,7 +69,7 @@ actions:
 
 ## 故障排除
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，并在问题再次出现时立即停止调试日志（_调试日志文件将自动开始下载_）。此外，_如果仍然可行_，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集了调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，并在问题再次出现时立即停止调试日志（_调试日志文件将自动开始下载_）。此外，_如果仍然可行_，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果您已收集了调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 移除集成
 

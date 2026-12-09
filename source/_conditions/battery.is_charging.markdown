@@ -59,7 +59,7 @@ behavior:
   default: any
 for:
   description: >
-    设备在条件通过前必须持续充电多长时间。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    设备在条件通过前必须持续充电多长时间。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,9 +73,9 @@ for:
 
 - 目标必须是具有电池充电设备类别的二元传感器（binary sensor）。
 {% include conditions/unavailable_targets.md entities="devices" %}
-- 要检查相反状态，请使用[电池未在充电](/conditions/battery.is_not_charging/)。
-- 要改为检查电池百分比，请使用[电池电量](/conditions/battery.is_level/)。
-- 要概览电池 {% term entities %} 的状态，请打开[**维护**仪表盘](/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default)。此仪表盘可让你快速查看哪些电池需要更换。
+- 要检查相反状态，请使用[电池未在充电](/home-assistant/conditions/battery.is_not_charging/)。
+- 要改为检查电池百分比，请使用[电池电量](/home-assistant/conditions/battery.is_level/)。
+- 要概览电池 {% term entities %} 的状态，请打开[**维护**仪表盘](/home-assistant/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default)。此仪表盘可让你快速查看哪些电池需要更换。
 
 {% include conditions/try_it.md %}
 

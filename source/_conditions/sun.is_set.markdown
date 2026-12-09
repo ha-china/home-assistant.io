@@ -9,7 +9,7 @@ related_conditions:
   - sun.is_night
 ---
 
-当太阳在你所在位置的地平线以下时，**太阳已落山**条件通过。Home Assistant 会根据你的[家庭位置](/docs/configuration/basic/)进行计算，因此随着季节变化导致日出日落时间改变时，它依然保持准确。
+当太阳在你所在位置的地平线以下时，**太阳已落山**条件通过。Home Assistant 会根据你的[家庭位置](/home-assistant/docs/configuration/basic/)进行计算，因此随着季节变化导致日出日落时间改变时，它依然保持准确。
 
 可以用它来限制自动化，使其只在天黑后运行，例如在夜间检测到移动时打开灯光，或在太阳落山后关闭百叶窗。
 
@@ -37,8 +37,8 @@ condition: |
 ## Good to know
 
 - 此条件不使用目标。它检查的是你配置的家庭位置处的太阳状态。
-- "落山"使用与日出日落相同的地平线定义，因此条件恰好在那些时刻翻转。如需相反的检查，请使用 [Sun is up](/conditions/sun.is_up/)。
-- 从日落到日出的整个期间，包括暮光和深夜，太阳都处于落山状态。如果你特别需要完全黑暗，请使用 [It is night](/conditions/sun.is_night/)。
+- "落山"使用与日出日落相同的地平线定义，因此条件恰好在那些时刻翻转。如需相反的检查，请使用 [Sun is up](/home-assistant/conditions/sun.is_up/)。
+- 从日落到日出的整个期间，包括暮光和深夜，太阳都处于落山状态。如果你特别需要完全黑暗，请使用 [It is night](/home-assistant/conditions/sun.is_night/)。
 
 {% include conditions/try_it.md %}
 

@@ -29,7 +29,7 @@ OmegaX-NL 在我们的 [subreddit][reddit] 上分享了一个不错的小项目�
 
 <blockquote class="reddit-card">
 <a href="https://www.reddit.com/r/homeassistant/comments/fyhgwj/nice_side_project/">Nice side project!</a> 来自 <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a>
-</blockquote><script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+</blockquote><script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 ## 照亮你的楼梯
 
@@ -42,7 +42,7 @@ OmegaX-NL 在我们的 [subreddit][reddit] 上分享了一个不错的小项目�
 <p class='img'>
   <a href="https://jaybigguy10.gitlab.io/post/building-stairs-with-smart-lights-during-quarantine/">
     <img
-      src='/images/blog/2020-09-20-community-highlights/scan.png'
+      src='/home-assistant/images/blog/2020-09-20-community-highlights/scan.png'
       alt="Scan of a concept drawing of the stairs with smart lights"
       style='border: 0;box-shadow: none;'
       />
@@ -53,7 +53,7 @@ OmegaX-NL 在我们的 [subreddit][reddit] 上分享了一个不错的小项目�
 <p class='img'>
   <a href="https://jaybigguy10.gitlab.io/post/building-stairs-with-smart-lights-during-quarantine/">
     <img
-      src='/images/blog/2020-09-20-community-highlights/result.jpg'
+      src='/home-assistant/images/blog/2020-09-20-community-highlights/result.jpg'
       alt="Picture of the end result of the stairs with smart lights Jay build."
       style='border: 0;box-shadow: none;'
       />
@@ -82,7 +82,7 @@ Thingsbeliketheydo 分享的可能是我在见过的最漂亮的恒温器之一�
 
 你有没有见过（或亲手做过）一些用 Home Assistant 实现的、很棒、有趣、独特、惊艳、鼓舞人心、与众不同或搞笑的东西？
 
-[点击这里把你的社区精选建议发送给我们](/suggest-community-highlight)。
+[点击这里把你的社区精选建议发送给我们](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

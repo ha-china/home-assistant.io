@@ -6,7 +6,7 @@ replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 以下是 Home Assistant Core 2024.12 版本中包含的所有变更。
 
 如需更易读格式的摘要，请参阅：
-[本版本的发布说明博客](/blog/2024/12/04/release-202412/)。
+[本版本的发布说明博客](/home-assistant/blog/2024/12/04/release-202412/)。
 
 - 在相关组件中将 config_entry 显式设置为 None（[@epenet] - [#129427]）
 - 将 Music Assistant Client 库升级至 1.0.5（[@marcelveldt] - [#129518]）

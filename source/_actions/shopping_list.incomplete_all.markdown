@@ -40,7 +40,7 @@ action: |
 
 ## 了解更多
 
-- 这是[将所有购物清单项标记为已完成](/actions/shopping_list.complete_all/)的对应操作。
+- 这是[将所有购物清单项标记为已完成](/home-assistant/actions/shopping_list.complete_all/)的对应操作。
 
 {% include actions/stuck.md %}
 

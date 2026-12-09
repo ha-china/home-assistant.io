@@ -16,7 +16,7 @@ og_image: /images/blog/2025-02/social.jpg
 
 Home Assistant 2025.2！❤️
 
-在上一个版本中，我们[彻底重构了备份系统](/blog/2025/01/03/release-20251/#overhaul-of-the-backup-system)，
+在上一个版本中，我们[彻底重构了备份系统](/home-assistant/blog/2025/01/03/release-20251/#overhaul-of-the-backup-system)，
 反响非常热烈！我们收到了大量的建议和功能请求，因此这个版本——再一次——聚焦于备份。根据社区的反馈，我们添加了大量改进，包括首批可以将备份存储到 **Google Drive**
 和 **Microsoft OneDrive** 的集成！
 
@@ -74,7 +74,7 @@ _附：情人节快到了，你设置好浪漫的场景了吗？🌹_
 
 ## 持续改进备份功能
 
-在上一个版本中，我们[全面革新了整个备份体验](/blog/2025/01/03/release-20251/#overhaul-of-the-backup-system)
+在上一个版本中，我们[全面革新了整个备份体验](/home-assistant/blog/2025/01/03/release-20251/#overhaul-of-the-backup-system)
 并添加了许多新功能，使其更易于使用。那个版本为后续的迭代奠定了基础，并开放了集成提供备份存储位置的能力。
 
 我们收到了**大量**关于新备份系统的反馈，这太棒了！❤️
@@ -90,11 +90,11 @@ _附：情人节快到了，你设置好浪漫的场景了吗？🌹_
 
 虽然我们的默认建议仍然是加密备份，但从这个版本开始，你可以按位置关闭加密。这允许你以未加密的格式将备份存储在本地 NAS 上，例如。
 
-<img class="no-shadow" alt="Screenshot showing the option to turn off encryption for a specific backup location." src="/images/blog/2025-02/backups-turn-off-encryption.png" />
+<img class="no-shadow" alt="Screenshot showing the option to turn off encryption for a specific backup location." src="/home-assistant/images/blog/2025-02/backups-turn-off-encryption.png" />
 
-<img class="no-shadow" alt="Screenshot showing the backup locations, one location indicates that encryption has been turned off." src="/images/blog/2025-02/backups-encryption-turned-off.png" />
+<img class="no-shadow" alt="Screenshot showing the backup locations, one location indicates that encryption has been turned off." src="/home-assistant/images/blog/2025-02/backups-encryption-turned-off.png" />
 
-有一个例外，即 [Home Assistant Link](/cloud)（前身为 Home Assistant Cloud）。存储在 Home Assistant Link 中的备份将始终加密，且无法关闭加密。在 Nabu Casa，我们非常重视您的隐私和安全，我们绝不希望能够访问您的数据。
+有一个例外，即 [Home Assistant Link](/home-assistant/cloud)（前身为 Home Assistant Cloud）。存储在 Home Assistant Link 中的备份将始终加密，且无法关闭加密。在 Nabu Casa，我们非常重视您的隐私和安全，我们绝不希望能够访问您的数据。
 
 #### 下载未加密的备份
 
@@ -109,13 +109,13 @@ _附：情人节快到了，你设置好浪漫的场景了吗？🌹_
 
 在这个版本中，我们添加了根据你的喜好自定义备份时间的功能。此外，如果你选择进行每周备份，现在可以选择希望备份运行的星期几。
 
-<img class="no-shadow" alt="Screenshot showing the backup configuration options, you can now set your own time and select which days to backup." src="/images/blog/2025-02/backups-customize-backups-change.png" />
+<img class="no-shadow" alt="Screenshot showing the backup configuration options, you can now set your own time and select which days to backup." src="/home-assistant/images/blog/2025-02/backups-customize-backups-change.png" />
 
 ### 按高级计划进行备份
 
 觉得上面的备份时间更改不够灵活？那么你很幸运！在这个版本中，我们添加了一个动作(`backup.create_automatic`)，你可以在自动化中使用它，以你偏好的设置触发备份。
 
-<img class="no-shadow" alt="Screenshot showing an automation in the automation editor that is using the new action to create an automated backup." src="/images/blog/2025-02/backups-action.png" />
+<img class="no-shadow" alt="Screenshot showing an automation in the automation editor that is using the new action to create an automated backup." src="/home-assistant/images/blog/2025-02/backups-action.png" />
 
 这允许你按照任何你喜欢的计划创建自动备份，甚至可以在其周围添加条件和动作。例如，你可以创建一个由日历触发的自动化，唤醒你的网络存储，等待其上线，然后开始备份。
 
@@ -129,7 +129,7 @@ _附：情人节快到了，你设置好浪漫的场景了吗？🌹_
 
 更新 Home Assistant 时，该开关现在默认关闭，并显示你上次进行备份的时间。这让你可以决定是否在更新前进行新的备份。
 
-<img class="no-shadow" alt="Screenshot showing an Home Assistant Core update dialog, giving the option to make a backup before update." src="/images/blog/2025-02/backups-before-update-core.png" />
+<img class="no-shadow" alt="Screenshot showing an Home Assistant Core update dialog, giving the option to make a backup before update." src="/home-assistant/images/blog/2025-02/backups-before-update-core.png" />
 
 如果你打开该开关，在更新开始之前，将创建一个完整的自动备份并同步到你配置的位置。
 
@@ -139,7 +139,7 @@ _附：情人节快到了，你设置好浪漫的场景了吗？🌹_
 
 更新附加组件时情况略有不同。这里也有该开关，并且默认禁用。但是，当你启用它时，只会创建附加组件及其数据的备份。这样你可以保留附加组件的先前版本，以便在需要时随时回滚。
 
-<img class="no-shadow" alt="Screenshot showing an Home Assistant add-on update dialog, giving the option to make a backup before update." src="/images/blog/2025-02/backups-addons-before-update.png" />
+<img class="no-shadow" alt="Screenshot showing an Home Assistant add-on update dialog, giving the option to make a backup before update." src="/home-assistant/images/blog/2025-02/backups-addons-before-update.png" />
 
 为了防止你的系统被旧的附加组件备份填满，我们只为每个附加组件保留一个备份，每当创建新备份时，会自动删除之前的备份。当然，你手动创建的附加组件备份不会被改动，也不会被自动删除。
 
@@ -153,27 +153,27 @@ _附：情人节快到了，你设置好浪漫的场景了吗？🌹_
 
 ### 新位置
 
-这个版本还引入了新的备份存储位置。新增了 [Google Drive](/integrations/google_drive/) 和
-[Microsoft OneDrive](/integrations/onedrive/) 的集成，并为
-[Synology DSM](/integrations/synology_dsm) 集成添加了备份支持。
+这个版本还引入了新的备份存储位置。新增了 [Google Drive](/home-assistant/integrations/google_drive/) 和
+[Microsoft OneDrive](/home-assistant/integrations/onedrive/) 的集成，并为
+[Synology DSM](/home-assistant/integrations/synology_dsm) 集成添加了备份支持。
 
-<img class="no-shadow" alt="Screenshot showing the backup configuration panel, with all possible backup integrations set up!" src="/images/blog/2025-02/backups-new-locations.png" />
+<img class="no-shadow" alt="Screenshot showing the backup configuration panel, with all possible backup integrations set up!" src="/home-assistant/images/blog/2025-02/backups-new-locations.png" />
 
 ## 语音
 
-Assist，我们的[私有语音助手](/voice_control/)，在这个版本中获得了一些新功能。如果你还没有设置 Assist，请查看我们的
-[Home Assistant Voice: Preview Edition](/voice-pe/) 以开始使用。
+Assist，我们的[私有语音助手](/home-assistant/voice_control/)，在这个版本中获得了一些新功能。如果你还没有设置 Assist，请查看我们的
+[Home Assistant Voice: Preview Edition](/home-assistant/voice-pe/) 以开始使用。
 
 ### Home Assistant 将能够拨打你的模拟电话来告知消息
 
 还记得我们关于将模拟电话变成
-[世界上最私密的语音助手](/voice_control/worlds-most-private-voice-assistant/)的教程吗？
+[世界上最私密的语音助手](/home-assistant/voice_control/worlds-most-private-voice-assistant/)的教程吗？
 多亏了 [Jamin](https://github.com/jaminh)，我们现在可以从 Home Assistant 拨打你的模拟电话了！
 
-你可以使用 [`assist_satellite.announce`](/integrations/assist_satellite#action-assist_satelliteannounce)
+你可以使用 [`assist_satellite.announce`](/home-assistant/integrations/assist_satellite#action-assist_satelliteannounce)
 让 Home Assistant 拨打你的电话，并在有人接听时播放一条消息。
 
-如果你使用 LLM 作为语音助手的大脑，你可以通过新的 [`assist_satellite.start_conversation`](/integrations/assist_satellite#action-assist_satellitestart_conversation)
+如果你使用 LLM 作为语音助手的大脑，你可以通过新的 [`assist_satellite.start_conversation`](/home-assistant/integrations/assist_satellite#action-assist_satellitestart_conversation)
 动作更进一步。它不是播放通知，而是启动 Home Assistant 与用户之间的对话，由 Home Assistant 说出第一条消息。车库门开了 30 分钟没关？没问题，让 Home Assistant 打电话询问是否要关上它。
 
 _（与默认对话代理启动对话会稍微复杂一些，未能在本版本中实现。）_
@@ -194,29 +194,29 @@ _（与默认对话代理启动对话会稍微复杂一些，未能在本版本�
 ### LLM 与日历的结合
 
 在没有复杂的自定义工具的情况下，基于 LLM 的对话代理之前无法从你的日历中获取事件。这个版本改变了这一点。开箱即用，基于 LLM 的代理现在可以从你的任何日历中检索今天和本周的事件。别忘了
-[公开你的日历实体](/voice_control/voice_remote_expose_devices/)
+[公开你的日历实体](/home-assistant/voice_control/voice_remote_expose_devices/)
 以启用此功能。
 
 ### 默认对话代理与其基于 LLM 的后备代理之间共享历史记录
 
-在 [2024.12](/blog/2024/12/04/release-202412/) 中，我们引入了一个很棒的功能，
+在 [2024.12](/home-assistant/blog/2024/12/04/release-202412/) 中，我们引入了一个很棒的功能，
 允许你在大多数查询中使用我们快速且本地的默认对话代理，同时在更复杂的查询中仍能回退到功能更强大的基于 LLM 的代理。
 
 这带来了一些有趣的行为。从用户的角度来看，就像你在与同一个助手交谈，而实际上，两个代理之间没有共享任何内容。这导致了一些不太理想的场景，例如：
 
-<img class="no-shadow" alt="Screenshot of missing history in the conversation" src="/images/blog/2025-02/conversation-history-before.png" />
+<img class="no-shadow" alt="Screenshot of missing history in the conversation" src="/home-assistant/images/blog/2025-02/conversation-history-before.png" />
 
 第一条命令由我们的默认代理在本地处理，但后续请求由基于 LLM 的代理处理。由于没有共享记忆，它无法理解你想关闭哪个设备。
 
 从这个版本开始，两个代理现在共享相同的命令历史，有助于解决这个问题。
 
-<img class="no-shadow" alt="Screenshot of the new improved behavior" src="/images/blog/2025-02/conversation-history-after.png" />
+<img class="no-shadow" alt="Screenshot of the new improved behavior" src="/home-assistant/images/blog/2025-02/conversation-history-after.png" />
 
 ### Model Context Protocol
 
 感谢 [Allen][@allenporter]，这个版本为 Home Assistant 添加了 [Model Context Protocol](https://modelcontextprotocol.io/introduction)。Home Assistant 既可以作为
-[MCP 服务器](/integrations/mcp_server/)，也可以作为
-[MCP 客户端](/integrations/mcp/)。引用 MCP 网站的话：
+[MCP 服务器](/home-assistant/integrations/mcp_server/)，也可以作为
+[MCP 客户端](/home-assistant/integrations/mcp/)。引用 MCP 网站的话：
 
 > MCP 是一个开放协议，用于标准化应用程序向 LLM 提供上下文的方式。可以把 MCP 想象成 AI 应用的 USB-C 接口。正如 USB-C 提供了一种将你的设备连接到各种外设和配件的标准化方式，MCP 提供了一种将 AI 模型连接到不同数据源和工具的标准化方式。
 
@@ -346,7 +346,7 @@ _（与默认对话代理启动对话会稍微复杂一些，未能在本版本�
 
 选择 **广播监视器** 将打开一个新面板，你可以在其中查看蓝牙设备的相关信息，包括原始广播数据以及它们如何连接到你的 Home Assistant 实例。这包括它是通过哪个 [Bluetooth proxy] 连接的！
 
-<img class="no-shadow" alt="Screenshot of the new advertisement panel" src="/images/blog/2025-02/bluetooth-panel.png" />
+<img class="no-shadow" alt="Screenshot of the new advertisement panel" src="/home-assistant/images/blog/2025-02/bluetooth-panel.png" />
 
 [Bluetooth integration]: /integrations/bluetooth
 [Bluetooth proxy]: /connectivity/bluetooth/#remote-adapters-bluetooth-proxies
@@ -705,11 +705,11 @@ _（与默认对话代理启动对话会稍微复杂一些，未能在本版本�
 ## 需要帮助？加入社区吧！
 Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了还要加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了还要加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
+发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以寻求帮助的地方。
 
-你更喜欢用电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的新闻直接送达你的收件箱。
+你更喜欢用电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将最新功能资讯、社区动态以及其他关于构建开放家庭（Open Home）的新闻直接送达你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -721,7 +721,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 吸尘器实体上用于表示主刷、边刷和滤网寿命的属性已被弃用，现已被移除。这些属性已被专用的传感器实体所取代。
 
-([@gjohansson-ST] - [#134492]) ([文档](/integrations/ecovacs))
+([@gjohansson-ST] - [#134492]) ([文档](/home-assistant/integrations/ecovacs))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#134492]: https://github.com/home-assistant/core/pull/134492
@@ -732,7 +732,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 由于 API 不再报告功率设置，某些设备可能会失去其功率实体。
 
-([@Diegorro98] - [#135930]) ([文档](/integrations/home_connect))
+([@Diegorro98] - [#135930]) ([文档](/home-assistant/integrations/home_connect))
 
 [@Diegorro98]: https://github.com/Diegorro98
 [#135930]: https://github.com/home-assistant/core/pull/135930
@@ -748,7 +748,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 - `flood warning` 二进制传感器
 - `flood warning level` 传感器
 
-([@bieniu] - [#134668]) ([文档](/integrations/imgw_pib))
+([@bieniu] - [#134668]) ([文档](/home-assistant/integrations/imgw_pib))
 
 [@bieniu]: https://github.com/bieniu
 [#134668]: https://github.com/home-assistant/core/pull/134668
@@ -764,7 +764,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 请检查你的集成设置，确保该选项已按照你的偏好进行配置。
 
-([@farmio] - [#135611]) ([文档](/integrations/knx))
+([@farmio] - [#135611]) ([文档](/home-assistant/integrations/knx))
 
 [@farmio]: https://github.com/farmio
 [#135611]: https://github.com/home-assistant/core/pull/135611
@@ -775,7 +775,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 从 Litter-Robot 吸尘器实体中移除 extra_state_attributes。这些属性此前已被迁移到传感器中。
 
-([@natekspencer] - [#136196]) ([文档](/integrations/litterrobot))
+([@natekspencer] - [#136196]) ([文档](/home-assistant/integrations/litterrobot))
 
 [@natekspencer]: https://github.com/natekspencer
 [#136196]: https://github.com/home-assistant/core/pull/136196
@@ -788,12 +788,12 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 重新配置选项将仅在 MQTT 集成条目的上下文菜单中可用。
 
-([@jbouwh] - [#133342]) ([文档](/integrations/mqtt))
+([@jbouwh] - [#133342]) ([文档](/home-assistant/integrations/mqtt))
 
 
 MQTT 发布动作不再支持 `topic_template` 和 `payload_template` 属性。取而代之，只应使用 `topic` 和 `payload`。在自动化和脚本中，用户默认可以使用模板。当检测到使用了已弃用的动作选项时，用户会通过修复流程收到更新其自动化和脚本的指引。
 
-([@jbouwh] - [#134056]) ([文档](/integrations/mqtt))
+([@jbouwh] - [#134056]) ([文档](/home-assistant/integrations/mqtt))
 
 [@jbouwh]: https://github.com/jbouwh
 [#133342]: https://github.com/home-assistant/core/pull/133342
@@ -817,7 +817,7 @@ MQTT 发布动作不再支持 `topic_template` 和 `payload_template` 属性。�
 
 这些变更是为了支持为基于文本的实体状态添加翻译键。你应将所有对上述状态/preset_modes 的引用更新为新的小写版本。
 
-([@dieselrabbit] - [#133866]) ([文档](/integrations/screenlogic))
+([@dieselrabbit] - [#133866]) ([文档](/home-assistant/integrations/screenlogic))
 
 [@dieselrabbit]: https://github.com/dieselrabbit
 [#133866]: https://github.com/home-assistant/core/pull/133866
@@ -833,4 +833,4 @@ MQTT 发布动作不再支持 `topic_template` 和 `payload_template` 属性。�
 
 ## 所有变更
 
-当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2025.2 完整更新日志](/changelogs/core-2025.2)
+当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2025.2 完整更新日志](/home-assistant/changelogs/core-2025.2)

@@ -11,4 +11,4 @@ AppArmor 是 Supervisor 处理所有加载项安全事务的方式，如果没�
 
 如果您的主机上未启用 AppArmor，请将 `apparmor=1 security=apparmor` 添加到 Linux 内核启动参数中，然后重新启动您的操作系统。
 
-作为最后的手段，您可能需要使用受支持的操作系统之一重新安装运行 Supervisor 的主机，[请参阅此处的说明](/more-info/unsupported/os)。
+作为最后的手段，您可能需要使用受支持的操作系统之一重新安装运行 Supervisor 的主机，[请参阅此处的说明](/home-assistant/more-info/unsupported/os)。

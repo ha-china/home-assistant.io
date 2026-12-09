@@ -57,7 +57,7 @@ behavior:
   default: any
 for:
   description: >
-    窗户必须已关闭多长时间条件才通过。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    窗户必须已关闭多长时间条件才通过。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,7 +71,7 @@ for:
 
 - 目标必须是具有窗户设备类别的二进制传感器或卷帘（cover）。
 {% include conditions/unavailable_targets.md entities="windows" %}
-- 要检查相反的状态，请使用[窗户已打开](/conditions/window.is_open/)。
+- 要检查相反的状态，请使用[窗户已打开](/home-assistant/conditions/window.is_open/)。
 
 {% include conditions/try_it.md %}
 

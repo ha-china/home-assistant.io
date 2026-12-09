@@ -31,7 +31,7 @@ related:
 ### 前提条件
 
 - 管理员权限。
-- 有效的配置。要检查配置，请参阅[配置检查](/common-tasks/os/#configuration-check)。
+- 有效的配置。要检查配置，请参阅[配置检查](/home-assistant/common-tasks/os/#configuration-check)。
 
 ### 从用户界面重新加载 YAML 配置
 
@@ -41,7 +41,7 @@ related:
 
 ### 重新加载 YAML 配置的其他方式
 
-- 在自动化或脚本中，使用 [**Reload all Home Assistant configuration**](/actions/homeassistant.reload_all/) 动作。
+- 在自动化或脚本中，使用 [**Reload all Home Assistant configuration**](/home-assistant/actions/homeassistant.reload_all/) 动作。
   - 该动作仅对管理员有效。如果没有管理员权限的人启动它，例如从仪表盘启动，它将失败。由触发器启动的自动化可以使用它。
 - 要仅重新加载某些部分，例如自动化或脚本，请前往 {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %}。
 
@@ -56,7 +56,7 @@ related:
 ### 前提条件
 
 - 管理员权限。
-- 有效的配置。要检查配置，请参阅[配置检查](/common-tasks/os/#configuration-check)。
+- 有效的配置。要检查配置，请参阅[配置检查](/home-assistant/common-tasks/os/#configuration-check)。
 - 没有正在进行的数据库升级。在升级期间，Home Assistant 会在侧边栏的 **Notifications** 下显示 **Database upgrade in progress** 通知。升级完成后该通知会消失。
 
 ### 从用户界面重启 Home Assistant
@@ -69,21 +69,21 @@ related:
 
 ### 重启 Home Assistant 的其他方式
 
-- 在自动化或脚本中，使用 [**Restart Home Assistant**](/actions/homeassistant.restart/) 动作。
+- 在自动化或脚本中，使用 [**Restart Home Assistant**](/home-assistant/actions/homeassistant.restart/) 动作。
   - 该动作仅对管理员有效。如果没有管理员权限的人启动它，例如从仪表盘启动，它将失败。由触发器启动的自动化可以使用它。
-- 在 {% term "Home Assistant Operating System" %} 上，在[命令行](/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha core restart`。
+- 在 {% term "Home Assistant Operating System" %} 上，在[命令行](/home-assistant/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha core restart`。
 - 在 {% term "Home Assistant Container" %} 上，重新启动容器，例如使用 `docker restart homeassistant`。
 
 ## 以安全模式重启 Home Assistant
 
 安全模式会在不加载您的自定义集成和社区前端模块的情况下重启 Home Assistant。如果问题在安全模式下消失，那么其中之一很可能是原因。安全模式会持续到下一次重启。如果您不确定需要哪种选项，请参阅[使用哪种选项](#which-option-to-use)。
 
-有关启动安全模式的更多方式，以及如何使用它来查找问题，请参阅故障排除文档中的[以安全模式重启 Home Assistant](/docs/troubleshooting_general/#restarting-home-assistant-in-safe-mode)。
+有关启动安全模式的更多方式，以及如何使用它来查找问题，请参阅故障排除文档中的[以安全模式重启 Home Assistant](/home-assistant/docs/troubleshooting_general/#restarting-home-assistant-in-safe-mode)。
 
 ### 前提条件
 
 - 管理员权限。
-- 有效的配置。要检查配置，请参阅[配置检查](/common-tasks/os/#configuration-check)。
+- 有效的配置。要检查配置，请参阅[配置检查](/home-assistant/common-tasks/os/#configuration-check)。
 - 没有正在进行的数据库升级。在升级期间，Home Assistant 会在侧边栏的 **Notifications** 下显示 **Database upgrade in progress** 通知。升级完成后该通知会消失。
 
 ### 从用户界面以安全模式重启 Home Assistant
@@ -95,9 +95,9 @@ related:
 
 ### 以安全模式重启 Home Assistant 的其他方式
 
-- 在自动化或脚本中，使用 [**Restart Home Assistant**](/actions/homeassistant.restart/) 动作，并打开 **Safe mode**。
+- 在自动化或脚本中，使用 [**Restart Home Assistant**](/home-assistant/actions/homeassistant.restart/) 动作，并打开 **Safe mode**。
   - 该动作仅对管理员有效。如果没有管理员权限的人启动它，例如从仪表盘启动，它将失败。由触发器启动的自动化可以使用它。
-- 在 {% term "Home Assistant Operating System" %} 上，在[命令行](/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha core restart --safe-mode`。
+- 在 {% term "Home Assistant Operating System" %} 上，在[命令行](/home-assistant/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha core restart --safe-mode`。
 
 ## 重新启动系统
 
@@ -119,9 +119,9 @@ related:
 
 ### 重新启动系统的其他方式
 
-- 在自动化或脚本中，使用 [**Reboot the host system**](/actions/hassio.host_reboot/) 动作。
+- 在自动化或脚本中，使用 [**Reboot the host system**](/home-assistant/actions/hassio.host_reboot/) 动作。
   - 该动作仅对管理员有效。如果没有管理员权限的人启动它，例如从仪表盘启动，它将失败。由触发器启动的自动化可以使用它。
-- 在[命令行](/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha host reboot`。
+- 在[命令行](/home-assistant/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha host reboot`。
 
 ## 关闭系统
 
@@ -144,7 +144,7 @@ related:
 
 ### 关闭系统的其他方式
 
-- 在自动化或脚本中，使用 [**Power off the host system**](/actions/hassio.host_shutdown/) 动作。
+- 在自动化或脚本中，使用 [**Power off the host system**](/home-assistant/actions/hassio.host_shutdown/) 动作。
   - 该动作仅对管理员有效。如果没有管理员权限的人启动它，例如从仪表盘启动，它将失败。由触发器启动的自动化可以使用它。
-- 在[命令行](/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha host shutdown`。
-- 要仅停止 Home Assistant 而不停止系统，请使用 [**Stop Home Assistant**](/actions/homeassistant.stop/) 动作。Home Assistant 不会自行再次启动。
+- 在[命令行](/home-assistant/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha host shutdown`。
+- 要仅停止 Home Assistant 而不停止系统，请使用 [**Stop Home Assistant**](/home-assistant/actions/homeassistant.stop/) 动作。Home Assistant 不会自行再次启动。

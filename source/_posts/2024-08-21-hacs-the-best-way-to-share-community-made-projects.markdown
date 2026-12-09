@@ -11,10 +11,10 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2024-08-hacs2/art.png
 ---
-<p class='img'><img src='/images/blog/2024-08-hacs2/art.png' style='border: 0;box-shadow: none;' alt="HACS 2.0 - The best way to share community-made projects just got better">Art by Clelia Rella</p>
+<p class='img'><img src='/home-assistant/images/blog/2024-08-hacs2/art.png' style='border: 0;box-shadow: none;' alt="HACS 2.0 - The best way to share community-made projects just got better">Art by Clelia Rella</p>
 
 {% note title="Update" %}
-自 Home Assistant 2026.11 起，HACS 已作为[Marketplace](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS。本文中的安装步骤已不再适用。
+自 Home Assistant 2026.11 起，HACS 已作为[Marketplace](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS。本文中的安装步骤已不再适用。
 {% endnote %}
 
 **TL;DR：** HACS 2.0 是一大步跨越，带来了更简便的安装方式、更快的更新、全新的 UI，以及正式的 Home Assistant 更新/修复通知。
@@ -40,19 +40,19 @@ Home Assistant 的社区商店 HACS 现已发布 v2.0，带来了一些重大改
 
 ### 全新前端 <!-- omit from toc -->
 
-<img src='/images/blog/2024-08-hacs2/frontend.png' style='border: 0;box-shadow: none;' alt="HACS frontend looks like data tables">
+<img src='/home-assistant/images/blog/2024-08-hacs2/frontend.png' style='border: 0;box-shadow: none;' alt="HACS frontend looks like data tables">
 
 HACS 2.0 的[主仪表盘](https://www.hacs.xyz/docs/use/repositories/dashboard/)借鉴了 Home Assistant 的设计，现在与你在实体或自动化页面上看到的数据表格的原生外观和功能高度一致。这包括筛选、分组、排序和搜索等选项。
 
 ### 更快的下载速度 <!-- omit from toc -->
 
-<img src='/images/blog/2024-08-hacs2/downloads.png' style='border: 0;box-shadow: none;' alt="HDownload window going very fast">
+<img src='/home-assistant/images/blog/2024-08-hacs2/downloads.png' style='border: 0;box-shadow: none;' alt="HDownload window going very fast">
 
 以前，HACS 100% 依赖 GitHub 获取信息，从文件位置到星标数量，因此我们需要限制 API 调用（因为 HACS 用户非常多）。为了提升速度，我们创建了一个存储在 Cloudflare R2 存储桶中的[远程数据集](https://www.hacs.xyz/docs/faq/data_sources/)，它会定期更新。文件仍然从 GitHub 下载，也仍会联系其 API，但调用次数将大幅减少，速度提升非常显著。在这背后，这是一项巨大的工作，需要持续的成本投入，也体现了 Open Home Foundation 能够为像 HACS 这样的社区驱动项目提供的支持。
 
 ### 更新与修复 <!-- omit from toc -->
 
-<img src='/images/blog/2024-08-hacs2/updates-repairs.png' style='border: 0;box-shadow: none;' alt="update all your Home Assistant from the same place">
+<img src='/home-assistant/images/blog/2024-08-hacs2/updates-repairs.png' style='border: 0;box-shadow: none;' alt="update all your Home Assistant from the same place">
 
 再也不用每天访问 HACS 页面检查更新了。现在，更新会以原生 Home Assistant 的格式，出现在系统和附加组件[更新](https://my.home-assistant.io/redirect/updates/)出现的相同位置。此外，更新完成后，它们还会为你提供修复建议（例如，重新加载仪表盘或重启 Home Assistant）。
 
@@ -78,7 +78,7 @@ HACS 是 *Home Assistant Community Store* 的缩写，尽管名字如此，它�
 
 **高级集成** - 一些 HACS 集成是其核心对应版本的更复杂、更高级的版本，而另一些集成则组合多个传感器以提供新的数据点。其中一些"集成"甚至为 Home Assistant 提供了高级的新功能和设置。它还支持快速开发，因为可以在 Home Assistant 的更新周期之外推送更新。
 
-**卡片和主题** - 社区开发者和设计师正在构建一些令人惊叹的卡片、UI 和主题——顺便说一句，如果你就是其中之一，[我们的前端团队需要你的帮助](/blog/2024/07/26/dashboard-chapter-2/#process-how-can-we-work-together)。HACS 让这些设计的安装和更新变得非常简单快捷。
+**卡片和主题** - 社区开发者和设计师正在构建一些令人惊叹的卡片、UI 和主题——顺便说一句，如果你就是其中之一，[我们的前端团队需要你的帮助](/home-assistant/blog/2024/07/26/dashboard-chapter-2/#process-how-can-we-work-together)。HACS 让这些设计的安装和更新变得非常简单快捷。
 
 **脚本和模板** - 这是分享脚本和模板最简单的方式，同时还能通过更新向用户推送新的改进。
 

@@ -86,7 +86,7 @@ energieleser 集成根据所连接设备的类型，主要提供以下功能。
 
 ### 通用诊断传感器
 
-- **信号强度**：设备的 Wi-Fi 信号强度（dBm）。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **信号强度**：设备的 Wi-Fi 信号强度（dBm）。[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ## 数据更新
 

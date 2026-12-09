@@ -9,9 +9,9 @@ ha_domain: rest
 **RESTful 二元传感器**{% term integration %} 集成会消费由设备、应用程序或 Web 服务的 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 暴露的指定端点。
 该二元传感器支持 GET 和 POST 请求。
 
-_提示：_ 如果您想使用相同的端点创建多个 `sensors`，请参考 [RESTful](/integrations/rest) 的配置说明。
+_提示：_ 如果您想使用相同的端点创建多个 `sensors`，请参考 [RESTful](/home-assistant/integrations/rest) 的配置说明。
 
-如果端点返回以下配对值之一：`0`/`1`、`"0"`/`"1"`、`FALSE`/`TRUE`、`false`/`true`、`off`/`on` 或 `closed`/`open`，则可以直接使用。如果返回值不同，请使用[模板](/docs/templating/where-to-use/#processing-incoming-data)。
+如果端点返回以下配对值之一：`0`/`1`、`"0"`/`"1"`、`FALSE`/`TRUE`、`false`/`true`、`off`/`on` 或 `closed`/`open`，则可以直接使用。如果返回值不同，请使用[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)。
 如果端点返回 `text/xml`、`application/xml` 或 `application/xhtml+xml` 内容类型的 XML，它将根据此[规范](https://www.xml.com/pub/a/2006/05/31/converting-between-xml-and-json.html)自动转换为 JSON。
 
 ```json
@@ -89,12 +89,12 @@ availability:
   required: false
   type: template
 device_class:
-  description: 设置[设备的类别](/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
+  description: 设置[设备的类别](/home-assistant/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 value_template:
   description: >
-    定义一个用于提取该值的[模板](/docs/templating/where-to-use/#processing-incoming-data)。
+    定义一个用于提取该值的[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)。
   required: false
   type: template
 payload:
@@ -145,7 +145,7 @@ params:
 
 ### aREST 传感器
 
-无需使用 [aREST](/integrations/arest#binary-sensor) 二元传感器，您可以直接使用 REST 二元传感器获取支持 aREST 的设备的值。
+无需使用 [aREST](/home-assistant/integrations/arest#binary-sensor) 二元传感器，您可以直接使用 REST 二元传感器获取支持 aREST 的设备的值。
 
 
 ```yaml

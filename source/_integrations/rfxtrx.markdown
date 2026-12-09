@@ -67,7 +67,7 @@ connection: &rfxtrx
 
 要配置 RFXtrx 集成的选项，请前往 **设置** > **设备与服务**，并在 RFXtrx 卡片上选择 **选项**。
 
-<img src='/images/integrations/rfxtrx/options.png' />
+<img src='/home-assistant/images/integrations/rfxtrx/options.png' />
 
 ### 自动添加
 
@@ -119,11 +119,11 @@ RFXtrx 集成为少数几种安防系统和门铃提供警报器实体。该实�
 
 #### 将开关事件转换为调光事件
 
-要将标准开关转换为灯，请使用 [Light Switch](/integrations/light.switch/) 集成。
+要将标准开关转换为灯，请使用 [Light Switch](/home-assistant/integrations/light.switch/) 集成。
 
 要将开关转换为可调光灯，请确保事件包含调光命令。通常您可以通过更改一个字节来转换命令。
 
-<img src='/images/integrations/rfxtrx/switch_light.png' />
+<img src='/home-assistant/images/integrations/rfxtrx/switch_light.png' />
 
 从开关的状态属性中复制事件代码，点击开关实体时它会显示在窗口底部。字节更改示例：
 

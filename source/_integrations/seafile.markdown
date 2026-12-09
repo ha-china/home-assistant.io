@@ -121,7 +121,7 @@ Home Assistant 会重新登录并创建一个新的访问令牌。然后它会�
 
 备份以 50 MiB 的分片上传，因此即使 Seafile 位于限制请求大小的代理（如 Cloudflare）之后也能正常工作。
 
-有关备份的更多信息，请参阅[备份](/common-tasks/general/#backups)。
+有关备份的更多信息，请参阅[备份](/home-assistant/common-tasks/general/#backups)。
 
 ## 数据更新
 

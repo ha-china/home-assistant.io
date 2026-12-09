@@ -8,9 +8,9 @@ ha_domain: webostv
 
 目前 Home Assistant 支持以下设备类型：
 
-- [媒体播放器](/integrations/media_player/)
-- [通知](/integrations/notify/)
-- [开关](/integrations/switch/)
+- [媒体播放器](/home-assistant/integrations/media_player/)
+- [通知](/home-assistant/integrations/notify/)
+- [开关](/home-assistant/integrations/switch/)
 
 首先，请在电视的 *网络* 设置中启用 *LG Connect Apps* 功能。
 
@@ -47,16 +47,16 @@ Sources:
 ### 开关
 
 - **Screen**（默认禁用）
-  - **描述**：在电视保持运行的情况下关闭电视屏幕，这样您可以继续收听声音。重新打开该开关即可再次显示画面。您必须先[启用此实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才能使用它。
-  - **备注**：当电视关闭时，此实体不可用，即使电视媒体播放器仍然可用（例如，因为您使用了 [**TV turn on requested**](/triggers/webostv.turn_on/) 触发器）。并非所有电视都支持打开或关闭屏幕。如果您的电视不支持，第一次使用该开关时会看到错误，此后该实体将变为不可用。
+  - **描述**：在电视保持运行的情况下关闭电视屏幕，这样您可以继续收听声音。重新打开该开关即可再次显示画面。您必须先[启用此实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才能使用它。
+  - **备注**：当电视关闭时，此实体不可用，即使电视媒体播放器仍然可用（例如，因为您使用了 [**TV turn on requested**](/home-assistant/triggers/webostv.turn_on/) 触发器）。并非所有电视都支持打开或关闭屏幕。如果您的电视不支持，第一次使用该开关时会看到错误，此后该实体将变为不可用。
 
 {% include integrations/triggers.md %}
 
 ### 从 Home Assistant 打开电视
 
-要从 Home Assistant 打开电视，您需要使用 [TV turn on requested](/triggers/webostv.turn_on/) 触发器创建一个自动化。如果没有此自动化，电视在关闭时会显示为不可用。
+要从 Home Assistant 打开电视，您需要使用 [TV turn on requested](/home-assistant/triggers/webostv.turn_on/) 触发器创建一个自动化。如果没有此自动化，电视在关闭时会显示为不可用。
 
-如果您想使用自动化来打开 LG webOS 电视，请安装一个 {% term integration %}，例如 [HDMI-CEC](/integrations/hdmi_cec/) 或 [Wake-on-LAN](/integrations/wake_on_lan/)。它们提供了可以为电视开机的动作。
+如果您想使用自动化来打开 LG webOS 电视，请安装一个 {% term integration %}，例如 [HDMI-CEC](/home-assistant/integrations/hdmi_cec/) 或 [Wake-on-LAN](/home-assistant/integrations/wake_on_lan/)。它们提供了可以为电视开机的动作。
 
 对于 webOS 3.0 及更高版本，常见的设置是使用 Wake-on-LAN。为此，您的电视应通过以太网而非无线方式连接到网络，并且您应在电视网络设置中启用 **LG Connect Apps**，或在旧型号的常规设置中启用 **Mobile App**。确切的设置名称可能因型号和 webOS 版本而异。
 
@@ -101,7 +101,7 @@ LG webOS TV 设备会自动向 Home Assistant 推送数据。
 ## 通过自动化切换信号源
 
 假设您希望 LG 电视在开机时自动切换到特定信号源。下面是一个简单的自动化示例，它在电视开机后启动 `YouTube`。
-它利用 [媒体播放器](/integrations/media_player/) 集成的 `select_source` 动作来启动安装在 LG 电视上的特定应用。
+它利用 [媒体播放器](/home-assistant/integrations/media_player/) 集成的 `select_source` 动作来启动安装在 LG 电视上的特定应用。
 
 要查找电视可用的信号源
 
@@ -172,9 +172,9 @@ data:
 
 ### 设备未被自动检测到
 
-此集成使用 [SSDP](/integrations/ssdp) 集成，必须启用它才能进行设备发现。
+此集成使用 [SSDP](/home-assistant/integrations/ssdp) 集成，必须启用它才能进行设备发现。
 
-### [WakeOnLan](/integrations/wake_on_lan/) 不起作用
+### [WakeOnLan](/home-assistant/integrations/wake_on_lan/) 不起作用
 
 在较新型号（2025 年及以后）上，可能需要在电视设置中启用 WakeOnLan，路径为 **Settings** > **Support** > **IP control settings** > **Wake on LAN**。
 对于其他型号（2017 年及以后），相同的设置位于 **Settings** > **General** > **Mobile TV On** > **Turn On Via WiFi**，请参阅[这些说明](https://support.quanticapps.com/hc/en-us/articles/115005985729-How-to-turn-on-my-LG-Smart-TV-using-the-App-WebOS-)。

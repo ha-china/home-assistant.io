@@ -20,7 +20,7 @@ ha_domain: melcloud_home
 - **Air-to-Air（ATA）设备**：空调和空气源热泵室内机。
 - **Air-to-Water（ATW）设备**：空气-水热泵，例如 Ecodan 系列，具有一个或两个供暖区域以及一个可选的热水水箱。
 
-MELCloud Home 与经典版 MELCloud 是不同的服务。如果您使用的是经典版 MELCloud 应用，请改用 [MELCloud](/integrations/melcloud/) 集成。
+MELCloud Home 与经典版 MELCloud 是不同的服务。如果您使用的是经典版 MELCloud 应用，请改用 [MELCloud](/home-assistant/integrations/melcloud/) 集成。
 
 ## 前提条件
 
@@ -208,7 +208,7 @@ automation: |
 
 ### 无法设置集成
 
-请检查您能否使用相同的电子邮件地址和密码登录 MELCloud Home 应用。如果您使用的是经典版 MELCloud 应用，请改用 [MELCloud](/integrations/melcloud/) 集成。
+请检查您能否使用相同的电子邮件地址和密码登录 MELCloud Home 应用。如果您使用的是经典版 MELCloud 应用，请改用 [MELCloud](/home-assistant/integrations/melcloud/) 集成。
 
 ### 集成要求您重新进行身份验证
 

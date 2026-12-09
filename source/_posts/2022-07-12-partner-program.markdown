@@ -24,7 +24,7 @@ og_image: /images/blog/2022-07-12-partner-program/partner_program_og.jpg
 
 该计划要求制造商维护其产品在 Home Assistant 中的集成，提供良好的用户体验，提供产品样品，并为我们提供工程联系人以便升级处理问题。作为回报，制造商可以在其产品和文档上使用"Works with Home Assistant"徽章。Works with Home Assistant 计划的条款由 Nabu Casa 与制造商双方签署的协议来执行。
 
-<img src='/images/blog/2022-07-12-partner-program/partner-program-logos.jpg' alt="Do not use - old partner logos" class='no-shadow'>
+<img src='/home-assistant/images/blog/2022-07-12-partner-program/partner-program-logos.jpg' alt="Do not use - old partner logos" class='no-shadow'>
 <br><br>
 
 借助 Home Assistant，我们一直在教育用户在购置新产品时优先选择本地控制和开放标准。这也体现在"Works with Home Assistant"徽章中。

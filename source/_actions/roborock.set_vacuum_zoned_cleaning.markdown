@@ -90,8 +90,8 @@ repeats:
 
 ## 了解更多
 
-- 这些坐标使用扫地机器人自己的地图，与[获取当前位置](/actions/roborock.get_vacuum_current_position/)和[前往位置](/actions/roborock.set_vacuum_goto_position/)使用的地图相同。充电座位于大约 x=25500, y=25500 处。
-- 要找到某个位置的坐标，可以让扫地机器人开到那里，然后使用[获取当前位置](/actions/roborock.get_vacuum_current_position/)。
+- 这些坐标使用扫地机器人自己的地图，与[获取当前位置](/home-assistant/actions/roborock.get_vacuum_current_position/)和[前往位置](/home-assistant/actions/roborock.set_vacuum_goto_position/)使用的地图相同。充电座位于大约 x=25500, y=25500 处。
+- 要找到某个位置的坐标，可以让扫地机器人开到那里，然后使用[获取当前位置](/home-assistant/actions/roborock.get_vacuum_current_position/)。
 
 {% include actions/try_it.md %}
 

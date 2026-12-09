@@ -11,14 +11,14 @@ related:
 ---
 
 <p class='img'>
-  <img src='/images/frontend/mdi.png' alt='Material Design Icons' />
+  <img src='/home-assistant/images/frontend/mdi.png' alt='Material Design Icons' />
 </p>
 
 Home Assistant 在前端中使用社区驱动的 [Material Design Icons](https://pictogrammers.com/library/mdi/)（MDI）项目来提供图标。该图标库是 Google 提供的基础图标库的超集，包含数千个由社区制作的图标，涵盖非常具体的应用、行业和使用场景。
 
 ## 默认图标
 
-Home Assistant 中的每个实体（entity）都有一个分配给它的默认图标。图标数量太多，无法在此一一列出，但您可以在仪表盘中看到它们。您可以[自定义任何实体](/docs/configuration/customizing-entities/)来更改显示给您的图标。
+Home Assistant 中的每个实体（entity）都有一个分配给它的默认图标。图标数量太多，无法在此一一列出，但您可以在仪表盘中看到它们。您可以[自定义任何实体](/home-assistant/docs/configuration/customizing-entities/)来更改显示给您的图标。
 
 ## 查找图标
 
@@ -27,21 +27,21 @@ Home Assistant 中的每个实体（entity）都有一个分配给它的默认�
 查找图标最常用的方法是使用 Home Assistant 内置的图标选择器。在自定义实体时选择**图标**字段并开始输入，列表将筛选出符合您搜索条件的图标。当该字段为空时，您也可以浏览所有可用的图标。
 
 <p class='img'>
-  <img src='/images/screenshots/icon-picker.png' alt='Home Assistant 中的图标选择器' />
+  <img src='/home-assistant/images/screenshots/icon-picker.png' alt='Home Assistant 中的图标选择器' />
 </p>
 
 {% tip %}
 图标选择器会根据图标名称以及 MDI 项目为图标设置的别名进行筛选。例如，输入 "user" 会显示大多数名称为 "account" 的图标。
 {% endtip %}
 
-有关自定义实体（包括其图标）的更详细步骤，请参阅[自定义实体](/docs/configuration/customizing-entities/)。
+有关自定义实体（包括其图标）的更详细步骤，请参阅[自定义实体](/home-assistant/docs/configuration/customizing-entities/)。
 
 ### Material Design Icons Picker 浏览器扩展
 
 在 Home Assistant 之外浏览和查找图标的最简单方法是使用官方的 [Material Design Icons Picker](https://github.com/Pictogrammers/MaterialDesignIcons-Picker) 浏览器扩展。该扩展适用于 Chrome、Firefox 和 Edge，由 MDI 团队维护。
 
 <p class='img'>
-  <img src='/images/screenshots/mdi-picker.png' alt='Material Design Icons Picker' />
+  <img src='/home-assistant/images/screenshots/mdi-picker.png' alt='Material Design Icons Picker' />
 </p>
 
 {% note %}

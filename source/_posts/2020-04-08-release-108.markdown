@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2020-04-0.108/social.png
 ---
-<a href='/integrations/#version/0.108'><img src='/images/blog/2020-04-0.108/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.108'><img src='/home-assistant/images/blog/2020-04-0.108/components.png' style='border: 0;box-shadow: none;'></a>
 
 在我们讨论与这篇博文标题相关的任何内容之前：
 
@@ -40,7 +40,7 @@ Martin 长期以来一直是核心团队成员，他最初是通过在
 （2016 年）！大多数 Home Assistant 的贡献者都认识 Martin，因为他以极大的耐心进行着令人赞叹的代码审查。
 
 此外，Ashton Lafferty（cogneato）已经为 Nabu Casa 工作了一些时间，帮助处理支持等事务。你们中的大多数人可能已经通过这种方式认识了他，因为他在我们的
-[Discord 服务器](/join-chat)上非常活跃地提供帮助。
+[Discord 服务器](/home-assistant/join-chat)上非常活跃地提供帮助。
 
 我们很高兴地宣布，Ashton 现在也将全职加入 Nabu Casa！
 
@@ -56,7 +56,7 @@ Martin 长期以来一直是核心团队成员，他最初是通过在
 这些页面现在将显示与集成相匹配的图标和徽标。
 
 <p class='img'>
-<img src='/images/blog/2020-04-0.108/device-info-page.png' alt='Screenshot of the device information page showing the Hue logo'></a>
+<img src='/home-assistant/images/blog/2020-04-0.108/device-info-page.png' alt='Screenshot of the device information page showing the Hue logo'></a>
 显示 Hue 徽标的设备信息页面。
 </p>
 
@@ -90,7 +90,7 @@ Martin 长期以来一直是核心团队成员，他最初是通过在
 [@Hoytron](https://github.com/Hoytron) 添加了在 Lovelace 地图卡片上显示人员或设备追踪器历史记录的功能。您可以定义要显示多少小时的历史记录，它将在该时间范围内的所有点之间绘制连线。
 
 <p class='img'>
-<img src='/images/blog/2020-04-0.108/map-history.png' alt='Screenshot of the map card with history'></a>
+<img src='/home-assistant/images/blog/2020-04-0.108/map-history.png' alt='Screenshot of the map card with history'></a>
 带历史记录的地图卡片截图。
 </p>
 
@@ -99,7 +99,7 @@ Martin 长期以来一直是核心团队成员，他最初是通过在
 [@zsarnett](https://github.com/zsarnett) 添加了一个新的 Lovelace 卡片——实体卡片。这个卡片看起来像传感器卡片，但允许您使用任何实体（不仅仅是传感器）。
 
 <p class='img'>
-<img src='/images/blog/2020-04-0.108/entity-card.png' alt='Screenshot of the entity card'></a>
+<img src='/home-assistant/images/blog/2020-04-0.108/entity-card.png' alt='Screenshot of the entity card'></a>
 实体卡片截图。
 </p>
 
@@ -108,7 +108,7 @@ Martin 长期以来一直是核心团队成员，他最初是通过在
 我们为您的区域添加了一个概览页面。在此页面上，您可以看到该区域中的所有设备，还可以看到影响该区域的自动化、场景和脚本。
 
 <p class='img'>
-<img src='/images/blog/2020-04-0.108/area-config-page.png' alt='Screenshot of the area config page'></a>
+<img src='/home-assistant/images/blog/2020-04-0.108/area-config-page.png' alt='Screenshot of the area config page'></a>
 区域配置页面截图。
 </p>
 
@@ -117,7 +117,7 @@ Martin 长期以来一直是核心团队成员，他最初是通过在
 在创建水平堆叠时，堆叠中的卡片并不总是能整齐地对齐。这一点已经得到调整。水平堆叠现在能更好地处理堆叠中卡片高度不一致的问题。
 
 <p class='img'>
-<img src='/images/blog/2020-04-0.108/horizontal-stack.png' alt='Before and after screenshot for the Horizontal Stack improvements.'></a>
+<img src='/home-assistant/images/blog/2020-04-0.108/horizontal-stack.png' alt='Before and after screenshot for the Horizontal Stack improvements.'></a>
 水平堆叠改进前后的对比截图。
 </p>
 

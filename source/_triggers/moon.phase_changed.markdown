@@ -67,13 +67,13 @@ phase:
 - `trigger.phase`：新月相，例如 `full_moon`。
 - `trigger.previous_phase`：上一个月相，例如 `waxing_gibbous`。
 
-此触发器不包含 `trigger.entity_id`、`trigger.from_state` 或 `trigger.to_state`。有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/#properties-of-all-triggers)。
+此触发器不包含 `trigger.entity_id`、`trigger.from_state` 或 `trigger.to_state`。有关所有触发器都包含的数据，请参阅[模板中的触发器数据](/home-assistant/docs/automation/trigger-data/#properties-of-all-triggers)。
 
 ## 需要了解的信息
 
-- 此触发器不使用目标。它跟随月相变化，而月相在地球上任何地方都相同，因此不依赖于你的[家庭位置](/docs/configuration/basic/)。
+- 此触发器不使用目标。它跟随月相变化，而月相在地球上任何地方都相同，因此不依赖于你的[家庭位置](/home-assistant/docs/configuration/basic/)。
 - 月相基于日期计算，因此该触发器最多每天触发一次，即月相变化时。
-- 选择了特定月相时，触发器在月亮进入该月相的那一刻触发，而不是在月亮停留在该月相的整个期间触发。要检查月亮当前是否处于某个月相，请改用针对 `sensor.moon` 的[状态条件](/conditions/state/)。
+- 选择了特定月相时，触发器在月亮进入该月相的那一刻触发，而不是在月亮停留在该月相的整个期间触发。要检查月亮当前是否处于某个月相，请改用针对 `sensor.moon` 的[状态条件](/home-assistant/conditions/state/)。
 
 {% include triggers/try_it.md %}
 

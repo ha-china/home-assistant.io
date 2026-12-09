@@ -71,7 +71,7 @@ behavior:
   default: each
 for:
   description: |
-    传感器必须保持未检测到振动多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    传感器必须保持未检测到振动多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -84,7 +84,7 @@ for:
 ## 背景知识
 
 - 洗衣机或烘干机在洗涤程序的各个阶段之间常常会暂停。将**至少持续**设置为几分钟，以避免在这些暂停期间收到错误的"已完成"通知。
-- 将此触发器与[振动检测](/triggers/vibration.detected/)配合使用，可以同时跟踪机器何时开始和何时停止。
+- 将此触发器与[振动检测](/home-assistant/triggers/vibration.detected/)配合使用，可以同时跟踪机器何时开始和何时停止。
 
 {% include triggers/try_it.md %}
 

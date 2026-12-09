@@ -11,7 +11,7 @@ related:
     title: Assist
 ---
 
-**Assist pipeline** {% term integration %} 集成为 Home Assistant 中的 [Assist](/voice_control/) 语音助手提供了基础。
+**Assist pipeline** {% term integration %} 集成为 Home Assistant 中的 [Assist](/home-assistant/voice_control/) 语音助手提供了基础。
 
 对于大多数用户来说，无需手动安装此集成。Assist pipeline 集成是默认配置的一部分，如果其他集成需要，会自动进行设置。
 如果您没有使用默认的 {% term integration %}，则需要在 {% term "`configuration.yaml`" %} 文件中添加以下内容。
@@ -22,7 +22,7 @@ related:
 assist_pipeline:
 ```
 
-更多信息，请参考[配置管道](/voice_control/voice_remote_local_assistant/)的步骤说明。
+更多信息，请参考[配置管道](/home-assistant/voice_control/voice_remote_local_assistant/)的步骤说明。
 
 ## 调试录音
 
@@ -43,8 +43,8 @@ assist_pipeline:
 
 前提条件：
 
-- 您可以[编辑 `configuration.yaml` 文件](/docs/configuration/#editing-configurationyaml)。
-- 在 Home Assistant OS 上：已安装 [Samba 应用](/common-tasks/os/#installing-and-using-the-samba-app)，以便您可以从其他计算机打开录音。
+- 您可以[编辑 `configuration.yaml` 文件](/home-assistant/docs/configuration/#editing-configurationyaml)。
+- 在 Home Assistant OS 上：已安装 [Samba 应用](/home-assistant/common-tasks/os/#installing-and-using-the-samba-app)，以便您可以从其他计算机打开录音。
 
 1. 在您的 {% term "`configuration.yaml`" %} 文件中，在 `assist_pipeline` 下添加 `debug_recording_dir`：
 

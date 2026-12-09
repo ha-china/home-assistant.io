@@ -9,7 +9,7 @@ related:
 
 {% warning %}
 
-请注意，对于 **Google Home** 的新用户，`emulated_hue` 已无法使用。如果您之前没有设置并使其正常工作，请使用 [Google Home](/integrations/google_assistant/) 集成或 [Home Assistant Link](/integrations/cloud/) 集成。
+请注意，对于 **Google Home** 的新用户，`emulated_hue` 已无法使用。如果您之前没有设置并使其正常工作，请使用 [Google Home](/home-assistant/integrations/google_assistant/) 集成或 [Home Assistant Link](/home-assistant/integrations/cloud/) 集成。
 
 {% endwarning %}
 
@@ -171,7 +171,7 @@ emulated_hue:
 sudo setcap 'cap_net_bind_service=+ep' /srv/homeassistant/homeassistant_venv/bin/python3
 ```
 
-根据您的安装方式，路径可能有所不同。例如，如果您按照 [Virtualenv 说明](/installation/linux/) 操作，您的路径将是 `/srv/homeassistant/bin/python3`。
+根据您的安装方式，路径可能有所不同。例如，如果您按照 [Virtualenv 说明](/home-assistant/installation/linux/) 操作，您的路径将是 `/srv/homeassistant/bin/python3`。
 
 ### 许可证
 

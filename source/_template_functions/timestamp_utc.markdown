@@ -17,7 +17,7 @@ related_functions:
 
 `timestamp_utc` 过滤器将 UNIX 时间戳格式化为 UTC（协调世界时）的日期时间字符串。它以标准的类 ISO 格式返回日期和时间，不进行任何本地时区转换。
 
-当您需要以 UTC 显示或记录时间、与期望 UTC 的外部服务共享时间戳，或者在不同时区之间无歧义地比较时间时，这非常有用。如果您想要本地时间的表示方式，请使用 [`timestamp_local`](/template-functions/timestamp_local/)。如果需要自定义格式，请使用 [`timestamp_custom`](/template-functions/timestamp_custom/) 并将 `local` 参数设置为 `false`。
+当您需要以 UTC 显示或记录时间、与期望 UTC 的外部服务共享时间戳，或者在不同时区之间无歧义地比较时间时，这非常有用。如果您想要本地时间的表示方式，请使用 [`timestamp_local`](/home-assistant/template-functions/timestamp_local/)。如果需要自定义格式，请使用 [`timestamp_custom`](/home-assistant/template-functions/timestamp_custom/) 并将 `local` 参数设置为 `false`。
 
 {% include template_functions/usage.md %}
 
@@ -59,9 +59,9 @@ output: "unknown"
 
 ## 需要知道的事项
 
-- 输入必须是 UNIX 时间戳（秒数）。请先将日期时间对象通过 [`as_timestamp`](/template-functions/as_timestamp/) 转换。
+- 输入必须是 UNIX 时间戳（秒数）。请先将日期时间对象通过 [`as_timestamp`](/home-assistant/template-functions/as_timestamp/) 转换。
 - 结果是字符串，而不是日期时间对象。
-- 输入必须是数字，而不是文本。诸如 `"1700000000"` 这样的数字字符串也会失败。请先使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 转换状态。
+- 输入必须是数字，而不是文本。诸如 `"1700000000"` 这样的数字字符串也会失败。请先使用 [`float`](/home-assistant/template-functions/float/) 或 [`int`](/home-assistant/template-functions/int/) 转换状态。
 - 如果没有 `default`，当输入不是数字时，过滤器会引发错误。
 
 {% include template_functions/try_it.md %}

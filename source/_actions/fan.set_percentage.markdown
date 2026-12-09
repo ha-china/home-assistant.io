@@ -61,7 +61,7 @@ percentage:
 
 - 此动作仅适用于支持转速控制的风扇。
 - 选择器允许 `0`，但某些设备可能会将其视为关闭或忽略它。
-- 若要按步进调高或调低转速，请使用[提高风扇转速](/actions/fan.increase_speed/)或[降低风扇转速](/actions/fan.decrease_speed/)。
+- 若要按步进调高或调低转速，请使用[提高风扇转速](/home-assistant/actions/fan.increase_speed/)或[降低风扇转速](/home-assistant/actions/fan.decrease_speed/)。
 
 {% include actions/try_it.md %}
 

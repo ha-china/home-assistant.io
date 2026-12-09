@@ -86,7 +86,7 @@ remotes:
 重启 Home Assistant 后，您应该会看到一个名为 `kira_remote` 的实体（entity）（或您自己命名的名称）。要检查，请前往 {% my tools_states title="**Settings** > **Tools** > **States**" %}，并在实体列表中开始输入“kira”。
 
 <p class='img'>
-  <img src='/images/integrations/kira/kira_states.png' />
+  <img src='/home-assistant/images/integrations/kira/kira_states.png' />
 </p>
 
 ### 红外代码
@@ -152,13 +152,13 @@ type: kira
 前往“配置”并选择“脚本”，然后点击添加新脚本。这是一个使用上述 Panasonic 代码的示例。
 
 <p class='img'>
-  <img src='/images/integrations/kira/kira_remote_script.png' />
+  <img src='/home-assistant/images/integrations/kira/kira_remote_script.png' />
 </p>
 
 当您填写与 YAML 条目匹配的数据后，保存脚本，并通过点击您所命名名称旁边的播放按钮进行测试。如果一切顺利，您的 Kira 模块现在应该会发射此红外代码并操作您的设备。
 
 <p class='img'>
-  <img src='/images/integrations/kira/kira_test_script.png' />
+  <img src='/home-assistant/images/integrations/kira/kira_test_script.png' />
 </p>
 
 一旦您确认代码有效且流程正确，您可以通过多种方式使用此功能，例如基于传感器读数触发输出，或在 Home Assistant 前端中添加多个按钮作为虚拟遥控器。
@@ -191,7 +191,7 @@ type: kira
 接下来，在 Home Assistant 中前往 {% my tools_states title="**Settings** > **Tools** > **States**" %}，并向下滚动列表，直到看到 `sensor.kira_(whatever you called it)`。将遥控器对准 Kira 设备，并按下您存储了代码的按钮。如果一切正常，您应该会看到状态（state）更改为您为该代码指定的名称。
 
 <p class='img'>
-  <img src='/images/integrations/kira/kira_sensor_states.png' />
+  <img src='/home-assistant/images/integrations/kira/kira_sensor_states.png' />
 </p>
 
 使用这些红外代码切换 Sonoff 插座的自动化示例。

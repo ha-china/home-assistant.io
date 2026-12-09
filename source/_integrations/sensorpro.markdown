@@ -11,6 +11,6 @@ ha_domain: sensorpro
 - T201
 - T301
 
-启用 [Bluetooth](/integrations/bluetooth) 集成并正常工作后，SensorPro 集成将自动发现设备。
+启用 [Bluetooth](/home-assistant/integrations/bluetooth) 集成并正常工作后，SensorPro 集成将自动发现设备。
 
 {% include integrations/config_flow.md %}

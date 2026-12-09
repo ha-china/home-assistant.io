@@ -13,7 +13,7 @@ related_actions:
 
 **AdGuard Home: 移除 URL** 动作会从 AdGuard Home 中删除一个过滤器订阅。AdGuard Home 会停止使用该列表中的规则，并彻底移除该订阅。
 
-你可以用它来清理不再需要的阻止列表，例如之前临时添加的列表。如果你只是想暂时关闭某个列表而保留它，请改用[禁用 URL](/actions/adguard.disable_url/)。
+你可以用它来清理不再需要的阻止列表，例如之前临时添加的列表。如果你只是想暂时关闭某个列表而保留它，请改用[禁用 URL](/home-assistant/actions/adguard.disable_url/)。
 
 {% include actions/ui_header.md %}
 
@@ -63,7 +63,7 @@ url:
 ## 须知
 
 - 你提供的 URL 必须与订阅 URL 完全一致。你可以在 AdGuard Home 界面的 **过滤器** > **DNS 阻止列表** 下找到确切的 URL。
-- 若要暂时关闭某个列表而不删除它，请改用[禁用 URL](/actions/adguard.disable_url/)。
+- 若要暂时关闭某个列表而不删除它，请改用[禁用 URL](/home-assistant/actions/adguard.disable_url/)。
 
 {% include actions/try_it.md %}
 

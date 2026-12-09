@@ -17,9 +17,9 @@ related:
 使用此集成时，Home Assistant 是 MCP _服务器_。它向 AI 应用提供其 {% term "AI tools" %}。AI 工具按组划分。除非您更改设置，否则 AI 应用可以使用所有组的 AI 工具。Home Assistant 内置了两组 AI 工具：
 
 - **设备控制**：读取并控制您在 {% my voice_assistants title="已公开实体页面" %} 上公开给语音助手的 {% term entities %}。
-- **Home Assistant**：查看并管理 Home Assistant 本身。它可以读取所有实体、日志和历史记录，以及您的自动化、脚本和场景。它可以执行任何动作。它还可以添加和更改集成、整理您的区域、楼层、标签、设备和实体、更改您的能源设置，以及修复修复问题。完整列表请参阅 [Home Assistant AI 工具列表](/integrations/llm/#list-of-home-assistant-ai-tools)。只有管理员可以使用它。
+- **Home Assistant**：查看并管理 Home Assistant 本身。它可以读取所有实体、日志和历史记录，以及您的自动化、脚本和场景。它可以执行任何动作。它还可以添加和更改集成、整理您的区域、楼层、标签、设备和实体、更改您的能源设置，以及修复修复问题。完整列表请参阅 [Home Assistant AI 工具列表](/home-assistant/integrations/llm/#list-of-home-assistant-ai-tools)。只有管理员可以使用它。
 
-集成可以添加更多组的 AI 工具。例如，[KNX](/integrations/knx/) 会添加一个 **KNX** 组。
+集成可以添加更多组的 AI 工具。例如，[KNX](/home-assistant/integrations/knx/) 会添加一个 **KNX** 组。
 
 要选择 AI 应用可以使用哪些组的 AI 工具，请参阅[配置选项](#configuration-options)。
 
@@ -27,9 +27,9 @@ related:
 Home Assistant 有两个 MCP 集成，它们的工作方向相反：
 
 - **Model Context Protocol**（本页）：AI 应用（例如 Claude 或 ChatGPT）控制 Home Assistant。
-- [**Model Context Protocol 客户端**](/integrations/mcp/)：您的 Home Assistant 对话代理使用来自其他服务的 AI 工具。
+- [**Model Context Protocol 客户端**](/home-assistant/integrations/mcp/)：您的 Home Assistant 对话代理使用来自其他服务的 AI 工具。
 
-如果您希望 Home Assistant 的 {% term "conversation agent" %} 使用来自其他服务（例如网页搜索）的 AI 工具，您需要 [Model Context Protocol 客户端](/integrations/mcp/)集成。
+如果您希望 Home Assistant 的 {% term "conversation agent" %} 使用来自其他服务（例如网页搜索）的 AI 工具，您需要 [Model Context Protocol 客户端](/home-assistant/integrations/mcp/)集成。
 {% endtip %}
 
 ## 前提条件
@@ -41,7 +41,7 @@ Home Assistant 有两个 MCP 集成，它们的工作方向相反：
      - **主 URL** 公开您在[配置选项](#configuration-options)中选择的 {% term "AI tools" %} 组。
      - 在 **单独 URL** 下，每组 AI 工具都有自己的 URL。
 - 一个支持 MCP 服务器的 {% term "AI app" %}。
-- 如果 AI 应用在云端运行，例如您通过网站使用它，那么您的 Home Assistant 实例必须可以从互联网访问。请使用 [Home Assistant Link](/integrations/cloud/) 或其他[远程访问](/docs/configuration/remote/)方法。
+- 如果 AI 应用在云端运行，例如您通过网站使用它，那么您的 Home Assistant 实例必须可以从互联网访问。请使用 [Home Assistant Link](/home-assistant/integrations/cloud/) 或其他[远程访问](/home-assistant/docs/configuration/remote/)方法。
 
 有关详细的配置说明，请参阅[客户端配置](#client-configuration)部分。
 
@@ -59,7 +59,7 @@ Home Assistant 有两个 MCP 集成，它们的工作方向相反：
 公开所有 AI 工具:
   description: 如果主 URL 公开每一组 AI 工具，包括集成稍后添加的 AI 工具组。此选项默认开启。如果您在此选项出现之前就设置了集成，它将保持关闭，以便您的客户端保留您选择的 AI 工具组。关闭它可以选择单独的 AI 工具组。
 AI 工具:
-  description: 当 **公开所有 AI 工具** 关闭时，主 URL 公开的 AI 工具组。**设备控制** 只访问您[公开](/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 访问所有内容，并且需要管理员账户。
+  description: 当 **公开所有 AI 工具** 关闭时，主 URL 公开的 AI 工具组。**设备控制** 只访问您[公开](/home-assistant/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 访问所有内容，并且需要管理员账户。
 需要管理员账户:
   description: 是否只有管理员账户可以使用主 URL。此选项默认开启。如果您在此选项出现之前就设置了集成，它将保持关闭，以便您的客户端继续正常工作。当主 URL 公开 **Home Assistant** 时（例如在 **公开所有 AI 工具** 的情况下），始终需要管理员账户。
 只读:
@@ -93,7 +93,7 @@ Claude 从云端连接到您的 MCP 服务器，即使您使用 Claude Desktop �
 7. 登录到您的 Home Assistant 实例。
    - 结果：现在您可以在与 Claude 聊天时启用来自 Home Assistant 的 {% term "AI tools" %}。这让您可以像使用 Assist 一样控制 Home Assistant。Claude 在使用 AI 工具之前会征求您的许可，除非您选择始终允许。
 
-   ![Claude Desktop 向 Home Assistant 待办事项列表添加项目的截图](/images/integrations/mcp_server/claude-todo-list-control.png)
+   ![Claude Desktop 向 Home Assistant 待办事项列表添加项目的截图](/home-assistant/images/integrations/mcp_server/claude-todo-list-control.png)
 
 ### 示例：ChatGPT
 
@@ -167,7 +167,7 @@ Claude Code 仅通过 HTTPS 连接到 MCP 服务器。请使用您的可远程�
 
 ### 工具
 
-Home Assistant 将其 {% term "AI tools" %} 作为 [MCP 工具](https://modelcontextprotocol.io/docs/concepts/tools)提供。{% term "AI app" %} 可以使用这些 AI 工具来读取信息并控制 Home Assistant。每个 URL 只公开其 AI 工具组中的 AI 工具。**Home Assistant** 组中的 AI 工具请参阅 [Home Assistant AI 工具列表](/integrations/llm/#list-of-home-assistant-ai-tools)。
+Home Assistant 将其 {% term "AI tools" %} 作为 [MCP 工具](https://modelcontextprotocol.io/docs/concepts/tools)提供。{% term "AI app" %} 可以使用这些 AI 工具来读取信息并控制 Home Assistant。每个 URL 只公开其 AI 工具组中的 AI 工具。**Home Assistant** 组中的 AI 工具请参阅 [Home Assistant AI 工具列表](/home-assistant/integrations/llm/#list-of-home-assistant-ai-tools)。
 
 ### 提示
 
@@ -220,9 +220,9 @@ Home Assistant Model Context Protocol 集成目前仅支持 MCP 功能的一个�
 ##### 解决方法
 
 1. 前往 {% my network title="**设置** > **系统** > **网络**" %}，确保 **外部 URL**（或 **内部 URL**）与 AI 应用访问 Home Assistant 时使用的确切主机名和协议相匹配。
-2. 如果使用反向代理或隧道（例如 Cloudflare Tunnel），请确保 Home Assistant 已配置为信任来自代理的转发头。有关配置 **信任 X-Forwarded-For** 和 **受信任的代理** 的详细信息，请参阅 [HTTP 集成文档中的反向代理](/integrations/http/#reverse-proxies)。
+2. 如果使用反向代理或隧道（例如 Cloudflare Tunnel），请确保 Home Assistant 已配置为信任来自代理的转发头。有关配置 **信任 X-Forwarded-For** 和 **受信任的代理** 的详细信息，请参阅 [HTTP 集成文档中的反向代理](/home-assistant/integrations/http/#reverse-proxies)。
 3. 如果 AI 应用支持手动 OAuth 配置（例如 ChatGPT 的用户自定义 OAuth 客户端），请手动输入授权和令牌端点，而不是依赖自动发现。
-4. 使用 [Home Assistant Link](/integrations/cloud/)（`https://<your-id>.ui.nabu.casa`）可以避免反向代理和隧道配置的陷阱，因为它会自动处理规范主机名和 SSL 终止。
+4. 使用 [Home Assistant Link](/home-assistant/integrations/cloud/)（`https://<your-id>.ui.nabu.casa`）可以避免反向代理和隧道配置的陷阱，因为它会自动处理规范主机名和 SSL 终止。
 
 ## 移除集成
 

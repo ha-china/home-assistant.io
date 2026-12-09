@@ -34,5 +34,5 @@ ha_domain: sense
 系统会为您的 Sense 监视器检测到的每个设备创建传感器，以显示其用电功率（瓦特）。
 
 {% note %}
-[Emulated Kasa](/integrations/emulated_kasa) 集成可通过模拟 TP-Link Kasa 智能插座，将 Home Assistant 中的设备暴露给 Sense Monitor。
+[Emulated Kasa](/home-assistant/integrations/emulated_kasa) 集成可通过模拟 TP-Link Kasa 智能插座，将 Home Assistant 中的设备暴露给 Sense Monitor。
 {% endnote %}

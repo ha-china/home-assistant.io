@@ -53,7 +53,7 @@ target:
 
 ### 自动化：当集尘盒已满时寻找吸尘器
 
-一些吸尘器集成（integration）会在集尘盒已满时暴露一个二进制传感器（例如，[iRobot Roomba 和 Braava](/integrations/roomba/)）。
+一些吸尘器集成（integration）会在集尘盒已满时暴露一个二进制传感器（例如，[iRobot Roomba 和 Braava](/home-assistant/integrations/roomba/)）。
 如果您的吸尘器报告其集尘盒需要清理，此自动化会让它播放寻找信号，以便您快速找到它。
 
 - **触发器**：状态改变

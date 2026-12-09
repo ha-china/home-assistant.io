@@ -11,9 +11,9 @@ categories:
 og_image: /images/blog/2017-07-0.50/components.png
 ---
 
-<a href='/integrations/#version/0.50'><img src='/images/blog/2017-07-0.50/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.50'><img src='/home-assistant/images/blog/2017-07-0.50/components.png' style='border: 0;box-shadow: none;'></a>
 
-上周三我们发布了 [Hass.io](/hassio/)，这是一个操作系统，用于解决在家中运行家庭自动化时遇到的各种更新麻烦，而且功能远不止于此。这对 Home Assistant 来说是一个重要的里程碑，因为这是我们采用"自带硬件"方式提供完全集成解决方案的第一步。
+上周三我们发布了 [Hass.io](/home-assistant/hassio/)，这是一个操作系统，用于解决在家中运行家庭自动化时遇到的各种更新麻烦，而且功能远不止于此。这对 Home Assistant 来说是一个重要的里程碑，因为这是我们采用"自带硬件"方式提供完全集成解决方案的第一步。
 
 这次发布取得了巨大的成功。BRUHAutomation 的 [20 分钟介绍视频][hassio-intro] 在短短 4 天内就获得了 1.25 万次观看和不少于 150 条评论。
 

@@ -4,7 +4,7 @@ ha_domain: linkplay
 ha_release: 2024.8
 ---
 
-Home Assistant 的 **LinkPlay** {% term integration %} 允许您控制各种基于 LinkPlay 协议的媒体播放器。该集成支持通过 [Zeroconf](/integrations/zeroconf) 在本地网络上自动发现设备。
+Home Assistant 的 **LinkPlay** {% term integration %} 允许您控制各种基于 LinkPlay 协议的媒体播放器。该集成支持通过 [Zeroconf](/home-assistant/integrations/zeroconf) 在本地网络上自动发现设备。
 
 {% include integrations/config_flow.md %}
 

@@ -69,7 +69,7 @@ message:
 
 ### 自动化：在一天结束时移除临时消息
 
-将此动作与[添加门铃文本](/actions/unifiprotect.add_doorbell_text/)配合使用，在白天显示一条消息，并在晚上将其移除。
+将此动作与[添加门铃文本](/home-assistant/actions/unifiprotect.add_doorbell_text/)配合使用，在白天显示一条消息，并在晚上将其移除。
 
 - **触发器**：时间
   - **在时间**：`18:00`

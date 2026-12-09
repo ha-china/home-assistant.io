@@ -56,7 +56,7 @@ behavior:
 for:
   description: >
     割草机必须在割草状态下保持多长时间后条件
-    通过。接受像 `00:02:00` 这样的时长表示两分钟。有关所有可接受格式的列表，请参阅 [自动化与脚本中的时长](/docs/automation/durations/)。
+    通过。接受像 `00:02:00` 这样的时长表示两分钟。有关所有可接受格式的列表，请参阅 [自动化与脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

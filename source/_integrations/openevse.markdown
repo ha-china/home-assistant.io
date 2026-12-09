@@ -6,13 +6,13 @@ ha_domain: openevse
 
 **OpenEVSE** {% term integration %} 可将您的 Home Assistant 安装连接到运行 OpenEVSE Wi-Fi 固件的 [OpenEVSE](https://www.openevse.com/) 电动汽车充电桩。该集成通过家庭网络在本地与充电桩通信，因此无需互联网连接，也无需云账户即可工作。
 
-使用该集成可以监控您的 <abbr title="electric vehicle">EV</abbr> 充电会话、跟踪[能源仪表盘](/home-energy-management)的能耗、调整充电电流，并在自动化中对充电桩状态变化做出响应。
+使用该集成可以监控您的 <abbr title="electric vehicle">EV</abbr> 充电会话、跟踪[能源仪表盘](/home-assistant/home-energy-management)的能耗、调整充电电流，并在自动化中对充电桩状态变化做出响应。
 
 ## 使用场景
 
 OpenEVSE 集成在以下场景中非常有用：
 
-- 跟踪每次充电会话消耗的电量，并将其输入[能源仪表盘](/home-energy-management)，以查看您家庭电动汽车充电成本随时间的变化。
+- 跟踪每次充电会话消耗的电量，并将其输入[能源仪表盘](/home-assistant/home-energy-management)，以查看您家庭电动汽车充电成本随时间的变化。
 - 在用电高峰时段降低充电速率，在低谷电价开始时再调高。
 - 将充电速率与太阳能电池板产生的剩余电力相匹配，让您的汽车尽可能使用清洁能源充电。
 - 当汽车插入充电枪、充电开始或结束、或充电桩报告故障时收到通知。
@@ -52,7 +52,7 @@ Password:
 
 ## 支持的功能
 
-该集成为每个充电桩在 Home Assistant 中添加一个设备，并提供以下实体。部分实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)以保持设备页面整洁。如有需要，您可以从设备页面启用它们。
+该集成为每个充电桩在 Home Assistant 中添加一个设备，并提供以下实体。部分实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)以保持设备页面整洁。如有需要，您可以从设备页面启用它们。
 
 ### 传感器
 
@@ -61,7 +61,7 @@ Password:
 - **充电状态**：充电桩报告的当前状态，例如 `Not connected`、`Connected`、`Charging` 或 `Sleeping`。
 - **已充电时间**：当前充电会话已运行的时长。
 - **本次会话用量**：当前会话期间输送到车辆的电量。
-- **总用电量**：充电桩整个生命周期输送的电量。将其与[能源仪表盘](/home-energy-management)配合使用，以跟踪电动汽车充电消耗。
+- **总用电量**：充电桩整个生命周期输送的电量。将其与[能源仪表盘](/home-assistant/home-energy-management)配合使用，以跟踪电动汽车充电消耗。
 - **车辆充电完成时间**：预计充电完成的时间（当车辆报告此值时）。
 
 实时电气测量：
@@ -191,7 +191,7 @@ automation:
 
 ## 能源仪表盘
 
-将 **Total energy usage** 传感器作为单个设备添加到[能源仪表盘](/home-energy-management)：
+将 **Total energy usage** 传感器作为单个设备添加到[能源仪表盘](/home-assistant/home-energy-management)：
 
 1. 转到 {% my energy title="**Settings** > **Dashboards** > **Energy**" %}。
 2. 在 **Individual devices** 下，选择 **Add device**。

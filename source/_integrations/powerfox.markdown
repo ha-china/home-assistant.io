@@ -11,7 +11,7 @@ ha_domain: powerfox
 Powerfox FLOW 设备通过每日/每小时报告端点提供其测量数据，而其他设备则提供实时数据。
 
 {% note %}
-如果您拥有 **PA 201901**、**PA 201902** 或 **PB 202001**（poweropti+），并且希望在不依赖云端的情况下本地轮询您的设备，请参阅 [Powerfox Local](/integrations/powerfox_local) 集成。
+如果您拥有 **PA 201901**、**PA 201902** 或 **PB 202001**（poweropti+），并且希望在不依赖云端的情况下本地轮询您的设备，请参阅 [Powerfox Local](/home-assistant/integrations/powerfox_local) 集成。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
@@ -27,7 +27,7 @@ Password:
 
 ## Poweropti 设备
 
-目前并非所有 Poweropti 设备都受支持。请查看下面的列表，确认您的设备是否适用于此集成。如果您的设备尚不受支持，请创建[功能请求](/help/)。
+目前并非所有 Poweropti 设备都受支持。请查看下面的列表，确认您的设备是否适用于此集成。如果您的设备尚不受支持，请创建[功能请求](/home-assistant/help/)。
 
 | 设备                  | 类型        | 是否支持   |
 | --------------------- | ----------- | ---------- |
@@ -75,7 +75,7 @@ actions:
 
 ## 支持的功能
 
-Powerfox 平台主要提供传感器，您可以在[能源仪表盘](/energy)中使用它们。
+Powerfox 平台主要提供传感器，您可以在[能源仪表盘](/home-assistant/energy)中使用它们。
 
 ### 电表
 
@@ -124,7 +124,7 @@ FLOW 数据通过 Powerfox 报告端点公开，并提供每日/每小时汇总�
 - **Average consumption energy today (kWh)**：截至今日观察到的平均每小时能量消耗量。
 - **Maximum gas cost today (€)**：截至今日观察到的最高每小时燃气费用。
 
-基于能量的变体在实体注册表中[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您在 Powerfox 中配置了燃气到 kWh 的转换，请启用它们。
+基于能量的变体在实体注册表中[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您在 Powerfox 中配置了燃气到 kWh 的转换，请启用它们。
 
 ## 故障排除
 

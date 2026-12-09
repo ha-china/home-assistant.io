@@ -8,8 +8,8 @@ categories: How-To MQTT ESP8266 Micropython
 og_image: /images/blog/2016-07-micropython/social.png
 ---
 
-<img src='/images/blog/2016-07-micropython/micropython.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
-好吧，[ESP8266 与 MicroPython](/blog/2016/07/28/esp8266-and-micropython-part1/) 的第 1 部分确实有点无聊，对吧？这次我们不再从 Home Assistant 中获取信息，而是更进一步，创建我们自己的传感器，并将其状态详情发送到 Home Assistant 实例。
+<img src='/home-assistant/images/blog/2016-07-micropython/micropython.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
+好吧，[ESP8266 与 MicroPython](/home-assistant/blog/2016/07/28/esp8266-and-micropython-part1/) 的第 1 部分确实有点无聊，对吧？这次我们不再从 Home Assistant 中获取信息，而是更进一步，创建我们自己的传感器，并将其状态详情发送到 Home Assistant 实例。
 
 <!--more-->
 
@@ -17,7 +17,7 @@ og_image: /images/blog/2016-07-micropython/social.png
 
 你必须做出一个决定：你是想拉取还是[轮询](https://en.wikipedia.org/wiki/Polling_(computer_science))传感器的信息？对于像温度这样变化缓慢的数值，等待几秒钟来获取数值完全没有问题。但如果是运动探测器，状态变化就应该立即在 Home Assistant 中可用，否则可能会被错过。这意味着传感器必须主动将数据发送到 Home Assistant。
 
-拉取的一个例子是 [aREST](/integrations/arest#sensor)。这是使用基于 ESP8266 的设备和 Arduino IDE 的一种绝佳方式。
+拉取的一个例子是 [aREST](/home-assistant/integrations/arest#sensor)。这是使用基于 ESP8266 的设备和 Arduino IDE 的一种绝佳方式。
 
 ## MQTT
 
@@ -86,7 +86,7 @@ if __name__ == '__main__':
     main()
 ```
 
-订阅主题 `home/#` 或创建一个 [MQTT 传感器](/integrations/sensor.mqtt/)，以检查传感器数值是否已发布。
+订阅主题 `home/#` 或创建一个 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/)，以检查传感器数值是否已发布。
 
 ```bash
 mosquitto_sub -h 192.168.1.19 -v -t "home/#"

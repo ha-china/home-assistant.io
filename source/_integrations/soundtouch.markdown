@@ -36,8 +36,8 @@ ha_domain: soundtouch
 
 ### 文本转语音服务
 
-只有当您的 Home Assistant 配置为 HTTP 而非 HTTPS 时，才能使用 [Google 文本转语音](/integrations/google_translate) 或 [Amazon Polly](/integrations/amazon_polly) 等 TTS 服务（这是当前设备的限制，固件升级已在计划中）。
+只有当您的 Home Assistant 配置为 HTTP 而非 HTTPS 时，才能使用 [Google 文本转语音](/home-assistant/integrations/google_translate) 或 [Amazon Polly](/home-assistant/integrations/amazon_polly) 等 TTS 服务（这是当前设备的限制，固件升级已在计划中）。
 
-如果您想以 SSL 方式将 Home Assistant 安装发布到互联网上，一种变通方法是将 HTTPS Web 服务器配置为反向代理（例如 [NGINX](/docs/ecosystem/nginx/)），并让您的 Home Assistant 配置在本地网络中保持 HTTP。这样，SoundTouch 设备将能够在本地通过 HTTP 访问 TTS 文件，而您的配置在互联网上则是 HTTPS。
+如果您想以 SSL 方式将 Home Assistant 安装发布到互联网上，一种变通方法是将 HTTPS Web 服务器配置为反向代理（例如 [NGINX](/home-assistant/docs/ecosystem/nginx/)），并让您的 Home Assistant 配置在本地网络中保持 HTTP。这样，SoundTouch 设备将能够在本地通过 HTTP 访问 TTS 文件，而您的配置在互联网上则是 HTTPS。
 
 {% include integrations/actions.md %}

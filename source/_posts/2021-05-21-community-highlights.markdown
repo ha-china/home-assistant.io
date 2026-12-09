@@ -34,7 +34,7 @@ Home Assistant 社区精选第 22 期！我们的社区里出现了一些有趣�
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/AitorDB/home-assistant-sun-card" target="_blank">
         <img
-            src='/images/blog/2021-05-21-community-highlights/sun-card.png'
+            src='/home-assistant/images/blog/2021-05-21-community-highlights/sun-card.png'
             alt="preview of the sun card"
             style='border: 0;box-shadow: none;width:80%;margin-bottom:15px;'
         />
@@ -63,7 +63,7 @@ Home Assistant 社区精选第 22 期！我们的社区里出现了一些有趣�
 
 你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的作品？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

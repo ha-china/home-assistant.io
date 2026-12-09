@@ -115,7 +115,7 @@ Create entities from network clients:
 
 ## Child devices for switch ports and power outlets
 
-Each switch port with entities in Home Assistant has its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the UniFi switch it belongs to.
+Each switch port with entities in Home Assistant has its own [child device](/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices) under the UniFi switch it belongs to.
 Depending on the port, its child device can include port and PoE controls, a PoE power cycle button, and sensors for bandwidth, link speed, and PoE power.
 
 Each outlet with entities in Home Assistant has its own child device under the UniFi device it belongs to, such as a power distribution unit or smart plug.
@@ -205,7 +205,7 @@ These controls appear on the [port's child device](#child-devices-for-switch-por
 
 ### 控制基于区域的防火墙策略
 
-每个基于区域的防火墙策略都会出现实体。这些开关可通过图标 {% icon "mdi:security-network" %} 识别。每个策略都会在 **UniFi Network** 设备下拥有以其命名的独立[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)。
+每个基于区域的防火墙策略都会出现实体。这些开关可通过图标 {% icon "mdi:security-network" %} 识别。每个策略都会在 **UniFi Network** 设备下拥有以其命名的独立[子设备](/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices)。
 
 ## 传感器
 
@@ -275,7 +275,7 @@ Home Assistant 还会根据您的 UPS 型号提供额外的电压传感器：
 
 ## 防火墙策略计划
 
-您可以更改所创建的每个基于区域的防火墙策略的计划，例如让某个策略仅在今天生效。每个策略的实体都属于 **UniFi Network** 设备下以其命名的独立[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)。这些实体默认禁用且需要管理员权限，因此请先[启用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)您需要的实体。更改会立即发送到 UniFi Network 应用程序。
+您可以更改所创建的每个基于区域的防火墙策略的计划，例如让某个策略仅在今天生效。每个策略的实体都属于 **UniFi Network** 设备下以其命名的独立[子设备](/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices)。这些实体默认禁用且需要管理员权限，因此请先[启用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)您需要的实体。更改会立即发送到 UniFi Network 应用程序。
 
 - **Schedule**（选择）：计划模式：**Always**、**Every day**、**Every week**、**One time** 或 **Custom**。**Every week** 和 **Custom** 只能在 UniFi Network 应用程序中选择。
 

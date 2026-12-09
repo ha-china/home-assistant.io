@@ -9,7 +9,7 @@ related:
 
 **Trane Local** {% term integration %} 集成允许您通过本地网络，使用直接的 <abbr title="mutual TLS">mTLS</abbr> 连接在本地控制 [Trane](https://www.trane.com/) 和 [American Standard](https://www.americanstandardair.com/) 温控器。无需连接云端。
 
-这是 [Nexia](/integrations/nexia/) 云端集成的本地对应版本。如果您的温控器支持本地控制，此集成可提供更快的响应速度，且不依赖互联网连接。
+这是 [Nexia](/home-assistant/integrations/nexia/) 云端集成的本地对应版本。如果您的温控器支持本地控制，此集成可提供更快的响应速度，且不依赖互联网连接。
 
 ## 前提条件
 

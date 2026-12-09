@@ -8,7 +8,7 @@ Home Assistant 的 **Landis+Gyr 热量表**{% term integration %}（集成，int
 
 该设备通过光学接口读取。您需要一个连接到 Home Assistant 的红外（IR）读取头。您可以使用 USB 红外读写头（IEC 62056-21），也可以使用连接到 ESPHome 设备的 TTL 红外读写头。
 
-![USB 红外读取头](/images/integrations/landisgyr_heat_meter/usb_ir_reader.png)
+![USB 红外读取头](/home-assistant/images/integrations/landisgyr_heat_meter/usb_ir_reader.png)
 
 {% include integrations/config_flow.md %}
 

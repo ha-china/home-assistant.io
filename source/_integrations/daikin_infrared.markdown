@@ -8,7 +8,7 @@ ha_domain: daikin_infrared
 
 由于该集成通过红外通信，它以单向方式工作：命令发送到空调，但没有返回通道来确认其当前状态。因此该集成使用假定状态。它会记住最后已知的状态，并在重启后恢复该状态。
 
-如果您的大金空调已连接到您的网络，您还可以使用 [Daikin AC](/integrations/daikin/) 集成，它可以读取设备的状态。
+如果您的大金空调已连接到您的网络，您还可以使用 [Daikin AC](/home-assistant/integrations/daikin/) 集成，它可以读取设备的状态。
 
 ## 使用场景
 
@@ -107,7 +107,7 @@ Infrared receiver:
 
 ## Daikin Infrared 自动化示例
 
-以下示例展示了如何自动化大金空调。更多想法，请参阅 climate [动作参考](/integrations/climate/#list-of-actions)。
+以下示例展示了如何自动化大金空调。更多想法，请参阅 climate [动作参考](/home-assistant/integrations/climate/#list-of-actions)。
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -162,7 +162,7 @@ automation: |
 
 #### 解决方法
 
-确保红外发射器指向室内机，并且两者之间没有任何障碍物。更多步骤，请参阅[设备不响应命令](/connectivity/infrared/#the-device-does-not-respond-to-commands)。
+确保红外发射器指向室内机，并且两者之间没有任何障碍物。更多步骤，请参阅[设备不响应命令](/home-assistant/connectivity/infrared/#the-device-does-not-respond-to-commands)。
 
 {% enddetails %}
 
@@ -178,13 +178,13 @@ automation: |
 
 #### 解决方法
 
-检查您在设置期间是否选择了红外接收器。如果没有，请从集成中移除空调，并使用接收器重新添加。然后确保在使用遥控器时接收器能够看到它，例如将其放置在室内机附近。更多步骤，请参阅[红外接收器无法接收信号](/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals)。
+检查您在设置期间是否选择了红外接收器。如果没有，请从集成中移除空调，并使用接收器重新添加。然后确保在使用遥控器时接收器能够看到它，例如将其放置在室内机附近。更多步骤，请参阅[红外接收器无法接收信号](/home-assistant/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals)。
 
 {% enddetails %}
 
 ### 报告问题
 
-如果您需要报告问题，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载集成。重现问题，禁用调试日志，并将自动下载的调试日志附加到您的报告中。
+如果您需要报告问题，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载集成。重现问题，禁用调试日志，并将自动下载的调试日志附加到您的报告中。
 
 ## 移除集成
 

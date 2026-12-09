@@ -10,7 +10,7 @@ related_actions:
 
 **Nintendo Switch 家长控制：获取玩家使用报告**动作会检索某位玩家当天在指定的 Nintendo Switch 设备上使用了哪些 Nintendo 应用程序，以及使用了多长时间。
 
-此动作会返回包含该玩家应用程序使用情况的响应数据。要一次性获取设备上所有玩家的使用情况，请使用[获取设备使用报告](/actions/nintendo_parental_controls.device_usage_report/)。
+此动作会返回包含该玩家应用程序使用情况的响应数据。要一次性获取设备上所有玩家的使用情况，请使用[获取设备使用报告](/home-assistant/actions/nintendo_parental_controls.device_usage_report/)。
 
 此动作不支持目标。在用户界面中，系统不会提示您选择区域、实体或标签。而是通过**设备**选项选择 Nintendo Switch，并通过**玩家**选项选择玩家。
 

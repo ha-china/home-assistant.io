@@ -42,7 +42,7 @@ Protocol:
 
 ## 本文档中实体名称旁的星号（*）
 
-如果下方列出的实体名称旁有星号（*），则表示该实体默认处于禁用状态。要使用此类实体，您必须先[启用该实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+如果下方列出的实体名称旁有星号（*），则表示该实体默认处于禁用状态。要使用此类实体，您必须先[启用该实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ## 数据更新：本文档中实体名称旁的加号（+）
 
@@ -79,7 +79,7 @@ Snapshots 流提供一系列图像快照，以极低的帧率为代价实现极�
 
 双向音频有以下要求：
 
-- 在 {% my labs title="**Settings** > **System** > **Labs**" %} 中启用了 **Two-way audio** 预览功能。更多信息请参阅 [Home Assistant Labs](/integrations/labs/)。
+- 在 {% my labs title="**Settings** > **System** > **Labs**" %} 中启用了 **Two-way audio** 预览功能。更多信息请参阅 [Home Assistant Labs](/home-assistant/integrations/labs/)。
 - 集成的 **Protocol** 选项设置为 <abbr title="real-time streaming protocol">RTSP</abbr>。
 - Home Assistant 需通过 HTTPS 打开，因为浏览器只允许通过安全连接访问麦克风。
 
@@ -224,7 +224,7 @@ Snapshots 流提供一系列图像快照，以极低的帧率为代价实现极�
 
 **Guard set current position** 会将当前位置设置为新的守位。
 
-一些 Reolink <abbr title="pan, tilt, and zoom">PTZ</abbr> 摄像头可以以不同速度移动。对于这些摄像头，[PTZ move](/actions/reolink.ptz_move/) 动作可与 **PTZ left**、**right**、**up**、**down**、**zoom in** 或 **zoom out** 按钮实体配合使用，以指定速度。如果在为动作选择目标时未显示这些按钮实体，则该摄像头不支持自定义 <abbr title="pan, tilt, and zoom">PTZ</abbr> 速度。
+一些 Reolink <abbr title="pan, tilt, and zoom">PTZ</abbr> 摄像头可以以不同速度移动。对于这些摄像头，[PTZ move](/home-assistant/actions/reolink.ptz_move/) 动作可与 **PTZ left**、**right**、**up**、**down**、**zoom in** 或 **zoom out** 按钮实体配合使用，以指定速度。如果在为动作选择目标时未显示这些按钮实体，则该摄像头不支持自定义 <abbr title="pan, tilt, and zoom">PTZ</abbr> 速度。
 
 ### 选择（select）实体
 
@@ -268,7 +268,7 @@ Snapshots 流提供一系列图像快照，以极低的帧率为代价实现极�
 
 **Hub scene modes** 可以在 Reolink 应用/客户端中设置。场景名称会在集成启动时加载到 Home Assistant 中。添加新的自定义场景后，请重启 Reolink 集成。
 
-要在 Reolink Chime 上播放铃声，请使用 [Play chime](/actions/reolink.play_chime/) 动作。
+要在 Reolink Chime 上播放铃声，请使用 [Play chime](/home-assistant/actions/reolink.play_chime/) 动作。
 
 ### 警笛（siren）实体
 如果摄像头或主机（hub）支持警笛，将会创建一个警笛实体。
@@ -593,15 +593,15 @@ Reolink LTE 摄像头不适用于此集成。
 ### 在仪表盘中显示摄像头
 
 在仪表盘中显示摄像头的一种方法是使用图片概览卡片。
-例如，您可以在卡片上放置箭头按钮来[控制摄像头](/dashboards/picture-glance/#creating-a-card-to-control-the-camera)。
+例如，您可以在卡片上放置箭头按钮来[控制摄像头](/home-assistant/dashboards/picture-glance/#creating-a-card-to-control-the-camera)。
 
 ### 发送富通知
 
 当有人按响 Reolink 门铃，或 Reolink 摄像头检测到运动、人员等事件时，您可以在手机上接收富通知。
 
 <p class='img'>
-  <img src='/images/integrations/reolink/rich_notification__small_notification.jpg' alt='Screenshot: Small phone notification'>
-  <img src='/images/integrations/reolink/rich_notification__big_notification.jpg' alt='Screenshot: Expanded phone notification'>
+  <img src='/home-assistant/images/integrations/reolink/rich_notification__small_notification.jpg' alt='Screenshot: Small phone notification'>
+  <img src='/home-assistant/images/integrations/reolink/rich_notification__big_notification.jpg' alt='Screenshot: Expanded phone notification'>
 </p>
 
 {% details "Rich notification tutorial" icon="mdi:cursor-hand" %}
@@ -610,26 +610,26 @@ Reolink LTE 摄像头不适用于此集成。
 
 - 此 [Reolink 集成](#configuration)
 - [Android 或 iOS 伴侣应用](https://companion.home-assistant.io/docs/getting_started#setting-up)
-- [Home Assistant 的远程访问](/docs/configuration/remote/)。虽然您可以在没有远程访问的情况下接收文本通知，但要在通知中看到摄像头图像（富通知），手机需要能够访问 Home Assistant。当手机与 Home Assistant 位于同一网络时，即使没有远程访问，富通知也始终有效。
+- [Home Assistant 的远程访问](/home-assistant/docs/configuration/remote/)。虽然您可以在没有远程访问的情况下接收文本通知，但要在通知中看到摄像头图像（富通知），手机需要能够访问 Home Assistant。当手机与 Home Assistant 位于同一网络时，即使没有远程访问，富通知也始终有效。
 
 1. 要接收此类富通知，我们将要在 Home Assistant 中创建一个自动化。在 Home Assistant 中转到 {% my automations title="**Settings** > **Automations & scenes**" %} 并选择 **创建自动化** > **创建新自动化**。
 
-![Settings button](/images/integrations/reolink/rich_notification__settings.png)
-![Automations & scenes button](/images/integrations/reolink/rich_notification__automations_and_scenes.png)
-![Create automation button](/images/integrations/reolink/rich_notification__create_automation.png)
+![Settings button](/home-assistant/images/integrations/reolink/rich_notification__settings.png)
+![Automations & scenes button](/home-assistant/images/integrations/reolink/rich_notification__automations_and_scenes.png)
+![Create automation button](/home-assistant/images/integrations/reolink/rich_notification__create_automation.png)
 
 <p class='img'>
-  <img src='/images/integrations/reolink/rich_notification__new_automation.png' alt='Screenshot: new automation'>
+  <img src='/home-assistant/images/integrations/reolink/rich_notification__new_automation.png' alt='Screenshot: new automation'>
 </p>
 
 2. 在 **当** 下，选择：**添加触发器** > **实体** > **状态**。
 
-![Add trigger](/images/integrations/reolink/rich_notification__add_trigger.png)
-![Entity](/images/integrations/reolink/rich_notification__entity.png)
-![State](/images/integrations/reolink/rich_notification__state.png)
+![Add trigger](/home-assistant/images/integrations/reolink/rich_notification__add_trigger.png)
+![Entity](/home-assistant/images/integrations/reolink/rich_notification__entity.png)
+![State](/home-assistant/images/integrations/reolink/rich_notification__state.png)
 
 <p class='img'>
-  <img src='/images/integrations/reolink/rich_notification__new_trigger.png' alt='Screenshot: new trigger'>
+  <img src='/home-assistant/images/integrations/reolink/rich_notification__new_trigger.png' alt='Screenshot: new trigger'>
 </p>
 
   然后在 **实体** 下，从下拉列表中选择与您要接收富通知的摄像头事件对应的二进制传感器。对于 Reolink 集成，选项包括：
@@ -643,7 +643,7 @@ Reolink LTE 摄像头不适用于此集成。
     - binary_sensor.*camera name*_package
 
 <p class='img'>
-  <img src='/images/integrations/reolink/rich_notification__entity_select.png' alt='Screenshot: Entity select'>
+  <img src='/home-assistant/images/integrations/reolink/rich_notification__entity_select.png' alt='Screenshot: Entity select'>
 </p>
 
   请注意，这些实体名称将翻译为您配置 Home Assistant 时使用的语言。您可以键入以搜索所有实体。如果您想为多个摄像头事件（如人员检测和车辆检测）发送相同消息，可以添加多个触发器。您也可以为每个事件创建具有不同消息的多个自动化。在本例中，我们选择了用于门铃按下的访客检测：
@@ -651,7 +651,7 @@ Reolink LTE 摄像头不适用于此集成。
 3. 在 **到** 下选择检测到事件时的状态：对于 visitor 选择 **开启**，对于其他传感器选择 **检测到**：
 
 <p class='img'>
-  <img src='/images/integrations/reolink/rich_notification__state_select.png' alt='Screenshot: State select'>
+  <img src='/home-assistant/images/integrations/reolink/rich_notification__state_select.png' alt='Screenshot: State select'>
 </p>
 
 4. 在 **并且如果** 下，您可以**可选地**限制通知需要发送的时机。
@@ -661,7 +661,7 @@ Reolink LTE 摄像头不适用于此集成。
   选择 **+ 添加条件** > **实体** > **状态**。然后在 **实体** 下选择您手机的 device_tracker 实体，并在 **状态** 下选择 **在家**。
 
 <p class='img'>
-  <img src='/images/integrations/reolink/rich_notification__device_tracker_condition.png' alt='Screenshot: Device tracker condition'>
+  <img src='/home-assistant/images/integrations/reolink/rich_notification__device_tracker_condition.png' alt='Screenshot: Device tracker condition'>
 </p>
 
 - 如果您想使用冷却时间来限制发送的通知数量，可以使用以下模板条件：
@@ -675,45 +675,45 @@ Reolink LTE 摄像头不适用于此集成。
   `automation.reolink_push` 是此自动化的名称，将在步骤 7 中设置，`30` 是冷却时间（以秒为单位）。
 
 <p class='img'>
-  <img src='/images/integrations/reolink/rich_notification__cooldown_time_condition.png' alt='Screenshot: cooldown time condition'>
+  <img src='/home-assistant/images/integrations/reolink/rich_notification__cooldown_time_condition.png' alt='Screenshot: cooldown time condition'>
 </p>
 
 5. 在 **则执行** 下，选择 **添加动作** > **摄像头** > **拍摄快照**。
 
-![Add action button](/images/integrations/reolink/rich_notification__add_action.png)
-![Camera button](/images/integrations/reolink/rich_notification__camera.png)
-![Take snapshot button](/images/integrations/reolink/rich_notification__take_snapshot.png)
+![Add action button](/home-assistant/images/integrations/reolink/rich_notification__add_action.png)
+![Camera button](/home-assistant/images/integrations/reolink/rich_notification__camera.png)
+![Take snapshot button](/home-assistant/images/integrations/reolink/rich_notification__take_snapshot.png)
 
   在 **目标** 下，选择 **选择实体** 并选择您要将图像添加到通知中的摄像头。
 
-![Choose entity button](/images/integrations/reolink/rich_notification__chose_entity.png)
-![Select Fluent camera](/images/integrations/reolink/rich_notification__select_fluent_camera.png)
+![Choose entity button](/home-assistant/images/integrations/reolink/rich_notification__chose_entity.png)
+![Select Fluent camera](/home-assistant/images/integrations/reolink/rich_notification__select_fluent_camera.png)
 
   在 **文件名** 下，填写 `/media/reolink_snapshot/last_snapshot_doorbell.jpg`。第一部分 `/media/` 绝对必要，以便您的手机在收到通知时能够访问保存的图像。文件夹和文件名的其余部分可以随意更改，只要您在步骤 6 中填写相同的文件名即可。
 
 <p class='img'>
-  <img src='/images/integrations/reolink/rich_notification__screenshot_take_snapshot.png' alt='Screenshot: take snapshot'>
+  <img src='/home-assistant/images/integrations/reolink/rich_notification__screenshot_take_snapshot.png' alt='Screenshot: take snapshot'>
 </p>
 
 6. 通过在下方选择 **添加动作** > **通知** > **通过 mobile_app_<phone name> 发送通知** 来添加另一个动作。
 
-![Add action button](/images/integrations/reolink/rich_notification__add_action.png)
-![Notifications button](/images/integrations/reolink/rich_notification__notifications.png)
-![Send a notification via mobile app](/images/integrations/reolink/rich_notification__send_to_mobile_button.png)
+![Add action button](/home-assistant/images/integrations/reolink/rich_notification__add_action.png)
+![Notifications button](/home-assistant/images/integrations/reolink/rich_notification__notifications.png)
+![Send a notification via mobile app](/home-assistant/images/integrations/reolink/rich_notification__send_to_mobile_button.png)
 
   在 **消息** 下，键入您希望在通知中接收的文本。例如，“有人按了门铃”。
   如果您想为通知设置标题，请选择 **标题** 选项。例如，如果您有多台摄像头向您发送通知，请选择摄像头名称：`Doorbell`。
   选择 **数据** 选项并填写 `image: /media/local/reolink_snapshot/last_snapshot_doorbell.jpg`。请注意，步骤 5 的文件名中的 `/media/` 现在需要更改为 `/media/local/`。文件名的其余部分需要与步骤 5 中相同。
 
 <p class='img'>
-  <img src='/images/integrations/reolink/rich_notification__send_to_mobile.png' alt='Screenshot: send notification'>
+  <img src='/home-assistant/images/integrations/reolink/rich_notification__send_to_mobile.png' alt='Screenshot: send notification'>
 </p>
 
   您可以进一步个性化通知，甚至控制当您在手机上点击通知时会发生什么，[在此处了解更多信息](https://companion.home-assistant.io/docs/notifications/notifications-basic/)。
 
 7. 选择 **保存**，为您的自动化命名，例如 `doorbell notification`，然后再次选择 **保存**。
 
-![Save](/images/integrations/reolink/rich_notification__save.png)
+![Save](/home-assistant/images/integrations/reolink/rich_notification__save.png)
 
   一切就绪，按响您的门铃，然后在手机上查看通知。请记住，需要满足 **并且如果** 下的条件，否则您将不会收到通知。
 
@@ -729,7 +729,7 @@ Reolink LTE 摄像头不适用于此集成。
 
 **目标**：本教程结束时，您将在仪表盘上拥有一个带有不同时间选项的下拉菜单，用于暂停通知。时间结束后，通知将再次激活。效果如下：
 
-![Overview of end result](/images/integrations/reolink/auto_pause__overview.png)
+![Overview of end result](/home-assistant/images/integrations/reolink/auto_pause__overview.png)
 
 1. 首先，从 **设置** > **设备与服务** > **辅助元素** > **+ 创建辅助元素** > **下拉菜单** 创建下拉菜单。 
    - 决定您想要多少个时间延迟选项。 
@@ -737,22 +737,22 @@ Reolink LTE 摄像头不适用于此集成。
    - 您的第一个条目需要是“通知已激活”（或类似措辞），用于表示通知已开启。 
    - 您可以根据需要定义任意数量的时间选项。并且您可以定义任何时间间隔，例如 22 分钟、2 小时。
 
-    ![Dropdown](/images/integrations/reolink/auto_pause__dropdown.png)
+    ![Dropdown](/home-assistant/images/integrations/reolink/auto_pause__dropdown.png)
 
 2. 接下来，同样从 **辅助元素** 菜单创建一个 **计时器**。 
    - 将持续时间保留为全零。选中 **恢复状态和时间** 复选框。
 
-     ![Timer](/images/integrations/reolink/auto_pause__timer.png)
+     ![Timer](/home-assistant/images/integrations/reolink/auto_pause__timer.png)
 
 3. 现在您将创建一个新的自动化脚本。 
    - 对于 **当**，选择 **+ 添加触发器** > **实体** > **状态**，并为实体选择您的下拉框，在 **从** 中选择您的“通知已激活”或您为顶部项选择的任何内容。
 
-   ![Automation When dropdown](/images/integrations/reolink/auto_pause__automation_when.png)
+   ![Automation When dropdown](/home-assistant/images/integrations/reolink/auto_pause__automation_when.png)
 
 4. 使用 **+ 添加触发器** > **实体** > **状态** 添加另一个触发器，并为实体选择您的计时器，在 **到** 中选择“空闲”。 
    - 现在选择此触发器的三点 {% icon "mdi:dots-vertical" %} 菜单，然后按 **编辑 ID**。在 **触发器 ID** 中键入“TIMER DONE”。
 
-    ![Automation When timer](/images/integrations/reolink/auto_pause__automation_when_timer.png)
+    ![Automation When timer](/home-assistant/images/integrations/reolink/auto_pause__automation_when_timer.png)
 
 5. **并且如果** 部分没有任何内容。在 **则执行** 部分，选择 **添加动作** > **块** > **选择**。 
    - 您将拥有与下拉框中时间数量一样多的选项，外加一个用于重置下拉框的选项。 
@@ -760,25 +760,25 @@ Reolink LTE 摄像头不适用于此集成。
    - 在 **选项 1** 下，选择 **+ 添加条件** > **其他条件** > **由...触发**。 
    - 现在勾选“TIMER DONE”前面的复选框。
 
-    ![Automation Triggered by](/images/integrations/reolink/auto_pause__automation_triggered_by.png)
+    ![Automation Triggered by](/home-assistant/images/integrations/reolink/auto_pause__automation_triggered_by.png)
 
 6. 在此 **选项 1** 下添加一个动作，选择 **选择** 作为您的动作，然后选择 **第一个**。 
    - 然后输入您的下拉框作为实体。 
    - 当计时器结束时，这会将您的下拉框更改回第一个条目。 
    - 这将允许您的通知自动化再次运行。
 
-    ![Automation Select first](/images/integrations/reolink/auto_pause__automation_select_first.png)
+    ![Automation Select first](/home-assistant/images/integrations/reolink/auto_pause__automation_select_first.png)
 
 7. 现在我们来编写用于暂停通知的第一个选项。 
    - 在 **选项 2** 下，选择 **+ 添加条件** > **实体** > **状态**。 
    - 您的下拉框放入 **实体**，对于 **状态** 选择您的第一个时间延迟。
 
-   ![Automation Choose](/images/integrations/reolink/auto_pause__automation_choose.png)
+   ![Automation Choose](/home-assistant/images/integrations/reolink/auto_pause__automation_choose.png)
 
 8. 对于 **+ 添加动作**，选择 **辅助元素** > **计时器** > **启动**，并输入您的计时器实体。 
    - 勾选持续时间框，并输入您用于第一个时间延迟的时间延迟。格式为 HH:MM:SS
 
-    ![Automation Start timer](/images/integrations/reolink/auto_pause__automation_start_timer.png)
+    ![Automation Start timer](/home-assistant/images/integrations/reolink/auto_pause__automation_start_timer.png)
 
 9. 这里只剩下根据您的下拉框中的条目数量来复制选项 2。 
    - 对于每个新选项，您唯一需要做的更改是为下拉框选择正确的状态（时间量），然后更改计时器中的时间量。 
@@ -788,13 +788,13 @@ Reolink LTE 摄像头不适用于此集成。
     - 进入您的富通知自动化，或者任何您希望拥有暂停控制的自动化，并添加一个条件。 
     - 下面是一个示例。在 **并且如果** 中按 **+ 添加条件** > **实体** > **状态**，选择下拉框作为实体，并选择第一个条目“通知已激活”作为状态。
 
-    ![Condition](/images/integrations/reolink/auto_pause__condition.png)
+    ![Condition](/home-assistant/images/integrations/reolink/auto_pause__condition.png)
 
 11. 将下拉框和计时器添加到您的仪表盘，一切就绪。 
     - 以下是它运行（保持通知暂停）时的样子。 
     - 您可以通过选择计时器，然后选择完成来提前结束它。这会结束计时器，使其进入空闲状态，自动化会将下拉框重置为激活状态。
 
-    ![Result when running](/images/integrations/reolink/auto_pause__result_when_running.png)
+    ![Result when running](/home-assistant/images/integrations/reolink/auto_pause__result_when_running.png)
 
 {% enddetails %}
 
@@ -857,7 +857,7 @@ Reolink Home Assistant 集成理应仅每 6 小时唤醒电池摄像头几秒钟
 
 ### 视频流或录像无法播放
 
-- 大多数 Reolink 摄像头使用 h265 编码进行高分辨率录像和清晰视频流，以节省存储空间和带宽。并非所有浏览器或应用都支持播放此 h265 编码。因此，高分辨率录像和/或清晰视频流可能无法在你访问 Home Assistant 的所有设备上正常工作。要查看 Reolink 摄像头使用的是 h264 还是 h265 编码，请[下载诊断文本文件](/docs/configuration/troubleshooting/#download-diagnostics)，并在文本文件中找到 `"encoding main": "h265"` 或 `"encoding main": "h264"`。低分辨率录像和 Fluent 视频流始终使用 h264 编码，因此不会受此问题影响。
+- 大多数 Reolink 摄像头使用 h265 编码进行高分辨率录像和清晰视频流，以节省存储空间和带宽。并非所有浏览器或应用都支持播放此 h265 编码。因此，高分辨率录像和/或清晰视频流可能无法在你访问 Home Assistant 的所有设备上正常工作。要查看 Reolink 摄像头使用的是 h264 还是 h265 编码，请[下载诊断文本文件](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)，并在文本文件中找到 `"encoding main": "h265"` 或 `"encoding main": "h264"`。低分辨率录像和 Fluent 视频流始终使用 h264 编码，因此不会受此问题影响。
 
 ### 移动/AI 事件不工作或延迟
 
@@ -884,7 +884,7 @@ ONVIF 推送具有以下网络配置要求：
 - Reolink 设备必须能够通过该地址访问 Home Assistant。Reolink 设备与 Home Assistant 之间的网络限制（如 VLAN 或防火墙）必须允许此流量。
 
 - 由于需要 HTTP 地址，ONVIF 推送与全局 SSL 证书不兼容。
-因此，请确保未配置全局 SSL 证书：在 {% my network title="**Settings** > **System** > **Network**" %} > **HTTP 服务器**下，将 **SSL 证书路径**和 **SSL 密钥路径**留空。有关更多信息，请参阅 [HTTP 服务器设置](/integrations/http/#http-server-settings)。
+因此，请确保未配置全局 SSL 证书：在 {% my network title="**Settings** > **System** > **Network**" %} > **HTTP 服务器**下，将 **SSL 证书路径**和 **SSL 密钥路径**留空。有关更多信息，请参阅 [HTTP 服务器设置](/home-assistant/integrations/http/#http-server-settings)。
 仍然可以为外部连接强制使用 SSL 证书，例如使用 [NGINX 加载项](https://github.com/home-assistant/addons/tree/master/nginx_proxy)或 [NGINX Proxy Manager 加载项](https://github.com/hassio-addons/addon-nginx-proxy-manager)，而不是全局强制使用 SSL 证书。
 
-要查看 Reolink 集成当前使用的是 `TCP push`、`Webhook push`、`ONVIF push`、`ONVIF long polling` 还是 `Fast polling`，请[下载诊断文本文件](/docs/configuration/troubleshooting/#download-diagnostics)，并在 txt 文件中找到 `"event connection": "TCP push"\"Webhook push"\"ONVIF push"\"ONVIF long polling"\"Fast polling"`。
+要查看 Reolink 集成当前使用的是 `TCP push`、`Webhook push`、`ONVIF push`、`ONVIF long polling` 还是 `Fast polling`，请[下载诊断文本文件](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)，并在 txt 文件中找到 `"event connection": "TCP push"\"Webhook push"\"ONVIF push"\"ONVIF long polling"\"Fast polling"`。

@@ -9,17 +9,17 @@ comments: true
 categories: Android
 og_image: /images/blog/2025-07-android-companion/art.png
 ---
-<img src='/images/blog/2025-07-android-companion/art.png' style='border: 0;box-shadow: none;' alt="Companion app for Android: It’s been a while">
+<img src='/home-assistant/images/blog/2025-07-android-companion/art.png' style='border: 0;box-shadow: none;' alt="Companion app for Android: It’s been a while">
 
 Home Assistant 的 Android 伴侣应用每次发布都在不断进步，最近，它还获得了一些专门的支持来加速其开发。几个月前，我（Timothy Nibeaudeau，也被称为 [@TimoPtr](https://github.com/TimoPtr)）加入了 Open Home Foundation，成为我们专职的 Android 开发者 🎉。
 
-距离我们上次就应用开发向社区发布专门更新已经[超过两年](/blog/2023/03/30/android-20233/)了，期间安装量已达数十万，我想向大家快速介绍一下近期的改进以及接下来的计划。<!--more-->
+距离我们上次就应用开发向社区发布专门更新已经[超过两年](/home-assistant/blog/2023/03/30/android-20233/)了，期间安装量已达数十万，我想向大家快速介绍一下近期的改进以及接下来的计划。<!--more-->
 
 ## 幕后故事
 
 最初，Home Assistant 的所有官方[伴侣应用](https://companion.home-assistant.io/)都是由社区成员在业余时间开发的，其中许多至今仍是兼职项目。他们为构建这些应用所付出的努力令人惊叹。这不仅让你能够在外出时（或在家中）查看你的 Home Assistant 实例，还能利用设备上的众多传感器，并为用户提供丰富的通知。
 
-<p class="img"><img src='/images/blog/2025-07-android-companion/download-growth.png' alt="Screenshot of Android installation growth over time"/>这些年来安装量的增长非常惊人！</p>
+<p class="img"><img src='/home-assistant/images/blog/2025-07-android-companion/download-growth.png' alt="Screenshot of Android installation growth over time"/>这些年来安装量的增长非常惊人！</p>
 
 仅 Android 应用就收到了超过 [2,700](https://github.com/home-assistant/android) 次贡献！跟进 Android 版本、Home Assistant 的新功能以及修复错误需要大量的工作。这款应用不仅支持 Android 手机和平板电脑，还支持它们所连接的设备，特别是 Android Auto、Android Automotive 和 Wear OS。
 
@@ -27,23 +27,23 @@ Home Assistant 的 Android 伴侣应用每次发布都在不断进步，最近�
 
 他们在完成所有这些工作的同时，安装量已接近 **150 万**，多年来的总安装量超过 600 万。目前有 40 万日活跃用户和 100 万月活跃用户。手机应用在 [Play Store](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android) 上还获得了非常不错的 **4.3 星评分**，在 [GitHub](https://github.com/home-assistant/android) 上有 **2,800 颗星** 🤩。这些反馈真正帮助我们不断改进。
 
-自从出色的 [Bruno Pantaleão](/blog/2023/12/27/companion-app-for-ios-202312-lets-go/) 😎 加入、Apple 伴侣应用拥有全职开发者以来，已经过去一年半多了。大约在 Bruno 被聘用的同时，我们开始寻找一名 Android 开发者，可以说这花了更长的时间。
+自从出色的 [Bruno Pantaleão](/home-assistant/blog/2023/12/27/companion-app-for-ios-202312-lets-go/) 😎 加入、Apple 伴侣应用拥有全职开发者以来，已经过去一年半多了。大约在 Bruno 被聘用的同时，我们开始寻找一名 Android 开发者，可以说这花了更长的时间。
 
 我叫 Timothy Nibeaudeau，正如开头所说，我是你们新的专职 Android 工程师。作为一个从 2018 年就开始使用 Home Assistant 的人，我对开源和智能家居技术充满热情。我从事软件开发工作已近十年，为各种项目开发应用，从医疗级 IoT 产品到智能牙刷 🪥。
 
 我致力于将自己的才能贡献给这个项目，但我无法独自完成。社区正是让 Home Assistant 与众不同的原因，只要齐心协力，我们就能取得更多成就。特别要感谢 [@dshokouhi](https://github.com/dshokouhi)、[@jpelgrom](https://github.com/jpelgrom) 和 [@JBassett](https://github.com/JBassett) 多年来的辛勤工作，才让这款应用有了今天的模样！
 
-我还要感谢你们！你们的支持（通过订阅 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）和购买[官方硬件](https://www.nabucasa.com/#:~:text=the%20first%20boot.-,Official%20Home%20Assistant%20hardware,-Get%20the%20best)）使 [Open Home Foundation](https://www.openhomefoundation.org/) 能够聘请专职开发者。专职开发者让开发保持专注，帮助社区共同交付他们热衷的功能。
+我还要感谢你们！你们的支持（通过订阅 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）和购买[官方硬件](https://www.nabucasa.com/#:~:text=the%20first%20boot.-,Official%20Home%20Assistant%20hardware,-Get%20the%20best)）使 [Open Home Foundation](https://www.openhomefoundation.org/) 能够聘请专职开发者。专职开发者让开发保持专注，帮助社区共同交付他们热衷的功能。
 
 ## 自上一篇博客以来
 
-<img src='/images/blog/2025-07-android-companion/playstore-cards.jpg' class="no-shadow" alt="Google Play Store screenshot cards for Home Assistant"/>
+<img src='/home-assistant/images/blog/2025-07-android-companion/playstore-cards.jpg' class="no-shadow" alt="Google Play Store screenshot cards for Home Assistant"/>
 
 正如我在开头所说，距离我们发布一篇重点介绍 Android 应用改进的博客已经很久了（超过两年 🫢）。你可能已经享受这些新功能有一段时间了，但如果你错过了，以下是社区在这段时间内做出的一些最大的改进。
 
 - 新增了与 Android 手机关联的 Health Connect 传感器，包括心率、健身数据和血糖水平（一如既往，你可以完全控制与 Home Assistant 实例共享的内容，并且这些数据保留在本地）。
 
-- 通过[原生](/blog/2023/07/20/year-of-the-voice-chapter-3/#native-assist-on-android)方式与 Android 集成，Assist 现在可以取代你手机（或 Wear OS 设备）的语音助手。
+- 通过[原生](/home-assistant/blog/2023/07/20/year-of-the-voice-chapter-3/#native-assist-on-android)方式与 Android 集成，Assist 现在可以取代你手机（或 Wear OS 设备）的语音助手。
 
 - 你现在可以将 Home Assistant 应用设置为设备的默认启动器，这对墙面面板设置非常有用。
 
@@ -73,7 +73,7 @@ Android 有许多不同的屏幕尺寸和布局，我们正在通过全面屏（
 
 ## 对 Android 用户的重要变更
 
-<p class="img"><img src='/images/blog/2025-07-android-companion/android-distribution.png' alt="Pie chart of installations over different Android versions from the Play Store"/>我们的很大一部分用户使用的是相当新的 Android 版本，但我们希望尽可能支持更多的旧设备。</p>
+<p class="img"><img src='/home-assistant/images/blog/2025-07-android-companion/android-distribution.png' alt="Pie chart of installations over different Android versions from the Play Store"/>我们的很大一部分用户使用的是相当新的 Android 版本，但我们希望尽可能支持更多的旧设备。</p>
 
 即将到来的一项重大变更是对 Android 5.0 和 5.1（也称为 Android Lollipop，发布于 2014 年……它有过辉煌的岁月 🫡）停止支持。[Google 已宣布](https://developer.android.com/jetpack/androidx/versions/all-channel#:~:text=Note%3A%20Starting%20in%20June%202025%2C%20new%20releases%20of%20many%20AndroidX%20libraries%20previously%20targeting%20minSdk%2021%20will%20be%20updated%20to%20require%20minSdk%2023.%20Some%20libraries%20won%27t%20be%20re%2Dreleased%20and%20will%20therefore%20continue%20to%20support%20minSdk%2021.)，从 2025 年 6 月开始，许多 AndroidX 库将要求最低 Android 6.0（API 23）。Google 已经更新了 [Firebase Cloud Messaging](https://firebase.google.com/support/release-notes/android#messaging_v25-0-0) 以要求满足这一条件。这意味着为了跟上新功能和安全更新，我们将不得不停止支持 Android 5.0 和 5.1（API 21 和 22）。低于 API 23（Android 6.0）的 Android 版本上的安装量不到 0.3%，我们一直在努力让旧设备继续工作，但有时我们别无选择。如果你使用的是旧设备，应用不会被移除，但在我们做出此变更后，你将不再收到新的更新。我们计划在支持结束前为这些旧版本发布最后一次更新。此次发布预计在夏末之前进行，因此在我们继续前进之前，你的设备将能获得最新的更新。
 
@@ -101,4 +101,4 @@ Android 伴侣应用是一项社区努力，你的帮助会带来真正的改变
 
 - 帮助我们[翻译该应用](https://developers.home-assistant.io/docs/translations)。
 
-再次感谢你们[让这一切成为可能](/cloud/)。我期待着你们的帮助，让这款应用变得更加出色！
+再次感谢你们[让这一切成为可能](/home-assistant/cloud/)。我期待着你们的帮助，让这款应用变得更加出色！

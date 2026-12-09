@@ -99,7 +99,7 @@ automation: |
 
 ### 在通知中与 iif 结合使用
 
-发送一条包含前门当前状态的 {% term notification %}，使用 [`iif`](/template-functions/iif/) 将状态转换为人类可读的词语。
+发送一条包含前门当前状态的 {% term notification %}，使用 [`iif`](/home-assistant/template-functions/iif/) 将状态转换为人类可读的词语。
 
 {% example %}
 action: |

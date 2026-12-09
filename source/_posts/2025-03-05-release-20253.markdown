@@ -19,20 +19,20 @@ Home Assistant 2025.3！🎉
 不过！在深入介绍本版本之前，先快速带你了解一些你可能错过的消息。最近有很多很酷的东西！
 
 我们进行了一场关于 Assist 的直播：[**语音篇第 9 章**](https://www.youtube.com/watch?v=k6VvzDSI8RU)！
-在直播中我们发布了 [**Speech-to-Phrase**](/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#voice-for-the-masses)，
+在直播中我们发布了 [**Speech-to-Phrase**](/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#voice-for-the-masses)，
 这是一项语音识别技术，速度飞快且极其精准，即使在 Raspberry Pi 上也是如此！🚀
 
-我还非常兴奋地看到[这个公告](/blog/2025/02/27/apollo-joins-wwha/)：
+我还非常兴奋地看到[这个公告](/home-assistant/blog/2025/02/27/apollo-joins-wwha/)：
 [**Apollo Automation**](https://apolloautomation.com/) 加入了
 [**Works with Home Assistant**](https://partner.home-assistant.io) 计划 🥰
 
 还有我们在 [**Music Assistant**](https://www.music-assistant.io/) 的朋友们
-[**发布了他们的下一首热门作品**](/blog/2025/03/05/music-assistants-next-big-hit/)！
+[**发布了他们的下一首热门作品**](/home-assistant/blog/2025/03/05/music-assistants-next-big-hit/)！
 带来了许多出色的新功能，比如 Spotify Connect、Assist 优化、均衡器，以及播客和有声读物支持。🎶
 
 很棒的内容，对吧？而今天的这个版本同样充满了精彩的东西！
 
-在几个[专注于备份](/blog/2025/02/05/release-20252/)的版本之后，
+在几个[专注于备份](/home-assistant/blog/2025/02/05/release-20252/)的版本之后，
 我们带着一个**充满**新功能和改进的版本回归了，主要**专注于仪表盘**！🤩
 
 新功能、磁贴卡（tile card）的精细调整，以及仪表盘视图的新页眉都非常酷；我迫不及待想看到你们用这些新功能制作的仪表盘截图了！📸
@@ -75,7 +75,7 @@ Home Assistant 2025.3！🎉
 
 一如既往，我们内置了大量自定义选项，支持以多种不同方式对齐页眉。默认采用响应式布局，但你也可以将其设置为始终左对齐或居中对齐。
 
-<img class="no-shadow" src="/images/blog/2025-03/dashboard-view-header.png" alt="Screenshot showing the new header feature in the dashboard view." />
+<img class="no-shadow" src="/home-assistant/images/blog/2025-03/dashboard-view-header.png" alt="Screenshot showing the new header feature in the dashboard view." />
 
 徽章还可以放置在文字下方（默认）或上方。一个出色的可视化菜单让你轻松选择如何组织页眉。
 
@@ -89,7 +89,7 @@ Home Assistant 2025.3！🎉
 
 你怎么知道点击磁贴卡上的图标会触发一个动作，还是仅仅显示更多信息？我们在本版本中通过一些细微的视觉语言解决了这个问题！
 
-<img class="no-shadow" src="/images/blog/2025-03/tile-card-clear-interactions.png" alt="Screenshot showing tile cards with and without direct actions on their icons. The ones that do have a direct action have a circular background, others don't." />
+<img class="no-shadow" src="/home-assistant/images/blog/2025-03/tile-card-clear-interactions.png" alt="Screenshot showing tile cards with and without direct actions on their icons. The ones that do have a direct action have a circular background, others don't." />
 
 当点击磁贴卡上的图标直接执行动作时，例如开灯，图标周围会有一个圆形背景。在所有其他情况下，这个小圆圈将不会显示。
 
@@ -97,12 +97,12 @@ Home Assistant 2025.3！🎉
 
 ### 定位磁贴卡功能
 
-自从[我们添加了调整卡片大小的支持](/blog/2024/07/03/release-20247/#resize-the-cards-on-your-dashboard)以来，
+自从[我们添加了调整卡片大小的支持](/home-assistant/blog/2024/07/03/release-20247/#resize-the-cards-on-your-dashboard)以来，
 我们就可以制作非常宽的磁贴卡了。这些卡片周围有很多空白空间，有时会很有用。
 
 但如果你能用这些空间做点有用的事情呢？现在可以了！磁贴卡的所有功能现在都可以内联定位在磁贴卡中！
 
-<img class="no-shadow" src="/images/blog/2025-03/tile-card-inline-features.png" alt="Screenshot showcasing the new inline tile card features (versus the existing bottom feature" />
+<img class="no-shadow" src="/home-assistant/images/blog/2025-03/tile-card-inline-features.png" alt="Screenshot showcasing the new inline tile card features (versus the existing bottom feature" />
 
 这带来了全新的外观和体验，我们相信你会喜欢！在设置中，你可以添加一个功能，比如亮度滑块，并将其定位在图标下方（底部）或右侧（内联）。
 
@@ -120,20 +120,20 @@ Home Assistant 2025.3！🎉
 
 第一个新增功能令人惊讶我们之前竟然没有：开关切换！这让你可以直接从磁贴卡切换开关实体。
 
-<img class="no-shadow" src="/images/blog/2025-03/tile-card-switch-toggle.png" alt="Screenshot showing the new tile card feature for switch entities." />
+<img class="no-shadow" src="/home-assistant/images/blog/2025-03/tile-card-switch-toggle.png" alt="Screenshot showing the new tile card feature for switch entities." />
 
 #### 计数器操作
 
 第二个新增功能是计数器切换。这让你可以添加按钮，直接从磁贴卡增加、减少或重置计数器实体。
 
-<img class=" no-shadow" src="/images/blog/2025-03/tile-card-counter-actions.png" alt="Screenshot showing the new tile card feature for counter helper entities."/>
+<img class=" no-shadow" src="/home-assistant/images/blog/2025-03/tile-card-counter-actions.png" alt="Screenshot showing the new tile card feature for counter helper entities."/>
 
 ### 细微的交互改进
 
 对磁贴卡还进行了更多调整，以改善其交互体验。例如，现在当你悬停在磁贴卡上时会有漂亮的小动画，更明显地表明它是可交互的。同时，当你点击磁贴卡时，它会显示一个小动画，表明点击已被识别。
 
 <center>
-<img class="no-shadow" src="/images/blog/2025-03/tile-card-interactions.gif" alt="Screenrecording showing the new tiny micro interactions added to the tile card and a small demo of using keyboard navigation" />
+<img class="no-shadow" src="/home-assistant/images/blog/2025-03/tile-card-interactions.gif" alt="Screenrecording showing the new tiny micro interactions added to the tile card and a small demo of using keyboard navigation" />
 </center>
 
 另一个不错的改进是磁贴卡现在可以与你的键盘交互！像键盘高手一样，用 Tab 和 shift + tab 在屏幕上畅行无阻吧。
@@ -144,7 +144,7 @@ Home Assistant 2025.3！🎉
 
 新的控件让你能更好地了解该选项对磁贴卡的作用。
 
-<img class="no-shadow" src="/images/blog/2025-03/card-editor-improvements.png" alt="Screenshot showing the brand new visual card editor that make it more visually clear what options do." />
+<img class="no-shadow" src="/home-assistant/images/blog/2025-03/card-editor-improvements.png" alt="Screenshot showing the brand new visual card editor that make it more visually clear what options do." />
 
 ## Assist 聊天现已支持流式响应
 
@@ -158,7 +158,7 @@ Home Assistant 2025.3！🎉
 
 关于 Assist 和新的语音功能还有很多可以说的；如果你错过了，可以在这篇博文中阅读全部内容：
 
-📰 [Speech-to-Phrase 让语音回归家庭 - 语音篇第 9 章](/blog/2025/02/13/voice-chapter-9-speech-to-phrase/)
+📰 [Speech-to-Phrase 让语音回归家庭 - 语音篇第 9 章](/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/)
 
 ## 集成
 
@@ -289,12 +289,12 @@ Home Assistant 2025.3！🎉
 
 ## 图表图例的持续改进
 
-上个版本，我们[对图表做了一个相当大的改动](/blog/2025/02/05/release-20252/#preparing-our-graphs-for-the-future)，替换了 Home Assistant 中用于制作这些图表的软件。幕后发生了变化，但我们最初的目标是让它的外观和体验保持相似。
+上个版本，我们[对图表做了一个相当大的改动](/home-assistant/blog/2025/02/05/release-20252/#preparing-our-graphs-for-the-future)，替换了 Home Assistant 中用于制作这些图表的软件。幕后发生了变化，但我们最初的目标是让它的外观和体验保持相似。
 
 然而，我们收到了社区的很多反馈，说新图表上显示的图例不够理想。我们的 UX 和前端团队一直在努力改善这种情况，使新的图表图例更接近旧的图例。
 
 <center>
-<img class="no-shadow" alt="A screen recording showing expanding and collapsing the legend" src="/images/blog/2025-03/graph-legend.gif"/>
+<img class="no-shadow" alt="A screen recording showing expanding and collapsing the legend" src="/home-assistant/images/blog/2025-03/graph-legend.gif"/>
 </center>
 
 默认情况下，我们在图表下方显示图例，并尽可能多地显示数据点。如果数据点太多，它们将通过省略号小按钮按需显示。
@@ -311,7 +311,7 @@ Home Assistant 2025.3！🎉
 感谢 [@jpbede] 和 [@marcinbauer85] 带来这一出色的改进！
 
 <center>
-<img class="no-shadow" alt="The map now nicely clusters the items on the same location. This animation shows the ability to expand the cluster of items." src="/images/blog/2025-03/map-marker-clustering.gif"/>
+<img class="no-shadow" alt="The map now nicely clusters the items on the same location. This animation shows the ability to expand the cluster of items." src="/home-assistant/images/blog/2025-03/map-marker-clustering.gif"/>
 </center>
 
 [@jpbede]: https://github.com/jpbede
@@ -627,11 +627,11 @@ Home Assistant 2025.3！🎉
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，获取更多可以求助的地方的指引。
+发现了错误或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，获取更多可以求助的地方的指引。
 
-您更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
+您更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将有关功能、社区动态以及构建开放家庭的其他新闻直接发送到您的收件箱。
 
 ## 向后不兼容的变更
 
@@ -656,7 +656,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 主传感器的所有状态属性已在 2024.9 中被 Home Assistant 中的专用传感器取代。这些已弃用的属性现已被移除。
 
-([@jrieger] - [#137600]) ([文档](/integrations/gpsd))
+([@jrieger] - [#137600]) ([文档](/home-assistant/integrations/gpsd))
 
 [@jrieger]: https://github.com/jrieger
 [#137600]: https://github.com/home-assistant/core/pull/137600
@@ -667,7 +667,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 一些程序和程序开关（它们已被弃用）以及程序选择实体可能不再由该集成提供，因为它们缺少 `aiohomeconnect` 程序键枚举（[文件](https://github.com/MartinHjelmare/aiohomeconnect/blob/ccfbf802884aa781eef481da92e6bccd2e6de733/src/aiohomeconnect/model/program.py#L213C1-L507C6)）。您可以从配置条目或设备获取诊断信息，并在 [`aiohomeconnect` 仓库](https://github.com/MartinHjelmare/aiohomeconnect)上提交问题或提交带有生成的诊断文件的 PR，以建议缺失的程序。
 
-([@Diegorro98] - [#136116]) ([文档](/integrations/home_connect))
+([@Diegorro98] - [#136116]) ([文档](/home-assistant/integrations/home_connect))
 
 [@Diegorro98]: https://github.com/Diegorro98
 [#136116]: https://github.com/home-assistant/core/pull/136116
@@ -676,7 +676,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 在 Home Connect 动作中使用不在 API 文档中的程序和选项键将不再有效。要使用未记录的程序或选项键，请在 [MartinHjelmare/aiohomeconnect](https://github.com/MartinHjelmare/aiohomeconnect) 提交问题或提交包含所需键的拉取请求。
 
-([@Diegorro98] - [#137027]) ([文档](/integrations/home_connect))
+([@Diegorro98] - [#137027]) ([文档](/home-assistant/integrations/home_connect))
 
 [@Diegorro98]: https://github.com/Diegorro98
 [#137027]: https://github.com/home-assistant/core/pull/137027
@@ -685,7 +685,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 将不再允许配置多个 Home Connect 配置条目。对于家中所有设备都连接到同一 Home Connect 账户的普通用户来说，没有理由拥有多个配置条目，因为家中所有设备都将连接到同一账户和配置条目。
 
-([@Diegorro98] - [#137088]) ([文档](/integrations/home_connect))
+([@Diegorro98] - [#137088]) ([文档](/home-assistant/integrations/home_connect))
 
 [@Diegorro98]: https://github.com/Diegorro98
 [#137088]: https://github.com/home-assistant/core/pull/137088
@@ -698,7 +698,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 使用 YAML 设置的用户已通过修复问题流程被指示在 `configuration.yaml` 中更新其配置。对于通过发现设置的 MQTT JSON 灯，弃用问题已通过日志中的警告进行告知。在发现中使用已移除的参数不会破坏配置，但仍会记录警告。
 
-([@jbouwh] - [#136996]) ([文档](/integrations/mqtt))
+([@jbouwh] - [#136996]) ([文档](/home-assistant/integrations/mqtt))
 
 [@jbouwh]: https://github.com/jbouwh
 [#136996]: https://github.com/home-assistant/core/pull/136996
@@ -709,7 +709,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 现在距离是测量到受监控地理位置区域的边缘（考虑半径），而不是像以前那样测量到区域的中心。这会导致预期的距离值略有不同，您可能需要在现有自动化中相应地进行调整。
 
-([@Spcemarine] - [#138819]) ([文档](/integrations/proximity))
+([@Spcemarine] - [#138819]) ([文档](/home-assistant/integrations/proximity))
 
 [@Spcemarine]: https://github.com/Spcemarine
 [#138819]: https://github.com/home-assistant/core/pull/138819
@@ -720,7 +720,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 对于每个带有开关的设备，能耗和功率传感器已被移除。它们很少能正常工作，因为没有可用的能耗或功率功能来获取数据。如果您确实拥有这些功能，它仍将为您正常工作。
 
-([@joostlek] - [#138313]) ([文档](/integrations/smartthings))
+([@joostlek] - [#138313]) ([文档](/home-assistant/integrations/smartthings))
 
 ---
 
@@ -753,9 +753,9 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 {% details "Synology DSM" %}
 
-扫描间隔选项已被移除，并使用 15 分钟的默认值。如有需要，有一种与集成无关的[通用方法](/common-tasks/general/#defining-a-custom-polling-interval)可以设置自定义轮询间隔。
+扫描间隔选项已被移除，并使用 15 分钟的默认值。如有需要，有一种与集成无关的[通用方法](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)可以设置自定义轮询间隔。
 
-([@mib1185] - [#138490]) ([文档](/integrations/synology_dsm))
+([@mib1185] - [#138490]) ([文档](/home-assistant/integrations/synology_dsm))
 
 [@mib1185]: https://github.com/mib1185
 [#138490]: https://github.com/home-assistant/core/pull/138490
@@ -766,7 +766,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 状态传感器的状态 `high_charge_period` 已重命名为 `high_tariff_period`。
 
-([@Moustachauve] - [#139314]) ([文档](/integrations/technove))
+([@Moustachauve] - [#139314]) ([文档](/home-assistant/integrations/technove))
 
 [@Moustachauve]: https://github.com/Moustachauve
 [#139314]: https://github.com/home-assistant/core/pull/139314
@@ -786,4 +786,4 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-当然，本次发布还有更多内容。你可以在这里查看所有变更的完整列表：[Home Assistant Core 2025.3 完整更新日志](/changelogs/core-2025.3)
+当然，本次发布还有更多内容。你可以在这里查看所有变更的完整列表：[Home Assistant Core 2025.3 完整更新日志](/home-assistant/changelogs/core-2025.3)

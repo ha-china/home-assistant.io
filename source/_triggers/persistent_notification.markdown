@@ -81,11 +81,11 @@ update_type:
 - 当你添加一个 ID 已存在的通知时，它会替换现有通知。此时触发器会以更新类型 **updated** 做出反应，而不是 **added**。
 - 当你一次性关闭所有通知时，触发器会为每条通知各做出一次反应。
 - 触发器只对自动化启动之后的更改做出反应。Home Assistant 启动时，会在启动自动化之前设置集成。启动期间添加的通知不会使触发器做出反应。
-- 有关此触发器传递给你的条件和动作的数据（例如 `trigger.notification.message`），请参阅[持久通知触发器](/docs/automation/trigger-data/#persistent-notification-triggers)。
+- 有关此触发器传递给你的条件和动作的数据（例如 `trigger.notification.message`），请参阅[持久通知触发器](/home-assistant/docs/automation/trigger-data/#persistent-notification-triggers)。
 
 {% include triggers/try_it.md %}
 
-对于此触发器，使用[**创建持久通知**](/actions/persistent_notification.create/)动作创建一条通知，例如在 {% my tools_actions title="**设置** > **工具** > **动作**" %} 中。如果触发器具有 **通知 ID**，请在动作中使用相同的 ID。要测试 **removed**，请随后关闭该通知。
+对于此触发器，使用[**创建持久通知**](/home-assistant/actions/persistent_notification.create/)动作创建一条通知，例如在 {% my tools_actions title="**设置** > **工具** > **动作**" %} 中。如果触发器具有 **通知 ID**，请在动作中使用相同的 ID。要测试 **removed**，请随后关闭该通知。
 
 {% include triggers/more_examples.md %}
 

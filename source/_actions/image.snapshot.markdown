@@ -58,7 +58,7 @@ filename:
 
 - 目标必须是图像实体。
 - **文件名** 中的路径必须位于 Home Assistant 被允许写入的目录内。
-- 默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/snapshot.jpg` 或 `/media/snapshot.jpg` 这样的路径无需额外设置即可使用。要保存到其他位置（例如 `/tmp`），请将该目录添加到 {% term "`configuration.yaml`" %} 文件的 [`homeassistant:`](/integrations/homeassistant/) 部分中的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
+- 默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/home-assistant/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/snapshot.jpg` 或 `/media/snapshot.jpg` 这样的路径无需额外设置即可使用。要保存到其他位置（例如 `/tmp`），请将该目录添加到 {% term "`configuration.yaml`" %} 文件的 [`homeassistant:`](/home-assistant/integrations/homeassistant/) 部分中的 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)。
 
 {% include actions/try_it.md %}
 

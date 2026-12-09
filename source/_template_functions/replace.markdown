@@ -77,7 +77,7 @@ output: "a b c-d"
 ## 需要知道的事项
 
 - 默认替换每一次出现。传入 `count` 可以限制替换次数。
-- 只匹配字面文本。如需模式匹配，请使用 [`regex_replace`](/template-functions/regex_replace/)。
+- 只匹配字面文本。如需模式匹配，请使用 [`regex_replace`](/home-assistant/template-functions/regex_replace/)。
 - 区分大小写。`"ON"` 不会匹配 `"on"`。
 
 {% include template_functions/try_it.md %}

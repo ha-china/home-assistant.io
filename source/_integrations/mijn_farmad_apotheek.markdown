@@ -45,7 +45,7 @@ One-time code:
 
 ### 自动化：每月订购一件商品
 
-此自动化按月度计划订购一件已知商品，并附带给药剂师的备注。请先创建一个日历，例如使用 [Local Calendar](/integrations/local_calendar/) 集成，然后添加一个在每月第一天 09:00 重复的事件。要查找您商品的 CNK 代码，请使用 [Search medication](/actions/mijn_farmad_apotheek.search_medication/) 动作。
+此自动化按月度计划订购一件已知商品，并附带给药剂师的备注。请先创建一个日历，例如使用 [Local Calendar](/home-assistant/integrations/local_calendar/) 集成，然后添加一个在每月第一天 09:00 重复的事件。要查找您商品的 CNK 代码，请使用 [Search medication](/home-assistant/actions/mijn_farmad_apotheek.search_medication/) 动作。
 
 - **触发器**：日历事件开始
   - **日历**：Medication orders (`calendar.medication_orders`)
@@ -187,7 +187,7 @@ automation: |
 
 {% enddetails %}
 
-如果您的问题未在此处列出，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并检查日志：
+如果您的问题未在此处列出，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并检查日志：
 
 1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}。
 2. 选择 Mijn Farmad Apotheek。

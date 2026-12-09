@@ -77,8 +77,8 @@ Motionblinds API 使用一个 16 位密钥，可以从适用于 [IOS](https://ap
 向 Home Assistant 提供密钥时需要包含“-”字符。密钥的格式应类似于 `12ab345c-d67e-8f`
 
 <p class='img'>
-<img src='/images/integrations/motion_blinds/Motion_App__get_key_1.jpg' />
-<img src='/images/integrations/motion_blinds/Motion_App__get_key_2.jpg' />
+<img src='/home-assistant/images/integrations/motion_blinds/Motion_App__get_key_1.jpg' />
+<img src='/home-assistant/images/integrations/motion_blinds/Motion_App__get_key_2.jpg' />
 </p>
 
 ### Brel Home 应用程序

@@ -22,14 +22,14 @@ Assist 可在 iPhone、iPad 和 Macbook 上使用。
 ### 前提条件
 
 - 已安装 [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/)
-- 已设置好一个助手。例如，通过 [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 设置，或[在本地运行](/voice_control/voice_remote_local_assistant/)。
-- 你想用 Assist 控制的设备已[公开给 Assist](/voice_control/voice_remote_expose_devices/)，并且你已检查过大部分[最佳实践](/voice_control/best_practices/)。
+- 已设置好一个助手。例如，通过 [Home Assistant Link](/home-assistant/voice_control/voice_remote_cloud_assistant/) 设置，或[在本地运行](/home-assistant/voice_control/voice_remote_local_assistant/)。
+- 你想用 Assist 控制的设备已[公开给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)，并且你已检查过大部分[最佳实践](/home-assistant/voice_control/best_practices/)。
 
 ### 在 Home Assistant 中启动 Assist
 
 1. 在手机上打开 Home Assistant。
 2. 在右上角，选择三点菜单，然后选择 **Assist**。
-3. [下达命令](/voice_control/custom_sentences/)。
+3. [下达命令](/home-assistant/voice_control/custom_sentences/)。
 
 ### 使用快捷指令在 iPhone 上启动 Assist
 
@@ -44,7 +44,7 @@ Assist 可在 iPhone、iPad 和 Macbook 上使用。
    - [使用控制中心启动 Assist](#to-start-assist-using-control-center)。
    - [从锁屏启动 Assist](#to-start-assist-from-lock-screen)。
    - [使用语音控制启动 Assist](#to-start-assist-using-voice-control)。
-3. [下达命令](/voice_control/custom_sentences/)。
+3. [下达命令](/home-assistant/voice_control/custom_sentences/)。
 
 #### 创建指向 Assist in App 的快捷指令
 

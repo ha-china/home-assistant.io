@@ -3,7 +3,7 @@ title: "配置包"
 description: "配置包让您可以将来自多个集成的相关 YAML 配置打包到一个文件中，从而让大型配置保持井然有序。"
 ---
 
-Home Assistant 中的配置包（packages）提供了一种将来自多个集成的配置打包在一起的方式。您可以使用配置包来包含多个集成或集成的部分内容，方式是使用[拆分配置](/docs/configuration/splitting_configuration/)中介绍的任意 `!include` 指令。
+Home Assistant 中的配置包（packages）提供了一种将来自多个集成的配置打包在一起的方式。您可以使用配置包来包含多个集成或集成的部分内容，方式是使用[拆分配置](/home-assistant/docs/configuration/splitting_configuration/)中介绍的任意 `!include` 指令。
 
 配置包在配置文件的核心 `homeassistant/packages` 下进行配置，其格式为包名（不含空格，全部小写），后跟一个包含该包配置的字典。例如，包 `pack_1` 的创建方式如下：
 
@@ -103,7 +103,7 @@ subsystem1_functionality1:
 
 ## 使用配置包自定义实体
 
-可以在配置包内[自定义实体](/docs/configuration/customizing-entities/)。只需在以下位置创建您的自定义条目：
+可以在配置包内[自定义实体](/home-assistant/docs/configuration/customizing-entities/)。只需在以下位置创建您的自定义条目：
 
 ```yaml
 homeassistant:
@@ -111,7 +111,7 @@ homeassistant:
 ```
 
 {% important %}
-如果您正在将配置迁移到配置包中，`auth_providers` 必须保留在您的 {% term "`configuration.yaml`" %} 文件中。请参阅[身份验证提供程序](/docs/authentication/providers/#configuring-auth-providers)的一般文档。
+如果您正在将配置迁移到配置包中，`auth_providers` 必须保留在您的 {% term "`configuration.yaml`" %} 文件中。请参阅[身份验证提供程序](/home-assistant/docs/authentication/providers/#configuring-auth-providers)的一般文档。
 
 这是因为 Home Assistant 在启动过程中、在处理配置包之前，会先处理 `auth_providers` 配置。
 {% endimportant %}

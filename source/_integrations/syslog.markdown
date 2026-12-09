@@ -67,4 +67,4 @@ priority:
 
 有关 facility、option 和 priority 的详细信息，请参阅[维基百科文章](https://en.wikipedia.org/wiki/Syslog)和 [RFC 3164](https://tools.ietf.org/html/rfc3164)。
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。

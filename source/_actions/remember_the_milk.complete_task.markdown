@@ -19,7 +19,7 @@ related_actions:
 4. 在 **然后执行** 部分，选择 **添加动作**。
 5. 搜索并选择 **Remember The Milk: `<your_rtm_username>_complete_task`**。
 6. 在右上角，选择 **菜单**（{% icon "mdi:dots-vertical" %}）> **以 YAML 编辑**。
-7. 按照[在 YAML 中使用此动作](/actions/remember_the_milk.complete_task/#using-this-action-in-yaml)输入此动作的 YAML。
+7. 按照[在 YAML 中使用此动作](/home-assistant/actions/remember_the_milk.complete_task/#using-this-action-in-yaml)输入此动作的 YAML。
 8. 选择 **保存**。
 
 {% include actions/yaml_header.md %}

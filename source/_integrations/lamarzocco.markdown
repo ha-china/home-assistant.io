@@ -6,7 +6,7 @@ ha_domain: lamarzocco
 
 此{% term integration %}通过调用 La Marzocco 云端 API 与 [La Marzocco](https://lamarzocco.com/it/en/) 咖啡机进行交互。
 
-如果您的 Home Assistant 主机可以执行 [DHCP 发现](/integrations/dhcp/)，您的咖啡机将被自动发现。否则，如果您的咖啡机在 Home Assistant 主机的蓝牙范围内，并且 [Bluetooth](/integrations/bluetooth) 集成已完全加载，咖啡机也会被发现。
+如果您的 Home Assistant 主机可以执行 [DHCP 发现](/home-assistant/integrations/dhcp/)，您的咖啡机将被自动发现。否则，如果您的咖啡机在 Home Assistant 主机的蓝牙范围内，并且 [Bluetooth](/home-assistant/integrations/bluetooth) 集成已完全加载，咖啡机也会被发现。
 
 ## 前提条件
 
@@ -82,8 +82,8 @@ Offline mode:
 | **水箱已空** | 指示水箱是否需要加水。 | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} | - |
 | **冲煮进行中** | 当您正在制作咖啡时为开启状态。 | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %} <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | - |
 | **反冲洗已启用** | 当您启动了反冲洗过程时为开启状态。 | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %}| - |
-| **WebSocket 已连接** | 跟踪您与云端 WebSocket 的连接以获取实时更新。 | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %}| [默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。 |
-| **蓝牙已连接** | 跟踪您通过蓝牙的连接以获取本地更新。 | `all` | <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | [默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。 |
+| **WebSocket 已连接** | 跟踪您与云端 WebSocket 的连接以获取实时更新。 | `all` | {% icon "material-symbols:cloud-outline" title="La Marzocco Cloud" %}| [默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。 |
+| **蓝牙已连接** | 跟踪您通过蓝牙的连接以获取本地更新。 | `all` | <iconify-icon inline title="Bluetooth" icon="material-symbols:bluetooth"></iconify-icon> | [默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。 |
 
 ## 传感器
 

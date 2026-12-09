@@ -9,7 +9,7 @@ comments: true
 categories: Public-Service-Announcement
 og_image: /images/blog/2024-10-zbt1-issue/art.jpg
 ---
-<img src='/images/blog/2024-10-zbt1-issue/art.jpg' alt="Home Assistant Connect ZBT-1 issue and replacement">
+<img src='/home-assistant/images/blog/2024-10-zbt1-issue/art.jpg' alt="Home Assistant Connect ZBT-1 issue and replacement">
 
 {% note %}
 更换计划现已启动，请联系您购买设备的零售商申请更换。更换计划仅涵盖 2024 年 10 月之前购买的 ZBT-1 品牌设备，不包括 SkyConnect 品牌设备（[通过此图示](#do-i-have-a-zbt-1)确认您拥有的是哪种设备）。
@@ -30,9 +30,9 @@ og_image: /images/blog/2024-10-zbt1-issue/art.jpg
 
 ## 背景
 
-大约一个月前，有客户联系我们，反映我们最新（[最近更名](/blog/2024/06/13/zbt1-annoucement/)）的 Home Assistant Connect ZBT-1 无法被检测到，并且外壳出现变形。随后又报告了几起类似问题，我们开始与受影响的少数用户进行沟通，让他们把设备寄给我们进行测试。
+大约一个月前，有客户联系我们，反映我们最新（[最近更名](/home-assistant/blog/2024/06/13/zbt1-annoucement/)）的 Home Assistant Connect ZBT-1 无法被检测到，并且外壳出现变形。随后又报告了几起类似问题，我们开始与受影响的少数用户进行沟通，让他们把设备寄给我们进行测试。
 
-<p class='img'><img src='/images/blog/2024-10-zbt1-issue/zbt1-issue.jpg' style='border: 0;box-shadow: none;' alt="ZBT-1 case deformation and faulty voltage regulator">红圈标出的是外壳上的变形，电路板上显示的是失效的芯片</p>
+<p class='img'><img src='/home-assistant/images/blog/2024-10-zbt1-issue/zbt1-issue.jpg' style='border: 0;box-shadow: none;' alt="ZBT-1 case deformation and faulty voltage regulator">红圈标出的是外壳上的变形，电路板上显示的是失效的芯片</p>
 
 确实，设备完全无法工作，连接到任何设备上都无法被检测到。当我们打开它们时，发现稳压器已经损坏。虽然 SkyConnect 设备在长期使用后外壳也可能出现轻微变色，但这并不是故障的迹象，但上图中显示的外壳较深的变形表明 ZBT-1 已经过热并失效。我们所有的设备都通过了 CE 和 ROHS 认证，塑料外壳的设计也确保不会燃烧。这是该认证重要性的真实体现，也是我们采取这一步骤的原因。
 
@@ -42,7 +42,7 @@ og_image: /images/blog/2024-10-zbt1-issue/art.jpg
 
 ## 我拥有的是 ZBT-1 吗？
 
-<img src='/images/blog/2024-10-zbt1-issue/skyconnect-zbt1.png' style='border: 0;box-shadow: none;' alt="SkyConnect (left) and ZBT-1 (right)">
+<img src='/home-assistant/images/blog/2024-10-zbt1-issue/skyconnect-zbt1.png' style='border: 0;box-shadow: none;' alt="SkyConnect (left) and ZBT-1 (right)">
 <p style="text-align: center; font-size: 0.9rem;">SkyConnect（左）和 ZBT-1（右）品牌设备，SkyConnect 不受此问题影响。</p>
 
 ## 暂停销售

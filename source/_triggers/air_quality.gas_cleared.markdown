@@ -57,7 +57,7 @@ behavior:
   default: each
 for:
   description: >
-    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    触发前状态必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,7 +71,7 @@ for:
 
 - 触发器仅在传感器从已知的有效状态转换时触发。如果传感器从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
 - 使用**至少持续**选项来确保燃气确实已散去。设置五到十分钟的延迟，可以在您采取行动之前确认读数持续保持正常。
-- 要对相反的状态转换做出反应，请使用[燃气检测](/triggers/air_quality.gas_detected/)。
+- 要对相反的状态转换做出反应，请使用[燃气检测](/home-assistant/triggers/air_quality.gas_detected/)。
 
 {% include triggers/try_it.md %}
 

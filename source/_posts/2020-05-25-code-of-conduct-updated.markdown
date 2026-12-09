@@ -7,7 +7,7 @@ author: Franck Nijhof
 author_twitter: frenck
 categories: Announcements Organization
 ---
-2017年1月21日，Home Assistant [宣布](/blog/2017/01/21/home-assistant-governance/)我们已实施行为准则。通过这篇博文，我们想告知大家，我们正在更新我们的行为准则。
+2017年1月21日，Home Assistant [宣布](/home-assistant/blog/2017/01/21/home-assistant-governance/)我们已实施行为准则。通过这篇博文，我们想告知大家，我们正在更新我们的行为准则。
 
 ## 为什么需要行为准则？
 
@@ -25,4 +25,4 @@ categories: Announcements Organization
 
 今后，这份更新后的行为准则将适用于 Home Assistant 组织的所有项目、社交渠道和社区交流渠道。
 
-[阅读我们的行为准则](/code_of_conduct/)
+[阅读我们的行为准则](/home-assistant/code_of_conduct/)

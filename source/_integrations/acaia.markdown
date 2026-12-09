@@ -6,7 +6,7 @@ ha_domain: acaia
 
 **Acaia** {% term integration %} 允许您通过 Home Assistant 控制 [Acaia](https://acaia.co/) 秤。
 
-如果您的机器位于 Home Assistant 主机的蓝牙范围内，并且 [Bluetooth](/integrations/bluetooth) 集成已完全加载，秤应会被自动发现。如果您要手动配置该设备，则需要在设置过程中开启秤的电源。
+如果您的机器位于 Home Assistant 主机的蓝牙范围内，并且 [Bluetooth](/home-assistant/integrations/bluetooth) 集成已完全加载，秤应会被自动发现。如果您要手动配置该设备，则需要在设置过程中开启秤的电源。
 
 集成设置完成后，Home Assistant 将每 15 秒尝试连接一次您的秤。这意味着在您开启秤与 Home Assistant 连接到它之间有时会存在小的延迟。由于秤仅在没有设备连接时运行自身的自动关机计时器，因此保持永久连接可防止其自行关机。使用 **空闲断开超时** 选项可更改此行为。
 
@@ -55,7 +55,7 @@ Idle disconnect timeout:
 
 ## 可能的用例
 
-此集成可与智能咖啡机的集成结合使用，例如 [La Marzocco 集成](/integrations/lamarzocco/)。
+此集成可与智能咖啡机的集成结合使用，例如 [La Marzocco 集成](/home-assistant/integrations/lamarzocco/)。
 当在 Pyxis 或 Lunar 上冲煮而无法看到显示屏时，它也可用于在辅助显示屏上显示重量。
 
 ## 自动化

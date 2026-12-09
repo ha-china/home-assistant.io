@@ -52,4 +52,4 @@ wireless_only:
 {% endconfiguration %}
 
 默认情况下，Home Assistant 每 5 秒从 DD-WRT 获取一次已连接设备的信息。
-有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/integrations/device_tracker/)。
+有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/home-assistant/integrations/device_tracker/)。

@@ -16,7 +16,7 @@ related:
 此动作具有切换效果。正在等待授权的会话会获得授权，而已经在运行的会话则会被停止。这正是将卡片贴近读卡器所产生的效果，此动作执行相同的操作。
 {% endimportant %}
 
-该令牌必须位于充电桩的独立授权列表中。使用 [List RFID tokens](/actions/peblar.list_rfid_tokens/) 查看列表中的内容，并使用 [Add RFID token](/actions/peblar.add_rfid_token/) 添加新的令牌。
+该令牌必须位于充电桩的独立授权列表中。使用 [List RFID tokens](/home-assistant/actions/peblar.list_rfid_tokens/) 查看列表中的内容，并使用 [Add RFID token](/home-assistant/actions/peblar.add_rfid_token/) 添加新的令牌。
 
 {% include actions/try_it.md %}
 

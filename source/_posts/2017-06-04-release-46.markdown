@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-06-0.46/components.png
 ---
 
-<a href='/integrations/#version/0.46'><img src='/images/blog/2017-06-0.46/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.46'><img src='/home-assistant/images/blog/2017-06-0.46/components.png' style='border: 0;box-shadow: none;'></a>
 
 0.46 版本来啦！这个版本没有太多新的集成（integration），而是专注于修复错误。
 

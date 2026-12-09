@@ -19,7 +19,7 @@ related_functions:
 
 `as_timedelta` 模板函数解析 ISO 8601 持续时间字符串并返回一个 Python timedelta 对象。给它一个类似 "PT1H30M"（1 小时 30 分钟）或 "P2DT6H"（2 天 6 小时）的字符串，它会返回一个可用于时间计算的 timedelta。
 
-某些 {% term integrations %} 和外部服务以 ISO 8601 格式提供持续时间。要在计算中使用这些值，例如将持续时间加到当前时间，或比较某项操作将花费多长时间，你需要先将它们转换为 timedelta 对象。`as_timedelta` 会为你完成此操作。如果你需要从数值（天、小时、分钟）创建 timedelta，而不是解析字符串，请改用 [`timedelta`](/template-functions/timedelta/)。
+某些 {% term integrations %} 和外部服务以 ISO 8601 格式提供持续时间。要在计算中使用这些值，例如将持续时间加到当前时间，或比较某项操作将花费多长时间，你需要先将它们转换为 timedelta 对象。`as_timedelta` 会为你完成此操作。如果你需要从数值（天、小时、分钟）创建 timedelta，而不是解析字符串，请改用 [`timedelta`](/home-assistant/template-functions/timedelta/)。
 
 {% include template_functions/usage.md %}
 
@@ -73,7 +73,7 @@ output: "2 days, 6:30:00"
 ## 注意事项
 
 - 当字符串无法解析时返回 `None`，因此在执行算术运算前要防范数据缺失。
-- 仅接受 ISO 8601 持续时间格式。像 `"1h30m"` 这样的普通字符串将无法使用。对于数值输入，请使用 [`timedelta`](/template-functions/timedelta/)。
+- 仅接受 ISO 8601 持续时间格式。像 `"1h30m"` 这样的普通字符串将无法使用。对于数值输入，请使用 [`timedelta`](/home-assistant/template-functions/timedelta/)。
 - 不支持年和月组成部分（`T` 之前的 `Y`、`M`），因为它们在秒中的长度不固定。
 
 {% include template_functions/try_it.md %}
@@ -82,7 +82,7 @@ output: "2 days, 6:30:00"
 
 ### 将持续时间加到当前时间
 
-通过将传感器提供的持续时间加到 [`now`](/template-functions/now/) 来计算事件何时结束。
+通过将传感器提供的持续时间加到 [`now`](/home-assistant/template-functions/now/) 来计算事件何时结束。
 
 {% example %}
 template: '{{ now() + as_timedelta("PT2H30M") }}'

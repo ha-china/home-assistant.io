@@ -15,12 +15,12 @@ _原帖_
 
 今天的故事是关于 Signify 旗下的 Philips Hue。他们即将开始强制所有用户创建账户，并将用户数据上传到他们的云端。目前，Signify 表示你仍然可以像现在习惯的那样在本地控制你的 Hue 灯具，但我们不知道未来这是否会改变。隐私政策允许他们存储这些数据并与合作伙伴分享。
 
-上周我写过，2013 年摆弄第一个 Philips Hue 网桥及其本地 API 的经历让我[创建了 Home Assistant](/blog/2023/09/17/10-years-home-assistant/)。它们在我的智能家居中扮演了重要角色，也是[我们开放家居愿景](/blog/2021/12/23/the-open-home/)的榜样。诚然，它们价格昂贵，但工作可靠、拥有本地 API、可以完全离线使用，而且你不必将数据分享给云端。
+上周我写过，2013 年摆弄第一个 Philips Hue 网桥及其本地 API 的经历让我[创建了 Home Assistant](/home-assistant/blog/2023/09/17/10-years-home-assistant/)。它们在我的智能家居中扮演了重要角色，也是[我们开放家居愿景](/home-assistant/blog/2021/12/23/the-open-home/)的榜样。诚然，它们价格昂贵，但工作可靠、拥有本地 API、可以完全离线使用，而且你不必将数据分享给云端。
 
 但情况正在变化，而且是在变糟。当你打开 Philips Hue 应用时，现在会看到一条新消息：_即将开始，你需要登录。_
 
 <p class='img'>
-<img src='/images/blog/2023-09-hue-upload-user-data-cloud/hue-screenshot-account.png'>
+<img src='/home-assistant/images/blog/2023-09-hue-upload-user-data-cloud/hue-screenshot-account.png'>
 左：一条新提示告知用户他们很快需要登录。<br>
 右：点击"了解更多"时显示的屏幕
 </p>
@@ -37,7 +37,7 @@ _原帖_
 我不想无端制造恐慌，所以我决定向 Signify 核实上述说法。他们遗憾地确认了：
 
 <p class='img'>
-<img src='/images/blog/2023-09-hue-upload-user-data-cloud/tweet-confirm-account.png'>
+<img src='/home-assistant/images/blog/2023-09-hue-upload-user-data-cloud/tweet-confirm-account.png'>
 与 Philips Hue 的 Twitter 对话（来源：<a href='https://twitter.com/home_assistant/status/1704662981219348702'>Twitter</a>）
 </p>
 
@@ -60,7 +60,7 @@ _原帖_
 当被问及是什么推动了这一变化时，答案还是老一套：安全。好吧 Signify，你知道什么能让用户数据更安全吗？那就是不要把它全部上传到你的云端。只需允许智能家居通过本地 API 或 Matter 与 Hue 通信即可。
 
 <p class='img'>
-<img src='/images/blog/2023-09-hue-upload-user-data-cloud/hue-tweet-lie-security.png'>
+<img src='/home-assistant/images/blog/2023-09-hue-upload-user-data-cloud/hue-tweet-lie-security.png'>
 来源：<a href='https://twitter.com/tweethue/status/1704590580355854398'>Twitter</a>
 </p>
 
@@ -70,4 +70,4 @@ _原帖_
 
 作为用户，我们鼓励你联系 [Signify 支持](https://www.philips-hue.com/en-us/support/contact-form)并表达你的担忧。
 
-亲爱的 Signify，请重新考虑你们的决定，不要继续推进。你们[曾经撤销过糟糕的决定](/blog/2015/12/12/philips-hue-blocks-3rd-party-bulbs/)。人们在乎隐私，强制创建账户从长远来看会损害品牌。由此造成的痛苦不值得所获得的收益。
+亲爱的 Signify，请重新考虑你们的决定，不要继续推进。你们[曾经撤销过糟糕的决定](/home-assistant/blog/2015/12/12/philips-hue-blocks-3rd-party-bulbs/)。人们在乎隐私，强制创建账户从长远来看会损害品牌。由此造成的痛苦不值得所获得的收益。

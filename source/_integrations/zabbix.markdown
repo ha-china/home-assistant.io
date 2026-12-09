@@ -9,7 +9,7 @@ related:
 
 **Zabbix** {% term integration %} 是通过 Zabbix API 连接到 [Zabbix](https://www.zabbix.com/) 监控实例的主要 {% term integration %}。
 
-可以将 Home Assistant 的状态变化发布到 Zabbix。在 Zabbix 中需要创建一个主机（host），其中将包含作为单独监控项（item）的 Home Assistant 状态。这些监控项会通过 Zabbix 低级发现（Low-Level Discovery，LLD）自动创建。为了简化 Zabbix 中的设置，您可以为该主机使用这个[模板](/assets/integrations/zabbix/zbx_template_home_assistant.xml)。
+可以将 Home Assistant 的状态变化发布到 Zabbix。在 Zabbix 中需要创建一个主机（host），其中将包含作为单独监控项（item）的 Home Assistant 状态。这些监控项会通过 Zabbix 低级发现（Low-Level Discovery，LLD）自动创建。为了简化 Zabbix 中的设置，您可以为该主机使用这个[模板](/home-assistant/assets/integrations/zabbix/zbx_template_home_assistant.xml)。
 
 目前 Home Assistant 中还支持以下设备类型：
 

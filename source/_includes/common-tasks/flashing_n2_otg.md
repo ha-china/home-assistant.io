@@ -20,11 +20,11 @@ _所有这些说明同样适用于 ODROID-N2（非 plus 版本）。_
 1. 拔掉电源线，关闭 ODROID-N2+ 的电源。
 2. 拆下外壳。
 
-   ![拆下外壳后的照片](/images/hassio/screenshots/case-removed.jpg)
+   ![拆下外壳后的照片](/home-assistant/images/hassio/screenshots/case-removed.jpg)
 
 3. 找到启动模式切换开关，将其从 MMC 拨到 SPI。
 
-   ![SPI 切换开关的照片](/images/hassio/screenshots/toggle_spi.jpg)
+   ![SPI 切换开关的照片](/home-assistant/images/hassio/screenshots/toggle_spi.jpg)
    
 4. 通过板子正面的 USB-OTG 端口将 ODROID-N2+ 直接连接到电脑。
 5. 将 USB 键盘和显示器（通过 HDMI）连接到您的 ODROID-N2+。
@@ -36,7 +36,7 @@ ODROID-N2+ 设置为 SPI 启动模式并通电后，会启动进入终端。要�
 
 1. 从菜单中选择 `Exit to shell`。
 
-   ![退出到 shell](/images/hassio/screenshots/exit-shell.png)
+   ![退出到 shell](/home-assistant/images/hassio/screenshots/exit-shell.png)
 
 {% note %}
 使用命令行时，可能会返回以下消息：
@@ -76,4 +76,4 @@ ODROID-N2+ 设置为 SPI 启动模式并通电后，会启动进入终端。要�
    - 如果您的网络不支持 mDNS，则必须使用 ODROID-N2+ 的 IP 地址来代替 `homeassistant.local`。例如，`http://192.168.0.9`.
    - 您应该可以在路由器的管理界面中找到 ODROID-N2+ 的 IP 地址。
    - 如果 Home Assistant 未使用默认的 http 端口，请在地址后添加 `:8123`。例如，`http://homeassistant.local:8123`.
-7. 继续[入门引导](/getting-started/onboarding/)。
+7. 继续[入门引导](/home-assistant/getting-started/onboarding/)。

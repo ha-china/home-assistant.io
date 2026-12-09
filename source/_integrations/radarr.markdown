@@ -24,7 +24,7 @@ ha_domain: radarr
 ### 传感器
 
 - **Disk space**：显示 Radarr 可用的磁盘空间（以 GB 为单位）。会为 Radarr 中配置的每个存储路径创建一个单独的传感器（例如：`sensor.radarr_disk_space_movies`）。
-- **Movies**：显示 Radarr 数据库中的电影数量。（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **Movies**：显示 Radarr 数据库中的电影数量。（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
 - **Queue**：下载队列中的电影数量。（默认禁用）
 - **Start time**：Radarr 上次重启的时间。（默认禁用）
 

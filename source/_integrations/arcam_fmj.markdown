@@ -41,7 +41,7 @@ ha_domain: arcam_fmj
 
 ### 二进制传感器
 
-该集成提供以下诊断二进制传感器，每个区域（zone）各一个。它们[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+该集成提供以下诊断二进制传感器，每个区域（zone）各一个。它们[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **区域输入视频隔行扫描**
   - **描述**：指示输入视频信号是否使用隔行扫描。信号为隔行扫描时为 `on`，为逐行扫描时为 `off`，视频参数不可用时为 `unknown`。

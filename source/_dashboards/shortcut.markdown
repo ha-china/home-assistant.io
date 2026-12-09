@@ -34,11 +34,11 @@ Color:
 Vertical:
   description: 将图标显示在标签上方，而不是旁边。
 Tap action:
-  description: 点击卡片时执行的动作。更多信息，请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
 Hold action:
-  description: 点击并按住卡片时执行的动作。更多信息，请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
 Double tap action:
-  description: 双击卡片时执行的动作。更多信息，请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
 {% endconfiguration_basic %}
 
 ## YAML 配置
@@ -74,15 +74,15 @@ vertical:
   default: false
 tap_action:
   required: true
-  description: 点击卡片时执行的动作。更多信息，请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。更多信息，请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。更多信息，请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。更多信息，请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 

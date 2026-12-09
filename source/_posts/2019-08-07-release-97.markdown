@@ -12,13 +12,13 @@ categories:
 - Core
 og_image: /images/blog/2019-08-0.97/components.png
 ---
-<a href='/integrations/#version/0.97'><img src='/images/blog/2019-08-0.97/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.97'><img src='/home-assistant/images/blog/2019-08-0.97/components.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant 0.97 发布时间到了！这是一个非常繁忙的发布周期，我们一直在微调开发流程，以便将来更容易维护 Home Assistant 并为其做贡献。
 
 ## 已放弃对 Python 3.5 的支持
 
-按照之前的公告，这是第一个要求至少 Python 3.6 的版本。如果您使用的是 Hassbian 并计划升级 Python，请注意[默认 wheel 服务器的已知问题](/blog/2019/07/19/piwheels/)。
+按照之前的公告，这是第一个要求至少 Python 3.6 的版本。如果您使用的是 Hassbian 并计划升级 Python，请注意[默认 wheel 服务器的已知问题](/home-assistant/blog/2019/07/19/piwheels/)。
 
 ## Docker
 
@@ -32,10 +32,10 @@ Home Assistant 0.97 发布时间到了！这是一个非常繁忙的发布周期
 
 ## Home Assistant Cast
 
-如果您错过了公告，我们昨天发布了 Home Assistant Cast。它允许您将任何 Cast 界面转换为 Home Assistant 的显示屏。[阅读公告了解更多信息。](/blog/2019/08/06/home-assistant-cast/)。
+如果您错过了公告，我们昨天发布了 Home Assistant Cast。它允许您将任何 Cast 界面转换为 Home Assistant 的显示屏。[阅读公告了解更多信息。](/home-assistant/blog/2019/08/06/home-assistant-cast/)。
 
 <p class='img'>
-<a href="/blog/2019/08/06/home-assistant-cast/"><img src='/images/blog/2019-08-home-assistant-cast/hero.png' alt='Picture of a Google Nest Hub with the Home Assistant UI on it.'></a>
+<a href="/home-assistant/blog/2019/08/06/home-assistant-cast/"><img src='/home-assistant/images/blog/2019-08-home-assistant-cast/hero.png' alt='Picture of a Google Nest Hub with the Home Assistant UI on it.'></a>
 </p>
 
 Home Assistant Cast 为使用 Lovelace 开启了全新的可能性，我们非常期待看到您用它做出的酷炫作品！如果您创建了什么，欢迎在社交媒体上使用 `#homeassistantcast` 话题标签分享。我们期待您的图片！
@@ -44,7 +44,7 @@ Home Assistant Cast 为使用 Lovelace 开启了全新的可能性，我们非�
 
 此版本包含几项值得注意的 UI 变更：
 
-- Lovelace 实体卡片中[新增了 Cast 行](/dashboards/entities/#cast)，用于启动 Home Assistant Cast。
+- Lovelace 实体卡片中[新增了 Cast 行](/home-assistant/dashboards/entities/#cast)，用于启动 Home Assistant Cast。
 - 改善了视障用户的无障碍访问。这是让前端更易访问的[持续努力](https://github.com/home-assistant/home-assistant-polymer/issues/3267)。
 - 将 `configuration.yaml` 操作从核心配置中拆分出来，形成一个新的服务器控制配置面板。感谢 [@IcyPalm]
 - Markdown 卡片如果定义了标题，现在大小为 size + 1。一些布局可能会因此发生移动。

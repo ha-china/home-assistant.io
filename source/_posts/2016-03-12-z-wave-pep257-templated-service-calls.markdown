@@ -19,7 +19,7 @@ categories:
 
 除了错误修复之外，本次发布还带来：
 
-<img src='/images/supported_brands/hunter-douglas-powerview.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
+<img src='/home-assistant/images/supported_brands/hunter-douglas-powerview.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' />
 
  - 场景：转换为基于平台的组件（[@sander76]）
  - 场景：现在支持 [Hunter Douglas Powerview]（[@sander76]）

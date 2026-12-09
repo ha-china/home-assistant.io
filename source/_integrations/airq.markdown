@@ -97,7 +97,7 @@ PM1、PM25 和 PM10 分别对应直径小于 1µm、2.5µm 和 10µm 的颗粒�
 
 ## 故障排查
 
-如需进行故障排查或报告问题，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启集成。一旦问题再次出现，请停止调试日志记录，这将触发调试日志文件的下载。
+如需进行故障排查或报告问题，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启集成。一旦问题再次出现，请停止调试日志记录，这将触发调试日志文件的下载。
 启用调试日志会对系统性能产生轻微影响，不建议长期使用。
 
 ## 移除集成

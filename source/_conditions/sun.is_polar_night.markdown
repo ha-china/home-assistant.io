@@ -9,7 +9,7 @@ related_conditions:
   - sun.is_set
 ---
 
-**极夜**条件在极夜期间通过。极夜是高纬度地区一年中太阳连续 24 小时保持在地平线以下、从不升起的时段。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)来计算这一情况。
+**极夜**条件在极夜期间通过。极夜是高纬度地区一年中太阳连续 24 小时保持在地平线以下、从不升起的时段。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)来计算这一情况。
 
 您可以用它来调整那些通常依赖日出的自动化。例如，在黑暗的季节运行一盏日光灯，或者在太阳从不升起的白天保持室内灯光开启。
 
@@ -38,9 +38,9 @@ condition: |
 
 - 此条件不使用目标。它会检查您所配置家庭位置的太阳状态。
 - 极夜只发生在高纬度地区（大致在极圈以上）的当地冬季。远离极地的地区，此条件永远不会通过。
-- 此条件以太阳正午的每日最高点为准：当正午最高点仍低于地平线时条件通过，并在最高点再次升出地平线的那个太阳正午关闭。在完整的极夜日，太阳不会越过地平线，因此[日出](/triggers/sun.sunrise/)和[日落](/triggers/sun.sunset/)不会触发，[太阳已升起](/conditions/sun.is_up/)也不会通过。
+- 此条件以太阳正午的每日最高点为准：当正午最高点仍低于地平线时条件通过，并在最高点再次升出地平线的那个太阳正午关闭。在完整的极夜日，太阳不会越过地平线，因此[日出](/home-assistant/triggers/sun.sunrise/)和[日落](/home-assistant/triggers/sun.sunset/)不会触发，[太阳已升起](/home-assistant/conditions/sun.is_up/)也不会通过。
 - 在极夜结束的那一天，太阳可能会在正午前后短暂越过地平线，而条件要到太阳正午才关闭。即使在极夜期间，当太阳恰好位于地平线附近时，正午前后仍可能有晨昏蒙影。
-- 对于一年中相反的时段，即太阳全天保持在地平线以上时，请使用[极昼](/conditions/sun.is_midnight_sun/)。
+- 对于一年中相反的时段，即太阳全天保持在地平线以上时，请使用[极昼](/home-assistant/conditions/sun.is_midnight_sun/)。
 
 {% include conditions/try_it.md %}
 

@@ -10,7 +10,7 @@ categories:
   - Announcements
 og_image: /images/blog/2026-02-the-open-home-foundation-merch-store-is-here/art.webp
 ---
-<img src="/images/blog/2026-02-the-open-home-foundation-merch-store-is-here/art.webp" alt="The Open Home Foundation merch store is here!" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-02-the-open-home-foundation-merch-store-is-here/art.webp" alt="The Open Home Foundation merch store is here!" style="border: 0;box-shadow: none;">
 
 是的，这一天终于到来了：<a href="https://store.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation 周边商品商店</a> 已经上线运营！🥳 虽然有些朋友已经自己找到了它（并且穿着 T 恤作为证明！），但我们还是想正式向整个社区宣布，让每个人都有机会参与其中。
 
@@ -18,7 +18,7 @@ og_image: /images/blog/2026-02-the-open-home-foundation-merch-store-is-here/art.
 
 ## 表达你的支持
 
-如果你还不知道，其实已经有 <a href="https://www.openhomefoundation.org/structure/" target="_blank" rel="noopener">多种方式来支持我们的斗争</a>，为智能家居争取隐私、选择权和可持续发展的原则：你可以订阅 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud），从我们的 <a href="https://www.openhomefoundation.org/supporters/" target="_blank" rel="noopener">商业合作伙伴</a> 购买官方硬件，或者为 <a href="https://www.openhomefoundation.org/projects/" target="_blank" rel="noopener">开源项目</a> 做出贡献。
+如果你还不知道，其实已经有 <a href="https://www.openhomefoundation.org/structure/" target="_blank" rel="noopener">多种方式来支持我们的斗争</a>，为智能家居争取隐私、选择权和可持续发展的原则：你可以订阅 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud），从我们的 <a href="https://www.openhomefoundation.org/supporters/" target="_blank" rel="noopener">商业合作伙伴</a> 购买官方硬件，或者为 <a href="https://www.openhomefoundation.org/projects/" target="_blank" rel="noopener">开源项目</a> 做出贡献。
 
 周边商品商店为这些选择增添了一个有趣且易于参与的新选项。无论你从一开始就陪伴我们，还是最近才了解我们的使命并认同我们的理念，周边商品商店对所有人开放！
 

@@ -25,11 +25,11 @@ ha_domain: github
 
 ## 动作
 
-当您配置一个仓库以供此集成跟踪时，它将在设备面板中表示为一个服务，与该仓库相关的所有实体都会嵌套在该设备之下。该设备还提供指向 GitHub 上该仓库的链接，以及下载该服务[诊断信息](/integrations/diagnostics)的选项。
+当您配置一个仓库以供此集成跟踪时，它将在设备面板中表示为一个服务，与该仓库相关的所有实体都会嵌套在该设备之下。该设备还提供指向 GitHub 上该仓库的链接，以及下载该服务[诊断信息](/home-assistant/integrations/diagnostics)的选项。
 
 <picture>
-  <source srcset="/images/integrations/github/service_dark.png" media="(prefers-color-scheme: dark)">
-  <img src="/images/integrations/github/service_light.png">
+  <source srcset="/home-assistant/images/integrations/github/service_dark.png" media="(prefers-color-scheme: dark)">
+  <img src="/home-assistant/images/integrations/github/service_light.png">
   <p>
 </picture>
 
@@ -123,7 +123,7 @@ ha_domain: github
 
 ### 通知新发布
 
-此示例使用此集成提供的 [Latest release](#latest-release) 实体，以及一个 [notify](/integrations/notify) 动作，
+此示例使用此集成提供的 [Latest release](#latest-release) 实体，以及一个 [notify](/home-assistant/integrations/notify) 动作，
 
 ```yaml
 triggers:
@@ -141,7 +141,7 @@ actions:
 
 ### 通知新星标
 
-此示例使用此集成提供的 [Stars](#diagnostic-entities) 诊断实体，以及一个 [notify](/integrations/notify) 动作，
+此示例使用此集成提供的 [Stars](#diagnostic-entities) 诊断实体，以及一个 [notify](/home-assistant/integrations/notify) 动作，
 
 ```yaml
 triggers:

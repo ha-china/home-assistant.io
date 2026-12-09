@@ -108,28 +108,28 @@ The numbers in the screenshot mark the following parts:
 3. <span class="callout-target" id="interface-callout-3">**Settings**, **Notifications**, and your user profile</span>: These items stay at the bottom of the sidebar. **Settings** is only shown to administrators. It isn't a dashboard. It's where you add devices, create automations, manage people, and maintain your system.
 4. <span class="callout-target" id="interface-callout-4">Toolbar</span>: The bar at the top of the current page shows the title of the page. If a dashboard has more than one view, the toolbar shows a tab for each view.
 5. <span class="callout-target" id="interface-callout-5">Toolbar buttons</span>: These buttons act on the current page. On a dashboard, they are **Add to Home Assistant** {% icon "mdi:plus" %}, **Search Home Assistant** {% icon "mdi:magnify" %}, and **Edit dashboard** {% icon "mdi:pencil" %}. On a narrow screen, these buttons move into the menu {% icon "mdi:dots-vertical" %} in the top right.
-6. <span class="callout-target" id="interface-callout-6">Badges</span>: Badges are small elements at the top of a view. They show the state of an entity at a glance. For more information, refer to [Badges](/dashboards/badges/).
-7. <span class="callout-target" id="interface-callout-7">Section</span>: A section is a group of cards with a heading. For example, a section can hold all the cards for the living room. For more information, refer to [Sections view](/dashboards/sections/).
-8. <span class="callout-target" id="interface-callout-8">Card</span>: A card is one element of a dashboard. It shows information about a {% term device %} or an {% term entity %}, and often lets you control it. For more information, refer to [Cards](/dashboards/cards/).
+6. <span class="callout-target" id="interface-callout-6">Badges</span>: Badges are small elements at the top of a view. They show the state of an entity at a glance. For more information, refer to [Badges](/home-assistant/dashboards/badges/).
+7. <span class="callout-target" id="interface-callout-7">Section</span>: A section is a group of cards with a heading. For example, a section can hold all the cards for the living room. For more information, refer to [Sections view](/home-assistant/dashboards/sections/).
+8. <span class="callout-target" id="interface-callout-8">Card</span>: A card is one element of a dashboard. It shows information about a {% term device %} or an {% term entity %}, and often lets you control it. For more information, refer to [Cards](/home-assistant/dashboards/cards/).
 
 Everything below the toolbar and to the right of the sidebar is the page itself.
-On a dashboard, this is a [view](/dashboards/views/), which holds the badges, sections, and cards.
+On a dashboard, this is a [view](/home-assistant/dashboards/views/), which holds the badges, sections, and cards.
 
 ## What different users see
 
 What you see depends on your user account:
 
-- **Settings** is only shown to [administrators](/docs/configuration/user-configuration/#about-user-accounts). The same is true for the **Add to Home Assistant** {% icon "mdi:plus" %} and **Edit dashboard** {% icon "mdi:pencil" %} buttons.
-- A dashboard that is set to **Admin-only** is hidden from all other users. To set this, refer to [Creating a new dashboard](/dashboards/dashboards/#creating-a-new-dashboard).
-- The order of the items in the sidebar, and which of them are hidden, is your personal choice. It is saved with your user account. To change it, refer to [Reorganizing items in the sidebar](/dashboards/dashboards/#reorganizing-items-in-the-sidebar).
+- **Settings** is only shown to [administrators](/home-assistant/docs/configuration/user-configuration/#about-user-accounts). The same is true for the **Add to Home Assistant** {% icon "mdi:plus" %} and **Edit dashboard** {% icon "mdi:pencil" %} buttons.
+- A dashboard that is set to **Admin-only** is hidden from all other users. To set this, refer to [Creating a new dashboard](/home-assistant/dashboards/dashboards/#creating-a-new-dashboard).
+- The order of the items in the sidebar, and which of them are hidden, is your personal choice. It is saved with your user account. To change it, refer to [Reorganizing items in the sidebar](/home-assistant/dashboards/dashboards/#reorganizing-items-in-the-sidebar).
 
 ## Ways to customize a dashboard
 
 You can customize your dashboard using various options:
 
 - 使用不同的卡片类型来可视化数据并控制您的智能家居设备。
-- [主题](/integrations/frontend/#defining-themes)（甚至可以针对单个卡片进行设置）。
-- 覆盖实体的[名称](/dashboards/naming/)和图标。
+- [主题](/home-assistant/integrations/frontend/#defining-themes)（甚至可以针对单个卡片进行设置）。
+- 覆盖实体的[名称](/home-assistant/dashboards/naming/)和图标。
 - 使用来自我们出色社区的自定义卡片。
 
 ## Explore the interactive demo dashboard
@@ -138,14 +138,14 @@ You can customize your dashboard using various options:
 
 ## 开始创建您自己的仪表盘
 
-要创建您自己的仪表盘，请按照[创建新仪表盘](/dashboards/dashboards/#creating-a-new-dashboard)中的步骤操作。
+要创建您自己的仪表盘，请按照[创建新仪表盘](/home-assistant/dashboards/dashboards/#creating-a-new-dashboard)中的步骤操作。
 
 <p class='img'>
-  <img src="/images/dashboards/section_view_rearrange_cards.gif" alt="Editing a dashboard in section view and rearranging cards"/>
+  <img src="/home-assistant/images/dashboards/section_view_rearrange_cards.gif" alt="Editing a dashboard in section view and rearranging cards"/>
   Editing a dashboard in section view and rearranging cards.
 </p>
 
 ## Discuss dashboard
 
 - 欢迎在[前端仓库](https://github.com/home-assistant/frontend/)中提出建议
-- 如需仪表盘方面的帮助，请加入[我们的聊天](/join-chat/)中的 `#frontend` 频道或访问[我们的论坛](https://community.home-assistant.io/c/34)
+- 如需仪表盘方面的帮助，请加入[我们的聊天](/home-assistant/join-chat/)中的 `#frontend` 频道或访问[我们的论坛](https://community.home-assistant.io/c/34)

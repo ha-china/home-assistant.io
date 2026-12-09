@@ -39,7 +39,7 @@ ha_domain: lifx
 
 ## 不支持的设备
 
-LIFX Switch 不受此集成支持，因为它不使用 LIFX LAN 协议。您可以改用 [Matter](/integrations/matter) 集成或 [HomeKit Controller](/integrations/homekit_controller) 集成将其添加到 Home Assistant。详情请参阅 [LIFX Switch](#lifx-switch)。
+LIFX Switch 不受此集成支持，因为它不使用 LIFX LAN 协议。您可以改用 [Matter](/home-assistant/integrations/matter) 集成或 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成将其添加到 Home Assistant。详情请参阅 [LIFX Switch](#lifx-switch)。
 
 {% include integrations/config_flow.md %}
 
@@ -50,7 +50,7 @@ Serial number:
   description: "要添加的灯具的十二位序列号，印在灯具本身上，也显示在 LIFX 应用中。仅填写此项时，Home Assistant 会通过广播寻找应答该序列号的灯具，因此灯具必须位于 Home Assistant 可通过广播到达的网络中。"
 {% endconfiguration_basic %}
 
-Home Assistant 会在[网络配置](/integrations/network)中启用的每个网络上自动发现 LIFX 灯具。如果某个灯具未被发现，您可以手动添加，输入其主机、序列号或两者。如果两者都留空，Home Assistant 会搜索您的网络，并让您从找到的灯具中选择。
+Home Assistant 会在[网络配置](/home-assistant/integrations/network)中启用的每个网络上自动发现 LIFX 灯具。如果某个灯具未被发现，您可以手动添加，输入其主机、序列号或两者。如果两者都留空，Home Assistant 会搜索您的网络，并让您从找到的灯具中选择。
 
 同时提供两者是最直接的方式，因为 Home Assistant 会直接与该地址通信，无需先搜索灯具。只提供主机适用于您不知道序列号的情况；而当灯具位于 Home Assistant 无法通过广播到达的网络时，这两种方式之一是必需的，因为仅凭序列号只能通过广播来解析。
 
@@ -112,26 +112,26 @@ Home Assistant 会在[网络配置](/integrations/network)中启用的每个网�
   - **描述**：设置可见亮度较低时红外 LED 的运行亮度。
   - **选项**：`Disabled`、`25%`、`50%` 或 `100%`
   - **适用于**：LIFX Nightvision 灯具
-  - **备注**：配置实体。在自动化或脚本中，使用 [**Select option**](/actions/select.select_option/) 动作（action）来更改它。
+  - **备注**：配置实体。在自动化或脚本中，使用 [**Select option**](/home-assistant/actions/select.select_option/) 动作（action）来更改它。
 
 - **Mood**
   - **描述**：以 LIFX 应用的方式将应用中的某个 Mood 应用到灯具。
   - **选项**：任何[可用主题](#themes)，以类别和名称显示
   - **适用于**：多分区和矩阵灯具
-  - **备注**：配置实体。它会显示 Home Assistant 通过此选择器或 [**Set mood**](/actions/lifx.set_mood/) 动作应用的 Mood，只要灯具仍显示它。对灯具的任何更改（包括亮度）都会将其设为未知，启动或停止效果也是如此。在 Move 效果运行期间应用 Mood 时它也会保持未知，即使 Move 继续使用该 Mood。Home Assistant 重启后它也是未知的，并且不会跟随在 LIFX 应用中选择的 Mood。
+  - **备注**：配置实体。它会显示 Home Assistant 通过此选择器或 [**Set mood**](/home-assistant/actions/lifx.set_mood/) 动作应用的 Mood，只要灯具仍显示它。对灯具的任何更改（包括亮度）都会将其设为未知，启动或停止效果也是如此。在 Move 效果运行期间应用 Mood 时它也会保持未知，即使 Move 继续使用该 Mood。Home Assistant 重启后它也是未知的，并且不会跟随在 LIFX 应用中选择的 Mood。
 
 - **Theme**
   - **描述**：将内置主题之一涂绘到灯具上。
   - **选项**：任何[可用主题](#themes)，以类别和名称显示。列表还保留[已重命名的主题](#themes)，它们涂绘的是其对应的新主题。
   - **适用于**：多分区和矩阵灯具
-  - **备注**：配置实体。它会显示 Home Assistant 通过此选择器、[**Paint theme**](/actions/lifx.paint_theme/) 动作或 Morph 效果涂绘的主题，只要灯具仍显示它。它在与 **Mood** 相同的情况下变为未知，在 Move 效果运行期间也是如此，即使 Move 是以主题启动的。应用 Mood 会将其设为未知，涂绘主题会将 **Mood** 设为未知。
+  - **备注**：配置实体。它会显示 Home Assistant 通过此选择器、[**Paint theme**](/home-assistant/actions/lifx.paint_theme/) 动作或 Morph 效果涂绘的主题，只要灯具仍显示它。它在与 **Mood** 相同的情况下变为未知，在 Move 效果运行期间也是如此，即使 Move 是以主题启动的。应用 Mood 会将其设为未知，涂绘主题会将 **Mood** 设为未知。
 
 ### 传感器
 
 - **RSSI**
   - **描述**：报告灯具当前的 Wi-Fi 信号强度。
   - **适用于**：所有 LIFX 灯具
-  - **备注**：诊断实体，[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。要使用它，请先启用该实体。Home Assistant 仅在实体启用时才向灯具询问信号强度，从而在每次更新时节省一次请求。单位取决于灯具的固件。
+  - **备注**：诊断实体，[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。要使用它，请先启用该实体。Home Assistant 仅在实体启用时才向灯具询问信号强度，从而在每次更新时节省一次请求。单位取决于灯具的固件。
 
 ### 二元传感器
 
@@ -150,11 +150,11 @@ LIFX 灯具可以运行动画效果。有些效果由 Home Assistant 生成并�
 - 彩色灯具：Color loop、Pulse 和 Stop。
 - 多分区灯具，如 LIFX Z、Beam 和 Neon Flex：Color loop、Move、Pulse 和 Stop。
 - 矩阵灯具，如 LIFX Ceiling、Tile、Candle、Path 和 Tube：Color loop、Flame、Morph、Pulse 和 Stop，运行固件 4 或更高版本的灯具还支持 Sky。
-- LIFX Mirror：矩阵灯具提供的所有效果，外加 [Color sweep](/actions/lifx.effect_colorsweep/)。LIFX 应用将此效果作为 **Makeup Check** 提供，即 Mirror 的 **FX** 按钮的默认动作。
+- LIFX Mirror：矩阵灯具提供的所有效果，外加 [Color sweep](/home-assistant/actions/lifx.effect_colorsweep/)。LIFX 应用将此效果作为 **Makeup Check** 提供，即 Mirror 的 **FX** 按钮的默认动作。
 
 LIFX 手机应用将 Sky 效果拆分为三个独立效果：**Clouds**、**Sunrise** 和 **Sunset**。在 Home Assistant 中，它们是一个带有 **Sky type** 选项的动作。
 
-要以默认设置启动效果，请使用 [**Turn on light**](/actions/light.turn_on/) 动作的 **Effect** 选项：
+要以默认设置启动效果，请使用 [**Turn on light**](/home-assistant/actions/light.turn_on/) 动作的 **Effect** 选项：
 
 {% example %}
 automation: |
@@ -181,11 +181,11 @@ automation: |
 
 该集成包含 369 个预定义主题。除 Library 外的每个类别都与 LIFX 应用中的类别对应，并包含相同的主题。Library 主题是 LIFX 应用中没有的额外主题。
 
-可以使用 [**Paint theme**](/actions/lifx.paint_theme/) 动作将主题涂绘到任何 LIFX 灯具上。多分区或矩阵灯具会将主题在其分区上展开，而单分区灯具会从主题中随机选取一种颜色。
+可以使用 [**Paint theme**](/home-assistant/actions/lifx.paint_theme/) 动作将主题涂绘到任何 LIFX 灯具上。多分区或矩阵灯具会将主题在其分区上展开，而单分区灯具会从主题中随机选取一种颜色。
 
-您也可以在启动 [**Move 效果**](/actions/lifx.effect_move/)或 [**Morph 效果**](/actions/lifx.effect_morph/)时设置主题。要从设备页面手动应用主题，请使用多分区和矩阵灯具具有的 **Theme** 选择实体。
+您也可以在启动 [**Move 效果**](/home-assistant/actions/lifx.effect_move/)或 [**Morph 效果**](/home-assistant/actions/lifx.effect_morph/)时设置主题。要从设备页面手动应用主题，请使用多分区和矩阵灯具具有的 **Theme** 选择实体。
 
-这些主题同时兼作 LIFX 应用的 Moods。[**Set mood**](/actions/lifx.set_mood/) 动作和 **Mood** 选择器以 LIFX 应用的方式应用主题，而 **Paint theme** 则保持 Home Assistant 自己的安排。每个主题下拉菜单都以类别和名称显示每个主题，例如 **Moods > Dream**。
+这些主题同时兼作 LIFX 应用的 Moods。[**Set mood**](/home-assistant/actions/lifx.set_mood/) 动作和 **Mood** 选择器以 LIFX 应用的方式应用主题，而 **Paint theme** 则保持 Home Assistant 自己的安排。每个主题下拉菜单都以类别和名称显示每个主题，例如 **Moods > Dream**。
 
 以下主题可用：
 
@@ -245,7 +245,7 @@ automation: |
 
 ### 自动化：傍晚在天花板灯上显示天空场景
 
-在日落时，在 LIFX Ceiling 灯上启动 Sky 效果，使用缓慢的日落场景。之后若要让灯光恢复正常控制，请使用 [**停止效果**](/actions/lifx.effect_stop/) 动作。
+在日落时，在 LIFX Ceiling 灯上启动 Sky 效果，使用缓慢的日落场景。之后若要让灯光恢复正常控制，请使用 [**停止效果**](/home-assistant/actions/lifx.effect_stop/) 动作。
 
 - **触发器**：日落
 - **动作**：LIFX: Sky effect
@@ -296,11 +296,11 @@ LIFX Ceiling 或 Mirror 的组件实体无法运行效果。请改为在主灯�
 
 ### 矩阵灯上的单个区域
 
-Home Assistant 无法设置矩阵灯（例如 Tile、Ceiling 或 Mirror）上单个区域的颜色。[**设置状态**](/actions/lifx.set_state/) 动作的 **Zones** 选项仅适用于多区域灯。要在矩阵灯上显示多种颜色，请使用 [**绘制主题**](/actions/lifx.paint_theme/) 动作或某种效果。
+Home Assistant 无法设置矩阵灯（例如 Tile、Ceiling 或 Mirror）上单个区域的颜色。[**设置状态**](/home-assistant/actions/lifx.set_state/) 动作的 **Zones** 选项仅适用于多区域灯。要在矩阵灯上显示多种颜色，请使用 [**绘制主题**](/home-assistant/actions/lifx.paint_theme/) 动作或某种效果。
 
 ### HomeKit Accessory Protocol
 
-大多数 LIFX 设备还通过 HomeKit Accessory Protocol（HAP）支持 Apple HomeKit。如果设备尚未通过 Apple 设备添加到 HomeKit，你可以改用 [HomeKit Controller](/integrations/homekit_controller) 集成将其添加到 Home Assistant。
+大多数 LIFX 设备还通过 HomeKit Accessory Protocol（HAP）支持 Apple HomeKit。如果设备尚未通过 Apple 设备添加到 HomeKit，你可以改用 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成将其添加到 Home Assistant。
 
 与该集成相比，HomeKit Controller 提供推送更新、加密通信，并且网络流量明显更少。它还允许你使用该集成不支持的 LIFX 设备。
 
@@ -310,28 +310,28 @@ Home Assistant 无法设置矩阵灯（例如 Tile、Ceiling 或 Mirror）上单
 
 该集成不支持 LIFX Switch。你有另外两种方式将其添加到 Home Assistant。
 
-运行 [固件 4.100](https://support.lifx.com/hc/en-us/articles/34857864915095-Matter-Firmware-Updates-for-LIFX-Devices) 或更高版本的 LIFX Switch 支持通过 Wi-Fi 使用 Matter，因此你可以使用 [Matter](/integrations/matter) 集成添加它。如果该开关已与其他生态系统（例如 Apple Home 或 Google Home）配对，请先使用该应用生成新的配对码，然后再将其添加到 Home Assistant。
+运行 [固件 4.100](https://support.lifx.com/hc/en-us/articles/34857864915095-Matter-Firmware-Updates-for-LIFX-Devices) 或更高版本的 LIFX Switch 支持通过 Wi-Fi 使用 Matter，因此你可以使用 [Matter](/home-assistant/integrations/matter) 集成添加它。如果该开关已与其他生态系统（例如 Apple Home 或 Google Home）配对，请先使用该应用生成新的配对码，然后再将其添加到 Home Assistant。
 
-你也可以将 [HomeKit Controller](/integrations/homekit_controller) 集成用于运行 [固件 3.90](https://support.lifx.com/hc/en-us/articles/14509330704663-Switch-3-90-Update-Legacy-Non-Matter-Firmware) 或更高版本的 LIFX Switch。请先按照 LIFX 文档获取 HomeKit 配对码，因为设置过程中需要用到它。如果你不使用 Apple Home，此选项可以让开关完全保留在 Home Assistant 中。
+你也可以将 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成用于运行 [固件 3.90](https://support.lifx.com/hc/en-us/articles/14509330704663-Switch-3-90-Update-Legacy-Non-Matter-Firmware) 或更高版本的 LIFX Switch。请先按照 LIFX 文档获取 HomeKit 配对码，因为设置过程中需要用到它。如果你不使用 Apple Home，此选项可以让开关完全保留在 Home Assistant 中。
 
-使用 HomeKit Controller 时，开关上的每个按钮都会被发现为[无状态开关](/integrations/homekit_controller#stateless-switches-and-sensors)，而不会作为实体出现在 Home Assistant 中。配置为连接非 LIFX 设备的继电器则会显示为普通开关。
+使用 HomeKit Controller 时，开关上的每个按钮都会被发现为[无状态开关](/home-assistant/integrations/homekit_controller#stateless-switches-and-sensors)，而不会作为实体出现在 Home Assistant 中。配置为连接非 LIFX 设备的继电器则会显示为普通开关。
 
 ## 故障排除
 
 ### 灯未被发现
 
-LIFX 灯通过 LIFX UDP 广播、Zeroconf、HomeKit 和 DHCP 被发现。广播、Zeroconf 和 HomeKit 发现都需要 Home Assistant 在与灯相同的子网上拥有[网络接口](/integrations/network)。
+LIFX 灯通过 LIFX UDP 广播、Zeroconf、HomeKit 和 DHCP 被发现。广播、Zeroconf 和 HomeKit 发现都需要 Home Assistant 在与灯相同的子网上拥有[网络接口](/home-assistant/integrations/network)。
 
 要解决此问题，请尝试以下步骤：
 
-1. 如果你有多个网络接口，请确保在[网络配置](/integrations/network)中启用了与灯位于同一子网的那个接口。
+1. 如果你有多个网络接口，请确保在[网络配置](/home-assistant/integrations/network)中启用了与灯位于同一子网的那个接口。
 2. 如果你的灯位于 Home Assistant 无法直接访问的独立网络上，请改为按主机手动添加每盏灯。仅凭序列号在这里不起作用，因为 Home Assistant 必须通过广播才能解析序列号。
 
 ### LIFX Switch 未被发现
 
 #### 症状："Cannot add pairing as device can no longer be found"
 
-在使用 [HomeKit Controller](/integrations/homekit_controller) 集成添加 LIFX Switch 时，开关未被发现，或设置失败并显示此消息。
+在使用 [HomeKit Controller](/home-assistant/integrations/homekit_controller) 集成添加 LIFX Switch 时，开关未被发现，或设置失败并显示此消息。
 
 #### 描述
 

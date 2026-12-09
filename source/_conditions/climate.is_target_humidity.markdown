@@ -92,7 +92,7 @@ behavior:
   default: any
 for:
   description: >
-    恒温器在条件通过前必须连续满足阈值多长时间。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    恒温器在条件通过前必须连续满足阈值多长时间。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -105,7 +105,7 @@ for:
 ## 须知
 
 - 目标恒温器必须支持目标湿度，并向 Home Assistant 公开目标湿度属性。
-- 此条件检查恒温器的_目标湿度_设定值，而不是房间内实际测量的湿度。要对测量湿度做出反应，请改用[相对湿度](/conditions/humidity.is_value/)条件。
+- 此条件检查恒温器的_目标湿度_设定值，而不是房间内实际测量的湿度。要对测量湿度做出反应，请改用[相对湿度](/home-assistant/conditions/humidity.is_value/)条件。
 {% include conditions/unavailable_targets.md entities="thermostats" %}
 - 目标湿度以百分比表示。有效范围取决于设备，但通常在 30% 到 70% 之间。
 

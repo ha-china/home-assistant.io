@@ -8,7 +8,7 @@ author_twitter: balloob
 categories: Community
 ---
 
-上周，从 [Home Assistant 0.62](/blog/2018/01/27/release-62/) 发布开始，我们改用[社区论坛](https://community.home-assistant.io)来承载博客文章的评论。这样一来，大家可以使用现有的 Home Assistant 社区账号来评论我们的博客文章并相互交流。少了一个需要关注的渠道，用户也更容易随时掌握动态。
+上周，从 [Home Assistant 0.62](/home-assistant/blog/2018/01/27/release-62/) 发布开始，我们改用[社区论坛](https://community.home-assistant.io)来承载博客文章的评论。这样一来，大家可以使用现有的 Home Assistant 社区账号来评论我们的博客文章并相互交流。少了一个需要关注的渠道，用户也更容易随时掌握动态。
 
 此前，我们使用 Disqus 的免费版本为博客提供评论功能。在切换之后，为了保留旧评论，我们决定在较早的博客文章页面上继续保留 Disqus。然而，今天我们决定将其关闭。
 

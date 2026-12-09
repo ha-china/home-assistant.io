@@ -11,7 +11,7 @@ categories:
 - Announcements
 og_image: /images/blog/2021-11-analytics/social.png
 ---
-<img src='/images/blog/2021-11-analytics/social.png' style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/blog/2021-11-analytics/social.png' style='border: 0;box-shadow: none;'>
 
 今天，[Home Assistant Analytics][analytics] 迎来了一个重要的里程碑：已有 100,000 位用户选择加入！
 
@@ -21,7 +21,7 @@ og_image: /images/blog/2021-11-analytics/social.png
 
 _如需查看本文中图表的最新版本，请访问 [Home Assistant Analytics][analytics]_
 
-![折线图，显示活跃安装数随时间增长，达到 100000 个安装。](/images/blog/2021-11-analytics/active-installations.png)
+![折线图，显示活跃安装数随时间增长，达到 100000 个安装。](/home-assistant/images/blog/2021-11-analytics/active-installations.png)
 
 <!--more-->
 
@@ -34,7 +34,7 @@ _如需查看本文中图表的最新版本，请访问 [Home Assistant Analytic
 借助 Home Assistant Analytics 收集的数据，我们可以证明，提供 API 能够在全球范围内拓展他们的市场。
 
 <p class='img'>
-<img src='/images/blog/2021-11-analytics/onboarding-analytics.png'>
+<img src='/home-assistant/images/blog/2021-11-analytics/onboarding-analytics.png'>
 Home Assistant 引导流程中的分析页面截图
 </p>
 
@@ -42,11 +42,11 @@ Home Assistant 引导流程中的分析页面截图
 
 收集的数据还能让我们这些 Home Assistant 开发者了解 Home Assistant 的安装方式，以及我们应该改进哪些方面。正如你在安装方式细分中所看到的，操作系统安装类型遥遥领先，是最受欢迎的。这很合理，因为它是我们推荐的安装类型，也是最易于使用的。它提供完整的 Home Assistant 体验，并且可以完全通过用户界面进行管理。无需文本编辑器、Linux 经验或计算机科学学位。
 
-![安装类型的饼图。操作系统占 66.9%。容器占 17.9%。Supervised 占 10.2%。Core 占 5%。](/images/blog/2021-11-analytics/installation-types.png)
+![安装类型的饼图。操作系统占 66.9%。容器占 17.9%。Supervised 占 10.2%。Core 占 5%。](/home-assistant/images/blog/2021-11-analytics/installation-types.png)
 
 下面的硬件板细分仅适用于操作系统安装类型。Raspberry Pi 系列设备是运行 Home Assistant 最受欢迎的方式，其次是在虚拟机中运行。在虚拟机中运行 Home Assistant 之所以流行，是因为对于家中已有服务器的用户来说，这是我们推荐的方式。
 
-![显示所用硬件板的饼图。Raspberry Pi 4 占 38.8%（32 位和 64 位合计）。虚拟机占 32.9%。](/images/blog/2021-11-analytics/board-breakdown.png)
+![显示所用硬件板的饼图。Raspberry Pi 4 占 38.8%（32 位和 64 位合计）。虚拟机占 32.9%。](/home-assistant/images/blog/2021-11-analytics/board-breakdown.png)
 
 ## 追踪更新情况
 
@@ -54,9 +54,9 @@ Home Assistant 引导流程中的分析页面截图
 
 Home Assistant 只需在界面中单击一下即可更新，如果更新失败或系统随后无法上线，则会自动回滚。这让我们的用户有信心进行更新，从每月新版本发布后用户更新的速度中也能看出这一点：
 
-![version-history](/images/blog/2021-11-analytics/version-history.png)
+![version-history](/home-assistant/images/blog/2021-11-analytics/version-history.png)
 
-![os-breakdown](/images/blog/2021-11-analytics/os-breakdown.png)
+![os-breakdown](/home-assistant/images/blog/2021-11-analytics/os-breakdown.png)
 
 ## 世界各地的 Home Assistant
 
@@ -64,37 +64,37 @@ Home Assistant 只需在界面中单击一下即可更新，如果更新失败�
 
 正如你在地图上所看到的，我们的足迹遍布全球。有些国家只有少数用户，例如尼泊尔有 13 个安装。然而，对于开源项目来说，我们只需要 1 位贡献者帮助把用户界面翻译成他们的母语，就能让该语言的使用者更容易使用。想了解更多关于帮助翻译 Home Assistant 的信息，请[查阅文档](https://developers.home-assistant.io/docs/translations)。
 
-![按各国 Home Assistant 用户数量着色的世界地图](/images/blog/2021-11-analytics/map.png)
+![按各国 Home Assistant 用户数量着色的世界地图](/home-assistant/images/blog/2021-11-analytics/map.png)
 
 ## 集成
 
 用户可以选择加入多个级别的分析。基础级别是关于你如何运行 Home Assistant，但你也可以分享你使用了哪些集成。
 
-当用户浏览各种集成时，这些数据会呈现在 Home Assistant 网站上。它有时会突出显示某些实现了自身用途但受众不大的集成，例如[都柏林公交时刻表](/integrations/dublin_bus_transport/)的集成：
+当用户浏览各种集成时，这些数据会呈现在 Home Assistant 网站上。它有时会突出显示某些实现了自身用途但受众不大的集成，例如[都柏林公交时刻表](/home-assistant/integrations/dublin_bus_transport/)的集成：
 
-![dublin-bus-stats](/images/blog/2021-11-analytics/dublin-bus-stats.png)
+![dublin-bus-stats](/home-assistant/images/blog/2021-11-analytics/dublin-bus-stats.png)
 
 不过，当然更有意思的是最受欢迎的集成。我总是惊讶于 MQTT 在这份榜单上的排名如此之高，也很高兴看到 ESPHome 表现如此出色。
 
 | 排名 | 集成 | 安装数
 | - | - | -
-| 1 | <img src='https://brands.home-assistant.io/_/ffmpeg/icon.png' height='32' style='border: 0; box-shadow: 0'> [FFmpeg](/integrations/ffmpeg/) | 35151 (43.5 %)
-| 2 | <img src='https://brands.home-assistant.io/_/cast/icon.png' height='32' style='border: 0; box-shadow: 0'> [Google Cast](/integrations/cast/) | 33252 (41.2 %)
-| 3 | <img src='https://brands.home-assistant.io/_/mqtt/icon.png' height='32' style='border: 0; box-shadow: 0'> [MQTT](/integrations/mqtt/) | 30338 (37.5 %)
-| 4 | <img src='https://brands.home-assistant.io/_/upnp/icon.png' height='32' style='border: 0; box-shadow: 0'> [UPnP/IGD](/integrations/upnp/) | 22771 (28.2 %)
-| 5 | <img src='https://brands.home-assistant.io/_/google_assistant/icon.png' height='32' style='border: 0; box-shadow: 0'> [Google Assistant](/integrations/google_assistant/) | 16422 (20.3 %)
-| 6 | <img src='https://brands.home-assistant.io/_/esphome/icon.png' height='32' style='border: 0; box-shadow: 0'> [ESPHome](/integrations/esphome/) | 14315 (17.7 %)
-| 7 | <img src='https://brands.home-assistant.io/_/homekit/icon.png' height='32' style='border: 0; box-shadow: 0'> [HomeKit](/integrations/homekit/) | 13705 (17.0 %)
-| 8 | <img src='https://brands.home-assistant.io/_/hue/icon.png' height='32' style='border: 0; box-shadow: 0'> [Philips Hue](/integrations/hue/) | 12592 (15.6 %)
-| 9 | <img src='https://brands.home-assistant.io/_/system_monitor/icon.png' height='32' style='border: 0; box-shadow: 0'> [System Monitor](/integrations/system_monitor/) |	12110 (15.0 %)
-| 10 | <img src='https://brands.home-assistant.io/_/spotify/icon.png' height='32' style='border: 0; box-shadow: 0'> [Spotify](/integrations/spotify/) | 11533 (14.3 %)
+| 1 | <img src='https://brands.home-assistant.io/_/ffmpeg/icon.png' height='32' style='border: 0; box-shadow: 0'> [FFmpeg](/home-assistant/integrations/ffmpeg/) | 35151 (43.5 %)
+| 2 | <img src='https://brands.home-assistant.io/_/cast/icon.png' height='32' style='border: 0; box-shadow: 0'> [Google Cast](/home-assistant/integrations/cast/) | 33252 (41.2 %)
+| 3 | <img src='https://brands.home-assistant.io/_/mqtt/icon.png' height='32' style='border: 0; box-shadow: 0'> [MQTT](/home-assistant/integrations/mqtt/) | 30338 (37.5 %)
+| 4 | <img src='https://brands.home-assistant.io/_/upnp/icon.png' height='32' style='border: 0; box-shadow: 0'> [UPnP/IGD](/home-assistant/integrations/upnp/) | 22771 (28.2 %)
+| 5 | <img src='https://brands.home-assistant.io/_/google_assistant/icon.png' height='32' style='border: 0; box-shadow: 0'> [Google Assistant](/home-assistant/integrations/google_assistant/) | 16422 (20.3 %)
+| 6 | <img src='https://brands.home-assistant.io/_/esphome/icon.png' height='32' style='border: 0; box-shadow: 0'> [ESPHome](/home-assistant/integrations/esphome/) | 14315 (17.7 %)
+| 7 | <img src='https://brands.home-assistant.io/_/homekit/icon.png' height='32' style='border: 0; box-shadow: 0'> [HomeKit](/home-assistant/integrations/homekit/) | 13705 (17.0 %)
+| 8 | <img src='https://brands.home-assistant.io/_/hue/icon.png' height='32' style='border: 0; box-shadow: 0'> [Philips Hue](/home-assistant/integrations/hue/) | 12592 (15.6 %)
+| 9 | <img src='https://brands.home-assistant.io/_/system_monitor/icon.png' height='32' style='border: 0; box-shadow: 0'> [System Monitor](/home-assistant/integrations/system_monitor/) |	12110 (15.0 %)
+| 10 | <img src='https://brands.home-assistant.io/_/spotify/icon.png' height='32' style='border: 0; box-shadow: 0'> [Spotify](/home-assistant/integrations/spotify/) | 11533 (14.3 %)
 
 _完整列表请参见 [Home Assistant Analytics][analytics-integrations]。_
 
 我们发现，提供自动发现的集成表现非常好。这很合理，因为一旦被发现，我们就会提示用户进行设置：
 
 <p class='img'>
-<img src='/images/blog/2021-11-analytics/onboarding-discovery.png'>
+<img src='/home-assistant/images/blog/2021-11-analytics/onboarding-discovery.png'>
 Home Assistant 引导流程中设置集成的截图
 </p>
 

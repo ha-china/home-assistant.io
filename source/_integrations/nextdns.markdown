@@ -52,7 +52,7 @@ Profile:
   - **描述**：显示被阻止的 DNS 查询百分比
 - **DNS-over-HTTP/3 查询**
   - **描述**：显示通过 DNS-over-HTTP/3 进行的 DNS 查询数量
-  - **备注**：此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+  - **备注**：此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 - **DNS-over-HTTP/3 查询比例**
   - **描述**：显示通过 DNS-over-HTTP/3 进行的 DNS 查询百分比
   - **备注**：此实体默认禁用

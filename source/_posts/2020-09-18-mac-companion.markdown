@@ -9,7 +9,7 @@ author_twitter: tbrien88
 categories: Announcements
 og_image: /images/blog/2020-09-18-mac-companion/social.png
 ---
-哇，这个生日周真是精彩纷呈！我们发布了[新的 Supervisor 版本](/blog/2020/09/16/supervisor-joins-the-party)，得益于["What The Heck 月份"](/blog/2020/08/18/the-month-of-what-the-heck/)，还推出了规模最大、最由用户驱动的核心[版本](/blog/2020/09/17/release-115)之一。我们甚至将 [RFID 标签](/blog/2020/09/15/home-assistant-tags)直接带入了 Home Assistant 的核心，但我们还没完！我们还有"One more thing……"
+哇，这个生日周真是精彩纷呈！我们发布了[新的 Supervisor 版本](/home-assistant/blog/2020/09/16/supervisor-joins-the-party)，得益于["What The Heck 月份"](/home-assistant/blog/2020/08/18/the-month-of-what-the-heck/)，还推出了规模最大、最由用户驱动的核心[版本](/home-assistant/blog/2020/09/17/release-115)之一。我们甚至将 [RFID 标签](/home-assistant/blog/2020/09/15/home-assistant-tags)直接带入了 Home Assistant 的核心，但我们还没完！我们还有"One more thing……"
 
 ## 推出适用于 macOS 的 Home Assistant Companion
 
@@ -20,7 +20,7 @@ Home Assistant Companion 是一款全新的 Mac 应用程序，可用于控制�
 _如果你是 Windows 用户，别担心，你可以使用出色的 [IOT Link](https://iotlink.gitlab.io/index.html) 工具将你的电脑集成进来。_
 
 <p class='img'>
-<img src='/images/blog/2020-09-18-mac-companion/render.png' alt='Rendered image of the Home Assistant Lovelace interface running windowed on a 16-inch Mac Book Pro'></a>
+<img src='/home-assistant/images/blog/2020-09-18-mac-companion/render.png' alt='Rendered image of the Home Assistant Lovelace interface running windowed on a 16-inch Mac Book Pro'></a>
 在 16 英寸 MacBook Pro 上运行的 Home Assistant Companion
 </p>
 
@@ -43,7 +43,7 @@ _如果你是 Windows 用户，别担心，你可以使用出色的 [IOT Link](h
 适用于 macOS 的 Home Assistant Companion 已经支持 Big Sur 中的小组件。目前，我们有一个"操作"小组件，最多可容纳八个操作。你还可以创建多个包含不同操作集的小组件。如果你对其他想要的小组件有想法，欢迎前往[社区论坛告诉我们](https://community.home-assistant.io/t/what-kind-of-ios-14-widgets-would-you-like-to-see/211112/14)。
 
 <p class='img'>
-<img src='/images/blog/2020-09-18-mac-companion/actions-widget.png' alt='Screenshot of a large Home Assistant Actions widget in Big Sur'></a>
+<img src='/home-assistant/images/blog/2020-09-18-mac-companion/actions-widget.png' alt='Screenshot of a large Home Assistant Actions widget in Big Sur'></a>
 Big Sur 中的大型 Home Assistant 操作小组件。
 </p>
 
@@ -52,7 +52,7 @@ Big Sur 中的大型 Home Assistant 操作小组件。
 这款 Mac 应用绝对是一款地道的 _Mac_ 应用。应用配置页面已从 Home Assistant 的侧边栏中移除。取而代之的是，配置选项和偏好设置位于菜单栏中，就像其他任何应用一样，所有标准快捷键也都可用（比如用于偏好设置的 `⌘,`）。你甚至可以通过"文件 > 新建"打开多个 Lovelace 窗口。
 
 <p class='img'>
-<img src='/images/blog/2020-09-18-mac-companion/multi_window.png' alt='Screenshot of two Lovelace windows open side-by-side'></a>
+<img src='/home-assistant/images/blog/2020-09-18-mac-companion/multi_window.png' alt='Screenshot of two Lovelace windows open side-by-side'></a>
 你可以同时打开多个 Home Assistant Companion 窗口。
 </p>
 

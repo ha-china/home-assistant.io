@@ -10,7 +10,7 @@ comments: true
 categories: Public-Service-Announcement
 og_image: /images/blog/2025-05-deprecation/art.png
 ---
-<img src='/images/blog/2025-05-deprecation/art.png' style='border: 0;box-shadow: none;' alt="Deprecating Core and Supervised installation methods, and 32-bit systems">
+<img src='/home-assistant/images/blog/2025-05-deprecation/art.png' style='border: 0;box-shadow: none;' alt="Deprecating Core and Supervised installation methods, and 32-bit systems">
 
 我们今天正式弃用两种安装方法和三种旧版 CPU 架构。我们一直努力让 Home Assistant 几乎能在任何设备上运行，但有时为了推动项目向前发展，我们必须做出艰难的决定。尽管这些变更只会影响一小部分 Home Assistant 用户，我们仍希望尽一切努力，让可能需要迁移的用户能够轻松完成迁移。
 
@@ -45,7 +45,7 @@ og_image: /images/blog/2025-05-deprecation/art.png
 
 ### Core 和 Supervised
 
-<p class='img'><img src='/images/blog/2025-05-deprecation/analytics.png' alt="OS and Container represent the vast majority of installation methods">来自我们的 <a href="https://analytics.home-assistant.io/">选择性加入的分析数据</a></p>
+<p class='img'><img src='/home-assistant/images/blog/2025-05-deprecation/analytics.png' alt="OS and Container represent the vast majority of installation methods">来自我们的 <a href="https://analytics.home-assistant.io/">选择性加入的分析数据</a></p>
 
 Core 和 Supervised 安装方法不仅对用户来说安装和维护复杂——对 Home Assistant 团队来说支持起来也很有挑战。过去，在 Home Assistant 开发之外，运行这些安装方法有一些令人信服的理由，但对大多数人来说，这些理由正在消失。Home Assistant OS 功能强大，拥有丰富的附加组件生态系统，同时也很容易在虚拟机中运行。Container 的采用已成为主流，如今广泛可用，而且系统也拥有更多资源来运行它们。我们逐年看到 Core 和 Supervised 安装占比的下降（目前分别为 2.5% 和 3.3%）。
 
@@ -67,7 +67,7 @@ Core 和 Supervised 安装方法不仅对用户来说安装和维护复杂——
 
 ## 检查您是否受到影响
 
-<p class='img'><img src='/images/blog/2025-05-deprecation/system-information.png' alt="what the system information dialog looks like">蓝色箭头显示您的安装类型，红色箭头显示架构。</p>
+<p class='img'><img src='/home-assistant/images/blog/2025-05-deprecation/system-information.png' alt="what the system information dialog looks like">蓝色箭头显示您的安装类型，红色箭头显示架构。</p>
 
 如果您不确定自己运行的是哪种**安装方法**：
 
@@ -80,9 +80,9 @@ Core 和 Supervised 安装方法不仅对用户来说安装和维护复杂——
 
 ## 如何迁移
 
-<p class='img'><img src='/images/blog/2025-05-deprecation/methods.png' alt="Installation methods and their functionality">绿色为保留，红色为弃用。</p>
+<p class='img'><img src='/home-assistant/images/blog/2025-05-deprecation/methods.png' alt="Installation methods and their functionality">绿色为保留，红色为弃用。</p>
 
-如果您已经有一段时间没有迁移过 Home Assistant 系统了，那么过去几年已经有了很多改进。切换系统非常简单：[创建备份](/common-tasks/general/#backups)、下载它，然后在新系统初始化期间[恢复](/common-tasks/general/#restoring-a-backup)它（使用异地备份的 Home Assistant Link（前身为 Home Assistant Cloud）订阅者可以[仅凭密码](/blog/2025/04/02/release-20254/#onboarding-with-a-home-assistant-link-backup)恢复）。现在每种 Home Assistant 安装方法都支持备份，而且无论架构差异如何，您都可以将任何方法的备份恢复到另一种方法上。在许多情况下，恢复成功后几乎不需要再做其他事情（[这让网上的折腾爱好者颇为失望](https://www.reddit.com/r/homeassistant/comments/1kdip17/are_you_kidding_me/)）。我们的文档中有一份完整的指南列表，介绍[如何在不同硬件上安装 Home Assistant](/installation/)。
+如果您已经有一段时间没有迁移过 Home Assistant 系统了，那么过去几年已经有了很多改进。切换系统非常简单：[创建备份](/home-assistant/common-tasks/general/#backups)、下载它，然后在新系统初始化期间[恢复](/home-assistant/common-tasks/general/#restoring-a-backup)它（使用异地备份的 Home Assistant Link（前身为 Home Assistant Cloud）订阅者可以[仅凭密码](/home-assistant/blog/2025/04/02/release-20254/#onboarding-with-a-home-assistant-link-backup)恢复）。现在每种 Home Assistant 安装方法都支持备份，而且无论架构差异如何，您都可以将任何方法的备份恢复到另一种方法上。在许多情况下，恢复成功后几乎不需要再做其他事情（[这让网上的折腾爱好者颇为失望](https://www.reddit.com/r/homeassistant/comments/1kdip17/are_you_kidding_me/)）。我们的文档中有一份完整的指南列表，介绍[如何在不同硬件上安装 Home Assistant](/home-assistant/installation/)。
 
 在考虑迁移到其他安装方法之前，您始终可以选择保持现状。即使它不再受 Home Assistant 项目支持，也不意味着您不能像今天这样继续运行它。这个选择权在您手中。
 

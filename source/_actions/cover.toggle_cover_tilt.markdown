@@ -50,7 +50,7 @@ action: |
 ## 了解更多
 
 - 此动作仅适用于支持倾斜的卷帘实体（entity）。
-- 有些卷帘有两个关闭的倾斜位置：0 和 100。此动作可以从其中任一位置打开叶片。详情请参阅[倾斜位置](/integrations/cover/#tilt-positions)。
+- 有些卷帘有两个关闭的倾斜位置：0 和 100。此动作可以从其中任一位置打开叶片。详情请参阅[倾斜位置](/home-assistant/integrations/cover/#tilt-positions)。
 
 {% include actions/try_it.md %}
 

@@ -48,7 +48,7 @@ value:
 ## 了解更多
 
 - 数字和标点符号等非字母字符将原样保留。
-- 要进行不区分大小写的比较，请对两侧使用相同的过滤器（[`upper`](/template-functions/upper/) 或 [`lower`](/template-functions/lower/)）进行转换，而不要混用。
+- 要进行不区分大小写的比较，请对两侧使用相同的过滤器（[`upper`](/home-assistant/template-functions/upper/) 或 [`lower`](/home-assistant/template-functions/lower/)）进行转换，而不要混用。
 
 {% include template_functions/try_it.md %}
 

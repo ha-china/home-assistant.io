@@ -10,7 +10,7 @@ toc: false
 
 以下是一些不错的起点：
 
- - 阅读入门指南的[后续步骤](/getting-started/configuration/)，例如创建备份或设置网络存储。
+ - 阅读入门指南的[后续步骤](/home-assistant/getting-started/configuration/)，例如创建备份或设置网络存储。
  - 在[我们的论坛]或[我们的聊天室]中参与讨论。
  - 浏览你能想到的几乎所有 Home Assistant 主题的[视频教程]。
 

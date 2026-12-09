@@ -10,13 +10,13 @@ related:
 **NSW Rural Fire Service Incidents** {% term integration %}（集成）可让您集成由 [NSW Rural Fire Service](https://www.rfs.nsw.gov.au/fire-information/fires-near-me) 提供的 GeoJSON 源，其中包含有关丛林火灾、草地火灾、危险物品削减（hazard reductions）等的信息。它会从源中检索事件，并根据与 Home Assistant 位置的距离进行筛选，显示这些事件的信息。
 
 <p class='img'>
-  <img src='/images/screenshots/nsw-rural-fire-service-feed-entities.png' />
+  <img src='/home-assistant/images/screenshots/nsw-rural-fire-service-feed-entities.png' />
 </p>
 
 实体（entity）会在每次从源更新时自动生成、更新和删除。每个实体都定义了纬度和经度，并会自动显示在地图上。以公里为单位的距离可作为每个实体的状态（state）。
 
 <p class='img'>
-  <img src='/images/screenshots/nsw-rural-fire-service-feed-map.png' />
+  <img src='/home-assistant/images/screenshots/nsw-rural-fire-service-feed-map.png' />
 </p>
 
 例如，您可以使用实体的信息，根据火灾事件的接近程度和严重程度来触发动作。如果您的所在区域发生火灾，您可以设置自动化（automation）来关闭窗户、启动洒水装置，或提醒自己清理排水沟。

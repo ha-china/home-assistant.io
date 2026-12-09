@@ -17,8 +17,8 @@ related:
 
 **CalDAV** {% term integration %} 允许您将 WebDAV 日历连接到 Home Assistant，作为以下实体（entity）类型之一：
 
-- 一个[日历](/integrations/calendar)实体，可根据事件名称或描述等条件，基于事件的开始或结束来触发自动化（automation）。
-- 一个 [todo](/integrations/todo) 实体，用于跟踪待办列表中活跃项目的数量。
+- 一个[日历](/home-assistant/integrations/calendar)实体，可根据事件名称或描述等条件，基于事件的开始或结束来触发自动化（automation）。
+- 一个 [todo](/home-assistant/integrations/todo) 实体，用于跟踪待办列表中活跃项目的数量。
 
 WebDAV 实体大约每 15 分钟更新一次。
 
@@ -163,7 +163,7 @@ verify_ssl:
 
 ## 已取消的事件
 
-CalDAV 服务器会将已取消的事件保留在日历中而不是删除它。Home Assistant 会将其排除在外：它不会出现在日历中，不会改变日历实体的状态，也不会触发[日历自动化](/integrations/calendar/#automation)。
+CalDAV 服务器会将已取消的事件保留在日历中而不是删除它。Home Assistant 会将其排除在外：它不会出现在日历中，不会改变日历实体的状态，也不会触发[日历自动化](/home-assistant/integrations/calendar/#automation)。
 
 ## 日历事件自动化
 
@@ -173,7 +173,7 @@ CalDAV 服务器会将已取消的事件保留在日历中而不是删除它。H
 - 在*任何事件开始前 5 分钟*发送通知
 - 在名为 *Exercise* 的事件*结束* *30 分钟后*停止媒体播放器。
 
-有关概述，请参阅[日历自动化](/integrations/calendar#automation)，并阅读有关[日历触发器变量](/docs/automation/trigger-data/#calendar-triggers)的更多信息，了解您可以在条件或动作中使用的信息，例如事件的 `summary`、`description`、`location` 等。
+有关概述，请参阅[日历自动化](/home-assistant/integrations/calendar#automation)，并阅读有关[日历触发器变量](/home-assistant/docs/automation/trigger-data/#calendar-triggers)的更多信息，了解您可以在条件或动作中使用的信息，例如事件的 `summary`、`description`、`location` 等。
 
 ## 日历实体属性
 
@@ -193,7 +193,7 @@ CalDAV 服务器会将已取消的事件保留在日历中而不是删除它。H
 
 ## 待办实体
 
-todo 实体表示待办列表中未完成项目的数量。详情以及可在自动化中使用的可用动作，请参阅 [todo 集成](/integrations/todo)文档。
+todo 实体表示待办列表中未完成项目的数量。详情以及可在自动化中使用的可用动作，请参阅 [todo 集成](/home-assistant/integrations/todo)文档。
 
 ## 故障排除
 

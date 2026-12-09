@@ -41,7 +41,7 @@ ha_domain: withings
 
 {% details "I have manually disabled My Home Assistant" %}
 
-如果你的安装中没有 [My Home Assistant](/integrations/my)，
+如果你的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
 你可以使用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 在开始设置或重新认证之前，请在浏览器中使用 `<HOME_ASSISTANT_URL>` 打开 Home Assistant。该地址必须与在 Withings 注册的地址一致，包括 `https://`、主机名以及任何端口号。
@@ -110,17 +110,17 @@ Home Assistant 优先使用 **Internet** URL，并回退到 **Local Network** UR
 
 ### 基础代谢率
 
-**基础代谢率**（Basal metabolic rate）传感器以千卡/天（kcal/day）为单位显示你在静息状态下估计的每日能量需求。它[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，并且仅在 Withings 返回此测量值时才会创建。
+**基础代谢率**（Basal metabolic rate）传感器以千卡/天（kcal/day）为单位显示你在静息状态下估计的每日能量需求。它[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，并且仅在 Withings 返回此测量值时才会创建。
 
 Withings 列出基础代谢率需要其 Advanced Biomarkers API 计划。有关支持的设备和 API 可用性，请参阅 [Withings 可用的健康数据](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/)。
 
 ### 代谢年龄
 
-**代谢年龄**（Metabolic age）传感器以年为单位显示 Withings 为你估计的代谢年龄。它[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，并且仅在 Withings 返回此测量值时才会创建。要了解哪些设备可以测量它，请参阅 [Withings 可用的健康数据](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/)。
+**代谢年龄**（Metabolic age）传感器以年为单位显示 Withings 为你估计的代谢年龄。它[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，并且仅在 Withings 返回此测量值时才会创建。要了解哪些设备可以测量它，请参阅 [Withings 可用的健康数据](https://developer.withings.com/developer-guide/v3/data-api/all-available-health-data/)。
 
 ### 默认禁用的睡眠传感器
 
-以下睡眠传感器显示你昨晚睡眠的数据。它们[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。与所有睡眠传感器一样，只有在最近一天内有睡眠数据时才会创建它们。
+以下睡眠传感器显示你昨晚睡眠的数据。它们[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。与所有睡眠传感器一样，只有在最近一天内有睡眠数据时才会创建它们。
 
 - **总睡眠时间**（Total sleep time）：你睡了多久，以小时为单位。
 - **在床时间**（Time in bed）：你在床上的时间，以小时为单位。

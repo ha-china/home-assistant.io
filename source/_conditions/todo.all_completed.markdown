@@ -57,7 +57,7 @@ behavior:
 for:
   description: >
     待办列表必须保持完成状态多长时间条件才通过。
-    接受时长值，例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    接受时长值，例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,7 +71,7 @@ for:
 
 - 当待办列表的状态为 `0` 时，即认为该列表已完成，这意味着没有剩余的未完成项。
 {% include conditions/unavailable_targets.md entities="to-do lists" %}
-- 如果你想检查某个列表是否仍有特定数量的未完成项，请改用[未完成的待办事项](/conditions/todo.incomplete/)。
+- 如果你想检查某个列表是否仍有特定数量的未完成项，请改用[未完成的待办事项](/home-assistant/conditions/todo.incomplete/)。
 
 {% include conditions/try_it.md %}
 

@@ -74,7 +74,7 @@ title:
 - 此动作以 notify 实体为目标。如果某个集成仍然只提供旧版 notify 动作，请改用该集成的动作。
 - **标题**字段仅对支持标题的 notify 实体可用。如果目标不支持标题，Home Assistant 将发送不带标题的消息。
 - 消息发送后，notify 实体的状态会更新为消息最后一次发送的日期和时间。
-- 如果想在 Home Assistant 界面中显示通知，请使用[发送持久通知](/actions/notify.persistent_notification/)。
+- 如果想在 Home Assistant 界面中显示通知，请使用[发送持久通知](/home-assistant/actions/notify.persistent_notification/)。
 
 {% include actions/try_it.md %}
 

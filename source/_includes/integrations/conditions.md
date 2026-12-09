@@ -12,10 +12,10 @@
     {{ cnd.description }}
 {% endfor %}
 
-要查看所有集成中每个条件的概览，请参阅[条件参考](/conditions/)。
+要查看所有集成中每个条件的概览，请参阅[条件参考](/home-assistant/conditions/)。
 
 {% else %}
 
-此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/conditions/)。
+此集成尚未提供任何有文档记录的条件。有关来自其他集成的条件，请参阅[条件参考](/home-assistant/conditions/)。
 
 {% endif %}

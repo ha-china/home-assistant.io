@@ -11,9 +11,9 @@ categories:
 og_image: /images/blog/2018-03-0.65/entity-registry-name.gif
 ---
 
-<a href='/integrations/#version/0.65'><img src='/images/blog/2018-03-0.65/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.65'><img src='/home-assistant/images/blog/2018-03-0.65/components.png' style='border: 0;box-shadow: none;'></a>
 
-0.65 版本已经发布，哇，它真是太棒了。首先，如果您错过了之前的版本说明和[公告](/blog/2017/10/06/deprecating-python-3.4-support/)：**从本版本开始，Home Assistant 已放弃对 Python 3.4 的支持。最低支持的版本现在是 Python 3.5.3。** 如果您使用的是 Hass.io 或 Docker，您将自动运行最新最好的版本。如果您使用的是较旧的 Hassbian 安装或自己搭建的 Linux 环境，则需要至少升级到 Python 3.5.3。
+0.65 版本已经发布，哇，它真是太棒了。首先，如果您错过了之前的版本说明和[公告](/home-assistant/blog/2017/10/06/deprecating-python-3.4-support/)：**从本版本开始，Home Assistant 已放弃对 Python 3.4 的支持。最低支持的版本现在是 Python 3.5.3。** 如果您使用的是 Hass.io 或 Docker，您将自动运行最新最好的版本。如果您使用的是较旧的 Hassbian 安装或自己搭建的 Linux 环境，则需要至少升级到 Python 3.5.3。
 
 ## 实体命名
 
@@ -23,7 +23,7 @@ _此功能与实体注册表一样，仅适用于为其实体提供唯一 ID 的
 
 <p class='img'>
   <img
-    src='/images/blog/2018-03-0.65/entity-registry-name.gif'
+    src='/home-assistant/images/blog/2018-03-0.65/entity-registry-name.gif'
     alt='Screencap of interaction with the UI to override the name of a light.'>
   新的实体注册表设置页面实际运行效果。
 </p>
@@ -48,7 +48,7 @@ sensor:
 
 <p class='img'>
   <img
-    src='/images/blog/2018-03-0.65/filter-example.png'
+    src='/home-assistant/images/blog/2018-03-0.65/filter-example.png'
     alt='Chart showing a humidity sensor with a lot of spikes and a smooth graph produced by the new filter sensor.'>
   图表同时显示了输入传感器和过滤传感器的输出。
 </p>
@@ -75,7 +75,7 @@ HomeKit 又得到了一些升级。我们添加了对华氏温度传感器、警
 
 ## 对话组件的可选词
 
-[对话组件](/integrations/conversation/)一直是语音控制房屋的绝佳入门。它背后没有热词检测或强大的语言引擎，但它很好地展示了可能实现的功能。从本版本开始，随着可选词的引入，它将变得更加强大一些。要将一个词标记为可选，请将其用方括号括起来：`Change the light to [the color] {color}`。
+[对话组件](/home-assistant/integrations/conversation/)一直是语音控制房屋的绝佳入门。它背后没有热词检测或强大的语言引擎，但它很好地展示了可能实现的功能。从本版本开始，随着可选词的引入，它将变得更加强大一些。要将一个词标记为可选，请将其用方括号括起来：`Change the light to [the color] {color}`。
 
 ```yaml
 # Example configuration.yaml entry
@@ -93,7 +93,7 @@ intent_script:
 
 <p class='img'>
   <img
-    src='/images/blog/2018-03-0.65/voice-commands.png'
+    src='/home-assistant/images/blog/2018-03-0.65/voice-commands.png'
     alt='Screenshot of the frontend with the conversation panel open.'>
   通过对话组件与 Home Assistant 进行对话。
 </p>
@@ -180,7 +180,7 @@ intent_script:
 <!--more-->
 ## 向后不兼容的更改
 
-- Insteon PLM：如果您在 configuration.yaml 文件中创建了平台覆盖，以将您的 INSTEON 设备映射到不同的 Home Assistant 平台，则该映射将不再生效。请参阅 [insteon_plm 文档](/integrations/insteon/)中新的设备覆盖功能。（[@teharris1] - [#12534]）（[insteon_plm docs]）（[binary_sensor.insteon_plm docs]）（[fan.insteon_plm docs]）（[light.insteon_plm docs]）（[sensor.insteon_plm docs]）（[switch.insteon_plm docs]）（breaking change）
+- Insteon PLM：如果您在 configuration.yaml 文件中创建了平台覆盖，以将您的 INSTEON 设备映射到不同的 Home Assistant 平台，则该映射将不再生效。请参阅 [insteon_plm 文档](/home-assistant/integrations/insteon/)中新的设备覆盖功能。（[@teharris1] - [#12534]）（[insteon_plm docs]）（[binary_sensor.insteon_plm docs]）（[fan.insteon_plm docs]）（[light.insteon_plm docs]）（[sensor.insteon_plm docs]）（[switch.insteon_plm docs]）（breaking change）
 - AirVisual 的空气质量指数单位是 AQI（空气质量指数），而不是 PSI（每平方英寸压力）。（[@chilicheech] - [#12730]）（[sensor.airvisual docs]）（breaking change）
 - TekSavvy 传感器：高峰上传用量的传感器实体 ID 以前是 `sensor.teksavvy_on_peak_upload_`，现已更改为 `sensor.teksavvy_on_peak_upload`。`usage` 标题在 GB 和 % 用量之间共享，因此是不确定的。因此 % 用量的实体 ID 已更改为 `sensor.teksavvy_usage_ratio`（[@mikeodr] - [#12325]）（breaking change）
 - Egardia 重新设计 - 通用组件和传感器支持（[@jeroenterheerdt] - [#11994]）（[egardia docs]）（[alarm_control_panel.egardia docs]）（[binary_sensor.egardia docs]）（breaking change）（new-platform）

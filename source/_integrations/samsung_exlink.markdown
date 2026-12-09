@@ -60,7 +60,7 @@ TV generation:
 
 ### 遥控器
 
-此集成还会为电视创建一个遥控器实体。您可以使用它打开或关闭电视，或通过 [**Send remote command**](/actions/remote.send_command/) 动作发送一个或多个遥控器按键命令。请使用 Samsung ExLink 按键名称，例如 `KEY_HOME` 或 `KEY_VOLUP`。完整列表请参阅 [samsung-exlink 库中的按键名称](https://github.com/home-assistant-libs/samsung-exlink/blob/main/src/samsung_exlink/const.py)。某个按键是否有效取决于您的电视型号。
+此集成还会为电视创建一个遥控器实体。您可以使用它打开或关闭电视，或通过 [**Send remote command**](/home-assistant/actions/remote.send_command/) 动作发送一个或多个遥控器按键命令。请使用 Samsung ExLink 按键名称，例如 `KEY_HOME` 或 `KEY_VOLUP`。完整列表请参阅 [samsung-exlink 库中的按键名称](https://github.com/home-assistant-libs/samsung-exlink/blob/main/src/samsung_exlink/const.py)。某个按键是否有效取决于您的电视型号。
 
 遥控器实体的状态跟随电视报告的电源状态。当串口连接丢失时，它将变为不可用。
 

@@ -9,11 +9,11 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2024-08-yellow-lineup/art.jpg
 ---
-<p class='img'><img src='/images/blog/2024-08-yellow-lineup/art.jpg' style='border: 0;box-shadow: none;' alt="Home Assistant Yellow and packaging">完全组装好的 Home Assistant Yellow，附带额外（不含）的 NVMe 存储和 Z-Wave GPIO 模块</p>
+<p class='img'><img src='/home-assistant/images/blog/2024-08-yellow-lineup/art.jpg' style='border: 0;box-shadow: none;' alt="Home Assistant Yellow and packaging">完全组装好的 Home Assistant Yellow，附带额外（不含）的 NVMe 存储和 Z-Wave GPIO 模块</p>
 
 **TL;DR：** 我们现在只以套件形式销售 Home Assistant Yellow，需要单独购买 CM4。Home Assistant Green 是最适合初学者的即插即用选择。
 
-让更多人使用 Home Assistant 的一个重要环节是提供出色的专用硬件。我们的目标是提供让入门 Home Assistant 比以往更轻松的硬件，同时为高级用户提供有吸引力的选择。2022 年，我们开始发售 [Home Assistant Yellow](/yellow/)，我很高兴地说，到了 2024 年，它仍然是我们旗舰级的硬件产品。我们相信这款可扩展的小型强劲设备还有很长的生命周期，这也是我们正在精简硬件产品线、使其未来定位更清晰的原因。
+让更多人使用 Home Assistant 的一个重要环节是提供出色的专用硬件。我们的目标是提供让入门 Home Assistant 比以往更轻松的硬件，同时为高级用户提供有吸引力的选择。2022 年，我们开始发售 [Home Assistant Yellow](/home-assistant/yellow/)，我很高兴地说，到了 2024 年，它仍然是我们旗舰级的硬件产品。我们相信这款可扩展的小型强劲设备还有很长的生命周期，这也是我们正在精简硬件产品线、使其未来定位更清晰的原因。
 
 我们现在只以套件形式销售 Home Assistant Yellow，并已停止生产 Home Assistant Yellow Standard（我们预装了 CM4 和 Home Assistant 的预组装版本）。请放心，由于 Home Assistant Yellow Standard 的硬件与我们的套件完全相同，它将继续获得同样的支持和软件更新。套件将继续提供带或不带以太网供电（PoE）的版本。
 
@@ -23,17 +23,17 @@ og_image: /images/blog/2024-08-yellow-lineup/art.jpg
 
 ## 背景
 
-在推出 Home Assistant Yellow 时，我们的设计就考虑了可扩展性。它内置 Zigbee/Thread 无线电模块、用于更强大存储的 M.2 插槽，以及用于增加更多连接性的 USB 接口（例如添加我们未来的 [Z-Wave 设备](/blog/2024/06/12/roadmap-2024h1/#next-priority-home-assistant-connect-hardware-for-z-wave)）。最重要的是，你可以通过更换 Raspberry Pi Compute Module 4（CM4）来改变设备的核心规格。这使用户能够增加 RAM、添加 eMMC 存储，甚至添加内置的 Wi-Fi/蓝牙。
+在推出 Home Assistant Yellow 时，我们的设计就考虑了可扩展性。它内置 Zigbee/Thread 无线电模块、用于更强大存储的 M.2 插槽，以及用于增加更多连接性的 USB 接口（例如添加我们未来的 [Z-Wave 设备](/home-assistant/blog/2024/06/12/roadmap-2024h1/#next-priority-home-assistant-connect-hardware-for-z-wave)）。最重要的是，你可以通过更换 Raspberry Pi Compute Module 4（CM4）来改变设备的核心规格。这使用户能够增加 RAM、添加 eMMC 存储，甚至添加内置的 Wi-Fi/蓝牙。
 
 所有这些可扩展性都很棒，但我们发现许多用户希望有更简单直接的方式来开始使用 Home Assistant。这就是我们创建 Home Assistant Yellow Standard 版本的原因，它包含一块已将 Home Assistant 预装到板上的 CM4——与我们的套件不同，无需任何组装。这意味着你只需插上网线和电源，就可以立即开始使用。
 
 ### Green 遇上 Yellow
 
-时间来到 2023 年，为了打造一个更实惠的入门选择，我们推出了 [Home Assistant Green](/green/)。它不仅价格更低，还更好地承担了 Home Assistant Yellow Standard 曾经扮演的即插即用角色。从时间上看，2021 年和 2022 年并不是采购 Raspberry Pi 产品（包括 CM4）的轻松时期。我们从这类产品额外的供应链复杂性中学到了一些重要教训，这也影响了我们设计 Green 时的思路。最终，Home Assistant Green 作为更好的初学者选择，促使我们停止了 Standard 的生产。虽然 Home Assistant Yellow Standard 目前在各大零售商处已缺货，但它将继续获得支持。
+时间来到 2023 年，为了打造一个更实惠的入门选择，我们推出了 [Home Assistant Green](/home-assistant/green/)。它不仅价格更低，还更好地承担了 Home Assistant Yellow Standard 曾经扮演的即插即用角色。从时间上看，2021 年和 2022 年并不是采购 Raspberry Pi 产品（包括 CM4）的轻松时期。我们从这类产品额外的供应链复杂性中学到了一些重要教训，这也影响了我们设计 Green 时的思路。最终，Home Assistant Green 作为更好的初学者选择，促使我们停止了 Standard 的生产。虽然 Home Assistant Yellow Standard 目前在各大零售商处已缺货，但它将继续获得支持。
 
 ## 对比
 
-<p class='img'><img src='/images/blog/2024-08-yellow-lineup/green-meets-yellow.jpg' style='border: 0;box-shadow: none;' alt="Home Assistant Green and Yellow compared">Home Assistant Green 与 Yellow 对比——可以看出它们大小相仿</p>
+<p class='img'><img src='/home-assistant/images/blog/2024-08-yellow-lineup/green-meets-yellow.jpg' style='border: 0;box-shadow: none;' alt="Home Assistant Green and Yellow compared">Home Assistant Green 与 Yellow 对比——可以看出它们大小相仿</p>
 如果你已经决定购买官方 Home Assistant 硬件，但不知道从何入手，这里有一个简单的对比，帮助你在 Green 和 Yellow 之间做出选择。
 
 <br><br>
@@ -68,7 +68,7 @@ og_image: /images/blog/2024-08-yellow-lineup/art.jpg
     </tr>
     <tr>
       <td><b>内置 Zigbee/Thread</b></td>
-      <td>无 <p>（可通过 <a href="/connectzbt1/">Home Assistant Connect ZBT-1</a> 添加）</p></td>
+      <td>无 <p>（可通过 <a href="/home-assistant/connectzbt1/">Home Assistant Connect ZBT-1</a> 添加）</p></td>
       <td>有 <p>（板载 <a href="https://yellow.home-assistant.io/guides/about-firmware-options/">Zigbee 3.0 / Thread</a>）</p></td>
     </tr>
     <tr>
@@ -106,8 +106,8 @@ og_image: /images/blog/2024-08-yellow-lineup/art.jpg
     </tr>
     <tr>
       <td><b>更多信息</b></td>
-      <td><a href="/green/">了解更多关于 Home Assistant Green 的信息</a></td>
-      <td><a href="/yellow/">了解更多关于 Home Assistant Yellow 的信息</a></td>
+      <td><a href="/home-assistant/green/">了解更多关于 Home Assistant Green 的信息</a></td>
+      <td><a href="/home-assistant/yellow/">了解更多关于 Home Assistant Yellow 的信息</a></td>
     </tr>
   </tbody>
 </table>

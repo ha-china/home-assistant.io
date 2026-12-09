@@ -8,7 +8,7 @@ related_actions:
   - google_travel_time.get_travel_times
 ---
 
-**Google Maps Travel Time: Get transit times**（获取公交出行时间）动作使用公共交通检索两个地点之间的路线备选方案和出行时间，并将其作为响应数据返回。如果是驾车、步行或骑行，请改用 [Get travel times](/actions/google_travel_time.get_travel_times/) 动作。
+**Google Maps Travel Time: Get transit times**（获取公交出行时间）动作使用公共交通检索两个地点之间的路线备选方案和出行时间，并将其作为响应数据返回。如果是驾车、步行或骑行，请改用 [Get travel times](/home-assistant/actions/google_travel_time.get_travel_times/) 动作。
 
 此动作不针对实体（entity）。相反，您需要选择要使用的 Google Maps Travel Time 配置条目，并提供起点和终点。
 

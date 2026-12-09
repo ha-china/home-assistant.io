@@ -14,7 +14,7 @@ ha_domain: python_script
 | `time`     | 受限访问的 stdlib `time`。                                                                                             |
 | `datetime` | 受限访问的 stdlib `datetime`。                                                                                         |
 | `dt_util`  | ` homeassistant.util.dt` 模块。                                                                                                       |
-| `output`   | 一个空字典。添加条目以返回数据，作为 [`response_variable`](/docs/automation/action/#action-response-data)。 |
+| `output`   | 一个空字典。添加条目以返回数据，作为 [`response_variable`](/home-assistant/docs/automation/action/#action-response-data)。 |
 
 其他导入如 `min`、`max` 可作为内置函数使用。有关脚本内可用对象的最新信息，请参阅 [python_script](https://github.com/home-assistant/core/blob/dev/homeassistant/components/python_script/__init__.py) 源代码。
   
@@ -24,7 +24,7 @@ ha_domain: python_script
 
 {% note %}
  - 此集成无法使用 Python 导入。如果您想编写更高级的脚本，可以查看 [AppDaemon](https://appdaemon.readthedocs.io/en/latest/) 或 [pyscript](https://github.com/custom-components/pyscript)
- - 无法将您的脚本作为按钮添加到仪表盘上。一种解决方法是创建一个[辅助按钮](/integrations/input_button/)，并创建一个自动化，在按钮状态改变时运行您的脚本。
+ - 无法将您的脚本作为按钮添加到仪表盘上。一种解决方法是创建一个[辅助按钮](/home-assistant/integrations/input_button/)，并创建一个自动化，在按钮状态改变时运行您的脚本。
 {% endnote %}
 
 ## 编写您的第一个脚本、读取输入并记录活动
@@ -61,7 +61,7 @@ data:
 
 {% tip %}
 
-运行此脚本在屏幕上不会显示任何输出，但它会以 `info` 级别记录日志。您必须至少为 `info` 级别启用 [Logger](/integrations/logger/)。
+运行此脚本在屏幕上不会显示任何输出，但它会以 `info` 级别记录日志。您必须至少为 `info` 级别启用 [Logger](/home-assistant/integrations/logger/)。
 
 您的 {% term "`configuration.yaml`" %} 应包含类似以下内容。
 
@@ -133,7 +133,7 @@ current_forecast = hass.services.call("weather", "get_forecasts", service_data, 
 
 ## 返回数据
 
-Python 脚本本身也可以返回数据。只需在您的 `python_script` 中向 `output` 变量添加条目，整个字典就会被返回。这些数据可以在自动化中使用，通过 [`response_variable`](/docs/automation/action/#action-response-data) 根据命令结果执行操作。
+Python 脚本本身也可以返回数据。只需在您的 `python_script` 中向 `output` 变量添加条目，整个字典就会被返回。这些数据可以在自动化中使用，通过 [`response_variable`](/home-assistant/docs/automation/action/#action-response-data) 根据命令结果执行操作。
 
 ```python
 # hello_world.py

@@ -8,7 +8,7 @@ related_actions:
   - xiaomi_miio.vacuum_remote_control_start
 ---
 
-**Xiaomi Home：吸尘器遥控单步移动** 动作会让小米扫地机器人进入遥控模式，执行一次移动，然后停止。与 [吸尘器遥控移动](/actions/xiaomi_miio.vacuum_remote_control_move/) 不同，您无需单独启动和停止遥控模式。
+**Xiaomi Home：吸尘器遥控单步移动** 动作会让小米扫地机器人进入遥控模式，执行一次移动，然后停止。与 [吸尘器遥控移动](/home-assistant/actions/xiaomi_miio.vacuum_remote_control_move/) 不同，您无需单独启动和停止遥控模式。
 
 {% include actions/ui_header.md %}
 

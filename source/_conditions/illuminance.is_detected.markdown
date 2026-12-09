@@ -58,7 +58,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 传感器必须持续检测到光照多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
+  description: 传感器必须持续检测到光照多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,8 +73,8 @@ for:
 - 目标必须是具有光照设备类别的二元传感器。
 - 传感器对"检测到光照"的判定阈值是在设备本身上设置的。
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 对于数值型照度读数（单位为勒克斯），请改用[照度](/conditions/illuminance.is_value/)。
-- 要检查相反状态，请使用[未检测到光照水平](/conditions/illuminance.is_not_detected/)。
+- 对于数值型照度读数（单位为勒克斯），请改用[照度](/home-assistant/conditions/illuminance.is_value/)。
+- 要检查相反状态，请使用[未检测到光照水平](/home-assistant/conditions/illuminance.is_not_detected/)。
 
 {% include conditions/try_it.md %}
 

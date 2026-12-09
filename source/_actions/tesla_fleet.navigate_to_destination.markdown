@@ -98,7 +98,7 @@ automation: |
 
 ### 自动化：从仪表盘发送目的地
 
-在仪表盘的文本输入框中输入目的地并发送到汽车。该文本输入框是您单独创建的 [input text](/integrations/input_text/) {% term helper %}（辅助元素）。
+在仪表盘的文本输入框中输入目的地并发送到汽车。该文本输入框是您单独创建的 [input text](/home-assistant/integrations/input_text/) {% term helper %}（辅助元素）。
 
 - **触发器**：Input text: 值发生变化
 - **动作**：导航到目的地，使用新值

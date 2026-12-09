@@ -156,7 +156,7 @@ Home Assistant 无法访问 GIOŚ 网络服务，或者该网络服务未为所�
 
 1. 检查 Home Assistant 是否具有可用的互联网连接。
 2. 等待下一次数据更新。集成每 30 分钟自动重试一次，当 GIOŚ 网络服务返回数据时，实体将重新变为可用。
-3. 如果问题仍然存在，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，下载{% term diagnostics "diagnostics 诊断" %}数据，并将两者一并附在您的问题报告中。
+3. 如果问题仍然存在，请启用[调试日志记录](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，下载{% term diagnostics "diagnostics 诊断" %}数据，并将两者一并附在您的问题报告中。
 
 {% enddetails %}
 

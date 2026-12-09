@@ -7,7 +7,7 @@ description: "获取 Foreca 空气质量指数预报，可按小时获取最多 
 
 **获取空气质量预报**动作返回某个位置预报的美国 EPA 空气质量指数，可按小时获取最多 85 小时，或按天获取四天。在该指数中，数值越高表示空气越差，50 以内的数值被视为良好。完整量表请参阅 AirNow 上的 [AQI basics](https://www.airnow.gov/aqi/aqi-basics/)。例如，可以在空气清洁时给房屋通风，或在臭氧或颗粒物浓度升高之前提醒敏感人群。
 
-Home Assistant 不将预报保存在实体中，因此未来数小时和数天的数据可通过[响应数据](/docs/automation/action/#action-response-data)获取。
+Home Assistant 不将预报保存在实体中，因此未来数小时和数天的数据可通过[响应数据](/home-assistant/docs/automation/action/#action-response-data)获取。
 
 {% include actions/targets.md domain="weather" entity_type="Foreca weather entity" example="weather.home" %}
 

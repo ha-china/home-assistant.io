@@ -63,7 +63,7 @@ iCloud 集成为您 Apple 账户上的每台设备添加以下二进制传感器
 - **位置精确**：当 Apple 将最后已知位置标记为不精确时显示**问题**，否则显示**正常**。仅为报告位置的设备添加。
 - **正在抹除**：设备当前是否正在执行抹除操作。
 - **远程锁定**：Apple 是否已接受尚未应用到设备上的远程锁定请求。
-- **正在定位**：设备当前是否正在被定位。该集成在每次更新时都会向 Apple 请求位置，因此该实体大部分时间处于开启状态，并且[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **正在定位**：设备当前是否正在被定位。该集成在每次更新时都会向 Apple 请求位置，因此该实体大部分时间处于开启状态，并且[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ### 按钮
 
@@ -116,7 +116,7 @@ iCloud 相册和共享相簿流会显示在媒体浏览器中的“媒体” > �
 
 ## 诊断
 
-该集成提供[诊断](/docs/configuration/troubleshooting/#download-diagnostics)功能以帮助排查问题。有两种下载：
+该集成提供[诊断](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)功能以帮助排查问题。有两种下载：
 
 - 集成下载包含账户信息以及 Apple 为每台设备报告的数据。
 - 每个设备页面都有自己的下载，包含 Apple 为该设备报告的数据。对于 Apple 不再报告的设备，下载内容会回退为账户信息。

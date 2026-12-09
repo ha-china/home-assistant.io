@@ -8,7 +8,7 @@ ha_domain: rest
 
 **RESTful 传感器**{% term integration "integration 集成" %}会消费由设备、应用程序或 Web 服务的 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 暴露的指定端点。该传感器支持 GET 和 POST 请求。
 
-_提示：_ 如果您想使用相同的端点创建多个 `sensors`，请参考 [RESTful](/integrations/rest) 的配置说明。
+_提示：_ 如果您想使用相同的端点创建多个 `sensors`，请参考 [RESTful](/home-assistant/integrations/rest) 的配置说明。
 
 要启用此传感器，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下行以进行 GET 请求：
 
@@ -55,7 +55,7 @@ availability:
   required: false
   type: template
 device_class:
-  description: 设置[设备类别](/integrations/sensor#device-class)，改变前端显示的设备状态和图标。
+  description: 设置[设备类别](/home-assistant/integrations/sensor#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 encoding:
@@ -124,7 +124,7 @@ scan_interval:
   type: integer
   default: 30
 state_class:
-  description: 传感器的 [state_class](/integrations/sensor/#state-class)。
+  description: 传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。
   required: false
   type: string
 timeout:
@@ -137,7 +137,7 @@ unique_id:
   required: false
   type: string
 unit_of_measurement:
-  description: 定义传感器的测量单位（如果有）。设置 `device_class` 时，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。
+  description: 定义传感器的测量单位（如果有）。设置 `device_class` 时，单位必须是[该设备类别所列单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。
   required: false
   type: string
 username:
@@ -145,7 +145,7 @@ username:
   required: false
   type: string
 value_template:
-  description: "定义一个用于提取值的[模板](/docs/templating/where-to-use/#processing-incoming-data)。"
+  description: "定义一个用于提取值的[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)。"
   required: false
   type: template
 verify_ssl:
@@ -174,7 +174,7 @@ $ curl -X GET http://192.168.1.31/temperature/
 
 RESTful 传感器默认每 30 秒{% term polling "polling 轮询" %}一次配置的端点。要更改轮询频率，请将 `scan_interval` 选项设置为不同的值（以秒为单位）。
 
-如果您想手动刷新传感器，例如从自动化（automation）或脚本（script）中，请调用 [`homeassistant.update_entity` 动作](/integrations/homeassistant/#action-update-entity)并将目标设为该传感器。这会在正常轮询计划之外立即触发对端点的请求。
+如果您想手动刷新传感器，例如从自动化（automation）或脚本（script）中，请调用 [`homeassistant.update_entity` 动作](/home-assistant/integrations/homeassistant/#action-update-entity)并将目标设为该传感器。这会在正常轮询计划之外立即触发对端点的请求。
 
 `force_update` 选项改变的是状态更新的发布方式，而不是端点被轮询的频率。启用 `force_update` 后，传感器仍按配置的间隔轮询，但每次轮询都会发出状态改变事件，即使返回的值没有变化。这对于依赖状态改变事件的长期统计和历史图表非常有用。
 
@@ -201,7 +201,7 @@ sensor:
 
 ### 来自本地 Glances 实例的单个值
 
-[glances](/integrations/glances) 传感器对所有暴露的值执行完全相同的操作。
+[glances](/home-assistant/integrations/glances) 传感器对所有暴露的值执行完全相同的操作。
 
 ```yaml
 sensor:
@@ -214,7 +214,7 @@ sensor:
 
 ### 来自另一个 Home Assistant 实例的值
 
-Home Assistant [API](/developers/rest_api/) 暴露您所连接传感器的数据。如果您运行了多个未相互连接的 Home Assistant 实例，您仍然可以从它们获取信息。
+Home Assistant [API](/home-assistant/developers/rest_api/) 暴露您所连接传感器的数据。如果您运行了多个未相互连接的 Home Assistant 实例，您仍然可以从它们获取信息。
 
 如果 resource 变量中的 Home Assistant 实例受 API 密码保护，您可以在资源 URL 后附加 `?api_password=YOUR_PASSWORD` 进行身份验证，或使用 `headers:`。
 
@@ -254,7 +254,7 @@ Content-Type: application/json
 User-Agent: Home Assistant
 ```
 
-如果您访问的资源受 `Authorization` 头部中的 `Bearer` 令牌保护，您可以将令牌放在传感器配置的 header 字段中（不推荐），或将令牌存储在您的 [`secrets.yaml`](/docs/configuration/secrets/) 文件中。在后一种情况下，请确保在 `secrets` 文件中包含 `Bearer` 一词。
+如果您访问的资源受 `Authorization` 头部中的 `Bearer` 令牌保护，您可以将令牌放在传感器配置的 header 字段中（不推荐），或将令牌存储在您的 [`secrets.yaml`](/home-assistant/docs/configuration/secrets/) 文件中。在后一种情况下，请确保在 `secrets` 文件中包含 `Bearer` 一词。
 
 ```yaml
 sensor:
@@ -291,7 +291,7 @@ sensor:
 ### 获取多个 JSON 属性并将其呈现为值
 
 {% note %}
-下面的大多数示例使用 `rest:` 配置格式，它属于 [RESTful 集成](/integrations/rest)。RESTful 集成允许从单个 HTTP 端点定义多个传感器，从而减少对同一服务的请求数量。如果您只需要从一个端点获取单个传感器，请使用上面示例中展示的 `sensor` 平台配置。
+下面的大多数示例使用 `rest:` 配置格式，它属于 [RESTful 集成](/home-assistant/integrations/rest)。RESTful 集成允许从单个 HTTP 端点定义多个传感器，从而减少对同一服务的请求数量。如果您只需要从一个端点获取单个传感器，请使用上面示例中展示的 `sensor` 平台配置。
 {% endnote %}
 
 [JSON Test](https://www.jsontest.com/) 从 [http://date.jsontest.com/](http://date.jsontest.com/) 返回当前时间、日期和自纪元以来的毫秒数。
@@ -326,7 +326,7 @@ sensor:
     value_template: "{{ value_json[0].name }}"
 ```
 
-此示例从 [OpenWeatherMap](https://openweathermap.org/) 获取天气报告，将结果数据映射到 RESTful 传感器的属性中，然后创建一组[模板](/integrations/template)传感器来监控这些属性并以可用的形式呈现这些值。
+此示例从 [OpenWeatherMap](https://openweathermap.org/) 获取天气报告，将结果数据映射到 RESTful 传感器的属性中，然后创建一组[模板](/home-assistant/integrations/template)传感器来监控这些属性并以可用的形式呈现这些值。
 
 ```yaml
 rest:

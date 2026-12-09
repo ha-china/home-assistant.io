@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-09/social.png
 ---
-<a href='/integrations/#version/2021.9'><img src='/images/blog/2021-09/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.9'><img src='/home-assistant/images/blog/2021-09/social.png' style='border: 0;box-shadow: none;'></a>
 
 上个版本我们推出了家庭能源管理，收到大家的反应和反馈让我们非常开心 ❤️！
 在这个版本中，我们添加了一些呼声很高的功能，让它更加实用，同时也有更多集成为其提供了支持 ⚡️。
@@ -68,7 +68,7 @@ og_image: /images/blog/2021-09/social.png
 现在可以了！在仪表盘的右上角，您现在可以选择想要查看的分组周期：日、周、月或年。
 
 <p class='img'>
-<img src='/images/blog/2021-09/energy-month.png' alt='Screenshot of the new Energy Dashboard period selection'>
+<img src='/home-assistant/images/blog/2021-09/energy-month.png' alt='Screenshot of the new Energy Dashboard period selection'>
 新的能源仪表盘周期选择截图。
 </p>
 
@@ -84,7 +84,7 @@ og_image: /images/blog/2021-09/social.png
 我们添加了对监控燃气使用情况的支持。
 
 <p class='img'>
-<img src='/images/blog/2021-09/energy-gas.png' alt='Screenshot of the new Energy Dashboard monitoring gas usage'>
+<img src='/home-assistant/images/blog/2021-09/energy-gas.png' alt='Screenshot of the new Energy Dashboard monitoring gas usage'>
 新的能源仪表盘监控燃气使用情况的截图。
 </p>
 
@@ -105,7 +105,7 @@ og_image: /images/blog/2021-09/social.png
 能源管理添加了对家用电池的支持。
 
 <p class='img'>
-<img src='/images/blog/2021-09/energy-battery.gif' alt='Animation of a home battery as part of the energy distribution'>
+<img src='/home-assistant/images/blog/2021-09/energy-battery.gif' alt='Animation of a home battery as part of the energy distribution'>
 家用电池作为能源分配一部分的动画。
 </p>
 
@@ -117,11 +117,11 @@ og_image: /images/blog/2021-09/social.png
 结果，我们收到了铺天盖地的请求，要求为几乎所有尚未支持的集成添加支持……:)
 其中许多请求都在本版本中得到了满足。
 
-例如，[Kostal Plenticore 太阳能逆变器](/integrations/kostal_plenticore)、
-[PVOutput](/integrations/pvoutput)、[Fronius](/integrations/fronius)、
-[SolaX Power](/integrations/solax)、[Growatt](/integrations/growatt_server)、
-[Solar-Log](/integrations/solarlog)、[YouLess](/integrations/youless)、
-[Emoncms](/integrations/emoncms)、[Modbus](/integrations/modbus)
+例如，[Kostal Plenticore 太阳能逆变器](/home-assistant/integrations/kostal_plenticore)、
+[PVOutput](/home-assistant/integrations/pvoutput)、[Fronius](/home-assistant/integrations/fronius)、
+[SolaX Power](/home-assistant/integrations/solax)、[Growatt](/home-assistant/integrations/growatt_server)、
+[Solar-Log](/home-assistant/integrations/solarlog)、[YouLess](/home-assistant/integrations/youless)、
+[Emoncms](/home-assistant/integrations/emoncms)、[Modbus](/home-assistant/integrations/modbus)
 等等，都为所有能源功能添加了支持。
 
 如果您是一位想要添加支持的自定义集成开发者，请务必查看我们的
@@ -137,7 +137,7 @@ og_image: /images/blog/2021-09/social.png
 从本版本开始，长期统计对所有传感器开放了！
 
 <p class='img'>
-<img src='/images/blog/2021-09/statistics-for-all.png' alt='Screenshot of a statistics graph showing the luminosity in the garden versus the front of my house'>
+<img src='/home-assistant/images/blog/2021-09/statistics-for-all.png' alt='Screenshot of a statistics graph showing the luminosity in the garden versus the front of my house'>
 统计图表截图，显示我家花园与前院的亮度对比。
 </p>
 
@@ -155,13 +155,13 @@ og_image: /images/blog/2021-09/social.png
 它会自动发现并通知您。
 
 <p class='img'>
-<img src='/images/blog/2021-09/usb-zwavejs.png' alt='Screenshot of a discovered USB device compatible with Z-Wave JS'>
+<img src='/home-assistant/images/blog/2021-09/usb-zwavejs.png' alt='Screenshot of a discovered USB device compatible with Z-Wave JS'>
 发现的兼容 Z-Wave JS 的 USB 设备截图。
 </p>
 
 现在只需点击一次"配置"按钮即可设置 Z-Wave JS 集成，完成！超级方便！
 
-目前，[Z-Wave JS](/integrations/zwave_js) 和 [ZHA](/integrations/zha) 集成
+目前，[Z-Wave JS](/home-assistant/integrations/zwave_js) 和 [ZHA](/home-assistant/integrations/zha) 集成
 已添加了对 USB 发现的支持。
 
 ## Z-Wave JS 更新
@@ -177,9 +177,9 @@ Z-Wave JS 项目的发展速度极快；往往比 Home Assistant 能跟上的速
 触发器类型，它允许您基于 Z-Wave JS 支持的任何命令类值来触发自动化！
 
 要在 UI 中使用这种触发器类型，您需要使用
-[设备自动化](/integrations/zwave_js#device-automations)，
+[设备自动化](/home-assistant/integrations/zwave_js#device-automations)，
 但如果您是用 YAML 编写自动化，则可以
-[直接使用该触发器](/triggers/zwave_js.value_updated/)。
+[直接使用该触发器](/home-assistant/triggers/zwave_js.value_updated/)。
 
 Z-Wave JS 集成的内容还不止这些，我们还有更多要分享！
 
@@ -241,7 +241,7 @@ template:
 {% endraw %}
 
 哦！它们还可以与新的触发器模板一起使用！请查看
-[文档](/integrations/template)了解所有可用选项。
+[文档](/home-assistant/integrations/template)了解所有可用选项。
 
 ## 新的区域模板函数
 

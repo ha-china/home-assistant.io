@@ -17,11 +17,11 @@ ha_domain: romy
 ## 动作列表
 
 ROMY 提供一个吸尘器实体（entity）。
-要在自动化或脚本中控制它，请使用通用的[吸尘器动作](/integrations/vacuum/#list-of-actions)，并选择您的 ROMY 吸尘器作为目标。
+要在自动化或脚本中控制它，请使用通用的[吸尘器动作](/home-assistant/integrations/vacuum/#list-of-actions)，并选择您的 ROMY 吸尘器作为目标。
 
-在 ROMY 吸尘器上，[开始清扫](/actions/vacuum.start/)动作会启动或继续一次清扫运行。
+在 ROMY 吸尘器上，[开始清扫](/home-assistant/actions/vacuum.start/)动作会启动或继续一次清扫运行。
 
-ROMY 支持以下[风速](/actions/vacuum.set_fan_speed/)值：
+ROMY 支持以下[风速](/home-assistant/actions/vacuum.set_fan_speed/)值：
 
 - `default`
 - `auto`

@@ -122,7 +122,7 @@ sunday:
 
 每天的最大时间段数量取决于您的设备。如果超出限制，该动作将失败，错误消息来自您的设备。
 
-要查看当前计划，请使用[获取循环计划](/actions/vicare.get_circulation_schedule/)动作。其响应以实体 ID 为键，每个热水器的值使用与此动作相同的格式。要恢复已保存的计划，请仅将该值作为 `data` 传入，例如 {% raw %}`data: "{{ saved['water_heater.main_water_heater'] }}"`{% endraw %}，而不是整个响应。
+要查看当前计划，请使用[获取循环计划](/home-assistant/actions/vicare.get_circulation_schedule/)动作。其响应以实体 ID 为键，每个热水器的值使用与此动作相同的格式。要恢复已保存的计划，请仅将该值作为 `data` 传入，例如 {% raw %}`data: "{{ saved['water_heater.main_water_heater'] }}"`{% endraw %}，而不是整个响应。
 
 并非所有设备都有循环泵。如果您的设备没有，该动作将失败，并显示设备不支持生活热水循环计划的错误。
 

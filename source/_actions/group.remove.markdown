@@ -8,7 +8,7 @@ related_actions:
   - group.reload
 ---
 
-使用此动作可移除通过 [设置分组](/actions/group.set/) 动作创建的旧式分组。你需要通过其对象 ID 来指定该分组。
+使用此动作可移除通过 [设置分组](/home-assistant/actions/group.set/) 动作创建的旧式分组。你需要通过其对象 ID 来指定该分组。
 
 此动作仅适用于旧式分组。它不能用于你在界面中创建的新式分组。
 
@@ -57,7 +57,7 @@ object_id:
 
 ## 须知
 
-- 此动作仅移除通过 [设置分组](/actions/group.set/) 动作创建的分组。它不会移除你在 YAML 配置中定义的分组。
+- 此动作仅移除通过 [设置分组](/home-assistant/actions/group.set/) 动作创建的分组。它不会移除你在 YAML 配置中定义的分组。
 
 {% include actions/try_it.md %}
 

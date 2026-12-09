@@ -25,7 +25,7 @@ Home Assistant 不再使用 `SUPERVISOR_TOKEN`（或更早的 `HASSIO_TOKEN`）�
    Request to /supervisor/info used Home Assistant's Supervisor token over TCP.
    ```
 
-然后在您的配置中搜索 `SUPERVISOR_TOKEN` 和 `HASSIO_TOKEN`。这些调用通常位于[命令行](/integrations/command_line/)传感器或 [shell 命令](/integrations/shell_command/)中，通常与 `curl` 和 `http://supervisor/` 一起出现。同时也要检查这些命令运行的任何脚本。
+然后在您的配置中搜索 `SUPERVISOR_TOKEN` 和 `HASSIO_TOKEN`。这些调用通常位于[命令行](/home-assistant/integrations/command_line/)传感器或 [shell 命令](/home-assistant/integrations/shell_command/)中，通常与 `curl` 和 `http://supervisor/` 一起出现。同时也要检查这些命令运行的任何脚本。
 
 如果您在配置中找不到它，它很可能来自某个自定义集成。请向该集成的开发者报告，并让他们参考本页面。
 
@@ -35,10 +35,10 @@ Home Assistant 不再使用 `SUPERVISOR_TOKEN`（或更早的 `HASSIO_TOKEN`）�
 
 ### 使用实体
 
-[Home Assistant Supervisor 集成](/integrations/hassio/)为人们过去从 Supervisor API 读取的大部分内容提供了实体。例如：
+[Home Assistant Supervisor 集成](/home-assistant/integrations/hassio/)为人们过去从 Supervisor API 读取的大部分内容提供了实体。例如：
 
-- 用于 Home Assistant Core、Supervisor、Operating System 以及每个已安装应用的[更新实体（update entity）](/integrations/update/)，包含已安装版本和最新版本。
-- 用于每个应用的版本、CPU 和内存使用情况，以及磁盘使用情况的传感器。其中一些默认是禁用的，因此您可能需要先[启用它们](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- 用于 Home Assistant Core、Supervisor、Operating System 以及每个已安装应用的[更新实体（update entity）](/home-assistant/integrations/update/)，包含已安装版本和最新版本。
+- 用于每个应用的版本、CPU 和内存使用情况，以及磁盘使用情况的传感器。其中一些默认是禁用的，因此您可能需要先[启用它们](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 例如，一个检查 Mosquitto broker 应用是否有更新的命令行二进制传感器：
 
@@ -64,8 +64,8 @@ command_line:
 
 针对最常见的更改已有相应的动作。请在自动化或脚本中使用它们，而不是 shell 命令：
 
-- [Supervisor 动作](/integrations/hassio/)，例如 `hassio.app_start`、`hassio.app_stop`、`hassio.app_restart` 和 `hassio.host_reboot`。
-- [备份动作](/integrations/backup/)，例如 `backup.create_automatic`。
+- [Supervisor 动作](/home-assistant/integrations/hassio/)，例如 `hassio.app_start`、`hassio.app_stop`、`hassio.app_restart` 和 `hassio.host_reboot`。
+- [备份动作](/home-assistant/integrations/backup/)，例如 `backup.create_automatic`。
 - `update.install`，用于为应用、Home Assistant Core、Supervisor 或 Operating System 安装更新。
 
 例如，一个重启应用的 shell 命令：

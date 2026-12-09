@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2018-07-0.73/lovelace-elements.png
 ---
-今天我们发布了 Home Assistant 0.73。首先，谈谈安全性。Home Assistant 拥有强大的能力。它可以控制你家里的所有设备，并了解你的动向。因此，保障它的安全非常重要。将你的实例不加防护地直接连接到互联网，并指望没人会发现它，这是绝对错误的。所有计算机上的所有端口都会被恶意行为者定期扫描。请仔细阅读[我们的安全指南](/docs/configuration/securing/)并遵照执行。
+今天我们发布了 Home Assistant 0.73。首先，谈谈安全性。Home Assistant 拥有强大的能力。它可以控制你家里的所有设备，并了解你的动向。因此，保障它的安全非常重要。将你的实例不加防护地直接连接到互联网，并指望没人会发现它，这是绝对错误的。所有计算机上的所有端口都会被恶意行为者定期扫描。请仔细阅读[我们的安全指南](/home-assistant/docs/configuration/securing/)并遵照执行。
 
 与此同时，我们也在努力开发新的身份验证系统。本版本包含一个预览版，更多信息请见[我们的开发者博客](https://developers.home-assistant.io/blog/2018/07/02/trying-new-auth.html)。
 
@@ -19,7 +19,7 @@ og_image: /images/blog/2018-07-0.73/lovelace-elements.png
 我们没有时间逐一介绍本次发布的所有变更，但 [@ciotlosm] 一直在维护一份非常详细的更新日志。这里只放一张 [@arsaboo] 提供的新 picture-elements 卡片及[其 Lovelace 配置](https://github.com/arsaboo/homeassistant-config/blob/master/ui-lovelace.yaml#L15-L158)的截图：
 
 <p class='img'>
-<img src='/images/blog/2018-07-0.73/lovelace-elements.png' alt='Screenshot of a floorplan with sensor info and light/camera controls overlayed.'>
+<img src='/home-assistant/images/blog/2018-07-0.73/lovelace-elements.png' alt='Screenshot of a floorplan with sensor info and light/camera controls overlayed.'>
 新的 picture elements 卡片。
 </p>
 
@@ -41,7 +41,7 @@ og_image: /images/blog/2018-07-0.73/lovelace-elements.png
 <!--more-->
 ## 向后不兼容的变更
 
-- `pi_hole` 传感器现在默认限制为 `ads_blocked_today`，不再显示所有可用数据。请使用 [`monitored_conditions`](/integrations/pi_hole#monitored_conditions) 列出你想要的传感器。（[@fabaff] - [#15014]）（[sensor.pi_hole docs]）（breaking change）
+- `pi_hole` 传感器现在默认限制为 `ads_blocked_today`，不再显示所有可用数据。请使用 [`monitored_conditions`](/home-assistant/integrations/pi_hole#monitored_conditions) 列出你想要的传感器。（[@fabaff] - [#15014]）（[sensor.pi_hole docs]）（breaking change）
 - 将 PostNL 的计量单位更新为 `packages`，以与 UPS 保持一致（[@keesschollaart81] - [#15023]）（breaking change）
 - 多个属性已被移至更合理的传感器中；此外，一些名称也得到了修正。更多信息见 [#14963]（[@bachya] - [#14963]）（[sensor.pollen docs]）（breaking change）
 - prometheus 的过滤选项已与其他组件保持一致（[@alexbarcelo] - [#13738]）（[prometheus docs]）（breaking change）

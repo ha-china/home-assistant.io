@@ -14,7 +14,7 @@ og_image: /images/blog/2018-08-0.77/social.png
 <iframe width="560" height="315" src="https://www.youtube.com/embed/Xm6tsnXabcw" frameborder="0" allowfullscreen></iframe>
 </div>
 
-又到了发布重大新版本的时候了，这次包含一个重大变化：新的[认证系统](/docs/authentication/)已经启用！过去几个月里我们非常努力地工作，以使过渡尽可能顺利。更新到此版本是非破坏性变更（除非您之前没有配置 API 密码）。如上面的视频所示，更新后启动 Home Assistant 时，您将看到我们全新的引导流程。它会要求您创建一个新账户，之后您就可以登录 Home Assistant 了。
+又到了发布重大新版本的时候了，这次包含一个重大变化：新的[认证系统](/home-assistant/docs/authentication/)已经启用！过去几个月里我们非常努力地工作，以使过渡尽可能顺利。更新到此版本是非破坏性变更（除非您之前没有配置 API 密码）。如上面的视频所示，更新后启动 Home Assistant 时，您将看到我们全新的引导流程。它会要求您创建一个新账户，之后您就可以登录 Home Assistant 了。
 
 登录后，您将可以使用以下新功能：
 
@@ -26,7 +26,7 @@ og_image: /images/blog/2018-08-0.77/social.png
 
 整个 Home Assistant 生态系统迁移到新认证系统还需要一些时间。每当有应用程序使用旧版认证连接到 Home Assistant 时，Home Assistant 都会打印一条警告。这将帮助用户提醒应用程序开发者过渡到使用新的 [OAuth2](https://developers.home-assistant.io/docs/en/auth_api.html) 认证。对于无法更新的非交互式脚本或其他应用程序，我们计划为组件引入迁移路径，以采用特定于 URL 的认证令牌，并引入长期访问令牌来取代 API 密码。受影响的组件列表可在[这里](https://github.com/home-assistant/home-assistant/issues/15376#issuecomment-415890552)找到。
 
-我们的[iOS 应用](/ios)很快就会更新以支持新认证，目前已在测试中。旧应用将继续通过旧版 API 密码支持正常工作，但在使用 webview 时需要第二次登录。
+我们的[iOS 应用](/home-assistant/ios)很快就会更新以支持新认证，目前已在测试中。旧应用将继续通过旧版 API 密码支持正常工作，但在使用 webview 时需要第二次登录。
 
 如果您在 Home Assistant 前面使用代理服务器（NGINX 等）来提供认证，请查看 [@DubhAd] 的[这篇博文](https://blog.ceard.tech/2018/08/turbulence-ahead-fasten-your-seatbelt.html)，了解如何使其正常工作。
 

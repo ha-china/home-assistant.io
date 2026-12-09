@@ -8,7 +8,7 @@ categories: How-To ESP8266 Micropython
 og_image: /images/blog/2016-07-micropython/social.png
 ---
 
-<img src='/images/blog/2016-07-micropython/micropython.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
+<img src='/home-assistant/images/blog/2016-07-micropython/micropython.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
 几周前，Micropython for ESP8266 发布了第一个版本。[文档](http://docs.micropython.org/en/latest/)涵盖了非常多的内容。本文仅提供一个简短的总结，帮助你入门。
 
 直到几周前，ESP8266 的预编译 MicroPython 二进制文件仅向 Kickstarter 众筹活动的支持者开放。现在情况已经改变，任何人都可以[下载](https://micropython.org/download/#esp8266)。

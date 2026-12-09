@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-02/social.png
 ---
-<a href='/integrations/#version/2021.2'><img src='/images/blog/2021-02/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.2'><img src='/home-assistant/images/blog/2021-02/social.png' style='border: 0;box-shadow: none;'></a>
 
 亲爱的读者：
 
@@ -57,7 +57,7 @@ og_image: /images/blog/2021-02/social.png
 
 今天，我们自豪地宣布，Erik Montnemery 已加入 Nabu Casa，全职从事 Home Assistant 项目的工作。
 
-有些人可能更熟悉他的 GitHub 用户名：[@emontnemery]，或者他参与开发的集成：[Cast](/integrations/cast)、[Tasmota](/integrations/tasmota) 和 [MQTT](/integrations/mqtt)！
+有些人可能更熟悉他的 GitHub 用户名：[@emontnemery]，或者他参与开发的集成：[Cast](/home-assistant/integrations/cast)、[Tasmota](/home-assistant/integrations/tasmota) 和 [MQTT](/home-assistant/integrations/mqtt)！
 
 Erik，很高兴你能加入我们！欢迎！
 
@@ -71,7 +71,7 @@ Erik，很高兴你能加入我们！欢迎！
 
 ## Z-Wave JS
 
-本版本为您带来了 [Z-Wave JS 集成](/integrations/zwave_js)！
+本版本为您带来了 [Z-Wave JS 集成](/home-assistant/integrations/zwave_js)！
 
 一个全新的 Home Assistant Z-Wave 集成，功能完备，由一群了不起的人在短短一个月内打造而成！
 
@@ -129,15 +129,15 @@ Erik，很高兴你能加入我们！欢迎！
 
 ### 旧的 Z-Wave 集成怎么办？
 
-旧的 [`zwave`](/integrations/zwave) 集成基于 OpenZWave 1.4，它非常老旧，并且不再有任何上游更新。这也意味着我们很难让它在未来保持可用状态。
+旧的 [`zwave`](/home-assistant/integrations/zwave) 集成基于 OpenZWave 1.4，它非常老旧，并且不再有任何上游更新。这也意味着我们很难让它在未来保持可用状态。
 
 因此，从今天起，旧的 Z-Wave 被标记为**已弃用**。
 
-如果您刚开始使用 Home Assistant 和 Z-Wave，`zwave` 集成已不再被推荐。对于现有用户，我们建议迁移到 [Z-Wave JS 集成](/integrations/zwave_js)。不过，别慌张，`zwave` 只是已弃用，尚未被移除。我们目前没有移除它的计划，除非它再也无法针对最新的 Python 进行构建。
+如果您刚开始使用 Home Assistant 和 Z-Wave，`zwave` 集成已不再被推荐。对于现有用户，我们建议迁移到 [Z-Wave JS 集成](/home-assistant/integrations/zwave_js)。不过，别慌张，`zwave` 只是已弃用，尚未被移除。我们目前没有移除它的计划，除非它再也无法针对最新的 Python 进行构建。
 
 ### OpenZWave 测试版集成怎么办？
 
-一年多以前，Home Assistant 开始开发 [OpenZWave 集成](/integrations/ozw)。它基于 OpenZWave 1.6 和 OZW 守护进程，使用 MQTT 作为传输方式。这个项目很有前景，我们也在其中投入了大量的时间和精力。
+一年多以前，Home Assistant 开始开发 [OpenZWave 集成](/home-assistant/integrations/ozw)。它基于 OpenZWave 1.6 和 OZW 守护进程，使用 MQTT 作为传输方式。这个项目很有前景，我们也在其中投入了大量的时间和精力。
 
 不幸的是，OpenZWave 项目本身变得有些停滞，因为大部分上游开发都是由一个人完成的：Justin Hammond（Fishwaldo）。
 
@@ -158,7 +158,7 @@ Erik，很高兴你能加入我们！欢迎！
 如果您使用自动生成的 Lovelace 仪表盘，您的仪表盘顶部可能一直堆满了大量徽章。数量少的时候还行，但一旦多起来，很快就会变得杂乱不堪。
 
 <p class='img'>
-<img src='/images/blog/2021-02/badges.png' alt='Screenshot of the old badges clutter'>
+<img src='/home-assistant/images/blog/2021-02/badges.png' alt='Screenshot of the old badges clutter'>
 旧徽章堆砌的截图，现在已经不复存在了！
 </p>
 
@@ -179,7 +179,7 @@ Home Assistant 现在会在您的网络上监听请求 IP 地址的设备。基�
 对于我们的蓝图爱好者来说，本版本为蓝图添加了一些新玩意。感谢 [@thomasloven]，我们现在有了两个新的选择器：
 
 <p class='img'>
-<img src='/images/blueprints/selector-text.png' alt='Screenshot of the new text selector'>
+<img src='/home-assistant/images/blueprints/selector-text.png' alt='Screenshot of the new text selector'>
 文本选择器的截图。
 </p>
 
@@ -188,7 +188,7 @@ Home Assistant 现在会在您的网络上监听请求 IP 地址的设备。基�
 - 蓝图描述现在支持 Markdown。
 
 <p class='img'>
-<img src='/images/blueprints/selector-object.png' alt='Screenshot of new object selector'>
+<img src='/home-assistant/images/blueprints/selector-object.png' alt='Screenshot of new object selector'>
 对象选择器的截图，提供了一个 YAML 输入框。
 </p>
 
@@ -199,7 +199,7 @@ Nabu Casa 提供出色的文本转语音服务已有一段时间了，但它很�
 为了解决这个问题，我们添加了一个新的设置界面，您可以在其中选择文本转语音服务使用的默认语言和性别，这样您就不必在每次服务调用时都附加这些参数了。您可以在 Home Assistant Link（前身为 Home Assistant Cloud）面板中找到它。
 
 <p class='img'>
-<img src='/images/blog/2021-02/tts.png' alt='Screenshot of Link TTS options'>
+<img src='/home-assistant/images/blog/2021-02/tts.png' alt='Screenshot of Link TTS options'>
 Link TTS 选项的截图。
 </p>
 
@@ -219,7 +219,7 @@ Link TTS 选项的截图。
 - 新忽略的已发现集成现在会显示被忽略项目的名称。这让以后撤销忽略变得更容易。
 - [@balloob] 制作了一个可以检测实体重大变化的新框架，从而减少了我们需要发送给 Google Assistant 和 Alexa 的更新数量！
 - 设置 Lutron Caseta 一直很麻烦，但现在不再如此了！[@bdraco] 为集成设置添加了一键配对功能！
-- 如果您使用[灯光配置文件](/integrations/light/#default-turn-on-values)，[@Adminiuga] 就是您的救星。灯光配置文件的所有参数现在都可以是可选的，并且默认配置文件总是会被应用。
+- 如果您使用[灯光配置文件](/home-assistant/integrations/light/#default-turn-on-values)，[@Adminiuga] 就是您的救星。灯光配置文件的所有参数现在都可以是可选的，并且默认配置文件总是会被应用。
 - 下拉列表辅助元素(`input_select`)由 [@l-mb] 添加了一些新的服务功能。它们现在可以循环切换选项，还添加了跳转到第一项或最后一项的服务调用。
 - 如果您有 Foscam 摄像头，[@joe248] 添加了一个移动到 PTZ 预设位的服务。
 

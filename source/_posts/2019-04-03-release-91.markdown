@@ -25,7 +25,7 @@ og_image: /images/blog/2019-04-release-91/social.png
 
 特别感谢 [@awarecan]，他将我们的 CI 基础设施迁移到了 [CircleCI](https://www.circleci.com) 和 [Codecov](https://codecov.io/)。CircleCI 的高级缓存和代码拆分控制显著加快了测试速度。Codecov 跟踪我们的代码覆盖率，并为每次贡献生成详细报告，以查看测试的完善程度。
 
-如果你错过了公告：我们即将开始开发[官方 Android 应用](/blog/2019/04/01/android/)。另外，如果还不够清楚的话——我们的另一条公告，即[偶尔会在 UI 中显示广告](https://twitter.com/home_assistant/status/1112752645763223552)，只是愚人节玩笑 😁。
+如果你错过了公告：我们即将开始开发[官方 Android 应用](/home-assistant/blog/2019/04/01/android/)。另外，如果还不够清楚的话——我们的另一条公告，即[偶尔会在 UI 中显示广告](https://twitter.com/home_assistant/status/1112752645763223552)，只是愚人节玩笑 😁。
 
 ## 值得注意的重大变更
 
@@ -35,7 +35,7 @@ og_image: /images/blog/2019-04-release-91/social.png
 
 ## 受信任网络现在支持受信任用户
 
-[@awarecan] 更新了受信任网络功能，允许指定特定 IP 地址可以登录的特定用户。如果用户通过受信任网络登录且只有一个用户，现在可以配置为跳过登录表单并自动登录。更多信息请参阅[文档](/docs/authentication/providers/#trusted-networks)。
+[@awarecan] 更新了受信任网络功能，允许指定特定 IP 地址可以登录的特定用户。如果用户通过受信任网络登录且只有一个用户，现在可以配置为跳过登录表单并自动登录。更多信息请参阅[文档](/home-assistant/docs/authentication/providers/#trusted-networks)。
 
 ## ESPHome 摄像头
 
@@ -201,8 +201,8 @@ og_image: /images/blog/2019-04-release-91/social.png
 
 - __iOS__ - 将 ATTR_BATTERY_STATE_UNPLUGGED 的文本描述从 Unplugged 改为 Not Charging，因为许多新的 iOS 设备现在使用无线充电，不存在"插入"的概念。如果你的自动化使用了"unplugged"，这可能是一个重大变更。（[@FattusMannus] - [#22152]）（[ios docs]）
 - __Iliad Italy__ - __已移除__ - 移除原因是它使用了网页抓取。（[@eliseomartelli] - [#22175]）
-- __Netgear lte__ - 之前的三个组件（network、notify 和 sensor）现在归入一个 netgear_lte 组件。更多信息请查看[更新后的文档](/integrations/netgear_lte/)。（[@amelchio] - [#22105]）（[netgear_lte docs]）
-- __API streams 传感器__ - __已移除__ - 该传感器组件旨在统计已连接的前端客户端数量。然而，它依赖于其他组件的实现细节，因此自 0.80 起就已损坏，所以已被移除。替代传感器现在是 [websocket_api 传感器](/integrations/websocket_api/)，除了名称更改外，功能基本相同。（[@Swamp-Ig] - [#22200]）（[websocket_api docs]）
+- __Netgear lte__ - 之前的三个组件（network、notify 和 sensor）现在归入一个 netgear_lte 组件。更多信息请查看[更新后的文档](/home-assistant/integrations/netgear_lte/)。（[@amelchio] - [#22105]）（[netgear_lte docs]）
+- __API streams 传感器__ - __已移除__ - 该传感器组件旨在统计已连接的前端客户端数量。然而，它依赖于其他组件的实现细节，因此自 0.80 起就已损坏，所以已被移除。替代传感器现在是 [websocket_api 传感器](/home-assistant/integrations/websocket_api/)，除了名称更改外，功能基本相同。（[@Swamp-Ig] - [#22200]）（[websocket_api docs]）
 - __Public Transit (GTFS)__
   - 该传感器组件的状态是以分钟为单位的倒计时。如果下一班车在几个小时之后，这个数字会变得相当大，不太容易快速心算（463 分钟，有人想要吗？）。传感器的状态输出已从分钟更改为 ISO 8601 UTC 时间戳，使 UI 能够根据需要解释状态。（[@renemarc] - [#21053]）（[gtfs docs]）
   - 传感器更新除了公交时刻表查询本身之外，还要运行大量数据库查询来填充属性。使用两个传感器时查询量会翻倍。这在使用 SD 卡时导致其他所有操作都大幅变慢！考虑到有些数据从不变化（运营商、路线……），而其他数据（如发车时间）在失效之前一直有效，现在我们会在首次获取这些元数据，之后仅在发生相关变化时才重新获取。GTFS 传感器属性现在使用标准的 snake_case 格式命名。（[@renemarc] - [#20966]）（[gtfs docs]）

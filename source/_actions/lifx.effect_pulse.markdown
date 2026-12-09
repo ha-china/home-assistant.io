@@ -151,10 +151,10 @@ power_on:
 - 此动作仅适用于属于 LIFX {% term integration %} 的灯。当你按实体定位灯，而其中没有一盏是 LIFX 灯时，Home Assistant 会报告错误：“The targets of action lifx.effect_pulse include no LIFX light”。当你定位的区域、楼层、设备或标签中没有任何 LIFX 灯时，什么也不会发生，也不会返回错误。
 - 脉冲效果适用于每一盏 LIFX 灯，包括仅支持白色的型号，例如 LIFX White 和 Mini White。
 - 如果你不设置颜色，每盏灯会使用自己当前的颜色闪烁，因此只有在你更改亮度或模式时闪烁才可见。
-- 由于这是软件效果，Home Assistant 会通过网络发送每一次颜色变化。在很多盏灯上使用极短的周期时，看起来可能不如 [移动效果](/actions/lifx.effect_move/) 这样的固件效果那么均匀。
-- 启动脉冲效果会替换同一盏灯上已经在运行的软件效果，例如 [颜色循环效果](/actions/lifx.effect_colorloop/)。它不会清除移动、火焰、变形或天空等固件效果，因此如果其中一种正在运行，请先运行 [停止效果](/actions/lifx.effect_stop/)。
-- 要在效果完成所有循环之前结束它，请使用 [停止效果](/actions/lifx.effect_stop/)。
-- 你也可以通过常规的 [`light.turn_on`](/actions/light.turn_on/) 动作，将其效果设置为 `effect_pulse`，以默认选项启动此效果。当你想要控制颜色、模式、周期或循环次数时，请使用这个专用动作。
+- 由于这是软件效果，Home Assistant 会通过网络发送每一次颜色变化。在很多盏灯上使用极短的周期时，看起来可能不如 [移动效果](/home-assistant/actions/lifx.effect_move/) 这样的固件效果那么均匀。
+- 启动脉冲效果会替换同一盏灯上已经在运行的软件效果，例如 [颜色循环效果](/home-assistant/actions/lifx.effect_colorloop/)。它不会清除移动、火焰、变形或天空等固件效果，因此如果其中一种正在运行，请先运行 [停止效果](/home-assistant/actions/lifx.effect_stop/)。
+- 要在效果完成所有循环之前结束它，请使用 [停止效果](/home-assistant/actions/lifx.effect_stop/)。
+- 你也可以通过常规的 [`light.turn_on`](/home-assistant/actions/light.turn_on/) 动作，将其效果设置为 `effect_pulse`，以默认选项启动此效果。当你想要控制颜色、模式、周期或循环次数时，请使用这个专用动作。
 
 {% include actions/try_it.md %}
 

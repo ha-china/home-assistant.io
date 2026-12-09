@@ -19,7 +19,7 @@ related:
 天气预报卡片显示天气。这张卡片在壁挂式显示屏上特别有用。
 
 <p class='img'>
-  <img src='/images/dashboards/weather.png' alt='天气卡片截图'>
+  <img src='/home-assistant/images/dashboards/weather.png' alt='天气卡片截图'>
   天气卡片截图。
 </p>
 
@@ -41,12 +41,12 @@ Secondary Info Attribute:
 Round temperature:
   description: 如果希望将卡片中的所有温度值四舍五入到最接近的整数，请勾选此项。
 Theme:
-  description: 用于此卡片的任何已加载主题的名称。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 用于此卡片的任何已加载主题的名称。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
 {% endconfiguration_basic %}
 
 {% important %}
 此卡片仅适用于定义了 `weather` 实体的平台。
-例如，它适用于 [OpenWeatherMap](/integrations/openweathermap/#weather)，但不适用于 [OpenWeatherMap Sensor](/integrations/openweathermap/#sensor)
+例如，它适用于 [OpenWeatherMap](/home-assistant/integrations/openweathermap/#weather)，但不适用于 [OpenWeatherMap Sensor](/home-assistant/integrations/openweathermap/#sensor)
 {% endimportant %}
 
 </div>
@@ -66,9 +66,9 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
-  default: "[Default name of the entity](/dashboards/naming/#default-name)"
+  default: "[Default name of the entity](/home-assistant/dashboards/naming/#default-name)"
 show_current:
   required: false
   description: 在预报上方显示当前天气状况。
@@ -95,19 +95,19 @@ round_temperature:
   default: false
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。更多信息请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。更多信息请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。更多信息请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -125,7 +125,7 @@ forecast_type: daily
 
 #### 可主题化的图标
 
-默认的天气图标可以通过[主题](/integrations/frontend/#themes)进行主题化。主题变量包括：
+默认的天气图标可以通过[主题](/home-assistant/integrations/frontend/#themes)进行主题化。主题变量包括：
 
 ```yaml
 --weather-icon-cloud-front-color
@@ -146,7 +146,7 @@ forecast_type: daily
 
 #### 个人图标
 
-天气图标可以通过[主题](/integrations/frontend/#themes)用您自己的个人图片覆盖。主题变量包括：
+天气图标可以通过[主题](/home-assistant/integrations/frontend/#themes)用您自己的个人图片覆盖。主题变量包括：
 
 ```yaml
 --weather-icon-clear-night

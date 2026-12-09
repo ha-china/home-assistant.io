@@ -12,7 +12,7 @@ ha_domain: waze_travel_time
 
 - 如果未指定单位系统，该 {% term integration %} 将使用您的 Home Assistant 实例中配置的单位系统。
 - **起点**和**目的地**可以是地址，也可以是位置的 GPS 坐标。对于坐标，请使用以下格式：`52.5200, 13.4050`。请确保坐标之间用逗号分隔，且不得包含字母。您也可以输入一个实体 ID，其状态中包含此信息；或者输入一个带有纬度和经度属性的实体 ID（例如 `device_tracker`、`person` 或 `zone` 实体，如 `zone.home`）；还可以输入地理区域的友好名称（区分大小写，例如 `Home`）。
-- `incl_filter`/`excl_filter` 允许您强制该 {% term integration %} 在计算行程时间时使用某条特定路线或避开某条特定路线。这些输入必须与街道名称完全匹配，包括大小写、空格和特殊字符。请使用 [`waze_travel_time.get_travel_times`](/actions/waze_travel_time.get_travel_times/) 动作来获取每条路线的准确街道名称。
+- `incl_filter`/`excl_filter` 允许您强制该 {% term integration %} 在计算行程时间时使用某条特定路线或避开某条特定路线。这些输入必须与街道名称完全匹配，包括大小写、空格和特殊字符。请使用 [`waze_travel_time.get_travel_times`](/home-assistant/actions/waze_travel_time.get_travel_times/) 动作来获取每条路线的准确街道名称。
 - 使用 `Avoid Toll Roads?`、`Avoid Subscription Roads?` 和 `Avoid Ferries?` 选项时，请注意，如果 Waze 假定您持有有效的通行券/订阅，它有时仍会将您引导至收费公路或渡轮。默认情况下，Waze 会将您引导至需要订阅的道路。因此，最好同时设置 `Avoid Toll Roads?` 和 `Avoid Subscription Roads?`，或在需要时设置 `Avoid Ferries?`，并进行试验以确保达到预期效果。
 - 当**起点**或**目的地**是地址时，Waze 会将其解析为坐标。如果该地址匹配多个位置，Waze 会选择距离 `base_coordinates` 最近的结果。默认情况下，这是您的家庭位置。
 - 默认情况下，Waze 每五分钟轮询一次行程时间。有关如何使用自定义间隔进行轮询，请参见下文。
@@ -94,5 +94,5 @@ template:
 
 ## 在 iFrame 中使用实时地图
 
-如果您计划在仪表盘中使用 [Waze 实时地图](https://developers.google.com/waze/iframe/)（[iframe](/dashboards/iframe/)），请使用
+如果您计划在仪表盘中使用 [Waze 实时地图](https://developers.google.com/waze/iframe/)（[iframe](/home-assistant/dashboards/iframe/)），请使用
 [https://embed.waze.com/iframe](https://embed.waze.com/iframe)，而不要使用实时地图的 URL 本身。

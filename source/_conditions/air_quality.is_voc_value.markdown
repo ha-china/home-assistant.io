@@ -65,7 +65,7 @@ condition: |
 ## 须知
 
 {% include conditions/unavailable_targets.md entities="sensors" %}
-- 有些传感器将 VOC 报告为比率而非绝对浓度。对于这些传感器，请使用[挥发性有机化合物比值](/conditions/air_quality.is_voc_ratio_value/)。
+- 有些传感器将 VOC 报告为比率而非绝对浓度。对于这些传感器，请使用[挥发性有机化合物比值](/home-assistant/conditions/air_quality.is_voc_ratio_value/)。
 
 {% include conditions/try_it.md %}
 

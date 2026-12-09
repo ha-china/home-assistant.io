@@ -95,7 +95,7 @@ snapshot_entities:
 - 至少设置 `entities` 或 `snapshot_entities` 中的一个。你也可以将两者结合使用，例如，存储某些实体的当前状态，同时为其他实体指定特定状态。同一个实体不能同时出现在两者中，否则动作会失败，并提示 **entities and snapshot_entities must not overlap**。
 - 如果之前已使用此动作创建过具有相同 ID 的场景，则该场景会被覆盖。如果具有该 ID 的场景来自场景编辑器或 YAML，则不会发生任何事情，日志中会显示 `The scene scene.my_scene already exists`。
 - `snapshot_entities` 中不存在的实体将被排除在场景之外，并且日志会为其中每个实体显示一条警告。如果没有剩余实体，则不会创建场景，也不会报错。此时日志会显示 `Empty scenes are not allowed`。
-- 使用此动作创建的场景会在 [重新加载场景](/actions/scene.reload/) 或重启后被再次移除。要按需移除某个场景，请使用 [删除场景](/actions/scene.delete/)。
+- 使用此动作创建的场景会在 [重新加载场景](/home-assistant/actions/scene.reload/) 或重启后被再次移除。要按需移除某个场景，请使用 [删除场景](/home-assistant/actions/scene.delete/)。
 
 {% include actions/try_it.md %}
 

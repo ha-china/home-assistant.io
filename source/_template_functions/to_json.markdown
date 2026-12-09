@@ -13,7 +13,7 @@ related_functions:
   - combine
 ---
 
-`to_json` 过滤器将 Python 对象（如字典、列表、字符串或数字）转换为 JSON 格式的字符串。它与 [`from_json`](/template-functions/from_json/) 相反，后者是将 JSON 字符串解析回对象。
+`to_json` 过滤器将 Python 对象（如字典、列表、字符串或数字）转换为 JSON 格式的字符串。它与 [`from_json`](/home-assistant/template-functions/from_json/) 相反，后者是将 JSON 字符串解析回对象。
 
 当您需要向外部服务发送结构化数据时，这至关重要。许多集成（如 MQTT、REST 和 webhook）都期望接收 JSON 格式的负载。例如，您可以用传感器数据构建一个字典，并将其转换为 JSON 以便通过 MQTT 发布，或者为 REST API 调用格式化负载。可选参数让您可以控制输出格式：`pretty_print` 添加缩进以提高可读性，`sort_keys` 按字母顺序排列键，`ensure_ascii` 转义非 ASCII 字符。
 

@@ -9,7 +9,7 @@ ha_domain: sony_infrared
 
 红外只能单向传输。命令会发送到电视，但电视不会反馈任何信息，因此 Home Assistant 无法得知电视是否开启或音量大小。该集成使用假定状态（assumed states）。
 
-如果您的 Sony 电视已连接到网络，[Sony Bravia TV](/integrations/braviatv/) 集成可以读取电视的真实状态，通常是更好的选择。本集成适用于未联网的电视，或者您不想使用网络 API 的情况。
+如果您的 Sony 电视已连接到网络，[Sony Bravia TV](/home-assistant/integrations/braviatv/) 集成可以读取电视的真实状态，通常是更好的选择。本集成适用于未联网的电视，或者您不想使用网络 API 的情况。
 
 ## 支持的设备
 

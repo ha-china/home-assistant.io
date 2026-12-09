@@ -27,7 +27,7 @@ ha_domain: inkbird
 
 ## 发现
 
-启用 [Bluetooth](/integrations/bluetooth) 集成并使其正常工作后，INKBIRD 集成将自动发现设备。
+启用 [Bluetooth](/home-assistant/integrations/bluetooth) 集成并使其正常工作后，INKBIRD 集成将自动发现设备。
 
 大多数设备需要主动扫描才能被发现。
 

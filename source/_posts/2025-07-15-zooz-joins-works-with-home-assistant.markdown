@@ -9,17 +9,17 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2025-07-zooz/art.jpg
 ---
-<img src='/images/blog/2025-07-zooz/art.jpg' style='border: 0;box-shadow: none;' alt="Zooz joins Works with Home Assistant">
+<img src='/home-assistant/images/blog/2025-07-zooz/art.jpg' style='border: 0;box-shadow: none;' alt="Zooz joins Works with Home Assistant">
 
 我们的 [Works with Home Assistant](https://works-with.home-assistant.io/) 计划再次扩展，这次我们很高兴地宣布 Zooz 加入了我们！我们测试了许多不同类型的新设备，确保它们能在 Home Assistant 中提供最佳体验。除了智能家居的经典必备产品外，它们还带来了一些非常出色的防水保护设备，帮助守护您的家园。
 
-这些将是一段时间以来首批加入该计划的认证 [Z-Wave](/integrations/zwave_js/) 设备，也是 Home Assistant 社区和 Zooz 对这一智能家居协议所展望的激动人心未来的一部分。<!--more-->
+这些将是一段时间以来首批加入该计划的认证 [Z-Wave](/home-assistant/integrations/zwave_js/) 设备，也是 Home Assistant 社区和 Zooz 对这一智能家居协议所展望的激动人心未来的一部分。<!--more-->
 
 ## Zooz 深耕细作
 
 Zooz 起初并不是制造商，而是智能设备的零售商。他们对客户支持如此专注，以至于很快意识到自己可以比市场上现有的制造商做得更好，于是转而打造自己的产品。他们专注于 Z-Wave，看重其互操作性和安全性，并为这些设备提供易于理解的安装指南。他们的网站上还有丰富的知识库，以及响应非常迅速的支持团队。
 
-作为 Z-Wave 专家，他们是 Z-Wave Alliance 的成员（[Paulus 也是该组织的成员](/blog/2024/09/24/we-are-joining-the-z-wave-alliance-board/)，代表开源社区发声）。虽然 Zooz 总部位于美国，但他们的许多产品在全球范围内都有销售。
+作为 Z-Wave 专家，他们是 Z-Wave Alliance 的成员（[Paulus 也是该组织的成员](/home-assistant/blog/2024/09/24/we-are-joining-the-z-wave-alliance-board/)，代表开源社区发声）。虽然 Zooz 总部位于美国，但他们的许多产品在全球范围内都有销售。
 
 ## 有 Zooz 才行
 
@@ -34,7 +34,7 @@ Zooz 真心融入了 Home Assistant 社区。他们的品牌与合作伙伴支�
 
 ## 设备
 
-如果您还不知道，Works with Home Assistant 与其他认证计划的不同之处在于，产品会经过严格的内部测试，确保开箱即用、无缝运行。加入的任何公司还承诺提供长期支持和固件更新，同时在 Home Assistant 社区中发挥积极作用。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，[Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）订阅者的支持为这项工作提供了资金。
+如果您还不知道，Works with Home Assistant 与其他认证计划的不同之处在于，产品会经过严格的内部测试，确保开箱即用、无缝运行。加入的任何公司还承诺提供长期支持和固件更新，同时在 Home Assistant 社区中发挥积极作用。Works with Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 运营，[Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）订阅者的支持为这项工作提供了资金。
 
 Zooz 有大批设备获得了认证，这是我们为一次计划发布所认证过的设备数量最多的一次之一。感谢基金会团队和 Zooz，为我们的社区带来了如此丰富多样的新设备。
 
@@ -52,7 +52,7 @@ Z-Wave Long Range 开启了全新的可能性，让智能家居更加灵活。�
 
 <lite-youtube videoid="7k8Vm-CVhmg" videotitle="Video of the valve actuator"></lite-youtube>
 
-与我们支持的其他开放标准一样，Z-Wave 在本地运行，上面列出的所有设备都可以在本地工作，无需任何额外的云连接或应用程序。请记住，如果您还需要远程访问，以确保外出时不会错过任何关键通知，一个简单的设置方法是订阅 [Home Assistant Link](/cloud/)。这不仅可以帮助您远程监控您的智能家居，还能支持 Home Assistant 的开发。
+与我们支持的其他开放标准一样，Z-Wave 在本地运行，上面列出的所有设备都可以在本地工作，无需任何额外的云连接或应用程序。请记住，如果您还需要远程访问，以确保外出时不会错过任何关键通知，一个简单的设置方法是订阅 [Home Assistant Link](/home-assistant/cloud/)。这不仅可以帮助您远程监控您的智能家居，还能支持 Home Assistant 的开发。
 
 ## 常见问题
 

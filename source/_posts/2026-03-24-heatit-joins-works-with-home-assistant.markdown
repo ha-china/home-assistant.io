@@ -9,9 +9,9 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-03-heatit/art.webp
 ---
-<img src="/images/blog/2026-03-heatit/art.webp" style="border: 0;box-shadow: none;" alt="Heatit joins Works with Home Assistant">
+<img src="/home-assistant/images/blog/2026-03-heatit/art.webp" style="border: 0;box-shadow: none;" alt="Heatit joins Works with Home Assistant">
 
-我们非常高兴（嗯哼）以"Works with Home Assistant"的热烈欢迎迎接 <a href="https://heatit.com/" target="_blank" rel="noopener">Heatit</a>！顾名思义，Heatit 的一切都是为了让您和您的家保持温暖。他们专注于智能气候和供暖控制，这或许与他们位于挪威有关——那里的冬季气温可能低至 -20°C 以下，能源管理是人们选择 [Home Assistant](/) 的重要原因之一。<!--more-->
+我们非常高兴（嗯哼）以"Works with Home Assistant"的热烈欢迎迎接 <a href="https://heatit.com/" target="_blank" rel="noopener">Heatit</a>！顾名思义，Heatit 的一切都是为了让您和您的家保持温暖。他们专注于智能气候和供暖控制，这或许与他们位于挪威有关——那里的冬季气温可能低至 -20°C 以下，能源管理是人们选择 [Home Assistant](/home-assistant/) 的重要原因之一。<!--more-->
 
 ## 家是温暖所在
 
@@ -46,7 +46,7 @@ Works with Home Assistant 不仅仅是一个徽章：每款通过认证的产品
 
 值得注意的是，在许多地区，嵌入式设备需要由合格的电工进行安装，因此如果您对电气操作没有把握，建议查看 Heatit 的网站获取指导并寻找当地的安装人员。独立设备的设置则更为简单，并且支持 SmartStart，只需扫描二维码即可将其添加到您的 Z-Wave 网络中。
 
-要在 Home Assistant 中使用 Z-Wave，您需要一个 [Z-Wave 适配器](/docs/z-wave/controllers/)和 [Z-Wave 集成](/integrations/zwave_js/)。这将帮助一切在本地运行，保护您的数据隐私并让您的智能家居保持响应。当然，如果您想在回家前调高暖气，或在外出时查看家中情况，[Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）可为您提供安全的远程访问，而且订阅还能帮助资助 Open Home Foundation 的工作，包括 Works with Home Assistant 计划！
+要在 Home Assistant 中使用 Z-Wave，您需要一个 [Z-Wave 适配器](/home-assistant/docs/z-wave/controllers/)和 [Z-Wave 集成](/home-assistant/integrations/zwave_js/)。这将帮助一切在本地运行，保护您的数据隐私并让您的智能家居保持响应。当然，如果您想在回家前调高暖气，或在外出时查看家中情况，[Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）可为您提供安全的远程访问，而且订阅还能帮助资助 Open Home Foundation 的工作，包括 Works with Home Assistant 计划！
 
 ## 温暖收尾
 
@@ -64,7 +64,7 @@ Works with Home Assistant 不仅仅是一个徽章：每款通过认证的产品
 
 **这些设备是如何测试的？**
 
-此列表中的所有设备均使用标准的 <a href="https://www.home-assistant.io/green/" target="_blank" rel="noopener">Home Assistant Green</a> 进行测试，以 Home Assistant Connect ZWA-2 作为 Z-Wave 适配器，并使用我们的 [Z-Wave 集成](/integrations/zwave_js/)。如果您使用其他集线器或配置，也没有问题，但我们针对这些设备进行测试，因为它们是我们团队在生态系统内进行认证的最有效方式。
+此列表中的所有设备均使用标准的 <a href="https://www.home-assistant.io/green/" target="_blank" rel="noopener">Home Assistant Green</a> 进行测试，以 Home Assistant Connect ZWA-2 作为 Z-Wave 适配器，并使用我们的 [Z-Wave 集成](/home-assistant/integrations/zwave_js/)。如果您使用其他集线器或配置，也没有问题，但我们针对这些设备进行测试，因为它们是我们团队在生态系统内进行认证的最有效方式。
 
 **你们会向该计划添加更多 Heatit 设备吗？**
 

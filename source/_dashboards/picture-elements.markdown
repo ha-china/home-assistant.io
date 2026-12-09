@@ -15,11 +15,11 @@ related:
 图片元素卡片是最通用的卡片类型之一。
 
 <p class='img'>
-  <img src='/images/dashboards/picture_elements.gif' alt='一个由图片元素驱动的可交互平面图'>
+  <img src='/home-assistant/images/dashboards/picture_elements.gif' alt='一个由图片元素驱动的可交互平面图'>
   一个由图片元素驱动的可交互平面图。
 </p>
 
-此类卡片允许你基于坐标在图片上放置图标、文本甚至按钮。想象一下平面图，想象一下没有限制的[图片概览](/dashboards/picture-glance/)！
+此类卡片允许你基于坐标在图片上放置图标、文本甚至按钮。想象一下平面图，想象一下没有限制的[图片概览](/home-assistant/dashboards/picture-glance/)！
 
 {% include dashboard/edit_dashboard.md %}
 
@@ -58,7 +58,7 @@ type:
   type: string
 image:
   required: true
-  description: 图片的 URL。<br/>要使用本地托管的图片，请参阅[托管](/integrations/http#hosting-files)，或对媒体内容使用 `media-source://` URL。
+  description: 图片的 URL。<br/>要使用本地托管的图片，请参阅[托管](/home-assistant/integrations/http#hosting-files)，或对媒体内容使用 `media-source://` URL。
   type: string
 image_entity:
   required: false
@@ -87,11 +87,11 @@ state_filter:
   type: map
 theme:
   required: false
-  description: 使用任意已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任意已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 dark_mode_image:
   required: false
-  description: 当深色模式启用且未设置状态图像时使用此图片。<br/>要使用本地托管的图片，请参阅[托管](/integrations/http#hosting-files)，或对媒体内容使用 `media-source://` URL。
+  description: 当深色模式启用且未设置状态图像时使用此图片。<br/>要使用本地托管的图片，请参阅[托管](/home-assistant/integrations/http#hosting-files)，或对媒体内容使用 `media-source://` URL。
   type: string
 dark_mode_filter:
   required: false
@@ -142,15 +142,15 @@ title:
   type: string
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -182,15 +182,15 @@ state_color:
   default: true
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 style:
   required: true
@@ -230,15 +230,15 @@ title:
   type: string
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 style:
   required: true
@@ -302,15 +302,15 @@ entity:
   type: string
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 style:
   required: true
@@ -338,19 +338,19 @@ title:
   type: string
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 image:
   required: false
-  description: 要显示的图像。<br/>要使用本地托管的图片，请参阅[托管](/integrations/http#hosting-files)，或对媒体内容使用 `media-source://` URL。
+  description: 要显示的图像。<br/>要使用本地托管的图片，请参阅[托管](/home-assistant/integrations/http#hosting-files)，或对媒体内容使用 `media-source://` URL。
   type: string
 camera_image:
   required: false

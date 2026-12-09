@@ -12,7 +12,7 @@ related:
 实体（entity）会随着信息源的每次更新自动生成、更新和删除。每个实体都定义了纬度和经度，会自动显示在默认地图上，或通过定义来源 `qld_bushfire` 显示在地图卡片上。以公里为单位的距离可作为每个实体的状态（state）获取。
 
 <p class='img'>
-  <img src='/images/screenshots/qld-bushfire-feed-map.png' />
+  <img src='/home-assistant/images/screenshots/qld-bushfire-feed-map.png' />
 </p>
 
 数据每 5 分钟更新一次。

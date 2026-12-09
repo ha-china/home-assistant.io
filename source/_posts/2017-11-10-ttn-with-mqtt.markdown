@@ -11,7 +11,7 @@ og_image: /images/blog/2017-11-mqtt-ttn/social-ha-ttn.png
 
 Home Assistant 针对 [The Things Network（TTN）](https://www.thethingsnetwork.org/)的集成使用其[存储（Storage）](https://www.thethingsnetwork.org/docs/applications/storage/)功能来获取传感器数据。观察 TTN 传感器最简单的方式是使用 [MQTT](https://www.thethingsnetwork.org/docs/applications/mqtt/)，因为它不需要任何额外的配置。
 
-目前 Home Assistant 只支持一个 [MQTT broker](/docs/mqtt/)。这意味着你无法订阅位于不同 broker 上的主题。
+目前 Home Assistant 只支持一个 [MQTT broker](/home-assistant/docs/mqtt/)。这意味着你无法订阅位于不同 broker 上的主题。
 
 <!--more-->
 
@@ -82,7 +82,7 @@ mosquitto_sub -h 192.168.0.2 -t "#" -d
 
 ## 传感器
 
-现在我们只需要一个带有 `value_template` 的 [`mqtt` 传感器](/integrations/sensor.mqtt/)。通过一个精心编写的自定义传感器，可以显示比状态更多的一点信息。该设备只发送温度 `{"temperature": 7.5}`，但还有其他可用的细节，传感器应该将其显示出来。
+现在我们只需要一个带有 `value_template` 的 [`mqtt` 传感器](/home-assistant/integrations/sensor.mqtt/)。通过一个精心编写的自定义传感器，可以显示比状态更多的一点信息。该设备只发送温度 `{"temperature": 7.5}`，但还有其他可用的细节，传感器应该将其显示出来。
 
 ```python
 """Support for The Things Network MQTT sensors."""
@@ -184,7 +184,7 @@ class MqttTtnSensor(Entity):
 
 ## 配置
 
-现在为你的设备创建 [`mqtt_ttn` 传感器](/integrations/sensor.mqtt/)条目。
+现在为你的设备创建 [`mqtt_ttn` 传感器](/home-assistant/integrations/sensor.mqtt/)条目。
 
 ```yaml
 sensor:

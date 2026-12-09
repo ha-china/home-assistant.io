@@ -7,7 +7,7 @@ related_actions:
   - logbook.log
 ---
 
-使用此动作触发一个[事件](/docs/configuration/events/)。其他自动化可以通过[**收到手动事件**触发器](/triggers/event/)对其作出响应。这样，一个自动化或脚本就可以告诉另一个自动化或脚本发生了某件事，并传递数据。
+使用此动作触发一个[事件](/home-assistant/docs/configuration/events/)。其他自动化可以通过[**收到手动事件**触发器](/home-assistant/triggers/event/)对其作出响应。这样，一个自动化或脚本就可以告诉另一个自动化或脚本发生了某件事，并传递数据。
 
 {% include actions/ui_header.md %}
 
@@ -59,8 +59,8 @@ event_data:
 
 ## 须知
 
-- 要手动触发事件（例如测试会对该事件作出响应的自动化），请转到 {% my tools_events title="**Settings** > **Tools** > **Events**" %}。有关详细信息，请参阅[触发事件](/docs/tools/dev-tools/#firing-an-event)。
-- 要向 **活动** 面板添加条目，请使用[**记录活动**](/actions/logbook.log/)动作。
+- 要手动触发事件（例如测试会对该事件作出响应的自动化），请转到 {% my tools_events title="**Settings** > **Tools** > **Events**" %}。有关详细信息，请参阅[触发事件](/home-assistant/docs/tools/dev-tools/#firing-an-event)。
+- 要向 **活动** 面板添加条目，请使用[**记录活动**](/home-assistant/actions/logbook.log/)动作。
 
 {% include actions/more_examples.md %}
 
@@ -87,7 +87,7 @@ automation: |
 
 ### 自动化：对自定义事件作出响应
 
-此自动化通过[**收到手动事件**触发器](/triggers/event/)对 `event_light_state_changed` 作出响应，并在通知中使用事件数据中的 `state`。有关可使用的数据，请参阅[可用的触发器数据](/docs/automation/trigger-data/#trigger-properties)。
+此自动化通过[**收到手动事件**触发器](/home-assistant/triggers/event/)对 `event_light_state_changed` 作出响应，并在通知中使用事件数据中的 `state`。有关可使用的数据，请参阅[可用的触发器数据](/home-assistant/docs/automation/trigger-data/#trigger-properties)。
 
 {% details "YAML example" %}
 

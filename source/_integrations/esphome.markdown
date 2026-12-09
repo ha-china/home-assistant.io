@@ -29,7 +29,7 @@ ESPHome 不仅支持 ESP 系列，还支持多种微控制器，包括：
 
 如需完整、即用型配置的灵感和示例，请查看 [ESPHome 现成项目](https://esphome.io/projects/)。其中包括代理（proxy），可以扩展 Home Assistant 的覆盖范围。更多详情，请参阅 [ESPHome 远程适配器（代理）](#about-esphome-remote-adapters-proxies)。
 
-如果您在寻找预构建的解决方案，[Voice PE](/voice-pe/) 是一个很好的例子。它是一款由 ESPHome 驱动的预构建语音助手设备，提供了一种将语音控制集成到 Home Assistant 系统中的简便方式。许多预构建解决方案（如 Voice PE）都是开源且可定制的，让您可以灵活地根据需求进行调整。
+如果您在寻找预构建的解决方案，[Voice PE](/home-assistant/voice-pe/) 是一个很好的例子。它是一款由 ESPHome 驱动的预构建语音助手设备，提供了一种将语音控制集成到 Home Assistant 系统中的简便方式。许多预构建解决方案（如 Voice PE）都是开源且可定制的，让您可以灵活地根据需求进行调整。
 
 有关配置不受支持或自定义设备的详细信息，请查阅官方 [ESPHome 文档](https://esphome.io/)，其中提供了在预配置设备之外扩展和自定义您的设置深入指南。
 
@@ -75,10 +75,10 @@ ESPHome 设备可以充当远程适配器，也称为代理（proxy）。它在�
 
 ESPHome 设备可以为以下集成提供功能：
 
-- **蓝牙**集成：扩展 Home Assistant 的覆盖范围，使其能够看到并连接您家中各处的蓝牙设备。更多详情，请参阅[蓝牙](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)集成。
-- **红外**集成：向红外控制的设备（如电视和空调）发送命令，并接收来自手持遥控器的信号。更多详情，请参阅[红外](/integrations/infrared/)集成。
-- **射频**集成：向使用 sub-GHz 射频频段的设备（如遥控插座和灯串）发送命令，并接收来自手持遥控器和传感器等设备的信号。更多详情，请参阅[射频](/integrations/radio_frequency/)集成。
-- **串口**集成：通过网络共享 ESPHome 设备的一个串口，使集成能够访问串口连接的设备，如 AV 功放或电表。更多详情，请参阅[串口代理](/connectivity/serial/#serial-proxy)。
+- **蓝牙**集成：扩展 Home Assistant 的覆盖范围，使其能够看到并连接您家中各处的蓝牙设备。更多详情，请参阅[蓝牙](/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)集成。
+- **红外**集成：向红外控制的设备（如电视和空调）发送命令，并接收来自手持遥控器的信号。更多详情，请参阅[红外](/home-assistant/integrations/infrared/)集成。
+- **射频**集成：向使用 sub-GHz 射频频段的设备（如遥控插座和灯串）发送命令，并接收来自手持遥控器和传感器等设备的信号。更多详情，请参阅[射频](/home-assistant/integrations/radio_frequency/)集成。
+- **串口**集成：通过网络共享 ESPHome 设备的一个串口，使集成能够访问串口连接的设备，如 AV 功放或电表。更多详情，请参阅[串口代理](/home-assistant/connectivity/serial/#serial-proxy)。
 
 将 ESPHome 设备添加到 Home Assistant 后，其代理功能即可供相关集成使用。您仍需配置使用该功能的集成，例如选择共享的串口。
 
@@ -137,7 +137,7 @@ Home Assistant 首次连接到代理时，如果设备的 YAML 模式设置为�
 
 ### 语音定时器
 
-支持 Assist 定时器的 ESPHome 语音卫星设备（如 [Home Assistant Voice Preview Edition](/voice-pe/)）会为其语音定时器公开一个[定时器列表](/integrations/timer_list/)实体。您可以通过[定时器列表卡片](/dashboards/timer-list/)或在自动化和脚本中查看活动定时器，并启动、暂停、增加时间或取消它们。
+支持 Assist 定时器的 ESPHome 语音卫星设备（如 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/)）会为其语音定时器公开一个[定时器列表](/home-assistant/integrations/timer_list/)实体。您可以通过[定时器列表卡片](/home-assistant/dashboards/timer-list/)或在自动化和脚本中查看活动定时器，并启动、暂停、增加时间或取消它们。
 
 语音定时器仅保存在内存中。重新加载 ESPHome 集成会清除卫星设备上活动和暂停的定时器，Home Assistant 重启时定时器也会丢失。
 
@@ -149,12 +149,12 @@ By default, Home Assistant shows each entity of an ESPHome device with the devic
 - The entity name is the `name` of the component, such as a sensor.
 - An entity without a name of its own, such as a component with `name: None`, is the main entity of the device. Home Assistant shows it with the device name only.
 
-To keep names short, follow the [recommendations on entity naming](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
+To keep names short, follow the [recommendations on entity naming](/home-assistant/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
 Give the device a name for what it is, and set its location with the [`area`](https://esphome.io/components/esphome/#area-configuration) option instead of adding the room to the device name.
 When Home Assistant first adds the device, it assigns the device to that area, and creates the area if it doesn't exist yet.
 After that, you can change the area of the device in Home Assistant.
 
-Home Assistant generates the entity ID of a new entity from the [entity ID format](/docs/configuration/customizing-entities/#changing-the-entity-id-format-for-new-entities).
+Home Assistant generates the entity ID of a new entity from the [entity ID format](/home-assistant/docs/configuration/customizing-entities/#changing-the-entity-id-format-for-new-entities).
 By default, the entity ID of an entity on the ESPHome device combines the area, the device name, and the entity name.
 Unicode characters are transliterated to their closest ASCII equivalents.
 
@@ -206,7 +206,7 @@ The Unicode characters are transliterated rather than replaced with underscores.
 An ESPHome device can group its entities into [sub-devices](https://esphome.io/components/esphome/#sub-devices) with the `devices` option.
 Home Assistant adds each sub-device as a device of its own, depending on its `relation`:
 
-- `child`: The sub-device is a part of the ESPHome device, such as one zone of a controller. Home Assistant adds it as a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) of the ESPHome device. Its entities are shown with the name of the ESPHome device in front, unless the sub-device has its own area. The same applies to the default entity IDs of these entities.
+- `child`: The sub-device is a part of the ESPHome device, such as one zone of a controller. Home Assistant adds it as a [child device](/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices) of the ESPHome device. Its entities are shown with the name of the ESPHome device in front, unless the sub-device has its own area. The same applies to the default entity IDs of these entities.
 - `via`: The sub-device is a separate device that Home Assistant reaches through the ESPHome device, such as a sensor connected over radio frequency. Home Assistant adds it as a separate device connected through the ESPHome device.
 
 If you set `area_id` for a sub-device, Home Assistant assigns the sub-device to that area when it first adds it.
@@ -234,8 +234,8 @@ If you set `area_id` for a sub-device, Home Assistant assigns the sub-device to 
    - 这些日志将以等效级别记录在 `homeassistant.components.esphome` 日志记录器下。
 
 2. 要调整日志级别，有两种选择：
-    - 启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，
-    - 或使用**设置** > **工具**中的[动作选项卡](/docs/tools/dev-tools/#actions-tab)调用 [`logger.set_level`](/integrations/logger/#action-set-level) 动作来指定所需的级别：
+    - 启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，
+    - 或使用**设置** > **工具**中的[动作选项卡](/home-assistant/docs/tools/dev-tools/#actions-tab)调用 [`logger.set_level`](/home-assistant/integrations/logger/#action-set-level) 动作来指定所需的级别：
 
       ```yaml
       action: logger.set_level

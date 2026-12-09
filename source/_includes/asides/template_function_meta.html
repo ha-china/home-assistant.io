@@ -31,9 +31,9 @@
 
     <div class='section'>
       {%- if page.limited -%}
-        {% icon "mdi:check-circle-outline" %}&nbsp;可在<a href="/docs/templating/limited-templates/">受限模板</a>中使用
+        {% icon "mdi:check-circle-outline" %}&nbsp;可在<a href="/home-assistant/docs/templating/limited-templates/">受限模板</a>中使用
       {%- else -%}
-        {% icon "mdi:close-circle-outline" %}&nbsp;不可在<a href="/docs/templating/limited-templates/">受限模板</a>中使用
+        {% icon "mdi:close-circle-outline" %}&nbsp;不可在<a href="/home-assistant/docs/templating/limited-templates/">受限模板</a>中使用
       {%- endif -%}
     </div>
 
@@ -51,12 +51,12 @@
 
     {%- if page.deprecated_in_favor_of -%}
     <div class='section'>
-      {% icon "mdi:alert" %}&nbsp;<strong>已弃用。</strong>请改用 <a href="/template-functions/{{ page.deprecated_in_favor_of }}/"><code>{{ page.deprecated_in_favor_of }}</code></a>。
+      {% icon "mdi:alert" %}&nbsp;<strong>已弃用。</strong>请改用 <a href="/home-assistant/template-functions/{{ page.deprecated_in_favor_of }}/"><code>{{ page.deprecated_in_favor_of }}</code></a>。
     </div>
     {%- endif -%}
 
     <div class='section'>
-      {% icon "mdi:category" %}&nbsp;分类：<a href='/template-functions/#{{ page.category }}'>{{ category_label }}</a>
+      {% icon "mdi:category" %}&nbsp;分类：<a href='/home-assistant/template-functions/#{{ page.category }}'>{{ category_label }}</a>
     </div>
 
     <div class='section'>

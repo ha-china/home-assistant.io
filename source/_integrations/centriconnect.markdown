@@ -59,7 +59,7 @@ User ID:
 
 - **设备温度**
   - **描述**：设备测量的当前温度（°F）
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。作为温度计并不是特别有用，因为该值每天仅更新 2-3 次。
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。作为温度计并不是特别有用，因为该值每天仅更新 2-3 次。
 
 - **LTE 信号水平**
   - **描述**：当前蜂窝信号水平（百分比）
@@ -93,7 +93,7 @@ User ID:
 
 ### 以仪表盘形式显示当前罐体液位
 
-下面的示例使用 {% term frontend %} 中常见的[仪表盘卡片](/dashboards/gauge/)，以带颜色的严重程度区间显示罐体液位。
+下面的示例使用 {% term frontend %} 中常见的[仪表盘卡片](/home-assistant/dashboards/gauge/)，以带颜色的严重程度区间显示罐体液位。
 
 ```yaml
 type: gauge
@@ -119,7 +119,7 @@ severity:
 
 ## 故障排除
 
-在报告问题之前，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启该集成。
+在报告问题之前，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启该集成。
 一旦问题再次出现，请再次停止调试日志记录（_调试日志文件将自动开始下载_）。
 此外，请下载 {% term diagnostics %} 诊断数据。收集好调试日志和诊断数据后，请将它们包含在问题报告中。
 

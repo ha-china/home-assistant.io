@@ -21,35 +21,35 @@ Home Assistant 平台中也内置了可与现有产品连接的集成（integrat
 
 Home Assistant 需要知道正在消耗的水量才能跟踪使用情况。有多种[水表计量（流体流量传感器设备）](https://en.wikipedia.org/wiki/Water_metering)硬件选项可用于此目的。根据您的设置，所需的硬件可能由您的公共供水公司提供，或者您可能需要自行购买。
 
-一些带水表的硬件还可能提供其他实用功能或传感器，例如用于控制水阀开关的[阀门（valve）](/integrations/valve)，或者温度和压力（用于启用冻结警报）。
+一些带水表的硬件还可能提供其他实用功能或传感器，例如用于控制水阀开关的[阀门（valve）](/home-assistant/integrations/valve)，或者温度和压力（用于启用冻结警报）。
 
 我们为能够提供用水量信息的现有产品提供了以下集成：
 
-- [Droplet](/integrations/droplet)
-- [Flo](/integrations/flo)
-- [Flume](/integrations/flume)
-- [HomeWizard Energy](/integrations/homewizard)
-- [StreamLabs](/integrations/streamlabswater)
-- [Suez Water](/integrations/suez_water)
-- [Watergate](/integrations/watergate)
+- [Droplet](/home-assistant/integrations/droplet)
+- [Flo](/home-assistant/integrations/flo)
+- [Flume](/home-assistant/integrations/flume)
+- [HomeWizard Energy](/home-assistant/integrations/homewizard)
+- [StreamLabs](/home-assistant/integrations/streamlabswater)
+- [Suez Water](/home-assistant/integrations/suez_water)
+- [Watergate](/home-assistant/integrations/watergate)
 
 还有一些基于现有通用 IoT 协议标准的用水量监控产品：
 
-- [Z-Wave](/integrations/zwave_js)
-- [Zigbee](/integrations/zha)
-- [Matter](/integrations/matter)
+- [Z-Wave](/home-assistant/integrations/zwave_js)
+- [Zigbee](/home-assistant/integrations/zha)
+- [Matter](/home-assistant/integrations/matter)
 
 ## 单个用水设备
 
 与跟踪单个能源设备类似，Home Assistant 支持跟踪单个设备的用水量。此功能允许您监控家中特定电器或用水设施的用水量，例如洗衣机、洗碗机或单个水龙头。
 
-您可以通过将一个设备设置为另一个设备的“上游设备”来创建用水设备的层级结构。这样可以避免重复计数，例如当您同时拥有主水表和各个设备的独立水表时。有关设置设备层级结构和避免重复计数的更多详细信息，请参阅[单个设备文档](/docs/energy/individual-devices/)。
+您可以通过将一个设备设置为另一个设备的“上游设备”来创建用水设备的层级结构。这样可以避免重复计数，例如当您同时拥有主水表和各个设备的独立水表时。有关设置设备层级结构和避免重复计数的更多详细信息，请参阅[单个设备文档](/home-assistant/docs/energy/individual-devices/)。
 
 ## 社区制作的传感器
 
 如果您的家用水表没有旋转圆盘、磁性圆盘或线圈，还有一些替代方案可以将用水监控无缝集成到您的智能家居设置中：
 
-- [AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) 是一个运行在 ESP32-CAM 上的项目，可以使用 MQTT 的 Home Assistant 发现功能完全集成到 Home Assistant 中。它将您的燃气/水/电表显示数字化，并以多种方式提供其数据。![AI-on-the-edge-device 工作流程照片](/images/docs/energy/ai-on-the-edge-device.jpg)
+- [AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) 是一个运行在 ESP32-CAM 上的项目，可以使用 MQTT 的 Home Assistant 发现功能完全集成到 Home Assistant 中。它将您的燃气/水/电表显示数字化，并以多种方式提供其数据。![AI-on-the-edge-device 工作流程照片](/home-assistant/images/docs/energy/ai-on-the-edge-device.jpg)
 
 如果您使用的是 Culligan 软水机，您或许可以通过内置的 `DEBUG PORT` 接口获取用水统计数据，包括 `Gallons`（加仑）、`Gallons Per Minute`（加仑/分钟）和 `Gallons to Recharge`（再生所需加仑数）：
 
@@ -67,15 +67,15 @@ Home Assistant 需要知道正在消耗的水量才能跟踪使用情况。有�
 ## DIY
 
 也许您想自己动手制作一个？
-- Pieter Brinkman 有一篇[关于如何使用 ESPHome 制作自己的水传感器的不错的博客文章](https://www.pieterbrinkman.com/2022/02/02/build-a-cheap-water-usage-sensor-using-esphome-home-assistant-and-a-proximity-sensor/)，或者[制作一个水表](https://www.ztatz.nl/p1-monitor-watermeter/)，可与 [P1 Monitor](/integrations/p1_monitor) 集成配合使用。
-- [AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) 是一个运行在 ESP32-CAM 上的项目，可以使用 MQTT 的 Home Assistant 发现功能完全集成到 Home Assistant 中。它将您的燃气/水/电表显示数字化，并以多种方式提供其数据。![AI-on-the-edge-device 工作流程照片](/images/docs/energy/ai-on-the-edge-device.jpg)
+- Pieter Brinkman 有一篇[关于如何使用 ESPHome 制作自己的水传感器的不错的博客文章](https://www.pieterbrinkman.com/2022/02/02/build-a-cheap-water-usage-sensor-using-esphome-home-assistant-and-a-proximity-sensor/)，或者[制作一个水表](https://www.ztatz.nl/p1-monitor-watermeter/)，可与 [P1 Monitor](/home-assistant/integrations/p1_monitor) 集成配合使用。
+- [AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) 是一个运行在 ESP32-CAM 上的项目，可以使用 MQTT 的 Home Assistant 发现功能完全集成到 Home Assistant 中。它将您的燃气/水/电表显示数字化，并以多种方式提供其数据。![AI-on-the-edge-device 工作流程照片](/home-assistant/images/docs/energy/ai-on-the-edge-device.jpg)
 - [watermeter](https://github.com/nohn/watermeter) 在任何支持 Docker 的系统上运行经典 OCR 和统计模式识别。
 - [Muino water meter reader 3-phase](https://muino.nl/product/3-phase-muino-light-sensor-encoder/) 使用 3 相传感器技术，使用此传感器可以实现电池供电版本。
 - [使用磁力计读取水表](https://github.com/tronikos/esphome-magnetometer-water-gas-meter)，使用常见且廉价的磁力计 [QMC5883L](https://esphome.io/components/sensor/qmc5883l/) 或 [HMC5883L](https://esphome.io/components/sensor/hmc5883l/)。这应该与 Flume 水传感器兼容的所有水表兼容，而 Flume 与美国约 95% 的水表[兼容](https://help.flumewater.com/articles/1618594)。
 - 一些水表使用 [Wireless M-Bus](https://en.wikipedia.org/wiki/Meter-Bus) 进行远程抄表。[wmbusmeters 项目](https://github.com/wmbusmeters/wmbusmeters/)可以自动捕获、解码、解密 M-Bus 数据包并将其转换为 MQTT。它支持多种 M-Bus 接收器，包括使用 [rtl-wmbus 库](https://github.com/xaelsouth/rtl-wmbus)的 RTL-SDR。您也可以构建一个基于 ESPHome 的 WMBus [接收器](https://github.com/SzczepanLeon/esphome-components)。有一个用于 Home Assistant 的[应用](https://github.com/wmbusmeters/wmbusmeters-ha-addon)，便于安装和配置。详情请参阅[社区页面](https://community.home-assistant.io/t/add-on-request-wmbusmeter/228988)。
 - 通过 ESP32/ESP8266 和 CC1101 收发器，使用 433 MHz 上的 RADIAN 协议从 Itron EverBlu Cyble Enhanced RF 水表读取用水（或燃气）数据 [everblu-meters-esp8266/esp32](https://github.com/genestealer/everblu-meters-esp8266-improved)。在英国和欧洲广泛使用。通过 MQTT AutoDiscovery 与 Home Assistant 完全集成。根据现有文档，此方法可能也适用于 AnyQuest Cyble Enhanced、EverBlu Cyble 和 AnyQuest Cyble Basic，但这些尚未经过测试。
 
-如果您手动集成传感器，例如使用 [MQTT](/integrations/mqtt) 或 [RESTful](/integrations/rest) 集成：请确保为这些传感器设置并提供 `device_class`、`state_class` 和 `unit_of_measurement`。
+如果您手动集成传感器，例如使用 [MQTT](/home-assistant/integrations/mqtt) 或 [RESTful](/home-assistant/integrations/rest) 集成：请确保为这些传感器设置并提供 `device_class`、`state_class` 和 `unit_of_measurement`。
 
 对于上面列出的任何选项，在购买之前请确保它确实适用于您所拥有的水表类型。
 

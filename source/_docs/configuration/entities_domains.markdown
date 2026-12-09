@@ -6,11 +6,11 @@ related:
     title: 状态对象、实体状态和属性
 ---
 
-您的设备在 Home Assistant 中以实体的形式呈现。实体是 Home Assistant 中承载数据的基本构建单元。一个实体代表 Home Assistant 中的一个 {% term sensor %}、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是某个 {% term device %} 或 {% term service %} 的一部分。实体具有[状态](/docs/configuration/state_object/)和[状态属性](/docs/configuration/state_object/#attributes)。
+您的设备在 Home Assistant 中以实体的形式呈现。实体是 Home Assistant 中承载数据的基本构建单元。一个实体代表 Home Assistant 中的一个 {% term sensor %}、执行器或功能。实体用于监测物理属性或控制其他实体。实体通常是某个 {% term device %} 或 {% term service %} 的一部分。实体具有[状态](/home-assistant/docs/configuration/state_object/)和[状态属性](/home-assistant/docs/configuration/state_object/#attributes)。
 
 您的所有实体都列在实体表中，位于 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 下。
 
-<p class='img'><img src='/images/getting-started/entities.png' style='border: 0;box-shadow: none;' alt="Screenshot showing the Entities table">实体表的截图。每一行代表一个实体。</p>
+<p class='img'><img src='/home-assistant/images/getting-started/entities.png' style='border: 0;box-shadow: none;' alt="Screenshot showing the Entities table">实体表的截图。每一行代表一个实体。</p>
 
 ## 域
 

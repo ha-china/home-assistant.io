@@ -16,10 +16,10 @@ related:
     title: 在家检测入门教程
 ---
 
-地图卡片可以在地图上显示您的家庭区域（home zone）、您的其他区域以及具有位置的实体。此卡片用于[地图仪表盘](/dashboards/dashboards/#map-dashboard)，它是默认仪表盘之一。
+地图卡片可以在地图上显示您的家庭区域（home zone）、您的其他区域以及具有位置的实体。此卡片用于[地图仪表盘](/home-assistant/dashboards/dashboards/#map-dashboard)，它是默认仪表盘之一。
 
 <p class='img'>
-<img src='/images/dashboards/map-card.png' alt='地图仪表盘的截图。地图卡片显示“人员”标签页，其中有四个人，其中两人分组在家庭区域的一个气泡中，一人在商店区域，另一人独自一人。'>
+<img src='/home-assistant/images/dashboards/map-card.png' alt='地图仪表盘的截图。地图卡片显示“人员”标签页，其中有四个人，其中两人分组在家庭区域的一个气泡中，一人在商店区域，另一人独自一人。'>
 地图仪表盘，地图卡片处于面板视图，“人员”标签页已打开。
 </p>
 
@@ -32,20 +32,20 @@ related:
 
 ## 面板视图中的人员、设备和区域
 
-当地图卡片处于[面板视图](/dashboards/panel/)（例如在[地图仪表盘](/dashboards/dashboards/#map-dashboard)上）时，如果卡片至少显示一个人、设备或区域，它还会在地图顶部显示**人员**、**设备**和**区域**标签页。只有当标签页有内容可列出时才会显示。在手机上，这些标签页位于屏幕底部的面板中。向上或向下拖动面板可显示更多或更少的列表内容。这些标签页显示以下内容：
+当地图卡片处于[面板视图](/home-assistant/dashboards/panel/)（例如在[地图仪表盘](/home-assistant/dashboards/dashboards/#map-dashboard)上）时，如果卡片至少显示一个人、设备或区域，它还会在地图顶部显示**人员**、**设备**和**区域**标签页。只有当标签页有内容可列出时才会显示。在手机上，这些标签页位于屏幕底部的面板中。向上或向下拖动面板可显示更多或更少的列表内容。这些标签页显示以下内容：
 
 - **人员**：您家中的人员及其所在位置。您排在第一位，显示为**我**。没有位置的人员也会列出，但会变暗。
 - **设备**：地图上具有位置的设备。属于某个人的设备会显示为该人，而不是作为单独的设备。
 - **区域**：您的区域，以及每个区域中的人数。您的家庭区域排在第一位。
 
-只有在其标签页被选中时，人员和设备才会显示在地图上。区域和其他具有位置的实体始终显示。标记区域大小的圆圈仅在**区域**标签页上、针对所选区域或当**显示区域半径**开启时才会绘制。[被动区域](/integrations/zone/#adding-a-new-zone-or-editing-zones)不会显示在面板视图中。
+只有在其标签页被选中时，人员和设备才会显示在地图上。区域和其他具有位置的实体始终显示。标记区域大小的圆圈仅在**区域**标签页上、针对所选区域或当**显示区域半径**开启时才会绘制。[被动区域](/home-assistant/integrations/zone/#adding-a-new-zone-or-editing-zones)不会显示在面板视图中。
 
 选择列表中或地图上的某个项目以查看其详细信息。地图会移动到该项目，并且仅放大到足以将其与附近标记分开的程度。所选标记更大，并显示其位置精度的圆圈。详细信息会显示该项目过去 24 小时的**活动**：
 
 - 对于人员或设备，活动会显示其变化，例如到达或离开某个区域。
 - 对于区域，活动会显示到达或离开的人员。
 
-活动显示最近的五条记录。要查看最多二十条，请选择**显示更多**。活动使用 [History](/integrations/history/) 集成。
+活动显示最近的五条记录。要查看最多二十条，请选择**显示更多**。活动使用 [History](/home-assistant/integrations/history/) 集成。
 
 要获取前往该项目的路线，请选择**路线** {% icon "mdi:directions" %}。在 iPhone 或 iPad 上，这会打开 Apple Maps。在 Android 上，您可以选择要打开的导航应用。在其他设备上，它会在 OpenStreetMap 上打开路线。仅当 Home Assistant 知道该项目的位置时才显示该按钮。
 
@@ -59,15 +59,15 @@ related:
      - 这意味着当新的仪表盘元素可用时，它不再自动更新。
      - 一旦您接管了控制权，就无法再将此仪表盘设置为自动更新。但是，您可以创建一个新的默认仪表盘。
      - 要继续，请在对话框中选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**接管控制**。
-2. [将地图卡片添加](/dashboards/cards/#adding-cards-to-your-dashboard)到您的仪表盘。
-   - 如果卡片位于[分区视图](/dashboards/sections/)中，您可以在**布局**标签页上调整其大小。在其他视图类型中，不会显示**布局**标签页。有关更多信息，请参阅[调整卡片大小](/dashboards/cards/#resizing-a-card)。
-3. 默认情况下，您会在地图上看到房子 {% icon "mdi:house" %} 图标。它代表您的[家庭区域](/integrations/zone/#about-the-home-zone)。
-   - 要更改您家庭的位置，您需要[在家庭信息中编辑您家庭的位置](/docs/configuration/basic/#editing-the-home-information)。
-4. 要了解如何在地图上显示其他区域，请按照[添加新区域](/integrations/zone/#adding-a-new-zone-or-editing-zones)中的步骤操作。
+2. [将地图卡片添加](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)到您的仪表盘。
+   - 如果卡片位于[分区视图](/home-assistant/dashboards/sections/)中，您可以在**布局**标签页上调整其大小。在其他视图类型中，不会显示**布局**标签页。有关更多信息，请参阅[调整卡片大小](/home-assistant/dashboards/cards/#resizing-a-card)。
+3. 默认情况下，您会在地图上看到房子 {% icon "mdi:house" %} 图标。它代表您的[家庭区域](/home-assistant/integrations/zone/#about-the-home-zone)。
+   - 要更改您家庭的位置，您需要[在家庭信息中编辑您家庭的位置](/home-assistant/docs/configuration/basic/#editing-the-home-information)。
+4. 要了解如何在地图上显示其他区域，请按照[添加新区域](/home-assistant/integrations/zone/#adding-a-new-zone-or-editing-zones)中的步骤操作。
 5. 要在地图上显示其他元素，请添加实体或地理位置来源：
    - 要添加实体，请在**实体**下选择**添加实体**。列表仅显示具有位置的实体，例如安装了 [Home Assistant Companion 应用](https://companion.home-assistant.io/)的手机。
    - 要添加地理位置来源，请在**地理位置来源**下选择**来源**。
-   - 有关在家检测的更多信息，请参阅[在家检测入门教程](/getting-started/presence-detection/)。
+   - 有关在家检测的更多信息，请参阅[在家检测入门教程](/home-assistant/getting-started/presence-detection/)。
 6. 可选：要更改地图的外观，请展开**外观**。例如，选择**地图样式**或**主题模式**。
    - 要查看实体过去位置的轨迹，请在**显示小时数**下输入小时数。
    - 有关所有设置的说明，请参阅[卡片设置](#card-settings)。
@@ -123,7 +123,7 @@ Entities:
     Focus:
       description: "当地图移动和缩放以显示您的实体时，将此实体保持在视野内（`focus`）。"
 Geolocation sources:
-  description: "您想要显示其实体的[地理位置](/integrations/geo_location/)来源（`geo_location_sources`）。要添加来源，请选择**来源**，然后选择该来源。"
+  description: "您想要显示其实体的[地理位置](/home-assistant/integrations/geo_location/)来源（`geo_location_sources`）。要添加来源，请选择**来源**，然后选择该来源。"
 Entity visibility conditions:
   description: "仅在满足所有条件时才显示实体（`conditions`）。有关更多信息，请参阅[条件选项](#conditions-options)。"
 {% endconfiguration_basic %}
@@ -143,11 +143,11 @@ entities:
   type: list
 geo_location_sources:
   required: false
-  description: 地理位置来源列表或带有各自设置的来源。有关更多信息，请参阅[地理位置来源选项](#options-for-geolocation-sources)。显示这些来源的所有当前实体。有关有效来源，请参阅[提供地理位置实体的集成](/integrations/geo_location/#integrations-that-provide-geolocation-entities)。要显示所有可用来源，请在列表中添加 `all`。此项、`show_all` 或 `entities` 配置选项中必须提供其中之一。
+  description: 地理位置来源列表或带有各自设置的来源。有关更多信息，请参阅[地理位置来源选项](#options-for-geolocation-sources)。显示这些来源的所有当前实体。有关有效来源，请参阅[提供地理位置实体的集成](/home-assistant/integrations/geo_location/#integrations-that-provide-geolocation-entities)。要显示所有可用来源，请在列表中添加 `all`。此项、`show_all` 或 `entities` 配置选项中必须提供其中之一。
   type: list
 show_all:
   required: false
-  description: 自动将所有具有位置的实体添加到地图上。[地图仪表盘](/dashboards/dashboards/#map-dashboard)使用此设置。不能与 `entities` 或 `geo_location_sources` 结合使用。如果将其中之一与 `show_all` 一起使用，卡片会显示错误。
+  description: 自动将所有具有位置的实体添加到地图上。[地图仪表盘](/home-assistant/dashboards/dashboards/#map-dashboard)使用此设置。不能与 `entities` 或 `geo_location_sources` 结合使用。如果将其中之一与 `show_all` 一起使用，卡片会显示错误。
   type: boolean
   default: false
 auto_fit:
@@ -195,7 +195,7 @@ map_style:
   default: default
 hours_to_show:
   required: false
-  description: 显示实体过去位置在给定小时数内的路径。指向路径上的某个点可查看名称和时间。这些路径使用 [History](/integrations/history/) 集成。
+  description: 显示实体过去位置在给定小时数内的路径。指向路径上的某个点可查看名称和时间。这些路径使用 [History](/home-assistant/integrations/history/) 集成。
   type: integer
   default: 0
 cluster:
@@ -214,7 +214,7 @@ conditions:
 {% endnote %}
 
 ## 条件选项
-使用 `conditions` 时，每个实体（entity）只有在满足所有条件时才会显示。有关可用条件，请参阅[条件卡片的条件选项](/dashboards/conditional/#conditions-options)。在使用 `entity` 的条件中，实体 ID 会自动填入地图上的每个实体。
+使用 `conditions` 时，每个实体（entity）只有在满足所有条件时才会显示。有关可用条件，请参阅[条件卡片的条件选项](/home-assistant/dashboards/conditional/#conditions-options)。在使用 `entity` 的条件中，实体 ID 会自动填入地图上的每个实体。
 
 ### 示例
 
@@ -285,7 +285,7 @@ map_style:
 
 ### 主题中的地图颜色
 
-[主题](/integrations/frontend/#defining-themes)也可以更改地图的颜色。在主题中设置以下一个或多个变量：
+[主题](/home-assistant/integrations/frontend/#defining-themes)也可以更改地图的颜色。在主题中设置以下一个或多个变量：
 
 - 陆地和水：`ha-color-map-land`、`ha-color-map-water`、`ha-color-map-green`、`ha-color-map-area`
 - 建筑物：`ha-color-map-building`、`ha-color-map-building-outline`
@@ -309,12 +309,12 @@ name:
   type: string
 color:
   required: false
-  description: "标记以及历史位置路径的颜色。使用主题颜色：`primary`、`accent`、`red`、`pink`、`purple`、`deep-purple`、`indigo`、`blue`、`light-blue`、`cyan`、`teal`、`green`、`light-green`、`lime`、`yellow`、`amber`、`orange`、`deep-orange`、`brown`、`light-grey`、`grey`、`dark-grey`、`blue-grey`、`black` 或 `white`。主题颜色跟随你的主题。你也可以使用十六进制颜色代码，例如 `#93c47d`。如果未设置，将为每个实体选择一种颜色。对于[地理位置区域（zone）](/integrations/zone/)，该颜色用于区域及其标记，但被动区域除外。卡片编辑器不为地理位置区域提供此选项，并且在编辑器中编辑该区域时会移除其 `color`。"
+  description: "标记以及历史位置路径的颜色。使用主题颜色：`primary`、`accent`、`red`、`pink`、`purple`、`deep-purple`、`indigo`、`blue`、`light-blue`、`cyan`、`teal`、`green`、`light-green`、`lime`、`yellow`、`amber`、`orange`、`deep-orange`、`brown`、`light-grey`、`grey`、`dark-grey`、`blue-grey`、`black` 或 `white`。主题颜色跟随你的主题。你也可以使用十六进制颜色代码，例如 `#93c47d`。如果未设置，将为每个实体选择一种颜色。对于[地理位置区域（zone）](/home-assistant/integrations/zone/)，该颜色用于区域及其标记，但被动区域除外。卡片编辑器不为地理位置区域提供此选项，并且在编辑器中编辑该区域时会移除其 `color`。"
   type: string
 label_mode:
   required: false
   default: name
-  description: 设置为 `icon` 时，标记显示实体的图标而不是文本。设置为 `state` 或 `attribute` 时，标记显示实体的状态或属性而不是实体名称。此选项不适用于[地理位置区域（zone）](/integrations/zone/)实体，因为它们显示图标而不是标签。
+  description: 设置为 `icon` 时，标记显示实体的图标而不是文本。设置为 `state` 或 `attribute` 时，标记显示实体的状态或属性而不是实体名称。此选项不适用于[地理位置区域（zone）](/home-assistant/integrations/zone/)实体，因为它们显示图标而不是标签。
   type: string
 attribute:
   required: false

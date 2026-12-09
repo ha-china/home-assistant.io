@@ -89,7 +89,7 @@ home-assistant.io 上的所有内容以及 Home Assistant 组织下所有其他�
 
 ## 致谢贡献者
 
-我们现在已基本实现了 [Credits](/developers/credits/) 页面更新的自动化，以便贡献者能更快地获得署名。
+我们现在已基本实现了 [Credits](/home-assistant/developers/credits/) 页面更新的自动化，以便贡献者能更快地获得署名。
 
 ## 结语
 

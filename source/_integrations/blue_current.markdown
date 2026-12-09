@@ -37,7 +37,7 @@ Blue Current 集成提供以下传感器：
 - 总功率（估算）
 - 车辆状态
 
-以下传感器也会被创建，但[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
+以下传感器也会被创建，但[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
 
 - 电流相位 1-3
 - 离线最大用电量

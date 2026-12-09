@@ -122,7 +122,7 @@ rest_command:
 ### 在自动化中使用 REST 命令响应
 
 REST 命令以字典形式提供动作响应，其中包含 `status`（包含 HTTP 响应代码）、`content`（包含作为文本或 JSON 的响应主体）以及 `headers`（包含响应标头）。
-此响应可以在自动化中通过 [`response_variable`](/docs/automation/action/#action-response-data) 访问。
+此响应可以在自动化中通过 [`response_variable`](/home-assistant/docs/automation/action/#action-response-data) 访问。
 
 以下示例展示了如何在自动化中使用 REST 命令响应。在此例中，检查 [Traefik API](https://doc.traefik.io/traefik/operations/api/) 是否有错误。
 
@@ -173,7 +173,7 @@ rest_command:
 
 这些命令可以是动态的，使用模板插入其他实体的值。动作支持使用变量配合模板进行操作。
 
-此示例使用[模板](/docs/templating/)实现动态参数。
+此示例使用[模板](/home-assistant/docs/templating/)实现动态参数。
 
 ```yaml
 # Example configuration.yaml entry
@@ -192,7 +192,7 @@ rest_command:
 
 ### 如何测试您的新 REST 命令
 
-在侧边栏的[工具](/docs/tools/dev-tools/)中调用新动作，并传入一些 `data`，例如：
+在侧边栏的[工具](/home-assistant/docs/tools/dev-tools/)中调用新动作，并传入一些 `data`，例如：
 
 ```json
 {

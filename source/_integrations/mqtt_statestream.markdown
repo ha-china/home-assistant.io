@@ -7,7 +7,7 @@ related:
     title: 配置文件
 ---
 
-**MQTT Statestream** {% term integration %} 集成将 Home Assistant 中的状态变化发布到单独的 MQTT 主题。[MQTT 集成](/integrations/mqtt/) 是 MQTT Statestream 正常工作的前提条件。
+**MQTT Statestream** {% term integration %} 集成将 Home Assistant 中的状态变化发布到单独的 MQTT 主题。[MQTT 集成](/home-assistant/integrations/mqtt/) 是 MQTT Statestream 正常工作的前提条件。
 
 ## 配置
 

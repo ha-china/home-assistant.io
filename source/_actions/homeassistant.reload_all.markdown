@@ -48,7 +48,7 @@ action: |
 
 ## 须知
 
-- 此动作包含 [重新加载核心配置](/actions/homeassistant.reload_core_config/) 和 [重新加载自定义 Jinja2 模板](/actions/homeassistant.reload_custom_templates/) 动作所完成的工作，以及对主题的重新加载。
+- 此动作包含 [重新加载核心配置](/home-assistant/actions/homeassistant.reload_core_config/) 和 [重新加载自定义 Jinja2 模板](/home-assistant/actions/homeassistant.reload_custom_templates/) 动作所完成的工作，以及对主题的重新加载。
 - 如果配置检查失败，则不会重新加载任何内容。请修复报告中指出的错误，然后重试。
 
 {% include actions/stuck.md %}

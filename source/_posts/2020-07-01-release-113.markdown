@@ -14,10 +14,10 @@ categories:
 - Core
 og_image: /images/blog/2020-07-0.113/social.png
 ---
-<a href='/integrations/#version/0.113'><img src='/images/blog/2020-07-0.113/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.113'><img src='/home-assistant/images/blog/2020-07-0.113/social.png' style='border: 0;box-shadow: none;'></a>
 
 {% note title="Update" %}
-从 Home Assistant 2026.11 起，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的情况。
+从 Home Assistant 2026.11 起，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的情况。
 {% endnote %}
 
 又一个特别的主题版本来了！
@@ -109,7 +109,7 @@ _请先想一想……_
 | `parallel` | 与之前的运行并行启动一个新的、独立的运行。 |
 
 <p class='img'>
-<img src='/images/integrations/script/script_modes.jpg' alt='Automation/script running modes visual explained.'></a>
+<img src='/home-assistant/images/integrations/script/script_modes.jpg' alt='Automation/script running modes visual explained.'></a>
 自动化/脚本运行模式的图解说明。
 </p>
 
@@ -142,7 +142,7 @@ automation:
 这些模式也可在前端 UI 中用于自动化和脚本：
 
 <p class='img'>
-<img src='/images/blog/2020-07-0.113/automation-modes.png' alt='Screenshot of running modes in the frontend'></a>
+<img src='/home-assistant/images/blog/2020-07-0.113/automation-modes.png' alt='Screenshot of running modes in the frontend'></a>
 前端中运行模式的截图。
 </p>
 
@@ -307,7 +307,7 @@ automation:
 尤其是 ID 非常有用，您不再需要在状态中搜索与脚本匹配的长数字实体 ID。
 
 <p class='img'>
-<img src='/images/blog/2020-07-0.113/script-name.png' alt='Screenshot of a script name, icon and run mode.'></a>
+<img src='/home-assistant/images/blog/2020-07-0.113/script-name.png' alt='Screenshot of a script name, icon and run mode.'></a>
 脚本 ID、图标和运行模式的截图。
 </p>
 

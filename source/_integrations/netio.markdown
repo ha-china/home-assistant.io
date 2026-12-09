@@ -45,7 +45,7 @@ Verify SSL certificate:
 
 对于具有计量功能的输出，该集成还会为瞬时负载、电流和功率因数以及电能计数器提供传感器实体。可用的测量项取决于设备型号和固件。例如，较旧的设备（如 PowerPDU 4C）仅提供可重置的 **energy** 计数器。
 
-**energy** 传感器是可重置的计数器，而 **total energy** 传感器是不可重置的计数器。两者都测量所连接设备消耗的电能。你可以在[**能源**仪表盘](/docs/energy/individual-devices/)中将其中任一用作单个设备的用电量。
+**energy** 传感器是可重置的计数器，而 **total energy** 传感器是不可重置的计数器。两者都测量所连接设备消耗的电能。你可以在[**能源**仪表盘](/home-assistant/docs/energy/individual-devices/)中将其中任一用作单个设备的用电量。
 
 **reverse energy** 和 **total reverse energy** 传感器测量反向流动的电能。它们默认处于禁用状态。不要将它们用作单个设备的用电量。
 

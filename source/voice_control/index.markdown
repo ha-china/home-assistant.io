@@ -16,9 +16,9 @@ related:
     title: Voice Preview Edition
 ---
 
-Assist 是内置在 Home Assistant 中的语音助手。它让您可以用自然语言控制智能家居，并且可以完全在您自己的硬件上运行，因此您的语音指令保持私密。Assist 可在 Home Assistant Companion 应用中使用，也可在专用语音硬件（如 [Home Assistant Voice Preview Edition](/voice-pe/)）上使用，还可以在您使用 [ESPHome](https://www.esphome.io/components/voice_assistant/) 自行构建的设备上使用。
+Assist 是内置在 Home Assistant 中的语音助手。它让您可以用自然语言控制智能家居，并且可以完全在您自己的硬件上运行，因此您的语音指令保持私密。Assist 可在 Home Assistant Companion 应用中使用，也可在专用语音硬件（如 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/)）上使用，还可以在您使用 [ESPHome](https://www.esphome.io/components/voice_assistant/) 自行构建的设备上使用。
 
-在仪表盘右上角寻找 Assist 图标 <img src='/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'>，即可立即试用。
+在仪表盘右上角寻找 Assist 图标 <img src='/home-assistant/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'>，即可立即试用。
 
 Assist 构建在开放的语音基础之上，并由我们社区贡献的知识提供支持。它可以在本地工作，或者如果您愿意，也可以使用最新的大型语言模型来处理更对话式的请求。
 
@@ -28,12 +28,12 @@ Assist 构建在开放的语音基础之上，并由我们社区贡献的知识�
 
 当您配置专为 Home Assistant 制作的语音助手硬件时，它会使用向导帮助您配置系统并开始使用语音。
 
-我们推荐的语音助手硬件是 [Home Assistant Voice Preview Edition](/voice-pe/)。
+我们推荐的语音助手硬件是 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/)。
 
 如果您的硬件不支持我们的向导，请不要担心。以下是根据您计划处理语音的方式（本地处理，或使用 Home Assistant Link 语音服务）提供的两份详细指南：
 
-- [我计划在本地处理我的语音](/voice_control/voice_remote_local_assistant/)
-- [我计划使用 Home Assistant Link](/voice_control/voice_remote_cloud_assistant/)（推荐，因为它最简单）
+- [我计划在本地处理我的语音](/home-assistant/voice_control/voice_remote_local_assistant/)
+- [我计划使用 Home Assistant Link](/home-assistant/voice_control/voice_remote_cloud_assistant/)（推荐，因为它最简单）
 
 ## Assist 的工作原理
 
@@ -41,35 +41,35 @@ Assist 构建在开放的语音基础之上，并由我们社区贡献的知识�
 
 ### 助手
 
-助手是 Assist 的一种配置，拥有自己的名称、语言和[对话代理](#conversation-agents)。助手还可以使用 {% term "speech-to-text" %} 来理解口头请求，并使用 {% term "text-to-speech" %} 来大声回复。例如，[Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 同时提供这两者。您也可以在您自己的硬件上[在本地运行这两者](/voice_control/voice_remote_local_assistant/)。您可以在 {% my voice_assistants title="**Settings** > **Voice assistants**" %} 下设置多个助手。例如，您可以有一个英语助手和一个德语助手。
+助手是 Assist 的一种配置，拥有自己的名称、语言和[对话代理](#conversation-agents)。助手还可以使用 {% term "speech-to-text" %} 来理解口头请求，并使用 {% term "text-to-speech" %} 来大声回复。例如，[Home Assistant Link](/home-assistant/voice_control/voice_remote_cloud_assistant/) 同时提供这两者。您也可以在您自己的硬件上[在本地运行这两者](/home-assistant/voice_control/voice_remote_local_assistant/)。您可以在 {% my voice_assistants title="**Settings** > **Voice assistants**" %} 下设置多个助手。例如，您可以有一个英语助手和一个德语助手。
 
 ### 对话代理
 
-对话代理理解您的请求并决定要做什么。[内置对话代理](/integrations/conversation/)名为 **Home Assistant**。它在本地运行，能够理解[内置句子](/voice_control/builtin_sentences/)和您自己的[自定义句子](/voice_control/custom_sentences/)。例如，它能理解"打开厨房的灯"。
+对话代理理解您的请求并决定要做什么。[内置对话代理](/home-assistant/integrations/conversation/)名为 **Home Assistant**。它在本地运行，能够理解[内置句子](/home-assistant/voice_control/builtin_sentences/)和您自己的[自定义句子](/home-assistant/voice_control/custom_sentences/)。例如，它能理解"打开厨房的灯"。
 
-[AI 集成](/integrations/category/ai_voice/ai_models/)添加了使用 AI 的对话代理。例如，[OpenAI](/integrations/openai_conversation/) 和 [Ollama](/integrations/ollama/) 会添加此类对话代理。这些对话代理能理解措辞更自由的请求，并且可以使用 {% term "AI tools" %}。例如，借助 AI 工具，对话代理可以告诉您客厅的温度。有关 Home Assistant 提供的 AI 工具，请参阅 [LLM 集成](/integrations/llm/)。
+[AI 集成](/home-assistant/integrations/category/ai_voice/ai_models/)添加了使用 AI 的对话代理。例如，[OpenAI](/home-assistant/integrations/openai_conversation/) 和 [Ollama](/home-assistant/integrations/ollama/) 会添加此类对话代理。这些对话代理能理解措辞更自由的请求，并且可以使用 {% term "AI tools" %}。例如，借助 AI 工具，对话代理可以告诉您客厅的温度。有关 Home Assistant 提供的 AI 工具，请参阅 [LLM 集成](/home-assistant/integrations/llm/)。
 
 如果您在助手中开启了 **Prefer handling commands locally**（优先在本地处理指令），内置对话代理会先尝试处理每条指令。只有它无法理解的指令才会发送给 AI 对话代理。如果内置对话代理找不到相关实体，关于您家中状态的问题也会发送给 AI 对话代理。例如，当厨房没有任何灯暴露给 Assist 时，询问"厨房有灯开着吗？"。
 
 ### 语音卫星设备
 
-语音卫星设备（voice satellite）是一种带有麦克风的设备，用于与 Assist 对话。例如，[Home Assistant Voice Preview Edition](/voice-pe/) 就是一个语音卫星设备。其他示例还有模拟电话以及您使用 ESPHome 自行构建的设备。有关更多选项，请参阅[扩展与实验](#expand-and-experiment)。许多语音卫星设备在您说出[唤醒词（wake word）](/voice_control/about_wake_word/)（例如"Okay Nabu"）时开始监听。
+语音卫星设备（voice satellite）是一种带有麦克风的设备，用于与 Assist 对话。例如，[Home Assistant Voice Preview Edition](/home-assistant/voice-pe/) 就是一个语音卫星设备。其他示例还有模拟电话以及您使用 ESPHome 自行构建的设备。有关更多选项，请参阅[扩展与实验](#expand-and-experiment)。许多语音卫星设备在您说出[唤醒词（wake word）](/home-assistant/voice_control/about_wake_word/)（例如"Okay Nabu"）时开始监听。
 
-与浏览器或 {% term "Home Assistant Companion app" %} 不同，语音卫星设备不会登录到用户账户。因此它的[助手](#assistants)无法使用[仅对管理员有效](/integrations/llm/#sets-of-ai-tools)的 {% term "AI tools" %}。例如，它可以打开灯，但无法读取您的日志。如果该助手的对话代理也选择了 **Home Assistant** 这套 AI 工具，那么来自语音卫星设备的每个请求都会失败。在这种情况下，语音卫星设备也无法打开灯。
+与浏览器或 {% term "Home Assistant Companion app" %} 不同，语音卫星设备不会登录到用户账户。因此它的[助手](#assistants)无法使用[仅对管理员有效](/home-assistant/integrations/llm/#sets-of-ai-tools)的 {% term "AI tools" %}。例如，它可以打开灯，但无法读取您的日志。如果该助手的对话代理也选择了 **Home Assistant** 这套 AI 工具，那么来自语音卫星设备的每个请求都会失败。在这种情况下，语音卫星设备也无法打开灯。
 
 ## 扩展与实验
 
-一旦您的设置启动并运行，并遵循了[最佳实践](/voice_control/best_practices)，请查看我们为[扩展您的 Assist 设置](/voice_control/expanding_assist)找到的所有可能性，并进一步尝试不同的设置，例如[唤醒词](/voice_control/about_wake_word/)。您想与超级马里奥对话吗？或者其他角色？如果您想让 Assist 以有趣的方式回应，您可以创建一个具有 [AI 个性](/voice_control/assist_create_open_ai_personality/)的助手。
+一旦您的设置启动并运行，并遵循了[最佳实践](/home-assistant/voice_control/best_practices)，请查看我们为[扩展您的 Assist 设置](/home-assistant/voice_control/expanding_assist)找到的所有可能性，并进一步尝试不同的设置，例如[唤醒词](/home-assistant/voice_control/about_wake_word/)。您想与超级马里奥对话吗？或者其他角色？如果您想让 Assist 以有趣的方式回应，您可以创建一个具有 [AI 个性](/home-assistant/voice_control/assist_create_open_ai_personality/)的助手。
 
 要进一步改进您的设置，请尝试构建其他语音助手卫星设备，让您可以在所有房间中添加带唤醒词的 Assist：
 
-- 在您的 Android 手机上启用[唤醒词检测](/voice_control/android/#using-wake-word-detection-on-android)，通过说"Hey Jarvis"或"Hey Nabu"来免提激活 Assist，即使手机处于锁定状态也可以。
+- 在您的 Android 手机上启用[唤醒词检测](/home-assistant/voice_control/android/#using-wake-word-detection-on-android)，通过说"Hey Jarvis"或"Hey Nabu"来免提激活 Assist，即使手机处于锁定状态也可以。
 
-- 您可以使用 [ESPHome](https://www.esphome.io/components/voice_assistant/) 基于廉价的 ESP32 微控制器创建您自己出色的语音助手卫星设备，就像 [@piitaya](https://github.com/piitaya) 用他的 3D 打印 R5 机器人所做的那样。按照我们的教程，[只需 13 美元即可创建您自己的设备](/voice_control/thirteen-usd-voice-remote/)。
+- 您可以使用 [ESPHome](https://www.esphome.io/components/voice_assistant/) 基于廉价的 ESP32 微控制器创建您自己出色的语音助手卫星设备，就像 [@piitaya](https://github.com/piitaya) 用他的 3D 打印 R5 机器人所做的那样。按照我们的教程，[只需 13 美元即可创建您自己的设备](/home-assistant/voice_control/thirteen-usd-voice-remote/)。
 
 - 另一个替代的语音卫星设备解决方案是实验性的 [Linux-Voice-Assistant](https://github.com/OHF-Voice/linux-voice-assistant) 项目，它使用 [ESPHome](https://www.esphome.io/components/voice_assistant/) 协议。它允许您构建一个基于 Linux 的语音助手智能音箱，可在任何能够处理本地设备端音频处理的 x64 或 ARM64 硬件上运行。这种方式为自定义提供了更大的灵活性。由于它运行在完整的 Linux 系统上，它还让您可以在同一卫星设备上使用多得多的本地计算资源来运行附加功能和其他集成。在 HAOS 上，如果您的 Home Assistant 机器连接了麦克风和扬声器，您可以使用 [Assist Satellite](https://github.com/OHF-Voice/apps/tree/main/assist_satellite) 应用运行它。
 
-- 如果您对不总是监听的语音助手感兴趣，可以考虑在模拟电话上使用 Assist。它只在您拿起听筒时才会监听，且回复只有您能听到。按照我们的教程创建您自己的[模拟电话语音助手](/voice_control/worlds-most-private-voice-assistant/)。
+- 如果您对不总是监听的语音助手感兴趣，可以考虑在模拟电话上使用 Assist。它只在您拿起听筒时才会监听，且回复只有您能听到。按照我们的教程创建您自己的[模拟电话语音助手](/home-assistant/voice_control/worlds-most-private-voice-assistant/)。
 
 ## 支持的语言和句子
 
@@ -538,9 +538,9 @@ function updateLanguageSupports(locale = null) {
 </script>
 
 
-Assist 已经支持广泛的[语言](https://contributors.home-assistant.io/translate/voice/languages/)。使用[内置句子](/voice_control/builtin_sentences)来控制实体和区域，或者[创建您自己的句子](/voice_control/custom_sentences/)。
+Assist 已经支持广泛的[语言](https://contributors.home-assistant.io/translate/voice/languages/)。使用[内置句子](/home-assistant/voice_control/builtin_sentences)来控制实体和区域，或者[创建您自己的句子](/home-assistant/voice_control/custom_sentences/)。
 
 
-Assist 没有理解您的句子？[为它做出贡献](/voice_control/contribute-voice)。
+Assist 没有理解您的句子？[为它做出贡献](/home-assistant/voice_control/contribute-voice)。
 
 _Assist 于 Home Assistant 2023.2 中推出。_

@@ -12,7 +12,7 @@ categories: Website
 
 我们的文档经历了多个阶段。最初它只是我们 GitHub 仓库中的 README。我在 2014 年 12 月发现了 Jekyll 和 GitHub Pages，并创建了 home-assistant.io。我大致把 README 拆成了 5 个页面，并[称之为一个网站]。那时我们只有区区 11 个组件！
 
-随着 Home Assistant 的成长，我们的文档也在不断壮大。[Fabian Affolter](https://github.com/fabaff) 做得非常出色，确保每个新落地的功能至少都有一个文档存根。考虑到我们[频繁的发布](/blog/categories/release-notes/)，这可是相当了不起的成就！但尽管付出了诸多努力，文档的规模还是超出了我们现有的文档组织结构。
+随着 Home Assistant 的成长，我们的文档也在不断壮大。[Fabian Affolter](https://github.com/fabaff) 做得非常出色，确保每个新落地的功能至少都有一个文档存根。考虑到我们[频繁的发布](/home-assistant/blog/categories/release-notes/)，这可是相当了不起的成就！但尽管付出了诸多努力，文档的规模还是超出了我们现有的文档组织结构。
 
 距离我们启动网站已经快 1.5 年了。我们如今已经拥有 [264 个组件和平台]，并荣幸地获得了 150 万次页面浏览量 ✨。希望我们现在也拥有了配得上我们社区的文档。
 

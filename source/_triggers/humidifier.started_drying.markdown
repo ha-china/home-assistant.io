@@ -70,7 +70,7 @@ behavior:
   default: each
 for:
   description: |
-    设备必须主动除湿多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在设备已主动除湿 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    设备必须主动除湿多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:05:00` 表示仅在设备已主动除湿 5 分钟后才触发。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -83,7 +83,7 @@ for:
 ## 背景知识
 
 - 使用代表除湿机或能够报告除湿状态的多模式设备的加湿器实体。
-- **加湿器开始除湿**独立于[加湿器已开启](/triggers/humidifier.turned_on/)触发。除湿机可以处于开启状态但处于空闲状态（空气已经足够干燥），**加湿器开始除湿**仅在开始主动除湿时触发。
+- **加湿器开始除湿**独立于[加湿器已开启](/home-assistant/triggers/humidifier.turned_on/)触发。除湿机可以处于开启状态但处于空闲状态（空气已经足够干燥），**加湿器开始除湿**仅在开始主动除湿时触发。
 
 {% include triggers/try_it.md %}
 
@@ -122,7 +122,7 @@ automation: |
 
 ### 自动化：除湿机启动时关闭窗户
 
-当除湿机开始除湿时，自动关闭所有打开的电动窗户，以防止更多潮湿空气进入并增加设备的工作负担。Home Assistant 通过 [Velux](/integrations/velux/)、[Somfy](/integrations/somfy/) 和 [KNX](/integrations/knx/) 等集成支持电动窗户。
+当除湿机开始除湿时，自动关闭所有打开的电动窗户，以防止更多潮湿空气进入并增加设备的工作负担。Home Assistant 通过 [Velux](/home-assistant/integrations/velux/)、[Somfy](/home-assistant/integrations/somfy/) 和 [KNX](/home-assistant/integrations/knx/) 等集成支持电动窗户。
 
 - **触发器**：加湿器开始除湿
   - **目标**：地下室除湿机

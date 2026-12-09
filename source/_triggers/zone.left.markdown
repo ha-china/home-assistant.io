@@ -68,7 +68,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 目标必须在区域外停留多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 目标必须在区域外停留多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -95,7 +95,7 @@ for:
 
 - 此触发器使用人员和设备跟踪器实体报告的 `in_zones` 属性。
 - 如果所选的人员或设备跟踪器处于 `unknown` 或 `unavailable` 状态，Home Assistant 不会将该状态视为离开区域。
-- 若要在目标进入同一区域时做出反应，请使用[进入地理位置区域](/triggers/zone.entered/)。
+- 若要在目标进入同一区域时做出反应，请使用[进入地理位置区域](/home-assistant/triggers/zone.entered/)。
 
 {% include triggers/try_it.md %}
 

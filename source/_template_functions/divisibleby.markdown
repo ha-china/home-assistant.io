@@ -17,7 +17,7 @@ related_functions:
 
 `divisibleby` 测试检查一个数字是否能被另一个数字整除（余数为零）。如果除法没有余数，则返回 `true`，否则返回 `false`。使用 `value is divisibleby(num)` 执行检查。
 
-这可用于在循环中创建模式，例如对每第三个或第五个项目应用不同的格式。它也可以与 [`select`](/template-functions/select/) 和 [`reject`](/template-functions/reject/) 一起使用，根据整除性过滤数字列表。
+这可用于在循环中创建模式，例如对每第三个或第五个项目应用不同的格式。它也可以与 [`select`](/home-assistant/template-functions/select/) 和 [`reject`](/home-assistant/template-functions/reject/) 一起使用，根据整除性过滤数字列表。
 
 {% include template_functions/usage.md %}
 
@@ -58,7 +58,7 @@ num:
 
 ## 须知
 
-- 两个输入都必须是整数。浮点数会引发错误，除非先用 [`int`](/template-functions/int/) 转换。
+- 两个输入都必须是整数。浮点数会引发错误，除非先用 [`int`](/home-assistant/template-functions/int/) 转换。
 - 除以零会引发错误。
 
 {% include template_functions/try_it.md %}
@@ -83,7 +83,7 @@ output: |
 
 ### 从列表中筛选倍数
 
-使用 [`select`](/template-functions/select/) 找出列表中所有为给定数字倍数的数字。
+使用 [`select`](/home-assistant/template-functions/select/) 找出列表中所有为给定数字倍数的数字。
 
 {% example %}
 template: '{{ range(1, 21) | select("divisibleby", 4) | list }}'

@@ -72,7 +72,7 @@ sudo curl -o /opt/mosquitto/config/mosquitto.conf \
   https://raw.githubusercontent.com/eclipse/mosquitto/master/mosquitto.conf
 ```
 
-为了管理容器，我们为 [Home Assistant](https://hub.docker.com/r/homeassistant/home-assistant/) 和 [Mosquitto](https://hub.docker.com/_/eclipse-mosquitto/) 容器创建了服务单元文件。对于 Home Assistant 和 Mosquitto，文件可以如下面的示例所示。关于 `ExecStart` 行的更多细节，请参阅关于 [Docker](/docs/installation/docker/) 设置的文档。Home Assistant 的文件如下：
+为了管理容器，我们为 [Home Assistant](https://hub.docker.com/r/homeassistant/home-assistant/) 和 [Mosquitto](https://hub.docker.com/_/eclipse-mosquitto/) 容器创建了服务单元文件。对于 Home Assistant 和 Mosquitto，文件可以如下面的示例所示。关于 `ExecStart` 行的更多细节，请参阅关于 [Docker](/home-assistant/docs/installation/docker/) 设置的文档。Home Assistant 的文件如下：
 
 ```bash
 $ su

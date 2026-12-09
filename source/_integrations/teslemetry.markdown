@@ -16,11 +16,11 @@ ha_domain: teslemetry
 
 ## 蓝牙车辆控制
 
-默认情况下，Teslemetry 通过云端发送所有车辆命令。如果 Home Assistant 可以访问[蓝牙适配器](/integrations/bluetooth/)，您可以通过蓝牙配对车辆，使其命令通过本地连接直接发送到汽车，并在本地连接不可用时自动回退到云端。
+默认情况下，Teslemetry 通过云端发送所有车辆命令。如果 Home Assistant 可以访问[蓝牙适配器](/home-assistant/integrations/bluetooth/)，您可以通过蓝牙配对车辆，使其命令通过本地连接直接发送到汽车，并在本地连接不可用时自动回退到云端。
 
 ### 要求
 
-- Home Assistant 可用的蓝牙适配器，例如内置适配器或[蓝牙代理](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
+- Home Assistant 可用的蓝牙适配器，例如内置适配器或[蓝牙代理](/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
 - 设置配对时，车辆必须在该适配器的蓝牙范围内。
 - 车辆必须支持 Tesla 的车辆命令协议。不支持的车辆（例如某些 2021 年之前的 Model S 和 Model X 车辆）在添加本地车辆时不会显示在列表中。
 
@@ -81,7 +81,7 @@ ha_domain: teslemetry
 
 配对的能源站点还会获得仅在本地网络上从您的 Powerwall 获取的额外实体，例如 **电网正常** 和 **接触器已闭合**。它们在[能源站点实体表](#energy-sites)中标记为 **本地**。每个实体仅在您的 Powerwall 报告其值时才会创建，并且在无法访问 Powerwall 时变为不可用。如果 Home Assistant 启动时无法访问您的 Powerwall，这些实体仍会被创建并保持不可用状态，一旦 Powerwall 响应便会自行更新，无需重新加载。
 
-[调度电池电力](/actions/teslemetry.dispatch_battery_power/) 动作（以设定功率在设定时间内为 Powerwall 充电或放电）和[恢复电池运行](/actions/teslemetry.resume_battery_operation/) 动作（使其提前恢复正常运行）适用于任何带有 Powerwall 的能源站点。在配对的能源站点上，它们会首先直接发送到您的 Powerwall，当无法访问 Powerwall 时则通过 Teslemetry 发送。
+[调度电池电力](/home-assistant/actions/teslemetry.dispatch_battery_power/) 动作（以设定功率在设定时间内为 Powerwall 充电或放电）和[恢复电池运行](/home-assistant/actions/teslemetry.resume_battery_operation/) 动作（使其提前恢复正常运行）适用于任何带有 Powerwall 的能源站点。在配对的能源站点上，它们会首先直接发送到您的 Powerwall，当无法访问 Powerwall 时则通过 Teslemetry 发送。
 
 配对的能源站点还会获得连接到主 Powerwall 3 的每路太阳能组串的电压和电流，例如 **PV 组串 A 电压** 和 **PV 组串 A 电流**。与其他 **本地** 实体一样，每个实体仅在您的 Powerwall 报告其值时才会创建。
 
@@ -406,8 +406,8 @@ ha_domain: teslemetry
 
 Tesla Fleet API 仅提供 Powerwall 和太阳能产品的功率数据。这意味着它们无法直接用于能源仪表盘。
 
-可以使用[模板传感器（Template Sensor）](/integrations/template/)从 `Battery power` 和 `Grid power` 传感器计算能量流动，将正负值分离为正向输入和输出值。
-然后，`Load power`、`Solar power` 以及模板传感器可以使用 [Riemann Sum](/integrations/integration/) 将其瞬时功率（kW）值转换为累计能量值（kWh），
+可以使用[模板传感器（Template Sensor）](/home-assistant/integrations/template/)从 `Battery power` 和 `Grid power` 传感器计算能量流动，将正负值分离为正向输入和输出值。
+然后，`Load power`、`Solar power` 以及模板传感器可以使用 [Riemann Sum](/home-assistant/integrations/integration/) 将其瞬时功率（kW）值转换为累计能量值（kWh），
 随后即可在能源仪表盘中使用。
 
 ## 数据更新

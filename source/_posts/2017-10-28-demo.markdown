@@ -11,10 +11,10 @@ og_image: /images/blog/2017-10-interactive-demo/demo-random.png
 
 如果您计划举办 Home Assistant 聚会或进行演讲，那么您可能想向观众展示 Home Assistant。您可以使用无线路由器、灯泡、开关和单板计算机来进行一个逼真的演示。对于工作坊，我通常就是这样做的，因为我认为使用实体硬件对参与者来说更有趣。问题是您需要时间来搭建，还需要电源和空间。对于演讲，或者在只有投影仪和桌子或讲台的场所，使用实体硬件的方式并不太方便。
 
-向他人展示 Home Assistant 最简单的方式是访问 [/demo/](/demo/) 的在线演示。
+向他人展示 Home Assistant 最简单的方式是访问 [/demo/](/home-assistant/demo/) 的在线演示。
 
 <p class='img'>
-  <img src='/images/blog/2017-10-interactive-demo/online-demo.png' />
+  <img src='/home-assistant/images/blog/2017-10-interactive-demo/online-demo.png' />
   Home Assistant 的在线演示
 </p>
 
@@ -28,7 +28,7 @@ og_image: /images/blog/2017-10-interactive-demo/demo-random.png
 hass --demo-mode
 ```
 
-如果您已经有一个 `configuration.yaml` 文件，那么您将获得您的设置与所有可用的 [`demo`](/integrations/demo/) 平台的组合。这对观众来说可能过于繁杂。建议您根据自己的需求定制演示，只展示少数几个选定的平台。例如：
+如果您已经有一个 `configuration.yaml` 文件，那么您将获得您的设置与所有可用的 [`demo`](/home-assistant/integrations/demo/) 平台的组合。这对观众来说可能过于繁杂。建议您根据自己的需求定制演示，只展示少数几个选定的平台。例如：
 
 ```yaml
 sensor:
@@ -40,13 +40,13 @@ switch:
 ```
 
 <p class='img'>
-  <img src='/images/blog/2017-10-interactive-demo/demo-platforms.png' />
+  <img src='/home-assistant/images/blog/2017-10-interactive-demo/demo-platforms.png' />
   Home Assistant 的 demo 平台
 </p>
 
 ## `random` 平台
 
-到目前为止，前端是静态的，不会随时间发生任何变化。从 0.57 开始，除了已有的 [`random` 传感器](/integrations/random#sensor) 之外，我们还提供了一个 [`random` 二进制传感器](/integrations/random/#binary-sensor) 平台。
+到目前为止，前端是静态的，不会随时间发生任何变化。从 0.57 开始，除了已有的 [`random` 传感器](/home-assistant/integrations/random#sensor) 之外，我们还提供了一个 [`random` 二进制传感器](/home-assistant/integrations/random/#binary-sensor) 平台。
 
 将这些平台添加到您的 `configuration.yaml` 文件中，您的演示将变得更具交互性。
 
@@ -64,11 +64,11 @@ binary_sensor:
 ```
 
 <p class='img'>
-  <img src='/images/blog/2017-10-interactive-demo/demo-random.png' />
+  <img src='/home-assistant/images/blog/2017-10-interactive-demo/demo-random.png' />
   使用 `random` 平台的演示
 </p>
 
-`random` 和 `demo` 平台当然可以一起使用。只需稍加工作，再配合一些 [`template`](/integrations/#search/template) 平台或 [`input_*`](/integrations/#search/input) 组件，甚至可以模拟一个完整的公寓或房屋。请查看下面的示例以获取提示：
+`random` 和 `demo` 平台当然可以一起使用。只需稍加工作，再配合一些 [`template`](/home-assistant/integrations/#search/template) 平台或 [`input_*`](/home-assistant/integrations/#search/input) 组件，甚至可以模拟一个完整的公寓或房屋。请查看下面的示例以获取提示：
 
 {% raw %}
 
@@ -89,7 +89,7 @@ binary_sensor:
 
 ## MQTT Discovery
 
-这一部分面向高级用户，因为它需要运行一个单独的脚本。这种设置不是在配置中添加 `demo` 平台，而是利用 [MQTT discovery](/docs/mqtt/discovery/)。只需在您的 `configuration.yaml` 文件中添加 MQTT 并加上 `discovery:`：
+这一部分面向高级用户，因为它需要运行一个单独的脚本。这种设置不是在配置中添加 `demo` 平台，而是利用 [MQTT discovery](/home-assistant/docs/mqtt/discovery/)。只需在您的 `configuration.yaml` 文件中添加 MQTT 并加上 `discovery:`：
 
 ```yaml
 mqtt:
@@ -97,7 +97,7 @@ mqtt:
   discovery: true
 ```
 
-下载[示例脚本](https://github.com/home-assistant/home-assistant-dev-helper/blob/master/ha-mqtt-demo.py)。它依赖于 [paho-mqtt](https://pypi.python.org/pypi/paho-mqtt)。如果您在 [Home Assistant 的虚拟环境](/docs/installation/virtualenv/) 中运行该脚本，那么就可以直接使用，因为如果您之前使用过 MQTT，该依赖项应该已经存在。否则，请使用 `$ pip3 install paho-mqtt` 安装它。
+下载[示例脚本](https://github.com/home-assistant/home-assistant-dev-helper/blob/master/ha-mqtt-demo.py)。它依赖于 [paho-mqtt](https://pypi.python.org/pypi/paho-mqtt)。如果您在 [Home Assistant 的虚拟环境](/home-assistant/docs/installation/virtualenv/) 中运行该脚本，那么就可以直接使用，因为如果您之前使用过 MQTT，该依赖项应该已经存在。否则，请使用 `$ pip3 install paho-mqtt` 安装它。
 
 ```bash
 (ha)[ha-demo]$ python3 ha-mqtt-demo.py

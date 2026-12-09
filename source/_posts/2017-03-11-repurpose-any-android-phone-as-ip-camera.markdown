@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-03-0.40/social.png
 ---
 
-<a href='/integrations/#added_in_current_version'><img src='/images/blog/2017-03-0.40/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#added_in_current_version'><img src='/home-assistant/images/blog/2017-03-0.40/social.png' style='border: 0;box-shadow: none;'></a>
 
 0.40 版本已经到来了！这个版本的主要重点是性能和 bug 修复。非常感谢 [@pvizeli] 推动了这项工作。现在启动速度非常快。我们还继续为拖慢 Home Assistant 的组件（component）和平台添加警告。
 
@@ -31,7 +31,7 @@ MQTT 开始在某些人的 Raspberry Pi 上引发"内存溢出（Out of Memory�
 
 ## 把任何 Android 手机变成 IP 摄像头
 
-借助 [@robbiet480] 和 [@pvizeli] 添加的对 [IP Webcam](/integrations/android_ip_webcam/) 的新支持，您现在可以将任何 Android 手机改造成多功能 IP 网络摄像头。您可以做一些很酷的事情：
+借助 [@robbiet480] 和 [@pvizeli] 添加的对 [IP Webcam](/home-assistant/integrations/android_ip_webcam/) 的新支持，您现在可以将任何 Android 手机改造成多功能 IP 网络摄像头。您可以做一些很酷的事情：
 
  - 集成 Android 设备的摄像头
  - 检测到运动时的二进制传感器（binary sensor）
@@ -39,7 +39,7 @@ MQTT 开始在某些人的 Raspberry Pi 上引发"内存溢出（Out of Memory�
  - 控制设备功能，如 GPS、夜视和摄像头闪光灯
 
 <p class='img'>
-<img src='/images/blog/2017-03-0.40/ipwebcam.png' />
+<img src='/home-assistant/images/blog/2017-03-0.40/ipwebcam.png' />
 IP 网络摄像头集成提供的所有不同功能截图。
 </p>
 
@@ -83,7 +83,7 @@ twilio:
 
 ### 0.40.2 版本 - 3 月 22 日
 
-用于修复依赖问题的热修复版本。有关该问题的更多详细信息，请参阅[这篇博客文章](/blog/2017/03/22/broken-dependencies/)。
+用于修复依赖问题的热修复版本。有关该问题的更多详细信息，请参阅[这篇博客文章](/home-assistant/blog/2017/03/22/broken-dependencies/)。
 
 - 防止按需安装的依赖安装不同版本的核心依赖（[@balloob] - [#6738]）
 - 升级 PyChromecast 以消除一些无害的错误（[@balloob] - [#6702]）

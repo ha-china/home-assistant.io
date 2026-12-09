@@ -37,7 +37,7 @@ Home Assistant 通过 [https://mytotalconnectcomfort.com/portal/](https://mytota
 
 气候平台将 Honeywell 美国地区的温控器集成到 Home Assistant 中，允许通过用户界面控制温控器。温控器卡片上还会显示当前室内温度、运行模式和风扇状态。
 
-根据您的温控器的能力，您可以使用[气候动作](/integrations/climate/)来：
+根据您的温控器的能力，您可以使用[气候动作](/home-assistant/integrations/climate/)来：
 
 - 设置目标温度，包括在制热/制冷模式下分别设置制热和制冷目标温度
 - 更改运行模式，例如制热、制冷、制热/制冷或关闭
@@ -108,7 +108,7 @@ actions:
 | `humidifier.turn_off` | 禁用湿度控制 |
 | `humidifier.toggle` | 切换湿度控制 |
 
-更多详情，请参阅[加湿器](/integrations/humidifier)集成文档。
+更多详情，请参阅[加湿器](/home-assistant/integrations/humidifier)集成文档。
 
 ### 配置示例
 

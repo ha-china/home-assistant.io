@@ -46,4 +46,4 @@ verify_ssl:
   type: boolean
 {% endconfiguration %}
 
-有关如何配置要追踪的人员的说明，请参阅[设备追踪器集成页面](/integrations/device_tracker/)。
+有关如何配置要追踪的人员的说明，请参阅[设备追踪器集成页面](/home-assistant/integrations/device_tracker/)。

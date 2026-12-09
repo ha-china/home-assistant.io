@@ -6,7 +6,7 @@ ha_domain: rest
 
 **RESTful** {% term integration %} 集成会访问由设备、应用程序或 Web 服务的 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 所提供的指定端点。该传感器支持 GET 和 POST 请求。
 
-如果每个端点只有一个传感器，[RESTful 传感器](/integrations/sensor.rest)和 [RESTful 二进制传感器](/integrations/binary_sensor.rest)也可以作为平台进行设置。
+如果每个端点只有一个传感器，[RESTful 传感器](/home-assistant/integrations/sensor.rest)和 [RESTful 二进制传感器](/home-assistant/integrations/binary_sensor.rest)也可以作为平台进行设置。
 
 ```yaml
 # Example configuration.yaml entry
@@ -166,11 +166,11 @@ encoding:
   type: string
   default: UTF-8
 sensor:
-  description: 要从共享数据创建的传感器列表。上面未列出的、[RESTful 传感器](/integrations/sensor.rest#configuration-variables)支持的所有配置选项都可以在此使用。
+  description: 要从共享数据创建的传感器列表。上面未列出的、[RESTful 传感器](/home-assistant/integrations/sensor.rest#configuration-variables)支持的所有配置选项都可以在此使用。
   required: false
   type: list
 binary_sensor:
-  description: 要从共享数据创建的二进制传感器列表。上面未列出的、[RESTful 二进制传感器](/integrations/binary_sensor.rest#configuration-variables)支持的所有配置选项都可以在此使用。
+  description: 要从共享数据创建的二进制传感器列表。上面未列出的、[RESTful 二进制传感器](/home-assistant/integrations/binary_sensor.rest#configuration-variables)支持的所有配置选项都可以在此使用。
   required: false
   type: list
 {% endconfiguration %}

@@ -10,7 +10,7 @@ categories:
  - Release-Notes
 og_image: /images/blog/2023-03-30-android/social.png
 ---
-![Home Assistant logo with 'Android Companion 2023.3' text](/images/blog/2023-03-30-android/social.png)
+![Home Assistant logo with 'Android Companion 2023.3' text](/home-assistant/images/blog/2023-03-30-android/social.png)
 
 终于来了，这是 Home Assistant Android Companion 应用最常见的功能请求之一：现在您可以配置多个 Home Assistant 服务器。应用可以向所有服务器发送传感器更新，并轻松地为不同服务器混搭小组件、磁贴和控件 🎉
 
@@ -26,7 +26,7 @@ og_image: /images/blog/2023-03-30-android/social.png
 
 这个问题现在已成为过去，在 {% my config title="Settings" %} > **Companion app** 中有一个新选项，可以配置第二个服务器，然后是第三个，再一个……它们都会显示在应用中，您可以使用所有您期望的功能，例如为您的设备提供大量传感器以及支持推送通知。每个服务器都有独立的设置，所以如果您不想分享步数或在所有地方启用位置跟踪，那也没问题。
 
-![Screenshots of a phone showing different dashboards in the app, one of them showing a pop-up titled 'Choose server'](/images/blog/2023-03-30-android/multiserver.png)
+![Screenshots of a phone showing different dashboards in the app, one of them showing a pop-up titled 'Choose server'](/home-assistant/images/blog/2023-03-30-android/multiserver.png)
 
 这还不是全部——您还可以在应用_之外_使用所有服务器，在使用快捷方式、通知、小组件、磁贴和控件时混搭服务器。并排切换来自三个不同家中的灯光？没问题！
 
@@ -36,7 +36,7 @@ og_image: /images/blog/2023-03-30-android/social.png
 
 Home Assistant Android Companion 应用现在可以[通过 Amazon Appstore] 在[受支持的 Windows 11 设备]上使用。虽然社区中已经有很好的集成电脑的方案，但 Companion 应用让您轻松上手，并受益于 Android 应用上的所有工作，经常添加新功能。
 
-![Screenshot of the Home Assistant Android app on a Windows 11 device](/images/blog/2023-03-30-android/windows.png)
+![Screenshot of the Home Assistant Android app on a Windows 11 device](/home-assistant/images/blog/2023-03-30-android/windows.png)
 
 Windows 并不总是向应用提供正确的信息，并且可能会在几分钟后关闭后台工作（包括传感器），这就是我们以预览版形式发布该应用的 Windows 11 支持的原因。Windows 11 中的 Android 支持在不断改进，我们打算在未来进行调整以改善体验。
 
@@ -49,7 +49,7 @@ Home Assistant 应用在 Wear OS 手表上已经可用一年多了，并且持�
 
 实体很多，想隐藏手表上的杂乱内容？您已经可以添加收藏，它们会显示在应用顶部，但它仍会加载其下方的所有实体。现在，有一个仅显示收藏的选项，可以减少加载的内容并防止意外更改。试试看，如果您更喜欢这种更专注的体验，请告诉我们！
 
-![Screenshots of a Wear OS device, showing an Assist complication a watchface, updated launch screen, and favorites only home screen](/images/blog/2023-03-30-android/wear.png)
+![Screenshots of a Wear OS device, showing an Assist complication a watchface, updated launch screen, and favorites only home screen](/home-assistant/images/blog/2023-03-30-android/wear.png)
 
 [@SkechyWolf] 和 [@dshokouhi] 还改进了应用的外观和体验，使其更好地融入其他现代 Wear 应用。
 

@@ -9,7 +9,7 @@ related:
 
 **Emoncms** {% term integration %} 会为您本地或云端版本的 [Emoncms](https://emoncms.org) 中可用的 feed 创建传感器。
 
-要将信息从 Home Assistant 写入 Emoncms，您可以使用 [`emoncms_history`](/integrations/emoncms_history) {% term integration %}。
+要将信息从 Home Assistant 写入 Emoncms，您可以使用 [`emoncms_history`](/home-assistant/integrations/emoncms_history) {% term integration %}。
 
 ## 前提条件
 

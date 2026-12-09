@@ -38,7 +38,7 @@ Home Assistant 启动并且您完成访问验证后，`blink` 集成将创建以
 
 {% include integrations/actions.md %}
 
-除了这些动作之外，通用的 [camera](/integrations/camera/)、[alarm control panel](/integrations/alarm_control_panel/) 和 [Home Assistant Core](/integrations/homeassistant/) 动作也可使用。`camera.enable_motion_detection` 和 `camera.disable_motion_detection` 动作可为单个摄像头启用和禁用移动侦测。`alarm_control_panel.alarm_arm_away` 和 `alarm_control_panel.alarm_disarm` 动作可布防和撤防整个系统。`homeassistant.update_entity` 动作会强制更新 Blink 系统。连接到现有同步模块的 Blink Mini 摄像头无法在 Home Assistant 中单独布防或撤防。
+除了这些动作之外，通用的 [camera](/home-assistant/integrations/camera/)、[alarm control panel](/home-assistant/integrations/alarm_control_panel/) 和 [Home Assistant Core](/home-assistant/integrations/homeassistant/) 动作也可使用。`camera.enable_motion_detection` 和 `camera.disable_motion_detection` 动作可为单个摄像头启用和禁用移动侦测。`alarm_control_panel.alarm_arm_away` 和 `alarm_control_panel.alarm_disarm` 动作可布防和撤防整个系统。`homeassistant.update_entity` 动作会强制更新 Blink 系统。连接到现有同步模块的 Blink Mini 摄像头无法在 Home Assistant 中单独布防或撤防。
 
 ## 示例
 
@@ -46,7 +46,7 @@ Home Assistant 启动并且您完成访问验证后，`blink` 集成将创建以
 
 ### 拍摄照片并保存到本地
 
-此示例脚本展示了如何使用您的摄像头拍摄照片，该摄像头在 Blink 应用中名为 `My Camera`（这**不一定**是 Home Assistant 中的友好名称）。拍摄照片后，图像将被保存到本地目录 `/tmp/my_image.jpg`。请注意，此示例使用了 [camera 集成](/integrations/camera#action-snapshot)中的动作。
+此示例脚本展示了如何使用您的摄像头拍摄照片，该摄像头在 Blink 应用中名为 `My Camera`（这**不一定**是 Home Assistant 中的友好名称）。拍摄照片后，图像将被保存到本地目录 `/tmp/my_image.jpg`。请注意，此示例使用了 [camera 集成](/home-assistant/integrations/camera#action-snapshot)中的动作。
 
 ```yaml
 alias: "Blink Snap Picture"
@@ -63,9 +63,9 @@ sequence:
 
 ### 离家时布防 Blink
 
-此示例自动化将在您离开时布防您的 Blink 同步模块，以侦测任何已启用移动侦测的 Blink 摄像头上的移动。默认情况下，Blink 会在所有摄像头上启用移动侦测，因此，除非您在应用中做过更改，否则您已准备就绪。如果您想为单个摄像头手动启用移动侦测，可以使用[相应的摄像头动作](/integrations/camera/#action-enable-motion-detection)，但只有在同步模块处于布防状态时才会捕获移动。
+此示例自动化将在您离开时布防您的 Blink 同步模块，以侦测任何已启用移动侦测的 Blink 摄像头上的移动。默认情况下，Blink 会在所有摄像头上启用移动侦测，因此，除非您在应用中做过更改，否则您已准备就绪。如果您想为单个摄像头手动启用移动侦测，可以使用[相应的摄像头动作](/home-assistant/integrations/camera/#action-enable-motion-detection)，但只有在同步模块处于布防状态时才会捕获移动。
 
-此处，此示例假设您的 Blink 模块名为 `My Sync Module`，并且您已设置用于存在检测的 [device tracker](/integrations/device_tracker)。
+此处，此示例假设您的 Blink 模块名为 `My Sync Module`，并且您已设置用于存在检测的 [device tracker](/home-assistant/integrations/device_tracker)。
 
 ```yaml
 - alias: "Arm Blink When Away"
@@ -99,7 +99,7 @@ sequence:
 
 当侦测到移动时，您可以使用 Blink Home Assistant 集成将最近录制的视频保存到本地，而不是依赖 Blink 服务器来保存您的数据。
 
-以下示例假设您的摄像头名称（在 Blink 应用中）为 `My Camera`，您的同步模块名称为 `My Sync Module`。文件将保存到 `/tmp/videos/blink_video_{YYYMMDD_HHmmSS}.mp4`，其中 `{YYYYMMDD_HHmmSS}` 是通过使用[模板](/docs/templating/)生成的时间戳。
+以下示例假设您的摄像头名称（在 Blink 应用中）为 `My Camera`，您的同步模块名称为 `My Sync Module`。文件将保存到 `/tmp/videos/blink_video_{YYYMMDD_HHmmSS}.mp4`，其中 `{YYYYMMDD_HHmmSS}` 是通过使用[模板](/home-assistant/docs/templating/)生成的时间戳。
 
 
 ```yaml

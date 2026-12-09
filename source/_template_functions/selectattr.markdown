@@ -16,9 +16,9 @@ related_functions:
   - expand
 ---
 
-`selectattr` 过滤器遍历对象列表，仅保留指定属性通过给定测试的条目。它是 [`select`](/template-functions/select/) 的基于属性的对应版本：[`select`](/template-functions/select/) 测试条目本身，而 `selectattr` 测试每个条目的属性。
+`selectattr` 过滤器遍历对象列表，仅保留指定属性通过给定测试的条目。它是 [`select`](/home-assistant/template-functions/select/) 的基于属性的对应版本：[`select`](/home-assistant/template-functions/select/) 测试条目本身，而 `selectattr` 测试每个条目的属性。
 
-这是 Home Assistant 模板中最常用的过滤器之一。它是筛选 [`expand`](/template-functions/expand/) 返回的 {% term entity %} 状态对象的主要方式。你可以筛选已开启的灯、超过阈值的传感器、特定区域中的设备，或根据属性匹配任意条件的实体。它非常灵活，出现在绝大多数处理实体集合的模板中。
+这是 Home Assistant 模板中最常用的过滤器之一。它是筛选 [`expand`](/home-assistant/template-functions/expand/) 返回的 {% term entity %} 状态对象的主要方式。你可以筛选已开启的灯、超过阈值的传感器、特定区域中的设备，或根据属性匹配任意条件的实体。它非常灵活，出现在绝大多数处理实体集合的模板中。
 
 {% include template_functions/usage.md %}
 
@@ -60,7 +60,7 @@ attribute:
   type: string
 args:
   description: >
-    测试名称及可选参数。如果仅提供属性（不提供测试），则当属性为真值时保留条目。常用测试包括 [`eq`](/template-functions/eq/)、[`ne`](/template-functions/ne/)、[`gt`](/template-functions/gt/)、[`lt`](/template-functions/lt/)、[`ge`](/template-functions/ge/)、[`le`](/template-functions/le/)、[`contains`](/template-functions/contains/)、[`is_state`](/template-functions/is_state/) 和 `in`。
+    测试名称及可选参数。如果仅提供属性（不提供测试），则当属性为真值时保留条目。常用测试包括 [`eq`](/home-assistant/template-functions/eq/)、[`ne`](/home-assistant/template-functions/ne/)、[`gt`](/home-assistant/template-functions/gt/)、[`lt`](/home-assistant/template-functions/lt/)、[`ge`](/home-assistant/template-functions/ge/)、[`le`](/home-assistant/template-functions/le/)、[`contains`](/home-assistant/template-functions/contains/)、[`is_state`](/home-assistant/template-functions/is_state/) 和 `in`。
   required: false
   type: string
 {% endfunction_parameters %}
@@ -131,7 +131,7 @@ output: '["sensor.kitchen_temp"]'
 
 ## 注意事项
 
-- 返回的是可迭代对象，而不是列表。在与 [`length`](/template-functions/length/)、[`first`](/template-functions/first/)、[`last`](/template-functions/last/) 一起使用或循环两次之前，请先添加 [`| list`](/template-functions/list/)。
+- 返回的是可迭代对象，而不是列表。在与 [`length`](/home-assistant/template-functions/length/)、[`first`](/home-assistant/template-functions/first/)、[`last`](/home-assistant/template-functions/last/) 一起使用或循环两次之前，请先添加 [`| list`](/home-assistant/template-functions/list/)。
 - 不指定测试名称时，当属性值为真值时保留条目。零、空字符串和 `None` 被视为假值。
 - 数值比较默认按字母顺序比较状态字符串，除非先进行转换。作为字符串，`"9"` 大于 `"10"`。请在比较前应用 `| map(attribute='state') | map('float')`，或使用能即时转换的测试进行筛选。
 
@@ -175,7 +175,7 @@ output: |
 
 ### 查找状态包含子字符串的实体
 
-使用 [`contains`](/template-functions/contains/) 测试来匹配部分状态值。
+使用 [`contains`](/home-assistant/template-functions/contains/) 测试来匹配部分状态值。
 
 {% example %}
 template: |

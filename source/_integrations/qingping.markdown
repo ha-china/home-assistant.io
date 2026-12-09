@@ -29,11 +29,11 @@ ha_domain: qingping
 
 ## 前提条件
 
-此集成需要可正常工作的 [Bluetooth](/integrations/bluetooth/) 设置，可以是本地蓝牙适配器，也可以是 [ESPHome 蓝牙代理](/integrations/esphome/)。
+此集成需要可正常工作的 [Bluetooth](/home-assistant/integrations/bluetooth/) 设置，可以是本地蓝牙适配器，也可以是 [ESPHome 蓝牙代理](/home-assistant/integrations/esphome/)。
 
 {% include integrations/config_flow.md %}
 
-一旦 [Bluetooth](/integrations/bluetooth/) 集成启用并正常工作，Qingping 集成将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth/) 集成启用并正常工作，Qingping 集成将自动发现设备。
 
 ## 支持的功能
 
@@ -42,7 +42,7 @@ ha_domain: qingping
 所有设备都提供以下诊断传感器：
 
 - **电池**：设备电池电量百分比。
-- **信号强度**：蓝牙信号强度（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
+- **信号强度**：蓝牙信号强度（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
 
 根据型号不同，设备还提供以下传感器：
 
@@ -115,7 +115,7 @@ automation:
 
 ### 未发现设备
 
-请确保设备已唤醒并正在广播，您的蓝牙适配器或代理在设备信号范围内，并且 [Bluetooth](/integrations/bluetooth/) 集成已设置且正常工作。如果设备带有 Wi-Fi 且使用电池供电，请将其接入电源，或长按设备上的按钮进入配对模式：此时设备将快速广播约 30 秒，即可被发现。
+请确保设备已唤醒并正在广播，您的蓝牙适配器或代理在设备信号范围内，并且 [Bluetooth](/home-assistant/integrations/bluetooth/) 集成已设置且正常工作。如果设备带有 Wi-Fi 且使用电池供电，请将其接入电源，或长按设备上的按钮进入配对模式：此时设备将快速广播约 30 秒，即可被发现。
 
 ### 数值停止更新
 

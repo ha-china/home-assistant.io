@@ -76,7 +76,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 媒体播放器必须保持未静音多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 媒体播放器必须保持未静音多长时间条件才通过。接受 `HH:MM:SS` 格式的时长字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -90,7 +90,7 @@ for:
 
 - 此条件依赖于媒体播放器报告其未静音。
 {% include conditions/unavailable_targets.md entities="media players" %}
-- 如果需要相反的测试，请使用[媒体播放器已静音](/conditions/media_player.is_muted/)。
+- 如果需要相反的测试，请使用[媒体播放器已静音](/home-assistant/conditions/media_player.is_muted/)。
 
 {% include conditions/try_it.md %}
 

@@ -52,8 +52,8 @@ level:
 
 ## 了解更多
 
-- 日志级别设置了会被记录的最低严重性。您会看到该级别以及每个更严重级别的消息，而较不严重的消息则被隐藏。从最不严重到最严重，级别依次为 `debug`、`info`、`warning`、`error` 和 `critical`。`fatal` 是 `critical` 的另一个名称。例如，`info` 会记录 info、warning、error 和 critical 消息，但不会记录 debug 消息。更多详情，请参阅[日志级别](/integrations/logger/#log-levels)。
-- 此级别仅适用于没有设置特定级别的集成。要为一个或多个特定集成设置级别，请使用[设置记录器级别](/actions/logger.set_level/)操作。
+- 日志级别设置了会被记录的最低严重性。您会看到该级别以及每个更严重级别的消息，而较不严重的消息则被隐藏。从最不严重到最严重，级别依次为 `debug`、`info`、`warning`、`error` 和 `critical`。`fatal` 是 `critical` 的另一个名称。例如，`info` 会记录 info、warning、error 和 critical 消息，但不会记录 debug 消息。更多详情，请参阅[日志级别](/home-assistant/integrations/logger/#log-levels)。
+- 此级别仅适用于没有设置特定级别的集成。要为一个或多个特定集成设置级别，请使用[设置记录器级别](/home-assistant/actions/logger.set_level/)操作。
 - 当您重启 Home Assistant 时，默认级别会重置，除非您在配置中设置了默认值。
 
 {% include actions/stuck.md %}

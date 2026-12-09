@@ -3,7 +3,7 @@ title: "Home Assistant 入门引导"
 description: "首次设置 Home Assistant。创建您的账户、从备份恢复，或从上次中断的地方继续。"
 ---
 
-在您的设备上[安装](/installation/) Home Assistant 之后，还有三个步骤即可完成设置。整个入门引导只需几分钟，并且都在浏览器中完成。您无需使用命令行或编写任何代码。
+在您的设备上[安装](/home-assistant/installation/) Home Assistant 之后，还有三个步骤即可完成设置。整个入门引导只需几分钟，并且都在浏览器中完成。您无需使用命令行或编写任何代码。
 
 If you close the browser before you finish, open the same address again. Onboarding continues at the step where you left off. If you already created your account, log in with it first.
 
@@ -18,7 +18,7 @@ If you close the browser before you finish, open the same address again. Onboard
 - For {% term "Home Assistant Container" %}, this is usually `http://YOUR_HOST:8123`, where `YOUR_HOST` is the host name or IP address of the computer running Home Assistant Container.
   - Result: The welcome screen is shown.
 - You can also complete the onboarding in the [Home Assistant Companion app](https://companion.home-assistant.io/) on your phone. The app shows the same onboarding screens. To get the app, select **Download our app** on the welcome screen.
-- If you run into issues with this step, refer to the [installation troubleshooting](/installation/troubleshooting/).
+- If you run into issues with this step, refer to the [installation troubleshooting](/home-assistant/installation/troubleshooting/).
 
 ## 第 2 步：创建新安装或恢复备份
 
@@ -26,7 +26,7 @@ If you close the browser before you finish, open the same address again. Onboard
 
 To show the onboarding screens in another language, select the language at the bottom of the screen. Home Assistant also uses this language for the names of the areas that it creates for you.
 
-![Screenshot of the Home Assistant welcome screen.](/images/getting-started/onboarding_preparing_01_.png)
+![Screenshot of the Home Assistant welcome screen.](/home-assistant/images/getting-started/onboarding_preparing_01_.png)
 
 ### 为新安装创建账户
 
@@ -36,9 +36,9 @@ To show the onboarding screens in another language, select the language at the b
 2. Enter a **Name**, **Username**, and **Password**, and repeat the password under **Confirm password** to create the owner account of Home Assistant.
    - Make sure the username is lowercase and contains no spaces.
    - The **Name** is shown in the interface. You use the **Username** to log in.
-   - Store the name, username, and password somewhere safe. You can't recover the owner password from within Home Assistant. If you lose it, refer to [I'm locked out!](/docs/locked_out/#forgot-password).
+   - Store the name, username, and password somewhere safe. You can't recover the owner password from within Home Assistant. If you lose it, refer to [I'm locked out!](/home-assistant/docs/locked_out/#forgot-password).
 
-   ![创建用户表单截图。](/images/getting-started/onboarding_username.png)
+   ![创建用户表单截图。](/home-assistant/images/getting-started/onboarding_username.png)
 
 3. 选择 **Create account**。
    - 结果：Home Assistant 的所有者账户已创建。
@@ -49,13 +49,13 @@ To show the onboarding screens in another language, select the language at the b
 要恢复之前安装的备份：
 
 1. 在欢迎界面上，在 **Or restore** 下选择 **Upload backup** 或 **Home Assistant Link**。
-2. 有关步骤，请参阅[入门引导期间恢复备份](/common-tasks/general/backups/#restoring-a-backup-during-onboarding)。
+2. 有关步骤，请参阅[入门引导期间恢复备份](/home-assistant/common-tasks/general/backups/#restoring-a-backup-during-onboarding)。
    - 如果您使用的是 Home Assistant Yellow，请遵循[关于从备份恢复或迁移的 Yellow 文档](https://support.nabucasa.com/hc/articles/25454643790237)。
    - 如果您使用的是 Home Assistant Green，请遵循[关于从备份恢复或迁移的 Green 文档](https://support.nabucasa.com/hc/articles/25160431579165)。
 
 ## 第 3 步：完成设置
 
-In this last step, you define the location of your home, choose the data that you want to share, and finish your setup. The location of your home is used to create the [home zone](/integrations/zone/#about-the-home-zone). To change it later, refer to [editing zones](/integrations/zone/#adding-a-new-zone-or-editing-zones). To change the country, time zone, or units later, refer to [Home information](/docs/configuration/basic/).
+In this last step, you define the location of your home, choose the data that you want to share, and finish your setup. The location of your home is used to create the [home zone](/home-assistant/integrations/zone/#about-the-home-zone). To change it later, refer to [editing zones](/home-assistant/integrations/zone/#adding-a-new-zone-or-editing-zones). To change the country, time zone, or units later, refer to [Home information](/home-assistant/docs/configuration/basic/).
 
 1. 输入您家的位置。请执行以下操作之一：
    - 在 **Search address** 下搜索您的地址。
@@ -67,7 +67,7 @@ In this last step, you define the location of your home, choose the data that yo
    - 如果 Home Assistant 无法根据您的位置确定国家或时区，它会进行询问，以便使用正确的单位。选择您的 **Country**，以及（如果显示）您的 **Time zone**，然后选择 **Next**。
 3. 在 **Help us help you** 界面上，选择您愿意共享的信息，然后选择 **Next**。
 
-   ![Help us help you 界面截图，包含共享基本分析、使用情况、统计数据和诊断信息的选项。](/images/getting-started/onboarding_share_anonymized_info.png)
+   ![Help us help you 界面截图，包含共享基本分析、使用情况、统计数据和诊断信息的选项。](/home-assistant/images/getting-started/onboarding_share_anonymized_info.png)
 
    - Sharing is turned off by default. Sharing some of this data helps the Home Assistant project find out which platforms to support and where to focus its efforts.
    - **Usage** and **Statistical data** require **Basic analytics**. Turning on one of them also turns on **Basic analytics**. Turning off **Basic analytics** also turns them off.
@@ -78,20 +78,20 @@ In this last step, you define the location of your home, choose the data that yo
    - If the list is long, the last item shows how many more integrations there are. For example, it shows **+3 more**.
    - If no compatible devices are found, you see **All set!** instead.
 5. Select **Finish** to complete onboarding.
-   - Result: The **Overview** [dashboard](/dashboards/) opens.
+   - Result: The **Overview** [dashboard](/home-assistant/dashboards/) opens.
 
 ## What onboarding sets up
 
 When you create a new installation, onboarding sets up the following for you:
 
-- The owner account, and a [person](/integrations/person/) with the same name
+- The owner account, and a [person](/home-assistant/integrations/person/) with the same name
 - Three {% term areas %}: **Living Room**, **Kitchen**, and **Bedroom**
-- The [home zone](/integrations/zone/#about-the-home-zone), at the location of your home
+- The [home zone](/home-assistant/integrations/zone/#about-the-home-zone), at the location of your home
 - A **Map** dashboard in the sidebar
 - Four integrations:
-  - [Google Translate text-to-speech](/integrations/google_translate/)
-  - [Meteorologisk institutt (Met.no)](/integrations/met/), a weather {% term service %} that provides the forecast for your home
-  - [Radio Browser](/integrations/radio_browser/)
-  - [Shopping list](/integrations/shopping_list/)
+  - [Google Translate text-to-speech](/home-assistant/integrations/google_translate/)
+  - [Meteorologisk institutt (Met.no)](/home-assistant/integrations/met/), a weather {% term service %} that provides the forecast for your home
+  - [Radio Browser](/home-assistant/integrations/radio_browser/)
+  - [Shopping list](/home-assistant/integrations/shopping_list/)
 
 {% include getting-started/next_step.html step="Concepts & Terminology" link="/getting-started/concepts-terminology/" %}

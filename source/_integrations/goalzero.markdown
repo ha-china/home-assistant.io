@@ -26,7 +26,7 @@ ha_domain: goalzero
 还会创建以下传感器（sensor）：
 
 - **Watts In（输入功率）**：显示输入的瓦数。
-- **Amps In（输入电流）**：显示输入的安培数。([默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
+- **Amps In（输入电流）**：显示输入的安培数。([默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
 - **Watts Out（输出功率）**：显示输出的瓦数。
 - **Amps Out（输出电流）**：显示输出的安培数。(默认禁用)
 - **WH Out（输出瓦时）**：显示输出的瓦时数。(默认禁用)

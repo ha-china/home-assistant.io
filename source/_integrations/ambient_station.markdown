@@ -14,6 +14,6 @@ ha_domain: ambient_station
 
 ## 本地 API 选项
 
-此集成通过 Ambient Weather Cloud 与 Ambient Weather PWS 设备通信。希望使用本地选项的用户可以在 `ambient_weather` 模式下使用 [`ecowitt2mqtt`](https://github.com/bachya/ecowitt2mqtt#input-data-formats)（它支持 [MQTT 发现](/integrations/mqtt/#mqtt-discovery)）。
+此集成通过 Ambient Weather Cloud 与 Ambient Weather PWS 设备通信。希望使用本地选项的用户可以在 `ambient_weather` 模式下使用 [`ecowitt2mqtt`](https://github.com/bachya/ecowitt2mqtt#input-data-formats)（它支持 [MQTT 发现](/home-assistant/integrations/mqtt/#mqtt-discovery)）。
 
-另一种选择是探索 [Ecowitt](https://www.ecowitt.com) 系列设备，它们支持内置的 [Ecowitt](/integrations/ecowitt/) 集成。
+另一种选择是探索 [Ecowitt](https://www.ecowitt.com) 系列设备，它们支持内置的 [Ecowitt](/home-assistant/integrations/ecowitt/) 集成。

@@ -53,7 +53,7 @@ trigger: |
 
 - PM10 水平往往在春季花粉季节、附近施工或大风天时飙升。对于大多数家庭自动化，10 到 25 μg/m³ 的阈值效果较好。
 - 阈值类型控制哪些变化会触发触发器。使用 **Above**（高于）或 **Below**（低于）仅在新水平高于或低于某个值时触发，使用 **In range**（在范围内）仅在其位于某个范围内时触发，使用 **Outside range**（在范围外）仅在其位于某个范围外时触发。使用 **Any change**（任何变化）则在每次变化时触发。
-- 若只想在 PM10 沿某个方向越过特定浓度时作出反应，请改用 [PM10 水平越过阈值](/triggers/air_quality.pm10_crossed_threshold/)。
+- 若只想在 PM10 沿某个方向越过特定浓度时作出反应，请改用 [PM10 水平越过阈值](/home-assistant/triggers/air_quality.pm10_crossed_threshold/)。
 - 阈值单位为 μg/m³。以其他单位报告 PM10 的传感器永远不会匹配。如果你使用实体（entity）作为阈值，它也必须以 μg/m³ 为单位报告。
 
 {% include triggers/try_it.md %}

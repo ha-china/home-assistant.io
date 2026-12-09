@@ -28,7 +28,7 @@ Home Assistant 社区精选第 9 期！我们的社区里出现了一些有趣�
 也许我们可以给他一些社区关爱，帮他解答这个问题？😄
 
 <blockquote class="reddit-card" data-card-created="1613656706"><a href="https://www.reddit.com/r/homeassistant/comments/lixarb/i_accidentally_got_some_paint_on_a_curtain_in_my/">I accidentally got some paint on a curtain in my house, it's oil paint, how do I get it out without taking my curtain down?</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 ## DSMR Reader 附加组件
 
@@ -39,7 +39,7 @@ Home Assistant 社区精选第 9 期！我们的社区里出现了一些有趣�
 
 <a href="https://community.home-assistant.io/t/dsmr-reader-add-on-for-home-assistant/279087" target="_blank">
   <img
-    src='/images/blog/2021-02-19-community-highlights/dsmr-reader.png'
+    src='/home-assistant/images/blog/2021-02-19-community-highlights/dsmr-reader.png'
     alt="Screenshot from the DSMR Reader add-on"
     style='border: 0;box-shadow: none;'
   />
@@ -50,13 +50,13 @@ Home Assistant 社区精选第 9 期！我们的社区里出现了一些有趣�
 你想在 Lovelace 中以有趣的方式展示智能洗衣机（例如 LG ThinQ）的状态吗？也许下面的示例能给你带来灵感。你可以在[这里](https://pastebin.com/S3uVcQHT)找到 Lovelace YAML 代码。
 
 <blockquote class="reddit-card" data-card-created="1613656949"><a href="https://www.reddit.com/r/homeassistant/comments/ll5ioi/took_some_trickery_but_my_laundry_card_is_done/">Took some trickery but my laundry card is done</a> from <a href="http://www.reddit.com/r/homeassistant">r/homeassistant</a></blockquote>
-<script async src="//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
+<script async src="/home-assistant//embed.redditmedia.com/widgets/platform.js" charset="UTF-8"></script>
 
 ## 有下一期的建议吗？
 
 你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的作品？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

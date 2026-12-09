@@ -8,7 +8,7 @@ ha_domain: usage_prediction
 
 ## 配置
 
-虽然该集成是 [`default_config:`](/integrations/default_config/) 的一部分，用于在默认体验中启用相关功能，但只有通过配置流程进行设置，或手动将其添加到您的 {% term "`configuration.yaml`" %} 文件中，它才会被启用。
+虽然该集成是 [`default_config:`](/home-assistant/integrations/default_config/) 的一部分，用于在默认体验中启用相关功能，但只有通过配置流程进行设置，或手动将其添加到您的 {% term "`configuration.yaml`" %} 文件中，它才会被启用。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml

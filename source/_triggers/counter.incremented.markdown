@@ -8,7 +8,7 @@ related_triggers:
   - counter.maximum_reached
 ---
 
-**计数器递增**（Counter incremented）触发器会在计数器{% term helper %}的值增加任意数量时作出反应。这会在使用[递增计数器](/actions/counter.increment/)动作时发生，也会在[设置计数器值](/actions/counter.set_value/)或[重置计数器](/actions/counter.reset/)设置了更高的值时发生。
+**计数器递增**（Counter incremented）触发器会在计数器{% term helper %}的值增加任意数量时作出反应。这会在使用[递增计数器](/home-assistant/actions/counter.increment/)动作时发生，也会在[设置计数器值](/home-assistant/actions/counter.set_value/)或[重置计数器](/home-assistant/actions/counter.reset/)设置了更高的值时发生。
 
 当你希望另一个自动化在计数每次上升时都作出反应时，可以使用它，比如更新灯光、发送提醒，或在按下按钮或其他事件使计数器递增后启动后续任务。
 
@@ -50,8 +50,8 @@ trigger: |
 
 - 例如，使用**设置计数器值**将计数器从 2 设置为 10，只会触发一次。计数器的步长无关紧要。
 - 处于 `unknown` 或 `unavailable` 状态的计数器在重新拥有有效值之前不会触发此触发器。
-- 使值增加的重置操作也会触发它。同时，[计数器重置](/triggers/counter.reset/)也会作出反应，因为无论是什么动作导致的，只要计数器回到其初始值它就会作出反应。
-- 若只想在计数器达到其配置的最大值时作出反应，请使用[计数器达到最大值](/triggers/counter.maximum_reached/)。
+- 使值增加的重置操作也会触发它。同时，[计数器重置](/home-assistant/triggers/counter.reset/)也会作出反应，因为无论是什么动作导致的，只要计数器回到其初始值它就会作出反应。
+- 若只想在计数器达到其配置的最大值时作出反应，请使用[计数器达到最大值](/home-assistant/triggers/counter.maximum_reached/)。
 
 {% include triggers/try_it.md %}
 

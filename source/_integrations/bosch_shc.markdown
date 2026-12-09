@@ -69,7 +69,7 @@ Twinguard 还会获得一个 **烟雾** 二元传感器。当该 Twinguard 是�
 - 支持该功能的运动探测器 II 会获得一个 **重置防拆** 按钮，用于确认设备已放回原位并清除活动的防拆报警。
 - 户外警报器会获得一个 **测试报警** 按钮，会以配置的音量触发短促报警。
 - 智能插座或智能插座 Compact 会获得一个 **重置用电量值** 按钮，用于重置累计能耗。
-- 具有调光器配置的微型模块调光器会获得 **预览最大亮度** 和 **预览最小亮度** 配置按钮，会以该亮度让所连接的负载闪烁，以帮助校准。它们[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- 具有调光器配置的微型模块调光器会获得 **预览最大亮度** 和 **预览最小亮度** 配置按钮，会以该亮度让所连接的负载闪烁，以帮助校准。它们[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ### 温控
 
@@ -151,11 +151,11 @@ Twinguard 还会获得一个 **烟雾** 二元传感器。当该 Twinguard 是�
 
 支持该功能的户外警报器还会提供诊断传感器：**警报器电池**、**警报器电源**（**电池**、**太阳能**、**12 V**、**230 V** 或 **未知**）和 **警报器太阳能充电**（**差**、**中**、**好** 或 **未知**）。
 
-智能插座 Compact 设备还会提供通信质量传感器。温控器提供诊断阀门位置和阀门电机状态传感器；旧版原始阀门位置传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为阀门实体直接提供位置。
+智能插座 Compact 设备还会提供通信质量传感器。温控器提供诊断阀门位置和阀门电机状态传感器；旧版原始阀门位置传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为阀门实体直接提供位置。
 
 室内温控器 II 设备在支持的情况下会提供湿度传感器；如果连接了地板传感器，还会提供 **地板温度** 传感器。
 
-电池供电设备还会提供诊断 **电池电量** 传感器（**正常**、**低** 或 **极低**；如果设备未报告任何内容，则为未知）。它默认禁用，因为 **电池** 二元传感器已经会在电池电量低时报告；如果您需要更精细的级别，请[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+电池供电设备还会提供诊断 **电池电量** 传感器（**正常**、**低** 或 **极低**；如果设备未报告任何内容，则为未知）。它默认禁用，因为 **电池** 二元传感器已经会在电池电量低时报告；如果您需要更精细的级别，请[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 此外，还会为整个家庭添加一个 **打开的门窗** 传感器，而不绑定到特定设备。其状态是当前打开的门、窗和其他开口的总数，每个打开项的名称列在 `open_doors`、`open_windows` 和 `open_others` 状态属性中。
 

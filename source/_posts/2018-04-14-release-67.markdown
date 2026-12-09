@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2018-04-0.67/components.png
 ---
 
-<a href='/integrations/#version/0.67'><img src='/images/blog/2018-04-0.67/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.67'><img src='/home-assistant/images/blog/2018-04-0.67/components.png' style='border: 0;box-shadow: none;'></a>
 
 0.67 版本发布了！如果您错过了[昨天的公告][ann-ubiquiti]，Ubiquiti 正在付费请我撰写这些发布说明。哦耶。由于有了更多的空闲时间，我将专注于那些我们已经推迟了一段时间的重大改进，首先是用户系统。
 

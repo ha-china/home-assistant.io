@@ -10,9 +10,9 @@ ha_domain: system_health
 
 {% my system_health badge %}
 
-数据包括有关您的系统架构、操作系统及版本、Home Assistant 安装类型和版本、Python 版本、前端版本、您拥有的[仪表盘](/dashboards/dashboards/)和[视图](/dashboards/views/)数量等更多信息。
+数据包括有关您的系统架构、操作系统及版本、Home Assistant 安装类型和版本、Python 版本、前端版本、您拥有的[仪表盘](/home-assistant/dashboards/dashboards/)和[视图](/home-assistant/dashboards/views/)数量等更多信息。
 
-此集成默认启用，除非您已从配置中禁用或移除了 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何手动启用此集成：
+此集成默认启用，除非您已从配置中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何手动启用此集成：
 
 ```yaml
 # Example configuration.yaml entry

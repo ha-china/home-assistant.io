@@ -15,12 +15,12 @@ related:
 仪表盘卡片是一种基础卡片，可用于直观地查看传感器数据。
 
 <p class='img'>
-<img src='/images/dashboards/gauge_card.gif' alt='仪表盘卡片截图'>
+<img src='/home-assistant/images/dashboards/gauge_card.gif' alt='仪表盘卡片截图'>
 仪表盘卡片截图。
 </p>
 
 <p class='img'>
-<img src='/images/dashboards/gauge_needle_card.png' alt='指针模式下的仪表盘卡片截图'>
+<img src='/home-assistant/images/dashboards/gauge_needle_card.png' alt='指针模式下的仪表盘卡片截图'>
 指针模式下的仪表盘卡片截图。
 </p>
 
@@ -59,9 +59,9 @@ attribute:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见 [实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见 [实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
-  default: "[Default name of the entity](/dashboards/naming/#default-name)"
+  default: "[Default name of the entity](/home-assistant/dashboards/naming/#default-name)"
 unit:
   required: false
   description: 数据的计量单位。
@@ -69,7 +69,7 @@ unit:
   default: 实体给定的计量单位
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅 [前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅 [前端文档](/home-assistant/integrations/frontend/)。
   type: string
 min:
   required: false
@@ -127,15 +127,15 @@ color:
   default: 您主题的信息颜色
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。参见 [动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。参见 [动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。参见 [动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。参见 [动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。参见 [动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。参见 [动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -151,7 +151,7 @@ entity: sensor.cpu_usage
 ```
 
 <p class='img'>
-<img src='/images/dashboards/gauge_card.gif' alt='带有自定义标题和计量单位的仪表盘卡片截图'>
+<img src='/home-assistant/images/dashboards/gauge_card.gif' alt='带有自定义标题和计量单位的仪表盘卡片截图'>
 带有自定义标题和计量单位的仪表盘卡片截图。
 </p>
 
@@ -171,7 +171,7 @@ severity:
 多个分段：
 
 <p class='img'>
-<img src='/images/dashboards/gauge_segments.png' alt='带有多个彩色分段的仪表盘卡片截图。'>
+<img src='/home-assistant/images/dashboards/gauge_segments.png' alt='带有多个彩色分段的仪表盘卡片截图。'>
 带有多个彩色分段的仪表盘卡片截图。
 </p>
 

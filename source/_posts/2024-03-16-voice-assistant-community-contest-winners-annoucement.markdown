@@ -9,9 +9,9 @@ comments: true
 categories: Assist
 og_image: /images/blog/2024-01-11-voice-assistant-contest/banner.png
 ---
-<p><img src='/images/blog/2024-01-11-voice-assistant-contest/banner.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2024-01-11-voice-assistant-contest/banner.png' class='no-shadow' /></p>
 
-2023 年是[语音之年](/blog/2022/12/20/year-of-voice/)。这是一项年度目标，旨在让用户用自己的语言控制 Home Assistant。我们组织了一场比赛，与社区一起庆祝我们的语音助手所能实现的功能。参赛作品都非常精彩，产出的成果令人赞叹。就我个人而言，仅仅评审这些参赛作品就让我学到了很多，我了解到我们的社区是如此富有创造力和不懈精神。我的个人项目清单也因此增加了不少，因为我想在家里实现其中一半的作品！今天就是宣布获奖者的日子！
+2023 年是[语音之年](/home-assistant/blog/2022/12/20/year-of-voice/)。这是一项年度目标，旨在让用户用自己的语言控制 Home Assistant。我们组织了一场比赛，与社区一起庆祝我们的语音助手所能实现的功能。参赛作品都非常精彩，产出的成果令人赞叹。就我个人而言，仅仅评审这些参赛作品就让我学到了很多，我了解到我们的社区是如此富有创造力和不懈精神。我的个人项目清单也因此增加了不少，因为我想在家里实现其中一半的作品！今天就是宣布获奖者的日子！
 
 <!--more-->
 
@@ -24,7 +24,7 @@ og_image: /images/blog/2024-01-11-voice-assistant-contest/banner.png
 - 最佳活动组织、最佳团队协作
 - 最佳语音体验
 
-你可以在[宣布比赛的博客文章](/blog/2024/01/17/voice-assistant-contest/)中阅读更多关于比赛细节的内容。
+你可以在[宣布比赛的博客文章](/home-assistant/blog/2024/01/17/voice-assistant-contest/)中阅读更多关于比赛细节的内容。
 
 由于参赛作品不足，我们取消了"最佳活动组织、最佳团队协作"类别。
 

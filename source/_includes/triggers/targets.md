@@ -29,9 +29,9 @@
 
 您还可以在一个触发器中选择不同的目标类型。例如，您可以在同一个触发器中添加一个特定实体和一个区域作为目标，以便同时监视两者。
 
-要了解 Home Assistant 会为设备、区域、楼层或标签包含哪些实体，以及它如何处理多个实体，请参阅[自动化目标](/docs/automation/targets/)。
+要了解 Home Assistant 会为设备、区域、楼层或标签包含哪些实体，以及它如何处理多个实体，请参阅[自动化目标](/home-assistant/docs/automation/targets/)。
 
-要排除其中一些实体，请参阅[排除目标](/docs/automation/targets/#excluding-targets)。例如，您可以排除某个区域中的一个 {{ target_entity_type }}。
+要排除其中一些实体，请参阅[排除目标](/home-assistant/docs/automation/targets/#excluding-targets)。例如，您可以排除某个区域中的一个 {{ target_entity_type }}。
 
 {% if page.trigger %}{% unless include.custom_trigger_variables %}
 ### 触发器变量

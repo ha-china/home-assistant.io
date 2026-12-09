@@ -8,7 +8,7 @@ author: Daniel Shokouhi
 categories: Release-Notes
 og_image: /images/blog/2022-02-android/Companion.png
 ---
-![Companion 截图](/images/blog/2022-02-android/Companion.png)
+![Companion 截图](/home-assistant/images/blog/2022-02-android/Companion.png)
 
 大家好！又到了 Android 新版本发布的时候，我们非常高兴能推出这个版本。本次更新为应用的所有版本带来了大量改动，包括 Wear OS 和 Quest 设备。
 
@@ -28,7 +28,7 @@ og_image: /images/blog/2022-02-android/Companion.png
 
 您也可以决定关闭该渠道。虽然没有任何东西阻止您关闭它，但如果您遇到连接问题，系统会要求您重新开启该渠道。
 
-![WebSocket 设置截图](/images/blog/2022-02-android/websocket_setting.png)
+![WebSocket 设置截图](/home-assistant/images/blog/2022-02-android/websocket_setting.png)
 
 常驻通知将包含一个可操作的按钮，可直接带您进入设置页面。在这里您可以调整持久连接的行为并修改通知渠道。只有在与服务器保持活动连接时，常驻通知才会存在。
 
@@ -49,7 +49,7 @@ og_image: /images/blog/2022-02-android/Companion.png
 
 此版本的下一个功能在更新后也会立刻显现，因为所有用户在更新后打开应用时都会看到更新日志。此更新日志仅在应用收到更新后显示。根据测试版发布计划，有些用户可能每月只看到一次，而另一些用户可能每周都会看到。更新日志也可以在 Companion App 下访问。
 
-![更新日志截图](/images/blog/2022-02-android/changelog.png)
+![更新日志截图](/home-assistant/images/blog/2022-02-android/changelog.png)
 
 更新日志提示将由应用的贡献者维护，因为我们认为显示 GitHub 提交信息对用户并不友好。这使我们能够向所有用户突出上述不向后兼容的更改，让他们今后不再遇到意外。感谢 [dshokouhi] 添加此功能。
 
@@ -60,14 +60,14 @@ Wear OS 应用在每个版本中都在不断增长更多功能，本月我们带
 -  破坏性更改：本版本中 Wear OS 应用有一项破坏性更改，即从主屏幕隐藏非主要实体。如果您将它们添加为[收藏]，这些实体仍然可以访问，也可以在"所有实体"界面中找到。此更改是为了与 Home Assistant 前端自动生成的仪表盘的行为保持一致，感谢 [jpelgrom]。
 -  [leroyboerefijn] 添加了一个新的磁贴，允许您在磁贴中渲染任何模板。您需要使用手机应用来设置模板磁贴，因为 Wear OS 键盘缺少模板所需的一些重要按键。您还可以在设置中设置磁贴的刷新间隔。
 
-![模板磁贴截图](/images/blog/2022-02-android/template_tile.png)
+![模板磁贴截图](/home-assistant/images/blog/2022-02-android/template_tile.png)
 
 -  登录手表时现在支持多因素认证，感谢 [jpelgrom]
 -  添加了区域功能，允许您按所选区域查看实体，感谢 [jpelgrom]
 -  快捷方式磁贴得到了增强，可以在图标周围显示实体的友好名称。如果您没有将实体图标更改为自定义图标，您会想要启用此功能。请在设置界面中查找并启用此功能，感谢 [leroyboerefijn]。
 -  Wear OS 登录界面添加了一个新的"在手机上登录"按钮，这样您就不必在小屏幕上输入那些冗长的密码了。感谢 [jpelgrom]
 
-![在手机上登录截图](/images/blog/2022-02-android/sign_in_on_phone.png)
+![在手机上登录截图](/home-assistant/images/blog/2022-02-android/sign_in_on_phone.png)
 
 -  [jpelgrom] 为 Wear OS 应用添加了 `button`、`cover`、`fan` 和 `input_button` 域
 
@@ -79,7 +79,7 @@ Wear OS 应用在每个版本中都在不断增长更多功能，本月我们带
 -  [dshokouhi] 添加了一个新的设置页面，让用户可以轻松找到应用的通知渠道设置
 -  [dshokouhi] 和 [jpelgrom] 更新了"管理小组件"页面，采用了基于 Jetpack Compose 的新设计。现在，如果设备支持，还可以从设置页面将小组件添加到主屏幕。
 
-![添加小组件截图](/images/blog/2022-02-android/add_widget.png)
+![添加小组件截图](/home-assistant/images/blog/2022-02-android/add_widget.png)
 
 -  [dshokouhi] 添加了一个用于[更新传感器]的通知命令
 -  [dshokouhi] 基于 Jetpack Compose 对"管理快捷方式"和"管理磁贴"页面进行了设计更新

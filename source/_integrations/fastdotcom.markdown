@@ -8,7 +8,7 @@ ha_domain: fastdotcom
 
 {% note %}
 目前，Fast.com 集成仅支持测量下载带宽。
-如果您想测量下载以外的带宽指标（例如 ping 和上传），请使用 [Speedtest.net](/integrations/speedtestdotnet) 集成。
+如果您想测量下载以外的带宽指标（例如 ping 和上传），请使用 [Speedtest.net](/home-assistant/integrations/speedtestdotnet) 集成。
 {% endnote %}
 
 启用此集成后将自动创建 Fast.com 传感器。

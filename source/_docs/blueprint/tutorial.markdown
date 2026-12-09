@@ -30,9 +30,9 @@ related:
 ### 前提条件
 
 - 本教程假设您已了解以下主题：
-  - [编辑配置文件](/docs/configuration/)
-  - [YAML](/docs/configuration/yaml/)，特别是[自动化中使用的 YAML](/docs/automation/yaml/)
-  - [脚本](/docs/script/)
+  - [编辑配置文件](/home-assistant/docs/configuration/)
+  - [YAML](/home-assistant/docs/configuration/yaml/)，特别是[自动化中使用的 YAML](/home-assistant/docs/automation/yaml/)
+  - [脚本](/home-assistant/docs/script/)
 
 ### 创建自动化
 
@@ -59,9 +59,9 @@ actions:
 ```
 
 
-可与 `trigger` 对象一起使用的选项列在[自动化触发器变量](/docs/automation/trigger-data/#trigger-properties)下。
-在本示例中，使用了[状态改变触发器](/docs/automation/trigger-data/#state-triggers)。
-`turn_on` 和 `turn_off` 是 [`homeassistant` 动作](/integrations/homeassistant/#list-of-actions)。它们不绑定到特定的域。您可以在灯光、开关和其他域上使用它们。
+可与 `trigger` 对象一起使用的选项列在[自动化触发器变量](/home-assistant/docs/automation/trigger-data/#trigger-properties)下。
+在本示例中，使用了[状态改变触发器](/home-assistant/docs/automation/trigger-data/#state-triggers)。
+`turn_on` 和 `turn_off` 是 [`homeassistant` 动作](/home-assistant/integrations/homeassistant/#list-of-actions)。它们不绑定到特定的域。您可以在灯光、开关和其他域上使用它们。
 
 ### 创建蓝图文件
 
@@ -86,7 +86,7 @@ blueprint:
 
 现在我们必须决定要让哪些步骤可配置。我们希望它尽可能可复用，同时不失去其根据运动传感器打开灯光的原始意图。
 
-蓝图中的可配置部分称为[输入](/docs/blueprint/schema/#blueprint-inputs)。为了让运动传感器实体可配置，我们将实体 ID 替换为自定义 YAML 标签 `!input`。此 YAML 标签必须与输入的名称结合使用：
+蓝图中的可配置部分称为[输入](/home-assistant/docs/blueprint/schema/#blueprint-inputs)。为了让运动传感器实体可配置，我们将实体 ID 替换为自定义 YAML 标签 `!input`。此 YAML 标签必须与输入的名称结合使用：
 
 ```yaml
 triggers:
@@ -125,7 +125,7 @@ blueprint:
     target_light:
 ```
 
-有关蓝图输入的更多信息，请参阅[蓝图模式](/docs/blueprint/schema/#input)的文档。
+有关蓝图输入的更多信息，请参阅[蓝图模式](/home-assistant/docs/blueprint/schema/#input)的文档。
 
 ## 通过 `configuration.yaml` 使用您的蓝图
 
@@ -171,7 +171,7 @@ blueprint:
 
 我们的蓝图目前没有描述输入应包含的内容。没有这些信息，Home Assistant 将为用户提供一个空文本框。
 
-为了让 Home Assistant 能够提供更多帮助，我们将使用[选择器](/docs/blueprint/selectors/)。选择器描述一种类型，可用于帮助用户选择匹配的值。
+为了让 Home Assistant 能够提供更多帮助，我们将使用[选择器](/home-assistant/docs/blueprint/selectors/)。选择器描述一种类型，可用于帮助用户选择匹配的值。
 
 运动传感器实体的选择器应描述我们想要来自二进制传感器域且设备类别为 `motion` 的实体。
 
@@ -252,7 +252,7 @@ actions:
 在对蓝图进行更改后，不要忘记重新加载自动化，以便用户界面和自动化集成获取最新的蓝图更改。
 {% endimportant %}
 
-![蓝图用户界面的截图](/images/blueprints/tutorial-ui.png)
+![蓝图用户界面的截图](/home-assistant/images/blueprints/tutorial-ui.png)
 
 ## 视频教程
 
@@ -278,4 +278,4 @@ actions:
 
 ### 在 Blueprint Exchange 上分享
 
-如果您遵循[发布规则和格式](/get-blueprints)，您可以在 Home Assistant Blueprint Exchange 论坛上分享您的蓝图。此选项面向整个 Home Assistant 社区开放，但仅建议用于您的原创蓝图。请不要将本教程发布到 Blueprint Exchange，而是记住这是一个发布您真正蓝图的选项。
+如果您遵循[发布规则和格式](/home-assistant/get-blueprints)，您可以在 Home Assistant Blueprint Exchange 论坛上分享您的蓝图。此选项面向整个 Home Assistant 社区开放，但仅建议用于您的原创蓝图。请不要将本教程发布到 Blueprint Exchange，而是记住这是一个发布您真正蓝图的选项。

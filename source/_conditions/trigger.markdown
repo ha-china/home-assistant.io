@@ -35,7 +35,7 @@ Trigger:
 
 {% include conditions/yaml_header.md %}
 
-在 YAML 中，使用 `condition: trigger`，并通过[触发器 ID](/docs/automation/trigger/#trigger-id) 来引用触发器。一个基本示例如下：
+在 YAML 中，使用 `condition: trigger`，并通过[触发器 ID](/home-assistant/docs/automation/trigger/#trigger-id) 来引用触发器。一个基本示例如下：
 
 {% example %}
 condition: |
@@ -84,7 +84,7 @@ condition: |
 - 当你选择**运行动作**，或使用**触发自动化**动作启动自动化时，没有任何触发器启动它。**运行动作**总是会跳过**并且如果**中的条件，而**触发自动化**动作默认也会跳过它们。在这两种情况下，动作都会运行。
   - **选择**或**如果-则**块中的**由触发器触发**条件仍会被检查。它不会通过，因此该部分的动作不会运行。
   - 如果你在**触发自动化**动作中关闭**跳过条件**，**并且如果**中的**由触发器触发**条件也不会通过。自动化将停止。
-  - 要使用触发器测试自动化，请参阅[使用模拟触发器测试自动化](/docs/automation/testing/#using-a-simulated-trigger-to-test-an-automation)。
+  - 要使用触发器测试自动化，请参阅[使用模拟触发器测试自动化](/home-assistant/docs/automation/testing/#using-a-simulated-trigger-to-test-an-automation)。
 
 {% include conditions/try_it.md %}
 

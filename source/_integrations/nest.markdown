@@ -42,7 +42,7 @@ ha_domain: nest
 要将 **Nest** 集成添加到您的 Home Assistant，请使用此 My 按钮：
 {% my config_flow_start badge domain=page.ha_domain %}
 
-  ![设置提示的截图](/images/integrations/nest/setup_prompt.png)
+  ![设置提示的截图](/home-assistant/images/integrations/nest/setup_prompt.png)
 
 {% details "手动配置步骤" %}
 
@@ -64,19 +64,19 @@ ha_domain: nest
 
 2. 如果这是您第一次访问，您可能需要创建一个新的 Google Cloud 项目。点击 **Create Project**，然后点击 **New
 Project**。
-    ![没有现有项目的 APIs and Services Cloud Console 截图](/images/integrations/nest/api_project_needed.png)
+    ![没有现有项目的 APIs and Services Cloud Console 截图](/home-assistant/images/integrations/nest/api_project_needed.png)
 
 3. 为您的 Cloud 项目命名，然后点击 **Create**。
 
 4. 您需要保留您的 *Cloud Project ID* 以启用订阅来接收设备的更新。访问 [Cloud Console](https://console.cloud.google.com/home/dashboard) 并复制 Home Assistant 所需的 *Project ID*。
 
-    ![成功截图](/images/integrations/nest/console_project_id.png)
+    ![成功截图](/home-assistant/images/integrations/nest/console_project_id.png)
 
 5. 前往 [APIs & Services > Library](https://console.cloud.google.com/apis/library)，您可以在其中启用 API。
 
 6. 在 API 库中搜索 [Smart Device management](https://console.cloud.google.com/apis/library/smartdevicemanagement.googleapis.com) 并点击 **Enable**。
 
-    ![搜索 SDM API 的截图](/images/integrations/nest/enable_sdm_api.png)
+    ![搜索 SDM API 的截图](/home-assistant/images/integrations/nest/enable_sdm_api.png)
 
 7. 在 Cloud Console 的 API 库中搜索 [Cloud Pub/Sub API](https://console.developers.google.com/apis/library/pubsub.googleapis.com) 并点击 **Enable**。
 
@@ -121,10 +121,10 @@ Project**。
 以下步骤使用 *Web Application Auth* 和 *My Home Assistant* 来处理 Google 严格的 URL 验证规则，例如要求 SSL 和可公开解析的重定向 URL。
 
 1. 导航到[凭据](https://console.cloud.google.com/apis/credentials)页面并点击 **Create Credentials**。
-    ![APIs and Services Cloud Console 截图](/images/integrations/nest/create_credentials.png)
+    ![APIs and Services Cloud Console 截图](/home-assistant/images/integrations/nest/create_credentials.png)
 
 2. 从下拉列表中选择 *OAuth client ID*。
-    ![OAuth client ID 选择截图](/images/integrations/nest/oauth_client_id.png)
+    ![OAuth client ID 选择截图](/home-assistant/images/integrations/nest/oauth_client_id.png)
 
 3. 在 Application type 中输入 *Web Application*。
 
@@ -133,13 +133,13 @@ Project**。
 5. 添加 **Authorized redirect URIs** 并输入 `https://my.home-assistant.io/redirect/oauth`
 
 6. 点击 *Create* 创建凭据。
-    ![创建 OAuth 凭据的截图](/images/integrations/nest/oauth_redirect_uri.png)
+    ![创建 OAuth 凭据的截图](/home-assistant/images/integrations/nest/oauth_redirect_uri.png)
 
 7. 您现在应该会看到 *OAuth client created* 消息。
 
-    ![OAuth Client ID 和 Client Secret 的截图](/images/integrations/nest/oauth_created.png)
+    ![OAuth Client ID 和 Client Secret 的截图](/home-assistant/images/integrations/nest/oauth_created.png)
 
-8. 复制 *OAuth Client ID* 和 *OAuth Client Secret* 并在关闭此窗口之前安全地保存它们。Google 仅在创建时显示完整的客户端密钥，因此您以后无法检索它。如果您丢失了密钥，则需要生成一个新的。按照[应用凭据的说明](/integrations/application_credentials)在 Home Assistant 中添加凭据。
+8. 复制 *OAuth Client ID* 和 *OAuth Client Secret* 并在关闭此窗口之前安全地保存它们。Google 仅在创建时显示完整的客户端密钥，因此您以后无法检索它。如果您丢失了密钥，则需要生成一个新的。按照[应用凭据的说明](/home-assistant/integrations/application_credentials)在 Home Assistant 中添加凭据。
 
 {% enddetails %}
 
@@ -154,18 +154,18 @@ Project**。
 {% endnote %}
 
 2. 选择按钮 **[Go to the Device Access Console](https://console.nest.google.com/device-access/)**。
-    ![Device Access Registration 的截图](/images/integrations/nest/device_access.png)
+    ![Device Access Registration 的截图](/home-assistant/images/integrations/nest/device_access.png)
 
 3. 勾选“接受服务条款”复选框，并选择 **Continue to Payment**，您需要支付费用（目前为 5 美元）。
-    ![接受条款的截图](/images/integrations/nest/accept_terms.png)
+    ![接受条款的截图](/home-assistant/images/integrations/nest/accept_terms.png)
 
 4. 现在 [Device Access Console](https://console.nest.google.com/device-access/project-list) 应该可见了。选择 **Create project**。
 
 5. 为您的 Device Access 项目命名并选择 **Next**。
-    ![为项目命名的截图](/images/integrations/nest/project_name.png)
+    ![为项目命名的截图](/home-assistant/images/integrations/nest/project_name.png)
 
 6. 接下来，系统会要求您提供在上一步中创建的 **OAuth client ID**，然后选择 **Next**。
-    ![Device Access Console OAuth client ID 的截图](/images/integrations/nest/device_access_oauth_client_id.png)
+    ![Device Access Console OAuth client ID 的截图](/home-assistant/images/integrations/nest/device_access_oauth_client_id.png)
 
 7. 暂时保持 **Enable Events** 未勾选，然后 **Create project**。您需要一个 Pub/Sub 主题
   （在下一节中创建）来启用事件。这需要在
@@ -191,7 +191,7 @@ Home Assistant 可以在 **Link Google Account** 或 **Reconfigure** 步骤中�
 
 3. 输入一个 **Topic ID**，例如 `home-assistant-nest`。您可以保留默认设置。
 
-  ![OAuth 确认的截图](/images/integrations/nest/cloud_pubsub_create_topic.png)
+  ![OAuth 确认的截图](/home-assistant/images/integrations/nest/cloud_pubsub_create_topic.png)
 
 4. 选择 **Create** 创建主题。
 
@@ -199,13 +199,13 @@ Home Assistant 可以在 **Link Google Account** 或 **Reconfigure** 步骤中�
 
 6. 接下来，您需要授予 Device Access Console 向您的主题发布的权限。从 [Pub/Sub 主题列表](https://console.cloud.google.com/cloudpubsub/topic/list)中，选择您刚创建的主题以打开它，然后打开 **Permissions** 标签页并选择 **Add principal**。
 
-  ![向 Pub/Sub 主题添加 principal 的截图](/images/integrations/nest/cloud_pubsub_add_principal.png)
+  ![向 Pub/Sub 主题添加 principal 的截图](/home-assistant/images/integrations/nest/cloud_pubsub_add_principal.png)
 
 7. 在 **New principals** 中，输入 `sdm-publisher@googlegroups.com`。
 
 8. 在 **Assign roles** 部分，选择 **Role** 下拉菜单。在 **Pub/Sub** 下，选择 **Pub/Sub Publisher**（或在搜索框中输入 `Pub/Sub Publisher` 来查找它）。选择 **Save**。
 
-  ![选择 Pub/Sub Publisher 角色的截图](/images/integrations/nest/cloud_pubsub_add_principal_role.png)
+  ![选择 Pub/Sub Publisher 角色的截图](/home-assistant/images/integrations/nest/cloud_pubsub_add_principal_role.png)
 
   {% tip %}
   请在**主题**本身上授予该角色（使用主题的 **Permissions** 标签页），而不是在项目的 **IAM & Admin** 页面上。
@@ -217,18 +217,18 @@ Home Assistant 可以在 **Link Google Account** 或 **Reconfigure** 步骤中�
    为已禁用。如果显示了现有主题，您可以将其删除并使用
    您刚创建的主题，以避免混淆。
 
-  ![OAuth 确认的截图](/images/integrations/nest/device_access_topic_disabled.png)
+  ![OAuth 确认的截图](/home-assistant/images/integrations/nest/device_access_topic_disabled.png)
 
 11. 选择 **Pub/Sub topic** 旁边的 *...*，然后选择 **Enable events with PubSub topic**。
 
 12. 输入完整的 Pub/Sub **Topic Name** 并选择 **Add & Validate**。如果您看到错误，请
    再次检查前面的步骤，并配置主题和权限。
 
-  ![OAuth 确认的截图](/images/integrations/nest/device_access_validate_pubsub.png)
+  ![OAuth 确认的截图](/home-assistant/images/integrations/nest/device_access_validate_pubsub.png)
 
 13. 您已成功配置了 Home Assistant 使用的事件和 Pub/Sub 主题。
 
-  ![OAuth 确认的截图](/images/integrations/nest/device_access_complete.png)
+  ![OAuth 确认的截图](/home-assistant/images/integrations/nest/device_access_complete.png)
 
 {% enddetails %}
 
@@ -244,28 +244,28 @@ Home Assistant 可以在 **Link Google Account** 或 **Reconfigure** 步骤中�
 
 3. *Google Nest permissions* 屏幕将允许您选择要配置的设备，并让您从多个家庭中选择设备。您可能希望启用所有功能，但是，您可以不选择任何您不希望与 Home Assistant 一起使用的功能。
 
-    ![Nest 权限授权的截图](/images/integrations/nest/oauth_approve.png)
+    ![Nest 权限授权的截图](/home-assistant/images/integrations/nest/oauth_approve.png)
 
 4. 您将被重定向到另一个账户选择页面。
 
 5. 您可能会看到一个警告屏幕，提示 *Google hasn't verified this app*，因为您设置了一个未经验证的开发者项目。选择 **Advanced**，然后选择 **Go to home-assistant.io (unsafe)** 以继续。
 
-    ![OAuth 警告的截图](/images/integrations/nest/oauth_app_verification.png)
+    ![OAuth 警告的截图](/home-assistant/images/integrations/nest/oauth_app_verification.png)
 
 6. 查看 Home Assistant 请求的访问权限，然后选择 **Continue** 以允许它访问您的 Google 账户。
 
-    ![授予访问您的 Google 账户权限的截图](/images/integrations/nest/oauth_grant1.png)
+    ![授予访问您的 Google 账户权限的截图](/home-assistant/images/integrations/nest/oauth_grant1.png)
 
 7. 您现在将看到一个由 *My Home Assistant* 托管的页面，询问您是否希望*将账户链接到 Home Assistant？*选择 **Link Account** 以继续。
 
 8. 如果一切顺利，接下来您将配置事件和 Pub/Sub 主题。从您的 Google Cloud 项目中选择一个现有的 Pub/Sub 主题，或选择 **Create new topic** 让 Home Assistant 自动创建一个主题并授予 `sdm-publisher@googlegroups.com` 向其发布的权限。
 
-     ![Pub/Sub 主题选择的截图](/images/integrations/nest/config_flow_with_topic.png)
+     ![Pub/Sub 主题选择的截图](/home-assistant/images/integrations/nest/config_flow_with_topic.png)
 
 9. 确认 Device Access Console 已配置为使用所选的 Pub/Sub **Topic Name**（如果您尚未这样做，请按照上方 **启用事件和 Pub/Sub 主题** 中的步骤 9–13 在 Device Access Console 中使用此主题名称启用事件），然后选择 **Submit** 以继续。
 
 10. Home Assistant 使用*订阅（Subscription）*来订阅发布在主题上的设备事件。选择 **Create new subscription** 让 Home Assistant 自动创建一个订阅，或为该主题选择一个现有的订阅。
-     ![Pub/Sub 订阅选择的截图](/images/integrations/nest/config_flow_subscription.png)
+     ![Pub/Sub 订阅选择的截图](/home-assistant/images/integrations/nest/config_flow_subscription.png)
 
 
 11.  如果一切顺利，您已准备就绪！
@@ -309,8 +309,8 @@ Home Assistant 可以在 **Link Google Account** 或 **Reconfigure** 步骤中�
 
 Home Assistant 支持 SDM API 的所有功能。但是，每个摄像头或门铃设备都有一组不同的内置功能。摄像头设备具有以下一种实时流类型：
 
-- **RTSP**：这些设备的 HLS 流由 Home Assistant Core 提供。这些摄像头支持服务器端的 `camera` 操作，例如流录制或图像预览。请参阅 [Low Latency HLS](/integrations/stream#ll-hls)，这是降低流延迟的一个很好的启用选项。
-- **WebRTC**：这些设备支持浏览器与摄像头之间的直接通信以及超低延迟的流。[Picture Glance Card](/dashboards/picture-glance/) 可以在网格中显示实时流，并将 *Camera View* 设置为 `live`（不推荐用于电池供电的摄像头）。不支持流录制等 `camera` 操作。
+- **RTSP**：这些设备的 HLS 流由 Home Assistant Core 提供。这些摄像头支持服务器端的 `camera` 操作，例如流录制或图像预览。请参阅 [Low Latency HLS](/home-assistant/integrations/stream#ll-hls)，这是降低流延迟的一个很好的启用选项。
+- **WebRTC**：这些设备支持浏览器与摄像头之间的直接通信以及超低延迟的流。[Picture Glance Card](/home-assistant/dashboards/picture-glance/) 可以在网格中显示实时流，并将 *Camera View* 设置为 `live`（不推荐用于电池供电的摄像头）。不支持流录制等 `camera` 操作。
 
 假设有一个名为 `Front Yard` 的摄像头，则会创建一个类似 `camera.front_yard` 的摄像头。
 
@@ -338,7 +338,7 @@ Home Assistant 支持 SDM API 的所有功能。但是，每个摄像头或门�
 
 ## 事件
 
-所有门铃和摄像头都支持事件实体。有关如何在自动化中使用事件实体的更多信息，请参阅[事件（Event）](/integrations/event/)集成文档。
+所有门铃和摄像头都支持事件实体。有关如何在自动化中使用事件实体的更多信息，请参阅[事件（Event）](/home-assistant/integrations/event/)集成文档。
 
 根据上述摄像头功能，有两类可用的事件实体：
 
@@ -351,13 +351,13 @@ Nest 事件实体在收到事件消息时会立即更新，而无需等待任何
 
 ## 设备触发器
 
-Nest 集成可与[设备触发器](/triggers/device/)配合使用，以在 Home Assistant 中启用自动化。您应查阅[教程：创建您的第一个自动化](/getting-started/automation/)或[自动化](/docs/automation/)文档以了解完整详情。
+Nest 集成可与[设备触发器](/home-assistant/triggers/device/)配合使用，以在 Home Assistant 中启用自动化。您应查阅[教程：创建您的第一个自动化](/home-assistant/getting-started/automation/)或[自动化](/home-assistant/docs/automation/)文档以了解完整详情。
 
 设备触发器会等待与事件关联的任何媒体下载完成后才触发。如需无需媒体的即时通知，请使用事件实体。
 
 {% my automations badge %}
 
-![Screenshot Device Triggers](/images/integrations/nest/device_triggers.png)
+![Screenshot Device Triggers](/home-assistant/images/integrations/nest/device_triggers.png)
 
 {% details "Example Device Trigger / Event payload" %}
 
@@ -424,13 +424,13 @@ Google Home 应用的通知设置不仅控制哪些通知发送到您的手机�
 | 已查看：移动             |              `移动` 事件要发布所必需的               |
 | 已查看：人员             |              `人员` 事件要发布所必需的               |
 
-![Screenshot of Google Home App Notification Settings](/images/integrations/nest/google_home_notification_settings.png)
+![Screenshot of Google Home App Notification Settings](/home-assistant/images/integrations/nest/google_home_notification_settings.png)
 
 {% enddetails %}
 
 ## 媒体来源
 
-Nest [媒体来源](/integrations/media_source)平台允许您浏览最近摄像头事件的片段。Home Assistant 并非旨在作为网络视频录像机（NVR）平台，但是，支持对最近事件的基本捕获。
+Nest [媒体来源](/home-assistant/integrations/media_source)平台允许您浏览最近摄像头事件的片段。Home Assistant 并非旨在作为网络视频录像机（NVR）平台，但是，支持对最近事件的基本捕获。
 
 上表描述了哪些设备支持图像快照或 10 帧 mp4 视频片段。
 
@@ -442,7 +442,7 @@ Nest [媒体来源](/integrations/media_source)平台允许您浏览最近摄像
 
 - `/api/nest/event_media/DEVICE_ID/EVENT_ID/thumbnail`：媒体的缩略图预览，根据摄像头类型支持图像快照（jpg）或片段预览（gif）。
 
-您可以在[自动化](/getting-started/automation/)中使用 Nest 设备触发器载荷字段 `attachment.image` 或 `attachment.video`，通过[动作](/getting-started/automation-action/)发送通知，如下面的示例所示。
+您可以在[自动化](/home-assistant/getting-started/automation/)中使用 Nest 设备触发器载荷字段 `attachment.image` 或 `attachment.video`，通过[动作](/home-assistant/getting-started/automation-action/)发送通知，如下面的示例所示。
 
 {% details "Example Action: Clip Preview (mp4) attachment for Android or iOS" %}
 
@@ -549,7 +549,7 @@ SDM API 不支持额外的 Nest 温度传感器。API 报告的温度将从当�
 
 ##### 描述
 
-错误 *无法关联到 [Project Name]* 通常意味着所使用的 *OAuth Client ID* 在 Home Assistant 的[应用凭据](/integrations/application_credentials/)中不匹配。
+错误 *无法关联到 [Project Name]* 通常意味着所使用的 *OAuth Client ID* 在 Home Assistant 的[应用凭据](/home-assistant/integrations/application_credentials/)中不匹配。
 
 ##### 解决方法
 
@@ -558,9 +558,9 @@ SDM API 不支持额外的 Nest 温度传感器。API 报告的温度将从当�
 - [Google Cloud Console](https://console.cloud.google.com/apis/credentials) - 如有需要，请参阅上面的说明创建新的 Web Auth OAuth 凭据。
 - [设备访问项目](https://console.nest.google.com/device-access/project-list) - 您的设备访问项目的 OAuth Client ID 必须指向 Google Cloud Console 中的 Web Auth OAuth Client ID。
 - 确保您在设备访问控制台和 Google Cloud Console 中使用的是同一个 Google 账户。例如，请仔细检查屏幕右上角的头像和账户名称。
-- [应用凭据](/integrations/application_credentials/) - Home Assistant 需要使用相同的凭据进行配置。如果不匹配，请删除任何现有条目，然后手动输入或在设置过程中重新输入。
+- [应用凭据](/home-assistant/integrations/application_credentials/) - Home Assistant 需要使用相同的凭据进行配置。如果不匹配，请删除任何现有条目，然后手动输入或在设置过程中重新输入。
 
-  ![Screenshot of success](/images/integrations/nest/application_credentials.png)
+  ![Screenshot of success](/home-assistant/images/integrations/nest/application_credentials.png)
 
 #### 症状：无法访问合作伙伴信息或无法检索信息
 
@@ -585,18 +585,18 @@ SDM API 不支持额外的 Nest 温度传感器。API 报告的温度将从当�
 
 - 错误消息中应显示重定向 URI `https://my.home-assistant.io/redirect/oauth`。如果错误消息中的 URL 不同，则说明您运行的是较旧版本的 Home Assistant，需要升级或手动禁用了 My Home Assistant（见下文）。
 
-  ![Screenshot of success](/images/integrations/nest/redirect_uri_mismatch.png)
+  ![Screenshot of success](/home-assistant/images/integrations/nest/redirect_uri_mismatch.png)
 
 - 返回 [API Console](https://console.developers.google.com/apis/credentials) 并选择您的 *OAuth 2.0 Client ID*。
 - 将 URL `https://my.home-assistant.io/redirect/oauth` 添加到 *Authorized redirect URIs* 列表中，点击 **Save** 并重新开始流程。
 
-  ![Screenshot of success](/images/integrations/nest/redirect_uris_fix.png)
+  ![Screenshot of success](/home-assistant/images/integrations/nest/redirect_uris_fix.png)
 
 对于手动禁用了 *My Home Assistant* 的用户：
 
-- Google 应用严格的[重定向 URI 验证规则](https://developers.google.com/identity/protocols/oauth2/web-server#uri-validation)以确保您的登录凭据安全。实际上，这意味着您必须*通过 SSL* 和*公共顶级域名*访问 Home Assistant。请参阅有关[安全保护](/docs/configuration/securing/)的文档，并注意您实际上并不需要启用远程访问。
+- Google 应用严格的[重定向 URI 验证规则](https://developers.google.com/identity/protocols/oauth2/web-server#uri-validation)以确保您的登录凭据安全。实际上，这意味着您必须*通过 SSL* 和*公共顶级域名*访问 Home Assistant。请参阅有关[安全保护](/home-assistant/docs/configuration/securing/)的文档，并注意您实际上并不需要启用远程访问。
 
-- 如果您的安装中没有 [My Home Assistant](/integrations/my)，您可以使用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
+- 如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，您可以使用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 - `<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的相同。
 
@@ -786,7 +786,7 @@ Nest 集成订阅一个 Google Pub/sub 订阅以监听摄像头移动或人员�
 
 - **验证 Home Assistant 是否正在接收消息**
 
-  1. 为 Nest 集成启用调试日志。有关说明，请参阅[调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+  1. 为 Nest 集成启用调试日志。有关说明，请参阅[调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
   2. 查看原始日志
   3. 成功接收的事件消息将出现在调试日志中，类似于以下内容：
 

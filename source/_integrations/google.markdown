@@ -32,7 +32,7 @@ Home Assistant access to Google Calendar:
 
 如果设置过程失败，并且您看到诸如*身份验证代码已过期，请重试*之类的错误消息，您可以尝试重新执行该流程。您还可以查看日志以获取其他错误消息，这些消息可能表明配置有误，例如无效的客户端 ID 或密钥。
 
-如果您的凭据出现错误，可以在[应用凭据](/integrations/application_credentials/)用户界面中删除它们。
+如果您的凭据出现错误，可以在[应用凭据](/home-assistant/integrations/application_credentials/)用户界面中删除它们。
 
 ### 视频教程
 本视频教程讲解了如何在 Home Assistant 中设置 Google 日历，以及如何基于日历事件触发自动化。
@@ -41,7 +41,7 @@ Home Assistant access to Google Calendar:
 
 ## 日历实体
 
-*我的日历*（My Calendars）中的每个 Google 日历（[更多信息](https://support.google.com/calendar/answer/37095)）在 Home Assistant 中都表示为一个[日历](/integrations/calendar)实体。
+*我的日历*（My Calendars）中的每个 Google 日历（[更多信息](https://support.google.com/calendar/answer/37095)）在 Home Assistant 中都表示为一个[日历](/home-assistant/integrations/calendar)实体。
 
 例如，您名为 *Personal* 的日历会被创建为实体 `calendar.personal`。您可以重命名实体，或禁用任何不需要的实体。
 
@@ -53,7 +53,7 @@ Home Assistant access to Google Calendar:
 - 在*任意事件开始前 5 分钟*发送通知
 - 在名为 *Exercise* 的事件*结束后 30 分钟*停止媒体播放器。
 
-请参阅[日历自动化](/integrations/calendar#automation)了解概览，并阅读有关[日历触发器变量](/docs/automation/trigger-data/#calendar-triggers)的更多信息，以了解可在条件或动作中使用的信息，例如事件的 `summary`、`description`、`location` 等。
+请参阅[日历自动化](/home-assistant/integrations/calendar#automation)了解概览，并阅读有关[日历触发器变量](/home-assistant/docs/automation/trigger-data/#calendar-triggers)的更多信息，以了解可在条件或动作中使用的信息，例如事件的 `summary`、`description`、`location` 等。
 
 ## 日历实体属性
 

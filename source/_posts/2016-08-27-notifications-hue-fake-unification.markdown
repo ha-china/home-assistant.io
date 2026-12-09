@@ -30,7 +30,7 @@ Paulus（[@balloob]）本周在欧洲度假，所以这次发布博客将由我�
 
 ## 奖杯
 
-Paulus（[@balloob]）在 [0.26 博客文章](/blog/2016/08/13/foursquare-fast-com-ffmpeg-gpsd/)中分享了他 50 万页面浏览量的数据，我觉得自己必须在某种程度上超越他，所以在过去两周里，我鞭策自己和整个开发社区，为 Home Assistant 倾注了大量心血，为这次发布带来了不是一个，而是六个 **#Amazing** 的数据。截至 0.27，我们已经超越了以下里程碑：
+Paulus（[@balloob]）在 [0.26 博客文章](/home-assistant/blog/2016/08/13/foursquare-fast-com-ffmpeg-gpsd/)中分享了他 50 万页面浏览量的数据，我觉得自己必须在某种程度上超越他，所以在过去两周里，我鞭策自己和整个开发社区，为 Home Assistant 倾注了大量心血，为这次发布带来了不是一个，而是六个 **#Amazing** 的数据。截至 0.27，我们已经超越了以下里程碑：
 
 - Travis 上的 [10,000](https://travis-ci.org/home-assistant/home-assistant/builds/154660811) 次构建（恭喜 [@BluGeni]）
 - [3,000](https://github.com/home-assistant/home-assistant/pull/3000) 个 issue 和 pull request（谢谢 [@kellerza]！）
@@ -50,7 +50,7 @@ Paulus（[@balloob]）在 [0.26 博客文章](/blog/2016/08/13/foursquare-fast-c
 
 ### Hue Bridge 模拟
 
-感谢 [@mgbowen]，之前由 [@blocke] 的 [ha-local-echo](https://github.com/blocke/ha-local-echo) 提供的功能现在[直接内置到 Home Assistant 中](/integrations/emulated_hue/)了！这意味着，对于那些设备缺乏或与 Home Assistant 集成不佳的用户（说的就是你，Amazon Echo），现在可以通过让 Home Assistant 伪装成 Hue Bridge 来获得更好的体验。就我个人而言，我以前用过 [@auchter] 的 [Haaska](https://github.com/auchter/haaska)，但发现它响应缓慢，有时甚至完全失效。有了新的 [`emulated_hue`](/integrations/emulated_hue/) 组件，你可以通过 Amazon Echo 在本地控制实体（entity）。
+感谢 [@mgbowen]，之前由 [@blocke] 的 [ha-local-echo](https://github.com/blocke/ha-local-echo) 提供的功能现在[直接内置到 Home Assistant 中](/home-assistant/integrations/emulated_hue/)了！这意味着，对于那些设备缺乏或与 Home Assistant 集成不佳的用户（说的就是你，Amazon Echo），现在可以通过让 Home Assistant 伪装成 Hue Bridge 来获得更好的体验。就我个人而言，我以前用过 [@auchter] 的 [Haaska](https://github.com/auchter/haaska)，但发现它响应缓慢，有时甚至完全失效。有了新的 [`emulated_hue`](/home-assistant/integrations/emulated_hue/) 组件，你可以通过 Amazon Echo 在本地控制实体（entity）。
 
 ### 通知改进
 
@@ -61,12 +61,12 @@ Paulus（[@balloob]）在 [0.26 博客文章](/blog/2016/08/13/foursquare-fast-c
 本次发布增加了对 [HTML5] 推送通知的支持，适用于桌面和 Android 设备上的 Chrome/Firefox/Opera。这意味着即使你的 Home Assistant 没有在移动浏览器中打开，你也可以向手机发送通知。使用 Chrome 时，你甚至可以包含 2 个操作按钮，以便从手机的锁屏界面控制 Home Assistant，让你可以执行诸如响起警报或解锁前门等操作，而无需离开通知。再次感谢我（[@robbiet480]）和 Paulus（[@balloob]）在这方面的辛勤工作！
 
 <p class='img'>
-  <img src='/images/screenshots/html5-notify.png' />
+  <img src='/home-assistant/images/screenshots/html5-notify.png' />
 </p>
 
 #### 通知分组
 
-使用新的 notify `group` 平台，你可以将多个通知平台和 `target` 合并为一个通知服务，从而大幅减少重复的自动化逻辑。更多信息请查看[文档](/integrations/notify.group/)。
+使用新的 notify `group` 平台，你可以将多个通知平台和 `target` 合并为一个通知服务，从而大幅减少重复的自动化逻辑。更多信息请查看[文档](/home-assistant/integrations/notify.group/)。
 
 #### 不再需要 `target`
 
@@ -85,7 +85,7 @@ hass --script check_config
 本次发布在确保所有平台都包含适当的配置验证方面做出了重大努力。这应该有助于你把配置写对。感谢 [@fabaff]、[@pavoni]、[@pvizeli]、[@nkgilley] 在这方面的辛勤工作，你们太棒了！
 
 <p class='img'>
-  <img src='/images/screenshots/config-validation.png' />
+  <img src='/home-assistant/images/screenshots/config-validation.png' />
 </p>
 
 ### FFMpeg 运动/噪声检测
@@ -102,7 +102,7 @@ hass --script check_config
 
 ### 所有更改
 
-<img src='/images/supported_brands/html5.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/mqtt.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/hewlett_packard_enterprise.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/wunderground.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
+<img src='/home-assistant/images/supported_brands/html5.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/mqtt.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/hewlett_packard_enterprise.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/wunderground.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
 - 将 thermostat 和 HVAC 组件合并为新的 [climate] 组件（[@turbokongen]）
 - 将 rollershutter 和 garage door 组件合并为新的 [cover] 组件（[@turbokongen]）

@@ -12,11 +12,11 @@ related:
 
 {% term "`configuration.yaml`" %} 文件是一个纯文本文件，因此任何有权访问该文件的人都可以读取它。该文件包含密码和 API 令牌，如果您想分享您的配置，这些内容需要被遮蔽。
 
-通过使用 `!secret`，您可以从配置文件中移除任何私密信息。这种分离还可以帮助您更轻松地管理密码和 API 密钥，因为它们都存储在一个地方，而不再分散在 {% term "`configuration.yaml`" %} 文件中，或者当您[拆分配置](/docs/configuration/splitting_configuration/)时，甚至不再分散在多个 {% term YAML %} 文件中。
+通过使用 `!secret`，您可以从配置文件中移除任何私密信息。这种分离还可以帮助您更轻松地管理密码和 API 密钥，因为它们都存储在一个地方，而不再分散在 {% term "`configuration.yaml`" %} 文件中，或者当您[拆分配置](/home-assistant/docs/configuration/splitting_configuration/)时，甚至不再分散在多个 {% term YAML %} 文件中。
 
 ## 使用 `secrets.yaml`
 
-将私密信息移动到 `secrets.yaml` 的工作流程与[拆分配置](/docs/configuration/splitting_configuration/)非常相似。在您的 Home Assistant [配置目录](/docs/configuration/)中创建一个 `secrets.yaml` 文件。
+将私密信息移动到 `secrets.yaml` 的工作流程与[拆分配置](/home-assistant/docs/configuration/splitting_configuration/)非常相似。在您的 Home Assistant [配置目录](/home-assistant/docs/configuration/)中创建一个 `secrets.yaml` 文件。
 
 {% term "`configuration.yaml`" %} 文件中密码和 API 密钥的条目通常如下例所示。
 
@@ -65,7 +65,7 @@ logger: debug
 
 Home Assistant UI 的自动化和脚本 YAML 编辑器不支持使用密钥。如果在 `automations.yaml` 或 `scripts.yaml` 中使用了 `!secret`，您将无法在 UI 中编辑或查看**任何** YAML 自动化或脚本。
 
-不过，您可以将使用密钥的自动化或脚本拆分到单独的 yaml 文件中，如[拆分配置](/docs/configuration/splitting_configuration/#top-level-keys)中所述。这些文件在前端中将是只读的，并且您的其余自动化仍可以正常编辑。
+不过，您可以将使用密钥的自动化或脚本拆分到单独的 yaml 文件中，如[拆分配置](/home-assistant/docs/configuration/splitting_configuration/#top-level-keys)中所述。这些文件在前端中将是只读的，并且您的其余自动化仍可以正常编辑。
 
 `configuration.yaml` 示例：
 

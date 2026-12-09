@@ -31,7 +31,7 @@ ha_domain: palazzetti
 兼容的 Wi-Fi 模块直接连接到炉具的串行接口（RJ11/RJ12），通过本地网络 HTTP 通信（通常主机名为 `connbox`，或初始设置的 Wi-Fi SSID 为 `connboxXXXXX`），并且不需要云服务。
 
 {% note %}
-如果您的炉具配备的是 **Fumis WiRCU** Wi-Fi 模块（需要 MAC 地址和 PIN 码才能连接到 Fumis 云），请改用 [Fumis](/integrations/fumis) 集成。
+如果您的炉具配备的是 **Fumis WiRCU** Wi-Fi 模块（需要 MAC 地址和 PIN 码才能连接到 Fumis 云），请改用 [Fumis](/home-assistant/integrations/fumis) 集成。
 {% endnote %}
 
 ## 前提条件
@@ -56,13 +56,13 @@ Palazzetti 集成提供了一个气候实体（entity），可用于读取室温
 
 ### 集成动作
 
-此集成支持以下动作（参见 [Climate](/integrations/climate/)）。
+此集成支持以下动作（参见 [Climate](/home-assistant/integrations/climate/)）。
 
-- [`set_temperature`](/integrations/climate/#action-set-temperature)
-- [`set_hvac_mode`](/integrations/climate/#action-set-hvac-mode)
+- [`set_temperature`](/home-assistant/integrations/climate/#action-set-temperature)
+- [`set_hvac_mode`](/home-assistant/integrations/climate/#action-set-hvac-mode)
   - `heat` 为加热模式
   - `off` 为关闭炉具
-- [`set_fan_mode`](/integrations/climate/#action-set-fan-mode)
+- [`set_fan_mode`](/home-assistant/integrations/climate/#action-set-fan-mode)
   - `0` 到 `5`，风扇速度逐渐增加
   - `High` 为最高可用风扇速度
   - `Auto` 让炉具自动设置最佳风扇速度

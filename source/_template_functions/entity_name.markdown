@@ -63,11 +63,11 @@ fallback:
 
 ## 注意事项
 
-- 当实体不存在时返回 `None`。可与 [`| default(value)`](/template-functions/default/) 链式组合以提供回退值。
+- 当实体不存在时返回 `None`。可与 [`| default(value)`](/home-assistant/template-functions/default/) 链式组合以提供回退值。
 - 优先使用实体注册表中的名称（不包含设备名称），然后回退到状态对象的友好名称。
 - 没有自身名称的实体（例如设备的主实体）会返回空字符串。要改为获取设备名称，请使用 `fallback=true`。
 - `fallback` 参数是在 Home Assistant 2026.11 中添加的。在较早版本中使用它会导致错误 `entity_name() got an unexpected keyword argument 'fallback'`。
-- 将 `entity_name` 用作筛选器时，请在括号中添加参数：`| entity_name(fallback=true)`。使用 [`map`](/template-functions/map/) 时，请使用 `map("entity_name", fallback=true)`。
+- 将 `entity_name` 用作筛选器时，请在括号中添加参数：`| entity_name(fallback=true)`。使用 [`map`](/home-assistant/template-functions/map/) 时，请使用 `map("entity_name", fallback=true)`。
 - 传入实体 ID，而不是状态对象。
 
 {% include template_functions/try_it.md %}
@@ -76,7 +76,7 @@ fallback:
 
 ### 在通知中使用实体名称
 
-发送一个 {% term notification %}，其中使用 {% term sensor %} 的可读名称而不是其实体 ID。将 `entity_name` 与 [`device_name`](/template-functions/device_name/) 和 [`area_name`](/template-functions/area_name/) 组合，以根据各部分构建名称。没有值的部分（例如设备主实体的实体名称）会被省略。
+发送一个 {% term notification %}，其中使用 {% term sensor %} 的可读名称而不是其实体 ID。将 `entity_name` 与 [`device_name`](/home-assistant/template-functions/device_name/) 和 [`area_name`](/home-assistant/template-functions/area_name/) 组合，以根据各部分构建名称。没有值的部分（例如设备主实体的实体名称）会被省略。
 
 例如，此动作会发送 `Hallway Front door sensor is on`：
 

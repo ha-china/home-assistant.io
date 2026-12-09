@@ -67,7 +67,7 @@ image:
 
 ### 自动化：在除夕夜显示节日图片
 
-在 12 月 31 日于您的仪表盘上显示一张节日图片。此示例使用 [Time & Date](/integrations/time_date/) 集成中的 **Date** 传感器，以及存储在[本地媒体](/integrations/media_source/#local-media)的 **holidays** 文件夹中的一张图片。
+在 12 月 31 日于您的仪表盘上显示一张节日图片。此示例使用 [Time & Date](/home-assistant/integrations/time_date/) 集成中的 **Date** 传感器，以及存储在[本地媒体](/home-assistant/integrations/media_source/#local-media)的 **holidays** 文件夹中的一张图片。
 
 - **触发器**：模板，`{{ states('sensor.date').endswith('-12-31') }}`
 - **动作**：集合图片：选择图片

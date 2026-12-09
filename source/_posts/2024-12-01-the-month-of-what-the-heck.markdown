@@ -8,7 +8,7 @@ author_twitter: frenck
 categories: Announcements
 og_image: /images/blog/2024-12-01-the-month-of-what-the-heck/social.jpg
 ---
-<a href='https://community.home-assistant.io/c/month-of-what-the-heck/61'><img src='/images/blog/2024-12-01-the-month-of-what-the-heck/social.jpg' style='border: 0;box-shadow: none;'></a>
+<a href='https://community.home-assistant.io/c/month-of-what-the-heck/61'><img src='/home-assistant/images/blog/2024-12-01-the-month-of-what-the-heck/social.jpg' style='border: 0;box-shadow: none;'></a>
 
 **TL;DR**：整个 12 月 🎄，我们将敞开大门，欢迎大家在[我们的社区论坛]上分享你对 Home Assistant 的任何问题、想法、建议或不满！
 
@@ -110,7 +110,7 @@ og_image: /images/blog/2024-12-01-the-month-of-what-the-heck/social.jpg
 [Join us on the forums!]: https://community.home-assistant.io/c/month-of-what-the-heck/61
 
 <p class='img'>
-<img src='/images/blog/2020-08-18-the-month-of-what-the-heck/jackie-chan-what-the-heck.jpg' alt='Image of a person expressing a what the heck moment'></a>
+<img src='/home-assistant/images/blog/2020-08-18-the-month-of-what-the-heck/jackie-chan-what-the-heck.jpg' alt='Image of a person expressing a what the heck moment'></a>
 那么，Home Assistant 会在什么时候让你产生这样的时刻呢？
 </p>
 

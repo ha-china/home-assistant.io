@@ -6,7 +6,7 @@ ha_domain: slack
 
 **Slack** {% term integration %}（集成）允许你将 Home Assistant 的通知发送到 [Slack](https://slack.com/)。
 
-![](/images/integrations/slack/slack-message.png)
+![](/home-assistant/images/integrations/slack/slack-message.png)
 
 
 ## 设置
@@ -31,7 +31,7 @@ ha_domain: slack
   - `mpim:write`
   - 可选：添加 `chat:write.customize` 以修改你的 Slack 机器人的用户名和图标。
 
-![](/images/integrations/slack/bot-token-scopes.png)
+![](/home-assistant/images/integrations/slack/bot-token-scopes.png)
 
 4. 向上滚动到 `OAuth Tokens & Redirect URLs`，并点击 `Install to Workspace`。
 
@@ -39,7 +39,7 @@ ha_domain: slack
 
 5. 复制 Bot User OAuth Token。在 Home Assistant 中设置时，将其用作“API 密钥”（API Key）
 
-![](/images/integrations/slack/oauth-tokens-for-workspace.png)
+![](/home-assistant/images/integrations/slack/oauth-tokens-for-workspace.png)
 
 6. 确保机器人用户已被添加到你希望其发布消息的频道中。这可以通过以下几种方式完成：
 
@@ -84,7 +84,7 @@ API 密钥：`xoxb-abc-def`
 图标/用户名：
 - 可选 - 如果你希望为机器人用户设置一个在 Slack 中尚未设置的自定义名称/图标
 
-![](/images/integrations/slack/slack-integration-setup.png)
+![](/home-assistant/images/integrations/slack/slack-integration-setup.png)
 
 ## 使用
 
@@ -172,7 +172,7 @@ Slack 使用[此处](https://slack.com/intl/en-gb/help/articles/202931348-Use-em
 | `icon`            | 是       | Slack 机器人的图标。                                                                                                                                                                                                                                                                                                                      |
 | `file`            | 是       | 随消息一起包含的文件；见下文。                                                                                                                                                                                                                                                                                                  |
 | `blocks`          | 是       | [Slack blocks](https://api.slack.com/messaging/composing/layouts) 数组。*注意*：如果使用 `blocks`，它们将在 Slack 应用中**替代** `message` 显示。message 字段将用作通知文本，以及 Slack 无法显示 blocks 的其他任何地方。无论是否使用此字段，`message` 都是必需的。 |
-| `blocks_template` | 是       | 与 `blocks` 相同，但支持[模板](/docs/templating/)。                                                                                                                                                                                                                             |
+| `blocks_template` | 是       | 与 `blocks` 相同，但支持[模板](/home-assistant/docs/templating/)。                                                                                                                                                                                                                             |
 | `thread_ts`       | 是       | 将消息作为对指定父消息的回复发送。                                                                                                                                                                                                                                                                                     |
 
 请注意，使用 `file` 将忽略 `blocks` 和 `blocks_template` 的所有使用（因为 Slack 不支持在随上传文件一起发送的消息中使用这些框架）。
@@ -181,13 +181,13 @@ Slack 使用[此处](https://slack.com/intl/en-gb/help/articles/202931348-Use-em
 
 | 属性      | 可选 | 描述                                                                                         |
 | --------- | -------- | --------------------------------------------------------------------------------------------------- |
-| `path`    | 否       | 已被[列入白名单](/integrations/homeassistant/#allowlist_external_dirs)的本地文件路径。 |
+| `path`    | 否       | 已被[列入白名单](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)的本地文件路径。 |
 
 要在 Slack 消息中包含远程文件，请在 `file` 键下使用以下属性：
 
 | 属性       | 可选 | 描述                                                                              |
 | ---------- | -------- | ---------------------------------------------------------------------------------------- |
-| `url`      | 否       | 已被[列入白名单](/integrations/homeassistant/#allowlist_external_urls)的 URL。 |
+| `url`      | 否       | 已被[列入白名单](/home-assistant/integrations/homeassistant/#allowlist_external_urls)的 URL。 |
 | `username` | 是       | 如果 URL 受 HTTP Basic Auth 保护，则为可选的用户名。                         |
 | `password` | 是       | 如果 URL 受 HTTP Basic Auth 保护，则为可选的密码。                         |
 
@@ -199,7 +199,7 @@ Slack 使用[此处](https://slack.com/intl/en-gb/help/articles/202931348-Use-em
 2. 通过选择三个点打开上下文菜单。
 3. 选择 **Copy member ID**（复制成员 ID）。
 
-![](/images/integrations/slack/slack-member-id.png)
+![](/home-assistant/images/integrations/slack/slack-member-id.png)
 
 ### 示例
 

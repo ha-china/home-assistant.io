@@ -14,7 +14,7 @@ related:
     title: 处理日期和时间
 ---
 
-模板构建在 Python 之上，许多标准 Python 方法都可以使用。调用方式与在 Python 中相同：在值后面加一个点，然后是方法名和括号。这些方法没有列在[模板函数参考](/template-functions/)中，因为它们来自 Python 本身，但它们能解决很多常见任务。
+模板构建在 Python 之上，许多标准 Python 方法都可以使用。调用方式与在 Python 中相同：在值后面加一个点，然后是方法名和括号。这些方法没有列在[模板函数参考](/home-assistant/template-functions/)中，因为它们来自 Python 本身，但它们能解决很多常见任务。
 
 本页是 Home Assistant 模板中最常用方法的速查表。拿不准时，打开 {% my tools_template title="template editor" %} 试一试即可。
 
@@ -106,7 +106,7 @@ template: "{{ ', '.join(['apples', 'oranges', 'pears']) }}"
 output: "apples, oranges, pears"
 {% endexample %}
 
-注意顺序：你在分隔符上调用 `.join()`，把列表作为参数传入。还有一个可读性更好的 [`join` 过滤器](/template-functions/join/)：`['apples', 'oranges', 'pears'] | join(', ')`。
+注意顺序：你在分隔符上调用 `.join()`，把列表作为参数传入。还有一个可读性更好的 [`join` 过滤器](/home-assistant/template-functions/join/)：`['apples', 'oranges', 'pears'] | join(', ')`。
 
 ### format
 
@@ -119,7 +119,7 @@ output: "Temperature: 22.5 °C"
 
 ## 列表方法
 
-列表出现在属性中，例如媒体播放器的 `source_list`，也出现在 [`map`](/template-functions/map/) 等过滤器在 `| list` 之后的返回结果中。
+列表出现在属性中，例如媒体播放器的 `source_list`，也出现在 [`map`](/home-assistant/template-functions/map/) 等过滤器在 `| list` 之后的返回结果中。
 
 ### index, count
 
@@ -142,9 +142,9 @@ output: |
 作为替代，请创建一个新列表：
 
 - 要添加元素，用 `+` 连接两个列表，例如 `rooms + ['garage']`。
-- 要排序列表，使用 [`sort`](/template-functions/sort/) 过滤器。要反转列表，使用 [`reverse`](/template-functions/reverse/) 过滤器，后面跟上 `| list`，例如 `rooms | reverse | list`。
-- 要移除元素，使用 [`reject`](/template-functions/reject/) 过滤器，例如 `rooms | reject('eq', 'garage') | list`。
-- 要在循环中逐步构建列表，使用 [`namespace`](/template-functions/namespace/)。
+- 要排序列表，使用 [`sort`](/home-assistant/template-functions/sort/) 过滤器。要反转列表，使用 [`reverse`](/home-assistant/template-functions/reverse/) 过滤器，后面跟上 `| list`，例如 `rooms | reverse | list`。
+- 要移除元素，使用 [`reject`](/home-assistant/template-functions/reject/) 过滤器，例如 `rooms | reject('eq', 'garage') | list`。
+- 要在循环中逐步构建列表，使用 [`namespace`](/home-assistant/template-functions/namespace/)。
 
 ## 字典方法
 
@@ -228,7 +228,7 @@ output: |
 
 ### 使用 strftime 格式化
 
-`strftime` 使用格式代码对日期时间进行格式化。[处理日期和时间](/docs/templating/dates-and-times/)页面有详细介绍，这里是简短版本：
+`strftime` 使用格式代码对日期时间进行格式化。[处理日期和时间](/home-assistant/docs/templating/dates-and-times/)页面有详细介绍，这里是简短版本：
 
 {% example %}
 template: |
@@ -238,7 +238,7 @@ output: "Saturday, April 4, 2026"
 
 ### 使用 strptime 解析
 
-`strftime` 的逆操作。使用格式字符串将一段文本解析为日期时间。参见 [`strptime`](/template-functions/strptime/)。
+`strftime` 的逆操作。使用格式字符串将一段文本解析为日期时间。参见 [`strptime`](/home-assistant/template-functions/strptime/)。
 
 ## 数字方法
 
@@ -264,10 +264,10 @@ output: |
 - **方法**（用点号）来自 Python。`"text".upper()`、`data.get("key")`。
 - **过滤器**（用管道符）来自模板引擎和 Home Assistant。`"text" | upper`、`data | default("key")`。
 
-当你有多个转换时，过滤器链起来更自然。对于单个转换，或当方法返回不寻常的结果时，方法可能更清晰。[模板函数参考](/template-functions/)列出了 Home Assistant 提供的所有过滤器。
+当你有多个转换时，过滤器链起来更自然。对于单个转换，或当方法返回不寻常的结果时，方法可能更清晰。[模板函数参考](/home-assistant/template-functions/)列出了 Home Assistant 提供的所有过滤器。
 
 ## 后续步骤
 
-- 如果你在寻找某个特定的转换，请先查看[模板函数参考](/template-functions/)。
-- 有关模板调试，请参阅[调试模板](/docs/templating/debugging/)。
-- 特别是有关日期和时间格式化的内容，请阅读[处理日期和时间](/docs/templating/dates-and-times/)。
+- 如果你在寻找某个特定的转换，请先查看[模板函数参考](/home-assistant/template-functions/)。
+- 有关模板调试，请参阅[调试模板](/home-assistant/docs/templating/debugging/)。
+- 特别是有关日期和时间格式化的内容，请阅读[处理日期和时间](/home-assistant/docs/templating/dates-and-times/)。

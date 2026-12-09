@@ -39,7 +39,7 @@ ha_domain: nexia
 - 区域设定点状态（Zone Setpoint Status）
 - 区域状态（Zone Status）
 
-对于包含多个 RoomIQ 传感器的区域，每个 RoomIQ 传感器会添加以下传感器（如果您的设备支持 [RoomIQ](https://support.asairhome.com/hc/en-us/articles/360045784651-RoomIQ-Overview-and-Usage)）。这些传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为启用它们还会在每次 Nexia 数据刷新时获取当前 RoomIQ 传感器状态，这可能会增加 5–40 秒的延迟和额外的网络流量。您可以[在实体设置中启用它们](/docs/configuration/customizing-entities/)。
+对于包含多个 RoomIQ 传感器的区域，每个 RoomIQ 传感器会添加以下传感器（如果您的设备支持 [RoomIQ](https://support.asairhome.com/hc/en-us/articles/360045784651-RoomIQ-Overview-and-Usage)）。这些传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为启用它们还会在每次 Nexia 数据刷新时获取当前 RoomIQ 传感器状态，这可能会增加 5–40 秒的延迟和额外的网络流量。您可以[在实体设置中启用它们](/home-assistant/docs/configuration/customizing-entities/)。
 
 - 温度（Temperature）
 - 湿度（Humidity）

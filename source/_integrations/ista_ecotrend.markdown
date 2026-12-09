@@ -101,7 +101,7 @@ Password:
 
 **ista EcoTrend** 集成依赖有效的互联网连接与 ista 通信。如果遇到问题，请确认您的网络连接稳定。此外，ista EcoTrend 服务本身也可能出现停机，无论是意外停机还是计划维护。
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启此集成，并在问题再次出现后立即停止调试日志（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启此集成，并在问题再次出现后立即停止调试日志（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 移除集成
 

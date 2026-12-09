@@ -9,7 +9,7 @@ related_triggers:
   - sun.dusk
 ---
 
-**蓝调时刻结束**触发器在蓝调时刻结束时触发。蓝调时刻是日出前和日落后那段深蓝色的暮光时段，此时太阳高度角位于地平线以下 6° 到 4° 之间，紧接在黄金时刻之后。您可以对早晨蓝调时刻的结束、傍晚蓝调时刻的结束，或两者都做出反应。Home Assistant 会根据您的[家庭位置](/docs/configuration/basic/)计算每天的确切时间。
+**蓝调时刻结束**触发器在蓝调时刻结束时触发。蓝调时刻是日出前和日落后那段深蓝色的暮光时段，此时太阳高度角位于地平线以下 6° 到 4° 之间，紧接在黄金时刻之后。您可以对早晨蓝调时刻的结束、傍晚蓝调时刻的结束，或两者都做出反应。Home Assistant 会根据您的[家庭位置](/home-assistant/docs/configuration/basic/)计算每天的确切时间。
 
 您可以用它在傍晚天空变暗后切换到完整的夜间模式，或在早晨蓝调时刻让位于日出前的金色光芒时，逐渐关闭夜间照明。
 
@@ -98,7 +98,7 @@ offset:
 
 - 此触发器不使用目标。它适用于您所配置家庭位置的太阳。
 - 蓝调时刻是太阳高度角位于 -6° 到 -4° 之间的时段。在早晨，当太阳升过 -4°（黄金时刻开始）时结束；在傍晚，当太阳下落超过 -6° 时结束。
-- 若要对蓝调时刻开始的时刻做出反应，请使用 [Blue hour started](/triggers/sun.blue_hour_started/)。傍晚蓝调时刻结束后，天空会继续变暗，经历后续的暮光阶段才会完全变黑。要检测这些阶段，请使用 [It is evening twilight](/conditions/sun.is_evening_twilight/) 或 [It is night](/conditions/sun.is_night/) 作为条件。
+- 若要对蓝调时刻开始的时刻做出反应，请使用 [Blue hour started](/home-assistant/triggers/sun.blue_hour_started/)。傍晚蓝调时刻结束后，天空会继续变暗，经历后续的暮光阶段才会完全变黑。要检测这些阶段，请使用 [It is evening twilight](/home-assistant/conditions/sun.is_evening_twilight/) 或 [It is night](/home-assistant/conditions/sun.is_night/) 作为条件。
 - 蓝调时刻的长度随季节和您的纬度而变化。在极地附近，它可能持续更长时间，或在某些日子不会出现。当它不出现时，触发器当天不会触发。
 
 {% include triggers/try_it.md %}

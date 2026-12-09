@@ -31,8 +31,8 @@ Home Assistant 会定期检查更新，并将其显示在 **设置** 页面和 *
 
 在更新 Home Assistant 本身之前，请先准备一个备份，并查看发行说明中影响你配置的变更。具体步骤取决于你的安装类型：
 
-- {% term "Home Assistant Operating System" %}：请参阅[更新 Home Assistant Core](/common-tasks/os/#updating-home-assistant-core) 和[更新 Home Assistant Operating System](/common-tasks/os/#updating-the-home-assistant-operating-system)。
-- {% term "Home Assistant Container" %}：你需要更新容器。Home Assistant 本身不会显示在 **更新** 页面上。请参阅[更新 Home Assistant Container](/common-tasks/container/#update)。
+- {% term "Home Assistant Operating System" %}：请参阅[更新 Home Assistant Core](/home-assistant/common-tasks/os/#updating-home-assistant-core) 和[更新 Home Assistant Operating System](/home-assistant/common-tasks/os/#updating-the-home-assistant-operating-system)。
+- {% term "Home Assistant Container" %}：你需要更新容器。Home Assistant 本身不会显示在 **更新** 页面上。请参阅[更新 Home Assistant Container](/home-assistant/common-tasks/container/#update)。
 
 ## 更新应用、集成或设备
 
@@ -42,7 +42,7 @@ Home Assistant 会定期检查更新，并将其显示在 **设置** 页面和 *
    - 对话框会显示已安装的版本、新版本以及发行说明（如果该更新有提供）。
    - 某些更新会在发行说明上方显示一条消息，可能是信息、警告或错误。更新前请先阅读。例如，电池供电的设备可能需要数小时才能完成更新，或者可能需要先唤醒设备，或者在设备更新期间不应中断它。
 2. 对于应用，选择是否保留当前版本的备份。打开或关闭 **保留上一版本的备份**。
-   - 详情请参阅[应用更新备份](/common-tasks/general/backups/#app-update-backups)。
+   - 详情请参阅[应用更新备份](/home-assistant/common-tasks/general/backups/#app-update-backups)。
 3. 选择 **更新**。
 
 ## 安装一张卡片上的所有更新
@@ -74,7 +74,7 @@ Home Assistant 会定期检查更新，并将其显示在 **设置** 页面和 *
 
 ### 通过自动化或脚本跳过更新
 
-使用 [**跳过更新**](/actions/update.skip/) 和 [**清除跳过的更新**](/actions/update.clear_skipped/) 动作。
+使用 [**跳过更新**](/home-assistant/actions/update.skip/) 和 [**清除跳过的更新**](/home-assistant/actions/update.clear_skipped/) 动作。
 
 ## 自动更新应用
 
@@ -83,7 +83,7 @@ Home Assistant 会定期检查更新，并将其显示在 **设置** 页面和 *
 1. 前往 {% my supervisor title="**设置** > **应用**" %} 并选择该应用。
 2. 在 **信息** 标签页上，打开 **自动更新**。
    - Home Assistant 会在新版本发布后至少等待一天才更新该应用。
-   - 它会在每次更新前创建一个[应用更新备份](/common-tasks/general/backups/#app-update-backups)。
+   - 它会在每次更新前创建一个[应用更新备份](/home-assistant/common-tasks/general/backups/#app-update-backups)。
    - 如果应用的开发者将某个版本标记为破坏性变更（breaking change），该应用不会自动更新到该版本。你需要自行安装该更新。
 
 ## 无法从 Home Assistant 安装的更新

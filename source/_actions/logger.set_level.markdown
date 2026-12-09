@@ -51,9 +51,9 @@ action: |
 
 ## 了解更多
 
-- 日志级别设置了会被记录的最低严重程度。您会看到该级别以及所有更严重级别的消息，而较不严重的消息会被隐藏。从最不严重到最严重，级别依次为 `debug`、`info`、`warning`、`error` 和 `critical`。`fatal` 是 `critical` 的另一个名称。例如，`info` 会记录 info、warning、error 和 critical 消息，但不会记录 debug 消息。更多详情，请参阅[日志级别](/integrations/logger/#log-levels)。
-- 一些集成有自己额外的日志级别。例如，Z-Wave 驱动程序有 `verbose` 和 `silly` 等级别，您可以在 Z-Wave 集成设置中选择它们。详情请参阅[如何访问 Z-Wave 日志](/integrations/zwave_js/#how-do-i-access-the-z-wave-logs)。
-- 您在此处设置的级别会应用在默认级别之上。要更改没有自己级别的集成的默认值，请使用[设置日志记录器默认级别](/actions/logger.set_default_level/)操作。
+- 日志级别设置了会被记录的最低严重程度。您会看到该级别以及所有更严重级别的消息，而较不严重的消息会被隐藏。从最不严重到最严重，级别依次为 `debug`、`info`、`warning`、`error` 和 `critical`。`fatal` 是 `critical` 的另一个名称。例如，`info` 会记录 info、warning、error 和 critical 消息，但不会记录 debug 消息。更多详情，请参阅[日志级别](/home-assistant/integrations/logger/#log-levels)。
+- 一些集成有自己额外的日志级别。例如，Z-Wave 驱动程序有 `verbose` 和 `silly` 等级别，您可以在 Z-Wave 集成设置中选择它们。详情请参阅[如何访问 Z-Wave 日志](/home-assistant/integrations/zwave_js/#how-do-i-access-the-z-wave-logs)。
+- 您在此处设置的级别会应用在默认级别之上。要更改没有自己级别的集成的默认值，请使用[设置日志记录器默认级别](/home-assistant/actions/logger.set_default_level/)操作。
 - 您在此处设置的级别会在重启 Home Assistant 时重置，除非您在配置中设置了它们。
 
 {% include actions/stuck.md %}

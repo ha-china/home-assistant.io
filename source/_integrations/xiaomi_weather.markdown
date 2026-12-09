@@ -9,7 +9,7 @@ related:
 
 **小米天气**（Xiaomi Weather）{% term integration %}为中国大陆的城市提供当前天气以及每日、每小时和每日两次的预报。在设置过程中，您可以在地图上选择一个位置，集成会找到匹配的城市。
 
-您可以在仪表盘上使用[天气预报卡片](/dashboards/weather-forecast/)显示当前天气和预报。您还可以在自动化中使用天气信息，例如下方的[早晨下雨提醒](#automation-show-a-morning-rain-reminder)，它会在下雨时提醒您带伞。
+您可以在仪表盘上使用[天气预报卡片](/home-assistant/dashboards/weather-forecast/)显示当前天气和预报。您还可以在自动化中使用天气信息，例如下方的[早晨下雨提醒](#automation-show-a-morning-rain-reminder)，它会在下雨时提醒您带伞。
 
 ## 前提条件
 
@@ -53,7 +53,7 @@ City:
 
 缺失的测量数据会被省略，但同一预报时段内其他可用的测量数据会被保留。没有可用日期或时间的预报时段会被省略。预报时段的数量取决于可用数据。
 
-使用标准的[**获取天气预报**](/actions/weather.get_forecasts/)动作来获取每日、每小时或每日两次的预报。
+使用标准的[**获取天气预报**](/home-assistant/actions/weather.get_forecasts/)动作来获取每日、每小时或每日两次的预报。
 
 ## 小米天气自动化示例
 

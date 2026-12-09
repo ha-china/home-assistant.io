@@ -4,7 +4,7 @@ ha_release: 0.7
 ha_domain: frontend
 ---
 
-**Frontend**（前端）{% term integration %} 为控制 Home Assistant 提供官方前端。它默认处于启用状态，除非你已从 {% term "`configuration.yaml`" %} 文件中禁用或移除了 [`default_config:`](/integrations/default_config/) 这一行。如果是这种情况，可以通过在配置中添加以下内容来手动启用它：
+**Frontend**（前端）{% term integration %} 为控制 Home Assistant 提供官方前端。它默认处于启用状态，除非你已从 {% term "`configuration.yaml`" %} 文件中禁用或移除了 [`default_config:`](/home-assistant/integrations/default_config/) 这一行。如果是这种情况，可以通过在配置中添加以下内容来手动启用它：
 
 ```yaml
 # Example configuration.yaml entry
@@ -78,7 +78,7 @@ frontend:
 
 #### 状态颜色
 
-每个实体（entity）都有基于 `domain`、`device_class` 和 `state` 的专属颜色，因此很容易识别。这些颜色用于[仪表盘](/dashboards/)和[历史记录](/integrations/history/)。Home Assistant 拥有适用于大多数用例的默认颜色规则。
+每个实体（entity）都有基于 `domain`、`device_class` 和 `state` 的专属颜色，因此很容易识别。这些颜色用于[仪表盘](/home-assistant/dashboards/)和[历史记录](/home-assistant/integrations/history/)。Home Assistant 拥有适用于大多数用例的默认颜色规则。
 
 以下是支持颜色的域名（domain）列表：`alarm_control_panel`、`alert`、`automation`、`binary_sensor`、`calendar`、`camera`、`climate`、`cover`、`device_tracker`、`fan`、`group`、`humidifier`、`input_boolean`、`light`、`lock`、`media_player`、`person`、`plant`、`remote`、`schedule`、`script`、`siren`、`sun`、`switch`、`timer`、`update` 和 `vacuum`。
 
@@ -121,7 +121,7 @@ frontend:
          state-sensor-heating_cooling-color: "#9c27b0"
    ```
 
-4. [重新加载你的主题](/actions/frontend.reload_themes/)，并确保该主题已[应用](#applying-themes)。
+4. [重新加载你的主题](/home-assistant/actions/frontend.reload_themes/)，并确保该主题已[应用](#applying-themes)。
    - 结果：历史时间线将以你设置的颜色显示该状态。
 
 ### 面板、工具栏和表格背景
@@ -194,7 +194,7 @@ frontend:
 - 将它们放入单独的文件（例如 `themes.yaml`）并在配置中包含该文件（`themes: !include themes.yaml`）。
 - 创建一个专用文件夹（例如 `my_themes`）并包含该文件夹中的所有文件（`themes: !include_dir_merge_named my_themes`）。
 
-更多详情，请参阅[拆分配置](/docs/configuration/splitting_configuration/)。
+更多详情，请参阅[拆分配置](/home-assistant/docs/configuration/splitting_configuration/)。
 
 请访问我们的[社区论坛](https://community.home-assistant.io/c/29)查找可用的主题。
 
@@ -205,11 +205,11 @@ frontend:
 第一种是按用户应用。主题选择器会出现在 {% my profile title="**User profile**" %} 页面上，你可以通过选择侧边栏底部的名字来访问该页面。从下拉列表中选择任何已安装的主题，它会立即被应用。此选择会保存到你的用户个人资料中，因此会应用于你的所有设备。它还会覆盖通过以下动作设置的主题。
 
 <p class='img'>
-  <img src='/images/frontend/user-theme.png' alt='Screenshot showing the theme selector on the user profile page' />
+  <img src='/home-assistant/images/frontend/user-theme.png' alt='Screenshot showing the theme selector on the user profile page' />
   设置主题
 </p>
 
-第二种是全系统应用，使用动作。 [设置主题](/actions/frontend.set_theme/)动作为所有人设置默认的浅色和深色主题，例如在白天自动切换为较亮的外观，在夜间切换为较暗的外观。[重新加载主题](/actions/frontend.reload_themes/)动作在你于 YAML 中编辑主题定义后重新加载它们。
+第二种是全系统应用，使用动作。 [设置主题](/home-assistant/actions/frontend.set_theme/)动作为所有人设置默认的浅色和深色主题，例如在白天自动切换为较亮的外观，在夜间切换为较暗的外观。[重新加载主题](/home-assistant/actions/frontend.reload_themes/)动作在你于 YAML 中编辑主题定义后重新加载它们。
 
 {% include integrations/actions.md %}
 
@@ -238,6 +238,6 @@ ES5 版本和模块版本绝不会同时加载。根据设备是否支持 `impor
 浏览器语言会被自动检测。要使用其他语言，请前往 {% my profile_localization title="**User profile** > **Localization**" %} 并选择一种。它会立即被应用。
 
 <p class='img'>
-  <img src='/images/frontend/user-language.png' alt='Screenshot showing the language selector on the user profile page' />
+  <img src='/home-assistant/images/frontend/user-language.png' alt='Screenshot showing the language selector on the user profile page' />
   选择语言
 </p>

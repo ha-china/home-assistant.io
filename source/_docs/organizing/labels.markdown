@@ -27,7 +27,7 @@ Home Assistant 中的标签可以将元素分组，而不受其物理位置或�
    - 添加图标（我们使用 [Material icons](https://pictogrammers.com/library/mdi/)）。
    - 添加**颜色**。
 
-    ![创建标签对话框](/images/organizing/create_label_01.png)
+    ![创建标签对话框](/home-assistant/images/organizing/create_label_01.png)
 4. 选择**创建**。
 
    结果：新标签已创建。
@@ -48,7 +48,7 @@ Home Assistant 中的标签可以将元素分组，而不受其物理位置或�
    - 在该栏中选择**添加标签**。然后从列表中选择标签。
      - 如果看不到**添加标签**，请打开该栏中的三点 {% icon "mdi:dots-vertical" %} 菜单。在手机上，选择**操作** > **添加标签**。
 
-    ![应用标签](/images/organizing/labels_add_05.png)
+    ![应用标签](/home-assistant/images/organizing/labels_add_05.png)
 3. 将标签应用到自动化、场景或脚本：
    - 前往 {% my automations title="**Settings** > **Automations & scenes**" %} 并打开相应的选项卡。
    - 选择 {% icon "mdi:format-list-checks" %} **进入选择模式**按钮。

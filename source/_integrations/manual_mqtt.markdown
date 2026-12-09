@@ -7,9 +7,9 @@ related:
     title: 配置文件
 ---
 
-**MQTT** {% term integration %} 集成扩展了[手动报警](/integrations/manual)功能，增加了通过远程设备使用 MQTT 控制报警的支持。它可用于创建外部键盘，只需更改 Home Assistant 中手动报警的状态即可。
+**MQTT** {% term integration %} 集成扩展了[手动报警](/home-assistant/integrations/manual)功能，增加了通过远程设备使用 MQTT 控制报警的支持。它可用于创建外部键盘，只需更改 Home Assistant 中手动报警的状态即可。
 
-它本质上是 [MQTT 报警面板](/integrations/alarm_control_panel.mqtt/)的反向操作，后者允许 Home Assistant 观察一个现有的、功能齐全的报警系统，其中所有报警逻辑都嵌入在该物理设备中。
+它本质上是 [MQTT 报警面板](/home-assistant/integrations/alarm_control_panel.mqtt/)的反向操作，后者允许 Home Assistant 观察一个现有的、功能齐全的报警系统，其中所有报警逻辑都嵌入在该物理设备中。
 
 该 {% term integration %} 将通过 `command_topic` 接受来自报警面板的以下命令：
 
@@ -111,7 +111,7 @@ armed_home/armed_away/armed_night/armed_vacation/armed_custom_bypass/disarmed/tr
       type: integer
 {% endconfiguration %}
 
-有关说明，请参阅[手动报警平台](/integrations/manual)的文档。
+有关说明，请参阅[手动报警平台](/home-assistant/integrations/manual)的文档。
 
 此外，以下 MQTT 配置变量也可用。
 
@@ -188,11 +188,11 @@ alarm_control_panel:
       pending_time: 0
 ```
 
-有关如何使用此面板的更多实际示例，请参阅[手动报警控制页面](/integrations/manual#examples)。
+有关如何使用此面板的更多实际示例，请参阅[手动报警控制页面](/home-assistant/integrations/manual#examples)。
 
 ## MQTT 控制
 
-此报警的状态可以使用 [MQTT](/integrations/mqtt/) 进行控制。在添加此组件之前，请确保您已配置好 MQTT。
+此报警的状态可以使用 [MQTT](/home-assistant/integrations/mqtt/) 进行控制。在添加此组件之前，请确保您已配置好 MQTT。
 
 要更改报警的状态，请向 `command_topic` 发布以下消息之一：
 

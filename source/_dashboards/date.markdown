@@ -8,10 +8,10 @@ related:
     title: 设置您的时区
 ---
 
-日期卡片以多种格式、尺寸和时区显示当前日期。它与用作每日概览或壁挂式显示屏的仪表盘上的[时钟卡片](/dashboards/clock/)搭配使用效果很好。
+日期卡片以多种格式、尺寸和时区显示当前日期。它与用作每日概览或壁挂式显示屏的仪表盘上的[时钟卡片](/home-assistant/dashboards/clock/)搭配使用效果很好。
 
 <p class='img'>
-<img src='/images/dashboards/date_card_large.png' alt='日期卡片截图'>
+<img src='/home-assistant/images/dashboards/date_card_large.png' alt='日期卡片截图'>
 日期卡片截图
 </p>
 
@@ -101,7 +101,7 @@ type: date
 ```
 
 <p class='img'>
-<img src='/images/dashboards/date_card_default.png' alt='基本日期卡片截图'>
+<img src='/home-assistant/images/dashboards/date_card_default.png' alt='基本日期卡片截图'>
 基本日期卡片截图
 </p>
 
@@ -114,7 +114,7 @@ date_size: large
 ```
 
 <p class='img'>
-<img src='/images/dashboards/date_card_large.png' alt='带标题的大号日期卡片截图'>
+<img src='/home-assistant/images/dashboards/date_card_large.png' alt='带标题的大号日期卡片截图'>
 带标题的大号日期卡片截图
 </p>
 
@@ -138,7 +138,7 @@ date_format:
 ```
 
 <p class='img'>
-<img src='/images/dashboards/date_card_format_dmy.png' alt='显示日/月/年格式日期的日期卡片截图'>
+<img src='/home-assistant/images/dashboards/date_card_format_dmy.png' alt='显示日/月/年格式日期的日期卡片截图'>
 显示日/月/年格式日期的日期卡片截图
 </p>
 
@@ -152,6 +152,6 @@ no_background: true
 ```
 
 <p class='img'>
-<img src='/images/dashboards/date_card_tokyo.png' alt='无背景、显示东京日期的日期卡片截图'>
+<img src='/home-assistant/images/dashboards/date_card_tokyo.png' alt='无背景、显示东京日期的日期卡片截图'>
 无背景、显示东京日期的日期卡片截图
 </p>

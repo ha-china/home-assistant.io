@@ -18,7 +18,7 @@ HTTP 到 MQTT 桥接应该可以填补这一空白。其思路是通过 HTTP 请
 
 ### 将各个部分组合起来
 
-1. 配置 Home Assistant 的 [MQTT 触发器](/docs/automation/trigger/#mqtt-trigger)。
+1. 配置 Home Assistant 的 [MQTT 触发器](/home-assistant/docs/automation/trigger/#mqtt-trigger)。
 1. 配置 [CloudMQTT](https://www.cloudmqtt.com/)。详情请查看这个[视频教程](https://www.youtube.com/watch?v=VaWdvVVYU3A)。
 1. [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/petkov/http_to_mqtt) HTTP 到 MQTT 桥接应用。
 1. 将这里提到的[配置变量](https://devcenter.heroku.com/articles/config-vars#setting-up-config-vars-for-a-deployed-application)添加到你的 Heroku 应用中。

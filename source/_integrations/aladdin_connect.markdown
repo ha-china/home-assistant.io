@@ -41,7 +41,7 @@ ha_domain: aladdin_connect
 - **电池电量**
   - **描述**：开启器备用电池的电量，以百分比表示。可用于了解电池何时需要更换。
   - **实体类别**：诊断
-  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。要使用此传感器，请从实体的设置中手动启用它。
+  - **备注**：[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。要使用此传感器，请从实体的设置中手动启用它。
 
 
 ## 示例

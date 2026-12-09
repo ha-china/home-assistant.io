@@ -21,7 +21,7 @@ related:
 
 {% configuration_basic %}
 Country:
-  description: "要显示节假日所在的国家。默认为您在 Home Assistant [常规设置](/docs/configuration/basic/)中设置的国家。"
+  description: "要显示节假日所在的国家。默认为您在 Home Assistant [常规设置](/home-assistant/docs/configuration/basic/)中设置的国家。"
 Province:
   description: "国家的省、州或其他地区。某些地区有额外或不同的节假日。仅当所选国家有地区时才显示。"
 Categories:
@@ -68,7 +68,7 @@ Mark estimated Hindu holidays:
 
 ## 节假日自动化示例
 
-每个节假日日期都是一个日历事件，因此您可以使用日历触发器在节假日开始或结束时启动自动化。同一天的节假日共享一个标题合并后的事件，因此请检查标题是否包含节假日名称，而不是匹配完整标题。您还可以在条件中使用日历状态来检查今天是否为节假日。有关概览，请参阅[日历自动化](/integrations/calendar#automation)。您可以在条件和动作中使用[日历触发器变量](/docs/automation/trigger-data/#calendar-triggers)，例如事件的 `summary` 和 `location`。
+每个节假日日期都是一个日历事件，因此您可以使用日历触发器在节假日开始或结束时启动自动化。同一天的节假日共享一个标题合并后的事件，因此请检查标题是否包含节假日名称，而不是匹配完整标题。您还可以在条件中使用日历状态来检查今天是否为节假日。有关概览，请参阅[日历自动化](/home-assistant/integrations/calendar#automation)。您可以在条件和动作中使用[日历触发器变量](/home-assistant/docs/automation/trigger-data/#calendar-triggers)，例如事件的 `summary` 和 `location`。
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -142,7 +142,7 @@ automation: |
 - 现有条目的国家无法更改。要显示另一个国家的节假日，请重新添加该集成。
 - 如果国家支持，节假日名称使用 Home Assistant 的系统语言，该语言在**设置** > **系统** > **常规**下设置。否则，它们使用该国的主要语言。不会使用您在用户配置文件中选择的语言。语言在集成启动时设置，因此更改系统语言后，请重新加载该集成。
 - 日历的名称在添加集成时以系统语言设置。之后更改语言时它不会改变。
-- 日历只显示节假日，不显示普通工作日或周末。要检查某天是否为工作日，请使用 [Workday](/integrations/workday/) 集成。
+- 日历只显示节假日，不显示普通工作日或周末。要检查某天是否为工作日，请使用 [Workday](/home-assistant/integrations/workday/) 集成。
 
 ## 故障排除
 

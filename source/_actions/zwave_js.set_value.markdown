@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作更改设备上 Z-Wave 识别的任意值。它适用于需要更改节点状态、但无法通过常规 Home Assistant 实体完成的场景。
 
-正确使用此动作需要具备 Z-Wave 的专业知识，例如 Z-Wave 设备的值寻址模型以及相关命令类（Command Class）的 Z-Wave 规范。此动作仅执行最少的验证，并将您的输入直接传递给 Z-Wave JS API，因此出现问题通常意味着某处的值不正确。要更改配置参数，请改用[设置设备配置参数](/actions/zwave_js.set_config_parameter/)或[批量设置部分配置参数](/actions/zwave_js.bulk_set_partial_config_parameters/)动作。
+正确使用此动作需要具备 Z-Wave 的专业知识，例如 Z-Wave 设备的值寻址模型以及相关命令类（Command Class）的 Z-Wave 规范。此动作仅执行最少的验证，并将您的输入直接传递给 Z-Wave JS API，因此出现问题通常意味着某处的值不正确。要更改配置参数，请改用[设置设备配置参数](/home-assistant/actions/zwave_js.set_config_parameter/)或[批量设置部分配置参数](/home-assistant/actions/zwave_js.bulk_set_partial_config_parameters/)动作。
 
 您可以将此动作指向一个或多个实体、设备或区域。至少必须提供其中一项。
 

@@ -36,7 +36,7 @@ condition: |
 
 - 此条件仅在 Home Assistant OS 上通过。在其他安装类型上，Home Assistant 不管理主机，因此主机从不需要重启。
 - 重启将一直处于待处理状态，直到主机重启为止，即使你在此期间重启了 Home Assistant。
-- 若要在重启变为待处理的那一刻采取行动，请使用[主机需要重启](/triggers/homeassistant.host_reboot_required/)触发器。
+- 若要在重启变为待处理的那一刻采取行动，请使用[主机需要重启](/home-assistant/triggers/homeassistant.host_reboot_required/)触发器。
 
 {% include conditions/try_it.md %}
 

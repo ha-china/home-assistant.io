@@ -85,7 +85,7 @@ limit:
 ## 其他须知
 
 - 当您未设置限制时，该动作返回三个连接。
-- 此动作仅适用于连接。如需车站时刻表，请改用 [Fetch departures](/actions/swiss_public_transport.fetch_departures/)。
+- 此动作仅适用于连接。如需车站时刻表，请改用 [Fetch departures](/home-assistant/actions/swiss_public_transport.fetch_departures/)。
 
 {% include actions/try_it.md %}
 

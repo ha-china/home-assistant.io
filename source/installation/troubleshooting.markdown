@@ -42,7 +42,7 @@ description: "常见的安装问题及其解决方法。"
 7. 如果您仍然无法访问 Home Assistant，请将键盘和显示器连接到运行 Home Assistant 的设备上，以访问控制台并查看 Home Assistant 卡在了哪里。
    - 如果您使用的是 Home Assistant Green，请按照以下步骤[访问控制台](https://support.nabucasa.com/hc/articles/25153288092829)。
    - 如果您使用的是 Home Assistant Yellow，请按照以下步骤[从 Windows 访问控制台](https://support.nabucasa.com/hc/articles/25454894609693)，或[从 Linux 或 macOS 访问控制台](https://support.nabucasa.com/hc/articles/25454972435357)。
-8. [向我们的社区寻求帮助](/help/)。
+8. [向我们的社区寻求帮助](/home-assistant/help/)。
 
 ## “安装 Home Assistant 时出错”
 
@@ -50,7 +50,7 @@ description: "常见的安装问题及其解决方法。"
 
 您正在进行引导设置流程，但收到 **Error installing Home Assistant**（安装 Home Assistant 时出错）的消息。
 
-![引导设置期间安装 Home Assistant 时出错](/images/getting-started/error_installing_ha.png)
+![引导设置期间安装 Home Assistant 时出错](/home-assistant/images/getting-started/error_installing_ha.png)
 
 ### 解决方法
 
@@ -61,7 +61,7 @@ description: "常见的安装问题及其解决方法。"
        - github.com：更新 Home Assistant 应用商店的元数据。
        - ghcr.io：GitHub 容器镜像仓库，用于获取新的 Home Assistant 更新。
 2. 更改网络环境后，请等待几分钟。Home Assistant 会尝试重新连接。
-3. [向我们的社区寻求帮助](/help/)。
+3. [向我们的社区寻求帮助](/home-assistant/help/)。
 
 ## 卡在“正在准备 Home Assistant”
 
@@ -80,4 +80,4 @@ description: "常见的安装问题及其解决方法。"
        - github.com：更新 Home Assistant 应用商店的元数据。
        - ghcr.io：GitHub 容器镜像仓库，用于获取新的 Home Assistant 更新。
 3. 更改网络环境后，请等待几分钟。Home Assistant 会尝试重新连接。
-4. [向我们的社区寻求帮助](/help/)。
+4. [向我们的社区寻求帮助](/home-assistant/help/)。

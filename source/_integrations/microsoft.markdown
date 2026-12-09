@@ -13,7 +13,7 @@ related:
 
 **Microsoft 文字转语音**（Text-to-speech）{% term integration %} 使用 [Azure AI 语音的文字转语音服务](https://learn.microsoft.com/azure/ai-services/speech-service/text-to-speech) 将文本转换为自然流畅的语音。
 
-您可以用它让 Home Assistant 在您的媒体播放器上播报通知和提醒，或将其作为[语音助手](/voice_control/)的文字转语音引擎。
+您可以用它让 Home Assistant 在您的媒体播放器上播报通知和提醒，或将其作为[语音助手](/home-assistant/voice_control/)的文字转语音引擎。
 
 ## 前提条件
 
@@ -68,7 +68,7 @@ Pitch contour:
 
 ## 在自动化中使用 Microsoft 文字转语音
 
-要从自动化或脚本中播放消息，请使用[**朗读**（Speak）](/actions/tts.speak/)动作，并选择您的 Microsoft 文字转语音实体作为目标。
+要从自动化或脚本中播放消息，请使用[**朗读**（Speak）](/home-assistant/actions/tts.speak/)动作，并选择您的 Microsoft 文字转语音实体作为目标。
 
 1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
 2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。

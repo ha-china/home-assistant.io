@@ -83,7 +83,7 @@ meal_plan:
 ## 注意事项
 
 - 你设置的喂食计划会替换喂食器当前的计划。请包含你想要保留的每一次喂食，而不仅仅是你正在更改的那些。
-- 要先读取当前计划，请使用 [获取喂食器喂食计划数据](/actions/tuya.get_feeder_meal_plan/) 动作。
+- 要先读取当前计划，请使用 [获取喂食器喂食计划数据](/home-assistant/actions/tuya.get_feeder_meal_plan/) 动作。
 
 {% include actions/stuck.md %}
 

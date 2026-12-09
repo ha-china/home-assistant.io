@@ -12,6 +12,6 @@ ha_domain: thermobeacon
 - SensorBlue WS07
 - SensorBlue WS08
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，ThermoBeacon 集成将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，ThermoBeacon 集成将自动发现设备。
 
 {% include integrations/config_flow.md %}

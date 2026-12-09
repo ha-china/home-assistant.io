@@ -113,7 +113,7 @@ pins:
           required: false
           type: string
         value_template:
-          description: 定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)，用于从载荷中提取值。
+          description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)，用于从载荷中提取值。
           required: false
           type: template
 monitored_variables:
@@ -135,7 +135,7 @@ monitored_variables:
           required: false
           type: string
         value_template:
-          description: 定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)，用于从载荷中提取值。
+          description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)，用于从载荷中提取值。
           required: false
           type: template
 {% endconfiguration %}

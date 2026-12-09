@@ -13,11 +13,11 @@ related_actions:
 
 当你想要对未建模为实体的 KNX 地址做出反应，并且只在特定时间通过动态注册和注销它们来实现时，这个功能非常有用。
 
-通过 {% term "configuration.yaml" %} 中的 `event` 键配置的组地址始终处于活动状态，无法通过此动作移除。更多详情，请参阅[事件](/integrations/knx/#events)部分。
+通过 {% term "configuration.yaml" %} 中的 `event` 键配置的组地址始终处于活动状态，无法通过此动作移除。更多详情，请参阅[事件](/home-assistant/integrations/knx/#events)部分。
 
 {% tip %}
 
-此动作主要面向蓝图创建者，以及用于动态注册组地址。要在自动化中对电报做出反应，请改用 [KNX 电报](/integrations/knx/#telegram-trigger)触发器。
+此动作主要面向蓝图创建者，以及用于动态注册组地址。要在自动化中对电报做出反应，请改用 [KNX 电报](/home-assistant/integrations/knx/#telegram-trigger)触发器。
 
 {% endtip %}
 
@@ -42,7 +42,7 @@ Group address:
   description: 要添加或移除的组地址。提供列表可注册多个组地址。
   required: true
 Value type:
-  description: 如果设置，有效载荷将按给定的 DPT 解码，并写入事件数据的 `value` 键。KNX 传感器类型是有效值。请参阅 [KNX 传感器](/integrations/knx/#sensor)部分中的类型列表。
+  description: 如果设置，有效载荷将按给定的 DPT 解码，并写入事件数据的 `value` 键。KNX 传感器类型是有效值。请参阅 [KNX 传感器](/home-assistant/integrations/knx/#sensor)部分中的类型列表。
   required: false
 Remove event registration:
   description: 如果打开，组地址将从过滤器中移除。
@@ -74,7 +74,7 @@ type:
   description: >
     如果设置，有效载荷将按给定的 DPT 解码，并写入事件数据的
     `value` 键。KNX 传感器类型是有效值。请参阅
-    [KNX 传感器](/integrations/knx/#sensor)部分中的类型列表。
+    [KNX 传感器](/home-assistant/integrations/knx/#sensor)部分中的类型列表。
   required: false
   type: [string, integer]
 remove:

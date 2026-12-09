@@ -10,7 +10,7 @@ og_image: /images/blog/2017-11-hassio-virtual/social.png
 ---
 
 
-Raspberry Pi 系列和 Intel NUC 的镜像是开始使用 [Hass.io](/getting-started) 的简便方式。如果只是想测试一下，或者你已经有一台正在运行虚拟机的主机，那么可以使用 [**Hass.io 安装程序**](/installation/) 在虚拟化环境中运行 Hass.io。在本指南中，宿主机是一台支持 [libvirt](https://libvirt.org/) 的 Fedora 27 系统，客户机将运行 Debian 9。Hass.io 将安装在客户机上。
+Raspberry Pi 系列和 Intel NUC 的镜像是开始使用 [Hass.io](/home-assistant/getting-started) 的简便方式。如果只是想测试一下，或者你已经有一台正在运行虚拟机的主机，那么可以使用 [**Hass.io 安装程序**](/home-assistant/installation/) 在虚拟化环境中运行 Hass.io。在本指南中，宿主机是一台支持 [libvirt](https://libvirt.org/) 的 Fedora 27 系统，客户机将运行 Debian 9。Hass.io 将安装在客户机上。
 
 <!--more-->
 
@@ -48,7 +48,7 @@ $ sudo virt-install --name hassio --import --ram 1024 \
 ```
 
 <p class='img'>
-  <img src='/images/blog/2017-11-hassio-virtual/virtual-machine-manager.png' />
+  <img src='/home-assistant/images/blog/2017-11-hassio-virtual/virtual-machine-manager.png' />
   Virtual Machine Manager 中的 Hass.io 虚拟机
 </p>
 
@@ -143,8 +143,8 @@ root@hassio:/home/ha# docker inspect bb32b525d1ad
 Hass.io 现在已经就绪。前端界面可通过 [http://192.168.0.109:8123](http://192.168.0.109:8123) 访问。没错，这个 IP 地址就是客户机的地址。
 
 <p class='img'>
-  <img src='/images/blog/2017-11-hassio-virtual/hassio.png' />
+  <img src='/home-assistant/images/blog/2017-11-hassio-virtual/hassio.png' />
   Hass.io 概览
 </p>
 
-请记住，这种方式存在一些限制。并非所有[加载项（add-on）](/addons/)都能正常工作，而且由于硬件并不存在，有些加载项使用起来也没有意义。例如，请使用 [SSH 社区加载项](https://github.com/hassio-addons/addon-ssh)而不是默认的 [SSH 加载项](/addons/ssh/)。
+请记住，这种方式存在一些限制。并非所有[加载项（add-on）](/home-assistant/addons/)都能正常工作，而且由于硬件并不存在，有些加载项使用起来也没有意义。例如，请使用 [SSH 社区加载项](https://github.com/hassio-addons/addon-ssh)而不是默认的 [SSH 加载项](/home-assistant/addons/ssh/)。

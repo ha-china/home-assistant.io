@@ -9,7 +9,7 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2025-06-community-day-wrap-up/art.jpg
 ---
-<img src='/images/blog/2025-06-community-day-wrap-up/art.jpg' style='border: 0;box-shadow: none;' alt="Pictures of multiple community day meetups">
+<img src='/home-assistant/images/blog/2025-06-community-day-wrap-up/art.jpg' style='border: 0;box-shadow: none;' alt="Pictures of multiple community day meetups">
 
 我们的首届 Home Assistant Community Day 取得了令人谦卑的成功——我们知道社区一直希望有这样的协调活动，但我们真的没想到它会传播得如此广泛。💖
 
@@ -31,7 +31,7 @@ Home Assistant Community Day 诞生于去年的一次对话，当时我们问：
 
 周边纪念品是一个意料之外的难题。当我最初宣布活动日期时，我们计划由我来订购商品，然后寄给各位主办者。这需要收集地址并向世界各地的人们寄送包裹，我们很快意识到，这样的物流安排最终会变得一团糟。于是，我们改为将贴纸设计（连同 Luma 日历邀请图）公开，供主办者本地印刷。
 
-在这样做时，我们（作为 Open Home Foundation）承诺为这些周边纪念品的采购报销，以及场地费用或他们在活动当天可能产生的其他合理开支。我们的想法是，任何主办者都不应因为支持本地 Home Assistant 社区而自掏腰包。你们支持我们（通过贡献时间，或成为 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）订阅者），我们也希望尽己所能回馈社区。
+在这样做时，我们（作为 Open Home Foundation）承诺为这些周边纪念品的采购报销，以及场地费用或他们在活动当天可能产生的其他合理开支。我们的想法是，任何主办者都不应因为支持本地 Home Assistant 社区而自掏腰包。你们支持我们（通过贡献时间，或成为 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）订阅者），我们也希望尽己所能回馈社区。
 
 我很高兴地宣布，我们计划将同样的准则用于任何社区聚会，而不仅仅是在 Community Day 期间举办的活动！👏🏻 我们正在建设一个新的社区页面，所有这些细节都将公布在那里，敬请期待更多信息。
 

@@ -49,7 +49,7 @@ Telegram 聊天机器人轮询实现。
 
 ### 允许 Telegram bot 访问您的 Home Assistant 文件（可选）
 
-要让 Telegram bot 能够发送本地文件，您必须通过将文件所在文件夹添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) 来授予其访问权限。
+要让 Telegram bot 能够发送本地文件，您必须通过将文件所在文件夹添加到 [`allowlist_external_dirs`](/home-assistant/integrations/homeassistant/#allowlist_external_dirs) 来授予其访问权限。
 
 `configuration.yaml` 示例：
 
@@ -122,7 +122,7 @@ Proxy URL:
 如果您选择了 `Webhooks` Telegram bot 类型，集成设置将继续进行 Webhooks 配置步骤。
 {% configuration_basic %}
 URL:
-  description: 允许覆盖 Home Assistant [配置](/integrations/homeassistant/#editing-the-general-settings-in-yaml)中的外部 URL，以适应不同的设置（`https://<public_url>:<port>`）。
+  description: 允许覆盖 Home Assistant [配置](/home-assistant/integrations/homeassistant/#editing-the-general-settings-in-yaml)中的外部 URL，以适应不同的设置（`https://<public_url>:<port>`）。
 Trusted networks:
   description: 以列表形式表示的 Telegram 服务器访问 ACL。默认为 `149.154.160.0/20, 91.108.4.0/22`。
 {% endconfiguration_basic %}

@@ -137,16 +137,16 @@ power_on:
 ## 了解更多
 
 - 此动作仅适用于属于 LIFX {% term integration %} 的灯。当你按实体选择灯且其中没有 LIFX 灯时，Home Assistant 会报告错误：“动作 lifx.effect_colorloop 的目标中不包含 LIFX 灯”。当你选择不包含 LIFX 灯的区域、楼层、设备或标签时，则什么都不会发生，也不会返回错误。
-- 该效果需要支持彩色的灯。仅支持白色的 LIFX 灯可以改用[脉冲效果](/actions/lifx.effect_pulse/)。
+- 该效果需要支持彩色的灯。仅支持白色的 LIFX 灯可以改用[脉冲效果](/home-assistant/actions/lifx.effect_pulse/)。
 - 彩色循环可在通过 Thread 连接的 LIFX 灯上运行。它为每盏灯在每个步骤发送一次更新，而不是连续的帧流，因此 Thread 灯能够跟上。
-- 彩色循环会一直运行，直到有东西将其停止。使用[停止效果](/actions/lifx.effect_stop/)来结束它，或者关闭灯。
+- 彩色循环会一直运行，直到有东西将其停止。使用[停止效果](/home-assistant/actions/lifx.effect_stop/)来结束它，或者关闭灯。
 - 如果你设置的最小饱和度高于最大饱和度，Home Assistant 会自动为你交换这两个值，因此你只需设置其中一个。
 - 每次效果启动时，它都会随机选择沿色轮移动的方向，因此同一自动化两次运行的方向可能相反。
 - 每盏灯都从效果启动时它所显示的颜色开始，因此你看到的颜色也取决于灯之前的状态。
 - 由于这是一种软件效果，Home Assistant 会通过网络发送每一次颜色变化。每盏灯在每个步骤收到一次更新，并在步骤之间自行渐变，因此较长的周期和较大的变化比较短的周期使用更少的网络流量。
-- 启动彩色循环会替换同一盏灯上已在运行的软件效果，例如[脉冲效果](/actions/lifx.effect_pulse/)。它不会清除固件效果（如 Move、Flame、Morph 或 Sky），因此如果这些效果正在运行，请先运行[停止效果](/actions/lifx.effect_stop/)。
-- 在多区域灯和矩阵灯上，固件效果[移动效果](/actions/lifx.effect_move/)和 [Morph 效果](/actions/lifx.effect_morph/)在灯本身上运行，即使 Home Assistant 重启也能保持流畅。
-- 你也可以通过常规的 [`light.turn_on`](/actions/light.turn_on/) 动作并将其 effect 设置为 `effect_colorloop`，以默认选项启动此效果。当你想控制速度、颜色或亮度时，请使用这个专用动作。
+- 启动彩色循环会替换同一盏灯上已在运行的软件效果，例如[脉冲效果](/home-assistant/actions/lifx.effect_pulse/)。它不会清除固件效果（如 Move、Flame、Morph 或 Sky），因此如果这些效果正在运行，请先运行[停止效果](/home-assistant/actions/lifx.effect_stop/)。
+- 在多区域灯和矩阵灯上，固件效果[移动效果](/home-assistant/actions/lifx.effect_move/)和 [Morph 效果](/home-assistant/actions/lifx.effect_morph/)在灯本身上运行，即使 Home Assistant 重启也能保持流畅。
+- 你也可以通过常规的 [`light.turn_on`](/home-assistant/actions/light.turn_on/) 动作并将其 effect 设置为 `effect_colorloop`，以默认选项启动此效果。当你想控制速度、颜色或亮度时，请使用这个专用动作。
 
 {% include actions/try_it.md %}
 

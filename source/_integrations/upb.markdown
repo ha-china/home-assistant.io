@@ -45,7 +45,7 @@ UPB 集成需要从 `UPStart` UPB 配置程序导出文件。要创建导出文�
 
 {% include integrations/actions.md %}
 
-除了这些动作之外，UPB 灯光和场景还支持 Home Assistant [Light](/integrations/light/) 和 [Scene](/integrations/scene/) 集成提供的标准动作。
+除了这些动作之外，UPB 灯光和场景还支持 Home Assistant [Light](/home-assistant/integrations/light/) 和 [Scene](/home-assistant/integrations/scene/) 集成提供的标准动作。
 
 ## 速率过渡时间
 

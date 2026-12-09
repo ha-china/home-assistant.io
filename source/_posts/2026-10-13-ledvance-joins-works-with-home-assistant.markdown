@@ -9,7 +9,7 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-10-ledvance/art.webp
 ---
-<img src="/images/blog/2026-10-ledvance/art.webp" alt="LEDVANCE joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-10-ledvance/art.webp" alt="LEDVANCE joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
 准备好被惊艳吧，因为本月 <a href="https://www.ledvance.com/en-int" target="_blank" rel="noopener">LEDVANCE</a> 作为最新合作伙伴加入了 <a href="https://works-with.home-assistant.io/" target="_blank" rel="noopener">Works with Home Assistant</a> 计划 🎉 更棒的是，他们为我们的社区带来了 _庞大_ 的认证设备阵容（确切地说是 116 款！），这意味着点亮你家居的新方式数不胜数 💡<!--more-->
 
@@ -23,7 +23,7 @@ og_image: /images/blog/2026-10-ledvance/art.webp
 
 ## 树立标准
 
-每一款通过该计划认证的 LEDVANCE 设备都采用 [Matter](/integrations/matter/) 并通过 Wi-Fi 连接，使设备能够轻松集成到你现有的设置中。对于新用户来说，Matter 是由 <a href="https://csa-iot.org/all-solutions/matter/" target="_blank" rel="noopener">Connectivity Standards Alliance</a> 开发的开放标准。它让不同品牌的设备能够在本地协同工作，因此你不会被锁定在单一公司的生态系统中，你的数据也会留在它应该在的地方——你的家中。
+每一款通过该计划认证的 LEDVANCE 设备都采用 [Matter](/home-assistant/integrations/matter/) 并通过 Wi-Fi 连接，使设备能够轻松集成到你现有的设置中。对于新用户来说，Matter 是由 <a href="https://csa-iot.org/all-solutions/matter/" target="_blank" rel="noopener">Connectivity Standards Alliance</a> 开发的开放标准。它让不同品牌的设备能够在本地协同工作，因此你不会被锁定在单一公司的生态系统中，你的数据也会留在它应该在的地方——你的家中。
 
 由于 LEDVANCE 的 Matter 设备使用 Wi-Fi，你无需任何额外设备即可开始使用。只需将它们添加到你的网络中，它们就会直接与 Home Assistant 通信，确保设置简单，并且可以与你已有的设备一起创建自动化。很高兴看到我们的新合作伙伴优先考虑开放标准，这表明他们和我们一样关心帮助社区按照自己的方式控制智能家居。
 
@@ -37,7 +37,7 @@ og_image: /images/blog/2026-10-ledvance/art.webp
 LEDVANCE 的认证设备涵盖一切：从灯丝造型灯泡、射灯、嵌入式和轨道筒灯，到吸顶灯和壁灯、落地灯，以及用于在厨房橱柜下方或电视后方增添氛围光的柔性 LED 灯带。实际上，选择实在太多，清单太长无法在这篇博客中一一列出，请前往 <a href="https://works-with.home-assistant.io/certified-products/?brand=ledvance-osram" target="_blank" rel="noopener">certified device list</a> 查看全部详情！
 
 <p class='img'>
-<img src="/images/blog/2026-10-ledvance/image2.webp" alt="Set the scene for a comfy night in with LEDVANCE’s smart lights.">
+<img src="/home-assistant/images/blog/2026-10-ledvance/image2.webp" alt="Set the scene for a comfy night in with LEDVANCE’s smart lights.">
 用 LEDVANCE 的智能灯具为舒适的居家之夜营造氛围。
 </p>
 
@@ -53,7 +53,7 @@ LEDVANCE 的认证设备涵盖一切：从灯丝造型灯泡、射灯、嵌入�
 
 ## 万家 _灯明_
 
-我们非常高兴 LEDVANCE 加入我们的社区，迫不及待想看到你用他们的设备点亮什么。想看到更多这样的合作伙伴加入吗？订阅 <a href="https://www.nabucasa.com/link/" target="_blank" rel="noopener">Home Assistant Link</a>（[前身为 Home Assistant Cloud](/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)）可为你提供安全、远程的智能家居访问，并直接支持 Open Home Foundation 扩展我们的计划。因为加入的品牌越多，你拥有的选择就越多，才能完全按照 _你喜欢的方式_ 打造你的空间。为更多灯火通明的家庭干杯 💡 欢迎，LEDVANCE！
+我们非常高兴 LEDVANCE 加入我们的社区，迫不及待想看到你用他们的设备点亮什么。想看到更多这样的合作伙伴加入吗？订阅 <a href="https://www.nabucasa.com/link/" target="_blank" rel="noopener">Home Assistant Link</a>（[前身为 Home Assistant Cloud](/home-assistant/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)）可为你提供安全、远程的智能家居访问，并直接支持 Open Home Foundation 扩展我们的计划。因为加入的品牌越多，你拥有的选择就越多，才能完全按照 _你喜欢的方式_ 打造你的空间。为更多灯火通明的家庭干杯 💡 欢迎，LEDVANCE！
 
 ## 常见问题
 
@@ -67,7 +67,7 @@ LEDVANCE 的认证设备涵盖一切：从灯丝造型灯泡、射灯、嵌入�
 
 问：这些设备是如何测试的？
 
-答：所有 LEDVANCE 认证设备都是通过标准 Wi-Fi 连接，使用 Home Assistant 和我们认证的 [Matter 集成](/integrations/matter/) 进行测试的。如果你使用其他设置或集成也没有问题，但我们采用这种方式测试，因为这是我们团队在自身生态系统中进行认证的最有效方法。
+答：所有 LEDVANCE 认证设备都是通过标准 Wi-Fi 连接，使用 Home Assistant 和我们认证的 [Matter 集成](/home-assistant/integrations/matter/) 进行测试的。如果你使用其他设置或集成也没有问题，但我们采用这种方式测试，因为这是我们团队在自身生态系统中进行认证的最有效方法。
 
 问：你们会向该计划添加更多 LEDVANCE 设备吗？
 

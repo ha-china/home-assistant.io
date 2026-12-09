@@ -35,7 +35,7 @@ related:
 ESP32-S3-BOX-3 语音助手有 6 幅插图用于指示其状态：
 
 <p class='img'>
-  <img src='/images/assist/s3-box-status-images.png' alt='Screenshot showing energy price graph.'>
+  <img src='/home-assistant/images/assist/s3-box-status-images.png' alt='Screenshot showing energy price graph.'>
   ESP32-S3-BOX-3 的状态：加载中、空闲、聆听中、思考中、回复中、错误。
 </p>
 
@@ -44,9 +44,9 @@ ESP32-S3-BOX-3 语音助手有 6 幅插图用于指示其状态：
 ### 前提条件
 
 - 安装了 Home Assistant Operating System 的最新版本 Home Assistant
-- [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 或手动配置的 [Assist 流水线](/voice_control/voice_remote_local_assistant)
+- [Home Assistant Link](/home-assistant/voice_control/voice_remote_cloud_assistant/) 或手动配置的 [Assist 流水线](/home-assistant/voice_control/voice_remote_local_assistant)
 - [ESP32-S3-BOX-3](https://www.aliexpress.us/item/1005005920207976.html)。ESP32-S3-BOX-Lite 或 ESP32-S3-BOX 也可以使用，但它们目前已不在市场上销售。
-- 已成功完成 [ESP32-S3-BOX-3 语音助手](/voice_control/s3_box_voice_assistant/)教程
+- 已成功完成 [ESP32-S3-BOX-3 语音助手](/home-assistant/voice_control/s3_box_voice_assistant/)教程
 
 ### 在 ESPHome 应用中采用设备
 
@@ -58,7 +58,7 @@ ESP32-S3-BOX-3 语音助手有 6 幅插图用于指示其状态：
 3. 启动该应用并选择 **打开 Web UI**。
 4. 在 ESPHome 应用仪表盘中，在 **ESP32-S3-BOX-3** 卡片上，选择 **采用**。
 
-   ![在 ESPHome 应用中采用 ESP32-S3-BOX-3](/images/assist/esp32-adopt-s3.png)
+   ![在 ESPHome 应用中采用 ESP32-S3-BOX-3](/home-assistant/images/assist/esp32-adopt-s3.png)
 5. 如果愿意，可以给它起一个新名称。然后，选择 **采用**。
    - 采用 ESPHome 设备后，我们就可以自定义现有的软件。
    - 结果：状态将变为 **在线**。
@@ -75,7 +75,7 @@ ESP32-S3-BOX-3 语音助手有 6 幅插图用于指示其状态：
 
 1. 在 **ESP32-S3-BOX-3** 应用上，选择编辑。
    - 结果：将打开一个编辑器，显示配置文件。
-   ![ESP32-S3-BOX-3 配置文件](/images/assist/esp32-adopt-s3-01.png)
+   ![ESP32-S3-BOX-3 配置文件](/home-assistant/images/assist/esp32-adopt-s3-01.png)
 2. 为了给您提供灵感，我们准备了一些图片。
    - 请查看此[仓库](https://github.com/jlpouffier/home-assistant-s3-box-community-illustrations/tree/main/frenck/illustrations)。
 3. 在本教程中，我们将使用 Frenck 的一些图片。
@@ -93,7 +93,7 @@ ESP32-S3-BOX-3 语音助手有 6 幅插图用于指示其状态：
 
 4. 保存更改并选择 **安装**：
    - 根据您的环境，安装过程可能需要一些时间。
-![ESP32-S3-BOX-3 配置文件](/images/assist/esp32-s3-config-05.png)
+![ESP32-S3-BOX-3 配置文件](/home-assistant/images/assist/esp32-s3-config-05.png)
 
 5. 安装完成后，您就可以在 ESP32-S3-BOX-3 上看到新图片了。
    - 现在，说一个命令来测试新设置。例如，*OK Nabu, turn off the living room lights*。
@@ -132,20 +132,20 @@ ESP32-S3-BOX-3 语音助手有 6 幅插图用于指示其状态：
    - 您甚至可以自己绘制！
    - 这里有一个[模板](#to-draw-your-own-images)可供使用。
 2. 将全部 6 张图片复制到一个文件夹中。例如：`voice_assistant_gfx`。
-3. 确保您可以[访问您的配置文件](/common-tasks/os/#configuring-access-to-files)。
-   - [安装 Samba 应用](/common-tasks/os/#installing-and-using-the-samba-share-app)。
+3. 确保您可以[访问您的配置文件](/home-assistant/common-tasks/os/#configuring-access-to-files)。
+   - [安装 Samba 应用](/home-assistant/common-tasks/os/#installing-and-using-the-samba-share-app)。
    - 这使您可以一次复制多个文件。
 4. 将您的图片文件夹复制到配置文件夹中：
    - 打开 `config` 文件夹，然后打开 `ESPHome` 文件夹。
    - 将您的图片文件夹复制到其中。
-   ![ESP32-S3-BOX-3 配置文件](/images/assist/s32-s3-add-image-folder.png)
+   ![ESP32-S3-BOX-3 配置文件](/home-assistant/images/assist/s32-s3-add-image-folder.png)
 
 #### 将您的图片添加到配置中
 
 1. 在 Home Assistant 中，前往 [**设置** > **应用** > **ESPHome**](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome)，然后 **打开 Web UI**。
 2. 在 **ESP32-S3-BOX-3** 应用上，选择编辑。
    - 结果：将打开一个编辑器，显示配置文件。
-   ![ESP32-S3-BOX-3 配置文件](/images/assist/esp32-adopt-s3-01.png)
+   ![ESP32-S3-BOX-3 配置文件](/home-assistant/images/assist/esp32-adopt-s3-01.png)
 
 3. 要添加您的图片，请将以下几行添加到 `substitutions` 块中。
 
@@ -176,7 +176,7 @@ ESP32-S3-BOX-3 语音助手有 6 幅插图用于指示其状态：
      ```
 
 5. 保存更改并选择 **安装**。
-   ![ESP32-S3-BOX-3 配置文件](/images/assist/s32-s3-add-image-config-02.png)
+   ![ESP32-S3-BOX-3 配置文件](/home-assistant/images/assist/s32-s3-add-image-config-02.png)
 6. 保存更改。
    - 根据您的环境，安装过程可能需要一些时间。
 7. 安装完成后，您就可以在 S3-BOX 上看到新图片了。
@@ -185,11 +185,11 @@ ESP32-S3-BOX-3 语音助手有 6 幅插图用于指示其状态：
 ## 绘制您自己的图片
 
 1. 我们为您准备了一个模板，供您绘制自己的状态图片。
-![ESP32-S3-BOX-3 配置文件](/images/assist/draw_assist.png)
+![ESP32-S3-BOX-3 配置文件](/home-assistant/images/assist/draw_assist.png)
 2. 下载文件并开始绘制吧！
 
-      <a href="/images/assist/draw_assist.pdf" Download>
-      <img width="60" src="/images/assist/download-file.png" alt="Draw Assist">
+      <a href="/home-assistant/images/assist/draw_assist.pdf" Download>
+      <img width="60" src="/home-assistant/images/assist/download-file.png" alt="Draw Assist">
       </a>
 3. 完成后：
    - 为每张图片拍照。
@@ -201,8 +201,8 @@ ESP32-S3-BOX-3 语音助手有 6 幅插图用于指示其状态：
 
 ### 前提条件
 
-- 安装了 Home Assistant Operating System 的 Home Assistant 2024.2。如果您尚未安装 Home Assistant，请参阅[安装页面](/installation/)获取说明。
-- 已成功[在 S3-BOX-3 上安装 ESPHome](/voice_control/s3_box_voice_assistant/)
+- 安装了 Home Assistant Operating System 的 Home Assistant 2024.2。如果您尚未安装 Home Assistant，请参阅[安装页面](/home-assistant/installation/)获取说明。
+- 已成功[在 S3-BOX-3 上安装 ESPHome](/home-assistant/voice_control/s3_box_voice_assistant/)
 - ESPHome 2024.2 或更高版本
 - 具有至少 2&nbsp;GB 可用内存的 Home Assistant 服务器
   - 固件需要先在服务器上编译，然后才能安装到 S3-BOX-3 上。
@@ -217,7 +217,7 @@ ESP32-S3-BOX-3 语音助手有 6 幅插图用于指示其状态：
 2. 在 Home Assistant 中，前往 [**设置** > **应用** > **ESPHome**](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome)，然后 **打开 Web UI**。
 3. 在 **ESP32-S3-BOX-3** 条目上，选择编辑。
    - 结果：将打开一个编辑器，显示配置文件。
-   ![ESP32-S3-BOX-3 配置文件](/images/assist/esp32-adopt-s3-01.png)
+   ![ESP32-S3-BOX-3 配置文件](/home-assistant/images/assist/esp32-adopt-s3-01.png)
 
 4. 要更改唤醒词，请将以下行添加到 `substitutions` 块中。
    - 除了 `okay_nabu`，您还可以使用 `alexa` 或 `hey_jarvis`。

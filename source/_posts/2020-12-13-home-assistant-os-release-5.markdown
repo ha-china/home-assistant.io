@@ -10,7 +10,7 @@ comments: true
 categories: Release-Notes
 og_image: /images/blog/2020-12-13-os5/social.png
 ---
-<img src='/images/blog/2020-12-13-os5/social.png' style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/blog/2020-12-13-os5/social.png' style='border: 0;box-shadow: none;'>
 
 今天我们还发布了 Home Assistant OS 5.8，这是 5.x 发布系列的第一个稳定版本。
 

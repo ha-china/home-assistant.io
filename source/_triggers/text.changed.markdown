@@ -5,7 +5,7 @@ domain: text
 description: "当一个或多个文本实体的值发生变化时触发。"
 ---
 
-当文本 {% term entity %}（实体）的值发生变化时，**文本已更改**触发器就会触发。它既适用于由您的设备和集成公开的[文本](/integrations/text/)实体，也适用于[文本辅助元素](/integrations/input_text/)。当有人输入新的购物清单备注、设备报告新的状态字符串，或自动化更新存储的值时，可以使用它来做出响应。
+当文本 {% term entity %}（实体）的值发生变化时，**文本已更改**触发器就会触发。它既适用于由您的设备和集成公开的[文本](/home-assistant/integrations/text/)实体，也适用于[文本辅助元素](/home-assistant/integrations/input_text/)。当有人输入新的购物清单备注、设备报告新的状态字符串，或自动化更新存储的值时，可以使用它来做出响应。
 
 {% include triggers/ui_header.md %}
 
@@ -36,7 +36,7 @@ trigger: |
 ## 背景知识
 
 - 当文本实体变为 `unknown` 或 `unavailable`，或从这些状态恢复但没有实际值变化时，触发器不会触发。
-- 要在继续之前检查文本实体是否持有特定值，请使用[文本等于](/conditions/text.is_equal_to/)条件。
+- 要在继续之前检查文本实体是否持有特定值，请使用[文本等于](/home-assistant/conditions/text.is_equal_to/)条件。
 
 {% include triggers/try_it.md %}
 

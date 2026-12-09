@@ -66,7 +66,7 @@ trigger: |
 
 - 室内的燃气灶和取暖器是家中 NO2 的常见来源。将厨房 NO2 传感器与此触发器结合使用，可以帮助你自动化抽油烟机通风。
 - 阈值类型控制哪些变化会触发该触发器。使用 **Above**（高于）或 **Below**（低于）仅在新水平高于或低于某个值时触发，使用 **In range**（在范围内）仅在其处于某个范围内时触发，使用 **Outside range**（在范围外）仅在其超出某个范围时触发。使用 **Any change**（任何变化）则在每次变化时都触发。
-- 若只想在 NO2 朝某个方向越过特定浓度时作出反应，请改用 [二氧化氮水平越过阈值](/triggers/air_quality.no2_crossed_threshold/)。
+- 若只想在 NO2 朝某个方向越过特定浓度时作出反应，请改用 [二氧化氮水平越过阈值](/home-assistant/triggers/air_quality.no2_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 

@@ -15,7 +15,7 @@ related:
 植物状态卡片献给所有可爱的植物学家。
 
 <p class='img'>
-<img src='/images/dashboards/plant_card.png' alt='植物状态卡片的截图'>
+<img src='/home-assistant/images/dashboards/plant_card.png' alt='植物状态卡片的截图'>
 植物状态卡片的截图。
 </p>
 
@@ -34,16 +34,16 @@ type:
   type: string
 entity:
   required: true
-  description: "`plant` 域的实体 ID。有关更多信息，请参阅 [`plant` 集成](/integrations/plant)。"
+  description: "`plant` 域的实体 ID。有关更多信息，请参阅 [`plant` 集成](/home-assistant/integrations/plant)。"
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
-  default: "[Default name of the entity](/dashboards/naming/#default-name)"
+  default: "[Default name of the entity](/home-assistant/dashboards/naming/#default-name)"
 theme:
   required: false
-  description: 使用任意已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任意已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 {% endconfiguration %}
 

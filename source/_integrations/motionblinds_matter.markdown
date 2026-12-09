@@ -24,7 +24,7 @@ Motionblinds Matter 设备可在本地工作，并与 Home Assistant 中的 Matt
 
 {% my add_matter_device badge domain=page.ha_domain %}
 
-[了解更多关于 Home Assistant 中 Matter 的信息。](/integrations/matter/)
+[了解更多关于 Home Assistant 中 Matter 的信息。](/home-assistant/integrations/matter/)
 
 ## Works with Home Assistant 认证设备
 
@@ -36,7 +36,7 @@ Motionblinds Matter 设备可在本地工作，并与 Home Assistant 中的 Matt
 
 ### Eve Motionblinds（带 Matter 和 Thread）
 
-由 Eve 提供的基于 Matter 的 Motionblinds 设备需要 Thread 边界路由器才能连接到网络。有关 Thread 的更多信息，请参阅 [Thread 文档](/integrations/thread/)。
+由 Eve 提供的基于 Matter 的 Motionblinds 设备需要 Thread 边界路由器才能连接到网络。有关 Thread 的更多信息，请参阅 [Thread 文档](/home-assistant/integrations/thread/)。
 
 {% include integrations/device_list.html brand="motionblinds" protocol="Matter over Thread" %}
 

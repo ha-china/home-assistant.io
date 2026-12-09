@@ -11,33 +11,33 @@ categories:
 og_image: /images/blog/2018-09-release-0.79/components.png
 ---
 {% note %}
-如果您错过了两周前的消息，请查看[我们对未来的计划](/blog/2018/09/17/thinking-big/)。
+如果您错过了两周前的消息，请查看[我们对未来的计划](/home-assistant/blog/2018/09/17/thinking-big/)。
 {% endnote %}
 
-<a href='/integrations/#version/0.79'><img src='/images/blog/2018-09-release-0.79/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.79'><img src='/home-assistant/images/blog/2018-09-release-0.79/components.png' style='border: 0;box-shadow: none;'></a>
 
 又到了发布新版本的时候，这次我们带来了一个全新的功能：设备注册表。感谢 [@Kane610] 推动这项工作。它使集成不仅能向 Home Assistant 告知实体，还能告知这些实体所代表的设备。它还允许集成向 Home Assistant 说明设备是如何连接到 Home Assistant 的。例如，一个 Hue 灯泡是通过 Hue 网桥连接到 Home Assistant 的。
 
 <p class='img'>
-<img src='/images/blog/2018-09-release-0.79/integrations.png' alt='Screenshot showing several configured integrations'>
+<img src='/home-assistant/images/blog/2018-09-release-0.79/integrations.png' alt='Screenshot showing several configured integrations'>
 截图显示配置面板中的多个已配置集成。
 </p>
 
 加入设备让我们可以做很多很酷的事情。它让我们能够对实体进行分组，并展示它们之间的关联。它还能让我们在数据离开家庭网络时通知用户，并显示设备正在运行的固件版本。
 
 <p class='img'>
-<img src='/images/blog/2018-09-release-0.79/config_entry.png' alt='Screenshot showing the devices of a config entry'>
+<img src='/home-assistant/images/blog/2018-09-release-0.79/config_entry.png' alt='Screenshot showing the devices of a config entry'>
 截图显示 iOS 集成的设备。
 </p>
 
 只有通过配置面板中的集成面板进行配置的集成才能添加设备。因此我们也一直在扩展支持该功能的集成。本次发布为 iOS、MQTT 和 Tradfri 带来了支持。
 
 <p class='img'>
-<img src='/images/blog/2018-09-release-0.79/mqtt.png' alt='Screenshot showing how to configure MQTT via UI'>
+<img src='/home-assistant/images/blog/2018-09-release-0.79/mqtt.png' alt='Screenshot showing how to configure MQTT via UI'>
 截图显示如何通过 UI 配置 MQTT
 </p>
 
-这还不是全部！还有更多内容。为了让集成的质量更加清晰，我们添加了[集成质量分级](/docs/quality_scale/)。通过这个分级，我们能够清楚地向用户传达一个集成的质量如何，同时也为开发者提供了一份改进清单。期待这些等级很快出现在集成列表中。
+这还不是全部！还有更多内容。为了让集成的质量更加清晰，我们添加了[集成质量分级](/home-assistant/docs/quality_scale/)。通过这个分级，我们能够清楚地向用户传达一个集成的质量如何，同时也为开发者提供了一份改进清单。期待这些等级很快出现在集成列表中。
 
 你以为我们忘记认证了吗？并没有。[@awarecan] 添加了一个新的多因素认证模块，它会向您发送一次性认证码来完成登录，**并且可以使用您选择的任意通知服务**。PushBullet、Hangouts、iOS 应用，还是某个使用 shell 脚本的小众自定义通知服务？都可以。
 

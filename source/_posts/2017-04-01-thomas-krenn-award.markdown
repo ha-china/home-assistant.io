@@ -12,7 +12,7 @@ og_image: /images/blog/2017-04-award/social.png
 
 我要感谢所有贡献者。你们不懈的努力使这一切成为可能。
 
-<img src='/images/blog/2017-04-award/award.jpg' style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/blog/2017-04-award/award.jpg' style='border: 0;box-shadow: none;'>
 
 除了精美的奖杯之外，奖品还包含硬件，我们希望将其中一部分硬件送出去。我们赢得了四台 [Low Energy Server v2 (LES)][LES]，配备 Intel Celeron N2930、8 GB 内存和 128 GB mSATA（其中一台为 64 GB）。我们考虑在欧洲和北美各保留一台用于测试，以及在研讨会和活动中使用。但另外两台将送给有意向的人。
 

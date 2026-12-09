@@ -5,7 +5,7 @@ ha_domain: wallbox
 ---
 
 **Wallbox** {% term integration %} 会从 [MyWallbox Portal](https://my.wallbox.com) 拉取您的 Wallbox 充电站的数据。
-使用此集成可以通过 **Wallbox** 充电桩监控汽车的充电情况，并修改 **充电功率**、**电价**、**太阳能充电** 和 **暂停/恢复** 等设置。此集成收集的用电量数据可用于 [能源仪表盘](/home-energy-management)。
+使用此集成可以通过 **Wallbox** 充电桩监控汽车的充电情况，并修改 **充电功率**、**电价**、**太阳能充电** 和 **暂停/恢复** 等设置。此集成收集的用电量数据可用于 [能源仪表盘](/home-assistant/home-energy-management)。
 
 {% include integrations/config_flow.md %}
 

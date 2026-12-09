@@ -9,7 +9,7 @@ related:
 
 **Command line** {% term integration %} 集成提供通过执行特定命令来获取数据或控制设备的功能。
 
-这是一个仅支持 YAML 的集成，因此您需要在 {% term "`configuration.yaml`" %} 文件中进行设置。添加或修改其配置后，请重启 Home Assistant 以应用更改。集成加载后，您可以使用 [`command_line.reload`](/actions/command_line.reload/) 动作来加载之后对实体的更改，而无需重启。
+这是一个仅支持 YAML 的集成，因此您需要在 {% term "`configuration.yaml`" %} 文件中进行设置。添加或修改其配置后，请重启 Home Assistant 以应用更改。集成加载后，您可以使用 [`command_line.reload`](/home-assistant/actions/command_line.reload/) 动作来加载之后对实体的更改，而无需重启。
 
 {% tip %}
 强烈建议将命令用单引号 `'` 括起来，因为这可以确保所有字符都能在命令中使用，并降低意外转义的风险。要在单引号括起的命令中包含单引号，请将其写成两个：`''`。
@@ -36,7 +36,7 @@ command_line:
           type: integer
           default: 15
         device_class:
-          description: 设置[设备类别](/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
+          description: 设置[设备类别](/home-assistant/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
           required: false
           type: string
         json_attributes:
@@ -71,7 +71,7 @@ command_line:
           type: string
           default: 'OFF'
         value_template:
-          description: 定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)，用于从负载中提取值。
+          description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)，用于从负载中提取值。
           required: false
           type: string
         availability:
@@ -114,7 +114,7 @@ command_line:
           type: integer
           default: 15
         device_class:
-          description: 设置[设备类别](/integrations/cover/#device-class)，改变前端显示的设备状态和图标。
+          description: 设置[设备类别](/home-assistant/integrations/cover/#device-class)，改变前端显示的设备状态和图标。
           required: false
           type: string
         name:
@@ -198,11 +198,11 @@ command_line:
           required: false
           type: string
         unit_of_measurement:
-          description: 定义传感器的测量单位（如有）。设置 `device_class` 时，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。
+          description: 定义传感器的测量单位（如有）。设置 `device_class` 时，单位必须是[该设备类别所列单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。
           required: false
           type: string
         value_template:
-          description: "定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)，用于从负载中提取值。"
+          description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)，用于从负载中提取值。"
           required: false
           type: string
         availability:
@@ -211,12 +211,12 @@ command_line:
           type: template
           default: true
         device_class:
-          description: 设置[设备类别](/integrations/sensor/#device-class)，改变 UI 上显示的设备状态和图标。它不会设置 `unit_of_measurement`。
+          description: 设置[设备类别](/home-assistant/integrations/sensor/#device-class)，改变 UI 上显示的设备状态和图标。它不会设置 `unit_of_measurement`。
           required: false
           type: device_class
           default: None
         state_class:
-          description: "传感器的 [state_class](/integrations/sensor/#state-class)。"
+          description: "传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。"
           required: false
           type: string
           default: None
@@ -349,7 +349,7 @@ command_line:
       command: "espeak -vmb/mb-us1"
 ```
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 ## 传感器
 
@@ -391,7 +391,7 @@ command_line:
 
 ## 执行
 
-`command` 在[配置目录](/docs/configuration/)中执行。
+`command` 在[配置目录](/home-assistant/docs/configuration/)中执行。
 
 {% note %}
 
@@ -446,7 +446,7 @@ command_line:
       payload_off: "fail"
 ```
 
-考虑使用 [ping 传感器](/integrations/ping#binary-sensor)作为上述示例的替代方案。
+考虑使用 [ping 传感器](/home-assistant/integrations/ping#binary-sensor)作为上述示例的替代方案。
 
 ### 检查系统服务是否正在运行
 
@@ -549,7 +549,7 @@ command_line:
 
 ### 使用外部脚本
 
-此示例与 [aREST 传感器](/integrations/arest#sensor)执行相同的操作，但使用外部 Python 脚本。它应该能让您了解如何与公开 RESTful API 的设备进行交互。
+此示例与 [aREST 传感器](/home-assistant/integrations/arest#sensor)执行相同的操作，但使用外部 Python 脚本。它应该能让您了解如何与公开 RESTful API 的设备进行交互。
 
 用于获取值的单行脚本如下所示。当然，可以直接在 {% term "`configuration.yaml`" %} 文件中使用它，但需要特别注意引号。
 
@@ -579,7 +579,7 @@ command_line:
 
 ### 在 `command:` 中使用模板
 
-`command` 配置变量支持[模板](/docs/templating/)。如果您想将特定传感器的状态作为参数包含到外部脚本中，可以使用此功能。
+`command` 配置变量支持[模板](/home-assistant/docs/templating/)。如果您想将特定传感器的状态作为参数包含到外部脚本中，可以使用此功能。
 
 ```yaml
 # Example configuration.yaml entry
@@ -649,7 +649,7 @@ command_line:
 ### aREST 设备
 
 下面的示例与
-[aREST 开关](/integrations/arest#switch)执行相同的操作。
+[aREST 开关](/home-assistant/integrations/arest#switch)执行相同的操作。
 使用命令行工具 [`curl`](https://curl.haxx.se/) 来切换可通过 REST 控制的引脚。
 
 ```yaml
@@ -666,7 +666,7 @@ command_line:
 在此示例中，UI 中会看到 `friendly_name` 为
 "Kitchen Light"。但是，`identifier` 是 `arest_pin_four`，使得
 `entity_id` 为 `switch.arest_pin_four`，这就是您在
-[`automation`](/docs/automation/) 或 [API 调用](/developers/)中使用的名称。
+[`automation`](/home-assistant/docs/automation/) 或 [API 调用](/home-assistant/developers/)中使用的名称。
 
 ### 关闭您的本地主机
 

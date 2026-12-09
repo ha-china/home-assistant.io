@@ -40,7 +40,7 @@ API key:
 
 ## 在自动化中使用 ElevenLabs 文本转语音
 
-要在自动化或脚本中使用 ElevenLabs 文本转语音，请使用 [**Speak**](/actions/tts.speak/) 动作，并选择你的 ElevenLabs 文本转语音实体（entity）作为目标。该实体默认命名为 ElevenLabs。
+要在自动化或脚本中使用 ElevenLabs 文本转语音，请使用 [**Speak**](/home-assistant/actions/tts.speak/) 动作，并选择你的 ElevenLabs 文本转语音实体（entity）作为目标。该实体默认命名为 ElevenLabs。
 
 你可以在动作的 **Options** 字段中设置 ElevenLabs 特有的 `voice` 和 `model` 选项。有关支持的选项，请参阅[配置](#configuration)。
 
@@ -70,9 +70,9 @@ Auto-detect language:
 
 {% endconfiguration %}
 
-有关在 Home Assistant 中使用文本转语音的更多信息以及所有可用选项的更多详情，请参阅 [TTS 文档](/integrations/tts/)。
+有关在 Home Assistant 中使用文本转语音的更多信息以及所有可用选项的更多详情，请参阅 [TTS 文档](/home-assistant/integrations/tts/)。
 
-有关在 Home Assistant 中使用语音转文本的更多信息以及所有可用选项的更多详情，请参阅 [STT 文档](/integrations/stt/)。
+有关在 Home Assistant 中使用语音转文本的更多信息以及所有可用选项的更多详情，请参阅 [STT 文档](/home-assistant/integrations/stt/)。
 
 ## 移除集成
 

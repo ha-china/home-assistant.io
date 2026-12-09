@@ -14,7 +14,7 @@ ha_category: About Home Assistant
 
 了解更多：
 
-- [Home Assistant 入门引导](/getting-started/onboarding/)
-- [添加集成](/getting-started/integration/)
-- [教程：创建你的第一个自动化](/getting-started/automation/)
+- [Home Assistant 入门引导](/home-assistant/getting-started/onboarding/)
+- [添加集成](/home-assistant/getting-started/integration/)
+- [教程：创建你的第一个自动化](/home-assistant/getting-started/automation/)
 - [使用 Home Assistant 需要学习 YAML 吗？](#do-i-need-to-learn-yaml-to-use-home-assistant)

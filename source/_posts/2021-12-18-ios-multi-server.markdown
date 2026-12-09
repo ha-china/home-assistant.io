@@ -10,7 +10,7 @@ categories:
  - iOS
 og_image: /images/blog/2021-12-ios/social.png
 ---
-![显示多服务器设置界面的截图](/images/blog/2021-12-ios/social.png)
+![显示多服务器设置界面的截图](/home-assistant/images/blog/2021-12-ios/social.png)
 
 今天我们发布了适用于 iOS 的 Home Assistant 伴侣应用 2021.12。重要的新功能：多服务器支持。你可以在 iOS 和 Mac 上的应用设置中找到它。小贴士：用三根手指向左、向右或向上滑动，即可快速切换服务器。[完整发布说明。](https://github.com/home-assistant/iOS/releases/tag/release%2F2021.12%2F2021.322)
 

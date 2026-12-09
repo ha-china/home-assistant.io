@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2018-05-0.69/components.png
 ---
-<a href='/integrations/#version/0.69'><img src='/images/blog/2018-05-0.69/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.69'><img src='/home-assistant/images/blog/2018-05-0.69/components.png' style='border: 0;box-shadow: none;'></a>
 
 这次没多少时间写精彩的引言，因为我们正在 PyCon 上欢聚！感谢 [@amelchio] 修复了 Hue 和 Wink 的颜色问题。用户系统的初步基础已经落地，目前还远未达到可用的程度，我们会继续完善。Home Assistant Link（前身为 Home Assistant Cloud）的 Google Assistant 现在支持房间提示（room hints）。这会让 Google Assistant 在你关联账户时把设备归入正确的分组。
 

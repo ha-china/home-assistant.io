@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作在脚本的运行和停止状态之间切换。如果脚本未在运行，则启动它。如果正在运行，则停止它。
 
-与[打开脚本](/actions/script.turn_on/)一样，此动作不会等待脚本运行完成。
+与[打开脚本](/home-assistant/actions/script.turn_on/)一样，此动作不会等待脚本运行完成。
 
 它最适合那些会一直运行直到被某些东西停止的脚本，例如循环切换彩虹颜色的脚本。这样的脚本不会自行结束，因此一次切换既能启动效果，也能结束它。
 
@@ -52,9 +52,9 @@ action: |
 ## 良好实践
 
 - 此动作非常适合那些会重复运行直到您停止它们的脚本，一个控件即可启动和结束效果。
-- 短脚本会在您能够切换关闭之前自行完成，因此切换它的行为与[打开脚本](/actions/script.turn_on/)相同。
-- 如果您需要特定的结果，请改用[打开脚本](/actions/script.turn_on/)或[关闭脚本](/actions/script.turn_off/)。
-- 与[打开脚本](/actions/script.turn_on/)不同，此动作无法向脚本传递变量。
+- 短脚本会在您能够切换关闭之前自行完成，因此切换它的行为与[打开脚本](/home-assistant/actions/script.turn_on/)相同。
+- 如果您需要特定的结果，请改用[打开脚本](/home-assistant/actions/script.turn_on/)或[关闭脚本](/home-assistant/actions/script.turn_off/)。
+- 与[打开脚本](/home-assistant/actions/script.turn_on/)不同，此动作无法向脚本传递变量。
 
 {% include actions/try_it.md %}
 

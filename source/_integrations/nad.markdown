@@ -140,7 +140,7 @@ media_player:
        nad_receiver: debug
    ```
 
-2. [重启 Home Assistant](/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用日志设置。
+2. [重启 Home Assistant](/home-assistant/docs/configuration/#reloading-the-configuration-to-apply-changes) 以应用日志设置。
 3. 打开您的功放接收机。前往 {% my logs title="**Settings** > **System** > **Logs**" %} 并选择 **Home Assistant Core**。启用 **Show raw logs** 以查看完整的日志输出。
 4. 使用功放接收机的遥控器或前面板切换输入源。等待 Home Assistant 的下一次轮询，然后查找类似这样的消息：
 

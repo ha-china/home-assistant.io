@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作（action）可以通过一条命令向 Sensibo 空调设备发送完整状态，而无需逐项更改各个设置。
 
-这些值必须与 Sensibo API 所期望的值一致，并且区分大小写。只需提供您的设备所支持的字段。请先使用[获取设备模式能力](/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
+这些值必须与 Sensibo API 所期望的值一致，并且区分大小写。只需提供您的设备所支持的字段。请先使用[获取设备模式能力](/home-assistant/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
 
 {% include actions/ui_header.md %}
 
@@ -94,7 +94,7 @@ light:
 
 ## 须知
 
-- 所有值均区分大小写，必须与 Sensibo API 所期望的值一致。使用[获取设备模式能力](/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
+- 所有值均区分大小写，必须与 Sensibo API 所期望的值一致。使用[获取设备模式能力](/home-assistant/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
 - 只需提供您的设备所支持的字段。
 
 {% include actions/try_it.md %}

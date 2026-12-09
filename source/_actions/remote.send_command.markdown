@@ -102,7 +102,7 @@ hold_secs:
 
 - 此动作以遥控器实体为目标。
 - 命令名称和设备 ID 取决于遥控器集成。如果命令未被接受，请查看您的遥控器集成的文档。
-- 在发送命令之前，使用[学习遥控器命令](/actions/remote.learn_command/)让支持的遥控器学习该命令。
+- 在发送命令之前，使用[学习遥控器命令](/home-assistant/actions/remote.learn_command/)让支持的遥控器学习该命令。
 - 如果遥控器不可用，Home Assistant 将无法发送命令。
 
 {% include actions/try_it.md %}

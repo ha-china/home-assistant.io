@@ -13,7 +13,7 @@ related:
 网格卡片允许你在网格中显示多个卡片。它会先填满各列，并按需自动添加新行。
 
 <p class='img'>
-  <img src='/images/dashboards/grid.png' alt='Screenshot of the grid card'>
+  <img src='/home-assistant/images/dashboards/grid.png' alt='Screenshot of the grid card'>
   网格卡片的屏幕截图。
 </p>
 

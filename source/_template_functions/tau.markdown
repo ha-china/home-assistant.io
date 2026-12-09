@@ -16,7 +16,7 @@ related_functions:
   - tan
 ---
 
-`tau` 模板常量提供数学常数 tau，其值等于 2 * [`pi`](/template-functions/pi/)，约为 6.28318。Tau 表示一整圈对应的弧度，使一些圆周和角度计算更加直观。
+`tau` 模板常量提供数学常数 tau，其值等于 2 * [`pi`](/home-assistant/template-functions/pi/)，约为 6.28318。Tau 表示一整圈对应的弧度，使一些圆周和角度计算更加直观。
 
 在处理完整旋转或周期性数值时，这非常有用。例如，可以用 `tau` 代替 `2 * pi` 来表示一个完整的圆。这可以让涉及角度 {% term sensor %} 数据或周期性计算的 {% term templates %} 更简洁、更易读。
 

@@ -4,7 +4,7 @@ description: "Home Assistant 2026.9 版本的详细更新日志"
 replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 ---
 以下是 Home Assistant 2026.9 版本中包含的所有更改。
-如需更易读的摘要，请参阅[本版本的发布说明博客](/blog/2026/09/02/release-20269/)。
+如需更易读的摘要，请参阅[本版本的发布说明博客](/home-assistant/blog/2026/09/02/release-20269/)。
 
 ## 所有更改
 

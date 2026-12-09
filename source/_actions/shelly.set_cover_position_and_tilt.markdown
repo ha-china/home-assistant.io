@@ -10,7 +10,7 @@ since: "2026.11"
 
 这对于百叶窗和其他带有叶片的卷帘非常有用，因为您通常希望同时设置卷帘的打开程度和叶片的角度。
 
-此动作仅适用于同时支持位置和倾斜角度的 Shelly 第二代及更新版本的卷帘，例如开启了**叶片控制（Slat control）**的 Shelly 2PM Gen3。要在您的设备上设置倾斜角度，请参阅[卷帘实体（Cover entities）](/integrations/shelly/#cover-entities)。如果您的卷帘不支持倾斜角度，该动作将返回错误。
+此动作仅适用于同时支持位置和倾斜角度的 Shelly 第二代及更新版本的卷帘，例如开启了**叶片控制（Slat control）**的 Shelly 2PM Gen3。要在您的设备上设置倾斜角度，请参阅[卷帘实体（Cover entities）](/home-assistant/integrations/shelly/#cover-entities)。如果您的卷帘不支持倾斜角度，该动作将返回错误。
 
 {% include actions/ui_header.md %}
 
@@ -70,7 +70,7 @@ tilt_position:
 ## 温馨提示
 
 - 此动作仅适用于 Shelly 第二代及更新版本的设备。不支持第一代卷帘。
-- **位置（Position）**和**倾斜位置（Tilt position）**均为必填项。如果只想更改其中一项，请改用标准的[**设置卷帘位置**](/actions/cover.set_cover_position/)或[**设置卷帘倾斜位置**](/actions/cover.set_cover_tilt_position/)动作。
+- **位置（Position）**和**倾斜位置（Tilt position）**均为必填项。如果只想更改其中一项，请改用标准的[**设置卷帘位置**](/home-assistant/actions/cover.set_cover_position/)或[**设置卷帘倾斜位置**](/home-assistant/actions/cover.set_cover_tilt_position/)动作。
 
 {% include actions/try_it.md %}
 

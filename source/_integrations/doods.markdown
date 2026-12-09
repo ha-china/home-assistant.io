@@ -97,7 +97,7 @@ area:
         type: boolean
         default: true
 file_out:
-    description: 集成用于保存处理后图像（包括边界框）的[模板](/docs/templating/where-to-use/#processing-incoming-data)。`camera_entity` 可作为触发源摄像头的 `entity_id` 字符串使用。
+    description: 集成用于保存处理后图像（包括边界框）的[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)。`camera_entity` 可作为触发源摄像头的 `entity_id` 字符串使用。
     required: false
     type: list
 labels:
@@ -192,7 +192,7 @@ image_processing:
 
 ## 优化资源
 
-[图像处理集成](/integrations/image_processing/)会按照 `scan_interval` 给定的固定周期处理摄像头图像。由于默认的 `scan_interval` 为 10 秒，即使摄像头图像没有变化，也会导致过多的处理。您可以通过在配置中添加 `scan_interval: 10000`（将间隔设置为 10,000 秒）来覆盖此设置，然后在真正需要执行处理时调用 `image_processing.scan` 动作。
+[图像处理集成](/home-assistant/integrations/image_processing/)会按照 `scan_interval` 给定的固定周期处理摄像头图像。由于默认的 `scan_interval` 为 10 秒，即使摄像头图像没有变化，也会导致过多的处理。您可以通过在配置中添加 `scan_interval: 10000`（将间隔设置为 10,000 秒）来覆盖此设置，然后在真正需要执行处理时调用 `image_processing.scan` 动作。
 
 ```yaml
 # Example advanced configuration.yaml entry

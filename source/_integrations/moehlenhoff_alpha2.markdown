@@ -27,13 +27,13 @@ ha_domain: moehlenhoff_alpha2
 
 ### 动作
 
-此集成支持以下动作（参见 [Climate](/integrations/climate/)）。
+此集成支持以下动作（参见 [Climate](/home-assistant/integrations/climate/)）。
 
-- [`set_temperature`](/integrations/climate/#action-set-temperature)
-- [`set_hvac_mode`](/integrations/climate/#action-set-hvac-mode)
+- [`set_temperature`](/home-assistant/integrations/climate/#action-set-temperature)
+- [`set_hvac_mode`](/home-assistant/integrations/climate/#action-set-hvac-mode)
   - `heat` 为制热模式
   - `cool` 为制冷模式
-- [`set_preset_mode`](/integrations/climate/#action-set-preset-mode)
+- [`set_preset_mode`](/home-assistant/integrations/climate/#action-set-preset-mode)
   - `auto` 启用基于日程的运行方式
   - `day` 启用白天模式
   - `night` 启用夜间模式

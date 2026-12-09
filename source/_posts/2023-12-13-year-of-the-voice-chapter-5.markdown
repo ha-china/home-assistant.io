@@ -9,7 +9,7 @@ comments: true
 categories: Assist
 og_image: /images/blog/2023-12-13-year-of-the-voice-chapter-5/social.png
 ---
-<p><img src='/images/blog/2023-12-13-year-of-the-voice-chapter-5/social.png' class='no-shadow' /></p>
+<p><img src='/home-assistant/images/blog/2023-12-13-year-of-the-voice-chapter-5/social.png' class='no-shadow' /></p>
 
 Home Assistant 的[语音之年]已经落下帷幕！我们在 2023 年的目标是让用户能够用自己的语言通过语音控制 Home Assistant。
 
@@ -97,7 +97,7 @@ Espressif 最近发布了 [ESP32-S3-BOX-3]，这是对已停产的 ESP32-S3-BOX�
 音频清理（例如自动增益控制和噪声抑制）可以在 Home Assistant 或卫星上完成。一块 [Raspberry Pi Zero 2 W][rpi-zero-2w] 的性能足以完成本地音频清理和唤醒词检测，让你可以部署多个卫星而不会给 Home Assistant 服务器带来压力。重复利用你的旧 Raspberry Pi，开启智能家居语音控制之旅吧！
 
 <p class='img'>
-<img src='/images/blog/2023-12-13-year-of-the-voice-chapter-5/raspberry_pi_zero2w.png'>
+<img src='/home-assistant/images/blog/2023-12-13-year-of-the-voice-chapter-5/raspberry_pi_zero2w.png'>
 Raspberry Pi Zero 2 W（建议零售价：15 美元）。
 </p>
 
@@ -116,7 +116,7 @@ Raspberry Pi Zero 2 W（建议零售价：15 美元）。
 感谢我们的语言负责人，为各种语言扩展了句子支持。
 
 <p class='img'>
-<img src='/images/blog/2023-12-13-year-of-the-voice-chapter-5/ha-support.png' alt="Thank you for supporting the Home Assistant project">
+<img src='/home-assistant/images/blog/2023-12-13-year-of-the-voice-chapter-5/ha-support.png' alt="Thank you for supporting the Home Assistant project">
 </p>
 
 [Year of the Voice]: /blog/2022/12/20/year-of-voice/

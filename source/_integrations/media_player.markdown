@@ -13,7 +13,7 @@ related:
     title: 媒体源
 ---
 
-**媒体播放器**（Media player）{% term integration %} 提供 Home Assistant 中的媒体播放器实体（entity），例如电视、扬声器和接收器。其他集成会创建这些实体，例如 [Sonos](/integrations/sonos/) 或 [Google Cast](/integrations/cast/)。您可以在仪表盘中控制媒体播放器，并在自动化中使用它们。
+**媒体播放器**（Media player）{% term integration %} 提供 Home Assistant 中的媒体播放器实体（entity），例如电视、扬声器和接收器。其他集成会创建这些实体，例如 [Sonos](/home-assistant/integrations/sonos/) 或 [Google Cast](/home-assistant/integrations/cast/)。您可以在仪表盘中控制媒体播放器，并在自动化中使用它们。
 
 {% include integrations/building_block_integration.md %}
 
@@ -34,8 +34,8 @@ related:
 
 您可以在媒体浏览器中浏览您的媒体，并在媒体播放器（如扬声器或电视）上播放。要选择媒体播放器，请打开媒体浏览器右下角的播放器列表。该列表仅显示支持浏览媒体的媒体播放器。
 
-- 有关操作步骤，请参阅[浏览您的媒体](/integrations/media_source/#browsing-your-media)。
-- 如果列表中缺少某个媒体播放器或其显示为灰色，请参阅[故障排除](/integrations/media_source/#troubleshooting)。
+- 有关操作步骤，请参阅[浏览您的媒体](/home-assistant/integrations/media_source/#browsing-your-media)。
+- 如果列表中缺少某个媒体播放器或其显示为灰色，请参阅[故障排除](/home-assistant/integrations/media_source/#troubleshooting)。
 
 {% include integrations/triggers.md %}
 
@@ -120,7 +120,7 @@ automation: |
 ### 自动化和模板中的设备类别
 
 - 自动化：设备类别不会改变媒体播放器在自动化中的工作方式。
-- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `tv`。例如，您可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
+- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `tv`。例如，您可以[按设备类别查找实体](/home-assistant/docs/templating/patterns/#finding-entities-by-device-class)。
 
 ### 可用设备类别列表
 

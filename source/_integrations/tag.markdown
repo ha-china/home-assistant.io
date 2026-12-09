@@ -5,7 +5,7 @@ ha_domain: tag
 ---
 
 <p class='img'>
-<img src="/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg" alt="Home Assistant 的标签读取器">
+<img src="/home-assistant/images/blog/2020-09-15-home-assistant-tags/tag-reader.jpg" alt="Home Assistant 的标签读取器">
 <a href="https://github.com/adonno/tagreader">Home Assistant 的标签读取器</a>
 </p>
 
@@ -29,7 +29,7 @@ Home Assistant 允许使用标签来自动化任何事情。Home Assistant 兼�
 
 Home Assistant 有一个专门的面板，允许你管理标签。你可以添加名称、创建自动化或删除它们。如果你从移动应用中打开标签仪表盘，还可以将它们直接写入标签。
 
-![Home Assistant 中的标签用户界面](/images/blog/2020-09-15-home-assistant-tags/tag-ui.gif)
+![Home Assistant 中的标签用户界面](/home-assistant/images/blog/2020-09-15-home-assistant-tags/tag-ui.gif)
 
 ### 删除标签
 
@@ -120,7 +120,7 @@ NFC 标签有多种不同的形状和格式。[NFC 贴纸](https://www.amazon.co
 
 祝你打印愉快！
 
-![NFC 卡片](/images/blog/2020-09-15-home-assistant-tags/cards.jpg)
+![NFC 卡片](/home-assistant/images/blog/2020-09-15-home-assistant-tags/cards.jpg)
 
 ## 标签扫描事件
 

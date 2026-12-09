@@ -128,7 +128,7 @@ actions:
 
 **注意：**
 
-- 要附加来自 Home Assistant 外部的文件，URL 必须可访问，并已添加到 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls) 列表中。
+- 要附加来自 Home Assistant 外部的文件，URL 必须可访问，并已添加到 [`allowlist_external_urls`](/home-assistant/integrations/homeassistant/#allowlist_external_urls) 列表中。
 
 - 通过 URL 获取的附件大小限制为 50MB。
 
@@ -136,7 +136,7 @@ actions:
 
 您可以将 Signal Messenger REST API 用作 Home Assistant 触发器。在本例中，我们将制作一个简单的聊天机器人。如果您向与 Signal Messenger REST API 关联的 Signal 账户发送任何内容，自动化就会被触发，条件是号码（属性 source）正确，随后执行动作，回发一条内容为"已收到消息！"的 Signal 通知。
 
-为此，请确保附加组件的 `mode` 参数设置为 `native` 或 `normal`，然后编辑 Home Assistant 的配置，添加一个 [RESTful 资源](/integrations/rest/)，如下所示：
+为此，请确保附加组件的 `mode` 参数设置为 `native` 或 `normal`，然后编辑 Home Assistant 的配置，添加一个 [RESTful 资源](/home-assistant/integrations/rest/)，如下所示：
 ```yaml
 - resource: "http://127.0.0.1:8080/v1/receive/<number>"
   headers:

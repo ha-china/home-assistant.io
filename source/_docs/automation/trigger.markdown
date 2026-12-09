@@ -12,13 +12,13 @@ related:
 
 触发器是自动化的一部分，它在发生特定事件时启动自动化，例如太阳落山、门被打开或按钮被按下。您可以在自动化编辑器的**当（When）**部分添加触发器。
 
-当触发器响应时，自动化开始运行：Home Assistant 检查[条件](/docs/automation/condition/)，如果条件满足，则执行[动作](/docs/automation/action/)。每次运行都会记录在[追踪（trace）](/docs/automation/testing/#traces)中，其中显示了是哪个触发器启动了它。
+当触发器响应时，自动化开始运行：Home Assistant 检查[条件](/home-assistant/docs/automation/condition/)，如果条件满足，则执行[动作](/home-assistant/docs/automation/action/)。每次运行都会记录在[追踪（trace）](/home-assistant/docs/automation/testing/#traces)中，其中显示了是哪个触发器启动了它。
 
 ## 触发器在特定时刻响应
 
 触发器在特定时刻响应，而不是在某个状态持续为真时响应。例如，针对门被打开的触发器，是在门从关闭变为打开的那一刻响应。门保持打开期间，它不会再次响应。如果您保存自动化时门已经是打开的，触发器不会响应，直到门关闭并再次打开。
 
-如果自动化应该只在某个状态为真期间执行某些操作，请将针对状态变化的触发器与针对该情形的条件结合使用。有关示例，请参阅[触发器响应变化](/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes)。关于哪些变化算作变化，请参阅[什么算作变化](/docs/automation/how-automations-react-to-changes/#what-counts-as-a-change)。
+如果自动化应该只在某个状态为真期间执行某些操作，请将针对状态变化的触发器与针对该情形的条件结合使用。有关示例，请参阅[触发器响应变化](/home-assistant/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes)。关于哪些变化算作变化，请参阅[什么算作变化](/home-assistant/docs/automation/how-automations-react-to-changes/#what-counts-as-a-change)。
 
 ## 什么可以触发自动化
 
@@ -29,7 +29,7 @@ related:
 - 发生了某件事：按钮被按下、标签被扫描、Home Assistant 启动，或 webhook 被调用。
 - 您对 Assist 说了什么：您定义的语句。
 
-有关所有触发器的列表，请参阅[所有触发器](/triggers/)。适用于任何实体或事件的通用触发器在[触发器类型](#types-of-triggers)中介绍。
+有关所有触发器的列表，请参阅[所有触发器](/home-assistant/triggers/)。适用于任何实体或事件的通用触发器在[触发器类型](#types-of-triggers)中介绍。
 
 ## 选择触发器
 
@@ -41,11 +41,11 @@ related:
 
 ## 使用多个触发器
 
-一个自动化可以有多个触发器。其中任何一个都可以启动自动化。如果触发器响应时自动化仍在运行，其[模式（mode）](/docs/automation/modes/)决定接下来发生什么。要根据响应的触发器执行不同的操作，请添加一个**由触发器触发（Triggered by）**条件并选择该触发器。具体步骤请参阅[创建动作依赖于不同触发器的自动化](#creating-an-automation-with-actions-that-depend-on-different-triggers)。
+一个自动化可以有多个触发器。其中任何一个都可以启动自动化。如果触发器响应时自动化仍在运行，其[模式（mode）](/home-assistant/docs/automation/modes/)决定接下来发生什么。要根据响应的触发器执行不同的操作，请添加一个**由触发器触发（Triggered by）**条件并选择该触发器。具体步骤请参阅[创建动作依赖于不同触发器的自动化](#creating-an-automation-with-actions-that-depend-on-different-triggers)。
 
-一个触发器也可以监视多个目标，例如一个房间里的所有灯。其**触发时机（Trigger when）**选项决定它是每次其中一个目标变化时都响应、只在第一个变化时响应，还是在所有目标都发生变化后响应一次。详情请参阅[自动化目标](/docs/automation/targets/#triggers-each-first-and-all)。要排除某些目标，例如房间里的一个移动传感器，请参阅[排除目标](/docs/automation/targets/#excluding-targets)。
+一个触发器也可以监视多个目标，例如一个房间里的所有灯。其**触发时机（Trigger when）**选项决定它是每次其中一个目标变化时都响应、只在第一个变化时响应，还是在所有目标都发生变化后响应一次。详情请参阅[自动化目标](/home-assistant/docs/automation/targets/#triggers-each-first-and-all)。要排除某些目标，例如房间里的一个移动传感器，请参阅[排除目标](/home-assistant/docs/automation/targets/#excluding-targets)。
 
-要只在两件事都为真时才启动自动化，请为每个变化添加一个触发器，并为这两件事各添加一个条件。有关示例，请参阅[当两件事必须都为真时](/docs/automation/how-automations-react-to-changes/#when-two-things-must-both-be-true)。
+要只在两件事都为真时才启动自动化，请为每个变化添加一个触发器，并为这两件事各添加一个条件。有关示例，请参阅[当两件事必须都为真时](/home-assistant/docs/automation/how-automations-react-to-changes/#when-two-things-must-both-be-true)。
 
 <a id="multiple-triggers"></a>
 <a id="multiple-entity-ids-for-the-same-trigger"></a>
@@ -87,11 +87,11 @@ Home Assistant 会为这些选择创建并管理所需的触发器 ID。
 
 要设置特定的触发器 ID，可以[从用户界面编辑该 ID](#editing-the-id-of-a-trigger-from-the-ui)，或在 YAML 中修改 `id`。
 如果省略 ID，Home Assistant 会使用触发器在触发器列表中的位置。
-您可以在[由触发器触发](/conditions/trigger/)条件和动作中引用该 `id`。
+您可以在[由触发器触发](/home-assistant/conditions/trigger/)条件和动作中引用该 `id`。
 ID 不必唯一。
 要在一个条件中检查多个触发器，请在**由触发器触发**条件中选择所有这些触发器，而不是给它们相同的 ID。
 如果触发器共享一个 ID，编辑器会显示警告并提供修复选项。
-详情请参阅[由触发器触发](/conditions/trigger/#good-to-know)。
+详情请参阅[由触发器触发](/home-assistant/conditions/trigger/#good-to-know)。
 
 触发器 ID 允许您创建一个包含多个动作的自动化，每个动作依赖于不同的触发器。
 动作通过触发器 ID 与触发器关联，只有当该触发器响应时才会运行。
@@ -117,11 +117,11 @@ automation:
 
 ### 触发器变量
 
-触发器有两种不同类型的变量可用。它们的工作方式都类似于[脚本中的变量](/building-blocks/variables/)。
+触发器有两种不同类型的变量可用。它们的工作方式都类似于[脚本中的变量](/home-assistant/building-blocks/variables/)。
 
-第一种变体允许您定义在触发器响应时设置的变量。这些变量可以使用模板，并且可以访问[the `trigger` 变量](/docs/automation/trigger-data/#trigger-properties)。
+第一种变体允许您定义在触发器响应时设置的变量。这些变量可以使用模板，并且可以访问[the `trigger` 变量](/home-assistant/docs/automation/trigger-data/#trigger-properties)。
 
-第二种变体是设置在附加触发器时（当触发器可以包含模板值时）可用的变量。这些变量在自动化级别使用 `trigger_variables` 键定义。这些变量只能包含[受限模板](/docs/templating/limited-templates/)。如果模板的值发生变化，触发器不会重新应用。触发器变量是一项旨在支持在触发器中使用蓝图输入的功能。
+第二种变体是设置在附加触发器时（当触发器可以包含模板值时）可用的变量。这些变量在自动化级别使用 `trigger_variables` 键定义。这些变量只能包含[受限模板](/home-assistant/docs/templating/limited-templates/)。如果模板的值发生变化，触发器不会重新应用。触发器变量是一项旨在支持在触发器中使用蓝图输入的功能。
 
 ```yaml
 automation:
@@ -140,45 +140,45 @@ automation:
 
 每个触发器都有一个类型，取决于触发器的目标，通常对应于目标的 {% term domain %}。
 
-有关所有集成中每个触发器的概览，请参阅[触发器参考](/triggers/)。
+有关所有集成中每个触发器的概览，请参阅[触发器参考](/home-assistant/triggers/)。
 
 <a id="event-trigger"></a>
 
 ### 手动事件接收触发器
 
-有关**手动事件接收**触发器的设置步骤、YAML 选项和示例，请参阅[手动事件接收触发器](/triggers/event/)。
+有关**手动事件接收**触发器的设置步骤、YAML 选项和示例，请参阅[手动事件接收触发器](/home-assistant/triggers/event/)。
 
 ### 地理位置触发器
 
-有关地理位置触发器的设置步骤、YAML 选项和示例，请参阅[地理位置触发器](/triggers/geo_location/)。
+有关地理位置触发器的设置步骤、YAML 选项和示例，请参阅[地理位置触发器](/home-assistant/triggers/geo_location/)。
 
 ### Home Assistant 触发器
 
-有关 Home Assistant 触发器的设置步骤、YAML 选项和示例，请参阅 [Home Assistant 触发器](/triggers/homeassistant/)。
+有关 Home Assistant 触发器的设置步骤、YAML 选项和示例，请参阅 [Home Assistant 触发器](/home-assistant/triggers/homeassistant/)。
 
 ### MQTT 触发器
 
-有关 MQTT 触发器的设置步骤、YAML 选项和示例，请参阅 [MQTT 触发器](/triggers/mqtt/)。
+有关 MQTT 触发器的设置步骤、YAML 选项和示例，请参阅 [MQTT 触发器](/home-assistant/triggers/mqtt/)。
 
 <a id="numeric-state-trigger"></a>
 
 ### 数值状态越过阈值触发器
 
-有关**数值状态越过阈值**触发器的设置步骤、YAML 选项和示例，请参阅[数值状态越过阈值触发器](/triggers/numeric_state/)。
+有关**数值状态越过阈值**触发器的设置步骤、YAML 选项和示例，请参阅[数值状态越过阈值触发器](/home-assistant/triggers/numeric_state/)。
 
 ### 语句触发器
 
-有关**语句**触发器的设置步骤、YAML 选项和示例，请参阅[语句触发器](/triggers/conversation/)。
+有关**语句**触发器的设置步骤、YAML 选项和示例，请参阅[语句触发器](/home-assistant/triggers/conversation/)。
 
 #### 语句通配符
 
-有关通配符语法和示例，请参阅[语句通配符](/triggers/conversation/#sentence-wildcards)。
+有关通配符语法和示例，请参阅[语句通配符](/home-assistant/triggers/conversation/#sentence-wildcards)。
 
 <a id="state-trigger"></a>
 
 ### 状态改变触发器
 
-有关**状态改变**触发器的设置步骤、YAML 选项和示例，请参阅[状态改变触发器](/triggers/state/)。
+有关**状态改变**触发器的设置步骤、YAML 选项和示例，请参阅[状态改变触发器](/home-assistant/triggers/state/)。
 
 ### 太阳触发器
 
@@ -186,12 +186,12 @@ automation:
 
 在太阳落山或升起时响应，即太阳高度角达到 0° 时。
 
-在自动化编辑器中，使用**日落**或**日出**触发器。有关设置步骤和选项，请参阅[日落](/triggers/sun.sunset/)和[日出](/triggers/sun.sunrise/)。以下 YAML 使用的是较旧的 `sun` 触发器，它仍然有效。
+在自动化编辑器中，使用**日落**或**日出**触发器。有关设置步骤和选项，请参阅[日落](/home-assistant/triggers/sun.sunset/)和[日出](/home-assistant/triggers/sun.sunrise/)。以下 YAML 使用的是较旧的 `sun` 触发器，它仍然有效。
 
 可以提供一个可选的时间偏移量，让它在太阳事件之前或之后的设定时间响应（例如，日落前 45 分钟）。负值使其在日出或日落之前响应，正值使其在之后响应。偏移量需要以秒数或 hh:mm:ss 格式指定。
 
 {% tip %}
-由于暮光（twilight）的持续时间在一年中有所不同，如果要在暮色或黎明期间启动自动化，请使用[黄昏（Dusk）](/triggers/sun.dusk/)、[黎明（Dawn）](/triggers/sun.dawn/)或[太阳高度角越过阈值](/triggers/sun.elevation_crossed_threshold/)触发器，而不是带时间偏移的日落或日出触发器。
+由于暮光（twilight）的持续时间在一年中有所不同，如果要在暮色或黎明期间启动自动化，请使用[黄昏（Dusk）](/home-assistant/triggers/sun.dusk/)、[黎明（Dawn）](/home-assistant/triggers/sun.dawn/)或[太阳高度角越过阈值](/home-assistant/triggers/sun.elevation_crossed_threshold/)触发器，而不是带时间偏移的日落或日出触发器。
 {% endtip %}
 
 ```yaml
@@ -208,7 +208,7 @@ automation:
 
 有时您可能希望对自动化进行比简单的日落或日出更精细的控制，并指定太阳的精确高度角。这可用于将自动化分层，使其随着太阳在地平线上降低甚至低于地平线后依次发生。当“日落”事件发生时室外还不够暗，而您希望自动化在精确的太阳角度下（而不是时间偏移）稍后运行时，这也很有用，例如打开室外照明。对于大多数旨在在暮色或黎明期间运行的自动化，0° 到 -6° 之间的数值是合适的。
 
-在自动化编辑器中，使用[太阳高度角越过阈值](/triggers/sun.elevation_crossed_threshold/)触发器。在 YAML 中，您也可以对 `sun.sun` 的高度角使用**数值状态越过阈值**触发器，如下例所示，它使用 -4°：
+在自动化编辑器中，使用[太阳高度角越过阈值](/home-assistant/triggers/sun.elevation_crossed_threshold/)触发器。在 YAML 中，您也可以对 `sun.sun` 的高度角使用**数值状态越过阈值**触发器，如下例所示，它使用 -4°：
 
 ```yaml
 automation:
@@ -240,29 +240,29 @@ automation:
 
 ### 标签触发器
 
-有关**标签**触发器的设置步骤、YAML 选项和示例，请参阅[标签触发器](/triggers/tag/)。
+有关**标签**触发器的设置步骤、YAML 选项和示例，请参阅[标签触发器](/home-assistant/triggers/tag/)。
 
 ### 模板触发器
 
-有关**模板**触发器的设置步骤、YAML 选项和示例，请参阅[模板触发器](/triggers/template/)。
+有关**模板**触发器的设置步骤、YAML 选项和示例，请参阅[模板触发器](/home-assistant/triggers/template/)。
 
 ### 时间模式触发器
 
-有关**时间模式**触发器的设置步骤、YAML 选项和示例，请参阅[时间模式触发器](/triggers/time_pattern/)。
+有关**时间模式**触发器的设置步骤、YAML 选项和示例，请参阅[时间模式触发器](/home-assistant/triggers/time_pattern/)。
 
 ### 时间触发器
 
-有关时间触发器的设置步骤、YAML 选项和示例，请参阅[时间触发器](/triggers/time/)。
+有关时间触发器的设置步骤、YAML 选项和示例，请参阅[时间触发器](/home-assistant/triggers/time/)。
 
 ### Webhook 触发器
 
-有关 **Webhook** 触发器的设置步骤、YAML 选项和示例，请参阅 [Webhook 触发器](/triggers/webhook/)。
+有关 **Webhook** 触发器的设置步骤、YAML 选项和示例，请参阅 [Webhook 触发器](/home-assistant/triggers/webhook/)。
 
 ### 地理位置区域触发器
 
-当实体进入或离开地理位置区域（zone）时，地理位置区域触发器会响应。实体可以是[person](/integrations/person/)或[device tracker](/integrations/device_tracker/)。
+当实体进入或离开地理位置区域（zone）时，地理位置区域触发器会响应。实体可以是[person](/home-assistant/integrations/person/)或[device tracker](/home-assistant/integrations/device_tracker/)。
 
-在自动化编辑器中，使用**进入地理位置区域**或**离开地理位置区域**触发器。有关设置步骤和选项，请参阅[进入地理位置区域](/triggers/zone.entered/)和[离开地理位置区域](/triggers/zone.left/)。以下 YAML 使用的是较旧的 `zone` 触发器，它仍然有效。
+在自动化编辑器中，使用**进入地理位置区域**或**离开地理位置区域**触发器。有关设置步骤和选项，请参阅[进入地理位置区域](/home-assistant/triggers/zone.entered/)和[离开地理位置区域](/home-assistant/triggers/zone.left/)。以下 YAML 使用的是较旧的 `zone` 触发器，它仍然有效。
 
 ```yaml
 automation:
@@ -296,7 +296,7 @@ automation:
       at: "15:32:00"
 ```
 
-触发器也可以基于[受限模板](/docs/templating/limited-templates/)或蓝图输入来禁用。Home Assistant 在设置触发器时会评估这些：加载自动化时、重新加载自动化时，以及打开自动化时。在此期间它们不会更新。
+触发器也可以基于[受限模板](/home-assistant/docs/templating/limited-templates/)或蓝图输入来禁用。Home Assistant 在设置触发器时会评估这些：加载自动化时、重新加载自动化时，以及打开自动化时。在此期间它们不会更新。
 
 ```yaml
 blueprint:
@@ -327,7 +327,7 @@ triggers:
 ## 合并触发器列表
 
 {% note %}
-此功能需要 Home Assistant 2024.10 或更高版本。如果在蓝图中使用此功能，请将蓝图的 `min_version` 设置为至少此版本。详情请参阅[蓝图模式文档](/docs/blueprint/schema/#min_version)。
+此功能需要 Home Assistant 2024.10 或更高版本。如果在蓝图中使用此功能，请将蓝图的 `min_version` 设置为至少此版本。详情请参阅[蓝图模式文档](/home-assistant/docs/blueprint/schema/#min_version)。
 {% endnote %}
 
 在某些情况下，例如使用带有触发器选择器的蓝图时，您可能需要将第二个触发器列表插入到主触发器列表中。您可以通过在主触发器列表中添加一个仅包含 `triggers` 键的字典来实现，该键的值包含第二个触发器列表。这些随后会被展平为单个触发器列表。例如：
@@ -351,7 +351,7 @@ triggers:
 
 ## 从用户界面编辑触发器的 ID
 
-触发器 ID 是自动创建的，因此您无需自己设置。如果您希望通过自己选择的名称来引用触发器，例如在[由触发器触发](/conditions/trigger/)条件中、在模板中作为 `trigger.id`、在 YAML 中作为 `id`，则可以设置自己的 ID。
+触发器 ID 是自动创建的，因此您无需自己设置。如果您希望通过自己选择的名称来引用触发器，例如在[由触发器触发](/home-assistant/conditions/trigger/)条件中、在模板中作为 `trigger.id`、在 YAML 中作为 `id`，则可以设置自己的 ID。
 
 1. 前往 {% my automations title="**设置** > **自动化与场景**" %}，并打开该自动化。
 2. 在**当（When）**部分，在触发器右侧选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**编辑 ID**。

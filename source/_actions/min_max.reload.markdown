@@ -7,7 +7,7 @@ related_actions:
   - homeassistant.reload_all
 ---
 
-使用此操作可以从 YAML 重新加载您的 [min/max 传感器](/integrations/min_max/)，而无需重启 Home Assistant。在 YAML 配置中修改它们之后运行此操作，更改即可立即生效。
+使用此操作可以从 YAML 重新加载您的 [min/max 传感器](/home-assistant/integrations/min_max/)，而无需重启 Home Assistant。在 YAML 配置中修改它们之后运行此操作，更改即可立即生效。
 
 在 UI 中创建或编辑的 min/max 传感器会在保存时自动更新，因此这些传感器无需使用此操作。
 
@@ -48,7 +48,7 @@ action: |
 - 重新加载会移除您已从配置中删除的 min/max 传感器，并添加您新添加的传感器。
 - 只有管理员才能运行此操作。
 - 重新加载完成后，Home Assistant 会触发 `event_min_max_reloaded` 事件。
-- 要一步重新加载所有内容，请使用 [Reload all Home Assistant configuration](/actions/homeassistant.reload_all/)。
+- 要一步重新加载所有内容，请使用 [Reload all Home Assistant configuration](/home-assistant/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

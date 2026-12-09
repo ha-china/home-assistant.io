@@ -16,7 +16,7 @@ related:
 
 如果您遇到安装、设置或配置方面的问题，请使用我们的[论坛](https://community.home-assistant.io/)寻求帮助。我们拥有庞大的社区，大家会尽力为您提供帮助。
 
-如果您发现了 bug，请在我们的[跟踪器](/help/#bugs-and-feature-requests)之一中报告。为了帮助您和我们的开发人员快速定位问题，请填写提供的模板。
+如果您发现了 bug，请在我们的[跟踪器](/home-assistant/help/#bugs-and-feature-requests)之一中报告。为了帮助您和我们的开发人员快速定位问题，请填写提供的模板。
 
 ## 查找系统信息
 
@@ -24,7 +24,7 @@ related:
 
 1. 前往 {% my system_health title="**Settings** > **System** > **Repairs**" %}。
 2. 在三个点 {% icon "mdi:dots-vertical" %} 菜单中，选择 **System information**。
-   - 此[系统信息对话框](/more-info/system-health/)会显示您的 Home Assistant 版本、安装类型、操作系统以及其他系统详细信息。
+   - 此[系统信息对话框](/home-assistant/more-info/system-health/)会显示您的 Home Assistant 版本、安装类型、操作系统以及其他系统详细信息。
 3. 要复制系统信息，请在对话框底部选择 **Copy** 按钮。
    
 
@@ -50,24 +50,24 @@ related:
 
 请添加相关集成文档的链接。例如：
 
-- `random` 传感器的问题：[/integrations/random#sensor](/integrations/random#sensor)。
-- `hue` 集成的问题：[/integrations/hue/](/integrations/hue/)。
+- `random` 传感器的问题：[/integrations/random#sensor](/home-assistant/integrations/random#sensor)。
+- `hue` 集成的问题：[/integrations/hue/](/home-assistant/integrations/hue/)。
 
 ### 诊断信息
 
-建议在提交问题报告时一并上传[诊断文件](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，以便更快地分类和定位问题。
+建议在提交问题报告时一并上传[诊断文件](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，以便更快地分类和定位问题。
 生成的诊断文件中包含的信息已经过脱敏处理，以避免泄露任何敏感信息，同时仍能帮助开发人员修复问题。
 
 ### 与问题相关的 `configuration.yaml` 条目
 
-为了排除配置问题，并让开发人员能够快速测试（或许还能重现）您的问题，请添加 {% term "`configuration.yaml`" %} 文件中的相关部分。该文件位于您的[配置文件夹](/docs/configuration/)中。
+为了排除配置问题，并让开发人员能够快速测试（或许还能重现）您的问题，请添加 {% term "`configuration.yaml`" %} 文件中的相关部分。该文件位于您的[配置文件夹](/home-assistant/docs/configuration/)中。
 
 ```yaml
 sensor:
   - platform: random
 ```
 
-请确保不要发布您的用户名、密码、API 密钥、访问令牌或其他[机密信息](/docs/configuration/secrets/)。
+请确保不要发布您的用户名、密码、API 密钥、访问令牌或其他[机密信息](/home-assistant/docs/configuration/secrets/)。
 
 ### 回溯和日志信息（如适用）
 
@@ -78,11 +78,11 @@ Traceback (most recent call last):
 ...
 ```
 
-在某些情况下，还需要[启用调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)以获取详细的日志来对问题进行分类。
+在某些情况下，还需要[启用调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)以获取详细的日志来对问题进行分类。
 启用此功能后，Home Assistant 将记录大量关于该集成的细粒度信息。这有助于调试和修复问题。
 与诊断信息不同，调试日志不会自动脱敏。请确保只包含您认为与问题相关的部分。
 
-[下载日志](/integrations/logger/#viewing-logs)，查看是否有与您的集成相关的错误。
+[下载日志](/home-assistant/integrations/logger/#viewing-logs)，查看是否有与您的集成相关的错误。
 
 ### 其他信息
 

@@ -5,7 +5,7 @@ ha_release: 2024.12
 ha_domain: music_assistant
 ---
 
-**Music Assistant**（MA）{% term integration %} 允许你将 Home Assistant 连接到 [Music Assistant Server](https://www.music-assistant.io/)。配置完成后，所有 [MA 播放器](https://www.music-assistant.io/player-support/) 都会显示为 Home Assistant 的[媒体播放器实体](/integrations/media_player/)。媒体播放器可以让你控制媒体播放并查看当前正在播放的项目。
+**Music Assistant**（MA）{% term integration %} 允许你将 Home Assistant 连接到 [Music Assistant Server](https://www.music-assistant.io/)。配置完成后，所有 [MA 播放器](https://www.music-assistant.io/player-support/) 都会显示为 Home Assistant 的[媒体播放器实体](/home-assistant/integrations/media_player/)。媒体播放器可以让你控制媒体播放并查看当前正在播放的项目。
 
 ## 前提条件
 
@@ -44,7 +44,7 @@ ha_domain: music_assistant
 根据播放器提供方的不同，还支持其他平台：[Number、Select、Sensor、Switch、Text](#player-options)。
 
 
-Music Assistant 播放器实体支持所有 Home Assistant [媒体播放器控制动作](/integrations/media_player/#media-control-actions)。仪表盘显示实体仅支持媒体播放、媒体浏览和关闭。
+Music Assistant 播放器实体支持所有 Home Assistant [媒体播放器控制动作](/home-assistant/integrations/media_player/#media-control-actions)。仪表盘显示实体仅支持媒体播放、媒体浏览和关闭。
 
 如果使用 `media_player.play_media`，请注意 `media_content_id` 载荷可以是以下任意一种：
 
@@ -53,11 +53,11 @@ Music Assistant 播放器实体支持所有 Home Assistant [媒体播放器控�
 - 流媒体提供方的 URI。例如 `spotify://artist/12345`。
 - 流媒体提供方的 URL。例如 `https://open.spotify.com/track/31cWPvM99ZHxMl3mdgiw4I`。
 
-`media_player.play_media` 动作会以发出请求的 Home Assistant 用户身份运行（如果其用户名与某个 Music Assistant 用户匹配）。这会影响播放日志条目以及为该用户配置的任何提供方过滤。`media_player.play_media` 动作不允许你选择用户，因此如果你从脚本或自动化中调用它并希望将请求归属于特定用户，请改用 Music Assistant 的 [Play media](/actions/music_assistant.play_media/) 动作并设置其 **Username** 字段。
+`media_player.play_media` 动作会以发出请求的 Home Assistant 用户身份运行（如果其用户名与某个 Music Assistant 用户匹配）。这会影响播放日志条目以及为该用户配置的任何提供方过滤。`media_player.play_media` 动作不允许你选择用户，因此如果你从脚本或自动化中调用它并希望将请求归属于特定用户，请改用 Music Assistant 的 [Play media](/home-assistant/actions/music_assistant.play_media/) 动作并设置其 **Username** 字段。
 
 如果使用 `media_player.browse_media`，则 `media_content_id` 载荷必须是 `library://artist/1`、`library://album/20` 或 `spotify://album/5zj4Ej0FrlJQaSo0d6cttH` 形式的 URI。URI 所指的项目类型必须是专辑或艺术家。
 
-例如，这些 URI 可以从 [Get library items](/actions/music_assistant.get_library/) 或 [Search Music Assistant](/actions/music_assistant.search/) 动作的输出中获取，也可以从 Home Assistant 的 `media_player.browse_media` 动作中获取。
+例如，这些 URI 可以从 [Get library items](/home-assistant/actions/music_assistant.get_library/) 或 [Search Music Assistant](/home-assistant/actions/music_assistant.search/) 动作的输出中获取，也可以从 Home Assistant 的 `media_player.browse_media` 动作中获取。
 
 流媒体提供方的 URL 可以从该提供方的网页界面获取。
 
@@ -145,7 +145,7 @@ Music Assistant 原生支持[广泛的设备](https://www.music-assistant.io/pla
 
 ##### 解决方法
 
-前往[配置部分](/integrations/music_assistant/#configuration)并安装该集成。
+前往[配置部分](/home-assistant/integrations/music_assistant/#configuration)并安装该集成。
 
 ## 移除集成
 

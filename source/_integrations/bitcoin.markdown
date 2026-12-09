@@ -92,7 +92,7 @@ Currency:
 
 ## 故障排除
 
-如果这里的提示都无法解决您的问题，欢迎[提交 bug](https://github.com/home-assistant/core/issues/new?template=bug_report.yml&integration_name=Bitcoin&integration_link=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fbitcoin)，并确保附上[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+如果这里的提示都无法解决您的问题，欢迎[提交 bug](https://github.com/home-assistant/core/issues/new?template=bug_report.yml&integration_name=Bitcoin&integration_link=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Fbitcoin)，并确保附上[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
 
 ### 无法设置集成
 

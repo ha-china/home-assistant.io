@@ -49,7 +49,7 @@ availability_mode:
    type: string
    default: latest
 command_template:
-  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于生成发送到 `command_topic` 的有效载荷。
+  description: 定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于生成发送到 `command_topic` 的有效载荷。
   required: false
   type: template
 command_topic:
@@ -62,11 +62,11 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 device_class:
-  description: 数字的[类型/类别](/integrations/number/#device-class)。`device_class` 可以为 `null`。
+  description: 数字的[类型/类别](/home-assistant/integrations/number/#device-class)。`device_class` 可以为 `null`。
   required: false
   type: device_class
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在您[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
   required: false
   type: boolean
   default: true
@@ -84,11 +84,11 @@ entity_picture:
   required: false
   type: string
 icon:
-  description: 实体的[图标](/integrations/homeassistant/#icon)。
+  description: 实体的[图标](/home-assistant/integrations/homeassistant/#icon)。
   required: false
   type: icon
 json_attributes_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上收到的消息中提取 JSON 字典。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上收到的消息中提取 JSON 字典。"
   required: false
   type: template
 json_attributes_topic:
@@ -146,7 +146,7 @@ payload_reset:
   type: string
   default: '"None"'
 platform:
-  description: 必须为 `number`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  description: 必须为 `number`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
@@ -173,11 +173,11 @@ unique_id:
   required: false
   type: string
 unit_of_measurement:
-  description: 定义数字的测量单位（如有）。设置 `device_class` 时，单位必须是[该设备类别列出的单位](/integrations/number/#list-of-available-device-classes)之一。`unit_of_measurement` 可以为 `null`。
+  description: 定义数字的测量单位（如有）。设置 `device_class` 时，单位必须是[该设备类别列出的单位](/home-assistant/integrations/number/#list-of-available-device-classes)之一。`unit_of_measurement` 可以为 `null`。
   required: false
   type: string
 value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取值。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取值。"
   required: false
   type: template
 visible_by_default:

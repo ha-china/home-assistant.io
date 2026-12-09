@@ -29,7 +29,7 @@ related_conditions:
    1. 选择设定点必须**高于**、**低于**、**在范围内**还是**在范围外**阈值。
    2. 选择 **Number** 或 **Entity**：
       - **Number**：直接输入固定温度，例如 `20` 表示 20°C。对于**在范围内**或**在范围外**，输入下限和上限。
-      - **Entity**：使用传感器实体或[数字辅助元素](/integrations/input_number/)实体作为阈值。你可以将设定点与另一个温度值进行比较，或使用无需编辑自动化即可调整的数字辅助元素。
+      - **Entity**：使用传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体作为阈值。你可以将设定点与另一个温度值进行比较，或使用无需编辑自动化即可调整的数字辅助元素。
 7. 在 **Unit** 下，选择用于阈值比较的温度单位（°C 或 °F）。
 8. 在 **Condition passes if** 下（见[行为](#behavior-with-multiple-targets)），选择 **Any** 或 **All**。
 9. 在 **For at least** 下，设置恒温器必须处于阈值状态多长时间后条件才通过。保留为零则立即通过。
@@ -142,7 +142,7 @@ behavior:
   default: any
 for:
   description: >
-    恒温器必须持续满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
+    恒温器必须持续满足阈值多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -157,7 +157,7 @@ for:
 - 目标恒温器必须在其被检查的模式下支持目标温度。
 - 目标恒温器必须向 Home Assistant 公开目标温度属性。
 - 在具有双设定点的 **Heat/Cool** 模式下，目标恒温器必须公开单个目标温度属性。
-- 此条件检查恒温器的*目标温度*设定点，而不是房间中的实际测量温度。要响应测量温度，请改用[温度值](/conditions/temperature.is_value/)条件。
+- 此条件检查恒温器的*目标温度*设定点，而不是房间中的实际测量温度。要响应测量温度，请改用[温度值](/home-assistant/conditions/temperature.is_value/)条件。
 {% include conditions/unavailable_targets.md entities="thermostats" %}
 - 对于支持双设定点的 heat-cool 模式恒温器，此条件检查单个目标温度属性。
 

@@ -9,7 +9,7 @@ ha_domain: slimproto
 {% include integrations/config_flow.md %}
 
 {% note %}
-此集成直接与运行 "SLIM" 协议的播放器通信，实际上是将 Home Assistant 变成媒体服务器，因此您不需要像 Logitech Media Server 或 Roon 这样的外部媒体服务器。这意味着您想播放的媒体可以在 Home Assistant 本身中获取，例如通过 [Radio Browser](/integrations/radio_browser) 集成或自定义的 [Music Assistant](https://github.com/music-assistant/hass-music-assistant) 集成。
+此集成直接与运行 "SLIM" 协议的播放器通信，实际上是将 Home Assistant 变成媒体服务器，因此您不需要像 Logitech Media Server 或 Roon 这样的外部媒体服务器。这意味着您想播放的媒体可以在 Home Assistant 本身中获取，例如通过 [Radio Browser](/home-assistant/integrations/radio_browser) 集成或自定义的 [Music Assistant](https://github.com/music-assistant/hass-music-assistant) 集成。
 {% endnote %}
 
 ## 仅支持基本功能

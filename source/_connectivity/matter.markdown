@@ -20,7 +20,7 @@ Matter 产品在本地运行，并始终支持本地控制，设备控制无需�
 
 Home Assistant 在 Matter 生态系统中是一个所谓的“_控制器_”，这意味着它可以控制基于 Matter 的设备。其他 Matter 控制器的例子包括 Google Nest 产品、Apple HomePod 音箱、Samsung SmartThings Station，以及一些较新的 Amazon Echo 设备。
 
-本页将介绍 Matter 是什么、它与 Thread 的关系，以及 Matter 设备如何同时与多个平台协同工作。要添加 Matter 设备，请参阅[将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant)。
+本页将介绍 Matter 是什么、它与 Thread 的关系，以及 Matter 设备如何同时与多个平台协同工作。要添加 Matter 设备，请参阅[将 Matter 设备添加到 Home Assistant](/home-assistant/integrations/matter/#adding-a-matter-device-to-home-assistant)。
 
 ## Thread 与 Matter 有什么关系？
 
@@ -28,11 +28,11 @@ Home Assistant 在 Matter 生态系统中是一个所谓的“_控制器_”，�
 
 下图展示了 {% term Matter %}、{% term Thread %} 和边界路由器的整体格局。Thread 边界路由器将流量从 Thread 网络中的设备转发到该网络之外的设备。
 
-![image](/images/integrations/matter/matter_thread_infographic.png)
+![image](/home-assistant/images/integrations/matter/matter_thread_infographic.png)
 
 图片来自 Thread Group 的 [Thread Smart Home Fact Sheet](https://www.threadgroup.org/support#Resources)。
 
-有关 Thread 的更多信息，请参阅 [Thread](/connectivity/thread/)。
+有关 Thread 的更多信息，请参阅 [Thread](/home-assistant/connectivity/thread/)。
 
 ### Thread 设备不一定支持 Matter
 
@@ -52,4 +52,4 @@ Home Assistant 在 Matter 生态系统中是一个所谓的“_控制器_”，�
 
 Matter 的一大特性是所谓的 _Multi Fabric_ 功能：你可以将同一设备加入多个控制器。例如，同时将其添加到 Google Home、Apple Home 和 Home Assistant。该标准规定，每个设备应至少能够同时支持 5 个不同的 fabric。
 
-对于 Home Assistant 提供原生集成（带本地 API）的设备，Matter 可能不是最佳选择。Matter 作为一种通用标准，可能不具备产品专属协议所提供的细节功能。一个很好的例子是 Philips Hue：通过 Matter 通信只能提供对灯具的基本控制，而官方的 [Hue 集成](/integrations/hue)则带来了所有 Hue 独有的功能，例如（动态）场景或娱乐模式。
+对于 Home Assistant 提供原生集成（带本地 API）的设备，Matter 可能不是最佳选择。Matter 作为一种通用标准，可能不具备产品专属协议所提供的细节功能。一个很好的例子是 Philips Hue：通过 Matter 通信只能提供对灯具的基本控制，而官方的 [Hue 集成](/home-assistant/integrations/hue)则带来了所有 Hue 独有的功能，例如（动态）场景或娱乐模式。

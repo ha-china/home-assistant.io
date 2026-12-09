@@ -19,7 +19,7 @@ related_functions:
 
 `timedelta` 模板函数根据天数、小时、分钟和秒等数值创建 timedelta 对象。这会生成一个时长，你可以将其与 {% term datetime %} 对象相加或相减，以计算未来或过去的时间。
 
-每当你需要将时间偏移特定数量时，`timedelta` 就是表达该数量的方式。例如，你可能想检查传感器在过去 10 分钟内是否发生了变化、计算 2 小时后是什么时间，或者判断某个事件是否发生在 3 天之前。你可以先创建一个具有所需时长的 timedelta，然后将其与 [`now`](/template-functions/now/) 这样的 datetime 相加或相减。如果你需要从 ISO 8601 字符串而不是数值解析时长，请使用 [`as_timedelta`](/template-functions/as_timedelta/)。
+每当你需要将时间偏移特定数量时，`timedelta` 就是表达该数量的方式。例如，你可能想检查传感器在过去 10 分钟内是否发生了变化、计算 2 小时后是什么时间，或者判断某个事件是否发生在 3 天之前。你可以先创建一个具有所需时长的 timedelta，然后将其与 [`now`](/home-assistant/template-functions/now/) 这样的 datetime 相加或相减。如果你需要从 ISO 8601 字符串而不是数值解析时长，请使用 [`as_timedelta`](/home-assistant/template-functions/as_timedelta/)。
 
 {% include template_functions/usage.md %}
 
@@ -93,7 +93,7 @@ weeks:
 
 ## 时长的加减
 
-最常见的用法是将 timedelta 与 [`now`](/template-functions/now/) 相加或相减，以计算过去或未来的时间。
+最常见的用法是将 timedelta 与 [`now`](/home-assistant/template-functions/now/) 相加或相减，以计算过去或未来的时间。
 
 {% example %}
 template: '{{ now() - timedelta(hours=1) }}'

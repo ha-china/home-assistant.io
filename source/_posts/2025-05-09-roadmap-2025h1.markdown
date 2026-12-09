@@ -9,13 +9,13 @@ comments: true
 categories: Announcements Roadmap
 og_image: /images/blog/2025-05-roadmap-2025h1/art.jpg
 ---
-<img alt="Devices, Automations, Dashboards, Voice & Music, Frontend" src="/images/blog/2025-05-roadmap-2025h1/roadmap-2025-cover.png" class='no-shadow'/>
+<img alt="Devices, Automations, Dashboards, Voice & Music, Frontend" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/roadmap-2025-cover.png" class='no-shadow'/>
 
-距离我们发布 Home Assistant 的[首份路线图](/blog/2024/06/12/roadmap-2024h1/)已经过去一年了，是时候发布今年的第一次更新了！在 2025 年，我们将延续让 Home Assistant 对您家中的每个人都更易于使用的方向，并更进一步，让智能家居更加直观、主动和用户友好。🚀
+距离我们发布 Home Assistant 的[首份路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/)已经过去一年了，是时候发布今年的第一次更新了！在 2025 年，我们将延续让 Home Assistant 对您家中的每个人都更易于使用的方向，并更进一步，让智能家居更加直观、主动和用户友好。🚀
 
 这一切的核心是帮助 Home Assistant 在上下文中理解设备，并通过一个名为 Device Database 的新项目，对每一款与 Home Assistant 兼容的设备进行编目。我们将以 Home Assistant 的方式来实现——借助我们社区的力量和集体智慧。（……但这还不是全部！路线图还涵盖了我们计划投入精力的许多产品领域，从自动化到语音再到仪表盘，[以及更多](#and-thats-not-all-for-this-year)！）
 
-如果您对我们的路线图还不熟悉，或者好奇它们如何指导 Home Assistant 的开发，请务必阅读[我们对 Home Assistant 路线图的介绍](/blog/2024/06/12/roadmap-introduction/)。一如既往，您的反馈对我们极其宝贵，欢迎在评论中分享您的想法。
+如果您对我们的路线图还不熟悉，或者好奇它们如何指导 Home Assistant 的开发，请务必阅读[我们对 Home Assistant 路线图的介绍](/home-assistant/blog/2024/06/12/roadmap-introduction/)。一如既往，您的反馈对我们极其宝贵，欢迎在评论中分享您的想法。
 <!-- TOC -->
 
 - [一年之路](#one-year-on-the-road)
@@ -30,9 +30,9 @@ og_image: /images/blog/2025-05-roadmap-2025h1/art.jpg
 <!--more-->
 ## 一年之路
 
-去年，我们发布了[首份路线图](/blog/2024/06/12/roadmap-2024h1/)——它不仅仅是纸上的计划。它标志着 Home Assistant 新篇章的开启：我们明确了方向，设定了雄心勃勃的目标，并邀请整个社区与我们同行。
+去年，我们发布了[首份路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/)——它不仅仅是纸上的计划。它标志着 Home Assistant 新篇章的开启：我们明确了方向，设定了雄心勃勃的目标，并邀请整个社区与我们同行。
 
-在 [2024 年](/blog/2024/06/12/roadmap-2024h1/)，我们专注于打造一个具有高"家庭认可度"（Home Approval Factor）的智能家居：帮助智能家居的维护者和居住者无需成为专家，就能从 Home Assistant 中获得更多价值。为此，我们改进了家庭所有成员都会接触到的触点，例如自动化、仪表盘和语音交互，同时为我们的高级用户和管理员保留了平台的强大功能与深度。
+在 [2024 年](/home-assistant/blog/2024/06/12/roadmap-2024h1/)，我们专注于打造一个具有高"家庭认可度"（Home Approval Factor）的智能家居：帮助智能家居的维护者和居住者无需成为专家，就能从 Home Assistant 中获得更多价值。为此，我们改进了家庭所有成员都会接触到的触点，例如自动化、仪表盘和语音交互，同时为我们的高级用户和管理员保留了平台的强大功能与深度。
 
 真正的挑战在于从零开始构建一份路线图。这不仅意味着要仔细梳理并确定每一项功能请求的优先级，还要提高透明度，在组织内部和社区中建立对路线图的信任，使其成为能够指导项目发展的灯塔。得益于全球社区的反馈、热情和贡献，我们取得了巨大的进步。在过去一年里，我们解决了一些最大的痛点，例如拖放式仪表盘的改进、自动化分组、标准化的语音助手硬件、更好的自动备份等等。
 
@@ -46,11 +46,11 @@ og_image: /images/blog/2025-05-roadmap-2025h1/art.jpg
 
 Home Assistant 为我们的管理员提供了所有的构建模块，让他们可以随心所欲地构建任何东西，尽情发挥想象力。更棒的是，得益于我们去年所做的改进，这一切比以往任何时候都更容易！然而，这也是一张白纸的诅咒。为小众问题发明有趣且高度个性化的解决方案是 Home Assistant 的一大魅力，但有时，维护智能家居可能是一件苦差事——并非每个问题都需要重新发明轮子。
 
-现实情况是，根据我们的[社区调查](/blog/2025/04/16/state-of-the-open-home-recap/#research)，在长期使用 Home Assistant 的用户中，只有 46% 的伴侣和仅 27% 的孩子会直接与 Home Assistant 交互。这是一个巨大的差距，也凸显了一个更广泛的挑战：即使是最有经验的智能家居管理员，也不一定能完全了解家庭的需求。他们可能直到出了问题才意识到什么会有帮助。而且，期望每个人都是万事通也是不合理的——从自动化到仪表盘，再到新用户的引导。
+现实情况是，根据我们的[社区调查](/home-assistant/blog/2025/04/16/state-of-the-open-home-recap/#research)，在长期使用 Home Assistant 的用户中，只有 46% 的伴侣和仅 27% 的孩子会直接与 Home Assistant 交互。这是一个巨大的差距，也凸显了一个更广泛的挑战：即使是最有经验的智能家居管理员，也不一定能完全了解家庭的需求。他们可能直到出了问题才意识到什么会有帮助。而且，期望每个人都是万事通也是不合理的——从自动化到仪表盘，再到新用户的引导。
 
 ## 从共享智慧到集体智慧
 
-<p class='img'><img alt="wisdom spread across social, chats, and videos" src="/images/blog/2025-05-roadmap-2025h1/shared-wisdom.jpg"/></p>
+<p class='img'><img alt="wisdom spread across social, chats, and videos" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/shared-wisdom.jpg"/></p>
 
 现在，如果一位智能家居管理员想要改进自己的配置，他们必须四处搜寻——翻遍我们的社区论坛、GitHub 仓库、Reddit 帖子、YouTube 视频、Discord 聊天……应有尽有——试图找到适用于自己特定情况的技巧和窍门。你们每天都在彼此分享令人惊叹的智慧，但其中很多内容是分散的、短暂的，或者需要大量定制才能应用。
 
@@ -58,7 +58,7 @@ Home Assistant 为我们的管理员提供了所有的构建模块，让他们�
 
 如果 Home Assistant 能够从我们社区的最佳创意中学习，并利用这些知识主动提出改进建议，会怎样？如果它能够根据其他人在类似情况下的做法来引导用户，又会怎样？这就是我们努力实现的愿景：利用集体智慧来驱动一个真正智能的家居。
 
-<p class='img'><img alt="organized shared wisdom is collective intelligence" src="/images/blog/2025-05-roadmap-2025h1/collective-intelligence.jpg"/></p>
+<p class='img'><img alt="organized shared wisdom is collective intelligence" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/collective-intelligence.jpg"/></p>
 
 为了实现这一目标，Home Assistant 需要*理解*家中有什么。每个家庭里都有人、空间和设备。今年，我们将从帮助 Home Assistant 从以下两个方面理解设备开始：（1）**上下文**：每个设备是什么以及如何使用；（2）**信息**：每一款与 Home Assistant 兼容的设备以及它的支持情况。
 
@@ -66,7 +66,7 @@ Home Assistant 为我们的管理员提供了所有的构建模块，让他们�
 
 如今，Home Assistant 中的大多数设备都以一组实体的形式呈现：这里是一个温度传感器，那里是一个开关。这是有意为之的设计——我们希望在配置系统时提供极致的灵活性，并将继续这样做。然而，这并非没有缺点。
 
-<p class='img'><img alt="Fridge as a series of entities" src="/images/blog/2025-05-roadmap-2025h1/devices-without-context.jpg"/></p>
+<p class='img'><img alt="Fridge as a series of entities" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/devices-without-context.jpg"/></p>
 
 例如，我们并不总是知道这些实体共同构成了，比如说，一台冰箱——它本质上是一个自成一体的小房子：它可能有温度传感器、门传感器、一盏灯等等，但 Home Assistant 无法将它们视为房间里的其他传感器或灯。没有这种上下文，Home Assistant 除了让用户从零开始构建自己的仪表盘和自动化之外，能做的并不多。
 
@@ -74,7 +74,7 @@ Home Assistant 为我们的管理员提供了所有的构建模块，让他们�
 
 当我们**将设备置于上下文中**时，一切都会改变。一台冰箱不再仅仅是一列实体——它成为一个真正的设备，可以拥有专属的仪表盘、默认自动化和情境语音命令。
 
-<p class='img'><img alt="Dashboards, Automation and Voice in context" src="/images/blog/2025-05-roadmap-2025h1/device-context.jpg"/></p>
+<p class='img'><img alt="Dashboards, Automation and Voice in context" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/device-context.jpg"/></p>
 
 以下是上下文如何在整个平台上解锁更流畅的体验：
 
@@ -96,19 +96,19 @@ Home Assistant 为我们的管理员提供了所有的构建模块，让他们�
 
 这些数据将在 Home Assistant 和其他 Open Home Foundation 项目中使用和交叉引用，并作为其集成的基础。例如，未来的红外集成理论上可以从数据库中随时可用的红外码中受益。
 
-<p class='img'><img alt="Protocols, device database, feeding choice" src="/images/blog/2025-05-roadmap-2025h1/working-together.png"/></p>
+<p class='img'><img alt="Protocols, device database, feeding choice" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/working-together.png"/></p>
 
 这不是我们能够独自完成的事情。我们依靠全球社区的力量将这一愿景变为现实，并以我们的基础设施、工程努力和合作伙伴关系作为支撑：
 
 - [Open Home Foundation](https://www.openhomefoundation.org/) 将提供框架，帮助我们轻松、安全地收集和协作共享知识。
 - 我们正在与我们的商业合作伙伴 [Nabu Casa](https://www.nabucasa.com/) 合作，打造最可靠的硬件天线，支持更多开放协议，如 Z-Wave、Zigbee、蓝牙等，以扩展 Home Assistant 生态系统。
-- [Works with Home Assistant 认证计划](https://works-with.home-assistant.io/)正在得到加强，以便更容易地为平台找到值得信赖的高质量设备，正如您在过去几个月中可能已经看到的[众多新合作伙伴](/blog/categories/works-with-home-assistant/)的加入。
+- [Works with Home Assistant 认证计划](https://works-with.home-assistant.io/)正在得到加强，以便更容易地为平台找到值得信赖的高质量设备，正如您在过去几个月中可能已经看到的[众多新合作伙伴](/home-assistant/blog/categories/works-with-home-assistant/)的加入。
 
 结果如何？一个没有任何管理员需要独自摸索一切的系统。Home Assistant 可以从社区的集体智慧中汲取养分（而不是像科技巨头那样在未经同意的情况下抓取用户数据），为用户提供建议、引导、适应，并指明正确的方向。
 
 ## 今年还不止这些！
 
-<p class='img'><img alt="Devices, Automations, Dashboards, Voice & Music, Frontend" src="/images/blog/2025-05-roadmap-2025h1/roadmap-2025.png"/></p>
+<p class='img'><img alt="Devices, Automations, Dashboards, Voice & Music, Frontend" src="/home-assistant/images/blog/2025-05-roadmap-2025h1/roadmap-2025.png"/></p>
 
 虽然设备上下文和 Device Database 是今年路线图的主要主题，但这并不意味着我们会放弃其他不契合这些主题的工作。我们将继续改进产品体验的其他部分：
 

@@ -74,11 +74,11 @@ Brand:
 
 以下动作（action）也可用：
 
-- [**set_hvac_mode**](/integrations/climate/#action-set-hvac-mode)（`off`、`heat`、`cool`、`fan_only`）
-- [**目标温度**](/integrations/climate/#action-set-temperature)
-- [**开启/关闭**](/integrations/climate/#action-turn-on)
-- [**风扇模式**](/integrations/climate/#action-set-fan-mode)（`low`、`medium`、`high`）
-- [**摆风模式**](/integrations/climate/#action-set-swing-mode)（`off`、`horizontal`）
+- [**set_hvac_mode**](/home-assistant/integrations/climate/#action-set-hvac-mode)（`off`、`heat`、`cool`、`fan_only`）
+- [**目标温度**](/home-assistant/integrations/climate/#action-set-temperature)
+- [**开启/关闭**](/home-assistant/integrations/climate/#action-turn-on)
+- [**风扇模式**](/home-assistant/integrations/climate/#action-set-fan-mode)（`low`、`medium`、`high`）
+- [**摆风模式**](/home-assistant/integrations/climate/#action-set-swing-mode)（`off`、`horizontal`）
 
 ### 灯光
 

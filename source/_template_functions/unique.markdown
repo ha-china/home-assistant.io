@@ -15,7 +15,7 @@ related_functions:
   - groupby
 ---
 
-`unique` 过滤器从列表中移除重复值，仅保留每个值的第一次出现。与转换为 [`set`](/template-functions/set/) 不同，`unique` 过滤器会保留条目的原始顺序。你还可以基于每个条目的特定属性进行去重。
+`unique` 过滤器从列表中移除重复值，仅保留每个值的第一次出现。与转换为 [`set`](/home-assistant/template-functions/set/) 不同，`unique` 过滤器会保留条目的原始顺序。你还可以基于每个条目的特定属性进行去重。
 
 当你有一个可能包含重复项的列表，并希望在保持顺序不变的情况下移除重复项时，这非常有用。例如，你可能从多个 {% term entities %} 收集状态，想知道存在哪些不同的状态；或者你可能合并多个 {% term devices %} 列表，需要消除重复项。`attribute` 参数在处理对象列表时尤其有用，可以让你按特定属性去重。
 
@@ -80,7 +80,7 @@ output: '["sensor.kitchen_temp", "sensor.bedroom_temp"]'
 ## 需要知道的事项
 
 - 与 Python 的标准行为不同，此过滤器默认不区分大小写。如果你希望 `"On"` 和 `"on"` 被视为不同的值，请传入 `case_sensitive=true`。
-- 返回一个生成器，因此如果你需要多次遍历结果或直接显示它，请将结果通过 [`list`](/template-functions/list/) 进行管道处理。
+- 返回一个生成器，因此如果你需要多次遍历结果或直接显示它，请将结果通过 [`list`](/home-assistant/template-functions/list/) 进行管道处理。
 - 每个值的第一次出现优先，保留列表的原始顺序。
 
 {% include template_functions/try_it.md %}

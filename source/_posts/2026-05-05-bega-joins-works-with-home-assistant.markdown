@@ -9,7 +9,7 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-05-bega/art.webp
 ---
-<img src="/images/blog/2026-05-bega/art.webp" alt="BEGA joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-05-bega/art.webp" alt="BEGA joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
 如何让社区可用的 Works with Home Assistant 认证设备数量几乎翻倍？让 <a href="https://www.bega.com/en/" target="_blank" rel="noopener">BEGA</a> 加入该计划！这家德国公司在建筑设计照明领域深耕超过 75 年，其产品树立了行业标准：如今，他们正把这份专业经验带入你的智能家居。<!--more-->
 
@@ -20,7 +20,7 @@ og_image: /images/blog/2026-05-bega/art.webp
 因为 BEGA 不只是浅尝辄止：他们带来了几乎可以肯定是有史以来单次加入认证设备数量最多的一批：足以让该计划中的认证产品数量几乎翻倍！而且令人印象深刻的不仅是数量。<a href="https://www.bega.com/en/products/light-control/bega-smart/" target="_blank" rel="noopener">BEGA Smart</a>——他们基于 Zigbee 的智能照明系统——灵活、可扩展，并且设计为完全离线运行，无需互联网连接。
 
 <p class='img'>
-<img src="/images/blog/2026-05-bega/image2.webp" alt="BEGA: putting the smart into smart home lighting.">
+<img src="/home-assistant/images/blog/2026-05-bega/image2.webp" alt="BEGA: putting the smart into smart home lighting.">
 BEGA：为智能家居照明注入智慧。
 </p>
 
@@ -42,7 +42,7 @@ BEGA 的高端定位不仅仅体现在美学上。他们对可维修性的承诺
 说到这个话题，如果你想窝在沙发上调暗露台的灯光，或者在外出时确认它们已经关闭，<a href="https://www.nabucasa.com/" target="_blank" rel="noopener">Home Assistant Link</a>（前身为 Home Assistant Cloud）可以帮到你——无论身在何处都能提供安全的远程访问（你的订阅也在为 Works with Home Assistant 计划提供资金支持！）。
 
 <p class='img'>
-<img src="/images/blog/2026-05-bega/image3.webp" alt="The path to enlightenment, with BEGA devices.">
+<img src="/home-assistant/images/blog/2026-05-bega/image3.webp" alt="The path to enlightenment, with BEGA devices.">
 通往启迪之路，与 BEGA 设备同行。
 </p>
 
@@ -83,7 +83,7 @@ BEGA Smart 涵盖了大量室内和室外灯具，包括壁装和吸顶选项，
 
 **这些设备是如何测试的？**
 
-此列表中的所有设备均使用标准的 [Home Assistant Green Hub](/green/) 搭配 [Home Assistant Connect ZBT-2](/connect/zbt-2/) 以及我们的 [Zigbee 集成（ZHA）](/integrations/zha/)进行测试。如果你使用的是其他集线器/天线设置/集成，那也没问题，但我们以这些设备为测试基准，因为它们是我们团队在本生态系统中进行认证的最有效方式。
+此列表中的所有设备均使用标准的 [Home Assistant Green Hub](/home-assistant/green/) 搭配 [Home Assistant Connect ZBT-2](/home-assistant/connect/zbt-2/) 以及我们的 [Zigbee 集成（ZHA）](/home-assistant/integrations/zha/)进行测试。如果你使用的是其他集线器/天线设置/集成，那也没问题，但我们以这些设备为测试基准，因为它们是我们团队在本生态系统中进行认证的最有效方式。
 
 **你们会向该计划添加更多 BEGA 设备吗？**
 

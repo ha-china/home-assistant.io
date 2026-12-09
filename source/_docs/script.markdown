@@ -10,9 +10,9 @@ related:
     title: 使用哪个工具
 ---
 
-{% term script %}（脚本）是一组已保存的步骤，Home Assistant 会在您启动它时运行这些步骤。例如，一个“早上好”脚本可以打开灯光、启动咖啡机并播报天气。与 {% term automation %}（自动化）不同，脚本没有触发器，也没有在启动前需要检查的条件。一旦启动，它就会立即运行其步骤：可以从仪表盘、通过 Assist、从自动化或从另一个脚本启动。如果脚本只应在某些情况下继续运行，它可以将检查条件作为其中一个步骤，使用[**条件**](/building-blocks/condition/)构建模块。
+{% term script %}（脚本）是一组已保存的步骤，Home Assistant 会在您启动它时运行这些步骤。例如，一个“早上好”脚本可以打开灯光、启动咖啡机并播报天气。与 {% term automation %}（自动化）不同，脚本没有触发器，也没有在启动前需要检查的条件。一旦启动，它就会立即运行其步骤：可以从仪表盘、通过 Assist、从自动化或从另一个脚本启动。如果脚本只应在某些情况下继续运行，它可以将检查条件作为其中一个步骤，使用[**条件**](/home-assistant/building-blocks/condition/)构建模块。
 
-脚本的步骤与您在自动化中使用的动作和构建模块相同。关于步骤如何运行，请参阅[构建模块](/docs/automation/building-blocks/)。关于所有动作，请参阅[动作列表](/actions/)。关于脚本实体、YAML 中的脚本以及启动或停止脚本的动作，请参阅[脚本集成](/integrations/script/)。
+脚本的步骤与您在自动化中使用的动作和构建模块相同。关于步骤如何运行，请参阅[构建模块](/home-assistant/docs/automation/building-blocks/)。关于所有动作，请参阅[动作列表](/home-assistant/actions/)。关于脚本实体、YAML 中的脚本以及启动或停止脚本的动作，请参阅[脚本集成](/home-assistant/integrations/script/)。
 
 ## 何时使用脚本
 
@@ -23,7 +23,7 @@ related:
 - 每次使用不同的值
   - 借助[字段](#fields)，一个脚本可以覆盖多种情况，例如，工作日等待 5 分钟，周末等待 20 分钟。
 - 单独停止步骤
-  - 您可以使用[**关闭脚本**](/actions/script.turn_off/)停止正在运行的脚本，而无需更改启动它的自动化。
+  - 您可以使用[**关闭脚本**](/home-assistant/actions/script.turn_off/)停止正在运行的脚本，而无需更改启动它的自动化。
 - 获取返回结果
   - 脚本可以[返回响应](#returning-a-response)，供自动化随后使用，例如在通知中。
 
@@ -67,9 +67,9 @@ related:
 - 从脚本编辑器
   - 选择**菜单** {% icon "mdi:dots-vertical" %} > **运行脚本**。如果脚本有[字段](#fields)，会先弹出对话框要求输入它们的值。
 - 从仪表盘
-  - 将脚本添加到卡片中，例如[实体卡片](/dashboards/entities/)，然后选择**运行**。
+  - 将脚本添加到卡片中，例如[实体卡片](/home-assistant/dashboards/entities/)，然后选择**运行**。
 - 通过 Assist
-  - [将脚本暴露给 Assist](/voice_control/voice_remote_expose_devices/)，然后让 Assist 按名称运行它。
+  - [将脚本暴露给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)，然后让 Assist 按名称运行它。
 - 从自动化或另一个脚本
   - 将脚本添加为动作。详情请参阅[从自动化或另一个脚本启动脚本](#starting-a-script-from-an-automation-or-another-script)。
 
@@ -133,9 +133,9 @@ related:
   - 与之前的运行并行启动一个新的、独立的运行。
   - 使用**最大并行运行数**设置可以同时进行的运行数量。
 
-![Diagram showing how the four script modes (single, restart, queued, parallel) behave when a script is invoked while already running](/images/integrations/script/script_modes.jpg)
+![Diagram showing how the four script modes (single, restart, queued, parallel) behave when a script is invoked while already running](/home-assistant/images/integrations/script/script_modes.jpg)
 
-自动化使用相同的模式。更多详情，请参阅[自动化模式](/docs/automation/modes/)。
+自动化使用相同的模式。更多详情，请参阅[自动化模式](/home-assistant/docs/automation/modes/)。
 
 ## 从自动化或另一个脚本启动脚本
 
@@ -145,7 +145,7 @@ related:
   - 在编辑器中，选择**添加动作**，并搜索脚本的名称。脚本的字段会显示为输入框。
   - 在 YAML 中，使用脚本作为动作，例如 `action: script.wake_up`。
   - 自动化会等待脚本完成，并且可以接收[响应](#returning-a-response)。
-- 您可以使用[**打开脚本**](/actions/script.turn_on/)动作。
+- 您可以使用[**打开脚本**](/home-assistant/actions/script.turn_on/)动作。
   - 它在后台启动脚本，自动化立即继续。
   - 它不返回响应。
   - 在 YAML 中，您使用 `variables` 向脚本传递值。
@@ -156,17 +156,17 @@ related:
 
 如果脚本有字段，或在其模板中使用变量，您需要在启动它时提供这些值。在编辑器中，在动作中填写脚本的字段。不会自动传递任何内容：脚本看不到启动它的自动化的变量或触发器数据。如果脚本需要它们，请将它们作为值传递。
 
-关于如何在 YAML 中传递值，请参阅[在 YAML 中向脚本传递值](/integrations/script/#passing-values-to-a-script-in-yaml)。
+关于如何在 YAML 中传递值，请参阅[在 YAML 中向脚本传递值](/home-assistant/integrations/script/#passing-values-to-a-script-in-yaml)。
 
 <a id="waiting-for-a-script-to-complete"></a>
 
 ### 等待脚本完成
 
-当您直接运行脚本时，启动它的自动化或脚本会等待它完成。如果脚本中的某个动作失败，启动它的自动化或脚本也会停止。若要无论如何都继续，请为失败的动作或运行脚本的步骤打开[**出错时继续**](/docs/automation/building-blocks/#continuing-on-error)。
+当您直接运行脚本时，启动它的自动化或脚本会等待它完成。如果脚本中的某个动作失败，启动它的自动化或脚本也会停止。若要无论如何都继续，请为失败的动作或运行脚本的步骤打开[**出错时继续**](/home-assistant/docs/automation/building-blocks/#continuing-on-error)。
 
 在以下情况下，只有脚本停止，启动它的自动化或脚本会继续：
 
-- 一个[**停止**](/building-blocks/stop/)构建模块，并开启了**因意外错误而停止**。
+- 一个[**停止**](/home-assistant/building-blocks/stop/)构建模块，并开启了**因意外错误而停止**。
 - 在**超时后继续**关闭的情况下等待超时。
 - 在延迟、超时或重复的次数或项目列表中，模板无法渲染。
 
@@ -174,12 +174,12 @@ related:
 
 如果您用一个**打开脚本**动作启动多个脚本，它们会依次启动。它们按 Home Assistant 加载它们的顺序启动，而不是您列出的顺序。如果顺序很重要，请为每个脚本使用单独的**打开脚本**动作。
 
-![Diagram showing the difference between calling a script directly and via script.turn_on, and how the calling script waits or continues](/images/integrations/script/script_wait.jpg)
+![Diagram showing the difference between calling a script directly and via script.turn_on, and how the calling script waits or continues](/home-assistant/images/integrations/script/script_wait.jpg)
 
-要在脚本运行时执行其他步骤，同时稍后仍等待它，请使用**打开脚本**启动它，然后等待其实体再次变为关闭状态。这样，如果第二个脚本失败，第一个脚本也不会被停止。示例请参阅[在 YAML 中等待脚本完成](/integrations/script/#waiting-for-a-script-to-finish-in-yaml)。
+要在脚本运行时执行其他步骤，同时稍后仍等待它，请使用**打开脚本**启动它，然后等待其实体再次变为关闭状态。这样，如果第二个脚本失败，第一个脚本也不会被停止。示例请参阅[在 YAML 中等待脚本完成](/home-assistant/integrations/script/#waiting-for-a-script-to-finish-in-yaml)。
 
 ### 返回响应
 
-脚本可以向启动它的自动化或脚本返回数据。在脚本中，添加一个[**停止**](/building-blocks/stop/)构建模块，并在**用作响应的变量名称**中输入要返回的变量名。在自动化中，直接运行该脚本，并在**响应变量**中输入一个名称。然后自动化就可以在模板中使用这些数据。
+脚本可以向启动它的自动化或脚本返回数据。在脚本中，添加一个[**停止**](/home-assistant/building-blocks/stop/)构建模块，并在**用作响应的变量名称**中输入要返回的变量名。在自动化中，直接运行该脚本，并在**响应变量**中输入一个名称。然后自动化就可以在模板中使用这些数据。
 
-脚本返回的变量必须包含键和值。示例请参阅[停止的示例](/building-blocks/stop/#examples)。
+脚本返回的变量必须包含键和值。示例请参阅[停止的示例](/home-assistant/building-blocks/stop/#examples)。

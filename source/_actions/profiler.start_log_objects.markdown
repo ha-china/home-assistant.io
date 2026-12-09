@@ -9,7 +9,7 @@ related_actions:
   - profiler.dump_log_objects
 ---
 
-使用此动作开始记录内存中对象的增长情况。它的主要用途是查找内存泄漏。您可以长时间运行它以发现缓慢的泄漏。若要查找快速的泄漏，则更推荐使用[开始记录对象来源](/actions/profiler.start_log_object_sources/)，尽管它会消耗更多的 CPU 资源。
+使用此动作开始记录内存中对象的增长情况。它的主要用途是查找内存泄漏。您可以长时间运行它以发现缓慢的泄漏。若要查找快速的泄漏，则更推荐使用[开始记录对象来源](/home-assistant/actions/profiler.start_log_object_sources/)，尽管它会消耗更多的 CPU 资源。
 
 此动作需要管理员账户。
 

@@ -8,7 +8,7 @@ ha_domain: aranet
 
 {% include integrations/config_flow.md %}
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，Aranet 集成将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，Aranet 集成将自动发现设备。
 
 ## 支持的设备
 
@@ -24,7 +24,7 @@ ha_domain: aranet
 
 Aranet 集成不会连接到您的设备。它监听设备在启用 **Smart Home integration** 功能时广播的蓝牙广播，并在每次接收到新的广播时更新传感器。
 
-由于数据是由设备推送的，Home Assistant 仅在设备位于 [Bluetooth](/integrations/bluetooth) 适配器或代理的范围内时才会接收到测量数据。当设备超出范围时，其传感器将变为不可用。
+由于数据是由设备推送的，Home Assistant 仅在设备位于 [Bluetooth](/home-assistant/integrations/bluetooth) 适配器或代理的范围内时才会接收到测量数据。当设备超出范围时，其传感器将变为不可用。
 
 ## 已知限制
 

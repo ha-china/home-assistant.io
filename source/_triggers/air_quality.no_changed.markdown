@@ -66,7 +66,7 @@ trigger: |
 
 - 一氧化氮水平在繁忙道路附近和高峰时段会飙升。监测有助于你安排通风时间，避开交通污染高峰。
 - 阈值类型控制哪些变化会触发触发器。使用 **Above**（高于）或 **Below**（低于）仅在新水平高于或低于某个值时触发，使用 **In range**（在范围内）仅在其处于某个范围内时触发，使用 **Outside range**（在范围外）仅在其超出某个范围时触发。使用 **Any change**（任何变化）则在每次变化时触发。
-- 若只想在 NO 朝某个方向越过特定浓度时作出反应，请改用[一氧化氮水平越过阈值](/triggers/air_quality.no_crossed_threshold/)。
+- 若只想在 NO 朝某个方向越过特定浓度时作出反应，请改用[一氧化氮水平越过阈值](/home-assistant/triggers/air_quality.no_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 

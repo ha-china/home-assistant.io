@@ -17,14 +17,14 @@ related:
 侧边栏视图有 2 列，一列较宽，右侧一列较窄。
 
 <p class='img'>
-<img src='/images/dashboards/sidebar_view.png' alt='侧边栏视图的截图'>
+<img src='/home-assistant/images/dashboards/sidebar_view.png' alt='侧边栏视图的截图'>
 用于能源仪表盘的侧边栏视图截图。
 </p>
 
 要将卡片从主列移到侧边栏（右侧）（反之亦然），请选择卡片上的箭头 {% icon "mdi:arrow-left-bold" %} {% icon "mdi:arrow-right-bold" %} 按钮。
 
 <p class='img'>
-<img src='/images/dashboards/sidebar_view_move_card.png' alt='显示如何移动卡片的截图'>
+<img src='/home-assistant/images/dashboards/sidebar_view_move_card.png' alt='显示如何移动卡片的截图'>
 显示用于移动卡片的箭头按钮的截图。
 </p>
 
@@ -34,7 +34,7 @@ related:
 2. 在配置对话框中，选择三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Edit in YAML**。
 
 <p class='img'>
-<img src='/images/dashboards/view_edit_config.png' alt='显示在哪里编辑视图配置的截图'>
+<img src='/home-assistant/images/dashboards/view_edit_config.png' alt='显示在哪里编辑视图配置的截图'>
 显示在哪里编辑视图配置的截图。
 </p>
 

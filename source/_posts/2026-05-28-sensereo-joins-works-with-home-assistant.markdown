@@ -9,13 +9,13 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-05-sensereo/art.webp
 ---
-<img src="/images/blog/2026-05-sensereo/art.webp" alt="Sensereo joins Works with Home Assistant" style="border: 0;box-shadow: none;">
+<img src="/home-assistant/images/blog/2026-05-sensereo/art.webp" alt="Sensereo joins Works with Home Assistant" style="border: 0;box-shadow: none;">
 
 本月我们迎来 <a href="https://sensereo.com/" target="_blank" rel="noopener">Sensereo</a> 加入 Works with Home Assistant 计划，仿佛已经*嗅到了空气中的变化* 🎉。作为环境传感领域的专家，Sensereo 将基于 Matter 的烟雾和一氧化碳（CO）报警器带入 Home Assistant 生态系统——这意味着有更多方式让您的家保持开放、安全和安心。<!--more-->
 
 ## 源于一个燃眉之问……
 
-如果烟雾报警器响了，而您却不在现场听到，会发生什么？这是一个令人不安的问题，也正是这个问题促使 Roy Chen 于 2024 年创立了 Sensereo。怀着打造既可靠又坚韧的安全设备的信念，Sensereo 推出了基于 [Matter](/integrations/matter/) 的 <a href="https://sensereo.com/product/ms-1/" target="_blank" rel="noopener">MS-1 烟雾报警器</a> 和 <a href="https://sensereo.com/msc-1/" target="_blank" rel="noopener">MSC-1 烟雾与一氧化碳报警器</a>，正如他们所说："每个家庭都值得拥有一套在最关键时刻不会陷入沉默的系统。"
+如果烟雾报警器响了，而您却不在现场听到，会发生什么？这是一个令人不安的问题，也正是这个问题促使 Roy Chen 于 2024 年创立了 Sensereo。怀着打造既可靠又坚韧的安全设备的信念，Sensereo 推出了基于 [Matter](/home-assistant/integrations/matter/) 的 <a href="https://sensereo.com/product/ms-1/" target="_blank" rel="noopener">MS-1 烟雾报警器</a> 和 <a href="https://sensereo.com/msc-1/" target="_blank" rel="noopener">MSC-1 烟雾与一氧化碳报警器</a>，正如他们所说："每个家庭都值得拥有一套在最关键时刻不会陷入沉默的系统。"
 
 ## 这才是真正的*感知*
 
@@ -34,7 +34,7 @@ og_image: /images/blog/2026-05-sensereo/art.webp
 
 我们大多数人都希望烟雾报警器"该响就响"，Sensereo 显然深有同感，因为他们把这句话印在了 MS-1 的包装上。而且正如我们乐于见到的那样，包装采用了可持续设计——在您打开包装之前，就已体现出公司对 Open Home Foundation 三大核心原则之一的承诺。
 
-<p class='img'><img src="/images/blog/2026-05-sensereo/image2.webp" alt="Sensereo MSC-1 smoke and carbon monoxide detector with a digital display, mounted on a wall in a modern living room.">
+<p class='img'><img src="/home-assistant/images/blog/2026-05-sensereo/image2.webp" alt="Sensereo MSC-1 smoke and carbon monoxide detector with a digital display, mounted on a wall in a modern living room.">
 Sensereo MSC-1 烟雾与一氧化碳探测器
 </p>
 
@@ -44,7 +44,7 @@ MSC-1 更进一步，内置了一个精巧的数字显示屏，可实时显示�
 
 {% include integrations/device_list.html brand="sensereo" %}
 
-与 Works with Home Assistant 计划的所有合作伙伴一样，Sensereo 承诺提供长期支持和固件更新，并与他们所帮助保护的社区保持紧密联系 💪。一如既往，MS-1 和 MSC-1 已经由我们的内部团队经过严格测试和认证，满足本地控制、隐私和长期可持续性等核心要求。该计划由 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a> 运营，其资金来自 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）订阅者的支持。随着像 Sensereo 这样的新伙伴不断加入并扩展该计划，我们能够为 Home Assistant 用户提供更多的选择、支持和安心保障。
+与 Works with Home Assistant 计划的所有合作伙伴一样，Sensereo 承诺提供长期支持和固件更新，并与他们所帮助保护的社区保持紧密联系 💪。一如既往，MS-1 和 MSC-1 已经由我们的内部团队经过严格测试和认证，满足本地控制、隐私和长期可持续性等核心要求。该计划由 <a href="https://www.openhomefoundation.org/" target="_blank" rel="noopener">Open Home Foundation</a> 运营，其资金来自 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）订阅者的支持。随着像 Sensereo 这样的新伙伴不断加入并扩展该计划，我们能够为 Home Assistant 用户提供更多的选择、支持和安心保障。
 
 ## 安心呼吸
 
@@ -62,7 +62,7 @@ MSC-1 更进一步，内置了一个精巧的数字显示屏，可实时显示�
 
 问：这些设备是如何测试的？
 
-答：此列表中的所有设备均使用标准的 Home Assistant Green 主机进行测试，以 Home Assistant Connect ZBT-2 作为 Thread 边界路由器，并使用我们的[认证 Matter](/integrations/matter/) 集成。如果您使用的是其他主机／边界路由器配置／集成，也没有问题，但我们以这些设备为测试基准，因为这是我们团队在生态系统内进行认证的最有效方式。
+答：此列表中的所有设备均使用标准的 Home Assistant Green 主机进行测试，以 Home Assistant Connect ZBT-2 作为 Thread 边界路由器，并使用我们的[认证 Matter](/home-assistant/integrations/matter/) 集成。如果您使用的是其他主机／边界路由器配置／集成，也没有问题，但我们以这些设备为测试基准，因为这是我们团队在生态系统内进行认证的最有效方式。
 
 问：你们会向该计划添加更多 Sensereo 设备吗？
 

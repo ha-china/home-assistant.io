@@ -31,13 +31,13 @@ og_image: /images/blog/2024-06-voice-chapter-7/art.jpg
 
 [Kevin Ahrendt](https://github.com/kahrendt) 曾是一位数学教授，他在业余时间承担了这项任务，创建了 [microWakeWord](https://github.com/kahrendt/microWakeWord)。这是一个针对微控制器优化的唤醒词引擎，能够快速、可靠地运行。它是为 ESPHome 开发的，但也可以独立使用，并采用 Apache 2.0 开源许可证。从此再也不会有人需要为唤醒词付费了。
 
-在[第六章直播](https://www.youtube.com/live/NQIv3nsu7dE?si=9RZy-LpcRLiMjGg3&t=863)中，我们深入探讨了如何在如此精简的硬件上实现这种语音处理（我们说的是上世纪 90 年代末 PC 级别的内存和 CPU 性能）。正是在上一章中，我们发布了 [microWakeWord v1](/blog/2024/02/21/voice-chapter-6/)，当时它只能在 ESP32-S3 芯片上运行。从那以后发生了很多事情，而且一切都*棒极了*。
+在[第六章直播](https://www.youtube.com/live/NQIv3nsu7dE?si=9RZy-LpcRLiMjGg3&t=863)中，我们深入探讨了如何在如此精简的硬件上实现这种语音处理（我们说的是上世纪 90 年代末 PC 级别的内存和 CPU 性能）。正是在上一章中，我们发布了 [microWakeWord v1](/home-assistant/blog/2024/02/21/voice-chapter-6/)，当时它只能在 ESP32-S3 芯片上运行。从那以后发生了很多事情，而且一切都*棒极了*。
 
 ### microWakeWord 和 Kevin 加入团队 <!-- omit in toc -->
 
 我们自豪地宣布，microWakeWord 已成为[开放之家基金会](https://www.openhomefoundation.org/)（OHF）的合作伙伴。该基金会拥有并支持 Home Assistant、ESPHome 以及我们的文本转语音引擎 Piper。合作伙伴地位认可了 microWakeWord 作为开放之家的重要技术。
 
-Home Assistant Link（前身为 Home Assistant Cloud）背后的公司 Nabu Casa 没有任何投资者，其唯一宗旨是服务于开放之家基金会。它赚取的收入用于聘请开发人员从事 Home Assistant 和其他开放之家项目的开发。他们一直是语音开发的推动力量，并正在构建自己的[基于 ESPHome 的语音硬件](/blog/2024/06/12/roadmap-2024h1/#current-priority-2-make-assist-easier-to-start-with)，让任何人都能享受注重隐私的语音助手。
+Home Assistant Link（前身为 Home Assistant Cloud）背后的公司 Nabu Casa 没有任何投资者，其唯一宗旨是服务于开放之家基金会。它赚取的收入用于聘请开发人员从事 Home Assistant 和其他开放之家项目的开发。他们一直是语音开发的推动力量，并正在构建自己的[基于 ESPHome 的语音硬件](/home-assistant/blog/2024/06/12/roadmap-2024h1/#current-priority-2-make-assist-easier-to-start-with)，让任何人都能享受注重隐私的语音助手。
 
 Kevin 的贡献对我们语音相关的工作已经非常宝贵。因此，我们非常兴奋地宣布，Kevin 已加入 Nabu Casa，初期将专注于 microWakeWord 以及 ESPHome 中的语音处理。
 
@@ -54,7 +54,7 @@ $13 的 Atom Echo 在设备上同时运行两个唤醒词！</p>
 
 新性能并没有以牺牲准确率为代价——恰恰相反。**新模型的表现是 microWakeWord v1 的两倍**，尤其是当你利用其[语音活动检测](https://en.wikipedia.org/wiki/Voice_activity_detection)功能时。我们很想将我们的模型与商业竞争对手进行基准测试，但"每小时误触发次数"被大多数公司视为商业机密，不会公开。
 
-<img src='/images/blog/2024-06-voice-chapter-7/mWW-v1-vs-v2.png' style='border: 0;box-shadow: none;' alt="Picovoice benchmark microWakeWord v1 vs v2">
+<img src='/home-assistant/images/blog/2024-06-voice-chapter-7/mWW-v1-vs-v2.png' style='border: 0;box-shadow: none;' alt="Picovoice benchmark microWakeWord v1 vs v2">
 
 上图显示了 Picovoice 基准测试的结果，该测试使用来自真实说话者的数百个唤醒词样本，分布在 24 小时内，并混入真实的背景噪音。测试中还叠加了不含唤醒词的英语口语句子，以测试误触发，即在实际上没有说出唤醒词时触发。我们可以提高模型的置信度，这会降低误触发的可能性，但也会降低接受唤醒词的可能性。v2 在各方面都优于 v1，在良好的条件下，其表现几乎是 v1 的两倍！
 
@@ -62,7 +62,7 @@ microWakeWord 的下一步是提高对非英语母语人士的准确率。这需
 
 ## 计时器来了！
 
-有求必应——今年二月，[我们询问了社区](https://community.home-assistant.io/t/poll-what-do-you-use-your-voice-assistant-for-what-do-you-expect-it-to-do-multiple-selections/693669)希望语音助手具备哪些功能，除了控制设备和响应唤醒词之外，计时器是呼声第三高的功能。这只是[我们的路线图](/blog/2024/06/12/roadmap-2024h1/)帮助我们发现差距并构建解决方案的一个例子。
+有求必应——今年二月，[我们询问了社区](https://community.home-assistant.io/t/poll-what-do-you-use-your-voice-assistant-for-what-do-you-expect-it-to-do-multiple-selections/693669)希望语音助手具备哪些功能，除了控制设备和响应唤醒词之外，计时器是呼声第三高的功能。这只是[我们的路线图](/home-assistant/blog/2024/06/12/roadmap-2024h1/)帮助我们发现差距并构建解决方案的一个例子。
 
 先说重要的部分：**是的，你可以拥有多个计时器**。这些短期计时器让用户可以在一段时间后收到提醒。例如，如果你在煮鸡蛋，可以设置一个计时器来提醒你把鸡蛋取出来。每个计时器都有一个时长，还可以选择一个名称。
 
@@ -96,13 +96,13 @@ microWakeWord 的下一步是提高对非英语母语人士的准确率。这需
 
 ## AI 掌控
 
-说到 LLM，我们的 Home Assistant 2024.6 更新允许 [AI 代理控制你的设备](/blog/2024/06/05/release-20246/#voice--assist)。这是我们在[最近的一篇博客](/blog/2024/06/07/ai-agents-for-the-smart-home/)中概述的更广泛 AI 战略的一部分。它将成为未来智能家居的重要组成部分，而 Home Assistant 因其对隐私和选择的重视，将成为 AI 的最佳平台。我们知道它并不适合所有人，也尚未准备好被大规模采用，但我们正在让它可供实验。今天就在你的语音硬件上试试吧，设备控制目前可在 [Google AI](/integrations/google_generative_ai_conversation/) 和 [OpenAI](/integrations/openai_conversation/) 上使用。
+说到 LLM，我们的 Home Assistant 2024.6 更新允许 [AI 代理控制你的设备](/home-assistant/blog/2024/06/05/release-20246/#voice--assist)。这是我们在[最近的一篇博客](/home-assistant/blog/2024/06/07/ai-agents-for-the-smart-home/)中概述的更广泛 AI 战略的一部分。它将成为未来智能家居的重要组成部分，而 Home Assistant 因其对隐私和选择的重视，将成为 AI 的最佳平台。我们知道它并不适合所有人，也尚未准备好被大规模采用，但我们正在让它可供实验。今天就在你的语音硬件上试试吧，设备控制目前可在 [Google AI](/home-assistant/integrations/google_generative_ai_conversation/) 和 [OpenAI](/home-assistant/integrations/openai_conversation/) 上使用。
 
 ## 用脚本扩展 LLM
 
 为了让扩展 LLM 的功能更加容易，Home Assistant 2024.7（下周发布）将允许 LLM 访问经批准的脚本。这让你可以精确控制 LLM 在特定情况下的行为，同时保留 AI 所擅长的灵活性和自然语言处理能力。
 
-<img src='/images/blog/2024-06-voice-chapter-7/voice-script.png' alt="Exposing voice scripts to Assist in Home Assistant Voice settings" class='no-shadow'>
+<img src='/home-assistant/images/blog/2024-06-voice-chapter-7/voice-script.png' alt="Exposing voice scripts to Assist in Home Assistant Voice settings" class='no-shadow'>
 
 例如，告诉 LLM 对话代理你要出门，可能会导致一些意想不到的行为，比如关闭你希望保持开启的设备。要解决这个问题，可以创建一个"离家"脚本，让它完全按照你的意愿执行，并将其暴露给 Assist。你还可以在脚本中添加字段，进一步引导 LLM，例如为短途或长途外出设置不同的行为。现在，当你说"我出去几分钟"之类的话时，使用该脚本它会锁门，但不会关闭空调。
 

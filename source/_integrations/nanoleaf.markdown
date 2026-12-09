@@ -6,7 +6,7 @@ ha_domain: nanoleaf
 
 **Nanoleaf** {% term integration %} 集成允许您控制和监测 Nanoleaf Light Panels、Canvas、Shapes、Elements、Lines 和 Essentials 灯具。不支持 Nanoleaf Remote。
 
-Nanoleaf Essentials 灯具不会向 Home Assistant 发送状态变化，因此在 Home Assistant 之外（例如在 Nanoleaf 应用中）所做的更改可能需要长达一分钟才能显示出来。也可以通过 [HomeKit Controller](/integrations/homekit_controller/) 集成，使用 Thread 和蓝牙控制 Nanoleaf Essentials 灯具。
+Nanoleaf Essentials 灯具不会向 Home Assistant 发送状态变化，因此在 Home Assistant 之外（例如在 Nanoleaf 应用中）所做的更改可能需要长达一分钟才能显示出来。也可以通过 [HomeKit Controller](/home-assistant/integrations/homekit_controller/) 集成，使用 Thread 和蓝牙控制 Nanoleaf Essentials 灯具。
 
 {% include integrations/config_flow.md %}
 

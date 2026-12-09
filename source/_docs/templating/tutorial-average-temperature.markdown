@@ -29,7 +29,7 @@ related:
 你需要：
 
 - Home Assistant 中至少有两个温度传感器。它们的属性中应有 `device_class: temperature`。大多数气候集成会自动设置此项。
-- 打开[模板编辑器](/docs/templating/debugging/#the-template-editor)五分钟。
+- 打开[模板编辑器](/home-assistant/docs/templating/debugging/#the-template-editor)五分钟。
 
 如果你想要华氏度的结果，请参阅底部的[进一步扩展](#going-further)部分。
 
@@ -71,7 +71,7 @@ output: "21.4"
 你的结果应该是一个与你在家里感受到的温度接近的数字。
 
 {% tip %}
-如果看到错误，请尝试逐段运行模板。先移除 `| round(1)`，然后是 `| average`，再然后是 `| map('float')`，看看在哪里出错。逐步缩小范围的方法在[调试模板](/docs/templating/debugging/)中有说明。
+如果看到错误，请尝试逐段运行模板。先移除 `| round(1)`，然后是 `| average`，再然后是 `| map('float')`，看看在哪里出错。逐步缩小范围的方法在[调试模板](/home-assistant/docs/templating/debugging/)中有说明。
 {% endtip %}
 
 ## 第 3 步：把它变成真实的传感器
@@ -109,7 +109,7 @@ output: "21.4"
 
 1. 以编辑模式打开一个仪表盘。
 2. 选择**添加卡片**。
-3. 选择 [**Tile**](/dashboards/tile/) 卡片（简洁显示，可选附加内容）或 [**Gauge**](/dashboards/gauge/) 卡片（可视化表盘）。
+3. 选择 [**Tile**](/home-assistant/dashboards/tile/) 卡片（简洁显示，可选附加内容）或 [**Gauge**](/home-assistant/dashboards/gauge/) 卡片（可视化表盘）。
 4. 从实体列表中选择 `sensor.home_average_temperature`。
 5. 保存仪表盘。
 
@@ -120,14 +120,14 @@ output: "21.4"
 一些扩展方式：
 
 - **华氏度**。如果你的温度传感器以华氏度显示数值，模板会对华氏度数值求平均。创建辅助元素时，选择 `°F` 作为**测量单位**。如果你已经用 `°C` 创建了它，请在辅助元素的模板选项中更改单位，而不是在实体设置中。实体设置中的**测量单位**会转换数值，因此它会把你的华氏度数值当作摄氏度处理。模板无需任何更改。
-- **按区域**。与其对整个房子求平均，不如将其限制在单个区域。将 `states.sensor` 起始点替换为 `area_entities('living_room')`，并添加一个过滤温度传感器的步骤。请参阅 [`area_entities`](/template-functions/area_entities/)。
-- **最高和最低**。再添加两个传感器，使用 [`max`](/template-functions/max/) 和 [`min`](/template-functions/min/) 代替 [`average`](/template-functions/average/)。非常适合查看温差范围。
-- **加权平均**。如果你希望卧室恒温器的权重高于车库传感器，你需要更多的模板逻辑。使用带手动权重的 [`for` 循环](/docs/templating/loops-and-conditions/#loops-with-for)可以做到这一点。
+- **按区域**。与其对整个房子求平均，不如将其限制在单个区域。将 `states.sensor` 起始点替换为 `area_entities('living_room')`，并添加一个过滤温度传感器的步骤。请参阅 [`area_entities`](/home-assistant/template-functions/area_entities/)。
+- **最高和最低**。再添加两个传感器，使用 [`max`](/home-assistant/template-functions/max/) 和 [`min`](/home-assistant/template-functions/min/) 代替 [`average`](/home-assistant/template-functions/average/)。非常适合查看温差范围。
+- **加权平均**。如果你希望卧室恒温器的权重高于车库传感器，你需要更多的模板逻辑。使用带手动权重的 [`for` 循环](/home-assistant/docs/templating/loops-and-conditions/#loops-with-for)可以做到这一点。
 - **跳过报告不切实际数值的传感器**。如果一个损坏的传感器报告 `999`，它会扭曲你的平均值。在 `| average` 之前添加一个额外步骤，过滤掉超出合理范围的值。
 - **按类型分组**。你可以为湿度构建一个，为气压构建一个，为 CO₂ 构建一个。相同的模板结构，不同的 `device_class` 值。
 
 ## 后续步骤
 
-- [使用状态](/docs/templating/states/)页面解释了此处使用的 [`selectattr`](/template-functions/selectattr/)、[`rejectattr`](/template-functions/rejectattr/) 和 [`map`](/template-functions/map/) 过滤器。
-- [常见模板模式](/docs/templating/patterns/)页面有更多聚合配方。
-- 如果这是你完成的第一个教程，接下来可以尝试[教程：设备需要更换电池时收到通知](/docs/templating/tutorial-battery-alerts/)，以了解自动化中的模板。
+- [使用状态](/home-assistant/docs/templating/states/)页面解释了此处使用的 [`selectattr`](/home-assistant/template-functions/selectattr/)、[`rejectattr`](/home-assistant/template-functions/rejectattr/) 和 [`map`](/home-assistant/template-functions/map/) 过滤器。
+- [常见模板模式](/home-assistant/docs/templating/patterns/)页面有更多聚合配方。
+- 如果这是你完成的第一个教程，接下来可以尝试[教程：设备需要更换电池时收到通知](/home-assistant/docs/templating/tutorial-battery-alerts/)，以了解自动化中的模板。

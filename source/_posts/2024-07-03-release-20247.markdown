@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2024-07/social.png
 ---
-<a href='/integrations/#version/2024.7'><img src='/images/blog/2024-07/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2024.7'><img src='/home-assistant/images/blog/2024-07/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant 2024.7！🎉
 
@@ -20,11 +20,11 @@ Home Assistant 2024.7！🎉
 
 不仅如此，我还从我们焕然一新的网站上为您带来这些版本说明 🤩，这是 [Madelena] 和[本人]在过去几天里自发努力的成果。希望你们喜欢！❤️
 
-[Assist](/voice_control) 迎来了一些出色的新增功能：定时器！以及将您的脚本暴露给 LLM 的能力。如果您错过了，这些内容在我们最近的
+[Assist](/home-assistant/voice_control) 迎来了一些出色的新增功能：定时器！以及将您的脚本暴露给 LLM 的能力。如果您错过了，这些内容在我们最近的
 [Voice - Chapter 7 直播！](https://www.youtube.com/watch?v=nLLO4u2Tbbo)
 中已经介绍并现场演示过，您绝对应该去看看。📺
 
-[分区视图](/dashboards/sections/) 在每个版本中都变得更加功能丰富，这一次，新增了
+[分区视图](/home-assistant/dashboards/sections/) 在每个版本中都变得更加功能丰富，这一次，新增了
 [调整卡片大小的能力](#resize-the-cards-on-your-dashboard)。
 这绝对是我心中本次版本的亮点！
 
@@ -73,13 +73,13 @@ Home Assistant 2024.7！🎉
 
 ## 调整仪表盘上的卡片大小
 
-作为[我们路线图的一部分](/blog/2024/06/12/roadmap-2024h1/#dashboards)，我们将继续让仪表盘的组织和自定义变得更加简单直观。这个月，我们新增了[调整卡片大小]的功能，可用于您仪表盘上的卡片！
+作为[我们路线图的一部分](/home-assistant/blog/2024/06/12/roadmap-2024h1/#dashboards)，我们将继续让仪表盘的组织和自定义变得更加简单直观。这个月，我们新增了[调整卡片大小]的功能，可用于您仪表盘上的卡片！
 
-<img src='/images/blog/2024-07/dashboard-resize-cards-example.png' style='border: 0;box-shadow: none;' alt='Screenshot showing several cards at different sizes.'>
+<img src='/home-assistant/images/blog/2024-07/dashboard-resize-cards-example.png' style='border: 0;box-shadow: none;' alt='Screenshot showing several cards at different sizes.'>
 
 调整大小通过一个非常漂亮的滑块界面完成，位于卡片编辑菜单中新增的**布局**选项卡下，您可以在其中预览更改。您可以制作小巧的 1x1 按钮，或者给[地图]留出它需要的空间。此功能仅在我们实验性的[分区视图]上可用，该视图最近已随拖放功能一同发布。
 
-<img src='/images/blog/2024-07/dashboard-resize-card.png' style='border: 0;box-shadow: none;' alt='Screenshot showing the card edit diaglog, with the new layout tag and its card resize capabilities.'>
+<img src='/home-assistant/images/blog/2024-07/dashboard-resize-card.png' style='border: 0;box-shadow: none;' alt='Screenshot showing the card edit diaglog, with the new layout tag and its card resize capabilities.'>
 
 它适用于[所有卡片]，为用户提供了极大的自由度。大多数卡片都设置了内置的最小和最大尺寸，以便更容易将布局调整到恰到好处。如果您把卡片的外观弄乱了，幸运的是，我们在左上角提供了一个还原按钮 {% icon "mdi:restore" %} 😉。
 
@@ -95,7 +95,7 @@ Home Assistant 2024.7！🎉
 
 在此版本中，我们补上了最后一块重要的拼图：自定义所显示列的能力！😎
 
-<img src='/images/blog/2024-07/data-tables-customize-columns.png' style='border: 0;box-shadow: none;' alt='Screenshot showing the dialog that allow customizing the order and visibility of data table columns available on the device page.'>
+<img src='/home-assistant/images/blog/2024-07/data-tables-customize-columns.png' style='border: 0;box-shadow: none;' alt='Screenshot showing the dialog that allow customizing the order and visibility of data table columns available on the device page.'>
 
 点击右上角的齿轮 {% icon "mdi:cog" %}，您不仅可以
 通过切换可见性 {% icon "mdi:eye" %} 来自定义显示的列，
@@ -124,7 +124,7 @@ Home Assistant 2024.7！🎉
 
 您提出了需求，我们听到了！从本版本开始，定时器功能正式可用。此功能允许您使用语音创建、取消、暂停、恢复和调整定时器，让烹饪等日常任务轻松许多。而且，是的，您可以同时设置多个定时器！🎉
 
-[在 Chapter 7 博客文章中阅读有关定时器的更多内容](/blog/2024/06/26/voice-chapter-7/#timers-are-here)。
+[在 Chapter 7 博客文章中阅读有关定时器的更多内容](/home-assistant/blog/2024/06/26/voice-chapter-7/#timers-are-here)。
 
 <p class='img'><lite-youtube videoid="v3mNdTsX4J0" videotitle="Voice timers with countdown text and loading bar"></lite-youtube>在 S3 Box 上运行的定时器，带有倒计时文本和加载条！</p>
 
@@ -142,7 +142,7 @@ Home Assistant 2024.7！🎉
 
 例如，您可以创建一个 _"离家"_ 脚本来执行您想要的动作，并[将其暴露给 Assist]。这样可以确保像 _"我要出门几分钟"_ 这样的命令会运行您预定义的脚本，比如锁门但不关闭空调。
 
-[在 Chapter 7 博客文章中阅读有关使用脚本扩展 LLM 的更多内容](/blog/2024/06/26/voice-chapter-7/#expand-an-llm-with-scripts)。
+[在 Chapter 7 博客文章中阅读有关使用脚本扩展 LLM 的更多内容](/home-assistant/blog/2024/06/26/voice-chapter-7/#expand-an-llm-with-scripts)。
 
 [expose it to Assist]: /voice_control/voice_remote_expose_devices/
 
@@ -154,13 +154,13 @@ Home Assistant 2024.7！🎉
 
 现在，您可以做到了！🎉
 
-<img src='/images/blog/2024-07/blueprint-automation-take-control.png' style='border: 0;box-shadow: none;' alt='Screenshot showing a blueprint-based automation that can be taken of using the "Take control" option in the three-dotted menu.'>
+<img src='/home-assistant/images/blog/2024-07/blueprint-automation-take-control.png' style='border: 0;box-shadow: none;' alt='Screenshot showing a blueprint-based automation that can be taken of using the "Take control" option in the three-dotted menu.'>
 
-您现在可以[完全接管从蓝图创建的自动化](/docs/automation/using_blueprints/#editing-an-imported-blueprint)。
+您现在可以[完全接管从蓝图创建的自动化](/home-assistant/docs/automation/using_blueprints/#editing-an-imported-blueprint)。
 通过接管 {% icon "mdi:file-edit" %}，
 Home Assistant 会将蓝图自动化转换为常规的、独立的自动化。这使您可以进行任何想要的调整，而无需重新发明轮子。
 
-<img src='/images/blog/2024-07/blueprint-automation-preview.png' style='border: 0;box-shadow: none;' alt='Screenshot showing a preview of how a converted blueprint automation would look like before you take control.'>
+<img src='/home-assistant/images/blog/2024-07/blueprint-automation-preview.png' style='border: 0;box-shadow: none;' alt='Screenshot showing a preview of how a converted blueprint automation would look like before you take control.'>
 
 很酷的是，在您接管之前，它会向您展示转换后的自动化的预览。这样，您可以在真正动手之前了解自己将得到什么。
 
@@ -245,7 +245,7 @@ Home Assistant 会将蓝图自动化转换为常规的、独立的自动化。�
 ### 达到白金质量级别的集成
 
 以下 {% term integrations %} 已在我们的
-[集成质量分级](/docs/quality_scale)上达到白金 🏆 级别。这些集成是精英中的精英，能为您提供出色的开箱即用体验。
+[集成质量分级](/home-assistant/docs/quality_scale)上达到白金 🏆 级别。这些集成是精英中的精英，能为您提供出色的开箱即用体验。
 
 - **[ESPHome][esphome-integration]**，由 [@jesserockz] 和 [@bdraco] 完成
 - **[pyLoad]**，由 [@tr4nt0r] 完成
@@ -352,7 +352,7 @@ Home Assistant 会将蓝图自动化转换为常规的、独立的自动化。�
 
 对于 {% term template %} 实体，[most requested features]之一就是能够将它们分配并关联到现有的 {% term device %}。感谢 [@dougiteixeira]，您现在就可以做到这一点！🎉
 
-<img src='/images/blog/2024-07/templates-link-to-device.png' style='border: 0;box-shadow: none;' alt='Screenshot showing you can select a device the template can be linked to, when adding a new template helper.'>
+<img src='/home-assistant/images/blog/2024-07/templates-link-to-device.png' style='border: 0;box-shadow: none;' alt='Screenshot showing you can select a device the template can be linked to, when adding a new template helper.'>
 
 如果您有一个为设备计算额外传感器值的模板，那么将模板实体分配给现有设备会非常有用。例如，在上面的截图中，一个模板辅助元素计算了两个传感器的总和，并关联到拥有这些传感器的设备。
 
@@ -370,7 +370,7 @@ Home Assistant 中的 {% term Zones %} 是在地图上定义位置（例如您�
 
 到目前为止，家庭地理位置区域的半径固定为 100 米，这对每个人来说并不总是理想的。虽然之前可以通过 YAML 进行更改，但从本次发布开始，您现在可以直接从 Home Assistant 用户界面更改家庭地理位置区域的半径！
 
-<img class="no-shadow" src='/images/docs/configuration/change_location_radius.webp' alt='Screenrecording of how you can now change the radius of the home zone.'><br/>
+<img class="no-shadow" src='/home-assistant/images/docs/configuration/change_location_radius.webp' alt='Screenrecording of how you can now change the radius of the home zone.'><br/>
 
 {% important %}
 如果您目前已使用 YAML 配置覆盖了家庭地理位置区域，则此新功能将不可用。您可以移除 YAML 配置并重启 Home Assistant 以启用用户界面控制。
@@ -717,11 +717,11 @@ Home Assistant 中的 {% term Zones %} 是在地图上定义位置（例如您�
 ## 需要帮助？加入社区！
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
+发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以寻求帮助的地方。
 
-你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能动态、社区活动以及构建开放家庭（Open Home）的其他新闻直接送达你的收件箱。
+你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将最新功能动态、社区活动以及构建开放家庭（Open Home）的其他新闻直接送达你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -733,7 +733,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 在 Home Assistant 2023.12 中已被弃用的旧版 API 密码(`legacy_api_password`)身份验证提供程序已被移除。
 
-([@edenhaus] - [#119976]) ([documentation](/integrations/auth))
+([@edenhaus] - [#119976]) ([documentation](/home-assistant/integrations/auth))
 
 [@edenhaus]: https://github.com/edenhaus
 [#119976]: https://github.com/home-assistant/core/pull/119976
@@ -744,7 +744,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 "最新构建"传感器的所有属性现已被弃用；每个属性现在都有一个专用的传感器实体可用。如果你在自动化或脚本中使用了这些属性，则需要调整它们，改用新的传感器之一。
 
-([@timmo001] - [#114948]) ([documentation](/integrations/azure_devops))
+([@timmo001] - [#114948]) ([documentation](/home-assistant/integrations/azure_devops))
 
 [@timmo001]: https://github.com/timmo001
 [#114948]: https://github.com/home-assistant/core/pull/114948
@@ -755,7 +755,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 之前已弃用的 Blink 更新服务现已被移除。
 
-([@gjohansson-ST] - [#119919]) ([documentation](/integrations/blink))
+([@gjohansson-ST] - [#119919]) ([documentation](/home-assistant/integrations/blink))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#119919]: https://github.com/home-assistant/core/pull/119919
@@ -766,7 +766,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 充电模式和充电状态传感器已更新为使用小写的状态值。如果你在自动化或脚本中使用了这些传感器，则必须更新它们以使用新的小写值。
 
-([@rikroe] - [#118751]) ([documentation](/integrations/bmw_connected_drive))
+([@rikroe] - [#118751]) ([documentation](/home-assistant/integrations/bmw_connected_drive))
 
 [@rikroe]: https://github.com/rikroe
 [#118751]: https://github.com/home-assistant/core/pull/118751
@@ -779,7 +779,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 请改用新的 `get_events` 服务从 `calendar` 实体中检索事件。
 
-([@gjohansson-ST] - [#118663]) ([documentation](/integrations/calendar))
+([@gjohansson-ST] - [#118663]) ([documentation](/home-assistant/integrations/calendar))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#118663]: https://github.com/home-assistant/core/pull/118663
@@ -790,7 +790,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 ComEd Hourly Pricing 集成的测量单位已从 `c` 更正为 `¢/kWh`。
 
-([@themaxgross] - [#115594]) ([documentation](/integrations/comed_hourly_pricing))
+([@themaxgross] - [#115594]) ([documentation](/home-assistant/integrations/comed_hourly_pricing))
 
 [@themaxgross]: https://github.com/themaxgross
 [#115594]: https://github.com/home-assistant/core/pull/115594
@@ -801,7 +801,7 @@ ComEd Hourly Pricing 集成的测量单位已从 `c` 更正为 `¢/kWh`。
 
 属性名称 `Resolver` 和 `Querytype` 已重命名为 `resolver` 和 `querytype`。如果你在任何自动化或脚本中使用了它们，则需要更新它们以使用新的小写名称。
 
-([@gjohansson-ST] - [#119727]) ([documentation](/integrations/dnsip))
+([@gjohansson-ST] - [#119727]) ([documentation](/home-assistant/integrations/dnsip))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#119727]: https://github.com/home-assistant/core/pull/119727
@@ -810,7 +810,7 @@ ComEd Hourly Pricing 集成的测量单位已从 `c` 更正为 `¢/kWh`。
 
 DNS IP 传感器的属性 `resolver`、`querytype` 和 `ip_addresses` 已被排除在记录器之外，不再存储在历史记录中。
 
-([@gjohansson-ST] - [#119726]) ([documentation](/integrations/dnsip))
+([@gjohansson-ST] - [#119726]) ([documentation](/home-assistant/integrations/dnsip))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#119726]: https://github.com/home-assistant/core/pull/119726
@@ -819,9 +819,9 @@ DNS IP 传感器的属性 `resolver`、`querytype` 和 `ip_addresses` 已被排�
 
 {% details "Fast.com" %}
 
-之前已弃用的来自 `fastdotcom` 的 `speedtest` 服务已被移除。请改用 [`homeassistant.update_entity` 服务](/common-tasks/general/#defining-a-custom-polling-interval)手动刷新并运行测速。
+之前已弃用的来自 `fastdotcom` 的 `speedtest` 服务已被移除。请改用 [`homeassistant.update_entity` 服务](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)手动刷新并运行测速。
 
-([@gjohansson-ST] - [#119780]) ([documentation](/integrations/fastdotcom))
+([@gjohansson-ST] - [#119780]) ([documentation](/home-assistant/integrations/fastdotcom))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#119780]: https://github.com/home-assistant/core/pull/119780
@@ -874,7 +874,7 @@ DNS IP 传感器的属性 `resolver`、`querytype` 和 `ip_addresses` 已被排�
 - 29: `gas_valve_relay_faulty`
 - 30: `gas_valve_relay_faulty`
 
-([@jbouwh] - [#119207]) ([documentation](/integrations/incomfort))
+([@jbouwh] - [#119207]) ([documentation](/home-assistant/integrations/incomfort))
 
 [@jbouwh]: https://github.com/jbouwh
 [#119207]: https://github.com/home-assistant/core/pull/119207
@@ -891,7 +891,7 @@ DNS IP 传感器的属性 `resolver`、`querytype` 和 `ip_addresses` 已被排�
 
 之前的日历和自动开/关开关已被每个定时计划对应的日历和开关所取代。
 
-([@zweckj] - [#113935]) ([documentation](/integrations/lamarzocco))
+([@zweckj] - [#113935]) ([documentation](/home-assistant/integrations/lamarzocco))
 
 [@zweckj]: https://github.com/zweckj
 [#113935]: https://github.com/home-assistant/core/pull/113935
@@ -902,7 +902,7 @@ DNS IP 传感器的属性 `resolver`、`querytype` 和 `ip_addresses` 已被排�
 
 自 Home Assistant 2024.1 起已弃用的 harmony 开关实体现已被移除。
 
-([@joostlek] - [#119206]) ([documentation](/integrations/harmony))
+([@joostlek] - [#119206]) ([documentation](/home-assistant/integrations/harmony))
 
 [@joostlek]: https://github.com/joostlek
 [#119206]: https://github.com/home-assistant/core/pull/119206
@@ -913,7 +913,7 @@ DNS IP 传感器的属性 `resolver`、`querytype` 和 `ip_addresses` 已被排�
 
 现已过时的预报传感器已被移除。它们已被 `weather.get_forecasts` 服务完全取代。
 
-([@freekode] - [#119922]) ([documentation](/integrations/openweathermap))
+([@freekode] - [#119922]) ([documentation](/home-assistant/integrations/openweathermap))
 
 [@freekode]: https://github.com/freekode
 [#119922]: https://github.com/home-assistant/core/pull/119922
@@ -924,7 +924,7 @@ DNS IP 传感器的属性 `resolver`、`querytype` 和 `ip_addresses` 已被排�
 
 用于控制 Shelly 燃气阀附加组件的开关实体已被移除，取而代之的是一个阀门实体。如果你在自动化或脚本中使用了该开关实体，则必须更新它们以使用新的阀门实体。
 
-([@bieniu] - [#119817]) ([documentation](/integrations/shelly))
+([@bieniu] - [#119817]) ([documentation](/home-assistant/integrations/shelly))
 
 [@bieniu]: https://github.com/bieniu
 [#119817]: https://github.com/home-assistant/core/pull/119817
@@ -935,7 +935,7 @@ DNS IP 传感器的属性 `resolver`、`querytype` 和 `ip_addresses` 已被排�
 
 SimpliSafe 不再包含在 Home Assistant 中设置密码的功能。这是一个 SimpliSafe 系统并未使用的虚拟密码。
 
-([@bachya] - [#118759]) ([documentation](/integrations/simplisafe))
+([@bachya] - [#118759]) ([documentation](/home-assistant/integrations/simplisafe))
 
 [@bachya]: https://github.com/bachya
 [#118759]: https://github.com/home-assistant/core/pull/118759
@@ -948,7 +948,7 @@ SimpliSafe 不再包含在 Home Assistant 中设置密码的功能。这是一�
 
 从现在起，这些属性仍会显示为状态属性，但不再作为该特定传感器的属性记录到数据库中（因为这些属性的数据已经存在于数据库中它们原本所在的位置）。
 
-([@gjohansson-ST] - [#120170]) ([documentation](/integrations/sql))
+([@gjohansson-ST] - [#120170]) ([documentation](/home-assistant/integrations/sql))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#120170]: https://github.com/home-assistant/core/pull/120170
@@ -959,7 +959,7 @@ SimpliSafe 不再包含在 Home Assistant 中设置密码的功能。这是一�
 
 此集成现在使用的新 API 版本不再提供每 kWP 的 kWh 信息，因此该传感器不再可用。
 
-([@rokam] - [#118435]) ([documentation](/integrations/sunweg))
+([@rokam] - [#118435]) ([documentation](/home-assistant/integrations/sunweg))
 
 [@rokam]: https://github.com/rokam
 [#118435]: https://github.com/home-assistant/core/pull/118435
@@ -970,7 +970,7 @@ SimpliSafe 不再包含在 Home Assistant 中设置密码的功能。这是一�
 
 Swiss public transport 不再提供额外的状态属性；自 Home Assistant 2023.12 发布以来，所有信息都已移至专用的独立传感器。
 
-([@miaucl] - [#120256]) ([documentation](/integrations/swiss_public_transport))
+([@miaucl] - [#120256]) ([documentation](/home-assistant/integrations/swiss_public_transport))
 
 [@miaucl]: https://github.com/miaucl
 [#120256]: https://github.com/home-assistant/core/pull/120256
@@ -983,7 +983,7 @@ Swiss public transport 不再提供额外的状态属性；自 Home Assistant 20
 
 此外，`uv_status` 和 `filter_status` 传感器实体已更改为 `uv_installed` 和 `filter_installed`。
 
-([@Guy293] - [#119158]) ([documentation](/integrations/tami4))
+([@Guy293] - [#119158]) ([documentation](/home-assistant/integrations/tami4))
 
 [@Guy293]: https://github.com/Guy293
 [#119158]: https://github.com/home-assistant/core/pull/119158
@@ -996,7 +996,7 @@ Swiss public transport 不再提供额外的状态属性；自 Home Assistant 20
 
 仍然可以使用其他服务设置自定义消息（`unifiprotect.add_doorbell_text` 和 `unifiprotect.remove_doorbell_text`，以及通过 `select` 实体进行设置），但不再有默认值。
 
-([@bdraco] - [#119695]) ([documentation](/integrations/unifiprotect))
+([@bdraco] - [#119695]) ([documentation](/home-assistant/integrations/unifiprotect))
 
 [@bdraco]: https://github.com/bdraco
 [#119695]: https://github.com/home-assistant/core/pull/119695
@@ -1009,7 +1009,7 @@ Swiss public transport 不再提供额外的状态属性；自 Home Assistant 20
 
 请注意，这些值在公用事业仪表的整个生命周期内是恒定的。
 
-([@dgomes] - [#118637]) ([documentation](/integrations/utility_meter))
+([@dgomes] - [#118637]) ([documentation](/home-assistant/integrations/utility_meter))
 
 [@dgomes]: https://github.com/dgomes
 [#118637]: https://github.com/home-assistant/core/pull/118637
@@ -1022,7 +1022,7 @@ Swiss public transport 不再提供额外的状态属性；自 Home Assistant 20
 
 请改用新的 `get_forecasts` 服务从 `weather` 实体中检索预报信息。
 
-([@gjohansson-ST] - [#118664]) ([documentation](/integrations/weather))
+([@gjohansson-ST] - [#118664]) ([documentation](/home-assistant/integrations/weather))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#118664]: https://github.com/home-assistant/core/pull/118664
@@ -1033,7 +1033,7 @@ Swiss public transport 不再提供额外的状态属性；自 Home Assistant 20
 
 之前已弃用的固件二进制传感器已被移除。请改用为你的 WLED 设备提供的更新实体。
 
-([@frenck] - [#119984]) ([documentation](/integrations/wled))
+([@frenck] - [#119984]) ([documentation](/home-assistant/integrations/wled))
 
 [@frenck]: https://github.com/frenck
 [#119984]: https://github.com/home-assistant/core/pull/119984
@@ -1050,7 +1050,7 @@ Swiss public transport 不再提供额外的状态属性；自 Home Assistant 20
 - 如果你使用 Z-Wave JS UI Docker 容器，你至少需要 [9.14.2](https://github.com/zwave-js/zwave-js-ui/releases/tag/v9.14.2) 版本。
 - 如果你运行自己的 Docker 容器或使用其他安装方式，你需要将你的 zwave-js-server 实例更新到至少 1.36.0。
 
-([@raman325]) ([documentation](/integrations/zwave_js))
+([@raman325]) ([documentation](/home-assistant/integrations/zwave_js))
 
 [@raman325]: https://github.com/raman325
 
@@ -1066,4 +1066,4 @@ Swiss public transport 不再提供额外的状态属性；自 Home Assistant 20
 
 ## 所有变更
 
-当然，此版本还包含更多内容。你可以在此处找到所有变更的列表：[Home Assistant Core 2024.7 完整变更日志](/changelogs/core-2024.7)
+当然，此版本还包含更多内容。你可以在此处找到所有变更的列表：[Home Assistant Core 2024.7 完整变更日志](/home-assistant/changelogs/core-2024.7)

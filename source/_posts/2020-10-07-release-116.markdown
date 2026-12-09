@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2020-10-0.116/social.png
 ---
-<a href='/integrations/#version/0.116'><img src='/images/blog/2020-10-0.116/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.116'><img src='/home-assistant/images/blog/2020-10-0.116/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 0.116！
 
@@ -52,7 +52,7 @@ Home Assistant Core 0.116！
 您现在可以编辑实体卡片的实体行。这意味着您不仅可以设置实体 ID，还可以设置名称、图标和次要信息。
 
 <p class='img'>
-<img src='/images/blog/2020-10-0.116/entity-card-edit.png' alt='Screenshot of the new editor for the entity card.'>
+<img src='/home-assistant/images/blog/2020-10-0.116/entity-card-edit.png' alt='Screenshot of the new editor for the entity card.'>
 您现在可以编辑实体行；调整名称、图标和次要信息。
 </p>
 
@@ -67,7 +67,7 @@ Home Assistant Core 0.116！
 这使得管理 Home Assistant 中的人员更加容易，一切尽在一处。
 
 <p class='img'>
-<img src='/images/blog/2020-10-0.116/user-person.png' alt='Screenshot of the person "allow to login" option.'>
+<img src='/home-assistant/images/blog/2020-10-0.116/user-person.png' alt='Screenshot of the person "allow to login" option.'>
 人员编辑对话框现在有一个开关，允许人员登录。
 </p>
 
@@ -76,7 +76,7 @@ Home Assistant Core 0.116！
 您现在可以从 UI 上传快照并恢复它们。您可以在 Supervisor UI 的快照面板中执行此操作。但您也可以在引导设置过程中进行此操作！
 
 <p class='img'>
-<img src='/images/blog/2020-10-0.116/snapshot-restore.gif' alt='Screen recording of restoring a snapshot during onboarding.'>
+<img src='/home-assistant/images/blog/2020-10-0.116/snapshot-restore.gif' alt='Screen recording of restoring a snapshot during onboarding.'>
 在引导设置过程中恢复快照的屏幕录制。
 </p>
 
@@ -89,7 +89,7 @@ Home Assistant Core 0.116！
 Supervisor 现在在其 UI 中显示性能指标，这样您就能更好地了解资源的使用情况。感谢 [@ludeeus]！
 
 <p class='img'>
-<img src='/images/blog/2020-10-0.116/metrics.png' alt='Screenshot of the new Supervisor performance metrics.'>
+<img src='/home-assistant/images/blog/2020-10-0.116/metrics.png' alt='Screenshot of the new Supervisor performance metrics.'>
 Supervisor UI 现在显示性能指标。
 </p>
 
@@ -102,7 +102,7 @@ Supervisor UI 现在显示性能指标。
 [@misiu] 为自动化编辑器添加了一个不错的功能。在 UI 中使用时间条件时，现在可以选择条件应针对的星期几。
 
 <p class='img'>
-<img src='/images/blog/2020-10-0.116/weekday-conditions.png' alt='Screenshot of the new weekday conditions.'>
+<img src='/home-assistant/images/blog/2020-10-0.116/weekday-conditions.png' alt='Screenshot of the new weekday conditions.'>
 您现在可以在时间条件中选择要匹配的日期。
 </p>
 
@@ -118,7 +118,7 @@ Python 3.9 已于 10 月 5 日发布。这意味着 Python 3.7 支持现已弃�
 
 ## 其他值得注意的变化
 
-- [MQTT 现在支持标签扫描](/integrations/tag.mqtt)，感谢 [@emontnemery]。
+- [MQTT 现在支持标签扫描](/home-assistant/integrations/tag.mqtt)，感谢 [@emontnemery]。
 - Hyperion 集成由 [@dermotduffy] 进行了大规模 overhaul，确保该集成现在真正可以工作了！
 - [@Misiu] 确保 OpenWeatherMap 集成支持其可提供的所有语言。
 - 得益于 [@hareeshmu]，utility meter 现在支持双周周期。
@@ -345,7 +345,7 @@ Canary 现在可以通过 UI 进行配置。这也意味着它不再通过 YAML 
 
 修复了 Hyperion 集成，使其能够与当前的 Hyperion-NG 版本一起工作。重构为依赖 [hyperion-py](https://github.com/dermotduffy/hyperion-py) 客户端。
 
-`default_color`、`hdmi_priority` 和 `effect_list` 参数不再有任何效果。相反，用户应使用[灯光配置文件](/integrations/light/)作为默认颜色。
+`default_color`、`hdmi_priority` 和 `effect_list` 参数不再有任何效果。相反，用户应使用[灯光配置文件](/home-assistant/integrations/light/)作为默认颜色。
 
 `effect_list` 现在会自动填充。
 

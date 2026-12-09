@@ -42,7 +42,7 @@ availability:
       required: true
       type: string
     value_template:
-      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+      description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
@@ -51,7 +51,7 @@ availability_mode:
   type: string
   default: latest
 availability_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
@@ -64,11 +64,11 @@ default_entity_id:
   type: string
 {% include integrations/mqtt_device.md %}
 device_class:
-  description: 传感器的[类型/类别](/integrations/sensor/#device-class)，用于设置前端的图标。`device_class` 可以为 `null`。
+  description: 传感器的[类型/类别](/home-assistant/integrations/sensor/#device-class)，用于设置前端的图标。`device_class` 可以为 `null`。
   required: false
   type: device_class
 enabled_by_default:
-  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，您无法在自动化或仪表盘中使用它。
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在[启用它](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，您无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
@@ -100,11 +100,11 @@ group:
   required: false
   type: list 
 icon:
-  description: "实体的[图标](/integrations/homeassistant/#icon)。"
+  description: "实体的[图标](/home-assistant/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收的消息中提取 JSON 字典。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收的消息中提取 JSON 字典。"
   required: false
   type: template
 json_attributes_topic:
@@ -112,7 +112,7 @@ json_attributes_topic:
   required: false
   type: string
 last_reset_value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取 last_reset。设置 `last_reset_value_template` 时，`state_class` 选项必须为 `total`。可用变量：`entity_id`。`entity_id` 可用于引用实体的属性。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取 last_reset。设置 `last_reset_value_template` 时，`state_class` 选项必须为 `total`。可用变量：`entity_id`。`entity_id` 可用于引用实体的属性。"
   required: false
   type: template
 name:
@@ -135,7 +135,7 @@ payload_not_available:
   type: string
   default: offline
 platform:
-  description: 必须为 `sensor`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
+  description: 必须为 `sensor`。仅在 [MQTT 自动发现设备消息](/home-assistant/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 suggested_display_precision:
@@ -148,11 +148,11 @@ qos:
   type: integer
   default: 0
 state_class:
-  description: 传感器的 [state_class](/integrations/sensor/#state-class)。
+  description: 传感器的 [state_class](/home-assistant/integrations/sensor/#state-class)。
   required: false
   type: string
 state_topic:
-  description: 用于接收传感器值的 MQTT 主题。如果设置了 `device_class`、`state_class`、`unit_of_measurement` 或 `suggested_display_precision`，且期望数值，则空值 `''` 将被忽略且不会更新状态，`'None'` 值会将传感器设置为 `unknown` 状态。如果使用 `value_template` 解析 JSON 负载，则 JSON 中的 `null` 值[将被渲染为](/docs/templating/where-to-use/#mqtt) `'None'`。请注意，`device_class` 可以为 `null`。
+  description: 用于接收传感器值的 MQTT 主题。如果设置了 `device_class`、`state_class`、`unit_of_measurement` 或 `suggested_display_precision`，且期望数值，则空值 `''` 将被忽略且不会更新状态，`'None'` 值会将传感器设置为 `unknown` 状态。如果使用 `value_template` 解析 JSON 负载，则 JSON 中的 `null` 值[将被渲染为](/home-assistant/docs/templating/where-to-use/#mqtt) `'None'`。请注意，`device_class` 可以为 `null`。
   required: true
   type: string
 unique_id:
@@ -160,11 +160,11 @@ unique_id:
   required: false
   type: string
 unit_of_measurement:
-  description: 定义传感器的测量单位（如果有）。设置 `device_class` 时，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。`unit_of_measurement` 可以为 `null`。
+  description: 定义传感器的测量单位（如果有）。设置 `device_class` 时，单位必须是[该设备类别所列单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。`unit_of_measurement` 可以为 `null`。
   required: false
   type: string
 value_template:
-  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于提取值。如果模板抛出错误，将使用当前状态代替。"
+  description: "定义一个[模板](/home-assistant/docs/templating/where-to-use/#mqtt)，用于提取值。如果模板抛出错误，将使用当前状态代替。"
   required: false
   type: template
 visible_by_default:
@@ -259,7 +259,7 @@ mosquitto_pub -h 127.0.0.1 -p 1883 -u username -P some_password -t pump/timestam
  ```
  它还使用了 `availability` 主题。
 
-额外属性将显示在前端，也可以在[模板](/docs/templating/states/)中提取。例如，要从下面的传感器中提取 `ClientName` 属性，请使用类似以下的模板：{% raw %}`{{ state_attr('sensor.bs_rssi', 'ClientName') }}`{% endraw %}。
+额外属性将显示在前端，也可以在[模板](/home-assistant/docs/templating/states/)中提取。例如，要从下面的传感器中提取 `ClientName` 属性，请使用类似以下的模板：{% raw %}`{{ state_attr('sensor.bs_rssi', 'ClientName') }}`{% endraw %}。
 
 ```yaml
 # Example configuration.yaml entry
@@ -295,7 +295,7 @@ mqtt:
 ```
 要改为仅添加 `Timer1.Arm` 作为额外属性，请将 `json_attributes_template` 更改为：{% raw %}`"{{ {'Arm': value_json.Timer1} | tojson }}"`{% endraw %}。
 
-额外属性将显示在前端，也可以在[模板](/docs/templating/states/)中提取。例如，要从下面的传感器中提取 `Arm` 属性，请使用类似以下的模板：{% raw %}`{{ state_attr('sensor.timer1', 'Arm') }}`{% endraw %}。
+额外属性将显示在前端，也可以在[模板](/home-assistant/docs/templating/states/)中提取。例如，要从下面的传感器中提取 `Arm` 属性，请使用类似以下的模板：{% raw %}`{{ state_attr('sensor.timer1', 'Arm') }}`{% endraw %}。
 
 ```yaml
 # Example configuration.yaml entry
@@ -340,7 +340,7 @@ mqtt:
 
 ### Owntracks 电池电量传感器
 
-如果您正在使用 [OwnTracks](/integrations/owntracks) 并启用了电池电量报告，那么您可以使用 MQTT 传感器来跟踪您的电池。来自 OwnTracks 的常规 MQTT 消息如下所示：
+如果您正在使用 [OwnTracks](/home-assistant/integrations/owntracks) 并启用了电池电量报告，那么您可以使用 MQTT 传感器来跟踪您的电池。来自 OwnTracks 的常规 MQTT 消息如下所示：
 
 主题：`owntracks/tablet/tablet`
 ```json

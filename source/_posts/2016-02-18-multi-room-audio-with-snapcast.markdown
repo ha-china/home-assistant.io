@@ -18,7 +18,7 @@ og_image: /images/blog/2016-02-snapcast/diagram.png
 Home Assistant 将提供设备状态以及每个房间的音量控制。如果你想在所有房间（在所有客户端上）播放音乐，请访问 Mopidy 的服务器实例。如果你只想在特定房间播放音乐，请访问该特定 Mopidy 实例。如果你使用 Mopidy 的 Web UI，可以使用 weblink 组件在 Home Assistant 中为每个实例添加链接。
 
 <p class='img'>
-  <img src='/images/blog/2016-02-snapcast/diagram.png'>
+  <img src='/home-assistant/images/blog/2016-02-snapcast/diagram.png'>
 </p>
 
 <!--more-->

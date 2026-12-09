@@ -10,7 +10,7 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2020-08-18-the-month-of-what-the-heck/social.png
 ---
-<a href='https://community.home-assistant.io/c/what-the-heck/52'><img src='/images/blog/2020-08-18-the-month-of-what-the-heck/social.png' class='no-shadow'></a>
+<a href='https://community.home-assistant.io/c/what-the-heck/52'><img src='/home-assistant/images/blog/2020-08-18-the-month-of-what-the-heck/social.png' class='no-shadow'></a>
 
 一个月前，我写了[一篇博客文章][kickoff]，开启了我们有史以来第一个月的"What the heck?!"（WTH）活动！这是一次没有任何期望的实验，因为我们以前从未做过类似的事情。但是 WTH，为什么不试试呢。😁
 

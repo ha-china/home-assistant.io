@@ -75,7 +75,7 @@ transition:
 
 - 要查看实体接受哪些属性，请前往 {% my tools_states title="**设置** > **工具** > **状态**" %}。
 - 只有灯具支持过渡，且灯具本身也必须支持此功能。
-- 如果你想要一个出现在用户界面中并可以从仪表盘激活的可复用场景，请改为创建场景并使用[激活场景](/actions/scene.turn_on/)。
+- 如果你想要一个出现在用户界面中并可以从仪表盘激活的可复用场景，请改为创建场景并使用[激活场景](/home-assistant/actions/scene.turn_on/)。
 
 {% include actions/try_it.md %}
 

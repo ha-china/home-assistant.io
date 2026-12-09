@@ -198,7 +198,7 @@ automation: |
 
 ## 诊断
 
-Gatus 集成支持[诊断数据收集](/docs/configuration/troubleshooting/#download-diagnostics)，以帮助排查问题。如果您在使用该集成时遇到问题，可以下载诊断信息，在报告问题时一并附上。
+Gatus 集成支持[诊断数据收集](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)，以帮助排查问题。如果您在使用该集成时遇到问题，可以下载诊断信息，在报告问题时一并附上。
 
 诊断数据包含该集成监控的所有 Gatus 端点的状态。它不包含身份验证凭据或敏感的连接参数。
 

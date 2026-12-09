@@ -62,8 +62,8 @@ other:
 ## 背景知识
 
 - 由于这是一种集合运算，结果中的重复项会被移除。
-- 不保证保留原有顺序。如果需要一致的顺序，请添加 [`| sort`](/template-functions/sort/)。
-- 这是单向的。仅存在于第二个列表中的项不会出现在结果中。如需获取任一侧独有的项，请使用 [`symmetric_difference`](/template-functions/symmetric_difference/)。
+- 不保证保留原有顺序。如果需要一致的顺序，请添加 [`| sort`](/home-assistant/template-functions/sort/)。
+- 这是单向的。仅存在于第二个列表中的项不会出现在结果中。如需获取任一侧独有的项，请使用 [`symmetric_difference`](/home-assistant/template-functions/symmetric_difference/)。
 
 {% include template_functions/try_it.md %}
 

@@ -69,7 +69,7 @@ safe_mode:
 ## 了解更多
 
 - 如果配置检查失败，Home Assistant 不会重启。相反，它会创建一个 ID 为 `persistent_notification.homeassistant_check_config` 的持久通知，并且日志中会显示检查失败的原因。
-- 要在不重启的情况下检查配置，请使用[检查 Home Assistant 配置](/actions/homeassistant.check_config/)动作。
+- 要在不重启的情况下检查配置，请使用[检查 Home Assistant 配置](/home-assistant/actions/homeassistant.check_config/)动作。
 
 {% include actions/stuck.md %}
 

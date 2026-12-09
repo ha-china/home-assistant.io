@@ -61,7 +61,7 @@ behavior:
 for:
   description: >
     阀门必须已打开多长时间条件才通过。
-    接受时长字符串，例如 `00:05:00` 表示 5 分钟。有关所有可接受格式的列表，请参阅 [自动化和脚本中的时长](/docs/automation/durations/)。
+    接受时长字符串，例如 `00:05:00` 表示 5 分钟。有关所有可接受格式的列表，请参阅 [自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,7 +73,7 @@ for:
 
 ## 了解更多
 
-- 此条件不会检查阀门的状态。它检查的是阀门是否报告自己已关闭。因此，处于 **正在打开** 或 **正在关闭** 状态的阀门也会通过，只要它报告自己尚未完全关闭。您可以在 [阀门状态](/integrations/valve/#valve-states) 中查看可用状态。
+- 此条件不会检查阀门的状态。它检查的是阀门是否报告自己已关闭。因此，处于 **正在打开** 或 **正在关闭** 状态的阀门也会通过，只要它报告自己尚未完全关闭。您可以在 [阀门状态](/home-assistant/integrations/valve/#valve-states) 中查看可用状态。
 - 报告位置（0 到 100%）的阀门，只要其位置大于 0 即被视为打开。如果您需要检查阀门是否完全打开，请将此条件与针对 `current_position` 属性的数值状态条件结合使用。
 {% include conditions/unavailable_targets.md entities="valves" %}
 - 此条件适用于 Home Assistant 中的任何阀门实体，包括来自 MQTT、Z-Wave、Zigbee 和 ESPHome 等集成的水阀、燃气阀和空气阀。

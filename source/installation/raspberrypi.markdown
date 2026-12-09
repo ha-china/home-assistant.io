@@ -34,20 +34,20 @@ Included section for this page is located under source/_includes/installation
 1. 按照 [https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/) 上的说明，在您的电脑上下载并安装 Raspberry Pi Imager。
    - 故障排除：如果您的平台不支持 Raspberry Pi Imager，您可以[下载 Home Assistant 镜像](#downloading-the-home-assistant-image)，并使用其他镜像烧录工具，例如 Balena Etcher。
 2. 打开 Raspberry Pi Imager 并选择 **OS**。
-    ![Open Raspberry Pi Imager](/images/installation/rpi_imager_start.png)
+    ![Open Raspberry Pi Imager](/home-assistant/images/installation/rpi_imager_start.png)
 3. 选择操作系统类型：
    - 依次选择 **Other specific-purpose OS** > **Home automation** > **Home Assistant**。
-    ![Choose the operating system type: Other specific-purpose OS](/images/installation/rpi-ha-1.webp)
+    ![Choose the operating system type: Other specific-purpose OS](/home-assistant/images/installation/rpi-ha-1.webp)
 4. 选择与您的硬件匹配的 Home Assistant OS（RPi&nbsp;4 或 RPi&nbsp;5）。
-    ![Choose the Home Assistant OS](/images/installation/rpi-ha-2.webp)
+    ![Choose the Home Assistant OS](/home-assistant/images/installation/rpi-ha-2.webp)
 5. 选择存储设备：
    1. 将 SD 卡插入电脑。注意：卡上的内容将被覆盖。
    2. 选择您的 SD 卡。
-    ![Select the storage](/images/installation/rpi-select-sd-card.png)
+    ![Select the storage](/home-assistant/images/installation/rpi-select-sd-card.png)
 6. 将安装程序写入 SD 卡：
    1. 要开始该过程，请选择 **Next**，然后选择 **Write**。
    2. 等待 Home Assistant OS 写入 SD 卡。
-    ![Select write](/images/installation/rpi_choose_write.png)
+    ![Select write](/home-assistant/images/installation/rpi_choose_write.png)
 7. 选择 **Finish** 并弹出 SD 卡。
 
 ### 启动您的 Raspberry Pi
@@ -109,4 +109,4 @@ Included section for this page is located under source/_includes/installation
 
 ## 安装 Home Assistant Container
 
-虽然我们推荐使用 {% term "Home Assistant Operating System" %}，但您也可以使用 {% term "Home Assistant Container" %} 方法来安装 Home Assistant。要了解其限制和安装说明，请参阅 [Home Assistant Container on Raspberry Pi](/installation/raspberrypi-other/)。
+虽然我们推荐使用 {% term "Home Assistant Operating System" %}，但您也可以使用 {% term "Home Assistant Container" %} 方法来安装 Home Assistant。要了解其限制和安装说明，请参阅 [Home Assistant Container on Raspberry Pi](/home-assistant/installation/raspberrypi-other/)。

@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2018-04-0.68/components.png
 ---
-<a href='/integrations/#version/0.68'><img src='/images/blog/2018-04-0.68/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.68'><img src='/home-assistant/images/blog/2018-04-0.68/components.png' style='border: 0;box-shadow: none;'></a>
 
 周末即将来临，这意味着 Home Assistant 又要发布新版本了。0.68 带来了大量出色的功能和错误修复。
 

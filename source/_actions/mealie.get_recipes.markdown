@@ -10,7 +10,7 @@ related_actions:
   - mealie.get_mealplan
 ---
 
-使用此动作可获取与您的搜索词匹配的食谱列表。您可以用它来查找食谱 ID 或 slug。响应中包含每个食谱的简要描述。要查看某个食谱的完整详情和步骤，请随后使用 [`mealie.get_recipe`](/actions/mealie.get_recipe/) 动作。
+使用此动作可获取与您的搜索词匹配的食谱列表。您可以用它来查找食谱 ID 或 slug。响应中包含每个食谱的简要描述。要查看某个食谱的完整详情和步骤，请随后使用 [`mealie.get_recipe`](/home-assistant/actions/mealie.get_recipe/) 动作。
 
 {% include actions/ui_header.md %}
 
@@ -78,7 +78,7 @@ result_limit:
 
 {% include actions/response.md %}
 
-此动作返回与搜索匹配的食谱列表，每个食谱都带有简要描述。使用响应中的食谱 ID 或 slug 配合 [`mealie.get_recipe`](/actions/mealie.get_recipe/) 动作即可获取完整详情。
+此动作返回与搜索匹配的食谱列表，每个食谱都带有简要描述。使用响应中的食谱 ID 或 slug 配合 [`mealie.get_recipe`](/home-assistant/actions/mealie.get_recipe/) 动作即可获取完整详情。
 
 ## 其他须知
 

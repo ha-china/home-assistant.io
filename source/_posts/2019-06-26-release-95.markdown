@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2019-06-release-95/social.png
 ---
-<a href='/integrations/#version/0.95'><img src='/images/blog/2019-06-release-95/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.95'><img src='/home-assistant/images/blog/2019-06-release-95/components.png' style='border: 0;box-shadow: none;'></a>
 
 0.95 版本发布的时候到了，猜猜怎么着？它很棒！先说正事，你看到[全新的 Raspberry Pi 4](https://www.raspberrypi.org/blog/raspberry-pi-4-on-sale-now-from-35/) 了吗？速度是 3 型号的 3 倍，千兆以太网口现在真正支持千兆速度了，内存读写更快，总之，一切都更快！[跑分成绩令人印象深刻。](https://www.raspberrypi.org/magpi/raspberry-pi-4-specs-benchmarks/)最棒的是什么？基础价格保持不变。不过，你现在也可以花更多钱购买内存更大的升级型号，如果你喜欢安装所有 hass.io 附加组件，这可是件好事。
 
@@ -37,7 +37,7 @@ Home Assistant 不仅限于家庭。最近[Home Assistant 播客第 48 集](http
 
 <p class='img'>
 <a href="https://youtu.be/IyoHpU8JxSs?t=6324">
-<img src='/images/blog/2019-06-release-95/frenck.png' alt='Screenshot of Frenck during his stream demoing AdGuard.'>
+<img src='/home-assistant/images/blog/2019-06-release-95/frenck.png' alt='Screenshot of Frenck during his stream demoing AdGuard.'>
 </a>
 Frenck 在他的直播中演示了 AdGuard 集成。 <a href="https://youtu.be/IyoHpU8JxSs?t=6324">观看演示。</a>
 </p>
@@ -52,7 +52,7 @@ Frenck 在他的直播中演示了 AdGuard 集成。 <a href="https://youtu.be/I
 
 还有一件事……本版本改进了 Home Assistant Link（前身为 Home Assistant Cloud）的 Alexa 集成。就像 Google Assistant 一样，现在可以通过用户界面管理哪些实体暴露给 Amazon。Alexa 在这方面实际上提供了一些很酷的功能。你所做的任何更改都会立即反映在 Alexa 中。添加一个实体？立即通过 Alexa 控制它。
 
-不过，我们并没有止步于此。[手动安装的 Alexa](/integrations/alexa.smart_home/#alexa-component-configuration) 自今年年初以来就支持可选的主动状态报告，现在 Home Assistant Link 用户也可以使用此功能。如果你选择启用此功能，暴露实体的每次状态更改都会在发生时立即发送给 Amazon。这让带显示屏的 Amazon Echo 能够即时反映状态，并允许你使用 Home Assistant 实体在 Amazon 中创建例程。
+不过，我们并没有止步于此。[手动安装的 Alexa](/home-assistant/integrations/alexa.smart_home/#alexa-component-configuration) 自今年年初以来就支持可选的主动状态报告，现在 Home Assistant Link 用户也可以使用此功能。如果你选择启用此功能，暴露实体的每次状态更改都会在发生时立即发送给 Amazon。这让带显示屏的 Amazon Echo 能够即时反映状态，并允许你使用 Home Assistant 实体在 Amazon 中创建例程。
 
 <div class="videoWrapper">
   <iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/8NfDr5lBcmQ" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>

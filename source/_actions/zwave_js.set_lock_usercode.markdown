@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作在 Z-Wave 门锁的指定码槽中设置用户码，例如为访客或保洁人员提供专属 PIN 码。有效的用户码至少为 4 位数字。
 
-对于支持每个用户拥有多个凭据的门锁，建议改用更新的[设置用户](/actions/zwave_js.set_user/)和[设置凭据](/actions/zwave_js.set_credential/)动作。
+对于支持每个用户拥有多个凭据的门锁，建议改用更新的[设置用户](/home-assistant/actions/zwave_js.set_user/)和[设置凭据](/home-assistant/actions/zwave_js.set_credential/)动作。
 
 {% include actions/ui_header.md %}
 

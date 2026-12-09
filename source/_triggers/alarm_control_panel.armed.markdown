@@ -60,7 +60,7 @@ behavior:
   default: each
 for:
   description: >
-    状态在触发前必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    状态在触发前必须保持的时长。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -73,7 +73,7 @@ for:
 ## 良好实践
 
 - 触发器仅在警报面板从已知的有效状态转换时触发。如果警报面板从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
-- 此触发器响应_任何_布防模式。如果您只想对特定模式做出反应，请改用[离家布防](/triggers/alarm_control_panel.armed_away/)、[在家布防](/triggers/alarm_control_panel.armed_home/)、[夜间布防](/triggers/alarm_control_panel.armed_night/)或[度假布防](/triggers/alarm_control_panel.armed_vacation/)。
+- 此触发器响应_任何_布防模式。如果您只想对特定模式做出反应，请改用[离家布防](/home-assistant/triggers/alarm_control_panel.armed_away/)、[在家布防](/home-assistant/triggers/alarm_control_panel.armed_home/)、[夜间布防](/home-assistant/triggers/alarm_control_panel.armed_night/)或[度假布防](/home-assistant/triggers/alarm_control_panel.armed_vacation/)。
 - 将此触发器与通知动作配对，以便无论使用何种模式，只要有人布防警报，就确认警报已设置。
 
 {% include triggers/try_it.md %}

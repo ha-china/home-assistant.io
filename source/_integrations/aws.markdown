@@ -101,7 +101,7 @@ context:
 
 ## Lambda 通知用法
 
-AWS Lambda 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/integrations/notify/)。它会为通知负载中给出的所有目标调用一个 Lambda 函数。目标可以格式化为函数名、完整的 ARN（[Amazon Resource Name](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html)）或部分 ARN。更多信息请参阅 [botocore 文档](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/lambda/client/invoke.html)。
+AWS Lambda 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/home-assistant/integrations/notify/)。它会为通知负载中给出的所有目标调用一个 Lambda 函数。目标可以格式化为函数名、完整的 ARN（[Amazon Resource Name](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html)）或部分 ARN。更多信息请参阅 [botocore 文档](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/lambda/client/invoke.html)。
 
 Lambda 事件负载将包含动作负载中传递的所有内容。以下是一个将发送到 Lambda 的负载示例：
 
@@ -129,7 +129,7 @@ Lambda 事件负载将包含动作负载中传递的所有内容。以下是一�
 
 ## SNS 通知用法
 
-AWS SNS 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/integrations/notify/)。它会向通知负载中给出的所有目标发布一条消息。目标必须是 SNS 主题或端点 ARN（[Amazon Resource Name](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html)）。更多信息请参阅 [botocore 文档](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/sns/client/publish.html)。
+AWS SNS 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/home-assistant/integrations/notify/)。它会向通知负载中给出的所有目标发布一条消息。目标必须是 SNS 主题或端点 ARN（[Amazon Resource Name](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html)）。更多信息请参阅 [botocore 文档](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/sns/client/publish.html)。
 
 如果存在 SNS Subject，它将被设置为标题。负载中除消息之外的所有属性都将作为字符串化的消息属性发送。
 
@@ -155,7 +155,7 @@ AWS SNS 是一个通知平台，因此可以通过调用 `notify` 动作来控�
 
 ## SQS 通知用法
 
-AWS SQS 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/integrations/notify/)。它会向队列发布一条消息，针对通知负载中给出的所有目标。目标必须是一个 SQS 主题 URL。更多信息请参阅 [SQS 文档](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-message-identifiers.html)和 [botocore 文档](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/sqs/client/send_message.html)
+AWS SQS 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/home-assistant/integrations/notify/)。它会向队列发布一条消息，针对通知负载中给出的所有目标。目标必须是一个 SQS 主题 URL。更多信息请参阅 [SQS 文档](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-message-identifiers.html)和 [botocore 文档](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/sqs/client/send_message.html)
 
 SQS 事件负载将包含动作负载中传递的所有内容。SQS 负载将以字符串化的 JSON 形式发布。负载中除消息之外的所有属性也将作为字符串化的消息属性发送。以下是一个将发布到 SQS 队列的消息示例：
 
@@ -171,7 +171,7 @@ SQS 事件负载将包含动作负载中传递的所有内容。SQS 负载将以
 ```
 ## EventBridge 通知用法
 
-AWS EventBridge 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/integrations/notify/)。它会向事件总线发布一条消息，针对通知负载中给出的所有目标。目标必须是给定凭证可访问的事件总线的名称。目标不是必需的，如果未指定任何目标，将使用默认事件总线。更多信息请参阅 [EventBridge 文档](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html)和 [botocore 文档](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/events/client/put_events.html)
+AWS EventBridge 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/home-assistant/integrations/notify/)。它会向事件总线发布一条消息，针对通知负载中给出的所有目标。目标必须是给定凭证可访问的事件总线的名称。目标不是必需的，如果未指定任何目标，将使用默认事件总线。更多信息请参阅 [EventBridge 文档](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html)和 [botocore 文档](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/events/client/put_events.html)
 
 根据动作负载生成事件详情有两种方式。如果指定了 `detail` 属性，则其值将被序列化为 JSON 对象并用作事件详情。如果未指定该属性，则 `message` 属性的值将被序列化为一个简单的 JSON 对象，其中包含一个名为 `message` 的键，其值为提供给动作的消息。
 

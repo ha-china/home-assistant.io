@@ -12,7 +12,7 @@ related:
 `local_file` 摄像头例如可以与各种在本地保存临时图像的摄像头平台配合使用。它也可以用来显示你定期渲染的图表，然后该图表会显示在 Home Assistant 中。
 
 {% note %}
-必须将文件路径添加到 [allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs) 中，集成才能读取它。
+必须将文件路径添加到 [allowlist_external_dirs](/home-assistant/integrations/homeassistant/#allowlist_external_dirs) 中，集成才能读取它。
 {% endnote %}
 
 {% include integrations/config_flow.md %}

@@ -74,7 +74,7 @@ code:
 - **使用自定义旁路布防警报**动作适用于 Home Assistant 中任何支持自定义旁路的警报控制面板{% term entity %}。
 - 哪些地理区域被旁路取决于您的警报面板的配置。旁路规则通常在警报面板本身中设置，而不是在 Home Assistant 中。
 - 是否需要密码取决于您的警报面板及其配置。
-- 如需无任何旁路的完整保护，请使用[离家布防警报](/actions/alarm_control_panel.alarm_arm_away/)或[在家布防警报](/actions/alarm_control_panel.alarm_arm_home/)。要解除警报，请使用[解除警报](/actions/alarm_control_panel.alarm_disarm/)。
+- 如需无任何旁路的完整保护，请使用[离家布防警报](/home-assistant/actions/alarm_control_panel.alarm_arm_away/)或[在家布防警报](/home-assistant/actions/alarm_control_panel.alarm_arm_home/)。要解除警报，请使用[解除警报](/home-assistant/actions/alarm_control_panel.alarm_disarm/)。
 
 {% include actions/try_it.md %}
 

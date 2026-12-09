@@ -11,7 +11,7 @@ og_image: /images/blog/2019-04-hassio-ingress/blogpost.png
 今天，我们非常自豪地推出 Hass.io 的一项新功能：Ingress。Ingress 允许 Hass.io 附加组件将其用户界面与 Home Assistant 无缝集成。Home Assistant 将负责身份验证和安全连接，因此用户可以直接开始使用附加组件，无需进行任何配置。它开箱即用。即使使用 Nabu Casa 的 Home Assistant Link（前身为 Home Assistant Cloud）远程 UI 也是如此！
 
 <p class='img'>
-<img src='/images/blog/2019-04-hassio-ingress/ingress-demo.gif' alt='Ingress demo on Hass.io'>
+<img src='/home-assistant/images/blog/2019-04-hassio-ingress/ingress-demo.gif' alt='Ingress demo on Hass.io'>
 在 Ingress 上使用附加组件的演示。
 </p>
 
@@ -20,7 +20,7 @@ og_image: /images/blog/2019-04-hassio-ingress/blogpost.png
 一些附加组件已经升级以支持新的 Ingress 功能。以下是一些支持 Ingress 并且现在就可以在附加组件商店中获取的附加组件：
 
 核心附加组件：
-- [Configurator](/addons/configurator/)
+- [Configurator](/home-assistant/addons/configurator/)
 - [deCONZ](https://github.com/home-assistant/hassio-addons/tree/master/deconz#readme)
 
 社区附加组件：
@@ -33,7 +33,7 @@ og_image: /images/blog/2019-04-hassio-ingress/blogpost.png
 您可以通过附加组件信息选项卡上的 Ingress 图标来识别支持 Ingress 功能的附加组件：
 
 <p class='img'>
-<img src='/images/blog/2019-04-hassio-ingress/ingress_sign.png' alt='Add-on view with Ingress support'>
+<img src='/home-assistant/images/blog/2019-04-hassio-ingress/ingress_sign.png' alt='Add-on view with Ingress support'>
 支持 Ingress 的附加组件视图截图。
 </p>
 

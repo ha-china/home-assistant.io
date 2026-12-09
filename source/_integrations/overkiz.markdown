@@ -137,7 +137,7 @@ Verify SSL:
 
 ### 无状态 RTS 窗帘
 
-RTS 窗帘不会将其状态报告回网关，因此 Home Assistant 在控制它们之后无法跟踪其状态。如果您只从 Home Assistant 控制 RTS 窗帘，可以使用[模板窗帘（template cover）](/integrations/template/#cover)创建一个有状态的窗帘实体。这将帮助您跟踪当前状态（打开或关闭），并在自动化和场景中使用该窗帘。
+RTS 窗帘不会将其状态报告回网关，因此 Home Assistant 在控制它们之后无法跟踪其状态。如果您只从 Home Assistant 控制 RTS 窗帘，可以使用[模板窗帘（template cover）](/home-assistant/integrations/template/#cover)创建一个有状态的窗帘实体。这将帮助您跟踪当前状态（打开或关闭），并在自动化和场景中使用该窗帘。
 
 在此示例中，将 `cover.rts_test_shutter` 替换为您 RTS 窗帘的实体 ID。
 
@@ -165,9 +165,9 @@ template:
 
 ### 同时设置位置和倾斜角度的场景和自动化
 
-如果场景或自动化同时设置窗帘的位置和倾斜角度，Home Assistant 会将其作为两个单独的动作发送：先[设置窗帘位置](/actions/cover.set_cover_position/)，然后[设置窗帘倾斜位置](/actions/cover.set_cover_tilt_position/)。在 Somfy 百叶帘和类似的 io-homecontrol 电机上，第二个命令会在第一个命令仍在执行时将其中断，因此窗帘只会短暂地抖动一下，而无法到达目标位置和倾斜角度。
+如果场景或自动化同时设置窗帘的位置和倾斜角度，Home Assistant 会将其作为两个单独的动作发送：先[设置窗帘位置](/home-assistant/actions/cover.set_cover_position/)，然后[设置窗帘倾斜位置](/home-assistant/actions/cover.set_cover_tilt_position/)。在 Somfy 百叶帘和类似的 io-homecontrol 电机上，第二个命令会在第一个命令仍在执行时将其中断，因此窗帘只会短暂地抖动一下，而无法到达目标位置和倾斜角度。
 
-要以一个平滑的动作将窗帘移动到目标位置和倾斜角度，请改用[设置窗帘位置和倾斜角度](/actions/overkiz.set_cover_position_and_tilt/)动作。
+要以一个平滑的动作将窗帘移动到目标位置和倾斜角度，请改用[设置窗帘位置和倾斜角度](/home-assistant/actions/overkiz.set_cover_position_and_tilt/)动作。
 
 ### 由加热级别驱动的 Atlantic 毛巾烘干机
 
@@ -208,11 +208,11 @@ template:
 
 ### 通过 HomeKit 的设备支持
 
-如果您的网关（例如 Somfy Connectivity Kit）支持 HomeKit，则会在 Home Assistant 中添加一个名为 **HomeKit Setup Code** 的传感器。要配置 [HomeKit Controller](/integrations/homekit_controller/) 集成以进行本地控制，请按照以下步骤操作：
+如果您的网关（例如 Somfy Connectivity Kit）支持 HomeKit，则会在 Home Assistant 中添加一个名为 **HomeKit Setup Code** 的传感器。要配置 [HomeKit Controller](/home-assistant/integrations/homekit_controller/) 集成以进行本地控制，请按照以下步骤操作：
 
 1. 在 Home Assistant 中找到 **HomeKit Setup Code** 传感器。
 2. 从该传感器中获取设置码的值。
-3. 使用此设置码在 Home Assistant 中配置 [HomeKit Controller](/integrations/homekit_controller/) 集成。
+3. 使用此设置码在 Home Assistant 中配置 [HomeKit Controller](/home-assistant/integrations/homekit_controller/) 集成。
 
 仅[有限的设备集通过 HomeKit 受支持](https://service.somfy.com/downloads/nl_v5/tahoma-homekitcompatibilitylist_eng.pdf)。
 

@@ -23,7 +23,7 @@ related:
 在 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} 下，您可以看到自己的仪表盘以及预定义的内置仪表盘。
 
 <p class='img'>
-<img src='/images/dashboards/dashboard-manage-01.png' alt='Screenshot of the dashboard list'>
+<img src='/home-assistant/images/dashboards/dashboard-manage-01.png' alt='Screenshot of the dashboard list'>
 仪表盘列表的截图。
 </p>
 
@@ -43,7 +43,7 @@ related:
 - [To-do lists dashboard](#to-do-lists-dashboard). Category: built-in.
 
 <p class='img'>
-<img src='/images/dashboards/dashboards-out-of-the-box.png' alt='Screenshot of the dashboard list on a new installation'>
+<img src='/home-assistant/images/dashboards/dashboards-out-of-the-box.png' alt='Screenshot of the dashboard list on a new installation'>
 全新安装时仪表盘列表的截图。
 </p>
 
@@ -51,11 +51,11 @@ related:
 
 一些内置仪表盘默认不显示在侧边栏中，但会列在 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} 下。
 
-- **灯光**仪表盘：您的灯光总览，按[楼层](/docs/organizing/floors/)和[区域](/docs/organizing/areas/)[分组](/docs/organizing/)。
-- **安防**仪表盘：您的安防相关设备总览，按[楼层](/docs/organizing/floors/)和[区域](/docs/organizing/areas/)[分组](/docs/organizing/)。安防相关设备包括警报器、锁、摄像头、门/卷帘、运动传感器和二进制传感器等设备。
-- **气候**仪表盘：您的气候设备总览，按[楼层](/docs/organizing/floors/)和[区域](/docs/organizing/areas/)[分组](/docs/organizing/)。气候仪表盘包括供暖和制冷设备、窗户和风扇等设备。
+- **灯光**仪表盘：您的灯光总览，按[楼层](/home-assistant/docs/organizing/floors/)和[区域](/home-assistant/docs/organizing/areas/)[分组](/home-assistant/docs/organizing/)。
+- **安防**仪表盘：您的安防相关设备总览，按[楼层](/home-assistant/docs/organizing/floors/)和[区域](/home-assistant/docs/organizing/areas/)[分组](/home-assistant/docs/organizing/)。安防相关设备包括警报器、锁、摄像头、门/卷帘、运动传感器和二进制传感器等设备。
+- **气候**仪表盘：您的气候设备总览，按[楼层](/home-assistant/docs/organizing/floors/)和[区域](/home-assistant/docs/organizing/areas/)[分组](/home-assistant/docs/organizing/)。气候仪表盘包括供暖和制冷设备、窗户和风扇等设备。
 - **能源**仪表盘：如果您有此类实体（entity）可用，它可以让您将能源消耗和生产可视化。这包括来自电网和太阳能电池板的电力、燃气和水的消耗，以及电池储能的状态。
-- **维护**仪表盘：您的电池实体总览，按[楼层](/docs/organizing/floors/)和[区域](/docs/organizing/areas/)[分组](/docs/organizing/)。电量低的电池会被高亮显示，以便您一眼就能看出哪些需要注意。
+- **维护**仪表盘：您的电池实体总览，按[楼层](/home-assistant/docs/organizing/floors/)和[区域](/home-assistant/docs/organizing/areas/)[分组](/home-assistant/docs/organizing/)。电量低的电池会被高亮显示，以便您一眼就能看出哪些需要注意。
 
 并非所有预定义仪表盘都列在 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} 下。例如，**活动**和**历史**仪表盘由它们各自的集成（integration）提供支持。
 
@@ -69,7 +69,7 @@ From the **Overview** dashboard, you open the dashboards for each area and for t
 At the top, you find your favorites and your areas.
 Summaries for topics like lights and climate tell you what is going on at home.
 
-![Overview dashboard with a welcome message, a Favorites section, area tiles grouped by floor, and summaries for lights, climate, security, media players, maintenance, and energy](/images/dashboards/overview-dashboard.png)
+![Overview dashboard with a welcome message, a Favorites section, area tiles grouped by floor, and summaries for lights, climate, security, media players, maintenance, and energy](/home-assistant/images/dashboards/overview-dashboard.png)
 
 #### Personalizing the Overview dashboard
 
@@ -81,7 +81,7 @@ The rest of the dashboard follows your devices and areas.
    - On a phone or in a narrow window, select the menu {% icon "mdi:dots-vertical" %} first.
    - Result: The **Edit Overview page** dialog opens.
 
-     ![The Edit Overview page dialog with the Personalize and Summaries sections](/images/dashboards/overview-edit-dialog.png)
+     ![The Edit Overview page dialog with the Personalize and Summaries sections](/home-assistant/images/dashboards/overview-edit-dialog.png)
 3. To hide the greeting, turn off **Welcome message**.
 4. To pin an entity to the top of the dashboard, under **Favorite entities**, select **Add favorite** and choose the entity.
    - Repeat this step for each entity you want to pin.
@@ -97,7 +97,7 @@ The rest of the dashboard follows your devices and areas.
    - Result: The **Overview** dashboard shows your changes.
 
 The **Overview** dashboard organizes your devices by area.
-To get the most out of it, [create your areas](/docs/organizing/areas/#creating-an-area) and [assign your devices to them](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
+To get the most out of it, [create your areas](/home-assistant/docs/organizing/areas/#creating-an-area) and [assign your devices to them](/home-assistant/docs/organizing/areas/#assigning-an-area-to-multiple-items).
 
 #### Moving a card on the Overview dashboard
 
@@ -105,7 +105,7 @@ Home Assistant arranges the cards on the **Overview** dashboard for you, so you 
 You can change the order of the cards in the following ways:
 
 - To show an entity at the top of the dashboard, [add it to your favorites](#personalizing-the-overview-dashboard).
-- To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
+- To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/home-assistant/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
 
 To arrange every card yourself, use a dashboard that you created yourself.
 For the steps, refer to [Creating a new dashboard](#creating-a-new-dashboard).
@@ -124,39 +124,39 @@ A hidden entity keeps working, but dashboards that Home Assistant creates for yo
 5. Select **Update**.
    - Result: The card is no longer shown on the **Overview** dashboard.
 
-To show the card again, follow the steps in [Hiding an entity](/docs/configuration/customizing-entities/#hiding-an-entity), and turn on **Visible**.
+To show the card again, follow the steps in [Hiding an entity](/home-assistant/docs/configuration/customizing-entities/#hiding-an-entity), and turn on **Visible**.
 
 #### 故障排除：实体未显示
 
 1. Not all devices or entity types are automatically added to the **Overview** dashboard.
-2. Make sure the entity is [assigned to an area](/docs/organizing/areas/#assigning-an-area-to-multiple-items) and check the dashboard again.
+2. Make sure the entity is [assigned to an area](/home-assistant/docs/organizing/areas/#assigning-an-area-to-multiple-items) and check the dashboard again.
 
 ### 历史仪表盘
 
-预定义的**历史**仪表盘由[历史集成](/integrations/history/)提供支持。要了解所使用的数据源以及如何导出数据，请参阅历史集成的文档。
+预定义的**历史**仪表盘由[历史集成](/home-assistant/integrations/history/)提供支持。要了解所使用的数据源以及如何导出数据，请参阅历史集成的文档。
 
 ### 活动仪表盘
 
-预定义的**活动**仪表盘由[活动集成](/integrations/logbook/)提供支持。要控制显示或过滤哪些事件，请参阅活动集成的文档。
+预定义的**活动**仪表盘由[活动集成](/home-assistant/integrations/logbook/)提供支持。要控制显示或过滤哪些事件，请参阅活动集成的文档。
 
 ### 地图仪表盘
 
-预定义的**地图**仪表盘由[地图卡片](/dashboards/map/)填充。在地图上，您可以看到您的[人员、设备和地理位置区域](/dashboards/map/#people-devices-and-zones-in-a-panel-view)及其最近的活动。
+预定义的**地图**仪表盘由[地图卡片](/home-assistant/dashboards/map/)填充。在地图上，您可以看到您的[人员、设备和地理位置区域](/home-assistant/dashboards/map/#people-devices-and-zones-in-a-panel-view)及其最近的活动。
 
-您可以像编辑其他任何仪表盘一样编辑此仪表盘。例如，如果您愿意，可以编辑[视图](/dashboards/views/)以使用**侧边栏**代替默认的**面板**视图类型。**人员**、**设备**和**地理位置区域**选项卡仅在**面板**视图类型中可用，因此切换后它们将不再显示。要更改地图的外观（例如其**地图样式**），请编辑地图卡片并展开**外观**。
+您可以像编辑其他任何仪表盘一样编辑此仪表盘。例如，如果您愿意，可以编辑[视图](/home-assistant/dashboards/views/)以使用**侧边栏**代替默认的**面板**视图类型。**人员**、**设备**和**地理位置区域**选项卡仅在**面板**视图类型中可用，因此切换后它们将不再显示。要更改地图的外观（例如其**地图样式**），请编辑地图卡片并展开**外观**。
 
-The base map comes from the [Map tiles](/integrations/map_tiles/) integration, which needs no setup.
+The base map comes from the [Map tiles](/home-assistant/integrations/map_tiles/) integration, which needs no setup.
 If you want another map, for example with other entities or settings, you can [create a new dashboard](#creating-a-new-dashboard) from the **Map** template.
 To choose which entities it shows, [take control](#taking-control-of-a-generated-dashboard) of the new dashboard, and then edit its map card.
-For the settings, refer to [Map card](/dashboards/map/#card-settings).
+For the settings, refer to [Map card](/home-assistant/dashboards/map/#card-settings).
 
 #### 地图与在场检测
 
-如果您在地图上看到[人员](/integrations/person/)，则表示您已连接了支持[在场检测](/integrations/#presence-detection)的设备。例如，如果您的手机上安装了 [Home Assistant Companion App](https://companion.home-assistant.io/) 并允许位置跟踪，就会出现这种情况。
+如果您在地图上看到[人员](/home-assistant/integrations/person/)，则表示您已连接了支持[在场检测](/home-assistant/integrations/#presence-detection)的设备。例如，如果您的手机上安装了 [Home Assistant Companion App](https://companion.home-assistant.io/) 并允许位置跟踪，就会出现这种情况。
 
 ### 待办事项列表仪表盘
 
-预定义的**待办事项列表**仪表盘由[待办事项集成](/integrations/todo/)提供支持。要了解如何使用待办事项和购物清单，请参阅待办事项列表集成的文档。
+预定义的**待办事项列表**仪表盘由[待办事项集成](/home-assistant/integrations/todo/)提供支持。要了解如何使用待办事项和购物清单，请参阅待办事项列表集成的文档。
 
 ### 安防仪表盘
 
@@ -194,13 +194,13 @@ For the settings, refer to [Map card](/dashboards/map/#card-settings).
 ## 网页仪表盘
 
 另一个可用（但非默认）的仪表盘是网页仪表盘。网页仪表盘允许您向仪表盘添加并嵌入网页。
-这可以是来自互联网的网页，也可以是来自本地机器或设备（如路由器或 NAS）的本地网页。网页仪表盘使用[网页卡片](/dashboards/iframe/)。
+这可以是来自互联网的网页，也可以是来自本地机器或设备（如路由器或 NAS）的本地网页。网页仪表盘使用[网页卡片](/home-assistant/dashboards/iframe/)。
 
-<img class="no-shadow" src='/images/blog/2024-04/dashboard-webpage.png' alt='Screenshots showing addition of a new webpage dashboard to Home Assistant, embedding the Home Assistant website.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/dashboard-webpage.png' alt='Screenshots showing addition of a new webpage dashboard to Home Assistant, embedding the Home Assistant website.'>
 
 此仪表盘取代了旧的 iFrame 面板（`iframe_panel`）。如果您在 YAML 配置中已有配置好的面板，Home Assistant 将在升级时自动将它们迁移到新的网页仪表盘。
 
-<img class="no-shadow" src='/images/blog/2024-04/embedded-home-assistant-website.png' alt='Screenshot showing the Home Assistant website embedded into the Home Assistant frontend using a webpage dashboard.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/embedded-home-assistant-website.png' alt='Screenshot showing the Home Assistant website embedded into the Home Assistant frontend using a webpage dashboard.'>
 
 请注意，由于某些网站实施的安全限制，并非每个网页都可以嵌入。这些限制由您的浏览器强制执行，并阻止将它们嵌入到 Home Assistant 仪表盘中。
 
@@ -213,14 +213,14 @@ For the settings, refer to [Map card](/dashboards/map/#card-settings).
    2. 在仪表盘列表中，找到您感兴趣的仪表盘，并选择 {% icon "mdi:dots-vertical" %} 菜单。
    3. 选择**设为默认**。
 
-      ![Setting a default dashboard for all users](/images/dashboards/dashboards-set-default.png)
+      ![Setting a default dashboard for all users](/home-assistant/images/dashboards/dashboards-set-default.png)
 
    4. **结果**：所有用户打开 Home Assistant 时都会显示此仪表盘。
 - 要更改您的个人默认仪表盘，您不需要管理员权限。
    1. 前往 {% my profile_preferences title="**User profile** > **Appearance**" %}。
    2. 在**仪表盘**旁边，选择您的默认仪表盘。
 
-      ![Changing your own default dashboard](/images/dashboards/dashboard-change-your-default.png)
+      ![Changing your own default dashboard](/home-assistant/images/dashboards/dashboard-change-your-default.png)
    3. 如果您希望壁挂平板使用与其他设备不同的仪表盘，请为壁挂平板使用一个单独的用户配置文件。
       - 如果您将手机设置为一个仪表盘，而将壁挂平板设置为另一个仪表盘，且使用同一用户，那么它们都会恢复为默认仪表盘。
 
@@ -253,7 +253,7 @@ How you edit a dashboard depends on how you created it:
 
 1. To open your new dashboard, go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} and select it in the list.
    - If you left **Add to sidebar** turned on, you can also select its name in the sidebar.
-   - Result: The dashboard has one view. The view uses the [sections view](/dashboards/sections/) layout and has one section, called **New section**.
+   - Result: The dashboard has one view. The view uses the [sections view](/home-assistant/dashboards/sections/) layout and has one section, called **New section**.
 2. In the top right, select **Edit dashboard** {% icon "mdi:pencil" %}.
    - On a narrow screen, such as a phone, this option might be under **Menu** {% icon "mdi:dots-vertical" %}.
 3. In the section, select **Add card** {% icon "mdi:plus" %}.
@@ -264,11 +264,11 @@ How you edit a dashboard depends on how you created it:
 5. To rearrange your cards, drag them to a new position.
 6. To undo or redo a change, select **Undo** or **Redo** on top of the dashboard.
 
-   ![Undo and redo buttons on top of the dashboard](/images/dashboards/dashboard-undo-redo.png)
+   ![Undo and redo buttons on top of the dashboard](/home-assistant/images/dashboards/dashboard-undo-redo.png)
 
 7. When you are done, in the top right, select **Done**.
 
-From here, you can [add a badge](/dashboards/badges/#adding-a-badge-to-your-dashboard), [add more cards](/dashboards/cards/#adding-cards-to-your-dashboard), or [add a view](/dashboards/views/#adding-a-view-to-a-dashboard).
+From here, you can [add a badge](/home-assistant/dashboards/badges/#adding-a-badge-to-your-dashboard), [add more cards](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard), or [add a view](/home-assistant/dashboards/views/#adding-a-view-to-a-dashboard).
 
 ## Taking control of a generated dashboard
 
@@ -286,11 +286,11 @@ You don't need to take control of a dashboard that you created from scratch.
    - For some templates, such as **Map**, the **Take control of your dashboard** dialog opens directly. In that case, continue with step 3.
 2. In the dialog, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Take control**.
 3. Read the text in the dialog. To continue, select **Take control**.
-   - Result: You can now change the cards of the dashboard. For the steps, refer to [Dashboard cards](/dashboards/cards/).
+   - Result: You can now change the cards of the dashboard. For the steps, refer to [Dashboard cards](/home-assistant/dashboards/cards/).
 
 ## 为仪表盘设置背景
 
-您可以为整个仪表盘设置背景图像。背景显示在仪表盘所有视图的后面，除非某个视图有[自己的背景](/dashboards/views/#background)。
+您可以为整个仪表盘设置背景图像。背景显示在仪表盘所有视图的后面，除非某个视图有[自己的背景](/home-assistant/dashboards/views/#background)。
 
 1. 打开仪表盘。在屏幕右上角，选择**编辑仪表盘** {% icon "mdi:pencil" %}。
    - 在窄屏（如手机）上，此选项可能位于**菜单** {% icon "mdi:dots-vertical" %} 下。
@@ -298,7 +298,7 @@ You don't need to take control of a dashboard that you created from scratch.
    - 结果：会打开一个包含仪表盘设置的对话框。
 3. 打开**背景**选项卡。
 4. 选择**背景图像**，并根据需要调整其他背景设置，例如不透明度和大小。
-   - 这些设置与视图的设置相同。有关每个设置的说明，请参阅[视图特定的背景设置](/dashboards/views/#view-specific-background-settings)。
+   - 这些设置与视图的设置相同。有关每个设置的说明，请参阅[视图特定的背景设置](/home-assistant/dashboards/views/#view-specific-background-settings)。
 5. 选择**更新**。
 
 The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashboards) and for dashboards that are still generated automatically. To set a background for a generated dashboard, [take control](#taking-control-of-a-generated-dashboard) of it first.
@@ -324,7 +324,7 @@ The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashb
 1. 前往 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}。
 2. 从仪表盘列表中，选择要删除的仪表盘。
 3. 在对话框中，选择**删除**。
-   ![Deleting a dashboard](/images/dashboards/delete_dashboard.png)
+   ![Deleting a dashboard](/home-assistant/images/dashboards/delete_dashboard.png)
 
 要一次删除多个仪表盘：
 
@@ -338,7 +338,7 @@ The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashb
 
 ## 从侧边栏添加或移除仪表盘
 
-Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](/dashboards/customizing-the-sidebar/#reorganizing-items-in-the-sidebar).
+Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](/home-assistant/dashboards/customizing-the-sidebar/#reorganizing-items-in-the-sidebar).
 
 要从侧边栏添加或移除仪表盘：
 
@@ -349,7 +349,7 @@ Except for the built-in **Overview**, any dashboard that is listed in {% my love
 
 ## Making a dashboard admin-only
 
-An admin-only dashboard is only shown to [administrators](/docs/configuration/user-configuration/#about-user-accounts). Other users don't see it in their sidebar and can't open it. For example, use it for a dashboard with system information, such as updates and backups, or for a dashboard you are still building. Admin-only hides the dashboard, but not the entities on it. Other users can still see and control them in other places. To change this setting, you need to be an administrator.
+An admin-only dashboard is only shown to [administrators](/home-assistant/docs/configuration/user-configuration/#about-user-accounts). Other users don't see it in their sidebar and can't open it. For example, use it for a dashboard with system information, such as updates and backups, or for a dashboard you are still building. Admin-only hides the dashboard, but not the entities on it. Other users can still see and control them in other places. To change this setting, you need to be an administrator.
 
 To make a dashboard admin-only:
 
@@ -364,7 +364,7 @@ To make a dashboard admin-only:
 
 您可以使用 YAML 来定义仪表盘。每个 YAML 仪表盘都从其自己的 YAML 文件加载。
 
-如果这是您第一次编辑 `configuration.yaml` 文件，请参阅[编辑 configuration.yaml](/docs/configuration/#editing-configuration.yaml) 以了解如何安装文件编辑器并找到该文件。
+如果这是您第一次编辑 `configuration.yaml` 文件，请参阅[编辑 configuration.yaml](/home-assistant/docs/configuration/#editing-configuration.yaml) 以了解如何安装文件编辑器并找到该文件。
 
 要添加 YAML 仪表盘，请在您的 `configuration.yaml` 文件中，在顶层 `lovelace:` 键下创建一个 `dashboards:` 部分。
 
@@ -408,7 +408,7 @@ resource_mode:
   default: storage
 resources:
   required: false
-  description: "List of resources that should be loaded. Requires `resource_mode: yaml` to take effect. After changing the YAML configuration, select the three dots {% icon "mdi:dots-vertical" %} menu (top-right) and select **Reload resources** to pick up changes without restarting Home Assistant. You can also use the [Reload dashboard resources](/actions/lovelace.reload_resources/) action."
+  description: "List of resources that should be loaded. Requires `resource_mode: yaml` to take effect. After changing the YAML configuration, select the three dots {% icon "mdi:dots-vertical" %} menu (top-right) and select **Reload resources** to pick up changes without restarting Home Assistant. You can also use the [Reload dashboard resources](/home-assistant/actions/lovelace.reload_resources/) action."
   type: list
   keys:
     url:

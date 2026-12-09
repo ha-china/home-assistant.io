@@ -8,7 +8,7 @@ ha_domain: ibeacon
 
 iBeacon 是一种支持蓝牙的设备，通过广播标识符来宣告其位置。例如，附着在垃圾桶上的 iBeacon 可用于判断垃圾桶是在车库里还是在街上。Home Assistant 可以估算 iBeacon 设备与最近的蓝牙适配器之间的距离。
 
-一旦通过用户界面添加了该集成，并且 [Bluetooth](/integrations/bluetooth) 集成已启用且正常工作，iBeacon 设备就会在被发现时自动检测并添加。
+一旦通过用户界面添加了该集成，并且 [Bluetooth](/home-assistant/integrations/bluetooth) 集成已启用且正常工作，iBeacon 设备就会在被发现时自动检测并添加。
 
 iBeacon 设备通过以下数据的组合进行跟踪：
 

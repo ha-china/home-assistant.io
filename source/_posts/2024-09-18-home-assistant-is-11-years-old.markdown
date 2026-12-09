@@ -11,17 +11,17 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2024-09-11th-anniversary/art.png
 ---
-<img src='/images/blog/2024-09-11th-anniversary/art.png' alt='Art by Clelia' style='border: 0;box-shadow: none;'>
+<img src='/home-assistant/images/blog/2024-09-11th-anniversary/art.png' alt='Art by Clelia' style='border: 0;box-shadow: none;'>
 
 {% note title="Update" %}
-从 Home Assistant 2026.11 开始，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的情况。
+从 Home Assistant 2026.11 开始，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的情况。
 {% endnote %}
 
 我之前说过，没有社区就没有 Home Assistant。正因如此，我们决定今年的周年庆典聚焦于感谢我们出色的社区。这很合适，因为 2024 年我们增加了一位专门的社区经理 [Missy Quarry](https://community.home-assistant.io/t/an-introduction-your-new-community-social-media-manager/693623)，她在我们的[11 周年直播](https://www.youtube.com/watch?v=iE8yFUvQ2e4)中主持了这场属于*你们*的庆典。
 
 Missy 与创作者兼 Home Assistant 社区成员 Andrej Broz（更广为人知的名字是 [Bearded Tinker](https://www.youtube.com/c/BeardedTinker)）共同主持了直播。他们向 [Frenck](https://github.com/frenck) 和[我](https://github.com/balloob)抛出了一连串问题——我们事先一个都没看到，所以我们的回答再真实不过了。这非常有趣，其中还穿插了一个小小的公告，[请务必去看看](https://www.youtube.com/watch?v=iE8yFUvQ2e4)。
 
-对于过去 11 年，我们对社区的感激之情无以言表。你们是推动 Home Assistant 前进的引擎。你们利用业余时间来测试、修复、构建并分享自己的想法。你们通过订阅 [Home Assistant Link](/cloud/)（前身为 Home Assistant Cloud）来资助我们的工作，这让我们能够全身心地专注于你们，而无需向一群投资者负责。没有你们，我们做不到这一切。
+对于过去 11 年，我们对社区的感激之情无以言表。你们是推动 Home Assistant 前进的引擎。你们利用业余时间来测试、修复、构建并分享自己的想法。你们通过订阅 [Home Assistant Link](/home-assistant/cloud/)（前身为 Home Assistant Cloud）来资助我们的工作，这让我们能够全身心地专注于你们，而无需向一群投资者负责。没有你们，我们做不到这一切。
 
 <!--more-->
 
@@ -67,4 +67,4 @@ Missy 与创作者兼 Home Assistant 社区成员 Andrej Broz（更广为人知�
 
 - ([1:41](https://www.youtube.com/live/iE8yFUvQ2e4?si=Ss91TppP7qrSSzsB&t=6076)) 社区如何支持 Home Assistant
 
-直播结束后，我们在[我们的 Discord](/join-chat) 上使用其新的 Stage 功能进行了现场问答，但你必须亲临现场才能享受其中，这一段是无法补看的。
+直播结束后，我们在[我们的 Discord](/home-assistant/join-chat) 上使用其新的 Stage 功能进行了现场问答，但你必须亲临现场才能享受其中，这一段是无法补看的。

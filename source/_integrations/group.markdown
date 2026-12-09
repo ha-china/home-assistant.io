@@ -10,21 +10,21 @@ ha_domain: group
 
 以下实体可以分组：
 
-- [二进制传感器（binary sensors）](/integrations/binary_sensor/)
-- [按钮（buttons）](/integrations/button/)
-- [日历（calendars）](/integrations/calendar/)
-- [覆盖物（covers）](/integrations/cover/)
-- [事件（events）](/integrations/event/)
-- [风扇（fans）](/integrations/fan/)
-- [输入数字（input_numbers）](/integrations/input_number/)
-- [灯（lights）](/integrations/light/)
-- [锁（locks）](/integrations/lock/)
-- [媒体播放器（media players）](/integrations/media_player/)
-- [通知（notifications）](/integrations/notify/)
-- [数字（numbers）](/integrations/number/)
-- [传感器（sensors）](/integrations/sensor/)
-- [开关（switches）](/integrations/switch/)
-- [阀门（valves）](/integrations/valve/)
+- [二进制传感器（binary sensors）](/home-assistant/integrations/binary_sensor/)
+- [按钮（buttons）](/home-assistant/integrations/button/)
+- [日历（calendars）](/home-assistant/integrations/calendar/)
+- [覆盖物（covers）](/home-assistant/integrations/cover/)
+- [事件（events）](/home-assistant/integrations/event/)
+- [风扇（fans）](/home-assistant/integrations/fan/)
+- [输入数字（input_numbers）](/home-assistant/integrations/input_number/)
+- [灯（lights）](/home-assistant/integrations/light/)
+- [锁（locks）](/home-assistant/integrations/lock/)
+- [媒体播放器（media players）](/home-assistant/integrations/media_player/)
+- [通知（notifications）](/home-assistant/integrations/notify/)
+- [数字（numbers）](/home-assistant/integrations/number/)
+- [传感器（sensors）](/home-assistant/integrations/sensor/)
+- [开关（switches）](/home-assistant/integrations/switch/)
+- [阀门（valves）](/home-assistant/integrations/valve/)
 
 {% include integrations/config_flow.md %}
 
@@ -148,15 +148,15 @@ ha_domain: group
 
 要编辑组，请转到 **{% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}**。在列表中找到并选择该组。
 
-![组成员](/images/integrations/group/Group_settings.png)
+![组成员](/home-assistant/images/integrations/group/Group_settings.png)
 
 ### 组选项
 
 要向现有组添加或移除实体，请点击 `Group options`，所有现有实体都列在 `members` 部分中，您可以在其中添加和移除实体。
 
-![组成员](/images/integrations/group/Group_members.png)
+![组成员](/home-assistant/images/integrations/group/Group_members.png)
 
-要隐藏组的成员，以便只显示组，请打开 **隐藏成员**。保存时，Home Assistant 会隐藏成员实体；关闭该选项时，会再次显示它们。有关隐藏的作用，请参阅 [隐藏实体](/docs/configuration/customizing-entities/#hidden-entities)。
+要隐藏组的成员，以便只显示组，请打开 **隐藏成员**。保存时，Home Assistant 会隐藏成员实体；关闭该选项时，会再次显示它们。有关隐藏的作用，请参阅 [隐藏实体](/home-assistant/docs/configuration/customizing-entities/#hidden-entities)。
 
 ### 组属性
 
@@ -347,15 +347,15 @@ ignore_non_numeric:
   required: false
   default: false
 unit_of_measurement:
-  description: 仅适用于 `sensor` 组。设置传感器的测量单位。当设置了 `device_class` 时，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。
+  description: 仅适用于 `sensor` 组。设置传感器的测量单位。当设置了 `device_class` 时，单位必须是[该设备类别所列单位](/home-assistant/integrations/sensor/#list-of-available-device-classes)之一。
   type: string
   required: false
 device_class:
-  description: 仅适用于 `binary_sensor`、`cover` 和 `sensor` 组。根据[二进制传感器](/integrations/binary_sensor/#device-class)、[覆盖物](/integrations/cover/#list-of-available-device-classes)或[传感器](/integrations/sensor/#device-class)的可用选项设置设备类别。覆盖物组不会从其成员获取设备类别。如果未设置，则覆盖物组没有设备类别。对于在 UI 中创建的覆盖物组，您可以在实体设置中[更改设备类别](/integrations/cover/#changing-the-device-class-of-a-cover)。
+  description: 仅适用于 `binary_sensor`、`cover` 和 `sensor` 组。根据[二进制传感器](/home-assistant/integrations/binary_sensor/#device-class)、[覆盖物](/home-assistant/integrations/cover/#list-of-available-device-classes)或[传感器](/home-assistant/integrations/sensor/#device-class)的可用选项设置设备类别。覆盖物组不会从其成员获取设备类别。如果未设置，则覆盖物组没有设备类别。对于在 UI 中创建的覆盖物组，您可以在实体设置中[更改设备类别](/home-assistant/integrations/cover/#changing-the-device-class-of-a-cover)。
   type: string
   required: false
 state_class:
-  description: 仅适用于 `sensor` 组。根据[可用选项](/integrations/sensor/#state-class)设置传感器的状态类别。
+  description: 仅适用于 `sensor` 组。根据[可用选项](/home-assistant/integrations/sensor/#state-class)设置传感器的状态类别。
   type: string
   required: false
 {% endconfiguration %}
@@ -364,7 +364,7 @@ state_class:
 
 通知动作组用于将多个通知动作合并为一个。这样，您可以通过执行单个动作向多个设备发送通知。
 
-不要将通知动作组与[通知实体组](/integrations/group/#notify-entity-groups)混淆。通知实体组可以通过 UI 使用 **通知组** {% term helper %} 创建，而通知动作组目前只能通过 YAML 配置使用。
+不要将通知动作组与[通知实体组](/home-assistant/integrations/group/#notify-entity-groups)混淆。通知实体组可以通过 UI 使用 **通知组** {% term helper %} 创建，而通知动作组目前只能通过 YAML 配置使用。
 
 ```yaml
 # Example configuration.yaml entry
@@ -494,7 +494,7 @@ icon:
 
 可以创建系统无法计算组状态的组。包含来自不支持域的实体的组将始终具有未知状态。
 
-这些组仍可以在模板中通过 [`expand()`](/template-functions/expand/) 函数使用，并使用 `homeassistant.turn_on` 和 `homeassistant.turn_off` 动作调用，等等。
+这些组仍可以在模板中通过 [`expand()`](/home-assistant/template-functions/expand/) 函数使用，并使用 `homeassistant.turn_on` 和 `homeassistant.turn_off` 动作调用，等等。
 
 ### 属性
 

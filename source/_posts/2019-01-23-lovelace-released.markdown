@@ -11,9 +11,9 @@ categories:
 - Dashboard
 og_image: /images/blog/2019-01-lovelace/demo.png
 ---
-今天，我们很高兴地宣布，在过去 8 个月里一直处于测试阶段的新 Lovelace UI，将成为 [Home Assistant 0.86](/blog/2019/01/23/release-86/) 的新默认界面。借助 Lovelace，我们为 Home Assistant 采用了构建用户界面的全新方式。我们不再将您 UI 的外观和风格存储在 configuration.yaml 中，也不再需要为更改而重启。借助 Lovelace，我们将 UI 相关的事务保留在 UI<sup>1</sup> 中，从而解锁了一整套全新的功能：
+今天，我们很高兴地宣布，在过去 8 个月里一直处于测试阶段的新 Lovelace UI，将成为 [Home Assistant 0.86](/home-assistant/blog/2019/01/23/release-86/) 的新默认界面。借助 Lovelace，我们为 Home Assistant 采用了构建用户界面的全新方式。我们不再将您 UI 的外观和风格存储在 configuration.yaml 中，也不再需要为更改而重启。借助 Lovelace，我们将 UI 相关的事务保留在 UI<sup>1</sup> 中，从而解锁了一整套全新的功能：
 
- - [24 种卡片](/dashboards/alarm-panel/)，供您随心放置和配置。
+ - [24 种卡片](/home-assistant/dashboards/alarm-panel/)，供您随心放置和配置。
  - UI 编辑器。一个用于管理 Lovelace UI 的配置界面，编辑卡片时还支持实时预览。
  - 快速。使用静态配置让我们只需构建一次 UI。
  - 可定制。
@@ -30,9 +30,9 @@ og_image: /images/blog/2019-01-lovelace/demo.png
 
 欲深入了解所有新功能，请收听 [Home Assistant 播客的最新一期](https://hasspodcast.io/ha042/)，其中包含对来自 Lovelace 团队的 [Zack Arnett][@zsarnett] 的采访。
 
-有关所有不同功能的概览，请查看 [Lovelace 文档](/dashboards/)。
+有关所有不同功能的概览，请查看 [Lovelace 文档](/home-assistant/dashboards/)。
 
-<sup>1</sup>：如果您更喜欢以 YAML 编写仪表盘配置，Home Assistant 还提供了一个可选的 [YAML 模式](/dashboards/yaml-mode/)。
+<sup>1</sup>：如果您更喜欢以 YAML 编写仪表盘配置，Home Assistant 还提供了一个可选的 [YAML 模式](/home-assistant/dashboards/yaml-mode/)。
 
 ## 迁移到 Lovelace
 
@@ -56,7 +56,7 @@ Lovelace [从一开始](https://github.com/home-assistant/architecture/issues/14
 
 为了让配置 UI 尽可能简单，Lovelace UI 允许（自定义）卡片包含配置编辑器。这样，用户就可以快速编辑卡片，同时实时预览会显示更改后的效果。如果卡片（尚）未包含编辑器，用户将看到浏览器中的文本编辑器。
 
-由于定制和分享定制内容非常方便，我们已经看到围绕 Lovelace 形成了一个庞大的社区。他们在 [我们的聊天室](/join-chat/) 的 #lovelace 频道中非常活跃，并在 [ShareTheLove.io](https://sharethelove.io/) 和 [Awesome HA 的 Lovelace 版块](https://www.awesome-ha.com/#lovelace-ui) 上分享作品。
+由于定制和分享定制内容非常方便，我们已经看到围绕 Lovelace 形成了一个庞大的社区。他们在 [我们的聊天室](/home-assistant/join-chat/) 的 #lovelace 频道中非常活跃，并在 [ShareTheLove.io](https://sharethelove.io/) 和 [Awesome HA 的 Lovelace 版块](https://www.awesome-ha.com/#lovelace-ui) 上分享作品。
 
 ## 致谢
 

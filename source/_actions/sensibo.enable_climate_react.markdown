@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作在 Sensibo 空调设备上启用并配置 Climate React。当温度、体感温度或湿度超过您设定的阈值时，Climate React 会自动将设备切换到您定义的状态。
 
-启用此动作的同时也会开启 Climate React。高状态和低状态必须与 Sensibo API 期望的格式完全一致，因此第一次配置时，最简单的方法是在 Sensibo 应用中配置 Climate React。使用[获取设备模式能力](/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
+启用此动作的同时也会开启 Climate React。高状态和低状态必须与 Sensibo API 期望的格式完全一致，因此第一次配置时，最简单的方法是在 Sensibo 应用中配置 Climate React。使用[获取设备模式能力](/home-assistant/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
 
 {% include actions/ui_header.md %}
 
@@ -115,7 +115,7 @@ smart_type:
   light: "on"
   ```
 
-- 所有值均区分大小写，必须与 Sensibo API 期望的值一致。使用[获取设备模式能力](/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
+- 所有值均区分大小写，必须与 Sensibo API 期望的值一致。使用[获取设备模式能力](/home-assistant/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
 
 {% include actions/try_it.md %}
 

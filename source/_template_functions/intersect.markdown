@@ -62,7 +62,7 @@ other:
 ## 须知
 
 - 结果中会移除重复项，因为此操作按集合运算执行。
-- 顺序不会保留。如果需要一致的顺序，请添加 [`| sort`](/template-functions/sort/)。
+- 顺序不会保留。如果需要一致的顺序，请添加 [`| sort`](/home-assistant/template-functions/sort/)。
 - 当两个列表没有共同项时，返回空列表。
 
 {% include template_functions/try_it.md %}

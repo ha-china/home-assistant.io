@@ -30,7 +30,7 @@ TL;DR：
 
 在过去一年里，Home Assistant 社区一直致力于打造一个用户友好的 Home Assistant 版本，也就是 Home Assistant 1.0。
 
-我们的目标是在今年发布 Home Assistant 1.0。在 Home Assistant 1.0 中，安装和基本功能都可以通过用户界面完成。高级选项则需要进入高级模式或通过 `configuration.yaml` 进行设置。更多详情请查看去年的[年度总结](/blog/2018/11/16/state-of-the-union/)。我们已经开始使用[这个项目看板](https://github.com/orgs/home-assistant/projects/1)来跟踪我们的进展。
+我们的目标是在今年发布 Home Assistant 1.0。在 Home Assistant 1.0 中，安装和基本功能都可以通过用户界面完成。高级选项则需要进入高级模式或通过 `configuration.yaml` 进行设置。更多详情请查看去年的[年度总结](/home-assistant/blog/2018/11/16/state-of-the-union/)。我们已经开始使用[这个项目看板](https://github.com/orgs/home-assistant/projects/1)来跟踪我们的进展。
 
 在我们努力开发 Home Assistant 1.0 的同时，我们也已经开始着手 1.0 发布之后的下一个目标：为制造商和集成提供更好的方案。
 

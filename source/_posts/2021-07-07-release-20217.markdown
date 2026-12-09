@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-07/social.png
 ---
-<a href='/integrations/#version/2021.7'><img src='/images/blog/2021-07/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.7'><img src='/home-assistant/images/blog/2021-07/social.png' style='border: 0;box-shadow: none;'></a>
 
 七月快乐，Home Assistant Core 2021.7 来了！
 
@@ -55,7 +55,7 @@ og_image: /images/blog/2021-07/social.png
 这意味着集成现在可以提供提供选项选择的实体。既可以在 Lovelace UI 中，也可以通过使用服务的自动化，以及通过 Google Assistant。
 
 <p class='img'>
-<img src='/images/blog/2021-07/select.png' alt='Screenshot of a select entity, providing a choice from a list of options'>
+<img src='/home-assistant/images/blog/2021-07/select.png' alt='Screenshot of a select entity, providing a choice from a list of options'>
 select 实体的截图，从选项列表中进行选择。
 </p>
 
@@ -102,24 +102,24 @@ automation:
 ```
 
 你可以在所有其他条件可用的地方使用触发器条件，包括
-[从一组动作中选择](/docs/scripts/#choose-a-group-of-actions)之类的功能。
+[从一组动作中选择](/home-assistant/docs/scripts/#choose-a-group-of-actions)之类的功能。
 
 更愿意使用 UI 来创建和管理你的自动化？没问题！这些新功能也已添加到自动化编辑器中！
 
 <p class='img'>
-<img src='/images/blog/2021-07/trigger-condition.png' alt='Screenshot of using a trigger condition in the automation editor'>
+<img src='/home-assistant/images/blog/2021-07/trigger-condition.png' alt='Screenshot of using a trigger condition in the automation editor'>
 在自动化编辑器中使用触发器条件的截图。
 </p>
 
 ## 脚本调试
 
-在 [Home Assistant Core 2021.4](/blog/2021/04/07/release-20214/#automation-debugging) 中，
+在 [Home Assistant Core 2021.4](/home-assistant/blog/2021/04/07/release-20214/#automation-debugging) 中，
 我们添加了调试自动化的功能。在这个版本中，我们让这些同样强大的工具也可用于脚本了！
 
 所以，这有助于你下次疑惑时：为什么那个脚本没有工作？或者它为什么会有那样的行为？这个脚本到底在搞什么？
 
 <p class='img'>
-<img src='/images/blog/2021-07/script-tracing.png' alt='Screenshot of using the new script debugger on my office announce script'>
+<img src='/home-assistant/images/blog/2021-07/script-tracing.png' alt='Screenshot of using the new script debugger on my office announce script'>
 在我的办公室播报脚本上使用新脚本调试器的截图。
 </p>
 
@@ -611,7 +611,7 @@ Coinbase 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Coinbase 
 
 每小时燃气消耗传感器已从 DSMR 集成中移除。该传感器是计算得出的，并不是来自电表的实际数据点。
 
-如果您在寻找替代方案，可以使用[导数集成](/integrations/derivative/)基于总燃气消耗传感器重新创建每小时（或任何其他时间范围）的传感器。
+如果您在寻找替代方案，可以使用[导数集成](/home-assistant/integrations/derivative/)基于总燃气消耗传感器重新创建每小时（或任何其他时间范围）的传感器。
 
 （[@frenck] - [#52147]）（[dsmr docs]）
 

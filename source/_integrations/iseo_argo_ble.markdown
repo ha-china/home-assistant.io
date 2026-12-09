@@ -12,7 +12,7 @@ Home Assistant 会将自身注册为 Argo 网关，从而获得与官方 Argo �
 
 ## 前提条件
 
-- 一个 Home Assistant 可访问的蓝牙适配器（内置的，或通过 [ESPHome 蓝牙代理](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)）。
+- 一个 Home Assistant 可访问的蓝牙适配器（内置的，或通过 [ESPHome 蓝牙代理](/home-assistant/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)）。
 - 一把 ISEO Argo 智能门锁，例如 x1R Smart 或 AGB Smart。
 - 随门锁提供的实体主卡（Master Card）。在设置过程中需要使用它来授权 Home Assistant。
 - 在每个设置步骤中，所有手机上的官方 **Argo** 应用都必须关闭，因为门锁一次只接受一个蓝牙连接。

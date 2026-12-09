@@ -79,8 +79,8 @@ output: "0"
 ## 须知
 
 - 空列表会引发错误，除非你提供一个默认值。
-- 所有项目都必须是数字。在求平均值之前，请使用 [`float`](/template-functions/float/) 转换状态字符串。
-- 此函数计算的是算术平均值。若要求中间值，请使用 [`median`](/template-functions/median/)；若要求出现次数最多的值，请使用 [`statistical_mode`](/template-functions/statistical_mode/)。
+- 所有项目都必须是数字。在求平均值之前，请使用 [`float`](/home-assistant/template-functions/float/) 转换状态字符串。
+- 此函数计算的是算术平均值。若要求中间值，请使用 [`median`](/home-assistant/template-functions/median/)；若要求出现次数最多的值，请使用 [`statistical_mode`](/home-assistant/template-functions/statistical_mode/)。
 
 {% include template_functions/try_it.md %}
 

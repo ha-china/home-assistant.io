@@ -31,13 +31,13 @@ description: "家庭能源管理是一个庞大的主题，并非所有内容都
 4. 选择 **Create**，如果对话框只列出现有传感器，则选择 **Use sensor**。
    - 结果：传感器被创建或复用，并添加到**能源**仪表盘中。
 
-新传感器从创建时开始计数，因此不包含更早的值。Home Assistant 创建的传感器是一个[积分（黎曼和积分）](/integrations/integration/)辅助元素。你可以在 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 下找到它。
+新传感器从创建时开始计数，因此不包含更早的值。Home Assistant 创建的传感器是一个[积分（黎曼和积分）](/home-assistant/integrations/integration/)辅助元素。你可以在 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 下找到它。
 
 ## 按费率拆分用电量
 
 如果你使用的是第三方设备（例如，不是直接从公用事业电表或公用事业提供商的云服务读取数据），你需要 Home Assistant 根据你的公用事业提供商合同，将你的能量测量值拆分为两个或多个费率。
 
-为此，你可以使用 [utility_meter 集成](/integrations/utility_meter/)。通过此集成，你可以定义公用事业提供商所需的任意数量的费率。
+为此，你可以使用 [utility_meter 集成](/home-assistant/integrations/utility_meter/)。通过此集成，你可以定义公用事业提供商所需的任意数量的费率。
 
 ## Power measurement sign conventions
 
@@ -51,7 +51,7 @@ Three options are available:
 - **Inverted**: the same as **Standard**, but with the signs reversed. Select this when your device reports the opposite sign, for example a battery that reports charging as a positive value. Using this option avoids having to create a template sensor to invert the value.
 - **Two sensors**: two separate sensors that both report positive values, one for each direction of flow. For a battery, you select a separate charge power and discharge power sensor. For a grid source, you select separate import and export power sensors.
 
-If you set up a battery with **Separately for grid, solar and home**, you don't use this setting. Each direction has its own power sensor that reports positive values. For details, see [power sensors for each direction](/docs/energy/battery/#power-sensors-for-each-direction).
+If you set up a battery with **Separately for grid, solar and home**, you don't use this setting. Each direction has its own power sensor that reports positive values. For details, see [power sensors for each direction](/home-assistant/docs/energy/battery/#power-sensors-for-each-direction).
 
 This setting applies only to the real-time power sensor. For grid and battery energy (in kWh), you add separate non-negative sensors for each direction of flow: import and export, or charge and discharge.
 
@@ -85,11 +85,11 @@ This setting applies only to the real-time power sensor. For grid and battery en
 
 例如，你的电池在夜间电价便宜时从电网充电。白天，你的太阳能电池板为你的家庭供电。在周视图中，每个时间段是一整天，因此夜晚和白天落在同一时间段内。这样，仪表盘可能会将部分或全部电网充电显示为太阳能充电。
 
-要查看真实的流动情况，如果你的电池提供相应传感器，请使用分别测量每个方向的传感器。这样仪表盘将显示测量的流动情况而不是估算值。要进行此设置，请参阅[每个方向的传感器](/docs/energy/battery/#sensors-for-each-direction)。
+要查看真实的流动情况，如果你的电池提供相应传感器，请使用分别测量每个方向的传感器。这样仪表盘将显示测量的流动情况而不是估算值。要进行此设置，请参阅[每个方向的传感器](/home-assistant/docs/energy/battery/#sensors-for-each-direction)。
 
 ## 能源仪表盘不可见
 
-如果你在侧边栏中看不到能源仪表盘，请确保你没有从 {% term "`configuration.yaml`" %} 中移除 [`default_config:`](/integrations/default_config/)。如果已移除，你需要启用仪表盘显示所需的集成和 UI 元素。
+如果你在侧边栏中看不到能源仪表盘，请确保你没有从 {% term "`configuration.yaml`" %} 中移除 [`default_config:`](/home-assistant/integrations/default_config/)。如果已移除，你需要启用仪表盘显示所需的集成和 UI 元素。
 
 ## 故障排除
 
@@ -116,7 +116,7 @@ This setting applies only to the real-time power sensor. For grid and battery en
   - 传感器必须使用受支持的 `unit_of_measurement`。请参阅能源仪表盘字段的帮助文本以了解可接受的单位。包含指数的单位必须与上标字符完全匹配。
 
   如果缺少属性或属性不正确，请参阅[传感器缺少能源仪表盘所需的属性](#symptom-the-sensor-is-missing-an-attribute-that-the-energy-dashboard-needs)。
-- 实体必须是 `sensor`。如果你尝试添加来自其他域的内容（例如 `input_number`），则必须先从中[创建模板传感器](/integrations/template/#creating-a-template-helper-from-the-user-interface)。
+- 实体必须是 `sensor`。如果你尝试添加来自其他域的内容（例如 `input_number`），则必须先从中[创建模板传感器](/home-assistant/integrations/template/#creating-a-template-helper-from-the-user-interface)。
 - 实体不得有任何统计错误。前往 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %} 检查你的特定实体。如果你的单位在此处列有问题，请先解决该问题。
 
 {% enddetails %}
@@ -135,9 +135,9 @@ This setting applies only to the real-time power sensor. For grid and battery en
 
 创建一个模板传感器辅助元素，复制你的传感器的值并具有正确的属性：
 
-1. 创建一个模板传感器辅助元素。有关步骤，请参阅[从用户界面创建模板辅助元素](/integrations/template/#creating-a-template-helper-from-the-user-interface)。
+1. 创建一个模板传感器辅助元素。有关步骤，请参阅[从用户界面创建模板辅助元素](/home-assistant/integrations/template/#creating-a-template-helper-from-the-user-interface)。
 2. 在 **State** 中，输入一个读取你的传感器的模板，例如 `{{ states('sensor.garden_water_meter') | float(none) }}`。
-   - [`float(none)`](/template-functions/float/) 过滤器可在你的传感器没有值时（例如 Home Assistant 启动期间）保持模板传感器正常工作。
+   - [`float(none)`](/home-assistant/template-functions/float/) 过滤器可在你的传感器没有值时（例如 Home Assistant 启动期间）保持模板传感器正常工作。
 3. 选择能源仪表盘所需的 **Unit of measurement**、**Device class** 和 **State class**。
 4. 将新的模板传感器添加到能源仪表盘中。
 

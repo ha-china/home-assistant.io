@@ -51,7 +51,7 @@ Netatmo 公共气象站的配置可从前端进行。进入 Netatmo 集成并按
 ## 按钮
 
 `netatmo` 按钮平台支持将兼容的卷帘移动到首选位置。
-并非所有卷帘都支持此功能，我们无法自动判断该能力，因此这些实体[默认被禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+并非所有卷帘都支持此功能，我们无法自动判断该能力，因此这些实体[默认被禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ## 摄像头
 
@@ -97,7 +97,7 @@ Netatmo webhook 事件在 Home Assistant Link 下存在已知问题。
 因此建议使用[独立的开发者账户](#development--testing-with-your-own-client-id)。
 {% endwarning %}
 
-为了能够接收来自 [Netatmo](https://www.netatmo.com/) 的事件，您的 Home Assistant 实例需要能够通过端口 `443` 从网络访问。为此，您可以使用您的 Nabu Casa 账户，或例如 Duck DNS（[Home Assistant 说明](/addons/duckdns/)）。您还需要在 Home Assistant [配置](/integrations/homeassistant/#allowlist_external_urls)中设置外部 URL。
+为了能够接收来自 [Netatmo](https://www.netatmo.com/) 的事件，您的 Home Assistant 实例需要能够通过端口 `443` 从网络访问。为此，您可以使用您的 Nabu Casa 账户，或例如 Duck DNS（[Home Assistant 说明](/home-assistant/addons/duckdns/)）。您还需要在 Home Assistant [配置](/home-assistant/integrations/homeassistant/#allowlist_external_urls)中设置外部 URL。
 
 来自 Netatmo 的事件将作为事件在 Home Assistant 中可用，并以 `netatmo_event` 触发，同时附带其数据。您可以使用这些事件来触发自动化。
 
@@ -214,10 +214,10 @@ Netatmo webhook 事件在 Home Assistant Link 下存在已知问题。
 使用您常规 Netatmo 账户的用户名和密码登录。
 
 {% important %}
-在您的 Netatmo 应用配置中，不要输入“redirect URI”或“webhook URI”。“webhook URI”会由该集成根据 Home Assistant [配置](/integrations/homeassistant/#editing-the-general-settings-in-yaml)中设置的外部 URL 自动注册。
+在您的 Netatmo 应用配置中，不要输入“redirect URI”或“webhook URI”。“webhook URI”会由该集成根据 Home Assistant [配置](/home-assistant/integrations/homeassistant/#editing-the-general-settings-in-yaml)中设置的外部 URL 自动注册。
 {% endimportant %}
 
-有关如何配置 *Client ID* 和 *Client Secret* 的说明，请参阅[应用凭据](/integrations/application_credentials)，然后通过集成页面启用 Netatmo。
+有关如何配置 *Client ID* 和 *Client Secret* 的说明，请参阅[应用凭据](/home-assistant/integrations/application_credentials)，然后通过集成页面启用 Netatmo。
 
 菜单：**Settings** > **Devices & services**。
 

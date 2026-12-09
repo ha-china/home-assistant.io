@@ -43,10 +43,10 @@ action: |
 
 ## 了解更多
 
-- 您需要登录 [Home Assistant Link](/integrations/cloud/) 才能使用远程访问。
+- 您需要登录 [Home Assistant Link](/home-assistant/integrations/cloud/) 才能使用远程访问。
 - 只有管理员才能运行此动作。
 - 如果您在外出时运行此动作，远程访问会立即失效。若要之后能够远程重新开启，请先在 **远程访问** 下启用 **允许远程激活远程访问**。
-- 要重新开启远程访问，请使用 [启用 Home Assistant Link 远程访问](/actions/cloud.remote_connect/)。
+- 要重新开启远程访问，请使用 [启用 Home Assistant Link 远程访问](/home-assistant/actions/cloud.remote_connect/)。
 
 {% include actions/try_it.md %}
 

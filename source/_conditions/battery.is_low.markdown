@@ -59,7 +59,7 @@ behavior:
   default: any
 for:
   description: >
-    设备必须持续报告电量不足多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    设备必须持续报告电量不足多长时间后条件才通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -74,10 +74,10 @@ for:
 - 目标必须是具有电池设备类别的二进制传感器。
 - 设备必须提供低电量指示器。
 - 低电量二进制传感器通常与电池百分比传感器是不同的实体，并且仅报告 `on`（低）或 `off`（正常）。
-- 如果你的设备仅报告电池百分比，请改用带有百分比阈值的[电池电量](/conditions/battery.is_level/)。
+- 如果你的设备仅报告电池百分比，请改用带有百分比阈值的[电池电量](/home-assistant/conditions/battery.is_level/)。
 {% include conditions/unavailable_targets.md entities="devices" %}
-- 要检查相反的状态，请使用[电池电量不低](/conditions/battery.is_not_low/)。
-- 如需概览你的电池 {% term entities %} 的状态，请打开[**维护**仪表盘](/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default)。此仪表盘可让你快速查看哪些电池需要更换。
+- 要检查相反的状态，请使用[电池电量不低](/home-assistant/conditions/battery.is_not_low/)。
+- 如需概览你的电池 {% term entities %} 的状态，请打开[**维护**仪表盘](/home-assistant/dashboards/dashboards/#dashboards-only-shown-in-the-dashboard-list-by-default)。此仪表盘可让你快速查看哪些电池需要更换。
 
 {% include conditions/try_it.md %}
 

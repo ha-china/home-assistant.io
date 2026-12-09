@@ -14,7 +14,7 @@ Tilt Pi 是一款基于 Raspberry Pi 的设备，可以从 Tilt Hydrometer 读�
 Tilt Pi 的优势在于，它可以放置在比 Tilt Hydrometer 本身信号接收更好的位置，从而实现更可靠的数据采集。
 
 {% note %}
-如果您只有 Tilt Hydrometer 而没有 Tilt Pi，请考虑使用 [Tilt Hydrometer 集成](/integrations/tilt_ble)。
+如果您只有 Tilt Hydrometer 而没有 Tilt Pi，请考虑使用 [Tilt Hydrometer 集成](/home-assistant/integrations/tilt_ble)。
 {% endnote %}
 
 ## 前提条件

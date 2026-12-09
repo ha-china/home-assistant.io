@@ -95,7 +95,7 @@ automation:
         entity_id: light.bedroom
 ```
 
-要动态设置 `input_datetime`，您可以调用 `input_datetime.set_datetime`。`date`、`time` 和/或 `datetime` 的值必须符合特定格式，调用才能成功。有关预期的格式，请参阅[设置输入日期时间值](/actions/input_datetime.set_datetime/)动作。
+要动态设置 `input_datetime`，您可以调用 `input_datetime.set_datetime`。`date`、`time` 和/或 `datetime` 的值必须符合特定格式，调用才能成功。有关预期的格式，请参阅[设置输入日期时间值](/home-assistant/actions/input_datetime.set_datetime/)动作。
 如果您有一个 `datetime` 对象，可以使用其 `timestamp` 方法。或者，如果您已有一个时间戳，则可以直接使用它。
 
 ```yaml
@@ -155,7 +155,7 @@ automation:
 
 #### 描述
 
-日期和时间辅助元素通过 [`default_config:`](/integrations/default_config/) 提供，它默认是您的 {% term "`configuration.yaml`" %} 的一部分。如果您移除了 `default_config:`，该选项将不再可用。
+日期和时间辅助元素通过 [`default_config:`](/home-assistant/integrations/default_config/) 提供，它默认是您的 {% term "`configuration.yaml`" %} 的一部分。如果您移除了 `default_config:`，该选项将不再可用。
 
 #### 解决方法
 

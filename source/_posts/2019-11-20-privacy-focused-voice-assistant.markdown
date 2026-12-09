@@ -34,7 +34,7 @@ TL;DR：
 
 Almond 团队更新了 Almond，使其能够识别 Home Assistant 中的各种设备类型，并允许 Almond 对它们进行控制。作为回应，我们升级了 Home Assistant 中的对话集成以支持 Almond，让用户可以通过前端与 Almond 对话。
 
-<p class='img'><img src='/images/blog/2019-11-voice-assistant/almond.png' alt='Screenshot showing Almond integration in Home Assistant.'>展示 Home Assistant 中 Almond 集成的截图。</p>
+<p class='img'><img src='/home-assistant/images/blog/2019-11-voice-assistant/almond.png' alt='Screenshot showing Almond integration in Home Assistant.'>展示 Home Assistant 中 Almond 集成的截图。</p>
 
 Almond 现已在 Home Assistant 0.102 中面向用户推出。它需要一个 Almond Server，你可以自行安装、使用新的 Almond Hass.io 附加组件，或者使用 Almond Web——由斯坦福大学托管的云端版本。默认情况下，Almond Server 将依赖云端版本的 LUInet，但也可以在本地运行。
 
@@ -58,7 +58,7 @@ Almond 并不是全部。Almond 只能处理文本输入，并生成文本输出
 
 现在我们几乎拥有了在 Home Assistant 中内建语音助手所需的所有部件，因此我们决定通过推出一个名为 [Ada](https://github.com/home-assistant/ada) 的新项目来完成它。Ada 集成了唤醒词检测功能，并将把所有数据路由到各个集成，以提供完整的语音助手体验。
 
-<a href='/images/blog/2019-11-voice-assistant/overview.svg'><img src='/images/blog/2019-11-voice-assistant/overview.svg' alt='Architectural overview of how all pieces fit together.' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/images/blog/2019-11-voice-assistant/overview.svg'><img src='/home-assistant/images/blog/2019-11-voice-assistant/overview.svg' alt='Architectural overview of how all pieces fit together.' style='border: 0;box-shadow: none;'></a>
 
 Ada 仍处于非常初期的阶段。我们会继续改进它。如果你在这个领域有专长并想提供帮助，请与我们联系。
 
@@ -90,4 +90,4 @@ Ada 也可以作为 [Hass.io](http://hass.io) 附加组件使用。这意味着�
 
 我快速拼凑了一个原型，让你可以通过 Telegram Bot 与 Almond 对话！它以[自定义组件](https://gist.github.com/balloob/d59cae89d19a14bcec99ce1bde05bd44)的形式提供。
 
-<p class='img'><img src='/images/blog/2019-11-voice-assistant/telegram.png' style='max-width: 300px' alt='Screenshot of talking to Almond via Telegram.'>通过 Telegram 与 Almond 对话的截图。</p>
+<p class='img'><img src='/home-assistant/images/blog/2019-11-voice-assistant/telegram.png' style='max-width: 300px' alt='Screenshot of talking to Almond via Telegram.'>通过 Telegram 与 Almond 对话的截图。</p>

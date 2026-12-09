@@ -32,11 +32,11 @@ categories:
 
 ### 隐藏自动化规则
 
-从 0.28 开始，[自动化规则](/blog/2016/09/10/notify-group-reload-api-pihole/#reload-automation-rules)可以直接从前端重新加载。
+从 0.28 开始，[自动化规则](/home-assistant/blog/2016/09/10/notify-group-reload-api-pihole/#reload-automation-rules)可以直接从前端重新加载。
 
 ### 所有更改
 
-<img src='/images/supported_brands/emoncms.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/sleepiq.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/images/supported_brands/openalpr.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
+<img src='/home-assistant/images/supported_brands/emoncms.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/sleepiq.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' /><img src='/home-assistant/images/supported_brands/openalpr.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='100' />
 
 - 将核心从基于线程转换为基于异步（[@bbangert]、[@balloob]）
 - 新增 [SleepIQ] 支持（[@technicalpickles]）

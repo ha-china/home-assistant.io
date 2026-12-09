@@ -9,7 +9,7 @@ related_actions:
 
 **打开锁**（Open lock）动作可让您在自动化或脚本中打开受支持的锁的锁舌。当您希望 Home Assistant 在短暂、特定的时刻打开门时可以使用它，例如在确认来访者身份后放行。
 
-**打开锁**与[解锁锁](/actions/lock.unlock/)的区别在于：**打开锁**会在支持该功能的锁上打开门锁舌，而**解锁锁**只是将锁切换到已解锁状态。如果您希望门立即可推开，请使用**打开锁**。如果您只想解锁门，请使用[解锁锁](/actions/lock.unlock/)。
+**打开锁**与[解锁锁](/home-assistant/actions/lock.unlock/)的区别在于：**打开锁**会在支持该功能的锁上打开门锁舌，而**解锁锁**只是将锁切换到已解锁状态。如果您希望门立即可推开，请使用**打开锁**。如果您只想解锁门，请使用[解锁锁](/home-assistant/actions/lock.unlock/)。
 
 {% include actions/ui_header.md %}
 

@@ -44,7 +44,7 @@ api_key:
 如果您的某个电子邮件账户被泄露，传感器将显示泄露元数据。它会列出您的电子邮件账户被泄露的网站标题，以及泄露数据的添加日期。这些数据按降序显示，因此状态属性 `breach 1` 将始终包含特定电子邮件账户最近一次已知的泄露（如果检测到任何泄露）。
 
 <p class='img'>
-  <img src='/images/integrations/haveibeenpwned/sensor.png' />
+  <img src='/home-assistant/images/integrations/haveibeenpwned/sensor.png' />
 </p>
 
 {% note %}

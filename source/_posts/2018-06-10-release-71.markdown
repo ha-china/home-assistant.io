@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2018-06-0.71/components.png
 ---
-<a href='/integrations/#version/0.71'><img src='/images/blog/2018-06-0.71/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.71'><img src='/home-assistant/images/blog/2018-06-0.71/components.png' style='border: 0;box-shadow: none;'></a>
 
 0.71 已经发布。本次发布中我最喜欢的功能是将 Nest 组件从云端轮询改为云端推送。当然，它仍然通过云端，但变化现在会在发生时立即同步到 Home Assistant。感谢 [@awarecan]！
 
@@ -20,7 +20,7 @@ og_image: /images/blog/2018-06-0.71/components.png
 
 HomeKit 支持也在持续增长。感谢 [@schmittx]，本次发布增加了对媒体播放器、自动化和插座的支持。
 
-如果你错过了，[@OttoWinter] 创建了 [esphomeyaml]，它允许你使用一个受 Home Assistant 启发的 `configuration.yaml` 来为全屋的 ESP 芯片编程和部署。[请查看](/blog/2018/06/05/esphomelib/)。
+如果你错过了，[@OttoWinter] 创建了 [esphomeyaml]，它允许你使用一个受 Home Assistant 启发的 `configuration.yaml` 来为全屋的 ESP 芯片编程和部署。[请查看](/home-assistant/blog/2018/06/05/esphomelib/)。
 
 祝大家周末愉快！
 

@@ -54,7 +54,7 @@ trigger: |
 - 室内 CO2 浓度通常在约 400 ppm（通风良好）到超过 1,000 ppm（闷热的房间）之间。对于大多数通风自动化，800 到 1,000 ppm 左右的阈值效果较好。
 - 阈值类型控制哪些变化会触发触发器。使用 **Above**（高于）或 **Below**（低于）仅在新浓度高于或低于某个值时触发，使用 **In range**（在范围内）仅在浓度位于某个范围内时触发，使用 **Outside range**（在范围外）仅在浓度位于某个范围外时触发。使用 **Any change**（任何变化）则在每次变化时触发。
 - 阈值单位为 ppm。以其他单位报告 CO2 的传感器永远不会匹配。如果你使用实体（entity）作为阈值，它也必须以 ppm 为单位。
-- 若只想在 CO2 沿某个方向越过特定浓度时作出反应，请改用 [二氧化碳浓度越过阈值](/triggers/air_quality.co2_crossed_threshold/)。
+- 若只想在 CO2 沿某个方向越过特定浓度时作出反应，请改用 [二氧化碳浓度越过阈值](/home-assistant/triggers/air_quality.co2_crossed_threshold/)。
 
 {% include triggers/try_it.md %}
 

@@ -55,7 +55,7 @@ Password:
   - 适用于 LetPot Max 设备。
 
 {% important %}
-用于问题检测的二进制传感器默认处于禁用状态。如果您想使用它们，需要先启用它们。有关如何操作的更多信息，请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
+用于问题检测的二进制传感器默认处于禁用状态。如果您想使用它们，需要先启用它们。有关如何操作的更多信息，请参阅[启用或禁用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
 {% endimportant %}
 
 ### 数字（number）

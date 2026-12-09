@@ -11,4 +11,4 @@ Home Assistant OS 提供了专门支持在虚拟化系统上运行的镜像。�
 
 ## 解决方法
 
-您需要使用支持在虚拟化系统上运行的镜像重新安装 Home Assistant OS，[请参阅此处的说明](/installation/alternative)。
+您需要使用支持在虚拟化系统上运行的镜像重新安装 Home Assistant OS，[请参阅此处的说明](/home-assistant/installation/alternative)。

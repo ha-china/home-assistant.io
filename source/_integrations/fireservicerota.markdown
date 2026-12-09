@@ -190,7 +190,7 @@ views:
 
 ### 屏幕截图
 
-<img src='/images/integrations/fireservicerota/dashboard.png' alt='Example of a FireServiceRota dashboard' class="no-shadow"/> 
+<img src='/home-assistant/images/integrations/fireservicerota/dashboard.png' alt='Example of a FireServiceRota dashboard' class="no-shadow"/> 
 
 此屏幕截图展示了 FireServiceRota 仪表盘可能的样子。
 

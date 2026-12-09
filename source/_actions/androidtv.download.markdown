@@ -65,7 +65,7 @@ local_path:
 
 ## 了解更多
 
-- 本地路径必须位于 Home Assistant [被允许访问](/integrations/homeassistant/#allowlist_external_dirs)的目录中。否则，下载将被跳过并记录一条警告。
+- 本地路径必须位于 Home Assistant [被允许访问](/home-assistant/integrations/homeassistant/#allowlist_external_dirs)的目录中。否则，下载将被跳过并记录一条警告。
 
 {% include actions/try_it.md %}
 

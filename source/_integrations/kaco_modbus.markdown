@@ -38,7 +38,7 @@ Modbus unit ID:
 - **AC power（交流功率）**：逆变器当前馈入电网的功率。
 - **AC current（交流电流）**：逆变器正在输出的电流，涵盖所有相。
 - **DC power（直流功率）**：来自太阳能电池板、转换前的功率。
-- **Total energy produced（总发电量）**：逆变器的生命周期电能计数器。按照[集成您的太阳能电池板](/docs/energy/solar-panels/)中的说明，将其作为太阳能发电来源添加到[能源仪表盘](/docs/energy/)。
+- **Total energy produced（总发电量）**：逆变器的生命周期电能计数器。按照[集成您的太阳能电池板](/home-assistant/docs/energy/solar-panels/)中的说明，将其作为太阳能发电来源添加到[能源仪表盘](/home-assistant/docs/energy/)。
 - **Temperature（温度）**：逆变器机柜内的温度。
 - **Operating state（运行状态）**：**Off（关闭）**、**Asleep（休眠）**、**Starting up（启动中）**、**Producing（发电中）**、**Throttled（受限）**、**Shutting down（关机中）**、**Fault（故障）**或 **Standby（待机）**。在自动化中，请使用底层值，例如 **Shutting down** 对应 `shutting_down`。
 
@@ -58,7 +58,7 @@ Modbus unit ID:
 
 - **DC power**：此输入上的输入功率。
 - **DC voltage** 和 **DC current**：此输入上的电压和电流。
-  [默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  [默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 各 MPP 追踪器的 **DC power** 之和等于逆变器的 **DC power**。不通过 SunSpec 报告其 MPP 追踪器的逆变器不会生成这些设备。
 
@@ -72,7 +72,7 @@ Modbus unit ID:
 
 ## 诊断
 
-诊断下载包含逆变器的原始寄存器映射，可以帮助开发人员在没有硬件的情况下重现问题。序列号会被隐去。报告问题时请附上下载的文件。更多信息，请参阅[下载诊断](/docs/configuration/troubleshooting/#download-diagnostics)。
+诊断下载包含逆变器的原始寄存器映射，可以帮助开发人员在没有硬件的情况下重现问题。序列号会被隐去。报告问题时请附上下载的文件。更多信息，请参阅[下载诊断](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)。
 
 ## 移除集成
 

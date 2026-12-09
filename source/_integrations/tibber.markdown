@@ -5,7 +5,7 @@ ha_domain: tibber
 ---
 
 **Tibber** {% term integration %} 集成为您提供一个显示当前电价的传感器（前提您是 [Tibber](https://tibber.com/) 客户）。
-如果您拥有 [Tibber Pulse](https://tibber.com/no/store/produkt/pulse) 或 [Watty](https://tibber.com/se/store/produkt/watty-smart-energimatare)，它还会实时显示用电量。您将获得月度用电量、月度费用和月度峰值小时的传感器。如果您有实时电表，它每小时更新一次，否则每天更新一次。系统会生成包含每小时用电量和费用数据的统计数据，可用于[能源仪表盘](/docs/energy/)（其 id 为 `tibber:energy_consumption_HOMEID` 和 `tibber:energy_totalcost_HOMEID`）。如果您有发电，还会生成包含每小时发电量和收益数据的统计数据，同样可在那里使用（其 id 为 `tibber:energy_production_HOMEID` 和 `tibber:energy_profit_HOMEID`）。
+如果您拥有 [Tibber Pulse](https://tibber.com/no/store/produkt/pulse) 或 [Watty](https://tibber.com/se/store/produkt/watty-smart-energimatare)，它还会实时显示用电量。您将获得月度用电量、月度费用和月度峰值小时的传感器。如果您有实时电表，它每小时更新一次，否则每天更新一次。系统会生成包含每小时用电量和费用数据的统计数据，可用于[能源仪表盘](/home-assistant/docs/energy/)（其 id 为 `tibber:energy_consumption_HOMEID` 和 `tibber:energy_totalcost_HOMEID`）。如果您有发电，还会生成包含每小时发电量和收益数据的统计数据，同样可在那里使用（其 id 为 `tibber:energy_production_HOMEID` 和 `tibber:energy_profit_HOMEID`）。
 
 目前 Home Assistant 支持以下设备类型：
 
@@ -33,9 +33,9 @@ ha_domain: tibber
 
 ## 通知
 
-Tibber 可以通过调用 [`notify.send_message` 动作](/integrations/notify/)发送通知。它会向 Tibber 账户中注册的所有设备发送通知。
+Tibber 可以通过调用 [`notify.send_message` 动作](/home-assistant/integrations/notify/)发送通知。它会向 Tibber 账户中注册的所有设备发送通知。
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 ### 发送消息
 
@@ -107,7 +107,7 @@ Tibber 集成提供二进制传感器。
 
 ## 动作
 
-电价通过一个返回包含价格数据的[响应数据](/docs/automation/action/#action-response-data)的动作来提供。
+电价通过一个返回包含价格数据的[响应数据](/home-assistant/docs/automation/action/#action-response-data)的动作来提供。
 
 {% include integrations/actions.md %}
 

@@ -38,7 +38,7 @@ resource:
   type: string
 {% endconfiguration %}
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 一个完整的动作示例：
 

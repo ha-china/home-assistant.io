@@ -73,8 +73,8 @@ entity_id:
 
 ## 须知
 
-- 对于不存在的实体返回 `false`，因此在使用 [`states`](/template-functions/states/) 读取状态之前先使用此函数，可避免在下游处理 `unknown` 或 `unavailable`。
-- 将 `unavailable` 和 `unknown` 同等对待。如果你只想排除其中一种，请使用 [`is_state`](/template-functions/is_state/) 与特定状态进行比较。
+- 对于不存在的实体返回 `false`，因此在使用 [`states`](/home-assistant/template-functions/states/) 读取状态之前先使用此函数，可避免在下游处理 `unknown` 或 `unavailable`。
+- 将 `unavailable` 和 `unknown` 同等对待。如果你只想排除其中一种，请使用 [`is_state`](/home-assistant/template-functions/is_state/) 与特定状态进行比较。
 
 {% include template_functions/try_it.md %}
 

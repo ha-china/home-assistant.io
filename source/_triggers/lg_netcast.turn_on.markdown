@@ -64,7 +64,7 @@ entity_id:
 - 要从此触发器打开电视，请添加一个能够为电视开机的动作，例如 Wake-on-LAN 或 HDMI-CEC。
 - 此触发器在 Home Assistant _请求_电视打开时触发，而不是在电视报告已打开时触发。
 - 同一 LG Netcast 设备的媒体播放器实体和遥控器实体共享相同的打开触发器。
-- 如果你希望在电视实际报告已打开时作出响应，请改用[媒体播放器已打开](/triggers/media_player.turned_on/)。
+- 如果你希望在电视实际报告已打开时作出响应，请改用[媒体播放器已打开](/home-assistant/triggers/media_player.turned_on/)。
 
 {% include triggers/try_it.md %}
 

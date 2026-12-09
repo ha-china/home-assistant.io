@@ -13,7 +13,7 @@ categories:
 又到了八月发布的时间，这一次有一些非常棒的内容。得益于 [@balloob](https://github.com/balloob)，Home Assistant 的核心经过了大量清理，测试覆盖率也有所提升。如果你是开发者，请务必阅读[弃用通知](https://github.com/home-assistant/home-assistant/pull/251)。[@fabaff](https://github.com/fabaff) 又完成了一轮出色的工作，为各种组件编写了文档。
 
 __MQTT 支持__
-<img src='/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='50' /> 本次发布最大的新增功能是由 [@fabaff](https://github.com/fabaff) 在 [@balloob](https://github.com/balloob) 的协助下实现的 MQTT 协议支持。现在可以将任何通过 MQTT 通信的 IoT 设备集成进来。在初始版本中，我们支持将 Home Assistant 连接到 broker（尚不支持 TLS）。组件现在可以订阅和发布 MQTT 主题，并且自动化组件也[已添加支持][mqtt-automation]。更多信息请参阅 [MQTT 组件页面][mqtt-component]。
+<img src='/home-assistant/images/supported_brands/mqtt.png' style='border:none; box-shadow: none; float: right;' height='50' /> 本次发布最大的新增功能是由 [@fabaff](https://github.com/fabaff) 在 [@balloob](https://github.com/balloob) 的协助下实现的 MQTT 协议支持。现在可以将任何通过 MQTT 通信的 IoT 设备集成进来。在初始版本中，我们支持将 Home Assistant 连接到 broker（尚不支持 TLS）。组件现在可以订阅和发布 MQTT 主题，并且自动化组件也[已添加支持][mqtt-automation]。更多信息请参阅 [MQTT 组件页面][mqtt-component]。
 
 
 [mqtt-automation]: /getting-started/automation-trigger/#mqtt-trigger
@@ -34,7 +34,7 @@ mqtt:
 <!--more-->
 
 __树莓派 GPIO 支持__
-<img src='/images/supported_brands/raspberry-pi.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@gbarba](https://github.com/gbarba) 贡献了对树莓派通用输入输出引脚的支持，可将其作为 Home Assistant 中的开关使用。
+<img src='/home-assistant/images/supported_brands/raspberry-pi.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@gbarba](https://github.com/gbarba) 贡献了对树莓派通用输入输出引脚的支持，可将其作为 Home Assistant 中的开关使用。
 
 ```yaml
 # Example configuration.yaml entry
@@ -46,7 +46,7 @@ switch:
 ```
 
 __基于 ASUSWRT 的路由器__
-<img src='/images/supported_brands/asus.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@persandstrom](https://github.com/persandstrom) 贡献了使用基于 ASUSWRT 的路由器进行存在检测的支持。
+<img src='/home-assistant/images/supported_brands/asus.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@persandstrom](https://github.com/persandstrom) 贡献了使用基于 ASUSWRT 的路由器进行存在检测的支持。
 
 ```yaml
 # Example configuration.yaml entry
@@ -58,7 +58,7 @@ device_tracker:
 ```
 
 __Logitech Squeezebox 媒体播放器支持__
-<img src='/images/supported_brands/logitech.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@persandstrom](https://github.com/persandstrom) 还贡献了对 Logitech Squeezebox 媒体播放器的支持。这让你可以从 Home Assistant 控制你的 Logitech Squeezebox。
+<img src='/home-assistant/images/supported_brands/logitech.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@persandstrom](https://github.com/persandstrom) 还贡献了对 Logitech Squeezebox 媒体播放器的支持。这让你可以从 Home Assistant 控制你的 Logitech Squeezebox。
 
 ```yaml
 # Example configuration.yaml entry
@@ -71,7 +71,7 @@ media_player:
 ```
 
 __Slack 通知支持__
-<img src='/images/supported_brands/slack.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@jamespcole](https://github.com/jamespcole) 为通知平台贡献了一个 Slack 平台。这让你可以向任意频道发送消息。
+<img src='/home-assistant/images/supported_brands/slack.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@jamespcole](https://github.com/jamespcole) 为通知平台贡献了一个 Slack 平台。这让你可以向任意频道发送消息。
 
 ```yaml
 # Example configuration.yaml entry
@@ -82,7 +82,7 @@ notify:
 ```
 
 __Edimax 智能开关支持__
-<img src='/images/supported_brands/edimax.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@rkabadi](https://github.com/rkabadi) 贡献了将 Edimax 智能开关集成到 Home Assistant 的支持。
+<img src='/home-assistant/images/supported_brands/edimax.png' style='border:none; box-shadow: none; float: right;' height='50' /> [@rkabadi](https://github.com/rkabadi) 贡献了将 Edimax 智能开关集成到 Home Assistant 的支持。
 
 ```yaml
 # Example configuration.yaml entry

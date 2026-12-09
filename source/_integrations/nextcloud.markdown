@@ -10,7 +10,7 @@ ha_domain: nextcloud
 
 要查看你的 Nextcloud 实例暴露了哪些数据点，请浏览以下网址：`https://<your_nextcloud_url>/ocs/v2.php/apps/serverinfo/api/v1/info?format=json&skipUpdate=false`。
 
-![Nextcloud 示例传感器](/images/screenshots/nextcloud-sample-sensor.png)
+![Nextcloud 示例传感器](/home-assistant/images/screenshots/nextcloud-sample-sensor.png)
 
 ## 前提条件
 

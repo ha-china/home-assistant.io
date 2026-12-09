@@ -70,7 +70,7 @@ Location:
 - **紫外线指数**
   - **描述**：标准国际尺度上的紫外线指数
   
-以下传感器也已提供，但[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
+以下传感器也已提供，但[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
 
 - **体感温度**
   - **描述**：考虑风和湿度的主观温度

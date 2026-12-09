@@ -63,7 +63,7 @@ behavior:
 for:
   description: >
     Duration the satellite must have been in the listening state before the condition passes.
-    Accepts a duration string like `00:00:02` for 2 seconds. Use small values only, as listening windows are typically just a few seconds long. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    Accepts a duration string like `00:00:02` for 2 seconds. Use small values only, as listening windows are typically just a few seconds long. For a list of all accepted formats, refer to [Durations in automations and scripts](/home-assistant/docs/automation/durations/).
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -78,7 +78,7 @@ for:
 - **监听**状态从唤醒词确认的那一刻起处于活动状态，直到卫星完成语音命令的采集并将其交给流水线为止。此窗口通常为两到五秒。
 - 由于监听窗口很短，**至少持续**选项只应设置为较小的值，最多几秒钟。如果持续时间长于典型的采集窗口，在正常使用情况下此条件将永远不会通过。
 {% include conditions/unavailable_targets.md entities="satellites" %}
-- 要检查其他流水线状态，请使用[卫星空闲](/conditions/assist_satellite.is_idle/)、[卫星正在处理](/conditions/assist_satellite.is_processing/)或[卫星正在响应](/conditions/assist_satellite.is_responding/)。
+- 要检查其他流水线状态，请使用[卫星空闲](/home-assistant/conditions/assist_satellite.is_idle/)、[卫星正在处理](/home-assistant/conditions/assist_satellite.is_processing/)或[卫星正在响应](/home-assistant/conditions/assist_satellite.is_responding/)。
 
 {% include conditions/try_it.md %}
 

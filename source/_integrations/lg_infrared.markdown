@@ -182,7 +182,7 @@ Supported modes:
 
 - **Jet mode**：以最大功率运行设备，实现快速制冷或制热。
 - **Eco mode**：降低设备的功耗。某些遥控器将此按钮标记为 Diet。
-- **Viraat mode**：运行额外的增强模式，独立于 **Jet mode**。仅 LG 印度型号提供此功能，因此此按钮[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您的遥控器有 Viraat 按钮，请启用它。
+- **Viraat mode**：运行额外的增强模式，独立于 **Jet mode**。仅 LG 印度型号提供此功能，因此此按钮[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如果您的遥控器有 Viraat 按钮，请启用它。
 - **AI mode**：打开自动 AI 运行模式。
 
 要关闭这些模式之一，请选择任何其他模式，例如 **Cool**。
@@ -213,7 +213,7 @@ Supported modes:
 
 ## LG Infrared 自动化示例
 
-以下示例展示了如何自动化 LG 电视和 LG 空调。更多想法，请参阅媒体播放器[动作参考](/integrations/media_player/#list-of-actions)和气候平台[动作参考](/integrations/climate/#list-of-actions)。
+以下示例展示了如何自动化 LG 电视和 LG 空调。更多想法，请参阅媒体播放器[动作参考](/home-assistant/integrations/media_player/#list-of-actions)和气候平台[动作参考](/home-assistant/integrations/climate/#list-of-actions)。
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -288,7 +288,7 @@ automation: |
 
 ### 电视、家庭影院或空调不响应命令
 
-如果实体在 Home Assistant 中发生了变化，但您的设备没有反应，则红外信号可能没有到达设备。请确保红外发射器对准设备的接收窗口，并且两者之间没有任何东西阻挡。更多步骤，请参阅[设备不响应命令](/connectivity/infrared/#the-device-does-not-respond-to-commands)。
+如果实体在 Home Assistant 中发生了变化，但您的设备没有反应，则红外信号可能没有到达设备。请确保红外发射器对准设备的接收窗口，并且两者之间没有任何东西阻挡。更多步骤，请参阅[设备不响应命令](/home-assistant/connectivity/infrared/#the-device-does-not-respond-to-commands)。
 
 如果您的空调对大多数命令有反应，但对某个模式或按钮没有反应，则您的型号可能不支持该功能。请查看您的遥控器或设备手册。
 
@@ -297,11 +297,11 @@ automation: |
 事件实体仅对从 LG 电视遥控器接收到的命令触发。来自其他遥控器的信号（包括设置为其他品牌的万能遥控器）将被忽略。
 
 1. 确保电视已选择红外接收器。如果没有，请通过[重新配置集成](#reconfiguring-the-integration)添加一个。
-2. 检查按下按钮时红外接收器实体是否更新。如果没有，请参阅[红外接收器无法接收信号](/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals)。
+2. 检查按下按钮时红外接收器实体是否更新。如果没有，请参阅[红外接收器无法接收信号](/home-assistant/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals)。
 
 ### 报告问题
 
-如果您需要报告问题，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载集成。重现问题，禁用调试日志，并将自动下载的调试日志附加到您的报告中。
+如果您需要报告问题，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载集成。重现问题，禁用调试日志，并将自动下载的调试日志附加到您的报告中。
 
 ## 移除集成
 

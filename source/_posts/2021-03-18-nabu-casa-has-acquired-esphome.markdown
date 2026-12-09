@@ -10,7 +10,7 @@ comments: true
 categories: Announcements
 og_image: /images/blog/2021-03-18-nabu-casa-acquired-esphome/social.png
 ---
-<img alt="Nabu Casa heart ESPHome" src="/images/blog/2021-03-18-nabu-casa-acquired-esphome/social.png" />
+<img alt="Nabu Casa heart ESPHome" src="/home-assistant/images/blog/2021-03-18-nabu-casa-acquired-esphome/social.png" />
 
 
 今天我很高兴地宣布，[ESPHome](https://esphome.io) 从现在起归入 [Nabu Casa](https://www.nabucasa.com) 旗下。ESPHome 是为 ESP8266 和 ESP32 设备编程并将其集成到 Home Assistant 中的最简单方式。它已成为 Home Assistant 生态系统中重要的一环，以至于我们希望确保该项目能够继续作为一个免费开源项目蓬勃发展。本周，Nabu Casa 达成协议，从 ESPHome 的创始人 [Otto Winter](https://github.com/ottowinter) 手中收购了 ESPHome 项目。
@@ -46,9 +46,9 @@ output:
 
 {% enddetails %}
 
-<img alt="ESPHome logo" src="/images/sponsors/esphome.svg" class='no-shadow' />
+<img alt="ESPHome logo" src="/home-assistant/images/sponsors/esphome.svg" class='no-shadow' />
 
-Otto 的愿景是正确的，ESPHome 已成为人们将 ESP 设备集成到 Home Assistant 中的最简单方式。例如，[标签读取器](/blog/2020/09/15/home-assistant-tags/#standalone-tag-reader)就是基于 ESPHome 的，还有许多其他项目也是如此。
+Otto 的愿景是正确的，ESPHome 已成为人们将 ESP 设备集成到 Home Assistant 中的最简单方式。例如，[标签读取器](/home-assistant/blog/2020/09/15/home-assistant-tags/#standalone-tag-reader)就是基于 ESPHome 的，还有许多其他项目也是如此。
 
 随着项目的成长，Otto 在个人生活中的责任也日益增加，直到两者无法兼顾。通过此次收购，Nabu Casa 现在拥有 Otto 代码的版权以及 GitHub、Docker 等平台上的 ESPHome 组织。Otto 已关闭他的 Patreon 账户。Otto 将退出项目管理工作。该项目将在现有 ESPHome 开发团队 [@jesserockz](https://github.com/jesserockz) 和 [@glmnet](https://github.com/glmnet) 的带领下继续作为开源项目发展。Otto 仍会留在社区中，并在时间允许的情况下协助开发工作。
 

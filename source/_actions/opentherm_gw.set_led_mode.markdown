@@ -7,7 +7,7 @@ related_actions:
   - opentherm_gw.set_gpio_mode
 ---
 
-**OpenTherm Gateway: Set LED mode** 动作会更改 OpenTherm Gateway 上 LED 的功能。有关可用模式及其说明的列表，请参阅 [LED 模式](/integrations/opentherm_gw/#led-modes)。
+**OpenTherm Gateway: Set LED mode** 动作会更改 OpenTherm Gateway 上 LED 的功能。有关可用模式及其说明的列表，请参阅 [LED 模式](/home-assistant/integrations/opentherm_gw/#led-modes)。
 
 {% include actions/ui_header.md %}
 
@@ -33,7 +33,7 @@ ID:
   description: "LED 的 ID。为 `A` 到 `F` 之一。"
   required: true
 Mode:
-  description: "要分配给 LED 的功能。有关这些值的说明，请参阅 [LED 模式](/integrations/opentherm_gw/#led-modes)。"
+  description: "要分配给 LED 的功能。有关这些值的说明，请参阅 [LED 模式](/home-assistant/integrations/opentherm_gw/#led-modes)。"
   required: true
 {% endoptions_ui %}
 
@@ -68,7 +68,7 @@ id:
 mode:
   description: >
     要分配给 LED 的功能。有关这些值的说明，请参阅
-    [LED 模式](/integrations/opentherm_gw/#led-modes)。
+    [LED 模式](/home-assistant/integrations/opentherm_gw/#led-modes)。
   required: true
   type: string
 {% endoptions_yaml %}

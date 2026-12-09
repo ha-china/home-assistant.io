@@ -101,7 +101,7 @@ target:
 
 #### 说明
 
-当启用了 [`default_config:`](/integrations/default_config/)（这是默认设置），或者您在 {% term "`configuration.yaml`" %} 中手动配置了 `input_boolean:` 时，开关辅助元素才可用。如果您移除了 `default_config:` 且尚未配置 `input_boolean:`，则该选项将不再可用。
+当启用了 [`default_config:`](/home-assistant/integrations/default_config/)（这是默认设置），或者您在 {% term "`configuration.yaml`" %} 中手动配置了 `input_boolean:` 时，开关辅助元素才可用。如果您移除了 `default_config:` 且尚未配置 `input_boolean:`，则该选项将不再可用。
 
 #### 解决方法
 

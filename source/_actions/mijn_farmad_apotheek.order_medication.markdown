@@ -11,7 +11,7 @@ related_actions:
 
 **订购药品**（Order medication）动作会在一家 Farmad 药店订购一件产品。订单在取货时付款。只有拥有管理员权限的用户才能运行此动作。
 
-以 CNK 代码的形式提供产品，CNK 是标识产品的七位数字代码。使用[搜索药品](/actions/mijn_farmad_apotheek.search_medication/)动作来查找产品的 CNK 代码。已经出现在您的订单历史中的 CNK 代码无需搜索即可订购。
+以 CNK 代码的形式提供产品，CNK 是标识产品的七位数字代码。使用[搜索药品](/home-assistant/actions/mijn_farmad_apotheek.search_medication/)动作来查找产品的 CNK 代码。已经出现在您的订单历史中的 CNK 代码无需搜索即可订购。
 
 此动作不支持目标。您需要通过**药房**（Pharmacy）字段选择药房，而不是选择区域、设备、实体或标签。
 
@@ -115,7 +115,7 @@ comment:
 
 ### 自动化：每月订购一件产品
 
-此自动化按每月计划订购一件已知产品，并附带给药剂师的备注。请先创建一个日历，例如使用[本地日历](/integrations/local_calendar/)集成，并添加一个在每月第一天 09:00 重复的事件。
+此自动化按每月计划订购一件已知产品，并附带给药剂师的备注。请先创建一个日历，例如使用[本地日历](/home-assistant/integrations/local_calendar/)集成，并添加一个在每月第一天 09:00 重复的事件。
 
 - **触发器**：日历事件开始
   - **日历**：Medication orders（`calendar.medication_orders`）

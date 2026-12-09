@@ -17,9 +17,9 @@ Host:
 
 对于发现的每台连接到路由器的设备，该集成都会创建一个 {% term "device tracker" %} 实体，用于显示该设备是在家还是离开。每个实体还会公开设备的主机名和 MAC 地址。
 
-设备跟踪器实体默认处于[禁用状态](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)，除非其 MAC 地址与 Home Assistant 已知的设备匹配。请启用您想要用于在线检测的实体。
+设备跟踪器实体默认处于[禁用状态](/home-assistant/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)，除非其 MAC 地址与 Home Assistant 已知的设备匹配。请启用您想要用于在线检测的实体。
 
-有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/integrations/device_tracker/)。
+有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/home-assistant/integrations/device_tracker/)。
 
 ## 数据更新
 

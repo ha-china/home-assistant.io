@@ -9,7 +9,7 @@ categories: How-To
 og_image: /images/blog/2016-07-pocketchip/social.png
 ---
 
-<img src='/images/blog/2016-07-pocketchip/pocketchip-logo.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
+<img src='/home-assistant/images/blog/2016-07-pocketchip/pocketchip-logo.png' style='clear: right; border:none; box-shadow: none; float: right; margin-bottom: 12px;' width='200' />
 一年多以前，我参与了 [Next Thing Co.](https://www.nextthing.co/) 的"CHIP - 世界上第一台九美元电脑"的 [kickstarter 众筹活动](https://www.kickstarter.com/projects/1598272670/chip-the-worlds-first-9-computer/description)。出于这个创意，我选择了 PocketCHIP。显示屏、内置存储（因此不需要 SD 卡）、电池供电以及键盘都是非常不错的特性。上周，一个包裹到了……
 
 <!--more-->
@@ -17,7 +17,7 @@ og_image: /images/blog/2016-07-pocketchip/social.png
 得益于 [Next Thing Co.](https://www.nextthing.co/) 及其售价确实只有 9 美元的 CHIP，单板计算机所需的空间变小了。没有以太网和 HDMI 输出也帮助实现了这一点。不过我猜下一轮开发周期会让我们能够把这些板子连同有线网络和 SATA 接口一起塞进一个火柴盒里。
 
 <p class='img'>
-  <img src='/images/blog/2016-07-pocketchip/size.png' />
+  <img src='/home-assistant/images/blog/2016-07-pocketchip/size.png' />
   Cubieboard、OrangePi One 和 CHIP 的大小对比。
 </p>
 
@@ -44,7 +44,7 @@ cd ha
 source bin/activate
 ```
 
-如果你还没见过接下来的两条命令，那你应该访问我们的[首页](/)。
+如果你还没见过接下来的两条命令，那你应该访问我们的[首页](/home-assistant/)。
 
 ```bash
 pip3 install homeassistant
@@ -54,7 +54,7 @@ hass --open-ui
 在低分辨率屏幕上使用 `surf` 的浏览体验并不太好。大多数智能手机，即使是非常便宜的，其触摸屏分辨率也更高。不过没关系，[`midori`](https://twitter.com/fabaff/status/748852317047418880) 也不怎么样。
 
 <p class='img'>
-  <img src='/images/blog/2016-07-pocketchip/pocketchip.png' />
+  <img src='/home-assistant/images/blog/2016-07-pocketchip/pocketchip.png' />
   运行 Home Assistant 前端的 PocketCHIP
 </p>
 

@@ -8,4 +8,4 @@ ha_domain: xiaomi_aqara
 
 **小米传感器** {% term integration %} 允许您从 [小米](https://www.mi.com/) 传感器获取数据。
 
-前提是您已经设置好了 [Xiaomi Gateway (Aqara)](/integrations/xiaomi_aqara/) {% term integration %}。
+前提是您已经设置好了 [Xiaomi Gateway (Aqara)](/home-assistant/integrations/xiaomi_aqara/) {% term integration %}。

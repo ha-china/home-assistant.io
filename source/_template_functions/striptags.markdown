@@ -48,7 +48,7 @@ value:
 ## 背景知识
 
 - 空白字符会被规范化：连续的空格、制表符和换行符会被合并为单个空格，并去除结果首尾的空白。
-- 只移除标签。像 `&amp;` 或 `&nbsp;` 这样的 HTML 实体会保持原样。如果需要解码它们，请结合 [`replace`](/template-functions/replace/) 使用。
+- 只移除标签。像 `&amp;` 或 `&nbsp;` 这样的 HTML 实体会保持原样。如果需要解码它们，请结合 [`replace`](/home-assistant/template-functions/replace/) 使用。
 
 {% include template_functions/try_it.md %}
 

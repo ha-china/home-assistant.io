@@ -12,7 +12,7 @@
 
 开始安装 Home Assistant 之前，您需要准备一些东西。以下链接指向 Ameridroid。如果您不在美国，应该可以在您所在国家的网上商店找到这些物品。
 
-首先，我们建议使用 ODROID-N2+（即驱动我们的 [Home Assistant Blue](/blue/) 的主板）或 ODROID-M1。
+首先，我们建议使用 ODROID-N2+（即驱动我们的 [Home Assistant Blue](/home-assistant/blue/) 的主板）或 ODROID-M1。
 
 如果无法买到，我们也推荐 [ODROID-C4](https://ameridroid.com/products/odroid-c4)。
 
@@ -62,13 +62,13 @@
 要启动 Home Assistant OS，BIOS 需要启用 UEFI 启动模式并禁用安全启动（Secure Boot）。以下截图来自第七代 Intel NUC 系统。您的系统上的 BIOS 菜单可能看起来不同，但这些选项应该仍然存在，并且名称类似。
 
 1. 要进入 BIOS，请启动您的 x86-64 硬件，并反复按下 `F2` 键（在某些系统上可能是 `Del`、`F1` 或 `F10`）。
-![使用 F2、Del、F1 或 F10 键进入 BIOS](/images/installation/intel-nuc-enter-bios.jpg)
+![使用 F2、Del、F1 或 F10 键进入 BIOS](/home-assistant/images/installation/intel-nuc-enter-bios.jpg)
 
 2. 确保已启用 UEFI 启动模式。
-![启用 UEFI 启动模式](/images/installation/intel-nuc-uefi-boot.jpg)
+![启用 UEFI 启动模式](/home-assistant/images/installation/intel-nuc-uefi-boot.jpg)
 
 3. 禁用安全启动。
-![禁用安全启动模式](/images/installation/intel-nuc-disable-secure-boot.jpg)
+![禁用安全启动模式](/home-assistant/images/installation/intel-nuc-disable-secure-boot.jpg)
 
 4. 保存更改并退出。
 
@@ -118,13 +118,13 @@ HAOS 没有自动写入镜像的集成安装程序。您需要使用 Ubuntu 的 
 7. 在应用程序中，搜索并打开 **Disks**，然后开始恢复 HAOS 镜像：
    1. 在 **Disks** 中，在左侧选择您要安装 HAOS 的内部磁盘设备。
    2. 在屏幕顶部，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Restore Disk Image...**。
-      ![恢复磁盘镜像：选择三个点菜单](/images/installation/ubuntu_restore_disk_image.png)
+      ![恢复磁盘镜像：选择三个点菜单](/home-assistant/images/installation/ubuntu_restore_disk_image.png)
    3. 选择您刚下载的镜像。
-      ![恢复磁盘镜像：选择镜像](/images/installation/select_haos.png)
+      ![恢复磁盘镜像：选择镜像](/home-assistant/images/installation/select_haos.png)
    4. 选择 **Start Restoring...**。
-      ![恢复磁盘镜像：开始恢复](/images/installation/start_restoring.png)
+      ![恢复磁盘镜像：开始恢复](/home-assistant/images/installation/start_restoring.png)
    5. 选择 **Restore** 进行确认。
-      ![恢复磁盘镜像：选择 Restore](/images/installation/restore.png)
+      ![恢复磁盘镜像：选择 Restore](/home-assistant/images/installation/restore.png)
       - 如果您收到 **Error unmounting filesystem** 错误消息，指出 **target is busy**：
       - 很可能您是在内部磁盘上运行 Ubuntu。相反，您需要在优盘上运行它。
         - 返回步骤 3，并在启动时确保选择 **Try Ubuntu**（而不是 **Install Ubuntu**）。
@@ -132,11 +132,11 @@ HAOS 没有自动写入镜像的集成安装程序。您需要使用 Ubuntu 的 
         - 如果您在要安装 HAOS 的驱动器上看到"Swap"列为一个分区，只需选择该 Swap 分区，然后按下停止按钮将其卸载，并再次尝试恢复操作。
    6. 在分区概览中，您现在应该看到恢复操作正在进行中。
       - Home Assistant Operating System 正在被安装到您的系统上。
-        ![恢复磁盘镜像：正在恢复...](/images/installation/haos_restoring.png)
+        ![恢复磁盘镜像：正在恢复...](/home-assistant/images/installation/haos_restoring.png)
 8. Home Assistant Operating System 安装完成后，关闭系统。
    - Ubuntu 关闭后，拔下 USB 闪存盘（Ubuntu 会在此情况发生时通知您）。
    - 您的 Home Assistant 服务器现已设置完毕，可以开始使用了。
-   - 要使用它，请按照[启动您的通用 x86-64](/installation/generic-x86-64#start-up-your-generic-x86-64) 中的说明进行操作。
+   - 要使用它，请按照[启动您的通用 x86-64](/home-assistant/installation/generic-x86-64#start-up-your-generic-x86-64) 中的说明进行操作。
 
 ### 方法 2：直接从启动介质安装 HAOS
 
@@ -166,9 +166,9 @@ HAOS 没有自动写入镜像的集成安装程序。您需要使用 Ubuntu 的 
     {% if page.installation_type == 'odroid' %}
       如果您使用的是 ODROID-M1，请注意不支持从 NVMe 启动。如果您想从 eMMC 启动，请在安装镜像之前[更新固件](https://github.com/home-assistant/operating-system/blob/dev/Documentation/boards/hardkernel/odroid-m1.md)。
 
-      如果您使用的是 [Home Assistant Blue](/blue) 或 ODROID-N2+，您可以[直接连接您的设备](/installation/odroid#flashing-an-odroid-n2)。
+      如果您使用的是 [Home Assistant Blue](/home-assistant/blue) 或 ODROID-N2+，您可以[直接连接您的设备](/home-assistant/installation/odroid#flashing-an-odroid-n2)。
 
-      如果您使用的是 ODROID-M1S，您需要按照此指南[将设备启动到 UMS 模式](/installation/odroid#flashing-an-odroid-m1s)。
+      如果您使用的是 ODROID-M1S，您需要按照此指南[将设备启动到 UMS 模式](/home-assistant/installation/odroid#flashing-an-odroid-m1s)。
     {% endif %}
 3. 下载并启动 <a href="https://www.balena.io/etcher" target="_blank">Balena Etcher</a>。在 Windows 上，您可能需要以管理员权限运行它。
 4. 将镜像下载到您的计算机。
@@ -186,9 +186,9 @@ HAOS 没有自动写入镜像的集成安装程序。您需要使用 Ubuntu 的 
         ```
 
         {% if variant.key == "odroid-n2" %}
-        [指南：使用 OTG-USB 刷写 ODROID-N2](/installation/odroid#flashing-an-odroid-n2)
+        [指南：使用 OTG-USB 刷写 ODROID-N2](/home-assistant/installation/odroid#flashing-an-odroid-n2)
         {% elsif variant.key == "odroid-m1s" %}
-        [指南：使用 OTG-USB 刷写 ODROID-M1S](/installation/odroid#flashing-an-odroid-m1s)
+        [指南：使用 OTG-USB 刷写 ODROID-M1S](/home-assistant/installation/odroid#flashing-an-odroid-m1s)
         {% elsif variant.key == "rpi4" or variant.key == "rpi3" %}
           *（推荐 64 位）*
         {% endif %}
@@ -209,16 +209,16 @@ HAOS 没有自动写入镜像的集成安装程序。您需要使用 Ubuntu 的 
 6. 解压您刚下载的文件。
 7. 选择 **Flash from file**，然后选择您刚解压的镜像。
    - 不要使用 **Flash from URL**。它在某些系统上无法工作。
-    ![Etcher 软件的截图，显示选择了从 URL 刷写。](/images/installation/etcher1_file.png)
+    ![Etcher 软件的截图，显示选择了从 URL 刷写。](/home-assistant/images/installation/etcher1_file.png)
 8. **选择目标**。
-    ![Etcher 软件的截图，显示选择目标按钮被高亮。](/images/installation/etcher3.png)
+    ![Etcher 软件的截图，显示选择目标按钮被高亮。](/home-assistant/images/installation/etcher3.png)
 9. 选择您要用于安装的启动介质({{site.installation.types[page.installation_type].installation_media}})。
-    ![Etcher 软件的截图，显示可用的目标。](/images/installation/etcher4.png)
+    ![Etcher 软件的截图，显示可用的目标。](/home-assistant/images/installation/etcher4.png)
 10. 选择 **Flash!** 开始写入镜像。
     - 如果操作失败，请解压 .xz 文件并重试。
-    ![Etcher 软件的截图，显示 Flash 按钮被高亮。](/images/installation/etcher5.png)
+    ![Etcher 软件的截图，显示 Flash 按钮被高亮。](/home-assistant/images/installation/etcher5.png)
     - 当 Balena Etcher 完成镜像写入后，您会看到一条确认信息。
-    ![Etcher 软件的截图，显示安装已完成。](/images/installation/etcher6.png)
+    ![Etcher 软件的截图，显示安装已完成。](/home-assistant/images/installation/etcher6.png)
 
 ### 启动您的 {{site.installation.types[page.installation_type].board}}
 

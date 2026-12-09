@@ -17,7 +17,7 @@ description: "在 Remember The Milk 中创建或更新任务。"
 4. 在 **然后执行** 部分，选择 **添加动作**。
 5. 搜索并选择 **Remember The Milk: `<your_rtm_username>_create_task`**。
 6. 在右上角，选择 **菜单** ({% icon "mdi:dots-vertical" %}) > **在 YAML 中编辑**。
-7. 按照[在 YAML 中使用此动作](/actions/remember_the_milk.create_task/#using-this-action-in-yaml)输入此动作的 YAML。
+7. 按照[在 YAML 中使用此动作](/home-assistant/actions/remember_the_milk.create_task/#using-this-action-in-yaml)输入此动作的 YAML。
 8. 选择 **保存**。
 
 {% include actions/yaml_header.md %}
@@ -54,7 +54,7 @@ id:
 - 将 YAML 示例中的 `my_rtm_username` 替换为您为 Remember The Milk 配置的用户名。
 - 如果未设置 ID，则每次运行动作都会创建一个新任务。
 - 更新任务时不支持智能语法。如果 ID 已存在，智能语法命令将被忽略，并成为任务名称中的普通文本。
-- 稍后可使用相同 ID 配合[完成任务](/actions/remember_the_milk.complete_task/)来完成该任务。
+- 稍后可使用相同 ID 配合[完成任务](/home-assistant/actions/remember_the_milk.complete_task/)来完成该任务。
 
 {% include actions/stuck.md %}
 

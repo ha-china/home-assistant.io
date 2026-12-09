@@ -13,7 +13,7 @@ related_actions:
   - lifx.set_state
 ---
 
-**LIFX: 停止效果**动作会停止 LIFX 灯上正在运行的效果。使用它可以结束一个会一直运行直到你手动停止的效果，例如[颜色循环效果](/actions/lifx.effect_colorloop/)或[移动效果](/actions/lifx.effect_move/)，也可以提前结束一个较长的效果。
+**LIFX: 停止效果**动作会停止 LIFX 灯上正在运行的效果。使用它可以结束一个会一直运行直到你手动停止的效果，例如[颜色循环效果](/home-assistant/actions/lifx.effect_colorloop/)或[移动效果](/home-assistant/actions/lifx.effect_move/)，也可以提前结束一个较长的效果。
 
 一次调用即可涵盖两类效果。Home Assistant 会停止它自己运行的效果，例如脉冲（Pulse）和颜色循环（Color loop），同时也会关闭在灯自身固件上运行的效果，例如移动（Move）、火焰（Flame）、变形（Morph）和天空（Sky）。未在运行效果的灯不会受到影响，因此将此动作指向整个区域或楼层是安全的。
 
@@ -58,7 +58,7 @@ action: |
 - 无论停止哪种效果，每盏灯都会恢复到效果开始前的颜色和电源状态。对于软件效果（脉冲和颜色循环），Home Assistant 会恢复该状态；对于固件效果（移动、火焰、变形和天空），灯会自行恢复。
 - 此动作可能会关闭灯。如果一盏灯在效果开始时处于关闭状态且启用了**开机**，那么停止效果时它会被重新关闭。
 - 在一盏灯上启动脉冲或颜色循环会结束该灯上已在运行的另一个软件效果，但不会清除固件效果（如移动、火焰、变形或天空）。当你想用软件效果替换固件效果，或者想让灯停止动态效果而不启动新效果时，请先使用此动作。
-- 你也可以通过常规的 [`light.turn_on`](/actions/light.turn_on/) 动作停止效果，只需将其效果设置为 `effect_stop`。
+- 你也可以通过常规的 [`light.turn_on`](/home-assistant/actions/light.turn_on/) 动作停止效果，只需将其效果设置为 `effect_stop`。
 
 {% include actions/try_it.md %}
 

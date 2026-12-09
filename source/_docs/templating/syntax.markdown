@@ -18,7 +18,7 @@ related:
 
 模板由一些随处可见的基本构件组成。见过几次之后，你就能一眼认出它们，模板也就不再像天书了。本页将逐一介绍这些构件。
 
-不要试图一次记住所有内容。先通读一遍，在[模板编辑器](/docs/templating/debugging/#the-template-editor)中实验时保持本页打开，需要复习时再回来。说实话，大多数人就是这样学会的。
+不要试图一次记住所有内容。先通读一遍，在[模板编辑器](/home-assistant/docs/templating/debugging/#the-template-editor)中实验时保持本页打开，需要复习时再回来。说实话，大多数人就是这样学会的。
 
 ## 代码写在标记之内
 
@@ -65,7 +65,7 @@ output: |
 - 一个列表：`[1, 2, 3]` 或 `['kitchen', 'bedroom']`。
 - 一个计算：`10 + 5`。
 - 一次函数调用：`states('sensor.temperature')` 或 `now()`。
-- 你之前定义的变量（详见[循环与条件](/docs/templating/loops-and-conditions/)）。
+- 你之前定义的变量（详见[循环与条件](/home-assistant/docs/templating/loops-and-conditions/)）。
 
 当一个值内部还有组成部分时（比如带有属性的状态），可以用点号或方括号来访问它们：
 
@@ -162,7 +162,7 @@ output: |
   Chained:    1, 2, 3
 {% endexample %}
 
-Home Assistant 有几十个过滤器，用于类型转换、文本格式化、数字计算以及处理列表。[模板函数参考](/template-functions/)列出了所有过滤器，每个都附有示例。
+Home Assistant 有几十个过滤器，用于类型转换、文本格式化、数字计算以及处理列表。[模板函数参考](/home-assistant/template-functions/)列出了所有过滤器，每个都附有示例。
 
 ### 许多过滤器同时也是函数
 
@@ -231,7 +231,7 @@ template: |
 output: "False"
 {% endexample %}
 
-测试在 [`if` 语句](/docs/templating/loops-and-conditions/#conditions-with-if)中最有用，在那里你需要根据值的类型做出不同的反应。
+测试在 [`if` 语句](/home-assistant/docs/templating/loops-and-conditions/#conditions-with-if)中最有用，在那里你需要根据值的类型做出不同的反应。
 
 ## 空白：修剪多余的空格
 
@@ -370,11 +370,11 @@ output: "It is 22.5°C outside, which is warm."
 2. **`{{ temp | round(1) }}`** 显示该数字四舍五入到一位小数的结果。
 3. **`{{ 'warm' if temp > 20 else 'cool' }}`** 在两个词之间选择。如果 `temp` 大于 20，选择“warm”；否则选择“cool”。
 
-如果觉得信息量很大，接下来请阅读[循环与条件](/docs/templating/loops-and-conditions/)页面。它详细解释了 `set`、`if` 和 `for`。
+如果觉得信息量很大，接下来请阅读[循环与条件](/home-assistant/docs/templating/loops-and-conditions/)页面。它详细解释了 `set`、`if` 和 `for`。
 
 ## 后续步骤
 
-- 了解[循环与条件](/docs/templating/loops-and-conditions/)，让你的模板更智能。
-- 要在自动化或脚本中编写模板？请阅读 [YAML 中的模板](/docs/templating/yaml/)了解引号规则。
-- 浏览[模板函数参考](/template-functions/)查看过滤器、测试和函数的完整列表。
-- 在[模板编辑器](/docs/templating/debugging/#the-template-editor)中尝试本页的每个示例。动手实验是学习最快的方式。
+- 了解[循环与条件](/home-assistant/docs/templating/loops-and-conditions/)，让你的模板更智能。
+- 要在自动化或脚本中编写模板？请阅读 [YAML 中的模板](/home-assistant/docs/templating/yaml/)了解引号规则。
+- 浏览[模板函数参考](/home-assistant/template-functions/)查看过滤器、测试和函数的完整列表。
+- 在[模板编辑器](/home-assistant/docs/templating/debugging/#the-template-editor)中尝试本页的每个示例。动手实验是学习最快的方式。

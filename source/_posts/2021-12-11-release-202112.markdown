@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-12/social.png
 ---
-<a href='/integrations/#version/2021.12'><img src='/images/blog/2021-12/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.12'><img src='/home-assistant/images/blog/2021-12/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2021.12，2021 年的最后一个版本；我真的认为这个版本会为每个人带来一份节日礼物！
 
@@ -62,7 +62,7 @@ _PS：由于假期，我们将跳过一月份的版本。因此，2022 年的第
 
 配置面板已经焕然一新。所有内容都更加紧凑，并进行了分类。还增加了一些色彩，让您可以更快地识别所需的条目。
 
-<img class="no-shadow" src='/images/blog/2021-12/configuration-menu.png' alt='Screenshot of the new areas panel'>
+<img class="no-shadow" src='/home-assistant/images/blog/2021-12/configuration-menu.png' alt='Screenshot of the new areas panel'>
 
 Supervisor 面板及其侧边栏项目已被移除，该面板已合并到配置面板中。所有 OS、Core 和附加组件的更新现在都显示在配置面板的顶部。
 
@@ -82,7 +82,7 @@ Home Assistant 中已经有开关实体，但开关有状态；开关要么是�
 按钮实体可以由集成提供，并可用于诸如：
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2021-12/buttons.png' alt='Examples use cases of button entities'>
+<img class="no-shadow" src='/home-assistant/images/blog/2021-12/buttons.png' alt='Examples use cases of button entities'>
 按钮实体的示例用例。
 </p>
 
@@ -101,7 +101,7 @@ Home Assistant 中已经有开关实体，但开关有状态；开关要么是�
 
 等等，图片？是的！您现在可以直接从 Home Assistant 前端为您的区域上传图片。所以，您可以让它看起来像这样：
 
-<img class="no-shadow" src='/images/blog/2021-12/areas-panel.png' alt='Screenshot of the new areas panel'>
+<img class="no-shadow" src='/home-assistant/images/blog/2021-12/areas-panel.png' alt='Screenshot of the new areas panel'>
 
 {% my areas badge %}
 
@@ -115,7 +115,7 @@ Home Assistant 中已经有开关实体，但开关有状态；开关要么是�
 
 如果您有一些用户并不总是待在家里，或者有一个专用于壁挂平板、从不需要远程登录的用户，这会非常有用。
 
-<img class="no-shadow" src='/images/blog/2021-12/local-only-user.png' alt='Screenshot of user configuration in Home Assistant with local only enabled.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2021-12/local-only-user.png' alt='Screenshot of user configuration in Home Assistant with local only enabled.'>
 
 {% my people badge %}
 
@@ -127,7 +127,7 @@ Home Assistant 中已经有开关实体，但开关有状态；开关要么是�
 
 将设备添加到 Z-Wave 网络从未如此简单。
 
-<img class="no-shadow" src='/images/blog/2021-12/smartstart.png' alt='Screenshot of scanning the QR code to add a Z-Wave SmartStart device in Home Assistant.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2021-12/smartstart.png' alt='Screenshot of scanning the QR code to add a Z-Wave SmartStart device in Home Assistant.'>
 
 此外，Z-Wave JS 还添加了对实体类别的支持，因此您所有的 Z-Wave 传感器现在都得到了整齐的组织。
 

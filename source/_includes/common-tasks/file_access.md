@@ -40,7 +40,7 @@
    - **在 Windows 上**：打开**文件资源管理器**，在地址栏中输入带两个反斜杠的 IP 地址或主机名，如 `\\your.ha.ip.address` 或 `\\hostname`。
 
      <p class='img'>
-         <img src='/images/hassio/screenshots/file_explorer.png' alt='Screenshot of File Explorer displaying the navigation to a file share using an IP address'>
+         <img src='/home-assistant/images/hassio/screenshots/file_explorer.png' alt='Screenshot of File Explorer displaying the navigation to a file share using an IP address'>
          文件资源管理器截图，显示使用 IP 地址导航到文件共享的过程
      </p>
 
@@ -55,10 +55,10 @@
 
 ### 安装和使用 Studio Code Server 附加组件
 
-**Studio Code Server** 附加组件通过功能丰富的基于 Web 的 Visual Studio Code 编辑器版本提供访问。它目前仅支持 AMD64 和 aarch64/ARM64 机器。该附加组件还通过其内置终端提供对 Home Assistant 命令行界面（CLI）的访问，可用于查看日志、停止和启动 Home Assistant 及附加组件、创建/恢复备份等。（详情请参阅[通过命令行使用 Home Assistant](/common-tasks/os/#home-assistant-via-the-command-line)）。
+**Studio Code Server** 附加组件通过功能丰富的基于 Web 的 Visual Studio Code 编辑器版本提供访问。它目前仅支持 AMD64 和 aarch64/ARM64 机器。该附加组件还通过其内置终端提供对 Home Assistant 命令行界面（CLI）的访问，可用于查看日志、停止和启动 Home Assistant 及附加组件、创建/恢复备份等。（详情请参阅[通过命令行使用 Home Assistant](/home-assistant/common-tasks/os/#home-assistant-via-the-command-line)）。
 
 <p class='img'>
-<img src='/images/docs/configuration/config-yaml_via-vscode.png' alt='Screenshot of an example of a configuration.yaml file, accessed using the Studio Code Server app on a Home Assistant Operating System installation.'>
+<img src='/home-assistant/images/docs/configuration/config-yaml_via-vscode.png' alt='Screenshot of an example of a configuration.yaml file, accessed using the Studio Code Server app on a Home Assistant Operating System installation.'>
 在 Home Assistant Operating System 安装上使用 Studio Code Server 附加组件访问 configuration.yaml 文件的示例。
 </p>
 
@@ -66,7 +66,7 @@
 
 1. 前往 {% my supervisor_addon title="**Settings** > **Apps** > **Studio Code Server**" addon="a0d7b954_vscode" %} 并选择**安装**。
 2. 可选：在**信息**标签页上，开启**在侧边栏中显示**。
-   - 有关此选项的作用，请参阅[附加组件选项](/common-tasks/os/apps/#app-options)。
+   - 有关此选项的作用，请参阅[附加组件选项](/home-assistant/common-tasks/os/apps/#app-options)。
 3. 在**信息**标签页上，选择**启动**。
 4. 有关配置设置的信息，请打开**文档**标签页。
 5. 要开始浏览，请在**信息**标签页上选择**打开 Web UI**。
@@ -78,7 +78,7 @@
 **File editor** 附加组件是一个基于 Web 的文件系统浏览器和文本编辑器。它是 **Studio Code Server** 附加组件的更基础、更轻量的替代方案。编辑时会自动检查 YAML 文件的语法错误。
 
 <p class='img'>
-<img src='/images/docs/configuration/config-yaml_via-file-editor.png' alt='Screenshot of an example of a configuration.yaml file, accessed using the File editor app on a Home Assistant Operating System installation.'>
+<img src='/home-assistant/images/docs/configuration/config-yaml_via-file-editor.png' alt='Screenshot of an example of a configuration.yaml file, accessed using the File editor app on a Home Assistant Operating System installation.'>
 在 Home Assistant Operating System 安装上使用 File editor 附加组件访问 configuration.yaml 文件的示例。
 </p>
 
@@ -104,7 +104,7 @@
 
 - 它提供一个 Web 终端，您可以从 Home Assistant 用户界面访问该终端。
 - 它允许您使用 Home Assistant 命令行界面（CLI），该界面提供了用于查看日志、停止和启动 Home Assistant 及附加组件、创建/恢复备份等操作的自定义命令。
-  - 有关命令行命令的列表，请参阅[通过命令行使用 Home Assistant](/common-tasks/os/#home-assistant-via-the-command-line)。
+  - 有关命令行命令的列表，请参阅[通过命令行使用 Home Assistant](/home-assistant/common-tasks/os/#home-assistant-via-the-command-line)。
 - 它允许使用 SSH 客户端连接到您的系统。
 - 它还包含 nano 和 vi 编辑器等常用工具。
 - Terminal & SSH 附加组件**不提供**对底层主机文件系统的访问。
@@ -113,7 +113,7 @@
 
 1. 前往 {% my supervisor_addon title="**Settings** > **Apps** > **Terminal & SSH**" addon="core_ssh" %} 并选择**安装**。
 2. 要使用 Web 终端，请在**信息**标签页上选择**启动**，然后选择**打开 Web UI**。
-   - 现在，您可以开始输入您的[命令](/common-tasks/os/#home-assistant-via-the-command-line)。
+   - 现在，您可以开始输入您的[命令](/home-assistant/common-tasks/os/#home-assistant-via-the-command-line)。
 3. 如果您想使用 SSH 客户端进行连接，则需要输入凭据和端口：
    1. 打开**配置**标签页。
    2. 在**授权密钥**下添加您的公钥，或输入**密码**。然后选择**保存**。

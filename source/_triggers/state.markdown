@@ -91,7 +91,7 @@ attribute:
   required: false
   type: string
 for:
-  description: 触发器触发前，新状态或新属性值必须保持不变的时间。当 `to` 中使用状态列表时，实体必须保持在其更改到的状态；更改为列表中的另一个状态会重新开始计时。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。也可以使用模板。有关所有接受的格式和模板的列表，请参阅 [Durations in automations and scripts](/docs/automation/durations/)。
+  description: 触发器触发前，新状态或新属性值必须保持不变的时间。当 `to` 中使用状态列表时，实体必须保持在其更改到的状态；更改为列表中的另一个状态会重新开始计时。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。也可以使用模板。有关所有接受的格式和模板的列表，请参阅 [Durations in automations and scripts](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map, template]
   default: "00:00:00"

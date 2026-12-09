@@ -7,7 +7,7 @@ description: "在运行时注入并启动远程 Python 调试器。"
 
 **远程 Python 调试器：启动**动作会在 Home Assistant 运行时注入并启动远程 Python 调试器。
 
-它适用于您在加载[远程 Python 调试器](/integrations/debugpy/)集成时将 `start` 选项设置为 `false` 的情况。此时调试器不会干扰系统运行，直到您需要它时，通过此动作即可启用它而无需重启。这样，在您想要连接调试器之前，系统的性能和内存开销都不会受到调试器的影响。
+它适用于您在加载[远程 Python 调试器](/home-assistant/integrations/debugpy/)集成时将 `start` 选项设置为 `false` 的情况。此时调试器不会干扰系统运行，直到您需要它时，通过此动作即可启用它而无需重启。这样，在您想要连接调试器之前，系统的性能和内存开销都不会受到调试器的影响。
 
 {% important %}
 只有拥有管理员权限的用户才能运行此动作。
@@ -48,7 +48,7 @@ action: |
 ## 相关信息
 
 - 调试器一旦启动，就没有可以再次停止它的动作。要停止它，请重启 Home Assistant。
-- 调试器监听的主机和端口来自[集成配置](/integrations/debugpy/)，而不是来自此动作。
+- 调试器监听的主机和端口来自[集成配置](/home-assistant/integrations/debugpy/)，而不是来自此动作。
 - 任何能够访问调试器端口的人都可以在您的 Home Assistant 实例上运行代码，因此请只在您信任的网络上启动它。
 
 {% include actions/try_it.md %}

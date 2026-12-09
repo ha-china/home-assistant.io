@@ -4,7 +4,7 @@ description: "拥有 Home Assistant 账户所需接受的服务条款。"
 sidebar: false
 ---
 
-以下条款和条件适用于 Home Assistant 网站及通过该网站提供或可获取的所有内容、服务和产品的全部使用，包括但不限于 Home Assistant 论坛软件、Home Assistant 支持论坛和 Home Assistant 托管服务（"托管"）（以上统称为"本网站"）。本网站由 Home Assistant 拥有并运营。本网站的提供以您不加修改地接受本文所含全部条款和条件，以及 Home Assistant 不时在本网站上发布的所有其他运营规则、政策（包括但不限于 Home Assistant 的[隐私政策](/privacy/)和[行为准则](/code_of_conduct/)）和程序为前提（以上统称为"本协议"）。
+以下条款和条件适用于 Home Assistant 网站及通过该网站提供或可获取的所有内容、服务和产品的全部使用，包括但不限于 Home Assistant 论坛软件、Home Assistant 支持论坛和 Home Assistant 托管服务（"托管"）（以上统称为"本网站"）。本网站由 Home Assistant 拥有并运营。本网站的提供以您不加修改地接受本文所含全部条款和条件，以及 Home Assistant 不时在本网站上发布的所有其他运营规则、政策（包括但不限于 Home Assistant 的[隐私政策](/home-assistant/privacy/)和[行为准则](/home-assistant/code_of_conduct/)）和程序为前提（以上统称为"本协议"）。
 
 在访问或使用本网站之前，请仔细阅读本协议。通过访问或使用本网站的任何部分，即表示您同意受本协议条款和条件的约束。如果您不同意本协议的全部条款和条件，则您不得访问本网站或使用任何服务。如果这些条款和条件被视为 Home Assistant 发出的要约，则承诺明确仅限于这些条款。本网站仅向年满 13 岁的人士开放。
 
@@ -88,7 +88,7 @@ Home Assistant 可随时终止您对本网站全部或任何部分的访问，�
 
 ## 16. 一般声明与保证
 
-您声明并保证：(i) 您对本网站的使用将严格遵守 Home Assistant 的[隐私政策](/privacy)、[社区准则](https://community.home-assistant.io/t/how-to-help-us-help-you-or-how-to-ask-a-good-question/114371)、本协议以及所有适用的法律法规（包括但不限于您所在国家、州、城市或其他政府辖区关于在线行为和可接受内容的任何地方法律法规，以及关于从本网站所在国家或您所在国家传输技术数据的所有适用法律）；并且 (ii) 您对本网站的使用不会侵犯或挪用任何第三方的知识产权。
+您声明并保证：(i) 您对本网站的使用将严格遵守 Home Assistant 的[隐私政策](/home-assistant/privacy)、[社区准则](https://community.home-assistant.io/t/how-to-help-us-help-you-or-how-to-ask-a-good-question/114371)、本协议以及所有适用的法律法规（包括但不限于您所在国家、州、城市或其他政府辖区关于在线行为和可接受内容的任何地方法律法规，以及关于从本网站所在国家或您所在国家传输技术数据的所有适用法律）；并且 (ii) 您对本网站的使用不会侵犯或挪用任何第三方的知识产权。
 
 ## 17. 赔偿
 

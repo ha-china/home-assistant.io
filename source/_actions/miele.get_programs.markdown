@@ -9,11 +9,11 @@ related_actions:
   - miele.set_program_oven
 ---
 
-使用此动作可检索 Miele 设备可用的程序及其参数。例如，你可以用它来查找要传递给[设置程序](/actions/miele.set_program/)动作的程序 ID。
+使用此动作可检索 Miele 设备可用的程序及其参数。例如，你可以用它来查找要传递给[设置程序](/home-assistant/actions/miele.set_program/)动作的程序 ID。
 
-如果设备不支持程序（例如冷冻柜），该动作会返回一个空列表。设备必须处于[设置程序](/actions/miele.set_program/)动作所要求的状态。
+如果设备不支持程序（例如冷冻柜），该动作会返回一个空列表。设备必须处于[设置程序](/home-assistant/actions/miele.set_program/)动作所要求的状态。
 
-此动作将结果作为[响应数据](/docs/automation/action/#action-response-data)返回，且不会更改设备上的任何内容。
+此动作将结果作为[响应数据](/home-assistant/docs/automation/action/#action-response-data)返回，且不会更改设备上的任何内容。
 
 {% include actions/ui_header.md %}
 

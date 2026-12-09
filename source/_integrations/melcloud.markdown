@@ -40,7 +40,7 @@ ha_domain: melcloud
 
 #### 控制导风板
 
-可以使用 [Set vane horizontal](/actions/melcloud.set_vane_horizontal/) 和 [Set vane vertical](/actions/melcloud.set_vane_vertical/) 动作来控制水平和垂直导风板位置。
+可以使用 [Set vane horizontal](/home-assistant/actions/melcloud.set_vane_horizontal/) 和 [Set vane vertical](/home-assistant/actions/melcloud.set_vane_vertical/) 动作来控制水平和垂直导风板位置。
 
 climate 实体的摆动模式也会控制垂直导风板位置，水平摆动模式则控制水平导风板位置。
 
@@ -134,7 +134,7 @@ climate 实体的摆动模式也会控制垂直导风板位置，水平摆动模
 
 - 锅炉
 - 增温加热器 1
-- 增温加热器 2 _([默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))_
+- 增温加热器 2 _([默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))_
 - 增温加热器 2+ _（默认禁用）_
 - 浸入式加热器
 - 水泵 1

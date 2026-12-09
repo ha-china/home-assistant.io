@@ -13,7 +13,7 @@ related:
 
 {% include integrations/config_flow.md %}
 
-默认情况下，该集成使用您的 Home Assistant [家庭位置](/docs/configuration/basic/)。要获取其他位置的天气数据，请多次添加该集成，并为每个实例指定不同的坐标。
+默认情况下，该集成使用您的 Home Assistant [家庭位置](/home-assistant/docs/configuration/basic/)。要获取其他位置的天气数据，请多次添加该集成，并为每个实例指定不同的坐标。
 
 ## 配置选项
 

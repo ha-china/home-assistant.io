@@ -102,7 +102,7 @@ note_text:
 ## 了解更多
 
 - 请提供要计划的食谱（`recipe_id`）或膳食备注（`note_title`，可选 `note_text`）之一。
-- 若要计划一个随机食谱，请使用 [`mealie.set_random_mealplan`](/actions/mealie.set_random_mealplan/) 动作。
+- 若要计划一个随机食谱，请使用 [`mealie.set_random_mealplan`](/home-assistant/actions/mealie.set_random_mealplan/) 动作。
 
 {% include actions/try_it.md %}
 

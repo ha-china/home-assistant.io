@@ -18,7 +18,7 @@ related:
 
 只有音频会被发送到云端进行处理。Assist 在您家中实际执行的所有操作，例如开灯、锁门、运行自动化，仍然在您自己的 Home Assistant 上进行。
 
-如果您希望将所有内容完全保留在本地，请参阅[完全本地语音助手指南](/voice_control/voice_remote_local_assistant/)。
+如果您希望将所有内容完全保留在本地，请参阅[完全本地语音助手指南](/home-assistant/voice_control/voice_remote_local_assistant/)。
 
 
 ## 使用 Home Assistant Link 设置助手
@@ -29,7 +29,7 @@ related:
 2. 连接到 Home Assistant Link 后，系统已为您创建了一个语音助手。
    - 该语音助手使用的文字转语音和语音转文字引擎基于您的 Home Assistant 用户的区域设置。
 3. 要查看设置，请前往 {% my voice_assistants title="**Settings** > **Voice assistants**" %}，在 **Assist** 下选择 **Home Assistant Link**。
-     - 故障排除：如果此处没有显示任何助手，说明您没有使用[默认配置](/integrations/default_config)。在这种情况下，您需要在 `configuration.yaml` 文件中添加以下内容：
+     - 故障排除：如果此处没有显示任何助手，说明您没有使用[默认配置](/home-assistant/integrations/default_config)。在这种情况下，您需要在 `configuration.yaml` 文件中添加以下内容：
 
        ```yaml
        # Example configuration.yaml entry
@@ -48,6 +48,6 @@ related:
 
 ## 后续步骤
 
-配置好 Assist 后，您就可以开始使用了。您现在可以通过设备进行对话（[Android](/voice_control/android/)、[iOS](/voice_control/apple/) 或 [Voice Preview edition](https://support.nabucasa.com/hc/en-us/categories/24451727188125-Home-Assistant-Voice-Preview-Edition)）。
+配置好 Assist 后，您就可以开始使用了。您现在可以通过设备进行对话（[Android](/home-assistant/voice_control/android/)、[iOS](/home-assistant/voice_control/apple/) 或 [Voice Preview edition](https://support.nabucasa.com/hc/en-us/categories/24451727188125-Home-Assistant-Voice-Preview-Edition)）。
 
-要获得最佳的语音交互体验，别忘了查看[最佳实践](/voice_control/best_practices/)。
+要获得最佳的语音交互体验，别忘了查看[最佳实践](/home-assistant/voice_control/best_practices/)。

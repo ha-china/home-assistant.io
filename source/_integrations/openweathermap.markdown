@@ -89,7 +89,7 @@ One Call API 3.0 服务需要[订阅](https://openweathermap.org/api/one-call-3)
 | 状况 | 描述 |
 | :----------------------- | :---------------------------------------------------------------- |
 | `cloud_coverage` | 云量，%。 |
-| `condition` | [天气状况](/integrations/weather/#condition-mapping)。 |
+| `condition` | [天气状况](/home-assistant/integrations/weather/#condition-mapping)。 |
 | `dew_point` | 水滴开始凝结并可能形成露水的大气温度，ºC。 |
 | `feels_like_temperature | 考虑人体对天气感知的温度，ºC。 |
 | `humidity` | 湿度，%。 |

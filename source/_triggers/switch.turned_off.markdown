@@ -55,7 +55,7 @@ behavior:
   type: string
   default: each
 for:
-  description: 开关必须保持关闭多长时间后触发器才会触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 开关必须保持关闭多长时间后触发器才会触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -67,10 +67,10 @@ for:
 
 ## 了解更多
 
-- 你可以使用开关实体和[开关辅助元素](/integrations/input_boolean/)（`input_boolean`）作为[目标](/docs/automation/targets/)。
+- 你可以使用开关实体和[开关辅助元素](/home-assistant/integrations/input_boolean/)（`input_boolean`）作为[目标](/home-assistant/docs/automation/targets/)。
 - 处于 `unknown` 或 `unavailable` 状态的开关不算作已关闭。
 - 如果开关在 **至少持续** 时间结束前重新打开，计时器将重置。
-- 如果想在开关打开时做出反应，请使用[开关已打开](/triggers/switch.turned_on/)。
+- 如果想在开关打开时做出反应，请使用[开关已打开](/home-assistant/triggers/switch.turned_on/)。
 
 {% include triggers/try_it.md %}
 

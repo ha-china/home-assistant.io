@@ -64,7 +64,7 @@ Password:
 | 固件                          | `update`        | 查看并更新到最新固件，仅适用于 Litter-Robot 4。                                                             |
 
 {% note %}
-按天的睡眠计划实体（**睡眠模式（按天）**、**睡眠模式开始（按天）** 和 **睡眠模式结束（按天）**）[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。请在实体设置中启用您想要控制的日期。
+按天的睡眠计划实体（**睡眠模式（按天）**、**睡眠模式开始（按天）** 和 **睡眠模式结束（按天）**）[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。请在实体设置中启用您想要控制的日期。
 {% endnote %}
 
 ### Feeder-Robot

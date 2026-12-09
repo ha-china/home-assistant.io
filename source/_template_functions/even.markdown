@@ -74,7 +74,7 @@ output: |
 
 ### 从列表中筛选偶数
 
-使用 [`select`](/template-functions/select/) 从一个范围中仅提取偶数。
+使用 [`select`](/home-assistant/template-functions/select/) 从一个范围中仅提取偶数。
 
 {% example %}
 template: '{{ range(1, 11) | select("even") | list }}'

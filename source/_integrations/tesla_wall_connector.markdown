@@ -26,7 +26,7 @@ Single-phase / Split-phase electrical service:
 
 ## 支持的功能
 
-Tesla Wall Connector 集成提供传感器和二进制传感器，您可以在仪表盘上显示它们、在自动化中使用它们，以及将它们添加到[能源仪表盘](/docs/energy/)。
+Tesla Wall Connector 集成提供传感器和二进制传感器，您可以在仪表盘上显示它们、在自动化中使用它们，以及将它们添加到[能源仪表盘](/home-assistant/docs/energy/)。
 
 ### 传感器
 
@@ -43,7 +43,7 @@ Tesla Wall Connector 集成提供传感器和二进制传感器，您可以在�
 - **Total power**：Wall Connector 报告的总功率。如果 Wall Connector 使用单相或分相供电，请启用 **Single-phase / Split-phase electrical service**，以便 Home Assistant 正确计算此传感器。
 - **Vehicle current**：正在输送给已连接车辆的电流。
 - **Wi-Fi RSSI**：Wall Connector 报告的 Wi-Fi 信号强度。
-- **Status code**：Wall Connector 生成的错误代码。此诊断传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Status code**：Wall Connector 生成的错误代码。此诊断传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ### 二进制传感器
 
@@ -60,7 +60,7 @@ Tesla Wall Connector 集成每 30 秒{% term polling "polling 轮询" %}一次�
 
 ## 能源仪表盘
 
-可以使用 **Lifetime energy** 传感器将能源使用情况添加到内置的[能源仪表盘](/docs/energy/)。
+可以使用 **Lifetime energy** 传感器将能源使用情况添加到内置的[能源仪表盘](/home-assistant/docs/energy/)。
 
 要将 Tesla Wall Connector 添加到您的能源仪表盘：
 

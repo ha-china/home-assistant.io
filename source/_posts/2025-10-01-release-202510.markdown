@@ -16,7 +16,7 @@ og_image: /images/blog/2025-10/social.png
 
 Boo！👻
 
-我们刚刚[庆祝了我们的生日](/blog/2025/09/17/home-assistant-turns-12/) 🥳，这意味着怪诞季节到了；准备好迎接万圣节吧！同时，欢迎来到 Home Assistant 2025.10 的十月版本！🎃
+我们刚刚[庆祝了我们的生日](/home-assistant/blog/2025/09/17/home-assistant-turns-12/) 🥳，这意味着怪诞季节到了；准备好迎接万圣节吧！同时，欢迎来到 Home Assistant 2025.10 的十月版本！🎃
 
 本次版本在最近几个版本中引入的一些功能上进行了迭代，同时也带来了一些全新的功能！
 
@@ -72,7 +72,7 @@ _非常感谢所有让这个版本得以实现的贡献者！特别感谢 [@JLo]
 
 ## 自动化编辑器
 
-在[上一个版本](/blog/2025/09/03/release-20259/)中，我们为自动化编辑器引入了新的布局，你们的反馈对我们完善它起到了不可估量的作用！
+在[上一个版本](/home-assistant/blog/2025/09/03/release-20259/)中，我们为自动化编辑器引入了新的布局，你们的反馈对我们完善它起到了不可估量的作用！
 
 本版本修复了我们从大家那里收集到的几个最常见的问题。感谢所有的反馈！❤️
 
@@ -80,7 +80,7 @@ _非常感谢所有让这个版本得以实现的贡献者！特别感谢 [@JLo]
 
 正在处理的动作对于小小的侧边栏来说太复杂了？也许它包含几个 YAML 字段？现在你可以调整侧边栏的大小，让布局适应你当前的任务！
 
-<img class="no-shadow" alt="Screenshot showing the automation editor with the sidebar expanded on the right. The sidebar is larger in this screenshot, as it can now be resized." src="/images/blog/2025-10/automation-editor-resizable-sidebar.png" />
+<img class="no-shadow" alt="Screenshot showing the automation editor with the sidebar expanded on the right. The sidebar is larger in this screenshot, as it can now be resized." src="/home-assistant/images/blog/2025-10/automation-editor-resizable-sidebar.png" />
 
 ### CTRL+V
 
@@ -90,7 +90,7 @@ _非常感谢所有让这个版本得以实现的贡献者！特别感谢 [@JLo]
 
 这是自动化编辑器另一个非常简单但非常受欢迎的易用性改进！
 
-<img class="no-shadow" alt="Screen recording showing how to copy and paste blocks in the automation editor; it especially highlights how a pasted block is pasted after the block you've selected." src="/images/blog/2025-10/automation-editor-copy-paste.gif" />
+<img class="no-shadow" alt="Screen recording showing how to copy and paste blocks in the automation editor; it especially highlights how a pasted block is pasted after the block you've selected." src="/home-assistant/images/blog/2025-10/automation-editor-copy-paste.gif" />
 
 ### 溢出菜单回归
 
@@ -98,7 +98,7 @@ _非常感谢所有让这个版本得以实现的贡献者！特别感谢 [@JLo]
 
 但由于大家的热切要求以及一些有用的反馈指出某些操作变得更难触达（例如测试条件或运行动作），我们决定将它重新带回编辑器的主区域。
 
-<img class="no-shadow" alt="Screenshot showing the automation editor with the overflow menu open on an item in the automation editor flow. This showcases all items are back, including disabling, copy, and pasting parts." src="/images/blog/2025-10/automation-editor-overflow-menu.png" />
+<img class="no-shadow" alt="Screenshot showing the automation editor with the overflow menu open on an item in the automation editor flow. This showcases all items are back, including disabling, copy, and pasting parts." src="/home-assistant/images/blog/2025-10/automation-editor-overflow-menu.png" />
 
 ### 撤销/重做
 
@@ -106,13 +106,13 @@ _非常感谢所有让这个版本得以实现的贡献者！特别感谢 [@JLo]
 
 本版本引入了撤销功能（以及相应的重做）。现在你可以在自动化编辑历史中撤销最多 75 步（如果需要还可以重做）。标准的键盘快捷键（CTRL+Z 和 CTRL+Y）也可用！这是 [@jpbede] 的杰出贡献，谢谢！
 
-<img class="no-shadow" alt="Screen recording showing how to undo and redo changes in the automation editor with the new back- and forward-arrows that are shown in the top right of the automation editor." src="/images/blog/2025-10/automation-editor-redo-undo.gif" />
+<img class="no-shadow" alt="Screen recording showing how to undo and redo changes in the automation editor with the new back- and forward-arrows that are shown in the top right of the automation editor." src="/home-assistant/images/blog/2025-10/automation-editor-redo-undo.gif" />
 
 [@jpbede]: https://github.com/jpbede
 
 ### 重复 重复 重复 重复
 
-最后，我们注意到我们的["重复"构建块](/docs/scripts/#repeat-a-group-of-actions)中存在一些不必要的复杂性，它允许你在需要时重复一个或多个动作。
+最后，我们注意到我们的["重复"构建块](/home-assistant/docs/scripts/#repeat-a-group-of-actions)中存在一些不必要的复杂性，它允许你在需要时重复一个或多个动作。
 
 这种复杂性源于我们试图在单个块中涵盖四个主要用例。
 
@@ -125,7 +125,7 @@ _非常感谢所有让这个版本得以实现的贡献者！特别感谢 [@JLo]
 - **重复当** - 只要满足某个条件，就重复一系列动作。该条件在每次运行序列之前进行检查。
 - **为每个重复** - 对列表中的每个元素重复一次序列。
 
-<img class="no-shadow" alt="Screenshot showing the repeat building block, now consisting of four distinct blocks for each use case." src="/images/blog/2025-10/automation-editor-split-repeat.png" />
+<img class="no-shadow" alt="Screenshot showing the repeat building block, now consisting of four distinct blocks for each use case." src="/home-assistant/images/blog/2025-10/automation-editor-split-repeat.png" />
 
 {% note %}
 对于我们的高级用户：这一演变仅是外观上的变化。重复块的 YAML 格式没有改变；这意味着你现有的自动化不会受到此变化的影响。
@@ -144,7 +144,7 @@ Home Assistant 最强大的优势之一就是我们的社区。我们正在共�
 
 ## AI 任务 - 给我画一只羊
 
-在 [2025.8](/blog/2025/08/06/release-20258/) 中，我们引入了[使用你选择的 LLM 生成数据的方法](/blog/2025/08/06/release-20258/#integrate-ai-into-your-workflow-using-ai-task)，为更多 AI 驱动的自动化、仪表盘和其他智能家居交互铺平了道路。
+在 [2025.8](/home-assistant/blog/2025/08/06/release-20258/) 中，我们引入了[使用你选择的 LLM 生成数据的方法](/home-assistant/blog/2025/08/06/release-20258/#integrate-ai-into-your-workflow-using-ai-task)，为更多 AI 驱动的自动化、仪表盘和其他智能家居交互铺平了道路。
 
 在本版本中，我们引入了生成图像的方法！
 
@@ -263,7 +263,7 @@ mode: single
 
 现在我们添加了一个新概念：建议实体分区。它遵循一个基本算法，建议你过去与之交互最多的实体。然后它会根据一天中的时间来显示这些实体，只建议相关的控件。
 
-<img class="no-shadow" alt="Screenshot showing the new prediction entities that are now put onto the experimental home dashboard. These are common entities you often interact with." src="/images/blog/2025-10/home-dashboard-prediction-entities.png" />
+<img class="no-shadow" alt="Screenshot showing the new prediction entities that are now put onto the experimental home dashboard. These are common entities you often interact with." src="/home-assistant/images/blog/2025-10/home-dashboard-prediction-entities.png" />
 
 {% details "Adding prediction entities to any dashboard" %}
 
@@ -294,11 +294,11 @@ Home Assistant 最强大的优势之一就是我们的社区。我们正在共�
 
 ### Hello, hola
 
-很长一段时间以来，基于 ESPHome 的语音助手（即使是微小的 Atom Echo）在底层其实早已[支持多个唤醒词](/blog/2024/06/26/voice-chapter-7/#3x-wake-words-and-2x-accuracy)。在本版本中，我们终于向你开放了这项功能！
+很长一段时间以来，基于 ESPHome 的语音助手（即使是微小的 Atom Echo）在底层其实早已[支持多个唤醒词](/home-assistant/blog/2024/06/26/voice-chapter-7/#3x-wake-words-and-2x-accuracy)。在本版本中，我们终于向你开放了这项功能！
 
 现在，你可以为家中的每个语音助手定义两个唤醒词和两个助手！
 
-<img class="no-shadow" alt="Screenshot showing the device page of a Home Assistant Voice PE, showcasing the new entities for setting the second wake word and voice pipelines associated with it." src="/images/blog/2025-10/voice-2-wake-words.png" />
+<img class="no-shadow" alt="Screenshot showing the device page of a Home Assistant Voice PE, showcasing the new entities for setting the second wake word and voice pipelines associated with it." src="/home-assistant/images/blog/2025-10/voice-2-wake-words.png" />
 
 这使得支持双语家庭变得非常简单，只需为不同的语言分配不同的唤醒词。例如，_"Okay Nabu"_ 可用于法语，而 _"Hey Jarvis"_ 可用于英语。
 
@@ -532,7 +532,7 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量标准]
 
 这一项要感谢 [@jpbede] 和 [@matthiasdebaat]！媒体播放器的"更多信息"对话框采用了焕然一新的设计，提供了更简洁、更直观的界面。
 
-<img class="no-shadow" alt="Screenshot showing the new more information dialog when you click on a media player entity. It now features album art and great controls over your media player." src="/images/blog/2025-10/more-info-media-player.png" />
+<img class="no-shadow" alt="Screenshot showing the new more information dialog when you click on a media player entity. It now features album art and great controls over your media player." src="/home-assistant/images/blog/2025-10/more-info-media-player.png" />
 
 [@jpbede]: https://github.com/jpbede
 [@matthiasdebaat]: https://github.com/matthiasdebaat
@@ -541,7 +541,7 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量标准]
 
 当历史面板中有多个图表时，放大其中一个图表现在会自动放大所有其他图表。这使得跨不同实体比较数据变得更加容易。做得好，[@birrejan]！
 
-<img class="no-shadow" alt="Screen recording showing the effect of all charts being in sync when scrolling or zooming. The recording shows how a change in one graph, affects all the others in the same way." src="/images/blog/2025-10/history-sync-zoom.gif" />
+<img class="no-shadow" alt="Screen recording showing the effect of all charts being in sync when scrolling or zooming. The recording shows how a change in one graph, affects all the others in the same way." src="/home-assistant/images/blog/2025-10/history-sync-zoom.gif" />
 
 [@birrejan]: https://github.com/birrejan
 
@@ -551,7 +551,7 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量标准]
 
 新工具栏还包含撤销和重做按钮，将我们为自动化编辑器引入的[同样便捷的撤销和重做功能](#undoredo)也带到了这些代码编辑器中。此外，还有一个方便的小复制按钮，可以快速复制你的代码！真棒！
 
-<img class="no-shadow" alt="Screenshot showing a YAML editor in our UI with the brand new toolbar that now additionally provides undo, redo, and copy buttons!" src="/images/blog/2025-10/template-yaml-editor-toolbar.png" />
+<img class="no-shadow" alt="Screenshot showing a YAML editor in our UI with the brand new toolbar that now additionally provides undo, redo, and copy buttons!" src="/home-assistant/images/blog/2025-10/template-yaml-editor-toolbar.png" />
 
 [@TCWORLD]: https://github.com/TCWORLD
 
@@ -1062,11 +1062,11 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量标准]
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解你可以前往的更多地方。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解你可以前往的更多地方。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，即可将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接送达你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，即可将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接送达你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -1224,4 +1224,4 @@ ZhongHong 的空调实体 `set_fan_mode` 动作行为已发生变化。
 [devblog]: https://developers.home-assistant.io/blog/
 
 ## 所有变更
-当然，本次发布还包含更多内容。你可以在这里找到所有更改的完整列表：[Home Assistant Core 2025.10 完整更新日志](/changelogs/core-2025.10)
+当然，本次发布还包含更多内容。你可以在这里找到所有更改的完整列表：[Home Assistant Core 2025.10 完整更新日志](/home-assistant/changelogs/core-2025.10)

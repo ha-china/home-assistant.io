@@ -12,7 +12,7 @@ related_actions:
 
 当您想查看设备存储了哪些链接时，例如排查 Insteon 设备之间的链接关系，这会很有用。
 
-要先将数据库加载到内存中，请使用[加载 All-Link 数据库](/actions/insteon.load_all_link_database/)动作。
+要先将数据库加载到内存中，请使用[加载 All-Link 数据库](/home-assistant/actions/insteon.load_all_link_database/)动作。
 
 {% include actions/ui_header.md %}
 

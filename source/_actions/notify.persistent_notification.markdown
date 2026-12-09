@@ -79,7 +79,7 @@ data:
 - 持久通知显示在 Home Assistant 通知面板中，而不是作为手机或浏览器上的推送通知。
 - 持久通知会一直可见，直到有人将其关闭，或其他动作更新或移除它。
 - 如果您在 `data` 中包含 `notification_id`，Home Assistant 会更新具有该 ID 的现有通知，而不是创建新通知。
-- 要向通知（notify）实体发送消息，请使用[发送通知消息](/actions/notify.send_message/)。
+- 要向通知（notify）实体发送消息，请使用[发送通知消息](/home-assistant/actions/notify.send_message/)。
 
 {% include actions/try_it.md %}
 

@@ -23,7 +23,7 @@ emoncms_history:
     - sensor.owm_wind_speed
 ```
 
-要从 Emoncms 读取信息到 Home Assistant，您可以使用 [`emoncms`](/integrations/emoncms) 集成。
+要从 Emoncms 读取信息到 Home Assistant，您可以使用 [`emoncms`](/home-assistant/integrations/emoncms) 集成。
 
 {% configuration %}
 api_key:

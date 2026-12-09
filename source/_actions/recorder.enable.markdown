@@ -10,7 +10,7 @@ related_actions:
   - recorder.get_statistics
 ---
 
-使用此动作可以在您通过[禁用 Recorder](/actions/recorder.disable/)动作停止记录后，恢复将事件和状态变化保存到数据库。当临时的不记录期结束，您希望历史记录重新开始时，此功能非常实用。
+使用此动作可以在您通过[禁用 Recorder](/home-assistant/actions/recorder.disable/)动作停止记录后，恢复将事件和状态变化保存到数据库。当临时的不记录期结束，您希望历史记录重新开始时，此功能非常实用。
 
 只有拥有管理员权限的用户才能运行此动作。
 
@@ -44,7 +44,7 @@ action: |
 
 ## 了解更多
 
-- 此动作与[禁用 Recorder](/actions/recorder.disable/)动作相反。只有在此前已禁用记录的情况下才会生效。
+- 此动作与[禁用 Recorder](/home-assistant/actions/recorder.disable/)动作相反。只有在此前已禁用记录的情况下才会生效。
 - 在 recorder 被禁用期间发生的事件和状态变化不会被恢复。从此时起，只会记录新的活动。
 
 {% include actions/stuck.md %}

@@ -104,9 +104,9 @@ NuHeat 温控器提供以下属性：`name`、`temperature_unit`、`current_temp
 
 可用动作包括：
 
-- [**设置温控器 HVAC 模式**](/actions/climate.set_hvac_mode/)：将温控器设置为 `auto` 或 `heat` 模式。
-- [**设置温控器预设模式**](/actions/climate.set_preset_mode/)：设置时间表保持模式。可用的预设模式有 `Run Schedule`、`Temporary Hold` 和 `Permanent Hold`。
-- [**设置温控器目标温度**](/actions/climate.set_temperature/)：设置目标地面温度。
+- [**设置温控器 HVAC 模式**](/home-assistant/actions/climate.set_hvac_mode/)：将温控器设置为 `auto` 或 `heat` 模式。
+- [**设置温控器预设模式**](/home-assistant/actions/climate.set_preset_mode/)：设置时间表保持模式。可用的预设模式有 `Run Schedule`、`Temporary Hold` 和 `Permanent Hold`。
+- [**设置温控器目标温度**](/home-assistant/actions/climate.set_temperature/)：设置目标地面温度。
 
 要在自动化或脚本中使用这些动作：
 

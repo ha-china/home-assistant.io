@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2024-04/social.png
 ---
-<a href='/integrations/#version/2024.4'><img src='/images/blog/2024-04/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2024.4'><img src='/home-assistant/images/blog/2024-04/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2024.4！🌱 🌻
 
@@ -86,7 +86,7 @@ Home Assistant Core 2024.4！🌱 🌻
 随着我们为表格添加更多功能，我们需要保持界面整洁、功能易于查找。因此，我们为下拉菜单添加了描述性文字，并统一了工具栏按钮和文本框的外观与体验。闪闪发光！
 
 <p class='img'>
-    <img src="/images/blog/2024-04/new-toolbar.png" alt="Screenshots showing the new toolbar that is now on every table in Home Assistant."/>
+    <img src="/home-assistant/images/blog/2024-04/new-toolbar.png" alt="Screenshots showing the new toolbar that is now on every table in Home Assistant."/>
     现在出现在 Home Assistant 每个表格中的新工具栏。
 </p>
 
@@ -96,7 +96,7 @@ Home Assistant Core 2024.4！🌱 🌻
 
 全新的筛选面板解决了这些问题，它提供了一种新的双栏用户界面，让你可以在左侧同时勾选多种筛选类型下的多个筛选器，并且它们会保持固定，同时在右侧查看筛选结果。
 
-<img class="no-shadow" src='/images/blog/2024-04/filter-panel.png' alt='Screenshots showing the filter panel that tables can have, allowing you to easily find what you are looking for.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/filter-panel.png' alt='Screenshots showing the filter panel that tables can have, allowing you to easily find what you are looking for.'>
 
 我们还为每个表格引入了多种新的筛选类型。例如，{% term automations %} 现在不仅可以按 {% term areas %}、{% term entities %} 或 {% term devices %} 筛选，还可以按使用中的 {% term blueprints %}、标签和类别进行筛选（稍后会详细介绍！）。
 
@@ -108,20 +108,20 @@ Home Assistant Core 2024.4！🌱 🌻
 
 通过项目分组功能，我们引入了一个新的下拉菜单，用于选择你希望表格中的项目如何分组。在自动化页面上，你可以按自动化的 {% term state %}（无论是否启用）以及自定义类别（稍后会详细介绍！）对自动化进行分组。在 {% term devices %} 页面上，你甚至可以按制造商、{% term areas %} 或 {% term integrations %} 对它们进行分组，这非常酷，因为它让页面浏览起来轻松得多。它为你整理庞大的设备网络提供了一个全新的视角。
 
-<img class="no-shadow" src='/images/blog/2024-04/group-items-by-manufacturer.png' alt='Screenshots showing the devices page, grouped by manufacturer.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/group-items-by-manufacturer.png' alt='Screenshots showing the devices page, grouped by manufacturer.'>
 
 ### 选择模式与批量操作
 
 我们通过引入新的选择模式，去除了显示一列复选框所造成的杂乱。当它被开启时，复选框将会出现，你只需在工具栏上点击一下，就可以对所有选中的项目应用操作。
 
 <p class='img'>
-    <img src="/images/blog/2024-04/enable-selection-mode.png" alt="Screenshots point out the enable selection mode button in the toolbar of the tables in Home Assistant."/>
+    <img src="/home-assistant/images/blog/2024-04/enable-selection-mode.png" alt="Screenshots point out the enable selection mode button in the toolbar of the tables in Home Assistant."/>
     此按钮可在新表格中启用选择模式。
 </p>
 
 例如，它允许你在实体页面上一次性启用或禁用多个选中的 {% term entities %}。这一新范式将使我们能够在未来引入更多批量管理操作。
 
-<img class="no-shadow" src='/images/blog/2024-04/bulk-actions.png' alt='Screenshots showing selection mode active in a table, with some items selected, highlighting the bulk actions you can perform on those selected items.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/bulk-actions.png' alt='Screenshots showing selection mode active in a table, with some items selected, highlighting the bulk actions you can perform on those selected items.'>
 
 ## 三种全新的整理方式
 
@@ -149,11 +149,11 @@ Home Assistant Core 2024.4！🌱 🌻
 
 {% term Floors %} 是一种按家中楼层级别来组织区域的新方式。Home Assistant 对你的家及其空间结构了解得越深入，它就能越好地帮助你。尤其是在生成仪表盘、语音命令，甚至未来可能与 AI 相关的功能方面。
 
-<img class="no-shadow" src='/images/blog/2024-04/floors.png' alt='Screenshots showing areas settings page, which now also shows the areas grouped by floor.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/floors.png' alt='Screenshots showing areas settings page, which now also shows the areas grouped by floor.'>
 
-你可以在 {% term automations %} 和 {% term scripts %} 中使用楼层作为动作的目标，或者用语音控制它们。例如，你可以在上床睡觉时关闭楼下所有楼层所有的灯，或者让 [Assist](/voice_control/) 打开楼上的灯。
+你可以在 {% term automations %} 和 {% term scripts %} 中使用楼层作为动作的目标，或者用语音控制它们。例如，你可以在上床睡觉时关闭楼下所有楼层所有的灯，或者让 [Assist](/home-assistant/voice_control/) 打开楼上的灯。
 
-对于我们的高级用户，你甚至可以[在模板中使用楼层](/docs/configuration/templating/#floors)来创建最先进、最具创意的自动化。
+对于我们的高级用户，你甚至可以[在模板中使用楼层](/home-assistant/docs/configuration/templating/#floors)来创建最先进、最具创意的自动化。
 
 {% my areas badge %}
 
@@ -163,7 +163,7 @@ Home Assistant Core 2024.4！🌱 🌻
 
 标签是一种完全由你决定的组织结构。你可以创建任意数量的标签，使用任何命名结构、任何你想要的颜色 🌈，并将它们分配给 Home Assistant 中几乎任何东西。你可以为任何东西分配标签：{% term areas %}、{% term devices %}、{% term entities %}、{% term automations %}、{% term scripts %}、辅助元素，应有尽有！你甚至可以为同一个东西分配多个标签。
 
-<img class="no-shadow" src='/images/blog/2024-04/labels.png' alt='Screenshots showing the new labels assigned to automations.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/labels.png' alt='Screenshots showing the new labels assigned to automations.'>
 
 就像楼层一样，你可以在自动化和脚本中使用标签作为 {% term actions %} 的目标。这不仅为你整理 Home Assistant 带来了极大的灵活性，也为家庭自动化带来了极大的灵活性！🤯
 
@@ -173,7 +173,7 @@ Home Assistant Core 2024.4！🌱 🌻
 
 你有太阳能电池板或家用电池吗？创建一个"⚡️ 高能耗"标签来标记耗电量大的设备。当电池或太阳能电量不足时，你可以将它们关闭。
 
-如何使用标签由你决定，可能性是无穷无尽的！而对于我们的高级用户，你猜对了，你可以[在模板中使用标签](/docs/configuration/templating/#labels)。
+如何使用标签由你决定，可能性是无穷无尽的！而对于我们的高级用户，你猜对了，你可以[在模板中使用标签](/home-assistant/docs/configuration/templating/#labels)。
 
 {% my labels badge %}
 
@@ -183,7 +183,7 @@ Home Assistant Core 2024.4！🌱 🌻
 
 这对于那些有特定方式来展示其 {% term entities %} 的用户来说非常棒，可以在特定页面上将它们分成多个部分。例如，在 {% term automations %} 页面上，你可以创建仅用于对自动化进行视觉分组而不用于其他地方的类别，比如"通知"或"NFC 标签"。然后，你可以按这些类别查看分组或筛选后的自动化。
 
-<img class="no-shadow" src='/images/blog/2024-04/categories.png' alt='Screenshots the new categories. Automations are grouped into their categories, making it easier to get an overview or to filter them.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/categories.png' alt='Screenshots the new categories. Automations are grouped into their categories, making it easier to get an overview or to filter them.'>
 
 由于这些类别对于每个仪表盘都是唯一的，你可以根据所整理的位置拥有不同的类别集合。这意味着自动化页面上的类别可以与 {% term scene %}、{% term scripts %} 或辅助元素设置页面上的类别不同。
 
@@ -210,7 +210,7 @@ Home Assistant Core 2024.4！🌱 🌻
 
 随着地图仪表盘的推出，你现在可以添加多个具有不同实体和配置设置的地图仪表盘。例如，创建一个仪表盘来显示家庭成员的位置，另一个来追踪你的汽车，还有一个来显示你宠物的位置。🐶
 
-<img class="no-shadow" src='/images/blog/2024-04/dashboard-map.png' alt='Screenshots showing the new map dashboard you can add when you add a new dashboard to your Home Assistant.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/dashboard-map.png' alt='Screenshots showing the new map dashboard you can add when you add a new dashboard to your Home Assistant.'>
 
 升级时，Home Assistant 会自动将你现有的地图集成迁移为地图仪表盘。
 
@@ -222,34 +222,34 @@ Home Assistant Core 2024.4！🌱 🌻
 
 网页仪表盘允许你将网页添加并嵌入到你的仪表盘中。这可以是来自互联网的网页，也可以是来自本地机器或设备（如路由器或 NAS）的本地网页。
 
-<img class="no-shadow" src='/images/blog/2024-04/dashboard-webpage.png' alt='Screenshots showing addition of a new webpage dashboard to Home Assistant, embedding the Home Assistant website.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/dashboard-webpage.png' alt='Screenshots showing addition of a new webpage dashboard to Home Assistant, embedding the Home Assistant website.'>
 
 此仪表盘取代了旧的 iFrame 面板(`iframe_panel`)。如果你在 YAML 配置中配置了现有的面板，Home Assistant 将在升级时自动将它们迁移到新的网页仪表盘。
 
-<img class="no-shadow" src='/images/blog/2024-04/embedded-home-assistant-website.png' alt='Screenshot showing the Home Assistant website embedded into the Home Assistant frontend using a webpage dashboard.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/embedded-home-assistant-website.png' alt='Screenshot showing the Home Assistant website embedded into the Home Assistant frontend using a webpage dashboard.'>
 
 请注意，由于某些网站或页面实施的安全限制（由你的浏览器强制执行），并非每个网页都可以被嵌入到 Home Assistant 仪表盘中。
 
 ## 在分区视图中定义列
-在上一个版本中，我们[介绍了分区视图](/blog/2024/03/06/release-20243/#a-new-experimental-sections-view)，并支持拖放。看到这么多朋友喜欢它，我们感到非常激动！🥰
+在上一个版本中，我们[介绍了分区视图](/home-assistant/blog/2024/03/06/release-20243/#a-new-experimental-sections-view)，并支持拖放。看到这么多朋友喜欢它，我们感到非常激动！🥰
 
 非常感谢大家的反馈和建议！我们正在对它们进行优先级排序，并努力在接下来的版本中让分区视图变得更好。
 
 在本版本中，根据大家的反馈，我们增加了定义分区视图所使用的最大列数的功能。这样，无论您在何种屏幕宽度上查看仪表盘，都可以限制列数。
 
-<img class="no-shadow" src='/images/blog/2024-04/sections-dashboard-limit-columns.png' alt='Screenshot showing the new option available to limit the number of columns the section view uses.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/sections-dashboard-limit-columns.png' alt='Screenshot showing the new option available to limit the number of columns the section view uses.'>
 
 ## 从其他控制器添加 Matter 设备
 
-在[二月份的版本](/blog/2024/02/07/release-20242/#matter-diagnostics-and-actions)中，我们增加了对将绑定到 Home Assistant 的 Matter 设备共享给其他 Matter 控制器的支持。而本版本则让反向操作变得更加容易。
+在[二月份的版本](/home-assistant/blog/2024/02/07/release-20242/#matter-diagnostics-and-actions)中，我们增加了对将绑定到 Home Assistant 的 Matter 设备共享给其他 Matter 控制器的支持。而本版本则让反向操作变得更加容易。
 
 我们改进了将其他控制器上的 Matter 设备添加到 Home Assistant 的方式。当您向 Home Assistant 添加 Matter 设备时，它现在会询问您是要添加新的 Matter 设备，还是添加已经添加到其他控制器（如 Google Home 或 Apple Home）的设备。
 
-<img class="no-shadow" src='/images/blog/2024-04/add-matter-device.png' alt='Screenshot showing the dialog to add a Matter device, asking if this is a new or existing matter device connected to another controller.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/add-matter-device.png' alt='Screenshot showing the dialog to add a Matter device, asking if this is a new or existing matter device connected to another controller.'>
 
 假设您选择添加一个已经添加到其他控制器的设备。在这种情况下，Home Assistant 将逐步引导您完成此操作。
 
-<img class="no-shadow" src='/images/blog/2024-04/add-matter-device-from-another-controller.png' alt='Screenshot showing the dialog to add a existing Matter device that is connected to another Matter controller.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/add-matter-device-from-another-controller.png' alt='Screenshot showing the dialog to add a existing Matter device that is connected to another Matter controller.'>
 
 ## 门锁行为改进
 
@@ -257,11 +257,11 @@ Home Assistant Core 2024.4！🌱 🌻
 
 我们希望确保您不会因为误点按钮（例如，不在家时 😬）而意外打开门。因此，我们改进了用户界面中门锁的行为，要求您确认操作。
 
-<img class="no-shadow" src='/images/blog/2024-04/lock-unlatch-confirmation.gif' alt='Screen recording showing the confirmation in the UI when unlatching/opening a door.'>
+<img class="no-shadow" src='/home-assistant/images/blog/2024-04/lock-unlatch-confirmation.gif' alt='Screen recording showing the confirmation in the UI when unlatching/opening a door.'>
 
 ## 更多性能提升！
 
-还记得上个版本我们写道 [Home Assistant 现在启动速度快了一倍](/blog/2024/03/06/release-20243/#home-assistant-boots-twice-as-fast)吗？好吧，[@bdraco] 还没停下脚步，并与 [@balloob] 携手合作。如果您觉得上一个版本已经很快了，那这个版本会让您惊喜！🚀 差异再次非常明显。
+还记得上个版本我们写道 [Home Assistant 现在启动速度快了一倍](/home-assistant/blog/2024/03/06/release-20243/#home-assistant-boots-twice-as-fast)吗？好吧，[@bdraco] 还没停下脚步，并与 [@balloob] 携手合作。如果您觉得上一个版本已经很快了，那这个版本会让您惊喜！🚀 差异再次非常明显。
 
 除了精简启动时加载的内容（并减少加载量）之外，我们还调整了启动时间跟踪。以前，一个集成可能会拖慢其他集成的启动速度；现在这种情况不应再发生，这使得启动时间能更准确地反映实际启动耗时。
 
@@ -622,11 +622,11 @@ Home Assistant Core 2024.4！🌱 🌻
 ## 需要帮助？加入社区！
 Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
+发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以寻求帮助的地方。
 
-你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能动态、社区活动以及构建开放家庭（Open Home）的其他新闻直接送达你的收件箱。
+你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将最新功能动态、社区活动以及构建开放家庭（Open Home）的其他新闻直接送达你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -649,7 +649,7 @@ AEMET OpenData 集成此前会为每个已配置的位置创建两个实体：�
 
 AEMET OpenData 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@gjohansson-ST] - [#110764]) ([文档](/integrations/aemet))
+([@gjohansson-ST] - [#110764]) ([文档](/home-assistant/integrations/aemet))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#110764]: https://github.com/home-assistant/core/pull/110764
@@ -667,7 +667,7 @@ AEMET OpenData 集成现在只创建一个实体，同时提供每日和每小�
 
 请相应地更新你的自动化和脚本。
 
-([@joostlek] - [#112423]) ([文档](/integrations/dexcom))
+([@joostlek] - [#112423]) ([文档](/home-assistant/integrations/dexcom))
 
 [@joostlek]: https://github.com/joostlek
 [#112423]: https://github.com/home-assistant/core/pull/112423
@@ -680,7 +680,7 @@ AEMET OpenData 集成现在只创建一个实体，同时提供每日和每小�
 
 如果有任何自动化或脚本依赖于 `away` 预设模式，则需要对其进行更新。
 
-([@alexsydell] - [#108636]) ([文档](/integrations/ecobee))
+([@alexsydell] - [#108636]) ([文档](/home-assistant/integrations/ecobee))
 
 [@alexsydell]: https://github.com/alexsydell
 [#108636]: https://github.com/home-assistant/core/pull/108636
@@ -693,7 +693,7 @@ Environment Canada 集成此前会为每个已配置的位置创建两个实体�
 
 Environment Canada 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@gjohansson-ST] - [#112447]) ([文档](/integrations/environment_canada))
+([@gjohansson-ST] - [#112447]) ([文档](/home-assistant/integrations/environment_canada))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#112447]: https://github.com/home-assistant/core/pull/112447
@@ -706,7 +706,7 @@ National Weather Service 集成此前会为每个已配置的位置创建两个�
 
 National Weather Service 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@gjohansson-ST] - [#112503]) ([文档](/integrations/nws))
+([@gjohansson-ST] - [#112503]) ([文档](/home-assistant/integrations/nws))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#112503]: https://github.com/home-assistant/core/pull/112503
@@ -719,7 +719,7 @@ Met Éireann 集成此前会为每个已配置的位置创建两个实体：一�
 
 Met Éireann 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@gjohansson-ST] - [#112449]) ([文档](/integrations/met_eireann))
+([@gjohansson-ST] - [#112449]) ([文档](/home-assistant/integrations/met_eireann))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#112449]: https://github.com/home-assistant/core/pull/112449
@@ -732,7 +732,7 @@ Met Office 集成此前会为每个已配置的位置创建两个实体：一个
 
 Met Office 集成现在只创建一个实体，同时提供每日和每小时天气预报。
 
-([@gjohansson-ST] - [#112452]) ([文档](/integrations/metoffice))
+([@gjohansson-ST] - [#112452]) ([文档](/home-assistant/integrations/metoffice))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#112452]: https://github.com/home-assistant/core/pull/112452
@@ -745,7 +745,7 @@ Modbus 集成不再允许仅包含设备（无实体）的配置；这会产生�
 
 对于需要这种特殊情况的场景（例如某些 custom_components），请添加一个虚拟实体。
 
-([@janiversen] - [#113516]) ([文档](/integrations/modbus))
+([@janiversen] - [#113516]) ([文档](/home-assistant/integrations/modbus))
 
 [@janiversen]: https://github.com/janiversen
 [#113516]: https://github.com/home-assistant/core/pull/113516
@@ -760,7 +760,7 @@ Modbus 集成不再允许仅包含设备（无实体）的配置；这会产生�
 
 对于除 `ColorMode.ONOFF` 之外的所有其他颜色模式，均假定支持亮度，并且当向 `light.turn_on` 服务提供 `brightness` 属性时，`brightness` 属性将包含在 MQTT 载荷中。
 
-([@jbouwh] - [#111676]) ([文档](/integrations/mqtt))
+([@jbouwh] - [#111676]) ([文档](/home-assistant/integrations/mqtt))
 
 [@jbouwh]: https://github.com/jbouwh
 [#111676]: https://github.com/home-assistant/core/pull/111676
@@ -773,7 +773,7 @@ Modbus 集成不再允许仅包含设备（无实体）的配置；这会产生�
 
 你可以放心地移除这些实体，因为集成并不使用它们。
 
-([@astrandb] - [#113493]) ([文档](/integrations/myuplink))
+([@astrandb] - [#113493]) ([文档](/home-assistant/integrations/myuplink))
 
 [@astrandb]: https://github.com/astrandb
 [#113493]: https://github.com/home-assistant/core/pull/113493
@@ -784,7 +784,7 @@ Modbus 集成不再允许仅包含设备（无实体）的配置；这会产生�
 
 选项 `excl_filter` 和 `incl_filter` 现在会对路线中的街道名称进行精确匹配过滤。此前，它们仅根据路线的简短描述进行过滤。
 
-([@eifinger] - [#108613]) ([文档](/integrations/waze_travel_time))
+([@eifinger] - [#108613]) ([文档](/home-assistant/integrations/waze_travel_time))
 
 [@eifinger]: https://github.com/eifinger
 [#108613]: https://github.com/home-assistant/core/pull/108613
@@ -793,9 +793,9 @@ Modbus 集成不再允许仅包含设备（无实体）的配置；这会产生�
 
 {% details "Weather" %}
 
-此前已弃用的天气实体 `forecast` 属性现已被移除。请改用 [`weather.get_forecasts`](/integrations/weather#service-weatherget_forecasts) 服务来获取预报数据。
+此前已弃用的天气实体 `forecast` 属性现已被移除。请改用 [`weather.get_forecasts`](/home-assistant/integrations/weather#service-weatherget_forecasts) 服务来获取预报数据。
 
-([@gjohansson-ST] - [#110761]) ([文档](/integrations/metoffice))
+([@gjohansson-ST] - [#110761]) ([文档](/home-assistant/integrations/metoffice))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#110761]: https://github.com/home-assistant/core/pull/110761
@@ -827,4 +827,4 @@ Modbus 集成不再允许仅包含设备（无实体）的配置；这会产生�
 
 ## 所有变更
 
-当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.4 完整更新日志](/changelogs/core-2024.4)
+当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2024.4 完整更新日志](/home-assistant/changelogs/core-2024.4)

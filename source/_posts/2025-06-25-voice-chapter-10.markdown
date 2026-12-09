@@ -9,9 +9,9 @@ comments: true
 categories: Assist
 og_image: /images/blog/2025-06-voice-chapter-10/art.png
 ---
-<img src='/images/blog/2025-06-voice-chapter-10/art.png' style='border: 0;box-shadow: none;' alt="Chapter 10 of our ongoing voice series">
+<img src='/home-assistant/images/blog/2025-06-voice-chapter-10/art.png' style='border: 0;box-shadow: none;' alt="Chapter 10 of our ongoing voice series">
 
-欢迎来到语音第 10 章 🎉，[本系列](/blog/categories/assist/)分享 Open Voice 的所有关键进展。本章涵盖了 Open Voice 各个方面的改进。这些改进使其支持更多语言、可在更多硬件上使用、更易于贡献，同时速度更快、更可靠。
+欢迎来到语音第 10 章 🎉，[本系列](/home-assistant/blog/categories/assist/)分享 Open Voice 的所有关键进展。本章涵盖了 Open Voice 各个方面的改进。这些改进使其支持更多语言、可在更多硬件上使用、更易于贡献，同时速度更快、更可靠。
 
 ## 帮助引导 Open Voice
 
@@ -21,7 +21,7 @@ og_image: /images/blog/2025-06-voice-chapter-10/art.png
 
 ## ESPHome 获得语音能力
 
-当我们开始为开源语音助手硬件 [Home Assistant Voice Preview Edition](/voice-pe/) 设计和构建固件时，我们心中有几个特定的功能目标：
+当我们开始为开源语音助手硬件 [Home Assistant Voice Preview Edition](/home-assistant/voice-pe/) 设计和构建固件时，我们心中有几个特定的功能目标：
 
 1. 在设备上运行唤醒词。
 2. 使用完全开源的媒体播放器平台，能够解码来自高质量来源的音乐。
@@ -32,7 +32,7 @@ og_image: /images/blog/2025-06-voice-chapter-10/art.png
 
 为了实现所有这些功能，我们最初将它们构建为外部组件，以便快速迭代（当然过程中也弄坏了不少东西）。我们一直打算将这些组件纳入 ESPHome，这个纳入过程称为*上游化*。这将使任何人都能轻松构建一个包含 Voice Preview Edition 所有功能的语音助手，这也是自去年 12 月发布以来我们一直在做的工作。
 
-<p class="img"><img src='/images/blog/2025-06-voice-chapter-10/devices.jpg' alt="S3 Box 3 next to Voice Preview Edition"/>不让任何设备掉队！</p>
+<p class="img"><img src='/home-assistant/images/blog/2025-06-voice-chapter-10/devices.jpg' alt="S3 Box 3 next to Voice Preview Edition"/>不让任何设备掉队！</p>
 
 ESPHome 2025.5.0 版本已包含所有这些组件！我们不仅仅是把代码复制过去，还努力改进了它，使其更具通用性、更易于配置，而且快得多。
 
@@ -40,7 +40,7 @@ ESPHome 2025.5.0 版本已包含所有这些组件！我们不仅仅是把代码
 
 ## 打造你自己的 Voice Preview Edition
 
-<p class="img"><img src='/images/blog/2025-06-voice-chapter-10/circuits.png' alt="Circuit schematics to help display how components work together"/>我就假装我全都懂了</p>
+<p class="img"><img src='/home-assistant/images/blog/2025-06-voice-chapter-10/circuits.png' alt="Circuit schematics to help display how components work together"/>我就假装我全都懂了</p>
 
 说到语音硬件越来越像 Voice Preview Edition，为什么不把这款领先的硬件作为你自己创作的基础呢？我们现在已将 KiCad 项目文件（包括电路原理图和电路板布局）以及其他有用的文档[放在 GitHub 上供下载](https://github.com/NabuCasa/home-assistant-voice-pe)。结合我们的开源固件文件，任何人都可以在我们的工作基础上继续构建，打造梦想中的开源语音助手。更大的扬声器、内置人体存在传感器、带有微笑 Nabu 吉祥物的显示屏——选择几乎无穷无尽。构建 Voice Preview Edition 本来就是为了孵化一个完整的语音硬件生态系统，我们已经看到了一些使用这项开放技术的精彩作品。
 
@@ -48,7 +48,7 @@ ESPHome 2025.5.0 版本已包含所有这些组件！我们不仅仅是把代码
 
 ### Speech-to-Phrase 更加流畅
 
-[如果你错过了](/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#voice-for-the-masses)，我们构建了自己的本地运行的语音转文本（STT）工具，即使在硬件受限的设备上也能快速运行。[Speech-to-Phrase](https://github.com/OHF-Voice/speech-to-phrase) 的工作方式与其他 STT 工具略有不同，它只接受特定的预定短语，因此得名。我们一直在大步前进，使其成为家庭本地隐私语音控制的最佳选择。
+[如果你错过了](/home-assistant/blog/2025/02/13/voice-chapter-9-speech-to-phrase/#voice-for-the-masses)，我们构建了自己的本地运行的语音转文本（STT）工具，即使在硬件受限的设备上也能快速运行。[Speech-to-Phrase](https://github.com/OHF-Voice/speech-to-phrase) 的工作方式与其他 STT 工具略有不同，它只接受特定的预定短语，因此得名。我们一直在大步前进，使其成为家庭本地隐私语音控制的最佳选择。
 
 Speech-to-Phrase 的句子格式正在升级！除了让社区成员更容易贡献之外，它现在还允许更全面的测试，以确保与现有 Home Assistant 命令的兼容性。
 
@@ -78,7 +78,7 @@ Speech-to-Phrase 目前支持**六种语言**，即英语、法语、德语、�
 
 ### 语言支持评分
 
-<p class="img"><img src='/images/blog/2025-06-voice-chapter-10/intents.png' alt="Scoring table of our supported intents by language"/>这只是意图的评分表……事情可能变得很复杂</p>
+<p class="img"><img src='/home-assistant/images/blog/2025-06-voice-chapter-10/intents.png' alt="Scoring table of our supported intents by language"/>这只是意图的评分表……事情可能变得很复杂</p>
 
 Home Assistant 用户在开始语音之旅时，通常首先会问一个问题："我的语言受支持吗？"由于 Home Assistant 中的语音助手非常灵活，这个看似简单的问题其实很难回答！从高层次来看，语音助手需要将你的语音转换为文本（语音转文本），弄清楚你想让它做什么（意图识别），然后回复你（文本转语音）。这条流水线的每个部分都可以混搭，意图识别甚至可以通过回退到大语言模型（LLM）来增强，LLM 非常擅长理清被误解的词语或复杂的查询。
 
@@ -86,7 +86,7 @@ Home Assistant 用户在开始语音之旅时，通常首先会问一个问题�
 
 像 [Whisper](https://github.com/openai/whisper)（语音转文本）这样的本地选项，以及程度稍低的 Piper（文本转语音），可能在技术上支持某种语言，但在实践中或在用户硬件的限制下表现不佳。例如，Whisper 有不同大小的模型，模型越大需要越强大的硬件来运行。像法语这样的语言在最大的 Whisper 模型（需要 GPU）下可能工作良好，但在 Raspberry Pi 甚至 N100 级别的 PC 上无法使用。
 
-我们自己的 Speech-to-Phrase 系统对法语支持良好，并且能在 Raspberry Pi 4 或 [Home Assistant Green](/green/) 上良好运行。代价是只支持有限的预定义语音命令，因此无法使用 LLM 作为回退（因为意外的命令无法转换为文本供 LLM 处理）。
+我们自己的 Speech-to-Phrase 系统对法语支持良好，并且能在 Raspberry Pi 4 或 [Home Assistant Green](/home-assistant/green/) 上良好运行。代价是只支持有限的预定义语音命令，因此无法使用 LLM 作为回退（因为意外的命令无法转换为文本供 LLM 处理）。
 
 最后，当然，并非每个人都想（或能）依赖云端，他们需要完全本地的语音助手。这意味着语言支持既取决于用户的偏好，也取决于他们的硬件和可用的语音服务。基于这些原因，我们根据特定的服务组合将语言支持分为三个类别：
 
@@ -96,7 +96,7 @@ Home Assistant 用户在开始语音之旅时，通常首先会问一个问题�
 
 每个类别都会得到 0 到 3 的评分，0 表示不支持，3 表示完全支持。选择 Home Assistant Link 的用户可以查看 Link 评分来确定语言支持水平。想要本地语音助手的用户则需要在聚焦本地（低功耗硬件上的有限命令）和完全本地（高功耗硬件上的开放式命令）之间做出选择。重要的是，这些评分考虑了由我们的语言负责人翻译的语音命令的可用性。如果某种语言对实用语音命令的覆盖很少，它在每个类别中的评分都会降低。
 
-有了这些语言评分，我们希望用户在开始 Home Assistant 语音之旅时能够做出明智的决定。它们目前展示在 Home Assistant 的语音设置向导以及我们的[语言支持页面](/voice_control/#supported-languages-and-sentences)上。
+有了这些语言评分，我们希望用户在开始 Home Assistant 语音之旅时能够做出明智的决定。它们目前展示在 Home Assistant 的语音设置向导以及我们的[语言支持页面](/home-assistant/voice_control/#supported-languages-and-sentences)上。
 
 ## 名字里有什么
 
@@ -163,4 +163,4 @@ Home Assistant 和开源的伟大之处在于，有时最好的想法来自社�
 ## 让我们继续推进 Open Voice
 
 仅仅几年前，语音控制还是数据饥渴型公司的领地，这些开放技术基本上都不存在。现在，作为一个社区，我们已经构建了拥有一个高度实用的语音助手所需的全部组件，它完全开放，任何人都可以免费使用（甚至在其基础上构建）。\
-每一章，我们都在稳步前进，这只有在你们的支持下才有可能。无论是通过支持 Open Home Foundation 资助其开发的人（订阅 [Home Assistant Link](/cloud/)、购买[官方 Home Assistant 硬件](/voice-pe/)），还是贡献时间改进它的人。一如既往，我们希望支持尽可能多的语言，如果你在我们的支持列表中没有看到你的母语，请考虑[为这个项目做贡献](/voice_control/contribute-voice)。
+每一章，我们都在稳步前进，这只有在你们的支持下才有可能。无论是通过支持 Open Home Foundation 资助其开发的人（订阅 [Home Assistant Link](/home-assistant/cloud/)、购买[官方 Home Assistant 硬件](/home-assistant/voice-pe/)），还是贡献时间改进它的人。一如既往，我们希望支持尽可能多的语言，如果你在我们的支持列表中没有看到你的母语，请考虑[为这个项目做贡献](/home-assistant/voice_control/contribute-voice)。

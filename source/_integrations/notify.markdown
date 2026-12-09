@@ -4,9 +4,9 @@ ha_release: 0.7
 ha_domain: notify
 ---
 
-**Notify**（通知）{% term integration %} 可以向各种平台发送通知。要使用它，你必须至少设置一个通知目标（notifier）。请查看[集成列表](/integrations/#notifications)，找到适合你用例的集成。
+**Notify**（通知）{% term integration %} 可以向各种平台发送通知。要使用它，你必须至少设置一个通知目标（notifier）。请查看[集成列表](/home-assistant/integrations/#notifications)，找到适合你用例的集成。
 
-如果你想向 Home Assistant 网页界面发送通知，可以使用[持久通知集成（Persistent Notification）](/integrations/persistent_notification/)。它作为一个自动配置的通知器提供。详情请参阅[其文档](/integrations/persistent_notification/)。
+如果你想向 Home Assistant 网页界面发送通知，可以使用[持久通知集成（Persistent Notification）](/home-assistant/integrations/persistent_notification/)。它作为一个自动配置的通知器提供。详情请参阅[其文档](/home-assistant/integrations/persistent_notification/)。
 
 {% include integrations/building_block_integration.md %}
 
@@ -33,7 +33,7 @@ notify 实体的{% term state %}是一个时间戳，显示上次发送消息的
 
 使用这些集成中的任何一个时，可视化自动化编辑器中的**消息**字段是将要发送的主要文本。其他字段是可选的，一些集成还支持额外的**数据**或**目标**信息来自定义动作。更多详情请参阅其集成文档。
 
-通知也可以通过 [notify 动作组](/integrations/group/#notify-action-groups)发送。这些组允许你通过单次调用向多个设备发送通知，或者只需在一个地方进行更改即可更新接收通知的设备。
+通知也可以通过 [notify 动作组](/home-assistant/integrations/group/#notify-action-groups)发送。这些组允许你通过单次调用向多个设备发送通知，或者只需在一个地方进行更改即可更新接收通知的设备。
 
 ## 通知自动化示例
 
@@ -105,7 +105,7 @@ automation: |
 
 ## 测试通知动作
 
-设置好[通知器](/integrations/#notifications)后，在**工具**中测试其动作。
+设置好[通知器](/home-assistant/integrations/#notifications)后，在**工具**中测试其动作。
 
 1. 前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}。
 2. 在**动作**下拉菜单中，选择你要测试的动作，例如**发送通知消息**或**发送持久通知**。

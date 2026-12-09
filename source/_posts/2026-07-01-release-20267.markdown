@@ -81,7 +81,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@piit
 
 为什么我们如此兴奋？因为自动化一直要求你迁就 Home Assistant 的方式。有些人仍然认为，要自动化一盏灯，你需要 YAML、编程背景和一个空闲的晚上。这种说法早已不再成立，而本版本朝着彻底消除这一差距迈出了最大的一步。
 
-早在 Home Assistant 2025.12 中，我们就在 {% my labs title="**Settings** > **System** > **Labs**" %} 中[引入](/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions)了**专用触发器和条件**。此后的每个版本都增加了更多此类功能并优化了体验。在这个版本中，它们正式毕业：这种构建 {% term automations %} 的新方式已从 Labs 毕业，成为所有人的新默认选择。🎉
+早在 Home Assistant 2025.12 中，我们就在 {% my labs title="**Settings** > **System** > **Labs**" %} 中[引入](/home-assistant/blog/2025/12/03/release-202512/#purpose-specific-triggers-and-conditions)了**专用触发器和条件**。此后的每个版本都增加了更多此类功能并优化了体验。在这个版本中，它们正式毕业：这种构建 {% term automations %} 的新方式已从 Labs 毕业，成为所有人的新默认选择。🎉
 
 人们很容易把这理解为更漂亮的一组菜单选项。但它远不止于此。这是一个不同的起点：你描述你希望家对什么做出反应，而不是从底层的技术构件开始。
 
@@ -93,7 +93,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@piit
 
 新的触发器和条件说的是你所关心事物的语言。_当卧室温度低于 18°C 时，打开暖气。_ 你不需要考虑数值状态触发器、属性或单位。你选择**温度越过阈值**，然后说明什么才是重要的。或者**电池电量低**：无需知道设备是将电池报告为百分比传感器，还是什么才算"低"。你围绕那个时刻本身来构建。
 
-<img src='/images/blog/2026-07/automation-purpose-specific-trigger.png' alt='Screenshot of the automation editor showing the new purpose-specific triggers, described by what they do rather than their underlying state.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/automation-purpose-specific-trigger.png' alt='Screenshot of the automation editor showing the new purpose-specific triggers, described by what they do rather than their underlying state.' class='no-shadow' />
 
 ### 围绕区域构建，而不是一次一个设备或实体
 
@@ -103,7 +103,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢 [@piit
 
 _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外的 {% term area %}，动作指向室外的灯。以后更改那里有哪些传感器或灯，自动化也会随之更新。它读起来就像一句话，而且少了一个需要永远维护的脆弱实体列表。
 
-<img src='/images/blog/2026-07/automation-area-target.png' alt='Screenshot of an automation built around motion in an area instead of a single sensor entity.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/automation-area-target.png' alt='Screenshot of an automation built around motion in an area instead of a single sensor entity.' class='no-shadow' />
 
 ### 不仅仅是更友好的措辞
 
@@ -121,7 +121,7 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 
 事件实体是另一个经典案例。用普通的状态触发器围绕一个事件实体进行自动化，你可能会发现同一事件第二次发生时它不会触发，因为状态没有按你预期的方式变化。专用触发器直接表达事件，因此整类意外都消失了。
 
-<img src='/images/blog/2026-07/automation-event-trigger.png' alt='Screenshot of the automation editor reacting to an event entity directly, instead of working around its state.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/automation-event-trigger.png' alt='Screenshot of the automation editor reacting to an event entity directly, instead of working around its state.' class='no-shadow' />
 
 ### 你的自动化是安全的，YAML 也不会消失
 
@@ -133,9 +133,9 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 
 ### 文档是功能的一部分
 
-我们还做了那些不那么炫目的工作，而在这样的项目中，这往往是最重要的工作。现在，每个触发器、条件和动作在[触发器](/triggers/)、[条件](/conditions/)和[动作](/actions/)页面都有自己的文档。每一页都解释了这个构建模块是什么、什么时候会用到它、如何在自动化编辑器中使用它、它在 YAML 中是什么样子，并包含可供学习的真实示例。
+我们还做了那些不那么炫目的工作，而在这样的项目中，这往往是最重要的工作。现在，每个触发器、条件和动作在[触发器](/home-assistant/triggers/)、[条件](/home-assistant/conditions/)和[动作](/home-assistant/actions/)页面都有自己的文档。每一页都解释了这个构建模块是什么、什么时候会用到它、如何在自动化编辑器中使用它、它在 YAML 中是什么样子，并包含可供学习的真实示例。
 
-<img src='/images/blog/2026-07/documentation.png' alt='Screenshot of a trigger documentation page, explaining what the building block does, how to use it in the UI, and how it looks in YAML.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/documentation.png' alt='Screenshot of a trigger documentation page, explaining what the building block does, how to use it in the UI, and how it looks in YAML.' class='no-shadow' />
 
 我们有意提供了大量文档。易用性不仅仅是用户界面中一个更友好的按钮。它还包括帮助你理解那个按钮做什么，以及什么时候使用它。好的文档就是产品工作，即使它没有自己的截图。
 
@@ -149,7 +149,7 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 
 本版本将它从零开始重建为时间线。
 
-<img src='/images/blog/2026-07/activity-timeline.png' alt='Screenshot of the redesigned Activity timeline, with entries grouped by day on a vertical rail with colored state dots.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/activity-timeline.png' alt='Screenshot of the redesigned Activity timeline, with entries grouped by day on a vertical rail with colored state dots.' class='no-shadow' />
 
 现在，每个条目都位于一条垂直轨道上：左边是时间，中间是带有 {% term entity %} 图标的彩色圆点，旁边是文字。你像阅读信息流一样从上到下阅读。条目按天分组，带有**今天**、**昨天**和日期标题，因此你永远不会迷失在时间中。圆点也会采用状态颜色，因此 `on` 和 `off` 一眼就能区分开来，无需阅读一个字。
 
@@ -161,7 +161,7 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 - **它显示原因。** 当某件事由人发起时，你会看到他们的头像。自动化会显示是什么触发了它，集成会显示其品牌图标。"为什么"就在"什么"旁边。
 - **以你想要的方式显示时间。** 在紧凑视图中，例如更多信息对话框、设备和区域页面以及卡片上，选择时间戳可以在绝对时间和相对的"2 小时前"之间切换。想要时快速一瞥，需要时精确无误。
 
-<img src='/images/blog/2026-07/activity-compact.png' alt='Screenshot of the compact Activity timeline inside a more info dialog, showing the cause icon and trailing time.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/activity-compact.png' alt='Screenshot of the compact Activity timeline inside a more info dialog, showing the cause icon and trailing time.' class='no-shadow' />
 
 同一个组件驱动着所有这些，因此无论时间线是填满宽屏上的整个活动页面，还是嵌入在手机上的卡片中，它都保持一致。宽屏显示带有时间列和图标的完整时间线；窄屏和卡片显示带有原因图标、时间跟在条目后面的紧凑版本。
 
@@ -171,7 +171,7 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 
 现在不用了。本版本围绕你实际思考系统的方式重新组织了更新页面，并添加了一个完成繁重工作的按钮：**全部更新**。
 
-<img src='/images/blog/2026-07/update-all-grouped.png' alt='Screenshot of the redesigned Updates page showing pending updates grouped into cards.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/update-all-grouped.png' alt='Screenshot of the redesigned Updates page showing pending updates grouped into cards.' class='no-shadow' />
 
 不再是一个又长又平的列表，你的待处理更新现在被分组到清晰的卡片中，每张卡片涵盖你设置的一部分：
 
@@ -414,7 +414,7 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 - **Clementine** 已被移除。它自 2023 年起就已损坏，其库自 2018 年起无人维护。
 - **Dovado** 已被移除。它在 2024.7 中被禁用，因为它依赖于一个自 2017 年起无人维护的非开源库。
 - **ELIQ Online** 已被移除。其 API 端点已不存在，底层库多年来无人维护。
-- **Gitter** 已被移除。Gitter 早在 2023 年就迁移到了 Matrix，其旧 API 已无法使用，因此它现在是由 [Matrix](/integrations/matrix/) 集成处理的虚拟集成，你可以改用该集成进行连接。
+- **Gitter** 已被移除。Gitter 早在 2023 年就迁移到了 Matrix，其旧 API 已无法使用，因此它现在是由 [Matrix](/home-assistant/integrations/matrix/) 集成处理的虚拟集成，你可以改用该集成进行连接。
 - **Greenwave Reality** 已被移除。它自 2022 年左右起就已损坏，因为这些设备使用现代系统拒绝的过时加密密钥，且其库自 2018 年起无人维护。
 - **Logentries** 已被移除。该服务多年前已更名为 InsightOps 且不再提供，其 API 端点也不再响应。
 - **Microsoft Face** 已被移除，连同基于它构建的 Microsoft Face Detect 和 Microsoft Face Identify 集成。在 Microsoft 更改其 Azure 人脸 API 后，它们自 2022 年起就已损坏。
@@ -461,9 +461,9 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 ### 时间格式选择
 一些 {% term entities %} 用于显示时间。例如显示下一次日出时间的传感器、上次备份的时间戳、到下一个日历事件的倒计时。某个时刻该如何展示取决于个人喜好：有时您想要确切的日期和时间，有时一个友好的"3 小时后"或"2 天前"在扫一眼时更加实用。
 
-在此之前，选择时间戳的显示方式意味着要编辑 YAML。本版本将这一选择带入了 UI。当您将时间戳实体添加到[磁贴卡片](/dashboards/tile/)、[实体卡片](/dashboards/entities/)或作为实体徽章时，编辑器中会出现一个**时间格式**选项，让您可以选择时间的呈现方式，包括相对格式新增的短样式和长样式。
+在此之前，选择时间戳的显示方式意味着要编辑 YAML。本版本将这一选择带入了 UI。当您将时间戳实体添加到[磁贴卡片](/home-assistant/dashboards/tile/)、[实体卡片](/home-assistant/dashboards/entities/)或作为实体徽章时，编辑器中会出现一个**时间格式**选项，让您可以选择时间的呈现方式，包括相对格式新增的短样式和长样式。
 
-<img src='/images/blog/2026-07/time-format.png' alt='Screenshot of the tile card editor showing the new Time format option for a timestamp entity.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/time-format.png' alt='Screenshot of the tile card editor showing the new Time format option for a timestamp entity.' class='no-shadow' />
 
 感谢，[@karwosts]！
 
@@ -471,11 +471,11 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 
 ### 红外和射频的专属面板
 
-今年早些时候，Home Assistant 为[红外](/integrations/infrared/)和射频设备引入了专属的实体平台，这些是通过 <abbr title="infrared">IR</abbr> 发射器或 433 MHz 发射器控制您设备的集成的基础构件。本版本为它们提供了一个合适的归宿。
+今年早些时候，Home Assistant 为[红外](/home-assistant/integrations/infrared/)和射频设备引入了专属的实体平台，这些是通过 <abbr title="infrared">IR</abbr> 发射器或 433 MHz 发射器控制您设备的集成的基础构件。本版本为它们提供了一个合适的归宿。
 
 **设置**菜单中出现了两个新面板，一个用于红外，一个用于射频。每个面板都会列出您已设置的代理和发射器，让您可以一目了然地看到您的红外发射器和 <abbr title="radio frequency">RF</abbr> 网桥，并直接跳转到您要找的那个，而不必在其他所有内容中翻找。只有当您确实拥有此类设备时，这些面板才会出现，因此如果没有，它们不会碍事。
 
-<img src='/images/blog/2026-07/infrared-rf-panels.png' alt='Screenshot of the new infrared and radio frequency panels in the Settings menu, each listing the configured proxies.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/infrared-rf-panels.png' alt='Screenshot of the new infrared and radio frequency panels in the Settings menu, each listing the configured proxies.' class='no-shadow' />
 
 感谢，[@balloob]！
 
@@ -483,11 +483,11 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 
 ### ZHA Zigbee 设备管理全面改版
 
-以前通过 [ZHA](/integrations/zha/) 管理 Zigbee 设备意味着要眯着眼睛盯着一个拥挤的对话框。集群、绑定、签名和邻居工具都在那里，但全都挤在一个狭小的弹窗中，几乎没有喘息的空间。
+以前通过 [ZHA](/home-assistant/integrations/zha/) 管理 Zigbee 设备意味着要眯着眼睛盯着一个拥挤的对话框。集群、绑定、签名和邻居工具都在那里，但全都挤在一个狭小的弹窗中，几乎没有喘息的空间。
 
 本版本将所有这些功能移到了一个专属的全页设备视图中。同样的工具现在以标签页导航的方式布局，顶部有一个设备摘要卡片，加载、空状态和错误状态也都在整体上得到了清理。还是同样强大的 Zigbee 管理功能，只是使用起来轻松得多。
 
-<img src='/images/blog/2026-07/zha-device-management.png' alt='Screenshot of the revamped ZHA device management page, with a device summary card and tabbed navigation for clusters, bindings, signature, and neighbors.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/zha-device-management.png' alt='Screenshot of the revamped ZHA device management page, with a device summary card and tabbed navigation for clusters, bindings, signature, and neighbors.' class='no-shadow' />
 
 感谢，[@jpbede]！
 
@@ -499,7 +499,7 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 
 这不仅仅是一个锦上添花的功能。尤其是在 Raspberry Pi 5 和 Compute Module 5 上，固件包含错误修复、对 <abbr title="Non-Volatile Memory Express">NVMe</abbr> 驱动器的兼容性改进、散热改进等等。在此之前，更新该固件非常麻烦：您必须将一个特殊的镜像烧录到另一张 SD 卡上，或者连接键盘和显示器并手动运行 `rpi-eeprom-update` 命令。现在只需一步即可完成。
 
-<img src='/images/blog/2026-07/rpi-firmware-update.png' alt='Screenshot of the Raspberry Pi firmware update entity on the Settings, Updates page.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-07/rpi-firmware-update.png' alt='Screenshot of the Raspberry Pi firmware update entity on the Settings, Updates page.' class='no-shadow' />
 
 需要注意的几点：
 
@@ -830,11 +830,11 @@ _当检测到室外有运动时，打开室外的灯。_ 触发器指向室外�
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解还有哪些可以求助的地方。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解还有哪些可以求助的地方。
 
-你更喜欢用电子邮件？[订阅 Open Home Foundation 新闻通讯](/newsletter)，将最新功能动态、社区活动以及支持 Open Home 的其他项目资讯直接送到你的收件箱。
+你更喜欢用电子邮件？[订阅 Open Home Foundation 新闻通讯](/home-assistant/newsletter)，将最新功能动态、社区活动以及支持 Open Home 的其他项目资讯直接送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -1046,4 +1046,4 @@ Reolink Duo PoE 和 Duo WiFi 双镜头摄像头现在为每个镜头提供一个
 
 ## 所有变更
 
-当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.7 完整更新日志](/changelogs/core-2026.7)。
+当然，本版本还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.7 完整更新日志](/home-assistant/changelogs/core-2026.7)。

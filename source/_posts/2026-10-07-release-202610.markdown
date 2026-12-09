@@ -16,7 +16,7 @@ og_image: /images/blog/2026-10/social.png
 
 Home Assistant 2026.10！🎉
 
-上周，Nabu Casa 发布了：[Big Tech ruined the cloud, so we're renaming ours](/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)。Home Assistant Cloud 即将更名为 Home Assistant Link。同样的服务，新的名字。顺便说一句，我很喜欢那个标题。如果你还没读过它背后的故事，快去看看吧，并[告诉我们你的想法](#cloud-becomes-link)。这次更名计划在 12 月的版本中实施，所以还有时间。🏎️
+上周，Nabu Casa 发布了：[Big Tech ruined the cloud, so we're renaming ours](/home-assistant/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)。Home Assistant Cloud 即将更名为 Home Assistant Link。同样的服务，新的名字。顺便说一句，我很喜欢那个标题。如果你还没读过它背后的故事，快去看看吧，并[告诉我们你的想法](#cloud-becomes-link)。这次更名计划在 12 月的版本中实施，所以还有时间。🏎️
 
 现在，让我告诉你一个秘密：我是个自动化爱好者。仪表盘固然漂亮，我也很钦佩那些做出漂亮仪表盘的人，但对我来说，{% term automations %} 才是让智能家居真正智能的关键。所以你可以想象，我对这个版本中的内容有多开心。Home Assistant 中有一个你从未想过会需要的强大功能，它已经存在多年了：触发器 ID。给你的 {% term triggers %} 一个 ID，一个自动化就能完成两个、三个甚至五个自动化的工作。但它之前被藏在菜单里，你得自己想出 ID，然后还得记住哪个是哪个。很多人从未发现过它，这是我们的问题。
 
@@ -68,7 +68,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢帮助�
 
 ## Cloud 更名为 Link
 
-如果你错过了这个消息：[我们正在](/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)将 [Home Assistant Cloud](/cloud/) 更名为 Home Assistant Link。同样的服务，新的名字。
+如果你错过了这个消息：[我们正在](/home-assistant/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)将 [Home Assistant Cloud](/home-assistant/cloud/) 更名为 Home Assistant Link。同样的服务，新的名字。
 
 我们都对 Big Tech 把原本很好的智能家居设备变得依赖云端的做法感到恼火。我们的云服务从未锁定过任何人、收集过用户数据，也从未把能用的设备变成电子垃圾，所以是时候换个新名字了。Home Assistant Link 这个名字更清楚地表明，它的做法与众不同。这次更名计划在 12 月的版本中实施，所以请在那之前告诉我们你的想法。
 
@@ -76,7 +76,7 @@ _非常感谢所有让这个版本得以发布的贡献者！特别感谢帮助�
 
 ## 全新的地图
 
-上个版本，Home Assistant 中所有地图的底层发生了变化，而我们在发布说明中几乎没有提及。我们所依赖的地图服务商开始在其地图图像上加盖"需要 API 密钥"的字样，一次性破坏了 Home Assistant 中的所有地图。我们没有去寻找另一个免费的瓦片服务商，而是从预渲染的地图图像切换为由 OpenStreetMap 基金会生成和提供的矢量瓦片。两种地图都使用 [OpenStreetMap](https://www.openstreetmap.org/) 数据，但现在由你的设备自己绘制地图。新的 [Map tiles](/integrations/map_tiles/) 集成通过你的 Home Assistant 实例获取并缓存瓦片，因此你的浏览器不会直接联系外部瓦片服务器。即使遇到短暂的互联网中断，最近查看过的地图区域仍然可用。
+上个版本，Home Assistant 中所有地图的底层发生了变化，而我们在发布说明中几乎没有提及。我们所依赖的地图服务商开始在其地图图像上加盖"需要 API 密钥"的字样，一次性破坏了 Home Assistant 中的所有地图。我们没有去寻找另一个免费的瓦片服务商，而是从预渲染的地图图像切换为由 OpenStreetMap 基金会生成和提供的矢量瓦片。两种地图都使用 [OpenStreetMap](https://www.openstreetmap.org/) 数据，但现在由你的设备自己绘制地图。新的 [Map tiles](/home-assistant/integrations/map_tiles/) 集成通过你的 Home Assistant 实例获取并缓存瓦片，因此你的浏览器不会直接联系外部瓦片服务器。即使遇到短暂的互联网中断，最近查看过的地图区域仍然可用。
 
 Guillaume Rischard（[@grischard]），OpenStreetMap 基金会前主席，曾发起并领导其矢量瓦片计划，在[2026.9 发布派对](https://www.youtube.com/watch?v=TgGiUchnmDw)期间加入了我们。
 
@@ -88,27 +88,27 @@ Guillaume Rischard（[@grischard]），OpenStreetMap 基金会前主席，曾发
 
 地图完全在你的设备上以矢量方式绘制，而不是由图片拼接而成。街道和标签在任何缩放级别都保持清晰，缩放操作也很流畅。地图还有专门的深色样式，其颜色专为深色模式设计。无法渲染矢量地图的旧设备（比如挂在墙上的旧平板电脑）会自动回退到经典地图。
 
-<p class='img'><video src='/images/blog/2026-10/map-zoom.mp4' aria-label='Screen recording of the Map dashboard zooming out from Amsterdam to Europe and back, with the markers of people merging into shared bubbles as the map zooms out.' autoplay muted loop playsinline></video></p>
+<p class='img'><video src='/home-assistant/images/blog/2026-10/map-zoom.mp4' aria-label='Screen recording of the Map dashboard zooming out from Amsterdam to Europe and back, with the markers of people merging into shared bubbles as the map zooms out.' autoplay muted loop playsinline></video></p>
 
 ### 重新设计的标记
 
 地图上的标记经过了彻底的重新设计。人物会显示他们的头像，{% term zones %} 则会获得一个带有其图标并使用其自身颜色的标记，而同一地理位置区域内的所有人共享该区域上的一个气泡，而不是一堆叠在一起的标记。缩放得足够远时，会重叠的气泡会合并为一个。
 
-<img src='/images/blog/2026-10/map-markers.png' alt='Screenshot of the map with the redesigned markers, showing a person with their picture, two people sharing a bubble on the Home zone, and the Supermarket zone with its icon, next to the overview listing everyone on the People tab.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/map-markers.png' alt='Screenshot of the map with the redesigned markers, showing a person with their picture, two people sharing a bubble on the Home zone, and the Supermarket zone with its icon, next to the overview listing everyone on the People tab.' class='no-shadow' />
 
 ### 地图仪表盘的概览
 
-[地图仪表盘](/dashboards/dashboards/#map-dashboard)现在带有概览：在桌面上显示在地图旁边，在手机上则是可以拉出的一个面板。它有三个标签页：**人员**、**设备**和**地理位置区域**。选择某个人可以查看其近期活动，每个停留点都按其所在的地理位置区域着色。选择某个地理位置区域可以查看谁在那里。在手机上，地图现在也会填满整个屏幕，直达边缘。
+[地图仪表盘](/home-assistant/dashboards/dashboards/#map-dashboard)现在带有概览：在桌面上显示在地图旁边，在手机上则是可以拉出的一个面板。它有三个标签页：**人员**、**设备**和**地理位置区域**。选择某个人可以查看其近期活动，每个停留点都按其所在的地理位置区域着色。选择某个地理位置区域可以查看谁在那里。在手机上，地图现在也会填满整个屏幕，直达边缘。
 
-<img src='/images/blog/2026-10/map-activity.png' alt='Screenshot of the recent activity of a person in the map overview, with each entry marked in the color of its zone.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/map-activity.png' alt='Screenshot of the recent activity of a person in the map overview, with each entry marked in the color of its zone.' class='no-shadow' />
 
-当你在自己的仪表盘中把[地图卡片](/dashboards/map/)放在面板视图中时，也会显示同样的概览。
+当你在自己的仪表盘中把[地图卡片](/home-assistant/dashboards/map/)放在面板视图中时，也会显示同样的概览。
 
 ### 新地图上的地理位置区域
 
 {% my zones title="**Settings** > **Areas, labels & zones**" %} 中的地理位置区域编辑器现在也使用同样的新地图。你的地理位置区域按字母顺序排列，Home 始终排在最前面，并且它们显示的图标和颜色与地图上看到的相同。
 
-<img src='/images/blog/2026-10/map-zone-editor.png' alt='Screenshot of the zone editor on the new map, with the list of zones sorted alphabetically and Home at the top.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/map-zone-editor.png' alt='Screenshot of the zone editor on the new map, with the list of zones sorted alphabetically and Home at the top.' class='no-shadow' />
 
 此次重新设计遵循了针对地图仪表盘的[Open Home Foundation 设计概念](https://github.com/OpenHomeFoundation/ux-design/discussions/68)。
 
@@ -127,17 +127,17 @@ Guillaume Rischard（[@grischard]），OpenStreetMap 基金会前主席，曾发
 - **外观**：你的默认仪表盘和侧边栏顺序
 - **本地化**：你的语言、时区，以及日期、时间和数字的显示方式
 - **此浏览器**（在伴侣应用中为**此移动应用**）：你当前所用设备的通知、显示和快捷方式
-- **安全**：你的密码、[多因素认证](/docs/authentication/multi-factor-auth/)和访问令牌
+- **安全**：你的密码、[多因素认证](/home-assistant/docs/authentication/multi-factor-auth/)和访问令牌
 
 没有任何内容被移除。每个设置都还在，只是进行了分组，更容易找到。谢谢，[@pcan08] 和 [@maartenla]！
 
-<img src='/images/blog/2026-10/profile-page.png' alt='Screenshot of the redesigned user profile page, showing the account card, the theme picker, and the Appearance, Localization, and This browser sections.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/profile-page.png' alt='Screenshot of the redesigned user profile page, showing the account card, the theme picker, and the Appearance, Localization, and This browser sections.' class='no-shadow' />
 
 顶部的账户卡片也学会了一个新技巧。到目前为止，你自己的名字和头像其实并不是你能修改的。只有管理员才能设置它们，而且藏在人员设置里。你不是管理员，但你想在侧边栏里放一张更好看的自己的照片？你只能去请求管理你的 Home Assistant 的人。对于字面意义上就是你的脸的东西来说，这有点奇怪。
 
-现在，每个用户，无论是否是管理员，都在**注销**旁边有一个**编辑个人资料**按钮。上传并裁剪一张照片，修改你的名字，然后保存。你的名字会同时用于你的用户及其关联的[人员](/integrations/person/)，所以无论你出现在哪里——从侧边栏到你的仪表盘和 [Assist](/voice_control/)——显示的都是同一个名字。你的新头像会立即显示在侧边栏中。
+现在，每个用户，无论是否是管理员，都在**注销**旁边有一个**编辑个人资料**按钮。上传并裁剪一张照片，修改你的名字，然后保存。你的名字会同时用于你的用户及其关联的[人员](/home-assistant/integrations/person/)，所以无论你出现在哪里——从侧边栏到你的仪表盘和 [Assist](/home-assistant/voice_control/)——显示的都是同一个名字。你的新头像会立即显示在侧边栏中。
 
-<img src='/images/blog/2026-10/profile-edit.png' alt='Screenshot of the Edit profile dialog, with the profile picture, a button to clear it, and a field to change your name.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/profile-edit.png' alt='Screenshot of the Edit profile dialog, with the profile picture, a button to clear it, and a field to change your name.' class='no-shadow' />
 
 [@bgoncal]: https://github.com/bgoncal
 [@bramkragten]: https://github.com/bramkragten
@@ -149,11 +149,11 @@ Guillaume Rischard（[@grischard]），OpenStreetMap 基金会前主席，曾发
 
 看看你的 {% term automations %}，你很可能会发现一些成对出现的自动化。一个在检测到移动时打开走廊的灯，另一个在移动停止时把它关掉。一个在洗衣机启动时发送通知，另一个在洗完时发送。两个自动化，做一件事。
 
-Home Assistant 多年前就有办法把它们合并为一个。给每个 {% term trigger %} 一个 [ID](/docs/automation/trigger/#trigger-id)，然后使用 [**Triggered by**](/conditions/trigger/) {% term condition %} 根据哪个触发器被触发而执行不同的操作。这是你在[自动化编辑器](/docs/automation/editor/)中能做的最强大的事情之一，也是隐藏得最好的功能之一。触发器 ID 字段位于每个触发器的菜单中。你得自己想出一个 ID，手动输入，然后在条件中选择它们时还得记住哪个 ID 对应哪个触发器。大多数人从未发现它，说实话，我们不能怪他们。
+Home Assistant 多年前就有办法把它们合并为一个。给每个 {% term trigger %} 一个 [ID](/home-assistant/docs/automation/trigger/#trigger-id)，然后使用 [**Triggered by**](/home-assistant/conditions/trigger/) {% term condition %} 根据哪个触发器被触发而执行不同的操作。这是你在[自动化编辑器](/home-assistant/docs/automation/editor/)中能做的最强大的事情之一，也是隐藏得最好的功能之一。触发器 ID 字段位于每个触发器的菜单中。你得自己想出一个 ID，手动输入，然后在条件中选择它们时还得记住哪个 ID 对应哪个触发器。大多数人从未发现它，说实话，我们不能怪他们。
 
 现在不用了。添加一个 **Triggered by** 条件，然后勾选它应该匹配的触发器。你看到的是触发器本身，而不是你编造的某个 ID，并且每个触发器都按其在列表中的位置编号，同样的编号也会显示在触发器旁边。所以你总是知道哪个是哪个。完全不需要想出任何 ID。Home Assistant 会在幕后处理好这些，并在你删除触发器时自动清理。
 
-<img src='/images/blog/2026-10/automation-triggered-by.png' alt='Screenshot of the automation editor with two numbered triggers, Motion detected and Motion cleared, and a Triggered by condition where the first trigger, Motion detected, is checked.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/automation-triggered-by.png' alt='Screenshot of the automation editor with two numbered triggers, Motion detected and Motion cleared, and a Triggered by condition where the first trigger, Motion detected, is checked.' class='no-shadow' />
 
 如果你在 {% term YAML %} 中自己设置了触发器 ID，一切照旧。那些 ID 的工作方式与之前完全相同，多个触发器共享一个 ID 仍然没问题，Home Assistant 也不会替你在 YAML 中添加 ID。触发器 ID 字段已从自动化编辑器中移除，因为你不再需要它了：要为多个触发器运行相同的动作，只需在一个 **Triggered by** 条件中把它们全部勾选。
 
@@ -163,7 +163,7 @@ Home Assistant 多年前就有办法把它们合并为一个。给每个 {% term
 
 在自动化编辑器中，你会注意到你的 {% term triggers %}、{% term conditions %} 和 {% term actions %} 现在能让你一眼看到更多信息。每一行现在都会显示以前要打开才能看到的详细信息：触发器或条件检查的阈值（例如"高于 10 °C"）、需要保持该状态多长时间、日出或日落的偏移量，以及等待动作在放弃前等待多长时间。谢谢，[@wendevlin] 和 [@MindFreeze]！
 
-<img src='/images/blog/2026-10/automation-row-details.png' alt='Screenshot of triggers and a condition in the automation editor, each showing its details in the row: 10m before sunset, temperature above 10 °C for 5m, light brightness between 10 and 20%, and illuminance above 50 lx for 10m.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/automation-row-details.png' alt='Screenshot of triggers and a condition in the automation editor, each showing its details in the row: 10m before sunset, temperature above 10 °C for 5m, light brightness between 10 and 20%, and illuminance above 50 lx for 10m.' class='no-shadow' />
 
 [@jpbede]: https://github.com/jpbede
 [@marcinbauer-ohf]: https://github.com/marcinbauer-ohf
@@ -192,7 +192,7 @@ Home Assistant 多年前就有办法把它们合并为一个。给每个 {% term
   连接你的 [INDI Allsky](https://github.com/aaronwmorris/indi-allsky) 相机服务器，这是一个用于天文摄影和观察云量的全天空相机系统。你可以获得作为相机的最新拍摄图像，以及用于天空质量、检测到的星星数量、曝光时间和是否为夜晚的传感器。
 
 - **[KACO Modbus]**，由 [@g4bri3lDev] 添加  
-  使用 Modbus TCP 通过本地网络直接连接 [KACO new energy](https://kaco-newenergy.com/) 太阳能逆变器。它显示逆变器当前的发电量、用于[能源仪表盘](/docs/energy/)的累计发电量计数器，以及它正在做什么，无需任何云账户或制造商门户。
+  使用 Modbus TCP 通过本地网络直接连接 [KACO new energy](https://kaco-newenergy.com/) 太阳能逆变器。它显示逆变器当前的发电量、用于[能源仪表盘](/home-assistant/docs/energy/)的累计发电量计数器，以及它正在做什么，无需任何云账户或制造商门户。
 
 - **[my-PV]**，由 [@rrooggiieerr] 添加  
   控制 [my-PV](https://www.my-pv.com/) 设备，例如 AC•THOR 系列和 AC ELWA 2，它们将你的多余太阳能转化为热水。Home Assistant 在本地与它们通信，并自动在你的网络上发现它们。
@@ -290,7 +290,7 @@ Home Assistant 多年前就有办法把它们合并为一个。给每个 {% term
 - **[UniFi Network]** 现在会报告 UniFi UPS 的电池电量和运行时间，以及其输出功率、电流、电压和功率因数。感谢 [@jimstrang]！
 - **[Broadlink]** 现在支持 RM5 Plus，此前它会报"设备不受支持"错误。感谢 [@DAB-LABS]！
 - **[UniFi Protect]** 现在支持钥匙扣，带有每次按键都会触发的 {% term "event entity" %}，并将每个继电器输入显示为独立的 {% term "binary sensor" %}。仅 API 密钥模式现在还能处理移动侦测和智能侦测、智能传感器、警笛、继电器，以及多项摄像头和泛光灯设置。感谢 [@sbesh91]、[@igoraugustynski] 和 [@RaHehl]！
-- **[OpenAI]** 新增了对 GPT-6 Astra 和 GPT-Image-2.5 模型的支持。GPT-Image-2.5 Flare 现在是使用 [AI Task](/integrations/ai_task/) 生成图像时的默认模型。感谢 [@Shulyaka]！
+- **[OpenAI]** 新增了对 GPT-6 Astra 和 GPT-Image-2.5 模型的支持。GPT-Image-2.5 Flare 现在是使用 [AI Task](/home-assistant/integrations/ai_task/) 生成图像时的默认模型。感谢 [@Shulyaka]！
 - **[SwitchBot Bluetooth]** 新增了对 Lock Ultra Max、万能遥控器和 RGBICWW 灯条的支持，并允许你设置 SwitchBot 窗帘的移动速度。感谢 [@Onero-testdev] 和 [@joostlek]！
 - **[SwitchBot Cloud]** 新增了对 Lock Ultra Max 的支持。感谢 [@XiaoLing-git]！
 - **[LIFX]** 现在支持通过 {% term Thread %} 连接的 LIFX 灯，信号强度传感器也适用于这些灯。感谢 [@Djelibeybi]！
@@ -497,12 +497,12 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量评级]
 
 是时候做一点清理了，不，我们没有等到春天！以下 {% term "integration" "integrations" %} 自本次发布起不再可用：
 
-- **Dublin Bus** 已被移除。它依赖于 Real-Time Passenger Information API，而国家交通管理局已于 2020 年 9 月关闭了该 API，因此它自那时起就无法工作了。对于按时刻表出发的查询，[GTFS](/integrations/gtfs/) 集成可以使用 Transport for Ireland 发布的时刻表数据。
-- **Etherscan** 已被移除。它依赖于 Etherscan API 的第 1 版，该版本已被关闭，因此其传感器只显示 `False` 而不是余额。要继续追踪钱包余额，你可以使用 [RESTful sensor](/integrations/sensor.rest/) 配合 Etherscan V2 API 和你自己的免费 API 密钥。
+- **Dublin Bus** 已被移除。它依赖于 Real-Time Passenger Information API，而国家交通管理局已于 2020 年 9 月关闭了该 API，因此它自那时起就无法工作了。对于按时刻表出发的查询，[GTFS](/home-assistant/integrations/gtfs/) 集成可以使用 Transport for Ireland 发布的时刻表数据。
+- **Etherscan** 已被移除。它依赖于 Etherscan API 的第 1 版，该版本已被关闭，因此其传感器只显示 `False` 而不是余额。要继续追踪钱包余额，你可以使用 [RESTful sensor](/home-assistant/integrations/sensor.rest/) 配合 Etherscan V2 API 和你自己的免费 API 密钥。
 - **Melnor RainCloud** 已被移除。Melnor 已于 2026 年 4 月停产了初代 RainCloud WiFi 定时器，其云服务也不再响应。
-- **Orange and Rockland Utility (ORU)** 已被移除。它所依赖的端点多年前就不再返回电表数据了。Orange and Rockland 的用户可以改用 [Opower](/integrations/opower/) 集成。
+- **Orange and Rockland Utility (ORU)** 已被移除。它所依赖的端点多年前就不再返回电表数据了。Orange and Rockland 的用户可以改用 [Opower](/home-assistant/integrations/opower/) 集成。
 - **Sigfox** 已被移除。它依赖于 Sigfox 后端 API 的第 1 版，而 Sigfox 已将其弃用。
-- **SolarEdge Local** 已被移除。它依赖于一个本地 Web API，而 SolarEdge 从 2020 年起已在逆变器固件更新中禁用了该 API。请使用 [SolarEdge](/integrations/solaredge/) 集成，或者如果你想保持本地化，可以使用新的 [SolarEdge Modbus](/integrations/solaredge_modbus/) 集成。
+- **SolarEdge Local** 已被移除。它依赖于一个本地 Web API，而 SolarEdge 从 2020 年起已在逆变器固件更新中禁用了该 API。请使用 [SolarEdge](/home-assistant/integrations/solaredge/) 集成，或者如果你想保持本地化，可以使用新的 [SolarEdge Modbus](/home-assistant/integrations/solaredge_modbus/) 集成。
 - **Travis-CI** 已被移除。它依赖于 travis-ci.org API，而 Travis CI 已于 2021 年 6 月关闭了该 API。
 - **Zestimate** 已被移除。Zillow 弃用了它所依赖的 API，而其替代方案面向商业用途，因此该集成无法简单地更新。
 
@@ -511,19 +511,19 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量评级]
 ## 其他值得关注的更改
 本次发布还包含更多内容。以下是一些值得一提的其他改动：
 
-- **[家庭仪表盘](/dashboards/dashboards/#home-dashboard)** 现在也会显示活动警报。您在[上一个版本](/blog/2026/09/02/release-20269/#active-alerts-and-favorites-for-the-security-dashboard)为[安全仪表盘](/dashboards/dashboards/#security-dashboard)设置的警报，例如门未关或烟雾探测器报警，现在也会直接显示在您的家庭仪表盘上，以免您错过。感谢 [@timmo001]！
-- **[磁贴卡片](/dashboards/tile/)** 为 [input selects](/integrations/input_select/) 和 [select](/integrations/select/) 实体新增了滑块功能，让您可以在选项之间滑动，样式与 input boolean 的开关相同。这是 [@Jump-333] 对 Home Assistant 的首次贡献。感谢，欢迎加入！
-- **[能源仪表盘](/docs/energy/)** 现在在能源使用图表中分别显示每块电池的放电情况，就像之前对充电的处理一样。感谢 [@MindFreeze]！
-- **[日历卡片](/dashboards/calendar/)** 可以再次显示添加事件的按钮，让您可以直接从仪表盘向日历添加内容，并且可以选择按钮的位置。感谢 [@Phil0L]！
-- **[割草机]** 实体新增了停止动作和空闲状态，因此您可以取消割草机的当前任务，而不仅仅是暂停或让它回家。自动化编辑器也有对应的触发器和条件。MQTT 割草机同样支持此功能，[Husqvarna Automower](/integrations/husqvarna_automower/) 和 [Husqvarna Automower BLE](/integrations/husqvarna_automower_ble/) 割草机已经可以报告空闲状态。感谢 [@piitaya]、[@Thomas55555] 和 [@alistair23]！
-- **[二进制传感器]** 新增了玻璃破碎设备类别。玻璃破碎传感器被视为安全传感器，因此它们会显示在安全仪表盘和您的家庭安全摘要中。[HomematicIP Cloud](/integrations/homematicip_cloud/)、[SimpliSafe](/integrations/simplisafe/)、[Z-Wave](/integrations/zwave_js/) 和 [Hive](/integrations/hive/) 已经开始使用它。感谢 [@catellie]！
+- **[家庭仪表盘](/home-assistant/dashboards/dashboards/#home-dashboard)** 现在也会显示活动警报。您在[上一个版本](/home-assistant/blog/2026/09/02/release-20269/#active-alerts-and-favorites-for-the-security-dashboard)为[安全仪表盘](/home-assistant/dashboards/dashboards/#security-dashboard)设置的警报，例如门未关或烟雾探测器报警，现在也会直接显示在您的家庭仪表盘上，以免您错过。感谢 [@timmo001]！
+- **[磁贴卡片](/home-assistant/dashboards/tile/)** 为 [input selects](/home-assistant/integrations/input_select/) 和 [select](/home-assistant/integrations/select/) 实体新增了滑块功能，让您可以在选项之间滑动，样式与 input boolean 的开关相同。这是 [@Jump-333] 对 Home Assistant 的首次贡献。感谢，欢迎加入！
+- **[能源仪表盘](/home-assistant/docs/energy/)** 现在在能源使用图表中分别显示每块电池的放电情况，就像之前对充电的处理一样。感谢 [@MindFreeze]！
+- **[日历卡片](/home-assistant/dashboards/calendar/)** 可以再次显示添加事件的按钮，让您可以直接从仪表盘向日历添加内容，并且可以选择按钮的位置。感谢 [@Phil0L]！
+- **[割草机]** 实体新增了停止动作和空闲状态，因此您可以取消割草机的当前任务，而不仅仅是暂停或让它回家。自动化编辑器也有对应的触发器和条件。MQTT 割草机同样支持此功能，[Husqvarna Automower](/home-assistant/integrations/husqvarna_automower/) 和 [Husqvarna Automower BLE](/home-assistant/integrations/husqvarna_automower_ble/) 割草机已经可以报告空闲状态。感谢 [@piitaya]、[@Thomas55555] 和 [@alistair23]！
+- **[二进制传感器]** 新增了玻璃破碎设备类别。玻璃破碎传感器被视为安全传感器，因此它们会显示在安全仪表盘和您的家庭安全摘要中。[HomematicIP Cloud](/home-assistant/integrations/homematicip_cloud/)、[SimpliSafe](/home-assistant/integrations/simplisafe/)、[Z-Wave](/home-assistant/integrations/zwave_js/) 和 [Hive](/home-assistant/integrations/hive/) 已经开始使用它。感谢 [@catellie]！
 - **[模板]** 在本次发布中获得了两个不错的改进。感谢 [@Petro31]！
-  - 模板实体现在可以是空调（climate）实体，因此您可以用其他实体构建自己的恒温器。想象一下某个集成只将热泵或空调暴露为一堆零散的开关、传感器和数字。在 UI 中创建一个 {% term helper %}，为当前温度、目标温度和 HVAC 模式选择 {% term templates %}，然后选择更改它们时运行的动作。在 {% term YAML %} 中，您还可以进一步配置风扇、预设和摆动模式以及湿度。[模板空调文档](/integrations/template/#climate) 包含所有细节。
+  - 模板实体现在可以是空调（climate）实体，因此您可以用其他实体构建自己的恒温器。想象一下某个集成只将热泵或空调暴露为一堆零散的开关、传感器和数字。在 UI 中创建一个 {% term helper %}，为当前温度、目标温度和 HVAC 模式选择 {% term templates %}，然后选择更改它们时运行的动作。在 {% term YAML %} 中，您还可以进一步配置风扇、预设和摆动模式以及湿度。[模板空调文档](/home-assistant/integrations/template/#climate) 包含所有细节。
   - 二进制传感器模板辅助元素现在允许您直接在 UI 中设置开启或关闭前的延迟。在此之前，这只能在 {% term YAML %} 中实现。
-- **模板** 新增了 [`timedelta_string`](/template-functions/timedelta_string/) 函数，可将时长转换为可读文本，例如"1 小时 30 分钟"，方式与 [`time_since`](/template-functions/time_since/) 和 [`time_until`](/template-functions/time_until/) 相同。感谢 [@cnotin]！
-- **[自动化追踪](/docs/automation/troubleshooting/#traces)** 获得了与自动化编辑器相匹配的全新外观，为每个 {% term trigger %}、{% term condition %} 和 {% term action %} 显示真实的图标，并清晰展示未完成的分支。拖动分隔条可以为图表或详情腾出更多空间，步骤按钮现在悬浮在图表上方，屏幕阅读器也能描述每个步骤。感谢 [@jpbede]！
+- **模板** 新增了 [`timedelta_string`](/home-assistant/template-functions/timedelta_string/) 函数，可将时长转换为可读文本，例如"1 小时 30 分钟"，方式与 [`time_since`](/home-assistant/template-functions/time_since/) 和 [`time_until`](/home-assistant/template-functions/time_until/) 相同。感谢 [@cnotin]！
+- **[自动化追踪](/home-assistant/docs/automation/troubleshooting/#traces)** 获得了与自动化编辑器相匹配的全新外观，为每个 {% term trigger %}、{% term condition %} 和 {% term action %} 显示真实的图标，并清晰展示未完成的分支。拖动分隔条可以为图表或详情腾出更多空间，步骤按钮现在悬浮在图表上方，屏幕阅读器也能描述每个步骤。感谢 [@jpbede]！
 - **[Z-Wave]** 网络地图现在可以显示真实的网状网络。打开新的邻居开关，它会绘制设备之间的连接，而不仅仅是它们使用的路由。默认情况下该功能是关闭的，因为大型网络很快会变得杂乱。感谢 [@MindFreeze]！
-- 来自 [CalDAV](/integrations/caldav/)、[本地日历](/integrations/local_calendar/) 和 [Google 日历](/integrations/google/) 的 **[日历]** 事件现在包含其状态是已确认还是暂定，这样您的 {% term automations %} 就能区分它们。[远程日历](/integrations/remote_calendar/) 现在也会排除已取消的事件。感谢 [@1358]！
+- 来自 [CalDAV](/home-assistant/integrations/caldav/)、[本地日历](/home-assistant/integrations/local_calendar/) 和 [Google 日历](/home-assistant/integrations/google/) 的 **[日历]** 事件现在包含其状态是已确认还是暂定，这样您的 {% term automations %} 就能区分它们。[远程日历](/home-assistant/integrations/remote_calendar/) 现在也会排除已取消的事件。感谢 [@1358]！
 - **[空调]** 的风扇模式现在可以通过对话代理用语音设置，例如"把风扇模式设置为自动"。感谢 [@synesthesiam]！
 - **单位** 持续增加：压力的大气压（atm），以及能量的克卡（thm）——这是许多美国公用事业公司对天然气计费的单位。天气实体现在还可以以千帕（kPa）报告气压，这是加拿大大多数天气服务使用的单位。感谢 [@Bre77]、[@virtitnerd] 和 [@RussellAult]！
 - **密码管理器**（包括 Firefox 内置的密码管理器）现在可以再次在 Home Assistant 登录页面自动填写您的信息。感谢 [@MindFreeze]！
@@ -551,42 +551,42 @@ Home Assistant 中让我们无比自豪的一点是我们的[集成质量评级]
 
 ### 只在重要时显示卡片
 
-仪表盘可以基于 {% term conditions %} [显示或隐藏卡片、徽章或区域](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)：仅在手机上、仅对特定用户、仅在洗衣机运行时。这些条件始终比您在自动化中所熟悉的条件集要小。
+仪表盘可以基于 {% term conditions %} [显示或隐藏卡片、徽章或区域](/home-assistant/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)：仅在手机上、仅对特定用户、仅在洗衣机运行时。这些条件始终比您在自动化中所熟悉的条件集要小。
 
 本次发布中，**可见性** 选项卡提供了与自动化编辑器相同的条件，包括 **模板**、**太阳**、**地理位置区域** 和 **设备**，以及集成带来的条件。它们与仅在仪表盘上有意义的条件（如 **屏幕** 和 **用户**）并列，您可以自由组合。例如，仅在日落后且仅在手机上显示花园灯光卡片。每一行现在也会描述它检查的内容，就像自动化编辑器中一样，您还可以拖动行来调整顺序。您现有的可见性条件将保持原样继续工作。
 
 再也不用猜测卡片为什么被隐藏了。**可见性** 选项卡的顶部会告诉您卡片当前是否可见，每个条件也会显示当前是否通过。感谢 [@MindFreeze] 和 [@timmo001]！
 
-<img src='/images/blog/2026-10/visibility-conditions.png' alt='Screenshot of the Visibility tab of a tile card, showing that the card is currently visible because all conditions are met, with a check mark on each condition: a template, a zone, a device, and the sun.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/visibility-conditions.png' alt='Screenshot of the Visibility tab of a tile card, showing that the card is currently visible because all conditions are met, with a check mark on each condition: a template, a zone, a device, and the sun.' class='no-shadow' />
 
 ### Modbus 连接面板
 
-上个版本，我们开始了 [Modbus 现代化](/blog/2026/09/02/release-20269/#modernizing-modbus)：集成已经知道您的设备如何通过 Modbus 通信，因此您可以在 UI 中选择设备，而无需手动编写寄存器映射。这些集成共享与每个设备的单一连接，这对一次只接受少量连接的设备非常有利。这也意味着没有一个统一的地方可以查看哪些集成正在与什么通信。
+上个版本，我们开始了 [Modbus 现代化](/home-assistant/blog/2026/09/02/release-20269/#modernizing-modbus)：集成已经知道您的设备如何通过 Modbus 通信，因此您可以在 UI 中选择设备，而无需手动编写寄存器映射。这些集成共享与每个设备的单一连接，这对一次只接受少量连接的设备非常有利。这也意味着没有一个统一的地方可以查看哪些集成正在与什么通信。
 
 **设置** > **连接** 下新增的 **Modbus** 面板解决了这个问题。它列出了 Home Assistant 拥有的每个 Modbus 连接，包括串口和网络网关，以及其上的 {% term devices %} 和使用它们的集成。在 {% term YAML %} 中设置的连接也会显示在这里。顺便说一句，已关闭的连接并不是问题。下次集成需要时会重新打开。对于承载 Modbus 的端口，**串口** 面板会直接链接到它。感谢 [@balloob]！
 
-<img src='/images/blog/2026-10/modbus-panel.png' alt='Screenshot of the Modbus panel, listing a serial port shared by a Flexit and a SolarEdge device, and a network connection to a Fronius inverter.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/modbus-panel.png' alt='Screenshot of the Modbus panel, listing a serial port shared by a Flexit and a SolarEdge device, and a network connection to a Fronius inverter.' class='no-shadow' />
 
-以这种方式构建的集成列表在不断增长。本次发布新增了两个：直接以白金级别发布的 **[SolarEdge Modbus]**，以及感谢 [@g4bri3lDev] 的 **[KACO Modbus]**。**[STIEBEL ELTRON]** 现在也通过 [Modbus 集成](/integrations/modbus/) 共享其连接，而 **[Sofar]** 在 [@darkrain-nl] 的贡献下一路攀升至白金级别。
+以这种方式构建的集成列表在不断增长。本次发布新增了两个：直接以白金级别发布的 **[SolarEdge Modbus]**，以及感谢 [@g4bri3lDev] 的 **[KACO Modbus]**。**[STIEBEL ELTRON]** 现在也通过 [Modbus 集成](/home-assistant/integrations/modbus/) 共享其连接，而 **[Sofar]** 在 [@darkrain-nl] 的贡献下一路攀升至白金级别。
 
 [@balloob]: https://github.com/balloob
 [STIEBEL ELTRON]: /integrations/stiebel_eltron/
 
 ### 一键连接您的 AI
 
-Home Assistant 可以充当 [Model Context Protocol](/integrations/mcp_server/) 服务器，让 Claude、ChatGPT 或 Cursor 等 AI 应用与您的家对话。不过，实现这一点之前有点费劲：添加 {% term integration %}，选择要公开 Home Assistant 的哪些部分，然后弄清楚该把哪个 URL 交给您的 AI 应用。
+Home Assistant 可以充当 [Model Context Protocol](/home-assistant/integrations/mcp_server/) 服务器，让 Claude、ChatGPT 或 Cursor 等 AI 应用与您的家对话。不过，实现这一点之前有点费劲：添加 {% term integration %}，选择要公开 Home Assistant 的哪些部分，然后弄清楚该把哪个 URL 交给您的 AI 应用。
 
 **设置** > **系统** 下的 **AI 任务** 页面现在更名为 **AI**，并新增了一张 **Model Context Protocol** 卡片。只需单击即可开启服务器，卡片会列出可粘贴到 AI 应用中的 URL，每个 URL 都带有复制按钮。新设置会公开 Home Assistant 提供的所有内容，包括之后添加的内容，并且只允许管理员账户连接。您可以随时更改这两项，无需删除并重新添加集成。
 
-<img src='/images/blog/2026-10/ai-settings-mcp.png' alt='Screenshot of the AI settings page with the new Model Context Protocol card, listing the URLs to add to your AI agent, each with a button to copy it.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/ai-settings-mcp.png' alt='Screenshot of the AI settings page with the new Model Context Protocol card, listing the URLs to add to your AI agent, each with a button to copy it.' class='no-shadow' />
 
-反过来也可以。运行自己的 <abbr title="Model Context Protocol">MCP</abbr> 服务器的应用现在会被 [Model Context Protocol](/integrations/mcp/) 集成自动发现，因此将 Home Assistant 连接到它们只需一次确认。
+反过来也可以。运行自己的 <abbr title="Model Context Protocol">MCP</abbr> 服务器的应用现在会被 [Model Context Protocol](/home-assistant/integrations/mcp/) 集成自动发现，因此将 Home Assistant 连接到它们只需一次确认。
 
-而且您的 AI 在查找音乐方面有了很大提升。让它播放某首歌曲时，它不再盲目播放第一个搜索结果，而是获取结果列表并挑选最佳匹配。它甚至可以在艺术家、专辑或播放列表内搜索，找到那首特定的歌曲。搜索本身也在此过程中得到改进：[Music Assistant](https://www.music-assistant.io/) 的艺术家、专辑和播放列表现在可以进行内部搜索，就像 [Jellyfin](/integrations/jellyfin/) 和 [Squeezebox](/integrations/squeezebox/) 的结果一样，[本地媒体](/integrations/media_source/) 现在也能找到匹配的文件夹，[Radio Browser](/integrations/radio_browser/) 会将最受欢迎的 100 个电台排在前面。
+而且您的 AI 在查找音乐方面有了很大提升。让它播放某首歌曲时，它不再盲目播放第一个搜索结果，而是获取结果列表并挑选最佳匹配。它甚至可以在艺术家、专辑或播放列表内搜索，找到那首特定的歌曲。搜索本身也在此过程中得到改进：[Music Assistant](https://www.music-assistant.io/) 的艺术家、专辑和播放列表现在可以进行内部搜索，就像 [Jellyfin](/home-assistant/integrations/jellyfin/) 和 [Squeezebox](/home-assistant/integrations/squeezebox/) 的结果一样，[本地媒体](/home-assistant/integrations/media_source/) 现在也能找到匹配的文件夹，[Radio Browser](/home-assistant/integrations/radio_browser/) 会将最受欢迎的 100 个电台排在前面。
 
 感谢 [@balloob]！
 
-如果您的家使用 [KNX](/integrations/knx/)，您的 AI 现在也可以深入研究它。KNX 集成带来了自己的一套 AI 工具，您可以将其交给您的对话代理，或通过 Model Context Protocol 服务器交给您的 AI 应用。询问 <abbr title="Engineering Tool Software">ETS</abbr> 项目中的组地址、设备和功能，查看总线上电报的历史记录，或解码一个您不认识的值。它甚至可以直接读取和写入总线上的值。感谢 [@martinhoefling]！
+如果您的家使用 [KNX](/home-assistant/integrations/knx/)，您的 AI 现在也可以深入研究它。KNX 集成带来了自己的一套 AI 工具，您可以将其交给您的对话代理，或通过 Model Context Protocol 服务器交给您的 AI 应用。询问 <abbr title="Engineering Tool Software">ETS</abbr> 项目中的组地址、设备和功能，查看总线上电报的历史记录，或解码一个您不认识的值。它甚至可以直接读取和写入总线上的值。感谢 [@martinhoefling]！
 
 [@martinhoefling]: https://github.com/martinhoefling
 
@@ -596,17 +596,17 @@ Home Assistant 可以充当 [Model Context Protocol](/integrations/mcp_server/) 
 
 实体设置现在有一个 **使用设备名称** 开关。打开它，实体就会以其设备的名称命名。该开关还会显示设备名称是什么，如果您想重命名设备，还会提供链接。关闭它，您就回到实体自己的名称，并填入集成的默认值。如果您改变主意，恢复按钮可以让您回到默认状态。感谢 [@piitaya] 和 [@matthiasdebaat]！
 
-<img src='/images/blog/2026-10/entity-use-device-name.png' alt='Screenshot of the entity settings for a smoke detector, with the Use device name switch turned on and the name field hidden.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/entity-use-device-name.png' alt='Screenshot of the entity settings for a smoke detector, with the Use device name switch turned on and the name field hidden.' class='no-shadow' />
 
 [@piitaya]: https://github.com/piitaya
 
 ### 计时器，一键即达
 
-[计时器](/integrations/timer/) {% term helpers %} 现在从仪表盘控制起来容易多了。[磁贴卡片](/dashboards/tile/) 为它们新增了两个功能：**[计时器动作](/dashboards/features/#timer-actions)** 添加了启动、暂停和取消计时器的按钮（以及可选的完成按钮），**[计时器预设](/dashboards/features/#timer-presets)** 只需单击即可以预设时长启动计时器。预设显示为一排按钮，或以下拉列表形式显示，适合较长的列表。您可以从计时器本身管理预设：打开其更多信息对话框，然后从菜单中选择 **编辑预设**。
+[计时器](/home-assistant/integrations/timer/) {% term helpers %} 现在从仪表盘控制起来容易多了。[磁贴卡片](/home-assistant/dashboards/tile/) 为它们新增了两个功能：**[计时器动作](/home-assistant/dashboards/features/#timer-actions)** 添加了启动、暂停和取消计时器的按钮（以及可选的完成按钮），**[计时器预设](/home-assistant/dashboards/features/#timer-presets)** 只需单击即可以预设时长启动计时器。预设显示为一排按钮，或以下拉列表形式显示，适合较长的列表。您可以从计时器本身管理预设：打开其更多信息对话框，然后从菜单中选择 **编辑预设**。
 
 该更多信息对话框也焕然一新，当计时器完成时，您会看到一个小动画。感谢 [@maartenla]！
 
-<img src='/images/blog/2026-10/timer-tile-features.png' alt='Screenshot of two tile cards for a timer, one with the timer actions buttons to start, pause, and cancel it, and one with a row of preset buttons for 2, 5, and 10 minutes.' class='no-shadow' />
+<img src='/home-assistant/images/blog/2026-10/timer-tile-features.png' alt='Screenshot of two tile cards for a timer, one with the timer actions buttons to start, pause, and cancel it, and one with a row of preset buttons for 2, 5, and 10 minutes.' class='no-shadow' />
 
 ## 补丁版本
 
@@ -1022,11 +1022,11 @@ Home Assistant 可以充当 [Model Context Protocol](/integrations/mcp_server/) 
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/help)，了解你还可以前往哪些地方。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者查看[我们的帮助页面](/home-assistant/help)，了解你还可以前往哪些地方。
 
-你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接送到你的收件箱。
+你更喜欢电子邮件？[订阅 Open Home Foundation 通讯](/home-assistant/newsletter)，将有关功能、社区动态以及支持 Open Home 的其他项目的最新消息直接送到你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -1297,7 +1297,7 @@ homeassistant:
 
 UpCloud 中配置 {% term polling %} 间隔的选项已被移除。该集成现在始终每 60 秒轮询一次。如果你之前设置了更长的间隔，这意味着更多的 API 调用：例如，300 秒的间隔会变成五倍的调用次数。
 
-如果你需要不同的更新频率，可以[设置自己的轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
+如果你需要不同的更新频率，可以[设置自己的轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。
 ([@KingLizard1020] - [#181327]) ([UpCloud documentation])
 
 [@KingLizard1020]: https://github.com/KingLizard1020
@@ -1333,4 +1333,4 @@ UpCloud 中配置 {% term polling %} 间隔的选项已被移除。该集成现�
 
 ## 所有变更
 
-当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.10 完整更新日志](/changelogs/core-2026.10)。
+当然，本次发布还包含更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2026.10 完整更新日志](/home-assistant/changelogs/core-2026.10)。

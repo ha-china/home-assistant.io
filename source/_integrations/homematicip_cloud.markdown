@@ -189,13 +189,13 @@ authtoken:
 
 较新的 Homematic IP 报警系统在窗户打开或设备不可达时会拒绝布防。此时 Home Assistant 会报告一个错误并指出这些设备，接入点的 **Arming blocked** binary sensor 会开启。它只遵循从 Home Assistant 发送的命令，并保持开启直到下一条命令通过。
 
-若仍要布防报警系统，请使用 [`homematicip_cloud.arm_anyway`](/actions/homematicip_cloud.arm_anyway/) 动作。它会以 `away` 或 `home` 模式布防报警系统，并使阻止布防的传感器不受监控。
+若仍要布防报警系统，请使用 [`homematicip_cloud.arm_anyway`](/home-assistant/actions/homematicip_cloud.arm_anyway/) 动作。它会以 `away` 或 `home` 模式布防报警系统，并使阻止布防的传感器不受监控。
 
 ### 门锁和开门器
 
 要控制 `HmIP-DLD` 门锁驱动或 `HmIP-FLC` 和 `HmIP-FDC` 的开门器，请在 Homematic IP 应用的 **Access Control** 下允许 Home Assistant 进行控制。
 
-The door opener is a button entity. If the access authorization has a PIN, use the [`homematicip_cloud.pull_latch`](/actions/homematicip_cloud.pull_latch/) action with its `pin` field instead, because the button cannot pass a PIN.
+The door opener is a button entity. If the access authorization has a PIN, use the [`homematicip_cloud.pull_latch`](/home-assistant/actions/homematicip_cloud.pull_latch/) action with its `pin` field instead, because the button cannot pass a PIN.
 
 ### 按钮事件
 

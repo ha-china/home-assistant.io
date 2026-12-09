@@ -13,7 +13,7 @@ og_image: /images/blog/2016-02-release-14/social.png
 
 又过了两周，这意味着是时候发布新版本了：0.14！
 
-<img src='/images/supported_brands/neurio.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/dlink.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/images/supported_brands/steam.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='90' />
+<img src='/home-assistant/images/supported_brands/neurio.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/dlink.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='150' /><img src='/home-assistant/images/supported_brands/steam.png' style='clear: right; margin-left: 5px; border:none; box-shadow: none; float: right; margin-bottom: 16px;' width='90' />
 
  - 通知：新增[命令行平台][notify.command_line]（[@stefan-jonasson]）
  - 传感器：[Verisure] 现已支持鼠标检测器（[@turbokongen]）
@@ -39,7 +39,7 @@ og_image: /images/blog/2016-02-release-14/social.png
  - 前端：全新的摄像头界面（[@balloob]）
 
 <p class='img'>
-  <img src='/images/blog/2016-02-release-14/screenshot-webcam.png'>
+  <img src='/home-assistant/images/blog/2016-02-release-14/screenshot-webcam.png'>
   摄像头画面现已直接嵌入前端。
 </p>
 

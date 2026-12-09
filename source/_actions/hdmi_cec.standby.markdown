@@ -13,7 +13,7 @@ related_actions:
 
 **HDMI-CEC: 待机**动作会将 HDMI-CEC 总线上所有支持该功能的设备置于待机状态。它发送一条命令，您的电视、AV 功放和其他已连接的设备会共同响应。
 
-这是[开机](/actions/hdmi_cec.power_on/)的天然对应操作。当您离开房间或准备睡觉时，可以用它一步关闭屏幕和音响系统。
+这是[开机](/home-assistant/actions/hdmi_cec.power_on/)的天然对应操作。当您离开房间或准备睡觉时，可以用它一步关闭屏幕和音响系统。
 
 {% include actions/ui_header.md %}
 

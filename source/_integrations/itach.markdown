@@ -9,7 +9,7 @@ related:
 
 **Global Caché iTach TCP/IP to IR** {% term integration %} 允许您通过 Global Caché iTach 设备和 GC-100 设备控制红外（IR）设备。Global Cache 的 IR API 在其整个产品线中都是相似的。请参阅本页末尾的 API 文档链接。
 
-要使用 Global Cache 设备的数字输入（二进制传感器）和继电器（开关）功能，您需要使用 [gc100 集成](/integrations/gc100) 及其相关平台。
+要使用 Global Cache 设备的数字输入（二进制传感器）和继电器（开关）功能，您需要使用 [gc100 集成](/home-assistant/integrations/gc100) 及其相关平台。
 
 要在您的安装中使用 iTach 遥控器，您需要知道设备的 Pronto 十六进制格式的 IR 命令，并将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}

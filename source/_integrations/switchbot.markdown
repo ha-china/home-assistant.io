@@ -14,7 +14,7 @@ SwitchBot 集成让您可以做很多事情，例如开关设备、更改设备�
 
 ## 前提条件
 
-要使用此集成，需要在运行 Home Assistant 的设备上设置好可用的 [Bluetooth](/integrations/bluetooth)。此集成不需要 [SwitchBot Hub](https://switch-bot.com/pages/switchbot-hub-mini)。
+要使用此集成，需要在运行 Home Assistant 的设备上设置好可用的 [Bluetooth](/home-assistant/integrations/bluetooth)。此集成不需要 [SwitchBot Hub](https://switch-bot.com/pages/switchbot-hub-mini)。
 
 如果您有多个相同类型的设备，则需要获取设备的 BTLE MAC 地址以区分它们。您可以通过以下步骤找到设备的地址：
 
@@ -90,7 +90,7 @@ Encryption key:
 
 ## 支持 Home Assistant 认证设备
 
-SwitchBot 致力于确保其产品保持最新状态并可在 Home Assistant 中直接使用。以下设备已通过 Bluetooth 认证。要查看 SwitchBot Matter 认证设备列表，请访问 [SwitchBot Matter](/integrations/switchbot_matter/) 页面。
+SwitchBot 致力于确保其产品保持最新状态并可在 Home Assistant 中直接使用。以下设备已通过 Bluetooth 认证。要查看 SwitchBot Matter 认证设备列表，请访问 [SwitchBot Matter](/home-assistant/integrations/switchbot_matter/) 页面。
 
 {% include integrations/device_list.html brand="SwitchBot" protocol="Bluetooth" %}
 
@@ -196,7 +196,7 @@ SwitchBot 致力于确保其产品保持最新状态并可在 Home Assistant 中
 - `Retry count`：向 SwitchBot 设备发送命令的重试次数。
 
 #### 属性
-- `last_run_success`：如果发送到 SwitchBot 的最后一个操作成功，则返回 `true`。当 Bluetooth 连接不稳定时，此属性对于错误捕获很有用。如果为 `false`，请查看 [Home Assistant 日志](/integrations/logger/#viewing-logs)以获取具体的错误信息。
+- `last_run_success`：如果发送到 SwitchBot 的最后一个操作成功，则返回 `true`。当 Bluetooth 连接不稳定时，此属性对于错误捕获很有用。如果为 `false`，请查看 [Home Assistant 日志](/home-assistant/integrations/logger/#viewing-logs)以获取具体的错误信息。
 
 ### 插头和开关
 
@@ -323,7 +323,7 @@ SwitchBot 致力于确保其产品保持最新状态并可在 Home Assistant 中
 
 ##### 简单卷帘模板实体
 
-某些集成可能会将您的 SwitchBot Blind Tilt 暴露给其他期望 100% 为打开、0% 为完全关闭的动作。使用[卷帘模板](/integrations/template/#cover)，可以创建一个代理实体，它在 100% 时为打开、在 0% 时为关闭。此模板实体仅限于向一个方向关闭。
+某些集成可能会将您的 SwitchBot Blind Tilt 暴露给其他期望 100% 为打开、0% 为完全关闭的动作。使用[卷帘模板](/home-assistant/integrations/template/#cover)，可以创建一个代理实体，它在 100% 时为打开、在 0% 时为关闭。此模板实体仅限于向一个方向关闭。
 
 在此示例中，请将 `cover.example_blinds` 替换为您的 Blind Tilt 的实体 ID。
 
@@ -384,7 +384,7 @@ Roller Shade 支持两种电机速度，可在每次打开、关闭或移动到�
 | `performance` | 以全速移动卷帘。这是默认值。  |
 | `quiet`       | 降低电机噪音，但移动速度较慢。 |
 
-要使用默认值以外的速度，请在[打开卷帘](/actions/cover.open_cover/)、[关闭卷帘](/actions/cover.close_cover/)或[设置卷帘位置](/actions/cover.set_cover_position/)动作上设置**速度**选项：
+要使用默认值以外的速度，请在[打开卷帘](/home-assistant/actions/cover.open_cover/)、[关闭卷帘](/home-assistant/actions/cover.close_cover/)或[设置卷帘位置](/home-assistant/actions/cover.set_cover_position/)动作上设置**速度**选项：
 
 ```yaml
 action: cover.close_cover
@@ -538,7 +538,7 @@ automation:
 - 获取防拆报警
 - 获取门铃事件
 
-该设备支持[添加密码](/actions/switchbot.add_password/)动作。
+该设备支持[添加密码](/home-assistant/actions/switchbot.add_password/)动作。
 
 ### 灯光
 
@@ -957,14 +957,14 @@ art frame 会添加 button 实体。
 
 ## 数据更新
 
-SwitchBot 设备使用[本地推送](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)策略来保持实时状态更新。当设备检测到状态变化时，它们会主动将更新推送到 Home Assistant 以实现即时同步。对于用户通过 Home Assistant 发起的操作（例如打开/关闭设备），该集成会额外执行一次主动状态获取，以确保新状态得到即时确认。
+SwitchBot 设备使用[本地推送](/home-assistant/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)策略来保持实时状态更新。当设备检测到状态变化时，它们会主动将更新推送到 Home Assistant 以实现即时同步。对于用户通过 Home Assistant 发起的操作（例如打开/关闭设备），该集成会额外执行一次主动状态获取，以确保新状态得到即时确认。
 该集成在本地连接设备，无需经由 SwitchBot 云端。
 
 ## 已知限制
 
 ### 连接时间较慢
 
-将设备移近一些，或者更换为速度更快的蓝牙适配器。更多信息请参阅[改善连接时间](/connectivity/bluetooth/#improving-connection-times)。
+将设备移近一些，或者更换为速度更快的蓝牙适配器。更多信息请参阅[改善连接时间](/home-assistant/connectivity/bluetooth/#improving-connection-times)。
 
 ### 设备名称未同步
 
@@ -991,7 +991,7 @@ SwitchBot 设备使用[本地推送](/blog/2016/02/12/classifying-the-internet-o
 
 ## 故障排除
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，SwitchBot 集成将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，SwitchBot 集成将自动发现设备。
 
 {% details "Config flow could not be loaded" %}
 可能是自定义集成冲突，使用了不同版本的 PySwitchbot；请尝试卸载该自定义集成。

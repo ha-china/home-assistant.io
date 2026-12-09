@@ -48,4 +48,4 @@ rocketchat_notification:
 - **message**（*必填*）：要显示的消息。
 - **data**（*可选*）：包含 [Rocket.Chat 文档](https://developer.rocket.chat/apidocs/post-message)中定义的任意变量的字典。
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。

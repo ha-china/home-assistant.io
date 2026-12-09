@@ -27,7 +27,7 @@ Ubiquiti Networks 不会获得 Home Assistant 的任何所有权。我们仍将�
 
 <p class='img'>
   <img
-    src='/images/blog/2018-04-ubiquiti-and-home-assistant/paulus.jpg'
+    src='/home-assistant/images/blog/2018-04-ubiquiti-and-home-assistant/paulus.jpg'
     alt='Home Assistant 创始人 Paulus 身穿 Home Assistant T 恤，站在 Ubiquiti Networks 标志前的照片。' />
   Home Assistant 创始人 Paulus Schoutsen 在纽约的 Ubiquiti 办公室。
 </p>

@@ -28,7 +28,7 @@
 ### 刷写 Home Assistant M1S
 
 1. 下载适用于 [ODROID-M1S](https://github.com/home-assistant/operating-system/releases/download/{{site.data.version_data.hassos['odroid-m1s']}}/haos_odroid-m1s-{{site.data.version_data.hassos['odroid-m1s']}}.img.xz) 的最新稳定版 Home Assistant OS。
-2. 除了要刷写的 HAOS 镜像不同（M1S 版本而非 N2+ 版本）之外，您可以按照[此处](/installation/odroid/#flashing-home-assistant)的 N2+ 分步刷写指南进行操作。
+2. 除了要刷写的 HAOS 镜像不同（M1S 版本而非 N2+ 版本）之外，您可以按照[此处](/home-assistant/installation/odroid/#flashing-home-assistant)的 N2+ 分步刷写指南进行操作。
 
 
 #### _HK Recovery_

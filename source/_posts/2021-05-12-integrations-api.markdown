@@ -8,7 +8,7 @@ author_twitter: balloob
 categories: Public-Service-Announcement
 og_image: /images/blog/2021-05-integrations-api/social.png
 ---
-Home Assistant 是全球最大的家庭自动化平台，可与[超过 1900 种不同的设备和服务](/integrations/)通信。Home Assistant 通过"集成"与它们协同工作。
+Home Assistant 是全球最大的家庭自动化平台，可与[超过 1900 种不同的设备和服务](/home-assistant/integrations/)通信。Home Assistant 通过"集成"与它们协同工作。
 
 每个集成都在 Home Assistant 内部运行。它们将设备的数据转换为 Home Assistant 能够理解的数据，并将来自 Home Assistant 的命令转发回设备。为此，设备或服务需要具备应用程序编程接口（API）。
 

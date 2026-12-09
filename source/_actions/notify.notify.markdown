@@ -10,7 +10,7 @@ related_actions:
 
 **发送通知**动作通过旧版 notify 动作发送消息。当某个 notify 集成尚未迁移到 notify 实体（entity），或者现有自动化仍在使用通用的 `notify.notify` 动作时，可以使用它。
 
-如果可能，请选择一个特定的 notify 实体，并改用[发送通知消息](/actions/notify.send_message/)。明确的目标能让消息的去向更清晰。
+如果可能，请选择一个特定的 notify 实体，并改用[发送通知消息](/home-assistant/actions/notify.send_message/)。明确的目标能让消息的去向更清晰。
 
 {% include actions/ui_header.md %}
 

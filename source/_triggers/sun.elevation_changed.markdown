@@ -26,7 +26,7 @@ related_triggers:
    - 选择 **高于** 或 **低于** 并输入以度为单位的角度，仅当新高度角高于或低于该角度时触发。
    - 选择 **在范围内** 并输入下限和上限角度，仅当新高度角落在该范围内时触发。
    - 选择 **在范围外** 并输入下限和上限角度，仅当新高度角在该范围之外时触发。
-   - 对于除 **任何变化** 之外的每个选项，你可以输入以度为单位的角度，或引用保存该角度的传感器实体或[数字辅助元素](/integrations/input_number/)实体。
+   - 对于除 **任何变化** 之外的每个选项，你可以输入以度为单位的角度，或引用保存该角度的传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体。
 6. 选择 **保存**。
 
 ### 用户界面中的选项
@@ -41,7 +41,7 @@ Threshold type:
     - **在范围内**（含边界）：当新高度角介于两个角度之间或等于其中之一时触发。
     - **在范围外**（不含边界）：当新高度角低于下限角度或高于上限角度时触发。
 
-    对于除 **任何变化** 之外的每种模式，你可以输入以度为单位的角度，或引用传感器实体或[数字辅助元素](/integrations/input_number/)实体。
+    对于除 **任何变化** 之外的每种模式，你可以输入以度为单位的角度，或引用传感器实体或[数字辅助元素](/home-assistant/integrations/input_number/)实体。
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
@@ -87,9 +87,9 @@ threshold:
 ## 了解更多
 
 - 此触发器不使用目标。它始终监测你配置的家庭位置的太阳。
-- 高度角更新频繁，因此 **任何变化** 和各阈值类型会在太阳移动时反复触发。如果你只想对某个角度的单次跨越做出反应，请改用[太阳高度角越过阈值](/triggers/sun.elevation_crossed_threshold/)。
+- 高度角更新频繁，因此 **任何变化** 和各阈值类型会在太阳移动时反复触发。如果你只想对某个角度的单次跨越做出反应，请改用[太阳高度角越过阈值](/home-assistant/triggers/sun.elevation_crossed_threshold/)。
 - 太阳能达到的最大高度角取决于你的纬度和一年中的时间，因此请选择太阳在你的位置实际能达到的阈值角度。
-- 若要使用命名的晨昏阶段而非原始角度，请使用[黎明](/triggers/sun.dawn/)和[黄昏](/triggers/sun.dusk/)。
+- 若要使用命名的晨昏阶段而非原始角度，请使用[黎明](/home-assistant/triggers/sun.dawn/)和[黄昏](/home-assistant/triggers/sun.dusk/)。
 
 {% include triggers/try_it.md %}
 

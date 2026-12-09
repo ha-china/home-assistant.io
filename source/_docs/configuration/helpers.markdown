@@ -26,46 +26,46 @@ related:
 
 这些辅助元素会保留您或自动化设置的内容：一个值，例如开关的状态，或设置值，例如日程的时间段。
 
-- [**开关**](/integrations/input_boolean/)
+- [**开关**](/home-assistant/integrations/input_boolean/)
   - 一个开/关切换。例如，用它来暂停自动化，或表示有客人留宿。
-- [**数字**](/integrations/input_number/)
+- [**数字**](/home-assistant/integrations/input_number/)
   - 通过滑块或输入框设置的数字。例如，用它设置目标温度。
-- [**下拉选择**](/integrations/input_select/)
+- [**下拉选择**](/home-assistant/integrations/input_select/)
   - 从您定义的列表中选择一个选项。例如，用它设置您家的模式。
-- [**文本**](/integrations/input_text/)
+- [**文本**](/home-assistant/integrations/input_text/)
   - 一小段文本。例如，用它设置要在仪表盘上显示的消息。
-- [**日期和/或时间**](/integrations/input_datetime/)
+- [**日期和/或时间**](/home-assistant/integrations/input_datetime/)
   - 日期、时间，或两者。例如，用它设置闹钟响起的时间。
-- [**按钮**](/integrations/input_button/)
+- [**按钮**](/home-assistant/integrations/input_button/)
   - 按下即可启动自动化的按钮。它会记住上次被按下的时间。
-- [**计数器**](/integrations/counter/)
+- [**计数器**](/home-assistant/integrations/counter/)
   - 一个可以递增、递减或从初始值重新开始的整数。例如，用它统计今天门被打开的次数。
-- [**计时器**](/integrations/timer/)
+- [**计时器**](/home-assistant/integrations/timer/)
   - 对您设定的时间进行倒计时。您可以启动、暂停、取消、完成或更改它。
-- [**日程**](/integrations/schedule/)
+- [**日程**](/home-assistant/integrations/schedule/)
   - 在您为每周每天设置的时间段内开启。例如，用它设置供暖应开启的时间。
 
 ### 计算值的辅助元素
 
 这些辅助元素从其他实体计算它们的值，并在这些实体变化时更新。例如：
 
-- [**组合多个传感器的状态**](/integrations/min_max/)：多个传感器的最小值、最大值、平均值或总和。
-- [**微分传感器**](/integrations/derivative/)：值变化的速度，例如温度上升的速度。
-- [**积分传感器**](/integrations/integration/)：随时间的总量。例如，根据功率计算所使用的电能。
-- [**公用事业表**](/integrations/utility_meter/)：每天、每周、每月或其他周期的能源、燃气或水用量。
-- [**历史统计**](/integrations/history_stats/)：实体处于某个状态的时长或频率，例如今天供暖开启了多久。
-- [**阈值传感器**](/integrations/threshold/)：值是否高于或低于您设置的限制。
-- [**模板**](/integrations/template/)：状态来自[模板](/docs/templating/)（一小段代码）的实体。
+- [**组合多个传感器的状态**](/home-assistant/integrations/min_max/)：多个传感器的最小值、最大值、平均值或总和。
+- [**微分传感器**](/home-assistant/integrations/derivative/)：值变化的速度，例如温度上升的速度。
+- [**积分传感器**](/home-assistant/integrations/integration/)：随时间的总量。例如，根据功率计算所使用的电能。
+- [**公用事业表**](/home-assistant/integrations/utility_meter/)：每天、每周、每月或其他周期的能源、燃气或水用量。
+- [**历史统计**](/home-assistant/integrations/history_stats/)：实体处于某个状态的时长或频率，例如今天供暖开启了多久。
+- [**阈值传感器**](/home-assistant/integrations/threshold/)：值是否高于或低于您设置的限制。
+- [**模板**](/home-assistant/integrations/template/)：状态来自[模板](/home-assistant/docs/templating/)（一小段代码）的实体。
 
-有关此类所有辅助元素，请参阅[辅助元素列表](/integrations/#helper)。
+有关此类所有辅助元素，请参阅[辅助元素列表](/home-assistant/integrations/#helper)。
 
 ### 其他辅助元素
 
 一些辅助元素不仅仅是存储或计算值。例如：
 
-- [**通用恒温器**](/integrations/generic_thermostat/)：根据温度传感器开启和关闭加热器或冷却器。
-- [**分组**](/integrations/group/)：将多个实体组合为一个，例如一个房间的所有灯。
-- [**更改开关的设备类型**](/integrations/switch_as_x/)：将开关显示为另一种类型的设备，例如灯。
+- [**通用恒温器**](/home-assistant/integrations/generic_thermostat/)：根据温度传感器开启和关闭加热器或冷却器。
+- [**分组**](/home-assistant/integrations/group/)：将多个实体组合为一个，例如一个房间的所有灯。
+- [**更改开关的设备类型**](/home-assistant/integrations/switch_as_x/)：将开关显示为另一种类型的设备，例如灯。
 
 ## 什么时候需要辅助元素？
 
@@ -78,7 +78,7 @@ related:
   - 或者创建一个**下拉选择**来做选择，例如您家的模式：**在家**、**离家**或**夜间**。
 - 您想让某件事在一段时间后发生，即使期间 Home Assistant 重启了。
   - 创建一个**计时器**，并开启 **Home Assistant 启动时恢复状态和时间**。一个自动化启动计时器，另一个自动化在它完成时做出反应。
-  - 如果计时器在 Home Assistant 未运行时完成，对它做出反应的自动化不会运行。详情请参阅[计时器的已知限制](/integrations/timer/#known-limitations)。
+  - 如果计时器在 Home Assistant 未运行时完成，对它做出反应的自动化不会运行。详情请参阅[计时器的已知限制](/home-assistant/integrations/timer/#known-limitations)。
 - 您想统计某件事，例如今天门铃响了多少次。
   - 创建一个**计数器**。自动化每次都会使其递增。
 - 您想要一个组合其他传感器的传感器，例如所有房间的平均温度。
@@ -125,7 +125,7 @@ related:
 
 只有当您在 YAML 中设置辅助元素时，才能在 YAML 中更改它。您在 UI 中创建的辅助元素不会存储在您的 YAML 配置中。
 
-对于在 YAML 中设置的辅助元素，您无法在 UI 中更改其自身设置，例如**数字**的范围。如果辅助元素有唯一 ID，您仍然可以在 UI 中更改所有实体共有的设置，例如区域。存储值的辅助元素（例如**开关**或**数字**）总是有唯一 ID。对于其他辅助元素，请参阅[为什么这个实体没有唯一 ID？](/faq/unique_id/)。
+对于在 YAML 中设置的辅助元素，您无法在 UI 中更改其自身设置，例如**数字**的范围。如果辅助元素有唯一 ID，您仍然可以在 UI 中更改所有实体共有的设置，例如区域。存储值的辅助元素（例如**开关**或**数字**）总是有唯一 ID。对于其他辅助元素，请参阅[为什么这个实体没有唯一 ID？](/home-assistant/faq/unique_id/)。
 
 ### 前提条件
 
@@ -138,13 +138,13 @@ related:
 ### 在 YAML 中更改辅助元素
 
 1. 打开您设置辅助元素的 YAML 文件，例如 {% term "configuration.yaml" %}。
-   - 有关打开和编辑文件的方法，请参阅[编辑 `configuration.yaml`](/docs/configuration/#editing-configurationyaml)。
+   - 有关打开和编辑文件的方法，请参阅[编辑 `configuration.yaml`](/home-assistant/docs/configuration/#editing-configurationyaml)。
 2. 找到辅助元素的条目，并更改其设置。
-   - 有关每种辅助元素类型的设置，请参阅其页面，例如[开关](/integrations/input_boolean/)。
+   - 有关每种辅助元素类型的设置，请参阅其页面，例如[开关](/home-assistant/integrations/input_boolean/)。
 3. 保存文件。
-4. [重新加载 YAML 配置](/common-tasks/general/restarting/#reloading-the-yaml-configuration)。
+4. [重新加载 YAML 配置](/home-assistant/common-tasks/general/restarting/#reloading-the-yaml-configuration)。
    - 结果：辅助元素使用其新设置。
-   - 某些类型的辅助元素（例如**计数器**）不支持重新加载。如果辅助元素仍使用其旧设置，请[重启 Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant)。
+   - 某些类型的辅助元素（例如**计数器**）不支持重新加载。如果辅助元素仍使用其旧设置，请[重启 Home Assistant](/home-assistant/common-tasks/general/restarting/#restarting-home-assistant)。
 
 ## 创建类似的辅助元素
 
@@ -197,11 +197,11 @@ Home Assistant 会不时重启，例如在更新后或断电后。如果您的�
 您可以在以下地方使用辅助元素：
 
 - 在自动化和脚本中
-  - 当辅助元素变化时，自动化可以启动。例如，[计时器完成](/triggers/timer.finished/)触发器在计时器完成时启动自动化。
+  - 当辅助元素变化时，自动化可以启动。例如，[计时器完成](/home-assistant/triggers/timer.finished/)触发器在计时器完成时启动自动化。
   - 自动化可以在条件中检查辅助元素。例如，自动化只在开关开启时继续。
-  - 自动化或脚本可以在动作中更改辅助元素。例如，自动化可以开启开关或[启动计时器](/actions/timer.start/)。
-  - 有关更多示例，请参阅[该使用哪种工具](/docs/automation/which-tool-to-use/#combining-the-tools)。
+  - 自动化或脚本可以在动作中更改辅助元素。例如，自动化可以开启开关或[启动计时器](/home-assistant/actions/timer.start/)。
+  - 有关更多示例，请参阅[该使用哪种工具](/home-assistant/docs/automation/which-tool-to-use/#combining-the-tools)。
 - 在仪表盘上
   - 您可以自己查看和更改辅助元素。例如，使用开关暂停自动化，或使用数字设置目标温度。像任何其他实体一样，将辅助元素添加到卡片中。
 - 与 Assist 一起使用
-  - 您可以用语音更改辅助元素。例如，您可以开启或关闭开关。首先，[将辅助元素暴露给 Assist](/voice_control/voice_remote_expose_devices/)。
+  - 您可以用语音更改辅助元素。例如，您可以开启或关闭开关。首先，[将辅助元素暴露给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)。

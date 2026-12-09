@@ -158,7 +158,7 @@ actions:
 
 ### 属性 `torrent_info`
 
-所有 `*_torrents` 传感器，例如 `sensor.transmission_total_torrents` 或 `sensor.transmission_started_torrents`，都有一个状态属性 `torrent_info`，其中包含当前处于相应状态的种子的信息。您可以在 {% my tools_states title="**Settings** > **Tools** > **States**" %} > `sensor.transmission_total_torrents` > **Attributes**（属性）中查看此信息，或者在仪表盘中添加一张 [Markdown 卡片](/dashboards/markdown/) 并使用以下代码：
+所有 `*_torrents` 传感器，例如 `sensor.transmission_total_torrents` 或 `sensor.transmission_started_torrents`，都有一个状态属性 `torrent_info`，其中包含当前处于相应状态的种子的信息。您可以在 {% my tools_states title="**Settings** > **Tools** > **States**" %} > `sensor.transmission_total_torrents` > **Attributes**（属性）中查看此信息，或者在仪表盘中添加一张 [Markdown 卡片](/home-assistant/dashboards/markdown/) 并使用以下代码：
 
 ```yaml
 content: >

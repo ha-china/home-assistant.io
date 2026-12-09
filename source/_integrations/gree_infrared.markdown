@@ -63,7 +63,7 @@ Supported modes:
 - **Xtra fan**
   - **描述**：启用或禁用额外风扇模式，以帮助去除盘管上的水分。Gree 遥控器将此按钮标记为 **X-Fan** 或 **Blow**。显示在设备页面的 **Configuration** 下。
 
-这些开关的命名与 [Gree](/integrations/gree/) 集成保持一致，后者通过 Wi-Fi 控制相同的功能。
+这些开关的命名与 [Gree](/home-assistant/integrations/gree/) 集成保持一致，后者通过 Wi-Fi 控制相同的功能。
 
 ### 支持的模式
 
@@ -92,7 +92,7 @@ Supported modes:
 
 ## Gree Infrared 自动化示例
 
-以下示例展示了如何自动化 Gree 空调。更多想法请参阅气候平台的[动作参考](/integrations/climate/#list-of-actions)。
+以下示例展示了如何自动化 Gree 空调。更多想法请参阅气候平台的[动作参考](/home-assistant/integrations/climate/#list-of-actions)。
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -183,13 +183,13 @@ remote_receiver:
 
 ### 空调不响应命令
 
-如果气候实体在 Home Assistant 中发生了变化，但您的空调没有反应，则红外信号可能没有到达设备。请确保红外发射器对准设备的接收窗口，并且两者之间没有任何东西阻挡。更多步骤请参阅[设备不响应命令](/connectivity/infrared/#the-device-does-not-respond-to-commands)。
+如果气候实体在 Home Assistant 中发生了变化，但您的空调没有反应，则红外信号可能没有到达设备。请确保红外发射器对准设备的接收窗口，并且两者之间没有任何东西阻挡。更多步骤请参阅[设备不响应命令](/home-assistant/connectivity/infrared/#the-device-does-not-respond-to-commands)。
 
 如果设备对大多数命令有反应，但对某一种模式没有反应，则您的型号可能不具备该模式。请查看您的遥控器或设备手册。
 
 ### 报告问题
 
-如果您需要报告问题，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载集成。重现问题，禁用调试日志，并将自动下载的调试日志附加到您的报告中。
+如果您需要报告问题，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载集成。重现问题，禁用调试日志，并将自动下载的调试日志附加到您的报告中。
 
 ## 移除集成
 

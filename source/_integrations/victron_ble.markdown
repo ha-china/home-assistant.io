@@ -34,7 +34,7 @@ ha_domain: victron_ble
 
 {% include integrations/config_flow.md %}
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，Victron BLE 集成将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，Victron BLE 集成将自动发现设备。
 
 ## 添加设备
 
@@ -63,7 +63,7 @@ ha_domain: victron_ble
 
 1. 确保在 VictronConnect 应用中为该设备启用了 **Instant Readout via Bluetooth**（请参阅上面的[添加设备](#adding-a-device)）。
 2. 确保没有其他设备（例如运行 VictronConnect 的手机）正通过蓝牙主动连接到该设备，因为这可能会阻止 BLE 广播的发送。
-3. 确保 [Bluetooth](/integrations/bluetooth) 集成已设置并正常工作。
+3. 确保 [Bluetooth](/home-assistant/integrations/bluetooth) 集成已设置并正常工作。
 
 ## 数据更新
 

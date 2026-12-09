@@ -54,7 +54,7 @@ Serial port:
   - **设备类别**：`apparent_power`
 
 - **瞬时电流**（`IINST`）
-  - **描述**：瞬时电流（A）。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **描述**：瞬时电流（A）。[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
   - **设备类别**：`current`
 
 - **当前电价时段**（`PTEC`）

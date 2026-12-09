@@ -43,7 +43,7 @@ AlarmDecoder 目前有 3 项布防设置（如下所示）。
 
 要添加、编辑或删除防区，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **AlarmDecoder**，选择**选项**，然后选择**防区**。
 
-添加到 AlarmDecoder 的每个 {% term zone %} 都会创建其对应的[二进制传感器](/integrations/binary_sensor/)。
+添加到 AlarmDecoder 的每个 {% term zone %} 都会创建其对应的[二进制传感器](/home-assistant/integrations/binary_sensor/)。
 
 #### 添加新防区
 
@@ -64,7 +64,7 @@ AlarmDecoder 目前有 3 项布防设置（如下所示）。
 {% term zone %} 的设置说明如下：
 
 - **Zone Name（防区名称）** - 防区的名称
-- **Zone Type（防区类型）** - 传感器类型（参见[设备类别](/integrations/binary_sensor/#device-class)）
+- **Zone Type（防区类型）** - 传感器类型（参见[设备类别](/home-assistant/integrations/binary_sensor/#device-class)）
 - **RF Serial（RF 序列号）** - （可选）与无线 RF 防区关联的 RF 序列号。提供此字段可让 Home Assistant 将原始传感器数据关联到指定防区，从而直接监控状态、电池和监管状态。
 - **RF Loop（RF 回路）** - （可选）与 RF 防区关联的回路编号（1、2、3 或 4）。提供此字段可让 Home Assistant 除了从主机显示屏读取开/闭状态外，还能从原始传感器数据中读取开/闭状态，这意味着在报警布防时，它可以正确显示被旁路的 RF 防区为打开或关闭。（这是下文 relayaddr/relaychan 针对 RF 防区的替代方案。）
 - **Relay Address（继电器地址）** - （可选）要与该防区关联的继电器或防区扩展板的地址（例如：12、13、14 或 15）。通常用于主机不会发送被旁路防区（如在家布防状态下的移动探测器）的情况，Vista 20P 就是一个例子。AlarmDecoder 可以模拟一块防区扩展板，并且可以将主机编程为向该虚拟扩展板推送防区事件。这样就可以使用被旁路防区的二进制传感器。一个例子是在系统布防且移动探测器被旁路的情况下，夜间使用被旁路的移动探测器实现基于移动的自动灯光。

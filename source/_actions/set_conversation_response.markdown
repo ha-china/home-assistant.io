@@ -5,7 +5,7 @@ domain: built_in
 description: "设置当某句话启动自动化时，Assist 说什么或显示什么。"
 ---
 
-使用此动作可以设置当语音命令或某句话启动自动化时，Assist 说什么或显示什么。配合[句子触发器](/triggers/conversation/)使用，它可以回答自定义命令。
+使用此动作可以设置当语音命令或某句话启动自动化时，Assist 说什么或显示什么。配合[句子触发器](/home-assistant/triggers/conversation/)使用，它可以回答自定义命令。
 
 {% include actions/ui_header.md %}
 
@@ -58,7 +58,7 @@ set_conversation_response:
 
 - Assist 会在自动化完成时使用该响应。如果自动化多次设置响应，则使用最后一次设置的。
 - 如果自动化不是从对话启动的，例如由时间触发器启动，则不会使用该响应。
-- 请在自动化本身中设置响应。如果自动化运行脚本，脚本设置的响应不会传递给 Assist。要使用脚本中的数据，请让脚本通过 **Stop** [返回响应](/building-blocks/stop/#examples)，然后在自动化的**设置对话响应**中使用该数据。
+- 请在自动化本身中设置响应。如果自动化运行脚本，脚本设置的响应不会传递给 Assist。要使用脚本中的数据，请让脚本通过 **Stop** [返回响应](/home-assistant/building-blocks/stop/#examples)，然后在自动化的**设置对话响应**中使用该数据。
 
 {% include actions/more_examples.md %}
 

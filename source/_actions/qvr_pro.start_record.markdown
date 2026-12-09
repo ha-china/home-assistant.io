@@ -7,7 +7,7 @@ related_actions:
   - qvr_pro.stop_record
 ---
 
-使用此操作在您的 [QVR Pro](/integrations/qvr_pro/) 服务器上开始录制摄像头通道。例如，在检测到移动时开始录制，或者在外出时进行录制。
+使用此操作在您的 [QVR Pro](/home-assistant/integrations/qvr_pro/) 服务器上开始录制摄像头通道。例如，在检测到移动时开始录制，或者在外出时进行录制。
 
 {% include actions/ui_header.md %}
 
@@ -56,7 +56,7 @@ guid:
 ## 温馨提示
 
 - 录制内容存储在您的 QVR Pro 服务器上，而不是 Home Assistant 中。
-- 要停止录制，请使用 [Stop record](/actions/qvr_pro.stop_record/)。
+- 要停止录制，请使用 [Stop record](/home-assistant/actions/qvr_pro.stop_record/)。
 
 {% include actions/try_it.md %}
 

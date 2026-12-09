@@ -17,7 +17,7 @@ related:
     title: Todoist 项目
 ---
 
-此 {% term integration %} 允许您将 [Todoist 项目](https://todoist.com) 作为 [todo](/integrations/todo/) 或 [calendar](/integrations/calendar/) 实体（entity）进行连接。所有任务大约每分钟更新一次。
+此 {% term integration %} 允许您将 [Todoist 项目](https://todoist.com) 作为 [todo](/home-assistant/integrations/todo/) 或 [calendar](/home-assistant/integrations/calendar/) 实体（entity）进行连接。所有任务大约每分钟更新一次。
 
 
 如果您在该项目中有到期任务，则 {% term calendar %} 实体将处于 `on` 状态。如果项目中的所有任务都已完成，或者项目根本没有任何任务，则它将处于 `off` 状态。
@@ -101,7 +101,7 @@ Home Assistant 会尽力[确定每个项目中“最”重要的任务](https://
 
 ## 待办事项列表实体
 
-有关如何管理 Todoist 待办事项列表中的项目（包括创建和删除待办事项的动作）的详细信息，请参阅 [todo](/integrations/todo/) 集成。
+有关如何管理 Todoist 待办事项列表中的项目（包括创建和删除待办事项的动作）的详细信息，请参阅 [todo](/home-assistant/integrations/todo/) 集成。
 
 Todoist 已完成的待办事项在 Home Assistant 中不可见，因为 Todoist REST API 不会返回它们。将待办事项标记为已完成实际上就是将其从 Home Assistant 中删除，不过已完成的任务在 Todoist UI 中仍然可见。
 

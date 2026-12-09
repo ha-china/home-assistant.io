@@ -61,9 +61,9 @@ ha_domain: dropbox
 
 ### 使用自定义应用凭据时设置集成失败
 
-如果您无法使用自己的 Dropbox 应用完成设置，则存储的应用程序凭据可能不正确。请在 [Application credentials](/integrations/application_credentials/) 界面中删除它们，然后重新添加，并确保应用密钥和应用密钥值与 Dropbox App Console 中显示的保持一致。
+如果您无法使用自己的 Dropbox 应用完成设置，则存储的应用程序凭据可能不正确。请在 [Application credentials](/home-assistant/integrations/application_credentials/) 界面中删除它们，然后重新添加，并确保应用密钥和应用密钥值与 Dropbox App Console 中显示的保持一致。
 
-报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。重新加载集成。问题再次出现后，请立即再次停止调试日志记录。调试日志文件将会自动下载。
+报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。重新加载集成。问题再次出现后，请立即再次停止调试日志记录。调试日志文件将会自动下载。
 
 ## 移除集成
 

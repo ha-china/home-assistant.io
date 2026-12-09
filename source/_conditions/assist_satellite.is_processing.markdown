@@ -63,7 +63,7 @@ behavior:
 for:
   description: >
     卫星在条件通过前必须处于处理状态的持续时间。
-    接受持续时间字符串，例如 `00:00:05` 表示 5 秒。可用于检测卡住或缓慢的流水线。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    接受持续时间字符串，例如 `00:00:05` 表示 5 秒。可用于检测卡住或缓慢的流水线。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -79,7 +79,7 @@ for:
 - 将 **至少持续** 选项设置为长于流水线典型处理时间的值，以检测卡住的卫星。例如，`00:00:10` 仅在卫星已处理超过 10 秒时通过，这是出现问题的可靠信号。
 - 优先使用本地流水线，以减少网络依赖和处理延迟。此条件有助于发现持续处理缓慢的卫星，这可能表明流水线规格不足或连接拥塞。
 {% include conditions/unavailable_targets.md entities="satellites" %}
-- 要检查另一个流水线状态，请使用[卫星空闲](/conditions/assist_satellite.is_idle/)、[卫星正在聆听](/conditions/assist_satellite.is_listening/)或[卫星正在响应](/conditions/assist_satellite.is_responding/)。
+- 要检查另一个流水线状态，请使用[卫星空闲](/home-assistant/conditions/assist_satellite.is_idle/)、[卫星正在聆听](/home-assistant/conditions/assist_satellite.is_listening/)或[卫星正在响应](/home-assistant/conditions/assist_satellite.is_responding/)。
 
 {% include conditions/try_it.md %}
 

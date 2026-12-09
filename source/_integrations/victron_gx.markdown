@@ -79,11 +79,11 @@ SSL:
 
 ## 减少 Recorder 存储
 
-[Recorder 集成](/integrations/recorder/)将状态变化存储在数据库中，因此 Victron GX 实体可能会生成大量历史数据。
+[Recorder 集成](/home-assistant/integrations/recorder/)将状态变化存储在数据库中，因此 Victron GX 实体可能会生成大量历史数据。
 
 如果您不需要每个实体，请前往 {% my integrations title="**Settings** > **Devices & services** > **Integrations**" %}，选择 **Victron GX**，选择 **Entities**（实体），然后禁用您不使用的实体。
 
-您还可以通过使用 [Recorder 过滤器](/integrations/recorder/#configure-filter)排除特定的高频变化的 Victron GX 实体来减少 Recorder 数据的增长。如果您需要保留更多数据，可以在 {% term "`configuration.yaml`" %} 文件中设置 Recorder 选项，例如 [`commit_interval`](/integrations/recorder/#commit_interval) 和 [`purge_keep_days`](/integrations/recorder/#purge_keep_days)，以适合您的设置。
+您还可以通过使用 [Recorder 过滤器](/home-assistant/integrations/recorder/#configure-filter)排除特定的高频变化的 Victron GX 实体来减少 Recorder 数据的增长。如果您需要保留更多数据，可以在 {% term "`configuration.yaml`" %} 文件中设置 Recorder 选项，例如 [`commit_interval`](/home-assistant/integrations/recorder/#commit_interval) 和 [`purge_keep_days`](/home-assistant/integrations/recorder/#purge_keep_days)，以适合您的设置。
 
 例如，要将一个 Victron GX 实体从 Recorder 中排除：
 

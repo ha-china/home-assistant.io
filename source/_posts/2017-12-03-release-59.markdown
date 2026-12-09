@@ -11,18 +11,18 @@ categories:
 og_image: /images/blog/2017-12-0.59/components.png
 ---
 
-<a href='/integrations/#version/0.59'><img src='/images/blog/2017-12-0.59/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.59'><img src='/home-assistant/images/blog/2017-12-0.59/components.png' style='border: 0;box-shadow: none;'></a>
 
 我们很自豪地宣布 Home Assistant 0.59 正式发布。让您了解一下近况：这是 2017 年倒数第二次发布。我们已经坚持双周发布周期又一年了，但我们决定在圣诞节和新年之间稍作休息。
 
 ## Dominos Pizza 平台
-有了 [@craigjmidwinter] 制作的 Dominos Pizza 集成，您的家现在可以确保您不会挨饿了。结合 [Skybell](/integrations/skybell/) 或 [DoorBird](/integrations/doorbird/)，您将准确知道披萨什么时候送到您家门口。
+有了 [@craigjmidwinter] 制作的 Dominos Pizza 集成，您的家现在可以确保您不会挨饿了。结合 [Skybell](/home-assistant/integrations/skybell/) 或 [DoorBird](/home-assistant/integrations/doorbird/)，您将准确知道披萨什么时候送到您家门口。
 
 ## 颜色选择器
 [@NovapaX] 创建了一个新的颜色选择器。当您用手指拖动颜色标记时，手指上方会出现一个标记，让您可以看到当前的颜色。
 
 <p class='img'>
-    <img src='/images/blog/2017-12-0.59/color-wheel.png' alt='色轮的截图。'>
+    <img src='/home-assistant/images/blog/2017-12-0.59/color-wheel.png' alt='色轮的截图。'>
     色轮的截图。
 </p>
 
@@ -33,7 +33,7 @@ og_image: /images/blog/2017-12-0.59/components.png
 [@balloob] 改进了选择实体（entity）的方式。在自动化编辑器、脚本编辑器以及开发者工具的服务部分中，识别正确的实体会容易得多！自动化编辑器只会建议相关的实体。
 
 <p class='img'>
-    <img src='/images/blog/2017-12-0.59/picker.png' alt='实体选择器的截图。'>
+    <img src='/home-assistant/images/blog/2017-12-0.59/picker.png' alt='实体选择器的截图。'>
     实体选择器的截图。
 </p>
 

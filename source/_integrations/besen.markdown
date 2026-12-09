@@ -6,7 +6,7 @@ ha_domain: besen
 
 **Besen** {% term integration %} 通过低功耗蓝牙将 Home Assistant 连接到 Besen 电动汽车充电桩。
 
-此集成通过 Home Assistant 的 [蓝牙](/integrations/bluetooth) 协议栈直接与充电桩通信。
+此集成通过 Home Assistant 的 [蓝牙](/home-assistant/integrations/bluetooth) 协议栈直接与充电桩通信。
 
 ## 支持的设备
 
@@ -41,7 +41,7 @@ PIN:
 
 此 {% term integration %} 提供一个 **充电** 开关，用于开始或停止充电。
 
-开关状态跟随充电桩报告的充电状态。在计划启动待执行期间，开关保持关闭。要取消计划启动，请对 **充电** 开关使用[**关闭开关**](/actions/switch.turn_off/)动作。由于此时开关已经处于关闭状态，仪表盘上的开关切换无法发送该命令。
+开关状态跟随充电桩报告的充电状态。在计划启动待执行期间，开关保持关闭。要取消计划启动，请对 **充电** 开关使用[**关闭开关**](/home-assistant/actions/switch.turn_off/)动作。由于此时开关已经处于关闭状态，仪表盘上的开关切换无法发送该命令。
 
 ### 数值
 
@@ -56,7 +56,7 @@ PIN:
 以下传感器默认启用：
 
 - **充电功率**：充电桩报告的当前充电功率，单位为瓦特（W）。
-- **总电量**：充电桩报告的累计电量，单位为千瓦时（kWh）。将充电桩添加到[能源仪表盘](/home-energy-management)时请使用此传感器。
+- **总电量**：充电桩报告的累计电量，单位为千瓦时（kWh）。将充电桩添加到[能源仪表盘](/home-assistant/home-energy-management)时请使用此传感器。
 - **本次充电电量**：当前或最近一次完成的充电会话期间输送的电量，单位为千瓦时（kWh）。此值可能会在新会话开始时重置，因此不建议用于能源仪表盘。
 - **会话开始时间**：充电桩开始当前或最近一次完成的充电会话的时间。
 - **会话时长**：充电桩报告的当前或最近一次完成的充电会话的已用时间，单位为秒（s）。
@@ -74,7 +74,7 @@ PIN:
 
 **计划开始时间** 和 **充电时间限制** 传感器仅在计划启动待执行或充电会话进行中时报告值。其他情况下，其状态为未知。
 
-要在 Home Assistant 中设置计划开始时间或充电时间限制，请使用[**开始充电**动作](/actions/besen.start_charging/)。这些传感器也会报告在其他位置设置的值，例如充电桩的手机应用中。
+要在 Home Assistant 中设置计划开始时间或充电时间限制，请使用[**开始充电**动作](/home-assistant/actions/besen.start_charging/)。这些传感器也会报告在其他位置设置的值，例如充电桩的手机应用中。
 
 以下诊断传感器默认禁用：
 
@@ -86,7 +86,7 @@ PIN:
 - **L1 电压** 和 **L1 电流**：为 L1 相报告的电压和电流。
 - **L2 电压**、**L2 电流**、**L3 电压** 和 **L3 电流**：为 L2 和 L3 相报告的电压和电流。这些传感器仅为三相充电桩创建。
 
-要使用默认禁用的实体，请从充电桩设备页面[启用该实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+要使用默认禁用的实体，请从充电桩设备页面[启用该实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ## 动作
 
@@ -101,7 +101,7 @@ PIN:
 
 ## Besen 自动化示例
 
-在电价最低时充电是此集成的常见用法。以下是一些帮助您入门的思路。若要让充电桩自行启动和停止，请参阅[**开始充电**](/actions/besen.start_charging/)动作的示例。
+在电价最低时充电是此集成的常见用法。以下是一些帮助您入门的思路。若要让充电桩自行启动和停止，请参阅[**开始充电**](/home-assistant/actions/besen.start_charging/)动作的示例。
 
 {% include docs/paste_yaml_tip.md %}
 

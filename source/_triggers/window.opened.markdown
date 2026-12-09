@@ -57,7 +57,7 @@ behavior:
   default: each
 for:
   description: >
-    窗户必须保持打开多长时间后触发器才会触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    窗户必须保持打开多长时间后触发器才会触发。接受时长字符串，例如 `00:05:00` 表示五分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -71,7 +71,7 @@ for:
 
 - 使用带有窗户设备类别（device class）的二进制传感器（binary sensor）或窗帘（cover）。
 - 触发器仅在窗户从已知的有效状态发生转换时触发。如果窗户从不可用（`unavailable`）或未知状态（`unknown`）恢复，触发器不会因该恢复而触发。
-- 若要在窗户关闭时做出反应，请使用[窗户关闭](/triggers/window.closed/)。
+- 若要在窗户关闭时做出反应，请使用[窗户关闭](/home-assistant/triggers/window.closed/)。
 
 {% include triggers/try_it.md %}
 

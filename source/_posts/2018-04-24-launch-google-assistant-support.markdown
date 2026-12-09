@@ -11,7 +11,7 @@ og_image: /images/blog/2018-04-google-assistant/google-assistant-home-assistant.
 
 <p class='img'>
   <img
-    src='/images/blog/2018-04-google-assistant/google-assistant-home-assistant.png'
+    src='/home-assistant/images/blog/2018-04-google-assistant/google-assistant-home-assistant.png'
     alt='Home Assistant logo 和 Works with the Google Assistant 徽章'
   />
 </p>
@@ -20,9 +20,9 @@ og_image: /images/blog/2018-04-google-assistant/google-assistant-home-assistant.
 
 开始使用：
 
- - [启用 Home Assistant Link](/cloud/#enabling-the-cloud)（以前称为 Home Assistant Cloud）
+ - [启用 Home Assistant Link](/home-assistant/cloud/#enabling-the-cloud)（以前称为 Home Assistant Cloud）
  - 安装我们的 Google Assistant 技能。截至撰写本文时，该链接尚未上线：你可以打开 Google Home 应用 -> Home Control，点击右下角的蓝色 +，然后在列表中找到 Hass.io。
- - 可选：[调整暴露给 Google Assistant 的设备](/cloud/google_assistant/)。
+ - 可选：[调整暴露给 Google Assistant 的设备](/home-assistant/cloud/google_assistant/)。
 
 注意事项：
 

@@ -18,7 +18,7 @@ curl 'https://simplepu.sh/YOUR_SIMPLEPUSH_KEY/message'
 
 ## 通知
 
-Simplepush 可以通过调用 [`notify` 动作](/integrations/notify/) 来发送通知。
+Simplepush 可以通过调用 [`notify` 动作](/home-assistant/integrations/notify/) 来发送通知。
 
 您可以在 `data` 键下指定 `event`。
 事件可用于自定义通知行为。
@@ -26,7 +26,7 @@ Simplepush 可以通过调用 [`notify` 动作](/integrations/notify/) 来发送
 还可以在 `data` 键下指定 `attachments`。
 附件可以是可以通过 URL 访问的图片、GIF 或视频文件。
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 ## 示例
 

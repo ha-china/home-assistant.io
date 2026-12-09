@@ -42,7 +42,7 @@ Host:
 如果 **Search for devices** 未找到控制器，Home Assistant 会改为要求输入地址。当 Home Assistant 与 Smart Hub 之间的 UDP 发现流量被阻止时，请使用 **Enter host**。
 
 {% tip %}
-Smart Hub 也会为 Apple HomeKit 进行自我广播。因此，Home Assistant 可能会为同一个 Smart Hub 显示单独的 [HomeKit Device](/integrations/homekit_controller/) 发现。请设置 **iZone** 发现（或手动添加 iZone），并忽略 HomeKit Device 发现。HomeKit Device 途径无法为这些 Smart Hub 提供可用的气候控制。
+Smart Hub 也会为 Apple HomeKit 进行自我广播。因此，Home Assistant 可能会为同一个 Smart Hub 显示单独的 [HomeKit Device](/home-assistant/integrations/homekit_controller/) 发现。请设置 **iZone** 发现（或手动添加 iZone），并忽略 HomeKit Device 发现。HomeKit Device 途径无法为这些 Smart Hub 提供可用的气候控制。
 {% endtip %}
 
 ## 多个 iZone 系统
@@ -128,7 +128,7 @@ Home Assistant 在控制器气候实体上镜像了这一点：
 
 如果您的安装人员在 iZone 控制器上锁定了风量调节，则 **Damper minimum** 和 **Damper maximum** 将不可用。如果仅锁定了最小风量，则只有 **Damper minimum** 不可用。
 
-**Damper position** 仅为报告风阀位置的区域创建。有些系统不报告它并显示恒定的 50%，因此该实体默认禁用，除非至少有一个区域报告了不同的值。如果仍要使用它，请[启用该实体](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。
+**Damper position** 仅为报告风阀位置的区域创建。有些系统不报告它并显示恒定的 50%，因此该实体默认禁用，除非至少有一个区域报告了不同的值。如果仍要使用它，请[启用该实体](/home-assistant/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。
 
 风阀位置是尽力而为的，有些控制器不能正确报告它。该值可能与区域模式不同。例如，控制器可能会短暂打开一个用作恒定或旁路的已关闭区域，并且在系统关闭几分钟后位置会降至 0。安装人员的平衡设置也可能将风阀限制在此处设置的最小值和最大值之外。
 
@@ -138,7 +138,7 @@ Home Assistant 在控制器气候实体上镜像了这一点：
 
 带有无线温度传感器的区域具有以下 {% term sensor %} 实体：
 
-- **RF signal**：（诊断）区域传感器的无线电信号强度，以百分比表示。该实体默认禁用。要使用它，请[启用该实体](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。
+- **RF signal**：（诊断）区域传感器的无线电信号强度，以百分比表示。该实体默认禁用。要使用它，请[启用该实体](/home-assistant/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。
 - **Battery**：（诊断）区域传感器的电池电量，以百分比表示。
 
 iZone 控制器仅以粗略的步长报告这些值。RF 信号为 100%、50%、25% 或 0%，电池为 100%、50% 或 0%。RF 信号和电池传感器仅为带有无线传感器的区域创建，并且仅在您的 Smart Hub 报告这些值时才会创建。
@@ -227,7 +227,7 @@ automation: |
 
 ### 自动化：按日程运行区域
 
-使用[日程](/integrations/schedule/)辅助元素设置区域的使用时间，并从 UI 中更改时间而无需编辑自动化。当日程开启时，区域切换到气候控制并设置一个舒适的目标温度。当日程关闭时，区域关闭。
+使用[日程](/home-assistant/integrations/schedule/)辅助元素设置区域的使用时间，并从 UI 中更改时间而无需编辑自动化。当日程开启时，区域切换到气候控制并设置一个舒适的目标温度。当日程关闭时，区域关闭。
 
 - **触发器**：日程开启或关闭
 - **动作**：
@@ -387,7 +387,7 @@ iZone {% term integration %} 集成提供诊断信息以帮助排除故障。下
 2. 选择 **iZone** 集成。
 3. 打开集成条目上的三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Download diagnostics**。
 
-报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/docs/configuration/troubleshooting/#download-diagnostics)。
+报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)。
 
 ### 调试日志
 
@@ -399,7 +399,7 @@ iZone {% term integration %} 集成提供诊断信息以帮助排除故障。下
 4. 复现该问题。
 5. 再次打开三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Disable debug logging**。您的浏览器将下载日志文件。
 
-报告问题时请附上日志文件。更多信息，请参阅[启用调试日志](/docs/configuration/troubleshooting/#enabling-debug-logging)。
+报告问题时请附上日志文件。更多信息，请参阅[启用调试日志](/home-assistant/docs/configuration/troubleshooting/#enabling-debug-logging)。
 
 ## 移除集成
 

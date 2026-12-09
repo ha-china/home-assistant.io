@@ -63,7 +63,7 @@ preset_mode:
 
 - 此动作仅适用于支持预设模式的风扇。
 - 可用的预设模式来自风扇集成，因此名称因设备而异。
-- 要设置百分比而不是命名模式，请使用[设置风扇速度](/actions/fan.set_percentage/)。
+- 要设置百分比而不是命名模式，请使用[设置风扇速度](/home-assistant/actions/fan.set_percentage/)。
 
 {% include actions/try_it.md %}
 

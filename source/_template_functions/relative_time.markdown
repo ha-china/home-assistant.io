@@ -19,7 +19,7 @@ related_functions:
 
 `relative_time` 模板函数返回一个人类可读的字符串，描述某个 {% term datetime %}（日期时间）距今多久。给它一个过去的日期时间，它会返回类似"2 hours"或"3 days"的结果。
 
-此函数已被弃用，建议改用 [`time_since`](/template-functions/time_since/)，它提供相同的功能，并且额外支持控制精度。对于所有新的 {% term templates %}，你都应该使用 [`time_since`](/template-functions/time_since/)。`relative_time` 仍可用于向后兼容，但可能会在未来版本中移除。
+此函数已被弃用，建议改用 [`time_since`](/home-assistant/template-functions/time_since/)，它提供相同的功能，并且额外支持控制精度。对于所有新的 {% term templates %}，你都应该使用 [`time_since`](/home-assistant/template-functions/time_since/)。`relative_time` 仍可用于向后兼容，但可能会在未来版本中移除。
 
 {% include template_functions/usage.md %}
 
@@ -56,7 +56,7 @@ value:
 
 ## 迁移到 time_since
 
-在模板中将 `relative_time` 替换为 [`time_since`](/template-functions/time_since/)。基本用法完全相同：
+在模板中将 `relative_time` 替换为 [`time_since`](/home-assistant/template-functions/time_since/)。基本用法完全相同：
 
 {% example %}
 template: '{{ time_since(states.binary_sensor.front_door.last_changed) }}'
@@ -65,7 +65,7 @@ type: string
 output: "2 hours"
 {% endexample %}
 
-[`time_since`](/template-functions/time_since/) 的优势在于可选的精度参数，它可以让你控制输出中包含多少个时间组成部分：
+[`time_since`](/home-assistant/template-functions/time_since/) 的优势在于可选的精度参数，它可以让你控制输出中包含多少个时间组成部分：
 
 {% example %}
 template: '{{ time_since(states.binary_sensor.front_door.last_changed, 2) }}'
@@ -76,7 +76,7 @@ output: "2 hours 30 minutes"
 
 ## 注意事项
 
-- 已弃用。对于新模板，请使用支持精度参数的 [`time_since`](/template-functions/time_since/)。
+- 已弃用。对于新模板，请使用支持精度参数的 [`time_since`](/home-assistant/template-functions/time_since/)。
 - 仅返回最大的时间单位，并四舍五入到最接近的整数。例如，2 小时 15 分钟会返回 `"2 hours"`，而 2 小时 45 分钟会返回 `"3 hours"`。
 - 由于这种舍入方式，结果不会进位到下一个单位。例如，59 分 40 秒会返回 `"60 minutes"`，而不是 `"1 hour"`。
 - 未来的日期时间会原样返回，不会报错。

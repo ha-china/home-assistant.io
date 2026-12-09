@@ -45,7 +45,7 @@ sender:
 
 ### 用法
 
-MessageBird 是一个通知平台，因此可以通过调用 notify 动作来控制它，[具体说明见此处](/integrations/notify/)。它会向指定的手机号码发送通知。
+MessageBird 是一个通知平台，因此可以通过调用 notify 动作来控制它，[具体说明见此处](/home-assistant/integrations/notify/)。它会向指定的手机号码发送通知。
 
 #### 动作数据示例
 

@@ -51,7 +51,7 @@ availability:
   required: false
   type: template
 device_class:
-  description: 设置[设备类别](/integrations/switch/#device-class)，改变前端显示的设备状态和图标。
+  description: 设置[设备类别](/home-assistant/integrations/switch/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 timeout:
@@ -60,17 +60,17 @@ timeout:
   type: integer
   default: 10
 body_on:
-  description: "命令开关开启的 POST 请求主体。此值可以是[模板](/docs/templating/)。"
+  description: "命令开关开启的 POST 请求主体。此值可以是[模板](/home-assistant/docs/templating/)。"
   required: false
   type: string
   default: "ON"
 body_off:
-  description: "命令开关关闭的 POST 请求主体。此值也可以是[模板](/docs/templating/)。"
+  description: "命令开关关闭的 POST 请求主体。此值也可以是[模板](/home-assistant/docs/templating/)。"
   required: false
   type: string
   default: "OFF"
 is_on_template:
-  description: "一个[模板](/docs/templating/where-to-use/#processing-incoming-data)，用于根据对资源 URL 的 GET 请求返回的值确定开关的状态。此模板的计算结果应为布尔值（True 或 False）。如果该值是有效的 JSON，它将在模板中作为变量 `value_json` 提供。默认值等同于 `'{% raw %}{{ value_json == body_on }}{% endraw %}'`。这意味着默认情况下，当且仅当 GET 请求的响应匹配时，开关的状态才为开启。"
+  description: "一个[模板](/home-assistant/docs/templating/where-to-use/#processing-incoming-data)，用于根据对资源 URL 的 GET 请求返回的值确定开关的状态。此模板的计算结果应为布尔值（True 或 False）。如果该值是有效的 JSON，它将在模板中作为变量 `value_json` 提供。默认值等同于 `'{% raw %}{{ value_json == body_on }}{% endraw %}'`。这意味着默认情况下，当且仅当 GET 请求的响应匹配时，开关的状态才为开启。"
   required: false
   type: string
 username:
@@ -106,7 +106,7 @@ verify_ssl:
 
 ### 使用模板值的开关
 
-此示例展示了一个使用[模板](/docs/templating/)让 Home Assistant 确定其状态的开关。在此示例中，REST 端点返回此 JSON 响应，其中 true 表示开关已开启。
+此示例展示了一个使用[模板](/home-assistant/docs/templating/)让 Home Assistant 确定其状态的开关。在此示例中，REST 端点返回此 JSON 响应，其中 true 表示开关已开启。
 
 ```json
 {"is_active": "true"}

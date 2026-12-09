@@ -292,17 +292,17 @@ data:
 3. 尝试设置或重新加载该集成。
 4. 在 {% my logs title="**Settings** > **System** > **Logs**" %} 下查看日志。
 
-有关调试日志的更多信息，请参阅[调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+有关调试日志的更多信息，请参阅[调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
 
 ### 报告问题
 
 如果您遇到无法通过上述故障排除步骤解决的集成问题：
 
-1. 为该集成启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+1. 为该集成启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
 2. 在 {% my integrations title="**Settings** > **Devices & services**" %} 中重新加载该集成：选择 **Growatt**，打开三个点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **Reload**。
 3. 等待问题出现，或尝试重现该问题。
 4. 从 {% my logs title="**Settings** > **System** > **Logs**" %} 下载日志。
-5. 如果可能，还请下载该集成的[诊断](/integrations/diagnostics)数据。
+5. 如果可能，还请下载该集成的[诊断](/home-assistant/integrations/diagnostics)数据。
 6. 在 GitHub 上[报告该问题](https://github.com/home-assistant/core/issues)，内容包括：
    - 调试日志
    - 诊断数据

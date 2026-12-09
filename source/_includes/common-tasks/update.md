@@ -1,8 +1,8 @@
 #### 前提条件
 
-1. [备份您的安装](/common-tasks/general/backups/)，并将备份和[备份应急工具包](/more-info/backup-emergency-kit/)存放在安全的地方。
-   - 这可确保您在需要时能够[从备份恢复您的安装](/common-tasks/general/backups/#restoring-a-backup)。
-2. 在 [Home Assistant 发布说明](/blog/categories/core/)中查看不向后兼容的更改。请务必查看您当前运行的版本与要升级到的版本之间的所有发布说明。使用浏览器中的搜索功能（`CTRL + f` / `CMD + f`）并搜索 **Backward-incompatible changes**。
+1. [备份您的安装](/home-assistant/common-tasks/general/backups/)，并将备份和[备份应急工具包](/home-assistant/more-info/backup-emergency-kit/)存放在安全的地方。
+   - 这可确保您在需要时能够[从备份恢复您的安装](/home-assistant/common-tasks/general/backups/#restoring-a-backup)。
+2. 在 [Home Assistant 发布说明](/home-assistant/blog/categories/core/)中查看不向后兼容的更改。请务必查看您当前运行的版本与要升级到的版本之间的所有发布说明。使用浏览器中的搜索功能（`CTRL + f` / `CMD + f`）并搜索 **Backward-incompatible changes**。
 
 #### 更新 Home Assistant Core
 
@@ -48,7 +48,7 @@
       docker pull {{ site.installation.container }}:stable
       ```
 
-      **[然后您需要使用新镜像重新创建容器。](/installation/linux#install-home-assistant-container)**
+      **[然后您需要使用新镜像重新创建容器。](/home-assistant/installation/linux#install-home-assistant-container)**
 
   - title: Docker Compose
     content: |

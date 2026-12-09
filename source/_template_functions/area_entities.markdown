@@ -79,7 +79,7 @@ area_name_or_id:
 
 ### 统计区域中已开启的灯的数量
 
-想知道一个房间里当前有多少盏灯是开着的？此示例将 [`area_entities`](/template-functions/area_entities/) 与过滤器结合使用，先筛选出灯，再统计其中已开启的数量。
+想知道一个房间里当前有多少盏灯是开着的？此示例将 [`area_entities`](/home-assistant/template-functions/area_entities/) 与过滤器结合使用，先筛选出灯，再统计其中已开启的数量。
 
 {% example %}
 template: |

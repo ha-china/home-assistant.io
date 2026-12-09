@@ -16,12 +16,12 @@ og_image: /images/blog/2024-07-dashboard-chapter-2/dashboard-banner.png
 </p>
 
 {% note title="Update" %}
-从 Home Assistant 2026.11 开始，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS 情况。
+从 Home Assistant 2026.11 开始，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS 情况。
 {% endnote %}
 
-自我们宣布 [Project Grace](/blog/2024/03/04/dashboard-chapter-1/#what-is-project-grace) 以来，我们每个月都在持续发布新仪表盘设计的更新，而我们的新网格系统终于日趋成熟，我们希望社区贡献者能够参与进来！
+自我们宣布 [Project Grace](/home-assistant/blog/2024/03/04/dashboard-chapter-1/#what-is-project-grace) 以来，我们每个月都在持续发布新仪表盘设计的更新，而我们的新网格系统终于日趋成熟，我们希望社区贡献者能够参与进来！
 
-如果你是一名 UX/UI 设计师或自定义卡片开发者，并希望为 Home Assistant 项目做出贡献，[请注册加入我们的仪表盘工作组](/join-dashboard-group)，并进一步了解你可以做些什么来提升自定义卡片的兼容性。
+如果你是一名 UX/UI 设计师或自定义卡片开发者，并希望为 Home Assistant 项目做出贡献，[请注册加入我们的仪表盘工作组](/home-assistant/join-dashboard-group)，并进一步了解你可以做些什么来提升自定义卡片的兼容性。
 
 <!--more-->
 
@@ -29,23 +29,23 @@ og_image: /images/blog/2024-07-dashboard-chapter-2/dashboard-banner.png
 
 感谢大家的反馈，我们在网格系统和分区布局的基础上继续构建了以下功能：
 
-- [分区的最大列数选项](/blog/2024/04/03/release-20244/#define-the-columns-in-the-section-view)（2024.4）
-- [卡片功能的拖放操作](/blog/2024/05/01/release-20245/#reorder-features-of-the-tile-card)（2024.5）
-- [分区和卡片的可见性选项](/blog/2024/06/05/release-20246/#dashboards)（2024.6）
-- [仪表盘背景](/blog/2024/06/05/release-20246/#setting-a-dashboard-background)（2024.6）
-- [分区视图中可调整大小的卡片](/blog/2024/07/03/release-20247/#resize-the-cards-on-your-dashboard)（2024.7）
+- [分区的最大列数选项](/home-assistant/blog/2024/04/03/release-20244/#define-the-columns-in-the-section-view)（2024.4）
+- [卡片功能的拖放操作](/home-assistant/blog/2024/05/01/release-20245/#reorder-features-of-the-tile-card)（2024.5）
+- [分区和卡片的可见性选项](/home-assistant/blog/2024/06/05/release-20246/#dashboards)（2024.6）
+- [仪表盘背景](/home-assistant/blog/2024/06/05/release-20246/#setting-a-dashboard-background)（2024.6）
+- [分区视图中可调整大小的卡片](/home-assistant/blog/2024/07/03/release-20247/#resize-the-cards-on-your-dashboard)（2024.7）
 
 详情请查看相应的博客文章。
 
 ### 全新徽章！
 
-在即将发布的 2024.8 中，我们将推出重新设计的[徽章](/dashboards/badges/)。
+在即将发布的 2024.8 中，我们将推出重新设计的[徽章](/home-assistant/dashboards/badges/)。
 
-最初的徽章早在 2015 年 8 月的[版本 0.7](/blog/2015/08/31/version-7-revamped-ui-and-improved-distribution/) 中就已创建，其设计自那时起几乎没有变化。徽章设计用于放置在仪表盘视图的顶部，让你一眼就能概览最重要的信息。
+最初的徽章早在 2015 年 8 月的[版本 0.7](/home-assistant/blog/2015/08/31/version-7-revamped-ui-and-improved-distribution/) 中就已创建，其设计自那时起几乎没有变化。徽章设计用于放置在仪表盘视图的顶部，让你一眼就能概览最重要的信息。
 
 根据我们对用户所创建仪表盘的案例研究，我们发现这些徽章的使用率偏低，主要原因是其过时的外观、臃肿的尺寸，以及缺乏可从 UI 配置的选项。相反，我们发现许多用户出于类似目的在使用由同样就职于 Nabu Casa 的 [@piitaya](https://github.com/pittaya) 创建的 [Mushroom Chip 卡片](https://github.com/piitaya/lovelace-mushroom/blob/main/docs/cards/chips.md)。因此，我们决定重新设计徽章，使其与 Mushroom Chip 卡片的设计相匹配。
 
-![新徽章位于仪表盘视图顶部！](/images/blog/2024-07-dashboard-chapter-2/new-badges.png)
+![新徽章位于仪表盘视图顶部！](/home-assistant/images/blog/2024-07-dashboard-chapter-2/new-badges.png)
 
 新徽章提供了丰富的可从 UI 配置的选项。对于每个徽章，你现在可以指定图标、名称和/或状态是否可见，并且可以配置这些组件中的内容：状态可以包含多个要显示的属性，图标可以替换为实体图片，例如人物头像或 media_player 的唱片封面。
 
@@ -67,7 +67,7 @@ og_image: /images/blog/2024-07-dashboard-chapter-2/dashboard-banner.png
 
 ### 我们如何实现这一目标？
 
-曾几何时（我是说 2018 年夏天），[一群开发者聚在一起创建了 Lovelace 仪表盘](/blog/2018/06/22/release-72/)。它是自然生长起来的——开发者们在看到需求时贡献代码，无论是复刻之前状态 UI 中的功能，还是添加他们个人使用的东西。虽然 Lovelace 自带的卡片已经够用，但在易用性和美观性方面还有很大提升空间。为了提高我们的设计标准，我们需要更多具有设计思维的贡献者。
+曾几何时（我是说 2018 年夏天），[一群开发者聚在一起创建了 Lovelace 仪表盘](/home-assistant/blog/2018/06/22/release-72/)。它是自然生长起来的——开发者们在看到需求时贡献代码，无论是复刻之前状态 UI 中的功能，还是添加他们个人使用的东西。虽然 Lovelace 自带的卡片已经够用，但在易用性和美观性方面还有很大提升空间。为了提高我们的设计标准，我们需要更多具有设计思维的贡献者。
 
 于是，（半）开源设计应运而生。
 
@@ -94,9 +94,9 @@ Project Grace 的目标是让家庭中的所有用户都能轻松直观地自定
 
 #### 网格系统
 
-新卡片将基于之前定义的[设计网格系统](/blog/2024/03/04/dashboard-chapter-1/#the-grid-system)，并经过一些调整以获得更好的信息密度和美观性。我们减小了网格中每行的高度，以消除卡片内容与卡片功能之间的空白：
+新卡片将基于之前定义的[设计网格系统](/home-assistant/blog/2024/03/04/dashboard-chapter-1/#the-grid-system)，并经过一些调整以获得更好的信息密度和美观性。我们减小了网格中每行的高度，以消除卡片内容与卡片功能之间的空白：
 
-<p class='text-center'><img src='/images/blog/2024-07-dashboard-chapter-2/card-size-comparison.png' style='width: 66%;' alt='Comparison of the old and new grid dimensions effect on cards'></p>
+<p class='text-center'><img src='/home-assistant/images/blog/2024-07-dashboard-chapter-2/card-size-comparison.png' style='width: 66%;' alt='Comparison of the old and new grid dimensions effect on cards'></p>
 
 最终确定的网格尺寸如下：
 
@@ -105,7 +105,7 @@ Project Grace 的目标是让家庭中的所有用户都能轻松直观地自定
 - 图标大小：40px → 36px
 - 功能高度：40px → 42px
 
-<p class='text-center'><img src='/images/blog/2024-07-dashboard-chapter-2/grid-dimensions.png' alt='Grid size dimensions'></p>
+<p class='text-center'><img src='/home-assistant/images/blog/2024-07-dashboard-chapter-2/grid-dimensions.png' alt='Grid size dimensions'></p>
 
 #### 设计准则
 
@@ -122,7 +122,7 @@ Project Grace 的目标是让家庭中的所有用户都能轻松直观地自定
 
 由于开源设计并不常见，可供参考的先例不多。我们正在试验我们的流程，并会随着经验的积累不断调整。目前，我们制定了以下流程：
 
-1. **工作组，集合！** 如果你是 UX 设计师、产品人员或前端开发者，欢迎[注册](/join-dashboard-group)加入仪表盘工作组！我们会根据仪表盘和卡片设计与开发经验进行挑选。
+1. **工作组，集合！** 如果你是 UX 设计师、产品人员或前端开发者，欢迎[注册](/home-assistant/join-dashboard-group)加入仪表盘工作组！我们会根据仪表盘和卡片设计与开发经验进行挑选。
 2. **见面认识。** 我们将组织介绍工作坊，让大家聚在一起了解我们能提供什么，并确定项目目标。
 3. **从小处着手。** 我们会将每张卡片作为一个独立项目来分配。我们会先从较简单的卡片开始。每位工作组成员可以参与任意数量的卡片。
 4. **研究与设计。** 我们将一起快速研究、构思、制作原型并验证设计，并在 Figma 上实时分享我们的设计和进行中的工作。
@@ -156,7 +156,7 @@ Project Grace 的目标是让家庭中的所有用户都能轻松直观地自定
 
 #### 4. 确保功能可在 UI 中编辑
 
-<p class='text-center'><img src='/images/blog/2024-07-dashboard-chapter-2/card-visual-editor-example.png' style='width: 50%;' alt='Example of a visual editor for a card'></p>
+<p class='text-center'><img src='/home-assistant/images/blog/2024-07-dashboard-chapter-2/card-visual-editor-example.png' style='width: 50%;' alt='Example of a visual editor for a card'></p>
 
 [可视化编辑器](https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card-feature)的加入是自定义卡片易用性的关键，它让更多人能够在自己的仪表盘上编辑和使用这些卡片。请确保在可视化编辑器中只包含必要的选项，同时将较少使用的选项隐藏在 YAML 或折叠式 UI 中，以避免杂乱。
 

@@ -8,7 +8,7 @@ related_actions:
   - alert.turn_on
 ---
 
-使用此动作可在已确认和未确认之间切换[提醒](/integrations/alert/)。如果提醒正在发送通知，它会被确认并停止发送。如果它已经被确认，则会重新开始发送通知。
+使用此动作可在已确认和未确认之间切换[提醒](/home-assistant/integrations/alert/)。如果提醒正在发送通知，它会被确认并停止发送。如果它已经被确认，则会重新开始发送通知。
 
 {% include actions/ui_header.md %}
 

@@ -11,7 +11,7 @@ related_actions:
 
 使用此动作可以检索存储在 Schlage 锁上的所有 PIN 码。例如，你可以在添加或删除某个 PIN 码之前，用它来查看当前设置了哪些 PIN 码。
 
-此动作以[响应数据](/docs/automation/action/#action-response-data)的形式返回结果，并且不会对锁进行任何更改。
+此动作以[响应数据](/home-assistant/docs/automation/action/#action-response-data)的形式返回结果，并且不会对锁进行任何更改。
 
 {% include actions/ui_header.md %}
 

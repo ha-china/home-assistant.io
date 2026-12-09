@@ -50,8 +50,8 @@ value:
 
 ## 背景知识
 
-- 只有元组类型的值才能通过测试。列表、集合、字典和字符串都不能。要检查其他值的类型，请使用 [`typeof`](/template-functions/typeof/)。
-- 要将一个值转换为元组，请使用 [`tuple`](/template-functions/tuple/) 函数。
+- 只有元组类型的值才能通过测试。列表、集合、字典和字符串都不能。要检查其他值的类型，请使用 [`typeof`](/home-assistant/template-functions/typeof/)。
+- 要将一个值转换为元组，请使用 [`tuple`](/home-assistant/template-functions/tuple/) 函数。
 
 {% include template_functions/try_it.md %}
 

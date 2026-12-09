@@ -28,7 +28,7 @@ ha_domain: kodi
 
 您可以通过自动化自定义打开和关闭动作。只需使用相关的 Kodi 设备触发器，您的自动化就会被调用以执行 `turn_on` 或 `turn_off` 序列；请参阅 [Kodi 打开/关闭示例](#turning-kodi-onoff-examples)部分，了解可使用的脚本。
 
-这些自动化可以通过用户界面进行配置（参见[设备触发器](/triggers/device/)自动化）。如果您更喜欢 YAML，则需要从用户界面自动化编辑器中获取设备 ID。自动化的形式如下：
+这些自动化可以通过用户界面进行配置（参见[设备触发器](/home-assistant/triggers/device/)自动化）。如果您更喜欢 YAML，则需要从用户界面自动化编辑器中获取设备 ID。自动化的形式如下：
 
 ```yaml
 automation:
@@ -60,7 +60,7 @@ automation:
 
 #### 使用 Wake on LAN 打开 Kodi
 
-使用此配置，当在 Kodi 设备上调用 `media_player/turn_on` 时，将向指定的 MAC 地址发送一个_魔术数据包_。要使用此动作，首先需要在 Home Assistant 中配置 [`wake_on_lan`](/integrations/wake_on_lan) 集成，只需在您的 {% term "`configuration.yaml`" %} 中添加 `wake_on_lan:` 即可。
+使用此配置，当在 Kodi 设备上调用 `media_player/turn_on` 时，将向指定的 MAC 地址发送一个_魔术数据包_。要使用此动作，首先需要在 Home Assistant 中配置 [`wake_on_lan`](/home-assistant/integrations/wake_on_lan) 集成，只需在您的 {% term "`configuration.yaml`" %} 中添加 `wake_on_lan:` 即可。
 
 ```yaml
 script:
@@ -331,7 +331,7 @@ data:
       type: integer
 {% endconfiguration %}
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。
 
 ## 按键事件
 

@@ -4,7 +4,7 @@ ha_release: '0.90'
 ha_domain: stream
 ---
 
-**Stream** {% term integration %} 提供了一种通过 Home Assistant 代理实时直播流的方式。大多数用户无需进行任何配置，也无需直接与该集成（integration）交互，因为它是[摄像头集成](/integrations/camera)所使用的内部集成。
+**Stream** {% term integration %} 提供了一种通过 Home Assistant 代理实时直播流的方式。大多数用户无需进行任何配置，也无需直接与该集成（integration）交互，因为它是[摄像头集成](/home-assistant/integrations/camera)所使用的内部集成。
 
 ## 配置
 

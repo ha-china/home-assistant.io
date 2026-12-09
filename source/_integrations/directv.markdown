@@ -24,11 +24,11 @@ DirecTV 遥控器平台允许您向 DirecTV 接收器发送遥控器按键。当
 
 ### 在自动化中切换频道
 
-要切换 DirecTV 接收器上的频道，请使用[**播放指定媒体**](/actions/media_player.play_media/)动作，并选择 DirecTV 媒体播放器作为目标。将频道号填写为**媒体内容 ID**（Media content ID），并使用 `channel` 作为**媒体内容类型**（Media content type）。
+要切换 DirecTV 接收器上的频道，请使用[**播放指定媒体**](/home-assistant/actions/media_player.play_media/)动作，并选择 DirecTV 媒体播放器作为目标。将频道号填写为**媒体内容 ID**（Media content ID），并使用 `channel` 作为**媒体内容类型**（Media content type）。
 
 ### 在自动化中发送遥控命令
 
-要向 DirecTV 接收器发送遥控器按键命令，请使用[**发送遥控命令**](/actions/remote.send_command/)动作，并选择 DirecTV 遥控器作为目标。
+要向 DirecTV 接收器发送遥控器按键命令，请使用[**发送遥控命令**](/home-assistant/actions/remote.send_command/)动作，并选择 DirecTV 遥控器作为目标。
 
 一个按下多个按钮的典型动作如下所示：
 

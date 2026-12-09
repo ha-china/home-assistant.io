@@ -50,7 +50,7 @@ action: |
 
 - 此动作以遥控器实体为目标。
 - 如果遥控器不可用，Home Assistant 将无法发送命令。
-- 要打开遥控器，请使用[通过遥控器打开](/actions/remote.turn_on/)。要使用一个动作在开和关之间切换，请使用[通过遥控器切换](/actions/remote.toggle/)。
+- 要打开遥控器，请使用[通过遥控器打开](/home-assistant/actions/remote.turn_on/)。要使用一个动作在开和关之间切换，请使用[通过遥控器切换](/home-assistant/actions/remote.toggle/)。
 
 {% include actions/try_it.md %}
 

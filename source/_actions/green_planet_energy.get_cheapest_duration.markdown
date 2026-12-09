@@ -12,7 +12,7 @@ related_actions:
 
 {% include actions/ui_header.md %}
 
-此动作返回数据而不是改变家中的某些东西，因此需要一个地方来存放其结果。请将它与模板传感器（template sensor）搭配使用，例如[为您的洗碗机找到最便宜的时间](/integrations/green_planet_energy/#find-the-cheapest-time-for-your-dishwasher)示例。
+此动作返回数据而不是改变家中的某些东西，因此需要一个地方来存放其结果。请将它与模板传感器（template sensor）搭配使用，例如[为您的洗碗机找到最便宜的时间](/home-assistant/integrations/green_planet_energy/#find-the-cheapest-time-for-your-dishwasher)示例。
 
 要从自动化或脚本中查找最便宜的时间窗口：
 

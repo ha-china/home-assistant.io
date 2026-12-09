@@ -13,21 +13,21 @@ related:
     title: 备份应急工具包
 ---
 
-**Backup** {% term integration %} 集成可在所有[安装类型](/installation/#about-installation-types)中创建和恢复备份。
+**Backup** {% term integration %} 集成可在所有[安装类型](/home-assistant/installation/#about-installation-types)中创建和恢复备份。
 
-要了解如何创建和恢复备份，请参阅[常见任务](/common-tasks/general/backups/)下的备份部分。
+要了解如何创建和恢复备份，请参阅[常见任务](/home-assistant/common-tasks/general/backups/)下的备份部分。
 
-您不再需要自己创建自动化来执行备份。您可以改为[从 UI 设置自动备份](/common-tasks/general/backups/#setting-up-an-automatic-backup-process)。如果您确实想自己触发备份，该集成提供了相应的动作。
+您不再需要自己创建自动化来执行备份。您可以改为[从 UI 设置自动备份](/home-assistant/common-tasks/general/backups/#setting-up-an-automatic-backup-process)。如果您确实想自己触发备份，该集成提供了相应的动作。
 
 {% include integrations/actions.md %}
 
 ## 恢复备份
 
-要恢复备份，请按照[恢复备份](/common-tasks/general/backups/#restoring-a-backup)中描述的步骤操作。
+要恢复备份，请按照[恢复备份](/home-assistant/common-tasks/general/backups/#restoring-a-backup)中描述的步骤操作。
 
 ## 事件实体
 
-**Backup** {% term integration %} 提供**自动备份** {% term "Event entity" %}（`event.backup_automatic_backup`）。它显示 Home Assistant 创建的上一次备份的状态。尽管名称如此，它也会报告手动备份以及 Home Assistant 在更新前创建的备份。您可以在自动化中使用其属性，例如在备份失败时收到通知。要对备份的结果做出反应，请使用[**事件已接收**](/triggers/event.received/)触发器，并选择事件类型。
+**Backup** {% term integration %} 提供**自动备份** {% term "Event entity" %}（`event.backup_automatic_backup`）。它显示 Home Assistant 创建的上一次备份的状态。尽管名称如此，它也会报告手动备份以及 Home Assistant 在更新前创建的备份。您可以在自动化中使用其属性，例如在备份失败时收到通知。要对备份的结果做出反应，请使用[**事件已接收**](/home-assistant/triggers/event.received/)触发器，并选择事件类型。
 
 该事件实体具有以下属性：
 
@@ -121,7 +121,7 @@ automation: |
 
 ### 自动化：备份后关闭 NAS
 
-如果您的备份存储在仅为备份而开启的 NAS 上，请在备份完成后将其关闭。此示例使用 [Synology DSM](/integrations/synology_dsm/) 集成提供的**关闭**按钮。其他 NAS 集成也可以提供类似的按钮。
+如果您的备份存储在仅为备份而开启的 NAS 上，请在备份完成后将其关闭。此示例使用 [Synology DSM](/home-assistant/integrations/synology_dsm/) 集成提供的**关闭**按钮。其他 NAS 集成也可以提供类似的按钮。
 
 - **触发器**：事件已接收
   - **目标**：自动备份（`event.backup_automatic_backup`）

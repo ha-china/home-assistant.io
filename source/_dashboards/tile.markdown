@@ -14,10 +14,10 @@ related:
     title: 仪表盘卡片
 ---
 
-磁贴卡片可让你快速概览某个{% term entity %}。该卡片允许你添加点按操作，以及用于控制该实体的功能。你还可以选择该{% term entity %}以打开{% term "more info dialog" %}。对于某些{% term entities %}（例如[气候](/integrations/climate)或[人员](/integrations/person){% term entities %}），会显示一个徽章。
+磁贴卡片可让你快速概览某个{% term entity %}。该卡片允许你添加点按操作，以及用于控制该实体的功能。你还可以选择该{% term entity %}以打开{% term "more info dialog" %}。对于某些{% term entities %}（例如[气候](/home-assistant/integrations/climate)或[人员](/home-assistant/integrations/person){% term entities %}），会显示一个徽章。
 
 <p class='img'>
-  <img src='/images/dashboards/tile_card_tap_action.webp' alt='磁贴卡片截图'>
+  <img src='/home-assistant/images/dashboards/tile_card_tap_action.webp' alt='磁贴卡片截图'>
   图标后面的圆形背景表示存在点按操作。
   “Downstairs”和“Upstairs”气候实体带有一个徽章以及一个底部对齐的功能。
 </p>
@@ -35,7 +35,7 @@ entity:
   type: string
 name:
   required: false
-  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体与卡片命名](/dashboards/naming/)。
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体与卡片命名](/home-assistant/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
@@ -43,7 +43,7 @@ icon:
   type: string
 color:
   required: false
-  description: 设置实体处于活动状态时的颜色。默认情况下，颜色基于实体的`state`、`domain`和`device_class`。它接受[颜色令牌](/dashboards/tile/#available-colors)或十六进制颜色代码。
+  description: 设置实体处于活动状态时的颜色。默认情况下，颜色基于实体的`state`、`domain`和`device_class`。它接受[颜色令牌](/home-assistant/dashboards/tile/#available-colors)或十六进制颜色代码。
   type: string
   default: state
 show_entity_picture:
@@ -73,31 +73,31 @@ time_format:
   type: [string, map]
 tap_action:
   required: false
-  description: 点按卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。默认情况下，会显示更多信息对话框。
+  description: 点按卡片时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#tap-action)。默认情况下，会显示更多信息对话框。
   type: map
 hold_action:
   required: false
-  description: 点按并按住时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
+  description: 点按并按住时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 icon_tap_action:
   required: false
-  description: 点按图标时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。默认情况下，会切换（`toggle`）实体（如果可行），否则显示更多信息对话框。
+  description: 点按图标时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#tap-action)。默认情况下，会切换（`toggle`）实体（如果可行），否则显示更多信息对话框。
   type: map
 icon_hold_action:
   required: false
-  description: 点按并按住图标时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
+  description: 点按并按住图标时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 icon_double_tap_action:
   required: false
-  description: 双击图标时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击图标时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 features:
   required: false
-  description: 用于控制实体的额外小部件。请参阅[可用功能](/dashboards/features)。
+  description: 用于控制实体的额外小部件。请参阅[可用功能](/home-assistant/dashboards/features)。
   type: list
 features_position:
   required: false

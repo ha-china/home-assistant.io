@@ -15,7 +15,7 @@ categories:
 
 由于我们并未参与 Raspberry Pi 的 beta 计划，为 Home Assistant OS 添加 Raspberry Pi 5 支持的工作尚未开始。目前还很难估计工作量有多大，但我们想强调的是，这是一项重要任务，我们希望把它做好。虽然 beta 版本会尽早发布，但我们目前预计稳定版要到今年年底或 2024 年初才会推出。
 
-这意味着在发布时，你无法在 Raspberry Pi 5 上运行 Home Assistant OS。不使用 Home Assistant OS 的[其他安装方法](/installation/)是可用的，但我们只推荐高级用户使用这些方法。如果你目前使用 Home Assistant OS 并且已经预订了 Raspberry Pi 5，我们建议你等待 Raspberry Pi 5 的稳定版发布后再迁移你的安装。
+这意味着在发布时，你无法在 Raspberry Pi 5 上运行 Home Assistant OS。不使用 Home Assistant OS 的[其他安装方法](/home-assistant/installation/)是可用的，但我们只推荐高级用户使用这些方法。如果你目前使用 Home Assistant OS 并且已经预订了 Raspberry Pi 5，我们建议你等待 Raspberry Pi 5 的稳定版发布后再迁移你的安装。
 
 对于 Home Assistant Yellow 的拥有者来说，Raspberry Pi 尚未就基于 Raspberry Pi 5 的潜在 Compute Module 5 发表任何声明。只有当他们提供关于新 Compute Module 及其规格的信息后，我们才能确认与 Home Assistant Yellow 的兼容性。我们还想指出，从 Raspberry Pi 4 发布到 Compute Module 4 发布之间相隔了 16 个月。对于目前正在寻找 Compute Module 4 来完成 Home Assistant Yellow 套件的用户，我们很高兴地告诉大家，Compute Module 4 的供货情况已再次好转，正如 [rpilocator](https://rpilocator.com/?cat=CM4) 上所示。
 

@@ -11,15 +11,15 @@ categories:
 og_image: /images/blog/2018-02-0.64/components.png
 ---
 
-<a href='/integrations/#version/0.64'><img src='/images/blog/2018-02-0.64/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.64'><img src='/home-assistant/images/blog/2018-02-0.64/components.png' style='border: 0;box-shadow: none;'></a>
 
 🎉 1000 个集成，1000 个集成，1000 个集成！🎉
 
-没错，Home Assistant 0.64 来了！如果你错过了我们最新的 [Home Assistant Link 更新](/blog/2018/02/19/cloud-update/)（前身为 Home Assistant Cloud）的消息：Home Assistant Alexa 技能现已在所有地区上线，我们正在与 Google 合作，争取让 Google Assistant 的 Smart Home 技能获得批准。激动人心的时刻！
+没错，Home Assistant 0.64 来了！如果你错过了我们最新的 [Home Assistant Link 更新](/home-assistant/blog/2018/02/19/cloud-update/)（前身为 Home Assistant Cloud）的消息：Home Assistant Alexa 技能现已在所有地区上线，我们正在与 Google 合作，争取让 Google Assistant 的 Smart Home 技能获得批准。激动人心的时刻！
 
 与此同时，一些很棒的新集成已经落地，其中包括又一款汽车 🚗 这次是 BMW。
 
-这将是最后一个支持 Python 3.4 的版本。从下一个版本开始，所需的最低版本将是 Python 3.5.3。[在此了解更多。](/blog/2017/10/06/deprecating-python-3.4-support/)
+这将是最后一个支持 Python 3.4 的版本。从下一个版本开始，所需的最低版本将是 Python 3.5.3。[在此了解更多。](/home-assistant/blog/2017/10/06/deprecating-python-3.4-support/)
 
 ## HomeKit
 

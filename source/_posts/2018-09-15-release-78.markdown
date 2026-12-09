@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2018-09-release-0.78/components.png
 ---
-<a href='/integrations/#version/0.78'><img src='/images/blog/2018-09-release-0.78/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.78'><img src='/home-assistant/images/blog/2018-09-release-0.78/components.png' style='border: 0;box-shadow: none;'></a>
 
 新版本发布的时候到了，哦天哪，活着真好！今天是我们五周年（！！！）纪念日。五年来，我们一直把注重隐私、本地控制的家庭自动化带给您的家。祝我们生日快乐。
 

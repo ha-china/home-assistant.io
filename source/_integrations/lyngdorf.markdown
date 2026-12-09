@@ -88,7 +88,7 @@ Host:
 - **音频信息**和**视频信息**：输入信号的格式。
 - **流媒体音源**：当前活动的流媒体服务。
 - **区域 B 音频输入**和**区域 B 流媒体音源**：区域 B 的相同信息（如果存在）。
-- **最大音量**：设备允许的最高音量，在其自身菜单中设置。超过此限制的音量提升命令无效。此传感器仅在报告最大音量的型号上创建。它[默认被禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **最大音量**：设备允许的最高音量，在其自身菜单中设置。超过此限制的音量提升命令无效。此传感器仅在报告最大音量的型号上创建。它[默认被禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 ## 使用场景
 

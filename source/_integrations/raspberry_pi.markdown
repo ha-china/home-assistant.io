@@ -8,7 +8,7 @@ ha_domain: raspberry_pi
 
 您无需进行任何设置。当您在 Raspberry Pi 上运行 {% term "Home Assistant Operating System" %} 时，Home Assistant 会自动检测板子并自行添加此集成（integration）。
 
-如果您想在 Raspberry Pi 上安装 Home Assistant，请参阅 [Raspberry Pi 安装指南](/installation/raspberrypi/)。
+如果您想在 Raspberry Pi 上安装 Home Assistant，请参阅 [Raspberry Pi 安装指南](/home-assistant/installation/raspberrypi/)。
 
 ## 支持的设备
 
@@ -19,7 +19,7 @@ ha_domain: raspberry_pi
 - Raspberry Pi 3
 - Raspberry Pi 2
 
-[安装指南](/installation/raspberrypi/) 列出了 Home Assistant Operating System 当前支持的板子。较旧的板子可能仍会被识别，即使它们已不再受支持。
+[安装指南](/home-assistant/installation/raspberrypi/) 列出了 Home Assistant Operating System 当前支持的板子。较旧的板子可能仍会被识别，即使它们已不再受支持。
 
 ## 配置
 

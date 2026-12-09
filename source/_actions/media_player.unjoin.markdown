@@ -46,7 +46,7 @@ action: |
 
 ## 了解更多
 
-- 此操作仅适用于支持播放器分组的多房间音频系统。要将播放器组合在一起，请使用[组合媒体播放器](/actions/media_player.join/)。
+- 此操作仅适用于支持播放器分组的多房间音频系统。要将播放器组合在一起，请使用[组合媒体播放器](/home-assistant/actions/media_player.join/)。
 
 {% include actions/try_it.md %}
 

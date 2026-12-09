@@ -73,7 +73,7 @@ Ping 次数:
 
 当主机完全不回复时，`Packet loss` 显示 100%，并且往返时间和抖动实体会变为不可用，因为没有什么可测量的。当无法解析主机名时，所有这些实体都会变为不可用。
 
-**这些实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，如有需要，可以在 UI 中启用。**
+**这些实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，如有需要，可以在 UI 中启用。**
 
 ## 存在检测
 
@@ -92,15 +92,15 @@ Ping 次数:
 4. 选择带有人员图标 {% icon "mdi:account" %} 的实体，选择齿轮 {% icon "mdi:cog-outline" %}，然后开启 **启用**。
 5. 选择 **更新**。
 
-这些设备追踪器是[连接追踪器](/integrations/device_tracker/#connection-trackers)。它们的 `tracking_type` 状态属性设置为 `connection`，并报告设备是否连接到关联的地理位置区域，默认情况下为家庭地理位置区域。它们不提供纬度或经度属性。在自动化中进行简单的家庭存在检查时，请使用检查追踪器是否为 `home` 的状态条件。
+这些设备追踪器是[连接追踪器](/home-assistant/integrations/device_tracker/#connection-trackers)。它们的 `tracking_type` 状态属性设置为 `connection`，并报告设备是否连接到关联的地理位置区域，默认情况下为家庭地理位置区域。它们不提供纬度或经度属性。在自动化中进行简单的家庭存在检查时，请使用检查追踪器是否为 `home` 的状态条件。
 
 {% note %}
 手机在空闲时可能会关闭 Wi-Fi。单个 ping 追踪器本身可能并不可靠。
 {% endnote %}
 
-对于基于人员的存在检测，请将 ping 设备追踪器添加到[人员](/integrations/person/)实体。你可以将其与同一人员的其他追踪器结合使用，例如来自 Home Assistant Companion 应用或路由器集成的追踪器。这样，Home Assistant 就可以使用多个信号来决定该人员是否在家。
+对于基于人员的存在检测，请将 ping 设备追踪器添加到[人员](/home-assistant/integrations/person/)实体。你可以将其与同一人员的其他追踪器结合使用，例如来自 Home Assistant Companion 应用或路由器集成的追踪器。这样，Home Assistant 就可以使用多个信号来决定该人员是否在家。
 
-如果你只需要来自多个 ping 设备或地址的一个开/关存在信号，并且不使用人员实体，请使用 ping 二元传感器实体创建[二元传感器组](/integrations/group/#binary-sensor-light-and-switch-groups) {% term helper %}。默认情况下，当至少一个分组设备可达时，该组为 `on`。
+如果你只需要来自多个 ping 设备或地址的一个开/关存在信号，并且不使用人员实体，请使用 ping 二元传感器实体创建[二元传感器组](/home-assistant/integrations/group/#binary-sensor-light-and-switch-groups) {% term helper %}。默认情况下，当至少一个分组设备可达时，该组为 `on`。
 
 ### ping 存在检测的工作原理
 

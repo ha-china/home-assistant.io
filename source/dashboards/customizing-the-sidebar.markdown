@@ -9,7 +9,7 @@ related:
 它列出了你的仪表盘，并让你可以访问**设置**、通知和用户个人资料。
 
 本页介绍 Home Assistant 的菜单。
-关于在主内容旁边以列形式显示卡片的视图类型，请参阅[侧边栏视图](/dashboards/sidebar/)。
+关于在主内容旁边以列形式显示卡片的视图类型，请参阅[侧边栏视图](/home-assistant/dashboards/sidebar/)。
 
 ## 重新排列侧边栏中的项目
 

@@ -52,7 +52,7 @@ Host:
 - 温度
 - 总挥发性有机化合物指数
 - 电池电量百分比
-- 电池电压（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- 电池电压（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
 - 输入电压（默认禁用）
 - PM0.5 颗粒物计数（默认禁用）
 - PM1 颗粒物计数（默认禁用）

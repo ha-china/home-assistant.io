@@ -7,13 +7,13 @@ installation_name: "Installation independent"
 
 ## 备份
 
-要创建、存储、下载或恢复备份，请参阅[备份](/common-tasks/general/backups/)。
+要创建、存储、下载或恢复备份，请参阅[备份](/home-assistant/common-tasks/general/backups/)。
 
 {% include common-tasks/enable_entities.md %}
 
 ## Integrations
 
-To add an integration, add another instance of an integration, or remove an integration instance, refer to [Integrations](/common-tasks/general/integrations/).
+To add an integration, add another instance of an integration, or remove an integration instance, refer to [Integrations](/home-assistant/common-tasks/general/integrations/).
 
 ## Defining a custom polling interval
 
@@ -25,7 +25,7 @@ To add an integration, add another instance of an integration, or remove an inte
 
 为轮询创建自动化可以让您更灵活地控制轮询时机：
 
-- 并非所有集成都具有可配置的轮询间隔。[**更新实体**](/actions/homeassistant.update_entity/)动作适用于大多数集成。
+- 并非所有集成都具有可配置的轮询间隔。[**更新实体**](/home-assistant/actions/homeassistant.update_entity/)动作适用于大多数集成。
 - 自动化允许您在任意时间进行轮询。例如，如果您的太阳能面板服务商有每日请求次数限制，您可能希望减少轮询频率或在夜间停止轮询，而在白天增加轮询频率。
 
 ### 定义自定义轮询间隔
@@ -39,7 +39,7 @@ To add an integration, add another instance of an integration, or remove an inte
 要了解实体是轮询还是推送数据，请查看提供它的集成：
 
 1. 找到实体所属的集成。前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 并查看 **Integration** 列。
-2. 在[集成文档](/integrations/)中打开该集成的页面。
+2. 在[集成文档](/home-assistant/integrations/)中打开该集成的页面。
 3. 在页面上找到它的 IoT class。以 Push 结尾的类别（例如 Local Push）表示该集成主要接收数据。以 Polling 结尾的类别（例如 Cloud Polling）表示它会请求数据。请将 IoT class 作为集成如何获取数据的一般性参考，它不一定描述每个实体的行为。
 4. 如果页面有 **Data updates** 部分，请阅读该部分以了解实体特定的行为，包括实体是支持轮询、推送更新，还是两者都支持。
 

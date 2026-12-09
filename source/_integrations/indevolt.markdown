@@ -44,7 +44,7 @@ Host:
 
 {% endconfiguration_basic %}
 
-默认情况下，Indevolt 传感器每 30 秒更新一次。您可以在系统选项中禁用轮询，并使用 [update entity](/actions/homeassistant.update_entity/) 动作来定义自己的更新频率。
+默认情况下，Indevolt 传感器每 30 秒更新一次。您可以在系统选项中禁用轮询，并使用 [update entity](/home-assistant/actions/homeassistant.update_entity/) 动作来定义自己的更新频率。
 
 {% include common-tasks/define_custom_polling.md %}
 
@@ -152,7 +152,7 @@ Indevolt 集成提供用于监控您设备的传感器（只读）。
 
 ## 数据更新
 
-Indevolt 集成通过每 30 秒轮询一次 OpenData API 来自动从您的设备获取数据，除非已启用自定义轮询（参见[配置](/integrations/indevolt/#configuration)部分）。如果更新失败，集成将在设定的间隔后重试（自我恢复）。
+Indevolt 集成通过每 30 秒轮询一次 OpenData API 来自动从您的设备获取数据，除非已启用自定义轮询（参见[配置](/home-assistant/integrations/indevolt/#configuration)部分）。如果更新失败，集成将在设定的间隔后重试（自我恢复）。
 
 ## 已知限制
 

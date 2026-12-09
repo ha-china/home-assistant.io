@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作可启动 FFmpeg 传感器，使其重新开始分析摄像头或音频流。例如，你只希望在离家时对车道摄像头启用移动侦测。
 
-此动作适用于 [FFmpeg motion](/integrations/ffmpeg_motion/) 和 [FFmpeg noise](/integrations/ffmpeg_noise/) 集成中的二进制传感器，这些集成使用 [FFmpeg](/integrations/ffmpeg/) 分析摄像头或音频流。
+此动作适用于 [FFmpeg motion](/home-assistant/integrations/ffmpeg_motion/) 和 [FFmpeg noise](/home-assistant/integrations/ffmpeg_noise/) 集成中的二进制传感器，这些集成使用 [FFmpeg](/home-assistant/integrations/ffmpeg/) 分析摄像头或音频流。
 
 {% include actions/ui_header.md %}
 

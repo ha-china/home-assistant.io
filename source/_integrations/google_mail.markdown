@@ -11,8 +11,8 @@ api_link: https://console.cloud.google.com/apis/library/gmail.googleapis.com
 ## 前提条件
 
 你需要配置开发者凭据，以允许 Home Assistant 访问你的 Google 账户。
-这些凭据与 [Nest](/integrations/nest)、[Google Sheets](/integrations/google_sheets) 和 [YouTube](/integrations/youtube) 所需的凭据相同。
-它们与之前为 [Google Calendar](/integrations/google) 推荐的*设备授权（Device Auth）*凭据不同。
+这些凭据与 [Nest](/home-assistant/integrations/nest)、[Google Sheets](/home-assistant/integrations/google_sheets) 和 [YouTube](/home-assistant/integrations/youtube) 所需的凭据相同。
+它们与之前为 [Google Calendar](/home-assistant/integrations/google) 推荐的*设备授权（Device Auth）*凭据不同。
 
 {% include integrations/google_client_secret.md %}
 
@@ -60,4 +60,4 @@ data:
 
 ## 故障排除
 
-如果你的凭据出现错误，可以在[应用凭据（Application Credentials）](/integrations/application_credentials/)用户界面中删除它们。
+如果你的凭据出现错误，可以在[应用凭据（Application Credentials）](/home-assistant/integrations/application_credentials/)用户界面中删除它们。

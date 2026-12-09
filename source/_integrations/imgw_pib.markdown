@@ -36,7 +36,7 @@ Hydrological station:
   - **备注**：并非所有水文站都提供此数据
 - **挺水植被覆盖**
   - **描述**：挺水植被覆盖表示河流横截面中被生长在水面以上的植物占据的比例
-  - **备注**：并非所有水文站都提供此数据，[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+  - **备注**：并非所有水文站都提供此数据，[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
 - **漂浮植被覆盖**
   - **描述**：漂浮植被覆盖表示河流横截面中被漂浮在水面上的植物覆盖的比例
   - **备注**：并非所有水文站都提供此数据，默认禁用

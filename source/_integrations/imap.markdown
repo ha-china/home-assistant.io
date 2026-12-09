@@ -75,12 +75,12 @@ SSL 加密套件列表选项允许你选择此端点接受的 SSL 加密套件�
 
 ### 使用事件
 
-当新邮件到达或在定义的搜索命令范围内有邮件被移除时，`imap` 集成将发送一个可用于触发自动化的自定义[事件](/docs/automation/trigger/#event-trigger)。
-也可以基于[事件数据](/docs/automation/trigger-data/#event-triggers)创建模板 [`binary_sensor` 或 `sensor`](/integrations/template/#trigger-based-template-binary-sensors-buttons-numbers-selects-and-sensors)。
+当新邮件到达或在定义的搜索命令范围内有邮件被移除时，`imap` 集成将发送一个可用于触发自动化的自定义[事件](/home-assistant/docs/automation/trigger/#event-trigger)。
+也可以基于[事件数据](/home-assistant/docs/automation/trigger-data/#event-triggers)创建模板 [`binary_sensor` 或 `sensor`](/home-assistant/integrations/template/#trigger-based-template-binary-sensors-buttons-numbers-selects-and-sensors)。
 
 下表显示了 `trigger.event.data` 附带的属性。该数据是一个字典，包含如下所示的键。
 
-表中显示的属性也可作为自定义事件数据模板的变量使用。[示例](/integrations/imap/#example---custom-event-data-template)展示了如何将其用作事件过滤器。
+表中显示的属性也可作为自定义事件数据模板的变量使用。[示例](/home-assistant/integrations/imap/#example---custom-event-data-template)展示了如何将其用作事件过滤器。
 
 {% note %}
 `text` 属性在模板中作为变量使用时不受大小限制。
@@ -106,7 +106,7 @@ date:
 headers:
   description: 以字典形式表示的邮件 `headers`（标头）。由于标头可能出现多次，其值是可迭代的。如果在选项流程中明确选择，则会包含 `headers`。
 custom:
-  description: 保存自定义事件数据[模板](/docs/templating)的结果。所有属性都可作为模板中的变量使用。
+  description: 保存自定义事件数据[模板](/home-assistant/docs/templating)的结果。所有属性都可作为模板中的变量使用。
 initial:
   description: 如果这是收到的最后一封邮件的初始事件，则返回 `True`。当搜索范围内的邮件被移除且收到的最后一封邮件未发生变化时，会生成一个 `imap_content` 事件，并将 `initial` 属性设置为 `False`。请注意，如果触发邮件未设置 `Message-ID` 标头，则 `initial` 属性将始终设置为 `True`。
 parts:

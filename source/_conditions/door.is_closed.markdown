@@ -57,7 +57,7 @@ behavior:
   default: any
 for:
   description: >
-    门必须保持关闭多长时间后条件才通过。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    门必须保持关闭多长时间后条件才通过。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -70,7 +70,7 @@ for:
 ## 了解更多
 
 - 目标必须是带有门设备类别的门磁传感器或卷帘（cover）。
-- 车库门有自己的条件。要检查车库门是否已关闭，请使用[车库门已关闭](/conditions/garage_door.is_closed/)。
+- 车库门有自己的条件。要检查车库门是否已关闭，请使用[车库门已关闭](/home-assistant/conditions/garage_door.is_closed/)。
 {% include conditions/unavailable_targets.md entities="doors" %}
 
 {% include conditions/try_it.md %}

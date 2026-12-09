@@ -7,7 +7,7 @@ related_actions:
   - rainmachine.restrict_watering
 ---
 
-**RainMachine: Unrestrict all watering** 动作会移除之前通过[限制所有浇水](/actions/rainmachine.restrict_watering/)在 RainMachine 控制器上设置的所有浇水限制。此后，浇水将根据控制器的计划重新开始。
+**RainMachine: Unrestrict all watering** 动作会移除之前通过[限制所有浇水](/home-assistant/actions/rainmachine.restrict_watering/)在 RainMachine 控制器上设置的所有浇水限制。此后，浇水将根据控制器的计划重新开始。
 
 {% include actions/ui_header.md %}
 

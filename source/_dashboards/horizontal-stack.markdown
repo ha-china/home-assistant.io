@@ -46,6 +46,6 @@ cards:
 ```
 
 <p class='img'>
-  <img src='/images/dashboards/horizontal_stack.png' alt='水平堆叠卡片中的两张图片卡片'>
+  <img src='/home-assistant/images/dashboards/horizontal_stack.png' alt='水平堆叠卡片中的两张图片卡片'>
   水平堆叠卡片中的两张图片卡片。
 </p>

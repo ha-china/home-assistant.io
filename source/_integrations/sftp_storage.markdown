@@ -9,9 +9,9 @@ related:
     title: 备份应急工具包
 ---
 
-**SFTP Storage** {% term integration %} 集成与核心的[备份（Backup）](/integrations/backup)集成协同工作。当您在[备份（Backup）](/integrations/backup)集成设置的**位置**部分启用 **SFTP Storage** 后，Home Assistant 会自动将手动和自动备份存储到您的远程 SSH/SFTP 服务器上。
+**SFTP Storage** {% term integration %} 集成与核心的[备份（Backup）](/home-assistant/integrations/backup)集成协同工作。当您在[备份（Backup）](/home-assistant/integrations/backup)集成设置的**位置**部分启用 **SFTP Storage** 后，Home Assistant 会自动将手动和自动备份存储到您的远程 SSH/SFTP 服务器上。
 
-要了解如何创建和恢复备份，请参阅[常见任务](/common-tasks/general/backups/)下的备份部分。
+要了解如何创建和恢复备份，请参阅[常见任务](/home-assistant/common-tasks/general/backups/)下的备份部分。
 
 {% include integrations/config_flow.md %}
 

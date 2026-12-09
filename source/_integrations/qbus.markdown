@@ -16,7 +16,7 @@ Qbus 网关通过搜索您的本地网络来查找您的控制器。为此，网
 
 有关将 Home Assistant 与 **Qbus** 控制器一起设置的信息，请参阅 [Qbus 文档](https://iot.qbus.be/)。该文档目前仅提供荷兰语版本，但未来计划提供翻译。
 
-一旦 Qbus 控制器连接到 MQTT 服务器，您需要在 Home Assistant 中设置一个 MQTT 客户端，以实现 Home Assistant 与您的 **Qbus** 系统之间的通信。此客户端应连接到与您的 Qbus 控制器相同的 MQTT 服务器。有关详细说明，请参阅 [MQTT 集成文档](/integrations/mqtt/)。
+一旦 Qbus 控制器连接到 MQTT 服务器，您需要在 Home Assistant 中设置一个 MQTT 客户端，以实现 Home Assistant 与您的 **Qbus** 系统之间的通信。此客户端应连接到与您的 Qbus 控制器相同的 MQTT 服务器。有关详细说明，请参阅 [MQTT 集成文档](/home-assistant/integrations/mqtt/)。
 
 {% include integrations/config_flow.md %}
 
@@ -32,7 +32,7 @@ Qbus 网关通过搜索您的本地网络来查找您的控制器。为此，网
 - **二进制传感器（binary sensor）**：显示气象站的数据和控制器信息。
 - **气候（climate）**：通过设置温度和选择预设来管理恒温器。
 - **窗帘（cover）**：操作窗帘，支持打开、关闭、停止、位置调节和倾斜等动作——具体取决于您的设置。
-  - 百叶在倾斜位置 `0` 和 `100` 时关闭，在 `50` 时打开。[切换窗帘倾斜](/actions/cover.toggle_cover_tilt/)可从两个关闭位置打开百叶。[关闭窗帘倾斜](/actions/cover.close_cover_tilt/)会将其移动到 `0`。
+  - 百叶在倾斜位置 `0` 和 `100` 时关闭，在 `50` 时打开。[切换窗帘倾斜](/home-assistant/actions/cover.toggle_cover_tilt/)可从两个关闭位置打开百叶。[关闭窗帘倾斜](/home-assistant/actions/cover.close_cover_tilt/)会将其移动到 `0`。
 - **灯光（light）**：控制调光灯和多色灯，支持开/关功能和亮度调节。多色灯还支持更改颜色和应用效果。
 - **场景（scene）**：激活预定义的场景。
 - **选择（select）**：选择步进值。

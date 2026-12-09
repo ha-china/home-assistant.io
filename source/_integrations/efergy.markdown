@@ -21,7 +21,7 @@ ha_domain: efergy
 
 将创建以下传感器：
 
-- **用电功率**：显示电力消耗的即时汇总值。对于家庭中连接的每个传感器，也会创建一个实体。如果仅检测到一个传感器，该实体将[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **用电功率**：显示电力消耗的即时汇总值。对于家庭中连接的每个传感器，也会创建一个实体。如果仅检测到一个传感器，该实体将[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **每日消耗**：显示当天的能源消耗。（默认禁用）
 - **每周消耗**：显示本周的能源消耗。（默认禁用）
 - **每月消耗**：显示本月的能源消耗。

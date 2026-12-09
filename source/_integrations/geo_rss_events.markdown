@@ -12,7 +12,7 @@ related:
 当家庭附近意外发生事件，而 GeoRSS 信息源中又包含许多代表远处无关条目的事件时，此 {% term integration %} 尤其有用。典型的例子是森林火灾警报或地震。
 
 <p class='img'>
-  <img src='/images/screenshots/geo-rss-incidents-group-screenshot.png' />
+  <img src='/home-assistant/images/screenshots/geo-rss-incidents-group-screenshot.png' />
 </p>
 
 用于比较距离的参考点默认由基本配置中的 `latitude` 和 `longitude` 定义。

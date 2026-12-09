@@ -52,9 +52,9 @@ name:
 
 ## 了解更多
 
-- 此动作会将项目保留在清单中。如果要将其移除，请使用 [移除购物清单项目](/actions/shopping_list.remove_item/)。
-- 要一次性清除所有已完成的项目，请使用 [清除已完成的购物清单项目](/actions/shopping_list.clear_completed_items/)。
-- 此动作会触发一个 [`shopping_list_updated` 事件](/integrations/shopping_list/#using-in-automations)，其 `action` 属性设置为 `complete`。
+- 此动作会将项目保留在清单中。如果要将其移除，请使用 [移除购物清单项目](/home-assistant/actions/shopping_list.remove_item/)。
+- 要一次性清除所有已完成的项目，请使用 [清除已完成的购物清单项目](/home-assistant/actions/shopping_list.clear_completed_items/)。
+- 此动作会触发一个 [`shopping_list_updated` 事件](/home-assistant/integrations/shopping_list/#using-in-automations)，其 `action` 属性设置为 `complete`。
   其他所有修改特定项目状态的动作则使用 `update` 作为 `action` 值。
 
 {% include actions/try_it.md %}

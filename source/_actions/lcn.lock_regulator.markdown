@@ -66,7 +66,7 @@ device_id:
 setpoint:
   description: >
     设定值名称。请参阅
-    [变量与单位](/integrations/lcn/#variables-and-units)。
+    [变量与单位](/home-assistant/integrations/lcn/#variables-and-units)。
   required: true
   type: string
 state:

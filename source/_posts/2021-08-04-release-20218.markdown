@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-08/social.png
 ---
-<a href='/integrations/#version/2021.8'><img src='/images/blog/2021-08/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.8'><img src='/home-assistant/images/blog/2021-08/social.png' style='border: 0;box-shadow: none;'></a>
 
 八月快乐！☀️
 
@@ -80,7 +80,7 @@ UX 代表"用户体验"，这是 Matthias 的专业领域，也是他将致力�
 
 但这需要的不仅仅是发布说明中的一段话，它需要一篇专门的博客！所以，此刻请（暂时）停止阅读发布说明，去阅读 Paulus 就此撰写的博客：
 
-[阅读关于 Home Assistant 全新家庭能源管理功能的博客](/blog/2021/08/04/home-energy-management/)
+[阅读关于 Home Assistant 全新家庭能源管理功能的博客](/home-assistant/blog/2021/08/04/home-energy-management/)
 
 ## 长期统计数据
 
@@ -90,10 +90,10 @@ UX 代表"用户体验"，这是 Matthias 的专业领域，也是他将致力�
 
 集成现在可以向 Home Assistant 提示传感器所代表的数值类型，使我们能够以更高效的方式处理和存储这些数据。每小时，我们会计算诸如平均值、最小值/最大值，或该小时内产生的差值，并仅将该结果存储到我们的长期统计数据中。
 
-这些统计数据是新能源仪表盘的部分支撑，但它们也可以用于其他任何用途：隆重推出 Lovelace [统计图表卡片](/dashboards/statistics-graph/)。
+这些统计数据是新能源仪表盘的部分支撑，但它们也可以用于其他任何用途：隆重推出 Lovelace [统计图表卡片](/home-assistant/dashboards/statistics-graph/)。
 
 <p class='img'>
-<img src='/images/blog/2021-08/statistics-graph.png' alt='Screenshot of the new Lovelace statistics graph card'>
+<img src='/home-assistant/images/blog/2021-08/statistics-graph.png' alt='Screenshot of the new Lovelace statistics graph card'>
 全新 Lovelace 统计图表卡片的截图。
 </p>
 
@@ -110,7 +110,7 @@ UX 代表"用户体验"，这是 Matthias 的专业领域，也是他将致力�
 新的能源仪表盘就使用了这个新的视图布局，当然，它也可以在其他 Lovelace 仪表盘中使用。
 
 <p class='img'>
-<img src='/images/blog/2021-08/sidebar-view.png' alt='Screenshot of new Lovelace sidebar view layout'>
+<img src='/home-assistant/images/blog/2021-08/sidebar-view.png' alt='Screenshot of new Lovelace sidebar view layout'>
 全新 Lovelace 侧边栏视图布局的截图。
 </p>
 
@@ -121,11 +121,11 @@ Lovelace 仪表盘卡片的一个不错的小更新：指针模式！
 在指针模式下，不再显示数值并部分填充，而是显示完整的仪表盘，并用指针指出数值。而且，如果你在仪表盘卡片配置中添加了严重程度（severity），它将始终显示。
 
 <p class='img'>
-<img src='/images/blog/2021-08/gauge-needle.png' alt='Screenshot of the Gauge card in needle mode with severity configured'>
+<img src='/home-assistant/images/blog/2021-08/gauge-needle.png' alt='Screenshot of the Gauge card in needle mode with severity configured'>
 配置了严重程度的指针模式仪表盘卡片截图。
 </p>
 
-这些设置可以直接在 Lovelace UI 编辑器中使用；更多信息 and 示例请参阅[仪表盘卡片文档](/dashboards/gauge/)。
+这些设置可以直接在 Lovelace UI 编辑器中使用；更多信息 and 示例请参阅[仪表盘卡片文档](/home-assistant/dashboards/gauge/)。
 
 ## 货币核心设置
 
@@ -139,7 +139,7 @@ Lovelace 仪表盘卡片的一个不错的小更新：指针模式！
 
 ## 警报器
 
-上个版本我们介绍了 [`select` 实体](/blog/2021/07/07/release-20217/#new-entity-select)，这个版本我们推出 `siren` 实体！🚨
+上个版本我们介绍了 [`select` 实体](/home-assistant/blog/2021/07/07/release-20217/#new-entity-select)，这个版本我们推出 `siren` 实体！🚨
 
 感谢 [@raman325] 将这个发声器加入大家庭！他还实现了第一个支持警报器的集成：Z-Wave JS 集成。所以，如果你有一个支持 Z-Wave 的警报器，现在就可以控制它了。
 
@@ -155,7 +155,7 @@ August、HomeKit Controller 和模板集成已添加对这些新状态的支持�
 
 ### This
 
-当自动化或脚本被触发运行时，会有一个新变量可用：`this`。这个变量包含正在运行的自动化或脚本的[状态对象](/docs/configuration/state_object/)，让你可以直接访问有关该自动化的信息。感谢 [@r-t-s]！
+当自动化或脚本被触发运行时，会有一个新变量可用：`this`。这个变量包含正在运行的自动化或脚本的[状态对象](/home-assistant/docs/configuration/state_object/)，让你可以直接访问有关该自动化的信息。感谢 [@r-t-s]！
 
 ### 设备模板函数
 

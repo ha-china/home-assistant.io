@@ -30,7 +30,7 @@ API 令牌用于对 Lichess API 的请求进行身份验证。要生成 API 令�
 
 该集成会为您的 Bullet、Blitz、Rapid 和 Classical 等级分创建传感器，同时还会创建在这些模式下已对局数量的传感器。
 
-以下模式的等级分和对局数量实体也可用，但[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
+以下模式的等级分和对局数量实体也可用，但[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
 - Puzzles（谜题）
 - Ultra Bullet（超快棋）
 - Correspondence（通信棋）

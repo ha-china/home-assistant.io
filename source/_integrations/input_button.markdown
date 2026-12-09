@@ -46,7 +46,7 @@ input_button:
 
 每个输入按钮实体都会记录该输入按钮实体上次在 Home Assistant 用户界面中被按下或通过动作被按下的时间戳。
 
-要在按下按钮辅助元素时运行自动化，请使用[按钮被按下](/triggers/button.pressed/)触发器。例如：
+要在按下按钮辅助元素时运行自动化，请使用[按钮被按下](/home-assistant/triggers/button.pressed/)触发器。例如：
 
 ```yaml
 triggers:
@@ -59,7 +59,7 @@ actions:
       message: "My button has been pressed!"
 ```
 
-更多详细信息和示例，请参阅[按钮被按下](/triggers/button.pressed/)触发器。
+更多详细信息和示例，请参阅[按钮被按下](/home-assistant/triggers/button.pressed/)触发器。
 
 {% include integrations/actions.md %}
 
@@ -73,7 +73,7 @@ actions:
 
 #### 描述
 
-按钮辅助元素通过 [`default_config:`](/integrations/default_config/) 提供，该配置默认包含在你的 {% term "`configuration.yaml`" %} 中。如果你删除了 `default_config:`，该选项就不再可用。
+按钮辅助元素通过 [`default_config:`](/home-assistant/integrations/default_config/) 提供，该配置默认包含在你的 {% term "`configuration.yaml`" %} 中。如果你删除了 `default_config:`，该选项就不再可用。
 
 #### 解决方案
 

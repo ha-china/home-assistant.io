@@ -71,7 +71,7 @@ ha_domain: vacuum
 当吸尘器在预定的会议期间开始清扫时，自动将其暂停，以保持通话安静，然后给自己发送提醒，稍后恢复清扫任务。
 
 - **触发器**：办公室吸尘器的 `vacuum.started_cleaning`。
-- **条件**：日历或忙碌[传感器](/integrations/binary_sensor/)报告会议正在进行中，并且 `vacuum.is_cleaning` 确认机器人仍在运行。
+- **条件**：日历或忙碌[传感器](/home-assistant/integrations/binary_sensor/)报告会议正在进行中，并且 `vacuum.is_cleaning` 确认机器人仍在运行。
 - **动作**：使用 `vacuum.pause` 停止清扫，随后发送一条移动通知，说明吸尘器暂停的原因。
 
 {% details "会议期间暂停清扫的 YAML 示例" %}

@@ -14,7 +14,7 @@ related_functions:
   - striptags
 ---
 
-`forceescape` 过滤器会转义 HTML 特殊字符（`&`、`<`、`>`、`"`、`'`），与 [`escape`](/template-functions/escape/) 过滤器类似，但它会强制进行转义，即使字符串已被标记为安全。通常情况下，一旦字符串通过 [`safe`](/template-functions/safe/) 过滤器被标记为安全，[`escape`](/template-functions/escape/) 就不会再对其进行转义。而 `forceescape` 过滤器会覆盖这一行为。
+`forceescape` 过滤器会转义 HTML 特殊字符（`&`、`<`、`>`、`"`、`'`），与 [`escape`](/home-assistant/template-functions/escape/) 过滤器类似，但它会强制进行转义，即使字符串已被标记为安全。通常情况下，一旦字符串通过 [`safe`](/home-assistant/template-functions/safe/) 过滤器被标记为安全，[`escape`](/home-assistant/template-functions/escape/) 就不会再对其进行转义。而 `forceescape` 过滤器会覆盖这一行为。
 当你需要确保某个值无论在模板链中之前是如何生成的都会被转义时，这非常有用。例如，如果某个值在上游某处被标记为安全，但你希望将其显示为字面文本而不是渲染后的 HTML，`forceescape` 可以确保它被转义。
 
 {% include template_functions/usage.md %}
@@ -47,7 +47,7 @@ value:
 
 ## 了解更多
 
-- 当上游的 [`safe`](/template-functions/safe/) 调用已经将字符串标记为受信任的 HTML 时，请使用此过滤器代替 [`escape`](/template-functions/escape/)。
+- 当上游的 [`safe`](/home-assistant/template-functions/safe/) 调用已经将字符串标记为受信任的 HTML 时，请使用此过滤器代替 [`escape`](/home-assistant/template-functions/escape/)。
 
 {% include template_functions/try_it.md %}
 

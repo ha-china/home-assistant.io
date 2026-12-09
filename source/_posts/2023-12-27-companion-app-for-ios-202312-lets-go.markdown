@@ -11,7 +11,7 @@ og_image: /images/blog/2023-12-ios-lets-go/ios-og.png
 ---
 对于期待 iOS 伴侣应用拥有更多功能和更快开发速度的朋友们，我们有好消息要宣布！我，Bruno Pantaleão，已加入 Nabu Casa 担任 iOS 工程师（当然，也会参与 watchOS、iPadOS 和 macOS 应用的开发），并计划延续 Robbie Trencheny、Zac West 以及社区所做出的杰出工作，给予 iOS 应用应有的关注。那么，让我们来聊聊本月 2023.12 版本的应用吧！
 
-![Companion App for iOS 2023.12](/images/blog/2023-12-ios-lets-go/ios-og.png)
+![Companion App for iOS 2023.12](/home-assistant/images/blog/2023-12-ios-lets-go/ios-og.png)
 
 <!--more-->
 
@@ -19,25 +19,25 @@ og_image: /images/blog/2023-12-ios-lets-go/ios-og.png
 
 如果你拥有 HomePod 或 Apple TV，并且在 Home Assistant 中也有一个 Thread 边界路由器，你可能希望利用 Apple 的网络来控制家中的设备。现在，你可以将 Apple 的 Thread 凭据导入 Home Assistant，然后将 Apple 设为首选的 Thread 网络。
 
-![Apple Thread network credentials sharing](/images/blog/2023-12-ios-lets-go/1.png)
+![Apple Thread network credentials sharing](/home-assistant/images/blog/2023-12-ios-lets-go/1.png)
 
 ## 全新的 watchOS 应用图标
 
 我们使用全新的 Home Assistant 标志更新了 Apple Watch 应用图标。
 
-![New watchOS App Icon](/images/blog/2023-12-ios-lets-go/2.png)
+![New watchOS App Icon](/home-assistant/images/blog/2023-12-ios-lets-go/2.png)
 
 ## watchOS 一键切换所有场景
 
 以前，你必须逐个禁用场景才能将它们从 Apple Watch 上隐藏。如果你和我一样拥有 Philips Hue 网桥，你可能会看到许多自动生成的场景（比如下方的"浴室专注"和"浴室北极光" :D），它们并不总是需要在手表上显示。我们在 iOS 伴侣应用中添加了一个按钮，现在可以快速切换所有场景。
 
-![Toggle all scenes for watchOS](/images/blog/2023-12-ios-lets-go/3.png)
+![Toggle all scenes for watchOS](/home-assistant/images/blog/2023-12-ios-lets-go/3.png)
 
 ## 在应用中随时了解"新功能"
 
 我们在伴侣应用设置中添加了一个**新功能？**链接，方便你快速查看最新的应用发布说明。
 
-![Keep up with Whats new in the App](/images/blog/2023-12-ios-lets-go/4.jpeg)
+![Keep up with Whats new in the App](/home-assistant/images/blog/2023-12-ios-lets-go/4.jpeg)
 
 ## 2024.01 将不再支持 iOS 12、13 和 14
 

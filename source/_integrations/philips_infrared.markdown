@@ -19,7 +19,7 @@ ha_quality_scale: bronze
 
 由于该集成通过红外通信，它以单向、“发出即忘”的方式工作：命令会发送到电视，但没有反馈通道来确认电视的当前状态。因此，该集成使用假定状态（assumed state）。
 
-如果你的 Philips 电视已连接到网络并支持 jointSPACE API，你也可以使用 [Philips TV](/integrations/philips_js/) 集成，它可以读取电视的状态。
+如果你的 Philips 电视已连接到网络并支持 jointSPACE API，你也可以使用 [Philips TV](/home-assistant/integrations/philips_js/) 集成，它可以读取电视的状态。
 
 ## 集成的使用方式
 
@@ -61,7 +61,7 @@ Infrared emitter:
 
 ## Philips 红外自动化示例
 
-以下示例展示了如何自动化 Philips 电视。更多想法，请参阅媒体播放器[动作参考](/integrations/media_player/#list-of-actions)。
+以下示例展示了如何自动化 Philips 电视。更多想法，请参阅媒体播放器[动作参考](/home-assistant/integrations/media_player/#list-of-actions)。
 
 {% include docs/paste_yaml_tip.md %}
 
@@ -111,7 +111,7 @@ automation: |
 
 #### 解决方法
 
-确保红外发射器对准电视的接收窗口，并且两者之间没有任何物体阻挡。更多步骤，请参阅红外文档的[故障排除部分](/connectivity/infrared/#the-device-does-not-respond-to-commands)。
+确保红外发射器对准电视的接收窗口，并且两者之间没有任何物体阻挡。更多步骤，请参阅红外文档的[故障排除部分](/home-assistant/connectivity/infrared/#the-device-does-not-respond-to-commands)。
 
 {% enddetails %}
 
@@ -133,7 +133,7 @@ automation: |
 
 ### 报告问题
 
-如果你需要报告问题，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载集成。重现问题，禁用调试日志，并将自动下载的调试日志附加到你的报告中。
+如果你需要报告问题，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，然后重新加载集成。重现问题，禁用调试日志，并将自动下载的调试日志附加到你的报告中。
 
 ## 移除集成
 

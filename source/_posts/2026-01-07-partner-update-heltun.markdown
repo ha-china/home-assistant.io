@@ -9,9 +9,9 @@ comments: true
 categories: Works-with-Home-Assistant
 og_image: /images/blog/2026-01-partner-update-heltun/art.webp
 ---
-<img src='/images/blog/2026-01-partner-update-heltun/art.webp' style='border: 0;box-shadow: none;' alt="Partner update: HELTUN removed from Works with Home Assistant">
+<img src='/home-assistant/images/blog/2026-01-partner-update-heltun/art.webp' style='border: 0;box-shadow: none;' alt="Partner update: HELTUN removed from Works with Home Assistant">
 
-上个月——其实也是去年！——我们发布了一篇[回顾 2025 年 Works with Home Assistant 计划亮点的博客](/blog/2025/12/09/wwha-2025-recap/)。与任何认证计划一样，我们的合作关系也在不断演变：有些重新开始，有些发展得更大更强，有些则自然走到了尽头。为了让我们社区保持知情，我们想分享其中一项变动的最新情况。当合作伙伴退出该计划时，我们认为公开记录这一点很重要，以便您了解全貌。<!--more-->
+上个月——其实也是去年！——我们发布了一篇[回顾 2025 年 Works with Home Assistant 计划亮点的博客](/home-assistant/blog/2025/12/09/wwha-2025-recap/)。与任何认证计划一样，我们的合作关系也在不断演变：有些重新开始，有些发展得更大更强，有些则自然走到了尽头。为了让我们社区保持知情，我们想分享其中一项变动的最新情况。当合作伙伴退出该计划时，我们认为公开记录这一点很重要，以便您了解全貌。<!--more-->
 
 ## 我们为何做出这一改变
 

@@ -45,7 +45,7 @@ action: |
 ## 了解更多
 
 - 新的 `customize:` 设置将在受影响实体的状态下次更新时生效。
-- 要一次性重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/) 操作。
+- 要一次性重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/) 操作。
 
 {% include actions/stuck.md %}
 

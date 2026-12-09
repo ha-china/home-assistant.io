@@ -19,7 +19,7 @@ ha_domain: wilight
 
 **WiLight** {% term integration %} 允许您在 Home Assistant 中控制您的风扇。
 
-该风扇使用标准的[风扇动作](/integrations/fan/#actions)。您可以设置风速百分比、设置方向、切换风扇状态、关闭或打开风扇。WiLight 风扇有三个风速级别：33%、66% 和 100%。如果您设置了一个中间的百分比，Home Assistant 会使用下一个更高的 WiLight 风速级别。将速度设置为 0% 会关闭风扇。
+该风扇使用标准的[风扇动作](/home-assistant/integrations/fan/#actions)。您可以设置风速百分比、设置方向、切换风扇状态、关闭或打开风扇。WiLight 风扇有三个风速级别：33%、66% 和 100%。如果您设置了一个中间的百分比，Home Assistant 会使用下一个更高的 WiLight 风速级别。将速度设置为 0% 会关闭风扇。
 
 ## 灌溉
 
@@ -30,7 +30,7 @@ ha_domain: wilight
 
 {% include integrations/actions.md %}
 
-浇水开关和暂停开关也使用标准的[开关动作](/integrations/switch/#actions)。
+浇水开关和暂停开关也使用标准的[开关动作](/home-assistant/integrations/switch/#actions)。
 
 触发器规则：
 - 由 8 个十进制字符（"0" 到 "9"）组成的字符串。

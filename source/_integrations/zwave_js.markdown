@@ -14,7 +14,7 @@ related:
 
 **Z-Wave** {% term integration %} 允许您通过 [Z-Wave JS](https://zwave-js.github.io/node-zwave-js/#/) 驱动程序从 Home Assistant 控制 Z-Wave 网络。
 
-本页面介绍 **Z-Wave** 集成。要了解更多关于 Z-Wave 的信息，请参阅 [Z-Wave](/connectivity/z-wave/)。
+本页面介绍 **Z-Wave** 集成。要了解更多关于 Z-Wave 的信息，请参阅 [Z-Wave](/home-assistant/connectivity/z-wave/)。
 
 ## 入门指南
 
@@ -22,7 +22,7 @@ related:
 
 Home Assistant 中的 Z-Wave 网络包括以下元素：
 
-- 一个 Z-Wave 适配器（例如 [Home Assistant Connect ZWA-2](/connect/zwa-2)）
+- 一个 Z-Wave 适配器（例如 [Home Assistant Connect ZWA-2](/home-assistant/connect/zwa-2)）
 - 一个 Z-Wave 服务器（例如 **Z-Wave JS** 应用（以前称为附加组件））
 - 本 Z-Wave 集成
 - Z-Wave 终端设备
@@ -37,7 +37,7 @@ Home Assistant 中的 Z-Wave 网络包括以下元素：
 
 #### 前提条件
 
-- 一个[受支持的 Z-Wave 适配器](/docs/z-wave/controllers/)。
+- 一个[受支持的 Z-Wave 适配器](/home-assistant/docs/z-wave/controllers/)。
   - 第一次使用？如需推荐，请参阅[购买建议部分](#which-z-wave-adapter-should-i-buy)。
 
 #### 搭建 Z-Wave 服务器的步骤
@@ -58,7 +58,7 @@ Home Assistant 中的 Z-Wave 网络包括以下元素：
 5. 等待 Z-Wave JS 应用启动。
 6. 安装完成后，将显示 Z-Wave 适配器的**设备信息**。
    - 您已成功安装 Z-Wave 集成和 Z-Wave JS 应用。
-   - 您现在可以[向 Z-Wave 网络添加设备](/integrations/zwave_js/#adding-a-new-device-to-the-z-wave-network)。
+   - 您现在可以[向 Z-Wave 网络添加设备](/home-assistant/integrations/zwave_js/#adding-a-new-device-to-the-z-wave-network)。
 
 {% note %}
 虽然您的 Z-Wave 网状网络会永久存储在适配器上，但额外的元数据不会。当 Z-Wave 集成首次启动时，它会对整个 Z-Wave 网络进行询问（interview）。根据与 Z-Wave 适配器配对的设备数量，这可能需要一段时间。您可以通过手动唤醒电池供电的设备来加快此过程。大多数情况下，这需要按下这些设备上的按钮（请参阅其说明书）。无需将设备从网状网络中移除再重新添加。
@@ -85,7 +85,7 @@ Home Assistant 中的 Z-Wave 网络包括以下元素：
        - 如果设备已经开启，您可能需要将其断电重启。
    - **选项 2：您的设备不支持 SmartStart**：
      - 将设备设置为包含模式。请参阅设备说明书了解具体操作方法。
-     - 如果您的设备使用 S2 安全方式包含，系统可能会提示您输入随设备提供的 PIN 码。通常，此 PIN 码随文档提供，_并且_也印在设备本身上。有关安全包含的更多信息，请参阅[此部分](/connectivity/z-wave/#z-wave-security)。
+     - 如果您的设备使用 S2 安全方式包含，系统可能会提示您输入随设备提供的 PIN 码。通常，此 PIN 码随文档提供，_并且_也印在设备本身上。有关安全包含的更多信息，请参阅[此部分](/home-assistant/connectivity/z-wave/#z-wave-security)。
 5. 用户界面应确认设备已添加。稍等片刻（几秒到几分钟）后，实体也应会被创建。
 6. 故障排除：如果适配器无法添加/找到您的设备，请取消包含过程。
    - 在某些情况下，先[移除](#removing-a-device-from-a-foreign-z-wave-network)设备（排除，exclusion）再添加可能会有帮助，即使该设备尚未添加到此 Z-Wave 网络。
@@ -122,13 +122,13 @@ Home Assistant 中的 Z-Wave 网络包括以下元素：
 
 ## 使用连接到 ESPHome 设备的 Z-Wave 适配器
 
-您的 Z-Wave 适配器不必插在 Home Assistant 服务器上。它也可以连接到运行 [ESPHome](/integrations/esphome/) 的基于 ESP32 的设备，该设备会通过网络将 Z-Wave 流量传递给 Home Assistant。关于可用的设备，请参阅[将适配器放置在家中的其他位置](/connectivity/z-wave/#placing-your-adapter-elsewhere-in-your-home)。
+您的 Z-Wave 适配器不必插在 Home Assistant 服务器上。它也可以连接到运行 [ESPHome](/home-assistant/integrations/esphome/) 的基于 ESP32 的设备，该设备会通过网络将 Z-Wave 流量传递给 Home Assistant。关于可用的设备，请参阅[将适配器放置在家中的其他位置](/home-assistant/connectivity/z-wave/#placing-your-adapter-elsewhere-in-your-home)。
 
 ### Home Assistant 如何发现连接到 ESPHome 设备的适配器
 
 两个集成协同工作来发现适配器：
 
-1. [ESPHome 集成](/integrations/esphome/)在您的网络上找到 ESPHome 设备。
+1. [ESPHome 集成](/home-assistant/integrations/esphome/)在您的网络上找到 ESPHome 设备。
 2. 在您添加 ESPHome 设备后，它会告知 Home Assistant 有一个 Z-Wave 适配器连接到它。
 3. 然后，Z-Wave 集成会将该适配器显示为已发现的设备。其名称格式为 **Network** _home ID_ **via** _ESPHome 设备名称_ **(ESPHome)**。
 
@@ -138,7 +138,7 @@ Home Assistant 中的 Z-Wave 网络包括以下元素：
   - 在其他安装类型上，将您自己的 [Z-Wave JS 服务器](#setting-up-a-z-wave-server-without-using-the-z-wave-js-app)连接到 `esphome://` 加上 ESPHome 设备的 IP 地址。例如：`esphome://192.168.1.50`。
     - 如果 ESPHome 设备使用 API 加密，请添加 `?key=` 加上其 URL 编码的加密密钥。例如：`esphome://192.168.1.50?key=YOUR_ENCRYPTION_KEY`。详情请参阅 [Z-Wave JS 文档](https://zwave-js.github.io/zwave-js/#/usage/esphome-connection)。
 - 一台运行 ESPHome 并带有 [Z-Wave 代理](https://esphome.io/components/zwave_proxy/)组件的基于 ESP32 的设备。必须连接一个 Z-Wave 适配器。
-  - 例如，插入 [Home Assistant Connect AUX-2](/connect/aux-2/) 的 Home Assistant Connect ZWA-2，或运行 Portable Z-Wave 的 Connect ZWA-2。
+  - 例如，插入 [Home Assistant Connect AUX-2](/home-assistant/connect/aux-2/) 的 Home Assistant Connect ZWA-2，或运行 Portable Z-Wave 的 Connect ZWA-2。
 - 如果您已经在使用 Z-Wave，您的 Z-Wave 网络必须运行在 Z-Wave JS 应用上。
   - 如果您使用 Z-Wave JS UI，请先[迁移到 Z-Wave JS 应用](#migrating-from-z-wave-js-ui-to-the-z-wave-js-app)。
 - 如果适配器上已有 Z-Wave 网络，请在更改适配器的连接方式之前[备份您的 Z-Wave 网络](#backing-up-your-z-wave-network)。
@@ -251,19 +251,19 @@ Home Assistant 中的 Z-Wave 网络包括以下元素：
 2. 通过选择 **Install** 安装 Z-Wave JS 应用。
    - 暂时不要启动该应用。
 3. 安装必要的辅助应用：
-   - 安装 [**Terminal & SSH** 应用](/common-tasks/os/#installing-and-using-the-ssh-app)，以便您可以在 Home Assistant 主机上运行命令。
-   - 安装一个允许您在 Home Assistant 主机上上传和编辑文件的应用，例如 [**File Editor** 应用](/common-tasks/os/#installing-and-using-the-file-editor-app) 或 [**Studio Code Server** 应用](/common-tasks/os/#installing-and-using-the-studio-code-server-app)。
+   - 安装 [**Terminal & SSH** 应用](/home-assistant/common-tasks/os/#installing-and-using-the-ssh-app)，以便您可以在 Home Assistant 主机上运行命令。
+   - 安装一个允许您在 Home Assistant 主机上上传和编辑文件的应用，例如 [**File Editor** 应用](/home-assistant/common-tasks/os/#installing-and-using-the-file-editor-app) 或 [**Studio Code Server** 应用](/home-assistant/common-tasks/os/#installing-and-using-the-studio-code-server-app)。
 
 ### 从 Z-Wave JS UI 下载备份
 
 1. 打开 **Z-Wave JS UI** 网页界面，前往 **Store** 标签页。
 
-   ![Z-Wave JS UI 网页界面中的 Store 标签页](/images/integrations/z-wave/z-wave-js-ui-store-tab.png)
+   ![Z-Wave JS UI 网页界面中的 Store 标签页](/home-assistant/images/integrations/z-wave/z-wave-js-ui-store-tab.png)
 
 2. 下载备份：
    - 在右下角，选择 **Download**。
 
-   ![Z-Wave JS UI 网页界面中的 Download 按钮](/images/integrations/z-wave/z-wave-js-ui-download-backup.png)
+   ![Z-Wave JS UI 网页界面中的 Download 按钮](/home-assistant/images/integrations/z-wave/z-wave-js-ui-download-backup.png)
 
 3. 停止 **Z-Wave JS UI** 应用。
 
@@ -276,43 +276,43 @@ Home Assistant 中的 Z-Wave 网络包括以下元素：
 5. 将备份文件和迁移脚本上传到一个临时文件夹，最好是 `/tmp` 文件夹。
 6. 打开终端，然后使用 `cd /tmp` 导航到 `/tmp` 文件夹。
 
-   ![在终端中导航到临时文件夹](/images/integrations/z-wave/z-wave-js-ui-migration-tmp-1.png)
+   ![在终端中导航到临时文件夹](/home-assistant/images/integrations/z-wave/z-wave-js-ui-migration-tmp-1.png)
 
 7. 通过运行 `chmod +x ./migrate_to_zwave_js_app.sh` 使脚本可执行
 
-   ![在终端中使脚本可执行](/images/integrations/z-wave/z-wave-js-ui-migration-run-chmod.png)
+   ![在终端中使脚本可执行](/home-assistant/images/integrations/z-wave/z-wave-js-ui-migration-run-chmod.png)
 
 8. 运行 `./migrate_to_zwave_js_app.sh <backup-filename>`，然后按照屏幕上的说明操作：
 
-   ![在终端中运行迁移脚本](/images/integrations/z-wave/z-wave-js-ui-migration-run-script.png)
+   ![在终端中运行迁移脚本](/home-assistant/images/integrations/z-wave/z-wave-js-ui-migration-run-script.png)
 
 ### 重新配置 Z-Wave 集成以使用 Z-Wave JS 应用
 
 1. 前往 {% my integrations title="**Settings** > **Devices & services**" domain="zwave_js" %}。
 2. 选择三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reconfigure**。
 
-   ![重新配置 Z-Wave 集成](/images/integrations/z-wave/z-wave-js-ui-migration-reconfigure.png)
+   ![重新配置 Z-Wave 集成](/home-assistant/images/integrations/z-wave/z-wave-js-ui-migration-reconfigure.png)
 
 3. 选择 **Reconfigure the current adapter**。
 
-   ![重新配置当前适配器](/images/integrations/z-wave/z-wave-js-ui-migration-reconfigure-adapter.png)
+   ![重新配置当前适配器](/home-assistant/images/integrations/z-wave/z-wave-js-ui-migration-reconfigure-adapter.png)
 
 4. 根据您的控制器连接方式，您可能需要勾选或取消勾选 **Use the Z-Wave JS app** 复选框。
    - _选项 1：_ 如果您使用的是基于 USB 或基于 TCP 的控制器：
      - 勾选 **Use the Z-Wave JS app** 复选框。
      - 在下一步中，选择您的控制器并选择 **Submit**。
 
-       ![重新配置当前适配器](/images/integrations/z-wave/z-wave-js-ui-migration-select-adapter-1.png)
+       ![重新配置当前适配器](/home-assistant/images/integrations/z-wave/z-wave-js-ui-migration-select-adapter-1.png)
 
    - _选项 2：_ 如果您使用的是 GPIO 模块，或者您的控制器没有出现在列表中：
      - 取消勾选 **Use the Z-Wave JS app** 复选框。
      - 输入您的 Z-Wave JS 应用的连接详情：
        - 在 **URL** 字段中，输入 `ws://core-zwave-js:3000`。
 
-       ![重新配置当前适配器](/images/integrations/z-wave/z-wave-js-ui-migration-enter-url.png)
+       ![重新配置当前适配器](/home-assistant/images/integrations/z-wave/z-wave-js-ui-migration-enter-url.png)
 
 5. 删除您为迁移上传到 `/tmp` 文件夹的临时文件。
-6. 完成！您的 Z-Wave JS 应用现在正在管理您的 Z-Wave 网络。您现在可以卸载 Z-Wave JS UI 应用。步骤请参阅[卸载应用](/common-tasks/os/apps/#uninstalling-an-app)。
+6. 完成！您的 Z-Wave JS 应用现在正在管理您的 Z-Wave 网络。您现在可以卸载 Z-Wave JS UI 应用。步骤请参阅[卸载应用](/home-assistant/common-tasks/os/apps/#uninstalling-an-app)。
 
 ## 在 Z-Wave JS 应用中覆盖适配器的射频区域
 
@@ -429,7 +429,7 @@ Home Assistant 和 Z-Wave JS 团队不对固件更新导致的任何设备损坏
 3. 在 **Device info** 下，选择三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Factory reset**。
 
 
-    ![显示 Z-Wave 适配器设备面板的截图](/images/integrations/z-wave/z-wave-controller-commands.png)
+    ![显示 Z-Wave 适配器设备面板的截图](/home-assistant/images/integrations/z-wave/z-wave-controller-commands.png)
 4. 在设备信息页面上，检查 **Activity** 面板。当您看到状态实体变为不可用时，重置过程已完成。
    - 您现在可以拔下适配器，用它来启动一个新网络，或者将其转交给他人。
 5. 如果您不再需要 Z-Wave 集成，可以将其从 Home Assistant 中[移除](#removing-z-wave-js-from-home-assistant)。
@@ -440,7 +440,7 @@ Z-Wave 集成提供了几个特殊实体，其中一些可用于每个 Z-Wave �
 
 ### 每个 Z-Wave 设备都可用的实体
 
-1. **Node status** 传感器：此传感器显示给定 Z-Wave 设备的节点状态。该传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。可用的节点状态在 [Z-Wave JS 文档](https://zwave-js.github.io/node-zwave-js/#/api/node?id=status)中有说明。它们可以用于状态更改自动化中。例如，在设备失效时 ping 它，或在它唤醒时刷新值。
+1. **Node status** 传感器：此传感器显示给定 Z-Wave 设备的节点状态。该传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。可用的节点状态在 [Z-Wave JS 文档](https://zwave-js.github.io/node-zwave-js/#/api/node?id=status)中有说明。它们可以用于状态更改自动化中。例如，在设备失效时 ping 它，或在它唤醒时刷新值。
 2. **Ping** 按钮：可以按下此按钮来 ping 设备。它是 `zwave_js.ping` 动作的替代方案。
 3. **Adapter/node statistics** 传感器：Z-Wave JS 收集[节点](https://zwave-js.github.io/node-zwave-js/#/api/node?id=quotstatistics-updatedquot)与[适配器](https://zwave-js.github.io/node-zwave-js/#/api/controller?id=quotstatistics-updatedquot)之间通信的统计信息。这些统计信息可用于排查您环境中的射频问题。这些统计信息可在网络配置和设备信息面板中查看。但它们也可以作为默认禁用的传感器提供。
 
@@ -457,7 +457,7 @@ Z-Wave 集成提供了几个特殊实体，其中一些可用于每个 Z-Wave �
 
 以下功能可以从集成配置面板中访问：
 
-![Z-Wave 集成配置面板](/images/integrations/z-wave/z-wave-integration-config-panel.png)
+![Z-Wave 集成配置面板](/home-assistant/images/integrations/z-wave/z-wave-integration-config-panel.png)
 
 - **添加设备**：右下角的按钮。允许您预配置 SmartStart 设备，或启动将新设备添加到网络中的包含流程。
 
@@ -487,15 +487,15 @@ Z-Wave 集成提供了几个特殊实体，其中一些可用于每个 Z-Wave �
 ### 集成菜单
 
 某些功能可以从集成本身的菜单中访问。由于它们并非 Z-Wave 特有，此处不再详细描述。
-![Z-Wave 集成配置面板](/images/integrations/z-wave/z-wave-integration-menu.png)
+![Z-Wave 集成配置面板](/home-assistant/images/integrations/z-wave/z-wave-integration-menu.png)
 
-- **[下载诊断信息](/docs/configuration/troubleshooting/#download-diagnostics)：**导出一个 JSON 文件，描述注册到此集成的所有设备的实体。
+- **[下载诊断信息](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)：**导出一个 JSON 文件，描述注册到此集成的所有设备的实体。
 
 #### 网络设备
 
 以下功能可以从网络上除适配器之外的任何 Z-Wave 设备的设备面板中访问：
 
-![Z-Wave 设备面板](/images/integrations/z-wave/z-wave-device-info.png)
+![Z-Wave 设备面板](/home-assistant/images/integrations/z-wave/z-wave-device-info.png)
 
 - **配置：**提供一种简便的方式来查找和更新设备的配置参数。虽然已有用于设置配置参数值的动作，但此 UI 有时对于一次性更改来说使用起来更快。
 - **重新访谈：**强制设备再次经历访谈流程，以便 Z-Wave JS 能够发现其所有功能。如果您没有看到设备的所有预期实体，这会很有帮助。
@@ -515,7 +515,7 @@ Z-Wave 集成提供了几个特殊实体，其中一些可用于每个 Z-Wave �
 
 有关通知事件数据的说明，请查看 [Z-Wave JS 通知事件文档](https://zwave-js.github.io/node-zwave-js/#/api/node?id=quotnotificationquot)。这些事件以 `zwave_js_notification` 事件类型触发。
 
-通知事件数据可用于触发自动化，既可以在自动化 UI 中，也可以在 YAML 中通过事件平台使用。通过在[工具](/docs/tools/dev-tools/#listening-to-events)中订阅 zwave_js_notification 事件来查看事件的详细信息。
+通知事件数据可用于触发自动化，既可以在自动化 UI 中，也可以在 YAML 中通过事件平台使用。通过在[工具](/home-assistant/docs/tools/dev-tools/#listening-to-events)中订阅 zwave_js_notification 事件来查看事件的详细信息。
 
 ```yaml
 # Fires whenever the lock is unlocked by the keypad.
@@ -634,7 +634,7 @@ triggers:
 
 ### 值更新事件
 
-由于某些设备不遵循 Z-Wave 规范，存在设备发送了值更新但 Home Assistant 中未检测到状态变化的情况。为弥补这一差距，可以监听 `zwave_js_value_updated` 事件，以捕获受影响实体接收到的任何值更新。此事件**按设备和按实体域启用**，并且这些实体的 `assumed_state` 将被设置为 `true`。此更改会影响这些实体的 UI 外观；如果您希望 UI 与未将 `assumed_state` 设置为 `true` 的同类型其他实体一致，可以通过[实体自定义](/integrations/homeassistant/#assumed_state)覆盖该设置。
+由于某些设备不遵循 Z-Wave 规范，存在设备发送了值更新但 Home Assistant 中未检测到状态变化的情况。为弥补这一差距，可以监听 `zwave_js_value_updated` 事件，以捕获受影响实体接收到的任何值更新。此事件**按设备和按实体域启用**，并且这些实体的 `assumed_state` 将被设置为 `true`。此更改会影响这些实体的 UI 外观；如果您希望 UI 与未将 `assumed_state` 设置为 `true` 的同类型其他实体一致，可以通过[实体自定义](/home-assistant/integrations/homeassistant/#assumed_state)覆盖该设置。
 
 以下设备目前支持此事件：
 
@@ -701,7 +701,7 @@ actions:
 有多种方式可以运行此服务器：
 下图说明了选项 1 和选项 3，它们仅适用于 Home Assistant OS。
 
-![安装选项 1 和 3 概览](/images/integrations/z-wave/z-wave-server-install-options-1-2.png)
+![安装选项 1 和 3 概览](/home-assistant/images/integrations/z-wave/z-wave-server-install-options-1-2.png)
 
 **选项 1：官方 Z-Wave JS 应用，如上所述**
 
@@ -720,7 +720,7 @@ _此选项仅适用于 {% term "Home Assistant Operating System" %}（推荐的�
 这被视为更复杂的使用场景。在这种情况下，您直接运行 Z-Wave JS Server 或 Z-Wave JS UI NodeJS 应用程序。安装和维护超出了本文档的范围。有关信息，请参阅 [Z-Wave JS 服务器](https://github.com/zwave-js/zwave-js-server)或 [Z-Wave JS UI](https://github.com/zwave-js/zwave-js-ui/) GitHub 仓库。
 
 {% note %}
-[受支持的 Z-Wave 适配器](/docs/z-wave/controllers/)。Z-Wave 适配器应连接到与 Z-Wave JS 服务器运行所在相同的主机。在 Z-Wave JS 服务器的配置中，您需要提供此适配器的路径。建议使用适配器路径的 `/dev/serial-by-id/yourdevice` 版本，以确保路径在重启后不会改变。最常见的已知路径是 `/dev/serial/by-id/usb-0658_0200-if00`。
+[受支持的 Z-Wave 适配器](/home-assistant/docs/z-wave/controllers/)。Z-Wave 适配器应连接到与 Z-Wave JS 服务器运行所在相同的主机。在 Z-Wave JS 服务器的配置中，您需要提供此适配器的路径。建议使用适配器路径的 `/dev/serial-by-id/yourdevice` 版本，以确保路径在重启后不会改变。最常见的已知路径是 `/dev/serial/by-id/usb-0658_0200-if00`。
 {% endnote %}
 
 {% note %}
@@ -752,7 +752,7 @@ _此选项仅适用于 {% term "Home Assistant Operating System" %}（推荐的�
 
 ### 我应该购买哪款 Z-Wave 适配器？
 
-关于推荐的适配器，请参阅 [Z-Wave 适配器](/docs/z-wave/controllers/)。
+关于推荐的适配器，请参阅 [Z-Wave 适配器](/home-assistant/docs/z-wave/controllers/)。
 
 ### 为什么我（没有）被自动提示安装 Z-Wave？
 
@@ -876,13 +876,13 @@ Z-Wave 不会定期自动轮询设备。轮询很快会导致网络拥塞，因�
 
 在 Home Assistant 中，目前无法将 Z-Wave 控制器设置为学习模式以从另一个控制器接收网络信息。
 
-### 使用[经典入网](/connectivity/z-wave/#classic-inclusion-versus-smartstart)将适配器加入/移出现有网络
+### 使用[经典入网](/home-assistant/connectivity/z-wave/#classic-inclusion-versus-smartstart)将适配器加入/移出现有网络
 
 管理空网络的 Z-Wave 控制器也可以加入另一个网络并在其中充当辅助控制器。但是，在 Home Assistant 中这是不可能的。Home Assistant 不允许 Z-Wave 控制器加入另一个网络，因为 Home Assistant 充当中央枢纽。
 
 ## Z-Wave 关联组
 
-在 Home Assistant 中，仅实现了一个[关联组](/connectivity/z-wave/#association-group)：
+在 Home Assistant 中，仅实现了一个[关联组](/home-assistant/connectivity/z-wave/#association-group)：
 
 - **Group 1**：这是一个仅包含一个设备的关联组。它在[恢复出厂设置](#resetting-a-z-wave-adapter)后使用，用于发送 **Device Reset Locally Notification**（本地设备重置通知）。
 
@@ -937,7 +937,7 @@ Z-Wave 不会定期自动轮询设备。轮询很快会导致网络拥塞，因�
 
 ### 从 Home Assistant 中移除 Z-Wave JS
 
-1. [将设备从您的 Z-Wave 网络中移除](/integrations/zwave_js/#removing-a-device-from-the-current-z-wave-network)。
+1. [将设备从您的 Z-Wave 网络中移除](/home-assistant/integrations/zwave_js/#removing-a-device-from-the-current-z-wave-network)。
    - 对加入您网络的每个设备都执行此操作，使其不再与适配器配对。
    - 设备在与旧适配器保持配对状态时，无法添加到新适配器。
    - 或者，您可以对每个设备恢复出厂设置。请参阅设备手册以了解具体操作方法。

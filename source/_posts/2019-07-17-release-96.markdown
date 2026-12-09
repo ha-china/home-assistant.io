@@ -10,7 +10,7 @@ categories:
 - Core
 og_image: /images/blog/2019-07-release-96/demo-sidebar.png
 ---
-<a href='/integrations/#version/0.96'><img src='/images/blog/2019-07-release-96/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.96'><img src='/home-assistant/images/blog/2019-07-release-96/components.png' style='border: 0;box-shadow: none;'></a>
 
 是时候发布 Home Assistant 0.96 了。这是一个很棒的版本，但我们也做出了一些更改，所以请注意。
 
@@ -28,7 +28,7 @@ Home Assistant 采用了新的 [Python 支持策略](https://github.com/home-ass
 
 <p class='img'>
 <a href='https://demo.home-assistant.io'>
-<img src='/images/blog/2019-07-release-96/demo-sidebar.png' alt='Screenshot of the demo with the new sidebar.'>
+<img src='/home-assistant/images/blog/2019-07-release-96/demo-sidebar.png' alt='Screenshot of the demo with the new sidebar.'>
 带有新侧边栏的演示截图。点击打开。
 </a>
 </p>
@@ -82,7 +82,7 @@ Raspberry Pi 4 支持已进入 beta。[@pvizeli] 一直在努力工作，首个 
 
 大声感谢 [@frenck]，他一直在对网站进行大量清理。真的，非常大量。他移除了超过 20,000 行未使用的代码，并简化了我们渲染代码块、页面和标题的方式。现在 Jekyll 生成整个网站只需 14 秒！以前需要 6 分钟！😲
 
-上周，[@balloob] 预览了即将推出的 [Home Assistant Cast](/blog/2019/07/09/home-assistant-cast-preview/)，这是一个新的 Home Assistant 界面，可在 Chromecasts 和带屏幕的 Google Assistant 设备上运行。
+上周，[@balloob] 预览了即将推出的 [Home Assistant Cast](/home-assistant/blog/2019/07/09/home-assistant-cast-preview/)，这是一个新的 Home Assistant 界面，可在 Chromecasts 和带屏幕的 Google Assistant 设备上运行。
 
 [GitHub 上的 Home Assistant 代码仓库](https://github.com/home-assistant/home-assistant) 已达到 25,000 颗星！🤩
 

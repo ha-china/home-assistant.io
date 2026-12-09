@@ -14,15 +14,15 @@ related:
 
 一些仪表盘卡片支持页眉和页脚小部件。这些小部件会填满卡片中的整个可用空间。
 
-<p class='img'><img src='/images/dashboards/header-footer/screenshot-picture-buttons.png' alt="带有图片页眉的实体卡片截图。">
+<p class='img'><img src='/home-assistant/images/dashboards/header-footer/screenshot-picture-buttons.png' alt="带有图片页眉的实体卡片截图。">
 带有图片页眉和按钮页脚的实体卡片截图。
 </p>
 
 页眉和页脚可用于以下卡片：
 
-- [实体（Entity）](/dashboards/entity/)
-- [实体（Entities）](/dashboards/entities/)
-- [统计（Statistic）](/dashboards/statistic/)
+- [实体（Entity）](/home-assistant/dashboards/entity/)
+- [实体（Entities）](/home-assistant/dashboards/entities/)
+- [统计（Statistic）](/home-assistant/dashboards/statistic/)
 
 ## 图片页眉和页脚
 
@@ -49,15 +49,15 @@ alt_text:
   type: string  
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。参见[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 长按时执行的动作。参见[动作文档](/dashboards/actions/#hold-action)。
+  description: 长按时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击时执行的动作。参见[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -110,15 +110,15 @@ entities:
       default: "false"
     tap_action:
       required: false
-      description: 点击按钮时执行的动作。参见[动作文档](/dashboards/actions/#tap-action)。
+      description: 点击按钮时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#tap-action)。
       type: map
     hold_action:
       required: false
-      description: 长按时执行的动作。参见[动作文档](/dashboards/actions/#hold-action)。
+      description: 长按时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#hold-action)。
       type: map
     double_tap_action:
       required: false
-      description: 双击时执行的动作。参见[动作文档](/dashboards/actions/#double-tap-action)。
+      description: 双击时执行的动作。参见[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
       type: map
     
 {% endconfiguration %}
@@ -127,7 +127,7 @@ entities:
 
 将 sensor 域中的实体显示为页眉或页脚中图表的小部件。
 
-<p class='img'><img src='/images/dashboards/header-footer/graph.png' alt="带有图表页脚的实体卡片截图。">
+<p class='img'><img src='/home-assistant/images/dashboards/header-footer/graph.png' alt="带有图表页脚的实体卡片截图。">
 带有图表页脚的实体卡片截图。
 </p>
 
@@ -157,5 +157,5 @@ hours_to_show:
 {% endconfiguration %}
 
 {% note %}
-`hours_to_show` 选项控制图表中显示的历史数据的时间范围。可用的历史数据量取决于 Recorder 的 `purge_keep_days` 设置。默认情况下，Recorder 会清除超过 10 天的数据。更多信息请参见 [Recorder 集成文档](/integrations/recorder/#purge_keep_days)。
+`hours_to_show` 选项控制图表中显示的历史数据的时间范围。可用的历史数据量取决于 Recorder 的 `purge_keep_days` 设置。默认情况下，Recorder 会清除超过 10 天的数据。更多信息请参见 [Recorder 集成文档](/home-assistant/integrations/recorder/#purge_keep_days)。
 {% endnote %}

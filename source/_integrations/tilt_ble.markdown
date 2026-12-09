@@ -8,7 +8,7 @@ ha_domain: tilt_ble
 
 {% include integrations/config_flow.md %}
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，Tilt Hydrometer BLE 集成将自动发现设备。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，Tilt Hydrometer BLE 集成将自动发现设备。
 
 ## 支持的设备
 

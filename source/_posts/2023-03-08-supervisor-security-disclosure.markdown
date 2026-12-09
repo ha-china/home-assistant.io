@@ -10,7 +10,7 @@ comments: true
 categories: Public-Service-Announcement
 og_image: /images/blog/2023-03-supervisor-security-disclosure/social.png
 ---
-![请注意阅读](/images/blog/2023-03-supervisor-security-disclosure/social.png)
+![请注意阅读](/home-assistant/images/blog/2023-03-supervisor-security-disclosure/social.png)
 
 我们获悉了一个影响使用 Home Assistant Supervisor 的安装的安全问题。该安全问题的修复已通过 Supervisor 自动更新系统推送给所有受影响的 Home Assistant 用户，此问题现已不存在。
 

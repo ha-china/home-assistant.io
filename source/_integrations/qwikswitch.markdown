@@ -79,7 +79,7 @@ sensors:
       default: false
       type: string
     class:
-      description: binary_sensor 的[类别](/integrations/binary_sensor/#device-class)。仅适用于 binary_sensor。
+      description: binary_sensor 的[类别](/home-assistant/integrations/binary_sensor/#device-class)。仅适用于 binary_sensor。
       required: false
       default: door
       type: string

@@ -17,7 +17,7 @@ related:
 区域卡片可让您控制和监控单个{% term area %}。
 
 <p class='img'>
-  <img src='/images/dashboards/area-cards.png' alt='区域卡片的截图'>
+  <img src='/home-assistant/images/dashboards/area-cards.png' alt='区域卡片的截图'>
   区域卡片的截图。
 </p>
 
@@ -33,7 +33,7 @@ related:
 - 摄像头画面代替区域图片，前提是卡片所在{% term area %}中添加了摄像头。
 
 {% note %}
-如果您之前已[将区域分配给设备](/voice_control/assign_areas_floors/#to-assign-an-area-to-a-device)，则该设备位于该区域内。
+如果您之前已[将区域分配给设备](/home-assistant/voice_control/assign_areas_floors/#to-assign-an-area-to-a-device)，则该设备位于该区域内。
 {% endnote %}
 
 {% include dashboard/edit_dashboard.md %}
@@ -43,8 +43,8 @@ related:
 您可以在区域卡片上添加按钮，以便控制该区域中的不同设备。
 
 1. 根据您的目标，执行以下操作之一：
-   - 按照[将区域分配给设备](/voice_control/assign_areas_floors/#to-assign-an-area-to-a-device)中的步骤，将卡片的区域分配给设备。
-   - 按照[将区域分配给多个项目](/docs/organizing/areas/#assigning-an-area-to-multiple-items)中的步骤，将卡片的区域分配给一组设备。
+   - 按照[将区域分配给设备](/home-assistant/voice_control/assign_areas_floors/#to-assign-an-area-to-a-device)中的步骤，将卡片的区域分配给设备。
+   - 按照[将区域分配给多个项目](/home-assistant/docs/organizing/areas/#assigning-an-area-to-multiple-items)中的步骤，将卡片的区域分配给一组设备。
 2. 转到您的仪表盘，在右上角选择{% icon "mdi:pencil" %}按钮。
 3. 在您之前创建的区域卡片上，选择**编辑**。
 4. 展开**功能**部分，选择**添加功能** > **区域控制**。
@@ -56,7 +56,7 @@ related:
      3. 选择**控件**，然后从列表中选择实体。
      4. 选择**保存**。
 
-如果您只想控制分配到某个区域的部分设备，仍然可以使用区域卡片。[创建一个新区域](/docs/organizing/areas/#creating-an-area)，然后使用新区域按照上述步骤操作。
+如果您只想控制分配到某个区域的部分设备，仍然可以使用区域卡片。[创建一个新区域](/home-assistant/docs/organizing/areas/#creating-an-area)，然后使用新区域按照上述步骤操作。
 
 ## YAML 配置
 
@@ -73,7 +73,7 @@ area:
   type: string
 color:
   required: false
-  description: 设置图标以及悬停/聚焦状态的颜色。接受[颜色令牌](/dashboards/area/#available-colors)或十六进制颜色代码。
+  description: 设置图标以及悬停/聚焦状态的颜色。接受[颜色令牌](/home-assistant/dashboards/area/#available-colors)或十六进制颜色代码。
   type: string
 display_type:
   required: false
@@ -92,27 +92,27 @@ aspect_ratio:
   type: string
 tap_action:
   required: false
-  description: 点击卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的操作。请参阅[操作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
   default: none
 image_tap_action:
   required: false
-  description: 点击图片时执行的操作（仅在 `display_type` 为 `icon`、`picture` 或 `camera` 时可用）。未配置时，图片点击将使用卡片的 `tap_action`。请参阅[操作文档](/dashboards/actions/#tap-action)。
+  description: 点击图片时执行的操作（仅在 `display_type` 为 `icon`、`picture` 或 `camera` 时可用）。未配置时，图片点击将使用卡片的 `tap_action`。请参阅[操作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
   default: "`more-info` for camera display type, `none` otherwise"
 alert_classes:
   required: false
   type: list
   default: "moisture, motion"
-  description: "[二进制传感器设备类](/integrations/binary_sensor/#device-class)列表，当状态为开启时会在卡片中显示警报图标。如果显示类型设置为 `compact`，则仅显示第一个警报图标。"
+  description: "[二进制传感器设备类](/home-assistant/integrations/binary_sensor/#device-class)列表，当状态为开启时会在卡片中显示警报图标。如果显示类型设置为 `compact`，则仅显示第一个警报图标。"
 sensor_classes:
   required: false
   type: list
   default: "temperature, humidity"
-  description: 要为该区域显示的[传感器设备类](/integrations/sensor/#device-class)列表。大多数类（如温度、湿度或气压）在存在多个传感器时显示中位数值。表示累积测量值的传感器（如功率、能耗、燃气或水）则显示总和。
+  description: 要为该区域显示的[传感器设备类](/home-assistant/integrations/sensor/#device-class)列表。大多数类（如温度、湿度或气压）在存在多个传感器时显示中位数值。表示累积测量值的传感器（如功率、能耗、燃气或水）则显示总和。
 features:
   required: false
-  description: 用于控制区域内实体的附加小部件。请参阅[可用功能](/dashboards/features)。
+  description: 用于控制区域内实体的附加小部件。请参阅[可用功能](/home-assistant/dashboards/features)。
   type: list
 features_position:
   required: false

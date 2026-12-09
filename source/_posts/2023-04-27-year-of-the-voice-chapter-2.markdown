@@ -36,7 +36,7 @@ _如需观看本篇博文的视频演示（包括现场演示），请查看[我
 对于语音命令，流水线从音频开始。语音转文本系统确定用户所说的词语，然后将其转发给对话代理。代理从文本中提取意图并由 Home Assistant 执行。此时，"打开灯"就会让你的灯亮起 💡。流水线的最后一部分是文本转语音，代理的回复会被朗读给你听。这可能是一个简单的确认（"灯已打开"），也可能是对问题的回答，例如"哪些灯开着？"
 
 <p class='img'>
-<img src='/images/blog/2023-04-27-year-of-the-voice-chapter-2/assist-config.png'>
+<img src='/home-assistant/images/blog/2023-04-27-year-of-the-voice-chapter-2/assist-config.png'>
 Home Assistant 中全新 Assist 配置的截图。
 </p>
 
@@ -45,7 +45,7 @@ Home Assistant 中全新 Assist 配置的截图。
 与众多不同的服务交互意味着可能出问题的地方也很多。为了帮助用户弄清楚哪里出了问题，我们在 Home Assistant 中为语音助手构建了全面的调试工具。你随时可以查看每个语音助手最近 10 次的交互记录。
 
 <p class='img'>
-<img src='/images/blog/2023-04-27-year-of-the-voice-chapter-2/assist-debug.png'>
+<img src='/home-assistant/images/blog/2023-04-27-year-of-the-voice-chapter-2/assist-debug.png'>
 全新 Assist 调试工具的截图。
 </p>
 
@@ -56,7 +56,7 @@ Home Assistant 中全新 Assist 配置的截图。
 
 [Home Assistant Link][nc]（前身为 Home Assistant Cloud）订阅除了端到端加密的远程连接外，还包含最先进的语音转文本和文本转语音服务。这使你的语音助手能够说 130 多种语言（包括秘鲁西班牙语等方言），并且响应速度极快。示例：
 
-<audio preload controls src="/images/assist/ha_cloud.mp3"></audio>
+<audio preload controls src="/home-assistant/images/assist/ha_cloud.mp3"></audio>
 
 作为订阅者，你可以直接在 Home Assistant 中开始使用语音。你无需任何额外的硬件或软件即可上手。
 
@@ -74,11 +74,11 @@ Home Assistant 中全新 Assist 配置的截图。
 
 为了让高质量的文本转语音能够在本地运行，我们必须创建自己的文本转语音系统，并针对在 Raspberry Pi 4 上运行进行了优化。它叫做 Piper。
 
-<img style='width: 100%' src='/images/assist/piper-logo.svg' alt='Piper logo' class='no-shadow'>
+<img style='width: 100%' src='/home-assistant/images/assist/piper-logo.svg' alt='Piper logo' class='no-shadow'>
 
 Piper 使用[现代机器学习算法][mm-algo]来实现逼真的语音效果，同时仍能快速生成音频。在 Raspberry Pi 4 上，Piper 只需 1 秒的处理时间就能生成 2 秒的音频。更强大的 CPU（如 Intel Core i5）则能在相同时间内生成 17 秒的音频。示例：
 
-<audio preload controls src="/images/assist/piper.wav"></audio>
+<audio preload controls src="/home-assistant/images/assist/piper.wav"></audio>
 
 _更多示例请参见 [Piper 网站][piper-samples]_
 

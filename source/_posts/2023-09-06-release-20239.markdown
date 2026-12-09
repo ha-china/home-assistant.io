@@ -12,7 +12,7 @@ categories:
   - Core
 og_image: /images/blog/2023-09/social.png
 ---
-<a href='/integrations/#version/2023.9'><img src='/images/blog/2023-09/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2023.9'><img src='/home-assistant/images/blog/2023-09/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2023.9！🎉
 
@@ -62,7 +62,7 @@ Bram
 还有专门的按钮来更改目标温度，所以即使你不使用触摸屏也很容易操作。
 它会通过中间的发光来显示当前的动作，例如正在加热或制冷时。
 <p class='img'>
-<img src='/images/blog/2023-09/climate-card.png'>
+<img src='/home-assistant/images/blog/2023-09/climate-card.png'>
 气候实体更多信息对话框的截图。
 </p>
 
@@ -81,7 +81,7 @@ Bram
 - 色温
 
 <p class='img'>
-<img src='/images/blog/2023-09/tile-features.png'>
+<img src='/home-assistant/images/blog/2023-09/tile-features.png'>
 带有新功能的卡片截图。
 </p>
 
@@ -94,7 +94,7 @@ Bram
 目前仅支持 MQTT，但请留意其他集成！
 
 <p class='img'>
-<img src='/images/blog/2023-09/lawn-mower.png'>
+<img src='/home-assistant/images/blog/2023-09/lawn-mower.png'>
 割草机实体更多信息对话框的截图。
 </p>
 
@@ -108,7 +108,7 @@ Bram
 说到分组，我们还新增了一种分组，即 `event` 分组！
 
 <p class='img'>
-<img src='/images/blog/2023-09/group-preview.png'>
+<img src='/home-assistant/images/blog/2023-09/group-preview.png'>
 创建传感器分组的截图。
 </p>
 
@@ -128,7 +128,7 @@ Bram
 借助预览功能，你可以在编写模板时实时看到传感器值的更新。
 
 <p class='img'>
-<img src='/images/blog/2023-09/template-sensor.png'>
+<img src='/home-assistant/images/blog/2023-09/template-sensor.png'>
 创建模板传感器的截图。
 </p>
 
@@ -177,7 +177,7 @@ template:
 所有天气集成都已更新以支持这个新服务。
 
 <p class='img'>
-<img src='/images/blog/2023-09/get-forecast-service.png'>
+<img src='/home-assistant/images/blog/2023-09/get-forecast-service.png'>
 服务开发者工具中显示天气预报服务的截图。
 </p>
 
@@ -185,7 +185,7 @@ template:
 在仪表盘的天气卡片中，你现在也可以选择在该卡片中显示哪种天气预报。
 
 <p class='img'>
-<img src='/images/blog/2023-09/weather-more-info.png'>
+<img src='/home-assistant/images/blog/2023-09/weather-more-info.png'>
 天气更多信息对话框的截图。
 </p>
 
@@ -228,7 +228,7 @@ template:
 有些东西你可能已经有一段时间没见过了——我们为引导流程赋予了全新的外观！它被缩短了，以便让用户尽快进入 Home Assistant，从而更快地享受折腾自己家居的乐趣！
 
 <p class='img'>
-<img src='/images/blog/2023-09/onboarding.png'>
+<img src='/home-assistant/images/blog/2023-09/onboarding.png'>
 引导界面的截图。
 </p>
 
@@ -623,11 +623,11 @@ template:
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/help)以获取更多可去之处的指引。
+发现了 bug 或问题？请在我们的[问题跟踪器](https://github.com/home-assistant/core/issues)中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)以获取更多可去之处的指引。
 
-你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/newsletter)，即可将有关功能、社区动态以及构建开放家庭的其他新闻直接送达你的收件箱。
+你更喜欢电子邮件？[注册我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将有关功能、社区动态以及构建开放家庭的其他新闻直接送达你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -635,7 +635,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 "从云端刷新"按钮已被移除。请改用 `homeassistant.update_entity` 服务对任意 BMW 实体进行完整重新加载。
 
-（[@rikroe] - [#97864]）（[文档](/integrations/bmw_connected_drive)）
+（[@rikroe] - [#97864]）（[文档](/home-assistant/integrations/bmw_connected_drive)）
 
 [@rikroe]: https://github.com/rikroe
 [#97864]: https://github.com/home-assistant/core/pull/97864
@@ -646,7 +646,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 当调用清除 webhook 时，不再触发 `doorbird_reset_favorites` 事件。注意：此事件从未被记录在文档中。
 
-（[@bdraco] - [#98585]）（[文档](/integrations/doorbird)）
+（[@bdraco] - [#98585]）（[文档](/home-assistant/integrations/doorbird)）
 
 [@bdraco]: https://github.com/bdraco
 [#98585]: https://github.com/home-assistant/core/pull/98585
@@ -657,7 +657,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 不再支持 Envoy 3.9 之前的版本（API 之前），因为它们需要网页抓取，而[ADR-0004](https://github.com/home-assistant/architecture/blob/master/adr/0004-webscraping.md)不允许这样做。
 
-（[@bdraco] - [#97862]）（[文档](/integrations/enphase_envoy)）
+（[@bdraco] - [#97862]）（[文档](/home-assistant/integrations/enphase_envoy)）
 
 [@bdraco]: https://github.com/bdraco
 [#97862]: https://github.com/home-assistant/core/pull/97862
@@ -668,7 +668,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 为防止设备交叉关联，不再允许用不同的板子替换 ESPHome 设备。相反，当板子的 MAC 地址发生变化时，请删除该集成条目并重新添加新设备。
 
-（[@bdraco] - [#98787]）（[文档](/integrations/esphome)）
+（[@bdraco] - [#98787]）（[文档](/home-assistant/integrations/esphome)）
 
 [@bdraco]: https://github.com/bdraco
 [#98787]: https://github.com/home-assistant/core/pull/98787
@@ -679,7 +679,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 只会创建摄像头支持的开关。不可切换的开关已被移除。
 
-（[@RenierM26] - [#95672]）（[文档](/integrations/ezviz)）
+（[@RenierM26] - [#95672]）（[文档](/home-assistant/integrations/ezviz)）
 
 [@RenierM26]: https://github.com/RenierM26
 [#95672]: https://github.com/home-assistant/core/pull/95672
@@ -692,9 +692,9 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 以前，漏水检测和高流量传感器只会在你于 Flume 应用中读取通知之前触发，这对 Home Assistant 采取任何自动化操作来说都太晚了。
 
-现在，无论你是否读取了通知，它们都会触发。它们将保持活动状态，直到你在 Flume 应用中删除该通知，类似于[之前记录的旧行为](/integrations/flume/#notifications)。
+现在，无论你是否读取了通知，它们都会触发。它们将保持活动状态，直到你在 Flume 应用中删除该通知，类似于[之前记录的旧行为](/home-assistant/integrations/flume/#notifications)。
 
-（[@tronikos] - [#98560]）（[文档](/integrations/flume)）
+（[@tronikos] - [#98560]）（[文档](/home-assistant/integrations/flume)）
 
 [@tronikos]: https://github.com/tronikos
 [#98560]: https://github.com/home-assistant/core/pull/98560
@@ -705,7 +705,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 之前已弃用的服务 `hive.boost_heating` 已被移除。
 
-（[@gjohansson-ST] - [#97444]）（[文档](/integrations/hive)）
+（[@gjohansson-ST] - [#97444]）（[文档](/home-assistant/integrations/hive)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#97444]: https://github.com/home-assistant/core/pull/97444
@@ -716,7 +716,7 @@ Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相�
 
 默认情况下，Home Assistant 不再能被放入 iframe 中。如果你仍想在框架中嵌入 Home Assistant 界面，可以通过在 `http` 配置中将 `use_x_frame_options` 设置为 `false` 来实现。
 
-（[@frenck] - [#97784]）（[文档](/integrations/http)）
+（[@frenck] - [#97784]）（[文档](/home-assistant/integrations/http)）
 
 [@frenck]: https://github.com/frenck
 [#97784]: https://github.com/home-assistant/core/pull/97784
@@ -731,7 +731,7 @@ Météo-France 天气实体已更新：
 - 用于选择每小时或每日预报的配置项选项不再可调整，但在 Home Assistant Core 2024.3 之前，任何现有的预报时段配置都将被保留。
 - Météo-France 现在提供一个同时支持每小时和每日预报的单一天气实体。
 
-（[@emontnemery] - [#98022]）（[文档](/integrations/meteo_france)）
+（[@emontnemery] - [#98022]）（[文档](/home-assistant/integrations/meteo_france)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#98022]: https://github.com/home-assistant/core/pull/98022
@@ -742,7 +742,7 @@ Météo-France 天气实体已更新：
 
 Mill 已迁移到新的物联网解决方案并发布了新的 API。旧 API 的唯一 ID 不再可用，因此所有设备都将显示为新设备。对加热器风扇的支持将在稍后添加。
 
-（[@Danielhiversen] - [#97497]）（[文档](/integrations/mill)）
+（[@Danielhiversen] - [#97497]）（[文档](/home-assistant/integrations/mill)）
 
 [@Danielhiversen]: https://github.com/Danielhiversen
 [#97497]: https://github.com/home-assistant/core/pull/97497
@@ -753,7 +753,7 @@ Mill 已迁移到新的物联网解决方案并发布了新的 API。旧 API 的
 
 MQTT 设备跟踪器不再在没有状态变化时总是更新。这意味着在没有变化时，以状态变化为触发器的自动化将不再被触发。
 
-（[@jbouwh] - [#98838]）（[文档](/integrations/mqtt)）
+（[@jbouwh] - [#98838]）（[文档](/home-assistant/integrations/mqtt)）
 
 [@jbouwh]: https://github.com/jbouwh
 [#98838]: https://github.com/home-assistant/core/pull/98838
@@ -764,7 +764,7 @@ MQTT 设备跟踪器不再在没有状态变化时总是更新。这意味着在
 
 CPU 负载传感器已被替换，它不再是一个包含 3 个值的列表，而是现在有三个独立的传感器，分别用于最近 1、5 和 15 分钟内的 CPU 负载。
 
-（[@mib1185] - [#99141]）（[文档](/integrations/nextcloud)）
+（[@mib1185] - [#99141]）（[文档](/home-assistant/integrations/nextcloud)）
 
 [@mib1185]: https://github.com/mib1185
 [#99141]: https://github.com/home-assistant/core/pull/99141
@@ -775,7 +775,7 @@ CPU 负载传感器已被替换，它不再是一个包含 3 个值的列表，�
 
 `maximum_boiler_temperature` 传感器实体已被数字实体取代，从而也支持控制。
 
-（[@CoMPaTech] - [#97203]）（[文档](/integrations/plugwise)）
+（[@CoMPaTech] - [#97203]）（[文档](/home-assistant/integrations/plugwise)）
 
 [@CoMPaTech]: https://github.com/CoMPaTech
 [#97203]: https://github.com/home-assistant/core/pull/97203
@@ -784,7 +784,7 @@ CPU 负载传感器已被替换，它不再是一个包含 3 个值的列表，�
 
 气候实体的附加模式状态属性已被移除。它们之前已被选择实体取代。
 
-（[@bouwew] - [#98153]）（[文档](/integrations/plugwise)）
+（[@bouwew] - [#98153]）（[文档](/home-assistant/integrations/plugwise)）
 
 [@bouwew]: https://github.com/bouwew
 [#98153]: https://github.com/home-assistant/core/pull/98153
@@ -794,7 +794,7 @@ CPU 负载传感器已被替换，它不再是一个包含 3 个值的列表，�
 {% details "Start.ca" %}
 当没有带宽上限时，将不再创建 Start.ca 的 `limit`、`usage` 和 `used_remaining` 传感器。
 
-（[@emontnemery] - [#98525]）（[文档](/integrations/startca)）
+（[@emontnemery] - [#98525]）（[文档](/home-assistant/integrations/startca)）
 
 [@emontnemery]: https://github.com/emontnemery
 [#98525]: https://github.com/home-assistant/core/pull/98525
@@ -807,7 +807,7 @@ CPU 负载传感器已被替换，它不再是一个包含 3 个值的列表，�
 
 任何依赖这些属性的自动化或脚本都需要调整以使用这些新传感器。
 
-（[@gjohansson-ST] - [#71432]）（[文档](/integrations/trafikverket_train)）
+（[@gjohansson-ST] - [#71432]）（[文档](/home-assistant/integrations/trafikverket_train)）
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#71432]: https://github.com/home-assistant/core/pull/71432
@@ -820,7 +820,7 @@ CPU 负载传感器已被替换，它不再是一个包含 3 个值的列表，�
 
 由于它们已在实体注册表中注册，实体 ID 不会改变，因此你的自动化应该不会受到此变更的影响。
 
-（[@raman325] - [#98140]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#98140]）（[文档](/home-assistant/integrations/zwave_js)）
 
 在此版本中，你需要更新你的 zwave-js-server 实例。你必须使用 zwave-js-server 1.31.0 或更高版本（schema 31）。
 
@@ -829,7 +829,7 @@ CPU 负载传感器已被替换，它不再是一个包含 3 个值的列表，�
 如果你使用 Z-Wave JS UI Docker 容器，你需要至少 8.23.2 版本。
 如果你运行自己的 Docker 容器或使用其他安装方式，你需要将你的 zwave-js-server 实例更新到至少 1.31.0。
 
-（[@raman325] - [#99250]）（[文档](/integrations/zwave_js)）
+（[@raman325] - [#99250]）（[文档](/home-assistant/integrations/zwave_js)）
 
 [@raman325]: https://github.com/raman325
 [#98140]: https://github.com/home-assistant/core/pull/98140
@@ -848,4 +848,4 @@ CPU 负载传感器已被替换，它不再是一个包含 3 个值的列表，�
 
 ## 所有变更
 
-当然，此版本中还有更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2023.9 完整变更日志](/changelogs/core-2023.9)
+当然，此版本中还有更多内容。你可以在这里找到所有变更的列表：[Home Assistant Core 2023.9 完整变更日志](/home-assistant/changelogs/core-2023.9)

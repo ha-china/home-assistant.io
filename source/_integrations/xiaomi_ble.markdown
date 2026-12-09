@@ -6,7 +6,7 @@ ha_domain: xiaomi_ble
 
 本集成支持使用 Xiaomi Mijia BLE MiBeacon 协议的设备，以及 MiScales 和 MiFora 植物传感器中实现的 BLE 协议。此集成不支持 Xiaomi BLE Mesh 设备。该集成会监听设备自身发出的蓝牙广播，因此无需唤醒设备进行轮询即可跟踪最新的传感器数值或事件（HHCCJCY01 除外，见下方说明）。这种方式可以延长电池寿命。
 
-一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，本集成会自动发现设备。实体会在首次接收到数值后添加。这意味着如果相应数值的广播间隔较长（例如电池电量），实体可能会稍后才出现。
+一旦 [Bluetooth](/home-assistant/integrations/bluetooth) 集成启用并正常工作，本集成会自动发现设备。实体会在首次接收到数值后添加。这意味着如果相应数值的广播间隔较长（例如电池电量），实体可能会稍后才出现。
 
 {% include integrations/config_flow.md %}
 

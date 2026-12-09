@@ -62,13 +62,13 @@ zone:
 8. 输入你的 iBeacon 的 `Minor` 和 `Major` 编号——或将它们保留为 0，这会匹配所有具有该 `UUID` 的信标
 
 <p class='img'>
-  <img  width='200' border='2' src='/images/blog/2016-04-ibeacons/owntracks_beacon_setup.png'>
+  <img  width='200' border='2' src='/home-assistant/images/blog/2016-04-ibeacons/owntracks_beacon_setup.png'>
 </p>
 
 添加 iBeacon 后，你应该能在 OwnTracks 的区域屏幕上看到它。如果你的手机能看到来自该信标的数据包，OwnTracks 会将相关区域变为红色。
 
 <p class='img'>
-  <img width='200' src='/images/blog/2016-04-ibeacons/owntracks_red_beacon.png'>
+  <img width='200' src='/home-assistant/images/blog/2016-04-ibeacons/owntracks_red_beacon.png'>
 </p>
 
 当 OwnTracks 看到该信标（并将区域变为红色）时，它还会向 HA 发送一个 MQTT 数据包，说明你已进入该区域。
@@ -117,7 +117,7 @@ zone:
 
 你可以 [在这里](http://owntracks.org/booklet/features/beacons/) 了解更多关于配置 OwnTracks 应用和信标的信息。
 
-关于配置 Home Assistant 使用信标的信息在 [这里](/integrations/owntracks)。
+关于配置 Home Assistant 使用信标的信息在 [这里](/home-assistant/integrations/owntracks)。
 
 #### 连接与断开连接
 
@@ -134,4 +134,4 @@ iBeacons 有一个 `UUID`（对于同一制造商的信标，通常设置为相�
 
 你可以通过使用相同的 `UUID` 但不同的 `major` / `minor` 编号，并告诉 OwnTracks 不必关心某个特定区域的 `minor` / `major` 编号（将它们设为 0），来实现同样的效果。
 
-_也请务必查看 [第 II 部分](/blog/2016/05/26/ibeacons-how-to-track-things-that-cant-track-themselves-part-ii/)，我在其中介绍了如何使用 iBeacons 跟踪任何物体。_
+_也请务必查看 [第 II 部分](/home-assistant/blog/2016/05/26/ibeacons-how-to-track-things-that-cant-track-themselves-part-ii/)，我在其中介绍了如何使用 iBeacons 跟踪任何物体。_

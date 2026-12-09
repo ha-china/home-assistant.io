@@ -13,7 +13,7 @@ related:
 Markdown 卡片用于渲染 [Markdown](https://commonmark.org/help/)。
 
 <p class='img'>
-<img src='/images/dashboards/markdown.png' alt='Markdown 卡片的截图'>
+<img src='/home-assistant/images/dashboards/markdown.png' alt='Markdown 卡片的截图'>
 Markdown 卡片的截图。
 </p>
 
@@ -32,7 +32,7 @@ type:
   type: string
 content:
   required: true
-  description: "要渲染为 [Markdown](https://commonmark.org/help/) 的内容。可以包含[模板](/docs/templating/)。"
+  description: "要渲染为 [Markdown](https://commonmark.org/help/) 的内容。可以包含[模板](/home-assistant/docs/templating/)。"
   type: string
 title:
   required: false
@@ -51,7 +51,7 @@ entity_id:
   description: "一个实体 ID 列表，使 `content:` 中的模板仅对这些实体的状态变化做出反应。当自动分析未能找到所有相关实体时，可以使用此选项。"
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/home-assistant/integrations/frontend/)。
   type: string
 show_empty:
   required: false
@@ -65,15 +65,15 @@ text_only:
   type: boolean
 tap_action:
   required: false
-  description: 点击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。
+  description: 点击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: 双击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
+  description: 双击卡片时执行的动作。请参阅[动作文档](/home-assistant/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
@@ -147,7 +147,7 @@ content: |
 示例：
 
 <p class='img'>
-<img src='/images/dashboards/markdown_ha-alert.png' alt='Markdown 卡片中 ha-alert 元素的截图'>
+<img src='/home-assistant/images/dashboards/markdown_ha-alert.png' alt='Markdown 卡片中 ha-alert 元素的截图'>
 Markdown 卡片中 ha-alert 元素的截图。
 </p>
 
@@ -166,7 +166,7 @@ content: |
 你也可以在 Markdown 卡片中创建二维码。
 
 <p class='img'>
-<img src='/images/dashboards/markdown_card_qr_code.png' alt='带有二维码的 Markdown 卡片截图'>
+<img src='/home-assistant/images/dashboards/markdown_card_qr_code.png' alt='带有二维码的 Markdown 卡片截图'>
 带有二维码的 Markdown 卡片截图。
 </p>
 

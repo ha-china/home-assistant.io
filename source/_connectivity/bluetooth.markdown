@@ -15,7 +15,7 @@ related:
 
 Home Assistant 支持低功耗蓝牙设备。不支持蓝牙经典（Bluetooth Classic）和蓝牙 LE 音频（Bluetooth LE Audio）设备，例如扬声器和耳机。
 
-Home Assistant 通过连接到运行 Home Assistant 的系统的[蓝牙适配器](#bluetooth-adapters)，或通过网络中的[蓝牙代理](#bluetooth-proxies)接收蓝牙信号。[蓝牙](/integrations/bluetooth/){% term integration %}会对它们进行管理。在附近发现的兼容设备会显示在 {% my integrations title="**Settings** > **Devices & services**" %} 中。
+Home Assistant 通过连接到运行 Home Assistant 的系统的[蓝牙适配器](#bluetooth-adapters)，或通过网络中的[蓝牙代理](#bluetooth-proxies)接收蓝牙信号。[蓝牙](/home-assistant/integrations/bluetooth/){% term integration %}会对它们进行管理。在附近发现的兼容设备会显示在 {% my integrations title="**Settings** > **Devices & services**" %} 中。
 
 本页面介绍了连接蓝牙设备的各种方式，以及如何检查和改善您的蓝牙连接。
 
@@ -27,7 +27,7 @@ Home Assistant 通过连接到运行 Home Assistant 的系统的[蓝牙适配器
 
 与直接连接到系统的适配器相比，推荐使用蓝牙代理，因为您可以将代理放置在靠近想要控制的设备的位置。
 
-- [Home Assistant Connect AUX-2](/connect/aux-2/) 无需刷机或配置即可作为蓝牙代理使用。将其添加到 Home Assistant 后，它就会开始发现您家周围的蓝牙设备。
+- [Home Assistant Connect AUX-2](/home-assistant/connect/aux-2/) 无需刷机或配置即可作为蓝牙代理使用。将其添加到 Home Assistant 后，它就会开始发现您家周围的蓝牙设备。
 - 运行 ESPHome 的 ESP32 设备可以作为蓝牙代理。对于某些设备，有现成的蓝牙代理项目，可以直接从浏览器安装。要查看可用项目，请参阅 [ESPHome 蓝牙代理项目](https://esphome.io/projects/?type=bluetooth)。
 - 一些 Shelly 和 SMLIGHT 设备也可以作为蓝牙代理。它们只能监听[广播](#advertisement)，无法与设备建立[连接](#connection)。因此不推荐使用它们。
 
@@ -37,7 +37,7 @@ Home Assistant 通过连接到运行 Home Assistant 的系统的[蓝牙适配器
 
 蓝牙适配器是直接连接到运行 Home Assistant 的系统的蓝牙硬件，例如内置无线电、USB 加密狗或蓝牙卡。
 
-如果您使用本地适配器，建议使用 Home Assistant Operating System，因为它包含针对其他操作系统中未解决问题的蓝牙补丁。有关要求，请参阅 [Linux 系统要求](/integrations/bluetooth/#requirements-for-linux-systems)。有关已知可用的适配器以及不受支持的适配器，请参阅[安装 USB 蓝牙适配器](#installing-a-usb-bluetooth-adapter)。
+如果您使用本地适配器，建议使用 Home Assistant Operating System，因为它包含针对其他操作系统中未解决问题的蓝牙补丁。有关要求，请参阅 [Linux 系统要求](/home-assistant/integrations/bluetooth/#requirements-for-linux-systems)。有关已知可用的适配器以及不受支持的适配器，请参阅[安装 USB 蓝牙适配器](#installing-a-usb-bluetooth-adapter)。
 
 ## 查看您的蓝牙适配器和代理
 
@@ -48,7 +48,7 @@ Home Assistant 通过连接到运行 Home Assistant 的系统的[蓝牙适配器
 2. 在 **My network** 下，您可以查看蓝牙设置的概览，分为适配器、连接和广播。
    - 要打开网络图，请选择 **Show map**。该图显示您的蓝牙设备如何通过扫描器连接到 Home Assistant。图例可区分 Home Assistant、扫描器、已知设备和未知设备。选择一个设备可以高亮显示其连接，或使用搜索框查找特定设备。
 3. 要查看扫描器，请选择 **Adapters**。对于每个扫描器，您可以看到其名称、区域、状态和功能。
-   - 要更改特定扫描器的设置，请选择其旁边的 {% icon "mdi:cog-outline" %} 齿轮图标。对于蓝牙代理，这会打开提供它的集成（integration）的选项，例如 ESPHome。详情请参阅[配置选项](/integrations/bluetooth/#configuration-options)。
+   - 要更改特定扫描器的设置，请选择其旁边的 {% icon "mdi:cog-outline" %} 齿轮图标。对于蓝牙代理，这会打开提供它的集成（integration）的选项，例如 ESPHome。详情请参阅[配置选项](/home-assistant/integrations/bluetooth/#configuration-options)。
    - 要查看更多详情，请选择一个扫描器以打开其设备页面。
 
 ## 安装 USB 蓝牙适配器
@@ -233,7 +233,7 @@ Home Assistant 通过连接到运行 Home Assistant 的系统的[蓝牙适配器
 
 ## 扫描模式
 
-每个蓝牙适配器都可以配置为使用三种扫描模式之一。对于大多数设置，推荐使用 **Auto**。要更改它，请按照[配置选项](/integrations/bluetooth/#configuration-options)中的步骤操作。这也适用于 ESPHome 和 Shelly 蓝牙代理，它们具有相同的扫描模式。Shelly 代理还有一个 **Disabled** 模式，用于关闭蓝牙扫描器。
+每个蓝牙适配器都可以配置为使用三种扫描模式之一。对于大多数设置，推荐使用 **Auto**。要更改它，请按照[配置选项](/home-assistant/integrations/bluetooth/#configuration-options)中的步骤操作。这也适用于 ESPHome 和 Shelly 蓝牙代理，它们具有相同的扫描模式。Shelly 代理还有一个 **Disabled** 模式，用于关闭蓝牙扫描器。
 
 - **Auto**：大部分时间被动监听，仅在设备或集成需要更多详细信息时短暂切换到主动扫描。与持续主动扫描相比，这可以节省蓝牙设备上约 95% 到 96% 的与扫描相关的电池消耗，同时仍能快速发现设备和更新。
 - **Active**：持续向设备请求完整信息。更新最快，但会消耗您周围设备更多的电量。
@@ -264,12 +264,12 @@ Auto 和 Passive 都需要支持被动扫描的适配器。在 Linux 上，这�
   - 蓝牙广播打包：固件为 2023.6.0 或更高版本的 ESPHome ESP32 设备
   - 单个活动连接：固件为 2022.9.3 或更高版本的 ESPHome ESP32 设备
   - 多个活动连接：固件为 2022.11.0 或更高版本的 ESPHome ESP32 设备
-- [Shelly](/integrations/shelly/)
+- [Shelly](/home-assistant/integrations/shelly/)
   - 蓝牙广播监听：Shelly Gen2+ 设备
   - 蓝牙广播打包：Shelly Gen2+ 设备
   - 单个活动连接：不支持
   - 多个活动连接：不支持
-- [SMLIGHT](/integrations/smlight/)
+- [SMLIGHT](/home-assistant/integrations/smlight/)
   - 蓝牙广播监听：SMLIGHT SLZB-U 设备
   - 蓝牙广播打包：SMLIGHT SLZB-U 设备
   - 单个活动连接：不支持

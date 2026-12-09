@@ -35,7 +35,7 @@ Miele 是一家以生产高端烹饪、衣物护理和地面护理电器而闻�
 
 {% details "我已手动禁用 My Home Assistant" %}
 
-如果您的安装中没有 [My Home Assistant](/integrations/my)，
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
 您可以使用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 `<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
@@ -46,7 +46,7 @@ Miele 是一家以生产高端烹饪、衣物护理和地面护理电器而闻�
 
 {% include integrations/config_flow.md %}
 
-集成配置可能会要求输入 *Client ID* 和 *Client Secret*。详情请参阅下方的[故障排除](/integrations/miele/#troubleshooting)以及[应用程序凭据](/integrations/application_credentials)。
+集成配置可能会要求输入 *Client ID* 和 *Client Secret*。详情请参阅下方的[故障排除](/home-assistant/integrations/miele/#troubleshooting)以及[应用程序凭据](/home-assistant/integrations/application_credentials)。
 
 ## 支持的功能
 

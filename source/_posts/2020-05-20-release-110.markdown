@@ -14,10 +14,10 @@ categories:
 - Core
 og_image: /images/blog/2020-05-0.110/social.png
 ---
-<a href='/integrations/#version/0.110'><img src='/images/blog/2020-05-0.110/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.110'><img src='/home-assistant/images/blog/2020-05-0.110/components.png' style='border: 0;box-shadow: none;'></a>
 
 {% note title="Update" %}
-从 Home Assistant 2026.11 开始，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的状态。
+从 Home Assistant 2026.11 开始，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的状态。
 {% endnote %}
 
 你知道我为 Home Assistant Core 0.110 的发布有多兴奋吗？
@@ -36,7 +36,7 @@ og_image: /images/blog/2020-05-0.110/social.png
 
 ## 图标
 
-在 Home Assistant Core [0.109](/blog/2020/04/29/release-109/#weight-loss-for-the-frontend) 中，我们让前端更轻、更快，而这一版本更进一步。
+在 Home Assistant Core [0.109](/home-assistant/blog/2020/04/29/release-109/#weight-loss-for-the-frontend) 中，我们让前端更轻、更快，而这一版本更进一步。
 
 图标的加载方式已更新。随着 Material Icons 集合的不断增长，有必要更新我们处理图标的方式，以确保我们的应用持续保持性能。
 
@@ -55,14 +55,14 @@ Material Icons 现在被拆分成多个块，这样当你只需要一个图标�
 如果你点击某个条目，它会在卡片中显示该条目。这让你更容易掌握所有集成的整体情况。
 
 <p class='img'>
-<img src='/images/blog/2020-05-0.110/integrations.png' alt='Screenshot of the integrations page'></a>
+<img src='/home-assistant/images/blog/2020-05-0.110/integrations.png' alt='Screenshot of the integrations page'></a>
 集成页面的截图。
 </p>
 
 哦！我们还为自定义集成提供了图标和徽标支持！
 
 <p class='img'>
-<img src='/images/blog/2020-05-0.110/custom_logo.png' alt='Screenshot of the HACS integration with its icon shown'></a>
+<img src='/home-assistant/images/blog/2020-05-0.110/custom_logo.png' alt='Screenshot of the HACS integration with its icon shown'></a>
 显示 HACS 集成及其图标的截图。
 </p>
 
@@ -72,7 +72,7 @@ Material Icons 现在被拆分成多个块，这样当你只需要一个图标�
 
 本版本带来了全新的 OpenZWave 集成。自去年 12 月以来，它一直作为自定义集成由社区进行测试，现在已经准备好面向更广泛的用户。
 
-不过，这个集成仍处于早期阶段；并非所有平台和设备都受支持，而且设置过程有一些前提条件，提高了使用门槛。请参阅我们的[文档](/integrations/ozw/)了解当前的要求和说明。
+不过，这个集成仍处于早期阶段；并非所有平台和设备都受支持，而且设置过程有一些前提条件，提高了使用门槛。请参阅我们的[文档](/home-assistant/integrations/ozw/)了解当前的要求和说明。
 
 如果你想尝试一下，你应该熟悉自定义附加组件和 MQTT 的设置。目前还没有从现有 Z-Wave 集成迁移的功能，这还有待实现。
 
@@ -91,7 +91,7 @@ Material Icons 现在被拆分成多个块，这样当你只需要一个图标�
 结果：任何被发现的条目都可以被忽略。
 
 <p class='img'>
-<img src='/images/blog/2020-05-0.110/ignore.png' alt='Screenshot of showing ignorable integrations'></a>
+<img src='/home-assistant/images/blog/2020-05-0.110/ignore.png' alt='Screenshot of showing ignorable integrations'></a>
 显示可忽略集成的截图。
 </p>
 
@@ -102,7 +102,7 @@ Material Icons 现在被拆分成多个块，这样当你只需要一个图标�
 它以月、周或日视图显示你所选日历的所有条目。还有一个适用于 Lovelace 的日历卡片正在制作中。
 
 <p class='img'>
-<img src='/images/blog/2020-05-0.110/calendar_panel.png' alt='Screenshot of the Calendar panel'></a>
+<img src='/home-assistant/images/blog/2020-05-0.110/calendar_panel.png' alt='Screenshot of the Calendar panel'></a>
 日历面板的截图。
 </p>
 
@@ -113,11 +113,11 @@ Material Icons 现在被拆分成多个块，这样当你只需要一个图标�
 你还可以设置要显示为次要信息的属性。
 
 <p class='img'>
-<img src='/images/blog/2020-05-0.110/weather_card.png' alt='Screenshot of the updated weather card'></a>
+<img src='/home-assistant/images/blog/2020-05-0.110/weather_card.png' alt='Screenshot of the updated weather card'></a>
 更新后的天气卡片的截图。
 </p>
 
-更多信息请查看[文档](/dashboards/weather-forecast/)。
+更多信息请查看[文档](/home-assistant/dashboards/weather-forecast/)。
 
 ## 内部与外部 URL
 
@@ -128,7 +128,7 @@ Material Icons 现在被拆分成多个块，这样当你只需要一个图标�
 这经常导致 TTS 失效、摄像头流媒体问题或投屏问题。本版本通过在**配置** > **通用**中引入两个新设置来解决这个问题。
 
 <p class='img'>
-<img src='/images/blog/2020-05-0.110/urls.png' alt='Screenshot of the URLs configuration'></a>
+<img src='/home-assistant/images/blog/2020-05-0.110/urls.png' alt='Screenshot of the URLs configuration'></a>
 URL 配置的截图。
 </p>
 
@@ -147,7 +147,7 @@ URL 配置的截图。
 从本版本开始，条件现在支持指定某个条件（或一组条件）应该"不"匹配。这对于具有多种状态的设备或实体很有帮助，而你实际上只想确保它不是那一个状态。
 
 <p class='img'>
-<img src='/images/blog/2020-05-0.110/not_condition.png' alt='Screenshot of the automation editor with a "not" condition'></a>
+<img src='/home-assistant/images/blog/2020-05-0.110/not_condition.png' alt='Screenshot of the automation editor with a "not" condition'></a>
 带有"非"条件的自动化编辑器的截图。
 </p>
 
@@ -182,7 +182,7 @@ HomeKit 现在可以从 Home Assistant 前端进行配置和设置，甚至允�
 如果这还不够，HomeKit 集成现在会发送更多信息作为 HomeKit 配件信息。所以除了已经存在的实体 ID，你还可以看到是哪个集成（及其名称）在 HomeKit 中提供了该配件。
 
 <p class='img'>
-<img src='/images/blog/2020-05-0.110/homekit.png' alt='Screenshot from HomeKit. Left: accessory information, Right: Camera support.'></a>
+<img src='/home-assistant/images/blog/2020-05-0.110/homekit.png' alt='Screenshot from HomeKit. Left: accessory information, Right: Camera support.'></a>
 HomeKit 的截图。左：配件信息，右：摄像头支持。
 </p>
 
@@ -193,7 +193,7 @@ ONVIF 集成得到了 [@hunterjm] 的大量关爱！符合 ONVIF Profile S 的�
 这还不是全部……它现在利用了 ONVIF 协议的更多功能：拉取点订阅。这意味着来自 ONVIF 的事件现在也会显示在 Home Assistant 中。所以，如果你的 ONVIF 兼容摄像头支持移动、物体或声音检测等功能，这些现在都可用了！
 
 <p class='img'>
-<img src='/images/blog/2020-05-0.110/onvif.png' alt='Screenshot of an ONVIF camera in Home Assistant'></a>
+<img src='/home-assistant/images/blog/2020-05-0.110/onvif.png' alt='Screenshot of an ONVIF camera in Home Assistant'></a>
 Home Assistant 中 ONVIF 摄像头的截图。
 </p>
 
@@ -202,7 +202,7 @@ Home Assistant 中 ONVIF 摄像头的截图。
 你见过新的 Supervisor UI 吗？[@ludeeus] 在重做其 UI 方面做得非常出色！它现在使用与配置面板相同的标签页。附加组件页面被拆分为多个标签页，附加组件商店得到了清理，你现在可以在系统标签页中查看所有日志（需要高级模式）。
 
 <p class='img'>
-<img src='/images/blog/2020-05-0.110/supervisor_panel.png' alt='Screenshot of the Supervisor panel'></a>
+<img src='/home-assistant/images/blog/2020-05-0.110/supervisor_panel.png' alt='Screenshot of the Supervisor panel'></a>
 Supervisor 面板的截图。
 </p>
 
@@ -218,7 +218,7 @@ Supervisor 面板的截图。
 
 - 开发工具中的信息页面现在显示有关你设置的更多信息，包括你的安装方式名称。它会告诉你运行的是 Home Assistant、Home Assistant Supervised 还是 Home Assistant Core。
 
-- [@MartinHjelmare] 为可能在运行期间损害 Home Assistant 的集成添加了一种新的检测方法。我们现在可以检测某个集成是否试图关闭 Home Assistant 的（共享）HTTP 客户端。如果发生这种情况，它将被阻止，并向你的日志写入一条错误消息，类似于 I/O 检测的做法（在 [0.109](/blog/2020/04/29/release-109/#detection-of-blocking-io-in-the-event-loop) 中发布）。
+- [@MartinHjelmare] 为可能在运行期间损害 Home Assistant 的集成添加了一种新的检测方法。我们现在可以检测某个集成是否试图关闭 Home Assistant 的（共享）HTTP 客户端。如果发生这种情况，它将被阻止，并向你的日志写入一条错误消息，类似于 I/O 检测的做法（在 [0.109](/home-assistant/blog/2020/04/29/release-109/#detection-of-blocking-io-in-the-event-loop) 中发布）。
 
 - ISY994 得到了重大升级！虽然它有不少向后不兼容的更改，但它现在可以通过 UI 使用，并且许多错误已被修复。感谢 [@shbatm]！
 
@@ -290,7 +290,7 @@ Supervisor 面板的截图。
 
 - **Fortigate** *（已弃用）* - Fortigate 集成将在 0.112.0 中被移除，并有 FortiOS 集成作为替代。
 
-  请参阅 [fortios 集成](/integrations/fortios)了解如何配置新参数。 - ([@kifeo] - [#34854])
+  请参阅 [fortios 集成](/home-assistant/integrations/fortios)了解如何配置新参数。 - ([@kifeo] - [#34854])
 
 - **Raspberry Pi Camera** - 为符合 ADR-0007，配置已移至 `rpi_camera:` 下作为其自己的平台。 - ([@alxrdn] - [#34461]) ([rpi_camera docs])
 

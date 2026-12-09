@@ -47,8 +47,8 @@ value:
 
 ## 值得了解
 
-- 返回的是由 `(key, value)` 元组组成的可迭代对象，而非列表。在需要计数或重复使用时，请用 [`| list`](/template-functions/list/) 进行包装。
-- 顺序取决于字典的构建方式。若要确保排序顺序，请使用 [`dictsort`](/template-functions/dictsort/)。
+- 返回的是由 `(key, value)` 元组组成的可迭代对象，而非列表。在需要计数或重复使用时，请用 [`| list`](/home-assistant/template-functions/list/) 进行包装。
+- 顺序取决于字典的构建方式。若要确保排序顺序，请使用 [`dictsort`](/home-assistant/template-functions/dictsort/)。
 
 {% include template_functions/try_it.md %}
 
@@ -89,7 +89,7 @@ output: |
 
 ### 过滤字典条目
 
-将 `items` 与 [`selectattr`](/template-functions/selectattr/) 或条件逻辑结合使用，以过滤字典条目。
+将 `items` 与 [`selectattr`](/home-assistant/template-functions/selectattr/) 或条件逻辑结合使用，以过滤字典条目。
 
 {% example %}
 template: |

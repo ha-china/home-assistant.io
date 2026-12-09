@@ -31,7 +31,7 @@ Device:
 Data:
   description: "要绘制的数据点列表，以数字表示。例如，`[1, 2, 3, 2, 1]`。"
 Sound:
-  description: "要播放的通知声音。完整列表请参见[通知声音](/integrations/lametric/#notification-sounds)。"
+  description: "要播放的通知声音。完整列表请参见[通知声音](/home-assistant/integrations/lametric/#notification-sounds)。"
   required: false
 Custom sound:
   description: "用于替代内置声音播放的 MP3 文件：从您的媒体中选择一个，或输入其 URL。当同时选择了声音时，在无法获取该文件时会播放所选声音。"
@@ -79,7 +79,7 @@ data:
   type: list
 sound:
   description: >
-    要播放的通知声音。完整列表请参见[通知声音](/integrations/lametric/#notification-sounds)。
+    要播放的通知声音。完整列表请参见[通知声音](/home-assistant/integrations/lametric/#notification-sounds)。
   required: false
   type: string
 sound_url:

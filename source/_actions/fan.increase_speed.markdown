@@ -61,7 +61,7 @@ percentage_step:
 
 - 此操作仅适用于支持转速控制的风扇。
 - 如果将**增量**留空，集成将决定步长。
-- 若要设置确切的转速，请使用[设置风扇转速](/actions/fan.set_percentage/)。
+- 若要设置确切的转速，请使用[设置风扇转速](/home-assistant/actions/fan.set_percentage/)。
 
 {% include actions/try_it.md %}
 

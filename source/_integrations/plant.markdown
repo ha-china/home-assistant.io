@@ -109,13 +109,13 @@ entity_id:
 ## 示例
 ### 使用普通 MQTT 传感器获取数据
 这是一个实用示例，使用多个 `MQTT sensors` 来提供 `plant` 传感器所需的读数。
-另一个很好的数据来源是 [Mi Flora](/integrations/miflora) 集成。
+另一个很好的数据来源是 [Mi Flora](/home-assistant/integrations/miflora) 集成。
 
 如果传感器数据在最小值/最大值范围内，状态将为 `ok`，否则状态将为 `problem`。你可以利用这一点在植物出现问题时触发通知。当然，你只能监测已配置传感器并提供数据的植物属性。
 
 ## 数据来源
 
-数据的主要来源通常是 [MiFlora 传感器](/integrations/miflora) 或从 [PlantGateway](https://github.com/ChristianKuehnel/plantgateway) 接收数据的 [MQTT 传感器](/integrations/sensor.mqtt/)。
+数据的主要来源通常是 [MiFlora 传感器](/home-assistant/integrations/miflora) 或从 [PlantGateway](https://github.com/ChristianKuehnel/plantgateway) 接收数据的 [MQTT 传感器](/home-assistant/integrations/sensor.mqtt/)。
 
 如果你想通过 PlantGateway 获取数据，以下是 MQTT 传感器的典型配置：
 

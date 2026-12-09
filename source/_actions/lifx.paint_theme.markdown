@@ -10,7 +10,7 @@ related_actions:
   - lifx.effect_stop
 ---
 
-使用此动作可在一步中向一个或多个 LIFX 灯绘制一组颜色。你可以选择一种[预定义主题](/integrations/lifx/#themes)，或提供你自己包含 2 到 16 种颜色的调色板。与效果动作不同，它会绘制静态的颜色排列，灯光会保持该排列，直到其他操作改变它们。
+使用此动作可在一步中向一个或多个 LIFX 灯绘制一组颜色。你可以选择一种[预定义主题](/home-assistant/integrations/lifx/#themes)，或提供你自己包含 2 到 16 种颜色的调色板。与效果动作不同，它会绘制静态的颜色排列，灯光会保持该排列，直到其他操作改变它们。
 
 这非常适合营造房间氛围、为节日装饰，或让一组灯光呈现协调的外观，而无需为每盏灯单独选择颜色。具有多个区域的灯，例如 LIFX Z、Lightstrip、Beam、Tile 和 Candle，最能展现主题，因为颜色会分布到灯光的各个区域。
 
@@ -86,7 +86,7 @@ power_on:
 
 ## 可用主题
 
-LIFX 集成页面的[主题](/integrations/lifx/#themes)部分按类别列出了所有主题，以及已重命名和已停用的主题及其替代项。
+LIFX 集成页面的[主题](/home-assistant/integrations/lifx/#themes)部分按类别列出了所有主题，以及已重命名和已停用的主题及其替代项。
 
 {% include actions/targets.md domain="light" %}
 
@@ -95,10 +95,10 @@ LIFX 集成页面的[主题](/integrations/lifx/#themes)部分按类别列出了
 - 此动作适用于所有 LIFX 灯，而不仅仅是支持固件效果的灯。当你按实体定位灯光且其中没有 LIFX 灯时，该动作会失败并显示消息 "The targets of action lifx.paint_theme include no LIFX light"。当你定位的区域、楼层、设备或标签中不包含 LIFX 灯时，不会发生任何事，也不会返回错误。
 - **调色板** 和 **主题** 互斥。同时设置两者会被拒绝。如果两者都未设置，则使用 `exciting` 主题。
 - 每个调色板颜色都是一个包含四个数字的列表，顺序为色相、饱和度、亮度、Kelvin。调色板至少需要 2 种、最多 16 种颜色。饱和度或亮度小于等于 1 时会被视为小数比例，因此 `0.5` 和 `50` 都表示 50%，而 `1` 表示 100%，不是 1%。
-- 绘制主题不是动画，因此之后没有需要停止的内容。要首先清除正在运行的固件效果，请使用[停止效果](/actions/lifx.effect_stop/)动作。
+- 绘制主题不是动画，因此之后没有需要停止的内容。要首先清除正在运行的固件效果，请使用[停止效果](/home-assistant/actions/lifx.effect_stop/)动作。
 - 每次绘制都会随机排列颜色，即使你再次绘制同一主题也是如此。如果你使用较长的过渡反复重绘同一主题，灯光会缓慢地从一个排列漂移到下一个排列，看起来像在播放动画。颜色发送后该动作会立即返回，因此请等待过渡完成后再进行下一次绘制。有关示例，请参阅[傍晚时让主题缓慢漂移](#automation-slowly-drift-through-a-theme-in-the-evening)。
 - 在多区域和矩阵灯上，只要灯光仍显示该主题，**主题**选择器就会显示此动作绘制的主题。自定义调色板会使其显示为未知。
-- 相同的主题也可在[移动效果](/actions/lifx.effect_move/)和[变形效果](/actions/lifx.effect_morph/)中使用，并可从设备页面上的主题选择器中使用。要像 LIFX 应用那样布置主题，请使用[设置氛围](/actions/lifx.set_mood/)动作。
+- 相同的主题也可在[移动效果](/home-assistant/actions/lifx.effect_move/)和[变形效果](/home-assistant/actions/lifx.effect_morph/)中使用，并可从设备页面上的主题选择器中使用。要像 LIFX 应用那样布置主题，请使用[设置氛围](/home-assistant/actions/lifx.set_mood/)动作。
 
 {% include actions/try_it.md %}
 

@@ -25,7 +25,7 @@ og_image: /images/blog/2020-11-23-tplink/forum-post-send-ticket.png
 在用户愤怒了一周之后，TP-Link 似乎终于听进去了……_某种程度上_。他们提供了一个临时解决方案来回滚固件。我们没有找到任何公开文档，但他们的员工在论坛上发布了[这篇](https://community.tp-link.com/en/home/forum/topic/236268#topic-reply-523030)和[这篇](https://community.tp-link.com/en/home/forum/topic/237614#topic-reply-520984)相关帖子。
 
 <p class='img'>
-<img src='/images/blog/2020-11-23-tplink/forum-post-send-ticket.png' alt='TP-Link employee on the forums explaining how to downgrade the firmware'>
+<img src='/home-assistant/images/blog/2020-11-23-tplink/forum-post-send-ticket.png' alt='TP-Link employee on the forums explaining how to downgrade the firmware'>
 <a href="https://community.tp-link.com/en/home/forum/topic/236268#topic-reply-523030">论坛帖子</a>，由 TP-Link 员工发布，用于提交工单。
 </p>
 

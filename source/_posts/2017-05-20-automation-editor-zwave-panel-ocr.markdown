@@ -13,14 +13,14 @@ categories:
 og_image: /images/blog/2017-05-0.45/components.png
 ---
 
-<a href='/integrations/#version/0.45'><img src='/images/blog/2017-05-0.45/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.45'><img src='/home-assistant/images/blog/2017-05-0.45/components.png' style='border: 0;box-shadow: none;'></a>
 
 欢迎来到 Home Assistant 又一次精彩的发布！虽然一些贡献者和用户正在参加 PyCon US 2017，我们依然成功完成了这个出色的版本！
 
-本次发布的第一个功能是大家期待已久的：自动化编辑器！它仍处于实验阶段——许多功能还在完善中——但它已经可以使用了！你可以创建新的自动化（automation），也可以编辑现有的自动化。如果你是从全新的配置开始，那么一切就绪。否则，请查看[这些说明](/docs/automation/editor/)，让你的自动化准备好在用户界面中进行编辑。
+本次发布的第一个功能是大家期待已久的：自动化编辑器！它仍处于实验阶段——许多功能还在完善中——但它已经可以使用了！你可以创建新的自动化（automation），也可以编辑现有的自动化。如果你是从全新的配置开始，那么一切就绪。否则，请查看[这些说明](/home-assistant/docs/automation/editor/)，让你的自动化准备好在用户界面中进行编辑。
 
 <p class='img'>
-  <img src='/images/blog/2017-05-0.45/trigger.png' />
+  <img src='/home-assistant/images/blog/2017-05-0.45/trigger.png' />
 </p>
 
 观看来自 [BRUHautomation](http://www.bruhautomation.com/) 的 [Ben](https://twitter.com/BRUHautomation) 制作的[视频](https://youtu.be/0j_hWdCTip4)，看看新版本的实际效果。
@@ -34,7 +34,7 @@ og_image: /images/blog/2017-05-0.45/components.png
 在 Z-Wave 方面发生了不少事情。最重要的是，感谢 [@turbokongen]，我们对 Z-Wave 面板进行了重大扩展！你现在可以修改配置参数并管理你的设备了。
 
 <p class='img'>
-  <img src='/images/blog/2017-05-0.45/zwave.png' />
+  <img src='/home-assistant/images/blog/2017-05-0.45/zwave.png' />
 </p>
 感谢 Python Open Z-Wave 团队的工作，我们现在可以按需从 PyPi 安装它！不再需要自己预先编译。这应该能保证我们使用的 Python Open Z-Wave 版本与代码所期望的一致。
 
@@ -49,7 +49,7 @@ og_image: /images/blog/2017-05-0.45/components.png
 本次发布还包含两个集成（integration），可以帮助你让非智能设备变得更智能一点。[ `file` 传感器][sensor.file docs]和 [`seven_segments` OCR 图像处理平台][image_processing.seven_segments docs]。前者只是读取一个由日志记录器等工具创建的纯文本文件。后者则从一张显示七段数码管的截取图像中提取数值。
 
 <p class='img'>
-  <img src='/images/blog/2017-05-0.45/power-meter.png' />
+  <img src='/home-assistant/images/blog/2017-05-0.45/power-meter.png' />
 </p>
 
 最后同样重要的是，我们的 Docker 镜像现在基于 Python 3.6。这个版本比 Python 3.5 更快、内存占用更少。赚到了！

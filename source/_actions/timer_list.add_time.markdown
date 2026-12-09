@@ -9,7 +9,7 @@ description: "为活动或已暂停的计时器添加时间。"
 
 {% include actions/ui_header.md %}
 
-前提条件：集成必须提供支持此动作的[计时器列表实体（entity）](/integrations/timer_list/)。
+前提条件：集成必须提供支持此动作的[计时器列表实体（entity）](/home-assistant/integrations/timer_list/)。
 
 1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
 2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
@@ -35,7 +35,7 @@ Duration:
 
 使用 `timer_list.add_time` 作为 `action` 的值。将列表选择放在 `target` 下，将以下字段放在 `data` 下。
 
-将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器](/actions/timer_list.get_timers/)返回的 ID。
+将 `timer_list.kitchen` 替换为你的集成提供的列表。将 `REPLACE_WITH_TIMER_ID` 替换为[获取计时器](/home-assistant/actions/timer_list.get_timers/)返回的 ID。
 
 {% example %}
 action: |
@@ -55,7 +55,7 @@ timer_id:
   required: true
   type: string
 duration:
-  description: 要添加的时间量。有关可接受的格式，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 要添加的时间量。有关可接受的格式，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: true
   type: [string, integer, map]
 {% endoptions_yaml %}

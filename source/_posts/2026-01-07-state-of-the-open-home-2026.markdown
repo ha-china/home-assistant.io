@@ -9,7 +9,7 @@ comments: true
 categories: Announcements State-of-the-Open-Home
 og_image: /images/blog/2026-01-state-of-the-open-home-2026/art.webp
 ---
-<img src='/images/blog/2026-01-state-of-the-open-home-2026/art.webp' style='border: 0;box-shadow: none;' alt="State of the Open Home 2026: join us live in Utrecht!">
+<img src='/home-assistant/images/blog/2026-01-state-of-the-open-home-2026/art.webp' style='border: 0;box-shadow: none;' alt="State of the Open Home 2026: join us live in Utrecht!">
 
 是时候一起庆祝我们共同取得的成果，并对即将到来的事情感到兴奋了——在 <a href="https://sotoh.openhomefoundation.org/" target="_blank">State of the Open Home</a> 上，我们将一如既往地回顾我们在智能家居领域如何倡导隐私、选择与可持续性。今年，我们还将带来一些新东西：邀请你来到现场，成为观众的一员！🎉
 

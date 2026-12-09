@@ -67,7 +67,7 @@ behavior:
   default: each
 for:
   description: >
-    阀门必须保持关闭多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 仅在阀门保持关闭 10 秒后才触发，这有助于忽略短暂或意外的关闭。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长（Durations in automations and scripts）](/docs/automation/durations/)。
+    阀门必须保持关闭多长时间后触发器才触发。接受 `HH:MM:SS` 格式的时长字符串。例如，`00:00:10` 仅在阀门保持关闭 10 秒后才触发，这有助于忽略短暂或意外的关闭。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长（Durations in automations and scripts）](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -79,7 +79,7 @@ for:
 
 ## 了解更多
 
-- 此触发器在阀门达到 **Closed** 状态时做出反应。它不会对阀门仍在移动过程中的过渡状态 **Closing** 做出反应。您可以在[阀门状态（Valve states）](/integrations/valve/#valve-states)中查看可用状态。
+- 此触发器在阀门达到 **Closed** 状态时做出反应。它不会对阀门仍在移动过程中的过渡状态 **Closing** 做出反应。您可以在[阀门状态（Valve states）](/home-assistant/integrations/valve/#valve-states)中查看可用状态。
 - 报告位置的阀门（0 到 100%）只有在其位置恰好达到 0 时才被视为已关闭。
 - 使用 **For at least** 选项可避免因短暂或意外关闭而产生的误报，例如传感器瞬时故障导致阀门短暂显示为关闭后又恢复。
 - 此触发器适用于 Home Assistant 中的任何阀门实体，包括来自 MQTT、Z-Wave、Zigbee 和 ESPHome 等集成的水、燃气和空气阀门。

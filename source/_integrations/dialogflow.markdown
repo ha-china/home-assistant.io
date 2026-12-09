@@ -9,7 +9,7 @@ related:
 
 **Dialogflow** {% term integration %} 旨在与 [Dialogflow](https://cloud.google.com/dialogflow/docs/) 的 [webhook](https://cloud.google.com/dialogflow/es/docs/fulfillment-webhook) 集成配合使用。用户每说完一句话，Dialogflow 就会向 webhook 发送一个动作和参数。
 
-为了能够接收来自 Dialogflow 的消息，您的 Home Assistant 实例需要可以从互联网访问，并且您需要[配置](/integrations/homeassistant/#editing-the-general-settings-in-yaml)外部 URL。如果您的服务器没有响应或响应时间过长（超过 5 秒），Dialogflow 将返回后备应答。
+为了能够接收来自 Dialogflow 的消息，您的 Home Assistant 实例需要可以从互联网访问，并且您需要[配置](/home-assistant/integrations/homeassistant/#editing-the-general-settings-in-yaml)外部 URL。如果您的服务器没有响应或响应时间过长（超过 5 秒），Dialogflow 将返回后备应答。
 
 Dialogflow 可以与许多流行的消息传递、虚拟助手和物联网平台[集成](https://cloud.google.com/dialogflow/es/docs/integrations)。
 
@@ -61,7 +61,7 @@ V1 API 将于 2019 年 10 月 23 日弃用。如果您仍在使用 V1 API，建�
 
 ### 配置 Home Assistant
 
-激活后，[`alexa` 集成](/integrations/alexa/)将使用 Home Assistant 的原生意图支持来处理传入的意图。如果您想基于意图运行动作，请使用 [`intent_script`](/integrations/intent_script) 集成。
+激活后，[`alexa` 集成](/home-assistant/integrations/alexa/)将使用 Home Assistant 的原生意图支持来处理传入的意图。如果您想基于意图运行动作，请使用 [`intent_script`](/home-assistant/integrations/intent_script) 集成。
 
 ## 示例
 

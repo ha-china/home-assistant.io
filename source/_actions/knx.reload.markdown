@@ -7,7 +7,7 @@ related_actions:
   - homeassistant.reload_all
 ---
 
-使用此操作可以在不重启 Home Assistant 的情况下重新加载 [KNX 集成](/integrations/knx/)。它会重新读取 YAML 配置中的 `knx:` 部分，因此在 YAML 中更改了 KNX 实体或 exposure 后运行此操作，可以让更改立即生效。
+使用此操作可以在不重启 Home Assistant 的情况下重新加载 [KNX 集成](/home-assistant/integrations/knx/)。它会重新读取 YAML 配置中的 `knx:` 部分，因此在 YAML 中更改了 KNX 实体或 exposure 后运行此操作，可以让更改立即生效。
 
 只有拥有管理员权限的用户才能运行此操作。
 
@@ -46,7 +46,7 @@ action: |
 - 整个集成都会重新加载，而不仅仅是 YAML 部分。Home Assistant 会关闭与您的 KNX 总线的连接，然后重新打开，并重新设置所有 KNX 实体，包括您在 KNX 面板中创建的实体。它们会短暂不可用。
 - 您也可以从 {% my tools_yaml title="**设置** > **工具** > **YAML**" %} 重新加载 KNX，在那里您可以先检查您的配置。
 - 重新加载完成后，Home Assistant 会触发 `event_knx_reloaded` 事件。
-- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。它也会重新加载 KNX，但前提是您的配置没有错误。
+- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/home-assistant/actions/homeassistant.reload_all/)。它也会重新加载 KNX，但前提是您的配置没有错误。
 
 {% include actions/try_it.md %}
 

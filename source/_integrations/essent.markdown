@@ -23,7 +23,7 @@ ha_domain: essent
 为电力价格创建以下传感器：
 
 - **当前电价** - 当前每小时的电价（每千瓦时，含增值税）
-- **下一时段电价** - 下一小时的电价（每千瓦时）（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **下一时段电价** - 下一小时的电价（每千瓦时）（[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
 - **今日平均电价** - 今日所有小时电价的平均值
 - **今日最低电价** - 今日的最低电价（默认禁用）
 - **今日最高电价** - 今日的最高电价（默认禁用）

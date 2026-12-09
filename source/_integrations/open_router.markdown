@@ -28,9 +28,9 @@ API 密钥用于对 OpenRouter 的请求进行身份验证。要生成 API 密�
 Model:
   description: 代理使用的 OpenRouter 模型。详情请参阅 [OpenRouter 模型](https://openrouter.ai/models)页面。
 Instructions:
-  description: 给 AI 的指令，说明它应如何响应您的请求。使用 [Home Assistant 模板](/docs/templating/)编写。
+  description: 给 AI 的指令，说明它应如何响应您的请求。使用 [Home Assistant 模板](/home-assistant/docs/templating/)编写。
 AI tools:
-  description: "**设备控制**仅访问您[暴露](/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 可访问所有内容，但仅适用于管理员，不适用于语音卫星设备。详情请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。"
+  description: "**设备控制**仅访问您[暴露](/home-assistant/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 可访问所有内容，但仅适用于管理员，不适用于语音卫星设备。详情请参阅 [AI 工具集](/home-assistant/integrations/llm/#sets-of-ai-tools)。"
 Reasoning:
   description: "模型在回答之前是否进行推理，以及推理的程度。**Auto**（默认）使用模型自身的默认设置。**Off** 关闭推理，通常会使回答更快。**On** 以模型的默认级别开启推理。**Minimal**、**Low**、**Medium**、**High**、**X-High** 和 **Max** 设置推理力度：更高的级别可以改善对复杂请求的回答，但耗时更长且成本更高。并非每个模型都支持所有设置。不支持推理的模型只接受 **Auto**，始终进行推理的模型无法设置为 **Off**，并且只接受模型提供的力度级别。诸如 **Auto Router** 之类的路由器接受除 **Off** 之外的所有设置。如果模型不支持您的选择，保存时会显示错误。详情请参阅[推理令牌](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens)。"
 {% endconfiguration_basic %}
@@ -43,7 +43,7 @@ OpenRouter 集成允许您使用 OpenRouter 上可用的 AI 模型生成数据�
 
 ### 使用 AI 生成图像
 
-如果您在添加 AI 任务时选择了能够创建图像的模型，还可以使用它来生成图像。在您的自动化和脚本中使用 [`ai_task.generate_image`](/actions/ai_task.generate_image/) 动作。无法创建图像的模型仅支持生成数据。
+如果您在添加 AI 任务时选择了能够创建图像的模型，还可以使用它来生成图像。在您的自动化和脚本中使用 [`ai_task.generate_image`](/home-assistant/actions/ai_task.generate_image/) 动作。无法创建图像的模型仅支持生成数据。
 
 ## 移除集成
 

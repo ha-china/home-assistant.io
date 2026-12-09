@@ -14,7 +14,7 @@ related:
 关于这些传感器可以获取哪些数据的更多细节，请参阅 [python-hpilo 文档](https://seveas.github.io/python-hpilo/)。
 
 <p class='img'>
-  <img src='/images/screenshots/hp_ilo.png' />
+  <img src='/home-assistant/images/screenshots/hp_ilo.png' />
 </p>
 
 ## 配置
@@ -114,7 +114,7 @@ sensor:
 ```
 
 <p class='img'>
-  <img src='/images/screenshots/hp_ilo_sensors.png' />
+  <img src='/home-assistant/images/screenshots/hp_ilo_sensors.png' />
 </p>
 
 ## 硬件细节

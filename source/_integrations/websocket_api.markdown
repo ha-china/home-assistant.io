@@ -4,7 +4,7 @@ ha_release: 0.34
 ha_domain: websocket_api
 ---
 
-**Home Assistant WebSocket API** {% term integration %} 集成（integration）会建立一个 WebSocket API，并允许您与无头（headless）运行的 Home Assistant 实例进行交互。此集成依赖于 [`http` 集成](/integrations/http/)。
+**Home Assistant WebSocket API** {% term integration %} 集成（integration）会建立一个 WebSocket API，并允许您与无头（headless）运行的 Home Assistant 实例进行交互。此集成依赖于 [`http` 集成](/home-assistant/integrations/http/)。
 
 ## 配置
 

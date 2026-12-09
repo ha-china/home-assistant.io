@@ -11,7 +11,7 @@ related:
 
 Zigbee 是一种被许多智能家居设备使用的无线技术，例如灯具、插座、开关和传感器。Zigbee 设备与一个连接到运行 Home Assistant 的系统的 [Zigbee 适配器](#zigbee-adapters)（也称为协调器）组成一个网状网络。
 
-使用 Zigbee 的推荐方式是 Home Assistant 内置的 [Zigbee Home Automation](/integrations/zha/)（ZHA）{% term integration %}。ZHA 是一个独立于硬件的 Zigbee 网关，可以替代大多数专有的 Zigbee 网关（或桥接器、集线器、控制器）。它会创建一个单一的 Zigbee 网络，你可以将大多数基于 Zigbee 的设备添加到其中。要设置它并添加设备，请参阅 [Zigbee Home Automation](/integrations/zha/) 集成。
+使用 Zigbee 的推荐方式是 Home Assistant 内置的 [Zigbee Home Automation](/home-assistant/integrations/zha/)（ZHA）{% term integration %}。ZHA 是一个独立于硬件的 Zigbee 网关，可以替代大多数专有的 Zigbee 网关（或桥接器、集线器、控制器）。它会创建一个单一的 Zigbee 网络，你可以将大多数基于 Zigbee 的设备添加到其中。要设置它并添加设备，请参阅 [Zigbee Home Automation](/home-assistant/integrations/zha/) 集成。
 
 [Zigbee2MQTT](https://www.zigbee2mqtt.io/) 是一个流行的替代方案。它作为一个独立的应用程序运行，并通过 MQTT 连接到 Home Assistant，因此它不像 ZHA 那样与 Home Assistant 紧密集成。
 
@@ -25,15 +25,15 @@ Zigbee 适配器，也称为 Zigbee 协调器，将你的 Zigbee 网络连接到
 
 官方 Home Assistant 硬件是 ZHA 的推荐选择。它由 [Open Home Foundation](https://www.openhomefoundation.org) 的商业合作伙伴 Nabu Casa 与 Home Assistant 中负责 Zigbee 的团队共同设计和制造。Zigbee 固件由同一团队维护，针对 ZHA 进行了优化，并支持大型 Zigbee 网络。你可以在 Home Assistant 内部保持其更新。
 
-- [Home Assistant Connect ZBT-2](/connect/zbt-2/)：USB 适配器。如果你正在搭建新的 Zigbee 网络，这就是应该购买的产品。
+- [Home Assistant Connect ZBT-2](/home-assistant/connect/zbt-2/)：USB 适配器。如果你正在搭建新的 Zigbee 网络，这就是应该购买的产品。
 - Home Assistant Connect ZBT-1：USB 适配器。已停产并被 Connect ZBT-2 取代，但如果你已经拥有一个，仍然完全受支持。
 - Home Assistant Yellow：带有内置 Zigbee 无线电的集线器。目前缺货，但如果你已经拥有一个，仍然完全受支持。
 
 {% tip %}
-Home Assistant Green 没有内置的 Zigbee 无线电。要在 Green 或任何其他运行 Home Assistant 的计算机上使用 ZHA，请添加一个 Zigbee 适配器，例如 [Home Assistant Connect ZBT-2](/connect/zbt-2/)。
+Home Assistant Green 没有内置的 Zigbee 无线电。要在 Green 或任何其他运行 Home Assistant 的计算机上使用 ZHA，请添加一个 Zigbee 适配器，例如 [Home Assistant Connect ZBT-2](/home-assistant/connect/zbt-2/)。
 {% endtip %}
 
-要将你的 Connect ZBT-2 放置在家中远离运行 Home Assistant 的系统的其他位置，你可以将其插入 [Home Assistant Connect AUX-2](/connect/aux-2/)。Connect AUX-2 随后会通过网络将 Connect ZBT-2 连接到 Home Assistant。请为 Connect AUX-2 使用有线以太网连接。
+要将你的 Connect ZBT-2 放置在家中远离运行 Home Assistant 的系统的其他位置，你可以将其插入 [Home Assistant Connect AUX-2](/home-assistant/connect/aux-2/)。Connect AUX-2 随后会通过网络将 Connect ZBT-2 连接到 Home Assistant。请为 Connect AUX-2 使用有线以太网连接。
 
 ### 其他经过测试且兼容的 Zigbee 适配器
 
@@ -148,7 +148,7 @@ Zigbee 规范标准将 2.4&nbsp;GHz ISM 无线电频段划分为 16 个 Zigbee �
 
 一般建议仅使用信道 15、20 或 25，以避免与 Zigbee 设备的互操作性问题。这不仅是因为在其他信道上 Wi-Fi 网络对 Zigbee 网络造成过多干扰的可能性更大，还因为并非所有 Zigbee 设备都支持所有信道。
 
-要更改 Zigbee 网络的信道，请参阅[定义要使用的 Zigbee 信道](/integrations/zha/#defining-the-zigbee-channel-to-use)。
+要更改 Zigbee 网络的信道，请参阅[定义要使用的 Zigbee 信道](/home-assistant/integrations/zha/#defining-the-zigbee-channel-to-use)。
 
 ## Zigbee 术语
 
@@ -157,11 +157,11 @@ Zigbee 规范标准将 2.4&nbsp;GHz ISM 无线电频段划分为 16 个 Zigbee �
 - **Zigbee 路由设备**：始终由市电（AC）供电的硬件设备，例如插座或风扇。
 - **Zigbee 终端设备**：通常由电池（DC）供电的硬件设备，例如遥控器或运动传感器。
 - **Zigbee Green Power 设备**：没有电池、依靠按钮按压或周围环境的能量自供电的硬件设备，例如某些灯开关。
-- **Zigbee 组**：两个或更多相同类型 Zigbee 设备的集合，不同于 Home Assistant 的[分组](/integrations/group/)。
+- **Zigbee 组**：两个或更多相同类型 Zigbee 设备的集合，不同于 Home Assistant 的[分组](/home-assistant/integrations/group/)。
 
 ## 故障排除
 
-有关如何避免干扰并改善 Zigbee 网络范围的信息，请参阅 [Zigbee 干扰避免和网络范围/覆盖优化](/integrations/zha/#zigbee-interference-avoidance-and-network-rangecoverage-optimization)。
+有关如何避免干扰并改善 Zigbee 网络范围的信息，请参阅 [Zigbee 干扰避免和网络范围/覆盖优化](/home-assistant/integrations/zha/#zigbee-interference-avoidance-and-network-rangecoverage-optimization)。
 
 ### 避免配对/连接困难的最佳实践
 
@@ -169,7 +169,7 @@ Zigbee 规范标准将 2.4&nbsp;GHz ISM 无线电频段划分为 16 个 Zigbee �
 
 1. 减少网络干扰：
     - 检查你的设置和环境是否已优化以避免干扰。
-    - 干扰避免本身就是一个极其重要的主题。请查看 [Zigbee 干扰避免和网络范围/覆盖优化](/integrations/zha/#zigbee-interference-avoidance-and-network-rangecoverage-optimization)中的提示。
+    - 干扰避免本身就是一个极其重要的主题。请查看 [Zigbee 干扰避免和网络范围/覆盖优化](/home-assistant/integrations/zha/#zigbee-interference-avoidance-and-network-rangecoverage-optimization)中的提示。
 2. 加强你的网络：
     - 检查你是否有足够的 Zigbee 路由设备（Zigbee 信号中继器或范围扩展器）。
     - 如果你没有任何路由设备，你应该添加额外的市电供电设备来充当 Zigbee 路由器。

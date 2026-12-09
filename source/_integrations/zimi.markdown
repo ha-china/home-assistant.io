@@ -56,8 +56,8 @@ port:
 
 该集成将支持所有 Zimi 设备。请注意，命名约定和默认集成类型可能与您的预期不同。
 
-1. 属于通用开关的 Zimi 设备将在 UI 中显示为开关（switch）而不是灯（light）。**Identify as light for voice control**（识别为灯以进行语音控制）这一信息无法通过 API 传递给 Home Assistant 以进行正确分类。有关此概念的更多详细信息，以及如何在初始集成后将设备更改为正确的类型，请参阅[将开关更改为其他设备类型](/integrations/switch_as_x/)。
-2. Zimi 设备和名称将按照 HA 指南映射，如下表所示。用户可以将这些名称更改为更友好的名称——请参阅[自定义实体](/docs/configuration/customizing-entities/)。
+1. 属于通用开关的 Zimi 设备将在 UI 中显示为开关（switch）而不是灯（light）。**Identify as light for voice control**（识别为灯以进行语音控制）这一信息无法通过 API 传递给 Home Assistant 以进行正确分类。有关此概念的更多详细信息，以及如何在初始集成后将设备更改为正确的类型，请参阅[将开关更改为其他设备类型](/home-assistant/integrations/switch_as_x/)。
+2. Zimi 设备和名称将按照 HA 指南映射，如下表所示。用户可以将这些名称更改为更友好的名称——请参阅[自定义实体](/home-assistant/docs/configuration/customizing-entities/)。
 
 添加受支持的设备时，将创建以下实体：
 

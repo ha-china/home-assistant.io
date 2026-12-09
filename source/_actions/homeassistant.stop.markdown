@@ -48,7 +48,7 @@ action: |
 
 ## 须知
 
-- 如果要重启而不是停止，请使用 [重启 Home Assistant](/actions/homeassistant.restart/) 动作。
+- 如果要重启而不是停止，请使用 [重启 Home Assistant](/home-assistant/actions/homeassistant.restart/) 动作。
 
 {% include actions/stuck.md %}
 

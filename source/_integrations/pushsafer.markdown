@@ -104,6 +104,6 @@ actions:
 
 要自定义您的推送通知，可以查看 [Pushsafer API 说明](https://www.pushsafer.com/en/pushapi)。
 
-在设置应用程序时，您可以使用这个[图标](/images/favicon-192x192.png)。
+在设置应用程序时，您可以使用这个[图标](/home-assistant/images/favicon-192x192.png)。
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。

@@ -6,7 +6,7 @@ response: required
 description: "从 Stookwijzer 获取建议预报。"
 ---
 
-**Stookwijzer: Get forecast** 动作会获取 Stookwijzer 建议预报，并将其作为[响应数据](/docs/automation/action/#action-response-data)返回。
+**Stookwijzer: Get forecast** 动作会获取 Stookwijzer 建议预报，并将其作为[响应数据](/home-assistant/docs/automation/action/#action-response-data)返回。
 
 当您希望自动化或模板读取即将到来的 Stookwijzer 建议时，此功能非常有用，例如用于决定当天晚些时候是否点燃木柴火。
 

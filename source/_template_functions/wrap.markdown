@@ -67,7 +67,7 @@ max_value:
 
 - 即使所有输入都是整数，结果也始终是浮点数（float）。
 - 范围是半开区间：包含 `min_value`，不包含 `max_value`。折返一个等于 `max_value` 的值会返回 `min_value`。
-- 与 [`clamp`](/template-functions/clamp/) 不同，超出范围的值会循环折返，而不是被固定在最近的边界上。
+- 与 [`clamp`](/home-assistant/template-functions/clamp/) 不同，超出范围的值会循环折返，而不是被固定在最近的边界上。
 
 {% include template_functions/try_it.md %}
 

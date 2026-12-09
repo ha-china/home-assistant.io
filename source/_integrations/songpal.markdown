@@ -23,4 +23,4 @@ ha_domain: songpal
 
 {% include integrations/actions.md %}
 
-除此之外，Sony Songpal 设备还支持通用的[媒体播放器动作](/integrations/media_player/#list-of-actions)。
+除此之外，Sony Songpal 设备还支持通用的[媒体播放器动作](/home-assistant/integrations/media_player/#list-of-actions)。

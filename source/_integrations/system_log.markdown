@@ -43,7 +43,7 @@ fire_event:
 | `name`      | 集成的名称，例如 `homeassistant.components.device_tracker`                  |
 | `timestamp` | 双精度 Unix 时间戳，例如 1517241010.237416。                                |
 
-这些事件的实时示例可以在 [Home Assistant 日志](/integrations/logger/#viewing-logs)中找到。例如，一个示例如下所示：
+这些事件的实时示例可以在 [Home Assistant 日志](/home-assistant/integrations/logger/#viewing-logs)中找到。例如，一个示例如下所示：
 
 ```text
 2019-02-14 16:20:35 ERROR (MainThread) [homeassistant.loader] Unable to find integration system_healt

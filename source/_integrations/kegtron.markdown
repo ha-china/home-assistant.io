@@ -13,6 +13,6 @@ ha_domain: kegtron
 
 {% include integrations/config_flow.md %}
 
-启用并正常使用 [Bluetooth](/integrations/bluetooth) 集成后，Kegtron 集成会自动发现设备。
+启用并正常使用 [Bluetooth](/home-assistant/integrations/bluetooth) 集成后，Kegtron 集成会自动发现设备。
 
 该集成仅支持通过 Bluetooth LE 通信的第一代 Smart Keg Monitor 设备。

@@ -10,13 +10,13 @@ related:
 **美国地质调查局地震灾害计划（U.S. Geological Survey Earthquake Hazards，USGS）**{% term integration %}可让您集成由[美国地质调查局](https://earthquake.usgs.gov/)提供的 GeoJSON 数据源，其中包含地震等地震事件的信息。它会从数据源中获取事件，并根据与 Home Assistant 所在位置的距离进行筛选，显示这些事件的信息。
 
 <p class='img'>
-  <img src='/images/screenshots/usgs-earthquake-hazards-program-feed-entities.png' />
+  <img src='/home-assistant/images/screenshots/usgs-earthquake-hazards-program-feed-entities.png' />
 </p>
 
 实体（entity）会在每次从数据源更新时自动生成、更新和删除。每个{% term entity %}都定义了纬度和经度，并会自动显示在地图上。以公里为单位的距离可作为每个{% term entity %}的状态（state）获取。
 
 <p class='img'>
-  <img src='/images/screenshots/usgs-earthquake-hazards-program-feed-map.png' />
+  <img src='/home-assistant/images/screenshots/usgs-earthquake-hazards-program-feed-map.png' />
 </p>
 
 数据每 5 分钟更新一次。

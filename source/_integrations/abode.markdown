@@ -12,7 +12,7 @@ Home Assistant 目前支持以下 {% term device %} 类型：
 
 - **报警控制面板**：报告当前报警状态，可用于布防和撤防系统。
 - **二进制传感器**：报告 `Quick Actions`、`Door Contacts`、`Connectivity` {% term sensors %}（遥控器、键盘和状态指示器）、`Moisture` 传感器以及 `Motion` 或 `Occupancy` 传感器。
-- **摄像头**：报告 `Camera` 设备，并会下载并显示最新拍摄的静态图像。可以使用 [`camera.turn_off`](/integrations/camera/#action-turn-off) 和 [`camera.turn_on`](/integrations/camera/#action-turn-on) {% term actions %} 来关闭和开启。
+- **摄像头**：报告 `Camera` 设备，并会下载并显示最新拍摄的静态图像。可以使用 [`camera.turn_off`](/home-assistant/integrations/camera/#action-turn-off) 和 [`camera.turn_on`](/home-assistant/integrations/camera/#action-turn-on) {% term actions %} 来关闭和开启。
 - **卷帘**：报告 `Secure Barriers`，可用于打开和关闭卷帘。
 - **锁**：报告 `Door Locks`，可用于锁定和解锁门锁。
 - **灯**：报告 `Dimmer` 灯，可用于调光或开关灯。

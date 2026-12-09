@@ -21,24 +21,24 @@ ha_domain: husqvarna_automower
    - 重定向 URL：`https://my.home-assistant.io/redirect/oauth`
      请确保复制粘贴时 URL 末尾没有附加多余的空格。
 
-    ![Create new Application](/images/integrations/husqvarna_automower/create_new_application.png)
+    ![Create new Application](/home-assistant/images/integrations/husqvarna_automower/create_new_application.png)
 
    - 点击 **CREATE**。系统将生成并显示 *Application Key* 和 *Application Secret*。请像保护用户名和密码一样保护这些信息。
 
 4. 点击 **CONNECT NEW API** 并连接 **Authentication API**。
-   ![Authentication API*](/images/integrations/husqvarna_automower/connect_authentication_api.png)
+   ![Authentication API*](/home-assistant/images/integrations/husqvarna_automower/connect_authentication_api.png)
 
 5. 再次点击 **CONNECT NEW API** 并连接 **Automower Connect API**。
-   ![Automower Connect API](/images/integrations/husqvarna_automower/connect_automower_api.png)
+   ![Automower Connect API](/home-assistant/images/integrations/husqvarna_automower/connect_automower_api.png)
 
 6. 在浏览器中保持此标签页打开，并继续进行 Home Assistant 配置。
-   ![Application Overview](/images/integrations/husqvarna_automower/application_overview.png)
+   ![Application Overview](/home-assistant/images/integrations/husqvarna_automower/application_overview.png)
 
 {% include integrations/config_flow.md %}
 
 {% details "I have manually disabled My Home Assistant" %}
 
-如果您的安装中没有 [My Home Assistant](/integrations/my)，
+如果您的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
 您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 `<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
@@ -58,7 +58,7 @@ OAuth Client Secret:
 
 ## 故障排除
 
-如果您的凭据出现错误，可以在[应用凭据](/integrations/application_credentials/)页面上删除它们。
+如果您的凭据出现错误，可以在[应用凭据](/home-assistant/integrations/application_credentials/)页面上删除它们。
 
 ## 实体
 
@@ -125,7 +125,7 @@ OAuth Client Secret:
 
 #### 切割高度
 
-该集成将创建一个数字实体，用于更改割草机器人的切割高度。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您必须手动启用它。API 无法检测割草机器人是否具备远程更改切割高度的能力。在启用此功能之前，请参阅割草机器人的文档。根据割草机器人的不同，您可能只能将该实体作为传感器被动使用，而不能主动使用它来更改切割高度。
+该集成将创建一个数字实体，用于更改割草机器人的切割高度。此实体[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您必须手动启用它。API 无法检测割草机器人是否具备远程更改切割高度的能力。在启用此功能之前，请参阅割草机器人的文档。根据割草机器人的不同，您可能只能将该实体作为传感器被动使用，而不能主动使用它来更改切割高度。
 可能的取值范围为 1（草保持较短）到 9（草保持较高）。
 
 #### 工作区域的切割高度

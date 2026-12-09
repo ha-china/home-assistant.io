@@ -23,13 +23,13 @@ related_building_blocks:
 
 {% options_ui %}
 Condition type:
-  description: 要检查的条件。每种条件类型都有自己的选项。有关可用的条件，请参阅[可用条件列表](/conditions/)。
+  description: 要检查的条件。每种条件类型都有自己的选项。有关可用的条件，请参阅[可用条件列表](/home-assistant/conditions/)。
   required: true
 {% endoptions_ui %}
 
 ## 在 YAML 中使用此构建块
 
-在 YAML 中，使用 `condition` 并附带条件类型及其选项。有关可用的条件，请参阅[条件页面](/conditions/)。此示例仅在 Paulus 在家时继续执行：
+在 YAML 中，使用 `condition` 并附带条件类型及其选项。有关可用的条件，请参阅[条件页面](/home-assistant/conditions/)。此示例仅在 Paulus 在家时继续执行：
 
 {% example %}
 action: |
@@ -64,6 +64,6 @@ condition:
 
 ## 须知
 
-- **条件**只会停止它所在的序列。在其他构建块内部，它只会停止该构建块的动作。例如，在[**重复**](/building-blocks/repeat_count/)构建块内部，它只会停止当前这一轮重复。在[**选择**](/building-blocks/choose/)内部，它只会停止该选项的动作。在[**并行运行**](/building-blocks/parallel/)内部，它只会停止它自己的分支。
-- 要根据是否满足条件来执行不同的动作，请改用[**如果-那么**](/building-blocks/if/)或[**选择**](/building-blocks/choose/)。
-- 条件会在该步骤运行时检查状态。之后不会再次检查，因此当条件稍后才满足时，序列不会继续执行。更多信息请参阅[条件检查当前状态](/docs/automation/how-automations-react-to-changes/#conditions-check-the-current-state)。
+- **条件**只会停止它所在的序列。在其他构建块内部，它只会停止该构建块的动作。例如，在[**重复**](/home-assistant/building-blocks/repeat_count/)构建块内部，它只会停止当前这一轮重复。在[**选择**](/home-assistant/building-blocks/choose/)内部，它只会停止该选项的动作。在[**并行运行**](/home-assistant/building-blocks/parallel/)内部，它只会停止它自己的分支。
+- 要根据是否满足条件来执行不同的动作，请改用[**如果-那么**](/home-assistant/building-blocks/if/)或[**选择**](/home-assistant/building-blocks/choose/)。
+- 条件会在该步骤运行时检查状态。之后不会再次检查，因此当条件稍后才满足时，序列不会继续执行。更多信息请参阅[条件检查当前状态](/home-assistant/docs/automation/how-automations-react-to-changes/#conditions-check-the-current-state)。

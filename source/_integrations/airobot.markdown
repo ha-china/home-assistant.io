@@ -118,7 +118,7 @@ Password:
 
 #### 诊断传感器
 
-以下诊断传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如有需要，您可以在实体设置中启用它们。
+以下诊断传感器[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如有需要，您可以在实体设置中启用它们。
 
 - **设备运行时间**
   - **Description**：温控器上次重启的时间戳。

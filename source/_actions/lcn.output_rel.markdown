@@ -64,7 +64,7 @@ device_id:
   type: string
 output:
   description: >
-    模块的输出端口。参见 [端口](/integrations/lcn/#ports)。
+    模块的输出端口。参见 [端口](/home-assistant/integrations/lcn/#ports)。
   required: true
   type: string
 brightness:

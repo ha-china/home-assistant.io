@@ -11,9 +11,9 @@ related_conditions:
 
 **数值状态**（Numeric state）条件检查某个数字当前是否高于或低于某个限值。该数字来自{% term entity %}（实体）的状态，或其某个属性。当自动化只应在某个值处于特定范围内时才继续执行时，可以使用它。例如，只有当房间温度高于 24&nbsp;°C，或设备电池电量低于 20% 时，自动化才继续执行。
 
-限值可以是一个固定数字，也可以是另一个实体的值。使用你自己创建的[数字辅助元素](/integrations/input_number/#creating-a-number-helper)的值，可以在以后更改限值而无需编辑自动化。
+限值可以是一个固定数字，也可以是另一个实体的值。使用你自己创建的[数字辅助元素](/home-assistant/integrations/input_number/#creating-a-number-helper)的值，可以在以后更改限值而无需编辑自动化。
 
-如果编辑器显示了以你要检查的内容命名的条件，请改用那个条件。例如，温度请使用[温度值](/conditions/temperature.is_value/)，功率读数请使用[功率值](/conditions/power.is_value/)。
+如果编辑器显示了以你要检查的内容命名的条件，请改用那个条件。例如，温度请使用[温度值](/home-assistant/conditions/temperature.is_value/)，功率读数请使用[功率值](/home-assistant/conditions/power.is_value/)。
 
 {% include conditions/ui_header.md %}
 
@@ -142,8 +142,8 @@ condition: |
 - 如果你用作限值的实体不存在，条件将因错误而失败。错误会显示在追踪中。
 - 如果值不是数字，条件将因错误而失败。例如，像 `on` 或 `open` 这样的状态不是数字。错误会显示在追踪中。
 - 如果你选择的**属性**是实体所没有的，条件不会通过。
-- 此条件检查当前值。要在值越过限值时启动自动化，请使用[数值状态越过阈值](/triggers/numeric_state/)触发器。
-- 要检查不是数字的状态，请使用[状态](/conditions/state/)条件。
+- 此条件检查当前值。要在值越过限值时启动自动化，请使用[数值状态越过阈值](/home-assistant/triggers/numeric_state/)触发器。
+- 要检查不是数字的状态，请使用[状态](/home-assistant/conditions/state/)条件。
 
 {% include conditions/try_it.md %}
 
@@ -183,7 +183,7 @@ automation: |
 
 ### 自动化：仅在土壤干燥时给花园浇水
 
-每天早上 07:00，此自动化会打开花园灌溉，但仅当土壤湿度低于某个限值时。该限值来自你自己创建的[数字辅助元素](/integrations/input_number/#creating-a-number-helper)，例如**土壤湿度限值**（`input_number.soil_moisture_limit`）。要在以后更改限值，只需更改辅助元素的值，无需编辑自动化。
+每天早上 07:00，此自动化会打开花园灌溉，但仅当土壤湿度低于某个限值时。该限值来自你自己创建的[数字辅助元素](/home-assistant/integrations/input_number/#creating-a-number-helper)，例如**土壤湿度限值**（`input_number.soil_moisture_limit`）。要在以后更改限值，只需更改辅助元素的值，无需编辑自动化。
 
 - **触发器**：时间
   - **时间**：07:00:00

@@ -68,7 +68,7 @@ API key:
 在正常情况下，**Automatic watering**（自动浇水）开关与 Hydrawise 应用中的智能浇水计划保持一致。当雨水传感器检测到降雨或区域正在运行时，开关会关闭。当这两种情况都不存在时，开关会重新显示正确的状态。
 {% endnote %}
 
-每日用水量传感器可以添加到[能源仪表盘](/docs/energy/water/)中，以长期跟踪花园的用水量。每日非活跃用水量不包含在长期统计中，因为其数值在一天中可能会下降。
+每日用水量传感器可以添加到[能源仪表盘](/home-assistant/docs/energy/water/)中，以长期跟踪花园的用水量。每日非活跃用水量不包含在长期统计中，因为其数值在一天中可能会下降。
 
 {% include integrations/actions.md %}
 
@@ -140,7 +140,7 @@ Hydrawise 严格限制其 API 的使用频率。为了不超出这些限制，�
 - 状态更新可能需要几分钟时间，如[数据更新](#data-updates)部分所述。
 - 用水量传感器需要连接到控制器的流量计。
 - 无法从 Home Assistant 更改浇水计划和程序。请使用 Hydrawise 应用进行更改。
-- **Manual watering**（手动浇水）总是让区域运行 15 分钟，打开 **Valve**（阀门）则按其默认浇水时长运行。若要以不同的时长浇水，请使用 [start watering](/actions/hydrawise.start_watering/) 动作。
+- **Manual watering**（手动浇水）总是让区域运行 15 分钟，打开 **Valve**（阀门）则按其默认浇水时长运行。若要以不同的时长浇水，请使用 [start watering](/home-assistant/actions/hydrawise.start_watering/) 动作。
 
 ## 故障排除
 

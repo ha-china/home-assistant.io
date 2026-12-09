@@ -11,7 +11,7 @@ related_actions:
 
 使用此动作在 Assist 卫星上提问，监听响应，并将其与可能的答案列表进行匹配。匹配到的答案会返回到响应变量中，以便你决定在自动化或脚本中接下来要做什么。
 
-如果你以文本形式提供问题，卫星会使用其配置的[管道](/voice_control/voice_remote_local_assistant/)的[文本转语音](/integrations/tts/)系统将其转换为音频。响应会使用同一管道的[语音转文本](/integrations/stt/)系统进行转写。
+如果你以文本形式提供问题，卫星会使用其配置的[管道](/home-assistant/voice_control/voice_remote_local_assistant/)的[文本转语音](/home-assistant/integrations/tts/)系统将其转换为音频。响应会使用同一管道的[语音转文本](/home-assistant/integrations/stt/)系统进行转写。
 
 {% include actions/ui_header.md %}
 

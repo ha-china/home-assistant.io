@@ -70,12 +70,12 @@ related:
 
 ## 将 Victron Remote Monitoring 添加到能源仪表盘
 
-太阳能发电预测可以添加到内置的[能源仪表盘](/docs/energy/)中，以便在查看实际能源数据的同时直观地了解预期的太阳能发电量。
+太阳能发电预测可以添加到内置的[能源仪表盘](/home-assistant/docs/energy/)中，以便在查看实际能源数据的同时直观地了解预期的太阳能发电量。
 
 ### 前提条件
 
 - 你必须先将太阳能电池板添加到能源仪表盘。
-   - 如果尚未添加，请按照[能源仪表盘文档](/docs/energy/)中的说明添加你的太阳能电池板。
+   - 如果尚未添加，请按照[能源仪表盘文档](/home-assistant/docs/energy/)中的说明添加你的太阳能电池板。
 
 ### 将 Victron Remote Monitoring 添加到能源仪表盘
 

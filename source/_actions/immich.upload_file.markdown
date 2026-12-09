@@ -86,7 +86,7 @@ album_id:
 
 ### 脚本：上传摄像头快照
 
-使用 [`camera.snapshot`](/actions/camera.snapshot) 动作拍摄摄像头实体的快照，使用 [本地媒体](/integrations/media_source/#local-media) 路径存储它，然后将其上传到你的 Immich 实例中的特定相册。
+使用 [`camera.snapshot`](/home-assistant/actions/camera.snapshot) 动作拍摄摄像头实体的快照，使用 [本地媒体](/home-assistant/integrations/media_source/#local-media) 路径存储它，然后将其上传到你的 Immich 实例中的特定相册。
 
 {% details "YAML example for uploading a camera snapshot" %}
 

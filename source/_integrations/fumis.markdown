@@ -93,7 +93,7 @@ PIN code:
 - **点火失败次数**：点火尝试失败的次数。
 - **距保养时间**：距下次计划维护剩余的小时数。
 
-还有一些额外的传感器可用，但[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它们主要用于故障排除：风扇转速、Wi-Fi RSSI 和燃烧室压力。如有需要，您可以在实体设置中启用它们。
+还有一些额外的传感器可用，但[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它们主要用于故障排除：风扇转速、Wi-Fi RSSI 和燃烧室压力。如有需要，您可以在实体设置中启用它们。
 
 #### 二进制传感器
 

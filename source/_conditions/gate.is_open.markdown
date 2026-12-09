@@ -57,7 +57,7 @@ behavior:
   default: any
 for:
   description: >
-    How long the gate must have stayed open before the condition passes. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    How long the gate must have stayed open before the condition passes. For a list of all accepted formats, refer to [Durations in automations and scripts](/home-assistant/docs/automation/durations/).
   required: false
   type: [string, integer, map]
   default: "00:00:00"

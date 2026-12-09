@@ -46,7 +46,7 @@ value:
 
 ## 了解更多
 
-- 输出结果仅用于调试。对于打算在其他地方使用的结构化数据，请使用 [`to_json`](/template-functions/to_json/)。
+- 输出结果仅用于调试。对于打算在其他地方使用的结构化数据，请使用 [`to_json`](/home-assistant/template-functions/to_json/)。
 - 字典的键会按字母顺序排序。
 
 {% include template_functions/try_it.md %}

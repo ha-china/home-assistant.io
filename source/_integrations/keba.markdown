@@ -99,7 +99,7 @@ name:
 
 ### 用法
 
-notify 动作的使用方法[在此描述](/integrations/notify/)。
+notify 动作的使用方法[在此描述](/home-assistant/integrations/notify/)。
 
 事件负载中的 `message` 部分会显示在显示屏上。如有需要会进行滚动显示。最多可显示 23 个字符。
 

@@ -38,7 +38,7 @@ round(
 - `bool`：`true` 或 `false`
 - `list`：值列表，例如 `[1, 2, 3]`。`list[str]` 是一个文本列表。
 - `dict`：键值对的集合，例如 `{"name": "Kitchen"}`
-- `datetime` 和 `timedelta`：日期和时间，以及持续时间。详情请参阅[日期和时间](/docs/templating/dates-and-times/)。
+- `datetime` 和 `timedelta`：日期和时间，以及持续时间。详情请参阅[日期和时间](/home-assistant/docs/templating/dates-and-times/)。
 - `None`：无值
 - `Any`：任意类型的值
 

@@ -11,7 +11,7 @@ related_actions:
 
 使用此动作开始记录内存中对象的增长情况，并尝试找到新对象的来源。它的主要用途是查找内存泄漏。
 
-此动作类似于[开始记录对象](/actions/profiler.start_log_objects/)。**Profiler: Start logging object sources** 的 CPU 占用要高得多，因为它每次记录时都会尝试定位每个新对象的来源，最多检查 **Max objects** 数量的对象。
+此动作类似于[开始记录对象](/home-assistant/actions/profiler.start_log_objects/)。**Profiler: Start logging object sources** 的 CPU 占用要高得多，因为它每次记录时都会尝试定位每个新对象的来源，最多检查 **Max objects** 数量的对象。
 
 此动作需要管理员账户。
 

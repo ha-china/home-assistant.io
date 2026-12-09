@@ -49,7 +49,7 @@ action: |
 ## 了解更多
 
 - 此动作以遥控器实体为目标。
-- 切换命令会根据设备当前的状态来改变状态。如果您需要可预测的开启或关闭结果，当您的遥控器支持时，请使用[通过遥控器开启](/actions/remote.turn_on/)或[通过遥控器关闭](/actions/remote.turn_off/)。
+- 切换命令会根据设备当前的状态来改变状态。如果您需要可预测的开启或关闭结果，当您的遥控器支持时，请使用[通过遥控器开启](/home-assistant/actions/remote.turn_on/)或[通过遥控器关闭](/home-assistant/actions/remote.turn_off/)。
 - 如果遥控器不可用，Home Assistant 将无法发送命令。
 
 {% include actions/try_it.md %}

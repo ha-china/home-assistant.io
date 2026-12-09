@@ -23,7 +23,7 @@ related_conditions:
    1. 选择读数必须是阈值的**高于**、**低于**、**在范围内**还是**在范围外**。
    2. 选择**数值**或**实体**：
       - **数值**：输入一个固定的勒克斯值，例如办公室光照度可输入 `500`。对于**在范围内**或**在范围外**，需要同时输入下限和上限。
-      - **实体**：使用传感器实体、数值实体或[数值辅助元素](/integrations/input_number/)实体作为阈值。
+      - **实体**：使用传感器实体、数值实体或[数值辅助元素](/home-assistant/integrations/input_number/)实体作为阈值。
         - 如果你没有数值辅助元素，可以选择**创建新的数值辅助元素**来创建一个。
 7. 在**条件通过如果**（参见[行为](#behavior-with-multiple-targets)）下，选择**任意**或**全部**。
 8. 在**至少持续**下，设置读数必须满足阈值多长时间后条件才会通过。
@@ -123,7 +123,7 @@ behavior:
   type: string
   default: any
 for:
-  description: 读数必须满足阈值多长时间后条件才会通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/docs/automation/durations/)。
+  description: 读数必须满足阈值多长时间后条件才会通过。接受 `HH:MM:SS` 格式的持续时间字符串。有关所有可接受格式的列表，请参阅[自动化与脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -138,7 +138,7 @@ for:
 - 目标必须是具有照度设备类别的传感器。
 - 照度以勒克斯（lx）为单位测量。作为参考：明亮的办公室约为 500 lx，间接日光为数千 lx，直射阳光可能超过 100,000 lx。
 - 数值实体支持适用于阈值，而不适用于被检查的目标。数值实体必须使用照度设备类别。
-- 对于二值的光/暗传感器，请改用[检测到光照度](/conditions/illuminance.is_detected/)或[未检测到光照度](/conditions/illuminance.is_not_detected/)。
+- 对于二值的光/暗传感器，请改用[检测到光照度](/home-assistant/conditions/illuminance.is_detected/)或[未检测到光照度](/home-assistant/conditions/illuminance.is_not_detected/)。
 {% include conditions/unavailable_targets.md %}
 - 当你使用传感器作为动态阈值时，其值会在条件运行的那一刻读取。阈值不会被持续跟踪；每次自动化运行时都会重新评估。
 

@@ -116,7 +116,7 @@ DHCP software:
 要使用其中一个设备跟踪人员：
 
 1. 前往 {% my integrations title="**设置** > **设备与服务**" %} 并选择 **OpenWrt (ubus)**。
-2. 选择您要跟踪的设备，然后[启用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)其设备跟踪器实体。
+2. 选择您要跟踪的设备，然后[启用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)其设备跟踪器实体。
 3. 前往 {% my people title="**设置** > **人员**" %}，选择该人员，并通过 **选择要跟踪的设备** 添加该设备跟踪器实体。
 4. 选择 **保存**。
 
@@ -138,7 +138,7 @@ DHCP software:
 
 3. 在另一个窗口中，观察日志。
 
-    - 如果使用基于 {% term "Home Assistant Supervisor" %} 的安装方式，例如 {% term "Home Assistant Operating System" %}，请通过 [SSH 附加组件](/common-tasks/os/#installing-and-using-the-ssh-app) 登录并运行以下命令：
+    - 如果使用基于 {% term "Home Assistant Supervisor" %} 的安装方式，例如 {% term "Home Assistant Operating System" %}，请通过 [SSH 附加组件](/home-assistant/common-tasks/os/#installing-and-using-the-ssh-app) 登录并运行以下命令：
 
       ```bash
       ha core logs --follow | grep device_tracker

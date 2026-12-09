@@ -25,8 +25,8 @@ related:
 
 ## 前提条件
 
-- Home Assistant 2023.12 或更高版本，通过 Home Assistant Operating System 安装。如果您尚未安装 Home Assistant，请参阅[安装页面](/installation/)获取说明。
-- [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 或手动配置的 [Assist 流水线（pipeline）](/voice_control/voice_remote_local_assistant)
+- Home Assistant 2023.12 或更高版本，通过 Home Assistant Operating System 安装。如果您尚未安装 Home Assistant，请参阅[安装页面](/home-assistant/installation/)获取说明。
+- [Home Assistant Link](/home-assistant/voice_control/voice_remote_cloud_assistant/) 或手动配置的 [Assist 流水线（pipeline）](/home-assistant/voice_control/voice_remote_local_assistant)
 - 您的 2.4&nbsp;GHz Wi-Fi 网络的密码
 - 桌面端（非 Android/iOS）的 Chrome 或 Edge 浏览器
 - 以下 Espressif ESP32-S3-BOX 变体之一：
@@ -73,17 +73,17 @@ related:
     4. 这将打开指向 Home Assistant 的 **My** 链接。
        - 如果您之前没有使用过 My Home Assistant，则需要先进行配置。如果您的 Home Assistant URL 无法通过 `http://homeassistant.local:8123` 访问，请将其替换为您 Home Assistant 实例的 URL。
        - 打开该链接。
-       ![Open My link](/images/assist/esp32-atom-flash-06.png)
+       ![Open My link](/home-assistant/images/assist/esp32-atom-flash-06.png)
     5. 选择 **OK**。
 
-       ![Set up ESPHome](/images/assist/esp32-atom-flash-07.png)
+       ![Set up ESPHome](/home-assistant/images/assist/esp32-atom-flash-07.png)
     6. 要添加新发现的设备，请从列表中选择 ESP32-S3-BOX-3。
        - 将您的 ESP32-S3-BOX-3 添加到一个房间，然后选择 **Finish**。
     7. 您现在应该能看到 **ESPHome** 集成。
-       ![New ESPHome device discovered](/images/assist/m5stack-atom-echo-discovered-33.png)
+       ![New ESPHome device discovered](/home-assistant/images/assist/m5stack-atom-echo-discovered-33.png)
 
     8. 选择 **ESPHome** 集成。在 **Devices** 下，您应该能看到列出的 **ESP32-S3-BOX**。
-        ![ESP32-S3-BOX-3 discovered](/images/assist/s32-s3-box-3-discovered.png)
+        ![ESP32-S3-BOX-3 discovered](/home-assistant/images/assist/s32-s3-box-3-discovered.png)
 
         - 您的 ESP32-S3-BOX 已通过 Wi-Fi 连接到 Home Assistant。现在您可以将其移动到家中任何有 USB 电源的地方。
 
@@ -112,15 +112,15 @@ related:
     4. 这将打开指向 Home Assistant 的 **My** 链接。
        - 如果您之前没有使用过 My Home Assistant，则需要先进行配置。如果您的 Home Assistant URL 无法通过 `http://homeassistant.local:8123` 访问，请将其替换为您 Home Assistant 实例的 URL。
        - 打开该链接。
-       ![Open My link](/images/assist/esp32-atom-flash-06.png)
+       ![Open My link](/home-assistant/images/assist/esp32-atom-flash-06.png)
     5. 选择 **OK**。
-       ![Set up ESPHome](/images/assist/esp32-atom-flash-07.png)
+       ![Set up ESPHome](/home-assistant/images/assist/esp32-atom-flash-07.png)
     6. 要添加新发现的设备，请从列表中选择 ESP32-S3-BOX。
        - 将您的 ESP32-S3-BOX 添加到一个房间，然后选择 **Finish**。
     7. 您现在应该能看到 **ESPHome** 集成。
-       ![New ESPHome device discovered](/images/assist/m5stack-atom-echo-discovered-33.png)
+       ![New ESPHome device discovered](/home-assistant/images/assist/m5stack-atom-echo-discovered-33.png)
     8. 选择 **ESPHome** 集成。在 **Devices** 下，您应该能看到列出的 **ESP32-S3-BOX**。
-        ![ESP32-S3-BOX-3 discovered](/images/assist/s32-s3-box-3-discovered.png)
+        ![ESP32-S3-BOX-3 discovered](/home-assistant/images/assist/s32-s3-box-3-discovered.png)
 
         - 您的 ESP32-S3-BOX 已通过 Wi-Fi 连接到 Home Assistant。现在您可以将其移动到家中任何有 USB 电源的地方。
 
@@ -149,15 +149,15 @@ related:
     4. 这将打开指向 Home Assistant 的 **My** 链接。
        - 如果您之前没有使用过 My Home Assistant，则需要先进行配置。如果您的 Home Assistant URL 无法通过 `http://homeassistant.local:8123` 访问，请将其替换为您 Home Assistant 实例的 URL。
        - 打开该链接。
-       ![Open My link](/images/assist/esp32-atom-flash-06.png)
+       ![Open My link](/home-assistant/images/assist/esp32-atom-flash-06.png)
     5. 选择 **OK**。
-       ![Set up ESPHome](/images/assist/esp32-atom-flash-07.png)
+       ![Set up ESPHome](/home-assistant/images/assist/esp32-atom-flash-07.png)
     6. 要添加新发现的设备，请从列表中选择 ESP32-S3-BOX-Lite。
        - 将您的 ESP32-S3-BOX-Lite 添加到一个房间，然后选择 **Finish**。
     7. 您现在应该能看到 **ESPHome** 集成。
-       ![New ESPHome device discovered](/images/assist/m5stack-atom-echo-discovered-33.png)
+       ![New ESPHome device discovered](/home-assistant/images/assist/m5stack-atom-echo-discovered-33.png)
     8. 选择 **ESPHome** 集成。在 **Devices** 下，您应该能看到列出的 **ESP32-S3-BOX-Lite**。
-        ![ESP32-S3-BOX-3 discovered](/images/assist/s32-s3-box-3-discovered.png)
+        ![ESP32-S3-BOX-3 discovered](/home-assistant/images/assist/s32-s3-box-3-discovered.png)
 
         - 您的 ESP32-S3-BOX-Lite 已通过 Wi-Fi 连接到 Home Assistant。现在您可以将其移动到家中任何有 USB 电源的地方。
 
@@ -165,7 +165,7 @@ related:
 
 ## 检查唤醒词设置
 
-1. 确保您的助手已[启用唤醒词](/voice_control/install_wake_word_add_on/)，使用“OK Nabu”。
+1. 确保您的助手已[启用唤醒词](/home-assistant/voice_control/install_wake_word_add_on/)，使用“OK Nabu”。
 2. 在 **Devices** 下，在 ESP32-S3-BOX* 条目上选择 **Device** 以打开设备页面。
 3. 检查设备设置：
     - 如果您愿意，可以在 ESP32-S3 设备上处理唤醒词，而不是在您的 Home Assistant 服务器上。（服务器是安装了 Home Assistant 的设备，例如 Home Assistant Green）：
@@ -175,19 +175,19 @@ related:
 
 4. 如果您选择了设备端唤醒词，但不想使用 *Okay Nabu*，您可以更改设备端唤醒词。
    - 目前支持的替代选项为 *Hey Jarvis* 或 *Alexa*。
-   - 要更改您的唤醒词，请按照[使用设备端唤醒词自定义 S3-BOX-3](/voice_control/s3-box-customize/#customizing-on-device-wake-words-microwakeword) 中的步骤操作。
+   - 要更改您的唤醒词，请按照[使用设备端唤醒词自定义 S3-BOX-3](/home-assistant/voice_control/s3-box-customize/#customizing-on-device-wake-words-microwakeword) 中的步骤操作。
 5. 恭喜！您现在可以通过带有显示屏的 ESP32 设备语音控制 Home Assistant 了。现在试着说几个命令吧。
 
 ## 控制 Home Assistant
 
 1. 说出您的唤醒词。在本教程中，请使用“OK Nabu”。
-2. 说出一个[受支持的语音命令](/voice_control/builtin_sentences/)。例如，*打开灯*。
+2. 说出一个[受支持的语音命令](/home-assistant/voice_control/builtin_sentences/)。例如，*打开灯*。
    - 意图（intent）处理完成后，LED 会亮起绿灯，Home Assistant 会确认该操作。
       - 请确保您使用的区域名称与您在 Home Assistant 中定义的完全一致。
       - 您也可以提问，例如：
           - *前门锁上了吗？*
           - *客厅里哪些灯开着？*
-3. 您的命令不受支持？使用[句子触发器（sentence trigger）](/voice_control/custom_sentences/)添加您自己的命令。
+3. 您的命令不受支持？使用[句子触发器（sentence trigger）](/home-assistant/voice_control/custom_sentences/)添加您自己的命令。
 
 ## 关闭麦克风或屏幕
 
@@ -197,13 +197,13 @@ related:
       - 启用 **Mute**。
       - ESP32-S3-BOX-3 的屏幕也会随之关闭。
 
-      ![Toggle to enable/disable Mute](/images/assist/wake_word_disable.png)
+      ![Toggle to enable/disable Mute](/home-assistant/images/assist/wake_word_disable.png)
 2. 如果您只想使用唤醒词，但不想使用屏幕，可以将其关闭。
    - 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **ESPHome** 集成。
      - 在 **ESP32-S3-BOX-3** 下，选择 **1 device**。
      - 禁用 **Screen**。
 
-      ![Toggle to enable/disable wake word](/images/assist/s3-box-disable-screen.png)
+      ![Toggle to enable/disable wake word](/home-assistant/images/assist/s3-box-disable-screen.png)
 
 ## 更新 S3-BOX 上的软件
 

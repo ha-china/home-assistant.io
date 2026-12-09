@@ -21,7 +21,7 @@ related_conditions:
 4. 在搜索框中搜索并选择 **更新不可用**。
 5. 选择要检查的对象。在 **按目标** 下（参见[目标](#targets)），选择要检查的更新实体，或分配给它们的标签。
    如果选择的是设备、区域或楼层，则不会包含被标记为配置或诊断实体的更新实体。这在设备固件更新中很常见。详情请参阅
-   [不属于目标的实体](/docs/automation/targets/#entities-that-are-not-part-of-a-target)。
+   [不属于目标的实体](/home-assistant/docs/automation/targets/#entities-that-are-not-part-of-a-target)。
 6. 在 **条件通过条件** 下（参见
    [行为](#behavior-with-multiple-targets)），选择 **任意** 或 **全部**。
 7. 在 **至少持续** 下，输入更新必须保持最新版本多长时间后条件才通过。
@@ -63,7 +63,7 @@ behavior:
   default: any
 for:
   description: >
-    更新必须保持最新版本多长时间后条件才通过。使用 `HH:MM:SS` 格式，例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/docs/automation/durations/)。
+    更新必须保持最新版本多长时间后条件才通过。使用 `HH:MM:SS` 格式，例如 `00:10:00` 表示 10 分钟。有关所有可接受格式的列表，请参阅[自动化和脚本中的持续时间](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"

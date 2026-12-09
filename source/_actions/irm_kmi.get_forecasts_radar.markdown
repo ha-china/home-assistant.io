@@ -10,7 +10,7 @@ related_actions:
 
 使用此动作获取您的某个 IRM KMI 天气实体的降雨雷达预报。每个条目对应一帧雷达图像，包含预期的降雨强度，因此您可以了解是否即将下雨以及雨势有多大。
 
-[`weather.get_forecasts`](/actions/weather.get_forecasts/) 提供的常规预报涵盖数小时和数天。此动作仅涵盖降水，每个雷达帧对应一个条目。适用于短期决策，例如在阵雨来临前暂停浇灌花园。
+[`weather.get_forecasts`](/home-assistant/actions/weather.get_forecasts/) 提供的常规预报涵盖数小时和数天。此动作仅涵盖降水，每个雷达帧对应一个条目。适用于短期决策，例如在阵雨来临前暂停浇灌花园。
 
 {% include actions/ui_header.md %}
 

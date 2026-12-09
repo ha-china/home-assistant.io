@@ -33,7 +33,7 @@ Password:
 
 | 传感器                 | 描述                                                   |
 | :--------------------- | :------------------------------------------------------------ |
-| `altitude`             | 测量海拔。([默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))                  |
+| `altitude`             | 测量海拔。([默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))                  |
 | `atmospheric_pressure` | 测量气压。（默认禁用）       |
 | `battery_voltage`      | 测量电池电压。（默认禁用）           |
 | `dewpoint`             | 测量露点。（默认禁用）                 |

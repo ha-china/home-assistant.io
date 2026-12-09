@@ -34,7 +34,7 @@ ha_domain: home_connect
 - 前往 `https://my.home-assistant.io/` 并确保你的 Home Assistant URL 已在那里设置。例如：`http://homeassistant:8123/` 或 `http://homeassistant.local:8123`
 
 4. 成功后，你将被重定向到 **Applications** 页面。为你的应用选择 **Details**。记下 client ID 和 secret——下一步会用到它们。然后退出 Home Connect 开发者门户。
-5. 在 Home Assistant 中，找到 Home Connect 集成并启动它。系统会提示你创建[应用凭据（Application Credential）](/integrations/application_credentials)。除了上一步的 Client ID 和 Secret 之外，你还需要提供一个名称（可以是任意名称）。然后，按照 UI 中的步骤完成设置。
+5. 在 Home Assistant 中，找到 Home Connect 集成并启动它。系统会提示你创建[应用凭据（Application Credential）](/home-assistant/integrations/application_credentials)。除了上一步的 Client ID 和 Secret 之外，你还需要提供一个名称（可以是任意名称）。然后，按照 UI 中的步骤完成设置。
 
 {% important %}
 
@@ -47,7 +47,7 @@ ha_domain: home_connect
 
 {% details "I have manually disabled My Home Assistant" %}
 
-如果你的安装中没有 [My Home Assistant](/integrations/my)，
+如果你的安装中没有 [My Home Assistant](/home-assistant/integrations/my)，
 你可以使用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
 `<HOME_ASSISTANT_URL>` 必须与配置/认证过程中使用的 URL 相同。
@@ -58,7 +58,7 @@ ha_domain: home_connect
 
 {% include integrations/config_flow.md %}
 
-集成配置将要求输入上面创建的 *Client ID* 和 *Client Secret*。详情请参阅[应用凭据（Application Credentials）](/integrations/application_credentials)。
+集成配置将要求输入上面创建的 *Client ID* 和 *Client Secret*。详情请参阅[应用凭据（Application Credentials）](/home-assistant/integrations/application_credentials)。
 
 ## 支持的功能
 
@@ -962,7 +962,7 @@ ha_domain: home_connect
 #### 事件传感器（Event sensors）
 
 {% important %}
-该集成会添加家电类型支持的所有事件传感器，但由于并非每台家电都支持所有事件传感器，它们[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+该集成会添加家电类型支持的所有事件传感器，但由于并非每台家电都支持所有事件传感器，它们[默认处于禁用状态](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 {% endimportant %}
 
 {% details "事件传感器选项" %}
@@ -1254,9 +1254,9 @@ actions:
 1. 前往 {% my integrations title="**设置** > **设备与服务**" %}。
 2. 在右上角，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**应用程序凭据**。
 
-    ![设备和服务溢出菜单](/images/integrations/application_credentials/devices-and-services-menu.png)
+    ![设备和服务溢出菜单](/home-assistant/images/integrations/application_credentials/devices-and-services-menu.png)
 
-    ![应用程序凭据列表](/images/integrations/application_credentials/application-credentials.png)
+    ![应用程序凭据列表](/home-assistant/images/integrations/application_credentials/application-credentials.png)
 3. 从您为 Home Connect 集成创建的应用程序凭据中选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**删除**。
 4. 在 {% my integrations title="**设置** > **设备与服务**" %} 下重新添加 Home Connect 集成
 
@@ -1268,7 +1268,7 @@ actions:
 
 ##### 描述
 
-如果您在应用或物理设备中看到集成中缺失的程序，请首先检查它们是否存在于[诊断文件](/docs/configuration/troubleshooting/#download-diagnostics)中。如果它们在诊断文件中，说明 API 可以将它们发送给集成，但集成无法识别它们。
+如果您在应用或物理设备中看到集成中缺失的程序，请首先检查它们是否存在于[诊断文件](/home-assistant/docs/configuration/troubleshooting/#download-diagnostics)中。如果它们在诊断文件中，说明 API 可以将它们发送给集成，但集成无法识别它们。
 
 ##### 解决方案
 

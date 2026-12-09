@@ -56,7 +56,7 @@ behavior:
 for:
   description: >
     割草机必须保持空闲多长时间后条件才通过。接受类似
-    `00:10:00` 表示 10 分钟的时长。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    `00:10:00` 表示 10 分钟的时长。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -69,7 +69,7 @@ for:
 ## 须知
 
 {% include conditions/unavailable_targets.md entities="lawn mowers" %}
-- 已暂停的割草机不会通过此条件：它仍有任务需要恢复。这种情况请使用[割草机已暂停](/conditions/lawn_mower.is_paused/)。
+- 已暂停的割草机不会通过此条件：它仍有任务需要恢复。这种情况请使用[割草机已暂停](/home-assistant/conditions/lawn_mower.is_paused/)。
 - 并非每台割草机都会报告空闲状态。请检查你的集成所支持的状态。
 
 {% include conditions/try_it.md %}

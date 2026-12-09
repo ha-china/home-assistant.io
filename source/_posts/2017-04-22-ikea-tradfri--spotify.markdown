@@ -11,12 +11,12 @@ categories:
 og_image: /images/blog/2017-04-0.43/components.png
 ---
 
-<a href='/integrations/#added_in_current_version'><img src='/images/blog/2017-04-0.43/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#added_in_current_version'><img src='/home-assistant/images/blog/2017-04-0.43/components.png' style='border: 0;box-shadow: none;'></a>
 
 太棒了。0.43 版本来了，这将是一个杀手级的版本。一直在社交媒体上关注我们的朋友可能已经注意到，[我们对全新的 IKEA Trådfri 系列产品感到非常兴奋][ikea-blog]。因此我们非常高兴地宣布，感谢 [@ggravlingen]、[@MartinHjelmare] 和我本人的努力，这个版本将首次支持 IKEA 灯泡。Home Assistant 会自动检测你网络中的网关，按照说明操作后，你就可以控制你的灯具了。
 
 <p class='img'>
-<img src='/images/blog/2017-04-tradfri/discovery.png' />
+<img src='/home-assistant/images/blog/2017-04-tradfri/discovery.png' />
 自动发现之后，Home Assistant 会要求用户完成与网关的配对。
 </p>
 

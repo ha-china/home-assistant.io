@@ -7,7 +7,7 @@ related_actions:
   - squeezebox.call_method
 ---
 
-使用此动作对 Squeezebox JSON-RPC API 运行自定义查询。与[调用方法](/actions/squeezebox.call_method/)不同，此动作会将查询结果存储在 Squeezebox 播放器的 `query_result` 属性中，因此您可以在后续步骤中读取它。
+使用此动作对 Squeezebox JSON-RPC API 运行自定义查询。与[调用方法](/home-assistant/actions/squeezebox.call_method/)不同，此动作会将查询结果存储在 Squeezebox 播放器的 `query_result` 属性中，因此您可以在后续步骤中读取它。
 
 您可以在 API 文档中找到可用的命令，地址为 `http://HOST:PORT/html/docs/cli-api.html?player=`，其中 `HOST` 和 `PORT` 是您的 Lyrion Music Server 的主机名和端口。
 

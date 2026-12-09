@@ -9,7 +9,7 @@ related_actions:
   - ai_task.clear_images
 ---
 
-**生成图像**动作使用 AI 根据一组指令生成图像，并将结果信息作为响应数据返回。生成的图像还会保存到第一个媒体目录中，因此您可以通过[媒体源（Media source）](/integrations/media_source/)集成浏览它。
+**生成图像**动作使用 AI 根据一组指令生成图像，并将结果信息作为响应数据返回。生成的图像还会保存到第一个媒体目录中，因此您可以通过[媒体源（Media source）](/home-assistant/integrations/media_source/)集成浏览它。
 
 此动作不支持目标。您只需描述图像，并可选择在哪个 AI 任务实体（entity）上运行。如果不指定实体，则使用首选的 AI 任务实体。
 
@@ -78,7 +78,7 @@ entity_id:
 attachments:
   description: >
     供 AI 作为参考使用的附件文件列表。每个附件都是
-    [媒体选择器（Media selector）](/docs/blueprint/selectors/#media-selector)的输出。
+    [媒体选择器（Media selector）](/home-assistant/docs/blueprint/selectors/#media-selector)的输出。
   required: false
   type: list
 {% endoptions_yaml %}
@@ -89,7 +89,7 @@ attachments:
 
 响应数据是一个包含以下字段的映射：
 
-- `media_source_id`：生成图像的[媒体源（Media source）](/integrations/media_source/)内容 ID。
+- `media_source_id`：生成图像的[媒体源（Media source）](/home-assistant/integrations/media_source/)内容 ID。
 - `url`：生成图像的 URL，不包含主机部分。该 URL 仅在一小时内有效。
 - `revised_prompt`：图像模型实际使用的提示词。某些模型会重写指令以添加更多细节或上下文。
 - `model`：用于生成图像的图像模型。
@@ -100,9 +100,9 @@ attachments:
 
 ## 温馨提示
 
-图像保存在第一个媒体目录中，可以通过[媒体源（Media source）](/integrations/media_source/)集成浏览。文件使用 `{date}_{time}_{sanitized_task_name}.{ext}` 格式命名，例如 `2025-01-19_123456_home-security-camera.png`。
+图像保存在第一个媒体目录中，可以通过[媒体源（Media source）](/home-assistant/integrations/media_source/)集成浏览。文件使用 `{date}_{time}_{sanitized_task_name}.{ext}` 格式命名，例如 `2025-01-19_123456_home-security-camera.png`。
 
-Home Assistant 不会自行删除这些图像。要移除旧图像，请使用[清除图像](/actions/ai_task.clear_images/)动作。
+Home Assistant 不会自行删除这些图像。要移除旧图像，请使用[清除图像](/home-assistant/actions/ai_task.clear_images/)动作。
 
 {% include actions/try_it.md %}
 

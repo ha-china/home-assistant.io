@@ -78,6 +78,6 @@ data:
 
 {% include actions/stuck.md %}
 
-如果消息中出现了 `@room` 但没有产生提醒，请参阅 [房间提及](/integrations/matrix/#room-mentions) 以了解该集成的限制以及需要检查的通知设置。
+如果消息中出现了 `@room` 但没有产生提醒，请参阅 [房间提及](/home-assistant/integrations/matrix/#room-mentions) 以了解该集成的限制以及需要检查的通知设置。
 
 {% include actions/related.md %}

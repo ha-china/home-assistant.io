@@ -20,20 +20,20 @@ related:
 待办事项列表卡片允许您添加、编辑、勾选完成和清除待办事项列表中的条目。
 
 <p class='img'>
-<img src='/images/dashboards/todo-list_card_shopping-list.png' alt='Screenshot of the to-do list card'>
+<img src='/home-assistant/images/dashboards/todo-list_card_shopping-list.png' alt='Screenshot of the to-do list card'>
 待办事项列表卡片的截图。
 </p>
 
 ## 将待办事项列表卡片添加到仪表盘
 
-1. [使用 **添加卡片** 按钮添加卡片](/dashboards/cards/#adding-cards-to-your-dashboard)。
+1. [使用 **添加卡片** 按钮添加卡片](/home-assistant/dashboards/cards/#adding-cards-to-your-dashboard)。
    - 在 **按卡片** 对话框中，选择 **待办事项列表** 卡片。
 2. 在 **实体** 下拉菜单中，选择您的列表类型。
    - 如果您是第一次使用待办事项列表，菜单中只有 **购物清单**。
-   - 这来自 [购物清单集成](/integrations/shopping_list/)，它默认已安装。
+   - 这来自 [购物清单集成](/home-assistant/integrations/shopping_list/)，它默认已安装。
    - 这与 **待办事项列表** 仪表盘（可通过侧边栏访问）上的 **购物清单** 相同。
-   ![待办卡片，列表实体](/images/dashboards/cards-todo.png)。
-3. 待办事项列表卡片可以显示来自不同 [待办事项列表](/integrations/#to-do-list) 集成的列表，例如 **Bring!** 或 **Todoist**。
+   ![待办卡片，列表实体](/home-assistant/images/dashboards/cards-todo.png)。
+3. 待办事项列表卡片可以显示来自不同 [待办事项列表](/home-assistant/integrations/#to-do-list) 集成的列表，例如 **Bring!** 或 **Todoist**。
    - 如果您看不到所需的待办事项列表实体，需要先添加其集成。
    - 添加待办事项列表集成后，这些列表也会显示在待办事项列表仪表盘上。
 
@@ -58,7 +58,7 @@ title:
   type: string
 theme:
   required: false
-  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅 [前端文档](/integrations/frontend/)。
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅 [前端文档](/home-assistant/integrations/frontend/)。
   type: string
 hide_completed:
   required: false

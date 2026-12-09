@@ -12,17 +12,17 @@ related:
 
 ## 备份
 
-要了解如何备份系统或如何从备份恢复系统，请参阅[常见任务](/common-tasks/general/backups/)下的备份文档。
+要了解如何备份系统或如何从备份恢复系统，请参阅[常见任务](/home-assistant/common-tasks/general/backups/)下的备份文档。
 
 ### 替代方法：使用 Home Assistant 命令行界面创建备份
 
-一般来说，要创建备份或从备份恢复，请按照[常见任务](/common-tasks/general/backups/)中描述的步骤操作。但是，如果您安装了 {% term "Home Assistant Operating System" %}，也可以从命令行创建备份。请按照以下步骤操作：
+一般来说，要创建备份或从备份恢复，请按照[常见任务](/home-assistant/common-tasks/general/backups/)中描述的步骤操作。但是，如果您安装了 {% term "Home Assistant Operating System" %}，也可以从命令行创建备份。请按照以下步骤操作：
 
 1. `ha backups list` - 列出备份及其 slug 名称
 2. `ha backups restore slugname` - 恢复特定备份
 3. `ha backups new --name nameofbackup` - 创建备份
 
-有关命令行用法的更多信息，请使用 `ha help` 命令或参阅 [Home Assistant 命令行文档](/common-tasks/os/#home-assistant-via-the-command-line)。
+有关命令行用法的更多信息，请使用 `ha help` 命令或参阅 [Home Assistant 命令行文档](/home-assistant/common-tasks/os/#home-assistant-via-the-command-line)。
 
 ## 更新 Home Assistant
 
@@ -35,7 +35,7 @@ related:
 
 这些组件中的每一个都需要单独更新。
 
-要更新应用、集成和设备，一次性安装多个更新，或跳过某个更新，请参阅[更新 Home Assistant、应用和设备](/common-tasks/general/updating/)。
+要更新应用、集成和设备，一次性安装多个更新，或跳过某个更新，请参阅[更新 Home Assistant、应用和设备](/home-assistant/common-tasks/general/updating/)。
 
 ### 更新 Home Assistant Operating System
 
@@ -43,10 +43,10 @@ related:
 
 #### 前提条件
 
-- [备份您的安装](/common-tasks/general/backups/)。
-  - 确保备份存储在安装 Home Assistant 的设备之外的[备份位置](/common-tasks/general/backups/#defining-backup-locations)。
-    - 例如，如果 Home Assistant 安装在 [Home Assistant Green](/green) 上，请确保备份存储在 [Home Assistant Link](/common-tasks/general/backups/#about-the-backup-storage-on-home-assistant-link) 或其他位置。
-  - 以便在系统出现问题时可以[从该备份恢复](/common-tasks/general/backups/#restoring-a-backup)。
+- [备份您的安装](/home-assistant/common-tasks/general/backups/)。
+  - 确保备份存储在安装 Home Assistant 的设备之外的[备份位置](/home-assistant/common-tasks/general/backups/#defining-backup-locations)。
+    - 例如，如果 Home Assistant 安装在 [Home Assistant Green](/home-assistant/green) 上，请确保备份存储在 [Home Assistant Link](/home-assistant/common-tasks/general/backups/#about-the-backup-storage-on-home-assistant-link) 或其他位置。
+  - 以便在系统出现问题时可以[从该备份恢复](/home-assistant/common-tasks/general/backups/#restoring-a-backup)。
 
 #### 更新 Home Assistant Operating System
 
@@ -120,7 +120,7 @@ related:
 
 **Labs** 允许您预览已稳定但仍在微调中的精选功能。预览不同于安装测试版或开发版，后者用于开发和测试。
 
-更多信息，请参阅 [Labs 文档](/integrations/labs)。
+更多信息，请参阅 [Labs 文档](/home-assistant/integrations/labs)。
 
 {% include common-tasks/beta_version.md %}
 {% include common-tasks/development_version.md %}

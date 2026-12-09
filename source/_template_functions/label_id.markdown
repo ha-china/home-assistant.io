@@ -20,7 +20,7 @@ related_functions:
 
 `label_id` 模板函数返回给定标签名称对应的唯一 {% term label %} ID。Home Assistant 中的每个标签都有一个内部 ID，即使重命名标签，该 ID 也保持不变，此函数可以让您通过人类可读的名称查找该 ID。
 
-当您需要将标签 ID 传递给其他标签函数（例如 [`label_areas`](/template-functions/label_areas/)、[`label_devices`](/template-functions/label_devices/) 或 [`label_entities`](/template-functions/label_entities/)）时，此函数非常有用。例如，您可以在 {% term automation %} 中使用它，按名称动态查找具有特定标签的所有 {% term entities %} 或 {% term devices %}，而无需提前知道内部 ID。
+当您需要将标签 ID 传递给其他标签函数（例如 [`label_areas`](/home-assistant/template-functions/label_areas/)、[`label_devices`](/home-assistant/template-functions/label_devices/) 或 [`label_entities`](/home-assistant/template-functions/label_entities/)）时，此函数非常有用。例如，您可以在 {% term automation %} 中使用它，按名称动态查找具有特定标签的所有 {% term entities %} 或 {% term devices %}，而无需提前知道内部 ID。
 
 {% include template_functions/usage.md %}
 
@@ -76,7 +76,7 @@ output: "energy_monitoring"
 
 ### 使用标签 ID 查找具有该标签的所有实体
 
-将 `label_id` 与 [`label_entities`](/template-functions/label_entities/) 结合使用，通过标签的友好名称查找具有特定标签的所有实体。
+将 `label_id` 与 [`label_entities`](/home-assistant/template-functions/label_entities/) 结合使用，通过标签的友好名称查找具有特定标签的所有实体。
 
 {% example %}
 template: '{{ label_entities(label_id("Critical")) }}'

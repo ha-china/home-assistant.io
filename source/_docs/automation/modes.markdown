@@ -7,7 +7,7 @@ description: "自动化模式定义了当自动化仍在运行时再次启动会
 
 大多数情况下，默认的 **Single**（单一）模式就是您想要的。其他模式是为特殊情况准备的，例如，一个通知自动化需要为每个事件运行一个新副本，或者一个长时间运行的序列需要在发生变化时从头重新开始。
 
-要更改自动化的模式，请在可视化自动化编辑器中选择 **菜单** {% icon "mdi:dots-vertical" %} > **更改模式**。有关详细步骤，请参阅[更改自动化的模式](/docs/automation/editor/#changing-the-mode-of-an-automation)。
+要更改自动化的模式，请在可视化自动化编辑器中选择 **菜单** {% icon "mdi:dots-vertical" %} > **更改模式**。有关详细步骤，请参阅[更改自动化的模式](/home-assistant/docs/automation/editor/#changing-the-mode-of-an-automation)。
 
 ## 各种模式
 
@@ -24,14 +24,14 @@ description: "自动化模式定义了当自动化仍在运行时再次启动会
 - **Parallel**（并行）：第一次运行继续执行动作 4 到 8。同时，第二次运行从动作 1 开始，并执行全部 8 个动作。
 
 <p class='img'>
-  <img src='/images/integrations/script/script_modes.jpg' alt='Diagram of what happens to a second start in each mode: single ignores it with a warning, restart stops the first run and starts over, queued runs it after the first run, and parallel runs both at the same time.'>
+  <img src='/home-assistant/images/integrations/script/script_modes.jpg' alt='Diagram of what happens to a second start in each mode: single ignores it with a warning, restart stops the first run and starts over, queued runs it after the first run, and parallel runs both at the same time.'>
 </p>
 
 ## 设置最大运行次数
 
 对于 **Queued**（排队）和 **Parallel**（并行）模式，您可以设置最大运行次数。在 **Queued**（排队）模式下，该限制包括正在执行的运行和队列中等待的运行。在 **Parallel**（并行）模式下，它包括同时执行的所有运行。默认值为 10，最小值为 2。
 
-要在 UI 中设置，请在[更改模式](/docs/automation/editor/#changing-the-mode-of-an-automation)时使用 **队列长度** 或 **最大并行运行次数**。在 YAML 中，请使用 `max` 选项。
+要在 UI 中设置，请在[更改模式](/home-assistant/docs/automation/editor/#changing-the-mode-of-an-automation)时使用 **队列长度** 或 **最大并行运行次数**。在 YAML 中，请使用 `max` 选项。
 
 当自动化在达到最大次数时启动，新的运行不会启动。对于 **Single**（单一）模式，最大次数实际上为 1。
 
@@ -39,7 +39,7 @@ description: "自动化模式定义了当自动化仍在运行时再次启动会
 
 当新的运行无法启动时，Home Assistant 会记录一条警告。在 **Single**（单一）模式下，警告为 `Already running`。在 **Queued**（排队）和 **Parallel**（并行）模式下，警告为 `Maximum number of runs exceeded`。
 
-您可以将此消息记录为其他[日志级别](/integrations/logger/#log-levels)，或者完全不记录。**更改模式**对话框没有此选项，因此您需要在 YAML 中添加它。
+您可以将此消息记录为其他[日志级别](/home-assistant/integrations/logger/#log-levels)，或者完全不记录。**更改模式**对话框没有此选项，因此您需要在 YAML 中添加它。
 
 1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %} 并打开该自动化。
 2. 在顶部栏中，选择 **菜单** {% icon "mdi:dots-vertical" %}，然后选择 **在 YAML 中编辑**。
@@ -61,27 +61,27 @@ description: "自动化模式定义了当自动化仍在运行时再次启动会
 - 原因：您在自动化编辑器中保存了更改后的自动化，或者在 YAML 中更改后重新加载自动化。
   - 结果：已更改自动化的运行会停止。未更改的自动化会继续运行。
 - 原因：您关闭了自动化，例如，在自动化编辑器中使用 **禁用**。
-  - 结果：正在运行的动作也会停止。[**关闭自动化**](/actions/automation.turn_off/)动作有一个 **停止动作** 选项，可以让正在运行的动作改为执行完毕。
+  - 结果：正在运行的动作也会停止。[**关闭自动化**](/home-assistant/actions/automation.turn_off/)动作有一个 **停止动作** 选项，可以让正在运行的动作改为执行完毕。
 - 原因：您更改了自动化的实体 ID。
   - 结果：正在运行的动作会继续。正在进行的触发器持续时间（例如 **至少持续**）会丢失。
 
 ## 用定时器替代长延迟
 
-由于重启会停止所有运行，自动化内部的长延迟（例如数小时）可能会丢失。定时器[辅助元素](/docs/configuration/helpers/#what-happens-to-a-helper-value-after-a-restart)（helper）可以在重启后保留其剩余时间。这适用于自动化一次只在一处等待，且延迟之后的动作不需要来自触发器的信息（例如哪个传感器启动了自动化）的情况。如果定时器已经在运行，再次启动它会重新开始计时。对于固定的时间点，您可以改用 [**时间**](/triggers/time/)触发器。
+由于重启会停止所有运行，自动化内部的长延迟（例如数小时）可能会丢失。定时器[辅助元素](/home-assistant/docs/configuration/helpers/#what-happens-to-a-helper-value-after-a-restart)（helper）可以在重启后保留其剩余时间。这适用于自动化一次只在一处等待，且延迟之后的动作不需要来自触发器的信息（例如哪个传感器启动了自动化）的情况。如果定时器已经在运行，再次启动它会重新开始计时。对于固定的时间点，您可以改用 [**时间**](/home-assistant/triggers/time/)触发器。
 
 1. 创建一个定时器：
    1. 前往 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}，选择 **创建辅助元素**，然后选择 **定时器**。
    2. 输入 **名称**，并将 **持续时间** 设置为自动化应等待的时间。
    3. 打开 **Home Assistant 启动时恢复状态和时间**，然后选择 **创建**。
-2. 在自动化中，将延迟替换为新定时器的 [**启动定时器**](/actions/timer.start/)动作，并保存自动化。
+2. 在自动化中，将延迟替换为新定时器的 [**启动定时器**](/home-assistant/actions/timer.start/)动作，并保存自动化。
 3. 为延迟之后的动作创建第二个自动化：
-   1. 作为触发器，为新定时器添加 [**定时器完成**](/triggers/timer.finished/)。
+   1. 作为触发器，为新定时器添加 [**定时器完成**](/home-assistant/triggers/timer.finished/)。
    2. 添加延迟之后的动作，并保存自动化。
    - 结果：当定时器完成时，第二个自动化会运行剩余的动作，即使期间 Home Assistant 重启过。
 
 如果定时器在 Home Assistant 关闭期间到期，那么当 Home Assistant 再次启动时，**定时器完成**触发器不会作出反应。
 
-有关更多组合方式，请参阅[使用哪种工具](/docs/automation/which-tool-to-use/#combining-the-tools)。
+有关更多组合方式，请参阅[使用哪种工具](/home-assistant/docs/automation/which-tool-to-use/#combining-the-tools)。
 
 ## 示例：节流自动化
 

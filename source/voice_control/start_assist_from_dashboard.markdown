@@ -17,8 +17,8 @@ related:
 
 ## 前提条件
 
-- 您已经设置了一个助理（assistant）。例如，通过 [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 或[本地助理](/voice_control/voice_remote_local_assistant/)。
-- 您想要通过 Assist 控制的设备已[暴露给 Assist](/voice_control/voice_remote_expose_devices/)。
+- 您已经设置了一个助理（assistant）。例如，通过 [Home Assistant Link](/home-assistant/voice_control/voice_remote_cloud_assistant/) 或[本地助理](/home-assistant/voice_control/voice_remote_local_assistant/)。
+- 您想要通过 Assist 控制的设备已[暴露给 Assist](/home-assistant/voice_control/voice_remote_expose_devices/)。
 
 ## 在仪表盘上添加 Assist 按钮
 

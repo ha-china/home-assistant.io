@@ -10,7 +10,7 @@ related_actions:
 
 通过此动作，您可以在设备上播放内置的 Alexa 声音之一，例如门铃铃声、狗叫声或小号声。这是为您的自动化添加声音提醒的快捷方式。
 
-可用声音来自 Amazon 的声音库。在用户界面中，您可以从列表中选择一个。如果您需要更多声音或更丰富的音频，请改用带有[高级标记](/integrations/alexa_devices/#notifications)的 notify 实体。
+可用声音来自 Amazon 的声音库。在用户界面中，您可以从列表中选择一个。如果您需要更多声音或更丰富的音频，请改用带有[高级标记](/home-assistant/integrations/alexa_devices/#notifications)的 notify 实体。
 
 {% include actions/ui_header.md %}
 
@@ -64,7 +64,7 @@ sound:
 
 ## 了解更多
 
-- 仅支持 Amazon 内置声音库中的声音。对于其他音频或语音，请使用带有[高级标记](/integrations/alexa_devices/#notifications)的 notify 实体。
+- 仅支持 Amazon 内置声音库中的声音。对于其他音频或语音，请使用带有[高级标记](/home-assistant/integrations/alexa_devices/#notifications)的 notify 实体。
 
 {% include actions/try_it.md %}
 

@@ -11,7 +11,7 @@ related:
     title: 待办事项列表卡片
 ---
 
-**Remember The Milk** {% term integration %} 集成将您的 [Remember The Milk](https://www.rememberthemilk.com)（<abbr title="Remember The Milk">RTM</abbr>）账户连接到 Home Assistant。您的 RTM 列表会以[待办事项列表](/integrations/todo/)的形式显示在 Home Assistant 中，因此您可以从**待办事项列表**仪表盘或[**待办事项列表**卡片](/dashboards/todo-list/)管理列表项，并通过自动化添加任务。该集成支持连接多个 Remember The Milk 账户。
+**Remember The Milk** {% term integration %} 集成将您的 [Remember The Milk](https://www.rememberthemilk.com)（<abbr title="Remember The Milk">RTM</abbr>）账户连接到 Home Assistant。您的 RTM 列表会以[待办事项列表](/home-assistant/integrations/todo/)的形式显示在 Home Assistant 中，因此您可以从**待办事项列表**仪表盘或[**待办事项列表**卡片](/home-assistant/dashboards/todo-list/)管理列表项，并通过自动化添加任务。该集成支持连接多个 Remember The Milk 账户。
 
 ## 前提条件
 
@@ -35,7 +35,7 @@ Shared secret:
 
 ## 待办事项列表
 
-您的每个 Remember The Milk 列表都会在 Home Assistant 中显示为一个[待办事项列表](/integrations/todo/)实体。您可以从[**待办事项列表**仪表盘卡片](/dashboards/todo-list/)查看和管理您的列表。
+您的每个 Remember The Milk 列表都会在 Home Assistant 中显示为一个[待办事项列表](/home-assistant/integrations/todo/)实体。您可以从[**待办事项列表**仪表盘卡片](/home-assistant/dashboards/todo-list/)查看和管理您的列表。
 
 您的列表会与 Remember The Milk 账户双向保持同步。在 Home Assistant 中创建、重命名或删除列表会反映到您的 RTM 账户中，反之亦然。智能列表、已归档列表、已锁定列表和已删除列表不会同步。
 

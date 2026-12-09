@@ -14,10 +14,10 @@ categories:
 - Core
 og_image: /images/blog/2022-02/social.png
 ---
-<a href='/integrations/#version/2022.2'><img src='/images/blog/2022-02/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2022.2'><img src='/home-assistant/images/blog/2022-02/social.png' style='border: 0;box-shadow: none;'></a>
 
 {% note title="Update" %}
-从 Home Assistant 2026.11 起，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的状态。
+从 Home Assistant 2026.11 起，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的状态。
 {% endnote %}
 
 我不确定现在说这个是否合适；毕竟已经是二月了……但既然这是今年的第一个版本，我还是想说：
@@ -28,7 +28,7 @@ og_image: /images/blog/2022-02/social.png
 
 看到向后不兼容变更部分时请不要害怕。内容很多，但其中大部分是清理旧的弃用项，或是由功能迁移到 UI 所导致的。没有比清理更好的方式来开启新的一年了 🧹
 
-顺便说一句，如果您错过了，[@balloob] 上周发布了一篇关于 Home Assistant 在 2022 年重点方向的博客文章：[Streamlining Experiences](/blog/2022/01/19/streamlining-experiences/)。我对此感到非常兴奋，非常期待今年会给 Home Assistant 带来什么！加油 2022！
+顺便说一句，如果您错过了，[@balloob] 上周发布了一篇关于 Home Assistant 在 2022 年重点方向的博客文章：[Streamlining Experiences](/home-assistant/blog/2022/01/19/streamlining-experiences/)。我对此感到非常兴奋，非常期待今年会给 Home Assistant 带来什么！加油 2022！
 
 今年您的智能家居新年计划是什么？
 
@@ -71,7 +71,7 @@ og_image: /images/blog/2022-02/social.png
 
 ### 美国现已提供年度订阅 <!-- omit in toc -->
 
-自 Nabu Casa 成立以来，[Home Assistant Link](https://www.nabucasa.com)（前身为 Home Assistant Cloud）的年度订阅一直是最受期待的功能之一，并在 12 月的 [State of the Open Home](/state-of-the-open-home/) 上进行了宣布。
+自 Nabu Casa 成立以来，[Home Assistant Link](https://www.nabucasa.com)（前身为 Home Assistant Cloud）的年度订阅一直是最受期待的功能之一，并在 12 月的 [State of the Open Home](/home-assistant/state-of-the-open-home/) 上进行了宣布。
 
 从今天起，Home Assistant Link 的年度订阅已面向美国开放。🎉
 
@@ -100,7 +100,7 @@ Mike 将专注于扩展和改进 Home Assistant Supervisor 及其周围的生态
 而且，它现在底部有一个漂亮的媒体栏，用于控制正在播放的媒体：
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-02/media-bar.png' alt='Screenshot showing media with the new media bar'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-02/media-bar.png' alt='Screenshot showing media with the new media bar'>
 </div>
 
 浏览媒体的体验得到了改进，并扩展了新功能。浏览媒体时，浏览器中的 URL 会发生变化，因此您现在可以收藏这些页面。集成现在可以浏览其他集成提供的受支持来源的媒体。
@@ -122,7 +122,7 @@ Sonos、VLC（通过 Telnet）和 Roku 增加了对播放本地媒体的支持�
 这让我们意识到，这项操作分散且隐藏在多个地方，具体取决于您想检查哪部分的更新。因此，我们在主配置界面中添加了一个简洁的"检查更新"按钮。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-02/check-for-updates.png' alt='Screenshot showing the new Check for Updates button in the configuration screen'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-02/check-for-updates.png' alt='Screenshot showing the new Check for Updates button in the configuration screen'>
 现在检查任何更新只需单击一下。
 </p>
 
@@ -135,7 +135,7 @@ Sonos、VLC（通过 Telnet）和 Roku 增加了对播放本地媒体的支持�
 诊断可以由集成提供，允许您下载已设置的集成或设备的诊断信息。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-02/diagnostics.png' alt='Screenshot showing the Download Diagnostics button on a Sonos device page'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-02/diagnostics.png' alt='Screenshot showing the Download Diagnostics button on a Sonos device page'>
 设备页面上"下载诊断"按钮的截图
 </p>
 
@@ -152,7 +152,7 @@ Sonos、VLC（通过 Telnet）和 Roku 增加了对播放本地媒体的支持�
 我们为每个集成添加了一个小菜单选项来帮助解决这些问题。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-02/known-issues.png' alt='Screenshot showing the known issues menu item an integration card'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-02/known-issues.png' alt='Screenshot showing the known issues menu item an integration card'>
 点击"已知问题"项将打开该集成的问题跟踪器。
 </p>
 
@@ -181,25 +181,25 @@ Sonos、VLC（通过 Telnet）和 Roku 增加了对播放本地媒体的支持�
 最后一点非常有用，因为场景现在可以通过自动化触发更多动作。例如，您可以在场景激活时开始播放媒体或发送 TTS 通知。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-02/scenes.png' alt='Screenshot of the logbook of a scene'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-02/scenes.png' alt='Screenshot of the logbook of a scene'>
 现在场景有了状态；它也有了日志簿条目。
 </p>
 
 ## 配置面板中的搜索
 
-配置仪表盘的右上角现在有一个搜索功能，它会打开[快速栏](/docs/tools/quick-search/)。这在移动设备上也可以使用。
+配置仪表盘的右上角现在有一个搜索功能，它会打开[快速栏](/home-assistant/docs/tools/quick-search/)。这在移动设备上也可以使用。
 
 它允许您访问和搜索 Home Assistant 中的几乎所有内容。从访问附加组件、配置面板，到实体和设备。
 
 <p class='img'>
-<img class="no-shadow" src='/images/blog/2022-02/configuration-search.png' alt='Screenshot showing the new search in the configuration screen'>
+<img class="no-shadow" src='/home-assistant/images/blog/2022-02/configuration-search.png' alt='Screenshot showing the new search in the configuration screen'>
 </div>
 
 提示：您知道吗，在 Home Assistant 的任何地方，您都可以在键盘上按下 `c`（用于命令）和 `e`（用于实体）来调出同样的快速栏？
 
 ## 按钮辅助元素和模板
 
-在[上一个版本中，我们引入了](/blog/2021/12/11/release-202112/#the-button-entity)按钮实体。关于按钮，被问得最多的问题之一是："我如何创建自己的按钮实体？"
+在[上一个版本中，我们引入了](/home-assistant/blog/2021/12/11/release-202112/#the-button-entity)按钮实体。关于按钮，被问得最多的问题之一是："我如何创建自己的按钮实体？"
 
 这个版本引入了按钮辅助元素，可以通过 UI 和 YAML（作为 `input_button`）创建。
 
@@ -241,7 +241,7 @@ sequence:
 
 ### 立即判断(`iif`)  <!-- omit in toc -->
 
-我们现在有了[立即判断(`iif`)](/docs/configuration/templating/#immediate-if-iif)模板函数和过滤器，可以作为 if/else 语句的简短替代版本。
+我们现在有了[立即判断(`iif`)](/home-assistant/docs/configuration/templating/#immediate-if-iif)模板函数和过滤器，可以作为 if/else 语句的简短替代版本。
 
 这些可以帮助缩短许多 if/else 结构，例如在模板中返回"是"或"否"（或类似）值的情况。一些示例：
 {% raw %}
@@ -262,13 +262,13 @@ sequence:
 - 发现的设备和服务现在有一个小菜单，允许您访问该设备/服务并查找与此发现项相关的文档。
 
   <p class='img'>
-  <img class="no-shadow" src='/images/blog/2022-02/discovered-menu.png' alt='Screenshot showing the new menu on a discovered item'>
+  <img class="no-shadow" src='/home-assistant/images/blog/2022-02/discovered-menu.png' alt='Screenshot showing the new menu on a discovered item'>
   </div>
 
 - 在自动化中编辑触发器 ID 的功能已移入触发器菜单，使自动化编辑器更加紧凑。
 
   <p class='img'>
-  <img class="no-shadow" src='/images/blog/2022-02/edit-trigger-id.png' alt='Screenshot showing the moved trigger ID feature'>
+  <img class="no-shadow" src='/home-assistant/images/blog/2022-02/edit-trigger-id.png' alt='Screenshot showing the moved trigger ID feature'>
   </div>
 
 - 查看备份时，现在会在表格中显示每个备份的大小。感谢 [@ludeeus]！
@@ -1423,7 +1423,7 @@ LG webOS Smart TV 集成已迁移为通过 UI 进行配置。通过 YAML 配置 
 
 您现有的 YAML 配置会在升级到此版本时自动导入；因此升级后可以安全地从您的 YAML 配置中移除。
 
-通过 `WakeOnLan` 或 `HDMI-CEC` 打开电视的[打开动作](/integrations/webostv/#turn-on-action)之前使用的是通过 YAML 的服务调用，现在打开动作已更改为使用自定义自动化触发器 `webostv.turn_on`，或使用可以从 UI 设置的设备触发器自动化。
+通过 `WakeOnLan` 或 `HDMI-CEC` 打开电视的[打开动作](/home-assistant/integrations/webostv/#turn-on-action)之前使用的是通过 YAML 的服务调用，现在打开动作已更改为使用自定义自动化触发器 `webostv.turn_on`，或使用可以从 UI 设置的设备触发器自动化。
 
 **触发器自动化示例：**
 
@@ -1508,7 +1508,7 @@ Nanoleaf 集成在之前的版本中已经迁移为通过 UI 进行配置。通�
 
 {% details "Nest" %}
 
-旧版 "Works With Nest API" 已被弃用，其支持将在 Home Assistant Core 2022.5 中移除；请参阅我们[关于使用 Smart Device Management API 的文档](/integrations/nest/)。
+旧版 "Works With Nest API" 已被弃用，其支持将在 Home Assistant Core 2022.5 中移除；请参阅我们[关于使用 Smart Device Management API 的文档](/home-assistant/integrations/nest/)。
 
 [了解原因以及可能的替代方案。](https://community.home-assistant.io/t/legacy-nest/383229/7)
 
@@ -1767,7 +1767,7 @@ Version 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Version �
 扫描间隔选项已被移除，因为默认值在几乎所有情况下都应该足够了。
 
 如果您确实需要更精细的控制，可以在系统设置中禁用 Viessmann ViCare 集成的自动更新，并使用
-[`homeassistant.update_entity`](/docs/scripts/service-calls#homeassistant-services)
+[`homeassistant.update_entity`](/home-assistant/docs/scripts/service-calls#homeassistant-services)
 服务来自动化实体的轮询。
 
 ([@oischinger] - [#63343]) ([vicare docs])
@@ -1860,7 +1860,7 @@ Whois 集成已迁移为通过 UI 进行配置。通过 YAML 配置 Whois 的方
 ## 告别以下内容
 自本版本起，以下集成已不再可用：
 
-- **TaHoma** 已被移除。该集成早已损坏，现已被 [Overkiz](/integrations/overkiz) 集成取代。
+- **TaHoma** 已被移除。该集成早已损坏，现已被 [Overkiz](/home-assistant/integrations/overkiz) 集成取代。
   （[@iMicknl] - [#62607]）
 - **Arduino** 这个早已被弃用很长时间的集成已被移除。
   （[@frenck] - [#63406]）

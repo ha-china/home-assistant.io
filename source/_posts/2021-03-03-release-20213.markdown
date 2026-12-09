@@ -12,7 +12,7 @@ categories:
 - Core
 og_image: /images/blog/2021-03/social.png
 ---
-<a href='/integrations/#version/2021.3'><img src='/images/blog/2021-03/social.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/2021.3'><img src='/home-assistant/images/blog/2021-03/social.png' style='border: 0;box-shadow: none;'></a>
 
 Home Assistant Core 2021.3！我的天哪，My Home Assistant！
 
@@ -61,7 +61,7 @@ My Home Assistant 允许文档、论坛、聊天、博客或任何其他网站�
 但我们还可以为许多界面制作按钮或链接，甚至可以帮助您启动添加集成的配置、导入蓝图、链接到附加组件页面等等！
 
 <p class='img'>
-<img src='/images/blog/2021-03/mydemo.gif' alt='Screen recording showing how My Home Assistant works'>
+<img src='/home-assistant/images/blog/2021-03/mydemo.gif' alt='Screen recording showing how My Home Assistant works'>
 通过 My Home Assistant，从文档中在您的实例上设置新集成。
 </p>
 
@@ -76,7 +76,7 @@ My Home Assistant 允许文档、论坛、聊天、博客或任何其他网站�
 此版本为执行服务调用添加了全新的用户界面！
 
 <p class='img'>
-<img src='/images/blog/2021-03/developer-services.png' alt='Screenshot of new call services in the Developer Tools'>
+<img src='/home-assistant/images/blog/2021-03/developer-services.png' alt='Screenshot of new call services in the Developer Tools'>
 开发者工具中服务选项卡里新 UI 的截图。
 </p>
 
@@ -118,7 +118,7 @@ My Home Assistant 允许文档、论坛、聊天、博客或任何其他网站�
 别担心，所有内容都已通过向后兼容的方式实现。
 
 <p class='img'>
-<img src='/images/blog/2021-03/automation-editor.png' alt='Screenshot of automation editor, showing the % fan speeds!'>
+<img src='/home-assistant/images/blog/2021-03/automation-editor.png' alt='Screenshot of automation editor, showing the % fan speeds!'>
 自动化编辑器的截图，展示了百分比风扇速度！
 </p>
 
@@ -132,8 +132,8 @@ My Home Assistant 允许文档、论坛、聊天、博客或任何其他网站�
 
 Home Assistant Core 2021.3.0 将要求 Z-Wave JS 服务器版本为 1.1.0。如果您使用的是官方 Home Assistant 附加组件，当遇到较旧的附加组件和服务器版本时，集成会自动更新附加组件。太神奇了！如果您不是使用 Home Assistant 附加组件来运行服务器，则需要在更新 Home Assistant Core 之前先更新服务器。
 
-您现在可以使用 [`zwave_js.set_config_parameter`](/integrations/zwave_js/#service-zwave_jsset_config_parameter)
-服务来自动化和更改设备的配置设置，并使用新的 [`zwave_js.refresh_value`](/integrations/zwave_js/#service-zwave_jsrefresh_value)
+您现在可以使用 [`zwave_js.set_config_parameter`](/home-assistant/integrations/zwave_js/#service-zwave_jsset_config_parameter)
+服务来自动化和更改设备的配置设置，并使用新的 [`zwave_js.refresh_value`](/home-assistant/integrations/zwave_js/#service-zwave_jsrefresh_value)
 服务创建自动化，以更新不会自动刷新的设备。
 
 但还有更多！
@@ -162,7 +162,7 @@ automation:
 {% endraw %}
 
 正如前面简要提到的，触发器模板和变量的模板语法有更多限制；详情请阅读
-[受限模板](/docs/configuration/templating/#limited-templates)
+[受限模板](/home-assistant/docs/configuration/templating/#limited-templates)
 文档。
 
 ## Oversettelser i Supervisor panelet
@@ -185,7 +185,7 @@ automation:
 - 附加组件配置中的密码和密钥会通过 <https://haveibeenpwned.com/> 对照已知的泄露数据进行检查。
 
 <p class='img'>
-<img src='/images/blog/2021-03/update-snapshot.png' alt='Screenshot of the new update dialog that asks for creating a snapshot'>
+<img src='/home-assistant/images/blog/2021-03/update-snapshot.png' alt='Screenshot of the new update dialog that asks for creating a snapshot'>
 要求创建快照的新更新对话框截图。
 </p>
 
@@ -199,7 +199,7 @@ automation:
 - [@emontnemery] 并没有止步于此，他还添加了启用/禁用集成配置条目的支持！这样您就可以，例如，临时禁用整个集成。
 
 <p class='img'>
-<img src='/images/blog/2021-03/disable-integration.png' alt='Screenshot of disabling an integration entry'>
+<img src='/home-assistant/images/blog/2021-03/disable-integration.png' alt='Screenshot of disabling an integration entry'>
 禁用集成条目的截图。
 </p>
 

@@ -67,7 +67,7 @@ Password:
 如果 **Active error** 或 **Active warning** 二进制传感器开启，您应查看充电桩的本地网页界面以获取有关错误或警告的更多信息。
 
 {% important %}
-其中一些二进制传感器默认禁用。如果您想使用它们，需要先启用。有关如何操作的更多信息，请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
+其中一些二进制传感器默认禁用。如果您想使用它们，需要先启用。有关如何操作的更多信息，请参阅[启用或禁用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
 {% endimportant %}
 
 {% note %}
@@ -83,7 +83,7 @@ Password:
 - **Unlock socket**：此按钮将电缆从充电桩中释放，以便您可以手动拔出。当 **Keep socket locked** 开启且您想带走电缆时非常有用。仅在配备插座的 Peblar 充电桩上可用。
 
 {% important %}
-其中一些按钮默认禁用。如果您想使用它们，需要先启用。有关如何操作的更多信息，请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
+其中一些按钮默认禁用。如果您想使用它们，需要先启用。有关如何操作的更多信息，请参阅[启用或禁用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
 {% endimportant %}
 
 ### 事件
@@ -211,7 +211,7 @@ Peblar 集成为 Home Assistant 提供大量传感器。
 - **Voltage Phase 3**\*\*：第 3 相上的电压。仅在您的充电桩连接到三相电源时可用。
 
 {% important %}
-标有 \*\* 的传感器默认禁用。如果您想使用它们，需要先启用。有关如何操作的更多信息，请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
+标有 \*\* 的传感器默认禁用。如果您想使用它们，需要先启用。有关如何操作的更多信息，请参阅[启用或禁用实体](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
 {% endimportant %}
 
 ### 开关

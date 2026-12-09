@@ -42,7 +42,7 @@ ws_url:
 
 `spc` 报警控制面板平台允许您控制您的 [Vanderbilt SPC](https://www.spcsupportinfo.com/SPCConnectPro/) 报警系统。
 
-`changed_by` 属性使您能够在[自动化](/getting-started/automation/)中根据布防/撤防报警的人员执行不同的动作。
+`changed_by` 属性使您能够在[自动化](/home-assistant/getting-started/automation/)中根据布防/撤防报警的人员执行不同的动作。
 
 ```yaml
 automation:
@@ -63,6 +63,6 @@ automation:
 
 `spc` 平台允许您在 Home Assistant 中从 [Vanderbilt SPC](https://www.spcsupportinfo.com/SPCConnectPro/) 二进制传感器获取数据。
 
-请查看[类型/类别](/integrations/binary_sensor/)列表，以了解您的区域（zone）可能的可视化效果。目前支持运动、烟雾、门磁和技术传感器。
+请查看[类型/类别](/home-assistant/integrations/binary_sensor/)列表，以了解您的区域（zone）可能的可视化效果。目前支持运动、烟雾、门磁和技术传感器。
 
 提示：在 SPC 中，技术区域可用于跟踪（例如）输出的状态。SPC 固件从 3.11 版本开始支持虚拟区域。您可以将虚拟区域设置为技术区域，并将其链接到控制输出的映射键。

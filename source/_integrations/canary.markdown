@@ -24,9 +24,9 @@ ha_domain: canary
 
 ## 摄像头
 
-`canary` 摄像头平台允许您在 Home Assistant 中观看 [Canary](https://canary.is) 摄像头的实时视频流。这需要已配置 [`ffmpeg` 集成](/integrations/ffmpeg/)。
+`canary` 摄像头平台允许您在 Home Assistant 中观看 [Canary](https://canary.is) 摄像头的实时视频流。这需要已配置 [`ffmpeg` 集成](/home-assistant/integrations/ffmpeg/)。
 
-设置好 [Canary 集成](/integrations/canary/)后，您的 [Canary](https://canary.is) 摄像头应会自动显示。
+设置好 [Canary 集成](/home-assistant/integrations/canary/)后，您的 [Canary](https://canary.is) 摄像头应会自动显示。
 
 ## 传感器
 

@@ -30,7 +30,7 @@ og_image: /images/blog/2021-04-02-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://www.reddit.com/r/homeassistant/comments/mi2501/saw_others_sharing_their_dashboards_here_are_some/" target="_blank">
         <img
-            src='/images/blog/2021-04-02-community-highlights/dashboard.png'
+            src='/home-assistant/images/blog/2021-04-02-community-highlights/dashboard.png'
             alt="Lovelace dashboard"
             style='border: 0;box-shadow: none;width:90%;'
         />
@@ -46,7 +46,7 @@ og_image: /images/blog/2021-04-02-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/nervetattoo/banner-card" target="_blank">
         <img
-            src='/images/blog/2021-04-02-community-highlights/banner-card.png'
+            src='/home-assistant/images/blog/2021-04-02-community-highlights/banner-card.png'
             alt="How the banner-card will looks like"
             style='border: 0;box-shadow: none;width:80%;'
         />
@@ -62,7 +62,7 @@ og_image: /images/blog/2021-04-02-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://www.reddit.com/r/Hydroponics/comments/mgrmwk/esponics_my_attempt_at_automating_hydroponic/" target="_blank">
         <img
-            src='/images/blog/2021-04-02-community-highlights/botanist.jpg'
+            src='/home-assistant/images/blog/2021-04-02-community-highlights/botanist.jpg'
             alt="The hydroponic installation"
             style='border: 0;box-shadow: none;width:90%;'
         />
@@ -75,7 +75,7 @@ og_image: /images/blog/2021-04-02-community-highlights/social.png
 
 你是否见过（或制作过）使用 Home Assistant 实现的精彩、有趣、独特、惊人、鼓舞人心、不寻常或搞笑的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

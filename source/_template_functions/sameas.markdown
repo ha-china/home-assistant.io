@@ -16,7 +16,7 @@ related_functions:
 
 `sameas` 测试检查两个值是否是内存中的同一个对象（同一性），而不仅仅是值相等。它等同于 Python 的 `is` 运算符。使用 `value is sameas(other)` 来执行该检查。
 
-在大多数 Home Assistant 模板中，你会使用 [`eq`](/template-functions/eq/) 或 `==` 进行值比较。`sameas` 测试主要用于需要区分同一性和相等性的场景，例如检查一个值是否是 `true`、`false` 或 `none` 这些单例本身，而不仅仅是与它们相等。
+在大多数 Home Assistant 模板中，你会使用 [`eq`](/home-assistant/template-functions/eq/) 或 `==` 进行值比较。`sameas` 测试主要用于需要区分同一性和相等性的场景，例如检查一个值是否是 `true`、`false` 或 `none` 这些单例本身，而不仅仅是与它们相等。
 
 {% include template_functions/usage.md %}
 
@@ -58,7 +58,7 @@ other:
 ## 背景知识
 
 - 是同一性，而非相等性。即使 `1 == true`，`1 is sameas(true)` 的结果也是 `false`。
-- 主要用于检查 `true`、`false` 和 `none` 这类单例。对于普通的值比较，请使用 [`eq`](/template-functions/eq/)。
+- 主要用于检查 `true`、`false` 和 `none` 这类单例。对于普通的值比较，请使用 [`eq`](/home-assistant/template-functions/eq/)。
 
 {% include template_functions/try_it.md %}
 

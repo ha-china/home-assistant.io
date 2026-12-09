@@ -76,9 +76,9 @@ conditions:
 ## 了解更多
 
 - 条件会按顺序检查。一旦其中一个通过，其余的将不再检查。
-- 要将多个条件作为一个整体选项一起检查，请将它们放入 **Or** 条件内的 [**And**](/conditions/and/) 条件中。示例请参考 [自动化：当天气炎热，或温暖且潮湿时打开风扇](/conditions/and/#automation-turn-on-the-fan-when-its-hot-or-warm-and-humid)。
-- 要仅在所有条件都不通过时才通过，请使用 [**Not**](/conditions/not/)。
-- 对于单个实体，你并不总是需要 **Or**。例如，[**State**](/conditions/state/) 条件在实体具有你选择的多个状态之一时即通过。
+- 要将多个条件作为一个整体选项一起检查，请将它们放入 **Or** 条件内的 [**And**](/home-assistant/conditions/and/) 条件中。示例请参考 [自动化：当天气炎热，或温暖且潮湿时打开风扇](/home-assistant/conditions/and/#automation-turn-on-the-fan-when-its-hot-or-warm-and-humid)。
+- 要仅在所有条件都不通过时才通过，请使用 [**Not**](/home-assistant/conditions/not/)。
+- 对于单个实体，你并不总是需要 **Or**。例如，[**State**](/home-assistant/conditions/state/) 条件在实体具有你选择的多个状态之一时即通过。
 
 {% include conditions/try_it.md %}
 

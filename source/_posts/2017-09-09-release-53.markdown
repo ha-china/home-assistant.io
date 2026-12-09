@@ -11,7 +11,7 @@ categories:
 og_image: /images/blog/2017-09-0.53/components.png
 ---
 
-<a href='/integrations/#version/0.53'><img src='/images/blog/2017-09-0.53/components.png' style='border: 0;box-shadow: none;'></a>
+<a href='/home-assistant/integrations/#version/0.53'><img src='/home-assistant/images/blog/2017-09-0.53/components.png' style='border: 0;box-shadow: none;'></a>
 
 在过去的两周里，Home Assistant 社区一直非常忙碌，为您带来了这个精彩的版本。60 位不同的贡献者提交了超过 100 个 PR，其中充满了新功能、错误修复和性能改进。
 
@@ -22,7 +22,7 @@ og_image: /images/blog/2017-09-0.53/components.png
 让 Home Assistant 可以通过前端进行配置的又一步由 @andrey-git 贡献：一个自定义（customization）编辑器！现在您可以查看实体的所有（可能的）自定义设置，并且只需轻点几下即可更新它们。想更改实体的名称或图标吗？几秒钟内即可完成。
 
 <p class='img'>
-<img src='/images/blog/2017-09-0.53/customize-editor.png'>
+<img src='/home-assistant/images/blog/2017-09-0.53/customize-editor.png'>
 新自定义编辑器的截图。
 </p>
 

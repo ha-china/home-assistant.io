@@ -8,7 +8,7 @@ ha_domain: solaredge_modbus
 
 由于它直接与逆变器通信，读数每隔几秒就会更新一次，而不是每隔几分钟。这使它成为[能源仪表盘](#energy-dashboard)以及响应光伏板当前发电情况的自动化的理想数据来源。
 
-如果您更愿意使用 SolarEdge 的云服务，例如查看每块光伏板的运行状况，请改用 [SolarEdge](/integrations/solaredge/) 集成。两者可以同时使用。
+如果您更愿意使用 SolarEdge 的云服务，例如查看每块光伏板的运行状况，请改用 [SolarEdge](/home-assistant/integrations/solaredge/) 集成。两者可以同时使用。
 
 ## 使用场景
 
@@ -227,7 +227,7 @@ Device ID:
 
 ### 开关（Switch）
 
-这些开关是输出控制上的标志。安装人员会设置它们来描述站点的情况，它们[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+这些开关是输出控制上的标志。安装人员会设置它们来描述站点的情况，它们[默认禁用](/home-assistant/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **External production（外部发电）**：告知逆变器站点上存在它自己无法看到的发电设备，以便它将整个站点保持在输出限制之内。
 - **Negative site limit（负站点限制）**：允许站点限制低于零，这会将其从最大输出转变为最小输入。它需要并网点有电表才有意义。
@@ -240,7 +240,7 @@ Device ID:
 
 ## 能源仪表盘
 
-你可以在[能源仪表盘](/docs/energy/solar-panels/)中使用本集成的传感器。
+你可以在[能源仪表盘](/home-assistant/docs/energy/solar-panels/)中使用本集成的传感器。
 
 {% important %}
 如果你的电池是直流耦合的，即与太阳能板连接在逆变器的同一侧，那么逆变器的 **Energy（电量）**和 **Power（功率）**传感器不会单独测量太阳能发电。电池放电可能被计入逆变器的输出，而直接用于给电池充电的太阳能电量则不会经过其交流输出。因此，将这些传感器选为太阳能发电可能会把电池放电算作太阳能发电，并漏掉储存在电池中的太阳能电量。
@@ -348,7 +348,7 @@ automation: |
 
 Home Assistant 为每个地址保留一个 Modbus 连接，并在使用它的集成之间共享。如果多台逆变器在同一地址上以不同的设备 ID 应答，例如因为它们通过一个 Modbus TCP 桥接器串联，它们会共享一个连接，而不是各自打开自己的连接。
 
-在 {% term "`configuration.yaml`" %} 中的 [Modbus](/integrations/modbus/) 设置与此是分开的。它会打开自己到逆变器的连接，这会占用逆变器接受的客户端数量。
+在 {% term "`configuration.yaml`" %} 中的 [Modbus](/home-assistant/integrations/modbus/) 设置与此是分开的。它会打开自己到逆变器的连接，这会占用逆变器接受的客户端数量。
 
 如果安装中的某一部分没有应答轮询，只有它的{% term entity "entity 实体" %}会变为不可用：一台无响应的电表或电池不会影响逆变器的传感器。Home Assistant 不会一直显示最后已知的读数并当作当前值。
 
@@ -357,7 +357,7 @@ Home Assistant 为每个地址保留一个 Modbus 连接，并在使用它的集
 - 逆变器有哪些设置取决于具体安装。储能设置需要电池，输出设置需要逆变器已启用它们；缺失的部分不会被添加。
 - SolarEdge 没有公开控制寄存器的文档，而且并非每个固件都以相同方式暴露它们。某个设置的作用由逆变器决定，它会拒绝不接受的数据。
 - 在 Home Assistant 运行期间接入或断开的电表或电池，最多需要 15 分钟才会出现或消失，因为询问逆变器连接情况就是这个频率。识别到变化会重新加载集成，因此其实体会短暂不可用。如果你等不及，自己重新加载会更快。
-- Modbus 只提供逆变器自身测量的数据。每个优化器或每块太阳能板的数据只能通过 SolarEdge 的云服务获取，[SolarEdge](/integrations/solaredge/) 集成使用的就是它。
+- Modbus 只提供逆变器自身测量的数据。每个优化器或每块太阳能板的数据只能通过 SolarEdge 的云服务获取，[SolarEdge](/home-assistant/integrations/solaredge/) 集成使用的就是它。
 - **Storage state of charge（储能电量状态）**传感器在启动时确定。如果当时电池读数恰好为 0%，则与没有电池的逆变器无法区分，因此不会添加该传感器。等电池充过电后重新加载集成即可添加它。
 - 逆变器同时接受的 Modbus TCP 连接数量有限。如果网络上的另一个系统已经在轮询逆变器，Home Assistant 可能无法连接。
 

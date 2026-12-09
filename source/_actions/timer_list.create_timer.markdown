@@ -10,7 +10,7 @@ response: optional
 
 {% include actions/ui_header.md %}
 
-前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/integrations/timer_list/)。
+前提条件：必须有一个集成提供支持此动作的[计时器列表实体（entity）](/home-assistant/integrations/timer_list/)。
 
 1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
 2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
@@ -53,7 +53,7 @@ action: |
 
 {% options_yaml %}
 duration:
-  description: 新计时器应运行多长时间。有关可接受的格式，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+  description: 新计时器应运行多长时间。有关可接受的格式，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: true
   type: [string, integer, map]
 name:

@@ -8,7 +8,7 @@ author_twitter: balloob
 categories: Video
 og_image: /images/blog/2021-12-open-home/social.png
 ---
-<img src='/images/blog/2021-12-open-home/header.png' style='box-shadow:none;border:0'>
+<img src='/home-assistant/images/blog/2021-12-open-home/header.png' style='box-shadow:none;border:0'>
 
 开放之家（Open Home）是我们对智能家居的愿景。它定义了我们在家居助手（Home Assistant）所做的每一个决策中置于核心的价值观。它融入了我们的架构、许可、社区以及其他一切。
 

@@ -17,7 +17,7 @@ related_functions:
 
 `timestamp_local` 过滤器将 UNIX 时间戳格式化为本地时区的日期时间字符串。它以标准的类 ISO 格式返回日期和时间，并自动从 UTC 转换为 Home Assistant 中配置的时区。
 
-这是一种无需指定格式字符串即可将 UNIX 时间戳转换为可读的本地日期和时间的快捷方式。如果需要自定义格式，请改用 [`timestamp_custom`](/template-functions/timestamp_custom/)。如果需要 UTC 表示形式，请使用 [`timestamp_utc`](/template-functions/timestamp_utc/)。此过滤器对于显示以 UNIX 时间戳形式提供时间的传感器属性或 API 响应特别有用。
+这是一种无需指定格式字符串即可将 UNIX 时间戳转换为可读的本地日期和时间的快捷方式。如果需要自定义格式，请改用 [`timestamp_custom`](/home-assistant/template-functions/timestamp_custom/)。如果需要 UTC 表示形式，请使用 [`timestamp_utc`](/home-assistant/template-functions/timestamp_utc/)。此过滤器对于显示以 UNIX 时间戳形式提供时间的传感器属性或 API 响应特别有用。
 
 {% include template_functions/usage.md %}
 
@@ -61,9 +61,9 @@ output: "unknown"
 
 ## 需要了解的内容
 
-- 输入必须是 UNIX 时间戳（秒数）。请先将日期时间对象通过 [`as_timestamp`](/template-functions/as_timestamp/) 转换。
-- 结果是字符串，而不是日期时间对象。要进行日期时间运算，请改用 [`as_local`](/template-functions/as_local/)。
-- 输入必须是数字，而不是文本。诸如 `"1700000000"` 之类的数字字符串也会失败。请先使用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 转换状态。
+- 输入必须是 UNIX 时间戳（秒数）。请先将日期时间对象通过 [`as_timestamp`](/home-assistant/template-functions/as_timestamp/) 转换。
+- 结果是字符串，而不是日期时间对象。要进行日期时间运算，请改用 [`as_local`](/home-assistant/template-functions/as_local/)。
+- 输入必须是数字，而不是文本。诸如 `"1700000000"` 之类的数字字符串也会失败。请先使用 [`float`](/home-assistant/template-functions/float/) 或 [`int`](/home-assistant/template-functions/int/) 转换状态。
 - 如果没有 `default`，当输入不是数字时，过滤器会引发错误。
 
 {% include template_functions/try_it.md %}

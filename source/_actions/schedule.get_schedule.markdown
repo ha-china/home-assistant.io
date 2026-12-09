@@ -107,7 +107,7 @@ data:
 
 - 每一天都以其小写英文名称作为键，例如 `monday`，与您的界面语言无关。
 - 没有已配置时间段的日子将返回为空列表。
-- [响应数据](/actions/schedule.get_schedule/#response-data)使用与日程的 YAML 配置相同的格式。您可以用它从现有日程创建新日程。具体步骤请参见[复制日程](/integrations/schedule/#copying-a-schedule)。
+- [响应数据](/home-assistant/actions/schedule.get_schedule/#response-data)使用与日程的 YAML 配置相同的格式。您可以用它从现有日程创建新日程。具体步骤请参见[复制日程](/home-assistant/integrations/schedule/#copying-a-schedule)。
 
 {% include actions/try_it.md %}
 
@@ -115,7 +115,7 @@ data:
 
 ### 自动化：列出供暖日程的时间块
 
-此自动化使用[按钮辅助元素](/integrations/input_button/)来启动复制，并创建一个包含时间块的持久通知。
+此自动化使用[按钮辅助元素](/home-assistant/integrations/input_button/)来启动复制，并创建一个包含时间块的持久通知。
 
 - **触发器**：状态改变
   - **实体**：复制供暖日程按钮

@@ -62,8 +62,8 @@ behavior:
 ## 须知
 
 {% include conditions/unavailable_targets.md entities="thermostats" %}
-- 若要改为以温控器处于开启状态来约束自动化，请使用[温控器已开启](/conditions/climate.is_on/)。
-- 与[温控器已关闭](/triggers/climate.turned_off/)触发器搭配使用，仅在发生向关闭状态的转变时作出反应。
+- 若要改为以温控器处于开启状态来约束自动化，请使用[温控器已开启](/home-assistant/conditions/climate.is_on/)。
+- 与[温控器已关闭](/home-assistant/triggers/climate.turned_off/)触发器搭配使用，仅在发生向关闭状态的转变时作出反应。
 
 {% include conditions/try_it.md %}
 

@@ -66,10 +66,10 @@ output: "21.5"
 
 ## 需要了解的事项
 
-- 此过滤器读取的是对象属性，而不是实体的状态属性。例如，`states.light.living_room | attr("brightness")` 会返回未定义的值。对于实体属性，请改用 [`state_attr`](/template-functions/state_attr/) 或 `.attributes.brightness`。
+- 此过滤器读取的是对象属性，而不是实体的状态属性。例如，`states.light.living_room | attr("brightness")` 会返回未定义的值。对于实体属性，请改用 [`state_attr`](/home-assistant/template-functions/state_attr/) 或 `.attributes.brightness`。
 - 它不会读取字典键。例如，`{"a": 1} | attr("a")` 会返回未定义的值。
 - 以下划线（`_`）开头的名称会被阻止访问。
-- 当属性不存在时，它会产生一个未定义的值，这与 [`| default(value)`](/template-functions/default/) 配合使用效果很好。
+- 当属性不存在时，它会产生一个未定义的值，这与 [`| default(value)`](/home-assistant/template-functions/default/) 配合使用效果很好。
 
 {% include template_functions/try_it.md %}
 

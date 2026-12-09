@@ -28,14 +28,14 @@ ha_domain: agent_dvr
 
 {% include integrations/actions.md %}
 
-Agent DVR 摄像头还支持标准的[摄像头动作](/integrations/camera/#list-of-actions)，例如打开或关闭摄像头以及切换移动侦测。
+Agent DVR 摄像头还支持标准的[摄像头动作](/home-assistant/integrations/camera/#list-of-actions)，例如打开或关闭摄像头以及切换移动侦测。
 
 ## Iframe
 
 - 使用网页卡片，你可以将 Agent DVR 查看器直接嵌入 Home Assistant。只需将其指向[Agent DVR Web 应用](https://www.ispyconnect.com/app/)
 
 <p class='img'>
-<img src='/images/screenshots/agent_dvr.jpg' />
+<img src='/home-assistant/images/screenshots/agent_dvr.jpg' />
 </p>
 
 *Agent 通过订阅服务提供额外服务，例如安全的远程访问（无需端口转发）和云上传。

@@ -20,7 +20,7 @@ IronOS 集成让您可以从 Home Assistant 监控和控制智能电烙铁，并
 
 ## 前提条件
 
-IronOS 集成要求您的设备位于 Home Assistant 的蓝牙范围内，Home Assistant 必须配备[蓝牙适配器](/integrations/bluetooth/)。如果设备超出范围，可以在范围内放置一个 [ESPHome 蓝牙代理](https://esphome.io/projects/?type=bluetooth)。在这种情况下，Home Assistant 上不需要蓝牙适配器。
+IronOS 集成要求您的设备位于 Home Assistant 的蓝牙范围内，Home Assistant 必须配备[蓝牙适配器](/home-assistant/integrations/bluetooth/)。如果设备超出范围，可以在范围内放置一个 [ESPHome 蓝牙代理](https://esphome.io/projects/?type=bluetooth)。在这种情况下，Home Assistant 上不需要蓝牙适配器。
 
 Home Assistant 会检测附近的 IronOS 设备。发现的设备将显示在 {% my integrations title="Settings > Devices & services" %} 的“已发现”部分。
 
@@ -190,7 +190,7 @@ actions:
         CONFIG_BT_GATTC_MAX_CACHE_CHAR: "100"
   ```
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志（_调试日志文件将自动开始下载_）。此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志（_调试日志文件将自动开始下载_）。此外，如果仍然可行，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 移除集成
 

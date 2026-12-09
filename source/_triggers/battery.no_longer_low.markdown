@@ -80,7 +80,7 @@ behavior:
   default: each
 for:
   description: |
-    传感器必须保持报告正常电池水平多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
+    传感器必须保持报告正常电池水平多长时间后触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/home-assistant/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -94,8 +94,8 @@ for:
 
 - 使用带有电池设备类别的二进制传感器实体。
 - 何为"低"取决于设备及其集成。电池二进制传感器由设备或其集成控制，而不是由 Home Assistant 控制。
-- 对于电池百分比传感器，请改用[电池电量越过阈值](/triggers/battery.level_crossed_threshold/)。
-- 将此触发器与[电池电量变为低](/triggers/battery.became_low/)结合使用，可构建完整的低电量工作流程：在设备电量变低时发出警报，并在恢复正常时进行确认或记录。
+- 对于电池百分比传感器，请改用[电池电量越过阈值](/home-assistant/triggers/battery.level_crossed_threshold/)。
+- 将此触发器与[电池电量变为低](/home-assistant/triggers/battery.became_low/)结合使用，可构建完整的低电量工作流程：在设备电量变低时发出警报，并在恢复正常时进行确认或记录。
 
 {% include triggers/try_it.md %}
 

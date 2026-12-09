@@ -12,10 +12,10 @@ comments: true
 categories: Public-Service-Announcement
 og_image: /images/blog/2021-01-security-disclosure/social.png
 ---
-![请注意阅读](/images/blog/2021-01-security-disclosure/social.png)
+![请注意阅读](/home-assistant/images/blog/2021-01-security-disclosure/social.png)
 
 {% note title="Update" %}
-自 Home Assistant 2026.11 起，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS。
+自 Home Assistant 2026.11 起，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时的 HACS。
 {% endnote %}
 
 <em>这是关于在 <b>第三方自定义集成</b>中发现的安全漏洞的披露。自定义集成并非由 Home Assistant 创建和/或维护。用户安装它们需自担风险。我们希望告知您这些情况，因为所发现的漏洞会影响您的 Home Assistant 实例的安全。</em>
@@ -69,7 +69,7 @@ TL;DR：
 
 Paulus
 
-**编辑：2021 年 1 月 23 日**：在此[第二篇披露文章](/blog/2021/01/23/security-disclosure2/)中披露了更多安全漏洞。
+**编辑：2021 年 1 月 23 日**：在此[第二篇披露文章](/home-assistant/blog/2021/01/23/security-disclosure2/)中披露了更多安全漏洞。
 
 ## FAQ
 

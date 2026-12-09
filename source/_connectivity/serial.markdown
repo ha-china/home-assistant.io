@@ -25,10 +25,10 @@ Home Assistant 可以通过三种方式访问设备的串行端口：串行代�
 
 串行代理是一个小型设备，放置在你的设备旁边。它通过网络与 Home Assistant 共享其串行端口。当你的设备不在运行 Home Assistant 的系统旁边时，这是推荐的方式。直连串行线缆的长度有限，而且会把你的设备绑定在系统所在的位置。使用串行代理时，剩余的距离由你的网络来覆盖。建议使用有线网络连接代理。
 
-- [Home Assistant Connect AUX-2](/connect/aux-2/) 是一个带两个 <abbr title="Recommended Standard 232">RS-232</abbr> 端口的串行代理。每个端口都作为独立的串行代理端口与 Home Assistant 共享。若要连接 <abbr title="Recommended Standard 485">RS-485</abbr> 设备，例如 Modbus 设备，请将受支持的 USB 转 RS-485 适配器插入其 USB 端口。该适配器会作为另一个串行代理端口共享。
+- [Home Assistant Connect AUX-2](/home-assistant/connect/aux-2/) 是一个带两个 <abbr title="Recommended Standard 232">RS-232</abbr> 端口的串行代理。每个端口都作为独立的串行代理端口与 Home Assistant 共享。若要连接 <abbr title="Recommended Standard 485">RS-485</abbr> 设备，例如 Modbus 设备，请将受支持的 USB 转 RS-485 适配器插入其 USB 端口。该适配器会作为另一个串行代理端口共享。
 - 任何其他带有空闲且类型正确的串行端口的 ESPHome 设备都可以作为串行代理。对于某些设备，有现成的串行代理项目，可以直接从浏览器安装。要查看有哪些可用项目，请参阅 [ESPHome 串行代理项目](https://esphome.io/projects/?type=serial)。
 
-ESPHome 设备不仅可以代理串行，还可以代理其他内容，例如蓝牙。有关概览，请参阅 [ESPHome 远程适配器（代理）](/integrations/esphome/#about-esphome-remote-adapters-proxies)。
+ESPHome 设备不仅可以代理串行，还可以代理其他内容，例如蓝牙。有关概览，请参阅 [ESPHome 远程适配器（代理）](/home-assistant/integrations/esphome/#about-esphome-remote-adapters-proxies)。
 
 ### USB 转串行适配器
 
@@ -45,12 +45,12 @@ USB 转串行适配器是一种插入运行 Home Assistant 的系统的适配器
 前提条件：
 
 - 一台带串行端口的设备，例如 AV 接收机、投影仪，或带 P1 端口的智能电表。
-- 适用于该设备的 {% term integration %}。请在文档的[集成](/integrations/)中搜索你的设备或其品牌。
+- 适用于该设备的 {% term integration %}。请在文档的[集成](/home-assistant/integrations/)中搜索你的设备或其品牌。
 - 一种让 Home Assistant 能够访问该设备串行端口的方式：[串行代理](#serial-proxy)、[USB 转串行适配器](#usb-to-serial-adapter)或[串行设备服务器](#serial-device-server)。如需选择方面的帮助，请参阅[连接串行设备的方式](#ways-to-connect-a-serial-device)。
 - 设备所期望的连接设置，例如[波特率](#baud-rate)。请查看设备的文档。
 
 1. 将你的设备连接到 Home Assistant 能够访问的串行端口。
-   - **Serial proxy**：将设备连接到 ESPHome 设备的其中一个串行端口。然后添加 [ESPHome](/integrations/esphome/) {% term integration %}。ESPHome 设备共享的串行端口将可供 Home Assistant 使用。
+   - **Serial proxy**：将设备连接到 ESPHome 设备的其中一个串行端口。然后添加 [ESPHome](/home-assistant/integrations/esphome/) {% term integration %}。ESPHome 设备共享的串行端口将可供 Home Assistant 使用。
    - **USB-to-serial adapter**：将设备连接到适配器，然后将适配器插入运行 Home Assistant 的系统。
    - **Serial device server**：将设备连接到设备服务器的其中一个串行端口。在设备服务器上，将该端口共享到某个 TCP 端口，并设置设备所期望的[波特率](#baud-rate)和其他连接设置。该端口的 URL 由设备服务器的 IP 地址和该 TCP 端口组成，例如 `socket://192.168.1.10:4001`。你在第 3 步需要这个 URL。在此之前，该端口不会列在 **Serial** 面板中，因此你可以跳过第 2 步。
 2. 可选：检查 Home Assistant 是否能看到该端口。前往 **Settings** > **Connectivity** > **Serial**。
@@ -58,7 +58,7 @@ USB 转串行适配器是一种插入运行 Home Assistant 的系统的适配器
    - 串行代理共享的端口仅在 ESPHome 设备在线时才会列出。
    - 如果端口未列出，请选择右上角的 **Refresh** {% icon "mdi:refresh" %}。
    - 有关更多详细信息，请参阅[查看串行端口](#viewing-your-serial-ports)。
-3. 为你的设备添加 {% term integration %}，例如 [Denon RS-232](/integrations/denon_rs232/)。
+3. 为你的设备添加 {% term integration %}，例如 [Denon RS-232](/home-assistant/integrations/denon_rs232/)。
    - 要添加集成，请按照集成文档中的步骤操作。
    - 当系统询问使用哪个串行端口时，请选择你的设备所连接的端口。本地端口和串行代理端口会一起列出，并按类型分组。适合你正在设置的集成的端口会优先列出，位于 **Recommended for** 该集成之下。当你选择端口时，Home Assistant 会为其存储可用的最稳定标识符。
    - 由串行代理共享的端口会列在 **Serial proxies** 下，并附带共享该端口的 ESPHome 设备的名称。
@@ -87,15 +87,15 @@ USB 转串行适配器是一种插入运行 Home Assistant 的系统的适配器
    - **Used by Modbus**：当 Modbus 连接使用此端口时显示。选择此行可打开 **Modbus** 页面，你可以在其中查看该连接及其上的单元。
    - **Can be used with**：列出支持该端口上设备的集成。仅在端口尚未被使用时显示。
 3. 要查看端口的更多详细信息，请选择其旁边的 **Port information** {% icon "mdi:information-outline" %}。**Port information** 对话框会显示设备路径，以及设备的描述、制造商和序列号等详细信息。此选项适用于当前已连接的端口。
-   - 要将端口用于需要设备路径的集成，例如 [Zigbee Home Automation](/integrations/zha/)，请复制 **Device** 字段的值。例如 `/dev/ttyAMA0`。
+   - 要将端口用于需要设备路径的集成，例如 [Zigbee Home Automation](/home-assistant/integrations/zha/)，请复制 **Device** 字段的值。例如 `/dev/ttyAMA0`。
 
 ### Serial 面板中的端口类型
 
 **Serial** 面板按类型对端口进行分组：
 
 - **USB**：连接到 USB 端口的设备，例如 USB 转串行适配器。
-- **Built-in**：属于你的系统硬件的串行端口。例如，[Home Assistant Yellow](/yellow/) 上的 Zigbee 无线电模块。
-- **Serial proxies**：由 [ESPHome](/integrations/esphome/) 设备通过你的网络共享的串行端口。这些端口与连接到你的系统的端口一起列出，因此你可以用同样的方式使用它们。有关更多信息，请参阅[串行代理](#serial-proxy)。
+- **Built-in**：属于你的系统硬件的串行端口。例如，[Home Assistant Yellow](/home-assistant/yellow/) 上的 Zigbee 无线电模块。
+- **Serial proxies**：由 [ESPHome](/home-assistant/integrations/esphome/) 设备通过你的网络共享的串行端口。这些端口与连接到你的系统的端口一起列出，因此你可以用同样的方式使用它们。有关更多信息，请参阅[串行代理](#serial-proxy)。
 - **Integration-provided**：使用 URL 而不是设备路径来寻址的串行端口，例如你用 `ser2net` 或 `socat` 暴露的远程系统上的端口。
 - **Other**：Home Assistant 无法进一步识别的串行端口。
 
@@ -119,7 +119,7 @@ Home Assistant 用来寻址串行端口的标识符。当集成询问使用哪�
 
 ### 串行代理
 
-一种远程适配器，通过你的网络与 Home Assistant 共享串行端口。串行代理是一种 [ESPHome](/integrations/esphome/) 设备，它使用 [serial proxy](https://esphome.io/components/serial_proxy/) 组件来共享其一个或多个串行端口，使 Home Assistant 可以像使用连接到你的系统的端口一样使用它们。当 {% term integration %} 要求你选择串行端口时，这些共享端口会列在你自己的系统端口旁边。
+一种远程适配器，通过你的网络与 Home Assistant 共享串行端口。串行代理是一种 [ESPHome](/home-assistant/integrations/esphome/) 设备，它使用 [serial proxy](https://esphome.io/components/serial_proxy/) 组件来共享其一个或多个串行端口，使 Home Assistant 可以像使用连接到你的系统的端口一样使用它们。当 {% term integration %} 要求你选择串行端口时，这些共享端口会列在你自己的系统端口旁边。
 
 要选择串行代理，请参阅[串行代理](#serial-proxies)。
 

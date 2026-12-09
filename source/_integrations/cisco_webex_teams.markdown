@@ -44,7 +44,7 @@ Webex 客户端可以通过一组白名单中的 HTML 标签渲染富文本。
 例如，你可以配置自动化，以易于阅读的方式显示详细信息，如下所示：
 
 <p class='img'>
-<img src='/images/integrations/cisco_webex_teams/rich_formatting.png' />
+<img src='/home-assistant/images/integrations/cisco_webex_teams/rich_formatting.png' />
 在 macOS 客户端中显示的富文本。
 </p>
 
@@ -146,4 +146,4 @@ room_id:
   type: string
 {% endconfiguration %}
 
-要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
+要使用通知，请参阅[自动化入门页面](/home-assistant/getting-started/automation/)。

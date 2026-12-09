@@ -15,9 +15,9 @@ related_functions:
   - typeof
 ---
 
-`sequence` 测试检查一个值是否具有长度并且可以被索引。这包括列表、元组、字符串和字典。与 [`iterable`](/template-functions/iterable/) 测试不同，它对生成器和集合返回 `false`。它对数字和 `none` 也返回 `false`。
+`sequence` 测试检查一个值是否具有长度并且可以被索引。这包括列表、元组、字符串和字典。与 [`iterable`](/home-assistant/template-functions/iterable/) 测试不同，它对生成器和集合返回 `false`。它对数字和 `none` 也返回 `false`。
 
-当你需要区分序列（有序、可索引的集合）和映射（mapping，键值对集合）时，这个测试非常有用。例如，在处理可能是列表或字典的 {% term entity %} 属性时，使用 `sequence` 进行测试（并确认该值不是 [`mapping`](/template-functions/mapping/)）可以让你确定访问数据的正确方式。
+当你需要区分序列（有序、可索引的集合）和映射（mapping，键值对集合）时，这个测试非常有用。例如，在处理可能是列表或字典的 {% term entity %} 属性时，使用 `sequence` 进行测试（并确认该值不是 [`mapping`](/home-assistant/template-functions/mapping/)）可以让你确定访问数据的正确方式。
 
 {% include template_functions/usage.md %}
 

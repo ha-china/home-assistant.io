@@ -23,7 +23,7 @@ og_image: /images/blog/2021-06-18-community-highlights/social.png
     <iframe width="560" height="315" src="https://www.youtube.com/embed/du38Oir_xp8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
-说到有趣的东西，你有没有看到 [ESPHome][esphome] 带来了哪些酷炫的新功能？在[这篇博客](/blog/2021/06/16/power-up-your-esp-projects/)中了解更多。
+说到有趣的东西，你有没有看到 [ESPHome][esphome] 带来了哪些酷炫的新功能？在[这篇博客](/home-assistant/blog/2021/06/16/power-up-your-esp-projects/)中了解更多。
 
 ## 本周蓝图
 ------
@@ -65,7 +65,7 @@ og_image: /images/blog/2021-06-18-community-highlights/social.png
 <div style="margin:0 auto; text-align:center">
     <a href="https://community.home-assistant.io/t/created-a-chore-tracker-with-points-system-in-home-assistant/316175" target="_blank">
         <img
-            src='/images/blog/2021-06-18-community-highlights/chores.png'
+            src='/home-assistant/images/blog/2021-06-18-community-highlights/chores.png'
             alt="Preview of the chores tracker"
             style='border: 0;box-shadow: none;width:40%;margin-bottom:15px;'
         />
@@ -83,7 +83,7 @@ og_image: /images/blog/2021-06-18-community-highlights/social.png
 
 你是否看到（或制作）了使用 Home Assistant 的令人惊叹、有趣、独特、精彩、鼓舞人心、不寻常或有趣的东西？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

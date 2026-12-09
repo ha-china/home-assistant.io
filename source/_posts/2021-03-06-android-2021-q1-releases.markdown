@@ -21,7 +21,7 @@ og_image: /images/blog/2021-03-06-android-q1-releases/Companion.png
 从 android-2021.1 开始，应用会在用户与 Home Assistant 前端交互之前显示一个提示。我们收到反馈，用户认为这个弹窗过于打扰。从 `android-2021.2` 开始，该弹窗已改为一条持久的 Android 通知，并拥有独立的通知渠道。这让用户可以完全控制它在设备上的显示方式，包括关闭该渠道。此通知的新渠道名称为 `Location disabled`。
 
 <p class='img'>
-<img src='/images/blog/2021-03-06-android-q1-releases/location_disabled.png' alt='Screenshot of the location disabled notification'></a>
+<img src='/home-assistant/images/blog/2021-03-06-android-q1-releases/location_disabled.png' alt='Screenshot of the location disabled notification'></a>
 位置权限禁用通知的截图。
 </p>
 
@@ -30,7 +30,7 @@ og_image: /images/blog/2021-03-06-android-q1-releases/Companion.png
 高精度模式是 android-2021.2 中的新功能，让用户能够以额外的电池消耗为代价获得更快的定位更新。后台定位更新通常每 30 秒到几分钟上报一次。这个新功能允许用户指定更新间隔，默认为每 5 秒。启用后，将显示一条包含部分位置数据的持久通知。此功能是对后台位置传感器的增强，你可以从传感器设置界面访问它。你还可以通过一个新的通知命令来即时启用/禁用此功能。你可以在[文档](https://companion.home-assistant.io/docs/core/location#high-accuracy-mode)中了解更多关于此功能的信息。
 
 <p class='img'>
-<img src='/images/blog/2021-03-06-android-q1-releases/high_accuracy.png' alt='Screenshot of the high accuracy mode notification'></a>
+<img src='/home-assistant/images/blog/2021-03-06-android-q1-releases/high_accuracy.png' alt='Screenshot of the high accuracy mode notification'></a>
 高精度模式通知的截图。
 </p>
 
@@ -83,7 +83,7 @@ og_image: /images/blog/2021-03-06-android-q1-releases/Companion.png
 - 三指下滑手势以触发[快速栏](https://www.home-assistant.io/docs/tools/quick-search/)
 
 <p class='img'>
-<img src='/images/blog/2021-03-06-android-q1-releases/3_finger_swipe_gesture.gif' alt='3 finger swipe gesture to trigger Quick Bar' height='550'></a>
+<img src='/home-assistant/images/blog/2021-03-06-android-q1-releases/3_finger_swipe_gesture.gif' alt='3 finger swipe gesture to trigger Quick Bar' height='550'></a>
 触发快速栏的三指下滑手势
 </p>
 

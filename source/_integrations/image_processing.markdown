@@ -4,7 +4,7 @@ ha_release: 0.36
 ha_domain: image_processing
 ---
 
-图像处理使 Home Assistant 能够处理来自[摄像头](/integrations/#camera)的图像。仅支持摄像头实体作为来源。
+图像处理使 Home Assistant 能够处理来自[摄像头](/home-assistant/integrations/#camera)的图像。仅支持摄像头实体作为来源。
 
 {% include integrations/building_block_integration.md %}
 

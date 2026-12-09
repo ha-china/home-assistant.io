@@ -40,7 +40,7 @@ action: |
 
 ## 了解更多
 
-- 重新加载还会移除您通过 [Create scene](/actions/scene.create/) 创建的场景，因为这些场景只在场景重新加载之前存在。
+- 重新加载还会移除您通过 [Create scene](/home-assistant/actions/scene.create/) 创建的场景，因为这些场景只在场景重新加载之前存在。
 - 您在用户界面中创建的场景存储在 `scenes.yaml` 中，它是 YAML 配置的一部分，因此此动作也会重新加载它们。当您在场景编辑器中保存场景时，Home Assistant 会自动为您重新加载场景。
 - 由集成（integration）提供的场景（例如来自 Philips Hue 网桥的场景）不受此动作影响。
 

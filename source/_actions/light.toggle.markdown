@@ -156,8 +156,8 @@ profile:
 ## 温馨提示
 - **切换灯** 动作适用于任何灯 {% term entity %}，例如灯泡、灯组、灯具或灯带。
 - 当 **切换灯** 打开一盏灯时，您设置的所有亮度、颜色或过渡选项都会被应用。当它关闭一盏灯时，这些选项会被忽略。
-- 如果对一组灯使用 **切换灯**，组中的每盏灯都会各自翻转自己的状态。有些灯可能打开，而另一些灯则关闭。要将一组灯作为一个整体处理，请先创建一个专用的[灯组](/integrations/group/)。
-- 如果您已经知道想要的状态，请改用[打开灯](/actions/light.turn_on/)或[关闭灯](/actions/light.turn_off/)。它们能在自动化名称中更清晰地表达意图。
+- 如果对一组灯使用 **切换灯**，组中的每盏灯都会各自翻转自己的状态。有些灯可能打开，而另一些灯则关闭。要将一组灯作为一个整体处理，请先创建一个专用的[灯组](/home-assistant/integrations/group/)。
+- 如果您已经知道想要的状态，请改用[打开灯](/home-assistant/actions/light.turn_on/)或[关闭灯](/home-assistant/actions/light.turn_off/)。它们能在自动化名称中更清晰地表达意图。
 
 {% include actions/try_it.md %}
 

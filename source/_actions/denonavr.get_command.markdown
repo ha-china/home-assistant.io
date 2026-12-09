@@ -59,7 +59,7 @@ command:
 ## 须知
 
 - 将具体命令附加到路径 `/goform/formiPhoneAppDirect.xml?` 之后。例如，`/goform/formiPhoneAppDirect.xml?VSMONI2`。
-- Denon AVR 接收机也支持标准的媒体播放器控制，例如 `turn_on` 和 `volume_up`。调用 [`media_player.turn_on`](/integrations/media_player/) 动作等同于使用命令 `/goform/formiPhoneAppDirect.xml?PWON` 调用 **Denon AVR Network Receivers: Get command**。
+- Denon AVR 接收机也支持标准的媒体播放器控制，例如 `turn_on` 和 `volume_up`。调用 [`media_player.turn_on`](/home-assistant/integrations/media_player/) 动作等同于使用命令 `/goform/formiPhoneAppDirect.xml?PWON` 调用 **Denon AVR Network Receivers: Get command**。
 
 {% include actions/targets.md domain="media_player" %}
 

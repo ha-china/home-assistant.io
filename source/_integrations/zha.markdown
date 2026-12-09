@@ -10,34 +10,34 @@ related:
 
 **Zigbee Home Automation**（ZHA）{% term integration %}（集成）允许你使用众多兼容的硬件适配器（称为 _Zigbee 协调器_）之一，将许多现成的[基于 Zigbee 的设备](https://csa-iot.org/csa-iot_products/)直接无线连接到 Home Assistant。
 
-本页面介绍 **Zigbee Home Automation** 集成。要了解更多关于 Zigbee 的信息，请参阅 [Zigbee](/connectivity/zigbee/)。
+本页面介绍 **Zigbee Home Automation** 集成。要了解更多关于 Zigbee 的信息，请参阅 [Zigbee](/home-assistant/connectivity/zigbee/)。
 
 此 {% term integration %} 目前支持 Home Assistant 中的以下设备类型：
 
-- [警报控制面板](/integrations/alarm_control_panel/)
-- [二进制传感器](/integrations/binary_sensor/)
-- [按钮](/integrations/button/)
-- [气候](/integrations/climate/)（测试版）
-- [卷帘](/integrations/cover/)
-- [设备追踪器](/integrations/device_tracker/)
-- [事件](/integrations/event/)
-- [风扇](/integrations/fan/) 
-- [红外](/integrations/infrared/)
-- [灯](/integrations/light/)
-- [锁](/integrations/lock/)
-- [数字](/integrations/number/)（模拟输入/输出）
-- [选择](/integrations/select/)
-- [传感器](/integrations/sensor/)
-- [警报器](/integrations/siren/)
-- [开关](/integrations/switch/)
-- [更新](/integrations/update/)
-- [阀门](/integrations/valve/)
+- [警报控制面板](/home-assistant/integrations/alarm_control_panel/)
+- [二进制传感器](/home-assistant/integrations/binary_sensor/)
+- [按钮](/home-assistant/integrations/button/)
+- [气候](/home-assistant/integrations/climate/)（测试版）
+- [卷帘](/home-assistant/integrations/cover/)
+- [设备追踪器](/home-assistant/integrations/device_tracker/)
+- [事件](/home-assistant/integrations/event/)
+- [风扇](/home-assistant/integrations/fan/) 
+- [红外](/home-assistant/integrations/infrared/)
+- [灯](/home-assistant/integrations/light/)
+- [锁](/home-assistant/integrations/lock/)
+- [数字](/home-assistant/integrations/number/)（模拟输入/输出）
+- [选择](/home-assistant/integrations/select/)
+- [传感器](/home-assistant/integrations/sensor/)
+- [警报器](/home-assistant/integrations/siren/)
+- [开关](/home-assistant/integrations/switch/)
+- [更新](/home-assistant/integrations/update/)
+- [阀门](/home-assistant/integrations/valve/)
 
 ## 简介
 
 ZHA 集成是一个独立于硬件的 Zigbee 网关实现，可以替代大多数专有的 Zigbee 网关（或桥接器、集线器、控制器）。ZHA 会创建一个单一的 Zigbee 网络，你可以将大多数基于 Zigbee 的设备添加到其中。
 
-如果你还没有协调器，推荐使用 [Home Assistant Connect ZBT-2](/connect/zbt-2/)。有关所有选项，请参阅 [Zigbee 适配器](/connectivity/zigbee/#zigbee-adapters)。
+如果你还没有协调器，推荐使用 [Home Assistant Connect ZBT-2](/home-assistant/connect/zbt-2/)。有关所有选项，请参阅 [Zigbee 适配器](/home-assistant/connectivity/zigbee/#zigbee-adapters)。
 
 ## 配置要求
 
@@ -65,7 +65,7 @@ ZHA 在配置了 Zigbee 协调器后会自动创建一个 Zigbee 网络；之后
     - 选择**提交**以继续下一步。
 5. 输入**串行设备路径**：
     - 大多数设备至少需要串行设备路径，例如 `/dev/ttyUSB0`，但建议使用 `/dev/serial/by-id` 文件夹中的设备路径（例如 `/dev/serial/by-id/usb-Silicon_Labs_HubZ_Smart_Home_Controller_C0F003D3-if01-port0`）。
-    - 要查找设备路径，请前往**设置** > **连接** > **串行**。在无线电设备的端口旁边，选择**端口信息** {% icon "mdi:information-outline" %}，然后复制**设备**字段。更多详情，请参阅[查看你的串行端口](/connectivity/serial/#viewing-your-serial-ports)。
+    - 要查找设备路径，请前往**设置** > **连接** > **串行**。在无线电设备的端口旁边，选择**端口信息** {% icon "mdi:information-outline" %}，然后复制**设备**字段。更多详情，请参阅[查看你的串行端口](/home-assistant/connectivity/serial/#viewing-your-serial-ports)。
 6. 设置**端口速度**（并非所有无线电设备都适用）。
 7. 设置**数据流控制**（并非所有无线电设备都适用）。
 8. 按**提交**。
@@ -127,7 +127,7 @@ Refresh mains-powered devices state on startup:
 
 ### 检查 Zigbee 网络的健康状况
 
-网络健康状况页面显示你的 Zigbee 设备的连接情况以及哪些设备需要你的关注。协调器本身不包含在内。要检查 ZHA 集成本身（例如是否已设置、日志中是否有错误），请参阅[检查集成的健康状况](/docs/configuration/troubleshooting/#checking-the-health-of-an-integration)。
+网络健康状况页面显示你的 Zigbee 设备的连接情况以及哪些设备需要你的关注。协调器本身不包含在内。要检查 ZHA 集成本身（例如是否已设置、日志中是否有错误），请参阅[检查集成的健康状况](/home-assistant/docs/configuration/troubleshooting/#checking-the-health-of-an-integration)。
 
 1. 前往 {% my config_zha title="**Settings** > **Connectivity** > **Zigbee**" %}。
    - 如果有设备需要你的关注，**网络健康状况**条目会显示数量，例如 **2 台设备需要关注**。
@@ -154,7 +154,7 @@ Refresh mains-powered devices state on startup:
 {% note %}
 **在现有网络上更改 Zigbee 信道之前**，请先阅读本页的以下章节：
 
-- [避免配对/连接困难的最佳实践](/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties)
+- [避免配对/连接困难的最佳实践](/home-assistant/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties)
 - [Zigbee 干扰规避与网络范围/覆盖优化](#zigbee-interference-avoidance-and-network-rangecoverage-optimization)
 
 这两个章节都提供了改善 Zigbee 网络性能的有用建议。
@@ -171,7 +171,7 @@ Refresh mains-powered devices state on startup:
      - 这是一次性操作。它不会持续监测信道并在检测到干扰时更改信道。
      - 这很可能是最佳选项。除非你有特定理由，否则不要更改它。
 
-    ![更改 Zigbee 信道](/images/integrations/zha/zha-change-channel.png)
+    ![更改 Zigbee 信道](/home-assistant/images/integrations/zha/zha-change-channel.png)
 
 5. 要确认，请选择**更改信道**。
 6. 所有设备重新连接到新信道可能需要长达一小时的时间。
@@ -200,7 +200,7 @@ zha:
 
 ### Zigbee 设备固件的 OTA 更新
 
-ZHA 集成可以对 Zigbee 设备执行 OTA（空中下载）固件更新。此功能默认启用。由于它使用 Home Assistant 中标准的 [Update](/integrations/update/) 实体，当特定设备有可用的 OTA 固件更新时，用户会收到界面通知，并可选择启动更新或忽略该设备的特定更新。
+ZHA 集成可以对 Zigbee 设备执行 OTA（空中下载）固件更新。此功能默认启用。由于它使用 Home Assistant 中标准的 [Update](/home-assistant/integrations/update/) 实体，当特定设备有可用的 OTA 固件更新时，用户会收到界面通知，并可选择启动更新或忽略该设备的特定更新。
 
 要查看设备的 OTA 更新，该设备必须支持 OTA 更新，且制造商必须公开提供该设备的固件镜像。ZHA 目前仅包含少数公开提供这些更新的制造商的 OTA 提供源。
 
@@ -227,7 +227,7 @@ ZHA 集成可以对 Zigbee 设备执行 OTA（空中下载）固件更新。此�
 {% tip %}
 添加设备时，请查看本页面的以下部分：
 
-- [避免配对/连接困难的最佳实践](/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties)
+- [避免配对/连接困难的最佳实践](/home-assistant/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties)
 - [Zigbee 干扰避免和网络范围/覆盖优化](#zigbee-interference-avoidance-and-network-rangecoverage-optimization)
 
 这两个部分都提供了改善 Zigbee 网络性能的有用建议。
@@ -243,7 +243,7 @@ ZHA 集成可以对 Zigbee 设备执行 OTA（空中下载）固件更新。此�
 ### Devices with several outputs
 
 Some Zigbee devices have several identical outputs, such as multi-gang switches and relays, power strips, dual dimmers, dual cover modules, dual plugs, and dual valves.
-For models that ZHA supports splitting, Home Assistant shows each output as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices).
+For models that ZHA supports splitting, Home Assistant shows each output as a separate [child device](/home-assistant/docs/configuration/customizing-entities/#parent-and-child-devices).
 The entities for each output belong to its child device, so you can give each output its own name and {% term area %}.
 Device triggers, such as button presses, and entities that apply to the whole device, such as firmware updates or total power use, stay on the main device.
 
@@ -270,7 +270,7 @@ Zigbee Green Power 设备（例如 Philips Hue Tap 和一些 "Friends of Hue" �
 2. 选择 **网络信息**。
 3. 记下 **信道** 下显示的数字。
 
-检查您的 Green Power 设备是否支持此信道。如果不支持，您可以[更改 Zigbee 信道](#to-change-the-zigbee-channel)为它支持的信道，但网络中的其他设备也必须支持该信道。有关更多信息，请参阅[关于 Zigbee 信道](/connectivity/zigbee/#about-zigbee-channels)。
+检查您的 Green Power 设备是否支持此信道。如果不支持，您可以[更改 Zigbee 信道](#to-change-the-zigbee-channel)为它支持的信道，但网络中的其他设备也必须支持该信道。有关更多信息，请参阅[关于 Zigbee 信道](/home-assistant/connectivity/zigbee/#about-zigbee-channels)。
 
 要添加 Green Power 设备：
 
@@ -352,20 +352,20 @@ Green Power 设备的工作方式与其他 Zigbee 设备不同：
 
 {% enddetails %}
 
-[兼容硬件](/connectivity/zigbee/#zigbee-adapters)部分中的其他设备也可能可被发现，但是，上面仅列出了已确认可发现的设备。
+[兼容硬件](/home-assistant/connectivity/zigbee/#zigbee-adapters)部分中的其他设备也可能可被发现，但是，上面仅列出了已确认可发现的设备。
 
 {% include integrations/actions.md %}
 
 ## Zigbee 群组和设备绑定
 
-ZHA 支持创建 Zigbee 群组（不同于 Home Assistant 的 [Group](/integrations/group/) 集成），以及将设备相互绑定。群组和设备绑定可以相互独立地设置，但也可以组合使用（例如，将一个设备绑定到另一组设备）。
+ZHA 支持创建 Zigbee 群组（不同于 Home Assistant 的 [Group](/home-assistant/integrations/group/) 集成），以及将设备相互绑定。群组和设备绑定可以相互独立地设置，但也可以组合使用（例如，将一个设备绑定到另一组设备）。
 
 ### 群组
 
 Zigbee 群组是两个或更多 Zigbee 灯、开关或风扇的集合。之后可以仅使用一个命令/实体来控制 Zigbee 群组。
 
 {% note %}
-使用原生 Zigbee 群组而不是 Home Assistant 的 [Group](/integrations/group/) 集成可以提高视觉响应速度，但如果重复发出广播命令，可能会使 Zigbee 网络泛滥。
+使用原生 Zigbee 群组而不是 Home Assistant 的 [Group](/home-assistant/integrations/group/) 集成可以提高视觉响应速度，但如果重复发出广播命令，可能会使 Zigbee 网络泛滥。
 {% endnote %}
 
 #### 创建 Zigbee 群组
@@ -532,7 +532,7 @@ Home Assistant 的 ZHA {% term integration %}（集成）支持 [CSA（Connectiv
 {% note %}
 _如果设备完全无法加入或配对_，请查看本页的以下章节：
 
-- [避免配对/连接困难的最佳实践](/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties)
+- [避免配对/连接困难的最佳实践](/home-assistant/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties)
 - [Zigbee 干扰避免和网络范围/覆盖优化](#zigbee-interference-avoidance-and-network-rangecoverage-optimization)
 
 这两个章节都提供了改善 Zigbee 网络性能的有用建议。
@@ -544,7 +544,7 @@ _如果设备完全无法加入或配对_，请查看本页的以下章节：
 
 1. 尝试多次重新配对/重新加入该设备。
 2. 查看故障排除章节。
-3. 在 Home Assistant [社区论坛或 Discord 聊天服务器](/help/)中搜索类似情况。
+3. 在 Home Assistant [社区论坛或 Discord 聊天服务器](/home-assistant/help/)中搜索类似情况。
 4. 仍然无法工作？您可能需要一个新的自定义 ZHA 设备处理器。该设备处理器向 ZHA 添加异常处理代码，以解决特定设备的问题。
    要为新的自定义 ZHA 设备处理器提交设备支持请求，请参阅 [ZHA 设备处理器](#zha-device-handlers)。
 
@@ -705,7 +705,7 @@ LQI（Link Quality Index，链路质量指数）值以正数刻度显示，但�
 {% enddetails %}
  
 ### 报告问题
-有关在何处以及如何报告问题的更多详情，请参阅[报告问题页面](/help/reporting_issues/)。
+有关在何处以及如何报告问题的更多详情，请参阅[报告问题页面](/home-assistant/help/reporting_issues/)。
 
 在问题跟踪器上报告与 ZHA 集成相关的潜在缺陷时，除了标准问题模板所要求的信息外，请务必提供以下 ZHA/Zigbee 特定的信息：
 
@@ -721,13 +721,13 @@ LQI（Link Quality Index，链路质量指数）值以正数刻度显示，但�
 {% tip %}
 如需故障排除，请阅读本页的以下章节。它们提供了改善 Zigbee 网络性能的信息。
 
-- [避免配对/连接困难的最佳实践](/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties)
+- [避免配对/连接困难的最佳实践](/home-assistant/connectivity/zigbee/#best-practices-to-avoid-pairingconnection-difficulties)
 - [Zigbee 干扰规避与网络范围/覆盖优化](#zigbee-interference-avoidance-and-network-rangecoverage-optimization)
 {% endtip %}
 
 ### 调试日志
 
-要启用调试日志，请按照[调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)中的步骤操作。
+要启用调试日志，请按照[调试日志和诊断](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)中的步骤操作。
 
 ### 添加之前已绑定到其他网桥的 Philips Hue 灯泡
 

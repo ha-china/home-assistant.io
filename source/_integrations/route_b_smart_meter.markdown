@@ -60,11 +60,11 @@ Wi-SUN USB 适配器的典型信号覆盖范围在室内约为 50 米，在室�
 
 ## 获取您的每月用电量数据
 
-默认情况下，您获得的数据是自过去某个未知日期以来的总用电量。如果您想获取每月用电量数据，可以使用 [utility_meter](/integrations/utility_meter/) {% term integration %}。
+默认情况下，您获得的数据是自过去某个未知日期以来的总用电量。如果您想获取每月用电量数据，可以使用 [utility_meter](/home-assistant/integrations/utility_meter/) {% term integration %}。
 
 ## 获取您的每月费用数据
 
-要获取每月费用数据，您可以将 [template sensor](/integrations/template/) {% term integration %} 与 [utility_meter](/integrations/utility_meter/) {% term integration %} 结合使用。您需要知道您的电价（每 kWh 的费用）才能计算费用。例如，如果您使用的是东京燃气（Tokyo Gas）且价格取决于您的用量，您可以使用以下模板，并将计量单位设置为您的货币每 kWh（例如 JPY/kWh）以及相应的传感器名称：
+要获取每月费用数据，您可以将 [template sensor](/home-assistant/integrations/template/) {% term integration %} 与 [utility_meter](/home-assistant/integrations/utility_meter/) {% term integration %} 结合使用。您需要知道您的电价（每 kWh 的费用）才能计算费用。例如，如果您使用的是东京燃气（Tokyo Gas）且价格取决于您的用量，您可以使用以下模板，并将计量单位设置为您的货币每 kWh（例如 JPY/kWh）以及相应的传感器名称：
 
 ```yaml
 {% raw %}

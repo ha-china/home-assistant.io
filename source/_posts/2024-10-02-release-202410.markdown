@@ -17,7 +17,7 @@ og_image: /images/blog/2024-10/social.jpg
 <lite-youtube videoid="_X2-encNyrA" videotitle="Home Assistant 2024.10 Release Party"></lite-youtube>
 
 {% note title="Update" %}
-从 Home Assistant 2026.11 开始，HACS 已作为[市场](/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的情况。
+从 Home Assistant 2026.11 开始，HACS 已作为[市场](/home-assistant/integrations/marketplace/)内置于 Home Assistant 中。本文描述的是撰写时 HACS 的情况。
 {% endnote %}
 
 嘘！👻
@@ -75,7 +75,7 @@ og_image: /images/blog/2024-10/social.jpg
 文字更小、更轻。所以，如果您有一个需要进一步细分的分区，
 就在那里放一个副标题吧。
 
-![截图展示了一个使用带标题和副标题的标题卡片的仪表盘](/images/blog/2024-10/headings.png)
+![截图展示了一个使用带标题和副标题的标题卡片的仪表盘](/home-assistant/images/blog/2024-10/headings.png)
 
 标题和副标题可以设置为可点击，当您可以与它们交互时会显示一个箭头
 {% icon "mdi:chevron-right" %}。这可以
@@ -93,7 +93,7 @@ og_image: /images/blog/2024-10/social.jpg
 而这个新的标题卡片有一个非常相似且同样美观的功能。它可以在标题或
 副标题的右侧显示多个实体状态。
 
-![截图展示了一个仪表盘，其卡片标题上显示了额外的实体](/images/blog/2024-10/heading-with-entities.png)
+![截图展示了一个仪表盘，其卡片标题上显示了额外的实体](/home-assistant/images/blog/2024-10/heading-with-entities.png)
 
 可以使用低调的"无颜色"默认样式，或者在实体处于活动状态时添加一抹色彩。
 这些实体的其他自定义选项包括更改图标、可见性以及选中时发生的行为。
@@ -106,7 +106,7 @@ og_image: /images/blog/2024-10/social.jpg
 使 Home Assistant 能够以原始读数所占空间的一小部分无限期地存储数据。
 回顾两年前的[您的能源使用情况]，或者看看您的客厅今年是否真的比去年更冷。
 
-![截图展示了设置菜单中显示的长期统计信息修复](/images/blog/2024-10/statistics-repair.jpg)
+![截图展示了设置菜单中显示的长期统计信息修复](/home-assistant/images/blog/2024-10/statistics-repair.jpg)
 
 过去，如果某个统计信息遇到问题，它可能会悄悄地失效，
 直到您深入查看统计页面才发现。现在，当 Home Assistant 检测到长期统计信息存在问题时，会发出修复通知，
@@ -133,7 +133,7 @@ og_image: /images/blog/2024-10/social.jpg
 下面是一个展示这些变更的自动化小示例。
 
 <p class="img">
-<img src="/images/blog/2024-10/YAML-automation-syntax-changes.png" alt="Screenshots; left showing the old automation YAML style, right showing the new style. The differences between them have been highlighted.">
+<img src="/home-assistant/images/blog/2024-10/YAML-automation-syntax-changes.png" alt="Screenshots; left showing the old automation YAML style, right showing the new style. The differences between them have been highlighted.">
 左边是 2024.9 版本，右边是本次 2024.10 版本。
 </p>
 
@@ -333,7 +333,7 @@ og_image: /images/blog/2024-10/social.jpg
 都会出现的主题。这是有充分理由的！开发正以强劲的步伐推进；
 正向着认证的终点线冲刺！
 
-<center><img src='/images/supported_brands/matter.png' alt='Matter logo' class='no-shadow'></center><br>
+<center><img src='/home-assistant/images/supported_brands/matter.png' alt='Matter logo' class='no-shadow'></center><br>
 
 在稳定性方面，我们提高了集成的健壮性，以确保它每次都能正确设置，
 即使您的某个设备出现问题。除了常规的错误修复和改进之外，
@@ -367,7 +367,7 @@ og_image: /images/blog/2024-10/social.jpg
 - [基于触发器的模板]现在支持添加条件了！就像自动化一样，你现在可以为这些实体添加条件，以控制它们何时被渲染。谢谢，[@chammp]！
 - 更多模板的乐趣！你现在可以直接从 UI 设置模板化的警报控制面板。谢谢，[@gjohansson-ST]！
 - 统计信息开发者工具得到了改进。它们现在采用了新样式的数据表格，并支持批量选择项目进行操作。太棒了，[@karwosts]！
-- 出现了一个新实体：[`assist satellite` 实体](/integrations/assist_satellite/)。它是使用 [Assist] 的远程卫星设备的基础构建模块。这是为我们即将推出的卫星硬件所做的准备。敬请期待！
+- 出现了一个新实体：[`assist satellite` 实体](/home-assistant/integrations/assist_satellite/)。它是使用 [Assist] 的远程卫星设备的基础构建模块。这是为我们即将推出的卫星硬件所做的准备。敬请期待！
 
 [@bmesuere]: https://github.com/bmesuere
 [@chammp]: https://github.com/chammp
@@ -394,7 +394,7 @@ og_image: /images/blog/2024-10/social.jpg
 
 感谢 [@wendevlin]，我们现在在问题对话框中显示修复问题的来源集成。
 
-<img class="no-shadow" src="/images/blog/2024-10/repair-issue-reported-by.png" alt="Screenshot showing the new repairs dialog reporting the integration that raised it.">
+<img class="no-shadow" src="/home-assistant/images/blog/2024-10/repair-issue-reported-by.png" alt="Screenshot showing the new repairs dialog reporting the integration that raised it.">
 
 [@wendevlin]: https://github.com/wendevlin
 
@@ -404,7 +404,7 @@ og_image: /images/blog/2024-10/social.jpg
 
 我们现在有了基于缩进的垂直线，这让你更容易看清 YAML 配置的缩进，并帮助你发现和防止缩进错误。
 
-<img class="no-shadow" src="/images/blog/2024-10/YAML-editor-improvements.png" alt="Screenshot showing the YAML editor with collapsed sections and the vertical indentation line.">
+<img class="no-shadow" src="/home-assistant/images/blog/2024-10/YAML-editor-improvements.png" alt="Screenshot showing the YAML editor with collapsed sections and the vertical indentation line.">
 
 但他并没有止步于此。你现在可以根据缩进级别折叠和展开 YAML 配置的各个部分；上面的截图也演示了这一点。
 
@@ -772,11 +772,11 @@ og_image: /images/blog/2024-10/social.jpg
 ## 需要帮助？加入社区！
 Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互相帮助。所以，快来加入我们吧！
 
-我们非常活跃的 [Discord 聊天服务器](/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
+我们非常活跃的 [Discord 聊天服务器](/home-assistant/join-chat) 是一个绝佳的去处，别忘了加入我们精彩的[论坛](https://community.home-assistant.io/)。
 
-发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者，查看[我们的帮助页面](/help)，了解更多可以寻求帮助的地方。
+发现了 bug 或问题？请在我们的 [issue 跟踪器](https://github.com/home-assistant/core/issues) 中报告，以便得到修复！或者，查看[我们的帮助页面](/home-assistant/help)，了解更多可以寻求帮助的地方。
 
-你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/newsletter)，即可将最新功能动态、社区活动以及其他关于构建开放家庭（Open Home）的新闻直接送达你的收件箱。
+你更喜欢电子邮件？[订阅我们的 Building the Open Home Newsletter](/home-assistant/newsletter)，即可将最新功能动态、社区活动以及其他关于构建开放家庭（Open Home）的新闻直接送达你的收件箱。
 
 ## 向后不兼容的变更
 
@@ -790,7 +790,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 如果你正在使用此动作，应调整自动化和脚本以使用有效值。
 
-([@gjohansson-ST] - [#125242]) ([文档](/integrations/climate))
+([@gjohansson-ST] - [#125242]) ([文档](/home-assistant/integrations/climate))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#125242]: https://github.com/home-assistant/core/pull/125242
@@ -801,7 +801,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 之前已弃用的 `aux_heat` 属性已从所提供的气候实体中移除。
 
-([@gjohansson-ST] - [#125246]) ([文档](/integrations/ecobee))
+([@gjohansson-ST] - [#125246]) ([文档](/home-assistant/integrations/ecobee))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#125246]: https://github.com/home-assistant/core/pull/125246
@@ -812,7 +812,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 之前已弃用的 `aux_heat` 属性已从所提供的气候实体中移除。
 
-([@gjohansson-ST] - [#125248]) ([文档](/integrations/honeywell))
+([@gjohansson-ST] - [#125248]) ([文档](/home-assistant/integrations/honeywell))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#125248]: https://github.com/home-assistant/core/pull/125248
@@ -825,7 +825,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 如果你正在使用此动作，可能需要调整自动化和脚本以使用有效值。
 
-([@gjohansson-ST] - [#125863]) ([文档](/integrations/humidifier))
+([@gjohansson-ST] - [#125863]) ([文档](/home-assistant/integrations/humidifier))
 
 [@gjohansson-ST]: https://github.com/gjohansson-ST
 [#125863]: https://github.com/home-assistant/core/pull/125863
@@ -836,7 +836,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 之前已弃用的 `nuki_id` 和 `battery_critical` 属性已从 Nuki 实体中移除。如果你在自动化或脚本中使用这些属性，则需要更新它们。
 
-([@steffenrapp] - [#125348]) ([文档](/integrations/nuki))
+([@steffenrapp] - [#125348]) ([文档](/home-assistant/integrations/nuki))
 
 [@steffenrapp]: https://github.com/steffenrapp
 [#125348]: https://github.com/home-assistant/core/pull/125348
@@ -853,7 +853,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 所有其他用户应检查其配置，确认是否使用了已不存在或已被分配到其他设备的 OpenTherm Gateway 实体。
 
-([@mvn23] - [#124869]) ([文档](/integrations/opentherm_gw))
+([@mvn23] - [#124869]) ([文档](/home-assistant/integrations/opentherm_gw))
 
 [@mvn23]: https://github.com/mvn23
 [#124869]: https://github.com/home-assistant/core/pull/124869
@@ -866,7 +866,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 已移除对使用区域、设备或实体作为 ScreenLogic 动作目标的支持。请改为使用 `config_entry` 并指定所需 ScreenLogic 的 `entry_id`。
 
-([@dieselrabbit] - [#123432]) ([文档](/integrations/screenlogic))
+([@dieselrabbit] - [#123432]) ([文档](/home-assistant/integrations/screenlogic))
 
 [@dieselrabbit]: https://github.com/dieselrabbit
 [#123432]: https://github.com/home-assistant/core/pull/123432
@@ -877,7 +877,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 此集成提供的二进制传感器属性已在 Home Assistant 2024.4 中被传感器实体取代。这些已弃用的属性现已被移除。
 
-([@jpbede] - [#125760]) ([文档](/integrations/ping))
+([@jpbede] - [#125760]) ([文档](/home-assistant/integrations/ping))
 
 [@jpbede]: https://github.com/jpbede
 [#125760]: https://github.com/home-assistant/core/pull/125760
@@ -888,7 +888,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 `ring.update` 动作在 2024.4 版本中已被弃用，现已被移除。如需替代方案，请使用 `homeassistant.update_entity`。
 
-([@jpbede] - [#125762]) ([文档](/integrations/ring))
+([@jpbede] - [#125762]) ([文档](/home-assistant/integrations/ring))
 
 [@jpbede]: https://github.com/jpbede
 [#125762]: https://github.com/home-assistant/core/pull/125762
@@ -901,7 +901,7 @@ Home Assistant 拥有一个非常棒的用户社区，大家都非常乐于互�
 
 这些已弃用的动作和实体属性现已被移除。
 
-([@rajlaud] - [#125271]) ([文档](/integrations/squeezebox))
+([@rajlaud] - [#125271]) ([文档](/home-assistant/integrations/squeezebox))
 
 [@rajlaud]: https://github.com/rajlaud
 [#125271]: https://github.com/home-assistant/core/pull/125271
@@ -927,7 +927,7 @@ ThermoWorks Smoke 集成已被禁用，因为它会产生无法解决的依赖�
 
 非常欢迎为修复此冲突做出贡献。
 
-([@edenhaus] - [#125661]) ([文档](/integrations/thermoworks_smoke))
+([@edenhaus] - [#125661]) ([文档](/home-assistant/integrations/thermoworks_smoke))
 
 [@edenhaus]: https://github.com/edenhaus
 [#125661]: https://github.com/home-assistant/core/pull/125661
@@ -940,7 +940,7 @@ Tfiac 集成已被禁用，因为我们无法为其依赖项创建有效的 Pyth
 
 非常欢迎为修复此问题做出贡献。
 
-([@edenhaus] - [#125692]) ([文档](/integrations/tfiac))
+([@edenhaus] - [#125692]) ([文档](/home-assistant/integrations/tfiac))
 
 [@edenhaus]: https://github.com/edenhaus
 [#125692]: https://github.com/home-assistant/core/pull/125692
@@ -956,7 +956,7 @@ Tfiac 集成已被禁用，因为我们无法为其依赖项创建有效的 Pyth
 - 如果你使用 Z-Wave JS UI Docker 容器，至少需要 [`9.16.0`](https://github.com/zwave-js/zwave-js-ui/releases/tag/v9.16.0) 版本。
 - 如果你运行自己的 Docker 容器或使用其他安装方式，则需要将你的 zwave-js-server 实例更新到至少 `1.37.0`。
 
-([@MartinHjelmare] - [#125666]) ([文档](/integrations/zwave_js))
+([@MartinHjelmare] - [#125666]) ([文档](/home-assistant/integrations/zwave_js))
 
 [@MartinHjelmare]: https://github.com/MartinHjelmare
 [#125666]: https://github.com/home-assistant/core/pull/125666
@@ -980,4 +980,4 @@ Tfiac 集成已被禁用，因为我们无法为其依赖项创建有效的 Pyth
 
 ## 所有变更
 
-当然，此版本还包含更多内容。你可以在此处找到所有变更的列表：[Home Assistant Core 2024.10 完整变更日志](/changelogs/core-2024.10)
+当然，此版本还包含更多内容。你可以在此处找到所有变更的列表：[Home Assistant Core 2024.10 完整变更日志](/home-assistant/changelogs/core-2024.10)

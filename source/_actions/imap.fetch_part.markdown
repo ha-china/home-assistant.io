@@ -10,7 +10,7 @@ related_actions:
   - imap.move
 ---
 
-**IMAP：获取消息部分** 动作会从 IMAP 服务器上的电子邮件消息中获取单个部分或附件。使用它可以检索你通过[获取消息](/actions/imap.fetch/)动作或在 `imap_content` 事件数据中找到的特定部分（例如附件）的内容。
+**IMAP：获取消息部分** 动作会从 IMAP 服务器上的电子邮件消息中获取单个部分或附件。使用它可以检索你通过[获取消息](/home-assistant/actions/imap.fetch/)动作或在 `imap_content` 事件数据中找到的特定部分（例如附件）的内容。
 
 {% include actions/ui_header.md %}
 

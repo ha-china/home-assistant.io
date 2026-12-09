@@ -32,7 +32,7 @@ Brightness percentage:
   description: 以百分比表示的目标亮度，其中 0 表示关闭灯光，1 为最低亮度，100 为最高亮度。请设置 Brightness 或 Brightness percentage 之一，不要同时设置两者。
   required: false
 Rate:
-  description: 灯光过渡到新亮度所需的时间（以秒为单位）。UPB 系统会将其四舍五入到最接近的受支持时间。有关如何解释此值，请参见[速率过渡时间](/integrations/upb/#rate-transition-time)。值为 -1 时使用设备默认速率。
+  description: 灯光过渡到新亮度所需的时间（以秒为单位）。UPB 系统会将其四舍五入到最接近的受支持时间。有关如何解释此值，请参见[速率过渡时间](/home-assistant/integrations/upb/#rate-transition-time)。值为 -1 时使用设备默认速率。
   required: false
 {% endoptions_ui %}
 
@@ -70,7 +70,7 @@ rate:
   description: >
     灯光过渡到新亮度所需的时间（以秒为单位）。UPB 系统会将其四舍五入到
     最接近的受支持时间。有关如何解释此值，请参见
-    [速率过渡时间](/integrations/upb/#rate-transition-time)。
+    [速率过渡时间](/home-assistant/integrations/upb/#rate-transition-time)。
     值为 -1 时使用设备默认速率。
   required: false
   type: float

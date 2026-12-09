@@ -19,7 +19,7 @@ related_functions:
 ---
 `label_name` 模板函数根据内部 ID 返回 {% term label %} 在 UI 中显示的名称。Home Assistant 中的每个标签都有一个 ID（例如 energy_monitoring）和一个显示名称（例如 _"Energy Monitoring"_），此函数会将 ID 转换为名称。
 
-这对于构建动态消息和 {% term notifications %} 特别有用。您可以显示自己（或消息接收者）认识的实际名称，而不是显示技术性的标签 ID。例如，在列出应用于 {% term entity %} 或 {% term device %} 的标签时，您可以将 [`labels`](/template-functions/labels/) 返回的每个标签 ID 转换为其名称，从而获得更易读的输出。
+这对于构建动态消息和 {% term notifications %} 特别有用。您可以显示自己（或消息接收者）认识的实际名称，而不是显示技术性的标签 ID。例如，在列出应用于 {% term entity %} 或 {% term device %} 的标签时，您可以将 [`labels`](/home-assistant/template-functions/labels/) 返回的每个标签 ID 转换为其名称，从而获得更易读的输出。
 
 {% include template_functions/usage.md %}
 
@@ -75,7 +75,7 @@ output: "Energy Monitoring"
 
 ### 列出所有标签名称
 
-使用 [`labels`](/template-functions/labels/) 结合 `label_name` 遍历所有标签并显示其名称。
+使用 [`labels`](/home-assistant/template-functions/labels/) 结合 `label_name` 遍历所有标签并显示其名称。
 
 {% example %}
 template: |

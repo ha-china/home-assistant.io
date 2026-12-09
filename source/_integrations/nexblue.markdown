@@ -31,7 +31,7 @@ Password:
 
 ## 本地 Modbus TCP
 
-兼容的 NexBlue 充电桩也可以使用 Home Assistant 内置的 [Modbus](/integrations/modbus/) 集成进行本地配置。这是一个独立的 YAML 配置，不会为 NexBlue 云集成添加本地控制或发现功能。
+兼容的 NexBlue 充电桩也可以使用 Home Assistant 内置的 [Modbus](/home-assistant/integrations/modbus/) 集成进行本地配置。这是一个独立的 YAML 配置，不会为 NexBlue 云集成添加本地控制或发现功能。
 
 有关支持的型号、固件要求、设置说明和配置示例，请参阅 [NexBlue Modbus TCP YAML 示例](https://github.com/NexBlue-AB/home-assistant-nexblue/tree/main/examples/modbus)。
 
@@ -48,7 +48,7 @@ NexBlue 集成为您账户中的每台充电桩提供传感器、二进制传感
 - **充电状态**：当前的充电桩状态，例如准备充电、正在充电、充电完成或等待可用电力。
 - **充电功率**：当前以千瓦（kW）为单位的充电功率。
 - **会话电量**：当前充电会话期间使用的电量，以千瓦时（kWh）为单位。
-- **累计电量**：充电桩输送的总电量，以千瓦时（kWh）为单位。此传感器可用于 [Home Assistant 能源仪表盘](/home-energy-management/)。
+- **累计电量**：充电桩输送的总电量，以千瓦时（kWh）为单位。此传感器可用于 [Home Assistant 能源仪表盘](/home-assistant/home-energy-management/)。
 - **电流和电压**：充电桩上报时 L1、L2 和 L3 的测量值。
 - **最大充电电流**：已配置的最大充电电流。
 - **电缆额定值**和**熔断器**：充电桩上报的电气限制。

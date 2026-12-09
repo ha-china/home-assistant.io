@@ -62,7 +62,7 @@ target_humidity:
   required: false
   type: float
 device_class:
-  description: 设置[设备类别（device class）](/integrations/humidifier/#device-class)，它定义了 `humidifier` 选项中指定的开关被视为加湿器还是除湿器。必须是 `humidifier` 或 `dehumidifier`。
+  description: 设置[设备类别（device class）](/home-assistant/integrations/humidifier/#device-class)，它定义了 `humidifier` 选项中指定的开关被视为加湿器还是除湿器。必须是 `humidifier` 或 `dehumidifier`。
   required: false
   type: string
   default: "humidifier"

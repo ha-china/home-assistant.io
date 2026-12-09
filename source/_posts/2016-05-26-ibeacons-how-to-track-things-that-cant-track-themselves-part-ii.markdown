@@ -12,7 +12,7 @@ og_image: /images/blog/2016-05-ibeacons/keys_device.png
 _本文作者是 Home Assistant 贡献者 [Greg Dowling](https://github.com/pavoni)。_
 
 
-在[第 1 部分](/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better)中，我讨论了如何使用 iBeacons 改善存在检测。在第 2 部分中，我将介绍如何利用 iBeacons 追踪钥匙之类无法自我追踪的物品。
+在[第 1 部分](/home-assistant/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better)中，我讨论了如何使用 iBeacons 改善存在检测。在第 2 部分中，我将介绍如何利用 iBeacons 追踪钥匙之类无法自我追踪的物品。
 
 ### 使用 iBeacons 追踪物品
 在第一部分中，我提到 iBeacons 只会发出 *我在这里* 数据包，我们利用这一点在手机靠近固定信标（beacon）时触发更新。
@@ -26,7 +26,7 @@ _本文作者是 Home Assistant 贡献者 [Greg Dowling](https://github.com/pavo
 因此，如果你把 iBeacon 挂在钥匙上或放在车里，就能追踪它们。
 
 <p class='img'>
-  <img  width='200' src='/images/blog/2016-05-ibeacons/keys_with_beacon.jpg'>
+  <img  width='200' src='/home-assistant/images/blog/2016-05-ibeacons/keys_with_beacon.jpg'>
   这是我的钥匙——上面粘着一个 Estimote Nearable iBeacon。不好看但很有效！
 </p>
 
@@ -41,7 +41,7 @@ OwnTracks 目前仅在 iOS 上支持移动信标。
 信标的设置方式与我们在第 1 部分讨论的相同。唯一的区别是，不要用位置名称（例如 -drive）来命名区域，而要用你想追踪的设备名称（例如 -keys）。记住开头的"-"，它能让连接更可靠。
 
 <p class='img'>
-  <img  width='200' src='/images/blog/2016-04-ibeacons/owntracks_beacon_setup.png'>
+  <img  width='200' src='/home-assistant/images/blog/2016-04-ibeacons/owntracks_beacon_setup.png'>
 </p>
 
 添加 iBeacon 后，你应该能在 OwnTracks 的区域（region）界面上看到它。如果手机能接收到该信标的数据包，OwnTracks 会把相应区域标记为红色。
@@ -49,7 +49,7 @@ OwnTracks 目前仅在 iOS 上支持移动信标。
 因为你为该区域开启了 *共享*（Share），所以当 OwnTracks 看到该信标时，会向 HA 发送一条消息。如果 HA 之前没见过该信标，它会利用这条消息把信标添加为被追踪设备。因此，你应该会看到 HA 中出现一个名为 device_tracker.beacon_[name] 的新设备，其位置将是手机上次看到该信标时所认为的位置。
 
 <p class='img'>
-  <img  width='200' src='/images/blog/2016-05-ibeacons/keys_device.png'>
+  <img  width='200' src='/home-assistant/images/blog/2016-05-ibeacons/keys_device.png'>
 </p>
 
 如果手机在仍处于信标范围内时移动，并向 HA 发送新位置，HA 就会更新该信标的位置。所以，如果你开车外出，就会看到手机和 *device_tracker.beacon_car* 一起移动。
@@ -146,10 +146,10 @@ script:
 较大的 Blue Sense Network 信标似乎比 Estimote 信标更善于保持连接——不过这也许是因为对于无法更换电池的 Estimote 信标，我不太愿意把功率调到最大并缩短发送数据包之间的间隔！
 
 ### 结论
-正如我在[第 1 部分](/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better)中所说，我发现 iBeacons 是改善存在检测的好方法。我还用它们追踪我的汽车和钥匙之类无法自我追踪的设备。
+正如我在[第 1 部分](/home-assistant/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better)中所说，我发现 iBeacons 是改善存在检测的好方法。我还用它们追踪我的汽车和钥匙之类无法自我追踪的设备。
 
 我仍在试验，所以希望能用 iBeacons 做更多事情。我希望这也能鼓励你这样做。如果你这样做了，请分享你的经验。
 
 ### 备注
 
-请参阅[第 1 部分末尾的备注](/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better/#tips)，了解文档相关信息。
+请参阅[第 1 部分末尾的备注](/home-assistant/blog/2016/04/30/ibeacons-part-1-making-presence-detection-work-better/#tips)，了解文档相关信息。

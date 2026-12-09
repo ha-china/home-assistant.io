@@ -33,7 +33,7 @@ Home Assistant 社区精选第 27 期！我们的社区里出现了一些有趣�
 <div style="margin:0 auto; text-align:center">
     <a href="https://github.com/CyrisXD/love-lock-card" target="_blank">
         <img
-            src='/images/blog/2021-06-25-community-highlights/lock.gif'
+            src='/home-assistant/images/blog/2021-06-25-community-highlights/lock.gif'
             alt="Preview of the love lock card"
             style='border: 0;box-shadow: none;width:100%;margin-bottom:15px;'
         />
@@ -78,7 +78,7 @@ Home Assistant 提供了许多处理统计数据的工具，但问题是如何�
 
 你是否使用 Home Assistant 做过一些很棒、有趣、独特、惊艳、鼓舞人心、不寻常或有趣的东西（或看到过别人做的）？
 
-[点击这里向我们发送你的社区精选建议](/suggest-community-highlight)。
+[点击这里向我们发送你的社区精选建议](/home-assistant/suggest-community-highlight)。
 
 另外，别忘了通过社交媒体与我们分享你的作品：
 

@@ -162,7 +162,7 @@ automation: |
 
 #### 解决方案
 
-确保红外发射器对准投影仪的某个 IR 窗口，并且两者之间没有任何东西阻挡。有关更多步骤，请参阅[设备对命令没有响应](/connectivity/infrared/#the-device-does-not-respond-to-commands)。
+确保红外发射器对准投影仪的某个 IR 窗口，并且两者之间没有任何东西阻挡。有关更多步骤，请参阅[设备对命令没有响应](/home-assistant/connectivity/infrared/#the-device-does-not-respond-to-commands)。
 
 {% enddetails %}
 
@@ -213,7 +213,7 @@ Home Assistant 发送了关闭命令，但投影仪保持开启或显示确认�
 #### 解决方案
 
 1. 确保你在设置过程中选择了红外接收器。
-2. 检查按下遥控器按钮时红外接收器实体是否更新。如果没有，请参阅[红外接收器无法拾取信号](/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals)。
+2. 检查按下遥控器按钮时红外接收器实体是否更新。如果没有，请参阅[红外接收器无法拾取信号](/home-assistant/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals)。
 3. 请记住，在预热或冷却期间捕获的命令会被忽略。
 
 {% enddetails %}

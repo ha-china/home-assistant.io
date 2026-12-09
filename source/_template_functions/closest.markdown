@@ -88,7 +88,7 @@ output: Phone
 
 ### 显示谁离家最近及其距离
 
-将 `closest` 与 [`distance`](/template-functions/distance/) 结合使用，可同时显示谁最近以及他们有多远。
+将 `closest` 与 [`distance`](/home-assistant/template-functions/distance/) 结合使用，可同时显示谁最近以及他们有多远。
 
 {% example %}
 template: |

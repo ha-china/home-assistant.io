@@ -132,7 +132,7 @@ mode: single
 
 ## 数据更新
 
-此集成每 20 秒 {% term polling polls %} 一次您的 **pyLoad** 实例。如果您希望使用不同的更新频率，可以定义**自定义轮询间隔** — 详情请参阅[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
+此集成每 20 秒 {% term polling polls %} 一次您的 **pyLoad** 实例。如果您希望使用不同的更新频率，可以定义**自定义轮询间隔** — 详情请参阅[定义自定义轮询间隔](/home-assistant/common-tasks/general/#defining-a-custom-polling-interval)。
 
 ## 已知限制
 
@@ -141,7 +141,7 @@ mode: single
 
 ## 故障排除
 
-无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，一旦问题再次出现，立即停止调试日志（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
+无论如何，在报告问题时，请启用[调试日志](/home-assistant/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，一旦问题再次出现，立即停止调试日志（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/home-assistant/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
 ## 移除集成
 

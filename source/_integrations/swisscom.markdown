@@ -58,7 +58,7 @@ Password:
 - IP 地址
 - MAC 地址
 
-您可以使用这些实体来追踪家中人员的在线状态。有关如何将追踪的设备分配给人员的更多信息，请参阅[设备追踪器集成页面](/integrations/device_tracker/)。
+您可以使用这些实体来追踪家中人员的在线状态。有关如何将追踪的设备分配给人员的更多信息，请参阅[设备追踪器集成页面](/home-assistant/integrations/device_tracker/)。
 
 ## 数据更新
 
