@@ -591,7 +591,7 @@ zwa-2:
       ship_to: 北美洲
       url: https://apolloautomation.com/products/home-assistant-connect-zwa-2
       logo: /images/distributors/apollo.webp
-- name: CloudFree
+    - name: CloudFree
       ship_from: 美国
       ship_to: 北美
       url: https://cloudfree.shop/products/home-assistant-connect-zwa-2
@@ -1173,5 +1173,5 @@ aux-2:
     - name: Smarthomes
       ship_from: 南非
       ship_to: 非洲
-url: https://smart-homes.co.za/products/home-assistant-connect-aux-3
+      url: https://smart-homes.co.za/products/home-assistant-connect-aux-3
       logo: /images/distributors/smarthomes.webp

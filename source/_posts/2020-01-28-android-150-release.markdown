@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant Companion for Android 1.5.0"
-description: "Today we're releasing a big update for our Android companion app including widgets, fullscreen and Android TV support."
+title: "适用于 Android 的 Home Assistant 伴侣应用 1.5.0"
+description: "今天我们为 Android 伴侣应用发布了一次重大更新，新增小组件、全屏显示以及 Android TV 支持。"
 date: 2020-01-28 00:00:00
 date_formatted: "January 28, 2020"
 author: Paulus Schoutsen

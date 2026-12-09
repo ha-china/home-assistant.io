@@ -1,0 +1,44 @@
+511 file(s) with English frontmatter values
+511 left to fix (rest done in previous runs)
+progress: 10 fixed, 500 left
+progress: 20 fixed, 490 left
+progress: 30 fixed, 480 left
+progress: 40 fixed, 470 left
+progress: 50 fixed, 460 left
+progress: 60 fixed, 450 left
+progress: 70 fixed, 438 left
+progress: 80 fixed, 427 left
+progress: 90 fixed, 417 left
+progress: 100 fixed, 407 left
+progress: 110 fixed, 397 left
+progress: 120 fixed, 387 left
+progress: 130 fixed, 375 left
+progress: 140 fixed, 365 left
+progress: 150 fixed, 355 left
+progress: 160 fixed, 345 left
+progress: 170 fixed, 335 left
+progress: 180 fixed, 325 left
+progress: 190 fixed, 315 left
+progress: 200 fixed, 305 left
+progress: 210 fixed, 295 left
+progress: 220 fixed, 285 left
+progress: 230 fixed, 275 left
+progress: 240 fixed, 265 left
+progress: 250 fixed, 255 left
+progress: 260 fixed, 245 left
+progress: 270 fixed, 235 left
+progress: 280 fixed, 225 left
+progress: 290 fixed, 215 left
+progress: 300 fixed, 205 left
+progress: 310 fixed, 195 left
+progress: 320 fixed, 185 left
+progress: 330 fixed, 175 left
+progress: 340 fixed, 165 left
+progress: 350 fixed, 155 left
+progress: 360 fixed, 145 left
+progress: 370 fixed, 135 left
+progress: 380 fixed, 125 left
+progress: 390 fixed, 115 left
+  ! 2024-11-18-event-wrapup-github-universe-24.markdown round 1: empty content — retry in 30s
+progress: 400 fixed, 105 left
+progress: 410 fixed, 95 left

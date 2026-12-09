@@ -1,6 +1,6 @@
 ---
 title: "Dashboards"
-description: "Learn what a Home Assistant dashboard is made of, from the sidebar and toolbar to views, badges, sections, and cards, and build your own dashboard with drag and drop."
+description: "了解 Home Assistant 仪表盘的构成，从侧边栏和工具栏到视图、徽章、分区和卡片，并通过拖放构建您自己的仪表盘。"
 related:
   - docs: /integrations/entity/
     title: 仪表盘主题

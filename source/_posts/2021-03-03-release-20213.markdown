@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2021.3: My Oh My"
-description: "Introducing My Home Assistant, a new UI for service calls, 100% Fans, Z-Wave JS updates and Supervisor updates."
+description: "介绍 My Home Assistant：全新的服务调用 UI、100% Fans、Z-Wave JS 更新与 Supervisor 更新。"
 date: 2021-03-03 00:00:00
 date_formatted: "March 3, 2021"
 author: Franck Nijhof

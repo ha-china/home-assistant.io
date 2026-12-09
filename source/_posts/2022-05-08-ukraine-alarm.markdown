@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2022.5.3: Ukraine Alarm integration, get alerted for attacks by air or artillery"
-description: "A special release of Home Assistant to make the new Ukraine Alarm integration available."
+title: "2022.5.3：Ukraine Alarm 集成，获取空袭或炮击警报"
+description: "Home Assistant 特别版本，提供全新的 Ukraine Alarm 集成。"
 date: 2022-05-08 00:00:00
 date_formatted: "May 08, 2022"
 author: Paulus Schoutsen

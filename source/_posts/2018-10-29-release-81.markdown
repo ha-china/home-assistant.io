@@ -1,6 +1,6 @@
 ---
-title: "0.81: new Lovelace cards, LG soundbars, Dyson fans, Elk-M1"
-description: "Epic new release full of goodies build by over a hundred contributors."
+title: "0.81：全新 Lovelace 卡片、LG 回音壁、Dyson 风扇、Elk-M1"
+description: "史诗级新版本，满满干货，由一百多位贡献者共同打造。"
 date: 2018-10-26 00:01:00
 date_formatted: "October 26, 2018"
 author: Tinkerer

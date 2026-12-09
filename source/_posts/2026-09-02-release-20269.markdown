@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2026.9: There's room on this bus"
-description: "Home Assistant Link gets clearer login visibility and a friendlier signup flow, the Security dashboard gains active alerts and favorites, Activity now explains why something changed, Matter gets its own network map, Modbus integrations learn to share a connection, charts become accessible by keyboard and sound, and 13 new integrations!"
+title: "2026.9：这辆巴士还有空位"
+description: "Home Assistant Link 的登录可见性更清晰，注册流程也更加友好；Security 仪表盘新增活动警报和收藏功能；Activity 现在会解释变化的原因；Matter 拥有了专属网络地图；Modbus 集成学会了共享连接；图表支持键盘和声音无障碍访问；此外还有 13 个全新集成！"
 date: 2026-09-02 00:00:00
 date_formatted: "September 2, 2026"
 author: Franck Nijhof

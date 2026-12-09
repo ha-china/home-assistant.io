@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Voice Assistant Contest - Let's build and win some prizes!"
-description: "We are organizing a voice assistant contest between the 17th of January and the 10th of March. You can win some Home Assistant Green, some Home Assistant SkyConnect, and a chance to be on a livestream with us to talk about your creation."
+title: "语音助手大赛——一起来动手制作，赢取奖品吧！"
+description: "我们将于1月17日至3月10日期间举办一场语音助手大赛。你有机会赢得 Home Assistant Green、Home Assistant SkyConnect，以及与我们一同直播、分享你的作品的机会。"
 date: 2024-01-17 00:00:01
 date_formatted: "January 17, 2024"
 author: Jean-Loïc Pouffier

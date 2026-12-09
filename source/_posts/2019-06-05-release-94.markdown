@@ -1,6 +1,6 @@
 ---
-title: "0.94: SmartHab, Watson TTS, Azure Event Hub"
-description: "Onboarding: This is the first release that can be installed and configured without touching a text editor!"
+title: "0.94：SmartHab、Watson TTS、Azure Event Hub"
+description: "入门引导：这是首个无需使用文本编辑器即可完成安装和配置的版本！"
 date: 2019-06-05 04:11:03
 date_formatted: "June 5, 2019"
 author: Paulus Schoutsen

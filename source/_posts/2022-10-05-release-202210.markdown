@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2022.10: All over the place"
-description: "Bluetooth proxies supporting active connections, subviews for your dashboards, YAML automations in the UI editor, export data to Google Sheets, and iBeacons for your trash."
+title: "2022.10：遍地开花"
+description: "支持主动连接的 Bluetooth 代理、仪表盘子视图、UI 编辑器中的 YAML 自动化、将数据导出到 Google Sheets，以及用于垃圾桶的 iBeacon。"
 date: 2022-10-05 00:00:00
 date_formatted: "October 5 2022"
 author: Franck Nijhof

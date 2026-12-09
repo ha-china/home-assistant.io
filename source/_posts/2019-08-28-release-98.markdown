@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.98: Improved entity management, options and Home Assistant Alerts"
-description: "Lots of small tweaks left and right to streamline the experience."
+title: "0.98：改进实体管理、选项与 Home Assistant 警报"
+description: "各处进行了许多小调整，让使用体验更加流畅。"
 date: 2019-08-28 01:11:03
 date_formatted: "August 28, 2019"
 author: Paulus Schoutsen

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Companion app for iOS 2023.12: Let’s go!"
-description: "Bruno Pantaleão has joined Nabu Casa as an iOS engineer and will work on improving the experience of the Companion App for iOS users. 2023.12 brings us Apple Thread credentials sharing, a new WatchOS icon, a **Select All** scene toggle, and a **What’s New** link."
+title: "iOS 伴侣应用 2023.12：出发！"
+description: "Bruno Pantaleão 已加入 Nabu Casa，担任 iOS 工程师，将致力于提升 iOS 用户使用伴侣应用的体验。2023.12 为我们带来了 Apple Thread 凭据共享、全新的 WatchOS 图标、**全选**场景切换开关，以及**新功能**链接。"
 date: 2023-12-27 00:00:02
 date_formatted: "December 27, 2023"
 author: Bruno Pantaleão

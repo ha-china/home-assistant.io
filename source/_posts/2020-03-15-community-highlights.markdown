@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 5th edition"
-description: "DIY Smart key holder, Marine aquariums and Live energy consumption"
+title: "社区精选：第五期"
+description: "DIY 智能钥匙架、海水水族箱和实时能耗"
 date: 2020-03-15 00:00:00
 date_formatted: "March 15, 2020"
 author: Franck Nijhof

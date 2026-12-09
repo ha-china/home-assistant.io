@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate Fully Kiosk Browser with Home Assistant
+description: "将 Fully Kiosk Browser 与 Home Assistant 集成的说明"
 ha_release: 2022.9
 ha_domain: fully_kiosk
 ---

@@ -1,8 +1,8 @@
 ---
-title: "Alarm triggered"
+title: "警报已触发"
 trigger: alarm_control_panel.triggered
 domain: alarm_control_panel
-description: "Triggers when one or more alarms become triggered."
+description: "当一个或多个警报被触发时触发。"
 related_triggers:
   - alarm_control_panel.disarmed
   - alarm_control_panel.armed

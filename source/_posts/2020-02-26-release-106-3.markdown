@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.106.3: Coronavirus integration (COVID-19), track the outbreak"
-description: "A special release of Home Assistant, adding the Coronavirus integration (COVID-19)."
+title: "0.106.3：冠状病毒集成（COVID-19），追踪疫情"
+description: "Home Assistant 特别版本，新增冠状病毒（COVID-19）集成。"
 date: 2020-03-02 00:00:00
 date_formatted: "March 02, 2020"
 author: Franck Nijhof

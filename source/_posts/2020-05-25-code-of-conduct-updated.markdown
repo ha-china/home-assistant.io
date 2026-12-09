@@ -1,6 +1,6 @@
 ---
 title: "Home Assistant Code of Conduct 2.0"
-description: "The Home Assistant Code of Conduct has been updated, protecting our community now and into the future."
+description: "Home Assistant 行为准则已更新，从现在到未来持续守护我们的社区。"
 date: 2020-05-25 00:00:00
 date_formatted: "May 25, 2020"
 author: Franck Nijhof

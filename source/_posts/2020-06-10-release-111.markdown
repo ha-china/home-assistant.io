@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.111: Frontend loaded sooner, Elexa Guardian, Unify Circuit, Acmeda"
-description: "0.111: This releases starts the frontend sooner, lots of stability improvements, Elexa Guardian, Unify Circuit, Acmeda"
+title: "0.111：前端加载更早，Elexa Guardian、Unify Circuit、Acmeda"
+description: "0.111：此版本更早启动前端，包含大量稳定性改进，Elexa Guardian、Unify Circuit、Acmeda"
 date: 2020-06-10 00:00:00
 date_formatted: "June 10, 2020"
 author: Franck Nijhof

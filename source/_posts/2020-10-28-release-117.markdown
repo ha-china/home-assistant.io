@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.117: Quick Bar, compact header, a YAML editor, XBox and Template types"
-description: "A quick navigation/search bar accessible anywhere, a compact header built-in, edit your full script/automation YAML in the UI, Counter & Timer Helpers and a beta change to templates"
+title: "0.117：快速栏、紧凑页眉、YAML 编辑器、XBox 与模板类型"
+description: "随处可用的快速导航/搜索栏、内置紧凑页眉、在 UI 中编辑完整的脚本/自动化 YAML、计数器与计时器助手，以及模板的 Beta 版变更"
 date: 2020-10-28 00:00:00
 date_formatted: "October 28, 2020"
 author: Franck Nijhof

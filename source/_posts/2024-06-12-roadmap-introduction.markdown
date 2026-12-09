@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "A roadmap for Home Assistant"
-description: "Learn more about what we came up with the roadmap, what it entails, and how you can build upon it together!"
+title: "Home Assistant 发展路线图"
+description: "了解我们制定路线图的初衷、路线图的具体内容，以及你如何与我们一起共同构建！"
 date: 2024-06-12 00:00:00
 date_formatted: "June 12, 2024"
 author: Madelena Mak

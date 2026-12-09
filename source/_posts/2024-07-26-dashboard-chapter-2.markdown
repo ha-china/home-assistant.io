@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Dashboard chapter 2: Let’s redesign the cards together!"
-description: "We have been steadily shipping updates to our new dashboard design every month, and we would like our community of contributors to get involved!"
+title: "仪表盘第二章：让我们一起重新设计卡片吧！"
+description: "我们每个月都在持续发布新仪表盘设计的更新，希望我们的贡献者社区能够参与其中！"
 date: 2024-07-26 00:00:00
 date_formatted: "July 26, 2024"
 updated: 2026-11-24 00:00:00

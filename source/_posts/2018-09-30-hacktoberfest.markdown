@@ -1,6 +1,6 @@
 ---
 title: "Participating in Hacktoberfest"
-description: "Home Assistant will be participating in Hacktoberfest to help people to get started with Open Source."
+description: "Home Assistant 将参与 Hacktoberfest，帮助人们入门开源。"
 date: 2018-09-30 08:00:00 +0000
 date_formatted: "September 30, 2018"
 author: Fabian Affolter

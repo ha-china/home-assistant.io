@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 18th edition"
-description: "Pause a movie with a blueprint, get started with the EV Charger Card and an update from the internship regarding Home Assistant Energy!"
+title: "社区亮点：第18期"
+description: "使用蓝图暂停电影，EV Charger Card 入门，以及实习项目关于 Home Assistant Energy 的最新进展！"
 date: 2021-04-23 00:00:00
 date_formatted: "April 23, 2021"
 author: Klaas Schoute

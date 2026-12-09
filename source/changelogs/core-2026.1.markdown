@@ -1,6 +1,6 @@
 ---
-title: Full changelog for Home Assistant 2026.1
-description: Detailed changelog for the Home Assistant 2026.1 release
+title: "Home Assistant 2026.1 完整更新日志"
+description: "Home Assistant 2026.1 版本的详细更新日志"
 replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 ---
 以下是 Home Assistant 2026.1 版本中包含的所有更改。

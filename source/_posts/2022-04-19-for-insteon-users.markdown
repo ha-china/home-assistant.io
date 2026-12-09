@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Hey Insteon users!"
-description: "Collection of latest information to help Insteon users transition to Home Assistant."
+title: "嘿，Insteon 用户们！"
+description: "汇集最新信息，帮助 Insteon 用户迁移到 Home Assistant。"
 date: 2022-04-19 00:00:00
 date_formatted: "April 19, 2022"
 author: Paulus Schoutsen

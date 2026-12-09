@@ -1,6 +1,6 @@
 ---
-title: "When will there be an official Home Assistant for Android app???"
-description: "Announcing Home Assistant Companion for Android"
+title: "什么时候才会有官方的 Home Assistant Android 应用？？？"
+description: "Home Assistant Companion for Android 正式发布"
 date: 2019-04-01 00:01:00
 date_formatted: "April 1, 2019"
 author: Robbie Trencheny

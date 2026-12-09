@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2022.5: Streamlining settings"
-description: "Streamlining the settings menu, an Insteon control panel, lots of new features for automations and scripts, and much more!"
+title: "2022.5：精简设置"
+description: "精简设置菜单、新增 Insteon 控制面板、为自动化和脚本带来大量新功能，还有更多精彩内容！"
 date: 2022-05-04 00:00:00
 date_formatted: "May 04, 2022"
 author: Franck Nijhof

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant collaborates with KNX"
-description: "Home Assistant collaborates with KNX"
+title: "Home Assistant 携手 KNX"
+description: "Home Assistant 携手 KNX"
 date: 2023-06-27 00:00:00
 date_formatted: "June 27, 2023"
 author: Uwe Bernitt

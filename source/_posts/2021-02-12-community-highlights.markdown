@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 8th edition"
-description: "Control your home with a StreamDeck, updates to ESPHome and a vintage project."
+title: "社区亮点：第 8 期"
+description: "用 StreamDeck 控制你的家、ESPHome 的更新以及一个复古项目。"
 date: 2021-02-12 00:00:00
 date_formatted: "February 12, 2021"
 author: Klaas Schoute

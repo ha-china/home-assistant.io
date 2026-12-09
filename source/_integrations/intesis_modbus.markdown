@@ -1,5 +1,5 @@
 ---
-title: Intesis Modbus
+title: "Intesis Modbus"
 description: 有关如何将连接到 Intesis Modbus 网关的空调集成到 Home Assistant 的说明。
 ha_release: 2026.12
 ha_domain: intesis_modbus

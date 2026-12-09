@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "HELTUN joins Works with Home Assistant"
-description: "HELTUN join the Works with Home Assistant partner program as a Z-Wave partner."
+title: "HELTUN 加入 Works with Home Assistant"
+description: "HELTUN 以 Z-Wave 合作伙伴身份加入 Works with Home Assistant 合作伙伴计划。"
 date: 2023-03-03 00:00:00
 date_formatted: "March 3rd, 2023"
 author: Uwe Bernitt

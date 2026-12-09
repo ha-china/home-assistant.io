@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Sensereo joins Works with Home Assistant"
-description: "Sensereo joins Works with Home Assistant, bringing smoke and CO alarms that are locally controlled, cloud-free, and built to work when you need them most."
+title: "Sensereo 加入 Works with Home Assistant"
+description: "Sensereo 加入 Works with Home Assistant，带来本地控制、无云端依赖的烟雾和 CO 报警器，在您最需要的时候依然可靠工作。"
 date: 2026-05-28 00:00:01
 date_formatted: "May 28, 2026"
 author: Miranda Bishop

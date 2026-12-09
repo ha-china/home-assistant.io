@@ -825,7 +825,7 @@ demos:
       features:
         - type: target-temperature
           style: slider
-feature_timer_actions:
+  feature_timer_actions:
     - type: tile
       entity: timer.laundry
       grid_options:

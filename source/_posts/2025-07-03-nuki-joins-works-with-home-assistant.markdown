@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Nuki joins Works with Home Assistant"
-description: "Three new lock types are joining, all certified by our team to provide the best experience possible with Home Assistant"
+title: "Nuki 加入 Works with Home Assistant"
+description: "三种新型锁具即将加入，均经过我们团队认证，为您带来与 Home Assistant 搭配使用的最佳体验"
 date: 2025-07-03 00:00:01
 date_formatted: "July 3, 2025"
 author: Miranda Bishop

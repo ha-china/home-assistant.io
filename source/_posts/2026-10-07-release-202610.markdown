@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2026.10: You are here 📍"
-description: "A whole new map with redesigned markers and an overview of where everyone's been, a profile page that's yours, trigger IDs anyone can use, dashboard visibility that speaks the same language as automations, a panel for your Modbus connections, one-click AI connections, and 15 new integrations!"
+title: "2026.10：你在这里 📍"
+description: "全新地图带来重新设计的标记和所有人行踪概览，专属于你的个人资料页面，人人可用的触发器 ID，与自动化使用同一套语言的仪表盘可见性，Modbus 连接专属面板，一键 AI 连接，还有 15 个新集成！"
 date: 2026-10-07 00:00:00
 date_formatted: "October 7, 2026"
 author: Franck Nijhof

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2023.3: Dialogs!"
-description: "A brand new restart dialog, ask Assist about the state of your home, amazing new dialogs for lights and switches, Thread & Matter updates, control the precision of your sensors, and Python 3.11 support."
+description: "全新的重启对话框，向 Assist 询问家中状态，灯光和开关的惊艳新对话框，Thread 和 Matter 更新，控制传感器精度，以及 Python 3.11 支持。"
 date: 2023-03-01 00:00:00
 date_formatted: "March 1, 2023"
 author: Franck Nijhof

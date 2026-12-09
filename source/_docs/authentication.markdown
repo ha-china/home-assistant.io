@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-description: "Overview of Home Assistant user accounts, Nabu Casa accounts, login screens, and password management."
+description: "Home Assistant 用户账户、Nabu Casa 账户、登录界面与密码管理概述。"
 
 related:
   - docs: /docs/configuration/user-configuration/

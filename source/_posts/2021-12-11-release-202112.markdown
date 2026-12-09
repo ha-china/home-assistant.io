@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2021.12: New configuration menu, the button entity, and gorgeous area cards!"
-description: "A revamped config menu, Z-Wave SmartStart, lovely Area cards, the button entity, local only users, and blueprint scripts."
+title: "2021.12：全新配置菜单、按钮实体和精美的区域卡片！"
+description: "焕然一新的配置菜单、Z-Wave SmartStart、精美的区域卡片、按钮实体、仅限本地用户以及蓝图脚本。"
 date: 2021-12-11 00:00:00
 date_formatted: "December 11, 2021"
 author: Franck Nijhof

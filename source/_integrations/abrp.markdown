@@ -1,5 +1,5 @@
 ---
-title: A Better Routeplanner (ABRP)
+title: "A Better Routeplanner（ABRP）"
 description: 有关如何将 A Better Routeplanner 与 Home Assistant 集成的说明。
 ha_categories:
   - vehicles_transport.cars_evs

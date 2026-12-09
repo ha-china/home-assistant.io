@@ -1,6 +1,6 @@
 ---
-title: "0.73: Preview version new user system, Rachio cloud push and Lovelace goes wild"
-description: "Summer is here and that means fresh new goodies for all of you."
+title: "0.73：预览版全新用户系统、Rachio 云端推送，以及 Lovelace 大放异彩"
+description: "夏天到了，这意味着又为大家带来了全新的好东西。"
 date: 2018-07-06 00:01:00
 date_formatted: "July 6, 2018"
 author: Paulus Schoutsen

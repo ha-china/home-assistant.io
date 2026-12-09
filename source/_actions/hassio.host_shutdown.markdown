@@ -1,8 +1,8 @@
 ---
-title: "Power off the host system"
+title: "关闭主机系统电源"
 action: hassio.host_shutdown
 domain: hassio
-description: "Powers off the host system."
+description: "关闭主机系统电源。"
 related_actions:
   - hassio.host_reboot
 related:

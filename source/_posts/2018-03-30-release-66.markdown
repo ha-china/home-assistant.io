@@ -1,6 +1,6 @@
 ---
-title: "0.66: VeSync switches, HomematicIP, and a group cover."
-description: "Fabulous release 0.66 has landed! Tons of fixes, improvements and joy."
+title: "0.66：VeSync 开关、HomematicIP 和群组窗帘。"
+description: "精彩的 0.66 版本已经发布！大量修复、改进与喜悦。"
 date: 2018-03-30 00:01:00
 date_formatted: "March 30, 2018"
 author: Paulus Schoutsen

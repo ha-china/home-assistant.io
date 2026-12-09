@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2 million homes strong: State of the Open Home 2025"
-description: "We celebrate the biggest moments of 2025, the community, and look forward to what’s next."
+title: "200万家庭的强大力量：2025年开放之家现状"
+description: "我们庆祝2025年最精彩的时刻，致敬社区，并展望未来的发展。"
 date: 2025-04-16 00:00:01
 date_formatted: "April 16, 2025"
 updated: 2026-11-24 00:00:00

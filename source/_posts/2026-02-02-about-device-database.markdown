@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "How we’ll build the device database, together"
-description: "We're building a device database to help everyone make better choices for their smart home. Discover our plans and how you can help shape them."
+title: "我们将如何携手共建设备数据库"
+description: "我们正在构建一个设备数据库，帮助每个人为自己的智能家居做出更好的选择。了解我们的计划，以及你如何参与其中、共同塑造。"
 date: 2026-02-02 00:00:00
 date_formatted: "February 2, 2026"
 author: Matthias Kerstner

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2026.3: A clean sweep"
-description: "Area cleaning for your vacuum, continue on error in the automation editor, Energy dashboard gains real-time badges and a Water Sankey chart, Android phones become voice satellites with wake word detection, and 18 new integrations from the community!"
+title: "2026.3：大扫除"
+description: "扫地机器人支持区域清扫，自动化编辑器支持出错后继续，能源面板新增实时徽章和用水桑基图，Android 手机化身语音卫星并支持唤醒词检测，还有来自社区的 18 个新集成！"
 date: 2026-03-04 00:00:00
 date_formatted: "March 4, 2026"
 author: Franck Nijhof

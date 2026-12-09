@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "The Matter upgrade you’ve been waiting for"
-description: "Matter support in Home Assistant just got faster, more stable, and more capable than ever 🎉. See what's changed and why it's a big deal for your smart home."
+title: "你期待已久的 Matter 升级"
+description: "Home Assistant 的 Matter 支持变得比以往更快、更稳定、更强大 🎉。了解有哪些变化，以及为什么这对你的智能家居意义重大。"
 date: 2026-06-23 00:00:00
 date_formatted: "June 23, 2026"
 author: Ingo Fischer

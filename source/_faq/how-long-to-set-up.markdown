@@ -1,6 +1,6 @@
 ---
-title: "How long does it take to set up Home Assistant?"
-description: "With Home Assistant Green, the basic setup takes about 15 minutes from unboxing to first device. Adding a few more devices and a dashboard takes another 30 to 60 minutes."
+title: "设置 Home Assistant 需要多长时间？"
+description: "使用 Home Assistant Green，从开箱到连接第一台设备，基础设置大约需要 15 分钟。再添加几个设备和一个仪表盘还需要 30 到 60 分钟。"
 ha_category: About Home Assistant
 ---
 最快的入门方式是使用 [Home Assistant Green](/green/)，这是官方的即插即用智能家居集线器。基本设置大约需要 15 分钟：将其插入电源，连接到您的网络，然后在浏览器中完成入门向导。

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2026.6: Pick a card, any card"
-description: "A friendlier card picker for dashboards, infrared devices that now also listen, live condition tests and target counts in the automation editor, Z-Wave smart lock credential management, a refreshed Apps page, and 16 new integrations!"
+title: "2026.6：任选一张卡片，哪张都行"
+description: "更友好的仪表盘卡片选择器、现在也能\"聆听\"的红外设备、自动化编辑器中的实时条件测试与目标计数、Z-Wave 智能锁凭据管理、焕然一新的 Apps 页面，以及 16 个新集成！"
 date: 2026-06-03 00:00:00
 date_formatted: "June 3, 2026"
 author: Franck Nijhof

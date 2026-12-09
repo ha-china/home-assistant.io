@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "ubisys joins Works with Home Assistant"
-description: "Explore certified Zigbee hardware from ubisys, our newest Works with Home Assistant partner. Sustainable retrofit solutions for switches, energy, and heating."
+title: "ubisys 加入 Works with Home Assistant"
+description: "探索来自 ubisys 的认证 Zigbee 硬件，ubisys 是我们最新的 Works with Home Assistant 合作伙伴。为开关、能源和供暖提供可持续的改造解决方案。"
 date: 2026-04-23 00:00:01
 date_formatted: "April 23, 2026"
 author: Miranda Bishop

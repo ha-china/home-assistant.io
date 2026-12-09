@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.118: Grid and logbook cards, quick navigation, native template types"
-description: "New Grid & Logbook Lovelace cards, navigate around using the Quick bar, Shelly now support live push updates, Header & Footer editors and Nest thermostat support returns!"
+title: "0.118：网格和日志卡片、快速导航、原生模板类型"
+description: "全新的 Grid 和 Logbook Lovelace 卡片，使用 Quick bar 快速导航，Shelly 现已支持实时推送更新，还有标题与页脚编辑器以及回归的 Nest 恒温器支持！"
 date: 2020-11-18 00:00:00
 date_formatted: "November 18, 2020"
 author: Franck Nijhof

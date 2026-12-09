@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Event wrap-up - GitHub Universe '24"
-description: "Home Assistant had pretty huge presence at this year's GitHub Universe, and here are the highlights"
+title: "活动回顾：GitHub Universe '24"
+description: "Home Assistant 在今年的 GitHub Universe 上声势浩大，以下是精彩亮点"
 date: 2024-11-18 00:00:00
 date_formatted: "November 18, 2024"
 author: Missy Quarry

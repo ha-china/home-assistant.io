@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.114: Dark mode, Open Z-Wave progress and more automation & scripts"
-description: "Introducing Dark mode and color picking for themes, Open Z-Wave is taking a leap forward and general performance, automations & script improvements"
+title: "0.114：深色模式、Open Z-Wave 进展以及更多自动化与脚本"
+description: "推出深色模式和主题颜色选择，Open Z-Wave 迈出了一大步，同时带来整体性能、自动化与脚本的改进"
 date: 2020-08-12 00:00:00
 date_formatted: "August 12, 2020"
 author: Franck Nijhof

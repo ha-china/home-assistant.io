@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2025.7: That's the question"
-description: "Assist can now ask you questions! Enjoy the completely redesigned Area card with flexible layouts, the birth of integration sub-entries, full-screen code editors for better YAML and template editing, an overhauled integration page, and the improved Areas dashboard overview. Of course, tons of quality-of-life improvements!"
+title: "2025.7：这就是问题所在"
+description: "Assist 现在可以向你提问了！享受全新设计、布局灵活的区域卡片，见证集成子条目的诞生，体验让 YAML 和模板编辑更出色的全屏代码编辑器，还有全面改版的集成页面和焕然一新的区域仪表板总览。当然，还有大量提升使用体验的改进！"
 date: 2025-07-02 00:00:00
 date_formatted: "July 2, 2025"
 author: Franck Nijhof

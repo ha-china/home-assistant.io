@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "AirGradient joins Works with Home Assistant"
-description: "They bring indoor and outdoor air quality monitors to the program."
+title: "AirGradient 加入 Works with Home Assistant 计划"
+description: "他们为该计划带来了室内和室外空气质量监测仪。"
 date: 2025-08-21 00:00:01
 date_formatted: "August 21, 2025"
 author: Miranda Bishop

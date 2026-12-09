@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Removal of MyQ integration"
-description: "Why the MyQ integration will be removed in Home Assistant 2023.12"
+title: "移除 MyQ 集成"
+description: "为什么 MyQ 集成将在 Home Assistant 2023.12 中被移除"
 date: 2023-11-06 00:00:00
 date_formatted: "November 6, 2023"
 author: Paulus Schoutsen

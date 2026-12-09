@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant for everyone"
-description: "Make it easier. We're making Home Assistant easier to use, configure and contribute to."
+title: "人人可用的 Home Assistant"
+description: "让它更简单。我们正在让 Home Assistant 更易于使用、配置和参与贡献。"
 date: 2019-12-01 00:01:00
 date_formatted: "December 1, 2019"
 author: Paulus Schoutsen

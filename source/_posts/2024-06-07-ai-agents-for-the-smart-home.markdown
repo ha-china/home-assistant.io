@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "AI agents for the smart home"
-description: "AI is all the hype and everyone is adding it to everything. We did our research and decided to focus on enabling experimentation."
+title: "面向智能家居的 AI 智能体"
+description: "AI 风头正劲，人人都在把它加进各种东西。我们做了调研，决定专注于支持实验探索。"
 date: 2024-06-07 00:00:01
 date_formatted: "June 7, 2024"
 author: Paulus Schoutsen

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Disclosure: security vulnerabilities in custom integrations HACS, Dwains Dashboard, Font Awesome and others"
-description: "Update your Home Assistant instance as soon as possible."
+title: "安全披露：自定义集成 HACS、Dwains Dashboard、Font Awesome 等存在安全漏洞"
+description: "请尽快更新你的 Home Assistant 实例。"
 date: 2021-01-22 00:00:00
 date_formatted: "January 22, 2021"
 updated: 2026-11-24 00:00:00

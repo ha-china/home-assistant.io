@@ -1,5 +1,5 @@
 ---
-title: "Alarm arm vacation"
+title: "警报度假设防"
 action: elkm1.alarm_arm_vacation
 domain: elkm1
 description: "以度假模式布防 Elk-M1 区域。"

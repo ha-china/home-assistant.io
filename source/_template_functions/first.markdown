@@ -1,7 +1,7 @@
 ---
-title: "Get first item: first"
+title: "获取第一项：first"
 function_name: "first"
-description: "Returns the first item of a list or the first character of a string."
+description: "返回列表的第一项或字符串的第一个字符。"
 available_as:
   - filter
 category: collection

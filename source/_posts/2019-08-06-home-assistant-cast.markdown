@@ -1,6 +1,6 @@
 ---
 title: "Home Assistant Cast"
-description: "Show Home Assistant on a Chromecast or Google Assistant device with screen."
+description: "在 Chromecast 或带屏幕的 Google Assistant 设备上显示 Home Assistant。"
 date: 2019-08-06 01:11:03
 date_formatted: "August 6, 2019"
 author: Paulus Schoutsen

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "A Home-Approved Dashboard chapter 1: Drag-and-drop, Sections view, and a new grid system design!"
-description: "Wow! At long last!! The stars have aligned, and our experimental drag-and-drop feature for dashboards is finally here!"
+title: "官方认证的仪表板第一章：拖放、Sections 视图与全新网格系统设计！"
+description: "哇！终于等到了！！万事俱备，我们的仪表板实验性拖放功能终于与大家见面了！"
 date: 2024-03-04 00:00:01
 date_formatted: "March 4, 2024"
 author: Madelena Mak

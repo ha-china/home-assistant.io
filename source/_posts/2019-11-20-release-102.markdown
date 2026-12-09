@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.102: Official Android App, Almond, Scene editor"
-description: "Download the Android app, install a private voice assistant and easy OAuth2 account linking."
+title: "0.102：官方 Android 应用、Almond、场景编辑器"
+description: "下载 Android 应用，安装私人语音助手，轻松实现 OAuth2 账号关联。"
 date: 2019-11-20 0:41:02
 date_formatted: "November 20, 2019"
 author: Paulus Schoutsen

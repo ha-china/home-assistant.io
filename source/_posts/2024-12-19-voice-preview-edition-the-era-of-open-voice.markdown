@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "The era of open voice assistants has arrived"
-description: "Home Assistant Voice Preview Edition is the best way to get started with our open and privacy-focused voice assistant."
+title: "开放语音助手的时代已经到来"
+description: "Home Assistant Voice Preview Edition 是开始使用我们开放且注重隐私的语音助手的最佳方式。"
 date: 2024-12-19 00:00:02
 date_formatted: "December 19, 2024"
 author: Paulus Schoutsen

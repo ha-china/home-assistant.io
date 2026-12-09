@@ -1,8 +1,8 @@
 ---
-title: "Toggle light"
+title: "切换灯"
 action: light.toggle
 domain: light
-description: "Flip a light between on and off. If it's off, it turns on. If it's on, it turns off."
+description: "在开和关之间切换灯的状态。如果灯是关的，就将其打开；如果是开的，就将其关闭。"
 since: "0.7"
 related_actions:
   - light.turn_on

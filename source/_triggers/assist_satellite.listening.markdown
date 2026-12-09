@@ -1,8 +1,8 @@
 ---
-title: Satellite started listening
+title: "卫星开始聆听"
 trigger: assist_satellite.listening
 domain: assist_satellite
-description: Triggers after one or more Assist satellites start listening for a voice command.
+description: "在一个或多个 Assist 卫星开始聆听语音命令后触发。"
 related_triggers:
   - assist_satellite.processing
   - assist_satellite.responding

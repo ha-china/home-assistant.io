@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2021.9.0: More energy, USB discovery, template ❤️"
-description: "Adding home battery and gas support to the Energy dashboard and show data for different time periods, more long-term statistics, USB discovery, and more advanced templating features"
+title: "2021.9.0：更多能源功能、USB 发现、模板 ❤️"
+description: "为能源面板添加家用电池和燃气支持，并显示不同时间段的数据，更多长期统计数据、USB 发现，以及更高级的模板功能"
 date: 2021-09-01 00:00:00
 date_formatted: "September 1, 2021"
 author: Franck Nijhof

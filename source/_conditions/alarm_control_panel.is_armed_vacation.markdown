@@ -1,8 +1,8 @@
 ---
-title: "Alarm is armed vacation"
+title: "警报处于度假布防状态"
 condition: alarm_control_panel.is_armed_vacation
 domain: alarm_control_panel
-description: "Tests if one or more alarms are armed in vacation mode."
+description: "测试一个或多个警报是否处于度假模式布防状态。"
 related_conditions:
   - alarm_control_panel.is_armed
   - alarm_control_panel.is_disarmed

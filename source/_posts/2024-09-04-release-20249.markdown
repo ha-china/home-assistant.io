@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2024.9: Sections go BIG"
-description: "Bigger wider sections for big cards, smarter energy monitoring, a new LLM option, Works with Home Assistant Matter devices, and more open source."
+description: "为大卡片提供更宽更大的区块、更智能的能源监控、新的 LLM 选项、Works with Home Assistant Matter 设备，以及更多开源内容。"
 date: 2024-09-04 00:00:00
 date_formatted: "September 4, 2024"
 author: Gordon Cameron

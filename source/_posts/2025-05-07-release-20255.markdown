@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2025.5: Two Million Strong and Getting Better"
-description: "Celebrating 2 million users with quality of life improvements! Enjoy smarter backups with per-location retention, Z-Wave Long Range support, an improved entity picking experience, tons of new voices for Home Assistant Link, and the ability to just paste YAML into your automations."
+title: "2025.5：两百万用户，越来越好"
+description: "以体验优化庆祝200万用户！享受更智能的备份（支持按位置设置保留策略）、Z-Wave Long Range 支持、改进的实体选择体验、Home Assistant Link 新增的大量语音，以及直接将 YAML 粘贴到自动化中的便捷功能。"
 date: 2025-05-07 00:00:00
 date_formatted: "May 7, 2025"
 author: Franck Nijhof

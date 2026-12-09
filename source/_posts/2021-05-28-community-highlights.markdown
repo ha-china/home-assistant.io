@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 23rd edition"
-description: "Get a reminder so you don't forget to take your medicine, swipe through your cards and control your lights from a (proof of concept) 2D game"
+title: "社区亮点：第 23 期"
+description: "获取提醒以免忘记服药，滑动浏览你的卡片，并通过一个（概念验证）2D 游戏控制灯光"
 date: 2021-05-28 00:00:00
 date_formatted: "May 28, 2021"
 author: Klaas Schoute

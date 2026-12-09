@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Year of the Voice - Chapter 5"
-description: "More hardware options and intents"
+description: "更多硬件选项和意图"
 date: 2023-12-13 00:00:00
 date_formatted: "December 13, 2023"
 author: Michael Hansen

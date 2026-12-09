@@ -1,5 +1,5 @@
 ---
-description: Keep a shopping list in Home Assistant, and add items from a dashboard, with your voice, or from an automation.
+description: "在 Home Assistant 中保存购物清单，并可通过仪表盘、语音或自动化添加物品。"
 ha_release: '0.50'
 ha_domain: shopping_list
 ---

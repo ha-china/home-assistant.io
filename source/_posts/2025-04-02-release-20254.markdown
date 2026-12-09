@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2025.4 Time to continue the dashboards!"
-description: "Enjoy ready-to-use Area dashboards, have continuous conversations with an LLM, or let your voice assistant start a conversation! Energy device hierarchies, new template functions, and many more exciting improvements!"
+title: "2025.4 继续完善仪表板！"
+description: "享受开箱即用的区域仪表板，与 LLM 进行连续对话，或让您的语音助手开启对话！能源设备层级、全新模板函数，以及更多精彩改进！"
 date: 2025-04-02 00:00:00
 date_formatted: "April 2, 2025"
 author: Franck Nijhof

@@ -1,6 +1,6 @@
 ---
-title: The month of 'What the Heck?! (2020)'
-description: "Ever felt that 'What the heck Home Assistant?!' moment? This month, we would like to learn about your 'what the heck?!' moments..."
+title: "\"什么鬼？！（2020）\"月"
+description: "你是否有过\"Home Assistant 什么鬼？！\"的时刻？这个月，我们想了解你的\"什么鬼？！\"瞬间……"
 date: 2020-08-18 00:00:00
 date_formatted: "August 18, 2020"
 author: Franck Nijhof

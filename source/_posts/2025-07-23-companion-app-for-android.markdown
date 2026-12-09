@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Companion app for Android: It’s been a while"
-description: "The app will now have a dedicated developer. We recap the two years of development and the future of the app."
+title: "Android 伴侣应用：好久不见"
+description: "该应用现在将拥有一位专职开发者。我们回顾了过去两年的开发历程，并展望应用的未来。"
 date: 2025-07-23 00:00:01
 date_formatted: "July 23, 2025"
 author: Timothy Nibeaudeau

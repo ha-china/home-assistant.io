@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Introducing the Works with Home Assistant program"
-description: "Our goal is to work together with manufacturers to build the best experience for our shared user base."
+title: "推出 Works with Home Assistant 计划"
+description: "我们的目标是与制造商携手合作，为我们共同的用户群体打造最佳体验。"
 date: 2022-07-12 00:00:00
 date_formatted: "July 12, 2022"
 author: Paulus Schoutsen

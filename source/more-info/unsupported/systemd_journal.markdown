@@ -1,5 +1,5 @@
 ---
-title: "Systemd Journal"
+title: "Systemd 日志"
 description: "关于 systemd journal 为何将安装标记为不受支持的更多信息。"
 ---
 

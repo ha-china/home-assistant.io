@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2025.9: Features for tiles and automations for miles"
-description: "A sidebar for the automation editor, tons of new tile card features, a brand new experimental Home dashboard, analog clocks, storage insights, and much more!"
+title: "2025.9：磁贴新功能与海量自动化更新"
+description: "自动化编辑器新增侧边栏、大量磁贴卡片新功能、全新的实验性 Home 仪表板、模拟时钟、存储洞察，还有更多精彩内容！"
 date: 2025-09-03 00:00:00
 date_formatted: "September 3, 2025"
 author: Franck Nijhof

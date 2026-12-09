@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Voice Chapter 7 - Supercharged wake words and timers"
-description: "MicroWakeWord v2 brings huge improvements, and we introduce advanced timers."
+title: "语音第 7 章——强力升级的唤醒词与计时器"
+description: "MicroWakeWord v2 带来了巨大改进，我们还推出了高级计时器。"
 date: 2024-06-26 00:00:01
 date_formatted: "June 26, 2024"
 author: Mike Hansen

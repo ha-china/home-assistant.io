@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Building the device database together: Public preview now live"
-description: "Explore the preview edition of our community-powered smart home device database. We need your input to make this tool as accessible and useful as possible."
+title: "共建设备数据库：公开预览现已上线"
+description: "探索由社区驱动的智能家居设备数据库预览版。我们需要您的反馈，让这个工具尽可能易用且实用。"
 date: 2026-07-23 00:00:01
 date_formatted: "July 23, 2026"
 author: Matthias Kerstner

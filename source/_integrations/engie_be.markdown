@@ -1,5 +1,5 @@
 ---
-title: ENGIE Belgium
+title: "ENGIE 比利时"
 description: 如何将 ENGIE Belgium 的能源价格和容量费率峰值集成到 Home Assistant 的说明。
 ha_release: 2026.11
 ha_domain: engie_be

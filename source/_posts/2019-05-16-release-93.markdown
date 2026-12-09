@@ -1,6 +1,6 @@
 ---
-title: "0.93: Essent, AmbiClimate, VS Code debugging"
-description: "This release improves our onboarding experience and our automation page."
+title: "0.93：Essent、AmbiClimate、VS Code 调试"
+description: "此版本改进了我们的新手引导体验和自动化页面。"
 date: 2019-05-16 04:11:03
 date_formatted: "May 16, 2019"
 author: Paulus Schoutsen

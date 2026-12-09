@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Year of the Voice - Chapter 1: Assist"
-description: "Assist is the new feature in Home Assistant to handle all your conversations."
+description: "Assist 是 Home Assistant 的新功能，可处理您的所有对话。"
 date: 2023-01-26 00:00:00
 date_formatted: "January 26, 2023"
 author: Paulus Schoutsen

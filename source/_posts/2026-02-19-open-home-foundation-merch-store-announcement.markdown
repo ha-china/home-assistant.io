@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "The Open Home Foundation merch store is here!"
-description: "Introducing the Open Home Foundation merch store: an easy way to support our mission, while grabbing some quality swag in the process!"
+title: "Open Home Foundation 周边商店上线啦！"
+description: "Open Home Foundation 周边商店全新推出：轻松支持我们的使命，还能顺便入手一些优质周边！"
 date: 2026-02-19 00:00:00
 date_formatted: "February 19, 2026"
 author: Paulus Schoutsen

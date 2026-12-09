@@ -1,5 +1,5 @@
 ---
-title: "Network Manager"
+title: "网络管理器"
 description: "关于 Network Manager 为何将安装标记为不受支持的更多信息。"
 ---
 

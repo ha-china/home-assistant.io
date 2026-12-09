@@ -1,6 +1,6 @@
 ---
-title: "0.77: Authentication system 👮‍♂️ + Hangouts bot 🤖"
-description: "The new authentication system is live! Chat on hangouts! "
+title: "0.77：认证系统 👮‍♂️ + Hangouts 机器人 🤖"
+description: "全新的认证系统已上线！在 Hangouts 上聊天！"
 date: 2018-08-29 00:01:00
 date_formatted: "August 29, 2018"
 author: Paulus Schoutsen

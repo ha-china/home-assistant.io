@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "FireAvert joins Works with Home Assistant"
-description: "Meet FireAvert: the first fire-safety stove and appliance shutoffs to join Works with Home Assistant. Locally controlled, cloud-free, and built to protect."
+title: "FireAvert 加入 Works with Home Assistant"
+description: "认识 FireAvert：首个加入 Works with Home Assistant 的消防安全炉灶和电器切断装置。本地控制、无需云端，为守护安全而生。"
 date: 2026-07-28 00:00:01
 date_formatted: "July 28, 2026"
 author: Miranda Bishop

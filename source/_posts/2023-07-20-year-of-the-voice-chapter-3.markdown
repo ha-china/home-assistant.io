@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Year of the Voice - Chapter 3: Ready when you are"
-description: "The full power of Assist on all of your Android devices."
+title: "语音之年——第三章：随时恭候"
+description: "在您的所有 Android 设备上尽享 Assist 的全部强大功能。"
 date: 2023-07-20 00:00:00
 date_formatted: "July 20, 2023"
 author: Mike Hansen

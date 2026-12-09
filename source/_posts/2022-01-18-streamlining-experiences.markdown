@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Streamlining Experiences"
-description: "We have a new motto for 2022. We're going to take our existing features and make them even easier to use."
+title: "优化体验"
+description: "我们为 2022 年定下了新的座右铭：我们将对现有功能进行优化，让它们更加易于使用。"
 date: 2022-01-19 00:00:00
 date_formatted: "January 19, 2022"
 author: Paulus Schoutsen

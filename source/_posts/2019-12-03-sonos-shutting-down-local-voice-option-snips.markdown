@@ -1,6 +1,6 @@
 ---
-title: "Sonos shutting down local voice option Snips"
-description: "After acquiring Snips, Sonos has decided to shut down the option to build local voice control."
+title: "Sonos 将关停本地语音选项 Snips"
+description: "在收购 Snips 之后，Sonos 决定关停构建本地语音控制的选项。"
 date: 2019-12-03 00:01:00
 date_formatted: "December 3, 2019"
 author: Paulus Schoutsen

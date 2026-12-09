@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "We are joining the Z-Wave Alliance Board"
-description: "We will help represent Home Assistant users and the Open Home Foundation values on this board, defining the future of Z-Wave."
+title: "我们即将加入 Z-Wave Alliance 理事会"
+description: "我们将在该理事会中代表 Home Assistant 用户和 Open Home Foundation 的价值观，共同定义 Z-Wave 的未来。"
 date: 2024-09-24 00:00:01
 date_formatted: "September 24, 2024"
 author: Paulus Schoutsen

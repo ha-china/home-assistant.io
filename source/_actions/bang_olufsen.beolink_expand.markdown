@@ -1,5 +1,5 @@
 ---
-title: "Beolink expand"
+title: "Beolink 扩展"
 action: bang_olufsen.beolink_expand
 domain: bang_olufsen
 description: "将设备添加到当前的 Beolink 体验中。"

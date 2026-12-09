@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "SwitchBot joins Works with Home Assistant"
-description: "The first air purifiers and cleaning robots join the program, with options for Matter and Bluetooth connectivity."
+title: "SwitchBot 加入 Works with Home Assistant 计划"
+description: "首批空气净化器和清洁机器人加入该计划，提供 Matter 和蓝牙连接选项。"
 date: 2025-06-26 00:00:01
 date_formatted: "June 26, 2025"
 author: Miranda Bishop

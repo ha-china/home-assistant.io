@@ -1,6 +1,6 @@
 ---
-title: "[Update: resolved, API reinstated and commitment to keep it around] Logitech Harmony removes local API"
-description: "Logitech has disabled the local API of the Harmony Hub with their latest software update. For privacy and speed it is important that home automation devices communicate locally, without data leaving the network."
+title: "【更新：已解决，API 已恢复，并承诺继续保留】Logitech Harmony 移除本地 API"
+description: "Logitech 在最新软件更新中禁用了 Harmony Hub 的本地 API。出于隐私和速度的考虑，智能家居设备在本地通信、数据不离开网络至关重要。"
 date: 2018-12-17 00:01:00
 date_formatted: "December 17, 2018"
 author: Paulus Schoutsen

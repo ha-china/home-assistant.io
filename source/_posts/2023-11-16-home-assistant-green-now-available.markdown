@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant Green is now available"
-description: "Our global distributor network has Home Assistant Green back in stock."
+title: "Home Assistant Green 现已上市"
+description: "我们的全球分销商网络已重新上架 Home Assistant Green。"
 date: 2023-11-16 00:00:02
 date_formatted: "November 16, 2023"
 author: Guy Sie

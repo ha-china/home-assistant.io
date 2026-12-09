@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2026.4: Infrared never left the chat"
-description: "Infrared support turns your old remotes into smart home controllers, purpose-specific triggers and conditions almost feature complete, Matter lock management with PIN codes, background colors for dashboard sections, and 14 new integrations!"
+title: "2026.4：红外从未缺席"
+description: "红外支持让您的旧遥控器变身智能家居控制器，特定用途的触发与条件几近功能完备，支持 PIN 码的 Matter 门锁管理，仪表盘分区背景颜色，还有 14 个新集成！"
 date: 2026-04-01 00:00:00
 date_formatted: "April 1, 2026"
 author: Franck Nijhof

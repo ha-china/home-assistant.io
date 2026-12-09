@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant officially Matters"
-description: "Home Assistant gains certification, but also a powerful tool for any open source project"
+title: "Home Assistant 正式支持 Matter"
+description: "Home Assistant 获得认证，同时也是任何开源项目的强大工具"
 date: 2025-03-10 00:00:01
 date_formatted: "March 10, 2025"
 author: Marcel van der Veldt

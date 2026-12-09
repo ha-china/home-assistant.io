@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Home Assistant OS Release 5"
-description: "Improved name resolution, external data disk, more reliability and supporting 3 new devices!"
+description: "改进名称解析、支持外部数据磁盘、更高可靠性，并新增支持 3 个新设备！"
 date: 2020-12-13 00:00:00
 date_formatted: "December 13, 2020"
 author: Stefan Agner

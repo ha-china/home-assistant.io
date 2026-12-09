@@ -1,6 +1,6 @@
 ---
-title: "Splitting the configuration file"
-description: "Keep your configuration.yaml manageable by splitting it into smaller, focused files using the !include directive."
+title: "拆分配置文件"
+description: "使用 !include 指令将 configuration.yaml 拆分为更小、职责单一的文件，让配置保持易于管理。"
 related:
   - docs: /docs/configuration/
     title: configuration.yaml file

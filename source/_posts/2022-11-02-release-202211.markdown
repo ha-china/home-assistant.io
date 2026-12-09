@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2022.11: A heck of a release!"
-description: "Two brand new cards for your Dashboards, get insight into your water usage from the energy dashboard, reloading automations and scripts became much smarter, color temperatures now use Kelvin, change the day your week starts, and some cool new templating features."
+description: "为您的仪表盘新增两张全新卡片，从能源仪表盘了解您的用水情况，重新加载自动化和脚本变得更加智能，色温现在使用开尔文，可更改一周的起始日，还有一些很酷的新模板功能。"
 date: 2022-11-02 00:00:00
 date_formatted: "November 2, 2022"
 author: Franck Nijhof

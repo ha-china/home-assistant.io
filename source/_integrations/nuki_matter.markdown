@@ -1,5 +1,5 @@
 ---
-title: Nuki Matter
+title: "Nuki Matter"
 description: 通过 Matter 集成控制您的 Nuki Matter 设备。
 ha_categories:
   - security_safety.locks_access

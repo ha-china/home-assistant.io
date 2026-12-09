@@ -1,6 +1,6 @@
 ---
-title: "[On hold] Deprecating Home Assistant Supervised on generic Linux"
-description: "Home Assistant Supervised is no longer a supported installation option."
+title: "[暂缓] 弃用通用 Linux 上的 Home Assistant Supervised"
+description: "Home Assistant Supervised 不再是受支持的安装选项。"
 date: 2020-05-09 00:00:00
 date_formatted: "May 9, 2020"
 author: Paulus Schoutsen

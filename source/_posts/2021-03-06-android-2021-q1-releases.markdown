@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant Companion Android App 2021 Q1 Releases"
-description: "2021 Q1 Updates for the Home Assistant Companion Android App"
+title: "Home Assistant Companion Android App 2021 Q1 版本发布"
+description: "Home Assistant Companion Android App 的 2021 Q1 更新"
 date: 2021-03-04 00:00:00
 date_formatted: "March 4, 2021"
 comments: true

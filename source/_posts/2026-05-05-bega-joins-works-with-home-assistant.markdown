@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "BEGA joins Works with Home Assistant"
-description: "BEGA brings a range of stylish indoor and outdoor lighting to Works with Home Assistant, and the largest single addition of certified devices we've seen!"
+title: "BEGA 加入 Works with Home Assistant"
+description: "BEGA 为 Works with Home Assistant 带来一系列造型精美的室内外照明产品，这也是我们迄今所见单次新增认证设备数量最多的一次！"
 date: 2026-05-05 00:00:01
 date_formatted: "May 5, 2026"
 author: Miranda Bishop

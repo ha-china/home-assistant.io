@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Matter in Home Assistant workshop announcement"
-description: "On June 15 we're showing how Matter will work and guide you in getting it set up."
+title: "Home Assistant 中的 Matter 工作坊公告"
+description: "6月15日，我们将展示 Matter 的运作方式，并指导你完成设置。"
 date: 2022-05-29 00:00:00
 date_formatted: "May 29, 2022"
 updated: 2026-11-24 00:00:00

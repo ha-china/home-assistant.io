@@ -1,7 +1,7 @@
 ---
-title: "Get config entry attribute: config_entry_attr"
+title: "获取配置条目属性：config_entry_attr"
 function_name: "config_entry_attr"
-description: "Gets a specific attribute from a config entry."
+description: "从配置条目中获取特定属性。"
 available_as:
   - function
   - filter

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Security audits of Home Assistant"
-description: "Home Assistant hired Cure53 to do a security audit as part of our regular security assessments. You are safe. No authentication bypasses have been found."
+title: "Home Assistant 安全审计"
+description: "Home Assistant 委托 Cure53 进行安全审计，作为我们定期安全评估的一部分。您是安全的。未发现任何身份验证绕过漏洞。"
 date: 2023-10-19 00:00:00
 date_formatted: "October 19, 2023"
 author:

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2022.3: Select and play media"
-description: "Lots of media sources that can easily be used with the Play media action!"
+title: "2022.3：选择并播放媒体"
+description: "大量媒体源，可轻松配合\"播放媒体\"操作使用！"
 date: 2022-03-02 00:00:00
 date_formatted: "March 02, 2022"
 author: Franck Nijhof

@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant Companion Android App April 2021 Release"
-description: "Search/Filter, In-App Log Viewer & Shortcuts in the April 2021 Android Release"
+title: "Home Assistant Companion Android 应用 2021 年 4 月版发布"
+description: "2021 年 4 月 Android 版本中的搜索/筛选、应用内日志查看器与快捷方式"
 date: 2021-04-08 00:00:00
 date_formatted: "April 8, 2021"
 comments: true

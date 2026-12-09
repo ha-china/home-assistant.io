@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "State of the Union 2019: Recap"
-description: "ING hosted 150 Home Assistant community members to hear about the what and why of Home Assistant."
+title: "2019 年度总结：回顾"
+description: "ING 接待了 150 名 Home Assistant 社区成员，向他们介绍 Home Assistant 是什么以及为什么要开发它。"
 date: 2019-11-22 0:41:02
 date_formatted: "November 22, 2019"
 author: Paulus Schoutsen

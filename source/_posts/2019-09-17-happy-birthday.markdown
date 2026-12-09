@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Happy 6th Birthday"
-description: "Thank you community for making Home Assistant a special place."
+description: "感谢社区让 Home Assistant 成为一个特别的地方。"
 date: 2019-09-17 01:11:03
 date_formatted: "September 17, 2019"
 author: Paulus Schoutsen

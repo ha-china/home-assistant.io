@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant Companion Android App: New Features"
-description: "What's new with the Home Assistant Companion Android App in 2.3.0"
+title: "Home Assistant Android 伴侣应用：新功能"
+description: "Home Assistant Android 伴侣应用 2.3.0 版本的新功能"
 date: 2020-08-28 00:00:00
 date_formatted: "August 28, 2020"
 comments: true

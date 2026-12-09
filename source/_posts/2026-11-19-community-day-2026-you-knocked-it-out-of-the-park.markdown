@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Community Day 2026: You knocked it out of the park!"
-description: "A big thank you to every host, guest, and partner who made Community Day 2026 our biggest yet. Dive into the stats, stories, and a sneak peek at 2027!"
+title: "2026 社区日：你们的表现太出色了！"
+description: "衷心感谢每一位主持人、嘉宾和合作伙伴，是你们让 2026 社区日成为有史以来规模最大的一届。快来了解各项数据、精彩故事，并抢先一睹 2027 年的精彩预告！"
 date: 2026-11-19 00:00:01
 date_formatted: "November 19, 2026"
 author: Missy Quarry

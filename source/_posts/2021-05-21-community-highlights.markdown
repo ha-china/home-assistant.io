@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 22nd edition"
-description: "A new highlight with 2 new cards that you can use, blueprint for those who always leave the door open and give your TV an upgrade with Hyperion project."
+title: "社区亮点：第 22 期"
+description: "本期亮点带来 2 张可供使用的新卡片、为总是忘记关门的人准备的蓝图，以及通过 Hyperion 项目为你的电视升级。"
 date: 2021-05-21 00:00:00
 date_formatted: "May 21, 2021"
 author: Klaas Schoute

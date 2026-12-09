@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2024.10: Heading in the right direction"
-description: "A brand new heading card, improved YAML syntax for automations, long-term stats repairs, faster upgrades, and more!"
+title: "2024.10：朝着正确的方向前进"
+description: "全新的标题卡片、改进的自动化 YAML 语法、长期统计数据修复、更快的升级，以及更多精彩内容！"
 date: 2024-10-02 00:00:00
 date_formatted: "October 2, 2024"
 updated: 2026-11-24 00:00:00

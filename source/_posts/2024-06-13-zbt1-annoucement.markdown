@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant SkyConnect becomes Connect ZBT-1"
-description: "The best way to add Zigbee to Home Assistant gets a new name and look."
+title: "Home Assistant SkyConnect 更名为 Connect ZBT-1"
+description: "为 Home Assistant 添加 Zigbee 的最佳方式迎来新名称与新外观。"
 date: 2024-06-13 00:00:01
 date_formatted: "June 13, 2024"
 author: Andy Gill

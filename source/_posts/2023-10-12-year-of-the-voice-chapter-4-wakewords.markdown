@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Year of the Voice - Chapter 4: Wake words"
-description: "Activate your voice assistant using wake words and learn how to make your own"
+title: "语音之年 - 第四章：唤醒词"
+description: "使用唤醒词激活您的语音助手，并学习如何制作自己的唤醒词"
 date: 2023-10-12 00:00:00
 date_formatted: "October 12, 2023"
 author: Paulus Schoutsen

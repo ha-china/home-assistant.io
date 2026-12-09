@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Android 2023.3: Multiple servers & Windows 11 app"
-description: "It's finally here: add multiple servers to the Home Assistant Android app, install the app on Windows 11 devices and more!"
+title: "Android 2023.3：多服务器与 Windows 11 应用"
+description: "终于来了：在 Home Assistant Android 应用中添加多个服务器、在 Windows 11 设备上安装应用，还有更多新功能！"
 date: 2023-03-30 00:00:00
 date_formatted: "March 30, 2023"
 author: Joris Pelgröm

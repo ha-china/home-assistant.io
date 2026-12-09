@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2024.4: Organize all the things!"
-description: "Time for spring cleaning 🧹 Introducing new ways to organize your automations (and more) with floors, labels, and categories. Easily add Matter devices from other controllers, and two brand new map and webpage dashboards."
+title: "2024.4：整理一切！"
+description: "春季大扫除时间到 🧹 全新的楼层、标签和类别功能，让您以全新方式整理自动化（及更多内容）。轻松添加来自其他控制器的 Matter 设备，还有两个全新的地图和网页仪表盘。"
 date: 2024-04-03 00:00:00
 date_formatted: "April 3, 2024"
 author: Franck Nijhof

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2025.12: Triggering the holidays 🎄"
-description: "Introducing Home Assistant Labs with Winter mode, purpose-specific triggers and conditions for intuitive automations, system-wide default dashboards, real-time power monitoring in the Energy dashboard, downstream water meters, and much more to close out 2025!"
+title: "2025.12：触发节日氛围 🎄"
+description: "隆重推出 Home Assistant Labs，带来冬季模式、让自动化更直观的特定用途触发器与条件、系统级默认仪表盘、能源仪表盘中的实时功率监测、下游水表，以及更多精彩功能，为 2025 年画上圆满句号！"
 date: 2025-12-03 00:00:00
 date_formatted: "December 3, 2025"
 author: Franck Nijhof

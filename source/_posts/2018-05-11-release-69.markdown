@@ -1,6 +1,6 @@
 ---
-title: "0.69: Matrix Chatbot, PostNL, Social Blade, Xiaomi Mijia sensors"
-description: "Great release mainly focused on bug fixes."
+title: "0.69：Matrix 聊天机器人、PostNL、Social Blade、小米米家传感器"
+description: "这是一个很棒的版本，主要专注于修复错误。"
 date: 2018-05-11 00:01:00
 date_formatted: "May 11, 2018"
 author: Paulus Schoutsen

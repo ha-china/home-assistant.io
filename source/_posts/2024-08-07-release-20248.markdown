@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2024.8: Beautiful badges!"
-description: "Beautiful new badges for your dashboards, control Home Assistant with a local AI using Ollama, update your Matter device, manage KNX via the UI, goodbye services, hello actions! And much more!"
+title: "2024.8：漂亮的徽章！"
+description: "为您的仪表板带来漂亮的新徽章，使用 Ollama 通过本地 AI 控制 Home Assistant，更新您的 Matter 设备，通过 UI 管理 KNX，告别服务，迎接动作！还有更多精彩内容！"
 date: 2024-08-07 00:00:00
 date_formatted: "August 7, 2024"
 author: Franck Nijhof

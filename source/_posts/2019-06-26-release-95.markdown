@@ -1,6 +1,6 @@
 ---
-title: "0.95: AdGuard, Life360, Plaato Airlock"
-description: "Manage Alexa UI, improved RV support, even more icons available."
+title: "0.95：AdGuard、Life360、Plaato Airlock"
+description: "管理 Alexa UI，改进了房车（RV）支持，还提供了更多图标。"
 date: 2019-06-26 04:11:03
 date_formatted: "June 26, 2019"
 author: Paulus Schoutsen

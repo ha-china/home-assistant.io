@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.106: Light brightness stepping, better Safe Mode and person dialog"
-description: "A great release that improves stability, reliability and a lot of helpful additions to make everything much more friendly and easier to use."
+title: "0.106：灯光亮度步进调节、更完善的安全模式与人员对话框"
+description: "一个出色的版本，提升了稳定性和可靠性，并添加了许多实用功能，让一切更加友好、更易于使用。"
 date: 2020-02-26 00:00:00
 date_formatted: "February 26, 2020"
 author: Franck Nijhof

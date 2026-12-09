@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Content Trust with Home Assistant & Codenotary CAS"
-description: "Ability to verify that the updates which we deliver are the same as the update that you have fetched."
+title: "Home Assistant 与 Codenotary CAS 的内容信任"
+description: "能够验证我们交付的更新与您获取的更新完全一致。"
 date: 2022-03-14 00:00:00
 date_formatted: "March 14, 2022"
 author: Pascal Vizeli

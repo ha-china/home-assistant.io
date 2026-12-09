@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate Denon receivers via their RS-232 serial port into Home Assistant.
+description: "如何通过 RS-232 串行端口将 Denon 功放集成到 Home Assistant 的说明。"
 ha_release: 2026.5
 ha_domain: denon_rs232
 ---

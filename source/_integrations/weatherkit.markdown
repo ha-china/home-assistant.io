@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to set up Apple WeatherKit with Home Assistant.
+description: "如何在 Home Assistant 中设置 Apple WeatherKit 的说明。"
 ha_release: '2023.10'
 ha_domain: weatherkit
 ---

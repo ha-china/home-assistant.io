@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Year of the Voice - Chapter 2: Let's talk"
-description: "Talk to your smart home and let it talk back with our new voice assistant features."
+description: "与你的智能家居对话，让它也能回应你——尽在我们的全新语音助手功能。"
 date: 2023-04-27 00:00:00
 date_formatted: "April 27, 2023"
 author: Paulus Schoutsen

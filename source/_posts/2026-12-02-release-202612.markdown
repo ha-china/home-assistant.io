@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2026.12: Under cover 🪟"
-description: "A redesigned cover dialog you can grab, Home Assistant Cloud becomes Home Assistant Link, buttons you can hold, next-generation voice to try, a look at what fills your database, and 15 new integrations!"
+title: "2026.12：遮阳帘之下 🪟"
+description: "全新设计的遮阳帘对话框，随手一拖即可控制；Home Assistant Cloud 更名为 Home Assistant Link；按钮支持长按；新一代语音功能等你体验；一探究竟是什么填满了你的数据库；还有 15 个新集成！"
 date: 2026-12-02 00:00:00
 date_formatted: "December 2, 2026"
 author: Franck Nijhof

@@ -1,6 +1,6 @@
 ---
-title: "Update from the Field"
-description: "A status update from Home Assistant HQ."
+title: "一线动态"
+description: "来自 Home Assistant 总部的最新进展。"
 date: 2019-05-03 00:11:03
 date_formatted: "May 3, 2019"
 author: Paulus Schoutsen

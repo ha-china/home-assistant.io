@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 12th edition"
-description: "Create your own smart pet feeder, show values of your house on an ePaper display and a delicious Home Assistant cake."
+title: "社区亮点：第 12 期"
+description: "制作你自己的智能宠物喂食器，用电子纸显示屏展示家中的各项数据，还有一款美味的 Home Assistant 蛋糕。"
 date: 2021-03-12 00:00:00
 date_formatted: "March 12, 2021"
 author: Klaas Schoute

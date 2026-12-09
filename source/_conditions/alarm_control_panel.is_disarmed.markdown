@@ -2,7 +2,7 @@
 title: "Alarm is disarmed"
 condition: alarm_control_panel.is_disarmed
 domain: alarm_control_panel
-description: "Tests if one or more alarms are disarmed."
+description: "测试一个或多个警报是否已撤防。"
 related_conditions:
   - alarm_control_panel.is_armed
   - alarm_control_panel.is_triggered

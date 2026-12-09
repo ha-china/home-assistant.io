@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2025.3: View those headers!"
-description: "Beautiful dashboard view headers, tons of tile card improvements and new features, better map clustering, Assist now streams responses, and integrating with SmartThings is now better than ever!"
+title: "2025.3：欣赏那些视图标题吧！"
+description: "精美的仪表盘视图标题、大量磁贴卡片改进与新功能、更出色的地图聚合效果，Assist 现已支持流式响应，与 SmartThings 的集成也比以往更上一层楼！"
 date: 2025-03-05 00:01:00
 date_formatted: "March 5, 2025"
 author: Franck Nijhof

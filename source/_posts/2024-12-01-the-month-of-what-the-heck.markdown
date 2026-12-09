@@ -1,6 +1,6 @@
 ---
-title: The month of 'What the Heck?!' 2024
-description: "Ever felt that 'What the heck Home Assistant?!' moment? This month, we would like to learn about your 'what the heck?!' moments..."
+title: "2024年\"What the Heck?!\"月"
+description: "你是否曾有过\"Home Assistant，这什么鬼？！\"的时刻？本月，我们想了解你遇到的那些\"什么鬼？！\"瞬间……"
 date: 2024-11-30 00:00:00
 date_formatted: "November 30, 2024"
 author: Franck Nijhof

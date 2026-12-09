@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 20th edition"
-description: "New inspiration for your own Lovelace dashboard, get started with a browser extension and try the pulse meter component in the latest ESPHome release"
+title: "社区精选：第 20 期"
+description: "为您自己的 Lovelace 仪表板带来新灵感，上手浏览器扩展，并体验最新 ESPHome 版本中的脉冲计组件"
 date: 2021-05-07 00:00:00
 date_formatted: "May 7, 2021"
 author: Klaas Schoute

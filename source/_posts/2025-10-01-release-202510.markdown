@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2025.10: Undo, redo, and draw me too"
-description: "Undo/redo and resizable sidebar in the automation editor, smarter dashboards with predictions, AI image generation, dual wake words for voice assistants, code editor toolbar, and much more!"
+title: "2025.10：撤销、重做，还能帮我画画"
+description: "自动化编辑器支持撤销/重做和可调整大小的侧边栏，借助预测功能打造更智能的仪表盘，AI 图像生成，语音助手双唤醒词，代码编辑器工具栏，还有更多精彩内容！"
 date: 2025-10-01 00:00:00
 date_formatted: "October 1, 2025"
 author: Franck Nijhof

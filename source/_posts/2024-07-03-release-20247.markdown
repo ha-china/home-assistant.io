@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2024.7: Time to resize your cards!"
-description: "Home Assistant 2024.7! With timers support for Assist, resize cards on your dashboard, expose scripts to OpenAI ChatGPT and Google Gemini, taking control of blueprint-based automations, and much more."
+title: "2024.7：是时候调整卡片大小了！"
+description: "Home Assistant 2024.7！为 Assist 提供计时器支持、在仪表盘上调整卡片大小、将脚本开放给 OpenAI ChatGPT 和 Google Gemini、掌控基于蓝图的自动化，还有更多精彩内容。"
 date: 2024-07-03 00:00:00
 date_formatted: "July 3, 2024"
 author: Franck Nijhof

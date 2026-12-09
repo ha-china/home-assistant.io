@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2024.5: Just a little bit smaller"
-description: "New features for our new data tables, create helpers directly from the automation editor, the tile card now supports locks, easily adjust the name of a device on the energy dashboard, and improved audio with ESPHome for Assist."
+title: "2024.5：只是稍微小了一点"
+description: "新数据表格迎来新功能，可直接在自动化编辑器中创建辅助元素，磁贴卡片现已支持锁，可轻松在能源仪表板上调整设备名称，并通过 ESPHome 改进了 Assist 的音频。"
 date: 2024-05-01 00:00:00
 date_formatted: "May 1, 2024"
 author: Franck Nijhof

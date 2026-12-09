@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Ultraloq joins Works with Home Assistant"
-description: "Ultraloq Z-Wave Series join the Works with Home Assistant partner program as a Z-Wave partner."
+title: "Ultraloq 加入 Works with Home Assistant"
+description: "Ultraloq Z-Wave 系列以 Z-Wave 合作伙伴身份加入 Works with Home Assistant 合作伙伴计划。"
 date: 2022-10-25 00:00:00
 date_formatted: "October 25, 2022"
 author: Paulus Schoutsen

@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 9th edition"
-description: "Add-on for DSMR Reader and show the condition of your washing machine with a Laundry card"
+title: "社区亮点：第九期"
+description: "DSMR Reader 加载项，并用 Laundry 卡片展示洗衣机状态"
 date: 2021-02-18 00:00:00
 date_formatted: "February 19, 2021"
 author: Klaas Schoute

@@ -1,6 +1,6 @@
 ---
-title: "Logitech's stance on local APIs"
-description: "Change of mind, Logitech is now committed to maintaining their local XMPP API for the Harmony Hub."
+title: "Logitech 对本地 API 的立场"
+description: "态度转变，Logitech 现在承诺为其 Harmony Hub 维护本地 XMPP API。"
 date: 2018-12-19 00:01:00
 date_formatted: "December 19, 2018"
 author: Paulus Schoutsen

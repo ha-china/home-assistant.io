@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Companion app: Changing support for Apple platforms"
-description: "To build a stronger Companion app for everyone, we’re discontinuing support for iOS 15, watchOS 8, and macOS 11. Read on for all the details."
+title: "Companion 应用：更改对 Apple 平台的支持"
+description: "为了给所有人打造更强大的 Companion 应用，我们将停止支持 iOS 15、watchOS 8 和 macOS 11。请继续阅读了解全部详情。"
 date: 2026-07-07 00:00:00
 date_formatted: "July 7, 2026"
 author: Bruno Pantaleão

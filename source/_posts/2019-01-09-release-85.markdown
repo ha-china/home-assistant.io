@@ -1,6 +1,6 @@
 ---
-title: "0.85: ESPHome, Plum Lightpad, OpenSenseMap"
-description: "First release of 2019. 20 new integrations, including ESPHome, the best way to integrate ESP chips into Home Assistant."
+title: "0.85：ESPHome、Plum Lightpad、OpenSenseMap"
+description: "2019年的首个版本。新增20个集成，其中包括ESPHome，这是将ESP芯片集成到Home Assistant的最佳方式。"
 date: 2019-01-09 00:01:00
 date_formatted: "January 9, 2019"
 author: Paulus Schoutsen

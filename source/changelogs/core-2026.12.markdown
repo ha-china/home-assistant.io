@@ -1,6 +1,6 @@
 ---
-title: Full changelog for Home Assistant 2026.12
-description: Detailed changelog for the Home Assistant 2026.12 release
+title: "Home Assistant 2026.12 完整更新日志"
+description: "Home Assistant 2026.12 版本的详细更新日志"
 ---
 以下是 Home Assistant 2026.12 版本中包含的所有变更。
 如需更易读的摘要，请参阅[此版本的发布说明博客](/blog/2026/12/02/release-202612/)。

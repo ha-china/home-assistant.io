@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 10th edition"
-description: "Try the new ApexCharts card, build your own switch panel and get inspiration for your own Lovelace dashboard."
+title: "社区精选：第十期"
+description: "试试全新的 ApexCharts 卡片，打造你自己的开关面板，并为你自己的 Lovelace 仪表盘汲取灵感。"
 date: 2021-02-26 00:00:00
 date_formatted: "February 26, 2021"
 author: Klaas Schoute

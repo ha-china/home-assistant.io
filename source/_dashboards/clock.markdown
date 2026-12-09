@@ -1,8 +1,8 @@
 ---
 type: card
-title: "Clock card"
+title: "时钟卡片"
 sidebar_label: Clock
-description: "The Clock card shows the current time as a digital or an analog clock, in different sizes and time zones."
+description: "时钟卡片以数字或模拟时钟的形式显示当前时间，支持不同尺寸和时区。"
 related:
   - docs: /docs/configuration/basic/
     title: Set your time zone

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Jasco joins Works with Home Assistant"
-description: "Jasco join the Works with Home Assistant partner program as a Z-Wave partner."
+title: "Jasco 加入 Works with Home Assistant"
+description: "Jasco 以 Z-Wave 合作伙伴身份加入 Works with Home Assistant 合作伙伴计划。"
 date: 2022-10-26 00:00:00
 date_formatted: "October 26, 2022"
 author: Paulus Schoutsen

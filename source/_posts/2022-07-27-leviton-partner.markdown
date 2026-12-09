@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Leviton joins as a Works with Home Assistant partner"
-description: "Leviton has become the first Works with Home Assistant partner using the Z-Wave badge"
+title: "Leviton 加入成为 Works with Home Assistant 合作伙伴"
+description: "Leviton 成为首个使用 Z-Wave 徽标的 Works with Home Assistant 合作伙伴"
 date: 2022-07-27 00:00:00
 date_formatted: "July 27, 2022"
 author: Zack Barett

@@ -1,6 +1,6 @@
 ---
-title: "0.70: Facebox, SpaceAPI, Konnected Alarm System"
-description: "Complete overhaul of our new frontend. "
+title: "0.70：Facebox、SpaceAPI、Konnected 报警系统"
+description: "我们的新前端全面改版。"
 date: 2018-05-27 00:01:00
 date_formatted: "May 27, 2018"
 author: Paulus Schoutsen

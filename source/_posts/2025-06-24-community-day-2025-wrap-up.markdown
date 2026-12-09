@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Community Day 2025 Wrap-up"
-description: "We highlight the best moments, what we learned, and how we will keep supporting meetups worldwide."
+title: "2025 社区日活动回顾"
+description: "我们回顾了最精彩的时刻、学到的经验，以及我们将如何继续支持全球各地的聚会活动。"
 date: 2025-06-24 00:00:01
 date_formatted: "June 24, 2025"
 author: Missy Quarry

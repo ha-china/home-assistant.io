@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Matter & Thread: where we’re at"
-description: "Update on the current state of Matter & Thread, and what we’re planning next"
+description: "Matter 与 Thread 现状更新，以及我们接下来的计划"
 date: 2023-02-08 00:00:00
 date_formatted: "February 8, 2023"
 author: Paulus Schoutsen

@@ -343,13 +343,12 @@
   - selectors
 - term: Service
   definition: >-
-    An item that holds the entities of something that is not a piece of hardware.
-    A service can stand for an online provider, a program, or values that Home Assistant calculates itself.
-    Integration pages also use the term for integrations that provide one service per setup.
-    Before Home Assistant 2024.8, actions were called services.
+    表示某个并不附带硬件事物的实体的条目。服务可以代表在线提供商、某个程序，
+    或 Home Assistant 自行计算出的值。集成页面也将该术语用于每次设置仅提供一项服务的集成。
+    在 Home Assistant 2024.8 之前，动作曾被称为服务。
   excerpt: >-
-    An item that holds the entities of something that is not a piece of hardware.
-    A service can stand for an online provider, a program, or values that Home Assistant calculates itself.
+    表示某个并不附带硬件事物的实体的条目。服务可以代表在线提供商、某个程序，
+    或 Home Assistant 自行计算出的值。
   link: /getting-started/concepts-terminology/#devices-and-services
   aliases:
   - services

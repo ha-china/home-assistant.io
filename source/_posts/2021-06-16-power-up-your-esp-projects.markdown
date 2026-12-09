@@ -1,6 +1,6 @@
 ---
-title: "Power-up your ESP8266 and ESP32 projects: browser-based installation and configure Wi-Fi via Bluetooth LE"
-description: "Power-up your ESP8266 and ESP32 projects: browser-based installation, configure Wi-Fi via Bluetooth LE and a renewed ESPHome dashboard!"
+title: "为你的 ESP8266 和 ESP32 项目赋能：基于浏览器的安装，并通过 Bluetooth LE 配置 Wi-Fi"
+description: "为你的 ESP8266 和 ESP32 项目赋能：基于浏览器的安装、通过 Bluetooth LE 配置 Wi-Fi，以及焕然一新的 ESPHome 仪表板！"
 date: 2021-06-16 00:00:00
 date_formatted: "June 16, 2021"
 author: Paulus Schoutsen

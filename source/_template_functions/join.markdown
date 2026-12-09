@@ -1,7 +1,7 @@
 ---
-title: "Join a list into a string: join"
+title: "将列表连接为字符串：join"
 function_name: "join"
-description: "Joins a list of values into a single string with a separator between each element."
+description: "将值列表连接为单个字符串，每个元素之间使用分隔符。"
 available_as:
   - filter
 category: strings

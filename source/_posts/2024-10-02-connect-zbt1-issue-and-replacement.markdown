@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant Connect ZBT-1 issue and replacement"
-description: "Through extensive testing, we’ve found a fault, but we’re setting up a replacement program."
+title: "Home Assistant Connect ZBT-1 问题与更换"
+description: "经过大量测试，我们发现了故障，但我们正在建立更换计划。"
 date: 2024-10-02 00:01:01
 date_formatted: "October 2, 2024"
 author: Andy Gill

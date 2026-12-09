@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Voice Chapter 8 - Assist in the home today"
-description: "All the things you can do with Assist today, along with the state of our development, limitations, and where you can help."
+title: "Voice 第 8 章——今日家中的 Assist"
+description: "了解如今使用 Assist 能做的所有事情，以及我们的开发现状、存在的局限，以及你可以提供帮助的地方。"
 date: 2024-12-19 00:00:01
 date_formatted: "December 19, 2024"
 author: Mike Hansen

@@ -1,6 +1,6 @@
 ---
-title: "0.75: Spider, Tuya, Brunt, Magicseaweed API"
-description: "You're now able to change entity IDs on the fly."
+title: "0.75：Spider、Tuya、Brunt、Magicseaweed API"
+description: "现在你可以随时更改实体 ID 了。"
 date: 2018-08-03 00:01:00
 date_formatted: "August 3, 2018"
 author: Paulus Schoutsen

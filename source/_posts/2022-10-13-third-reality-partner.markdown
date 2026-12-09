@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Third Reality joins Works with Home Assistant"
-description: "Third Reality has become the first Works with Home Assistant partner using the Zigbee badge"
+title: "Third Reality 加入 Works with Home Assistant 计划"
+description: "Third Reality 成为首个使用 Zigbee 徽章的 Works with Home Assistant 合作伙伴"
 date: 2022-10-13 00:00:00
 date_formatted: "October 13, 2022"
 author: Paulus Schoutsen

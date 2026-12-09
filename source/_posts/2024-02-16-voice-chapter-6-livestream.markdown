@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Voice - Chapter 6 Livestream"
-description: "Our Year of the Voice has ended, but that does not mean development has stopped! In our Chapter 6 livestream we're excited to show you what we've been working on since last year."
+title: "语音 - 第六章直播"
+description: "我们的语音之年已经结束，但这并不意味着开发就此停止！在第六章直播中，我们很高兴向大家展示自去年以来我们一直在努力的成果。"
 date: 2024-02-16 00:00:01
 date_formatted: "February 16, 2024"
 author: Michael Hansen

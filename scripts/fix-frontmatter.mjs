@@ -105,8 +105,7 @@ async function walk(dir) {
 const listing = await walk("source");
 
 const KEY_RE = /^(title|description|sidebar_label):[ \t]*(.+?)\r?$/;
-const jobs = [];
-for (const f of listing) {
+let jobs = [];for (const f of listing) {
   let text;
   try {
     text = await readFile(f, "utf8");
@@ -124,6 +123,18 @@ for (const f of listing) {
     }
   });
   if (targets.length) jobs.push({ file: f, fmLines, targets });
+}
+
+// Optional sharding for parallel runs: SHARDS=N SHARD=i processes only the
+// i-th modulo slice (walk order is deterministic, so slices are stable).
+{
+  const SHARDS = Number(process.env.SHARDS || 1);
+  const SHARD = Number(process.env.SHARD || 0);
+  if (SHARDS > 1) {
+    const before = jobs.length;
+    jobs = jobs.filter((_, i) => i % SHARDS === SHARD);
+    console.log(`shard ${SHARD}/${SHARDS}: ${jobs.length}/${before} job(s)`);
+  }
 }
 
 // Resume: drop entries already fixed (re-scan state by checking current text).

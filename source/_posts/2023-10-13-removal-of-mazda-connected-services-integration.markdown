@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Removal of Mazda Connected Services integration"
-description: "Why the integration has been removed from Home Assistant in 2023.10.2."
+title: "移除 Mazda Connected Services 集成"
+description: "该集成为何在 2023.10.2 版本中从 Home Assistant 移除。"
 date: 2023-10-13 00:00:00
 date_formatted: "October 13, 2023"
 author: Paulus Schoutsen

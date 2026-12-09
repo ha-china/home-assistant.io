@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant coming for your car!"
-description: "Today we're launching Home Assistant for Android Auto allowing you to control your home and navigate to anything with a location."
+title: "Home Assistant 来到你的车上！"
+description: "今天我们正式推出适用于 Android Auto 的 Home Assistant，让你能够控制家中的设备，并导航到任何有位置信息的地点。"
 date: 2023-01-20 00:00:00
 date_formatted: "January 20, 2023"
 comments: true

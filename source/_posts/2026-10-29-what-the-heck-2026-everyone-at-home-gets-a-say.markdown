@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "“What the Heck?!” 2026: Everyone at home gets a say"
-description: "Home Assistant’s Month of “What the Heck?!” is back for November 2026. Tell us what makes Home Assistant hard to use, whether you set it up or just live with it."
+title: "\"What the Heck?!\" 2026：家中人人都有发言权"
+description: "Home Assistant 的\"What the Heck?!\"月将于 2026 年 11 月回归。无论你是亲手搭建的人，还是只是与它共同生活的用户，都来告诉我们是什么让 Home Assistant 难以使用。"
 date: 2026-10-29 00:00:01
 date_formatted: "October 29, 2026"
 author: Franck Nijhof

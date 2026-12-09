@@ -1,6 +1,6 @@
 ---
-title: "Supervisor update"
-description: "Upcoming changes to the Supervisor"
+title: "Supervisor 更新"
+description: "Supervisor 即将进行的更改"
 date: 2021-08-24 00:00:00
 date_formatted: "August 24, 2021"
 comments: true

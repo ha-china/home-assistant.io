@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 19th edition"
-description: "Schedule your vacuum cleaning robot with a blueprint, show the robot status with a card and get started with open source text-to-speech systems"
+title: "社区精选：第 19 期"
+description: "使用蓝图安排扫地机器人的清扫计划，用卡片显示机器人状态，并开始使用开源文本转语音系统"
 date: 2021-04-30 00:00:00
 date_formatted: "April 30, 2021"
 author: Klaas Schoute

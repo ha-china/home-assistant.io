@@ -2,7 +2,7 @@
 title: "Scan"
 action: image_processing.scan
 domain: image_processing
-description: "Processes an image from a camera right away."
+description: "立即处理来自摄像头的图像。"
 ---
 使用此动作可以让图像处理 {% term entity %} 立即处理其摄像头传来的当前图像，而无需等待下一次计划运行。
 

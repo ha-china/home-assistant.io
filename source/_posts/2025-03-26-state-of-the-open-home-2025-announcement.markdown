@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Announcing State of the Open Home 2025"
-description: "April 12th will bring another big stream full of exciting updates and announcements."
+description: "4月12日将带来又一场大型直播，满满都是激动人心的更新与公告。"
 date: 2025-03-26 00:00:01
 date_formatted: "March 26, 2025"
 author: Paulus Schoutsen

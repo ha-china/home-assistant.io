@@ -1,6 +1,6 @@
 ---
-title: "Migrating the iOS Companion App to Nabu Casa"
-description: "Overview of why we are changing the app's author and what you need to do"
+title: "将 iOS 伴侣应用迁移至 Nabu Casa"
+description: "概述我们更改应用作者的原因，以及您需要执行的操作"
 date: 2020-07-28 00:00:00
 date_formatted: "July 28, 2020"
 comments: false

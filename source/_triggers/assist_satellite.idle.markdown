@@ -1,8 +1,8 @@
 ---
-title: Satellite became idle
+title: "卫星变为空闲"
 trigger: assist_satellite.idle
 domain: assist_satellite
-description: "Triggers when one or more Assist satellites become idle after having processed a command."
+description: "当一个或多个 Assist 卫星在处理完命令后变为空闲时触发。"
 related_triggers:
   - assist_satellite.listening
   - assist_satellite.processing

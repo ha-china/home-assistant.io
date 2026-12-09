@@ -1,6 +1,6 @@
 ---
-title: "Introducing the Home Assistant Creator Network!"
-description: "We are looking to invest into our community and support the effort being put in."
+title: "隆重推出 Home Assistant 创作者网络！"
+description: "我们希望投入社区建设，支持大家付出的努力。"
 date: 2022-04-29 00:00:00
 date_formatted: "April 29, 2022"
 comments: true

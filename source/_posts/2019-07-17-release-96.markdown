@@ -1,6 +1,6 @@
 ---
-title: "0.96: Notion, updated sidebar, advanced mode"
-description: "We have cleaned up the climate integration and the UI."
+title: "0.96：Notion、更新的侧边栏、高级模式"
+description: "我们清理了气候集成和用户界面。"
 date: 2019-07-17 00:11:03
 date_formatted: "July 17, 2019"
 author: Paulus Schoutsen

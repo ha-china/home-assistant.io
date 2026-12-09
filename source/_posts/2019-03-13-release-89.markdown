@@ -1,6 +1,6 @@
 ---
-title: "0.89: Nissan Leaf, PlayStation 4, Point alarm control, Owlet baby monitor"
-description: "Vroom vroom vrooooooooooom."
+title: "0.89：Nissan Leaf、PlayStation 4、Point 报警控制、Owlet 婴儿监视器"
+description: "轰，轰，轰——————。"
 date: 2019-03-06 00:11:03
 date_formatted: "March 6, 2019"
 author: Paulus Schoutsen

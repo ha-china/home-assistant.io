@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant Companion for Android 1.6 and 1.7"
-description: "Today we're releasing a big update for our Android companion app including actionable notifications, requesting location updates, sensors and more"
+title: "适用于 Android 的 Home Assistant 伴侣应用 1.6 和 1.7"
+description: "今天我们为 Android 伴侣应用发布了一次重大更新，新增可操作通知、请求位置更新、传感器等更多功能"
 date: 2020-02-11 00:00:00
 date_formatted: "February 11, 2020"
 author: Robbie Trencheny

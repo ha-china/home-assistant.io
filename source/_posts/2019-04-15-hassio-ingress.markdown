@@ -1,6 +1,6 @@
 ---
-title: "Introducing Hass.io Ingress"
-description: "Ingress allows Hass.io add-ons to seamlessly integrate their user interface with Home Assistant"
+title: "Hass.io Ingress 功能介绍"
+description: "Ingress 让 Hass.io 加载项能够将其用户界面与 Home Assistant 无缝集成。"
 date: 2019-04-15 00:00:00
 date_formatted: "April 15, 2019"
 author: Pascal Vizeli

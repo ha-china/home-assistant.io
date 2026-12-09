@@ -1,5 +1,5 @@
 ---
-title: "Beolink unexpand"
+title: "Beolink 取消展开"
 action: bang_olufsen.beolink_unexpand
 domain: bang_olufsen
 description: "从当前的 Beolink 体验中移除设备。"

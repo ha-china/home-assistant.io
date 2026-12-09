@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "HomeSeer joins Works with Home Assistant"
-description: "HomeSeer join the Works with Home Assistant partner program as a Z-Wave partner."
+title: "HomeSeer 加入 Works with Home Assistant"
+description: "HomeSeer 作为 Z-Wave 合作伙伴加入 Works with Home Assistant 合作伙伴计划。"
 date: 2023-04-11 00:00:00
 date_formatted: "April 11, 2023"
 author: Uwe Bernitt

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Disabling new login page functionality"
-description: "Why we are removing the redesigned login page introduced in release 2023.12 in patch 2023.12.3."
+title: "禁用新登录页面功能"
+description: "为什么我们要在补丁 2023.12.3 中移除 2023.12 版本引入的重新设计的登录页面。"
 date: 2023-12-14 00:00:00
 date_formatted: "December 14, 2023"
 author: Paulus Schoutsen

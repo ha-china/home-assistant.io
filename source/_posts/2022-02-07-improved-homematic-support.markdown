@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "New Add-on for HomeMatic/homematicIP support - Action Required"
-description: "To improve HomeMatic support in the future we are deprecating the current HomeMatic CCU add-on in favor of the more feature rich RaspberryMatic CCU Add-on."
+title: "新增支持 HomeMatic/homematicIP 的加载项——需要采取行动"
+description: "为了今后更好地支持 HomeMatic，我们将弃用当前的 HomeMatic CCU 加载项，改用功能更丰富的 RaspberryMatic CCU 加载项。"
 date: 2022-02-07 00:00:00
 date_formatted: "February 07, 2022"
 author: Stefan Agner

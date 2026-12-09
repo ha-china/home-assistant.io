@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2023.12: Welcome home!"
-description: "2023.12: A beautiful new login page, new design for the thermostat card, numeric input feature for tile cards, options for the default dashboard, history dashboard showing long-term statistics, and more!"
+title: "2023.12：欢迎回家！"
+description: "2023.12：全新精美的登录页面、恒温器卡片的新设计、磁贴卡片的数字输入功能、默认仪表盘选项、历史仪表盘显示长期统计数据，以及更多！"
 date: 2023-12-06 00:00:00
 date_formatted: "December 6, 2023"
 author: Franck Nijhof

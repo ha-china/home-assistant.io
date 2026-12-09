@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "HACS 2.0: The best way to share community-made projects just got better"
-description: "2.0 brings new features making it the best to share community-made integrations and UI elements."
+title: "HACS 2.0：分享社区项目的最佳方式变得更好了"
+description: "2.0 带来了新功能，使其成为分享社区自制集成和 UI 元素的最佳选择。"
 date: 2024-08-21 00:00:01
 date_formatted: "August 21, 2024"
 updated: 2026-11-24 00:00:00

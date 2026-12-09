@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Deprecating Core and Supervised installation methods, and 32-bit systems"
-description: "This deprecation will help focus support efforts and streamline development."
+title: "弃用 Core 和 Supervised 安装方式及 32 位系统"
+description: "此次弃用将有助于集中支持力量并简化开发流程。"
 date: 2025-05-22 00:00:00
 date_formatted: "May 22, 2025"
 author: Franck Nijhof

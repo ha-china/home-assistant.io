@@ -1,8 +1,8 @@
 ---
 type: card
-title: "To-do list card"
+title: "待办事项卡片"
 sidebar_label: To-do list
-description: "The to-do list card allows you to add, edit, check-off, and clear items from your to-do list."
+description: "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。"
 related:
   - docs: /dashboards/dashboards/
     title: Dashboards

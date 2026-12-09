@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2023.11 To-do: Add release title"
-description: "Introducing a brand new to-do entity type and use it locally with Todoist or Google Tasks. Matter 1.2 is here! New conditions for the conditional card to tailor your dashboards, select custom date ranges in the energy dashboard, restart in safe mode to help troubleshoot, set up Improv Wi-Fi devices directly from Home Assistant, and more!"
+title: "2023.11 待办事项：添加发布标题"
+description: "推出全新的待办事项实体类型，并可在本地搭配 Todoist 或 Google Tasks 使用。Matter 1.2 来了！条件卡片新增条件，让你量身定制仪表盘；能源仪表盘支持选择自定义日期范围；支持以安全模式重启，帮助排查问题；还可直接从 Home Assistant 设置 Improv Wi-Fi 设备；以及更多精彩内容！"
 date: 2023-11-01 00:00:00
 date_formatted: "November 1, 2023"
 author: Franck Nijhof

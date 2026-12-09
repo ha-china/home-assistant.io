@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 15th edition"
-description: "Get started with the banner card, have the volume of your media players automatically adjusted with a blueprint and a mega project in the field of Hydroponic"
+title: "社区亮点：第 15 期"
+description: "上手 banner 卡片，使用蓝图自动调节媒体播放器的音量，以及一个水培领域的超大型项目"
 date: 2021-04-02 00:00:00
 date_formatted: "April 2, 2021"
 author: Klaas Schoute

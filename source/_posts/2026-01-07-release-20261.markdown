@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2026.1: Home is where the dashboard is 🥂"
-description: "Refreshed Home dashboard on mobile, more purpose-specific triggers, easier access to protocol dashboards, eight new integrations, and more!"
+title: "2026.1：有仪表盘的地方就是家 🥂"
+description: "移动端 Home 仪表盘焕然一新，新增更多特定用途的触发器，更轻松地访问协议仪表盘，8 个全新集成，还有更多精彩内容！"
 date: 2026-01-07 00:00:00
 date_formatted: "January 7, 2026"
 author: Franck Nijhof

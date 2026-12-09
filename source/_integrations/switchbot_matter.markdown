@@ -1,5 +1,5 @@
 ---
-title: SwitchBot Matter
+title: "SwitchBot Matter"
 description: 使用 Matter 集成连接并控制您的 SwitchBot Matter 设备
 ha_release: '2025.6'
 ha_iot_class: Local Push

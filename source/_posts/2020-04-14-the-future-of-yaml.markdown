@@ -1,6 +1,6 @@
 ---
-title: The future of YAML
-description: "A blog post answering the 'Is YAML going away?' question."
+title: "YAML 的未来"
+description: "一篇回答\"YAML 会消失吗？\"这一问题的博客文章。"
 date: 2020-04-14 00:00:00
 date_formatted: "April 14, 2020"
 author: Franck Nijhof

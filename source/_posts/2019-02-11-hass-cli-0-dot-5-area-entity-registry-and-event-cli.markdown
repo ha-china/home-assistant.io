@@ -1,6 +1,6 @@
 ---
-title: "hass-cli 0.5: Area, Device Registry and event CLI"
-description: "Bulk editing for Areas!"
+title: "hass-cli 0.5：区域、设备注册表和事件 CLI"
+description: "区域批量编辑！"
 date: 2019-02-11 00:01:00
 date_formatted: "February 11, 2018"
 author: Max Rydahl Andersen

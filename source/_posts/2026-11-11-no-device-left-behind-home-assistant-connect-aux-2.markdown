@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "No device left behind: Home Assistant Connect AUX-2"
-description: "Make the gear you already own smart with the Connect AUX-2: a smart home multi-tool with audio streaming, serial control, Bluetooth, PoE, and plenty more."
+title: "不让任何设备掉队：Home Assistant Connect AUX-2"
+description: "借助 Connect AUX-2 让你现有的设备变智能：这款智能家居多功能工具支持音频串流、串口控制、Bluetooth、PoE 等众多功能。"
 date: 2026-11-11 00:00:01
 date_formatted: "November 11, 2026"
 author: Shay Redmond

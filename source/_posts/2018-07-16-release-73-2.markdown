@@ -1,6 +1,6 @@
 ---
-title: "0.73.2 - Security Incident"
-description: "We have discovered a security issue and have issued a hot fix."
+title: "0.73.2 - 安全事件"
+description: "我们发现了一个安全问题，并已发布紧急修复补丁。"
 date: 2018-07-16 00:01:00
 date_formatted: "July 16, 2018"
 author: Paulus Schoutsen

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.115: B-Day release! Media browser, tags, automations & WTH"
-description: "Celebrating with a new media browser, support for tags, powerful new automation features and lot of WTH changes!"
+title: "0.115：B-Day 发布！媒体浏览器、标签、自动化与 WTH"
+description: "以全新的媒体浏览器、标签支持、强大的新自动化功能以及大量 WTH 改进来庆祝！"
 date: 2020-09-17 00:00:00
 date_formatted: "September 17, 2020"
 author: Franck Nijhof

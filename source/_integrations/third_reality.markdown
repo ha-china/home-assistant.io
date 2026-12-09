@@ -1,5 +1,5 @@
 ---
-title: Third Reality
+title: "Third Reality"
 description: 使用 Zigbee 集成连接并控制您的 Third Reality Zigbee 设备
 ha_release: '2022.10'
 ha_iot_class: Local Push

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "And the winners of our voice assistant community contest are 🥁 ..."
-description: "We organized a voice assistant contest. Here are the winners!"
+title: "我们的语音助手社区竞赛获奖者是 🥁 ……"
+description: "我们举办了一场语音助手竞赛。以下是获奖者！"
 date: 2024-03-16 00:00:01
 date_formatted: "March 16, 2024"
 author: Jean-Loïc Pouffier

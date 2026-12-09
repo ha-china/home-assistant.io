@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2023.10: New looks and more tile card features!"
-description: "We added more tile card features, added our beautiful new logo, shiny new My Home Assistant buttons, better password manager support, and more!"
+title: "2023.10：全新外观和更多磁贴卡片功能！"
+description: "我们添加了更多磁贴卡片功能，换上了漂亮的新 Logo，新增了亮眼的 My Home Assistant 按钮，改进了密码管理器支持，还有更多精彩内容！"
 date: 2023-10-04 00:00:00
 date_formatted: "October 4, 2023"
 author: Franck Nijhof

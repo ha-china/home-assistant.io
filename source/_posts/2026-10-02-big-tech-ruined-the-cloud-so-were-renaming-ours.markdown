@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Big Tech ruined the cloud, so we’re renaming ours"
-description: "We’ve renamed Home Assistant Cloud to Home Assistant Link. Here’s why the old name never did fit, and why this one finally does."
+title: "科技巨头毁了云端，所以我们给自己的云改了名"
+description: "我们已将 Home Assistant Cloud 更名为 Home Assistant Link。下面就来聊聊，为什么旧名字始终不合适，而新名字终于名副其实。"
 date: 2026-10-02 00:00:01
 date_formatted: "October 2, 2026"
 author: Carl Albertsson

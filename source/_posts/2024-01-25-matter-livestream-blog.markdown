@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "The State of Matter"
-description: "Catch up on all of the highlights of the State of Matter livestream that we streamed on Wednesday, January 10, 2024."
+title: "Matter 现状"
+description: "一起回顾我们于 2024 年 1 月 10 日（星期三）播出的 Matter 现状直播的全部精彩亮点。"
 date: 2024-01-25 00:00:01
 date_formatted: "January 25, 2024"
 author: Marcel van der Veldt

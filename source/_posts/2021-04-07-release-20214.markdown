@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2021.4: For our advanced users ❤️"
-description: "Debug and trace your automations runs! Home Assistant Analytics! Trigger based template! and much more..."
+title: "2021.4：献给我们的高级用户 ❤️"
+description: "调试并追踪自动化运行！Home Assistant Analytics！基于触发的模板！还有更多精彩内容……"
 date: 2021-04-07 00:00:00
 date_formatted: "April 7, 2021"
 author: Franck Nijhof

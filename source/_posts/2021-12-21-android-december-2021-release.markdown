@@ -1,6 +1,6 @@
 ---
 title: "Android 2021.12: Wear OS Beta!"
-description: "Wear OS Beta, Instant Update Widgets and more!"
+description: "Wear OS Beta、即时更新小组件及更多内容！"
 date: 2021-12-20 00:00:00
 date_formatted: "December 20, 2021"
 comments: true

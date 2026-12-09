@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2023.2: How can I Assist?"
-description: "Meet: Assist! Our new assistant! Furthermore, an even tighter integration with ESPHome, streaming history graphs, sensor groups, and more than 15 new integrations!"
+title: "2023.2：我能为您效劳（Assist）吗？"
+description: "认识一下：Assist！我们的新助手！此外，还带来了与 ESPHome 更紧密的集成、流式历史图表、传感器分组，以及超过 15 个新集成！"
 date: 2023-02-01 00:00:00
 date_formatted: "February 1, 2023"
 author: Franck Nijhof

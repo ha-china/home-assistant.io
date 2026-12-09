@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 13th edition"
-description: "From now on, never forget to put the wheelie bin on the street again, link all kinds of actions to your Aqara magic cube and create your own LP record player in Lovelace"
+title: "社区亮点：第13期"
+description: "从此再也不忘把带轮垃圾桶放到街上，将各种操作绑定到您的 Aqara 魔方，并在 Lovelace 中打造您自己的 LP 唱片播放器"
 date: 2021-03-19 00:00:00
 date_formatted: "March 19, 2021"
 author: Klaas Schoute

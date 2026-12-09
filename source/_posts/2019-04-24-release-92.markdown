@@ -1,6 +1,6 @@
 ---
-title: "0.92: HEOS, Somfy MyLink, Genius Hub"
-description: "With 0.92, get your whole home auto game on with the new HEOS integration while controlling your covers with Somfy."
+title: "0.92：HEOS、Somfy MyLink、Genius Hub"
+description: "0.92 版本带来了全新的 HEOS 集成，让你的全屋自动化更上一层楼，同时还能通过 Somfy 控制窗帘。"
 date: 2019-04-24 00:11:03
 date_formatted: "April 24, 2019"
 author: Paulus Schoutsen

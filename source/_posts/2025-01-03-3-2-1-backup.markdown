@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "3…2…1… Backup"
-description: "Stop what you're doing and take 5 minutes to set up automatic encrypted backups to keep your smart home running smoothly."
+description: "停下手头的事情，花 5 分钟设置自动加密备份，让您的智能家居顺畅运行。"
 date: 2025-01-03 00:00:01
 date_formatted: "January 3, 2025"
 author: Paulus Schoutsen

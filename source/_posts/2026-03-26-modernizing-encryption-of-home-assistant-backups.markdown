@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Modernizing encryption of Home Assistant backups"
-description: "We're bringing your Home Assistant backups fully up to date. Rolling out with release 2026.4, SecureTar v3 has independently audited, best-in-class encryption."
+title: "Home Assistant 备份加密现代化"
+description: "我们正在让您的 Home Assistant 备份全面跟上时代。随 2026.4 版本推出，SecureTar v3 采用经独立审计、业界领先的加密技术。"
 date: 2026-03-26 00:00:00
 date_formatted: "March 26, 2026"
 author:

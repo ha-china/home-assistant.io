@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 17th edition"
-description: "know when your washing machine is ready with a blueprint, get started with the battery state card and bring your smart assistant to the kitchen with Holodeck"
+title: "社区亮点：第 17 期"
+description: "通过蓝图了解洗衣机何时洗好，上手电池状态卡片，并借助 Holodeck 将你的智能助手带进厨房"
 date: 2021-04-16 00:00:00
 date_formatted: "April 16, 2021"
 author: Klaas Schoute

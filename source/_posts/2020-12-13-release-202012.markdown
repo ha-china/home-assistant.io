@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2020.12: Automate with Blueprints!"
-description: "Sharable automations using blueprints, new neural voices for Nabu Casa TTS, disable devices and assign entities to areas!"
+title: "2020.12：使用蓝图实现自动化！"
+description: "使用蓝图创建可共享的自动化，Nabu Casa TTS 新增神经网络语音，支持禁用设备以及将实体分配到区域！"
 date: 2020-12-13 00:00:00
 date_formatted: "December 13, 2020"
 author: Franck Nijhof

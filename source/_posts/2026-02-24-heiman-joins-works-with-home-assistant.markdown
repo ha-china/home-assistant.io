@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Heiman joins Works with Home Assistant"
-description: "Heiman brings affordable, locally controlled safety devices to Works with Home Assistant, including the first Matter carbon monoxide alarms."
+title: "Heiman 加入 Works with Home Assistant"
+description: "Heiman 为 Works with Home Assistant 带来价格实惠、支持本地控制的安全设备，其中包括首批 Matter 一氧化碳报警器。"
 date: 2026-02-24 00:00:01
 date_formatted: "February 24, 2026"
 author: Miranda Bishop

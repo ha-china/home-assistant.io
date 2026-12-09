@@ -1,6 +1,6 @@
 ---
 title: "HassOS 3 released! Raspberry Pi 4 support"
-description: "HassOS update: Raspberry Pi 4 now officially supported!"
+description: "HassOS 更新：Raspberry Pi 4 现已获得官方支持！"
 date: 2019-12-17 00:00:00
 date_formatted: "December 17, 2019"
 author: Pascal Vizeli

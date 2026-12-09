@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2024.12: Scene you in 2025! 🎄"
-description: "Holidays are coming, time for the last release of the year! View your scenes without immediately activating them. Let your voice assistant fall back to an LLM-based agent, and enjoy a faster voice experience. A revised Integration Quality Scale, new integrations, plus, we've upgraded to Python 3.13! See you in 2025!"
+title: "2024.12：2025年见！🎄"
+description: "假期将至，今年的最后一个版本来了！现在可以查看场景而无需立即激活。让你的语音助手回退到基于 LLM 的智能代理，享受更快的语音体验。修订版集成质量评级标准、全新集成，此外我们还升级到了 Python 3.13！2025年见！"
 date: 2024-12-04 00:00:00
 date_formatted: "December 4, 2024"
 author: Franck Nijhof

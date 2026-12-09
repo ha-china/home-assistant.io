@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2023.9: New climate entity dialogs, lots of tile features, and template sensors from the UI!"
-description: "New entity dialogs for climate and others, lots of tile features, create template sensors from the UI and more!"
+title: "2023.9：全新温控实体对话框、大量磁贴功能，还可从 UI 创建模板传感器！"
+description: "全新温控等实体对话框、大量磁贴功能、从 UI 创建模板传感器，还有更多精彩内容！"
 date: 2023-09-06 00:00:00
 date_formatted: "September 6, 2023"
 author: Bram Kragten

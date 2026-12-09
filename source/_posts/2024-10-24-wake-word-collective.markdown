@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Help us make voice better in under a minute"
-description: "We’ve built a tool to allow you to help us make local and private voice better for all languages."
+title: "不到一分钟，帮我们改进语音体验"
+description: "我们打造了一个工具，让您可以帮助我们改进所有语言的本地私密语音体验。"
 date: 2024-10-24 00:00:01
 date_formatted: "October 24, 2024"
 author: Mike Hansen

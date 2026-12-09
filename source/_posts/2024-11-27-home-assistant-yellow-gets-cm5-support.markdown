@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant Yellow gets CM5 support in HAOS 14"
-description: "We've tested the CM5 with the Home Assistant Yellow, and it works! But the CM4 is still great!"
+title: "Home Assistant Yellow 在 HAOS 14 中获得 CM5 支持"
+description: "我们已在 Home Assistant Yellow 上测试了 CM5，运行正常！但 CM4 依然很棒！"
 date: 2024-11-27 00:00:00
 date_formatted: "November 27, 2024"
 author: Andy Gill

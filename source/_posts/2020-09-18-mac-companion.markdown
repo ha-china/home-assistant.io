@@ -1,6 +1,6 @@
 ---
-title: "One more thing…"
-description: "Introducing Home Assistant Companion for macOS."
+title: "还有一件事……"
+description: "Home Assistant Companion for macOS 正式发布。"
 date: 2020-09-18 08:00:00
 date_formatted: "September 18, 2020"
 comments: true

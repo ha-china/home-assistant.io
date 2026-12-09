@@ -1,6 +1,6 @@
 ---
-title: "0.71: Lagute LW-12, Iperf3, Hydrawise, Ryobi Garage Doors"
-description: "Enjoy the weekend with this shiny new release."
+title: "0.71：Lagute LW-12、Iperf3、Hydrawise、Ryobi 车库门"
+description: "用这个闪亮的新版本享受周末吧。"
 date: 2018-06-08 00:01:00
 date_formatted: "June 8, 2018"
 author: Paulus Schoutsen

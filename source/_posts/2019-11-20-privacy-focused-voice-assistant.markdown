@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Almond & Ada: privacy-focused voice assistant"
-description: "Say Hi! to Almond, a privacy-focused virtual assistant and Ada, a voice assistant powered by Home Assistant."
+title: "Almond 与 Ada：注重隐私的语音助手"
+description: "向 Almond 说声 Hi！它是一款注重隐私的虚拟助手，而 Ada 则是由 Home Assistant 驱动的语音助手。"
 date: 2019-11-20 0:43:02
 date_formatted: "November 20, 2019"
 author: Paulus Schoutsen

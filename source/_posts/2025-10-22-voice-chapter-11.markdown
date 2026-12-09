@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Voice Chapter 11: multilingual assistants are here"
-description: "Our assistant can now control more things and in multiple languages at the same time."
+title: "语音第 11 章：多语言助手来了"
+description: "我们的助手现在可以控制更多设备，还能同时使用多种语言。"
 date: 2025-10-22 00:00:01
 date_formatted: "October 22, 2025"
 author: Mike Hansen

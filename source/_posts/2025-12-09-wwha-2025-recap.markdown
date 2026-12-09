@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "More devices, more choice: celebrating a massive year for certification"
-description: "A look back at a big year for Work with Home Assistant certifications"
+title: "更多设备，更多选择：庆祝认证计划硕果累累的一年"
+description: "回顾 Work with Home Assistant 认证成果丰硕的一年"
 date: 2025-12-09 00:00:00
 date_formatted: "December 9, 2025"
 author: Miranda Bishop

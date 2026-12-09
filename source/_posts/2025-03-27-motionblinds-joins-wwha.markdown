@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Motionblinds joins Works with Home Assistant"
-description: "We’re plugging a blind spot in our Works with program and opening up some exciting options for our community."
+title: "Motionblinds 加入 Works with Home Assistant 计划"
+description: "我们正在填补 Works with 计划中的一个盲区，并为社区带来一些令人兴奋的新选择。"
 date: 2025-03-27 00:00:01
 date_formatted: "March 27, 2025"
 author: Miranda Bishop

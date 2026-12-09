@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 27th edition"
-description: "Know when a device is no longer connected to your network with a blueprint, lock your cards with a card and get started with statistics in Home Assistant."
+title: "社区亮点：第27期"
+description: "通过蓝图了解设备何时与网络断开连接，用一张卡片锁定你的卡片，并开始在 Home Assistant 中使用统计功能。"
 date: 2021-06-25 00:00:00
 date_formatted: "June 25, 2021"
 author: Klaas Schoute

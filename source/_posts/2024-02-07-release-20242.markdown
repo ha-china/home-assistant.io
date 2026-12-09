@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2024.2: More voice, more icons, more integrations, more... everything!"
-description: "Improved drag 'n drop in automations, proximity, custom Assist responses, export your data, ZHA firmware updates, Matter diagnostics and actions, icons everywhere, and more!"
+title: "2024.2：更多语音、更多图标、更多集成、更多……一切！"
+description: "自动化中改进的拖放功能、proximity 集成、自定义 Assist 回复、导出数据、ZHA 固件更新、Matter 诊断与操作、图标无处不在，以及更多！"
 date: 2024-02-07 00:00:00
 date_formatted: "February 7, 2024"
 author: Franck Nijhof

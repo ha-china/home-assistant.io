@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Companion app for iOS 2024.1: CarPlay is here!"
-description: "Home Assistant arrives in CarPlay; open your garage with a simple tap!"
+title: "iOS 伴侣应用 2024.1：CarPlay 来了！"
+description: "Home Assistant 登陆 CarPlay；轻点一下即可打开车库门！"
 date: 2024-01-29 00:00:02
 date_formatted: "January 29, 2024"
 author: Bruno Pantaleão

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "State of the Open Home 2026: Join us live in Utrecht, the Netherlands!"
-description: "Join us in Utrecht, the Netherlands, on April 8 for State of the Open Home 2026. Your chance to celebrate, connect, and discover what's next – visit our site to learn more!"
+title: "State of the Open Home 2026：欢迎亲临荷兰乌得勒支，与我们现场相聚！"
+description: "诚邀您于 4 月 8 日莅临荷兰乌得勒支，参加 State of the Open Home 2026。这是庆祝、交流并探索未来动向的绝佳机会——访问我们的网站了解更多！"
 date: 2026-01-20 00:00:00
 date_formatted: "January 20, 2026"
 author: Paulus Schoutsen

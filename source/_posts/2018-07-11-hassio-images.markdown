@@ -1,6 +1,6 @@
 ---
-title: "New Hass.io images, based on HassOS"
-description: "We have released HassOS, a brand new operating system for the purpose of running Hass.io"
+title: "基于 HassOS 的全新 Hass.io 镜像"
+description: "我们发布了 HassOS，一个专为运行 Hass.io 而打造的全新操作系统"
 date: 2018-07-11 00:00:00
 date_formatted: "July 11, 2018"
 author: Pascal Vizeli

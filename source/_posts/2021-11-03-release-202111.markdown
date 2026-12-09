@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2021.11: Icon picker, device links and entity categories"
-description: "This release adds a beautiful icon picker, quick links to visit a device or service web interface, and new organization categories for entities!"
+title: "2021.11：图标选择器、设备链接和实体类别"
+description: "本次发布添加了精美的图标选择器、可快速访问设备或服务网页界面的链接，以及全新的实体组织类别！"
 date: 2021-11-03 00:00:00
 date_formatted: "November 3, 2021"
 author: Franck Nijhof

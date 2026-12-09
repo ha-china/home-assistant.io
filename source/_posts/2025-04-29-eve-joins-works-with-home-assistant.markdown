@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Eve Joins Works with Home Assistant"
-description: "They have had multiple Matter-over-Thread devices certified, including a cool outdoor weather sensor and smart heating devices."
+title: "Eve 加入 Works with Home Assistant 认证计划"
+description: "他们已有多款 Matter-over-Thread 设备通过认证，其中包括一款很棒的室外天气传感器和智能供暖设备。"
 date: 2025-04-29 00:00:01
 date_formatted: "April 29, 2025"
 author: Miranda Bishop

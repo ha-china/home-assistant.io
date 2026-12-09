@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Introducing Home Assistant Green: Your entry to Home Assistant"
-description: "The Home Assistant Green is the way for new users to start their smart home with Home Assistant."
+title: "隆重推出 Home Assistant Green：您的 Home Assistant 入门之选"
+description: "Home Assistant Green 是新用户借助 Home Assistant 开启智能家居的理想方式。"
 date: 2023-09-17 00:00:02
 date_formatted: "September 17, 2023"
 author: Guy Sie

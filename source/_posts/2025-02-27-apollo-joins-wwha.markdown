@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Apollo joins the Works with Home Assistant Program"
-description: "Adding three devices, including their community favorite presence and air quality multisensors."
+title: "Apollo 加入 Works with Home Assistant 计划"
+description: "新增三款设备，其中包括深受社区喜爱的人体存在与空气质量多合一传感器。"
 date: 2025-02-27 00:00:01
 date_formatted: "February 27, 2025"
 author: Miranda Bishop

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2025.11: Pick, automate, and a slice of pie 🥧"
-description: "A brand new target picker with full context, redesigned dialog for adding automation blocks, flexible entity naming on dashboard cards, energy pie charts, and progress tracking for Home Assistant and add-on updates!"
+description: "全新的目标选择器提供完整上下文、重新设计的自动化块添加对话框、仪表盘卡片上灵活的实体命名、能源饼图，以及 Home Assistant 和加载项更新的进度跟踪！"
 date: 2025-11-05 00:00:00
 date_formatted: "November 5, 2025"
 author: Franck Nijhof

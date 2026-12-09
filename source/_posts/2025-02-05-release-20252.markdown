@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2025.2: Iterating on backups"
-description: "Lot of backup features including using Google Drive and Microsoft OneDrive as backup locations! Voice can now broadcast messages and control your thermostat. And much more!"
+description: "大量备份功能，包括可将 Google Drive 和 Microsoft OneDrive 用作备份位置！语音现在可以广播消息并控制您的恒温器。还有更多精彩内容！"
 date: 2025-02-05 00:00:00
 date_formatted: "February 5, 2025"
 author: Franck Nijhof

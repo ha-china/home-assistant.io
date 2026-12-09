@@ -1,6 +1,6 @@
 ---
-title: "0.86: New Lovelace UI and Zigbee Management Panel!"
-description: "Lovelace is in, Zigbee Control Panel is in. New demo is in."
+title: "0.86：全新 Lovelace UI 与 Zigbee 管理面板！"
+description: "Lovelace 来了，Zigbee 控制面板来了，新演示也来了。"
 date: 2019-01-23 00:01:03
 date_formatted: "January 23, 2019"
 author: Paulus Schoutsen

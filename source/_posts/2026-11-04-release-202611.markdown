@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2026.11: A lot in store!"
-description: "The new Marketplace, excluding items from targets, Matter cameras that can talk back, LoRaWAN support, and 38 new integrations!"
+description: "全新 Marketplace、从目标中排除项目、可双向对话的 Matter 摄像头、LoRaWAN 支持，以及 38 个新集成！"
 date: 2026-11-04 00:00:00
 date_formatted: "November 4, 2026"
 author: Franck Nijhof

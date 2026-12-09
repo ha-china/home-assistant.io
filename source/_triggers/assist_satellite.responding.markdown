@@ -1,8 +1,8 @@
 ---
-title: Satellite started responding
+title: "卫星开始响应"
 trigger: assist_satellite.responding
 domain: assist_satellite
-description: Triggers after one or more Assist satellites start playing back a response.
+description: "在一个或多个 Assist 卫星开始播放响应后触发。"
 related_triggers:
   - assist_satellite.listening
   - assist_satellite.processing

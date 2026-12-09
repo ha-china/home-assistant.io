@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 24th edition"
-description: "Teach your kids when it's the right time to get up with a blueprint, display your 3D printer with a card in Lovelace and get started building your own weather station."
+title: "社区精选：第 24 期"
+description: "使用蓝图教孩子什么时候该起床，用 Lovelace 卡片展示你的 3D 打印机，并开始打造你自己的气象站。"
 date: 2021-06-04 00:00:00
 date_formatted: "June 4, 2021"
 author: Klaas Schoute

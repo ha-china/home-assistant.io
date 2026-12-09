@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Next iteration of our Voice Assistant is here - Voice chapter 10"
-description: "This new tool brings fast, local speech processing to low-end hardware, along with some useful new voice and AI features"
+title: "我们的语音助手迎来新迭代 - Voice 第 10 章"
+description: "这款新工具为低端硬件带来快速的本地语音处理，并附带一些实用的新语音和 AI 功能"
 date: 2025-06-25 00:00:01
 date_formatted: "June 25, 2025"
 author: Mike Hansen

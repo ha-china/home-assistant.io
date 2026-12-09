@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Proxy all the things: no device left behind"
-description: "Discover how Open Home Foundation projects can help you give your beloved old devices a new lease of life for a more sustainable smart home."
+title: "万物皆可代理：不让任何设备掉队"
+description: "了解 Open Home Foundation 的项目如何帮助您让心爱的旧设备焕发新生，打造更可持续的智能家居。"
 date: 2026-06-18 00:00:01
 date_formatted: "June 18, 2026"
 author: Paulus Schoutsen

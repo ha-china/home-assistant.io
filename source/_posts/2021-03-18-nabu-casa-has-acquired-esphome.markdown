@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Nabu Casa has acquired ESPHome"
-description: "Nabu Casa has acquired ESPHome to ensure that the project can continue to flourish as a free and open source project."
+title: "Nabu Casa 已收购 ESPHome"
+description: "Nabu Casa 已收购 ESPHome，以确保该项目能够作为免费开源项目继续蓬勃发展。"
 date: 2021-03-18 00:00:00
 date_formatted: "March 18, 2021"
 author: Paulus Schoutsen

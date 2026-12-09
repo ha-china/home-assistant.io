@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.105: Safe mode, Headers & Footers, New Zones Editor, Garmin, Sighthound"
-description: "5 new integrations, tons of Lovelace updates, a new zones editor and safe mode that saves your day!"
+title: "0.105：安全模式、页眉和页脚、新的区域编辑器、Garmin、Sighthound"
+description: "5 个新集成、大量 Lovelace 更新、全新的区域编辑器，还有帮你渡过难关的安全模式！"
 date: 2020-02-05 00:00:00
 date_formatted: "February 5, 2020"
 author: Franck Nijhof

@@ -1,6 +1,6 @@
 ---
-title: "0.74: Tuya, Cloudflare DNS, Push Camera and Users UI"
-description: "This release builds on top of the previous release, as that is how releases work."
+title: "0.74：Tuya、Cloudflare DNS、推送摄像头与用户管理界面"
+description: "本次版本是在上一个版本的基础上构建的，因为版本发布本就是如此运作的。"
 date: 2018-07-20 00:01:00
 date_formatted: "July 20, 2018"
 author: Paulus Schoutsen

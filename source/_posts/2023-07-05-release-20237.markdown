@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2023.7: Responding services"
-description: "Services can now respond with data, a new dialog for lock, sentence triggers, fewer backward-incompatible changes, Bluetooth proxies are now the fastest option, copy 'n paste in dashboards, brand new image entities, a dashboard action to open assist, climate support for Matter, and more!"
+title: "2023.7：可响应的服务"
+description: "服务现在可以返回数据、全新的锁对话框、句子触发器、更少的向后不兼容变更、Bluetooth 代理成为最快的选择、仪表板支持复制粘贴、全新的图像实体、新增打开 Assist 的仪表板操作、Matter 新增温控设备支持，以及更多内容！"
 date: 2023-07-05 00:00:00
 date_formatted: "July 5, 2023"
 author: Franck Nijhof

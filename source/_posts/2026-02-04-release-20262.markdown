@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2026.2: Home, sweet overview"
-description: "Overview dashboard is now the default for everyone, contribute to a community-powered device database, add-ons become apps, a completely redesigned Quick search with instant access to everything, a brand new distribution card, new sun triggers and light conditions, and more!"
+title: "2026.2：家，甜蜜的概览"
+description: "概览仪表盘现已成为所有人的默认视图，可为社区驱动的设备数据库贡献数据，附加组件变身为应用，完全重新设计的快速搜索让您即刻访问一切，还有全新的分布卡片、新增的太阳触发器和光照条件，以及更多精彩内容！"
 date: 2026-02-04 00:00:00
 date_formatted: "February 4, 2026"
 author: Franck Nijhof

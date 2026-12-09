@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Summing-up the month of 'What the heck?!'
-description: All good things come to an end, including the month of 'What the heck?!'. So, how was this first edition?
+title: "\"What the heck?!\"月活动总结"
+description: "美好的时光终有尽头，\"What the heck?!\"月也不例外。那么，这第一届活动办得如何呢？"
 date: 2020-09-19 00:00:00
 date_formatted: "September 19, 2020"
 author: Franck Nijhof

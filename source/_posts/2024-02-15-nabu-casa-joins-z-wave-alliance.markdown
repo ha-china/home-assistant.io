@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Nabu Casa joins the Z-Wave Alliance"
-description: "We have joined the Z-Wave Alliance, thanks to revenue from Home Assistant Link subscribers, and will start the certification process for Z-Wave JS."
+title: "Nabu Casa 加入 Z-Wave 联盟"
+description: "得益于 Home Assistant Link 订阅者带来的收入，我们已加入 Z-Wave 联盟，并将启动 Z-Wave JS 的认证流程。"
 date: 2024-02-15 00:00:01
 date_formatted: "February 15, 2024"
 author: Paulus Schoutsen

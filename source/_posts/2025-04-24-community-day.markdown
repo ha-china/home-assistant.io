@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Register today for Community Day 2025"
-description: "On May 24th join in on meetups happening around the world."
+title: "立即报名参加 2025 社区日"
+description: "5 月 24 日，加入在世界各地举办的聚会活动。"
 date: 2025-04-24 00:00:01
 date_formatted: "April 24, 2025"
 author: Missy Quarry

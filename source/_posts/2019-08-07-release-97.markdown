@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.97: Apache Kafka, Fortigate, Twente Milieu"
-description: "Core config and configuration.yaml tools have been split up and a new reload scenes service has been introduced."
+title: "0.97：Apache Kafka、Fortigate、Twente Milieu"
+description: "核心配置和 configuration.yaml 工具已被拆分，并新增了 reload scenes（重载场景）服务。"
 date: 2019-08-07 01:11:03
 date_formatted: "August 7, 2019"
 author: Paulus Schoutsen

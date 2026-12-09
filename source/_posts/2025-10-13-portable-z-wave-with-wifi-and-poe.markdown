@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Connect ZWA-2 anywhere: Use Z-Wave over Wi-Fi or PoE"
-description: "Introducing Portable Z-Wave, an experimental firmware that lets you use Z-Wave over the built-in Wi-Fi or even add PoE."
+title: "随处连接 ZWA-2：通过 Wi-Fi 或 PoE 使用 Z-Wave"
+description: "隆重推出 Portable Z-Wave，这是一款实验性固件，让您可以通过内置 Wi-Fi 使用 Z-Wave，甚至还能添加 PoE。"
 date: 2025-10-13 00:00:01
 date_formatted: "October 13, 2025"
 author: Keith Burzinski

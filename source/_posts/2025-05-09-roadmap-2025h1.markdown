@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Roadmap 2025: A Truly Smart Home through Collective Intelligence"
-description: "Having achieved the goals of our first-year roadmap, we're now introducing an ambitious new project."
+title: "2025 年路线图：以集体智慧打造真正的智能家居"
+description: "在实现首年路线图的目标后，我们现已推出一个雄心勃勃的新项目。"
 date: 2025-05-09 00:00:01
 date_formatted: "May 9, 2025"
 author: Madelena Mak

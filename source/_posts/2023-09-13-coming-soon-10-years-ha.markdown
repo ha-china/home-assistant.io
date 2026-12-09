@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Celebrate 10 years with us"
-description: "Join us on September 17 to look back on ten years of Home Assistant and hear some very special announcements..."
+title: "与我们共庆10周年"
+description: "9月17日，与我们一起回顾Home Assistant走过的十年，并聆听一些非常特别的公告……"
 date: 2023-09-13 00:00:00
 date_formatted: "September 13, 2023"
 author: Paulus Schoutsen

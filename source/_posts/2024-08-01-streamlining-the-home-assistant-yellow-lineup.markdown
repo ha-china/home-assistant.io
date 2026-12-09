@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Streamlining the Home Assistant Yellow lineup"
-description: "Home Assistant Yellow continues to be our flagship product, and the line is getting a small tweak."
+title: "精简 Home Assistant Yellow 产品线"
+description: "Home Assistant Yellow 仍将是我们的旗舰产品，该产品线将迎来小幅调整。"
 date: 2024-08-01 00:00:01
 date_formatted: "August 1, 2024"
 author: Andy Gill

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Home Assistant Yellow"
-description: "Join our crowdfunding campaign for the easiest way to run Home Assistant."
+description: "加入我们的众筹活动，以最简单的方式运行 Home Assistant。"
 date: 2021-09-13 00:00:00
 date_formatted: "September 15, 2021"
 author: Paulus Schoutsen

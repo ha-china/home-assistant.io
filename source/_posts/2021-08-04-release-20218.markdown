@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2021.8.0: Feel the energy ⚡️"
-description: "Introducing Home Energy Management, long-term statistics, new Lovelace sidebar layout and statistics graph card, sirens, additional lock capabilities and new advanced templating features"
+title: "2021.8.0：感受能源 ⚡️"
+description: "推出家庭能源管理、长期统计数据、全新的 Lovelace 侧边栏布局和统计图表卡片、警报器、更多门锁功能以及全新的高级模板功能"
 date: 2021-08-04 00:00:00
 date_formatted: "August 4, 2021"
 author: Franck Nijhof

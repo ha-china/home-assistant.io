@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Heatit joins Works with Home Assistant"
-description: "Explore their Z-Wave heating and safety solutions designed to keep your home warm and locally controlled."
+title: "Heatit 加入 Works with Home Assistant"
+description: "探索其 Z-Wave 供暖与安全解决方案，让您的家保持温暖，并实现本地控制。"
 date: 2026-03-24 00:00:01
 date_formatted: "March 24, 2026"
 author: Miranda Bishop

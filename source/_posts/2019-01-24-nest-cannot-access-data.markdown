@@ -1,6 +1,6 @@
 ---
-title: "[Update: we are wrong] Nest locks users out of their own data"
-description: "Nest is no longer accepting new developer accounts or certifications, blocking you from accessing your data."
+title: "【更新：我们错了】Nest 将用户锁在自己的数据之外"
+description: "Nest 不再接受新的开发者账号或认证，使你无法访问自己的数据。"
 date: 2019-01-24 00:01:00
 date_formatted: "January 24, 2019"
 author: Paulus Schoutsen

@@ -1,6 +1,6 @@
 ---
-title: "The Open Home"
-description: "Our vision for the smart home: privacy, choice and sustainability."
+title: "开放之家"
+description: "我们对智能家居的愿景：隐私、选择与可持续发展。"
 date: 2021-12-23 00:01:00
 date_formatted: "December 23, 2021"
 author: Paulus Schoutsen

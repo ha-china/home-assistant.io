@@ -1,6 +1,6 @@
 ---
-title: "Launched: Data Science Portal"
-description: "Learn about your data that is stored and how to get started exploring it."
+title: "已上线：数据科学门户"
+description: "了解您存储的数据，以及如何开始探索这些数据。"
 date: 2018-12-27 00:01:00
 date_formatted: "December 27, 2018"
 author: Paulus Schoutsen

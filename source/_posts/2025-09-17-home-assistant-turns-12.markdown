@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Happy 12th Birthday, Home Assistant!"
-description: "This year we’re sharing some stories from the community and some stats about our growth."
+description: "今年我们将分享一些来自社区的故事，以及一些关于我们成长的数据。"
 date: 2025-09-17 00:00:01
 date_formatted: "September 17, 2025"
 updated: 2026-11-24 00:00:00

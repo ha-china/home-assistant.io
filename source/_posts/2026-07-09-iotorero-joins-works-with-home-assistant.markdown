@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "IoTorero joins Works with Home Assistant"
-description: "The first pre-flashed ESPHome smart plugs and relays to join Works with Home Assistant are here. Meet: IoTorero!"
+title: "IoTorero 加入 Works with Home Assistant"
+description: "首批预刷写 ESPHome 的智能插座和继电器正式加入 Works with Home Assistant。来认识一下：IoTorero！"
 date: 2026-07-09 00:00:01
 date_formatted: "July 9, 2026"
 author: Miranda Bishop

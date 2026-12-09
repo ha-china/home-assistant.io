@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2025.6: Getting picky about Bluetooth"
-description: "Great new Bluetooth connection graphs, all pickers have been revamped, sidebar management improvements, (un)group media players straight from your dashboards, and more!"
+title: "2025.6：对 Bluetooth 挑剔起来"
+description: "全新的 Bluetooth 连接图表，所有选择器全面改版，侧边栏管理改进，可直接在仪表盘上对媒体播放器进行分组/取消分组，还有更多精彩内容！"
 date: 2025-06-11 00:00:00
 date_formatted: "June 11, 2025"
 author: Franck Nijhof

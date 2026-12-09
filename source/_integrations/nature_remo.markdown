@@ -1,5 +1,5 @@
 ---
-title: Nature Remo
+title: "Nature Remo"
 description: 将 Nature Remo 智能遥控器与 Home Assistant 集成的说明。
 ha_release: '2026.11'
 ha_categories:

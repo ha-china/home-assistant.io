@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Frient joins Works with Home Assistant"
-description: "After a long break, more Zigbee devices join the program, bringing everything from energy meter monitoring to smoke alarms."
+title: "Frient 加入 Works with Home Assistant"
+description: "时隔许久，又有更多 Zigbee 设备加入该计划，涵盖从电能表监测到烟雾报警器的各类产品。"
 date: 2025-09-02 00:00:01
 date_formatted: "September 2, 2025"
 author: Miranda Bishop

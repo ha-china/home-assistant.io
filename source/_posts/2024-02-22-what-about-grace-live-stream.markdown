@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "What about Grace? Tune in to our special livestream next week!"
-description: "Why is Grace important to us? Well, we have a habit of naming our projects after influential women in tech. And we have been working on a little something special and can’t wait to show you!"
+title: "Grace 是什么？敬请关注我们下周的特别直播！"
+description: "为什么 Grace 对我们如此重要？我们习惯以科技界极具影响力的女性来命名项目。而且我们一直在筹备一份特别的小惊喜，迫不及待想展示给大家！"
 date: 2024-02-22 00:00:01
 date_formatted: "February 22, 2024"
 author: Madelena Mak

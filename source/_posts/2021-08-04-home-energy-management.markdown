@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Energy Management in Home Assistant"
-description: "Monitor your energy usage, transition to sustainable energy and save money."
+title: "Home Assistant 中的能源管理"
+description: "监控您的能源使用情况，转向可持续能源并节省开支。"
 date: 2021-08-04 00:01:00
 date_formatted: "August 4, 2021"
 author: Paulus Schoutsen

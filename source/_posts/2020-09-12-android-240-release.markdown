@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant Companion Android App Release 2.4.0"
-description: "What's new with the Home Assistant Companion Android App in 2.4.0"
+title: "Home Assistant Android 伴侣应用 2.4.0 版本发布"
+description: "Home Assistant Android 伴侣应用 2.4.0 有哪些新变化"
 date: 2020-09-12 00:00:00
 date_formatted: "September 12, 2020"
 comments: true

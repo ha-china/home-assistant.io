@@ -1,6 +1,6 @@
 ---
-title: Full Changelog for Home Assistant Core 2023.5
-description: Detailed changelog for the Home Assistant Core 2023.5 release
+title: "Home Assistant Core 2023.5 完整更新日志"
+description: "Home Assistant Core 2023.5 版本的详细更新日志"
 ---
 以下是 Home Assistant Core 2023.5 版本中包含的所有更改。
 

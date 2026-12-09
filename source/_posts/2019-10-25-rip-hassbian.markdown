@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "R.I.P Hassbian"
-description: "The end of Hassbian"
+description: "Hassbian 的终结"
 date: 2019-10-26 06:00:00
 date_formatted: "October 26, 2019"
 author: Fredrik Lindqvist

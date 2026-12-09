@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Raspberry Pi 5 support and more in Home Assistant OS release 12 & Supervisor update"
-description: "HAOS 12 adds support for Raspberry Pi 5 and ODROID-M1S boards, with the Linux kernel updated to 6.6. Additionally, backups have become faster, and add-ons can now signal when they should not be auto-updated."
+title: "Home Assistant OS 12 发布：支持 Raspberry Pi 5 及更多，并更新 Supervisor"
+description: "HAOS 12 新增对 Raspberry Pi 5 和 ODROID-M1S 开发板的支持，Linux 内核更新至 6.6。此外，备份速度更快，加载项现在可以标记何时不应自动更新。"
 date: 2024-02-26 00:00:00
 date_formatted: "February 26, 2024"
 author: Stefan Agner

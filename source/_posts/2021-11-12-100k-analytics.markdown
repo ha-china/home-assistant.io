@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "100,000 installations in analytics!"
-description: "Our opt-in analytics have reached their first milestone: 100k users."
+description: "我们的自愿启用分析功能已达成首个里程碑：10 万用户。"
 date: 2021-11-12 00:00:00
 date_formatted: "November 12, 2021"
 author: Paulus Schoutsen

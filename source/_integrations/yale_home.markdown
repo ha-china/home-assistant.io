@@ -1,5 +1,5 @@
 ---
-title: Yale Home
+title: "Yale Home"
 description: 使用 Yale 集成连接并控制您的 Yale Home 设备
 ha_release: 2024.9
 ha_domain: yale_home

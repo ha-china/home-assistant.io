@@ -1,6 +1,6 @@
 ---
-title: "State of the Union"
-description: "Paulus speaks about the origin of Home Assistant and where we're heading."
+title: "发展现状报告"
+description: "Paulus 讲述 Home Assistant 的起源，以及我们未来的发展方向。"
 date: 2018-11-16 00:01:00
 date_formatted: "November 16, 2018"
 author: Paulus Schoutsen

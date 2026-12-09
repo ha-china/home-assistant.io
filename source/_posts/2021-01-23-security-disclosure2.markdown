@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Security Disclosure 2: vulnerabilities in custom integrations HACS, Font Awesome and others"
-description: "Update your Home Assistant instance as soon as possible."
+title: "安全披露 2：自定义集成 HACS、Font Awesome 等存在漏洞"
+description: "请尽快更新您的 Home Assistant 实例。"
 date: 2021-01-23 00:00:00
 date_formatted: "January 23, 2021"
 updated: 2026-11-24 00:00:00

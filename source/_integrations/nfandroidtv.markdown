@@ -1,5 +1,5 @@
 ---
-description: Notifications for Android TV / Fire TV
+description: "Android TV / Fire TV 通知"
 ha_release: 0.32
 ha_domain: nfandroidtv
 ---

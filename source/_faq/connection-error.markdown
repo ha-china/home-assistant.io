@@ -1,6 +1,6 @@
 ---
-title: "Connection error"
-description: "A connection error in the logs almost always means a device, service, or network on your side is unreachable, not a bug in Home Assistant."
+title: "连接错误"
+description: "日志中的连接错误几乎总是意味着您这边的设备、服务或网络无法访问，而不是 Home Assistant 的 bug。"
 ha_category: Usage
 ---
 日志中的连接错误通常表示您一侧的设备、服务或网络无法访问，并非 Home Assistant 的故障。例如：

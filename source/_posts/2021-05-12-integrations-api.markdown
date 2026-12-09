@@ -1,6 +1,6 @@
 ---
-title: "Why Home Assistant doesn't have an external API for integrations"
-description: "How our API design promotes an open IoT ecosystem."
+title: "为什么 Home Assistant 没有面向集成的外部 API"
+description: "我们的 API 设计如何促进开放的 IoT 生态系统。"
 date: 2021-05-12 00:00:00
 date_formatted: "May 12, 2021"
 author: Paulus Schoutsen

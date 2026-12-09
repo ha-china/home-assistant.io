@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2021.10.0: Z-Wave S2 support, Tuya, secure ESPHome and 400 new icons"
-description: "Z-Wave JS S2 support, the new official Tuya integration, secure communications with ESPHome devices, and 400 new MDI icons!"
+title: "2021.10.0：Z-Wave S2 支持、Tuya、安全的 ESPHome 以及 400 个新图标"
+description: "Z-Wave JS S2 支持、全新的官方 Tuya 集成、与 ESPHome 设备的安全通信，以及 400 个新 MDI 图标！"
 date: 2021-10-06 00:00:00
 date_formatted: "October 6, 2021"
 author: Franck Nijhof

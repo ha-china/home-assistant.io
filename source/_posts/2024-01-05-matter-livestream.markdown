@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "The State of Matter livestream"
-description: "We’re having a Matter livestream on Wednesday, January 10. Ask all your questions about Matter and Home Assistant in the comment section!"
+title: "Matter 现状直播"
+description: "我们将于 1 月 10 日星期三举行 Matter 直播。欢迎在评论区提出所有关于 Matter 和 Home Assistant 的问题！"
 date: 2024-01-05 00:00:01
 date_formatted: "January 5, 2024"
 author: Marcel van der Veldt

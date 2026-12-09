@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant OS 11: Low-latency scheduler and VM snapshot improvements"
-description: "Home Assistant OS 11 released with low-latency scheduler enabled and VM snapshot improvements on KVM/Proxmox."
+title: "Home Assistant OS 11：低延迟调度器与 VM 快照改进"
+description: "Home Assistant OS 11 发布，启用低延迟调度器，并带来 KVM/Proxmox 上 VM 快照的改进。"
 date: 2023-10-14 00:00:00
 date_formatted: "October 14, 2023"
 author: Stefan Agner

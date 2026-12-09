@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Everything Smart Home joins Works with Home Assistant"
-description: "Discover our newest partner’s Everything Presence range: three millimeter-wave ESPHome sensors that put you in control of your data."
+title: "Everything Smart Home 加入 Works with Home Assistant 计划"
+description: "探索我们最新合作伙伴的 Everything Presence 系列：三款毫米波 ESPHome 传感器，让您掌控自己的数据。"
 date: 2026-10-27 00:00:01
 date_formatted: "October 27, 2026"
 author: Jacqueline Ajayi

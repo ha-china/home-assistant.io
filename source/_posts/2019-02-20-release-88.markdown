@@ -1,6 +1,6 @@
 ---
-title: "0.88: Persons, Command line auth and event subscriptions"
-description: "Happy new release day to all of you! Great features, solid bug fixes and performance gains."
+title: "0.88：人员、命令行认证与事件订阅"
+description: "祝大家新版本发布日快乐！出色的功能、扎实的错误修复和性能提升。"
 date: 2019-02-20 00:11:03
 date_formatted: "February 20, 2019"
 author: Paulus Schoutsen

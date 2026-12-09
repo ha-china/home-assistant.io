@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Works with Home Assistant becomes part of the Open Home Foundation"
-description: "A number of changes to the program are looking to build a better hardware ecosystem for the smart home."
+title: "Works with Home Assistant 计划成为 Open Home Foundation 的一部分"
+description: "该计划的多项变更旨在为智能家居打造更完善的硬件生态系统。"
 date: 2024-08-08 00:00:01
 date_formatted: "August 8, 2024"
 author: Guy Sie

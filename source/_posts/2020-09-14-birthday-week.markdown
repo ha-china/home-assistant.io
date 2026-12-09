@@ -1,6 +1,6 @@
 ---
 title: "Happy 7th birthday Home Assistant! 🎉"
-description: "We're turning 7 this week and are celebrating this with a week of cool releases. Keep an eye on the blog for the latest."
+description: "本周我们迎来7岁生日，将以一整周的精彩版本发布来庆祝。请关注博客获取最新动态。"
 date: 2020-09-14 00:00:00
 date_formatted: "September 14, 2020"
 comments: true

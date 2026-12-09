@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to configure UniFi Network integration with UniFi Network application by Ubiquiti.
+description: "如何配置 UniFi Network 集成以与 Ubiquiti 的 UniFi Network 应用程序配合使用的说明。"
 ha_release: 0.81
 ha_domain: unifi
 ---

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "On device wake word on ESP32-S3 is here - Voice: Chapter 6"
-description: "This chapter brings on-device wake word detection (microWakeWord), customization for sentence triggers, additional intents for controlling devices, and better error messages."
+title: "ESP32-S3 设备端唤醒词来了 - 语音：第六章"
+description: "本章带来了设备端唤醒词检测（microWakeWord）、句子触发器自定义、更多用于控制设备的意图，以及更好的错误消息。"
 date: 2024-02-21 00:00:00
 date_formatted: "February 21, 2024"
 author: Michael Hansen

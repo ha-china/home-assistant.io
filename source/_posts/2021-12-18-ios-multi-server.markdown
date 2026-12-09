@@ -1,6 +1,6 @@
 ---
-title: "Multi-server support in iOS 2021.12"
-description: "Configure multiple servers and easily switch between them."
+title: "iOS 2021.12 中的多服务器支持"
+description: "配置多个服务器，并轻松切换。"
 date: 2021-12-18 00:00:00
 date_formatted: "December 18, 2021"
 author: Zac West

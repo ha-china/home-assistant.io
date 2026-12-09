@@ -1,6 +1,6 @@
 ---
-title: "The Supervisor joins the party"
-description: "In celebration of the 7th anniversary of Home Assistant, we’ve got some Supervisor updates to show you."
+title: "Supervisor 加入派对"
+description: "为庆祝 Home Assistant 7 周年，我们准备了一些 Supervisor 更新展示给大家。"
 date: 2020-09-16 00:00:00
 date_formatted: "September 16, 2020"
 comments: true

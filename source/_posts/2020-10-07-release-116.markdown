@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.116: Entities card row editor, restore snapshots and performance metrics"
-description: "Snapshots can now be uploaded and restored during onboarding. Entities card rows now have a UI editor, automation editor weekday support, and Supervisor performance metrics"
+title: "0.116：实体卡片行编辑器、恢复快照与性能指标"
+description: "现在可以在引导设置过程中上传和恢复快照。实体卡片行新增 UI 编辑器，自动化编辑器支持星期几设置，并新增 Supervisor 性能指标"
 date: 2020-10-07 00:00:00
 date_formatted: "October 7, 2020"
 author: Franck Nijhof

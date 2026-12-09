@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.107: Multiple Lovelace Dashboards, adds helpers, new media player card"
-description: "7 new integrations! Tons of beautiful improvements and amazing new features for the frontend."
+title: "0.107：多个 Lovelace 仪表板、新增辅助元素、全新媒体播放器卡片"
+description: "新增 7 个集成！前端带来大量精美的改进和令人惊叹的新功能。"
 date: 2020-03-18 00:00:00
 date_formatted: "March 18, 2020"
 author: Franck Nijhof

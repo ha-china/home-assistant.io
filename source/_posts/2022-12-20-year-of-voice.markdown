@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2023: Home Assistant's year of Voice"
-description: "Our goal for 2023 is to let users control Home Assistant in their own language."
+description: "我们 2023 年的目标是让用户能够用自己的语言控制 Home Assistant。"
 date: 2022-12-20 00:00:00
 date_formatted: "December 20, 2022"
 author: Paulus Schoutsen

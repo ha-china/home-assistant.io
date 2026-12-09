@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Making our web analytics open source with Plausible"
-description: "Find out how and why we’re implementing analytics on our websites: via open source software with no personal data collection or tracking."
+title: "用 Plausible 将我们的网站分析开源"
+description: "了解我们如何以及为何在网站上实施分析：通过开源软件实现，不收集个人数据，也不进行追踪。"
 date: 2026-07-29 00:00:01
 date_formatted: "July 29, 2026"
 author: Darren Griffin

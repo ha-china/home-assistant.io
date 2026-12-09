@@ -1,9 +1,9 @@
 ---
-title: "Search medication"
+title: "搜索药品"
 action: mijn_farmad_apotheek.search_medication
 domain: mijn_farmad_apotheek
 response: required
-description: "Searches the catalog of a Farmad pharmacy by product name or CNK and returns up to 25 matching products."
+description: "通过产品名称或 CNK 搜索 Farmad 药房的目录，并返回最多 25 个匹配的产品。"
 since: "2026.11"
 related_actions:
   - mijn_farmad_apotheek.order_medication

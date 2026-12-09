@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2024.6: Dipping our toes in the world of AI using LLMs 🤖"
-description: "Control your home with an AI powered Assist, conditional sections and cards for your dashboards, amazing new media player commands, and so much more! 🚀"
+title: "2024.6：初探使用 LLM 的 AI 世界 🤖"
+description: "使用 AI 驱动的 Assist 控制您的家，为仪表盘带来条件区块和卡片，惊艳的全新媒体播放器命令，还有更多精彩内容！🚀"
 date: 2024-06-05 00:00:00
 date_formatted: "June 5, 2024"
 author: Franck Nijhof

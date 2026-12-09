@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant Companion Apps: New and Upcoming Features"
-description: "What's new and what's in the works with the companion apps"
+title: "Home Assistant 伴侣应用：新功能与即将推出的功能"
+description: "伴侣应用的新功能及正在开发中的内容"
 date: 2020-08-05 00:00:00
 date_formatted: "August 5, 2020"
 comments: true

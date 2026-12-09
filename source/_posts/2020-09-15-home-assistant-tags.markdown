@@ -1,6 +1,6 @@
 ---
 title: "Home Assistant Tags"
-description: "Power your home and life with NFC tags, now a first-class citizen in Home Assistant."
+description: "用 NFC 标签为您的家庭和生活赋能，NFC 现已成为 Home Assistant 中的一等公民。"
 date: 2020-09-15 00:01:00
 date_formatted: "September 15, 2020"
 comments: true

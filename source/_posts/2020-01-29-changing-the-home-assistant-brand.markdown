@@ -1,6 +1,6 @@
 ---
-title: "Changing the Home Assistant Brand"
-description: "Re-branding Home Assistant to make naming things easier!"
+title: "更改 Home Assistant 品牌"
+description: "重塑 Home Assistant 品牌，使命名更加轻松！"
 date: 2020-01-29 00:00:00
 date_formatted: "January 29, 2020"
 author: Paulus Schoutsen

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Celebrate the holidays with open standards"
-description: "A lot of news dropped around open standards. Time for a quick round up."
+title: "用开放标准庆祝节日"
+description: "开放标准方面发布了大量新闻。是时候快速盘点一下了。"
 date: 2019-12-20 0:43:02
 date_formatted: "December 20, 2019"
 author: Paulus Schoutsen

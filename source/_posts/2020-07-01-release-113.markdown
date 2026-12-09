@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.113: Automations & Scripts, and even more performance!"
-description: "Automate with sub-second precision in different running modes, use loops, repeats, choose and cool down. New MDI icons and a generally faster performance with lower CPU usage"
+title: "0.113：自动化与脚本，性能更上一层楼！"
+description: "以不同的运行模式实现亚秒级精度的自动化，支持循环、重复、选择和冷却。新增 MDI 图标，整体运行速度更快，CPU 占用更低。"
 date: 2020-07-22 00:00:00
 date_formatted: "July 22, 2020"
 updated: 2026-11-24 00:00:00

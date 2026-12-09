@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2021.6: A little bit of everything"
-description: "A release full of nice little things! Dual mode support for themes, push updates for Hue, control the polling interval of any integration and tons of UI tweaks!"
+title: "2021.6：包罗万象"
+description: "一个充满美好小细节的版本！主题支持双模式、Hue 推送更新、可控制任意集成的轮询间隔，还有大量 UI 微调！"
 date: 2021-06-02 00:00:00
 date_formatted: "June 2, 2021"
 author: Franck Nijhof

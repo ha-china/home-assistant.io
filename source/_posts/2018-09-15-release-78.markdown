@@ -1,6 +1,6 @@
 ---
-title: "0.78: More auth, Switchmate, Yale Smart Alarm, OpenTherm"
-description: "We're 5! We got some great new auth stuff in this release and support for Switchmate, Yale Smart Alarm and OpenTherm."
+title: "0.78：更多认证功能、Switchmate、Yale Smart Alarm、OpenTherm"
+description: "我们 5 岁啦！本次发布带来了一些很棒的新认证功能，并新增了对 Switchmate、Yale Smart Alarm 和 OpenTherm 的支持。"
 date: 2018-09-17 00:01:00
 date_formatted: "September 17, 2018"
 author: Paulus Schoutsen

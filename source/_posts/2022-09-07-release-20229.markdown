@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2022.9: Home Assistant Birthday Release!"
-description: "New revamped Automation Editor, Weekly Schedule helper to help with automations, and Paul Bottein (Mushroom Cards) joins Nabu Casa"
+title: "2022.9：Home Assistant 生日版发布！"
+description: "全新改版的自动化编辑器、助力自动化的每周日程助手，以及 Paul Bottein（Mushroom Cards）加入 Nabu Casa"
 date: 2022-09-07 02:00:00
 date_formatted: "September 7, 2022"
 author: Zack Barett

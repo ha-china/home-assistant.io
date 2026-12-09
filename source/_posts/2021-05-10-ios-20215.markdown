@@ -1,6 +1,6 @@
 ---
-title: "Easier notifications in iOS 2021.5"
-description: "The latest release of the iOS app allows writing easier notifications for both mobile apps."
+title: "iOS 2021.5 中更简单的通知"
+description: "iOS 应用的最新版本支持为两个移动应用编写更简单的通知。"
 date: 2021-05-10 00:00:00
 date_formatted: "May 10, 2021"
 author: Zac West

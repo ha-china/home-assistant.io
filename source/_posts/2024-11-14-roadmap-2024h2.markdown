@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Roadmap 2024 Year-end Update: Full steam ahead!"
-description: "Update on the progress of our 2024 roadmap and a glimpse of what's coming up next."
+title: "2024 路线图年终更新：全速前进！"
+description: "介绍我们 2024 路线图的最新进展，并抢先一窥接下来的计划。"
 date: 2024-11-15 00:00:00
 date_formatted: "November 15, 2024"
 author: Madelena Mak

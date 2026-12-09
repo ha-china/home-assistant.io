@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights, first edition!"
-description: "A different take on the UI, a smart toilet roll holder and the DIY smart mailbox"
+title: "社区精选，第一期！"
+description: "别具一格的 UI、智能厕纸架和 DIY 智能邮箱"
 date: 2020-01-31 00:00:00
 date_formatted: "January 31, 2020"
 author: Franck Nijhof

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Companion app for iOS 2024.5: Let me Assist you 🍎"
-description: "Assist on iOS and companion App progress so far."
+title: "iOS 伴侣应用 2024.5：让 Assist 来帮你 🍎"
+description: "迄今为止 Assist 在 iOS 和伴侣应用方面的进展。"
 date: 2024-05-22 00:00:02
 date_formatted: "May 22, 2024"
 author: Bruno Pantaleão

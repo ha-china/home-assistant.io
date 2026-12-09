@@ -1,0 +1,21 @@
+shard 0/4: 29/113 job(s)
+29 file(s) with English frontmatter values
+29 left to fix (rest done in previous runs)
+  ! abrp.markdown round 1: HTTP 429 — retry in 30s
+  ! nature_remo.markdown round 1: HTTP 503 — retry in 30s
+  ! abrp.markdown round 2: HTTP 503 — retry in 60s
+  ! nature_remo.markdown round 2: HTTP 503 — retry in 60s
+  ! abrp.markdown round 3: HTTP 503 — retry in 120s
+  ! nature_remo.markdown round 3: HTTP 503 — retry in 120s
+  ! abrp.markdown round 4: HTTP 503 — retry in 240s
+  ! nature_remo.markdown round 4: HTTP 503 — retry in 240s
+  ! nature_remo.markdown round 5: HTTP 503 — retry in 480s
+  ! third_reality.markdown round 1: HTTP 503 — retry in 30s
+  ! third_reality.markdown round 2: HTTP 503 — retry in 60s
+  ! third_reality.markdown round 3: HTTP 503 — retry in 120s
+  ! third_reality.markdown round 4: HTTP 503 — retry in 240s
+progress: 10 fixed, 12 left
+progress: 20 fixed, 2 left
+progress: 22 fixed, 0 left
+progress: 23 fixed, 0 left
+DONE: 23 file(s) fixed

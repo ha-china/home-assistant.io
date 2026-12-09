@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Reolink joins Works with Home Assistant"
-description: "Offering the program’s first certified cameras and doorbells."
+title: "Reolink 加入 Works with Home Assistant 计划"
+description: "提供该计划首批认证的摄像头和门铃。"
 date: 2025-04-17 00:00:01
 date_formatted: "April 17, 2025"
 author: Miranda Bishop

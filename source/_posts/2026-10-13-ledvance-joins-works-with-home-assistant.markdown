@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "LEDVANCE joins Works with Home Assistant"
-description: "LEDVANCE joins Works with Home Assistant, bringing a century of lighting heritage and 116 certified Matter devices to our community 🎉"
+title: "LEDVANCE 加入 Works with Home Assistant"
+description: "LEDVANCE 加入 Works with Home Assistant，为我们的社区带来百年照明传承和 116 款经过 Matter 认证的设备 🎉"
 date: 2026-10-13 00:00:01
 date_formatted: "October 13, 2026"
 author: Jacqueline Ajayi

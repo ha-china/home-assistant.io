@@ -1,6 +1,6 @@
 ---
-title: "Tutorial: Add your first integration"
-description: "Add your first integration to Home Assistant. Choose from over a thousand brands, with most setups handled by the user interface."
+title: "教程：添加你的第一个集成"
+description: "将你的第一个集成添加到 Home Assistant。从一千多个品牌中选择，大多数设置均可通过用户界面完成。"
 ---
 In this tutorial, you add your first {% term integration %}. Integrations connect Home Assistant to your devices and services. Home Assistant works with devices and services from over a thousand brands, and you add most of them from the user interface in a few steps.
 

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2022.7: A stunning performance"
-description: "Huge performance improvements, update your Z-Wave devices directly from the UI, auto completions for MDI icons, and filters for the history panel!"
+title: "2022.7：惊艳的表现"
+description: "性能大幅提升，可直接从 UI 更新 Z-Wave 设备，MDI 图标自动补全，以及历史面板筛选功能！"
 date: 2022-07-06 00:00:00
 date_formatted: "July 6, 2022"
 author: Franck Nijhof

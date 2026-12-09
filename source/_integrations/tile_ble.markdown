@@ -1,5 +1,5 @@
 ---
-title: Tile BLE
+title: "Tile BLE"
 description: 有关如何在本地通过 Home Assistant 追踪 Tile 蓝牙追踪器的说明。
 ha_release: 2026.12
 ha_categories:

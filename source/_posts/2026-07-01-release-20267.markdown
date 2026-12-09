@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2026.7: Automations that speak your language"
-description: "Purpose-specific triggers and conditions graduate from Labs to become the new default, letting your automations describe what you want instead of the technical building blocks underneath. The logbook is rebuilt into the new Activity timeline, an update-all button, dedicated infrared and radio frequency panels, an overhauled ZHA Zigbee device management, and 10 new integrations from the community!"
+title: "2026.7：懂你语言的自动化"
+description: "针对特定用途的触发器和条件从 Labs 毕业成为新的默认选项，让你的自动化描述你想要的结果，而不是底层的技术构件。日志簿被重构为全新的活动时间线，新增一键全部更新按钮、专用的红外和射频面板、全面改版的 ZHA Zigbee 设备管理，以及来自社区的 10 个新集成！"
 date: 2026-07-01 00:00:00
 date_formatted: "July 1, 2026"
 updated: 2026-11-24 00:00:00

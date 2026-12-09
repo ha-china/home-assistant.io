@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant is 11 years old!"
-description: "This year, we celebrate the community and the people who make Home Assistant what it is."
+title: "Home Assistant 11 岁了！"
+description: "今年，我们庆祝社区以及成就了 Home Assistant 的每一个人。"
 date: 2024-09-18 00:00:01
 date_formatted: "September 18, 2024"
 updated: 2026-11-24 00:00:00

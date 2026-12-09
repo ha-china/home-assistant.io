@@ -1,5 +1,5 @@
 ---
-title: Motionblinds Matter
+title: "Motionblinds Matter"
 description: 通过 Matter 集成控制您的 Motionblinds Matter 设备。
 ha_categories:
   - blinds_curtains

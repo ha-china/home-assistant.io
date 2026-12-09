@@ -1,8 +1,8 @@
 ---
-title: "Arm alarm away"
+title: "警报离家布防"
 action: alarm_control_panel.alarm_arm_away
 domain: alarm_control_panel
-description: "Arm an alarm control panel in away mode. Optionally provide a code if your alarm panel requires one."
+description: "将警报控制面板设为离家布防模式。如果您的警报面板需要密码，可以选择提供密码。"
 related_actions:
   - alarm_control_panel.alarm_disarm
   - alarm_control_panel.alarm_arm_home

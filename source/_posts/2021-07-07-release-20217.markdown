@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2021.7: A new entity, trigger IDs and script debugging"
-description: "Presenting the select entity, identify the automation trigger by an ID, debugging and tracing for scripts and easily parse dates in templates."
+title: "2021.7：新实体、触发器 ID 和脚本调试"
+description: "推出 select 实体，通过 ID 识别自动化触发器，支持脚本调试与追踪，并可在模板中轻松解析日期。"
 date: 2021-07-07 00:00:00
 date_formatted: "July 7, 2021"
 author: Franck Nijhof

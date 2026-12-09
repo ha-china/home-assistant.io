@@ -1,6 +1,6 @@
 ---
-title: "Oculus Quest Meet the Smart Home!"
-description: "Automate your home based on how you use your Quest!"
+title: "Oculus Quest 遇见智能家居！"
+description: "根据你使用 Quest 的方式，实现家居自动化！"
 date: 2022-01-07 00:00:00
 date_formatted: "January 07, 2022"
 comments: true

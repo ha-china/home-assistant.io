@@ -1,5 +1,5 @@
 ---
-title: Everything Smart Home
+title: "智能家居大全"
 description: 使用 ESPHome 集成连接并控制您的 Everything Smart Home 设备
 ha_release: 0.85
 ha_domain: everything_smart_home

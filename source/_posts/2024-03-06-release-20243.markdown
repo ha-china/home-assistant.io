@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2024.3: Drag 'n Drop it like it's hot! 🎉"
-description: "Drag 'n drop in your dashboards using a brand-new sections view and start up twice as fast! Run scripts with user input from your dashboards, a new energy graph for individual devices, new sentences for Assist, translate states in your templates, and more!"
+description: "使用全新的分区视图在仪表盘中拖放，启动速度提升一倍！从仪表盘运行支持用户输入的脚本、为单个设备提供全新的能源图表、Assist 新增语句、在模板中翻译状态，以及更多！"
 date: 2024-03-06 00:00:00
 date_formatted: "March 6, 2024"
 author: Franck Nijhof

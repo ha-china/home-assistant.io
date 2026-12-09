@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.99: Withings, Device Automations, launch Home Assistant Cast from Python."
-description: "11 new integrations, many tweaks/features for the frontend and easier automations for everyone."
+title: "0.99：Withings、设备自动化、从 Python 启动 Home Assistant Cast。"
+description: "11 个新集成，大量前端调整与新功能，让每个人的自动化更加简单。"
 date: 2019-09-18 01:11:03
 date_formatted: "September 18, 2019"
 author: Paulus Schoutsen

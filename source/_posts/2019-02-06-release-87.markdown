@@ -1,6 +1,6 @@
 ---
-title: "0.87: SmartThings, Areas and Entity Registry UI."
-description: "Integrate SmartThings with ease, place devices in areas and manage entities via the UI in yet another awesome Home Assistant release."
+title: "0.87：SmartThings、区域与实体注册表界面。"
+description: "轻松集成 SmartThings，将设备归入区域，并通过界面管理实体——又一个精彩的 Home Assistant 版本。"
 date: 2019-02-06 00:01:03
 date_formatted: "February 6, 2019"
 author: Paulus Schoutsen

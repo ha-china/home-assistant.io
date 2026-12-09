@@ -1,6 +1,6 @@
 ---
 title: "Lovelace UI released!"
-description: "After 8 months of development, we're proud to release our brand new Lovelace UI."
+description: "经过 8 个月的开发，我们自豪地发布全新的 Lovelace UI。"
 date: 2019-01-23 00:01:02
 date_formatted: "January 23, 2019"
 author: Paulus Schoutsen

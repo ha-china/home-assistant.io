@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Anonymous and open to all: The Home Assistant survey dataset"
-description: "We surveyed 8,616 Home Assistant users about their smart homes – see the anonymized results, what we learned, and how you can explore the data yourself."
+title: "匿名开放，人人可用：Home Assistant 调查数据集"
+description: "我们调查了 8,616 位 Home Assistant 用户的智能家居情况——查看匿名化的结果、我们的发现，以及你如何亲自探索这些数据。"
 date: 2026-08-26 00:00:01
 date_formatted: "August 26, 2026"
 author: Annika Schulz

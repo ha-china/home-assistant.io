@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Disclosure: Supervisor security vulnerability"
-description: "Disclosure of a security vulnerability found impacting installations using the Home Assistant Supervisor."
+title: "披露：Supervisor 安全漏洞"
+description: "披露一个影响使用 Home Assistant Supervisor 的安装实例的安全漏洞。"
 date: 2023-03-08 00:00:00
 date_formatted: "March 08, 2023"
 author: Paulus Schoutsen

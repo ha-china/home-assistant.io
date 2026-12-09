@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.108: Logos, Area Pages, Lovelace Entity Card, Lovelace Map History"
-description: "0.108: Adds Logos and Icons, new Area Configuration Pages, new Entity Card and Map History"
+title: "0.108：Logo、区域页面、Lovelace 实体卡片、Lovelace 地图历史"
+description: "0.108：新增 Logo 和图标、全新的区域配置页面、全新的实体卡片和地图历史"
 date: 2020-04-08 00:00:00
 date_formatted: "April 8, 2020"
 author: Franck Nijhof

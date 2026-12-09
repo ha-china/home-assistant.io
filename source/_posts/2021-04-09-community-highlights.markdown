@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 16th edition"
-description: "Google Home custom integration so you can read timers and alarms, get started with the tempometer gauge card and a lot of new inspiration for your own Lovelace dashboard."
+title: "社区精选：第16期"
+description: "Google Home 自定义集成让你可以读取定时器和闹钟，上手 tempometer 仪表卡片，还有许多能为你的 Lovelace 仪表板带来新灵感的内容。"
 date: 2021-04-09 00:00:00
 date_formatted: "April 9, 2021"
 author: Klaas Schoute

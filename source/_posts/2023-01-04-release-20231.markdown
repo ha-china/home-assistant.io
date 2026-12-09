@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2023.1: Happy New Year of the voice!"
-description: "The first release of the year of the voice! Adding entity aliases for your voice assistants, calendar event editing, progress on Matter, and entity translations improvements!"
+title: "2023.1：语音之年新年快乐！"
+description: "语音之年的首个版本！为您的语音助手添加实体别名、日历事件编辑、Matter 进展以及实体翻译改进！"
 date: 2023-01-04 00:00:00
 date_formatted: "January 4, 2023"
 author: Franck Nijhof

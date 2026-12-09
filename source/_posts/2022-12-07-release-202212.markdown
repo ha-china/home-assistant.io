@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2022.12: It does matter!"
-description: "Matter support is here! Beautiful new Tile card features, a full-blown local calendar, shiny new state colors, and use Shelly devices as Bluetooth proxies!"
+title: "2022.12：Matter 真的重要！"
+description: "Matter 支持来了！精美的全新 Tile 卡片功能、功能完备的本地日历、闪亮的新状态颜色，还可将 Shelly 设备用作蓝牙代理！"
 date: 2022-12-07 00:00:00
 date_formatted: "December 7, 2022"
 author: Franck Nijhof

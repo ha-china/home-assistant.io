@@ -1,6 +1,6 @@
 ---
-title: "[Better solution!] TP-Link offers way to add local API back"
-description: "TP-Link last week decided to publish a firmware upgrade that removed access to the local API. They are partially reverting this decision."
+title: "[更好的解决方案！] TP-Link 提供恢复本地 API 的方法"
+description: "TP-Link 上周决定发布一项固件升级，移除了对本地 API 的访问。他们正在部分撤回这一决定。"
 date: 2020-11-23 00:01:00
 date_formatted: "November 23, 2020"
 author: Paulus Schoutsen

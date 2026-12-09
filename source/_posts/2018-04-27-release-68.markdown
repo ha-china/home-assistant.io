@@ -1,6 +1,6 @@
 ---
-title: "0.68: HomeKit control, Eufy, FritzBox, SigFox sensors"
-description: "Enjoy your weekend with this brand new release of Home Assistant."
+title: "0.68：HomeKit 控制、Eufy、FritzBox、SigFox 传感器"
+description: "享受周末时光，体验这个全新的 Home Assistant 版本。"
 date: 2018-04-27 00:01:00
 date_formatted: "April 27, 2018"
 author: Paulus Schoutsen

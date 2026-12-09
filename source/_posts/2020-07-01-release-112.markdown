@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.112: Making things faster; Logbook & History"
-description: "0.112: Performance improvements for the logbook and history, conditions enhancements, automatically disconnecting UI and some things moved around in the UI"
+title: "0.112：让一切更快；日志与历史"
+description: "0.112：日志和历史记录的性能提升、条件功能增强、UI 自动断开连接，以及 UI 中的一些位置调整"
 date: 2020-07-01 00:00:00
 date_formatted: "July 1, 2020"
 author: Franck Nijhof

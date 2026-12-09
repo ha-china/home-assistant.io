@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "zunzunbee joins Works with Home Assistant"
-description: "Meet the zunzunbee Slate Switch: a battery-powered Zigbee scene controller that simply snaps over your existing wall switches for tactile local control."
+title: "zunzunbee 加入 Works with Home Assistant"
+description: "认识 zunzunbee Slate Switch：一款电池供电的 Zigbee 场景控制器，只需轻轻扣在现有的墙壁开关上，即可实现触感十足的本地控制。"
 date: 2026-05-19 00:00:01
 date_formatted: "May 19, 2026"
 author: Miranda Bishop

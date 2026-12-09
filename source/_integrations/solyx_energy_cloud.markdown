@@ -1,5 +1,5 @@
 ---
-title: Solyx Energy Cloud
+title: "Solyx 能源云"
 description: 关于如何在 Home Assistant 中监控您的 Solyx Energy Nymo 设备的说明。
 ha_release: 2026.11
 ha_categories:

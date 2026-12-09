@@ -1,8 +1,8 @@
 ---
-title: "Create scene"
+title: "创建场景"
 action: scene.create
 domain: scene
-description: "Creates a new scene on the fly."
+description: "即时创建一个新场景。"
 related_actions:
   - scene.turn_on
   - scene.delete

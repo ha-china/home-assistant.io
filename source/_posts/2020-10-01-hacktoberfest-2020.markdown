@@ -1,6 +1,6 @@
 ---
 title: "Hacktoberfest 2020"
-description: "It is October and Hacktoberfest started! Home Assistant participates again this year, and you?"
+description: "十月已至，Hacktoberfest 拉开帷幕！Home Assistant 今年再度参与，你呢？"
 date: 2020-10-01 00:00:00
 date_formatted: "October 1, 2020"
 author: Franck Nijhof

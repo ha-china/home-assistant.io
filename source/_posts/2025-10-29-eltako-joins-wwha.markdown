@@ -1,7 +1,7 @@
 ---
 layout: post
-title: ELTAKO joins Works with Home Assistant
-description: ELTAKO’s pro-standard Matter relays join our Home Assistant program.
+title: "ELTAKO 加入 Works with Home Assistant 计划"
+description: "ELTAKO 的专业级 Matter 继电器加入我们的 Home Assistant 计划。"
 date: 2025-10-29 00:00:01
 date_formatted: "October 29, 2025"
 author: Miranda Bishop

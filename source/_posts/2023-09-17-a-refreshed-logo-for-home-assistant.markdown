@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "A refreshed logo for Home Assistant!"
-description: "We’re introducing a refreshed and refined logo for Home Assistant that feels familiar. We will be rolling it out in the next couple of weeks."
+title: "Home Assistant 标志焕新！"
+description: "我们为 Home Assistant 推出了焕然一新、更加精致的标志，同时保留了熟悉的感觉。我们将在未来几周内逐步推出。"
 date: 2023-09-17 00:00:01
 date_formatted: "September 17, 2023"
 author: Madelena Mak

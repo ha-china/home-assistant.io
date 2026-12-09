@@ -1,7 +1,7 @@
 ---
-title: "Transform list items: map"
+title: "转换列表项：map"
 function_name: "map"
-description: "Applies a filter to each item or extracts an attribute from each item in a list."
+description: "对列表中的每个项目应用过滤器，或从每个项目中提取属性。"
 available_as:
   - filter
 category: collection

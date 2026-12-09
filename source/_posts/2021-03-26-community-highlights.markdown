@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 14th edition"
-description: "Get started with a DIY smart door lock, A new card that you can use in Lovelace and listen to more background information about the future of ESPHome"
+title: "社区亮点：第 14 期"
+description: "上手 DIY 智能门锁，了解一张可在 Lovelace 中使用的新卡片，并聆听更多关于 ESPHome 未来发展的背景信息"
 date: 2021-03-26 00:00:00
 date_formatted: "March 26, 2021"
 author: Klaas Schoute

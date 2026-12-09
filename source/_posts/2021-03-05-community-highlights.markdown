@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 11th edition"
-description: "Automatically take snapshots of movement on your camera, build your own birdhouse with a weather station or get started with your lighting in the garden."
+title: "社区亮点：第 11 期"
+description: "自动抓拍摄像头捕捉到的移动画面，用气象站打造你自己的鸟屋，或者开始布置花园里的照明。"
 date: 2021-03-05 00:00:00
 date_formatted: "March 5, 2021"
 author: Klaas Schoute

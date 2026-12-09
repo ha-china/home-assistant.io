@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate a video feed (via FFmpeg) as a camera as well as a router within Home Assistant.
+description: "有关如何在 Home Assistant 中将视频流（通过 FFmpeg）集成为摄像头以及路由器的说明。"
 ha_release: 0.72
 ha_domain: xiaomi
 related:

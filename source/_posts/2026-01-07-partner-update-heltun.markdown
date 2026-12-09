@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Partner update: HELTUN removed from Works with Home Assistant"
-description: "In the interest of transparency, we're announcing the formal removal of HELTUN from the Works with Home Assistant program."
+title: "合作伙伴更新：HELTUN 已从 Works with Home Assistant 计划中移除"
+description: "为了保持透明，我们在此宣布正式将 HELTUN 从 Works with Home Assistant 计划中移除。"
 date: 2026-01-13 00:00:00
 date_formatted: "January 13, 2026"
 author: Miranda Bishop

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Home Assistant OS 10: Better memory management and new board support"
-description: "Home Assistant OS 10 released with better memory management and Hardkernel ODROID-M1 board support!"
+title: "Home Assistant OS 10：更好的内存管理与新开发板支持"
+description: "Home Assistant OS 10 发布：带来更好的内存管理和 Hardkernel ODROID-M1 开发板支持！"
 date: 2023-04-18 00:00:00
 date_formatted: "April 18, 2023"
 author: Stefan Agner

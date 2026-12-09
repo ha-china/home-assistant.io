@@ -1,7 +1,7 @@
 ---
-title: "Get label name: label_name"
+title: "获取标签名称：label_name"
 function_name: "label_name"
-description: "Returns the name of a label from its ID."
+description: "根据标签 ID 返回标签的名称。"
 available_as:
   - function
   - filter

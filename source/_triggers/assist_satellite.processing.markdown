@@ -1,8 +1,8 @@
 ---
-title: Satellite started processing
+title: "卫星开始处理"
 trigger: assist_satellite.processing
 domain: assist_satellite
-description: Triggers after one or more Assist satellites start processing a voice command.
+description: "在一个或多个 Assist 卫星开始处理语音命令后触发。"
 related_triggers:
   - assist_satellite.listening
   - assist_satellite.responding

@@ -1,6 +1,6 @@
 ---
-title: "Thinking Big"
-description: "Today we're turning 5 years old. It's time to set some goals."
+title: "胸怀大志"
+description: "今天，我们五岁了。是时候设定一些目标了。"
 date: 2018-09-17 01:01:00
 date_formatted: "September 17, 2018"
 author: Paulus Schoutsen

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Buying a device to run Home Assistant (April 2022 edition)"
-description: "Chip shortages and global supply chain issues make getting a device complicated. Here is our latest overview."
+description: "芯片短缺和全球供应链问题使获取设备变得复杂。以下是我们最新的概览。"
 date: 2022-04-16 00:00:00
 date_formatted: "April 17, 2022"
 author: Paulus Schoutsen

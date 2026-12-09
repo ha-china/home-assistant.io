@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2023.6: Network storage, favorite light colors, new integrations dashboard"
-description: "Add and use network storage, the integrations dashboard got a revamp, add your favorite colors to your lights, copy & paste support for automations, blazing speed through Python 3.11, and Matter and Z-Wave updates."
+title: "2023.6：网络存储、常用灯光颜色、全新集成仪表板"
+description: "添加并使用网络存储，集成仪表板全面改版，为灯光添加你喜爱的颜色，自动化支持复制粘贴，借助 Python 3.11 实现极速性能，以及 Matter 和 Z-Wave 更新。"
 date: 2023-06-07 00:00:00
 date_formatted: "June 7, 2023"
 author: Franck Nijhof

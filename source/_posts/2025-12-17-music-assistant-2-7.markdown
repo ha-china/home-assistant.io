@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Music Assistant 2.7 - Taking over the airwaves"
-description: "With a visual overhaul, new features and providers, and a custom-built streaming protocol, it's our biggest update yet!"
+title: "Music Assistant 2.7 —— 接管电波"
+description: "界面全面焕新，新增功能与服务提供方，并带来自研流媒体协议——这是我们迄今为止最大的一次更新！"
 date: 2025-12-17 00:00:00
 date_formatted: "December 17, 2025"
 author: Marcel van der Veldt

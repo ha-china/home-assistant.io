@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Speech-to-Phrase brings voice home - Voice chapter 9"
-description: "This new tool brings fast, local speech processing to low-end hardware, along with some useful new voice and AI features"
+title: "Speech-to-Phrase 让语音回家 - Voice 第 9 章"
+description: "这款新工具为低端硬件带来快速的本地语音处理，并附带一些实用的新语音和 AI 功能"
 date: 2025-02-13 00:00:01
 date_formatted: "February 13, 2025"
 author: Mike Hansen

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2024.11: Slick dashboards and speedy cameras"
-description: "Our new sections dashboards are now out of experimental and have become the default, low-latency camera streams using WebRTC, live streaming logs, Home Assistant Voice updates, and much more!"
+title: "2024.11：流畅美观的仪表盘与高速摄像头"
+description: "我们全新的分区仪表盘现已结束实验阶段并成为默认选项，此外还有基于 WebRTC 的低延迟摄像头串流、实时流式日志、Home Assistant Voice 更新等众多精彩内容！"
 date: 2024-11-06 00:00:00
 date_formatted: "November 6, 2024"
 author: Franck Nijhof

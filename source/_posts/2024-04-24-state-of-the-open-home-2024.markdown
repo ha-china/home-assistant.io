@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Thinking Bigger: State of the Open Home 2024"
-description: "The State of the Open Home 2024 stream includes a deep dive into the evolution of Home Assistant, and how it has now reached an estimated 1 million installations."
+title: "更大的构想：2024 年开放家居现状"
+description: "2024 年开放家居现状直播将深入探讨 Home Assistant 的发展历程，以及它如今估计已达 100 万的安装量。"
 date: 2024-04-24 00:00:01
 date_formatted: "April 24, 2024"
 author: Gordon Cameron

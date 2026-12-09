@@ -1,6 +1,6 @@
 ---
-title: "Installation Methods & Community Guides Wiki"
-description: "Overview of how we're going to improve our documentation."
+title: "安装方法与社区指南 Wiki"
+description: "概述我们将如何改进文档。"
 date: 2020-05-26 00:00:00
 date_formatted: "May 26, 2020"
 author: Paulus Schoutsen

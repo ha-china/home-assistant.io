@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Ending production of Home Assistant Yellow"
-description: "Software support continues, and we start looking at what hardware is next for our power-users."
+title: "Home Assistant Yellow 停止生产"
+description: "软件支持仍将继续，我们开始为高级用户寻找下一款硬件。"
 date: 2025-10-15 00:00:01
 date_formatted: "October 15, 2025"
 author: Carl Albertsson

@@ -1,5 +1,5 @@
 ---
-title: BUSY Bar
+title: "BUSY Bar"
 description: 在 Home Assistant 中监控 BUSY Bar 的电池和 Wi-Fi 连接状态。
 ha_categories:
   - sensors

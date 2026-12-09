@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Silicon Labs partners with Nabu Casa to support Open Source"
-description: "Silicon Labs, the company behind Z-Wave and designer of chips used in Z-Wave, Zigbee, Thread, and more, has entered an official partnership with Nabu Casa. Our work is fundamental to the growth of the Z-Wave ecosystem, and we are happy to see this get acknowledged by Silicon Labs with this partnership. As a partner, we are now able to collaborate with Silicon Labs to report bugs and get our issues fixed with priority."
+title: "Silicon Labs 与 Nabu Casa 合作支持开源"
+description: "Silicon Labs 是 Z-Wave 背后的公司，也是 Z-Wave、Zigbee、Thread 等所用芯片的设计商，现已与 Nabu Casa 达成正式合作伙伴关系。我们的工作对 Z-Wave 生态系统的发展至关重要，我们很高兴看到 Silicon Labs 通过此次合作对此予以认可。作为合作伙伴，我们现在可以与 Silicon Labs 协作报告错误，并让我们的问题得到优先修复。"
 date: 2023-12-12 00:00:02
 date_formatted: "December 12, 2023"
 author: Guy Sie

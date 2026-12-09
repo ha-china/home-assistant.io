@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "A new home for OpenDisplay"
-description: "We’re delighted OpenDisplay’s creators, Jonas and Gabriel, have donated their open e-paper standard to the Open Home Foundation. Find out why and what’s next."
+title: "OpenDisplay 的新家"
+description: "我们很高兴 OpenDisplay 的创造者 Jonas 和 Gabriel 将其开放电子纸标准捐赠给了 Open Home Foundation。了解背后的原因以及接下来的计划。"
 date: 2026-12-03 00:00:01
 date_formatted: "December 3, 2026"
 author: Paulus Schoutsen

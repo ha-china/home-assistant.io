@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Building the AI-powered local smart home"
-description: "In the past year, we’ve made significant progress in making AI a powerful tool in the home"
+title: "打造AI驱动的本地智能家居"
+description: "过去一年，我们在让AI成为家中的强大工具方面取得了重大进展"
 date: 2025-09-11 00:00:01
 date_formatted: "September 11, 2025"
 updated: 2026-11-24 00:00:00

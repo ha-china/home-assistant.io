@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Zooz joins Works with Home Assistant"
-description: "With a big selection of Z-Wave devices, which support Long-Range in select regions, opening up a lot of new options for your smart home."
+title: "Zooz 加入 Works with Home Assistant"
+description: "Z-Wave 设备种类丰富，部分设备在特定地区支持 Long-Range，为你的智能家居带来大量全新选择。"
 date: 2025-07-15 00:00:01
 date_formatted: "July 15, 2025"
 author: Miranda Bishop

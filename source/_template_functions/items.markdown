@@ -1,7 +1,7 @@
 ---
-title: "Get dictionary key/value pairs: items"
+title: "获取字典键/值对：items"
 function_name: "items"
-description: "Returns the key/value pairs from a dictionary as a list of tuples."
+description: "以元组列表的形式返回字典中的键/值对。"
 available_as:
   - filter
 category: collection

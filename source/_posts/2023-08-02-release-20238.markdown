@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2023.8: Translated services, events, and wildcards!"
-description: "Sentence triggers can now contain wildcards, a brand new event entity, all services are now translated into your language, generate images with OpenAI's DALL-E using Assist, and more!"
+title: "2023.8：服务翻译、事件与通配符！"
+description: "句子触发器现在可以包含通配符，全新的事件实体，所有服务均已翻译成您的语言，还可通过 Assist 使用 OpenAI 的 DALL-E 生成图像，以及更多精彩功能！"
 date: 2023-08-02 00:00:00
 date_formatted: "August 2, 2023"
 author: Franck Nijhof

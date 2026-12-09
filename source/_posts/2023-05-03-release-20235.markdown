@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2023.5: Let's talk!"
-description: "Have a talk with your Home Assistant! Shipping chapter 2 of our Year of the Voice! Easily manage your exposed entities to your voice assistants, configure your Home Assistant Yellow's LEDs, and new Webhook trigger options!"
+description: "和你的 Home Assistant 聊聊天吧！我们的语音之年第二章现已发布！轻松管理暴露给语音助手的实体，配置 Home Assistant Yellow 的 LED，还有全新的 Webhook 触发选项！"
 date: 2023-05-03 00:00:00
 date_formatted: "May 3, 2023"
 author: Franck Nijhof

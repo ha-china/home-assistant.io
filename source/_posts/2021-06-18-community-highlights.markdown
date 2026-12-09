@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 26th edition"
-description: "Another new blueprint for your lights when it's dark, get started with 3D floorplans and make household chores a bit more fun with a chores tracker."
+title: "社区精选：第26期"
+description: "又一款天黑时控制灯光的新蓝图，带你入门 3D 平面图，并用家务追踪器让家务活变得更有趣。"
 date: 2021-06-18 01:00:00
 date_formatted: "June 18, 2021"
 author: Klaas Schoute

@@ -1,6 +1,6 @@
 ---
-title: "0.72: Lovelace UI, KIWI Doorlocks, Wireless Tags, Insteon X10."
-description: "This release will blow you away. Click with caution."
+title: "0.72：Lovelace UI、KIWI 门锁、Wireless Tags、Insteon X10。"
+description: "这个版本会让你大吃一惊。点击需谨慎。"
 date: 2018-06-22 00:01:00
 date_formatted: "June 22, 2018"
 author: Paulus Schoutsen

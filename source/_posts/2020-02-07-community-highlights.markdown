@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 2nd edition"
-description: "DIY smart candles, automating a van, a self generating Lovelace theme and visualizing with Grafana"
+title: "社区亮点：第二期"
+description: "DIY 智能蜡烛、房车自动化、自动生成的 Lovelace 主题以及用 Grafana 进行可视化"
 date: 2020-02-07 00:00:00
 date_formatted: "February 7, 2020"
 author: Franck Nijhof

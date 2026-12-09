@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant Companion Android App Release 3.0.0"
-description: "What's new with the Home Assistant Companion Android App in 3.0.0"
+title: "Home Assistant Companion Android 应用 3.0.0 版本发布"
+description: "Home Assistant Companion Android 应用 3.0.0 的新功能"
 date: 2020-11-06 00:00:00
 date_formatted: "November 6, 2020"
 comments: true

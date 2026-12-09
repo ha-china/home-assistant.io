@@ -1,6 +1,6 @@
 ---
-title: Short-term solutions on how to use smart home tech to save energy and money in Europe
-description: "Overview of things that Europeans can do to start saving energy and money today – even if they rent a home."
+title: "在欧洲利用智能家居技术节省能源和开支的短期解决方案"
+description: "概述欧洲人今天就能着手节省能源和开支的方法——即使是租房居住。"
 date: 2022-10-03 00:00:00
 date_formatted: "October 3, 2022"
 author: Paulus Schoutsen

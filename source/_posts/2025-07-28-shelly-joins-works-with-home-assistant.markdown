@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Shelly joins Works with Home Assistant"
-description: "With a great selection of switches and relays built for Z-Wave."
+title: "Shelly 加入 Works with Home Assistant 计划"
+description: "提供专为 Z-Wave 打造的丰富开关与继电器选择。"
 date: 2025-07-29 00:00:01
 date_formatted: "July 29, 2025"
 author: Miranda Bishop

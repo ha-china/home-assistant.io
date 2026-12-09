@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "HomeWizard joins Works with Home Assistant program"
-description: "HomeWizard makes Wi-Fi devices that give insight into electricity, water, and gas consumption. The devices integrate locally into Home Assistant."
+title: "HomeWizard 加入 Works with Home Assistant 计划"
+description: "HomeWizard 推出的 Wi-Fi 设备可帮助您深入了解电力、水和燃气的消耗情况。这些设备以本地方式集成到 Home Assistant 中。"
 date: 2023-12-07 00:00:02
 date_formatted: "December 7, 2023"
 author: Guy Sie

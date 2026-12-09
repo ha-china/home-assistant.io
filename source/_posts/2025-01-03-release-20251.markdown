@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2025.1: Backing Up into 2025!"
-description: "A complete overhaul of the backup system, including Home Assistant Link backup storage, retention policies, and fully extendable by integrations. Lots of Month of 'What the Heck?!' improvements, new integrations, and more!"
+description: "备份系统全面重构，包括 Home Assistant Link 备份存储、保留策略，并支持集成完全扩展。还有大量 \"What the Heck?!\" 之月的改进、全新集成，以及更多精彩内容！"
 date: 2025-01-03 00:00:00
 date_formatted: "January 3, 2025"
 author: Franck Nijhof

@@ -1,6 +1,6 @@
 ---
-title: "0.80: Lovelace updates, webhooks, TRÅDFRI switches"
-description: "Hacktoberfest is in full swing and we got a whole boat of new features."
+title: "0.80：Lovelace 更新、webhook、TRÅDFRI 开关"
+description: "Hacktoberfest 正如火如荼地进行，我们带来了一大波新功能。"
 date: 2018-10-12 00:01:00
 date_formatted: "October 12, 2018"
 author: Paulus Schoutsen

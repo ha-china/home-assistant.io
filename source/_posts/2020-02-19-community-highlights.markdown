@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 3rd edition"
-description: "VS Code add-on, beta, traffic indicator"
+title: "社区亮点：第三期"
+description: "VS Code 附加组件、beta、流量指示器"
 date: 2020-02-19 00:00:00
 date_formatted: "February 19, 2020"
 author: Paulus Schoutsen

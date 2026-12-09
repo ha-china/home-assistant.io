@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Z-Wave is not dead"
-description: "Z-Wave is alive and well, partly due to a strong community that is building new open-source resources."
+title: "Z-Wave 并未消亡"
+description: "Z-Wave 依然蓬勃发展，这在一定程度上要归功于一个正在构建新开源资源的强大社区。"
 date: 2024-05-08 00:00:01
 date_formatted: "May 8, 2024"
 author: Paulus Schoutsen

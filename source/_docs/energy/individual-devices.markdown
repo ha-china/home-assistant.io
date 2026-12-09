@@ -1,6 +1,6 @@
 ---
 title: "集成单个设备的能耗"
-description: "了解如何在 Home Assistant 家庭能源管理中添加单个设备能耗的信息。
+description: "了解如何在 Home Assistant 家庭能源管理中添加单个设备能耗的信息。"
 ---
 
 Home Assistant 可以将单个设备的能耗集成到 Home Assistant 中。这样你就可以看到单个设备对总能耗的影响。除了能耗之外，Home Assistant 还支持跟踪单个水表和燃气设备的用量，让你可以监控家中特定设备的用水量和燃气消耗量。

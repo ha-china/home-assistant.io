@@ -1,6 +1,6 @@
 ---
-title: "0.83: Fibaro Home Center Hubs, locks via voice, Traccar"
-description: "Our first release with over 100 contributors is packed with features, fixes and goodies."
+title: "0.83：Fibaro Home Center 网关、语音控制门锁、Traccar"
+description: "我们首个拥有超过 100 位贡献者的版本，包含大量新功能、修复和惊喜。"
 date: 2018-11-29 00:01:00
 date_formatted: "November 29, 2018"
 author: Paulus Schoutsen

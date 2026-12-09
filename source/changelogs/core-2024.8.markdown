@@ -1,6 +1,6 @@
 ---
-title: Full changelog for Home Assistant Core 2024.8
-description: Detailed changelog for the Home Assistant Core 2024.8 release
+title: "Home Assistant Core 2024.8 完整更新日志"
+description: "Home Assistant Core 2024.8 版本的详细更新日志"
 replace_regex: \s\(\[?[a-z0-9\-\s_]+\]?\)$
 ---
 以下是 Home Assistant Core 2024.8 版本中包含的所有变更。

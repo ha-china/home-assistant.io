@@ -1,6 +1,6 @@
 ---
-title: "Demo: Genie, privacy-preserving virtual assistant by Stanford"
-description: "The demo from the State of the Open Home."
+title: "演示：Genie，由斯坦福开发的隐私保护虚拟助手"
+description: "来自 State of the Open Home 的演示。"
 date: 2021-12-21 00:01:00
 date_formatted: "December 21, 2021"
 author: Paulus Schoutsen

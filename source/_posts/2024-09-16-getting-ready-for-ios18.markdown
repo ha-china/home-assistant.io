@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Companion App for iOS 2024.9: Getting ready for iOS 18"
-description: "New control center widgets and Apple Watch configuration."
+title: "iOS 版 Companion App 2024.9：为 iOS 18 做好准备"
+description: "新增控制中心小组件和 Apple Watch 配置。"
 date: 2024-09-16 00:00:02
 date_formatted: "Sep 16, 2024"
 author: Bruno Pantaleão

@@ -1,5 +1,5 @@
 ---
-title: Croma Infrared
+title: "Croma 红外"
 description: 使用红外发射器控制 Croma 电视的集成。
 ha_categories:
   - media_entertainment.tv_streaming

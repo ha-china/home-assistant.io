@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "New NetDaemon Release: Use C# to automate Home Assistant"
-description: "NetDaemon just released a new version of their .Net platform for Home Assistant"
+title: "NetDaemon 新版本发布：使用 C# 自动化 Home Assistant"
+description: "NetDaemon 刚刚发布了其面向 Home Assistant 的 .Net 平台新版本"
 date: 2021-11-27 00:00:00
 date_formatted: "November 27, 2021"
 author: Frank Bakker

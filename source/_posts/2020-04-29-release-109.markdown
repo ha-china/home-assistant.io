@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.109: New integrations page and weather card, frontend lost weight."
-description: "0.109: New integrations page and weather card, the frontend lost some weight and a new detection for integrations causing performance issues."
+title: "0.109：全新集成页面和天气卡片，前端瘦身。"
+description: "0.109：全新集成页面和天气卡片，前端瘦身，并新增对导致性能问题的集成的检测。"
 date: 2020-04-29 00:00:00
 date_formatted: "April 29, 2020"
 author: Franck Nijhof

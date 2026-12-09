@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to set up Yeelight Wifi devices within Home Assistant.
+description: "如何在 Home Assistant 中设置 Yeelight Wi-Fi 设备的说明。"
 ha_release: 0.32
 ha_domain: yeelight
 ---

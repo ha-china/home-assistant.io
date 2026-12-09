@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.103: Happy Holidays, Service calls, StarLine, GeoNet NZ and Proxmox"
-description: "The final major release of this year! Happy Holidays and see you in 2020!"
+title: "0.103：节日快乐、服务调用、StarLine、GeoNet NZ 和 Proxmox"
+description: "今年的最后一个主要版本！节日快乐，2020年见！"
 date: 2019-12-11 17:00:00
 date_formatted: "December 11, 2019"
 author: Franck Nijhof

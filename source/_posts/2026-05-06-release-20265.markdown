@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2026.5: We're on the same frequency now 📡"
-description: "Radio frequency joins the smart home, a new Maintenance dashboard for your batteries, serial ports proxied over the network with ESPHome, new tile card features for media players, durations for purpose-specific automation triggers and conditions, redesigned more-info dialogs for vacuums and lawn mowers, autocomplete in the code editors, and 12 new integrations!"
+title: "2026.5：我们现在同频了 📡"
+description: "无线电频率加入智能家居，全新的电池维护仪表盘，通过 ESPHome 将串口代理到网络，媒体播放器的磁贴卡片新功能，特定用途的自动化触发与条件支持时长，重新设计的吸尘器和割草机更多信息对话框，代码编辑器支持自动补全，还有 12 个新集成！"
 date: 2026-05-06 00:00:00
 date_formatted: "May 6, 2026"
 author: Franck Nijhof

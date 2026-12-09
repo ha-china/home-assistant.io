@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate statistical sensors into Home Assistant.
+description: "有关如何将统计传感器集成到 Home Assistant 中的说明。"
 ha_release: '0.30'
 ha_domain: statistics
 ---

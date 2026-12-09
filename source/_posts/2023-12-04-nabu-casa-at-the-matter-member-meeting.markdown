@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Nabu Casa at the Matter Member Meeting"
-description: "Nabu Casa represented Home Assistant, our community, and the Open Home vision at the Matter Member Meeting in Geneva. And we’ll have a dedicated live stream about Matter in January!"
+title: "Nabu Casa 出席 Matter 会员会议"
+description: "Nabu Casa 代表 Home Assistant、我们的社区以及 Open Home 愿景出席了在日内瓦举行的 Matter 会员会议。我们还将在一月带来一场关于 Matter 的专题直播！"
 date: 2023-12-04 00:00:02
 date_formatted: "December 4, 2023"
 author: Marcel van der Veldt

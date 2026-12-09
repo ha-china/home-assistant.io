@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Naming things in Home Assistant, shaped by your feedback"
-description: "We’re making naming in Home Assistant simpler. Your entity IDs and automations will keep working – find out what’s changing, why, and what to check."
+title: "由您的反馈塑造的 Home Assistant 命名方式"
+description: "我们正在简化 Home Assistant 的命名。您的实体 ID 和自动化将继续正常工作——了解有哪些变化、原因以及需要检查的内容。"
 date: 2026-11-03 00:00:01
 date_formatted: "November 3, 2026"
 author: Artur Pragacz

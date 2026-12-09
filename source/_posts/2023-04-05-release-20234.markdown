@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2023.4: Custom template macros, and many more new entity dialogs!"
-description: "New tile card features for alarms & fans. Create your own reusable Jinja2 template macros. Brand new entity information dialogs for covers, fans, and alarms. And even more database scalability improvements!"
+title: "2023.4：自定义模板宏，以及更多全新的实体对话框！"
+description: "警报与风扇的磁贴卡片新功能。创建您自己的可复用 Jinja2 模板宏。为窗帘、风扇和警报带来全新的实体信息对话框。还有更多数据库可扩展性改进！"
 date: 2023-04-05 00:00:00
 date_formatted: "April 5, 2023"
 author: Franck Nijhof

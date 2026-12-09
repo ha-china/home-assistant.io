@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 7th edition"
-description: "A 'Dad status' board, illuminating the steps of your stairs and the most beautiful thermostat you've ever seen"
+title: "社区亮点：第七期"
+description: "一个\"爸爸状态\"看板、照亮楼梯台阶，以及你见过的最漂亮的恒温器"
 date: 2020-12-01 00:00:00
 date_formatted: "December 1, 2020"
 author: Franck Nijhof

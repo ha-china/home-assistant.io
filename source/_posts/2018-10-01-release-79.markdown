@@ -1,6 +1,6 @@
 ---
-title: "0.79: Device Registry, Logi Circle, Huawei LTE routers, GeoJSON"
-description: "Home Assistant is now able to show the devices and entities that belong to an integration."
+title: "0.79：设备注册表、Logi Circle、Huawei LTE 路由器、GeoJSON"
+description: "Home Assistant 现在可以显示属于某个集成的设备和实体。"
 date: 2018-09-28 00:01:00
 date_formatted: "September 28, 2018"
 author: Paulus Schoutsen

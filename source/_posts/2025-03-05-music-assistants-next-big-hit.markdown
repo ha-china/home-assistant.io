@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Music Assistant's next big hit"
-description: "Spotify Connect, Assist streaming, podcasts, audiobooks, Apple Music, a full EQ, and more!"
+title: "Music Assistant 的下一个重磅功能"
+description: "Spotify Connect、Assist 流媒体播放、播客、有声书、Apple Music、完整 EQ 等更多功能！"
 date: 2025-03-05 00:00:01
 date_formatted: "March 5, 2025"
 updated: 2026-11-24 00:00:00

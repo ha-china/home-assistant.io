@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Konnected joins Works with Home Assistant"
-description: "Konnected brings smart garage door openers and alarm panels to the program."
+title: "Konnected 加入 Works with Home Assistant 计划"
+description: "Konnected 将智能车库门开启器和报警面板带入该计划。"
 date: 2025-10-07 00:00:01
 date_formatted: "October 7, 2025"
 author: Miranda Bishop

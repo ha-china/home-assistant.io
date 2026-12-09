@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.110: Speed! OpenZWave beta, HomeKit Cameras, ONVIF, Calendars"
-description: "0.110: Ready for one of the biggest releases in our history? Lots of UI and speed improvements, a calendar panel, OpenZWave beta, HomeKit, ONVIF sensors, ignore everything, NOT conditions, ..."
+title: "0.110：速度！OpenZWave 测试版、HomeKit 摄像头、ONVIF、日历"
+description: "0.110：准备好迎接我们历史上最重大的版本之一了吗？大量 UI 和速度改进、日历面板、OpenZWave 测试版、HomeKit、ONVIF 传感器、忽略一切、NOT 条件……"
 date: 2020-05-20 00:00:00
 date_formatted: "May 20, 2020"
 updated: 2026-11-24 00:00:00

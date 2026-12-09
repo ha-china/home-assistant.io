@@ -1,6 +1,6 @@
 ---
-title: "Energy management research using Home Assistant"
-description: "Learn how Prof. Kane from Northeastern University is conducting research using Home Assistant."
+title: "使用 Home Assistant 进行能源管理研究"
+description: "了解美国东北大学的 Kane 教授如何使用 Home Assistant 开展研究。"
 date: 2021-12-28 00:01:00
 date_formatted: "December 28, 2021"
 author: Paulus Schoutsen

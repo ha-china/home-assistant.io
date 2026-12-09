@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Music Assistant 2.0: Your Music, Your Players"
-description: "Connecting multiple music libraries to almost any smart speaker."
+title: "Music Assistant 2.0：你的音乐，你的播放器"
+description: "将多个音乐库连接到几乎任何智能音箱。"
 date: 2024-05-09 00:00:01
 date_formatted: "May 9, 2024"
 updated: 2026-11-24 00:00:00

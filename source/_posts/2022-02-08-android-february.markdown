@@ -1,6 +1,6 @@
 ---
-title: "Android Companion 2022.2: Local Push Notifications!"
-description: "Local Push Notifications, In-App Changelog and more!"
+title: "Android Companion 2022.2：本地推送通知！"
+description: "本地推送通知、应用内更新日志以及更多！"
 date: 2022-02-11 00:00:00
 date_formatted: "February 11, 2022"
 comments: true

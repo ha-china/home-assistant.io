@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.100: Better Plex, Bye JSON, HERE Travel time."
-description: "A lot of frontend work, performance tweaks and more device automations."
+title: "0.100：更好的 Plex，告别 JSON，HERE 出行时间。"
+description: "大量前端工作、性能优化以及更多设备自动化。"
 date: 2019-10-10 01:05:02
 date_formatted: "October 10, 2019"
 author: Paulus Schoutsen

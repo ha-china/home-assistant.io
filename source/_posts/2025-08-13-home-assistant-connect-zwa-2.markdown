@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Z-Wave reborn: Home Assistant Connect ZWA-2"
-description: "Announcing the ultimate way to connect Z-Wave devices to Home Assistant"
+title: "Z-Wave 重生：Home Assistant Connect ZWA-2"
+description: "隆重推出将 Z-Wave 设备连接到 Home Assistant 的终极方式"
 date: 2025-08-13 00:00:01
 date_formatted: "August 13, 2025"
 author: Paulus Schoutsen

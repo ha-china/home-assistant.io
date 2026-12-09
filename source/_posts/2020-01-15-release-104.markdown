@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "0.104: Sentry, Signal Messenger, IntesisHome, Sure Petcare, KEF"
-description: "Starting this new year with a packed release! Improved entity loading on startup and multi-select entities in Lovelace, ability to ignore a discovered device."
+title: "0.104：Sentry、Signal Messenger、IntesisHome、Sure Petcare、KEF"
+description: "以内容丰富的版本开启新年！改进了启动时的实体加载，Lovelace 支持多选实体，并可忽略已发现的设备。"
 date: 2020-01-15 00:00:00
 date_formatted: "January 15, 2020"
 author: Franck Nijhof

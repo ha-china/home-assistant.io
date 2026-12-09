@@ -1,6 +1,6 @@
 ---
-title: "Introducing Home Assistant CLI aka. hass-cli"
-description: "Interact with Home Assistant on a new level"
+title: "介绍 Home Assistant CLI（又名 hass-cli）"
+description: "以全新的方式与 Home Assistant 交互"
 date: 2019-02-04 00:01:00
 date_formatted: "February 4, 2018"
 author: Max Rydahl Andersen

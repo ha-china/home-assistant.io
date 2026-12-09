@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "2024.1: Happy automating!"
-description: "Happy New Year! 🥂 2024.1 starts with many UI improvements to our automation editor, due date and description support for to-do items, a brand new valve entity, and more card features!"
+title: "2024.1：祝自动化愉快！"
+description: "新年快乐！🥂 2024.1 以自动化编辑器的众多 UI 改进拉开序幕，为待办事项提供截止日期和描述支持，带来全新的阀门实体，以及更多卡片功能！"
 date: 2024-01-03 00:00:00
 date_formatted: "January 3, 2024"
 author: Franck Nijhof

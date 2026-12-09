@@ -1,5 +1,5 @@
 ---
-title: Grandstream Home
+title: "Grandstream 主页"
 description: 有关如何将 Grandstream 设备与 Home Assistant 集成的说明。
 ha_categories:
   - security_safety.doorbells_intercoms

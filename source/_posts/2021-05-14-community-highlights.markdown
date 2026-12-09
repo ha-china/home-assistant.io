@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 21st edition"
-description: "Mute your media player when you are on the phone, get started with telemetry data from your car and switch a light via Minecraft"
+title: "社区精选：第 21 期"
+description: "打电话时静音媒体播放器，开始使用汽车遥测数据，并通过 Minecraft 控制灯光"
 date: 2021-05-14 00:00:00
 date_formatted: "May 14, 2021"
 author: Klaas Schoute

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "A big win for Android interoperability"
-description: "Google gatekept key Android features, and the European Commission asked what we thought about it. Now Alphabet must open 11 Android features to all."
+title: "Android 互操作性的重大胜利"
+description: "Google 曾对关键的 Android 功能设置门槛，欧盟委员会就此征求了我们的意见。如今，Alphabet 必须向所有人开放 11 项 Android 功能。"
 date: 2026-07-31 00:00:01
 date_formatted: "July 31, 2026"
 author: Timothy Nibeaudeau

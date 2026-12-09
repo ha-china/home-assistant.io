@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "2026.8: Approachable by design"
-description: "A more approachable Home Assistant: less technical jargon, easier web server settings, a redesigned Home Assistant Link page, simpler entity ID renaming, cleaner device management, more triggers and conditions, and new integrations!"
+description: "更平易近人的 Home Assistant：更少的技术术语、更简单的 Web 服务器设置、重新设计的 Home Assistant Link 页面、更简单的实体 ID 重命名、更清爽的设备管理、更多触发器和条件，以及全新集成！"
 date: 2026-08-05 00:00:00
 date_formatted: "August 5, 2026"
 author: Ashley Abbott

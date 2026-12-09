@@ -1,6 +1,6 @@
 ---
-title: "Community Highlights: 25th edition"
-description: "Fool possible burglars by pretending you are at home with a blueprint, get started with a floorplan in your Lovelace dashboard and keep an eye on your own brewed beer."
+title: "社区精选：第25期"
+description: "使用蓝图假装在家，迷惑潜在的窃贼；在 Lovelace 仪表盘中开始使用平面图；并随时关注自己酿造的啤酒。"
 date: 2021-06-11 01:00:00
 date_formatted: "June 11, 2021"
 author: Klaas Schoute

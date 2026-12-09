@@ -1,6 +1,6 @@
 ---
-title: Full Changelog for Home Assistant Core 2022.10
-description: Detailed changelog for the Home Assistant Core 2022.10 release
+title: "Home Assistant Core 2022.10 完整更新日志"
+description: "Home Assistant Core 2022.10 版本的详细更新日志"
 ---
 以下是 Home Assistant Core 2022.10 版本中包含的所有变更。
 

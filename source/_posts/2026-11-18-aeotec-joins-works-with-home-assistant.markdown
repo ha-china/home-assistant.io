@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Aeotec joins Works with Home Assistant"
-description: "Leaks, smoke, mold risk, and open doors: Aeotec’s 9 newly certified devices join the program to keep watch locally, with Z-Wave Long Range reaching up to 1 km 😮"
+title: "Aeotec 加入 Works with Home Assistant"
+description: "漏水、烟雾、霉菌风险和敞开的门：Aeotec 的 9 款新认证设备加入该计划，实现本地看护，Z-Wave Long Range 覆盖距离可达 1 km 😮"
 date: 2026-11-18 00:00:01
 date_formatted: "November 18, 2026"
 author: Jacqueline Ajayi

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Aqara joins Works with Home Assistant"
-description: "We have certified 4 Aqara devices, all of which are the first to use our Works via Matter with Home Assistant badge."
+title: "Aqara 加入 Works with Home Assistant 认证计划"
+description: "我们已认证 4 款 Aqara 设备，它们均为首批使用\"Works via Matter with Home Assistant\"徽章的产品。"
 date: 2024-09-03 00:00:01
 date_formatted: "September 3, 2024"
 author: Guy Sie

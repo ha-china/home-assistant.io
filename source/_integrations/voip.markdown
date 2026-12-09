@@ -1,5 +1,5 @@
 ---
-description: Voice over IP
+description: "IP 语音"
 ha_release: '2023.5'
 ha_domain: voip
 ---

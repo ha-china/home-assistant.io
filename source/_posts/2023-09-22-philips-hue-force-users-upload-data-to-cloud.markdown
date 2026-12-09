@@ -1,6 +1,6 @@
 ---
-title: "[Update Oct 2: data sharing to become optional] Philips Hue will force users to upload their data to Hue cloud"
-description: "To control your lights you soon need to create an account and share your data with the Hue cloud."
+title: "[10月2日更新：数据共享将变为可选] Philips Hue 将强制用户把数据上传至 Hue 云端"
+description: "要控制您的灯光，您很快就需要创建一个账户，并将数据共享给 Hue 云端。"
 date: 2023-09-22 0:0:00
 date_formatted: "September 22, 2023"
 author: Paulus Schoutsen
