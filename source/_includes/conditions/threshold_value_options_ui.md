@@ -17,7 +17,7 @@
 单位:
   description: 用于阈值比较的 {{ include.unit_label }}。接受 {{ include.unit_options_code }}。使用数字阈值时必填（使用实体引用时无需填写）。
 {%- if include.unit_default %}
-  default: "{{ include.unit_default }}"
+  default: {{ include.unit_default }}
 {%- endif %}
 {% endif %}
 条件通过条件:

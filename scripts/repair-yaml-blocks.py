@@ -105,7 +105,9 @@ def repair_block(text):
                 if cm and '"' not in val and "\\" not in val:
                     new_line = f'{indent}{key}: "{cm.group(1)}"'
                 elif FLOW_BAD.match(val):
-                    if val.startswith("[") and scalar_ok(val, list):
+                    if val.startswith("{{") or val.startswith("{%"):
+                        pass  # Liquid render result: quoting would change the parsed type
+                    elif val.startswith("[") and scalar_ok(val, list):
                         pass
                     elif val.startswith("{") and scalar_ok(val, dict):
                         pass
