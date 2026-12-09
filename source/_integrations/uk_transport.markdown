@@ -47,7 +47,7 @@ queries:
   type: list
   keys:
     mode:
-      description: `bus` 或 `train` 之一。
+      description: "`bus` 或 `train` 之一。"
       required: true
       type: list
     origin:

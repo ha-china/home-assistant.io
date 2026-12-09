@@ -34,7 +34,7 @@ type:
   type: string
 entity:
   required: true
-  description: `climate` 或 `water_heater` 域的实体 ID。
+  description: "`climate` 或 `water_heater` 域的实体 ID。"
   type: string
 name:
   required: false

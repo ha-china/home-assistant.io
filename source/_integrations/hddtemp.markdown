@@ -37,12 +37,12 @@ name:
   default: HD Temperature
   type: string
 host:
-  description: `hddtemp` 运行的主机。
+  description: "`hddtemp` 运行的主机。"
   required: false
   default: localhost
   type: string
 port:
-  description: `hddtemp` 使用的端口。
+  description: "`hddtemp` 使用的端口。"
   required: false
   default: 7634
   type: integer

@@ -69,7 +69,7 @@ type:
   type: string
 area:
   required: true
-  description: `area` 的 ID。
+  description: "`area` 的 ID。"
   type: string
 color:
   required: false
@@ -104,7 +104,7 @@ alert_classes:
   required: false
   type: list
   default: "moisture, motion"
-  description: [二进制传感器设备类](/integrations/binary_sensor/#device-class)列表，当状态为开启时会在卡片中显示警报图标。如果显示类型设置为 `compact`，则仅显示第一个警报图标。
+  description: "[二进制传感器设备类](/integrations/binary_sensor/#device-class)列表，当状态为开启时会在卡片中显示警报图标。如果显示类型设置为 `compact`，则仅显示第一个警报图标。"
 sensor_classes:
   required: false
   type: list

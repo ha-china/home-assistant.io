@@ -348,7 +348,7 @@ command_payload_off:
   required: false
   type: string
 vartype:
-  description: `payload_on` 和 `payload_off` 命令的 SNMP vartype，如 [RFC1902](https://tools.ietf.org/html/rfc1902.html) 中所定义。
+  description: "`payload_on` 和 `payload_off` 命令的 SNMP vartype，如 [RFC1902](https://tools.ietf.org/html/rfc1902.html) 中所定义。"
   required: false
   type: string
   default: 'none'

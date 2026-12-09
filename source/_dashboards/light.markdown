@@ -36,7 +36,7 @@ type:
   type: string
 entity:
   required: true
-  description: `light` 域的实体 ID。
+  description: "`light` 域的实体 ID。"
   type: string
 name:
   required: false

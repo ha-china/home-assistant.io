@@ -1302,7 +1302,7 @@ commands:
   type: map
   keys:
     command:
-      description: [raw](#raw-commands) 或 [Pronto hex](#pronto-hex-codes) 格式的命令列表。
+      description: "[raw](#raw-commands) 或 [Pronto hex](#pronto-hex-codes) 格式的命令列表。"
       required: true
       type: list
 {% endconfiguration %}

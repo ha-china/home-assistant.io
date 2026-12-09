@@ -34,7 +34,7 @@ type:
   type: string
 entity:
   required: true
-  description: `plant` 域的实体 ID。有关更多信息，请参阅 [`plant` 集成](/integrations/plant)。
+  description: "`plant` 域的实体 ID。有关更多信息，请参阅 [`plant` 集成](/integrations/plant)。"
   type: string
 name:
   required: false

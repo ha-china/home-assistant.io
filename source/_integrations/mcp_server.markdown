@@ -56,13 +56,13 @@ Home Assistant 有两个 MCP 集成，它们的工作方向相反：
 每组 {% term "AI tools" %} 也有自己的 URL，列在 **单独 URL** 下。例如，`/api/mcp/assist` 只公开 **设备控制**。这些 URL 会忽略以下选项。它们永远不会是只读的，并且除 **设备控制** URL 外，所有 URL 都需要管理员账户。
 
 {% configuration_basic %}
-公开所有 AI 工具：
+公开所有 AI 工具:
   description: 如果主 URL 公开每一组 AI 工具，包括集成稍后添加的 AI 工具组。此选项默认开启。如果您在此选项出现之前就设置了集成，它将保持关闭，以便您的客户端保留您选择的 AI 工具组。关闭它可以选择单独的 AI 工具组。
-AI 工具：
+AI 工具:
   description: 当 **公开所有 AI 工具** 关闭时，主 URL 公开的 AI 工具组。**设备控制** 只访问您[公开](/voice_control/voice_remote_expose_devices/)给语音助手的实体。**Home Assistant** 访问所有内容，并且需要管理员账户。
-需要管理员账户：
+需要管理员账户:
   description: 是否只有管理员账户可以使用主 URL。此选项默认开启。如果您在此选项出现之前就设置了集成，它将保持关闭，以便您的客户端继续正常工作。当主 URL 公开 **Home Assistant** 时（例如在 **公开所有 AI 工具** 的情况下），始终需要管理员账户。
-只读：
+只读:
   description: 主 URL 是否只公开被标记为不进行任何更改的 AI 工具，例如获取您家中的当前状态。例如，它会排除 **Home Assistant** 组中的 **调用动作** 和 **重新加载配置项**，以及 **设备控制** 中控制您设备的 AI 工具。此选项默认关闭。
 {% endconfiguration_basic %}
 

@@ -78,7 +78,7 @@ cycle:
   required: false
   type: string
 offset:
-  description: “周期重置发生在周期开始时（0 分钟、0h00 小时、星期一、第 1 天、一月）。此选项允许对这些开始时间进行偏移。支持的格式：`offset: 'HH:MM:SS'`、`offset: 'HH:MM'` 以及时间段字典（参见下方示例）。”
+  description: "周期重置发生在周期开始时（0 分钟、0h00 小时、星期一、第 1 天、一月）。此选项允许对这些开始时间进行偏移。支持的格式：`offset: 'HH:MM:SS'`、`offset: 'HH:MM'` 以及时间段字典（参见下方示例）。"
   required: false
   default: 0
   type: time

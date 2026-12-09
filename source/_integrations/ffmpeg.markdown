@@ -18,7 +18,7 @@ ffmpeg:
 
 {% configuration %}
 ffmpeg_bin:
-  description: `ffmpeg` 二进制文件的名称或路径。
+  description: "`ffmpeg` 二进制文件的名称或路径。"
   required: false
   default: "`ffmpeg`"
   type: string

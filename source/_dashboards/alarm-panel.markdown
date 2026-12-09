@@ -34,7 +34,7 @@ type:
   type: string
 entity:
   required: true
-  description: `alarm_control_panel` 域的实体 ID。
+  description: "`alarm_control_panel` 域的实体 ID。"
   type: string
 name:
   required: false

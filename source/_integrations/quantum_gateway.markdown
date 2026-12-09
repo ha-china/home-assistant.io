@@ -31,7 +31,7 @@ host:
   type: string
   default: myfiosgateway.com
 password:
-  description: `admin` 用户的密码。默认密码可能印在网关本身上。
+  description: "`admin` 用户的密码。默认密码可能印在网关本身上。"
   required: true
   type: string
 ssl:

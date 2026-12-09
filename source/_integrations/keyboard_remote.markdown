@@ -21,7 +21,7 @@ ha_domain: keyboard_remote
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-输入设备：
+输入设备:
   description: "要使用的输入设备。下拉列表中列出的是已连接、可以发送按键事件且尚未设置的设备。具有 `/dev/input/by-id/` 链接的设备显示为 `Device Name (link-name)`，并通过该链接进行标识。没有此类链接的设备（例如蓝牙遥控器或 PS/2 键盘）显示为 `Device Name (address)`，并通过其地址和名称进行标识。如果设备未报告地址，则显示为 `Device Name (eventN)`，仅通过名称进行标识。如果您的设备未列出，请参阅[设置期间设备未列出](#device-not-listed-during-setup)。为您要使用的每个设备添加一个单独的集成条目。"
 {% endconfiguration_basic %}
 
@@ -30,15 +30,15 @@ ha_domain: keyboard_remote
 设置完成后，您可以为每个设备调整以下选项。要访问这些选项，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，找到您的 **Keyboard Remote** 条目，然后选择**配置**。
 
 {% configuration_basic %}
-按键事件类型：
+按键事件类型:
   description: "集成监听哪些按键事件。您可以选择以下一项或多项：`key_up`（按键释放）、`key_down`（按键按下）和 `key_hold`（按键长按）。默认仅启用 `key_up`。请注意，`key_hold` 可能会在极短时间内产生大量事件。"
-独占访问：
+独占访问:
   description: "启用后，集成将独占该设备，使其他任何程序（包括操作系统）都无法接收其按键。默认启用。关闭此选项可与其他程序共享该设备，例如同时用于玩游戏的游戏手柄。此时 Home Assistant 将与其他程序一同接收事件。"
-模拟按键长按：
+模拟按键长按:
   description: "启用后，对于本身不发送 `key_hold` 事件的设备，集成将在软件中模拟这些事件。默认禁用。"
-按键长按延迟：
+按键长按延迟:
   description: "触发第一个模拟按键长按事件之前等待的秒数（0.01 到 5.0 秒）。仅在启用**模拟按键长按**时适用。默认值：0.250 秒。"
-按键长按重复间隔：
+按键长按重复间隔:
   description: "后续模拟按键长按事件之间等待的秒数（0.001 到 1.0 秒）。仅在启用**模拟按键长按**时适用。默认值：0.033 秒。"
 {% endconfiguration_basic %}
 

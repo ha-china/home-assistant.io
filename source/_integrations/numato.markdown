@@ -48,7 +48,7 @@ devices:
       required: true
       type: integer
     binary_sensors:
-      description: `binary_sensor` 平台的端口配置
+      description: "`binary_sensor` 平台的端口配置"
       type: map
       keys:
         invert_logic:
@@ -66,7 +66,7 @@ devices:
               required: true
               type: string
     sensors:
-      description: `sensor` 平台的端口配置
+      description: "`sensor` 平台的端口配置"
       type: map
       keys:
         ports:
@@ -99,7 +99,7 @@ devices:
                   type: string
                   default: \%
     switches:
-      description: `sensor` 平台的端口配置
+      description: "`sensor` 平台的端口配置"
       type: map
       keys:
         invert_logic:

@@ -14,9 +14,9 @@ ha_domain: denon_rs232
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-接收机型号：
+接收机型号:
   description: "您的接收机型号。它决定了哪些功能可用。如果您的型号不在列表中，请选择**其他**。"
-端口：
+端口:
   description: "接收机所连接的串行端口。"
 {% endconfiguration_basic %}
 

@@ -79,15 +79,15 @@ armed_custom_bypass/armed_home/armed_away/armed_night/armed_vacation/disarmed/tr
   type: list
   keys:
     delay_time:
-      description: **delay_time** 的特定状态设置（除 **triggered** 外的所有状态）
+      description: "**delay_time** 的特定状态设置（除 **triggered** 外的所有状态）"
       required: false
       type: integer
     arming_time:
-      description: **arming_time** 的特定状态设置（除 **disarmed** 和 **triggered** 外的所有状态）
+      description: "**arming_time** 的特定状态设置（除 **disarmed** 和 **triggered** 外的所有状态）"
       required: false
       type: integer
     trigger_time:
-      description: **trigger_time** 的特定状态设置（除 **triggered** 外的所有状态）
+      description: "**trigger_time** 的特定状态设置（除 **triggered** 外的所有状态）"
       required: false
       type: integer
 {% endconfiguration %}

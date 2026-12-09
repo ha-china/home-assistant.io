@@ -34,7 +34,7 @@ type:
   type: string
 entity:
   required: true
-  description: `sensor` 域的实体 ID。
+  description: "`sensor` 域的实体 ID。"
   type: string
 icon:
   required: false

@@ -17,11 +17,11 @@ ha_domain: ridwell
 以下选项可用于自定义文本。每个选项还会在下面的单独章节中详细介绍。
 
 {% configuration_basic %}
-取件状态：
+取件状态:
     description: 当天发生的单次取件的当前状态 _（默认选项）_
-轮换类别：
+轮换类别:
     description: 为该次取件选择的轮换类别的名称
-无详情：
+无详情:
     description: 事件标题后不会显示任何文本
 {% endconfiguration_basic %}
 

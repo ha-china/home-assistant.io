@@ -32,7 +32,7 @@ type:
   type: string
 entity:
   required: true
-  description: `media_player` 域的实体 ID。
+  description: "`media_player` 域的实体 ID。"
   type: string
 name:
   required: false

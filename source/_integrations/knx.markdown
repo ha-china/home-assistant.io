@@ -469,7 +469,7 @@ address:
   required: true
   type: [list, string]
 type:
-  description: `knx_event` 事件中的 telegram 有效载荷将使用同一块中为地址配置的类型（DPT）进行解码。解码后的值将写入事件数据的 `value` 键。如果未配置，`value` 键将为 `None` - `data` 键仍将保存原始有效载荷（对 DPT 1、2、3 使用此方式）。所有传感器类型都是有效类型 - 参见 [KNX Sensor](#sensor)（例如 "2byte_float" 或 "1byte_signed"）。
+  description: "`knx_event` 事件中的 telegram 有效载荷将使用同一块中为地址配置的类型（DPT）进行解码。解码后的值将写入事件数据的 `value` 键。如果未配置，`value` 键将为 `None` - `data` 键仍将保存原始有效载荷（对 DPT 1、2、3 使用此方式）。所有传感器类型都是有效类型 - 参见 [KNX Sensor](#sensor)（例如 \"2byte_float\" 或 \"1byte_signed\"）。"
   type: [string, integer]
   required: false
 {% endconfiguration %}
@@ -943,7 +943,7 @@ value:
   required: false
   type: [integer, float, string]
 type:
-  description: [值类型表](/integrations/knx/#value-types)中的一种类型，用于编码所配置的 `value`。
+  description: "[值类型表](/integrations/knx/#value-types)中的一种类型，用于编码所配置的 `value`。"
   required: false
   type: [string, integer]
 {% endconfiguration %}

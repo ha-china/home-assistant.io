@@ -51,16 +51,16 @@ Hue 渐变灯具（例如渐变灯带）可以同时显示多种颜色。在 V2 
 ### V2 网桥（方形）
 
 {% configuration_basic %}
-忽略指定设备的连接状态：
+忽略指定设备的连接状态:
   description: "选择需要忽略其连接（可用性）状态的设备。这对于电池供电的设备（如遥控器）很有用，因为它们进入休眠时会被报告为不可用。"
 {% endconfiguration_basic %}
 
 ### V1 网桥（圆形）
 
 {% configuration_basic %}
-允许 Hue 组：
+允许 Hue 组:
   description: "启用后，会为 Hue 房间创建灯具实体。"
-允许无法连接的灯泡正确报告其状态：
+允许无法连接的灯泡正确报告其状态:
   description: "启用后，允许被网桥报告为无法连接的灯泡仍然报告其最后已知的状态。"
 {% endconfiguration_basic %}
 

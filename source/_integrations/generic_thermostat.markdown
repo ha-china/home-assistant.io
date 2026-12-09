@@ -69,15 +69,15 @@ ac_mode:
   type: boolean
   default: false
 min_cycle_duration:
-  description: *heater* 选项中指定的开关必须保持开启的最短时间，之后才能被关闭。此选项仅设置最短开启时间。要设置最短关闭时间，请使用 `cycle_cooldown`。
+  description: "*heater* 选项中指定的开关必须保持开启的最短时间，之后才能被关闭。此选项仅设置最短开启时间。要设置最短关闭时间，请使用 `cycle_cooldown`。"
   required: false
   type: [time, integer]
 max_cycle_duration:
-  description: *heater* 选项中指定的开关在关闭之前可以经过的最长时间。
+  description: "*heater* 选项中指定的开关在关闭之前可以经过的最长时间。"
   required: false
   type: [time, integer]
 cycle_cooldown:
-  description: *heater* 选项中指定的开关必须保持关闭的最短时间，之后才能被重新打开。此选项仅设置最短关闭时间。要设置最短开启时间，请使用 `min_cycle_duration`。
+  description: "*heater* 选项中指定的开关必须保持关闭的最短时间，之后才能被重新打开。此选项仅设置最短关闭时间。要设置最短开启时间，请使用 `min_cycle_duration`。"
   required: false
   type: [time, integer]
 cold_tolerance:

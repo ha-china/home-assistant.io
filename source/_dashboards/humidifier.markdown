@@ -34,7 +34,7 @@ type:
   type: string
 entity:
   required: true
-  description: `humidifier` 域的实体 ID。
+  description: "`humidifier` 域的实体 ID。"
   type: string
 name:
   required: false

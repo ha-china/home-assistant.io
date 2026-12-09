@@ -29,7 +29,7 @@ Entity:
 State:
   description: 输入实体的哪些状态会被计入统计。
 Type:
-  description: `time`、`ratio` 或 `count` 中的任意一种。
+  description: "`time`、`ratio` 或 `count` 中的任意一种。"
 Start:
   description: 测量开始时间（时间戳或日期时间）。可以是模板。
 End:

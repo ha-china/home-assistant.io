@@ -14,13 +14,13 @@ ha_domain: fully_kiosk
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-主机：
+主机:
   description: 设备的 IP 地址或主机名。
-密码：
+密码:
   description: 来自 Fully Kiosk Browser 应用的 Fully Remote Admin 密码。
-使用 SSL 证书：
+使用 SSL 证书:
   description: Fully Kiosk Browser 是否配置为使用 SSL 证书进行连接。
-验证 SSL 证书：
+验证 SSL 证书:
   description: 连接到 Fully Kiosk Browser 时是否验证 SSL 证书。对于自签名证书，此项应关闭。
 {% endconfiguration_basic %}
 

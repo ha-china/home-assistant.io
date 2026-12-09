@@ -2469,7 +2469,7 @@ Source list:
 Actions on select source:
   description: 选择音源时运行的动作。所选音源可在 `source` 变量中获取。如果设置了此项，则还必须设置 **Source list**。
 Device class:
-  description: [媒体播放器的类型](/integrations/media_player/#device-class)，例如电视、扬声器、功放或投影仪。只能在创建辅助元素时设置此项。
+  description: "[媒体播放器的类型](/integrations/media_player/#device-class)，例如电视、扬声器、功放或投影仪。只能在创建辅助元素时设置此项。"
 Device:
   description: 要将此辅助元素附加到的现有设备。
 Availability:
@@ -3019,7 +3019,7 @@ Unit of measurement:
 Device class:
   description: 用于选择显示格式和图标的[设备类别](/integrations/sensor/#device-class)。
 State class:
-  description: [状态类别（state class）](/integrations/sensor/#state-class)，用于控制传感器的历史记录是否保存为长期统计数据。
+  description: "[状态类别（state class）](/integrations/sensor/#state-class)，用于控制传感器的历史记录是否保存为长期统计数据。"
 Device:
   description: 要将此辅助元素附加到的现有设备。
 Availability:
