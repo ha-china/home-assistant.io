@@ -113,7 +113,19 @@ Create entities from network clients:
   description: "选择要为其创建实体的网络客户端。"
 {% endconfiguration_basic %}
 
-## 按钮
+## Child devices for switch ports and power outlets
+
+Each switch port with entities in Home Assistant has its own [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) under the UniFi switch it belongs to.
+Depending on the port, its child device can include port and PoE controls, a PoE power cycle button, and sensors for bandwidth, link speed, and PoE power.
+
+Each outlet with entities in Home Assistant has its own child device under the UniFi device it belongs to, such as a power distribution unit or smart plug.
+The child device groups the outlet's switch and power sensor when those features are available.
+
+You can give each child device its own name and {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
+## Button
 
 只有当集成使用拥有管理员权限的 UniFi Network 账户时，按钮实体才可用。
 
@@ -162,7 +174,10 @@ Create entities from network clients:
 
 ### 端口控制
 
-提供对交换机端口启用或禁用的单独控制。实体默认禁用。此功能需要管理员权限。
+Provides individual control to enable or disable switch ports.
+Entities are disabled by default.
+This feature requires admin privileges.
+These controls appear on the [port's child device](#child-devices-for-switch-ports-and-power-outlets).
 
 ### 控制 DPI 流量限制
 
@@ -212,7 +227,8 @@ Create entities from network clients:
 
 ### 电源插座传感器
 
-获取报告支持指标功能的插座（如 USP-PDU-Pro 上的交流插座）功耗的实体。
+Get entities reporting the power utilization for outlets that support metrics (such as the AC outlets on the USP-PDU-Pro).
+The sensor appears on the [outlet's child device](#child-devices-for-switch-ports-and-power-outlets).
 
 ### UPS 传感器
 

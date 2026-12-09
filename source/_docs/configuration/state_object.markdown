@@ -36,15 +36,15 @@ Home Assistant 中的每个 {% term entity %}（实体）都有一个状态。�
 
 根据实体的域，可能会存在以下这些常见属性：
 
-- `friendly_name`：实体的名称。示例：`Kitchen ceiling`。
-- `icon`：前端中该实体使用的图标。示例：`mdi:home`。
-- `entity_picture`：用于代替域图标显示的图片的 URL。示例：`http://example.com/picture.jpg`。
-- `assumed_state`：如果当前状态是假设值，则为 `true`。仅在这种情况下才存在。更多信息请参阅[物联网分类](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)。
-- `unit_of_measurement`：状态所使用的单位。用于对图表进行分组或理解实体。示例：`°C`。
-- `attribution`：数据的提供者。示例：`Data provided by openSenseMap`。
-- `device_class`：实体所代表的设备类型。用于在 UI 中显示特定于设备的信息。
-- `supported_features`：一个表示实体所支持功能的数字。例如对于窗帘（cover），这些功能包括打开、关闭、停止和设置位置。对于媒体播放器，这些功能包括播放、暂停、停止和音量控制。
-- `restored`：如果实体的集成尚未设置它，则为 `true`，例如因为集成加载失败或已被卸载。此时状态为 `unavailable`，其他属性取自实体注册表。仅在这种情况下才存在。
+- `friendly_name`: Full name of the entity. By default, if the entity belongs to a device, the name starts with the device name. Example: `Thermostat Temperature`. To get the entity name, device name, or area name separately in a template, use [`entity_name`](/template-functions/entity_name/), [`device_name`](/template-functions/device_name/), or [`area_name`](/template-functions/area_name/). For an entity without a [unique ID](/faq/unique_id/), `entity_name` returns the `friendly_name`.
+- `icon`: Icon to use for the entity in the frontend. Example: `mdi:home`.
+- `entity_picture`: URL to a picture that is shown instead of the domain icon. Example: `http://example.com/picture.jpg`.
+- `assumed_state`: `true` if the current state is an assumption. Only present when this is the case. For more information, refer to [classifying the Internet of Things](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers).
+- `unit_of_measurement`: The unit the state is expressed in. Used for grouping graphs or understanding the entity. Example: `°C`.
+- `attribution`: The provider of the data. Example: `Data provided by openSenseMap`.
+- `device_class`: The type of device that an entity represents. Used to show device-specific information in the UI.
+- `supported_features`: A number that stands for the features the entity supports. For covers, for example, these features include opening, closing, stopping, and setting a position. For media players, they include play, pause, stop, and volume control.
+- `restored`: `true` if the integration of the entity has not set it up, for example, because the integration failed to load or was unloaded. The state is then `unavailable`, and the other attributes are taken from the entity registry. Only present when this is the case.
 
 在模板中，你可以通过名称读取属性，例如 `states.light.kitchen.attributes.assumed_state`。当属性名包含空格时，请使用 [`state_attr`](/template-functions/state_attr/) 函数：`state_attr('sensor.livingroom', 'Battery numeric')`。
 
@@ -61,16 +61,16 @@ Home Assistant 中的每个 {% term entity %}（实体）都有一个状态。�
 
 在此列表中，`state` 代表一个实体的状态对象。在模板中，你可以通过 `states.` 加上实体 ID 来获取状态对象。例如，`states.light.kitchen.state` 是灯的状态，而 `states.light.kitchen.attributes` 是它的属性。
 
-- `state.state`：实体的当前状态，以文本表示。示例：`off`。
-- `state.entity_id`：实体 ID。格式：`<domain>.<object_id>`。示例：`light.kitchen`。
-- `state.domain`：实体的域。示例：`light`。
-- `state.object_id`：实体的对象 ID。示例：`kitchen`。
-- `state.name`：实体的名称。即 `friendly_name` 属性。示例：`Kitchen ceiling`。如果实体没有 `friendly_name`，则为对象 ID 并将下划线替换为空格。例如，`light.kitchen_ceiling` 会变成 `kitchen ceiling`。
-- `state.last_changed`：状态上次变化的时间，UTC 时间。仅属性变化时不会更新。示例：`2013-09-17 07:32:51.715874+00:00`。
-- `state.last_updated`：状态或属性上次变化的时间，UTC 时间。状态和属性都没有变化时不会更新。示例：`2013-09-17 07:32:51.715874+00:00`。
-- `state.last_reported`：实体上次报告其状态的时间，UTC 时间。即使状态和属性都没有变化也会更新。示例：`2013-09-17 07:32:51.715874+00:00`。
-- `state.attributes`：包含实体[属性](#attributes)的字典。
-- `state.context`：状态的[上下文](#context)。在模板中，你可以直接读取其字段，例如 `states.light.kitchen.context.id`。
+- `state.state`: The current state of the entity, as text. Example: `off`.
+- `state.entity_id`: Entity ID. Format: `<domain>.<object_id>`. Example: `light.kitchen`.
+- `state.domain`: Domain of the entity. Example: `light`.
+- `state.object_id`: Object ID of the entity. Example: `kitchen`.
+- `state.name`: Full name of the entity. By default, it includes the device name if the entity belongs to a device. This is the `friendly_name` attribute. Example: `Thermostat Temperature`. If the entity has no `friendly_name`, it is the object ID with underscores replaced by spaces. For example, `light.kitchen_ceiling` becomes `kitchen ceiling`.
+- `state.last_changed`: When the state last changed, in UTC. Not updated when only the attributes change. Example: `2013-09-17 07:32:51.715874+00:00`.
+- `state.last_updated`: When the state or the attributes last changed, in UTC. Not updated when neither the state nor the attributes changed. Example: `2013-09-17 07:32:51.715874+00:00`.
+- `state.last_reported`: When the entity last reported its state, in UTC. Updated even when neither the state nor the attributes changed. Example: `2013-09-17 07:32:51.715874+00:00`.
+- `state.attributes`: A dictionary with the [attributes](#attributes) of the entity.
+- `state.context`: The [context](#context) of the state. In templates, you read its fields directly, for example, `states.light.kitchen.context.id`.
 
 有些实体会强制更新，例如开启了强制更新的 MQTT 传感器，或某些 KNX 传感器。对于这些实体，每次报告都算作一次变化。即使状态和属性与之前相同，`last_changed` 和 `last_updated` 也会更新，并且会触发一个 [`state_changed` 事件](/docs/configuration/events/#state_changed)。
 

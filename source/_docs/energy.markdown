@@ -37,17 +37,27 @@ Home Assistant 会建议您尚未添加到能源仪表盘的能源、燃气和�
 只有已经拥有长期统计数据的电表才会被建议。
 如果您期望的电表缺失，请参阅[传感器未出现在选择列表中](/docs/energy/faq/#symptom-the-sensor-doesnt-appear-in-the-selection-list)。
 
-1. 前往 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}。
-2. 打开 **Electricity**、**Gas** 或 **Water** 标签页。
-   - 如果有要建议的电表，它们会列在标签页顶部。
-3. 如果电表有一个 **Add as** 列表，请选择该电表测量的内容，例如 **Grid consumption**、**Solar production** 或 **Individual device**。
-4. 选择 **Add**。
-   - 该来源或设备的设置将打开，电表已被选中。
-5. 检查设置并选择 **Save**。
-   - 结果：电表已添加到您的能源仪表盘。
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+2. Open the **Electricity**, **Gas**, or **Water** tab.
+   - If there are meters to suggest, they are listed at the top of the tab.
+   - To check a meter before you add it, select its name. This opens its {% term "more info dialog" %}.
+3. If a meter has an **Add as** list, choose what the meter measures, such as **Grid consumption**, **Solar production**, or **Individual device**.
+4. Select **Add**.
+   - The settings for that source or device open, with the meter already selected.
+5. Check the settings and select **Save**.
+   - Result: The meter is added to your Energy dashboard.
 
-如果您不想添加某个电表，请选择 **Dismiss**。
-该电表将不再向您建议，但您仍然可以手动添加它。
+If you don't want to add a meter, select **Dismiss**.
+The meter is no longer suggested to you, but you can still add it manually. Dismissing a meter does not delete its sensor.
+When more than three meters are suggested on a tab, select **Dismiss all** to dismiss all of them at once.
+
+To have a dismissed meter suggested again:
+
+1. Open the tab where you dismissed the meter, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Show dismissed meters**.
+   - The menu item shows how many meters you dismissed on this tab. It is only shown if you dismissed a meter.
+2. Under **Dismissed** (or **Dismissed meters** when no active suggestions remain), select **Restore** next to the meter.
+   - To add the meter right away instead, select what it measures in the **Add as** list, and then select **Add**.
+3. To hide the list again, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Hide dismissed meters**.
 
 ## 自定义能源仪表盘
 

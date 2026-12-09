@@ -8,7 +8,7 @@ ha_domain: homematicip_cloud
 
 ## 支持的设备
 
-该集成适用于已与 Homematic IP 接入点（access point）或 Home Control Unit（`HmIP-HCU1`）配对的 Homematic IP 设备。下面的列表按设备所创建的实体类型进行分组。一个物理设备通常会创建多种类型的实体：墙面恒温器会同时出现在 *Climate*、*Sensors* 和 *Binary sensors* 之下。如果您的设备未列出，请参阅[报告新设备或缺失的值](#report-a-new-device-or-a-missing-value)。
+The integration works with Homematic IP devices that are paired with a Homematic IP access point or a Home Control Unit (`HmIP-HCU1`). The lists below group the devices by the type of entity they create. A single physical device often creates entities of several types: a wall thermostat appears under *Climate*, *Sensors*, and *Binary sensors*. If your device isn't listed, see [troubleshooting](#troubleshooting).
 
 您在 Homematic IP 应用中设置的分组也会出现：供暖分组显示为 climate 实体，开关分组显示为 switch，百叶窗分组显示为 cover，安防分组显示为 binary sensor。
 
@@ -195,7 +195,7 @@ authtoken:
 
 要控制 `HmIP-DLD` 门锁驱动或 `HmIP-FLC` 和 `HmIP-FDC` 的开门器，请在 Homematic IP 应用的 **Access Control** 下允许 Home Assistant 进行控制。
 
-开门器是一个 button 实体。如果开门授权设有 PIN 码，请改用带 `pin` 字段的 `homematicip_cloud.pull_latch` 动作，因为按钮无法传递 PIN 码。
+The door opener is a button entity. If the access authorization has a PIN, use the [`homematicip_cloud.pull_latch`](/actions/homematicip_cloud.pull_latch/) action with its `pin` field instead, because the button cannot pass a PIN.
 
 ### 按钮事件
 
@@ -362,24 +362,71 @@ Home Assistant 保持与 Homematic IP 云端的连接，实时接收每一次变
 - 直接与执行器配对的按钮的按下操作不会到达 Home Assistant。
 - 没有双击事件。双击会作为两个 `short_release` 事件到达。
 
-## 报告新设备或缺失的值
+## Troubleshooting
 
-如果某个设备出现在 Homematic IP 应用中但未出现在 Home Assistant 中，或者某个值缺失，那么该集成所使用的 [homematicip Python 库](https://github.com/hahn-th/homematicip-rest-api)很可能尚不支持它。
+{% details "Setup doesn't continue after you press the button" %}
+
+### Symptom: Setup keeps waiting for the access point
+
+You pressed the button on the access point, but setup doesn't continue.
+
+#### Description
+
+If your installation has more than one access point, for example, an HmIP-HAP and an HmIPW-DRAP, only the primary access point can register with Home Assistant. The primary access point's LED is blue, and the other access points' LEDs are turquoise. The primary access point isn't always the HmIP-HAP.
+
+#### Resolution
+
+1. During setup, enter the primary access point's SGTIN under **Access point ID (SGTIN)**, then press the button on that access point.
+2. If the colors are hard to tell apart, try setting up the other access point.
+
+{% enddetails %}
+
+{% details "Can't control a lock or door opener" %}
+
+### Symptom: A lock or door opener does not react
+
+The device shows its state in Home Assistant, but nothing happens when you lock, unlock, or open it.
+
+#### Resolution
+
+1. Allow Home Assistant to control the device under **Access Control** in the Homematic IP app, see [door locks and door openers](#door-locks-and-door-openers).
+2. For the `HmIP-DLD`, also make sure that no PIN is set.
+
+{% enddetails %}
+
+{% details "All entities are unavailable" %}
+
+### Symptom: All HomematicIP Cloud entities are unavailable
+
+The entities of all your Homematic IP devices are unavailable at the same time.
+
+#### Description
+
+Home Assistant has lost the connection to the Homematic IP cloud.
+
+#### Resolution
+
+1. Check whether the Homematic IP app still reaches your devices.
+2. If the setup shows that the cloud is throttling your IP address, wait until the time in the message has passed. Home Assistant then reconnects by itself.
+
+{% enddetails %}
+
+{% details "A device or a value is missing" %}
+
+### Symptom: A device or value from the Homematic IP app is missing
+
+A device shows up in the Homematic IP app but not in Home Assistant, or a value is missing.
+
+#### Description
+
+The [homematicip Python library](https://github.com/hahn-th/homematicip-rest-api) that the integration uses most likely does not support it yet. Support for a device lands in the library first and reaches Home Assistant with a later release.
+
+#### Resolution
 
 1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，打开 **HomematicIP Cloud** 集成，然后选择 **Download diagnostics**。设备 ID、标签、位置和令牌会被替换为占位符，因此您可以公开分享该文件。
 2. 在该库的仓库中打开一个[新 issue](https://github.com/hahn-th/homematicip-rest-api/issues/new)，说明设备型号及其用途，并附上诊断文件。
 
-对某个设备的支持会先进入该库，并在之后的版本中到达 Home Assistant。
-
-## 故障排除
-
-### Home Assistant 无法控制门锁或开门器
-
-请在 Homematic IP 应用的 **Access Control** 下允许 Home Assistant 控制该设备。对于 `HmIP-DLD`，还请确保未设置 PIN 码。
-
-### 所有实体都不可用
-
-Home Assistant 已失去与 Homematic IP 云端的连接。请检查 Homematic IP 应用是否仍能访问您的设备。如果设置页面显示云端正在对您的 IP 地址进行限流，请等待消息中显示的时间过去，之后 Home Assistant 会自行重新连接。
+{% enddetails %}
 
 ## 移除集成
 

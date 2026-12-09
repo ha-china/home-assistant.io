@@ -42,17 +42,19 @@ Home Assistant 会根据实体的实体名称、设备名称和父设备名称�
 
 ## 在仪表盘编辑器中更改名称
 
-1. 在仪表盘的右上角，选择 **Edit dashboard**（编辑仪表盘）({% icon "mdi:pencil" %})，然后在要更改的卡片或徽章上选择 {% icon "mdi:pencil" %}。
-2. 如果编辑器有 **Content**（内容）部分，请将其展开。
-3. 在 **Name**（名称）字段中，选择构建名称的方式：
-   - 要组合名称的各个部分，请选择 **Composed**（组合）。
-     - 要添加一个部分，请选择 **Add**（添加），然后选择 **Entity**（实体）、**Device**（设备）、**Parent device**（父设备）、**Area**（区域）或 **Floor**（楼层）。
-       要添加您自己的文本，请在搜索框中输入并选择它。
-     - 要更改顺序，请拖动各个部分。
-     - 要移除一个部分，请选择其 {% icon "mdi:close" %} 按钮。
-   - 要输入您自己的名称，请选择 **Custom**（自定义）并输入名称。
-4. 要恢复为默认名称，请选择 **Restore default name**（恢复默认名称）({% icon "mdi:restore" %})。
-5. 选择 **Save**（保存）。
+1. In the top-right corner of your dashboard, select **Edit dashboard** ({% icon "mdi:pencil" %}), then select {% icon "mdi:pencil" %} on the card or badge you want to change.
+2. If the editor has a **Content** section, expand it.
+3. If the card shows several entities, such as the [entities card](/dashboards/entities/), you set the name for each entity separately.
+   Select {% icon "mdi:pencil" %} next to the entity you want to rename.
+4. In the **Name** field, choose how to build the name:
+   - To combine parts of the name, select **Composed**.
+     - To add a part, select **Add**, then select **Entity**, **Device**, **Parent device**, **Area**, or **Floor**.
+       To add your own text, enter it in the search field and select it.
+     - To change the order, drag the parts.
+     - To remove a part, select its {% icon "mdi:close" %} button.
+   - To enter your own name, select **Custom** and enter the name.
+5. To go back to the default name, select **Restore default name** ({% icon "mdi:restore" %}).
+6. Select **Save**.
 
 您也可以按照以下章节所述在 YAML 中设置名称。
 

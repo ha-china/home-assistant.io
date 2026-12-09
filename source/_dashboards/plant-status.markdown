@@ -40,7 +40,7 @@ name:
   required: false
   description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
-  default: 实体名称
+  default: "[Default name of the entity](/dashboards/naming/#default-name)"
 theme:
   required: false
   description: 使用任意已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。

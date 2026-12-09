@@ -173,7 +173,16 @@ Home Assistant 目前支持以下设备类型（也称为*域*）。它们按其
 
 该集成将启用推送更新。通过 Wi-Fi 或以太网连接的设备在连接不稳定时可能会退回到仅轮询模式。
 
-## “无状态”开关和传感器
+### Accessories with several outlets or lights
+
+Home Assistant adds a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) for each outlet on a HomeKit accessory with two or more independently controlled outlets, such as a power strip.
+The same applies to an accessory with two or more independently controlled lights, such as a light fixture with several lights.
+You can give each child device its own name and {% term area %}.
+
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
+## 'Stateless' switches and sensors
 
 某些 HomeKit 设备（如按钮、遥控器和门铃）没有可以像普通 HomeKit 设备那样读取的传感器——它们只在发生某些事情时通知 Home Assistant。这意味着 Home Assistant 无法为它们显示实体，因为它们没有状态。但它们可以用作[设备自动化](/integrations/device_automation/)。
 

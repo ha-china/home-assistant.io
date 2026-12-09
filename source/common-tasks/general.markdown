@@ -11,7 +11,11 @@ installation_name: "Installation independent"
 
 {% include common-tasks/enable_entities.md %}
 
-## 定义自定义轮询间隔
+## Integrations
+
+To add an integration, add another instance of an integration, or remove an integration instance, refer to [Integrations](/common-tasks/general/integrations/).
+
+## Defining a custom polling interval
 
 ### 什么是数据轮询？
 
@@ -39,10 +43,3 @@ installation_name: "Installation independent"
 3. 在页面上找到它的 IoT class。以 Push 结尾的类别（例如 Local Push）表示该集成主要接收数据。以 Polling 结尾的类别（例如 Cloud Polling）表示它会请求数据。请将 IoT class 作为集成如何获取数据的一般性参考，它不一定描述每个实体的行为。
 4. 如果页面有 **Data updates** 部分，请阅读该部分以了解实体特定的行为，包括实体是支持轮询、推送更新，还是两者都支持。
 
-## 移除集成实例
-
-如果您不再想在 Home Assistant 中使用某个设备或服务，可以移除其集成实例，包括其所有设备和实体。
-
-以下步骤适用于大多数集成。某些集成需要更多步骤，例如重置设备或删除凭据。有关这些步骤，请参阅该集成的文档。
-
-{% include integrations/remove_device_service.md %}

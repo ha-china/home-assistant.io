@@ -18,7 +18,17 @@ related:
 
 您是 Home Assistant 服务器的**所有者**，但由于忘记了用户名而无法登录。
 
-#### 解决方法
+#### Resolution if you are still logged in somewhere
+
+If you are still logged in on another device, for example in the Home Assistant Companion app, you can look up your username there:
+
+1. Go to {% my people title="**Settings** > **People**" %} and select your name.
+2. Your username is shown under **Username**.  It can differ from your display name, and uppercase and lowercase letters don't matter when you sign in.
+   - To change it, select the pencil {% icon "mdi:pencil" %} icon next to it.
+
+To change your username, refer to [Changing a username](/docs/configuration/user-configuration/#changing-a-username).
+
+#### Resolution if you are logged out everywhere
 
 1. 检查是否满足以下条件：
    - 您使用的是 {% term "Home Assistant Operating System" %}

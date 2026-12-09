@@ -209,7 +209,19 @@ prometheus:
 
 `alarm_control_panel`, `automation`, `binary_sensor`, `climate`, `cover`, `counter`, `device_tracker`, `fan`, `geo_location`, `humidifier`, `input_boolean`, `input_number`, `light`, `lock`, `number`, `person`, `sensor`, `switch`, `update`, `water_heater`
 
-## 信息指标
+## Metric labels
+
+The metrics of an entity include these labels:
+
+- `entity`: The entity ID, such as `sensor.outdoor_temperature`.
+- `domain`: The domain of the entity, such as `sensor`.
+- `friendly_name`: The `friendly_name` attribute of the entity.
+
+The `friendly_name` label changes when you rename the entity or its device, and Prometheus then stores the data as a new series.
+To identify an entity in queries and in tools like Grafana, use the `entity` label instead.
+Renaming the entity or its device doesn't change the entity ID.
+
+## Info metrics
 
 Prometheus 导出器还会为系统中配置的每个区域、实体和楼层导出几个信息指标：`area_info`、`entity_info` 和 `floor_info`（如果配置了命名空间，则带有命名空间前缀）。如果您想在查询中使用该层级的指标，可以跨指标进行连接（join），从而将这些标签获取到各个传感器上。例如，要显示每个区域平均的温度传感器，您可以这样做：
 

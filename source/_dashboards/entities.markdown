@@ -236,7 +236,7 @@ entities:
       required: false
       description: 覆盖实体的默认名称。可以是字符串或名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
       type: [string, map, list]
-      default: 实体名称
+      default: "[Default name of the entity](/dashboards/naming/#default-name)"
     show_name:
       required: false
       description: 如果为 false，则不显示按钮名称。
@@ -389,7 +389,10 @@ entities:
   - entity: alarm_control_panel.alarm
     name: Alarm Panel
   - device_tracker.demo_paulus
-  - switch.decorative_lights
+  # Shows only the entity name, or the device name if the entity has none
+  - entity: switch.decorative_lights
+    name:
+      type: entity
   - light.home_lights
   - lock.home_locks
 ```

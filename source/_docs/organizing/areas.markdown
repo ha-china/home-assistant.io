@@ -10,9 +10,9 @@ related:
   - docs: /docs/organizing/categories/
     title: 类别
   - docs: /template-functions/#area
-    title: 在模板中使用区域
-  - docs: /dashboards/dashboards/#home-dashboard
-    title: 主页仪表盘
+    title: Using areas in templates
+  - docs: /dashboards/dashboards/#overview-dashboard
+    title: Overview dashboard
 ---
 
 Home Assistant 中的区域（area）是对 {% term devices %} 和 {% term entities %} 的逻辑分组，旨在与您家中物理世界的区域（或房间）相对应。区域允许您通过一个动作来控制整组设备。
@@ -66,7 +66,16 @@ Home Assistant 中的区域（area）是对 {% term devices %} 和 {% term entit
 3. 关闭**使用设备区域**，选择区域，然后选择**更新**。
    - 没有自己名称的实体始终使用其设备所在的区域。
 
-## 将区域分配给多个项目
+An entity with its own area belongs to that area, for example, when you target the area in an automation.
+Assigning an entity its own area also has these effects:
+
+- The entity keeps its own area when you move its device to another area later.
+  To make the entity follow the area of its device again, turn on **Use device area** in the entity settings.
+- By default, the entity is shown with its own name, without the name of its device.
+  For example, the `Outdoor temperature` sensor of a device called `Heating controller` is shown as `Outdoor temperature` instead of `Heating controller Outdoor temperature`.
+  For more information, refer to [Default name](/dashboards/naming/#default-name).
+
+## Assigning an area to multiple items
 
 您可以在 {% term automation %}、{% term scene %}、{% term script %} 和 {% term device %} 页面中一次将区域分配给多个项目。
 
@@ -127,8 +136,39 @@ Home Assistant 中的区域（area）是对 {% term devices %} 和 {% term entit
 
 按照以下步骤删除区域。该区域将从其所属的楼层中移除，所有分配到该区域的设备将变为未分配状态。如果您在自动化或脚本中将该区域用作目标，或在语音助手中使用它，这些功能将不再起作用。
 
-1. 前往 {% my areas title="**设置** > **区域、标签与地理位置区域**" %}，然后选择区域卡片。
-2. 在右上角，选择**菜单** {% icon "mdi:dots-vertical" %} > **删除**。
-3. 要确认，请选择**删除**。
-   - 结果：该区域已被删除。其设备不再分配给任何区域。
-4. 调整或删除使用该区域的自动化和脚本，并将其设备分配到新区域。
+1. Go to {% my areas title="**Settings** > **Areas, labels & zones**" %} and select the area card.
+2. In the top-right corner, select **Menu** {% icon "mdi:dots-vertical" %} > **Delete**.
+3. To confirm, select **Delete**.
+   - Result: The area is deleted. Its devices are no longer assigned to any area.
+4. Adjust or delete the automations and scripts that used this area, and assign its devices to a new area.
+
+## Troubleshooting
+
+{% details "Entity … has an area but no name of its own" %}
+
+### Symptom: "Entity … has an area but no name of its own"
+
+Under {% my repairs title="**Settings** > **System** > **Repairs**" %}, Home Assistant shows **Entity … has an area but no name of its own**. The title shows the entity ID of the affected entity.
+
+#### Description
+
+An entity without a name of its own is the main entity of its device.
+It represents the device, so it's shown with the name of the device and always uses the area of the device.
+The affected entity has no name of its own, but it has an area of its own, and Home Assistant doesn't support that combination.
+This can happen, for example, when the integration that provides the entity removes the entity's name.
+
+#### Resolution
+
+Decide whether the entity should stay the main entity of its device, or have its own name and area:
+
+1. In the repair, select **entity settings**.
+2. Choose one of the following:
+   - To keep the entity as the main entity of its device, turn on **Use device area**.
+     The entity is then in the same area as its device, and is still shown with the name of the device.
+   - To keep the entity in its own area, turn off **Main entity of the device**, and enter a **Name** for the entity.
+     The entity then keeps its own area, and is shown with its own name, without the name of the device.
+     For more information, refer to [Recommendations on entity naming and related elements](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
+3. Select **Update**.
+   - Result: The repair goes away.
+
+{% enddetails %}

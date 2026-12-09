@@ -1,6 +1,6 @@
 ---
-title: "身份认证"
-description: "关于 Home Assistant 身份认证的文档。"
+title: "Authentication"
+description: "Overview of Home Assistant user accounts, Nabu Casa accounts, login screens, and password management."
 
 related:
   - docs: /docs/configuration/user-configuration/
@@ -15,11 +15,22 @@ related:
 
 身份认证系统用于保护对 Home Assistant 的访问。
 
-## 登录界面
+## Home Assistant account and Nabu Casa account
 
-你会看到一个登录界面，要求输入用户名和密码。
+Home Assistant uses two separate accounts, each with its own password:
 
-<img src='/images/docs/authentication/login-outside-local-network.png' alt='Screenshot of the login screen, when logging in from within the local network' style='border: 0;box-shadow: none;'>
+- Your Home Assistant user account signs you in to Home Assistant itself. You get it during [onboarding](/getting-started/onboarding/), or an administrator adds you under [People](/docs/configuration/user-configuration/). It has a username, not an email address. You use it on the Home Assistant login screen, whether you connect at home, through a remote URL (including your Home Assistant Link URL), or in the [Home Assistant Companion app](https://companion.home-assistant.io/docs/getting_started/).
+- Your Nabu Casa account is optional. You only need it for [Home Assistant Link](/link/), and you create it when you start a free trial. It uses an email address. You use it to sign in under {% my link title="**Settings** > **Home Assistant Link**" %}, to restore a Home Assistant Link backup during onboarding, and on the Nabu Casa account page. You never use it on the Home Assistant login screen.
+
+If you use a password manager, save the two accounts as separate entries.
+
+## Login screen
+
+When you open Home Assistant, the login screen usually asks for your **Username** and **Password**.
+This is your Home Assistant user account, not your Nabu Casa account.
+If you forgot your username or password, select **Forgot password?** on the login screen, or refer to [I'm locked out!](/docs/locked_out/#forgot-username).
+
+<img src='/images/docs/authentication/login-outside-local-network.png' alt='Screenshot of the login screen, when logging in from outside the local network' style='border: 0;box-shadow: none;'>
 
 有关用户账户的信息，例如添加人员、管理用户以及更改显示名称或用户名，请参阅[用户配置](/docs/configuration/user-configuration/)。
 

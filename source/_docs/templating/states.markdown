@@ -118,13 +118,13 @@ output: "192"
 
 状态对象具有以下属性：
 
-- `state`：状态，以文本形式。
-- `state_with_unit`：状态后跟其单位，例如 `22.5 °C`。对于传感器，数值会按照 Home Assistant 显示的方式进行舍入。仅在模板中可用。
-- `attributes`：属性，例如 `attributes.brightness`。
-- `name`：实体的名称。
-- `entity_id`、`domain` 和 `object_id`：实体 ID 及其两个部分。对于 `sensor.outdoor_temperature`，域（domain）是 `sensor`，对象 ID 是 `outdoor_temperature`。
-- `last_changed`、`last_updated` 和 `last_reported`：状态上次更改的时间、状态或属性上次更改的时间，以及实体上次报告其状态的时间。三者均为 UTC 时间。
-- `context`：状态的[上下文（context）](/docs/configuration/state_object/#context)，它告诉你是什么导致了更改。
+- `state`: The state, as text.
+- `state_with_unit`: The state followed by its unit, such as `22.5 °C`. For sensors, the value is rounded the way Home Assistant shows it. Only available in templates.
+- `attributes`: The attributes, such as `attributes.brightness`.
+- `name`: The full name of the entity. By default, it includes the device name if the entity belongs to a device. To get only the entity name, use [`entity_name`](/template-functions/entity_name/). For an entity without a [unique ID](/faq/unique_id/), `entity_name` returns the same value as `name`.
+- `entity_id`, `domain`, and `object_id`: The entity ID, and its two parts. For `sensor.outdoor_temperature`, the domain is `sensor` and the object ID is `outdoor_temperature`.
+- `last_changed`, `last_updated`, and `last_reported`: When the state last changed, when the state or attributes last changed, and when the entity last reported its state. All three are in UTC.
+- `context`: The [context](/docs/configuration/state_object/#context) of the state, which tells you what caused the change.
 
 {% example %}
 template: |

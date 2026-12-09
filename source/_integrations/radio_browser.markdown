@@ -14,7 +14,8 @@ ha_domain: radio_browser
 
 {% include integrations/config_flow.md %}
 
-无需任何配置。Radio Browser 集成没有选项，且只能添加一次。
+During onboarding, Home Assistant sets up this integration for you.
+There is nothing to configure. The Radio Browser integration has no options, and you can add it only once.
 
 ## 支持的功能
 

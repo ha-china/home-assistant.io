@@ -16,9 +16,10 @@ related:
 
 ## 关于实体命名及相关元素的建议
 
-为了组织好您的 Home Assistant 设置，请为楼层、区域、设备和实体使用简短的名称。
-将设备分配给区域、将区域分配给楼层，而不是在每个名称中重复其位置信息。
-Home Assistant 在创建新实体 ID 时可以使用这些信息。
+To organize your Home Assistant setup, use short names for floors, areas, devices, and entities.
+Assign devices to areas and areas to floors instead of repeating their location in every name.
+Home Assistant can use this information when it creates new entity IDs.
+To avoid repeated names, don't include the area name in a device name, and don't include the area or device name in an entity name.
 
 _实体名称_ 用于标识特定的功能或数据点，例如 `Temperature` 或 `Power`。
 默认情况下，当实体属于某个设备时，Home Assistant 会将设备名称与实体名称一起显示，例如 `Thermostat Temperature`。
@@ -36,17 +37,21 @@ _实体 ID_ 用于在自动化、脚本和其他配置中标识实体，例如 `
 
 在您的 Home Assistant 设置中请遵循以下建议：
 
-- 根据物品是什么来命名，而不是根据它在哪里或属于什么。例如，将区域命名为 `Living room` 而不是 `Ground floor living room`，将设备命名为 `Multi sensor` 而不是 `Office multi sensor`。
-- 为每个区域和楼层使用唯一的名称。与设备和实体不同，两个区域不能使用相同的名称。例如，如果每层楼都有一个浴室，请将它们命名为 `Bathroom` 和 `Guest bathroom`。
-- 使用设备名称标识物理设备，使用实体名称标识设备报告或控制的内容。例如，名为 `Thermostat` 的设备可以有一个名为 `Temperature` 的实体。
-  对于智能插座，您可以保留硬件名称，例如 `Smart plug`，或根据其控制的电器命名，例如 `Coffee machine`。选择能帮助您找到设备的名称。
-- 如果实体代表其设备的主要功能，例如智能插座的开关，请重命名设备而不是实体。然后为该实体[打开 **Main entity of the device**](#changing-the-attributes-of-an-entity)。例如，将智能插座重命名为 `Coffee machine`，其开关将显示为 `Coffee machine` 而不是 `Smart plug Switch`。
-- 对于具有多个同等重要功能的设备，例如多合一传感器或气象站，请保持 **Main entity of the device** 关闭。改为为每个实体赋予一个表示其功能的简短名称，例如 `Temperature` 和 `Humidity`。
-- 在极少数情况下，实体测量或控制的是与其设备不同的区域中的内容。此时请[为实体分配自己的区域](/docs/organizing/areas/#to-assign-an-entity-to-a-different-area-than-its-device)，Home Assistant 将只显示实体名称而不带设备名称。例如，阁楼中的新风机组可能有一个用于其进风口室外空气的传感器。将该传感器分配给您的室外区域，它将显示为 `Outdoor Air temperature` 而不是 `Outdoor Ventilation unit Air temperature`。
-- 如果设备的名称来自其他系统，例如 Zigbee2MQTT，并且该名称已包含区域或功能，请在 Home Assistant 中重命名该设备。您也可以在其他系统中更改名称。
-- 为其他方面完全相同的设备起一个对您有意义的区分名称。例如，如果通过位置来区分，可以使用 `Left window sensor` 和 `Right window sensor`。
-- [为每个设备分配区域](/docs/organizing/areas/#assigning-an-area-to-a-device-from-the-devices-dashboard)并[为每个区域分配楼层](/docs/organizing/areas/#assigning-areas-to-floors-and-adding-labels)。Home Assistant 会在选择器、对话框和表格中使用这些信息，因此您无需在区域、设备和实体的名称中包含位置信息。
-- 当您只想在该仪表盘中使用不同的标签时，可以[更改仪表盘卡片上显示的名称](/dashboards/naming/)。您可以选择显示名称的哪些部分，或输入自己的文本。您无需更改实体名称。
+- Name each item for what it is, rather than where it is or what it belongs to. For example, name an area `Living room` instead of `Ground floor living room`, and a device `Multi sensor` instead of `Office multi sensor`.
+- Give each area and floor a unique name. Unlike devices and entities, two areas cannot have the same name. For example, if you have a bathroom on each floor, name them `Bathroom` and `Guest bathroom`.
+- Use the device name to identify the physical device and the entity name to identify what the device reports or controls. For example, a device named `Thermostat` can have an entity named `Temperature`.
+  For a smart plug, you can keep a name for the hardware, such as `Smart plug`, or name it after the appliance it controls, such as `Coffee machine`. Choose the name that helps you find the device.
+- If an entity represents the main function of its device, such as the switch of a smart plug, rename the device instead of the entity. Then [turn on **Main entity of the device**](#changing-the-attributes-of-an-entity) for that entity. For example, rename a smart plug to `Coffee machine`, and its switch is shown as `Coffee machine` instead of `Smart plug Switch`.
+- Leave **Main entity of the device** turned off for devices with several functions of equal importance, such as a multi sensor or a weather station. Give each of their entities a short name for its function instead, such as `Temperature` and `Humidity`.
+- An entity can measure or control something in a different area than its device.
+  This is common for devices that are installed in one place but serve other rooms, such as a multi-channel relay in your fuse box that switches the lights in several rooms.
+  In that case, [assign the entity its own area](/docs/organizing/areas/#to-assign-an-entity-to-a-different-area-than-its-device), and Home Assistant shows the entity name without the device name.
+  For example, a ventilation unit in the attic can have a sensor for the outdoor air at its intake.
+  Assign that sensor to your outdoor area, and it's shown as `Air temperature` instead of `Ventilation unit Air temperature`.
+- If a device gets its name from another system, such as Zigbee2MQTT, and that name already includes the area or the function, rename the device in Home Assistant. You can also change the name in the other system.
+- Give otherwise identical devices a distinguishing name that is meaningful to you. For example, use `Left window sensor` and `Right window sensor` if their position is how you tell them apart.
+- [Assign an area to each device](/docs/organizing/areas/#assigning-an-area-to-a-device-from-the-devices-dashboard) and [assign a floor to each area](/docs/organizing/areas/#assigning-areas-to-floors-and-adding-labels). Home Assistant uses this information in pickers, dialogs, and tables, so you do not need to include the location in the names of areas, devices, and entities.
+- [Change the displayed name on a dashboard card](/dashboards/naming/) when you only want a different label in that dashboard. You can choose which parts of the name to show, or enter your own text. You do not need to change the entity name.
 
 如果您已经在使用适合自己的命名策略，则无需重命名现有项目。
 将这些建议用于新项目，或在现有名称使项目难以识别时使用。
@@ -172,12 +177,16 @@ Home Assistant 会在以下位置跳过隐藏的实体：
 
 ## 更改新实体的实体 ID 格式
 
-Home Assistant 会根据实体 ID 格式中包含的部分为新实体生成实体 ID，例如楼层、区域、父设备、设备和实体名称。
-例如，客厅中恒温器上的温度传感器的实体 ID 可能是 `sensor.living_room_thermostat_temperature`。
-默认情况下，该格式依次使用区域、父设备、设备和实体名称。
-有关父设备的更多信息，请参阅[父设备和子设备](#parent-and-child-devices)。
-没有值的部分会被省略。
-要充分利用默认的实体 ID 格式，请查看[关于实体命名及相关元素的建议](#recommendations-on-entity-naming-and-related-elements)。
+Home Assistant generates entity IDs for new entities from the parts you include in the entity ID format, such as the floor, area, parent device, device, and entity name.
+For example, a temperature sensor on a thermostat in the living room might have the entity ID `sensor.living_room_thermostat_temperature`.
+By default, the format uses the area, parent device, device, and entity name, in that order.
+For more information about parent devices, refer to [Parent and child devices](#parent-and-child-devices).
+Parts without a value are left out.
+The entity ID format only applies to entity IDs.
+It doesn't change the names shown in the UI.
+For example, the area is part of the default entity ID format, but it's not part of the default name that Home Assistant shows on dashboards.
+To show the area on a dashboard card, [change the displayed name](/dashboards/naming/).
+To get the most out of the default entity ID format, check the [recommendations on entity naming and related elements](#recommendations-on-entity-naming-and-related-elements).
 
 不过，您可以通过定义使用哪些部分及其顺序来更改实体 ID 的默认格式。您设置的新格式仅在 Home Assistant 生成新实体 ID 时使用，因此现有实体将保留其当前的实体 ID。您之后仍可以在实体设置中重命名实体 ID。
 
@@ -195,7 +204,13 @@ Home Assistant 会根据实体 ID 格式中包含的部分为新实体生成实�
 
 当您为设备重新生成实体 ID 时，Home Assistant 将使用新格式来生成它们。
 
-## 在 YAML 中自定义实体
+{% tip %}
+If your device names already include the area, such as `Kitchen light switch` for a device in your kitchen, the area appears twice in new entity IDs, such as `switch.kitchen_kitchen_light_switch`.
+To avoid this, remove **Area** from the format before you add devices or recreate entity IDs.
+You can also remove the area from the device names first, and then recreate their entity IDs.
+{% endtip %}
+
+## Customizing an entity in YAML
 
 如果您的实体不受支持，或者无法通过用户界面自定义所需的内容，则需要编辑 {% term "`configuration.yaml`" %} 文件中的设置。有关实体配置变量和[设备类别（device class）](/integrations/homeassistant/#device-class)信息的详细说明，请参阅 [Home Assistant Core 集成文档](/integrations/homeassistant/)。
 
@@ -209,4 +224,67 @@ Home Assistant 会根据实体 ID 格式中包含的部分为新实体生成实�
 
 您可以在多个位置查看哪些设备属于一起，例如在父设备页面上会列出其子设备，而在子设备页面上会显示其所属的设备。
 
-默认情况下，新实体 ID 会包含父设备的名称。更多信息请参阅[更改新实体的实体 ID 格式](#changing-the-entity-id-format-for-new-entities)。
+By default, new entity IDs include the name of the parent device. For more information, refer to [Changing the entity ID format for new entities](#changing-the-entity-id-format-for-new-entities).
+
+## Troubleshooting
+
+{% details "The device name appears twice in the name of an entity" %}
+
+### Symptom
+
+An entity is shown with the device name, or part of it, twice, such as `Tasmota Lavalamp Lavalamp`.
+
+#### Description
+
+Home Assistant shows the device name in front of the entity name.
+If the entity name also contains the device name, that part appears twice.
+
+#### Resolution
+
+1. Open the settings of the entity, as described in [Changing the attributes of an entity](#changing-the-attributes-of-an-entity).
+2. Remove the device name from the entity name, so that it only describes the function, such as `Light`.
+   - If the entity represents the main function of its device, turn on **Main entity of the device** instead. The entity is then shown with only the device name.
+3. Select **Update**.
+
+{% enddetails %}
+
+{% details "The device name is shown in front of an entity name I entered" %}
+
+### Symptom
+
+You entered a name for an entity, but Home Assistant shows the device name in front of it.
+
+#### Description
+
+By default, Home Assistant shows the device name together with the entity name, so that you can tell the entities of different devices apart.
+For more information, refer to the [recommendations on entity naming and related elements](#recommendations-on-entity-naming-and-related-elements).
+
+#### Resolution
+
+Choose the fix that fits your device:
+
+- If the entity represents the main function of a device, such as the switch of a smart plug, [rename the device](#renaming-a-device) and turn on **Main entity of the device** for the entity.
+- If the device is named after its hardware, such as `athom_sw04_01`, [rename the device](#renaming-a-device) to a name that helps you identify it.
+- If the entity measures or controls something in a different area than its device, such as a channel of a multi-channel relay in your fuse box, [assign the entity its own area](/docs/organizing/areas/#to-assign-an-entity-to-a-different-area-than-its-device). The device name is then left out.
+- If you only want a shorter name on one dashboard card, [set the name on the card](/dashboards/naming/). The entity name stays the same everywhere else.
+
+{% enddetails %}
+
+{% details "A `friendly_name` set with `customize` in YAML isn't shown" %}
+
+### Symptom
+
+You set a `friendly_name` for an entity with `customize` in your {% term "`configuration.yaml`" %} file, but dashboards show a different name.
+
+#### Description
+
+If an entity has a unique ID, Home Assistant shows the name from the entity settings instead of the `friendly_name` from `customize`.
+The UI only shows the `friendly_name` for entities without a unique ID, which you can't rename in the UI.
+Templates that read the `friendly_name` attribute still get the value from `customize`.
+
+#### Resolution
+
+Rename the entity in the UI, as described in [Changing the attributes of an entity](#changing-the-attributes-of-an-entity).
+Enter only the entity name, without the device name.
+
+{% enddetails %}

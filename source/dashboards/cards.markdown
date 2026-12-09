@@ -81,7 +81,28 @@ related:
    - 在[分区视图](/dashboards/sections/)中，会为此设备添加一个 **设备** 分区。当设备获得新实体时，它会保持更新。
    - 在其他视图中，会添加一个 **实体列表** 卡片。
 
-## 有条件地显示或隐藏卡片或徽章
+## Editing a card
+
+You can change the settings of the cards on a dashboard that you created yourself.
+For example, you can change the name of a card, the entity it shows, or what happens when you select it.
+If you created the dashboard from a template, such as **Overview (Legacy)** or **Map**, take control of it first. For the steps, refer to [Taking control of a generated dashboard](/dashboards/dashboards/#taking-control-of-a-generated-dashboard).
+To change what the **Overview** dashboard shows, follow the steps in [Personalizing the Overview dashboard](/dashboards/dashboards/#personalizing-the-overview-dashboard).
+
+1. Open the dashboard. If it has multiple [views](/dashboards/views/), open the view with the card.
+2. In the top right of the screen, select the edit {% icon "mdi:edit" %} button.
+3. Open the card editor.
+   - In a [sections view](/dashboards/sections/), select the card.
+   - In other views, below the card, select **Edit**.
+   - Result: The card configuration dialog opens.
+4. On the **Config** tab, change the settings of the card.
+   - The preview shows what the card will look like.
+   - The settings depend on the type of card. For details, refer to the page of the card type. For example, refer to the [tile card](/dashboards/tile/) page.
+   - To show the card only in some situations, use the **Visibility** tab. For the steps, refer to [Showing or hiding a card or badge conditionally](#showing-or-hiding-a-card-or-badge-conditionally).
+   - To change the size of the card in a sections view, use the **Layout** tab. For the steps, refer to [Resizing a card](#resizing-a-card).
+5. Select **Save**.
+6. In the top right of the screen, select **Done**.
+
+## Showing or hiding a card or badge conditionally
 
 您可以选择根据不同条件显示或隐藏某些卡片或[徽章](/dashboards/badges/)。您可以使用与查看仪表盘的人及其设备相关的条件，例如 **用户**、**屏幕**、**位置** 和 **时间**。您还可以使用与自动化中相同的条件，例如 **实体状态**、**模板**、**太阳**、**地理位置区域** 和 **设备**。[可用条件](/dashboards/conditional/#conditions-options)与条件卡片使用的条件相同。
 
@@ -124,7 +145,34 @@ related:
 1. 在 **布局** 选项卡上，打开 **使用推荐大小**。
 2. 选择 **保存**。
 
-## 卡片动作、功能、页眉和页脚小部件
+## Moving a card
+
+You can move the cards on a dashboard that you created yourself.
+If you created the dashboard from a template, such as **Overview (Legacy)** or **Map**, take control of it first. For the steps, refer to [Taking control of a generated dashboard](/dashboards/dashboards/#taking-control-of-a-generated-dashboard).
+To change the order of the cards on the **Overview** dashboard, follow the steps in [Moving a card on the Overview dashboard](/dashboards/dashboards/#moving-a-card-on-the-overview-dashboard).
+
+1. Open the dashboard. If it has multiple [views](/dashboards/views/), open the view with the card.
+2. In the top right of the screen, select the edit {% icon "mdi:edit" %} button.
+3. Move the card to its new place.
+   - In a [sections view](/dashboards/sections/), drag the card. For details, refer to [Rearranging sections and cards](/dashboards/sections/#rearranging-sections-and-cards).
+   - In other views, below the card, select **Decrease card position** {% icon "mdi:minus" %} or **Increase card position** {% icon "mdi:plus" %}. To enter the position directly, select the number between the two buttons.
+4. In the top right of the screen, select **Done**.
+
+## Deleting a card
+
+You can delete the cards on a dashboard that you created yourself.
+If you created the dashboard from a template, such as **Overview (Legacy)** or **Map**, take control of it first. For the steps, refer to [Taking control of a generated dashboard](/dashboards/dashboards/#taking-control-of-a-generated-dashboard).
+To remove a card from the **Overview** dashboard, follow the steps in [Deleting a card from the Overview dashboard](/dashboards/dashboards/#deleting-a-card-from-the-overview-dashboard).
+
+1. Open the dashboard. If it has multiple [views](/dashboards/views/), open the view with the card.
+2. In the top right of the screen, select the edit {% icon "mdi:edit" %} button.
+3. On the card, open the {% icon "mdi:dots-vertical" %} menu, and then select **Delete** {% icon "mdi:delete" %}.
+   - In a [sections view](/dashboards/sections/), the menu is called **Menu**. It is in the top right corner of the card.
+   - In other views, the menu is called **More options**. It is below the card, on the right.
+   - Result: The card is deleted right away. To get it back, select **Undo** in the message at the bottom of the screen.
+4. In the top right of the screen, select **Done**.
+
+## Card actions, features, header and footer widgets
 
 一些卡片支持[点按动作](/dashboards/actions/)。这些动作定义了当您点按或长按卡片中的对象时会发生什么。
 

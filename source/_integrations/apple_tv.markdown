@@ -14,7 +14,9 @@ ha_domain: apple_tv
 
 {% include integrations/config_flow.md %}
 
-## 媒体播放器
+If Home Assistant asks for a pairing PIN but none appears on your TV, see the [PIN troubleshooting steps](#when-adding-a-new-device-a-pin-code-is-requested-but-none-is-shown-on-the-screen).
+
+## Media player
 
 Apple TV 媒体播放器平台会为网络上发现的每台 Apple TV 创建一个媒体播放器实体。
 该实体会显示当前运行的应用和播放控制。
@@ -211,9 +213,12 @@ actions:
 
 ### 添加新设备时要求输入 PIN 码，但屏幕上没有显示
 
-在配对 AirPlay 协议时，如果访问设置过于严格，可能会发生这种情况。在您的 Apple TV 上，前往 **设置** > **AirPlay 和 HomeKit**，确保访问设置设置为 **同一网络上的所有人**，然后重试。
+This can happen when pairing the AirPlay protocol if the Apple TV is asleep, AirPlay is turned off, or the AirPlay access settings are too restrictive. Do the following:
 
-如果这不能解决问题，请在您的 iPhone 或 iPad 上打开 **家庭** 应用，前往 **家庭设置** > **扬声器和电视**，并将访问权限设置为 **所有人**。在某些网络配置下，**同一网络上的所有人** 设置不足以让 Apple TV 显示 PIN 码提示或完成配对。
+1. Wake the Apple TV and make sure your TV is turned on and switched to the Apple TV input so the on-screen PIN prompt can appear.
+2. On your Apple TV, go to **Settings** > **AirPlay and HomeKit**, make sure **AirPlay** is turned on, and set **Allow Access** to **Anyone on the Same Network** (or **Everyone on the Same Network** on older tvOS versions), then try again.
+3. If that does not resolve the issue, open the **Home** app on your iPhone or iPad, go to **Home Settings** > **Speakers & TV**, and set access to **Everyone**. In some network configurations, restricting access to the same network prevents the Apple TV from displaying the PIN prompt or completing pairing.
+4. Make sure Home Assistant and your Apple TV are on the same local network. Check that your router does not isolate guest devices or block <abbr title="multicast Domain Name System">mDNS</abbr> traffic.
 
 ### 按钮（播放、暂停等）不起作用
 

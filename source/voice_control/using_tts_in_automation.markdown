@@ -3,7 +3,7 @@ title: "在自动化中使用 Piper TTS"
 toc: false
 ---
 
-此流程向您展示如何创建一个文本转语音（text-to-speech）{% term action %}。为此，我们使用本地文本转语音引擎 Piper 以及媒体播放器{% term service %}。这样，Home Assistant 就可以在{% term automation %}中通过您的媒体播放器向您播报语音。
+This procedure shows you how to create a text-to-speech {% term action %}. For this, we use our local text-to-speech engine, Piper, and the media player {% term entity %}. Home Assistant can then speak to you over your media player as part of an {% term automation %}.
 
 1. 前往 **{% my automations title="Settings > Automations & Scenes" %}**，然后选择 **创建自动化**。
 2. 选择 **创建新的自动化**，然后选择 **添加动作**。

@@ -61,7 +61,7 @@ name:
   required: false
   description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见 [实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
-  default: 实体名称
+  default: "[Default name of the entity](/dashboards/naming/#default-name)"
 unit:
   required: false
   description: 数据的计量单位。

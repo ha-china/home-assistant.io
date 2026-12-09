@@ -281,7 +281,21 @@ Home Assistant 作为 Matter 控制器，仅支持对 Matter 设备的**控制**
 
 **IP 地址**：通常会显示多个 IPv6 地址：链路本地地址、唯一本地地址和全局单播地址。在某些情况下，设备还支持 IPv4。在这种情况下，这里还会列出一个 IPv4 地址。
 
-## 通过 Matter 摄像头通话
+## Devices with several outlets
+
+Some Matter devices, such as power strips and dual plugs, have several outlets.
+Home Assistant shows each outlet as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) when one set of labels reported by the device gives every outlet a different name, such as Top and Bottom.
+When the device cannot supply distinct names for all outlets from a single set of labels, Home Assistant groups the outlets on the main device.
+This feature applies to plug-in outlets on devices connected directly to Home Assistant through Matter.
+
+When Home Assistant can link a power or energy sensor to a single outlet, the sensor appears on that outlet's child device.
+Sensors that measure the whole device or several outlets together stay on the main device.
+
+You can rename each child device and assign it to its own {% term area %}.
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
+## Talking through a Matter camera
 
 前提条件：
 

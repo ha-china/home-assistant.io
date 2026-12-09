@@ -28,6 +28,19 @@ ha_domain: roon
 
 例如，要播放 Neil Young 的专辑 Harvest，请将 `media_content_id` 设置为 `Library/Artists/Neil Young/Harvest`。要播放 BBC Radio 4，请将 `media_content_id` 设置为 `My Live Radio/BBC Radio 4`。
 
+If a name in the path contains a slash (`/`), put that part of the path in double quotes, so that the slash isn't taken as a separator. For example, to play the album Rock the Rebel/Metal the Devil by Volbeat, set `media_content_id` to `Library/Artists/Volbeat/"Rock the Rebel/Metal the Devil"`.
+
+In YAML, put the whole value in single quotes, so that the double quotes stay part of the path:
+
+```yaml
+action: media_player.play_media
+target:
+  entity_id: media_player.living_room
+data:
+  media_content_type: music
+  media_content_id: 'Library/Artists/Volbeat/"Rock the Rebel/Metal the Devil"'
+```
+
 {% include integrations/actions.md %}
 
 ## 通过 Home Assistant 控制 Roon 终端音量

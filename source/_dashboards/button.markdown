@@ -71,7 +71,7 @@ name:
   required: false
   description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。如果未配置，则仅当卡片与实体交互时才显示实体的默认名称。否则，不显示名称。
   type: [string, map, list]
-  default: Entity name
+  default: "[Default name of the entity](/dashboards/naming/#default-name)"
 icon:
   required: false
   description: 显示在卡片上的图标。仅当卡片与实体交互时，才默认为实体域图标。否则，如果未配置，则不显示图标。

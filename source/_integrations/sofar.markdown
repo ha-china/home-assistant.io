@@ -268,7 +268,8 @@ automation: |
 
 ## 已知限制
 
-- 串口连接使用 8 个数据位、无校验位、1 个停止位（8N1），这是 Sofar 逆变器在其 RS485 端口上使用的设置。只有波特率可以更改。
+- Serial connections use 8 data bits, no parity, and 1 stop bit (8N1), which is what Sofar inverters use on their RS485 port. Only the baud rate can be changed.
+- Data logger sticks that speak Solarman V5 on port `8899` instead of Modbus TCP, such as the LSW-3 Wi-Fi stick shipped with many Sofar inverters, aren't supported. Instead, wire the inverter's RS485 terminals to a Modbus TCP bridge, a USB-to-RS485 adapter on your Home Assistant host, or an ESPHome serial proxy.
 
 ## 故障排除
 
@@ -276,11 +277,11 @@ automation: |
 
 ### 无法连接到逆变器
 
-1. 确保逆变器已通电。如果它通过 Modbus TCP 桥接器或 ESPHome 串口代理连接，请确保该设备也已通电并且可以在您的网络中访问。
-2. 对于网络连接，请确认主机和端口正确，并且没有其他程序占用同一个 Modbus 连接。
-3. 对于串口连接，请确认串口正确。
-4. 检查逆变器上是否启用了 Modbus（如果它有此设置）。
-5. 如果仍然失败，请在 issue 报告中附上连接类型、连接设置和 Modbus unit ID。如果已添加该集成，还应启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重现故障并附上日志。
+1. Make sure the inverter is powered on. If it's connected through a Modbus TCP bridge or an ESPHome serial proxy, make sure that device is also powered on and reachable on your network.
+2. For a network connection, confirm the host and port are correct, and that nothing else is holding open the same Modbus connection. A Solarman V5 data logger stick, such as the LSW-3, can't be used, as described under [Known limitations](#known-limitations).
+3. For a serial connection, confirm the serial port is correct.
+4. Check that Modbus is enabled on the inverter, if it has a setting for this.
+5. If it still fails, include the connection type, the connection settings, and the Modbus unit ID in the issue report. If the integration is already added, also enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), reproduce the failure, and include the log.
 
 ### 逆变器没有响应
 

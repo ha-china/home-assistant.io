@@ -200,7 +200,7 @@ automation: |
   actions:
     - action: notify.send_message
       target:
-        entity_id: notify.my_phone
+        entity_id: notify.my_device
       data:
         message: "The heating has been offline in Home Assistant for an hour."
 {% endexample %}
@@ -312,16 +312,11 @@ Viessmann 允许每个 API 客户端在 24 小时内进行 1,450 次 API 调用�
 - 热水器实体仅设置目标温度。打开或关闭热水需通过运行模式选择器进行。
 - Viessmann API 不提供 ViCare 房间控制的房间名称。
 
-## 报告新设备或缺失的数值
+## Troubleshooting
 
-该集成仅为 Viessmann API 为您的设备上报的数据点创建实体。如果您的设备只有少量实体，或者您在 ViCare 应用中看到的某个数值在 Home Assistant 中缺失，则很可能需要在 [PyViCare](https://github.com/openviess/PyViCare)（为 Home Assistant 读取数据的库）中获得支持：
+{% details "Invalid redirection URI" %}
 
-1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，打开 **Viessmann ViCare** 集成，并选择 **Download diagnostics**。该文件包含您所有设备的数据点，网关 ID 和凭据已替换为占位符。
-2. 在 PyViCare 仓库中打开一个[新 issue](https://github.com/openviess/PyViCare/issues/new)，说明您的设备型号，描述您缺失的数值，并附上诊断文件。
-
-## 故障排除
-
-### 无效的重定向 URI
+### Symptom: The browser shows "Invalid redirection URI"
 
 在添加或重新认证集成时，您会在浏览器中看到此错误：
 
@@ -329,11 +324,21 @@ Viessmann 允许每个 API 客户端在 24 小时内进行 1,450 次 API 调用�
 {"error":"invalid_request", "error_description":"Invalid redirection URI."}
 ```
 
-请在 [Viessmann 开发者门户](https://app.developer.viessmann-climatesolutions.com)中将您的 API 客户端的 **Redirect URIs** 设置为确切的 `https://my.home-assistant.io/redirect/oauth`，保存（可能需要长达一小时才能生效），然后重试。
+#### Description
 
-如果您使用来自旧指南的 **Client ID**（例如 ViCare 应用所使用的客户端 ID），也可能出现此错误。该客户端仅允许重定向 URI `vicare://oauth-callback/everest`，Home Assistant 无法使用它。请不要尝试更改重定向 URI，而是创建您自己的 API 客户端（参见[前提条件](#prerequisites)）并使用其 **Client ID**。
+Viessmann does not accept the redirect URI that Home Assistant sends for your **Client ID**. Either the redirect URI of your API client is not set, or the **Client ID** belongs to a client that does not allow it. The ViCare app's client, which older guides use, only allows `vicare://oauth-callback/everest`, which Home Assistant cannot use.
 
-### 客户端未注册
+#### Resolution
+
+1. If you used a **Client ID** from an older guide, create your own API client (see [prerequisites](#prerequisites)) and use its **Client ID**.
+2. In the [Viessmann developer portal](https://app.developer.viessmann-climatesolutions.com), set the **Redirect URIs** of your API client to exactly `https://my.home-assistant.io/redirect/oauth` and save. It may take up to an hour to become active.
+3. Add or re-authenticate the integration again.
+
+{% enddetails %}
+
+{% details "Client not registered" %}
+
+### Symptom: The browser shows "Client not registered"
 
 在添加集成时，您会在浏览器中看到此错误：
 
@@ -341,16 +346,52 @@ Viessmann 允许每个 API 客户端在 24 小时内进行 1,450 次 API 调用�
 {"error":"invalid_request", "error_description":"Client not registered."}
 ```
 
-发送给 Viessmann 的 Client ID 与开发者门户中的任何客户端都不匹配。这通常发生在您之前设置过 ViCare 的情况下：Home Assistant 会将您旧的 Client ID 保存为应用凭据并自动重复使用，即使您移除了集成也是如此。要输入新的 Client ID，请先删除已存储的那个：
+#### Description
+
+The **Client ID** sent to Viessmann does not match a client in the developer portal. This usually happens after you have set up ViCare before: Home Assistant keeps your old **Client ID** as an application credential and reuses it automatically, even after you remove the integration.
+
+#### Resolution
 
 1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
 2. 在右上角，选择三个点 {% icon "mdi:dots-vertical" %} 菜单并选择 **Application credentials**。
 3. 选择 **Viessmann ViCare** 凭据，选择三个点 {% icon "mdi:dots-vertical" %} 菜单并选择 **Delete**。
 4. 再次添加集成。设置过程现在会再次要求输入应用凭据；请输入您在 [Viessmann 开发者门户](https://app.developer.viessmann-climatesolutions.com)中当前客户端的 **Client ID**。
 
-### 设备一段时间内不可用
+{% enddetails %}
 
-Viessmann 云偶尔会与网关失去联系，Home Assistant 日志中会显示 `GATEWAY_OFFLINE`。这通常会在一段时间后自行恢复。如果问题持续存在，请将网关断电重启。
+{% details "Devices are unavailable for a while" %}
+
+### Symptom: The entities of a device are unavailable for a while
+
+The entities of a device become unavailable and come back later. The Home Assistant log shows `GATEWAY_OFFLINE`.
+
+#### Description
+
+The Viessmann cloud loses contact with the gateway from time to time.
+
+#### Resolution
+
+1. Wait. The connection usually comes back on its own.
+2. If it does not, power cycle the gateway.
+
+{% enddetails %}
+
+{% details "A device or a value is missing" %}
+
+### Symptom: A device has only a few entities, or a value is missing
+
+Your device has only a few entities, or a value you see in the ViCare app is missing in Home Assistant.
+
+#### Description
+
+The integration only creates entities for the data points that the Viessmann API reports for your device. A missing value most likely needs support in [PyViCare](https://github.com/openviess/PyViCare), the library that reads the data for Home Assistant.
+
+#### Resolution
+
+1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **Viessmann ViCare** integration, and select **Download diagnostics**. The file contains the data points of all your devices, with gateway IDs and credentials replaced by placeholders.
+2. Open a [new issue](https://github.com/openviess/PyViCare/issues/new) in the PyViCare repository, name your device model, describe the value you are missing, and attach the diagnostics file.
+
+{% enddetails %}
 
 ## 移除集成
 

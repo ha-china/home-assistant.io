@@ -35,12 +35,12 @@ related:
 
 默认情况下侧边栏中可用的预定义仪表盘：
 
-- [主页仪表盘](#home-dashboard)。类别：内置。仅当它被设置为您的默认仪表盘时才会显示在侧边栏中。如果您将另一个仪表盘设为默认，则该仪表盘会取代它出现在侧边栏中。
-- [活动仪表盘](#activity-dashboard)。类别：内置。
-- 能源仪表盘。类别：内置。
-- [历史仪表盘](#history-dashboard)。类别：内置。
-- [地图仪表盘](#map-dashboard)。类别：用户创建。地图仪表盘是个例外：它开箱即用，但您可以自由编辑。这就是它被归类为**用户创建**仪表盘的原因。
-- [待办事项列表仪表盘](#to-do-lists-dashboard)。类别：内置。
+- [Overview dashboard](#overview-dashboard). Category: built-in. It is shown in the sidebar only while it is set as your default dashboard. If you set another dashboard as default, that dashboard appears in the sidebar instead.
+- [Activity dashboard](#activity-dashboard). Category: built-in.
+- Energy dashboard. Category: built-in.
+- [History dashboard](#history-dashboard). Category: built-in.
+- [Map dashboard](#map-dashboard). Category: User created. The Map dashboard is an exception: it is available out of the box, but you can rename or delete it like your own dashboards. This is why it is categorized as a **User created** dashboard. To change its cards, [take control](#taking-control-of-a-generated-dashboard) of it.
+- [To-do lists dashboard](#to-do-lists-dashboard). Category: built-in.
 
 <p class='img'>
 <img src='/images/dashboards/dashboards-out-of-the-box.png' alt='Screenshot of the dashboard list on a new installation'>
@@ -59,33 +59,77 @@ related:
 
 并非所有预定义仪表盘都列在 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} 下。例如，**活动**和**历史**仪表盘由它们各自的集成（integration）提供支持。
 
-### 主页仪表盘
+### Overview dashboard
 
-**主页**仪表盘是一个入口，用于打开其他基于区域或主题（如灯光、气候或媒体播放器）的内置仪表盘。
+The **Overview** dashboard is the first page you see after onboarding.
+Home Assistant generates it from your devices and your {% term areas %}, and keeps it up to date.
+When you add a device or create an area, it shows up on the **Overview** dashboard without any work from you.
+From the **Overview** dashboard, you open the dashboards for each area and for topics like lights, climate, or media players.
 
-**主页**仪表盘默认已预先填充，并显示按[区域](/docs/organizing/areas/)[分组](/docs/organizing/)的 {% term entities %}。
+At the top, you find your favorites and your areas.
+Summaries for topics like lights and climate tell you what is going on at home.
 
-- 它使用[分区视图](/dashboards/sections/)类型和[瓷砖卡片](/dashboards/tile/)。
-- 第一个视图显示您的所有区域以及[分配给这些区域](/docs/organizing/areas/)的 {% term entities %}。
-- 此外，该仪表盘为每个区域提供一个单独的视图。
-- 灯光、卷帘和摄像头等 {% term entities Entities%} 会自动按 {% term domain %} 分组。
+![Overview dashboard with a welcome message, a Favorites section, area tiles grouped by floor, and summaries for lights, climate, security, media players, maintenance, and energy](/images/dashboards/overview-dashboard.png)
 
-<p class='img'>
-<img src='/images/dashboards/home-dashboard-overview.png' alt='Screenshot of the built-in Home dashboard'>
-内置主页仪表盘的截图。
-</p>
+#### Personalizing the Overview dashboard
 
-#### 编辑主页仪表盘
+You decide what is shown at the top of the **Overview** dashboard and which summaries appear.
+The rest of the dashboard follows your devices and areas.
 
-1. 确保所有 {% term entities %} 都已[分配到某个区域](/docs/organizing/areas/#assigning-an-area-to-multiple-items)。
-2. 在右上角，选择 {% icon "mdi:pencil" %} 图标。
-3. 您可以添加实体来自定义仪表盘上显示的项目。
-4. 如果您不喜欢卡片的排列方式，可以在 {% my areas title="**Settings** > **Areas, labels & zones**" %} 下[重新排序楼层和区域](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards)。
+1. In the sidebar, select **Overview**.
+2. In the top right, select **Edit overview** {% icon "mdi:pencil" %}.
+   - On a phone or in a narrow window, select the menu {% icon "mdi:dots-vertical" %} first.
+   - Result: The **Edit Overview page** dialog opens.
+
+     ![The Edit Overview page dialog with the Personalize and Summaries sections](/images/dashboards/overview-edit-dialog.png)
+3. To hide the greeting, turn off **Welcome message**.
+4. To pin an entity to the top of the dashboard, under **Favorite entities**, select **Add favorite** and choose the entity.
+   - Repeat this step for each entity you want to pin.
+5. To show only the entities you picked yourself, turn off **Suggested entities**.
+   - Suggestions only use the space that your favorites leave free. If your favorites fill the section, no suggestions are shown, and you can't change this setting.
+6. Under **Summaries**, turn off the summaries you don't need.
+   - A summary only appears on the dashboard if there is something to show. For example, **Lights** needs at least one light.
+   - To change their order, drag a summary by its handle {% icon "mdi:drag-horizontal-variant" %}.
+7. To add a link to another page of Home Assistant, select **Add shortcut**.
+   - Enter the **Navigation path** and a **Label**, and choose an **Icon** and a **Color**.
+   - Result: The shortcut is added as a tile to the summaries.
+8. Select **Save**.
+   - Result: The **Overview** dashboard shows your changes.
+
+The **Overview** dashboard organizes your devices by area.
+To get the most out of it, [create your areas](/docs/organizing/areas/#creating-an-area) and [assign your devices to them](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
+
+#### Moving a card on the Overview dashboard
+
+Home Assistant arranges the cards on the **Overview** dashboard for you, so you can't move the cards one by one.
+You can change the order of the cards in the following ways:
+
+- To show an entity at the top of the dashboard, [add it to your favorites](#personalizing-the-overview-dashboard).
+- To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
+
+To arrange every card yourself, use a dashboard that you created yourself.
+For the steps, refer to [Creating a new dashboard](#creating-a-new-dashboard).
+
+#### Deleting a card from the Overview dashboard
+
+Home Assistant creates the cards on the **Overview** dashboard for you, so you can't delete the cards one by one.
+To remove a card, hide its entity.
+A hidden entity keeps working, but dashboards that Home Assistant creates for you no longer show it.
+
+1. On the **Overview** dashboard, open the area or the summary that shows the card.
+2. Select the name on the card.
+   - Result: The {% term "more info dialog" %} of the entity opens.
+3. In the top right of the dialog, select **Settings** {% icon "mdi:cog-outline" %}.
+4. Turn off **Visible**.
+5. Select **Update**.
+   - Result: The card is no longer shown on the **Overview** dashboard.
+
+To show the card again, follow the steps in [Hiding an entity](/docs/configuration/customizing-entities/#hiding-an-entity), and turn on **Visible**.
 
 #### 故障排除：实体未显示
 
-1. 并非所有设备或实体类型都会自动添加到**主页**仪表盘中。
-2. 确保该实体已[分配到某个区域](/docs/organizing/areas/#assigning-an-area-to-multiple-items)，然后再次检查仪表盘。
+1. Not all devices or entity types are automatically added to the **Overview** dashboard.
+2. Make sure the entity is [assigned to an area](/docs/organizing/areas/#assigning-an-area-to-multiple-items) and check the dashboard again.
 
 ### 历史仪表盘
 
@@ -101,7 +145,10 @@ related:
 
 您可以像编辑其他任何仪表盘一样编辑此仪表盘。例如，如果您愿意，可以编辑[视图](/dashboards/views/)以使用**侧边栏**代替默认的**面板**视图类型。**人员**、**设备**和**地理位置区域**选项卡仅在**面板**视图类型中可用，因此切换后它们将不再显示。要更改地图的外观（例如其**地图样式**），请编辑地图卡片并展开**外观**。
 
-基础地图来自[地图瓦片](/integrations/map_tiles/)集成，无需任何设置。如果您想要另一个地图，例如包含其他实体或设置的地图，可以从**地图**模板[创建一个新仪表盘](#creating-a-new-dashboard)。
+The base map comes from the [Map tiles](/integrations/map_tiles/) integration, which needs no setup.
+If you want another map, for example with other entities or settings, you can [create a new dashboard](#creating-a-new-dashboard) from the **Map** template.
+To choose which entities it shows, [take control](#taking-control-of-a-generated-dashboard) of the new dashboard, and then edit its map card.
+For the settings, refer to [Map card](/dashboards/map/#card-settings).
 
 #### 地图与在场检测
 
@@ -179,35 +226,67 @@ related:
 
 ## 创建新仪表盘
 
-内置仪表盘会在您添加新设备时自动更新。如果您想要一个自定义的仪表盘，建议不要更改**总览**仪表盘，而是创建一个新仪表盘。
+The built-in dashboards are generated for you, so you can't place your own cards on them.
+When you want to decide yourself what goes where, create your own dashboard.
+The built-in dashboards stay as they are, but you can still adjust some of them.
+For example, you can [personalize the Overview dashboard](#personalizing-the-overview-dashboard) and [add favorites to the Security dashboard](#adding-favorites-to-the-security-dashboard).
 
-这样将保持默认仪表盘完好无损。
-
-1. 前往 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}。
-2. 选择**添加仪表盘**。
-3. 在对话框中，选择以下选项之一：
-   - 如果您想从一个预先填充的仪表盘开始，请选择**总览（旧版）**或建议的选项之一，例如**地图**仪表盘。
-   - 如果您想从一个完全空白的仪表盘开始，请选择**从头开始新建仪表盘**。
-
-4. 在**添加新仪表盘**对话框中，输入名称并选择一个图标。
-   - 定义此仪表盘是否应仅对管理员用户可见。
-   - 定义您是否希望该仪表盘列在侧边栏中。
-   - 选择**创建**。
-   - 结果：仪表盘已添加。
+1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+2. Select **Add dashboard**.
+3. Choose how to start.
+   - To start with an empty dashboard, select **New dashboard from scratch**.
+   - To start from a template, select it under **Dashboards**. Examples are **Overview (Legacy)** and **Map**. A dashboard made from a template is generated for you. To change its cards, [take control](#taking-control-of-a-generated-dashboard) of it.
+   - To show a webpage, refer to [Webpage dashboard](#webpage-dashboard).
+4. In the **Add new dashboard** dialog, enter a **Title** and select an **Icon**.
+   - Home Assistant fills in the **URL** from the title. If you change the title later, the URL stays the same.
+   - To show the dashboard only to administrators, turn on **Admin-only**. For more information, refer to [Making a dashboard admin-only](#making-a-dashboard-admin-only).
+   - To open the dashboard from the sidebar, leave **Add to sidebar** turned on.
+5. Select **Create**.
+   - Result: The dashboard is added to the list of dashboards.
 
 ## 编辑新仪表盘
 
-1. 打开您的新仪表盘，在屏幕右上角选择 {% icon "mdi:pencil" %} 按钮。
-   - 结果：出现**编辑仪表盘**对话框。
-2. 选择要在此新仪表盘上显示的区域，然后选择**保存**。
-3. 如果您想对仪表盘进行更详细的控制，您需要接管控制：
-     - 这意味着当新的仪表盘元素可用时，此仪表盘将不再自动更新。
-     - 一旦您接管了控制，就无法让这个特定的仪表盘恢复自动更新。不过，您可以创建一个新的默认仪表盘。
-     - 要继续，请在对话框中选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**接管控制**。
-4. 现在，您可以[添加徽章](/dashboards/badges/#adding-a-badge-to-your-dashboard)、[添加卡片](/dashboards/cards/#adding-cards-to-your-dashboard)或[添加视图](/dashboards/views/#adding-a-view-to-a-dashboard)。
-5. 要**撤销**或**重做**更改，请选择仪表盘顶部的按钮。
+How you edit a dashboard depends on how you created it:
 
-   ![Screenshot of the undo and redo buttons on top of the dashboard](/images/dashboards/dashboard-undo-redo.png)
+- If you created it from a template, such as **Overview (Legacy)** or **Map**, it is generated for you. To change it, first [take control](#taking-control-of-a-generated-dashboard) of it. Then you can edit the cards that the template created.
+- If you created it from scratch, it is ready to edit. Follow these steps.
+
+1. To open your new dashboard, go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} and select it in the list.
+   - If you left **Add to sidebar** turned on, you can also select its name in the sidebar.
+   - Result: The dashboard has one view. The view uses the [sections view](/dashboards/sections/) layout and has one section, called **New section**.
+2. In the top right, select **Edit dashboard** {% icon "mdi:pencil" %}.
+   - On a narrow screen, such as a phone, this option might be under **Menu** {% icon "mdi:dots-vertical" %}.
+3. In the section, select **Add card** {% icon "mdi:plus" %}.
+4. Choose how to add the card.
+   - To start from your devices, on the **By entity** tab, select one or more entities. Then select one of the suggested cards. The card is added right away.
+   - To pick a card type first, on the **By card** tab, select the card. Adjust the card if you like, and select **Save**.
+   - Result: The card is shown in the section.
+5. To rearrange your cards, drag them to a new position.
+6. To undo or redo a change, select **Undo** or **Redo** on top of the dashboard.
+
+   ![Undo and redo buttons on top of the dashboard](/images/dashboards/dashboard-undo-redo.png)
+
+7. When you are done, in the top right, select **Done**.
+
+From here, you can [add a badge](/dashboards/badges/#adding-a-badge-to-your-dashboard), [add more cards](/dashboards/cards/#adding-cards-to-your-dashboard), or [add a view](/dashboards/views/#adding-a-view-to-a-dashboard).
+
+## Taking control of a generated dashboard
+
+A dashboard that you created from a template, such as **Overview (Legacy)**, is generated for you.
+Home Assistant keeps it up to date when you add new devices.
+To change its cards one by one, take control of it.
+After that, the dashboard no longer updates on its own, and you can't undo this step.
+To get a generated dashboard again, [create a new dashboard](#creating-a-new-dashboard) from the template.
+
+You can't take control of the [Overview dashboard](#overview-dashboard).
+You don't need to take control of a dashboard that you created from scratch.
+
+1. Open the dashboard, and in the top right, select **Edit dashboard** {% icon "mdi:pencil" %}.
+   - Result: The **Edit dashboard** dialog opens. For **Overview (Legacy)**, you can choose the **Areas to display** here without taking control.
+   - For some templates, such as **Map**, the **Take control of your dashboard** dialog opens directly. In that case, continue with step 3.
+2. In the dialog, select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Take control**.
+3. Read the text in the dialog. To continue, select **Take control**.
+   - Result: You can now change the cards of the dashboard. For the steps, refer to [Dashboard cards](/dashboards/cards/).
 
 ## 为仪表盘设置背景
 
@@ -222,7 +301,7 @@ related:
    - 这些设置与视图的设置相同。有关每个设置的说明，请参阅[视图特定的背景设置](/dashboards/views/#view-specific-background-settings)。
 5. 选择**更新**。
 
-**背景**选项卡不适用于 [YAML 仪表盘](#adding-yaml-dashboards)以及仍在自动生成的仪表盘。要为自动生成的仪表盘设置背景，请先[接管控制](#editing-a-new-dashboard)。
+The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashboards) and for dashboards that are still generated automatically. To set a background for a generated dashboard, [take control](#taking-control-of-a-generated-dashboard) of it first.
 
 ## 复制仪表盘
 
@@ -259,7 +338,7 @@ related:
 
 ## 从侧边栏添加或移除仪表盘
 
-除内置的**总览**外，列在 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} 中的任何仪表盘都可以随时添加到 Home Assistant UI 左侧的垂直栏中或从中移除。这不同于[重新排序或隐藏已在侧边栏中的项目](#reorganizing-items-in-the-sidebar)。
+Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](/dashboards/customizing-the-sidebar/#reorganizing-items-in-the-sidebar).
 
 要从侧边栏添加或移除仪表盘：
 
@@ -268,22 +347,18 @@ related:
 3. 在仪表盘编辑对话框中，在**添加到侧边栏**旁边，打开或关闭该设置。
 4. 选择**更新**。
 
-## 重新整理侧边栏中的项目
+## Making a dashboard admin-only
 
-您可以定义侧边栏中显示哪些元素以及它们的显示顺序。
+An admin-only dashboard is only shown to [administrators](/docs/configuration/user-configuration/#about-user-accounts). Other users don't see it in their sidebar and can't open it. For example, use it for a dashboard with system information, such as updates and backups, or for a dashboard you are still building. Admin-only hides the dashboard, but not the entities on it. Other users can still see and control them in other places. To change this setting, you need to be an administrator.
 
-1. 前往 {% my profile_preferences title="**User profile** > **Appearance**" %}。
-2. 在**更改侧边栏项目的顺序并隐藏项目**旁边，选择**编辑**。
-3. 拖放项目以重新排序，切换项目以显示或隐藏它们。
-4. 选择**保存**。
+To make a dashboard admin-only:
 
-## 将侧边栏恢复为默认设置
-
-如果您通过隐藏项目或更改其顺序自定义了侧边栏，可以将侧边栏恢复为其默认设置。
-
-1. 前往 {% my profile_preferences title="**User profile** > **Appearance**" %}。
-2. 在**更改侧边栏项目的顺序并隐藏项目**旁边，选择**编辑**。
-3. 选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**重置为默认值**。
+1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+2. On the right of the dashboard, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Edit**.
+3. Turn on **Admin-only**.
+   - You can't turn this on for the default dashboard. To make it admin-only, first [set another dashboard as default](#setting-a-default-dashboard).
+   - To show the dashboard to all users again, turn this setting off.
+4. Select **Update**.
 
 ## 添加 YAML 仪表盘
 

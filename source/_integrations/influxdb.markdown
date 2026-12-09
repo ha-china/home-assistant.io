@@ -555,7 +555,26 @@ sensor:
 
 ## 在 Influx 中查询数据
 
-### 传感器
+Each data point is tagged with the `domain` and the `entity_id` of its entity.
+The `entity_id` tag holds the part of the entity ID after the dot, such as `multi_sensor_battery_level`.
+To find the data of an entity in InfluxDB or in tools like Grafana, filter on both the `domain` and `entity_id` tags instead of the `friendly_name` attribute.
+The `friendly_name` changes when you rename the entity or its device, while the entity ID stays the same.
+
+If you want a readable name of your own that stays the same, add a custom attribute to the entity with [`customize`](/integrations/homeassistant/#editing-entity-settings-in-yaml), and add that attribute to `tags_attributes`.
+For example:
+
+```yaml
+homeassistant:
+  customize:
+    sensor.multi_sensor_temperature:
+      influx_name: "Outdoor temperature"
+
+influxdb:
+  tags_attributes:
+    - influx_name
+```
+
+### Sensors
 
 对于定义了测量单位的传感器，测量单位会用作测量名称，并且条目会以 `entity_id` 的第二部分作为标签。因此，你需要在查询中添加 WHERE 子句来筛选值。
 

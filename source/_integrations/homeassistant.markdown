@@ -154,7 +154,7 @@ Home Assistant Core 集成还负责实体设置。
 
 {% configuration customize %}
 friendly_name:
-  description: UI 中显示的实体名称。
+  description: "Sets the `friendly_name` state attribute of the entity. [Templates](/docs/templating/) and some integrations use this attribute. The UI shows this name only for entities without a [unique ID](/faq/unique_id/). To rename an entity that has a unique ID, use the UI instead, as described in [Changing the attributes of an entity](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)."
   required: false
   type: string
 entity_picture:
@@ -221,6 +221,7 @@ homeassistant:
 
   customize:
     # Add an entry for each entity that you want to overwrite.
+    # The UI shows friendly_name only for entities without a unique ID.
     thermostat.family_room:
       entity_picture: https://example.com/images/nest.jpg
       friendly_name: Nest

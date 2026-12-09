@@ -31,7 +31,7 @@
 - 在右下角，选择
   {% my config_flow_start icon domain=domain %} 按钮。
 {% endif %}
-- 从列表中选择 {{ name }}。
-- 按照屏幕上的说明完成设置。
+- Search for **{{ name }}** and select it.
+- Follow the instructions on screen to complete the setup.
 
 {% enddetails %}

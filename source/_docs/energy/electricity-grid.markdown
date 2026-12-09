@@ -79,16 +79,34 @@ IEC62056-21 是一种常见协议，不仅适用于电表。它使用红外端�
 
 如果你手动集成传感器，例如使用 [MQTT](/integrations/mqtt) 或 [Template](/integrations/template) 集成：请确保为这些传感器设置并提供 `device_class`、`state_class` 和 `unit_of_measurement`。
 
-## 将数据添加到能源仪表盘
+### Creating an energy sensor from a power sensor
+
+A grid connection needs energy sensors, measured in kWh.
+If your meter or CT clamp only reports power, measured in W or kW, you can calculate energy from it with the [Integration (Riemann sum integral)](/integrations/integration/#energy) integration.
+
+1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper**.
+2. Select **Integral sensor**.
+3. For **Input sensor**, select your power sensor.
+4. Set **Metric prefix** to **k** and **Time unit** to **Hours**, so the result is in kWh.
+5. Select **Submit**, then add the new sensor to your grid connection.
+
+The new sensor starts counting when you create it, so earlier values are not included.
+
+Each energy sensor needs a power sensor that only reports positive values.
+If your power sensor is positive when importing and negative when exporting, first split it into two positive power sensors, for example with [template sensors](/integrations/template/).
+Then create one energy sensor for energy consumed from the grid and one for energy returned to the grid.
+For details on the sign, see [power measurement sign conventions](/docs/energy/faq/#power-measurement-sign-conventions).
+
+## Add the data to the Energy dashboard
 
 一旦你的能源数据在 Home Assistant 中可用，就可以将其添加到能源仪表盘：
 
-1. 前往 **设置** > **仪表盘** > **能源**。
-2. 在 **电网** 下，选择 **添加电网连接**。
-3. 选择代表从电网消耗能源的统计项。
-4. 如果适用，同时选择回馈到电网的能源统计项。
-5. 可选：要在仪表盘上显示实时功率，请设置 **功率测量类型** 并选择你的功率传感器。如果你选择 **两个传感器**，请为 **从电网输入的功率** 选择一个传感器，为 **向电网输出的功率** 选择另一个传感器。
-6. 保存电网连接。
+1. Go to **Settings** > **Dashboards** > **Energy**.
+2. Under **Electricity grid**, select **Add grid connection**.
+3. Select the statistic that represents the energy consumed from the grid.
+4. If applicable, also select the statistic for energy returned to the grid.
+5. Optional: to show real-time power on the dashboard, set **Type of power measurement** and select your power sensor or sensors. If you select **Two sensors**, select one sensor for **Power imported from grid** and one for **Power exported to grid**. For details, see [power measurement sign conventions](/docs/energy/faq/#power-measurement-sign-conventions).
+6. Save the grid connection.
 
 只有兼容的统计项可供选择。这些统计项可以来自传感器实体，也可以由集成直接提供。由集成直接提供的统计项不会作为传感器实体显示在其集成页面上，但你可以在能源仪表盘配置中选择它们。
 

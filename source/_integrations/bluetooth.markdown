@@ -71,7 +71,9 @@ volumes:
 docker run --cap-add=NET_ADMIN --cap-add=NET_RAW -v /run/dbus:/run/dbus:ro ...
 ```
 
-**D-Bus 套接字：**
+The container must run as root on the host. In a rootless container, these capabilities don't take effect, and Bluetooth runs in degraded mode. The documentation does not support rootless containers.
+
+**D-Bus socket:**
 
 在大多数系统上，D-Bus 套接字位于 `/run/dbus`。您需要将该套接字提供给容器，以便 Home Assistant 连接到 D-Bus 并访问蓝牙适配器。如果主机系统上的 D-Bus 套接字位于 `/var/run/dbus`，请改用 `-v /var/run/dbus:/run/dbus:ro`。
 
@@ -125,9 +127,9 @@ Home Assistant 可以使用您的蓝牙适配器，但功能受限。例如，�
 
 #### 解决方案
 
-1. 前往 {% my info title="**设置** > **关于**" %} 并检查**安装方式**。
-2. 如果显示 **Home Assistant Container** 或 **Unsupported Third Party Container**，请为您的容器添加所需的权限。按照[Container 的额外细节](#additional-details-for-container)中的步骤操作，然后使用新设置重新创建容器。例如，使用 Docker Compose 时，运行 `docker compose up -d`。仅重启容器是不够的，因为 Docker 只在创建容器时才会应用新权限。
-3. 如果显示 **Home Assistant OS** 或 **Home Assistant Supervised**，您无需自行更改任何权限，因为它们会自动设置。如果您仍然看到该修复提示，请[报告问题](/help/reporting_issues/)并附上您的[系统信息](/more-info/system-information/)。
+1. Go to {% my info title="**Settings** > **About**" %} and check the **Installation method**.
+2. If it says **Home Assistant Container** or **Unsupported Third Party Container**, add the required permissions to your container. Follow the steps in [Additional details for Container](#additional-details-for-container), then recreate the container with the new settings. For example, with Docker Compose, run `docker compose up -d`. Restarting the container isn't enough because Docker applies the new permissions only when it creates the container. The permissions only take effect if the container runs as root.
+3. If it says **Home Assistant OS** or **Home Assistant Supervised**, you don't need to change any permissions yourself, because they're set up automatically. If you still see the repair, [report the issue](/help/reporting_issues/) and include your [system information](/more-info/system-information/).
 
 {% enddetails %}
 

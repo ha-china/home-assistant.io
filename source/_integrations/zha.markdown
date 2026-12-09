@@ -240,7 +240,17 @@ ZHA 集成可以对 Zigbee 设备执行 OTA（空中下载）固件更新。此�
 3. 根据制造商提供的设备说明，将您的 Zigbee 设备恢复出厂设置（例如，将灯开关切换多达 10 次；开关通常有重置按钮或重置孔）。设备可能需要几秒钟才会出现。您可以选择 **显示日志** 以查看更详细的输出。
 4. 设备加入后，它将出现在该页面上，并自动添加到您的设备中。您可以选择更改其名称并将其添加到区域（稍后可以更改）。如果网络已关闭，请选择 **重试** 以添加另一台设备，或返回已添加设备的列表。
 
-### 添加 Green Power 设备
+### Devices with several outputs
+
+Some Zigbee devices have several identical outputs, such as multi-gang switches and relays, power strips, dual dimmers, dual cover modules, dual plugs, and dual valves.
+For models that ZHA supports splitting, Home Assistant shows each output as a separate [child device](/docs/configuration/customizing-entities/#parent-and-child-devices).
+The entities for each output belong to its child device, so you can give each output its own name and {% term area %}.
+Device triggers, such as button presses, and entities that apply to the whole device, such as firmware updates or total power use, stay on the main device.
+
+By default, the full entity name starts with the parent device's name.
+If you assign the child device directly to an area, Home Assistant leaves out the parent device's name.
+
+### Adding Green Power devices
 
 Zigbee Green Power 设备（例如 Philips Hue Tap 和一些 "Friends of Hue" 开关）没有电池。它们发送短消息，由附近的 Zigbee 路由设备转发给 Zigbee 协调器。
 

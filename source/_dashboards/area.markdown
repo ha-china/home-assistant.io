@@ -7,9 +7,9 @@ related:
   - docs: /dashboards/actions/
     title: 卡片操作
   - docs: /dashboards/cards/
-    title: 仪表盘卡片
-  - docs: /dashboards/dashboards/#home-dashboard
-    title: 主仪表盘
+    title: Dashboard cards
+  - docs: /dashboards/dashboards/#overview-dashboard
+    title: Overview dashboard
   - docs: /docs/organizing/areas/
     title: 关于区域
 ---

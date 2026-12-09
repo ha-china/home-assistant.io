@@ -143,47 +143,73 @@ Home Assistant 首次连接到代理时，如果设备的 YAML 模式设置为�
 
 ## 实体命名和 ID
 
-- 实体名称是友好名称（friendly name，如果未设置则为名称）和组件名称的组合
-- 实体 ID 由实体名称派生
-- 名称中的 Unicode 字符会被音译为最接近的 ASCII 等价字符以保证兼容性
+By default, Home Assistant shows each entity of an ESPHome device with the device name, followed by the entity name:
 
-设置了 `friendly_name` 的示例：
+- The device name is the `friendly_name` from the `esphome:` block of the device configuration. If `friendly_name` isn't set, Home Assistant uses `name`.
+- The entity name is the `name` of the component, such as a sensor.
+- An entity without a name of its own, such as a component with `name: None`, is the main entity of the device. Home Assistant shows it with the device name only.
+
+To keep names short, follow the [recommendations on entity naming](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
+Give the device a name for what it is, and set its location with the [`area`](https://esphome.io/components/esphome/#area-configuration) option instead of adding the room to the device name.
+When Home Assistant first adds the device, it assigns the device to that area, and creates the area if it doesn't exist yet.
+After that, you can change the area of the device in Home Assistant.
+
+Home Assistant generates the entity ID of a new entity from the [entity ID format](/docs/configuration/customizing-entities/#changing-the-entity-id-format-for-new-entities).
+By default, the entity ID of an entity on the ESPHome device combines the area, the device name, and the entity name.
+Unicode characters are transliterated to their closest ASCII equivalents.
+
+Example with `friendly_name` and `area` set:
 
 ```yaml
 esphome:
-   name: "livingroomdesk"
-   friendly_name: "Living room desk"
+  name: "desk"
+  friendly_name: "Desk"
+  area: "Living room"
 
 sensor:
-   name: "Temperature"
+  name: "Temperature"
 ```
 
-该实体将被命名为 `Living room desk Temperature`，并默认使用实体 ID `sensor.living_room_desk_temperature`。
+The device is assigned to the `Living room` area.
+The entity is shown as `Desk Temperature`, and with the default entity ID format, its entity ID is `sensor.living_room_desk_temperature`.
 
 未设置 `friendly_name` 的示例：
 
 ```yaml
 esphome:
-   name: "livingroomdesk"
+  name: "desk"
+  area: "Living room"
 
 sensor:
-   name: "Temperature"
+  name: "Temperature"
 ```
 
-该实体将被命名为 `livingroomdesk Temperature`，并默认使用实体 ID `sensor.livingroomdesk_temperature`。
+The entity is shown as `desk Temperature`, and with the default entity ID format, its entity ID is `sensor.living_room_desk_temperature`.
 
 包含 Unicode 字符的示例：
 
 ```yaml
 esphome:
-   name: "haloszoba-klima"
-   friendly_name: "Hálószoba klíma"
+  name: "klima"
+  friendly_name: "Klíma"
+  area: "Hálószoba"
 
 sensor:
-   name: "Árvíztűrő tükörfúrógép"
+  name: "Árvíztűrő tükörfúrógép"
 ```
 
-该实体将被命名为 `Hálószoba klíma Árvíztűrő tükörfúrógép`，并默认使用实体 ID `sensor.haloszoba_klima_arvizturo_tukorfurogep`。请注意 Unicode 字符是如何被音译而不是用下划线替换的。
+The entity is shown as `Klíma Árvíztűrő tükörfúrógép`, and with the default entity ID format, its entity ID is `sensor.haloszoba_klima_arvizturo_tukorfurogep`.
+The Unicode characters are transliterated rather than replaced with underscores.
+
+### Sub-devices
+
+An ESPHome device can group its entities into [sub-devices](https://esphome.io/components/esphome/#sub-devices) with the `devices` option.
+Home Assistant adds each sub-device as a device of its own, depending on its `relation`:
+
+- `child`: The sub-device is a part of the ESPHome device, such as one zone of a controller. Home Assistant adds it as a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices) of the ESPHome device. Its entities are shown with the name of the ESPHome device in front, unless the sub-device has its own area. The same applies to the default entity IDs of these entities.
+- `via`: The sub-device is a separate device that Home Assistant reaches through the ESPHome device, such as a sensor connected over radio frequency. Home Assistant adds it as a separate device connected through the ESPHome device.
+
+If you set `area_id` for a sub-device, Home Assistant assigns the sub-device to that area when it first adds it.
 
 ## 故障排除
 

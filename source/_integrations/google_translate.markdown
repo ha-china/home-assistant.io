@@ -8,6 +8,10 @@ ha_domain: google_translate
 
 {% include integrations/config_flow.md %}
 
+During onboarding, Home Assistant sets up this integration for you, with English (`en`) and the `com` top-level domain.
+To add another language or dialect, [add another service](/common-tasks/general/integrations/#adding-another-instance-of-an-integration).
+You can add one service for each combination of language and top-level domain.
+
 {% details "Supported languages" %}
 
 支持 Google Translate 中启用了“朗读”功能的所有语言。当前支持的语言列表如下：
@@ -104,7 +108,7 @@ ha_domain: google_translate
 
 ## 在自动化中使用 Google Translate 文本转语音
 
-要在自动化或脚本中使用 Google Translate 文本转语音播放消息，请使用 [**Speak**](/actions/tts.speak/) 动作，并选择您的 Google Translate 文本转语音实体作为目标。该实体的名称由创建时所选的语言和顶级域名组成，例如 `tts.google_en_com`。
+To play a message with Google Translate text-to-speech from an automation or a script, use the [**Speak**](/actions/tts.speak/) action and select your Google Translate text-to-speech entity as the target. The entity is named for the language and top-level domain you created it with, for example `tts.google_translate_en_com`. If you set up Google Translate text-to-speech before Home Assistant 2024.9, the entity ID is `tts.google_en_com`.
 
 要在自动化或脚本中使用此动作：
 
