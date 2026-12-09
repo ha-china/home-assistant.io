@@ -167,6 +167,12 @@ function maskStructural(text, { liquidOnly = false } = {}) {
     return `${open}${saved.length - 1}${close}`;
   };
   let out = text;
+  // HTML comments (incl. IE conditional comments, which wrap REAL tags) must
+  // be inert: masking the tags inside a comment leaves bare `<!--`/`-->`
+  // fragments that the model mangles — it once turned IE conditionals into
+  // nested <html> tags and dropped the doctype on every page. Stash whole
+  // comments before anything else.
+  out = out.replace(/<!--[\s\S]*?-->/g, stash);
   // Script/style bodies must never reach a model: translated JS string
   // literals break code, and the HTML fingerprint cannot see it. Masked
   // first so their inner Liquid/tags vanish too.
