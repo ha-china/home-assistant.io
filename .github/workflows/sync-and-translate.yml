@@ -102,7 +102,12 @@ jobs:
           cat /tmp/files.txt
 
       - name: Translate
-        run: node scripts/translate-batch.mjs
+        # The LLM endpoint may be unreachable from GitHub runners (it is
+        # often a LAN address). A failed translation run must not block the
+        # build/publish, and must not advance last-sync-sha (see below), so
+        # the same diff is retried on the next run.
+        run: node scripts/translate-batch.mjs && touch /tmp/translate-ok
+        continue-on-error: true
         env:
           LIST_FILE: /tmp/files.txt
 
@@ -132,16 +137,23 @@ jobs:
           cat /tmp/yaml-files.txt
 
       - name: Translate data YAML
-        if: ${{ env.UPSTREAM_SHA != '' }}
-        run: node scripts/translate-batch.mjs
+        run: node scripts/translate-batch.mjs && touch /tmp/translate-ok-yaml
+        continue-on-error: true
         env:
           LIST_FILE: /tmp/yaml-files.txt
           YAML_MODE: "1"
 
       - name: Persist last-sync commit
+        # Only advance the pointer when BOTH translation waves succeeded
+        # (the markers are touched even when there was nothing to translate);
+        # otherwise the next run re-translates the same upstream diff.
         run: |
-          mkdir -p .github/translation
-          echo "$UPSTREAM_SHA" > .github/translation/last-sync-sha.txt
+          if [ -f /tmp/translate-ok ] && [ -f /tmp/translate-ok-yaml ]; then
+            mkdir -p .github/translation
+            echo "$UPSTREAM_SHA" > .github/translation/last-sync-sha.txt
+          else
+            echo "::warning::Translation incomplete (LLM endpoint unreachable?) — last-sync sha not advanced; the next run will retry the same diff"
+          fi
 
       - name: Commit and push
         run: |
