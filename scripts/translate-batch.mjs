@@ -66,13 +66,44 @@ if (process.env.LIST_FILE) {
   console.error("LIST_FILE or FILE_LIST required");
   process.exit(1);
 }
+// Brand / kept-English phrases that must not count as translatable prose.
+const KEEP_EN = [
+  "Home Assistant", "What the Heck", "Year of the Voice",
+  "Voice Preview Edition", "State of the Open Home",
+];
+
+// True when the text still holds translatable English prose (2+ consecutive
+// English words outside code/tags/URLs). Used to (a) re-translate files where
+// an upstream hunk was merged into an already-translated file, and (b) skip
+// already-Chinese chunks of such mixed files.
+function hasTranslatableEnglish(text) {
+  if (!/[A-Za-z]{3,}/.test(text)) return false;
+  let t = text;
+  t = t.replace(/<!--[\s\S]*?-->/g, " ");
+  t = t.replace(/```[\s\S]*?```/g, " ");
+  t = t.replace(/`[^`\n]+`/g, " ");
+  t = t.replace(/{%[\s\S]*?%}/g, " ").replace(/\{\{[\s\S]*?\}\}/g, " ");
+  t = t.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ");
+  t = t.replace(/<\/?[A-Za-z][^>\n]*>/g, " ");
+  t = t.replace(/https?:\/\/\S+/g, " ");
+  t = t.replace(/[\s(（"'\]）>]\/[A-Za-z0-9_][^\s]*/g, " ");
+  t = t.replace(/&[a-zA-Z]+;|&#\d+;/g, " ");
+  if (process.env.YAML_MODE) {
+    t = t.replace(/^[ \t]*(?:- )?[A-Za-z_][\w.-]*:(?=[ \t]|$)/gm, " ");
+  }
+  for (const b of KEEP_EN) t = t.split(b).join(" ");
+  return /[A-Za-z]{3,}[ \t'’\-]+[A-Za-z]{3,}/.test(t);
+}
+
 // Skip files that already carry Chinese (resume) — but only in markdown mode;
 // in HTML chrome mode the same check applies (text nodes would hold CJK).
 const pending = [];
 for (const f of files) {
   try {
     const text = await readFile(f, "utf8");
-    if (/[\u4e00-\u9fff]/.test(text)) continue;
+    // A file with Chinese AND translatable English is pending: upstream hunks
+    // merged into an already-translated file arrive as English.
+    if (/[\u4e00-\u9fff]/.test(text) && !hasTranslatableEnglish(text)) continue;
   } catch {
     continue; // missing
   }
@@ -430,34 +461,46 @@ async function translateOnce(userPrompt, sysSuffix = "") {
 // title/description/sidebar_label values are translated, via a separate
 // marker-based plain-text call, and spliced back into the original block.
 async function translateFrontmatter(fm, path) {
-  const lines = fm.split("\n");
+  const EOL = fm.includes("\r\n") ? "\r\n" : "\n";
+  const lines = fm.split(/\r?\n/);
   const idx = [];
   lines.forEach((line, i) => {
-    const m = line.match(/^(title|description|sidebar_label):[ \t]*(.+)$/);
+    const m = line.match(/^(title|description|sidebar_label):[ \t]*(.+?)\r?$/);
     if (m && !/[\u4e00-\u9fff]/.test(m[2])) idx.push([i, m[2]]);
   });
   if (!idx.length) return fm;
   const stripped = idx.map(([, v]) => v.replace(/^["'](.*)["']$/, "$1"));
   const payload = stripped.map((v, i) => `[[${i}]] ${v}`).join("\n");
-  let out;
-  try {
-    out = await translateOnce(
-      `Translate each numbered line into Simplified Chinese. Lines start with a [[number]] marker: repeat the marker at the start of its translated line, keep the same order and the same number of lines. Output only the marked lines.\n${payload}`,
-    );
-  } catch {
-    return fm; // keep the English values rather than risk the file
+  // The endpoint fails often; one failed call must not silently keep the
+  // English values (that is how hundreds of posts ended up with English
+  // titles). Retry with backoff before giving up for this file.
+  let map = null;
+  for (let attempt = 1; attempt <= 5 && !map; attempt++) {
+    try {
+      const out = await translateOnce(
+        `Translate each numbered line into Simplified Chinese. Lines start with a [[number]] marker: repeat the marker at the start of its translated line, keep the same order and the same number of lines. Output only the marked lines.\n${payload}`,
+      );
+      const parts = out.split(/\[\[(\d+)\]\]/);
+      map = new Map();
+      for (let i = 1; i < parts.length; i += 2) {
+        map.set(Number(parts[i]), parts[i + 1].replace(/^\s+|\s+$/g, "").replace(/\s*\n\s*/g, " "));
+      }
+      if (!idx.every((_, k) => map.has(k))) {
+        console.error(`    frontmatter ${path}: markers lost (attempt ${attempt})`);
+        map = null;
+      }
+    } catch (e) {
+      console.error(`    frontmatter ${path}: attempt ${attempt}: ${String(e.message || e).slice(0, 60)}`);
+      map = null;
+    }
+    if (!map) await new Promise((r) => setTimeout(r, Math.min(30_000 * 2 ** (attempt - 1), 300_000)));
   }
-  const parts = out.split(/\[\[(\d+)\]\]/);
-  const map = new Map();
-  for (let i = 1; i < parts.length; i += 2) {
-    map.set(Number(parts[i]), parts[i + 1].replace(/^\s+|\s+$/g, "").replace(/\s*\n\s*/g, " "));
-  }
-  if (!idx.every((_, k) => map.has(k))) return fm;
+  if (!map) return fm; // keep the English values rather than risk the file
   idx.forEach(([lineIdx], k) => {
     const key = lines[lineIdx].match(/^(title|description|sidebar_label):/)[1];
     lines[lineIdx] = `${key}: "${String(map.get(k)).replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
   });
-  return lines.join("\n");
+  return lines.join(EOL);
 }
 
 async function translateFile(path) {
@@ -488,6 +531,14 @@ async function translateFile(path) {
   const attemptTranslate = async (extra) => {
     const out = [];
     for (let i = 0; i < chunks.length; i++) {
+      // Mixed files (upstream hunks merged into translated files): chunks that
+      // are already Chinese and hold no translatable English pass through
+      // unchanged — re-sending them risks drift on finished prose and wastes
+      // tokens on a slow endpoint.
+      if (/[\u4e00-\u9fff]/.test(chunks[i]) && !hasTranslatableEnglish(chunks[i])) {
+        out.push(chunks[i]);
+        continue;
+      }
       // Instructions go in the system message: models tend to echo-translate
       // instructions found in the user message ("Part 2 of 2" → 中文).
       const sysSuffix = chunks.length > 1
