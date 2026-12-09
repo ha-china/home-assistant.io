@@ -44,7 +44,7 @@ threshold:
 
     对于 `number` 键，请使用 {{ include.number_final }}。对于 `entity` 键，请使用 `input_number`、`number` 或 `sensor` 实体。{% if include.entity_unit %} 该实体必须使用 {{ include.entity_unit }} 作为其单位。如果它使用其他单位，或没有单位，则条件不通过。{% endif %}
 {% endif %}
-  required: "{{ include.threshold_required | default: \"false\" }}"
+  required: "{{ include.threshold_required | default: "false" }}"
   type: map
 behavior:
   description: |
