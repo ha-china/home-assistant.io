@@ -1,6 +1,6 @@
 ---
-title: "Integrations"
-description: "How to add an integration, add another instance of an integration, and remove an integration instance from Home Assistant."
+title: "集成"
+description: "如何添加集成、添加集成的另一个实例，以及从 Home Assistant 中移除集成实例。"
 related:
   - docs: /docs/apps-and-integrations/
     title: Apps and integrations
@@ -9,49 +9,48 @@ related:
   - docs: /getting-started/integration/
     title: "Tutorial: Add your first integration"
 ---
+这些任务对每个集成的工作方式都相同。
+关于某个集成特有的内容，请参阅该集成的文档。
 
-These tasks work the same way for every integration.
-For what is specific to one integration, refer to the documentation of that integration.
+## 添加集成
 
-## Adding an integration
+{% term integration %} 将 Home Assistant 连接到某个设备或服务。
+每次设置集成时，你都会添加一个集成实例。
+每个集成的文档都说明了如何添加该特定集成，以及在设置过程中需要输入什么内容。
+以下是通用步骤：
 
-An {% term integration %} connects Home Assistant to a device or service.
-Each time you set up an integration, you add an integration instance.
-The documentation of each integration describes how to add that specific integration, and what to enter during setup.
-These are the general steps:
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，在右下角选择 **添加集成**。
+   - 结果：**添加设备或集成** 对话框打开。
+2. 在搜索字段中输入集成的名称，然后选择它。
+3. 按照屏幕上的步骤操作。
+   - 每个集成的问题各不相同。
+     有关说明，请参阅该集成的文档。
+4. 在 **名称与分配** 对话框中，你可以为每个新设备或服务输入名称并选择一个 {% term area %}。
+   - 区域将某个房间或你家中其他部分的设备分组。
+     对于不绑定到房间的服务（例如天气预报），通常不需要区域。
+     要了解更多信息，请参阅 [区域](/docs/organizing/areas/)。
+5. 选择 **完成**。
+   - 如果你没有更改任何内容，该按钮称为 **跳过并完成**。
+   - 结果：该集成会出现在 **集成** 页面的列表中。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and in the bottom-right corner, select **Add integration**.
-   - Result: The **Add device or integration** dialog opens.
-2. In the search field, enter the name of the integration, and select it.
-3. Follow the steps on screen.
-   - The questions are different for each integration.
-     For an explanation, refer to the documentation of the integration.
-4. In the **Name and assign** dialog, you can enter a name and select an {% term area %} for each new device or service.
-   - An area groups the devices of a room or another part of your home.
-     For a service that isn't tied to a room, like a weather forecast, you usually don't need one.
-     To learn more, refer to [Areas](/docs/organizing/areas/).
-5. Select **Finish**.
-   - If you didn't change anything, the button is called **Skip and finish**.
-   - Result: The integration is in the list on the **Integrations** page.
+## 添加集成的另一个实例
 
-## Adding another instance of an integration
+许多 {% term integrations %} 可以多次设置。
+例如，使用 [Met.no](/integrations/met/) 时，你可以为每个想要获取天气预报的地点添加一个实例。
+另一个实例的作用取决于该集成。
+有关详细信息，请参阅该集成的文档。
 
-Many {% term integrations %} can be set up more than once.
-For example, with [Met.no](/integrations/met/), you add an instance for each place that you want a weather forecast for.
-What another instance does depends on the integration.
-For details, refer to the documentation of the integration.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，然后选择该集成。
+2. 选择用于添加另一个实例的按钮。
+   - 按钮的名称取决于该集成。例如，它可能称为 **添加设备**、**添加中枢**、**添加服务** 或 **添加条目**。
+   - 如果没有此类按钮，则该集成只允许一个实例。
+     例如，[MQTT](/integrations/mqtt/) 集成只能设置一次。
+3. 按照屏幕上的步骤操作。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select the integration.
-2. Select the button to add another instance.
-   - The name of the button depends on the integration. For example, it's called **Add device**, **Add hub**, **Add service**, or **Add entry**.
-   - If there is no such button, the integration allows only one instance.
-     For example, you can only set up the [MQTT](/integrations/mqtt/) integration once.
-3. Follow the steps on screen.
+## 移除集成实例
 
-## Removing an integration instance
+如果你不再想在 Home Assistant 中使用某个设备或服务，可以移除其集成实例，包括其所有设备和实体。
 
-If you no longer want to use a device or service in Home Assistant, you can remove its integration instance, including all its devices and entities.
-
-The following steps work for most integrations. Some integrations need more steps, such as resetting the device or deleting credentials. For these steps, refer to the documentation of the integration.
+以下步骤适用于大多数集成。某些集成需要更多步骤，例如重置设备或删除凭据。有关这些步骤，请参阅该集成的文档。
 
 {% include integrations/remove_device_service_steps.md %}

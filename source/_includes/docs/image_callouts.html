@@ -1,18 +1,18 @@
 {%- comment -%}
-Shows a screenshot with numbered, clickable callouts drawn on top of it.
-Each callout links to the matching item of the legend below the image.
-Wrap the label of each legend item in <span class="callout-target" id="<id>-N">label</span>.
-CommonMark can't set IDs on list items, so the span is the link target, and its class styles the item.
-The label in the span gives screen readers something to read when a callout link moves focus there.
+在截图上显示带有编号、可点击标注的截图。
+每个标注链接到图像下方图例中对应的条目。
+将每个图例条目的标签包裹在 <span class="callout-target" id="<id>-N">label</span> 中。
+CommonMark 无法为列表项设置 ID，因此 span 作为链接目标，其 class 用于设置该条目的样式。
+当标注链接将焦点移到 span 时，span 中的标签为屏幕阅读器提供可读内容。
 
-Parameters:
-- id: prefix for the legend item IDs. Callout 3 links to #<id>-3. Any prefix works.
-- image: path of the screenshot without callouts.
-- width, height: size of the screenshot in pixels. Callout coordinates use the same pixels.
-- alt: describes the screenshot. Don't list the callouts here; the legend does that.
-- callouts: a list from the page front matter. Each item has number, label, x, y, width, height, and the
-  center of its number marker, marker_x and marker_y.
-- caption: optional text below the image.
+参数：
+- id：图例条目 ID 的前缀。标注 3 链接到 #<id>-3。任何前缀都可以。
+- image：不带标注的截图路径。
+- width、height：截图的像素尺寸。标注坐标使用相同的像素。
+- alt：描述截图。不要在此列出标注；图例负责列出。
+- callouts：来自页面 front matter 的列表。每个条目包含 number、label、x、y、width、height，以及
+  其编号标记的中心 marker_x 和 marker_y。
+- caption：图像下方的可选文本。
 {%- endcomment -%}
 <figure class="image-callouts">
   <svg viewBox="0 0 {{ include.width }} {{ include.height }}" role="group" aria-labelledby="{{ include.id }}-title">
@@ -20,7 +20,7 @@ Parameters:
     <image aria-hidden="true" href="{{ include.image }}" width="{{ include.width }}" height="{{ include.height }}"></image>
     {%- for callout in include.callouts %}
     <a href="#{{ include.id }}-{{ callout.number }}" class="callout">
-      <title>{{ callout.number }}. {{ callout.label }}</title>
+      <title>{{ callout.number }}。{{ callout.label }}</title>
       <rect class="callout-area" x="{{ callout.x }}" y="{{ callout.y }}" width="{{ callout.width }}" height="{{ callout.height }}" rx="8"></rect>
       <circle class="callout-marker" cx="{{ callout.marker_x }}" cy="{{ callout.marker_y }}" r="12"></circle>
       <text aria-hidden="true" class="callout-number" x="{{ callout.marker_x }}" y="{{ callout.marker_y }}" dy="0.35em">{{ callout.number }}</text>
@@ -28,11 +28,11 @@ Parameters:
     {%- endfor %}
   </svg>
   {%- comment -%}
-  The site's lightbox only enlarges <img> elements, so it can't zoom this SVG.
-  The link opens the screenshot itself, which you can zoom in the browser.
+  站点的灯箱只能放大 <img> 元素，因此无法缩放此 SVG。
+  该链接会打开截图本身，你可以在浏览器中缩放。
   {%- endcomment %}
   <figcaption>
     {%- if include.caption %}{{ include.caption }} {% endif -%}
-    <a class="image-callouts-full-size" href="{{ include.image }}">View full size</a>
+    <a class="image-callouts-full-size" href="{{ include.image }}">查看完整尺寸</a>
   </figcaption>
 </figure>
