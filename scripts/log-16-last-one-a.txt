@@ -1,0 +1,2 @@
+1/1 file(s) still to translate (rest already Chinese or missing)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2026-09-02-release-20269.markdown, round 1)

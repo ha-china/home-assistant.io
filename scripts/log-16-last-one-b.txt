@@ -1,0 +1,3 @@
+1/1 file(s) still to translate (rest already Chinese or missing)
+translated: source/_posts/2026-09-02-release-20269.markdown (2458s, 1.5/h, 1/1)
+done: 1 translated, 0 failed -> scripts/failed-16-last-one.txt
