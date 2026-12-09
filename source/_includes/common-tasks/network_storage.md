@@ -30,23 +30,23 @@
 #### 网络存储配置
 
 {% configuration_basic "hassio.network_share" %}
-名称：
+名称:
   description: 系统上网络存储文件夹的名称。名称只能包含字母、数字和下划线。
-用途：
+用途:
   description: 选择您希望如何使用该存储。有关选项，请参阅[用途类型](#usage-types)。
-类型：
+类型:
   description: 存储的类型。对于网络存储，请选择 **Samba/Windows（CIFS）** 或 **网络文件系统（NFS）**。
-服务器：
+服务器:
   description: 存储服务器的 IP 地址或主机名。
-"[NFS]<sup>1</sup> 远程共享路径"：
+"[NFS]<sup>1</sup> 远程共享路径":
   description: 用于连接到远程存储服务器的路径。
-"[CIFS]<sup>2</sup> Samba/Windows（CIFS）版本"：
+"[CIFS]<sup>2</sup> Samba/Windows（CIFS）版本":
   description: "要使用的 CIFS 协议版本。仅当连接失败，或网络存储已在使用较旧版本时，才会显示此选项。除非您的存储服务器仅支持较旧的版本，否则请保持 **自动（2.1+）**。否则请选择 **旧版（2.0）** 或 **旧版（1.0）**。较旧的版本安全性较低。"
-"[CIFS]<sup>2</sup> 远程共享"：
+"[CIFS]<sup>2</sup> 远程共享":
   description: 存储服务器上共享的名称。
-"[CIFS]<sup>2</sup> 用户名"：
+"[CIFS]<sup>2</sup> 用户名":
   description: "可选。连接到存储服务器时使用的用户名。域账户请使用用户主体名称（User Principal Name）。例如：`user@domain.com`。"
-"[CIFS]<sup>2</sup> 密码"：
+"[CIFS]<sup>2</sup> 密码":
   description: 可选。连接到存储服务器时使用的密码。
 {% endconfiguration_basic %}
 
@@ -56,11 +56,11 @@
 ##### 用途类型
 
 {% configuration_basic "hassio.network_share.usage" %}
-备份：
+备份:
   description: 该存储将成为备份位置。您可以在 **备份** 页面上为自动备份和手动备份选择它。您添加的第一个具有此用途的存储将成为默认本地备份位置。详情请参阅[默认本地备份位置](#default-local-backup-location)。
-媒体：
+媒体:
   description: 将在 `/media` 下创建一个以您为存储命名的名称命名的新目录。Home Assistant 和应用可以访问此目录。
-共享：
+共享:
   description: 将在 `/share` 下创建一个以您为存储命名的名称命名的新目录。Home Assistant 和应用可以访问此目录。
 {% endconfiguration_basic %}
 
@@ -115,13 +115,13 @@ Home Assistant 不会为您格式化磁盘。如果您的磁盘使用其他文�
 #### 本地磁盘配置
 
 {% configuration_basic "hassio.local_disk" %}
-名称：
+名称:
   description: 这是将用于系统上已挂载目录的名称。
-用途：
+用途:
   description: 选择您希望如何使用该磁盘。有关选项，请参阅[用途类型](#usage-types)。
-磁盘：
+磁盘:
   description: 您要使用的磁盘。已被使用或属于 Home Assistant 的磁盘不会列出。如果在此对话框打开时连接磁盘，请关闭对话框并重新打开以查看该磁盘。
-只读：
+只读:
   description: Home Assistant 从磁盘读取数据，但从不写入。写保护的磁盘只能以只读方式添加。备份存储不能为只读。
 {% endconfiguration_basic %}
 

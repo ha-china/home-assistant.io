@@ -13,9 +13,9 @@ from pathlib import Path
 
 ROOT = Path("source")
 SPANS = [
-    re.compile(r"\{%-?\s*configuration\s*-?%\}\n([\s\S]*?)\{%-?\s*endconfiguration\s*-?%\}"),
-    re.compile(r"\{%-?\s*configuration_basic\s*-?%\}\n([\s\S]*?)\{%-?\s*endconfiguration_basic\s*-?%\}"),
-    re.compile(r"\{%-?\s*example\s*-?%\}\n([\s\S]*?)\{%-?\s*endexample\s*-?%\}"),
+    re.compile(r"\{%-?\s*configuration(?:\s+[^%]*?)?-?%\}\n([\s\S]*?)\{%-?\s*endconfiguration\s*-?%\}"),
+    re.compile(r"\{%-?\s*configuration_basic(?:\s+[^%]*?)?-?%\}\n([\s\S]*?)\{%-?\s*endconfiguration_basic\s*-?%\}"),
+    re.compile(r"\{%-?\s*example(?:\s+[^%]*?)?-?%\}\n([\s\S]*?)\{%-?\s*endexample\s*-?%\}"),
 ]
 KEY_FW = re.compile(r"^([ \t]*)([^:#\n]*?)：[ \t]*$")
 KV = re.compile(r'^([ \t]*)([^:#"\n][^:#\n]*?):[ \t]+(.+)$')

@@ -302,7 +302,7 @@ exemptions:
 {% configuration exemptions %}
 user:
   required: true
-  description: **不会**显示确认对话框的用户 ID。
+  description: "**不会**显示确认对话框的用户 ID。"
   type: string
 {% endconfiguration %}
 

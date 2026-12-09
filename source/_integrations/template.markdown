@@ -339,7 +339,7 @@ alarm_control_panel:
       type: boolean
       default: true
     code_format:
-      description: `number`、`text` 或 `no_code` 之一。用于布防/撤防警报的代码格式。
+      description: "`number`、`text` 或 `no_code` 之一。用于布防/撤防警报的代码格式。"
       required: false
       type: string
       default: number
@@ -853,7 +853,7 @@ climate:
       required: false
       type: float
     temperature_unit:
-      description: `current_temperature`、`target_temperature`、`target_temperature_high` 和 `target_temperature_low` 输出的单位。有效选项为 `°C`、`°F` 和 `K`。
+      description: "`current_temperature`、`target_temperature`、`target_temperature_high` 和 `target_temperature_low` 输出的单位。有效选项为 `°C`、`°F` 和 `K`。"
       required: false
       type: string
 {% endconfiguration %}
@@ -3873,7 +3873,7 @@ water_heater:
       required: false
       type: float
     temperature_unit:
-      description: `current_temperature` 和 `target_temperature` 输出的单位。有效选项为 `°C`、`°F` 和 `K`。默认为您的 Home Assistant 安装所使用的单位制。
+      description: "`current_temperature` 和 `target_temperature` 输出的单位。有效选项为 `°C`、`°F` 和 `K`。默认为您的 Home Assistant 安装所使用的单位制。"
       required: false
       type: string
     turn_away_mode_off:
@@ -4007,7 +4007,7 @@ weather:
       required: false
       type: template
     pressure_unit:
-      description: `pressure` 值的单位。有效选项为 mPa、Pa、hPa、kPa、bar、cbar、mbar、mmHg、inHg、inH₂O、psi 和 atm。
+      description: "`pressure` 值的单位。有效选项为 mPa、Pa、hPa、kPa、bar、cbar、mbar、mmHg、inHg、inH₂O、psi 和 atm。"
       required: false
       type: string
     temperature:
@@ -4015,7 +4015,7 @@ weather:
       required: true
       type: template
     temperature_unit:
-      description: `temperature` 值的单位。有效选项为 °C、°F 和 K。
+      description: "`temperature` 值的单位。有效选项为 °C、°F 和 K。"
       required: false
       type: string
     uv_index:
@@ -4027,7 +4027,7 @@ weather:
       required: false
       type: template
     visibility_unit:
-      description: `visibility` 值的单位。有效选项为 km、mi、nmi、ft、m、cm、mm、in 和 yd。
+      description: "`visibility` 值的单位。有效选项为 km、mi、nmi、ft、m、cm、mm、in 和 yd。"
       required: false
       type: string
     wind_gust_speed:
@@ -4039,7 +4039,7 @@ weather:
       required: false
       type: template
     wind_speed_unit:
-      description: `wind_speed` 值的单位。有效选项为 m/s、km/h、mph、kn、m/min、ft/s、in/s、mm/s、mm/d、mm/h、in/d、in/h 和蒲福风级（Beaufort）。
+      description: "`wind_speed` 值的单位。有效选项为 m/s、km/h、mph、kn、m/min、ft/s、in/s、mm/s、mm/d、mm/h、in/d、in/h 和蒲福风级（Beaufort）。"
       required: false
       type: string
     wind_bearing:
