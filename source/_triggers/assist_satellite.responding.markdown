@@ -8,43 +8,42 @@ related_triggers:
   - assist_satellite.processing
   - assist_satellite.idle
 ---
+**Satellite started responding**（卫星开始响应）触发器会在一颗或多颗 Assist 卫星 {% term entities %} 转换到 responding（响应中）状态时触发。只要卫星开始播放文本转语音回复，就会立即发生这种情况。
 
-The **Satellite started responding** trigger fires when one or more Assist satellite {% term entities %} transition to the responding state. This happens as soon as the satellite begins playing back the text-to-speech response.
-
-Use it to automate actions that should happen while the satellite is speaking. For example, create an automation to dim lights slightly to create a clear audio focus in the room, to pause background music during the response so the spoken answer is easy to hear, or to activate an LED ring that signals the household that the assistant is currently speaking.
+使用它可以将卫星说话期间应执行的动作自动化。例如，创建一个自动化来稍微调暗灯光，以便在房间中营造清晰的音频焦点；在回复期间暂停背景音乐，使语音回答更容易听清；或者激活 LED 灯环，让家人知道助手当前正在说话。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Satellite started responding**.
-5. Select **Add target** and pick the Assist satellite you want to watch. You can also select an area, a floor, a device, or a label, as described in [Targets](#targets).
-6. Under **Trigger when**, pick **Each**, **First**, or **All** to control how the trigger behaves when multiple satellites are targeted, as described in [Behavior](#behavior-with-multiple-targets).
-7. Under **For at least**, you can set how long the satellite must keep reporting the responding state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化，或者选择 **创建自动化** > **创建新自动化**。
+3. 在 **当** 部分，选择 **添加触发器**。
+4. 在搜索框中搜索并选择 **卫星开始响应**（Satellite started responding）。
+5. 选择 **添加目标**，然后选择你想要监视的 Assist 卫星。你也可以选择区域、楼层、设备或标签，如[目标](#targets)中所述。
+6. 在 **触发时机** 下，选择 **每个**、**首个** 或 **全部**，以控制以多颗卫星为目标时触发器的行为方式，如[行为](#behavior-with-multiple-targets)中所述。
+7. 在 **至少持续** 下，你可以设置卫星必须持续报告 responding 状态多长时间，触发器才会触发。将其保留为零可立即触发。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Trigger when:
   description: |
-    When multiple Assist satellites are targeted, controls when the trigger fires:
+    当以多颗 Assist 卫星为目标时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted satellite starts responding.
-    - **First**: fires only when the first satellite in the group starts responding.
-    - **All**: fires only after every targeted satellite is in the responding state.
+    - **每个**（默认）：任何一颗目标卫星开始响应时都会触发。
+    - **首个**：仅当组中的第一颗卫星开始响应时触发。
+    - **全部**：仅在所有目标卫星都处于 responding 状态后才触发。
   required: false
 For at least:
-  description: How long the satellite or satellites must keep reporting the responding state before the trigger fires. The default is zero (fires immediately).
+  description: 卫星必须持续报告 responding 状态多长时间，触发器才会触发。默认为零（立即触发）。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `assist_satellite.responding`. A basic example looks like this:
+在 YAML 中，此触发器写作 `assist_satellite.responding`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -53,24 +52,24 @@ trigger: |
     entity_id: assist_satellite.living_room
 {% endexample %}
 
-This fires every time `assist_satellite.living_room` starts playing back a response.
+每当 `assist_satellite.living_room` 开始播放回复时，此触发器都会触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 behavior:
   description: |
-    When multiple Assist satellites are targeted, controls when the trigger fires:
+    当以多颗 Assist 卫星为目标时，控制触发器何时触发：
 
-    - `each`: fires every time any targeted satellite starts responding.
-    - `first`: fires only when the first satellite starts responding.
-    - `all`: fires only after every targeted satellite is in the responding state.
+    - `each`：任何一颗目标卫星开始响应时都会触发。
+    - `first`：仅当第一颗卫星开始响应时触发。
+    - `all`：仅在所有目标卫星都处于 responding 状态后才触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the satellite or satellites must keep reporting the responding state before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    卫星必须持续报告 responding 状态多长时间，触发器才会触发。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -80,25 +79,24 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
-
-- This trigger fires as soon as text-to-speech playback begins. When the playback is complete, the entity returns to the idle state.
-- If a satellite gets stuck in the **Responding** state, which can happen after a network glitch or a TTS error, this trigger combined with the **For at least** option and a follow-up notification can help you detect it early.
-- For local TTS engines such as Piper, the **Responding** state is typically very short (under two seconds for brief replies). Cloud TTS may take longer depending on network conditions. Prefer local TTS to minimize response latency and reduce unnecessary cloud energy use.
-- Satellites that have the **Unavailable** or **Unknown** state are skipped in the evaluation of multi-target behavior.
+## 温馨提示
+- 一旦文本转语音播放开始，此触发器就会立即触发。播放完成后，实体会恢复到空闲状态。
+- 如果卫星设备卡在**应答中**状态（网络故障或 TTS 错误后可能会出现这种情况），将此触发器与**至少持续**选项以及后续通知结合使用，可以帮助您及早发现该问题。
+- 对于 Piper 等本地 TTS 引擎，**应答中**状态通常非常短暂（简短回复不到两秒）。云端 TTS 可能会因网络状况而耗时更长。建议优先使用本地 TTS，以尽量降低响应延迟，并减少不必要的云端能耗。
+- 处于**不可用**或**未知**状态的卫星设备在评估多目标行为时会被跳过。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: lower music volume while the satellite responds to save listening energy
+### 自动化：在卫星设备应答时调低音乐音量以节省聆听能耗
 
-When a satellite starts responding, this automation lowers the volume of any music playing in the same area to avoid having to run the TTS at a higher volume. When the satellite goes back to idle, the music returns to its original volume. This avoids the noisy pattern of raising TTS volume to compete with background audio.
+当卫星设备开始应答时，此自动化会调低同一区域内正在播放的音乐的音量，从而避免必须以更高的音量运行 TTS。当卫星设备恢复空闲时，音乐会恢复到原来的音量。这避免了通过提高 TTS 音量来与背景音频竞争的嘈杂模式。
 
-- **Trigger**: Satellite started responding
-  - **Target**: Living room Assist satellite
-- **Action**: Set media player volume (to 20%)
-  - **Target**: Living room speaker
+- **触发器**：卫星设备开始应答
+  - **目标**：客厅 Assist 卫星设备
+- **动作**：设置媒体播放器音量（至 20%）
+  - **目标**：客厅音箱
 
 {% details "YAML example for lowering music volume while the satellite responds" %}
 

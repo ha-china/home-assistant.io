@@ -1,0 +1,2 @@
+2/4 file(s) still to translate (rest already Chinese or missing)
+translated: source/_includes/getting-started/next_step.html (8s, 425.1/h, 1/2)

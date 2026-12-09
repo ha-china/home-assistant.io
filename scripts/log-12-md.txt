@@ -1,0 +1,17 @@
+6/6 file(s) still to translate (rest already Chinese or missing)
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{%"
+    2nd attempt: [12,65,9,6,15,7,4]
+round 1 failed (source/_integrations/signal_messenger.markdown), retrying
+    2nd attempt: [45,83,24,14,0,27,3]
+round 1 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 集成使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-res"

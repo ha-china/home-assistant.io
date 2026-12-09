@@ -1,0 +1,3 @@
+source/_docs/configuration/splitting_configuration.markdown
+source/_docs/configuration/splitting_configuration.markdown
+source/_docs/configuration/splitting_configuration.markdown

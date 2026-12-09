@@ -1,0 +1,77 @@
+6/6 file(s) still to translate (rest already Chinese or missing)
+HTTP 429: {"error":{"message":"Upstream rate limit exceeded, please retry later","type":"rate_limit_error"}} (source/_triggers/assist_satellite.responding.markdown, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_triggers/assist_satellite.responding.markdown, round 2)
+curl: (52) Empty reply from server
+ (source/_triggers/assist_satellite.processing.markdown, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_triggers/assist_satellite.processing.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_triggers/assist_satellite.responding.markdown, round 3)
+deferred to queue end after 3 rounds (source/_triggers/assist_satellite.responding.markdown)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_triggers/assist_satellite.idle.markdown, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_triggers/assist_satellite.idle.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_triggers/assist_satellite.processing.markdown, round 3)
+deferred to queue end after 3 rounds (source/_triggers/assist_satellite.processing.markdown)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_integrations/signal_messenger.markdown, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_integrations/signal_messenger.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_triggers/assist_satellite.idle.markdown, round 3)
+deferred to queue end after 3 rounds (source/_triggers/assist_satellite.idle.markdown)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_integrations/signal_messenger.markdown, round 3)
+deferred to queue end after 3 rounds (source/_integrations/signal_messenger.markdown)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2026-09-02-release-20269.markdown, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_posts/2026-09-02-release-20269.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 3)
+deferred to queue end after 3 rounds (source/_docs/configuration/splitting_configuration.markdown)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_triggers/assist_satellite.responding.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.responding.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2026-09-02-release-20269.markdown, round 3)
+deferred to queue end after 3 rounds (source/_posts/2026-09-02-release-20269.markdown)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.responding.markdown, round 3)
+deferred to queue end after 3 rounds (source/_triggers/assist_satellite.responding.markdown)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.processing.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.idle.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.processing.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_triggers/assist_satellite.processing.markdown, round 3)
+deferred to queue end after 3 rounds (source/_triggers/assist_satellite.processing.markdown)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_integrations/signal_messenger.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.idle.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_integrations/signal_messenger.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.idle.markdown, round 3)
+deferred to queue end after 3 rounds (source/_triggers/assist_satellite.idle.markdown)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 3)
+deferred to queue end after 3 rounds (source/_integrations/signal_messenger.markdown)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分成更小、更聚焦的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 2 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 3)
+deferred to queue end after 3 rounds (source/_docs/configuration/splitting_configuration.markdown)
+translated: source/_triggers/assist_satellite.responding.markdown (370s, 1.0/h, 1/17)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2026-09-02-release-20269.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.processing.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.processing.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.processing.markdown, round 3)
+deferred to queue end after 3 rounds (source/_triggers/assist_satellite.processing.markdown)
+empty content from model (source/_triggers/assist_satellite.idle.markdown, round 1)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2026-09-02-release-20269.markdown, round 2)
+empty content from model (source/_triggers/assist_satellite.idle.markdown, round 2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_triggers/assist_satellite.idle.markdown, round 3)
+deferred to queue end after 3 rounds (source/_triggers/assist_satellite.idle.markdown)
+translated: source/_integrations/signal_messenger.markdown (134s, 1.2/h, 2/19)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_posts/2026-09-02-release-20269.markdown, round 3)
+deferred to queue end after 3 rounds (source/_posts/2026-09-02-release-20269.markdown)
+translated: source/_triggers/assist_satellite.processing.markdown (50s, 1.8/h, 3/20)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+translated: source/_triggers/assist_satellite.idle.markdown (62s, 2.3/h, 4/20)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 1 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件会随着时间推移变得庞大。您可以使用 `!include` 指令将其拆分为多个更小、更专注的文件。\n\n{%"

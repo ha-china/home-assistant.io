@@ -1,0 +1,452 @@
+6/6 file(s) still to translate (rest already Chinese or missing)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 1 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+empty content from model (source/_integrations/signal_messenger.markdown, round 1)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 2)
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+empty content from model (source/_integrations/signal_messenger.markdown, round 2)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 3 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+empty content from model (source/_integrations/signal_messenger.markdown, round 3)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 4)
+empty content from model (source/_integrations/signal_messenger.markdown, round 4)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 5 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+empty content from model (source/_integrations/signal_messenger.markdown, round 5)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+empty content from model (source/_integrations/signal_messenger.markdown, round 6)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 6 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 7 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 7)
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+curl: (52) Empty reply from server
+ (source/_integrations/signal_messenger.markdown, round 8)
+curl: (52) Empty reply from server
+ (source/_docs/configuration/splitting_configuration.markdown, round 8)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21015 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 9)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21021 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 9)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21038 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 10)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21048 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 10)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21047 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 11)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21037 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 11)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21024 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 12)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21033 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 12)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21038 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 13)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21046 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 13)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21022 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 14)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21046 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 14)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21043 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 15)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21047 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 15)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21029 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 16)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21032 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 16)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21048 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 17)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21052 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 17)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21035 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 18)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21047 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 18)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21036 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 19)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21051 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 19)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21036 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 20)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21051 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 20)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21047 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 21)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21064 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 21)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21035 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 22)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21067 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 22)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21040 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 23)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21028 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 23)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21043 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 24)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21041 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 24)
+curl: (7) Failed to connect to 172.16.1.126 port 18080 after 2533 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 25)
+curl: (7) Failed to connect to 172.16.1.126 port 18080 after 2532 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 25)
+curl: (7) Failed to connect to 172.16.1.126 port 18080 after 2035 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 26)
+curl: (7) Failed to connect to 172.16.1.126 port 18080 after 2041 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 26)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21042 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 27)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21041 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 27)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21029 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 28)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21030 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 28)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21037 ms: Could not connect to server
+ (source/_integrations/signal_messenger.markdown, round 29)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21043 ms: Could not connect to server
+ (source/_docs/configuration/splitting_configuration.markdown, round 29)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 30 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+empty content from model (source/_integrations/signal_messenger.markdown, round 30)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 31)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 31)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得很大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{%"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 32)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 32 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 33)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为多个更小、更专注的文件。"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 33 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+empty content from model (source/_integrations/signal_messenger.markdown, round 34)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 34)
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+empty content from model (source/_integrations/signal_messenger.markdown, round 35)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 35 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小的、专注于特定功能的"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 36 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 36)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、内容更集中的文件。"
+empty content from model (source/_integrations/signal_messenger.markdown, round 37)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 37 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+empty content from model (source/_integrations/signal_messenger.markdown, round 38)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 38 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 39)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 39)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 40)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 40)
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 41)
+empty content from model (source/_integrations/signal_messenger.markdown, round 41)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得很大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{%"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 42)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 42 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+empty content from model (source/_integrations/signal_messenger.markdown, round 43)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{%"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 43 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 44)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 44 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 45)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 45 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 46)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 47)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 46 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 48)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 47 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 49)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 48 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+6/6 file(s) still to translate (rest already Chinese or missing)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_integrations/signal_messenger.markdown, round 1)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_integrations/signal_messenger.markdown, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 3)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/_integrations/signal_messenger.markdown, round 3)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 4 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+empty content from model (source/_integrations/signal_messenger.markdown, round 4)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果你使用 YAML 配置 Home Assistant，你的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。你可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 5 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 5)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 6 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+empty content from model (source/_integrations/signal_messenger.markdown, round 6)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得非常庞大。您可以使用 `!include` 指令将其拆分为更小、更聚焦的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 7 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 7)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更聚焦的文件。\n\n"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 8)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 8 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 9)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更集中的文件。\n\n"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 9)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 10)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 10)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 11)
+empty content from model (source/_integrations/signal_messenger.markdown, round 12)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 11)
+empty content from model (source/_integrations/signal_messenger.markdown, round 13)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移而变得很大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 12 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+empty content from model (source/_integrations/signal_messenger.markdown, round 14)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得非常庞大。您可以使用 `!include` 指令将其拆分为多个更小、更专注的文件。"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 13 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 15)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 14 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 16)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+empty content from model (source/_integrations/signal_messenger.markdown, round 17)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 15 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 16 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+    2nd attempt: [12,65,9,6,15,7,4]
+round 18 failed (source/_integrations/signal_messenger.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 17)
+empty content from model (source/_integrations/signal_messenger.markdown, round 19)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得很大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{%"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 18 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 20)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 19 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 21)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得很大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n{%"
+empty content from model (source/_integrations/signal_messenger.markdown, round 22)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 20 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 23)
+    2nd attempt: [45,83,24,14,0,27,3]
+round 21 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 24)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为多个更小、更专注的文件。"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 22 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 25)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得非常庞大。您可以使用 `!include` 指令将其拆分为更小、职责单一的文件。\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 23 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_integrations/signal_messenger.markdown, round 26)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得越来越大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 24 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+empty content from model (source/_integrations/signal_messenger.markdown, round 27)
+  fingerprint source/_docs/configuration/splitting_configuration.markdown
+    source:      [54,65,24,14,0,27,3]
+    1st attempt: [45,83,24,14,0,27,3]
+    1st head:    "如果您使用 YAML 配置 Home Assistant，您的 {% term \"`configuration.yaml`\" %} 文件可能会随着时间推移变得非常庞大。您可以使用 `!include` 指令将其拆分为更小、更专注的文件。\n\n"
+    2nd attempt: [45,83,24,14,0,27,3]
+round 25 failed (source/_docs/configuration/splitting_configuration.markdown), retrying
+  fingerprint source/_integrations/signal_messenger.markdown
+    source:      [13,63,9,6,15,7,4]
+    1st attempt: [12,65,9,6,15,7,4]
+    1st head:    "**Signal Messenger** {% term integration %} 使用 [Signal Messenger REST API](https://github.com/bbernhard/signal-cli-rest-"
+empty content from model (source/_integrations/signal_messenger.markdown, round 28)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/_docs/configuration/splitting_configuration.markdown, round 26)
+empty content from model (source/_integrations/signal_messenger.markdown, round 29)

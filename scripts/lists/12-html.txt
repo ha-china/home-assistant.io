@@ -1,0 +1,4 @@
+source/_includes/getting-started/next_step.html
+source/voice-pe/index.html
+source/what-the-heck/components/_hero-background.html
+source/what-the-heck/components/_sea-background.html

@@ -1,0 +1,119 @@
+2/4 file(s) still to translate (rest already Chinese or missing)
+translated: source/_includes/getting-started/next_step.html (5s, 664.8/h, 1/2)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 1)
+  fingerprint source/voice-pe/index.html
+    source:      [783,1,3,931]
+    1st attempt: [783,1,3,943]
+    1st head:    "<link rel=\"preload\" fetchpriority=\"high\" as=\"image\" href=\"/images/voice-pe/gradient.webp\" type=\"image/webp\">\n<link rel=\""
+empty content from model (source/voice-pe/index.html, round 2)
+empty content from model (source/voice-pe/index.html, round 3)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 4)
+empty content from model (source/voice-pe/index.html, round 5)
+curl: (52) Empty reply from server
+ (source/voice-pe/index.html, round 6)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21043 ms: Could not connect to server
+ (source/voice-pe/index.html, round 7)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21038 ms: Could not connect to server
+ (source/voice-pe/index.html, round 8)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21027 ms: Could not connect to server
+ (source/voice-pe/index.html, round 9)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21021 ms: Could not connect to server
+ (source/voice-pe/index.html, round 10)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21036 ms: Could not connect to server
+ (source/voice-pe/index.html, round 11)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21044 ms: Could not connect to server
+ (source/voice-pe/index.html, round 12)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21044 ms: Could not connect to server
+ (source/voice-pe/index.html, round 13)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21033 ms: Could not connect to server
+ (source/voice-pe/index.html, round 14)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21045 ms: Could not connect to server
+ (source/voice-pe/index.html, round 15)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21043 ms: Could not connect to server
+ (source/voice-pe/index.html, round 16)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21034 ms: Could not connect to server
+ (source/voice-pe/index.html, round 17)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21046 ms: Could not connect to server
+ (source/voice-pe/index.html, round 18)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21040 ms: Could not connect to server
+ (source/voice-pe/index.html, round 19)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21034 ms: Could not connect to server
+ (source/voice-pe/index.html, round 20)
+curl: (7) Failed to connect to 172.16.1.126 port 18080 after 0 ms: Could not connect to server
+ (source/voice-pe/index.html, round 21)
+curl: (7) Failed to connect to 172.16.1.126 port 18080 after 0 ms: Could not connect to server
+ (source/voice-pe/index.html, round 22)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21050 ms: Could not connect to server
+ (source/voice-pe/index.html, round 23)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21031 ms: Could not connect to server
+ (source/voice-pe/index.html, round 24)
+curl: (7) Failed to connect to 172.16.1.126 port 18080 after 2043 ms: Could not connect to server
+ (source/voice-pe/index.html, round 25)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21038 ms: Could not connect to server
+ (source/voice-pe/index.html, round 26)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21057 ms: Could not connect to server
+ (source/voice-pe/index.html, round 27)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21032 ms: Could not connect to server
+ (source/voice-pe/index.html, round 28)
+curl: (7) Failed to connect to 172.16.1.126 port 18080 after 2049 ms: Could not connect to server
+ (source/voice-pe/index.html, round 29)
+empty content from model (source/voice-pe/index.html, round 30)
+empty content from model (source/voice-pe/index.html, round 31)
+curl: (28) Failed to connect to 172.16.1.126 port 18080 after 21041 ms: Could not connect to server
+ (source/voice-pe/index.html, round 32)
+  fingerprint source/voice-pe/index.html
+    source:      [783,1,3,931]
+    1st attempt: [783,1,3,944]
+    1st head:    "<link rel=\"preload\" fetchpriority=\"high\" as=\"image\" href=\"/images/voice-pe/gradient.webp\" type=\"image/webp\">\n<link rel=\""
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 33)
+empty content from model (source/voice-pe/index.html, round 34)
+empty content from model (source/voice-pe/index.html, round 35)
+empty content from model (source/voice-pe/index.html, round 36)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 37)
+empty content from model (source/voice-pe/index.html, round 38)
+empty content from model (source/voice-pe/index.html, round 39)
+empty content from model (source/voice-pe/index.html, round 40)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 41)
+empty content from model (source/voice-pe/index.html, round 42)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 43)
+curl: (56) Recv failure: Connection was reset
+ (source/voice-pe/index.html, round 44)
+  fingerprint source/voice-pe/index.html
+    source:      [783,1,3,931]
+    1st attempt: [783,1,3,943]
+    1st head:    "<link rel=\"preload\" fetchpriority=\"high\" as=\"image\" href=\"/images/voice-pe/gradient.webp\" type=\"image/webp\">\n<link rel=\""
+2/4 file(s) still to translate (rest already Chinese or missing)
+HTTP 429: {"error":{"message":"Upstream rate limit exceeded, please retry later","type":"rate_limit_error"}} (source/voice-pe/index.html, round 1)
+translated: source/_includes/getting-started/next_step.html (15s, 237.0/h, 1/2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/voice-pe/index.html, round 2)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/voice-pe/index.html, round 3)
+HTTP 503: {"error":{"message":"Service temporarily unavailable","type":"api_error"}} (source/voice-pe/index.html, round 4)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 5)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 6)
+empty content from model (source/voice-pe/index.html, round 7)
+empty content from model (source/voice-pe/index.html, round 8)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 9)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 10)
+empty content from model (source/voice-pe/index.html, round 11)
+HTTP 502: {"error":{"message":"Upstream service temporarily unavailable","type":"upstream_error"}} (source/voice-pe/index.html, round 12)
+empty content from model (source/voice-pe/index.html, round 13)
+  fingerprint source/voice-pe/index.html
+    source:      [783,1,3,931]
+    1st attempt: [783,1,3,943]
+    1st head:    "<link rel=\"preload\" fetchpriority=\"high\" as=\"image\" href=\"/images/voice-pe/gradient.webp\" type=\"image/webp\">\n<link rel=\""
+empty content from model (source/voice-pe/index.html, round 14)
+  fingerprint source/voice-pe/index.html
+    source:      [783,1,3,931]
+    1st attempt: [783,1,3,943]
+    1st head:    "<link rel=\"preload\" fetchpriority=\"high\" as=\"image\" href=\"/images/voice-pe/gradient.webp\" type=\"image/webp\">\n<link rel=\""
+    2nd attempt: [783,1,3,943]
+round 15 failed (source/voice-pe/index.html), retrying
+empty content from model (source/voice-pe/index.html, round 16)
+empty content from model (source/voice-pe/index.html, round 17)
+empty content from model (source/voice-pe/index.html, round 18)
+empty content from model (source/voice-pe/index.html, round 19)
+  fingerprint source/voice-pe/index.html
+    source:      [783,1,3,931]
+    1st attempt: [783,1,3,943]
+    1st head:    "<link rel=\"preload\" fetchpriority=\"high\" as=\"image\" href=\"/images/voice-pe/gradient.webp\" type=\"image/webp\">\n<link rel=\""
+empty content from model (source/voice-pe/index.html, round 20)

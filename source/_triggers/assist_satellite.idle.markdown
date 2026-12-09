@@ -8,43 +8,42 @@ related_triggers:
   - assist_satellite.processing
   - assist_satellite.responding
 ---
+**卫星变为空闲**触发器在一个或多个 Assist 卫星 {% term entities %} 返回到空闲状态时触发。这发生在语音管道运行完全结束之后：唤醒词已被检测到，命令已被听取、处理，并且语音回复已播放完毕。
 
-The **Satellite became idle** trigger fires when one or more Assist satellite {% term entities %} return to the idle state. This happens after a voice pipeline run is fully complete: the wake word was detected, the command was listened to, processed, and the spoken response has finished playing.
-
-Use it to automate clean-up or reset actions after each voice interaction. For example, create an automation to restore media volume that was lowered during the response, to turn off indicator lights that were switched on when listening began, to resume a paused media player, or to log the end of each voice session as part of an energy and resource monitoring routine.
+使用它可以在每次语音交互后自动执行清理或重置操作。例如，创建一个自动化来恢复在回复期间被调低的媒体音量、关闭在开始聆听时被打开的指示灯、让已暂停的媒体播放器恢复播放，或者记录每次语音会话的结束，作为能源与资源监控例程的一部分。
 
 {% include triggers/ui_header.md %}
 
-To use this trigger in an automation:
+要在自动化中使用此触发器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. From the search box, search for and select **Satellite became idle**.
-5. Select **Add target** and pick the Assist satellite you want to watch. You can also select an area, a floor, a device, or a label, as described in [Targets](#targets).
-6. Under **Trigger when**, pick **Each**, **First**, or **All** to control how the trigger behaves when multiple satellites are targeted, as described in [Behavior](#behavior-with-multiple-targets).
-7. Under **For at least**, you can set how long the satellite must keep reporting the idle state before the trigger fires. Leave it at zero to fire immediately.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在**当**部分，选择**添加触发器**。
+4. 在搜索框中搜索并选择**卫星变为空闲**。
+5. 选择**添加目标**，然后选择你想要监视的 Assist 卫星。你也可以选择区域、楼层、设备或标签，如[目标](#targets)中所述。
+6. 在**触发时机**下，选择**每个**、**第一个**或**全部**，以控制当多个卫星被设为目标时触发器的行为方式，如[行为](#behavior-with-multiple-targets)中所述。
+7. 在**至少持续**下，你可以设置卫星必须持续报告空闲状态多长时间，触发器才会触发。将其保持为零可立即触发。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Trigger when:
+触发时机:
   description: |
-    When multiple Assist satellites are targeted, controls when the trigger fires:
+    当目标为多个 Assist 卫星时，控制触发器何时触发：
 
-    - **Each** (default): fires every time any targeted satellite returns to idle.
-    - **First**: fires only when the first satellite in the group returns to idle.
-    - **All**: fires only after every targeted satellite is back in the idle state.
+    - **每个**（默认）：每当任一目标卫星返回到空闲状态时触发。
+    - **第一个**：仅当组中的第一个卫星返回到空闲状态时触发。
+    - **全部**：仅在所有目标卫星都回到空闲状态后才触发。
   required: false
-For at least:
-  description: How long the satellite or satellites must keep reporting the idle state before the trigger fires. The default is zero (fires immediately). Use a short duration such as five seconds to avoid triggering on momentary idle flickers between pipeline stages.
+至少持续:
+  description: 卫星必须持续报告空闲状态多长时间，触发器才会触发。默认为零（立即触发）。使用较短的时间（例如五秒）可避免在管道各阶段之间出现短暂的空闲波动时触发。
   required: false
 {% endoptions_ui %}
 
 {% include triggers/yaml_header.md %}
 
-In YAML, refer to this trigger as `assist_satellite.idle`. A basic example looks like this:
+在 YAML 中，此触发器写作 `assist_satellite.idle`。一个基本示例如下：
 
 {% example %}
 trigger: |
@@ -55,24 +54,23 @@ trigger: |
     for: "00:00:02"
 {% endexample %}
 
-This fires two seconds after `assist_satellite.living_room` returns to the idle state.
+这会在 `assist_satellite.living_room` 返回到空闲状态两秒后触发。
 
-### Options in YAML
-
+### YAML 中的选项
 {% options_yaml %}
 behavior:
   description: |
-    When multiple Assist satellites are targeted, controls when the trigger fires:
+    当以多个 Assist 卫星为目标时，控制触发器何时触发：
 
-    - `each`: fires every time any targeted satellite returns to idle.
-    - `first`: fires only when the first satellite returns to idle.
-    - `all`: fires only after every targeted satellite is back in the idle state.
+    - `each`：每次任何一颗目标卫星返回空闲状态时都会触发。
+    - `first`：仅在第一颗卫星返回空闲状态时触发。
+    - `all`：仅在每颗目标卫星都回到空闲状态后才触发。
   required: false
   type: string
   default: each
 for:
   description: |
-    How long the satellite or satellites must keep reporting the idle state before the trigger fires. Accepts a duration string in `HH:MM:SS` format or a time period mapping in hours, minutes and seconds. For a list of all accepted formats, refer to [Durations in automations and scripts](/docs/automation/durations/).
+    在触发器触发之前，卫星必须持续报告空闲状态的时长。接受 `HH:MM:SS` 格式的时长字符串，或以小时、分钟和秒表示的时间段映射。有关所有可接受格式的列表，请参阅[自动化和脚本中的时长](/docs/automation/durations/)。
   required: false
   type: [string, integer, map]
   default: "00:00:00"
@@ -82,26 +80,26 @@ for:
 
 {% include triggers/behavior.md %}
 
-## Good to know
+## 注意事项
 
-- Home Assistant also fires this trigger on startup for satellites that are already in the idle state, as their state is loaded from storage. Use the **For at least** option to filter out these startup events if needed.
-- You can also use the **For at least** option to add a small delay (for example, two to five seconds) before running follow-up actions. This avoids race conditions where an action fires before the satellite has fully settled. This is especially useful when restoring media playback.
-- This trigger combined with the **Satellite started listening** trigger forms a natural bracket around a complete voice session, which is useful for logging session duration or computing the energy cost of each pipeline run.
-- Satellites that have the **Unavailable** or **Unknown** state are skipped in the evaluation of multi-target behavior.
+- 对于已处于空闲状态的卫星，Home Assistant 在启动时也会触发此触发器，因为它们的状态是从存储中加载的。如有需要，可以使用**至少持续**选项过滤掉这些启动事件。
+- 您还可以使用**至少持续**选项在运行后续动作之前添加一小段延迟（例如，两到五秒）。这可以避免动作在卫星完全稳定之前就触发的竞态条件。这在恢复媒体播放时尤其有用。
+- 此触发器与**卫星开始聆听**触发器相结合，恰好界定了完整语音会话的起止，这对于记录会话时长或计算每次流水线运行的能耗非常有用。
+- 处于**不可用**或**未知**状态的卫星在评估多目标行为时会被跳过。
 
 {% include triggers/try_it.md %}
 
 {% include triggers/more_examples.md %}
 
-### Automation: resume paused media after the satellite finishes responding
+### 自动化：卫星完成应答后恢复暂停的媒体
 
-When a satellite returns to idle after a voice interaction, this automation resumes any media player that was paused when listening began. This restores your listening session automatically, eliminating the need to manually restart playback and ensuring media player is not left paused, forgotten and consuming standby power.
+当卫星在语音交互后返回空闲状态时，此自动化会恢复在开始聆听时被暂停的任何媒体播放器。这会自动恢复您的聆听会话，无需手动重新开始播放，并确保媒体播放器不会因被遗忘而停留在暂停状态、持续消耗待机电量。
 
-- **Trigger**: Satellite became idle
-  - **Target**: Living room Assist satellite
-  - **For at least**: 00:00:02
-- **Action**: Play media
-  - **Target**: Living room speaker
+- **触发器**：卫星变为空闲
+  - **目标**：客厅 Assist 卫星
+  - **至少持续**：00:00:02
+- **动作**：播放媒体
+  - **目标**：客厅音箱
 
 {% details "YAML example for resuming media after the satellite returns to idle" %}
 

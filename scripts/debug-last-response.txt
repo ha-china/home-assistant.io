@@ -1,81 +1,72 @@
 === system ===
 You translate Home Assistant documentation from English into Simplified Chinese (zh-Hans). Return ONLY the translated text — never explanations, never a code fence around the whole output.
 
-The text contains protected placeholder tokens shaped like [[0]], [[1]], [[42]]. Each token stands for a fragment (a URL, a link target, a Liquid tag, an HTML tag, or an inline code span) that MUST stay byte-identical:
-- Copy every [[number]] token exactly as it is: never translate it, never remove it, never merge two tokens, never move it out of its sentence.
-- Translate the prose around the tokens naturally: "See [[7]] for details" becomes "详见 [[7]]"。
+The text contains protected placeholder tokens shaped like ZQ0QZ, ZQ1QZ, ZQ42QZ. Each token stands for a fragment (a URL, a link target, a Liquid tag, an HTML tag, or an inline code span) that MUST stay byte-identical:
+- Copy every ZQ...QZ token exactly as it is: never translate it, never remove it, never merge two tokens, never move it out of its sentence.
+- Translate the prose around the tokens naturally: "See ZQ7QZ for details" becomes "详见 ZQ7QZ"。
 
 Rules:
 1. Translate visible prose only: paragraphs, list items, table cells, heading text, blockquotes.
 2. Keep the Markdown structure identical: same headings in the same order, same list/table/paragraph structure, same blank-line rhythm. Never merge, split, add or drop lines or elements.
-3. A line holding only a token like ZZCODEBLOCK3ZZ represents a whole fenced code block: keep it alone on its own line, in the same position.
+3. A line holding only a token like ZZCODEBLOCK3ZZ represents a whole fenced code block: keep it alone on its own line, in the same position. Never wrap such a token in backticks or bold, never merge it into a paragraph, never put text on that line.
 4. Terminology (use consistently): entity 实体, device 设备, service 服务, state 状态, automation 自动化, script 脚本, scene 场景, area 区域, helper 辅助元素, blueprint 蓝图, dashboard 仪表盘, integration 集成, trigger 触发器, condition 条件, action 动作, add-on 附加组件, zone 地理位置区域. Keep "Supervisor" in English.
 5. Keep brand, product and file names in English: Home Assistant, ESPHome, Zigbee, Z-Wave, Matter, Raspberry Pi, Docker, Python, YAML, ...
 6. Use full-width Chinese punctuation（，。：；）. Never invent, drop, merge or split content.
+
+You receive part 3 of 3 of one file ("source/_docs/configuration/splitting_configuration.markdown"). Translate this part fully, from beginning to end, exactly as you would if it were the whole file. Output only the translation of this part, no preamble.
+Your previous translation did not preserve the structure exactly: copy every [[number]] placeholder token unchanged, keep every heading, list, table, paragraph and line one-to-one with the source, translate only the prose, and never merge, split, add or drop elements.
 === user ===
-Translate this file (source/_docs/configuration/splitting_configuration.markdown). Translate the ENTIRE text from beginning to end; never stop early.
---- Your previous translation did not preserve the structure exactly: copy every [[number]] placeholder token unchanged, keep every heading, list, table, paragraph and line one-to-one with the source, translate only the prose, and never merge, split, add or drop elements.
---- SOURCE ---
 
-If you configure Home Assistant using YAML, your [[6]] file can grow large over time. You can split it into smaller, focused files using the [[10]] directive.
+ZQ67QZ
 
-[[7]]
-Most Home Assistant features are configured through the UI and don't require editing the [[11]] at all. This page is for you if you use YAML-based configuration and want to keep your files organized.
-[[8]]
+ZZCODEBLOCK19ZZ
 
-Read on to learn how configuration files can be structured.
+can be turned into:
 
-## How splitting works
+ZQ68QZ
 
-The [[12]] file stays in place when you split it. You move parts of its content into separate files and reference them with the YAML tag [[13]]. Use this tag where YAML expects a value, like the value of a key. The most common use for [[14]] is as the value for a top-level key such as [[15]] or [[16]].
+ZZCODEBLOCK20ZZ
 
-A fresh [[17]] includes several entries that should not be removed:
+ZQ69QZ
 
-ZZCODEBLOCK0ZZ
+ZZCODEBLOCK21ZZ
 
-If you have added customizations or packages, there may also be a [[18]] key. Any [[19]] statements under it, such as for [[20]] or [[21]], should stay nested inside it.
+When using ZQ70QZ, you must include a list in each file (each list item is denoted with a hyphen (ZQ71QZ)). Each file may contain one or more entries.
 
-The included file must contain valid YAML for the location where it is included. Do not repeat the parent key inside the included file, and do not indent the entire included file to match the indentation level in [[22]].
+### Example: ZQ72QZ
 
-For example, if [[23]] contains:
+ZQ73QZ
 
-ZZCODEBLOCK1ZZ
+ZZCODEBLOCK22ZZ
 
-Then [[24]] contains only the entries that belong under [[25]]:
+can be turned into:
 
-ZZCODEBLOCK2ZZ
+ZQ74QZ
 
-You can apply the same pattern to any integration:
+ZZCODEBLOCK23ZZ
 
-ZZCODEBLOCK3ZZ
+ZQ75QZ
 
-Give files names that match their purpose, so they are easier to find and maintain.
+ZZCODEBLOCK24ZZ
 
-Nesting [[26]] statements also works. A file that is itself included can use [[27]] to pull in further files.
+ZQ76QZ
 
-### Indentation
+ZZCODEBLOCK25ZZ
 
-Home Assistant configuration files use YAML, where indentation is significant. Always use 2 spaces per level.
+### Example: Combine ZQ77QZ with ZQ78QZ
 
-As a general rule:
+Do you want to split your automations, while still being able to create them in ZQ9QZ? Here is how you can do that for automations.
 
-- Top-level keys (like [[28]], [[29]], or [[30]]) are fully left-aligned with no indent.
-- Keys nested under a parent are indented 2 spaces.
-- List items ([[31]]) are indented to the correct level, followed by a single space before the value.
+Using labels like ZQ79QZ or ZQ80QZ allows for using multiple keys in the config:
 
-ZZCODEBLOCK4ZZ
+ZQ81QZ
 
-Incorrect indentation is one of the most common reasons a configuration file fails to load.
+ZZCODEBLOCK26ZZ
 
-### Comments
+## Configuration file examples for inspiration
 
-A [[32]] symbol marks a comment. Anything after it on that line is ignored by Home Assistant. Comments are useful for adding context or temporarily disabling a line without deleting it.
+Several community members have shared versions of their configurations without sensitive information, like API keys and passwords. You can see a [list of example configurations on GitHub](ZQ4QZ) or look for other examples on the [Home Assistant Discord](ZQ5QZ).
 
-ZZCODEBLOCK5ZZ
-
-### Multiple top-level keys
-
-Some integrations support multiple top-level keys, letting you split their configuration across several files. Each key must 
 
 === RAW RESPONSE ===
-{"id":"01a246637738e8fe955baf3777d6480d","object":"chat.completion","created":1796477253,"model":"tencent/Hunyuan-MT-7B","choices":[{"index":0,"message":{"role":"assistant","content":"如果你使用 YAML 来配置 Home Assistant，你的配置文件（通常扩展名为 `config.yaml`）可能会随着时间的推移而变得非常庞大。你可以使用 `split` 指令将其拆分成更小、更专注的文件，以便于管理和维护。\n\n**大多数 Home Assistant 的功能都是通过用户界面进行配置的，根本不需要修改配置文件本身。** 如果你使用基于 YAML 的配置方式，并希望保持文件结构的整洁，那么这个页面非常适合你。\n\n**继续阅读，了解如何对配置文件进行结构化处理。**\n\n**拆分配置文件的方法：**\n\n当你拆分配置文件时，原始文件本身不会被修改。你可以将文件的部分内容移动到单独的文件中，并使用 YAML 的 `include` 标签来引用这些新文件。`include` 标签应该放在需要插入配置值的地方（例如，键的值的位置）。`include` 标签最常见的用途是作为顶级键的值，比如 `config` 或 `automation`。\n\n一个新的配置文件应该包含一些不可删除的必要条目。\n\n如果你添加了自定义设置或第三方插件，文件中可能还会包含一个 `packages` 键。该键下的所有配置项（如 `services` 或 `scenes`）都应该保持嵌套结构。\n\n被包含的文件必须包含有效的 YAML 内容，并且不能重复父文件的键结构；同时，被包含文件的缩进级别也应与原始文件的缩进级别保持一致。\n\n**例如：** 如果 `config.yaml` 文件中包含以下内容：\n\n```yaml\n# 配置文件内容\n```\n\n那么你可以创建两个新的文件，分别包含 `config/services` 和 `config/automation`，这样每个配置部分都位于自己的文件中：\n\n```yaml\n# config/services.yaml\n```\n\n```yaml\n# config/automation.yaml\n```\n\n给文件起一个能够反映其用途的名称，这样会更便于查找和维护。\n\n**嵌套 `include` 语句也是可行的。** 一个被包含的文件也可以使用 `include` 来引入更多的文件。\n\n**关于缩进：** Home Assistant 的配置文件使用 YAML 格式，因此缩进非常重要。请始终遵循以下规则：\n- 顶级键（如 `config`、`services`、`automation` 等）不需要缩进。\n- 嵌套在父键下的键需要缩进两个空格。\n- 列表项需要按照正确的层次结构进行缩进，然后在值前加上一个空格。\n\n**错误的缩进是导致配置文件无法加载的常见原因之一。**\n\n**注释：** `#` 符号用于标记注释。注释中的内容会被 Home Assistant 忽略。注释可用于添加上下文信息，或者临时禁用某行功能而不删除该行。\n\n**某些集成支持多个顶级键，** 这允许你将它们的配置分散到多个文件中。每个顶级键都必须有唯一的名称。这适用于 IoT 领域的集成（如 Zigbee、Z-Wave 等），以及一些特定的 Home Assistant 组件。\n\n**如果某个集成不支持多个顶级键，可以使用 `packages` 来组织配置。**\n\n**示例：** 下面是一个使用多个顶级键的配置示例：\n\n```yaml\n# config.yaml\nconfig:\n  services:\n    my_service1:\n      ...\n    my_service2:\n      ...\n  automation:\n    myautomation1:\n      ...\n    myautomation2:\n      ...\n```\n\n在这个例子中，`services` 和 `automation` 都是顶级键，它们各自包含多个配置项。\n\n**配置文件还可以使用 `packages` 来进行组织，** 这可以将特定功能或房间的所有配置集中在一个文件中。\n\n**调试配置文件：** Home Assistant 提供了命令行工具（CLI）来帮助你查看配置文件的具体解析方式。不同类型的安装环境在相关文档中有相应的说明：\n- [操作系统相关配置](...)\n- [容器环境相关配置](...)\n\n**包含整个目录：** 你也可以使用特定的选项一次性包含整个目录。这些选项只会扫描具有特定扩展名（如 `.yaml`）的文件。注意：扩展名为 `.yaml2` 的文件会被忽略。\n\n你还可以使用 `include` 语句直接从其他文件中加载配置内容：\n- `list_files` 可以将目录中的所有文件内容作为列表返回。\n- `file_dict` 可以将目录内容作为字典返回。\n- `merge_files` 可以将目录中的所有文件内容合并成一个列表。\n- `merge_files_dict` 可以将目录中的文件内容合并成一个字典。\n\n这些功能支持递归调用。例如，`list_files` 会包含目录下的所有文件。\n\n**示例：** 下面是一个使用 `include` 的示例：\n\n```yaml\n# config.yaml\nconfig:\n  services:\n    my_service1:\n      ...\n  automation:\n    myautomation1:\n      ...\n```\n\n通过使用 `include`，你可以将 `my_service1` 的配置单独放在一个文件中，`myautomation1` 的配置放在另一个文件中：\n\n```yaml\n# config/services.yaml\nconfig:\n  services:\n    my_service1:\n      ...\n```\n\n```yaml\n# config/automation.yaml\nconfig:\n  automation:\n    myautomation1:\n      ...\n```\n\n**注意：** 当使用 `include` 时，每个被包含的文件中只能包含一个配置项。"},"finish_reason":"stop","logprobs":null}],"usage":{"prompt_tokens":2004,"completion_tokens":1121,"total_tokens":3125,"prompt_tokens_details":{"cached_tokens":416},"prompt_cache_hit_tokens":416,"prompt_cache_miss_tokens":1588},"system_fingerprint":""}
+{"id":"chatcmpl-5a8a182d-1b95-4411-b456-3814ca15953e","choices":[{"index":0,"message":{"content":"ZQ67QZ\n\nZZCODEBLOCK19ZZ\n\n可以转换为：\n\nZQ68QZ\n\nZZCODEBLOCK20ZZ\n\nZQ69QZ\n\nZZCODEBLOCK21ZZ\n\n使用 ZQ70QZ 时，每个文件中必须包含一个列表（每个列表项以连字符（ZQ71QZ）表示）。每个文件可以包含一个或多个条目。\n\n### 示例：ZQ72QZ\n\nZQ73QZ\n\nZZCODEBLOCK22ZZ\n\n可以转换为：\n\nZQ74QZ\n\nZZCODEBLOCK23ZZ\n\nZQ75QZ\n\nZZCODEBLOCK24ZZ\n\nZQ76QZ\n\nZZCODEBLOCK25ZZ\n\n### 示例：将 ZQ77QZ 与 ZQ78QZ 结合使用\n\n您想拆分自动化，同时仍然能够在 ZQ9QZ 中创建它们吗？下面介绍如何针对自动化实现这一点。\n\n使用 ZQ79QZ 或 ZQ80QZ 之类的标签，可以在配置中使用多个键：\n\nZQ81QZ\n\nZZCODEBLOCK26ZZ\n\n## 供参考的配置文件示例\n\n一些社区成员分享了他们的配置版本，其中不包含 API 密钥和密码等敏感信息。您可以查看 [GitHub 上的示例配置列表](ZQ4QZ)，或者在 [Home Assistant Discord](ZQ5QZ) 上寻找其他示例。","refusal":null,"role":"assistant","reasoning_content":"Let me translate this part of the Home Assistant documentation about splitting configuration.\n\nThe source text:\n\n```\nZQ67QZ\n\nZZCODEBLOCK19ZZ\n\ncan be turned into:\n\nZQ68QZ\n\nZZCODEBLOCK20ZZ\n\nZQ69QZ\n\nZZCODEBLOCK21ZZ\n\nWhen using ZQ70QZ, you must include a list in each file (each list item is denoted with a hyphen (ZQ71QZ)). Each file may contain one or more entries.\n\n### Example: ZQ72QZ\n\nZQ73QZ\n\nZZCODEBLOCK22ZZ\n\ncan be turned into:\n\nZQ74QZ\n\nZZCODEBLOCK23ZZ\n\nZQ75QZ\n\nZZCODEBLOCK24ZZ\n\nZQ76QZ\n\nZZCODEBLOCK25ZZ\n\n### Example: Combine ZQ77QZ with ZQ78QZ\n\nDo you want to split your automations, while still being able to create them in ZQ9QZ? Here is how you can do that for automations.\n\nUsing labels like ZQ79QZ or ZQ80QZ allows for using multiple keys in the config:\n\nZQ81QZ\n\nZZCODEBLOCK26ZZ\n\n## Configuration file examples for inspiration\n\nSeveral community members have shared versions of their configurations without sensitive information, like API keys and passwords. You can see a [list of example configurations on GitHub](ZQ4QZ) or look for other examples on the [Home Assistant Discord](ZQ5QZ).\n```\n\nNow let me translate:\n\n- \"ZQ67QZ\" — this is likely a link or inline code token, keep as is.\n- \"can be turned into:\" → \"可以转换为：\" or \"可以变成：\"\n- \"When using ZQ70QZ, you must include a list in each file (each list item is denoted with a hyphen (ZQ71QZ)). Each file may contain one or more entries.\" → \"使用 ZQ70QZ 时，每个文件中必须包含一个列表（每个列表项以连字符（ZQ71QZ）表示）。每个文件可以包含一个或多个条目。\"\n- \"### Example: ZQ72QZ\" → \"### 示例：ZQ72QZ\"\n- \"### Example: Combine ZQ77QZ with ZQ78QZ\" → \"### 示例：将 ZQ77QZ 与 ZQ78QZ 结合使用\"\n- \"Do you want to split your automations, while still being able to create them in ZQ9QZ? Here is how you can do that for automations.\" → \"您想拆分自动化，同时仍然能够在 ZQ9QZ 中创建它们吗？以下是如何针对自动化实现这一点的方法。\"\n- \"Using labels like ZQ79QZ or ZQ80QZ allows for using multiple keys in the config:\" → \"使用像 ZQ79QZ 或 ZQ80QZ 这样的标签可以在配置中使用多个键：\"\n- \"## Configuration file examples for inspiration\" → \"## 供参考的配置文件示例\" or \"## 配置文件示例（供参考）\"\n- \"Several community members have shared versions of their configurations without sensitive information, like API keys and passwords. You can see a [list of example configurations on GitHub](ZQ4QZ) or look for other examples on the [Home Assistant Discord](ZQ5QZ).\" → \"一些社区成员分享了他们配置的版本，其中不包含 API 密钥和密码等敏感信息。您可以在 GitHub 上查看[示例配置列表](ZQ4QZ)，或者在 [Home Assistant Discord](ZQ5QZ) 上寻找其他示例。\"\n\nWait, the link text is \"list of example configurations on GitHub\" — the link text should be translated but the URL token ZQ4QZ stays. So \"[GitHub 上的示例配置列表](ZQ4QZ)\" or \"[示例配置列表](ZQ4QZ)\". The original Home Assistant Chinese translation typically says \"你可以在 GitHub 上查看[示例配置列表](ZQ4QZ)\". Let me keep the link text natural: \"[示例配置列表](ZQ4QZ)\".\n\nFor \"Home Assistant Discord\" — keep \"Home Assistant\" in English, \"Discord\" is a brand. So \"[Home Assistant Discord](ZQ5QZ)\" stays as is.\n\nNow, structure: I need to keep the exact line structure. Let me map:\n\nLine 1: ZQ67QZ\nLine 2: (blank)\nLine 3: ZZCODEBLOCK19ZZ\nLine 4: (blank)\nLine 5: can be turned into:\nLine 6: (blank)\nLine 7: ZQ68QZ\nLine 8: (blank)\nLine 9: ZZCODEBLOCK20ZZ\nLine 10: (blank)\nLine 11: ZQ69QZ\nLine 12: (blank)\nLine 13: ZZCODEBLOCK21ZZ\nLine 14: (blank)\nLine 15: When using ZQ70QZ, you must include a list in each file (each list item is denoted with a hyphen (ZQ71QZ)). Each file may contain one or more entries.\nLine 16: (blank)\nLine 17: ### Example: ZQ72QZ\nLine 18: (blank)\nLine 19: ZQ73QZ\nLine 20: (blank)\nLine 21: ZZCODEBLOCK22ZZ\nLine 22: (blank)\nLine 23: can be turned into:\nLine 24: (blank)\nLine 25: ZQ74QZ\nLine 26: (blank)\nLine 27: ZZCODEBLOCK23ZZ\nLine 28: (blank)\nLine 29: ZQ75QZ\nLine 30: (blank)\nLine 31: ZZCODEBLOCK24ZZ\nLine 32: (blank)\nLine 33: ZQ76QZ\nLine 34: (blank)\nLine 35: ZZCODEBLOCK25ZZ\nLine 36: (blank)\nLine 37: ### Example: Combine ZQ77QZ with ZQ78QZ\nLine 38: (blank)\nLine 39: Do you want to split your automations, while still being able to create them in ZQ9QZ? Here is how you can do that for automations.\nLine 40: (blank)\nLine 41: Using labels like ZQ79QZ or ZQ80QZ allows for using multiple keys in the config:\nLine 42: (blank)\nLine 43: ZQ81QZ\nLine 44: (blank)\nLine 45: ZZCODEBLOCK26ZZ\nLine 46: (blank)\nLine 47: ## Configuration file examples for inspiration\nLine 48: (blank)\nLine 49: Several community members have shared versions of their configurations without sensitive information, like API keys and passwords. You can see a [list of example configurations on GitHub](ZQ4QZ) or look for other examples on the [Home Assistant Discord](ZQ5QZ).\n\nTranslation:\n\nLine 1: ZQ67QZ\nLine 5: 可以转换为：\nLine 7: ZQ68QZ\nLine 11: ZQ69QZ\nLine 15: 使用 ZQ70QZ 时，每个文件中必须包含一个列表（每个列表项以连字符（ZQ71QZ）表示）。每个文件可以包含一个或多个条目。\nLine 17: ### 示例：ZQ72QZ\nLine 19: ZQ73QZ\nLine 23: 可以转换为：\nLine 25: ZQ74QZ\nLine 29: ZQ75QZ\nLine 33: ZQ76QZ\nLine 37: ### 示例：将 ZQ77QZ 与 ZQ78QZ 结合使用\nLine 39: 您想拆分自动化，同时仍然能够在 ZQ9QZ 中创建它们吗？以下是如何针对自动化实现这一点的方法。\nLine 41: 使用像 ZQ79QZ 或 ZQ80QZ 这样的标签，可以在配置中使用多个键：\nLine 43: ZQ81QZ\nLine 47: ## 供参考的配置文件示例\nLine 49: 一些社区成员分享了他们的配置版本，其中不包含 API 密钥和密码等敏感信息。您可以在 GitHub 上查看[示例配置列表](ZQ4QZ)，或者在 [Home Assistant Discord](ZQ5QZ) 上寻找其他示
