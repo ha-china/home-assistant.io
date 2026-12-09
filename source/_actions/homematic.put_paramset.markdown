@@ -35,19 +35,19 @@ related_actions:
 ### UI 中的选项
 
 {% options_ui %}
-接口：
+接口:
   description: "你配置中的接口名称。"
   required: true
-地址：
+地址:
   description: "Homematic 设备的地址。"
   required: true
-参数集键：
+参数集键:
   description: "要更改的参数集键，例如 MASTER。"
   required: true
-参数集：
+参数集:
   description: "要设置的参数集值的映射。"
   required: true
-RX 模式：
+RX 模式:
   description: "用于 BidCoS-RF 设备的接收模式：BURST 或 WAKEUP。"
 {% endoptions_ui %}
 

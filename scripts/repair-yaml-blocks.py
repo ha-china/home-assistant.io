@@ -16,6 +16,8 @@ SPANS = [
     re.compile(r"\{%-?\s*configuration(?:\s+[^%]*?)?-?%\}\n([\s\S]*?)\{%-?\s*endconfiguration\s*-?%\}"),
     re.compile(r"\{%-?\s*configuration_basic(?:\s+[^%]*?)?-?%\}\n([\s\S]*?)\{%-?\s*endconfiguration_basic\s*-?%\}"),
     re.compile(r"\{%-?\s*example(?:\s+[^%]*?)?-?%\}\n([\s\S]*?)\{%-?\s*endexample\s*-?%\}"),
+    re.compile(r"\{%-?\s*options_ui\s*-?%\}\n([\s\S]*?)\{%-?\s*endoptions_ui\s*-?%\}"),
+    re.compile(r"\{%-?\s*options_yaml\s*-?%\}\n([\s\S]*?)\{%-?\s*endoptions_yaml\s*-?%\}"),
 ]
 KEY_FW = re.compile(r"^([ \t]*)([^:#\n]*?)：[ \t]*$")
 KV = re.compile(r'^([ \t]*)([^:#"\n][^:#\n]*?):[ \t]+(.+)$')
@@ -116,9 +118,17 @@ def repair_block(text):
     return "\n".join(out), changed
 
 
+LIQUID_MASK = re.compile(r"\{%[\s\S]*?%\}|\{\{[\s\S]*?\}\}")
+WHOLE_LINE_TAG = re.compile(r"(?m)^[ \t]*\{%[^\n]*?%\}[ \t]*(?:\n|$)")
+
+
 def parse_ok(text):
+    # Whole-line Liquid tags ({% if %}, {% endif %}...) vanish like Jekyll
+    # renders them; inline tokens become a safe scalar.
+    t = WHOLE_LINE_TAG.sub("", text)
+    t = LIQUID_MASK.sub("X", t)
     try:
-        yaml.load(text, Loader=L)
+        yaml.load(t, Loader=L)
         return True
     except yaml.YAMLError:
         return False

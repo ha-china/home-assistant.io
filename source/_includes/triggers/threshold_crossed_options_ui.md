@@ -10,7 +10,7 @@
   unit_default       可选。UI 中显示的默认单位。例如："°C"。
 {% endcomment %}
 {% options_ui %}
-阈值类型：
+阈值类型:
   description: |
     控制哪些越阈情况会触发触发器：
 
@@ -21,10 +21,10 @@
 
     对于每种模式，你可以输入 {{ include.unit_phrase_ui }}，或引用一个传感器实体或[数字辅助元素](/integrations/input_number/)实体。
 {% if include.has_unit %}
-单位：
+单位:
   description: 用于阈值比较的 {{ include.unit_label }}。接受 {{ include.unit_options_code }}。使用数值阈值时必填（使用实体引用时无需填写）。{% if include.unit_default %} 默认值为 `{{ include.unit_default }}`。{% endif %}
 {% endif %}
-触发时机：
+触发时机:
   description: |
     当目标为多个实体时，控制触发器何时触发：
 
@@ -34,6 +34,6 @@
 
     这对应于 YAML 中的 `behavior` 字段。默认值为**每个**。
   required: false
-持续至少：
+持续至少:
   description: 读数在越过阈值后必须保持多久，触发器才会触发。有助于避免因短暂波动而触发。例如，将其设置为 `0:05:00`，则仅在读数越过阈值并保持 5 分钟后才触发。默认值为 `0`（立即触发）。
 {% endoptions_ui %}

@@ -25,22 +25,22 @@ description: "为你的 Habitica 角色创建一个自定义奖励。"
 ### 用户界面中的选项
 
 {% options_ui %}
-选择角色：
+选择角色:
   description: 要为其创建奖励的 Habitica 角色。
   required: true
-任务名称：
+任务名称:
   description: 奖励的标题。
   required: true
-费用：
+费用:
   description: 以金币计算的奖励费用。
   required: true
-备注：
+备注:
   description: 奖励的备注。
   required: false
-标签：
+标签:
   description: 为奖励添加标签。如果标签尚不存在，则会创建它。
   required: false
-任务别名：
+任务别名:
   description: "用于替代名称或任务 ID 的别名。仅支持连字符、下划线和字母数字字符。该别名在你的所有任务中必须是唯一的。"
   required: false
 {% endoptions_ui %}

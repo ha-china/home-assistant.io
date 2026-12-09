@@ -10,17 +10,17 @@
   unit_default       可选。UI 中显示的默认单位。例如："°C"
 {% endcomment %}
 {% options_ui %}
-阈值类型：
+阈值类型:
   description: |
     实体读数与之比较的阈值。**高于**和**低于**是互斥的：读数等于阈值时不通过。**在范围内**包含两个边界：读数等于任一边界即通过。**在范围外**排除两个边界：读数等于任一边界时不通过。选择**数字**以输入 {{ include.value_short }}，或选择**实体**以使用传感器或数字辅助元素作为动态阈值。
 {% if include.has_unit %}
-单位：
+单位:
   description: 用于阈值比较的 {{ include.unit_label }}。接受 {{ include.unit_options_code }}。使用数字阈值时必填（使用实体引用时无需填写）。
 {%- if include.unit_default %}
-  default: {{ include.unit_default }}
+  default: "{{ include.unit_default }}"
 {%- endif %}
 {% endif %}
-条件通过条件：
+条件通过条件:
   description: |
     当目标为多个实体时，控制结果的组合方式：
 

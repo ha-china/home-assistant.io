@@ -27,10 +27,10 @@ description: "设置 Litter-Robot 的睡眠模式和开始时间。"
 ### UI 中的选项
 
 {% options_ui %}
-启用：
+启用:
   description: 是否应启用睡眠模式。
   required: true
-开始时间：
+开始时间:
   description: Litter-Robot 进入睡眠模式并阻止自动清洁循环 8 小时的时间。
   required: false
 {% endoptions_ui %}

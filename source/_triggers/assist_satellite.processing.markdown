@@ -28,7 +28,7 @@ related_triggers:
 ### UI 中的选项
 
 {% options_ui %}
-触发时机：
+触发时机:
   description: |
     当目标为多台 Assist 卫星时，控制触发器何时触发：
 
@@ -36,7 +36,7 @@ related_triggers:
     - **第一个**：仅当组中的第一台卫星开始处理时才触发。
     - **全部**：仅在所有目标卫星都处于 processing 状态后才触发。
   required: false
-至少持续：
+至少持续:
   description: 卫星必须持续报告 processing 状态多长时间，触发器才会触发。默认为零（立即触发）。
   required: false
 {% endoptions_ui %}

@@ -11,7 +11,7 @@
   unit_default       可选。UI 中显示的默认单位。例如："°C"。
 {% endcomment %}
 {% options_ui %}
-阈值类型：
+阈值类型:
   description: |
     控制哪些变化会触发该触发器：
 
@@ -22,7 +22,7 @@
 
     对于每种模式，您都可以输入 {{ include.unit_phrase_ui }}，或引用传感器实体或[数字辅助元素](/integrations/input_number/)实体。
 {% if include.has_unit %}
-单位：
+单位:
   description: 用于阈值比较的 {{ include.unit_label }}。接受 {{ include.unit_options_code }}。使用数值阈值时必填（使用实体引用时无需填写）。{% if include.unit_default %} 默认值为 `{{ include.unit_default }}`。{% endif %}
 {% endif %}
 {% endoptions_ui %}

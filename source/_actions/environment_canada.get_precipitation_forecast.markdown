@@ -30,19 +30,19 @@ related_actions:
 ### UI 中的选项
 
 {% options_ui %}
-Environment Canada 服务：
+Environment Canada 服务:
   description: 要获取降水预报的 Environment Canada 位置。
   required: true
-降水类型：
+降水类型:
   description: 要报告的降水类型。为 auto、rain 或 snow 之一。默认为 auto，它会从雷达检测类型。
   required: false
-过去分钟数：
+过去分钟数:
   description: 短间隔序列向前追溯多远（分钟），从 0 到 180。默认为 60。
   required: false
-未来分钟数：
+未来分钟数:
   description: 短间隔序列向前延伸多远（分钟），从 0 到 72。默认为 72。
   required: false
-逐小时序列小时数：
+逐小时序列小时数:
   description: 逐小时序列的长度（小时），从 0 到 48。零会禁用逐小时序列。默认为 24。
   required: false
 {% endoptions_ui %}

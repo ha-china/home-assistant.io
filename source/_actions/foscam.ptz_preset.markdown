@@ -25,7 +25,7 @@ related_actions:
 ### UI 中的选项
 
 {% options_ui %}
-预置位名称：
+预置位名称:
   description: 要移动到的预置位名称。预置位可在官方 Foscam 应用中创建。
   required: true
 {% endoptions_ui %}

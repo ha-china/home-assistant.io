@@ -25,7 +25,7 @@ description: "播放存储在 LinkPlay 媒体播放器上的预设。"
 ### UI 中的选项
 
 {% options_ui %}
-预设编号：
+预设编号:
   description: 要播放的预设编号。
   required: true
 {% endoptions_ui %}

@@ -27,10 +27,10 @@ related_conditions:
 ### 界面中的选项
 
 {% options_ui %}
-通过条件：
+通过条件:
   description: 当目标为多个百叶窗时，控制结果如何合并。选择 **任意** 可在至少一个目标百叶窗已关闭时通过，或选择 **全部** 仅在每个目标百叶窗都已关闭时通过。默认值为 **任意**。
   required: false
-至少持续：
+至少持续:
   description: 条件通过前百叶窗必须保持关闭的时长。默认值为 `0`（立即通过）。
   required: false
 {% endoptions_ui %}

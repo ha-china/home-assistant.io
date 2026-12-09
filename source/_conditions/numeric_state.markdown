@@ -42,13 +42,13 @@ Attribute:
   description: 要检查的实体属性，以代替主状态。
   required: false
 Lower limit:
-  description: **高于**是**固定数字**还是**实体的值**。默认为**固定数字**。
+  description: "**高于**是**固定数字**还是**实体的值**。默认为**固定数字**。"
   required: false
 Above:
   description: 值必须高于此数字。数字本身不通过。作为**实体的值**，你可以选择数字辅助元素、number 实体或传感器。
   required: false
 Upper limit:
-  description: **低于**是**固定数字**还是**实体的值**。默认为**固定数字**。
+  description: "**低于**是**固定数字**还是**实体的值**。默认为**固定数字**。"
   required: false
 Below:
   description: 值必须低于此数字。数字本身不通过。作为**实体的值**，你可以选择数字辅助元素、number 实体或传感器。

@@ -45,10 +45,10 @@ LIFX 应用将它们呈现为三个独立的效果。在 Home Assistant 中，�
   description: 要播放动画的天空风格。可选择 **云朵**、**日出** 或 **日落**。默认为 **云朵**。
   required: false
 云朵饱和度最小值:
-  description: **云朵** 天空类型的最小云朵饱和度，从 0 到 255。默认为 50。
+  description: "**云朵** 天空类型的最小云朵饱和度，从 0 到 255。默认为 50。"
   required: false
 云朵饱和度最大值:
-  description: **云朵** 天空类型的最大云朵饱和度，从 0 到 255。默认为 180。
+  description: "**云朵** 天空类型的最大云朵饱和度，从 0 到 255。默认为 180。"
   required: false
 调色板:
   description: 一组 1 到 6 种颜色，用于代替所选天空类型的内置颜色。每种颜色都是一个色相（0 到 360）、饱和度（0 到 100）、亮度（0 到 100）和 Kelvin（1500 到 9000）值。
@@ -95,12 +95,12 @@ sky_type:
   type: string
   default: Clouds
 cloud_saturation_min:
-  description: `Clouds` 天空类型的最小云朵饱和度，从 0 到 255。
+  description: "`Clouds` 天空类型的最小云朵饱和度，从 0 到 255。"
   required: false
   type: integer
   default: 50
 cloud_saturation_max:
-  description: `Clouds` 天空类型的最大云朵饱和度，从 0 到 255。
+  description: "`Clouds` 天空类型的最大云朵饱和度，从 0 到 255。"
   required: false
   type: integer
   default: 180

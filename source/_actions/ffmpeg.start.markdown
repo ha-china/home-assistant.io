@@ -29,7 +29,7 @@ related_actions:
 ### UI 中的选项
 
 {% options_ui %}
-实体：
+实体:
   description: 要启动的 FFmpeg 传感器。如果留空，该动作将应用于所有 FFmpeg 传感器。
   required: false
 {% endoptions_ui %}

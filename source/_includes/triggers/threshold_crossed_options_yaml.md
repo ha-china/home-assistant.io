@@ -28,28 +28,28 @@ threshold:
 
     使用 `number` 键时，还必须包含 `unit_of_measurement` 来指定 {{ include.unit_label }}({{ include.unit_options_code }})。{% if include.entity_unit_note %}{{ include.entity_unit_note }}{% elsif include.strict_unit %}使用 `entity` 键时，单位取自实体本身，因此实体必须以 {{ include.unit_options_code }} 报告其单位。{% else %}使用 `entity` 键时，Home Assistant 会将值从实体的单位进行转换。如果实体没有单位，或其单位无法被 Home Assistant 转换，则触发器不会响应。{% endif %}
 
-    例如：
+    例如:
 
     ```yaml
     threshold:
       type: between
       value_min:
-        number: {{ include.unit_example_value }}
+        number: "{{ include.unit_example_value }}"
         unit_of_measurement: "{{ include.unit_default }}"
       value_max:
-        entity: {{ include.unit_example_entity }}
+        entity: "{{ include.unit_example_entity }}"
     ```
 
     `sensor` 或 `number` 实体的当前值会被用作阈值，从而可以动态比较两个读数。
 {% else %}
 
-    例如：
+    例如:
 
     ```yaml
     threshold:
       type: above
       value:
-        number: {{ include.example_value }}
+        number: "{{ include.example_value }}"
     ```
 {% endif %}
   required: true

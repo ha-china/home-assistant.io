@@ -34,55 +34,55 @@ related_actions:
 ### UI 中的选项
 
 {% options_ui %}
-标题：
+标题:
   description: 通知的标题。
   required: true
-消息：
+消息:
   description: 通知的消息正文。
   required: false
-图标：
+图标:
   description: 用作通知主图标的图像的 URL 或相对路径。最大尺寸为 320px × 320px。
   required: false
-徽章：
+徽章:
   description: 在移动平台上替换浏览器图标的小图像的 URL 或相对路径。最大尺寸为 96px × 96px。
   required: false
-图像：
+图像:
   description: 用于在通知主体中显示的较大图像的 URL 或相对路径。实验性支持；可能并非在所有平台上都会显示。
   required: false
-标签：
+标签:
   description: 通知的标识符。发送具有相同标签的新通知会替换现有通知。如果未指定，则会为每个通知生成唯一的标签。
   required: false
-操作：
+操作:
   description: 向通知添加操作按钮。当用户点击按钮时，会向 Home Assistant 发回一个事件。支持的操数量可能因平台而异。（[参见操作按钮选项](#action-button-options)）。
   required: false
-文字方向：
+文字方向:
   description: 通知文字的方向。默认采用浏览器的语言设置行为。
   required: false
-重新通知：
+重新通知:
   description: 如果启用，当具有相同标签的通知替换上一条通知时，会再次提醒用户（声音/振动）。
   required: false
-静默：
+静默:
   description: 如果启用，无论设备设置如何，通知都不会播放声音或触发振动。
   required: false
-需要交互：
+需要交互:
   description: 如果启用，通知会保持活动状态，直到用户点击或将其关闭，而不是在几秒后自动关闭。这可以在桌面平台上提供与移动平台相同的行为。
   required: false
-振动模式：
+振动模式:
   description: 随通知一起执行的振动模式。一个整数数组，表示以毫秒为单位的振动和静默交替时段。例如，`[200, 100, 200]` 表示振动 200ms、暂停 100ms，然后再振动 200ms。
   required: false
-语言：
+语言:
   description: 通知内容的语言。
   required: false
-时间戳：
+时间戳:
   description: 通知的时间戳。默认使用发送通知的时间。
   required: false
-存活时间：
+存活时间:
   description: 指定当用户的浏览器或设备离线时，推送服务保留消息的时长。超过此时间后，通知将过期。值为 `0` 表示如果目标未连接，则立即丢弃该通知。默认为 1 天。
   required: false
-紧急程度：
+紧急程度:
   description: 推送服务是尝试立即投递通知，还是根据用户的节能偏好推迟投递。
   required: false
-额外数据：
+额外数据:
   description: 要包含在推送消息负载中的其他自定义键值对。可用于包含可在通知点击事件中访问的额外信息。
   required: false
 {% endoptions_ui %}
@@ -92,13 +92,13 @@ related_actions:
 操作按钮在 **操作** 字段中配置。每个项支持：
 
 {% options_ui %}
-操作标识符：
+操作标识符:
   description: 操作的标识符。当用户点击按钮时，该标识符会发送回 Home Assistant。
   required: true
-标题：
+标题:
   description: 向用户显示的按钮标签。
   required: true
-图标：
+图标:
   description: 用作此按钮图标的图像的 URL 或相对路径。最大尺寸为 128px × 128px。
   required: false
 {% endoptions_ui %}

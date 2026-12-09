@@ -35,7 +35,7 @@ Rule:
   description: "要应用的门锁规则：`keep_lock`、`keep_unlock`、`custom`、`reset` 或 `lock_early`。"
   required: true
 Interval:
-  description: `custom` 规则的生效时长，以持续时间表示。留空时默认为 10 分钟。最小值为 1 分钟，最大值为 8 小时。
+  description: "`custom` 规则的生效时长，以持续时间表示。留空时默认为 10 分钟。最小值为 1 分钟，最大值为 8 小时。"
   required: false
 {% endoptions_ui %}
 

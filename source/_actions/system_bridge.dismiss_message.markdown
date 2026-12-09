@@ -26,7 +26,7 @@ related_actions:
 
 {% options_ui %}
 ID:
-  description: **发送消息** 动作返回的 ID。
+  description: "**发送消息** 动作返回的 ID。"
   required: true
 {% endoptions_ui %}
 
@@ -47,7 +47,7 @@ action: |
 
 {% options_yaml %}
 id:
-  description: `system_bridge.send_message` 动作返回的 ID。
+  description: "`system_bridge.send_message` 动作返回的 ID。"
   required: true
   type: integer
 {% endoptions_yaml %}
