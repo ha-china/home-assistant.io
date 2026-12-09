@@ -4,7 +4,9 @@ ha_domain: energyid
 ha_release: 2025.12
 ---
 
-**EnergyID** {% term integration %} 将你的 Home Assistant 连接到 [EnergyID](https://www.energyid.eu/)——一个用于能源监测和优化的云平台。此集成会上传你的 Home Assistant 传感器数据，并为太阳能、电池、能耗等提供高级分析和性能跟踪。
+The **EnergyID** {% term integration %} connects your Home Assistant to [EnergyID](https://www.energyid.eu/), a cloud platform for energy monitoring and optimization.
+This integration uploads your Home Assistant sensor data and provides advanced analytics and performance tracking for solar, battery, energy consumption, and more.
+It can also receive EnergyID directives and exposes each one as a sensor you can use in dashboards and automations.
 
 ## 先决条件
 
@@ -29,10 +31,11 @@ Provisioning Secret:
 
 ### 初始设置步骤
 
-1. 添加集成后，系统会首先要求你输入 **Provisioning Key** 和 **Secret**。
-    <p class='img'><img src='/home-assistant/images/integrations/energyid/image-2.png' alt="Home Assistant 中 EnergyID 连接界面的截图，要求输入 Provisioning Key 和 Secret。"/></p>
-2. 如果这是你首次连接此 Home Assistant 实例，你将被引导至 EnergyID 网站来**认领**你的设备。此步骤会将你的 Home Assistant 实例链接到你 EnergyID 账户中的特定记录（例如，你的房屋）。
-3. 认领后，设置将自动完成。
+1. After adding the integration, enter your **Provisioning Key** and **Secret**.
+    <p class='img'><img src='/images/integrations/energyid/image-2.png' alt="Screenshot of the EnergyID connection screen in Home Assistant, asking for Provisioning Key and Secret."/></p>
+2. If this is the first time you are connecting this Home Assistant instance, you are directed to the EnergyID website. Claim your device. This step links your Home Assistant instance to a specific record (such as your house) in your EnergyID account.
+3. After your device is claimed, the setup continues automatically.
+4. Optional: Select whether to receive EnergyID directives. This can be changed later through the integration's options. For more, see [receiving directives](#receiving-directives).
 
 ## 管理传感器映射
 
@@ -52,9 +55,70 @@ Home Assistant sensor:
 
 当你选择一个传感器时，其 `object_id`（实体 ID 中点之后的部分）将用作 **EnergyID Metric Key**（指标键）。例如，映射 `sensor.total_active_power` 将以键 `total_active_power` 向 EnergyID 发送数据。
 
-## 数据更新
+## Receiving directives
 
-EnergyID 集成使用带批处理机制的推送式机制：
+EnergyID records can be granted access to directives that tell you when it is a good or bad moment to consume electricity.
+
+What a directive means for your installation is decided by its provider.
+Check the directive's description in EnergyID before you base an automation on it.
+
+When **Receive EnergyID directives** is enabled in the options, every directive authorized for your record is discovered automatically, including directives granted later, and exposed as a sensor.
+
+The sensor state is one of five moments:
+
+- Very bad moment
+- Bad moment
+- Neutral
+- Good moment
+- Very good moment
+
+The `next_change` and `next_state` attributes tell you when the signal will change next and to what, which makes them convenient automation triggers.
+The sensor changes state at the scheduled time without waiting for the next update from EnergyID.
+When the last slot of the schedule is active, `next_change` is the moment that slot ends and `next_state` is empty.
+
+{% include integrations/option_flow.md %}
+
+{% configuration_basic %}
+Receive EnergyID directives:
+  description: When enabled, an entity is created for every directive this record may access. Disable to remove the directive entities again.
+{% endconfiguration_basic %}
+
+## EnergyID automation examples
+
+A directive sensor changes state a few times a day. You can use those changes to run appliances when your energy community asks for it.
+
+{% include docs/paste_yaml_tip.md %}
+
+### Automation: Run the dishwasher at a very good moment
+
+Start the dishwasher when the planner turns to a very good moment.
+
+- **Trigger**: State
+  - **Entity**: My home Energy planner
+  - **To**: Very good moment
+- **Action**: Turn on switch
+  - **Target**: Dishwasher
+
+{% details "YAML example for running the dishwasher at a very good moment" %}
+
+{% example %}
+automation: |
+  alias: "Run the dishwasher at a very good moment"
+  triggers:
+    - trigger: state
+      entity_id: sensor.my_home_energy_planner
+      to: very_good_moment
+  actions:
+    - action: switch.turn_on
+      target:
+        entity_id: switch.dishwasher
+{% endexample %}
+
+{% enddetails %}
+
+## Data updates
+
+Outgoing measurements use a push-based mechanism with batching:
 
 - 它监听已映射传感器上的 {% term state %} 变化。
 - 当传感器的值发生变化时，新值和时​​间戳会被排队。
@@ -62,7 +126,14 @@ EnergyID 集成使用带批处理机制的推送式机制：
 
 这比传统的 {% term polling %} 更高效，因为它仅在出现新更新时才发送数据。
 
-## 使用场景
+Incoming directives are {% term polling polled %} every 5 minutes.
+
+## Known limitations
+
+- Directive access is granted in EnergyID. The integration only receives the directives already available to your record and cannot request new ones.
+- Directive schedules are polled every 5 minutes, so a change made in EnergyID can take up to 5 minutes to appear in Home Assistant.
+
+## Use cases
 
 1. 将 Home Assistant 中的任何数据发送到 EnergyID，用于长期存储/绘图和详细分析。
 2. 使用 EnergyID 的功能将你的能源使用情况与来自相似家庭的匿名数据进行比较，并生成详细报告。
@@ -74,7 +145,13 @@ EnergyID 集成使用带批处理机制的推送式机制：
 
 ### 数据未出现在 EnergyID 中
 
-1. 验证你 Home Assistant 中关联的实体是否确实在更新，而不仅仅是静止或陈旧的。并非所有实体都会频繁发送变化。
-2. 确保你的实体在集成设置中正确映射。
-3. 尝试重新加载 EnergyID 集成，甚至尝试重新加载未在 EnergyID 中更新数据的实体所属的集成。
-4. 务必检查 Home Assistant 日志以了解任何错误或问题，或为集成开启调试以获取有关其工作情况的更多信息。{% my logs title="**Settings > System > Logs**" %}
+1. Verify that the linked entities from your Home Assistant are actually being updated and are not just stationary or stale. Not all entities send out changes frequently.
+2. Make sure that your entities are correctly mapped in the integration settings.
+3. Try reloading the EnergyID integration or even try reloading the integration of the entity which is not updating data in EnergyID
+4. Be sure to check Home Assistant logs for any errors or issues, or turn on debugging for the integration to receive more info on its workings.{% my logs title="**Settings > System > Logs**" %}
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}

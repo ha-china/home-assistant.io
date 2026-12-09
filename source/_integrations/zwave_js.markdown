@@ -449,7 +449,18 @@ Z-Wave 集成提供了几个特殊实体，其中一些可用于每个 Z-Wave �
 
 ## 仅在 UI 中可用的功能
 
-虽然该集成旨在通过现有的 Home Assistant 构件（如实体、状态、自动化和动作）提供尽可能多的功能，但仍有一些功能只能通过 UI 使用。
+## Child devices
+
+Some Z-Wave devices with several channels, such as a double wall switch or a power strip, are added with [child devices](/docs/configuration/customizing-entities/#parent-and-child-devices) for their channels.
+This happens when the device configuration in Z-Wave JS describes the channels of the device.
+Depending on that description, each channel gets its own child device, or channels that belong together share one child device, such as the channels of one clamp of an energy meter.
+Not every device with several channels gets child devices. If yours doesn't, all its channels' entities stay on the main device.
+
+Home Assistant shows the entities of a child device with the name of the parent device in front.
+To tell the channels apart, you can [rename a child device](/docs/configuration/customizing-entities/#renaming-a-device), for example to `Lamp`, or [assign it its own area](/docs/organizing/areas/#to-assign-a-device-to-an-area).
+When a child device has its own area, Home Assistant leaves out the name of the parent device.
+
+## Features only available from the UI
 
 所有这些功能都可以在 Z-Wave 集成配置面板或 Z-Wave 设备的设备面板中访问。
 

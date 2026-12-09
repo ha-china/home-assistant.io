@@ -18,10 +18,9 @@ ha_domain: foreca
 
 您需要任一订阅提供的 Foreca Weather API 密钥。
 
-1. 前往 [developer.foreca.com](https://developer.foreca.com) 并创建一个账户。
-2. 选择适合您的订阅。**Freemium** 已涵盖此集成的所有功能。
-3. 验证您的电子邮箱地址。
-4. 前往 **My API** 并复制您的 API 密钥。
+1. On the [Foreca Weather API pricing page](https://business.foreca.com/weather-api/pricing#freemium), select **Subscribe** under the subscription that suits you. **Freemium** covers everything this integration does.
+2. Create your account and verify your email address.
+3. On [developer.foreca.com](https://developer.foreca.com), go to **My API** and copy your API key.
 
 {% include integrations/config_flow.md %}
 
