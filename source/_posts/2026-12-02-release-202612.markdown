@@ -78,7 +78,7 @@ _非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@piit
 
 新名字描述了这项服务实际做的事情：它将你本地的 Home Assistant 连接到一些可选的在线附加功能。当你不在家时的远程访问。无需折腾一个周末即可使用 Alexa 和 Google Assistant。使用只有你才拥有的密钥加密的异地 {% term backups %}。为你的语音助手提供 {% term STT "Speech-to-text" %} 和 {% term TTS "text-to-speech" %}。而且如果你停止使用它，你的家依然正常运转，包括灯光在内的一切。
 
-这也是 Home Assistant 保持独立的方式。Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/)（一个非营利组织）拥有，而不是由某家公司拥有。Nabu Casa 是该基金会的商业合作伙伴：它运营 Home Assistant Link 并制造官方的 Home Assistant 硬件。Nabu Casa 将订阅利润的大部分贡献给 Open Home Foundation，用于资助 Home Assistant 的开发。没有投资者，没有广告，也不出售你的数据。如果你想了解完整的故事，[Carl Albertsson 的公告](/home-assistant/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)值得一读。
+It is also how Home Assistant stays independent. Home Assistant is owned by the [Open Home Foundation](https://www.openhomefoundation.org/), a nonprofit, not by a company. Nabu Casa is a commercial partner of the foundation: it runs Home Assistant Link and makes the official Home Assistant hardware. Nabu Casa contributes the majority of the profits from subscriptions to the Open Home Foundation, which funds the development of Home Assistant. That money comes from the people who use Home Assistant, not from investors, advertisers, or selling your data. If you are curious about the full story, [the announcement by Carl Albertsson](/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/) is a great read.
 
 在 Home Assistant 中，你会在**设置**、语音助手设置以及该服务出现的所有其他地方看到新名称和新图标。一些措辞也随之改变：云备份现在称为异地备份。
 

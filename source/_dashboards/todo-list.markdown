@@ -5,7 +5,7 @@ sidebar_label: To-do list
 description: "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。"
 related:
   - docs: /dashboards/dashboards/
-    title: Dashboards
+    title: Managing dashboards
   - docs: /integrations/frontend/
     title: Themes
   - docs: /dashboards/cards/

@@ -72,6 +72,11 @@ Home Assistant 将使用 Nabu Casa 提供的账户关联功能与 Volvo 进行�
 
 {% include integrations/config_flow.md %}
 
+You're redirected to Volvo's sign-in page.
+
+- If the sign-in page shows **Remember me**, select it. This keeps you signed in for up to three months.
+- Sign in with the same Volvo account you use with your vehicle.
+
 {% configuration_basic %}
 API key:
     description: "输入在前提条件步骤中获取的 API 密钥。"
@@ -273,9 +278,15 @@ Volvo API 仅提供预计充电时间（以分钟为单位）。要计算完成�
 
 ## 已知限制
 
-官方 Volvo 应用可以访问功能更丰富的 API。因此，此集成无法提供实时更新、显示胎压数值、启动空气净化、安排气候控制、显示气候控制状态等。
+### Volvo app comparison
 
-## 故障排除
+The official Volvo app has access to a more feature-rich API. As a result, this integration cannot provide live updates, display tire pressure values, start air purifying, schedule climatization, show climatization status, and so on.
+
+### Token lifetime
+
+Volvo tokens can be refreshed for up to three months. After that, you need to reauthenticate. The integration notifies you when reauthentication is required.
+
+## Troubleshooting
 
 ### `charging_power_status` 实体显示 `fault` 值或不可用
 

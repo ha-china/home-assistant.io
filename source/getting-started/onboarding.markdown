@@ -84,9 +84,9 @@ In this last step, you define the location of your home, choose the data that yo
 
 When you create a new installation, onboarding sets up the following for you:
 
-- The owner account, and a [person](/home-assistant/integrations/person/) with the same name
-- Three {% term areas %}: **Living Room**, **Kitchen**, and **Bedroom**
-- The [home zone](/home-assistant/integrations/zone/#about-the-home-zone), at the location of your home
+- The owner account, and a [person](/integrations/person/) with the same name
+- Three [areas](/getting-started/concepts-terminology/#areas): **Living Room**, **Kitchen**, and **Bedroom**
+- The [home zone](/integrations/zone/#about-the-home-zone), at the location of your home
 - A **Map** dashboard in the sidebar
 - Four integrations:
   - [Google Translate text-to-speech](/home-assistant/integrations/google_translate/)

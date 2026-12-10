@@ -10,7 +10,7 @@ related:
   - docs: /dashboards/todo-list/
     title: 待办事项列表卡片
   - docs: /dashboards/dashboards/
-    title: 仪表盘
+    title: Managing dashboards
   - docs: /integrations/calendar/
     title: 日历
   - url: https://todoist.com

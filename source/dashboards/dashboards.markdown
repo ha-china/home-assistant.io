@@ -1,6 +1,6 @@
 ---
-title: "多个仪表盘"
-description: "在 Home Assistant 中创建多个仪表盘：为自己创建一个私人的总览，为家中其他人创建一个更简单的，以及在厨房里使用的平板视图。"
+title: "Managing dashboards"
+description: "Manage dashboards in Home Assistant, including built-in dashboards, creating and editing dashboards, and adding them to the sidebar."
 related:
   - docs: /integrations/logbook/
     title: 活动集成
@@ -29,18 +29,27 @@ related:
 
 ## Home Assistant 内置仪表盘
 
-**内置**仪表盘开箱即用，无法删除，并且可编辑的选项有限。
+Home Assistant provides built-in dashboards out of the box.
+You can't delete built-in dashboards, and you can edit built-in dashboards only to a limited degree.
+In the dashboard list, the **Type** column shows **Built-in** for these dashboards.
 
 ### 默认显示在侧边栏中的仪表盘
 
-默认情况下侧边栏中可用的预定义仪表盘：
+The following dashboards are shown in the sidebar by default:
 
-- [Overview dashboard](#overview-dashboard). Category: built-in. It is shown in the sidebar only while it is set as your default dashboard. If you set another dashboard as default, that dashboard appears in the sidebar instead.
-- [Activity dashboard](#activity-dashboard). Category: built-in.
-- Energy dashboard. Category: built-in.
-- [History dashboard](#history-dashboard). Category: built-in.
-- [Map dashboard](#map-dashboard). Category: User created. The Map dashboard is an exception: it is available out of the box, but you can rename or delete it like your own dashboards. This is why it is categorized as a **User created** dashboard. To change its cards, [take control](#taking-control-of-a-generated-dashboard) of it.
-- [To-do lists dashboard](#to-do-lists-dashboard). Category: built-in.
+- [Overview dashboard](#overview-dashboard)
+- [Activity dashboard](#activity-dashboard)
+- Energy dashboard
+- [History dashboard](#history-dashboard)
+- [Map dashboard](#map-dashboard)
+- [To-do lists dashboard](#to-do-lists-dashboard)
+
+The **Overview** dashboard is shown in the sidebar only while it is set as your default dashboard.
+If you set another dashboard as default, that dashboard appears in the sidebar instead.
+
+The **Map** dashboard is an exception.
+Home Assistant provides the **Map** dashboard out of the box, but you can rename or delete the dashboard like your own dashboards, so the **Type** column shows **User created**.
+To change the cards, [take control](#taking-control-of-a-generated-dashboard) of the **Map** dashboard.
 
 <p class='img'>
 <img src='/home-assistant/images/dashboards/dashboards-out-of-the-box.png' alt='Screenshot of the dashboard list on a new installation'>
@@ -49,13 +58,14 @@ related:
 
 ### 默认仅显示在仪表盘列表中的仪表盘
 
-一些内置仪表盘默认不显示在侧边栏中，但会列在 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} 下。
+Some built-in dashboards are not shown in the sidebar by default, but are listed under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}:
 
-- **灯光**仪表盘：您的灯光总览，按[楼层](/home-assistant/docs/organizing/floors/)和[区域](/home-assistant/docs/organizing/areas/)[分组](/home-assistant/docs/organizing/)。
-- **安防**仪表盘：您的安防相关设备总览，按[楼层](/home-assistant/docs/organizing/floors/)和[区域](/home-assistant/docs/organizing/areas/)[分组](/home-assistant/docs/organizing/)。安防相关设备包括警报器、锁、摄像头、门/卷帘、运动传感器和二进制传感器等设备。
-- **气候**仪表盘：您的气候设备总览，按[楼层](/home-assistant/docs/organizing/floors/)和[区域](/home-assistant/docs/organizing/areas/)[分组](/home-assistant/docs/organizing/)。气候仪表盘包括供暖和制冷设备、窗户和风扇等设备。
-- **能源**仪表盘：如果您有此类实体（entity）可用，它可以让您将能源消耗和生产可视化。这包括来自电网和太阳能电池板的电力、燃气和水的消耗，以及电池储能的状态。
-- **维护**仪表盘：您的电池实体总览，按[楼层](/home-assistant/docs/organizing/floors/)和[区域](/home-assistant/docs/organizing/areas/)[分组](/home-assistant/docs/organizing/)。电量低的电池会被高亮显示，以便您一眼就能看出哪些需要注意。
+- The **Lights** dashboard shows your {% term lights %}, grouped by {% term floors %} and {% term areas %}.
+- The **Security** dashboard shows your security-related {% term devices %}, grouped by floors and areas.
+  For more information, refer to [Security dashboard](#security-dashboard).
+- The **Climate** dashboard shows your climate devices, grouped by floors and areas.
+- The **Maintenance** dashboard shows your battery {% term entities %}, grouped by floors and areas.
+  Low batteries are highlighted, so you can spot the batteries that need attention at a glance.
 
 并非所有预定义仪表盘都列在 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} 下。例如，**活动**和**历史**仪表盘由它们各自的集成（integration）提供支持。
 
@@ -85,6 +95,7 @@ The rest of the dashboard follows your devices and areas.
 3. To hide the greeting, turn off **Welcome message**.
 4. To pin an entity to the top of the dashboard, under **Favorite entities**, select **Add favorite** and choose the entity.
    - Repeat this step for each entity you want to pin.
+   - To remove or reorder favorites, refer to [Adding, removing, and reordering favorites on the **Overview** dashboard](#adding-removing-and-reordering-favorites-on-the-overview-dashboard).
 5. To show only the entities you picked yourself, turn off **Suggested entities**.
    - Suggestions only use the space that your favorites leave free. If your favorites fill the section, no suggestions are shown, and you can't change this setting.
 6. Under **Summaries**, turn off the summaries you don't need.
@@ -104,8 +115,8 @@ To get the most out of it, [create your areas](/home-assistant/docs/organizing/a
 Home Assistant arranges the cards on the **Overview** dashboard for you, so you can't move the cards one by one.
 You can change the order of the cards in the following ways:
 
-- To show an entity at the top of the dashboard, [add it to your favorites](#personalizing-the-overview-dashboard).
-- To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/home-assistant/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
+- To show an entity at the top of the dashboard, [add it to your favorites](#adding-removing-and-reordering-favorites-on-the-overview-dashboard).
+- To change the order of your floors and areas, follow the steps in [Reordering areas on built-in dashboards](/docs/organizing/areas/#reordering-areas-on-built-in-dashboards).
 
 To arrange every card yourself, use a dashboard that you created yourself.
 For the steps, refer to [Creating a new dashboard](#creating-a-new-dashboard).
@@ -126,7 +137,20 @@ A hidden entity keeps working, but dashboards that Home Assistant creates for yo
 
 To show the card again, follow the steps in [Hiding an entity](/home-assistant/docs/configuration/customizing-entities/#hiding-an-entity), and turn on **Visible**.
 
-#### 故障排除：实体未显示
+#### Adding, removing, and reordering favorites on the Overview dashboard
+
+Favorites are shown at the top of the **Overview** dashboard, so you can reach them quickly.
+
+1. On the **Overview** dashboard, select **Edit overview** {% icon "mdi:pencil" %}.
+   - On a phone or in a narrow window, select the menu {% icon "mdi:dots-vertical" %} first.
+2. To add a favorite, under **Favorite entities**, select **Add favorite**, and then select the entity.
+   - To add more favorites, repeat this step.
+3. To remove a favorite, select **Delete** {% icon "mdi:delete" %} next to it.
+4. To change the order of your favorites, drag a favorite by its handle {% icon "mdi:drag-horizontal-variant" %}.
+5. Select **Save**.
+   - Result: The **Favorites** section shows your favorites in the new order.
+
+#### Troubleshooting: entity is not showing
 
 1. Not all devices or entity types are automatically added to the **Overview** dashboard.
 2. Make sure the entity is [assigned to an area](/home-assistant/docs/organizing/areas/#assigning-an-area-to-multiple-items) and check the dashboard again.
@@ -206,23 +230,36 @@ For the settings, refer to [Map card](/home-assistant/dashboards/map/#card-setti
 
 ## 设置默认仪表盘
 
-默认仪表盘是您打开 Home Assistant 时显示的仪表盘。它列在侧边栏顶部。
+The default dashboard is the dashboard that is shown when you open Home Assistant.
+It is listed at the top of the sidebar.
+You can set a default dashboard for all users, and each user can choose a personal default dashboard.
+A personal default dashboard takes priority over the default dashboard for all users.
 
-- 如果您拥有管理员权限，可以为所有用户设置一个初始默认仪表盘。
-   1. 前往 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}。
-   2. 在仪表盘列表中，找到您感兴趣的仪表盘，并选择 {% icon "mdi:dots-vertical" %} 菜单。
-   3. 选择**设为默认**。
+### Setting the default dashboard for all users
 
-      ![Setting a default dashboard for all users](/home-assistant/images/dashboards/dashboards-set-default.png)
+Prerequisites:
 
-   4. **结果**：所有用户打开 Home Assistant 时都会显示此仪表盘。
-- 要更改您的个人默认仪表盘，您不需要管理员权限。
-   1. 前往 {% my profile_preferences title="**User profile** > **Appearance**" %}。
-   2. 在**仪表盘**旁边，选择您的默认仪表盘。
+- You need administrator rights.
 
-      ![Changing your own default dashboard](/home-assistant/images/dashboards/dashboard-change-your-default.png)
-   3. 如果您希望壁挂平板使用与其他设备不同的仪表盘，请为壁挂平板使用一个单独的用户配置文件。
-      - 如果您将手机设置为一个仪表盘，而将壁挂平板设置为另一个仪表盘，且使用同一用户，那么它们都会恢复为默认仪表盘。
+1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+2. On the right of the dashboard you want to set as the default, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Set as default**.
+   - For the dashboard that is already the default, **Set as default** is not available.
+   - A dashboard that is **Admin-only** can't be the default dashboard. To set it as the default anyway, turn off **Admin-only** for the dashboard first.
+3. In the **Set as default dashboard?** dialog, select **OK**.
+   - Result: Home Assistant shows the dashboard to all users who have not chosen a personal default dashboard.
+
+### Changing your own default dashboard
+
+You do not need administrator rights to change your own default dashboard.
+Your choice applies to your account on every device where you sign in.
+
+1. Go to {% my profile_preferences title="**User profile** > **Appearance**" %}.
+2. Next to **Dashboard**, select your default dashboard.
+
+   ![Changing your own default dashboard](/images/dashboards/dashboard-change-your-default.png)
+   - To use the default dashboard for all users again, select **Auto (use system settings)**.
+
+To use a different default dashboard on a wall tablet, sign in on the wall tablet with a separate user.
 
 ## 创建新仪表盘
 
@@ -319,12 +356,14 @@ The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashb
 
 ## 删除仪表盘
 
-如果您不使用某个预定义仪表盘，或者创建了一个不再需要的仪表盘，您可以删除该仪表盘。之后它将不再显示在侧边栏中。
+If you created a dashboard that you no longer need, you can delete the dashboard.
+You can also delete the [Map dashboard](#map-dashboard).
+After you delete a dashboard, the dashboard is no longer shown in the sidebar.
 
-1. 前往 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}。
-2. 从仪表盘列表中，选择要删除的仪表盘。
-3. 在对话框中，选择**删除**。
-   ![Deleting a dashboard](/home-assistant/images/dashboards/delete_dashboard.png)
+1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
+2. On the right of the dashboard you want to delete, select the **Overflow menu** {% icon "mdi:dots-vertical" %} and then **Delete**.
+3. In the confirmation dialog, select **Delete**.
+   - Result: The dashboard is permanently deleted.
 
 要一次删除多个仪表盘：
 
@@ -338,7 +377,7 @@ The **Background** tab is not available for [YAML dashboards](#adding-yaml-dashb
 
 ## 从侧边栏添加或移除仪表盘
 
-Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](/home-assistant/dashboards/customizing-the-sidebar/#reorganizing-items-in-the-sidebar).
+Except for the built-in **Overview**, any dashboard that is listed in {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} can be added to or removed from the vertical bar on the left side of Home Assistant UI at any time. This is different from [reordering or hiding items that are already in the sidebar](/dashboards/customizing-the-sidebar/#reordering-and-hiding-sidebar-items).
 
 要从侧边栏添加或移除仪表盘：
 
