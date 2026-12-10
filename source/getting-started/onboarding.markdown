@@ -2,41 +2,40 @@
 title: "Home Assistant 入门引导"
 description: "首次设置 Home Assistant。创建您的账户、从备份恢复，或从上次中断的地方继续。"
 ---
-
 在您的设备上[安装](/home-assistant/installation/) Home Assistant 之后，还有三个步骤即可完成设置。整个入门引导只需几分钟，并且都在浏览器中完成。您无需使用命令行或编写任何代码。
 
-If you close the browser before you finish, open the same address again. Onboarding continues at the step where you left off. If you already created your account, log in with it first.
+如果您在完成之前关闭了浏览器，请再次打开同一地址。入门引导会从您上次离开的步骤继续。如果您已经创建了账户，请先使用该账户登录。
 
-## Step 1: Open the welcome screen
+## 第 1 步：打开欢迎界面
 
 在浏览器中打开安装指南中显示的地址。
 
-- For {% term "Home Assistant Operating System" %}, this is usually `http://homeassistant.local/`.
-  - If Home Assistant does not open at that address, try `http://homeassistant.local:8123/`.
-  - If neither address opens, check your router's web interface for the IP address of your Home Assistant device. Then try `http://x.x.x.x/`, and if needed `http://x.x.x.x:8123/`, replacing `x.x.x.x` with that IP address.
-  - Result: You now see the **Preparing Home Assistant** page, while Home Assistant downloads its latest version. This might take 20 minutes or more, depending on your hardware and internet connection. Once preparation is finished, the welcome screen is shown.
-- For {% term "Home Assistant Container" %}, this is usually `http://YOUR_HOST:8123`, where `YOUR_HOST` is the host name or IP address of the computer running Home Assistant Container.
-  - Result: The welcome screen is shown.
-- You can also complete the onboarding in the [Home Assistant Companion app](https://companion.home-assistant.io/) on your phone. The app shows the same onboarding screens. To get the app, select **Download our app** on the welcome screen.
-- If you run into issues with this step, refer to the [installation troubleshooting](/home-assistant/installation/troubleshooting/).
+- 对于 {% term "Home Assistant Operating System" %}，通常是 `http://homeassistant.local/`.
+  - 如果 Home Assistant 未在该地址打开，请尝试 `http://homeassistant.local:8123/`.
+  - 如果两个地址都无法打开，请检查路由器的 Web 界面，找到 Home Assistant 设备的 IP 地址。然后尝试 `http://x.x.x.x/`, and if needed `http://x.x.x.x:8123/`,，将 `x.x.x.x` 替换为该 IP 地址。
+  - 结果：您现在会看到 **Preparing Home Assistant** 页面，同时 Home Assistant 正在下载其最新版本。根据您的硬件和互联网连接情况，这可能需要 20 分钟或更长时间。准备完成后，将显示欢迎界面。
+- 对于 {% term "Home Assistant Container" %}，通常是 `http://YOUR_HOST:8123`, where `YOUR_HOST` 是运行 Home Assistant Container 的计算机的主机名或 IP 地址。
+  - 结果：将显示欢迎界面。
+- 您也可以在手机上的 [Home Assistant Companion 应用](https://companion.home-assistant.io/)中完成入门引导。该应用会显示相同的入门引导界面。要获取该应用，请在欢迎界面上选择 **Download our app**。
+- 如果您在此步骤中遇到问题，请参阅[安装故障排除](/home-assistant/installation/troubleshooting/)。
 
 ## 第 2 步：创建新安装或恢复备份
 
 在欢迎界面上，选择是为新安装创建账户，还是恢复备份。
 
-To show the onboarding screens in another language, select the language at the bottom of the screen. Home Assistant also uses this language for the names of the areas that it creates for you.
+要以其他语言显示入门引导界面，请在屏幕底部选择语言。Home Assistant 也会使用该语言来命名它为您创建的区域。
 
-![Screenshot of the Home Assistant welcome screen.](/home-assistant/images/getting-started/onboarding_preparing_01_.png)
+![Home Assistant 欢迎界面的截图。](/home-assistant/images/getting-started/onboarding_preparing_01_.png)
 
 ### 为新安装创建账户
 
 要为新安装创建账户：
 
-1. On the welcome screen, select **Create my smart home**.
-2. Enter a **Name**, **Username**, and **Password**, and repeat the password under **Confirm password** to create the owner account of Home Assistant.
-   - Make sure the username is lowercase and contains no spaces.
-   - The **Name** is shown in the interface. You use the **Username** to log in.
-   - Store the name, username, and password somewhere safe. You can't recover the owner password from within Home Assistant. If you lose it, refer to [I'm locked out!](/home-assistant/docs/locked_out/#forgot-password).
+1. 在欢迎界面上，选择 **Create my smart home**。
+2. 输入 **Name**、**Username** 和 **Password**，并在 **Confirm password** 下再次输入密码，以创建 Home Assistant 的所有者账户。
+   - 确保用户名使用小写且不包含空格。
+   - **Name** 会显示在界面中。您使用 **Username** 登录。
+   - 请将名称、用户名和密码保存在安全的地方。您无法在 Home Assistant 内部恢复所有者密码。如果丢失，请参阅[我被锁定了！](/home-assistant/docs/locked_out/#forgot-password)。
 
    ![创建用户表单截图。](/home-assistant/images/getting-started/onboarding_username.png)
 
@@ -55,7 +54,7 @@ To show the onboarding screens in another language, select the language at the b
 
 ## 第 3 步：完成设置
 
-In this last step, you define the location of your home, choose the data that you want to share, and finish your setup. The location of your home is used to create the [home zone](/home-assistant/integrations/zone/#about-the-home-zone). To change it later, refer to [editing zones](/home-assistant/integrations/zone/#adding-a-new-zone-or-editing-zones). To change the country, time zone, or units later, refer to [Home information](/home-assistant/docs/configuration/basic/).
+在这最后一步中，您将定义您家的位置、选择您愿意共享的数据，并完成设置。您家的位置用于创建[家庭地理位置区域](/home-assistant/integrations/zone/#about-the-home-zone)。要稍后更改，请参阅[编辑地理位置区域](/home-assistant/integrations/zone/#adding-a-new-zone-or-editing-zones)。要稍后更改国家、时区或单位，请参阅[家庭信息](/home-assistant/docs/configuration/basic/)。
 
 1. 输入您家的位置。请执行以下操作之一：
    - 在 **Search address** 下搜索您的地址。
@@ -69,29 +68,29 @@ In this last step, you define the location of your home, choose the data that yo
 
    ![Help us help you 界面截图，包含共享基本分析、使用情况、统计数据和诊断信息的选项。](/home-assistant/images/getting-started/onboarding_share_anonymized_info.png)
 
-   - Sharing is turned off by default. Sharing some of this data helps the Home Assistant project find out which platforms to support and where to focus its efforts.
-   - **Usage** and **Statistical data** require **Basic analytics**. Turning on one of them also turns on **Basic analytics**. Turning off **Basic analytics** also turns them off.
-   - The data is anonymized and aggregated. To see the charts made from this data, take a look at the [analytics page](https://analytics.home-assistant.io/).
-4. Review the final setup screen.
-   - If Home Assistant has found compatible devices, you see **We found compatible devices!** and a list of {% term integrations %}. The list shows the integrations that Home Assistant has already added, and the ones it discovered. Examples are integrations for devices on your network and for USB adapters plugged into your system. If your system has Bluetooth, the list can also show integrations for nearby Bluetooth devices. You might need to finish setting up the discovered ones. You can do that later under {% my integrations title="**Settings** > **Devices & services**" %}.
-   - The list doesn't show the integrations that Home Assistant adds to every installation. The four integrations listed in [What onboarding sets up](#what-onboarding-sets-up) are examples.
-   - If the list is long, the last item shows how many more integrations there are. For example, it shows **+3 more**.
-   - If no compatible devices are found, you see **All set!** instead.
-5. Select **Finish** to complete onboarding.
-   - Result: The **Overview** [dashboard](/home-assistant/dashboards/) opens.
+   - 共享默认处于关闭状态。共享其中一些数据有助于 Home Assistant 项目了解应支持哪些平台以及应将精力集中在何处。
+   - **Usage** 和 **Statistical data** 需要 **Basic analytics**。开启其中一项也会开启 **Basic analytics**。关闭 **Basic analytics** 也会关闭它们。
+   - 数据经过匿名化和聚合处理。要查看根据这些数据生成的图表，请查看[分析页面](https://analytics.home-assistant.io/)。
+4. 查看最终设置界面。
+   - 如果 Home Assistant 找到了兼容的设备，您会看到 **We found compatible devices!** 以及一个 {% term integrations %} 列表。该列表显示 Home Assistant 已添加的集成以及它发现的集成。例如，针对您网络中设备的集成以及插入您系统的 USB 适配器的集成。如果您的系统具有蓝牙，该列表还可以显示附近蓝牙设备的集成。您可能需要完成已发现集成的设置。您可以稍后在 {% my integrations title="**Settings** > **Devices & services**" %} 下完成。
+   - 该列表不会显示 Home Assistant 为每个安装添加的集成。[入门引导会设置什么](#what-onboarding-sets-up)中列出的四个集成就是示例。
+   - 如果列表很长，最后一项会显示还有多少个集成。例如，它会显示 **+3 more**。
+   - 如果未找到兼容的设备，您会看到 **All set!**。
+5. 选择 **Finish** 以完成入门引导。
+   - 结果：将打开 **Overview** [仪表盘](/home-assistant/dashboards/)。
 
-## What onboarding sets up
+## 入门引导会设置什么
 
-When you create a new installation, onboarding sets up the following for you:
+当您创建新安装时，入门引导会为您设置以下内容：
 
-- The owner account, and a [person](/home-assistant/integrations/person/) with the same name
-- Three {% term areas %}: **Living Room**, **Kitchen**, and **Bedroom**
-- The [home zone](/home-assistant/integrations/zone/#about-the-home-zone), at the location of your home
-- A **Map** dashboard in the sidebar
-- Four integrations:
-  - [Google Translate text-to-speech](/home-assistant/integrations/google_translate/)
-  - [Meteorologisk institutt (Met.no)](/home-assistant/integrations/met/), a weather {% term service %} that provides the forecast for your home
+- 所有者账户，以及一个同名的[人员](/integrations/person/)
+- 三个[区域](/getting-started/concepts-terminology/#areas)：**Living Room**、**Kitchen** 和 **Bedroom**
+- [家庭地理位置区域](/integrations/zone/#about-the-home-zone)，位于您家的位置
+- 侧边栏中的 **Map** 仪表盘
+- 四个集成：
+  - [Google Translate 文本转语音](/home-assistant/integrations/google_translate/)
+  - [Meteorologisk institutt (Met.no)](/home-assistant/integrations/met/)，一个天气 {% term service %}，可提供您家的天气预报
   - [Radio Browser](/home-assistant/integrations/radio_browser/)
-  - [Shopping list](/home-assistant/integrations/shopping_list/)
+  - [购物清单](/home-assistant/integrations/shopping_list/)
 
 {% include getting-started/next_step.html step="Concepts & Terminology" link="/getting-started/concepts-terminology/" %}

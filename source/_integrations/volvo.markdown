@@ -6,7 +6,6 @@ related:
   - url: https://developer.volvocars.com/
     title: Volvo 开发者门户
 ---
-
 **Volvo** {% term integration %}（集成）用于集成您的 [Volvo](https://www.volvocars.com/) 车辆。
 
 ## 使用场景
@@ -46,7 +45,7 @@ related:
 {% note %}
 Home Assistant 将使用 Nabu Casa 提供的账户关联功能与 Volvo 进行身份验证。此服务**免费提供**，不需要 Nabu Casa 订阅，也是使用此集成的首选方式。
 
-如果您禁用了 [Home Assistant Link 集成](/home-assistant/integrations/cloud/)，请阅读“使用自定义应用程序凭据”部分。
+如果您禁用了 [Home Assistant Link 集成](/home-assistant/integrations/cloud/)，请阅读"使用自定义应用程序凭据"部分。
 {% endnote %}
 
 {% details "Using custom application credentials" icon="mdi:account-key" %}
@@ -71,6 +70,11 @@ Home Assistant 将使用 Nabu Casa 提供的账户关联功能与 Volvo 进行�
 {% enddetails %}
 
 {% include integrations/config_flow.md %}
+
+您会被重定向到 Volvo 的登录页面。
+
+- 如果登录页面显示 **Remember me**，请选中它。这样可以让您保持登录状态长达三个月。
+- 使用与您的车辆相同的 Volvo 账户登录。
 
 {% configuration_basic %}
 API key:
@@ -216,7 +220,6 @@ VIN:
 ### 自动化：车门未关时通知
 
 此示例在所选车门或尾门保持打开五分钟时发送通知。
-
 ```yaml
 alias: "Notify if Volvo doors are left open"
 triggers:
@@ -237,13 +240,11 @@ actions:
     data:
       message: "A Volvo door or the tailgate has been left open for five minutes."
 ```
-
 ### 预计充电完成时间
 
 Volvo API 仅提供预计充电时间（以分钟为单位）。要计算完成时间，您可以使用下面的模板创建一个**模板传感器**辅助元素。
 
 {% raw %}
-
 ```jinja2
 {% set charging_time =
   states('sensor.volvo_YOUR_MODEL_estimated_charging_time') | int(0) %}
@@ -254,7 +255,6 @@ Volvo API 仅提供预计充电时间（以分钟为单位）。要计算完成�
   {{ this.state }}
 {%- endif %}
 ```
-
 {% endraw %}
 
 将 **Device class** 设置为 **Timestamp**，并可选择在 **Device** 中选择您的车辆。
@@ -273,9 +273,15 @@ Volvo API 仅提供预计充电时间（以分钟为单位）。要计算完成�
 
 ## 已知限制
 
-官方 Volvo 应用可以访问功能更丰富的 API。因此，此集成无法提供实时更新、显示胎压数值、启动空气净化、安排气候控制、显示气候控制状态等。
+### 与 Volvo 应用的对比
 
-## 故障排除
+官方 Volvo 应用可以访问功能更丰富的 API。因此，此集成无法提供实时更新、显示轮胎压力值、启动空气净化、安排气候预调节、显示气候预调节状态等功能。
+
+### 令牌有效期
+
+Volvo 令牌最多可以刷新三个月。之后，您需要重新进行身份验证。当需要重新身份验证时，该集成会通知您。
+
+## 故障排查
 
 ### `charging_power_status` 实体显示 `fault` 值或不可用
 

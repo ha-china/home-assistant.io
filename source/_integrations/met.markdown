@@ -8,18 +8,31 @@ related:
   - url: https://api.met.no/doc/TermsOfService
     title: Met.no 服务条款
 ---
-
 **Meteorologisk institutt (Met.no)** {% term integration %} 使用 [Met.no](https://met.no/) 网络服务获取您所在位置的气象数据。天气预报由挪威气象局（Norwegian Meteorological Institute）和 NRK 提供。该服务免费，且不需要 API 密钥。
 
 {% include integrations/config_flow.md %}
 
-默认情况下，该集成使用您的 Home Assistant [家庭位置](/home-assistant/docs/configuration/basic/)。要获取其他位置的天气数据，请多次添加该集成，并为每个实例指定不同的坐标。
+在初始设置期间，如果您设置了家庭位置，Home Assistant 会为该位置设置此集成。
+此预报跟随您的家庭位置。
+当您更改家庭位置时，预报也会随之更改。
+要更改您的家庭位置，请按照[编辑家庭信息](/docs/configuration/basic/#editing-the-home-information)中的步骤操作。
+
+要为更多地点获取预报，请为每个地点[添加一个服务](/common-tasks/general/integrations/#adding-another-instance-of-an-integration)。
+**位置**地图从您的家庭位置开始。
+您自行添加的预报会保留在其所在位置，即使您之后更改了家庭位置也是如此。
+
+创建服务时，您可以输入**设备名称**并选择一个**区域**。
+天气 {% term entity %} 会使用该设备名称。
+如果没有名称，它会显示该地点的坐标，例如 `Met.no (59.91, 10.75)`。
+对于其他地点的预报，您通常不需要 {% term area %}。
+当该地点属于您的家庭时，区域会很有帮助，例如您设置为区域的度假屋。
+要了解更多信息，请参阅[区域](/docs/organizing/areas/)。
 
 ## 配置选项
 
 {% configuration_basic %}
 Location:
-  description: "要获取天气数据的位置。"
+  description: "要获取天气预报的地点。如果您更改了初始设置所设置的预报位置，它就不再跟随您的家庭位置。"
 Elevation:
   description: "位置的海拔高度（米）。这会影响温度预报的准确性，尤其是在山区。"
 {% endconfiguration_basic %}
@@ -32,7 +45,6 @@ Elevation:
 
 - 温度和露点
 - 湿度和气压
-- 能见度
 - 风速、阵风和风向
 - 云量
 - 紫外线指数

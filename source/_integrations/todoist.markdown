@@ -10,14 +10,13 @@ related:
   - docs: /dashboards/todo-list/
     title: 待办事项列表卡片
   - docs: /dashboards/dashboards/
-    title: 仪表盘
+    title: Managing dashboards
   - docs: /integrations/calendar/
     title: 日历
   - url: https://todoist.com
     title: Todoist 项目
 ---
-
-此 {% term integration %} 允许您将 [Todoist 项目](https://todoist.com) 作为 [todo](/home-assistant/integrations/todo/) 或 [calendar](/home-assistant/integrations/calendar/) 实体（entity）进行连接。所有任务大约每分钟更新一次。
+此 {% term integration %} 允许您将 [Todoist 项目](https://todoist.com) 作为 [todo](/home-assistant/integrations/todo/) 或 [calendar](/home-assistant/integrations/calendar/) 实体进行连接。所有任务大约每分钟更新一次。
 
 
 如果您在该项目中有到期任务，则 {% term calendar %} 实体将处于 `on` 状态。如果项目中的所有任务都已完成，或者项目根本没有任何任务，则它将处于 `off` 状态。
@@ -30,7 +29,7 @@ related:
 
 ## 自定义项目
 
-您可以使用 {% term "`configuration.yaml`" %} 手动配置 Todoist 日历（仅限）集成，它可以指定与您设置的条件相匹配的“自定义”项目。您应该优先使用上述通过 UI 配置 Todoist 的说明。
+您可以使用 {% term "`configuration.yaml`" %} 手动配置 Todoist 日历（仅限）集成，它可以指定与您设置的条件相匹配的"自定义"项目。您应该优先使用上述通过 UI 配置 Todoist 的说明。
 
 {% details "手动自定义项目配置" %}
 
@@ -40,7 +39,7 @@ token:
   required: true
   type: string
 custom_projects:
-  description: 您想要创建的任何“自定义”二进制传感器项目的详细信息。
+  description: 您想要创建的任何"自定义"二进制传感器项目的详细信息。
   required: false
   type: list
   keys:
@@ -63,7 +62,6 @@ custom_projects:
 {% endconfiguration %}
 
 下面是一个更高级的 {% term "`configuration.yaml`" %} 示例：
-
 ```yaml
 # Example configuration.yaml entry
 calendar:
@@ -82,7 +80,6 @@ calendar:
           - Mathematical Structures II
           - Calculus II
 ```
-
 如您所见，这里有 4 个自定义项目：
 
 - 一个包含此账户上*所有*任务的项目。
@@ -91,11 +88,11 @@ calendar:
 
 - 一个包含此账户上未来一周内到期的*所有*任务的项目。
 
-- 一个包含带有“Homework”标签的所有内容的项目，仅考虑 2 个项目。
+- 一个包含带有"Homework"标签的所有内容的项目，仅考虑 2 个项目。
 
 您可以混合搭配这些属性来创建各种自定义项目。您甚至可以使用 [IFTTT](https://ifttt.com/todoist) 创建带有特定标签的任务，然后让 Home Assistant 在带有该标签的任务到期时执行某种自动化。
 
-Home Assistant 会尽力[确定每个项目中“最”重要的任务](https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/todoist/calendar.py)，而正是该任务的状态会被报告。您可以通过 `all_tasks` 数组访问其他即将到期的任务（见下文）。
+Home Assistant 会尽力[确定每个项目中"最"重要的任务](https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/todoist/calendar.py)，而正是该任务的状态会被报告。您可以通过 `all_tasks` 数组访问其他即将到期的任务（见下文）。
 
 {% enddetails %}
 
@@ -111,7 +108,7 @@ Todoist 已完成的待办事项在 Home Assistant 中不可见，因为 Todoist
 
  - **all_day**: 如果报告的任务没有到期日期，则为 `True`。如果设置了到期日期，则为 `False`。
 
- - **message**: 此项目中即将到来的“最重要”任务的标题。
+ - **message**: 此项目中即将到来的"最重要"任务的标题。
 
  - **description**: 指向 Todoist 网站上该任务的 URL。
 

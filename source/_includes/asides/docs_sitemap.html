@@ -11,9 +11,9 @@
 </li>
 
 {%- comment -%}
-  The automation branch stays open on the trigger, condition, action, and
-  building block reference pages, so you keep the automation context when you
-  browse them.
+  自动化分支会在触发器、条件、动作和
+  构建块参考页面上保持展开，因此当你
+  浏览这些页面时，可以保留自动化上下文。
 {%- endcomment -%}
 {%- assign in_automation_reference = false -%}
 {%- if root == 'triggers' or root == 'conditions' or root == 'actions' or root == 'building-blocks' -%}
@@ -98,7 +98,7 @@
       <iconify-icon icon="mdi:about-circle"></iconify-icon> 仪表盘基础
       <ul>
         <li>{% active_link /dashboards/ Introduction %}</li>
-        <li>{% active_link /dashboards/dashboards/ Dashboard types %}</li>
+        <li>{% active_link /dashboards/dashboards/ Managing dashboards %}</li>
         <li>{% active_link /dashboards/customizing-the-sidebar/ Customizing the sidebar %}</li>
         <li>{% active_link /dashboards/views/ Views %}</li>
         <li>{% active_link /dashboards/cards/ Cards %}</li>
