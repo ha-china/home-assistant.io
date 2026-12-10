@@ -3,83 +3,96 @@ title: "教程：创建你的第一个自动化"
 description: "使用可视化编辑器构建你的第一个 Home Assistant 自动化，无需编写代码。"
 ---
 
-现在你的设备已经连接好了，可以让它们发挥作用了。{% term Automations %}（自动化）能让你的家自主响应各种情况：太阳落山时开灯、所有人离开时调低暖气，或者睡前提醒你关闭车库门。你将使用可视化自动化编辑器来构建它们，因此无需编写任何代码即可跟随本教程操作。
+In this tutorial, you create your first {% term automations %}. Automations let your home react to things on its own: turn the lights on when the sun goes down, lower the heat when everyone leaves, or remind you to close the garage door at bedtime. You build them with the visual automation editor, so you can follow this tutorial without writing a single line of code.
 
-在本教程中，你将创建两个自动化：一个在日落前开灯，另一个在工作日的前一晚稍晚时调暗灯光。
+## What you will build
 
-## 在日落前开灯
+You create two automations. They don't depend on each other, so you can follow both or pick only one. You don't need a smart device for either of them.
 
-### 前提条件
+- The first adds milk to your shopping list every Tuesday.
+- The second warns you about frost the evening before a workday.
 
-- 你已经[安装了 Home Assistant](/home-assistant/installation/)。
-- 你已经完成了[入门引导步骤](/home-assistant/getting-started/onboarding/)。
-- 你已经按照[添加集成](/home-assistant/getting-started/integration/)的步骤操作。
-- 你有一个已集成到 Home Assistant 的灯。
-  - 如果你还没有灯，并且不确定买什么，可以试试 [Philips Hue](/home-assistant/integrations/hue/)、[Nanoleaf](/home-assistant/integrations/nanoleaf/)，或支持 [WLED](/home-assistant/integrations/wled/) 的产品。
-- 你的灯已分配到某个 {% term area %}（区域），这样你可以一次性打开房间里的所有灯。欲了解更多，请参阅[区域（Areas）](/home-assistant/docs/organizing/areas/)。
+At the end, you have two automations that you can keep or adapt.
 
-### 在日落前自动开灯
+Along the way, you learn the following:
 
-1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}，选择 **Create automation** > **Create new automation**。
-   - 结果：会打开一个空的自动化。
-2. 定义什么启动自动化。这就是 {% term trigger %}（触发器）。
-   1. 在 **When** 部分，选择 **Add trigger**。
-   2. 在搜索框中搜索并选择 **Sunset**。
-   3. 在 **Offset** 下，选择 **Before**。
-   4. 在 **Duration** 下，输入 30 分钟。
-   - 结果：自动化将在日落前 30 分钟启动。
-3. 定义自动化做什么。这就是 {% term action %}（动作）。
-   1. 在 **Then do** 部分，选择 **Add action**。
-   2. 在搜索框中搜索并选择 **Turn on light**。
-   3. 在 **Targets** 下，选择 **Add target**，然后选择你的灯所在的区域。
-      - 例如，选择 **Living room** 以打开客厅里的所有灯。
-4. 要保存自动化，选择 **Save**。输入名称，以及可选的描述，然后再次选择 **Save**。
-   - 选择一个具体的名称，这样即使你有很多自动化，也能找到它。
-     - 例如，`Turn on living room lights before sunset`。
-   - 结果：自动化将在日落前 30 分钟打开灯。想立即看到效果，可以[测试你的自动化](/home-assistant/docs/automation/testing/#testing-your-automation)。
+- How to create an automation in the visual editor.
+- How a {% term trigger %} starts an automation, and how a {% term condition %} limits when it continues.
+- How an {% term action %} makes something happen.
+- How to test an automation.
 
-## 在工作日的前一晚调暗灯光
+## Prerequisites
 
-此自动化在工作日的前一晚的特定时间调暗灯光，但仅当灯处于开启状态时。
+- You have [installed Home Assistant](/installation/).
+- You have completed the [onboarding steps](/getting-started/onboarding/), which set up the shopping list for you.
 
-### 前提条件
+## Adding milk to the shopping list on Tuesdays
 
-- 你已经[安装了 Home Assistant](/home-assistant/installation/)。
-- 你已经完成了[入门引导步骤](/home-assistant/getting-started/onboarding/)。
-- 你已经按照[添加集成](/home-assistant/getting-started/integration/)的步骤操作。
-- 你有一个已集成到 Home Assistant 的可调光灯。
-- 你已经设置了 [Workday](/home-assistant/integrations/workday/) 集成，并将 **Offset** 设置为 `1`，这样其传感器就能显示明天是否为工作日。
+This {% term automation %} adds milk to your shopping list every Tuesday morning, so you don't forget it when you go shopping.
 
-### 在工作日的前一晚调暗灯光
+1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
+   - Result: An empty automation opens.
+2. Define what starts the automation. This is the {% term trigger %}.
+   1. In the **When** section, select **Add trigger**.
+   2. Search for and select the **Time** trigger.
+   3. Choose a fixed time, and enter the time.
+      - For example, `08:00`.
+   4. Under **Days of the week**, select **Tuesday**.
+   - Result: The automation starts every Tuesday at the time you chose.
+3. Define what the automation does. This is the {% term action %}.
+   1. In the **Then do** section, select **Add action**.
+   2. Under **By target**, expand **Entities** > **To-do list** and select **Shopping list**.
+   3. From the actions shown for the shopping list, select **Add to-do list item**.
+   4. In **Item name**, enter `Milk`.
+4. To save the automation, select **Save**. Enter a name, and optionally a description, and then select **Save** again.
+   - Choose a specific name, so that you can find the automation even when you have many.
+     - For example, `Add milk to the shopping list on Tuesdays`.
+5. [Test your automation](/docs/automation/testing/#testing-your-automation), and then check your shopping list.
+   - Result: The shopping list has a new item, **Milk**.
 
-1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}，选择 **Create automation** > **Create new automation**。
-   - 结果：会打开一个空的自动化。
-2. 设置自动化启动的时间。
-   1. 在 **When** 部分，选择 **Add trigger** > **Time** > **Time**。
-   2. 选择一个固定时间，并输入该时间。
-      - 例如，`21:45`。
-3. 添加一个 {% term condition %}（条件），使自动化仅在工作日的前一晚继续执行。
-   1. 在 **And if** 部分，选择 **Add condition**。
-   2. 在搜索框中搜索并选择 **State**。
-   3. 在 **Entity** 中，选择你的工作日传感器。
-   4. 在 **State** 中，选择 **On**。
-4. 确保仅在灯开启时才调暗。为此，请使用 **If-then** 构建块。
-   1. 在 **Then do** 部分，选择 **Add action** > **Blocks** > **If-then**。
-   2. 在 **If** 下，选择 **Add condition**，然后搜索并选择 **State**。
-   3. 在 **Entity** 中，选择你的灯。在 **State** 中，选择 **On**。
-   - 结果：**Then** 下的动作仅在灯开启时才会运行。
-5. 定义如何调暗灯光。
-   1. 在 **Then** 下，选择 **Add action**，然后搜索并选择 **Turn on light**。
-   2. 在 **Targets** 下，选择 **Add target**，然后选择你的灯。
-   3. 设置 **Brightness**。根据你的灯，你还可以设置 **Color temperature** 或 **Color**。
-6. 要保存自动化，选择 **Save**。输入名称，以及可选的描述，然后再次选择 **Save**。
-   - 例如，`Dim living room light the night before a workday`。
-7. [测试你的自动化](/home-assistant/docs/automation/testing/#testing-your-automation)。
+## Getting a frost warning the evening before a workday
+
+This {% term automation %} sends you a notification on the evening before a workday when it is already cold, so you know that your car might be frosty the next morning.
+
+Prerequisites:
+
+- You have followed the steps on [adding an integration](/getting-started/integration/), and set up the [Workday](/integrations/workday/) {% term integration %} with **Offset** set to `1`, so its {% term sensor %} shows whether tomorrow is a workday.
+- You have a weather forecast for your home. For the steps, refer to [Step 2: Add the weather forecast](/getting-started/onboarding_dashboard/#step-2-add-the-weather-forecast).
+
+1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
+   - Result: An empty automation opens.
+2. Set the time when the automation starts. This is the {% term trigger %}.
+   1. In the **When** section, select **Add trigger**.
+   2. Search for and select the **Time** trigger.
+   3. Choose a fixed time, and enter the time.
+      - For example, `21:45`.
+3. Add a {% term condition %}, so that the automation only continues if tomorrow is a workday.
+   1. In the **And if** section, select **Add condition**.
+   2. From the search box, search for and select **State**.
+   3. In **Entity**, select the {% term sensor %} **Workday**.
+      - If you gave the sensor another name in the integration tutorial, select that name.
+   4. In **State**, select **On**.
+4. Add a second condition, so that the automation only continues if it is already cold.
+   1. In the **And if** section, select **Add condition**.
+   2. From the search box, search for and select **Numeric state**.
+   3. In **Entity**, select your weather {% term entity %}.
+   4. In **Attribute**, select **Temperature**.
+   5. In **Below**, enter a temperature just above freezing.
+      - For example, enter `3` if your weather uses °C, or `37` if it uses °F.
+   - Result: The automation only continues if tomorrow is a workday and the temperature is below the value you entered.
+5. Define what the automation does. This is the {% term action %}.
+   1. In the **Then do** section, select **Add action**.
+   2. From the search box, search for and select **Persistent Notification: Create persistent notification**.
+   3. In **Message**, enter the text of the notification.
+      - For example, `Tomorrow is a workday and it is already cold. Your car might be frosty. Bring gloves and an ice scraper.`
+6. To save the automation, select **Save**. Enter a name, and optionally a description, and then select **Save** again.
+   - For example, `Frost warning the evening before a workday`.
+7. [Test your automation](/docs/automation/testing/#testing-your-automation).
+   - Result: The notification appears in the **Notifications** list in the sidebar.
+
+## Next steps
+
+- To get a notification like the frost warning on your phone, install the [Home Assistant Companion app](https://companion.home-assistant.io/). Then replace the action with **Send a notification message**, and select your phone as the target. A persistent notification is only shown in Home Assistant.
+- Read more about [triggers](/docs/automation/trigger/), [conditions](/docs/automation/condition/), and [actions](/docs/automation/action/).
 
 {% include getting-started/next_step.html step="Presence detection" link="/getting-started/presence-detection/" %}
-
-如果你在完成本教程后想了解更多关于自动化的内容，请参阅以下页面：
-
-- [触发器（Triggers）](/home-assistant/docs/automation/trigger/)
-- [条件（Conditions）](/home-assistant/docs/automation/condition/)
-- [动作（Actions）](/home-assistant/docs/automation/action/)

@@ -23,12 +23,13 @@ Home Assistant 需要知道流入/流出电池的能量。这些数据可以通�
 
 一旦电池数据在 Home Assistant 中可用，就可以将电池添加到能源仪表盘：
 
-1. 前往 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}。
-2. 在 **Home battery storage** 下，选择 **Add battery system**。
-3. 在 **What does your battery measure?** 下，选择与您电池传感器匹配的选项。要了解哪个选项适合您，请参阅[选择电池测量内容](#choose-what-your-battery-measures)。
-4. 选择电池的能量传感器。
-5. 可选：选择功率传感器和荷电状态传感器，并设置[电池容量](#battery-capacity)。功率传感器用于实时功率视图，例如 **Now** 标签页。
-6. 选择 **Save**。
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+2. Under **Home battery storage**, select **Add battery system**.
+3. Under **What does your battery measure?**, select the option that matches your battery's sensors. To find out which option fits, see [choose what your battery measures](#choose-what-your-battery-measures).
+4. Select the energy sensors for your battery.
+5. Optionally, enter a **Display name** for your battery. If you leave it empty, the name is taken from the selected statistics or the device they belong to.
+6. Optionally, select power sensors and a state of charge sensor, and set the [battery capacity](#battery-capacity). Power sensors are used by the live power views, such as the **Now** tab.
+7. Select **Save**.
 
 只有兼容的统计信息可供选择。如果您有多个电池，请分别添加每个电池。每个电池可以使用不同的选项。
 

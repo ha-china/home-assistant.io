@@ -9,7 +9,10 @@ description: "集成将 Home Assistant 连接到您的设备和服务。自定�
 
 {% term integration %}（集成）运行在 Home Assistant 内部。它将 Home Assistant 连接到某个设备或服务，例如您的灯具、扫地机器人或天气服务。集成可以添加设备和实体（entity），供您在仪表盘和自动化中使用。
 
-您可以在 {% my integrations title="**Settings** > **Devices & services**" %} 下添加集成。所有安装类型都支持集成。有关 Home Assistant 自带集成的文档，请参阅[集成列表](/home-assistant/integrations/)。
+You add integrations under {% my integrations title="**Settings** > **Devices & services**" %}.
+Integrations are available on all installation types.
+For documentation on the integrations that come with Home Assistant, refer to the [list of integrations](/integrations/).
+For documentation on the entity and system integrations, which provide building blocks and core features, refer to [Entity and system integrations](/docs/configuration/entity-and-system-integrations/).
 
 ## 自定义集成
 

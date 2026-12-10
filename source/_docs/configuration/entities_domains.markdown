@@ -23,18 +23,4 @@ Home Assistant 中的每个集成都有一个唯一的标识符：域（domain�
 - 集成域主要为其自身提供功能：例如 Hue、Matter 或 Zigbee。
 - 实体域本身并不使用其功能，而是为其他集成提供这些功能以供使用。
 
-下面列出的集成被用作实体域。它们也被称为*构建块集成*（building block integrations）或*实体集成*（entity integrations）：
-
-<ul>
-{%- for integration in site.integrations %}
-
-    {%- if integration.ha_integration_type == "entity" %}
-        {%- assign name = integration.title -%}
-        {%- assign target = integration.ha_domain | prepend: "/integrations/" -%}
-
-        <li><a href="{{target}}">{{name}}</a></li>
-
-    {%- endif -%}
-{%- endfor %}
-
-</ul>
+The integrations that are used as entity domains are also referred to as *building block integrations* or *entity integrations*. For the list, refer to [All entity and system integrations](/docs/configuration/all-entity-and-system-integrations/#entity-integrations).

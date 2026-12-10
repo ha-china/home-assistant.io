@@ -56,3 +56,20 @@ Home Assistant 可以将单个设备的能耗集成到 Home Assistant 中。这�
 {% important %}
 要设置层级关系，你必须先将所有相关实体作为单个设备添加到能源仪表盘中。只有已列在单个设备下的设备才能被选为其他设备的“上游设备”。
 {% endimportant %}
+
+## Names of individual devices
+
+On the Energy dashboard, an individual device is shown with the name of the device its sensor belongs to.
+For a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices), such as an outlet on a power strip, the name of the parent device comes first, unless the child device has its own area.
+If two individual devices would get the same name, for example, because you added two sensors of the same device, the entity name is added to tell them apart.
+A sensor that doesn't belong to a device is shown with its entity name. A statistic provided directly by an integration is shown with the statistic's name.
+
+To show a different name on the Energy dashboard, set a display name:
+
+1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
+2. Under **Individual electrical devices**, **Individual water devices**, or **Individual gas devices**, select the device.
+3. Enter a **Display name**.
+   - If the field is empty, it shows the name that is used by default.
+4. Select **Save**.
+
+The display name doesn't rename the device or its entities.
