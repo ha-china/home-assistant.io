@@ -73,8 +73,26 @@ function walk(dir) {
             return q.slice(1).startsWith(PREFIX) ? m : `${attr}=${prefixSrcset(q)}`;
           }
           return q.slice(1).startsWith(PREFIX) ? m : `${attr}=${prefixAttr(q)}`;
-        })
-        .replace(CSS_URL, (m, q) => (q.slice(1).startsWith(PREFIX) ? m : `url(${prefixAttr(q)})`));
+        });
+      if (name.name.endsWith(".xml")) {
+        // atom <link>/<id> and sitemap <loc> hold root-relative URLs as text.
+        // JS_PATH is NOT applied to xml: escaped code samples in blog posts
+        // contain root-looking strings that must stay verbatim.
+        text = text.replace(
+          /(<(?:loc|id|link|url)>)\/(?!home-assistant\/|\/)([^<]*)<\//g,
+          (m, tag, rest) => `${tag}/${PREFIX.slice(1)}/${rest}</`,
+        );
+      } else {
+        // JSON config/data and inline <script> strings carry bare paths
+        text = text.replace(JS_PATH, (m, q) => {
+          if (m === `${q}${PREFIX}${q}` || m.startsWith(`${q}${PREFIX}/`)) return m;
+          return `${q}${PREFIX}${m.slice(1)}`;
+        });
+      }
+      // inline <style> url(...) in html and css files
+      text = text.replace(CSS_URL, (m, q) =>
+        q.slice(1).startsWith(PREFIX) ? m : `url(${prefixAttr(q)})`,
+      );
     }
     if (text !== before) {
       writeFileSync(path, text);
