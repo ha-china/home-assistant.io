@@ -1,6 +1,6 @@
 ---
-title: "Customizing the sidebar"
-description: "Reorder and hide the items in the Home Assistant sidebar with the mouse, by touch, or with the keyboard. Collapse the sidebar, hide it on one device, or reset it to its defaults."
+title: "自定义侧边栏"
+description: "使用鼠标、触摸或键盘重新排序和隐藏 Home Assistant 侧边栏中的项目。折叠侧边栏、在某个设备上隐藏它，或将其重置为默认设置。"
 related:
   - docs: /dashboards/
     title: Dashboards
@@ -13,112 +13,109 @@ related:
 ---
 侧边栏是 Home Assistant 左侧的菜单。
 它列出了你的仪表盘，并让你可以访问**设置**、通知和用户个人资料。
+本页介绍如何按你喜欢的顺序排列项目、隐藏不使用的项目，以及更改侧边栏占用的空间。
 
-The sidebar is the menu on the left side of Home Assistant.
-It lists your dashboards, and gives you access to **Settings**, your notifications, and your user profile.
-This page shows you how to put the items in the order you like, hide the ones you don't use, and change how much room the sidebar takes up.
-
-Everyone can change their own sidebar.
-To decide which dashboards are available in the sidebar for all users, you need to be an administrator.
+每个人都可以更改自己的侧边栏。
+要决定所有用户的侧边栏中显示哪些仪表盘，你需要是管理员。
 
 ## 重新排列侧边栏中的项目
 
-## How sidebar changes are saved
+## 侧边栏更改的保存方式
 
-Different changes apply to different places:
+不同的更改会应用到不同的位置：
 
-- The order of the items, and which items are hidden, are saved with your user account. They apply on every device where you sign in with that user. Other users keep their own sidebar.
-- Whether the sidebar is collapsed, and the **Always hide the sidebar** setting, only apply to the browser or app you are using.
-- Whether a dashboard is offered in the sidebar at all is decided by an administrator and applies to all users.
+- 项目的顺序以及隐藏了哪些项目，会保存在你的用户账户中。它们会应用于你使用该用户登录的每台设备。其他用户保留他们自己的侧边栏。
+- 侧边栏是否折叠，以及**始终隐藏侧边栏**设置，仅应用于你正在使用的浏览器或应用。
+- 仪表盘是否在侧边栏中提供，由管理员决定，并应用于所有用户。
 
-If one device needs a different sidebar than your other devices, sign in on that device with a separate user.
-For example, use a separate user for a wall tablet.
+如果某台设备需要与其他设备不同的侧边栏，请在该设备上使用单独的用户登录。
+例如，为壁挂平板电脑使用单独的用户。
 
-## Reordering and hiding sidebar items
+## 重新排列和隐藏侧边栏项目
 
-1. Open the **Edit sidebar** dialog in one of these ways:
-   - Press and hold the sidebar header, where it says **Home Assistant**.
-   - Go to {% my profile_preferences title="**User profile** > **Appearance**" %}. Next to **Change the order and hide items from the sidebar**, select **Edit**.
+1. 通过以下任一方式打开**编辑侧边栏**对话框：
+   - 按住侧边栏标题，即显示 **Home Assistant** 的位置。
+   - 前往 {% my profile_preferences title="**User profile** > **Appearance**" %}。在**更改顺序并从侧边栏隐藏项目**旁边，选择**编辑**。
 
-   ![The Edit sidebar dialog. Each item has a drag handle. Each item except the default dashboard also has a hide button.](/images/dashboards/sidebar-edit-dialog.png)
-2. To move an item, drag it by its handle {% icon "mdi:drag-horizontal-variant" %} to the new position.
-3. To hide an item, select the hide {% icon "mdi:eye" %} button next to it.
-   - Result: The item is grayed out and moves to the end of the list.
-   - You can't hide your default dashboard. It is marked with **(default)**.
-4. To show a hidden item, select the show {% icon "mdi:eye-off" %} button next to it.
-   - Some built-in dashboards aren't in the list until an administrator adds them to the sidebar. Examples are **Lights**, **Climate**, **Security**, and **Maintenance**. To add one, refer to [Adding a dashboard to the sidebar](#adding-a-dashboard-to-the-sidebar).
-5. Select **Save**.
-   - Result: The sidebar shows your items in the new order, on all devices where you are signed in.
+   ![编辑侧边栏对话框。每个项目都有一个拖动手柄。除默认仪表盘外，每个项目还有一个隐藏按钮。](/images/dashboards/sidebar-edit-dialog.png)
+2. 要移动项目，请通过其手柄 {% icon "mdi:drag-horizontal-variant" %} 将其拖动到新位置。
+3. 要隐藏项目，请选择其旁边的隐藏 {% icon "mdi:eye" %} 按钮。
+   - 结果：该项目变灰并移到列表末尾。
+   - 你无法隐藏默认仪表盘。它标有**（默认）**。
+4. 要显示隐藏的项目，请选择其旁边的显示 {% icon "mdi:eye-off" %} 按钮。
+   - 某些内置仪表盘在管理员将其添加到侧边栏之前不会出现在列表中。例如**灯光**、**气候**、**安全**和**维护**。要添加一个，请参阅[将仪表盘添加到侧边栏](#adding-a-dashboard-to-the-sidebar)。
+5. 选择**保存**。
+   - 结果：侧边栏会在你登录的所有设备上按新顺序显示你的项目。
 
-**Settings**, **Notifications**, and your user profile are not in the list.
-They always stay at the bottom of the sidebar.
+**设置**、**通知**和你的用户个人资料不在列表中。
+它们始终位于侧边栏底部。
 
-## Reordering sidebar items with the keyboard
+## 使用键盘重新排列侧边栏项目
 
-You can move items without a mouse.
+你可以在没有鼠标的情况下移动项目。
 
-1. Go to {% my profile_preferences title="**User profile** > **Appearance**" %}. Next to **Change the order and hide items from the sidebar**, select **Edit**.
-2. Press `Tab` until an item in the list has the focus.
-3. Press `↓` or `↑` to go to the item you want to move.
-4. Move the item in one of these ways:
-   - Press `Alt` + `↑` or `Alt` + `↓`. On macOS, press `Option` + `↑` or `Option` + `↓`.
-   - Press `Space` to pick up the item, press `↑` or `↓` until it is in the right position, and then press `Space` again to drop it.
-     - While you move the item, it is highlighted.
-     - To stop moving the item, press `Esc`. The item stays where it is.
-5. Press `Tab` until **Save** has the focus, and then press `Enter`.
+1. 前往 {% my profile_preferences title="**User profile** > **Appearance**" %}。在**更改顺序并从侧边栏隐藏项目**旁边，选择**编辑**。
+2. 按 `Tab`，直到列表中的某个项目获得焦点。
+3. 按 `↓` 或 `↑` 转到要移动的项目。
+4. 通过以下任一方式移动项目：
+   - 按 `Alt` + `↑` 或 `Alt` + `↓`。在 macOS 上，按 `Option` + `↑` 或 `Option` + `↓`。
+   - 按 `Space` 拾取项目，按 `↑` 或 `↓` 直到它位于正确位置，然后再次按 `Space` 将其放下。
+     - 移动项目时，它会被高亮显示。
+     - 要停止移动项目，请按 `Esc`。项目会留在原处。
+5. 按 `Tab`，直到**保存**获得焦点，然后按 `Enter`。
 
-Only visible items can be moved.
+只有可见的项目才能被移动。
 
-## Resetting the sidebar to its defaults
+## 将侧边栏重置为默认值
 
-If you want to start over, you can restore the original order and show or hide the items as they were at the start.
+如果你想重新开始，可以恢复原始顺序，并按初始状态显示或隐藏项目。
 
-1. Open the **Edit sidebar** dialog, as described in [Reordering and hiding sidebar items](#reordering-and-hiding-sidebar-items).
-2. Select the menu {% icon "mdi:dots-vertical" %}, and then select **Reset to defaults**.
-3. Confirm that you want to reset the sidebar.
-   - Result: The dialog closes and the sidebar is back to its default configuration.
+1. 打开**编辑侧边栏**对话框，如[重新排列和隐藏侧边栏项目](#reordering-and-hiding-sidebar-items)中所述。
+2. 选择菜单 {% icon "mdi:dots-vertical" %}，然后选择**重置为默认值**。
+3. 确认你要重置侧边栏。
+   - 结果：对话框关闭，侧边栏恢复为默认配置。
 
-## Collapsing and expanding the sidebar
+## 折叠和展开侧边栏
 
-On a wide screen, you can collapse the sidebar to make more room for your dashboards.
+在宽屏幕上，你可以折叠侧边栏，为仪表盘腾出更多空间。
 
-1. In the sidebar header, select **Sidebar toggle** {% icon "mdi:menu-open" %}.
-   - Result: The sidebar only shows icons. To see the name of an item, hover over its icon.
-2. To expand the sidebar again, select **Sidebar toggle** {% icon "mdi:menu" %}.
+1. 在侧边栏标题中，选择**侧边栏切换** {% icon "mdi:menu-open" %}。
+   - 结果：侧边栏仅显示图标。要查看项目名称，请将鼠标悬停在其图标上。
+2. 要再次展开侧边栏，请选择**侧边栏切换** {% icon "mdi:menu" %}。
 
-On a narrow screen, such as a phone, the sidebar is hidden.
-To open it, select **Sidebar toggle** {% icon "mdi:menu" %} in the top left.
-To close it without opening another page, select anywhere outside the sidebar.
+在窄屏幕上（例如手机），侧边栏是隐藏的。
+要打开它，请选择左上角的**侧边栏切换** {% icon "mdi:menu" %}。
+要在不打开其他页面的情况下关闭它，请选择侧边栏外的任意位置。
 
-## Hiding the sidebar on one device
+## 在一台设备上隐藏侧边栏
 
-On a device where the sidebar is in the way, you can hide it.
-For example, hide it on a wall tablet.
+在侧边栏碍事的设备上，你可以将其隐藏。
+例如，在壁挂平板电脑上隐藏它。
 
-1. On that device, go to {% my profile_browser title="**User profile** > **This browser**" %}.
-   - In the Home Assistant Companion app, this section is called **This mobile app**.
-2. Turn on **Always hide the sidebar**.
-   - Result: The sidebar is hidden, as it is on a phone. To open it, select **Sidebar toggle** {% icon "mdi:menu" %} in the top left.
+1. 在该设备上，前往 {% my profile_browser title="**User profile** > **This browser**" %}。
+   - 在 Home Assistant Companion 应用中，此部分称为**此移动应用**。
+2. 打开**始终隐藏侧边栏**。
+   - 结果：侧边栏被隐藏，就像在手机上一样。要打开它，请选择左上角的**侧边栏切换** {% icon "mdi:menu" %}。
 
-## Adding a dashboard to the sidebar
+## 将仪表盘添加到侧边栏
 
-Administrators decide which dashboards are offered in the sidebar for all users.
-To add or remove a dashboard, refer to [Adding or removing a dashboard from the sidebar](/dashboards/dashboards/#adding-or-removing-a-dashboard-from-the-sidebar).
-Each user can still hide it in their own sidebar.
+管理员决定所有用户的侧边栏中提供哪些仪表盘。
+要添加或移除仪表盘，请参阅[从侧边栏添加或移除仪表盘](/dashboards/dashboards/#adding-or-removing-a-dashboard-from-the-sidebar)。
+每个用户仍可以在自己的侧边栏中隐藏它。
 
-## Opening a sidebar item from the keyboard
+## 使用键盘打开侧边栏项目
 
-There is no keyboard shortcut that opens, collapses, or edits the sidebar.
-To open one of its items without a mouse, use the [Quick search](/docs/tools/quick-search/).
+没有用于打开、折叠或编辑侧边栏的键盘快捷键。
+要在没有鼠标的情况下打开其中的项目，请使用[快速搜索](/docs/tools/quick-search/)。
 
-Prerequisites:
+前提条件：
 
-- **Keyboard shortcuts** is turned on under {% my profile_browser title="**User profile** > **This browser**" %}.
+- 在 {% my profile_browser title="**User profile** > **This browser**" %} 下已打开**键盘快捷键**。
 
-To open a sidebar item from the keyboard:
+要从键盘打开侧边栏项目：
 
-1. Press `Ctrl`+`K`, or `Cmd`+`K` on a Mac.
-   - Result: The Quick search opens. It lists the sidebar items under **Navigate**.
-   - If you are an administrator, you can also press `c` to open the command palette directly.
-2. Type the name of the item. For example, type `Energy`.
-3. When the item is at the top of the list, press `Enter`.
+1. 按 `Ctrl`+`K`，或在 Mac 上按 `Cmd`+`K`。
+   - 结果：快速搜索打开。它在**导航**下列出侧边栏项目。
+   - 如果你是管理员，也可以按 `c` 直接打开命令面板。
+2. 输入项目名称。例如，输入 `Energy`。
+3. 当该项目位于列表顶部时，按 `Enter`。

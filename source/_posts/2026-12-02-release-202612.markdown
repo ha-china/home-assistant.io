@@ -78,7 +78,7 @@ _非常感谢所有让这个版本成为可能的贡献者！特别感谢 [@piit
 
 新名字描述了这项服务实际做的事情：它将你本地的 Home Assistant 连接到一些可选的在线附加功能。当你不在家时的远程访问。无需折腾一个周末即可使用 Alexa 和 Google Assistant。使用只有你才拥有的密钥加密的异地 {% term backups %}。为你的语音助手提供 {% term STT "Speech-to-text" %} 和 {% term TTS "text-to-speech" %}。而且如果你停止使用它，你的家依然正常运转，包括灯光在内的一切。
 
-It is also how Home Assistant stays independent. Home Assistant is owned by the [Open Home Foundation](https://www.openhomefoundation.org/), a nonprofit, not by a company. Nabu Casa is a commercial partner of the foundation: it runs Home Assistant Link and makes the official Home Assistant hardware. Nabu Casa contributes the majority of the profits from subscriptions to the Open Home Foundation, which funds the development of Home Assistant. That money comes from the people who use Home Assistant, not from investors, advertisers, or selling your data. If you are curious about the full story, [the announcement by Carl Albertsson](/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/) is a great read.
+这也是 Home Assistant 保持独立的方式。Home Assistant 由 [Open Home Foundation](https://www.openhomefoundation.org/) 拥有，这是一个非营利组织，而不是一家公司。Nabu Casa 是该基金会的商业合作伙伴：它运营 Home Assistant Link，并制造官方的 Home Assistant 硬件。Nabu Casa 将订阅利润的大部分捐给 Open Home Foundation，用于资助 Home Assistant 的开发。这笔钱来自使用 Home Assistant 的人们，而不是来自投资者、广告商或出售你的数据。如果你对完整的故事感兴趣，[Carl Albertsson 的公告](/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/)很值得一读。
 
 在 Home Assistant 中，你会在**设置**、语音助手设置以及该服务出现的所有其他地方看到新名称和新图标。一些措辞也随之改变：云备份现在称为异地备份。
 
@@ -378,7 +378,6 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/home-as
 [WPalaControl]: /integrations/wpalacontrol
 
 ### 现有集成的显著改进
-
 不仅仅是新增了 {% term integrations %}；现有集成也在不断改进。以下是本版本中一些值得注意的改进：
 
 - **[Matter]** 现在以 {% term covers %} 的形式支持 Matter 1.5 中新的闭合类设备，比如车库门、大门和屋顶窗。支持该功能的 Matter 摄像头（如 Aqara Camera Hub G350）可以将夜视切换为开启、关闭或自动。此外，电池供电的设备除了电池类型外，还会告诉你需要几节电池。感谢，[@lboue] 和 [@tomfrenzel]！
@@ -715,7 +714,6 @@ ESPHome 语音卫星设备，如 [Home Assistant Voice Preview Edition](/home-as
 感谢，[@frenck]！
 
 ### Home Assistant 在做什么？
-
 Home Assistant 在幕后做了很多事情。大多数时候，这正是它应有的样子：一切正常运行，您无需操心。但当某些东西变慢、出故障，或悄悄占用您的磁盘空间时，您就想要答案了。而在此之前，这些答案往往隐藏在日志文件中。
 
 本次发布让您无需打开任何日志文件，就能更好地了解内部运行情况。
@@ -792,70 +790,70 @@ Home Assistant 在幕后做了很多事情。大多数时候，这正是它应�
 [@tr4nt0r]: https://github.com/tr4nt0r
 [@zubir2k]: https://github.com/zubir2k
 
-## Patch releases
+## 补丁版本
 
-We will also release patch releases for Home Assistant 2026.12 in December.
-These patch releases only contain bug fixes. Our goal is to release a patch
-release once a week, aiming for Friday.
+我们还将为 Home Assistant 2026.12 发布 12 月的补丁版本。
+这些补丁版本仅包含错误修复。我们的目标是每周发布一次补丁版本，
+争取在周五发布。
 
-### 2026.12.1 - December 7
+### 2026.12.1 - 12 月 7 日
 
-- Bump bosch-shc-camera-client to 0.8.3 ([@mosandlt] - [#193834])
-- Update ghcr.io/alexxit/go2rtc Docker tag to v1.10.0 (@renovatebot - [#195428])
-- Log the reason when the Bosch Smart Camera list request fails ([@mosandlt] - [#195784])
-- Fix missing SwitchBot Cloud remotes ([@XiaoLing-git] - [#196289])
-- Show the Shelly logo on media browser folders ([@balloob] - [#196251])
-- Remove empty street names from Waze Travel Time filters ([@cpruijsen] - [#196334])
-- Recover iCloud sessions rejected during setup ([@timlaing] - [#194535])
-- Restore template cover tilt options ([@Petro31] - [#196133])
-- Bump aioproxmox for ProxmoxVE to 0.2.0 ([@CoMPaTech] - [#195276])
-- Bump aioproxmox to 0.2.1 ([@CoMPaTech] - [#196350])
-- Handle every tool call delta in a llama.cpp stream chunk ([@cpruijsen] - [#195880])
-- Create Teslemetry grid services power sensor from site info ([@Bre77] - [#195950])
-- Only prefix KNX suggestion names shared between devices ([@farmio] - [#196301])
-- Fix eufy light and switch power state type for protobuf v7 ([@jlclarkrx] - [#196231])
-- Bump aiohue to 4.9.3 ([@marcelveldt] - [#196233])
-- Fix RuntimeError on Motionblinds close ([@starkillerOG] - [#196364])
-- Fix minimum brightness step value in light action selector ([@chvogel] - [#196227])
-- Fetch older Withings readings for sensors without a value ([@somansch] - [#196207])
-- Add invalid_auth exception translation to Nintendo Parental Controls ([@joostlek] - [#196375])
-- Allow setting up the Telldus Live local API again ([@gjohansson-ST] - [#196491])
-- Play media on the selected Music Assistant player when it is in a group ([@marcelveldt] - [#192013])
-- Bump python-hotspring to 5.0.2 ([@Moustachauve] - [#196529])
-- Report MIME types when browsing iCloud media ([@balloobbot] - [#196495])
-- Accept apps_local archive name for the local add-ons folder in backups ([@DigoArj] - [#196511])
-- Fix stale Ambient Weather Station values when a sensor key is missing ([@gmann14] - [#196378])
-- Don't let numeric state trigger overwrite the trace of other runs ([@Mieoin] - [#195948])
-- Mark Freebox entities unavailable while the router cannot be updated ([@ghidosoft] - [#196603])
-- Make find_paths_unserializable_data terminate on circular data ([@emontnemery] - [#196432])
-- Make Matter contact sensor the device's primary entity ([@lboue] - [#196268])
-- Bump knx-frontend to 2026.12.3.95500 ([@farmio] - [#196345])
-- Bump frontend to 20261125.5 ([@bramkragten] - [#196663])
-- Suggest a KNX channel once for multiple platforms ([@farmio] - [#196317])
-- Use display_name for Roborock water_box_mode select options ([@allenporter] - [#191300])
-- Bump python-homewizard-energy to 10.4.1 ([@lexpostma] - [#195759])
-- Bump aioipp to 0.22.0 ([@brianegge] - [#195833])
-- Explain TLS failures in the IPP config flow ([@brianegge] - [#195834])
-- Fix UniFi device temperature scaling ([@Kane610] - [#196762])
-- Fix Alexa Devices to-do items added by voice showing last ([@ApocalypseMike] - [#196769])
-- Bump DoorBirdPy to 3.0.14 ([@pierrenicolasr] - [#196805])
-- Bump python-duco-connectivity to 0.19.0 ([@ronaldvdmeer] - [#196803])
-- Fix Xbox storage sensors when a console is removed ([@scardus] - [#196870])
-- Bump pyEmby to 1.11 ([@mezz64] - [#196861])
-- Bump python-picnic-api2 to 2.0.4 and store a device ID per config entry ([@codesalatdev] - [#196856])
-- Bump solarlog_cli to 0.7.4 ([@dontinelli] - [#196834])
-- Add new LG TV codes to LG Infrared ([@abmantis] - [#195536])
-- Fall back to older TLS cipher suites for IPPS printers that need them ([@brianegge] - [#195628])
-- Fix MQTT losing all subscriptions after a wildcard unsubscribe race ([@pcc0x] - [#196903])
-- Bump aioswitcher to 6.8.0 ([@thecode] - [#197015])
-- Bump aioshelly to 14.8.0 ([@thecode] - [#197013])
-- Update Shelly RPC cover position support when calibration changes ([@thecode] - [#196788])
-- Avoid Telldus per-device info requests during discovery ([@ToBPower] - [#190901])
-- Fix IoTaWatt power factor sensor crashing without a value ([@jyavenard] - [#197010])
-- Bump aioimmich to 0.19.0 ([@mib1185] - [#196940])
-- Bump reolink_aio to 0.23.3 ([@starkillerOG] - [#197086])
-- Update infrared-protocols to 10.9.0 (@renovatebot - [#196621])
-- Fix CI failure caused by obsolete Kodi dependency exception ([@BookCatKid] - [#196775])
+- 将 bosch-shc-camera-client 升级到 0.8.3（[@mosandlt] - [#193834]）
+- 将 ghcr.io/alexxit/go2rtc Docker 标签更新到 v1.10.0（@renovatebot - [#195428]）
+- 当 Bosch Smart Camera 列表请求失败时记录原因（[@mosandlt] - [#195784]）
+- 修复缺失的 SwitchBot Cloud 遥控器（[@XiaoLing-git] - [#196289]）
+- 在媒体浏览器文件夹上显示 Shelly 徽标（[@balloob] - [#196251]）
+- 从 Waze Travel Time 过滤器中移除空街道名称（[@cpruijsen] - [#196334]）
+- 恢复设置期间被拒绝的 iCloud 会话（[@timlaing] - [#194535]）
+- 恢复模板窗帘的倾斜选项（[@Petro31] - [#196133]）
+- 将 ProxmoxVE 的 aioproxmox 升级到 0.2.0（[@CoMPaTech] - [#195276]）
+- 将 aioproxmox 升级到 0.2.1（[@CoMPaTech] - [#196350]）
+- 处理 llama.cpp 流式数据块中的每个工具调用增量（[@cpruijsen] - [#195880]）
+- 根据站点信息创建 Teslemetry 电网服务功率传感器（[@Bre77] - [#195950]）
+- 仅对设备之间共享的 KNX 建议名称添加前缀（[@farmio] - [#196301]）
+- 修复 protobuf v7 下 eufy 灯和开关的电源状态类型（[@jlclarkrx] - [#196231]）
+- 将 aiohue 升级到 4.9.3（[@marcelveldt] - [#196233]）
+- 修复 Motionblinds 关闭时的 RuntimeError（[@starkillerOG] - [#196364]）
+- 修复灯光动作选择器中的最小亮度步进值（[@chvogel] - [#196227]）
+- 为没有值的传感器获取较旧的 Withings 读数（[@somansch] - [#196207]）
+- 为 Nintendo Parental Controls 添加 invalid_auth 异常翻译（[@joostlek] - [#196375]）
+- 允许再次设置 Telldus Live 本地 API（[@gjohansson-ST] - [#196491]）
+- 当所选 Music Assistant 播放器处于组中时，在该播放器上播放媒体（[@marcelveldt] - [#192013]）
+- 将 python-hotspring 升级到 5.0.2（[@Moustachauve] - [#196529]）
+- 浏览 iCloud 媒体时报告 MIME 类型（[@balloobbot] - [#196495]）
+- 在备份中接受本地附加组件文件夹的 apps_local 归档名称（[@DigoArj] - [#196511]）
+- 修复传感器键缺失时 Ambient Weather Station 的过期值（[@gmann14] - [#196378]）
+- 不要让数值状态触发器覆盖其他运行的追踪记录（[@Mieoin] - [#195948]）
+- 当路由器无法更新时将 Freebox 实体标记为不可用（[@ghidosoft] - [#196603]）
+- 让 find_paths_unserializable_data 在循环数据上终止（[@emontnemery] - [#196432]）
+- 将 Matter 接触传感器设为设备的主要实体（[@lboue] - [#196268]）
+- 将 knx-frontend 升级到 2026.12.3.95500（[@farmio] - [#196345]）
+- 将前端升级到 20261125.5（[@bramkragten] - [#196663]）
+- 对多个平台只建议一次 KNX 通道（[@farmio] - [#196317]）
+- 为 Roborock water_box_mode 选择选项使用 display_name（[@allenporter] - [#191300]）
+- 将 python-homewizard-energy 升级到 10.4.1（[@lexpostma] - [#195759]）
+- 将 aioipp 升级到 0.22.0（[@brianegge] - [#195833]）
+- 在 IPP 配置流程中说明 TLS 失败（[@brianegge] - [#195834]）
+- 修复 UniFi 设备温度缩放（[@Kane610] - [#196762]）
+- 修复通过语音添加的 Alexa Devices 待办事项显示在最后的问题（[@ApocalypseMike] - [#196769]）
+- 将 DoorBirdPy 升级到 3.0.14（[@pierrenicolasr] - [#196805]）
+- 将 python-duco-connectivity 升级到 0.19.0（[@ronaldvdmeer] - [#196803]）
+- 修复移除主机后 Xbox 存储传感器的问题（[@scardus] - [#196870]）
+- 将 pyEmby 升级到 1.11（[@mezz64] - [#196861]）
+- 将 python-picnic-api2 升级到 2.0.4，并为每个配置条目存储设备 ID（[@codesalatdev] - [#196856]）
+- 将 solarlog_cli 升级到 0.7.4（[@dontinelli] - [#196834]）
+- 向 LG Infrared 添加新的 LG 电视代码（[@abmantis] - [#195536]）
+- 对需要旧版 TLS 密码套件的 IPPS 打印机回退到旧版密码套件（[@brianegge] - [#195628]）
+- 修复 MQTT 在通配符取消订阅竞争后丢失所有订阅的问题（[@pcc0x] - [#196903]）
+- 将 aioswitcher 升级到 6.8.0（[@thecode] - [#197015]）
+- 将 aioshelly 升级到 14.8.0（[@thecode] - [#197013]）
+- 当校准变化时更新 Shelly RPC 窗帘位置支持（[@thecode] - [#196788]）
+- 在发现期间避免 Telldus 的逐设备信息请求（[@ToBPower] - [#190901]）
+- 修复 IoTaWatt 功率因数传感器在没有值时崩溃的问题（[@jyavenard] - [#197010]）
+- 将 aioimmich 升级到 0.19.0（[@mib1185] - [#196940]）
+- 将 reolink_aio 升级到 0.23.3（[@starkillerOG] - [#197086]）
+- 将 infrared-protocols 更新到 10.9.0（@renovatebot - [#196621]）
+- 修复由过时的 Kodi 依赖异常导致的 CI 失败（[@BookCatKid] - [#196775]）
 
 [#190901]: https://github.com/home-assistant/core/pull/190901
 [#191300]: https://github.com/home-assistant/core/pull/191300
@@ -957,7 +955,7 @@ release once a week, aiming for Friday.
 [@thecode]: https://github.com/thecode
 [@timlaing]: https://github.com/timlaing
 
-## Need help? Join the community
+## 需要帮助？加入社区
 
 Home Assistant 拥有一个出色的用户社区，大家都非常乐于互相帮助。所以，加入我们吧！
 
@@ -1364,7 +1362,6 @@ Skybeacon 温度和湿度传感器不再具有 `device` 和 `model` 状态属性
 [@julieganzer]: https://github.com/julieganzer
 [#191668]: https://github.com/home-assistant/core/pull/191668
 [SmartThings documentation]: /integrations/smartthings/
-
 {% enddetails %}
 
 {% details "System Bridge" %}

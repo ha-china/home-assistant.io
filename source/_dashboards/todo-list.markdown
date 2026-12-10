@@ -1,7 +1,7 @@
 ---
 type: card
 title: "待办事项卡片"
-sidebar_label: To-do list
+sidebar_label: "待办事项列表"
 description: "待办事项卡片允许您添加、编辑、勾选和清除待办事项列表中的项目。"
 related:
   - docs: /dashboards/dashboards/
@@ -111,7 +111,6 @@ offset:
 {% endconfiguration %}
 
 示例：显示所有在当前月底前到期的任务：
-
 ```yaml
 type: todo-list
 entity: todo.todo_list
@@ -119,9 +118,7 @@ due_date_period:
   calendar:
     period: month
 ```
-
 示例：显示所有在下周末前到期的任务：
-
 ```yaml
 type: todo-list
 entity: todo.todo_list
@@ -130,9 +127,7 @@ due_date_period:
     period: week
     offset: 1
 ```
-
 示例：显示所有在未来 7 天内到期的任务：
-
 ```yaml
 type: todo-list
 entity: todo.todo_list
@@ -141,11 +136,9 @@ due_date_period:
     period: day
     offset: 6
 ```
-
 ## 示例
 
 标题示例：
-
 ```yaml
 type: todo-list
 entity: todo.todo_list
